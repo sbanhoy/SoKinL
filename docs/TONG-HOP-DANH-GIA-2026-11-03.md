@@ -237,8 +237,8 @@ File được cập nhật thủ công sau mỗi lượt hỏi đáp; mỗi lầ
 | B3 | explainer | `out/explainer/explainer.v1-sample.mp4` | | | | ⏳ chờ render |
 | B4 | product-promo | `out/product-promo/product-promo.v1-sample.mp4` | 16,0s | −13,8 | pass | ✅ 04/11 09:25 · cắt 1,83s đen đầu bằng ffmpeg (không render lại), QC 9/9: 0 khung đen, 0 khung đứng |
 | B4 | profile-intro | `out/profile-intro/profile-intro.v1-sample.mp4` (16:9) | 38,0s | −13,9 | pass | ✅ 21:22 · worker `f7-b4b`, 1920×1080 |
-| B5 | english-learning | `out/english-learning/english-learning.v1-sample.mp4` | 2,7s | — | fail | ⏸ file cũ chỉ là mảnh 2,7s @25fps gần như đen; project mới có script.json + template, phải dựng lại |
-| B5 | big-canvas | `out/big-canvas/big-canvas.v1-sample.mp4` | 60,0s | −17,5 | fail | ⏸ render cục bộ ra 60s nhưng **đứng hình + loudness sai** do timeline Hyperframes không đăng ký (cảnh tĩnh); cần sửa project |
+| B5 | english-learning | `out/english-learning/english-learning.v1-sample.mp4` | 20,0s | −13,8 | pass | ✅ 10:01 · worker `claude-sonnet-4-6` dựng lại từ project, QC 9/9 (0 đen, 0 đứng) |
+| B5 | big-canvas | `out/big-canvas/big-canvas.v1-sample.mp4` | — | — | — | ⏸ bản render 60s ra **trắng trơn** (`window.TIMING=null`, `build-timeline` lỗi anchor 144,67 > 45); đã archive, đang chờ sửa project |
 | B6 | kinetic-type | `out/kinetic-type/kinetic-type.v1-sample.mp4` | | | | ⏳ chờ render |
 | B7 | app-teardown (làm lại) | `out/app-teardown/app-teardown.v6-honest.mp4` | 15,1s | −15,8 | pass | ✅ 09:05 · xong, trùng dòng B0 ở trên |
 

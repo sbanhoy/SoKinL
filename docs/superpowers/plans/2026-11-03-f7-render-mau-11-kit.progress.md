@@ -57,3 +57,13 @@ Nhật ký thi công (SDD ledger). Mỗi mục ghi lệnh + kết quả đo, kh�
 
 - `theme-gate --strict`: 6 lỗi → **4 lỗi** (explainer, english-learning, big-canvas, kinetic-type).
 - big-canvas worker treo 45 phút chờ background task không tồn tại → `gem-task stop`, render lock nhả.
+
+## Cập nhật 10:05 — english-learning xong bằng claude
+
+| Kit | Đo được | Ghi chú |
+|---|---|---|
+| english-learning | 20,0s −13,8 pass | worker `claude-sonnet-4-6`, QC 9/9; gate lên **13/16** |
+| kinetic-type | đang chạy | cùng runner, log `/tmp/f7f.log` |
+| explainer, big-canvas | chờ | big-canvas phải sửa `build-timeline` (anchor 144,67 > duration 45) trước khi render |
+
+- Có tracker: `node tools/f7-progress.mjs --write` → `docs/F7-TRACKER.md`, watcher cập nhật mỗi 2 phút.

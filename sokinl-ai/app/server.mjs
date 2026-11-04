@@ -771,7 +771,7 @@ route("POST", /^\/api\/quickstart$/, async (req, res) => {
       // Project đã tạo ở trên: không dọn thì người dùng bấm lại là sinh thêm thư mục rác.
       rmSync(dir, { recursive: true, force: true });
       invalidateProjectList?.();
-      const ten = String(err?.filename ?? f?.name ?? "không rõ");
+      const ten = String(err?.filename ?? f?.name ?? "").trim() || "(không có tên)";
       return json(res, 400, { ok: false, error: `Không nhận được file «${ten}»: ${filenameRejectText(err?.reason)}` });
     }
   }

@@ -1,0 +1,104 @@
+{
+  "raw": [
+    {
+      "name": "ảnh mắm cá lóc.jpg",
+      "expect": 201
+    },
+    {
+      "name": "Ảnh chụp 2026-11-04.png",
+      "expect": 201
+    },
+    {
+      "name": "mắm tép (lọ 500g).jpg",
+      "expect": 201
+    },
+    {
+      "name": "ảnh#1 & 2.jpg",
+      "expect": 201
+    },
+    {
+      "name": "🏺 mắm.jpg",
+      "expect": 201
+    },
+    {
+      "name": "video-1.mp4",
+      "expect": 201
+    },
+    {
+      "name": "../../etc/passwd",
+      "expect": 400
+    },
+    {
+      "name": "a/b.jpg",
+      "expect": 400
+    },
+    {
+      "name": ".hidden.jpg",
+      "expect": 400
+    },
+    {
+      "name": "a*b?.jpg",
+      "expect": 400
+    },
+    {
+      "name": "",
+      "expect": 404,
+      "note": "tên rỗng không diễn đạt được qua URL, route trả 404"
+    },
+    {
+      "name": "ắ",
+      "repeat": 80,
+      "suffix": ".jpg",
+      "expect": 400
+    }
+  ],
+  "quickstart": [
+    {
+      "label": "ký tự cấm",
+      "files": [
+        {
+          "name": "hỏng?.jpg",
+          "data": "eA=="
+        }
+      ]
+    },
+    {
+      "label": "tên file thiếu",
+      "files": [
+        {
+          "data": "eA=="
+        }
+      ]
+    },
+    {
+      "label": "đường dẫn thoát",
+      "files": [
+        {
+          "name": "../../etc/passwd",
+          "data": "eA=="
+        }
+      ]
+    },
+    {
+      "label": "file thứ 3 trong 4 hỏng",
+      "files": [
+        {
+          "name": "a.jpg",
+          "data": "eA=="
+        },
+        {
+          "name": "b.jpg",
+          "data": "eA=="
+        },
+        {
+          "name": "x|y.jpg",
+          "data": "eA=="
+        },
+        {
+          "name": "d.jpg",
+          "data": "eA=="
+        }
+      ]
+    }
+  ]
+}

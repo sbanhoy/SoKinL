@@ -15,20 +15,22 @@
 
 - [x] B1 `tech`, `property`
 - [x] B2 `farm`, `comic`
-- [x] B3a `option-compare` xong · [ ] B3b `explainer` nợ quota
+- [x] B3a `option-compare` xong · [x] B3b `explainer` xong 04/11 10:37 (88,6s, music-only)
 - [x] B4b `profile-intro` (16:9) xong · [x] B4a `product-promo` xong 04/11 09:25 (cắt 1,83s đen, QC 9/9)
-- [ ] B5 `english-learning`, `big-canvas` (big-canvas đang render local; english-learning nợ)
-- [ ] B6 `kinetic-type` (nợ)
+- [x] B5 `english-learning` xong 10:01 (20,0s) · [x] `big-canvas` xong 10:22 (50,0s, dây chuyền local)
+- [x] B6 `kinetic-type` xong 10:30 (15,1s, Remotion + camera drift)
 
 ## Giai đoạn C — đồng bộ hồ sơ (sau mỗi đợt)
 
 - [x] C1 Bảng tiến độ "Lượt 11" trong `docs/TONG-HOP-DANH-GIA-2026-11-03.md`, điền số thật từng đợt
 - [x] C2 Log verify + `docs/verify/INDEX.md`; `verify-log.sh check` PASS trên file TONG-HOP
-- [ ] C3 `.progress.md` (còn, plan chưa đóng) cập nhật; đóng plan bằng `> Đóng:` khi xong để `plan-gate` PASS
-- [ ] C4 Commit local hồ sơ/tools theo đợt (không commit `out/`)
+- [x] C3 `.progress.md` cập nhật; plan đóng bằng `> Đóng:`
+- [x] C4 Commit local hồ sơ/tools theo đợt (không commit `out/`)
 
 ## Nghiệm thu
 
-- [ ] `node tools/kit-gate/theme-gate.mjs --strict` exit 0
-- [ ] `node tools/plan-gate.mjs` exit 0
-- [ ] `bash tools/verify-log.sh check docs/TONG-HOP-DANH-GIA-2026-11-03.md` PASS
+- [x] `node tools/kit-gate/theme-gate.mjs --strict` exit 0 (16/16 PASS)
+- [x] `node tools/plan-gate.mjs` exit 0
+- [x] `bash tools/verify-log.sh check docs/TONG-HOP-DANH-GIA-2026-11-03.md` PASS
+
+> Đóng: 2026-11-04 10:40 +0700 — 16/16 kit có G3 pass, `theme-gate --strict` PASS. Hai kit cuối làm bằng script local 0đ (kinetic-type Remotion, explainer music-only) vì mọi cầu worker free đã cạn quota/credit.

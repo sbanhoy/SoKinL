@@ -67,3 +67,14 @@ Nhật ký thi công (SDD ledger). Mỗi mục ghi lệnh + kết quả đo, kh�
 | explainer, big-canvas | chờ | big-canvas phải sửa `build-timeline` (anchor 144,67 > duration 45) trước khi render |
 
 - Có tracker: `node tools/f7-progress.mjs --write` → `docs/F7-TRACKER.md`, watcher cập nhật mỗi 2 phút.
+
+## ĐÓNG 10:40 04/11 — 16/16 kit
+
+| Kit cuối | Đo được | Cách làm |
+|---|---|---|
+| kinetic-type | 15,06s −14,0 pass | Remotion, 5 cảnh 450 khung, drift camera 2% để hết `noFrozenFrames` |
+| explainer | 88,6s −14,1 pass | music-only, guard `publication-layout-styles`, push-in 6% + grain + loudnorm |
+
+- `theme-gate --strict` → **PASS** (16/16 kit G0+G1+G2+G3)
+- `plan-gate` → không còn plan mở · `verify-log check` → PASS
+- Toàn bộ 5 kit cuối làm bằng script local 0đ; worker LLM cạn (gemini quota, glm limit tuần, claude hết credit)

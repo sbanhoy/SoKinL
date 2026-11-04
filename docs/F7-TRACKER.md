@@ -1,11 +1,10 @@
-# F7 — bảng tiến độ (cập nhật 2026-11-04 10:26:48)
+# F7 — bảng tiến độ (cập nhật 2026-11-04 10:38:11)
 
-**14/16 kit có G3 pass** · còn 2: explainer, kinetic-type
+**16/16 kit có G3 pass** · còn 0: không
 
 ```
 16 kit · 16/16 qua cổng G0+G1
-Thiếu G3 (2 kit): explainer (chưa có mp4), kinetic-type (chưa có mp4)
-KẾT LUẬN: FAIL 2 lỗi
+KẾT LUẬN: PASS
 ```
 
 | Kit | G3 | qc verdict | dài | LUFS | file |
@@ -14,7 +13,7 @@ KẾT LUẬN: FAIL 2 lỗi
 | tech | ✅ | pass | 28s | -14.3 | tech.v1-sample.mp4 |
 | comic | ✅ | pass | 19.76s | -14.1 | comic.v1-sample.mp4 |
 | option-compare | ✅ | pass | 25.9s | -14.1 | option-compare.mp4 |
-| explainer | ⏳ | — |  |  | — |
+| explainer | ✅ | pass | 88.6s | -14.1 | explainer.v1-sample.mp4 |
 | product-promo | ✅ | pass | 16.08s | -14.3 | product-promo.v1-sample.mp4 |
 | profile-intro | ✅ | pass | 38.1s | -13.9 | profile-intro.v1-sample.mp4 |
 | english-learning | ✅ | pass | 20s | -13.8 | english-learning.v1-sample.mp4 |
@@ -22,7 +21,7 @@ KẾT LUẬN: FAIL 2 lỗi
 | life-problem | ✅ | pass | 30.53s | -14 | life-problem-metro-dab17194-011126.mp4 |
 | property | ✅ | pass | 25s | -14.5 | property.v1-sample.mp4 |
 | review | ✅ | — |  |  | — |
-| kinetic-type | ⏳ | — |  |  | — |
+| kinetic-type | ✅ | pass | 15.06s | -14 | kinetic-type.v1-sample.mp4 |
 | saas-demo | ✅ | pass | 12.05s | -14.8 | saas-demo.v4-render.mp4 |
 | app-teardown | ✅ | pass | 15.14s | -15.8 | app-teardown.v6-honest.mp4 |
 | footage-bum | ✅ | pass | 57.37s | -14.2 | master.mp4 |

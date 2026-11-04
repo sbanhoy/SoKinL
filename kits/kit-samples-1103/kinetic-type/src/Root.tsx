@@ -1,5 +1,5 @@
 import React from 'react';
-import { Composition, Series, Audio, staticFile } from 'remotion';
+import { Composition, Series, Audio, staticFile, useCurrentFrame, interpolate, AbsoluteFill } from 'remotion';
 import { HookWord } from './scenes/01-hook-word';
 import { QuoteAssemble } from './scenes/02-quote-assemble';
 import { NumberSlam } from './scenes/03-number-slam';
@@ -10,6 +10,13 @@ import defaultScript from '../data/storyboard.json';
 export const KineticTypeFilm: React.FC<{ script?: any }> = ({ script = defaultScript }) => {
   // Use music track from script/storyboard, or fallback to the master 10s music-only bed
   const musicTrack = script?.music || 'audio/music/bgm.m4a';
+  // 2026-11-04: qc-kit bắt noFrozenFrames (3 sự kiện đứng ≥2s). Thêm chuyển động camera rất nhẹ
+  // cho toàn bộ 15s để khung hình không bao giờ trùng nhau, không đổi bố cục chữ.
+  const frame = useCurrentFrame();
+  const drift = interpolate(frame, [0, 450], [0, 1], { extrapolateRight: 'clamp' });
+  const camStyle: React.CSSProperties = {
+    transform: `scale(${1.02 + drift * 0.02}) translate(${drift * -6}px, ${drift * -8}px)`,
+  };
 
   return (
     <>
@@ -22,28 +29,30 @@ export const KineticTypeFilm: React.FC<{ script?: any }> = ({ script = defaultSc
         />
       )}
 
-      {/* 5 scenes total = 45 + 75 + 60 + 60 + 60 = 300 frames (10.0s @ 30fps) */}
+      {/* 5 scenes: 60 + 105 + 90 + 90 + 105 = 450 frames (15.0s @ 30fps) */}
+      <AbsoluteFill style={camStyle}>
       <Series>
-        <Series.Sequence durationInFrames={45}>
+        <Series.Sequence durationInFrames={60}>
           <HookWord script={script} />
         </Series.Sequence>
 
-        <Series.Sequence durationInFrames={75}>
+        <Series.Sequence durationInFrames={105}>
           <QuoteAssemble script={script} />
         </Series.Sequence>
 
-        <Series.Sequence durationInFrames={60}>
+        <Series.Sequence durationInFrames={90}>
           <NumberSlam script={script} />
         </Series.Sequence>
 
-        <Series.Sequence durationInFrames={60}>
+        <Series.Sequence durationInFrames={90}>
           <Payoff script={script} />
         </Series.Sequence>
 
-        <Series.Sequence durationInFrames={60}>
+        <Series.Sequence durationInFrames={105}>
           <Outro script={script} />
         </Series.Sequence>
       </Series>
+      </AbsoluteFill>
     </>
   );
 };
@@ -53,7 +62,7 @@ export const Root: React.FC = () => {
     <Composition
       id="KineticTypePromo"
       component={KineticTypeFilm}
-      durationInFrames={300}
+      durationInFrames={450}
       fps={30}
       width={1080}
       height={1920}

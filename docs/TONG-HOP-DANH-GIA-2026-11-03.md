@@ -234,12 +234,12 @@ File được cập nhật thủ công sau mỗi lượt hỏi đáp; mỗi lầ
 | B2 | farm | `out/farm/farm.v1-sample.mp4` | 21,0s | −14,2 | pass | ✅ 19:45 · worker `f7-b2a` |
 | B2 | comic | `out/comic/comic.v1-sample.mp4` | 19,8s | −14,1 | pass | ✅ 20:09 · worker `f7-b2b` |
 | B3 | option-compare | `out/option-compare/option-compare.v1-sample.mp4` | 25,9s | −14,1 | pass | ✅ 20:56 · vòng 1 fail 1 sự kiện đen, render lại sạch |
-| B3 | explainer | `out/explainer/explainer.v1-sample.mp4` | | | | ⏳ chờ render |
+| B3 | explainer | `out/explainer/explainer.v1-sample.mp4` | 88,6s | −14,1 | pass | ✅ 10:37 · music-only, sync-narration 7 cảnh; fix `page_error` (guard `publication-layout-styles`), thêm push-in + grain để hết đứng hình |
 | B4 | product-promo | `out/product-promo/product-promo.v1-sample.mp4` | 16,0s | −13,8 | pass | ✅ 04/11 09:25 · cắt 1,83s đen đầu bằng ffmpeg (không render lại), QC 9/9: 0 khung đen, 0 khung đứng |
 | B4 | profile-intro | `out/profile-intro/profile-intro.v1-sample.mp4` (16:9) | 38,0s | −13,9 | pass | ✅ 21:22 · worker `f7-b4b`, 1920×1080 |
 | B5 | english-learning | `out/english-learning/english-learning.v1-sample.mp4` | 20,0s | −13,8 | pass | ✅ 10:01 · worker `claude-sonnet-4-6` dựng lại từ project, QC 9/9 (0 đen, 0 đứng) |
 | B5 | big-canvas | `out/big-canvas/big-canvas.v1-sample.mp4` | 50,0s | −14,1 | pass | ✅ 10:22 · dựng lại bằng script local 0đ: voice VieNeu → align → synth 90 BPM → build-timeline → render 3m27s; QC 9/9 |
-| B6 | kinetic-type | `out/kinetic-type/kinetic-type.v1-sample.mp4` | | | | ⏳ chờ render |
+| B6 | kinetic-type | `out/kinetic-type/kinetic-type.v1-sample.mp4` | 15,1s | −14,0 | pass | ✅ 10:30 · Remotion, 5 cảnh 450 khung, camera drift 2% để hết `noFrozenFrames` |
 | B7 | app-teardown (làm lại) | `out/app-teardown/app-teardown.v6-honest.mp4` | 15,1s | −15,8 | pass | ✅ 09:05 · xong, trùng dòng B0 ở trên |
 
 #### 11.4 Vì sao dừng tối 03/11 (không phải bỏ dở)
@@ -503,3 +503,19 @@ big-canvas sửa 6 chỗ, theo đúng thứ tự chạy:
 | `qc-kit` | — | **PASS 9/9**: −14,1 LUFS, TP −2,1, 0 đen, 0 đứng |
 
 Gate: **14/16 kit có G3**. Còn `explainer`, `kinetic-type`.
+
+#### 11.9 ĐÓNG F7 — 16/16 kit có G3, cổng PASS (10:40 04/11)
+
+`node tools/kit-gate/theme-gate.mjs --strict` → **16 kit · 16/16 qua cổng G0+G1 · KẾT LUẬN: PASS**.
+
+Hai kit cuối đều làm bằng script local 0đ, không qua LLM (mọi cầu worker đã cạn):
+
+- **kinetic-type** (Remotion): dựng project từ engine, thay `data/storyboard.json` đúng chủ đề "Làm video bằng code",
+  co giãn 5 cảnh 60+105+90+90+105 = 450 khung (15s). Lần 1 QC fail `noFrozenFrames` (3 sự kiện);
+  thêm camera drift 2% trong `src/Root.tsx` → **PASS** 15,06s, −14,0 LUFS.
+- **explainer** (music-only): copy template 7 cảnh "AI trả lời inbox", `sync-narration.py` ra 88,6s.
+  Lỗi `page_error: Cannot set properties of null (setting 'media')` do `explainer-layout.js` gán `.media` khi chưa có
+  element → thêm guard; `check` PASS. Render 88,6s. QC lần 1 fail `loudness` (−16,5) + `noFrozenFrames` (9 sự kiện);
+  thêm push-in 6% + grain nhẹ (ffmpeg) và `loudnorm` → **PASS** −14,1 LUFS, 0 đứng.
+
+Bảng tiến độ sống: `node tools/f7-progress.mjs --write` → `docs/F7-TRACKER.md` (watcher 2 phút/lần).

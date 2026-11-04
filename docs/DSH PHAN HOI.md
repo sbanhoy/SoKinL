@@ -105,7 +105,7 @@ Tỷ lệ: 11 cáo buộc đúng, 2 sai, 4 lệch số hoặc chưa kiểm đư�
 | F4 | Script ghi log verify + cổng chặn báo cáo không kèm log | Em viết, giao worker | Chạy thử 1 báo cáo, log sinh đúng chỗ | 05/11 |
 | F5 | Cắm `segments.py` + `pipeline.py` vào `footage-bum` thành bước sau `transcribe` | Worker Gemini | Render thử 90s ra `final.mp4`, `ffprobe` đúng 90s | 06/11 |
 | F6 | Bổ sung research G1 cho 9 kit nợ, mỗi kit ≥ 3 nguồn + mục Luật tách | Worker Gemini | Gate F1 báo 16/16 G1 thật | 03/11 → 10/11 |
-| F7 | Render mẫu + `qc.json` cho 11 kit thiếu G3 | Worker Gemini | Mỗi kit có `out/qc.json` và mp4 | 10/11 |
+| F7 | Render mẫu + `qc.json` cho 11 kit thiếu G3 | Worker Gemini + script local | Mỗi kit có `out/qc.json` và mp4 | **16/16 · ĐÓNG 04/11 10:40** |
 
 ### Trạng thái F1–F7 lúc 16:25 ngày 03/11 (cập nhật, bảng trên là bản 14:25)
 
@@ -117,7 +117,7 @@ Tỷ lệ: 11 cáo buộc đúng, 2 sai, 4 lệch số hoặc chưa kiểm đư�
 | F4 | XONG | `tools/verify-log.sh` + `docs/verify/INDEX.md` |
 | F5 | KHÔNG CẦN LÀM | `video-kit-vn/studio/run.py` đã gọi `segments.py` (dòng 87) và `pipeline.py` (dòng 573) |
 | F6 | XONG 17:04 | 9 hồ sơ G1, mỗi file ≥4 URL thật (200), gate 16/16 G0+G1 |
-| F7 | ĐANG LÀM 17:20 | Gate đã siết: G3 đòi `qc.json` `verdict: pass`. Nền xong: `review` PASS sau khi cắt fade, `life-problem` + `footage-bum` PASS, mỗi kit còn đúng 1 mp4 + 1 qc.json. `saas-demo` + `app-teardown` fail loudness/đen/đứng hình nên phải render lại. 13 task render đã viết (`.agents/tasks/f7-*.md`), chạy tuần tự theo render lock. Bảng tiến độ ở `docs/TONG-HOP-DANH-GIA-2026-11-03.md` Lượt 11 |
+| F7 | ĐÓNG 10:40 04/11 | `theme-gate --strict` PASS 16/16 kit. 11 kit thiếu G3 đã có mp4 + `qc.json` pass; 5 kit cuối làm bằng script local 0đ khi worker LLM cạn quota/credit (big-canvas dây chuyền voice+synth, kinetic-type Remotion, explainer music-only). Chi tiết `docs/TONG-HOP-DANH-GIA-2026-11-03.md` §11.2 + §11.9 |
 
 Ngoài bảng: cổng plan (`tools/plan-gate.mjs`, chặn `chat-handoff.sh new`), 10 plan cũ đóng dấu `> Đóng:`, 401 file chưa track đã về 0, 1 cycle EVOLVE ADOPT, radar-health có script.
 

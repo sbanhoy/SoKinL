@@ -1,0 +1,17 @@
+{
+  "mode": "auto-draft",
+  "format": "short",
+  "runtime": 35,
+  "selected_kit": "farm",
+  "engine": "cloud-llm",
+  "editorial_core": {
+    "target_audience": "Người thích ăn đồ khô, hải sản nhậu",
+    "pain_or_curiosity": "Mua phải mực khô rẻ tiền bị dai, bã, kém chất lượng",
+    "core_message": "Phân biệt mực khô chất lượng qua độ dày thịt và nguồn gốc"
+  },
+  "selected_hook": "Đức Nhuận 1 triệu một ký thịt dày ngọt đậm.",
+  "word_rate_status": "passed (<= 12 words/scene, 2.5–3 wps)",
+  "text_overflow_status": "passed (<= 7 words, < 40 chars/scene)",
+  "note": "Chọn kit thủ công: Farm market",
+  "reason": "Chọn kit thủ công: Farm market"
+}

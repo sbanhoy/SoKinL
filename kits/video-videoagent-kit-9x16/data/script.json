@@ -1,0 +1,172 @@
+{
+  "title": "HKUDS VideoAgent: một câu lệnh ra cả video — nhưng có đáng?",
+  "source": "data/facts.md (HKUDS/VideoAgent EMNLP 2026, xem từng dòng nguồn)",
+  "language": "vi",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Hải Đăng",
+    "tempo": 1.12
+  },
+  "pronounce": {
+    "VideoAgent": "vi đê ô ây gần",
+    "GitHub": "gít hắp",
+    "MIT": "em ai ti",
+    "EMNLP": "e em en eo pi",
+    "BPM": "bê pê em",
+    "API": "ây pi ai",
+    "GB": "ghi ga bai",
+    "ms": "mi li giây"
+  },
+  "align": "auto",
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "lines": [
+        {
+          "text": "Một câu lệnh ra cả video — nhưng có đáng?",
+          "say": "Một câu lệnh ra cả video, nhưng có đáng?"
+        },
+        {
+          "text": "Rất nhiều người tò mò khi nghe lời hứa này."
+        },
+        {
+          "text": "Hãy cùng bóc tách sự thật bên trong."
+        }
+      ]
+    },
+    {
+      "id": "s02-old",
+      "lines": [
+        {
+          "text": "Dựng video thủ công vốn rất mất công."
+        },
+        {
+          "text": "Cắt ghép hình ảnh, làm phụ đề rồi lồng nhạc."
+        },
+        {
+          "text": "Một video ngắn tốn hàng giờ đồng hồ."
+        }
+      ]
+    },
+    {
+      "id": "s03-compare",
+      "lines": [
+        {
+          "text": "Cách cũ dùng mẫu có sẵn và kéo thả."
+        },
+        {
+          "text": "Người làm vẫn phải tự tay ráp từng khung hình."
+        },
+        {
+          "text": "Chưa thể tự động hoá hoàn toàn."
+        }
+      ]
+    },
+    {
+      "id": "s04-stat",
+      "lines": [
+        {
+          "text": "Repo VideoAgent vừa ra mắt gây chú ý lớn.",
+          "say": "Rê pồ vi đê ô ây gần vừa ra mắt gây chú ý lớn."
+        },
+        {
+          "text": "Gần 2.000 sao GitHub, mã nguồn mở MIT.",
+          "say": "Gần hai nghìn sao gít hắp, mã nguồn mở em ai ti."
+        },
+        {
+          "text": "Bài báo khoa học tại hội nghị EMNLP.",
+          "say": "Bài báo khoa học tại hội nghị e em en eo pi."
+        }
+      ]
+    },
+    {
+      "id": "s05-tree",
+      "lines": [
+        {
+          "text": "Hệ thống tập trung làm 3 việc chính.",
+          "say": "Hệ thống tập trung làm ba việc chính."
+        },
+        {
+          "text": "Hiểu nội dung video, dựng video tự động,"
+        },
+        {
+          "text": "và làm video hài hoặc ca nhạc theo nhịp."
+        }
+      ]
+    },
+    {
+      "id": "s06-flow",
+      "lines": [
+        {
+          "text": "Ý định đi qua đồ thị định tuyến để chọn công cụ."
+        },
+        {
+          "text": "Nếu lỗi, máy tự sửa 2 vòng.",
+          "say": "Nếu lỗi, máy tự sửa hai vòng."
+        },
+        {
+          "text": "Tỷ lệ thành công theo bài báo đạt 0,95.",
+          "say": "Tỷ lệ thành công theo bài báo đạt không phẩy chín lăm."
+        }
+      ]
+    },
+    {
+      "id": "s07-bars",
+      "lines": [
+        {
+          "text": "Bản port của tụi mình đã kiểm chứng cắt nhịp."
+        },
+        {
+          "text": "Thử trên dải từ 88 đến 140 BPM, sai dưới 0,1%.",
+          "say": "Thử trên dải từ tám mươi tám đến một trăm bốn mươi bê pê em, sai dưới không phẩy một phần trăm."
+        },
+        {
+          "text": "Độ lệch nhịp thực tế chỉ 6 đến 17 mili giây.",
+          "say": "Độ lệch nhịp thực tế chỉ sáu đến mười bảy mili giây."
+        }
+      ]
+    },
+    {
+      "id": "s08-limit",
+      "lines": [
+        {
+          "text": "Nhưng cái giá để chạy hệ thống không hề rẻ."
+        },
+        {
+          "text": "Máy cần card đồ hoạ 8 GB bộ nhớ.",
+          "say": "Máy cần card đồ hoạ tám ghi ga bai bộ nhớ."
+        },
+        {
+          "text": "Và tốn tới 4 khóa API trả tiền cùng lúc.",
+          "say": "Và tốn tới bốn khóa ây pi ai trả tiền cùng lúc."
+        }
+      ]
+    },
+    {
+      "id": "s09-apply",
+      "lines": [
+        {
+          "text": "Lời khuyên là đừng bê nguyên cả kho công cụ về."
+        },
+        {
+          "text": "Hãy học ý tưởng định tuyến và thuật toán cắt nhịp."
+        },
+        {
+          "text": "Vừa nhẹ máy, vừa giải quyết đúng bài toán."
+        }
+      ]
+    },
+    {
+      "id": "s10-outro",
+      "outro": true,
+      "lines": [
+        {
+          "text": "Anh muốn thử dựng video nào bằng nó?"
+        },
+        {
+          "text": "Bình luận bên dưới góc nhìn của anh nhé!"
+        }
+      ]
+    }
+  ]
+}

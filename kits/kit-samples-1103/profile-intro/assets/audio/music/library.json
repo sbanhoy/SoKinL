@@ -1,0 +1,39 @@
+{
+  "_doc": "Measured music beds (ElevenLabs, internal use). Times are seconds AFTER trimming `offset` from the file start, so every track's drop lands at 8.0 s on a 120 BPM grid (beat 0.5 s, bar 2 s). loop = bar-aligned full-energy span that build-profile repeats or removes to fit the content. hit = the track's own cinematic hit (null = build-profile makes the dip + hit itself: -12 dB duck under the whisper line, impact SFX on the slam). energyEnd = where full energy stops. Measured with scripts/fit-beat-grid.py + a 0.5 s RMS profile on 2026-09-28.",
+  "default": "drive",
+  "tracks": {
+    "drive": {
+      "file": "raw-drive.mp3",
+      "mood": "hybrid electronic showreel: tension intro, big drop, glitchy drive, natural dip and hit",
+      "offset": 0,
+      "bpm": 119.9,
+      "drop": 8.02,
+      "loop": [14.02, 22.02],
+      "energyEnd": 22.5,
+      "hit": 24.02,
+      "end": 30.04
+    },
+    "cinematic": {
+      "file": "raw-cinematic.mp3",
+      "mood": "orchestral hybrid trailer: ticking strings, taiko drop, brass drive, long fade",
+      "offset": 0.732,
+      "bpm": 119.94,
+      "drop": 8.0,
+      "loop": [10.0, 22.0],
+      "energyEnd": 24.77,
+      "hit": null,
+      "end": 31.27
+    },
+    "minimal": {
+      "file": "raw-minimal.mp3",
+      "mood": "minimal modern electronic: clean kick, glassy plucks, calm and premium",
+      "offset": 8.012,
+      "bpm": 119.84,
+      "drop": 8.0,
+      "loop": [8.0, 16.0],
+      "energyEnd": 16.0,
+      "hit": null,
+      "end": 23.99
+    }
+  }
+}

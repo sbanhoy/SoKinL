@@ -1,0 +1,54 @@
+{
+  "title": "Chôm chôm vườn Quảng Ngãi chỉ 60.000/ kg",
+  "source": "data/facts.md",
+  "language": "vi",
+  "align": "estimate",
+  "scenes": [
+    {
+      "id": "s01",
+      "lines": [
+        {
+          "text": "Chôm chôm vườn Quảng Ngãi chỉ"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "lines": [
+        {
+          "text": "60.000/ kg"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "lines": [
+        {
+          "text": "video 30 giây"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "lines": [
+        {
+          "text": "giọng Nam hứng khởi"
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "lines": [
+        {
+          "text": "Chôm Chôm tươi sạch trồng tại vườn"
+        }
+      ],
+      "outro": false
+    }
+  ],
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Ngọc Huyền",
+    "tempo": 1
+  }
+}

@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+# cc-dsh-sync — đồng bộ model Command Code vào 2 profile DSH từ .agents/config/cc-routing.json
+#   - rebuild danh sách models của provider commandcode / commandcode-claude (nguồn: dsh_models)
+#   - đặt agent-default-model = provider commandcode / model routing.default
+#
+#   cc-dsh-sync            # áp dụng (idempotent, có backup .bak-cc-sync-<ts>)
+#   cc-dsh-sync --dry      # chỉ in ra sẽ đổi gì
+#
+# Sau khi chạy: mở lại DSH (hoặc chat mới) để profile mới có hiệu lực.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+exec python3 - "$ROOT" "$@" <<'PY'
+import json, os, re, shutil, sys, time
+
+root = sys.argv[1]
+dry = "--dry" in sys.argv
+routing = json.load(open(os.path.join(root, ".agents/config/cc-routing.json"), encoding="utf-8"))
+dsh_models = routing["dsh_models"]
+default = routing["default"]
+PROFILES = [os.path.expanduser(p) for p in routing.get("profiles", [
+    "~/.dsh/profiles/desktop/cordis.patch.yml",
+    "~/.dsh/profiles/web/cordis.patch.yml",
+])]
+
+def provider_of(mid):
+    return "commandcode-claude" if mid.startswith("claude-") else "commandcode"
+
+def build_models_block(provider):
+    items = []
+    for m in dsh_models:
+        if provider_of(m["id"]) != provider:
+            continue
+        items.append(
+            "          - id: \"%s\"\n"
+            "            name: %s\n"
+            "            contextWindow: %d\n"
+            "            maxTokens: 16384\n"
+            "            reasoningEfforts: false\n" % (m["id"], m["name"], m["ctx"])
+        )
+    return "        models:\n" + "".join(items)
+
+def rebuild_block(lines, provider):
+    """Thay toàn bộ danh sách models của provider block bằng bản canonical (giữ headers)."""
+    start = None
+    for i, l in enumerate(lines):
+        if re.match(r"^      %s:\s*$" % re.escape(provider), l):
+            start = i
+            break
+    if start is None:
+        return lines, False
+    end = start + 1
+    while end < len(lines) and not re.match(r"^      \S", lines[end]):
+        end += 1
+    body = lines[start:end]
+    cut = next((k for k, l in enumerate(body) if l.rstrip() == "        models:"), None)
+    if cut is None:
+        return lines, False
+    head = body[:cut]
+    new_body = head + [build_models_block(provider)]
+    if "".join(new_body) != "".join(body):
+        lines = lines[:start] + new_body + lines[end:]
+    return lines, True
+
+def set_default(lines, provider, model):
+    out, inside, hit = [], False, False
+    for l in lines:
+        if re.match(r"^- id: agent-default-model\s*$", l):
+            inside, hit = True, True
+            out.append(l); continue
+        if inside and re.match(r"^\S", l):
+            inside = False
+        if inside and re.match(r"^    provider:", l):
+            out.append("    provider: %s\n" % provider); continue
+        if inside and re.match(r"^    model:", l):
+            out.append("    model: %s\n" % model); continue
+        if inside and re.match(r"^    reasoningEffort:", l):
+            continue
+        out.append(l)
+    return out, hit
+
+for path in PROFILES:
+    if not os.path.exists(path):
+        print("SKIP (khong thay):", path); continue
+    src = open(path, encoding="utf-8").read()
+    lines = src.splitlines(True)
+    done = []
+    for provider in ("commandcode", "commandcode-claude"):
+        lines, ok = rebuild_block(lines, provider)
+        done.append("%s:%s" % (provider, "rebuilt" if ok else "MISSING"))
+    lines, ok = set_default(lines, "commandcode", default)
+    done.append("default:%s" % (default if ok else "KHONG SUA DUOC"))
+    new = "".join(lines)
+    tag = path.split("profiles/")[-1]
+    if dry:
+        print("[dry] %s | %s" % (tag, ", ".join(done)))
+        continue
+    if new != src:
+        bak = "%s.bak-cc-sync-%s" % (path, time.strftime("%Y%m%d-%H%M%S"))
+        shutil.copy2(path, bak)
+        open(path, "w", encoding="utf-8").write(new)
+        print("OK  %s | %s | bak=%s" % (tag, ", ".join(done), os.path.basename(bak)))
+    else:
+        print("--  %s | khong doi | %s" % (tag, ", ".join(done)))
+PY

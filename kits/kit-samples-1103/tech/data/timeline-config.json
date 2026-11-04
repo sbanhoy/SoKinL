@@ -1,0 +1,33 @@
+{
+  "duration": 28,
+  "fps": 30,
+  "tempo": 1.12,
+  "kick": [
+    [
+      8,
+      20
+    ],
+    [
+      24,
+      36
+    ]
+  ],
+  "drops": [
+    24
+  ],
+  "anchors": {
+    "s02-queue": {
+      "scene": {
+        "beat": 10
+      }
+    },
+    "s03-speed": {
+      "scene": {
+        "beat": 24
+      }
+    }
+  },
+  "outroBed": null,
+  "musicDb": -4,
+  "segPost": 0.4
+}

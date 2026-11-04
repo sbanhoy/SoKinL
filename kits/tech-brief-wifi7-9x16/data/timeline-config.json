@@ -1,0 +1,28 @@
+{
+ "duration": 86,
+ "fps": 30,
+ "tempo": 1.12,
+ "kick": [
+  [
+   16,
+   44
+  ],
+  [
+   48,
+   140
+  ]
+ ],
+ "drops": [
+  48
+ ],
+ "anchors": {
+  "s04-numbers": {
+   "scene": {
+    "beat": 49
+   }
+  }
+ },
+ "outroBed": null,
+ "musicDb": -3,
+ "segPost": 0.4
+}

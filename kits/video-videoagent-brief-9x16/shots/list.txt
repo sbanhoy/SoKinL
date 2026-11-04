@@ -1,0 +1,7 @@
+file '/Users/luongthanhvanlong/Documents/VScode/Content Creater/video-videoagent-brief-9x16/shots/s01.mp4'
+file '/Users/luongthanhvanlong/Documents/VScode/Content Creater/video-videoagent-brief-9x16/shots/s02.mp4'
+file '/Users/luongthanhvanlong/Documents/VScode/Content Creater/video-videoagent-brief-9x16/shots/s03.mp4'
+file '/Users/luongthanhvanlong/Documents/VScode/Content Creater/video-videoagent-brief-9x16/shots/s04.mp4'
+file '/Users/luongthanhvanlong/Documents/VScode/Content Creater/video-videoagent-brief-9x16/shots/s05.mp4'
+file '/Users/luongthanhvanlong/Documents/VScode/Content Creater/video-videoagent-brief-9x16/shots/s06.mp4'
+file '/Users/luongthanhvanlong/Documents/VScode/Content Creater/video-videoagent-brief-9x16/shots/s07.mp4'

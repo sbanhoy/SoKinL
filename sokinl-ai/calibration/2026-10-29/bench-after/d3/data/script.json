@@ -1,0 +1,76 @@
+{
+  "title": "Bẫy trả 5% thẻ tín dụng",
+  "source": "data/facts.md",
+  "editorial_core": {
+    "target_audience": "Người dùng trẻ sử dụng thẻ tín dụng",
+    "pain_or_curiosity": "Tưởng trả 5% là nhẹ gánh nhưng nợ gốc không giảm",
+    "core_message": "Trả tối thiểu 5% kích hoạt bẫy lãi suất tàn khốc"
+  },
+  "hook_selection": {
+    "hook_candidates": [
+      {
+        "angle": "pain_or_mistake",
+        "text": "Trả thẻ 5% mỗi tháng là dâng tiền cho ngân hàng."
+      },
+      {
+        "angle": "result_or_stat",
+        "text": "Trả 5% thẻ tín dụng khiến nợ gốc không giảm."
+      },
+      {
+        "angle": "curiosity_question",
+        "text": "Sao trả 5% thẻ mà nợ cứ tăng mãi?"
+      }
+    ],
+    "selected_hook": "Trả thẻ 5% mỗi tháng là dâng tiền cho ngân hàng.",
+    "selection_reason": "Đánh trúng sai lầm trực diện của người dùng"
+  },
+  "language": "vi",
+  "align": "estimate",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Hải Đăng"
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "voiceover": "Trả năm phần trăm thẻ tín dụng là tự hại ví.",
+      "on_screen_text": "Bẫy trả 5% thẻ",
+      "lines": [
+        {
+          "text": "Trả năm phần trăm thẻ tín dụng là tự hại ví."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "voiceover": "Khoản năm phần trăm chỉ đủ trả lãi, gốc giữ nguyên.",
+      "on_screen_text": "Gốc đứng yên, lãi tăng",
+      "lines": [
+        {
+          "text": "Khoản năm phần trăm chỉ đủ trả lãi, gốc giữ nguyên."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "voiceover": "Mỗi tháng trả năm phần trăm là nuôi nợ phình to.",
+      "on_screen_text": "Nợ gốc không hề giảm",
+      "lines": [
+        {
+          "text": "Mỗi tháng trả năm phần trăm là nuôi nợ phình to."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "voiceover": "Hãy thanh toán toàn bộ, đừng chọn năm phần trăm. Lưu nhé.",
+      "on_screen_text": "Trả sạch nợ, lưu video",
+      "lines": [
+        {
+          "text": "Hãy thanh toán toàn bộ, đừng chọn năm phần trăm. Lưu nhé."
+        }
+      ],
+      "outro": true
+    }
+  ]
+}

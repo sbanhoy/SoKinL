@@ -1,0 +1,49 @@
+{
+  "type": "result",
+  "subtype": "success",
+  "duration_ms": 581257,
+  "duration_api_ms": 244530,
+  "is_error": false,
+  "num_turns": 51,
+  "result": "{\n  \"status\": \"done\",\n  \"summary\": \"Root cause: session tg:7892492185 bị kill giữa turn (house timeout 150s) nên mọi lần resume DSH tiếp tục việc cũ thay vì trả lời → timeout lặp lại. Đã sửa bridge: kill cả cây child khi SIGTERM/timeout, timeout 120s (< house 150s), tự reset mapping session khi timeout, release lock đúng (process.exit trong try từng bỏ qua finally), thêm --self-check; house log rõ key/code/stderr. Đã reset session độc và restart house (pid 52708). Bằng chứng: self-check PASS 4.8s; giả lập telegram provider=dsh 53s trả lời thật; API live 200/dsh; public 302; 0 orphan, 0 lock leak.\",\n  \"files_written\": [\n    \".agents/bin/dsh-chat\",\n    \"sokinl-house/server/chat.mjs\",\n    \".agents/state/dsh-chat-sessions.json\"\n  ],\n  \"qc\": [\n    {\n      \"check\": \"node --check sokinl-house/server/chat.mjs\",\n      \"result\": \"pass\",\n      \"evidence\": \"chat.mjs OK\"\n    },\n    {\n      \"check\": \"node --check sokinl-house/server/telegram.mjs\",\n      \"result\": \"pass\",\n      \"evidence\": \"telegram.mjs OK (không sửa nội dung)\"\n    },\n    {\n      \"check\": \"node --check .agents/bin/dsh-chat\",\n      \"result\": \"pass\",\n      \"evidence\": \"dsh-chat OK\"\n    },\n    {\n      \"check\": \"node .agents/bin/dsh-chat --self-check\",\n      \"result\": \"pass\",\n      \"evidence\": \"PASS (4788ms) 'Pong 🏓 em đây, sẵn sàng...' exit=0; nhánh FAIL cũng đúng (DSH_BIN sai → FAIL exit=1)\"\n    },\n    {\n      \"check\": \"curl -s -m 5 -o /dev/null -w '%{http_code}' http://127.0.0.1:7787/\",\n      \"result\": \"pass\",\n      \"evidence\": \"code=302; public https://house.kimminso.com/ cũng 302; tunnel pid 59302 running\"\n    },\n    {\n      \"check\": \"Giả lập Telegram inbound qua handleChatRequest(source=telegram)\",\n      \"result\": \"pass\",\n      \"evidence\": \"status=200 provider=dsh latency=53089ms, reply thật (không phải câu fallback)\"\n    },\n    {\n      \"check\": \"POST /api/chat trên server đã restart\",\n      \"result\": \"pass\",\n      \"evidence\": \"HTTP 200, provider=dsh, fallback=false, latency=89106ms, reply thật\"\n    },\n    {\n      \"check\": \"Key từng lỗi tg:7892492185 sau reset\",\n      \"result\": \"pass\",\n      \"evidence\": \"reply thật 72s, exit=0, lock released OK, 0 process DSH mồ côi\"\n    },\n    {\n      \"check\": \"SIGTERM bridge giữa turn\",\n      \"result\": \"pass\",\n      \"evidence\": \"bridge=51888 child=51890 → 'child gone (no orphan)'\"\n    },\n    {\n      \"check\": \"Log lỗi bridge có nguyên nhân (giả lập DSH_CHAT_BIN sai)\",\n      \"result\": \"pass\",\n      \"evidence\": \"[handleChatRequest:dsh_bridge_fail] Error: key=tg:logtest code=ENOENT spawn /nonexistent/dsh-chat ENOENT\"\n    }\n  ],\n  \"next\": \"Anh Long gửi 1 tin Telegram thật tới @DSH_KimMinSo_bot (chat riêng) để xác nhận end-to-end; nếu cần tác vụ chat dài >120s thì nâng timeout bridge/house tương ứng.\",\n  \"risks\": [\n    \"Turn DSH >120s sẽ bị cắt và reset session (mất mạch hội thoại) để tránh treo lặp; có thể nâng timeout nếu cần.\",\n    \"Session cũ session-97e051a1 còn trên đĩa với turn dở (đã bỏ mapping, không còn được resume).\",\n    \"Còn ~10 thư mục lock dead-pid trong .agents/.locks (ngoài write_scope); tự dọn khi key đó dùng lại, không chặn.\",\n    \"Hai file do turn bị ngắt trước đó tạo ra chưa review: sokinl-house/README-TELEGRAM-FILES.md, sokinl-house/scripts/test-telegram-document-flow.mjs.\",\n    \"Chat hợp lệ vẫn mất 50–90s vì DSH dùng tool ngay cả với prompt ngắn.\"\n  ],\n  \"assumptions\": [\n    \"Interface thật của bridge là `ask <key> [message]` (task ghi --key/--message không đúng).\",\n    \"Log lỗi house chuẩn là <SOKINL_RUNTIME_DIR>/error.log = ~/Library/Application Support/sokinl-house/data/error.log, không phải sokinl-house/data.\",\n    \"Giữ timeout bridge 120s và house 150s; chỉ reset session khi timeout.\",\n    \"Không xoá file/session do turn bị ngắt tạo ra, chỉ bỏ mapping để không resume.\"\n  ],\n  \"needs_user\": [\n    \"Gửi 1 tin Telegram thật cho @DSH_KimMinSo_bot để verify cuối (worker không tự gửi).\",\n    \"Quyết định giữ hay xoá README-TELEGRAM-FILES.md và scripts/test-telegram-document-flow.mjs do turn bị ngắt tạo.\"\n  ]\n}",
+  "stop_reason": "end_turn",
+  "total_cost_usd": 0,
+  "total_credits": 0,
+  "usage": {
+    "input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 0,
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "request_id": "14d0192b-92f2-407f-9816-25339161c566",
+    "context_usage_ratio": 0.097258
+  },
+  "modelUsage": {
+    "dfmodel": {
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0,
+      "contextWindow": 0,
+      "maxOutputTokens": 0,
+      "credits": 0
+    }
+  },
+  "permission_denials": [],
+  "fast_mode_state": "off",
+  "uuid": "362ce6aa-dd1d-47a9-9b45-717a8f893022",
+  "session_id": "22b632b5-279c-48b2-9329-9b6d124a68af"
+}

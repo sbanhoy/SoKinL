@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!--
+  agentvid-motion-farm-market composition (9:16). Look = styles/<style>.css picked by new-project --style.
+  Do not write scenes here: describe them in data/storyboard.json. build-timeline.mjs injects TIMING, BRAND and STORYBOARD;
+  scripts/ingest-raw-media.py sets the clip length on <video id="clip"> (or removes it when there is no video).
+-->
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <title>Farm market</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="scenes.css">
+    <link rel="stylesheet" href="layout.css">
+    <link rel="stylesheet" href="farm.css">
+    <link rel="stylesheet" href="styles/kraft.css">
+  </head>
+  <body class="style-kraft">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="14.7" data-width="1080" data-height="1920" style="width: 1080px; height: 1920px">
+      <div id="paper" class="layer"></div>
+      <!-- the customer's hero clip (assets/media/clip.mp4 from ingest-raw-media.py); hook + label scenes are transparent over it -->
+      <video id="clip" class="layer" src="assets/media/clip.mp4" data-start="0" data-duration="8" data-track-index="2" muted playsinline></video>
+      <div id="shake" class="layer"><div id="pulse" class="layer"><div id="stage" class="layer"></div></div></div>
+      <div id="mascot"></div><!-- the shared ink-paper runtime expects it; farm styles hide it -->
+      <div id="captions" class="layer"></div>
+      <div id="sig"><div class="sig-txt"></div></div>
+      <div id="flash" class="layer"></div>
+      <div id="fade" class="layer"></div>
+      <audio id="mix" src="assets/audio/mix.m4a" data-start="0" data-duration="14.7" data-track-index="10" data-volume="1"></audio>
+    </div>
+
+    <script>/*TIMING:BEGIN*/window.TIMING={"duration":14.7,"fps":30,"language":"vi","aspect":{"width":1080,"height":1920,"safe":{"top":220,"right":130,"bottom":420,"left":60},"captions":{"maxWords":5,"maxChars":36,"bottom":440,"width":900,"fontSize":52,"noOrphan":true}},"beat0":0,"beatLen":0.5,"kick":[[4,29]],"drops":[],"outroBeat":24,"scenes":{"s01":{"start":0,"end":2.5,"outro":false,"lines":[{"on":0.05,"off":2.237,"words":[["mua",0.05,0.214],["mật",0.229,0.393],["ong",0.408,0.572],["dính",0.586,0.784],["toàn",0.801,0.998],["nước",1.015,1.213],["đường",1.23,1.493],["phí",1.831,1.994],["tiền",2.009,2.237]]}]},"s02":{"start":2.5,"end":5.5,"outro":false,"lines":[{"on":2.7,"off":4.841,"words":[["mật",2.7,2.873],["ong",2.888,3.061],["rừng",3.076,3.284],["đặc",3.302,3.476],["quánh",3.491,3.768],["lật",4.061,4.202],["ngược",4.214,4.411],["không",4.429,4.626],["chảy",4.643,4.841]]}]},"s03":{"start":5.5,"end":8.5,"outro":false,"lines":[{"on":5.7,"off":7.865,"words":[["thơm",5.7,5.894],["mùi",5.911,6.073],["hoa",6.087,6.248],["rừng",6.263,6.457],["tự",6.474,6.603],["nhiên",6.614,6.873],["vị",7.31,7.427],["ngọt",7.438,7.614],["thanh",7.63,7.865]]}]},"s04":{"start":8.5,"end":12,"outro":false,"lines":[{"on":8.7,"off":11.348,"words":[["nhà",8.7,8.856],["tự",8.869,8.994],["khai",9.005,9.192],["thác",9.208,9.396],["trực",9.412,9.599],["tiếp",9.615,9.834],["chuẩn",10.177,10.39],["xịn",10.409,10.56],["một",10.574,10.725],["trăm",10.739,10.921],["phần",10.937,11.119],["trăm",11.135,11.348]]}]},"s05":{"start":12,"end":14.7,"outro":false,"lines":[{"on":12.2,"off":14.251,"words":[["cần",12.2,12.342],["mật",12.354,12.497],["ong",12.509,12.651],["rừng",12.663,12.834],["nguyên",12.849,13.076],["chất",13.096,13.295],["nhắn",13.586,13.797],["đặt",13.815,13.99],["ngay",14.005,14.251]]}]}},"captions":[{"start":0,"end":2.62,"words":[["Mua",0.05],["mật",0.229],["ong",0.408],["dính",0.586],["toàn",0.801],["nước",1.015],["đường,",1.23],["phí",1.831],["tiền.",2.009]]},{"start":2.58,"end":4.021,"words":[["Mật",2.7],["ong",2.888],["rừng",3.076],["đặc",3.302],["quánh,",3.491]]},{"start":3.941,"end":5.241,"words":[["lật",4.061],["ngược",4.214],["không",4.429],["chảy.",4.643]]},{"start":5.58,"end":7.27,"words":[["Thơm",5.7],["mùi",5.911],["hoa",6.087],["rừng",6.263],["tự",6.474],["nhiên,",6.614]]},{"start":7.19,"end":8.265,"words":[["vị",7.31],["ngọt",7.438],["thanh.",7.63]]},{"start":8.58,"end":10.137,"words":[["Nhà",8.7],["tự",8.869],["khai",9.005],["thác",9.208],["trực",9.412],["tiếp,",9.615]]},{"start":10.057,"end":11.748,"words":[["chuẩn",10.177],["xịn",10.409],["một",10.574],["trăm",10.739],["phần",10.937],["trăm.",11.135]]},{"start":12.08,"end":13.546,"words":[["Cần",12.2],["mật",12.354],["ong",12.509],["rừng",12.663],["nguyên",12.849],["chất,",13.096]]},{"start":13.466,"end":14.651,"words":[["nhắn",13.586],["đặt",13.815],["ngay.",14.005]]}],"sfx":[]};/*TIMING:END*/</script>
+    <script>/*BRAND:BEGIN*/window.BRAND={"name":"SoKinL AI","slug":"sokinl-ai","signature":"SoKinL AI","signatureAt":1,"tagline":"Làm video từ những gì bạn có.","hudLabel":"SOKINL AI","outroLine":"","url":"editor.kimminso.com","logo":"assets/brand/logo-dark-bg.png","logoOnLight":"assets/brand/logo-light-bg.png","logoMark":"assets/brand/logo-mark.png","colors":{"primary":"#b5530f","secondary":"#e8a317","accent":"#c0392b"}};/*BRAND:END*/</script>
+    <script>/*STORYBOARD:BEGIN*/window.STORYBOARD={"scenes":[{"id":"s01","type":"hook","lines":[{"text":"Mật ong giả, mất tiền oan"}],"audioDuration":2.56,"sceneDuration":3.06,"duration":3.06},{"id":"s02","type":"label","top":"MẬT ONG RỪNG CHUẨN","title":"Đặc quánh, không chảy","bottom":"","audioDuration":2.87,"sceneDuration":3.37,"duration":3.37},{"id":"s03","type":"tips","title":"Chất lượng","card":{"label":"Đặc tính","items":[{"text":"Thơm hoa rừng, ngọt thanh"}]},"audioDuration":2.9,"sceneDuration":3.4,"duration":3.4},{"id":"s04","type":"tips","title":"Cách dùng","card":{"label":"Gọn và dễ","items":[{"text":"Nhà tự khai thác 100%"}]},"audioDuration":3.38,"sceneDuration":3.88,"duration":3.88},{"id":"s05","type":"tips","title":"Liên hệ","card":{"label":"","items":[{"text":"Nhắn đặt mật rừng ngay"}]},"audioDuration":2.77,"sceneDuration":3.27,"duration":3.27}]};/*STORYBOARD:END*/</script>
+    <script src="runtime/motion-runtime.js"></script>
+    <script src="runtime/karaoke-captions.js"></script>
+    <script src="runtime/brand-signature.js"></script>
+    <script src="runtime/scene-registry.js"></script>
+    <script src="scenes/ink-dom.js"></script>
+    <script src="scenes/ink-scenes.js"></script>
+    <script src="scenes/ink-cards.js"></script>
+    <script src="scenes/ink-main.js"></script>
+    <script src="scenes/farm-scenes.js"></script>
+    <script>
+      (() => {
+        document.documentElement.lang = window.TIMING.language || "vi";
+        const kit = MotionKit.create(window.TIMING);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = kit.tl; // explicit registration: hyperframes lint checks this file
+        InkTheme.build(kit, {
+          // the label opens over the still-running clip, so it cuts in; every other scene uses a paper move.
+          // Transitions and the exit live in scenes/farm-scenes.js so the look (styles/*.css) stays CSS-only.
+          pickTransition: FarmScenes.pickTransition,
+          transitions: FarmScenes.transitions,
+          outro: FarmScenes.outro,
+        });
+      })();
+    </script>
+  </body>
+</html>

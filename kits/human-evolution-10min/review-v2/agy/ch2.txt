@@ -1,0 +1,38 @@
+```json
+{
+  "hinh_anh": 6,
+  "nhip": 6,
+  "chu_caption": 5,
+  "am_thanh": 6,
+  "ke_chuyen": 7,
+  "chuyen_nghiep": 6,
+  "uu_diem": [
+    "Giây 00-05: Lựa chọn tư liệu giải phẫu học (mảnh xương hóa thạch thực tế và khung chậu phục dựng) rất trực quan, khớp chính xác với lời bình về giải phẫu học của Lucy.",
+    "Giây 14-18: Tư liệu quét 3D photogrammetry dấu chân Laetoli (chia đôi màn hình đối chiếu ảnh chụp thực địa và bản đồ độ cao kèm ký hiệu khoa học A2, A3, A4) mang tính hàn lâm và chuẩn phong cách tài liệu Discovery.",
+    "Giây 18-23: Hình ảnh cận cảnh hai dấu chân hóa thạch trên nền đá xám có độ tương phản tốt, tạo được sức nặng thị giác cho kết luận 'bằng chứng chắc nhất cho việc đi hai chân'."
+  ],
+  "nhuoc_diem": [
+    "Giây 08-14: Cảnh bãi đá thảo nguyên Tanzania bị out-focus, độ phân giải thấp, mờ nhòe và bị giữ tĩnh gần 6 giây mà không có chuyển động hay điểm nhấn thị giác, gây cảm giác 'chết hình'.",
+    "Giây 05-08: Góc chụp phục dựng của Lucy lấy cận vào vùng nách và ngực khá lúng túng, chưa lột tả được tư thế đứng thẳng hai chân hoặc sự tương phản giữa cánh tay leo trèo và đôi chân.",
+    "Giây 00-23 (Toàn clip): Phong cách chữ caption nhảy màu karaoke theo từng từ kiểu TikTok/Shorts làm mất đi tính trang nghiêm, điện ảnh của một phim tài liệu chuẩn truyền hình."
+  ],
+  "loi_nghiem_trong": [
+    {
+      "loi": "Cảnh bãi đá thảo nguyên tại giây 08-14 chất lượng hình ảnh quá mờ (low-res/out-of-focus) và kéo dài gần 6 giây khiến video trông như sản phẩm render lỗi hoặc tư liệu nhặt vội.",
+      "muc_do": 4
+    },
+    {
+      "loi": "Lỗi biên tập phụ đề cẩu thả: Tên địa danh riêng viết thường ('tanzania'), số hiển thị dưới dạng chữ phát âm thô của script TTS ('ba phẩy bảy', 'hai mươi bốn mét') và thiếu toàn bộ dấu câu ngắt ý.",
+      "muc_do": 3
+    }
+  ],
+  "goi_y": [
+    "Cảnh bãi đá (giây 08-14): Thay ảnh mờ hiện tại bằng thước phim tư liệu sắc nét hoặc ảnh phong cảnh chất lượng cao áp dụng hiệu ứng camera 2.5D parallax, có thể vẽ thêm animation đường mũi tên/dấu chân tiến về phía trước để dẫn mạch.",
+    "Toàn clip (Subtitle): Loại bỏ hiệu ứng karaoke nhấp nháy; chuyển sang subtitle tĩnh 1-2 dòng thanh lịch chuẩn truyền hình, viết hoa danh từ riêng ('Tanzania'), đổi cách hiển thị số ('3,7 triệu năm', '24 mét').",
+    "Cảnh mô hình Lucy (giây 05-08): Chọn góc ảnh toàn thân thể hiện rõ tư thế đứng thẳng hoặc cận cảnh bàn tay cong bám cành cây để minh hoạ trực tiếp cho lời dẫn 'nó vẫn leo dù đã đứng thẳng'.",
+    "Âm thanh & Foley (giây 14-23): Bổ sung Sound FX môi trường (tiếng gió rít thảo nguyên khô cằn, tiếng bước chân giẫm tro bụi) và một tiếng sub-bass trầm khi xuất hiện dấu chân 24m để tăng độ xúc động và kịch tính.",
+    "Đồ hoạ HUD & Nhịp nối (giây 00-02 và 07-09): Làm nét hoặc xóa dòng chữ thứ ba bị mờ tịt dưới 'ETHIOPIA - TANZANIA'; đồng thời thêm một khoảng lặng 0.5s giữa câu chuyện về cơ thể Lucy và bước chuyển sang dấu chân Laetoli thay vì đọc dính liền tù tì."
+  ],
+  "cam_xuc": "Khán giả bị lôi cuốn bởi những bằng chứng khảo cổ rất đắt giá và thông tin khoa học thuyết phục, nhưng nhanh chóng bị tụt cảm xúc vì phụ đề kiểu 'TikTok nhấp nháy' và một cảnh bãi đất mờ nhòe kéo dài đơ cứng giữa chừng."
+}
+```

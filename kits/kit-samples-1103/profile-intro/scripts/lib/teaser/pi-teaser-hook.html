@@ -1,0 +1,88 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        /* Teaser scene 1 (0 to the music drop, 4 s, 1080x1920): the tools pile up, shiver, fold into one brush line that
+           writes the tagline. Safe box: x 60..950, y 220..1500. */
+        #pi-teaser-hook { position: absolute; inset: 0; overflow: hidden; background: var(--bg); color: var(--fg); }
+        #pi-teaser-hook .kicker { position: absolute; left: 60px; top: 236px; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 56px; white-space: nowrap; }
+        #pi-teaser-hook .tray { position: absolute; left: 60px; top: 340px; width: 890px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 26px 20px; }
+        #pi-teaser-hook .chip { font-family: var(--mono); font-weight: 700; font-size: 34px; line-height: 1; padding: 12px 24px; border: 4px dashed var(--fg); background: color-mix(in srgb, var(--surface) 78%, transparent); white-space: nowrap; }
+        #pi-teaser-hook .word { position: absolute; left: 60px; top: 760px; font-family: var(--sans); font-weight: 900; font-size: 150px; line-height: 1.05; letter-spacing: -0.03em; white-space: nowrap; }
+        #pi-teaser-hook .brush { position: absolute; left: 60px; top: 960px; width: 890px; height: 14px; background: var(--accent); transform-origin: 0 50%; border-radius: 7px; }
+        #pi-teaser-hook .tag { position: absolute; left: 60px; right: 130px; top: 1010px; display: flex; flex-direction: column; }
+        #pi-teaser-hook .tag .mask { display: block; overflow: hidden; padding: 12px 6px 14px; margin-top: -12px; }
+        #pi-teaser-hook .tag .w { display: block; font-family: var(--serif); font-weight: 700; font-size: 112px; line-height: 1.08; letter-spacing: -0.02em; white-space: nowrap; }
+        #pi-teaser-hook .tag .w.it { font-style: italic; font-weight: 500; color: var(--accent-text); }
+      </style>
+
+      <div id="pi-teaser-hook" data-composition-id="pi-teaser-hook" data-width="1080" data-height="1920">
+        <div class="kicker"></div>
+        <div class="tray"></div>
+        <div class="word"></div>
+        <div class="brush"></div>
+        <div class="tag"></div>
+      </div>
+
+      <script>
+        (() => {
+          const root = document.getElementById("pi-teaser-hook");
+          const q = (s) => root.querySelector(s);
+          const qa = (s) => Array.from(root.querySelectorAll(s));
+          const d = PI.profile().open || {};
+          const rnd = PI.rnd(20261004);
+          const D = Math.max(3.5, PI.slot("teaser-hook").duration || 4);
+
+          q(".kicker").textContent = d.kicker || "";
+          PI.fit(q(".kicker"), { base: 56, min: 36, maxWidth: 890, weight: 500, fontVar: "--serif" });
+          q(".word").textContent = d.word || "";
+          PI.fit(q(".word"), { base: 150, maxWidth: 890, texts: [d.word] });
+          const chips = (d.tools || []).slice(0, 12).map((t) => {
+            const c = document.createElement("div");
+            c.className = "chip"; c.textContent = t;
+            c.style.rotate = `${((rnd() - 0.5) * 7).toFixed(2)}deg`;
+            c.style.marginLeft = `${Math.round(rnd() * 24)}px`;
+            q(".tray").appendChild(c);
+            return c;
+          });
+          const parts = (d.tagline || []).slice(0, 3);
+          parts.forEach((t, i) => {
+            const m = document.createElement("span");
+            m.className = "mask";
+            const w = document.createElement("span");
+            w.className = `w${i === parts.length - 1 && parts.length > 1 ? " it" : ""}`;
+            w.textContent = t;
+            m.appendChild(w);
+            q(".tag").appendChild(m);
+          });
+          PI.fit(qa(".tag .w"), { base: 112, maxWidth: 890, weight: 700, fontVar: "--serif" });
+
+          const tl = gsap.timeline({ paused: true });
+          const fold = 1.7;                                   // the moment the tools collapse
+          tl.fromTo(q(".kicker"), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.1);
+          chips.forEach((c, i) => {
+            tl.fromTo(c, { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.7)" }, 0.2 + i * 0.07);
+            tl.to(c, { x: "+=5", duration: 0.05, yoyo: true, repeat: 5, ease: "none" }, fold - 0.35);
+            tl.to(c, {
+              x: () => 60 + 40 - (60 + c.offsetLeft + c.offsetWidth / 2),
+              y: () => 967 - (340 + c.offsetTop + c.offsetHeight / 2),
+              scale: 0.15, duration: 0.45, ease: "power3.in", immediateRender: false,
+            }, fold + i * 0.025);
+            tl.to(c, { opacity: 0, duration: 0.25, ease: "power2.in", immediateRender: false }, fold + i * 0.025 + 0.05);   // gone before it shrinks to an unreadable speck
+          });
+          tl.fromTo(q(".word"), { scale: 1.35, opacity: 0, transformOrigin: "0 50%" }, { scale: 1, opacity: 1, duration: 0.3, ease: "expo.out" }, 0.9);
+          tl.to(q(".word"), { opacity: 0, y: -30, duration: 0.25, ease: "power2.in" }, fold - 0.05);
+          tl.fromTo(q(".brush"), { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "expo.out" }, fold + 0.25);
+          qa(".tag .w").forEach((w, i) => {
+            tl.set(w, { autoAlpha: 0 }, 0);
+            tl.set(w, { autoAlpha: 1 }, fold + 0.55 + i * 0.5);
+            tl.fromTo(w, { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "expo.out", immediateRender: false }, fold + 0.55 + i * 0.5);
+          });
+          window.__timelines["pi-teaser-hook"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

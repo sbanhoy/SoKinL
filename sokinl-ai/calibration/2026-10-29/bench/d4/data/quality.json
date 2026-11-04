@@ -1,0 +1,14 @@
+{
+  "mode": "auto-draft",
+  "selected_kit": "tech",
+  "engine": "ollama-llm",
+  "editorial_core": {
+    "target_audience": "Các nhà sáng tạo nội dung, YouTuber, hoặc editor video",
+    "pain_or_curiosity": "Sự mâu thuẫn giữa hiệu năng cao và tính ổn định/tiết kiệm điện khi dựng video",
+    "core_message": "Kiến trúc chip M4 đồng nhất giúp cân mọi tác vụ nặng hiệu quả và bền bỉ"
+  },
+  "selected_hook": "Tiết kiệm điện mà cấu hình lại khủng cỡ này?",
+  "word_rate_status": "passed (<= 12 words/scene, 2.5–3 wps)",
+  "text_overflow_status": "passed (<= 7 words, < 40 chars/scene)",
+  "note": "Bản nháp có giải thích khoa học từ LLM (ollama-llm), hook 3 góc, tách voiceover vs on_screen_text."
+}

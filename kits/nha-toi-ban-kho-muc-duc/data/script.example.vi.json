@@ -1,0 +1,94 @@
+{
+  "title": "Chanh vàng ngâm mật ong rừng",
+  "source": "data/facts.md",
+  "language": "vi",
+  "align": "auto",
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "lines": [
+        {
+          "text": "Trời trở gió, cổ họng rát khan?"
+        },
+        {
+          "text": "Pha ngay một thìa chanh mật ong nhà vườn."
+        }
+      ]
+    },
+    {
+      "id": "s02-intro",
+      "lines": [
+        {
+          "text": "Chanh vàng ngâm mật ong rừng và gừng sẻ."
+        },
+        {
+          "text": "Chị em vườn làm tay từng hũ."
+        }
+      ]
+    },
+    {
+      "id": "s03-chanh",
+      "lines": [
+        {
+          "text": "Chanh vàng hái ngay tại vườn, trồng tự nhiên không hoá chất."
+        },
+        {
+          "text": "Vỏ dày thơm, tép mọng chua thanh."
+        }
+      ]
+    },
+    {
+      "id": "s04-mat-ong",
+      "lines": [
+        {
+          "text": "Mật ong khai thác từ rừng tự nhiên."
+        },
+        {
+          "text": "Ngọt đượm, chua nhẹ rất riêng."
+        }
+      ]
+    },
+    {
+      "id": "s05-gung",
+      "lines": [
+        {
+          "text": "Thêm gừng sẻ vườn nhà, cay nồng, ấm bụng."
+        }
+      ]
+    },
+    {
+      "id": "s06-cach-dung",
+      "lines": [
+        {
+          "text": "Mỗi sáng, múc một hai thìa, pha cốc nước ấm."
+        },
+        {
+          "text": "Nhâm nhi là cổ dịu hẳn, người ấm sực."
+        }
+      ]
+    },
+    {
+      "id": "s07-bao-quan",
+      "lines": [
+        {
+          "text": "Nhớ dùng thìa khô sạch."
+        },
+        {
+          "text": "Mở nắp rồi thì cất ngăn mát tủ lạnh nhé."
+        }
+      ]
+    },
+    {
+      "id": "s08-offer",
+      "outro": true,
+      "lines": [
+        {
+          "text": "Hũ một lít, giá bốn trăm năm mươi nghìn."
+        },
+        {
+          "text": "Nhắn vườn ngay để giữ một hũ cho cả nhà!"
+        }
+      ]
+    }
+  ]
+}

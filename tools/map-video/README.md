@@ -1,0 +1,76 @@
+# map-video — video bản đồ tuyến 9:16 (look "dark neon", học từ Reelcrew)
+
+Nhận **danh sách ga/điểm dừng** (tên + toạ độ + km) hoặc **waypoints**, trả về **MP4 720×1280 30fps**
+có: bản đồ tối không nhãn, tuyến neon phát sáng vẽ dần, ga sáng theo tiến trình, nhãn ga, HUD
+`GA 4/12 · 4,4 KM · ≈ 8 PHÚT`, ảnh hook AI 2–3s có dòng disclosure, nhạc nền −14 LUFS.
+
+## Chạy
+
+```bash
+node tools/map-video/build.mjs --config out/map-video/metro-2a/project.json
+node tools/map-video/build.mjs --config … --from 330 --to 420 --no-encode   # dựng thử một đoạn
+node tools/map-video/build.mjs --config … --no-render                       # chỉ QC lại mp4 có sẵn
+```
+
+| Cờ | Việc |
+|---|---|
+| `--config` | file project JSON (bắt buộc) |
+| `--from/--to` | chỉ dựng khoảng frame (để audit nhanh, không encode) |
+| `--no-encode` | dựng frame, không ghép MP4 |
+| `--no-render` | không dựng frame, chỉ QC |
+| `--audio` | file nhạc/tiếng (mặc định: không tiếng) |
+
+Ra: `out/map-video/<id>/` → `metro-2a.mp4`, `frames/`, `qc.json`, `work/page.html`.
+
+## Project JSON
+
+```jsonc
+{
+  "id": "metro-2a",
+  "title": { "kicker": "TUYẾN METRO 2A", "line1": "CÁT LINH", "line2": "YÊN NGHĨA" },
+  "duration": 36, "fps": 30,
+  "travel": { "start": 3.9, "end": 31.4 },      // giây bắt đầu/kết thúc chạy tuyến
+  "minutes": 23,                                 // tổng thời gian thực của tuyến
+  "zoomStart": 12.3, "zoomFollow": 13.95, "zoomOut": 0.45,
+  "hook": { "image": "assets/hook-02.jpg", "seconds": 2.8,
+            "disclosure": "VIDEO DEMO · ẢNH TẠO BẰNG AI" },
+  "credit": "Bản đồ © OpenStreetMap contributors",
+  "route": { "corridor": [[lon,lat], …] },       // hoặc { "waypoints": [[lon,lat], …] } → OSRM
+  "stations": [ { "name": "Cát Linh", "km": 0, "coord": [105.8273,21.0291] }, … ]
+}
+```
+
+- `stations[].km` bắt buộc nếu muốn HUD/nhãn đúng thứ tự; không có `km` thì chia đều.
+- Không có `coord` thì suy ra từ `km` trên tuyến.
+- `route.waypoints` gọi OSRM công khai (driving/foot) — cần mạng.
+- `route.corridor` dùng tuyến dựng sẵn (không cần mạng) — dùng cho tuyến cố định như metro 2A.
+
+## Bộ màu
+
+`presets/style-dark.js` = style OpenFreeMap "liberty" đã biến đổi offline: bỏ 25 layer nhãn, bỏ raster
+và building-3d, đổi màu theo bảng đo từ video tham chiếu (nền `#0c0e11`, nước `#0a1b2d`,
+đường 3 cấp `#33414f/#232e3a/#161d26`, toà nhà `#0a0d12` không viền), thu độ dày đường ×0,72.
+
+Muốn bảng màu giấy kem: chép `style-dark.js` → `style-paper.js`, đổi 4 màu gốc, thêm preset vào template.
+
+## QC tự động (qc.json)
+
+`duration` · `w/h` · `fps` · `bitrate` · `lufs` · `truePeak` · `blackSegments` · `durationOk` · `loudOk`.
+Ngưỡng đạt: duration ±0,15s · |LUFS + 14| ≤ 1,0 · không có đoạn đen > 0,4s.
+
+## Điều kiện máy
+
+- Chrome (`/Applications/Google Chrome.app/…`) — CDP tự viết, **không cần Playwright/Puppeteer**.
+- `ffmpeg`/`ffprobe`.
+- Mạng cho tile: `tiles.openfreemap.org` (OSM tile gốc bị chặn trên máy này, đừng dùng).
+- Font Manrope bản địa (`manrope.css` + 4 woff2) để render tất định, không phụ thuộc Google Fonts.
+
+## Bài học khi dựng
+
+- `--virtual-time-budget` của Chrome **không chờ tile mạng** → phải CDP + `document.title='READY'`.
+- Style liberty có 2 layer dùng `fill-pattern` (`landcover_wetland`, `road_area_pattern`):
+  đặt `fill-color` vô hiệu, phải xoá pattern, không thì ra vệt sáng rác.
+- Nhãn ga phải chống chồng **2 chiều** (x < 190px và y < 52px), chỉ so y sẽ đè nhau.
+- Khung kết dùng `map.cameraForBounds` với padding top 300/bottom 380 để tuyến không bị cắt mép
+  và chừa vùng an toàn cho HUD.
+- Số liệu trên tiêu đề kết phải lấy từ `TOTAL` thật, không hard-code (lệch 12,3 vs 12,6 km là lỗi thấy được).

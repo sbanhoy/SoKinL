@@ -1,0 +1,59 @@
+{
+  "format": "hypit.result-value@1",
+  "value": {
+    "id": "outro-cta-track",
+    "kind": "visual",
+    "presents": [
+      {
+        "elements": [
+          {
+            "id": "outro-cta-visual",
+            "kind": "program",
+            "order": 0,
+            "program": {
+              "artifacts": [],
+              "format": "hypit.html-visual@1",
+              "payload": {
+                "css": "\n      :scope {\n        width: 100%;\n        height: 100%;\n        overflow: hidden;\n        background: radial-gradient(circle at 50% 25%, #183d36 0%, #0b1a24 75%);\n        font-family: \"Be Vietnam Pro\", system-ui, -apple-system, sans-serif;\n        color: #ffffff;\n        box-sizing: border-box;\n      }\n      .outro-scene {\n        position: absolute;\n        inset: 0;\n        padding: 240px 60px 380px 60px;\n        display: flex;\n        flex-direction: column;\n        align-items: center;\n        justify-content: flex-start;\n      }\n      .sec-header { margin-bottom: 30px; opacity: 0; transform: translateY(-20px); }\n      .badge {\n        padding: 10px 24px;\n        border-radius: 999px;\n        font-size: 26px;\n        font-weight: 700;\n        letter-spacing: 1px;\n        text-transform: uppercase;\n      }\n      .badge-mint {\n        background: rgba(82, 214, 164, 0.15);\n        color: #52d6a4;\n        border: 2px solid rgba(82, 214, 164, 0.35);\n      }\n      .question-box {\n        display: flex;\n        flex-direction: column;\n        align-items: center;\n        text-align: center;\n        margin-bottom: 60px;\n        opacity: 0;\n        transform: translateY(20px);\n      }\n      .q-title {\n        font-size: 64px;\n        font-weight: 800;\n        color: #ffffff;\n        line-height: 1.25;\n        margin: 0 0 32px 0;\n        text-shadow: 0 4px 20px rgba(0,0,0,0.6);\n        max-width: 860px;\n      }\n      .cta-chip {\n        padding: 18px 36px;\n        border-radius: 999px;\n        background: #ffc21a;\n        color: #0b1a24;\n        font-size: 30px;\n        font-weight: 800;\n        box-shadow: 0 0 30px rgba(255, 194, 26, 0.5);\n      }\n      .brand-card {\n        width: 100%;\n        max-width: 860px;\n        background: rgba(22, 48, 52, 0.85);\n        border-radius: 28px;\n        padding: 32px 40px;\n        display: flex;\n        align-items: center;\n        gap: 28px;\n        border: 2px solid rgba(82, 214, 164, 0.35);\n        box-shadow: 0 20px 40px rgba(0,0,0,0.5);\n        opacity: 0;\n        transform: translateY(30px);\n      }\n      .brand-logo-mark {\n        width: 80px;\n        height: 80px;\n        border-radius: 22px;\n        background: #52d6a4;\n        color: #0b1a24;\n        font-size: 44px;\n        display: flex;\n        align-items: center;\n        justify-content: center;\n        font-weight: 900;\n      }\n      .brand-info { display: flex; flex-direction: column; gap: 4px; }\n      .b-name { font-size: 34px; font-weight: 900; color: #ffffff; letter-spacing: -0.5px; }\n      .b-tagline { font-size: 22px; color: #9cb5b0; }\n      .b-url { font-size: 20px; color: #52d6a4; font-family: monospace; margin-top: 4px; }\n    ",
+                "html": "\n      <div class=\"outro-scene\">\n        <div class=\"sec-header\">\n          <span class=\"badge badge-mint\">TỔNG KẾT</span>\n        </div>\n\n        <div class=\"question-box\">\n          <h2 class=\"q-title\">Bạn hay lấy nhạc dựng phim ở đâu?</h2>\n          <div class=\"cta-chip\">Bình luận chia sẻ ngay</div>\n        </div>\n\n        <div class=\"brand-card\">\n          <div class=\"brand-logo-mark\">⚡</div>\n          <div class=\"brand-info\">\n            <span class=\"b-name\">SoKinL AI</span>\n            <span class=\"b-tagline\">Nền tảng sáng tạo nội dung tự động</span>\n            <span class=\"b-url\">sokinl.ai</span>\n          </div>\n        </div>\n      </div>\n    ",
+                "setup": "\n      const rootEl = root;\n      const header = rootEl.querySelector('.sec-header');\n      const qBox = rootEl.querySelector('.question-box');\n      const bCard = rootEl.querySelector('.brand-card');\n\n      function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }\n\n      return (frame) => {\n        const pH = Math.min(1, Math.max(0, frame / 18));\n        header.style.opacity = pH.toString();\n        header.style.transform = 'translateY(' + (-20 * (1 - easeOutCubic(pH))) + 'px)';\n\n        const pQ = Math.min(1, Math.max(0, (frame - 15) / 24));\n        qBox.style.opacity = pQ.toString();\n        qBox.style.transform = 'translateY(' + (20 * (1 - easeOutCubic(pQ))) + 'px)';\n\n        const pB = Math.min(1, Math.max(0, (frame - 45) / 24));\n        bCard.style.opacity = pB.toString();\n        bCard.style.transform = 'translateY(' + (30 * (1 - easeOutCubic(pB))) + 'px)';\n      };\n    "
+              }
+            },
+            "style": [
+              {
+                "name": "height",
+                "value": "1920px"
+              },
+              {
+                "name": "left",
+                "value": "0px"
+              },
+              {
+                "name": "position",
+                "value": "absolute"
+              },
+              {
+                "name": "top",
+                "value": "0px"
+              },
+              {
+                "name": "width",
+                "value": "1080px"
+              }
+            ]
+          }
+        ],
+        "id": "outro-cta-present",
+        "order": 0,
+        "span": {
+          "endFrameExclusive": 450,
+          "startFrame": 394
+        },
+        "z": 30
+      }
+    ],
+    "timelineId": "main-timeline",
+    "visualIr": "hypit.visual-ir@1"
+  },
+  "resources": []
+}

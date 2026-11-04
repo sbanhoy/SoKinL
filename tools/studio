@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# tools/studio — gọi studio CLI ở BẤT KỲ đâu nó nằm (đường dẫn đổi khi tái cấu trúc repo).
+# Dùng: bash tools/studio doctor · bash tools/studio tts update --check --json
+set -uo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
+for p in \
+  "$ROOT/labs/studio-cli/bin/studio.mjs" \
+  "$ROOT/studio-cli/bin/studio.mjs" \
+  "$HOME/.studio/bin/studio.mjs"
+do
+  [ -f "$p" ] && exec node "$p" "$@"
+done
+echo "studio: không tìm thấy CLI (labs/studio-cli, studio-cli, ~/.studio/bin)" >&2
+exit 1

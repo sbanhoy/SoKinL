@@ -1,0 +1,22 @@
+{
+ "query": "woolly mammoth Wrangel Island",
+ "at": "2026-10-27T06:09:23.975Z",
+ "candidates": [
+  {
+   "title": "File:Somnitelnaya 2 2014-08-19.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Somnitelnaya_2_2014-08-19.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Somnitelnaya_2_2014-08-19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Somnitelnaya_2_2014-08-19.jpg/1920px-Somnitelnaya_2_2014-08-19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbWidth": 1600,
+   "thumbHeight": 1068,
+   "width": 2125,
+   "height": 1418,
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "Ansgar Walk",
+   "credit": "Own work",
+   "_rank": 0
+  }
+ ]
+}

@@ -1,0 +1,1023 @@
+#!/usr/bin/env bash
+# gem-task — cầu DSH → Gemini 4 (Antigravity CLI / agy, headless) trong cùng workspace.
+# Chạy song song tối đa MAX_PARALLEL worker; khoá theo write_scope; render độc quyền.
+# Xem .agents/README.md và .agents/PROTOCOL.md.
+set -uo pipefail
+
+SELF="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+ROOT="$(cd "$SELF/../.." && pwd -P)"
+AGENTS="$ROOT/.agents"
+
+# config (không bắt buộc)
+if [ -f "$AGENTS/config.env" ]; then
+  # shellcheck disable=SC1090
+  . "$AGENTS/config.env"
+fi
+
+AGY="${GEM_AGY_PATH:-${AGY_PATH:-/Applications/Gemini.app/Contents/Helpers/agy}}"
+STOP="$AGENTS/STOP"
+LOCKS="$AGENTS/.locks"
+SLOTS="$LOCKS/slots"
+SCOPES="$LOCKS/scope"
+RENDER_LOCK="$LOCKS/render"
+LEGACY_LOCK="$LOCKS/worker"
+RUNS="$AGENTS/runs"
+QUEUE="$AGENTS/queue"
+SCHEMA="$AGENTS/result.schema.json"
+WORKER_MD="$AGENTS/WORKER.md"
+EXTRACTOR="$AGENTS/bin/gem_extract.py"
+PYTHON="${PYTHON_PATH:-$(command -v python3 2>/dev/null || true)}"
+[ -n "${PYTHON:-}" ] || PYTHON="/opt/homebrew/bin/python3"
+# --- pool tài khoản Google: nhiều "cổng" chạy song song ---
+# MAX_PARALLEL=auto → slot = số tài khoản (1 tài khoản vẫn giữ 2 slot như trước).
+MAX_PARALLEL="${MAX_PARALLEL:-auto}"
+ACCOUNTS_DIR="${GEM_ACCOUNTS_DIR:-$AGENTS/accounts}"
+ACCOUNT_COOLDOWN_MIN="${ACCOUNT_COOLDOWN_MIN:-10}"
+GEM_MAX_SLOTS="${GEM_MAX_SLOTS:-6}"
+AUTH_WAIT_SEC="${AUTH_WAIT_SEC:-90}"
+# Công tắc model: model chính = DEFAULT_MODEL (rỗng = auto / Gemini 3.8 Flash).
+# Khi model chính hết quota, cầu tự chuyển sang model kế tiếp trong MODEL_CHAIN ("model:effort,...").
+MODEL_CHAIN="${MODEL_CHAIN:-}"
+CRED="$AGENTS/bin/gem_cred.py"
+KC_LOCK="$LOCKS/keychain"
+SLOT_N=""
+RENDER_HELD=0
+SCOPE_LOCKED_KEYS=""
+KC_HELD=0
+
+die() { printf 'gem-task: %s\n' "$1" >&2; exit "${2:-1}"; }
+
+usage() {
+  cat <<'EOF'
+gem-task — giao việc cho Gemini 4 (agy headless) trong workspace này
+
+  gem-task health              kiểm tra cầu + login + slot song song + render lock
+  gem-task run <task.md>       chạy task (song song tối đa MAX_PARALLEL; render độc quyền)
+  gem-task dry-run <task.md>   in prompt + lệnh agy, KHÔNG gọi model
+  gem-task status [N]          N run gần nhất + token hôm nay (mặc định 8)
+  gem-task tail <run-id> [N]   N dòng cuối worker.log (mặc định 30)
+  gem-task stop                STOP + kill mọi worker đang chạy
+  gem-task resume              bỏ STOP
+  gem-task enqueue <task.md>   xếp task vào .agents/queue cho daemon (always-on)
+  gem-task accounts            bảng tài khoản Google ("cổng") + trạng thái
+  gem-task account <lệnh…>     quản lý tài khoản: list|capture|use|verify|add|remove
+                               (xem: bash .agents/bin/gem-account --help)
+  gem-task model [gemini|gptoss|auto]  xem/đổi model chính; hết quota thì tự nhảy theo
+                               MODEL_CHAIN (config.env) — một cầu dùng chung 2 model
+
+Song song: MAX_PARALLEL trong .agents/config.env (auto = số tài khoản; không bao giờ chạy 2 task
+có write_scope giao nhau; task resource=render (hoặc write_scope chứa .claims/render) chạy
+độc quyền 1/lúc. Task đang chạy bằng wrapper bản trước (lock .locks/worker) được tính 1 slot.
+
+Exit code: 0 done+QC pass · 1 fail/partial/QC fail · 2 blocked/thiếu duyệt
+           3 chưa đăng nhập · 4 bận (hết slot / scope / render) · 5 timeout/stopped
+EOF
+}
+
+pid_alive() { local p="${1:-}"; [ -n "$p" ] && kill -0 "$p" 2>/dev/null; }
+
+# ---------- meta ----------
+meta_block() {
+  awk 'BEGIN{f=0}
+       /^<!--[[:space:]]*meta[[:space:]]*$/ {f=1; next}
+       f && /^-->[[:space:]]*$/ {f=0; next}
+       f {print}' "$1"
+}
+
+meta_value() { # file key default
+  local v
+  v="$(meta_block "$1" | awk -v k="$2" 'index($0, k "=")==1 { sub(/^[^=]*=/, ""); print; exit }')"
+  printf '%s' "${v:-$3}"
+}
+
+meta_list() { # file key
+  meta_block "$1" | awk -v p="$2=" 'index($0, p)==1 { sub(/^[^=]*=/, ""); print }'
+}
+
+task_resource() { # $1 task file -> render|normal
+  local r
+  r="$(meta_value "$1" resource "")"
+  if [ -n "$r" ]; then
+    printf '%s' "$r"
+    return 0
+  fi
+  if meta_list "$1" write_scope | grep -q '\.claims/render'; then
+    printf 'render'
+  else
+    printf 'normal'
+  fi
+}
+
+# ---------- options ----------
+resolve_opts() { # task
+  OPT_MODE="$(meta_value "$1" mode "${DEFAULT_MODE:-accept-edits}")"
+  OPT_EFFORT="$(meta_value "$1" effort "${DEFAULT_EFFORT:-high}")"
+  OPT_MODEL="$(meta_value "$1" model "${DEFAULT_MODEL:-}")"
+  OPT_TIMEOUT="$(meta_value "$1" timeout_min "${DEFAULT_TIMEOUT_MIN:-45}")"
+  OPT_RISK="$(meta_value "$1" risk normal)"
+  OPT_APPROVED="$(meta_value "$1" approved_by "")"
+  OPT_RESOURCE="$(task_resource "$1")"
+}
+
+validate_task() { # task
+  [ -f "$1" ] || die "không thấy task: $1"
+  [ -n "$(meta_block "$1" | head -1)" ] || die "task thiếu block <!-- meta ... -->: $1"
+  resolve_opts "$1"
+  case "$OPT_TIMEOUT" in ''|*[!0-9]*) die "timeout_min phải là số phút (đang: '$OPT_TIMEOUT')";; esac
+  case "$OPT_EFFORT" in low|medium|high|xhigh|max) ;; *) die "effort không hợp lệ: '$OPT_EFFORT' (low|medium|high|xhigh|max)";; esac
+  case "$OPT_MODE" in accept-edits|plan) ;; *) die "mode không hợp lệ: '$OPT_MODE' (accept-edits|plan)";; esac
+  case "$OPT_RISK" in normal|high) ;; *) die "risk không hợp lệ: '$OPT_RISK' (normal|high)";; esac
+  if [ "$OPT_RISK" = "high" ]; then
+    printf '%s' "$OPT_APPROVED" | grep -qiE "^(${HIGH_RISK_APPROVERS:-anh|user})$" \
+      || die "risk=high cần approved_by thuộc whitelist user (đang: '${OPT_APPROVED:-trống}')" 2
+  fi
+  case "$OPT_MODEL" in
+    *-high)
+      [ -n "$OPT_EFFORT" ] && [ "$OPT_EFFORT" != "high" ] && \
+        die "xung đột: model '$OPT_MODEL' không đi cùng effort '$OPT_EFFORT' (chỉ chấp nhận effort=high)" 2
+      ;;
+    *-medium)
+      [ -n "$OPT_EFFORT" ] && [ "$OPT_EFFORT" != "medium" ] && \
+        die "xung đột: model '$OPT_MODEL' không đi cùng effort '$OPT_EFFORT' (chỉ chấp nhận effort=medium)" 2
+      ;;
+    *-low)
+      [ -n "$OPT_EFFORT" ] && [ "$OPT_EFFORT" != "low" ] && \
+        die "xung đột: model '$OPT_MODEL' không đi cùng effort '$OPT_EFFORT' (chỉ chấp nhận effort=low)" 2
+      ;;
+  esac
+  if [ -n "${MODEL_CHAIN:-}" ]; then
+    local _entry _m _ef _need
+    local -a _centries=()
+    IFS=',' read -r -a _centries <<< "$MODEL_CHAIN"
+    for _entry in "${_centries[@]:-}"; do
+      _entry="$(printf '%s' "$_entry" | tr -d ' ')"
+      [ -n "$_entry" ] || continue
+      _m="${_entry%%:*}"
+      _ef="${_entry#*:}"
+      [ "$_ef" = "$_entry" ] && _ef=""
+      [ -n "$_m" ] || die "MODEL_CHAIN có mục thiếu model: '$MODEL_CHAIN'"
+      case "$_m" in
+        *-high|*-medium|*-low)
+          _need="${_m##*-}"
+          [ -n "$_ef" ] && [ "$_ef" != "$_need" ] && \
+            die "MODEL_CHAIN: model '$_m' phải đi với effort=$_need (đang: '$_ef')" 2
+          ;;
+      esac
+    done
+  fi
+  if [ -n "$PYTHON" ] && [ -x "$PYTHON" ]; then
+    "$PYTHON" -c 'import json,sys; json.load(open(sys.argv[1]))' "$SCHEMA" 2>/dev/null \
+      || die "schema JSON lỗi: $SCHEMA"
+  fi
+}
+
+# ---------- prompt / args ----------
+build_prompt() { # $1 = task path tương đối so với ROOT
+  cat <<EOF
+Bạn là Gemini Worker chạy headless trong workspace: $ROOT
+Vai trò: thực thi task được giao. DSH (DeepSeek Harness) là tổng chỉ huy — không cần hỏi lại DSH.
+
+ĐỌC TRƯỚC KHI LÀM:
+1. $WORKER_MD  (luật worker: write-scope, QC, golive, báo cáo, subagent)
+2. $ROOT/$1  (task spec: mục tiêu, write_scope, acceptance, qc)
+3. Chỉ khi task liên quan video/nội dung/2 agent: $ROOT/AGENTS.md và $ROOT/COORDINATION.md
+
+NGUYÊN TẮC:
+- Chỉ ghi trong write_scope của task; không sửa file ngoài phạm vi.
+- Không hỏi lại; thiếu thông tin thì tự chọn giả định hợp lý và ghi vào "assumptions".
+- Làm thật, kiểm chứng thật: chạy QC, dẫn chứng path/số đo — không báo xong khi chưa có artifact.
+- Task risk=high (golive/xoá/tiền): chỉ làm khi meta approved_by có tên user; nếu không, dừng và trả status=blocked.
+- Nếu task meta ghi subagents=allow và việc chia được ≥2 phần độc lập: dùng subagent của CLI để chạy
+  song song (tối đa 3), mỗi subagent tự kiểm phần việc; KHÔNG dùng subagent cho render/ffmpeg.
+- Kết thúc: trả về đúng MỘT object JSON theo schema đã ép (status, summary tiếng Việt ≤600 ký tự,
+  files_written, qc, risks, assumptions, needs_user, next).
+EOF
+}
+
+build_args() { # $1 prompt, $2 timeout seconds, $3 model (rỗng = auto), $4 effort -> đặt ARGS
+  ARGS=("$AGY" -p "$1" --output-format json --json-schema "$SCHEMA" \
+        --dangerously-skip-permissions --print-timeout "${2}s" --add-dir "$ROOT")
+  [ "$OPT_MODE" != "auto" ] && ARGS+=(--mode "$OPT_MODE")
+  [ -n "${4:-}" ] && ARGS+=(--effort "$4")
+  [ -n "${3:-}" ] && ARGS+=(--model "$3")
+  [ -n "${AGY_PROJECT:-}" ] && ARGS+=(--project "$AGY_PROJECT")
+  return 0
+}
+
+# ---------- công tắc model (fallback theo MODEL_CHAIN) ----------
+# In ra danh sách ưu tiên "model<TAB>effort" (model rỗng = auto): model chính trước, rồi chain.
+model_plan() {
+  # Trong lúc chạy task: OPT_MODEL/OPT_EFFORT đã resolve (task meta > config).
+  # Ngoài task (health/model show): dùng DEFAULT_MODEL/DEFAULT_EFFORT trong config.
+  local primary_model primary_effort
+  if [ -n "${OPT_MODEL+x}" ]; then primary_model="$OPT_MODEL"; else primary_model="${DEFAULT_MODEL:-}"; fi
+  if [ -n "${OPT_EFFORT+x}" ]; then primary_effort="$OPT_EFFORT"; else primary_effort="${DEFAULT_EFFORT:-high}"; fi
+  printf '%s\t%s\n' "$primary_model" "$primary_effort"
+  local entry m e
+  local -a entries=()
+  IFS=',' read -r -a entries <<< "${MODEL_CHAIN:-}"
+  for entry in "${entries[@]:-}"; do
+    entry="$(printf '%s' "$entry" | tr -d ' ')"
+    [ -n "$entry" ] || continue
+    m="${entry%%:*}"
+    e="${entry#*:}"
+    [ "$e" = "$entry" ] && e=""
+    [ -n "$m" ] || continue
+    [ "$m" = "$primary_model" ] && continue
+    # primary rỗng = auto (Gemini 3.8 Flash) → bỏ mục Gemini trong chain để khỏi thử lại y hệt
+    if [ -z "$primary_model" ] && printf '%s' "$m" | grep -q '^gemini-3\.8-flash'; then
+      continue
+    fi
+    # nếu primary là gpt-oss mà chain cũng có gpt-oss thì bỏ (đã dedupe ở trên), ngược lại giữ
+    printf '%s\t%s\n' "$m" "$e"
+  done
+  return 0
+}
+
+# In chuỗi model để log/health: "gemini-3.8-flash-high(high) → gpt-oss-120b-medium(medium)"
+model_chain_label() {
+  local out="" m e
+  while IFS=$'\t' read -r m e; do
+    [ -n "${m}${e}" ] || continue
+    [ -n "$e" ] || case "$m" in *-medium) e=medium;; *-low) e=low;; *) e=high;; esac
+    [ -n "$out" ] && out="$out → "
+    if [ -n "$m" ]; then out="${out}${m}(${e})"; else out="${out}auto(${e})"; fi
+  done < <(model_plan)
+  printf '%s' "${out:-auto}"
+}
+
+# ---------- khoá song song ----------
+legacy_busy() {
+  pid_alive "$(cat "$LEGACY_LOCK/pid" 2>/dev/null || true)"
+}
+
+# ---------- pool tài khoản (nhiều cổng) ----------
+cred() { "$PYTHON" "$CRED" "$@" 2>/dev/null; }
+
+accounts_enabled() {
+  [ -d "$ACCOUNTS_DIR" ] && ls -1 "$ACCOUNTS_DIR"/*.json >/dev/null 2>&1
+}
+
+account_count() {
+  ls -1 "$ACCOUNTS_DIR"/*.json 2>/dev/null | wc -l | tr -d ' '
+}
+
+busy_accounts() { # email các account đang được slot sống dùng
+  local d out=""
+  for d in "$SLOTS"/slot-*; do
+    [ -d "$d" ] || continue
+    [ -f "$d/account" ] || continue
+    out="$out,$(cat "$d/account" 2>/dev/null)"
+  done
+  printf '%s' "$out" | sed 's/^,*//; s/,,*/,/g; s/,$//'
+}
+
+account_pick() { # in ra file account nên dùng (rỗng nếu không có)
+  cred select --busy "$(busy_accounts)"
+}
+
+kc_lock_acquire() { # $1 timeout giây
+  local t="${1:-180}" i=0 p
+  mkdir -p "$LOCKS" 2>/dev/null || true
+  while [ "$i" -lt "$t" ]; do
+    if mkdir "$KC_LOCK" 2>/dev/null; then
+      printf '%s' "$$" > "$KC_LOCK/pid"
+      KC_HELD=1
+      return 0
+    fi
+    p="$(cat "$KC_LOCK/pid" 2>/dev/null || true)"
+    if ! pid_alive "$p"; then rm -rf "$KC_LOCK"; continue; fi
+    sleep 1; i=$((i + 1))
+  done
+  return 1
+}
+
+kc_release() {
+  [ "${KC_HELD:-0}" = "1" ] && rm -rf "$KC_LOCK"
+  KC_HELD=0
+}
+
+base_slots() {
+  local m="$MAX_PARALLEL" n avail
+  if accounts_enabled; then
+    n="$(account_count)"
+    avail="$(cred available-count)"
+    case "$avail" in ''|*[!0-9]*) avail=0 ;; esac
+    case "$m" in
+      auto|AUTO|'') if [ "$n" -ge 2 ]; then m="$n"; else m=2; fi ;;
+      *[!0-9]*) m=2 ;;
+    esac
+    [ "$m" -gt "$GEM_MAX_SLOTS" ] && m="$GEM_MAX_SLOTS"
+    # 1 tài khoản vẫn giữ 2 slot như trước; từ 2 tài khoản trở lên: mỗi account 1 slot
+    if [ "$n" -ge 2 ]; then
+      [ "$m" -gt "$avail" ] && m="$avail"
+    elif [ "$avail" -lt 1 ]; then
+      m=1
+    fi
+    [ "$m" -ge 1 ] || m=1
+  else
+    case "$m" in ''|auto|AUTO|*[!0-9]*) m=2 ;; esac
+  fi
+  printf '%s' "$m"
+}
+
+effective_slots() {
+  local m
+  m="$(base_slots)"
+  if legacy_busy; then
+    m=$((m - 1))
+    [ "$m" -ge 1 ] || m=1
+  fi
+  printf '%s' "$m"
+}
+
+wait_auth_ok() { # $1 log-file $2 email mong đợi $3 pid worker -> 0 khớp; in email thấy được
+  local log="$1" expect="$2" wpid="$3" i=0 got=""
+  while [ "$i" -lt "$AUTH_WAIT_SEC" ]; do
+    [ -f "$STOP" ] && { printf '%s' "$got"; return 2; }
+    if [ -f "$log" ]; then
+      got="$(grep -aoE 'applyAuthResult: email=[^, ]+' "$log" 2>/dev/null | head -1 | sed 's/.*email=//')"
+      [ -n "$got" ] && break
+    fi
+    kill -0 "$wpid" 2>/dev/null || break
+    sleep 1; i=$((i + 1))
+  done
+  printf '%s' "$got"
+  if [ -n "$got" ] && [ "$got" = "$expect" ]; then return 0; fi
+  if [ -n "$got" ]; then return 1; fi
+  return 2
+}
+
+quota_hit() { # $1 run_dir, $2 attempt — CHỈ xét lượt hiện tại (tránh nhầm lỗi của lượt trước)
+  local a="${2:-}"
+  grep -qaE 'exhausted your quota|RESOURCE_EXHAUSTED|resource[ _-]exhausted|quota (has been |was )?(exceeded|reached)|rate limit exceeded|429 Too Many|You have exhausted|AI credits balance is too low' \
+    "$1/worker.log" ${a:+"$1/cli-attempt$a.log"} 2>/dev/null
+}
+
+capacity_hit() { # $1 run_dir, $2 attempt — 503 hết capacity tạm thời (không phải lỗi account/quota)
+  local a="${2:-}"
+  grep -qaE 'No capacity available|UNAVAILABLE \(code 503\)|high traffic right now|MODEL_CAPACITY_EXHAUSTED' \
+    "$1/worker.log" ${a:+"$1/cli-attempt$a.log"} 2>/dev/null
+}
+
+capture_account_token() { # [$1 file] [$2 email]
+  local cur_email="" i=0 target_f="" f
+  while [ "$i" -lt 3 ]; do
+    cur_email="$(cred slot-email 2>/dev/null || true)"
+    [ -n "$cur_email" ] && break
+    sleep 1
+    i=$((i + 1))
+  done
+  [ -n "$cur_email" ] || return 0
+
+  target_f=""
+  if [ -f "$ACCOUNTS_DIR/$cur_email.json" ]; then
+    target_f="$ACCOUNTS_DIR/$cur_email.json"
+  else
+    for f in "$ACCOUNTS_DIR"/*.json; do
+      [ -f "$f" ] || continue
+      if [ "$(cred email "$f" 2>/dev/null)" = "$cur_email" ]; then
+        target_f="$f"
+        break
+      fi
+    done
+  fi
+
+  if [ -n "$target_f" ]; then
+    cred capture "$target_f" --expect "$cur_email" >/dev/null 2>&1 || true
+  fi
+  return 0
+}
+
+slot_acquire() {
+  local n=1 dir p emax
+  emax="$(effective_slots)"
+  mkdir -p "$SLOTS" 2>/dev/null || true
+  while [ "$n" -le "$emax" ]; do
+    dir="$SLOTS/slot-$n"
+    if mkdir "$dir" 2>/dev/null; then
+      printf '%s' "$$" > "$dir/pid"
+      SLOT_N="$n"
+      return 0
+    fi
+    p="$(cat "$dir/pid" 2>/dev/null || true)"
+    if ! pid_alive "$p"; then
+      rm -rf "$dir"
+      continue
+    fi
+    n=$((n + 1))
+  done
+  SLOT_N=""
+  return 1
+}
+
+slot_release() {
+  [ -n "${SLOT_N:-}" ] && rm -rf "$SLOTS/slot-$SLOT_N"
+  SLOT_N=""
+}
+
+scope_key() {
+  printf '%s' "$1" | sed -E 's#[*?].*$##; s#/+$##; s#[^A-Za-z0-9._-]#-#g'
+}
+
+scope_release_all() {
+  local k
+  for k in $SCOPE_LOCKED_KEYS; do
+    rm -rf "$SCOPES/$k"
+  done
+  SCOPE_LOCKED_KEYS=""
+}
+
+scope_acquire_all() { # $1 task file
+  scope_release_all
+  local s key keys="" p
+  while IFS= read -r s; do
+    [ -n "$s" ] || continue
+    key="$(scope_key "$s")"
+    [ -n "$key" ] || key="ALL"
+    case " $keys " in *" $key "*) continue ;; esac
+    keys="$keys $key"
+  done < <(meta_list "$1" write_scope)
+  mkdir -p "$SCOPES" 2>/dev/null || true
+  for key in $keys; do
+    if mkdir "$SCOPES/$key" 2>/dev/null; then
+      printf '%s' "$$" > "$SCOPES/$key/pid"
+      SCOPE_LOCKED_KEYS="$SCOPE_LOCKED_KEYS $key"
+      continue
+    fi
+    p="$(cat "$SCOPES/$key/pid" 2>/dev/null || true)"
+    if pid_alive "$p"; then
+      printf 'gem-task: scope "%s" đang bận (pid %s) — chờ task kia xong\n' "$key" "$p" >&2
+      scope_release_all
+      return 1
+    fi
+    rm -rf "$SCOPES/$key"
+    if mkdir "$SCOPES/$key" 2>/dev/null; then
+      printf '%s' "$$" > "$SCOPES/$key/pid"
+      SCOPE_LOCKED_KEYS="$SCOPE_LOCKED_KEYS $key"
+    else
+      printf 'gem-task: không lấy được scope "%s"\n' "$key" >&2
+      scope_release_all
+      return 1
+    fi
+  done
+  return 0
+}
+
+render_acquire() {
+  local p
+  mkdir -p "$LOCKS" 2>/dev/null || true
+  if mkdir "$RENDER_LOCK" 2>/dev/null; then
+    printf '%s' "$$" > "$RENDER_LOCK/pid"
+    RENDER_HELD=1
+    return 0
+  fi
+  p="$(cat "$RENDER_LOCK/pid" 2>/dev/null || true)"
+  if pid_alive "$p"; then
+    printf 'gem-task: render lock đang giữ (pid %s) — render chạy tuần tự\n' "$p" >&2
+    return 1
+  fi
+  rm -rf "$RENDER_LOCK"
+  if mkdir "$RENDER_LOCK" 2>/dev/null; then
+    printf '%s' "$$" > "$RENDER_LOCK/pid"
+    RENDER_HELD=1
+    return 0
+  fi
+  return 1
+}
+
+render_release() {
+  [ "${RENDER_HELD:-0}" = "1" ] && rm -rf "$RENDER_LOCK"
+  RENDER_HELD=0
+}
+
+cleanup_locks() {
+  kc_release
+  render_release
+  scope_release_all
+  slot_release
+}
+
+# ---------- commands ----------
+do_health() {
+  printf '== cầu DSH → Gemini 4 ==\n'
+  printf 'workspace  : %s\n' "$ROOT"
+  printf 'agy        : %s\n' "$AGY"
+  if [ -x "$AGY" ]; then printf '             ✓ chạy được\n'; else printf '             ✗ KHÔNG chạy được\n'; fi
+  if [ -n "$PYTHON" ] && [ -x "$PYTHON" ]; then printf 'python3    : %s\n' "$PYTHON"; else printf 'python3    : ✗ thiếu\n'; fi
+  if [ -f "$SCHEMA" ]; then printf 'schema     : ok (%s)\n' "$SCHEMA"; else printf 'schema     : ✗ thiếu\n'; fi
+  [ -f "$WORKER_MD" ] && printf 'worker.md  : ok\n' || printf 'worker.md  : ✗ thiếu\n'
+  if accounts_enabled; then
+    printf 'accounts   : %s tài khoản · khả dụng %s · MAX_PARALLEL=%s (cooldown %sm)\n' \
+      "$(account_count)" "$(cred available-count)" "$MAX_PARALLEL" "$ACCOUNT_COOLDOWN_MIN"
+    cred table --busy "$(busy_accounts)" | sed 's/^/             /'
+  fi
+  local used=0 d p lb
+  printf 'model      : chính %s%s · fallback: %s\n' \
+    "${DEFAULT_MODEL:-auto (Gemini 3.8 Flash)}" " (effort ${DEFAULT_EFFORT:-high})" \
+    "$(model_chain_label)"
+  for d in "$SLOTS"/*; do
+    [ -d "$d" ] || continue
+    p="$(cat "$d/pid" 2>/dev/null || true)"
+    if pid_alive "$p"; then
+      used=$((used + 1))
+      printf 'slot %-6s: pid %s · run %s · %s · account %s\n' "$(basename "$d" | sed 's/^slot-//')" "$p" \
+        "$(cat "$d/run" 2>/dev/null || echo '?')" "$(cat "$d/resource" 2>/dev/null || echo normal)" \
+        "$(cat "$d/account" 2>/dev/null || echo '—')"
+    fi
+  done
+  if legacy_busy; then
+    lb="có (wrapper cũ pid $(cat "$LEGACY_LOCK/pid" 2>/dev/null))"
+  else
+    lb="không"
+  fi
+  printf 'song song  : %s/%s slot dùng (MAX_PARALLEL=%s; legacy=%s)\n' "$used" "$(effective_slots)" "$MAX_PARALLEL" "$lb"
+  if [ -d "$RENDER_LOCK" ] && pid_alive "$(cat "$RENDER_LOCK/pid" 2>/dev/null || true)"; then
+    printf 'render     : đang giữ (pid %s)\n' "$(cat "$RENDER_LOCK/pid" 2>/dev/null)"
+  else
+    printf 'render     : trống\n'
+  fi
+  if [ -f "$STOP" ]; then printf 'STOP       : ⛔ ĐANG BẬT (%s)\n' "$STOP"; else printf 'STOP       : tắt\n'; fi
+  printf 'login      : '
+  local out slotmail
+  slotmail="$(cred slot-email)"
+  if [ -n "$slotmail" ]; then
+    out="$(cd "$ROOT" && env NO_COLOR=1 "$AGY" models 2>&1 | head -20)"
+    if printf '%s' "$out" | grep -qiE 'sign in|authentication required|authentication failed'; then
+      printf '✗ slot %s không đăng nhập được\n' "$slotmail"
+      printf '\n  Sửa: bash .agents/bin/gem-account verify "%s"\n' "$slotmail"
+      printf '  hoặc: bash .agents/bin/gem-account add   (thêm tài khoản mới)\n'
+    else
+      printf '✓ %s\n' "$slotmail"
+      printf '%s\n' "$out" | sed 's/^/             /' | head -12
+    fi
+  elif accounts_enabled; then
+    printf '— slot keychain trống; worker sẽ tự nạp chứng thư từ .agents/accounts khi chạy\n'
+  else
+    printf '✗ CHƯA ĐĂNG NHẬP\n'
+    printf '\n  Anh chạy 1 lần trong Terminal (đăng nhập Google):\n'
+    printf '    "%s"\n' "$AGY"
+    printf '\n  Đăng nhập xong: quit CLI (Ctrl+C), rồi chạy: bash .agents/bin/gem-task health\n'
+  fi
+}
+
+do_dry() {
+  local task="${1:-}"
+  [ -n "$task" ] || die "thiếu task file"
+  validate_task "$task"
+  local abs rel prompt timeout_s
+  abs="$(cd "$(dirname "$task")" && pwd -P)/$(basename "$task")"
+  rel="${abs#$ROOT/}"
+  prompt="$(build_prompt "$rel")"
+  timeout_s=$((OPT_TIMEOUT * 60))
+  build_args "$prompt" "$timeout_s" "$OPT_MODEL" "$OPT_EFFORT"
+  printf '== meta ==\n'
+  meta_block "$abs" | sed 's/^/  /'
+  printf '\n== prompt gửi worker ==\n'
+  printf '%s\n' "$prompt" | sed 's/^/  /'
+  printf '\n== lệnh agy (dry-run, KHÔNG chạy) ==\n  cd %q && ' "$ROOT"
+  printf '%q ' "$AGY"
+  printf '%s ' '-p "<prompt ở trên>"'
+  printf '%q ' "${ARGS[@]:3}"
+  printf '\n'
+  printf '\n== ước tính ==\n  mode=%s effort=%s timeout=%sm risk=%s resource=%s approved_by=%s\n' \
+    "$OPT_MODE" "$OPT_EFFORT" "$OPT_TIMEOUT" "$OPT_RISK" "$OPT_RESOURCE" "${OPT_APPROVED:-}"
+  printf '  chuỗi model: %s (hết quota thì tự nhảy sang mục kế tiếp)\n' "$(model_chain_label)"
+  printf '  song song: tối đa %s slot khả dụng; render độc quyền\n' "$(effective_slots)"
+  if accounts_enabled; then
+    printf '  account  : %s (tự chọn khi chạy)\n' "$(account_pick)"
+  fi
+}
+
+# RESULT.md phải tồn tại kể cả khi worker chết giữa đường (exit 3/4, timeout, mất socket).
+ensure_result() {
+  local st="${1:-${rc:-?}}"
+  [ -n "${run_dir:-}" ] && [ -d "${run_dir:-}" ] || return 0
+  [ -s "$run_dir/RESULT.md" ] && return 0
+  {
+    printf '# RESULT (tự sinh) — %s\n\n' "$(basename "$run_dir")"
+    printf -- '- task: %s\n' "${rel:-?}"
+    printf -- '- exit: %s\n' "$st"
+    printf -- '- ghi chú: worker thoát trước khi extractor kịp ghi RESULT.md, đây là bản tối thiểu.\n\n'
+    printf '## Đuôi log\n```\n'
+    tail -n 20 "$run_dir/worker.log" 2>/dev/null || tail -n 20 "$run_dir"/cli-attempt*.log 2>/dev/null || echo "(không có log)"
+    printf '```\n'
+  } > "$run_dir/RESULT.md" 2>/dev/null || true
+}
+
+do_run() {
+  local task="${1:-}"
+  [ -n "$task" ] || die "thiếu task file"
+  validate_task "$task"
+  local abs
+  abs="$(cd "$(dirname "$task")" && pwd -P)/$(basename "$task")"
+  case "$abs" in "$ROOT"/*) ;; *) die "task phải nằm trong workspace: $abs";; esac
+  [ ! -f "$STOP" ] || die "STOP đang bật ($STOP) — chạy 'bash .agents/bin/gem-task resume' rồi thử lại" 2
+  [ -x "$AGY" ] || die "không thấy/không chạy được agy: $AGY"
+  [ -n "$PYTHON" ] && [ -x "$PYTHON" ] || die "không thấy python3 (đặt PYTHON_PATH trong .agents/config.env)"
+  [ -f "$EXTRACTOR" ] || die "thiếu $EXTRACTOR"
+  local id
+  id="$(basename "$abs" .md)"
+  case "$id" in *[!A-Za-z0-9._-]*) die "tên task file chỉ dùng A-Za-z0-9._- (đang: $id)";; esac
+
+  local emax
+  emax="$(effective_slots)"
+  if ! slot_acquire; then
+    die "hết slot (MAX_PARALLEL=$MAX_PARALLEL, khả dụng=$emax) — task khác đang chạy; chờ rồi thử lại" 4
+  fi
+  if [ -n "${SLOT_N:-}" ]; then
+    printf '%s' "$OPT_RESOURCE" > "$SLOTS/slot-$SLOT_N/resource" 2>/dev/null || true
+  fi
+  trap 'cleanup_locks; ensure_result $?' EXIT INT TERM
+  if ! scope_acquire_all "$abs"; then
+    cleanup_locks
+    trap - EXIT INT TERM
+    exit 4
+  fi
+  if [ "$OPT_RESOURCE" = "render" ]; then
+    if ! render_acquire; then
+      cleanup_locks
+      trap - EXIT INT TERM
+      exit 4
+    fi
+  fi
+
+  local run_id run_dir rel prompt timeout_s
+  run_id="${id}__$(date '+%Y%m%d-%H%M%S')-$$"
+  [ -n "${SLOT_N:-}" ] && printf '%s' "$run_id" > "$SLOTS/slot-$SLOT_N/run" 2>/dev/null
+  run_dir="$RUNS/$run_id"
+  mkdir -p "$run_dir" || die "không tạo được run dir: $run_dir"
+  cp "$abs" "$run_dir/task.snapshot.md"
+  rel="${abs#$ROOT/}"
+  prompt="$(build_prompt "$rel")"
+  printf '%s\n' "$prompt" > "$run_dir/prompt.md"
+  timeout_s=$((OPT_TIMEOUT * 60))
+  build_args "$prompt" "$timeout_s" "$OPT_MODEL" "$OPT_EFFORT"
+  {
+    printf '# run %s\n# task %s\n# mode=%s effort=%s model=%s timeout=%ss risk=%s resource=%s approved_by=%s slot=%s start=%s\n' \
+      "$run_id" "$rel" "$OPT_MODE" "$OPT_EFFORT" "${OPT_MODEL:-auto}" "$timeout_s" "$OPT_RISK" \
+      "$OPT_RESOURCE" "${OPT_APPROVED:-}" "${SLOT_N:-?}" "$(date '+%Y-%m-%dT%H:%M:%S%z')"
+    printf '# model-chain: %s\n' "$(model_chain_label)"
+    printf '# cmd:'
+    printf ' %q' "$AGY"
+    printf ' %s' '-p <prompt trong prompt.md>'
+    printf ' %q' "${ARGS[@]:3}"
+    printf '\n'
+  } > "$run_dir/meta.txt"
+
+  printf '▶ chạy %s (slot %s)\n' "$run_id" "${SLOT_N:-?}"
+  printf '  task=%s\n  mode=%s effort=%s model=%s timeout=%sm risk=%s resource=%s\n' \
+    "$rel" "$OPT_MODE" "$OPT_EFFORT" "${OPT_MODEL:-auto}" "$OPT_TIMEOUT" "$OPT_RISK" "$OPT_RESOURCE"
+
+  local attempt=1 rc=0 killed=0 note=""
+  local attempts_extra=0
+  local account_file="" account_email="" attempt_log="" got="" auth_rc=0 wpid=0 deadline=0
+  local -a PLAN_MODELS=() PLAN_EFFORTS=()
+  local per_model_attempts=1 model_idx=0 att_model="" att_effort="" _pm="" _pe=""
+  accounts_enabled && per_model_attempts=2
+  while IFS=$'\t' read -r _pm _pe; do
+    [ -n "${_pm}${_pe}" ] || continue
+    if [ -z "$_pe" ]; then
+      case "$_pm" in *-medium) _pe=medium;; *-low) _pe=low;; *) _pe=high;; esac
+    fi
+    PLAN_MODELS+=("$_pm"); PLAN_EFFORTS+=("$_pe")
+  done < <(model_plan)
+  if [ "${#PLAN_MODELS[@]}" -eq 0 ]; then
+    PLAN_MODELS=("$OPT_MODEL"); PLAN_EFFORTS=("$OPT_EFFORT")
+  fi
+  local max_attempts=$(( per_model_attempts * ${#PLAN_MODELS[@]} ))
+  printf '  chuỗi model: %s (hết quota → tự nhảy mục kế tiếp, tối đa %s lượt)\n' \
+    "$(model_chain_label)" "$max_attempts"
+  while :; do
+    # --- chọn model cho lượt này: hết quota thì nhảy sang model kế tiếp trong MODEL_CHAIN ---
+    model_idx=$(( (attempt - 1) / per_model_attempts ))
+    [ "$model_idx" -ge "${#PLAN_MODELS[@]}" ] && model_idx=$(( ${#PLAN_MODELS[@]} - 1 ))
+    [ "$model_idx" -lt 0 ] && model_idx=0
+    att_model="${PLAN_MODELS[$model_idx]}"
+    att_effort="${PLAN_EFFORTS[$model_idx]}"
+    if [ "$model_idx" -gt 0 ] && [ $(( (attempt - 1) % per_model_attempts )) -eq 0 ]; then
+      # đổi model: cooldown đang đánh account vì hết quota model cũ, nhưng model mới có thể còn quota
+      local _af _ae
+      for _af in "$ACCOUNTS_DIR"/*.json; do
+        [ -f "$_af" ] || continue
+        _ae="$(cred email "$_af" 2>/dev/null || true)"
+        [ -n "$_ae" ] && cred clear-cooldown "$_ae" >/dev/null 2>&1 || true
+      done
+      printf '↪ model %s hết quota — tự chuyển sang %s (effort %s)\n' \
+        "${PLAN_MODELS[$((model_idx - 1))]:-?}" "${att_model:-auto}" "$att_effort"
+      note="${note}↪ tự chuyển model ${PLAN_MODELS[$((model_idx - 1))]:-?} → ${att_model:-auto} (effort $att_effort) do hết quota.
+"
+    fi
+    build_args "$prompt" "$timeout_s" "$att_model" "$att_effort"
+    local SEND_ARGS=("${ARGS[@]}")
+    attempt_log="$run_dir/cli-attempt$attempt.log"
+    SEND_ARGS+=(--log-file "$attempt_log")
+    account_file=""; account_email=""
+    if accounts_enabled; then
+      account_file="$(account_pick)"
+      if [ -z "$account_file" ]; then
+        printf 'gem-task: không có tài khoản khả dụng trong %s — thêm bằng: bash .agents/bin/gem-account add\n' "$ACCOUNTS_DIR" >&2
+        cleanup_locks; trap - EXIT INT TERM; exit 4
+      fi
+      account_email="$(cred email "$account_file")"
+      [ -n "${SLOT_N:-}" ] && printf '%s' "$account_email" > "$SLOTS/slot-$SLOT_N/account" 2>/dev/null
+      printf '  account=%s · model=%s (attempt %s/%s)\n' "$account_email" "${att_model:-auto}" "$attempt" "$max_attempts"
+      printf '# attempt %s account=%s model=%s effort=%s log=%s start=%s\n' \
+        "$attempt" "$account_email" "${att_model:-auto}" "$att_effort" "$attempt_log" \
+        "$(date '+%Y-%m-%dT%H:%M:%S%z')" >> "$run_dir/meta.txt"
+      if ! kc_lock_acquire 180; then
+        printf 'gem-task: không lấy được keychain lock (pid %s) — thử lại sau\n' "$(cat "$KC_LOCK/pid" 2>/dev/null)" >&2
+        cleanup_locks; trap - EXIT INT TERM; exit 4
+      fi
+      # Preflight nhẹ: nếu access token đã hết hạn (expires_in < 0) vẫn OK (refresh token lo), không cần heal ở đây
+      local exp_s
+      exp_s="$(cred refresh-check "$account_file" 2>/dev/null | grep -aoE '"expires_in": -?[0-9]+' | sed 's/.*: //' || true)"
+      if [ -n "$exp_s" ] && [ "$exp_s" -lt 0 ] 2>/dev/null; then
+        :
+      fi
+      if ! cred write "$account_file" >/dev/null 2>&1; then
+        kc_release
+        cred cooldown "$account_email" "$ACCOUNT_COOLDOWN_MIN" "ghi keychain lỗi" >/dev/null 2>&1 || true
+        printf 'gem-task: nạp chứng thư %s lỗi — đánh dấu cooldown\n' "$account_email" >&2
+        if [ "$attempt" -lt "$max_attempts" ]; then
+          note="${note}⚠️ attempt $attempt: nạp chứng thư $account_email lỗi; thử tài khoản khác.
+"
+          attempt=$((attempt + 1)); continue
+        fi
+        cleanup_locks; trap - EXIT INT TERM; exit 3
+      fi
+    fi
+
+    ( cd "$ROOT" && exec env NO_COLOR=1 CLICOLOR=0 "${SEND_ARGS[@]}" ) > "$run_dir/worker.log" 2>&1 &
+    wpid=$!
+    printf '%s' "$wpid" > "$run_dir/pid"
+
+    if accounts_enabled; then
+      got="$(wait_auth_ok "$attempt_log" "$account_email" "$wpid")"
+      auth_rc=$?
+      kc_release
+      if [ "$auth_rc" -ne 0 ]; then
+        kill -TERM "$wpid" 2>/dev/null; sleep 1; kill -KILL "$wpid" 2>/dev/null
+        wait "$wpid" 2>/dev/null
+        rm -f "$run_dir/pid"
+        cred cooldown "$account_email" "$ACCOUNT_COOLDOWN_MIN" "auth không khớp: ${got:-?}" >/dev/null 2>&1 || true
+        printf 'gem-task: worker xác thực sai tài khoản (muốn %s, thấy %s) — chuyển tài khoản khác\n' \
+          "$account_email" "${got:-?}" >&2
+        if [ "$attempt" -lt "$max_attempts" ]; then
+          [ -n "${SLOT_N:-}" ] && rm -f "$SLOTS/slot-$SLOT_N/account" 2>/dev/null
+          note="${note}⚠️ attempt $attempt: tài khoản $account_email xác thực lỗi (thấy ${got:-?}); chuyển tài khoản.
+"
+          attempt=$((attempt + 1)); continue
+        fi
+        cleanup_locks; trap - EXIT INT TERM; exit 3
+      fi
+      cred touch "$account_email" >/dev/null 2>&1 || true
+      printf '  ✓ xác thực: %s\n' "$account_email"
+    else
+      kc_release
+    fi
+
+    deadline=$(( $(date +%s) + timeout_s + 120 ))
+    while kill -0 "$wpid" 2>/dev/null; do
+      if [ -f "$STOP" ]; then
+        printf '⛔ STOP — dừng worker (pid %s)\n' "$wpid"
+        kill -TERM "$wpid" 2>/dev/null; killed=1; sleep 2; kill -KILL "$wpid" 2>/dev/null
+        break
+      fi
+      if [ "$(date +%s)" -gt "$deadline" ]; then
+        printf '⛔ quá hạn %s phút — kill worker (pid %s)\n' "$OPT_TIMEOUT" "$wpid"
+        kill -TERM "$wpid" 2>/dev/null; killed=2; sleep 2; kill -KILL "$wpid" 2>/dev/null
+        break
+      fi
+      sleep 3
+    done
+    wait "$wpid" 2>/dev/null
+    rc=$?
+    rm -f "$run_dir/pid"
+
+    # lưu lại token đã refresh cho tài khoản này (nếu slot đúng là tài khoản đó)
+    if [ -n "$account_file" ]; then
+      capture_account_token "$account_file" "$account_email"
+    fi
+
+    if [ "$rc" -ne 0 ]; then
+      if capacity_hit "$run_dir" "$attempt"; then
+        # 503 hết capacity phía server: không lỗi account/quota, thử lại sau ít giây (tối đa 2 lượt thêm)
+        if [ "$attempt" -lt "$max_attempts" ] || [ "$attempts_extra" -lt 2 ]; then
+          [ "$attempt" -ge "$max_attempts" ] && attempts_extra=$((attempts_extra + 1))
+          printf '⏳ model %s hết capacity tạm thời (503) trên %s — thử lại sau 15s (lượt %s)\n' \
+            "${att_model:-auto}" "$account_email" "$attempt"
+          note="${note}⏳ lượt $attempt: model ${att_model:-auto} hết capacity tạm thời (503) trên $account_email; thử lại.
+"
+          [ -f "$run_dir/worker.log" ] && mv "$run_dir/worker.log" "$run_dir/worker-attempt$attempt.log"
+          [ -n "${SLOT_N:-}" ] && rm -f "$SLOTS/slot-$SLOT_N/account" 2>/dev/null
+          sleep 15
+          attempt=$((attempt + 1)); continue
+        fi
+        note="${note}⏳ model ${att_model:-auto} hết capacity (503) — đã thử lại và vẫn fail.
+"
+      elif quota_hit "$run_dir" "$attempt"; then
+        cred cooldown "$account_email" "$ACCOUNT_COOLDOWN_MIN" "hết quota/rate limit" >/dev/null 2>&1 || true
+        if [ "$attempt" -lt "$max_attempts" ]; then
+          local next_idx=$(( attempt / per_model_attempts ))
+          [ "$next_idx" -ge "${#PLAN_MODELS[@]}" ] && next_idx=$(( ${#PLAN_MODELS[@]} - 1 ))
+          if [ "$next_idx" -ne "$model_idx" ]; then
+            printf '⚠️ model %s hết quota trên %s — lượt sau thử model %s (attempt %s/%s)\n' \
+              "${att_model:-auto}" "$account_email" "${PLAN_MODELS[$next_idx]:-auto}" "$attempt" "$max_attempts"
+            note="${note}⚠️ attempt $attempt: model ${att_model:-auto} hết quota trên $account_email.
+"
+          else
+            printf '⚠️ tài khoản %s hết quota/rate-limit — tự chuyển tài khoản khác (attempt %s/%s)\n' \
+              "$account_email" "$attempt" "$max_attempts"
+            note="${note}⚠️ attempt $attempt: $account_email hết quota/rate-limit; tự retry bằng tài khoản khác.
+"
+          fi
+          [ -f "$run_dir/worker.log" ] && mv "$run_dir/worker.log" "$run_dir/worker-attempt$attempt.log"
+          [ -n "${SLOT_N:-}" ] && rm -f "$SLOTS/slot-$SLOT_N/account" 2>/dev/null
+          attempt=$((attempt + 1)); continue
+        else
+          note="${note}⚠️ attempt $attempt: $account_email hết quota/rate-limit.
+"
+        fi
+      fi
+
+      # Phân loại lỗi đăng nhập:
+      # - Không khớp exclusion (conflicts with --effort|invalid model selection|Unknown argument|model.*not found)
+      # - Nếu applyAuthResult: email=<đúng> xuất hiện -> lỗi là việc, không cooldown account. Báo rõ trong note: "lỗi tác vụ, không phải đăng nhập".
+      # - Chỉ cooldown khi log có invalid_grant|401 Unauthorized|Authentication required|refresh token.*(expired|revoked)
+      local is_task_err=0 is_login_err=0
+      if grep -qaE 'conflicts with --effort|invalid model selection|Unknown argument|model.*not found' \
+           "$run_dir/worker.log" "$attempt_log" 2>/dev/null; then
+        is_task_err=1
+      elif grep -qaE "applyAuthResult: email=$account_email" "$attempt_log" 2>/dev/null; then
+        is_task_err=1
+      fi
+
+      if [ "$is_task_err" -eq 1 ]; then
+        printf 'gem-task: attempt %s: lỗi tác vụ, không phải đăng nhập (%s)\n' "$attempt" "$account_email" >&2
+        note="${note}⚠️ attempt $attempt: lỗi tác vụ, không phải đăng nhập ($account_email).
+"
+        break
+      fi
+
+      if accounts_enabled && grep -qaE 'invalid_grant|401 Unauthorized|Authentication required|refresh token.*(expired|revoked)' \
+           "$run_dir/worker.log" "$attempt_log" 2>/dev/null; then
+        is_login_err=1
+      fi
+
+      if [ "$is_login_err" -eq 1 ]; then
+        cred cooldown "$account_email" "$ACCOUNT_COOLDOWN_MIN" "lỗi đăng nhập" >/dev/null 2>&1 || true
+        if [ "$attempt" -lt "$max_attempts" ]; then
+          printf '⚠️ tài khoản %s lỗi đăng nhập — tự chuyển tài khoản khác (attempt %s/%s)\n' \
+            "$account_email" "$attempt" "$max_attempts"
+          note="${note}⚠️ attempt $attempt: $account_email lỗi đăng nhập; tự retry bằng tài khoản khác.
+"
+          [ -f "$run_dir/worker.log" ] && mv "$run_dir/worker.log" "$run_dir/worker-attempt$attempt.log"
+          [ -n "${SLOT_N:-}" ] && rm -f "$SLOTS/slot-$SLOT_N/account" 2>/dev/null
+          attempt=$((attempt + 1)); continue
+        else
+          note="${note}⚠️ attempt $attempt: $account_email lỗi đăng nhập.
+"
+        fi
+      fi
+    fi
+    break
+  done
+
+  cleanup_locks
+  trap - EXIT INT TERM
+
+  "$PYTHON" "$EXTRACTOR" report \
+    --run-dir "$run_dir" --root "$ROOT" --task "$abs" \
+    --exit-code "$rc" --killed "$killed"
+  local erc=$?
+  if [ -n "$note" ]; then
+    {
+      printf '\n## Ghi chú tài khoản (tự động)\n'
+      printf '%s' "$note"
+    } >> "$run_dir/RESULT.md" 2>/dev/null || true
+  fi
+  exit $erc
+}
+
+do_status() {
+  [ -n "$PYTHON" ] && [ -x "$PYTHON" ] || die "không thấy python3"
+  "$PYTHON" "$EXTRACTOR" status --root "$ROOT" --limit "${1:-8}"
+}
+
+do_tail() {
+  local want="${1:-}" n="${2:-30}" dir
+  [ -n "$want" ] || die "thiếu run-id"
+  if [ -d "$RUNS/$want" ]; then
+    dir="$RUNS/$want"
+  else
+    dir="$(ls -1d "$RUNS"/*"$want"* 2>/dev/null | head -1)"
+  fi
+  [ -n "${dir:-}" ] && [ -d "$dir" ] || die "không thấy run: $want"
+  printf '== %s (worker.log, %s dòng cuối) ==\n' "$(basename "$dir")" "$n"
+  tail -n "$n" "$dir/worker.log" 2>/dev/null
+}
+
+do_stop() {
+  mkdir -p "$AGENTS" 2>/dev/null || true
+  : > "$STOP"
+  printf '⛔ STOP bật: %s\n' "$STOP"
+  local d p
+  for d in "$SLOTS"/* "$SCOPES"/* "$RENDER_LOCK" "$LEGACY_LOCK"; do
+    [ -d "$d" ] || continue
+    p="$(cat "$d/pid" 2>/dev/null || true)"
+    if pid_alive "$p"; then
+      kill -TERM "$p" 2>/dev/null || true
+      printf '   TERM → pid %s (%s)\n' "$p" "$(basename "$d")"
+    fi
+  done
+  sleep 2
+  for d in "$SLOTS"/* "$SCOPES"/* "$RENDER_LOCK" "$LEGACY_LOCK"; do
+    [ -d "$d" ] || continue
+    p="$(cat "$d/pid" 2>/dev/null || true)"
+    if pid_alive "$p"; then kill -KILL "$p" 2>/dev/null || true; fi
+  done
+  printf '   Tắt STOP: bash .agents/bin/gem-task resume\n'
+}
+
+do_resume() {
+  rm -f "$STOP"
+  printf '✓ STOP tắt\n'
+}
+
+do_enqueue() {
+  local task="${1:-}"
+  [ -n "$task" ] || die "thiếu task file"
+  validate_task "$task"
+  [ -f "$task" ] || die "không thấy task: $task"
+  mkdir -p "$QUEUE"
+  local dest
+  dest="$QUEUE/$(basename "$task")"
+  if [ -e "$dest" ]; then
+    dest="$QUEUE/$(date '+%Y%m%d-%H%M%S')__$(basename "$task")"
+  fi
+  cp "$task" "$dest"
+  printf '✓ xếp hàng: %s\n' "$dest"
+  printf '  Daemon tự lấy task (song song tối đa %s slot): launchctl list | grep com.sokinl.agy-worker\n' "$(effective_slots)"
+}
+
+do_model() { # [show|gemini|gptoss|auto|<model>]
+  local want="${1:-show}" cfg="$AGENTS/config.env" model="" effort="" label=""
+  [ -f "$cfg" ] || die "không thấy $cfg"
+  case "$want" in
+    show|"")
+      printf 'model chính : %s (effort %s)\n' "${DEFAULT_MODEL:-auto (Gemini 3.8 Flash)}" "${DEFAULT_EFFORT:-high}"
+      printf 'thứ tự chạy : %s\n' "$(model_chain_label)"
+      printf 'fallback    : %s\n' "${MODEL_CHAIN:-— (tắt: chỉ dùng model chính, hết quota là dừng)}"
+      printf 'đổi         : bash .agents/bin/gem-task model gemini | gptoss | auto\n'
+      return 0
+      ;;
+    gemini|gemini-high) model="gemini-3.8-flash-high"; effort="high"; label="Gemini 3.8 Flash High" ;;
+    gptoss|gpt-oss|gptoss-medium) model="gpt-oss-120b-medium"; effort="medium"; label="GPT-OSS 120B Medium" ;;
+    auto) model=""; effort="high"; label="auto (Gemini 3.8 Flash mặc định tài khoản)" ;;
+    *)
+      model="$want"; label="$want"
+      case "$want" in *-medium) effort="medium";; *-low) effort="low";; *) effort="high";; esac
+      ;;
+  esac
+  "$PYTHON" - "$cfg" "$model" "$effort" <<'PY'
+import re, sys
+path, model, effort = sys.argv[1], sys.argv[2], sys.argv[3]
+text = open(path, encoding="utf-8").read()
+def setkv(s, k, v):
+    pat = re.compile(r"(?m)^" + re.escape(k) + r"=.*$")
+    if pat.search(s):
+        return pat.sub(k + "=" + v, s, count=1)
+    return s.rstrip("\n") + "\n" + k + "=" + v + "\n"
+text = setkv(text, "DEFAULT_MODEL", model)
+text = setkv(text, "DEFAULT_EFFORT", effort)
+open(path, "w", encoding="utf-8").write(text)
+PY
+  printf '✓ model chính → %s (effort %s)\n' "$label" "$effort"
+  printf '  task mới chạy model này; hết quota thì tự nhảy theo MODEL_CHAIN: %s\n' "${MODEL_CHAIN:-— (tắt)}"
+  printf '  kiểm tra: bash .agents/bin/gem-task health\n'
+}
+
+# ---------- dispatch ----------
+cmd="${1:-}"
+[ $# -gt 0 ] && shift
+case "$cmd" in
+  health)   do_health ;;
+  model)    do_model "${1:-show}" ;;
+  run)      do_run "${1:-}" ;;
+  dry-run)  do_dry "${1:-}" ;;
+  status)   do_status "${1:-8}" ;;
+  tail)     do_tail "${1:-}" "${2:-30}" ;;
+  stop)     do_stop ;;
+  resume)   do_resume ;;
+  enqueue)  do_enqueue "${1:-}" ;;
+  accounts)
+    cmd2="${1:-}"
+    if [ "$cmd2" = "add" ] || [ "$cmd2" = "login" ] || [ "$cmd2" = "use" ] || [ "$cmd2" = "verify" ] || [ "$cmd2" = "capture" ] || [ "$cmd2" = "heal" ]; then
+      exec bash "$AGENTS/bin/gem-account" "$@"
+    fi
+    exec bash "$AGENTS/bin/gem-account" list ;;
+  account)  exec bash "$AGENTS/bin/gem-account" "$@" ;;
+  ""|-h|--help|help) usage ;;
+  *) usage; exit 2 ;;
+esac

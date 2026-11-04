@@ -1,0 +1,43 @@
+# tier	name	paths	note  (sinh tự động bởi tools/skill-tiers.py — đừng sửa tay)
+HOT	animate	/Users/luongthanhvanlong/.claude/skills/x-animate;/Users/luongthanhvanlong/.agents/skills/animate	nạp mọi turn — việc chính của workspace
+HOT	animation-performance	/Users/luongthanhvanlong/.claude/skills/x-animation-performance;/Users/luongthanhvanlong/.agents/skills/animation-performance	nạp mọi turn — việc chính của workspace
+HOT	animation-vocabulary	/Users/luongthanhvanlong/.claude/skills/x-animation-vocabulary;/Users/luongthanhvanlong/.agents/skills/animation-vocabulary	nạp mọi turn — việc chính của workspace
+HOT	apple-design	/Users/luongthanhvanlong/.claude/skills/apple-design;/Users/luongthanhvanlong/.agents/skills/apple-design	nạp mọi turn — việc chính của workspace
+HOT	article-writing	/Users/luongthanhvanlong/.claude/skills/article-writing;/Users/luongthanhvanlong/.agents/skills/article-writing	nạp mọi turn — việc chính của workspace
+HOT	brand-voice	/Users/luongthanhvanlong/.claude/skills/brand-voice;/Users/luongthanhvanlong/.agents/skills/brand-voice	nạp mọi turn — việc chính của workspace
+HOT	break-ui	/Users/luongthanhvanlong/.claude/skills/x-break-ui;/Users/luongthanhvanlong/.agents/skills/break-ui	nạp mọi turn — việc chính của workspace
+HOT	content-engine	/Users/luongthanhvanlong/.claude/skills/content-engine;/Users/luongthanhvanlong/.agents/skills/content-engine	nạp mọi turn — việc chính của workspace
+HOT	crosspost	/Users/luongthanhvanlong/.claude/skills/crosspost;/Users/luongthanhvanlong/.agents/skills/crosspost	nạp mọi turn — việc chính của workspace
+HOT	ds-flow-video	/Users/luongthanhvanlong/.claude/skills/ds-flow-video;/Users/luongthanhvanlong/.agents/skills/ds-flow-video	nạp mọi turn — việc chính của workspace
+HOT	ds-tao-video	/Users/luongthanhvanlong/.claude/skills/ds-tao-video;/Users/luongthanhvanlong/.agents/skills/ds-tao-video	nạp mọi turn — việc chính của workspace
+HOT	ds-top-skill	/Users/luongthanhvanlong/.claude/skills/ds-top-skill;/Users/luongthanhvanlong/.agents/skills/ds-top-skill	nạp mọi turn — việc chính của workspace
+HOT	ds-viet-writing	/Users/luongthanhvanlong/.claude/skills/ds-viet-writing;/Users/luongthanhvanlong/.agents/skills/ds-viet-writing	nạp mọi turn — việc chính của workspace
+HOT	emil-design-eng	/Users/luongthanhvanlong/.claude/skills/x-emil-design-eng;/Users/luongthanhvanlong/.agents/skills/emil-design-eng	nạp mọi turn — việc chính của workspace
+HOT	fal-ai-media	/Users/luongthanhvanlong/.claude/skills/fal-ai-media;/Users/luongthanhvanlong/.agents/skills/fal-ai-media	nạp mọi turn — việc chính của workspace
+HOT	find-animation-opportunities	/Users/luongthanhvanlong/.claude/skills/x-find-animation-opportunities;/Users/luongthanhvanlong/.agents/skills/find-animation-opportunities	nạp mọi turn — việc chính của workspace
+HOT	find-skills	/Users/luongthanhvanlong/.claude/skills/find-skills;/Users/luongthanhvanlong/.agents/skills/find-skills	nạp mọi turn — việc chính của workspace
+HOT	improve-animations	/Users/luongthanhvanlong/.claude/skills/x-improve-animations;/Users/luongthanhvanlong/.agents/skills/improve-animations	nạp mọi turn — việc chính của workspace
+HOT	quy-luat-content-viet	/Users/luongthanhvanlong/.claude/skills/x-quy-luat-content-viet;/Users/luongthanhvanlong/.agents/skills/quy-luat-content-viet	nạp mọi turn — việc chính của workspace
+HOT	remotion-video-creation	/Users/luongthanhvanlong/.claude/skills/remotion-video-creation;/Users/luongthanhvanlong/.agents/skills/remotion-video-creation	nạp mọi turn — việc chính của workspace
+HOT	remove-animations	/Users/luongthanhvanlong/.claude/skills/x-remove-animations;/Users/luongthanhvanlong/.agents/skills/remove-animations	nạp mọi turn — việc chính của workspace
+HOT	review-animations	/Users/luongthanhvanlong/.claude/skills/x-review-animations;/Users/luongthanhvanlong/.agents/skills/review-animations	nạp mọi turn — việc chính của workspace
+HOT	skill-stocktake	/Users/luongthanhvanlong/.claude/skills/skill-stocktake;/Users/luongthanhvanlong/.agents/skills/skill-stocktake	nạp mọi turn — việc chính của workspace
+HOT	sokinl-custom-formats	/Users/luongthanhvanlong/.claude/skills/sokinl-custom-formats;/Users/luongthanhvanlong/.agents/skills/sokinl-custom-formats	nạp mọi turn — việc chính của workspace
+HOT	sokinl-video	/Users/luongthanhvanlong/.claude/skills/sokinl-video;/Users/luongthanhvanlong/.agents/skills/sokinl-video	nạp mọi turn — việc chính của workspace
+HOT	ui-demo	/Users/luongthanhvanlong/.claude/skills/ui-demo;/Users/luongthanhvanlong/.agents/skills/ui-demo	nạp mọi turn — việc chính của workspace
+HOT	video-editing	/Users/luongthanhvanlong/.claude/skills/video-editing;/Users/luongthanhvanlong/.agents/skills/video-editing	nạp mọi turn — việc chính của workspace
+PLAYBOOK	agentvid-motion-big-canvas-mindmap-9x16	/Users/luongthanhvanlong/.claude/skills/agentvid-motion-big-canvas-mindmap-9x16	kit video: file nằm nguyên ở ~/.claude/skills, KHÔNG nạp catalog — đọc theo path
+PLAYBOOK	agentvid-motion-comic-hype-9x16	/Users/luongthanhvanlong/.claude/skills/agentvid-motion-comic-hype-9x16	kit video: file nằm nguyên ở ~/.claude/skills, KHÔNG nạp catalog — đọc theo path
+PLAYBOOK	agentvid-motion-farm-market-9x16	/Users/luongthanhvanlong/.claude/skills/agentvid-motion-farm-market-9x16	kit video: file nằm nguyên ở ~/.claude/skills, KHÔNG nạp catalog — đọc theo path
+PLAYBOOK	agentvid-motion-option-compare-basic-9x16	/Users/luongthanhvanlong/.claude/skills/agentvid-motion-option-compare-basic-9x16	kit video: file nằm nguyên ở ~/.claude/skills, KHÔNG nạp catalog — đọc theo path
+PLAYBOOK	agentvid-motion-option-compare-pro-9x16	/Users/luongthanhvanlong/.claude/skills/agentvid-motion-option-compare-pro-9x16	kit video: file nằm nguyên ở ~/.claude/skills, KHÔNG nạp catalog — đọc theo path
+PLAYBOOK	agentvid-motion-product-promo-9x16	/Users/luongthanhvanlong/.claude/skills/agentvid-motion-product-promo-9x16	kit video: file nằm nguyên ở ~/.claude/skills, KHÔNG nạp catalog — đọc theo path
+PLAYBOOK	agentvid-motion-profile-intro-16x9	/Users/luongthanhvanlong/.claude/skills/agentvid-motion-profile-intro-16x9	kit video: file nằm nguyên ở ~/.claude/skills, KHÔNG nạp catalog — đọc theo path
+PLAYBOOK	agentvid-motion-tech-brief-9x16	/Users/luongthanhvanlong/.claude/skills/agentvid-motion-tech-brief-9x16	kit video: file nằm nguyên ở ~/.claude/skills, KHÔNG nạp catalog — đọc theo path
+PLAYBOOK	sokinl-kit-big-canvas	/Users/luongthanhvanlong/.claude/skills/sokinl-kit-big-canvas	kit video: file nằm nguyên ở ~/.claude/skills, KHÔNG nạp catalog — đọc theo path
+PLAYBOOK	sokinl-kit-comic-hype	/Users/luongthanhvanlong/.claude/skills/sokinl-kit-comic-hype	kit video: file nằm nguyên ở ~/.claude/skills, KHÔNG nạp catalog — đọc theo path
+PLAYBOOK	sokinl-kit-explainer	/Users/luongthanhvanlong/.claude/skills/sokinl-kit-explainer	kit video: file nằm nguyên ở ~/.claude/skills, KHÔNG nạp catalog — đọc theo path
+PLAYBOOK	sokinl-kit-farm-market	/Users/luongthanhvanlong/.claude/skills/sokinl-kit-farm-market	kit video: file nằm nguyên ở ~/.claude/skills, KHÔNG nạp catalog — đọc theo path
+PLAYBOOK	sokinl-kit-option-compare	/Users/luongthanhvanlong/.claude/skills/sokinl-kit-option-compare	kit video: file nằm nguyên ở ~/.claude/skills, KHÔNG nạp catalog — đọc theo path
+PLAYBOOK	sokinl-kit-product-promo	/Users/luongthanhvanlong/.claude/skills/sokinl-kit-product-promo	kit video: file nằm nguyên ở ~/.claude/skills, KHÔNG nạp catalog — đọc theo path
+PLAYBOOK	sokinl-kit-tech-brief	/Users/luongthanhvanlong/.claude/skills/sokinl-kit-tech-brief	kit video: file nằm nguyên ở ~/.claude/skills, KHÔNG nạp catalog — đọc theo path

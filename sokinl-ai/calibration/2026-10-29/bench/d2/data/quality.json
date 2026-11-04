@@ -1,0 +1,14 @@
+{
+  "mode": "auto-draft",
+  "selected_kit": "comic",
+  "engine": "ollama-llm",
+  "editorial_core": {
+    "target_audience": "Người dùng máy in 3D làm tại nhà hoặc bán sản phẩm 3D.",
+    "pain_or_curiosity": "Các vấn đề kỹ thuật khi in (kéo sợi, tốc độ chậm, sai thông số) và chi phí bị phân tán.",
+    "core_message": "Dùng PETG 300mm/s, sai số 0.02mm là khắc phục mọi lỗi in nhanh."
+  },
+  "selected_hook": "In PETG mà cứ bị kéo sợi, tốn cả nguyên cuộn.",
+  "word_rate_status": "passed (<= 12 words/scene, 2.5–3 wps)",
+  "text_overflow_status": "passed (<= 7 words, < 40 chars/scene)",
+  "note": "Bản nháp có giải thích khoa học từ LLM (ollama-llm), hook 3 góc, tách voiceover vs on_screen_text."
+}

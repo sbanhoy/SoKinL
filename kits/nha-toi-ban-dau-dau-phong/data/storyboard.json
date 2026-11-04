@@ -1,0 +1,70 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "hook",
+      "lines": [
+        {
+          "text": "Dầu chợ rẻ hóa chất"
+        }
+      ],
+      "audioDuration": 2.38,
+      "sceneDuration": 2.88,
+      "duration": 2.88
+    },
+    {
+      "id": "s02",
+      "type": "label",
+      "top": "DẦU ĐẬU PHỘNG QUẢNG",
+      "title": "100% đậu Quảng Ngãi",
+      "bottom": "",
+      "audioDuration": 3.31,
+      "sceneDuration": 3.81,
+      "duration": 3.81
+    },
+    {
+      "id": "s03",
+      "type": "tips",
+      "title": "Chất lượng",
+      "card": {
+        "label": "Đặc tính",
+        "items": [
+          {
+            "text": "Giá 179K/lít"
+          }
+        ]
+      },
+      "audioDuration": 3.72,
+      "sceneDuration": 4.22,
+      "duration": 4.22
+    },
+    {
+      "id": "s04",
+      "type": "tips",
+      "title": "Giá bán",
+      "card": {
+        "label": "Ưu đãi",
+        "items": [
+          {
+            "text": "Giá 179K"
+          }
+        ]
+      },
+      "audioDuration": 3.74,
+      "sceneDuration": 4.24,
+      "duration": 4.24
+    },
+    {
+      "id": "s05",
+      "type": "offer",
+      "price": "179K",
+      "unit": "đ",
+      "per": "sản phẩm",
+      "stamp": "GIÁ THAM KHẢO 10/2026",
+      "cta": "Nhắn tin đặt hàng",
+      "audioDuration": 2.98,
+      "sceneDuration": 3.48,
+      "duration": 3.48
+    }
+  ]
+}

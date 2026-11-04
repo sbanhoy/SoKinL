@@ -1,0 +1,87 @@
+{
+  "title": "Dầu đậu phộng Quảng Ngãi chuẩn",
+  "source": "data/facts.md",
+  "language": "vi",
+  "align": "estimate",
+  "scenes": [
+    {
+      "id": "s01",
+      "voiceover": "Mua dầu ăn rẻ ngoài chợ toàn mùi hóa chất.",
+      "on_screen_text": "Dầu chợ rẻ hóa chất",
+      "lines": [
+        {
+          "text": "Mua dầu ăn rẻ ngoài chợ toàn mùi hóa chất."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "voiceover": "Nhà tôi ép một trăm phần trăm đậu phộng chuẩn gốc Quảng Ngãi.",
+      "on_screen_text": "100% đậu Quảng Ngãi",
+      "lines": [
+        {
+          "text": "Nhà tôi ép một trăm phần trăm đậu phộng chuẩn gốc Quảng Ngãi."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "voiceover": "Giá bán một trăm bảy mươi chín nghìn đồng một lít thơm lừng cả gian",
+      "on_screen_text": "Giá 179K/lít",
+      "lines": [
+        {
+          "text": "Giá bán một trăm bảy mươi chín nghìn đồng một lít thơm lừng cả gian"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "voiceover": "Chỉ một trăm bảy mươi chín nghìn đồng đổi lấy bữa cơm gia đình sạch.",
+      "on_screen_text": "Giá 179K",
+      "lines": [
+        {
+          "text": "Chỉ một trăm bảy mươi chín nghìn đồng đổi lấy bữa cơm gia đình sạch."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "voiceover": "Đặt mua chai dầu nguyên chất ngay dưới video nhé.",
+      "on_screen_text": "Đặt mua dầu sạch",
+      "lines": [
+        {
+          "text": "Đặt mua chai dầu nguyên chất ngay dưới video nhé."
+        }
+      ]
+    }
+  ],
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Ngọc Huyền",
+    "tempo": 1
+  },
+  "editorial_core": {
+    "target_audience": "Người nội trợ quan tâm đến sức khỏe gia đình và thực phẩm sạch",
+    "pain_or_curiosity": "Lo sợ dầu ăn giá rẻ ngoài chợ chứa hóa chất độc hại",
+    "core_message": "Dầu đậu phộng 100% Quảng Ngãi nguyên chất, giá chuẩn 179k an toàn cho sức khỏe"
+  },
+  "hook_selection": {
+    "hook_candidates": [
+      {
+        "angle": "pain_or_mistake",
+        "text": "Mua dầu ăn rẻ ngoài chợ toàn mùi hóa chất."
+      },
+      {
+        "angle": "result_or_stat",
+        "text": "Đậu phộng Quảng Ngãi ép chuẩn 100% nguyên chất."
+      },
+      {
+        "angle": "curiosity_question",
+        "text": "Sao dám ăn dầu rẻ trôi nổi ngoài chợ?"
+      }
+    ],
+    "selected_hook": "Mua dầu ăn rẻ ngoài chợ toàn mùi hóa chất.",
+    "selection_reason": "Đánh thẳng vào nỗi sợ thực phẩm bẩn ngay 3 giây đầu",
+    "selected_angle": "pain_or_mistake"
+  }
+}

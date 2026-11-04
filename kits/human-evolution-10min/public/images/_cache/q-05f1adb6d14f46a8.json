@@ -1,0 +1,38 @@
+{
+ "query": "Orrorin location",
+ "at": "2026-10-27T06:14:27.364Z",
+ "candidates": [
+  {
+   "title": "File:Kenia.PNG",
+   "mime": "image/png",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Kenia.PNG",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Kenia.PNG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Kenia.PNG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbWidth": 1600,
+   "thumbHeight": 1600,
+   "width": 341,
+   "height": 341,
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "artist": "Unknown Unknown (original) Floris V at Dutch Wikipedia (this version)",
+   "credit": "This file was derived from: BlankMap-Africa.png (version of 2005-04-03T16:47:14)",
+   "_rank": 0
+  },
+  {
+   "title": "File:Orrorin location.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Orrorin_location.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Orrorin_location.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Orrorin_location.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbWidth": 1600,
+   "thumbHeight": 1513,
+   "width": 1193,
+   "height": 1128,
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "Chartep",
+   "credit": "Own work",
+   "_rank": 1
+  }
+ ]
+}

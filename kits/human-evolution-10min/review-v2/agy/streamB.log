@@ -1,0 +1,30 @@
+cat: review-v2/prompts/ch5.txt: No such file or directory
+15:32:28 START ch5 (review-v2/clips/clip-ch5.mp4)
+15:32:28 END ch5 rc=0 bytes=0
+cat: review-v2/prompts/ch6.txt: No such file or directory
+15:32:28 START ch6 (review-v2/clips/clip-ch6.mp4)
+15:32:28 END ch6 rc=0 bytes=0
+cat: review-v2/prompts/ch7.txt: No such file or directory
+15:32:28 START ch7 (review-v2/clips/clip-ch7.mp4)
+15:32:28 END ch7 rc=0 bytes=0
+cat: review-v2/prompts/outro.txt: No such file or directory
+15:32:28 START outro (review-v2/clips/clip-outro.mp4)
+15:32:28 END outro rc=0 bytes=0
+15:32:28 START transcript (out/captions.srt)
+15:32:28 END transcript rc=0 bytes=0
+15:32:28 START visual (out/contact-sheet.jpg)
+15:32:28 END visual rc=0 bytes=0
+15:32:28 DONE-ALL ch5 ch6 ch7 outro transcript visual
+15:34:18 START ch5 (review-v2/clips/clip-ch5.mp4)
+15:35:52 END ch5 rc=0 bytes=4041
+15:35:52 START ch6 (review-v2/clips/clip-ch6.mp4)
+15:37:34 END ch6 rc=0 bytes=4408
+15:37:34 START ch7 (review-v2/clips/clip-ch7.mp4)
+15:39:33 END ch7 rc=0 bytes=4551
+15:39:33 START outro (review-v2/clips/clip-outro.mp4)
+15:41:09 END outro rc=0 bytes=4196
+15:41:09 START transcript (out/captions.srt)
+15:42:35 END transcript rc=0 bytes=4827
+15:42:35 START visual (out/contact-sheet.jpg)
+15:43:39 END visual rc=0 bytes=2191
+15:43:39 DONE-ALL ch5 ch6 ch7 outro transcript visual

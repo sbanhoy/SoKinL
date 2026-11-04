@@ -1,0 +1,194 @@
+[
+  {
+    "sfx": "synth-pop",
+    "scene": "s01-hook",
+    "word": "lệnh",
+    "vol": 0.22
+  },
+  {
+    "sfx": "synth-whoosh",
+    "scene": "s01-hook",
+    "word": "đáng",
+    "vol": 0.2
+  },
+  {
+    "sfx": "synth-whoosh",
+    "scene": "s02-old",
+    "at": 0,
+    "vol": 0.2
+  },
+  {
+    "sfx": "synth-tick",
+    "scene": "s02-old",
+    "word": "cắt",
+    "vol": 0.18
+  },
+  {
+    "sfx": "synth-tick",
+    "scene": "s02-old",
+    "word": "phụ",
+    "vol": 0.18
+  },
+  {
+    "sfx": "synth-tick",
+    "scene": "s02-old",
+    "word": "nhạc",
+    "vol": 0.18
+  },
+  {
+    "sfx": "synth-impact",
+    "scene": "s02-old",
+    "word": "hàng",
+    "vol": 0.24
+  },
+  {
+    "sfx": "synth-whoosh",
+    "scene": "s03-compare",
+    "at": 0,
+    "vol": 0.2
+  },
+  {
+    "sfx": "synth-tick",
+    "scene": "s03-compare",
+    "word": "mẫu",
+    "vol": 0.18
+  },
+  {
+    "sfx": "synth-tick",
+    "scene": "s03-compare",
+    "word": "ráp",
+    "vol": 0.18
+  },
+  {
+    "sfx": "synth-pop",
+    "scene": "s04-stat",
+    "word": "repo",
+    "vol": 0.2
+  },
+  {
+    "sfx": "synth-impact",
+    "scene": "s04-stat",
+    "word": "2.000",
+    "vol": 0.26
+  },
+  {
+    "sfx": "synth-success",
+    "scene": "s04-stat",
+    "word": "mit",
+    "vol": 0.22
+  },
+  {
+    "sfx": "synth-pop",
+    "scene": "s05-tree",
+    "word": "3",
+    "vol": 0.2
+  },
+  {
+    "sfx": "synth-tick",
+    "scene": "s05-tree",
+    "word": "hiểu",
+    "vol": 0.18
+  },
+  {
+    "sfx": "synth-tick",
+    "scene": "s05-tree",
+    "word": "dựng",
+    "vol": 0.18
+  },
+  {
+    "sfx": "synth-tick",
+    "scene": "s05-tree",
+    "word": "nhịp",
+    "vol": 0.18
+  },
+  {
+    "sfx": "synth-whoosh",
+    "scene": "s06-flow",
+    "at": 0,
+    "vol": 0.2
+  },
+  {
+    "sfx": "synth-tick",
+    "scene": "s06-flow",
+    "word": "tuyến",
+    "vol": 0.18
+  },
+  {
+    "sfx": "synth-tick",
+    "scene": "s06-flow",
+    "word": "công",
+    "vol": 0.18
+  },
+  {
+    "sfx": "synth-pop",
+    "scene": "s06-flow",
+    "word": "0,95",
+    "vol": 0.22
+  },
+  {
+    "sfx": "synth-whoosh",
+    "scene": "s07-bars",
+    "at": 0,
+    "vol": 0.2
+  },
+  {
+    "sfx": "synth-pop",
+    "scene": "s07-bars",
+    "word": "0,1%",
+    "vol": 0.22
+  },
+  {
+    "sfx": "synth-impact",
+    "scene": "s07-bars",
+    "word": "17",
+    "vol": 0.24
+  },
+  {
+    "sfx": "synth-error",
+    "scene": "s08-limit",
+    "word": "rẻ",
+    "vol": 0.24
+  },
+  {
+    "sfx": "synth-pop",
+    "scene": "s08-limit",
+    "word": "8",
+    "vol": 0.2
+  },
+  {
+    "sfx": "synth-tick",
+    "scene": "s08-limit",
+    "word": "4",
+    "vol": 0.18
+  },
+  {
+    "sfx": "synth-whoosh",
+    "scene": "s09-apply",
+    "at": 0,
+    "vol": 0.2
+  },
+  {
+    "sfx": "synth-tick",
+    "scene": "s09-apply",
+    "word": "học",
+    "vol": 0.18
+  },
+  {
+    "sfx": "synth-success",
+    "scene": "s09-apply",
+    "word": "nhẹ",
+    "vol": 0.22
+  },
+  {
+    "sfx": "synth-riser",
+    "scene": "s10-outro",
+    "at": 0,
+    "vol": 0.2
+  },
+  {
+    "sfx": "synth-pop",
+    "scene": "s10-outro",
+    "word": "muốn",
+    "vol": 0.22
+  }
+]

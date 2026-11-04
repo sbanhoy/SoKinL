@@ -1,0 +1,360 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "[storyboard] s01: word \"undefined\" not spoken; using fallback",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "16",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "",
+        "line": 214
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 3,
+    "findings": [
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 6.222,
+        "selector": "div.jl-top",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 261.83,
+          "top": 611.39,
+          "right": 707.2,
+          "bottom": 704.8,
+          "width": 445.37,
+          "height": 93.41
+        },
+        "containerSelector": "#sc-s03",
+        "text": "NGUYÊN CHẤT",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 16
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 261.83,
+          "y": 611.39,
+          "width": 445.37,
+          "height": 93.41
+        },
+        "firstSeen": 6.222,
+        "lastSeen": 6.222,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.222
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 6.222,
+        "selector": "div.jl-title",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 142.18,
+          "top": 696.05,
+          "right": 835.43,
+          "bottom": 1003,
+          "width": 693.25,
+          "height": 306.95
+        },
+        "containerSelector": "#sc-s03",
+        "text": "Khí ethylene thúc chín",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 16
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 142.18,
+          "y": 696.05,
+          "width": 693.25,
+          "height": 306.95
+        },
+        "firstSeen": 6.222,
+        "lastSeen": 6.222,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.222
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 6.222,
+        "selector": "div.stamp.rv > span:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 667.65,
+          "top": 1111.79,
+          "right": 820.55,
+          "bottom": 1242.92,
+          "width": 152.91,
+          "height": 131.13
+        },
+        "containerSelector": "#sc-s03",
+        "text": "CHỌN LỌC",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 16
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 667.65,
+          "y": 1111.79,
+          "width": 152.91,
+          "height": 131.13
+        },
+        "firstSeen": 6.222,
+        "lastSeen": 6.222,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.222
+        ]
+      }
+    ],
+    "duration": 16,
+    "samples": [
+      0.889,
+      2.667,
+      4.444,
+      6.222,
+      8,
+      9.778,
+      11.556,
+      13.333,
+      15.111
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 3,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.18:1; WCAG AA requires 3:1.",
+        "text": "lạnh",
+        "fg": "rgb(181,83,15)",
+        "bg": "rgb(177,171,156)",
+        "ratio": 2.18,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(147,67,12)",
+        "large": true,
+        "selector": "div > div:nth-of-type(4) > div:nth-of-type(1) > div > span:nth-of-type(5)",
+        "dataAttributes": {
+          "data-s": "on"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 690.828125,
+          "y": 1408.203125,
+          "width": 93.796875,
+          "height": 64
+        },
+        "time": 0.889,
+        "times": [
+          0.889
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      0.889,
+      4.444,
+      8,
+      11.556,
+      15.111
+    ],
+    "checked": 27,
+    "passed": 26
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 5,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Để xoài trong tủ lạnh\" (5 words) is on screen 0.87 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Để xoài trong tủ lạnh",
+        "selector": "#captions > div:nth-of-type(1) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 295.36,
+          "y": 1408.58,
+          "width": 489.27,
+          "height": 60
+        },
+        "time": 0.039,
+        "words": 5,
+        "seconds": 0.867,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Xoài tiết khí ethylene làm\" (5 words) is on screen 1.20 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Xoài tiết khí ethylene làm",
+        "selector": "#captions > div:nth-of-type(3) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 244.38,
+          "y": 1408.2,
+          "width": 591.23,
+          "height": 60
+        },
+        "time": 2.641,
+        "words": 5,
+        "seconds": 1.195,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Duy trì kho lạnh chuẩn\" (5 words) is on screen 1.16 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Duy trì kho lạnh chuẩn",
+        "selector": "#captions > div:nth-of-type(5) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 280.23,
+          "y": 1408.2,
+          "width": 519.54,
+          "height": 60
+        },
+        "time": 5.641,
+        "words": 5,
+        "seconds": 1.164,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"ở mức 12 độ C.\" (5 words) is on screen 1.46 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "ở mức 12 độ C.",
+        "selector": "#captions > div:nth-of-type(6) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 370.44,
+          "y": 1408.2,
+          "width": 339.11000000000007,
+          "height": 60
+        },
+        "time": 6.906,
+        "words": 5,
+        "seconds": 1.461,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Giữ đúng nhiệt độ để\" (5 words) is on screen 0.80 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Giữ đúng nhiệt độ để",
+        "selector": "#captions > div:nth-of-type(7) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 293.88,
+          "y": 1408.2,
+          "width": 492.25,
+          "height": 60
+        },
+        "time": 8.641,
+        "words": 5,
+        "seconds": 0.797,
+        "floorSeconds": 1.5
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 128
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

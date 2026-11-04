@@ -1,0 +1,6 @@
+{
+  "mode": "kit-template",
+  "selected_kit": "product-promo",
+  "reason": "Chọn kit thủ công: Product promo",
+  "note": "Kit Product promo: khung project đã tạo (Chọn kit thủ công: Product promo). Viết data/product.json (thư mục data/) trước khi bấm Build."
+}

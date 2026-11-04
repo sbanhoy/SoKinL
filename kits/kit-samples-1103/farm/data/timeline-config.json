@@ -1,0 +1,31 @@
+{
+  "duration": 21,
+  "fps": 30,
+  "tempo": 1,
+  "kick": [
+    [
+      4,
+      36
+    ]
+  ],
+  "drops": [],
+  "anchors": {
+    "s02-gai": {
+      "scene": {
+        "beat": 6
+      }
+    },
+    "s03-cuong": {
+      "scene": {
+        "beat": 14
+      }
+    },
+    "s04-vai": {
+      "scene": {
+        "beat": 22
+      }
+    }
+  },
+  "outroBed": null,
+  "musicDb": -5
+}

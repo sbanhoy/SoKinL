@@ -1,0 +1,13 @@
+{
+  "source": "synth",
+  "tempo": 96,
+  "key": "Am",
+  "chords": [
+    "Fmaj7",
+    "G",
+    "Am7",
+    "Em7"
+  ],
+  "seed": 42,
+  "note": "Calm lo-fi synth bed for VideoAgent tech brief."
+}

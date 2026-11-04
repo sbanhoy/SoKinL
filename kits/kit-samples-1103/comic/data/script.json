@@ -1,0 +1,41 @@
+{
+  "title": "Ra mắt tính năng Auto-edit",
+  "source": "docs/superpowers/specs/2026-11-02-auto-edit-long-cut-design.md, tools/auto-edit.sh — thiết kế và kịch bản auto-edit studio 2026-11-02",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Thanh Bình",
+    "tempo": 1.0
+  },
+  "align": "auto",
+  "language": "vi",
+  "pronounce": {
+    "Auto-edit": "Ô tô e đít"
+  },
+  "scenes": [
+    {
+      "id": "p01-manual",
+      "lines": [
+        {
+          "text": "Dựng video thủ công quá mệt mỏi!"
+        }
+      ]
+    },
+    {
+      "id": "p02-autoedit",
+      "lines": [
+        {
+          "text": "Chỉ một bấm, chạy Auto-edit ngay!"
+        }
+      ]
+    },
+    {
+      "id": "p03-clean",
+      "outro": true,
+      "lines": [
+        {
+          "text": "Bản dựng cắt gọn, liền mạch ngay!"
+        }
+      ]
+    }
+  ]
+}

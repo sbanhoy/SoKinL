@@ -1,0 +1,48 @@
+{
+  "language": "vi",
+  "style": "night-block",
+  "accent": "#ff7a1a",
+  "music": "drive",
+  "shop": {
+    "name": "SoKinL AI",
+    "logo": "assets/brand/logo-dark-bg.png",
+    "logoOnLight": "assets/brand/logo-light-bg.png",
+    "tagline": "Video 9:16 mất cả ngày?"
+  },
+  "products": [
+    {
+      "kicker": "Starter kit SoKinL",
+      "name": "16 kiểu video mẫu",
+      "ghost": "16 KIT",
+      "price": "",
+      "image": "assets/products/mock-01-gallery.png",
+      "imageKind": "photo",
+      "photos": ["assets/products/mock-05-kitdetail.png"]
+    },
+    {
+      "kicker": "Từ mẫu tới video",
+      "name": "Quy trình trọn gói",
+      "ghost": "PIPELINE",
+      "price": "",
+      "image": "assets/products/mock-02-pipeline.png",
+      "imageKind": "photo",
+      "photos": ["assets/products/mock-04-dashboard.png"]
+    },
+    {
+      "kicker": "Xuất dọc chuẩn đăng",
+      "name": "1080×1920 · 30FPS",
+      "ghost": "9:16",
+      "price": "",
+      "image": "assets/products/mock-03-export.png",
+      "imageKind": "photo",
+      "photos": ["assets/products/mock-04-dashboard.png"]
+    }
+  ],
+  "slam": { "words": ["Chọn", "mẫu", "xuất", "video"] },
+  "grid": { "title": "16 kiểu — chọn kiểu của bạn", "highlight": "của bạn" },
+  "outro": {
+    "line": "Starter kit video 9:16",
+    "highlight": "9:16",
+    "contact": { "label": "Mở studio", "value": "editor.kimminso.com", "sub": "Studio SoKinL AI" }
+  }
+}

@@ -1,0 +1,1083 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>house-review</title>
+<link rel="stylesheet" href="manrope.css">
+<style>
+  :root{
+    --paper:#F3EFE7; --paper-2:#E9E2D6; --ink:#14110D; --ink-soft:#4A4238;
+    --muted:#8B8175; --rule:#CFC5B6; --accent:#C2452D; --accent-soft:#E4B7AC;
+    --dark:#12100E; --dark-soft:#1D1A16; --dark-line:#322C25;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html,body{width:720px; height:1280px; overflow:hidden; background:var(--paper)}
+  body{font-family:"Manrope",system-ui,sans-serif; color:var(--ink);
+       -webkit-font-smoothing:antialiased; text-rendering:geometricPrecision}
+  .scene{position:absolute; inset:0; opacity:0; will-change:opacity,transform; transform-origin:50% 50%}
+  .paper{background:var(--paper)}
+  .dark{background:var(--dark); color:var(--paper)}
+
+  /* paper grain — deterministic, no image asset */
+  .grain{position:absolute; inset:0; opacity:.5; pointer-events:none;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(20,17,13,.028) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgba(20,17,13,.02) 0 1px, transparent 1px 4px);}
+  .dark .grain{background-image:
+      repeating-linear-gradient(0deg, rgba(243,239,231,.05) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgba(243,239,231,.035) 0 1px, transparent 1px 4px);}
+
+  .pad{position:absolute; left:64px; right:64px}
+
+  /* ---------- S1 hook ---------- */
+  #s1 .kicker{position:absolute; top:150px; left:64px; right:64px;
+    font-size:19px; font-weight:800; letter-spacing:4.2px; color:var(--accent-soft)}
+  #s1 .title{position:absolute; top:190px; left:60px; right:60px;
+    font-size:118px; line-height:1; font-weight:800; letter-spacing:-2.5px; color:var(--paper)}
+  #s1 .title div + div{font-size:92px; letter-spacing:9px; margin-top:30px; color:#D9D0C2}
+  #s1 .rule{position:absolute; top:474px; left:60px; height:3px; width:430px; transform-origin:left center; background:var(--accent)}
+  #s1 .sub{position:absolute; top:512px; left:64px; right:64px;
+    font-size:30px; line-height:1.35; font-weight:600; color:#B9B0A3}
+  #s1 .pill{position:absolute; top:712px; left:64px; padding:20px 30px;
+    border:2px solid var(--accent); border-radius:999px; font-size:34px; font-weight:800;
+    letter-spacing:-.4px; color:var(--paper)}
+  #s1 .foot{position:absolute; bottom:300px; left:64px; right:64px;
+    display:flex; justify-content:space-between; font-size:18px; font-weight:600;
+    letter-spacing:1.6px; color:#C6BDAE}
+
+  /* ---------- S2 stats ---------- */
+  .h-title{font-size:21px; font-weight:800; letter-spacing:4px; color:var(--accent)}
+  .h-rule{height:2px; background:var(--rule); margin-top:18px; transform-origin:left center}
+  #s2 .head{position:absolute; top:150px; left:64px; right:64px}
+  #s2 .rows{position:absolute; top:262px; bottom:300px; left:64px; right:64px;
+    display:flex; flex-direction:column; justify-content:space-between}
+  #s2 .row{display:grid; grid-template-columns:266px 104px 1fr; align-items:baseline;
+    padding:24px 0; border-bottom:1px solid var(--rule)}
+  #s2 .val{font-size:80px; font-weight:800; letter-spacing:-2.6px}
+  #s2 .unit{font-size:30px; font-weight:600; color:var(--ink-soft)}
+  #s2 .lbl{text-align:right; font-size:19px; font-weight:600;
+    line-height:1.35; color:var(--muted)}
+  #s2 .foot{position:absolute; bottom:250px; left:64px; right:64px;
+    font-size:20px; font-weight:600; color:var(--ink-soft);
+    border-left:4px solid var(--accent); padding-left:18px}
+
+  /* ---------- S3 bản đồ ---------- */
+  #smap{background:#07080a}
+  #map{position:absolute; inset:0}
+  #mapscrim{position:absolute; inset:0; pointer-events:none; background:
+      linear-gradient(180deg, rgba(5,7,9,.94) 0%, rgba(5,7,9,.55) 20%, rgba(5,7,9,0) 38%),
+      linear-gradient(0deg, rgba(5,7,9,.92) 0%, rgba(5,7,9,.40) 15%, rgba(5,7,9,0) 30%)}
+  #mapvig{position:absolute; inset:0; pointer-events:none;
+      background:radial-gradient(112% 66% at 50% 46%, rgba(0,0,0,0) 32%, rgba(0,0,0,.78) 100%)}
+  #mglow{position:absolute; inset:0; pointer-events:none}
+  #mgrain{position:absolute; inset:0; pointer-events:none; opacity:.07; mix-blend-mode:overlay}
+  #mtitle{position:absolute; left:48px; top:150px; width:620px}
+  #mkicker{font-weight:800; font-size:15px; letter-spacing:3.8px; color:#9aabbd; margin-bottom:12px}
+  #mt1,#mt2{font-weight:800; font-size:52px; line-height:.96; letter-spacing:-1.4px;
+      text-shadow:0 2px 10px rgba(0,0,0,.95), 0 10px 42px rgba(0,0,0,.85)}
+  #mt1{color:#fff} #mt2{color:#b7ff3b; margin-top:6px}
+  #mhud{position:absolute; left:48px; bottom:262px; display:flex; align-items:baseline; gap:14px}
+  #mhud .lbl{font-weight:800; font-size:17px; letter-spacing:2.2px; color:#cdd7e2;
+      text-shadow:0 2px 10px rgba(0,0,0,.9)}
+  #mhud .val{font-weight:800; font-size:38px; letter-spacing:-1px; color:#b7ff3b;
+      text-shadow:0 2px 12px rgba(0,0,0,.95)}
+  #mhud .sep{width:26px; height:2px; background:rgba(255,255,255,.22); transform:translateY(-10px)}
+  #mhud .min{font-weight:800; font-size:16px; letter-spacing:1.8px; color:#8798ab}
+  #mclock{position:absolute; left:48px; bottom:318px; font-weight:800; font-size:32px; letter-spacing:-0.5px;
+      color:#b7ff3b; text-shadow:0 2px 12px rgba(0,0,0,.95); pointer-events:none; opacity:0; will-change:opacity}
+  #mspokes{mix-blend-mode:screen}
+  #mcredit{position:absolute; left:48px; bottom:222px; font-size:12px; letter-spacing:.5px; color:rgba(255,255,255,.40)}
+  .olab{background:rgba(6,8,11,.96); border-color:rgba(255,255,255,.55); color:#fff}
+  .mlab{position:absolute; transform:translate(-50%,-50%); pointer-events:none;
+      font-weight:800; font-size:18px; letter-spacing:.2px; color:#f2ffe4;
+      background:rgba(6,8,11,.94); border:1.4px solid rgba(183,255,59,.62); border-radius:9px;
+      padding:7px 13px; white-space:nowrap; opacity:0; box-shadow:0 3px 14px rgba(0,0,0,.6)}
+  .mpin{position:absolute; width:12px; height:12px; transform:translate(-50%,-50%); pointer-events:none;
+      border-radius:50%; background:#fff; border:2.5px solid #b7ff3b;
+      box-shadow:0 0 12px rgba(183,255,59,.9), 0 0 24px rgba(183,255,59,.5);
+      opacity:0; will-change:opacity}
+
+  /* ---------- S4 chips ---------- */
+  #s4 .head{position:absolute; top:150px; left:64px; right:64px}
+  #s4 .grid{position:absolute; top:286px; left:64px; right:64px;
+    display:flex; flex-wrap:wrap; gap:16px}
+  #s4 .chip{padding:24px 34px; border:2px solid var(--ink); border-radius:999px;
+    font-size:29px; font-weight:700; letter-spacing:-.2px}
+  #s4 .chip.on{color:var(--accent); border-color:var(--accent)}
+  #s4 .sub{position:absolute; bottom:250px; left:64px; right:64px;
+    font-size:26px; font-weight:600; line-height:1.45; color:var(--ink-soft)}
+
+  /* ---------- S5 price ---------- */
+  #s5 .head{position:absolute; top:150px; left:64px; right:64px}
+  #s5 .big{position:absolute; top:236px; left:60px; right:60px}
+  #s5 .bignum{font-size:126px; font-weight:800; letter-spacing:-5px; line-height:.9}
+  #s5 .bigun{font-size:30px; font-weight:700; color:var(--ink-soft); margin-top:14px;
+    letter-spacing:.5px}
+  #s5 .rows{position:absolute; top:540px; bottom:420px; left:64px; right:64px;
+    display:flex; flex-direction:column; justify-content:space-between}
+  #s5 .row{display:flex; justify-content:space-between; align-items:baseline;
+    padding:24px 0; border-bottom:1px solid var(--rule)}
+  #s5 .rl{font-size:23px; font-weight:600; color:var(--ink-soft)}
+  #s5 .rv{font-size:31px; font-weight:800; letter-spacing:-.6px}
+  #s5 .note{position:absolute; bottom:268px; left:64px; right:64px;
+    background:var(--paper-2); padding:26px 28px; border-radius:16px;
+    font-size:24px; font-weight:700; line-height:1.45}
+  #s5 .note span{color:#8E2F1C}
+
+  /* ---------- S6 outro ---------- */
+  #s6 .head{position:absolute; top:152px; left:64px; right:64px}
+  #s6 .lines{position:absolute; top:250px; left:64px; right:64px}
+  #s6 .line{display:flex; gap:20px; padding:20px 0; align-items:flex-start}
+  #s6 .num{font-size:22px; font-weight:800; color:var(--accent); min-width:42px; padding-top:8px}
+  #s6 .txt{font-size:32px; font-weight:600; line-height:1.4; color:var(--paper)}
+  #s6 .cta{position:absolute; bottom:392px; left:64px; right:64px;
+    background:var(--accent); color:#fff; text-align:center; padding:28px;
+    border-radius:16px; font-size:30px; font-weight:800; letter-spacing:.4px}
+  #s6 .credit{position:absolute; bottom:300px; left:64px; right:64px;
+    font-size:17px; font-weight:600; line-height:1.5; color:#BFB5A8}
+</style>
+</head>
+<body>
+<div class="scene dark" id="s1">
+  <div class="grain"></div>
+  <div class="kicker">—</div>
+  <div class="title"></div>
+  <div class="rule"></div>
+  <div class="sub"></div>
+  <div class="pill"></div>
+  <div class="foot"><span></span><span></span></div>
+</div>
+
+<div class="scene paper" id="s2">
+  <div class="grain"></div>
+  <div class="head"><div class="h-title"></div><div class="h-rule"></div></div>
+  <div class="rows"></div>
+  <div class="foot"></div>
+</div>
+
+<div class="scene" id="smap">
+  <div id="map"></div>
+  <div id="mapscrim"></div><div id="mapvig"></div>
+  <svg id="mglow" width="720" height="1280"><defs>
+    <filter id="bw" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="20"/></filter>
+    <filter id="bm" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>
+  </defs><g id="mspokes" style="mix-blend-mode:screen"></g></svg>
+  <svg id="mgrain" width="720" height="1280"><filter id="mn"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#mn)"/></svg>
+  <div id="mtitle"><div id="mkicker"></div><div id="mt1"></div><div id="mt2"></div></div>
+  <div id="mclock"></div>
+  <div id="mhud"><span class="lbl"></span><span class="val"></span><span class="min"></span></div>
+  <div id="mcredit"></div>
+</div>
+
+<div class="scene paper" id="s4">
+  <div class="grain"></div>
+  <div class="head"><div class="h-title"></div><div class="h-rule"></div></div>
+  <div class="grid"></div>
+  <div class="sub"></div>
+</div>
+
+<div class="scene paper" id="s5">
+  <div class="grain"></div>
+  <div class="head"><div class="h-title"></div><div class="h-rule"></div></div>
+  <div class="big"><div class="bignum"></div><div class="bigun"></div></div>
+  <div class="rows"></div>
+  <div class="note"></div>
+</div>
+
+<div class="scene dark" id="s6">
+  <div class="grain"></div>
+  <div class="head"><div class="h-title" style="color:var(--accent-soft)"></div><div class="h-rule" style="background:var(--dark-line)"></div></div>
+  <div class="lines"></div>
+  <div class="cta"></div>
+  <div class="credit"></div>
+</div>
+
+<script>
+if (window.gsap && typeof SplitText !== "undefined") gsap.registerPlugin(SplitText);
+const CFG = window.__CFG || {};
+const SC = CFG.scenes || {};
+const $ = (s, r) => (r || document).querySelector(s);
+const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
+
+/* ---------- timing ---------- */
+const T = Object.assign({
+  hook: [0, 3.6], map: [3.6, 19.8], stats: [19.8, 24.8],
+  chips: [24.8, 29.2], price: [29.2, 33.6], outro: [33.6, CFG.duration || 38],
+}, CFG.timing || {});
+const XFADE = 0.34;
+
+/* ---------- build ---------- */
+function build() {
+  const h = SC.hook || {};
+  const s1 = $("#s1");
+  $(".kicker", s1).textContent = h.kicker || "";
+  const title = $(".title", s1);
+  (h.lines || []).forEach((ln) => title.appendChild(el("div", "", ln)));
+  $(".sub", s1).textContent = h.sub || "";
+  $(".pill", s1).textContent = h.pill || "";
+  const foot = s1.querySelectorAll(".foot span");
+  foot[0].textContent = h.footLeft || "";
+  foot[1].textContent = h.footRight || "";
+
+  const st = SC.stats || {};
+  $("#s2 .h-title").textContent = st.title || "";
+  const rows = $("#s2 .rows");
+  (st.items || []).forEach((it) => {
+    const r = el("div", "row");
+    r.appendChild(el("div", "val", it.value));
+    if (it.unit) r.appendChild(el("div", "unit", it.unit));
+    r.appendChild(el("div", "lbl", it.label));
+    rows.appendChild(r);
+  });
+  $("#s2 .foot").textContent = st.foot || "";
+
+  const mp = SC.map || {};
+  $("#mkicker").textContent = mp.kicker || "";
+  $("#mhud .lbl").textContent = mp.hudLabel || "DỰ ÁN";
+  $("#mhud .val").textContent = (CFG.map && CFG.map.origin && CFG.map.origin.label) || mp.line1 || "";
+  $("#mhud .min").textContent = mp.hudNote || "";
+  const clk = $("#mclock");
+  if (clk) clk.textContent = "0,0 KM · 0 PHÚT";
+  $("#mcredit").textContent = (CFG.map && CFG.map.source) || "Bản đồ © OpenStreetMap";
+  const SM = $("#smap");
+  SM.style.opacity = 0;
+
+  const ch = SC.chips || {};
+  $("#s4 .h-title").textContent = ch.title || "";
+  const grid = $("#s4 .grid");
+  (ch.items || []).forEach((c, i) => {
+    const n = el("div", "chip" + (i === 0 ? " on" : (c.acc ? " acc" : "")), typeof c === "string" ? c : c.label);
+    grid.appendChild(n);
+  });
+  $("#s4 .sub").textContent = ch.sub || "";
+
+  const pr = SC.price || {};
+  $("#s5 .h-title").textContent = pr.title || "";
+  $("#s5 .bignum").textContent = (pr.big && pr.big.value) || "";
+  $("#s5 .bigun").textContent = (pr.big && pr.big.unit) || "";
+  const prow = $("#s5 .rows");
+  (pr.rows || []).forEach((r) => {
+    const d = el("div", "row");
+    d.appendChild(el("div", "rl", r.label));
+    d.appendChild(el("div", "rv", r.value));
+    prow.appendChild(d);
+  });
+  $("#s5 .note").innerHTML = pr.note || "";
+
+  const o = SC.outro || {};
+  $("#s6 .h-title").textContent = o.title || "";
+  const lines = $("#s6 .lines");
+  (o.lines || []).forEach((ln, i) => {
+    const d = el("div", "line");
+    d.appendChild(el("div", "num", String(i + 1).padStart(2, "0")));
+    d.appendChild(el("div", "txt", ln));
+    lines.appendChild(d);
+  });
+  $("#s6 .cta").textContent = o.cta || "";
+  $("#s6 .credit").textContent = o.credit || "";
+}
+
+/* ---------- animation helpers ---------- */
+const clamp01 = (v) => Math.min(1, Math.max(0, v));
+const easeOut = (p) => 1 - Math.pow(1 - p, 3);
+const prog = (t, start, dur) => clamp01((t - start) / (dur || 0.001));
+function rise(node, p, dist) {
+  const e = easeOut(p);
+  node.style.opacity = e.toFixed(3);
+  node.style.transform = "translateY(" + ((1 - e) * (dist || 26)).toFixed(2) + "px)";
+}
+// Cross-dissolve: cảnh vào bắt đầu mờ dần XFADE giây TRƯỚC mốc, cảnh ra còn mờ dần tới XFADE giây SAU mốc.
+// Nếu cắt đúng mốc thì tại mốc cả hai cảnh đều opacity 0 → 1 frame trống (lỗi gặp 2026-11-01).
+function sceneAlpha(t, range, isLast) {
+  const [a, b] = range;
+  const pre = a > 0 ? XFADE : 0;
+  const inn = a > 0 ? clamp01((t - (a - pre)) / (XFADE + pre)) : 1;
+  const out = isLast ? 1 : clamp01((b + XFADE - t) / (XFADE * 2));
+  return Math.min(easeOut(inn), easeOut(out));
+}
+
+build();
+
+const S1 = $("#s1"), S2 = $("#s2"), S4 = $("#s4"), S5 = $("#s5"), S6 = $("#s6"), SMAP = $("#smap");
+const s1Title = S1.querySelectorAll(".title div");
+const s2Rows = S2.querySelectorAll(".row");
+const s4Chips = S4.querySelectorAll(".chip");
+const s5Rows = S5.querySelectorAll(".row");
+
+/* ---------- GSAP hybrid timeline ---------- */
+let tl = null;
+if (window.gsap) {
+  tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out", duration: 0.5 } });
+  window.__timelines = Object.assign(window.__timelines || {}, { main: tl });
+
+  tl.addLabel("hook", T.hook[0]);
+  tl.addLabel("map", T.map[0]);
+  tl.addLabel("stats", T.stats[0]);
+  tl.addLabel("chips", T.chips[0]);
+  tl.addLabel("price", T.price[0]);
+  tl.addLabel("outro", T.outro[0]);
+
+  /* Áp NGAY trạng thái "from" lúc build. Nếu không, seek về trước mốc tween sẽ lộ nội dung
+     (immediateRender:false = tween chưa render → phần tử còn ở trạng thái CSS mặc định = đang hiện).
+     Bug gặp 2026-11-01: frame 0 của bản GSAP lộ sẵn tiêu đề hook trong khi bản cũ là màn đen. */
+  const tlFromTo = (target, from, to, pos) => {
+    gsap.set(target, from);
+    tl.fromTo(target, from, Object.assign({ immediateRender: false }, to), pos);
+  };
+
+  /* ---- S1 hook ---- */
+  tlFromTo(S1, { scale: 1 },
+            { scale: 1.03, duration: T.hook[1] - T.hook[0], ease: "none", immediateRender: false }, "hook");
+  tlFromTo(S1.querySelector(".kicker"), { autoAlpha: 0, y: 16 },
+            { autoAlpha: 1, y: 0, duration: 0.5, immediateRender: false }, "hook+=0.10");
+  s1Title.forEach((n, i) => {
+    tlFromTo(n, { autoAlpha: 0, y: 40 },
+              { autoAlpha: 1, y: 0, duration: 0.62, immediateRender: false }, "hook+=" + (0.22 + i * 0.13).toFixed(2));
+  });
+  tlFromTo(S1.querySelector(".rule"), { scaleX: 0 },
+            { scaleX: 1, duration: 0.55, immediateRender: false }, "hook+=0.55");
+  tlFromTo(S1.querySelector(".sub"), { autoAlpha: 0, y: 22 },
+            { autoAlpha: 1, y: 0, duration: 0.5, immediateRender: false }, "hook+=0.72");
+  tlFromTo(S1.querySelector(".pill"), { autoAlpha: 0, y: 18 },
+            { autoAlpha: 1, y: 0, duration: 0.5, immediateRender: false }, "hook+=0.95");
+  S1.querySelectorAll(".foot span").forEach((n, i) => {
+    tlFromTo(n, { autoAlpha: 0, y: 12 },
+              { autoAlpha: 1, y: 0, duration: 0.5, immediateRender: false }, "hook+=" + (1.20 + i * 0.1).toFixed(2));
+  });
+
+  /* ---- S2 stats ---- */
+  tlFromTo(S2, { scale: 1 },
+            { scale: 1.03, duration: T.stats[1] - T.stats[0], ease: "none", immediateRender: false }, "stats");
+  tlFromTo(S2.querySelector(".h-title"), { autoAlpha: 0, y: 18 },
+            { autoAlpha: 1, y: 0, duration: 0.45, immediateRender: false }, "stats+=0.05");
+  tlFromTo(S2.querySelector(".h-rule"), { scaleX: 0, autoAlpha: 1 },
+            { scaleX: 1, autoAlpha: 1, duration: 0.5, immediateRender: false }, "stats+=0.15");
+  s2Rows.forEach((n, i) => {
+    const pos = "stats+=" + (0.35 + i * 0.42).toFixed(2);
+    tlFromTo(n, { autoAlpha: 0, y: 30 },
+              { autoAlpha: 1, y: 0, duration: 0.6, immediateRender: false }, pos);
+    const v = n.querySelector(".val");
+    if (v) tlFromTo(v, { autoAlpha: 0, y: 16 },
+                     { autoAlpha: 1, y: 0, duration: 0.6, immediateRender: false }, pos);
+  });
+  tlFromTo(S2.querySelector(".foot"), { autoAlpha: 0, y: 18 },
+            { autoAlpha: 1, y: 0, duration: 0.6, immediateRender: false }, "stats+=2.35");
+
+  /* ---- S4 chips ---- */
+  tlFromTo(S4, { scale: 1 },
+            { scale: 1.03, duration: T.chips[1] - T.chips[0], ease: "none", immediateRender: false }, "chips");
+  tlFromTo(S4.querySelector(".h-title"), { autoAlpha: 0, y: 18 },
+            { autoAlpha: 1, y: 0, duration: 0.45, immediateRender: false }, "chips+=0.05");
+  tlFromTo(S4.querySelector(".h-rule"), { scaleX: 0, autoAlpha: 1 },
+            { scaleX: 1, autoAlpha: 1, duration: 0.5, immediateRender: false }, "chips+=0.15");
+  s4Chips.forEach((n, i) => {
+    tlFromTo(n, { autoAlpha: 0, scale: 0.86 },
+              { autoAlpha: 1, scale: 1, duration: 0.45, immediateRender: false }, "chips+=" + (0.30 + i * 0.14).toFixed(2));
+  });
+  tlFromTo(S4.querySelector(".sub"), { autoAlpha: 0, y: 20 },
+            { autoAlpha: 1, y: 0, duration: 0.6, immediateRender: false }, "chips+=1.90");
+
+  /* ---- S5 price ---- */
+  tlFromTo(S5, { scale: 1 },
+            { scale: 1.03, duration: T.price[1] - T.price[0], ease: "none", immediateRender: false }, "price");
+  tlFromTo(S5.querySelector(".h-title"), { autoAlpha: 0, y: 18 },
+            { autoAlpha: 1, y: 0, duration: 0.45, immediateRender: false }, "price+=0.05");
+  tlFromTo(S5.querySelector(".h-rule"), { scaleX: 0, autoAlpha: 1 },
+            { scaleX: 1, autoAlpha: 1, duration: 0.5, immediateRender: false }, "price+=0.15");
+  tlFromTo(S5.querySelector(".bignum"), { autoAlpha: 0, y: 34 },
+            { autoAlpha: 1, y: 0, duration: 0.7, immediateRender: false }, "price+=0.30");
+  tlFromTo(S5.querySelector(".bigun"), { autoAlpha: 0, y: 18 },
+            { autoAlpha: 1, y: 0, duration: 0.5, immediateRender: false }, "price+=0.55");
+  s5Rows.forEach((n, i) => {
+    tlFromTo(n, { autoAlpha: 0, y: 22 },
+              { autoAlpha: 1, y: 0, duration: 0.55, immediateRender: false }, "price+=" + (0.85 + i * 0.32).toFixed(2));
+  });
+  tlFromTo(S5.querySelector(".note"), { autoAlpha: 0, y: 20 },
+            { autoAlpha: 1, y: 0, duration: 0.6, immediateRender: false }, "price+=2.10");
+
+  /* ---- S6 outro ---- */
+  tlFromTo(S6, { scale: 1 },
+            { scale: 1.03, duration: T.outro[1] - T.outro[0], ease: "none", immediateRender: false }, "outro");
+  tlFromTo(S6.querySelector(".h-title"), { autoAlpha: 0, y: 18 },
+            { autoAlpha: 1, y: 0, duration: 0.45, immediateRender: false }, "outro+=0.05");
+  tlFromTo(S6.querySelector(".h-rule"), { scaleX: 0, autoAlpha: 1 },
+            { scaleX: 1, autoAlpha: 1, duration: 0.5, immediateRender: false }, "outro+=0.15");
+  S6.querySelectorAll(".line").forEach((n, i) => {
+    tlFromTo(n, { autoAlpha: 0, y: 26 },
+              { autoAlpha: 1, y: 0, duration: 0.6, immediateRender: false }, "outro+=" + (0.40 + i * 0.42).toFixed(2));
+  });
+  tlFromTo(S6.querySelector(".cta"), { autoAlpha: 0, y: 22 },
+            { autoAlpha: 1, y: 0, duration: 0.55, immediateRender: false }, "outro+=1.95");
+  tlFromTo(S6.querySelector(".credit"), { autoAlpha: 0, y: 12 },
+            { autoAlpha: 1, y: 0, duration: 0.6, immediateRender: false }, "outro+=2.30");
+}
+
+/* ---------- bản đồ (MapLibre + style tối dùng chung với map-video) ---------- */
+const MAPDATA = (CFG.map && CFG.map.spokes && CFG.map.spokes.length) ? CFG.map : null;
+const NEON = "#b7ff3b";
+const ZSTART = (CFG.map && CFG.map.zoomStart) || 14.8;
+const smooth = (x) => { x = clamp01(x); return x * x * (3 - 2 * x); };
+const fmt = (km) => (km < 20 ? km.toFixed(1) : String(Math.round(km))).replace(".", ",");
+let map = null, mapReady = false, mFit = null;
+let FITS = [];
+const mlabels = [];
+const mpins = [];
+const glowPaths = [];
+const cumKm = [];
+let spokeTimes = [];
+let travelTimes = [];
+let olabel = null;
+let headGlow = null;
+
+function haversine(c1, c2) {
+  const R = 6371;
+  const dLat = (c2[1] - c1[1]) * Math.PI / 180;
+  const dLng = (c2[0] - c1[0]) * Math.PI / 180;
+  const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+            Math.cos(c1[1] * Math.PI / 180) * Math.cos(c2[1] * Math.PI / 180) *
+            Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function initCumKm() {
+  cumKm.length = 0;
+  MAPDATA.spokes.forEach((sp) => {
+    const arr = [0];
+    for (let k = 1; k < sp.line.length; k++) {
+      arr.push(arr[k - 1] + haversine(sp.line[k - 1], sp.line[k]));
+    }
+    const total = arr[arr.length - 1] || 1;
+    const scaled = arr.map((v) => (v / total) * sp.km);
+    cumKm.push(scaled);
+  });
+}
+
+function getKm(spIdx, p) {
+  p = clamp01(p);
+  const arr = cumKm[spIdx];
+  if (!arr || !arr.length) return 0;
+  const idx = p * (arr.length - 1);
+  const i0 = Math.floor(idx);
+  const i1 = Math.min(arr.length - 1, i0 + 1);
+  const frac = idx - i0;
+  return arr[i0] + frac * (arr[i1] - arr[i0]);
+}
+
+function getSpokeTiming(sp, i, n, a, b) {
+  if (spokeTimes[i]) return spokeTimes[i];
+  const STAG = 2.4;
+  const st = a + 0.5 + i * STAG;
+  const isLast = (i === n - 1);
+  const dur = isLast ? Math.max(1.6, (b - 1.7) - st) : Math.max(1.4 + sp.km * 0.36, STAG * 1.15);
+  return { st, dur, end: st + dur, isLast };
+}
+
+/* ---------- FOLLOW SHOT (bám tuyến) ----------
+   Choreography lấy theo video tham chiếu:
+   A. đứng yên ở cỡ TOÀN TUYẾN (thấy hết đường đi) → B. lao vào đầu tuyến (zoom + dời tâm)
+   → C. chạy bám dọc tuyến với tốc độ gần như đều, zoom giữ nguyên (nền trôi, neon line chạy qua khung)
+   → D. hạ cánh ở điểm đích, đẩy nhẹ. */
+const CAMP = Object.assign({ zWide: null, zTrack: null, lead: 0.10, hold: null, dive: null,
+                             pad: { top: 230, bottom: 340, left: 80, right: 80 } },
+                           (CFG.map && CFG.map.cam) || {});
+const CAM = { zWide: 16.8, zTrack: 17.4, lead: 0.10, drawLead: 0.07,
+              wide: { lng: 0, lat: 0 }, holdEnd: 0, diveEnd: 0, p: 0, branch: 0, tipP: 0 };
+
+function scenePhases(a, b) {
+  const scene = Math.max(1, b - a);
+  const hold = CAMP.hold != null ? CAMP.hold : Math.min(1.15, Math.max(0.45, scene * 0.11));
+  const dive = CAMP.dive != null ? CAMP.dive : Math.min(0.70, Math.max(0.40, scene * 0.075));
+  return { hold, dive, travelEnd: b - Math.min(1.7, scene * 0.20) };
+}
+
+/* Tham số hoá theo CHIỀU DÀI THẬT (mét), không theo chỉ số điểm:
+   điểm OSRM dồn dày ở khúc cua, chia đều theo index sẽ làm camera giật tốc độ. */
+function buildArclen(sp) {
+  const L = sp.line, cum = [0];
+  for (let k = 1; k < L.length; k++) cum.push(cum[k - 1] + haversine(L[k - 1], L[k]) * 1000);
+  sp._cum = cum;
+  sp._len = cum[cum.length - 1] || 1;
+}
+function routePoint(sp, p) {
+  const L = sp.line, cum = sp._cum;
+  if (!cum) return L[Math.min(L.length - 1, Math.round(clamp01(p) * (L.length - 1)))];
+  const s = clamp01(p) * sp._len;
+  let lo = 0, hi = cum.length - 1;
+  while (lo < hi - 1) { const mid = (lo + hi) >> 1; if (cum[mid] <= s) lo = mid; else hi = mid; }
+  const seg = (cum[hi] - cum[lo]) || 1;
+  const f = clamp01((s - cum[lo]) / seg);
+  return [L[lo][0] + (L[hi][0] - L[lo][0]) * f, L[lo][1] + (L[hi][1] - L[lo][1]) * f];
+}
+
+/* Fit bbox bằng toán mercator (cameraForBounds của MapLibre hiểu `padding` là số,
+   không phải object -> trả zoom rộng hơn nhu cầu ~1,2 level). */
+const mercY = (lat) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
+const invMercY = (y) => (2 * Math.atan(Math.exp(y)) - Math.PI / 2) * 180 / Math.PI;
+function fitBoundsPx(bbAll, pad, w, h) {
+  const [[x0, y0], [x1, y1]] = bbAll;
+  const vw = Math.max(40, w - pad.left - pad.right);
+  const vh = Math.max(40, h - pad.top - pad.bottom);
+  const dxDeg = Math.max(1e-7, x1 - x0);
+  const yA = mercY(y0), yB = mercY(y1);
+  const dyMer = Math.max(1e-9, Math.abs(yB - yA));
+  const zx = Math.log2((vw * 360) / (256 * dxDeg));
+  const zy = Math.log2((vh * 2 * Math.PI) / (256 * dyMer));
+  return {
+    zoom: Math.min(zx, zy),
+    center: { lng: (x0 + x1) / 2, lat: invMercY((yA + yB) / 2) },
+  };
+}
+
+const easeIO = (u) => { u = clamp01(u); return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+
+/* Bảng tiến trình có ramp đầu/cuối, GIỮA TUYẾN TỐC ĐỘ ĐỀU (giống cú pan của video mẫu) */
+const TRACK_LUT = (() => {
+  const N = 512, IN = 0.16, OUT = 0.20, w = [];
+  for (let k = 0; k <= N; k++) {
+    const u = k / N;
+    const a1 = clamp01(u / IN), b1 = clamp01((1 - u) / OUT);
+    const s = (x) => x * x * (3 - 2 * x);
+    w.push(Math.min(s(a1), s(b1)));
+  }
+  const cum = [0];
+  for (let k = 1; k <= N; k++) cum.push(cum[k - 1] + (w[k] + w[k - 1]) / 2);
+  const tot = cum[N] || 1;
+  return cum.map((v) => v / tot);
+})();
+const trackEase = (u) => {
+  u = clamp01(u);
+  const x = u * (TRACK_LUT.length - 1);
+  const i = Math.min(TRACK_LUT.length - 2, Math.floor(x));
+  const f = x - i;
+  return TRACK_LUT[i] + (TRACK_LUT[i + 1] - TRACK_LUT[i]) * f;
+};
+
+/* Camera: FOLLOW SHOT. Toàn bộ quỹ đạo suy ra từ t (không phụ thuộc frame trước),
+   nên render headless tua tới đâu cũng đúng. */
+function getCamAt(t) {
+  const a = T.map[0], b = T.map[1];
+  CAM.p = 0; CAM.branch = 0;
+  const n = MAPDATA.spokes.length;
+  const holdEnd = CAM.holdEnd, diveEnd = CAM.diveEnd;
+  const end0 = spokeTimes[n - 1].end;
+  const pushIn = Math.min(0.22, 0.16);
+  const landPush = landEase(t, end0, b);
+  const settle = { zoom: CAM.zTrack + pushIn * landPush };
+
+  /* A. toàn tuyến, đứng yên */
+  if (t <= holdEnd) {
+    return { lng: CAM.wide.lng, lat: CAM.wide.lat, zoom: CAM.zWide + settle.zoom * 0 };
+  }
+  /* B. lao vào đầu tuyến */
+  if (t < diveEnd) {
+    const u = (t - holdEnd) / Math.max(1e-6, diveEnd - holdEnd);
+    const e = easeIO(u);
+    const p0 = routePoint(MAPDATA.spokes[0], CAM.lead);
+    return {
+      lng: CAM.wide.lng + (p0[0] - CAM.wide.lng) * e,
+      lat: CAM.wide.lat + (p0[1] - CAM.wide.lat) * e,
+      zoom: CAM.zWide + (CAM.zTrack - CAM.zWide) * e,
+    };
+  }
+  /* C. chạy dọc tuyến (tuyến đã vẽ xong từ trước -> thấy cả đoạn phía trước và phía sau) */
+  let i = 0;
+  for (let k = 0; k < n; k++) if (t >= travelTimes[k].st) i = k;
+  const st = travelTimes[i];
+  const sp = MAPDATA.spokes[i];
+  const u = (t - st.st) / Math.max(1e-6, st.dur);
+  const p = trackEase(u);
+  CAM.p = p; CAM.branch = i;
+  CAM.tipP = Math.min(1, p + CAM.drawLead);
+  const q = routePoint(sp, p + CAM.lead * (1 - p) * (p > 0.02 ? 1 : 0));
+  return { lng: q[0], lat: q[1], zoom: settle.zoom };
+}
+
+function landEase(t, end0, b) {
+  if (t <= end0) return 0;
+  const u = clamp01((t - end0) / Math.max(0.3, b - end0));
+  return u * u * (3 - 2 * u);
+}
+
+const mapFrame = () => Promise.race([
+  // gsap-gate: allow G-SEEK-06 maplibre render callback
+  new Promise((res) => { map.once("render", () => requestAnimationFrame(res)); }),
+  new Promise((res) => setTimeout(res, 90)),
+]);
+
+function initMap() {
+  if (!MAPDATA || !window.maplibregl || !window.__STYLE) return;
+  map = new maplibregl.Map({
+    container: "map", style: window.__STYLE, center: MAPDATA.origin.coord, zoom: ZSTART,
+    attributionControl: false, interactive: false, fadeDuration: 0, pitch: 0, bearing: 0,
+  });
+  map.on("load", () => {
+    initCumKm();
+    const all = [];
+    MAPDATA.spokes.forEach((sp) => sp.line.forEach((q) => all.push(q)));
+    map.addSource("plan", { type: "geojson", data: { type: "FeatureCollection", features: MAPDATA.spokes.map((sp) => ({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: sp.line } })) } });
+    map.addLayer({ id: "p-line", type: "line", source: "plan", paint: { "line-color": "#3d4b5c", "line-width": 3, "line-dasharray": [2, 2.4], "line-opacity": 0.45 } });
+    map.addSource("org", { type: "geojson", data: { type: "Feature", geometry: { type: "Point", coordinates: MAPDATA.origin.coord } } });
+    map.addLayer({ id: "o-halo", type: "circle", source: "org", paint: { "circle-radius": 64, "circle-color": NEON, "circle-blur": 1, "circle-opacity": 0.16 } });
+    map.addLayer({ id: "o-glow", type: "circle", source: "org", paint: { "circle-radius": 30, "circle-color": NEON, "circle-blur": 1, "circle-opacity": 0.26 } });
+    map.addLayer({ id: "o-glow2", type: "circle", source: "org", paint: { "circle-radius": 14, "circle-color": NEON, "circle-blur": 0.7, "circle-opacity": 0.45 } });
+    map.addLayer({ id: "o-dot", type: "circle", source: "org", paint: { "circle-radius": 7, "circle-color": "#f6ffe4", "circle-stroke-width": 2.4, "circle-stroke-color": NEON } });
+    MAPDATA.spokes.forEach(() => { const d = document.createElement("div"); d.className = "mlab"; document.body.appendChild(d); mlabels.push(d); });
+    MAPDATA.spokes.forEach(() => { const p = document.createElement("div"); p.className = "mpin"; document.body.appendChild(p); mpins.push(p); });
+    // quầng neon vẽ bằng SVG: blur thật, không bị vệt rẻ quạt như line-blur của MapLibre
+    const g = document.getElementById("mspokes");
+    MAPDATA.spokes.forEach((sp, i) => {
+      const isLast = (i === MAPDATA.spokes.length - 1);
+      const mk = (w, op, col, filt) => {
+        const e2 = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        e2.setAttribute("fill", "none"); e2.setAttribute("stroke", col);
+        e2.setAttribute("stroke-width", w.toFixed(2)); e2.setAttribute("stroke-opacity", op.toFixed(3));
+        e2.setAttribute("stroke-linecap", "round"); e2.setAttribute("stroke-linejoin", "round");
+        if (filt) e2.setAttribute("filter", filt);
+        g.appendChild(e2); return e2;
+      };
+      // Quầng neon: mới (aura 46, halo 21, core 7.4, hot 3.1)
+      // Nhánh cuối (sân bay) mảnh hơn x 0.55, opacity x 0.8
+      const auraW = isLast ? 70 * 0.55 : 70;
+      const baseAuraOp = isLast ? 0.26 * 0.8 : 0.26;
+      const haloW = isLast ? 38 * 0.55 : 38;
+      const baseHaloOp = isLast ? 0.52 * 0.8 : 0.52;
+      const coreW = isLast ? 13.0 * 0.55 : 13.0;
+      const baseCoreOp = isLast ? 1.0 * 0.8 : 1.0;
+      const hotW = isLast ? 5.0 * 0.55 : 5.0;
+      const baseHotOp = isLast ? 1.0 * 0.8 : 1.0;
+      glowPaths.push({
+        baseAuraOp, baseHaloOp, baseCoreOp, baseHotOp,
+        aura: mk(auraW, 0, NEON, "url(#bw)"),
+        halo: mk(haloW, 0, NEON, "url(#bm)"),
+        core: mk(coreW, 0, NEON, null),
+        hot: mk(hotW, 0, "#ffffff", null),
+      });
+    });
+    /* Chấm sáng ở MŨI đường: đầu đi tới đâu thì đốm sáng ở đó, đường neon bò theo sau */
+    {
+      const NS = "http://www.w3.org/2000/svg";
+      const g2 = document.getElementById("mspokes");
+      const mkC = (r, op, col, filt) => {
+        const c = document.createElementNS(NS, "circle");
+        c.setAttribute("r", String(r)); c.setAttribute("fill", col);
+        c.setAttribute("opacity", String(op));
+        if (filt) c.setAttribute("filter", filt);
+        c.setAttribute("cx", "-400"); c.setAttribute("cy", "-400");
+        g2.appendChild(c); return c;
+      };
+      headGlow = {
+        halo: mkC(42, 0.34, NEON, "url(#bw)"),
+        mid: mkC(18, 0.60, NEON, "url(#bm)"),
+        core: mkC(8.0, 1.0, "#ffffff", null),
+      };
+    }
+    olabel = document.createElement("div"); olabel.className = "mlab olab"; olabel.style.opacity = 0;
+    document.body.appendChild(olabel);
+    const PAD = { top: 320, bottom: 400, left: 104, right: 104 };
+    const bb = (pts) => [[Math.min(...pts.map((q) => q[0])), Math.min(...pts.map((q) => q[1]))],
+                        [Math.max(...pts.map((q) => q[0])), Math.max(...pts.map((q) => q[1]))]];
+    mFit = map.cameraForBounds(bb(all), { padding: PAD });
+
+    const origin = MAPDATA.origin.coord;
+    const a = T.map[0], b = T.map[1];
+    const n = MAPDATA.spokes.length;
+
+    /* ---------- dựng camera: A toàn tuyến → B lao vào → C bám tuyến → D hạ cánh ---------- */
+    const wideFit = fitBoundsPx(bb(all), CAMP.pad, 720, 1280, map);
+    CAM.wide = wideFit.center;
+    CAM.zWide = CAMP.zWide != null ? CAMP.zWide : wideFit.zoom;
+    CAM.zTrack = CAMP.zTrack != null ? CAMP.zTrack : CAM.zWide + 0.55;
+    CAM.lead = CAMP.lead != null ? CAMP.lead : 0.10;
+    CAM.drawLead = CAMP.drawLead != null ? CAMP.drawLead : 0.07;
+
+    const ph = scenePhases(a, b);
+    CAM.holdEnd = a + ph.hold;
+    CAM.diveEnd = CAM.holdEnd + ph.dive;
+
+    // Chia thời gian bám tuyến theo độ dài km của từng nhánh
+    MAPDATA.spokes.forEach(buildArclen);
+    const wt = MAPDATA.spokes.map((sp) => Math.max(0.25, sp.km || 1));
+    const sumW = wt.reduce((s2, w) => s2 + w, 0) || 1;
+
+    /* Lịch VẼ: vẽ xong toàn tuyến NGAY trong cú toàn cảnh đầu cảnh.
+       Có vậy lúc camera chạy mới thấy đường neon phía trước lẫn phía sau (đúng cảm giác "đi theo line"). */
+    spokeTimes = [];
+    {
+      const drawStart = a + 0.12;
+      const drawTotal = Math.max(0.45, (CAM.diveEnd - 0.06) - drawStart);
+      let cur = drawStart;
+      for (let i = 0; i < n; i++) {
+        const dur = Math.max(0.12, drawTotal * (wt[i] / sumW));
+        spokeTimes.push({ st: cur, dur, end: cur + dur, isLast: i === n - 1, km: MAPDATA.spokes[i].km });
+        cur += dur;
+      }
+    }
+    /* Lịch CHẠY: camera đi dọc tuyến sau khi tuyến đã hiện đủ */
+    travelTimes = [];
+    {
+      const total = Math.max(1.2, ph.travelEnd - CAM.diveEnd);
+      let cur = CAM.diveEnd;
+      for (let i = 0; i < n; i++) {
+        const dur = total * (wt[i] / sumW);
+        travelTimes.push({ st: cur, dur, end: cur + dur, isLast: i === n - 1 });
+        cur += dur;
+      }
+    }
+    window.__travelTimes = travelTimes;
+    // mọi chuyện km/phút trên HUD đọc từ spokeTimes -> giữ đồng bộ với camera
+
+    map.jumpTo({ center: [CAM.wide.lng, CAM.wide.lat], zoom: CAM.zWide, bearing: 0, pitch: 0 });
+    window.__cam = { lng: CAM.wide.lng, lat: CAM.wide.lat, zoom: CAM.zWide };
+    window.__camcfg = { zWide: CAM.zWide, zTrack: CAM.zTrack, lead: CAM.lead,
+                        holdEnd: CAM.holdEnd, diveEnd: CAM.diveEnd, end: spokeTimes[n - 1].end,
+                        dur: spokeTimes[n - 1].dur, a, b };
+    mapReady = true;
+    // gsap-gate: allow G-SEEK-06 maplibre initial resize
+    requestAnimationFrame(() => map.resize());
+    map.once("idle", () => {
+      const done = () => setTimeout(() => { document.title = "READY"; }, 140);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(done); else done();
+    });
+  });
+}
+initMap();
+
+window.renderAt = async function (t) {
+  if (tl) {
+    tl.time(t, false);
+  } else {
+    /* fallback khi không có GSAP */
+    const pushIn = (node, r) => {
+      const p = clamp01((t - r[0]) / (r[1] - r[0] || 1));
+      node.style.transform = "scale(" + (1 + 0.03 * p).toFixed(4) + ")";
+    };
+    pushIn(S1, T.hook);
+    pushIn(S2, T.stats);
+    pushIn(S4, T.chips);
+    pushIn(S5, T.price);
+    pushIn(S6, T.outro);
+
+    const L1 = t - T.hook[0];
+    rise(S1.querySelector(".kicker"), prog(L1, 0.10, 0.5), 16);
+    s1Title.forEach((n, i) => rise(n, prog(L1, 0.22 + i * 0.13, 0.62), 40));
+    const r = S1.querySelector(".rule");
+    r.style.transform = "scaleX(" + prog(L1, 0.55, 0.55).toFixed(3) + ")";
+    rise(S1.querySelector(".sub"), prog(L1, 0.72, 0.5), 22);
+    rise(S1.querySelector(".pill"), prog(L1, 0.95, 0.5), 18);
+    S1.querySelectorAll(".foot span").forEach((n, i) => rise(n, prog(L1, 1.20 + i * 0.1, 0.5), 12));
+
+    const L2 = t - T.stats[0];
+    rise(S2.querySelector(".h-title"), prog(L2, 0.05, 0.45), 18);
+    rise(S2.querySelector(".h-rule"), prog(L2, 0.15, 0.5), 0);
+    s2Rows.forEach((n, i) => {
+      const p = prog(L2, 0.35 + i * 0.42, 0.6);
+      rise(n, p, 30);
+      const v = n.querySelector(".val");
+      if (v) {
+        v.style.transform = "translateY(" + ((1 - easeOut(p)) * 16).toFixed(2) + "px)";
+        v.style.opacity = easeOut(p).toFixed(3);
+      }
+    });
+    rise(S2.querySelector(".foot"), prog(L2, 2.35, 0.6), 18);
+
+    const L4 = t - T.chips[0];
+    rise(S4.querySelector(".h-title"), prog(L4, 0.05, 0.45), 18);
+    rise(S4.querySelector(".h-rule"), prog(L4, 0.15, 0.5), 0);
+    s4Chips.forEach((n, i) => {
+      const p = prog(L4, 0.30 + i * 0.14, 0.45);
+      const e = easeOut(p);
+      n.style.opacity = e.toFixed(3);
+      n.style.transform = "scale(" + (0.86 + 0.14 * e).toFixed(3) + ")";
+    });
+    rise(S4.querySelector(".sub"), prog(L4, 1.9, 0.6), 20);
+
+    const L5 = t - T.price[0];
+    rise(S5.querySelector(".h-title"), prog(L5, 0.05, 0.45), 18);
+    rise(S5.querySelector(".h-rule"), prog(L5, 0.15, 0.5), 0);
+    const bn = S5.querySelector(".bignum");
+    const bp = easeOut(prog(L5, 0.30, 0.7));
+    bn.style.opacity = bp.toFixed(3);
+    bn.style.transform = "translateY(" + ((1 - bp) * 34).toFixed(2) + "px)";
+    rise(S5.querySelector(".bigun"), prog(L5, 0.55, 0.5), 18);
+    s5Rows.forEach((n, i) => rise(n, prog(L5, 0.85 + i * 0.32, 0.55), 22));
+    rise(S5.querySelector(".note"), prog(L5, 2.1, 0.6), 20);
+
+    const L6 = t - T.outro[0];
+    rise(S6.querySelector(".h-title"), prog(L6, 0.05, 0.45), 18);
+    rise(S6.querySelector(".h-rule"), prog(L6, 0.15, 0.5), 0);
+    S6.querySelectorAll(".line").forEach((n, i) => rise(n, prog(L6, 0.40 + i * 0.42, 0.6), 26));
+    rise(S6.querySelector(".cta"), prog(L6, 1.95, 0.55), 22);
+    rise(S6.querySelector(".credit"), prog(L6, 2.30, 0.6), 12);
+  }
+
+  S1.style.opacity = sceneAlpha(t, T.hook, false).toFixed(3);
+  S2.style.opacity = sceneAlpha(t, T.stats, false).toFixed(3);
+
+  /* ---- S3 bản đồ ---- */
+  if (MAPDATA && mapReady) {
+    const mp = SC.map || {};      // (trước đây thiếu biến này trong scope renderAt → ReferenceError âm thầm)
+    const [a, b] = T.map;
+    SMAP.style.opacity = sceneAlpha(t, T.map, false).toFixed(3);
+    const n = MAPDATA.spokes.length;
+    let lastActive = -1, lastP = 0;
+    const draws = [];
+
+    /* Camera phải tính TRƯỚC: đường neon vẽ tới đâu là do đầu camera quyết định */
+    const cam = getCamAt(t);
+    window.__cam = { lng: cam.lng, lat: cam.lat, zoom: cam.zoom };
+    map.jumpTo({ center: [cam.lng, cam.lat], zoom: cam.zoom, bearing: 0, pitch: 0 });
+
+    const onRoadNow = t >= CAM.diveEnd - 0.03;
+    const camBranch = CAM.branch || 0;
+    const camProg = CAM.p || 0;
+
+    MAPDATA.spokes.forEach((sp, i) => {
+      const timing = travelTimes[i];
+      /* LINE CHẠY THEO ĐẦU CAMERA: mũi đường luôn ở (camera + look-ahead),
+         nhánh đã đi qua thì đủ 100%, nhánh chưa tới thì 0%. */
+      let p;
+      if (!onRoadNow) p = 0;
+      else if (i < camBranch) p = 1;
+      else if (i > camBranch) p = 0;
+      else p = clamp01(camProg + CAM.drawLead);
+      if (p > 0) { lastActive = i; lastP = p; }
+      /* Cắt đường theo CHIỀU DÀI THẬT (không theo chỉ số điểm) và luôn nối đúng điểm mũi,
+         nếu không thì chấm sáng (đi theo mét) sẽ lệch khỏi đầu vệt neon (đi theo index). */
+      const pEnd = clamp01(p);
+      const sEnd = pEnd * (sp._len || 1);
+      let upto = 2;
+      if (sp._cum) {
+        const cum = sp._cum;
+        let lo = 0, hi = cum.length - 1;
+        while (lo < hi - 1) { const mid = (lo + hi) >> 1; if (cum[mid] <= sEnd) lo = mid; else hi = mid; }
+        upto = lo + 1;
+      } else {
+        upto = Math.max(2, Math.round(sp.line.length * pEnd));
+      }
+      const seg = sp.line.slice(0, upto);
+      let dstr = "";
+      for (let k = 0; k < seg.length; k++) {
+        const pp = map.project(seg[k]);
+        dstr += (dstr ? "L" : "M") + pp.x.toFixed(1) + " " + pp.y.toFixed(1);
+      }
+      if (pEnd > 0 && pEnd < 1) {
+        const tp0 = map.project(routePoint(sp, pEnd));
+        dstr += "L" + tp0.x.toFixed(1) + " " + tp0.y.toFixed(1);
+      }
+      const gp = glowPaths[i];
+      if (gp) {
+        /* Đổi màu tím khi CAMERA tới đích, không phải khi vẽ xong:
+           vẽ xong xảy ra ngay đầu cảnh -> cả cú chạy dọc tuyến sẽ mất màu neon. */
+        const isPurple = (t >= travelTimes[i].end - 0.04);
+        const isHidden = (p <= 0);
+        const PURPLE = "#b06bff";
+        const PURPLE_HOT = "#efe2ff";
+        const opMult = isPurple ? 0.85 : 1.0;
+        const col = isPurple ? PURPLE : NEON;
+        const hotCol = isPurple ? PURPLE_HOT : "#ffffff";
+        gp.aura.setAttribute("d", dstr);
+        gp.aura.setAttribute("stroke", col);
+        gp.aura.setAttribute("stroke-opacity", isHidden ? "0" : (gp.baseAuraOp * opMult).toFixed(3));
+        gp.halo.setAttribute("d", dstr);
+        gp.halo.setAttribute("stroke", col);
+        gp.halo.setAttribute("stroke-opacity", isHidden ? "0" : (gp.baseHaloOp * opMult).toFixed(3));
+        gp.core.setAttribute("d", dstr);
+        gp.core.setAttribute("stroke", col);
+        gp.core.setAttribute("stroke-opacity", isHidden ? "0" : (gp.baseCoreOp * opMult).toFixed(3));
+        gp.hot.setAttribute("d", dstr);
+        gp.hot.setAttribute("stroke", hotCol);
+        gp.hot.setAttribute("stroke-opacity", isHidden ? "0" : (gp.baseHotOp * opMult).toFixed(3));
+      }
+      draws.push({ p, upto, sp, timing });
+    });
+
+    /* Điểm xuất phát: mờ dần khi camera đã rời xa, tránh thành "đốm sáng lạc" giữa khung */
+    if (map.getLayer("o-halo")) {
+      const fOut = 1 - clamp01((t - CAM.diveEnd + 0.35) / 0.55);
+      const vals = { "o-halo": [0.16, fOut], "o-glow": [0.26, fOut], "o-glow2": [0.45, fOut], "o-dot": [1.0, fOut] };
+      for (const id in vals) {
+        const [base, k] = vals[id];
+        const v = base * k;
+        if (Math.abs((CAM["_o" + id] || -1) - v) > 0.02) {
+          map.setPaintProperty(id, "circle-opacity", v);
+          CAM["_o" + id] = v;
+        }
+      }
+    }
+
+    /* mũi đường: chấm sáng bám đúng điểm cuối của vệt neon */
+    if (headGlow) {
+      const arrivedAll = t >= travelTimes[n - 1].end - 0.05;
+      if (onRoadNow && !arrivedAll) {
+        const spH = MAPDATA.spokes[camBranch];
+        const tip = routePoint(spH, Math.min(1, camProg + CAM.drawLead));
+        const tp = map.project(tip);
+        const isPurple = t >= travelTimes[n - 1].end - 0.04;
+        const col = isPurple ? "#b06bff" : NEON;
+        for (const k of ["halo", "mid"]) {
+          headGlow[k].setAttribute("cx", tp.x.toFixed(1));
+          headGlow[k].setAttribute("cy", tp.y.toFixed(1));
+          headGlow[k].setAttribute("fill", col);
+        }
+        headGlow.core.setAttribute("cx", tp.x.toFixed(1));
+        headGlow.core.setAttribute("cy", tp.y.toFixed(1));
+        const vis = clamp01((camProg + CAM.drawLead) * 8) * 0.95;
+        headGlow.halo.setAttribute("opacity", (0.26 * vis).toFixed(3));
+        headGlow.mid.setAttribute("opacity", (0.50 * vis).toFixed(3));
+        headGlow.core.setAttribute("opacity", vis.toFixed(3));
+      } else {
+        for (const k of ["halo", "mid", "core"]) headGlow[k].setAttribute("opacity", "0");
+      }
+    }
+
+
+    /* Hộp HUD tĩnh trên khung: nhãn bản đồ phải né, không thì đè chữ (lỗi thấy 2026-11-01) */
+    const hudBoxes = ["#mtitle", "#mhud", "#mclock"].map((sel) => {
+      const el = $(sel);
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      if (r.width < 4) return null;
+      return { cx: r.x + r.width / 2, cy: r.y + r.height / 2, hw: r.width / 2 + 8, hh: r.height / 2 + 6 };
+    }).filter(Boolean);
+    const hitsHud = (cx, cy, hw, hh) => hudBoxes.some((q) =>
+      Math.abs(q.cx - cx) < q.hw + hw && Math.abs(q.cy - cy) < q.hh + hh);
+
+    // nhãn gốc (ẩn khi ra khỏi cảnh, hoặc khi đè lên HUD → lật lên trên, vẫn đè thì ẩn)
+    const oLive = t >= a - 0.15 && t <= b + 0.15;
+    const po = map.project(MAPDATA.origin.coord);
+    const wl = (olabel.offsetWidth || 180) / 2 + 26;
+    const oy1 = Math.min(1040, Math.max(356, po.y)) + 40;
+    const oy2 = Math.min(1040, Math.max(356, po.y)) - 76;
+    const oy = hitsHud(po.x, oy1, wl, 22) ? (hitsHud(po.x, oy2, wl, 22) ? null : oy2) : oy1;
+    /* #mhud phía dưới đã in tên điểm gốc -> nhãn này là chữ lặp, luôn ẩn (lỗi 2026-11-01) */
+    olabel.style.opacity = "0";
+    olabel.style.left = Math.min(720 - wl, Math.max(wl, po.x)) + "px"; // gsap-gate: allow G-COMP-02 nhãn DOM bám toạ độ map, không có transform tương đương
+    olabel.style.top = (oy == null ? oy1 : oy) + "px"; // gsap-gate: allow G-COMP-02 nhãn DOM bám toạ độ map, không có transform tương đương
+    olabel.textContent = MAPDATA.origin.label;
+
+    // Pin đích cố định cho mỗi nhánh
+    MAPDATA.spokes.forEach((sp, i) => {
+      const pin = mpins[i];
+      if (!pin) return;
+      const dest = sp.line[sp.line.length - 1];
+      const pt = map.project(dest);
+      pin.style.left = pt.x.toFixed(1) + "px"; // gsap-gate: allow G-COMP-02 pin DOM bám toạ độ map
+      pin.style.top = pt.y.toFixed(1) + "px"; // gsap-gate: allow G-COMP-02 pin DOM bám toạ độ map
+      const d = draws[i];
+      const p = d ? d.p : 0;
+      /* Pin đích chỉ hiện khi mũi đường đã tới gần, nếu không sẽ thành "đốm lạc" giữa bản đồ */
+      let pinOp = 0;
+      const arrHere = t >= travelTimes[i].end - 0.04;
+      if (oLive) {
+        if (arrHere) pinOp = 1.0;
+        else if (p > 0.72) pinOp = clamp01((p - 0.72) / 0.20) * 0.55;
+      }
+      pin.style.opacity = pinOp.toFixed(3);
+      pin.style.borderColor = (t >= travelTimes[i].end - 0.04) ? "#b06bff" : "#b7ff3b";
+      pin.style.boxShadow = (t >= travelTimes[i].end - 0.04)
+        ? "0 0 12px rgba(176,107,255,.9), 0 0 24px rgba(176,107,255,.5)"
+        : "0 0 12px rgba(183,255,59,.9), 0 0 24px rgba(183,255,59,.5)";
+    });
+
+    // nhãn điểm: hiện khi tuyến đã vẽ ~55%, bám toạ độ pin đích, ẩn nếu đè nhau
+    const placed = [];
+    // Nhãn gốc cũng chiếm chỗ. Thiếu dòng này thì khi camera lùi ra cuối cảnh (4 nhánh, 2,5–13,7 km)
+    // nhãn điểm đè lên chữ "Sunview Town" — lỗi thấy trên bản render 2026-11-01.
+    if (oLive) placed.push({
+      x: Math.min(720 - wl, Math.max(wl, po.x)),
+      y: (Math.min(1040, Math.max(356, po.y)) + 40),
+      h: 14,
+    });
+    const anyActive = draws.some((d) => d.p > 0 && d.p < 1);
+    MAPDATA.spokes.forEach((sp, i) => {
+      const el2 = mlabels[i];
+      const d = draws[i];
+      const isLast = (i === n - 1);
+      // đang có tuyến vẽ dở thì chỉ hiện nhãn của đúng tuyến đó (tránh tiêu đề và nhãn nói 2 nơi khác nhau)
+      /* tới đích thì tiêu đề đã in tên điểm -> ẩn chip để khỏi lặp chữ */
+      const arrivedHere = t >= travelTimes[i].end - 0.04;
+      const vis = oLive && !arrivedHere && d.p > 0.55 && (anyActive ? i === lastActive : true);
+      if (!vis) { el2.style.opacity = 0; return; }
+      const dest = sp.line[sp.line.length - 1];
+      const pt = map.project(dest);
+      el2.textContent = sp.label;
+      const half = (el2.offsetWidth || 240) / 2 + 26;
+      const x = Math.min(720 - half, Math.max(half, pt.x));
+      const y = Math.min(1040, Math.max(356, pt.y));
+      // thử trên đầu điểm, nếu chạm nhãn khác thì lật xuống dưới, vẫn chạm mới ẩn
+      const hit = (yy) => hitsHud(x, yy, half, 22) ||
+        placed.some((q) => Math.abs(q.x - x) < half + (q.h || 14) && Math.abs(q.y - yy) < 48);
+      let yy = y - 36;
+      if (hit(yy)) yy = y + 44;
+      if (hit(yy)) { el2.style.opacity = 0; return; }
+      placed.push({ x, y: yy });
+      el2.style.opacity = Math.min(1, (d.p - 0.55) / 0.2).toFixed(3);
+      el2.style.left = x + "px"; // gsap-gate: allow G-COMP-02 nhãn DOM bám toạ độ map, không có transform tương đương
+      el2.style.top = yy + "px"; // gsap-gate: allow G-COMP-02 nhãn DOM bám toạ độ map, không có transform tương đương
+    });
+
+    // tiêu đề: bám theo TIẾN ĐỘ CAMERA (không phải tiến độ vẽ - tuyến đã vẽ xong từ đầu cảnh)
+    const t1 = $("#mt1"), t2 = $("#mt2");
+    const endAll = travelTimes[n - 1].end;
+    const onRoad = t >= CAM.diveEnd - 0.05;
+    const arrived = t >= endAll - 0.12;
+    const cb = (CAM.branch != null && CAM.branch >= 0) ? CAM.branch : 0;
+    const cp = onRoad ? (CAM.p || 0) : 0;
+    if (onRoad && arrived) {
+      const kms = MAPDATA.spokes.map((sp) => sp.km);
+      /* Tới đích thì tiêu đề là ĐIỂM ĐÍCH, không lặp lại tên điểm xuất phát (#mhud đã in tên đó) */
+      t1.textContent = MAPDATA.spokes[MAPDATA.spokes.length - 1].label.toUpperCase();
+      t2.textContent = (MAPDATA.spokes.length > 1)
+        ? MAPDATA.spokes.length + " ĐIỂM · " + fmt(Math.min.apply(null, kms)) + "–" + fmt(Math.max.apply(null, kms)) + " KM"
+        : fmt(kms[0]) + " KM · " + (MAPDATA.spokes[0].minutes || 0) + " PHÚT";
+      t1.style.opacity = 1; t2.style.opacity = 1;
+    } else if (onRoad) {
+      const sp = MAPDATA.spokes[cb];
+      t1.textContent = sp.label.toUpperCase();
+      t2.textContent = fmt(sp.km) + " KM · " + sp.minutes + " PHÚT";
+      const fa = easeOut(clamp01((t - CAM.diveEnd) / 1.1));
+      t1.style.opacity = (0.30 + 0.70 * fa).toFixed(3);
+      t2.style.opacity = (0.18 + 0.82 * fa).toFixed(3);
+    } else {
+      t1.textContent = (mp.line1 || "SUNVIEW TOWN").toUpperCase();
+      t2.textContent = mp.line2 || "";
+      t1.style.opacity = 1; t2.style.opacity = 1;
+    }
+
+    // Đồng hồ HUD (#mclock): km/phút chạy theo camera
+    const clk = $("#mclock");
+    if (clk) {
+      if (onRoad && oLive) {
+        const sp = MAPDATA.spokes[cb];
+        const kmVal = getKm(cb, cp);
+        const minVal = Math.max(0, Math.round((sp.minutes || 0) * (kmVal / (sp.km || 1))));
+        clk.textContent = fmt(kmVal) + " KM · " + minVal + " PHÚT";
+        clk.style.opacity = clamp01((t - a) / 0.8).toFixed(3);
+      } else {
+        clk.style.opacity = "0";
+      }
+    }
+
+    $("#mkicker").style.opacity = clamp01((t - a) / 0.8).toFixed(3);
+    $("#mhud").style.opacity = clamp01((t - a) / 0.8).toFixed(3);
+    $("#mcredit").style.opacity = clamp01((t - a) / 1.2).toFixed(3);
+    await mapFrame();
+  }
+
+  S4.style.opacity = sceneAlpha(t, T.chips, false).toFixed(3);
+  S5.style.opacity = sceneAlpha(t, T.price, false).toFixed(3);
+  S6.style.opacity = sceneAlpha(t, T.outro, true).toFixed(3);
+};
+
+/* ready: có bản đồ thì chờ map idle, không thì chờ font */
+window.renderAt(0);
+if (!MAPDATA) {
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => setTimeout(() => { document.title = "READY"; }, 120));
+  } else {
+    setTimeout(() => { document.title = "READY"; }, 400);
+  }
+}
+</script>
+</body>
+</html>

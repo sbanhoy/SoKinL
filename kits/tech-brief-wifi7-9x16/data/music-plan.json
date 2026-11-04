@@ -1,0 +1,14 @@
+{
+  "source": "synth",
+  "tempo": 108,
+  "key": "Am",
+  "chords": [
+    "Fmaj7",
+    "G",
+    "Am7",
+    "Em7"
+  ],
+  "dropScene": "s04-numbers",
+  "seed": 7,
+  "note": "Calm lo-fi synth bed, no key, no ElevenLabs."
+}

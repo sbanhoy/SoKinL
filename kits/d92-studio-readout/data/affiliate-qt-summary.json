@@ -1,0 +1,911 @@
+[
+ {
+  "code": "qt01",
+  "tag": "QT01",
+  "title": "Một chiếc váy hồng, cả một thước phim",
+  "desc": "Từ một storyboard, Lucy bước qua từng khung hình như một thước phim thời trang.",
+  "dur": 29.6,
+  "res": "1080x1920",
+  "nodes": 13,
+  "edges": 19,
+  "inputs": [
+   "Nguồn Media",
+   "Nguồn Media"
+  ],
+  "ops": [
+   "img",
+   "img",
+   "img",
+   "vid",
+   "img",
+   "vid",
+   "img",
+   "vid",
+   "vid",
+   "vid"
+  ],
+  "video": "v/qt01.mp4",
+  "poster": "p/qt01.jpg"
+ },
+ {
+  "code": "qt02",
+  "tag": "QT02",
+  "title": "Từ bãi đất trống thành biệt thự trong mơ",
+  "desc": "Một bãi đất trống mọc lên thành biệt thự: móng, khung, tường, mái, hoàn thiện, cùng một góc máy.",
+  "dur": 27.3,
+  "res": "1080x1920",
+  "nodes": 12,
+  "edges": 15,
+  "inputs": [
+   "Ảnh 1",
+   "Ảnh 2",
+   "Ảnh 3",
+   "Ảnh 4",
+   "Ảnh 5",
+   "Ảnh 6"
+  ],
+  "ops": [
+   "vid",
+   "vid",
+   "vid",
+   "vid",
+   "vid"
+  ],
+  "video": "v/qt02.mp4",
+  "poster": "p/qt02.jpg"
+ },
+ {
+  "code": "qt03",
+  "tag": "QT03",
+  "title": "Chàng trai mặc đẹp dưới mọi góc máy",
+  "desc": "Người mẫu nam, nhiều góc máy, cắt theo nhịp nhạc.",
+  "dur": 29.6,
+  "res": "1080x1920",
+  "nodes": 18,
+  "edges": 43,
+  "inputs": [
+   "Mẫu",
+   "Váy"
+  ],
+  "ops": [
+   "img:tách nền váy",
+   "img:full body",
+   "img:cầm quần áo",
+   "img:HIGH",
+   "img:LOW",
+   "img:BACK",
+   "img:MEDIUM",
+   "img:CLOSE",
+   "vid",
+   "vid",
+   "vid",
+   "vid",
+   "vid",
+   "vid",
+   "vid"
+  ],
+  "video": "v/qt03.mp4",
+  "poster": "p/qt03.jpg"
+ },
+ {
+  "code": "qt04",
+  "tag": "QT04",
+  "title": "Vừa ngủ dậy đã có outfit xinh",
+  "desc": "Vừa thức dậy, chớp mắt đã lên đồ đi chơi.",
+  "dur": 29.1,
+  "res": "1080x1920",
+  "nodes": 22,
+  "edges": 49,
+  "inputs": [
+   "Mẫu",
+   "Váy"
+  ],
+  "ops": [
+   "img:tách nền váy",
+   "img:ngủ dậy",
+   "img:mở hộp",
+   "img:mở hộp 2",
+   "img:dáng 1",
+   "img:Dáng 2",
+   "img:Dáng 3",
+   "img:Dáng 4",
+   "img:Dáng 5",
+   "img:Dáng 5",
+   "vid",
+   "vid",
+   "vid",
+   "vid",
+   "vid",
+   "vid",
+   "vid",
+   "vid",
+   "vid"
+  ],
+  "video": "v/qt04.mp4",
+  "poster": "p/qt04.jpg"
+ },
+ {
+  "code": "qt05",
+  "tag": "QT05",
+  "title": "Hai cô bạn thân đổi đồ trong chớp mắt",
+  "desc": "Hai cô gái cùng khoe hai bộ đồ và tự giới thiệu chất liệu.",
+  "dur": 13.2,
+  "res": "1080x1920",
+  "nodes": 14,
+  "edges": 16,
+  "inputs": [
+   "thời trang 1",
+   "Thời trang 2",
+   "Ảnh hai cô gái"
+  ],
+  "ops": [
+   "img:Tách nền trang phục 1",
+   "img:Tách nền trang phục 2",
+   "img",
+   "ai",
+   "ai",
+   "txt",
+   "txt",
+   "ai",
+   "txt",
+   "vid"
+  ],
+  "video": "v/qt05.mp4",
+  "poster": "p/qt05.jpg"
+ },
+ {
+  "code": "qt06",
+  "tag": "QT06",
+  "title": "Lucy mách nhỏ cách phối đồ đi làm",
+  "desc": "Lucy ngồi podcast, nói chuyện thẳng vào ống kính.",
+  "dur": 21.8,
+  "res": "1080x1920",
+  "nodes": 10,
+  "edges": 9,
+  "inputs": [
+   "Lucy"
+  ],
+  "ops": [
+   "ai",
+   "txt",
+   "txt",
+   "vid",
+   "ext",
+   "txt",
+   "ai",
+   "vid"
+  ],
+  "video": "v/qt06.mp4",
+  "poster": "p/qt06.jpg"
+ },
+ {
+  "code": "qt07",
+  "tag": "QT07",
+  "title": "Đi xem nhà phố biển cùng Lucy",
+  "desc": "Lucy dẫn khách đi một vòng khu biệt thự cao cấp và nói suốt video.",
+  "dur": 29.4,
+  "res": "1080x1920",
+  "nodes": 15,
+  "edges": 16,
+  "inputs": [
+   "Lucy",
+   "Bối cảnh",
+   "Bối cảnh"
+  ],
+  "ops": [
+   "img",
+   "vid",
+   "txt",
+   "txt",
+   "ext",
+   "vid",
+   "img",
+   "vid",
+   "txt",
+   "txt",
+   "vid"
+  ],
+  "video": "v/qt07.mp4",
+  "poster": "p/qt07.jpg"
+ },
+ {
+  "code": "qt08",
+  "tag": "QT08",
+  "title": "Đạp xe dạo phố cực chill",
+  "desc": "Lucy đạp xe theo đúng chuyển động của clip mẫu.",
+  "dur": 12.7,
+  "res": "1080x1920",
+  "nodes": 7,
+  "edges": 6,
+  "inputs": [
+   "Trang phục",
+   "Người mẫu",
+   "video tham chiếu"
+  ],
+  "ops": [
+   "img:Tách nền trang phục 1",
+   "img:mặc đồ",
+   "vid"
+  ],
+  "video": "v/qt08.mp4",
+  "poster": "p/qt08.jpg"
+ },
+ {
+  "code": "qt09",
+  "tag": "QT09",
+  "title": "Xoài cát Chu ngọt lịm từ vườn",
+  "desc": "Review nông sản, cận cảnh, có lời thoại.",
+  "dur": 23.4,
+  "res": "1080x1920",
+  "nodes": 14,
+  "edges": 25,
+  "inputs": [
+   "Sản phẩm"
+  ],
+  "ops": [
+   "ai:scene 1",
+   "txt:Tên cây trồng",
+   "txt:tên sản phẩm",
+   "ai:scene 2",
+   "vid",
+   "txt",
+   "img",
+   "txt:PROMPT SCENE 1",
+   "vid",
+   "ai:scene 3",
+   "vid",
+   "vid"
+  ],
+  "video": "v/qt09.mp4",
+  "poster": "p/qt09.jpg"
+ },
+ {
+  "code": "qt10",
+  "tag": "QT10",
+  "title": "Lucy nhảy TikTok, đổi váy liền tay",
+  "desc": "Lucy nhảy theo điệu trend TikTok, giữ nguyên từng động tác.",
+  "dur": 14.6,
+  "res": "1080x1920",
+  "nodes": 12,
+  "edges": 12,
+  "inputs": [
+   "Trang phục",
+   "Người mẫu",
+   "video tham chiếu",
+   "video tham chiếu 8",
+   "Trang phục 4"
+  ],
+  "ops": [
+   "img:Tách nền trang phục 1",
+   "img:mặc đồ",
+   "vid",
+   "img:mặc đồ 7",
+   "vid",
+   "img:Tách nền trang phục 3"
+  ],
+  "video": "v/qt10.mp4",
+  "poster": "p/qt10.jpg"
+ },
+ {
+  "code": "qt11",
+  "tag": "QT11",
+  "title": "Ba cô nàng, một phong cách",
+  "desc": "Ba người mẫu cùng gương mặt Lucy, mỗi người một set đồ.",
+  "dur": 12.9,
+  "res": "1080x1920",
+  "nodes": 8,
+  "edges": 10,
+  "inputs": [
+   "Trang phục",
+   "Người mẫu"
+  ],
+  "ops": [
+   "img:Tách nền trang phục 1",
+   "img:mặc đồ",
+   "vid",
+   "vid",
+   "vid"
+  ],
+  "video": "v/qt11.mp4",
+  "poster": "p/qt11.jpg"
+ },
+ {
+  "code": "qt12",
+  "tag": "QT12",
+  "title": "Phim hoạt hình: Cáo và Vịt con",
+  "desc": "Phim hoạt hình ngắn dựng từ kịch bản, phụ đề Anh và Việt.",
+  "dur": 29.2,
+  "res": "1920x1080",
+  "nodes": 11,
+  "edges": 18,
+  "inputs": [],
+  "ops": [
+   "txt:cài đặt",
+   "txt:kịch bản",
+   "ai",
+   "vid",
+   "vid",
+   "ext",
+   "ext",
+   "vid",
+   "img",
+   "txt:Danh sách phong cách"
+  ],
+  "video": "v/qt12.mp4",
+  "poster": "p/qt12.jpg"
+ },
+ {
+  "code": "qt13",
+  "tag": "QT13",
+  "title": "Thử đồ cùng ma-nơ-canh trong boutique",
+  "desc": "Ma-nơ-canh trong boutique hoá thành Lucy mặc từng bộ đồ.",
+  "dur": 26.6,
+  "res": "1080x1920",
+  "nodes": 19,
+  "edges": 24,
+  "inputs": [
+   "Nguồn media 2",
+   "Người mẫu",
+   "Bối cảnh",
+   "Nguồn media 4",
+   "Lucy",
+   "Nguồn media 6"
+  ],
+  "ops": [
+   "img:Tách nền trang phục 1",
+   "img",
+   "vid",
+   "img:Tách nền trang phục 2",
+   "img",
+   "img",
+   "vid",
+   "img:Tách nền trang phục 5",
+   "img",
+   "vid",
+   "img",
+   "vid"
+  ],
+  "video": "v/qt13.mp4",
+  "poster": "p/qt13.jpg"
+ },
+ {
+  "code": "qt14",
+  "tag": "QT14",
+  "title": "Chạm là đổi đồ – kiểu thử đồ mới",
+  "desc": "Chọn món đồ trên giao diện, Lucy mặc ngay món đó.",
+  "dur": 13.2,
+  "res": "1080x1920",
+  "nodes": 15,
+  "edges": 23,
+  "inputs": [
+   "ảnh tham chiếu",
+   "trang phục 1",
+   "trang phục 2",
+   "trang phục 3",
+   "khuôn mặt"
+  ],
+  "ops": [
+   "img",
+   "img",
+   "img",
+   "img",
+   "ai",
+   "ai",
+   "ai",
+   "vid",
+   "img"
+  ],
+  "video": "v/qt14.mp4",
+  "poster": "p/qt14.jpg"
+ },
+ {
+  "code": "qt15",
+  "tag": "QT15",
+  "title": "Xoay 360 độ, phối đồ cực mượt",
+  "desc": "Lucy xoay 360 độ, mỗi vòng một cách phối đồ.",
+  "dur": 12.9,
+  "res": "1080x1920",
+  "nodes": 17,
+  "edges": 24,
+  "inputs": [
+   "trang phục 1",
+   "người mẫu",
+   "trang phục 2"
+  ],
+  "ops": [
+   "ai",
+   "img",
+   "ai",
+   "ai",
+   "img:tách trang phục 1",
+   "img:tách trang phục 2",
+   "ai",
+   "ai",
+   "ai",
+   "img",
+   "vid",
+   "ext",
+   "vid"
+  ],
+  "video": "v/qt15.mp4",
+  "poster": "p/qt15.jpg"
+ },
+ {
+  "code": "qt16",
+  "tag": "QT16",
+  "title": "Từ xưởng may đến sàn diễn",
+  "desc": "Từ xưởng may đến sàn diễn: bộ đồ thành hình trên người Lucy.",
+  "dur": 18.9,
+  "res": "1080x1920",
+  "nodes": 17,
+  "edges": 32,
+  "inputs": [
+   "trang phục",
+   "người mẫu"
+  ],
+  "ops": [
+   "img",
+   "img:tách trang phục",
+   "img:chi tiết trang phục",
+   "vid",
+   "img",
+   "vid",
+   "img",
+   "vid",
+   "img",
+   "vid",
+   "img",
+   "vid",
+   "vid",
+   "img"
+  ],
+  "video": "v/qt16.mp4",
+  "poster": "p/qt16.jpg"
+ },
+ {
+  "code": "qt17",
+  "tag": "QT17",
+  "title": "Bé xinh dạo phố: chú chụp một tấm nhé",
+  "desc": "Thời trang trẻ em quay góc POV, nhẹ nhàng và vui.",
+  "dur": 28.3,
+  "res": "1080x1920",
+  "nodes": 13,
+  "edges": 16,
+  "inputs": [
+   "Ảnh thời trang bé"
+  ],
+  "ops": [
+   "vid",
+   "ext",
+   "vid",
+   "img",
+   "img",
+   "img",
+   "img",
+   "vid",
+   "vid",
+   "vid",
+   "vid"
+  ],
+  "video": "v/qt17.mp4",
+  "poster": "p/qt17.jpg"
+ },
+ {
+  "code": "qt18",
+  "tag": "QT18",
+  "title": "Lucy hóa thân cổ phục Việt",
+  "desc": "Lucy trong áo dài, nhật bình, tứ thân, giao lĩnh.",
+  "dur": 23.6,
+  "res": "1080x1920",
+  "nodes": 22,
+  "edges": 29,
+  "inputs": [
+   "trang phục 1",
+   "Trang phục",
+   "Trang phục",
+   "Trang phục",
+   "Trang phục",
+   "người mẫu"
+  ],
+  "ops": [
+   "img",
+   "img",
+   "img",
+   "img",
+   "img",
+   "img",
+   "img",
+   "img",
+   "img",
+   "img",
+   "vid",
+   "vid",
+   "vid",
+   "vid",
+   "vid"
+  ],
+  "video": "v/qt18.mp4",
+  "poster": "p/qt18.jpg"
+ },
+ {
+  "code": "qt19",
+  "tag": "QT19",
+  "title": "Bảng màu thời trang biết chuyển động",
+  "desc": "Mỗi mã màu là một bộ đồ, chuyển cảnh theo chuyển động.",
+  "dur": 12.9,
+  "res": "1080x1920",
+  "nodes": 29,
+  "edges": 42,
+  "inputs": [
+   "trang phục 1",
+   "người mẫu",
+   "tham chiếu 2",
+   "Tham chiếu 1",
+   "trang phục 2",
+   "trang phục 3",
+   "trang phục 4"
+  ],
+  "ops": [
+   "img",
+   "img",
+   "img",
+   "ai",
+   "img",
+   "img",
+   "img",
+   "ai",
+   "img",
+   "img",
+   "img",
+   "ai",
+   "img",
+   "img",
+   "img",
+   "ai",
+   "img",
+   "vid",
+   "vid",
+   "vid",
+   "vid"
+  ],
+  "video": "v/qt19.mp4",
+  "poster": "p/qt19.jpg"
+ },
+ {
+  "code": "qt20",
+  "tag": "QT20",
+  "title": "Quạt trần quay, váy mới hiện ra",
+  "desc": "Quạt trần 3 cánh khổng lồ quay chậm, mỗi lần một cánh quét qua Lucy đổi sang bộ đồ tiếp theo.",
+  "dur": 13.6,
+  "res": "1080x1920",
+  "nodes": 9,
+  "edges": 8,
+  "inputs": [
+   "Lucy nằm · Jeans",
+   "Lucy nằm · Váy vàng",
+   "Lucy nằm · Váy sọc đỏ",
+   "Lucy nằm · Bộ thể thao tím",
+   "Lucy nằm · Cardigan hồng"
+  ],
+  "ops": [
+   "vid:Omni: 5 clip 4 giây, Lucy cử động nhẹ",
+   "img:Quạt 3 cánh trên nền xanh",
+   "ai:Cánh quét qua, đổi một bộ"
+  ],
+  "video": "v/qt20.mp4",
+  "poster": "p/qt20.jpg"
+ },
+ {
+  "code": "qt21",
+  "tag": "QT21",
+  "title": "Review đôi slingback hồng gắn nơ",
+  "desc": "Review đôi giày trên chân người mẫu, từng góc cận.",
+  "dur": 21.7,
+  "res": "1080x1920",
+  "nodes": 13,
+  "edges": 25,
+  "inputs": [
+   "sản phẩm",
+   "người mẫu"
+  ],
+  "ops": [
+   "txt:mô tả sản phẩm",
+   "ai:tạo kịch bản",
+   "ai:phân cảnh 1",
+   "ai:mô tả người mẫu",
+   "ai:phân tích sản phẩm",
+   "vid",
+   "ai:phân cảnh 2",
+   "ai:phân cảnh 3",
+   "vid",
+   "vid"
+  ],
+  "video": "v/qt21.mp4",
+  "poster": "p/qt21.jpg"
+ },
+ {
+  "code": "qt22",
+  "tag": "QT22",
+  "title": "Đập hộp chiếc túi hồng chần bông",
+  "desc": "Review túi xách góc nhìn thứ nhất.",
+  "dur": 24.8,
+  "res": "1080x1920",
+  "nodes": 11,
+  "edges": 21,
+  "inputs": [
+   "sản phẩm 1"
+  ],
+  "ops": [
+   "ai:phân tích sản phẩm 1",
+   "vid",
+   "img",
+   "img",
+   "vid",
+   "img",
+   "vid",
+   "img",
+   "vid"
+  ],
+  "video": "v/qt22.mp4",
+  "poster": "p/qt22.jpg"
+ },
+ {
+  "code": "qt23",
+  "tag": "QT23",
+  "title": "Lucy đánh cầu lông cực ngầu",
+  "desc": "Lucy đánh cầu lông theo chuyển động của clip thật.",
+  "dur": 20.2,
+  "res": "1080x1920",
+  "nodes": 14,
+  "edges": 18,
+  "inputs": [
+   "video 1 8s",
+   "người mẫu",
+   "video 2 8s",
+   "video 3 8s"
+  ],
+  "ops": [
+   "ext",
+   "img",
+   "vid",
+   "ext",
+   "img",
+   "vid",
+   "ext",
+   "img",
+   "vid"
+  ],
+  "video": "v/qt23.mp4",
+  "poster": "p/qt23.jpg"
+ },
+ {
+  "code": "qt24",
+  "tag": "QT24",
+  "title": "Nhảy giữa vườn hoa giấy",
+  "desc": "Giữ nguyên động tác, đổi hẳn bối cảnh.",
+  "dur": 14.8,
+  "res": "1080x1920",
+  "nodes": 9,
+  "edges": 11,
+  "inputs": [
+   "video 1 8s",
+   "người mẫu",
+   "bối cảnh"
+  ],
+  "ops": [
+   "ext",
+   "img",
+   "vid",
+   "img",
+   "ai"
+  ],
+  "video": "v/qt24.mp4",
+  "poster": "p/qt24.jpg"
+ },
+ {
+  "code": "qt25",
+  "tag": "QT25",
+  "title": "Dạo bước qua 4 bộ váy cho 4 dịp",
+  "desc": "Lucy đi bộ, mỗi bước chân đổi một bộ đồ.",
+  "dur": 26.3,
+  "res": "1080x1920",
+  "nodes": 14,
+  "edges": 20,
+  "inputs": [
+   "outfit1",
+   "người mẫu",
+   "outfit 2",
+   "outfit 3",
+   "outfit 4"
+  ],
+  "ops": [
+   "ai",
+   "vid",
+   "ai",
+   "vid",
+   "ai",
+   "ai",
+   "vid",
+   "vid"
+  ],
+  "video": "v/qt25.mp4",
+  "poster": "p/qt25.jpg"
+ },
+ {
+  "code": "qt26",
+  "tag": "QT26",
+  "title": "Vừa nhảy vừa thay 5 bộ đồ",
+  "desc": "Vừa nhảy vừa thay đồ, khớp từng phách.",
+  "dur": 29.6,
+  "res": "1080x1920",
+  "nodes": 24,
+  "edges": 30,
+  "inputs": [
+   "Trang phục 1",
+   "Người mẫu",
+   "video 1 8s",
+   "video 2 8s",
+   "Trang phục 2",
+   "Trang phục 3",
+   "Trang phục 4",
+   "Trang phục 5"
+  ],
+  "ops": [
+   "img:Tách nền trang phục 1",
+   "img:mặc đồ 1",
+   "vid",
+   "img:Tách nền trang phục 2",
+   "img:mặc đồ 2",
+   "img:Tách nền trang phục 3",
+   "img:Tách nền trang phục 4",
+   "img:Tách nền trang phục 5",
+   "img:mặc đồ 3",
+   "img:mặc đồ 4",
+   "img:mặc đồ 5",
+   "vid",
+   "vid",
+   "vid",
+   "vid"
+  ],
+  "video": "v/qt26.mp4",
+  "poster": "p/qt26.jpg"
+ },
+ {
+  "code": "qt27",
+  "tag": "QT27",
+  "title": "Váy tự bay – thời trang không người mẫu",
+  "desc": "Ghost mannequin: bộ đồ tự chuyển động, không cần người mẫu.",
+  "dur": 20.8,
+  "res": "1080x1920",
+  "nodes": 13,
+  "edges": 12,
+  "inputs": [
+   "Trang phục",
+   "Trang phục 1",
+   "Trang phục 2"
+  ],
+  "ops": [
+   "img:Tách nền trang phục 1",
+   "vid",
+   "img",
+   "img:Tách nền trang phục 2",
+   "img",
+   "vid",
+   "img:Tách nền trang phục 4",
+   "img",
+   "vid"
+  ],
+  "video": "v/qt27.mp4",
+  "poster": "p/qt27.jpg"
+ },
+ {
+  "code": "qt28",
+  "tag": "QT28",
+  "title": "Biến hình đổi đồ chỉ trong một cú xoay",
+  "desc": "Góc POV: biến hình và thay trang phục trong một cú máy.",
+  "dur": 12.1,
+  "res": "1920x1080",
+  "nodes": 8,
+  "edges": 10,
+  "inputs": [
+   "trang phục 1",
+   "trang phục 2",
+   "Người mẫu"
+  ],
+  "ops": [
+   "vid",
+   "ai",
+   "ai",
+   "ai"
+  ],
+  "video": "v/qt28.mp4",
+  "poster": "p/qt28.jpg"
+ },
+ {
+  "code": "qt29",
+  "tag": "QT29",
+  "title": "Từ quán cà phê bước vào cung điện",
+  "desc": "Từ quán cà phê hiện đại xuyên không vào cung điện cổ phục.",
+  "dur": 26.9,
+  "res": "1080x1920",
+  "nodes": 21,
+  "edges": 47,
+  "inputs": [
+   "mẫu nam",
+   "mẫu nữ",
+   "bối cảnh cung điện",
+   "trang phục nữ",
+   "trang phục nam"
+  ],
+  "ops": [
+   "img",
+   "vid",
+   "img",
+   "ai:phân tích bối cảnh",
+   "img",
+   "ai:phân tích trang phục nữ",
+   "vid",
+   "img",
+   "vid",
+   "img",
+   "ai:phân tích trang phục nam",
+   "img",
+   "vid",
+   "vid",
+   "ext"
+  ],
+  "video": "v/qt29.mp4",
+  "poster": "p/qt29.jpg"
+ },
+ {
+  "code": "qt30",
+  "tag": "QT30",
+  "title": "Lucy thử váy cưới – khoảnh khắc cô dâu",
+  "desc": "Lookbook cô dâu: Lucy thử váy cưới trong studio.",
+  "dur": 24.7,
+  "res": "1920x1080",
+  "nodes": 10,
+  "edges": 20,
+  "inputs": [
+   "NGƯỜI MẪU",
+   "Váy cưới"
+  ],
+  "ops": [
+   "img",
+   "img",
+   "img",
+   "img",
+   "vid",
+   "vid",
+   "vid"
+  ],
+  "video": "v/qt30.mp4",
+  "poster": "p/qt30.jpg"
+ },
+ {
+  "code": "qt31",
+  "tag": "QT31",
+  "title": "Cô dâu Lucy giữa vườn hồng cổ tích",
+  "desc": "Váy cưới ngoại cảnh giữa vườn hồng.",
+  "dur": 20.9,
+  "res": "1080x1920",
+  "nodes": 11,
+  "edges": 20,
+  "inputs": [
+   "người mẫu",
+   "váy cưới",
+   "REF_FACE",
+   "REF_Angle"
+  ],
+  "ops": [
+   "img:tách trang phục",
+   "img:REF_LOOK",
+   "img:REF_DEtail",
+   "vid",
+   "vid",
+   "vid"
+  ],
+  "video": "v/qt31.mp4",
+  "poster": "p/qt31.jpg"
+ }
+]

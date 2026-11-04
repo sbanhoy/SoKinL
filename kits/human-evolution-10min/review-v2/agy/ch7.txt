@@ -1,0 +1,42 @@
+```json
+{
+  "hinh_anh": 7,
+  "nhip": 6,
+  "chu_caption": 5,
+  "am_thanh": 6,
+  "ke_chuyen": 7,
+  "chuyen_nghiep": 6,
+  "uu_diem": [
+    "Giây 0-4: Khung cảnh phục dựng nhà cổ Çatalhöyük và hố khảo cổ thực địa chuẩn xác, chuyển động Ken Burns êm và thanh HUD timeline/địa danh góc trên bên trái tạo cảm giác khoa học, chuẩn phong cách tư liệu khám phá.",
+    "Giây 7-16: Lựa chọn góc kể rất đắt và tinh tế khi bàn về nguồn gốc chữ viết sơ khai ('lúc đầu để đếm mấy giỏ lúa, mấy con cừu'), đi kèm hình ảnh phiến đất sét và token khảo cổ sắc nét, tạo độ tin cậy tri thức cao.",
+    "Giây 19-21: Cảnh máy dệt cơ khí thời Cách mạng công nghiệp (Spinning Jenny) cận cảnh, tạo được cú hích thị giác rõ nét từ thời đồ đá/cổ đại sang kỷ nguyên máy móc."
+  ],
+  "nhuoc_diem": [
+    "Giây 22-23: Biểu đồ kết thúc bị lệch pha nghiêm trọng với lời bình — thuyết minh nói dân số bùng nổ từ 1 tỷ lên 8 tỷ người, nhưng màn hình lại hiện biểu đồ 'Annual World Population Growth Rate' bằng tiếng Anh với đường đỏ dốc thẳng đứng đi xuống, gây phản trực giác và hiểu lầm tai hại.",
+    "Giây 17-19: Nhịp dựng bị nuốt trọn khoảng cách 5.000 năm lịch sử giữa Lưỡng Hà cổ đại và Cách mạng công nghiệp 1760; lời thoại và hình ảnh nối liền không có một khoảng lặng (pause) hay âm thanh chuyển giao thời đại để người xem kịp thẩm thấu.",
+    "Giây 1-12: Phụ đề caption mắc lỗi sơ đẳng về chính tả tiếng Việt khi viết thường danh từ riêng ('thổ nhĩ kỳ', 'lưỡng hà'), thiếu toàn bộ dấu câu ngắt nghỉ và bị lỗi ngắt dòng bẻ đôi từ ghép ('dấu đầu' ở dòng trên, 'tiên là số...' ở dòng dưới)."
+  ],
+  "loi_nghiem_trong": [
+    {
+      "loi": "Biểu đồ ở giây 22-23 hiển thị 'Annual World Population Growth Rate' (tỷ lệ tăng trưởng %) với đường đỏ chúi xuống, hoàn toàn đối chọi với thông tin bùng nổ dân số 8 tỷ người, lại chưa được Việt hoá.",
+      "muc_do": 4
+    },
+    {
+      "loi": "Caption phụ đề không viết hoa danh từ riêng ('thổ nhĩ kỳ', 'lưỡng hà') và ngắt dòng vụng về chia cắt từ ghép 'đầu tiên', tạo cảm giác sản phẩm AI auto-subtitle cẩu thả chưa qua biên tập.",
+      "muc_do": 3
+    },
+    {
+      "loi": "Watermark 'SUBING AI' cố định ở góc dưới bên phải suốt 24 giây làm mất chất điện ảnh và độ tin cậy của một phim tài liệu chuẩn phát sóng Discovery/Netflix.",
+      "muc_do": 3
+    }
+  ],
+  "goi_y": [
+    "Cảnh biểu đồ (giây 22-23): Thay ngay bằng biểu đồ đường thể hiện Tổng dân số thế giới (đường cong dạng gậy hockey tăng vọt từ 1 lên 8 tỷ người); Việt hoá 100% tiêu đề, các trục tọa độ và ghi chú mốc năm 1804 - 2022.",
+    "Cảnh chuyển kỷ nguyên (giây 17-19): Bổ sung khoảng lặng âm thanh khoảng 0.8 - 1.0 giây sau câu 'chữ lúc đầu để đếm', lồng thêm tiếng hiệu ứng chuyển thời gian (woosh/timelapse SFX) trước khi vào mốc năm 1760.",
+    "Hệ thống phụ đề (giây 0-23): Viết hoa đúng chuẩn 'Thổ Nhĩ Kỳ', 'Lưỡng Hà'; thêm dấu câu (chấm, phẩy); sửa ngắt dòng để không xé đôi cụm từ 'dấu đầu tiên'; chuyển từ hiệu ứng nhảy chữ karaoke kiểu Shorts sang phụ đề khối câu trang trọng.",
+    "Đồ hoạ HUD góc trên (giây 22-23): Cập nhật lại nhãn địa danh/chủ đề thành 'TOÀN CẦU — KỶ NGUYÊN HIỆN ĐẠI', tránh để sót dải chữ 'LƯỠI LIỀM MÀU MỠ - ANATOLIA' ở cảnh nói về 8 tỷ người hiện nay.",
+    "Xử lý visual layer (giây 0-23): Loại bỏ logo/watermark 'SUBING AI' ở góc dưới bên phải để trả lại khung hình sạch sẽ, chuẩn broadcast."
+  ],
+  "cam_xuc": "Khán giả ban đầu sẽ bị cuốn hút bởi hình ảnh hiện vật sắc nét và thông tin cô đọng, nhưng nhanh chóng hụt hẫng và nghi ngờ chất lượng vì lỗi chính tả địa danh sơ đẳng cùng biểu đồ tiếng Anh cắm đầu đi xuống trớ trêu ở đoạn kết."
+}
+```

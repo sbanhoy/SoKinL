@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!--
+  agentvid-motion-farm-market composition (9:16). Look = styles/<style>.css picked by new-project --style.
+  Do not write scenes here: describe them in data/storyboard.json. build-timeline.mjs injects TIMING, BRAND and STORYBOARD;
+  scripts/ingest-raw-media.py sets the clip length on <video id="clip"> (or removes it when there is no video).
+-->
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <title>Farm market</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="scenes.css">
+    <link rel="stylesheet" href="layout.css">
+    <link rel="stylesheet" href="farm.css">
+    <link rel="stylesheet" href="styles/kraft.css">
+  </head>
+  <body class="style-kraft">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="17" data-width="1080" data-height="1920" style="width: 1080px; height: 1920px">
+      <div id="paper" class="layer"></div>
+      <!-- the customer's hero clip (assets/media/clip.mp4 from ingest-raw-media.py); hook + label scenes are transparent over it -->
+      <video id="clip" class="layer" src="assets/media/clip.mp4" data-start="0" data-duration="8" data-track-index="2" muted playsinline></video>
+      <div id="shake" class="layer"><div id="pulse" class="layer"><div id="stage" class="layer"></div></div></div>
+      <div id="mascot"></div><!-- the shared ink-paper runtime expects it; farm styles hide it -->
+      <div id="captions" class="layer"></div>
+      <div id="sig"><div class="sig-txt"></div></div>
+      <div id="flash" class="layer"></div>
+      <div id="fade" class="layer"></div>
+      <audio id="mix" src="assets/audio/mix.m4a" data-start="0" data-duration="17" data-track-index="10" data-volume="1"></audio>
+    </div>
+
+    <script>/*TIMING:BEGIN*/window.TIMING={"duration":17,"fps":30,"language":"vi","aspect":{"width":1080,"height":1920,"safe":{"top":220,"right":130,"bottom":420,"left":60},"captions":{"maxWords":5,"maxChars":30,"bottom":440,"width":900,"fontSize":52}},"beat0":0,"beatLen":0.5,"kick":[[4,33]],"drops":[],"outroBeat":24,"scenes":{"s01":{"start":0,"end":2.5,"outro":false,"lines":[{"on":0.05,"off":2.183,"words":[["ăn",0.05,0.187],["dưa",0.199,0.369],["lưới",0.384,0.589],["toàn",0.607,0.812],["vị",0.83,0.967],["nhạt",0.979,1.184],["thếp",1.201,1.441],["phí",1.801,1.955],["tiền",1.968,2.183]]}]},"s02":{"start":2.5,"end":5.5,"outro":false,"lines":[{"on":2.7,"off":4.776,"words":[["thử",2.7,2.866],["ngay",2.88,3.08],["dưa",3.097,3.263],["lưới",3.277,3.477],["hoàng",3.494,3.726],["kim",3.747,3.913],["chuẩn",3.927,4.159],["gốc",4.18,4.346],["vũng",4.36,4.559],["tàu",4.577,4.776]]}]},"s03":{"start":5.5,"end":9.5,"outro":false,"lines":[{"on":5.7,"off":8.852,"words":[["trái",5.7,5.882],["ngọt",5.898,6.08],["lịm",6.096,6.278],["giòn",6.52,6.758],["tan",6.778,7.015],["giá",7.281,7.447],["chỉ",7.461,7.627],["hai",7.641,7.807],["trăm",7.822,8.021],["nghìn",8.038,8.27],["đồng",8.29,8.489],["một",8.506,8.672],["ký",8.687,8.852]]}]},"s04":{"start":9.5,"end":17,"outro":false,"lines":[{"on":9.7,"off":11.866,"words":[["hàng",9.7,9.906],["cắt",9.924,10.095],["tại",10.11,10.282],["vườn",10.297,10.537],["nhắn",10.816,11.019],["tôi",11.037,11.206],["ship",11.221,11.424],["ngay",11.442,11.645],["nhé",11.662,11.866]]}]}},"captions":[{"start":-0.07,"end":0.819,"words":[["Ăn",0.05],["dưa",0.199],["lưới",0.384],["toàn",0.607],["vị",0.83]]},{"start":0.859,"end":2.54,"words":[["nhạt",0.979],["thếp,",1.201],["phí",1.801],["tiền.",1.968]]},{"start":2.58,"end":3.587,"words":[["Thử",2.7],["ngay",2.88],["dưa",3.097],["lưới",3.277],["Hoàng",3.494]]},{"start":3.627,"end":5.276,"words":[["Kim",3.747],["chuẩn",3.927],["gốc",4.18],["Vũng",4.36],["Tàu.",4.577]]},{"start":5.58,"end":6.36,"words":[["Trái",5.7],["ngọt",5.898],["lịm,",6.096]]},{"start":6.4,"end":7.662,"words":[["giòn",6.52],["tan,",6.778],["giá",7.281],["chỉ",7.461],["hai",7.641]]},{"start":7.702,"end":9.352,"words":[["trăm",7.822],["nghìn",8.038],["đồng",8.29],["một",8.506],["ký.",8.687]]},{"start":9.58,"end":10.656,"words":[["Hàng",9.7],["cắt",9.924],["tại",10.11],["vườn,",10.297]]},{"start":10.696,"end":12.366,"words":[["nhắn",10.816],["tôi",11.037],["ship",11.221],["ngay",11.442],["nhé.",11.662]]}],"sfx":[],"env":[0,0,0,0.51,0.95,0.84,0.71,0.55,0.31,0.34,1,1,0.89,0.93,0.88,1,1,1,0.99,0.29,0.01,0.09,0.89,0.97,0.77,0.56,0.43,0.19,0.53,0.73,0.35,0.3,0.51,0.58,0.69,0.64,0.39,0.02,0.01,0.07,0.7,1,1,0.6,0.02,0,0,0,0,0,0,0,0.01,0.02,0.08,0.89,0.79,0.58,0.02,0.07,0.87,1,1,0.66,0.42,0.17,0.04,0.01,0,0,0,0,0,0,0,0,0,0,0,0,0.01,0.21,1,1,0.96,0.84,0.75,0.78,0.93,0.91,0.98,0.73,0.26,0.18,0.12,1,1,0.84,0.82,0.81,1,1,1,0.9,0.52,0.26,0.65,0.85,0.74,0.63,0.44,0.05,0.04,0.12,0.91,0.81,0.79,0.51,0.1,0.19,0.92,0.66,0.61,0.56,0.34,0.38,0.84,0.67,0.08,0.01,0.01,0.02,0.79,0.56,0.6,0.45,0.04,0.01,0.67,0.82,0.77,0.66,0.45,0.21,0.02,0.01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.01,0.24,0.55,0.75,0.68,0.65,0.46,0.51,0.91,0.89,0.2,0.09,0.52,0.8,0.98,0.84,0.34,0.15,0.06,0,0,0,0,0,0,0.14,0.26,0.22,0.88,1,0.93,0.72,0.58,0.1,0.04,0.71,0.96,0.93,0.83,0.54,0.36,0.04,0.01,0,0,0,0,0,0.22,0.32,0.57,0.96,0.88,0.64,0.12,0.07,0.15,0.29,0.99,0.79,0.55,0.26,0.14,0.48,0.7,0.66,0.45,0.06,0.17,0.46,0.59,0.47,0.72,0.8,0.91,0.93,0.69,0.52,0.43,0.8,0.85,0.59,0.49,0.5,0.55,0.67,0.37,0.03,0.01,0.07,0.52,0.72,0.74,0.72,0.71,0.58,0.03,0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.02,0.08,0.87,1,0.85,0.83,0.32,0.2,0.78,0.75,0.04,0,0,0,0.71,0.64,0.58,0.71,0.37,0.29,0.41,0.8,1,1,0.77,0.57,0.23,0.01,0,0,0,0,0,0,0.38,0.87,1,0.82,0.68,0.22,0.01,1,1,1,0.64,0.15,0.15,0.13,1,1,0.57,0.02,0.02,0.41,0.67,0.9,0.91,0.96,0.9,0.75,0.82,0.94,0.77,0.73,0.76,0.62,0.16,0.01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]};/*TIMING:END*/</script>
+    <script>/*BRAND:BEGIN*/window.BRAND={"name":"SoKinL AI","slug":"sokinl-ai","signature":"SoKinL AI","signatureAt":1,"tagline":"Làm video từ những gì bạn có.","hudLabel":"SOKINL AI","outroLine":"","url":"editor.kimminso.com","logo":"assets/brand/logo-dark-bg.png","logoOnLight":"assets/brand/logo-light-bg.png","logoMark":"assets/brand/logo-mark.png","colors":{"primary":"#b5530f","secondary":"#e8a317","accent":"#c0392b"}};/*BRAND:END*/</script>
+    <script>/*STORYBOARD:BEGIN*/window.STORYBOARD={"scenes":[{"id":"s01","type":"hook","lines":[{"text":"Dưa nhạt phí tiền"}],"sub":"Đặt trực tiếp tại vườn","audioDuration":2.51,"sceneDuration":3.01,"duration":3.01},{"id":"s02","type":"label","top":"NGUYÊN CHẤT","title":"Hoàng Kim Vũng Tàu","bottom":"","stamp":"CHỌN LỌC","audioDuration":2.8,"sceneDuration":3.3,"duration":3.3},{"id":"s03","type":"tips","title":"Chất lượng","card":{"head":"Đặc tính","rows":[{"label":"","text":"Giá 200K"}]},"audioDuration":3.88,"sceneDuration":4.38,"duration":4.38},{"id":"s04","type":"tips","title":"Cách dùng","card":{"head":"Gọn và dễ","rows":[{"label":"","text":"Nhắn tin đặt dưa ngay"}]},"audioDuration":2.83,"sceneDuration":3.33,"duration":3.33}]};/*STORYBOARD:END*/</script>
+    <script src="runtime/motion-runtime.js"></script>
+    <script src="runtime/karaoke-captions.js"></script>
+    <script src="runtime/brand-signature.js"></script>
+    <script src="runtime/scene-registry.js"></script>
+    <script src="scenes/ink-dom.js"></script>
+    <script src="scenes/ink-scenes.js"></script>
+    <script src="scenes/ink-cards.js"></script>
+    <script src="scenes/ink-main.js"></script>
+    <script src="scenes/farm-scenes.js"></script>
+    <script>
+      (() => {
+        document.documentElement.lang = window.TIMING.language || "vi";
+        const kit = MotionKit.create(window.TIMING);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = kit.tl; // explicit registration: hyperframes lint checks this file
+        InkTheme.build(kit, {
+          // a hard cut ("none", used by the label over the running clip) swaps at once; paper moves keep the old sheet
+          // until the new one covers it
+          pickTransition: FarmScenes.pickTransition,
+          outro: (el, t1, next) => kit.tl.set(el, { autoAlpha: 0 }, next === "none" ? t1 : t1 + 0.65),
+        });
+      })();
+    </script>
+  </body>
+</html>

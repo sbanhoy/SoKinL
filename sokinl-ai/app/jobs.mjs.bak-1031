@@ -1,0 +1,269 @@
+// Job runner: executes pipeline steps in a project, streams logs over SSE.
+// One job = one action (full pipeline or a single step). Only one job per project at a time.
+import { spawn } from "node:child_process";
+import { randomUUID } from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { emitHouseActivity, deptForProject } from "./house-activity.mjs";
+
+const MAX_LOG_LINES = 4000;
+
+function throttleEmit(job, event, { force = false } = {}) {
+  const now = Date.now();
+  if (!force && job._lastEmit && now - job._lastEmit < 3000) {
+    return;
+  }
+  job._lastEmit = now;
+  emitHouseActivity(event);
+}
+
+export class JobRunner {
+  constructor({ env }) {
+    this.baseEnv = env;
+    this.jobs = new Map();
+    this.streams = new Map(); // jobId -> Set(res)
+    this.projectJobs = new Map(); // projectId -> jobId
+    this.customHandlers = new Map();
+  }
+
+  registerCustom(name, fn) {
+    this.customHandlers.set(name, fn);
+  }
+
+  get(id) {
+    return this.jobs.get(id) || null;
+  }
+
+  forProject(projectId) {
+    const id = this.projectJobs.get(projectId);
+    return id ? this.jobs.get(id) || null : null;
+  }
+
+  publicJob(job, { logs = 0 } = {}) {
+    if (!job) return null;
+    return {
+      id: job.id,
+      projectId: job.projectId,
+      action: job.action,
+      state: job.state,
+      startedAt: job.startedAt,
+      endedAt: job.endedAt,
+      error: job.error,
+      currentStep: job.currentStep,
+      steps: job.steps,
+      logs: logs ? job.logs.slice(-logs) : undefined,
+    };
+  }
+
+  create({ projectId, projectDir, action, steps, meta = null }) {
+    const running = this.forProject(projectId);
+    if (running && running.state === "running") {
+      throw Object.assign(new Error(`project ${projectId} đang chạy job ${running.id} (${running.action}); chờ xong hoặc cancel`), { status: 409 });
+    }
+    const job = {
+      id: randomUUID(),
+      projectId,
+      projectDir,
+      action,
+      state: "running",
+      startedAt: new Date().toISOString(),
+      endedAt: null,
+      error: null,
+      currentStep: null,
+      steps: steps.map((s) => ({ id: s.id, label: s.label, state: "pending", startedAt: null, endedAt: null })),
+      meta,
+      logs: [],
+      spec: steps,
+      child: null,
+      cancelled: false,
+    };
+    this.jobs.set(job.id, job);
+    this.projectJobs.set(projectId, job.id);
+
+    const pName = projectId || (projectDir ? path.basename(projectDir) : "unknown");
+    const dept = deptForProject(projectDir);
+    throttleEmit(job, {
+      state: "working",
+      task: `${pName} · ${action}`,
+      phase: "khởi động",
+      progress: 0,
+      project: pName,
+      dept,
+    }, { force: true });
+
+    this.run(job).catch(() => {});
+    return job;
+  }
+
+  log(job, stream, line) {
+    const entry = { t: Date.now(), stream, line };
+    job.logs.push(entry);
+    if (job.logs.length > MAX_LOG_LINES) job.logs.splice(0, job.logs.length - MAX_LOG_LINES);
+    this.broadcast(job.id, "log", entry);
+  }
+
+  broadcast(jobId, event, data) {
+    const clients = this.streams.get(jobId);
+    if (!clients || !clients.size) return;
+    const payload = `event: ${event}\ndata: ${JSON.stringify(data)}\n\n`;
+    for (const res of clients) {
+      try {
+        res.write(payload);
+      } catch {
+        clients.delete(res);
+      }
+    }
+  }
+
+  subscribe(jobId, res) {
+    if (!this.streams.has(jobId)) this.streams.set(jobId, new Set());
+    this.streams.get(jobId).add(res);
+    const job = this.jobs.get(jobId);
+    if (job) {
+      res.write(`event: snapshot\ndata: ${JSON.stringify(this.publicJob(job))}\n\n`);
+      for (const entry of job.logs.slice(-400)) res.write(`event: log\ndata: ${JSON.stringify(entry)}\n\n`);
+      if (job.state !== "running") res.write(`event: done\ndata: ${JSON.stringify(this.publicJob(job))}\n\n`);
+    }
+    return () => this.streams.get(jobId)?.delete(res);
+  }
+
+  cancel(jobId) {
+    const job = this.jobs.get(jobId);
+    if (!job || job.state !== "running") return false;
+    job.cancelled = true;
+    this.log(job, "system", "… cancel requested, stopping the running process");
+    if (job.child) {
+      try {
+        job.child.kill("SIGTERM");
+      } catch {}
+    }
+    return true;
+  }
+
+  async run(job) {
+    const ctx = {
+      job,
+      projectDir: job.projectDir,
+      meta: job.meta,
+      env: this.baseEnv,
+      log: (line, stream = "out") => this.log(job, stream, line),
+      cmd: (command) => this.runCmd(job, command),
+      custom: (name) => {
+        const fn = this.customHandlers.get(name);
+        if (!fn) throw new Error(`no custom step "${name}"`);
+        return fn({ ...ctx, stepId: name });
+      },
+    };
+    const pName = job.projectId || (job.projectDir ? path.basename(job.projectDir) : "unknown");
+    const dept = deptForProject(job.projectDir);
+    try {
+      for (let i = 0; i < job.spec.length; i++) {
+        if (job.cancelled) throw new Error("cancelled");
+        const spec = job.spec[i];
+        const state = job.steps[i];
+        job.currentStep = { id: spec.id, label: spec.label };
+        state.state = "running";
+        state.startedAt = new Date().toISOString();
+        this.log(job, "system", `\n▶ ${spec.label}`);
+        throttleEmit(job, {
+          state: "working",
+          task: `${pName} · ${job.action}`,
+          phase: spec.label,
+          progress: Math.round((i / Math.max(1, job.spec.length)) * 100),
+          project: pName,
+          dept,
+        });
+        if (spec.cmd) await ctx.cmd(spec.cmd);
+        else if (spec.custom) await ctx.custom(spec.custom);
+
+        // Audio-first sync hook: after voiceover is generated, sync real durations to timeline & storyboard
+        if (spec.id === "voice" || spec.id === "align") {
+          try {
+            const { syncAudioDurations } = await import("./tools/preflight-sync-gate.mjs");
+            const syncRes = syncAudioDurations(job.projectDir);
+            if (syncRes.updatedTimeline || syncRes.updatedStoryboard) {
+              this.log(job, "system", `✓ Audio-first Sync: Đã đồng bộ thời lượng âm thanh thực tế (${syncRes.totalAudioDuration}s) vào storyboard & timeline-config.json`);
+            }
+          } catch (err) {
+            this.log(job, "system", `[AudioSync] Lưu ý đồng bộ âm thanh: ${err.message}`);
+          }
+        }
+
+        state.state = "done";
+        state.endedAt = new Date().toISOString();
+      }
+      job.state = "done";
+      let artifact = null;
+      if (job.projectDir) {
+        const candidates = [
+          path.join(job.projectDir, "out", "master-9x16.mp4"),
+          path.join(job.projectDir, "out", "master-16x9.mp4"),
+          path.join(job.projectDir, "out", "master.mp4"),
+        ];
+        for (const c of candidates) {
+          if (fs.existsSync(c)) {
+            artifact = path.relative(process.cwd(), c);
+            break;
+          }
+        }
+      }
+      throttleEmit(job, {
+        state: "done",
+        task: `${pName} · ${job.action}`,
+        phase: "hoàn tất",
+        progress: 100,
+        project: pName,
+        dept,
+        artifact,
+      }, { force: true });
+    } catch (err) {
+      job.state = job.cancelled ? "cancelled" : "failed";
+      job.error = String(err?.message || err);
+      const current = job.steps.find((s) => s.state === "running");
+      if (current) {
+        current.state = "failed";
+        current.endedAt = new Date().toISOString();
+      }
+      this.log(job, "error", `✖ ${job.error}`);
+      const errPhase = String(job.error || (job.cancelled ? "cancelled" : "failed")).slice(0, 120);
+      throttleEmit(job, {
+        state: job.cancelled ? "idle" : "failed",
+        task: `${pName} · ${job.action}`,
+        phase: errPhase,
+        progress: 100,
+        project: pName,
+        dept,
+      }, { force: true });
+    } finally {
+      job.endedAt = new Date().toISOString();
+      job.currentStep = null;
+      this.log(job, "system", `— job ${job.state} (${((Date.now() - Date.parse(job.startedAt)) / 1000).toFixed(1)}s)`);
+      this.broadcast(job.id, "done", this.publicJob(job));
+    }
+  }
+
+  runCmd(job, command) {
+    return new Promise((resolve, reject) => {
+      this.log(job, "system", `$ ${command}`);
+      const child = spawn("bash", ["-lc", command], {
+        cwd: job.projectDir,
+        env: this.baseEnv,
+        stdio: ["ignore", "pipe", "pipe"],
+      });
+      job.child = child;
+      const onLine = (stream) => (buf) => {
+        const text = buf.toString();
+        for (const line of text.split(/\r?\n/)) if (line.length) this.log(job, stream, line);
+      };
+      child.stdout.on("data", onLine("out"));
+      child.stderr.on("data", onLine("err"));
+      child.on("error", (err) => reject(err));
+      child.on("close", (code, signal) => {
+        job.child = null;
+        if (job.cancelled) return reject(new Error("cancelled"));
+        if (code === 0) return resolve();
+        reject(new Error(`exit code ${code}${signal ? ` (${signal})` : ""}: ${command}`));
+      });
+    });
+  }
+}

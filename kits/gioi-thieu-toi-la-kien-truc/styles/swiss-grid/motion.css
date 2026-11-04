@@ -1,0 +1,35 @@
+/* swiss-grid: cream flush-left grid canvas, giant flush-left numeral in --accent, thin black rules.
+   Scoped to the scene wrapper via [data-style="swiss-grid"]; no theme adopts this profile yet. */
+[data-style="swiss-grid"] {
+  background: var(--bg, #f3f0ea);
+}
+[data-style="swiss-grid"]::before {
+  /* faint column grid */
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(90deg, rgba(20, 20, 20, 0.06) 1px, transparent 1px);
+  background-size: calc(100% / 12) 100%;
+}
+[data-style="swiss-grid"] .rule {
+  height: 3px;
+  background: var(--ink, #141414);
+  transform-origin: left center;
+}
+[data-style="swiss-grid"] .numeral {
+  color: var(--accent, #d81f26);
+  font-weight: 900;
+  line-height: 0.85;
+}
+[data-style="swiss-grid"] .card {
+  background: var(--surface, #ffffff);
+  border-radius: 0;
+  border-left: 6px solid var(--ink, #141414);
+}
+[data-style="swiss-grid"] .spec-label {
+  font-family: var(--mono, "IBM Plex Mono", monospace);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mute, #6b6b66);
+}

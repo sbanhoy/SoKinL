@@ -1,0 +1,85 @@
+{
+  "title": "Mật ong đỉnh cao từ Hà Giang",
+  "source": "data/facts.md",
+  "editorial_core": {
+    "target_audience": "Người yêu thích ẩm thực tự nhiên, quan tâm đến nguồn gốc thực phẩm sạch",
+    "pain_or_curiosity": "Tìm kiếm một loại mật ong thật, nguyên chất và chất lượng từ thiên nhiên",
+    "core_message": "Mật ong cao nguyên đá Hà Giang mang chất lượng và hương vị độc đáo xứng đáng với giá 450k/lít"
+  },
+  "hook_selection": {
+    "hook_candidates": [
+      {
+        "angle": "pain_or_mistake",
+        "text": "Đừng mua mật ong nếu không biết nguồn gốc này."
+      },
+      {
+        "angle": "result_or_stat",
+        "text": "Mật ong Hà Giang, chất lượng 450k/lít."
+      },
+      {
+        "angle": "curiosity_question",
+        "text": "Bạn đã thử mật ong từ cao nguyên đá chưa?"
+      }
+    ],
+    "selected_hook": "Đừng mua mật ong nếu không biết nguồn gốc này.",
+    "selection_reason": "Tạo tính trực diện, thách thức người xem và kích thích họ muốn biết thêm."
+  },
+  "language": "vi",
+  "align": "estimate",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Thanh Bình"
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "voiceover": "Đừng mua mật ong nếu không biết nguồn gốc này ở Hà Giang.",
+      "on_screen_text": "Nguồn gốc núi đá Đồng Văn",
+      "lines": [
+        {
+          "text": "Đừng mua mật ong nếu không biết nguồn gốc này ở Hà Giang."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "voiceover": "Mật ong hoa bạc hà, khai thác trên cao nguyên đá Đồng Văn.",
+      "on_screen_text": "Khai thác trên cao nguyên",
+      "lines": [
+        {
+          "text": "Mật ong hoa bạc hà, khai thác trên cao nguyên đá Đồng Văn."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "voiceover": "Thành mật ong sánh đặc, hương hoa bạc hà thơm dịu tự nhiên.",
+      "on_screen_text": "Sánh đặc, thơm dịu",
+      "lines": [
+        {
+          "text": "Thành mật ong sánh đặc, hương hoa bạc hà thơm dịu tự nhiên."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "voiceover": "Chất lượng nguyên chất, giá chỉ bốn trăm năm mươi nghìn đồng một lít.",
+      "on_screen_text": "Giá 450K/lít",
+      "lines": [
+        {
+          "text": "Chất lượng nguyên chất, giá chỉ bốn trăm năm mươi nghìn đồng một lít."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "voiceover": "Inbox ngay để sở hữu mật ong Hà Giang này về nhà nhé.",
+      "on_screen_text": "Inbox đặt hàng ngay hôm nay",
+      "lines": [
+        {
+          "text": "Inbox ngay để sở hữu mật ong Hà Giang này về nhà nhé."
+        }
+      ]
+    }
+  ]
+}

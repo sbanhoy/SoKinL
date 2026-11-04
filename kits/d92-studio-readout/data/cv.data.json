@@ -1,0 +1,1482 @@
+{
+ "hero": {
+  "kicker": "Dựng bằng code",
+  "title": "Video <em>bằng code</em>",
+  "sub": "Chữ động, giọng đọc AI, phụ đề khớp từng chữ, cắt theo nhịp nhạc. Không tốn lượt tạo video, chạy lại trong vài phút.",
+  "stats": [
+   [
+    "41",
+    "video"
+   ],
+   [
+    "12",
+    "quy trình"
+   ],
+   [
+    "100",
+    "khuôn cảnh"
+   ]
+  ],
+  "posters": [
+   {
+    "code": "cv01",
+    "p": "p/cv01.jpg"
+   },
+   {
+    "code": "t_news",
+    "p": "p/t_news.jpg"
+   },
+   {
+    "code": "d_cine",
+    "p": "p/d_cine.jpg"
+   },
+   {
+    "code": "cv02b",
+    "p": "p/cv02b.jpg"
+   },
+   {
+    "code": "t_eng",
+    "p": "p/t_eng.jpg"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "c",
+   "title": "Quy trình <em>dựng bằng code</em>",
+   "desc": "Bấm từng bước để xem ảnh của bước đó.",
+   "chips": false,
+   "items": [
+    {
+     "code": "C1",
+     "name": "31 quy trình trong 60 giây",
+     "desc": "Mỗi QT một nhịp 4 phách nhạc, chữ dựng bằng HTML, chuyển cảnh chớp trắng. Không tạo AI mới.",
+     "nodes": [
+      {
+       "id": "in",
+       "k": "in",
+       "label": "31 thành phẩm QT",
+       "col": 0,
+       "img": "p/cv01.jpg"
+      },
+      {
+       "id": "beat",
+       "k": "aud",
+       "label": "Dò phách nhạc 129 BPM",
+       "col": 1
+      },
+      {
+       "id": "cut",
+       "k": "vid",
+       "label": "Cắt đoạn đẹp nhất mỗi QT",
+       "col": 1
+      },
+      {
+       "id": "title",
+       "k": "txt",
+       "label": "Tiêu đề HTML → PNG",
+       "col": 2
+      },
+      {
+       "id": "fx",
+       "k": "ai",
+       "label": "Zoom, chớp trắng, thanh tiến độ",
+       "col": 3
+      },
+      {
+       "id": "out",
+       "k": "out",
+       "label": "Video dọc 60 giây",
+       "col": 4
+      }
+     ],
+     "edges": [
+      [
+       "in",
+       "cut"
+      ],
+      [
+       "beat",
+       "fx"
+      ],
+      [
+       "cut",
+       "fx"
+      ],
+      [
+       "title",
+       "fx"
+      ],
+      [
+       "fx",
+       "out"
+      ]
+     ],
+     "videos": [
+      {
+       "code": "cv01",
+       "tag": "C1",
+       "ttl": "31 quy trình trong 60 giây",
+       "m": {
+        "v": "/_blob/89559a4f229909390168cb6375bb8a3e",
+        "p": "p/cv01.jpg",
+        "dur": 59.8,
+        "w": 1080,
+        "h": 1920
+       }
+      }
+     ]
+    },
+    {
+     "code": "C2",
+     "name": "Hướng dẫn một quy trình",
+     "desc": "Đi hết QT20 quạt trần đổi đồ: đầu vào, từng node, thành phẩm. Giọng đọc Gemini TTS có lời đạo diễn, mốc từng chữ từ STT để cắt cảnh và chạy phụ đề karaoke.",
+     "nodes": [
+      {
+       "id": "i0",
+       "k": "in",
+       "label": "5 ảnh Lucy nằm",
+       "col": 0,
+       "img": "n/c2/o0.jpg"
+      },
+      {
+       "id": "i1",
+       "k": "in",
+       "label": "Ảnh quạt 3 cánh",
+       "col": 0,
+       "img": "n/c2/pass.jpg"
+      },
+      {
+       "id": "r",
+       "k": "txt",
+       "label": "Kịch bản theo node",
+       "col": 1
+      },
+      {
+       "id": "v",
+       "k": "aud",
+       "label": "Đạo diễn giọng Gemini TTS",
+       "col": 2
+      },
+      {
+       "id": "s",
+       "k": "txt",
+       "label": "STT lấy mốc từng chữ",
+       "col": 3
+      },
+      {
+       "id": "c",
+       "k": "vid",
+       "label": "Dựng cảnh, phụ đề karaoke",
+       "col": 4,
+       "img": "n/c2/o2.jpg"
+      },
+      {
+       "id": "o",
+       "k": "out",
+       "label": "Video 9:16",
+       "col": 5
+      }
+     ],
+     "edges": [
+      [
+       "i0",
+       "r"
+      ],
+      [
+       "i1",
+       "r"
+      ],
+      [
+       "r",
+       "v"
+      ],
+      [
+       "v",
+       "s"
+      ],
+      [
+       "s",
+       "c"
+      ],
+      [
+       "c",
+       "o"
+      ]
+     ],
+     "videos": [
+      {
+       "code": "cv02b",
+       "tag": "C2",
+       "ttl": "QT20 quạt trần đổi đồ, từ đầu đến cuối",
+       "m": {
+        "v": "/_blob/0aabb16adcdb7e5baf334e0495b36b10",
+        "p": "p/cv02b.jpg",
+        "dur": 40.1,
+        "w": 1080,
+        "h": 1920
+       }
+      }
+     ]
+    },
+    {
+     "code": "C3",
+     "name": "Video giải thích kỹ thuật B2B",
+     "desc": "Kịch bản từ bài viết và số liệu thật, dựng bằng thư viện 100 khuôn cảnh: mở đầu, chương, bảng, mặt cắt, so sánh, chứng từ. Một kịch bản ra cả bản ngang và bản dọc.",
+     "nodes": [
+      {
+       "id": "src",
+       "k": "txt",
+       "label": "Bài viết + số liệu",
+       "col": 0
+      },
+      {
+       "id": "asset",
+       "k": "in",
+       "label": "Ảnh và clip nhà máy",
+       "col": 0,
+       "img": "n/c3/asset.jpg"
+      },
+      {
+       "id": "script",
+       "k": "txt",
+       "label": "Kịch bản cảnh",
+       "col": 1
+      },
+      {
+       "id": "tpl1",
+       "k": "ai",
+       "label": "Khuôn mở đầu, chương",
+       "col": 2,
+       "img": "n/c3/opener.jpg"
+      },
+      {
+       "id": "tpl2",
+       "k": "ai",
+       "label": "Khuôn bảng, so sánh",
+       "col": 2,
+       "img": "n/c3/table.jpg"
+      },
+      {
+       "id": "tpl3",
+       "k": "ai",
+       "label": "Khuôn mặt cắt, thông số",
+       "col": 2,
+       "img": "n/c3/xsec.jpg"
+      },
+      {
+       "id": "voice",
+       "k": "aud",
+       "label": "Giọng đọc + nhạc",
+       "col": 3
+      },
+      {
+       "id": "out",
+       "k": "out",
+       "label": "Bản 16:9",
+       "col": 4
+      },
+      {
+       "id": "vert",
+       "k": "out",
+       "label": "Bản 9:16",
+       "col": 4
+      }
+     ],
+     "edges": [
+      [
+       "src",
+       "script"
+      ],
+      [
+       "asset",
+       "script"
+      ],
+      [
+       "script",
+       "tpl1"
+      ],
+      [
+       "script",
+       "tpl2"
+      ],
+      [
+       "script",
+       "tpl3"
+      ],
+      [
+       "tpl1",
+       "voice"
+      ],
+      [
+       "tpl2",
+       "voice"
+      ],
+      [
+       "tpl3",
+       "voice"
+      ],
+      [
+       "voice",
+       "out"
+      ],
+      [
+       "voice",
+       "vert"
+      ]
+     ],
+     "videos": [
+      {
+       "code": "c3a",
+       "tag": "C3",
+       "ttl": "E0, E1 và bằng chứng thử formaldehyde",
+       "m": {
+        "v": "v/c3a.mp4",
+        "p": "p/c3a.jpg",
+        "dur": 180.1,
+        "w": 1280,
+        "h": 720
+       }
+      }
+     ]
+    },
+    {
+     "code": "C4",
+     "name": "Video kiểu landing page",
+     "desc": "Cảnh như các khối của trang bán hàng: hero, thẻ, hàng so sánh, số liệu, checklist, form báo giá, lời kêu gọi.",
+     "nodes": [
+      {
+       "id": "page",
+       "k": "txt",
+       "label": "Nội dung trang sản phẩm",
+       "col": 0
+      },
+      {
+       "id": "hero",
+       "k": "ai",
+       "label": "Khối hero",
+       "col": 1,
+       "img": "n/c4/hero.jpg"
+      },
+      {
+       "id": "cards",
+       "k": "ai",
+       "label": "Thẻ và hàng so sánh",
+       "col": 1,
+       "img": "n/c4/cards.jpg"
+      },
+      {
+       "id": "stats",
+       "k": "ai",
+       "label": "Số liệu, checklist",
+       "col": 2,
+       "img": "n/c4/stats.jpg"
+      },
+      {
+       "id": "form",
+       "k": "ai",
+       "label": "Form báo giá, CTA",
+       "col": 2,
+       "img": "n/c4/form.jpg"
+      },
+      {
+       "id": "out",
+       "k": "out",
+       "label": "Ngang + dọc",
+       "col": 3
+      }
+     ],
+     "edges": [
+      [
+       "page",
+       "hero"
+      ],
+      [
+       "page",
+       "cards"
+      ],
+      [
+       "hero",
+       "stats"
+      ],
+      [
+       "cards",
+       "form"
+      ],
+      [
+       "stats",
+       "out"
+      ],
+      [
+       "form",
+       "out"
+      ]
+     ],
+     "videos": [
+      {
+       "code": "c4a",
+       "tag": "C4",
+       "ttl": "Ván nội thất: chốt thông số trước khi mua",
+       "m": {
+        "v": "v/c4a.mp4",
+        "p": "p/c4a.jpg",
+        "dur": 129.1,
+        "w": 1280,
+        "h": 720
+       }
+      }
+     ]
+    },
+    {
+     "code": "C5",
+     "name": "Video giải thích kiểu AgentVid",
+     "desc": "Gemini 3.8 Flash TTS với prompt đạo diễn có cấu trúc (hồ sơ giọng, bối cảnh phòng thu, ghi chú đạo diễn). Thu nhiều giọng, tự loại bản đọc sai hoặc đọc lẫn chỉ dẫn. Cắt khoảng nghỉ thừa, nâng lên 48 kHz bằng ClearerVoice, EQ khớp tự động theo màu âm của video gốc. Nhạc nền tự hạ khi có giọng, chuẩn −14 LUFS.",
+     "nodes": [
+      {
+       "id": "CA_0",
+       "k": "txt",
+       "label": "Kịch bản",
+       "col": 0
+      },
+      {
+       "id": "CA_1",
+       "k": "aud",
+       "label": "Đạo diễn giọng (nhiều giọng)",
+       "col": 1
+      },
+      {
+       "id": "CA_2",
+       "k": "txt",
+       "label": "STT chọn bản sạch",
+       "col": 2
+      },
+      {
+       "id": "CA_3",
+       "k": "aud",
+       "label": "Cắt nghỉ, nâng 48 kHz",
+       "col": 3
+      },
+      {
+       "id": "CA_4",
+       "k": "aud",
+       "label": "EQ khớp bản gốc",
+       "col": 4
+      },
+      {
+       "id": "CA_5",
+       "k": "ai",
+       "label": "Dựng hình, phụ đề karaoke",
+       "col": 5,
+       "img": "n/ca/s5.jpg"
+      },
+      {
+       "id": "CA_6",
+       "k": "vid",
+       "label": "Video dọc",
+       "col": 6,
+       "img": "n/ca/s6.jpg"
+      },
+      {
+       "id": "CA_o",
+       "k": "out",
+       "label": "Thành phẩm",
+       "col": 7
+      }
+     ],
+     "edges": [
+      [
+       "CA_0",
+       "CA_1"
+      ],
+      [
+       "CA_1",
+       "CA_2"
+      ],
+      [
+       "CA_2",
+       "CA_3"
+      ],
+      [
+       "CA_3",
+       "CA_4"
+      ],
+      [
+       "CA_4",
+       "CA_5"
+      ],
+      [
+       "CA_5",
+       "CA_6"
+      ],
+      [
+       "CA_6",
+       "CA_o"
+      ]
+     ],
+     "videos": [
+      {
+       "code": "a3_sqlite",
+       "tag": "C5",
+       "ttl": "SQLite: đồ chơi hay vũ khí bí mật? · giao diện tối",
+       "m": {
+        "v": "/_blob/ce21c1c8a1692addee7717593fd762bc",
+        "p": "p/a3_sqlite.jpg",
+        "dur": 54.6,
+        "w": 1080,
+        "h": 1920
+       }
+      },
+      {
+       "code": "a3_rest",
+       "tag": "C5",
+       "ttl": "REST hay GraphQL? · giao diện sáng",
+       "m": {
+        "v": "/_blob/d477412a8fc1938dfee6e30d4f444cc1",
+        "p": "p/a3_rest.jpg",
+        "dur": 50.2,
+        "w": 1080,
+        "h": 1920
+       }
+      }
+     ]
+    },
+    {
+     "code": "C6",
+     "name": "Giới thiệu thương hiệu",
+     "desc": "Trang HTML dựng thành video giới thiệu thương hiệu: logo, ảnh sản phẩm thật, chữ động, phụ đề.",
+     "nodes": [
+      {
+       "id": "C5_0",
+       "k": "txt",
+       "label": "Trang hoặc bài viết",
+       "col": 0
+      },
+      {
+       "id": "C5_1",
+       "k": "in",
+       "label": "Clip thật trong kho",
+       "col": 1
+      },
+      {
+       "id": "C5_2",
+       "k": "ai",
+       "label": "Cảnh chữ và số liệu",
+       "col": 2,
+       "img": "n/c5/s2.jpg"
+      },
+      {
+       "id": "C5_3",
+       "k": "aud",
+       "label": "Giọng đọc, nhạc",
+       "col": 3
+      },
+      {
+       "id": "C5_4",
+       "k": "vid",
+       "label": "Bản ngang + dọc",
+       "col": 4,
+       "img": "n/c5/s4.jpg"
+      },
+      {
+       "id": "C5_o",
+       "k": "out",
+       "label": "Thành phẩm",
+       "col": 5
+      }
+     ],
+     "edges": [
+      [
+       "C5_0",
+       "C5_1"
+      ],
+      [
+       "C5_1",
+       "C5_2"
+      ],
+      [
+       "C5_2",
+       "C5_3"
+      ],
+      [
+       "C5_3",
+       "C5_4"
+      ],
+      [
+       "C5_4",
+       "C5_o"
+      ]
+     ],
+     "videos": [
+      {
+       "code": "w_okou",
+       "tag": "C6",
+       "ttl": "HCPLY Okoume — giới thiệu thương hiệu",
+       "m": {
+        "v": "/_blob/29002a2a309f4221802c394e76a1f238",
+        "p": "p/w_okou.jpg",
+        "dur": 36.5,
+        "w": 1280,
+        "h": 720
+       }
+      }
+     ]
+    },
+    {
+     "code": "C7",
+     "name": "Clip nhà máy gắn thương hiệu",
+     "desc": "Clip quay thật được làm sạch, gắn khung thương hiệu, nhãn và ảnh bìa bằng code.",
+     "nodes": [
+      {
+       "id": "C6_0",
+       "k": "in",
+       "label": "Clip quay tại xưởng",
+       "col": 0
+      },
+      {
+       "id": "C6_1",
+       "k": "ai",
+       "label": "Làm sạch, ổn định",
+       "col": 1,
+       "img": "n/c6/s1.jpg"
+      },
+      {
+       "id": "C6_2",
+       "k": "img",
+       "label": "Khung và nhãn thương hiệu",
+       "col": 2,
+       "img": "n/c6/s2.jpg"
+      },
+      {
+       "id": "C6_3",
+       "k": "vid",
+       "label": "Ngang + dọc",
+       "col": 3,
+       "img": "n/c6/s3.jpg"
+      },
+      {
+       "id": "C6_o",
+       "k": "out",
+       "label": "Thành phẩm",
+       "col": 4
+      }
+     ],
+     "edges": [
+      [
+       "C6_0",
+       "C6_1"
+      ],
+      [
+       "C6_1",
+       "C6_2"
+      ],
+      [
+       "C6_2",
+       "C6_3"
+      ],
+      [
+       "C6_3",
+       "C6_o"
+      ]
+     ],
+     "videos": [
+      {
+       "code": "q_flip",
+       "tag": "C7",
+       "ttl": "Lật tấm EV",
+       "m": {
+        "v": "/_blob/811146aa674d33b7c19a4cda14f3f07d",
+        "p": "p/q_flip.jpg",
+        "dur": 22.9,
+        "w": 1280,
+        "h": 720
+       }
+      }
+     ]
+    },
+    {
+     "code": "C8",
+     "name": "Hệ hình WebOS",
+     "desc": "Mỗi loại trang một hệ hình riêng, không chỉ đổi màu: xưởng mộc, điện ảnh, hồ sơ, tạp chí, phim tài liệu, số liệu, sổ tay, studio sản phẩm, mạng xã hội.",
+     "nodes": [
+      {
+       "id": "C7_0",
+       "k": "txt",
+       "label": "Kịch bản cảnh",
+       "col": 0
+      },
+      {
+       "id": "C7_1",
+       "k": "ai",
+       "label": "Chọn hệ hình",
+       "col": 1,
+       "img": "n/c7/s1.jpg"
+      },
+      {
+       "id": "C7_2",
+       "k": "img",
+       "label": "Khuôn cảnh động",
+       "col": 2,
+       "img": "n/c7/s2.jpg"
+      },
+      {
+       "id": "C7_3",
+       "k": "aud",
+       "label": "Nhạc theo hệ hình",
+       "col": 3
+      },
+      {
+       "id": "C7_4",
+       "k": "vid",
+       "label": "Dựng khung, xuất MP4",
+       "col": 4,
+       "img": "n/c7/s4.jpg"
+      },
+      {
+       "id": "C7_o",
+       "k": "out",
+       "label": "Thành phẩm",
+       "col": 5
+      }
+     ],
+     "edges": [
+      [
+       "C7_0",
+       "C7_1"
+      ],
+      [
+       "C7_1",
+       "C7_2"
+      ],
+      [
+       "C7_2",
+       "C7_3"
+      ],
+      [
+       "C7_3",
+       "C7_4"
+      ],
+      [
+       "C7_4",
+       "C7_o"
+      ]
+     ],
+     "videos": [
+      {
+       "code": "d_atelier",
+       "tag": "C8",
+       "ttl": "Atelier · xưởng mộc",
+       "m": {
+        "v": "/_blob/3bd0396b2318cf850823456ca4e38a4a",
+        "p": "p/d_atelier.jpg",
+        "dur": 65.4,
+        "w": 1280,
+        "h": 720
+       }
+      },
+      {
+       "code": "d_cine",
+       "tag": "C8",
+       "ttl": "Cine · điện ảnh",
+       "m": {
+        "v": "/_blob/60d417725f1563eb0293d7ea8ba299b2",
+        "p": "p/d_cine.jpg",
+        "dur": 79.6,
+        "w": 1280,
+        "h": 720
+       }
+      },
+      {
+       "code": "d_dossier",
+       "tag": "C8",
+       "ttl": "Dossier · hồ sơ",
+       "m": {
+        "v": "/_blob/96834b3d2a3b64e4d314ae62751d6a18",
+        "p": "p/d_dossier.jpg",
+        "dur": 93.1,
+        "w": 1280,
+        "h": 720
+       }
+      },
+      {
+       "code": "d_editorial",
+       "tag": "C8",
+       "ttl": "Editorial · tạp chí",
+       "m": {
+        "v": "/_blob/d2ef8b3fc7918bbce7f566b93517a071",
+        "p": "p/d_editorial.jpg",
+        "dur": 35.4,
+        "w": 1280,
+        "h": 720
+       }
+      },
+      {
+       "code": "d_field",
+       "tag": "C8",
+       "ttl": "Field · phim tài liệu",
+       "m": {
+        "v": "/_blob/54bf588812e430cfca1f4f10cbb8b7cb",
+        "p": "p/d_field.jpg",
+        "dur": 62.1,
+        "w": 1280,
+        "h": 720
+       }
+      },
+      {
+       "code": "d_ledger",
+       "tag": "C8",
+       "ttl": "Ledger · số liệu",
+       "m": {
+        "v": "/_blob/14d1feb99518b485aeba1a8ea2d4da69",
+        "p": "p/d_ledger.jpg",
+        "dur": 61.2,
+        "w": 1280,
+        "h": 720
+       }
+      },
+      {
+       "code": "d_manual",
+       "tag": "C8",
+       "ttl": "Manual · sổ tay",
+       "m": {
+        "v": "/_blob/d0acf38149c9f1719654d5f2d700250b",
+        "p": "p/d_manual.jpg",
+        "dur": 69.8,
+        "w": 1280,
+        "h": 720
+       }
+      },
+      {
+       "code": "d_studio",
+       "tag": "C8",
+       "ttl": "Studio · sản phẩm",
+       "m": {
+        "v": "/_blob/0567ee1bc95f1159c2ed5e9e11fb0d7a",
+        "p": "p/d_studio.jpg",
+        "dur": 61.6,
+        "w": 1280,
+        "h": 720
+       }
+      },
+      {
+       "code": "d_signal-9x16",
+       "tag": "C8",
+       "ttl": "Signal · mạng xã hội",
+       "m": {
+        "v": "/_blob/57014f26321d37a7a31cedfe5d051417",
+        "p": "p/d_signal-9x16.jpg",
+        "dur": 61.7,
+        "w": 720,
+        "h": 1280
+       }
+      }
+     ]
+    },
+    {
+     "code": "C9",
+     "name": "Thư viện 100 khuôn cảnh",
+     "desc": "Khuôn dùng lại: chữ động, chuyển cảnh, quy trình sản xuất, chứng chỉ, điều khoản, clip thật, một kịch bản ra nhiều khổ.",
+     "nodes": [
+      {
+       "id": "C9_0",
+       "k": "txt",
+       "label": "Dữ liệu cảnh",
+       "col": 0
+      },
+      {
+       "id": "C9_1",
+       "k": "ai",
+       "label": "Khuôn cảnh",
+       "col": 1,
+       "img": "n/c9/s1.jpg"
+      },
+      {
+       "id": "C9_2",
+       "k": "img",
+       "label": "Chuyển cảnh",
+       "col": 2,
+       "img": "n/c9/s2.jpg"
+      },
+      {
+       "id": "C9_3",
+       "k": "vid",
+       "label": "Xuất nhiều khổ",
+       "col": 3
+      },
+      {
+       "id": "C9_o",
+       "k": "out",
+       "label": "Thành phẩm",
+       "col": 4
+      }
+     ],
+     "edges": [
+      [
+       "C9_0",
+       "C9_1"
+      ],
+      [
+       "C9_1",
+       "C9_2"
+      ],
+      [
+       "C9_2",
+       "C9_3"
+      ],
+      [
+       "C9_3",
+       "C9_o"
+      ]
+     ],
+     "videos": [
+      {
+       "code": "d_lib2",
+       "tag": "C9",
+       "ttl": "Thư viện khuôn",
+       "m": {
+        "v": "/_blob/49a7a2ca09e72ee2446dbb8e89a35746",
+        "p": "p/d_lib2.jpg",
+        "dur": 60.1,
+        "w": 1280,
+        "h": 720
+       }
+      },
+      {
+       "code": "d_text",
+       "tag": "C9",
+       "ttl": "Khuôn chữ",
+       "m": {
+        "v": "/_blob/847a58a0d8ae6c843d0157a523510569",
+        "p": "p/d_text.jpg",
+        "dur": 34.7,
+        "w": 1280,
+        "h": 720
+       }
+      },
+      {
+       "code": "d_trans",
+       "tag": "C9",
+       "ttl": "Chuyển cảnh",
+       "m": {
+        "v": "/_blob/8c94ecb4cf95d59b831c93257099da8a",
+        "p": "p/d_trans.jpg",
+        "dur": 22.8,
+        "w": 1280,
+        "h": 720
+       }
+      },
+      {
+       "code": "d_process",
+       "tag": "C9",
+       "ttl": "Quy trình sản xuất",
+       "m": {
+        "v": "/_blob/34b2e4e6d97bbd0b8405be7c464c585d",
+        "p": "p/d_process.jpg",
+        "dur": 36.4,
+        "w": 1280,
+        "h": 720
+       }
+      },
+      {
+       "code": "d_proof",
+       "tag": "C9",
+       "ttl": "Chứng chỉ, thị trường",
+       "m": {
+        "v": "/_blob/ce42de11b69d2d6afa966c977b0e2270",
+        "p": "p/d_proof.jpg",
+        "dur": 34.4,
+        "w": 1280,
+        "h": 720
+       }
+      },
+      {
+       "code": "d_trade",
+       "tag": "C9",
+       "ttl": "Điều khoản container",
+       "m": {
+        "v": "/_blob/1e4d7a6ff00b7f6a12d5d51ec56a0392",
+        "p": "p/d_trade.jpg",
+        "dur": 37.6,
+        "w": 1280,
+        "h": 720
+       }
+      },
+      {
+       "code": "d_clip",
+       "tag": "C9",
+       "ttl": "Clip thật",
+       "m": {
+        "v": "/_blob/22bf68ebdc968a669d76951033837fc6",
+        "p": "p/d_clip.jpg",
+        "dur": 26.4,
+        "w": 1280,
+        "h": 720
+       }
+      },
+      {
+       "code": "d_fmt-multi",
+       "tag": "C9",
+       "ttl": "Một kịch bản, nhiều khổ",
+       "m": {
+        "v": "/_blob/a8983f3212d6dbcff710d84795728f8e",
+        "p": "p/d_fmt-multi.jpg",
+        "dur": 34.7,
+        "w": 1280,
+        "h": 720
+       }
+      }
+     ]
+    },
+    {
+     "code": "C10",
+     "name": "Bản tin và quảng cáo",
+     "desc": "Một dòng chủ đề ra video hoàn chỉnh: kịch bản, ảnh/clip stock thật, giọng đọc, phụ đề, SFX mỗi lần cắt, −14 LUFS.",
+     "nodes": [
+      {
+       "id": "C10_0",
+       "k": "txt",
+       "label": "Một dòng chủ đề",
+       "col": 0
+      },
+      {
+       "id": "C10_1",
+       "k": "in",
+       "label": "Stock thật trước, ảnh AI sau",
+       "col": 1
+      },
+      {
+       "id": "C10_2",
+       "k": "aud",
+       "label": "Giọng đọc, SFX",
+       "col": 2
+      },
+      {
+       "id": "C10_3",
+       "k": "vid",
+       "label": "Dựng theo nhịp",
+       "col": 3,
+       "img": "n/c10/s3.jpg"
+      },
+      {
+       "id": "C10_o",
+       "k": "out",
+       "label": "Thành phẩm",
+       "col": 4
+      }
+     ],
+     "edges": [
+      [
+       "C10_0",
+       "C10_1"
+      ],
+      [
+       "C10_1",
+       "C10_2"
+      ],
+      [
+       "C10_2",
+       "C10_3"
+      ],
+      [
+       "C10_3",
+       "C10_o"
+      ]
+     ],
+     "videos": [
+      {
+       "code": "t_news",
+       "tag": "C10",
+       "ttl": "Bản tin 9:16",
+       "m": {
+        "v": "/_blob/028ad56b3f3c90cec81f22175a10cfd9",
+        "p": "p/t_news.jpg",
+        "dur": 43.0,
+        "w": 720,
+        "h": 1280
+       }
+      },
+      {
+       "code": "t_bp",
+       "tag": "C10",
+       "ttl": "Quảng cáo theo nhịp nhạc",
+       "m": {
+        "v": "/_blob/70458c4deca3679351732382fb7e4ece",
+        "p": "p/t_bp.jpg",
+        "dur": 25.1,
+        "w": 720,
+        "h": 1280
+       }
+      },
+      {
+       "code": "t_hl",
+       "tag": "C10",
+       "ttl": "Cắt highlight",
+       "m": {
+        "v": "/_blob/7327334b53929b2696314b57e8c2fe4f",
+        "p": "p/t_hl.jpg",
+        "dur": 6.1,
+        "w": 720,
+        "h": 1280
+       }
+      },
+      {
+       "code": "t_sr",
+       "tag": "C10",
+       "ttl": "Showreel hồ sơ",
+       "m": {
+        "v": "/_blob/768fc4c4e212d93cfd9a399d9f5dadec",
+        "p": "p/t_sr.jpg",
+        "dur": 27.0,
+        "w": 1280,
+        "h": 720
+       }
+      }
+     ]
+    },
+    {
+     "code": "C11",
+     "name": "Phim giải thích và tư liệu",
+     "desc": "Phong cách dựng bằng code: điện ảnh, tư liệu, tranh khắc, cắt dán, isometric, giải thích bài báo.",
+     "nodes": [
+      {
+       "id": "C11_0",
+       "k": "txt",
+       "label": "Kịch bản",
+       "col": 0
+      },
+      {
+       "id": "C11_1",
+       "k": "img",
+       "label": "Phong cách hình",
+       "col": 1,
+       "img": "n/c11/s1.jpg"
+      },
+      {
+       "id": "C11_2",
+       "k": "ai",
+       "label": "Chuyển động bằng code",
+       "col": 2,
+       "img": "n/c11/s2.jpg"
+      },
+      {
+       "id": "C11_3",
+       "k": "aud",
+       "label": "Giọng đọc, nhạc",
+       "col": 3
+      },
+      {
+       "id": "C11_4",
+       "k": "vid",
+       "label": "Xuất 16:9 / 9:16",
+       "col": 4,
+       "img": "n/c11/s4.jpg"
+      },
+      {
+       "id": "C11_o",
+       "k": "out",
+       "label": "Thành phẩm",
+       "col": 5
+      }
+     ],
+     "edges": [
+      [
+       "C11_0",
+       "C11_1"
+      ],
+      [
+       "C11_1",
+       "C11_2"
+      ],
+      [
+       "C11_2",
+       "C11_3"
+      ],
+      [
+       "C11_3",
+       "C11_4"
+      ],
+      [
+       "C11_4",
+       "C11_o"
+      ]
+     ],
+     "videos": [
+      {
+       "code": "t_cin",
+       "tag": "C11",
+       "ttl": "Điện ảnh · vì sao…",
+       "m": {
+        "v": "/_blob/dffa305b8fce797bb2544fce2432bb40",
+        "p": "p/t_cin.jpg",
+        "dur": 22.4,
+        "w": 1280,
+        "h": 720
+       }
+      },
+      {
+       "code": "t_doc",
+       "tag": "C11",
+       "ttl": "Phim tư liệu",
+       "m": {
+        "v": "/_blob/2c31b851321d549a4f8b210c43308813",
+        "p": "p/t_doc.jpg",
+        "dur": 118.4,
+        "w": 1280,
+        "h": 720
+       }
+      },
+      {
+       "code": "t_eng",
+       "tag": "C11",
+       "ttl": "Tranh khắc",
+       "m": {
+        "v": "/_blob/d114033e2691dabd8c47a2a3322b8e49",
+        "p": "p/t_eng.jpg",
+        "dur": 34.0,
+        "w": 1280,
+        "h": 720
+       }
+      },
+      {
+       "code": "t_cut",
+       "tag": "C11",
+       "ttl": "Tư liệu cắt dán",
+       "m": {
+        "v": "/_blob/4cee478e3a0aaa9e8073a706930bca15",
+        "p": "p/t_cut.jpg",
+        "dur": 53.6,
+        "w": 1280,
+        "h": 720
+       }
+      },
+      {
+       "code": "t_iso",
+       "tag": "C11",
+       "ttl": "Hệ thống isometric",
+       "m": {
+        "v": "/_blob/621d400c9294b6cdfd2a6e7287fa1b8b",
+        "p": "p/t_iso.jpg",
+        "dur": 15.5,
+        "w": 720,
+        "h": 1280
+       }
+      },
+      {
+       "code": "t_paper",
+       "tag": "C11",
+       "ttl": "Giải thích bài báo",
+       "m": {
+        "v": "/_blob/337e3ad93c266920de838064e54c8aa7",
+        "p": "p/t_paper.jpg",
+        "dur": 22.0,
+        "w": 720,
+        "h": 1280
+       }
+      }
+     ]
+    },
+    {
+     "code": "C12",
+     "name": "Giáo dục và giải thích ngắn",
+     "desc": "Bài giảng hoạt hình, luyện nghe, toán kiểu 3Blue1Brown, giải thích theo ngách, chữ chuyển động, vị trí bất động sản.",
+     "nodes": [
+      {
+       "id": "C12_0",
+       "k": "txt",
+       "label": "Bài học",
+       "col": 0
+      },
+      {
+       "id": "C12_1",
+       "k": "img",
+       "label": "Hình minh hoạ code",
+       "col": 1,
+       "img": "n/c12/s1.jpg"
+      },
+      {
+       "id": "C12_2",
+       "k": "ai",
+       "label": "Chữ, công thức động",
+       "col": 2,
+       "img": "n/c12/s2.jpg"
+      },
+      {
+       "id": "C12_3",
+       "k": "aud",
+       "label": "Giọng đọc",
+       "col": 3
+      },
+      {
+       "id": "C12_4",
+       "k": "vid",
+       "label": "Xuất 9:16",
+       "col": 4,
+       "img": "n/c12/s4.jpg"
+      },
+      {
+       "id": "C12_o",
+       "k": "out",
+       "label": "Thành phẩm",
+       "col": 5
+      }
+     ],
+     "edges": [
+      [
+       "C12_0",
+       "C12_1"
+      ],
+      [
+       "C12_1",
+       "C12_2"
+      ],
+      [
+       "C12_2",
+       "C12_3"
+      ],
+      [
+       "C12_3",
+       "C12_4"
+      ],
+      [
+       "C12_4",
+       "C12_o"
+      ]
+     ],
+     "videos": [
+      {
+       "code": "t_lec",
+       "tag": "C12",
+       "ttl": "Bài giảng hoạt hình",
+       "m": {
+        "v": "/_blob/24ad6db6902911ff04d64bd1173b70e8",
+        "p": "p/t_lec.jpg",
+        "dur": 35.6,
+        "w": 720,
+        "h": 1280
+       }
+      },
+      {
+       "code": "t_lis",
+       "tag": "C12",
+       "ttl": "Luyện nghe",
+       "m": {
+        "v": "/_blob/b995617bdaf7a4089b06fc99d68a49db",
+        "p": "p/t_lis.jpg",
+        "dur": 15.2,
+        "w": 720,
+        "h": 1280
+       }
+      },
+      {
+       "code": "t_math",
+       "tag": "C12",
+       "ttl": "Toán trực quan",
+       "m": {
+        "v": "/_blob/2111518062b56f696ea111190d31008f",
+        "p": "p/t_math.jpg",
+        "dur": 19.6,
+        "w": 720,
+        "h": 1280
+       }
+      },
+      {
+       "code": "t_niche",
+       "tag": "C12",
+       "ttl": "Giải thích theo ngách",
+       "m": {
+        "v": "/_blob/d12d34d96d39761a8ba3cf35bcd1a96d",
+        "p": "p/t_niche.jpg",
+        "dur": 45.5,
+        "w": 720,
+        "h": 1280
+       }
+      },
+      {
+       "code": "t_kin",
+       "tag": "C12",
+       "ttl": "Chữ chuyển động",
+       "m": {
+        "v": "/_blob/76ec05ea5b37efe282a2b4c884f20e56",
+        "p": "p/t_kin.jpg",
+        "dur": 28.9,
+        "w": 720,
+        "h": 1280
+       }
+      },
+      {
+       "code": "t_re",
+       "tag": "C12",
+       "ttl": "Vị trí bất động sản",
+       "m": {
+        "v": "/_blob/343a99b01a7ae9f822c1d1c74ccbb9ca",
+        "p": "p/t_re.jpg",
+        "dur": 88.1,
+        "w": 720,
+        "h": 1280
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "foot": "Cập nhật 19/10/2026",
+ "page": "cv",
+ "nav": [
+  {
+   "key": "aff",
+   "label": "Affiliate",
+   "color": "#ec4c84",
+   "tint": "#ffd1e0",
+   "count": "31 quy trình",
+   "blurb": "Thời trang và review sản phẩm cho shop, KOL Lucy.",
+   "href": "https://claude.ai/artifact/6LJSk5C6prCaZUVgiQmRvi",
+   "thumbs": [
+    "<9704 chars base64 thumb emitted>",
+    "<6788 chars base64 thumb emitted>",
+    "<10760 chars base64 thumb emitted>"
+   ]
+  },
+  {
+   "key": "kids",
+   "label": "Kids",
+   "color": "#ff7a45",
+   "tint": "#ffd9c6",
+   "count": "5 phim hoạt hình",
+   "blurb": "Hoạt hình dạy tiếng Anh cho bé, phụ đề Anh–Việt.",
+   "href": "https://claude.ai/artifact/3oQrJuC8r8GKoKjGY7awbt",
+   "thumbs": [
+    "<8404 chars base64 thumb emitted>",
+    "<9960 chars base64 thumb emitted>",
+    "<10404 chars base64 thumb emitted>"
+   ]
+  },
+  {
+   "key": "nlm",
+   "label": "NotebookLM",
+   "color": "#8b63f2",
+   "tint": "#e2d7ff",
+   "count": "6 video giải thích",
+   "blurb": "Video giải thích từ tài liệu và ảnh thật, kèm Shorts.",
+   "href": "https://claude.ai/artifact/TseqpXwD1izrYDpEcgzdpJ",
+   "thumbs": [
+    "<4484 chars base64 thumb emitted>",
+    "<9808 chars base64 thumb emitted>",
+    "<6684 chars base64 thumb emitted>"
+   ]
+  },
+  {
+   "key": "cv",
+   "label": "Code Video",
+   "color": "#14a88a",
+   "tint": "#c9f1e6",
+   "count": "41 video",
+   "blurb": "Dựng hoàn toàn bằng code, không tốn lượt tạo video.",
+   "href": "https://claude.ai/artifact/NTFoLoDTXVqZHxVYj2fhfz",
+   "thumbs": [
+    "<6424 chars base64 thumb emitted>",
+    "<7504 chars base64 thumb emitted>",
+    "<7224 chars base64 thumb emitted>"
+   ]
+  }
+ ]
+}

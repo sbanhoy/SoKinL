@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, height=1920">
+  <title>Title: Pop Bubble</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 1080px; height: 1920px; overflow: hidden;
+      background: #0F172A; font-family: 'Be Vietnam Pro', sans-serif;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .safe-zone {
+      position: absolute; left: 72px; top: 300px; width: 936px; height: 1300px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+    }
+    .bubble-pill {
+      background: linear-gradient(135deg, #10B981, #059669);
+      color: #FFFFFF; padding: 36px 64px; border-radius: 999px;
+      box-shadow: 0 20px 50px rgba(16, 185, 129, 0.4);
+      animation: bubblePop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+    }
+    .bubble-text { font-size: 78px; font-weight: 900; letter-spacing: -1.5px; }
+    @keyframes bubblePop {
+      0% { transform: scale(0); opacity: 0; }
+      80% { transform: scale(1.15); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="safe-zone">
+    <div class="bubble-pill">
+      <div class="bubble-text">💡 Ý TƯỞNG MỚI</div>
+    </div>
+  </div>
+  <script>
+    window.SFX = "pop-flashcard.mp3";
+    window.__seek = function(t) {
+      document.querySelector('.bubble-pill').style.animation = 'none';
+      document.querySelector('.bubble-pill').style.opacity = '1';
+    };
+  </script>
+</body>
+</html>

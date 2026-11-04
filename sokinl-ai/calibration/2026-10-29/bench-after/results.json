@@ -1,0 +1,397 @@
+{
+  "generatedAt": "2026-10-29T04:24:46.881Z",
+  "results": [
+    {
+      "id": "d1",
+      "label": "So sánh sạc GaN 65W vs 20W",
+      "prompt": "So sánh củ sạc nhanh GaN 65W 3 cổng giá 350k và sạc thường 20W 1 cổng giá 180k khi đi công tác",
+      "route": {
+        "kit": "option-compare",
+        "intent": "comparison",
+        "voice": "Hải Đăng",
+        "runtime": 48
+      },
+      "specs": [
+        "350k",
+        "180k",
+        "65W",
+        "20W"
+      ],
+      "ok": true,
+      "elapsedSec": 28.2,
+      "usedLlm": true,
+      "engine": "cloud-llm",
+      "title": "Sạc GaN 65W hay sạc thường?",
+      "voice": {
+        "engine": "vieneu",
+        "voice": "Hải Đăng"
+      },
+      "scenes": [
+        {
+          "id": "s01",
+          "voiceover": "Mang hai cục sạc đi công tác rất rườm rà.",
+          "on_screen_text": "Mang nhiều sạc rườm rà",
+          "words": 10,
+          "truncatedTail": false
+        },
+        {
+          "id": "s02",
+          "voiceover": "Củ sạc GaN sáu mươi lăm oát giá ba trăm năm mươi nghìn đồng",
+          "on_screen_text": "Giá 350K",
+          "words": 14,
+          "truncatedTail": false
+        },
+        {
+          "id": "s03",
+          "voiceover": "Sạc thường hai mươi oát giá một trăm tám mươi nghìn đồng dùng lâu đầy.",
+          "on_screen_text": "Giá 180K",
+          "words": 15,
+          "truncatedTail": false
+        },
+        {
+          "id": "s04",
+          "voiceover": "Đi xa chọn sáu mươi lăm oát cho nhẹ túi. Lưu lại nhé.",
+          "on_screen_text": "Chọn 65W đi xa. Lưu nhé",
+          "words": 13,
+          "truncatedTail": false
+        }
+      ],
+      "storyboardTypes": [
+        "s01:stack",
+        "s02:option",
+        "s03:option",
+        "s04:pick"
+      ],
+      "metrics": {
+        "totalWords": 52,
+        "avgWordsPerScene": 13,
+        "maxWordsPerScene": 15,
+        "specsTotal": 4,
+        "specsKept": 4,
+        "specsKeptRaw": [
+          "350k",
+          "180k",
+          "65W",
+          "20W"
+        ],
+        "specsMissing": [],
+        "fabricated": [],
+        "truncatedTails": []
+      }
+    },
+    {
+      "id": "d2",
+      "label": "Bán nhựa in 3D PETG",
+      "prompt": "Cuộn nhựa in 3D PETG tốc độ cao 300mm/s trọng lượng 1kg sai số 0.02mm không kéo sợi, giá 280k một cuộn",
+      "route": {
+        "kit": "comic",
+        "intent": "sales",
+        "voice": "Thanh Bình",
+        "runtime": 35
+      },
+      "specs": [
+        "280k",
+        "300mm/s",
+        "1kg",
+        "0.02mm"
+      ],
+      "ok": true,
+      "elapsedSec": 29.1,
+      "usedLlm": true,
+      "engine": "cloud-llm",
+      "title": "Nhựa in 3D PETG 300mm/s",
+      "voice": {
+        "engine": "vieneu",
+        "voice": "Thanh Bình"
+      },
+      "scenes": [
+        {
+          "id": "s01",
+          "voiceover": "In PETG tốc độ cao hay bị kéo sợi.",
+          "on_screen_text": "In PETG dễ kéo sợi",
+          "words": 9,
+          "truncatedTail": false
+        },
+        {
+          "id": "s02",
+          "voiceover": "Chạy ba trăm mi-li-mét trên giây mượt mà, không lo nghẹt nhựa.",
+          "on_screen_text": "300mm/s không nghẹt nhựa",
+          "words": 12,
+          "truncatedTail": false
+        },
+        {
+          "id": "s03",
+          "voiceover": "Sai số không phẩy không hai mi-li-mét giúp mối ghép khít chuẩn.",
+          "on_screen_text": "Sai số 0.02mm cực khít",
+          "words": 12,
+          "truncatedTail": false
+        },
+        {
+          "id": "s04",
+          "voiceover": "Cuộn một kilogam chuẩn màu, in thả ga không hết.",
+          "on_screen_text": "Cuộn 1kg chuẩn màu",
+          "words": 10,
+          "truncatedTail": false
+        },
+        {
+          "id": "s05",
+          "voiceover": "Giá hai trăm tám mươi nghìn đồng một cuộn, chốt đơn ngay nhé.",
+          "on_screen_text": "Giá 280K",
+          "words": 13,
+          "truncatedTail": false
+        }
+      ],
+      "storyboardTypes": [
+        "s01:hook",
+        "s02:label",
+        "s03:tips",
+        "s04:tips",
+        "s05:offer"
+      ],
+      "metrics": {
+        "totalWords": 56,
+        "avgWordsPerScene": 11.2,
+        "maxWordsPerScene": 13,
+        "specsTotal": 4,
+        "specsKept": 4,
+        "specsKeptRaw": [
+          "280k",
+          "300mm/s",
+          "1kg",
+          "0.02mm"
+        ],
+        "specsMissing": [],
+        "fabricated": [],
+        "truncatedTails": []
+      }
+    },
+    {
+      "id": "d3",
+      "label": "Tài chính: trả tối thiểu thẻ tín dụng 5%",
+      "prompt": "Tại sao trả tối thiểu thẻ tín dụng 5% mỗi tháng lại khiến bạn mất trắng cả đống tiền lãi phạt",
+      "route": {
+        "kit": "tech",
+        "intent": "knowledge",
+        "voice": "Hải Đăng",
+        "runtime": 80
+      },
+      "specs": [
+        "5%"
+      ],
+      "ok": true,
+      "elapsedSec": 7.9,
+      "usedLlm": true,
+      "engine": "cloud-llm",
+      "title": "Bẫy trả 5% thẻ tín dụng",
+      "voice": {
+        "engine": "vieneu",
+        "voice": "Hải Đăng"
+      },
+      "scenes": [
+        {
+          "id": "s01",
+          "voiceover": "Trả năm phần trăm thẻ tín dụng là tự hại ví.",
+          "on_screen_text": "Bẫy trả 5% thẻ",
+          "words": 11,
+          "truncatedTail": false
+        },
+        {
+          "id": "s02",
+          "voiceover": "Khoản năm phần trăm chỉ đủ trả lãi, gốc giữ nguyên.",
+          "on_screen_text": "Gốc đứng yên, lãi tăng",
+          "words": 11,
+          "truncatedTail": false
+        },
+        {
+          "id": "s03",
+          "voiceover": "Mỗi tháng trả năm phần trăm là nuôi nợ phình to.",
+          "on_screen_text": "Nợ gốc không hề giảm",
+          "words": 11,
+          "truncatedTail": false
+        },
+        {
+          "id": "s04",
+          "voiceover": "Hãy thanh toán toàn bộ, đừng chọn năm phần trăm. Lưu nhé.",
+          "on_screen_text": "Trả sạch nợ, lưu video",
+          "words": 12,
+          "truncatedTail": false
+        }
+      ],
+      "storyboardTypes": [
+        "s01:title",
+        "s02:flow",
+        "s03:segments",
+        "s04:outro"
+      ],
+      "metrics": {
+        "totalWords": 45,
+        "avgWordsPerScene": 11.3,
+        "maxWordsPerScene": 12,
+        "specsTotal": 1,
+        "specsKept": 1,
+        "specsKeptRaw": [
+          "5%"
+        ],
+        "specsMissing": [],
+        "fabricated": [],
+        "truncatedTails": []
+      }
+    },
+    {
+      "id": "d4",
+      "label": "Mac Mini M4 16GB vs PC 14 triệu",
+      "prompt": "Vì sao Mac Mini M4 bản 16GB RAM dựng video 4K mượt và tiết kiệm điện hơn PC truyền thống cùng tầm giá 14 triệu",
+      "route": {
+        "kit": "tech",
+        "intent": "knowledge",
+        "voice": "Hải Đăng",
+        "runtime": 80
+      },
+      "specs": [
+        "14 triệu",
+        "16GB",
+        "4K"
+      ],
+      "ok": true,
+      "elapsedSec": 8.9,
+      "usedLlm": true,
+      "engine": "cloud-llm",
+      "title": "Mac Mini M4 dựng 4K mượt",
+      "voice": {
+        "engine": "vieneu",
+        "voice": "Hải Đăng"
+      },
+      "scenes": [
+        {
+          "id": "s01",
+          "voiceover": "Dựng phim bốn ca trên PC cũ giật đơ, tốn điện.",
+          "on_screen_text": "PC dựng 4K giật đơ",
+          "words": 11,
+          "truncatedTail": false
+        },
+        {
+          "id": "s02",
+          "voiceover": "Chip M4 gom chung bộ nhớ, xử lý cực nhanh.",
+          "on_screen_text": "Kiến trúc chip hợp nhất",
+          "words": 10,
+          "truncatedTail": false
+        },
+        {
+          "id": "s03",
+          "voiceover": "Bản mười sáu gi-ga-bai giá mười bốn triệu kéo mượt timeline nặng.",
+          "on_screen_text": "16GB RAM cân mọi file",
+          "words": 12,
+          "truncatedTail": false
+        },
+        {
+          "id": "s04",
+          "voiceover": "Đầu tư thông minh, dựng êm. Lưu lại nhé.",
+          "on_screen_text": "Đầu tư thông minh, lưu ngay",
+          "words": 9,
+          "truncatedTail": false
+        }
+      ],
+      "storyboardTypes": [
+        "s01:title",
+        "s02:flow",
+        "s03:segments",
+        "s04:outro"
+      ],
+      "metrics": {
+        "totalWords": 42,
+        "avgWordsPerScene": 10.5,
+        "maxWordsPerScene": 12,
+        "specsTotal": 3,
+        "specsKept": 3,
+        "specsKeptRaw": [
+          "14 triệu",
+          "16GB",
+          "4K"
+        ],
+        "specsMissing": [],
+        "fabricated": [],
+        "truncatedTails": []
+      }
+    },
+    {
+      "id": "d5",
+      "label": "Mật ong bạc hà Hà Giang",
+      "prompt": "Mật ong hoa bạc hà Hà Giang nguyên chất khai thác trên cao nguyên đá Đồng Văn, sánh đặc, thơm dịu, giá 450k một lít",
+      "route": {
+        "kit": "comic",
+        "intent": "sales",
+        "voice": "Thanh Bình",
+        "runtime": 35
+      },
+      "specs": [
+        "450k"
+      ],
+      "ok": true,
+      "elapsedSec": 8.4,
+      "usedLlm": true,
+      "engine": "cloud-llm",
+      "title": "Mật ong bạc hà chuẩn 450k",
+      "voice": {
+        "engine": "vieneu",
+        "voice": "Thanh Bình"
+      },
+      "scenes": [
+        {
+          "id": "s01",
+          "voiceover": "Mua mật ong toàn đường, loãng toẹt, mất tiền oan.",
+          "on_screen_text": "Mật ong pha đường",
+          "words": 10,
+          "truncatedTail": false
+        },
+        {
+          "id": "s02",
+          "voiceover": "Lên cao nguyên đá Đồng Văn lấy mật hoa bạc hà.",
+          "on_screen_text": "Cao nguyên đá Đồng Văn",
+          "words": 11,
+          "truncatedTail": false
+        },
+        {
+          "id": "s03",
+          "voiceover": "Mật sánh đặc, thơm dịu, nguyên chất từng giọt vàng.",
+          "on_screen_text": "Sánh đặc, thơm dịu",
+          "words": 10,
+          "truncatedTail": false
+        },
+        {
+          "id": "s04",
+          "voiceover": "Đúng chuẩn vùng cao, giá bốn trăm năm mươi nghìn đồng một lít rất đáng.",
+          "on_screen_text": "Giá 450K/lít",
+          "words": 15,
+          "truncatedTail": false
+        },
+        {
+          "id": "s05",
+          "voiceover": "Nhắn tin đặt ngay lít mật chuẩn Đồng Văn nhé.",
+          "on_screen_text": "Đặt ngay lít mật chuẩn",
+          "words": 10,
+          "truncatedTail": false
+        }
+      ],
+      "storyboardTypes": [
+        "s01:hook",
+        "s02:label",
+        "s03:tips",
+        "s04:tips",
+        "s05:offer"
+      ],
+      "metrics": {
+        "totalWords": 56,
+        "avgWordsPerScene": 11.2,
+        "maxWordsPerScene": 15,
+        "specsTotal": 1,
+        "specsKept": 1,
+        "specsKeptRaw": [
+          "450k"
+        ],
+        "specsMissing": [],
+        "fabricated": [],
+        "truncatedTails": []
+      }
+    }
+  ]
+}

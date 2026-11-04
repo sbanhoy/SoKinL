@@ -1,0 +1,92 @@
+{
+  "s01_hypit": {
+    "mean": 37.8,
+    "std": 33.52,
+    "ink_pct": 3.4
+  },
+  "s01_master": {
+    "mean": 25.06,
+    "std": 32.0,
+    "ink_pct": 2.4
+  },
+  "s04_hypit": {
+    "mean": 39.88,
+    "std": 35.22,
+    "ink_pct": 6.0
+  },
+  "s04_master": {
+    "mean": 24.27,
+    "std": 25.4,
+    "ink_pct": 2.1
+  },
+  "s06_hypit": {
+    "mean": 71.26,
+    "std": 81.09,
+    "ink_pct": 22.1
+  },
+  "s06_master": {
+    "mean": 73.49,
+    "std": 94.48,
+    "ink_pct": 27.7
+  },
+  "s08_hypit": {
+    "mean": 37.26,
+    "std": 33.06,
+    "ink_pct": 3.3
+  },
+  "s08_master": {
+    "mean": 24.8,
+    "std": 29.21,
+    "ink_pct": 2.3
+  },
+  "review_s01": {
+    "mean": 37.8,
+    "std": 33.52,
+    "ink_pct": 3.4
+  },
+  "review_s02": {
+    "mean": 39.05,
+    "std": 33.53,
+    "ink_pct": 5.2
+  },
+  "review_s03": {
+    "mean": 36.18,
+    "std": 29.72,
+    "ink_pct": 3.1
+  },
+  "review_s04": {
+    "mean": 39.88,
+    "std": 35.22,
+    "ink_pct": 6.0
+  },
+  "review_s05": {
+    "mean": 35.16,
+    "std": 29.38,
+    "ink_pct": 2.7
+  },
+  "review_s06": {
+    "mean": 71.26,
+    "std": 81.09,
+    "ink_pct": 22.1
+  },
+  "review_s07": {
+    "mean": 38.24,
+    "std": 35.16,
+    "ink_pct": 4.5
+  },
+  "review_s08": {
+    "mean": 37.26,
+    "std": 33.06,
+    "ink_pct": 3.3
+  },
+  "review_s09": {
+    "mean": 36.05,
+    "std": 30.01,
+    "ink_pct": 2.9
+  },
+  "review_s10": {
+    "mean": 37.74,
+    "std": 34.49,
+    "ink_pct": 4.1
+  }
+}

@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>AI Edit Suite — 9x16</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/fonts/script.css">
+<style>
+  :root{
+    --paper:#F4EFE4; --ink:#101010; --yellow:#FFD84D; --orange:#C9601F;
+    --red:#FF3B5C; --card:#FFFCF4; --mute:#6B665C;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:var(--paper)}
+  body{
+    font-family:"Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);
+    background-image:radial-gradient(#10101013 1.2px, transparent 1.3px);
+    background-size:44px 44px;
+  }
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+  .grain{position:absolute;inset:0;opacity:.05;pointer-events:none;z-index:60;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size:260px 260px;mix-blend-mode:multiply}
+  .scene{position:absolute;inset:0;opacity:0;visibility:hidden;will-change:transform,opacity}
+
+  /* type */
+  .kicker{position:absolute;left:72px;top:296px;font-size:27px;font-weight:700;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--mute)}
+  .h1{position:absolute;left:72px;top:352px;font-size:122px;font-weight:900;line-height:.97;letter-spacing:-.03em}
+  .h2{position:absolute;left:72px;top:350px;font-size:76px;font-weight:900;line-height:1;letter-spacing:-.02em}
+  .sub{position:absolute;left:72px;font-size:44px;font-weight:600;color:#3A362F;line-height:1.25}
+  .hand{position:absolute;font-family:"Script VN",cursive;font-size:112px;font-weight:700;color:var(--orange);line-height:1}
+  .mono{font-size:26px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+
+  .card{background:var(--card);border:3px solid var(--ink);border-radius:20px;
+    box-shadow:9px 9px 0 var(--ink)}
+  .hl{position:relative;display:inline-block;z-index:1}
+  .hl::before{content:"";position:absolute;left:-14px;right:-14px;top:14%;bottom:6%;
+    background:var(--yellow);transform:rotate(-1.2deg);z-index:-1;border-radius:4px}
+
+  /* scene 1 */
+  #s1-l1{top:352px}
+  #s1-l2{top:474px;white-space:nowrap}
+  .strike{position:absolute;left:-8px;height:14px;background:var(--red);top:52%;transform-origin:left center;width:0;border-radius:8px}
+  #s1-hand{left:78px;top:648px;transform-origin:left center}
+  .folder{position:absolute;left:206px;top:766px;width:668px;height:520px}
+  .folder .body{position:absolute;left:0;right:0;bottom:0;top:66px;background:var(--yellow);
+    border:4px solid var(--ink);border-radius:16px;box-shadow:12px 12px 0 var(--ink)}
+  .folder .tab{position:absolute;left:0;top:24px;width:220px;height:56px;background:var(--yellow);
+    border:4px solid var(--ink);border-bottom:none;border-radius:14px 14px 0 0}
+  .folder .lid{position:absolute;left:-8px;top:4px;width:536px;height:74px;background:#FFC21A;
+    border:4px solid var(--ink);border-radius:14px;box-shadow:0 6px 0 rgba(16,16,16,.25);transform-origin:bottom center}
+  .folder .inside{position:absolute;left:26px;right:26px;top:96px;bottom:26px;display:flex;flex-direction:column;gap:14px;justify-content:flex-end}
+  .folder .flabel{position:absolute;right:22px;bottom:16px;font-family:"Script VN",cursive;font-size:54px;color:rgba(16,16,16,.72);transform:rotate(-2deg)}
+  .sheet{position:absolute;left:60px;right:60px;height:64px;background:#FFFCF4;border:3px solid var(--ink);border-radius:8px;transform-origin:bottom center}
+  .folder .ic{background:var(--card);border:3px solid var(--ink);border-radius:10px;padding:14px 18px;
+    font-size:30px;font-weight:800;letter-spacing:.02em}
+
+  /* scene 2 */
+  #s2-chips{position:absolute;left:72px;top:560px;display:flex;align-items:center;gap:22px}
+  .chip{background:var(--card);border:3px solid var(--ink);border-radius:16px;padding:18px 26px;
+    font-size:46px;font-weight:900;box-shadow:7px 7px 0 var(--ink);position:relative}
+  .chip.was{color:#8C8678}
+  .chip.was::after{content:"";position:absolute;left:14px;right:14px;top:50%;height:8px;background:var(--red);
+    transform:rotate(-2deg);border-radius:6px}
+  .chip.now{background:var(--yellow)}
+  .arrow{font-size:58px;font-weight:900}
+
+  /* scene 3 */
+  #s3-card{position:absolute;left:72px;top:700px;width:936px;height:400px;background:var(--ink);
+    border-radius:24px;color:var(--paper);display:flex;flex-direction:column;justify-content:center;
+    padding:0 60px;box-shadow:12px 12px 0 var(--orange);overflow:hidden}
+  #s3-card h3{font-size:118px;font-weight:900;letter-spacing:-.035em;line-height:1}
+  #s3-card p{font-size:38px;font-weight:600;color:#CFC7B6;margin-top:22px}
+
+  /* scene 4 */
+  #s4-ticket{position:absolute;left:72px;top:660px;width:936px;height:600px;padding:44px 52px;position:absolute}
+  #s4-price{display:flex;align-items:flex-end;gap:26px}
+  .old{font-size:88px;font-weight:800;color:#9A9486;position:relative;text-decoration:none}
+  .old::after{content:"";position:absolute;left:-6px;right:-6px;top:52%;height:10px;background:var(--red);transform:rotate(-1.5deg);border-radius:6px}
+  .new{font-size:150px;font-weight:900;letter-spacing:-.04em;line-height:1}
+  .badge{background:var(--yellow);border:3px solid var(--ink);border-radius:12px;padding:8px 16px;font-size:32px;font-weight:900;transform:rotate(-3deg)}
+  #s4-stamp{position:absolute;right:44px;bottom:52px;border:5px solid var(--red);color:var(--red);
+    border-radius:14px;padding:14px 26px;font-size:44px;font-weight:900;letter-spacing:.06em;
+    transform:rotate(-9deg);opacity:.95}
+
+  /* scene 5 */
+  #s5-grid{position:absolute;left:62px;top:604px;width:956px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .style{height:330px;padding:24px 28px 34px;border-width:4px !important;box-shadow:11px 11px 0 var(--ink) !important;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+  .style .pv{display:block;position:relative;height:110px;border:2.5px solid var(--ink);border-radius:10px;
+    background:#EFE7D5;overflow:hidden;margin-top:12px}
+  .style .pv .head{position:absolute;left:16px;bottom:-6px;width:66px;height:66px;border-radius:50%;background:var(--ink);display:block}
+  .style .pv .head.big{width:84px;height:84px;left:12px}
+  .style .pv .chart{position:absolute;left:16px;bottom:14px;width:120px;height:52px;display:block;
+    background:linear-gradient(90deg,var(--orange) 0 22%,transparent 22% 30%,var(--orange) 30% 52%,transparent 52% 60%,var(--orange) 60% 100%);
+    clip-path:polygon(0 100%,0 62%,22% 62%,22% 40%,52% 40%,52% 18%,100% 18%,100% 100%)}
+  .style .pv .av2{position:absolute;left:16px;bottom:-8px;width:70px;height:70px;border-radius:50%;
+    background:repeating-linear-gradient(45deg,var(--ink) 0 6px,transparent 6px 12px);display:block}
+  .style .pv .ln{position:absolute;right:16px;height:9px;border-radius:5px;background:rgba(16,16,16,.82);display:block}
+  .style .pv .ln.a{top:26px;width:118px}
+  .style .pv .ln.b{top:46px;width:86px;background:rgba(16,16,16,.45)}
+  .style .pv .ln.w{width:146px}
+  .style .n{font-size:26px;font-weight:800;color:var(--mute);letter-spacing:.16em}
+  .style .nm{font-size:56px;font-weight:900;line-height:1.0;letter-spacing:-.02em;margin-top:8px}
+  .style .av{position:absolute;right:22px;top:22px;width:104px;height:104px;border:3px solid var(--ink);border-radius:50%;
+    background:var(--yellow);overflow:hidden}
+  .style .av i{position:absolute;left:50%;top:26px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:var(--ink);display:block}
+  .style .av u{position:absolute;left:50%;top:70px;width:74px;height:60px;margin-left:-37px;border-radius:26px 26px 0 0;background:var(--ink);display:block}
+
+  /* scene 6 */
+  #s6-tiles{position:absolute;left:72px;top:612px;width:936px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .tile{height:172px;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:900;color:var(--mute)}
+  .tile b{color:var(--ink);font-size:30px;position:absolute;bottom:12px;right:16px;font-weight:800}
+  #s6-17{position:absolute;left:72px;top:960px;display:flex;align-items:flex-start;gap:40px}
+  #s6-num{font-size:250px;font-weight:900;line-height:.78;letter-spacing:-.05em}
+  #s6-right{padding-top:22px}
+  #s6-right p{font-size:52px;font-weight:900;line-height:1.02;max-width:460px;letter-spacing:-.02em}
+  #s6-wave{display:flex;align-items:flex-end;gap:7px;height:70px;margin-top:22px}
+  #s6-wave i{width:11px;background:var(--ink);border-radius:6px;display:block}
+
+  /* scene 7 */
+  #s7-win{position:absolute;left:42px;top:486px;width:996px;height:790px;background:#1B1B1B;
+    border:4px solid var(--ink);border-radius:18px;box-shadow:12px 12px 0 var(--ink);overflow:hidden;color:#EDE7DA}
+  .bar{height:64px;display:flex;align-items:center;gap:16px;padding:0 22px;border-bottom:2px solid #35322C;background:#232323}
+  .bar .d{width:14px;height:14px;border-radius:50%;background:#4A463E}
+  .bar .t{font-size:24px;font-weight:700;color:#B9B2A3;letter-spacing:.06em}
+  .bar .tc{margin-left:auto;font-size:26px;font-weight:800;color:var(--yellow)}
+  .body7{display:flex;height:636px}
+  .rawcol{width:246px;border-right:2px solid #35322C;padding:18px;display:flex;flex-direction:column;gap:10px}
+  .rl{font-size:20px;font-weight:800;letter-spacing:.14em;color:#8E8779;margin-bottom:4px}
+  .rf{height:58px;border:2px solid #6A6558;border-radius:8px;display:flex;align-items:center;gap:10px;padding:0 12px;font-size:20px;font-weight:700;color:#C9C2B3}
+  .rf s{width:34px;height:34px;border-radius:6px;background:#3A362F;display:block}
+  .tls{flex:1;padding:18px;display:flex;flex-direction:column;gap:14px;position:relative}
+  .track{position:relative;height:96px;background:#242220;border-radius:8px;overflow:hidden}
+  .track .lab{position:absolute;left:8px;top:6px;font-size:17px;font-weight:800;color:#7E7769;letter-spacing:.1em;z-index:2}
+  .clips{position:absolute;inset:26px 8px 8px 8px;display:flex;gap:3px}
+  .clips i{display:block;height:100%;border-radius:4px;background:#8CC98F}
+  .track.t2 .clips i{background:#E0B070}
+  .ph{position:absolute;top:0;bottom:0;width:3px;background:var(--red);box-shadow:0 0 14px rgba(255,59,92,.8)}
+  .ph::before{content:"";position:absolute;top:-2px;left:-7px;width:17px;height:12px;background:var(--red);border-radius:2px}
+  .foot7{border-top:2px solid #35322C;height:76px;display:flex;align-items:center;gap:18px;padding:0 20px;font-size:24px;font-weight:800;color:#B9B2A3}
+  .foot7 b{color:var(--yellow)}
+  .foot7 .gg{margin-left:auto;display:flex;gap:10px}
+  .pill{border:2px solid #4A463E;border-radius:999px;padding:7px 16px;font-size:21px;color:#DCD5C6}
+
+  /* scene 8 */
+  #s8-q{position:absolute;left:56px;top:560px;font-family:"Script VN",cursive;font-size:230px;color:var(--yellow);line-height:.6}
+  #s8-l1{position:absolute;left:72px;top:672px;font-size:94px;font-weight:900;letter-spacing:-.03em;line-height:1.02}
+  #s8-l2{position:absolute;left:72px;top:892px;font-size:94px;font-weight:900;letter-spacing:-.03em;line-height:1.02}
+  #s8-by{position:absolute;left:74px;top:1150px;font-size:30px;font-weight:700;color:var(--mute);letter-spacing:.06em}
+
+  /* scene 9 */
+  #s9-l1{position:absolute;left:72px;top:612px;font-size:66px;font-weight:800;letter-spacing:-.01em;line-height:1.06}
+  #s9-stamp{position:absolute;left:72px;top:768px;display:inline-block;background:var(--yellow);
+    border:5px solid var(--ink);border-radius:18px;padding:14px 34px 22px;box-shadow:14px 14px 0 var(--ink)}
+  #s9-stamp b{font-size:140px;font-weight:900;letter-spacing:-.045em;line-height:.9;display:block}
+  #s9-url{position:absolute;left:72px;top:1096px;background:var(--ink);color:var(--paper);
+    border-radius:999px;padding:20px 34px;font-size:38px;font-weight:800;letter-spacing:.01em}
+  #s9-note{position:absolute;left:74px;top:1206px;font-size:30px;font-weight:700;color:var(--mute)}
+
+  /* captions + brand */
+  #caps{position:absolute;left:0;right:0;bottom:398px;display:flex;justify-content:center;padding:0 60px}
+  .cap{background:rgba(16,16,16,.93);border-radius:20px;padding:16px 26px 20px;display:flex;flex-wrap:wrap;
+    justify-content:center;gap:0 14px;max-width:960px}
+  .cap span{font-size:56px;font-weight:800;color:#FFFDF7;line-height:1.24;letter-spacing:-.01em}
+  .cap span.on{background:var(--yellow);color:var(--ink);border-radius:8px;box-shadow:0 0 0 4px var(--yellow)}
+  .wm{position:absolute;right:64px;top:262px;font-size:25px;font-weight:800;letter-spacing:.16em;
+    text-transform:uppercase;color:rgba(16,16,16,.42)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="wm" id="wm">SoKinL AI · 01/09</div>
+
+  <!-- 1 -->
+  <section class="scene" id="s1">
+    <div class="kicker" id="s1-k">review · ai edit suite</div>
+    <div class="h1" id="s1-l1">Cô này</div>
+    <div class="h1" id="s1-l2">KHÔNG bán app.<div class="strike" id="s1-st"></div></div>
+    <div class="hand" id="s1-hand">mà bán một cái folder</div>
+    <div class="folder" id="s1-fd">
+      <div class="body"></div><div class="tab"></div><div class="lid"></div>
+      <div class="flabel">video-editor-kit</div>
+      <div style="position:absolute;left:30px;top:150px;right:28px;font-size:29px;font-weight:900;letter-spacing:.16em;color:rgba(16,16,16,.5)">AI EDIT SUITE</div>
+      <div style="position:absolute;left:30px;top:204px;right:28px;font-size:48px;font-weight:800;line-height:1.12;color:rgba(16,16,16,.8)">một lần setup,<br>dùng cho mọi video</div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="scene" id="s2">
+    <div class="kicker" id="s2-k">bên trong nó</div>
+    <div class="h1" id="s2-h">Một folder.</div>
+    <div id="s2-chips">
+      <div class="chip was" id="s2-c1">40 phút</div>
+      <div class="arrow" id="s2-ar">→</div>
+      <div class="chip now" id="s2-c2">6 phút</div>
+    </div>
+    <div class="folder" id="s2-fd" style="left:300px;top:830px;width:480px">
+      <div class="body"></div><div class="tab"></div><div class="lid" id="s2-lid"></div>
+      <div class="inside" id="s2-in">
+        <div class="ic">4 style</div>
+        <div class="ic">8 hook</div>
+        <div class="ic">17 title</div>
+      </div>
+    </div>
+    <div class="hand" id="s2-tag" style="left:96px;top:1276px;font-size:82px;transform:rotate(-3deg)">video-editor-kit</div>
+  </section>
+
+  <!-- 3 -->
+  <section class="scene" id="s3">
+    <div class="kicker" id="s3-k">tên nó là</div>
+    <div id="s3-card" style="transform-origin:top center">
+      <h3>AI Edit Suite</h3>
+      <p>softgirlnocode.com · một lần setup, dùng cho mọi video</p>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="scene" id="s4">
+    <div class="kicker" id="s4-k">preorder</div>
+    <div id="s4-ticket" class="card">
+      <div style="display:flex;align-items:center;gap:18px">
+        <span class="mono">giá mở bán</span><span class="badge">−20%</span>
+      </div>
+      <div id="s4-price" style="margin-top:26px">
+        <span class="old">$89</span><span class="new">$71.20</span>
+      </div>
+      <div style="margin-top:26px;font-size:38px;font-weight:700;color:#3A362F">
+        Một lần trả · không phải thuê bao
+      </div>
+      <div id="s4-stamp">MỞ ĐẦU THÁNG 11</div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="scene" id="s5">
+    <div class="kicker" id="s5-k">có gì bên trong</div>
+    <div class="h2" id="s5-h">4 style dựng sẵn</div>
+    <div id="s5-grid">
+      <div class="card style" data-i="0"><span class="n">STYLE 01</span>
+        <span class="pv"><i class="head"></i><span class="ln a"></span><span class="ln b"></span></span>
+        <span class="nm">Dan Koe</span></div>
+      <div class="card style" data-i="1"><span class="n">STYLE 02</span>
+        <span class="pv"><i class="head big"></i><span class="ln a w"></span></span>
+        <span class="nm">Kelsey</span></div>
+      <div class="card style" data-i="2"><span class="n">STYLE 03</span>
+        <span class="pv"><i class="chart"></i><span class="ln a"></span></span>
+        <span class="nm">Live Plot</span></div>
+      <div class="card style" data-i="3"><span class="n">STYLE 04</span>
+        <span class="pv"><i class="av2"></i><span class="ln a w"></span><span class="ln b"></span></span>
+        <span class="nm">Faceless Avatar</span></div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="scene" id="s6">
+    <div class="kicker" id="s6-k">hook + title</div>
+    <div class="h2" id="s6-h">8 hook mở đầu</div>
+    <div id="s6-tiles"></div>
+    <div id="s6-17">
+      <div id="s6-num">17</div>
+      <div id="s6-right">
+        <p>title effect, mỗi cái một tiếng riêng</p>
+        <div id="s6-wave"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="scene" id="s7">
+    <div class="kicker" id="s7-k">video dài</div>
+    <div id="s7-win">
+      <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
+        <span class="t">CapCut · edit.draft</span><span class="tc" id="s7-tc">00:40:12</span></div>
+      <div class="body7">
+        <div class="rawcol">
+          <div class="rl">RAW · 6 FILE</div>
+          <div class="rf"><s></s>A001.MP4</div><div class="rf"><s></s>A002.MP4</div>
+          <div class="rf"><s></s>A003.MP4</div><div class="rf"><s></s>A004.MP4</div>
+          <div class="rf"><s></s>A005.MP4</div><div class="rf"><s></s>A006.MP4</div>
+        </div>
+        <div class="tls">
+          <div class="track t1"><span class="lab">V1 · TALKING HEAD</span><div class="clips" id="s7-c1"></div></div>
+          <div class="track t2"><span class="lab">V2 · B-ROLL</span><div class="clips" id="s7-c2"></div></div>
+          <div class="ph" id="s7-ph" style="left:0"></div>
+        </div>
+      </div>
+      <div class="foot7">
+        <span>CLIP <b id="s7-cuts">0</b></span><span style="color:#7E7769">B-roll khớp sẵn</span>
+        <span class="gg"><span class="pill">CapCut</span><span class="pill">Codex</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="scene" id="s8">
+    <div class="kicker" id="s8-k">vì sao folder, không phải app</div>
+    <div id="s8-q">“</div>
+    <div id="s8-l1">App đặt ra<br>giới hạn.</div>
+    <div id="s8-l2"><span class="hl">Folder thì lớn lên<br>cùng bạn.</span></div>
+    <div id="s8-by">Audrey · softgirlnocode</div>
+  </section>
+
+  <!-- 9 -->
+  <section class="scene" id="s9">
+    <div class="kicker" id="s9-k">đáng hay không</div>
+    <div id="s9-l1">Đang cắt tay 3 tiếng<br>cho mỗi video?</div>
+    <div id="s9-stamp"><b>ĐÁNG THỬ.</b></div>
+    <div id="s9-url">softgirlnocode.com/ai-edit-suite</div>
+    <div id="s9-note">preorder −20% · mở đầu tháng 11</div>
+  </section>
+
+  <div id="caps"></div>
+  <div class="grain"></div>
+</div>
+
+<script src="words.js"></script>
+<script>
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const clamp = v => v < 0 ? 0 : v > 1 ? 1 : v;
+const ramp = (t,a,b) => clamp((t-a)/(b-a));
+const eo = p => 1 - Math.pow(1-p,3);
+const eob = p => 1 - Math.pow(1-p,4);
+const pop = p => { const e = eo(clamp(p)); return 0.82 + 0.18*e + 0.06*Math.sin(Math.PI*clamp(p)); };
+const tf = (el,x,y,s,r) => el.style.transform =
+  `translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`;
+
+/* ---------- scene table ---------- */
+const SC = {
+  s1:[0.00,2.88], s2:[2.88,5.64], s3:[5.64,7.36], s4:[7.36,10.40],
+  s5:[10.40,15.44], s6:[15.44,19.20], s7:[19.20,26.64], s8:[26.64,32.12], s9:[32.12,36.28]
+};
+const TOTAL = 36.28;
+
+/* ---------- build repeated content ---------- */
+const tiles = $('#s6-tiles');
+for (let i=0;i<8;i++){
+  const d = document.createElement('div');
+  d.className = 'card tile'; d.style.position='relative';
+  d.innerHTML = `<span>${String(i+1).padStart(2,'0')}</span><b>HOOK</b>`;
+  tiles.appendChild(d);
+}
+const wave = $('#s6-wave');
+for (let i=0;i<17;i++){
+  const b = document.createElement('i');
+  b.style.height = (16 + ((i*37)%54)) + 'px';
+  wave.appendChild(b);
+}
+function mkClips(host, n, seed){
+  let s = seed; const rnd = () => { s = (s*1103515245+12345) % 2147483648; return s/2147483648; };
+  for (let i=0;i<n;i++){
+    const el = document.createElement('i');
+    el.style.flex = (0.6 + rnd()*1.6).toFixed(3);
+    host.appendChild(el);
+  }
+}
+mkClips($('#s7-c1'), 14, 7);
+mkClips($('#s7-c2'), 17, 31);
+
+/* ---------- captions ---------- */
+const WORDS = (window.WORDS||[]);
+const lines = [];
+{
+  let cur = [], start = null, len = 0;
+  for (const w of WORDS){
+    if (start === null) start = w.start;
+    cur.push(w); len += (w.text||'').length;
+    const endPunct = /[.,?!]$/.test(w.text||'');
+    if (cur.length >= 4 || len >= 22 || endPunct){
+      lines.push({start, end: w.end + 0.12, words: cur});
+      cur = []; start = null; len = 0;
+    }
+  }
+  if (cur.length) lines.push({start, end: cur[cur.length-1].end+0.12, words: cur});
+}
+const capWrap = $('#caps');
+function renderCaps(t){
+  const ln = lines.find(l => t >= l.start - 0.02 && t <= l.end + 0.10);
+  if (!ln){ capWrap.innerHTML = ''; return; }
+  if (capWrap.dataset.k !== String(ln.start)){
+    capWrap.dataset.k = String(ln.start);
+    capWrap.innerHTML = '<div class="cap">' + ln.words.map(w =>
+      `<span>${w.text.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span>`).join('') + '</div>';
+  }
+  const spans = capWrap.querySelectorAll('.cap span');
+  let active = -1;
+  ln.words.forEach((w,i) => { if (t >= w.start - 0.01) active = i; });
+  spans.forEach((s,i) => s.classList.toggle('on', i === active));
+}
+
+/* ---------- per scene ---------- */
+function s1(t,a){
+  const lt = t-a;
+  $('#s1-k').style.opacity = ramp(lt,0.02,0.30);
+  $('#s1-l1').style.opacity = ramp(lt,0.06,0.34);
+  $('#s1-l1').style.transform = `translateY(${(1-eo(ramp(lt,.06,.40)))*52}px)`;
+  $('#s1-l2').style.opacity = ramp(lt,0.18,0.46);
+  $('#s1-l2').style.transform = `translateY(${(1-eo(ramp(lt,.18,.52)))*52}px)`;
+  $('#s1-st').style.width = (eo(ramp(lt,0.86,1.20))*560) + 'px';
+  const ph = ramp(lt,1.62,2.05);
+  $('#s1-hand').style.opacity = ph;
+  tf($('#s1-hand'), 0, (1-eob(ph))*40, 1, -3 + (1-eob(ph))*4);
+  const pf = ramp(lt,0.50,0.95);
+  tf($('#s1-fd'), 0, (1-eo(pf))*90, pop(pf), 0);
+  $('#s1-fd').style.opacity = clamp(pf*1.6);
+}
+
+function s2(t,a){
+  const lt = t-a;
+  $('#s2-k').style.opacity = ramp(lt,0.02,0.26);
+  $('#s2-h').style.opacity = ramp(lt,0.05,0.30);
+  tf($('#s2-h'),0,(1-eo(ramp(lt,.05,.40)))*48,1,0);
+  const pf = ramp(lt,0.10,0.55);
+  $('#s2-fd').style.opacity = clamp(pf*1.4);
+  tf($('#s2-fd'),0,(1-eo(pf))*60,pop(pf),0);
+  $('#s2-lid').style.transformOrigin='bottom center';
+  $('#s2-lid').style.transform = `translateY(${-ramp(lt,0.5,0.9)*26}px) scaleY(${1 - ramp(lt,0.5,0.9)*0.35})`;
+  const cards = $('#s2-in').children;
+  for (let i=0;i<3;i++){
+    const p = ramp(lt, 0.9 + i*0.28, 1.30 + i*0.28);
+    cards[i].style.opacity = p;
+    cards[i].style.transform = `translateY(${(1-eob(p))*70}px)`;
+  }
+  const c1 = ramp(lt,1.35,1.55), c2 = ramp(lt,1.75,1.95);
+  $('#s2-chips').style.opacity = ramp(lt,1.20,1.45);
+  tf($('#s2-chips'),0,(1-eo(ramp(lt,1.2,1.6)))*40,1,0);
+  $('#s2-c1').style.transform = `scale(${0.9+0.1*c1})`;
+  tf($('#s2-c2'),0,(1-eob(c2))*26,pop(c2),0);
+  $('#s2-tag').style.opacity = ramp(lt,2.05,2.35);
+  tf($('#s2-tag'),0,(1-eob(ramp(lt,2.05,2.4)))*30,1,-3);
+}
+
+function s3(t,a){
+  const lt = t-a;
+  $('#s3-k').style.opacity = ramp(lt,0.02,0.26);
+  const p = ramp(lt,0.06,0.55);
+  const card = $('#s3-card');
+  card.style.opacity = clamp(p*2);
+  card.style.transform = `scaleY(${0.02 + 0.98*eob(p)})`;
+  card.style.clipPath = 'none';
+}
+
+function s4(t,a){
+  const lt = t-a;
+  $('#s4-k').style.opacity = ramp(lt,0.02,0.26);
+  const p = ramp(lt,0.05,0.42);
+  $('#s4-ticket').style.opacity = clamp(p*1.8);
+  tf($('#s4-ticket'),0,(1-eo(p))*70,1,0);
+  const q = ramp(lt,0.65,0.95);
+  $('#s4-price .new').style.opacity = q;
+  tf($('#s4-price .new'),0,(1-eob(q))*40, 0.9+0.1*eob(q), 0);
+  const st = ramp(lt,1.55,1.85);
+  $('#s4-stamp').style.opacity = st;
+  tf($('#s4-stamp'),0,0, 1.5-0.5*eob(st), -9 + (1-eob(st))*8);
+}
+
+function s5(t,a){
+  const lt = t-a;
+  $('#s5-k').style.opacity = ramp(lt,0.02,0.24);
+  $('#s5-h').style.opacity = ramp(lt,0.04,0.28);
+  tf($('#s5-h'),0,(1-eo(ramp(lt,.04,.38)))*46,1,0);
+  const cards = document.querySelectorAll('#s5-grid .style');
+  cards.forEach((c,i) => {
+    const p = ramp(lt, 0.20 + i*0.22, 0.62 + i*0.22);
+    c.style.opacity = clamp(p*1.5);
+    tf(c, 0, (1-eob(p))*70, pop(p), 0);
+  });
+}
+
+function s6(t,a){
+  const lt = t-a;
+  $('#s6-k').style.opacity = ramp(lt,0.02,0.24);
+  $('#s6-h').style.opacity = ramp(lt,0.04,0.28);
+  tf($('#s6-h'),0,(1-eo(ramp(lt,.04,.38)))*44,1,0);
+  const tls = document.querySelectorAll('#s6-tiles .tile');
+  tls.forEach((el,i) => {
+    const p = ramp(lt, 0.25 + i*0.075, 0.60 + i*0.075);
+    el.style.opacity = clamp(p*1.6);
+    tf(el,0,(1-eob(p))*50, pop(p), 0);
+  });
+  const p17 = ramp(lt,1.35,1.75);
+  $('#s6-num').style.opacity = clamp(p17*1.6);
+  $('#s6-num').style.transform = `scale(${0.86+0.14*eob(p17)})`;
+  $('#s6-right').style.opacity = ramp(lt,1.55,1.85);
+  tf($('#s6-right'),0,(1-eo(ramp(lt,1.55,1.9)))*36,1,0);
+  const bars = document.querySelectorAll('#s6-wave i');
+  bars.forEach((b,i) => {
+    const p = ramp(lt, 1.65 + i*0.025, 1.8 + i*0.025);
+    b.style.opacity = p;
+    b.style.transform = `scaleY(${0.15 + 0.85*eob(p)})`;
+  });
+}
+
+function s7(t,a,b){
+  const lt = t-a, dur = b-a;
+  const p = clamp(lt/ (dur-0.35));
+  $('#s7-k').style.opacity = ramp(lt,0.02,0.24);
+  const pw = ramp(lt,0.05,0.45);
+  $('#s7-win').style.opacity = clamp(pw*1.8);
+  tf($('#s7-win'),0,(1-eo(pw))*60,1,0);
+  const ph = 8 + p*92;
+  $('#s7-ph').style.left = ph + '%';
+  $('#s7-cuts').textContent = Math.round(58 * p);
+  const tcTotal = 2412; // 40:12
+  const cur = Math.round(tcTotal - (tcTotal-368)*p); // -> 06:08
+  const hh = Math.floor(cur/3600), mm = Math.floor((cur%3600)/60), ss = cur%60;
+  $('#s7-tc').textContent = `${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}:${String(ss).padStart(2,'0')}`;
+  const clips1 = document.querySelectorAll('#s7-c1 i'), clips2 = document.querySelectorAll('#s7-c2 i');
+  clips1.forEach((c,i) => {
+    const on = (i/clips1.length) < p*1.05;
+    c.style.opacity = on ? 1 : 0.12;
+    c.style.transform = on ? 'none' : 'scaleY(.72)';
+  });
+  clips2.forEach((c,i) => {
+    const on = (i/clips2.length) < p*1.1;
+    c.style.opacity = on ? 1 : 0.1;
+    c.style.transform = on ? 'none' : 'scaleY(.72)';
+  });
+}
+
+function s8(t,a){
+  const lt = t-a;
+  $('#s8-k').style.opacity = ramp(lt,0.02,0.26);
+  const q = ramp(lt,0.05,0.45);
+  $('#s8-q').style.opacity = clamp(q*1.2);
+  tf($('#s8-q'),0,(1-eo(q))*40,1,-6);
+  const p1 = ramp(lt,0.20,0.60);
+  $('#s8-l1').style.opacity = clamp(p1*1.5);
+  tf($('#s8-l1'),0,(1-eo(p1))*50,1,0);
+  const p2 = ramp(lt,2.05,2.50);
+  $('#s8-l2').style.opacity = clamp(p2*1.5);
+  tf($('#s8-l2'),0,(1-eob(p2))*50,1,0);
+  $('#s8-by').style.opacity = ramp(lt,1.10,1.35);
+}
+
+function s9(t,a){
+  const lt = t-a;
+  $('#s9-k').style.opacity = ramp(lt,0.02,0.24);
+  const p1 = ramp(lt,0.06,0.40);
+  $('#s9-l1').style.opacity = clamp(p1*1.5);
+  tf($('#s9-l1'),0,(1-eo(p1))*44,1,0);
+  const st = ramp(lt,0.75,1.10);
+  $('#s9-stamp').style.opacity = st;
+  tf($('#s9-stamp'),0,0, 1.4-0.4*eob(st), -4 + (1-eob(st))*7);
+  const pu = ramp(lt,1.55,1.95);
+  $('#s9-url').style.opacity = clamp(pu*1.5);
+  tf($('#s9-url'),0,(1-eob(pu))*40,1,0);
+  $('#s9-note').style.opacity = ramp(lt,2.05,2.40);
+}
+
+const FN = {s1,s2,s3,s4,s5,s6,s7,s8,s9};
+
+/* ---------- master seek ---------- */
+window.__seek = function(t){
+  for (const [id,[a,b]] of Object.entries(SC)){
+    const el = document.getElementById(id);
+    const o = ramp(t,a,a+0.22) * (1-ramp(t,b-0.18,b));
+    el.style.opacity = o;
+    el.style.visibility = o > 0.002 ? 'visible' : 'hidden';
+    el.style.transform = `translateY(${(1-eo(ramp(t,a,a+0.3)))*18}px)`;
+    if (o > 0.002) FN[id](t,a,b);
+  }
+  const ids = Object.keys(SC);
+  let ai = 0; ids.forEach((id,i) => { if (t >= SC[id][0]) ai = i; });
+  const pgEl = document.getElementById('wm');
+  if (pgEl) pgEl.textContent = 'SoKinL AI · ' + String(ai+1).padStart(2,'0') + '/09';
+  renderCaps(t);
+};
+window.__total = TOTAL;
+window.__seek(0);
+</script>
+</body>
+</html>

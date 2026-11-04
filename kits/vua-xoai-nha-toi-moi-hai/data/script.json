@@ -1,0 +1,76 @@
+{
+  "title": "Bảo quản xoài tươi lâu",
+  "source": "data/facts.md",
+  "language": "vi",
+  "align": "estimate",
+  "scenes": [
+    {
+      "id": "s01",
+      "voiceover": "Để xoài trong tủ lạnh là hỏng nguyên quả.",
+      "on_screen_text": "Sai lầm khi bảo quản",
+      "lines": [
+        {
+          "text": "Để xoài trong tủ lạnh là hỏng nguyên quả."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "voiceover": "Xoài tiết khí ethylene làm quả chín quá nhanh.",
+      "on_screen_text": "Khí ethylene thúc chín",
+      "lines": [
+        {
+          "text": "Xoài tiết khí ethylene làm quả chín quá nhanh."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "voiceover": "Duy trì kho lạnh chuẩn ở mức 12 độ C.",
+      "on_screen_text": "Nhiệt độ chuẩn 12 độ C",
+      "lines": [
+        {
+          "text": "Duy trì kho lạnh chuẩn ở mức 12 độ C."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "voiceover": "Giữ đúng nhiệt độ để xoài tươi. Lưu video nhé.",
+      "on_screen_text": "Mẹo giữ xoài tươi lâu",
+      "lines": [
+        {
+          "text": "Giữ đúng nhiệt độ để xoài tươi. Lưu video nhé."
+        }
+      ]
+    }
+  ],
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Ngọc Huyền",
+    "tempo": 1
+  },
+  "editorial_core": {
+    "target_audience": "Người mua xoài và nhà vườn cần bảo quản trái cây",
+    "pain_or_curiosity": "Xoài mới hái rất dễ chín nhũn và hỏng nhanh",
+    "core_message": "Kiểm soát nhiệt độ 12 độ C giúp giữ xoài tươi lâu"
+  },
+  "hook_selection": {
+    "hook_candidates": [
+      {
+        "angle": "pain_or_mistake",
+        "text": "Để xoài trong tủ lạnh là hỏng nguyên quả."
+      },
+      {
+        "angle": "result_or_stat",
+        "text": "Xoài hái mới để ba ngày là mềm nhũn."
+      },
+      {
+        "angle": "curiosity_question",
+        "text": "Sao xoài vừa hái lại nhanh hỏng thế?"
+      }
+    ],
+    "selected_hook": "Để xoài trong tủ lạnh là hỏng nguyên quả.",
+    "selection_reason": "Đánh trúng sai lầm phổ biến, tạo tò mò mạnh"
+  }
+}

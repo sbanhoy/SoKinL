@@ -1,0 +1,32 @@
+[
+  {
+    "id": "hero",
+    "url": "http://localhost:3000/fixture",
+    "viewport": "9x16",
+    "scrollY": 0,
+    "waitFor": ".hero-container",
+    "mask": [".cookie-banner", ".debug-info"],
+    "permission": "owner",
+    "note": "Màn hình Hero giới thiệu giải pháp SaaS chính"
+  },
+  {
+    "id": "features",
+    "url": "http://localhost:3000/fixture",
+    "viewport": "16x9",
+    "scrollY": 600,
+    "waitFor": ".feature-grid",
+    "mask": [".user-email"],
+    "permission": "owner",
+    "note": "Lưới tính năng tự động hóa và tích hợp"
+  },
+  {
+    "id": "analytics",
+    "url": "http://localhost:3000/fixture",
+    "viewport": "desktop",
+    "scrollY": 1200,
+    "waitFor": ".dashboard-analytics",
+    "mask": [".account-id"],
+    "permission": "public-demo",
+    "note": "Bảng điều khiển đo lường KPI thực tế"
+  }
+]

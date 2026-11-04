@@ -1,0 +1,59 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "hook",
+      "lines": [
+        {
+          "text": "In PETG dễ kéo sợi"
+        }
+      ],
+      "sub": "Đặt trực tiếp tại vườn"
+    },
+    {
+      "id": "s02",
+      "type": "label",
+      "top": "NGUYÊN CHẤT",
+      "title": "300mm/s không nghẹt nhựa",
+      "bottom": "",
+      "stamp": "CHỌN LỌC"
+    },
+    {
+      "id": "s03",
+      "type": "tips",
+      "title": "Chất lượng",
+      "card": {
+        "head": "Đặc tính",
+        "rows": [
+          {
+            "label": "",
+            "text": "Sai số 0.02mm cực khít"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s04",
+      "type": "tips",
+      "title": "Giá bán",
+      "card": {
+        "head": "Ưu đãi",
+        "rows": [
+          {
+            "label": "",
+            "text": "Cuộn 1kg chuẩn màu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s05",
+      "type": "offer",
+      "price": "300",
+      "unit": "",
+      "per": "sản phẩm",
+      "stamp": "GIÁ THAM KHẢO",
+      "cta": "Đặt trực tiếp tại vườn"
+    }
+  ]
+}

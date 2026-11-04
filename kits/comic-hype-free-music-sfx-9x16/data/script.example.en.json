@@ -1,0 +1,15 @@
+{
+  "title": "AgentVid hype intro",
+  "source": "agentvid-v3/README.md, docs/agentvid-agent-explained-for-nontechnical-audience-vi.md",
+  "voice": { "style": "Hyped animated superhero trailer narrator with hip-hop swagger. Fast, punchy, playful, big grin in the voice, crisp diction, dramatic little pauses before reveals.", "outroStyle": "Calm, warm and intimate, a quiet hopeful promise at the end of a movie." },
+  "align": "auto",
+  "scenes": [
+    { "id": "s01-cover", "lines": [{ "text": "Yo! AgentVid drops issue one." }, { "text": "Your AI video crew, right on your desktop." }] },
+    { "id": "s02-workflows", "lines": [{ "text": "Power one: three workflows." }, { "text": "Cleanup. Long to shorts. Dub and sub." }] },
+    { "id": "s03-gate", "lines": [{ "text": "Power two: the gate." }, { "text": "The agent asks, AgentVid checks, the tools do the work." }] },
+    { "id": "s04-qc", "lines": [{ "text": "Nothing ships without QC!", "say": "Nothing ships without Q C!" }] },
+    { "id": "s05-chat", "lines": [{ "text": "Power three: just ask." }, { "text": "Cut the silences? Done." }] },
+    { "id": "s06-keys", "lines": [{ "text": "Power four: your keys, your files." }, { "text": "Jobs even pick up after a restart." }] },
+    { "id": "s07-outro", "outro": true, "lines": [{ "text": "AgentVid.", "say": "Agent Vid." }, { "text": "Coming soon." }] }
+  ]
+}

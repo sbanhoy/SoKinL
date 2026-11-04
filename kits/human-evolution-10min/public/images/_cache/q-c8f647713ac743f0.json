@@ -1,0 +1,54 @@
+{
+ "query": "Hominin skull casts",
+ "at": "2026-10-27T06:14:43.389Z",
+ "candidates": [
+  {
+   "title": "File:HomoNalediSkull.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:HomoNalediSkull.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/7/7b/HomoNalediSkull.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/HomoNalediSkull.jpg/1920px-HomoNalediSkull.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbWidth": 1600,
+   "thumbHeight": 2402,
+   "width": 2680,
+   "height": 4024,
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Martinvl",
+   "credit": "Own work",
+   "_rank": 0
+  },
+  {
+   "title": "File:Elife-24232-fig7-v1 Frontal and vault morphology in Homo naledi compared to that in other hominin species.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Elife-24232-fig7-v1_Frontal_and_vault_morphology_in_Homo_naledi_compared_to_that_in_other_hominin_species.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/1/10/Elife-24232-fig7-v1_Frontal_and_vault_morphology_in_Homo_naledi_compared_to_that_in_other_hominin_species.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Elife-24232-fig7-v1_Frontal_and_vault_morphology_in_Homo_naledi_compared_to_that_in_other_hominin_species.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbWidth": 1600,
+   "thumbHeight": 3306,
+   "width": 1143,
+   "height": 2362,
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "artist": "John Hawks, Marina Elliott, Peter Schmid, Steven E. Churchill, Darryl J. de Ruiter, Eric M. Roberts, Hannah Hilbert-Wolf, Heather M. Garvin…",
+   "credit": "Hawks et al. ( 9 May 2017 ). \"New fossil remains of Homo naledi from the Lesedi Chamber, South Afri…",
+   "_rank": 1
+  },
+  {
+   "title": "File:Hominin skull casts.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Hominin_skull_casts.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/2/22/Hominin_skull_casts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/2/22/Hominin_skull_casts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbWidth": 1600,
+   "thumbHeight": 2400,
+   "width": 1800,
+   "height": 2700,
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Suyash Dwivedi",
+   "credit": "Own work",
+   "_rank": 2
+  }
+ ]
+}

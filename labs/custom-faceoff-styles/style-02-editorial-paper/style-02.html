@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Style 02 — Editorial Paper</title>
+<style>
+@font-face{font-family:BVP;src:url("file:///Users/luongthanhvanlong/.claude/skills/agentvid-motion-option-compare-basic-9x16/template/assets/fonts/be-vietnam-pro-400.ttf") format("truetype");font-weight:400;font-display:block}
+@font-face{font-family:BVP;src:url("file:///Users/luongthanhvanlong/.claude/skills/agentvid-motion-option-compare-basic-9x16/template/assets/fonts/be-vietnam-pro-600.ttf") format("truetype");font-weight:600;font-display:block}
+@font-face{font-family:BVP;src:url("file:///Users/luongthanhvanlong/.claude/skills/agentvid-motion-option-compare-basic-9x16/template/assets/fonts/be-vietnam-pro-700.ttf") format("truetype");font-weight:700;font-display:block}
+@font-face{font-family:BVP;src:url("file:///Users/luongthanhvanlong/.claude/skills/agentvid-motion-option-compare-basic-9x16/template/assets/fonts/be-vietnam-pro-800.ttf") format("truetype");font-weight:800;font-display:block}
+@font-face{font-family:Mono;src:url("file:///Users/luongthanhvanlong/.claude/skills/agentvid-motion-option-compare-basic-9x16/template/assets/fonts/jetbrains-mono-700.ttf") format("truetype");font-weight:700;font-display:block}
+
+:root{--paper:#f2ead9;--paper2:#ece2cd;--ink:#13231d;--soft:#5c675f;--rule:#c9bda4;--teal:#264a40;--mint:#1f9d74;--amber:#c98a00}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;width:1080px}
+.frame{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--paper);color:var(--ink);font-family:BVP,sans-serif}
+.frame:before{content:"";position:absolute;inset:34px;border:1px solid rgba(19,35,29,.22);pointer-events:none}
+.grain{position:absolute;inset:0;opacity:.5;background-image:radial-gradient(rgba(19,35,29,.05) 1px,transparent 1px);background-size:4px 4px}
+.mast{position:absolute;left:84px;right:84px;top:92px;display:flex;justify-content:space-between;align-items:center}
+.mast img{width:272px;height:auto}
+.mast .meta{font-family:Mono;font-size:22px;letter-spacing:.14em;color:var(--soft);text-align:right}
+.rule{position:absolute;left:84px;right:84px;top:158px;height:3px;background:var(--ink)}
+.rule2{position:absolute;left:84px;right:84px;top:166px;height:1px;background:var(--ink)}
+
+.kick{position:absolute;left:84px;top:240px;font-family:Mono;font-size:24px;letter-spacing:.26em;color:var(--teal)}
+.kick b{background:var(--ink);color:var(--paper);padding:4px 10px;margin-right:12px}
+.hl{position:absolute;left:84px;top:300px;right:84px;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:238px;line-height:.92;letter-spacing:-.03em}
+.hl .vs{display:inline-block;font-style:italic;font-weight:400;font-size:116px;color:var(--teal);transform:translateY(-24px);margin:0 24px}
+.hl .b{color:var(--teal)}
+.deck{position:absolute;left:84px;top:620px;right:84px;font-weight:600;font-size:54px;line-height:1.28;color:var(--ink)}
+.deck u{text-decoration:none;background:linear-gradient(180deg,transparent 58%,rgba(201,138,0,.35) 58%)}
+
+.twocol{position:absolute;left:84px;right:84px;top:840px;display:flex;gap:0}
+.col{flex:1;padding:0 36px;border-left:1px solid var(--rule)}
+.col:first-child{border-left:0;padding-left:0}
+.col .lab{font-family:Mono;font-size:21px;letter-spacing:.2em;color:var(--soft)}
+.col .big{font-family:Georgia,serif;font-size:86px;line-height:1;margin:12px 0 18px}
+.col .big.a{color:var(--teal)}
+.col .big.b{color:var(--amber)}
+.col p{font-size:27px;line-height:1.45;color:var(--soft)}
+.pull{position:absolute;left:84px;right:84px;top:1210px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:26px 0;display:flex;justify-content:space-between;font-family:Mono;font-size:23px;letter-spacing:.1em;color:var(--soft)}
+.pull b{color:var(--ink)}
+.cap{position:absolute;left:84px;right:84px;top:1500px;background:rgba(19,35,29,.92);color:var(--paper);padding:20px 26px;font-size:34px;font-weight:600;line-height:1.3}
+.cap b{color:#7fe3bd}
+.foot{position:absolute;left:84px;right:84px;bottom:96px;display:flex;justify-content:space-between;align-items:center;font-family:Mono;font-size:22px;letter-spacing:.12em;color:var(--soft)}
+.pageno{font-family:Georgia,serif;font-size:56px;color:var(--ink)}
+
+.h2{position:absolute;left:84px;right:84px;top:250px;font-family:Georgia,serif;font-weight:700;font-size:104px;line-height:1.06;letter-spacing:-.02em}
+.h2 em{font-style:italic;color:var(--teal)}
+.sub{position:absolute;left:84px;right:84px;top:500px;font-size:32px;color:var(--soft)}
+.table{position:absolute;left:84px;right:84px;top:590px}
+.thead{display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:18px}
+.thead .th{font-family:Mono;font-size:22px;letter-spacing:.18em;color:var(--soft)}
+.thead .ta,.thead .tb{font-weight:800;font-size:34px}
+.thead .ta{color:var(--teal)}.thead .tb{color:var(--amber)}
+.trow{padding:40px 0 34px;border-bottom:1px solid var(--rule)}
+.trow .lbl{display:flex;justify-content:space-between;align-items:baseline;font-family:Mono;font-size:24px;letter-spacing:.14em;color:var(--soft);margin-bottom:20px}
+.trow .lbl b{color:var(--ink)}
+.bars{display:flex;flex-direction:column;gap:12px}
+.bar{position:relative;height:26px;background:rgba(19,35,29,.08)}
+.bar i{position:absolute;left:0;top:0;bottom:0;display:block}
+.bar .fa{background:var(--teal)}
+.bar .fb{background:var(--amber)}
+.bar .num{position:absolute;right:12px;top:-2px;font-family:Mono;font-size:20px;color:var(--ink);line-height:26px}
+.src{position:absolute;left:84px;right:84px;top:1500px;font-family:Mono;font-size:20px;letter-spacing:.08em;color:var(--soft);border-top:1px solid var(--rule);padding-top:18px}
+.src b{color:var(--ink)}
+
+.stamp{position:absolute;right:84px;top:220px;border:4px solid var(--amber);color:var(--amber);font-family:Mono;font-size:28px;letter-spacing:.18em;padding:10px 18px;transform:rotate(6deg);opacity:.9}
+.quote{position:absolute;left:84px;right:84px;top:360px;font-family:Georgia,serif;font-size:76px;line-height:1.18;color:var(--ink)}
+.quote .strike{display:inline;text-decoration:line-through;text-decoration-color:var(--amber);text-decoration-thickness:10px}
+.mlabel{position:absolute;left:84px;top:700px;font-family:Mono;font-size:22px;letter-spacing:.2em;color:var(--amber)}
+.factbox{position:absolute;left:84px;right:84px;top:760px;border-top:3px solid var(--mint);padding-top:36px}
+.factbox .flab{font-family:Mono;font-size:22px;letter-spacing:.2em;color:var(--mint);margin-bottom:22px}
+.factbox p{font-weight:700;font-size:50px;line-height:1.3}
+.factbox .fsrc{margin-top:22px;font-family:Mono;font-size:20px;letter-spacing:.08em;color:var(--soft)}
+</style>
+</head>
+<body>
+
+<!-- FRAME 1 · HOOK -->
+<div class="frame">
+  <div class="grain"></div>
+  <div class="mast">
+    <img src="file:///Users/luongthanhvanlong/Documents/VScode/Content%20Creater/sokinl-brand/assets/logo-light-bg.png">
+    <div class="meta">FACE-OFF · SỐ 01<br>2026 · 35–45 GIÂY</div>
+  </div>
+  <div class="rule"></div><div class="rule2"></div>
+  <div class="kick"><b>STYLE 02</b> EDITORIAL PAPER</div>
+  <div class="hl">5G<span class="vs">vs</span><span class="b">6G</span></div>
+  <div class="deck">Khác nhau ở đâu — <u>và khi nào mới thực sự cần?</u></div>
+  <div class="twocol">
+    <div class="col">
+      <div class="lab">A · HÔM NAY</div>
+      <div class="big a">5G</div>
+      <p>Mạng đang triển khai, phủ rộng, dùng được ngay trên điện thoại hiện có.</p>
+    </div>
+    <div class="col">
+      <div class="lab">B · THẾ HỆ KẾ</div>
+      <div class="big b">6G</div>
+      <p>Thế hệ tiếp theo: còn nghiên cứu, chuẩn hoá và thử nghiệm trước khi thương mại.</p>
+    </div>
+  </div>
+  <div class="pull"><span><b>3</b> TIÊU CHÍ ĐÁNG SO</span><span><b>1</b> KẾT LUẬN</span><span><b>KHÔNG</b> CHẠY ĐUA</span></div>
+  <div class="cap"><b>5G</b> đang phủ sóng — <b>6G</b> còn ở thì tương lai.</div>
+  <div class="foot"><span>SoKinL AI · editor.kimminso.com</span><span class="pageno">01</span></div>
+</div>
+
+<!-- FRAME 2 · CRITERIA -->
+<div class="frame">
+  <div class="grain"></div>
+  <div class="mast">
+    <img src="file:///Users/luongthanhvanlong/Documents/VScode/Content%20Creater/sokinl-brand/assets/logo-light-bg.png">
+    <div class="meta">FACE-OFF · SỐ 01<br>PHÂN TÍCH</div>
+  </div>
+  <div class="rule"></div><div class="rule2"></div>
+  <div class="h2">Bảng so<br><em>3 tiêu chí</em>.</div>
+  <div class="sub">Thang tương quan, không phải điểm tuyệt đối.</div>
+  <div class="table">
+    <div class="thead"><span class="th">TIÊU CHÍ</span><span class="ta">A · 5G</span><span class="tb">B · 6G</span></div>
+    <div class="trow">
+      <div class="lbl"><b>01 · TỐC ĐỘ ĐỈNH</b><span>MINH HOẠ</span></div>
+      <div class="bars">
+        <div class="bar"><i class="fa" style="width:32%"></i><span class="num">1×</span></div>
+        <div class="bar"><i class="fb" style="width:88%"></i><span class="num">~10×</span></div>
+      </div>
+    </div>
+    <div class="trow">
+      <div class="lbl"><b>02 · ĐỘ TRỄ</b><span>MINH HOẠ</span></div>
+      <div class="bars">
+        <div class="bar"><i class="fa" style="width:46%"></i><span class="num">thấp</span></div>
+        <div class="bar"><i class="fb" style="width:86%"></i><span class="num">thấp hơn</span></div>
+      </div>
+    </div>
+    <div class="trow">
+      <div class="lbl"><b>03 · MẬT ĐỘ KẾT NỐI</b><span>MINH HOẠ</span></div>
+      <div class="bars">
+        <div class="bar"><i class="fa" style="width:38%"></i><span class="num">1×</span></div>
+        <div class="bar"><i class="fb" style="width:92%"></i><span class="num">~10×</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="src"><b>BẢN NHÁP PHONG CÁCH</b> — số liệu minh hoạ; bản render thật khoá nguồn (ITU/3GPP) + ngày đọc trước khi quay.<br>NGUỒN SẼ ĐƯỢC KIỂM: ITU · 3GPP</div>
+  <div class="foot"><span>SoKinL AI · editor.kimminso.com</span><span class="pageno">02</span></div>
+</div>
+
+<!-- FRAME 3 · MYTH vs FACT -->
+<div class="frame">
+  <div class="grain"></div>
+  <div class="mast">
+    <img src="file:///Users/luongthanhvanlong/Documents/VScode/Content%20Creater/sokinl-brand/assets/logo-light-bg.png">
+    <div class="meta">FACE-OFF · SỐ 01<br>ĐÍNH CHÍNH</div>
+  </div>
+  <div class="rule"></div><div class="rule2"></div>
+  <div class="stamp">ĐÍNH CHÍNH</div>
+  <div class="quote">“<span class="strike">6G sẽ thay 5G ngay khi ra mắt.</span>”</div>
+  <div class="mlabel">HIỂU LẦM</div>
+  <div class="factbox">
+    <div class="flab">SỰ THẬT</div>
+    <p>6G là thế hệ kế tiếp —<br>cần thời gian chuẩn hoá<br>và triển khai.</p>
+    <div class="fsrc">NGUỒN SẼ ĐƯỢC KIỂM TRƯỚC KHI XUẤT BẢN</div>
+  </div>
+  <div class="cap"><b>MYTH:</b> thay ngay. <b>FACT:</b> còn ở phía trước.</div>
+  <div class="foot"><span>SoKinL AI · editor.kimminso.com</span><span class="pageno">03</span></div>
+</div>
+
+</body>
+</html>

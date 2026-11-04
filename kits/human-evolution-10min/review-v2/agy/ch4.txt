@@ -1,0 +1,38 @@
+```json
+{
+  "hinh_anh": 6,
+  "nhip": 6,
+  "chu_caption": 4,
+  "am_thanh": 6,
+  "ke_chuyen": 6,
+  "chuyen_nghiep": 5,
+  "uu_diem": [
+    "Giây 12-16: Cận cảnh phục dựng gương mặt người Neanderthal có độ chi tiết cao, ánh sáng điện ảnh, đặc tả nếp nhăn và ánh mắt có chiều sâu cảm xúc, tạo ấn tượng thị giác mạnh nhất đoạn clip.",
+    "Giây 0-24: Đồ họa thông tin góc trên bên trái (timeline '400 - 40 NGHÌN NĂM TRƯỚC' và địa bàn 'CHÂU ÂU - TÂY Á - XI-BIA') duy trì xuyên suốt và đồng bộ, giúp người xem dễ dàng nắm bắt mốc không-thời gian.",
+    "Giây 0-24: Nhạc nền phong cách ambient mang âm hưởng tiền sử u tối, huyền bí, hòa âm chuẩn phong cách tài liệu khám phá và âm lượng mix vừa phải, không đè lấp giọng thuyết minh."
+  ],
+  "nhuoc_diem": [
+    "Giây 2-5 và giây 19-23: Sử dụng ảnh chụp hiện vật bảo tàng thô chưa qua xử lý, để lộ rõ chân đế kim loại, bục mica và các bảng chú thích bằng tiếng Anh ('Replica based on specimen...'), tiếng Do Thái cùng đồ họa tròn cam lẻ loi ('0'), phá vỡ hoàn toàn tính chân thực của bối cảnh tiền sử.",
+    "Giây 6-11: Dòng chữ thông số 'thể tích não: 1460-1640 cm³ (người hiện đại: ~1350 cm³)' ở góc trên bên trái dùng màu xám tối trên nền ảnh sọ xám loang lổ, độ tương phản quá kém khiến người xem gần như không thể đọc được.",
+    "Giây 5-12: Nhịp dựng bị chững lại quá lâu (gần 7 giây) trên một bức ảnh sọ tĩnh đơn điệu chỉ với hiệu ứng zoom-in chậm, trong khi lời bình đọc dồn dập các con số kích thước, tạo cảm giác khô khan như slide thuyết trình."
+  ],
+  "loi_nghiem_trong": [
+    {
+      "loi": "Phụ đề mắc lỗi chính tả nghiêm trọng khi viết thường toàn bộ danh từ riêng và địa danh ('nước đức', 'neanderthal', 'châu âu', 'tây á'), hoàn toàn không có dấu câu, đồng thời ngắt dòng cắt đôi các cụm từ ngữ nghĩa ('mấy / cái xương', 'hộp sọ của / họ lớn hơn'), mang phong cách video ngắn cẩu thả thay vì phim tài liệu chuẩn mực.",
+      "muc_do": 4
+    },
+    {
+      "loi": "Hoàn toàn thiếu vắng hiệu ứng âm thanh (SFX/Foley) tại các điểm then chốt (tiếng gió lạnh băng hà, tiếng gõ đẽo đá công cụ), kết hợp cùng giọng đọc TTS ngữ điệu đều đều, thiếu kịch tính khiến đoạn phim bị phẳng lì và mất nhiệt.",
+      "muc_do": 3
+    }
+  ],
+  "goi_y": [
+    "Sửa toàn bộ phụ đề (Cảnh 1-5, giây 0-24): Bỏ định dạng karaoke tô vàng từng chữ kiểu TikTok; chuyển sang chuẩn phụ đề 1-2 dòng tĩnh có viền mờ; viết hoa đúng chuẩn chính tả ('Nước Đức', 'Neanderthal', 'Châu Âu', 'Tây Á') và ngắt dòng trọn vẹn theo từng cụm ý nghĩa.",
+    "Xử lý tư liệu bảo tàng (Cảnh 2, giây 2-5 & Cảnh 5, giây 19-23): Crop hoặc tách nền (cutout) hộp sọ và công cụ đá để xóa bỏ hoàn toàn chân đế trưng bày và bảng nhãn tiếng nước ngoài; đặt hiện vật trên phông nền trừu tượng tối màu hoặc bối cảnh hang động.",
+    "Thiết kế lại đồ họa so sánh não (Cảnh 3, giây 6-11): Đổi màu chữ 'thể tích não' sang màu sáng có nền đổ bóng (semi-transparent plate); tốt nhất là dựng đồ họa visual 2D so sánh trực tiếp dung tích 1.460-1.640 cm³ của Neanderthal cạnh 1.350 cm³ của người hiện đại để khán giả dễ hình dung thay vì chỉ đọc số.",
+    "Bổ sung Sound Design (Cảnh 4-5, giây 16-22): Chèn âm thanh gió rít mùa đông lạnh giá khi nhắc đến 'chịu lạnh ở châu Âu', và thêm tiếng va chạm gõ đá 'cốp cốp' đanh giòn khi thuyết minh nhắc đến 'đẽo đá theo cách riêng'.",
+    "Nâng cấp chuyển động 2.5D Parallax (Cảnh 1-5, giây 0-24): Thay vì chỉ dùng lệnh zoom Ken Burns đơn điệu trên ảnh phẳng 2D, hãy tách chủ thể (hộp sọ, chân dung, công cụ) khỏi nền để tạo hiệu ứng chuyển động có chiều sâu không gian, kết hợp chèn hiệu ứng hạt bụi hang động (dust particles) lơ lửng nhằm tăng chất điện ảnh."
+  ],
+  "cam_xuc": "Người xem sẽ thấy nội dung khoa học có chiều sâu và ấn tượng với gương mặt phục dựng Neanderthal, nhưng sự xuất hiện của ảnh bảo tàng dính chữ tiếng Anh cùng phụ đề viết thường cẩu thả và giọng đọc máy đơn điệu khiến clip giống một bài tập thuyết trình tự động hơn là phim tài liệu thực thụ của Discovery."
+}
+```

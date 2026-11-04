@@ -1,0 +1,23 @@
+[
+  {
+    "id": "hero",
+    "url": "public/fixture/step1-kit.html",
+    "viewport": "9x16",
+    "permission": "owner",
+    "note": "Bước 1: Chọn kit video trong SoKinL Studio"
+  },
+  {
+    "id": "features",
+    "url": "public/fixture/step2-look.html",
+    "viewport": "16x9",
+    "permission": "owner",
+    "note": "Bước 2: Chọn look & style trong SoKinL Studio"
+  },
+  {
+    "id": "analytics",
+    "url": "public/fixture/step3-export.html",
+    "viewport": "16x9",
+    "permission": "owner",
+    "note": "Bước 3: Xuất bản video & kiểm định kỹ thuật"
+  }
+]

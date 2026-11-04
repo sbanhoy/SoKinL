@@ -1,0 +1,110 @@
+{
+  "topic": "Tự edit trên điện thoại vs thuê editor: chọn cái nào?",
+  "options": [
+    {
+      "name": "TỰ EDIT",
+      "icon": "smartphone"
+    },
+    {
+      "name": "THUÊ EDITOR",
+      "icon": "user"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01-stack",
+      "type": "stack",
+      "count": {
+        "unit": "HƯỚNG ĐI"
+      },
+      "items": [
+        {
+          "opt": 1,
+          "at": "tự"
+        },
+        {
+          "opt": 2,
+          "at": "thuê"
+        }
+      ],
+      "alert": {
+        "text": "CHỌN CÁI NÀO?",
+        "at": "chọn"
+      }
+    },
+    {
+      "id": "s02-opt1",
+      "type": "option",
+      "opt": 1,
+      "at": "tự",
+      "chips": [
+        {
+          "text": "TIẾT KIỆM TIỀN",
+          "at": "tiết"
+        },
+        {
+          "text": "CHỦ ĐỘNG SỬA",
+          "at": "chủ"
+        },
+        {
+          "text": "TỐN THỜI GIAN",
+          "at": "thời"
+        }
+      ]
+    },
+    {
+      "id": "s03-opt2",
+      "type": "option",
+      "opt": 2,
+      "at": "thuê",
+      "chips": [
+        {
+          "text": "TIẾT KIỆM CÔNG",
+          "at": "giải"
+        },
+        {
+          "text": "ĐỘ ĐỀU CAO",
+          "at": "đều"
+        },
+        {
+          "text": "CẦN NGÂN SÁCH",
+          "at": "ngân"
+        }
+      ]
+    },
+    {
+      "id": "s04-pick",
+      "type": "pick",
+      "title": {
+        "text": "CHỌN KHI NÀO?",
+        "at": "mới"
+      },
+      "rows": [
+        {
+          "opt": 1,
+          "text": "MỚI LÀM, ÍT KINH PHÍ",
+          "at": "kinh"
+        },
+        {
+          "opt": 2,
+          "text": "CẦN RA ĐỀU, TỐI ƯU CÔNG",
+          "at": "đều"
+        }
+      ]
+    },
+    {
+      "id": "s05-rule",
+      "type": "rule",
+      "lines": [
+        {
+          "text": "Mới bắt đầu: tự edit điện thoại.",
+          "at": "bắt"
+        },
+        {
+          "text": "Cần lịch đều: nên thuê editor.",
+          "at": "đều"
+        }
+      ]
+    }
+  ]
+}

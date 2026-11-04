@@ -1,0 +1,128 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Environment and sensitive keys
+.env
+*.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Heavy media packages and archives
+*.zip
+*.tar.gz
+*.tar
+*.iso
+
+# Render outputs, snapshots, and heavy temporary media
+renders/
+out/
+snapshots/
+review/
+temp/
+tmp/
+*.mp4
+*.m4a
+*.wav
+*.mp3
+
+# Embedded research sub-repos & external groups
+studio-groups/
+writings/
+
+# Local AI music engine (models/venv nặng, không phải source)
+ace-step-local/
+music-lib/venv/
+music-lib/.pipcache/
+
+# Agent runs and caches
+.agents/runs/
+__pycache__/
+*.pyc
+.agents/handoff/.verified/
+.agents/handoff/done/
+
+# runtime state (migrated into workspace 2026-10-30)
+.agents/state/
+.agents/state.local/
+
+# archive nội bộ (không commit)
+_archive/
+
+# Python venv cục bộ (torch/mlx, vài GB — không commit)
+.venv-*/
+*.flac
+*.m4a
+
+# Log/report/agent chạy (nặng, sinh lại được) — 2026-11-03
+.agents/logs/
+.agents/reports/
+.studio/
+.commandcode/
+.tmp-beam*/
+
+# Media & bản clone tham chiếu (nặng nhất trong workspace)
+video-lib/
+music-lib/
+footage-in/
+reelcrew-ref/
+vendor/
+
+# repo con, đã có remote riêng: github.com/sbanhoy/sokinl-house (private, 2026-11-03)
+sokinl-house/
+
+# ===== Tách repo (phương án b, anh Long chốt 2026-11-04) =====
+# Chỉ code/tools/docs vào git. Media, bản render, DB, thư viện nặng nằm ngoài.
+.git-old-*/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+*.aiff
+*.dylib
+*.so
+*.node
+*.dmg
+*.pkg
+*.exe
+*.glb
+*.zip
+*.tgz
+*.tar.gz
+*.7z
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.db
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.psd
+*.blend
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.cache/
+.hypit/runtimes/
+out/
+releases/
+_archive/
+studio-groups/
+du-an-01/
+du-an-03/
+kits/*/renders/
+kits/*/assets/
+*.app/
+*.dmg/

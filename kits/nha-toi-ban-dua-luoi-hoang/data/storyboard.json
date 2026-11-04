@@ -1,0 +1,62 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "hook",
+      "lines": [
+        {
+          "text": "Dưa nhạt phí tiền"
+        }
+      ],
+      "sub": "Đặt trực tiếp tại vườn",
+      "audioDuration": 2.51,
+      "sceneDuration": 3.01,
+      "duration": 3.01
+    },
+    {
+      "id": "s02",
+      "type": "label",
+      "top": "NGUYÊN CHẤT",
+      "title": "Hoàng Kim Vũng Tàu",
+      "bottom": "",
+      "stamp": "CHỌN LỌC",
+      "audioDuration": 2.8,
+      "sceneDuration": 3.3,
+      "duration": 3.3
+    },
+    {
+      "id": "s03",
+      "type": "tips",
+      "title": "Chất lượng",
+      "card": {
+        "head": "Đặc tính",
+        "rows": [
+          {
+            "label": "",
+            "text": "Giá 200K"
+          }
+        ]
+      },
+      "audioDuration": 3.88,
+      "sceneDuration": 4.38,
+      "duration": 4.38
+    },
+    {
+      "id": "s04",
+      "type": "tips",
+      "title": "Cách dùng",
+      "card": {
+        "head": "Gọn và dễ",
+        "rows": [
+          {
+            "label": "",
+            "text": "Nhắn tin đặt dưa ngay"
+          }
+        ]
+      },
+      "audioDuration": 2.83,
+      "sceneDuration": 3.33,
+      "duration": 3.33
+    }
+  ]
+}

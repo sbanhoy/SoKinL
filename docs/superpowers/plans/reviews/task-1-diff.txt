@@ -1,0 +1,205 @@
+COMMITS
+450008a feat(shared): field-level LWW merge
+
+STAT
+ shared/merge.test.ts | 57 ++++++++++++++++++++++++++++++++++++++++
+ shared/merge.ts      | 73 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ shared/types.ts      | 28 ++++++++++++++++++++
+ tsconfig.json        |  2 +-
+ 4 files changed, 159 insertions(+), 1 deletion(-)
+
+DIFF
+diff --git a/shared/merge.test.ts b/shared/merge.test.ts
+new file mode 100644
+index 0000000..5c59352
+--- /dev/null
++++ b/shared/merge.test.ts
+@@ -0,0 +1,57 @@
++import { describe, expect, it } from "vitest";
++import { applyOp, emptyTask, type Op } from "./merge";
++
++const op = (patch: Op["patch"], ts: number, deviceId = "mac"): Op => ({
++  opId: `op-${ts}-${deviceId}`, taskId: "a", patch, ts, deviceId,
++});
++
++describe("applyOp", () => {
++  it("hai thiết bị sửa hai field khác nhau thì cả hai cùng sống", () => {
++    let t = emptyTask("a", "Mua cà phê", 1, "mac");
++    t = applyOp(t, op({ title: "Mua cà phê hạt" }, 10), 10);
++    t = applyOp(t, op({ done: true, doneAt: 99 }, 11, "iphone"), 11);
++    expect(t.title).toBe("Mua cà phê hạt");
++    expect(t.done).toBe(true);
++    expect(t.doneAt).toBe(99);
++  });
++
++  it("field sửa sau thắng field sửa trước", () => {
++    let t = applyOp(emptyTask("a", "x", 1, "mac"), op({ title: "A" }, 10), 10);
++    t = applyOp(t, op({ title: "B" }, 9, "iphone"), 9);
++    expect(t.title).toBe("A");
++  });
++
++  it("patch cũ hơn không ghi đè", () => {
++    let t = applyOp(emptyTask("a", "x", 1, "mac"), op({ title: "mới" }, 10), 10);
++    t = applyOp(t, op({ title: "cũ" }, 5, "iphone"), 5);
++    expect(t.title).toBe("mới");
++  });
++
++  it("tombstone thắng sửa tiêu đề đến trước", () => {
++    let t = applyOp(emptyTask("a", "x", 1, "mac"), op({ title: "sửa" }, 10), 10);
++    t = applyOp(t, op({ deleted: true }, 11, "iphone"), 11);
++    expect(t.deleted).toBe(true);
++    expect(t.title).toBe("sửa");
++  });
++
++  it("khôi phục sau khi xoá", () => {
++    let t = applyOp(emptyTask("a", "x", 1, "mac"), op({ deleted: true }, 10), 10);
++    t = applyOp(t, op({ deleted: false }, 12, "iphone"), 12);
++    expect(t.deleted).toBe(false);
++  });
++
++  it("op trên task chưa tồn tại tạo task mới với đúng id", () => {
++    const t = applyOp(null, op({ title: "Mới" }, 7), 7);
++    expect(t.id).toBe("a");
++    expect(t.title).toBe("Mới");
++    expect(t.createdAt).toBe(7);
++  });
++
++  it("không mutate object đầu vào và không share fieldTs", () => {
++    const before = emptyTask("a", "x", 1, "mac");
++    const after = applyOp(before, op({ title: "y" }, 5), 5);
++    expect(before.title).toBe("x");
++    expect(before.fieldTs).toEqual({});
++    expect(after.fieldTs).not.toBe(before.fieldTs);
++  });
++});
+diff --git a/shared/merge.ts b/shared/merge.ts
+new file mode 100644
+index 0000000..23b564a
+--- /dev/null
++++ b/shared/merge.ts
+@@ -0,0 +1,73 @@
++import type { Op, Task, TaskPatch } from "./types";
++
++export * from "./types";
++
++/**
++ * Field-level last-write-wins merge.
++ *
++ * Mọi field của TaskPatch được đánh dấu thời điểm sửa riêng trong `fieldTs`,
++ * nên hai thiết bị sửa hai field khác nhau không ghi đè lên nhau.
++ */
++
++type PatchKey = keyof TaskPatch;
++
++// Mapped type bắt buộc liệt kê đủ mọi key của TaskPatch: thêm key mà quên merge = lỗi typecheck,
++// thay vì âm thầm bỏ mất field của người dùng.
++const PATCH_KEY_NAMES: { readonly [K in PatchKey]: K } = {
++  title: "title",
++  note: "note",
++  dueDate: "dueDate",
++  priority: "priority",
++  done: "done",
++  doneAt: "doneAt",
++  deleted: "deleted",
++};
++
++const PATCH_KEYS: readonly PatchKey[] = Object.values(PATCH_KEY_NAMES);
++
++export function emptyTask(id: string, title: string, at: number, deviceId: string): Task {
++  return {
++    id,
++    title,
++    note: "",
++    dueDate: null,
++    priority: 0,
++    done: false,
++    doneAt: null,
++    deleted: false,
++    createdAt: at,
++    updatedAt: at,
++    updatedBy: deviceId,
++    fieldTs: {},
++  };
++}
++
++/** Ghi một field nếu op không cũ hơn lần sửa cuối của chính field đó. */
++function writeField<K extends PatchKey>(
++  next: Task,
++  patch: TaskPatch,
++  fieldTs: Record<string, number>,
++  key: K,
++  at: number,
++): void {
++  const value = patch[key];
++  if (value === undefined) return;
++  if (at < (fieldTs[key] ?? 0)) return;
++  next[key] = value;
++  fieldTs[key] = at;
++}
++
++/** Áp một op lên trạng thái hiện tại (null = task chưa tồn tại). Trả Task MỚI, không mutate. */
++export function applyOp(current: Task | null, op: Op, at: number): Task {
++  const base = current ?? emptyTask(op.taskId, "", at, op.deviceId);
++  const fieldTs: Record<string, number> = { ...base.fieldTs };
++  const next: Task = { ...base, fieldTs };
++
++  for (const key of PATCH_KEYS) {
++    writeField(next, op.patch, fieldTs, key, at);
++  }
++
++  next.updatedAt = Math.max(base.updatedAt, at);
++  next.updatedBy = op.deviceId;
++  return next;
++}
+diff --git a/shared/types.ts b/shared/types.ts
+new file mode 100644
+index 0000000..d78a8f4
+--- /dev/null
++++ b/shared/types.ts
+@@ -0,0 +1,28 @@
++export type DueDate = string | null; // 'YYYY-MM-DD'
++
++export interface Task {
++  id: string;
++  title: string;
++  note: string;
++  dueDate: DueDate;
++  priority: 0 | 1;
++  done: boolean;
++  doneAt: number | null;
++  deleted: boolean;
++  createdAt: number;
++  updatedAt: number;
++  updatedBy: string;
++  fieldTs: Record<string, number>;
++}
++
++export type TaskPatch = Partial<
++  Pick<Task, "title" | "note" | "dueDate" | "priority" | "done" | "doneAt" | "deleted">
++>;
++
++export interface Op {
++  opId: string;
++  taskId: string;
++  patch: TaskPatch;
++  ts: number;
++  deviceId: string;
++}
+diff --git a/tsconfig.json b/tsconfig.json
+index 521e38c..c26e9d2 100644
+--- a/tsconfig.json
++++ b/tsconfig.json
+@@ -8,12 +8,12 @@
+     "strict": true,
+     "noUnusedLocals": true,
+     "noUnusedParameters": true,
+     "noFallthroughCasesInSwitch": true,
+     "noUncheckedIndexedAccess": true,
+     "isolatedModules": true,
+     "skipLibCheck": true,
+     "noEmit": true,
+     "types": ["vite/client"]
+   },
+-  "include": ["src", "vite.config.ts"]
++  "include": ["src", "shared", "vite.config.ts"]
+ }

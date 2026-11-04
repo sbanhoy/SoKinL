@@ -1,0 +1,135 @@
+{
+  "format": "film",
+  "runtime": 30,
+  "beats": [
+    "hook",
+    "use",
+    "proof",
+    "payoff",
+    "cta"
+  ],
+  "styleSuffix": "cinematic 9:16, late-afternoon haze, 16mm film look, amber and green palette, dust in the air, nostalgic texture",
+  "model": "veo-fast",
+  "modelNote": "mặc định cho quảng cáo",
+  "creditsEstimate": 100,
+  "storyboardNote": "Storyboard ảnh dùng Nano Banana Pro — không phải credit video; duyệt xong mới animate.",
+  "negative": "no text, no captions, no subtitles, no logo, no watermark, no UI, no extra fingers, no deformed hands, no face morphing, no animal distortion, no flicker, no jump cuts, no crowd",
+  "segments": [
+    {
+      "id": "s01",
+      "index": 1,
+      "beat": "hook",
+      "purpose": "Đặt nhân vật + thế giới trong 2 giây",
+      "duration": 8,
+      "refs": [
+        "boy",
+        "buffalo"
+      ],
+      "imagePrompt": "cinematic 9:16, late-afternoon haze, 16mm film look, amber and green palette, dust in the air, nostalgic texture. 9:16 storyboard still, a 7-year-old Vietnamese boy with a striped polo shirt and a large dark-grey water buffalo with curved horns (keep the exact face of the boy and the exact buffalo from the references; bare feet, dust in the air). Beat hook: the character caught mid-moment, cinematic and specific, background tells the world in one glance. Location: a ripe rice field at golden hour in 1993 rural Vietnam, bamboo fence, palm trees. Composition: 2-3 readable layers, subject not centred blindly, 25% negative space for later text. NEGATIVE: no text, no captions, no subtitles, no logo, no watermark, no UI, no extra fingers, no deformed hands, no face morphing, no animal distortion, no flicker, no jump cuts, no crowd.",
+      "videoPrompt": "cinematic 9:16, late-afternoon haze, 16mm film look, amber and green palette, dust in the air, nostalgic texture. One shot, 8s. slow handheld push-in, one held gesture, no cut. Subject: a 7-year-old Vietnamese boy with a striped polo shirt and a large dark-grey water buffalo with curved horns, keep the exact face of the boy and the exact buffalo from the references; bare feet, dust in the air. Location: a ripe rice field at golden hour in 1993 rural Vietnam, bamboo fence, palm trees. Keep these references exactly as supplied: character \"boy\", character \"buffalo\". AUDIO: wind, insects, distant village; one human sound; Vietnamese dialogue/ambience only if the brief says so. No music, no narration (added in post). NEGATIVE: no text, no captions, no subtitles, no logo, no watermark, no UI, no extra fingers, no deformed hands, no face morphing, no animal distortion, no flicker, no jump cuts, no crowd."
+    },
+    {
+      "id": "s02",
+      "index": 2,
+      "beat": "use",
+      "purpose": "Một hành động kể chuyện duy nhất",
+      "duration": 8,
+      "refs": [
+        "boy",
+        "buffalo"
+      ],
+      "imagePrompt": "cinematic 9:16, late-afternoon haze, 16mm film look, amber and green palette, dust in the air, nostalgic texture. 9:16 storyboard still, a 7-year-old Vietnamese boy with a striped polo shirt and a large dark-grey water buffalo with curved horns (keep the exact face of the boy and the exact buffalo from the references; bare feet, dust in the air). Beat use: the character's defining action of the scene (walking with the buffalo, sitting on its back, running through the field), whole body readable. Location: a ripe rice field at golden hour in 1993 rural Vietnam, bamboo fence, palm trees. Composition: 2-3 readable layers, subject not centred blindly, 25% negative space for later text. NEGATIVE: no text, no captions, no subtitles, no logo, no watermark, no UI, no extra fingers, no deformed hands, no face morphing, no animal distortion, no flicker, no jump cuts, no crowd.",
+      "videoPrompt": "cinematic 9:16, late-afternoon haze, 16mm film look, amber and green palette, dust in the air, nostalgic texture. One shot, 8s. tracking follow, one continuous action, no cut. Subject: a 7-year-old Vietnamese boy with a striped polo shirt and a large dark-grey water buffalo with curved horns, keep the exact face of the boy and the exact buffalo from the references; bare feet, dust in the air. Location: a ripe rice field at golden hour in 1993 rural Vietnam, bamboo fence, palm trees. Keep these references exactly as supplied: character \"boy\", character \"buffalo\". AUDIO: hooves, cloth, footsteps, breath; Vietnamese dialogue/ambience only if the brief says so. No music, no narration (added in post). NEGATIVE: no text, no captions, no subtitles, no logo, no watermark, no UI, no extra fingers, no deformed hands, no face morphing, no animal distortion, no flicker, no jump cuts, no crowd."
+    },
+    {
+      "id": "s03",
+      "index": 3,
+      "beat": "proof",
+      "purpose": "Chi tiết neo cảm xúc",
+      "duration": 8,
+      "refs": [],
+      "imagePrompt": "cinematic 9:16, late-afternoon haze, 16mm film look, amber and green palette, dust in the air, nostalgic texture. 9:16 storyboard still, a 7-year-old Vietnamese boy with a striped polo shirt and a large dark-grey water buffalo with curved horns (keep the exact face of the boy and the exact buffalo from the references; bare feet, dust in the air). Beat proof: a tactile memory detail: a bare foot in dust, a small hand on the buffalo's back, rain on a straw hat, a cheap 1990s object. Location: a ripe rice field at golden hour in 1993 rural Vietnam, bamboo fence, palm trees. Composition: 2-3 readable layers, subject not centred blindly, 25% negative space for later text. NEGATIVE: no text, no captions, no subtitles, no logo, no watermark, no UI, no extra fingers, no deformed hands, no face morphing, no animal distortion, no flicker, no jump cuts, no crowd.",
+      "videoPrompt": "cinematic 9:16, late-afternoon haze, 16mm film look, amber and green palette, dust in the air, nostalgic texture. One shot, 8s. macro drift, shallow focus pull. Subject: a 7-year-old Vietnamese boy with a striped polo shirt and a large dark-grey water buffalo with curved horns, keep the exact face of the boy and the exact buffalo from the references; bare feet, dust in the air. Location: a ripe rice field at golden hour in 1993 rural Vietnam, bamboo fence, palm trees. AUDIO: one close practical detail; Vietnamese dialogue/ambience only if the brief says so. No music, no narration (added in post). NEGATIVE: no text, no captions, no subtitles, no logo, no watermark, no UI, no extra fingers, no deformed hands, no face morphing, no animal distortion, no flicker, no jump cuts, no crowd."
+    },
+    {
+      "id": "s04",
+      "index": 4,
+      "beat": "payoff",
+      "purpose": "Khoảnh khắc cảm xúc",
+      "duration": 8,
+      "refs": [
+        "boy",
+        "buffalo"
+      ],
+      "imagePrompt": "cinematic 9:16, late-afternoon haze, 16mm film look, amber and green palette, dust in the air, nostalgic texture. 9:16 storyboard still, a 7-year-old Vietnamese boy with a striped polo shirt and a large dark-grey water buffalo with curved horns (keep the exact face of the boy and the exact buffalo from the references; bare feet, dust in the air). Beat payoff: emotional wide: character + landscape + sky, quiet and warm, the story lands without dialogue. Location: a ripe rice field at golden hour in 1993 rural Vietnam, bamboo fence, palm trees. Composition: 2-3 readable layers, subject not centred blindly, 25% negative space for later text. NEGATIVE: no text, no captions, no subtitles, no logo, no watermark, no UI, no extra fingers, no deformed hands, no face morphing, no animal distortion, no flicker, no jump cuts, no crowd.",
+      "videoPrompt": "cinematic 9:16, late-afternoon haze, 16mm film look, amber and green palette, dust in the air, nostalgic texture. One shot, 8s. gentle pull-out or slight arc, tableaux stillness. Subject: a 7-year-old Vietnamese boy with a striped polo shirt and a large dark-grey water buffalo with curved horns, keep the exact face of the boy and the exact buffalo from the references; bare feet, dust in the air. Location: a ripe rice field at golden hour in 1993 rural Vietnam, bamboo fence, palm trees. Keep these references exactly as supplied: character \"boy\", character \"buffalo\". AUDIO: ambience opens up, a distant call; Vietnamese dialogue/ambience only if the brief says so. No music, no narration (added in post). NEGATIVE: no text, no captions, no subtitles, no logo, no watermark, no UI, no extra fingers, no deformed hands, no face morphing, no animal distortion, no flicker, no jump cuts, no crowd."
+    },
+    {
+      "id": "s05",
+      "index": 5,
+      "beat": "cta",
+      "purpose": "Kết lặng, chừa chỗ cho title/end card",
+      "duration": 8,
+      "refs": [
+        "boy",
+        "buffalo"
+      ],
+      "imagePrompt": "cinematic 9:16, late-afternoon haze, 16mm film look, amber and green palette, dust in the air, nostalgic texture. 9:16 storyboard still, a 7-year-old Vietnamese boy with a striped polo shirt and a large dark-grey water buffalo with curved horns (keep the exact face of the boy and the exact buffalo from the references; bare feet, dust in the air). Beat cta: final tableaux with 25-30% clean negative space for a later title, no text rendered. Location: a ripe rice field at golden hour in 1993 rural Vietnam, bamboo fence, palm trees. Composition: 2-3 readable layers, subject not centred blindly, 25% negative space for later text. NEGATIVE: no text, no captions, no subtitles, no logo, no watermark, no UI, no extra fingers, no deformed hands, no face morphing, no animal distortion, no flicker, no jump cuts, no crowd.",
+      "videoPrompt": "cinematic 9:16, late-afternoon haze, 16mm film look, amber and green palette, dust in the air, nostalgic texture. One shot, 8s. almost still, slow settle, hold last 0.5s. Subject: a 7-year-old Vietnamese boy with a striped polo shirt and a large dark-grey water buffalo with curved horns, keep the exact face of the boy and the exact buffalo from the references; bare feet, dust in the air. Location: a ripe rice field at golden hour in 1993 rural Vietnam, bamboo fence, palm trees. Keep these references exactly as supplied: character \"boy\", character \"buffalo\". AUDIO: clean ambient tail; Vietnamese dialogue/ambience only if the brief says so. No music, no narration (added in post). NEGATIVE: no text, no captions, no subtitles, no logo, no watermark, no UI, no extra fingers, no deformed hands, no face morphing, no animal distortion, no flicker, no jump cuts, no crowd."
+    }
+  ],
+  "heroIndex": 1,
+  "instructions": [
+    {
+      "title": "Look lock",
+      "text": "Every generation must use this look: cinematic 9:16, late-afternoon haze, 16mm film look, amber and green palette, dust in the air, nostalgic texture.",
+      "enabled": true
+    },
+    {
+      "title": "9:16 framing",
+      "text": "Always 9:16, 24fps source, safe margins for platform UI; keep the subject inside the central 80%.",
+      "enabled": true
+    },
+    {
+      "title": "Character lock — boy",
+      "text": "Keep the face, hair, outfit and body of \"boy\" exactly as the reference. No new people.",
+      "refs": [
+        "assets/refs/ref-boy.jpg"
+      ],
+      "enabled": true
+    },
+    {
+      "title": "Character lock — buffalo",
+      "text": "Keep the face, hair, outfit and body of \"buffalo\" exactly as the reference. No new people.",
+      "refs": [
+        "assets/refs/ref-buffalo.jpg"
+      ],
+      "enabled": true
+    },
+    {
+      "title": "One shot per generation",
+      "text": "Each generated clip contains exactly one action and one camera move. No montage, no cuts, no transitions inside a clip.",
+      "enabled": true
+    },
+    {
+      "title": "No on-screen text",
+      "text": "Never render text, captions, logos, watermarks or UI inside the frame. Text and brand marks are added in post.",
+      "enabled": true
+    },
+    {
+      "title": "Audio policy",
+      "text": "Clean location ambience or practical sounds only. No music, no voice-over. Music/VO are added in post.",
+      "enabled": true
+    },
+    {
+      "title": "Continuity handoff",
+      "text": "Every clip ends on a usable frame; the next clip's first frame must match wardrobe, light direction and product state; avoid cutting mid-action.",
+      "enabled": true
+    },
+    {
+      "title": "Credit guard",
+      "text": "Model: veo-fast; hero shot first; never batch 4 variations before the hero is approved.",
+      "enabled": true
+    }
+  ]
+}

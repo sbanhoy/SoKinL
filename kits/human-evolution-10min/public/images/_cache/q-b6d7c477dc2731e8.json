@@ -1,0 +1,38 @@
+{
+ "query": "chimpanzee skull museum specimen",
+ "at": "2026-10-27T05:42:39.373Z",
+ "candidates": [
+  {
+   "title": "File:Mrs. Ples.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Mrs._Ples.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/7/73/Mrs._Ples.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Mrs._Ples.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbWidth": 1600,
+   "thumbHeight": 1218,
+   "width": 1632,
+   "height": 1242,
+   "license": "Public domain",
+   "licenseUrl": "https://en.wikipedia.org/wiki/Public_domain",
+   "artist": "John Walker",
+   "credit": "https://www.fourmilab.ch/images/eclipse_2001/africaimages.html",
+   "_rank": 0
+  },
+  {
+   "title": "File:Chimpanzee skull 01.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Chimpanzee_skull_01.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/9/97/Chimpanzee_skull_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Chimpanzee_skull_01.jpg/1920px-Chimpanzee_skull_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbWidth": 1600,
+   "thumbHeight": 1071,
+   "width": 3872,
+   "height": 2592,
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Unknown (Wikimedia Commons)",
+   "credit": "Museum of Veterinary Anatomy FMVZ USP / Wagner Souza e Silva",
+   "_rank": 1
+  }
+ ]
+}

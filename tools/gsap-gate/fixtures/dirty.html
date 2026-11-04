@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dirty Studio Engine</title>
+  <style>
+    /* G-COMP-01: keyframes trong engine */
+    @keyframes pulse { 0% { opacity: 0; } 100% { opacity: 1; } }
+
+    /* G-COMP-03: > 6 selector will-change */
+    .w1 { will-change: transform; }
+    .w2 { will-change: opacity; }
+    .w3 { will-change: top; }
+    .w4 { will-change: left; }
+    .w5 { will-change: width; }
+    .w6 { will-change: height; }
+    .w7 { will-change: filter; }
+  </style>
+</head>
+<body>
+  <!-- G-SEEK-04: Thieu driver frame va timeline -->
+  <script>
+    // G-SEEK-01: Date.now()
+    const now = Date.now();
+
+    // G-SEEK-02: Math.random()
+    const rand = Math.random();
+
+    // G-SEEK-03: gsap.timeline không paused: true
+    const badTl = gsap.timeline({ defaults: { duration: 1 } });
+
+    // G-SEEK-05: setInterval
+    setInterval(() => {}, 1000);
+
+    // G-SEEK-06: requestAnimationFrame sai vi tri
+    requestAnimationFrame(() => {});
+
+    // G-SEEK-07: gsap.ticker
+    gsap.ticker.fps(30);
+
+    // G-TL-01: delay trong tween
+    badTl.to(".box", { delay: 0.5, x: 100 });
+
+    // G-TL-02: fromTo ở mốc > 0 thiếu immediateRender: false
+    badTl.fromTo(".box", { x: 0 }, { x: 100 }, "start+=0.5");
+
+    // G-COMP-02: style.width trong hàm animate
+    function animateLoop(t) {
+      document.body.style.width = "100px";
+    }
+
+    // G-PLUG-01: SplitText chưa registerPlugin
+    SplitText.create(".txt", { type: "chars" });
+
+    // G-UTIL-01: tự viết clamp01
+    const clamp01 = (v) => Math.min(1, Math.max(0, v));
+
+    // G-PERF-01: force3D: true toàn cục
+    gsap.config({ force3D: true });
+
+    // G-RULE-01: miễn trừ thiếu lý do
+    // gsap-gate: allow G-SEEK-01
+  </script>
+</body>
+</html>

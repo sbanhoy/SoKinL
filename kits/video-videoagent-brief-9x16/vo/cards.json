@@ -1,0 +1,97 @@
+{
+ "cards": [
+  {
+   "kicker": "Công cụ mới",
+   "idx": "01",
+   "total": "04",
+   "title": [
+    "Video|Agent"
+   ],
+   "sub": "1 câu lệnh → 1 video",
+   "steps": [],
+   "active": 0,
+   "mock": [
+    [
+     "› dựng video 15s từ repo này",
+     "cmd"
+    ],
+    [
+     "  ✓ hiểu yêu cầu",
+     "out"
+    ],
+    [
+     "  ✓ 4 cảnh, beat 61.9 BPM",
+     "out"
+    ]
+   ]
+  },
+  {
+   "kicker": "Nó làm gì",
+   "idx": "02",
+   "total": "04",
+   "title": [
+    "Tự hiểu,",
+    "tự |dựng"
+   ],
+   "sub": "cắt đúng nhịp nhạc",
+   "steps": [
+    "Đọc nội dung video",
+    "Lên workflow",
+    "Cắt theo beat"
+   ],
+   "active": 3,
+   "mock": [
+    [
+     "› agent.plan(intent)",
+     "cmd"
+    ],
+    [
+     "  ✓ đọc 12 clip b-roll",
+     "out"
+    ],
+    [
+     "  ✓ cắt tại 7 mốc beat",
+     "out"
+    ]
+   ]
+  },
+  {
+   "kicker": "Giá & giới hạn",
+   "idx": "03",
+   "total": "04",
+   "title": [
+    "Mã mở,",
+    "|0 đồng"
+   ],
+   "sub": "nhưng cần GPU 8GB + 4 API key",
+   "steps": [
+    "MIT, 2k sao",
+    "GPU 8GB",
+    "4 API key trả tiền"
+   ],
+   "active": 3,
+   "mock": [
+    [
+     "› requirements.txt",
+     "cmd"
+    ],
+    [
+     "  torch 2.3.1 · cu121 · 8GB",
+     "out"
+    ],
+    [
+     "  claude · gpt · gemini · deepseek",
+     "out"
+    ]
+   ]
+  }
+ ],
+ "end": {
+  "kicker": "Thử hay không",
+  "title": [
+   "Đáng|thử?"
+  ],
+  "sub": "github.com/HKUDS/VideoAgent",
+  "tag": "TECH BRIEF · 2026"
+ }
+}

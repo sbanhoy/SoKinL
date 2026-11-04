@@ -1,0 +1,14 @@
+{
+  "mode": "auto-draft",
+  "selected_kit": "comic",
+  "engine": "ollama-llm",
+  "editorial_core": {
+    "target_audience": "Người trẻ, nhân viên văn phòng sử dụng thẻ tín dụng nhưng chưa hiểu về lãi suất.",
+    "pain_or_curiosity": "Họ đang sợ việc mình đang mất tiền vào lãi phạt mà không nhận ra.",
+    "core_message": "Trả tối thiểu 5% là tự đặt mình vào bẫy tài chính không lối thoát."
+  },
+  "selected_hook": "Trả tối thiểu 5% thẻ tín dụng là đang tự mất trắng.",
+  "word_rate_status": "passed (<= 12 words/scene, 2.5–3 wps)",
+  "text_overflow_status": "passed (<= 7 words, < 40 chars/scene)",
+  "note": "Bản nháp có giải thích khoa học từ LLM (ollama-llm), hook 3 góc, tách voiceover vs on_screen_text."
+}

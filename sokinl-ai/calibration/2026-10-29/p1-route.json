@@ -1,0 +1,50 @@
+{
+  "request": "So sánh củ sạc nhanh GaN 65W 3 cổng giá 350k và sạc thường 20W 1 cổng giá 180k khi đi công tác",
+  "mode": "option-compare",
+  "selected_kit": "option-compare",
+  "reason": "Khớp mục tiêu So sánh lựa chọn, sử dụng kit Option compare (9:16 CRT HUD, không cần ảnh).",
+  "intent": "comparison",
+  "app": "sokinl-ai",
+  "kit": "option-compare",
+  "style": "crt-signal-hud",
+  "styleWhy": "kit option-compare Basic chỉ có một look CRT signal",
+  "runtime": 48,
+  "aspect": "9:16",
+  "language": "vi",
+  "voice": "Hải Đăng",
+  "music": "bed 116 BPM bundled, xếp theo beat grid (arrange-music)",
+  "confidence": 92,
+  "ambiguous": false,
+  "scores": {
+    "option-compare": 92
+  },
+  "reasons": [
+    "Khớp mục tiêu So sánh lựa chọn, sử dụng kit Option compare (9:16 CRT HUD, không cần ảnh).",
+    "kit option-compare Basic chỉ có một look CRT signal"
+  ],
+  "missing": [
+    "3–4 lựa chọn thật sự dễ lẫn + 1 nguồn cho mỗi định nghĩa",
+    "facts.md: điều kiện riêng của từng option, option cuối là 'chỉ khi…'"
+  ],
+  "nextActions": [
+    "Tạo project Option compare",
+    "Viết facts + script + storyboard",
+    "Gate A/B → Render"
+  ],
+  "label": "🆚 Option compare",
+  "ask": null,
+  "prefilter": {
+    "passed": [
+      "tech",
+      "comic",
+      "option-compare",
+      "explainer",
+      "english-learning"
+    ],
+    "rejected": {
+      "farm": "Kit yêu cầu ảnh sản phẩm/ảnh chân dung nhưng người dùng chưa cung cấp ảnh",
+      "product-promo": "Kit yêu cầu ảnh sản phẩm/ảnh chân dung nhưng người dùng chưa cung cấp ảnh",
+      "profile-intro": "Không khớp tỷ lệ khung hình 9:16 (kit yêu cầu 16:9)"
+    }
+  }
+}

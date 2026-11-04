@@ -1,0 +1,76 @@
+{
+  "title": "Chôm chôm Long Khánh 45k",
+  "source": "data/facts.md",
+  "language": "vi",
+  "align": "estimate",
+  "scenes": [
+    {
+      "id": "s01",
+      "voiceover": "Mua chôm chôm hay gặp quả sâu đầu, hạt dính.",
+      "on_screen_text": "Sâu đầu, hạt dính",
+      "lines": [
+        {
+          "text": "Mua chôm chôm hay gặp quả sâu đầu, hạt dính."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "voiceover": "Chôm chôm Long Khánh cùi dày, giòn sần sật.",
+      "on_screen_text": "Cùi dày giòn rụm",
+      "lines": [
+        {
+          "text": "Chôm chôm Long Khánh cùi dày, giòn sần sật."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "voiceover": "Tươi ngon tận vườn, giá chuẩn bốn mươi lăm nghìn đồng mỗi ký.",
+      "on_screen_text": "Giá 45K",
+      "lines": [
+        {
+          "text": "Tươi ngon tận vườn, giá chuẩn bốn mươi lăm nghìn đồng mỗi ký."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "voiceover": "Nhắn nhắn tin đặt ngay vài ký ăn thử nhé.",
+      "on_screen_text": "Inbox nhắn tin đặt ngay",
+      "lines": [
+        {
+          "text": "Nhắn nhắn tin đặt ngay vài ký ăn thử nhé."
+        }
+      ]
+    }
+  ],
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Ngọc Huyền",
+    "tempo": 1
+  },
+  "editorial_core": {
+    "target_audience": "Người thích ăn trái cây tươi ngon, đặc sản vùng miền",
+    "pain_or_curiosity": "Mua chôm chôm ngoài chợ hay gặp quả sâu đầu, hạt dính và giá đắt",
+    "core_message": "Chôm chôm Long Khánh tươi giòn tận vườn chỉ 45k một ký, đặt nhanh qua Zalo"
+  },
+  "hook_selection": {
+    "hook_candidates": [
+      {
+        "angle": "pain_or_mistake",
+        "text": "Mua chôm chôm hay gặp quả sâu đầu, hạt dính."
+      },
+      {
+        "angle": "result_or_stat",
+        "text": "Chôm chôm Long Khánh giòn ngọt chỉ 45k một ký."
+      },
+      {
+        "angle": "curiosity_question",
+        "text": "Ăn chôm chôm giòn rụm, tróc hạt thế nào cho chuẩn?"
+      }
+    ],
+    "selected_hook": "Chôm chôm Long Khánh giòn ngọt chỉ 45k một ký.",
+    "selection_reason": "Nêu trực tiếp đặc sản và mức giá cực tốt thu hút người xem ngay lập tức."
+  }
+}

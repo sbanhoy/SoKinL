@@ -1,0 +1,52 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "title",
+      "title": "Tốc độ cao sai lệch",
+      "sub": "Tóm tắt nhanh",
+      "source": ""
+    },
+    {
+      "id": "s02",
+      "type": "flow",
+      "steps": [
+        {
+          "label": "01",
+          "text": "Cần lực căng ổn định"
+        },
+        {
+          "label": "02",
+          "text": "PETG mềm ở 80 độ C"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "type": "segments",
+      "title": "Chi tiết",
+      "parts": [
+        {
+          "text": "PETG mềm ở 80 độ C"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "segments",
+      "title": "Chi tiết",
+      "parts": [
+        {
+          "text": "Thông số sai, vật liệu hỏng"
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "type": "outro",
+      "question": "In đúng số. Lưu video",
+      "cta": "Lưu video để xem lại",
+      "credit": "SoKinL Studio"
+    }
+  ]
+}

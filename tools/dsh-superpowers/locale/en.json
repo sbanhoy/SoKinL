@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Superpowers Bootstrap",
+    "description": "Injects the using-superpowers bootstrap into each new DSH session, and re-injects it after resume, clear, and compaction."
+  }
+}

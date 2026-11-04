@@ -1,0 +1,78 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "hook",
+      "bg": "assets/media/7679fecc-9647-4a78-976e-0ac15235327f-card.jpg",
+      "lines": [
+        {
+          "text": "Đây là Minh Nhọt"
+        }
+      ],
+      "sub": "Từ nhà vườn"
+    },
+    {
+      "id": "s02",
+      "type": "label",
+      "top": "NHÀ VƯỜN",
+      "title": "Đây là Minh Nhọt",
+      "bottom": "",
+      "stamp": "LÀM TAY"
+    },
+    {
+      "id": "s03",
+      "type": "photo",
+      "no": "01",
+      "photos": [
+        {
+          "src": "assets/media/7679fecc-9647-4a78-976e-0ac15235327f-full.jpg",
+          "ratio": "4:5"
+        }
+      ],
+      "tag": "Hôm nay",
+      "notes": ""
+    },
+    {
+      "id": "s04",
+      "type": "tips",
+      "title": "Cách dùng",
+      "card": {
+        "head": "Gọn và dễ",
+        "rows": [
+          {
+            "label": "",
+            "text": "bạn nghĩ anh ấy có tài gì"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s05",
+      "type": "tips",
+      "title": "Liên hệ",
+      "card": {
+        "head": "",
+        "rows": [
+          {
+            "label": "",
+            "text": "Tài đớp đó"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s06",
+      "type": "tips",
+      "title": "Ghi chú",
+      "card": {
+        "head": "",
+        "rows": [
+          {
+            "label": "",
+            "text": "Đớp rất đậm và rất sau"
+          }
+        ]
+      }
+    }
+  ]
+}

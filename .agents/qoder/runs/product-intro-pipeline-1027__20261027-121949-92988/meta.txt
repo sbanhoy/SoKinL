@@ -1,0 +1,4 @@
+# run product-intro-pipeline-1027__20261027-121949-92988
+# task .agents/tasks/product-intro-pipeline-1027.md
+# model=DeepSeek-Flash effort=high max_turns=200 timeout=3000s risk=normal approved_by=lead start=2026-10-27T12:19:49+0700
+# cmd: qodercli -p <prompt trong prompt.md> -o json --permission-mode auto --max-turns 200 -m DeepSeek-Flash --reasoning-effort high --no-session-persistence

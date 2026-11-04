@@ -1,0 +1,24 @@
+{
+  "mode": "auto-draft",
+  "format": "short",
+  "runtime": 35,
+  "selected_kit": "farm",
+  "engine": "cloud-llm",
+  "editorial_core": {
+    "target_audience": "Người nội trợ quan tâm đến sức khỏe gia đình và thực phẩm sạch",
+    "pain_or_curiosity": "Lo sợ dầu ăn giá rẻ ngoài chợ chứa hóa chất độc hại",
+    "core_message": "Dầu đậu phộng 100% Quảng Ngãi nguyên chất, giá chuẩn 179k an toàn cho sức khỏe"
+  },
+  "selected_hook": "Đậu phộng Quảng Ngãi ép chuẩn 100% nguyên chất.",
+  "word_rate_status": "passed (<= 12 words/scene, 2.5–3 wps)",
+  "text_overflow_status": "passed (<= 7 words, < 40 chars/scene)",
+  "note": "Chọn kit thủ công: Farm market",
+  "reason": "Chọn kit thủ công: Farm market",
+  "product": {
+    "name": "",
+    "price": "179000",
+    "currency": "đ",
+    "per": "",
+    "channel": ""
+  }
+}

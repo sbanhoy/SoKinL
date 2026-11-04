@@ -1,0 +1,134 @@
+{
+  "topic": "Vì sao SSD NVMe nhanh hơn SSD SATA",
+  "keywords": [
+    "SSD",
+    "NVMe",
+    "SATA",
+    "64.000",
+    "7.000",
+    "12 lần"
+  ],
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "type": "title",
+      "title": "Vì sao SSD NVMe *nhanh hơn* SSD SATA?",
+      "sub": "Bí mật ở hàng đợi lệnh và băng thông",
+      "at": {
+        "title": "sao",
+        "sub": "truyền",
+        "source": 0.3
+      },
+      "chips": [
+        {
+          "text": "SATA: 600 MB",
+          "tone": "red",
+          "at": "SATA"
+        },
+        {
+          "text": "NVMe: 7.000 MB",
+          "tone": "mint",
+          "at": "NVMe"
+        }
+      ],
+      "source": "Nguồn: NVM Express & ByteByteGo"
+    },
+    {
+      "id": "s02-queue",
+      "type": "compare",
+      "a": {
+        "name": "SATA (AHCI)",
+        "tone": "mute",
+        "sub": "1 hàng đợi · 32 lệnh",
+        "at": "SATA"
+      },
+      "b": {
+        "name": "NVMe (PCIe)",
+        "tone": "mint",
+        "sub": "64.000 hàng đợi",
+        "at": "NVMe"
+      },
+      "rows": [
+        {
+          "a": "1 hàng đợi · 32 lệnh",
+          "b": "64.000 hàng đợi",
+          "at": "chuẩn",
+          "atB": "hỗ"
+        },
+        {
+          "a": "Nghẽn CPU đa nhân",
+          "b": "Xử lý song song",
+          "at": "đợi",
+          "atB": "song"
+        }
+      ],
+      "side": [
+        {
+          "side": "a",
+          "at": "SATA"
+        },
+        {
+          "side": "b",
+          "at": "NVMe"
+        },
+        {
+          "side": "both",
+          "at": "song"
+        }
+      ],
+      "winner": {
+        "side": "b",
+        "text": "64.000 hàng",
+        "at": "song#2"
+      }
+    },
+    {
+      "id": "s03-speed",
+      "type": "bars",
+      "chips": [
+        {
+          "text": "⚡ Nhanh gấp 12 lần",
+          "tone": "amber",
+          "at": "12"
+        }
+      ],
+      "bars": [
+        {
+          "label": "SATA III",
+          "value": 600,
+          "dec": 0,
+          "unit": " MB/s",
+          "tone": "red",
+          "at": "SATA"
+        },
+        {
+          "label": "NVMe Gen4",
+          "value": 7000,
+          "dec": 0,
+          "unit": " MB/s",
+          "tone": "mint",
+          "at": "NVMe"
+        }
+      ],
+      "note": "Tốc độ đọc tuần tự tối đa (MB/s)",
+      "at": {
+        "note": "khoảng"
+      }
+    },
+    {
+      "id": "s04-outro",
+      "type": "outro",
+      "question": "Máy bạn đang chạy *SSD chuẩn nào*?",
+      "cta": "Bình luận cho mình biết nhé",
+      "credit": "Phong cách: ByteByteGo",
+      "sources": [
+        "Nguồn: NVM Express · Kingston · ByteByteGo"
+      ],
+      "at": {
+        "question": "Máy",
+        "cta": "Bình",
+        "foot": "luận"
+      }
+    }
+  ]
+}

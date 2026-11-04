@@ -1,0 +1,4 @@
+# run ui-overhaul-studio-1027__20261027-110153-31942
+# task .agents/tasks/ui-overhaul-studio-1027.md
+# model=DeepSeek-Flash effort=high max_turns=200 timeout=3300s risk=normal approved_by=anh start=2026-10-27T11:01:53+0700
+# cmd: qodercli -p <prompt trong prompt.md> -o json --permission-mode auto --max-turns 200 -m DeepSeek-Flash --reasoning-effort high --no-session-persistence

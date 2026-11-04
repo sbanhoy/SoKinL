@@ -1,0 +1,104 @@
+{
+  "topic": "CapCut, Premiere, After Effects hay AI agent: chọn công cụ nào để dựng video?",
+  "options": [
+    { "name": "CAPCUT", "icon": "smartphone" },
+    { "name": "PREMIERE", "icon": "laptop" },
+    { "name": "AFTER FX", "icon": "sliders-horizontal" },
+    { "name": "AI AGENT", "icon": "bot" }
+  ],
+  "scenes": [
+    {
+      "id": "s01-stack",
+      "type": "stack",
+      "count": { "unit": "CÁCH" },
+      "items": [
+        { "opt": 1, "at": "capcut" },
+        { "opt": 2, "at": "premiere" },
+        { "opt": 3, "at": "after" },
+        { "opt": 4, "at": "agent" }
+      ],
+      "alert": { "text": "DỄ CHỌN NHẦM", "at": "nhầm" }
+    },
+    {
+      "id": "s02-capcut",
+      "type": "option",
+      "opt": 1,
+      "at": "capcut",
+      "chips": [
+        { "text": "ĐIỆN THOẠI", "at": "điện" },
+        { "text": "TEMPLATE CÓ SẴN", "at": "template" },
+        { "text": "BẢN FREE CƠ BẢN", "at": "free" }
+      ]
+    },
+    {
+      "id": "s03-premiere",
+      "type": "option",
+      "opt": 2,
+      "at": "premiere",
+      "chips": [
+        { "text": "TIMELINE MẠNH", "at": "timeline" },
+        { "text": "AUDIO, CHỈNH MÀU", "at": "audio" },
+        { "text": "THUÊ BAO ADOBE", "at": "thuê" }
+      ]
+    },
+    {
+      "id": "s04-after",
+      "type": "option",
+      "opt": 3,
+      "at": "after",
+      "chips": [
+        { "text": "CHUYỂN ĐỘNG, VFX", "at": "chuyển" },
+        { "text": "KHÔNG PHẢI CẮT DỰNG", "at": "cắt" },
+        { "text": "THUÊ BAO ADOBE", "at": "thuê" }
+      ]
+    },
+    {
+      "id": "s05-ai",
+      "type": "option",
+      "opt": 4,
+      "at": "agent",
+      "chips": [
+        { "text": "TỪ MÔ TẢ", "at": "mô" },
+        { "text": "VOICE + PHỤ ĐỀ", "at": "voice" },
+        { "text": "THEO TEMPLATE", "at": "mẫu" }
+      ]
+    },
+    {
+      "id": "s06-pick",
+      "type": "pick",
+      "title": { "text": "CHỌN NHANH", "at": "chọn" },
+      "rows": [
+        { "opt": 1, "text": "CẮT NHANH TRÊN ĐIỆN THOẠI", "at": "điện" },
+        { "opt": 2, "text": "VIDEO DÀI, NHIỀU LỚP", "at": "dài" },
+        { "opt": 3, "text": "HIỆU ỨNG, CHUYỂN ĐỘNG", "at": "hiệu" },
+        { "opt": 4, "text": "?" }
+      ]
+    },
+    {
+      "id": "s07-focus",
+      "type": "focus",
+      "opt": 4,
+      "title": { "text": "CÒN AI AGENT?", "at": 0.15 },
+      "bullets": [
+        { "text": "CÙNG MẪU, NHIỀU CHỦ ĐỀ", "at": "mẫu" },
+        { "text": "KHÔNG CẦN CHỈNH TỪNG KHUNG", "at": "chỉnh" },
+        { "text": "CHẤP NHẬN CHẤT LƯỢNG THEO MẪU", "at": "lượng" }
+      ],
+      "kicker": { "text": "CHỈ KHI CẦN HÀNG LOẠT", "at": "chỉ" }
+    },
+    {
+      "id": "s08-rule",
+      "type": "rule",
+      "lines": [
+        { "text": "Không có công cụ nào hợp mọi việc.", "at": "không" },
+        { "text": "Chọn theo việc, không theo tên.", "at": "chọn" },
+        { "text": "Việc lặp lại thì giao cho agent.", "at": "lặp" }
+      ]
+    },
+    {
+      "id": "s09-outro",
+      "type": "outro",
+      "line": "Lưu lại khi chọn công cụ."
+    }
+  ]
+}

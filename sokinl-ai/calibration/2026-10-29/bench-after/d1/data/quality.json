@@ -1,0 +1,14 @@
+{
+  "mode": "auto-draft",
+  "selected_kit": "option-compare",
+  "engine": "cloud-llm",
+  "editorial_core": {
+    "target_audience": "Người đi công tác thường xuyên",
+    "pain_or_curiosity": "Mang nhiều củ sạc cồng kềnh và sạc chậm",
+    "core_message": "Chọn sạc GaN 65W gọn nhẹ thay vì sạc thường"
+  },
+  "selected_hook": "Mang hai củ sạc đi công tác quá rườm rà.",
+  "word_rate_status": "passed (<= 12 words/scene, 2.5–3 wps)",
+  "text_overflow_status": "passed (<= 7 words, < 40 chars/scene)",
+  "note": "Bản nháp có giải thích khoa học từ LLM (cloud-llm), hook 3 góc, tách voiceover vs on_screen_text."
+}

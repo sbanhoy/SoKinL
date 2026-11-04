@@ -1,0 +1,21 @@
+{
+  "duration": 16.1,
+  "fps": 30,
+  "tempo": 1,
+  "kick": [
+    [
+      4,
+      31
+    ]
+  ],
+  "drops": [],
+  "anchors": {
+    "s01": {},
+    "s02": {},
+    "s03": {},
+    "s04": {},
+    "s05": {}
+  },
+  "outroBed": null,
+  "musicDb": 4
+}

@@ -1,0 +1,63 @@
+{
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "myth1",
+      "start": 0,
+      "frames": 100
+    },
+    {
+      "id": "fact1",
+      "start": 100,
+      "frames": 239
+    },
+    {
+      "id": "myth2",
+      "start": 339,
+      "frames": 141
+    },
+    {
+      "id": "fact2",
+      "start": 480,
+      "frames": 285
+    },
+    {
+      "id": "cta",
+      "start": 765,
+      "frames": 130
+    }
+  ],
+  "lines": [
+    {
+      "id": "myth-1",
+      "scene": "myth1",
+      "start": 8,
+      "frames": 74
+    },
+    {
+      "id": "myth-fact-1",
+      "scene": "fact1",
+      "start": 108,
+      "frames": 216
+    },
+    {
+      "id": "myth-2",
+      "scene": "myth2",
+      "start": 347,
+      "frames": 115
+    },
+    {
+      "id": "myth-fact-2",
+      "scene": "fact2",
+      "start": 488,
+      "frames": 262
+    },
+    {
+      "id": "myth-cta",
+      "scene": "cta",
+      "start": 777,
+      "frames": 94
+    }
+  ],
+  "totalFrames": 895
+}

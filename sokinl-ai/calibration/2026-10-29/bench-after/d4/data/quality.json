@@ -1,0 +1,14 @@
+{
+  "mode": "auto-draft",
+  "selected_kit": "tech",
+  "engine": "cloud-llm",
+  "editorial_core": {
+    "target_audience": "Editor video và nhà sáng tạo nội dung ngân sách 14 triệu",
+    "pain_or_curiosity": "PC truyền thống dựng 4K hay giật đơ và tốn điện",
+    "core_message": "Mac Mini M4 16GB tối ưu phần cứng, dựng 4K mượt mà giá tốt"
+  },
+  "selected_hook": "Dựng phim 4K trên PC cũ giật đơ, tốn điện.",
+  "word_rate_status": "passed (<= 12 words/scene, 2.5–3 wps)",
+  "text_overflow_status": "passed (<= 7 words, < 40 chars/scene)",
+  "note": "Bản nháp có giải thích khoa học từ LLM (cloud-llm), hook 3 góc, tách voiceover vs on_screen_text."
+}

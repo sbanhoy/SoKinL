@@ -1,0 +1,61 @@
+{
+ "track": "drive",
+ "duration": 18.02,
+ "scenes": [
+  {
+   "id": "open",
+   "start": 0,
+   "duration": 2.02,
+   "label": "OPEN"
+  },
+  {
+   "id": "card-1",
+   "start": 2.02,
+   "duration": 2,
+   "label": "PRODUCT 1"
+  },
+  {
+   "id": "card-2",
+   "start": 4.02,
+   "duration": 2,
+   "label": "PRODUCT 2"
+  },
+  {
+   "id": "card-3",
+   "start": 6.02,
+   "duration": 2,
+   "label": "PRODUCT 3"
+  },
+  {
+   "id": "slam",
+   "start": 8.02,
+   "duration": 2.5,
+   "label": "SLAM"
+  },
+  {
+   "id": "finale",
+   "start": 10.52,
+   "duration": 7.5,
+   "label": "FINALE",
+   "cta": 3.5
+  }
+ ],
+ "slamInterval": 0.5,
+ "music": {
+  "segments": [
+   [
+    0,
+    12.02
+   ],
+   [
+    16.02,
+    24.04
+   ]
+  ],
+  "slack": 0.5,
+  "outroAt": 14.02,
+  "hit": 14.02,
+  "synthHit": false,
+  "total": 18.02
+ }
+}

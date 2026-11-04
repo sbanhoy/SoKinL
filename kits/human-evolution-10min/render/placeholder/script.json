@@ -1,0 +1,269 @@
+{
+  "meta": {
+    "title": "TỪ VƯỢN ĐẾN NGƯỜI",
+    "subtitle": "Bảy triệu năm tiến hoá",
+    "language": "vi",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "targetSeconds": 20,
+    "mode": "PLACEHOLDER — Milestone 1 look-dev only"
+  },
+  "voice": {
+    "engine": "placeholder",
+    "name": "none"
+  },
+  "pronounce": {},
+  "chapters": [
+    {
+      "id": "title",
+      "kind": "title",
+      "title": "TỪ VƯỢN ĐẾN NGƯỜI",
+      "era": "7.000.000 NĂM",
+      "location": "HÀNH TRÌNH CỦA LOÀI NGƯỜI",
+      "narration": "",
+      "shots": [
+        {
+          "id": "title-s01",
+          "kind": "kenburns",
+          "imageQuery": "placeholder archival 1",
+          "camera": "push-in",
+          "focus": [
+            0.5,
+            0.45
+          ],
+          "durationSec": 0.7
+        },
+        {
+          "id": "title-s02",
+          "kind": "kenburns",
+          "imageQuery": "placeholder archival 2",
+          "camera": "pan-right",
+          "focus": [
+            0.42,
+            0.5
+          ],
+          "durationSec": 0.7
+        },
+        {
+          "id": "title-s03",
+          "kind": "kenburns",
+          "imageQuery": "placeholder archival 3",
+          "camera": "pull-out",
+          "focus": [
+            0.58,
+            0.48
+          ],
+          "durationSec": 0.7
+        },
+        {
+          "id": "title-s04",
+          "kind": "kenburns",
+          "imageQuery": "placeholder archival 4",
+          "camera": "pan-left",
+          "focus": [
+            0.5,
+            0.52
+          ],
+          "durationSec": 0.7
+        },
+        {
+          "id": "title-s05",
+          "kind": "kenburns",
+          "imageQuery": "placeholder archival 5",
+          "camera": "tilt-up",
+          "focus": [
+            0.5,
+            0.42
+          ],
+          "durationSec": 0.7
+        },
+        {
+          "id": "title-s06",
+          "kind": "kenburns",
+          "imageQuery": "placeholder archival 6",
+          "camera": "push-in-diagonal",
+          "focus": [
+            0.46,
+            0.5
+          ],
+          "durationSec": 0.7
+        },
+        {
+          "id": "title-s07",
+          "kind": "kenburns",
+          "imageQuery": "placeholder archival 7",
+          "camera": "tilt-down",
+          "focus": [
+            0.54,
+            0.54
+          ],
+          "durationSec": 0.7
+        },
+        {
+          "id": "title-s08",
+          "kind": "kenburns",
+          "imageQuery": "placeholder archival 8",
+          "camera": "push-out",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 0.7
+        }
+      ]
+    },
+    {
+      "id": "ch1",
+      "kind": "chapter",
+      "number": 1,
+      "title": "ĐỨNG DẬY",
+      "era": "≈ 7 TRIỆU NĂM TRƯỚC",
+      "location": "CHAD · TRUNG PHI",
+      "narration": "Bảy triệu năm trước, ở một vùng đất châu Phi.",
+      "shots": [
+        {
+          "id": "ch1-s01",
+          "kind": "kenburns",
+          "imageQuery": "placeholder skull",
+          "camera": "push-in",
+          "focus": [
+            0.52,
+            0.45
+          ],
+          "durationSec": 1.2,
+          "anchor": "Bảy triệu năm trước",
+          "caption": "Sahelanthropus tchadensis"
+        },
+        {
+          "id": "ch1-s02",
+          "kind": "kenburns",
+          "imageQuery": "placeholder landscape",
+          "camera": "pan-right",
+          "focus": [
+            0.48,
+            0.5
+          ],
+          "durationSec": 1.2,
+          "anchor": "một vùng đất châu Phi",
+          "caption": "Chad · Trung Phi · ~7 triệu năm trước"
+        }
+      ]
+    },
+    {
+      "id": "ch2",
+      "kind": "chapter",
+      "number": 2,
+      "title": "ĐI KHẮP HÀNH TINH",
+      "era": "≈ 1,8 TRIỆU NĂM TRƯỚC",
+      "location": "ĐÔNG PHI · TÂY Á",
+      "narration": "Ra khỏi châu Phi lần đầu tiên, họ đi về phía đông.",
+      "shots": [
+        {
+          "id": "ch2-s01",
+          "kind": "map",
+          "durationSec": 1.8,
+          "anchor": "Ra khỏi châu Phi",
+          "sceneData": {
+            "title": "Ra khỏi châu Phi lần đầu",
+            "routes": [
+              {
+                "from": "Đông Phi",
+                "to": "Dmanisi, Georgia",
+                "year": "1,8 triệu năm trước"
+              },
+              {
+                "from": "Dmanisi, Georgia",
+                "to": "Đông Á",
+                "year": "1,7 triệu năm trước"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ch2-s02",
+          "kind": "timeline",
+          "durationSec": 1.8,
+          "anchor": "họ đi về phía đông",
+          "sceneData": {
+            "title": "Trước khi có loài người hiện đại",
+            "markers": [
+              {
+                "label": "Sahelanthropus",
+                "year": "≈ 7 Ma"
+              },
+              {
+                "label": "Orrorin",
+                "year": "≈ 6 Ma"
+              },
+              {
+                "label": "Ardipithecus",
+                "year": "≈ 4,4 Ma"
+              },
+              {
+                "label": "Lucy",
+                "year": "≈ 3,2 Ma"
+              },
+              {
+                "label": "Oldowan",
+                "year": "≈ 2,6 Ma"
+              },
+              {
+                "label": "Homo erectus",
+                "year": "≈ 1,9 Ma"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch3",
+      "kind": "chapter",
+      "number": 5,
+      "title": "TRÍ TƯỞNG TƯỢNG",
+      "era": "≈ 300.000 NĂM TRƯỚC",
+      "location": "JEBEL IRHOUD · MAROC",
+      "narration": "Hộp sọ của họ khác chúng ta.",
+      "shots": [
+        {
+          "id": "ch3-s01",
+          "kind": "compare",
+          "durationSec": 3.2,
+          "anchor": "Hộp sọ của họ",
+          "sceneData": {
+            "title": "Hai hộp sọ, hai thời đại",
+            "left": {
+              "label": "Jebel Irhoud",
+              "sub": "~315.000 năm trước"
+            },
+            "right": {
+              "label": "Người hiện đại",
+              "sub": "Homo sapiens · ~300.000 năm trước"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "credits",
+      "kind": "credits",
+      "title": "Credit",
+      "narration": "",
+      "shots": [
+        {
+          "id": "credits-s01",
+          "kind": "card",
+          "cardTitle": "SoKinL AI",
+          "durationSec": 1
+        },
+        {
+          "id": "credits-s02",
+          "kind": "card",
+          "cardTitle": "2026",
+          "durationSec": 1
+        }
+      ]
+    }
+  ]
+}

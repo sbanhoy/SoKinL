@@ -1,0 +1,71 @@
+{
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "totalSeconds": 20,
+  "totalFrames": 600,
+  "segments": [
+    {
+      "id": "title",
+      "kind": "title",
+      "startFrame": 0,
+      "durationFrames": 168,
+      "cardFrames": 0,
+      "leadFrames": 0,
+      "tailFrames": 0,
+      "audioFile": null,
+      "audioStartSec": 0,
+      "audioDurationSec": null
+    },
+    {
+      "id": "ch1",
+      "kind": "chapter",
+      "startFrame": 168,
+      "durationFrames": 120,
+      "cardFrames": 42,
+      "leadFrames": 0,
+      "tailFrames": 6,
+      "audioFile": null,
+      "audioStartSec": 0,
+      "audioDurationSec": null
+    },
+    {
+      "id": "ch2",
+      "kind": "chapter",
+      "startFrame": 288,
+      "durationFrames": 156,
+      "cardFrames": 42,
+      "leadFrames": 0,
+      "tailFrames": 6,
+      "audioFile": null,
+      "audioStartSec": 0,
+      "audioDurationSec": null
+    },
+    {
+      "id": "ch3",
+      "kind": "chapter",
+      "startFrame": 444,
+      "durationFrames": 96,
+      "cardFrames": 0,
+      "leadFrames": 0,
+      "tailFrames": 0,
+      "audioFile": null,
+      "audioStartSec": 0,
+      "audioDurationSec": null
+    },
+    {
+      "id": "credits",
+      "kind": "credits",
+      "startFrame": 540,
+      "durationFrames": 60,
+      "cardFrames": 0,
+      "leadFrames": 0,
+      "tailFrames": 0,
+      "audioFile": null,
+      "audioStartSec": 0,
+      "audioDurationSec": null
+    }
+  ],
+  "music": null,
+  "sfx": []
+}

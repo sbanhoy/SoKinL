@@ -1,0 +1,38 @@
+{
+ "query": "Denisovan finger bone phalanx fossil",
+ "at": "2026-10-27T05:42:46.348Z",
+ "candidates": [
+  {
+   "title": "File:Denisova Phalanx distalis.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Denisova_Phalanx_distalis.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Denisova_Phalanx_distalis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Denisova_Phalanx_distalis.jpg/1920px-Denisova_Phalanx_distalis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbWidth": 1600,
+   "thumbHeight": 1067,
+   "width": 2500,
+   "height": 1667,
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "artist": "Thilo Parg",
+   "credit": "Own work",
+   "_rank": 0
+  },
+  {
+   "title": "File:Denisovans.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Denisovans.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/a/af/Denisovans.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/a/af/Denisovans.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbWidth": 1600,
+   "thumbHeight": 2655,
+   "width": 866,
+   "height": 1437,
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Bioanthropologist1",
+   "credit": "Own work",
+   "_rank": 1
+  }
+ ]
+}

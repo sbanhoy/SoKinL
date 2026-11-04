@@ -1,0 +1,211 @@
+{
+  "department": "P3 — Sản phẩm, R&D & Vận hành",
+  "head_of_department": "Đức Long",
+  "generated_at": "2026-10-28T06:28:35.146Z",
+  "engine": "Local Deterministic Script Engine (0đ API token)",
+  "products_analyzed": 4,
+  "average_margin_pct": 52.6,
+  "total_hardware_skus": 11,
+  "products": [
+    {
+      "id": "hard-case",
+      "name": "Vali Chống Sốc Cơ Khí (Hard Case)",
+      "dept": "p3",
+      "sku": "SKU-HC-2026-01",
+      "dimensions_mm": {
+        "x": 260,
+        "y": 190,
+        "z": 95
+      },
+      "technology": "FDM (Fused Deposition Modeling)",
+      "material": "PETG Technical Grade",
+      "weight_grams": 450,
+      "print_time_hours": 12.5,
+      "power_kw": 0.28,
+      "post_processing_hours": 0.5,
+      "hardware": [
+        {
+          "item": "Chốt bản lề Inox 304",
+          "qty": 4,
+          "unit_cost": 6000
+        },
+        {
+          "item": "Khóa gài trợ lực",
+          "qty": 2,
+          "unit_cost": 15000
+        },
+        {
+          "item": "Gioăng silicon chống nước IP67",
+          "qty": 1,
+          "unit_cost": 25000
+        },
+        {
+          "item": "Mút xốp chống sốc cắt laser định hình",
+          "qty": 1,
+          "unit_cost": 45000
+        }
+      ],
+      "target_margin_pct": 45,
+      "cost_breakdown": {
+        "raw_material_vnd": 189000,
+        "hardware_bom_vnd": 124000,
+        "electricity_vnd": 12250,
+        "machine_depreciation_vnd": 150000,
+        "labor_and_qc_vnd": 25000,
+        "total_cogs_vnd": 500250
+      },
+      "pricing_strategy": {
+        "suggested_retail_price_vnd": 910000,
+        "gross_profit_vnd": 409750,
+        "actual_margin_pct": 45,
+        "b2b_batch_10_discount_10pct": 819000,
+        "b2b_batch_50_discount_20pct": 728000
+      }
+    },
+    {
+      "id": "tech-gadget",
+      "name": "Vỏ Thiết Bị IoT & Cảm Biến Thông Minh",
+      "dept": "p3",
+      "sku": "SKU-TG-2026-02",
+      "dimensions_mm": {
+        "x": 140,
+        "y": 90,
+        "z": 45
+      },
+      "technology": "FDM Precision",
+      "material": "PLA Tough V2",
+      "weight_grams": 125,
+      "print_time_hours": 4.2,
+      "power_kw": 0.18,
+      "post_processing_hours": 0.25,
+      "hardware": [
+        {
+          "item": "Tán ren đồng cấy nhiệt M3",
+          "qty": 4,
+          "unit_cost": 2500
+        },
+        {
+          "item": "Vít lục giác chìm Inox M3x12",
+          "qty": 4,
+          "unit_cost": 1500
+        },
+        {
+          "item": "Đệm chân cao su chống trượt",
+          "qty": 4,
+          "unit_cost": 2000
+        }
+      ],
+      "target_margin_pct": 50,
+      "cost_breakdown": {
+        "raw_material_vnd": 47500,
+        "hardware_bom_vnd": 24000,
+        "electricity_vnd": 2646,
+        "machine_depreciation_vnd": 50400,
+        "labor_and_qc_vnd": 12500,
+        "total_cogs_vnd": 137046
+      },
+      "pricing_strategy": {
+        "suggested_retail_price_vnd": 275000,
+        "gross_profit_vnd": 137954,
+        "actual_margin_pct": 50.2,
+        "b2b_batch_10_discount_10pct": 248000,
+        "b2b_batch_50_discount_20pct": 220000
+      }
+    },
+    {
+      "id": "cosmetic-bottle",
+      "name": "Chai Mỹ Phẩm Mẫu Cao Cấp Ergonomic",
+      "dept": "p3",
+      "sku": "SKU-CB-2026-03",
+      "dimensions_mm": {
+        "x": 65,
+        "y": 65,
+        "z": 175
+      },
+      "technology": "SLA / DLP Resin Photopolymer",
+      "material": "Resin Engineering Clear & White",
+      "weight_grams": 85,
+      "print_time_hours": 5.5,
+      "power_kw": 0.12,
+      "post_processing_hours": 0.75,
+      "hardware": [
+        {
+          "item": "Đầu bơm vòi xịt serum mạ kim loại",
+          "qty": 1,
+          "unit_cost": 18000
+        },
+        {
+          "item": "Dung dịch cồn IPA & dung môi rửa",
+          "qty": 1,
+          "unit_cost": 12000
+        }
+      ],
+      "target_margin_pct": 55,
+      "cost_breakdown": {
+        "raw_material_vnd": 63750,
+        "hardware_bom_vnd": 30000,
+        "electricity_vnd": 2310,
+        "machine_depreciation_vnd": 66000,
+        "labor_and_qc_vnd": 37500,
+        "total_cogs_vnd": 199560
+      },
+      "pricing_strategy": {
+        "suggested_retail_price_vnd": 445000,
+        "gross_profit_vnd": 245440,
+        "actual_margin_pct": 55.2,
+        "b2b_batch_10_discount_10pct": 401000,
+        "b2b_batch_50_discount_20pct": 356000
+      }
+    },
+    {
+      "id": "parametric-crystal",
+      "name": "Khối Tinh Thể Khúc Xạ Nghệ Thuật Tham Số",
+      "dept": "p3",
+      "sku": "SKU-PC-2026-04",
+      "dimensions_mm": {
+        "x": 80,
+        "y": 80,
+        "z": 120
+      },
+      "technology": "SLA High Precision 0.05mm",
+      "material": "Optical Clear Tough Resin",
+      "weight_grams": 110,
+      "print_time_hours": 6.8,
+      "power_kw": 0.12,
+      "post_processing_hours": 0.8,
+      "hardware": [
+        {
+          "item": "Đế gỗ óc chó tích hợp đèn LED RGB 5V",
+          "qty": 1,
+          "unit_cost": 45000
+        },
+        {
+          "item": "Chất phủ bóng bảo vệ UV Nano",
+          "qty": 1,
+          "unit_cost": 15000
+        }
+      ],
+      "target_margin_pct": 60,
+      "cost_breakdown": {
+        "raw_material_vnd": 82500,
+        "hardware_bom_vnd": 60000,
+        "electricity_vnd": 2856,
+        "machine_depreciation_vnd": 81600,
+        "labor_and_qc_vnd": 40000,
+        "total_cogs_vnd": 266956
+      },
+      "pricing_strategy": {
+        "suggested_retail_price_vnd": 665000,
+        "gross_profit_vnd": 398044,
+        "actual_margin_pct": 59.9,
+        "b2b_batch_10_discount_10pct": 599000,
+        "b2b_batch_50_discount_20pct": 532000
+      }
+    }
+  ],
+  "operational_recommendations": [
+    "Thiết lập hàng tồn kho tối thiểu cho tán ren đồng M3 và vít lục giác Inox để tối ưu thời gian giao hàng P3.",
+    "Đối với Vali Chống Sốc (PETG 450g), gom in theo lô 2 chiếc/máy để tiết kiệm 15% thời gian gia nhiệt bàn in.",
+    "Chai mỹ phẩm và Khối tinh thể SLA cần quy trình rửa cồn IPA 2 cấp để giảm hao mòn dung môi và tăng độ trong suốt bề mặt."
+  ]
+}

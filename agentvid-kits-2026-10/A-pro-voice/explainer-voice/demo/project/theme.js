@@ -1,0 +1,2 @@
+// Generated from theme.json by build-mini-skill.py.
+window.THEME = {"safeZoneDefault": "universal", "safeLayout": {"title": 150, "notes": 285, "gap": 16}, "titleImage": "assets/plank-sign.png", "poses": {"intro": "map", "outro": "cheer"}, "captionHighlight": "#a24d15", "intro": "notify", "transition": "sweep", "caption": "underline", "outro": "start", "sfx": {"file": "assets/audio/sfx-intro.m4a", "at": 0.2, "volume": 0.5}, "layout": "speaker"};

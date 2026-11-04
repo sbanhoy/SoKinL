@@ -1,0 +1,4 @@
+# run ultimate-probe-task__20261027-095037-89915
+# task .agents/qoder/tests/ultimate-probe-task.md
+# model=ultimate effort=high max_turns=80 timeout=600s risk=normal approved_by=lead start=2026-10-27T09:50:37+0700
+# cmd: qodercli -p <prompt trong prompt.md> -o json --permission-mode auto --max-turns 80 -m ultimate --reasoning-effort high --no-session-persistence

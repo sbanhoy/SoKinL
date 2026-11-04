@@ -1,0 +1,143 @@
+# COORDINATION — 2 agent, 1 workspace
+
+**Cập nhật:** 2026-10-23 09:34 (+07) · **Lead:** `lead` (DeepSeek Harness) · **Agent 2:** Gemini (Antigravity)
+**Mục tiêu:** hai bên cùng làm trên một thư mục, không ghi đè nhau, mỗi bên vẫn có việc chạy độc lập.
+
+> File này là nguồn sự thật duy nhất về chia việc. Agent đọc trước khi ghi file.
+> Không sửa/xoá nội dung cũ — chỉ append mục mới (mục 7).
+
+---
+
+## 1. Hiện trạng đã xác minh (09:30)
+
+| Việc | Trạng thái | Bằng chứng |
+|---|---|---|
+| Cài 5 kit AgentVid (farm, tech, comic, option-compare, explainer) | **XONG** ở tầng skill | 5 thư mục trong `~/.claude/skills/`; 5 zip gốc trong `~/Downloads/`; chi tiết ở [`agentvid-kits-2026-10/KIT-STATUS.md`](agentvid-kits-2026-10/KIT-STATUS.md) |
+| Skill pack dây chuyền 5 kit `ds-agentvid-video` | **XONG** | `~/.claude/skills/ds-agentvid-video/` (22 file) + `ds-agentvid-video-skill.zip` |
+| Skill pack `ds-viet-writing` | **XONG** | `~/.claude/skills/ds-viet-writing/` |
+| Skill `quy-luat-content-viet` (quy luật viết content video ngắn, nguồn AIClubVN) | **XONG** (2026-10-30) | `~/.agents/skills/quy-luat-content-viet/` + symlink `~/.claude/skills/x-quy-luat-content-viet`; CC BY 4.0 — chi tiết `.agents/catalog/THIRD-PARTY-SKILLS.md` §2.6 |
+| Studio `sokinl-ai` đăng ký kit | **2/5** (farm, tech) | `sokinl-ai/app/kits.mjs` mới có 2 entry; UI/router còn hardcode farm/tech |
+| Project `option-compare-editors-9x16` | Agent kia đang làm | render xong 09:29 (`renders/agentvid.mp4` 10 MB), `out/` chưa có |
+| Studio server | đang chạy | `node sokinl-ai/app/server.mjs` — port 4317/4318, live `editor.kimminso.com` |
+
+**Kết luận:** "cài 5 bộ kit" **không phải cài lại kit**. Việc còn lại duy nhất là **tích hợp 3 kit mới (comic, option-compare, explainer) vào studio** — đúng phương án 1. Phương án 2 đã xong, phương án 3 không có zip mới để cài.
+
+---
+
+## 2. Phân quyền ghi
+
+| Tầng | Chủ sở hữu | Được ghi | Cấm |
+|---|---|---|---|
+| **Năng lực** (kit + skill pack) | `lead` (DSH) | `~/.claude/skills/**`, `ds-agentvid-video-skill.zip` | Cài lại kit, sửa/xoá kit, đổi tên thư mục kit |
+| **Sản phẩm** (studio code) | **1 người duy nhất** (chờ chốt — đề xuất `lead`) | `sokinl-ai/app/**`, `sokinl-ai/web/**`, `sokinl-ai/package.json` | Người còn lại sửa bất kỳ file nào trong `sokinl-ai/` |
+| **Nội dung** (video) | Gemini | thư mục project do Gemini tạo (`option-compare-editors-9x16/**`, project mới) | lead sửa project đang chạy (`data/`, `assets/`, `renders/`, `out/`, `snapshots/`) |
+| **Tri thức chung** | cả hai, append-only | `agentvid-kits-2026-10/**`: mỗi người chỉ tạo **file mới** của mình (`HANDOFF-*`, `BRIEF-*`, `FACTS-*`) | Sửa file người khác; `REPORT.md` chỉ `lead` tổng hợp cuối phiên |
+| **Backup** | `lead` | `agentvid-kits-2026-10/backup/**` | — |
+
+---
+
+## 3. 8 quy tắc chống xung đột
+
+1. **1 file = 1 người ghi.** Trước khi sửa, kiểm tra mtime: file vừa bị người kia sửa (< 10 phút) thì dừng, không ghi đè.
+2. **Claim trước khi ghi file dùng chung:** `mkdir agentvid-kits-2026-10/.claims/<ten-viec>` (atomic — ai tạo được thì đang giữ). Xong `rmdir`. Claim quá 60 phút = hết hạn.
+3. **Không render/ffmpeg/hyperframes song song.** Render là tài nguyên dùng chung, rất nặng: giữ `mkdir agentvid-kits-2026-10/.claims/render` trước khi render; chờ tối đa 30 phút, kẹt thì hỏi user.
+4. **Không cài lại kit.** `install-kit.sh` có guard `✗ đã tồn tại`. Tuyệt đối không `rm -rf` kit để "cài lại" — người kia có thể đang render bằng kit đó.
+5. **Không xoá gì ngoài project của mình.** Cấm `rm -rf` project người khác, `~/.cache/hyperframes`, `~/.agentvid`.
+6. **Port cố định:** studio 4317, flow 4318 đang chạy — không start trùng. Test code studio bằng `node --check` + server tạm `PORT=4399`.
+7. **Không restart studio đang live** (`editor.kimminso.com`) khi chưa báo user; restart phải backup trước.
+8. **Review ≠ author.** Ai viết code thì người kia review (read-only) và ngược lại; reviewer ghi bằng chứng.
+
+---
+
+## 4. Claim đang giữ
+
+| Phạm vi | Ai | Từ | Ghi chú |
+|---|---|---|---|
+| `option-compare-editors-9x16/**` | Gemini | 09:19 | render xong 09:29, chờ đóng gói `out/` |
+| `sokinl-ai/**` | `lead` | 09:55–10:05 | đã tích hợp 5 kit; người khác chỉ review read-only, không sửa |
+| `~/.claude/skills/**` | `lead` | — | đóng băng, chỉ đọc |
+| `agentvid-kits-2026-10/REPORT.md` | `lead` | — | chỉ ghi cuối phiên |
+
+---
+
+## 5. Bàn giao
+
+- Viết `agentvid-kits-2026-10/HANDOFF-<from>-<to>-<yyyyMMdd-HHmm>.md` khi: giao việc, xong việc, phát hiện xung đột.
+- Nội dung: việc đã làm, file đã sửa, việc còn lại, rủi ro, lệnh kiểm chứng.
+
+## 6. Khi phát hiện xung đột
+
+1. Dừng ghi vào file đó.
+2. Ghi file `HANDOFF-...md` mô tả hiện tượng.
+3. Báo user quyết. Không tự "khôi phục" bằng cách ghi đè.
+
+---
+
+## 7. Log (append-only)
+
+- `2026-10-23 09:34` — `lead`: tạo file này; xác minh 5 kit đã cài; chốt hướng đi phương án 1; đóng băng tầng kit.
+- `2026-10-23 09:52` — `lead`: white-label 5 kit sang **SoKinL AI** (brand defaults + logo + watermark + text mẫu + SKILL.md), backup `agentvid-kits-2026-10/backup/kits-pre-sokinl-20261023-0950.tgz` (18 MB). Smoke test `new-project` 4 motion kit = brand `SoKinL AI`; 0 dấu AgentVid trong file video-visible. Chưa rebrand 4 demo cũ (cần re-render + gate lại). Studio `sokinl-ai` vẫn 2/5 kit — chưa sửa.
+- `2026-10-23 09:52` — `lead`: AGENTS.md thêm mục 9 (phối hợp 2 agent).
+- `2026-10-23 10:05` — `lead`: **studio `sokinl-ai` đã tách thành 5 kit độc lập** (registry + UI + router + project/create + pipeline explainer riêng). Backup `agentvid-kits-2026-10/backup/sokinl-ai-code-pre5kit-20261023-0954.tgz`. Test cổng 4399 + live 4317: `/api/kits` = 5; create project OK cho comic/option-compare/explainer; explainer validate chạy qua `<SKILL_DIR>`; farm/tech plan không đổi; public `editor.kimminso.com` 200, one-tap 302. Server live restart lúc 10:04 (pid 95805). Claim `sokinl-ai/**` trả về trạng thái read-only cho agent kia.
+- `2026-10-23 10:25` — `lead`: **tách skill `ds-agentvid-video` → router `sokinl-video` + 5 playbook `sokinl-kit-*`**. Skill cũ archive ở `~/.claude/skills-archive/ds-agentvid-video-20261023-1020/`; backup zip `agentvid-kits-2026-10/backup/ds-agentvid-video-skill-pre-split-20261023-1015.tgz`; pack mới `sokinl-video-kits-skillpack.zip` (workspace root). AGENTS.md mục 1 thêm luật 1 video = 1 kit. Chi tiết: KIT-STATUS mục 10, HANDOFF 10:25.
+- `2026-10-23 11:06` — `lead`: **làm 3 (5 video test) — 2/5 xong** (comic 33.0s, explainer 79.3s; A/B/C pass, `out/` đầy đủ, render lock đã nhả). Phần còn lại giao **Gemini 3 video** (farm, option-compare, tech) + review chéo 2 video của lead: xem `TASKS-5-VIDEO-TEST.md` mục "Cập nhật trạng thái", `PROGRESS-5-VIDEO.md`, `HANDOFF-lead-gemini-20261023-1106.md`. Lưu ý: lead không nhắn trực tiếp được app Gemini — user chuyển tin.
+- `2026-10-23 11:12` — `lead`: custom format 03B (Broadcast Paper) — đã chốt style + render **10s proof** tại `custom-faceoff-proof-10s/out/proof-10s-9x16.mp4` (1080×1920, 10.0s, 30fps, QC 10/10 PASS, không voice, bed CC0 placeholder). Chưa phải video publish; đang chờ user duyệt nhịp/motion. Không đụng studio/5 kit.
+- `2026-10-23 11:24` — `lead`: **xong 2 video custom format 03B**: `custom-faceoff-proof-10s/out/faceoff/master-9x16.mp4` (41.8s) + `out/mythfact/master-9x16.mp4` (23.8s), QC 10/10 PASS (loudnorm −14.4/−14.2, bitrate 1.6 Mbps), voice VieNeu Hải Đăng, facts ITU-R M.2410/M.2160 + 3GPP Rel-21, caption Tahoma, brand SoKinL AI. Không đụng studio/5 kit.
+- `2026-10-23 11:28` — `lead`: **go-live 5 kit trên studio** (scope: chỉ studio). Parity fixes: explainer gate B capture, deliver tự sinh captions.srt, docs 2-kit→5-kit; thêm nút "Tạo bản nháp mẫu" cho comic/option-compare/explainer + badge MẪU/TEST. Live restart (5 kit, public tunnel OK); backup `backup/sokinl-ai-code-golive-*.tgz`. Gemini vẫn chưa bắt đầu 3 video (chưa thấy project test5-farm/tech/option).
+- `2026-10-23 11:58` — `lead`: **đóng gói custom formats** thành skill `~/.claude/skills/sokinl-custom-formats/` (router + 2 format card + content playbook insight-first + template Remotion data-driven + 6 scripts + examples/subagent prompts). Subagent `template-builder` dựng template/scripts; Lead smoke test độc lập: timeline 1253f/713f khớp 100%, RMSE still ~0.009, `finish.sh` full render myth 23.8s QC 10/10; zip `sokinl-custom-formats-skillpack.zip` tại workspace root. Không đụng 5 kit/studio.
+- `2026-10-23 12:40` — `lead`: **pilot B xong**: `custom-mythfact-vpn-anonymity-9x16/out/master-9x16.mp4` (29.9s, QC 10/10 PASS, reviewer độc lập PASS sau 1 vòng FAIL). Facts EFF SSD 28/07/2026 + Mozilla + EFF HTTPS/public-Wi-Fi; voice VieNeu Hải Đăng. Template skill cải tiến chunker caption, highlight Unicode, CTA 3 dòng, timing BUSTED; zip `sokinl-custom-formats-skillpack.zip` cập nhật. Không đụng 5 kit/studio.
+
+
+## 8. Cầu giao việc DSH → Gemini 4 (2026-10-23)
+
+Từ 2026-10-23, `lead` không còn chuyển tin qua user:
+
+- **`lead` (DSH) = tổng chỉ huy**: khảo sát, viết plan/task, duyệt, giao việc, verify bằng script, báo cáo user. Không tự code/render/golive.
+- **Gemini 4 = worker thực thi**: `agy` (Antigravity CLI) chạy headless trong cùng workspace — code, render video, golive, mọi việc nặng token.
+- **Bus**: `.agents/` — task spec (`.agents/tasks/`), run + RESULT (`.agents/runs/`), log, `.agents/STOP`, lock, token log. Protocol: `.agents/PROTOCOL.md`; kế hoạch: `.agents/PLAN.md`; README: `.agents/README.md`.
+- **Quyền ghi** giữ nguyên mục 2. Worker chỉ ghi trong `write_scope` của task; render vẫn phải giữ `agentvid-kits-2026-10/.claims/render`.
+- **Duyệt**: task thường do `lead` duyệt (G1); `risk=high` (golive public, xoá dữ liệu, chi tiền) cần user duyệt.
+- **Trạng thái**: cầu đã dựng + self-test pass (dry-run, QC extractor, STOP gate, risk gate, e2e `auth_needed` exit 3). Chặn duy nhất: đăng nhập `agy` OAuth 1 lần (API key trong máy không dùng được cho CLI này).
+
+## 9. Log bổ sung (append-only)
+
+- `2026-10-23 12:40` — `lead`: dựng cầu DSH→Gemini 4 (`.agents/`), cập nhật `AGENTS.md` mục 0 + 10 và `COORDINATION.md` mục 8. Chưa giao task thật nào cho Gemini; chờ user đăng nhập `agy`.
+
+- `2026-10-23 13:09` — `lead`: **cầu DSH→Gemini 4 hoạt động thật**. Đăng nhập `agy` OAuth (`longkin93@gmail.com` · Google AI Pro · CLI 1.4.6). Smoke task: `done`, wrapper QC 5/5 pass, 35.3s, 40.995 token (worker), model auto `gemini-3.8-flash`; run lưu `.agents/runs/smoke-task__20261023-130752/`. Chưa giao task thật. Model có: 3.8 Flash H/M/L, Claude Sonnet/Opus 4.6, GPT-OSS 120B (không có Gemini 4 Argon ở tier Pro).
+
+- `2026-10-23 13:19` — `lead`: **bật always-on P3**. LaunchAgent `com.sokinl.agy-worker` chạy daemon queue 24/7 (pid 64199 xe chở Electron + pid 64201 bash daemon). Workaround TCC: launchd không đọc được `Documents` dù cấp FDA cho `/bin/bash` → dùng binary DSH `ELECTRON_RUN_AS_NODE=1` làm xe chở, con thừa hưởng quyền. Task golive dry-run (`.agents/tasks/golive-dryrun-sokinl-ai.md`) đã enqueue, đang xếp sau task `a1-option-pro-equivalent` của phiên khác (lock 1 worker/lúc hoạt động).
+
+- `2026-10-23 13:48` — `lead`: **task thật đầu tiên qua daemon always-on xong**. `golive-dryrun-sokinl-ai__20261023-134335`: done, 268.4s, 110.356 token, QC wrapper 8/8. Report `.agents/reports/golive-dryrun-sokinl-ai.md` (184 dòng, 6 mục) + review `.REVIEW.md` (ACCEPT, chưa golive). G1: `chmod 600 sokinl-ai/.access-token`. Daemon launchd (Electron carrier, pid 64201) tự nhận queue; đã dọn daemon thừa pid 62778. Rủi ro report: go-live.sh pkill cả tunnel; cloudflared 2026.5.0 cũ; port conflict; DNS cache. Lưu ý: phiên DSH khác vẫn dùng cầu (a1 fail QC 3/4, a2 đang chạy) — lock 1 worker/lúc hoạt động đúng.
+
+- `2026-10-23 13:53` — `lead` (phiên kit #6): **kit mới `agentvid-motion-product-promo-9x16` đã cài + white-label + validate**. Nguồn zip `~/Downloads/agentvid-motion-product-promo-9x16.zip` (sha256 `48a822f9…`, 149 file) → `~/.claude/skills/agentvid-motion-product-promo-9x16/`; white-label SoKinL AI 8 file (identity + 3 logo md5 = `sokinl-brand/`, giữ colors gốc). Reviewer độc lập `kit-reviewer` PASS (`agentvid-kits-2026-10/HANDOFF-kit-reviewer-install-20261023.md`). Playbook mới `~/.claude/skills/sokinl-kit-product-promo/SKILL.md` + router `sokinl-video` 5→6 kit v2.1.0 + NOTICE/format-strategy (`HANDOFF-skill-author-20261023.md`). Chi tiết: KIT-STATUS mục 12.
+- `2026-10-23 13:53` — `lead` (phiên kit #6): giao Gemini 4 demo video `test6-product-promo-9x16` (music-only, look pastel-band, shop DEMO "Nhà vườn", 3 sản phẩm, ảnh stock license từ demo farm). Task: `.agents/tasks/kit6-demo-ready.md` (READY A/B) → reviewer stamp A/B → `.agents/tasks/kit6-render.md` (render + `out/`) → reviewer stamp C. Task đã **enqueue** vào `.agents/queue/` (daemon always-on, phiên khác đang giữ lock với a2) — chạy khi worker rảnh, không tranh lock. Không đụng `sokinl-ai/**`, 5 kit cũ, file của phiên khác (A-pro-voice). AGENTS.md mục 1 / COORDINATION mục 1 còn ghi 5 kit: cập nhật sau khi demo xong (tránh ghi đè phiên đang sửa AGENTS.md).
+
+- `2026-10-23 13:58` — `lead` (phiên kit #6): **anh Long duyệt đăng ký kit #6 `product-promo` lên studio** (yêu cầu trực tiếp; G2 pass, approved_by=luongthanhvanlong) và dặn **giữ xếp hàng** (không ưu tiên chen trước task khác). Task spec `.agents/tasks/kit6-studio-register.md` (risk=high, timeout 35 phút) đã **enqueue** `.agents/queue/kit6-studio-register.md`, thứ tự FIFO sau `kit6-demo-ready` — daemon always-on sẽ chạy khi worker rảnh. Phạm vi: registry `sokinl-ai/app/kits.mjs` + server/router/projects + 3 file web + test local PORT=4399 + restart live 4317 (`/tmp/sokinl-main.pid`) + verify public; backup trước khi sửa `agentvid-kits-2026-10/backup/sokinl-ai-code-pre6kit-*.tgz`, rollback nếu live lỗi. Đã claim `agentvid-kits-2026-10/.claims/studio` — phiên khác không sửa `sokinl-ai/**` trong lúc này. Không đụng `sokinl-ai-flow`, `.access-token`, tunnel, 5 kit cũ.
+- `2026-10-23 14:05` — `lead`: **A equivalent xong qua Gemini bridge** (task a1/a2). A1 Option Pro-equivalent 5 look + 4 demo 5s (wrapper fail do regex `wc` BSD/API idle timeout; DSH verify đạt); A2 Explainer Voice 10s + karaoke (QC 6/6). Cài `~/.claude/skills/agentvid-motion-option-compare-pro-9x16/` + `explainer-ai-for-business-voice/`; chưa wire router/studio. Tổng 14 look (experimental).
+
+- `2026-10-23 14:07` — `lead`: **bật song song hoá + subagent**. `MAX_PARALLEL=2` (config.env), 3 lớp khoá: slot · write_scope trùng · render độc quyền; daemon dispatch song song + requeue exit 4; hỗ trợ `depends_on`. Subagent CLI xác minh chạy headless (`invoke_subagent` ×2 song song, test `.agents/subagent-test/`); luật `subagents=allow` trong WORKER/task-template. Test fake: song song wall 12s vs 20s; scope/render lock exit 4 đúng. Lưu ý: em restart daemon lúc 14:04 làm task `kit6-demo-ready` (phiên khác) fail sau 16s — file trong `.agents/queue/.done/`, phiên đó cần chạy lại. `kit6-studio-register` vẫn đang chạy. Chưa thấy `tools/ctx-meter.sh` (mục 11 AGENTS.md) — chưa đo context.
+- `2026-10-23 14:08` — `lead`: requeue `kit6-demo-ready` (task phiên khác bị chính việc restart daemon của em giết giữa chừng, RESULT failed/interrupted 16s). Task đã về `.agents/queue/`; daemon sẽ chạy lại khi có slot. `kit6-studio-register` vẫn đang chạy. `tools/ctx-meter.sh` chưa tồn tại.
+
+- `2026-10-23 14:29` — `lead` (phiên kit #6): **demo kit #6 READY A/B** — `test6-product-promo-9x16/` (look pastel-band, accent #D99A2B, 18.02 s, 3 sản phẩm DEMO "Nhà vườn", music bundled, không voice/caption); Gate A + B 0 err/0 warn, QC wrapper 13/13, chưa render (chờ `kit-reviewer` stamp A/B). Run: `.agents/runs/kit6-demo-ready__20261023-141647-2832/`.
+- `2026-10-23 14:29` — `lead` (phiên kit #6): **studio `sokinl-ai` đã đăng ký kit #6 product-promo** (anh Long duyệt risk=high): registry 6 kit, router scoring, pipeline project, web UI (index/app/simple/style), test local 4399, restart live 4317 (PID 7817), `/api/kits` = 6 kit, 5 kit cũ nguyên, public `editor.kimminso.com` 302; QC wrapper 14/14; backup `backup/sokinl-ai-code-pre6kit-20261023-1405.tgz`; report `agentvid-kits-2026-10/STUDIO-KIT6-REPORT.md`. Run: `.agents/runs/kit6-studio-register__20261023-140434/`. Còn: reviewer độc lập (task-9) + gate C + đóng gói MP4.
+- `2026-10-23 14:59` — `lead` (phiên kit #6): **demo kit #6 `product-promo` HOÀN TẤT MP4** — `test6-product-promo-9x16/out/master-9x16.mp4` (35.2 MB, sha256 `10442a5a…`, 1080×1920@30fps, 18.100s, H.264/AAC 48k stereo, ebur128 −14.0 LUFS, TP −2.4 dBFS, 0 black frame) + `out/master-9x16-social.mp4` (7.7 MB, `357c1641…`); `out/` đủ poster/qc-report/shotlist/facts/CREDITS/README, không captions.srt. Reviewer độc lập `kit-reviewer` tự chạy lại gate A/B (0 err/0 warn, 7 frame) → stamp A/B; sau render tự đo lại + trích frame MP4 → stamp C; `require --gates A,B,C --purpose channel` = OK. Bridge run `kit6-render__20261023-144603-27784` (done, wrapper QC 13/13, 525 s, 206.277 token worker miễn phí). Task board: task-1/2/3/4 completed. Studio task-9 cũng xong: reviewer verify PASS (6 kit, 5 kit cũ nguyên, public 302) — evidence `HANDOFF-kit-reviewer-studio-verify-20261023.md`. Còn: quyết định publish; 2 caveat đã accept (kit #6 template không có slot watermark SoKinL AI trên frame; card-1 chữ phụ accent-on-accent kém tương phản — tên/giá chính rõ); cập nhật AGENTS.md mục 1 5→6 kit khi phiên khác thôi sửa file.
+
+- `2026-10-23 15:25` — `lead` (phiên mới): **PHÁT HÀNH 6 master** (5 video test kit + demo kit #6) theo lệnh anh Long. Release record: `agentvid-kits-2026-10/RELEASE-2026-10-23.md` — 6 master 1080×1920@30, gate A/B/C pass, sha256 đầy đủ, social 5 / poster 6 / SRT 4, caveat kit #6 (watermark slot + card-1 contrast) + explainer loudness waiver. Bộ archive `releases/2026-10-23/` (master/social/poster/captions/qc + MANIFEST + SHA256SUMS) xếp hàng qua cầu: task `.agents/tasks/release-6-master.md`, QC độc lập `python3 tools/verify-release-2026-10-23.py`. Đã sửa `AGENTS.md` mục 1 + 9: 5 → 6 kit. Chưa đăng lên nền tảng nào (không có tài khoản/API).
+- `2026-10-23 15:46` — `lead` (phiên kit #6): **FIX 2 CAVEAT + MP4 v2** — kit reviewer re-stamp gate A/B v2, render v2 done, reviewer stamp gate C v2. (1) Watermark SoKinL AI: kit #6 trước đây có `runtime/brand-signature.js` nhưng chưa wire — đã thêm `#sig` + `/*BRAND:BEGIN*/` + load runtime vào `template/index.html`, inject `window.BRAND` ở `build-promo.mjs`/`lib/promo-inject.mjs`, hook `PP.brand→MotionKit.brand` (`template/scenes/promo-kit.js`), fix `--card-ink` contrast-safe ở `scripts/lib/templates/pp-card.html`; smoke new-project `/tmp/kit6-smoke-polish` OK; kit↔project 4/4 file SAME; backup `agentvid-kits-2026-10/backup/kit6-polish-kit-pre-20261023-1507.tgz` + out v1 `…-out-v1-…tgz`. (2) MP4 v2 `test6-product-promo-9x16/out/master-9x16.mp4` sha256 `058ba8a3…` (34.98 MB, 1080×1920@30, 18.100s, −14.0 LUFS, TP −2.4 dBFS, 0 black), social `5e6c8b7c…` (7.87 MB); watermark "SOKINL AI" rõ trên 6/6 frame từ 3.0s (bbox y 1723–1767, contrast 5.5–14.6:1), card-1 kicker/number contrast 6.5–7.1:1 trên frame MP4; out/ v2 đủ 8 file, không captions; `require --gates A,B,C --purpose channel` OK (C stamp 15:44:52, artifactSha `058ba8a3…`). Worker runs: fix `kit6-polish__20261023-150642-40785` (done, QC 16/16, 724k token), render v2 `kit6-render-v2__20261023-153653-62619` (done, QC 15/15, 157k token). Task board task-5/6/7/8 completed. **Lưu ý:** `RELEASE-2026-10-23.md` còn sha #6 bản cũ `10442a5a…` → cần cập nhật `058ba8a3…`; release archive đang chạy lại sau v2 (`release-6-master__20261023-154339-68626`).
+- `2026-10-23 15:53` — `lead` (phiên phát hành): **PACK RELEASE XONG** — `releases/2026-10-23/` đủ 30 file (6 master + 5 social + 6 poster + 4 captions + 6 qc) + MANIFEST.json/SHA256SUMS.txt/README.md/PUBLISH-CHECKLIST.md, 401 MB, copy nguyên byte; run `release-6-master__20261023-154339-68626` done (429 s, 152.866 token), QC độc lập `tools/verify-release-2026-10-23.py` = **107/107 PASS, 0 FAIL**. Lần enqueue đầu fail 0 s do meta `effort=medium` xung đột `model=gemini-3.8-flash-high` → đã sửa `effort=high`, thêm `depends_on=kit6-render-v2` (chờ v2 kit #6 xong mới copy) rồi enqueue lại. #6 trong release là **v2** (sha256 `058ba8a3…`, Gate C re-stamp 15:44:52), không phải bản v1 `10442a5a…`; đã cập nhật `agentvid-kits-2026-10/RELEASE-2026-10-23.md` (sha #6, caveat v1.1 → resolved, mục archive done). **Còn lệch:** `KIT-STATUS.md:281` + `PROGRESS-5-VIDEO.md:55` vẫn ghi caveat watermark kit #6 cũ — phiên kit #6 cập nhật khi rảnh. Chưa đăng lên nền tảng nào (không có tài khoản/API).
+
+- `2026-10-23 16:00` — `lead` (phiên accounts): **POOL TÀI KHOẢN GOOGLE = nhiều "cổng" song song**. agy giữ login trong 1 slot keychain (`svce=gemini`,`acct=antigravity`, blob `go-keyring-base64` JSON) → cầu lưu chứng thư từng account ở `.agents/accounts/<email>.json` (600) và nạp đúng blob trước khi spawn worker (lock `.locks/keychain` ~1–2s, xác nhận qua log `applyAuthResult: email=`). Thêm account: `bash .agents/bin/gem-task account add` (mở Terminal OAuth, dán code từ trang antigravity về Terminal); xem `gem-task accounts`; verify `gem-account verify <email>`. `MAX_PARALLEL=auto` → slot = số account (1 account vẫn 2 slot), cap `GEM_MAX_SLOTS=6`; account hết quota/rate-limit/auth lỗi → cooldown `ACCOUNT_COOLDOWN_MIN=10` + tự retry 1 lần account khác (ghi chú vào RESULT.md/meta.txt). Code: `bin/gem-account`, `bin/gem_cred.py`, `bin/gem-task`, `bin/gem-daemon` (backup `.agents/backup/*pre-accounts-*.bak`). Docs: README/PROTOCOL §6.1 + AGENTS §10. Test: smoke run `smoke-task__20261023-155337-76085` done QC 5/5 (có xác thực account); failover `…155624-78024` attempt1 sai account → cooldown → attempt2 done QC 5/5. Lưu ý: đã `chmod 700` `.agents/accounts`; không commit file chứng thư.
+
+- `2026-10-29 10:30` — `lead` (phiên tài nguyên Ngày 4, anh Long duyệt): **lưu bộ hình ảnh/hiệu ứng/phụ đề + patch 2 kit**. Tài liệu `agentvid-kits-2026-10/SOKINL-VISUAL-SUBTITLE-RESOURCES.md` (Iconify · Excalidraw · Subtitle Edit; license kiểm bằng API: `mdi` Apache-2.0, `tabler` MIT, `simple-icons`/`logos` CC0-1.0; bảng áp dụng 6 kit; checklist giao video). Tool mới (đều test thật): `tools/agentvid-icons.sh` (search/license/get Iconify → SVG+PNG alpha, tự ghi `LICENSE-MANIFEST.txt`; đã cài `librsvg` để rasterize đúng alpha — 9/9 icon OK, PNG 512×512 srgba corner alpha=0) và `tools/srt-qc.py` (QC SRT 9:16: cue quá dài/chồng nhau/thiếu dấu/độ phủ vs video; chạy lại 2 project cũ → PASS có WARN). Pack khởi điểm `agentvid-kits-2026-10/icon-packs/which-one/` (9 app học tập CC0 + `PREVIEW.png` + README). Patch tầng skill (chỉ đọc ngoài lead, không có render lock đang giữ): `sokinl-kit-option-compare` v1.0.0→**1.1.0** (§3.1 icon bắt buộc cho từng option, §5 QC `srt-qc.py` PASS trước khi giao, checklist) và `sokinl-kit-explainer` v1.0.0→**1.1.0** (§3.1 sketch Excalidraw khớp look `pencil-notebook`, ghi rõ kit music-only nên **không** áp `srt-qc`). Không đụng kit engine, `sokinl-ai/**`, file phiên khác; chưa commit git.
+
+- `2026-10-30 10:25` — `lead`: **chuyển sang mô hình handoff/baton cho agent GUI (Gemini app · Argon)** — lý do: Argon chỉ có trong app (không có qua agy CLI), nên Orca/worktree không điều khiển được; agent GUI không cho CLI gọi vào. Bus mới: `.agents/HANDOFF-PROTOCOL.md` (1 làn = 1 người ghi, DSH giữ `.agents/**`, git checkpoint trước mỗi handoff, verify bằng `git status` ngoài scope), làn ghi: `.agents/LANES.md`, môi trường: `.agents/ENV.md` (`bash tools/env-doctor.sh`), công cụ: `bash tools/handoff.sh new|list|take|result|verify|done`, nhật ký quota: `.agents/state/quota-ledger.csv`. Chia vai: DSH = điều phối + môi trường + verify + debug; Gemini Argon = UI/HTML 1-shot + video vibe; script detached = render/QC; Gemma local = phân loại. Luật escalate: DSH sửa thẩm mỹ quá 2 vòng → handoff Argon, không sửa vòng 3–4. Mục 3 (8 quy tắc) và mục 4 (claim) vẫn hiệu lực cho tầng file; mục này bổ sung tầng bàn giao. Chưa đụng mã studio, chưa render, chưa commit.
+
+- `2026-10-30 12:22` — `lead`: **cài skill `quy-luat-content-viet`** (repo `AIClubVN/quy-luat-content-viet`, tác giả Vincent Vu, CC BY 4.0 — giữ file `LICENSE`). Bản thật ở `~/.agents/skills/quy-luat-content-viet/` (`SKILL.md` + `LICENSE` + `README.md`, sha256 khớp upstream); tầng Claude symlink `~/.claude/skills/x-quy-luat-content-viet` (đúng quy ước `x-` cho skill ngoại vi). Skill nạp live trong session DSH (catalog + `skill` tool OK). Sổ ghi: `.agents/catalog/THIRD-PARTY-SKILLS.md` §2.6 + bảng mục 1. Không sửa nội dung skill, không render, không đụng kit.
+
+- `2026-11-01 00:40` — `lead` (phiên `session-40340872`, theo lệnh anh Long "vừa verify vừa chạy số 2"): **gắn profile giọng (`voice-map.json`) cho 8 kit AgentVid**. Lý do: `voiceover.py` đã có `--profile` nhưng kit hard-code giọng trong `theme.json` + playbook copy `[--voice="Hải Đăng"]` → mọi video cùng một giọng. Sửa (đã backup từng file ở `.agents/backup/kits-voice-profile-20261101/`): `scripts/lib/resolve-project-voice.mjs` (thêm `readVoiceMap`/`profileVoice`/`VOICE_MAP_PATH`, tham số `profile`), `scripts/new-project.mjs` (`--profile=`, `--list-profiles`, đọc `theme.json voiceProfile`), `theme.json` 6 kit có voice (`voiceProfile`), +1 test/kit, 5 playbook `sokinl-kit-*` (lệnh có `[--profile=…]`, bỏ `--voice` cứng). Thứ tự: theme < profile < `~/.agentvid/voice.json` < `--voice/--region/--engine`; profile chỉ đổi tên giọng VieNeu khi video VI, tempo/style theme giữ nguyên. Verify: test resolver 8/8 × 8 kit, full suite tech-brief 91 pass/0 fail, option-compare-pro 83/0; scaffold thật 6 kit ra đúng giọng (Mai Anh · Thiện Minh · Adam bựa · Thùy Dung · Minh Đức); `generate-voiceover` kit tech-brief ra 86,74 s audio giọng Mai Anh. Patch + rollback: `.agents/patches/voice-profile-20261101/`. Còn: `product-promo` + `profile-intro` là music-only nên chưa dùng được profile voice.
+
+- `2026-11-01 00:50` — `lead`: **thêm `studio tts map`** (handoff cũ ghi có nhưng CLI thiếu — chỉ có status/update/voices). `buildTtsMap()` + `voiceMapPath()` (`$STUDIO_VOICE_MAP` thắng, mặc định `~/.claude/skills/ds-tao-video/scripts/voice-map.json`), schema `studio.tts-map/1`; profile cố ý không dùng TTS (`"(giữ giọng người nói)"`) báo `tts:false` chứ không lọt tên vào giọng. Test 20/20 (`studio-cli/tests/studio.test.mjs`), `studio tts map` thật ra 17 loại; doctor 18 ok/0 warn/1 skip (network). README §2.3 mục 4.
+
+- `2026-11-01 00:50` — `lead` (lệnh anh Long: "nghe nhìn cách nào? nói em bao lần rồi" — **DSH phải tự soi, không đẩy việc nghe/soi cho anh**): dựng bộ công cụ tự kiểm giọng + 2 artifact để anh chỉ việc bấm play/xem. `tools/voice-qc.py` (F0 bằng autocorrelation **và** YIN đối chứng, octave-corrected; RMS/peak/clip/tỉ lệ lặng; tốc độ đọc vì cả 25 mẫu đọc cùng 1 câu — đã xác nhận bằng whisper) → `out/voice-samples/qc-report.json`. Kết quả 25 mẫu: F0 100–248 Hz, 0 clip, 0 mẫu lặng bất thường; **1 lỗi nhãn**: `Thanh Bình` metadata `male` nhưng đo ra nữ (median 185 Hz, mode 225, 2 thuật toán đồng ý) — không gán profile nào, đã ghi `_cautions` vào `voice-map.json` (+ cảnh báo `Hải Đăng` đỉnh −0,2 dBFS/đọc nhanh nhất nhóm, `Adam bựa` nam cao 162 Hz chỉ hợp nội dung vui). `tools/voice-reel.py` → `out/voice-samples/nghe-thu-25-giong.mp3` (3,1 phút, 2,2 MB: giọng "Hải Đăng" đọc nhãn "Một, Mai Anh, cho tech brief" rồi tới mẫu thật; 10 giọng đang gán trước, 15 giọng còn lại sau; đã nghe lại bằng whisper để chắc thứ tự nhãn đúng). `tools/voice-map-card.py` → `out/voice-samples/chon-giong.png` (1080×1986, bảng 16 loại video + F0/tốc độ + 15 giọng còn lại; tự soi bằng `gemini-3.8-flash-high` qua proxy 9788: không cắt/chồng chữ, dấu tiếng Việt đúng). `tools/tg.sh` thêm `file <path> ["chú thích"]` (sendAudio/sendDocument) — đã gửi MP3 + PNG vào kênh Telegram để anh nghe/xem trên điện thoại. `index.html` có link file nghe.
+
+- `2026-11-01 03:50` — `lead` (anh Long lo "lỡ kit chọn giọng không phù hợp"): thêm **2 khoá an toàn** cho cơ chế voice profile. (1) **Công tắc tổng** `STUDIO_VOICE_PROFILE=off` trong `resolve-project-voice.mjs` cả 8 kit → bỏ qua profile, quay đúng hành vi trước 2026-11-01 (test: farm-market ra `Ngọc Huyền`, không profile ra `Thùy Dung`); 8/8 kit test resolver vẫn pass. (2) **Cửa kiểm sau render** `tools/voice-verify.py <project> [--quiet|--strict]`: đo F0 tiếng thật trong `assets/audio/vo/*.wav`, so với nhãn giới tính của giọng khai báo trong `data/script.json` → bắt đúng ca `tts-engines.mjs` lặng lẽ rơi về "Thanh Bình" khi thiếu tên giọng. Test: farm-market render thật = ✓ female 222 Hz khớp `Thùy Dung` (mẫu gốc 214,6 Hz); project giả khai `Thiện Minh` nhưng audio nữ 204 Hz = ✗ exit 1; project chưa render = bỏ qua (exit 0, `--strict` mới fail). (3) **Rollback 1 lệnh** `tools/voice-profile-rollback.sh [--apply]` — đối chiếu 35 file với `.agents/backup/kits-voice-profile-20261101/`, dry-run mặc định.

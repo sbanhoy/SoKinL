@@ -1,0 +1,23 @@
+{
+  "composition": "Longform",
+  "output": "render/raw/ch1.mp4",
+  "frames": 2099,
+  "startFrame": 1310,
+  "endFrame": 3408,
+  "elapsedSec": 156.19,
+  "fps": 13.439,
+  "log": "render/logs/ch1.log",
+  "mode": "real",
+  "probe": {
+    "file": "render/raw/ch1.mp4",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "frames": 2099,
+    "durationSec": 69.966667,
+    "codec": "h264",
+    "sizeBytes": 26811392
+  },
+  "issues": [],
+  "renderedAt": "2026-10-27T06:40:17.613Z"
+}

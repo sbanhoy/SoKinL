@@ -1,0 +1,165 @@
+{
+  "take": "assets/audio/voice/take.wav",
+  "model": "small",
+  "windowSec": {
+    "pre": 0.25,
+    "post": 0.95
+  },
+  "toleranceMs": 300,
+  "segments": [
+    "ch1",
+    "ch4",
+    "ch7"
+  ],
+  "tests": 12,
+  "hits": 10,
+  "hitPct": 83.3,
+  "normalWords": {
+    "tests": 9,
+    "hits": 8,
+    "hitPct": 88.9
+  },
+  "numberWords": {
+    "tests": 3,
+    "hits": 2,
+    "hitPct": 66.7
+  },
+  "meanAbsOffsetMs": 160.0,
+  "maxAbsOffsetMs": 250.0,
+  "rows": [
+    {
+      "seg": "ch1",
+      "word": "và",
+      "number": false,
+      "captionStartSec": 92.107,
+      "takeSec": 62.493,
+      "heard": "và",
+      "hit": true,
+      "offsetMs": -250,
+      "inferSeconds": 1.42
+    },
+    {
+      "seg": "ch1",
+      "word": "xương",
+      "number": false,
+      "captionStartSec": 76.187,
+      "takeSec": 46.573,
+      "heard": "Đầu xương",
+      "hit": true,
+      "offsetMs": -150,
+      "inferSeconds": 1.45
+    },
+    {
+      "seg": "ch1",
+      "word": "vì",
+      "number": false,
+      "captionStartSec": 66.767,
+      "takeSec": 37.153,
+      "heard": "Vì",
+      "hit": true,
+      "offsetMs": -250,
+      "inferSeconds": 1.41
+    },
+    {
+      "seg": "ch1",
+      "word": "một",
+      "number": true,
+      "captionStartSec": 67.007,
+      "takeSec": 37.393,
+      "heard": "vì một",
+      "hit": true,
+      "offsetMs": -70,
+      "inferSeconds": 1.41
+    },
+    {
+      "seg": "ch4",
+      "word": "chúng",
+      "number": false,
+      "captionStartSec": 300.907,
+      "takeSec": 265.289,
+      "heard": "của chúng",
+      "hit": true,
+      "offsetMs": -150,
+      "inferSeconds": 1.32
+    },
+    {
+      "seg": "ch4",
+      "word": "của",
+      "number": false,
+      "captionStartSec": 311.867,
+      "takeSec": 276.249,
+      "heard": "A của",
+      "hit": true,
+      "offsetMs": 50,
+      "inferSeconds": 1.33
+    },
+    {
+      "seg": "ch4",
+      "word": "gần",
+      "number": false,
+      "captionStartSec": 300.067,
+      "takeSec": 264.449,
+      "heard": "họ gần",
+      "hit": true,
+      "offsetMs": -130,
+      "inferSeconds": 1.38
+    },
+    {
+      "seg": "ch4",
+      "word": "năm",
+      "number": true,
+      "captionStartSec": 260.067,
+      "takeSec": 224.449,
+      "heard": "Năm",
+      "hit": true,
+      "offsetMs": 230,
+      "inferSeconds": 1.35
+    },
+    {
+      "seg": "ch7",
+      "word": "giỏ",
+      "number": false,
+      "captionStartSec": 508.16,
+      "takeSec": 466.541,
+      "heard": "Mấy dõi lúa, mấy...",
+      "hit": false,
+      "offsetMs": null,
+      "inferSeconds": 1.46
+    },
+    {
+      "seg": "ch7",
+      "word": "ở",
+      "number": false,
+      "captionStartSec": 503.08,
+      "takeSec": 461.461,
+      "heard": "Ở",
+      "hit": true,
+      "offsetMs": -250,
+      "inferSeconds": 1.35
+    },
+    {
+      "seg": "ch7",
+      "word": "bắt",
+      "number": false,
+      "captionStartSec": 514.82,
+      "takeSec": 473.201,
+      "heard": "Mấy bắt",
+      "hit": true,
+      "offsetMs": -70,
+      "inferSeconds": 5.01
+    },
+    {
+      "seg": "ch7",
+      "word": "trăm",
+      "number": true,
+      "captionStartSec": 526.307,
+      "takeSec": 484.688,
+      "heard": "22.",
+      "hit": false,
+      "offsetMs": null,
+      "inferSeconds": 3.44
+    }
+  ],
+  "wallSeconds": 23.4,
+  "generatedAt": "2026-10-27T13:32:11+0700"
+}

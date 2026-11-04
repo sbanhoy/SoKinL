@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SoKinL Studio — Bước 1: Chọn Kit Video</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card-bg: #141b26;
+      --accent: #00ffcc;
+      --accent-orange: #ff7a1a;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #233044;
+      --border-active: #00ffcc;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 48px 36px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 40px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .logo-badge {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--accent-orange), #ff4500);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 24px;
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(255, 122, 26, 0.4);
+    }
+    .brand-title {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    .brand-sub {
+      font-size: 16px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .stepper {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .step-pill {
+      flex: 1;
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-muted);
+    }
+    .step-pill.active {
+      background: rgba(0, 255, 204, 0.1);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .step-pill.active .step-num {
+      background: var(--accent);
+      color: #000;
+    }
+    .hero-title {
+      font-size: 52px;
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+    .hero-desc {
+      font-size: 24px;
+      color: var(--text-muted);
+      margin-bottom: 48px;
+    }
+    .kit-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+    .kit-card {
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+    .kit-card.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 30px rgba(0, 255, 204, 0.25);
+      background: linear-gradient(180deg, rgba(0, 255, 204, 0.06), var(--card-bg));
+    }
+    .kit-info {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .kit-name {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .badge {
+      font-size: 14px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: var(--accent);
+      color: #000;
+      text-transform: uppercase;
+    }
+    .kit-sub {
+      font-size: 20px;
+      color: var(--text-muted);
+    }
+    .kit-tag {
+      font-size: 16px;
+      color: var(--accent-orange);
+      font-weight: 600;
+    }
+    .check-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 900;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo-badge">S</div>
+      <div>
+        <div class="brand-title">SoKinL Studio</div>
+        <div class="brand-sub">Hệ Thống Sản Xuất Video Tự Động</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="stepper">
+    <div class="step-pill active">
+      <div class="step-num">1</div>
+      <span>1. CHỌN KIT</span>
+    </div>
+    <div class="step-pill">
+      <div class="step-num">2</div>
+      <span>2. CHỌN LOOK</span>
+    </div>
+    <div class="step-pill">
+      <div class="step-num">3</div>
+      <span>3. XUẤT BẢN</span>
+    </div>
+  </div>
+
+  <h1 class="hero-title">Chạy Thử Studio SoKinL</h1>
+  <p class="hero-desc">Bước 1: Chọn kit video demo chuẩn 9:16</p>
+
+  <div class="kit-grid">
+    <div class="kit-card selected">
+      <div class="kit-info">
+        <div class="kit-name">
+          saas-demo
+          <span class="badge">Đang Chọn</span>
+        </div>
+        <div class="kit-sub">Giới thiệu sản phẩm phần mềm, web app & dashboard</div>
+        <div class="kit-tag">Định dạng 9:16 Dọc · 1080×1920 @30fps</div>
+      </div>
+      <div class="check-icon">✓</div>
+    </div>
+
+    <div class="kit-card">
+      <div class="kit-info">
+        <div class="kit-name">tech-brief</div>
+        <div class="kit-sub">Bản tin phân tích công nghệ & hạ tầng AI</div>
+        <div class="kit-tag">Định dạng 9:16 Dọc · Motion Typography</div>
+      </div>
+    </div>
+
+    <div class="kit-card">
+      <div class="kit-info">
+        <div class="kit-name">comic-hype</div>
+        <div class="kit-sub">Phong cách truyện tranh manga năng động</div>
+        <div class="kit-tag">Định dạng 9:16 Dọc · Sound Hype Effects</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

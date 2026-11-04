@@ -1,0 +1,102 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        /* Scene 3 (1.0 s per station + 1.5 s): a camera pans over 3–5 stations on one wide canvas, one arrival per
+           beat; the year fills with the accent; the last station carries a NOW pill and a zoom-through dot. */
+        #pi-journey { position: absolute; inset: 0; overflow: hidden; background: var(--bg); color: var(--fg); }
+        #pi-journey .dots { position: absolute; left: 0; top: 0; width: 7000px; height: 1080px; background-image: radial-gradient(color-mix(in srgb, var(--fg) 16%, transparent) 2px, transparent 2.5px); background-size: 60px 60px; }
+        #pi-journey .label { position: absolute; left: 120px; top: 150px; font-family: var(--mono); font-size: 24px; letter-spacing: 0.24em; color: var(--accent-hi); white-space: nowrap; }
+        #pi-journey .world { position: absolute; left: 0; top: 0; width: 7000px; height: 1080px; }
+        #pi-journey .track { position: absolute; left: 0; top: 760px; width: 7000px; height: 4px; background: color-mix(in srgb, var(--fg) 25%, transparent); }
+        #pi-journey .progress { position: absolute; left: 0; top: 758px; width: 7000px; height: 8px; background: var(--accent); transform-origin: 0 50%; }
+        #pi-journey .station { position: absolute; top: 0; width: 1200px; height: 1080px; }
+        #pi-journey .pin { position: absolute; left: 0; top: 744px; width: 36px; height: 36px; border-radius: 50%; background: var(--bg); border: 6px solid var(--accent); }
+        #pi-journey .year, #pi-journey .year-fill { position: absolute; left: -10px; top: 250px; font-family: var(--sans); font-weight: 900; font-size: 330px; line-height: 1; letter-spacing: -0.05em; white-space: nowrap; }
+        #pi-journey .year { color: var(--fg); -webkit-text-fill-color: var(--bg); -webkit-text-stroke: 3px color-mix(in srgb, var(--fg) 90%, transparent); }
+        #pi-journey .year-fill { color: var(--accent-text); clip-path: inset(0 100% 0 0); }
+        #pi-journey .title { position: absolute; left: 0; top: 810px; font-family: var(--serif); font-weight: 700; font-size: 76px; line-height: 1.05; white-space: nowrap; }
+        #pi-journey .detail { position: absolute; left: 4px; top: 915px; font-family: var(--mono); font-size: 26px; letter-spacing: 0.06em; color: var(--mute); white-space: nowrap; }
+        #pi-journey .now { position: absolute; left: 1000px; top: 280px; display: flex; align-items: center; gap: 16px; padding: 16px 30px; background: var(--accent); color: var(--on-accent); font-family: var(--mono); font-weight: 700; font-size: 34px; letter-spacing: 0.2em; white-space: nowrap; }
+        #pi-journey .now b { display: block; width: 18px; height: 18px; border-radius: 50%; background: currentColor; }
+        #pi-journey .zoom-dot { position: absolute; left: 50%; top: 50%; width: 80px; height: 80px; margin: -40px 0 0 -40px; border-radius: 50%; background: var(--accent); }
+      </style>
+
+      <div id="pi-journey" data-composition-id="pi-journey" data-width="1920" data-height="1080">
+        <div class="dots" data-layout-ignore></div>
+        <div class="world" data-layout-allow-overflow><div class="track"></div><div class="progress"></div></div>
+        <div class="label"></div>
+        <div class="zoom-dot"></div>
+      </div>
+
+      <script>
+        (() => {
+          const root = document.getElementById("pi-journey");
+          const q = (s) => root.querySelector(s);
+          const d = PI.profile().journey || {};
+          const items = (d.stations || []).slice(0, 5);
+          const GAP = 1300, CAM = 360;
+          const camX = (i) => CAM - i * GAP;
+          q(".label").textContent = d.label || "";
+
+          const stations = items.map((it, i) => {
+            const s = document.createElement("div");
+            s.className = "station";
+            s.style.left = `${i * GAP}px`;
+            s.innerHTML = '<div class="pin"></div><div class="year"></div><div class="year-fill"></div><div class="title"></div><div class="detail"></div>';
+            s.querySelector(".year").textContent = it.year || "";
+            s.querySelector(".year-fill").textContent = it.year || "";
+            s.querySelector(".title").textContent = it.title || "";
+            s.querySelector(".detail").textContent = it.detail || "";
+            q(".world").appendChild(s);
+            return s;
+          });
+          stations.forEach((s) => {
+            PI.fit([s.querySelector(".year"), s.querySelector(".year-fill")], { base: 330, maxWidth: 1150 });
+            PI.fit(s.querySelector(".title"), { base: 76, maxWidth: 1150, weight: 700, fontVar: "--serif" });
+            PI.fit(s.querySelector(".detail"), { base: 26, min: 18, maxWidth: 1150, weight: 400, fontVar: "--mono" });
+          });
+          const last = stations[stations.length - 1];
+          if (last && d.now) {
+            const now = document.createElement("div");
+            now.className = "now";
+            now.innerHTML = "<b></b><span></span>";
+            now.querySelector("span").textContent = d.now;
+            last.appendChild(now);
+          }
+
+          const tl = gsap.timeline({ paused: true });
+          const n = stations.length;
+          tl.fromTo(q(".world"), { x: camX(0) + 1400, filter: "blur(18px)" }, { x: camX(0), filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0);
+          tl.fromTo(q(".dots"), { x: 0 }, { x: -1800, duration: n + 0.5, ease: "power1.inOut" }, 0);
+          tl.fromTo(q(".label"), { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 0.2);
+          stations.forEach((s, i) => {
+            const t = i * 1.0; // one arrival per beat-pair
+            if (i > 0) {
+              tl.to(q(".world"), { x: camX(i), duration: 0.4, ease: "power4.inOut" }, t - 0.4);
+              tl.fromTo(q(".world"), { filter: "blur(0px)" }, { filter: "blur(10px)", duration: 0.2, ease: "power2.in", yoyo: true, repeat: 1, immediateRender: false }, t - 0.4);
+            }
+            tl.fromTo(s.querySelector(".pin"), { scale: 0 }, { scale: 1, duration: 0.45, ease: "back.out(3)" }, t);
+            tl.fromTo(s.querySelector(".year"), { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, Math.max(0, t - 0.1));
+            tl.fromTo(s.querySelector(".year-fill"), { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.55, ease: "power3.inOut" }, t + 0.1);
+            tl.fromTo(s.querySelector(".title"), { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, t + 0.08);
+            tl.fromTo(s.querySelector(".detail"), { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35, ease: "power2.out" }, t + 0.2);
+          });
+          const end = (n - 1) * 1.0;
+          tl.fromTo(q(".progress"), { scaleX: 0 }, { scaleX: ((n - 1) * GAP + 18) / 7000, duration: Math.max(0.6, end + 0.2), ease: "power1.inOut" }, 0);
+          const now = q(".now");
+          if (now) {
+            tl.fromTo(now, { scale: 0, rotation: -8 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2.5)" }, end + 0.25);
+            tl.to(now, { scale: 1.08, duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 1 }, end + 0.75);
+          }
+          // zoom-through into the stats
+          tl.fromTo(q(".zoom-dot"), { scale: 0 }, { scale: 30, duration: 0.4, ease: "expo.in" }, end + 1.1);
+          tl.to(q(".world"), { scale: 1.6, duration: 0.4, ease: "expo.in", transformOrigin: `${(n - 1) * GAP + 500}px 540px` }, end + 1.1);
+          window.__timelines["pi-journey"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

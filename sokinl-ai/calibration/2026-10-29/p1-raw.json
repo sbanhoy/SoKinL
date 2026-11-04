@@ -1,0 +1,139 @@
+{
+  "tag": "p1",
+  "prompt": "So sánh củ sạc nhanh GaN 65W 3 cổng giá 350k và sạc thường 20W 1 cổng giá 180k khi đi công tác",
+  "route": {
+    "request": "So sánh củ sạc nhanh GaN 65W 3 cổng giá 350k và sạc thường 20W 1 cổng giá 180k khi đi công tác",
+    "mode": "option-compare",
+    "selected_kit": "option-compare",
+    "reason": "Khớp mục tiêu So sánh lựa chọn, sử dụng kit Option compare (9:16 CRT HUD, không cần ảnh).",
+    "intent": "comparison",
+    "app": "sokinl-ai",
+    "kit": "option-compare",
+    "style": "crt-signal-hud",
+    "styleWhy": "kit option-compare Basic chỉ có một look CRT signal",
+    "runtime": 48,
+    "aspect": "9:16",
+    "language": "vi",
+    "voice": "Hải Đăng",
+    "music": "bed 116 BPM bundled, xếp theo beat grid (arrange-music)",
+    "confidence": 92,
+    "ambiguous": false,
+    "scores": {
+      "option-compare": 92
+    },
+    "reasons": [
+      "Khớp mục tiêu So sánh lựa chọn, sử dụng kit Option compare (9:16 CRT HUD, không cần ảnh).",
+      "kit option-compare Basic chỉ có một look CRT signal"
+    ],
+    "missing": [
+      "3–4 lựa chọn thật sự dễ lẫn + 1 nguồn cho mỗi định nghĩa",
+      "facts.md: điều kiện riêng của từng option, option cuối là 'chỉ khi…'"
+    ],
+    "nextActions": [
+      "Tạo project Option compare",
+      "Viết facts + script + storyboard",
+      "Gate A/B → Render"
+    ],
+    "label": "🆚 Option compare",
+    "ask": null,
+    "prefilter": {
+      "passed": [
+        "tech",
+        "comic",
+        "option-compare",
+        "explainer",
+        "english-learning"
+      ],
+      "rejected": {
+        "farm": "Kit yêu cầu ảnh sản phẩm/ảnh chân dung nhưng người dùng chưa cung cấp ảnh",
+        "product-promo": "Kit yêu cầu ảnh sản phẩm/ảnh chân dung nhưng người dùng chưa cung cấp ảnh",
+        "profile-intro": "Không khớp tỷ lệ khung hình 9:16 (kit yêu cầu 16:9)"
+      }
+    }
+  },
+  "sceneCount": 4,
+  "elapsedSec": 65.72,
+  "rawChars": 1513,
+  "parsed": true,
+  "title": "Lười sạc chậm, chọn GaN 65W",
+  "scenes": [
+    {
+      "idx": 1,
+      "id": "s01",
+      "voiceoverRaw": "Sạc chậm đang làm lãng phí thời gian công tác của bạn.",
+      "wordsRaw": 12,
+      "afterNormalize": "Sạc chậm đang làm lãng phí thời gian công tác của bạn.",
+      "wordsAfterNormalize": 12,
+      "shippedVoiceover": "Sạc chậm đang làm lãng phí thời gian công tác của bạn.",
+      "wordsShipped": 12,
+      "onScreenRaw": "Sạc chậm quá tệ"
+    },
+    {
+      "idx": 2,
+      "id": "s02",
+      "voiceoverRaw": "Công nghệ GaN 65W sạc đầy nhanh gấp ba lần thiết kế cũ.",
+      "wordsRaw": 13,
+      "afterNormalize": "Công nghệ GaN 65W sạc đầy nhanh gấp ba lần thiết kế cũ.",
+      "wordsAfterNormalize": 13,
+      "shippedVoiceover": "Công nghệ GaN 65W sạc đầy nhanh gấp ba lần thiết kế",
+      "wordsShipped": 12,
+      "onScreenRaw": "GaN 65W siêu tốc"
+    },
+    {
+      "idx": 3,
+      "id": "s03",
+      "voiceoverRaw": "Ba cổng đa năng sạc đồng thời hết mọi thiết bị tiện ích.",
+      "wordsRaw": 13,
+      "afterNormalize": "Ba cổng đa năng sạc đồng thời hết mọi thiết bị tiện ích.",
+      "wordsAfterNormalize": 13,
+      "shippedVoiceover": "Ba cổng đa năng sạc đồng thời hết mọi thiết bị tiện",
+      "wordsShipped": 12,
+      "onScreenRaw": "Ba cổng, sạc hết mọi thứ"
+    },
+    {
+      "idx": 4,
+      "id": "s04",
+      "voiceoverRaw": "Đừng chọn sạc cũ, hãy lưu lại bài này đã.",
+      "wordsRaw": 10,
+      "afterNormalize": "Đừng chọn sạc cũ, hãy lưu lại bài này đã.",
+      "wordsAfterNormalize": 10,
+      "shippedVoiceover": "Đừng chọn sạc cũ, hãy lưu lại bài này đã.",
+      "wordsShipped": 10,
+      "onScreenRaw": "Lưu ngay sạc tối ưu"
+    }
+  ],
+  "tokens": {
+    "65W": {
+      "before": "thử 65W nhé",
+      "after": "thử 65W nhé"
+    },
+    "20W": {
+      "before": "thử 20W nhé",
+      "after": "thử 20W nhé"
+    },
+    "350k": {
+      "before": "thử 350k nhé",
+      "after": "thử ba trăm năm mươi nghìn đồng nhé"
+    },
+    "180k": {
+      "before": "thử 180k nhé",
+      "after": "thử một trăm tám mươi nghìn đồng nhé"
+    },
+    "300mm/s": {
+      "before": "thử 300mm/s nhé",
+      "after": "thử 300mm/s nhé"
+    },
+    "0.02mm": {
+      "before": "thử 0.02mm nhé",
+      "after": "thử không phẩy không2mm nhé"
+    },
+    "1kg": {
+      "before": "thử 1kg nhé",
+      "after": "thử một kilogam nhé"
+    },
+    "280k": {
+      "before": "thử 280k nhé",
+      "after": "thử hai trăm tám mươi nghìn đồng nhé"
+    }
+  }
+}

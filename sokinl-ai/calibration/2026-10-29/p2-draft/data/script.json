@@ -1,0 +1,86 @@
+{
+  "title": "Bí mật in PETG tốc độ cao",
+  "source": "data/facts.md",
+  "editorial_core": {
+    "target_audience": "Người dùng in 3D nâng cao đang gặp vấn đề về chất lượng vật liệu và tốc độ in",
+    "pain_or_curiosity": "Tại sao vật liệu PETG chất lượng cao vẫn bị lỗi ở tốc độ in nhanh?",
+    "core_message": "Chất lượng vật liệu được quyết định bởi việc tuân thủ thông số kỹ thuật chính xác."
+  },
+  "hook_selection": {
+    "hook_candidates": [
+      {
+        "angle": "pain_or_mistake",
+        "text": "Đừng cố ép PETG chạy tốc độ cao."
+      },
+      {
+        "angle": "result_or_stat",
+        "text": "Sai sót 0.02mm làm hỏng cuộn nhựa."
+      },
+      {
+        "angle": "curiosity_question",
+        "text": "Tại sao PETG luôn thất bại ở tốc độ cao?"
+      }
+    ],
+    "selected_hook": "Đừng cố ép PETG chạy tốc độ cao.",
+    "selection_reason": "Sắc bén, đi thẳng vào hành động sai cần tránh ngay từ đầu."
+  },
+  "language": "vi",
+  "align": "estimate",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Hải Đăng"
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "voiceover": "Đừng cố ép PETG chạy tốc độ cao.",
+      "on_screen_text": "Tốc độ cao sai lệch",
+      "lines": [
+        {
+          "text": "Đừng cố ép PETG chạy tốc độ cao."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "voiceover": "PETG này cần lực căng ổn định để chảy.",
+      "on_screen_text": "Cần lực căng ổn định",
+      "lines": [
+        {
+          "text": "PETG này cần lực căng ổn định để chảy."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "voiceover": "Nhiệt độ mềm của PETG khoảng tám mươi độ C.",
+      "on_screen_text": "PETG mềm ở 80 độ C",
+      "lines": [
+        {
+          "text": "Nhiệt độ mềm của PETG khoảng tám mươi độ C."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "voiceover": "Thiếu thông số chính xác, vật liệu sẽ bị vỡ.",
+      "on_screen_text": "Thông số sai, vật liệu hỏng",
+      "lines": [
+        {
+          "text": "Thiếu thông số chính xác, vật liệu sẽ bị vỡ."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "voiceover": "Luôn kiểm tra thông số trước khi in. Lưu video ngay.",
+      "on_screen_text": "In đúng số. Lưu video",
+      "lines": [
+        {
+          "text": "Luôn kiểm tra thông số trước khi in. Lưu video ngay."
+        }
+      ],
+      "outro": true
+    }
+  ]
+}

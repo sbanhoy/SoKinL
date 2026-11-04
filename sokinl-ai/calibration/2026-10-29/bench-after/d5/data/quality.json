@@ -1,0 +1,14 @@
+{
+  "mode": "auto-draft",
+  "selected_kit": "comic",
+  "engine": "cloud-llm",
+  "editorial_core": {
+    "target_audience": "Người tiêu dùng muốn mua mật ong nguyên chất nhưng sợ hàng pha đường, hàng kém chất lượng",
+    "pain_or_curiosity": "Lo lắng mua phải mật ong loãng, pha đường, không đúng chuẩn hoa bạc hà Hà Giang",
+    "core_message": "Mật ong hoa bạc hà Đồng Văn nguyên chất, sánh đặc, chuẩn xịn giá 450k một lít"
+  },
+  "selected_hook": "Mua mật ong toàn đường, loãng toẹt, mất tiền oan.",
+  "word_rate_status": "passed (<= 12 words/scene, 2.5–3 wps)",
+  "text_overflow_status": "passed (<= 7 words, < 40 chars/scene)",
+  "note": "Bản nháp có giải thích khoa học từ LLM (cloud-llm), hook 3 góc, tách voiceover vs on_screen_text."
+}

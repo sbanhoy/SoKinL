@@ -1,0 +1,940 @@
+{
+ "shots": [
+  {
+   "shotId": "intro-s01",
+   "chapter": "intro",
+   "index": 0,
+   "kind": "kenburns",
+   "imageQuery": "Sahelanthropus tchadensis skull Toumai",
+   "anchor": "Bảy triệu năm trước, ở phía",
+   "durationSec": 5
+  },
+  {
+   "shotId": "intro-s02",
+   "chapter": "intro",
+   "index": 1,
+   "kind": "kenburns",
+   "imageQuery": "Sahelanthropus tchadensis reconstruction model",
+   "anchor": "Hộp sọ nó lớn hơn nắm",
+   "durationSec": 4
+  },
+  {
+   "shotId": "intro-s03",
+   "chapter": "intro",
+   "index": 2,
+   "kind": "card",
+   "imageQuery": "",
+   "anchor": "Vậy mà cái đầu đã giữ",
+   "durationSec": 6
+  },
+  {
+   "shotId": "title-s01",
+   "chapter": "title",
+   "index": 0,
+   "kind": "kenburns",
+   "imageQuery": "Sahelanthropus tchadensis fossil cranium",
+   "anchor": "",
+   "durationSec": 4
+  },
+  {
+   "shotId": "title-s02",
+   "chapter": "title",
+   "index": 1,
+   "kind": "kenburns",
+   "imageQuery": "Australopithecus afarensis skeleton Lucy reconstruction",
+   "anchor": "",
+   "durationSec": 4
+  },
+  {
+   "shotId": "title-s03",
+   "chapter": "title",
+   "index": 2,
+   "kind": "kenburns",
+   "imageQuery": "Oldowan stone tools chopper",
+   "anchor": "",
+   "durationSec": 4
+  },
+  {
+   "shotId": "title-s04",
+   "chapter": "title",
+   "index": 3,
+   "kind": "kenburns",
+   "imageQuery": "Neanderthal skull La Chapelle-aux-Saints museum",
+   "anchor": "",
+   "durationSec": 4
+  },
+  {
+   "shotId": "title-s05",
+   "chapter": "title",
+   "index": 4,
+   "kind": "kenburns",
+   "imageQuery": "Chauvet Cave painting horse",
+   "anchor": "",
+   "durationSec": 4
+  },
+  {
+   "shotId": "title-s06",
+   "chapter": "title",
+   "index": 5,
+   "kind": "kenburns",
+   "imageQuery": "early human migration map world",
+   "anchor": "",
+   "durationSec": 4
+  },
+  {
+   "shotId": "title-s07",
+   "chapter": "title",
+   "index": 6,
+   "kind": "card",
+   "imageQuery": "",
+   "anchor": "",
+   "durationSec": 2
+  },
+  {
+   "shotId": "title-s08",
+   "chapter": "title",
+   "index": 7,
+   "kind": "card",
+   "imageQuery": "",
+   "anchor": "",
+   "durationSec": 2
+  },
+  {
+   "shotId": "ch1-s01",
+   "chapter": "ch1",
+   "index": 0,
+   "kind": "kenburns",
+   "imageQuery": "Sahelanthropus tchadensis fossil cranium front view",
+   "anchor": "Cái sọ này nằm ở Trung",
+   "durationSec": 3
+  },
+  {
+   "shotId": "ch1-s02",
+   "chapter": "ch1",
+   "index": 1,
+   "kind": "kenburns",
+   "imageQuery": "Sahelanthropus tchadensis cranium side view",
+   "anchor": "Nó có từ bảy triệu năm",
+   "durationSec": 6
+  },
+  {
+   "shotId": "ch1-s03",
+   "chapter": "ch1",
+   "index": 2,
+   "kind": "kenburns",
+   "imageQuery": "hominin skull base foramen magnum",
+   "anchor": "Mặt dẹt, hàm răng hình chữ",
+   "durationSec": 3
+  },
+  {
+   "shotId": "ch1-s04",
+   "chapter": "ch1",
+   "index": 3,
+   "kind": "kenburns",
+   "imageQuery": "Sahelanthropus tchadensis skull reconstruction 3d",
+   "anchor": "Nhưng ở đáy sọ, chỗ cột",
+   "durationSec": 6
+  },
+  {
+   "shotId": "ch1-s05",
+   "chapter": "ch1",
+   "index": 4,
+   "kind": "kenburns",
+   "imageQuery": "Orrorin tugenensis femur fossil",
+   "anchor": "Nếu đúng vậy thì nó đã",
+   "durationSec": 8
+  },
+  {
+   "shotId": "ch1-s06",
+   "chapter": "ch1",
+   "index": 5,
+   "kind": "kenburns",
+   "imageQuery": "Orrorin tugenensis fossil fragments museum",
+   "anchor": "Sáu triệu năm trước, một mẩu",
+   "durationSec": 4
+  },
+  {
+   "shotId": "ch1-s07",
+   "chapter": "ch1",
+   "index": 6,
+   "kind": "kenburns",
+   "imageQuery": "Ardipithecus ramidus skeleton reconstruction",
+   "anchor": "Mấy mảnh xương chỉ đủ để",
+   "durationSec": 10
+  },
+  {
+   "shotId": "ch1-s08",
+   "chapter": "ch1",
+   "index": 7,
+   "kind": "kenburns",
+   "imageQuery": "Ardipithecus ramidus pelvis fossil",
+   "anchor": "Bốn phẩy bốn triệu năm trước,",
+   "durationSec": 5
+  },
+  {
+   "shotId": "ch1-s09",
+   "chapter": "ch1",
+   "index": 8,
+   "kind": "kenburns",
+   "imageQuery": "African woodland ancient forest reconstruction",
+   "anchor": "Khung chậu của nó vừa đủ",
+   "durationSec": 7
+  },
+  {
+   "shotId": "ch1-s10",
+   "chapter": "ch1",
+   "index": 9,
+   "kind": "kenburns",
+   "imageQuery": "hominin foot bones fossil Ardipithecus",
+   "anchor": "Nó sống trong rừng, chứ không",
+   "durationSec": 3
+  },
+  {
+   "shotId": "ch1-s11",
+   "chapter": "ch1",
+   "index": 10,
+   "kind": "compare",
+   "imageQuery": "chimpanzee skull vs hominin skull comparison",
+   "anchor": "Đặt cạnh hộp sọ tinh tinh,",
+   "durationSec": 7
+  },
+  {
+   "shotId": "ch1-s12",
+   "chapter": "ch1",
+   "index": 11,
+   "kind": "card",
+   "imageQuery": "",
+   "anchor": "Khi hai tay trống ra, chúng",
+   "durationSec": 6
+  },
+  {
+   "shotId": "ch2-s01",
+   "chapter": "ch2",
+   "index": 0,
+   "kind": "kenburns",
+   "imageQuery": "Lucy Australopithecus skeleton AL 288-1",
+   "anchor": "Ba phẩy hai triệu năm trước,",
+   "durationSec": 8
+  },
+  {
+   "shotId": "ch2-s02",
+   "chapter": "ch2",
+   "index": 1,
+   "kind": "kenburns",
+   "imageQuery": "Lucy Australopithecus pelvis femur bones",
+   "anchor": "Cao một mét một. Hai chân",
+   "durationSec": 4
+  },
+  {
+   "shotId": "ch2-s03",
+   "chapter": "ch2",
+   "index": 2,
+   "kind": "kenburns",
+   "imageQuery": "Australopithecus afarensis reconstruction model",
+   "anchor": "Nó vẫn leo, dù đã đứng",
+   "durationSec": 2
+  },
+  {
+   "shotId": "ch2-s04",
+   "chapter": "ch2",
+   "index": 3,
+   "kind": "kenburns",
+   "imageQuery": "Laetoli footprints fossil trackway",
+   "anchor": "Ba phẩy bảy triệu năm trước,",
+   "durationSec": 6
+  },
+  {
+   "shotId": "ch2-s05",
+   "chapter": "ch2",
+   "index": 4,
+   "kind": "kenburns",
+   "imageQuery": "Laetoli footprints site G wide view",
+   "anchor": "Dấu chân in xuống, rồi khô",
+   "durationSec": 3
+  },
+  {
+   "shotId": "ch2-s06",
+   "chapter": "ch2",
+   "index": 5,
+   "kind": "kenburns",
+   "imageQuery": "Mary Leakey Laetoli excavation 1978",
+   "anchor": "Vệt dài hai mươi bốn mét,",
+   "durationSec": 10
+  },
+  {
+   "shotId": "ch2-s07",
+   "chapter": "ch2",
+   "index": 6,
+   "kind": "kenburns",
+   "imageQuery": "Oldowan stone tools Gona Ethiopia",
+   "anchor": "Mary Leakey đào chỗ đó năm",
+   "durationSec": 7
+  },
+  {
+   "shotId": "ch2-s08",
+   "chapter": "ch2",
+   "index": 7,
+   "kind": "kenburns",
+   "imageQuery": "Oldowan chopper core stone tool close up",
+   "anchor": "Đá. Ở Gona, Ethiopia, những mảnh",
+   "durationSec": 7
+  },
+  {
+   "shotId": "ch2-s09",
+   "chapter": "ch2",
+   "index": 8,
+   "kind": "kenburns",
+   "imageQuery": "hominin hand bones precision grip fossil",
+   "anchor": "Ai đập đá đầu tiên?",
+   "durationSec": 2
+  },
+  {
+   "shotId": "ch2-s10",
+   "chapter": "ch2",
+   "index": 9,
+   "kind": "kenburns",
+   "imageQuery": "Homo habilis skull KNM-ER 1813",
+   "anchor": "Không phải người hiện đại, cũng",
+   "durationSec": 12
+  },
+  {
+   "shotId": "ch2-s11",
+   "chapter": "ch2",
+   "index": 10,
+   "kind": "timeline",
+   "imageQuery": "",
+   "anchor": "Bảy triệu năm xuống còn hai",
+   "durationSec": 6
+  },
+  {
+   "shotId": "ch2-s12",
+   "chapter": "ch2",
+   "index": 11,
+   "kind": "card",
+   "imageQuery": "",
+   "anchor": "Đến một lúc, có thứ gì",
+   "durationSec": 3
+  },
+  {
+   "shotId": "ch3-s01",
+   "chapter": "ch3",
+   "index": 0,
+   "kind": "kenburns",
+   "imageQuery": "Homo erectus reconstruction museum",
+   "anchor": "Hai triệu năm trước, chân đã",
+   "durationSec": 4
+  },
+  {
+   "shotId": "ch3-s02",
+   "chapter": "ch3",
+   "index": 1,
+   "kind": "kenburns",
+   "imageQuery": "Homo erectus skull DNH 134 Drimolen",
+   "anchor": "Ở Nam Phi, có một cái",
+   "durationSec": 5
+  },
+  {
+   "shotId": "ch3-s03",
+   "chapter": "ch3",
+   "index": 2,
+   "kind": "kenburns",
+   "imageQuery": "Turkana Boy skeleton KNM-WT 15000",
+   "anchor": "Một cậu bé chết bên hồ",
+   "durationSec": 3
+  },
+  {
+   "shotId": "ch3-s04",
+   "chapter": "ch3",
+   "index": 3,
+   "kind": "kenburns",
+   "imageQuery": "Turkana Boy skeleton museum display",
+   "anchor": "Bộ xương còn gần nguyên vẹn:",
+   "durationSec": 7
+  },
+  {
+   "shotId": "ch3-s05",
+   "chapter": "ch3",
+   "index": 4,
+   "kind": "kenburns",
+   "imageQuery": "Acheulean hand axe stone tool",
+   "anchor": "Người lớn lúc đó đã biết",
+   "durationSec": 10
+  },
+  {
+   "shotId": "ch3-s06",
+   "chapter": "ch3",
+   "index": 5,
+   "kind": "kenburns",
+   "imageQuery": "Acheulean hand axe close up symmetry",
+   "anchor": "Có người rời châu Phi từ",
+   "durationSec": 3
+  },
+  {
+   "shotId": "ch3-s07",
+   "chapter": "ch3",
+   "index": 6,
+   "kind": "map",
+   "imageQuery": "early human migration map out of Africa",
+   "anchor": "Một phẩy tám triệu năm trước,",
+   "durationSec": 3
+  },
+  {
+   "shotId": "ch3-s08",
+   "chapter": "ch3",
+   "index": 7,
+   "kind": "kenburns",
+   "imageQuery": "Dmanisi skulls Georgia museum",
+   "anchor": "Trong hố đó có mấy cái",
+   "durationSec": 3
+  },
+  {
+   "shotId": "ch3-s09",
+   "chapter": "ch3",
+   "index": 8,
+   "kind": "kenburns",
+   "imageQuery": "Wonderwerk Cave excavation interior",
+   "anchor": "Lửa có từ đâu?",
+   "durationSec": 2
+  },
+  {
+   "shotId": "ch3-s10",
+   "chapter": "ch3",
+   "index": 9,
+   "kind": "kenburns",
+   "imageQuery": "burned flint seeds Gesher Benot Ya'aqov",
+   "anchor": "Bằng chứng nằm trong hang Wonderwerk,",
+   "durationSec": 20
+  },
+  {
+   "shotId": "ch3-s11",
+   "chapter": "ch3",
+   "index": 10,
+   "kind": "kenburns",
+   "imageQuery": "Homo erectus skull comparison teeth",
+   "anchor": "Răng hàm nhỏ dần, ruột ngắn",
+   "durationSec": 6
+  },
+  {
+   "shotId": "ch3-s12",
+   "chapter": "ch3",
+   "index": 11,
+   "kind": "card",
+   "imageQuery": "",
+   "anchor": "Rồi ai đó để miếng thịt",
+   "durationSec": 3
+  },
+  {
+   "shotId": "ch3-s13",
+   "chapter": "ch3",
+   "index": 12,
+   "kind": "card",
+   "imageQuery": "",
+   "anchor": "Nhưng lửa không thuộc riêng một",
+   "durationSec": 5
+  },
+  {
+   "shotId": "ch4-s01",
+   "chapter": "ch4",
+   "index": 0,
+   "kind": "kenburns",
+   "imageQuery": "Neanderthal 1 skull Neander Valley 1856",
+   "anchor": "Năm một nghìn tám trăm năm",
+   "durationSec": 6
+  },
+  {
+   "shotId": "ch4-s02",
+   "chapter": "ch4",
+   "index": 1,
+   "kind": "kenburns",
+   "imageQuery": "Neanderthal skull La Chapelle-aux-Saints",
+   "anchor": "Họ gọi những người đó là",
+   "durationSec": 4
+  },
+  {
+   "shotId": "ch4-s03",
+   "chapter": "ch4",
+   "index": 2,
+   "kind": "kenburns",
+   "imageQuery": "Neanderthal skull side view museum",
+   "anchor": "Hộp sọ của họ lớn hơn",
+   "durationSec": 9
+  },
+  {
+   "shotId": "ch4-s04",
+   "chapter": "ch4",
+   "index": 3,
+   "kind": "kenburns",
+   "imageQuery": "Neanderthal reconstruction museum full body",
+   "anchor": "Cơ thể chắc, ngắn, chịu lạnh.",
+   "durationSec": 5
+  },
+  {
+   "shotId": "ch4-s05",
+   "chapter": "ch4",
+   "index": 4,
+   "kind": "kenburns",
+   "imageQuery": "Mousterian stone tools flint flakes",
+   "anchor": "Họ đẽo đá theo cách riêng:",
+   "durationSec": 3
+  },
+  {
+   "shotId": "ch4-s06",
+   "chapter": "ch4",
+   "index": 5,
+   "kind": "kenburns",
+   "imageQuery": "Shanidar Cave excavation Neanderthal burial",
+   "anchor": "Họ chôn người chết.",
+   "durationSec": 2
+  },
+  {
+   "shotId": "ch4-s07",
+   "chapter": "ch4",
+   "index": 6,
+   "kind": "kenburns",
+   "imageQuery": "Shanidar Cave interior Iraq",
+   "anchor": "Trong một hang đá ở Tây",
+   "durationSec": 9
+  },
+  {
+   "shotId": "ch4-s08",
+   "chapter": "ch4",
+   "index": 7,
+   "kind": "kenburns",
+   "imageQuery": "Neanderthal hyoid bone fossil",
+   "anchor": "Xương móng của họ gần giống",
+   "durationSec": 5
+  },
+  {
+   "shotId": "ch4-s09",
+   "chapter": "ch4",
+   "index": 8,
+   "kind": "kenburns",
+   "imageQuery": "Denisova Cave Altai Siberia exterior",
+   "anchor": "Năm hai nghìn mười, trong một",
+   "durationSec": 6
+  },
+  {
+   "shotId": "ch4-s10",
+   "chapter": "ch4",
+   "index": 9,
+   "kind": "kenburns",
+   "imageQuery": "Denisovan finger bone phalanx fossil",
+   "anchor": "Mảnh xương bé xíu ấy giữ",
+   "durationSec": 4
+  },
+  {
+   "shotId": "ch4-s11",
+   "chapter": "ch4",
+   "index": 10,
+   "kind": "compare",
+   "imageQuery": "Neanderthal modern human skull comparison",
+   "anchor": "Rồi người ta so gen, và",
+   "durationSec": 5
+  },
+  {
+   "shotId": "ch4-s12",
+   "chapter": "ch4",
+   "index": 11,
+   "kind": "timeline",
+   "imageQuery": "",
+   "anchor": "Họ để lại gen trong phần",
+   "durationSec": 13
+  },
+  {
+   "shotId": "ch4-s13",
+   "chapter": "ch4",
+   "index": 12,
+   "kind": "card",
+   "imageQuery": "",
+   "anchor": "Nhưng ở lại trong gen chưa",
+   "durationSec": 7
+  },
+  {
+   "shotId": "ch5-s01",
+   "chapter": "ch5",
+   "index": 0,
+   "kind": "kenburns",
+   "imageQuery": "Jebel Irhoud skull Morocco",
+   "anchor": "Ba trăm mười lăm nghìn năm",
+   "durationSec": 6
+  },
+  {
+   "shotId": "ch5-s02",
+   "chapter": "ch5",
+   "index": 1,
+   "kind": "kenburns",
+   "imageQuery": "Omo Kibish 1 skull fossil",
+   "anchor": "Hai trăm ba mươi ba nghìn",
+   "durationSec": 5
+  },
+  {
+   "shotId": "ch5-s03",
+   "chapter": "ch5",
+   "index": 2,
+   "kind": "kenburns",
+   "imageQuery": "Omo Kibish skull reconstruction",
+   "anchor": "Hai cái sọ ấy gần như",
+   "durationSec": 7
+  },
+  {
+   "shotId": "ch5-s04",
+   "chapter": "ch5",
+   "index": 3,
+   "kind": "kenburns",
+   "imageQuery": "Blombos Cave ochre engraving",
+   "anchor": "Bảy mươi ba nghìn năm trước,",
+   "durationSec": 7
+  },
+  {
+   "shotId": "ch5-s05",
+   "chapter": "ch5",
+   "index": 4,
+   "kind": "kenburns",
+   "imageQuery": "Blombos Cave ochre block close up",
+   "anchor": "Đó là bức vẽ trừu tượng",
+   "durationSec": 5
+  },
+  {
+   "shotId": "ch5-s06",
+   "chapter": "ch5",
+   "index": 5,
+   "kind": "kenburns",
+   "imageQuery": "Blombos Cave shell beads Nassarius",
+   "anchor": "Trong cùng hang ấy, người ta",
+   "durationSec": 7
+  },
+  {
+   "shotId": "ch5-s07",
+   "chapter": "ch5",
+   "index": 6,
+   "kind": "kenburns",
+   "imageQuery": "shell beads prehistoric jewellery museum",
+   "anchor": "Xâu lại, rồi đeo lên người.",
+   "durationSec": 2
+  },
+  {
+   "shotId": "ch5-s08",
+   "chapter": "ch5",
+   "index": 7,
+   "kind": "kenburns",
+   "imageQuery": "Sulawesi cave painting warty pig Leang Tedongnge",
+   "anchor": "Bốn mươi lăm nghìn năm trước,",
+   "durationSec": 6
+  },
+  {
+   "shotId": "ch5-s09",
+   "chapter": "ch5",
+   "index": 8,
+   "kind": "kenburns",
+   "imageQuery": "Chauvet Cave painting lions rhinoceros horse",
+   "anchor": "Ba mươi lăm nghìn năm trước,",
+   "durationSec": 7
+  },
+  {
+   "shotId": "ch5-s10",
+   "chapter": "ch5",
+   "index": 9,
+   "kind": "kenburns",
+   "imageQuery": "Chauvet Cave paintings panel",
+   "anchor": "Muốn vẽ vậy phải có lửa,",
+   "durationSec": 6
+  },
+  {
+   "shotId": "ch5-s11",
+   "chapter": "ch5",
+   "index": 10,
+   "kind": "compare",
+   "imageQuery": "modern human skull vs Neanderthal comparison",
+   "anchor": "Não của chúng ta không lớn",
+   "durationSec": 6
+  },
+  {
+   "shotId": "ch5-s12",
+   "chapter": "ch5",
+   "index": 11,
+   "kind": "timeline",
+   "imageQuery": "",
+   "anchor": "Từ ba trăm nghìn năm trước",
+   "durationSec": 8
+  },
+  {
+   "shotId": "ch5-s13",
+   "chapter": "ch5",
+   "index": 12,
+   "kind": "card",
+   "imageQuery": "",
+   "anchor": "Và khi đã kể được, người",
+   "durationSec": 6
+  },
+  {
+   "shotId": "ch6-s01",
+   "chapter": "ch6",
+   "index": 0,
+   "kind": "kenburns",
+   "imageQuery": "early human migration out of Africa route",
+   "anchor": "Bảy mươi nghìn năm trước, một",
+   "durationSec": 6
+  },
+  {
+   "shotId": "ch6-s02",
+   "chapter": "ch6",
+   "index": 1,
+   "kind": "kenburns",
+   "imageQuery": "prehistoric coastal migration route Asia",
+   "anchor": "Họ đi men theo bờ biển,",
+   "durationSec": 10
+  },
+  {
+   "shotId": "ch6-s03",
+   "chapter": "ch6",
+   "index": 2,
+   "kind": "kenburns",
+   "imageQuery": "Madjedbebe rock shelter Australia excavation",
+   "anchor": "Sáu mươi lăm nghìn năm trước,",
+   "durationSec": 7
+  },
+  {
+   "shotId": "ch6-s04",
+   "chapter": "ch6",
+   "index": 3,
+   "kind": "kenburns",
+   "imageQuery": "prehistoric coastline ancient landscape",
+   "anchor": "Không có bản đồ, chỉ có",
+   "durationSec": 3
+  },
+  {
+   "shotId": "ch6-s05",
+   "chapter": "ch6",
+   "index": 4,
+   "kind": "map",
+   "imageQuery": "human migration map world routes",
+   "anchor": "Đường đi chia nhiều nhánh, mỗi",
+   "durationSec": 4
+  },
+  {
+   "shotId": "ch6-s06",
+   "chapter": "ch6",
+   "index": 5,
+   "kind": "kenburns",
+   "imageQuery": "Aurignacian cave occupation Germany",
+   "anchor": "Rồi châu Âu: bốn mươi lăm",
+   "durationSec": 6
+  },
+  {
+   "shotId": "ch6-s07",
+   "chapter": "ch6",
+   "index": 6,
+   "kind": "kenburns",
+   "imageQuery": "Beringia land bridge reconstruction",
+   "anchor": "Rồi tới châu Mỹ.",
+   "durationSec": 2
+  },
+  {
+   "shotId": "ch6-s08",
+   "chapter": "ch6",
+   "index": 7,
+   "kind": "kenburns",
+   "imageQuery": "Bering Strait ice age map",
+   "anchor": "Khoảng mười lăm nghìn năm trước,",
+   "durationSec": 6
+  },
+  {
+   "shotId": "ch6-s09",
+   "chapter": "ch6",
+   "index": 8,
+   "kind": "kenburns",
+   "imageQuery": "Neolithic Fertile Crescent early farming",
+   "anchor": "Băng tan, nước dâng, con đường",
+   "durationSec": 3
+  },
+  {
+   "shotId": "ch6-s10",
+   "chapter": "ch6",
+   "index": 9,
+   "kind": "kenburns",
+   "imageQuery": "Neolithic village reconstruction",
+   "anchor": "Mười một nghìn năm trước, ở",
+   "durationSec": 13
+  },
+  {
+   "shotId": "ch6-s11",
+   "chapter": "ch6",
+   "index": 10,
+   "kind": "kenburns",
+   "imageQuery": "woolly mammoth Wrangel Island",
+   "anchor": "Voi ma mút còn sống tới",
+   "durationSec": 3
+  },
+  {
+   "shotId": "ch6-s12",
+   "chapter": "ch6",
+   "index": 11,
+   "kind": "card",
+   "imageQuery": "",
+   "anchor": "Chúng ta không mạnh nhất, chúng",
+   "durationSec": 4
+  },
+  {
+   "shotId": "ch6-s13",
+   "chapter": "ch6",
+   "index": 12,
+   "kind": "card",
+   "imageQuery": "",
+   "anchor": "Đi xa rồi, chúng ta dừng",
+   "durationSec": 6
+  },
+  {
+   "shotId": "ch7-s01",
+   "chapter": "ch7",
+   "index": 0,
+   "kind": "kenburns",
+   "imageQuery": "Neolithic settlement agriculture reconstruction",
+   "anchor": "Mười một nghìn năm trước, người",
+   "durationSec": 3
+  },
+  {
+   "shotId": "ch7-s02",
+   "chapter": "ch7",
+   "index": 1,
+   "kind": "kenburns",
+   "imageQuery": "Catalhoyuk reconstruction Neolithic town",
+   "anchor": "Chín nghìn năm trăm năm trước,",
+   "durationSec": 6
+  },
+  {
+   "shotId": "ch7-s03",
+   "chapter": "ch7",
+   "index": 2,
+   "kind": "kenburns",
+   "imageQuery": "Catalhoyuk houses rooftops access reconstruction",
+   "anchor": "Nhà sát nhà, không có đường",
+   "durationSec": 2
+  },
+  {
+   "shotId": "ch7-s04",
+   "chapter": "ch7",
+   "index": 3,
+   "kind": "kenburns",
+   "imageQuery": "Sumerian cuneiform tablet clay",
+   "anchor": "Năm nghìn hai trăm năm trước,",
+   "durationSec": 6
+  },
+  {
+   "shotId": "ch7-s05",
+   "chapter": "ch7",
+   "index": 4,
+   "kind": "kenburns",
+   "imageQuery": "cuneiform accounting tokens Mesopotamia",
+   "anchor": "Dấu đầu tiên là số: mấy",
+   "durationSec": 6
+  },
+  {
+   "shotId": "ch7-s06",
+   "chapter": "ch7",
+   "index": 5,
+   "kind": "kenburns",
+   "imageQuery": "Industrial Revolution textile mill 1760",
+   "anchor": "Năm một nghìn bảy trăm sáu",
+   "durationSec": 4
+  },
+  {
+   "shotId": "ch7-s07",
+   "chapter": "ch7",
+   "index": 6,
+   "kind": "kenburns",
+   "imageQuery": "world population growth chart",
+   "anchor": "Từ một tỷ người lên tám",
+   "durationSec": 9
+  },
+  {
+   "shotId": "ch7-s08",
+   "chapter": "ch7",
+   "index": 7,
+   "kind": "kenburns",
+   "imageQuery": "human brain modern anatomy model",
+   "anchor": "Tháng mười một năm hai nghìn",
+   "durationSec": 6
+  },
+  {
+   "shotId": "ch7-s09",
+   "chapter": "ch7",
+   "index": 8,
+   "kind": "kenburns",
+   "imageQuery": "Neanderthal skull museum side",
+   "anchor": "Bộ não của bạn bây giờ",
+   "durationSec": 7
+  },
+  {
+   "shotId": "ch7-s10",
+   "chapter": "ch7",
+   "index": 9,
+   "kind": "timeline",
+   "imageQuery": "",
+   "anchor": "Mười một nghìn năm, năm nghìn",
+   "durationSec": 8
+  },
+  {
+   "shotId": "ch7-s11",
+   "chapter": "ch7",
+   "index": 10,
+   "kind": "card",
+   "imageQuery": "",
+   "anchor": "Mười hai nghìn năm cuối chỉ",
+   "durationSec": 5
+  },
+  {
+   "shotId": "ch7-s12",
+   "chapter": "ch7",
+   "index": 11,
+   "kind": "card",
+   "imageQuery": "",
+   "anchor": "Vậy mười nghìn năm nữa, hậu",
+   "durationSec": 6
+  },
+  {
+   "shotId": "outro-s01",
+   "chapter": "outro",
+   "index": 0,
+   "kind": "kenburns",
+   "imageQuery": "Sahelanthropus tchadensis skull Toumai",
+   "anchor": "Quay lại cái sọ đầu tiên,",
+   "durationSec": 6
+  },
+  {
+   "shotId": "outro-s02",
+   "chapter": "outro",
+   "index": 1,
+   "kind": "kenburns",
+   "imageQuery": "modern human family documentary portrait",
+   "anchor": "Tất cả bắt đầu từ một",
+   "durationSec": 5
+  },
+  {
+   "shotId": "outro-s03",
+   "chapter": "outro",
+   "index": 2,
+   "kind": "card",
+   "imageQuery": "",
+   "anchor": "Câu chuyện này vẫn đang được",
+   "durationSec": 5
+  },
+  {
+   "shotId": "credits-s01",
+   "chapter": "credits",
+   "index": 0,
+   "kind": "card",
+   "imageQuery": "",
+   "anchor": "",
+   "durationSec": 16
+  },
+  {
+   "shotId": "credits-s02",
+   "chapter": "credits",
+   "index": 1,
+   "kind": "card",
+   "imageQuery": "",
+   "anchor": "",
+   "durationSec": 16
+  }
+ ]
+}

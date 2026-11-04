@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!--
+  agentvid-motion-farm-market composition (9:16). Look = styles/<style>.css picked by new-project --style.
+  Do not write scenes here: describe them in data/storyboard.json. build-timeline.mjs injects TIMING, BRAND and STORYBOARD;
+  scripts/ingest-raw-media.py sets the clip length on <video id="clip"> (or removes it when there is no video).
+-->
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <title>Farm market</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="scenes.css">
+    <link rel="stylesheet" href="layout.css">
+    <link rel="stylesheet" href="farm.css">
+    <link rel="stylesheet" href="styles/kraft.css">
+  </head>
+  <body class="style-kraft">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="16" data-width="1080" data-height="1920" style="width: 1080px; height: 1920px">
+      <div id="paper" class="layer"></div>
+      <!-- the customer's hero clip (assets/media/clip.mp4 from ingest-raw-media.py); hook + label scenes are transparent over it -->
+      <video id="clip" class="layer" src="assets/media/clip.mp4" data-start="0" data-duration="8" data-track-index="2" muted playsinline></video>
+      <div id="shake" class="layer"><div id="pulse" class="layer"><div id="stage" class="layer"></div></div></div>
+      <div id="mascot"></div><!-- the shared ink-paper runtime expects it; farm styles hide it -->
+      <div id="captions" class="layer"></div>
+      <div id="sig"><div class="sig-txt"></div></div>
+      <div id="flash" class="layer"></div>
+      <div id="fade" class="layer"></div>
+      <audio id="mix" src="assets/audio/mix.m4a" data-start="0" data-duration="16" data-track-index="10" data-volume="1"></audio>
+    </div>
+
+    <script>/*TIMING:BEGIN*/window.TIMING={"duration":16,"fps":30,"language":"vi","aspect":{"width":1080,"height":1920,"safe":{"top":220,"right":130,"bottom":420,"left":60},"captions":{"maxWords":5,"maxChars":30,"bottom":440,"width":900,"fontSize":52}},"beat0":0,"beatLen":0.5,"kick":[[4,31]],"drops":[],"outroBeat":24,"scenes":{"s01":{"start":0,"end":2.5,"outro":false,"lines":[{"on":0.05,"off":1.848,"words":[["để",0.05,0.181],["xoài",0.192,0.389],["trong",0.406,0.635],["tủ",0.655,0.786],["lạnh",0.797,0.994],["là",1.011,1.142],["hỏng",1.153,1.35],["nguyên",1.367,1.629],["quả",1.652,1.848]]}]},"s02":{"start":2.5,"end":5.5,"outro":false,"lines":[{"on":2.7,"off":4.944,"words":[["xoài",2.7,2.924],["tiết",2.943,3.167],["khí",3.186,3.373],["ethylene",3.389,3.762],["làm",3.794,3.981],["quả",3.997,4.183],["chín",4.2,4.423],["quá",4.443,4.629],["nhanh",4.645,4.944]]}]},"s03":{"start":5.5,"end":8.5,"outro":false,"lines":[{"on":5.7,"off":7.89,"words":[["duy",5.7,5.911],["trì",5.93,6.141],["kho",6.159,6.37],["lạnh",6.389,6.642],["chuẩn",6.664,6.96],["ở",6.986,7.113],["mức",7.124,7.335],["12",7.353,7.522],["độ",7.537,7.706],["c",7.721,7.89]]}]},"s04":{"start":8.5,"end":16,"outro":false,"lines":[{"on":8.7,"off":11.171,"words":[["giữ",8.7,8.864],["đúng",8.878,9.074],["nhiệt",9.091,9.319],["độ",9.339,9.47],["để",9.481,9.612],["xoài",9.623,9.819],["tươi",9.836,10.064],["lưu",10.431,10.626],["video",10.642,10.914],["nhé",10.938,11.171]]}]}},"captions":[{"start":-0.07,"end":0.851,"words":[["Để",0.05],["xoài",0.192],["trong",0.406],["tủ",0.655],["lạnh",0.797]]},{"start":0.891,"end":2.348,"words":[["là",1.011],["hỏng",1.153],["nguyên",1.367],["quả.",1.652]]},{"start":2.58,"end":3.837,"words":[["Xoài",2.7],["tiết",2.943],["khí",3.186],["ethylene",3.389],["làm",3.794]]},{"start":3.877,"end":5.444,"words":[["quả",3.997],["chín",4.2],["quá",4.443],["nhanh.",4.645]]},{"start":5.58,"end":6.826,"words":[["Duy",5.7],["trì",5.93],["kho",6.159],["lạnh",6.389],["chuẩn",6.664]]},{"start":6.866,"end":8.39,"words":[["ở",6.986],["mức",7.124],["12",7.353],["độ",7.537],["C.",7.721]]},{"start":8.58,"end":9.463,"words":[["Giữ",8.7],["đúng",8.878],["nhiệt",9.091],["độ",9.339],["để",9.481]]},{"start":9.503,"end":11.671,"words":[["xoài",9.623],["tươi.",9.836],["Lưu",10.431],["video",10.642],["nhé.",10.938]]}],"sfx":[],"env":[0,0,0,0.29,0.93,1,1,0.41,0.29,0.29,0.32,0.97,0.85,0.88,0.45,0.13,0.19,0.94,0.64,0.38,0.04,0.33,1,1,0.77,0.64,0.7,0.81,0.67,0.35,0.3,0.54,0.69,0.68,0.67,0.72,0.5,0.3,0.47,0.79,0.74,0.57,0.54,0.52,0.51,0.76,0.87,0.64,0.39,0.05,0.11,0.72,0.9,0.79,0.49,0.21,0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.01,0.15,0.26,0.55,0.96,0.83,0.86,0.22,0.03,0.68,1,1,0.07,0.02,0.03,0.04,0.58,0.81,0.76,0.69,0.34,0.14,0.52,0.81,0.87,0.1,0.08,0.07,1,0.91,0.87,0.81,1,1,0.91,0.99,0.77,0.74,0.73,0.8,0.68,0.5,0.31,0.03,0.09,0.58,0.85,0.6,0.31,0.04,0.15,0.13,0.74,0.56,0.68,0.57,0.14,0.2,0.53,0.8,0.7,0.64,0.55,0.65,0.81,0.79,0.72,0.78,0.51,0.04,0.01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.01,0.42,0.25,0.91,1,1,0.54,0.11,0.23,0.21,1,0.81,0.16,0.06,0.15,0.66,0.92,0.86,0.78,0.77,0.7,0.34,0.52,0.37,0.07,0.14,0.75,1,0.68,0.55,0.28,0.05,0.07,0.37,0.9,0.88,0.73,0.78,0.92,0.85,0.45,0.01,0,0.49,1,1,1,0.71,0.36,0.33,0.56,0.76,0.82,0.82,0.65,0.56,0.94,0.56,0.4,0.27,0.18,0.13,0.64,0.88,0.98,0.89,0.58,0.07,0.01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.01,0.12,0.41,0.84,0.73,0.53,0.41,0.88,1,0.87,0.79,0.66,0.68,0.81,0.9,0.29,0.28,0.72,0.9,0.85,0.6,0.25,0.19,0.41,0.85,0.87,0.61,0.24,0.15,0.14,0.07,0.84,0.74,0.79,0.39,0.02,0.01,0.79,1,1,1,0.89,0.26,0.01,0,0,0,0,0,0,0,0,0.04,0.69,0.84,1,1,0.96,0.36,0.1,0.65,1,0.94,0.48,0.66,1,1,0.9,0.91,0.74,0.69,0.66,0.61,0.58,0.43,0.18,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]};/*TIMING:END*/</script>
+    <script>/*BRAND:BEGIN*/window.BRAND={"name":"SoKinL AI","slug":"sokinl-ai","signature":"SoKinL AI","signatureAt":1,"tagline":"Làm video từ những gì bạn có.","hudLabel":"SOKINL AI","outroLine":"","url":"editor.kimminso.com","logo":"assets/brand/logo-dark-bg.png","logoOnLight":"assets/brand/logo-light-bg.png","logoMark":"assets/brand/logo-mark.png","colors":{"primary":"#b5530f","secondary":"#e8a317","accent":"#c0392b"}};/*BRAND:END*/</script>
+    <script>/*STORYBOARD:BEGIN*/window.STORYBOARD={"scenes":[{"id":"s01","type":"hook","lines":[{"text":"Sai lầm khi bảo quản"}],"sub":"Đặt trực tiếp tại vườn","audioDuration":2.17,"sceneDuration":2.67,"duration":2.67},{"id":"s02","type":"label","top":"NGUYÊN CHẤT","title":"Khí ethylene thúc chín","bottom":"","stamp":"CHỌN LỌC","audioDuration":2.98,"sceneDuration":3.48,"duration":3.48},{"id":"s03","type":"tips","title":"Chất lượng","card":{"head":"Đặc tính","rows":[{"label":"","text":"Nhiệt độ chuẩn 12 độ C"}]},"audioDuration":2.92,"sceneDuration":3.42,"duration":3.42},{"id":"s04","type":"tips","title":"Cách dùng","card":{"head":"Gọn và dễ","rows":[{"label":"","text":"Mẹo giữ xoài tươi lâu"}]},"audioDuration":3.13,"sceneDuration":3.63,"duration":3.63}]};/*STORYBOARD:END*/</script>
+    <script src="runtime/motion-runtime.js"></script>
+    <script src="runtime/karaoke-captions.js"></script>
+    <script src="runtime/brand-signature.js"></script>
+    <script src="runtime/scene-registry.js"></script>
+    <script src="scenes/ink-dom.js"></script>
+    <script src="scenes/ink-scenes.js"></script>
+    <script src="scenes/ink-cards.js"></script>
+    <script src="scenes/ink-main.js"></script>
+    <script src="scenes/farm-scenes.js"></script>
+    <script>
+      (() => {
+        document.documentElement.lang = window.TIMING.language || "vi";
+        const kit = MotionKit.create(window.TIMING);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = kit.tl; // explicit registration: hyperframes lint checks this file
+        InkTheme.build(kit, {
+          // a hard cut ("none", used by the label over the running clip) swaps at once; paper moves keep the old sheet
+          // until the new one covers it
+          pickTransition: FarmScenes.pickTransition,
+          outro: (el, t1, next) => kit.tl.set(el, { autoAlpha: 0 }, next === "none" ? t1 : t1 + 0.65),
+        });
+      })();
+    </script>
+  </body>
+</html>

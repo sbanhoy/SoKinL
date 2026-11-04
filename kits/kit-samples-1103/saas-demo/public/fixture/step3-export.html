@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SoKinL Studio — Bước 3: Xuất Bản</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card-bg: #141b26;
+      --surface: #1e2838;
+      --accent: #00ffcc;
+      --accent-orange: #ff7a1a;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #233044;
+      --border-active: #00ffcc;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 40px 60px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .logo-badge {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--accent-orange), #ff4500);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 22px;
+      color: #fff;
+    }
+    .brand-title {
+      font-size: 28px;
+      font-weight: 800;
+    }
+    .stepper {
+      display: flex;
+      gap: 16px;
+    }
+    .step-pill {
+      padding: 12px 24px;
+      border-radius: 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .step-pill.active {
+      background: rgba(0, 255, 204, 0.1);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      flex: 1;
+    }
+    .banner {
+      background: linear-gradient(90deg, rgba(0, 255, 204, 0.1), rgba(255, 122, 26, 0.05));
+      border: 2px solid var(--accent);
+      border-radius: 20px;
+      padding: 24px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .banner-title {
+      font-size: 28px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .pass-badge {
+      background: var(--accent);
+      color: #000;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-weight: 800;
+      font-size: 16px;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .metric-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      text-align: center;
+    }
+    .metric-value {
+      font-size: 40px;
+      font-weight: 900;
+      color: var(--accent);
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+    .metric-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .metric-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .export-box {
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .export-info {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .export-title {
+      font-size: 24px;
+      font-weight: 800;
+    }
+    .export-sub {
+      font-size: 16px;
+      color: var(--text-muted);
+    }
+    .cta-btn {
+      background: linear-gradient(135deg, var(--accent-orange), #ff4500);
+      color: #fff;
+      font-size: 20px;
+      font-weight: 800;
+      padding: 18px 48px;
+      border-radius: 16px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 30px rgba(255, 122, 26, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo-badge">S</div>
+      <div class="brand-title">SoKinL Studio</div>
+    </div>
+    <div class="stepper">
+      <div class="step-pill">1. Chọn Kit</div>
+      <div class="step-pill">2. Chọn Look</div>
+      <div class="step-pill active">3. XUẤT BẢN & KIỂM ĐỊNH</div>
+    </div>
+  </header>
+
+  <div class="main-content">
+    <div class="banner">
+      <div class="banner-title">
+        Kiểm Định Tiêu Chuẩn Kỹ Thuật Video
+        <span class="pass-badge">9/9 CHECKS PASS</span>
+      </div>
+      <div style="color: var(--accent); font-weight: 700; font-size: 18px;">
+        Đã sẵn sàng bàn giao
+      </div>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-value">1080×1920</div>
+        <div class="metric-title">Khung Hình 9:16</div>
+        <div class="metric-sub">30 FPS Progressive</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-value">-14.0 LUFS</div>
+        <div class="metric-title">Âm Lượng EBU R128</div>
+        <div class="metric-sub">True Peak ≤ -1.5 dBFS</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-value">Rec.709</div>
+        <div class="metric-title">Không Gian Màu</div>
+        <div class="metric-sub">Chuẩn Điện Ảnh BT.709</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-value">3 BƯỚC</div>
+        <div class="metric-title">Quy Trình Tinh Gọn</div>
+        <div class="metric-sub">Tự động kết xuất hoàn toàn</div>
+      </div>
+    </div>
+
+    <div class="export-box">
+      <div class="export-info">
+        <div class="export-title">Bản Master Hoàn Tất: saas-demo.v4-render.mp4</div>
+        <div class="export-sub">Xuất đồng thời bản master dọc 9:16 và bản ngang 16:9 với đầy đủ metadata</div>
+      </div>
+      <button class="cta-btn">Tải Video Master MP4</button>
+    </div>
+  </div>
+</body>
+</html>

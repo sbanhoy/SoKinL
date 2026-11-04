@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, height=1920">
+  <title>Title: Typewriter Cursor</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 1080px; height: 1920px; overflow: hidden;
+      background: #022C22; font-family: 'Be Vietnam Pro', sans-serif;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .safe-zone {
+      position: absolute; left: 72px; top: 300px; width: 936px; height: 1300px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+    }
+    .chalk-title {
+      font-size: 84px; font-weight: 900; color: #FFFFFF;
+      letter-spacing: -2px; line-height: 1.25;
+    }
+    .cursor-block {
+      display: inline-block; width: 24px; height: 80px;
+      background: #34D399; vertical-align: middle; margin-left: 10px;
+      animation: cursorBlink 0.8s infinite;
+    }
+    @keyframes cursorBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="safe-zone">
+    <h1 class="chalk-title">
+      HỌC HỎI MỖI NGÀY <span class="cursor-block"></span>
+    </h1>
+  </div>
+  <script>
+    window.SFX = "chalk-writing.mp3";
+    window.__seek = function(t) {
+      document.querySelector('.cursor-block').style.animation = 'none';
+      document.querySelector('.cursor-block').style.opacity = '1';
+    };
+  </script>
+</body>
+</html>

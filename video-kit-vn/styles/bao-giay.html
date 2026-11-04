@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, height=1920">
+  <title>Style: Báo Giấy (Editorial Magazine)</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background-color: #FAF6ED;
+      background-image: linear-gradient(rgba(44, 40, 37, 0.03) 1px, transparent 1px);
+      background-size: 100% 36px;
+      font-family: 'Be Vietnam Pro', Georgia, serif;
+      color: #24211E;
+      position: relative;
+    }
+    .safe-container {
+      position: absolute;
+      left: 72px;
+      top: 300px;
+      width: 936px;
+      height: 1300px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .newspaper-header {
+      border-top: 3px solid #24211E;
+      border-bottom: 1px solid #24211E;
+      padding: 12px 0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 24px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      animation: fadeIn 0.6s ease both;
+    }
+    .headline-wrap {
+      margin-top: 24px;
+    }
+    .kicker {
+      font-size: 30px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #991B1B;
+      margin-bottom: 12px;
+    }
+    .hero-headline {
+      font-size: 66px;
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -1.5px;
+      animation: fadeInUp 0.7s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .divider-double {
+      border: none;
+      border-top: 4px solid #24211E;
+      border-bottom: 1px solid #24211E;
+      height: 7px;
+      margin: 20px 0 28px 0;
+    }
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      animation: fadeInUp 0.7s 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .column-story {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .drop-cap {
+      float: left;
+      font-size: 64px;
+      line-height: 58px;
+      font-weight: 900;
+      padding-right: 10px;
+      padding-top: 2px;
+      color: #991B1B;
+    }
+    .column-story p {
+      font-size: 28px;
+      line-height: 1.5;
+      color: #37332F;
+      text-align: left;
+    }
+    .pull-quote {
+      background: #F2ECE0;
+      border-left: 6px solid #24211E;
+      padding: 24px 28px;
+      font-style: italic;
+      font-size: 34px;
+      line-height: 1.35;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+    .newspaper-footer {
+      border-top: 2px solid #24211E;
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      animation: fadeInUp 0.7s 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .caption-editorial {
+      font-size: 48px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+    .page-stamp {
+      font-size: 26px;
+      font-weight: 800;
+      text-transform: uppercase;
+      border: 2px solid #24211E;
+      padding: 8px 18px;
+      letter-spacing: 1px;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    @keyframes fadeInUp {
+      0% { transform: translateY(30px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="safe-container">
+    <div>
+      <div class="newspaper-header">
+        <span>BẢN TIN XU HƯỚNG SỐ 44</span>
+        <span>HÀ NỘI • THÁNG 11 / 2026</span>
+        <span>TRANG 01</span>
+      </div>
+
+      <div class="headline-wrap">
+        <div class="kicker">TIÊU ĐIỂM KINH DOANH</div>
+        <h1 class="hero-headline">
+          Làn Sóng Doanh Nghiệp Tinh Gọn: Tự Động Hoá Khâu Nội Dung
+        </h1>
+      </div>
+
+      <hr class="divider-double">
+    </div>
+
+    <div class="editorial-grid">
+      <div class="column-story">
+        <p>
+          <span class="drop-cap">T</span>rong năm 2026, các nhà sáng tạo đơn lẻ đang sở hữu sức mạnh truyền thông tương đương một toà soạn truyền thống. Bằng cách chuẩn hoá quy trình sản xuất, chi phí nhân sự giảm đến 70%.
+        </p>
+        <div class="pull-quote">
+          “Tốc độ và sự kiên trì là lợi thế cạnh tranh duy nhất còn lại.”
+        </div>
+      </div>
+
+      <div class="column-story">
+        <p>
+          Quy tắc cốt lõi không nằm ở việc sở hữu thiết bị đắt tiền, mà là khả năng tái đóng gói một ý tưởng thành nhiều định dạng video khác nhau trong thời gian ngắn nhất.
+        </p>
+        <p>
+          Những thương hiệu bắt kịp làn sóng tự động hoá đang chiếm lĩnh vị trí dẫn đầu trên toàn bộ nền tảng mạng xã hội.
+        </p>
+      </div>
+    </div>
+
+    <div class="newspaper-footer">
+      <h2 class="caption-editorial">Theo dõi ấn phẩm tiếp theo</h2>
+      <div class="page-stamp">ẤN BẢN ĐẶC BIỆT</div>
+    </div>
+  </div>
+
+  <script>
+    window.__seek = function(t) {
+      document.querySelectorAll('.newspaper-header, .hero-headline, .editorial-grid, .newspaper-footer').forEach(el => {
+        el.style.animation = 'none';
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+      });
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+{
+  "format": "hypit.result-value@1",
+  "value": {
+    "clips": [
+      {
+        "artifact": null,
+        "fadeInSamples": 0,
+        "fadeOutSamples": 0,
+        "gain": 1,
+        "id": "main-timeline.full-window",
+        "sourceTime": {
+          "pieces": [
+            {
+              "rate": {
+                "denominator": 1,
+                "numerator": 1
+              },
+              "sourceAtStart": {
+                "denominator": 1,
+                "numerator": 0
+              },
+              "target": {
+                "endSampleExclusive": 4128000,
+                "startSample": 0
+              }
+            }
+          ],
+          "sourceSampleFrames": 4128000
+        },
+        "subjectId": "mix-clip",
+        "target": {
+          "endSampleExclusive": 4128000,
+          "startSample": 0
+        }
+      }
+    ],
+    "id": "mix-track",
+    "kind": "audio",
+    "timelineId": "main-timeline"
+  },
+  "resources": [
+    {
+      "at": [
+        "clips",
+        0,
+        "artifact"
+      ],
+      "file": {
+        "kind": "build-file",
+        "path": "files/file-0001.wav",
+        "size": 16512078,
+        "mediaType": "audio/wav"
+      }
+    }
+  ]
+}

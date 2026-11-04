@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SoKinL Studio · Bản chuyên sâu</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">SK</div>
+        <div>
+          <div class="brand-name">SoKinL <span>Studio</span></div>
+          <div class="brand-sub">8 bộ dựng video dọc · kiểm duyệt 3 bước A/B/C · quản lý tập trung</div>
+        </div>
+      </div>
+      <nav class="topnav">
+        <a class="navbtn" href="/">Trang chủ</a>
+        <button class="navbtn" data-view="projects">Danh sách video</button>
+        <button class="navbtn" data-view="3d-showcase">Mô hình 3D</button>
+        <button class="navbtn" id="btn-route">Chọn nhanh bộ dựng</button>
+        <button class="navbtn" data-view="preflight">Kiểm tra máy chủ</button>
+        <button class="navbtn primary" id="btn-new">+ Dựng video mới</button>
+      </nav>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar" id="sidebar">
+        <div class="side-head">
+          <span>Thư mục dự án</span>
+          <button class="icon-btn" id="btn-refresh" title="Quét lại danh sách">↻</button>
+        </div>
+        <div class="side-search">
+          <input type="search" id="project-search" placeholder="Tìm theo tên, id, kit..." autocomplete="off" />
+        </div>
+        <div id="project-list" class="project-list"><div class="muted">Đang tìm các dự án video...</div></div>
+      </aside>
+      <section class="content" id="content">
+        <div class="empty-state">
+          <div class="spin">◌</div>
+          <p>Đang tải dữ liệu...</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="log-drawer" class="log-drawer hidden">
+    <div class="log-head">
+      <div class="log-title"><span class="dot" id="log-dot"></span><span id="log-title">Tiến trình</span></div>
+      <div class="log-actions">
+        <button class="ghost" id="log-cancel">Dừng chạy</button>
+        <button class="ghost" id="log-close">Đóng lại</button>
+      </div>
+    </div>
+    <pre id="log-body" class="log-body"></pre>
+  </div>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-card" id="modal-card"></div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script type="module" src="components/ThreeJsViewer.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // P3 R&D Schematic & SKU Specs integration for Advanced Studio
+    (function () {
+      const ADV_SKU_DATA = {
+        "hard-case": {
+          sku: "SKU: P3-CASE-220",
+          name: "Vali Chống Sốc Chuyên Dụng",
+          desc: "Khung vỏ chịu lực dạng hộp kín có gân gia cường, ngàm đôi snap-fit và rãnh gioăng chống ẩm TPU.",
+          dim: "220 × 160 × 85 mm",
+          material: "PETG Chịu Va Đập",
+          time: "6h 45m (0.2mm layer)",
+          cogs: "340g · $0 API / 85.000₫",
+        },
+        "tech-gadget": {
+          sku: "SKU: P3-IOT-095",
+          name: "Thiết Bị IoT Edge Thông Minh",
+          desc: "Vỏ bảo vệ bo mạch vi điều khiển, khe thoát nhiệt đối lưu và ngàm cài ray DIN 35mm tiêu chuẩn.",
+          dim: "95 × 65 × 28 mm",
+          material: "PLA Nhám (Matte PLA)",
+          time: "2h 15m (0.2mm layer)",
+          cogs: "68g · $0 API / 18.000₫",
+        },
+        "cosmetic-bottle": {
+          sku: "SKU: P3-BTL-140",
+          name: "Chai Mỹ Phẩm Bơm Chân Không",
+          desc: "Kết cấu chai mỹ phẩm vòi bơm định lượng Airless Pump chống oxy hoá dung dịch, in SLA quang hoá.",
+          dim: "45 × 45 × 140 mm",
+          material: "Resin SLA (Clear / Tough)",
+          time: "3h 10m (0.05mm layer)",
+          cogs: "95g · $0 API / 45.000₫",
+        },
+        "parametric-crystal": {
+          sku: "SKU: P3-CRY-110",
+          name: "Khối Tinh Thể Tham Số Voronoi",
+          desc: "Hình học đa diện tham số đa tầng kết hợp tán sắc Voronoi, in sợi PLA Silk lưỡng sắc cao cấp.",
+          dim: "80 × 80 × 110 mm",
+          material: "PLA Silk (Dual-color)",
+          time: "4h 00m (0.16mm layer)",
+          cogs: "145g · $0 API / 38.000₫",
+        },
+      };
+
+      let currentAdvPreset = "hard-case";
+
+      function updateAdvSkuUI(presetId) {
+        const data = ADV_SKU_DATA[presetId] || ADV_SKU_DATA["hard-case"];
+        const codeEl = document.getElementById("adv-sku-code");
+        const nameEl = document.getElementById("adv-sku-name");
+        const descEl = document.getElementById("adv-sku-desc");
+        const dimEl = document.getElementById("adv-sku-dim");
+        const matEl = document.getElementById("adv-sku-material");
+        const timeEl = document.getElementById("adv-sku-time");
+        const cogsEl = document.getElementById("adv-sku-cogs");
+
+        if (codeEl) codeEl.textContent = data.sku;
+        if (nameEl) nameEl.textContent = data.name;
+        if (descEl) descEl.textContent = data.desc;
+        if (dimEl) dimEl.textContent = data.dim;
+        if (matEl) matEl.textContent = data.material;
+        if (timeEl) timeEl.textContent = data.time;
+        if (cogsEl) cogsEl.textContent = data.cogs;
+      }
+
+      function downloadBlueprint(btn) {
+        const origText = btn ? btn.innerHTML : "";
+        if (btn) {
+          btn.disabled = true;
+          btn.innerHTML = "⏳ Đang xuất SVG...";
+        }
+        try {
+          const link = document.createElement("a");
+          link.href = `/api/schematic/preset/${encodeURIComponent(currentAdvPreset)}?download=1`;
+          link.download = `${currentAdvPreset}-schematic-1080x1920.svg`;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        } catch (err) {
+          alert("Lỗi xuất bản vẽ: " + err.message);
+        } finally {
+          if (btn) {
+            setTimeout(() => {
+              btn.disabled = false;
+              btn.innerHTML = origText;
+            }, 800);
+          }
+        }
+      }
+
+      function injectAdvancedSchematicUI() {
+        const toolbar = document.querySelector(".adv-3d-toolbar .toolbar-btns");
+        if (toolbar && !document.getElementById("btn-export-schematic")) {
+          const exportBtn = document.createElement("button");
+          exportBtn.type = "button";
+          exportBtn.className = "stage-btn btn-export-schematic";
+          exportBtn.id = "btn-export-schematic";
+          exportBtn.title = "Tải bản vẽ kỹ thuật Isometric 1080x1920 SVG";
+          exportBtn.innerHTML = "📐 Xuất Blueprint SVG";
+          exportBtn.addEventListener("click", () => downloadBlueprint(exportBtn));
+          toolbar.appendChild(exportBtn);
+        }
+
+        const sidebar = document.querySelector(".adv-3d-sidebar-box");
+        if (sidebar && !document.getElementById("adv-sku-specs-card")) {
+          const card = document.createElement("div");
+          card.className = "panel sku-specs-card-adv";
+          card.id = "adv-sku-specs-card";
+          card.style.marginBottom = "14px";
+          card.innerHTML = `
+            <div class="panel-head" style="display:flex;justify-content:space-between;align-items:center">
+              <span id="adv-sku-code" style="font-family:var(--mono);font-weight:700;color:var(--accent);background:var(--paper-2);padding:2px 8px;border-radius:4px;border:1px solid var(--rule)">SKU: P3-CASE-220</span>
+              <span class="badge" style="background:#52d6a4;color:#080d10;font-weight:700">P3 R&amp;D IN 3D</span>
+            </div>
+            <div style="padding:14px 16px">
+              <div style="font-weight:700;font-size:15px;margin-bottom:4px;color:var(--ink)" id="adv-sku-name">Vali Chống Sốc Chuyên Dụng</div>
+              <div style="font-size:12.5px;color:var(--muted);line-height:1.5;margin-bottom:12px" id="adv-sku-desc">Khung vỏ chịu lực dạng hộp kín có gân gia cường, ngàm đôi snap-fit và rãnh gioăng chống ẩm TPU.</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;margin-bottom:12px">
+                <div style="background:var(--surface);border:1px solid var(--rule);padding:8px 10px;border-radius:6px">
+                  <div style="color:var(--muted);font-size:11px">Kích thước in</div>
+                  <div style="font-weight:600;color:var(--ink)" id="adv-sku-dim">220 × 160 × 85 mm</div>
+                </div>
+                <div style="background:var(--surface);border:1px solid var(--rule);padding:8px 10px;border-radius:6px">
+                  <div style="color:var(--muted);font-size:11px">Vật liệu</div>
+                  <div style="font-weight:600;color:var(--ink)" id="adv-sku-material">PETG Chịu Va Đập</div>
+                </div>
+                <div style="background:var(--surface);border:1px solid var(--rule);padding:8px 10px;border-radius:6px">
+                  <div style="color:var(--muted);font-size:11px">Thời gian in</div>
+                  <div style="font-weight:600;color:var(--ink)" id="adv-sku-time">6h 45m (0.2mm)</div>
+                </div>
+                <div style="background:var(--surface);border:1px solid var(--rule);padding:8px 10px;border-radius:6px">
+                  <div style="color:var(--muted);font-size:11px">Trọng lượng / COGS</div>
+                  <div style="font-weight:600;color:var(--ink)" id="adv-sku-cogs">340g · $0 API / 85.000₫</div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-sm primary btn-export-schematic" id="btn-adv-download-blueprint" style="width:100%;justify-content:center">
+                📐 Tải Bản Vẽ Kỹ Thuật (SVG 1080×1920)
+              </button>
+            </div>
+          `;
+          sidebar.insertBefore(card, sidebar.firstChild);
+
+          const cardDlBtn = document.getElementById("btn-adv-download-blueprint");
+          if (cardDlBtn) {
+            cardDlBtn.addEventListener("click", () => downloadBlueprint(cardDlBtn));
+          }
+        }
+
+        const chips = document.querySelectorAll("[data-adv-preset]");
+        chips.forEach((chip) => {
+          if (!chip.dataset.skuHooked) {
+            chip.dataset.skuHooked = "1";
+            chip.addEventListener("click", () => {
+              currentAdvPreset = chip.dataset.advPreset;
+              updateAdvSkuUI(currentAdvPreset);
+            });
+          }
+        });
+      }
+
+      const observer = new MutationObserver(() => {
+        if (document.querySelector(".showcase-3d-adv-layout")) {
+          injectAdvancedSchematicUI();
+        }
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+    })();
+  </script>
+</body>
+</html>

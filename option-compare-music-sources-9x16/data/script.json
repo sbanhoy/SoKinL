@@ -1,0 +1,119 @@
+{
+  "title": "Pixabay, Mixkit, YouTube Audio hay Freesound: chọn nguồn nhạc/SFX free nào?",
+  "source": "agentvid-kits-2026-10/FACTS-option-compare-music-sources.md — 4 nguồn, license kiểm lại từ trang chính thức ngày 22/10/2026 (Pixabay Content License, Mixkit License, YouTube Help, Freesound FAQ). Mọi claim trên hình/voice trace về data/facts.md.",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Hải Đăng",
+    "tempo": 1
+  },
+  "align": "auto",
+  "language": "vi",
+  "scenes": [
+    {
+      "id": "s01-stack",
+      "lines": [
+        {
+          "text": "Pixabay, Mixkit, YouTube Audio, Freesound: bốn nguồn dễ chọn nhầm."
+        }
+      ]
+    },
+    {
+      "id": "s02-pixabay",
+      "lines": [
+        {
+          "text": "Pixabay: nhạc miễn phí, thương mại được, không bắt ghi công."
+        },
+        {
+          "text": "Chỉ đừng đăng lại track như sản phẩm riêng."
+        }
+      ]
+    },
+    {
+      "id": "s03-mixkit",
+      "lines": [
+        {
+          "text": "Mixkit: nhạc free cho video, thương mại được."
+        },
+        {
+          "text": "Nhưng mỗi item một license, đọc trước khi tải."
+        }
+      ]
+    },
+    {
+      "id": "s04-ytaudio",
+      "lines": [
+        {
+          "text": "YouTube Audio: nhạc miễn phí cho video."
+        },
+        {
+          "text": "Có track bắt buộc ghi công; phạm vi là YouTube."
+        }
+      ]
+    },
+    {
+      "id": "s05-freesound",
+      "lines": [
+        {
+          "text": "Freesound: thư viện SFX người dùng đóng góp."
+        },
+        {
+          "text": "Mỗi file một loại giấy phép khác nhau."
+        },
+        {
+          "text": "Có file phải ghi công, có file không dùng thương mại."
+        }
+      ]
+    },
+    {
+      "id": "s06-pick",
+      "lines": [
+        {
+          "text": "Chọn nhanh nhé."
+        },
+        {
+          "text": "Nhạc thương mại: Pixabay."
+        },
+        {
+          "text": "Nhạc free: Mixkit. Video YouTube: YT Audio."
+        },
+        {
+          "text": "Còn Freesound?"
+        }
+      ]
+    },
+    {
+      "id": "s07-focus",
+      "lines": [
+        {
+          "text": "Freesound chỉ khi cần một tiếng động lạ."
+        },
+        {
+          "text": "Và chịu đọc license từng file."
+        },
+        {
+          "text": "Lọc file trước khi tải."
+        }
+      ]
+    },
+    {
+      "id": "s08-rule",
+      "lines": [
+        {
+          "text": "Miễn phí không có nghĩa là dùng được mọi nơi."
+        },
+        {
+          "text": "Đọc giấy phép từng bài trước khi xuất."
+        }
+      ]
+    },
+    {
+      "id": "s09-outro",
+      "outro": true,
+      "lines": [
+        {
+          "text": "Lưu lại để dùng."
+        }
+      ]
+    }
+  ]
+}

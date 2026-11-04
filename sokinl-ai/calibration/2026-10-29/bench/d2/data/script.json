@@ -1,0 +1,85 @@
+{
+  "title": "PETG 300mm/s Không Lỗi",
+  "source": "data/facts.md",
+  "editorial_core": {
+    "target_audience": "Người dùng máy in 3D làm tại nhà hoặc bán sản phẩm 3D.",
+    "pain_or_curiosity": "Các vấn đề kỹ thuật khi in (kéo sợi, tốc độ chậm, sai thông số) và chi phí bị phân tán.",
+    "core_message": "Dùng PETG 300mm/s, sai số 0.02mm là khắc phục mọi lỗi in nhanh."
+  },
+  "hook_selection": {
+    "hook_candidates": [
+      {
+        "angle": "pain_or_mistake",
+        "text": "In PETG mà cứ bị kéo sợi, tốn cả nguyên cuộn."
+      },
+      {
+        "angle": "result_or_stat",
+        "text": "Dùng nhựa 0.02mm, in chuẩn ngay lần đầu."
+      },
+      {
+        "angle": "curiosity_question",
+        "text": "Sao PETG lại dễ đứt, không in được nhanh?"
+      }
+    ],
+    "selected_hook": "In PETG mà cứ bị kéo sợi, tốn cả nguyên cuộn.",
+    "selection_reason": "Trực tiếp chạm vào nỗi đau khiến người sáng tạo nản lòng nhất (lỗi in)."
+  },
+  "language": "vi",
+  "align": "estimate",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Thanh Bình"
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "voiceover": "In PETG 3D mà cứ bị kéo sợi, tốn cả cuộn.",
+      "on_screen_text": "Đứt sợi? Tốn tiền vô ích",
+      "lines": [
+        {
+          "text": "In PETG 3D mà cứ bị kéo sợi, tốn cả cuộn."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "voiceover": "PETG ba trăm mi-li-mét trên giây giúp tốc độ nhanh, giảm thời gian chờ in.",
+      "on_screen_text": "Tốc độ 300mm/s: In siêu nhanh",
+      "lines": [
+        {
+          "text": "PETG ba trăm mi-li-mét trên giây giúp tốc độ nhanh, giảm thời gian chờ in."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "voiceover": "Sai số không phẩy không hai mi-li-mét đảm bảo lớp nhựa ép khít, không bong.",
+      "on_screen_text": "Sai số 0.02mm: Độ khít hoàn hảo",
+      "lines": [
+        {
+          "text": "Sai số không phẩy không hai mi-li-mét đảm bảo lớp nhựa ép khít, không bong."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "voiceover": "Một kilogam nhựa chất lượng, chỉ hai trăm tám mươi nghìn đồng cho cả cuộn",
+      "on_screen_text": "Giá 280K",
+      "lines": [
+        {
+          "text": "Một kilogam nhựa chất lượng, chỉ hai trăm tám mươi nghìn đồng cho cả cuộn"
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "voiceover": "Đặt ngay PETG ba trăm mi-li-mét trên giây trước khi khổ nhựa bị hết.",
+      "on_screen_text": "Nhấn mua ngay giờ này",
+      "lines": [
+        {
+          "text": "Đặt ngay PETG ba trăm mi-li-mét trên giây trước khi khổ nhựa bị hết."
+        }
+      ]
+    }
+  ]
+}

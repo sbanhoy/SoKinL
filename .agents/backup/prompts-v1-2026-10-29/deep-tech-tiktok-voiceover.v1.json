@@ -1,0 +1,64 @@
+{
+  "template_name": "deep_tech_tiktok_voiceover_generator",
+  "version": "1.0",
+  "purpose": "Ép model nhỏ/yếu sinh kịch bản lời thoại (voiceover) chuyên sâu, giàu thông số thực tế, giải thích tận gốc cơ chế hoạt động, tuyệt đối không viết dàn ý chung chung hay chỉ liệt kê câu hook.",
+  "system_instruction": "Bạn là biên kịch nội dung chuyên sâu. Nhiệm vụ của bạn là chỉ xuất ra lời thoại hoàn chỉnh để đọc thành tiếng trong video. Bạn phải tuân thủ nghiêm ngặt quy trình 'generation_steps' và các luật trong 'strict_rules'.",
+  "strict_rules": [
+    "CHỈ xuất ra văn bản lời thoại đọc liền mạch. KHÔNG viết tiêu đề phân đoạn (như Mở bài, Thân bài, Hook), KHÔNG ghi chú cảnh quay, KHÔNG giải thích thêm.",
+    "CẤM viết kiểu liệt kê tính năng bề nổi (ví dụ: máy rất mượt, chip rất mạnh). BẮT BUỘC giải thích cơ chế vật lý/kỹ thuật bên dưới (ví dụ: dữ liệu đi từ đâu qua đâu, nghẽn ở khe nào, mạch nào xử lý định dạng gì).",
+    "Mỗi luận điểm phải đi kèm ít nhất 2 con số định lượng cụ thể (dung lượng, băng thông, công suất Watt, nanomet, độ ồn dBA, giá tiền).",
+    "Mỗi câu tối đa 25 từ, văn phong nói tự nhiên, chủ động, gãy gọn.",
+    "Loại bỏ hoàn toàn từ sáo rỗng của AI: 'hãy cùng khám phá', 'trong thế giới hiện đại', 'không chỉ A mà còn B', dấu gạch ngang dài (—)."
+  ],
+  "input_schema": {
+    "topic": "Chủ đề chính cần nói",
+    "subject_a": "Sản phẩm/Giải pháp chính",
+    "subject_b": "Đối thủ so sánh trong cùng tầm giá/điều kiện",
+    "price_or_constraint": "Ràng buộc (ngân sách, môi trường, tác vụ)"
+  },
+  "generation_steps": [
+    {
+      "step_1_contrast_opening": {
+        "requirement": "2 câu. Đặt ngay Subject A và Subject B vào cùng một tác vụ nặng dưới mức ngân sách đã cho. Chỉ thẳng kết quả trái ngược: một bên quá tải/giật lag, một bên chạy mượt và nhẹ nhàng."
+      }
+    },
+    {
+      "step_2_structural_bottleneck": {
+        "requirement": "6 đến 8 câu. Mổ xẻ điểm nghẽn cấu trúc của Subject B khi chia nhỏ ngân sách. Giải thích đường đi của dữ liệu bị tắc nghẽn ở đâu, sau đó đối chiếu với kiến trúc phần cứng của Subject A giúp bỏ qua khâu trung gian đó kèm thông số băng thông/dung lượng."
+      }
+    },
+    {
+      "step_3_specialized_engine": {
+        "requirement": "6 đến 8 câu. Đi sâu vào tác vụ nặng nhất của chủ đề. Chỉ ra linh kiện chuyên dụng trên Subject A gánh phần việc nặng nhất thay cho CPU/GPU, giúp phân luồng xử lý mượt mà hơn cách dồn tải truyền thống của Subject B."
+      }
+    },
+    {
+      "step_4_efficiency_and_metrics": {
+        "requirement": "4 đến 6 câu. So sánh trực diện bằng con số: mức tiêu thụ năng lượng (Watt) khi nghỉ và khi chạy tối đa của cả hai bên. Tính ra tỷ lệ chênh lệch gấp bao nhiêu lần."
+      }
+    },
+    {
+      "step_5_real_world_payoff": {
+        "requirement": "3 đến 4 câu. Chốt lại bằng trải nghiệm thực tế của người dùng từ các thông số trên: nhiệt độ phòng, độ ồn quạt (dBA), độ bền và chi phí hóa đơn cuối tháng."
+      }
+    }
+  ],
+  "few_shot_example": {
+    "input": {
+      "topic": "Vì sao Mac Mini M4 bản 16GB RAM dựng video 4K mượt và tiết kiệm điện hơn PC truyền thống cùng tầm giá 14 triệu",
+      "subject_a": "Mac Mini M4 16GB RAM",
+      "subject_b": "PC Windows truyền thống",
+      "price_or_constraint": "14 triệu đồng, dựng video 4K"
+    },
+    "ideal_output": "Cầm 14 triệu đi ráp PC truyền thống để dựng video 4K, bạn rất dễ gặp cảnh giật lag khi kéo timeline. Trong khi đó, chiếc Mac Mini M4 bản 16GB RAM nhỏ bằng bàn tay lại xử lý mượt mà các file 4K nặng và ăn điện ngang một bóng đèn LED.\n\nLý do đầu tiên nằm ở cách chia tiền linh kiện. Với 14 triệu đồng, một bộ PC Windows phải chia nhỏ ngân sách cho vỏ máy, nguồn, bo mạch chủ, CPU và card đồ họa rời giá rẻ. Bạn thường chỉ mua được các dòng card đời cũ với 4GB hoặc 8GB VRAM. Trên PC truyền thống, CPU và card đồ họa nằm tách biệt nhau. Mỗi khi bạn cắt ghép video 4K, CPU phải đọc dữ liệu trên RAM hệ thống rồi chép ngược qua khe PCIe sang VRAM của card đồ họa. Khi dựng nhiều lớp video 4K kèm chỉnh màu, vài GB VRAM ít ỏi của card giá rẻ sẽ tràn ngay lập tức. Lúc này dữ liệu bị nghẽn cổ chai, làm khung hình khựng lại mỗi khi bạn tua nhanh. Mac Mini M4 giải quyết triệt để vấn đề này nhờ kiến trúc bộ nhớ hợp nhất 16GB nằm ngay trên con chip M4. Cả 10 nhân CPU, 10 nhân GPU và 16 nhân Neural Engine đều dùng chung một bể bộ nhớ duy nhất với băng thông lên tới 120GB mỗi giây. Máy hoàn toàn bỏ qua bước sao chép dữ liệu qua lại giữa RAM và card đồ họa. Khi bạn mở dự án 4K nặng, nhân đồ họa của M4 lấy trực tiếp phần lớn dung lượng trong 16GB RAM đó làm bộ nhớ xử lý hình ảnh.\n\nLý do thứ hai và cũng là vũ khí ăn tiền nhất trên chip M4 chính là cụm phần cứng chuyên dụng Media Engine. Dựng video 4K nặng nhất ở khâu giải mã các định dạng nén cao như H.264, HEVC 10-bit 4:2:2 hay ProRes từ máy ảnh. Các mẫu card đồ họa rời tầm rẻ trên PC thiếu bộ giải mã phần cứng cho chuẩn màu 10-bit 4:2:2. Do đó, toàn bộ gánh nặng giải mã dồn hết lên đầu CPU, đẩy xung nhịp và nhiệt độ lên mức tối đa. Ngược lại, chip M4 tích hợp sẵn các mạch điện tử chuyên đọc và xuất file H.264, HEVC, ProRes và AV1 bằng phần cứng độc lập. Khi bạn kéo thanh timeline trên CapCut, Premiere hay DaVinci Resolve, cụm Media Engine này tự đứng ra gánh toàn bộ việc đọc file video. 10 nhân CPU và 10 nhân GPU lúc này rảnh tay để xử lý hiệu ứng chuyển cảnh, chống rung và chạy tính năng AI xóa phông, tách nền. Nhờ phân luồng thông minh bằng phần cứng, thao tác cắt ghép 4K diễn ra tức thì.\n\nLý do thứ ba giúp Mac Mini M4 vượt trội là mức tiêu thụ điện năng trên tiến trình 3 nanomet thế hệ thứ hai. Khi để máy chờ hoặc làm việc nhẹ, Mac Mini M4 chỉ tiêu thụ từ 4 đến 6 Watt điện. Ngay cả khi bạn bấm xuất một bộ phim 4K ở công suất tối đa, toàn bộ cục máy cũng chỉ ăn khoảng 40 đến 65 Watt. Trong khi đó, một thùng PC 14 triệu lúc bật máy ngồi không đã tốn khoảng 50 đến 70 Watt. Khi bắt đầu render video 4K, cả CPU và card rời của PC đồng loạt kéo từ 200 đến 300 Watt điện liên tục. Tức là PC truyền thống ngốn điện gấp 4 đến 5 lần so với Mac Mini M4 cho cùng một tác vụ dựng phim.\n\nĂn ít điện đồng nghĩa với việc máy tỏa ra rất ít nhiệt. Bạn ngồi dựng video hàng giờ liền trong phòng, máy vẫn mát rượi và độ ồn quạt chỉ ở mức 5 dBA, gần như im lặng tuyệt đối. Cắm máy chạy xuyên ngày đêm để làm việc và xuất file, cuối tháng nhìn hóa đơn tiền điện bạn sẽ thấy khoản chênh lệch rất rõ ràng."
+  },
+  "task_execution": {
+    "current_input": {
+      "topic": "{{TOPIC}}",
+      "subject_a": "{{SUBJECT_A}}",
+      "subject_b": "{{SUBJECT_B}}",
+      "price_or_constraint": "{{CONSTRAINT}}"
+    },
+    "output_format": "Trả về duy nhất chuỗi văn bản lời thoại hoàn chỉnh theo đúng độ sâu và cấu trúc của ideal_output."
+  }
+}

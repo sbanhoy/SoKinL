@@ -1,0 +1,663 @@
+{
+  "format": "hypit.result-value@1",
+  "value": {
+    "canvas": {
+      "clearColor": "#0b1a24",
+      "height": 1920,
+      "width": 1080
+    },
+    "id": "main",
+    "tracks": [
+      {
+        "clips": [
+          {
+            "artifact": null,
+            "fadeInSamples": 0,
+            "fadeOutSamples": 0,
+            "gain": 1,
+            "id": "main-timeline.full-window",
+            "sourceTime": {
+              "pieces": [
+                {
+                  "rate": {
+                    "denominator": 1,
+                    "numerator": 1
+                  },
+                  "sourceAtStart": {
+                    "denominator": 1,
+                    "numerator": 0
+                  },
+                  "target": {
+                    "endSampleExclusive": 720000,
+                    "startSample": 0
+                  }
+                }
+              ],
+              "sourceSampleFrames": 720000
+            },
+            "subjectId": "mix-clip",
+            "target": {
+              "endSampleExclusive": 720000,
+              "startSample": 0
+            }
+          }
+        ],
+        "id": "mix-track",
+        "kind": "audio",
+        "timelineId": "main-timeline"
+      },
+      {
+        "id": "big-number-track",
+        "kind": "visual",
+        "presents": [
+          {
+            "elements": [
+              {
+                "id": "big-number-visual",
+                "kind": "program",
+                "order": 0,
+                "program": {
+                  "artifacts": [],
+                  "format": "hypit.html-visual@1",
+                  "payload": {
+                    "css": "\n      :scope {\n        width: 100%;\n        height: 100%;\n        overflow: hidden;\n        background: radial-gradient(circle at 50% 25%, #183d36 0%, #0b1a24 75%);\n        font-family: \"Be Vietnam Pro\", system-ui, -apple-system, sans-serif;\n        color: #ffffff;\n        box-sizing: border-box;\n      }\n      .bignum-scene {\n        position: absolute;\n        inset: 0;\n        padding: 240px 60px 380px 60px;\n        display: flex;\n        flex-direction: column;\n        align-items: center;\n        justify-content: flex-start;\n      }\n      .sec-header {\n        display: flex;\n        flex-direction: column;\n        align-items: center;\n        text-align: center;\n        margin-bottom: 40px;\n        opacity: 0;\n        transform: translateY(-20px);\n      }\n      .badge {\n        padding: 10px 24px;\n        border-radius: 999px;\n        font-size: 26px;\n        font-weight: 700;\n        letter-spacing: 1px;\n        text-transform: uppercase;\n        margin-bottom: 20px;\n      }\n      .badge-mint {\n        background: rgba(82, 214, 164, 0.15);\n        color: #52d6a4;\n        border: 2px solid rgba(82, 214, 164, 0.35);\n      }\n      .title {\n        font-size: 60px;\n        font-weight: 800;\n        line-height: 1.25;\n        letter-spacing: -1px;\n        color: #ffffff;\n        margin: 0 0 14px 0;\n        text-shadow: 0 4px 20px rgba(0,0,0,0.6);\n      }\n      .sub { font-size: 26px; color: #9cb5b0; max-width: 860px; text-align: center; }\n      .hero-number-box {\n        width: 100%;\n        max-width: 920px;\n        background: rgba(22, 48, 52, 0.85);\n        border-radius: 36px;\n        padding: 60px 40px;\n        display: flex;\n        flex-direction: column;\n        align-items: center;\n        border: 2px solid rgba(82, 214, 164, 0.35);\n        box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 50px rgba(82, 214, 164, 0.2);\n        margin-bottom: 40px;\n        opacity: 0;\n        transform: scale(0.85);\n      }\n      .number-row { display: flex; align-items: baseline; gap: 20px; }\n      .num-digits {\n        font-size: 200px;\n        font-weight: 900;\n        color: #52d6a4;\n        line-height: 0.9;\n        letter-spacing: -4px;\n        text-shadow: 0 0 50px rgba(82, 214, 164, 0.5);\n      }\n      .num-unit { font-size: 72px; font-weight: 800; color: #ffffff; }\n      .shine-bar {\n        width: 360px;\n        height: 8px;\n        background: linear-gradient(90deg, transparent, #52d6a4, transparent);\n        border-radius: 4px;\n        margin: 24px 0;\n        transform: scaleX(0);\n      }\n      .hero-tag { font-size: 24px; color: #9cb5b0; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; }\n      .compare-strip {\n        width: 100%;\n        max-width: 920px;\n        background: rgba(11, 26, 36, 0.85);\n        border-radius: 24px;\n        padding: 28px 48px;\n        display: flex;\n        align-items: center;\n        justify-content: space-between;\n        border: 1px solid rgba(255,255,255,0.1);\n        opacity: 0;\n        transform: translateY(30px);\n      }\n      .col-side { display: flex; flex-direction: column; gap: 4px; text-align: center; }\n      .c-title { font-size: 24px; color: #9cb5b0; font-weight: 700; }\n      .c-title.mint { color: #52d6a4; }\n      .c-val { font-size: 38px; font-weight: 800; color: #ffffff; }\n      .c-val.mint { color: #52d6a4; text-shadow: 0 0 20px rgba(82, 214, 164, 0.5); }\n      .arrow-box { display: flex; flex-direction: column; align-items: center; gap: 4px; }\n      .arrow-mult { background: rgba(255, 194, 26, 0.15); color: #ffc21a; border: 1px solid rgba(255, 194, 26, 0.35); padding: 4px 16px; border-radius: 999px; font-size: 22px; font-weight: 800; }\n      .arrow-line { font-size: 32px; color: #ffc21a; }\n    ",
+                    "html": "\n      <div class=\"bignum-scene\">\n        <div class=\"sec-header\">\n          <span class=\"badge badge-mint\">TỔNG NGUỒN TÀI NGUYÊN</span>\n          <h2 class=\"title\">9 Kho Nhạc & Hiệu Ứng</h2>\n          <div class=\"sub\">Chia làm 2 nhóm phục vụ creator</div>\n        </div>\n\n        <div class=\"hero-number-box\">\n          <div class=\"number-row\">\n            <span class=\"num-digits\">0</span>\n            <span class=\"num-unit\">Kho Free</span>\n          </div>\n          <div class=\"shine-bar\"></div>\n          <div class=\"hero-tag\">5 Nhạc + 4 SFX</div>\n        </div>\n\n        <div class=\"compare-strip\">\n          <div class=\"col-side col-6\">\n            <span class=\"c-title\">Kho Nhạc Nền</span>\n            <span class=\"c-val\">5 nguồn</span>\n          </div>\n          <div class=\"arrow-box\">\n            <span class=\"arrow-mult\">5 + 4</span>\n            <div class=\"arrow-line\">➔</div>\n          </div>\n          <div class=\"col-side col-7\">\n            <span class=\"c-title mint\">Kho Hiệu Ứng</span>\n            <span class=\"c-val mint\">4 nguồn</span>\n          </div>\n        </div>\n      </div>\n    ",
+                    "setup": "\n      const rootEl = root;\n      const secHeader = rootEl.querySelector('.sec-header');\n      const heroBox = rootEl.querySelector('.hero-number-box');\n      const numDigits = rootEl.querySelector('.num-digits');\n      const shineBar = rootEl.querySelector('.shine-bar');\n      const cmpStrip = rootEl.querySelector('.compare-strip');\n      const targetVal = 9;\n\n      function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }\n      function easeOutBack(x) {\n        const c1 = 1.70158;\n        const c3 = c1 + 1;\n        return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);\n      }\n\n      return (frame) => {\n        const pHdr = Math.min(1, Math.max(0, frame / 18));\n        secHeader.style.opacity = pHdr.toString();\n        secHeader.style.transform = 'translateY(' + (-20 * (1 - easeOutCubic(pHdr))) + 'px)';\n\n        const pHero = Math.min(1, Math.max(0, (frame - 15) / 24));\n        heroBox.style.opacity = pHero.toString();\n        heroBox.style.transform = 'scale(' + (0.85 + 0.15 * easeOutBack(pHero)) + ')';\n\n        const pCount = Math.min(1, Math.max(0, (frame - 20) / 40));\n        numDigits.textContent = Math.round(targetVal * easeOutCubic(pCount)).toString();\n\n        const pShine = Math.min(1, Math.max(0, (frame - 35) / 25));\n        shineBar.style.transform = 'scaleX(' + easeOutCubic(pShine) + ')';\n\n        const pCmp = Math.min(1, Math.max(0, (frame - 65) / 22));\n        cmpStrip.style.opacity = pCmp.toString();\n        cmpStrip.style.transform = 'translateY(' + (30 * (1 - easeOutCubic(pCmp))) + 'px)';\n      };\n    "
+                  }
+                },
+                "style": [
+                  {
+                    "name": "height",
+                    "value": "1920px"
+                  },
+                  {
+                    "name": "left",
+                    "value": "0px"
+                  },
+                  {
+                    "name": "position",
+                    "value": "absolute"
+                  },
+                  {
+                    "name": "top",
+                    "value": "0px"
+                  },
+                  {
+                    "name": "width",
+                    "value": "1080px"
+                  }
+                ]
+              }
+            ],
+            "id": "big-number-present",
+            "order": 0,
+            "span": {
+              "endFrameExclusive": 216,
+              "startFrame": 118
+            },
+            "z": 30
+          }
+        ],
+        "timelineId": "main-timeline",
+        "visualIr": "hypit.visual-ir@1"
+      },
+      {
+        "id": "flow-steps-track",
+        "kind": "visual",
+        "presents": [
+          {
+            "elements": [
+              {
+                "id": "flow-steps-visual",
+                "kind": "program",
+                "order": 0,
+                "program": {
+                  "artifacts": [],
+                  "format": "hypit.html-visual@1",
+                  "payload": {
+                    "css": "\n      :scope {\n        width: 100%;\n        height: 100%;\n        overflow: hidden;\n        background: radial-gradient(circle at 50% 25%, #183d36 0%, #0b1a24 75%);\n        font-family: \"Be Vietnam Pro\", system-ui, -apple-system, sans-serif;\n        color: #ffffff;\n        box-sizing: border-box;\n      }\n      .flow-scene {\n        position: absolute;\n        inset: 0;\n        padding: 240px 60px 380px 60px;\n        display: flex;\n        flex-direction: column;\n        align-items: center;\n        justify-content: flex-start;\n      }\n      .sec-header {\n        display: flex;\n        flex-direction: column;\n        align-items: center;\n        text-align: center;\n        margin-bottom: 36px;\n        opacity: 0;\n        transform: translateY(-20px);\n      }\n      .badge {\n        padding: 10px 24px;\n        border-radius: 999px;\n        font-size: 26px;\n        font-weight: 700;\n        letter-spacing: 1px;\n        text-transform: uppercase;\n        margin-bottom: 20px;\n      }\n      .badge-mint {\n        background: rgba(82, 214, 164, 0.15);\n        color: #52d6a4;\n        border: 2px solid rgba(82, 214, 164, 0.35);\n      }\n      .title {\n        font-size: 60px;\n        font-weight: 800;\n        line-height: 1.25;\n        letter-spacing: -1px;\n        color: #ffffff;\n        margin: 0;\n        text-shadow: 0 4px 20px rgba(0,0,0,0.6);\n      }\n      .steps-list {\n        width: 100%;\n        max-width: 920px;\n        display: flex;\n        flex-direction: column;\n        gap: 20px;\n      }\n      .step-card {\n        display: flex;\n        align-items: center;\n        gap: 24px;\n        padding: 22px 32px;\n        border-radius: 20px;\n        background: rgba(22, 48, 52, 0.85);\n        border: 1px solid rgba(255, 255, 255, 0.12);\n        opacity: 0;\n        transform: translateX(-30px);\n      }\n      .s4 { border: 2px solid rgba(82, 214, 164, 0.35); }\n      .step-num {\n        font-size: 36px;\n        font-weight: 900;\n        color: #52d6a4;\n        background: rgba(82, 214, 164, 0.15);\n        padding: 12px 18px;\n        border-radius: 14px;\n        border: 1px solid rgba(82, 214, 164, 0.35);\n      }\n      .step-body { display: flex; flex-direction: column; gap: 4px; }\n      .step-title { font-size: 30px; font-weight: 800; color: #ffffff; }\n      .step-desc { font-size: 22px; color: #9cb5b0; }\n    ",
+                    "html": "\n      <div class=\"flow-scene\">\n        <div class=\"sec-header\">\n          <span class=\"badge badge-mint\">DANH SÁCH CHI TIẾT</span>\n          <h2 class=\"title\">Kho Nhạc Nổi Bật</h2>\n        </div>\n\n        <div class=\"steps-list\">\n          <div class=\"step-card s1\">\n            <div class=\"step-num\">01</div>\n            <div class=\"step-body\">\n              <span class=\"step-title\">Pixabay Audio</span>\n              <span class=\"step-desc\">Đủ thể loại, lọc theo nhịp BPM</span>\n            </div>\n          </div>\n\n          <div class=\"step-card s2\">\n            <div class=\"step-num\">02</div>\n            <div class=\"step-body\">\n              <span class=\"step-title\">YouTube Library</span>\n              <span class=\"step-desc\">Tích hợp sẵn trong Studio</span>\n            </div>\n          </div>\n\n          <div class=\"step-card s3\">\n            <div class=\"step-num\">03</div>\n            <div class=\"step-body\">\n              <span class=\"step-title\">Mixkit Music</span>\n              <span class=\"step-desc\">Bản quyền thương mại tự do</span>\n            </div>\n          </div>\n\n          <div class=\"step-card s4\">\n            <div class=\"step-num\">04</div>\n            <div class=\"step-body\">\n              <span class=\"step-title\">Jamendo & Bensound</span>\n              <span class=\"step-desc\">Giai điệu bắt tai cho short video</span>\n            </div>\n          </div>\n        </div>\n      </div>\n    ",
+                    "setup": "\n      const rootEl = root;\n      const header = rootEl.querySelector('.sec-header');\n      const s1 = rootEl.querySelector('.s1');\n      const s2 = rootEl.querySelector('.s2');\n      const s3 = rootEl.querySelector('.s3');\n      const s4 = rootEl.querySelector('.s4');\n\n      function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }\n\n      return (frame) => {\n        const pH = Math.min(1, Math.max(0, frame / 18));\n        header.style.opacity = pH.toString();\n        header.style.transform = 'translateY(' + (-20 * (1 - easeOutCubic(pH))) + 'px)';\n\n        const p1 = Math.min(1, Math.max(0, (frame - 12) / 20));\n        s1.style.opacity = p1.toString();\n        s1.style.transform = 'translateX(' + (-30 * (1 - easeOutCubic(p1))) + 'px)';\n\n        const p2 = Math.min(1, Math.max(0, (frame - 28) / 20));\n        s2.style.opacity = p2.toString();\n        s2.style.transform = 'translateX(' + (-30 * (1 - easeOutCubic(p2))) + 'px)';\n\n        const p3 = Math.min(1, Math.max(0, (frame - 44) / 20));\n        s3.style.opacity = p3.toString();\n        s3.style.transform = 'translateX(' + (-30 * (1 - easeOutCubic(p3))) + 'px)';\n\n        const p4 = Math.min(1, Math.max(0, (frame - 60) / 20));\n        s4.style.opacity = p4.toString();\n        s4.style.transform = 'translateX(' + (-30 * (1 - easeOutCubic(p4))) + 'px)';\n      };\n    "
+                  }
+                },
+                "style": [
+                  {
+                    "name": "height",
+                    "value": "1920px"
+                  },
+                  {
+                    "name": "left",
+                    "value": "0px"
+                  },
+                  {
+                    "name": "position",
+                    "value": "absolute"
+                  },
+                  {
+                    "name": "top",
+                    "value": "0px"
+                  },
+                  {
+                    "name": "width",
+                    "value": "1080px"
+                  }
+                ]
+              }
+            ],
+            "id": "flow-steps-present",
+            "order": 0,
+            "span": {
+              "endFrameExclusive": 394,
+              "startFrame": 319
+            },
+            "z": 30
+          }
+        ],
+        "timelineId": "main-timeline",
+        "visualIr": "hypit.visual-ir@1"
+      },
+      {
+        "id": "hook-track",
+        "kind": "visual",
+        "presents": [
+          {
+            "elements": [
+              {
+                "id": "hook-visual",
+                "kind": "program",
+                "order": 0,
+                "program": {
+                  "artifacts": [],
+                  "format": "hypit.html-visual@1",
+                  "payload": {
+                    "css": "\n      :scope {\n        width: 100%;\n        height: 100%;\n        overflow: hidden;\n        background: radial-gradient(circle at 50% 25%, #183d36 0%, #0b1a24 75%);\n        font-family: \"Be Vietnam Pro\", system-ui, -apple-system, sans-serif;\n        color: #ffffff;\n        box-sizing: border-box;\n      }\n      .hook-container {\n        position: absolute;\n        inset: 0;\n        padding: 240px 70px 380px 70px;\n        display: flex;\n        flex-direction: column;\n        align-items: center;\n        justify-content: flex-start;\n      }\n      .tag-row {\n        display: flex;\n        gap: 16px;\n        margin-bottom: 40px;\n        opacity: 0;\n        transform: translateY(-20px);\n      }\n      .badge {\n        padding: 10px 24px;\n        border-radius: 999px;\n        font-size: 26px;\n        font-weight: 700;\n        letter-spacing: 1px;\n        text-transform: uppercase;\n      }\n      .badge-mint {\n        background: rgba(82, 214, 164, 0.15);\n        color: #52d6a4;\n        border: 2px solid rgba(82, 214, 164, 0.35);\n      }\n      .badge-yellow {\n        background: rgba(255, 194, 26, 0.15);\n        color: #ffc21a;\n        border: 2px solid rgba(255, 194, 26, 0.35);\n      }\n      .hook-headline {\n        display: flex;\n        flex-direction: column;\n        align-items: center;\n        text-align: center;\n        margin-bottom: 48px;\n      }\n      .line {\n        font-size: 68px;\n        font-weight: 800;\n        line-height: 1.25;\n        letter-spacing: -1px;\n        color: #ffffff;\n        text-shadow: 0 4px 20px rgba(0,0,0,0.6);\n      }\n      .line-1 { opacity: 0; transform: translateY(-20px); }\n      .line-2 { opacity: 0; transform: translateY(20px); }\n      .stat-box {\n        position: relative;\n        display: flex;\n        flex-direction: column;\n        align-items: center;\n        margin: 12px 0;\n        opacity: 0;\n        transform: scale(0.6);\n      }\n      .stat-number {\n        font-size: 190px;\n        font-weight: 900;\n        line-height: 0.95;\n        color: #ffc21a;\n        text-shadow: 0 0 50px rgba(255, 194, 26, 0.5), 0 8px 30px rgba(0,0,0,0.8);\n        letter-spacing: -3px;\n      }\n      .stat-underline {\n        width: 440px;\n        height: 10px;\n        background: linear-gradient(90deg, transparent, #ffc21a, #52d6a4, transparent);\n        border-radius: 5px;\n        margin-top: 14px;\n        transform: scaleX(0);\n        box-shadow: 0 0 20px rgba(255, 194, 26, 0.5);\n      }\n      .cards-area {\n        width: 100%;\n        max-width: 900px;\n        display: flex;\n        flex-direction: column;\n        gap: 24px;\n      }\n      .card {\n        display: flex;\n        align-items: center;\n        gap: 24px;\n        padding: 26px 36px;\n        border-radius: 24px;\n        background: rgba(22, 48, 52, 0.85);\n        backdrop-filter: blur(20px);\n        box-shadow: 0 20px 40px rgba(0,0,0,0.4);\n        opacity: 0;\n        transform: translateY(40px);\n      }\n      .card-theory { border: 2px solid rgba(255, 194, 26, 0.35); }\n      .card-reality { border: 2px solid rgba(82, 214, 164, 0.35); }\n      .card-icon {\n        font-size: 46px;\n        display: flex;\n        align-items: center;\n        justify-content: center;\n        width: 70px;\n        height: 70px;\n        border-radius: 18px;\n        background: rgba(255,255,255,0.06);\n      }\n      .card-text { display: flex; flex-direction: column; gap: 6px; }\n      .card-title { font-size: 34px; font-weight: 700; color: #ffffff; }\n      .card-desc { font-size: 24px; color: #9cb5b0; }\n    ",
+                    "html": "\n      <div class=\"hook-container\">\n        <div class=\"tag-row\">\n          <span class=\"badge badge-mint\">BÍ MẬT EDIT</span>\n          <span class=\"badge badge-yellow\">TIẾT KIỆM TRIỆU ĐỒNG</span>\n        </div>\n        <div class=\"hook-headline\">\n          <div class=\"line line-1\">9 Nguồn âm thanh</div>\n          <div class=\"stat-box\">\n            <span class=\"stat-number\">0Đ</span>\n            <div class=\"stat-underline\"></div>\n          </div>\n          <div class=\"line line-2\">dân dựng phim giấu?</div>\n        </div>\n        <div class=\"cards-area\">\n          <div class=\"card card-theory\">\n            <span class=\"card-icon\">⚡</span>\n            <div class=\"card-text\">\n              <span class=\"card-title\">Kho tài nguyên số 1</span>\n              <span class=\"card-desc\">Nhạc bản quyền thương mại</span>\n            </div>\n          </div>\n          <div class=\"card card-reality\">\n            <span class=\"card-icon\">❓</span>\n            <div class=\"card-text\">\n              <span class=\"card-title\">Tải về miễn phí</span>\n              <span class=\"card-desc\">Dùng ngay cho TikTok & Reels</span>\n            </div>\n          </div>\n        </div>\n      </div>\n    ",
+                    "setup": "\n      const rootEl = root;\n      const tagRow = rootEl.querySelector('.tag-row');\n      const line1 = rootEl.querySelector('.line-1');\n      const line2 = rootEl.querySelector('.line-2');\n      const statBox = rootEl.querySelector('.stat-box');\n      const underline = rootEl.querySelector('.stat-underline');\n      const cardTheory = rootEl.querySelector('.card-theory');\n      const cardReality = rootEl.querySelector('.card-reality');\n      const durationSec = 3.933333333333333;\n      const durationFrames = 118;\n\n      function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }\n      function easeOutBack(x) {\n        const c1 = 1.70158;\n        const c3 = c1 + 1;\n        return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);\n      }\n\n      return (frame) => {\n        const t = frame / 30.0;\n        const progress = Math.min(1.0, Math.max(0.0, frame / durationFrames));\n\n        const pTag = Math.min(1, Math.max(0, frame / 18));\n        tagRow.style.opacity = pTag.toString();\n        tagRow.style.transform = 'translateY(' + (-20 * (1 - easeOutCubic(pTag))) + 'px)';\n\n        const pLine1 = Math.min(1, Math.max(0, (frame - 6) / 20));\n        line1.style.opacity = pLine1.toString();\n        line1.style.transform = 'translateY(' + (-20 * (1 - easeOutCubic(pLine1))) + 'px)';\n\n        const pStat = Math.min(1, Math.max(0, (frame - 18) / 26));\n        statBox.style.opacity = pStat.toString();\n        const scale = 0.6 + 0.4 * easeOutBack(pStat);\n        statBox.style.transform = 'scale(' + scale + ')';\n\n        const pUnder = Math.min(1, Math.max(0, (frame - 32) / 26));\n        underline.style.transform = 'scaleX(' + easeOutCubic(pUnder) + ')';\n\n        const pLine2 = Math.min(1, Math.max(0, (frame - 38) / 24));\n        line2.style.opacity = pLine2.toString();\n        line2.style.transform = 'translateY(' + (20 * (1 - easeOutCubic(pLine2))) + 'px)';\n\n        const pC1 = Math.min(1, Math.max(0, (frame - 70) / 26));\n        cardTheory.style.opacity = pC1.toString();\n        cardTheory.style.transform = 'translateY(' + (40 * (1 - easeOutCubic(pC1))) + 'px)';\n\n        const pC2 = Math.min(1, Math.max(0, (frame - 105) / 26));\n        cardReality.style.opacity = pC2.toString();\n        cardReality.style.transform = 'translateY(' + (40 * (1 - easeOutCubic(pC2))) + 'px)';\n      };\n    "
+                  }
+                },
+                "style": [
+                  {
+                    "name": "height",
+                    "value": "1920px"
+                  },
+                  {
+                    "name": "left",
+                    "value": "0px"
+                  },
+                  {
+                    "name": "position",
+                    "value": "absolute"
+                  },
+                  {
+                    "name": "top",
+                    "value": "0px"
+                  },
+                  {
+                    "name": "width",
+                    "value": "1080px"
+                  }
+                ]
+              }
+            ],
+            "id": "hook-present",
+            "order": 0,
+            "span": {
+              "endFrameExclusive": 118,
+              "startFrame": 0
+            },
+            "z": 30
+          }
+        ],
+        "timelineId": "main-timeline",
+        "visualIr": "hypit.visual-ir@1"
+      },
+      {
+        "id": "karaoke-track",
+        "kind": "visual",
+        "presents": [
+          {
+            "elements": [
+              {
+                "id": "karaoke-visual",
+                "kind": "program",
+                "order": 0,
+                "program": {
+                  "artifacts": [],
+                  "format": "hypit.html-visual@1",
+                  "payload": {
+                    "css": "\n      :scope {\n        width: 100%;\n        height: 100%;\n        overflow: hidden;\n        font-family: \"Be Vietnam Pro\", system-ui, -apple-system, sans-serif;\n        box-sizing: border-box;\n      }\n      .karaoke-container {\n        position: absolute;\n        inset: 0;\n        display: flex;\n        align-items: center;\n        justify-content: center;\n        padding: 0 40px;\n      }\n      .caption-pill {\n        max-width: 960px;\n        padding: 16px 36px;\n        border-radius: 999px;\n        background: rgba(11, 26, 36, 0.85);\n        backdrop-filter: blur(12px);\n        border: 2px solid rgba(82, 214, 164, 0.35);\n        box-shadow: 0 10px 30px rgba(0,0,0,0.6);\n        transition: opacity 0.15s ease;\n      }\n      .caption-content {\n        font-size: 52px;\n        font-weight: 800;\n        text-align: center;\n        line-height: 1.35;\n        letter-spacing: -0.5px;\n        white-space: normal;\n        display: flex;\n        flex-wrap: wrap;\n        justify-content: center;\n        gap: 12px 16px;\n      }\n      .w-item {\n        color: #ffffff;\n        transition: color 0.1s ease, transform 0.1s ease;\n        display: inline-block;\n      }\n      .w-item.active {\n        color: #ffc21a;\n        text-shadow: 0 0 20px rgba(255, 194, 26, 0.5);\n        transform: scale(1.08);\n      }\n    ",
+                    "html": "\n      <div class=\"karaoke-container\">\n        <div class=\"caption-pill\" id=\"capBox\">\n          <div class=\"caption-content\" id=\"capText\"></div>\n        </div>\n      </div>\n    ",
+                    "setup": "\n      const rootEl = root;\n      const capBox = rootEl.querySelector('#capBox');\n      const capText = rootEl.querySelector('#capText');\n      const cues = [{\"idx\":1,\"start\":0,\"end\":0.87,\"text\":\"Chín kho nhạc,\",\"words\":[{\"word\":\"Chín\",\"start\":0,\"end\":0.29},{\"word\":\"kho\",\"start\":0.29,\"end\":0.507},{\"word\":\"nhạc,\",\"start\":0.507,\"end\":0.87}]},{\"idx\":2,\"start\":0.91,\"end\":1.97,\"text\":\"hiệu ứng miễn phí!\",\"words\":[{\"word\":\"hiệu\",\"start\":0.91,\"end\":1.193},{\"word\":\"ứng\",\"start\":1.193,\"end\":1.405},{\"word\":\"miễn\",\"start\":1.405,\"end\":1.687},{\"word\":\"phí!\",\"start\":1.687,\"end\":1.97}]},{\"idx\":3,\"start\":2.01,\"end\":3.708,\"text\":\"Dành cho người làm video ngắn!\",\"words\":[{\"word\":\"Dành\",\"start\":2.01,\"end\":2.282},{\"word\":\"cho\",\"start\":2.282,\"end\":2.485},{\"word\":\"người\",\"start\":2.485,\"end\":2.825},{\"word\":\"làm\",\"start\":2.825,\"end\":3.029},{\"word\":\"video\",\"start\":3.029,\"end\":3.368},{\"word\":\"ngắn!\",\"start\":3.368,\"end\":3.708}]},{\"idx\":4,\"start\":3.748,\"end\":5.688,\"text\":\"Chín nguồn, chia làm hai nhóm.\",\"words\":[{\"word\":\"Chín\",\"start\":3.748,\"end\":4.058},{\"word\":\"nguồn,\",\"start\":4.058,\"end\":4.524},{\"word\":\"chia\",\"start\":4.524,\"end\":4.834},{\"word\":\"làm\",\"start\":4.834,\"end\":5.067},{\"word\":\"hai\",\"start\":5.067,\"end\":5.3},{\"word\":\"nhóm.\",\"start\":5.3,\"end\":5.688}]},{\"idx\":5,\"start\":5.728,\"end\":6.568,\"text\":\"Năm kho nhạc,\",\"words\":[{\"word\":\"Năm\",\"start\":5.728,\"end\":5.957},{\"word\":\"kho\",\"start\":5.957,\"end\":6.186},{\"word\":\"nhạc,\",\"start\":6.186,\"end\":6.568}]},{\"idx\":6,\"start\":6.608,\"end\":7.888,\"text\":\"bốn kho hiệu ứng.\",\"words\":[{\"word\":\"bốn\",\"start\":6.608,\"end\":6.882},{\"word\":\"kho\",\"start\":6.882,\"end\":7.157},{\"word\":\"hiệu\",\"start\":7.157,\"end\":7.522},{\"word\":\"ứng.\",\"start\":7.522,\"end\":7.888}]},{\"idx\":7,\"start\":8.112,\"end\":9.272,\"text\":\"Siêu năng lực một:\",\"words\":[{\"word\":\"Siêu\",\"start\":8.112,\"end\":8.421},{\"word\":\"năng\",\"start\":8.421,\"end\":8.731},{\"word\":\"lực\",\"start\":8.731,\"end\":8.963},{\"word\":\"một:\",\"start\":8.963,\"end\":9.272}]},{\"idx\":8,\"start\":9.312,\"end\":10.472,\"text\":\"năm kho nhạc nền.\",\"words\":[{\"word\":\"năm\",\"start\":9.312,\"end\":9.561},{\"word\":\"kho\",\"start\":9.561,\"end\":9.809},{\"word\":\"nhạc\",\"start\":9.809,\"end\":10.141},{\"word\":\"nền.\",\"start\":10.141,\"end\":10.472}]},{\"idx\":9,\"start\":10.512,\"end\":11.812,\"text\":\"Pixabay, YouTube Audio\",\"words\":[{\"word\":\"Pixabay,\",\"start\":10.512,\"end\":11.032},{\"word\":\"YouTube\",\"start\":11.032,\"end\":11.487},{\"word\":\"Audio\",\"start\":11.487,\"end\":11.812}]},{\"idx\":10,\"start\":11.852,\"end\":14.672,\"text\":\"Library, Mixkit, Jamendo, Bensound.\",\"words\":[{\"word\":\"Library,\",\"start\":11.852,\"end\":12.557},{\"word\":\"Mixkit,\",\"start\":12.557,\"end\":13.174},{\"word\":\"Jamendo,\",\"start\":13.174,\"end\":13.879},{\"word\":\"Bensound.\",\"start\":13.879,\"end\":14.672}]}];\n\n      let activeCueIdx = -1;\n\n      return (frame) => {\n        const t = frame / 30.0;\n        const currentCue = cues.find(c => t >= c.start && t <= c.end);\n\n        if (!currentCue) {\n          capBox.style.opacity = '0';\n          return;\n        }\n\n        capBox.style.opacity = '1';\n\n        if (activeCueIdx !== currentCue.idx) {\n          activeCueIdx = currentCue.idx;\n          capText.innerHTML = '';\n          currentCue.words.forEach((w, wi) => {\n            const span = document.createElement('span');\n            span.className = 'w-item';\n            span.textContent = w.word;\n            span.id = 'w-' + wi;\n            capText.appendChild(span);\n          });\n        }\n\n        currentCue.words.forEach((w, wi) => {\n          const el = capText.querySelector('#w-' + wi);\n          if (el) {\n            if (t >= w.start && t <= w.end) {\n              el.classList.add('active');\n            } else {\n              el.classList.remove('active');\n            }\n          }\n        });\n      };\n    "
+                  }
+                },
+                "style": [
+                  {
+                    "name": "height",
+                    "value": "280px"
+                  },
+                  {
+                    "name": "left",
+                    "value": "40px"
+                  },
+                  {
+                    "name": "position",
+                    "value": "absolute"
+                  },
+                  {
+                    "name": "top",
+                    "value": "1500px"
+                  },
+                  {
+                    "name": "width",
+                    "value": "1000px"
+                  }
+                ]
+              }
+            ],
+            "id": "karaoke-present",
+            "order": 0,
+            "span": {
+              "endFrameExclusive": 450,
+              "startFrame": 0
+            },
+            "z": 80
+          }
+        ],
+        "timelineId": "main-timeline",
+        "visualIr": "hypit.visual-ir@1"
+      },
+      {
+        "id": "logo-track",
+        "kind": "visual",
+        "presents": [
+          {
+            "elements": [
+              {
+                "id": "main-timeline.full-window:placement",
+                "kind": "box",
+                "order": 0,
+                "style": [
+                  {
+                    "name": "height",
+                    "value": "56px"
+                  },
+                  {
+                    "name": "left",
+                    "value": "60px"
+                  },
+                  {
+                    "name": "position",
+                    "value": "absolute"
+                  },
+                  {
+                    "name": "top",
+                    "value": "60px"
+                  },
+                  {
+                    "name": "width",
+                    "value": "200px"
+                  }
+                ]
+              },
+              {
+                "id": "main-timeline.full-window:pose",
+                "kind": "box",
+                "order": 1,
+                "parent": "main-timeline.full-window:placement",
+                "style": [
+                  {
+                    "name": "height",
+                    "value": "100%"
+                  },
+                  {
+                    "name": "left",
+                    "value": 0
+                  },
+                  {
+                    "name": "position",
+                    "value": "absolute"
+                  },
+                  {
+                    "name": "top",
+                    "value": 0
+                  },
+                  {
+                    "name": "transform-origin",
+                    "value": "center center"
+                  },
+                  {
+                    "name": "width",
+                    "value": "100%"
+                  }
+                ]
+              },
+              {
+                "id": "main-timeline.full-window:frame",
+                "kind": "box",
+                "order": 2,
+                "parent": "main-timeline.full-window:pose",
+                "style": [
+                  {
+                    "name": "box-sizing",
+                    "value": "border-box"
+                  },
+                  {
+                    "name": "height",
+                    "value": "100%"
+                  },
+                  {
+                    "name": "left",
+                    "value": 0
+                  },
+                  {
+                    "name": "overflow",
+                    "value": "hidden"
+                  },
+                  {
+                    "name": "position",
+                    "value": "absolute"
+                  },
+                  {
+                    "name": "top",
+                    "value": 0
+                  },
+                  {
+                    "name": "width",
+                    "value": "100%"
+                  }
+                ]
+              },
+              {
+                "id": "content:sampling",
+                "kind": "box",
+                "order": 3,
+                "parent": "main-timeline.full-window:frame",
+                "style": [
+                  {
+                    "name": "height",
+                    "value": "100%"
+                  },
+                  {
+                    "name": "left",
+                    "value": 0
+                  },
+                  {
+                    "name": "position",
+                    "value": "absolute"
+                  },
+                  {
+                    "name": "top",
+                    "value": 0
+                  },
+                  {
+                    "name": "transform-origin",
+                    "value": "100px 28px"
+                  },
+                  {
+                    "name": "width",
+                    "value": "100%"
+                  }
+                ]
+              },
+              {
+                "id": "content:appearance",
+                "kind": "box",
+                "order": 4,
+                "parent": "content:sampling",
+                "style": [
+                  {
+                    "name": "filter",
+                    "value": "none"
+                  },
+                  {
+                    "name": "height",
+                    "value": "100%"
+                  },
+                  {
+                    "name": "left",
+                    "value": 0
+                  },
+                  {
+                    "name": "opacity",
+                    "value": 1
+                  },
+                  {
+                    "name": "position",
+                    "value": "absolute"
+                  },
+                  {
+                    "name": "top",
+                    "value": 0
+                  },
+                  {
+                    "name": "width",
+                    "value": "100%"
+                  }
+                ]
+              },
+              {
+                "id": "content:mapping",
+                "kind": "box",
+                "order": 5,
+                "parent": "content:appearance",
+                "style": [
+                  {
+                    "name": "height",
+                    "value": "307px"
+                  },
+                  {
+                    "name": "left",
+                    "value": 0
+                  },
+                  {
+                    "name": "position",
+                    "value": "absolute"
+                  },
+                  {
+                    "name": "top",
+                    "value": 0
+                  },
+                  {
+                    "name": "transform",
+                    "value": "matrix(0.16666666666666666,0,0,0.16666666666666666,0,2.4166666666666714)"
+                  },
+                  {
+                    "name": "transform-origin",
+                    "value": "0 0"
+                  },
+                  {
+                    "name": "width",
+                    "value": "1200px"
+                  }
+                ]
+              },
+              {
+                "artifact": null,
+                "id": "content",
+                "kind": "image",
+                "order": 6,
+                "parent": "content:mapping",
+                "style": [
+                  {
+                    "name": "height",
+                    "value": "100%"
+                  },
+                  {
+                    "name": "left",
+                    "value": 0
+                  },
+                  {
+                    "name": "position",
+                    "value": "absolute"
+                  },
+                  {
+                    "name": "top",
+                    "value": 0
+                  },
+                  {
+                    "name": "width",
+                    "value": "100%"
+                  }
+                ]
+              }
+            ],
+            "id": "main-timeline.full-window",
+            "order": 0,
+            "span": {
+              "endFrameExclusive": 450,
+              "startFrame": 0
+            },
+            "subjectId": "logo-clip",
+            "z": 90
+          }
+        ],
+        "timelineId": "main-timeline",
+        "visualIr": "hypit.visual-ir@1"
+      },
+      {
+        "id": "outro-cta-track",
+        "kind": "visual",
+        "presents": [
+          {
+            "elements": [
+              {
+                "id": "outro-cta-visual",
+                "kind": "program",
+                "order": 0,
+                "program": {
+                  "artifacts": [],
+                  "format": "hypit.html-visual@1",
+                  "payload": {
+                    "css": "\n      :scope {\n        width: 100%;\n        height: 100%;\n        overflow: hidden;\n        background: radial-gradient(circle at 50% 25%, #183d36 0%, #0b1a24 75%);\n        font-family: \"Be Vietnam Pro\", system-ui, -apple-system, sans-serif;\n        color: #ffffff;\n        box-sizing: border-box;\n      }\n      .outro-scene {\n        position: absolute;\n        inset: 0;\n        padding: 240px 60px 380px 60px;\n        display: flex;\n        flex-direction: column;\n        align-items: center;\n        justify-content: flex-start;\n      }\n      .sec-header { margin-bottom: 30px; opacity: 0; transform: translateY(-20px); }\n      .badge {\n        padding: 10px 24px;\n        border-radius: 999px;\n        font-size: 26px;\n        font-weight: 700;\n        letter-spacing: 1px;\n        text-transform: uppercase;\n      }\n      .badge-mint {\n        background: rgba(82, 214, 164, 0.15);\n        color: #52d6a4;\n        border: 2px solid rgba(82, 214, 164, 0.35);\n      }\n      .question-box {\n        display: flex;\n        flex-direction: column;\n        align-items: center;\n        text-align: center;\n        margin-bottom: 60px;\n        opacity: 0;\n        transform: translateY(20px);\n      }\n      .q-title {\n        font-size: 64px;\n        font-weight: 800;\n        color: #ffffff;\n        line-height: 1.25;\n        margin: 0 0 32px 0;\n        text-shadow: 0 4px 20px rgba(0,0,0,0.6);\n        max-width: 860px;\n      }\n      .cta-chip {\n        padding: 18px 36px;\n        border-radius: 999px;\n        background: #ffc21a;\n        color: #0b1a24;\n        font-size: 30px;\n        font-weight: 800;\n        box-shadow: 0 0 30px rgba(255, 194, 26, 0.5);\n      }\n      .brand-card {\n        width: 100%;\n        max-width: 860px;\n        background: rgba(22, 48, 52, 0.85);\n        border-radius: 28px;\n        padding: 32px 40px;\n        display: flex;\n        align-items: center;\n        gap: 28px;\n        border: 2px solid rgba(82, 214, 164, 0.35);\n        box-shadow: 0 20px 40px rgba(0,0,0,0.5);\n        opacity: 0;\n        transform: translateY(30px);\n      }\n      .brand-logo-mark {\n        width: 80px;\n        height: 80px;\n        border-radius: 22px;\n        background: #52d6a4;\n        color: #0b1a24;\n        font-size: 44px;\n        display: flex;\n        align-items: center;\n        justify-content: center;\n        font-weight: 900;\n      }\n      .brand-info { display: flex; flex-direction: column; gap: 4px; }\n      .b-name { font-size: 34px; font-weight: 900; color: #ffffff; letter-spacing: -0.5px; }\n      .b-tagline { font-size: 22px; color: #9cb5b0; }\n      .b-url { font-size: 20px; color: #52d6a4; font-family: monospace; margin-top: 4px; }\n    ",
+                    "html": "\n      <div class=\"outro-scene\">\n        <div class=\"sec-header\">\n          <span class=\"badge badge-mint\">TỔNG KẾT</span>\n        </div>\n\n        <div class=\"question-box\">\n          <h2 class=\"q-title\">Bạn hay lấy nhạc dựng phim ở đâu?</h2>\n          <div class=\"cta-chip\">Bình luận chia sẻ ngay</div>\n        </div>\n\n        <div class=\"brand-card\">\n          <div class=\"brand-logo-mark\">⚡</div>\n          <div class=\"brand-info\">\n            <span class=\"b-name\">SoKinL AI</span>\n            <span class=\"b-tagline\">Nền tảng sáng tạo nội dung tự động</span>\n            <span class=\"b-url\">sokinl.ai</span>\n          </div>\n        </div>\n      </div>\n    ",
+                    "setup": "\n      const rootEl = root;\n      const header = rootEl.querySelector('.sec-header');\n      const qBox = rootEl.querySelector('.question-box');\n      const bCard = rootEl.querySelector('.brand-card');\n\n      function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }\n\n      return (frame) => {\n        const pH = Math.min(1, Math.max(0, frame / 18));\n        header.style.opacity = pH.toString();\n        header.style.transform = 'translateY(' + (-20 * (1 - easeOutCubic(pH))) + 'px)';\n\n        const pQ = Math.min(1, Math.max(0, (frame - 15) / 24));\n        qBox.style.opacity = pQ.toString();\n        qBox.style.transform = 'translateY(' + (20 * (1 - easeOutCubic(pQ))) + 'px)';\n\n        const pB = Math.min(1, Math.max(0, (frame - 45) / 24));\n        bCard.style.opacity = pB.toString();\n        bCard.style.transform = 'translateY(' + (30 * (1 - easeOutCubic(pB))) + 'px)';\n      };\n    "
+                  }
+                },
+                "style": [
+                  {
+                    "name": "height",
+                    "value": "1920px"
+                  },
+                  {
+                    "name": "left",
+                    "value": "0px"
+                  },
+                  {
+                    "name": "position",
+                    "value": "absolute"
+                  },
+                  {
+                    "name": "top",
+                    "value": "0px"
+                  },
+                  {
+                    "name": "width",
+                    "value": "1080px"
+                  }
+                ]
+              }
+            ],
+            "id": "outro-cta-present",
+            "order": 0,
+            "span": {
+              "endFrameExclusive": 450,
+              "startFrame": 394
+            },
+            "z": 30
+          }
+        ],
+        "timelineId": "main-timeline",
+        "visualIr": "hypit.visual-ir@1"
+      },
+      {
+        "id": "three-cards-track",
+        "kind": "visual",
+        "presents": [
+          {
+            "elements": [
+              {
+                "id": "three-cards-visual",
+                "kind": "program",
+                "order": 0,
+                "program": {
+                  "artifacts": [],
+                  "format": "hypit.html-visual@1",
+                  "payload": {
+                    "css": "\n      :scope {\n        width: 100%;\n        height: 100%;\n        overflow: hidden;\n        background: radial-gradient(circle at 50% 25%, #183d36 0%, #0b1a24 75%);\n        font-family: \"Be Vietnam Pro\", system-ui, -apple-system, sans-serif;\n        color: #ffffff;\n        box-sizing: border-box;\n      }\n      .cards-scene {\n        position: absolute;\n        inset: 0;\n        padding: 240px 60px 380px 60px;\n        display: flex;\n        flex-direction: column;\n        align-items: center;\n        justify-content: flex-start;\n      }\n      .sec-header {\n        display: flex;\n        flex-direction: column;\n        align-items: center;\n        text-align: center;\n        margin-bottom: 48px;\n        opacity: 0;\n        transform: translateY(-20px);\n      }\n      .badge {\n        padding: 10px 24px;\n        border-radius: 999px;\n        font-size: 26px;\n        font-weight: 700;\n        letter-spacing: 1px;\n        text-transform: uppercase;\n        margin-bottom: 20px;\n      }\n      .badge-yellow {\n        background: rgba(255, 194, 26, 0.15);\n        color: #ffc21a;\n        border: 2px solid rgba(255, 194, 26, 0.35);\n      }\n      .title {\n        font-size: 60px;\n        font-weight: 800;\n        line-height: 1.25;\n        letter-spacing: -1px;\n        color: #ffffff;\n        margin: 0 0 14px 0;\n        text-shadow: 0 4px 20px rgba(0,0,0,0.6);\n      }\n      .sub { font-size: 26px; color: #9cb5b0; max-width: 860px; text-align: center; }\n      .cards-list {\n        width: 100%;\n        max-width: 920px;\n        display: flex;\n        flex-direction: column;\n        gap: 24px;\n      }\n      .feature-card {\n        display: flex;\n        align-items: center;\n        gap: 28px;\n        padding: 28px 36px;\n        border-radius: 24px;\n        background: rgba(22, 48, 52, 0.85);\n        border: 1px solid rgba(255, 255, 255, 0.12);\n        box-shadow: 0 20px 40px rgba(0,0,0,0.4);\n        opacity: 0;\n        transform: translateY(40px);\n      }\n      .card-icon-box {\n        width: 80px;\n        height: 80px;\n        border-radius: 20px;\n        background: rgba(255,255,255,0.06);\n        display: flex;\n        align-items: center;\n        justify-content: center;\n        flex-shrink: 0;\n      }\n      .card-body { display: flex; flex-direction: column; gap: 8px; flex: 1; }\n      .card-top { display: flex; justify-content: space-between; align-items: center; }\n      .card-name { font-size: 34px; font-weight: 800; color: #ffffff; }\n      .chip { padding: 6px 14px; border-radius: 8px; font-size: 18px; font-weight: 800; letter-spacing: 0.5px; }\n      .chip-mint { background: rgba(82, 214, 164, 0.15); color: #52d6a4; }\n      .chip-yellow { background: rgba(255, 194, 26, 0.15); color: #ffc21a; }\n      .card-desc { font-size: 24px; color: #9cb5b0; line-height: 1.35; }\n    ",
+                    "html": "\n      <div class=\"cards-scene\">\n        <div class=\"sec-header\">\n          <span class=\"badge badge-yellow\">SIÊU NĂNG LỰC 01</span>\n          <h2 class=\"title\">5 Kho Nhạc Nền Đỉnh</h2>\n          <div class=\"sub\">Nguồn nhạc bản quyền sạch cho video</div>\n        </div>\n\n        <div class=\"cards-list\">\n          <div class=\"feature-card card-1\">\n            <div class=\"card-icon-box icon-cyan\">\n              <svg width=\"44\" height=\"44\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#52d6a4\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                <path d=\"M2 12h20M2 12l5-5M2 12l5 5M22 12l-5-5M22 12l5 5\"/>\n              </svg>\n            </div>\n            <div class=\"card-body\">\n              <div class=\"card-top\">\n                <span class=\"card-name\">Pixabay</span>\n                <span class=\"chip chip-mint\">Phổ biến</span>\n              </div>\n              <div class=\"card-desc\">Hàng triệu bài nhạc miễn phí</div>\n            </div>\n          </div>\n\n          <div class=\"feature-card card-2\">\n            <div class=\"card-icon-box icon-yellow\">\n              <svg width=\"44\" height=\"44\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#ffc21a\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                <rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"5\" ry=\"5\"/>\n                <path d=\"M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z\"/>\n                <line x1=\"17.5\" y1=\"6.5\" x2=\"17.51\" y2=\"6.5\"/>\n              </svg>\n            </div>\n            <div class=\"card-body\">\n              <div class=\"card-top\">\n                <span class=\"card-name\">YouTube Studio</span>\n                <span class=\"chip chip-yellow\">Chính chủ</span>\n              </div>\n              <div class=\"card-desc\">Kho Audio Library chuẩn 100%</div>\n            </div>\n          </div>\n\n          <div class=\"feature-card card-3\">\n            <div class=\"card-icon-box icon-mint\">\n              <svg width=\"44\" height=\"44\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#52d6a4\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                <path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/>\n                <path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/>\n              </svg>\n            </div>\n            <div class=\"card-body\">\n              <div class=\"card-top\">\n                <span class=\"card-name\">Mixkit & Bensound</span>\n                <span class=\"chip chip-mint\">Chất lượng</span>\n              </div>\n              <div class=\"card-desc\">Tải 1-click không cần đăng ký</div>\n            </div>\n          </div>\n        </div>\n      </div>\n    ",
+                    "setup": "\n      const rootEl = root;\n      const secHeader = rootEl.querySelector('.sec-header');\n      const c1 = rootEl.querySelector('.card-1');\n      const c2 = rootEl.querySelector('.card-2');\n      const c3 = rootEl.querySelector('.card-3');\n\n      function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }\n\n      return (frame) => {\n        const pHdr = Math.min(1, Math.max(0, frame / 18));\n        secHeader.style.opacity = pHdr.toString();\n        secHeader.style.transform = 'translateY(' + (-20 * (1 - easeOutCubic(pHdr))) + 'px)';\n\n        const p1 = Math.min(1, Math.max(0, (frame - 15) / 24));\n        c1.style.opacity = p1.toString();\n        c1.style.transform = 'translateY(' + (40 * (1 - easeOutCubic(p1))) + 'px)';\n\n        const p2 = Math.min(1, Math.max(0, (frame - 40) / 24));\n        c2.style.opacity = p2.toString();\n        c2.style.transform = 'translateY(' + (40 * (1 - easeOutCubic(p2))) + 'px)';\n\n        const p3 = Math.min(1, Math.max(0, (frame - 65) / 24));\n        c3.style.opacity = p3.toString();\n        c3.style.transform = 'translateY(' + (40 * (1 - easeOutCubic(p3))) + 'px)';\n      };\n    "
+                  }
+                },
+                "style": [
+                  {
+                    "name": "height",
+                    "value": "1920px"
+                  },
+                  {
+                    "name": "left",
+                    "value": "0px"
+                  },
+                  {
+                    "name": "position",
+                    "value": "absolute"
+                  },
+                  {
+                    "name": "top",
+                    "value": "0px"
+                  },
+                  {
+                    "name": "width",
+                    "value": "1080px"
+                  }
+                ]
+              }
+            ],
+            "id": "three-cards-present",
+            "order": 0,
+            "span": {
+              "endFrameExclusive": 319,
+              "startFrame": 216
+            },
+            "z": 30
+          }
+        ],
+        "timelineId": "main-timeline",
+        "visualIr": "hypit.visual-ir@1"
+      }
+    ]
+  },
+  "resources": [
+    {
+      "at": [
+        "tracks",
+        0,
+        "clips",
+        0,
+        "artifact"
+      ],
+      "file": {
+        "kind": "build-file",
+        "path": "files/file-0001.wav",
+        "size": 2880078,
+        "mediaType": "audio/wav"
+      }
+    },
+    {
+      "at": [
+        "tracks",
+        5,
+        "presents",
+        0,
+        "elements",
+        6,
+        "artifact"
+      ],
+      "file": {
+        "kind": "external-file",
+        "uri": "file:///Users/luongthanhvanlong/VScode/Content%20Creater/hypit-lab/beatlock/assets/logo-dark-bg.png",
+        "size": 14470,
+        "mediaType": "image/png"
+      }
+    }
+  ]
+}

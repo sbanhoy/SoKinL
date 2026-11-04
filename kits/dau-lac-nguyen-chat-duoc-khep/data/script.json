@@ -1,0 +1,62 @@
+{
+  "title": "Dầu lạc nguyên chất được khép từ đậu phộng 100% rất giàu lip",
+  "source": "data/facts.md",
+  "language": "vi",
+  "align": "estimate",
+  "scenes": [
+    {
+      "id": "s01",
+      "lines": [
+        {
+          "text": "Dầu lạc nguyên chất được khép từ đậu phộng một trăm phần"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "lines": [
+        {
+          "text": "rất giàu lipid"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "lines": [
+        {
+          "text": "Dựa vào phân tích các chuyên gia thành phần dinh dưỡng trong"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "lines": [
+        {
+          "text": "Năng lượng: ba phẩy sáu trăm chín mươi chínkj Chất béo: một"
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "lines": [
+        {
+          "text": "Dầu phộng nguyên chất là rất an toàn khi sử dụng."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "lines": [
+        {
+          "text": "Giá chỉ ba trăm nghìn đồng một lít Liên hệ Long :"
+        }
+      ],
+      "outro": false
+    }
+  ],
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Thùy Dung",
+    "tempo": 1
+  }
+}

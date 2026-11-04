@@ -1,0 +1,2856 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 59,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-box.tb-title",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 110,
+          "top": 540.63,
+          "right": 873.14,
+          "bottom": 740.7,
+          "width": 763.14,
+          "height": 200.07
+        },
+        "containerSelector": "#sc-s02-old > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(2)",
+        "text": "Wi-Fi 7 nhanh gấp 2,4 lần Wi-Fi 6?",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 110,
+          "y": 540.63,
+          "width": 763.14,
+          "height": 200.07
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-box.tb-title > em:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 110,
+          "top": 634.7,
+          "right": 399.56,
+          "bottom": 740.7,
+          "width": 289.56,
+          "height": 106
+        },
+        "containerSelector": "#sc-s02-old > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "text": "2,4 lần",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 110,
+          "y": 634.7,
+          "width": 289.56,
+          "height": 106
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-box.tb-sub",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 110,
+          "top": 768.78,
+          "right": 890.5,
+          "bottom": 821.78,
+          "width": 780.5,
+          "height": 53
+        },
+        "containerSelector": "#sc-s02-old > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "text": "Con số trên giấy, và chuyện ngoài đời",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 110,
+          "y": 768.78,
+          "width": 780.5,
+          "height": 53
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "#sc-s01-hook > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 355.7,
+          "top": 1134.8,
+          "right": 523.14,
+          "bottom": 1182.8,
+          "width": 167.44,
+          "height": 48
+        },
+        "containerSelector": "#sc-s03-secret > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "text": "lý thuyết",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 355.7,
+          "y": 1134.8,
+          "width": 167.44,
+          "height": 48
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "#sc-s01-hook > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 587.14,
+          "top": 1134.8,
+          "right": 724.3,
+          "bottom": 1182.8,
+          "width": 137.16,
+          "height": 48
+        },
+        "containerSelector": "#sc-s03-secret > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "text": "thực tế",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 587.14,
+          "y": 1134.8,
+          "width": 137.16,
+          "height": 48
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "b.t-mute",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 100,
+          "top": 375.31,
+          "right": 340.25,
+          "bottom": 453.31,
+          "width": 240.25,
+          "height": 78
+        },
+        "containerSelector": "div.tb-box.tb-stat-label",
+        "text": "Wi-Fi 6",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 100,
+          "y": 375.31,
+          "width": 240.25,
+          "height": 78
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "span.tag.t-blue",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 768.98,
+          "top": 385.11,
+          "right": 980,
+          "bottom": 443.11,
+          "width": 211.02,
+          "height": 58
+        },
+        "containerSelector": "div.tb-box.tb-stat-label",
+        "text": "802.11ax",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 768.98,
+          "y": 385.11,
+          "width": 211.02,
+          "height": 58
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "#sc-s02-old > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 176,
+          "top": 503.5,
+          "right": 417.3,
+          "bottom": 556.5,
+          "width": 241.3,
+          "height": 53
+        },
+        "containerSelector": "div.tb-col.tb-compare > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "text": "Kênh tối đa",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 176,
+          "y": 503.5,
+          "width": 241.3,
+          "height": 53
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "#sc-s02-old > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 790.73,
+          "top": 506.95,
+          "right": 944,
+          "bottom": 552.95,
+          "width": 153.27,
+          "height": 46
+        },
+        "containerSelector": "div.tb-box.tb-stat-word",
+        "text": "160 MHz",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 790.73,
+          "y": 506.95,
+          "width": 153.27,
+          "height": 46
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "#sc-s02-old > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 176,
+          "top": 637.8,
+          "right": 360.84,
+          "bottom": 690.8,
+          "width": 184.84,
+          "height": 53
+        },
+        "containerSelector": "div.tb-col.tb-compare > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "text": "Điều chế",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 176,
+          "y": 637.8,
+          "width": 184.84,
+          "height": 53
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "#sc-s02-old > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 611.39,
+          "top": 641.25,
+          "right": 944,
+          "bottom": 687.25,
+          "width": 332.61,
+          "height": 46
+        },
+        "containerSelector": "div.tb-col.tb-compare > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "text": "1024-QAM · 10 bit",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 611.39,
+          "y": 641.25,
+          "width": 332.61,
+          "height": 46
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "#sc-s02-old > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 176,
+          "top": 772.09,
+          "right": 369.25,
+          "bottom": 825.09,
+          "width": 193.25,
+          "height": 53
+        },
+        "containerSelector": "div.tb-block > div:nth-of-type(2) > div:nth-of-type(1) > b:nth-of-type(1)",
+        "text": "Băng tần",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 176,
+          "y": 772.09,
+          "width": 193.25,
+          "height": 53
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "#sc-s02-old > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 627.48,
+          "top": 775.55,
+          "right": 944,
+          "bottom": 821.55,
+          "width": 316.52,
+          "height": 46
+        },
+        "containerSelector": "div.tb-block > div:nth-of-type(4) > div:nth-of-type(1) > b:nth-of-type(1)",
+        "text": "một lúc một băng",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 627.48,
+          "y": 775.55,
+          "width": 316.52,
+          "height": 46
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "#sc-s02-old > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 176,
+          "top": 906.39,
+          "right": 516.38,
+          "bottom": 959.39,
+          "width": 340.38,
+          "height": 53
+        },
+        "containerSelector": "div.tb-col.tb-compare > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1)",
+        "text": "Tốc độ lý thuyết",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 176,
+          "y": 906.39,
+          "width": 340.38,
+          "height": 53
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "span.val.t-amber",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 775.52,
+          "top": 909.84,
+          "right": 944,
+          "bottom": 955.84,
+          "width": 168.48,
+          "height": 46
+        },
+        "containerSelector": "div.tb-box.tb-foot > span:nth-of-type(2)",
+        "text": "9,6 Gbps",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 775.52,
+          "y": 909.84,
+          "width": 168.48,
+          "height": 46
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "#sc-s02-old > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 452.84,
+          "top": 1161,
+          "right": 627.16,
+          "bottom": 1209,
+          "width": 174.32,
+          "height": 48
+        },
+        "containerSelector": "#sc-s03-secret > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "text": "802.11ax",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 452.84,
+          "y": 1161,
+          "width": 174.32,
+          "height": 48
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-box.tb-pill",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 442.03,
+          "top": 463,
+          "right": 637.97,
+          "bottom": 529,
+          "width": 195.94,
+          "height": 66
+        },
+        "containerSelector": "div.tb-col.tb-bars > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "text": "Wi-Fi 7",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 442.03,
+          "y": 463,
+          "width": 195.94,
+          "height": 66
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-block > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 204.05,
+          "top": 696,
+          "right": 259.94,
+          "bottom": 769,
+          "width": 55.89,
+          "height": 73
+        },
+        "containerSelector": "div.tb-col.tb-bars > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "text": "↔",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 204.05,
+          "y": 696,
+          "width": 55.89,
+          "height": 73
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-block > div:nth-of-type(2) > div:nth-of-type(1) > b:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 138.31,
+          "top": 766,
+          "right": 325.69,
+          "bottom": 819,
+          "width": 187.38,
+          "height": 53
+        },
+        "containerSelector": "div.tb-col.tb-compare > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1)",
+        "text": "320 MHz",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 138.31,
+          "y": 766,
+          "width": 187.38,
+          "height": 53
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-block > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 123.19,
+          "top": 823.19,
+          "right": 340.8,
+          "bottom": 908.69,
+          "width": 217.61,
+          "height": 85.5
+        },
+        "containerSelector": "div.tb-col.tb-bars > div:nth-of-type(4) > div:nth-of-type(1)",
+        "text": "gấp đôi kênh Wi-Fi 6",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 123.19,
+          "y": 823.19,
+          "width": 217.61,
+          "height": 85.5
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-block > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 519.03,
+          "top": 696,
+          "right": 560.95,
+          "bottom": 769,
+          "width": 41.92,
+          "height": 73
+        },
+        "containerSelector": "div.tb-box.tb-stat-word",
+        "text": "◆",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 519.03,
+          "y": 696,
+          "width": 41.92,
+          "height": 73
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-block > div:nth-of-type(3) > div:nth-of-type(1) > b:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 424.42,
+          "top": 766,
+          "right": 655.56,
+          "bottom": 819,
+          "width": 231.14,
+          "height": 53
+        },
+        "containerSelector": "div.tb-col.tb-compare > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1)",
+        "text": "QAM 12 bit",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 424.42,
+          "y": 766,
+          "width": 231.14,
+          "height": 53
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-block > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 454.66,
+          "top": 823.19,
+          "right": 625.34,
+          "bottom": 908.69,
+          "width": 170.68,
+          "height": 85.5
+        },
+        "containerSelector": "div.tb-col.tb-bars > div:nth-of-type(4) > div:nth-of-type(1)",
+        "text": "4K-QAM · +20%",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 454.66,
+          "y": 823.19,
+          "width": 170.68,
+          "height": 85.5
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-block > div:nth-of-type(4) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 826.36,
+          "top": 696,
+          "right": 869.64,
+          "bottom": 769,
+          "width": 43.28,
+          "height": 73
+        },
+        "containerSelector": "div.tb-col.tb-bars > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+        "text": "⛓",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 826.36,
+          "y": 696,
+          "width": 43.28,
+          "height": 73
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-block > div:nth-of-type(4) > div:nth-of-type(1) > b:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 798.83,
+          "top": 766,
+          "right": 897.16,
+          "bottom": 819,
+          "width": 98.33,
+          "height": 53
+        },
+        "containerSelector": "div.tb-box.tb-stat-verdict > em:nth-of-type(1)",
+        "text": "MLO",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 798.83,
+          "y": 766,
+          "width": 98.33,
+          "height": 53
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-block > div:nth-of-type(4) > div:nth-of-type(1) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 751.95,
+          "top": 823.19,
+          "right": 944.03,
+          "bottom": 908.69,
+          "width": 192.08,
+          "height": 85.5
+        },
+        "containerSelector": "div.tb-col.tb-bars > div:nth-of-type(4) > div:nth-of-type(1)",
+        "text": "gộp 3 băng tần",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 751.95,
+          "y": 823.19,
+          "width": 192.08,
+          "height": 85.5
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "#sc-s03-secret > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 314.52,
+          "top": 1161,
+          "right": 765.47,
+          "bottom": 1209,
+          "width": 450.95,
+          "height": 48
+        },
+        "containerSelector": "#sc-s06-proof > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "text": "chứng nhận từ 01/2024",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 314.52,
+          "y": 1161,
+          "width": 450.95,
+          "height": 48
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-col.tb-bars > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 436.88,
+          "top": 459,
+          "right": 643.11,
+          "bottom": 507,
+          "width": 206.23,
+          "height": 48
+        },
+        "containerSelector": "div.tb-col.tb-compare > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > b:nth-of-type(1)",
+        "text": "⚡ ×2,4 lần",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 436.88,
+          "y": 459,
+          "width": 206.23,
+          "height": 48
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-col.tb-bars > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 90,
+          "top": 557,
+          "right": 252.75,
+          "bottom": 610,
+          "width": 162.75,
+          "height": 53
+        },
+        "containerSelector": "div.tb-box.tb-stat-word",
+        "text": "Wi-Fi 6",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 90,
+          "y": 557,
+          "width": 162.75,
+          "height": 53
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-col.tb-bars > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 759.59,
+          "top": 550,
+          "right": 990,
+          "bottom": 613,
+          "width": 230.41,
+          "height": 63
+        },
+        "containerSelector": "div.tb-box.tb-stat-word",
+        "text": "9,6 Gbps",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 759.59,
+          "y": 550,
+          "width": 230.41,
+          "height": 63
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-col.tb-bars > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 90,
+          "top": 695.8,
+          "right": 248.27,
+          "bottom": 748.8,
+          "width": 158.27,
+          "height": 53
+        },
+        "containerSelector": "div.tb-box.tb-stat-word",
+        "text": "Wi-Fi 7",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 90,
+          "y": 695.8,
+          "width": 158.27,
+          "height": 53
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-col.tb-bars > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 788.39,
+          "top": 688.8,
+          "right": 990,
+          "bottom": 751.8,
+          "width": 201.61,
+          "height": 63
+        },
+        "containerSelector": "div.tb-box.tb-stat-word",
+        "text": "23 Gbps",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 788.39,
+          "y": 688.8,
+          "width": 201.61,
+          "height": 63
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-col.tb-bars > div:nth-of-type(4) > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 175.25,
+          "top": 833.59,
+          "right": 864.75,
+          "bottom": 876.59,
+          "width": 689.5,
+          "height": 43
+        },
+        "containerSelector": "div.tb-box.tb-stat-verdict > em:nth-of-type(1)",
+        "text": "Tốc độ lý thuyết tối đa trên một băng tần",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 175.25,
+          "y": 833.59,
+          "width": 689.5,
+          "height": 43
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-col.tb-compare > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > b:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 90,
+          "top": 445,
+          "right": 299.25,
+          "bottom": 513,
+          "width": 209.25,
+          "height": 68
+        },
+        "containerSelector": "b.t-amber",
+        "text": "Wi-Fi 6",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 90,
+          "y": 445,
+          "width": 209.25,
+          "height": 68
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-col.tb-compare > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 110,
+          "top": 527.39,
+          "right": 242,
+          "bottom": 565.39,
+          "width": 132,
+          "height": 38
+        },
+        "containerSelector": "div.tb-box.tb-stat-word",
+        "text": "802.11ax",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 110,
+          "y": 527.39,
+          "width": 132,
+          "height": 38
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-col.tb-compare > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 116,
+          "top": 638.39,
+          "right": 382.39,
+          "bottom": 686.39,
+          "width": 266.39,
+          "height": 48
+        },
+        "containerSelector": "div.tb-box.tb-stat-word",
+        "text": "Kênh 160 MHz",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 116,
+          "y": 638.39,
+          "width": 266.39,
+          "height": 48
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-col.tb-compare > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 116,
+          "top": 763.89,
+          "right": 330.86,
+          "bottom": 811.89,
+          "width": 214.86,
+          "height": 48
+        },
+        "containerSelector": "div.tb-box.tb-stat-verdict",
+        "text": "1024-QAM",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 116,
+          "y": 763.89,
+          "width": 214.86,
+          "height": 48
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-col.tb-compare > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 116,
+          "top": 889.39,
+          "right": 372.92,
+          "bottom": 937.39,
+          "width": 256.92,
+          "height": 48
+        },
+        "containerSelector": "div.tb-col.tb-flow > div:nth-of-type(5) > div:nth-of-type(1) > span:nth-of-type(1) > b:nth-of-type(1)",
+        "text": "Một băng tần",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 116,
+          "y": 889.39,
+          "width": 256.92,
+          "height": 48
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-col.tb-compare > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > b:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 556,
+          "top": 445,
+          "right": 759.48,
+          "bottom": 513,
+          "width": 203.48,
+          "height": 68
+        },
+        "containerSelector": "div.tb-box.tb-stat-label",
+        "text": "Wi-Fi 7",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 556,
+          "y": 445,
+          "width": 203.48,
+          "height": 68
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-col.tb-compare > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 576,
+          "top": 527.39,
+          "right": 708.75,
+          "bottom": 565.39,
+          "width": 132.75,
+          "height": 38
+        },
+        "containerSelector": "div.tb-box.tb-stat-word",
+        "text": "802.11be",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 576,
+          "y": 527.39,
+          "width": 132.75,
+          "height": 38
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-col.tb-compare > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 582,
+          "top": 638.39,
+          "right": 856.14,
+          "bottom": 686.39,
+          "width": 274.14,
+          "height": 48
+        },
+        "containerSelector": "div.tb-box.tb-stat-word",
+        "text": "Kênh 320 MHz",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 582,
+          "y": 638.39,
+          "width": 274.14,
+          "height": 48
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-col.tb-compare > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 582,
+          "top": 763.89,
+          "right": 808.38,
+          "bottom": 811.89,
+          "width": 226.38,
+          "height": 48
+        },
+        "containerSelector": "div.tb-box.tb-stat-verdict > em:nth-of-type(1)",
+        "text": "4096-QAM",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 582,
+          "y": 763.89,
+          "width": 226.38,
+          "height": 48
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-col.tb-compare > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 582,
+          "top": 889.39,
+          "right": 834.41,
+          "bottom": 937.39,
+          "width": 252.41,
+          "height": 48
+        },
+        "containerSelector": "div.tb-box.tb-stat-verdict > em:nth-of-type(1)",
+        "text": "MLO · 3 băng",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 582,
+          "y": 889.39,
+          "width": 252.41,
+          "height": 48
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-col.tb-shot-col > div:nth-of-type(2) > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 178.97,
+          "top": 977.31,
+          "right": 901.03,
+          "bottom": 1064.5,
+          "width": 722.06,
+          "height": 87.19
+        },
+        "containerSelector": "div.tb-box.tb-stat-sub",
+        "text": "Nguồn: Wi-Fi Alliance · Wi-Fi CERTIFIED 7, 08/01/2024",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 178.97,
+          "y": 977.31,
+          "width": 722.06,
+          "height": 87.19
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "#sc-s06-proof > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 383.75,
+          "top": 1161,
+          "right": 696.23,
+          "bottom": 1209,
+          "width": 312.48,
+          "height": 48
+        },
+        "containerSelector": "#sc-s07-limit > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "text": "nguồn chính chủ",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 383.75,
+          "y": 1161,
+          "width": 312.48,
+          "height": 48
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-box.tb-stat-label",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 164.53,
+          "top": 350.22,
+          "right": 915.47,
+          "bottom": 478.61,
+          "width": 750.94,
+          "height": 128.39
+        },
+        "containerSelector": "#hdr > div:nth-of-type(1)",
+        "text": "Wi-Fi 7 làm internet nhà bạn nhanh hơn?",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 164.53,
+          "y": 350.22,
+          "width": 750.94,
+          "height": 128.39
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-box.tb-stat-word",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 130.11,
+          "top": 460,
+          "right": 949.89,
+          "bottom": 789,
+          "width": 819.78,
+          "height": 329
+        },
+        "containerSelector": "div.tb-col.tb-flow > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1) > b:nth-of-type(1)",
+        "text": "Không",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 130.11,
+          "y": 460,
+          "width": 819.78,
+          "height": 329
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-box.tb-stat-verdict",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 152.47,
+          "top": 768,
+          "right": 567.52,
+          "bottom": 864,
+          "width": 415.05,
+          "height": 96
+        },
+        "containerSelector": "#sc-s09-tips > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "text": "nhanh hơn đoạn cục phát – máy",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 152.47,
+          "y": 768,
+          "width": 415.05,
+          "height": 96
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-box.tb-stat-verdict > em:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 323.58,
+          "top": 768,
+          "right": 927.53,
+          "bottom": 951.39,
+          "width": 603.95,
+          "height": 183.39
+        },
+        "containerSelector": "div.tb-col.tb-flow > div:nth-of-type(5) > div:nth-of-type(1) > span:nth-of-type(1) > b:nth-of-type(1)",
+        "text": "đoạn cục phát – máy",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 323.58,
+          "y": 768,
+          "width": 603.95,
+          "height": 183.39
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-box.tb-stat-sub",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 178.31,
+          "top": 965.78,
+          "right": 901.69,
+          "bottom": 1016.78,
+          "width": 723.38,
+          "height": 51
+        },
+        "containerSelector": "#sc-s09-tips > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "text": "Gói mạng bao nhiêu vẫn là bấy nhiêu",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 178.31,
+          "y": 965.78,
+          "width": 723.38,
+          "height": 51
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-col.tb-flow > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1) > b:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 180.2,
+          "top": 496.7,
+          "right": 559.8,
+          "bottom": 552.7,
+          "width": 379.6,
+          "height": 56
+        },
+        "containerSelector": "div.tb-box.tb-question",
+        "text": "Cục phát Wi-Fi 7",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 180.2,
+          "y": 496.7,
+          "width": 379.6,
+          "height": 56
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-col.tb-flow > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(1) > b:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 213.81,
+          "top": 676.7,
+          "right": 526.17,
+          "bottom": 732.7,
+          "width": 312.36,
+          "height": 56
+        },
+        "containerSelector": "#sc-s09-tips > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "text": "Cổng ≥ 1 Gbps",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 213.81,
+          "y": 676.7,
+          "width": 312.36,
+          "height": 56
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-col.tb-flow > div:nth-of-type(5) > div:nth-of-type(1) > span:nth-of-type(1) > b:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 196.52,
+          "top": 856.7,
+          "right": 543.47,
+          "bottom": 912.7,
+          "width": 346.95,
+          "height": 56
+        },
+        "containerSelector": "#sc-s09-tips > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "text": "Thiết bị Wi-Fi 7",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 196.52,
+          "y": 856.7,
+          "width": 346.95,
+          "height": 56
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "#sc-s09-tips > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 176,
+          "top": 558.5,
+          "right": 542.75,
+          "bottom": 611.5,
+          "width": 366.75,
+          "height": 53
+        },
+        "containerSelector": "div.tb-box.tb-question",
+        "text": "Nhà đông thiết bị",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 176,
+          "y": 558.5,
+          "width": 366.75,
+          "height": 53
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "#sc-s09-tips > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 713.59,
+          "top": 561.95,
+          "right": 944,
+          "bottom": 607.95,
+          "width": 230.41,
+          "height": 46
+        },
+        "containerSelector": "div.tb-box.tb-question",
+        "text": "nhiều kết nối",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 713.59,
+          "y": 561.95,
+          "width": 230.41,
+          "height": 46
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "#sc-s09-tips > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 176,
+          "top": 961.39,
+          "right": 600.13,
+          "bottom": 1014.39,
+          "width": 424.13,
+          "height": 53
+        },
+        "containerSelector": "div.tb-box.tb-foot > span:nth-of-type(3)",
+        "text": "Mạng nhà còn chậm",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 176,
+          "y": 961.39,
+          "width": 424.13,
+          "height": 53
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "#sc-s09-tips > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 712.19,
+          "top": 964.84,
+          "right": 944,
+          "bottom": 1010.84,
+          "width": 231.81,
+          "height": 46
+        },
+        "containerSelector": "div.tb-box.tb-foot > span:nth-of-type(3)",
+        "text": "chưa cần vội",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 712.19,
+          "y": 964.84,
+          "width": 231.81,
+          "height": 46
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "#hdr > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 268.05,
+          "top": 314,
+          "right": 811.95,
+          "bottom": 397,
+          "width": 543.9,
+          "height": 83
+        },
+        "containerSelector": "#hdr > div:nth-of-type(2)",
+        "text": "Wi-Fi 7 thêm gì? 802.11be",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 268.05,
+          "y": 314,
+          "width": 543.9,
+          "height": 83
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "#hdr > div:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 245.5,
+          "top": 314,
+          "right": 834.48,
+          "bottom": 397,
+          "width": 588.98,
+          "height": 83
+        },
+        "containerSelector": "div.tb-hdr.t-amber",
+        "text": "Khác nhau ở đâu?",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 245.5,
+          "y": 314,
+          "width": 588.98,
+          "height": 83
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      }
+    ],
+    "duration": 86,
+    "samples": [
+      4.778,
+      14.333,
+      23.889,
+      33.444,
+      43,
+      52.556,
+      62.111,
+      71.667,
+      81.222
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 59,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      4.778,
+      23.889,
+      43,
+      62.111,
+      81.222
+    ],
+    "checked": 67,
+    "passed": 67
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 43,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Điều chế\" (2 words) is on screen 0.10 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Điều chế",
+        "selector": "#sc-s02-old > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 176,
+          "y": 637.8,
+          "width": 184.84000000000003,
+          "height": 53
+        },
+        "time": 0,
+        "words": 2,
+        "seconds": 0.103,
+        "floorSeconds": 0.4
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"1024-QAM · 10 bit\" (4 words) is on screen 0.10 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "1024-QAM · 10 bit",
+        "selector": "#sc-s02-old > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 611.39,
+          "y": 641.25,
+          "width": 332.61,
+          "height": 46
+        },
+        "time": 0,
+        "words": 4,
+        "seconds": 0.103,
+        "floorSeconds": 1.275
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Băng tần\" (2 words) is on screen 0.10 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Băng tần",
+        "selector": "#sc-s02-old > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 176,
+          "y": 772.09,
+          "width": 193.25,
+          "height": 53
+        },
+        "time": 0,
+        "words": 2,
+        "seconds": 0.103,
+        "floorSeconds": 0.4
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"một lúc một băng\" (4 words) is on screen 0.10 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "một lúc một băng",
+        "selector": "#sc-s02-old > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 627.48,
+          "y": 775.55,
+          "width": 316.52,
+          "height": 46
+        },
+        "time": 0,
+        "words": 4,
+        "seconds": 0.103,
+        "floorSeconds": 1.275
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Wi-Fi 7 nhanh gấp 2,4\" (7 words) is on screen 1.55 s (±0.01 s), under its 1.95 s floor: hold it about 0.5 s + 0.3 s a word (2.60 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Wi-Fi 7 nhanh gấp 2,4",
+        "selector": "#captions > div:nth-of-type(1) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 237.08,
+          "y": 1301.99,
+          "width": 605.8299999999999,
+          "height": 68
+        },
+        "time": 0.036,
+        "words": 7,
+        "seconds": 1.552,
+        "floorSeconds": 1.95
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"lần Wi-Fi 6?\" (4 words) is on screen 1.20 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "lần Wi-Fi 6?",
+        "selector": "#captions > div:nth-of-type(2) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 371.2,
+          "y": 1302.39,
+          "width": 337.58,
+          "height": 68
+        },
+        "time": 1.768,
+        "words": 4,
+        "seconds": 1.202,
+        "floorSeconds": 1.275
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Đó là con số lý thuyết.\" (6 words) is on screen 1.07 s (±0.01 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Đó là con số lý thuyết.",
+        "selector": "#captions > div:nth-of-type(3) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 241.42,
+          "y": 1301.99,
+          "width": 597.16,
+          "height": 68
+        },
+        "time": 3.069,
+        "words": 6,
+        "seconds": 1.068,
+        "floorSeconds": 1.725
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Nguồn: IEEE 802.11be-2024 · Wi-Fi Alliance 01/2024\" (10 words) is on screen 2.10 s (±0.01 s), under its 2.63 s floor: hold it about 0.5 s + 0.3 s a word (3.50 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Nguồn: IEEE 802.11be-2024 · Wi-Fi Alliance 01/2024",
+        "selector": "#sc-s01-hook > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 170.88,
+          "y": 1209.84,
+          "width": 738.25,
+          "height": 35
+        },
+        "time": 3.634,
+        "words": 10,
+        "seconds": 2.1,
+        "floorSeconds": 2.625
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Còn thực tế thì sao?\" (5 words) is on screen 1.40 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Còn thực tế thì sao?",
+        "selector": "#captions > div:nth-of-type(4) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 266.64,
+          "y": 1301.95,
+          "width": 546.7,
+          "height": 68
+        },
+        "time": 4.209,
+        "words": 5,
+        "seconds": 1.399,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Con số trên giấy, và chuyện ngoài đời\" (8 words) is on screen 1.23 s (±0.01 s), under its 2.17 s floor: hold it about 0.5 s + 0.3 s a word (2.90 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Con số trên giấy, và chuyện ngoài đời",
+        "selector": "div.tb-box.tb-sub",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 110,
+          "y": 774.02,
+          "width": 780.5,
+          "height": 53
+        },
+        "time": 4.54,
+        "words": 8,
+        "seconds": 1.229,
+        "floorSeconds": 2.175
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Wi-Fi 6 dùng kênh tối\" (6 words) is on screen 1.10 s (±0.01 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Wi-Fi 6 dùng kênh tối",
+        "selector": "#captions > div:nth-of-type(5) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 247.88,
+          "y": 1302.14,
+          "width": 584.23,
+          "height": 68
+        },
+        "time": 5.671,
+        "words": 6,
+        "seconds": 1.104,
+        "floorSeconds": 1.725
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Kênh tối đa\" (3 words) is on screen 0.27 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Kênh tối đa",
+        "selector": "#sc-s02-old > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 176,
+          "y": 507.39,
+          "width": 241.3,
+          "height": 53
+        },
+        "time": 6.703,
+        "words": 3,
+        "seconds": 0.269,
+        "floorSeconds": 1.05
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"160 MHz\" (2 words) is on screen 0.27 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "160 MHz",
+        "selector": "#sc-s02-old > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 790.73,
+          "y": 510.84,
+          "width": 153.26999999999998,
+          "height": 45.99999999999994
+        },
+        "time": 6.703,
+        "words": 2,
+        "seconds": 0.269,
+        "floorSeconds": 0.4
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"10 bit mỗi sóng.\" (4 words) is on screen 1.20 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "10 bit mỗi sóng.",
+        "selector": "#captions > div:nth-of-type(8) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 328,
+          "y": 1301.99,
+          "width": 424,
+          "height": 68
+        },
+        "time": 10.373,
+        "words": 4,
+        "seconds": 1.202,
+        "floorSeconds": 1.275
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Mỗi lúc một băng tần.\" (5 words) is on screen 1.07 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Mỗi lúc một băng tần.",
+        "selector": "#captions > div:nth-of-type(9) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 246.69,
+          "y": 1301.95,
+          "width": 586.6099999999999,
+          "height": 68
+        },
+        "time": 11.638,
+        "words": 5,
+        "seconds": 1.068,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Ba thứ chính:\" (3 words) is on screen 0.66 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Ba thứ chính:",
+        "selector": "#captions > div:nth-of-type(13) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 362.3,
+          "y": 1302.94,
+          "width": 355.3999999999999,
+          "height": 68
+        },
+        "time": 20.208,
+        "words": 3,
+        "seconds": 0.664,
+        "floorSeconds": 1.05
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Trên giấy: Wi-Fi 6 tối\" (6 words) is on screen 1.46 s (±0.01 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Trên giấy: Wi-Fi 6 tối",
+        "selector": "#captions > div:nth-of-type(17) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 250.13,
+          "y": 1302.27,
+          "width": 579.75,
+          "height": 68
+        },
+        "time": 27.207,
+        "words": 6,
+        "seconds": 1.463,
+        "floorSeconds": 1.725
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"gấp khoảng 2,4 lần.\" (5 words) is on screen 1.29 s (±0.07 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "gấp khoảng 2,4 lần.",
+        "selector": "#captions > div:nth-of-type(20) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 267.58,
+          "y": 1302.04,
+          "width": 544.8399999999999,
+          "height": 68
+        },
+        "time": 32.017,
+        "words": 5,
+        "seconds": 1.292,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Nhưng đó là tốc độ\" (5 words) is on screen 0.57 s (±0.07 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Nhưng đó là tốc độ",
+        "selector": "#captions > div:nth-of-type(21) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 283.03,
+          "y": 1302.18,
+          "width": 513.9200000000001,
+          "height": 68
+        },
+        "time": 33.452,
+        "words": 5,
+        "seconds": 0.575,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Tốc độ lý thuyết tối đa trên một băng tần\" (10 words) is on screen 2.31 s (±0.01 s), under its 2.63 s floor: hold it about 0.5 s + 0.3 s a word (3.50 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Tốc độ lý thuyết tối đa trên một băng tần",
+        "selector": "div.tb-col.tb-bars > div:nth-of-type(4) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 175.25,
+          "y": 835.31,
+          "width": 689.5,
+          "height": 43
+        },
+        "time": 34.036,
+        "words": 10,
+        "seconds": 2.306,
+        "floorSeconds": 2.625
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Kênh rộng gấp đôi,\" (4 words) is on screen 0.72 s (±0.07 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Kênh rộng gấp đôi,",
+        "selector": "#captions > div:nth-of-type(23) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 283.69,
+          "y": 1302.04,
+          "width": 512.6199999999999,
+          "height": 68
+        },
+        "time": 36.324,
+        "words": 4,
+        "seconds": 0.718,
+        "floorSeconds": 1.275
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"QAM mười hai bit thay\" (5 words) is on screen 1.29 s (±0.07 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "QAM mười hai bit thay",
+        "selector": "#captions > div:nth-of-type(25) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 239.61,
+          "y": 1302.04,
+          "width": 600.77,
+          "height": 68
+        },
+        "time": 39.482,
+        "words": 5,
+        "seconds": 1.293,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Liên minh Wi-Fi chứng nhận\" (6 words) is on screen 1.00 s (±0.07 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Liên minh Wi-Fi chứng nhận",
+        "selector": "#captions > div:nth-of-type(29) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 161.88,
+          "y": 1303.28,
+          "width": 756.23,
+          "height": 68
+        },
+        "time": 46.805,
+        "words": 6,
+        "seconds": 1.005,
+        "floorSeconds": 1.725
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Wi-Fi 7 từ ngày 8\" (6 words) is on screen 1.29 s (±0.07 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Wi-Fi 7 từ ngày 8",
+        "selector": "#captions > div:nth-of-type(30) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 307.36,
+          "y": 1302.62,
+          "width": 465.27,
+          "height": 68
+        },
+        "time": 47.81,
+        "words": 6,
+        "seconds": 1.292,
+        "floorSeconds": 1.725
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Họ dự báo 2,1 tỷ\" (6 words) is on screen 0.86 s (±0.07 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Họ dự báo 2,1 tỷ",
+        "selector": "#captions > div:nth-of-type(32) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 323.09,
+          "y": 1301.95,
+          "width": 433.8,
+          "height": 68
+        },
+        "time": 50.968,
+        "words": 6,
+        "seconds": 0.861,
+        "floorSeconds": 1.725
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"thiết bị vào năm 2028.\" (5 words) is on screen 1.44 s (±0.07 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "thiết bị vào năm 2028.",
+        "selector": "#captions > div:nth-of-type(33) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 233.13,
+          "y": 1301.95,
+          "width": 613.7299999999999,
+          "height": 68
+        },
+        "time": 51.973,
+        "words": 5,
+        "seconds": 1.436,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Năm sau, chợ thiết bị\" (5 words) is on screen 1.44 s (±0.07 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Năm sau, chợ thiết bị",
+        "selector": "#captions > div:nth-of-type(34) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 253.63,
+          "y": 1301.95,
+          "width": 572.75,
+          "height": 68
+        },
+        "time": 53.553,
+        "words": 5,
+        "seconds": 1.436,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Nhưng Wi-Fi 7 có làm\" (6 words) is on screen 0.72 s (±0.07 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Nhưng Wi-Fi 7 có làm",
+        "selector": "#captions > div:nth-of-type(36) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 248.56,
+          "y": 1302.14,
+          "width": 582.8800000000001,
+          "height": 68
+        },
+        "time": 56.855,
+        "words": 6,
+        "seconds": 0.718,
+        "floorSeconds": 1.725
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"mạng nhà bạn nhanh hơn không?\" (6 words) is on screen 1.29 s (±0.07 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "mạng nhà bạn nhanh hơn không?",
+        "selector": "#captions > div:nth-of-type(37) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 137.31,
+          "y": 1305.14,
+          "width": 805.3599999999999,
+          "height": 62
+        },
+        "time": 57.716,
+        "words": 6,
+        "seconds": 1.292,
+        "floorSeconds": 1.725
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Không. Nó chỉ nhanh hơn\" (5 words) is on screen 1.15 s (±0.07 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Không. Nó chỉ nhanh hơn",
+        "selector": "#captions > div:nth-of-type(38) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 205.7,
+          "y": 1302.02,
+          "width": 668.5799999999999,
+          "height": 68
+        },
+        "time": 59.152,
+        "words": 5,
+        "seconds": 1.149,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"đoạn cục phát tới máy.\" (5 words) is on screen 1.15 s (±0.07 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "đoạn cục phát tới máy.",
+        "selector": "#captions > div:nth-of-type(39) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 226.55,
+          "y": 1302.92,
+          "width": 626.9000000000001,
+          "height": 68
+        },
+        "time": 60.301,
+        "words": 5,
+        "seconds": 1.148,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Muốn thấy khác biệt,\" (4 words) is on screen 0.72 s (±0.07 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Muốn thấy khác biệt,",
+        "selector": "#captions > div:nth-of-type(42) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 254.42,
+          "y": 1302.14,
+          "width": 571.1600000000001,
+          "height": 68
+        },
+        "time": 65.756,
+        "words": 4,
+        "seconds": 0.718,
+        "floorSeconds": 1.275
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"phải có cục phát Wi-Fi 7.\" (7 words) is on screen 1.58 s (±0.07 s), under its 1.95 s floor: hold it about 0.5 s + 0.3 s a word (2.60 s here) before it leaves or changes; see references/motion.md.",
+        "text": "phải có cục phát Wi-Fi 7.",
+        "selector": "#captions > div:nth-of-type(43) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 196.89,
+          "y": 1302.14,
+          "width": 686.22,
+          "height": 68
+        },
+        "time": 66.474,
+        "words": 7,
+        "seconds": 1.579,
+        "floorSeconds": 1.95
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Cổng mạng từ 1 Gbps,\" (5 words) is on screen 0.86 s (±0.07 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Cổng mạng từ 1 Gbps,",
+        "selector": "#captions > div:nth-of-type(44) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 246.45,
+          "y": 1305.38,
+          "width": 376.25000000000006,
+          "height": 68
+        },
+        "time": 68.053,
+        "words": 5,
+        "seconds": 0.862,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"và thiết bị cũng Wi-Fi 7.\" (7 words) is on screen 1.58 s (±0.07 s), under its 1.95 s floor: hold it about 0.5 s + 0.3 s a word (2.60 s here) before it leaves or changes; see references/motion.md.",
+        "text": "và thiết bị cũng Wi-Fi 7.",
+        "selector": "#captions > div:nth-of-type(45) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 214.39,
+          "y": 1302.19,
+          "width": 651.22,
+          "height": 68
+        },
+        "time": 69.058,
+        "words": 7,
+        "seconds": 1.579,
+        "floorSeconds": 1.95
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Đứng gần cục phát thì\" (5 words) is on screen 0.72 s (±0.07 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Đứng gần cục phát thì",
+        "selector": "#captions > div:nth-of-type(46) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 240.69,
+          "y": 1302.77,
+          "width": 598.6099999999999,
+          "height": 68
+        },
+        "time": 70.638,
+        "words": 5,
+        "seconds": 0.718,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Đáng nâng khi nhà đông thiết bị.\" (7 words) is on screen 1.29 s (±0.07 s), under its 1.95 s floor: hold it about 0.5 s + 0.3 s a word (2.60 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Đáng nâng khi nhà đông thiết bị.",
+        "selector": "#captions > div:nth-of-type(48) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 182.33,
+          "y": 1307.75,
+          "width": 715.3299999999999,
+          "height": 56
+        },
+        "time": 73.509,
+        "words": 7,
+        "seconds": 1.292,
+        "floorSeconds": 1.95
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Chơi cloud game hay truyền\" (5 words) is on screen 0.86 s (±0.07 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Chơi cloud game hay truyền",
+        "selector": "#captions > div:nth-of-type(49) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 161.83,
+          "y": 1302.08,
+          "width": 756.3299999999999,
+          "height": 68
+        },
+        "time": 74.945,
+        "words": 5,
+        "seconds": 0.862,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"file trong LAN.\" (3 words) is on screen 0.86 s (±0.07 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "file trong LAN.",
+        "selector": "#captions > div:nth-of-type(50) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 341.72,
+          "y": 1302.35,
+          "width": 396.55999999999995,
+          "height": 68
+        },
+        "time": 75.95,
+        "words": 3,
+        "seconds": 0.862,
+        "floorSeconds": 1.05
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Còn mạng nhà còn chậm\" (5 words) is on screen 0.86 s (±0.07 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Còn mạng nhà còn chậm",
+        "selector": "#captions > div:nth-of-type(51) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 208.94,
+          "y": 1302.54,
+          "width": 662.1099999999999,
+          "height": 68
+        },
+        "time": 76.811,
+        "words": 5,
+        "seconds": 0.861,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Cục phát nhà bạn đang\" (5 words) is on screen 0.72 s (±0.07 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Cục phát nhà bạn đang",
+        "selector": "#captions > div:nth-of-type(53) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 224.88,
+          "y": 1302,
+          "width": 630.23,
+          "height": 68
+        },
+        "time": 79.109,
+        "words": 5,
+        "seconds": 0.718,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"là Wi-Fi mấy?\" (4 words) is on screen 1.15 s (±0.07 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "là Wi-Fi mấy?",
+        "selector": "#captions > div:nth-of-type(54) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 348.95,
+          "y": 1302.59,
+          "width": 382.08,
+          "height": 68
+        },
+        "time": 79.826,
+        "words": 4,
+        "seconds": 1.148,
+        "floorSeconds": 1.275
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Bình luận để mình cùng xem nhé.\" (7 words) is on screen 1.87 s (±0.07 s), under its 1.95 s floor: hold it about 0.5 s + 0.3 s a word (2.60 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Bình luận để mình cùng xem nhé.",
+        "selector": "#captions > div:nth-of-type(55) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 167.47,
+          "y": 1307.02,
+          "width": 745.06,
+          "height": 58
+        },
+        "time": 80.975,
+        "words": 7,
+        "seconds": 1.867,
+        "floorSeconds": 1.95
+      }
+    ],
+    "enabled": true,
+    "step": 0.14399999999999835,
+    "samples": 599
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

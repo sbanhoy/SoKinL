@@ -1,0 +1,10 @@
+SoKinL AI — public links cố định (cần Mac đang bật + internet)
+Main Studio : https://studio.kimminso.com (mở tự do, không cần mật khẩu - editor.kimminso.com chuyển hướng 301)
+Flow module : https://flow.kimminso.com
+One-tap     : https://studio.kimminso.com
+              https://flow.kimminso.com
+Local       : http://127.0.0.1:4317  ·  http://127.0.0.1:4318
+Tunnel      : Cloudflare Named Tunnel "sokinl-ai" (DNS: studio.kimminso.com, editor.kimminso.com, flow.kimminso.com)
+Started     : 2026-11-02 22:58:31 +07
+
+[2026-11-02 22:58] Restart server sau khi doi ten kit. Verify: /api/kits tra 6 ten moi, studio 200, js?v=e8e1c591, local md5 == public md5, 40/40 the render.

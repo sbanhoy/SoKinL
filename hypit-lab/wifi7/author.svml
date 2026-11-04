@@ -1,0 +1,90 @@
+<?svml using="@hypit/markup@1"?>
+<svml>
+  <import as="asset" from="@hypit/media@1"/>
+  <import as="visual" from="@hypit/visual-track@1"/>
+  <import as="audio" from="@hypit/audio-track@1"/>
+  <import as="mediaop" from="@hypit/media-operations@1"/>
+  <import as="time" from="@hypit/timeline-author@1"/>
+  <import as="space" from="@hypit/spatial@1"/>
+  <import as="film" from="@hypit/film@1"/>
+  <import as="html" from="@hypit/html-video@1"/>
+  <import as="style" source="./style.svs"/>
+
+  <import as="hook" from="@sokinl/hook@1"/>
+  <import as="qamgrid" from="@sokinl/qam-grid@1"/>
+  <import as="treebranches" from="@sokinl/tree-branches@1"/>
+  <import as="barcompare" from="@sokinl/bar-compare@1"/>
+  <import as="comparetable" from="@sokinl/compare-table@1"/>
+  <import as="proofcard" from="@sokinl/proof-card@1"/>
+  <import as="verdictstat" from="@sokinl/verdict-stat@1"/>
+  <import as="flowsteps" from="@sokinl/flow-steps@1"/>
+  <import as="threecards" from="@sokinl/three-cards@1"/>
+  <import as="outrocta" from="@sokinl/outro-cta@1"/>
+  <import as="karaoke" from="@sokinl/karaoke@1"/>
+
+  <space:Canvas id="vertical" width="1080" height="1920"/>
+  <space:Frame id="full-frame" within={vertical.bounds} left="0%" top="0%" right="100%" bottom="100%"/>
+  <space:Frame id="logo-frame" within={vertical.bounds} left="60px" top="60px" right="260px" bottom="116px"/>
+  <space:Frame id="caption-frame" within={vertical.bounds} left="40px" top="1500px" right="1040px" bottom="1780px"/>
+
+  <space:Extent id="logo-extent" width="1200" height="307"/>
+
+  <time:Clock id="clock" frame-rate="30"/>
+
+  <asset:Audio id="mix" src="./assets/mix.wav"/>
+  <mediaop:Normalize id="audio-media" source={mix} video="none" audio="default" span-authority="audio" clock={clock}/>
+
+  <asset:Image id="logo-img" src="./assets/logo-dark-bg.png"/>
+
+  <time:Timeline id="main-timeline" clock={clock} end="86s">
+    <time:Window id="full-window" from="start" until="86s"/>
+    <time:Window id="win-s01-hook" from="0s" until="5s"/>
+    <time:Window id="win-s02-old" from="5s" until="14.5s"/>
+    <time:Window id="win-s03-secret" from="14.5s" until="27.2s"/>
+    <time:Window id="win-s04-numbers" from="27.2s" until="36.1s"/>
+    <time:Window id="win-s05-compare" from="36.1s" until="46.1s"/>
+    <time:Window id="win-s06-proof" from="46.1s" until="57.2s"/>
+    <time:Window id="win-s07-limit" from="57.2s" until="65s"/>
+    <time:Window id="win-s08-apply" from="65s" until="71.7s"/>
+    <time:Window id="win-s09-tips" from="71.7s" until="77.3s"/>
+    <time:Window id="win-s10-outro" from="77.3s" until="86s"/>
+  </time:Timeline>
+
+  <audio:Track id="mix-track" timeline={main-timeline.timeline}>
+    <audio:Clip id="mix-clip" source={audio-media.media} during={main-timeline.full-window}/>
+  </audio:Track>
+
+  <visual:Track id="logo-track" timeline={main-timeline.timeline}>
+    <visual:Clip id="logo-clip" image={logo-img} extent={logo-extent} frame={logo-frame} z="90" fit="contain" during={main-timeline.full-window}/>
+  </visual:Track>
+
+  <hook:Scene id="s01-hook-scene" timeline={main-timeline.timeline} within={vertical.bounds} during={main-timeline.win-s01-hook} badge1="TECH BRIEF" badge2="Wi-Fi 7" line1="Wi-Fi 7 nhanh gấp" statNumber="2,4×" line2="lần Wi-Fi 6?" card1Title="Đó là con số lý thuyết" card1Desc="Băng thông tối đa trên giấy" card2Title="Còn thực tế thì sao?" card2Desc="Cùng phân tích các nâng cấp"/>
+  <qamgrid:Scene id="s02-old-scene" timeline={main-timeline.timeline} within={vertical.bounds} during={main-timeline.win-s02-old} badge="CHUẨN HIỆN TẠI · 802.11ax" title="Thông Số Cốt Lõi Wi-Fi 6" sub="4 giới hạn kỹ thuật của thế hệ mạng hiện tại" nameA="Kênh 160 MHz" badgeA="BĂNG THÔNG" subA="Độ rộng kênh tối đa 160 MHz" nameB="1024-QAM" badgeB="10 BIT" subB="Mỗi sóng mang tối đa 10 bit dữ liệu" boostNum="9,6 Gbps" boostTitle="Tốc độ lý thuyết tối đa" boostDesc="Mỗi lúc chỉ truyền trên 1 băng tần đơn lẻ"/>
+  <treebranches:Scene id="s03-secret-scene" timeline={main-timeline.timeline} within={vertical.bounds} during={main-timeline.win-s03-secret} badge="BÍ MẬT CÔNG NGHỆ" rootTitle="Wi-Fi 7 (802.11be)" rootSub="Chứng nhận chuẩn hóa từ tháng 01/2024" b1Title="Kênh 320 MHz" b1Desc="Băng thông mở rộng 100% so với Wi-Fi 6" b2Title="QAM 12 bit (4096-QAM)" b2Desc="4096 điểm tín hiệu, tăng 20% dung lượng" b3Title="Đa liên kết MLO" b3Desc="Gộp cùng lúc 3 băng tần song song" bottomNote="Cộng lại thành 23 Gbps lý thuyết trên giấy"/>
+  <barcompare:Scene id="s04-numbers-scene" timeline={main-timeline.timeline} within={vertical.bounds} during={main-timeline.win-s04-numbers} badge="TỐC ĐỘ LÝ THUYẾT" title="9,6 Gbps vs 23 Gbps" sub="So sánh tốc độ đỉnh lý thuyết giữa 2 thế hệ" label6="Wi-Fi 6 (Chuẩn cũ)" num6="9.6" unit=" Gbps" note6="Tối đa 9,6 Gbps trên 1 băng tần" label7="Wi-Fi 7 (Thế hệ mới)" num7="23" note7="Tối đa 23 Gbps khi cộng gộp" hlBadge="×2,4 LẦN" hlTitle="Gấp khoảng 2,4 lần" hlDesc="Tốc độ cực đại trong môi trường lý tưởng"/>
+  <comparetable:Scene id="s05-compare-scene" timeline={main-timeline.timeline} within={vertical.bounds} during={main-timeline.win-s05-compare} badge="BẢNG SO SÁNH CHI TIẾT" title="Wi-Fi 6 vs Wi-Fi 7" col1Header="Wi-Fi 6" col2Header="Wi-Fi 7" r1Label="Độ rộng kênh" r1V1="160 MHz" r1V2="320 MHz (Gấp đôi)" r2Label="Điều chế QAM" r2V1="1024-QAM (10 bit)" r2V2="4096-QAM (12 bit, +20%)" r3Label="Băng tần hoạt động" r3V1="1 băng tần / lúc" r3V2="MLO: Gộp 2.4, 5 &amp; 6 GHz"/>
+  <proofcard:Scene id="s06-proof-scene" timeline={main-timeline.timeline} within={vertical.bounds} during={main-timeline.win-s06-proof} badge="CHỨNG NHẬN CHÍNH THỨC" title="Wi-Fi Alliance Chứng Nhận" sub="Chính thức công bố ngày 08/01/2024" url="wi-fi.org/news-events/newsroom" stampMain="2.1 TỶ THIẾT BỊ" stampSub="Dự báo xuất xưởng vào năm 2028" note="Thị trường thiết bị Wi-Fi 7 sẽ bùng nổ mạnh mẽ"/>
+  <verdictstat:Scene id="s07-limit-scene" timeline={main-timeline.timeline} within={vertical.bounds} during={main-timeline.win-s07-limit} badge="THỰC TẾ CẦN BIẾT" bigWord="KHÔNG" verdict="Chỉ nhanh hơn ở đoạn Router ➔ Thiết bị" sub="Gói mạng nhà bạn bao nhiêu, tốc độ ra ngoài bấy nhiêu."/>
+  <flowsteps:Scene id="s08-apply-scene" timeline={main-timeline.timeline} within={vertical.bounds} during={main-timeline.win-s08-apply} badge="ĐIỀU KIỆN SỬ DỤNG" title="4 Bước Để Thấy Khác Biệt" s1Title="1. Cục phát Wi-Fi 7" s1Desc="Router phải hỗ trợ chuẩn 802.11be mới nhất" s2Title="2. Cổng mạng ≥ 1 Gbps" s2Desc="Dây cắm vào router không bị nghẽn cổ chai" s3Title="3. Thiết bị Wi-Fi 7" s3Desc="Điện thoại, laptop trang bị chip bắt sóng Wi-Fi 7" s4Title="4. Ở gần Router" s4Desc="Băng tần 6 GHz tối ưu nhất khi không bị cản tường"/>
+  <threecards:Scene id="s09-tips-scene" timeline={main-timeline.timeline} within={vertical.bounds} during={main-timeline.win-s09-tips} badge="LỜI KHUYÊN NÂNG CẤP" title="Khi Nào Nên Nâng Cấp?" sub="Cân nhắc theo tình hình thực tế gia đình" c1Name="Nhà đông thiết bị" c1Chip="ĐÁNG NÂNG" c1Desc="Hàng chục thiết bị kết nối đồng thời" c2Name="Cloud game &amp; LAN" c2Chip="HIỆU QUẢ" c2Desc="Truyền file nội bộ, kính VR độ trễ thấp" c3Name="Mạng Internet chậm" c3Chip="CHƯA VỘI" c3Desc="Gói mạng gia đình cơ bản thì chưa cần vội"/>
+  <outrocta:Scene id="s10-outro-scene" timeline={main-timeline.timeline} within={vertical.bounds} during={main-timeline.win-s10-outro} badge="TỔNG KẾT" question="Router nhà bạn đang là Wi-Fi mấy?" chipCta="💬 Bình luận để mình cùng xem nhé" brandName="SoKinL AI" brandTagline="Làm video từ những gì bạn có." url="sokinl.ai"/>
+  <karaoke:Scene id="karaoke-scene" timeline={main-timeline.timeline} within={caption-frame} during={main-timeline.full-window}/>
+
+  <film:Film id="main" canvas={vertical.canvas} timeline={main-timeline.timeline} appearance={style.film.main}>
+    <film:Track source={mix-track.audio}/>
+    <film:Track source={s01-hook-scene.visual}/>
+    <film:Track source={s02-old-scene.visual}/>
+    <film:Track source={s03-secret-scene.visual}/>
+    <film:Track source={s04-numbers-scene.visual}/>
+    <film:Track source={s05-compare-scene.visual}/>
+    <film:Track source={s06-proof-scene.visual}/>
+    <film:Track source={s07-limit-scene.visual}/>
+    <film:Track source={s08-apply-scene.visual}/>
+    <film:Track source={s09-tips-scene.visual}/>
+    <film:Track source={s10-outro-scene.visual}/>
+    <film:Track source={logo-track.visual}/>
+    <film:Track source={karaoke-scene.visual}/>
+  </film:Film>
+
+  <html:Video id="final" composition={main.composition} timeline={main-timeline.timeline}/>
+</svml>

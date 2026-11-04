@@ -1,0 +1,54 @@
+{
+ "query": "Chauvet Cave horse painting",
+ "at": "2026-10-27T06:11:20.376Z",
+ "candidates": [
+  {
+   "title": "File:Chauvethorses.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Chauvethorses.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/5/54/Chauvethorses.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/5/54/Chauvethorses.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbWidth": 1600,
+   "thumbHeight": 1200,
+   "width": 400,
+   "height": 300,
+   "license": "Public domain",
+   "licenseUrl": "https://en.wikipedia.org/wiki/Public_domain",
+   "artist": "Unknown author Unknown author",
+   "credit": "Own work",
+   "_rank": 0
+  },
+  {
+   "title": "File:Paintings from the Chauvet cave (museum replica).jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Paintings_from_the_Chauvet_cave_(museum_replica).jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Paintings_from_the_Chauvet_cave_%28museum_replica%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Paintings_from_the_Chauvet_cave_%28museum_replica%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbWidth": 1600,
+   "thumbHeight": 1614,
+   "width": 1824,
+   "height": 1840,
+   "license": "Public domain",
+   "licenseUrl": "https://en.wikipedia.org/wiki/Public_domain",
+   "artist": "HTO",
+   "credit": "Self-photographed",
+   "_rank": 1
+  },
+  {
+   "title": "File:Chauvet´s cave horses.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Chauvet%C2%B4s_cave_horses.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Chauvet%C2%B4s_cave_horses.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Chauvet%C2%B4s_cave_horses.jpg/1920px-Chauvet%C2%B4s_cave_horses.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbWidth": 1600,
+   "thumbHeight": 1586,
+   "width": 2736,
+   "height": 2712,
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "artist": "Thomas T. from somewhere on Earth",
+   "credit": "Etologic horse study, Chauvet´s cave Uploaded by FunkMonk",
+   "_rank": 2
+  }
+ ]
+}

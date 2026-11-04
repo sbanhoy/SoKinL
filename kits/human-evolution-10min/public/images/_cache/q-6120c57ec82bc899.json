@@ -1,0 +1,38 @@
+{
+ "query": "Neanderthal man reconstruction Natural History Museum",
+ "at": "2026-10-27T06:14:37.560Z",
+ "candidates": [
+  {
+   "title": "File:Homo erectus reconstruction, Natural History Museum, London.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Homo_erectus_reconstruction,_Natural_History_Museum,_London.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Homo_erectus_reconstruction%2C_Natural_History_Museum%2C_London.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Homo_erectus_reconstruction%2C_Natural_History_Museum%2C_London.jpg/1920px-Homo_erectus_reconstruction%2C_Natural_History_Museum%2C_London.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbWidth": 1600,
+   "thumbHeight": 1067,
+   "width": 4896,
+   "height": 3264,
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "artist": "Werner Ustorf ]",
+   "credit": "https://www.flickr.com/photos/phancurio/49140656728/",
+   "_rank": 0
+  },
+  {
+   "title": "File:Neanderthal man reconstruction, Natural History Museum, London.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Neanderthal_man_reconstruction,_Natural_History_Museum,_London.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/0/07/Neanderthal_man_reconstruction%2C_Natural_History_Museum%2C_London.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Neanderthal_man_reconstruction%2C_Natural_History_Museum%2C_London.jpg/1920px-Neanderthal_man_reconstruction%2C_Natural_History_Museum%2C_London.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbWidth": 1600,
+   "thumbHeight": 2400,
+   "width": 4000,
+   "height": 6000,
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "artist": "Werner Ustorf",
+   "credit": "https://www.flickr.com/photos/phancurio/32379173964/",
+   "_rank": 1
+  }
+ ]
+}

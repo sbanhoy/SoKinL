@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<!--
+  kit10-study-roadmap "Lộ trình học" — composition HyperFrames 1080x1920, 30 fps, 30 giây.
+  5 khối theo shotlist.md: hook 0–3s → Ngày 30 → Ngày 60 → Ngày 90 → CTA 24–30s.
+  Cảnh dựng trong engine.js (DOM + timeline GSAP paused); captions burn-in từ captions.srt.
+-->
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <title>Lộ trình học 90 ngày</title>
+    <script src="vendor/gsap.min.js"></script>
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="theme.css">
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920" data-fps="30" style="width: 1080px; height: 1920px">
+      <div id="bg" class="layer"></div>
+      <div id="stage" class="layer"></div>
+      <div id="timeline" class="layer"></div>
+      <div id="sig"><img src="assets/brand/logo-light-bg.png" alt="SoKinL AI"></div>
+      <div id="captions" class="layer"></div>
+      <div id="fade" class="layer"></div>
+    </div>
+
+    <script src="engine.js"></script>
+    <script>
+      (() => {
+        document.documentElement.lang = "vi";
+        const tl = StudyRoadmapEngine.build();
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl; // explicit registration: hyperframes lint checks this file
+      })();
+    </script>
+  </body>
+</html>

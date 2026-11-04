@@ -1,0 +1,70 @@
+{
+ "query": "mammoth steppe reconstruction",
+ "at": "2026-10-27T06:12:24.699Z",
+ "candidates": [
+  {
+   "title": "File:Mammuthus trogonotherii.JPG",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Mammuthus_trogonotherii.JPG",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/1/17/Mammuthus_trogonotherii.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/Mammuthus_trogonotherii.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbWidth": 1600,
+   "thumbHeight": 1952,
+   "width": 600,
+   "height": 732,
+   "license": "CC BY 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+   "artist": "No machine-readable author provided. Popoto assumed (based on copyright claims).",
+   "credit": "No machine-readable source provided. Own work assumed (based on copyright claims).",
+   "_rank": 0
+  },
+  {
+   "title": "File:Excavation site reconstruction, Azov Museum.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Excavation_site_reconstruction,_Azov_Museum.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/8/84/Excavation_site_reconstruction%2C_Azov_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Excavation_site_reconstruction%2C_Azov_Museum.jpg/1920px-Excavation_site_reconstruction%2C_Azov_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbWidth": 1600,
+   "thumbHeight": 900,
+   "width": 5312,
+   "height": 2988,
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Altes",
+   "credit": "Own work",
+   "_rank": 1
+  },
+  {
+   "title": "File:European landscapes from the Miocene to the Holocene.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:European_landscapes_from_the_Miocene_to_the_Holocene.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/a/a2/European_landscapes_from_the_Miocene_to_the_Holocene.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/European_landscapes_from_the_Miocene_to_the_Holocene.jpg/1920px-European_landscapes_from_the_Miocene_to_the_Holocene.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbWidth": 1600,
+   "thumbHeight": 1744,
+   "width": 3543,
+   "height": 3861,
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "artist": "Márton Zsoldos",
+   "credit": "Czyżewski, Szymon; Søndergaard, Skjold Alsted; Molnár, Ábel Péter; Kerr, Matthew Roy; Kristensen, J…",
+   "_rank": 2
+  },
+  {
+   "title": "File:Central Europe last glacial landscape.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Central_Europe_last_glacial_landscape.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Central_Europe_last_glacial_landscape.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Central_Europe_last_glacial_landscape.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbWidth": 1600,
+   "thumbHeight": 1092,
+   "width": 1775,
+   "height": 1211,
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "artist": "Márton Zsoldos",
+   "credit": "Czyżewski, Szymon; Søndergaard, Skjold Alsted; Molnár, Ábel Péter; Kerr, Matthew Roy; Kristensen, J…",
+   "_rank": 3
+  }
+ ]
+}

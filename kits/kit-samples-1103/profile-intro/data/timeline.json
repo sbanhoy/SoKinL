@@ -1,0 +1,121 @@
+{
+ "track": "drive",
+ "beat0": 0.02,
+ "duration": 38.02,
+ "scenes": [
+  {
+   "id": "open",
+   "start": 0,
+   "duration": 8.02,
+   "label": "01 / SIMPLIFY"
+  },
+  {
+   "id": "name",
+   "start": 8.02,
+   "duration": 2.5,
+   "label": "02 / WHO"
+  },
+  {
+   "id": "journey",
+   "start": 10.52,
+   "duration": 4.5,
+   "label": "03 / JOURNEY"
+  },
+  {
+   "id": "stats",
+   "start": 15.02,
+   "duration": 4,
+   "label": "04 / IMPACT"
+  },
+  {
+   "id": "events",
+   "start": 19.02,
+   "duration": 5,
+   "label": "05 / ON STAGE"
+  },
+  {
+   "id": "wall",
+   "start": 24.02,
+   "duration": 4,
+   "label": "06 / THE WALL"
+  },
+  {
+   "id": "ecosystem",
+   "start": 28.02,
+   "duration": 2.5,
+   "label": "07 / ECOSYSTEM"
+  },
+  {
+   "id": "philosophy",
+   "start": 30.52,
+   "duration": 3.5,
+   "label": "08 / PHILOSOPHY"
+  },
+  {
+   "id": "outro",
+   "start": 34.02,
+   "duration": 4,
+   "label": "09 / CONTACT"
+  }
+ ],
+ "music": {
+  "segments": [
+   [
+    0,
+    22.02
+   ],
+   [
+    14.02,
+    22.02
+   ],
+   [
+    22.02,
+    30.04
+   ]
+  ],
+  "slack": 0,
+  "phil": 30.52,
+  "hit": 32.02,
+  "synthHit": false,
+  "total": 38.02
+ },
+ "tones": [
+  [
+   15.02,
+   "accent"
+  ],
+  [
+   16.02,
+   "canvas"
+  ],
+  [
+   17.02,
+   "invert"
+  ],
+  [
+   18.02,
+   "canvas"
+  ],
+  [
+   19.02,
+   "canvas"
+  ],
+  [
+   19.48,
+   "photo"
+  ],
+  [
+   24.02,
+   "canvas"
+  ],
+  [
+   24.02,
+   "photo"
+  ],
+  [
+   28.02,
+   "canvas"
+  ]
+ ],
+ "optional": []
+}

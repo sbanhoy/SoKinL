@@ -1,0 +1,52 @@
+{
+  "id": "swiss-grid",
+  "title": "Swiss Grid",
+  "aliases": ["swiss grid", "swiss style", "editorial grid", "bauhaus", "grid poster", "phong cach swiss"],
+  "mood": "confident, ordered, editorial-grid precision",
+  "for": "numbered lists, step counters, spec sheets that want a flush-left grid system instead of centred hero words",
+  "tone": "light",
+  "palette": {
+    "bg": "#f3f0ea",
+    "ink": "#141414",
+    "accent": "#d81f26",
+    "accent2": "#3c4550",
+    "surface": "#ffffff",
+    "mute": "#6b6b66",
+    "onAccent": "#ffffff",
+    "ok": "#1d6f65",
+    "bad": "#b3261e"
+  },
+  "fonts": {
+    "display": "Archivo",
+    "body": "Work Sans",
+    "mono": "IBM Plex Mono"
+  },
+  "texture": "flat cream-paper canvas with a faint column grid; a giant flush-left numeral in --accent anchors each card, no grain",
+  "easing": {
+    "enter": "power3.out slide from the left (x -40 -> 0, 0.3-0.4s), numeral and label arrive together",
+    "exit": "power2.in fade",
+    "slide": "expo.inOut wipe (vertical panel boundary, the one non-hard-cut transition observed)",
+    "pop": "back.out(1.5) for the small grid-rule label"
+  },
+  "transition": "hard cuts elsewhere in the mix, but the signature handoff into/out of this look is a vertical panel wipe with a visible boundary/motion-blur edge",
+  "caption": "dark rounded pill bottom-centre, bold sans, one accent-coloured keyword",
+  "motif": "a huge flush-left numeral set against a thin black rule, small mono caption underneath reading the grid spec ('GRID . RED . FLUSH LEFT')",
+  "music": "continuous electronic bed, clipped/minimal percussion, ~120 BPM",
+  "sfx": "a dry mechanical click on the panel wipe, no hit on hard cuts",
+  "aspects": ["1:1", "16:9", "9:16"],
+  "engines": {
+    "motion": {
+      "themes": [],
+      "notes": "No motion-kit theme adopts this profile yet. motion.css supplies the column-grid overlay + flush-left numeral treatment scoped to [data-style=\"swiss-grid\"]; a token map would mirror glass-keynote's shape (--bg/--ink/--mute/--brand-primary/--brand-accent/--sans/--mono) but on a light canvas."
+    },
+    "explainer": {
+      "notes": "explainer.css re-skins #paper as cream with a faint column grid and gives .title-box/.badge hard square corners + a thin black rule instead of the paper theme's rounded offset-shadow default; pairs with the mascot in art.json for explainer-kit builds.",
+      "art": "mascot + props brief in profiles/swiss-grid/art.json (generate before an explainer theme adopts this profile)"
+    }
+  },
+  "source": {
+    "kind": "reference",
+    "from": "plans/reports/video-ref-260928-duy-ak-motion-video",
+    "evidence": ["mot-006", "mot-007", "str-004", "vis-015", "vis-003", "mot-021"]
+  }
+}

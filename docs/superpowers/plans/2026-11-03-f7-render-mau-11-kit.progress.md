@@ -1,0 +1,48 @@
+# Progress — F7 render mẫu 11 kit
+
+Nhật ký thi công (SDD ledger). Mỗi mục ghi lệnh + kết quả đo, không ghi cảm nhận.
+
+## 2026-11-03 17:20 — mở plan
+
+- Baseline: `theme-gate` 16 kit, 16/16 G0+G1; strict FAIL 11 kit thiếu G3.
+- Loudness 2 kit: saas-demo −17,0 LUFS · app-teardown −18,8 LUFS.
+- Worker: gemini-3.8-flash-high, 2/2 account OK, render lock trống.
+- Scope đã claim: `out`, `tools/kit-gate`, `docs`, `kits`.
+
+## 2026-11-03 17:30 — Giai đoạn A xong (trừ A1 phải đổi cách)
+
+- A4 siết `theme-gate`: G3 đòi `qc.json` `verdict: pass`; bỏ qua `archive/`+`history/`; thêm cột `MỨC`.
+  Kết quả: strict FAIL 13 kit (11 chưa có mp4, saas-demo + app-teardown qc fail).
+- A2/A3: `review` PASS sau khi cắt fade (0,30 → 32,80), `life-problem` PASS, `footage-bum` PASS;
+  mỗi kit còn đúng 1 mp4 + 1 qc.json ở gốc.
+- A1 **đổi cách**: ffmpeg không chuẩn hoá được 2 file cũ (limiter mạnh → LUFS tụt −17; gain mạnh → true peak dương).
+  Chuyển saas-demo + app-teardown thành 2 task render lại (đợt B0).
+- `verify-log.sh check docs/TONG-HOP-DANH-GIA-2026-11-03.md` = PASS (đã gắn log cho 155/155 test,
+  các dòng `[V]` cũ không có log đổi thành `[V-no-log]`).
+
+## 2026-11-03 18:00 — Đợt B0 xong (saas-demo, app-teardown)
+
+- `f7-b0a` saas-demo: `out/saas-demo/saas-demo.v4-render.mp4` 12,05s · −14,8 LUFS · TP −1,3 · qc pass 9/9.
+- `f7-b0b` app-teardown: `out/app-teardown/app-teardown.v4-render.mp4` 15,10s · −14,5 LUFS · TP −1,0 · qc pass 9/9.
+- Dọn: 2 bản `v1-orig` vào `archive/`, mỗi kit còn đúng 1 mp4 + 1 qc.json; gate strict còn FAIL 11 kit.
+- **Cảnh báo nội dung:** soi frame app-teardown bằng `gemini-3.8-flash-high` thấy HUD ghi "NPU 850 TOPS · 4nm FinFET · 1.2 TB/s".
+  Số này lấy từ `template/data/product.example.json` của engine, không phải thông số thiết bị thật → cần thay bằng nhãn không số
+  rồi render lại (đợt B7), không để nguyên trong bằng chứng G3.
+
+## 2026-11-03 21:48 — chốt phiên: 10 kit xong, 6 kit nợ vì hết quota free
+
+| Kit | Kết quả | Ghi chú |
+|---|---|---|
+| saas-demo | 12,05s −14,8 pass | render lại thay bản −17,0 |
+| tech | 28,0s −14,3 pass | lần 1 worker tự dừng giữa align, thêm luật "không kết thúc khi chưa có file" rồi chạy lại |
+| property | 25,0s −14,5 pass | 720×1280, dùng dữ liệu metro-2a |
+| farm | 21,0s −14,2 pass | |
+| comic | 19,8s −14,1 pass | |
+| option-compare | 25,9s −14,1 pass | vòng 1 fail 1 sự kiện đen, render lại sạch |
+| profile-intro | 38,0s −13,9 pass | 1920×1080, `--aspect 16:9` |
+| review, life-problem, footage-bum | pass | nền từ giai đoạn A |
+
+- `theme-gate --strict`: 13 lỗi → **6 lỗi** (explainer, product-promo, english-learning, big-canvas, kinetic-type, app-teardown).
+- app-teardown: v4 pass 9/9 nhưng có "850 TOPS" bịa → đã archive, quay lại trạng thái fail cho tới khi render v5.
+- Chặn: quota free `gemini-3.8-flash-high` hết trên 2 account, `gpt-oss-120b-medium` 503; english-learning treo
+  "chờ 1h30" → `gem-task stop` + `resume`.

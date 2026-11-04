@@ -1,0 +1,83 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "title",
+      "title": "công cụ 4 Agron vs Claude Fable 5.1",
+      "sub": "Tóm tắt nhanh",
+      "source": ""
+    },
+    {
+      "id": "s02",
+      "type": "flow",
+      "steps": [
+        {
+          "label": "Bước 1",
+          "text": "Concept: Hai AI bước vào cùng một"
+        },
+        {
+          "label": "Bước 2",
+          "text": "bài kiểm tra thực chiến"
+        },
+        {
+          "label": "Bước 3",
+          "text": "Không chấm điểm bằng lời quảng cáo"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "type": "segments",
+      "title": "Cấu phần",
+      "parts": [
+        {
+          "text": "bài kiểm tra thực chiến"
+        },
+        {
+          "text": "Không chấm điểm bằng lời quảng cáo"
+        },
+        {
+          "text": "mà bằng kết quả"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "s04",
+      "type": "outro",
+      "question": "Bạn đã thử chưa?",
+      "cta": "Để lại một dòng",
+      "credit": "SoKinL Studio"
+    },
+    {
+      "id": "s05",
+      "type": "segments",
+      "title": "Chi tiết",
+      "parts": [
+        {
+          "text": "mà bằng kết quả"
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "type": "segments",
+      "title": "Chi tiết",
+      "parts": [
+        {
+          "text": "khả năng phản biện và cách xử lý"
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "type": "segments",
+      "title": "Chi tiết",
+      "parts": [
+        {
+          "text": "sai sót."
+        }
+      ]
+    }
+  ]
+}

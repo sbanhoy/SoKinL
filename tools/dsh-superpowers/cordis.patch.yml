@@ -1,0 +1,6 @@
+- insert:
+    - id: dsh-superpowers
+      name: '@local/dsh-superpowers'
+      config:
+        enabled: true
+        injectSubagents: false

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width={{WIDTH}}, height={{HEIGHT}}" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="fonts.css" />
+    <style>
+      /* Two looks live here as tokens on #root[data-style]: night-block (default) and pastel-band. build-promo.mjs sets
+         data-style and the shop's brand colour (--accent, inline) from data/product.json. */
+      :root {
+        --bg: #0b0d0e;
+        --surface: #16181b;
+        --fg: #f4f2ec;
+        --accent: #e66624;
+        --accent-hi: #ff8a4c;
+        --mute: #8d9096;
+        --on-accent: #14090a;
+        --display: "Oswald", "Be Vietnam Pro", sans-serif;
+        --sans: "Be Vietnam Pro", "Montserrat", sans-serif;
+        --light-bg: #ebeee9;
+        --light-fg: #0b0d0e;
+        --mono: "JetBrains Mono", monospace;
+        --cream: #efede6; --c1: #f6a1c4; --c2: #f9a24b; --c3: #a8d8f0; --c4: #b6df5b;
+      }
+      #root { --accent-hi: color-mix(in srgb, var(--accent) 72%, #ffffff); }
+      #root[data-style="pastel-band"] {
+        --bg: var(--accent);
+        --surface: color-mix(in srgb, var(--accent) 82%, #ffffff);
+        --fg: #ffffff;
+        --accent-hi: #ffd35c;
+        --mute: color-mix(in srgb, var(--fg) 70%, var(--accent));
+        --display: "Be Vietnam Pro", "Montserrat", sans-serif;
+      }
+      #root[data-style="soft-luxe"] {
+        --bg: #f4efe8;
+        --surface: #ece3d6;
+        --fg: #2b2420;
+        --accent-hi: #8c6a3a;
+        --mute: #8a7b6b;
+        --display: "Cormorant Garamond", "Be Vietnam Pro", serif;
+        --gold: #b08d57;
+        --sand: #e4d8c7;
+      }
+      #root[data-style="pop-sticker"] {
+        --bg: var(--accent);
+        --surface: #ffffff;
+        --fg: #1d1030;
+        --accent-hi: #ffe14d;
+        --mute: #6b5b8a;
+        --display: "Baloo 2", "Be Vietnam Pro", sans-serif;
+        --ink: #1d1030;
+        --cream: #fff6e0; --c1: #ff9ec4; --c2: #ffd23f; --c3: #7fdcc7; --c4: #8ec5ff;
+      }
+      #root[data-style="editorial-mono"] {
+        --bg: #f5f4f0;
+        --surface: #e6e4de;
+        --fg: #111111;
+        --accent-hi: #111111;
+        --mute: #77756f;
+        --display: "Playfair Display", "Be Vietnam Pro", serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: {{WIDTH}}px; height: {{HEIGHT}}px; overflow: hidden; background: #0b0d0e; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--fg);
+        font-variant-numeric: lining-nums; }
+      [data-composition-id="main"] > div[data-composition-src] { position: absolute; inset: 0; }
+    </style>
+    <script>
+      /*PROMO:BEGIN*/ window.__PROMO = {}; window.__SLOTS = { duration: 16, scenes: [] }; /*PROMO:END*/
+    </script>
+    <script src="scenes/promo-kit.js"></script>
+    <script src="scenes/promo-wall.js"></script>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="16" data-width="{{WIDTH}}" data-height="{{HEIGHT}}" data-style="{{STYLE}}">
+      <!--SLOTS:BEGIN--><!--SLOTS:END-->
+    </div>
+    <script>
+      // Every scene animates inside its own sub-composition; the root timeline only holds the length.
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

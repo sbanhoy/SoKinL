@@ -1,0 +1,388 @@
+{
+ "topic": "Vì sao model nhỏ phân loại nhanh và rẻ hơn chatbot lớn",
+ "keywords": [
+  "gấp",
+  "chậm",
+  "đắt",
+  "lan man",
+  "model nhỏ",
+  "chạy",
+  "một lần",
+  "một con số",
+  "không",
+  "90",
+  "10",
+  "40 mili giây",
+  "2 giây",
+  "50 lần",
+  "chốt luôn",
+  "hỏi chatbot lớn"
+ ],
+ "scenes": [
+  {
+   "id": "s01-hook",
+   "type": "title",
+   "title": "Model *nhỏ* hay chatbot *lớn*?",
+   "sub": "Cùng một câu hỏi, hai cách trả lời",
+   "at": {
+    "title": "email",
+    "sub": "2",
+    "source": 0.3
+   },
+   "chips": [
+    {
+     "text": "2 giây · tốn tiền",
+     "tone": "red",
+     "at": "giây"
+    },
+    {
+     "text": "40 mili giây",
+     "tone": "mint",
+     "at": "40"
+    }
+   ],
+   "source": "Số liệu minh hoạ"
+  },
+  {
+   "id": "s02-old",
+   "type": "stack",
+   "top": {
+    "text": "Cách cũ",
+    "tag": "gọi chatbot lớn",
+    "tone": "red",
+    "at": "trước"
+   },
+   "rows": [
+    {
+     "label": "Đọc cả email",
+     "value": "tốn token",
+     "tone": "mute",
+     "at": "đọc"
+    },
+    {
+     "label": "Viết cả đoạn văn",
+     "value": "tốn thời gian",
+     "tone": "mute",
+     "at": "viết"
+    },
+    {
+     "label": "Rồi mới chốt",
+     "value": "",
+     "tone": "mute",
+     "at": "chốt"
+    }
+   ],
+   "highlight": [
+    {
+     "row": 1,
+     "at": "chậm"
+    },
+    {
+     "row": 0,
+     "at": "đắt"
+    },
+    {
+     "row": 1,
+     "at": "lan"
+    }
+   ]
+  },
+  {
+   "id": "s03-secret",
+   "type": "tree",
+   "root": {
+    "text": "Email vào",
+    "tone": "mint",
+    "at": "email"
+   },
+   "children": [
+    {
+     "icon": "✓",
+     "title": "Gấp",
+     "sub": "điểm 0,90",
+     "tone": "mint",
+     "extra": {
+      "type": "bar",
+      "value": 0.9,
+      "label": "0,90"
+     },
+     "at": "90"
+    },
+    {
+     "icon": "✕",
+     "title": "Không gấp",
+     "sub": "điểm 0,10",
+     "tone": "blue",
+     "extra": {
+      "type": "bar",
+      "value": 0.1,
+      "label": "0,10"
+     },
+     "at": "10"
+    }
+   ]
+  },
+  {
+   "id": "s04-run",
+   "type": "code",
+   "title": "model.py",
+   "lines": [
+    {
+     "text": "email = \"Mai họp lúc 9h\"",
+     "at": "chạy",
+     "tone": "ink"
+    },
+    {
+     "text": "model.score(email)",
+     "at": "con",
+     "tone": "mint"
+    },
+    {
+     "text": "→ gấp: 0.90",
+     "at": "viết",
+     "tone": "amber"
+    }
+   ],
+   "chip": {
+    "text": "lượt chạy model: 1",
+    "tone": "blue",
+    "at": "nào"
+   },
+   "at": {
+    "box": 0
+   }
+  },
+  {
+   "id": "s04b-id",
+   "type": "segments",
+   "title": "Mã email",
+   "parts": [
+    {
+     "text": "20261015",
+     "label": "ngày",
+     "tone": "red",
+     "at": "ngày"
+    },
+    {
+     "text": "MAIL",
+     "label": "loại",
+     "tone": "blue",
+     "at": "loại"
+    },
+    {
+     "text": "0042",
+     "label": "số thứ tự",
+     "tone": "mint",
+     "at": "số"
+    }
+   ],
+   "note": "Mã minh hoạ, không phải số liệu thật",
+   "at": {
+    "note": "số"
+   }
+  },
+  {
+   "id": "s05-compare",
+   "type": "compare",
+   "header": {
+    "text": "Hai cách làm",
+    "at": "chatbot"
+   },
+   "a": {
+    "name": "Model nhỏ",
+    "tone": "mint",
+    "sub": "một cái cân",
+    "at": "model"
+   },
+   "b": {
+    "name": "Chatbot lớn",
+    "tone": "mute",
+    "sub": "thư ký hay nói",
+    "at": "chatbot"
+   },
+   "rows": [
+    {
+     "a": "Chạy *1 lần*",
+     "b": "Viết từng chữ",
+     "at": "thư"
+    },
+    {
+     "a": "Chi phí thấp",
+     "b": "Tính theo chữ",
+     "at": "cân"
+    },
+    {
+     "a": "Ra một nhãn",
+     "b": "Ra cả đoạn văn",
+     "at": "khác"
+    }
+   ],
+   "side": [
+    {
+     "side": "b",
+     "at": "thư"
+    },
+    {
+     "side": "a",
+     "at": "cái"
+    },
+    {
+     "side": "both",
+     "at": "mỗi"
+    }
+   ]
+  },
+  {
+   "id": "s06-numbers",
+   "type": "bars",
+   "keepHeader": true,
+   "chips": [
+    {
+     "text": "⚡ ×50 nhanh hơn",
+     "tone": "amber",
+     "at": "50"
+    }
+   ],
+   "bars": [
+    {
+     "label": "Model nhỏ",
+     "value": 40,
+     "unit": "ms",
+     "tone": "mint",
+     "at": "model"
+    },
+    {
+     "label": "Chatbot lớn",
+     "value": 2100,
+     "unit": "ms",
+     "tone": "blue",
+     "at": "chatbot"
+    }
+   ],
+   "note": "Số liệu minh hoạ cho video mẫu · 500 email",
+   "at": {
+    "note": "lần"
+   }
+  },
+  {
+   "id": "s07-proof",
+   "type": "shot",
+   "src": "assets/example/example-benchmark.png",
+   "ratio": 0.6,
+   "w": 800,
+   "push": true,
+   "marks": [
+    {
+     "rect": [
+      3,
+      30,
+      94,
+      18
+     ],
+     "at": "đầu"
+    },
+    {
+     "rect": [
+      3,
+      52,
+      94,
+      18
+     ],
+     "at": "hai"
+    }
+   ],
+   "caption": "Số liệu minh hoạ cho video mẫu",
+   "at": {
+    "card": "bảng",
+    "caption": "mình"
+   }
+  },
+  {
+   "id": "s08-limit",
+   "type": "stat",
+   "label": "Model nhỏ thông minh hơn chatbot?",
+   "word": {
+    "text": "Không",
+    "tone": "red"
+   },
+   "verdict": {
+    "text": "chỉ giỏi *một việc*",
+    "tone": "mint"
+   },
+   "at": {
+    "label": "thông",
+    "big": "không#2",
+    "verdict": "việc"
+   }
+  },
+  {
+   "id": "s09-meme",
+   "type": "meme",
+   "src": "assets/example/example-sticker-chick.png",
+   "w": 440,
+   "top": "Đừng dùng *dao mổ trâu*",
+   "chip": "việc nhỏ, model nhỏ",
+   "at": {
+    "top": "đừng",
+    "sticker": "trâu",
+    "chip": "gà"
+   }
+  },
+  {
+   "id": "s10-apply",
+   "type": "flow",
+   "steps": [
+    {
+     "label": "Email vào",
+     "at": "email"
+    },
+    {
+     "label": "Model nhỏ chấm điểm",
+     "note": "ra số 0 → 1",
+     "tone": "mint",
+     "at": "chấm"
+    },
+    {
+     "label": "Điểm thấp: chốt luôn",
+     "note": "đa số email",
+     "tone": "mint",
+     "at": "thấp"
+    },
+    {
+     "label": "Lưng chừng: hỏi chatbot",
+     "tone": "orange",
+     "at": "lưng"
+    }
+   ]
+  },
+  {
+   "id": "s11-tip",
+   "type": "quote",
+   "author": {
+    "name": "AgentVid",
+    "handle": "mẹo của mình"
+   },
+   "text": "Chỉ gọi chatbot lớn khi *model nhỏ không chắc*. Phần còn lại, *một con số* là đủ.",
+   "marks": [
+    "model",
+    "con"
+   ],
+   "source": "ghi chú của video mẫu",
+   "at": {
+    "card": 0
+   }
+  },
+  {
+   "id": "s12-outro",
+   "type": "outro",
+   "question": "Việc nào của anh em chỉ cần *một con số*?",
+   "cta": "Bình luận cho mình biết",
+   "credit": "Phong cách: 200Lab",
+   "at": {
+    "question": "việc",
+    "cta": "bình",
+    "foot": "nhé"
+   }
+  }
+ ]
+}

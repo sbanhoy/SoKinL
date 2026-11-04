@@ -1,0 +1,45 @@
+{
+  "title": "Sài Gòn 6 giờ sáng — Flow test",
+  "runtime": 20,
+  "aspect": "9:16",
+  "model": "veo-fast",
+  "project_name": "saigon-6am-v1",
+  "style": "cinematic Vietnamese film, anamorphic 35mm, teal and amber grade, wet reflections, soft dawn light, subtle grain",
+  "audio": "natural street ambience and product SFX, no music (music added in post)",
+  "negative": "no on-screen text, no captions, no watermark, no logos, no close-up faces, no extra fingers, no deformed hands, no morphing, no flicker, no jump cuts, no duplicate subjects, no floating objects, no gap between objects",
+  "scenes": [
+    {
+      "id": "01-street",
+      "duration": 8,
+      "shot": "wide low-angle shot",
+      "subject": "a rain-slick Saigon street at 6am",
+      "action": "two motorbikes with riders in rain ponchos cross from left to right through shallow puddles, steam rising from a street food cart",
+      "location": "a narrow city street, wet asphalt reflecting neon signs and a pale blue dawn sky",
+      "composition": "curb-level camera, 24mm anamorphic, deep focus, motorbikes in the center band, negative space above for the sky",
+      "audio": "soft rain, distant motorbike engines, a gentle street hum; no music",
+      "dialogue": ""
+    },
+    {
+      "id": "02-coffee",
+      "duration": 8,
+      "shot": "macro close-up",
+      "subject": "a Vietnamese phin coffee filter on a dark ceramic cup",
+      "action": "the metal phin sits securely on the rim of the dark ceramic cup, dark roast coffee drips steadily from the phin into the cup, steam curling in the cool air, condensation on the metal",
+      "location": "a quiet kitchen by a rain-streaked window, blue dawn light mixed with warm tungsten",
+      "composition": "100mm macro, eye-level, the phin seated on the cup and the drip in sharp focus, shallow depth of field, dark negative space on the right",
+      "audio": "slow coffee drip, soft rain on glass, low room tone; no music",
+      "dialogue": ""
+    },
+    {
+      "id": "03-balcony",
+      "duration": 4,
+      "shot": "medium shot from behind",
+      "subject": "a Vietnamese woman in a cream silk shirt",
+      "action": "stands still on a small balcony, looking out over the hazy city, her hair moving slightly in the morning breeze",
+      "location": "a small apartment balcony at dawn, wet railing, warm light behind her, Saigon skyline in soft bokeh",
+      "composition": "50mm lens, over-the-shoulder from behind, subject in the left third, city bokeh on the right, shallow depth of field",
+      "audio": "distant city wake-up, soft breeze, one motorbike passing below; no music",
+      "dialogue": ""
+    }
+  ]
+}

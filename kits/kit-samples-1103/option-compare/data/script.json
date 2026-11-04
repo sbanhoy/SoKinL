@@ -1,0 +1,65 @@
+{
+  "title": "Tự edit trên điện thoại vs thuê editor: chọn cái nào?",
+  "source": "data/facts.md — Creator Workflow Best Practices, Wyzowl Video Marketing Study, HubSpot State of Marketing",
+  "language": "vi",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Hải Đăng",
+    "tempo": 1.0
+  },
+  "align": "auto",
+  "scenes": [
+    {
+      "id": "s01-stack",
+      "lines": [
+        {
+          "text": "Tự edit trên điện thoại hay thuê editor: chọn hướng nào?"
+        }
+      ]
+    },
+    {
+      "id": "s02-opt1",
+      "lines": [
+        {
+          "text": "Tự edit trên điện thoại giúp tiết kiệm chi phí, chủ động sửa nhanh,"
+        },
+        {
+          "text": "nhưng tốn thời gian cá nhân."
+        }
+      ]
+    },
+    {
+      "id": "s03-opt2",
+      "lines": [
+        {
+          "text": "Thuê editor giúp giải phóng thời gian, giữ nhịp ra video đều đặn,"
+        },
+        {
+          "text": "nhưng cần ngân sách định kỳ."
+        }
+      ]
+    },
+    {
+      "id": "s04-pick",
+      "lines": [
+        {
+          "text": "Mới làm, ít kinh phí thì tự edit."
+        },
+        {
+          "text": "Cần ra video đều đặn, hãy thuê editor."
+        }
+      ]
+    },
+    {
+      "id": "s05-rule",
+      "lines": [
+        {
+          "text": "Mới bắt đầu nên tự edit trên điện thoại."
+        },
+        {
+          "text": "Cần giữ lịch đều, hãy thuê editor."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": [
+    "Wi-Fi 7"
+  ],
+  "line2": {
+    "text": "nhanh gấp 2,4 lần?",
+    "tone": "amber"
+  },
+  "bubble": "23 vs 9,6 Gbps",
+  "tape": "Số liệu lý thuyết, có nguồn",
+  "wordmark": true,
+  "visual": {
+    "kind": "bars",
+    "bars": [
+      {
+        "label": "Wi-Fi 6",
+        "value": 9.6,
+        "text": "9,6 Gbps",
+        "tone": "blue"
+      },
+      {
+        "label": "Wi-Fi 7",
+        "value": 23,
+        "text": "23 Gbps",
+        "tone": "mint"
+      }
+    ]
+  }
+}

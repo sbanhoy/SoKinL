@@ -1,0 +1,7 @@
+Đây là CONTACT SHEET (lưới 12-16 khung hình đại diện toàn bộ phim tài liệu 10 phút "TỪ VƯỢN ĐẾN NGƯỜI", phong cách Discovery về tiến hoá loài người). Hãy đánh giá HỆ THỐNG HÌNH ẢNH / ART DIRECTION như giám đốc sáng tạo:
+1. tính nhất quán: màu sắc, độ sáng, style filter, logo, font chữ giữa các cảnh
+2. độ đa dạng hình: có bị lặp một kiểu cảnh quá nhiều không (ví dụ chỉ ảnh tĩnh + chữ)? tỷ lệ cảnh trống/bản đồ/chân dung?
+3. chất lượng tư liệu: ảnh có bị mờ, răng cưa, sai tỷ lệ, crop lỗi, viền trắng/đen không?
+4. đồ hoạ: chữ chương, bản đồ, timeline, lower-third — có dễ đọc, hiện đại, hay rối/già nua?
+5. cảm giác tổng thể: nhìn 12 khung này có giống phim Discovery thật không, hay giống slide bài giảng?
+Trả lời tiếng Việt, ngắn, dạng JSON: {"diem_art":0-10,"tinh_nhat_quan":0-10,"da_dang":0-10,"chat_luong_tu_lieu":0-10,"do_hoa":0-10,"uu_diem":["..."],"nhuoc_diem":["..."],"goi_y":["..."]}

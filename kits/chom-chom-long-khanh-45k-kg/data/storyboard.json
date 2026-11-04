@@ -1,0 +1,62 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "hook",
+      "lines": [
+        {
+          "text": "Sâu đầu, hạt dính"
+        }
+      ],
+      "sub": "Đặt trực tiếp tại vườn",
+      "audioDuration": 2.69,
+      "sceneDuration": 3.19,
+      "duration": 3.19
+    },
+    {
+      "id": "s02",
+      "type": "label",
+      "top": "NGUYÊN CHẤT",
+      "title": "Cùi dày giòn rụm",
+      "bottom": "",
+      "stamp": "CHỌN LỌC",
+      "audioDuration": 2.95,
+      "sceneDuration": 3.45,
+      "duration": 3.45
+    },
+    {
+      "id": "s03",
+      "type": "tips",
+      "title": "Chất lượng",
+      "card": {
+        "head": "Đặc tính",
+        "rows": [
+          {
+            "label": "",
+            "text": "Giá 45K"
+          }
+        ]
+      },
+      "audioDuration": 3.52,
+      "sceneDuration": 4.02,
+      "duration": 4.02
+    },
+    {
+      "id": "s04",
+      "type": "tips",
+      "title": "Cách dùng",
+      "card": {
+        "head": "Gọn và dễ",
+        "rows": [
+          {
+            "label": "",
+            "text": "Inbox nhắn tin đặt ngay"
+          }
+        ]
+      },
+      "audioDuration": 2.76,
+      "sceneDuration": 3.26,
+      "duration": 3.26
+    }
+  ]
+}

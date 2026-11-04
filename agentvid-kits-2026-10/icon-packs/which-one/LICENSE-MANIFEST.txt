@@ -1,0 +1,12 @@
+# License manifest — icon tải từ Iconify (icon-sets.iconify.design)
+# Tạo lúc: 2026-10-29 10:25
+# file | icon | tên set (license SPDX) | tác giả | link license
+- simple-icons-duolingo.svg | simple-icons:duolingo | Simple Icons (CC0-1.0) | Simple Icons Collaborators | https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md
+- simple-icons-khanacademy.svg | simple-icons:khanacademy | Simple Icons (CC0-1.0) | Simple Icons Collaborators | https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md
+- simple-icons-quizlet.svg | simple-icons:quizlet | Simple Icons (CC0-1.0) | Simple Icons Collaborators | https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md
+- simple-icons-coursera.svg | simple-icons:coursera | Simple Icons (CC0-1.0) | Simple Icons Collaborators | https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md
+- simple-icons-udemy.svg | simple-icons:udemy | Simple Icons (CC0-1.0) | Simple Icons Collaborators | https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md
+- simple-icons-youtube.svg | simple-icons:youtube | Simple Icons (CC0-1.0) | Simple Icons Collaborators | https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md
+- simple-icons-notion.svg | simple-icons:notion | Simple Icons (CC0-1.0) | Simple Icons Collaborators | https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md
+- simple-icons-canva.svg | simple-icons:canva | Simple Icons (CC0-1.0) | Simple Icons Collaborators | https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md
+- simple-icons-googleclassroom.svg | simple-icons:googleclassroom | Simple Icons (CC0-1.0) | Simple Icons Collaborators | https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md

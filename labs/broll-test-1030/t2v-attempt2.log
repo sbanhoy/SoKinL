@@ -1,0 +1,52 @@
+START=2026-10-30 15:21:33
+{"engine": "playwright", "event": "browser.engine_selected", "correlation_id": "96524b64-ef13-49fb-b2f5-eeb49454c0d9", "cli_command": "video t2v", "cli_version": "0.92.0", "level": "info", "timestamp": "2026-10-30T08:21:34.043798Z"}
+{"profile": "/Users/luongthanhvanlong/Library/Application Support/gflow-cli/profile_default", "event": "cookie_decryption_failed_falling_back_to_playwright", "correlation_id": "96524b64-ef13-49fb-b2f5-eeb49454c0d9", "cli_command": "video t2v", "cli_version": "0.92.0", "level": "info", "timestamp": "2026-10-30T08:21:34.225790Z"}
+{"all_cookies": 55, "flow_path_root": 2, "flow_domain": 2, "event": "playwright_cookie_read", "correlation_id": "96524b64-ef13-49fb-b2f5-eeb49454c0d9", "cli_command": "video t2v", "cli_version": "0.92.0", "level": "info", "timestamp": "2026-10-30T08:21:34.918882Z"}
+{"preread_count": 2, "preread_session": false, "event": "client.preread_flow_cookies", "correlation_id": "96524b64-ef13-49fb-b2f5-eeb49454c0d9", "cli_command": "video t2v", "cli_version": "0.92.0", "level": "info", "timestamp": "2026-10-30T08:21:34.918997Z"}
+{"channel": "chrome", "chrome_strategy_requested": true, "chrome_executable": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "user_data_dir": "/Users/luongthanhvanlong/Library/Application Support/gflow-cli/profile_default", "cookies_db_present": true, "cookies_db_path": "/Users/luongthanhvanlong/Library/Application Support/gflow-cli/profile_default/Default/Cookies", "platform": "darwin", "launch_args": ["--password-store=basic", "--disable-blink-features=AutomationControlled", "--disable-dev-shm-usage", "--window-position=-30000,-30000"], "ignore_default_args": ["--enable-automation", "--no-sandbox"], "password_store_basic": true, "proxy": null, "event": "client.persistent_context_launch", "correlation_id": "96524b64-ef13-49fb-b2f5-eeb49454c0d9", "cli_command": "video t2v", "cli_version": "0.92.0", "level": "info", "timestamp": "2026-10-30T08:21:34.919612Z"}
+{"context_cookie_count": 55, "flow_session_cookie_present": false, "flow_session_cookie_expired": false, "google_sapisid_present": true, "event": "client.context_cookie_state", "correlation_id": "96524b64-ef13-49fb-b2f5-eeb49454c0d9", "cli_command": "video t2v", "cli_version": "0.92.0", "level": "info", "timestamp": "2026-10-30T08:21:35.479502Z"}
+{"seeded_count": 2, "seeded_session": false, "event": "client.context_cookies_seeded", "correlation_id": "96524b64-ef13-49fb-b2f5-eeb49454c0d9", "cli_command": "video t2v", "cli_version": "0.92.0", "level": "info", "timestamp": "2026-10-30T08:21:35.484626Z"}
+{"lang": "en", "waited_ms": 4000.0, "reason": "TimeoutError", "event": "client.account_locale_lang_unchanged", "correlation_id": "96524b64-ef13-49fb-b2f5-eeb49454c0d9", "cli_command": "video t2v", "cli_version": "0.92.0", "level": "info", "timestamp": "2026-10-30T08:21:39.724416Z"}
+{"locale": "en", "source": "html_lang", "event": "client.account_locale_resolved", "correlation_id": "96524b64-ef13-49fb-b2f5-eeb49454c0d9", "cli_command": "video t2v", "cli_version": "0.92.0", "level": "info", "timestamp": "2026-10-30T08:21:39.724840Z"}
+{"locale": "en", "settle_skipped": true, "event": "client.account_locale_cached", "correlation_id": "96524b64-ef13-49fb-b2f5-eeb49454c0d9", "cli_command": "video t2v", "cli_version": "0.92.0", "level": "info", "timestamp": "2026-10-30T08:21:39.725027Z"}
+{"event": "ui_automation.setup_shared_page", "correlation_id": "96524b64-ef13-49fb-b2f5-eeb49454c0d9", "cli_command": "video t2v", "cli_version": "0.92.0", "level": "info", "timestamp": "2026-10-30T08:21:39.725298Z"}
+{"url": "https://labs.google/fx/api/trpc/project.createProject", "body": "{\"json\": {\"projectTitle\": \"broll-test-1030\", \"toolName\": \"PINHOLE\"}}", "event": "post_json", "correlation_id": "96524b64-ef13-49fb-b2f5-eeb49454c0d9", "cli_command": "video t2v", "cli_version": "0.92.0", "level": "debug", "timestamp": "2026-10-30T08:21:39.725403Z"}
+{"status": 401, "issue_ref": "#864", "event": "project.labs_route_refused", "correlation_id": "96524b64-ef13-49fb-b2f5-eeb49454c0d9", "cli_command": "video t2v", "cli_version": "0.92.0", "level": "info", "timestamp": "2026-10-30T08:21:41.245589Z"}
+{"project_id": "be0b801f-2123-4cee-95a3-c451be8555a3", "event": "migrated.project_created", "correlation_id": "96524b64-ef13-49fb-b2f5-eeb49454c0d9", "cli_command": "video t2v", "cli_version": "0.92.0", "level": "info", "timestamp": "2026-10-30T08:21:42.856454Z"}
+{"rpcid": "o8DA4", "carries_rpcid": false, "error_type": "Error", "event": "migrated.rpc_reply_body_unreadable", "correlation_id": "96524b64-ef13-49fb-b2f5-eeb49454c0d9", "cli_command": "video t2v", "cli_version": "0.92.0", "level": "debug", "timestamp": "2026-10-30T08:21:45.046882Z"}
+{"project_id": "be0b801f-2123-4cee-95a3-c451be8555a3", "event": "migrated.project_renamed", "correlation_id": "96524b64-ef13-49fb-b2f5-eeb49454c0d9", "cli_command": "video t2v", "cli_version": "0.92.0", "level": "info", "timestamp": "2026-10-30T08:21:45.569505Z"}
+{"project_id": "be0b801f-2123-4cee-95a3-c451be8555a3", "mode": "t2v", "event": "migrated.dispatch", "correlation_id": "96524b64-ef13-49fb-b2f5-eeb49454c0d9", "cli_command": "video t2v", "cli_version": "0.92.0", "level": "info", "timestamp": "2026-10-30T08:21:45.577409Z"}
+{"issue_ref": "#799", "url": "https://flow.google.com/project/be0b801f-2123-4cee-95a3-c451be8555a3", "event": "migrated.agent_only_composer", "correlation_id": "96524b64-ef13-49fb-b2f5-eeb49454c0d9", "cli_command": "video t2v", "cli_version": "0.92.0", "level": "info", "timestamp": "2026-10-30T08:21:52.623580Z"}
+{"section": "video", "model": "Veo 3.1 - Fast", "event": "migrated.agent_only.model_selected", "correlation_id": "96524b64-ef13-49fb-b2f5-eeb49454c0d9", "cli_command": "video t2v", "cli_version": "0.92.0", "level": "info", "timestamp": "2026-10-30T08:21:53.182907Z"}
+{"section": "video", "aspect": "crop_9_16", "count": 1, "confirm": "account", "event": "migrated.agent_only.defaults_applied", "correlation_id": "96524b64-ef13-49fb-b2f5-eeb49454c0d9", "cli_command": "video t2v", "cli_version": "0.92.0", "level": "info", "timestamp": "2026-10-30T08:21:53.252598Z"}
+{"kind": "video", "count": 1, "event": "migrated.agent_only.submitted", "correlation_id": "96524b64-ef13-49fb-b2f5-eeb49454c0d9", "cli_command": "video t2v", "cli_version": "0.92.0", "level": "info", "timestamp": "2026-10-30T08:21:53.336005Z"}
+{"section": "video", "model": "Omni 1.1 Flash", "event": "migrated.agent_only.model_selected", "correlation_id": "96524b64-ef13-49fb-b2f5-eeb49454c0d9", "cli_command": "video t2v", "cli_version": "0.92.0", "level": "info", "timestamp": "2026-10-30T08:31:54.582762Z"}
+{"section": "video", "event": "migrated.agent_only.defaults_restored", "correlation_id": "96524b64-ef13-49fb-b2f5-eeb49454c0d9", "cli_command": "video t2v", "cli_version": "0.92.0", "level": "info", "timestamp": "2026-10-30T08:31:54.664125Z"}
+{"incident_id": "96524b64-ef13-49fb-b2f5-eeb49454c0d9-ac9120ea6a", "event": "incident.capture_started", "correlation_id": "96524b64-ef13-49fb-b2f5-eeb49454c0d9", "cli_command": "video t2v", "cli_version": "0.92.0", "level": "info", "timestamp": "2026-10-30T08:31:54.664981Z"}
+{"incident_id": "96524b64-ef13-49fb-b2f5-eeb49454c0d9-ac9120ea6a", "status": "complete", "artifact_kinds": ["browser.json", "network.json", "report.md", "sensitive/screenshot.png", "ui.json"], "duration_ms": 0, "event": "incident.capture_completed", "correlation_id": "96524b64-ef13-49fb-b2f5-eeb49454c0d9", "cli_command": "video t2v", "cli_version": "0.92.0", "level": "info", "timestamp": "2026-10-30T08:31:54.911154Z"}
+{"error_class": "TransportTimeoutError", "problem": {"type": "https://gflow-cli.dev/errors/transport-timeout", "title": "Transport strategy timed out", "detail": "agent-only composer: no finished video within 600s of submit (approvals=0)", "remediation_hint": "The generation may still finish in Flow \u2014 check the project before re-running, because a re-run submits again (a video spends credits again).", "incident": {"id": "96524b64-ef13-49fb-b2f5-eeb49454c0d9-ac9120ea6a", "capture_status": "complete"}}, "cli_command": "video t2v", "event": "error_raised", "correlation_id": "96524b64-ef13-49fb-b2f5-eeb49454c0d9", "cli_version": "0.92.0", "level": "error", "timestamp": "2026-10-30T08:31:54.916335Z"}
+{
+  "status": "fail",
+  "error": {
+    "type": "https://gflow-cli.dev/errors/transport-timeout",
+    "title": "Transport strategy timed out",
+    "detail": "agent-only composer: no finished video within 600s of submit (approvals=0)",
+    "remediation_hint": "The generation may still finish in Flow \u2014 check the project before re-running, because a re-run submits again (a video spends credits again).",
+    "incident": {
+      "id": "96524b64-ef13-49fb-b2f5-eeb49454c0d9-ac9120ea6a",
+      "capture_status": "complete",
+      "path": "/Users/luongthanhvanlong/Library/Application Support/gflow-cli/incidents/2026-10-30/20261030T083154Z-96524b64-ef13-49fb-b2f5-eeb49454c0d9-ac9120ea6a-7e63a2",
+      "artifacts": [
+        "browser.json",
+        "network.json",
+        "report.md",
+        "sensitive/screenshot.png",
+        "ui.json"
+      ]
+    },
+    "class": "TransportTimeoutError",
+    "exit_code": 9,
+    "retryable": false
+  }
+}
+EXIT=9 END=2026-10-30 15:31:54

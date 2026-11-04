@@ -1,0 +1,4 @@
+# run group-autoedit-autocut__20261027-114110-59470
+# task .agents/tasks/group-autoedit-autocut.md
+# model=ultimate effort=high max_turns=80 timeout=2700s risk=normal approved_by=lead start=2026-10-27T11:41:10+0700
+# cmd: qodercli -p <prompt trong prompt.md> -o json --permission-mode auto --max-turns 80 -m ultimate --reasoning-effort high --no-session-persistence

@@ -1,0 +1,22 @@
+[
+  {
+    "text": "Hiểu lầm: bật VPN là ẩn danh tuyệt đối.",
+    "out": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/custom-mythfact-vpn-anonymity-9x16/public/audio/vo/myth-1.wav"
+  },
+  {
+    "text": "Sự thật: VPN chỉ đổi đường đi. Nhà cung cấp VPN vẫn thấy IP thật và lịch sử kết nối; cookie vẫn nhận ra bạn.",
+    "out": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/custom-mythfact-vpn-anonymity-9x16/public/audio/vo/myth-fact-1.wav"
+  },
+  {
+    "text": "Hiểu lầm: không có VPN thì Wi-Fi công cộng đọc được mọi thứ.",
+    "out": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/custom-mythfact-vpn-anonymity-9x16/public/audio/vo/myth-2.wav"
+  },
+  {
+    "text": "Sự thật: đa số web đã HTTPS nên nội dung kín, nhưng tên miền vẫn lộ. VPN che tên miền khỏi Wi-Fi — nhưng nhà cung cấp VPN lại thấy.",
+    "out": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/custom-mythfact-vpn-anonymity-9x16/public/audio/vo/myth-fact-2.wav"
+  },
+  {
+    "text": "Dùng VPN khi cần giấu IP. Đừng coi là ẩn danh.",
+    "out": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/custom-mythfact-vpn-anonymity-9x16/public/audio/vo/myth-cta.wav"
+  }
+]

@@ -1,0 +1,62 @@
+{
+  "title": "Đây là Minh Nhọt",
+  "source": "data/facts.md",
+  "language": "vi",
+  "align": "estimate",
+  "scenes": [
+    {
+      "id": "s01",
+      "lines": [
+        {
+          "text": "Đây là Minh Nhọt"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "lines": [
+        {
+          "text": "1 đớp thủ của Shinhan Phan Văn Trị"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "lines": [
+        {
+          "text": "bạn nghĩ anh ấy có tài gì"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "lines": [
+        {
+          "text": "Đúng rồi. Tài đớp đó.Đớp rất đậm và rất sau"
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "lines": [
+        {
+          "text": "Nên có anh chàng Bình rất là ngứa dái Minh Nhọt"
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "lines": [
+        {
+          "text": "Đừng như Minh Nhọt nhé"
+        }
+      ],
+      "outro": false
+    }
+  ],
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Thùy Dung",
+    "tempo": 1
+  }
+}

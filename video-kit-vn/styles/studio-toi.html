@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, height=1920">
+  <title>Style: Studio Tối (Dark Tech HUD)</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background-color: #0A0D14;
+      background-image: 
+        radial-gradient(circle at 50% 20%, rgba(0, 240, 255, 0.08) 0%, transparent 60%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 48px 48px, 48px 48px;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      color: #F8FAFC;
+      position: relative;
+    }
+    .safe-container {
+      position: absolute;
+      left: 72px;
+      top: 300px;
+      width: 936px;
+      height: 1300px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hud-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      padding: 16px 28px;
+      border-radius: 12px;
+      font-family: monospace;
+      font-size: 24px;
+      color: #00F0FF;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.15);
+      animation: fadeIn 0.6s ease both;
+    }
+    .hud-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .blink-dot {
+      width: 12px;
+      height: 12px;
+      background: #00F0FF;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #00F0FF;
+      animation: pulse 1.5s infinite;
+    }
+    .title-block {
+      margin-top: 32px;
+    }
+    .hero-title {
+      font-size: 64px;
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: -1px;
+      color: #FFFFFF;
+      animation: fadeInUp 0.7s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .neon-text {
+      color: #00F0FF;
+      text-shadow: 0 0 25px rgba(0, 240, 255, 0.6);
+      display: inline-block;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 10px;
+    }
+    .metric-card {
+      background: rgba(17, 24, 39, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 30px;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      animation: cardIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .metric-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 4px; height: 100%;
+      background: #00F0FF;
+      box-shadow: 0 0 12px #00F0FF;
+    }
+    .metric-card:nth-child(1) { animation-delay: 0.4s; }
+    .metric-card:nth-child(2) { animation-delay: 0.5s; }
+    .metric-card:nth-child(3) { animation-delay: 0.6s; grid-column: span 2; }
+    .metric-num {
+      font-size: 52px;
+      font-weight: 900;
+      color: #00F0FF;
+      margin-bottom: 6px;
+      font-family: monospace;
+    }
+    .metric-label {
+      font-size: 32px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+    .metric-desc {
+      font-size: 26px;
+      font-weight: 400;
+      color: #94A3B8;
+      line-height: 1.35;
+    }
+    .caption-banner {
+      background: linear-gradient(90deg, rgba(0, 240, 255, 0.2), rgba(59, 130, 246, 0.2));
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      border-radius: 16px;
+      padding: 26px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      animation: fadeInUp 0.7s 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .caption-banner h2 {
+      font-size: 48px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+    .hud-tag {
+      background: #00F0FF;
+      color: #0A0D14;
+      font-size: 26px;
+      font-weight: 800;
+      padding: 8px 20px;
+      border-radius: 8px;
+      letter-spacing: 1px;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    @keyframes fadeInUp {
+      0% { transform: translateY(30px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes cardIn {
+      0% { transform: translateY(40px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+  
+    /* safe-zone lift: CTA trên mức 1600px */
+    .caption-banner{transform:translateY(-52px)}
+</style>
+</head>
+<body>
+  <div class="safe-container">
+    <div>
+      <div class="hud-bar">
+        <div class="hud-status">
+          <span class="blink-dot"></span>
+          <span>SYS.ACTIVE // NĂNG SUẤT TỐI ĐA</span>
+        </div>
+        <span>FOCUS: 98.4%</span>
+      </div>
+
+      <div class="title-block">
+        <h1 class="hero-title">
+          Hệ Điều Hành Công Việc 2026: <br>
+          <span class="neon-text">Tập Trung Sâu & Tự Động Hoá</span>
+        </h1>
+      </div>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-num">3X</div>
+        <div class="metric-label">Tốc Độ Xử Lý</div>
+        <div class="metric-desc">Tự động hoá các đầu việc lặp lại mỗi sáng.</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-num">90M</div>
+        <div class="metric-label">Deep Work Block</div>
+        <div class="metric-desc">Khoá 90 phút tập trung cao độ, tắt mạng xã hội.</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-num">0 ĐỒNG</div>
+        <div class="metric-label">Chi Phí Công Cụ</div>
+        <div class="metric-desc">Tận dụng trọn vẹn sức mạnh từ hệ thống công cụ mã nguồn mở và AI miễn phí.</div>
+      </div>
+    </div>
+
+    <div class="caption-banner">
+      <h2>Bắt đầu tối ưu ngay hôm nay</h2>
+      <span class="hud-tag">EXECUTE</span>
+    </div>
+  </div>
+
+  <script>
+    window.__seek = function(t) {
+      document.querySelectorAll('.hud-bar, .hero-title, .metric-card, .caption-banner').forEach(el => {
+        el.style.animation = 'none';
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+      });
+    };
+  </script>
+</body>
+</html>

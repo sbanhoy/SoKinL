@@ -1,0 +1,116 @@
+[
+  {
+    "sfx": "synth-pop",
+    "scene": "s01-hook",
+    "word": "nhanh",
+    "vol": 0.22
+  },
+  {
+    "sfx": "synth-whoosh",
+    "scene": "s02-old",
+    "at": 0,
+    "vol": 0.2
+  },
+  {
+    "sfx": "synth-tick",
+    "scene": "s02-old",
+    "word": "kênh",
+    "vol": 0.18
+  },
+  {
+    "sfx": "synth-tick",
+    "scene": "s02-old",
+    "word": "điều",
+    "vol": 0.18
+  },
+  {
+    "sfx": "synth-tick",
+    "scene": "s02-old",
+    "word": "mỗi",
+    "vol": 0.18
+  },
+  {
+    "sfx": "synth-pop",
+    "scene": "s03-secret",
+    "word": "320",
+    "vol": 0.2
+  },
+  {
+    "sfx": "synth-pop",
+    "scene": "s03-secret",
+    "word": "qam",
+    "vol": 0.2
+  },
+  {
+    "sfx": "synth-pop",
+    "scene": "s03-secret",
+    "word": "mlo",
+    "vol": 0.2
+  },
+  {
+    "sfx": "synth-whoosh",
+    "scene": "s04-numbers",
+    "at": 0,
+    "vol": 0.22
+  },
+  {
+    "sfx": "synth-impact",
+    "scene": "s04-numbers",
+    "word": "23",
+    "vol": 0.26
+  },
+  {
+    "sfx": "synth-tick",
+    "scene": "s05-compare",
+    "word": "160",
+    "vol": 0.18
+  },
+  {
+    "sfx": "synth-tick",
+    "scene": "s05-compare",
+    "word": "mười",
+    "vol": 0.18
+  },
+  {
+    "sfx": "synth-tick",
+    "scene": "s05-compare",
+    "word": "mlo",
+    "vol": 0.18
+  },
+  {
+    "sfx": "synth-whoosh",
+    "scene": "s06-proof",
+    "word": "chứng",
+    "vol": 0.2
+  },
+  {
+    "sfx": "synth-pop",
+    "scene": "s06-proof",
+    "word": "2,1",
+    "vol": 0.2
+  },
+  {
+    "sfx": "synth-error",
+    "scene": "s07-limit",
+    "word": "máy",
+    "vol": 0.22
+  },
+  {
+    "sfx": "synth-tick",
+    "scene": "s08-apply",
+    "word": "cổng",
+    "vol": 0.18
+  },
+  {
+    "sfx": "synth-success",
+    "scene": "s09-tips",
+    "word": "lan",
+    "vol": 0.2
+  },
+  {
+    "sfx": "synth-success",
+    "scene": "s10-outro",
+    "word": "mấy",
+    "vol": 0.22
+  }
+]

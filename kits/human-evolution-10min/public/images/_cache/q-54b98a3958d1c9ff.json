@@ -1,0 +1,38 @@
+{
+ "query": "prehistoric coastal migration",
+ "at": "2026-10-27T06:08:44.672Z",
+ "candidates": [
+  {
+   "title": "File:Melanorosaurus readi steveoc.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Melanorosaurus_readi_steveoc.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Melanorosaurus_readi_steveoc.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Melanorosaurus_readi_steveoc.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbWidth": 1600,
+   "thumbHeight": 800,
+   "width": 1280,
+   "height": 640,
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "artist": "Steveoc 86",
+   "credit": "Own work",
+   "_rank": 0
+  },
+  {
+   "title": "File:Panjurli Daiva.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Panjurli_Daiva.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Panjurli_Daiva.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Panjurli_Daiva.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbWidth": 1600,
+   "thumbHeight": 1666,
+   "width": 1073,
+   "height": 1117,
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Mosharie",
+   "credit": "Own work",
+   "_rank": 1
+  }
+ ]
+}

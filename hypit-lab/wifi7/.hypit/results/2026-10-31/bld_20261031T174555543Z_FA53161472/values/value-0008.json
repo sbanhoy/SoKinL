@@ -1,0 +1,24 @@
+{
+  "format": "hypit.result-value@1",
+  "value": {
+    "end": {
+      "frame": 1083,
+      "id": "main-timeline.win-s04-numbers.end",
+      "subjectId": "main-timeline.win-s04-numbers",
+      "timelineId": "main-timeline"
+    },
+    "id": "main-timeline.win-s04-numbers",
+    "span": {
+      "endFrameExclusive": 1083,
+      "startFrame": 816
+    },
+    "start": {
+      "frame": 816,
+      "id": "main-timeline.win-s04-numbers.start",
+      "subjectId": "main-timeline.win-s04-numbers",
+      "timelineId": "main-timeline"
+    },
+    "subjectId": "main-timeline.win-s04-numbers"
+  },
+  "resources": []
+}

@@ -1,0 +1,44 @@
+{
+  "hinh_anh": 6,
+  "nhip": 5,
+  "chu_caption": 6,
+  "am_thanh": 7,
+  "ke_chuyen": 7,
+  "chuyen_nghiep": 6,
+  "uu_diem": [
+    "Giây 0:01 - 0:09: Lời dẫn mở đầu (hook) rất đắt giá và khơi gợi trí tò mò khoa học khi nêu bật nghịch lý tiến hoá: đứng thẳng đi bằng hai chân trước khi bộ não kịp phát triển kích thước.",
+    "Giây 0:00 - 0:08: Chuyển động Ken Burns zoom chậm vào hốc mắt hộp sọ Toumaï kết hợp ánh sáng tối mang lại bầu không khí bí ẩn, kịch tính, đậm chất phim tài liệu cổ sinh vật học.",
+    "Giây 0:10 - 0:14 và 0:16 - 0:24: Thiết kế tiêu đề 'TỪ VƯỢN ĐẾN NGƯỜI' và con số '7.000.000 NĂM' dùng phông chữ có chân (serif) trang trọng, bố cục cân đối và tạo được cảm giác quy mô lịch sử."
+  ],
+  "nhuoc_diem": [
+    "Giây 0:15 - 0:24: Khoảng lặng chết quá dài (gần 9 giây hoàn toàn không có lời bình), chỉ có nhạc nền phát trên 2 bức ảnh tĩnh với số 7.000.000 NĂM, làm tụt nhịp và khiến người xem dễ lướt qua trên YouTube.",
+    "Giây 0:10 - 0:14: Lỗi xung đột bố cục nghiêm trọng khi màn hình Title chính xuất hiện đè lên lúc câu thuyết minh hook chưa kết thúc, kéo theo cả phụ đề karaoke bên dưới và tag góc trái '7 TRIỆU NĂM TRƯỚC' vẫn còn kẹt lại trên nền đen.",
+    "Giây 0:15 - 0:19: Chất lượng ảnh tư liệu bị tụt rõ rệt ở cảnh sọ thứ hai — ảnh chụp tủ kính bảo tàng bị tối, dính bóng phản quang và lộ nguyên bảng nhãn giấy màu xanh (#5667 Sahelanthropus), chưa qua xử lý tách nền hay chỉnh màu tư liệu."
+  ],
+  "loi_nghiem_trong": [
+    {
+      "loi": "Title card 'TỪ VƯỢN ĐẾN NGƯỜI' chèn ngang khi giọng đọc chưa dứt câu mở đầu, buộc người xem vừa phải đọc phụ đề câu thoại dở vừa phải nhìn tên phim trên nền đen (giây 0:10 - 0:14).",
+      "muc_do": 4
+    },
+    {
+      "loi": "Tag metadata góc trái ('7 TRIỆU NĂM TRƯỚC / CHAD - TRUNG PHI') bị lỗi chồng lớp chữ mờ bên dưới (giây 0:00 - 0:03) và tiếp tục bị sót trên màn hình đen của Title (giây 0:10 - 0:14).",
+      "muc_do": 3
+    },
+    {
+      "loi": "Lỗi hòa trộn (ghosting artifact) ở giây 0:20 - 0:23 khi chuyển sang ảnh bộ xương Lucy làm bóng mờ bảng tên bảo tàng của ảnh trước đè lên phần xương chậu.",
+      "muc_do": 3
+    },
+    {
+      "loi": "Watermark 'SOKINA AI' ở góc dưới bên phải xuyên suốt clip làm giảm tính chuyên nghiệp và tính nguyên bản của một bộ phim tài liệu chuẩn Discovery.",
+      "muc_do": 2
+    }
+  ],
+  "goi_y": [
+    "Sửa cảnh Title (giây 0:10 - 0:14): Đợi giọng đọc dứt hoàn toàn câu mở đầu ('...trước khi bộ não kịp lớn') trên cảnh sọ Toumaï rồi mới chuyển cảnh sang Title chính; đồng thời ẩn sạch phụ đề karaoke và tag vị trí góc trái khi vào Title sequence.",
+    "Sửa cảnh 7.000.000 năm (giây 0:15 - 0:24): Rút ngắn khoảng nghỉ âm thanh từ 9 giây xuống còn 3-4 giây hoặc bổ sung ngay câu dẫn chuyển ý (ví dụ: 'Hành trình ấy bắt đầu như thế nào?') để giữ chân khán giả liên tục.",
+    "Sửa cảnh tư liệu bảo tàng (giây 0:15 - 0:19): Thay thế ảnh chụp hiện vật bảo tàng bị dính bảng nhãn xanh và bóng lóa kính bằng ảnh studio cô lập trên nền tối hoặc mô hình 3D/tái tạo khuôn mặt để đồng bộ chất lượng hình ảnh.",
+    "Sửa phân đoạn phụ đề (giây 0:04 - 0:10): Tách câu theo ngữ pháp chuẩn (ngắt dấu chấm giữa 'đã đứng dậy.' và 'Hộp sọ nó lớn...'), tránh ngắt dòng lưng chừng ở từ phụ ('vậy mà cái' nằm cuối dòng).",
+    "Bổ sung thiết kế âm thanh (Sound Design toàn clip): Thêm SFX cinematic như tiếng sub-drop trầm sâu khi xuất hiện '7.000.000', tiếng whoosh chuyển cảnh vào Title và tiếng ambient gió/hoang mạc cổ đại để cảnh mở đầu có chiều sâu truyền hình thực sự."
+  ],
+  "cam_xuc": "Đoạn mở đầu tạo được ấn tượng tò mò rất tốt nhờ câu hook sắc sảo và hình ảnh sọ cổ, nhưng ngay sau đó gây cảm giác hụt hẫng vì cảnh title bị rối chữ và một khoảng lặng âm thanh kéo dài tới gần 9 giây."
+}

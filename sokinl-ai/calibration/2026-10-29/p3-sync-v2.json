@@ -1,0 +1,75 @@
+{
+  "srcDir": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/sokinl-ai/calibration/2026-10-29/bench/d1",
+  "target": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/sokinl-ai/calibration/2026-10-29/p3-audio-v2",
+  "rows": [
+    {
+      "id": "s01",
+      "words": 12,
+      "wavDuration": 2.8,
+      "audioDuration": 2.8,
+      "sceneDuration": 3.3,
+      "duration": 3.3
+    },
+    {
+      "id": "s02",
+      "words": 14,
+      "wavDuration": 3.44,
+      "audioDuration": 3.44,
+      "sceneDuration": 3.94,
+      "duration": 3.94
+    },
+    {
+      "id": "s03",
+      "words": 12,
+      "wavDuration": 2.72,
+      "audioDuration": 2.72,
+      "sceneDuration": 3.22,
+      "duration": 3.22
+    },
+    {
+      "id": "s04",
+      "words": 15,
+      "wavDuration": 3.28,
+      "audioDuration": 3.28,
+      "sceneDuration": 3.78,
+      "duration": 3.78
+    }
+  ],
+  "syncRes": {
+    "ok": true,
+    "audioDurations": {
+      "s01": 2.8,
+      "s02": 3.44,
+      "s03": 2.72,
+      "s04": 3.28
+    },
+    "totalAudioDuration": 12.24,
+    "updatedTimeline": true,
+    "updatedStoryboard": true
+  },
+  "timelineBefore": 54,
+  "timelineAfter": 17,
+  "totalScene": 14.24,
+  "storyboardBefore": [
+    {
+      "id": "s01",
+      "type": "stack",
+      "duration": null
+    },
+    {
+      "id": "s02",
+      "type": "option",
+      "duration": null
+    },
+    {
+      "id": "s03",
+      "type": "option",
+      "duration": null
+    },
+    {
+      "id": "s04",
+      "type": "pick",
+      "duration": null
+    }
+  ]
+}

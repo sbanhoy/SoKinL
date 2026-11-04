@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, height=1920">
+  <title>Hook: Number Slam (Dập Số Khổng Lồ)</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #0B0F17;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      color: #FFFFFF;
+      position: relative;
+    }
+    .safe-zone {
+      position: absolute;
+      left: 72px;
+      top: 300px;
+      width: 936px;
+      height: 1300px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .huge-number-container {
+      animation: numberSlam 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+    }
+    .huge-number {
+      font-size: 260px;
+      font-weight: 900;
+      line-height: 0.85;
+      color: #E11D48;
+      letter-spacing: -10px;
+      text-shadow: 0 0 60px rgba(225, 29, 72, 0.7);
+    }
+    .number-unit {
+      font-size: 80px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-top: 10px;
+      letter-spacing: 2px;
+    }
+    .slam-sub {
+      font-size: 64px;
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: -1px;
+      margin-top: 40px;
+      animation: fadeInUp 0.6s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .highlight-span {
+      color: #FBBF24;
+    }
+
+    @keyframes numberSlam {
+      0% { transform: scale(4); opacity: 0; filter: blur(15px); }
+      75% { transform: scale(0.92); opacity: 1; filter: blur(0px); }
+      100% { transform: scale(1); opacity: 1; filter: blur(0px); }
+    }
+    @keyframes fadeInUp {
+      0% { transform: translateY(30px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="safe-zone">
+    <div class="huge-number-container">
+      <div class="huge-number">0Đ</div>
+      <div class="number-unit">CHI PHÍ BẮT ĐẦU</div>
+    </div>
+
+    <h1 class="slam-sub">
+      Tự Động Hoá <span class="highlight-span">100% Quy Trình</span> <br>
+      Sản Xuất Nội Dung 2026!
+    </h1>
+  </div>
+
+  <script>
+    window.__seek = function(t) {
+      document.querySelector('.huge-number-container').style.animation = 'none';
+      document.querySelector('.slam-sub').style.animation = 'none';
+      document.querySelector('.huge-number-container').style.opacity = '1';
+      document.querySelector('.slam-sub').style.opacity = '1';
+    };
+  </script>
+</body>
+</html>

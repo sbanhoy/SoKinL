@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!--
+  agentvid-motion-farm-market composition (9:16). Look = styles/<style>.css picked by new-project --style.
+  Do not write scenes here: describe them in data/storyboard.json. build-timeline.mjs injects TIMING, BRAND and STORYBOARD;
+  scripts/ingest-raw-media.py sets the clip length on <video id="clip"> (or removes it when there is no video).
+-->
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <title>Farm market</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="scenes.css">
+    <link rel="stylesheet" href="layout.css">
+    <link rel="stylesheet" href="farm.css">
+    <link rel="stylesheet" href="styles/gift.css">
+  </head>
+  <body class="style-gift">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15.9" data-width="1080" data-height="1920" style="width: 1080px; height: 1920px">
+      <div id="paper" class="layer"></div>
+      <!-- the customer's hero clip (assets/media/clip.mp4 from ingest-raw-media.py); hook + label scenes are transparent over it -->
+      <video id="clip" class="layer" src="assets/media/clip.mp4" data-start="0" data-duration="8" data-track-index="2" muted playsinline></video>
+      <div id="shake" class="layer"><div id="pulse" class="layer"><div id="stage" class="layer"></div></div></div>
+      <div id="mascot"></div><!-- the shared ink-paper runtime expects it; farm styles hide it -->
+      <div id="captions" class="layer"></div>
+      <div id="sig"><div class="sig-txt"></div></div>
+      <div id="flash" class="layer"></div>
+      <div id="fade" class="layer"></div>
+      <audio id="mix" src="assets/audio/mix.m4a" data-start="0" data-duration="15.9" data-track-index="10" data-volume="1"></audio>
+    </div>
+
+    <script>/*TIMING:BEGIN*/window.TIMING={"duration":15.9,"fps":30,"language":"vi","aspect":{"width":1080,"height":1920,"safe":{"top":220,"right":130,"bottom":420,"left":60},"captions":{"maxWords":5,"maxChars":36,"bottom":440,"width":900,"fontSize":52,"noOrphan":true}},"beat0":0,"beatLen":0.5,"kick":[[4,31]],"drops":[],"outroBeat":24,"scenes":{"s01":{"start":0,"end":2.5,"outro":false,"lines":[{"on":0.05,"off":2.057,"words":[["mua",0.05,0.226],["dầu",0.241,0.417],["ăn",0.433,0.573],["rẻ",0.586,0.727],["ngoài",0.739,0.985],["chợ",1.007,1.183],["toàn",1.198,1.409],["mùi",1.428,1.604],["hóa",1.619,1.795],["chất",1.81,2.057]]}]},"s02":{"start":2.5,"end":6,"outro":false,"lines":[{"on":2.7,"off":5.28,"words":[["nhà",2.7,2.86],["tôi",2.874,3.033],["ép",3.047,3.174],["một",3.186,3.345],["trăm",3.359,3.55],["phần",3.567,3.758],["trăm",3.775,3.966],["đậu",3.983,4.142],["phộng",4.156,4.379],["chuẩn",4.399,4.622],["gốc",4.641,4.801],["quảng",4.815,5.038],["ngãi",5.057,5.28]]}]},"s03":{"start":6,"end":9.5,"outro":false,"lines":[{"on":6.2,"off":9.184,"words":[["giá",6.2,6.365],["bán",6.379,6.544],["một",6.558,6.722],["trăm",6.737,6.934],["bảy",6.951,7.116],["mươi",7.13,7.327],["chín",7.345,7.542],["nghìn",7.559,7.789],["đồng",7.809,8.007],["một",8.024,8.188],["lít",8.203,8.367],["thơm",8.382,8.579],["lừng",8.596,8.793],["cả",8.811,8.942],["gian",8.954,9.184]]}]},"s04":{"start":9.5,"end":13,"outro":false,"lines":[{"on":9.7,"off":12.696,"words":[["chỉ",9.7,9.865],["một",9.879,10.044],["trăm",10.059,10.257],["bảy",10.274,10.44],["mươi",10.454,10.652],["chín",10.669,10.868],["nghìn",10.885,11.116],["đồng",11.136,11.335],["đổi",11.352,11.517],["lấy",11.531,11.697],["bữa",11.711,11.876],["cơm",11.891,12.056],["gia",12.07,12.235],["đình",12.25,12.448],["sạch",12.465,12.696]]}]},"s05":{"start":13,"end":15.9,"outro":false,"lines":[{"on":13.2,"off":15.437,"words":[["đặt",13.2,13.373],["mua",13.388,13.561],["chai",13.576,13.783],["dầu",13.801,13.974],["nguyên",13.989,14.266],["chất",14.29,14.497],["ngay",14.515,14.723],["dưới",14.741,14.948],["video",14.966,15.209],["nhé",15.23,15.437]]}]}},"captions":[{"start":0,"end":1.158,"words":[["Mua",0.05],["dầu",0.241],["ăn",0.433],["rẻ",0.586],["ngoài",0.739],["chợ",1.007]]},{"start":1.078,"end":2.457,"words":[["toàn",1.198],["mùi",1.428],["hóa",1.619],["chất.",1.81]]},{"start":2.58,"end":3.735,"words":[["Nhà",2.7],["tôi",2.874],["ép",3.047],["một",3.186],["trăm",3.359],["phần",3.567]]},{"start":3.655,"end":5.68,"words":[["trăm",3.775],["đậu",3.983],["phộng",4.156],["chuẩn",4.399],["gốc",4.641],["Quảng",4.815],["Ngãi.",5.057]]},{"start":6.08,"end":8.342,"words":[["Giá",6.2],["bán",6.379],["một",6.558],["trăm",6.737],["bảy",6.951],["mươi",7.13],["chín",7.345],["nghìn",7.559],["đồng",7.809],["một",8.024],["lít",8.203]]},{"start":8.262,"end":9.584,"words":[["thơm",8.382],["lừng",8.596],["cả",8.811],["gian",8.954]]},{"start":9.58,"end":11.312,"words":[["Chỉ",9.7],["một",9.879],["trăm",10.059],["bảy",10.274],["mươi",10.454],["chín",10.669],["nghìn",10.885],["đồng",11.136]]},{"start":11.232,"end":13.096,"words":[["đổi",11.352],["lấy",11.531],["bữa",11.711],["cơm",11.891],["gia",12.07],["đình",12.25],["sạch.",12.465]]},{"start":13.08,"end":14.475,"words":[["Đặt",13.2],["mua",13.388],["chai",13.576],["dầu",13.801],["nguyên",13.989],["chất",14.29]]},{"start":14.395,"end":15.837,"words":[["ngay",14.515],["dưới",14.741],["video",14.966],["nhé.",15.23]]}],"sfx":[]};/*TIMING:END*/</script>
+    <script>/*BRAND:BEGIN*/window.BRAND={"name":"SoKinL AI","slug":"sokinl-ai","signature":"SoKinL AI","signatureAt":1,"tagline":"Làm video từ những gì bạn có.","hudLabel":"SOKINL AI","outroLine":"","url":"editor.kimminso.com","logo":"assets/brand/logo-dark-bg.png","logoOnLight":"assets/brand/logo-light-bg.png","logoMark":"assets/brand/logo-mark.png","colors":{"primary":"#b5530f","secondary":"#e8a317","accent":"#c0392b"}};/*BRAND:END*/</script>
+    <script>/*STORYBOARD:BEGIN*/window.STORYBOARD={"scenes":[{"id":"s01","type":"hook","lines":[{"text":"Dầu chợ rẻ hóa chất"}],"audioDuration":2.38,"sceneDuration":2.88,"duration":2.88},{"id":"s02","type":"label","top":"DẦU ĐẬU PHỘNG QUẢNG","title":"100% đậu Quảng Ngãi","bottom":"","audioDuration":3.31,"sceneDuration":3.81,"duration":3.81},{"id":"s03","type":"tips","title":"Chất lượng","card":{"label":"Đặc tính","items":[{"text":"Giá 179K/lít"}]},"audioDuration":3.72,"sceneDuration":4.22,"duration":4.22},{"id":"s04","type":"tips","title":"Giá bán","card":{"label":"Ưu đãi","items":[{"text":"Giá 179K"}]},"audioDuration":3.74,"sceneDuration":4.24,"duration":4.24},{"id":"s05","type":"offer","price":"179K","unit":"đ","per":"sản phẩm","stamp":"GIÁ THAM KHẢO 10/2026","cta":"Nhắn tin đặt hàng","audioDuration":2.98,"sceneDuration":3.48,"duration":3.48}]};/*STORYBOARD:END*/</script>
+    <script src="runtime/motion-runtime.js"></script>
+    <script src="runtime/karaoke-captions.js"></script>
+    <script src="runtime/brand-signature.js"></script>
+    <script src="runtime/scene-registry.js"></script>
+    <script src="scenes/ink-dom.js"></script>
+    <script src="scenes/ink-scenes.js"></script>
+    <script src="scenes/ink-cards.js"></script>
+    <script src="scenes/ink-main.js"></script>
+    <script src="scenes/farm-scenes.js"></script>
+    <script>
+      (() => {
+        document.documentElement.lang = window.TIMING.language || "vi";
+        const kit = MotionKit.create(window.TIMING);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = kit.tl; // explicit registration: hyperframes lint checks this file
+        InkTheme.build(kit, {
+          // a hard cut ("none", used by the label over the running clip) swaps at once; paper moves keep the old sheet
+          // until the new one covers it
+          pickTransition: FarmScenes.pickTransition,
+          outro: (el, t1, next) => kit.tl.set(el, { autoAlpha: 0 }, next === "none" ? t1 : t1 + 0.65),
+        });
+      })();
+    </script>
+  </body>
+</html>

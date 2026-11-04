@@ -1,0 +1,16 @@
+{
+  "mode": "auto-draft",
+  "format": "short",
+  "runtime": 30,
+  "selected_kit": "farm",
+  "engine": "cloud-llm",
+  "editorial_core": {
+    "target_audience": "Người thích ăn hải sản khô, mua quà biếu",
+    "pain_or_curiosity": "Mua nhầm mực mỏng, nướng lên teo tóp và dai",
+    "core_message": "Khô mực Đức Lợi dày mình, thơm ngọt chuẩn vị"
+  },
+  "selected_hook": "Mua nhầm mực mỏng tanh, nướng lên teo tóp.",
+  "word_rate_status": "passed (<= 12 words/scene, 2.5–3 wps)",
+  "text_overflow_status": "passed (<= 7 words, < 40 chars/scene)",
+  "note": "Bản nháp có giải thích khoa học từ LLM (cloud-llm), hook 3 góc, tách voiceover vs on_screen_text."
+}

@@ -1,0 +1,25 @@
+{
+  "composition": "Longform",
+  "output": "render/raw/credits.mp4",
+  "frames": 861,
+  "startFrame": 17139,
+  "endFrame": 17999,
+  "elapsedSec": 14.56,
+  "fps": 59.147,
+  "log": "render/logs/credits.log",
+  "mode": "real",
+  "probe": {
+    "file": "render/raw/credits.mp4",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "frames": 861,
+    "durationSec": 28.7,
+    "codec": "h264",
+    "sizeBytes": 2483251
+  },
+  "issues": [],
+  "eta18000Sec": 304,
+  "eta18000Human": "5m04s",
+  "renderedAt": "2026-10-27T07:15:22.274Z"
+}

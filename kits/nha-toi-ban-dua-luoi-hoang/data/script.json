@@ -1,0 +1,76 @@
+{
+  "title": "Dưa lưới Vũng Tàu ngọt giòn",
+  "source": "data/facts.md",
+  "language": "vi",
+  "align": "estimate",
+  "scenes": [
+    {
+      "id": "s01",
+      "voiceover": "Ăn dưa lưới toàn vị nhạt thếp, phí tiền.",
+      "on_screen_text": "Dưa nhạt phí tiền",
+      "lines": [
+        {
+          "text": "Ăn dưa lưới toàn vị nhạt thếp, phí tiền."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "voiceover": "Thử ngay dưa lưới Hoàng Kim chuẩn gốc Vũng Tàu.",
+      "on_screen_text": "Hoàng Kim Vũng Tàu",
+      "lines": [
+        {
+          "text": "Thử ngay dưa lưới Hoàng Kim chuẩn gốc Vũng Tàu."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "voiceover": "Trái ngọt lịm, giòn tan, giá chỉ hai trăm nghìn đồng một ký.",
+      "on_screen_text": "Giá 200K",
+      "lines": [
+        {
+          "text": "Trái ngọt lịm, giòn tan, giá chỉ hai trăm nghìn đồng một ký."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "voiceover": "Hàng cắt tại vườn, nhắn tôi ship ngay nhé.",
+      "on_screen_text": "Nhắn tin đặt dưa ngay",
+      "lines": [
+        {
+          "text": "Hàng cắt tại vườn, nhắn tôi ship ngay nhé."
+        }
+      ]
+    }
+  ],
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Ngọc Huyền",
+    "tempo": 1
+  },
+  "editorial_core": {
+    "target_audience": "Người thích ăn trái cây sạch, đặc sản vùng miền",
+    "pain_or_curiosity": "Mua dưa lưới ngoài chợ hay bị nhạt, giòn xốp giả tạo",
+    "core_message": "Dưa lưới Hoàng Kim Vũng Tàu chuẩn vị ngọt đậm, giòn tan"
+  },
+  "hook_selection": {
+    "hook_candidates": [
+      {
+        "angle": "pain_or_mistake",
+        "text": "Ăn dưa lưới toàn vị nhạt thếp, phí tiền."
+      },
+      {
+        "angle": "result_or_stat",
+        "text": "Dưa lưới Vũng Tàu ngọt lịm, cắn ngập răng."
+      },
+      {
+        "angle": "curiosity_question",
+        "text": "Sao dưa lưới Vũng Tàu khách mua lại nghiện?"
+      }
+    ],
+    "selected_hook": "Ăn dưa lưới toàn vị nhạt thếp, phí tiền.",
+    "selection_reason": "Đánh trúng nỗi đau mua phải trái cây kém chất lượng."
+  }
+}

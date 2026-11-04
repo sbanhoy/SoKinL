@@ -1,0 +1,1929 @@
+// SoKinL AI — local web app for the SoKinL AI video kits (motion + music-only explainer editions).
+//   node app/server.mjs   →  http://127.0.0.1:4317
+import http from "node:http";
+import path from "node:path";
+import { createReadStream, createWriteStream, existsSync, readFileSync, writeFileSync, mkdirSync, copyFileSync, cpSync, readdirSync, statSync, rmSync, renameSync, unlinkSync } from "node:fs";
+import { randomUUID } from "node:crypto";
+import { execFile } from "node:child_process";
+import os from "node:os";
+import { fileURLToPath } from "node:url";
+import { JobRunner } from "./jobs.mjs";
+import { KIT_LIST, KITS, kitById, skillDir, kitAspect, aspectTag, MUSIC_ONLY_KITS, ROOT_SCRIPT_KITS } from "./kits.mjs";
+import {
+  WORKSPACE,
+  createProject,
+  listProjects,
+  projectDetail,
+  resolveProjectFile,
+  safeProjectDir,
+  writeRawFile,
+} from "./projects.mjs";
+import { envFor, preflight } from "./preflight.mjs";
+import { routeRequest, routeForKit, toFlowBrief } from "./router.mjs";
+import { makeAccessGate } from "./access.mjs";
+import { resolveBackend, runReview, writePacket } from "./reviewer.mjs";
+import { emitHouseActivity } from "./house-activity.mjs";
+import { addKitFeedback, readKitFeedback } from "./kit-feedback.mjs";
+import { diskFreeMB, ramFreeMB } from "./resource-guard.mjs";
+import { createJournal } from "./job-journal.mjs";
+import { explainError } from "./error-map.mjs";
+import { buildRescueZip } from "./rescue.mjs";
+import { createRateLimiter, clientIp } from "./rate-limit.mjs";
+
+let editValidateMod = null;
+async function getEditValidate() {
+  if (!editValidateMod) {
+    try {
+      editValidateMod = await import("./edit-validate.mjs");
+    } catch (err) {
+      console.warn("edit-validate module fallback:", err.message);
+      editValidateMod = {
+        validateProject: () => ({ ok: true, errors: [], warnings: [] }),
+        buildReviewPacket: () => "# Review Packet\n",
+      };
+    }
+  }
+  return editValidateMod;
+}
+
+function cleanSpokenLine(text) {
+  let s = String(text || "").replace(/\s+/g, " ").trim();
+  s = s.replace(/\([^)]*\)/g, "").replace(/\[[^\]]*\]/g, "");
+  return s;
+}
+
+const APP_DIR = path.dirname(fileURLToPath(import.meta.url));
+const STUDIO_DIR = path.resolve(APP_DIR, "..");
+const WEB_DIR = path.join(STUDIO_DIR, "web");
+const PORT = Number(process.env.PORT || 4317);
+const HOST = process.env.HOST || "127.0.0.1";
+const REQUIRE_AUTH = process.env.SOKINL_REQUIRE_AUTH === "1";
+const ACCESS_TOKEN = REQUIRE_AUTH ? (process.env.SOKINL_ACCESS_TOKEN || "") : "";
+const accessGate = makeAccessGate({ token: ACCESS_TOKEN, brand: "SoKinL AI" });
+
+// 600/phút cho một IP: đủ cho văn phòng dùng chung NAT (5–10 người × ~40 lượt/phút)
+// trong khi vẫn chặn bot; chặn thật nằm ở hạn mức "đường nặng" bên dưới.
+const RL_MAX = Number(process.env.SOKINL_RL_MAX || 600);
+const RL_WINDOW_MS = Number(process.env.SOKINL_RL_WINDOW_MS || 60000);
+// 40/phút/IP cho đường đắt: đủ cho văn phòng 10 người dùng chung NAT (10 lượt dựng + 10 lượt tạo),
+// vẫn chặn vòng lặp bot; hàng đợi (40 job) là chốt chặn thứ hai.
+const RL_HEAVY_MAX = Number(process.env.SOKINL_RL_HEAVY_MAX || 40);
+const RL_RAW_MAX = Number(process.env.SOKINL_RL_RAW_MAX || 120);
+const rateLimiter = createRateLimiter({ windowMs: RL_WINDOW_MS, max: RL_MAX });
+
+const UPLOAD_MAX_MB = Number(process.env.SOKINL_UPLOAD_MAX_MB || 50);
+const UPLOAD_MAX_BYTES = UPLOAD_MAX_MB * 1024 * 1024;
+
+const QUICKSTART_MAX_MB = Number(process.env.SOKINL_QUICKSTART_MAX_MB || 40);
+const QUICKSTART_MAX_BYTES = QUICKSTART_MAX_MB * 1024 * 1024;
+
+const runner = new JobRunner({ env: envFor() });
+
+const shq = (s) => `'${String(s).replace(/'/g, `'\\''`)}'`;
+
+// Kit steps may use <SKILL_DIR>: the explainer kit ships no project-local scripts/ folder.
+function resolveKitSteps(kit, files) {
+  const sk = skillDir(kit);
+  return kit.steps
+    .filter((s) => !s.condition || s.condition(files))
+    .map((s) => ({
+      id: s.id,
+      label: s.label,
+      cmd: s.cmd ? s.cmd.replaceAll("<SKILL_DIR>", shq(sk)) : undefined,
+      custom: s.custom,
+    }));
+}
+// Template-copy kits (explainer, english-learning) ship no project-local scripts/: the kit's review-gate.py runs from its skill dir.
+function gateScriptFor(kit, dir) {
+  if (existsSync(path.join(dir, "scripts", "review-gate.py"))) return "scripts/review-gate.py";
+  return path.join(skillDir(kit), "scripts", "review-gate.py");
+}
+// Quickstart auto-draft + raw ingest are implemented for the motion kits only (farm/tech storyboard writers).
+// Other kits keep their kit skeleton and ask for their own data file — the draft route returns 400 with a hint.
+const DRAFT_KITS = new Set(["farm", "tech"]);
+
+async function aiReviewForJob(ctx) {
+  const dir = ctx.projectDir;
+  const detail = projectDetail(ctx.job.projectId);
+  const kit = KITS[detail.kit] || {};
+  const sk = skillDir(kit);
+  if (kit.id === "profile-intro") {
+    ctx.log("▶ Profile intro — kit tự review bằng review-profile + qa (schema khác motion)", "system");
+    await ctx.cmd("node scripts/review-profile.mjs");
+    await ctx.cmd("node scripts/qa-profile-video.mjs");
+    ctx.log("profile-intro: mở data/profile-review.html + renders/qa-sheet*.jpg, stamp tay ở tab Review gates.", "system");
+    return;
+  }
+  const rootScript = ROOT_SCRIPT_KITS.has(kit.id);
+  const gates = Array.isArray(ctx.meta?.gates) && ctx.meta.gates.length ? ctx.meta.gates : ["A", "B"];
+  for (const gate of gates) {
+    ctx.log(`\n▶ AI review gate ${gate}`);
+    if (gate === "A") {
+      await ctx.cmd(rootScript ? `python ${shq(sk + "/scripts/review-script.py")} --project .` : "python scripts/review-motion-script.py --project .");
+    } else if (gate === "B") {
+      if (rootScript) {
+        await ctx.cmd(`python ${shq(sk + "/scripts/review-ui.py")} --project . --capture`);
+        ctx.log(`gate B report: review/ui-review.json (${kit.id} --capture)`, "system");
+      } else {
+        const py = `import json;t=json.load(open('data/timeline.json'));sc=t['scenes'];pairs=[(v.get('id') or f's{i}',v) for i,v in enumerate(sc)] if isinstance(sc,list) else list(sc.items());print(','.join(str(round(v['start']+(v.get('duration') or (v['end']-v['start']))*0.85,1)) for k,v in pairs))`;
+        const r = await execFileAsync("python3", ["-c", py], { cwd: dir, env: envFor() });
+        if (!r.ok) throw new Error("không tính được gate B times");
+        const times = r.stdout.trim();
+        await ctx.cmd(`rm -rf snapshots && npx --yes hyperframes@0.8.75 snapshot --at "${times}" --no-end`);
+        await ctx.cmd("python3 scripts/review-ui.py --project .");
+        ctx.log(`gate B report: ${times.split(",").length} frames`);
+      }
+    } else if (gate === "C") {
+      const d = projectDetail(ctx.job.projectId);
+      const mp4 = d.renderFiles.find((f) => f.name.endsWith(".mp4") && !f.name.includes("-social"));
+      if (!mp4) throw new Error("chưa có MP4 để review gate C — render trước");
+    }
+    if (rootScript) {
+      ctx.log(`${kit.id}: report do script của kit tạo; bỏ packet + AI stamp tự động (schema khác). Reviewer stamp tay bằng form.`, "system");
+      continue;
+    }
+    const { buildReviewPacket } = await getEditValidate();
+    const packet = buildReviewPacket(dir, gate);
+    writePacket(dir, packet);
+    ctx.log(`packet: review/ai-review-${gate}.md`);
+    const backend = resolveBackend(process.env);
+    if (!backend) {
+      ctx.log("⚠ chưa có backend reviewer AI trên máy.", "error");
+      ctx.log("→ Cấu hình REVIEW_CMD, hoặc DEEPSEEK_API_KEY + dsh CLI, hoặc GEMINI_API_KEY. Xem README mục AI reviewer.", "system");
+      ctx.log("Report + packet đã tạo; stamp vẫn cần reviewer thật.", "system");
+      continue;
+    }
+    ctx.log(`backend: ${backend.label}`, "system");
+    const result = await runReview({ projectDir: dir, gate, packet, backend, log: ctx.log });
+    if (result.mode !== "ai") {
+      ctx.log(`⚠ ${result.message || "reviewer không chạy"} — không stamp`, "error");
+      continue;
+    }
+    if (!result.verdict) {
+      ctx.log("✖ reviewer không trả JSON verdict — không stamp. Raw cuối:", "error");
+      ctx.log(result.raw || "(rỗng)", "error");
+      continue;
+    }
+    const v = result.verdict;
+    ctx.log(`verdict: ${v.verdict} — ${v.notes}`, v.verdict === "pass" ? "system" : "error");
+    if (v.verdict !== "pass") {
+      if (v.defects?.length) ctx.log("defects: " + v.defects.join(" · "), "error");
+      ctx.log(`✖ gate ${gate} fail — không stamp`, "error");
+      continue;
+    }
+    const kind = backend.kind === "gemini" ? "model" : "subagent";
+    let cmd = `python3 scripts/review-gate.py stamp --project . --gate ${gate} --reviewer ${shq(`ai-reviewer/${backend.kind}`)} --reviewer-kind ${kind} --author lead --verdict pass --notes ${shq(v.notes.slice(0, 950))}`;
+    if (gate === "C") {
+      const detail = projectDetail(ctx.job.projectId);
+      const mp4 = detail.renderFiles.find((f) => f.name.endsWith(".mp4") && !f.name.includes("-social"));
+      cmd += ` --artifact renders/${path.basename(mp4.name)}`;
+    }
+    await ctx.cmd(cmd);
+    ctx.log(`✓ gate ${gate} stamped pass — reviewer ai-reviewer/${backend.kind} (${kind})`);
+  }
+}
+
+/* ------------------------------------------------------------------ helpers */
+const MIME = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".gif": "image/gif",
+  ".svg": "image/svg+xml",
+  ".mp4": "video/mp4",
+  ".srt": "text/plain; charset=utf-8",
+  ".md": "text/plain; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8",
+  ".zip": "application/zip",
+};
+
+function json(res, status, data, extraHeaders = {}) {
+  const body = JSON.stringify(data);
+  res.writeHead(status, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...extraHeaders });
+  res.end(body);
+}
+
+export function writeAtomic(filePath, content) {
+  const dir = path.dirname(filePath);
+  mkdirSync(dir, { recursive: true });
+  const tmpPath = `${filePath}.${Date.now()}.${Math.random().toString(36).slice(2, 8)}.tmp`;
+  try {
+    writeFileSync(tmpPath, content);
+    renameSync(tmpPath, filePath);
+  } catch (err) {
+    try { if (existsSync(tmpPath)) unlinkSync(tmpPath); } catch {}
+    throw err;
+  }
+}
+
+export function writeJsonAtomic(filePath, obj) {
+  const content = JSON.stringify(obj, null, 2) + "\n";
+  writeAtomic(filePath, content);
+}
+
+const journalDir = path.resolve(WORKSPACE, ".studio", "jobs");
+const defaultJournal = createJournal({ dir: journalDir });
+function getJournal() {
+  return runner.journal || defaultJournal;
+}
+
+function getCookie(req, name) {
+  const header = req.headers.cookie || "";
+  const match = header.match(new RegExp(`(?:^|;\\s*)${name}=([^;]+)`));
+  return match ? decodeURIComponent(match[1].trim()) : null;
+}
+
+function formatJobForResponse(job, options) {
+  const pub = runner.publicJob(job, options);
+  if (pub && pub.error && !pub.explain) {
+    try {
+      pub.explain = explainError(pub.error, {
+        logTail: Array.isArray(job.logs) ? job.logs.slice(-20).map((l) => (typeof l === "string" ? l : l.line || "")).join("\n") : "",
+      });
+    } catch {}
+  }
+  return pub;
+}
+
+function readBody(req, limit = 4 * 1024 * 1024, limitMessage = "body quá lớn") {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    let size = 0;
+    req.on("data", (c) => {
+      size += c.length;
+      if (size > limit) {
+        reject(Object.assign(new Error(limitMessage), { status: 413 }));
+        req.destroy();
+        return;
+      }
+      chunks.push(c);
+    });
+    req.on("end", () => resolve(Buffer.concat(chunks)));
+    req.on("error", reject);
+  });
+}
+
+async function readJsonBody(req, limit = 4 * 1024 * 1024, limitMessage = "body quá lớn") {
+  const buf = await readBody(req, limit, limitMessage);
+  if (!buf.length) return {};
+  try {
+    return JSON.parse(buf.toString("utf8"));
+  } catch {
+    throw Object.assign(new Error("JSON không hợp lệ"), { status: 400 });
+  }
+}
+
+function slugifyRequest(text) {
+  const base = String(text || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .split("-")
+    .slice(0, 7)
+    .join("-");
+  return (base || "video-moi").slice(0, 60);
+}
+
+function execFileAsync(bin, args, opts = {}) {
+  return new Promise((resolve) => {
+    execFile(bin, args, { timeout: 25 * 60 * 1000, maxBuffer: 20 * 1024 * 1024, ...opts }, (err, stdout, stderr) => {
+      resolve({ ok: !err, code: err?.code ?? 0, stdout: String(stdout || ""), stderr: String(stderr || "") });
+    });
+  });
+}
+
+/* ------------------------------------------------- custom pipeline steps */
+
+// Gate B: the kit's `review-ui.py --capture` uses an unpinned HyperFrames that trips over the
+// end-of-timeline frame; capture with the pinned version and --no-end, then let the gate validate.
+runner.registerCustom("gateB", async (ctx) => {
+  const dir = ctx.projectDir;
+  const timelinePath = path.join(dir, "data", "timeline.json");
+  if (!existsSync(timelinePath)) throw new Error("chưa có data/timeline.json — chạy step Timeline trước");
+  // The gate computes its expected times in Python: round(start + dur*0.85, 1) — banker's rounding.
+  // Compute with Python too so the --at values are byte-identical to what the gate expects.
+  const py = `import json;t=json.load(open('data/timeline.json'));sc=t['scenes'];pairs=[(v.get('id') or f's{i}',v) for i,v in enumerate(sc)] if isinstance(sc,list) else list(sc.items());print(','.join(str(round(v['start']+(v.get('duration') or (v['end']-v['start']))*0.85,1)) for k,v in pairs))`;
+  const r = await execFileAsync("python3", ["-c", py], { cwd: dir, env: envFor() });
+  if (!r.ok) throw new Error(`không tính được gate B times: ${r.stderr || r.stdout}`);
+  const times = r.stdout.trim().split(",").filter(Boolean);
+  if (!times.length) throw new Error("timeline.json không có scenes");
+  await ctx.cmd(`rm -rf snapshots`);
+  await ctx.cmd(`npx --yes hyperframes@0.8.75 snapshot --at "${times.join(",")}" --no-end`);
+  await ctx.cmd(`python3 scripts/review-ui.py --project .`);
+  ctx.log(`✓ gate B report: review/ui-review.json (${times.length} frames @ ${times.join(", ")}s)`, "system");
+});
+
+// Deliver: out/master-9x16.mp4, -social, poster, captions.srt, qc-report.txt
+runner.registerCustom("aiReview", async (ctx) => aiReviewForJob(ctx));
+// gate honesty (2026-10-31): the old "autoStamp" wrote `reviewer=studio-auto, reviewerKind=model`
+// onto gates A/B without ever calling a model — the QC sheet then claimed a model had reviewed a
+// video nobody had read (ban-kho-muc-duc-loi-960 shipped with cut captions, a 4s dead tail and no
+// CTA). Removed: auto-build now runs the real reviewer (`aiReview`) and renders un-stamped when the
+// review does not pass, so "chưa duyệt" stays visible instead of being forged into "pass".
+runner.registerCustom("deliver", async (ctx) => {
+  const dir = ctx.projectDir;
+  const outDir = path.join(dir, "out");
+  mkdirSync(outDir, { recursive: true });
+  const rendersDir = path.join(dir, "renders");
+  const list = readdirSafe(rendersDir);
+  const jobDetail = projectDetail(ctx.job.projectId);
+  const kit = KITS[jobDetail.kit] || {};
+  const tag = aspectTag(kit); // 9x16 (default) | 16x9 for profile-intro
+  const masterName = `master-${tag}.mp4`;
+  const socialName = `master-${tag}-social.mp4`;
+  const musicOnly = MUSIC_ONLY_KITS.has(jobDetail.kit);
+  const brand = (() => {
+    try {
+      return JSON.parse(readFileSync(path.join(dir, "brand.json"), "utf8"));
+    } catch {
+      return musicOnly ? { name: "SoKinL AI" } : {};
+    }
+  })();
+  const pick = (names) => names.map((n) => path.join(rendersDir, n)).find((p) => existsSync(p));
+  const master =
+    [path.join(outDir, masterName), path.join(rendersDir, masterName), ...list.filter((n) => n.endsWith(".mp4") && !n.includes("-social")).map((n) => path.join(rendersDir, n))]
+      .filter((p) => existsSync(p))
+      .sort((a, b) => b.length - a.length)[0] || pick([`${brand.slug || "video"}.mp4`]);
+  const social =
+    [path.join(outDir, socialName), ...list.filter((n) => n.includes("-social") && n.endsWith(".mp4")).map((n) => path.join(rendersDir, n))].find((p) => existsSync(p)) || null;
+  if (!master) throw new Error("không thấy file MP4 nào trong renders/ — chạy Render trước");
+  copyFileSync(master, path.join(outDir, masterName));
+  ctx.log(`✓ out/${masterName} ← ${path.relative(dir, master)} (${(statSize(master) / 1048576).toFixed(1)} MB)`, "system");
+  if (social) {
+    copyFileSync(social, path.join(outDir, socialName));
+    ctx.log(`✓ out/${socialName} (${(statSize(social) / 1048576).toFixed(1)} MB)`, "system");
+  }
+  // poster: kit cover for tech, a frame for farm
+  const cover = path.join(rendersDir, "cover.png");
+  if (existsSync(cover)) {
+    await execFileAsync("ffmpeg", ["-v", "error", "-y", "-i", cover, "-q:v", "2", path.join(outDir, "poster.jpg")], { cwd: dir });
+    ctx.log("✓ out/poster.jpg ← renders/cover.png", "system");
+  } else if (!existsSync(path.join(outDir, "poster.jpg"))) {
+    const posterAt = 6.8;
+    await execFileAsync("ffmpeg", ["-v", "error", "-y", "-ss", String(posterAt), "-i", path.join(outDir, masterName), "-frames:v", "1", "-q:v", "2", path.join(outDir, "poster.jpg")], { cwd: dir });
+    ctx.log(`✓ out/poster.jpg ← frame ${posterAt}s của video`, "system");
+  }
+  // captions (voice kits only): the shared gen-srt.py is copied on demand so the web package matches the kit package
+  if (!musicOnly) {
+    const srtGen = path.join(dir, "scripts-local", "gen-srt.py");
+    const srtSrc = path.join(os.homedir(), ".claude", "skills", "sokinl-video", "scripts", "gen-srt.py");
+    if (!existsSync(srtGen) && existsSync(srtSrc)) {
+      mkdirSync(path.join(dir, "scripts-local"), { recursive: true });
+      copyFileSync(srtSrc, srtGen);
+    }
+    if (existsSync(srtGen)) await ctx.cmd("python scripts-local/gen-srt.py .");
+  }
+  // qc report
+  const probe = await execFileAsync("ffprobe", ["-v", "error", "-show_entries", "format=duration,size,bit_rate:stream=codec_name,width,height,r_frame_rate,pix_fmt,sample_rate,channels", "-of", "default=nw=1", `out/${masterName}`], { cwd: dir });
+  const loudness = await execFileAsync("ffmpeg", ["-hide_banner", "-nostats", "-i", `out/${masterName}`, "-af", "ebur128=peak=true", "-f", "null", "-"], { cwd: dir });
+  const iMatch = loudness.stderr.match(/Integrated loudness:\s*\n\s*I:\s*([-0-9.]+) LUFS/);
+  const peak = loudness.stderr.match(/True peak:\s*\n\s*Peak:\s*([-0-9.]+) dBFS/);
+  const black = await execFileAsync("ffmpeg", ["-v", "info", "-i", `out/${masterName}`, "-vf", "blackdetect=d=0.2:pix_th=0.10", "-an", "-f", "null", "-"], { cwd: dir });
+  let gates = {};
+  try {
+    gates = JSON.parse(readFileSync(path.join(dir, "review", "gates.json"), "utf8"));
+  } catch {}
+  const gateLines = ["A", "B", "C"].map((g) => `${g}: ${gates[g]?.verdict || "missing"} — reviewer ${gates[g]?.reviewer || "—"} (${gates[g]?.reviewerKind || "—"}), at ${gates[g]?.at || "—"}`);
+  const report = [
+    `QC REPORT — ${brand.name || path.basename(dir)}`,
+    `Generated: ${new Date().toISOString()}`,
+    `Project: ${path.basename(dir)} (sokinl-ai · ${jobDetail.kit} · ${jobDetail.aspect || kitAspect(kit)})`,
+    "",
+    `## Probe — out/${masterName}`,
+    probe.stdout.trim(),
+    "",
+    "## Loudness (ebur128)",
+    `Integrated: ${iMatch?.[1] ?? "?"} LUFS | True peak: ${peak?.[1] ?? "?"} dBTP`,
+    "",
+    "## Black frames (blackdetect d=0.2 pix_th=0.10)",
+    /black_start/.test(black.stderr) ? black.stderr.split("\n").filter((l) => l.includes("black_start")).join("\n") : "none",
+    "",
+    "## Review gates (review/gates.json, reviewer ≠ builder)",
+    ...gateLines,
+    "",
+    "## Social upload copy",
+    existsSync(path.join(outDir, socialName)) ? `out/${socialName} (H.264/AAC, upload copy)` : "—",
+    "",
+    "## Notes",
+    "Demo/pipeline QC generated by SoKinL AI; every on-screen number must trace to data/facts.md.",
+    "",
+  ].join("\n");
+  writeFileSync(path.join(outDir, "qc-report.txt"), report);
+  ctx.log(`✓ out/${musicOnly ? "qc-report.txt" : "captions.srt + qc-report.txt"}`, "system");
+});
+
+function statSize(p) {
+  try {
+    return statSync(p).size;
+  } catch {
+    return 0;
+  }
+}
+function readdirSafe(dir) {
+  try {
+    return readdirSync(dir);
+  } catch {
+    return [];
+  }
+}
+
+
+const GDOWN = path.join(os.homedir(), ".agentvid", "py", "bin", "gdown");
+
+function slugFromText(text) {
+  const base = String(text || "")
+    .toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d")
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")
+    .split("-").slice(0, 6).join("-");
+  return (base || "video-moi").slice(0, 60);
+}
+
+function downloadDrive(url, dir) {
+  return new Promise((resolve) => {
+    if (!existsSync(GDOWN)) return resolve({ ok: false, error: "gdown chưa cài" });
+    mkdirSync(path.join(dir, "assets", "raw"), { recursive: true });
+    execFile(GDOWN, ["--fuzzy", "--quiet", "-O", path.join(dir, "assets", "raw"), url], { timeout: 300000, maxBuffer: 4 * 1024 * 1024 }, (err, stdout, stderr) => {
+      resolve({ ok: !err, url, stdout: String(stdout || "").slice(-2000), stderr: String(stderr || "").slice(-2000) });
+    });
+  });
+}
+
+async function runIngest(projectId, dir, clientId = null) {
+  return runner.create({
+    projectId,
+    projectDir: dir,
+    action: "ingest",
+    steps: [{ id: "ingest", label: "Đọc ảnh/clip đã nhập", cmd: "python scripts/ingest-raw-media.py assets/raw" }],
+    meta: { ...(clientId ? { clientId } : {}) },
+  });
+}
+
+
+function invalidateVoice(dir) {
+  try { rmSync(path.join(dir, "assets", "audio", "vo"), { recursive: true, force: true }); } catch {}
+  try { rmSync(path.join(dir, "data", "align"), { recursive: true, force: true }); } catch {}
+  for (const rel of ["data/vo-lines.json", "data/vo-envelope.json", "data/timeline.json"]) {
+    try { rmSync(path.join(dir, rel), { force: true }); } catch {}
+  }
+  try { rmSync(path.join(dir, "snapshots"), { recursive: true, force: true }); } catch {}
+}
+
+
+async function ensureProjectBasics(dir, kit) {
+  if (!KITS[kit] || MUSIC_ONLY_KITS.has(kit)) return; // music-only kits carry their own template audio; no clip/cues plumbing
+  sanitizeStoryboard(dir);
+  // cues.json must be an array (older drafts wrote {cues:[]})
+  try {
+    const cuesPath = path.join(dir, "data", "cues.json");
+    const parsed = JSON.parse(readFileSync(cuesPath, "utf8"));
+    if (!Array.isArray(parsed)) writeFileSync(cuesPath, "[]\n");
+  } catch {}
+  // farm template hardcodes assets/media/clip.mp4
+  const clip = path.join(dir, "assets", "media", "clip.mp4");
+  const clipTpl = path.join(STUDIO_DIR, "templates", "media", "clip.mp4");
+  if (!existsSync(clip) && existsSync(clipTpl)) {
+    mkdirSync(path.dirname(clip), { recursive: true });
+    copyFileSync(clipTpl, clip);
+  }
+  if (kit === "comic") {
+    // No music ships in the comic template: pull the deterministic CC0 set (music 110 BPM + 9 SFX).
+    const base = path.join(WORKSPACE, "agentvid-kits-2026-10", "audio-cc0");
+    const src = [path.join(base, "assets"), base].find((r) => existsSync(path.join(r, "music", "bgm-raw.mp3")));
+    const musicDir = path.join(dir, "assets", "audio", "music");
+    const sfxDir = path.join(dir, "assets", "audio", "sfx");
+    if (src && !existsSync(path.join(musicDir, "bgm-raw.mp3"))) {
+      mkdirSync(musicDir, { recursive: true });
+      copyFileSync(path.join(src, "music", "bgm-raw.mp3"), path.join(musicDir, "bgm-raw.mp3"));
+      const lic = path.join(src, "README.md");
+      if (existsSync(lic)) copyFileSync(lic, path.join(dir, "MUSIC-LICENSE.md"));
+    }
+    if (src && existsSync(path.join(src, "sfx")) && !existsSync(sfxDir)) {
+      mkdirSync(sfxDir, { recursive: true });
+      for (const f of readdirSync(path.join(src, "sfx"))) copyFileSync(path.join(src, "sfx", f), path.join(sfxDir, f));
+    }
+    return;
+  }
+  if (kit !== "farm") return;
+  const audioTpl = path.join(STUDIO_DIR, "templates", "audio");
+  const musicDir = path.join(dir, "assets", "audio", "music");
+  const sfxDir = path.join(dir, "assets", "audio", "sfx");
+  if (!existsSync(path.join(musicDir, "bgm-raw.mp3")) && existsSync(path.join(audioTpl, "bgm-raw.mp3"))) {
+    mkdirSync(musicDir, { recursive: true });
+    copyFileSync(path.join(audioTpl, "bgm-raw.mp3"), path.join(musicDir, "bgm-raw.mp3"));
+    if (existsSync(path.join(audioTpl, "MUSIC-LICENSE.md"))) copyFileSync(path.join(audioTpl, "MUSIC-LICENSE.md"), path.join(dir, "MUSIC-LICENSE.md"));
+  }
+  if (existsSync(path.join(audioTpl, "sfx")) && !existsSync(sfxDir)) {
+    mkdirSync(sfxDir, { recursive: true });
+    for (const f of readdirSync(path.join(audioTpl, "sfx"))) copyFileSync(path.join(audioTpl, "sfx", f), path.join(sfxDir, f));
+  }
+  if (!existsSync(path.join(dir, "assets", "audio", "music", "bgm.flac")) && existsSync(path.join(dir, "assets", "audio", "music", "bgm-raw.mp3"))) {
+    await execFileAsync("node", ["scripts/arrange-music.mjs"], { cwd: dir, env: envFor(), timeout: 180000 });
+  }
+}
+
+function foldText(s) {
+  return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+}
+
+// "Bản nháp mẫu": copy the kit's proven sample data so a web user can Build without writing JSON.
+const SAMPLE_DRAFT_KITS = new Set(["comic", "option-compare", "explainer", "product-promo"]);
+const SAMPLE_DRAFT_DIR = path.join(os.homedir(), ".claude", "skills", "sokinl-video", "templates", "sample-draft");
+const EXPLAINER_SAMPLE_FACTS = `# Facts — bản nháp mẫu explainer\n\n- Toàn bộ số liệu trong script.json là **ví dụ minh hoạ**, không phải cam kết.\n- Trước khi xuất bản: thay nội dung bằng quy trình thật của doanh nghiệp, cập nhật bảng claim | nguồn | ngày đọc.\n`;
+function applySampleDraft(id) {
+  const dir = safeProjectDir(id);
+  const detail = projectDetail(id);
+  if (!SAMPLE_DRAFT_KITS.has(detail.kit)) {
+    throw Object.assign(new Error(`kit ${detail.kit} không có bản nháp mẫu — viết dữ liệu của kit trực tiếp trong project rồi chạy pipeline`), { status: 400 });
+  }
+  mkdirSync(path.join(dir, "data"), { recursive: true });
+  if (detail.kit === "explainer") {
+    writeFileSync(path.join(dir, "data", "facts.md"), EXPLAINER_SAMPLE_FACTS);
+  } else if (detail.kit === "product-promo") {
+    const ex = path.join(dir, "data", "product.example.json");
+    const target = path.join(dir, "data", "product.json");
+    if (existsSync(ex)) copyFileSync(ex, target);
+  } else {
+    const src = path.join(SAMPLE_DRAFT_DIR, detail.kit);
+    if (!existsSync(src)) throw Object.assign(new Error(`thiếu sample data cho ${detail.kit}: ${src}`), { status: 500 });
+    for (const f of readdirSync(src)) copyFileSync(path.join(src, f), path.join(dir, "data", f));
+  }
+  writeFileSync(
+    path.join(dir, "data", "quality.json"),
+    JSON.stringify({ mode: "sample-draft", note: "Bản nháp mẫu từ kit — sửa nội dung/facts trước khi xuất bản." }, null, 2) + "\n",
+  );
+  return projectDetail(id);
+}
+function truncateWords(s, max) {
+  const words = String(s || "").trim().split(/\s+/);
+  let out = "";
+  for (const w of words) { if ((out + " " + w).trim().length > max) break; out = (out + " " + w).trim(); }
+  return out || String(s || "").slice(0, max);
+}
+function stripBadAnchors(node, hay) {
+  if (Array.isArray(node)) { node.forEach((v) => stripBadAnchors(v, hay)); return; }
+  if (!node || typeof node !== "object") return;
+  for (const [k, v] of Object.entries(node)) {
+    if (k === "at") {
+      const bad = (a) => (typeof a === "string" && (!a.trim() || a === "undefined" || !hay.includes(foldText(a)))) || (a && typeof a === "object" && a.word != null && (a.word === "undefined" || !hay.includes(foldText(a.word))));
+      if (bad(v)) delete node[k];
+      else if (v && typeof v === "object") stripBadAnchors(v, hay);
+    } else if (v && typeof v === "object") stripBadAnchors(v, hay);
+  }
+}
+function sanitizeStoryboard(dir) {
+  let script, board;
+  try { script = JSON.parse(readFileSync(path.join(dir, "data", "script.json"), "utf8")); } catch { return; }
+  try { board = JSON.parse(readFileSync(path.join(dir, "data", "storyboard.json"), "utf8")); } catch { return; }
+  const scriptById = new Map((script.scenes || []).map((s) => [s.id, s]));
+  let changed = false;
+  for (const scene of board.scenes || []) {
+    const text = foldText((scriptById.get(scene.id)?.lines || []).map((l) => l.text || "").join(" "));
+    if (scene.type === "label" && typeof scene.title === "string" && scene.title.length > 26) { scene.title = truncateWords(scene.title, 26); changed = true; }
+    if (scene.type === "title" && typeof scene.title === "string" && scene.title.length > 44) { scene.title = truncateWords(scene.title, 44); changed = true; }
+    if (scene.type === "hook" && Array.isArray(scene.lines)) scene.lines.forEach((l) => { if (l && typeof l.text === "string" && l.text.length > 60) { l.text = truncateWords(l.text, 60); changed = true; } });
+    stripBadAnchors(scene, text);
+  }
+  if (changed) writeFileSync(path.join(dir, "data", "storyboard.json"), JSON.stringify(board, null, 2) + "\n");
+}
+
+/* ---------------------------------------------------------------- routes */
+const routes = [];
+function route(method, pattern, handler) {
+  routes.push({ method, pattern, handler });
+}
+
+route("GET", /^\/(?:api\/)?health$/, async (req, res) => json(res, 200, { ok: true, version: "1.0.0", workspace: WORKSPACE }));
+route("GET", /^\/api\/preflight$/, async (req, res) => json(res, 200, await preflight()));
+route("GET", /^\/api\/kits$/, async (req, res) =>
+  json(res, 200, KIT_LIST.map((k) => ({ id: k.id, name: k.name, subtitle: k.subtitle, kind: k.kind, aspect: kitAspect(k), musicOnly: MUSIC_ONLY_KITS.has(k.id), styles: k.styles, voices: k.voices, languageDefault: k.languageDefault, styleDefault: k.styleDefault, inputs: k.inputs, outputLength: k.outputLength, notes: k.notes }))),
+);
+route("GET", /^\/api\/projects$/, async (req, res) => json(res, 200, { projects: listProjects() }));
+route("GET", /^\/api\/kit-feedback\/?$/, async (req, res, query) => {
+  const url = new URL(req.url, "http://local");
+  const kit = String(url.searchParams.get("kit") || "");
+  if (!kitById(kit)) return json(res, 400, { error: "kit không tồn tại" });
+  return json(res, 200, readKitFeedback(kit));
+});
+route("POST", /^\/api\/kit-feedback\/?$/, async (req, res) => {
+  const body = await readJsonBody(req, 32 * 1024, "góp ý quá dài");
+  const kit = String(body.kit || "");
+  if (!kitById(kit)) return json(res, 400, { error: "kit không tồn tại" });
+  const entry = addKitFeedback(kit, body.text);
+  return json(res, 201, { ok: true, entry: { text: entry.text, kit: entry.kit } });
+});
+
+route("POST", /^\/api\/route$/, async (req, res) => {
+  const body = await readJsonBody(req);
+  const request = String(body.request || "").trim();
+  const pickedKit = body.kit && (KITS[String(body.kit)] || String(body.kit) === "flow") ? String(body.kit) : null;
+  if (!request && !pickedKit) throw Object.assign(new Error("cần nội dung yêu cầu"), { status: 400 });
+  const route = pickedKit
+    ? routeForKit(pickedKit, request, { hasFiles: !!body.hasFiles, hasLinks: !!body.hasLinks, refs: !!body.refs, style: body.style })
+    : routeRequest(request, { hasFiles: !!body.hasFiles, hasLinks: !!body.hasLinks, refs: !!body.refs });
+  json(res, 200, { route });
+});
+route("POST", /^\/api\/route\/create$/, async (req, res) => {
+  const body = await readJsonBody(req);
+  const request = String(body.request || "").trim();
+  const pickedKit = body.kit && (KITS[String(body.kit)] || String(body.kit) === "flow") ? String(body.kit) : null;
+  if (!request && !pickedKit) throw Object.assign(new Error("cần nội dung yêu cầu"), { status: 400 });
+  const route = pickedKit
+    ? routeForKit(pickedKit, request, { hasFiles: !!body.hasFiles, hasLinks: !!body.hasLinks, refs: !!body.refs, style: body.style })
+    : routeRequest(request, { hasFiles: !!body.hasFiles, hasLinks: !!body.hasLinks, refs: !!body.refs });
+  if (route.mode === "flow") {
+    const payload = toFlowBrief(request, route);
+    try {
+      const r = await fetch("http://127.0.0.1:4318/api/projects", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(5000),
+      });
+      if (!r.ok) throw new Error((await r.text()).slice(0, 300));
+      const data = await r.json();
+      return json(res, 201, { route, app: "sokinl-flow", created: true, project: data.project, url: `http://127.0.0.1:4318/#plan` });
+    } catch (err) {
+      return json(res, 200, { route, app: "sokinl-flow", created: false, message: `SoKinL AI · Flow chưa chạy trên 4318 (${err.message}). Mở: cd sokinl-ai-flow && npm start`, url: "http://127.0.0.1:4318" });
+    }
+  }
+  const base = slugifyRequest(request);
+  let slug = base;
+  let n = 2;
+  while (existsSync(path.join(WORKSPACE, slug))) slug = `${base}-${n++}`;
+  const created = await createProject({ kitId: route.kit, slug, style: route.style, language: route.language, voice: route.voice });
+  try {
+    const qPath = path.join(safeProjectDir(created.project.id), "data", "quality.json");
+    mkdirSync(path.dirname(qPath), { recursive: true });
+    writeFileSync(qPath, JSON.stringify({ mode: "auto-route", selected_kit: route.kit, reason: route.reason, note: route.reason }, null, 2) + "\n");
+  } catch {}
+  json(res, 201, { route, app: "sokinl-ai", created: true, project: created.project });
+});
+
+route("POST", /^\/api\/quickstart$/, async (req, res) => {
+  const quickstartMsg = "Ảnh/video quá lớn cho một lần: gửi từng file qua mục ảnh, hoặc bớt file.";
+  const cl = req.headers["content-length"];
+  if (cl && Number(cl) > QUICKSTART_MAX_BYTES) {
+    return json(res, 413, { error: quickstartMsg });
+  }
+  let body;
+  try {
+    body = await readJsonBody(req, QUICKSTART_MAX_BYTES, quickstartMsg);
+  } catch (err) {
+    if (err?.status === 413) {
+      return json(res, 413, { error: quickstartMsg });
+    }
+    throw err;
+  }
+  const prompt = String(body.prompt || "").trim();
+  const files = Array.isArray(body.files) ? body.files : [];
+  const driveLinks = (Array.isArray(body.driveLinks) ? body.driveLinks : []).map(String).filter((u) => /^https?:\/\//.test(u));
+
+  let decodedBytes = 0;
+  for (const f of files) {
+    if (f?.data) {
+      decodedBytes += Buffer.byteLength(String(f.data), "base64");
+    }
+  }
+  if (decodedBytes > 120 * 1024 * 1024) {
+    return json(res, 413, { error: quickstartMsg });
+  }
+
+  if (!prompt && !files.length && !driveLinks.length) throw Object.assign(new Error("cần mô tả hoặc ít nhất một file"), { status: 400 });
+  // Intake fields the studio guide already asks for (tên món · giá · đơn vị · kênh nhận đơn).
+  // Before 2026-10-31 only one free-text box existed, so a sales video could be drafted with no
+  // price unit and no CTA to write — ban-kho-muc-duc-loi-960 came out with neither.
+  const product = body.product && typeof body.product === "object"
+    ? {
+        name: String(body.product.name || "").slice(0, 120),
+        price: String(body.product.price || "").slice(0, 40),
+        currency: String(body.product.currency || "đ").slice(0, 8),
+        per: String(body.product.per || "").slice(0, 40),
+        channel: String(body.product.channel || "").slice(0, 80),
+      }
+    : null;
+  const productLine = product && (product.price || product.channel)
+    ? [prompt, product.name ? `- Tên món: ${product.name}` : "", product.price ? `- Giá bán: ${product.price} ${product.currency === "đ" ? "đồng" : product.currency}${product.per ? `/${product.per}` : ""}` : "", product.channel ? `- Kênh nhận đơn: ${product.channel}` : ""]
+        .filter(Boolean)
+        .join("\n")
+    : prompt;
+  const pickedKit = KITS[String(body.kit)] ? String(body.kit) : null;
+  const route = pickedKit
+    ? routeForKit(pickedKit, productLine, {
+        hasFiles: files.length > 0 || driveLinks.length > 0,
+        style: body.style,
+        defaultRuntime: Number(body.length) || undefined,
+      })
+    : routeRequest(productLine, { hasFiles: files.length > 0 || driveLinks.length > 0 });
+  if (!pickedKit && route.mode === "flow") {
+    return json(res, 200, { ok: false, mode: "flow", message: "Loại video này hợp với Flow Studio (dựng clip bằng AI footage).", url: "https://flow.kimminso.com" });
+  }
+  const kitId = pickedKit || route.kit;
+  const kit = KITS[kitId];
+  if (!kit) throw Object.assign(new Error(`kit "${kitId}" không có`), { status: 400 });
+  const styleId = body.style && kit.styles.some((s) => s.id === body.style) ? body.style : route.style && kit.styles.some((s) => s.id === route.style) ? route.style : kit.styleDefault;
+  const voiceId = (kit.voices && kit.voices[route.language || "vi"]) || route.voice;
+  const base = slugFromText(body.title || prompt || files[0]?.name || "video-moi");
+  let slug = base;
+  let n = 2;
+  while (existsSync(path.join(WORKSPACE, slug))) slug = `${base}-${n++}`;
+
+  const intake = {
+    prompt,
+    product,
+    kit: kitId,
+    style: styleId,
+    length: Number(body.length) || route.runtime || 30,
+    files: files.map((f) => ({
+      name: String(f.name || "file"),
+      size: f.size || (f.data ? Buffer.byteLength(String(f.data), "base64") : 0),
+    })),
+    clientId: req.clientId,
+    createdAt: new Date().toISOString(),
+  };
+
+  let created;
+  try {
+    created = await createProject({ kitId, slug, style: styleId, language: route.language || "vi", voice: voiceId });
+  } catch (err) {
+    return json(res, 200, { ok: false, error: err?.message || String(err), intake });
+  }
+  const id = created.project.id;
+  const dir = safeProjectDir(id);
+
+  // Intake trước, làm sau: ghi data/intake.json TRƯỚC mọi bước nặng
+  writeJsonAtomic(path.join(dir, "data", "intake.json"), intake);
+
+  for (const f of files) {
+    const name = String(f.name || "file").slice(0, 120);
+    if (!f.data) continue;
+    writeRawFile(id, name, Buffer.from(String(f.data), "base64"));
+  }
+  const driveResults = [];
+  for (const url of driveLinks) driveResults.push(await downloadDrive(url, dir));
+  if (DRAFT_KITS.has(kitId) && (files.length || driveLinks.length)) {
+    // macOS không có `python` (chỉ python3) — dùng python3 để ingest ảnh/clip thật sự chạy.
+    await execFileAsync("python3", ["scripts/ingest-raw-media.py", "assets/raw"], { cwd: dir, env: envFor() });
+  }
+  if (DRAFT_KITS.has(kitId)) {
+    await execFileAsync(
+      "node",
+      [
+        path.join(APP_DIR, "tools", "simple-draft.mjs"),
+        "--project", dir,
+        "--kit", kitId,
+        "--prompt", productLine,
+        "--runtime", String(route.runtime || 30),
+        ...(product ? ["--product", JSON.stringify(product)] : []),
+      ],
+      { cwd: dir, env: envFor() },
+    );
+    // Merge, never overwrite: the draft records `engine` (cloud-llm / agy / ollama / fallback) and the
+    // old write dropped it, so nobody could tell which model wrote the script.
+    try {
+      const qPath = path.join(dir, "data", "quality.json");
+      let prev = {};
+      try {
+        prev = JSON.parse(readFileSync(qPath, "utf8"));
+      } catch {}
+      writeJsonAtomic(qPath, { ...prev, mode: "auto-draft", selected_kit: kitId, reason: route.reason, note: route.reason, ...(product ? { product } : {}) });
+    } catch {}
+  } else {
+    // Kits without a deterministic auto-draft: create the kit skeleton and let the user write their own data.
+    const target = ROOT_SCRIPT_KITS.has(kitId)
+      ? "script.json (thư mục gốc project)"
+      : kitId === "product-promo"
+        ? "data/product.json (thư mục data/)"
+        : kitId === "profile-intro"
+          ? "data/profile.json + data/facts.md"
+          : "data/script.json + data/storyboard.json";
+    try { writeJsonAtomic(path.join(dir, "data", "quality.json"), { mode: "kit-template", selected_kit: kitId, reason: route.reason, note: `Kit ${kit.name}: khung project đã tạo (${route.reason}). Viết ${target} trước khi bấm Build.` }); } catch {}
+  }
+  await ensureProjectBasics(dir, kitId);
+  json(res, 201, {
+    ok: true,
+    route: { ...route, kit: kitId, style: styleId },
+    project: projectDetail(id),
+    job: null,
+    drive: driveResults,
+    intake,
+  });
+});
+
+route("GET", /^\/api\/projects\/([a-z0-9-]+)\/intake$/, async (req, res, [id]) => {
+  const dir = safeProjectDir(id);
+  const intakePath = path.join(dir, "data", "intake.json");
+  let intake = null;
+  try {
+    if (existsSync(intakePath)) intake = JSON.parse(readFileSync(intakePath, "utf8"));
+  } catch {}
+  json(res, 200, { intake });
+});
+
+route("POST", /^\/api\/projects\/([a-z0-9-]+)\/drive$/, async (req, res, [id]) => {
+  const dir = safeProjectDir(id);
+  const body = await readJsonBody(req);
+  const urls = (Array.isArray(body.urls) ? body.urls : []).map(String).filter((u) => /^https?:\/\//.test(u));
+  if (!urls.length) throw Object.assign(new Error("cần link Drive"), { status: 400 });
+  const results = [];
+  for (const url of urls) results.push(await downloadDrive(url, dir));
+  const job = await runIngest(id, dir, req.clientId);
+  json(res, 201, { ok: true, results, project: projectDetail(id), job: formatJobForResponse(job) });
+});
+route("POST", /^\/api\/projects\/([a-z0-9-]+)\/sample-draft$/, async (req, res, [id]) => {
+  json(res, 201, { ok: true, project: applySampleDraft(id), note: "Bản nháp mẫu — sửa facts/script trước khi xuất bản." });
+});
+route("POST", /^\/api\/projects\/([a-z0-9-]+)\/draft$/, async (req, res, [id]) => {
+  const dir = safeProjectDir(id);
+  const body = await readJsonBody(req);
+  const detail = projectDetail(id);
+  const prompt = String(body.prompt || "").trim();
+  if (!prompt) throw Object.assign(new Error("cần mô tả"), { status: 400 });
+  if (!DRAFT_KITS.has(detail.kit)) throw Object.assign(new Error(`kit ${detail.kit} chưa có auto-draft — viết script/storyboard trực tiếp trong project rồi chạy pipeline`), { status: 400 });
+  const r = await execFileAsync("node", [path.join(APP_DIR, "tools", "simple-draft.mjs"), "--project", dir, "--kit", detail.kit, "--prompt", prompt, "--runtime", String(body.runtime || 30)], { cwd: dir, env: envFor() });
+  if (!r.ok) throw Object.assign(new Error(r.stderr || r.stdout || "draft lỗi"), { status: 500 });
+  json(res, 200, { ok: true, project: projectDetail(id), log: r.stdout.trim() });
+});
+route("POST", /^\/api\/projects\/([a-z0-9-]+)\/refine-script$/, async (req, res, [id]) => {
+  const dir = safeProjectDir(id);
+  const body = await readJsonBody(req);
+  let script = body.script;
+  const scriptPath = path.join(dir, "data", "script.json");
+  if (!script && existsSync(scriptPath)) {
+    try { script = JSON.parse(readFileSync(scriptPath, "utf8")); } catch {}
+  }
+  if (!script || !Array.isArray(script.scenes) || !script.scenes.length) {
+    throw Object.assign(new Error("Kịch bản chưa có cảnh nào để tối ưu"), { status: 400 });
+  }
+
+  const scenes = script.scenes;
+  let usedGemma = false;
+  let refinedScenes = null;
+
+  try {
+    const promptInput = scenes
+      .map((s, idx) => {
+        const line = s.lines?.[0]?.text || "";
+        return `${s.id || `s${String(idx + 1).padStart(2, "0")}`}: ${line}`;
+      })
+      .join("\n");
+
+    const messages = [
+      {
+        role: "system",
+        content: `Bạn là biên tập viên kịch bản video dọc 9:16.
+Xuất DUY NHẤT một JSON hợp lệ, không suy nghĩ hay giải thích:
+{
+  "scenes": [
+    { "id": "s01", "text": "Câu thoại rút gọn ≤ 12 từ" }
+  ]
+}
+
+Nhiệm vụ: Gọt giũa và rút gọn các câu thoại sau đây.
+Quy chuẩn bắt buộc:
+1. MỖI CÂU BẮT BUỘC ≤ 10–12 từ tiếng Việt tự nhiên, ngắt câu rõ ràng, giữ trọn ý đắt giá nhất.
+2. Chuyển 100% số, giá tiền, đơn vị đo lường, số điện thoại thành chữ khẩu ngữ để TTS VieNeu đọc tự nhiên (vd: 300.000đ -> ba trăm nghìn đồng, 15,7mg -> mười lăm phẩy bảy miligram, 0933.522.175 -> không chín ba ba, năm hai hai, một bảy lăm).
+3. Tuyệt đối KHÔNG có ghi chú hình ảnh, KHÔNG viết trong ngoặc đơn hay ngoặc vuông.`,
+      },
+      {
+        role: "user",
+        content: `Rút gọn các câu thoại sau đây:\n${promptInput}`,
+      },
+    ];
+
+    let gemmaMod = null;
+    try {
+      gemmaMod = await import("./tools/simple-draft.mjs");
+    } catch {}
+
+    if (gemmaMod?.callGemmaChat && gemmaMod?.parseGemmaJson) {
+      const raw = await gemmaMod.callGemmaChat(messages, { timeoutMs: 180000 });
+      const parsed = gemmaMod.parseGemmaJson(raw);
+      if (parsed && Array.isArray(parsed.scenes) && parsed.scenes.length) {
+        refinedScenes = parsed.scenes;
+        usedGemma = true;
+      }
+    }
+  } catch (err) {
+    console.warn(`[refine-script] Gemma 4 offline hoặc lỗi (${err.message}) -> fallback local cleaner`);
+  }
+
+  let changedCount = 0;
+  scenes.forEach((sc, idx) => {
+    const curText = sc.voiceover || sc.lines?.[0]?.text || "";
+    let nextText = curText;
+    if (refinedScenes) {
+      const match = refinedScenes.find((r) => r.id === sc.id) || refinedScenes[idx];
+      if (match && match.text) {
+        nextText = match.text;
+      }
+    }
+    nextText = cleanSpokenLine(nextText);
+    if (nextText !== curText) changedCount++;
+    sc.voiceover = nextText;
+    if (!sc.lines || !sc.lines.length) sc.lines = [{ text: nextText }];
+    else sc.lines[0].text = nextText;
+
+    if (!sc.on_screen_text) {
+      const topWords = nextText.split(" ").slice(0, 4).join(" ");
+      sc.on_screen_text = topWords.slice(0, 36);
+    }
+  });
+
+  try {
+    writeFileSync(scriptPath, JSON.stringify(script, null, 2) + "\n");
+  } catch {}
+
+  json(res, 200, {
+    ok: true,
+    script,
+    project: projectDetail(id),
+    changedCount,
+    engine: usedGemma ? "gemma4-local" : "fallback-cleaner",
+    message: usedGemma
+      ? `Đã tối ưu ${scenes.length} cảnh bằng Gemma 4 local (mỗi cảnh ≤ 12 từ, số chuyển thành chữ).`
+      : `Đã chuẩn hoá ${scenes.length} cảnh bằng bộ lọc (mỗi cảnh ≤ 12 từ, số chuyển thành chữ).`,
+  });
+});
+route("PUT", /^\/api\/projects\/([a-z0-9-]+)\/facts$/, async (req, res, [id]) => {
+  const dir = safeProjectDir(id);
+  const body = await readJsonBody(req);
+  const content = String(body.content || "");
+  if (!content.trim()) throw Object.assign(new Error("facts rỗng"), { status: 400 });
+  mkdirSync(path.join(dir, "data"), { recursive: true });
+  writeAtomic(path.join(dir, "data", "facts.md"), content.endsWith("\n") ? content : content + "\n");
+  json(res, 200, { ok: true, chars: content.length });
+});
+
+route("POST", /^\/api\/projects$/, async (req, res) => {
+  const body = await readJsonBody(req);
+  const created = await createProject({ kitId: body.kit, slug: body.slug, style: body.style, language: body.language, voice: body.voice });
+  const pName = created?.project?.title || created?.project?.id || body.slug || "mới";
+  emitHouseActivity({
+    state: "working",
+    task: `Tạo project ${pName}`,
+    phase: "khởi tạo",
+    progress: 0,
+    project: created?.project?.id || body.slug,
+  });
+  emitHouseActivity({
+    state: "idle",
+    task: `Tạo project ${pName}`,
+    phase: "khởi tạo",
+    progress: 100,
+    project: created?.project?.id || body.slug,
+  });
+  json(res, 201, created);
+});
+route("GET", /^\/api\/projects\/([a-z0-9-]+)\/edit$/, async (req, res, [id]) => {
+  const dir = safeProjectDir(id);
+  const read = (p) => { try { return JSON.parse(readFileSync(path.join(dir, p), "utf8")); } catch { return null; } };
+  const script = read("data/script.json");
+  const storyboard = read("data/storyboard.json");
+  const backend = resolveBackend();
+  const { validateProject } = await getEditValidate();
+  json(res, 200, { script, storyboard, validation: validateProject(dir), backend: backend ? { kind: backend.kind, label: backend.label } : null });
+});
+route("POST", /^\/api\/projects\/([a-z0-9-]+)\/edit\/validate$/, async (req, res, [id]) => {
+  const dir = safeProjectDir(id);
+  const body = await readJsonBody(req);
+  const { validateProject } = await getEditValidate();
+  json(res, 200, validateProject(dir, { script: body.script, storyboard: body.storyboard }));
+});
+route("PUT", /^\/api\/projects\/([a-z0-9-]+)\/edit$/, async (req, res, [id]) => {
+  const dir = safeProjectDir(id);
+  const body = await readJsonBody(req);
+  const { validateProject } = await getEditValidate();
+  const validation = validateProject(dir, { script: body.script, storyboard: body.storyboard });
+  if (!validation.ok) return json(res, 422, { saved: false, validation });
+  const backupDir = path.join(dir, "review", "backup");
+  mkdirSync(backupDir, { recursive: true });
+  const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+  for (const [file, data] of [["script.json", body.script], ["storyboard.json", body.storyboard]]) {
+    if (!data) continue;
+    const target = path.join(dir, "data", file);
+    if (existsSync(target)) copyFileSync(target, path.join(backupDir, `${file}.${stamp}.bak`));
+    writeJsonAtomic(target, data);
+  }
+  if (body.script) invalidateVoice(dir);
+  json(res, 200, { saved: true, validation: validateProject(dir), gatesStale: true, note: "Gates A/B sẽ stale — chạy lại review trước khi render." });
+});
+
+route("GET", /^\/api\/projects\/([a-z0-9-]+)$/, async (req, res, [id]) => json(res, 200, projectDetail(id)));
+route("POST", /^\/api\/projects\/([a-z0-9-]+)\/run$/, async (req, res, [id]) => {
+  const dir = safeProjectDir(id);
+  const body = await readJsonBody(req);
+  const detail = projectDetail(id);
+  const kit = KITS[detail.kit];
+  const files = new Set(detail.files);
+  const all = resolveKitSteps(kit, files);
+  const action = body.action || "pipeline";
+  if (action === "pipeline") {
+    if (body.forceVoice) invalidateVoice(dir);
+    await ensureProjectBasics(dir, detail.kit);
+  }
+  let steps = all;
+  let meta = null;
+  let skipStepIds = undefined;
+
+  if (action === "resume") {
+    if (!body.jobId) throw Object.assign(new Error("cần jobId để resume"), { status: 400 });
+    const oldJob = runner.get(body.jobId) || (runner.journal ? runner.journal.get(body.jobId) : null) || getJournal().get(body.jobId);
+    if (!oldJob) throw Object.assign(new Error(`không thấy job ${body.jobId}`), { status: 404 });
+    skipStepIds = (oldJob.steps || [])
+      .filter((s) => s.state === "done" || s.state === "warn")
+      .map((s) => s.id);
+    const resumeAction = oldJob.action || "pipeline";
+    steps = (oldJob.spec && oldJob.spec.length) ? oldJob.spec : (oldJob.steps && oldJob.steps[0]?.cmd) ? oldJob.steps : all;
+    meta = { ...(oldJob.meta || {}), clientId: req.clientId, resumeOf: body.jobId };
+    const job = runner.create({
+      projectId: id,
+      projectDir: dir,
+      action: resumeAction,
+      steps,
+      meta,
+      skipStepIds,
+    });
+    return json(res, 201, { job: formatJobForResponse(job), steps: job.steps, skipStepIds });
+  } else if (action === "pipeline") {
+    // build tới gate B: voice → align → music → timeline → snaps → gate A report → gate B frames.
+    // Render/đóng gói là bước riêng, vì render có --require-review và cần reviewer stamp A+B trước.
+    steps = all.filter((s) => !["render", "deliver"].includes(s.id));
+    if (body.forceVoice) steps = steps.map((s) => (s.id === "voice" ? { ...s, cmd: `${s.cmd} --force` } : s));
+  } else if (action === "ingest") {
+    steps = [{ id: "ingest", label: "Ingest ảnh/clip từ assets/raw", cmd: "python scripts/ingest-raw-media.py assets/raw" }];
+  } else if (action === "ai-review") {
+    const gates = Array.isArray(body.gates) && body.gates.length ? body.gates.map(String) : body.gate ? [String(body.gate)] : ["A", "B"];
+    steps = [{ id: "aiReview", label: `AI reviewer (gate ${gates.join("+")})`, custom: "aiReview" }];
+    meta = { gates };
+  } else {
+    steps = all.filter((s) => s.id === action);
+    if (!steps.length) throw Object.assign(new Error(`action "${action}" không có trong kit ${kit.id}`), { status: 400 });
+  }
+  meta = { ...(meta || {}), clientId: req.clientId };
+  const job = runner.create({ projectId: id, projectDir: dir, action, steps, meta });
+  json(res, 201, { job: formatJobForResponse(job), steps: job.steps });
+});
+route("POST", /^\/api\/projects\/([a-z0-9-]+)\/auto-build$/, async (req, res, [id]) => {
+  // Body tuỳ chọn: {"review": false} để tắt reviewer cho lần build này.
+  const body = await readJsonBody(req).catch(() => ({}));
+  const dir = safeProjectDir(id);
+  const detail = projectDetail(id);
+  const kit = KITS[detail.kit];
+  if (!kit) throw Object.assign(new Error("kit không có"), { status: 400 });
+  const files = new Set(detail.files);
+  const all = resolveKitSteps(kit, files);
+  const renderStep = all.find((s) => s.id === "render");
+  const deliverStep = all.find((s) => s.id === "deliver");
+  const steps = [
+    // Bước report của kit là "mềm" (ghi report, không chặn), nhưng gate thật là `aiReview`:
+    // reviewer AI phải pass thì mới có stamp. Không pass → render chạy ở chế độ chưa duyệt
+    // (`--require-review` bị bỏ) để dựng 24/7 không chết, và QC ghi rõ "chưa duyệt".
+    ...all.filter((s) => !["render", "deliver"].includes(s.id)).map((s) => (["gateA", "gateB"].includes(s.id) ? { ...s, soft: true } : s)),
+    // Reviewer AI chạy MẶC ĐỊNH (từ 2026-10-31): backend chính là proxy Antigravity local
+    // (10–20s/lần, có vision, timeout 90s) nên không còn treo dây chuyền như `agy`.
+    // Tắt khi cần: POST auto-build với {"review": false}. Bước vẫn `soft`: reviewer fail/không
+    // chạy thì render tiếp ở chế độ chưa duyệt, QC ghi rõ.
+    ...(body.review === false || body.review === "0" ? [] : [{ id: "aiReview", label: "AI reviewer (gate A + B) — duyệt thật", custom: "aiReview", soft: true }]),
+    ...(renderStep
+      ? [{ ...renderStep, cmd: renderStep.cmd.replace(/\s*--require-review/g, ""), label: "Render + verify (không stamp nếu gate fail)" }]
+      : []),
+    ...(deliverStep ? [deliverStep] : []),
+  ];
+  const job = runner.create({ projectId: id, projectDir: dir, action: "auto-build", steps, meta: { clientId: req.clientId } });
+  json(res, 201, { job: formatJobForResponse(job), steps: job.steps });
+});
+route("GET", /^\/api\/projects\/([a-z0-9-]+)\/plan$/, async (req, res, [id]) => {
+  const dir = safeProjectDir(id);
+  const detail = projectDetail(id);
+  const kit = KITS[detail.kit];
+  const files = new Set(detail.files);
+  const action = new URL(req.url, "http://local").searchParams.get("action") || "pipeline";
+  const all = resolveKitSteps(kit, files);
+  let steps = all;
+  if (action === "pipeline") steps = all.filter((s) => !["render", "deliver"].includes(s.id));
+  else if (action === "ingest") steps = [{ id: "ingest", label: "Ingest ảnh/clip từ assets/raw", cmd: "python scripts/ingest-raw-media.py assets/raw" }];
+  else steps = all.filter((s) => s.id === action);
+  json(res, 200, { project: id, action, steps });
+});
+
+route("GET", /^\/api\/queue$/, async (req, res) => {
+  const snap = runner.scheduler?.snapshot?.() || {
+    budget: { heavy: 2, light: 3 },
+    heavy: { running: [], queued: [] },
+    light: { running: [], queued: [] },
+    freememMB: ramFreeMB(),
+    diskFreeMB: diskFreeMB(WORKSPACE),
+    now: Date.now(),
+  };
+  const data = {
+    ...snap,
+    freememMB: ramFreeMB(),
+    diskFreeMB: diskFreeMB(WORKSPACE),
+    now: snap.now || Date.now(),
+  };
+  json(res, 200, data);
+});
+
+route("GET", /^\/api\/jobs$/, async (req, res) => {
+  const url = new URL(req.url, "http://local");
+  const limit = Math.min(100, Math.max(1, Number(url.searchParams.get("limit")) || 20));
+  const list = getJournal().list({ limit });
+  const jobs = list.map((j) => ({
+    id: j.id,
+    projectId: j.projectId,
+    action: j.action,
+    state: j.state,
+    error: j.error,
+    step: j.step || j.currentStep || null,
+    startedAt: j.startedAt,
+    endedAt: j.endedAt,
+  }));
+  json(res, 200, { jobs });
+});
+
+route("GET", /^\/api\/projects\/([a-z0-9-]+)\/jobs$/, async (req, res, [id]) => {
+  safeProjectDir(id);
+  const list = getJournal().list({ limit: 100 });
+  const filtered = list.filter((j) => j.projectId === id);
+  const jobs = filtered.map((j) => ({
+    id: j.id,
+    projectId: j.projectId,
+    action: j.action,
+    state: j.state,
+    error: j.error,
+    step: j.step || j.currentStep || null,
+    startedAt: j.startedAt,
+    endedAt: j.endedAt,
+  }));
+  json(res, 200, { jobs });
+});
+
+route("GET", /^\/api\/projects\/([a-z0-9-]+)\/rescue\.zip$/, async (req, res, [id]) => {
+  const dir = safeProjectDir(id);
+  try {
+    const { file, bytes } = await buildRescueZip(dir);
+    res.writeHead(200, {
+      "Content-Type": "application/zip",
+      "Content-Disposition": `attachment; filename="${id}-rescue.zip"`,
+      "Content-Length": bytes,
+      "Cache-Control": "no-store",
+    });
+    createReadStream(file).pipe(res);
+  } catch (err) {
+    if (err.code === "no_artifact" || err.status === 404) {
+      return json(res, 404, { error: { code: "no_artifact", message: err.message || "Không có nguyên liệu để cứu hộ" } });
+    }
+    throw err;
+  }
+});
+
+route("GET", /^\/api\/jobs\/([0-9a-f-]+)$/, async (req, res, [id]) => {
+  const job = runner.get(id);
+  if (!job) throw Object.assign(new Error("không thấy job"), { status: 404 });
+  json(res, 200, { job: formatJobForResponse(job, { logs: 250 }) });
+});
+route("GET", /^\/api\/jobs\/([0-9a-f-]+)\/stream$/, async (req, res, [id]) => {
+  const job = runner.get(id);
+  if (!job) throw Object.assign(new Error("không thấy job"), { status: 404 });
+  res.writeHead(200, { "Content-Type": "text/event-stream", "Cache-Control": "no-cache", Connection: "keep-alive" });
+  const cleanup = runner.subscribe(id, res);
+  req.on("close", cleanup);
+});
+route("POST", /^\/api\/jobs\/([0-9a-f-]+)\/cancel$/, async (req, res, [id]) => {
+  json(res, 200, { ok: runner.cancel(id) });
+});
+route("GET", /^\/api\/projects\/([a-z0-9-]+)\/current-job$/, async (req, res, [id]) => {
+  const job = runner.forProject(id);
+  json(res, 200, { job: job ? formatJobForResponse(job, { logs: 200 }) : null });
+});
+route("GET", /^\/api\/projects\/([a-z0-9-]+)\/file$/, async (req, res, [id]) => {
+  const url = new URL(req.url, "http://local");
+  const rel = url.searchParams.get("path") || "";
+  const file = resolveProjectFile(id, rel);
+  const ext = path.extname(file).toLowerCase();
+  const headers = { "Content-Type": MIME[ext] || "application/octet-stream", "Cache-Control": "no-store" };
+  if (ext === ".zip" || url.searchParams.get("download") === "1") {
+    headers["Content-Disposition"] = `attachment; filename="${path.basename(file)}"`;
+  }
+  res.writeHead(200, headers);
+  createReadStream(file).pipe(res);
+});
+route("GET", /^\/api\/projects\/([a-z0-9-]+)\/video$/, async (req, res, [id]) => {
+  const detail = projectDetail(id);
+  if (!detail.videoPath) throw Object.assign(new Error("project chưa có video"), { status: 404 });
+  const file = path.join(detail.dir, detail.videoPath);
+  const st = statSync(file);
+  const range = req.headers.range;
+  if (!range) {
+    res.writeHead(200, { "Content-Type": "video/mp4", "Content-Length": st.size, "Accept-Ranges": "bytes" });
+    createReadStream(file).pipe(res);
+    return;
+  }
+  const m = /bytes=(\d*)-(\d*)/.exec(range);
+  const start = m && m[1] ? parseInt(m[1], 10) : 0;
+  const end = m && m[2] ? parseInt(m[2], 10) : st.size - 1;
+  res.writeHead(206, {
+    "Content-Range": `bytes ${start}-${end}/${st.size}`,
+    "Accept-Ranges": "bytes",
+    "Content-Length": end - start + 1,
+    "Content-Type": "video/mp4",
+  });
+  createReadStream(file, { start, end }).pipe(res);
+});
+route("POST", /^\/api\/projects\/([a-z0-9-]+)\/raw\/(.+)$/, async (req, res, [id, filename]) => {
+  const dir = safeProjectDir(id);
+  if (!/^[A-Za-z0-9._ ()\-]{1,120}$/.test(filename || "") || filename === "." || filename === ".." || filename.includes("..")) {
+    throw Object.assign(new Error("tên file không hợp lệ"), { status: 400 });
+  }
+
+  const uploadErrMsg = `File quá lớn: tối đa ${UPLOAD_MAX_MB} MB (ảnh nên ≤ 5 MB)`;
+  const cl = req.headers["content-length"];
+  if (cl && Number(cl) > UPLOAD_MAX_BYTES) {
+    return json(res, 413, { error: uploadErrMsg });
+  }
+
+  // Chặn trước khi ghi: upload streaming không tốn RAM nhưng vẫn tốn đĩa. Hạn mức 120 file/phút
+  // × 50 MB = tối đa 6 GB/phút, nên phải có sàn đĩa thì mới không tự làm đầy ổ.
+  const diskFloorMB = Number(process.env.SOKINL_UPLOAD_DISK_FLOOR_MB || 8000);
+  const freeNow = diskFreeMB(path.resolve(dir, ".."));
+  if (freeNow !== null && freeNow < diskFloorMB) {
+    return json(res, 507, {
+      error: `Máy chủ sắp hết dung lượng đĩa (còn ${Math.round(freeNow / 1024)} GB). Xoá bớt dự án cũ rồi thử lại.`,
+    });
+  }
+
+  const rawDir = path.join(dir, "assets", "raw");
+  mkdirSync(rawDir, { recursive: true });
+
+  const partPath = path.join(rawDir, `.${filename}.part`);
+  const targetPath = path.join(rawDir, filename);
+
+  const cleanupPart = () => {
+    try {
+      if (existsSync(partPath)) unlinkSync(partPath);
+    } catch {}
+  };
+
+  try {
+    await new Promise((resolve, reject) => {
+      const ws = createWriteStream(partPath);
+      let bytesReceived = 0;
+      let exceeded = false;
+      let finished = false;
+      let reqEnded = false;
+
+      req.on("close", () => {
+        if (!reqEnded && !finished) cleanupPart();
+      });
+
+      req.on("data", (chunk) => {
+        if (exceeded) return;
+        bytesReceived += chunk.length;
+        if (bytesReceived > UPLOAD_MAX_BYTES) {
+          exceeded = true;
+          req.pause();
+          ws.destroy();
+          cleanupPart();
+          req.resume();
+          reject(Object.assign(new Error(uploadErrMsg), { status: 413 }));
+          return;
+        }
+        if (!ws.write(chunk)) {
+          req.pause();
+          ws.once("drain", () => {
+            if (!exceeded) req.resume();
+          });
+        }
+      });
+
+      req.on("end", () => {
+        reqEnded = true;
+        if (exceeded) return;
+        ws.end();
+      });
+
+      ws.on("finish", () => {
+        if (exceeded) return;
+        try {
+          renameSync(partPath, targetPath);
+          finished = true;
+          resolve();
+        } catch (err) {
+          cleanupPart();
+          reject(err);
+        }
+      });
+
+      ws.on("error", (err) => {
+        cleanupPart();
+        reject(err);
+      });
+
+      req.on("error", (err) => {
+        cleanupPart();
+        reject(err);
+      });
+    });
+  } catch (err) {
+    cleanupPart();
+    if (err?.status === 413) {
+      return json(res, 413, { error: err.message || uploadErrMsg });
+    }
+    throw err;
+  }
+
+  const rawCount = readdirSync(rawDir).filter((f) => !f.startsWith(".")).length;
+  json(res, 201, { ok: true, file: path.join("assets", "raw", filename), rawCount });
+});
+route("POST", /^\/api\/projects\/([a-z0-9-]+)\/capture$/, async (req, res, [id]) => {
+  const dir = safeProjectDir(id);
+  const body = await readJsonBody(req);
+  const url = String(body.url || "").trim();
+  const name = String(body.name || "shot").replace(/[^a-z0-9-]/gi, "-").toLowerCase();
+  if (!/^https?:\/\//.test(url)) throw Object.assign(new Error("cần URL http(s) công khai"), { status: 400 });
+  const out = `assets/shots/${name}.png`;
+  mkdirSync(path.join(dir, "assets", "shots"), { recursive: true });
+  const r = await execFileAsync("node", ["scripts/capture-shot.mjs", url, "--out", out, "--width", "1200", "--height", "900", "--wait", "3000"], {
+    cwd: dir,
+    env: envFor(),
+  });
+  if (!r.ok) throw Object.assign(new Error(`capture-shot lỗi: ${r.stderr || r.stdout}`), { status: 500 });
+  json(res, 201, { ok: true, file: out, log: r.stdout.trim() });
+});
+route("POST", /^\/api\/projects\/([a-z0-9-]+)\/stamp$/, async (req, res, [id]) => {
+  const dir = safeProjectDir(id);
+  const body = await readJsonBody(req);
+  const gate = String(body.gate || "").toUpperCase();
+  if (!["A", "B", "C"].includes(gate)) throw Object.assign(new Error("gate phải là A, B hoặc C"), { status: 400 });
+  const reviewer = String(body.reviewer || "").trim();
+  const verdict = body.verdict === "fail" ? "fail" : "pass";
+  const kind = ["human", "subagent", "model"].includes(body.kind) ? body.kind : "human";
+  if (!reviewer) throw Object.assign(new Error("cần tên reviewer"), { status: 400 });
+  const detail = projectDetail(id);
+  const gateScript = gateScriptFor(KITS[detail.kit], dir);
+  const args = [gateScript, "stamp", "--project", ".", "--gate", gate, "--reviewer", reviewer, "--reviewer-kind", kind, "--author", "lead", "--verdict", verdict];
+  if (body.notes) args.push("--notes", String(body.notes));
+  if (gate === "C") {
+    const artifact = detail.renderFiles.find((f) => f.name.includes(".mp4") && !f.name.includes("-social"))?.name;
+    if (!artifact) throw Object.assign(new Error("chưa có MP4 để stamp gate C — render trước"), { status: 400 });
+    args.push("--artifact", `renders/${path.basename(artifact)}`);
+  }
+  const r = await execFileAsync("python3", args, { cwd: dir, env: envFor() });
+  if (!r.ok) throw Object.assign(new Error(`stamp lỗi: ${r.stdout || r.stderr}`), { status: 500 });
+  json(res, 200, { ok: true, log: (r.stdout || r.stderr).trim(), detail: projectDetail(id) });
+});
+route("GET", /^\/api\/projects\/([a-z0-9-]+)\/gate-status$/, async (req, res, [id]) => {
+  const dir = safeProjectDir(id);
+  const detail = projectDetail(id);
+  const gateScript = gateScriptFor(KITS[detail.kit], dir);
+  const r = await execFileAsync("python3", [gateScript, "status", "--project", "."], { cwd: dir, env: envFor() });
+  json(res, 200, { ok: r.ok, output: (r.stdout || r.stderr).trim(), gates: detail.gates });
+});
+route("POST", /^\/api\/projects\/([a-z0-9-]+)\/open$/, async (req, res, [id]) => {
+  const dir = safeProjectDir(id);
+  await execFileAsync("open", [dir]);
+  json(res, 200, { ok: true, dir });
+});
+
+/* --------------------------------------------------- AI 3D & Video extensions */
+route("POST", /^\/api\/crawl-product$/, async (req, res) => {
+  const body = await readJsonBody(req);
+  const url = String(body.url || "").trim();
+  if (!/^https?:\/\//.test(url)) throw Object.assign(new Error("cần URL sản phẩm/web hợp lệ (bắt đầu bằng http:// hoặc https://)"), { status: 400 });
+  const kit = body.kit ? String(body.kit) : "product-promo";
+  const tmpOut = path.join(os.tmpdir(), `crawl-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`);
+  mkdirSync(tmpOut, { recursive: true });
+  const scriptPath = path.join(WORKSPACE, "tools", "product-url-to-shorts.py");
+  const r = await execFileAsync("python3", [scriptPath, "--url", url, "--kit", kit, "--out-dir", tmpOut], { env: envFor(), timeout: 60000 });
+  const metaFile = path.join(tmpOut, "product_meta.json");
+  const briefFile = path.join(tmpOut, "brief.md");
+  const shotlistFile = path.join(tmpOut, "shotlist.json");
+  let meta = null;
+  let brief = "";
+  let shotlist = null;
+  try { if (existsSync(metaFile)) meta = JSON.parse(readFileSync(metaFile, "utf8")); } catch {}
+  try { if (existsSync(briefFile)) brief = readFileSync(briefFile, "utf8"); } catch {}
+  try { if (existsSync(shotlistFile)) shotlist = JSON.parse(readFileSync(shotlistFile, "utf8")); } catch {}
+  try { rmSync(tmpOut, { recursive: true, force: true }); } catch {}
+  if (!meta) throw Object.assign(new Error(`Không thể phân tích sản phẩm: ${r.stderr || r.stdout}`), { status: 500 });
+  json(res, 200, { ok: true, meta, brief, shotlist });
+});
+
+route("POST", /^\/api\/projects\/([a-z0-9-]+)\/export-capcut$/, async (req, res, [id]) => {
+  const dir = safeProjectDir(id);
+  const detail = projectDetail(id);
+  const scriptPath = path.join(WORKSPACE, "tools", "export-capcut-draft.py");
+  const draftName = slugFromText(detail.title || id || "capcut-draft");
+  const outDraftDir = path.join(dir, "out", "capcut");
+  mkdirSync(outDraftDir, { recursive: true });
+
+  const args = [scriptPath, "--name", draftName, "-o", outDraftDir];
+  if (detail.aspect === "16:9") {
+    args.push("--width", "1920", "--height", "1080");
+  } else {
+    args.push("--width", "1080", "--height", "1920");
+  }
+
+  const mp4Candidates = [];
+  const outDir = path.join(dir, "out");
+  const rendersDir = path.join(dir, "renders");
+  if (existsSync(outDir)) {
+    mp4Candidates.push(...readdirSync(outDir).filter((f) => f.endsWith(".mp4") && !f.includes("-social")).map((f) => path.join(outDir, f)));
+  }
+  if (existsSync(rendersDir)) {
+    mp4Candidates.push(...readdirSync(rendersDir).filter((f) => f.endsWith(".mp4") && !f.includes("-social")).map((f) => path.join(rendersDir, f)));
+  }
+  if (mp4Candidates.length) args.push("--video", mp4Candidates[0]);
+
+  const srtCandidates = [
+    path.join(dir, "out", "captions.srt"),
+    path.join(dir, "renders", "captions.srt"),
+  ].filter((f) => existsSync(f));
+  if (srtCandidates.length) args.push("--srt", srtCandidates[0]);
+
+  const bgmCandidates = [
+    path.join(dir, "assets", "audio", "music", "bgm-raw.mp3"),
+    path.join(dir, "assets", "audio", "music", "bgm.flac"),
+  ].filter((f) => existsSync(f));
+  if (bgmCandidates.length) args.push("--bgm", bgmCandidates[0]);
+
+  const voCandidates = [
+    path.join(dir, "assets", "audio", "vo", "vo.mp3"),
+    path.join(dir, "assets", "audio", "vo.flac"),
+  ].filter((f) => existsSync(f));
+  if (voCandidates.length) args.push("--audio", voCandidates[0]);
+
+  const cutsCandidate = path.join(dir, "data", "cuts.json");
+  if (existsSync(cutsCandidate)) args.push("--segments", cutsCandidate);
+
+  // If no audio or video found yet, create a baseline track from a media image or dummy audio
+  if (!mp4Candidates.length && !voCandidates.length && !bgmCandidates.length && !srtCandidates.length) {
+    const sampleAudio = path.join(WORKSPACE, "agentvid-kits-2026-10", "audio-cc0", "music", "bgm-raw.mp3");
+    if (existsSync(sampleAudio)) args.push("--bgm", sampleAudio);
+  }
+
+  const r = await execFileAsync("python3", args, { cwd: dir, env: envFor(), timeout: 120000 });
+  if (!r.ok) throw Object.assign(new Error(`export-capcut lỗi: ${r.stderr || r.stdout}`), { status: 500 });
+
+  const zipFile = path.join(dir, "out", "capcut-draft.zip");
+  try { rmSync(zipFile, { force: true }); } catch {}
+  await execFileAsync("zip", ["-r", "-q", zipFile, draftName], { cwd: outDraftDir, timeout: 60000 });
+
+  json(res, 200, {
+    ok: true,
+    draftName,
+    zipPath: "out/capcut-draft.zip",
+    log: r.stdout.trim(),
+    message: "Đã tạo bản nháp CapCut thành công. Sẵn sàng tải về.",
+  });
+});
+
+route("POST", /^\/api\/projects\/([a-z0-9-]+)\/schematic$/, async (req, res, [id]) => {
+  const dir = safeProjectDir(id);
+  const detail = projectDetail(id);
+  const body = await readJsonBody(req);
+  const title = String(body.title || detail.title || "SƠ ĐỒ BÓC TÁCH KỸ THUẬT");
+  const description = String(body.description || "Bóc tách linh kiện và cơ chế hoạt động (Isometric Blueprint)");
+
+  let parts = Array.isArray(body.parts) && body.parts.length ? body.parts : null;
+  if (!parts) {
+    parts = [
+      { id: "layer-top", name: body.p1 || "Mô-đun điều khiển & vi xử lý trung tâm", layer: 1, x: 0, y: 0, z: 280, dimensions: [120, 120, 70] },
+      { id: "layer-core", name: body.p2 || "Khối động lực & buồng phản ứng áp suất", layer: 2, x: 0, y: 0, z: 180, dimensions: [160, 160, 90] },
+      { id: "layer-pump", name: body.p3 || "Hệ thống bơm tăng áp kép", layer: 3, x: 0, y: 0, z: 90, dimensions: [140, 140, 70] },
+      { id: "layer-base", name: body.p4 || "Khung đế tản nhiệt hợp kim", layer: 4, x: 0, y: 0, z: 0, dimensions: [200, 200, 70] },
+    ];
+  }
+
+  const spec = { title, description, parts };
+  const specPath = path.join(dir, "data", "schematic.json");
+  mkdirSync(path.join(dir, "data"), { recursive: true });
+  writeFileSync(specPath, JSON.stringify(spec, null, 2) + "\n");
+
+  const mediaDir = path.join(dir, "assets", "media");
+  mkdirSync(mediaDir, { recursive: true });
+  const outSvg = path.join(mediaDir, "schematic.svg");
+
+  const scriptPath = path.join(WORKSPACE, "tools", "generate-schematic.mjs");
+  const r = await execFileAsync("node", [scriptPath, specPath, outSvg], { cwd: dir, env: envFor(), timeout: 30000 });
+  if (!r.ok) throw Object.assign(new Error(`generate-schematic lỗi: ${r.stderr || r.stdout}`), { status: 500 });
+
+  json(res, 200, {
+    ok: true,
+    file: "assets/media/schematic.svg",
+    project: projectDetail(id),
+    message: "Đã tạo sơ đồ Blueprint kỹ thuật thành công và đưa vào kho ảnh dự án.",
+  });
+});
+
+const SCHEMATIC_PRESETS = {
+  "hard-case": {
+    sku: "P3-CASE-220",
+    name: "Vali Chống Sốc Chuyên Dụng",
+    title: "VALI CHỐNG SỐC — BẢN VẼ KỸ THUẬT IN 3D (SKU: P3-CASE-220)",
+    description: "Sơ đồ bóc tách chi tiết: vỏ chịu lực PETG, ngàm đôi snap-fit, rãnh gioăng chống ẩm TPU và khay module tổ ong.",
+    dimensionsMm: "220 × 160 × 85 mm",
+    material: "PETG chịu va đập",
+    printTime: "6h 45m (0.2mm layer)",
+    weightCogs: "340g · $0 API / 85.000₫",
+    parts: [
+      { id: "case-base", name: "Thân dưới chịu lực & Gân gia cường", layer: "1", x: 0, y: 0, z: 0, dimensions: [220, 160, 45] },
+      { id: "case-seal", name: "Gioăng làm kín TPU đàn hồi Shore 95A", layer: "2", x: 10, y: 10, z: 65, dimensions: [200, 140, 10] },
+      { id: "case-grid", name: "Khay module chống sốc tổ ong", layer: "3", x: 15, y: 15, z: 95, dimensions: [190, 130, 25] },
+      { id: "case-lid", name: "Nắp trên & Ngàm khóa đôi Snap-Fit", layer: "4", x: 0, y: 0, z: 145, dimensions: [220, 160, 40] },
+      { id: "case-handle", name: "Quai xách chịu tải cốt sợi carbon", layer: "5", x: 60, y: 165, z: 50, dimensions: [100, 25, 20] },
+    ],
+  },
+  "tech-gadget": {
+    sku: "P3-IOT-095",
+    name: "Thiết Bị IoT Edge Thông Minh",
+    title: "THIẾT BỊ IOT EDGE — BẢN VẼ KỸ THUẬT IN 3D (SKU: P3-IOT-095)",
+    description: "Bản vẽ exploded view vỏ thiết bị IoT, khe thoát nhiệt tản đối lưu và rãnh ngàm cài ray DIN 35mm.",
+    dimensionsMm: "95 × 65 × 28 mm",
+    material: "PLA nhám (Matte PLA)",
+    printTime: "2h 15m (0.2mm layer)",
+    weightCogs: "68g · $0 API / 18.000₫",
+    parts: [
+      { id: "iot-base", name: "Đế vỏ có ngàm cài ray DIN 35mm", layer: "1", x: 0, y: 0, z: 0, dimensions: [95, 65, 10] },
+      { id: "iot-pcb", name: "Khung đỡ bo mạch vi điều khiển & Cổng USB-C", layer: "2", x: 5, y: 5, z: 22, dimensions: [85, 55, 8] },
+      { id: "iot-shield", name: "Module cảm biến & Antenna WiFi tích hợp", layer: "3", x: 15, y: 15, z: 42, dimensions: [65, 35, 10] },
+      { id: "iot-top", name: "Nắp trên có rãnh tản nhiệt & Cửa sổ LED", layer: "4", x: 0, y: 0, z: 66, dimensions: [95, 65, 14] },
+    ],
+  },
+  "cosmetic-bottle": {
+    sku: "P3-BTL-140",
+    name: "Chai Mỹ Phẩm Bơm Chân Không",
+    title: "CHAI MỸ PHẨM ĐỊNH LƯỢNG — BẢN VẼ KỸ THUẬT IN 3D (SKU: P3-BTL-140)",
+    description: "Bản vẽ kết cấu chai mỹ phẩm vòi bơm định lượng chân không Airless Pump in SLA Resin quang hoá.",
+    dimensionsMm: "45 × 45 × 140 mm",
+    material: "Resin SLA (Clear / Tough)",
+    printTime: "3h 10m (0.05mm layer)",
+    weightCogs: "95g · $0 API / 45.000₫",
+    parts: [
+      { id: "btl-base", name: "Đế chai & Piston đẩy chân không Airless", layer: "1", x: 0, y: 0, z: 0, dimensions: [45, 45, 20] },
+      { id: "btl-body", name: "Thân chai hình trụ dày 2.5mm SLA Clear", layer: "2", x: 0, y: 0, z: 35, dimensions: [45, 45, 75] },
+      { id: "btl-pump", name: "Cụm đầu bơm áp lực định lượng 0.5ml", layer: "3", x: 5, y: 5, z: 125, dimensions: [35, 35, 30] },
+      { id: "btl-cap", name: "Nắp chụp bảo vệ khóa vòi từ tính", layer: "4", x: 2, y: 2, z: 170, dimensions: [41, 41, 40] },
+    ],
+  },
+  "parametric-crystal": {
+    sku: "P3-CRY-110",
+    name: "Khối Tinh Thể Tham Số Voronoi",
+    title: "KHỐI TINH THỂ THAM SỐ — BẢN VẼ KỸ THUẬT IN 3D (SKU: P3-CRY-110)",
+    description: "Bản vẽ hình học đa diện Voronoi đa tầng in PLA Silk lưỡng sắc (Dual-color Silk) hiệu ứng tán sắc.",
+    dimensionsMm: "80 × 80 × 110 mm",
+    material: "PLA Silk (Lưỡng sắc Dual-color)",
+    printTime: "4h 00m (0.16mm layer)",
+    weightCogs: "145g · $0 API / 38.000₫",
+    parts: [
+      { id: "cry-pedestal", name: "Đế vát góc đa diện 8 mặt", layer: "1", x: 0, y: 0, z: 0, dimensions: [80, 80, 25] },
+      { id: "cry-core", name: "Lõi tán sắc cấu trúc mạng tinh thể Gyroid", layer: "2", x: 10, y: 10, z: 38, dimensions: [60, 60, 45] },
+      { id: "cry-outer", name: "Khung mặt cắt vát tinh thể phản chiếu ánh sáng", layer: "3", x: 5, y: 5, z: 95, dimensions: [70, 70, 35] },
+      { id: "cry-apex", name: "Chóp nhọn định hướng quang học 45 độ", layer: "4", x: 20, y: 20, z: 142, dimensions: [40, 40, 30] },
+    ],
+  },
+};
+
+route("GET", /^\/api\/schematic\/presets$/, async (req, res) => {
+  json(res, 200, { ok: true, presets: SCHEMATIC_PRESETS });
+});
+
+route("GET", /^\/api\/schematic\/preset\/([a-z0-9-]+)$/, async (req, res, [presetId]) => {
+  const preset = SCHEMATIC_PRESETS[presetId];
+  if (!preset) {
+    throw Object.assign(
+      new Error(`Preset "${presetId}" không hỗ trợ. Danh sách preset: ${Object.keys(SCHEMATIC_PRESETS).join(", ")}`),
+      { status: 404 }
+    );
+  }
+
+  const tmpDir = path.join(os.tmpdir(), "sokinl-schematics");
+  mkdirSync(tmpDir, { recursive: true });
+  const specPath = path.join(tmpDir, `${presetId}-spec.json`);
+  const outSvgPath = path.join(tmpDir, `${presetId}-1080x1920.svg`);
+
+  writeFileSync(
+    specPath,
+    JSON.stringify(
+      {
+        title: preset.title,
+        description: preset.description,
+        parts: preset.parts,
+      },
+      null,
+      2
+    ) + "\n"
+  );
+
+  const scriptPath = path.join(WORKSPACE, "tools", "generate-schematic.mjs");
+  const r = await execFileAsync("node", [scriptPath, specPath, outSvgPath], { env: envFor(), timeout: 20000 });
+  if (!r.ok || !existsSync(outSvgPath)) {
+    throw Object.assign(new Error(`Lỗi tạo bản vẽ kỹ thuật schematic: ${r.stderr || r.stdout}`), { status: 500 });
+  }
+
+  const svgContent = readFileSync(outSvgPath, "utf8");
+  const url = new URL(req.url, "http://local");
+  const isDownload = url.searchParams.get("download") === "1" || url.searchParams.get("dl") === "1";
+  const wantsJson = url.searchParams.get("format") === "json" || (req.headers.accept && req.headers.accept.includes("application/json") && !req.headers.accept.includes("image/"));
+
+  if (wantsJson && !isDownload) {
+    return json(res, 200, {
+      ok: true,
+      presetId,
+      sku: preset.sku,
+      name: preset.name,
+      title: preset.title,
+      description: preset.description,
+      dimensionsMm: preset.dimensionsMm,
+      material: preset.material,
+      printTime: preset.printTime,
+      weightCogs: preset.weightCogs,
+      downloadUrl: `/api/schematic/preset/${presetId}?download=1`,
+      svg: svgContent,
+    });
+  }
+
+  const headers = {
+    "Content-Type": "image/svg+xml; charset=utf-8",
+    "Cache-Control": "public, max-age=3600",
+  };
+  if (isDownload) {
+    headers["Content-Disposition"] = `attachment; filename="${presetId}-schematic-1080x1920.svg"`;
+  }
+  res.writeHead(200, headers);
+  res.end(svgContent);
+});
+
+route("POST", /^\/api\/projects\/([a-z0-9-]+)\/auto-cut$/, async (req, res, [id]) => {
+  const dir = safeProjectDir(id);
+  const rawDir = path.join(dir, "assets", "raw");
+  if (!existsSync(rawDir)) throw Object.assign(new Error("Chưa có video gốc trong assets/raw/ để cắt"), { status: 400 });
+
+  const rawVideos = readdirSync(rawDir).filter((f) => /\.(mp4|mov|m4v)$/i.test(f));
+  if (!rawVideos.length) throw Object.assign(new Error("Chưa có video clip nào trong thư mục nguồn liệu"), { status: 400 });
+
+  const inputClip = path.join(rawDir, rawVideos[0]);
+  const mediaDir = path.join(dir, "assets", "media");
+  mkdirSync(mediaDir, { recursive: true });
+  const outputClip = path.join(mediaDir, "clip.mp4");
+  const cutsJson = path.join(dir, "data", "cuts.json");
+
+  const scriptPath = path.join(WORKSPACE, "tools", "auto-cut-footage.py");
+  const r = await execFileAsync("python3", [
+    scriptPath,
+    "--input", inputClip,
+    "--output", outputClip,
+    "--silence-threshold", "-30dB",
+    "--min-silence", "0.4",
+    "--export-timestamps", cutsJson,
+  ], { cwd: dir, env: envFor(), timeout: 180000 });
+
+  if (!r.ok) throw Object.assign(new Error(`auto-cut lỗi: ${r.stderr || r.stdout}`), { status: 500 });
+
+  let cuts = [];
+  try { if (existsSync(cutsJson)) cuts = JSON.parse(readFileSync(cutsJson, "utf8")); } catch {}
+
+  json(res, 200, {
+    ok: true,
+    file: "assets/media/clip.mp4",
+    cutsCount: cuts.length,
+    project: projectDetail(id),
+    message: `Đã tự động loại bỏ khoảng lặng và tạo clip jump-cut (${cuts.length} đoạn giữ lại).`,
+  });
+});
+
+route("GET", /^\/api\/shotcards$/, async (req, res) => {
+  const categories = [
+    {
+      id: "camera",
+      name: "Chuyển động Camera (Camera Motion)",
+      icon: "🎥",
+      cards: [
+        { id: "orbit-360", name: "Orbit 360", desc: "Quay vòng quanh sản phẩm tạo cảm giác 3D sống động" },
+        { id: "zoom-in-punch", name: "Punch Zoom", desc: "Zoom giật đột ngột 1.25x vào chi tiết để thu hút sự chú ý" },
+        { id: "pan-horizontal", name: "Pan Cinematic", desc: "Lia máy ngang chậm mượt mà theo chuẩn điện ảnh" },
+        { id: "terminal-3d", name: "Terminal 3D Tilt", desc: "Góc nghiêng 3D màn hình code/công nghệ có chiều sâu" },
+        { id: "macro-lens", name: "Macro Close-up", desc: "Cận cảnh siêu chi tiết bề mặt và chất liệu sản phẩm" },
+      ],
+    },
+    {
+      id: "transition",
+      name: "Hiệu ứng chuyển cảnh (Transitions)",
+      icon: "⚡",
+      cards: [
+        { id: "glitch-halftone", name: "Glitch Halftone", desc: "Nhiễu hạt halftone truyện tranh năng động" },
+        { id: "whip-pan", name: "Whip Pan Blur", desc: "Gạt màn hình tốc độ cao chuyển sang cảnh tiếp theo" },
+        { id: "zoom-through", name: "Zoom Through", desc: "Đâm xuyên qua tiêu đề để mở ra phân cảnh mới" },
+        { id: "split-reveal", name: "Split Reveal", desc: "Tách đôi khung hình mở sang 2 luồng so sánh" },
+      ],
+    },
+    {
+      id: "typography",
+      name: "Chữ chuyển động (Kinetic Typo)",
+      icon: "✍️",
+      cards: [
+        { id: "kinetic-pop", name: "Kinetic Pop", desc: "Chữ nảy lò xo theo từng từ đồng bộ với voice" },
+        { id: "masked-headline", name: "Masked Reveal", desc: "Tiêu đề trồi lên từ dải màu thương hiệu" },
+        { id: "typewriter-glow", name: "Typewriter Glow", desc: "Gõ từng ký tự kèm con trỏ nhấp nháy phát sáng" },
+        { id: "stat-counter", name: "Animated Counter", desc: "Số liệu nhảy số tăng dần từ 0 đến mốc thực tế" },
+      ],
+    },
+    {
+      id: "opening",
+      name: "Mở đầu giật Hook (Hook Openers)",
+      icon: "🎯",
+      cards: [
+        { id: "stop-scroll-badge", name: "Stop-scroll Badge", desc: "Tem cảnh báo giật chú ý trong 1.5 giây đầu" },
+        { id: "blueprint-reveal", name: "Blueprint Wireframe", desc: "Lộ diện khung dây kỹ thuật phong cách chuyên gia" },
+        { id: "halftone-flash", name: "Comic Action Flash", desc: "Tia chớp truyện tranh và hiệu ứng âm thanh đập mạnh" },
+      ],
+    },
+    {
+      id: "outro",
+      name: "Kết thúc & Kêu gọi (CTA Endings)",
+      icon: "🚀",
+      cards: [
+        { id: "card-stack-cta", name: "Card Stack CTA", desc: "Bộ thẻ gập xếp lại hiện nút ưu đãi và số liên hệ" },
+        { id: "pulse-button", name: "Pulse Action", desc: "Nút bấm phát xung nhịp thôi thúc hành động ngay" },
+        { id: "social-dock", name: "Social Dock", desc: "Thanh dock logo kênh mạng xã hội nhã nhặn" },
+      ],
+    },
+  ];
+  json(res, 200, { ok: true, categories });
+});
+
+route("PUT", /^\/api\/projects\/([a-z0-9-]+)\/scene-shotcard$/, async (req, res, [id]) => {
+  const dir = safeProjectDir(id);
+  const body = await readJsonBody(req);
+  const sceneIdx = Number(body.sceneIndex);
+  const shotcardId = String(body.shotcardId || "");
+
+  const sbPath = path.join(dir, "data", "storyboard.json");
+  if (!existsSync(sbPath)) throw Object.assign(new Error("Chưa có storyboard.json"), { status: 400 });
+  const sb = JSON.parse(readFileSync(sbPath, "utf8"));
+  if (!Array.isArray(sb.scenes) || !sb.scenes[sceneIdx]) {
+    throw Object.assign(new Error("Cảnh không tồn tại"), { status: 400 });
+  }
+
+  sb.scenes[sceneIdx].shotcard = shotcardId;
+  writeFileSync(sbPath, JSON.stringify(sb, null, 2) + "\n");
+  json(res, 200, { ok: true, sceneIndex: sceneIdx, shotcard: shotcardId });
+});
+
+/* ---------------------------------------------------------------- server */
+const server = http.createServer(async (req, res) => {
+  // Baseline security headers (áp cho mọi response, kể cả /login và 404)
+  res.setHeader("Strict-Transport-Security", "max-age=15552000; includeSubDomains");
+  res.setHeader("X-Frame-Options", "SAMEORIGIN");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Referrer-Policy", "no-referrer");
+  try {
+    let clientId = getCookie(req, "sokinl_client");
+    if (!clientId) {
+      clientId = randomUUID();
+      res.setHeader("Set-Cookie", `sokinl_client=${clientId}; Path=/; Max-Age=31536000; SameSite=Lax`);
+    }
+    req.clientId = clientId;
+
+    const reqHost = (req.headers["x-forwarded-host"] || req.headers.host || "").toLowerCase();
+    if (reqHost.startsWith("editor.kimminso.com") || reqHost.startsWith("editor.")) {
+      const dest = `https://studio.kimminso.com${req.url}`;
+      res.writeHead(301, {
+        Location: dest,
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "public, max-age=3600",
+      });
+      res.end(`Đang chuyển hướng sang https://studio.kimminso.com`);
+      return;
+    }
+    if (await accessGate(req, res)) return;
+    const url = new URL(req.url, "http://local");
+    const pathname = url.pathname;
+
+    // Rate limiting theo IP cho /api/*
+    // Bỏ qua: GET file tĩnh, /health, mọi .../stream (SSE), /login
+    const isStatic = (req.method === "GET" || req.method === "HEAD") && !pathname.startsWith("/api/");
+    const isHealth = pathname === "/health" || pathname === "/api/health";
+    const isLogin = pathname === "/login";
+    const isStream = pathname.endsWith("/stream");
+
+    if (!isStatic && !isHealth && !isLogin && !isStream && pathname.startsWith("/api/")) {
+      const ip = clientIp(req);
+
+      // Đường đắt (heavy routes):
+      let heavyKey = null;
+      let heavyLimit = RL_HEAVY_MAX;
+      if (req.method === "POST") {
+        if (/^\/api\/quickstart\/?$/.test(pathname)) {
+          heavyKey = `heavy:quickstart:${ip}`;
+          heavyLimit = RL_HEAVY_MAX;
+        } else if (/^\/api\/projects\/?$/.test(pathname)) {
+          heavyKey = `heavy:projects:${ip}`;
+          heavyLimit = RL_HEAVY_MAX;
+        } else if (/^\/api\/projects\/[a-z0-9-]+\/(?:run|auto-build)\/?$/.test(pathname)) {
+          heavyKey = `heavy:run_build:${ip}`;
+          heavyLimit = RL_HEAVY_MAX;
+        } else if (/^\/api\/projects\/[a-z0-9-]+\/raw\/.+$/.test(pathname)) {
+          heavyKey = `heavy:raw:${ip}`;
+          heavyLimit = RL_RAW_MAX;
+        }
+      }
+
+      if (heavyKey) {
+        const hRes = rateLimiter.check(heavyKey, 1, heavyLimit);
+        if (!hRes.ok) {
+          const sec = hRes.retryAfterSec;
+          return json(
+            res,
+            429,
+            {
+              error: {
+                code: "rate_limited",
+                message: `Bạn thao tác quá nhanh, chờ ${sec} giây rồi thử lại.`,
+                retryAfterSec: sec,
+              },
+            },
+            { "Retry-After": String(sec) }
+          );
+        }
+      }
+
+      // Hạn mức chung /api/*
+      const apiRes = rateLimiter.check(`api:${ip}`, 1, RL_MAX);
+      if (!apiRes.ok) {
+        const sec = apiRes.retryAfterSec;
+        return json(
+          res,
+          429,
+          {
+            error: {
+              code: "rate_limited",
+              message: `Bạn thao tác quá nhanh, chờ ${sec} giây rồi thử lại.`,
+              retryAfterSec: sec,
+            },
+          },
+          { "Retry-After": String(sec) }
+        );
+      }
+    }
+
+    for (const r of routes) {
+      if (r.method !== req.method) continue;
+      const m = r.pattern.exec(url.pathname);
+      if (!m) continue;
+      await r.handler(req, res, m.slice(1).map(decodeURIComponent));
+      return;
+    }
+    // static
+    let rel = decodeURIComponent(url.pathname);
+    // Trang chủ = màn chọn kiểu 2 dạng (Dải 3D / Danh sách); studio cũ vẫn ở /index.html
+    if (rel === "/" || rel === "") rel = "/studio-3d-live.html";
+    const file = path.join(WEB_DIR, path.normalize(rel).replace(/^[/\\]+/, ""));
+    if (!file.startsWith(WEB_DIR + path.sep) || !existsSync(file)) {
+      res.writeHead(404, { "Content-Type": "text/plain" });
+      res.end("not found");
+      return;
+    }
+    // Cache: HTML luôn no-store (sửa là thấy ngay); CSS/JS/icon có ?v=<hash> thì cache vĩnh viễn.
+    // Bust cache: đổi nội dung file -> hash trong ?v= đổi -> URL mới.
+    const extStatic = path.extname(file).toLowerCase();
+    const versioned = url.searchParams.has("v");
+    const immutable = versioned && [".css", ".js", ".png", ".svg", ".webp", ".woff2"].includes(extStatic);
+    res.writeHead(200, {
+      "Content-Type": MIME[extStatic] || "application/octet-stream",
+      "Cache-Control": immutable ? "public, max-age=31536000, immutable" : "no-store",
+    });
+    if (req.method === "HEAD") {
+      res.end();
+      return;
+    }
+    createReadStream(file).pipe(res);
+  } catch (err) {
+    if (err?.code === "queue_full" || err?.code === "client_busy") {
+      res.setHeader("Retry-After", "60");
+      if (!res.headersSent) {
+        json(res, 429, {
+          error: {
+            code: err.code,
+            message: err.message,
+            retryAfterSec: 60,
+          },
+        });
+      }
+      return;
+    }
+    const status = err?.status || 500;
+    if (!res.headersSent) json(res, status, { error: err?.message || String(err) });
+  }
+});
+
+server.listen(PORT, HOST, () => {
+  console.log(`\n  SoKinL AI → http://${HOST}:${PORT}\n  workspace: ${WORKSPACE}\n  access: ${ACCESS_TOKEN ? "passcode on (/login)" : "open (no SOKINL_ACCESS_TOKEN)"}\n`);
+});

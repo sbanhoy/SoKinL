@@ -1,0 +1,128 @@
+{
+  "engine": "vieneu",
+  "mode": "single-take",
+  "voice": "Thiền Tâm Đức",
+  "language": "vi",
+  "sampleRate": 48000,
+  "channels": 1,
+  "codec": "pcm_s16le",
+  "textFile": "data/audio-tts-text.txt",
+  "takeFile": "assets/audio/voice/take.wav",
+  "syllables": 1611,
+  "chars": 7310,
+  "segmentsVoiced": 9,
+  "expectedAudioSec": 523.05,
+  "audioSeconds": 527.07,
+  "syllablesPerSecond": 3.057,
+  "machineSeconds": 144.41,
+  "realtimeFactor": 0.274,
+  "modelLoadSeconds": 6.8,
+  "pronounceRules": 17,
+  "segments": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "syllables": 43,
+      "chars": 187,
+      "startChar": 0,
+      "endChar": 187,
+      "pronounceApplied": []
+    },
+    {
+      "id": "ch1",
+      "kind": "chapter",
+      "syllables": 206,
+      "chars": 917,
+      "startChar": 188,
+      "endChar": 1105,
+      "pronounceApplied": [
+        "Ethiopia -> Ê-ti-ô-pi-a x1"
+      ]
+    },
+    {
+      "id": "ch2",
+      "kind": "chapter",
+      "syllables": 212,
+      "chars": 947,
+      "startChar": 1106,
+      "endChar": 2053,
+      "pronounceApplied": [
+        "Ethiopia -> Ê-ti-ô-pi-a x1",
+        "Tanzania -> Tan-đa-ni-a x1",
+        "Gona -> Gô-na x1"
+      ]
+    },
+    {
+      "id": "ch3",
+      "kind": "chapter",
+      "syllables": 224,
+      "chars": 1013,
+      "startChar": 2054,
+      "endChar": 3067,
+      "pronounceApplied": [
+        "Wonderwerk -> Uôn-đơ-uốc x1",
+        "Dmanisi -> Đơ-ma-ni-xi x1",
+        "Kenya -> Kê-ni-a x1"
+      ]
+    },
+    {
+      "id": "ch4",
+      "kind": "chapter",
+      "syllables": 237,
+      "chars": 1095,
+      "startChar": 3068,
+      "endChar": 4163,
+      "pronounceApplied": [
+        "Neanderthal -> Nê-an-đơ-tan x2",
+        "Denisovan -> Đê-ni-xô-van x2"
+      ]
+    },
+    {
+      "id": "ch5",
+      "kind": "chapter",
+      "syllables": 222,
+      "chars": 1017,
+      "startChar": 4164,
+      "endChar": 5181,
+      "pronounceApplied": [
+        "Neanderthal -> Nê-an-đơ-tan x1",
+        "Ethiopia -> Ê-ti-ô-pi-a x1",
+        "Sulawesi -> Xu-la-uê-xi x1"
+      ]
+    },
+    {
+      "id": "ch6",
+      "kind": "chapter",
+      "syllables": 214,
+      "chars": 989,
+      "startChar": 5182,
+      "endChar": 6171,
+      "pronounceApplied": [
+        "Australia -> Ô-xtrây-li-a x1",
+        "Beringia -> Bê-rin-gi-a x1",
+        "Alaska -> A-lát-xca x1"
+      ]
+    },
+    {
+      "id": "ch7",
+      "kind": "chapter",
+      "syllables": 206,
+      "chars": 931,
+      "startChar": 6172,
+      "endChar": 7103,
+      "pronounceApplied": [
+        "Neanderthal -> Nê-an-đơ-tan x1"
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "syllables": 47,
+      "chars": 206,
+      "startChar": 7104,
+      "endChar": 7310,
+      "pronounceApplied": []
+    }
+  ],
+  "generatedAt": "2026-10-27T13:11:37+0700"
+}

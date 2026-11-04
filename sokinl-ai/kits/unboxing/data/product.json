@@ -1,0 +1,8 @@
+{
+  "sample": true,
+  "name": "SẢN PHẨM MẪU",
+  "price": "000.000đ",
+  "specs": ["thông số 1 (khách cung cấp)", "thông số 2 (khách cung cấp)", "thông số 3 (khách cung cấp)"],
+  "channel": "Zalo / Shopee / TikTok Shop",
+  "disclosure": "hình dàn dựng"
+}

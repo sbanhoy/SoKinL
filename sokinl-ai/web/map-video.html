@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Map video — kit bản đồ tuyến</title>
+<link rel="stylesheet" href="/simple.css">
+<style>
+  body{max-width:1040px;margin:0 auto;padding:32px 20px 80px;background:#0b0d10;color:#e8eef6;
+       font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+  h1{font-size:30px;letter-spacing:-.6px;margin:0 0 6px}
+  .sub{color:#4f6279;margin-bottom:26px;font-size:15px}
+  .grid{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:28px;align-items:start}
+  video{width:100%;border-radius:14px;border:1px solid #1e2732;background:#000;display:block}
+  .card{background:#10151c;border:1px solid #1c2531;border-radius:14px;padding:18px 20px;margin-bottom:16px}
+  .card h2{font-size:14px;letter-spacing:2px;color:#b7ff3b;margin:0 0 10px;text-transform:uppercase}
+  .kv{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;font-size:14px;color:#c8d4e2}
+  .kv b{color:#8798ab;font-weight:600}
+  code{background:#0a0e13;border:1px solid #1c2531;border-radius:6px;padding:2px 6px;font-size:13px;color:#cfe6a8}
+  pre{background:#0a0e13;border:1px solid #1c2531;border-radius:10px;padding:14px;overflow:auto;font-size:13px;color:#cfe6a8}
+  ul{margin:8px 0 0 18px;padding:0;color:#c8d4e2;font-size:14px;line-height:1.7}
+  .tag{display:inline-block;background:rgba(183,255,59,.12);color:#b7ff3b;border:1px solid rgba(183,255,59,.35);
+       border-radius:999px;padding:3px 11px;font-size:12px;letter-spacing:.6px;margin-right:6px}
+</style></head><body>
+<h1>Vị trí BĐS — kit bản đồ tuyến</h1>
+<div class="sub">Kit <b>property</b> trong studio: ảnh dự án → bản đồ thật → đường tới tiện ích kèm số phút/km · 720×1280 · 30fps · −14 LUFS</div>
+
+<div class="grid">
+  <div>
+    <video src="/media/property-vanquan.mp4" poster="/media/property-vanquan-poster.jpg"
+           controls loop muted playsinline></video>
+  </div>
+  <div>
+    <div class="card">
+      <h2>Bản demo</h2>
+      <div class="kv">
+        <b>Tuyến</b><span>Căn hộ Văn Quán → Ga metro · 0,89 km · 2 phút (OSRM thật)</span>
+        <b>Thời lượng</b><span>30,0s · 720×1280 · 30fps</span>
+        <b>Âm thanh</b><span>−14,13 LUFS · true peak −0,95</span>
+        <b>Dữ liệu</b><span>toạ độ ga thật (nội suy theo km tích luỹ), tuyến từ vector tile OSM</span>
+        <b>Hook</b><span>2 ảnh AI (ngoại thất + nội thất) + disclosure</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Chạy lại</h2>
+      <pre>node tools/map-video/build.mjs \
+  --config out/map-video/property-vanquan/project.json \
+  --audio out/map-video/property-vanquan/audio30.m4a</pre>
+      <div style="color:#8798ab;font-size:13px;margin-top:8px">
+        Dựng thử một đoạn: thêm <code>--from 330 --to 420 --no-encode</code>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Đã kiểm</h2>
+      <ul>
+        <li>5 vòng audit bằng vision, <span class="tag">khung bản đồ 8,5/10</span><span class="tag">khung kết 8,5/10</span></li>
+        <li>QC tự động: đúng thời lượng, không đoạn đen &gt; 0,4s, loudness đạt</li>
+        <li>Nhãn ga chống chồng 2 chiều; HUD nằm trên vùng an toàn TikTok/Reels</li>
+        <li>Tiêu đề kết lấy số liệu thật từ tuyến (không hard-code)</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Trong wizard</h2>
+      <ul>
+        <li><b>Đã có kit</b> trong studio: chọn <b>Vị trí BĐS</b> ở màn tạo project, đặt slug, chạy 3 bước
+            <code>route → render → encode</code>.</li>
+        <li>Sửa tuyến bằng <code>project.json</code> trong project (stations[].km là km tích luỹ thật).</li>
+        <li>Render ~8 phút/lần (1.080 frame PNG, ~800 MB — xoá <code>out/frames</code> sau khi giao nếu không cần).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Còn thiếu</h2>
+      <ul>
+        <li>Chỉ có bảng màu tối (dark-neon); nền giấy kem chưa làm</li>
+        <li>Chưa có bảng màu giấy kem (3/5 video bản đồ của đối thủ dùng nền sáng)</li>
+        <li>Hook là ảnh tĩnh đẩy máy; muốn có tàu chạy thì phải quay hoặc video AI</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</body></html>

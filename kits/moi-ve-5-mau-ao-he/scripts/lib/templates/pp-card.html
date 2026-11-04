@@ -1,0 +1,127 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        /* One product card (one bar). build-promo.mjs writes one copy per product with __ID__ / __INDEX__ filled in.
+           Text sits inside the universal safe box (x 80-900, y 360-1620); only decoration bleeds. */
+        #__ID__ { position: absolute; inset: 0; overflow: hidden; background: var(--card-bg); color: var(--card-fg); }
+        #__ID__ .ghost { position: absolute; left: 0; white-space: nowrap; font-family: var(--display); font-weight: 700; font-size: 400px; line-height: 1; text-transform: uppercase; color: var(--ghost); }
+        #__ID__ .ghost.top { top: 40px; }
+        #__ID__ .disc { position: absolute; left: 140px; top: 470px; width: 800px; height: 800px; border-radius: 50%; background: var(--disc); display: none; }
+        #__ID__ .tag { position: absolute; left: 80px; top: 380px; font-family: var(--sans); font-weight: 800; font-size: 40px; letter-spacing: 0.08em; color: var(--card-fg); display: none; }
+        #__ID__ .tag b { color: var(--card-ink); font-size: 44px; }
+        #__ID__ .spec { position: absolute; right: 180px; top: 390px; text-align: right; display: none; }
+        #__ID__ .spec .val { font-family: var(--display); font-weight: 700; font-size: 170px; line-height: 1; color: var(--card-ink); white-space: nowrap; }
+        #__ID__ .spec .unit { font-family: var(--sans); font-weight: 600; font-size: 32px; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 4px; }
+        #__ID__ .stage { position: absolute; left: 0; top: 560px; width: 1080px; height: 640px; }
+        #__ID__ .shadow { position: absolute; left: 190px; top: 560px; width: 700px; height: 60px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,0.5), transparent); }
+        #__ID__ .hero { position: absolute; left: 90px; top: 0; width: 900px; height: 600px; object-fit: contain; }
+        #__ID__ .frame { position: absolute; left: 110px; top: 0; width: 860px; height: 620px; overflow: hidden; clip-path: polygon(7% 0, 100% 0, 93% 100%, 0 100%); background: var(--surface); }
+        #__ID__ .frame img { width: 100%; height: 100%; object-fit: cover; }
+        #__ID__ .kicker { position: absolute; left: 80px; top: 1214px; width: 820px; font-family: var(--sans); font-weight: 800; font-size: 38px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--card-ink); white-space: nowrap; }
+        #__ID__ .name { position: absolute; left: 80px; top: 1272px; width: 820px; font-family: var(--sans); font-weight: 900; font-size: 124px; line-height: 1.02; letter-spacing: -0.02em; text-transform: uppercase; overflow: hidden; padding-bottom: 8px; }
+        #__ID__ .name span { display: block; white-space: nowrap; }
+        #__ID__ .price { position: absolute; left: 80px; top: 1500px; padding: 12px 30px 14px; background: var(--card-accent); color: var(--card-on-accent); font-family: var(--sans); font-weight: 800; font-size: 62px; letter-spacing: 0.02em; white-space: nowrap; }
+        #__ID__ .blocks i { position: absolute; background: var(--accent); display: block; }
+      </style>
+
+      <div id="__ID__" data-composition-id="__ID__" data-width="1080" data-height="1920">
+        <div class="ghost top" data-layout-ignore></div>
+        <div class="disc"></div>
+        <div class="tag"></div>
+        <div class="spec"><div class="val"></div><div class="unit"></div></div>
+        <div class="shadow"></div>
+        <div class="stage"></div>
+        <div class="kicker"></div>
+        <div class="name"></div>
+        <div class="price"></div>
+        <div class="blocks"></div>
+      </div>
+
+      <script>
+        (() => {
+          const root = document.getElementById("__ID__");
+          const q = (s) => root.querySelector(s);
+          const idx = Number("__INDEX__");
+          const all = PP.products();
+          const p = all[idx] || {};
+          const look = PP.look();
+          const night = look === "night-block";
+
+          // card colours: night-block = black card, accent chips; pastel-band = card colour cycles, text picked for contrast
+          const cardBg = night ? PP.cssVar("--bg") : PP.cardColors()[idx % 6];
+          const cardFg = night ? PP.cssVar("--fg") : PP.onColor(cardBg);
+          const accent = night ? PP.cssVar("--accent") : (PP.lum(cardBg) > 0.3 ? PP.cssVar("--accent") : "#ffffff");
+          const cardInk = night ? PP.cssVar("--accent") : PP.onColor(cardBg);
+          root.style.setProperty("--card-bg", cardBg);
+          root.style.setProperty("--card-fg", cardFg);
+          root.style.setProperty("--card-accent", accent);
+          root.style.setProperty("--card-on-accent", PP.onColor(accent));
+          root.style.setProperty("--card-ink", cardInk);
+          root.style.setProperty("--ghost", night ? "color-mix(in srgb, var(--accent) 24%, var(--bg))" : `color-mix(in srgb, ${cardFg} 9%, ${cardBg})`);
+          root.style.setProperty("--disc", night ? "transparent" : `color-mix(in srgb, ${cardFg} 12%, ${cardBg})`);
+
+          const word = String(p.ghost || p.name || "").toUpperCase();
+          const ghostText = `${word} · ${word} · ${word}`;
+          q(".ghost.top").textContent = ghostText;
+          q(".kicker").textContent = p.kicker || "";
+          q(".price").textContent = p.price || "";
+          if (!p.price) q(".price").style.display = "none";
+
+          const nameLines = (p.nameLines && p.nameLines.length ? p.nameLines : [p.name || ""]).slice(0, 2);
+          const nameEls = nameLines.map((t) => { const s = document.createElement("span"); s.textContent = t; q(".name").appendChild(s); return s; });
+          PP.fit(nameEls, { base: 124, min: 52, maxWidth: 770, weight: 900, texts: nameLines.map((t) => t.toUpperCase()) });
+          PP.fit(q(".kicker"), { base: 38, min: 22, maxWidth: 820, weight: 800 });
+
+          if (!night) { q(".disc").style.display = "block"; q(".tag").style.display = "block"; const b = document.createElement("b"); b.textContent = String(idx + 1).padStart(2, "0"); q(".tag").append(b, document.createTextNode(`/${String(all.length).padStart(2, "0")}`)); }
+          if (p.spec && p.spec.value) {
+            q(".spec").style.display = "block";
+            q(".spec .val").textContent = `${p.spec.value}${p.spec.suffix || ""}`;
+            q(".spec .unit").textContent = p.spec.unit || "";
+          }
+
+          // hero picture: a cut-out stands free on a floor shadow, a photo sits in a slanted frame
+          let hero;
+          if (p.imageKind === "photo") {
+            const f = document.createElement("div"); f.className = "frame"; q(".stage").appendChild(f);
+            hero = f; PP.img(f, p.image, "", p.name);
+            q(".shadow").style.display = "none";
+          } else {
+            hero = PP.img(q(".stage"), p.image, "hero", p.name);
+          }
+
+          const tl = gsap.timeline({ paused: true });
+          if (night) {   // six colour blocks cover the cut, then slide away in turn
+            const rects = [[0, 0, 1080, 420], [0, 420, 360, 440], [720, 360, 360, 560], [0, 1180, 300, 740], [780, 1100, 300, 820], [300, 1500, 480, 420]];
+            const blocks = rects.map(([x, y, w, h]) => {
+              const el = document.createElement("i");
+              el.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px;`;
+              q(".blocks").appendChild(el); return el;
+            });
+            // each block leaves through the nearest canvas edge (pixels, so it fully clears the frame)
+            rects.forEach(([x, y, w, h], i) => {
+              const d = { up: y + h + 10, down: 1920 - y + 10, left: x + w + 10, right: 1080 - x + 10 };
+              const dir = Object.keys(d).sort((m, n) => d[m] - d[n])[0];
+              const to = dir === "up" ? { y: -d.up } : dir === "down" ? { y: d.down } : dir === "left" ? { x: -d.left } : { x: d.right };
+              tl.to(blocks[i], { ...to, duration: 0.3, ease: "expo.inOut" }, 0.0 + i * 0.035);
+            });
+          }
+          tl.fromTo(q(".ghost.top"), { x: 0 }, { x: -520, duration: 2.1, ease: "none" }, 0);
+          if (!night) tl.fromTo(q(".disc"), { scale: 0 }, { scale: 1, duration: 0.5, ease: "back.out(1.4)", transformOrigin: "50% 50%" }, 0.05);
+          if (hero) tl.fromTo(hero, { x: night ? 360 : 0, y: night ? 0 : 140, rotation: night ? 5 : -4, opacity: 0, scale: 0.9 }, { x: 0, y: 0, rotation: 0, opacity: 1, scale: 1, duration: 0.75, ease: "expo.out", transformOrigin: "50% 60%" }, 0.12);
+          if (hero) tl.to(hero, { scale: 1.045, duration: 1.4, ease: "power1.out", transformOrigin: "50% 60%" }, 0.8);
+          tl.fromTo(q(".shadow"), { scaleX: 0.3, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.6, ease: "expo.out" }, 0.25);
+          tl.fromTo(q(".spec .val"), { scale: 1.7, opacity: 0, transformOrigin: "100% 50%" }, { scale: 1, opacity: 1, duration: 0.3, ease: "expo.out" }, 0.36)
+            .fromTo(q(".spec .unit"), { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0.5);
+          tl.fromTo(q(".tag"), { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 0.3);
+          tl.fromTo(q(".kicker"), { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.4);
+          nameEls.forEach((el, i) => tl.fromTo(el, nameEls.length > 1 ? { y: 50, opacity: 0 } : { yPercent: 110 }, nameEls.length > 1 ? { y: 0, opacity: 1, duration: 0.45, ease: "expo.out" } : { yPercent: 0, duration: 0.45, ease: "expo.out" }, 0.42 + i * 0.1));
+          tl.fromTo(q(".price"), { scale: 0, rotation: -6 }, { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2.2)", transformOrigin: "0% 50%" }, 0.7);
+          window.__timelines["__ID__"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

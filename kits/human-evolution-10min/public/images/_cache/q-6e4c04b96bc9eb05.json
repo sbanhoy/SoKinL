@@ -1,0 +1,54 @@
+{
+ "query": "African woodland ancient",
+ "at": "2026-10-27T06:05:43.353Z",
+ "candidates": [
+  {
+   "title": "File:2013 02 02 AMISOM Merca K (8543482451).jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:2013_02_02_AMISOM_Merca_K_(8543482451).jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/b/ba/2013_02_02_AMISOM_Merca_K_%288543482451%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/2013_02_02_AMISOM_Merca_K_%288543482451%29.jpg/1920px-2013_02_02_AMISOM_Merca_K_%288543482451%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbWidth": 1600,
+   "thumbHeight": 1068,
+   "width": 6944,
+   "height": 4634,
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "artist": "AMISOM Public Information",
+   "credit": "Flickr",
+   "_rank": 0
+  },
+  {
+   "title": "File:St Andrew's church Letheringsett Norfolk (3016333371).jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:St_Andrew%27s_church_Letheringsett_Norfolk_(3016333371).jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/0/0f/St_Andrew%27s_church_Letheringsett_Norfolk_%283016333371%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/St_Andrew%27s_church_Letheringsett_Norfolk_%283016333371%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbWidth": 1600,
+   "thumbHeight": 1066,
+   "width": 1599,
+   "height": 1065,
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "artist": "David from Colorado Springs, United States",
+   "credit": "St Andrew's church Letheringsett Norfolk",
+   "_rank": 1
+  },
+  {
+   "title": "File:Fires in Namibia (MODIS 2025-09-30).jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Fires_in_Namibia_(MODIS_2025-09-30).jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Fires_in_Namibia_%28MODIS_2025-09-30%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Fires_in_Namibia_%28MODIS_2025-09-30%29.jpg/1920px-Fires_in_Namibia_%28MODIS_2025-09-30%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbWidth": 1600,
+   "thumbHeight": 1259,
+   "width": 2041,
+   "height": 1606,
+   "license": "Public domain",
+   "licenseUrl": "https://en.wikipedia.org/wiki/Public_domain",
+   "artist": "MODIS Land Rapid Response Team, NASA GSFC",
+   "credit": "This image or video was catalogued by Goddard Space Flight Center of the United States National Aer…",
+   "_rank": 2
+  }
+ ]
+}

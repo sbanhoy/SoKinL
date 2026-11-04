@@ -1,0 +1,87 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        /* Full-length overlay: camera HUD (corners, REC dot, running timecode, scene label, 4-square beat meter)
+           and film grain. Scene cuts, beat grid and tone flips come from window.__SLOTS. */
+        #pi-hud { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+        #pi-hud .hud { position: absolute; inset: 0; color: var(--fg); font-family: var(--mono); font-size: 20px; letter-spacing: 0.08em; }
+        #pi-hud .hud[data-tone="accent"] { color: var(--on-accent); }
+        #pi-hud .hud[data-tone="invert"] { color: var(--bg); }
+        #pi-hud .hud[data-tone="photo"] { color: var(--photo-fg); }
+        #pi-hud .corner { position: absolute; width: 44px; height: 44px; border-color: currentColor; border-style: solid; border-width: 0; }
+        #pi-hud .tl { top: 40px; left: 40px; border-top-width: 3px; border-left-width: 3px; }
+        #pi-hud .tr { top: 40px; right: 40px; border-top-width: 3px; border-right-width: 3px; }
+        #pi-hud .bl { bottom: 40px; left: 40px; border-bottom-width: 3px; border-left-width: 3px; }
+        #pi-hud .br { bottom: 40px; right: 40px; border-bottom-width: 3px; border-right-width: 3px; }
+        #pi-hud .meta { position: absolute; display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+        #pi-hud .m-title { top: 52px; left: 104px; }
+        #pi-hud .m-tc { top: 52px; right: 104px; }
+        #pi-hud .m-scene { bottom: 52px; left: 104px; }
+        #pi-hud .m-beats { bottom: 56px; right: 104px; gap: 8px; }
+        #pi-hud .rec { display: block; width: 14px; height: 14px; border-radius: 50%; background: currentColor; }
+        #pi-hud .beat { display: block; width: 16px; height: 16px; border: 2px solid currentColor; }
+        #pi-hud .beat-fill { display: block; width: 100%; height: 100%; background: currentColor; opacity: 0; }
+        @keyframes pi-grain { 0%, 100% { transform: translate(0, 0); } 10% { transform: translate(-5%, -5%); } 20% { transform: translate(-10%, 5%); } 30% { transform: translate(5%, -10%); } 40% { transform: translate(-5%, 15%); } 50% { transform: translate(-10%, 5%); } 60% { transform: translate(15%, 0); } 70% { transform: translate(0, 10%); } 80% { transform: translate(-15%, 0); } 90% { transform: translate(10%, 5%); } }
+        #pi-hud .grain { position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; opacity: 0.09;
+          background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+          animation: pi-grain 0.5s steps(1) var(--grain-loops, 60); }
+      </style>
+
+      <div id="pi-hud" data-composition-id="pi-hud" data-width="1920" data-height="1080">
+        <div class="hud">
+          <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+          <div class="meta m-title"><span class="rec"></span><span class="title"></span></div>
+          <div class="meta m-tc">TC <span class="tc">00:00:00:00</span></div>
+          <div class="meta m-scene"><span class="scene"></span></div>
+          <div class="meta m-beats"><span class="beat"><span class="beat-fill"></span></span><span class="beat"><span class="beat-fill"></span></span><span class="beat"><span class="beat-fill"></span></span><span class="beat"><span class="beat-fill"></span></span></div>
+        </div>
+        <div class="grain" data-layout-ignore></div>
+      </div>
+
+      <script>
+        (() => {
+          const root = document.getElementById("pi-hud");
+          const q = (s) => root.querySelector(s);
+          const S = PI.slots();
+          const P = PI.profile();
+          const FPS = 30, D = S.duration || 30;
+          const pad = (n) => String(n).padStart(2, "0");
+          q(".title").textContent = P.hudTitle || (P.person?.name || "").toUpperCase();
+          root.style.setProperty("--grain-loops", String(Math.ceil(D / 0.5)));
+          const cuts = (S.scenes || []).filter((s) => s.label).map((s) => [s.start, s.label]);
+          const hud = q(".hud");
+
+          const tl = gsap.timeline({ paused: true });
+          const tcEl = q(".tc"), sceneEl = q(".scene"), clock = { t: 0 };
+          tl.to(clock, {
+            t: D, duration: D, ease: "none",
+            onUpdate: () => {
+              const f = Math.floor(clock.t * FPS + 1e-6);
+              tcEl.textContent = `00:00:${pad(Math.floor(f / FPS))}:${pad(f % FPS)}`;
+              let label = cuts[0]?.[1] || "";
+              for (const [at, l] of cuts) if (clock.t >= at - 1e-6) label = l;
+              sceneEl.textContent = label;
+            },
+          }, 0);
+          // tone flips (light/accent stat beats, photo slides) keep the HUD legible on every background
+          tl.set(hud, { attr: { "data-tone": "canvas" } }, 0);
+          for (const [at, tone] of S.tones || []) tl.set(hud, { attr: { "data-tone": tone } }, at);
+          // beat meter: one square lights per beat
+          const fills = Array.from(root.querySelectorAll(".beat-fill"));
+          const beat0 = S.beat0 ?? 0, beatLen = S.beatLen || 0.5;
+          for (let b = 0, t = beat0; t < D - 0.05; b++, t = beat0 + b * beatLen) {
+            if (t < 0) continue;
+            tl.set(fills[b % 4], { opacity: 1 }, t);
+            tl.to(fills[b % 4], { opacity: 0.15, duration: Math.min(0.4, beatLen * 0.8), ease: "power2.out" }, t + 0.01);
+          }
+          tl.fromTo(q(".rec"), { opacity: 1 }, { opacity: 0.2, duration: 1, ease: "steps(1)", repeat: Math.max(0, Math.floor(D / 2) - 1) }, 0);
+          tl.to(root.querySelectorAll(".meta, .corner"), { opacity: 0, duration: 0.6, ease: "power2.in" }, Math.max(0, D - 1.4));
+          window.__timelines["pi-hud"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

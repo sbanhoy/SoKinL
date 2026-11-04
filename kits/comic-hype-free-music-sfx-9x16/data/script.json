@@ -1,0 +1,66 @@
+{
+  "title": "9 kho nhạc & SFX miễn phí (comic hype 9:16)",
+  "source": "agentvid-kits-2026-10/FACTS-free-music-sfx.md — bài tổng hợp của chủ dự án 2026-10-22 (9 nguồn: 5 kho nhạc + 4 kho SFX; license kiểm tra 2026-10-22)",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Thanh Bình",
+    "tempo": 1
+  },
+  "align": "auto",
+  "language": "vi",
+  "scenes": [
+    {
+      "id": "s01-cover",
+      "lines": [
+        { "text": "Chín kho nhạc, hiệu ứng miễn phí!" },
+        { "text": "Dành cho người làm video ngắn!" }
+      ]
+    },
+    {
+      "id": "s02-stats",
+      "lines": [
+        { "text": "Chín nguồn, chia làm hai nhóm." },
+        { "text": "Năm kho nhạc, bốn kho hiệu ứng." }
+      ]
+    },
+    {
+      "id": "s03-music",
+      "lines": [
+        { "text": "Siêu năng lực một: năm kho nhạc nền." },
+        { "text": "Pixabay, YouTube Audio Library, Mixkit, Jamendo, Bensound." },
+        { "text": "Nghe thử rồi tải về." }
+      ]
+    },
+    {
+      "id": "s04-sfx",
+      "lines": [
+        { "text": "Siêu năng lực hai: bốn kho hiệu ứng." },
+        { "text": "Mixkit, BigSoundBank, 99Sounds, Freesound." },
+        { "text": "Cần tiếng gì, tìm tiếng đó." }
+      ]
+    },
+    {
+      "id": "s05-statement",
+      "lines": [
+        { "text": "Hết mò!" },
+        { "text": "Miễn phí, nhưng nhớ đọc giấy phép từng bài." }
+      ]
+    },
+    {
+      "id": "s06-check",
+      "lines": [
+        { "text": "Trước khi xuất: kiểm giấy phép." },
+        { "text": "Mỗi nơi một điều kiện. Ghi credit nếu cần." },
+        { "text": "Chạy quảng cáo trả phí? Xem lại giấy phép." }
+      ]
+    },
+    {
+      "id": "s07-outro",
+      "outro": true,
+      "lines": [
+        { "text": "Lưu lại để dùng." },
+        { "text": "Ebook tổng hợp ở bài viết của team." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+#!/usr/bin/env node
+// map-video — dựng video bản đồ tuyến (9:16) từ danh sách ga/điểm dừng.
+// Dùng: node tools/map-video/build.mjs --config <project.json> [--frames-only] [--from 0 --to 1080]
+//       node tools/map-video/build.mjs --config ... --qc
+import { readFileSync, writeFileSync, mkdirSync, existsSync, symlinkSync, copyFileSync, rmSync } from "node:fs";
+import { execFileSync, spawnSync } from "node:child_process";
+import path from "node:path";
+import os from "node:os";
+
+const HERE = path.dirname(decodeURIComponent(new URL(import.meta.url).pathname));
+const args = process.argv.slice(2);
+const arg = (k, d) => { const i = args.indexOf("--" + k); return i >= 0 ? args[i + 1] : d; };
+const flag = (k) => args.includes("--" + k);
+
+const cfgPath = arg("config");
+if (!cfgPath) { console.error("thiếu --config"); process.exit(2); }
+const CFG = JSON.parse(readFileSync(cfgPath, "utf8"));
+const ROOT = path.resolve(path.dirname(cfgPath));
+const OUT = path.resolve(arg("out", path.join(HERE, "..", "..", "out", "map-video", CFG.id)));
+const WORK = path.join(OUT, "work");
+const FRAMES = path.join(OUT, "frames");
+mkdirSync(WORK, { recursive: true });
+mkdirSync(FRAMES, { recursive: true });
+
+const log = (...a) => console.log("[map-video]", ...a);
+const hav = (a, b) => Math.hypot((b[0] - a[0]) * Math.cos((a[1] * Math.PI) / 180), b[1] - a[1]) * 111.32;
+const cumDist = (L) => { const c = [0]; for (let i = 1; i < L.length; i++) c.push(c[i - 1] + hav(L[i - 1], L[i])); return c; };
+const r5 = (n) => Math.round(n * 1e5) / 1e5;
+
+/* ---------- 1. tuyến ---------- */
+async function buildRoute() {
+  const R = CFG.route;
+  let line;
+  if (R.line) line = R.line;
+  else if (R.waypoints) {
+    const q = R.waypoints.map((p) => `${p[0]},${p[1]}`).join(";");
+    const prof = R.profile || "driving";
+    const url = `https://router.project-osrm.org/route/v1/${prof}/${q}?overview=full&geometries=geojson&steps=false`;
+    const r = await fetch(url, { headers: { "User-Agent": "map-video/1.0" } });
+    if (!r.ok) throw new Error("OSRM " + r.status);
+    const d = await r.json();
+    line = d.routes[0].geometry.coordinates;
+  } else if (R.corridor) {
+    line = R.corridor; // đã dựng sẵn (xa lộ/tuyến cố định)
+  } else throw new Error("route cần line | waypoints | corridor");
+
+  const cum = cumDist(line);
+  const total = cum[cum.length - 1];
+  const at = (km) => {
+    for (let i = 1; i < cum.length; i++) if (cum[i] >= km) {
+      const f = (km - cum[i - 1]) / (cum[i] - cum[i - 1] || 1), a = line[i - 1], b = line[i];
+      return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+    }
+    return line[line.length - 1];
+  };
+
+  let stations = CFG.stations || [];
+  if (stations.length && stations[0].km === undefined) {
+    // chia đều theo km nếu không khai báo
+    stations = stations.map((s, i) => ({ ...s, km: (i / (stations.length - 1)) * total }));
+  }
+  stations = stations.map((s) => ({ ...s, coord: s.coord || at(s.km), km: +s.km }));
+  if (!stations.length) log("không khai báo ga — HUD chỉ hiện km/phút");
+  log(`tuyến ${total.toFixed(2)} km · ${line.length} điểm · ${stations.length} ga`);
+  return { line: line.map((p) => [r5(p[0]), r5(p[1])]), stations, km: +total.toFixed(2) };
+}
+
+/* ---------- 2. trang ---------- */
+function writePage(D) {
+  if (CFG.hook?.image) {
+    const src = path.resolve(ROOT, CFG.hook.image);
+    copyFileSync(src, path.join(WORK, path.basename(src)));
+    CFG.hook.image = path.basename(src);
+  }
+  if (Array.isArray(CFG.photos)) {
+    for (const ph of CFG.photos) {
+      const src = path.resolve(ROOT, ph.image);
+      copyFileSync(src, path.join(WORK, path.basename(src)));
+      ph.image = path.basename(src);
+    }
+  }
+  const data = { line: D.line, stations: D.stations, km: D.km };
+  writeFileSync(path.join(WORK, "data.js"), "window.__DATA=" + JSON.stringify(data) + ";");
+  const cfg = { ...CFG, credit: CFG.credit || "Bản đồ © OpenStreetMap contributors" };
+  writeFileSync(path.join(WORK, "cfg.js"), "window.__CFG=" + JSON.stringify(cfg) + ";");
+
+  const tpl = readFileSync(path.join(HERE, "template.html"), "utf8")
+    .replace('<script src="data.js"></script>', '<script src="cfg.js"></script>\n<script src="data.js"></script>');
+  writeFileSync(path.join(WORK, "page.html"), tpl);
+
+  const link = (f, to) => { const p = path.join(WORK, to || f); if (!existsSync(p)) symlinkSync(path.join(HERE, f), p); };
+  ["maplibre-gl.js", "maplibre-gl.css", "manrope.css"].forEach((f) => link(f));
+  for (const f of ["manrope-600-latin.woff2", "manrope-600-vietnamese.woff2", "manrope-800-latin.woff2", "manrope-800-vietnamese.woff2"]) link(f);
+  mkdirSync(path.join(WORK, "presets"), { recursive: true });
+  if (!existsSync(path.join(WORK, "presets", "style-dark.js"))) symlinkSync(path.join(HERE, "presets", "style-dark.js"), path.join(WORK, "presets", "style-dark.js"));
+
+}
+
+/* ---------- 3. frame ---------- */
+function renderFrames(from, to) {
+  const page = "file://" + path.join(WORK, "page.html");
+  const a = [path.join(HERE, "render-frames.mjs"), page, FRAMES,
+    String(CFG.fps || 30), String(CFG.duration), "720", "1280",
+    String(from), String(to || (CFG.fps || 30) * CFG.duration)];
+  log("render frame", from, "→", a[a.length - 1]);
+  execFileSync(process.execPath, a, { stdio: "inherit" });
+}
+
+/* ---------- 4. encode ---------- */
+function encode(audio) {
+  const mp4 = path.join(OUT, `${CFG.id}.mp4`);
+  const a = ["-y", "-framerate", String(CFG.fps || 30), "-i", path.join(FRAMES, "f_%04d.png")];
+  if (audio) a.push("-i", audio);
+  a.push("-c:v", "libx264", "-preset", "medium", "-crf", String(CFG.crf || 18),
+    "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", mp4);
+  if (!audio) a.splice(a.indexOf("-c:a"), 4);
+  execFileSync("ffmpeg", a, { stdio: "inherit" });
+  log("mp4:", mp4);
+  return mp4;
+}
+
+/* ---------- 5. qc ---------- */
+function qc(mp4) {
+  const probe = JSON.parse(execFileSync("ffprobe", ["-v", "error", "-show_entries",
+    "format=duration,size,bit_rate:stream=codec_name,width,height,r_frame_rate", "-of", "json", mp4]).toString());
+  const dur = +probe.format.duration;
+  const v = probe.streams.find((s) => s.codec_name === "h264");
+  const loud = spawnSync("ffmpeg", ["-hide_banner", "-nostats", "-i", mp4,
+    "-af", "loudnorm=print_format=json", "-f", "null", "-"], { encoding: "utf8" }).stderr || "";
+  const m = /"input_i"\s*:\s*"([-\d.]+)"/.exec(loud);
+  const tp = /"input_tp"\s*:\s*"([-\d.]+)"/.exec(loud);
+  const black = spawnSync("ffmpeg", ["-hide_banner", "-nostats", "-i", mp4, "-vf",
+    "blackdetect=d=0.4:pix_th=0.06", "-f", "null", "-"], { encoding: "utf8" }).stderr || "";
+  const blacks = (black.match(/black_start/g) || []).length;
+  const report = {
+    file: path.basename(mp4), duration: +dur.toFixed(2), w: v.width, h: v.height,
+    fps: v.r_frame_rate, bitrate: +(+probe.format.bit_rate / 1e6).toFixed(2),
+    lufs: m ? +m[1] : null, truePeak: tp ? +tp[1] : null, blackSegments: blacks,
+    durationOk: Math.abs(dur - CFG.duration) < 0.15,
+    loudOk: m ? Math.abs(+m[1] + 14) <= 1.0 : false,
+  };
+  writeFileSync(path.join(OUT, "qc.json"), JSON.stringify(report, null, 1));
+  log("QC", JSON.stringify(report));
+  return report;
+}
+
+/* ---------- run ---------- */
+const D = await buildRoute();
+writePage(D);
+if (!flag("no-render")) renderFrames(+arg("from", 0), arg("to") ? +arg("to") : undefined);
+const audio = arg("audio") ? path.resolve(ROOT, arg("audio")) : null;
+const mp4 = (flag("no-render") || flag("no-encode")) ? path.join(OUT, `${CFG.id}.mp4`) : encode(audio);
+if ((!flag("no-render") && !flag("no-encode")) || flag("qc")) qc(mp4);

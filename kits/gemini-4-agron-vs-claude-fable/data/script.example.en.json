@@ -1,0 +1,175 @@
+{
+ "title": "Why a small model classifies faster and cheaper than a big chatbot",
+ "source": "Worked example for the workflow. Numbers in the sample video are ILLUSTRATIVE (see data/facts.md); replace them with your own measurements and sources.",
+ "voice": {
+  "engine": "gemini",
+  "voice": "Puck",
+  "model": "gemini-3.8-flash-tts",
+  "tempo": 1.0
+ },
+ "align": "auto",
+ "scenes": [
+  {
+   "id": "s01-hook",
+   "lines": [
+    {
+     "text": "An email just landed. Is it urgent?"
+    },
+    {
+     "text": "Ask a big chatbot and it takes 2 seconds and costs money."
+    },
+    {
+     "text": "A small model does it in 40 milliseconds."
+    }
+   ]
+  },
+  {
+   "id": "s02-old",
+   "lines": [
+    {
+     "text": "Until now everyone called the big chatbot directly."
+    },
+    {
+     "text": "It reads the whole email, writes a paragraph, and only then decides."
+    },
+    {
+     "text": "Slow, expensive, and sometimes it rambles."
+    }
+   ]
+  },
+  {
+   "id": "s03-secret",
+   "lines": [
+    {
+     "text": "The secret is that the small model writes nothing."
+    },
+    {
+     "text": "Email goes in, two numbers come out."
+    },
+    {
+     "text": "Urgent 90%, not urgent 10%."
+    }
+   ]
+  },
+  {
+   "id": "s04-run",
+   "lines": [
+    {
+     "text": "And it runs exactly once."
+    },
+    {
+     "text": "One run, one number, no sentence to write."
+    }
+   ]
+  },
+  {
+   "id": "s04b-id",
+   "lines": [
+    {
+     "text": "Each email has an ID: date, kind, number."
+    }
+   ]
+  },
+  {
+   "id": "s05-compare",
+   "lines": [
+    {
+     "text": "The big chatbot is a brilliant secretary who likes to talk."
+    },
+    {
+     "text": "The small model is a scale: put something on it and you know the weight."
+    },
+    {
+     "text": "Each one is good at a different job."
+    }
+   ]
+  },
+  {
+   "id": "s06-numbers",
+   "lines": [
+    {
+     "text": "I tested it on 500 emails."
+    },
+    {
+     "text": "The small model takes about 40 milliseconds per email."
+    },
+    {
+     "text": "The big chatbot takes over 2 seconds, about 50 times slower."
+    }
+   ]
+  },
+  {
+   "id": "s07-proof",
+   "lines": [
+    {
+     "text": "Here is my test table."
+    },
+    {
+     "text": "The first row is the small model, the second is the big chatbot."
+    }
+   ]
+  },
+  {
+   "id": "s08-limit",
+   "lines": [
+    {
+     "text": "So is the small model smarter than the chatbot?"
+    },
+    {
+     "text": "No."
+    },
+    {
+     "text": "It is good at exactly one job, and it does that job very fast."
+    }
+   ]
+  },
+  {
+   "id": "s09-meme",
+   "lines": [
+    {
+     "text": "So don't use a sledgehammer to crack a nut."
+    }
+   ]
+  },
+  {
+   "id": "s10-apply",
+   "lines": [
+    {
+     "text": "Using it is simple."
+    },
+    {
+     "text": "Email in, the small model scores it."
+    },
+    {
+     "text": "Low score, done."
+    },
+    {
+     "text": "Middle score, then ask the big chatbot."
+    }
+   ]
+  },
+  {
+   "id": "s11-tip",
+   "lines": [
+    {
+     "text": "My tip: call the big chatbot only when the small model is unsure."
+    },
+    {
+     "text": "For the rest, one number is enough."
+    }
+   ]
+  },
+  {
+   "id": "s12-outro",
+   "lines": [
+    {
+     "text": "Which of your jobs needs just one number?"
+    },
+    {
+     "text": "Tell me in the comments."
+    }
+   ],
+   "outro": true
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+  "mode": "auto-draft",
+  "selected_kit": "comic",
+  "engine": "cloud-llm",
+  "editorial_core": {
+    "target_audience": "Người dùng máy in 3D",
+    "pain_or_curiosity": "In PETG tốc độ cao hay bị kéo sợi và lỗi",
+    "core_message": "Nhựa PETG 300mm/s chuẩn xác, không kéo sợi, giá tốt"
+  },
+  "selected_hook": "In PETG tốc độ cao hay bị kéo sợi.",
+  "word_rate_status": "passed (<= 12 words/scene, 2.5–3 wps)",
+  "text_overflow_status": "passed (<= 7 words, < 40 chars/scene)",
+  "note": "Bản nháp có giải thích khoa học từ LLM (cloud-llm), hook 3 góc, tách voiceover vs on_screen_text."
+}

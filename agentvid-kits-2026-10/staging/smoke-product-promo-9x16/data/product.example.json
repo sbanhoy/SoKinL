@@ -1,0 +1,76 @@
+{
+  "_doc": "One product promo = this file + the pictures it names under assets/. Copy it to data/product.json and fill it (node scripts/extract-products.mjs <product-url...> writes a draft: data/product.draft.json). Every field and limit: references/product-schema.md. Then: node scripts/build-promo.mjs",
+  "language": "vi",
+  "style": "night-block",
+  "accent": "#E66624",
+  "music": "drive",
+  "shop": {
+    "name": "Run Base",
+    "logo": "assets/shop/logo-light.png",
+    "logoOnLight": "assets/shop/logo-dark.png",
+    "tagline": "Shoes & Sportwear"
+  },
+  "products": [
+    {
+      "kicker": "Giày chạy bộ",
+      "name": "Runner One",
+      "ghost": "RUNNER",
+      "price": "1.290.000đ",
+      "spec": {
+        "value": "236",
+        "suffix": "g",
+        "unit": "mỗi chiếc"
+      },
+      "image": "assets/products/runner-one-1-cut.png",
+      "imageKind": "cutout",
+      "photos": [
+        "assets/products/runner-one-2-cut.png"
+      ]
+    },
+    {
+      "kicker": "Giày chạy bộ",
+      "name": "Trail Max",
+      "ghost": "TRAIL",
+      "price": "1.490.000đ",
+      "image": "assets/products/trail-max-1-cut.png",
+      "imageKind": "cutout",
+      "photos": [
+        "assets/products/trail-max-2-cut.png"
+      ]
+    },
+    {
+      "kicker": "Phụ kiện",
+      "name": "Tất chạy bộ",
+      "ghost": "SOCKS",
+      "price": "149.000đ",
+      "image": "assets/products/socks-1.jpg",
+      "imageKind": "photo"
+    }
+  ],
+  "slam": {
+    "words": [
+      "Bứt",
+      "mỗi",
+      "bước",
+      "chạy"
+    ]
+  },
+  "grid": {
+    "title": "Chọn đôi của bạn",
+    "highlight": "của bạn",
+    "pick": 2
+  },
+  "outro": {
+    "line": "Chạy cùng Run Base",
+    "highlight": "Run Base",
+    "chips": [
+      "Hà Nội",
+      "TP.HCM"
+    ],
+    "contact": {
+      "label": "Ghé cửa hàng gần bạn",
+      "value": "0900 000 000",
+      "sub": "Hotline đặt hàng"
+    }
+  }
+}

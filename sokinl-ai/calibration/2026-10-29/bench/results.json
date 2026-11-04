@@ -1,0 +1,628 @@
+{
+  "generatedAt": "2026-10-29T03:42:51.974Z",
+  "results": [
+    {
+      "id": "d1",
+      "label": "So sánh sạc GaN 65W vs 20W",
+      "prompt": "So sánh củ sạc nhanh GaN 65W 3 cổng giá 350k và sạc thường 20W 1 cổng giá 180k khi đi công tác",
+      "route": {
+        "request": "So sánh củ sạc nhanh GaN 65W 3 cổng giá 350k và sạc thường 20W 1 cổng giá 180k khi đi công tác",
+        "mode": "option-compare",
+        "selected_kit": "option-compare",
+        "reason": "Khớp mục tiêu So sánh lựa chọn, sử dụng kit Option compare (9:16 CRT HUD, không cần ảnh).",
+        "intent": "comparison",
+        "app": "sokinl-ai",
+        "kit": "option-compare",
+        "style": "crt-signal-hud",
+        "styleWhy": "kit option-compare Basic chỉ có một look CRT signal",
+        "runtime": 48,
+        "aspect": "9:16",
+        "language": "vi",
+        "voice": "Hải Đăng",
+        "music": "bed 116 BPM bundled, xếp theo beat grid (arrange-music)",
+        "confidence": 92,
+        "ambiguous": false,
+        "scores": {
+          "option-compare": 92
+        },
+        "reasons": [
+          "Khớp mục tiêu So sánh lựa chọn, sử dụng kit Option compare (9:16 CRT HUD, không cần ảnh).",
+          "kit option-compare Basic chỉ có một look CRT signal"
+        ],
+        "missing": [
+          "3–4 lựa chọn thật sự dễ lẫn + 1 nguồn cho mỗi định nghĩa",
+          "facts.md: điều kiện riêng của từng option, option cuối là 'chỉ khi…'"
+        ],
+        "nextActions": [
+          "Tạo project Option compare",
+          "Viết facts + script + storyboard",
+          "Gate A/B → Render"
+        ],
+        "label": "🆚 Option compare",
+        "ask": null,
+        "prefilter": {
+          "passed": [
+            "tech",
+            "comic",
+            "option-compare",
+            "explainer",
+            "english-learning"
+          ],
+          "rejected": {
+            "farm": "Kit yêu cầu ảnh sản phẩm/ảnh chân dung nhưng người dùng chưa cung cấp ảnh",
+            "product-promo": "Kit yêu cầu ảnh sản phẩm/ảnh chân dung nhưng người dùng chưa cung cấp ảnh",
+            "profile-intro": "Không khớp tỷ lệ khung hình 9:16 (kit yêu cầu 16:9)"
+          }
+        }
+      },
+      "specs": [
+        {
+          "raw": "350k",
+          "value": 350,
+          "unit": "k",
+          "kind": "price"
+        },
+        {
+          "raw": "180k",
+          "value": 180,
+          "unit": "k",
+          "kind": "price"
+        },
+        {
+          "raw": "65W",
+          "value": 65,
+          "unit": "w",
+          "kind": "measure"
+        },
+        {
+          "raw": "20W",
+          "value": 20,
+          "unit": "w",
+          "kind": "measure"
+        }
+      ],
+      "ok": true,
+      "elapsedSec": 67.5,
+      "usedLlm": true,
+      "engine": "ollama-llm",
+      "title": "Sạc 65W vs 20W đi công tác",
+      "voice": {
+        "engine": "vieneu",
+        "voice": "Hải Đăng"
+      },
+      "scenes": [
+        {
+          "id": "s01",
+          "voiceover": "Đi công tác, bạn không muốn mang thêm máy sạc nào nữa.",
+          "on_screen_text": "Sạc gọn khi đi xa",
+          "words": 12
+        },
+        {
+          "id": "s02",
+          "voiceover": "GaN sáu mươi lăm oát ba cổng, giá ba trăm năm mươi nghìn đồng",
+          "on_screen_text": "Giá 350K",
+          "words": 14
+        },
+        {
+          "id": "s03",
+          "voiceover": "Sạc thường hai mươi oát, giá một trăm tám mươi nghìn đồng",
+          "on_screen_text": "Giá 180K",
+          "words": 12
+        },
+        {
+          "id": "s04",
+          "voiceover": "Đi xa thì nên chọn sáu mươi lăm oát này. Lưu lại để dùng lần",
+          "on_screen_text": "Check trước khi đi",
+          "words": 15
+        }
+      ],
+      "storyboardTypes": [
+        "s01:stack",
+        "s02:option",
+        "s03:option",
+        "s04:pick"
+      ],
+      "metrics": {
+        "totalWords": 53,
+        "avgWordsPerScene": 13.3,
+        "specsTotal": 4,
+        "specsKept": 4,
+        "specsKeptRaw": [
+          "350k",
+          "180k",
+          "65W",
+          "20W"
+        ],
+        "specsMissing": [],
+        "fabricated": []
+      }
+    },
+    {
+      "id": "d2",
+      "label": "Bán nhựa in 3D PETG",
+      "prompt": "Cuộn nhựa in 3D PETG tốc độ cao 300mm/s trọng lượng 1kg sai số 0.02mm không kéo sợi, giá 280k một cuộn",
+      "route": {
+        "request": "Cuộn nhựa in 3D PETG tốc độ cao 300mm/s trọng lượng 1kg sai số 0.02mm không kéo sợi, giá 280k một cuộn",
+        "mode": "comic",
+        "selected_kit": "comic",
+        "reason": "Mục tiêu Bán hàng nhưng không tải lên ảnh sản phẩm: tự động khóa kit Farm/Product promo, chuyển sang kit Comic hype/Tech brief dạng chuyển động chữ để không lỗi render. Lý do khóa: Kit yêu cầu ảnh sản phẩm/ảnh chân dung nhưng người dùng chưa cung cấp ảnh.",
+        "intent": "sales",
+        "app": "sokinl-ai",
+        "kit": "comic",
+        "style": "comic-halftone",
+        "styleWhy": "kit comic hype chỉ có một look halftone",
+        "runtime": 35,
+        "aspect": "9:16",
+        "language": "vi",
+        "voice": "Thanh Bình",
+        "music": "CC0 hip-hop 110 BPM + 9 SFX (app tự chép bộ CC0)",
+        "confidence": 80,
+        "ambiguous": false,
+        "scores": {
+          "comic": 80
+        },
+        "reasons": [
+          "Mục tiêu Bán hàng nhưng không tải lên ảnh sản phẩm: tự động khóa kit Farm/Product promo, chuyển sang kit Comic hype/Tech brief dạng chuyển động chữ để không lỗi render. Lý do khóa: Kit yêu cầu ảnh sản phẩm/ảnh chân dung nhưng người dùng chưa cung cấp ảnh.",
+          "kit comic hype chỉ có một look halftone"
+        ],
+        "missing": [
+          "chủ thể + 3–5 ý 'power' (tính năng/kho tài nguyên) cần hype",
+          "ảnh chụp sản phẩm/tính năng công khai (nếu có) + nguồn cho mọi con số"
+        ],
+        "nextActions": [
+          "Tạo project Comic",
+          "Viết data/script.json + storyboard.json (+ music-arrangement.json)",
+          "Gate A/B → Render"
+        ],
+        "label": "🦸 Comic hype",
+        "ask": null,
+        "prefilter": {
+          "passed": [
+            "tech",
+            "comic",
+            "option-compare",
+            "explainer",
+            "english-learning"
+          ],
+          "rejected": {
+            "farm": "Kit yêu cầu ảnh sản phẩm/ảnh chân dung nhưng người dùng chưa cung cấp ảnh",
+            "product-promo": "Kit yêu cầu ảnh sản phẩm/ảnh chân dung nhưng người dùng chưa cung cấp ảnh",
+            "profile-intro": "Không khớp tỷ lệ khung hình 9:16 (kit yêu cầu 16:9)"
+          }
+        }
+      },
+      "specs": [
+        {
+          "raw": "280k",
+          "value": 280,
+          "unit": "k",
+          "kind": "price"
+        },
+        {
+          "raw": "300mm/s",
+          "value": 300,
+          "unit": "mm/s",
+          "kind": "measure"
+        },
+        {
+          "raw": "1kg",
+          "value": 1,
+          "unit": "kg",
+          "kind": "measure"
+        },
+        {
+          "raw": "0.02mm",
+          "value": 0.02,
+          "unit": "mm",
+          "kind": "measure"
+        }
+      ],
+      "ok": true,
+      "elapsedSec": 41.2,
+      "usedLlm": true,
+      "engine": "ollama-llm",
+      "title": "PETG 300mm/s Không Lỗi",
+      "voice": {
+        "engine": "vieneu",
+        "voice": "Thanh Bình"
+      },
+      "scenes": [
+        {
+          "id": "s01",
+          "voiceover": "In PETG 3D mà cứ bị kéo sợi, tốn cả cuộn.",
+          "on_screen_text": "Đứt sợi? Tốn tiền vô ích",
+          "words": 11
+        },
+        {
+          "id": "s02",
+          "voiceover": "PETG ba trăm mi-li-mét trên giây giúp tốc độ nhanh, giảm thời gian chờ in.",
+          "on_screen_text": "Tốc độ 300mm/s: In siêu nhanh",
+          "words": 15
+        },
+        {
+          "id": "s03",
+          "voiceover": "Sai số không phẩy không hai mi-li-mét đảm bảo lớp nhựa ép khít, không bong.",
+          "on_screen_text": "Sai số 0.02mm: Độ khít hoàn hảo",
+          "words": 15
+        },
+        {
+          "id": "s04",
+          "voiceover": "Một kilogam nhựa chất lượng, chỉ hai trăm tám mươi nghìn đồng cho cả cuộn",
+          "on_screen_text": "Giá 280K",
+          "words": 15
+        },
+        {
+          "id": "s05",
+          "voiceover": "Đặt ngay PETG ba trăm mi-li-mét trên giây trước khi khổ nhựa bị hết.",
+          "on_screen_text": "Nhấn mua ngay giờ này",
+          "words": 14
+        }
+      ],
+      "storyboardTypes": [
+        "s01:hook",
+        "s02:label",
+        "s03:tips",
+        "s04:tips",
+        "s05:offer"
+      ],
+      "metrics": {
+        "totalWords": 70,
+        "avgWordsPerScene": 14,
+        "specsTotal": 4,
+        "specsKept": 4,
+        "specsKeptRaw": [
+          "280k",
+          "300mm/s",
+          "1kg",
+          "0.02mm"
+        ],
+        "specsMissing": [],
+        "fabricated": []
+      }
+    },
+    {
+      "id": "d3",
+      "label": "Tài chính: trả tối thiểu thẻ tín dụng 5%",
+      "prompt": "Tại sao trả tối thiểu thẻ tín dụng 5% mỗi tháng lại khiến bạn mất trắng cả đống tiền lãi phạt",
+      "route": {
+        "request": "Tại sao trả tối thiểu thẻ tín dụng 5% mỗi tháng lại khiến bạn mất trắng cả đống tiền lãi phạt",
+        "mode": "comic",
+        "selected_kit": "comic",
+        "reason": "Mục tiêu Bán hàng nhưng không tải lên ảnh sản phẩm: tự động khóa kit Farm/Product promo, chuyển sang kit Comic hype/Tech brief dạng chuyển động chữ để không lỗi render. Lý do khóa: Kit yêu cầu ảnh sản phẩm/ảnh chân dung nhưng người dùng chưa cung cấp ảnh.",
+        "intent": "sales",
+        "app": "sokinl-ai",
+        "kit": "comic",
+        "style": "comic-halftone",
+        "styleWhy": "kit comic hype chỉ có một look halftone",
+        "runtime": 35,
+        "aspect": "9:16",
+        "language": "vi",
+        "voice": "Thanh Bình",
+        "music": "CC0 hip-hop 110 BPM + 9 SFX (app tự chép bộ CC0)",
+        "confidence": 80,
+        "ambiguous": false,
+        "scores": {
+          "comic": 80
+        },
+        "reasons": [
+          "Mục tiêu Bán hàng nhưng không tải lên ảnh sản phẩm: tự động khóa kit Farm/Product promo, chuyển sang kit Comic hype/Tech brief dạng chuyển động chữ để không lỗi render. Lý do khóa: Kit yêu cầu ảnh sản phẩm/ảnh chân dung nhưng người dùng chưa cung cấp ảnh.",
+          "kit comic hype chỉ có một look halftone"
+        ],
+        "missing": [
+          "chủ thể + 3–5 ý 'power' (tính năng/kho tài nguyên) cần hype",
+          "ảnh chụp sản phẩm/tính năng công khai (nếu có) + nguồn cho mọi con số"
+        ],
+        "nextActions": [
+          "Tạo project Comic",
+          "Viết data/script.json + storyboard.json (+ music-arrangement.json)",
+          "Gate A/B → Render"
+        ],
+        "label": "🦸 Comic hype",
+        "ask": null,
+        "prefilter": {
+          "passed": [
+            "tech",
+            "comic",
+            "option-compare",
+            "explainer",
+            "english-learning"
+          ],
+          "rejected": {
+            "farm": "Kit yêu cầu ảnh sản phẩm/ảnh chân dung nhưng người dùng chưa cung cấp ảnh",
+            "product-promo": "Kit yêu cầu ảnh sản phẩm/ảnh chân dung nhưng người dùng chưa cung cấp ảnh",
+            "profile-intro": "Không khớp tỷ lệ khung hình 9:16 (kit yêu cầu 16:9)"
+          }
+        }
+      },
+      "specs": [
+        {
+          "raw": "5%",
+          "value": 5,
+          "unit": "%",
+          "kind": "measure"
+        }
+      ],
+      "ok": true,
+      "elapsedSec": 112.6,
+      "usedLlm": true,
+      "engine": "ollama-llm",
+      "title": "Cảnh Báo: 5% Là Cạm Bẫy",
+      "voice": {
+        "engine": "vieneu",
+        "voice": "Thanh Bình"
+      },
+      "scenes": [
+        {
+          "id": "s01",
+          "voiceover": "Trả tối thiểu năm phần trăm, bạn đang đốt tiền vô ích đấy.",
+          "on_screen_text": "Mắc bẫy minimum 5%",
+          "words": 13
+        },
+        {
+          "id": "s02",
+          "voiceover": "Số tiền còn lại bị tính lãi cao ngất ngưởng.",
+          "on_screen_text": "Lãi chồng lãi nuôi nợ",
+          "words": 10
+        },
+        {
+          "id": "s03",
+          "voiceover": "Cứ thế ăn dại, đến cuối tháng mất cả chục triệu.",
+          "on_screen_text": "Tốn hơn tiền gốc",
+          "words": 11
+        },
+        {
+          "id": "s04",
+          "voiceover": "Muốn thoát nợ, inbox ngay cho mình học cách quản lý tiền.",
+          "on_screen_text": "Inbox mẹ kế tài chính",
+          "words": 12
+        }
+      ],
+      "storyboardTypes": [
+        "s01:hook",
+        "s02:label",
+        "s03:tips",
+        "s04:tips"
+      ],
+      "metrics": {
+        "totalWords": 46,
+        "avgWordsPerScene": 11.5,
+        "specsTotal": 1,
+        "specsKept": 1,
+        "specsKeptRaw": [
+          "5%"
+        ],
+        "specsMissing": [],
+        "fabricated": []
+      }
+    },
+    {
+      "id": "d4",
+      "label": "Mac Mini M4 16GB vs PC 14 triệu",
+      "prompt": "Vì sao Mac Mini M4 bản 16GB RAM dựng video 4K mượt và tiết kiệm điện hơn PC truyền thống cùng tầm giá 14 triệu",
+      "route": {
+        "request": "Vì sao Mac Mini M4 bản 16GB RAM dựng video 4K mượt và tiết kiệm điện hơn PC truyền thống cùng tầm giá 14 triệu",
+        "mode": "tech",
+        "selected_kit": "tech",
+        "reason": "Khớp mục tiêu Kiến thức / Tin tức công nghệ, chọn kit Tech brief (bảng vẽ đồ hoạ 9:16).",
+        "intent": "knowledge",
+        "app": "sokinl-ai",
+        "kit": "tech",
+        "style": "night-teal",
+        "styleWhy": "mặc định tin/tool công nghệ",
+        "runtime": 80,
+        "aspect": "9:16",
+        "language": "vi",
+        "voice": "Hải Đăng",
+        "music": "synth bed tự soạn CC0 (compose-synth-music)",
+        "confidence": 90,
+        "ambiguous": false,
+        "scores": {
+          "tech": 90
+        },
+        "reasons": [
+          "Khớp mục tiêu Kiến thức / Tin tức công nghệ, chọn kit Tech brief (bảng vẽ đồ hoạ 9:16).",
+          "mặc định tin/tool công nghệ"
+        ],
+        "missing": [
+          "1 nguồn cho mỗi con số (link hoặc ảnh chụp công khai)",
+          "facts.md: claim | nguồn + ngày | verified/derived/illustrative"
+        ],
+        "nextActions": [
+          "Tạo project Tech với style đã chọn",
+          "Chụp screenshot nguồn (capture-shot)",
+          "Viết facts/script/storyboard",
+          "Build → Gate A/B → Render"
+        ],
+        "label": "🖥️ Tech brief",
+        "ask": null,
+        "prefilter": {
+          "passed": [
+            "tech",
+            "comic",
+            "option-compare",
+            "explainer",
+            "english-learning"
+          ],
+          "rejected": {
+            "farm": "Kit yêu cầu ảnh sản phẩm/ảnh chân dung nhưng người dùng chưa cung cấp ảnh",
+            "product-promo": "Kit yêu cầu ảnh sản phẩm/ảnh chân dung nhưng người dùng chưa cung cấp ảnh",
+            "profile-intro": "Không khớp tỷ lệ khung hình 9:16 (kit yêu cầu 16:9)"
+          }
+        }
+      },
+      "specs": [],
+      "ok": true,
+      "elapsedSec": 122.1,
+      "usedLlm": true,
+      "engine": "ollama-llm",
+      "title": "M4: Tiết Kiệm & Hiệu Năng",
+      "voice": {
+        "engine": "vieneu",
+        "voice": "Hải Đăng"
+      },
+      "scenes": [
+        {
+          "id": "s01",
+          "voiceover": "Tiết kiệm điện mà cấu hình lại khủng cỡ này?",
+          "on_screen_text": "Hiệu năng siêu tiết kiệm",
+          "words": 10
+        },
+        {
+          "id": "s02",
+          "voiceover": "Vì M4 dùng kiến trúc đồng",
+          "on_screen_text": "M-Series: Bộ nhớ thống nhất",
+          "words": 6
+        },
+        {
+          "id": "s03",
+          "voiceover": "Với chỉ mười hai oát, nó cân cả việc render video 4K chất lượng cao.",
+          "on_screen_text": "12W cân 4K mượt mà",
+          "words": 15
+        },
+        {
+          "id": "s04",
+          "voiceover": "Muốn dựng phim ổn định, hãy xem chiếc M4. Đừng quên lưu video này.",
+          "on_screen_text": "Chọn M4 cho sự ổn định",
+          "words": 14
+        }
+      ],
+      "storyboardTypes": [
+        "s01:title",
+        "s02:flow",
+        "s03:segments",
+        "s04:outro"
+      ],
+      "metrics": {
+        "totalWords": 45,
+        "avgWordsPerScene": 11.3,
+        "specsTotal": 0,
+        "specsKept": 0,
+        "specsKeptRaw": [],
+        "specsMissing": [],
+        "fabricated": []
+      }
+    },
+    {
+      "id": "d5",
+      "label": "Mật ong bạc hà Hà Giang",
+      "prompt": "Mật ong hoa bạc hà Hà Giang nguyên chất khai thác trên cao nguyên đá Đồng Văn, sánh đặc, thơm dịu, giá 450k một lít",
+      "route": {
+        "request": "Mật ong hoa bạc hà Hà Giang nguyên chất khai thác trên cao nguyên đá Đồng Văn, sánh đặc, thơm dịu, giá 450k một lít",
+        "mode": "comic",
+        "selected_kit": "comic",
+        "reason": "Mục tiêu Bán hàng nhưng không tải lên ảnh sản phẩm: tự động khóa kit Farm/Product promo, chuyển sang kit Comic hype/Tech brief dạng chuyển động chữ để không lỗi render. Lý do khóa: Kit yêu cầu ảnh sản phẩm/ảnh chân dung nhưng người dùng chưa cung cấp ảnh.",
+        "intent": "sales",
+        "app": "sokinl-ai",
+        "kit": "comic",
+        "style": "comic-halftone",
+        "styleWhy": "kit comic hype chỉ có một look halftone",
+        "runtime": 35,
+        "aspect": "9:16",
+        "language": "vi",
+        "voice": "Thanh Bình",
+        "music": "CC0 hip-hop 110 BPM + 9 SFX (app tự chép bộ CC0)",
+        "confidence": 80,
+        "ambiguous": false,
+        "scores": {
+          "comic": 80
+        },
+        "reasons": [
+          "Mục tiêu Bán hàng nhưng không tải lên ảnh sản phẩm: tự động khóa kit Farm/Product promo, chuyển sang kit Comic hype/Tech brief dạng chuyển động chữ để không lỗi render. Lý do khóa: Kit yêu cầu ảnh sản phẩm/ảnh chân dung nhưng người dùng chưa cung cấp ảnh.",
+          "kit comic hype chỉ có một look halftone"
+        ],
+        "missing": [
+          "chủ thể + 3–5 ý 'power' (tính năng/kho tài nguyên) cần hype",
+          "ảnh chụp sản phẩm/tính năng công khai (nếu có) + nguồn cho mọi con số"
+        ],
+        "nextActions": [
+          "Tạo project Comic",
+          "Viết data/script.json + storyboard.json (+ music-arrangement.json)",
+          "Gate A/B → Render"
+        ],
+        "label": "🦸 Comic hype",
+        "ask": null,
+        "prefilter": {
+          "passed": [
+            "tech",
+            "comic",
+            "option-compare",
+            "explainer",
+            "english-learning"
+          ],
+          "rejected": {
+            "farm": "Kit yêu cầu ảnh sản phẩm/ảnh chân dung nhưng người dùng chưa cung cấp ảnh",
+            "product-promo": "Kit yêu cầu ảnh sản phẩm/ảnh chân dung nhưng người dùng chưa cung cấp ảnh",
+            "profile-intro": "Không khớp tỷ lệ khung hình 9:16 (kit yêu cầu 16:9)"
+          }
+        }
+      },
+      "specs": [
+        {
+          "raw": "450k",
+          "value": 450,
+          "unit": "k",
+          "kind": "price"
+        }
+      ],
+      "ok": true,
+      "elapsedSec": 57,
+      "usedLlm": true,
+      "engine": "ollama-llm",
+      "title": "Mật ong đỉnh cao từ Hà Giang",
+      "voice": {
+        "engine": "vieneu",
+        "voice": "Thanh Bình"
+      },
+      "scenes": [
+        {
+          "id": "s01",
+          "voiceover": "Đừng mua mật ong nếu không biết nguồn gốc này ở Hà Giang.",
+          "on_screen_text": "Nguồn gốc núi đá Đồng Văn",
+          "words": 13
+        },
+        {
+          "id": "s02",
+          "voiceover": "Mật ong hoa bạc hà, khai thác trên cao nguyên đá Đồng Văn.",
+          "on_screen_text": "Khai thác trên cao nguyên",
+          "words": 13
+        },
+        {
+          "id": "s03",
+          "voiceover": "Thành mật ong sánh đặc, hương hoa bạc hà thơm dịu tự nhiên.",
+          "on_screen_text": "Sánh đặc, thơm dịu",
+          "words": 13
+        },
+        {
+          "id": "s04",
+          "voiceover": "Chất lượng nguyên chất, giá chỉ bốn trăm năm mươi nghìn đồng một lít.",
+          "on_screen_text": "Giá 450K/lít",
+          "words": 14
+        },
+        {
+          "id": "s05",
+          "voiceover": "Inbox ngay để sở hữu mật ong Hà Giang này về nhà nhé.",
+          "on_screen_text": "Inbox đặt hàng ngay hôm nay",
+          "words": 13
+        }
+      ],
+      "storyboardTypes": [
+        "s01:hook",
+        "s02:label",
+        "s03:tips",
+        "s04:tips",
+        "s05:offer"
+      ],
+      "metrics": {
+        "totalWords": 66,
+        "avgWordsPerScene": 13.2,
+        "specsTotal": 1,
+        "specsKept": 1,
+        "specsKeptRaw": [
+          "450k"
+        ],
+        "specsMissing": [],
+        "fabricated": []
+      }
+    }
+  ]
+}

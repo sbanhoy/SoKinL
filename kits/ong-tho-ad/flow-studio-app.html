@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdFlow Studio — Trình tạo Video Quảng cáo 6 Phân cảnh & Xuất Prompt Google Flow</title>
+  <style>
+    :root {
+      --bg: #0E0A08;
+      --surface: #17110E;
+      --surface-elevated: #211813;
+      --border: rgba(250, 246, 238, 0.12);
+      --border-top: rgba(255, 255, 255, 0.20);
+      --cream: #FAF6EE;
+      --muted: #B8ABA0;
+      --crimson: #C81D25;
+      --gold: #FFB703;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 420px 1fr 400px;
+      gap: 20px;
+      padding: 20px;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 1px solid var(--border-top);
+      border-radius: 20px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow-y: auto;
+      max-height: calc(100vh - 40px);
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--cream);
+    }
+    h2 {
+      font-size: 13px;
+      font-family: "SF Mono", Menlo, monospace;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--gold);
+    }
+    .field-group {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .scene-tag {
+      font-family: "SF Mono", Menlo, monospace;
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      background: #100B09;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      color: var(--cream);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    textarea {
+      font-family: "SF Mono", Menlo, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      resize: vertical;
+      min-height: 110px;
+    }
+    .btn {
+      background: var(--crimson);
+      color: var(--cream);
+      border: none;
+      border-top: 1px solid rgba(255,255,255,0.28);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), background 0.15s;
+    }
+    .btn:hover { background: #df242d; transform: translateY(-1px); }
+    .btn.secondary {
+      background: #2C2019;
+      color: var(--gold);
+      border: 1px solid rgba(255, 183, 3, 0.35);
+    }
+    .center-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+    .canvas-shell {
+      width: 396px;
+      height: 704px;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid var(--border-top);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.7);
+      position: relative;
+      background: #160E09;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .controls-bar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .status-pill {
+      font-family: "SF Mono", Menlo, monospace;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 183, 3, 0.12);
+      color: var(--gold);
+      border: 1px solid rgba(255, 183, 3, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <!-- Cột trái: Kịch bản 6 phân cảnh & Upload ảnh thật -->
+  <div class="panel">
+    <h2>01 // Nguyên liệu & Kịch bản</h2>
+    <h1>AdFlow Studio</h1>
+
+    <div class="field-group">
+      <span class="scene-tag">ẢNH SẢN PHẨM THẬT (INGREDIENT)</span>
+      <label>Tải ảnh chụp lon/hộp sản phẩm (tự động tách nền trắng):</label>
+      <input type="file" id="imgUpload" accept="image/*" />
+    </div>
+
+    <div class="field-group">
+      <span class="scene-tag">CẢNH 1 (0.0s – 2.2s) • HOOK CHƠI CHỮ</span>
+      <input type="text" id="s1_sub" value="Chuyện thật như đùa..." />
+      <input type="text" id="s1_main" value="ÔNG THỌ KHÔNG CÓ SỮA?" />
+      <input type="text" id="s1_punch" value="NHƯNG CÓ SỮA ÔNG THỌ!" />
+    </div>
+
+    <div class="field-group">
+      <span class="scene-tag">CẢNH 2 (2.2s – 5.2s) • RÓT TỪ MIỆNG KHUI</span>
+      <input type="text" id="s2_sub" value="Sữa chảy sánh đôi," />
+      <input type="text" id="s2_main" value="NGỌT ĐẬM ĐẦU MÔI." />
+    </div>
+
+    <div class="field-group">
+      <span class="scene-tag">CẢNH 3 (5.2s – 8.2s) • MUỖNG INOX KHUẤY LY</span>
+      <input type="text" id="s3_sub" value="Cà phê thêm đá," />
+      <input type="text" id="s3_main" value="KHUẤY MỘT VÒNG. TỈNH CẢ NGƯỜI!" />
+    </div>
+
+    <div class="field-group">
+      <span class="scene-tag">CẢNH 4 (8.2s – 11.2s) • BÁNH MÌ CHẤM SỮA</span>
+      <input type="text" id="s4_sub" value="Bánh mì nóng giòn," />
+      <input type="text" id="s4_main" value="CHẤM ĐẪM SỮA. NGON TRÒN VỊ!" />
+    </div>
+
+    <div class="field-group">
+      <span class="scene-tag">CẢNH 6 (12.8s – 15.0s) • HERO PACKSHOT</span>
+      <input type="text" id="s6_main" value="SỮA ĐẶC ÔNG THỌ" />
+      <input type="text" id="s6_sub" value="Ngọt lành sáng nay, hứng khởi cả ngày." />
+    </div>
+  </div>
+
+  <!-- Cột giữa: Màn hình Canvas 60fps Thời gian thực -->
+  <div class="center-stage">
+    <div class="canvas-shell">
+      <canvas id="stage" width="540" height="960"></canvas>
+    </div>
+    <div class="controls-bar">
+      <button class="btn" id="btnPlayPause">Tạm dừng / Phát</button>
+      <button class="btn secondary" id="btnRestart">Xem lại từ 0.0s</button>
+      <span class="status-pill" id="timeDisplay">0.0s / 15.0s • 60FPS</span>
+    </div>
+  </div>
+
+  <!-- Cột phải: Bộ xuất Custom Tool & Prompt cho Google Flow (flow.google.com) -->
+  <div class="panel">
+    <h2>02 // Kết nối Google Flow</h2>
+    <h1>Google Flow Bridge</h1>
+
+    <div class="field-group">
+      <span class="scene-tag">CẤU HÌNH CUSTOM TOOL (MINI-APP) TRÊN FLOW.GOOGLE.COM</span>
+      <label>Dán đoạn định nghĩa này vào mục "Create a Tool" trên Google Flow:</label>
+      <textarea id="flowToolSpec" readonly>Tool Name: Vietnamese F&B 15s Rhythm Ad Builder
+Description: Builds a 6-scene 15-second vertical (9:16) commercial from a real product image (Ingredient) with witty Vietnamese wordplay hooks, rhyming sensory copy, and synchronized physical props (pouring from lid spout, stainless-steel spoon stirring iced coffee, crispy bánh mì dipping).
+Inputs:
+1. Product Image (Ingredient): Real packaging photo.
+2. Brand Name & Paradox Hook (e.g., "Ông Thọ không có sữa -> Nhưng có Sữa Ông Thọ!").
+3. Sensory Rhyming Couplets for Pour, Stir, and Dip scenes.</textarea>
+      <button class="btn secondary" onclick="copyText('flowToolSpec')">Sao chép cấu hình Custom Tool</button>
+    </div>
+
+    <div class="field-group">
+      <span class="scene-tag">PROMPT 6 CẢNH TỰ ĐỘNG CHO GOOGLE FLOW (VEO)</span>
+      <label>Tự động đồng bộ từ kịch bản bên trái để tạo clip trên Google Flow:</label>
+      <textarea id="veoPromptBox" readonly></textarea>
+      <button class="btn" onclick="copyText('veoPromptBox')">Sao chép Prompt sang Google Flow</button>
+    </div>
+
+    <div class="field-group">
+      <span class="scene-tag">VIDEO RENDER NATIVE TRÊN MAC MINI</span>
+      <label>Bản MP4 1080×1920 60fps đã xuất bằng Clang + FFmpeg:</label>
+      <a href="./out/ong-tho-real-v5.mp4" target="_blank" class="btn secondary" style="text-align:center;text-decoration:none;display:block;">Mở tệp ong-tho-real-v5.mp4</a>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('stage');
+    const ctx = canvas.getContext('2d');
+    const productImg = new Image();
+    productImg.src = './public/ong-tho-cutout.png';
+
+    document.getElementById('imgUpload').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      productImg.src = url;
+    });
+
+    function updateVeoPrompt() {
+      const s1m = document.getElementById('s1_main').value;
+      const s1p = document.getElementById('s1_punch').value;
+      const s2m = document.getElementById('s2_main').value;
+      const s3m = document.getElementById('s3_main').value;
+      const s4m = document.getElementById('s4_main').value;
+      const s6m = document.getElementById('s6_main').value;
+      document.getElementById('veoPromptBox').value =
+`[9:16 Vertical Commercial - Use uploaded Product Ingredient]
+• Shot 1 (0-2.2s): Fast kinetic hook "${s1m}" snapping into "${s1p}" as the real Ông Thọ condensed milk can pops into frame under warm morning light.
+• Shot 2 (2.2-5.2s): Macro close-up of the tilted real Ông Thọ can pouring a thick, glossy golden-cream stream of condensed milk directly from the triangular punched hole on the top silver lid ("${s2m}").
+• Shot 3 (5.2-8.2s): A gleaming long stainless-steel spoon plunges into a glass of Saigon iced coffee (cà phê sữa đá), vigorously stirring the ice cubes and swirling the bottom condensed milk layer into rich amber ("${s3m}").
+• Shot 4 (8.2-11.2s): Crispy golden Vietnamese baguette (bánh mì) dipping deeply into a ceramic saucer of creamy condensed milk ("${s4m}").
+• Shot 5 (12.8-15s): Hero packshot of the real Ông Thọ can landing firmly on a warm wooden breakfast table beside the frosty glass of iced milk coffee ("${s6m}").`;
+    }
+
+    document.querySelectorAll('input[type="text"]').forEach(inp => {
+      inp.addEventListener('input', updateVeoPrompt);
+    });
+    updateVeoPrompt();
+
+    function copyText(id) {
+      const el = document.getElementById(id);
+      navigator.clipboard.writeText(el.value);
+    }
+
+    let playing = true;
+    let startTime = performance.now();
+    let pausedAt = 0;
+
+    document.getElementById('btnPlayPause').onclick = () => {
+      if (playing) {
+        pausedAt = (performance.now() - startTime) / 1000;
+        playing = false;
+      } else {
+        startTime = performance.now() - pausedAt * 1000;
+        playing = true;
+      }
+    };
+    document.getElementById('btnRestart').onclick = () => {
+      startTime = performance.now();
+      pausedAt = 0;
+      playing = true;
+    };
+
+    function renderLoop(now) {
+      const elapsed = playing ? ((now - startTime) / 1000) % 15.0 : pausedAt % 15.0;
+      document.getElementById('timeDisplay').textContent = `${elapsed.toFixed(1)}s / 15.0s • 60FPS`;
+
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      if (elapsed < 2.2) {
+        ctx.fillStyle = elapsed < 1.4 ? '#18100B' : '#B8181E';
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#FFC229';
+        ctx.font = 'italic bold 28px Georgia';
+        ctx.textAlign = 'center';
+        ctx.fillText(document.getElementById('s1_sub').value, W/2, H*0.26);
+        ctx.fillStyle = '#FAF6EE';
+        ctx.font = '900 36px -apple-system, sans-serif';
+        ctx.fillText(elapsed < 1.4 ? document.getElementById('s1_main').value : document.getElementById('s1_punch').value, W/2, H*0.35);
+        if (elapsed >= 1.4 && productImg.complete) {
+          ctx.drawImage(productImg, W/2 - 115, H*0.44, 230, 285);
+        }
+      } else if (elapsed < 5.2) {
+        ctx.fillStyle = '#F6DFB0';
+        ctx.fillRect(0, 0, W, H);
+        // Tilted real can on top right + stream from top lid hole
+        ctx.save();
+        ctx.translate(W*0.76, H*0.28);
+        ctx.rotate(-0.94);
+        if (productImg.complete) ctx.drawImage(productImg, -95, -118, 190, 236);
+        ctx.restore();
+        // Stream from top lid spout
+        ctx.strokeStyle = '#FFFDF4';
+        ctx.lineWidth = 24;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(W*0.56, H*0.25);
+        ctx.quadraticCurveTo(W*0.48, H*0.45, W*0.50, H*0.86);
+        ctx.stroke();
+
+        ctx.fillStyle = '#C81D25';
+        ctx.font = 'italic bold 30px Georgia';
+        ctx.textAlign = 'left';
+        ctx.fillText(document.getElementById('s2_sub').value, 34, H*0.44);
+        ctx.fillStyle = '#1A110B';
+        ctx.font = '900 44px -apple-system, sans-serif';
+        ctx.fillText(document.getElementById('s2_main').value, 34, H*0.52);
+      } else if (elapsed < 8.2) {
+        ctx.fillStyle = '#3A190B';
+        ctx.fillRect(0, 0, W, H);
+        // Coffee glass + Stirring stainless steel spoon
+        const stir = Math.sin(elapsed * 8.0) * 38;
+        ctx.fillStyle = '#C6742D';
+        ctx.fillRect(W/2 - 80, H*0.48, 160, 230);
+        ctx.fillStyle = '#FFF5DC';
+        ctx.fillRect(W/2 - 80, H*0.66, 160, 75);
+        // Stainless Steel Spoon
+        ctx.strokeStyle = '#E2E8F0';
+        ctx.lineWidth = 12;
+        ctx.beginPath();
+        ctx.moveTo(W/2 + stir * 1.3, H*0.32);
+        ctx.lineTo(W/2 + stir * 0.5, H*0.65);
+        ctx.stroke();
+
+        ctx.fillStyle = '#FFC229';
+        ctx.font = 'italic bold 28px Georgia';
+        ctx.textAlign = 'center';
+        ctx.fillText(document.getElementById('s3_sub').value, W/2, H*0.18);
+        ctx.fillStyle = '#FAF6EE';
+        ctx.font = '900 34px -apple-system, sans-serif';
+        ctx.fillText(document.getElementById('s3_main').value, W/2, H*0.25);
+      } else if (elapsed < 12.8) {
+        ctx.fillStyle = '#B8181E';
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#FFC229';
+        ctx.font = 'italic bold 28px Georgia';
+        ctx.textAlign = 'center';
+        ctx.fillText(document.getElementById('s4_sub').value, W/2, H*0.22);
+        ctx.fillStyle = '#FAF6EE';
+        ctx.font = '900 34px -apple-system, sans-serif';
+        ctx.fillText(document.getElementById('s4_main').value, W/2, H*0.30);
+      } else {
+        ctx.fillStyle = '#9E161C';
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#6E3B1E';
+        ctx.fillRect(0, H*0.76, W, H*0.24);
+        if (productImg.complete) {
+          ctx.drawImage(productImg, W/2 - 115, H*0.44, 230, 285);
+        }
+        ctx.fillStyle = '#FAF6EE';
+        ctx.font = '900 44px -apple-system, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(document.getElementById('s6_main').value, W/2, H*0.18);
+        ctx.fillStyle = '#FFC229';
+        ctx.font = 'italic bold 24px Georgia';
+        ctx.fillText(document.getElementById('s6_sub').value, W/2, H*0.24);
+      }
+
+      requestAnimationFrame(renderLoop);
+    }
+    requestAnimationFrame(renderLoop);
+  </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+{
+  "title": "Mật ong rừng chuẩn xịn",
+  "source": "data/facts.md",
+  "language": "vi",
+  "align": "estimate",
+  "scenes": [
+    {
+      "id": "s01",
+      "voiceover": "Mua mật ong dính toàn nước đường, phí tiền.",
+      "on_screen_text": "Mật ong giả, mất tiền oan",
+      "lines": [
+        {
+          "text": "Mua mật ong dính toàn nước đường, phí tiền."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "voiceover": "Mật ong rừng đặc quánh, lật ngược không chảy.",
+      "on_screen_text": "Đặc quánh, không chảy",
+      "lines": [
+        {
+          "text": "Mật ong rừng đặc quánh, lật ngược không chảy."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "voiceover": "Thơm mùi hoa rừng tự nhiên, vị ngọt thanh.",
+      "on_screen_text": "Thơm hoa rừng, ngọt thanh",
+      "lines": [
+        {
+          "text": "Thơm mùi hoa rừng tự nhiên, vị ngọt thanh."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "voiceover": "Nhà tự khai thác trực tiếp, chuẩn xịn một trăm phần trăm.",
+      "on_screen_text": "Nhà tự khai thác 100%",
+      "lines": [
+        {
+          "text": "Nhà tự khai thác trực tiếp, chuẩn xịn một trăm phần trăm."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "voiceover": "Cần mật ong rừng nguyên chất, nhắn đặt ngay.",
+      "on_screen_text": "Nhắn đặt mật rừng ngay",
+      "lines": [
+        {
+          "text": "Cần mật ong rừng nguyên chất, nhắn đặt ngay."
+        }
+      ]
+    }
+  ],
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Ngọc Huyền",
+    "tempo": 1
+  },
+  "editorial_core": {
+    "target_audience": "Người mua mật ong lo sợ mua phải hàng giả, pha đường kém chất lượng",
+    "pain_or_curiosity": "Sợ mất tiền oan khi mua phải mật ong pha đường loãng",
+    "core_message": "Mật ong rừng nguyên chất chuẩn xịn từ tay người bản địa"
+  },
+  "hook_selection": {
+    "hook_candidates": [
+      {
+        "angle": "pain_or_mistake",
+        "text": "Mua mật ong dính toàn nước đường, phí tiền."
+      },
+      {
+        "angle": "result_or_stat",
+        "text": "Thử mật ong nguyên chất rít tay mới chuẩn."
+      },
+      {
+        "angle": "curiosity_question",
+        "text": "Phân biệt mật ong rừng thật kiểu gì?"
+      }
+    ],
+    "selected_hook": "Mua mật ong dính toàn nước đường, phí tiền.",
+    "selection_reason": "Đánh thẳng vào nỗi đau mất tiền oan khi mua nhầm hàng giả",
+    "selected_angle": "pain_or_mistake"
+  }
+}

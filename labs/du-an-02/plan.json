@@ -1,0 +1,168 @@
+{
+ "source": "curated",
+ "note": "Plan viết tay từ lời nói thật: 3 clip mới (hook/demo/proof) + CTA lấy từ A003 cũ. Không thêm dữ kiện ngoài lời nói. Số liệu do anh Long xác nhận: tiết kiệm hơn 1 tuần CHO 1 VIDEO. (demo = camera move 11,93s; mốc bump/beat tính theo giây FOOTAGE GỐC; remap_plan.py đổi sang bản cắt.)",
+ "hook": {
+  "badge": "1 CÂU = 1 VIDEO",
+  "line": "Hiểu cách AI tạo ra video"
+ },
+ "hook_dur": 5.46,
+ "beats": [
+  {
+   "i": 0,
+   "role": "hook",
+   "start": 0.0,
+   "end": 5.46,
+   "line": "Video này sẽ giúp bạn hiểu được cách AI tạo ra video như thế nào"
+  },
+  {
+   "i": 1,
+   "role": "body",
+   "start": 5.46,
+   "end": 13.35,
+   "line": "Giao diện studio: 9 mẫu đã ra, 11 mẫu sắp ra"
+  },
+  {
+   "i": 2,
+   "role": "proof",
+   "start": 17.82,
+   "end": 24.87,
+   "line": "Con số mình tiết kiệm được với công cụ này là khoảng hơn 1 tuần cho 1 video"
+  },
+  {
+   "i": 3,
+   "role": "proof",
+   "start": 24.87,
+   "end": 30.62,
+   "line": "Mình không biết edit CapCut gì hết, CapCut tốn thời gian"
+  },
+  {
+   "i": 4,
+   "role": "body",
+   "start": 30.62,
+   "end": 33.43,
+   "line": "Còn ở đây nó làm luôn, rất nhanh"
+  },
+  {
+   "i": 5,
+   "role": "cta",
+   "start": 36.03,
+   "end": 45.61,
+   "line": "Mình đang làm trang studio.kimminso.com, mấy bạn vô xài thoải mái"
+  }
+ ],
+ "bumps": [
+  {
+   "id": "b0",
+   "type": "chip",
+   "start": 0.4,
+   "dur": 2.4,
+   "anchor": "low",
+   "title": "1 CÂU → 1 VIDEO",
+   "color": "#FFE853"
+  },
+  {
+   "id": "b1",
+   "type": "chip",
+   "start": 3.0,
+   "dur": 2.3,
+   "anchor": "top",
+   "title": "AI TẠO VIDEO",
+   "color": "#52D6A4"
+  },
+  {
+   "id": "b2",
+   "type": "chip",
+   "start": 6.6,
+   "dur": 2.6,
+   "anchor": "top",
+   "title": "STUDIO — CHỌN MẪU",
+   "color": "#FFE853"
+  },
+  {
+   "id": "b3",
+   "type": "card",
+   "start": 12.9,
+   "dur": 2.4,
+   "anchor": "low",
+   "icon": "▦",
+   "title": "9 mẫu đã ra",
+   "sub": "11 mẫu sắp ra",
+   "color": "#FFC21A"
+  },
+  {
+   "id": "b10",
+   "type": "chip",
+   "start": 15.6,
+   "dur": 2.2,
+   "anchor": "top",
+   "title": "CHỌN BÁN NÔNG SẢN",
+   "color": "#FFE853"
+  },
+  {
+   "id": "b4",
+   "type": "card",
+   "start": 18.17,
+   "dur": 3.0,
+   "anchor": "low",
+   "icon": "⏱",
+   "title": "Hơn 1 tuần",
+   "sub": "cho 1 video",
+   "color": "#52D6A4"
+  },
+  {
+   "id": "b5",
+   "type": "card",
+   "start": 21.67,
+   "dur": 2.8,
+   "anchor": "low",
+   "icon": "✕",
+   "title": "Không cần biết CapCut",
+   "sub": "tool làm hết",
+   "color": "#FFC21A"
+  },
+  {
+   "id": "b6",
+   "type": "chip",
+   "start": 25.67,
+   "dur": 2.2,
+   "anchor": "top",
+   "title": "CAPCUT: TỐN THỜI GIAN",
+   "color": "#FFE853"
+  },
+  {
+   "id": "b7",
+   "type": "chip",
+   "start": 28.67,
+   "dur": 2.0,
+   "anchor": "top",
+   "title": "TOOL LÀM LUÔN",
+   "color": "#52D6A4"
+  },
+  {
+   "id": "b8",
+   "type": "card",
+   "start": 36.97,
+   "dur": 3.6,
+   "anchor": "low",
+   "icon": "↗",
+   "title": "studio.kimminso.com",
+   "sub": "vào xài thử",
+   "color": "#52D6A4"
+  },
+  {
+   "id": "b9",
+   "type": "chip",
+   "start": 42.27,
+   "dur": 2.4,
+   "anchor": "top",
+   "title": "VÔ XÀI THOẢI MÁI",
+   "color": "#FFE853"
+  }
+ ],
+ "cta": "studio.kimminso.com",
+ "cta_start": 36.03,
+ "cta_dur": 9.58,
+ "gaps": [
+  "Chưa có số video đã tạo / số người dùng để làm bum số liệu thứ hai"
+ ]
+}

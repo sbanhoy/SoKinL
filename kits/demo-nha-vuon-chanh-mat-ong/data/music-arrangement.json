@@ -1,0 +1,17 @@
+{
+  "source": "assets/audio/music/bgm-raw.mp3",
+  "output": "assets/audio/music/bgm.flac",
+  "bpm": 96,
+  "beat0": 0.0,
+  "crossfade": 0.025,
+  "fadeOut": {
+    "beat": 56,
+    "seconds": 2
+  },
+  "segments": [
+    { "to": [0, 8], "from": 0, "role": "intro under the hook: sparse fingerpicked guitar" },
+    { "to": [8, 20], "from": 16, "role": "build under the label and the first ingredient" },
+    { "to": [20, 48], "from": 32, "role": "drop lands on the honey scene at 12.5 s, carries proof, how-to and tips" },
+    { "to": [48, 60], "from": 64, "role": "calm outro under price and call to action" }
+  ]
+}

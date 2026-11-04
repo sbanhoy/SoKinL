@@ -1,0 +1,58 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "hook",
+      "lines": [
+        {
+          "text": "Mực dai như cao su"
+        }
+      ],
+      "audioDuration": 2.65,
+      "sceneDuration": 3.15,
+      "duration": 3.15
+    },
+    {
+      "id": "s02",
+      "type": "label",
+      "top": "BÍ QUYẾT CHỌN KHÔ",
+      "title": "Phơi thiếu nắng, mỏng tanh",
+      "bottom": "",
+      "audioDuration": 2.87,
+      "sceneDuration": 3.37,
+      "duration": 3.37
+    },
+    {
+      "id": "s03",
+      "type": "tips",
+      "title": "Chất lượng",
+      "card": {
+        "label": "Đặc tính",
+        "items": [
+          {
+            "text": "Đức Nhuận 1 triệu/ký"
+          }
+        ]
+      },
+      "audioDuration": 2.98,
+      "sceneDuration": 3.48,
+      "duration": 3.48
+    },
+    {
+      "id": "s04",
+      "type": "tips",
+      "title": "Cách dùng",
+      "card": {
+        "label": "Gọn và dễ",
+        "items": [
+          {
+            "text": "Mẹo chọn mực, lưu lại"
+          }
+        ]
+      },
+      "audioDuration": 3.09,
+      "sceneDuration": 3.59,
+      "duration": 3.59
+    }
+  ]
+}

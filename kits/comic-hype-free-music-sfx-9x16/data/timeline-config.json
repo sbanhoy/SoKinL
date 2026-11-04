@@ -1,0 +1,24 @@
+{
+  "duration": 41.4545,
+  "fps": 30,
+  "tempo": 1,
+  "kick": [
+    [
+      44,
+      68
+    ]
+  ],
+  "drops": [
+    44
+  ],
+  "anchors": {
+    "s05-statement": {
+      "scene": {
+        "beat": 44
+      }
+    }
+  },
+  "outroBed": null,
+  "musicDb": -5.5,
+  "fadeOut": 2.0
+}

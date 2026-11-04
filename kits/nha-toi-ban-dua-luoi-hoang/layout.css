@@ -1,0 +1,28 @@
+/* Ink paper 9:16 layout (1080x1920). Safe box x 60..950, y 220..1500: plank title on top, content in the middle,
+   mascot bottom-left above the captions, signature bottom-right. */
+:root { --plank-size: 60px; --hero-size: 88px; --sub-size: 44px; --logo-w: 720px; --stat-size: 130px; --item-size: 54px; --prop-w: 300px;
+  --step-title: 52px; --step-text: 38px; --cmp-size: 36px; --chat-size: 46px; --note-size: 44px; }
+.plank { left: 90px; top: 236px; width: 820px; height: 220px; }
+.counter { left: 60px; top: 226px; width: 96px; height: 96px; font-size: 26px; }
+.area { position: absolute; left: 60px; right: 130px; top: 490px; bottom: 860px; display: flex; flex-direction: column; justify-content: center; }
+#mascot { left: 60px; top: 1030px; width: 200px; height: 330px; }
+#sig { display: none; } /* a signature mid-frame competed with the captions; the logo opens and closes the video */
+.cover-box, .outro-box { left: 60px; right: 130px; top: 250px; bottom: 820px; justify-content: center; }
+.statement { left: 60px; right: 130px; top: 250px; bottom: 820px; }
+.stats { flex-direction: column; gap: 26px; }
+.steps { flex-direction: column; gap: 10px; }
+.step { flex-direction: row; align-items: center; padding: 20px 24px; }
+.step-arrow { transform: rotate(90deg); height: 34px; }
+.prop { flex-direction: column; gap: 20px; }
+.notes { width: 100%; }
+/* Mali runs wide: a slightly smaller caption keeps chunks on one line */
+.cap-box { font-size: 46px; }
+.checklist { padding: 40px 40px; gap: 34px; }
+.check-row .box { width: 66px; height: 66px; }
+.compare { padding: 30px 26px; grid-template-columns: 1fr 56px 1fr; gap: 16px 14px; }
+.cmp-head { font-size: 36px; }
+.cmp-arrow { width: 52px; height: 52px; font-size: 30px; }
+.step { padding: 26px 28px; gap: 22px; }
+.step .step-title { min-width: 250px; }
+.note { padding: 22px 28px; }
+.note b { font-size: 30px; }

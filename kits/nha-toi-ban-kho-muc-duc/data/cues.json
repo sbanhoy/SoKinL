@@ -1,0 +1,64 @@
+[
+  {
+    "sfx": "swish",
+    "scene": "s02-intro",
+    "at": 0,
+    "vol": 0.3
+  },
+  {
+    "sfx": "stamp",
+    "scene": "s02-intro",
+    "word": "làm",
+    "offset": 0.2,
+    "vol": 0.45
+  },
+  {
+    "sfx": "page",
+    "scene": "s03-chanh",
+    "at": 0,
+    "vol": 0.35
+  },
+  {
+    "sfx": "page",
+    "scene": "s04-mat-ong",
+    "at": 0,
+    "vol": 0.35
+  },
+  {
+    "sfx": "page",
+    "scene": "s05-gung",
+    "at": 0,
+    "vol": 0.35
+  },
+  {
+    "sfx": "page",
+    "scene": "s06-cach-dung",
+    "at": 0,
+    "vol": 0.35
+  },
+  {
+    "sfx": "pencil",
+    "scene": "s07-bao-quan",
+    "word": "thìa",
+    "vol": 0.35
+  },
+  {
+    "sfx": "pencil",
+    "scene": "s07-bao-quan",
+    "word": "mở",
+    "vol": 0.35
+  },
+  {
+    "sfx": "stamp",
+    "scene": "s08-offer",
+    "word": "bốn",
+    "offset": 0.5,
+    "vol": 0.5
+  },
+  {
+    "sfx": "chime",
+    "scene": "s08-offer",
+    "word": "nhắn",
+    "vol": 0.35
+  }
+]

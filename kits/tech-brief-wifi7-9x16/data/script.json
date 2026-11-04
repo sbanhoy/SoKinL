@@ -1,0 +1,184 @@
+{
+  "title": "Wi-Fi 7 nhanh hơn Wi-Fi 6 nhờ đâu?",
+  "source": "data/facts.md (số liệu IEEE 802.11be + Wi-Fi Alliance, xem từng dòng nguồn)",
+  "language": "vi",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Hải Đăng",
+    "tempo": 1.12
+  },
+  "pronounce": {
+    "Wi-Fi": "wai fai",
+    "Gbps": "gi ga bít",
+    "Mbps": "mê ga bít trên giây",
+    "MHz": "mê ga héc",
+    "GHz": "gi ga héc",
+    "QAM": "kiu ây em",
+    "MLO": "em eo"
+  },
+  "align": "auto",
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "lines": [
+        {
+          "text": "Wi-Fi 7 nhanh gấp 2,4 lần Wi-Fi 6?",
+          "say": "Wai fai bảy nhanh gấp hai phẩy bốn lần wai fai sáu?"
+        },
+        {
+          "text": "Đó là con số lý thuyết."
+        },
+        {
+          "text": "Còn thực tế thì sao?"
+        }
+      ]
+    },
+    {
+      "id": "s02-old",
+      "lines": [
+        {
+          "text": "Wi-Fi 6 dùng kênh tối đa 160 MHz.",
+          "say": "Wai fai sáu dùng kênh tối đa một trăm sáu mươi mê ga héc."
+        },
+        {
+          "text": "Điều chế 1024-QAM, 10 bit mỗi sóng.",
+          "say": "Điều chế một ngàn không trăm hai mươi bốn kiu ây em, mười bit mỗi sóng."
+        },
+        {
+          "text": "Mỗi lúc một băng tần. Tối đa 9,6 Gbps.",
+          "say": "Mỗi lúc một băng tần. Tối đa chín phẩy sáu gi ga bít."
+        }
+      ]
+    },
+    {
+      "id": "s03-secret",
+      "lines": [
+        {
+          "text": "Wi-Fi 7 là chuẩn 802.11be, chứng nhận từ tháng 1 năm 2024.",
+          "say": "Wai fai bảy là chuẩn tám không hai chấm mười một bê, chứng nhận từ tháng một năm hai nghìn không trăm hai mươi bốn."
+        },
+        {
+          "text": "Ba thứ chính: kênh 320 MHz, QAM 12 bit, và MLO.",
+          "say": "Ba thứ chính: kênh ba trăm hai mươi mê ga héc, kiu ây em mười hai bit, và em eo."
+        },
+        {
+          "text": "Cộng lại thành 23 Gbps lý thuyết.",
+          "say": "Cộng lại thành hai mươi ba gi ga bít lý thuyết."
+        }
+      ]
+    },
+    {
+      "id": "s04-numbers",
+      "climax": true,
+      "lines": [
+        {
+          "text": "Trên giấy: Wi-Fi 6 tối đa 9,6 Gbps.",
+          "say": "Trên giấy: wai fai sáu tối đa chín phẩy sáu gi ga bít."
+        },
+        {
+          "text": "Wi-Fi 7: 23 Gbps, gấp khoảng 2,4 lần.",
+          "say": "Wai fai bảy: hai mươi ba gi ga bít, gấp khoảng hai phẩy bốn lần."
+        },
+        {
+          "text": "Nhưng đó là tốc độ một băng, lý tưởng."
+        }
+      ]
+    },
+    {
+      "id": "s05-compare",
+      "lines": [
+        {
+          "text": "Kênh rộng gấp đôi, từ 160 lên 320 MHz.",
+          "say": "Kênh rộng gấp đôi, từ một trăm sáu mươi lên ba trăm hai mươi mê ga héc."
+        },
+        {
+          "text": "QAM mười hai bit thay vì mười, thêm 20% mỗi sóng.",
+          "say": "Kiu ây em mười hai bit thay vì mười, thêm hai mươi phần trăm mỗi sóng."
+        },
+        {
+          "text": "MLO gộp 2,4, 5 và 6 GHz cùng lúc.",
+          "say": "Em eo gộp hai phẩy bốn, năm và sáu gi ga héc cùng lúc."
+        }
+      ]
+    },
+    {
+      "id": "s06-proof",
+      "lines": [
+        {
+          "text": "Liên minh Wi-Fi chứng nhận Wi-Fi 7 từ ngày 8 tháng 1 năm 2024.",
+          "say": "Liên minh wai fai chứng nhận wai fai bảy từ ngày tám tháng một năm hai nghìn không trăm hai mươi bốn."
+        },
+        {
+          "text": "Họ dự báo 2,1 tỷ thiết bị vào năm 2028.",
+          "say": "Họ dự báo hai phẩy một tỷ thiết bị vào năm hai nghìn không trăm hai mươi tám."
+        },
+        {
+          "text": "Tới 2028, chợ thiết bị sẽ rất đông.",
+          "say": "Tới hai nghìn không trăm hai mươi tám, chợ thiết bị sẽ rất đông."
+        }
+      ]
+    },
+    {
+      "id": "s07-limit",
+      "lines": [
+        {
+          "text": "Nhưng Wi-Fi 7 có làm mạng nhà bạn nhanh hơn không?",
+          "say": "Nhưng wai fai bảy có làm mạng nhà bạn nhanh hơn không?"
+        },
+        {
+          "text": "Không. Nó chỉ nhanh hơn đoạn cục phát tới máy.",
+          "say": "Không. Nó chỉ nhanh hơn đoạn cục phát tới máy."
+        },
+        {
+          "text": "Gói mạng 300 Mbps thì vẫn là 300 Mbps.",
+          "say": "Gói mạng ba trăm mê ga bít trên giây thì vẫn là ba trăm mê ga bít trên giây."
+        }
+      ]
+    },
+    {
+      "id": "s08-apply",
+      "lines": [
+        {
+          "text": "Muốn thấy khác biệt, phải có cục phát Wi-Fi 7.",
+          "say": "Muốn thấy khác biệt, phải có cục phát wai fai bảy."
+        },
+        {
+          "text": "Cổng mạng từ 1 Gbps, và thiết bị cũng Wi-Fi 7.",
+          "say": "Cổng mạng từ một gi ga bít, và thiết bị cũng wai fai bảy."
+        },
+        {
+          "text": "Đứng gần cục phát thì tốc độ mới cao.",
+          "say": "Đứng gần cục phát thì tốc độ mới cao."
+        }
+      ]
+    },
+    {
+      "id": "s09-tips",
+      "lines": [
+        {
+          "text": "Đáng nâng khi nhà đông thiết bị."
+        },
+        {
+          "text": "Chơi cloud game hay truyền file trong LAN.",
+          "say": "Chơi clao game hay truyền phai trong lan."
+        },
+        {
+          "text": "Còn mạng nhà còn chậm thì chưa cần vội."
+        }
+      ]
+    },
+    {
+      "id": "s10-outro",
+      "outro": true,
+      "lines": [
+        {
+          "text": "Cục phát nhà bạn đang là Wi-Fi mấy?",
+          "say": "Cục phát nhà bạn đang là wai fai mấy?"
+        },
+        {
+          "text": "Bình luận để mình cùng xem nhé."
+        }
+      ]
+    }
+  ]
+}

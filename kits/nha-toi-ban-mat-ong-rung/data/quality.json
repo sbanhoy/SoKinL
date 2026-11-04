@@ -1,0 +1,17 @@
+{
+  "mode": "auto-draft",
+  "format": "short",
+  "runtime": 35,
+  "selected_kit": "farm",
+  "engine": "cloud-llm",
+  "editorial_core": {
+    "target_audience": "Người mua mật ong lo sợ mua phải hàng giả, pha đường kém chất lượng",
+    "pain_or_curiosity": "Sợ mất tiền oan khi mua phải mật ong pha đường loãng",
+    "core_message": "Mật ong rừng nguyên chất chuẩn xịn từ tay người bản địa"
+  },
+  "selected_hook": "Mua mật ong dính toàn nước đường, phí tiền.",
+  "word_rate_status": "passed (<= 12 words/scene, 2.5–3 wps)",
+  "text_overflow_status": "passed (<= 7 words, < 40 chars/scene)",
+  "note": "Chọn kit thủ công: Farm market",
+  "reason": "Chọn kit thủ công: Farm market"
+}

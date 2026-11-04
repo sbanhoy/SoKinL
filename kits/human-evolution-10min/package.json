@@ -1,0 +1,22 @@
+{
+  "name": "human-evolution-10min",
+  "private": true,
+  "version": "1.0.0",
+  "description": "TỪ VƯỢN ĐẾN NGƯỜI — Discovery-style 10-minute documentary (Remotion 1920x1080@30fps)",
+  "scripts": {
+    "studio": "remotion studio src/index.jsx",
+    "render:demo": "node scripts/render/render-segment.mjs --id demo",
+    "render:segment": "node scripts/render/render-segment.mjs",
+    "render:all": "node scripts/render/render-all.mjs",
+    "verify": "node scripts/render/verify-render.mjs",
+    "stills": "node scripts/render/stills.mjs",
+    "placeholder": "node scripts/render/make-placeholder-data.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.538",
+    "@remotion/fonts": "4.0.538",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.538"
+  }
+}

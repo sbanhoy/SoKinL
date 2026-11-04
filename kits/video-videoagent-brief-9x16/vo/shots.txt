@@ -1,0 +1,7 @@
+0.000 2.426 aurora-field.mp4 1 1
+2.426 1.800 fractal-zoom.mp4 2 1
+4.226 1.947 chart-bars.mp4 3 2
+6.173 2.059 aurora-field.mp4 4 2
+8.232 1.915 fractal-zoom.mp4 5 3
+10.147 2.675 chart-bars.mp4 6 3
+12.822 2.178 aurora-field.mp4 7 4

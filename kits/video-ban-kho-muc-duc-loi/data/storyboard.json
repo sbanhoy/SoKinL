@@ -1,0 +1,70 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "hook",
+      "lines": [
+        {
+          "text": "Mực mỏng teo tóp"
+        }
+      ],
+      "audioDuration": 2.51,
+      "sceneDuration": 3.01,
+      "duration": 3.01
+    },
+    {
+      "id": "s02",
+      "type": "label",
+      "top": "KHÔ MỰC ĐỨC LỢI",
+      "title": "Đức Lợi dày mình",
+      "bottom": "",
+      "audioDuration": 2.59,
+      "sceneDuration": 3.09,
+      "duration": 3.09
+    },
+    {
+      "id": "s03",
+      "type": "tips",
+      "title": "Chất lượng",
+      "card": {
+        "label": "Đặc tính",
+        "items": [
+          {
+            "text": "Thơm lừng đậm vị"
+          }
+        ]
+      },
+      "audioDuration": 2.98,
+      "sceneDuration": 3.48,
+      "duration": 3.48
+    },
+    {
+      "id": "s04",
+      "type": "tips",
+      "title": "Giá bán",
+      "card": {
+        "label": "Ưu đãi",
+        "items": [
+          {
+            "text": "Giá 960K"
+          }
+        ]
+      },
+      "audioDuration": 5.23,
+      "sceneDuration": 5.73,
+      "duration": 5.73
+    },
+    {
+      "id": "s05",
+      "type": "offer",
+      "price": "960K",
+      "unit": "đ",
+      "per": "kg",
+      "stamp": "GIÁ THAM KHẢO 10/2026",
+      "cta": "Gọi 0933 522 175 đặt hàng nhé.",
+      "audioDuration": 2.43,
+      "sceneDuration": 2.93,
+      "duration": 2.93
+    }
+  ]
+}

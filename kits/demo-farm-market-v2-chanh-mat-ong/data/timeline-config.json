@@ -1,0 +1,17 @@
+{
+  "duration": 37.5,
+  "fps": 30,
+  "tempo": 1,
+  "kick": [
+    [
+      8,
+      60
+    ]
+  ],
+  "drops": [
+    20
+  ],
+  "anchors": {},
+  "outroBed": null,
+  "musicDb": 6
+}

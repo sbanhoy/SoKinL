@@ -1,0 +1,164 @@
+{
+  "generated_at": "2026-11-03T08:30:00+07:00",
+  "scope": "workspace Content Creater + studio/flow/vay/house/RM",
+  "source_of_truth": [
+    ".agents/state/HANDOFF-session-*.md (38)",
+    ".agents/runs/*/RESULT.md (76)",
+    "sokinl-house git log (32 commits since 2026-10-30)",
+    "live checks run 2026-11-03"
+  ],
+  "legend": {
+    "evidence": { "V": "verified this session", "C": "per handoff/RESULT, not re-run", "X": "unverified" },
+    "state": ["LIVE", "DO", "CHO_ANH", "HONG", "BO"]
+  },
+  "stats": {
+    "handoffs": 38,
+    "worker_runs": 76,
+    "project_dirs": 97,
+    "mp4_in_out": 95,
+    "out_size_gb": 4.2,
+    "tool_scripts": 91,
+    "specs": 12,
+    "plans": 10,
+    "house_commits_since_1030": 32,
+    "house_tests": "155/155 pass",
+    "kits_live": 16,
+    "kits_slots_total": 40,
+    "kits_missing_g3": 11,
+    "kits_missing_g1_legacy": 9,
+    "disk_free_gb": 33
+  },
+  "territories": [
+    {
+      "id": "T1",
+      "name": "Studio SoKinL",
+      "state": "LIVE",
+      "hosts": ["https://studio.kimminso.com", "https://flow.kimminso.com"],
+      "evidence": "V: both return 200",
+      "done": ["golive studio+flow", "passcode removed", "13 kit GIF preview", "kit feedback API", "donate QR", "impeccable 139->7 source issues", "16/16 G0+G1", "unboxing sample v1 + qc.json"],
+      "open": ["23 empty slots by 15/11", "unboxing calibration 2/5", "no DESIGN.md", "CTA flow undecided"],
+      "blockers": ["time budget: 23 kits / 12 days / 0 buffer"],
+      "files": ["sokinl-ai/app/kits.mjs", "sokinl-ai/web/studio-3d-live.{html,js,css}", ".agents/state/GOAL-15-11.md", ".agents/state/kit-roadmap.md"]
+    },
+    {
+      "id": "T2",
+      "name": "House",
+      "state": "LIVE",
+      "hosts": ["https://house.kimminso.com", "http://127.0.0.1:7787/viec"],
+      "evidence": "V: /viec 302, npm test 155/155, HEAD 0c98305 2026-11-03 07:06",
+      "done": ["task board 4 cols + events + version", "13 AI personas + ai:director", "3-tier planner", "AI dispatch to cc-task", "background jobs", "progress block", "telegram via planner", "cost caps 20/day 50/week"],
+      "open": ["auto model ladder", "cost monitor on board", "N+1 run query", "telegram init order", "orphan run", "double notify", "phone dispatch untested", "in-chat notify on job done"],
+      "blockers": ["sokinl-house/data/company/ missing => Supabase SQL not pasted"],
+      "files": ["sokinl-house/server/*.mjs", "docs/ECOSYSTEM-MAP.md"]
+    },
+    {
+      "id": "T3",
+      "name": "Vay + RM",
+      "state": "LIVE",
+      "hosts": ["https://vay.kimminso.com", "https://rm.kimminso.com"],
+      "evidence": "V: vay 200; C: deploy ed2f4a4, Actions 41465513247 success",
+      "done": ["new landing page", "working loan calculator", "lead form to fn_web_lead"],
+      "open": ["4 rates unconfirmed", "MFC/SPR/SRP mapping is a guess", "vay-demo CNAME 530", "demo A approval"],
+      "blockers": ["needs anh confirmation on rates"],
+      "files": ["vay-kimminso/index.html", "repo ~/Developer/vscode/shinhan-banker-web"]
+    },
+    {
+      "id": "T4",
+      "name": "Video engine",
+      "state": "DO",
+      "evidence": "C: e1..e6.mp4 5.00s 1080x1920, concat-test 30.000s, auto-edit 62/62",
+      "done": ["6 motion effects", "Leica LUT", "concat demuxer", "auto-edit P1", "long-form spec"],
+      "open": ["e4 bbox gate wrong", "concat not wired into footage-bum", "no auto effect windows from words.json", "auto-edit P2"],
+      "blockers": ["direct 30min render = 9.7h, must use concat path"],
+      "files": ["tools/vfx/", "tools/auto-edit/", "docs/superpowers/specs/2026-11-03-long-form-30-phut.md"]
+    },
+    {
+      "id": "T5",
+      "name": "Content & publishing",
+      "state": "HONG",
+      "evidence": "C: radar runs 01-03/11; queue 7 posts; publish dry-run only",
+      "done": ["radar Playwright", "daily 08:00 schedule", "taste.md", "7-post queue", "niche findings"],
+      "open": ["nothing posted for real", "Top the hoan tien video undecided"],
+      "blockers": ["FB session dead since 01/11", "phone not paired for TikTok watch history"],
+      "files": ["~/.dsh-browser/"]
+    },
+    {
+      "id": "T6",
+      "name": "Infra",
+      "state": "HONG",
+      "evidence": "V: viec/chat do not resolve; root .git HEAD is 0 bytes",
+      "done": ["tailscale userspace", "adb installed", "workspace moved off iCloud"],
+      "open": ["root git broken", "house has no remote", "tailscale manual restart", "vay-demo CNAME dangling", "chat 502"],
+      "blockers": [],
+      "files": [".git/HEAD", ".agents/backup/cleanup-2026-10-31/"]
+    },
+    {
+      "id": "T7",
+      "name": "Harness & skills",
+      "state": "LIVE",
+      "evidence": "C",
+      "done": ["15 superpowers + bootstrap plugin", "impeccable + agent bridge", "ds-gu-anh-long locked skill", "14 emil skills", "motion-design", "design-dna", "threejs-webgl", "8 GSAP skills", "2 free worker bridges"],
+      "open": ["no DESIGN.md", "skill drift between ~/.agents and ~/.claude"],
+      "blockers": [],
+      "files": ["~/.agents/skills/", "tools/impeccable-agent.sh", "tools/dsh-superpowers/"]
+    }
+  ],
+  "tasks": [
+    { "id": "A1", "title": "Paste 2 SQL files into Supabase", "type": "CHO_ANH", "blocks": "house real numbers", "verify": "ls sokinl-house/data/company/rm-snapshot.json", "source": "handoff e6be74ee" },
+    { "id": "A2", "title": "Confirm 4 loan rates + MFC/SPR/SRP mapping", "type": "CHO_ANH", "blocks": "financial claim accuracy", "verify": "compare with Shinhan rate sheet 11/2026", "source": "handoff 756f40a2" },
+    { "id": "A3", "title": "Re-import Facebook cookie", "type": "CHO_ANH", "blocks": "FB reading/posting", "verify": "~/.dsh-browser/trend status", "source": "handoff 8722edd1" },
+    { "id": "A4", "title": "Pair phone ADB + Tailscale", "type": "CHO_ANH", "blocks": "TikTok watch history", "verify": "adb devices", "source": "handoff 8722edd1" },
+    { "id": "A5", "title": "Decide on 'Top the hoan tien 2026' video", "type": "CHO_ANH", "blocks": "content direction", "verify": "decision in chat", "source": "handoff 8722edd1" },
+    { "id": "B1", "title": "House: auto model ladder + cost monitor UI", "type": "DO", "blocks": "all jobs stuck at tier 1", "verify": "cc-usage.csv + UI", "source": "handoff 9669334e" },
+    { "id": "B2", "title": "Review 2 foreign commits on main (c9ddd00, c9713bc)", "type": "DO", "blocks": "unreviewed code in production", "verify": "git -C sokinl-house log", "source": "handoff 9669334e" },
+    { "id": "B3", "title": "15/11 milestone: 23 kits remain, 1/24 done", "type": "DO", "blocks": "deadline", "verify": "GOAL-15-11-nhat-ky.md", "source": "GOAL-15-11" },
+    { "id": "B4", "title": "Wire segments.py+pipeline.py into footage-bum kit", "type": "DO", "blocks": "long-form 30min", "verify": "90s test final.mp4", "source": "handoff ee13c64a" },
+    { "id": "C1", "title": "11/16 kits missing G3 (sample or qc.json)", "type": "DO", "blocks": "QC evidence", "verify": "theme-gate.mjs G3", "source": "V" },
+    { "id": "C2", "title": "9 legacy kits missing G1 research", "type": "DO", "blocks": "sourced claims", "verify": "theme-gate.mjs G1", "source": "V" },
+    { "id": "C3", "title": "Fix e4 bbox in check_overlay.py", "type": "DO", "blocks": "trustworthy gate", "verify": "check_overlay.py --e 4", "source": "handoff ee13c64a" },
+    { "id": "C4", "title": "auto-edit P2: LLM judge, shorts, review.html", "type": "DO", "blocks": "long footage use", "verify": "venv run on 20-30min file", "source": "handoff d8e24a0d" },
+    { "id": "C5", "title": "unboxing calibration 3-5 + register in kits.mjs", "type": "DO", "blocks": "kit 17 live", "verify": "kits/unboxing/out/qc.json", "source": "GOAL-15-11" },
+    { "id": "C6", "title": "Name 3 kits outside the table", "type": "CHO_ANH", "blocks": "3 slots golive", "verify": "roadmap rows 31/32/36", "source": "handoff ed9582f9" },
+    { "id": "D1", "title": "Publish 7 queued posts (dry-run only)", "type": "DO", "blocks": "public output", "verify": "live post URLs", "source": "handoff 8722edd1" },
+    { "id": "D2", "title": "Remove dangling vay-demo CNAME (530)", "type": "DO", "blocks": "DNS hygiene", "verify": "dig", "source": "handoff 756f40a2" },
+    { "id": "D3", "title": "chat.kimminso.com 502 (origin :3099 off)", "type": "BO", "blocks": "nothing", "verify": "curl -I", "source": "V" },
+    { "id": "E1", "title": "Root workspace git is broken (.git/HEAD 0 bytes)", "type": "HONG", "blocks": "version control for 97 projects", "verify": "git status", "source": "V" },
+    { "id": "E2", "title": "House repo has no remote", "type": "DO", "blocks": "off-machine backup", "verify": "git remote -v", "source": "C" },
+    { "id": "E3", "title": "Tailscale must be restarted manually after reboot", "type": "DO", "blocks": "PC to Mac link", "verify": "tailscale status", "source": "handoff 8722edd1" },
+    { "id": "E4", "title": "Cesium test B needs Google API key", "type": "CHO_ANH", "blocks": "3D map branch", "verify": "tiles endpoint returns 200", "source": "handoff dab17194" },
+    { "id": "F1", "title": "No DESIGN.md for sokinl-ai", "type": "DO", "blocks": "UI worker context", "verify": "/impeccable document", "source": "handoff 5b780897" },
+    { "id": "F2", "title": "CTA 'Tao video ngay' flow undecided", "type": "CHO_ANH", "blocks": "new user UX", "verify": "decision", "source": "handoff 5b780897" },
+    { "id": "F3", "title": "7 kits no demo render, 6 kits no standard playbook", "type": "DO", "blocks": "catalog consistency", "verify": "ls sokinl-ai/kits", "source": "handoff fde46af5" },
+    { "id": "G1", "title": "House ops debt: N+1, telegram boot order, orphan run, double notify", "type": "DO", "blocks": "stability under load", "verify": "npm test + code read", "source": "handoff 9669334e" },
+    { "id": "G2", "title": "Job completion notifies Telegram only, not chat", "type": "DO", "blocks": "user must refresh", "verify": "dispatch a job on web", "source": "handoff e6be74ee" }
+  ],
+  "decisions_pending": [
+    "4 loan rates + product code mapping",
+    "3 kit names outside the table",
+    "CTA flow: straight build from sample prompt?",
+    "Content direction: top cashback cards video"
+  ],
+  "audit_questions": [
+    "Does '16 kits live' match the real DOM?",
+    "Why does the kit gate pass G1 for 9 legacy kits with no research?",
+    "Which 11 kits miss G3, and do they miss video or qc.json?",
+    "Are house's 155 tests touching real SQLite or only mocks?",
+    "Where did the 4 loan rates come from and do they match Shinhan's November sheet?",
+    "Which handoffs claim done while the artifact is absent?",
+    "Which runs lack RESULT.md or have RESULT but no product?",
+    "Is 23 kits in 12 days credible at 8 steps per kit?",
+    "Any unapproved financial/medical/legal claim on a public surface?",
+    "Any customer data in prompts, logs, or repo files?",
+    "If the disk dies today, what is unrecoverable?",
+    "Real AI spend since 30/10 vs the $20/day cap?",
+    "Any loop (chat, cron, run) running unsupervised?",
+    "Where do AGENTS.md rules disagree with actual practice?"
+  ],
+  "unknowns": [
+    "queue.json content accuracy",
+    "which of 95 mp4 are deliverables vs scratch",
+    "RESULT.md vs artifact cross-check not done",
+    "real AI spend not measured",
+    "rm.kimminso.com and Supabase liveness not checked"
+  ]
+}

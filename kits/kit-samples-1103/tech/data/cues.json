@@ -1,0 +1,62 @@
+[
+  {
+    "sfx": "synth-pop",
+    "scene": "s01-hook",
+    "word": "SSD",
+    "vol": 0.2
+  },
+  {
+    "sfx": "synth-whoosh",
+    "scene": "s02-queue",
+    "at": 0,
+    "vol": 0.2
+  },
+  {
+    "sfx": "synth-pop",
+    "scene": "s02-queue",
+    "word": "SATA",
+    "vol": 0.2
+  },
+  {
+    "sfx": "synth-pop",
+    "scene": "s02-queue",
+    "word": "NVMe",
+    "vol": 0.2
+  },
+  {
+    "sfx": "synth-whoosh",
+    "scene": "s03-speed",
+    "at": 0,
+    "vol": 0.2
+  },
+  {
+    "sfx": "synth-tick",
+    "scene": "s03-speed",
+    "word": "SATA",
+    "vol": 0.2
+  },
+  {
+    "sfx": "synth-pop",
+    "scene": "s03-speed",
+    "word": "NVMe",
+    "vol": 0.2
+  },
+  {
+    "sfx": "synth-success",
+    "scene": "s03-speed",
+    "word": "12",
+    "vol": 0.22
+  },
+  {
+    "sfx": "synth-whoosh",
+    "scene": "s04-outro",
+    "at": 0,
+    "vol": 0.2
+  },
+  {
+    "sfx": "synth-pop",
+    "scene": "s04-outro",
+    "word": "Bình",
+    "vol": 0.2
+  }
+]

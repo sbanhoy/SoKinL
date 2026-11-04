@@ -1,0 +1,279 @@
+#!/usr/bin/env bash
+# gemini-provider — biến tài khoản Gemini/Antigravity (free) thành 1 provider
+# OpenAI-compatible nạp vào DSH.
+#
+# Kiến trúc:
+#   DSH (llm-pi-ai route "gemini-free") -> http://127.0.0.1:9788/v1
+#     -> antigravity-oauth-proxy (npm, Go binary)
+#     -> https://daily-cloudcode-pa.googleapis.com/v1internal:*
+#     -> OAuth token lấy từ keychain slot của `agy` (service=gemini, account=antigravity)
+#
+# Lệnh:
+#   gemini-provider setup [--account EMAIL]  đồng bộ creds keychain/account -> file creds
+#   gemini-provider run                      chạy proxy foreground (launchd dùng lệnh này)
+#   gemini-provider start|stop|restart       chạy/dừng thủ công (không cần launchd)
+#   gemini-provider status                   launchd + HTTP /v1/models
+#   gemini-provider test [model]             gọi thử 1 completion qua proxy
+#   gemini-provider install                  cài LaunchAgent (tự chạy khi login, KeepAlive)
+#   gemini-provider uninstall                gỡ LaunchAgent
+#   gemini-provider logs                     tail log
+#   gemini-provider show                     in baseURL + key + model ids (để nạp vào DSH)
+#
+# Bảo mật: state/gemini-provider.env và ~/.config/antigravity-oauth-proxy/oauth_creds.json
+# chứa OAuth token -> giữ 600, không commit/chia sẻ.
+set -uo pipefail
+
+SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+ROOT="$(cd "$SELF_DIR/../.." && pwd -P)"
+AGENTS="$ROOT/.agents"
+STATE="$AGENTS/state/gemini-provider.env"
+# Log nằm ngoài ~/Documents: launchd/TCC không cho tiến trình nền đọc file trong Documents.
+LOG_DIR="$HOME/Library/Logs/dsh-gemini-provider"
+LOG="$LOG_DIR/provider.log"
+ERRLOG="$LOG_DIR/provider.err.log"
+RUNDIR="$HOME/Library/Application Support/dsh-gemini-provider"
+ENVF="$RUNDIR/provider.env"
+RUNNER="$RUNDIR/run.sh"
+CREDS="$HOME/.config/antigravity-oauth-proxy/oauth_creds.json"
+PROXY_BIN="${PROXY_BIN:-/opt/homebrew/bin/antigravity-oauth-proxy}"
+LABEL="sh.dsh.gemini-provider"
+PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
+PY="/opt/homebrew/bin/python3"
+ACCOUNTS="$AGENTS/accounts"
+
+die() { printf 'gemini-provider: %s\n' "$1" >&2; exit "${2:-1}"; }
+[ -f "$STATE" ] || die "thiếu $STATE (chạy: gemini-provider setup)" 2
+set -a; . "$STATE"; set +a
+: "${PROXY_PORT:=9788}"
+: "${PROXY_BASE_URL:=http://127.0.0.1:$PROXY_PORT}"
+: "${CLOUDCODE_OAUTH_CREDS_PATH:=$CREDS}"
+
+# ---------- creds ----------
+write_creds_from_blob() {
+  local blob="$1"
+  printf '%s' "$blob" | CREDS_OUT="$CLOUDCODE_OAUTH_CREDS_PATH" "$PY" -c '
+import base64, json, os, sys, datetime
+raw = sys.stdin.read().strip()
+pref = "go-keyring-base64:"
+if not raw.startswith(pref):
+    # chấp nhận file accounts/<email>.json chứa đúng 1 dòng blob
+    raise SystemExit("blob không đúng định dạng " + pref)
+obj = json.loads(base64.b64decode(raw[len(pref):] + "=" * (-len(raw[len(pref):]) % 4)))
+tok = obj.get("token") or {}
+if not tok.get("access_token"):
+    raise SystemExit("blob thiếu access_token")
+exp = None
+try:
+    if tok.get("expiry"):
+        exp = int(datetime.datetime.fromisoformat(tok["expiry"]).timestamp() * 1000)
+    elif tok.get("expires_in"):
+        exp = int((datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(seconds=int(tok["expires_in"]))).timestamp() * 1000)
+except Exception:
+    exp = None
+if exp is None:
+    exp = int((datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(seconds=3000)).timestamp() * 1000)
+creds = {
+    "access_token": tok["access_token"],
+    "refresh_token": tok.get("refresh_token", ""),
+    "expiry_date": exp,
+    "token_type": tok.get("token_type", "Bearer"),
+    "scope": tok.get("scope", ""),
+    "id_token": tok.get("id_token", ""),
+}
+path = os.environ["CREDS_OUT"]
+os.makedirs(os.path.dirname(path), mode=0o700, exist_ok=True)
+fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+with os.fdopen(fd, "w") as f:
+    json.dump(creds, f, indent=2)
+print("creds ->", path, "| refresh:", "có" if creds["refresh_token"] else "KHÔNG", "| expires:", datetime.datetime.fromtimestamp(exp/1000).strftime("%Y-%m-%d %H:%M"))
+' CREDS_OUT="$CLOUDCODE_OAUTH_CREDS_PATH"
+}
+
+cmd_setup() {
+  local account=""
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      --account) account="${2:-}"; shift 2 ;;
+      *) die "setup: tham số lạ: $1" 2 ;;
+    esac
+  done
+  local blob
+  if [ -n "$account" ]; then
+    local f="$ACCOUNTS/$account.json"
+    [ -f "$f" ] || die "không thấy file account: $f" 2
+    blob="$(cat "$f")"
+    echo "nguồn: account file $f"
+  else
+    blob="$(/usr/bin/security find-generic-password -s gemini -a antigravity -w 2>/dev/null)" \
+      || die "không đọc được keychain slot (service=gemini account=antigravity) — đăng nhập agy trước" 2
+    echo "nguồn: keychain slot agy"
+  fi
+  write_creds_from_blob "$blob" || die "ghi creds thất bại" 2
+}
+
+# ---------- process ----------
+is_running() {
+  curl -fsS -m 3 "$PROXY_BASE_URL/v1/models" -H "Authorization: Bearer $ADMIN_API_KEY" >/dev/null 2>&1
+}
+
+cmd_run() {
+  # Foreground/debug; LaunchAgent dùng runner riêng (xem cmd_install) để tránh TCC.
+  [ -f "$CLOUDCODE_OAUTH_CREDS_PATH" ] || die "thiếu creds — chạy: gemini-provider setup" 2
+  export ADMIN_API_KEY PORT="$PROXY_PORT" CLOUDCODE_OAUTH_CREDS_PATH
+  exec "$PROXY_BIN"
+}
+
+cmd_start() {
+  if is_running; then echo "✓ proxy đã chạy: $PROXY_BASE_URL"; return 0; fi
+  [ -f "$CLOUDCODE_OAUTH_CREDS_PATH" ] || cmd_setup
+  mkdir -p "$LOG_DIR"
+  ( set -a; . "$STATE"; set +a
+    ADMIN_API_KEY="$ADMIN_API_KEY" PORT="$PROXY_PORT" CLOUDCODE_OAUTH_CREDS_PATH="$CLOUDCODE_OAUTH_CREDS_PATH" \
+      nohup "$PROXY_BIN" >> "$LOG" 2>&1 & echo $! > "$AGENTS/state/gemini-provider.pid" )
+  sleep 2
+  is_running && echo "✓ đã chạy: $PROXY_BASE_URL (log: $LOG)" || die "không khởi động được, xem $LOG" 1
+}
+
+cmd_stop() {
+  local pid
+  pid="$(cat "$AGENTS/state/gemini-provider.pid" 2>/dev/null || true)"
+  if [ -n "${pid:-}" ] && kill -0 "$pid" 2>/dev/null; then kill "$pid" && echo "✓ đã dừng pid $pid"; else
+    pid="$(lsof -nP -iTCP:"$PROXY_PORT" -sTCP:LISTEN -t 2>/dev/null | head -1 || true)"
+    [ -n "${pid:-}" ] && kill "$pid" && echo "✓ đã dừng pid $pid" || echo "• proxy không chạy"
+  fi
+  rm -f "$AGENTS/state/gemini-provider.pid"
+}
+
+cmd_restart() {
+  if launchctl print "gui/$(id -u)/$LABEL" >/dev/null 2>&1; then
+    cmd_setup && launchctl kickstart -k "gui/$(id -u)/$LABEL" && echo "✓ đã restart LaunchAgent"
+  else
+    cmd_stop; sleep 1; cmd_start
+  fi
+}
+
+# ---------- launchd ----------
+cmd_install() {
+  mkdir -p "$(dirname "$PLIST")" "$LOG_DIR" "$RUNDIR"
+  [ -f "$CLOUDCODE_OAUTH_CREDS_PATH" ] || cmd_setup
+  cp "$STATE" "$ENVF" && chmod 600 "$ENVF"
+  cat > "$RUNNER" <<RUNNER_EOF
+#!/bin/bash
+set -u
+. "$ENVF"
+export ADMIN_API_KEY CLOUDCODE_OAUTH_CREDS_PATH
+export PORT="${PROXY_PORT:-9788}"
+exec "$PROXY_BIN"
+RUNNER_EOF
+  chmod +x "$RUNNER"
+  cat > "$PLIST" <<PLIST_EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>$LABEL</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>$RUNNER</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key><string>/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>HOME</key><string>$HOME</string>
+  </dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>10</integer>
+  <key>StandardOutPath</key><string>$LOG</string>
+  <key>StandardErrorPath</key><string>$ERRLOG</string>
+</dict>
+</plist>
+PLIST_EOF
+  launchctl bootout "gui/$(id -u)/$LABEL" >/dev/null 2>&1 || true
+  launchctl bootstrap "gui/$(id -u)" "$PLIST" || die "launchctl bootstrap thất bại" 1
+  launchctl kickstart -k "gui/$(id -u)/$LABEL" >/dev/null 2>&1 || true
+  echo "✓ đã cài LaunchAgent $LABEL (tự chạy khi login, tự bật lại nếu chết)"
+}
+
+cmd_uninstall() {
+  launchctl bootout "gui/$(id -u)/$LABEL" >/dev/null 2>&1 || true
+  rm -f "$PLIST"
+  [ -d "$RUNDIR" ] && rm -rf "$RUNDIR"
+  echo "✓ đã gỡ LaunchAgent $LABEL"
+}
+
+# ---------- status/test/show ----------
+cmd_status() {
+  echo "baseURL    : $PROXY_BASE_URL"
+  echo "creds      : $CLOUDCODE_OAUTH_CREDS_PATH"
+  echo "proxy bin  : $PROXY_BIN"
+  if launchctl print "gui/$(id -u)/$LABEL" >/dev/null 2>&1; then
+    echo "launchd    : ✓ đã cài ($LABEL)"
+  else
+    echo "launchd    : ✗ chưa cài (dùng: gemini-provider install)"
+  fi
+  if is_running; then
+    local n
+    n="$(curl -sS -m 8 "$PROXY_BASE_URL/v1/models" -H "Authorization: Bearer $ADMIN_API_KEY" | "$PY" -c 'import json,sys; d=json.load(sys.stdin); print(len(d.get("data",[])))' 2>/dev/null)"
+    echo "http       : ✓ sống ($PROXY_BASE_URL) · ${n:-?} models"
+  else
+    echo "http       : ✗ không phản hồi (xem: gemini-provider logs)"
+  fi
+}
+
+cmd_test() {
+  local model="${1:-gemini-3.8-flash-high}" t
+  t="$(date +%s)"
+  curl -sS -m 90 "$PROXY_BASE_URL/v1/chat/completions" \
+    -H "Authorization: Bearer $ADMIN_API_KEY" -H "Content-Type: application/json" \
+    -d "{\"model\":\"$model\",\"messages\":[{\"role\":\"user\",\"content\":\"Say exactly: PONG\"}],\"stream\":false}" \
+  | "$PY" -c 'import json,sys; d=json.load(sys.stdin); m=d["choices"][0]["message"]; print("model:", d.get("model")); print("content:", (m.get("content") or "").strip()[:120]); print("usage:", d.get("usage"))' \
+  || die "gọi proxy thất bại" 1
+  echo "thời gian: $(( $(date +%s) - t ))s"
+}
+
+cmd_show() {
+  echo "DSH provider route (cordis.patch.yml):"
+  cat <<EOF
+
+- id: llm-pi-ai
+  name: "@deepseek-ai/dsh-llm-pi-ai"
+  config:
+    providers:
+      gemini-free:
+        displayName: Gemini Free (Antigravity)
+        api: openai-completions
+        baseURL: $PROXY_BASE_URL/v1
+        headers:
+          Authorization: "Bearer $ADMIN_API_KEY"
+        models:
+          - { id: gemini-3.8-flash-high,   name: "Gemini 3.8 Flash High (Free)",   contextWindow: 1048576, maxTokens: 65536, reasoningEfforts: false }
+          - { id: gemini-3.8-flash-medium, name: "Gemini 3.8 Flash Medium (Free)", contextWindow: 1048576, maxTokens: 65536, reasoningEfforts: false }
+          - { id: gemini-3.8-flash-low,    name: "Gemini 3.8 Flash Low (Free)",    contextWindow: 1048576, maxTokens: 65536, reasoningEfforts: false }
+          - { id: gemini-3-flash,          name: "Gemini 3 Flash (Free)",          contextWindow: 1048576, maxTokens: 65536, reasoningEfforts: false }
+          - { id: gemini-2.5-pro,          name: "Gemini 2.5 Pro (Free)",          contextWindow: 1048576, maxTokens: 65536, reasoningEfforts: false }
+EOF
+  echo
+  echo "API key (nếu thêm qua Settings → Models): $ADMIN_API_KEY"
+}
+
+cmd_logs() {
+  echo "== $LOG"; tail -n 30 "$LOG" 2>/dev/null
+  echo "== $ERRLOG"; tail -n 15 "$ERRLOG" 2>/dev/null
+}
+
+case "${1:-}" in
+  setup)     shift; cmd_setup "$@" ;;
+  run)       cmd_run ;;
+  start)     cmd_start ;;
+  stop)      cmd_stop ;;
+  restart)   cmd_restart ;;
+  status)    cmd_status ;;
+  test)      shift; cmd_test "$@" ;;
+  install)   cmd_install ;;
+  uninstall) cmd_uninstall ;;
+  logs)      cmd_logs ;;
+  show)      cmd_show ;;
+  *) sed -n '2,30p' "$0"; exit 2 ;;
+esac

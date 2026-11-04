@@ -1,0 +1,9 @@
+{
+  "name": "landscape-16x9",
+  "width": 1920,
+  "height": 1080,
+  "safe": { "top": 64, "right": 96, "bottom": 150, "left": 96 },
+  "captions": { "maxWords": 9, "maxChars": 50, "bottom": 44, "width": 1660, "fontSize": 44 },
+  "signature": { "right": 40, "bottom": 22 },
+  "notes": "Caption band = bottom 150 px; nothing else may live there. Signature sits right of the caption band."
+}

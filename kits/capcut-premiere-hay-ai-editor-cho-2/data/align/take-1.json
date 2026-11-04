@@ -1,0 +1,6 @@
+{
+ "schema": 2,
+ "key": "{\"schema\":2,\"engine\":\"vieneu\",\"model\":null,\"voice\":\"Hải Đăng\",\"style\":null,\"language\":\"vi\",\"text\":\"Prompt, RAG, fine-tune, agent: bốn thứ, rất dễ chọn nhầm.\\n\\nPrompt là dán thông tin vào câu hỏi, để mô hình đọc rồi trả lời. Nhanh để thử, nhưng bị giới hạn bởi độ dài ngữ cảnh.\\n\\nRAG là tìm đoạn liên quan trong kho tài liệu, rồi đưa cho mô hình, tài liệu đổi thì cập nhật kho.\\n\\nFine-tune là cho mô hình học thêm từ các ví dụ của bạn. Hợp để đổi giọng và định dạng. Muốn nhớ tài liệu thì thường RAG hợp hơn.\\n\\nAgent là mô hình tự làm nhiều bước. Nó gọi công cụ, xem kết quả, rồi làm tiếp. Linh hoạt hơn, nhưng khó kiểm soát hơn.\\n\\nChọn nhanh nhé. Dữ liệu ngắn: prompt. Tài liệu nhiều, hay đổi: RAG. Cần giọng riêng: fine-tune. Còn agent?\\n\\nAgent chỉ khi việc cần nhiều bước. Gọi công cụ, đọc kết quả, quyết định bước tiếp. Cần kiểm tra kết quả từng bước.\\n\\nBắt đầu từ prompt. Thiếu dữ liệu thì thêm RAG. Agent: khi một lần hỏi không đủ.\\n\\nTập sau: dựng thử một agent nhỏ.\\n\\nBạn đang chọn cách nào? Kể mình nghe nhé.\"}",
+ "seconds": 51.66,
+ "sha256": "730089809f23c44e4e4a174c4dc845c3836efc7ebf7aa6459b3ec058801167bf"
+}

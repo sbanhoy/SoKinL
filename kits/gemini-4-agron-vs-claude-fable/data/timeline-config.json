@@ -1,0 +1,28 @@
+{
+ "duration": 72,
+ "fps": 30,
+ "tempo": 1.12,
+ "kick": [
+  [
+   16,
+   60
+  ],
+  [
+   64,
+   80
+  ]
+ ],
+ "drops": [
+  64
+ ],
+ "anchors": {
+  "s06": {
+   "scene": {
+    "beat": 64
+   }
+  }
+ },
+ "outroBed": null,
+ "musicDb": -3,
+ "segPost": 0.4
+}

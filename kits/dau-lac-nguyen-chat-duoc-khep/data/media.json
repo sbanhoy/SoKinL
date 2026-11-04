@@ -1,0 +1,36 @@
+{
+  "items": [
+    {
+      "kind": "photo",
+      "src": "dau-dau-phong-ep-thu-cong-shop-que1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "orientation": "portrait",
+      "full": "assets/media/dau-dau-phong-ep-thu-cong-shop-que1-full.jpg",
+      "card": "assets/media/dau-dau-phong-ep-thu-cong-shop-que1-card.jpg",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "shows": null
+    },
+    {
+      "kind": "photo",
+      "src": "mayepdau.png",
+      "size": [
+        500,
+        381
+      ],
+      "orientation": "landscape",
+      "full": "assets/media/mayepdau-full.jpg",
+      "card": "assets/media/mayepdau-card.jpg",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "shows": null
+    }
+  ]
+}

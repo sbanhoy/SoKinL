@@ -1,0 +1,14 @@
+{
+  "synth": true,
+  "bpm": 108,
+  "beat0": 0,
+  "dropScene": "s04-numbers",
+  "dropBeat": 48,
+  "output": "assets/audio/music/bgm-raw.wav",
+  "beats": "assets/audio/music/beats.json",
+  "segments": [],
+  "fadeOut": {
+    "beat": 140,
+    "seconds": 2.22
+  }
+}

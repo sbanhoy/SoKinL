@@ -1,0 +1,238 @@
+{
+  "slug": "explainer-ai-for-business",
+  "skill_name": "explainer-ai-for-business-voice",
+  "version": "1.1.0",
+  "edition": "experimental-voice-equivalent",
+  "scriptSchemaVersion": "1.1",
+  "versionBaseline": "Previously unversioned; 1.0.0 is the assumed initial baseline.",
+  "variants": {
+    "music": "$1",
+    "voice": "$2"
+  },
+  "title": "AI cho doanh nghiệp (Voice Edition) — robot phác chì, giải thích kèm lời đọc VieNeu + karaoke captions",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Hải Đăng",
+    "wps": 4.5
+  },
+  "lang": "vi",
+  "languages": [
+    "vi",
+    "en"
+  ],
+  "widgets": [
+    "day-timeline",
+    "before-after",
+    "flow-3step",
+    "chat",
+    "stat",
+    "analogy",
+    "checklist",
+    "load-meter",
+    "fan-out",
+    "delegate-split"
+  ],
+  "extra_scripts": [
+    "review-script.py",
+    "review-ui.py",
+    "review-gate.py"
+  ],
+  "fonts": [
+    {
+      "family": "Mali",
+      "weights": [
+        600,
+        700
+      ]
+    },
+    {
+      "family": "Be Vietnam Pro",
+      "weights": [
+        400,
+        600,
+        700
+      ]
+    }
+  ],
+  "runtime": {
+    "safeZoneDefault": "universal",
+    "safeLayout": {
+      "title": 150,
+      "notes": 285,
+      "gap": 16
+    },
+    "titleImage": "assets/plank-sign.png",
+    "poses": {
+      "intro": "map",
+      "outro": "cheer"
+    },
+    "captionHighlight": "#a24d15",
+    "intro": "notify",
+    "transition": "sweep",
+    "caption": "underline",
+    "outro": "start",
+    "sfx": {
+      "file": "assets/audio/sfx-intro.m4a",
+      "at": 0.2,
+      "volume": 0.5
+    },
+    "layout": "speaker"
+  },
+  "defaultStyle": "pencil-notebook",
+  "styleTokens": {
+    "--paper": "palette.bg",
+    "--ink": "palette.ink",
+    "--accent": "palette.accent",
+    "--hl": "palette.accent2",
+    "--muted": "palette.mute",
+    "--ok": "palette.ok",
+    "--bad": "palette.bad",
+    "--font-display": "fonts.display",
+    "--font-body": "fonts.body"
+  },
+  "art": {
+    "prompt_style": "Graphite pencil sketch illustration with light cross-hatching and soft grey shading, subtle warm beige tint, on a plain pure white background, no paper texture, clean isolated drawings, vintage engineering notebook style.",
+    "mascot": "a small original round-dome robot with one big camera-lens eye, a short antenna, a canvas satchel bag, stubby legs",
+    "poses": {
+      "map": "walking while reading a folded paper map",
+      "magnifier": "leaning forward holding a big magnifying glass",
+      "confused": "scratching its head, confused, a small question mark above",
+      "cheer": "cheerful, one arm raised waving"
+    },
+    "props": {
+      "workflow": "three blank paper cards pinned on a board, connected left to right by hand-drawn arrows",
+      "invoices": "a tall wobbly stack of blank paper invoices and receipts on a small desk",
+      "clock": "a round wall clock next to an hourglass",
+      "counter": "a small shop counter with an old cash register and a paper bag",
+      "inbox": "an overflowing office letter tray full of blank envelopes",
+      "phone": "a smartphone showing blank chat bubbles on its screen"
+    },
+    "header": {
+      "file": "plank-sign.png",
+      "prompt": "A single long empty horizontal weathered wooden signboard plank, rough cut ends, a few nails, wood grain, drawn in pencil with light warm wash, centered, wide aspect, completely blank surface."
+    }
+  },
+  "sales": {
+    "title": "AI cho doanh nghiệp",
+    "tagline": "Giải thích cho chủ doanh nghiệp không rành kỹ thuật: một việc làm tay → AI agent làm thay, tiết kiệm bao nhiêu.",
+    "bullets": [
+      "Robot phác chì, không một từ kỹ thuật trên màn hình",
+      "Một ngày bị ăn giờ, trước/sau, agent làm 3 bước, chat mẫu, tiết kiệm, ví von đời thường, bắt đầu từ đâu",
+      "Hợp cho người bán giải pháp AI, tư vấn chuyển đổi số"
+    ],
+    "example": "Làm video: AI agent nhắc công nợ và đối soát hoá đơn cho công ty phân phối nhỏ"
+  },
+  "limits": {
+    "title": 22,
+    "subtitle": 30,
+    "intro.prompt": 32,
+    "intro.line2a": 16,
+    "intro.line2b": 20,
+    "outro.line2": 20,
+    "outro.line3": 28,
+    "outro.credit": 55,
+    "scene.title": 24,
+    "scene.before": 40,
+    "w.day-timeline.heading": 36,
+    "w.day-timeline.label": 18,
+    "w.day-timeline.summary": 26,
+    "w.before-after.items": 22,
+    "w.before-after.total": 10,
+    "w.flow-3step.heading": 36,
+    "w.flow-3step.title": 12,
+    "w.flow-3step.text": 34,
+    "w.chat.heading": 36,
+    "w.chat.text": 60,
+    "w.analogy.left": 14,
+    "w.analogy.right": 24,
+    "w.analogy.text": 34,
+    "w.checklist.heading": 36,
+    "w.checklist.items": 34,
+    "w.stat.heading": 36,
+    "w.stat.display": 11,
+    "w.load-meter.heading": 36,
+    "w.load-meter.items": 20,
+    "w.load-meter.label": 14,
+    "w.fan-out.label": 14,
+    "w.fan-out.value": 10,
+    "w.fan-out.agent": 4,
+    "w.delegate-split.stamp": 20,
+    "w.delegate-split.title": 16,
+    "w.delegate-split.items": 22
+  },
+  "doc": {
+    "target": [
+      70,
+      85
+    ],
+    "scenes": 7,
+    "step2": "write <project>/script.json (schema below) — start from the sample already in the copy"
+  },
+  "review": {
+    "visualWidgets": [
+      "day-timeline",
+      "flow-3step",
+      "analogy",
+      "load-meter",
+      "fan-out",
+      "delegate-split",
+      "chat",
+      "before-after"
+    ],
+    "minVisualScenes": 3,
+    "brandBlocklist": [
+      "Zalo",
+      "Facebook",
+      "TikTok",
+      "YouTube",
+      "Google",
+      "Microsoft",
+      "Shopee",
+      "ChatGPT",
+      "OpenAI",
+      "Claude",
+      "Gemini",
+      "Copilot",
+      "Zapier",
+      "n8n",
+      "Anthropic",
+      "API",
+      "LLM",
+      "webhook",
+      "prompt",
+      "token",
+      "APIs",
+      "LLMs",
+      "webhooks",
+      "prompts",
+      "tokens"
+    ],
+    "risks": [
+      {
+        "pattern": "(?<!\\w)(?:thay thế (?:nhân viên|con người|nhân sự)|sa thải|cắt giảm nhân sự|không cần (?:nhân viên|người)|replace (?:staff|employees|people|workers)|lay ?offs?|fire (?:staff|employees)|no need for (?:staff|employees))(?!\\w)",
+        "note": "AI replacing staff: the lesson should say the agent takes repetitive work, not people; soften or note why it is fine"
+      },
+      {
+        "pattern": "(?<!\\w)(?:tiết kiệm|nhanh gấp|tăng (?:doanh thu|lợi nhuận)|giảm (?:chi phí|\\d+%)|save[sd]?|faster|cut costs?|increase (?:profits?|revenue|sales)|reduce (?:costs?|expenses)|boost (?:profits?|revenue|sales))(?!\\w)",
+        "note": "an outcome claim: label it an example (hours per day x 22 working days) and never promise it"
+      },
+      {
+        "pattern": "(?<!\\w)(?:mật khẩu|dữ liệu khách hàng|bảo mật|an toàn dữ liệu|customer data|passwords?|privacy|data security|information security|secure|securely|safe|safely|safety|confidential|encrypted?)(?!\\w)",
+        "note": "data or security claim: say what the agent can see, or point to the owner's policy; do not promise safety"
+      }
+    ],
+    "checklist": [
+      "Audience is a business owner who does not code: no technical word (API, prompt, token, LLM, webhook) on screen or in the narration.",
+      "Numbers are examples (hours per day x 22 working days) and say so on screen; no result is promised.",
+      "No product, vendor or model name; no data or security promise."
+    ],
+    "numberSkipKeys": {
+      "day-timeline": [
+        "start",
+        "end",
+        "from",
+        "to"
+      ]
+    }
+  }
+}

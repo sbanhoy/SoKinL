@@ -1,0 +1,13 @@
+{
+  "title": "Mua rẻ, trả hai lần",
+  "source": "Số minh hoạ (2 lần = mua lại sau khi hỏng); không phải số liệu khảo sát, không bịa nguồn.",
+  "voice": { "engine": "none", "voice": "", "tempo": 1.0 },
+  "align": "estimate",
+  "scenes": [
+    { "id": "s01-hook",   "lines": [ { "text": "MUA RẺ" }, { "text": "rồi mua lại lần 2" } ] },
+    { "id": "s02-quote",  "lines": [ { "text": "Không hỏng ngay" }, { "text": "hỏng đúng lúc" } ] },
+    { "id": "s03-number", "lines": [ { "text": "2 LẦN" }, { "text": "tiền cho một món" } ] },
+    { "id": "s04-payoff", "lines": [ { "text": "Rẻ là một cái giá" } ] },
+    { "id": "s05-outro",  "outro": true, "lines": [ { "text": "Bạn từng mua lại món nào?" } ] }
+  ]
+}

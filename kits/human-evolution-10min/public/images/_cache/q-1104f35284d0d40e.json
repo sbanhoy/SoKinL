@@ -1,0 +1,38 @@
+{
+ "query": "cuneiform accounting tokens",
+ "at": "2026-10-27T06:09:52.333Z",
+ "candidates": [
+  {
+   "title": "File:Clay accounting ball with calculi, counters, and evolution of cuneiform - Oriental Institute Museum, University of Chicago - DSC07070.JPG",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Clay_accounting_ball_with_calculi,_counters,_and_evolution_of_cuneiform_-_Oriental_Institute_Museum,_University_of_Chicago_-_DSC07070.JPG",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/3/32/Clay_accounting_ball_with_calculi%2C_counters%2C_and_evolution_of_cuneiform_-_Oriental_Institute_Museum%2C_University_of_Chicago_-_DSC07070.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Clay_accounting_ball_with_calculi%2C_counters%2C_and_evolution_of_cuneiform_-_Oriental_Institute_Museum%2C_University_of_Chicago_-_DSC07070.JPG/1920px-Clay_accounting_ball_with_calculi%2C_counters%2C_and_evolution_of_cuneiform_-_Oriental_Institute_Museum%2C_University_of_Chicago_-_DSC07070.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbWidth": 1600,
+   "thumbHeight": 703,
+   "width": 5472,
+   "height": 2404,
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "artist": "Daderot",
+   "credit": "Own work",
+   "_rank": 0
+  },
+  {
+   "title": "File:Clay bullae OIM.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Clay_bullae_OIM.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/6/61/Clay_bullae_OIM.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Clay_bullae_OIM.jpg/1920px-Clay_bullae_OIM.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbWidth": 1600,
+   "thumbHeight": 837,
+   "width": 2075,
+   "height": 1085,
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Original: Daderot Derivative work : Zunkir",
+   "credit": "File:Clay accounting ball with calculi, counters, and evolution of cuneiform - Oriental Institute M…",
+   "_rank": 1
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "showreel-ink",
+  "title": "Showreel Ink",
+  "aliases": [
+    "motion designer reel",
+    "reel ink",
+    "showreel",
+    "showreel ink"
+  ],
+  "mood": "confident, cinematic, personal — a motion designer's reel built from real facts",
+  "for": "profile intros and personal showreels: founders, speakers, consultants — name, journey, stats, events, photo wall, contact card",
+  "tone": "dark",
+  "palette": {
+    "bg": "#0A1422",
+    "ink": "#F4F2EC",
+    "accent": "#5FA67C",
+    "accent2": "#7CC79A",
+    "surface": "#0E1A2B",
+    "mute": "#8F9BAB"
+  },
+  "fonts": {
+    "display": "Lora",
+    "body": "Be Vietnam Pro",
+    "mono": "JetBrains Mono"
+  },
+  "texture": "flat navy ink with 9% film grain; camera HUD (corner brackets, REC dot, running timecode, scene label, 4-square beat meter)",
+  "easing": {
+    "enter": "expo.out",
+    "exit": "expo.in",
+    "slide": "power4.inOut",
+    "pop": "back.out(2–3)"
+  },
+  "transition": "carried object (dot/line/iris) or hard cut on beat",
+  "caption": "none (music-only)",
+  "motif": "one accent-coloured line or dot that carries the eye between scenes (iris, NOW dot, bar that becomes the avatar ring)",
+  "music": "instrumental hybrid electronic showreel bed, 120 BPM, tension intro, big drop, full-energy middle, dip, one cinematic hit, short tail",
+  "sfx": "air whoosh on whips, short digital glitch on slams, shimmering sting under the contact card",
+  "aspects": [
+    "16:9"
+  ],
+  "engines": {
+    "motion": {
+      "themes": [
+        "profile-intro-16x9"
+      ],
+      "tokens": {
+        "--bg": "palette.bg",
+        "--surface": "palette.surface",
+        "--fg": "palette.ink",
+        "--accent": "palette.accent",
+        "--accent-hi": "palette.accent2",
+        "--mute": "palette.mute",
+        "--serif": "fonts.display",
+        "--sans": "fonts.body",
+        "--mono": "fonts.mono"
+      },
+      "notes": "profile.accent in a project's profile.json overrides --accent/--accent-hi (the person's own brand colour)."
+    }
+  },
+  "source": {
+    "kind": "original",
+    "from": "plans/reports/video-ref-260928-voquoccuong-showreel",
+    "evidence": [
+      "aud-001",
+      "mot-001",
+      "mot-002",
+      "mot-003",
+      "mot-004",
+      "mot-005",
+      "str-001",
+      "str-003",
+      "vis-001",
+      "vis-002",
+      "vis-003",
+      "vis-004"
+    ]
+  }
+}

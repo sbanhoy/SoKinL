@@ -1,0 +1,76 @@
+{
+  "title": "Mac Mini M4 dựng 4K mượt",
+  "source": "data/facts.md",
+  "editorial_core": {
+    "target_audience": "Editor video và nhà sáng tạo nội dung ngân sách 14 triệu",
+    "pain_or_curiosity": "PC truyền thống dựng 4K hay giật đơ và tốn điện",
+    "core_message": "Mac Mini M4 16GB tối ưu phần cứng, dựng 4K mượt mà giá tốt"
+  },
+  "hook_selection": {
+    "hook_candidates": [
+      {
+        "angle": "pain_or_mistake",
+        "text": "Dựng phim 4K trên PC cũ giật đơ, tốn điện."
+      },
+      {
+        "angle": "result_or_stat",
+        "text": "Chỉ 14 triệu dựng 4K mượt bằng Mac Mini M4."
+      },
+      {
+        "angle": "curiosity_question",
+        "text": "Vì sao Mac Mini M4 dựng 4K không giật?"
+      }
+    ],
+    "selected_hook": "Dựng phim 4K trên PC cũ giật đơ, tốn điện.",
+    "selection_reason": "Đánh trúng nỗi đau giật lag và tốn điện của editor dùng PC yếu."
+  },
+  "language": "vi",
+  "align": "estimate",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Hải Đăng"
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "voiceover": "Dựng phim bốn ca trên PC cũ giật đơ, tốn điện.",
+      "on_screen_text": "PC dựng 4K giật đơ",
+      "lines": [
+        {
+          "text": "Dựng phim bốn ca trên PC cũ giật đơ, tốn điện."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "voiceover": "Chip M4 gom chung bộ nhớ, xử lý cực nhanh.",
+      "on_screen_text": "Kiến trúc chip hợp nhất",
+      "lines": [
+        {
+          "text": "Chip M4 gom chung bộ nhớ, xử lý cực nhanh."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "voiceover": "Bản mười sáu gi-ga-bai giá mười bốn triệu kéo mượt timeline nặng.",
+      "on_screen_text": "16GB RAM cân mọi file",
+      "lines": [
+        {
+          "text": "Bản mười sáu gi-ga-bai giá mười bốn triệu kéo mượt timeline nặng."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "voiceover": "Đầu tư thông minh, dựng êm. Lưu lại nhé.",
+      "on_screen_text": "Đầu tư thông minh, lưu ngay",
+      "lines": [
+        {
+          "text": "Đầu tư thông minh, dựng êm. Lưu lại nhé."
+        }
+      ],
+      "outro": true
+    }
+  ]
+}

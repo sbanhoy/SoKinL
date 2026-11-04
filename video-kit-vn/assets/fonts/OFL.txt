@@ -1,0 +1,10 @@
+SIL OPEN FONT LICENSE Version 1.1
+
+Fonts bundled in this kit:
+1. Be Vietnam Pro (c) 2019-2021 VietType & Cuong Dao (https://github.com/bettertype/BeVietnamPro)
+   Licensed under SIL Open Font License, Version 1.1.
+2. Dancing Script (c) 2011 Impallari Type & Pablo Impallari (https://github.com/impallari/Dancing-Script)
+   Licensed under SIL Open Font License, Version 1.1.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is available with a FAQ at: http://scripts.sil.org/OFL

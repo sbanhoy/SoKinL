@@ -1,0 +1,8 @@
+{
+  "_doc": "Scene mixer (phase 3, opt-in). Copy this file to data/style.json to enable it. This build installed: showreel-ink, linen-editorial, swiss-grid, sage-ink-press. base/scenes must name one of those (or one of their aliases). Replace \"<scene-id-from-storyboard.json>\" with a real scene id from data/storyboard.json. chip = show a small '● style <slug>' label per scene (off by default; turn on for a skill-introduction video). Rules: at most 4 styles, and at most 2 body font families before the mixer warns (the build still succeeds; every family named is still bundled and loaded) — a style whose tone differs from base needs theme.json \"styleTones\" to list both tones.",
+  "base": "showreel-ink",
+  "scenes": {
+    "<scene-id-from-storyboard.json>": "linen-editorial"
+  },
+  "chip": false
+}

@@ -1,0 +1,38 @@
+```json
+{
+  "hinh_anh": 7,
+  "nhip": 7,
+  "chu_caption": 5,
+  "am_thanh": 7,
+  "ke_chuyen": 8,
+  "chuyen_nghiep": 7,
+  "uu_diem": [
+    "Giây 0:05 - 0:11: Cú chuyển từ bối cảnh địa chất Omo Kibish sang cận cảnh hộp sọ cổ kết hợp đắt giá với câu dẫn 'chưa có gì cho thấy họ biết kể chuyện', tạo nút thắt tư duy tốt cho người xem.",
+    "Giây 0:11 - 0:16: Trình bày hiện vật viên đá khắc Blombos rất chuẩn mực tài liệu khoa học khi xếp đặt trực quan giữa ảnh chụp thật phía trên, bản vẽ phân tích 9 đường khắc và thước tỉ lệ 1cm phía dưới.",
+    "Giây 0:00 - 0:24: Giọng đọc thuyết minh TTS trầm ấm, phát âm tiếng Việt chuẩn xác và ngắt nhịp đĩnh đạc, kết hợp nền nhạc ambient nguyên sơ tạo được bầu không khí huyền bí, nghiêm túc."
+  ],
+  "nhuoc_diem": [
+    "Giây 0:00 - 0:04: Dòng thông tin phụ 'Kibish - Ethiopia · 233.000 năm' ở góc trên bên trái dùng phông chữ quá mảnh, màu xám nhạt không có nền mờ hỗ trợ nên bị chìm và mất nét vào nền đá phía sau.",
+    "Giây 0:17 - 0:20: Cảnh mặt cắt địa tầng khảo cổ nhìn rất lộn xộn với hàng chục mẩu giấy trắng ghim vách và chiếc máy màu xanh dưới đáy khung hình, thiếu đồ họa phân tầng hoặc highlight vùng trọng tâm.",
+    "Giây 0:21 - 0:24: Bố cục cảnh vỏ ốc đục lỗ xuất hiện một đường cắt dọc thô ở mép trái làm cắt cụt một mảnh hình, tạo cảm giác ghép ảnh/crop khung hình chưa được căn chỉnh tinh tế."
+  ],
+  "loi_nghiem_trong": [
+    {
+      "loi": "Lỗi phụ đề nghiêm trọng: Không viết hoa danh từ riêng ('ethiopia' ở giây 0:03, 'nam phi' ở giây 0:14), chữ đầu câu không viết hoa và bị rớt mất từ đầu tiên ('Hai' trong câu 'Hai trăm ba mươi ba nghìn năm...') ở giây 0:00.",
+      "muc_do": 3
+    },
+    {
+      "loi": "Hoàn toàn thiếu hiệu ứng âm thanh (SFX/Foley) như tiếng gió địa hình, tiếng đá cọ xát tạo rãnh hay tiếng va chạm vỏ sò, khiến dải âm thanh bị phẳng và giảm đáng kể độ cuốn hút.",
+      "muc_do": 2
+    }
+  ],
+  "goi_y": [
+    "Cảnh Kibish (giây 0:00 - 0:04): Thêm lớp nền đen mờ (dark gradient scrim) ở góc trên bên trái để làm nổi bật dòng chú thích địa danh, đồng thời khôi phục từ 'Hai' bị thiếu và viết hoa danh từ riêng 'Ethiopia' trong phụ đề.",
+    "Cảnh hộp sọ (giây 0:05 - 0:11): Tăng độ sâu thị giác bằng chuyển động zoom chậm vào hốc mắt kèm một lớp ánh sáng quét nhẹ (subtle light sweep) khi thuyết minh nhắc tới cụm từ 'biết kể chuyện'.",
+    "Cảnh đá khắc Blombos (giây 0:11 - 0:16): Lồng ghép hiệu ứng âm thanh tiếng mài/khắc đá (stone carving SFX) và cho 9 đường khắc phát sáng nhẹ lần lượt theo lời thuyết minh.",
+    "Cảnh vách địa tầng (giây 0:17 - 0:20): Crop bỏ thiết bị đo màu xanh dưới đáy và thêm viền đồ họa chỉ rõ tầng trầm tích chứa hiện vật thay vì để nguyên hiện trường ngổn ngang tem nhãn.",
+    "Hệ thống phụ đề toàn clip (giây 0:00 - 0:24): Tăng kích thước phông chữ thêm khoảng 15-20%, bổ sung viền đen (drop shadow/stroke) dày hơn và chuẩn hóa viết hoa danh từ riêng để tối ưu trải nghiệm xem trên điện thoại di động."
+  ],
+  "cam_xuc": "Khán giả sẽ cảm nhận đây là một video tài liệu khoa học nghiêm túc, chuẩn mực và đáng tin cậy như sách giáo khoa minh họa chuyển động, nhưng nhịp điệu hình ảnh và âm thanh còn khá tĩnh, cần thêm hiệu ứng âm thanh và điểm nhấn thị giác để thực sự giữ chân họ không lướt qua."
+}
+```

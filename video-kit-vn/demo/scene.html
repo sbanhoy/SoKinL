@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, height=1920">
+  <title>Video Kit VN Demo Reel</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../assets/fonts/script.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: #000000;
+      color: #FFFFFF;
+      position: relative;
+    }
+    .scene {
+      position: absolute;
+      top: 0; left: 0;
+      width: 1080px;
+      height: 1920px;
+      display: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .scene.active {
+      display: block;
+      opacity: 1;
+    }
+
+    /* Safe Container */
+    .safe-box {
+      position: absolute;
+      left: 72px;
+      top: 300px;
+      width: 936px;
+      height: 1300px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* SCENE 1: Hook (0s - 3s) */
+    #scene1 {
+      background: #090D16;
+      background-image: radial-gradient(circle at 50% 30%, rgba(225, 29, 72, 0.25) 0%, transparent 60%);
+    }
+    .s1-center {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .s1-badge {
+      background: #E11D48;
+      color: #FFFFFF;
+      font-size: 32px;
+      font-weight: 900;
+      padding: 12px 36px;
+      border-radius: 999px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 30px;
+    }
+    .s1-huge-num {
+      font-size: 260px;
+      font-weight: 900;
+      color: #FFFFFF;
+      line-height: 0.85;
+      letter-spacing: -12px;
+      text-shadow: 0 0 60px rgba(225, 29, 72, 0.8);
+    }
+    .s1-headline {
+      font-size: 76px;
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -2px;
+      margin-top: 36px;
+    }
+    .s1-sub {
+      font-size: 36px;
+      color: #94A3B8;
+      font-weight: 600;
+      margin-top: 20px;
+    }
+
+    /* SCENE 2: Style Bảng Kem (3s - 6.5s) */
+    #scene2 {
+      background: #F7F4EB;
+      background-image: radial-gradient(#D6D1C4 1.5px, transparent 1.5px);
+      background-size: 32px 32px;
+      color: #1A1A1A;
+    }
+    .s2-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #FFFFFF;
+      border: 3px solid #1A1A1A;
+      box-shadow: 5px 5px 0px #1A1A1A;
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-size: 28px;
+      font-weight: 800;
+      width: fit-content;
+    }
+    .s2-hero {
+      font-size: 64px;
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: -1.5px;
+      margin-top: 24px;
+    }
+    .s2-highlight {
+      background: #FFE853;
+      padding: 2px 14px;
+      border-radius: 8px;
+      border: 2px solid #1A1A1A;
+      box-shadow: 4px 4px 0px #1A1A1A;
+      display: inline-block;
+      transform: rotate(-1.5deg);
+    }
+    .s2-card {
+      background: #FFFFFF;
+      border: 4px solid #1A1A1A;
+      box-shadow: 8px 8px 0px #1A1A1A;
+      border-radius: 24px;
+      padding: 32px 36px;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    .s2-num {
+      background: #FFE853;
+      border: 3px solid #1A1A1A;
+      box-shadow: 3px 3px 0px #1A1A1A;
+      border-radius: 14px;
+      width: 72px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      font-weight: 900;
+    }
+    .s2-card h3 { font-size: 40px; font-weight: 800; }
+    .s2-card p { font-size: 28px; color: #4B5563; font-weight: 500; }
+    .s2-bar {
+      background: #1A1A1A;
+      color: #FFFFFF;
+      padding: 24px 36px;
+      border-radius: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 44px;
+      font-weight: 800;
+      box-shadow: 6px 6px 0px #FFE853;
+    }
+
+    /* SCENE 3: Style Studio Tối (6.5s - 10s) */
+    #scene3 {
+      background: #0A0D14;
+      background-image: radial-gradient(circle at 50% 20%, rgba(0, 240, 255, 0.1) 0%, transparent 60%);
+      color: #FFFFFF;
+    }
+    .s3-hud {
+      display: flex;
+      justify-content: space-between;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      padding: 16px 28px;
+      border-radius: 12px;
+      font-family: monospace;
+      font-size: 24px;
+      color: #00F0FF;
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+    }
+    .s3-hero {
+      font-size: 64px;
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: -1.5px;
+      margin-top: 24px;
+    }
+    .s3-neon {
+      color: #00F0FF;
+      text-shadow: 0 0 25px rgba(0, 240, 255, 0.8);
+    }
+    .s3-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .s3-card {
+      background: rgba(17, 24, 39, 0.85);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      border-radius: 20px;
+      padding: 32px;
+      position: relative;
+    }
+    .s3-card::before {
+      content: ''; position: absolute; top:0; left:0; width: 4px; height: 100%;
+      background: #00F0FF; box-shadow: 0 0 12px #00F0FF;
+    }
+    .s3-num { font-size: 64px; font-weight: 900; color: #00F0FF; font-family: monospace; }
+    .s3-label { font-size: 32px; font-weight: 700; margin-top: 6px; }
+    .s3-bar {
+      background: linear-gradient(90deg, rgba(0, 240, 255, 0.2), rgba(59, 130, 246, 0.2));
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      padding: 24px 36px;
+      border-radius: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 44px;
+      font-weight: 800;
+    }
+
+    /* SCENE 4: Style Báo Giấy (10s - 13.5s) */
+    #scene4 {
+      background: #FAF6ED;
+      color: #24211E;
+      font-family: 'Be Vietnam Pro', Georgia, serif;
+    }
+    .s4-header {
+      border-top: 3px solid #24211E;
+      border-bottom: 1px solid #24211E;
+      padding: 12px 0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+    .s4-kicker { font-size: 28px; font-weight: 800; color: #991B1B; letter-spacing: 3px; }
+    .s4-hero { font-size: 66px; font-weight: 900; line-height: 1.18; letter-spacing: -1.5px; margin-top: 10px; }
+    .s4-divider { border-top: 4px solid #24211E; border-bottom: 1px solid #24211E; height: 7px; margin: 20px 0; }
+    .s4-body {
+      background: #F2ECE0;
+      border-left: 6px solid #24211E;
+      padding: 28px 32px;
+      font-style: italic;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .s4-stamp {
+      align-self: center;
+      border: 6px solid #DC2626;
+      color: #DC2626;
+      padding: 20px 50px;
+      border-radius: 16px;
+      font-size: 48px;
+      font-weight: 900;
+      transform: rotate(-3deg);
+      letter-spacing: 2px;
+    }
+
+    /* SCENE 5: Avatar Faceless & Outro (13.5s - 18s) */
+    #scene5 {
+      background: #0F172A;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(139, 92, 246, 0.3) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(249, 115, 22, 0.3) 0%, transparent 40%);
+      color: #FFFFFF;
+    }
+    .s5-badge {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-size: 28px;
+      font-weight: 800;
+      color: #F97316;
+      width: fit-content;
+    }
+    .s5-hero {
+      font-size: 70px;
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: -2px;
+      margin-top: 20px;
+    }
+    .s5-gradient {
+      background: linear-gradient(90deg, #F97316, #EC4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .s5-counter-box {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 28px;
+      padding: 40px;
+      text-align: center;
+    }
+    .s5-count {
+      font-size: 110px;
+      font-weight: 900;
+      color: #10B981;
+      font-family: monospace;
+      letter-spacing: -4px;
+      text-shadow: 0 0 40px rgba(16, 185, 129, 0.6);
+    }
+    .s5-count-label {
+      font-size: 34px;
+      font-weight: 700;
+      color: #CBD5E1;
+      margin-top: 10px;
+    }
+    .s5-cta {
+      background: #FFFFFF;
+      color: #0F172A;
+      border-radius: 24px;
+      padding: 28px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .s5-cta h2 { font-size: 46px; font-weight: 900; letter-spacing: -0.5px; }
+    .s5-cta span { background: #0F172A; color: #FFFFFF; font-size: 26px; font-weight: 800; padding: 10px 24px; border-radius: 999px; }
+  </style>
+</head>
+<body>
+
+  <!-- SCENE 1: Hook -->
+  <div class="scene" id="scene1">
+    <div class="safe-box">
+      <div class="s1-center">
+        <div class="s1-badge">DỪNG LẠI 3 GIÂY</div>
+        <div class="s1-huge-num">0Đ</div>
+        <div class="s1-headline">CHI PHÍ BẮT ĐẦU</div>
+        <div class="s1-sub">Bộ Kit Video 9:16 Tiếng Việt Tự Chứa</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 2: Style Bảng Kem -->
+  <div class="scene" id="scene2">
+    <div class="safe-box">
+      <div>
+        <div class="s2-tag">⚡ STYLE 01 // BẢNG KEM</div>
+        <h1 class="s2-hero">
+          3 Nguyên Tắc Đi Làm <br>
+          <span class="s2-highlight">Không Bị Kiệt Sức</span>
+        </h1>
+      </div>
+      <div class="s2-card">
+        <div class="s2-num">01</div>
+        <div>
+          <h3>Ranh Giới Cứng Sau 18h</h3>
+          <p>Tắt thông báo công việc, dành trọn vẹn buổi tối cho bản thân.</p>
+        </div>
+      </div>
+      <div class="s2-bar">
+        <span>Lưu lại để áp dụng</span>
+        <span style="font-family:'Dancing Script', cursive; color:#FFE853;">SoKinL AI</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 3: Style Studio Tối -->
+  <div class="scene" id="scene3">
+    <div class="safe-box">
+      <div>
+        <div class="s3-hud">
+          <span>SYS.ACTIVE // NĂNG SUẤT CAO</span>
+          <span>FOCUS: 98.4%</span>
+        </div>
+        <h1 class="s3-hero">
+          Hệ Điều Hành 2026: <br>
+          <span class="s3-neon">Tập Trung Sâu & Tự Động Hoá</span>
+        </h1>
+      </div>
+      <div class="s3-metrics">
+        <div class="s3-card">
+          <div class="s3-num">3X</div>
+          <div class="s3-label">Tốc Độ Xử Lý</div>
+        </div>
+        <div class="s3-card">
+          <div class="s3-num">90M</div>
+          <div class="s3-label">Deep Work</div>
+        </div>
+      </div>
+      <div class="s3-bar">
+        <span>Bắt đầu tối ưu ngay</span>
+        <span style="background:#00F0FF; color:#0A0D14; font-size:24px; font-weight:800; padding:6px 18px; border-radius:8px;">EXECUTE</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 4: Style Báo Giấy -->
+  <div class="scene" id="scene4">
+    <div class="safe-box">
+      <div>
+        <div class="s4-header">
+          <span>BẢN TIN KINH DOANH</span>
+          <span>SỐ ĐẶC BIỆT 44</span>
+          <span>TRANG 01</span>
+        </div>
+        <div class="s4-kicker" style="margin-top:20px;">TIÊU ĐIỂM SỐ</div>
+        <h1 class="s4-hero">Làn Sóng Doanh Nghiệp Tinh Gọn: Tự Động Hoá Nội Dung</h1>
+        <div class="s4-divider"></div>
+      </div>
+      <div class="s4-body">
+        “Tốc độ và sự kiên trì là lợi thế cạnh tranh duy nhất trong kỷ nguyên số.”
+      </div>
+      <div class="s4-stamp">✓ ĐÃ XÁC THỰC</div>
+    </div>
+  </div>
+
+  <!-- SCENE 5: Avatar Faceless & Outro -->
+  <div class="scene" id="scene5">
+    <div class="safe-box">
+      <div>
+        <div class="s5-badge">⚡ FACELESS BENTO</div>
+        <h1 class="s5-hero">
+          Sở Hữu Trọn Bộ Kit <br>
+          <span class="s5-gradient">Video 9:16 Tiếng Việt</span>
+        </h1>
+      </div>
+      <div class="s5-counter-box">
+        <div class="s5-count">100%</div>
+        <div class="s5-count-label">TỰ CHỨA • KHÔNG CẦN CODE</div>
+      </div>
+      <div class="s5-cta">
+        <h2>Bắt đầu làm video ngay</h2>
+        <span>TRẢI NGHIỆM</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__total = 18.0;
+
+    window.__seek = function(t) {
+      const scenes = [
+        document.getElementById('scene1'),
+        document.getElementById('scene2'),
+        document.getElementById('scene3'),
+        document.getElementById('scene4'),
+        document.getElementById('scene5')
+      ];
+
+      scenes.forEach(s => s.classList.remove('active'));
+
+      if (t < 3.0) {
+        scenes[0].classList.add('active');
+      } else if (t < 6.5) {
+        scenes[1].classList.add('active');
+      } else if (t < 10.0) {
+        scenes[2].classList.add('active');
+      } else if (t < 13.5) {
+        scenes[3].classList.add('active');
+      } else {
+        scenes[4].classList.add('active');
+      }
+    };
+
+    // Default seek to 1.5s
+    window.__seek(1.5);
+  </script>
+</body>
+</html>

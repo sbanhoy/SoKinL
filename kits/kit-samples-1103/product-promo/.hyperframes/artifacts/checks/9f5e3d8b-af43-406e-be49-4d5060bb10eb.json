@@ -1,0 +1,1219 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 7
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 25,
+    "findings": [
+      {
+        "code": "text_box_overflow",
+        "severity": "info",
+        "time": 1.001,
+        "selector": "div.tag > span:nth-of-type(1)",
+        "message": "Text extends outside its nearest visual/container box.",
+        "rect": {
+          "left": 149.09,
+          "top": 1139.3,
+          "right": 830.89,
+          "bottom": 1185.5,
+          "width": 681.8,
+          "height": 46.2
+        },
+        "containerSelector": "div.lockup > div:nth-of-type(3)",
+        "text": "Video 9:16 mất cả ngày?",
+        "fixHint": "Text is 682px x 46px inside 682px x 53px and overflows by up to 16px; increase the container height to at least ~69px, or allow wrapping with max-width/fitTextFontSize.",
+        "containerRect": {
+          "left": 149.09,
+          "top": 1116.98,
+          "right": 830.89,
+          "bottom": 1169.48,
+          "width": 681.8,
+          "height": 52.5
+        },
+        "overflow": {
+          "bottom": 16.02
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/pp-open.html",
+        "bbox": {
+          "x": 149.09,
+          "y": 1139.3,
+          "width": 681.8,
+          "height": 46.2
+        },
+        "firstSeen": 1.001,
+        "lastSeen": 1.001,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.001
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 1.001,
+        "selector": "div.tag > span:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 149.09,
+          "top": 1143.91,
+          "right": 830.89,
+          "bottom": 1196.41,
+          "width": 681.8,
+          "height": 52.5
+        },
+        "containerSelector": "div.lockup > div:nth-of-type(3)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 149.09,
+          "top": 1116.98,
+          "right": 830.89,
+          "bottom": 1169.48,
+          "width": 681.8,
+          "height": 52.5
+        },
+        "overflow": {
+          "bottom": 26.93
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/pp-open.html",
+        "bbox": {
+          "x": 149.09,
+          "y": 1143.91,
+          "width": 681.8,
+          "height": 52.5
+        },
+        "firstSeen": 1.001,
+        "lastSeen": 1.001,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.001
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 3.003,
+        "selector": "#el-card-1 > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 695.52,
+          "top": 564,
+          "right": 900,
+          "bottom": 604,
+          "width": 204.48,
+          "height": 40
+        },
+        "containerSelector": "#el-card-1 > div:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > img:nth-of-type(1)",
+        "text": "dựng sẵn",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "dataAttributes": {},
+        "sourceFile": "compositions/pp-card-1.html",
+        "bbox": {
+          "x": 695.52,
+          "y": 564,
+          "width": 204.48,
+          "height": 40
+        },
+        "firstSeen": 3.003,
+        "lastSeen": 3.003,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          3.003
+        ]
+      },
+      {
+        "code": "text_box_overflow",
+        "severity": "info",
+        "time": 3.003,
+        "selector": "#el-card-1 > div:nth-of-type(1) > div:nth-of-type(8) > span:nth-of-type(1)",
+        "message": "Text extends outside its nearest visual/container box.",
+        "rect": {
+          "left": 80,
+          "top": 1249.56,
+          "right": 807.81,
+          "bottom": 1338.76,
+          "width": 727.81,
+          "height": 89.2
+        },
+        "containerSelector": "#el-card-1 > div:nth-of-type(1) > div:nth-of-type(8)",
+        "text": "16 kiểu video mẫu",
+        "fixHint": "Text is 728px x 89px inside 820px x 86px and overflows by up to 22px; increase the container height to at least ~108px or shrink font-size from 76px to ~74px, or allow wrapping with max-width/fitTextFontSize.",
+        "containerRect": {
+          "left": 80,
+          "top": 1272,
+          "right": 900,
+          "bottom": 1357.89,
+          "width": 820,
+          "height": 85.89
+        },
+        "overflow": {
+          "top": 22.44
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/pp-card-1.html",
+        "bbox": {
+          "x": 80,
+          "y": 1249.56,
+          "width": 727.81,
+          "height": 89.2
+        },
+        "firstSeen": 3.003,
+        "lastSeen": 3.003,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          3.003
+        ]
+      },
+      {
+        "code": "text_box_overflow",
+        "severity": "info",
+        "time": 5.006,
+        "selector": "#el-card-2 > div:nth-of-type(1) > div:nth-of-type(8) > span:nth-of-type(1)",
+        "message": "Text extends outside its nearest visual/container box.",
+        "rect": {
+          "left": 80,
+          "top": 1263.5,
+          "right": 805.27,
+          "bottom": 1349.83,
+          "width": 725.27,
+          "height": 86.33
+        },
+        "containerSelector": "#el-card-2 > div:nth-of-type(1) > div:nth-of-type(8)",
+        "text": "Quy trình trọn gói",
+        "fixHint": "Text is 725px x 86px inside 820px x 78px and overflows by up to 9px; increase the container height to at least ~86px or shrink font-size from 69px to ~62px, or allow wrapping with max-width/fitTextFontSize.",
+        "containerRect": {
+          "left": 80,
+          "top": 1272,
+          "right": 900,
+          "bottom": 1349.92,
+          "width": 820,
+          "height": 77.92
+        },
+        "overflow": {
+          "top": 8.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/pp-card-2.html",
+        "bbox": {
+          "x": 80,
+          "y": 1263.5,
+          "width": 725.27,
+          "height": 86.33
+        },
+        "firstSeen": 5.006,
+        "lastSeen": 5.006,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.006
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 7.008,
+        "selector": "#el-card-3 > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 688.56,
+          "top": 564,
+          "right": 900,
+          "bottom": 604,
+          "width": 211.44,
+          "height": 40
+        },
+        "containerSelector": "#el-card-3 > div:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > img:nth-of-type(1)",
+        "text": "1080×1920",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "dataAttributes": {},
+        "sourceFile": "compositions/pp-card-3.html",
+        "bbox": {
+          "x": 688.56,
+          "y": 564,
+          "width": 211.44,
+          "height": 40
+        },
+        "firstSeen": 7.008,
+        "lastSeen": 7.008,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.008
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 11.012,
+        "selector": "div.host > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 30.39,
+          "top": -166.47,
+          "right": 461.73,
+          "bottom": 512.78,
+          "width": 431.34,
+          "height": 679.25
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 166.47
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/pp-finale.html",
+        "bbox": {
+          "x": 30.39,
+          "y": -166.47,
+          "width": 431.34,
+          "height": 679.25
+        },
+        "firstSeen": 11.012,
+        "lastSeen": 11.012,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.012
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 11.012,
+        "selector": "div.host > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(5)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 276.02,
+          "top": 1858.13,
+          "right": 714.7,
+          "bottom": 2548.94,
+          "width": 438.68,
+          "height": 690.81
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 628.94
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/pp-finale.html",
+        "bbox": {
+          "x": 276.02,
+          "y": 1858.13,
+          "width": 438.68,
+          "height": 690.81
+        },
+        "firstSeen": 11.012,
+        "lastSeen": 11.012,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.012
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 11.012,
+        "selector": "div.host > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(3)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 427.77,
+          "top": -120.15,
+          "right": 866.45,
+          "bottom": 570.66,
+          "width": 438.68,
+          "height": 690.81
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 120.15
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/pp-finale.html",
+        "bbox": {
+          "x": 427.77,
+          "y": -120.15,
+          "width": 438.68,
+          "height": 690.81
+        },
+        "firstSeen": 11.012,
+        "lastSeen": 13.014,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          11.012,
+          13.014
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 11.012,
+        "selector": "div.host > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(6)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 680.74,
+          "top": 1916.01,
+          "right": 1112.08,
+          "bottom": 2595.26,
+          "width": 431.34,
+          "height": 679.25
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 32.08,
+          "bottom": 675.26
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/pp-finale.html",
+        "bbox": {
+          "x": 680.74,
+          "y": 1916.01,
+          "width": 431.34,
+          "height": 679.25
+        },
+        "firstSeen": 11.012,
+        "lastSeen": 15.017,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          11.012,
+          13.014,
+          15.017
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 13.014,
+        "selector": "div.host > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": -422.28,
+          "top": -418.62,
+          "right": 30.84,
+          "bottom": 294.93,
+          "width": 453.12,
+          "height": 713.55
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 422.28,
+          "top": 418.62
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/pp-finale.html",
+        "bbox": {
+          "x": -422.28,
+          "y": -418.62,
+          "width": 453.12,
+          "height": 713.55
+        },
+        "firstSeen": 13.014,
+        "lastSeen": 13.014,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.014
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 13.014,
+        "selector": "div.host > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(4)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": -336.61,
+          "top": 279.05,
+          "right": 116.51,
+          "bottom": 992.6,
+          "width": 453.12,
+          "height": 713.55
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 336.61
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/pp-finale.html",
+        "bbox": {
+          "x": -336.61,
+          "y": 279.05,
+          "width": 453.12,
+          "height": 713.55
+        },
+        "firstSeen": 13.014,
+        "lastSeen": 15.017,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          13.014,
+          15.017
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 13.014,
+        "selector": "div.host > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(5)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": -250.95,
+          "top": 976.73,
+          "right": 202.17,
+          "bottom": 1690.28,
+          "width": 453.12,
+          "height": 713.55
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 250.95
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/pp-finale.html",
+        "bbox": {
+          "x": -250.95,
+          "y": 976.73,
+          "width": 453.12,
+          "height": 713.55
+        },
+        "firstSeen": 13.014,
+        "lastSeen": 17.019,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          13.014,
+          15.017,
+          17.019
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 13.014,
+        "selector": "div.host > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(6)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": -165.29,
+          "top": 1674.4,
+          "right": 287.83,
+          "bottom": 2387.95,
+          "width": 453.12,
+          "height": 713.55
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 165.29,
+          "bottom": 467.95
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/pp-finale.html",
+        "bbox": {
+          "x": -165.29,
+          "y": 1674.4,
+          "width": 453.12,
+          "height": 713.55
+        },
+        "firstSeen": 13.014,
+        "lastSeen": 17.019,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          13.014,
+          15.017,
+          17.019
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 13.014,
+        "selector": "div.host > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": -30.68,
+          "top": -542.71,
+          "right": 422.44,
+          "bottom": 170.84,
+          "width": 453.12,
+          "height": 713.55
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 30.68,
+          "top": 542.71
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/pp-finale.html",
+        "bbox": {
+          "x": -30.68,
+          "y": -542.71,
+          "width": 453.12,
+          "height": 713.55
+        },
+        "firstSeen": 13.014,
+        "lastSeen": 15.017,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          13.014,
+          15.017
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 13.014,
+        "selector": "div.host > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 226.31,
+          "top": 1550.31,
+          "right": 679.43,
+          "bottom": 2263.86,
+          "width": 453.12,
+          "height": 713.55
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 343.86
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/pp-finale.html",
+        "bbox": {
+          "x": 226.31,
+          "y": 1550.31,
+          "width": 453.12,
+          "height": 713.55
+        },
+        "firstSeen": 13.014,
+        "lastSeen": 13.014,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.014
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 13.014,
+        "selector": "div.host > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 770.9,
+          "top": -641.13,
+          "right": 1224.02,
+          "bottom": 72.42,
+          "width": 453.12,
+          "height": 713.55
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 144.02,
+          "top": 641.13
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/pp-finale.html",
+        "bbox": {
+          "x": 770.9,
+          "y": -641.13,
+          "width": 453.12,
+          "height": 713.55
+        },
+        "firstSeen": 13.014,
+        "lastSeen": 17.019,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          13.014,
+          15.017,
+          17.019
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 13.014,
+        "selector": "div.host > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 856.57,
+          "top": 56.54,
+          "right": 1309.69,
+          "bottom": 770.09,
+          "width": 453.12,
+          "height": 713.55
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 229.69
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/pp-finale.html",
+        "bbox": {
+          "x": 856.57,
+          "y": 56.54,
+          "width": 453.12,
+          "height": 713.55
+        },
+        "firstSeen": 13.014,
+        "lastSeen": 17.019,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          13.014,
+          15.017,
+          17.019
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 13.014,
+        "selector": "div.host > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(3)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 942.23,
+          "top": 754.21,
+          "right": 1395.35,
+          "bottom": 1467.77,
+          "width": 453.12,
+          "height": 713.55
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 315.35
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/pp-finale.html",
+        "bbox": {
+          "x": 942.23,
+          "y": 754.21,
+          "width": 453.12,
+          "height": 713.55
+        },
+        "firstSeen": 13.014,
+        "lastSeen": 17.019,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          13.014,
+          15.017,
+          17.019
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 13.014,
+        "selector": "div.host > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(4)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1027.89,
+          "top": 1451.89,
+          "right": 1481.01,
+          "bottom": 2165.44,
+          "width": 453.12,
+          "height": 713.55
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 401.01,
+          "bottom": 245.44
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/pp-finale.html",
+        "bbox": {
+          "x": 1027.89,
+          "y": 1451.89,
+          "width": 453.12,
+          "height": 713.55
+        },
+        "firstSeen": 13.014,
+        "lastSeen": 13.014,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.014
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 15.017,
+        "selector": "div.host > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 174.58,
+          "top": 1223.14,
+          "right": 641.26,
+          "bottom": 1958.05,
+          "width": 466.68,
+          "height": 734.91
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 38.05
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/pp-finale.html",
+        "bbox": {
+          "x": 174.58,
+          "y": 1223.14,
+          "width": 466.68,
+          "height": 734.91
+        },
+        "firstSeen": 15.017,
+        "lastSeen": 17.019,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          15.017,
+          17.019
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 15.017,
+        "selector": "div.host > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 416.84,
+          "top": -216.41,
+          "right": 883.52,
+          "bottom": 518.5,
+          "width": 466.68,
+          "height": 734.91
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 216.41
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/pp-finale.html",
+        "bbox": {
+          "x": 416.84,
+          "y": -216.41,
+          "width": 466.68,
+          "height": 734.91
+        },
+        "firstSeen": 15.017,
+        "lastSeen": 17.019,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          15.017,
+          17.019
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 17.019,
+        "selector": "div.host > div:nth-of-type(1) > div:nth-of-type(4)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 879.19,
+          "top": 32.11,
+          "right": 1884.29,
+          "bottom": 5062.79,
+          "width": 1005.11,
+          "height": 5030.68
+        },
+        "containerSelector": "div.host > div:nth-of-type(1)",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -448.44,
+          "top": -401.1,
+          "right": 1528.44,
+          "bottom": 2321.1,
+          "width": 1976.89,
+          "height": 2722.19
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/pp-finale.html",
+        "bbox": {
+          "x": 879.19,
+          "y": 32.11,
+          "width": 1005.11,
+          "height": 5030.68
+        },
+        "firstSeen": 17.019,
+        "lastSeen": 17.019,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          17.019
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 17.019,
+        "selector": "div.host > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(7)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": -211.21,
+          "top": 1687.5,
+          "right": 269.07,
+          "bottom": 2443.82,
+          "width": 480.28,
+          "height": 756.32
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 211.21,
+          "bottom": 523.82
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/pp-finale.html",
+        "bbox": {
+          "x": -211.21,
+          "y": 1687.5,
+          "width": 480.28,
+          "height": 756.32
+        },
+        "firstSeen": 17.019,
+        "lastSeen": 17.019,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          17.019
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 17.019,
+        "selector": "div.host > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(7)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 638.42,
+          "top": 1583.18,
+          "right": 1118.7,
+          "bottom": 2339.5,
+          "width": 480.28,
+          "height": 756.32
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 38.7,
+          "bottom": 419.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/pp-finale.html",
+        "bbox": {
+          "x": 638.42,
+          "y": 1583.18,
+          "width": 480.28,
+          "height": 756.32
+        },
+        "firstSeen": 17.019,
+        "lastSeen": 17.019,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          17.019
+        ]
+      }
+    ],
+    "duration": 18.02,
+    "samples": [
+      1.001,
+      3.003,
+      5.006,
+      7.008,
+      9.01,
+      11.012,
+      13.014,
+      15.017,
+      17.019
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 25,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.001,
+      5.006,
+      9.01,
+      13.014,
+      17.019
+    ],
+    "checked": 7,
+    "passed": 7
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"VIDEO 9:16 MẤT CẢ NGÀY?\" (6 words) is on screen 0.99 s (±0.01 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "VIDEO 9:16 MẤT CẢ NGÀY?",
+        "selector": "div.tag > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/pp-open.html",
+        "bbox": {
+          "x": 147.17,
+          "y": 1123.41,
+          "width": 685.64,
+          "height": 47.25
+        },
+        "time": 1.041,
+        "words": 6,
+        "seconds": 0.994,
+        "floorSeconds": 1.725
+      }
+    ],
+    "enabled": true,
+    "step": 0.12400000000000055,
+    "samples": 145
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

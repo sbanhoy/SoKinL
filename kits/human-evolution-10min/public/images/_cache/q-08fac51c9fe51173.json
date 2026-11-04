@@ -1,0 +1,38 @@
+{
+ "query": "Shanidar Cave excavation",
+ "at": "2026-10-27T06:07:34.455Z",
+ "candidates": [
+  {
+   "title": "File:Shanidar Cave - excavations.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Shanidar_Cave_-_excavations.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Shanidar_Cave_-_excavations.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Shanidar_Cave_-_excavations.jpg/1920px-Shanidar_Cave_-_excavations.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbWidth": 1600,
+   "thumbHeight": 1143,
+   "width": 4414,
+   "height": 3153,
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Hardscarf",
+   "credit": "Own work",
+   "_rank": 0
+  },
+  {
+   "title": "File:Ralph Solecki.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Ralph_Solecki.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/0/04/Ralph_Solecki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Ralph_Solecki.jpg/1920px-Ralph_Solecki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbWidth": 1600,
+   "thumbHeight": 1200,
+   "width": 4608,
+   "height": 3456,
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Khoshhat",
+   "credit": "Own work",
+   "_rank": 1
+  }
+ ]
+}

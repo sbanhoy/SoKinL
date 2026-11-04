@@ -1,0 +1,110 @@
+{
+  "skill_name": "agentvid-motion-tech-brief-9x16",
+  "title": "Tech brief: one AI / dev news item or tool explained on a live board (dark teal stage, 9:16)",
+  "aspect": "portrait-9x16-universal",
+  "defaultLanguage": "vi",
+  "defaultStyle": "night-teal",
+  "styleTokens": {
+    "--bg": "palette.bg",
+    "--ink": "palette.ink",
+    "--mint": "palette.accent",
+    "--amber": "palette.accent2",
+    "--mute": "palette.mute",
+    "--red": "palette.bad",
+    "--blue": "palette.blue",
+    "--orange": "palette.orange",
+    "--accent": "palette.orange",
+    "--sans": "fonts.body",
+    "--mono": "fonts.mono"
+  },
+  "styles": {
+    "night-teal": {
+      "title": "Night teal",
+      "for": "tin AI / công cụ dev, giải thích 1-4 phút, sơ đồ dựng dần trên nền tối có quầng teal",
+      "music": "calm lo-fi synth bed (synth, no key), no hard drop"
+    },
+    "grid-whiteboard": {
+      "title": "Grid whiteboard",
+      "for": "giải thích kỹ thuật kiểu bảng trắng kẻ ô: thẻ trắng viền mực, biểu đồ phẳng, tuỳ chọn mascot góc và không phụ đề",
+      "music": "calm lo-fi synth bed (synth, no key), no hard drop"
+    }
+  },
+  "brand": {
+    "name": "SoKinL AI"
+  },
+  "voiceProfile": "tech-brief",
+  "voices": {
+    "vi": {
+      "engine": "vieneu",
+      "voice": "Hải Đăng",
+      "tempo": 1.12
+    },
+    "en": {
+      "engine": "gemini",
+      "voice": "Puck",
+      "model": "gemini-3.8-flash-tts",
+      "tempo": 1.0
+    }
+  },
+  "fonts": [
+    {
+      "family": "Be Vietnam Pro",
+      "weights": [
+        600,
+        800
+      ]
+    },
+    {
+      "family": "JetBrains Mono",
+      "weights": [
+        500,
+        700
+      ]
+    }
+  ],
+  "sceneTypes": [
+    "title",
+    "tree",
+    "stack",
+    "compare",
+    "bars",
+    "flow",
+    "segments",
+    "stat",
+    "shot",
+    "quote",
+    "code",
+    "meme",
+    "outro"
+  ],
+  "review": {
+    "brandBlocklist": [
+      "Facebook",
+      "TikTok",
+      "Zalo",
+      "Shopee",
+      "Lazada"
+    ],
+    "risks": [
+      {
+        "pattern": "(?<!\\w)(?:100%|tuyệt đối|không bao giờ|chắc chắn 100|guaranteed|never fails|always works)(?!\\w)",
+        "note": "an absolute claim: state the condition or the source"
+      },
+      {
+        "pattern": "(?<!\\w)(?:số 1|số một|tốt nhất|nhanh nhất|rẻ nhất|best|fastest|cheapest)(?!\\w)",
+        "note": "a superlative: show the source or soften"
+      }
+    ],
+    "checklist": [
+      "Every number, price, date and benchmark on screen is in data/facts.md with a source and date.",
+      "shot / quote scenes use a real screenshot or text you captured yourself; no invented tweet, avatar or quote of a real person.",
+      "Brand logos are the user's own files in assets/ (nominative use for the topic); none ships in the skill.",
+      "The style credit line (outro) names the style, not another channel's lines, order of topics or avatar."
+    ]
+  },
+  "transitionTypes": [
+    "none",
+    "rise",
+    "fade"
+  ]
+}

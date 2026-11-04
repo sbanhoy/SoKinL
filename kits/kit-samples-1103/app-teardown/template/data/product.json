@@ -1,0 +1,33 @@
+{
+  "name": "SoKinL NeuralCore X1",
+  "category": "MẪU DEMO · KHÔNG PHẢI SẢN PHẨM THẬT",
+  "price": "—",
+  "tagline": "Sức mạnh điện toán biên thế hệ mới.",
+  "style": "lab-steel",
+  "packshot": "packshot/device-core.png",
+  "music": "audio/music/raw-minimal.mp3",
+  "specs": [
+    { "label": "Tiến trình", "value": "quang khắc hiện đại" },
+    { "label": "Hiệu năng NPU", "value": "tối ưu cho AI biên" },
+    { "label": "Băng thông", "value": "cao" },
+    { "label": "Tản nhiệt", "value": "buồng hơi kép" }
+  ],
+  "layers": [
+    { "id": "shield", "label": "01. Giáp bảo vệ EMI Graphene", "z": 480 },
+    { "id": "cooling", "label": "02. Buồng hơi tản nhiệt đồng kép", "z": 360 },
+    { "id": "chipset", "label": "03. Vi xử lý NeuralCore X1 SoC", "z": 240 },
+    { "id": "pcb", "label": "04. Bo mạch chủ HDI 12 lớp", "z": 120 },
+    { "id": "casing", "label": "05. Vỏ đáy nhôm nguyên khối CNC", "z": 0 }
+  ],
+  "details": [
+    { "title": "CỔNG KẾT NỐI", "desc": "Giao tiếp PCIe 5.0 x16 mạ vàng siêu dẫn" },
+    { "title": "VẬT LIỆU", "desc": "Nhôm Anodized hàng không vũ trụ chống oxy hóa" }
+  ],
+  "outro": {
+    "brand": "SoKinL AI",
+    "badge": "HARDWARE TEARDOWN LAB",
+    "tagline": "Khám phá chiều sâu công nghệ phần cứng.",
+    "url": "sokinl.ai"
+  },
+  "disclosure": "SỐ LIỆU MINH HOẠ · MẪU DEMO"
+}

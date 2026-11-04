@@ -1,0 +1,51 @@
+{
+  "request": "Cuộn nhựa in 3D PETG tốc độ cao 300mm/s trọng lượng 1kg sai số 0.02mm không kéo sợi, giá 280k một cuộn",
+  "mode": "tech",
+  "selected_kit": "tech",
+  "reason": "Khớp mục tiêu Kiến thức / Tin tức công nghệ, chọn kit Tech brief (bảng vẽ đồ hoạ 9:16).",
+  "intent": "knowledge",
+  "app": "sokinl-ai",
+  "kit": "tech",
+  "style": "night-teal",
+  "styleWhy": "mặc định tin/tool công nghệ",
+  "runtime": 80,
+  "aspect": "9:16",
+  "language": "vi",
+  "voice": "Hải Đăng",
+  "music": "synth bed tự soạn CC0 (compose-synth-music)",
+  "confidence": 90,
+  "ambiguous": false,
+  "scores": {
+    "tech": 90
+  },
+  "reasons": [
+    "Khớp mục tiêu Kiến thức / Tin tức công nghệ, chọn kit Tech brief (bảng vẽ đồ hoạ 9:16).",
+    "mặc định tin/tool công nghệ"
+  ],
+  "missing": [
+    "1 nguồn cho mỗi con số (link hoặc ảnh chụp công khai)",
+    "facts.md: claim | nguồn + ngày | verified/derived/illustrative"
+  ],
+  "nextActions": [
+    "Tạo project Tech với style đã chọn",
+    "Chụp screenshot nguồn (capture-shot)",
+    "Viết facts/script/storyboard",
+    "Build → Gate A/B → Render"
+  ],
+  "label": "🖥️ Tech brief",
+  "ask": null,
+  "prefilter": {
+    "passed": [
+      "tech",
+      "comic",
+      "option-compare",
+      "explainer",
+      "english-learning"
+    ],
+    "rejected": {
+      "farm": "Kit yêu cầu ảnh sản phẩm/ảnh chân dung nhưng người dùng chưa cung cấp ảnh",
+      "product-promo": "Kit yêu cầu ảnh sản phẩm/ảnh chân dung nhưng người dùng chưa cung cấp ảnh",
+      "profile-intro": "Không khớp tỷ lệ khung hình 9:16 (kit yêu cầu 16:9)"
+    }
+  }
+}

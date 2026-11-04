@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SoKinL Studio — Dựng video dọc từ ảnh và clip của bạn</title>
+  <meta name="description" content="Chọn bộ dựng, đưa ảnh clip và mô tả ngắn, duyệt bản nháp rồi xuất video dọc 1080×1920." />
+  <link rel="stylesheet" href="simple.css" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="wordmark" href="/">SoKinL <span>studio</span></a>
+      <nav class="masthead-nav" aria-label="Điều hướng chính">
+        <a href="#choose">Bộ dựng</a>
+        <a href="#showcase-3d">Mô hình 3D</a>
+        <a href="#recent">Dự án đã làm</a>
+        <a href="/advanced.html">Bản chuyên sâu</a>
+        <a href="https://flow.kimminso.com" target="_blank" rel="noreferrer">SoKinL Flow</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app">
+    <section id="landing" class="landing">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-main">
+          <p class="kicker">SoKinL Studio · Xưởng dựng video dọc 9:16</p>
+          <h1 id="hero-title">Từ ảnh, clip và một câu mô tả<br /><em>thành video dọc 1080×1920 hoàn chỉnh.</em></h1>
+          <p class="sub">Chọn bộ dựng, nạp nguồn liệu, xem nháp rồi xuất file. Mỗi video là một thư mục riêng: có kịch bản, kiểm tra từng cảnh và bàn giao đủ tệp.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#choose">Bắt đầu chọn bộ dựng</a>
+            <a class="btn" href="/advanced.html">Mở bản chuyên sâu</a>
+          </div>
+          <dl class="hero-facts">
+            <div><dt>Khung hình</dt><dd>1080×1920</dd></div>
+            <div><dt>Bộ dựng</dt><dd>8 kit chuẩn</dd></div>
+            <div><dt>Bàn giao</dt><dd>MP4 · poster · SRT</dd></div>
+            <div><dt>Lưu trữ</dt><dd>Nằm trọn trên máy bạn</dd></div>
+          </dl>
+        </div>
+
+        <aside class="hero-steps" aria-labelledby="process-title">
+          <p class="kicker" id="process-title">Quy trình 3 bước</p>
+          <ol class="process">
+            <li>
+              <span class="num">01</span>
+              <div><b>Chọn bộ dựng phù hợp</b><p>Mỗi kit định sẵn nhịp cắt, kiểu chữ và nhạc nền. Bạn chọn theo mục đích của video, mỗi video dùng một kit.</p></div>
+            </li>
+            <li>
+              <span class="num">02</span>
+              <div><b>Nạp nguồn liệu</b><p>Thả ảnh, clip hoặc link Drive, kèm vài dòng tóm tắt: sản phẩm gì, độ dài bao nhiêu giây và giọng đọc nào.</p></div>
+            </li>
+            <li>
+              <span class="num">03</span>
+              <div><b>Xem nháp rồi xuất file</b><p>Xem trước từng khung hình tĩnh và đọc soát phụ đề. Sau khi bạn duyệt ưng ý, máy mới render bản xuất cuối cùng.</p></div>
+            </li>
+          </ol>
+          <p class="hero-note">Cần tạo cảnh quay mới bằng AI? Chuyển sang <a href="https://flow.kimminso.com" target="_blank" rel="noreferrer">SoKinL Flow</a> để giữ đồng nhất nhân vật và góc máy.</p>
+        </aside>
+      </section>
+
+      <section id="choose" class="kit-picker">
+        <div class="block-head">
+          <span class="num">01</span>
+          <h2>Chọn bộ dựng video</h2>
+          <span class="block-meta">8 bộ dựng · 1 video = 1 kit</span>
+        </div>
+        <p class="kit-lede">Mỗi kit quy định thứ tự cảnh, độ dài câu và tiết tấu nhạc. Bạn chọn theo mục đích người xem, không chọn theo cảm tính.</p>
+
+        <div class="kit-group">
+          <div class="kit-group-head"><h3>Bán hàng &amp; sản phẩm</h3><span>2 kit · khổ dọc 9:16 · lồng tiếng</span></div>
+          <div class="kit-options">
+            <label class="kit-option" data-kit="farm">
+              <input type="radio" name="kit" value="farm" />
+              <span class="kit-preview" aria-hidden="true">
+                <span class="kp-index">01</span>
+                <span class="kp-word">Farm<br />market</span>
+                <span class="kp-rule"></span>
+                <span class="kp-meta">9:16 · 35s</span>
+              </span>
+              <span class="kit-body">
+                <span class="kit-name">Farm market</span>
+                <span class="kit-spec">Nông sản · đặc sản · đồ thủ công</span>
+                <span class="kit-desc">Mỗi video kể một chuyện mộc về một món hàng, dùng ảnh chụp thật của người bán. Thứ tự cảnh đi từ câu mở đầu, quy trình làm đến giá tiền.</span>
+              </span>
+            </label>
+            <label class="kit-option" data-kit="product-promo">
+              <input type="radio" name="kit" value="product-promo" />
+              <span class="kit-preview" aria-hidden="true">
+                <span class="kp-index">02</span>
+                <span class="kp-word">Product<br />promo</span>
+                <span class="kp-rule"></span>
+                <span class="kp-meta">9:16 · 20s</span>
+              </span>
+              <span class="kit-body">
+                <span class="kit-name">Product promo</span>
+                <span class="kit-spec">Cửa hàng · 1–6 sản phẩm · nhịp nhanh</span>
+                <span class="kit-desc">Dựng nhanh 15–25 giây cho shop thời trang, đồ ăn hoặc phụ kiện. Tiết tấu theo nhịp trống dứt khoát, không cần thu âm giọng đọc.</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="kit-group">
+          <div class="kit-group-head"><h3>Kiến thức &amp; hướng dẫn</h3><span>5 kit · khổ dọc 9:16 · dẫn nguồn</span></div>
+          <div class="kit-options">
+            <label class="kit-option" data-kit="tech">
+              <input type="radio" name="kit" value="tech" />
+              <span class="kit-preview" aria-hidden="true">
+                <span class="kp-index">03</span>
+                <span class="kp-word">Tech<br />brief</span>
+                <span class="kp-rule"></span>
+                <span class="kp-meta">9:16 · 60s</span>
+              </span>
+              <span class="kit-body">
+                <span class="kit-name">Tech brief</span>
+                <span class="kit-spec">Tin công nghệ · mẹo số · dẫn nguồn</span>
+                <span class="kit-desc">Nêu tin mới, giải thích thuật ngữ hoặc phân tích thiết bị. Mỗi cảnh một thông điệp ngắn, mọi số liệu đều có tài liệu đối chiếu.</span>
+              </span>
+            </label>
+            <label class="kit-option" data-kit="explainer">
+              <input type="radio" name="kit" value="explainer" />
+              <span class="kit-preview" aria-hidden="true">
+                <span class="kp-index">04</span>
+                <span class="kp-word">Explainer<br />AI</span>
+                <span class="kp-rule"></span>
+                <span class="kp-meta">9:16 · 75s</span>
+              </span>
+              <span class="kit-body">
+                <span class="kit-name">Explainer AI</span>
+                <span class="kit-spec">Quy trình · nét phác chì · chỉ nhạc nền</span>
+                <span class="kit-desc">Mô tả việc thủ công đang tốn sức và cách dùng phần mềm làm thay. Hình vẽ nét chì đen trắng trên giấy kẻ, dài 60–90 giây không lồng tiếng.</span>
+              </span>
+            </label>
+            <label class="kit-option" data-kit="option-compare">
+              <input type="radio" name="kit" value="option-compare" />
+              <span class="kit-preview" aria-hidden="true">
+                <span class="kp-index">05</span>
+                <span class="kp-word">Option<br />compare</span>
+                <span class="kp-rule"></span>
+                <span class="kp-meta">9:16 · 48s</span>
+              </span>
+              <span class="kit-body">
+                <span class="kit-name">Option compare</span>
+                <span class="kit-spec">Cân nhắc lựa chọn · chốt phương án</span>
+                <span class="kit-desc">Đặt 3–4 phương án cạnh nhau để người xem dễ cân nhắc điểm mạnh yếu. Mỗi lựa chọn có màu nhận diện riêng, chốt lại phương án đáng tiền nhất.</span>
+              </span>
+            </label>
+            <label class="kit-option" data-kit="english-learning">
+              <input type="radio" name="kit" value="english-learning" />
+              <span class="kit-preview" aria-hidden="true">
+                <span class="kp-index">06</span>
+                <span class="kp-word">English<br />lesson</span>
+                <span class="kp-rule"></span>
+                <span class="kp-meta">9:16 · 75s</span>
+              </span>
+              <span class="kit-body">
+                <span class="kit-name">English lesson</span>
+                <span class="kit-spec">Sửa lỗi dùng từ · phiên âm chuẩn · chỉ nhạc</span>
+                <span class="kit-desc">Chỉ ra 2–3 lỗi phát âm hoặc dùng từ tiếng Anh người Việt hay nhầm. Có phiên âm IPA chuẩn từ điển và câu đố tương tác ngắn.</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+            <label class="kit-option" data-kit="big-canvas">
+              <input type="radio" name="kit" value="big-canvas" />
+              <span class="kit-preview" aria-hidden="true">
+                <span class="kp-index">09</span>
+                <span class="kp-word">Big canvas<br />mind map</span>
+                <span class="kp-rule"></span>
+                <span class="kp-meta">9:16<br />90–180s</span>
+              </span>
+              <span class="kit-body">
+                <span class="kit-name">Big canvas mind map</span>
+                <span class="kit-spec">Một sơ đồ lớn · bút mực vẽ tay · 6–10 nhánh</span>
+                <span class="kit-desc">Vẽ MỘT bản đồ tư duy bằng bút: mỗi nhánh một phần của chủ đề, camera đi theo nét vẽ rồi kéo lùi để thấy toàn bộ. Dành cho chủ đề nhiều nhánh như hệ sinh thái, dòng sản phẩm, stack công nghệ.</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="kit-group">
+          <div class="kit-group-head"><h3>Kể chuyện &amp; hồ sơ</h3><span>2 kit · phong cách riêng</span></div>
+          <div class="kit-options">
+            <label class="kit-option" data-kit="comic">
+              <input type="radio" name="kit" value="comic" />
+              <span class="kit-preview" aria-hidden="true">
+                <span class="kp-index">07</span>
+                <span class="kp-word">Comic<br />hype</span>
+                <span class="kp-rule"></span>
+                <span class="kp-meta">9:16 · 35s</span>
+              </span>
+              <span class="kit-body">
+                <span class="kit-name">Comic hype</span>
+                <span class="kit-spec">Truyện tranh · ra mắt tính năng · 20–60s</span>
+                <span class="kit-desc">Khung truyện tranh manga với hiệu ứng chấm mực và nhịp giật dồn dập. Dùng khi công bố tính năng mới, sự kiện hoặc tài liệu độc quyền.</span>
+              </span>
+            </label>
+            <label class="kit-option" data-kit="profile-intro">
+              <input type="radio" name="kit" value="profile-intro" />
+              <span class="kit-preview" aria-hidden="true">
+                <span class="kp-index">08</span>
+                <span class="kp-word">Profile<br />intro</span>
+                <span class="kp-rule"></span>
+                <span class="kp-meta">16:9 · 40s</span>
+              </span>
+              <span class="kit-body">
+                <span class="kit-name">Profile intro</span>
+                <span class="kit-spec">Hồ sơ cá nhân · khổ ngang 16:9 · chỉ nhạc</span>
+                <span class="kit-desc">Video ngang giới thiệu chuyên gia hoặc người sáng lập, trích xuất dữ liệu từ website cá nhân. Nêu bật các cột mốc sự nghiệp có kiểm chứng.</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="flow-band">
+          <div class="flow-copy">
+            <p class="kicker">Cảnh quay tạo bằng AI</p>
+            <h3>SoKinL Flow — giữ đồng nhất nhân vật và góc máy</h3>
+            <p>Dành cho kịch bản cần nhân vật và bối cảnh không bị biến dạng giữa các cảnh. Bạn lên phân cảnh trước, xem dự toán chi phí rồi mới tạo clip.</p>
+          </div>
+          <label class="flow-choice">
+            <input type="radio" name="kit" value="flow" />
+            <span>Chuyển sang Flow</span>
+          </label>
+        </div>
+
+        <div class="kit-style" id="style-row" hidden>
+          <label for="kit-style">Giao diện màu sắc</label>
+          <select id="kit-style"></select>
+        </div>
+        <div class="start-note" id="kit-note" hidden></div>
+      </section>
+
+      <form id="start-form" class="start" novalidate>
+        <div class="crawl-banner">
+          <div class="crawl-head">
+            <span class="crawl-tag">⚡ AI RESEARCH</span>
+            <strong>Dán link web / sản phẩm để AI tự phân tích & lên kịch bản</strong>
+            <span class="crawl-sub">Hỗ trợ Shopee, TikTok Shop, Tiki, Lazada, web bán hàng, landing page hoặc bài viết</span>
+          </div>
+          <div class="crawl-row">
+            <input id="crawl-url-input" type="url" placeholder="https://shopee.vn/... hoặc https://your-shop.com/san-pham" />
+            <button type="button" id="crawl-url-btn" class="btn btn-ai">🌐 Phân tích & Lên kịch bản</button>
+          </div>
+          <div id="crawl-feedback" class="crawl-feedback" hidden></div>
+        </div>
+
+        <div class="start-grid">
+          <section class="start-block">
+            <div class="block-head"><span class="num">02</span><h2>Nguồn liệu</h2></div>
+            <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Chọn ảnh hoặc video">
+              <p class="dropzone-title">Kéo thả ảnh hoặc clip vào ô này</p>
+              <p class="dropzone-hint">hoặc bấm để chọn tệp từ máy · nhận ảnh JPG, PNG, HEIC và clip MP4, MOV · dung lượng tối đa 150 MB</p>
+              <input id="file-input" type="file" accept="image/*,video/*" multiple hidden />
+            </div>
+            <div id="file-list" class="file-list"></div>
+            <div class="drive-row">
+              <label for="drive-link">Hoặc dán đường liên kết Google Drive</label>
+              <div class="drive-input">
+                <input id="drive-link" type="url" placeholder="https://drive.google.com/file/d/..." />
+                <button type="button" id="add-drive" class="btn">Thêm liên kết</button>
+              </div>
+              <p class="hint">Tệp cần mở quyền "Bất kỳ ai có đường liên kết". Tối đa 5 liên kết mỗi lần.</p>
+              <div id="drive-list" class="file-list"></div>
+            </div>
+          </section>
+
+          <section class="start-block">
+            <div class="block-head"><span class="num">03</span><h2>Yêu cầu nội dung</h2></div>
+            <label class="field-label" for="prompt">Nội dung bạn muốn truyền tải trong video</label>
+            <textarea id="prompt" rows="6" placeholder="Ví dụ: Giới thiệu chanh đào mật ong rừng Tây Bắc 500ml, thời lượng 35 giây, giọng nữ Nam Bộ ấm mộc; nhấn mạnh giá 250.000đ và đặt hàng qua tin nhắn Zalo."></textarea>
+            <div class="start-options">
+              <div class="field-mini">
+                <label for="length">Thời lượng dự kiến</label>
+                <select id="length">
+                  <option value="auto" selected>Tự tính theo câu chữ</option>
+                  <option value="15">15 giây (quảng cáo ngắn)</option>
+                  <option value="30">30 giây (tiêu chuẩn)</option>
+                  <option value="45">45 giây (kể chuyện)</option>
+                  <option value="60">60 giây (chi tiết)</option>
+                </select>
+              </div>
+              <div class="field-mini">
+                <label for="tone">Sắc thái giọng đọc</label>
+                <select id="tone">
+                  <option value="auto" selected>Tự động theo kịch bản</option>
+                  <option value="moc">Mộc mạc, gần gũi</option>
+                  <option value="trang-trong">Trang trọng, lịch thiệp</option>
+                  <option value="tuoi">Tươi vui, năng động</option>
+                  <option value="tin-cay">Điềm đạm, nhiều số liệu</option>
+                </select>
+              </div>
+            </div>
+            <div id="start-note" class="start-note" hidden></div>
+            <button type="submit" id="start-btn" class="btn btn-primary btn-wide">Tạo bản nháp</button>
+            <p class="hint center">Không cần tài khoản. Mọi dữ liệu và video đều lưu riêng trên máy của bạn.</p>
+          </section>
+        </div>
+      </form>
+
+      <section id="showcase-3d" class="showcase-3d" aria-labelledby="showcase-3d-title">
+        <div class="block-head">
+          <span class="num">3D</span>
+          <h2 id="showcase-3d-title">Mô hình 3D &amp; Procedural Mesh ($0 API)</h2>
+          <span class="block-meta">WebGL Three.js · 100% Local · Không tốn token</span>
+        </div>
+        <p class="showcase-sub">Dựng vật thể 3D trực tiếp bằng code Three.js chuẩn dọc 9:16 — Không tốn credit AI, xoay 360°, xuất sang video Remotion tức thì.</p>
+
+        <div class="showcase-layout">
+          <div class="showcase-viewport-col">
+            <div class="preset-chips" role="tablist" aria-label="Chọn preset 3D">
+              <button type="button" class="preset-chip active" data-preset="hard-case">
+                <span class="chip-badge">VALI</span>
+                <span class="chip-name">Vali Chống Sốc</span>
+              </button>
+              <button type="button" class="preset-chip" data-preset="tech-gadget">
+                <span class="chip-badge">IOT</span>
+                <span class="chip-name">Thiết Bị IoT</span>
+              </button>
+              <button type="button" class="preset-chip" data-preset="cosmetic-bottle">
+                <span class="chip-badge">BEAUTY</span>
+                <span class="chip-name">Chai Mỹ Phẩm</span>
+              </button>
+              <button type="button" class="preset-chip" data-preset="parametric-crystal">
+                <span class="chip-badge">CORE</span>
+                <span class="chip-name">Khối Tinh Thể</span>
+              </button>
+            </div>
+
+            <div class="stage-wrapper">
+              <div id="threejs-canvas-stage" class="threejs-stage"></div>
+              <div class="stage-overlay-badge" id="stage-preset-label">HARD-CASE · $0 API</div>
+            </div>
+
+            <div class="stage-toolbar">
+              <div class="toolbar-group">
+                <button type="button" class="stage-btn active" id="btn-3d-rotate" title="Bật/Tắt xoay tự động">
+                  <span class="icon">🔄</span> Auto-Rotate
+                </button>
+                <button type="button" class="stage-btn" id="btn-3d-wireframe" title="Bật/Tắt khung lưới">
+                  <span class="icon">🕸️</span> Wireframe
+                </button>
+                <button type="button" class="stage-btn" id="btn-3d-reset" title="Đặt lại góc nhìn camera">
+                  <span class="icon">🎯</span> Đặt lại góc nhìn
+                </button>
+                <button type="button" class="stage-btn btn-export-schematic" id="btn-export-schematic" title="Tải bản vẽ kỹ thuật Isometric 1080x1920 SVG">
+                  <span class="icon">📐</span> Xuất Blueprint SVG
+                </button>
+              </div>
+
+              <div class="color-palette">
+                <span class="palette-label">Điểm nhấn:</span>
+                <button type="button" class="color-dot active" data-color="#52d6a4" title="Mint (#52d6a4)" style="--dot-color: #52d6a4;"></button>
+                <button type="button" class="color-dot" data-color="#ffc21a" title="Gold (#ffc21a)" style="--dot-color: #ffc21a;"></button>
+                <button type="button" class="color-dot" data-color="#38bdf8" title="Cyber (#38bdf8)" style="--dot-color: #38bdf8;"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="showcase-info-col">
+            <!-- BẢNG THÔNG SỐ KỸ THUẬT SKU IN 3D (P3 R&D) -->
+            <div class="sku-specs-card" id="sku-specs-card">
+              <div class="sku-card-head">
+                <div class="sku-badge-row">
+                  <span class="sku-badge" id="sku-code">SKU: P3-CASE-220</span>
+                  <span class="sku-status-tag" id="sku-status">R&amp;D In 3D Sẵn Sàng</span>
+                </div>
+                <h3 class="sku-title" id="sku-title">Vali Chống Sốc Chuyên Dụng</h3>
+                <p class="sku-desc" id="sku-desc">Khung vỏ chịu lực dạng hộp kín có gân gia cường, ngàm đôi snap-fit và rãnh gioăng chống ẩm TPU.</p>
+              </div>
+
+              <div class="sku-grid">
+                <div class="sku-cell">
+                  <span class="sku-cell-label">Kích thước in thực tế</span>
+                  <span class="sku-cell-value" id="sku-dim">220 × 160 × 85 mm</span>
+                </div>
+                <div class="sku-cell">
+                  <span class="sku-cell-label">Vật liệu đề xuất</span>
+                  <span class="sku-cell-value" id="sku-material">PETG Chịu Va Đập</span>
+                </div>
+                <div class="sku-cell">
+                  <span class="sku-cell-label">Thời gian in ước tính</span>
+                  <span class="sku-cell-value" id="sku-time">6h 45m (0.2mm layer)</span>
+                </div>
+                <div class="sku-cell">
+                  <span class="sku-cell-label">Trọng lượng &amp; Định mức COGS</span>
+                  <span class="sku-cell-value" id="sku-cogs">340g · $0 API / 85.000₫</span>
+                </div>
+              </div>
+
+              <div class="sku-card-foot">
+                <button type="button" class="btn btn-primary btn-sm btn-export-schematic" id="btn-card-export-schematic">
+                  <span>📐 Tải Bản Vẽ Kỹ Thuật (SVG 1080×1920)</span>
+                </button>
+                <div class="sku-format-note">Isometric exploded view · Tương thích CAD/Slicer &amp; Remotion</div>
+              </div>
+            </div>
+
+            <div class="tech-cards">
+              <div class="tech-card">
+                <div class="tech-card-icon">⚡</div>
+                <div class="tech-card-body">
+                  <div class="tech-card-title">$0 Chi phí API</div>
+                  <p class="tech-card-desc">100% giải thuật procedural Three.js chạy trên trình duyệt / Mac local. Không tốn credit AI, không phụ thuộc kết nối bên ngoài.</p>
+                </div>
+              </div>
+
+              <div class="tech-card">
+                <div class="tech-card-icon">📱</div>
+                <div class="tech-card-body">
+                  <div class="tech-card-title">Khung dọc 9:16</div>
+                  <p class="tech-card-desc">Tối ưu tỉ lệ cho TikTok, Reels, Shorts. Khung camera chuẩn tỉ lệ dọc với bóng đổ mềm và ánh sáng studio 3 điểm.</p>
+                </div>
+              </div>
+
+              <div class="tech-card">
+                <div class="tech-card-icon">🎬</div>
+                <div class="tech-card-body">
+                  <div class="tech-card-title">Remotion Ready</div>
+                  <p class="tech-card-desc">Kết xuất deterministic theo từng frame, không giật lag. Tích hợp trực tiếp vào bộ dựng Product Promo và Tech Brief của SoKinL.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase-cta-box">
+              <div class="cta-kicker">Ứng dụng vào video</div>
+              <h4>Dùng mô hình 3D trong bộ dựng</h4>
+              <p>Ghép vật thể 3D procedural làm cảnh mở đầu cuốn hút hoặc cảnh giới thiệu tính năng trong các kit bán hàng và công nghệ.</p>
+              <div class="cta-actions">
+                <a href="#choose" class="btn btn-primary btn-sm">Chọn Kit Dựng Ngay</a>
+                <a href="/advanced.html#3d-showcase" class="btn btn-sm">Xem Bản Chuyên Sâu</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="recent" class="recent" aria-labelledby="recent-title">
+        <div class="block-head">
+          <span class="num">Danh sách</span>
+          <h2 id="recent-title">Dự án vừa thực hiện</h2>
+          <a class="block-link" href="/advanced.html">Xem toàn bộ</a>
+        </div>
+        <div id="recent-list" class="recent-list"><p class="hint">Đang tải danh sách dự án...</p></div>
+      </section>
+
+      <section class="donate" aria-labelledby="donate-title">
+        <h2 id="donate-title" class="donate-line">Mời mình ly cà phê</h2>
+        <figure class="donate-qr">
+          <img src="media/donate-qr-only.jpg" width="426" height="428" loading="lazy" decoding="async"
+               alt="Mã QR ZaloPay nhận tiền" />
+        </figure>
+      </section>
+
+      <footer class="landing-foot">
+        <p>Ảnh và clip chỉ nằm trên máy của bạn. Tuyệt đối không dùng dữ liệu của bạn để huấn luyện mô hình.</p>
+        <p class="foot-brand">SoKinL Studio · studio.kimminso.com</p>
+      </footer>
+    </section>
+
+    <section id="workspace" class="workspace" hidden>
+      <header class="work-head">
+        <div class="work-head-main">
+          <p class="kicker" id="work-kicker">Dự án đang mở</p>
+          <h1 id="work-title">Chưa đặt tiêu đề</h1>
+          <p class="work-meta" id="work-meta"></p>
+          <div class="work-status" id="work-status" aria-label="Trạng thái kiểm tra"></div>
+        </div>
+        <div class="work-head-actions">
+          <a id="advanced-link" class="btn" href="/advanced.html">Bản chuyên sâu</a>
+          <button id="new-project" class="btn" type="button">Tạo video mới</button>
+        </div>
+      </header>
+
+      <div class="work-body">
+        <nav class="steps" id="steps" aria-label="Các bước">
+          <button class="step" data-step="1"><span class="num">01</span><span>Nguồn liệu</span></button>
+          <button class="step" data-step="2"><span class="num">02</span><span>Kịch bản</span></button>
+          <button class="step" data-step="3"><span class="num">03</span><span>Dựng nháp</span></button>
+          <button class="step" data-step="4"><span class="num">04</span><span>Xuất bản</span></button>
+        </nav>
+
+        <div class="panel" id="panel"></div>
+
+        <aside class="log" id="log">
+          <div class="log-head"><span>Tiến trình</span><button id="log-toggle" type="button" aria-expanded="true">Thu gọn</button></div>
+          <pre id="log-lines" class="log-lines"></pre>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="components/ThreeJsViewer.js"></script>
+  <script src="simple.js"></script>
+</body>
+</html>

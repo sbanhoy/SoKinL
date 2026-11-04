@@ -1,0 +1,17 @@
+{
+  "source": "assets/audio/music/bgm-raw.mp3",
+  "output": "assets/audio/music/bgm.flac",
+  "bpm": 120,
+  "beat0": 0.24,
+  "crossfade": 0.025,
+  "fadeOut": {
+    "beat": 36,
+    "seconds": 2
+  },
+  "segments": [
+    { "to": [0, 8], "from": 0, "role": "intro under the hook" },
+    { "to": [8, 16], "from": 8, "role": "sign 1: gai no deu" },
+    { "to": [16, 24], "from": 16, "role": "sign 2: cuong con nhua" },
+    { "to": [24, 40], "from": 24, "role": "sign 3 and outro: vai tron day" }
+  ]
+}

@@ -1,0 +1,83 @@
+/* Sage Ink Press, motion layer for the ink-paper family (agent-diagram-9x16, ink-paper-9x16/16x9, profile-intro light path).
+   Paint only: the theme positions everything. The bare block sets custom properties; palette tokens come from theme.json styleTokens. */
+[data-style="sage-ink-press"] {
+  --shadow: #2f7a55;                      /* the hard offset shadow of cards, in sage ink instead of faint brown */
+  --accent-hi: #1f5a3d;                   /* profile-intro: small accent text on cream needs a darker sage than the fill (turmeric stays for highlighters) */
+  --vermilion: #c2402a;                   /* the one vermilion element per scene (profile-intro teaser stamp) */
+  --t-main: #2f7a55; --t-green: #2f7a55; --t-blue: #13213a; --t-gold: #e6b04a; --t-plum: #c2402a;   /* agent-diagram tile tones */
+}
+
+/* wooden plank sign -> Lora title on a sage rule */
+[data-style="sage-ink-press"] .plank { background: none; border-bottom: 6px solid var(--accent); border-radius: 0 0 3px 3px; }
+[data-style="sage-ink-press"] .plank span { font-family: var(--display); letter-spacing: 0; }
+
+/* headlines carry a slight sage misregistration, as if printed off-register */
+[data-style="sage-ink-press"] .plank span,
+[data-style="sage-ink-press"] .cover-title,
+[data-style="sage-ink-press"] .state-text,
+[data-style="sage-ink-press"] .stat-num { text-shadow: 3px 3px 0 rgba(47, 122, 85, 0.42); }
+
+/* captions: the spoken word gets a turmeric highlighter on its lower part instead of a coloured underline */
+[data-style="sage-ink-press"] .cw[data-s="on"] { color: var(--ink); border-bottom-color: transparent;
+  background: linear-gradient(transparent 52%, var(--hl) 52%, var(--hl) 92%, transparent 92%); }
+[data-style="sage-ink-press"] .cw[data-s="done"] { color: var(--ink); }
+[data-style="sage-ink-press"] .cap-box { background: rgba(247, 241, 227, 0.94); border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--shadow); }
+
+/* cards and pills: ink outline stays, shadow turns sage; pills read as stamps */
+[data-style="sage-ink-press"] .card { background: var(--surface); }
+[data-style="sage-ink-press"] .pill { background: var(--ink); color: var(--surface); box-shadow: 5px 5px 0 var(--accent); }
+[data-style="sage-ink-press"] .num,
+[data-style="sage-ink-press"] .counter { background: var(--accent); color: var(--surface); }
+
+/* aged paper: vignette and two faint foxing spots over the page (page-level, only matches a whole-theme build) */
+[data-style="sage-ink-press"] #paper::before { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; z-index: 1;
+  background:
+    radial-gradient(120% 90% at 50% 45%, rgba(0, 0, 0, 0) 55%, rgba(90, 60, 20, 0.24) 100%),
+    radial-gradient(60px 40px at 82% 14%, rgba(150, 100, 40, 0.16), rgba(150, 100, 40, 0) 70%),
+    radial-gradient(80px 50px at 12% 88%, rgba(150, 100, 40, 0.13), rgba(150, 100, 40, 0) 70%); }
+
+/* the vermilion stamp: at most one per scene (stamp-like warnings, wrong numbers) */
+[data-style="sage-ink-press"] .stamp-vermilion { color: var(--bad); border: 6px double var(--bad); border-radius: 50%; transform: rotate(-12deg); }
+
+/* mascot art and photos print slightly sepia, like ink on paper */
+[data-style="sage-ink-press"] #mascot img { filter: sepia(0.18) contrast(1.04); }
+
+/* ---------- scene layer (motion.js): collapse hook, signed end card, reflection card; 1080x1920 positions ---------- */
+[data-style="sage-ink-press"] .cl-chips { position: absolute; left: 60px; top: 262px; width: 790px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 30px 22px; }
+[data-style="sage-ink-press"] .cl-chip { font: 700 36px/1 var(--mono, "JetBrains Mono", monospace); padding: 12px 26px; border: 4px dashed var(--ink); background: rgba(247, 241, 227, 0.72); white-space: nowrap; }
+[data-style="sage-ink-press"] .cl-line { position: absolute; left: 60px; top: 668px; width: 700px; height: 56px; }
+[data-style="sage-ink-press"] .cl-line svg { width: 100%; height: 100%; overflow: visible; }
+[data-style="sage-ink-press"] .cl-title { position: absolute; left: 60px; right: 130px; top: 750px; font: 700 var(--hero-size, 96px)/1.12 var(--display); text-shadow: 4px 4px 0 rgba(47, 122, 85, 0.42); }
+[data-style="sage-ink-press"] .cl-title { text-wrap: balance; }
+[data-style="sage-ink-press"] .cl-title .w { display: inline-block; margin-right: 0.22em; }
+[data-style="sage-ink-press"] .cl-title em { font-style: normal; color: var(--ink); padding: 0 8px; background: linear-gradient(transparent 52%, var(--hl) 52% 92%, transparent 92%) no-repeat 0 0 / 0% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+[data-style="sage-ink-press"] .cl-sub { position: absolute; left: 60px; right: 130px; top: 1110px; font: 600 44px/1.35 var(--body); color: var(--muted); }
+
+[data-style="sage-ink-press"] .sg-box { position: absolute; left: 60px; right: 130px; top: 300px; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
+[data-style="sage-ink-press"] .sg-seal { width: 380px; height: 380px; border-radius: 50%; object-fit: cover; border: 8px solid var(--ink); box-shadow: 14px 14px 0 var(--shadow); filter: sepia(0.3) contrast(1.05); }
+[data-style="sage-ink-press"] .sg-name { font: 700 96px/1.05 var(--display); text-shadow: 4px 4px 0 rgba(47, 122, 85, 0.42); margin-top: 20px; }
+[data-style="sage-ink-press"] .sg-role { font: 700 28px/1.3 var(--mono, "JetBrains Mono", monospace); letter-spacing: 0.16em; color: var(--muted); }
+[data-style="sage-ink-press"] .sg-url { font: italic 600 52px/1.2 var(--display); color: var(--accent); }
+[data-style="sage-ink-press"] .sg-line { font: 600 44px/1.35 var(--body); }
+[data-style="sage-ink-press"] .sg-stamp { margin-top: 36px; padding: 16px 36px; border: 7px double var(--bad); color: var(--bad); font: 800 36px/1 var(--mono, "JetBrains Mono", monospace); letter-spacing: 0.06em; white-space: nowrap; transform-origin: center; background: rgba(239, 230, 210, 0.4); }
+
+[data-style="sage-ink-press"] .reflection { padding: 40px 44px 52px; display: flex; flex-direction: column; gap: 18px; position: relative; }
+[data-style="sage-ink-press"] .rf-head { font: italic 600 84px/1.05 var(--display); color: var(--accent); }
+[data-style="sage-ink-press"] .rf-list { margin: 0; padding-left: 46px; display: flex; flex-direction: column; gap: 14px; list-style: disc; }
+[data-style="sage-ink-press"] .rf-item { font: 600 40px/1.3 var(--body); }
+[data-style="sage-ink-press"] .rf-close { font: 800 42px/1.3 var(--body); margin-top: 6px; }
+[data-style="sage-ink-press"] .rf-ul { width: 46%; height: 26px; margin-top: -6px; }
+[data-style="sage-ink-press"] .rf-ul svg { width: 100%; height: 100%; overflow: visible; }
+
+/* ---------- flat aged-cream paper instead of the theme's golden parchment; captions in the body face; mascot clear of the card ---------- */
+[data-style="sage-ink-press"] #paper,
+[data-style="sage-ink-press"] .scene { background: radial-gradient(ellipse at 50% 42%, #F1EADA 0%, #EFE6D2 55%, #E6DAC0 100%); }
+[data-style="sage-ink-press"] .scene { box-shadow: -14px 0 24px rgba(19, 33, 58, 0.1); }
+[data-style="sage-ink-press"] .cap-box { font-family: var(--body); font-weight: 700; }
+[data-style="sage-ink-press"] #mascot { top: 1020px; }
+[data-style="sage-ink-press"] .state-text em.st-mk { font-style: normal; color: var(--ink); padding: 0 10px; background: linear-gradient(transparent 52%, var(--hl) 52% 92%, transparent 92%) no-repeat 0 0 / 0% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* ---------- profile-intro light path (1920x1080): turmeric kickers on cream are unreadable, so small mono text stays sage-dark; the stat band keeps on-accent text ---------- */
+[data-style="sage-ink-press"] #pi-stats .t-accent .plus { color: var(--on-accent); }
+[data-style="sage-ink-press"] #pi-name .photo img,
+[data-style="sage-ink-press"] #pi-events .ev img { filter: sepia(0.14) contrast(1.03); }

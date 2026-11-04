@@ -1,0 +1,38 @@
+{
+ "query": "Sahelanthropus tchadensis cranium side view",
+ "at": "2026-10-27T05:43:33.040Z",
+ "candidates": [
+  {
+   "title": "File:Sahelanthropus tchadensis cranium (right side) in the Musée de l'Homme, Paris.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Sahelanthropus_tchadensis_cranium_(right_side)_in_the_Mus%C3%A9e_de_l%27Homme,_Paris.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Sahelanthropus_tchadensis_cranium_%28right_side%29_in_the_Mus%C3%A9e_de_l%27Homme%2C_Paris.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Sahelanthropus_tchadensis_cranium_%28right_side%29_in_the_Mus%C3%A9e_de_l%27Homme%2C_Paris.jpg/1920px-Sahelanthropus_tchadensis_cranium_%28right_side%29_in_the_Mus%C3%A9e_de_l%27Homme%2C_Paris.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbWidth": 1600,
+   "thumbHeight": 899,
+   "width": 4896,
+   "height": 2752,
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "artist": "Soul Train",
+   "credit": "Own work",
+   "_rank": 0
+  },
+  {
+   "title": "File:Sahelanthropus tchadensis cranium (left side) in the Musée de l'Homme, Paris.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Sahelanthropus_tchadensis_cranium_(left_side)_in_the_Mus%C3%A9e_de_l%27Homme,_Paris.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Sahelanthropus_tchadensis_cranium_%28left_side%29_in_the_Mus%C3%A9e_de_l%27Homme%2C_Paris.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Sahelanthropus_tchadensis_cranium_%28left_side%29_in_the_Mus%C3%A9e_de_l%27Homme%2C_Paris.jpg/1920px-Sahelanthropus_tchadensis_cranium_%28left_side%29_in_the_Mus%C3%A9e_de_l%27Homme%2C_Paris.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbWidth": 1600,
+   "thumbHeight": 899,
+   "width": 4896,
+   "height": 2752,
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "artist": "Soul Train",
+   "credit": "Own work",
+   "_rank": 1
+  }
+ ]
+}

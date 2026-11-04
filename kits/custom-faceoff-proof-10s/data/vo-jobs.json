@@ -1,0 +1,58 @@
+[
+  {
+    "text": "5G và 6G khác nhau ở đâu? Có cần chờ 6G không?",
+    "out": "public/audio/vo/face-hook.wav"
+  },
+  {
+    "text": "5G là thế hệ mạng đang được triển khai và dùng ngay trên điện thoại hiện có.",
+    "out": "public/audio/vo/face-5g.wav"
+  },
+  {
+    "text": "6G, tên chính thức là IMT-2030, là thế hệ kế tiếp đang được ITU định nghĩa.",
+    "out": "public/audio/vo/face-6g.wav"
+  },
+  {
+    "text": "Ba tiêu chí đáng so.",
+    "out": "public/audio/vo/face-crit-intro.wav"
+  },
+  {
+    "text": "Một, trạng thái: 5G đang dùng, 6G còn đang chuẩn hoá.",
+    "out": "public/audio/vo/face-crit-1.wav"
+  },
+  {
+    "text": "Hai, tốc độ đỉnh: 5G đạt 20 gigabit mỗi giây theo yêu cầu IMT-2020. 6G chưa có con số chốt.",
+    "out": "public/audio/vo/face-crit-2.wav"
+  },
+  {
+    "text": "Ba, ứng dụng: 5G có ba nhóm quen thuộc; 6G thêm những nhóm mới như AI và cảm biến tích hợp.",
+    "out": "public/audio/vo/face-crit-3.wav"
+  },
+  {
+    "text": "Vậy 6G chưa phải để chọn hôm nay. Là để chuẩn bị.",
+    "out": "public/audio/vo/face-insight.wav"
+  },
+  {
+    "text": "Lưu lại khi cần quyết định.",
+    "out": "public/audio/vo/face-cta.wav"
+  },
+  {
+    "text": "Hiểu lầm: 6G sẽ thay 5G ngay khi ra mắt.",
+    "out": "public/audio/vo/myth-1.wav"
+  },
+  {
+    "text": "Sự thật: 3GPP dự kiến chốt chuẩn kỹ thuật 6G vào tháng 12 năm 2028.",
+    "out": "public/audio/vo/myth-fact-1.wav"
+  },
+  {
+    "text": "Hiểu lầm: 6G chỉ là 5G nhanh hơn.",
+    "out": "public/audio/vo/myth-2.wav"
+  },
+  {
+    "text": "Sự thật: IMT-2030 có sáu nhóm ứng dụng mới, gồm AI và cảm biến tích hợp.",
+    "out": "public/audio/vo/myth-fact-2.wav"
+  },
+  {
+    "text": "Hiểu đúng trước khi chờ 6G.",
+    "out": "public/audio/vo/myth-cta.wav"
+  }
+]

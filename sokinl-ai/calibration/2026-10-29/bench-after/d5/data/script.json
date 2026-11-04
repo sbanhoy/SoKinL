@@ -1,0 +1,85 @@
+{
+  "title": "Mật ong bạc hà chuẩn 450k",
+  "source": "data/facts.md",
+  "editorial_core": {
+    "target_audience": "Người tiêu dùng muốn mua mật ong nguyên chất nhưng sợ hàng pha đường, hàng kém chất lượng",
+    "pain_or_curiosity": "Lo lắng mua phải mật ong loãng, pha đường, không đúng chuẩn hoa bạc hà Hà Giang",
+    "core_message": "Mật ong hoa bạc hà Đồng Văn nguyên chất, sánh đặc, chuẩn xịn giá 450k một lít"
+  },
+  "hook_selection": {
+    "hook_candidates": [
+      {
+        "angle": "pain_or_mistake",
+        "text": "Mua mật ong toàn đường, loãng toẹt, mất tiền oan."
+      },
+      {
+        "angle": "curiosity_question",
+        "text": "Mật ong bạc hà chuẩn cao nguyên đá khác gì?"
+      },
+      {
+        "angle": "result_or_stat",
+        "text": "Lít mật ong nguyên chất sánh đặc thơm lừng."
+      }
+    ],
+    "selected_hook": "Mua mật ong toàn đường, loãng toẹt, mất tiền oan.",
+    "selection_reason": "Đánh trúng nỗi sợ mua phải hàng giả, kích thích người xem dừng lại ngay 3 giây đầu"
+  },
+  "language": "vi",
+  "align": "estimate",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Thanh Bình"
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "voiceover": "Mua mật ong toàn đường, loãng toẹt, mất tiền oan.",
+      "on_screen_text": "Mật ong pha đường",
+      "lines": [
+        {
+          "text": "Mua mật ong toàn đường, loãng toẹt, mất tiền oan."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "voiceover": "Lên cao nguyên đá Đồng Văn lấy mật hoa bạc hà.",
+      "on_screen_text": "Cao nguyên đá Đồng Văn",
+      "lines": [
+        {
+          "text": "Lên cao nguyên đá Đồng Văn lấy mật hoa bạc hà."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "voiceover": "Mật sánh đặc, thơm dịu, nguyên chất từng giọt vàng.",
+      "on_screen_text": "Sánh đặc, thơm dịu",
+      "lines": [
+        {
+          "text": "Mật sánh đặc, thơm dịu, nguyên chất từng giọt vàng."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "voiceover": "Đúng chuẩn vùng cao, giá bốn trăm năm mươi nghìn đồng một lít rất đáng.",
+      "on_screen_text": "Giá 450K/lít",
+      "lines": [
+        {
+          "text": "Đúng chuẩn vùng cao, giá bốn trăm năm mươi nghìn đồng một lít rất đáng."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "voiceover": "Nhắn tin đặt ngay lít mật chuẩn Đồng Văn nhé.",
+      "on_screen_text": "Đặt ngay lít mật chuẩn",
+      "lines": [
+        {
+          "text": "Nhắn tin đặt ngay lít mật chuẩn Đồng Văn nhé."
+        }
+      ]
+    }
+  ]
+}

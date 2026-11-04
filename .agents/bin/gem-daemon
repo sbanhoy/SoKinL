@@ -1,0 +1,227 @@
+#!/usr/bin/env bash
+# gem-daemon — daemon hàng đợi: chạy SONG SONG tối đa MAX_PARALLEL task trong
+# .agents/queue/*.md, bền qua việc đóng/mở session DSH (Mac mini luôn bật).
+#
+# An toàn: không chạy 2 task có write_scope giao nhau (gem-task tự khoá scope),
+# task render (resource=render / write_scope chứa .claims/render) chạy độc quyền,
+# task có depends_on=<task> chờ task đó xong. Task còn chạy bằng wrapper cũ
+# (.agents/.locks/worker) được tính 1 slot.
+#
+# Cài tự khởi động: bash .agents/bin/gem-daemon-install.sh
+set -uo pipefail
+
+SELF="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+ROOT="$(cd "$SELF/../.." && pwd -P)"
+AGENTS="$ROOT/.agents"
+
+if [ -f "$AGENTS/config.env" ]; then
+  # shellcheck disable=SC1090
+  . "$AGENTS/config.env"
+fi
+MAX_PARALLEL="${MAX_PARALLEL:-auto}"
+ACCOUNTS_DIR="${GEM_ACCOUNTS_DIR:-$AGENTS/accounts}"
+GEM_MAX_SLOTS="${GEM_MAX_SLOTS:-6}"
+CRED="$AGENTS/bin/gem_cred.py"
+PYTHON="${PYTHON_PATH:-$(command -v python3 2>/dev/null || true)}"
+[ -n "${PYTHON:-}" ] || PYTHON="/opt/homebrew/bin/python3"
+
+QUEUE="$AGENTS/queue"
+RUNNING="$QUEUE/.running"
+DONE="$QUEUE/.done"
+LOG="$AGENTS/logs/daemon.log"
+PIDFILE="$AGENTS/.locks/daemon.pid"
+SLOTS="$AGENTS/.locks/slots"
+LEGACY_LOCK="$AGENTS/.locks/worker"
+
+mkdir -p "$QUEUE" "$RUNNING" "$DONE" "$AGENTS/logs" "$AGENTS/.locks"
+
+if [ -f "$PIDFILE" ]; then
+  oldpid="$(cat "$PIDFILE" 2>/dev/null || true)"
+  if [ -n "$oldpid" ] && kill -0 "$oldpid" 2>/dev/null \
+     && ps -p "$oldpid" -o command= 2>/dev/null | grep -q 'gem-daemon'; then
+    printf 'gem-daemon: đang chạy pid %s\n' "$oldpid" >&2
+    exit 1
+  fi
+fi
+printf '%s' "$$" > "$PIDFILE"
+
+log() { printf '[%s] %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*" >> "$LOG"; }
+cleanup() {
+  # chỉ xoá pidfile nếu vẫn là của mình (tránh race với daemon mới)
+  [ "$(cat "$PIDFILE" 2>/dev/null || true)" = "$$" ] && rm -f "$PIDFILE"
+}
+trap cleanup EXIT
+trap 'cleanup; exit 0' INT TERM
+
+pid_alive() { local p="${1:-}"; [ -n "$p" ] && kill -0 "$p" 2>/dev/null; }
+
+meta_block() {
+  awk 'BEGIN{f=0}
+       /^<!--[[:space:]]*meta[[:space:]]*$/ {f=1; next}
+       f && /^-->[[:space:]]*$/ {f=0; next}
+       f {print}' "$1"
+}
+
+meta_value() {
+  local v
+  v="$(meta_block "$1" | awk -v k="$2" 'index($0, k "=")==1 { sub(/^[^=]*=/, ""); print; exit }')"
+  printf '%s' "${v:-$3}"
+}
+
+meta_list() {
+  meta_block "$1" | awk -v p="$2=" 'index($0, p)==1 { sub(/^[^=]*=/, ""); print }'
+}
+
+task_resource() {
+  local r
+  r="$(meta_value "$1" resource "")"
+  if [ -n "$r" ]; then printf '%s' "$r"; return 0; fi
+  if meta_list "$1" write_scope | grep -q '\.claims/render'; then printf 'render'; else printf 'normal'; fi
+}
+
+legacy_busy() { pid_alive "$(cat "$LEGACY_LOCK/pid" 2>/dev/null || true)"; }
+
+accounts_enabled() { [ -d "$ACCOUNTS_DIR" ] && ls -1 "$ACCOUNTS_DIR"/*.json >/dev/null 2>&1; }
+account_count() { ls -1 "$ACCOUNTS_DIR"/*.json 2>/dev/null | wc -l | tr -d ' '; }
+
+effective_slots() {
+  local m="$MAX_PARALLEL" n avail
+  if accounts_enabled; then
+    n="$(account_count)"
+    avail="$("$PYTHON" "$CRED" available-count 2>/dev/null || echo 0)"
+    case "$avail" in ''|*[!0-9]*) avail=0 ;; esac
+    case "$m" in
+      auto|AUTO|'') if [ "$n" -ge 2 ]; then m="$n"; else m=2; fi ;;
+      *[!0-9]*) m=2 ;;
+    esac
+    [ "$m" -gt "$GEM_MAX_SLOTS" ] && m="$GEM_MAX_SLOTS"
+    if [ "$n" -ge 2 ]; then
+      [ "$m" -gt "$avail" ] && m="$avail"
+    elif [ "$avail" -lt 1 ]; then
+      m=1
+    fi
+    [ "$m" -ge 1 ] || m=1
+  else
+    case "$m" in ''|auto|AUTO|*[!0-9]*) m=2 ;; esac
+  fi
+  if legacy_busy; then
+    m=$((m - 1))
+    [ "$m" -ge 1 ] || m=1
+  fi
+  printf '%s' "$m"
+}
+
+active_slots() {
+  local n=0 d p
+  for d in "$SLOTS"/*; do
+    [ -d "$d" ] || continue
+    p="$(cat "$d/pid" 2>/dev/null || true)"
+    pid_alive "$p" && n=$((n + 1))
+  done
+  printf '%s' "$n"
+}
+
+running_count() {
+  local f n=0
+  for f in "$RUNNING"/*.md; do
+    [ -f "$f" ] && n=$((n + 1))
+  done
+  printf '%s' "$n"
+}
+
+running_render() {
+  local f
+  for f in "$RUNNING"/*.md; do
+    [ -f "$f" ] || continue
+    [ "$(task_resource "$f")" = "render" ] && return 0
+  done
+  return 1
+}
+
+depends_satisfied() { # $1 task file
+  local dep base
+  for dep in $(meta_list "$1" depends_on | tr ',' ' '); do
+    [ -n "$dep" ] || continue
+    base="${dep%.md}"
+    if [ -f "$QUEUE/$base.md" ] || [ -f "$RUNNING/$base.md" ]; then
+      return 1
+    fi
+  done
+  return 0
+}
+
+render_lock_busy() {
+  pid_alive "$(cat "$AGENTS/.locks/render/pid" 2>/dev/null || true)"
+}
+
+# Trên khởi động: nếu không còn worker nào sống thì trả các task mồ côi về queue.
+if [ "$(active_slots)" -eq 0 ] && ! legacy_busy; then
+  for f in "$RUNNING"/*.md; do
+    [ -f "$f" ] || continue
+    base="$(basename "$f")"
+    mv "$f" "$QUEUE/$base" 2>/dev/null && log "requeue stale $base"
+  done
+fi
+
+log "daemon start pid=$$ root=$ROOT MAX_PARALLEL=$MAX_PARALLEL effective=$(effective_slots)"
+
+while :; do
+  if [ -f "$AGENTS/STOP" ]; then
+    sleep 10
+    continue
+  fi
+
+  # đọc lại config mỗi vòng để nhận tài khoản mới / MAX_PARALLEL=auto mà không cần restart
+  if [ -f "$AGENTS/config.env" ]; then
+    # shellcheck disable=SC1090
+    . "$AGENTS/config.env"
+    MAX_PARALLEL="${MAX_PARALLEL:-auto}"
+    ACCOUNTS_DIR="${GEM_ACCOUNTS_DIR:-$AGENTS/accounts}"
+    GEM_MAX_SLOTS="${GEM_MAX_SLOTS:-6}"
+  fi
+
+  active="$(active_slots)"
+  cap="$(effective_slots)"
+  if [ "$active" -ge "$cap" ]; then
+    sleep 3
+    continue
+  fi
+
+  dispatch=""
+  while IFS= read -r task; do
+    [ -n "${task:-}" ] || continue
+    [ -f "$task" ] || continue
+    depends_satisfied "$task" || continue
+    if [ "$(task_resource "$task")" = "render" ] && render_lock_busy; then
+      continue
+    fi
+    dispatch="$task"
+    break
+  done < <(ls -1tr "$QUEUE"/*.md 2>/dev/null)
+
+  if [ -z "${dispatch:-}" ]; then
+    sleep 4
+    continue
+  fi
+
+  base="$(basename "$dispatch")"
+  dest="$RUNNING/$base"
+  if [ -e "$dest" ]; then
+    dest="$RUNNING/$(date '+%Y%m%d-%H%M%S')__$base"
+  fi
+  mv "$dispatch" "$dest" 2>/dev/null || { sleep 2; continue; }
+  log "dispatch $base (slot $(($(active_slots) + 1))/$cap)"
+  (
+    bash "$AGENTS/bin/gem-task" run "$dest" >> "$LOG" 2>&1
+    rc=$?
+    if [ "$rc" -eq 4 ]; then
+      mv "$dest" "$QUEUE/$base" 2>/dev/null
+      log "requeue $base (bận, rc=4)"
+      sleep 8
+    else
+      mv "$dest" "$DONE/$base" 2>/dev/null
+      log "done $base rc=$rc"
+    fi
+  ) &
+  sleep 2
+done

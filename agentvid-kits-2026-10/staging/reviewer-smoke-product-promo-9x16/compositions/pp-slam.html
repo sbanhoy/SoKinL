@@ -1,0 +1,112 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        /* Word slam: one huge word per beat (half beat for long lines), a new picture under every word, hard cuts. */
+        #pp-slam { position: absolute; inset: 0; overflow: hidden; background: var(--bg); }
+        #pp-slam .w { position: absolute; inset: 0; visibility: hidden; overflow: hidden; }
+        #pp-slam .w .word { position: absolute; left: 80px; width: 820px; text-align: center; white-space: nowrap; font-family: var(--display); font-weight: 700; text-transform: uppercase; line-height: 1; }
+        #pp-slam .w .pic { position: absolute; left: 0; width: 1080px; object-fit: contain; }
+        #pp-slam .w .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        #pp-slam .w .shade { position: absolute; inset: 0; background: rgba(0,0,0,0.38); }
+        #pp-slam .w .band { position: absolute; left: 0; width: 1080px; height: 270px; }
+      </style>
+
+      <div id="pp-slam" data-composition-id="pp-slam" data-width="1080" data-height="1920"></div>
+
+      <script>
+        (() => {
+          const root = document.getElementById("pp-slam");
+          const night = PP.look() === "night-block";
+          const words = (PP.data().slam?.words || []).slice(0, 8);
+          const step = PP.slots().slamInterval || 0.25;
+          const dur = PP.slot("slam").duration;
+          // picture pool: night-block prefers cut-outs, pastel-band prefers photos; products' pictures in turn
+          const pool = [];
+          for (const p of PP.products()) for (const ph of p.photos || []) pool.push(ph);
+          pool.sort((a, b) => (night ? (a.kind === "cutout" ? -1 : 1) - (b.kind === "cutout" ? -1 : 1) : (a.kind === "photo" ? -1 : 1) - (b.kind === "photo" ? -1 : 1)));
+          const cols = [PP.cssVar("--c3"), PP.cssVar("--c1"), PP.cssVar("--c2"), PP.cssVar("--c4")];
+
+          const tl = gsap.timeline({ paused: true });
+          if (PP.look() === "soft-luxe" || PP.look() === "editorial-mono") {
+            const mono = PP.look() === "editorial-mono";
+            // a phrase that builds word by word over one slowly zooming photo behind an ivory veil
+            root.style.background = mono ? "#111" : PP.cssVar("--bg");
+            const photos = pool.filter((x) => x.kind === "photo");
+            const bgPic = (photos[0] || pool[0]);
+            if (bgPic) { const im = PP.img(root, bgPic.src, "bg"); im.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" + (mono ? "filter:grayscale(1) contrast(1.08);" : ""); tl.fromTo(im, { scale: 1.2 }, { scale: 1.0, duration: dur, ease: "power1.out" }, 0); }
+            const veil = document.createElement("div");
+            veil.style.cssText = mono ? "position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,17,.62),rgba(17,17,17,.78));" : "position:absolute;inset:0;background:linear-gradient(180deg,rgba(244,239,232,.78),rgba(244,239,232,.9));"; root.appendChild(veil);
+            const box = document.createElement("div");
+            box.style.cssText = `position:absolute;left:80px;width:820px;top:480px;height:960px;display:flex;flex-direction:column;justify-content:center;align-items:${mono ? "flex-start" : "center"};gap:6px;`;
+            root.appendChild(box);
+            const phraseBase = Math.min(190, Math.floor(900 / (words.length * 1.08))); // 8 words must still fit y 480-1440
+            const els = words.map((text, i) => {
+              const d = document.createElement("div");
+              d.textContent = text;
+              d.style.cssText = `font-family:var(--display);font-weight:${i % 2 ? 500 : 700};font-style:${i % 2 ? "italic" : "normal"};font-size:${phraseBase}px;line-height:1.02;color:${mono ? "#f5f4f0" : i % 2 ? PP.cssVar("--accent-hi") : PP.cssVar("--fg")};white-space:nowrap;${mono ? "text-transform:" + (i % 2 ? "none" : "uppercase") + ";" : ""}`;
+              box.appendChild(d);
+              PP.fit(d, { base: phraseBase, min: 60, maxWidth: 800, weight: mono ? 700 : 600, fontVar: "--display", texts: [mono && i % 2 === 0 ? text.toUpperCase() : text] });
+              tl.fromTo(d, { opacity: 0, y: 40, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.9, ease: "power3.out" }, 0.1 + i * step);
+              return d;
+            });
+            tl.to([...root.children].filter((c) => c !== veil), { opacity: 0, duration: 0.4, ease: "power2.in" }, dur - 0.4);
+            window.__timelines["pp-slam"] = tl;
+            return;
+          }
+          words.forEach((text, i) => {
+            const w = document.createElement("div"); w.className = "w"; root.appendChild(w);
+            const pic = pool.length ? pool[i % pool.length] : null;
+            const t0 = i * step, t1 = i === words.length - 1 ? dur : (i + 1) * step;
+            const word = document.createElement("div"); word.className = "word";
+            let ink, bg;
+            if (PP.look() === "pop-sticker") {
+              const cols = [PP.cssVar("--accent"), PP.cssVar("--c2"), PP.cssVar("--c3"), PP.cssVar("--c1"), PP.cssVar("--c4")];
+              bg = cols[i % cols.length];
+              ink = PP.onColor(bg) === "#ffffff" ? "#ffffff" : "#1d1030";
+              w.style.background = bg;
+              word.style.top = "440px"; word.style.fontSize = "330px"; word.style.fontWeight = "800"; word.style.textTransform = "none";
+              word.style.textShadow = `10px 10px 0 ${ink === "#ffffff" ? "#1d1030" : "#ffffff"}`;
+              word.style.transform = `rotate(${i % 2 ? 3 : -3}deg)`;
+              if (pic) {
+                const im = PP.img(w, pic.src, "pic"); im.style.top = "900px"; im.style.height = "700px";
+                if (pic.kind === "photo") { im.style.objectFit = "cover"; im.style.left = "120px"; im.style.width = "840px"; im.style.borderRadius = "48px"; im.style.border = "12px solid #fff"; im.style.boxShadow = "10px 12px 0 #1d1030"; }
+                else im.style.filter = "drop-shadow(0 0 0 #fff) drop-shadow(6px 0 0 #fff) drop-shadow(-6px 0 0 #fff) drop-shadow(0 6px 0 #fff) drop-shadow(0 -6px 0 #fff) drop-shadow(8px 10px 0 rgba(29,16,48,.9))";
+                tl.fromTo(im, { scale: 0.3, rotation: i % 2 ? 12 : -12, opacity: 0 }, { scale: 1, rotation: i % 2 ? 3 : -3, opacity: 1, duration: 0.4, ease: "back.out(2.4)", transformOrigin: "50% 60%" }, t0);
+              }
+            } else if (night) {
+              const light = i % 3 === 0;
+              bg = light ? PP.cssVar("--light-bg") : PP.cssVar("--bg");
+              ink = light ? PP.cssVar("--light-fg") : PP.cssVar("--accent");
+              w.style.background = bg;
+              word.style.top = "420px"; word.style.fontSize = "380px";
+              if (pic) {
+                const im = PP.img(w, pic.src, "pic"); im.style.top = "900px"; im.style.height = "700px";
+                if (pic.kind === "photo") { im.style.objectFit = "cover"; im.style.left = "80px"; im.style.width = "920px"; im.style.clipPath = "polygon(6% 0,100% 0,94% 100%,0 100%)"; }
+                tl.fromTo(im, { x: i % 2 ? 260 : -260, opacity: 0 }, { x: 0, opacity: 1, duration: 0.2, ease: "expo.out" }, t0);
+              }
+            } else {
+              ink = "#101412";
+              if (pic && pic.kind === "photo") { PP.img(w, pic.src, "bg"); } else { w.style.background = PP.cssVar("--cream"); if (pic) { const im = PP.img(w, pic.src, "pic"); im.style.top = "180px"; im.style.height = "620px"; } }
+              const band = document.createElement("div"); band.className = "band"; band.style.top = "820px";
+              band.style.background = cols[i % cols.length]; ink = PP.onColor(cols[i % cols.length]);
+              w.appendChild(band);
+              word.style.top = "840px"; word.style.fontSize = "230px"; word.style.fontWeight = "900";
+              tl.fromTo(band, { scaleX: 0 }, { scaleX: 1, duration: 0.16, ease: "expo.out", transformOrigin: i % 2 ? "100% 50%" : "0% 50%" }, t0);
+            }
+            word.style.color = ink; word.textContent = text;
+            w.appendChild(word);
+            PP.fit(word, { base: PP.look() === "pop-sticker" ? 330 : night ? 380 : 230, min: 110, maxWidth: 780, weight: night ? 700 : 900, fontVar: "--display" });
+            tl.set(w, { visibility: "visible" }, t0);
+            tl.fromTo(word, { scale: 1.45, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.18, ease: "expo.out", transformOrigin: "50% 50%" }, t0);
+            // every word frame is hidden when its slot ends (the last one at the end of the scene), so no word outlives the scene
+            tl.set(w, { visibility: "hidden" }, Math.max(t0 + 0.01, t1 - 0.01));
+          });
+          window.__timelines["pp-slam"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SoKinL Studio — Bước 2: Chọn Look</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card-bg: #141b26;
+      --surface: #1e2838;
+      --accent: #00ffcc;
+      --accent-orange: #ff7a1a;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #233044;
+      --border-active: #00ffcc;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 40px 60px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .logo-badge {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--accent-orange), #ff4500);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 22px;
+      color: #fff;
+    }
+    .brand-title {
+      font-size: 28px;
+      font-weight: 800;
+    }
+    .stepper {
+      display: flex;
+      gap: 16px;
+    }
+    .step-pill {
+      padding: 12px 24px;
+      border-radius: 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .step-pill.active {
+      background: rgba(0, 255, 204, 0.1);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 40px;
+      flex: 1;
+    }
+    .look-selector {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .section-label {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+    }
+    .section-title {
+      font-size: 36px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+    .look-card {
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .look-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 25px rgba(0, 255, 204, 0.2);
+      background: linear-gradient(180deg, rgba(0, 255, 204, 0.05), var(--card-bg));
+    }
+    .look-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .look-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+    .preview-panel {
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+    .preview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .preview-tag {
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .canvas-mock {
+      flex: 1;
+      background: #000;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 40px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 50%, rgba(0, 255, 204, 0.15) 0%, #080c14 70%);
+    }
+    .canvas-title {
+      font-size: 48px;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 16px;
+      text-shadow: 0 0 30px rgba(0, 255, 204, 0.5);
+    }
+    .canvas-sub {
+      font-size: 22px;
+      color: var(--text-muted);
+      max-width: 600px;
+    }
+    .palette-row {
+      display: flex;
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .color-swatch {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      border: 2px solid #fff;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo-badge">S</div>
+      <div class="brand-title">SoKinL Studio</div>
+    </div>
+    <div class="stepper">
+      <div class="step-pill">1. Chọn Kit</div>
+      <div class="step-pill active">2. CHỌN LOOK & STYLE</div>
+      <div class="step-pill">3. Xuất Bản</div>
+    </div>
+  </header>
+
+  <div class="main-grid">
+    <div class="look-selector">
+      <div>
+        <div class="section-label">Tùy biến phong cách</div>
+        <h1 class="section-title">Bước 2: Chọn Look</h1>
+      </div>
+
+      <div class="look-card active">
+        <div class="look-title">
+          studio-dark
+          <span style="color: var(--accent);">● Đang chọn</span>
+        </div>
+        <div class="look-desc">Nền than sâu thẳm (#0b0f17), viền neon (#00ffcc), tương phản công nghệ cao.</div>
+      </div>
+
+      <div class="look-card">
+        <div class="look-title">signal-light</div>
+        <div class="look-desc">Nền sáng thanh lịch (#f8fafc), điểm nhấn cam SoKinL AI (#ff7a1a).</div>
+      </div>
+
+      <div class="look-card">
+        <div class="look-title">ink-press</div>
+        <div class="look-desc">Giấy ngà & mực đậm, viền báo chí cổ điển, điểm nhấn hổ phách.</div>
+      </div>
+    </div>
+
+    <div class="preview-panel">
+      <div class="preview-header">
+        <div class="preview-tag">Live Preview: Studio Dark</div>
+        <div style="color: var(--accent); font-weight: 700;">Rec.709 Color Atom Active</div>
+      </div>
+
+      <div class="canvas-mock">
+        <div class="canvas-title">SoKinL Studio Demo</div>
+        <div class="canvas-sub">Xem trước thời gian thực — 3 bước chọn look và xuất video tự động</div>
+        <div class="palette-row">
+          <div class="color-swatch" style="background: #0b0f17;"></div>
+          <div class="color-swatch" style="background: #00ffcc;"></div>
+          <div class="color-swatch" style="background: #ff7a1a;"></div>
+          <div class="color-swatch" style="background: #f8fafc;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

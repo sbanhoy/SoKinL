@@ -1,0 +1,74 @@
+{
+  "title": "Gemini 4 Agron vs Claude Fable 5.1",
+  "source": "data/facts.md",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Hải Đăng",
+    "tempo": 1.12
+  },
+  "pronounce": {
+    "chatbot": "chát bốt",
+    "mili": "mi li"
+  },
+  "align": "estimate",
+  "scenes": [
+    {
+      "id": "s01",
+      "lines": [
+        {
+          "text": "Hai AI. Một nhiệm vụ. Không ai được thắng chỉ nhờ nói hay. Hôm nay, chúng ta kiểm tra xem ai thực sự đáng tin khi làm việc thật"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "lines": [
+        {
+          "text": "\"Đưa tôi mục tiêu, dữ liệu và công cụ. Tôi sẽ tìm cách biến yêu cầu thành kết quả\"\n\"Khoan đã. Làm nhanh không có nghĩa là làm đúng. Trước tiên, ta cần biết thế nào mới được xem là thành công\""
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "lines": [
+        {
+          "text": "Không được đoán khi chưa kiểm tra. Không được tuyên bố hoàn thành khi chưa có bằng chứng"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "lines": [
+        {
+          "text": "Tôi sẽ ưu tiên vấn đề nghiêm trọng, kiểm tra từng giả thuyết và đưa ra phương án sửa có thể kiểm chứng\nKết luận này dựa trên dữ liệu nào? Nếu chưa chạy thử, tại sao lại nói đã hoạt động?"
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "lines": [
+        {
+          "text": "Không chấm điểm bằng phong cách trả lời. Chấm bằng độ chính xác, mức độ hoàn thành, số lỗi bỏ sót và khả năng giải thích quyết định.\nAI tốt không chỉ biết bảo vệ câu trả lời. Nó phải biết sửa câu trả lời khi có bằng chứng mới"
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "lines": [
+        {
+          "text": "Nếu Gemini hoàn thành tốt hơn, Gemini thắng vòng thực thi. Nếu Claude phát hiện lỗi nghiêm trọng mà đối thủ bỏ qua, Claude thắng vòng kiểm định. Tổng kết phải dựa trên kết quả thực tế"
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "lines": [
+        {
+          "text": "Cuối cùng, câu hỏi không phải AI nào nói thông minh hơn. Mà là AI nào tạo ra kết quả tốt hơn, ít sai hơn và biết nhận sai đúng lúc.”\n\nCTA: “Bạn chọn Gemini hay Claude? Hãy chọn sau khi xem bằng chứng.”"
+        }
+      ],
+      "outro": true
+    }
+  ],
+  "language": "vi"
+}

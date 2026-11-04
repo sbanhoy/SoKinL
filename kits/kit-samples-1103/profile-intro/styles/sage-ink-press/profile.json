@@ -1,0 +1,113 @@
+{
+  "id": "sage-ink-press",
+  "title": "Sage ink press",
+  "aliases": [
+    "sage ink press",
+    "vintage ink paper",
+    "letterpress notebook",
+    "voquoccuong",
+    "cuong hoa",
+    "phong cach cuong hoa",
+    "so tay in typo"
+  ],
+  "mood": "calm, honest, senior, hand-made: a well-kept letterpress notebook, stands out by ink contrast, never by glare",
+  "for": "a founder / consultant's own channel: AI concept diagrams, business process explainers, opinion shorts, speaker intros, all as one brand",
+  "tone": "light",
+  "palette": {
+    "bg": "#EFE6D2",
+    "ink": "#13213A",
+    "accent": "#2F7A55",
+    "accent2": "#E6B04A",
+    "surface": "#F7F1E3",
+    "mute": "#5A5446",
+    "onAccent": "#F7F1E3",
+    "ok": "#2F7A55",
+    "bad": "#C2402A"
+  },
+  "fonts": {
+    "display": "Lora",
+    "body": "Be Vietnam Pro",
+    "mono": "JetBrains Mono"
+  },
+  "texture": "aged cream paper: fractal fibre noise (multiply, ~35%), warm vignette, two faint foxing spots; cards on #F7F1E3 with a 0.75cqw navy ink outline and a hard 1.4cqw offset shadow in sage (misregistered print); no gradients, no glow",
+  "easing": {
+    "enter": "power3.out 0.6s (rise y 24 to 0); ink outlines draw on with stroke-dashoffset 0.5s power2.out",
+    "exit": "covered by the next page slide, or power2.in fade 0.3s",
+    "slide": "power3.inOut 0.6s page slide, a 6px sage brush stroke leads it",
+    "pop": "back.out(1.6) for chips, stamps (with -12deg rotation settle) and chat bubbles"
+  },
+  "transition": "page slide with a leading sage brush stroke; topic change = a stamp thump (scale 1.15 to 1, 0.25s) on the new folio number",
+  "caption": "Be Vietnam Pro 700 navy on a #F7F1E3 strip with a navy ink outline and hard sage offset shadow; waiting words 60% ink; active word gets a turmeric highlighter on its lower 40%; the '..' pause renders as two sage ticks",
+  "motif": "Cuong Hoa collapse: dashed-outline chips (tools, tasks) are gathered by one hand-drawn sage brush stroke that writes the simple answer; turmeric highlighter on the lower half of one keyword per scene; ONE vermilion element per scene max (a circular double-ring stamp, a red strike-through on a wrong number, the 'made with AgentVid' stamp); headlines carry a slight sage misregistration offset; photos lightly sepia",
+  "music": "warm lo-fi, felt piano + muted nylon guitar + brushed kit + soft tape hiss, 84-96 BPM for explainers; the same motif as 120 BPM hybrid for reels",
+  "sfx": "pen tick on highlighter, two quiet ticks on the '..' pause, paper slide on page change, rubber-stamp thump on the vermilion stamp, a 2-note felt-piano sonic logo (rising fifth) on the end card",
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1"
+  ],
+  "engines": {
+    "explainer": {
+      "themes": [
+        "explainer-cuong-hoa"
+      ],
+      "tokens": {
+        "--paper": "palette.bg",
+        "--ink": "palette.ink",
+        "--accent": "palette.accent",
+        "--hl": "palette.accent2",
+        "--muted": "palette.mute",
+        "--ok": "palette.ok",
+        "--bad": "palette.bad",
+        "--font-display": "fonts.display",
+        "--font-body": "fonts.body"
+      },
+      "notes": "Draft. Same light tone as pencil-notebook, so the parchment layers map 1:1. Replace Mali with Lora, the wooden plank title with a Lora title on a sage brush rule; mascot from this profile's art/ (pen-ink chibi of the channel owner + the 'Tieu Cuong' agent) once generated and approved. accent (#2F7A55, 4.2:1 on bg) is for large text and fills only; small text stays ink."
+    },
+    "motion": {
+      "themes": [
+        "agent-diagram-9x16",
+        "ink-paper-9x16",
+        "ink-paper-16x9",
+        "profile-intro-16x9"
+      ],
+      "tokens": {
+        "--paper": "palette.bg",
+        "--ink": "palette.ink",
+        "--accent": "palette.accent",
+        "--hl": "palette.accent2",
+        "--surface": "palette.surface",
+        "--muted": "palette.mute",
+        "--ok": "palette.ok",
+        "--bad": "palette.bad",
+        "--display": "fonts.display",
+        "--body": "fonts.body",
+        "--bg": "palette.bg",
+        "--fg": "palette.ink",
+        "--accent-hi": "palette.accent2",
+        "--mute": "palette.mute",
+        "--on-accent": "palette.onAccent",
+        "--serif": "fonts.display",
+        "--sans": "fonts.body",
+        "--mono": "fonts.mono"
+      },
+      "notes": "Motion ink-paper family already draws ink outlines and a hard offset shadow (var --shadow): motion.css sets the shadow to sage, turns the active caption word into a turmeric highlighter, replaces the wooden plank by a sage rule and adds a misregistered headline shadow. Tile tones of agent-diagram are CSS variables (--t-*) set in motion.css. Mascot art, if any, lives in art/motion/mascot-<pose>.png. profile-intro was designed dark (showreel-ink): this light look uses its light path like linen-editorial and swiss-grid. motion.js adds scene types collapse (hook) and signed (end card) and card kind reflection ('Mà nói vậy thôi..'); the kit-edition build loads it and lets theme.json accept the types. It also overrides scene statement (highlighter sweep instead of a pencil circle).",
+      "sceneTypes": [
+        "collapse",
+        "signed"
+      ],
+      "cardKinds": [
+        "reflection"
+      ]
+    }
+  },
+  "source": {
+    "kind": "original",
+    "from": "plans/reports/doc-ref-261003-voquoccuong-channel",
+    "evidence": [
+      "plans/reports/doc-ref-261003-voquoccuong-channel/vintage-ink-options.html (option A, chosen by the channel owner 2026-10-03)",
+      "plans/reports/doc-ref-261003-voquoccuong-channel/voquoccuong-channel-analysis-and-design-system-report.md section 5.1 (contrast measured)",
+      "kits/style-library/profiles/pencil-notebook/profile.json (same light-paper engine path)"
+    ]
+  }
+}

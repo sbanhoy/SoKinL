@@ -1,0 +1,14 @@
+{
+  "duration": 80,
+  "fps": 30,
+  "tempo": 1.12,
+  "kick": [],
+  "drops": [],
+  "anchors": {
+    "s02-old": { "scene": { "beat": 11 } },
+    "s06-flow": { "scene": { "beat": 55 } }
+  },
+  "outroBed": null,
+  "musicDb": -3,
+  "segPost": 0.4
+}

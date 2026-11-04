@@ -1,0 +1,74 @@
+{
+  "title": "Vì sao SSD NVMe nhanh hơn SSD SATA",
+  "source": "data/facts.md (số liệu chuẩn từ NVM Express, Kingston Technology và ByteByteGo, xem từng dòng nguồn)",
+  "language": "vi",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Hải Đăng",
+    "tempo": 1.12
+  },
+  "pronounce": {
+    "SSD": "ét ét đê",
+    "NVMe": "en vi em e",
+    "SATA": "sa ta",
+    "AHCI": "a hát cê i",
+    "PCIe": "pê cê i e",
+    "MB/s": "mê ga bai trên giây"
+  },
+  "align": "auto",
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "lines": [
+        {
+          "text": "Vì sao SSD NVMe nhanh hơn hẳn SSD SATA?",
+          "say": "Vì sao ét ét đê en vi em e nhanh hơn hẳn ét ét đê sa ta?"
+        },
+        {
+          "text": "Bí mật nằm ở đường truyền và hàng đợi lệnh.",
+          "say": "Bí mật nằm ở đường truyền và hàng đợi lệnh."
+        }
+      ]
+    },
+    {
+      "id": "s02-queue",
+      "lines": [
+        {
+          "text": "SATA dùng chuẩn AHCI cũ, chỉ có đúng 1 hàng đợi 32 lệnh.",
+          "say": "Sa ta dùng chuẩn a hát cê i cũ, chỉ có đúng một hàng đợi ba mươi hai lệnh."
+        },
+        {
+          "text": "Còn NVMe hỗ trợ tới 64.000 hàng đợi, mỗi hàng 64.000 lệnh song song.",
+          "say": "Còn en vi em e hỗ trợ tới sáu mươi tư nghìn hàng đợi, mỗi hàng sáu mươi tư nghìn lệnh song song."
+        }
+      ]
+    },
+    {
+      "id": "s03-speed",
+      "lines": [
+        {
+          "text": "Về tốc độ đọc, SATA ba giới hạn ở 600 MB một giây.",
+          "say": "Về tốc độ đọc, sa ta ba giới hạn ở sáu trăm mê ga bai một giây."
+        },
+        {
+          "text": "NVMe PCIe 4.0 chạm mốc 7.000 MB một giây, gấp khoảng 12 lần.",
+          "say": "En vi em e pê cê i e bốn chấm không chạm mốc bảy nghìn mê ga bai một giây, gấp khoảng mười hai lần."
+        }
+      ]
+    },
+    {
+      "id": "s04-outro",
+      "outro": true,
+      "lines": [
+        {
+          "text": "Máy bạn đang chạy SSD chuẩn nào?",
+          "say": "Máy bạn đang chạy ét ét đê chuẩn nào?"
+        },
+        {
+          "text": "Bình luận cho mình biết nhé.",
+          "say": "Bình luận cho mình biết nhé."
+        }
+      ]
+    }
+  ]
+}

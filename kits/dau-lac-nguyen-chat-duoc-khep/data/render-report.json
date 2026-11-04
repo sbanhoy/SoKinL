@@ -1,0 +1,34 @@
+{
+ "video": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/dau-lac-nguyen-chat-duoc-khep/renders/sokinl-ai.mp4",
+ "checks": {
+  "size": [
+   "1080x1920",
+   true
+  ],
+  "fps": [
+   "30/1",
+   true
+  ],
+  "duration": [
+   37.5,
+   true
+  ],
+  "audio": [
+   "48000 Hz 2 ch",
+   true
+  ],
+  "loudness": [
+   -14.1,
+   true
+  ],
+  "truePeak": [
+   -2.4,
+   true
+  ],
+  "blackFrames": [
+   [],
+   true
+  ]
+ },
+ "failed": []
+}

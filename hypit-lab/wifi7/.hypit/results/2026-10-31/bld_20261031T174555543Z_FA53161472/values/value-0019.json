@@ -1,0 +1,59 @@
+{
+  "format": "hypit.result-value@1",
+  "value": {
+    "id": "bar-compare-track",
+    "kind": "visual",
+    "presents": [
+      {
+        "elements": [
+          {
+            "id": "bar-compare-visual",
+            "kind": "program",
+            "order": 0,
+            "program": {
+              "artifacts": [],
+              "format": "hypit.html-visual@1",
+              "payload": {
+                "css": "\n      :scope {\n        width: 100%;\n        height: 100%;\n        overflow: hidden;\n        background: radial-gradient(circle at 50% 25%, #183d36 0%, #0b1a24 75%);\n        font-family: \"Be Vietnam Pro\", system-ui, -apple-system, sans-serif;\n        color: #ffffff;\n        box-sizing: border-box;\n      }\n      .bars-container {\n        position: absolute;\n        inset: 0;\n        padding: 240px 70px 380px 70px;\n        display: flex;\n        flex-direction: column;\n        align-items: center;\n        justify-content: flex-start;\n      }\n      .sec-header {\n        display: flex;\n        flex-direction: column;\n        align-items: center;\n        text-align: center;\n        margin-bottom: 50px;\n        opacity: 0;\n        transform: translateY(-20px);\n      }\n      .badge {\n        padding: 10px 24px;\n        border-radius: 999px;\n        font-size: 26px;\n        font-weight: 700;\n        letter-spacing: 1px;\n        text-transform: uppercase;\n        margin-bottom: 24px;\n      }\n      .badge-mint {\n        background: rgba(82, 214, 164, 0.15);\n        color: #52d6a4;\n        border: 2px solid rgba(82, 214, 164, 0.35);\n      }\n      .title {\n        font-size: 64px;\n        font-weight: 800;\n        line-height: 1.25;\n        letter-spacing: -1px;\n        color: #ffffff;\n        margin: 0 0 16px 0;\n        text-shadow: 0 4px 20px rgba(0,0,0,0.6);\n      }\n      .sub { font-size: 31px; color: #9cb5b0; max-width: 820px; }\n      .compare-box {\n        width: 100%;\n        max-width: 920px;\n        display: flex;\n        flex-direction: column;\n        gap: 36px;\n        background: rgba(22, 48, 52, 0.85);\n        padding: 44px 44px;\n        border-radius: 28px;\n        border: 1px solid rgba(255, 255, 255, 0.12);\n        box-shadow: 0 20px 40px rgba(0,0,0,0.5);\n        margin-bottom: 36px;\n      }\n      .bar-group { display: flex; flex-direction: column; gap: 14px; opacity: 0; transform: translateY(30px); }\n      .bar-info { display: flex; justify-content: space-between; align-items: baseline; }\n      .bar-label { font-size: 32px; font-weight: 700; color: #ffffff; }\n      .bar-num { font-size: 44px; font-weight: 800; color: #ffffff; }\n      .num-7 { color: #52d6a4; text-shadow: 0 0 20px rgba(82, 214, 164, 0.5); }\n      .track {\n        width: 100%;\n        height: 48px;\n        background: rgba(255,255,255,0.06);\n        border-radius: 24px;\n        overflow: hidden;\n        border: 1px solid rgba(255,255,255,0.1);\n        position: relative;\n      }\n      .fill {\n        height: 100%;\n        border-radius: 24px;\n        transform-origin: left center;\n        transform: scaleX(0);\n      }\n      .fill-6 { width: 50%; background: linear-gradient(90deg, #3a6073, #3a7bd5); }\n      .fill-7 {\n        width: 100%;\n        background: linear-gradient(90deg, #264a40, #52d6a4);\n        box-shadow: 0 0 30px rgba(82, 214, 164, 0.5);\n      }\n      .bar-note { font-size: 29px; color: #9cb5b0; font-weight: 500; }\n      .bar-note.mint { color: #52d6a4; font-weight: 600; }\n      .highlight-card {\n        width: 100%;\n        max-width: 920px;\n        display: flex;\n        align-items: center;\n        gap: 24px;\n        padding: 24px 32px;\n        border-radius: 20px;\n        background: rgba(255, 194, 26, 0.08);\n        border: 2px solid rgba(255, 194, 26, 0.35);\n        opacity: 0;\n        transform: translateY(30px);\n      }\n      .hl-badge {\n        padding: 12px 20px;\n        border-radius: 14px;\n        background: #ffc21a;\n        color: #0b1a24;\n        font-size: 30px;\n        font-weight: 900;\n        letter-spacing: 0.5px;\n      }\n      .hl-text { display: flex; flex-direction: column; gap: 4px; }\n      .hl-title { font-size: 30px; font-weight: 700; color: #ffffff; }\n      .hl-desc { font-size: 25px; color: #9cb5b0; }\n    ",
+                "html": "\n      <div class=\"bars-container\">\n        <div class=\"sec-header\">\n          <span class=\"badge badge-mint\">TỐC ĐỘ LÝ THUYẾT</span>\n          <h2 class=\"title\">9,6 Gbps vs 23 Gbps</h2>\n          <div class=\"sub\">So sánh tốc độ đỉnh lý thuyết giữa 2 thế hệ</div>\n        </div>\n\n        <div class=\"compare-box\">\n          <div class=\"bar-group group-wifi6\">\n            <div class=\"bar-info\">\n              <span class=\"bar-label\">Wi-Fi 6 (Chuẩn cũ)</span>\n              <span class=\"bar-num num-6\">0 Gbps</span>\n            </div>\n            <div class=\"track\">\n              <div class=\"fill fill-6\"></div>\n            </div>\n            <div class=\"bar-note\">Tối đa 9,6 Gbps trên 1 băng tần</div>\n          </div>\n\n          <div class=\"bar-group group-wifi7\">\n            <div class=\"bar-info\">\n              <span class=\"bar-label\">Wi-Fi 7 (Thế hệ mới)</span>\n              <span class=\"bar-num num-7\">0 Gbps</span>\n            </div>\n            <div class=\"track track-7\">\n              <div class=\"fill fill-7\"></div>\n            </div>\n            <div class=\"bar-note mint\">Tối đa 23 Gbps khi cộng gộp</div>\n          </div>\n        </div>\n\n        <div class=\"highlight-card\">\n          <div class=\"hl-badge\">×2,4 LẦN</div>\n          <div class=\"hl-text\">\n            <div class=\"hl-title\">Gấp khoảng 2,4 lần</div>\n            <div class=\"hl-desc\">Tốc độ cực đại trong môi trường lý tưởng</div>\n          </div>\n        </div>\n      </div>\n    ",
+                "setup": "\n      const rootEl = root;\n      const secHeader = rootEl.querySelector('.sec-header');\n      const group6 = rootEl.querySelector('.group-wifi6');\n      const group7 = rootEl.querySelector('.group-wifi7');\n      const fill6 = rootEl.querySelector('.fill-6');\n      const fill7 = rootEl.querySelector('.fill-7');\n      const num6 = rootEl.querySelector('.num-6');\n      const num7 = rootEl.querySelector('.num-7');\n      const hlCard = rootEl.querySelector('.highlight-card');\n      const unit = \"Gbps\".trim();\n      const val6 = 9.6;\n      const val7 = 23;\n      const fmt = (v) => (Number.isInteger(v) ? String(v) : v.toFixed(1).replace('.', ',')) + ' ' + unit;\n\n      function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }\n\n      return (frame) => {\n        const pHdr = Math.min(1, Math.max(0, frame / 18));\n        secHeader.style.opacity = pHdr.toString();\n        secHeader.style.transform = 'translateY(' + (-20 * (1 - easeOutCubic(pHdr))) + 'px)';\n\n        const pG6 = Math.min(1, Math.max(0, (frame - 10) / 22));\n        group6.style.opacity = pG6.toString();\n        group6.style.transform = 'translateY(' + (30 * (1 - easeOutCubic(pG6))) + 'px)';\n\n        const pFill6 = Math.min(1, Math.max(0, (frame - 15) / 30));\n        fill6.style.transform = 'scaleX(' + easeOutCubic(pFill6) + ')';\n        const v6 = pFill6 >= 1 ? val6 : (Number.isInteger(val6) ? Math.floor(val6 * easeOutCubic(pFill6)) : +(val6 * easeOutCubic(pFill6)).toFixed(1));\n        num6.textContent = fmt(v6);\n\n        const pG7 = Math.min(1, Math.max(0, (frame - 35) / 22));\n        group7.style.opacity = pG7.toString();\n        group7.style.transform = 'translateY(' + (30 * (1 - easeOutCubic(pG7))) + 'px)';\n\n        const pFill7 = Math.min(1, Math.max(0, (frame - 40) / 35));\n        fill7.style.transform = 'scaleX(' + easeOutCubic(pFill7) + ')';\n        const v7 = pFill7 >= 1 ? val7 : (Number.isInteger(val7) ? Math.floor(val7 * easeOutCubic(pFill7)) : +(val7 * easeOutCubic(pFill7)).toFixed(1));\n        num7.textContent = fmt(v7);\n\n        const pHl = Math.min(1, Math.max(0, (frame - 70) / 24));\n        hlCard.style.opacity = pHl.toString();\n        hlCard.style.transform = 'translateY(' + (30 * (1 - easeOutCubic(pHl))) + 'px)';\n      };\n    "
+              }
+            },
+            "style": [
+              {
+                "name": "height",
+                "value": "1920px"
+              },
+              {
+                "name": "left",
+                "value": "0px"
+              },
+              {
+                "name": "position",
+                "value": "absolute"
+              },
+              {
+                "name": "top",
+                "value": "0px"
+              },
+              {
+                "name": "width",
+                "value": "1080px"
+              }
+            ]
+          }
+        ],
+        "id": "bar-compare-present",
+        "order": 0,
+        "span": {
+          "endFrameExclusive": 1083,
+          "startFrame": 816
+        },
+        "z": 30
+      }
+    ],
+    "timelineId": "main-timeline",
+    "visualIr": "hypit.visual-ir@1"
+  },
+  "resources": []
+}

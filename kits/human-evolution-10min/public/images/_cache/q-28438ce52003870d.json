@@ -1,0 +1,54 @@
+{
+ "query": "PortraitGirl2005",
+ "at": "2026-10-27T06:14:49.779Z",
+ "candidates": [
+  {
+   "title": "File:PortraitGirl2005-2.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:PortraitGirl2005-2.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/c/c4/PortraitGirl2005-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/PortraitGirl2005-2.jpg/1920px-PortraitGirl2005-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbWidth": 1600,
+   "thumbHeight": 1155,
+   "width": 2048,
+   "height": 1479,
+   "license": "CC BY 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+   "artist": "Alvesgaspar",
+   "credit": "Own work",
+   "_rank": 0
+  },
+  {
+   "title": "File:PortraitGirl2005-1a.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:PortraitGirl2005-1a.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/4/46/PortraitGirl2005-1a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/PortraitGirl2005-1a.jpg/1920px-PortraitGirl2005-1a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbWidth": 1600,
+   "thumbHeight": 1117,
+   "width": 2181,
+   "height": 1523,
+   "license": "CC BY 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+   "artist": "Alvesgaspar",
+   "credit": "Own work",
+   "_rank": 1
+  },
+  {
+   "title": "File:PortraitGirl2005-1.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:PortraitGirl2005-1.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/4/45/PortraitGirl2005-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/PortraitGirl2005-1.jpg/1920px-PortraitGirl2005-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbWidth": 1600,
+   "thumbHeight": 1262,
+   "width": 2047,
+   "height": 1615,
+   "license": "CC BY 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+   "artist": "Alvesgaspar",
+   "credit": "Own work",
+   "_rank": 2
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+  "title": "Bí quyết chọn khô mực ngon",
+  "source": "data/facts.md",
+  "language": "vi",
+  "align": "estimate",
+  "scenes": [
+    {
+      "id": "s01",
+      "voiceover": "Nướng mực khô bị dai ngoách, bã như cao su?",
+      "on_screen_text": "Mực dai như cao su",
+      "lines": [
+        {
+          "text": "Nướng mực khô bị dai ngoách, bã như cao su?"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "voiceover": "Mực kém chất lượng phơi thiếu nắng, thịt mỏng tanh.",
+      "on_screen_text": "Phơi thiếu nắng, mỏng tanh",
+      "lines": [
+        {
+          "text": "Mực kém chất lượng phơi thiếu nắng, thịt mỏng tanh."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "voiceover": "Đức Nhuận một triệu một ký, thịt dày ngọt đậm.",
+      "on_screen_text": "Đức Nhuận 1 triệu/ký",
+      "lines": [
+        {
+          "text": "Đức Nhuận một triệu một ký, thịt dày ngọt đậm."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "voiceover": "Chọn mực xịn nhậu mới bén. Lưu video nhé.",
+      "on_screen_text": "Mẹo chọn mực, lưu lại",
+      "lines": [
+        {
+          "text": "Chọn mực xịn nhậu mới bén. Lưu video nhé."
+        }
+      ]
+    }
+  ],
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Ngọc Huyền",
+    "tempo": 1
+  },
+  "editorial_core": {
+    "target_audience": "Người thích ăn đồ khô, hải sản nhậu",
+    "pain_or_curiosity": "Mua phải mực khô rẻ tiền bị dai, bã, kém chất lượng",
+    "core_message": "Phân biệt mực khô chất lượng qua độ dày thịt và nguồn gốc"
+  },
+  "hook_selection": {
+    "hook_candidates": [
+      {
+        "angle": "pain_or_mistake",
+        "text": "Nướng mực khô bị dai ngoách, bã như cao su?"
+      },
+      {
+        "angle": "result_or_stat",
+        "text": "Đức Nhuận 1 triệu một ký thịt dày ngọt đậm."
+      },
+      {
+        "angle": "curiosity_question",
+        "text": "Sao mực rẻ tiền phơi xong lại mỏng tanh?"
+      }
+    ],
+    "selected_hook": "Nướng mực khô bị dai ngoách, bã như cao su?",
+    "selection_reason": "Đánh trúng nỗi đau thực tế khi mua phải mực kém chất lượng",
+    "selected_angle": "pain_or_mistake"
+  }
+}

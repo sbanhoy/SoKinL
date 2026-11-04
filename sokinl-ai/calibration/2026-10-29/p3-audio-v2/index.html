@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!--
+  agentvid-motion-option-compare composition: N similar options, one fixed colour per option (label stack, accordion
+  columns, quick-pick rows, a growing last card). The look = body[data-style] (new-project --style): styles/<style>.css for
+  the palette and decoration, scenes/layout-<layout>.js for the scene drawing (see the contract in scenes/oc-core.js).
+  1080x1920 only; positions live in theme.css. Do not write scenes here: describe them in data/storyboard.json.
+  build-timeline.mjs injects TIMING, BRAND and STORYBOARD.
+-->
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <title>Option compare</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="styles/layout-crt.css">
+    <link rel="stylesheet" href="styles/crt-signal-hud.css">
+  </head>
+  <body data-style="crt-signal-hud">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="60" data-width="1080" data-height="1920" style="width: 1080px; height: 1920px">
+      <div id="board" class="layer"></div>
+      <div id="shake" class="layer"><div id="stage" class="layer"></div></div>
+      <div id="glitch-bars" class="layer"></div>
+      <div id="hud">
+        <span class="hud-name" data-brand="hudLabel"></span>
+        <span class="hud-rec"><i id="rec-dot"></i><span id="rec-time">REC 00:00:00</span></span>
+        <div id="hud-line"><i id="hud-prog"></i></div>
+      </div>
+      <div id="captions" class="layer" data-o="0"></div>
+      <div id="flash" class="layer"></div>
+      <div id="fade" class="layer"></div>
+      <audio id="mix" src="assets/audio/mix.m4a" data-start="0" data-duration="60" data-track-index="10" data-volume="1"></audio>
+    </div>
+
+    <script>/*TIMING:BEGIN*/window.TIMING=null;/*TIMING:END*/</script>
+    <script>/*BRAND:BEGIN*/window.BRAND=null;/*BRAND:END*/</script>
+    <script>/*STORYBOARD:BEGIN*/window.STORYBOARD=null;/*STORYBOARD:END*/</script>
+    <script src="runtime/motion-runtime.js"></script>
+    <script src="runtime/karaoke-captions.js"></script>
+    <script src="runtime/brand-signature.js"></script>
+    <script src="runtime/scene-registry.js"></script>
+    <script src="scenes/morph-icons.js"></script>
+    <script src="scenes/oc-core.js"></script>
+    <script src="scenes/layout-crt-glitch.js"></script>
+    <script src="scenes/layout-crt-stack.js"></script>
+    <script src="scenes/layout-crt-option.js"></script>
+    <script src="scenes/layout-crt-pick-focus.js"></script>
+    <script src="scenes/layout-crt-closing.js"></script>
+    <script src="scenes/oc-main.js"></script>
+    <script>
+      (() => {
+        document.documentElement.lang = window.TIMING.language || "vi";
+        const kit = MotionKit.create(window.TIMING);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = kit.tl; // explicit registration: hyperframes lint checks this file
+        OptionCompare.build(kit);
+      })();
+    </script>
+  </body>
+</html>

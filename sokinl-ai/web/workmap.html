@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoKinL Studio — Bản đồ sử dụng (workmap)</title>
+<style>
+  :root{
+    --paper:#f7f6f2; --ink:#1b1a17; --mut:#6b6862; --line:#ddd9d0;
+    --card:#fffdf9; --sell:#b45309; --edu:#0f766e; --story:#6d28d9;
+    --hot:#c2410c; --ok:#15803d; --bad:#b91c1c; --warn:#a16207;
+    --r:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;overflow-x:hidden}
+  body{
+    background:var(--paper); color:var(--ink);
+    font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased; padding:40px 24px 80px;
+  }
+  .wrap{max-width:1120px;margin:0 auto}
+  /* ---------- header ---------- */
+  header{margin-bottom:34px}
+  .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:600}
+  h1{font-size:clamp(28px,4.2vw,44px);line-height:1.1;margin:10px 0 12px;letter-spacing:-.02em}
+  .lead{font-size:clamp(16px,1.7vw,20px);color:#3f3c37;max-width:820px;margin:0}
+  .lead b{background:linear-gradient(transparent 62%, #fde68a 62%);padding:0 2px}
+  /* ---------- section ---------- */
+  section{margin:44px 0 0}
+  .shead{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:22px}
+  .snum{font:700 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#fff;background:var(--ink);padding:5px 8px;border-radius:6px}
+  h2{font-size:clamp(20px,2.4vw,27px);margin:0;letter-spacing:-.01em}
+  .snote{color:var(--mut);font-size:14px;margin:0 0 0 auto;text-align:right;max-width:340px}
+  /* ---------- flow rail ---------- */
+  .rail{display:flex;flex-direction:column;gap:0}
+  .step{display:grid;grid-template-columns:56px 1fr;gap:18px;position:relative;padding-bottom:6px}
+  .step:not(:last-child)::before{content:"";position:absolute;left:27px;top:44px;bottom:-4px;width:2px;background:repeating-linear-gradient(var(--line) 0 6px,transparent 6px 11px)}
+  .dot{width:56px;height:56px;border-radius:50%;background:var(--card);border:2px solid var(--ink);display:grid;place-items:center;font:700 19px/1 ui-monospace,Menlo,monospace;z-index:1}
+  .dot.fin{background:var(--ink);color:#fff}
+  .stepbody{padding:2px 0 20px}
+  .stitle{font-weight:750;font-size:17px;margin:0 0 3px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .where{font:600 11px/1 ui-monospace,Menlo,monospace;background:#efece4;color:#4a4740;padding:4px 7px;border-radius:5px;letter-spacing:.02em}
+  .sdesc{margin:0;color:#4a4740;font-size:15px}
+  .sdesc .you{font-weight:650;color:var(--ink)}
+  .sdesc .mac{color:var(--mut)}
+  /* ---------- kit cards ---------- */
+  .kits{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px}
+  .kit{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c,var(--edu));border-radius:var(--r);padding:14px 15px 13px}
+  .kit h3{margin:0 0 2px;font-size:16.5px;letter-spacing:-.01em}
+  .kit .id{font:600 11px/1.6 ui-monospace,Menlo,monospace;color:var(--mut)}
+  .kit p{margin:8px 0 0;font-size:13.6px;line-height:1.45;color:#45423c}
+  .kit p b{color:var(--ink)}
+  .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+  .tag{font:600 11px/1 -apple-system,sans-serif;padding:4px 7px;border-radius:20px;background:#efece4;color:#4a4740}
+  .tag.hot{background:#fff1e6;color:var(--sell)}
+  .tag.a{background:#e7f5f2;color:var(--edu)}
+  .tag.v{background:#f0eafd;color:var(--story)}
+  /* ---------- tables ---------- */
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:14.6px}
+  th{background:#efece4;text-align:left;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:#4a4740;padding:10px 12px;font-weight:700}
+  td{padding:11px 12px;border-top:1px solid #eae6dc;vertical-align:top}
+  td.tt{font-weight:700;white-space:nowrap}
+  code{font:600 12.5px/1 ui-monospace,Menlo,monospace;background:#efece4;padding:3px 5px;border-radius:4px;color:#3f3c37;overflow-wrap:anywhere}
+  .pill{display:inline-block;font-size:11.5px;font-weight:750;padding:3px 8px;border-radius:20px;white-space:nowrap}
+  .use{background:#dcfce7;color:#166534}
+  .old{background:#fee2e2;color:#991b1b}
+  .exp{background:#fef3c7;color:#92400e}
+  .sub{background:#e0e7ff;color:#3730a3}
+  /* ---------- pipeline box ---------- */
+  .pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px}
+  .pbox{position:relative;border:1.5px dashed var(--line);border-radius:10px;padding:14px 14px 12px;background:#fffefb}
+  .pbox .n{position:absolute;top:-10px;left:12px;background:var(--ink);color:#fff;font:700 11px/1 ui-monospace,Menlo,monospace;padding:3px 7px;border-radius:5px}
+  .pbox .k{font:700 10.5px/1 ui-monospace,Menlo,monospace;color:var(--mut);letter-spacing:.07em}
+  .pbox .v{font-weight:750;font-size:14.5px;margin-top:7px}
+  .pbox .d{font-size:12.6px;color:#57534b;margin-top:4px;line-height:1.42}
+  .pbox.end{border-color:var(--ok);border-style:solid;background:#f4fbf6}
+  .pbox.end .n{background:var(--ok)}
+  .pipenote{margin:12px 2px 0;color:var(--mut);font-size:13.4px;line-height:1.6}
+  .pipenote b{color:var(--ink)}
+  @media (max-width:860px){ .pipe{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  /* ---------- dải tóm tắt 6 chỗ rối (đặt ngay dưới câu mở đầu) ---------- */
+  .quick{margin-top:24px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--bad);
+    border-radius:var(--r);padding:16px 18px}
+  .quick h2{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
+  .quick ol{margin:0;padding-left:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+  .quick li{font-size:14px;line-height:1.4;display:grid;grid-template-columns:20px 1fr;gap:8px}
+  .quick li b{color:var(--bad);font-family:ui-monospace,Menlo,monospace}
+  .quick a{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--ok);text-decoration:none;border-bottom:1px dashed var(--ok)}
+  @media (max-width:700px){.quick ol{grid-template-columns:1fr}}
+  /* ---------- đường dọc có mũi tên (mục 4) ---------- */
+  .pflow{display:flex;flex-direction:column;gap:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+  .pflow .pf{display:grid;grid-template-columns:30px 1fr;gap:14px;padding:6px 0}
+  .pflow .pf .num{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font:700 12.5px/1 ui-monospace,Menlo,monospace}
+  .pflow .pf .v{font-weight:750;font-size:15px;line-height:1.3}
+  .pflow .pf .d{font-size:13.4px;line-height:1.45;color:#57534b;margin-top:2px}
+  .pflow .pf.end .num{background:var(--ok)}
+  .pflow .pf.end .v{color:var(--ok)}
+  .pflow .down{display:grid;grid-template-columns:30px 1fr;gap:14px}
+  .pflow .down span{grid-column:1;text-align:center;color:#a8a29a;font-size:16px;line-height:1.1;font-weight:700}
+  .pflow .note{margin-top:10px;padding-top:12px;border-top:1px dashed var(--line);font-size:13.4px;color:var(--mut);line-height:1.55}
+  .pflow .note b{color:var(--ink)}
+  /* ---------- problems ---------- */
+  .probs{display:grid;gap:12px}
+  .prob{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;grid-template-columns:26px 1fr;gap:12px}
+  .prob .n{font:800 15px/1.5 ui-monospace,Menlo,monospace;color:var(--bad)}
+  .prob h3{margin:0 0 4px;font-size:15.5px}
+  .prob p{margin:0;font-size:14px;color:#4a4740}
+  .prob .fix{display:block;margin-top:7px;font-size:13.6px;color:var(--ok);font-weight:650}
+  /* ---------- punch ---------- */
+  .punch{margin-top:44px;background:var(--ink);color:#f7f6f2;border-radius:18px;padding:26px 28px}
+  .punch .kicker{color:#a8a49b}
+  .punch p{margin:8px 0 0;font-size:clamp(17px,2.2vw,23px);font-weight:650;line-height:1.35}
+  .punch .nums{display:flex;flex-wrap:wrap;gap:22px;margin-top:20px;border-top:1px solid #3a3833;padding-top:16px;font-size:13.5px;color:#c9c5bb}
+  .punch .nums b{color:#fff;font-size:17px;display:block;font-weight:750}
+  footer{margin-top:34px;color:var(--mut);font-size:13px;line-height:1.7}
+  footer code{background:#efece4}
+  @media (max-width:640px){
+    body{padding:26px 16px 60px}
+    .snote{display:none}
+    .step{grid-template-columns:44px 1fr;gap:12px}
+    .dot{width:44px;height:44px;font-size:16px}
+    .step:not(:last-child)::before{left:21px;top:36px}
+    td,th{padding:9px 10px;font-size:13.4px}
+    td.tt{white-space:normal}
+    td.tt code{word-break:break-all}
+    code{word-break:break-word}
+    .where{word-break:break-all}
+    .kits{grid-template-columns:1fr}
+    /* bảng -> thẻ dọc trên điện thoại */
+    table{background:transparent;border:0;border-radius:0}
+    thead{display:none}
+    tbody tr{display:block;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+    tbody td{display:block;border:0;padding:0 0 5px}
+    td.tt{font-size:15px;white-space:normal;padding-bottom:2px}
+    td:nth-child(2){font:600 12px/1.5 ui-monospace,Menlo,monospace;color:var(--mut);padding-bottom:7px}
+    td:nth-child(3){font-size:13.6px;color:#45423c;line-height:1.45}
+    td:nth-child(4){padding-bottom:0}
+    .punch{padding:22px 20px}
+    .punch .nums{gap:16px}
+  }
+  @media print{
+    body{background:#fff;padding:0}
+    .prob,.kit,table{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">SoKinL Studio · Bản đồ sử dụng · 29.10.2026</div>
+  <h1>Studio này là gì, gồm những gì,<br>bấm vào đâu để ra video</h1>
+  <p class="lead">Một câu: <b>chọn 1 kiểu video → nói 1 câu về nội dung → studio dựng nháp → bạn duyệt → tải MP4.</b>
+  Dưới đây là bản đồ đầy đủ: 7 chặng đi, 8 kiểu video, màn hình nào làm gì, và 6 chỗ đang làm trang bị rối.</p>
+</header>
+
+<div class="quick">
+  <h2>Tóm tắt: 6 chỗ đang làm trang bị rối</h2>
+  <ol>
+    <li><b>1</b><span>Năm cửa vào, chỉ hai cửa có việc chính</span></li>
+    <li><b>2</b><span>Một kiểu video có ba tên khác nhau</span></li>
+    <li><b>3</b><span>Chữ “3D” làm lệch kỳ vọng — đã bỏ 29/10</span></li>
+    <li><b>4</b><span>Thuật ngữ nội bộ lộ ra màn hình</span></li>
+    <li><b>5</b><span>Chọn kiểu và mô tả bị tách làm hai lần</span></li>
+    <li><b>6</b><span>Không có “đang ở đâu”, không có đường lùi</span></li>
+  </ol>
+  <a href="#chan-doan">Xem chi tiết + cách gỡ từng chỗ ↓</a>
+</div>
+
+<!-- ============ 1. LUỒNG CHÍNH ============ -->
+<section>
+  <div class="shead">
+    <span class="snum">1</span>
+    <h2>Luồng chính — 7 chặng từ ý nghĩ tới file MP4</h2>
+    <p class="snote">Đường chuẩn, đi đúng thứ tự này là không lạc — 7 mốc, đánh số 1→7 khớp với đường dọc.</p>
+  </div>
+
+  <div class="rail">
+    <div class="step">
+      <div class="dot fin">1</div>
+      <div class="stepbody">
+        <p class="stitle">Mở cửa chính <span class="where">/ · 127.0.0.1:4317</span></p>
+        <p class="sdesc"><span class="you">Bạn:</span> mở link studio. <span class="mac">Máy:</span> hiện 8 thẻ kiểu video + ô nhập 1 câu + 8 chip gợi ý. Nếu bật mật khẩu thì qua <code>/login</code> trước.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="dot fin">2</div>
+      <div class="stepbody">
+        <p class="stitle">Chọn kiểu video <span class="where">8 thẻ trên trang chủ</span></p>
+        <p class="sdesc"><span class="you">Bạn:</span> bấm 1 trong 8 thẻ. <span class="mac">Máy:</span> mở <b>trang hướng dẫn của đúng kiểu đó</b> — trên mỗi thẻ đã ghi sẵn Kết quả / Dành cho ai / Cần đưa gì, không cần đoán.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="dot fin">3</div>
+      <div class="stepbody">
+        <p class="stitle">Nói 1 câu rồi bấm dựng <span class="where">trang hướng dẫn của kiểu</span></p>
+        <p class="sdesc"><span class="you">Bạn:</span> trong trang hướng dẫn, bấm 1 câu mẫu (hoặc tự gõ 1 câu) rồi bấm <b>“Dựng video kiểu này →”</b>. <span class="mac">Máy:</span> tạo dự án thật, tự viết bản nháp kịch bản và mở xưởng dựng.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="dot fin">4</div>
+      <div class="stepbody">
+        <p class="stitle">Nạp liệu &amp; ghi chú <span class="where">xưởng dựng · “Nguồn liệu &amp; Ghi chú”</span></p>
+        <p class="sdesc"><span class="you">Bạn:</span> thả ảnh/clip thật, dán link sản phẩm, điền giá + kênh đặt hàng. Đây là <b>vách rơi lớn nhất</b> — kiểu nào cần gì thì bảng §2 nói rõ.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="dot fin">5</div>
+      <div class="stepbody">
+        <p class="stitle">Chạy dây chuyền <span class="where">“Dây chuyền &amp; Tiến trình”</span></p>
+        <p class="sdesc"><span class="you">Bạn:</span> bấm chạy, xem tiến trình chạy từng bước. <span class="mac">Máy:</span> kịch bản → phân cảnh → giọng đọc → nhạc → timeline + phụ đề → video nháp. Có nút Dừng.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="dot fin">6</div>
+      <div class="stepbody">
+        <p class="stitle">Duyệt 3 chặng <span class="where">“Kiểm duyệt &amp; Bàn giao”</span></p>
+        <p class="sdesc"><span class="you">Bạn:</span> chặng <b>A</b> soát nội dung (chữ, số liệu, câu chữ) → chặng <b>B</b> soát khung hình (từng cảnh) → <b>C</b> soát video MP4 hoàn chỉnh. Chưa duyệt A+B thì nút xuất video bị khoá — <b>cố ý</b>, để không đem video sai đi đăng.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="dot fin">7</div>
+      <div class="stepbody">
+        <p class="stitle">Nhận file <span class="where">“Tệp bàn giao”</span></p>
+        <p class="sdesc"><span class="mac">Máy:</span> đóng gói <code>out/</code> gồm <b>master MP4</b> + bản social + <b>ảnh bìa poster</b> + <b>phụ đề .srt</b> + báo cáo QC. Có thêm <b>xuất CapCut draft</b> nếu muốn tự sửa tay.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. 8 KIỂU ============ -->
+<section>
+  <div class="shead">
+    <span class="snum">2</span>
+    <h2>8 kiểu video — cần gì, ra gì</h2>
+    <p class="snote">Tên kiểu = tên kit trong máy. 7 kiểu dọc 9:16, riêng “Giới thiệu hồ sơ” khổ ngang 16:9.</p>
+  </div>
+  <div class="kits">
+<div class="kit" style="--c:var(--edu)">
+      <h3>Dạy con tiếng Anh</h3><div class="id">english-learning</div>
+      <p><b>Cần:</b> 1 câu con nói sai. Không cần ảnh.<br><b>Ra:</b> sửa 2–3 lỗi + phiên âm + giọng đọc mẫu, 60–90s.</p>
+      <div class="tags"><span class="tag">9:16</span><span class="tag">60–90s</span><span class="tag">cho phụ huynh</span></div>
+    </div>
+
+<div class="kit" style="--c:var(--sell)">
+      <h3>Bán nông sản</h3><div class="id">farm</div>
+      <p><b>Cần:</b> 3–5 ảnh thật + tên món + giá + kênh đặt.<br><b>Ra:</b> video kể chuyện món hàng, 25–45s.</p>
+      <div class="tags"><span class="tag">9:16</span><span class="tag">25–45s</span><span class="tag">bán hàng</span></div>
+    </div>
+
+<div class="kit" style="--c:var(--edu)">
+      <h3>Giải thích công nghệ</h3><div class="id">tech</div>
+      <p><b>Cần:</b> chủ đề + 3 ý chính + 1 nguồn dẫn.<br><b>Ra:</b> video giải thích có dẫn nguồn cảnh cuối, 60–240s.</p>
+      <div class="tags"><span class="tag">9:16</span><span class="tag">60–240s</span><span class="tag">dẫn nguồn</span></div>
+    </div>
+
+<div class="kit" style="--c:var(--edu)">
+      <h3>So sánh lựa chọn</h3><div class="id">option-compare</div>
+      <p><b>Cần:</b> tên 3–4 lựa chọn. Không cần ảnh.<br><b>Ra:</b> đặt lựa chọn cạnh nhau rồi chốt 1 cái, 40–56s.</p>
+      <div class="tags"><span class="tag">9:16</span><span class="tag">40–56s</span><span class="tag">không cần ảnh</span></div>
+    </div>
+
+<div class="kit" style="--c:var(--edu)">
+      <h3>Giải thích quy trình</h3><div class="id">explainer</div>
+      <p><b>Cần:</b> 3 bước đang làm tay. Không cần ảnh.<br><b>Ra:</b> biến việc tay thành quy trình có máy làm thay, 60–90s.</p>
+      <div class="tags"><span class="tag">9:16</span><span class="tag">60–90s</span><span class="tag">không cần ảnh</span></div>
+    </div>
+
+<div class="kit" style="--c:var(--story)">
+      <h3>Truyện tranh ra mắt</h3><div class="id">comic</div>
+      <p><b>Cần:</b> tin cần báo + 1 câu bùng nổ. Không cần ảnh.<br><b>Ra:</b> 4 khung truyện, câu bùng nổ ở khung cuối, 20–60s.</p>
+      <div class="tags"><span class="tag">9:16</span><span class="tag">20–60s</span><span class="tag">thông báo</span></div>
+    </div>
+
+<div class="kit" style="--c:var(--sell)">
+      <h3>Quảng cáo shop</h3><div class="id">product-promo</div>
+      <p><b>Cần:</b> 1–6 ảnh sản phẩm + giá lớn.<br><b>Ra:</b> dải sản phẩm nhịp nhanh, không lời, 15–25s.</p>
+      <div class="tags"><span class="tag">9:16</span><span class="tag">15–25s</span><span class="tag">không cần voice</span></div>
+    </div>
+
+<div class="kit" style="--c:var(--story)">
+      <h3>Giới thiệu hồ sơ</h3><div class="id">profile-intro</div>
+      <p><b>Cần:</b> 3 cột mốc (năm + thành tích) hoặc link website.<br><b>Ra:</b> showreel dọc trục thời gian, <b>khổ ngang</b>, 30–45s.</p>
+      <div class="tags"><span class="tag v">16:9 · khổ ngang</span><span class="tag">30–45s</span><span class="tag">nghề nghiệp</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. MÀN HÌNH ============ -->
+<section>
+  <div class="shead">
+    <span class="snum">3</span>
+    <h2>Bản đồ màn hình — trang nào làm gì</h2>
+    <p class="snote">Đây chính là chỗ gây khó: đang có <b>5 cửa vào</b> nhưng chỉ 2 cửa là cần dùng.</p>
+  </div>
+  <table>
+    <thead>
+      <tr><th>Đường dẫn</th><th>Tên trong máy</th><th>Nó làm gì</th><th>Trạng thái</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="tt"><code>/</code></td><td>studio-3d-live.html</td>
+        <td><b>Cửa chính.</b> 8 thẻ kiểu video + ô nhập 1 câu + 8 chip. Mọi người mới nên vào đây.</td>
+        <td><span class="pill use">DÙNG</span></td>
+      </tr>
+      <tr>
+        <td class="tt"><code>/advanced.html</code></td><td>Bản chuyên sâu</td>
+        <td><b>Xưởng dựng thật.</b> Danh sách dự án + nạp liệu + kịch bản/phân cảnh + giọng đọc + dây chuyền + duyệt A/B/C + tải file. Có tab “Mô hình 3D” và “Kiểm tra máy chủ”.</td>
+        <td><span class="pill use">DÙNG</span></td>
+      </tr>
+      <tr>
+        <td class="tt"><code>/?type=&lt;id&gt;</code></td><td>Trang hướng dẫn của kiểu</td>
+        <td><b>Cầm tay chỉ việc:</b> cần chuẩn bị gì, 4 bước làm, 3 câu mẫu bấm là điền, nút “Dựng video kiểu này →” tạo dự án thật. Đây là nơi người mới học cách làm.</td>
+        <td><span class="pill use">DÙNG</span></td>
+      </tr>
+      <tr>
+        <td class="tt"><code>/index.html</code></td><td>Studio cũ (simple.js)</td>
+        <td>Bản cũ: chọn bộ dựng + nguồn liệu + mô hình 3D + dự án vừa thực hiện. <b>Trùng chức năng</b> với xưởng dựng.</td>
+        <td><span class="pill old">TRÙNG — NÊN ẨN</span></td>
+      </tr>
+      <tr>
+        <td class="tt"><code>/studio-v2.html</code></td><td>Bản thử 8 bố cục</td>
+        <td>Trang thử nghiệm 8 kiểu × 8 bố cục khác nhau. Không dành cho người dùng thật.</td>
+        <td><span class="pill exp">THỬ NGHIỆM</span></td>
+      </tr>
+      <tr>
+        <td class="tt"><code>/login</code></td><td>Cổng mật khẩu</td>
+        <td>Chỉ bật khi máy chủ có đặt <code>SOKINL_ACCESS_TOKEN</code>. Hiện tại mở, không hỏi.</td>
+        <td><span class="pill sub">KHI BẬT KHOÁ</span></td>
+      </tr>
+      <tr>
+        <td class="tt"><code>:4318</code></td><td>SoKinL Flow</td>
+        <td>Xưởng <b>riêng</b> để làm phim bằng footage AI (Google Flow/Veo) — giữ khuôn mặt, góc máy. Không dùng cho explainer thường.</td>
+        <td><span class="pill use">DÙNG KHI CẦN</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ 4. MÁY BÊN TRONG ============ -->
+<section>
+  <div class="shead">
+    <span class="snum">4</span>
+    <h2>Máy bên trong — nó không phải hộp đen</h2>
+    <p class="snote">Đủ để anh biết “hỏng ở đâu thì gọi tên cái gì”, không cần đọc code.</p>
+  </div>
+
+  <div class="pflow">
+    <div class="pf"><div class="num">1</div><div><div class="v">Bạn nói một câu</div><div class="d">Gõ 1 câu mô tả, hoặc bấm một thẻ kiểu video. Đây là đầu vào duy nhất.</div></div></div>
+    <div class="down"><span>↓</span><div></div></div>
+    <div class="pf"><div class="num">2</div><div><div class="v">Studio tự hiểu ý</div><div class="d">Nó chọn kiểu video, kiểu dáng, thời lượng và giọng đọc. Chắc chắn &gt;55% thì tự chạy; chưa chắc thì hỏi bạn đúng một câu.</div></div></div>
+    <div class="down"><span>↓</span><div></div></div>
+    <div class="pf"><div class="num">3</div><div><div class="v">Một thư mục cho mỗi video</div><div class="d">Mỗi video có chỗ riêng: ảnh/clip bạn đưa, kịch bản, phân cảnh, âm thanh, ảnh chụp từng cảnh.</div></div></div>
+    <div class="down"><span>↓</span><div></div></div>
+    <div class="pf"><div class="num">4</div><div><div class="v">Bộ dựng theo kiểu</div><div class="d">Mỗi kiểu có bộ cảnh, kiểu dáng và cách chọn nhạc riêng, nhưng dùng chung một dây chuyền.</div></div></div>
+    <div class="down"><span>↓</span><div></div></div>
+    <div class="pf"><div class="num">5</div><div><div class="v">Máy dựng bản nháp</div><div class="d">Kịch bản → phân cảnh → giọng đọc → nhạc → ghép cảnh → chụp cảnh → video nháp. Xem tiến trình trực tiếp, dừng được.</div></div></div>
+    <div class="down"><span>↓</span><div></div></div>
+    <div class="pf"><div class="num">6</div><div><div class="v">Ba lần bạn duyệt</div><div class="d">Duyệt 1: nội dung (chữ, số liệu). Duyệt 2: khung hình. Duyệt 3: video MP4 hoàn chỉnh. Người duyệt phải khác người dựng.</div></div></div>
+    <div class="down"><span>↓</span><div></div></div>
+    <div class="pf end"><div class="num">7</div><div><div class="v">Nhận file</div><div class="d">Một thư mục <code>out/</code>: video master, bản social, ảnh bìa, phụ đề .srt, báo cáo kiểm tra.</div></div></div>
+    <div class="note"><b>Máy làm bước 2→5. Bạn làm bước 1 (nói 1 câu) và bước 6 (duyệt).</b> Bước 7 chỉ là tải file về.</div>
+  </div>
+</section>
+
+<!-- ============ 5. CHẨN ĐOÁN ============ -->
+<section id="chan-doan">
+  <div class="shead">
+    <span class="snum">5</span>
+    <h2>Vì sao càng lúc càng khó dùng — 6 chỗ rối thật</h2>
+    <p class="snote">Không phải cảm giác của anh: đây là 6 nguyên nhân đọc được từ chính code.</p>
+  </div>
+
+  <div class="probs">
+    <div class="prob"><div class="n">1</div><div>
+      <h3>Năm cửa vào, chỉ hai cửa có việc</h3>
+      <p>Trang chủ, trang hướng dẫn, studio cũ, bản thử, xưởng dựng — mỗi cửa cùng dẫn tới “làm video”, nên người dùng không biết cửa nào là thật.</p>
+      <span class="fix">→ Cách gỡ: giữ 2 cửa (<code>/</code> chọn kiểu và <code>/advanced.html</code> xưởng dựng); trang hướng dẫn là bước đệm giữa hai cửa; ẩn/redirect 2 cửa còn lại.</span>
+    </div></div>
+
+    <div class="prob"><div class="n">2</div><div>
+      <h3>Một kiểu video có 3 tên khác nhau</h3>
+      <p>Trang chủ gọi “Bán nông sản”, máy gọi <code>farm</code>, tài liệu gọi “Farm market”, chip gợi ý lại gọi “Bán hàng &amp; sản phẩm”. Cùng một thứ, ba nhãn.</p>
+      <span class="fix">→ Cách gỡ: chốt 1 bảng tên duy nhất, mọi nơi đọc từ một nguồn.</span>
+    </div></div>
+
+    <div class="prob"><div class="n">3</div><div>
+      <h3>Chữ “3D” làm lệch kỳ vọng</h3>
+      <p>Nghe “sân khấu 3D / mô hình 3D” nên tưởng sản phẩm là làm ảnh 3D, trong khi việc thật là ra video. (Anh đã chốt 15:36: 3D không liên quan tới dựng video.)</p>
+      <span class="fix">→ Đã xử lý 29/10: bỏ 3D khỏi thẻ và trang hướng dẫn; 3D chỉ còn là tab “Mô hình 3D” trong xưởng dựng.</span>
+    </div></div>
+
+    <div class="prob"><div class="n">4</div><div>
+      <h3>Thuật ngữ nội bộ lộ ra màn hình</h3>
+      <p>“Preflight”, “route”, “kit”, “gate A/B/C”, “xưởng”, “bản chuyên sâu” — người bán hàng không nói như vậy.</p>
+      <span class="fix">→ Cách gỡ: đổi thành “Kiểm tra máy”, “Tự chọn kiểu”, “Bộ dựng”, “Duyệt bước 1/2/3”, “Trang làm video”.</span>
+    </div></div>
+
+    <div class="prob"><div class="n">5</div><div>
+      <h3>Chọn kiểu và mô tả bị tách làm hai lần</h3>
+      <p>Bấm thẻ xong vẫn phải tự nghĩ lại câu mô tả ở màn sau; nếu câu không khớp thẻ thì máy phân tích lại từ đầu.</p>
+      <span class="fix">→ Cách gỡ: bấm thẻ là điền sẵn câu mẫu, người dùng chỉ sửa số/tên (đã có ở trang con, cần đưa vào đường chính).</span>
+    </div></div>
+
+    <div class="prob"><div class="n">6</div><div>
+      <h3>Không có đường lùi, không có “đang ở đâu”</h3>
+      <p>Vào xưởng dựng là mất dấu: không biết đang ở dự án nào, còn phải làm gì tiếp, quay lại đâu.</p>
+      <span class="fix">→ Đã xử lý một phần: trang hướng dẫn có nút “← Chọn kiểu khác”. Còn thiếu: thanh chặng trong xưởng dựng.</span>
+    </div></div>
+  </div>
+</section>
+
+<div class="punch">
+  <div class="kicker">Nếu chỉ nhớ một điều</div>
+  <p>“Chọn kiểu → nói 1 câu → duyệt → tải file.”<br>Mọi thứ khác là phụ; cái gì không nằm trên đường đó thì nên ẩn đi.</p>
+  <div class="nums">
+    <div><b>8</b>kiểu video</div>
+    <div><b>2</b>cửa vào + 1 trang hướng dẫn</div>
+    <div><b>7</b>chặng tới file MP4</div>
+    <div><b>3</b>chặng duyệt (A/B/C)</div>
+    <div><b>~34</b>đường API phía sau</div>
+  </div>
+</div>
+
+<footer>
+  <b>Nguồn số liệu (đọc trực tiếp từ máy, không phải ước lượng):</b>
+  <code>sokinl-ai/app/server.mjs</code> (định tuyến + API) · <code>app/kits.mjs</code> (8 kit: id, khổ, thời lượng) ·
+  <code>app/router.mjs</code> + <code>ROUTING.md</code> (tự chọn kiểu) · <code>web/studio-3d-live.html</code> (<code>TYPES</code> 8 kiểu, <code>GUIDE</code> hướng dẫn từng kiểu) ·
+  <code>web/advanced.html</code> + <code>app.js</code> (6 nhóm bước và 3 chặng duyệt trong xưởng dựng) · <code>app/projects.mjs</code> (<code>review/gates.json</code>).
+  <br>Trang này chỉ để đọc, không có nút bấm nào thay đổi dữ liệu.
+</footer>
+
+</div>
+</body>
+</html>

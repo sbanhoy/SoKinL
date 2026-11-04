@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "note": "Máy đọc chuẩn từ HỆ KHUNG kịch bản. Cập nhật file này khi khung của Claude thay đổi; gate đọc file này, không hard-code.",
+  "duration": 10,
+  "fps": 30,
+  "sceneOrder": ["hook-word", "quote-assemble", "number-slam", "payoff", "outro"],
+  "limits": {
+    "hook-word":      { "word": 10, "sub": 18 },
+    "quote-assemble": { "linesMax": 3, "lineEach": 18, "emphasisMax": 2 },
+    "number-slam":    { "value": 6, "label": 26, "kicker": 12 },
+    "payoff":         { "lineEach": 20, "linesMax": 2 },
+    "outro":          { "text": 30 }
+  },
+  "rules": {
+    "uppercaseFields": ["word", "kicker"],
+    "outroMustBeQuestion": true,
+    "emphasisMustExistInLines": true,
+    "forbidEmoji": true,
+    "forbidHashtag": true,
+    "requireSourceForNumber": true,
+    "forbiddenPhrases": [
+      "lừa đảo", "hàng giả", "hàng nhái", "độc hại", "chữa bệnh", "chữa khỏi",
+      "cam kết lãi", "lợi nhuận chắc", "số 1", "số một", "tốt nhất", "rẻ nhất",
+      "bao đậu", "trị dứt điểm"
+    ]
+  }
+}

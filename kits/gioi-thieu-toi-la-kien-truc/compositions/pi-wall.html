@@ -1,0 +1,99 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        /* Scene 6 (4 s + slack): open tight on one photo, one long pull-back reveals a 60-tile 3D-tilted wall of the
+           person's photos (repeated in a seeded shuffle), tiles flip in outward from the hero, a count card lands. */
+        #pi-wall { position: absolute; inset: 0; overflow: hidden; background: color-mix(in srgb, var(--bg) 60%, #000); color: var(--fg); }
+        #pi-wall .stage3d { position: absolute; inset: 0; perspective: 2200px; }
+        #pi-wall .tilt { position: absolute; inset: 0; transform-style: preserve-3d; }
+        #pi-wall .wall { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+        #pi-wall .tile { position: absolute; width: 480px; height: 320px; overflow: hidden; background: var(--surface); outline: 0 solid var(--accent); }
+        #pi-wall .tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        #pi-wall .vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 35%, rgba(5, 10, 18, 0.85) 100%); }
+        #pi-wall .card-wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+        #pi-wall .card { width: 1240px; padding: 56px 70px 60px; background: color-mix(in srgb, var(--bg) 90%, transparent); border-top: 10px solid var(--accent); text-align: center; }
+        #pi-wall .card .k { font-family: var(--mono); font-size: 28px; letter-spacing: 0.3em; color: var(--accent-hi); white-space: nowrap; }
+        #pi-wall .card .h { margin-top: 18px; font-family: var(--sans); font-weight: 900; font-size: 150px; line-height: 0.95; letter-spacing: -0.045em; white-space: nowrap; }
+        #pi-wall .card .h i { font-style: normal; color: var(--accent-text); }
+        #pi-wall .card .s { margin-top: 26px; font-family: var(--serif); font-style: italic; font-size: 48px; white-space: nowrap; }
+      </style>
+
+      <div id="pi-wall" data-composition-id="pi-wall" data-width="1920" data-height="1080">
+        <div class="stage3d" data-layout-ignore><div class="tilt"><div class="wall"></div></div></div>
+        <div class="vignette" data-layout-ignore></div>
+        <div class="card-wrap"><div class="card">
+          <div class="k"></div>
+          <div class="h"><span class="cnt">0</span> <span class="lbl"></span><i>.</i></div>
+          <div class="s"></div>
+        </div></div>
+      </div>
+
+      <script>
+        (() => {
+          const root = document.getElementById("pi-wall");
+          const q = (s) => root.querySelector(s);
+          const d = PI.profile().wall || {};
+          const photos = (d.photos || []).filter(Boolean);
+          const hold = Math.max(4, PI.slot("wall").duration || 4); // slack from the music fit lengthens the hold
+          const rnd = PI.rnd(928);
+          const COLS = 10, ROWS = 6, W = 480, H = 320, GAP = 14;
+          const HERO = { c: 4, r: 2 };
+          const pool = [];
+          while (photos.length && pool.length < COLS * ROWS) pool.push(...photos.map((p) => [rnd(), p]).sort((a, b) => a[0] - b[0]).map((x) => x[1]));
+          const wall = q(".wall");
+          wall.style.width = `${COLS * (W + GAP)}px`;
+          wall.style.height = `${ROWS * (H + GAP)}px`;
+          const tiles = [];
+          for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+            const el = document.createElement("div");
+            el.className = "tile";
+            el.style.left = `${c * (W + GAP)}px`;
+            el.style.top = `${r * (H + GAP)}px`;
+            const hero = r === HERO.r && c === HERO.c;
+            const src = hero ? d.hero || photos[0] : pool[r * COLS + c];
+            if (src) { const img = document.createElement("img"); img.src = src; img.alt = ""; el.appendChild(img); }
+            wall.appendChild(el);
+            tiles.push({ el, dist: Math.hypot(c - HERO.c, r - HERO.r), hero });
+          }
+          q(".k").textContent = d.kicker || "";
+          q(".lbl").textContent = d.label || "PHOTOS";
+          q(".s").textContent = d.line || "";
+          PI.fit(q(".h"), { base: 150, maxWidth: 1100, texts: [`${photos.length} ${d.label || "PHOTOS"}.`] });
+          PI.fit(q(".s"), { base: 48, maxWidth: 1100, weight: 500, fontVar: "--serif" });
+          PI.fit(q(".k"), { base: 28, min: 18, maxWidth: 1100, weight: 400, fontVar: "--mono" });
+
+          // Virtual camera: one progress value drives scale 4.2 -> 0.5 and the anchor hero centre -> wall centre.
+          const heroX = HERO.c * (W + GAP) + W / 2, heroY = HERO.r * (H + GAP) + H / 2;
+          const wallX = (COLS * (W + GAP)) / 2, wallY = (ROWS * (H + GAP)) / 2;
+          const cam = { p: 0 };
+          const setCam = () => {
+            const s = 4.2 * Math.pow(0.5 / 4.2, cam.p);
+            gsap.set(wall, { x: 960 - (heroX + (wallX - heroX) * cam.p) * s, y: 540 - (heroY + (wallY - heroY) * cam.p) * s, scale: s });
+          };
+          setCam();
+
+          const tl = gsap.timeline({ paused: true });
+          tl.set(cam, { p: 0 }, 0);
+          tl.fromTo(cam, { p: 0 }, { p: 1, duration: 2.0, ease: "power3.inOut", onUpdate: setCam, immediateRender: false }, 0.25);
+          tl.fromTo(q(".tilt"), { rotationX: 0, rotationZ: 0 }, { rotationX: 16, rotationZ: -6, duration: 2.4, ease: "power2.inOut", transformOrigin: "50% 50%" }, 0.35);
+          tiles.forEach((t) => {
+            if (t.hero) return;
+            tl.fromTo(t.el, { opacity: 0, scale: 0.4, rotationY: 70 }, { opacity: 1, scale: 1, rotationY: 0, duration: 0.5, ease: "back.out(1.6)" }, 0.45 + t.dist * 0.09);
+          });
+          const pick = tiles.filter((t) => !t.hero).map((t) => [rnd(), t]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+          const flashes = Math.floor((hold - 2.0) / 0.25);
+          for (let b = 0; b < flashes; b++) tl.fromTo(pick[b % pick.length].el, { outlineWidth: 12 }, { outlineWidth: 0, duration: 0.45, ease: "power2.out", immediateRender: false }, 2.0 + b * 0.25);
+          tl.to(q(".stage3d"), { x: -60, duration: hold - 2.4, ease: "none" }, 2.4);
+          tl.fromTo(q(".card"), { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }, 2.2);
+          const cnt = q(".cnt"), c = { n: 0 };
+          tl.fromTo(c, { n: 0 }, { n: photos.length, duration: 0.8, ease: "expo.out", onUpdate: () => { cnt.textContent = Math.round(c.n); } }, 2.25);
+          tl.to(q(".card"), { opacity: 0, scale: 1.1, duration: 0.2, ease: "power2.in" }, hold - 0.2);
+          window.__timelines["pi-wall"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

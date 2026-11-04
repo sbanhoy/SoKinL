@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, height=1920">
+  <title>Style: Avatar (Faceless Bento)</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #0F172A;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(139, 92, 246, 0.25) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(249, 115, 22, 0.25) 0%, transparent 40%);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      color: #FFFFFF;
+      position: relative;
+    }
+    .safe-container {
+      position: absolute;
+      left: 72px;
+      top: 300px;
+      width: 936px;
+      height: 1300px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-size: 28px;
+      font-weight: 700;
+      color: #F97316;
+      width: fit-content;
+      backdrop-filter: blur(12px);
+      animation: fadeIn 0.6s ease both;
+    }
+    .hero-title {
+      font-size: 68px;
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -1.5px;
+      margin-top: 20px;
+      animation: fadeInUp 0.7s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .highlight-gradient {
+      background: linear-gradient(90deg, #F97316, #EC4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 24px;
+      margin-top: 10px;
+    }
+    .bento-card {
+      background: rgba(30, 41, 59, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 28px;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      backdrop-filter: blur(16px);
+      animation: cardIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .bento-card.large {
+      grid-column: span 2;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(30, 41, 59, 0.8));
+      border: 1px solid rgba(139, 92, 246, 0.4);
+    }
+    .bento-card:nth-child(1) { animation-delay: 0.3s; }
+    .bento-card:nth-child(2) { animation-delay: 0.45s; }
+    .bento-card:nth-child(3) { animation-delay: 0.6s; }
+    .bento-icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+    .bento-card h3 {
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    .bento-card p {
+      font-size: 26px;
+      font-weight: 500;
+      color: #CBD5E1;
+      line-height: 1.4;
+    }
+    .stat-huge {
+      font-size: 72px;
+      font-weight: 900;
+      color: #F97316;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .caption-pill {
+      background: #FFFFFF;
+      color: #0F172A;
+      border-radius: 24px;
+      padding: 26px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      animation: fadeInUp 0.7s 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .caption-pill h2 {
+      font-size: 48px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+    .caption-badge {
+      background: #0F172A;
+      color: #FFFFFF;
+      font-size: 26px;
+      font-weight: 800;
+      padding: 8px 22px;
+      border-radius: 999px;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    @keyframes fadeInUp {
+      0% { transform: translateY(30px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes cardIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  
+    /* safe-zone lift: CTA trên mức 1600px */
+    .caption-pill{transform:translateY(-52px)}
+</style>
+</head>
+<body>
+  <div class="safe-container">
+    <div>
+      <div class="pill-badge">
+        <span>⚡ MÔ HÌNH NỘI DUNG FACELESS</span>
+      </div>
+      <h1 class="hero-title">
+        Vì Sao Bạn Nên Làm Kênh <br>
+        <span class="highlight-gradient">Không Cần Lộ Mặt?</span>
+      </h1>
+    </div>
+
+    <div class="bento-grid">
+      <div class="bento-card large">
+        <div>
+          <div class="bento-icon">🛡️</div>
+          <h3>Không Áp Lực Ngoại Hình Hay Bối Cảnh</h3>
+          <p>Không cần trang điểm, không cần phòng thu đắt đỏ. Bạn chỉ cần tập trung 100% vào giá trị nội dung.</p>
+        </div>
+      </div>
+
+      <div class="bento-card">
+        <div>
+          <div class="stat-huge">5X</div>
+          <h3>Tốc Độ Xuất Bản</h3>
+          <p>Sản xuất hàng loạt theo kịch bản và template sẵn có.</p>
+        </div>
+      </div>
+
+      <div class="bento-card">
+        <div>
+          <div class="stat-huge">100%</div>
+          <h3>Tái Sử Dụng</h3>
+          <p>Dễ dàng dịch sang tiếng Anh hoặc đổi visual bất cứ lúc nào.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="caption-pill">
+      <h2>Bắt đầu xây kênh của bạn</h2>
+      <div class="caption-badge">THỬ NGAY</div>
+    </div>
+  </div>
+
+  <script>
+    window.__seek = function(t) {
+      document.querySelectorAll('.pill-badge, .hero-title, .bento-card, .caption-pill').forEach(el => {
+        el.style.animation = 'none';
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+      });
+    };
+  </script>
+</body>
+</html>

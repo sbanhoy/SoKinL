@@ -1,0 +1,42 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "title",
+      "title": "Hiệu năng siêu tiết kiệm",
+      "sub": "Tóm tắt nhanh",
+      "source": ""
+    },
+    {
+      "id": "s02",
+      "type": "flow",
+      "steps": [
+        {
+          "label": "01",
+          "text": "M-Series: Bộ nhớ thống nhất"
+        },
+        {
+          "label": "02",
+          "text": "12W cân 4K mượt mà"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "type": "segments",
+      "title": "Chi tiết",
+      "parts": [
+        {
+          "text": "12W cân 4K mượt mà"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "outro",
+      "question": "Chọn M4 cho sự ổn định",
+      "cta": "Lưu video để xem lại",
+      "credit": "SoKinL Studio"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+ "video": "/Users/luongthanhvanlong/VScode/Content Creater/test6-product-promo-9x16/renders/sokinl-ai.mp4",
+ "checks": {
+  "size": [
+   "1080x1920",
+   true
+  ],
+  "fps": [
+   "30/1",
+   true
+  ],
+  "duration": [
+   18.1,
+   true
+  ],
+  "audio": [
+   "48000 Hz 2 ch",
+   true
+  ],
+  "loudness": [
+   -14,
+   true
+  ],
+  "truePeak": [
+   -2.4,
+   true
+  ],
+  "blackFrames": [
+   [],
+   true
+  ]
+ },
+ "failed": []
+}

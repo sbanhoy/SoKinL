@@ -1,0 +1,381 @@
+{
+ "topic": "HKUDS VideoAgent: một câu lệnh ra cả video — nhưng có đáng?",
+ "accent": "orange",
+ "keywords": [
+  "VideoAgent",
+  "ra cả video",
+  "thủ công",
+  "hàng giờ",
+  "2.000",
+  "MIT",
+  "EMNLP",
+  "3 việc",
+  "định tuyến",
+  "0,95",
+  "cắt nhịp",
+  "6–17 ms",
+  "Không rẻ",
+  "8 GB",
+  "4 API",
+  "ý tưởng"
+ ],
+ "scenes": [
+  {
+   "id": "s01-hook",
+   "type": "title",
+   "title": "Một câu lệnh *ra cả video*?",
+   "sub": "Hứa hẹn rất lớn, nhưng có thực sự đáng?",
+   "at": {
+    "title": "lệnh",
+    "sub": "hứa"
+   },
+   "chips": [
+    {
+     "text": "ra cả video",
+     "tone": "mint",
+     "at": "lệnh"
+    },
+    {
+     "text": "nhưng có đáng?",
+     "tone": "amber",
+     "at": "đáng"
+    }
+   ],
+   "source": "Nguồn: HKUDS/VideoAgent · EMNLP 2026"
+  },
+  {
+   "id": "s02-old",
+   "type": "stack",
+   "top": {
+    "text": "Dựng video thủ công",
+    "tag": "truyền thống",
+    "tone": "red",
+    "tagTone": "mute",
+    "at": "công"
+   },
+   "rows": [
+    {
+     "label": "Cắt ghép video",
+     "value": "tỉ mỉ",
+     "tone": "mute",
+     "valueTone": "mute",
+     "at": "cắt"
+    },
+    {
+     "label": "Làm phụ đề",
+     "value": "nghe và gõ",
+     "tone": "mute",
+     "valueTone": "mute",
+     "at": "phụ"
+    },
+    {
+     "label": "Lồng nhạc nền",
+     "value": "khớp nhịp",
+     "tone": "mute",
+     "valueTone": "mute",
+     "at": "nhạc"
+    },
+    {
+     "label": "Thời gian",
+     "value": "hàng giờ đồng hồ",
+     "tone": "mute",
+     "valueTone": "amber",
+     "at": "hàng"
+    }
+   ],
+   "highlight": [
+    {
+     "row": 3,
+     "at": "hàng"
+    }
+   ],
+   "chips": [
+    {
+     "text": "tốn hàng giờ",
+     "tone": "red",
+     "at": "hàng"
+    }
+   ]
+  },
+  {
+   "id": "s03-compare",
+   "type": "compare",
+   "header": {
+    "text": "Công cụ hiện tại",
+    "tone": "mint",
+    "at": "cũ"
+   },
+   "a": {
+    "name": "Cách cũ",
+    "sub": "Template kéo thả",
+    "tone": "blue",
+    "at": "cũ"
+   },
+   "b": {
+    "name": "Kỳ vọng",
+    "sub": "Tự động hoá",
+    "tone": "mint",
+    "at": "tự"
+   },
+   "rows": [
+    {
+     "a": "Mẫu có sẵn",
+     "b": "Một câu lệnh",
+     "at": "mẫu",
+     "atB": "mẫu"
+    },
+    {
+     "a": "Tự ráp thủ công",
+     "b": "Tự ráp tự động",
+     "at": "ráp",
+     "atB": "ráp"
+    },
+    {
+     "a": "Chỉnh tay từng tí",
+     "b": "Tự động hoàn toàn",
+     "at": "toàn",
+     "atB": "toàn"
+    }
+   ],
+   "side": [
+    {
+     "side": "a",
+     "at": "mẫu"
+    },
+    {
+     "side": "both",
+     "at": "toàn"
+    }
+   ]
+  },
+  {
+   "id": "s04-stat",
+   "type": "stat",
+   "label": "Repo VideoAgent (HKUDS)",
+   "value": 1982,
+   "dec": 0,
+   "suffix": " sao GitHub",
+   "countFor": 1.2,
+   "verdict": {
+    "text": "License *MIT* · Paper EMNLP",
+    "tone": "mint"
+   },
+   "sub": "Bài báo khoa học tại EMNLP",
+   "at": {
+    "label": "repo",
+    "value": "2.000",
+    "verdict": "mit",
+    "sub": "emnlp"
+   },
+   "source": "github.com/HKUDS/VideoAgent · 31/10/2026"
+  },
+  {
+   "id": "s05-tree",
+   "type": "tree",
+   "root": {
+    "text": "VideoAgent",
+    "tone": "mint",
+    "at": "3"
+   },
+   "children": [
+    {
+     "icon": "👁",
+     "title": "Hiểu video",
+     "sub": "nhận diện nội dung",
+     "tone": "blue",
+     "at": "hiểu"
+    },
+    {
+     "icon": "🎬",
+     "title": "Dựng video",
+     "sub": "tự động hoàn toàn",
+     "tone": "mint",
+     "at": "dựng"
+    },
+    {
+     "icon": "⚡",
+     "title": "Remake nhịp",
+     "sub": "meme & MV theo beat",
+     "tone": "amber",
+     "at": "nhịp"
+    }
+   ],
+   "focus": [
+    {
+     "child": 0,
+     "at": "hiểu"
+    },
+    {
+     "child": 1,
+     "at": "dựng"
+    },
+    {
+     "child": 2,
+     "at": "nhịp"
+    },
+    {
+     "child": -1,
+     "at": "theo"
+    }
+   ],
+   "chips": [
+    {
+     "text": "3 tính năng chính",
+     "tone": "mint",
+     "at": "3"
+    }
+   ]
+  },
+  {
+   "id": "s06-flow",
+   "type": "flow",
+   "header": {
+    "text": "Cơ chế vận hành",
+    "tone": "mint",
+    "at": "định"
+   },
+   "steps": [
+    {
+     "label": "Ý định",
+     "note": "prompt",
+     "at": "ý"
+    },
+    {
+     "label": "Graph Router",
+     "note": "chọn tool",
+     "at": "tuyến"
+    },
+    {
+     "label": "Chọn Tool",
+     "note": "công cụ",
+     "at": "công"
+    },
+    {
+     "label": "Tự sửa 2 vòng",
+     "note": "reflexion",
+     "tone": "amber",
+     "at": "sửa"
+    }
+   ],
+   "chips": [
+    {
+     "text": "thành công 0,95",
+     "tone": "mint",
+     "at": "0,95"
+    }
+   ]
+  },
+  {
+   "id": "s07-bars",
+   "type": "stat",
+   "label": "Cắt theo nhịp — đo thật",
+   "word": {
+    "text": "17 ms",
+    "tone": "mint"
+   },
+   "verdict": {
+    "text": "lệch tối đa, dải *88–140 BPM*",
+    "tone": "amber"
+   },
+   "sub": "Bản port beat-cut · test 31/10/2026",
+   "at": {
+    "label": "nhịp",
+    "big": "17",
+    "verdict": "88"
+   },
+   "source": "test_beatcut.py + test_real.py"
+  },
+  {
+   "id": "s08-limit",
+   "type": "stat",
+   "label": "Chi phí vận hành",
+   "word": {
+    "text": "Không rẻ",
+    "tone": "red"
+   },
+   "verdict": {
+    "text": "Cần GPU *8 GB* + 4 API key",
+    "tone": "amber"
+   },
+   "sub": "Claude, GPT, Gemini, DeepSeek cùng lúc",
+   "at": {
+    "label": "giá",
+    "big": "rẻ",
+    "verdict": "8",
+    "sub": "4"
+   },
+   "source": "README mục Environment & LLM Configuration"
+  },
+  {
+   "id": "s09-apply",
+   "type": "compare",
+   "header": {
+    "text": "Bài học rút ra",
+    "tone": "mint",
+    "at": "lời"
+   },
+   "a": {
+    "name": "Bê nguyên xi",
+    "sub": "Cồng kềnh",
+    "tone": "red",
+    "at": "bê"
+   },
+   "b": {
+    "name": "Học ý tưởng",
+    "sub": "Chắt lọc",
+    "tone": "mint",
+    "at": "học"
+   },
+   "rows": [
+    {
+     "a": "Cần GPU 8 GB",
+     "b": "Chạy nhẹ nhàng",
+     "at": "nguyên",
+     "atB": "nguyên"
+    },
+    {
+     "a": "Tốn 4 API key",
+     "b": "Tool registry gọn",
+     "at": "định",
+     "atB": "định"
+    },
+    {
+     "a": "Nhiều model nặng",
+     "b": "Cắt nhịp chuẩn",
+     "at": "nhẹ",
+     "atB": "nhẹ"
+    }
+   ],
+   "side": [
+    {
+     "side": "a",
+     "at": "bê"
+    },
+    {
+     "side": "b",
+     "at": "học"
+    },
+    {
+     "side": "both",
+     "at": "nhẹ"
+    }
+   ]
+  },
+  {
+   "id": "s10-outro",
+   "type": "outro",
+   "question": "Anh muốn thử dựng video nào bằng *VideoAgent*?",
+   "cta": "Để lại bình luận bên dưới nhé",
+   "credit": "Phong cách: SoKinL AI · night-teal",
+   "sources": [
+    "HKUDS/VideoAgent (github.com/HKUDS/VideoAgent)",
+    "Paper VideoAgent, EMNLP 2026"
+   ],
+   "at": {
+    "question": "muốn",
+    "cta": "bình",
+    "foot": "dựng"
+   }
+  }
+ ]
+}

@@ -1,0 +1,208 @@
+{
+  "schemaVersion": "1.1",
+  "language": "vi",
+  "title": "AI tìm nhạc cho video",
+  "subtitle": "Kèm nguồn và giấy phép",
+  "safeZone": {
+    "preset": "tiktok",
+    "guides": false
+  },
+  "intro": {
+    "prompt": "Hôm nay: 3 video cần nhạc",
+    "line1": "2–3 giờ mỗi video",
+    "line2a": "chỉ để",
+    "line2b": "mò nhạc nền?"
+  },
+  "labels": {
+    "before": "Trước đây",
+    "after": "Có agent"
+  },
+  "scenes": [
+    {
+      "title": "Thời gian trôi đâu?",
+      "pose": "confused",
+      "widget": {
+        "kind": "day-timeline",
+        "heading": "Thời gian đi đâu (ví dụ)",
+        "start": 8,
+        "end": 18,
+        "blocks": [
+          {
+            "from": 9,
+            "to": 11,
+            "label": "Mò nhạc, nghe thử"
+          },
+          {
+            "from": 14,
+            "to": 14.5,
+            "label": "Đọc giấy phép"
+          },
+          {
+            "from": 16,
+            "to": 16.5,
+            "label": "Ghi nguồn"
+          }
+        ],
+        "summary": "Mất 3 giờ mỗi video"
+      },
+      "before": "Mỗi video, lại lục kho nhạc",
+      "after": "Đáng lẽ dồn cho phần hình"
+    },
+    {
+      "title": "Trước và sau",
+      "pose": "magnifier",
+      "widget": {
+        "kind": "before-after",
+        "left": {
+          "title": "Làm tay",
+          "items": [
+            "Lục kho nhạc",
+            "Nghe thử",
+            "Đọc giấy phép",
+            "Ghi nguồn"
+          ],
+          "total": "3 giờ"
+        },
+        "right": {
+          "title": "Có agent",
+          "items": [
+            "Agent nghe yêu cầu",
+            "Lọc bài được phép",
+            "Mình duyệt"
+          ],
+          "total": "20 phút"
+        }
+      },
+      "before": "Cả buổi chiều cho một bài",
+      "after": "Agent lo, mình chỉ duyệt"
+    },
+    {
+      "title": "Agent làm 3 bước",
+      "pose": "map",
+      "widget": {
+        "kind": "flow-3step",
+        "heading": "Agent làm gì?",
+        "steps": [
+          {
+            "icon": "inbox",
+            "title": "Nghe yêu cầu",
+            "text": "Vui tươi, 30 giây"
+          },
+          {
+            "icon": "gear",
+            "title": "Lọc bài",
+            "text": "Chỉ giữ bài có giấy phép"
+          },
+          {
+            "icon": "report",
+            "title": "Báo lại",
+            "text": "Kèm nguồn, giấy phép"
+          }
+        ]
+      },
+      "before": "Nghe \"AI\" là thấy khó",
+      "after": "Nghe, lọc, báo lại"
+    },
+    {
+      "title": "Nhắn agent, nhận bài",
+      "pose": "cheer",
+      "widget": {
+        "kind": "chat",
+        "heading": "Một yêu cầu gọn",
+        "them": "Mình",
+        "me": "AI agent",
+        "messages": [
+          {
+            "from": "them",
+            "text": "Video 30 giây, vui tươi."
+          },
+          {
+            "from": "me",
+            "text": "Có 3 bài hợp giấy phép."
+          },
+          {
+            "from": "them",
+            "text": "Bài 2 ổn, gửi nguồn nhé."
+          },
+          {
+            "from": "me",
+            "text": "Đã gửi nguồn và giấy phép."
+          }
+        ]
+      },
+      "before": "Không cần lục từng kho",
+      "after": "Danh sách kèm giấy phép"
+    },
+    {
+      "title": "Mỗi tháng (ví dụ)",
+      "prop": "clock",
+      "pose": "cheer",
+      "widget": {
+        "kind": "stat",
+        "heading": "Chuyện của một tháng",
+        "items": [
+          {
+            "value": 40,
+            "to": 60,
+            "suffix": " giờ",
+            "label": "thời gian lấy lại"
+          },
+          {
+            "value": 20,
+            "suffix": " video",
+            "label": "mỗi tháng (ví dụ)"
+          }
+        ]
+      },
+      "before": "Tự làm mọi video",
+      "after": "Thời gian cho việc khác"
+    },
+    {
+      "title": "Hiểu nôm na",
+      "pose": "magnifier",
+      "widget": {
+        "kind": "analogy",
+        "left": "AI agent",
+        "right": "Trợ lý nhạc riêng",
+        "points": [
+          {
+            "text": "Nghe đúng không khí, độ dài",
+            "ok": true
+          },
+          {
+            "text": "Lọc bài có giấy phép",
+            "ok": true
+          },
+          {
+            "text": "Không tự đăng, tự mua",
+            "ok": false
+          }
+        ]
+      },
+      "before": "Nghe to tát, thật ra quen",
+      "after": "Người duyệt, agent lo"
+    },
+    {
+      "title": "Bắt đầu từ đâu?",
+      "prop": "workflow",
+      "pose": "map",
+      "widget": {
+        "kind": "checklist",
+        "heading": "Ba việc làm ngay",
+        "items": [
+          "Chọn kho nhạc có giấy phép",
+          "Lưu link và giấy phép",
+          "Giao việc lặp cho agent"
+        ]
+      },
+      "before": "Đừng giao hết ngay",
+      "after": "Bắt đầu một việc nhỏ"
+    }
+  ],
+  "outro": {
+    "line1": "Bắt đầu nhỏ,",
+    "line2": "đo thời gian thật.",
+    "line3": "Chọn kho nhạc có giấy phép",
+    "credit": "Số liệu là ví dụ minh hoạ, không phải cam kết"
+  }
+}

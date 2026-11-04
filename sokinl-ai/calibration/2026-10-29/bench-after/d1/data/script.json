@@ -1,0 +1,75 @@
+{
+  "title": "Sạc GaN 65W hay sạc thường?",
+  "source": "data/facts.md",
+  "editorial_core": {
+    "target_audience": "Người đi công tác thường xuyên",
+    "pain_or_curiosity": "Mang nhiều củ sạc cồng kềnh và sạc chậm",
+    "core_message": "Chọn sạc GaN 65W gọn nhẹ thay vì sạc thường"
+  },
+  "hook_selection": {
+    "hook_candidates": [
+      {
+        "angle": "pain_or_mistake",
+        "text": "Mang hai củ sạc đi công tác quá rườm rà."
+      },
+      {
+        "angle": "result_or_stat",
+        "text": "Sạc nhanh 65W rút ngắn nửa thời gian chờ."
+      },
+      {
+        "angle": "curiosity_question",
+        "text": "Mang mấy cục sạc khi đi công tác xa?"
+      }
+    ],
+    "selected_hook": "Mang hai củ sạc đi công tác quá rườm rà.",
+    "selection_reason": "Đánh thẳng vào nỗi đau thực tế"
+  },
+  "language": "vi",
+  "align": "estimate",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Hải Đăng"
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "voiceover": "Mang hai cục sạc đi công tác rất rườm rà.",
+      "on_screen_text": "Mang nhiều sạc rườm rà",
+      "lines": [
+        {
+          "text": "Mang hai cục sạc đi công tác rất rườm rà."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "voiceover": "Củ sạc GaN sáu mươi lăm oát giá ba trăm năm mươi nghìn đồng",
+      "on_screen_text": "Giá 350K",
+      "lines": [
+        {
+          "text": "Củ sạc GaN sáu mươi lăm oát giá ba trăm năm mươi nghìn đồng"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "voiceover": "Sạc thường hai mươi oát giá một trăm tám mươi nghìn đồng dùng lâu đầy.",
+      "on_screen_text": "Giá 180K",
+      "lines": [
+        {
+          "text": "Sạc thường hai mươi oát giá một trăm tám mươi nghìn đồng dùng lâu đầy."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "voiceover": "Đi xa chọn sáu mươi lăm oát cho nhẹ túi. Lưu lại nhé.",
+      "on_screen_text": "Chọn 65W đi xa. Lưu nhé",
+      "lines": [
+        {
+          "text": "Đi xa chọn sáu mươi lăm oát cho nhẹ túi. Lưu lại nhé."
+        }
+      ]
+    }
+  ]
+}

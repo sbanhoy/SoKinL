@@ -1,0 +1,30 @@
+{
+  "name": "ong-tho-energy-ad",
+  "version": "1.0.0",
+  "description": "Video quảng cáo 15s Sữa Đặc Ông Thọ - Phong cách hứng khởi, năng lượng (60fps)",
+  "private": true,
+  "scripts": {
+    "start": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts MainComposition out/ong-tho-15s.mp4",
+    "build:mp4": "node render-mp4.mjs"
+  },
+  "dependencies": {
+    "@react-three/drei": "^9.114.0",
+    "@react-three/fiber": "^8.17.10",
+    "@remotion/cli": "^4.0.242",
+    "@remotion/three": "^4.0.242",
+    "gsap": "^3.12.5",
+    "howler": "^2.2.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.242",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/gsap": "^3.0.0",
+    "@types/howler": "^2.2.11",
+    "@types/react": "^18.3.12",
+    "@types/three": "^0.170.0",
+    "typescript": "^5.6.3"
+  }
+}

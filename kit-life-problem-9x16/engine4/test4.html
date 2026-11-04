@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/maplibre/maplibre-gl.css">
+<style>html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0a0f16}
+#map{position:absolute;inset:0}</style></head>
+<body><div id="map"></div>
+<script src="../assets/maplibre/maplibre-gl.js"></script>
+<script>
+const STYLE = new URLSearchParams(location.search).get('style') || 'dark';
+const styleUrl = STYLE === 'light' ? 'https://tiles.openfreemap.org/styles/positron' : 'https://tiles.openfreemap.org/styles/dark';
+const map = new maplibregl.Map({ container:'map', style:styleUrl, center:[106.7005,10.7765], zoom:15.2, pitch:58, bearing:28, attributionControl:false, antialias:true, fadeDuration:0 });
+window.__map = map;
+map.on('load', async () => {
+  const geo = await fetch('file:///Users/luongthanhvanlong/VScode/Content%20Creater/kit-life-problem-9x16/assets/osm/line1.geojson').then(r=>r.json()).catch(e=>null);
+  // 3D buildings
+  if (map.getLayer('building')) map.removeLayer('building');
+  map.addLayer({ id:'b3d', type:'fill-extrusion', source:'openmaptiles', 'source-layer':'building',
+    paint:{ 'fill-extrusion-color': STYLE==='light' ? '#eef2f6' : '#1b2a3a',
+            'fill-extrusion-height':['coalesce',['get','render_height'],['get','height'],8],
+            'fill-extrusion-base':['coalesce',['get','render_min_height'],0],
+            'fill-extrusion-opacity':0.96, 'fill-extrusion-vertical-gradient':true } });
+  if (geo) {
+    map.addSource('line1',{type:'geojson',data:geo});
+    map.addLayer({id:'line-casing',type:'line',source:'line1',filter:['==',['get','kind'],'line'],
+      layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#0a1119','line-width':13}});
+    map.addLayer({id:'line-glow',type:'line',source:'line1',filter:['==',['get','kind'],'line'],
+      layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#ff6a1a','line-width':18,'line-blur':12,'line-opacity':0.5}});
+    map.addLayer({id:'line-main',type:'line',source:'line1',filter:['==',['get','kind'],'line'],
+      layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#ff6a1a','line-width':7}});
+    map.addLayer({id:'st',type:'circle',source:'line1',filter:['==',['get','kind'],'station'],
+      paint:{'circle-radius':7,'circle-color':['case',['get','under'],'#ff6a1a','#2fa8e0'],'circle-stroke-color':'#f5f0e4','circle-stroke-width':2.5}});
+  }
+  window.__ready = true;
+});
+window.__cam = (c) => { map.jumpTo({center:[c.lon,c.lat], zoom:c.zoom, pitch:c.pitch||55, bearing:c.bearing||25}); map.triggerRepaint(); };
+</script></body></html>

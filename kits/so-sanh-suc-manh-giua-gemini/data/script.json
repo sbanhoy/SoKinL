@@ -1,0 +1,74 @@
+{
+  "title": "So sánh sức mạnh giữa công cụ 4 Argon và Claude Fable 5.1",
+  "source": "data/facts.md",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Hải Đăng",
+    "tempo": 1.12
+  },
+  "pronounce": {
+    "chatbot": "chát bốt",
+    "mili": "mi li"
+  },
+  "align": "estimate",
+  "scenes": [
+    {
+      "id": "s01",
+      "lines": [
+        {
+          "text": "So sánh sức mạnh giữa công cụ 4"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "lines": [
+        {
+          "text": "Argon và Claude Fable 5.1"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "lines": [
+        {
+          "text": "Một ví dụ dễ thấy."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "lines": [
+        {
+          "text": "Điều cần lưu ý."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "lines": [
+        {
+          "text": "Tóm lại trong một câu."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "lines": [
+        {
+          "text": "Điểm chính cần nắm."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "lines": [
+        {
+          "text": "Cách nó hoạt động."
+        }
+      ],
+      "outro": true
+    }
+  ],
+  "language": "vi"
+}

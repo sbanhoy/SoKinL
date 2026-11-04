@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Clean Studio Engine</title>
+  <style>
+    .title { opacity: 0; }
+  </style>
+</head>
+<body>
+  <div id="root">
+    <div id="bar"></div>
+  </div>
+  <script>
+    gsap.registerPlugin(MotionPathPlugin, DrawSVGPlugin, SplitText);
+
+    const tl = gsap.timeline({
+      paused: true,
+      defaults: { ease: "power3.out", duration: 0.5 },
+    });
+    window.__timelines = { main: tl };
+
+    tl.fromTo(".title", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, immediateRender: false }, "hook+=0.2");
+    tl.fromTo(".fade", { opacity: 1 }, { opacity: 0, duration: 0.2 }, 0);
+
+    // gsap-gate: allow G-COMP-02 Cần đổi width thanh tiến độ trực tiếp
+    window.renderAt = async function(t) {
+      tl.time(t, false);
+      const bar = document.getElementById("bar");
+      if (bar) bar.style.width = (t * 10) + "px";
+      await new Promise((r) => requestAnimationFrame(r));
+    };
+  </script>
+</body>
+</html>

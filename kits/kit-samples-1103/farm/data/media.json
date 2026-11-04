@@ -1,0 +1,68 @@
+{
+  "items": [
+    {
+      "kind": "photo",
+      "src": "mit-cuong-nhua.jpg",
+      "size": [
+        3732,
+        5598
+      ],
+      "orientation": "portrait",
+      "full": "assets/media/mit-cuong-nhua-full.jpg",
+      "card": "assets/media/mit-cuong-nhua-card.jpg",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "shows": null
+    },
+    {
+      "kind": "photo",
+      "src": "mit-gai-no.jpg",
+      "size": [
+        2160,
+        3840
+      ],
+      "orientation": "portrait",
+      "full": "assets/media/mit-gai-no-full.jpg",
+      "card": "assets/media/mit-gai-no-card.jpg",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "shows": null
+    },
+    {
+      "kind": "photo",
+      "src": "mit-mui-chin.jpg",
+      "size": [
+        4240,
+        2956
+      ],
+      "orientation": "landscape",
+      "full": "assets/media/mit-mui-chin-full.jpg",
+      "card": "assets/media/mit-mui-chin-card.jpg",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "shows": null
+    },
+    {
+      "kind": "photo",
+      "src": "mit-vai-tron.jpg",
+      "size": [
+        3000,
+        4496
+      ],
+      "orientation": "portrait",
+      "full": "assets/media/mit-vai-tron-full.jpg",
+      "card": "assets/media/mit-vai-tron-card.jpg",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "shows": null
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "take": "assets/audio/voice/take.wav",
+  "takeSeconds": 527.07,
+  "timeline": "data/timeline.json",
+  "captions": "data/captions.json",
+  "alignment": {
+    "expectedParts": 1663,
+    "displayTokens": 1611,
+    "asrWords": 1531,
+    "matchedParts": 1377,
+    "matchPct": 82.8,
+    "exactParts": 1377,
+    "fuzzyMatchedParts": 1399,
+    "nearParts": 22,
+    "numberParts": 320,
+    "numberArtifactParts": 164,
+    "displayMatchedTokens": 1369,
+    "coverageAdjustedPct": 95.16,
+    "fuzzyMatchPct": 84.13,
+    "numberRuns": 64,
+    "numberRunsMatched": 57,
+    "displayCoveredTokens": 1533,
+    "displayTokensCount": 1611
+  },
+  "voiceFiles": {
+    "intro": {
+      "audioStartSec": 0.0,
+      "audioDurationSec": 14.053,
+      "file": "assets/audio/voice/intro.wav"
+    },
+    "ch1": {
+      "audioStartSec": 14.053,
+      "audioDurationSec": 67.973,
+      "file": "assets/audio/voice/ch1.wav"
+    },
+    "ch2": {
+      "audioStartSec": 82.026,
+      "audioDurationSec": 69.453,
+      "file": "assets/audio/voice/ch2.wav"
+    },
+    "ch3": {
+      "audioStartSec": 151.479,
+      "audioDurationSec": 72.97,
+      "file": "assets/audio/voice/ch3.wav"
+    },
+    "ch4": {
+      "audioStartSec": 224.449,
+      "audioDurationSec": 79.608,
+      "file": "assets/audio/voice/ch4.wav"
+    },
+    "ch5": {
+      "audioStartSec": 304.057,
+      "audioDurationSec": 71.659,
+      "file": "assets/audio/voice/ch5.wav"
+    },
+    "ch6": {
+      "audioStartSec": 375.716,
+      "audioDurationSec": 71.065,
+      "file": "assets/audio/voice/ch6.wav"
+    },
+    "ch7": {
+      "audioStartSec": 446.781,
+      "audioDurationSec": 65.529,
+      "file": "assets/audio/voice/ch7.wav"
+    },
+    "outro": {
+      "audioStartSec": 512.31,
+      "audioDurationSec": 14.76,
+      "file": "assets/audio/voice/outro.wav"
+    }
+  },
+  "cutInfo": [
+    {
+      "after": "intro",
+      "estimateSec": 14.068,
+      "cutSec": 14.0529,
+      "gapDur": 0.72,
+      "distSec": 0.015
+    },
+    {
+      "after": "ch1",
+      "estimateSec": 81.465,
+      "cutSec": 82.0265,
+      "gapDur": 0.721,
+      "distSec": 0.561
+    },
+    {
+      "after": "ch2",
+      "estimateSec": 150.825,
+      "cutSec": 151.4792,
+      "gapDur": 0.71,
+      "distSec": 0.654
+    },
+    {
+      "after": "ch3",
+      "estimateSec": 224.111,
+      "cutSec": 224.4486,
+      "gapDur": 0.712,
+      "distSec": 0.338
+    },
+    {
+      "after": "ch4",
+      "estimateSec": 301.65,
+      "cutSec": 304.0573,
+      "gapDur": 0.713,
+      "distSec": 2.407
+    },
+    {
+      "after": "ch5",
+      "estimateSec": 374.282,
+      "cutSec": 375.7158,
+      "gapDur": 0.718,
+      "distSec": 1.434
+    },
+    {
+      "after": "ch6",
+      "estimateSec": 444.296,
+      "cutSec": 446.7812,
+      "gapDur": 0.722,
+      "distSec": 2.485
+    },
+    {
+      "after": "ch7",
+      "estimateSec": 511.693,
+      "cutSec": 512.31,
+      "gapDur": 0.742,
+      "distSec": 0.617
+    }
+  ],
+  "allocation": {
+    "tailFrames": 18,
+    "titleFrames": 840,
+    "creditsFrames": 861,
+    "spareFrames": 1701
+  },
+  "totalFrames": 18000,
+  "voiceSeconds": 527.07,
+  "captionWords": 1611,
+  "captionLines": 173,
+  "sfxCues": 36,
+  "generatedAt": "2026-10-27T13:34:23+0700"
+}

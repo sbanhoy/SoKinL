@@ -1,0 +1,74 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "hook",
+      "bg": "assets/media/contact-sheet.jpg",
+      "lines": [
+        {
+          "text": "Dầu lạc nguyên chất được khép từ"
+        }
+      ],
+      "sub": "Từ nhà vườn"
+    },
+    {
+      "id": "s02",
+      "type": "label",
+      "top": "NHÀ VƯỜN",
+      "title": "Dầu lạc nguyên chất được",
+      "bottom": "",
+      "stamp": "LÀM TAY"
+    },
+    {
+      "id": "s03",
+      "type": "photo",
+      "no": "01",
+      "photos": [
+        {
+          "src": "assets/media/dau-dau-phong-ep-thu-cong-shop-que1-card.jpg",
+          "ratio": "4:5"
+        }
+      ],
+      "tag": "Hôm nay",
+      "notes": ""
+    },
+    {
+      "id": "s04",
+      "type": "tips",
+      "title": "Cách dùng",
+      "card": {
+        "head": "Gọn và dễ",
+        "rows": [
+          {
+            "label": "",
+            "text": "Dựa vào phân tích các chuyên gia"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s05",
+      "type": "offer",
+      "bg": "assets/media/contact-sheet.jpg",
+      "price": "100",
+      "unit": "",
+      "per": "sản phẩm",
+      "stamp": "GIÁ THAM KHẢO",
+      "cta": "Nhắn nhà vườn"
+    },
+    {
+      "id": "s06",
+      "type": "tips",
+      "title": "Ghi chú",
+      "card": {
+        "head": "",
+        "rows": [
+          {
+            "label": "",
+            "text": "Năng lượng: 3,699 kj (884 kcal)"
+          }
+        ]
+      }
+    }
+  ]
+}

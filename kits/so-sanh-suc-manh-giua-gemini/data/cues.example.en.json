@@ -1,0 +1,152 @@
+[
+ {
+  "sfx": "synth-pop",
+  "scene": "s01-hook",
+  "word": "email",
+  "vol": 0.22
+ },
+ {
+  "sfx": "synth-whoosh",
+  "scene": "s02-old",
+  "at": 0,
+  "vol": 0.2
+ },
+ {
+  "sfx": "synth-pop",
+  "scene": "s02-old",
+  "word": "reads",
+  "vol": 0.2
+ },
+ {
+  "sfx": "synth-pop",
+  "scene": "s02-old",
+  "word": "writes",
+  "vol": 0.2
+ },
+ {
+  "sfx": "synth-whoosh",
+  "scene": "s03-secret",
+  "at": 0,
+  "vol": 0.2
+ },
+ {
+  "sfx": "synth-pop",
+  "scene": "s03-secret",
+  "word": "90",
+  "vol": 0.22
+ },
+ {
+  "sfx": "synth-pop",
+  "scene": "s03-secret",
+  "word": "10",
+  "vol": 0.22
+ },
+ {
+  "sfx": "synth-tick",
+  "scene": "s04-run",
+  "word": "runs",
+  "vol": 0.2
+ },
+ {
+  "sfx": "synth-tick",
+  "scene": "s04-run",
+  "word": "number",
+  "vol": 0.2
+ },
+ {
+  "sfx": "synth-success",
+  "scene": "s04-run",
+  "word": "write",
+  "vol": 0.18
+ },
+ {
+  "sfx": "synth-whoosh",
+  "scene": "s05-compare",
+  "at": 0,
+  "vol": 0.2
+ },
+ {
+  "sfx": "synth-pop",
+  "scene": "s06-numbers",
+  "word": "small",
+  "vol": 0.2
+ },
+ {
+  "sfx": "synth-tick",
+  "scene": "s06-numbers",
+  "word": "50",
+  "vol": 0.22
+ },
+ {
+  "sfx": "synth-whoosh",
+  "scene": "s07-proof",
+  "at": 0,
+  "vol": 0.2
+ },
+ {
+  "sfx": "synth-tick",
+  "scene": "s07-proof",
+  "word": "first",
+  "vol": 0.2
+ },
+ {
+  "sfx": "synth-tick",
+  "scene": "s07-proof",
+  "word": "second",
+  "vol": 0.2
+ },
+ {
+  "sfx": "synth-whoosh",
+  "scene": "s08-limit",
+  "at": 0,
+  "vol": 0.2
+ },
+ {
+  "sfx": "synth-impact",
+  "scene": "s08-limit",
+  "word": "no",
+  "vol": 0.2
+ },
+ {
+  "sfx": "synth-whoosh",
+  "scene": "s09-meme",
+  "at": 0,
+  "vol": 0.2
+ },
+ {
+  "sfx": "synth-pop",
+  "scene": "s09-meme",
+  "word": "sledgehammer",
+  "vol": 0.25
+ },
+ {
+  "sfx": "synth-pop",
+  "scene": "s10-apply",
+  "word": "scores",
+  "vol": 0.2
+ },
+ {
+  "sfx": "synth-pop",
+  "scene": "s10-apply",
+  "word": "middle",
+  "vol": 0.2
+ },
+ {
+  "sfx": "synth-whoosh",
+  "scene": "s11-tip",
+  "at": 0,
+  "vol": 0.2
+ },
+ {
+  "sfx": "synth-whoosh",
+  "scene": "s12-outro",
+  "at": 0,
+  "vol": 0.2
+ },
+ {
+  "sfx": "synth-success",
+  "scene": "s12-outro",
+  "word": "tell",
+  "vol": 0.2
+ }
+]

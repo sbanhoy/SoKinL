@@ -1,0 +1,19 @@
+Đây là một đoạn trích 24 giây (CHƯƠNG 2 — BÀN TAY VÀ HÒN ĐÁ (1:59-2:23)) từ phim tài liệu tiếng Việt "TỪ VƯỢN ĐẾN NGƯỜI" — phim 10 phút phong cách Discovery về tiến hoá loài người, làm hoàn toàn bằng pipeline lập trình (Remotion + FFmpeg + TTS local), ảnh từ Wikimedia Commons, nhạc tự soạn.
+
+Bối cảnh đoạn này: đoạn giữa chương 2 về Lucy, dấu chân Laetoli, đồ đá Oldowan.
+
+Hãy XEM KỸ đoạn video này (hình + chữ + âm thanh) và đánh giá như một giám đốc sáng tạo khó tính đang duyệt phim cho kênh Discovery/Netflix. Chấm điểm 1-10 cho từng tiêu chí:
+1. hinh_anh: bố cục, chất lượng ảnh tư liệu, chuyển động Ken Burns/zoom, đồ hoạ bản đồ/timeline/chữ
+2. nhip: tốc độ kể, khoảng lặng chết, chuyển cảnh, độ đa dạng cảnh
+3. chu_caption: kích thước, độ dễ đọc, có che mặt/che chi tiết không, lỗi dấu tiếng Việt, karaoke
+4. am_thanh: giọng đọc, nhạc nền (to/nhỏ), hiệu ứng, độ cân bằng mix
+5. ke_chuyen: độ rõ ràng, hấp dẫn, cảm xúc, có bị khô khan/sách giáo khoa không
+6. chuyen_nghiep: cảm giác tổng thể so với phim tài liệu thật trên truyền hình
+Cuối cùng:
+- uu_diem: 3 điểm mạnh CỤ THỂ (nêu giây trong clip, ví dụ "giây 6-9")
+- nhuoc_diem: 3 điểm yếu CỤ THỂ (nêu giây trong clip)
+- loi_nghiem_trong: các lỗi mà khán giả sẽ bỏ xem ngay (nếu có), mức độ chặn 1-5
+- goi_y: 5 gợi ý sửa ưu tiên, mỗi gợi ý nêu rõ sửa CÁI GÌ trong cảnh nào
+- cam_xuc: một câu mô tả cảm giác của khán giả YouTube lần đầu xem đoạn này.
+CHỈ đánh giá dựa trên những gì THỰC SỰ THẤY/NGHE trong clip, không suy diễn, không bịa. Trả lời bằng tiếng Việt, đúng định dạng JSON như sau:
+{"hinh_anh":8,"nhip":7,"chu_caption":6,"am_thanh":8,"ke_chuyen":7,"chuyen_nghiep":7,"uu_diem":["..."],"nhuoc_diem":["..."],"loi_nghiem_trong":[{"loi":"...","muc_do":3}],"goi_y":["..."],"cam_xuc":"..."}

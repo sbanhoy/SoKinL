@@ -1,0 +1,232 @@
+#!/usr/bin/env bash
+# cc-task — worker Command Code (CLI headless) cho task trong .agents/tasks/.
+# Route model theo .agents/config/cc-routing.json (role= hoặc model= trong meta).
+#
+#   cc-task run .agents/tasks/<id>.md [--role R] [--model M] [--max-turns N] [--dry]
+#   cc-task models            # in bảng model đã cấu hình (score, giá)
+#   cc-task status            # run gần nhất + tiền đã tiêu hôm nay
+#   cc-task cost              # tổng chi phí theo ngày từ cc-usage.csv
+#
+# Kết quả: .agents/runs/<task>__<ts>/{RESULT.md,meta.json,prompt.md}
+# Chi phí:  .agents/state/cc-usage.csv  (1 dòng/run)
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+exec python3 - "$ROOT" "$@" <<'PY'
+import datetime, json, os, re, subprocess, sys, time
+
+root = sys.argv[1]
+argv = sys.argv[2:]
+cmd = argv[0] if argv else "run"
+args = argv[1:]
+
+routing = json.load(open(os.path.join(root, ".agents/config/cc-routing.json"), encoding="utf-8"))
+MODELS, ROLES, DEFAULT = routing["models"], routing["roles"], routing["default"]
+USAGE = os.path.join(root, ".agents/state/cc-usage.csv")
+
+def opt(name, default=None):
+    if name in args:
+        return args[args.index(name) + 1]
+    return default
+
+def has(flag):
+    return flag in args
+
+def peak_now():
+    now = datetime.datetime.now()
+    return now.weekday() < 5 and ((8 <= now.hour < 11) or (13 <= now.hour < 17))
+
+def price_of(mid):
+    m = MODELS.get(mid, {})
+    p = m.get("peak_price") if peak_now() and m.get("peak_price") else m.get("price", [0, 0, 0])
+    return p
+
+def cost_of(mid, usage):
+    pin, pout, pcr = price_of(mid)
+    return round((usage.get("inputTokens", 0) * pin + usage.get("outputTokens", 0) * pout +
+                  usage.get("cacheReadTokens", 0) * pcr) / 1e6, 4)
+
+def parse_meta(path):
+    txt = open(path, encoding="utf-8").read()
+    m = re.search(r"<!--\s*meta(.*?)-->", txt, re.S)
+    meta, qc = {}, []
+    if m:
+        for line in m.group(1).splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            k, v = k.strip(), v.strip()
+            if k == "qc":
+                qc.append(v)
+            elif v:
+                meta[k] = v
+    body = re.sub(r"<!--\s*meta.*?-->", "", txt, flags=re.S).strip()
+    return meta, qc, body
+
+def pick_model(meta, role_opt, model_opt):
+    if model_opt:
+        return model_opt, "cli"
+    if meta.get("model"):
+        return meta["model"], "meta"
+    role = role_opt or meta.get("role")
+    if role and role in ROLES:
+        return ROLES[role][0], "role:%s" % role
+    return DEFAULT, "default"
+
+def do_run(task_path):
+    if not os.path.exists(task_path):
+        sys.exit("cc-task: khong thay task %s" % task_path)
+    task_path = os.path.abspath(task_path)
+    meta, qc, body = parse_meta(task_path)
+    model, why = pick_model(meta, opt("--role"), opt("--model"))
+    max_turns = opt("--max-turns", "60")
+    timeout_s = int(float(meta.get("timeout_min", "20")) * 60)
+    # worker chạy headless, không có người bấm approve -> luôn yolo (DSH verify lại bằng qc + review)
+    mode = meta.get("mode", "yolo")
+    mode_flag = "--plan" if mode == "plan" else "--yolo"
+    scopes = [l.split("=", 1)[1].strip() for l in open(task_path, encoding="utf-8")
+              if re.match(r"^\s*write_scope=", l)] or [meta.get("write_scope", "(khong khai bao)")]
+
+    prompt = (
+        "Bạn là worker trong workspace `%s`. Thực hiện task dưới đây, tự chạy lệnh để kiểm chứng.\n\n"
+        "RÀNG BUỘC CỨNG:\n"
+        "- Chỉ ghi file trong write_scope: %s — ghi ngoài phạm vi = FAIL.\n"
+        "- CẤM sửa AGENTS.md / COORDINATION.md / tầng đóng băng ~/.claude/skills/** / sokinl-ai/** (trừ khi nằm trong write_scope).\n"
+        "- Tự chạy các lệnh kiểm tra (qc) bên dưới, sửa đến khi pass.\n"
+        "- Tiếng Việt đúng dấu. Không bịa số liệu/giá/giải thưởng.\n"
+        "- Kết thúc bằng 1 khối `## RESULT` ≤ 25 dòng: đã làm gì, file nào, qc pass/fail, còn thiếu gì.\n\n"
+        "LỆNH QC:\n%s\n\n"
+        "===== TASK =====\n%s\n"
+    ) % (root, ", ".join(scopes), "\n".join("- " + q for q in qc) or "- (không có)", body)
+
+    stash = os.path.join(root, ".agents/state/.cc-prompt.md")
+    open(stash, "w", encoding="utf-8").write(prompt)
+    stamp = time.strftime("%Y%m%d-%H%M%S")
+    run_id = "%s__%s" % (os.path.splitext(os.path.basename(task_path))[0], stamp)
+    run_dir = os.path.join(root, ".agents/runs", run_id)
+    os.makedirs(run_dir, exist_ok=True)
+    open(os.path.join(run_dir, "prompt.md"), "w", encoding="utf-8").write(prompt)
+    if has("--dry"):
+        print("DRY model=%s (%s) run=%s\n--- prompt ---\n%s" % (model, why, run_id, prompt[:1200]))
+        return
+
+    cli = ["cmd", "-p", prompt, "-m", model, "--no-session", "--output-format", "json",
+           "--max-turns", str(max_turns), "--tools-all"]
+    if mode_flag:
+        cli.append(mode_flag)
+    # CLI v1.88.2 crash "Unhandled Promise Rejection" khi truyền --effort (2026-10-30)
+    # => bỏ flag, effort giữ mặc định CLI; bật lại khi CLI fix.
+    # if meta.get("effort"):
+    #     cli += ["--effort", meta["effort"]]
+    t0 = time.time()
+    status = "ok"
+    try:
+        p = subprocess.run(cli, cwd=root, capture_output=True, text=True, timeout=timeout_s)
+        out, err, rc = p.stdout, p.stderr, p.returncode
+    except subprocess.TimeoutExpired as e:
+        tb = lambda x: x.decode("utf-8", "ignore") if isinstance(x, (bytes, bytearray)) else (x or "")
+        out, err, rc = tb(e.stdout), tb(e.stderr) + "\nTIMEOUT sau %ds" % timeout_s, 124
+        status = "timeout"
+    dur = int(time.time() - t0)
+
+    final, usage, turns, stop = "", {}, 0, ""
+    for line in out.splitlines():
+        line = line.strip()
+        if not line.startswith("{"):
+            continue
+        try:
+            ev = json.loads(line)
+        except Exception:
+            continue
+        if ev.get("type") == "result":
+            final = ev.get("finalText") or ""
+            usage = ev.get("usage") or {}
+            stop = ev.get("stopReason") or ""
+        elif ev.get("type") == "event":
+            e = ev.get("event", {})
+            if e.get("type") == "turn_end":
+                turns = e.get("turnNumber", turns)
+                usage = e.get("usage") or usage
+    if rc != 0 and status == "ok":
+        status = "exit%d" % rc
+
+    qc_res = []
+    for q in qc:
+        r = subprocess.run(["bash", "-lc", q], cwd=root, capture_output=True, text=True, timeout=600)
+        qc_res.append((q, r.returncode == 0))
+    qc_txt = "PASS" if qc and all(x[1] for x in qc_res) else ("FAIL" if qc else "none")
+    cost = cost_of(model, usage)
+
+    head = ("# RESULT — %s\n\n- model: `%s` (%s)\n- status: %s · turns=%d · stop=%s · %ds\n"
+            "- token: in %s · cacheRead %s · out %s · cost ≈ $%.4f\n- qc: **%s**\n") % (
+        run_id, model, why, status, turns, stop, dur,
+        usage.get("inputTokens", 0), usage.get("cacheReadTokens", 0), usage.get("outputTokens", 0), cost, qc_txt)
+    qc_lines = "\n".join("- %s `%s`" % ("PASS" if ok else "FAIL", q) for q, ok in qc_res)
+    report = head + ("\n## QC\n%s\n" % (qc_lines or "- (none)")) + "\n## Worker report\n" + (final or "(không có finalText)") + \
+             ("\n\n## stderr\n```\n%s\n```\n" % err.strip()[-2000:] if err.strip() else "")
+    open(os.path.join(run_dir, "RESULT.md"), "w", encoding="utf-8").write(report)
+    json.dump({"run": run_id, "task": task_path, "model": model, "why": why, "status": status,
+               "turns": turns, "stop": stop, "duration_s": dur, "qc": qc_txt,
+               "usage": usage, "cost_usd": cost, "scopes": scopes},
+              open(os.path.join(run_dir, "meta.json"), "w", encoding="utf-8"), indent=2)
+
+    new = not os.path.exists(USAGE)
+    with open(USAGE, "a", encoding="utf-8") as f:
+        if new:
+            f.write("ts,run,model,role,input,cacheRead,output,cost_usd,status,qc,duration_s\n")
+        f.write("%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s\n" % (
+            datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"), run_id, model, why,
+            usage.get("inputTokens", 0), usage.get("cacheReadTokens", 0), usage.get("outputTokens", 0),
+            cost, status, qc_txt, dur))
+    print("cc-task %s | model=%s (%s) | turns=%d | qc=%s | cost=$%.4f | %ds | %s" % (
+        run_id, model, why, turns, qc_txt, cost, dur, os.path.relpath(os.path.join(run_dir, "RESULT.md"), root)))
+    if status != "ok" or qc_txt == "FAIL":
+        sys.exit(2)
+
+def do_models():
+    print("%-32s %6s %6s %-9s %-9s %s" % ("model", "score", "ctx", "in/out", "cacheRd", "role"))
+    role_of = {m: ",".join(r for r, ms in ROLES.items() if ms and ms[0] == m) for m in MODELS}
+    for mid, m in sorted(MODELS.items(), key=lambda kv: -(kv[1].get("score") or 0)):
+        p = m.get("price", [0, 0, 0])
+        print("%-32s %6s %6s %-9s %-9s %s" % (mid, m.get("score") or "-", m.get("ctx", 0),
+              "%.2f/%.2f" % (p[0], p[1]), "%.4f" % p[2], role_of.get(mid, "")))
+
+def do_status():
+    if not os.path.exists(USAGE):
+        print("chua co run nao"); return
+    lines = open(USAGE, encoding="utf-8").read().splitlines()
+    today = datetime.date.today().isoformat()
+    day = [l.split(",") for l in lines[1:] if l.startswith(today)]
+    total = sum(float(x[7]) for x in day if len(x) > 7)
+    print("hom nay: %d run, $%.2f credit, cap 5h=$20 tuan=$50 thang=$100" % (len(day), total))
+    for x in lines[-4:]:
+        print("  ", x)
+
+def do_cost():
+    if not os.path.exists(USAGE):
+        print("chua co run nao"); return
+    agg = {}
+    for l in open(USAGE, encoding="utf-8").read().splitlines()[1:]:
+        x = l.split(",")
+        if len(x) > 7:
+            d = x[0][:10]
+            agg[d] = agg.get(d, 0) + float(x[7])
+    for d in sorted(agg):
+        print("%s  $%.2f" % (d, agg[d]))
+    print("TONG $%.2f" % sum(agg.values()))
+
+if cmd == "run":
+    task = next((a for a in args if a.endswith(".md")), None)
+    if not task:
+        sys.exit("cc-task run <task.md> [--role R] [--model M] [--dry]")
+    do_run(task)
+elif cmd == "models":
+    do_models()
+elif cmd == "status":
+    do_status()
+elif cmd == "cost":
+    do_cost()
+else:
+    print(__doc__ or "cc-task run|models|status|cost")
+PY

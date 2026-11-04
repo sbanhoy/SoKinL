@@ -1,0 +1,14 @@
+{
+  "name": "sokinl-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SoKinL AI — một app local để dựng cả video bán nông sản (farm market) và tech brief từ hai skill SoKinL AI: quản lý project, chạy pipeline, review gates, render, đóng gói.",
+  "scripts": {
+    "start": "node app/server.mjs",
+    "dev": "node --watch app/server.mjs",
+    "preflight": "node app/preflight.mjs",
+    "test": "node app/tools/self-test-kits.mjs && node app/tools/test-pipeline-upgrade.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

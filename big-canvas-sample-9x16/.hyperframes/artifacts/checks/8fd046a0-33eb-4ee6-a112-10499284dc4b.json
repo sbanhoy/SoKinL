@@ -1,0 +1,646 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 12,
+    "findings": [
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 5.583,
+        "selector": "#world > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 351.65,
+          "top": 953,
+          "right": 728.34,
+          "bottom": 1060.1,
+          "width": 376.69,
+          "height": 107.1
+        },
+        "containerSelector": "div.pen-art > img:nth-of-type(1)",
+        "text": "Một video AI",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.22,
+        "lifetime": {
+          "start": 0,
+          "end": 100.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 351.65,
+          "y": 953,
+          "width": 376.69,
+          "height": 107.1
+        },
+        "firstSeen": 5.583,
+        "lastSeen": 94.917,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          5.583,
+          94.917
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 72.583,
+        "selector": "#world > div:nth-of-type(8) > div:nth-of-type(2) > span:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 325.47,
+          "top": 713,
+          "right": 608.53,
+          "bottom": 832,
+          "width": 283.06,
+          "height": 119
+        },
+        "containerSelector": "div.pen-art > img:nth-of-type(1)",
+        "text": "Kiểm tra",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.3,
+        "lifetime": {
+          "start": 0,
+          "end": 100.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 325.47,
+          "y": 713,
+          "width": 283.06,
+          "height": 119
+        },
+        "firstSeen": 72.583,
+        "lastSeen": 72.583,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          72.583
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 94.917,
+        "selector": "#world > div:nth-of-type(5) > div:nth-of-type(2) > span:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 287.43,
+          "top": 909.09,
+          "right": 468.93,
+          "bottom": 973.28,
+          "width": 181.49,
+          "height": 64.19
+        },
+        "containerSelector": "div.sticky.left",
+        "text": "Giọng đọc",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.56,
+        "lifetime": {
+          "start": 0,
+          "end": 100.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 287.43,
+          "y": 909.09,
+          "width": 181.49,
+          "height": 64.19
+        },
+        "firstSeen": 94.917,
+        "lastSeen": 94.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          94.917
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 94.917,
+        "selector": "#world > div:nth-of-type(5) > div:nth-of-type(4) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 301.36,
+          "top": 977.05,
+          "right": 455.01,
+          "bottom": 1008.34,
+          "width": 153.66,
+          "height": 31.28
+        },
+        "containerSelector": "div.sticky.left",
+        "text": "một lần cho cả bài",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.56,
+        "lifetime": {
+          "start": 0,
+          "end": 100.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 301.36,
+          "y": 977.05,
+          "width": 153.66,
+          "height": 31.28
+        },
+        "firstSeen": 94.917,
+        "lastSeen": 94.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          94.917
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 94.917,
+        "selector": "#world > div:nth-of-type(5) > div:nth-of-type(5) > div:nth-of-type(6) > span:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 259.52,
+          "top": 1106.51,
+          "right": 382.19,
+          "bottom": 1137.79,
+          "width": 122.67,
+          "height": 31.28
+        },
+        "containerSelector": "div.sticky.left",
+        "text": "Nghỉ đúng chỗ",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.22,
+        "lifetime": {
+          "start": 0,
+          "end": 100.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 259.52,
+          "y": 1106.51,
+          "width": 122.67,
+          "height": 31.28
+        },
+        "firstSeen": 94.917,
+        "lastSeen": 94.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          94.917
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 94.917,
+        "selector": "#world > div:nth-of-type(5) > div:nth-of-type(6) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 249.01,
+          "top": 1169.61,
+          "right": 507.35,
+          "bottom": 1211.15,
+          "width": 258.34,
+          "height": 41.53
+        },
+        "containerSelector": "div.sticky.left",
+        "text": "= giọng giữ người xem",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.56,
+        "lifetime": {
+          "start": 0,
+          "end": 100.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 249.01,
+          "y": 1169.61,
+          "width": 258.34,
+          "height": 41.53
+        },
+        "firstSeen": 94.917,
+        "lastSeen": 94.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          94.917
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 94.917,
+        "selector": "#world > div:nth-of-type(6) > div:nth-of-type(2) > span:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 617.75,
+          "top": 909.09,
+          "right": 785.87,
+          "bottom": 973.28,
+          "width": 168.13,
+          "height": 64.19
+        },
+        "containerSelector": "div.sticky.left",
+        "text": "Nhạc nền",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.67,
+        "lifetime": {
+          "start": 0,
+          "end": 100.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 617.75,
+          "y": 909.09,
+          "width": 168.13,
+          "height": 64.19
+        },
+        "firstSeen": 94.917,
+        "lastSeen": 94.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          94.917
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 94.917,
+        "selector": "#world > div:nth-of-type(6) > div:nth-of-type(4) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 627.6,
+          "top": 977.05,
+          "right": 776.03,
+          "bottom": 1008.34,
+          "width": 148.43,
+          "height": 31.28
+        },
+        "containerSelector": "div.sticky.left",
+        "text": "dưới giọng vài dB",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.67,
+        "lifetime": {
+          "start": 0,
+          "end": 100.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 627.6,
+          "y": 977.05,
+          "width": 148.43,
+          "height": 31.28
+        },
+        "firstSeen": 94.917,
+        "lastSeen": 94.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          94.917
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 94.917,
+        "selector": "#world > div:nth-of-type(6) > div:nth-of-type(5) > div:nth-of-type(2) > span:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 583.15,
+          "top": 1039.62,
+          "right": 654.53,
+          "bottom": 1070.91,
+          "width": 71.38,
+          "height": 31.28
+        },
+        "containerSelector": "div.sticky.left",
+        "text": "Nền nhỏ",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 100.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 583.15,
+          "y": 1039.62,
+          "width": 71.38,
+          "height": 31.28
+        },
+        "firstSeen": 94.917,
+        "lastSeen": 94.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          94.917
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 94.917,
+        "selector": "#world > div:nth-of-type(6) > div:nth-of-type(5) > div:nth-of-type(4) > span:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 583.15,
+          "top": 1073.07,
+          "right": 678.4,
+          "bottom": 1104.35,
+          "width": 95.25,
+          "height": 31.28
+        },
+        "containerSelector": "div.sticky.left",
+        "text": "Tiếng động",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 100.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 583.15,
+          "y": 1073.07,
+          "width": 95.25,
+          "height": 31.28
+        },
+        "firstSeen": 94.917,
+        "lastSeen": 94.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          94.917
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 94.917,
+        "selector": "#world > div:nth-of-type(6) > div:nth-of-type(5) > div:nth-of-type(6) > span:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 583.15,
+          "top": 1106.51,
+          "right": 655.41,
+          "bottom": 1137.79,
+          "width": 72.26,
+          "height": 31.28
+        },
+        "containerSelector": "div.sticky.left",
+        "text": "Giữ nhịp",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 100.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 583.15,
+          "y": 1106.51,
+          "width": 72.26,
+          "height": 31.28
+        },
+        "firstSeen": 94.917,
+        "lastSeen": 94.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          94.917
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 94.917,
+        "selector": "#world > div:nth-of-type(6) > div:nth-of-type(6) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 585.22,
+          "top": 1169.61,
+          "right": 818.41,
+          "bottom": 1211.15,
+          "width": 233.2,
+          "height": 41.53
+        },
+        "containerSelector": "div.sticky.left",
+        "text": "= nhịp thở của video",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.67,
+        "lifetime": {
+          "start": 0,
+          "end": 100.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 585.22,
+          "y": 1169.61,
+          "width": 233.2,
+          "height": 41.53
+        },
+        "firstSeen": 94.917,
+        "lastSeen": 94.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          94.917
+        ]
+      }
+    ],
+    "duration": 100.5,
+    "samples": [
+      5.583,
+      16.75,
+      27.917,
+      39.083,
+      50.25,
+      61.417,
+      72.583,
+      83.75,
+      94.917
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 12,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      5.583,
+      27.917,
+      50.25,
+      72.583,
+      94.917
+    ],
+    "checked": 78,
+    "passed": 78
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 5,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 4.87 s (16.27–21.14 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 16.275,
+        "seconds": 4.865,
+        "floorSeconds": 3,
+        "until": 21.14
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 5.20 s (28.86–34.06 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 28.858,
+        "seconds": 5.201,
+        "floorSeconds": 3,
+        "until": 34.059
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.52 s (41.95–45.47 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 41.945,
+        "seconds": 3.523,
+        "floorSeconds": 3,
+        "until": 45.468
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 4.53 s (66.27–70.80 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 66.273,
+        "seconds": 4.53,
+        "floorSeconds": 3,
+        "until": 70.803
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 4.03 s (91.27–95.30 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 91.272,
+        "seconds": 4.027,
+        "floorSeconds": 3,
+        "until": 95.299
+      }
+    ],
+    "enabled": true,
+    "step": 0.16799999999999926,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

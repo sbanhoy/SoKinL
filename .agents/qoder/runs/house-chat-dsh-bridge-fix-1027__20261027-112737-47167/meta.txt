@@ -1,0 +1,4 @@
+# run house-chat-dsh-bridge-fix-1027__20261027-112737-47167
+# task .agents/tasks/house-chat-dsh-bridge-fix-1027.md
+# model=DeepSeek-Flash effort=high max_turns=160 timeout=2400s risk=high approved_by=anh start=2026-10-27T11:27:37+0700
+# cmd: qodercli -p <prompt trong prompt.md> -o json --permission-mode auto --max-turns 160 -m DeepSeek-Flash --reasoning-effort high --no-session-persistence

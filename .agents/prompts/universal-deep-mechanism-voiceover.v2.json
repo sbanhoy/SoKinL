@@ -1,0 +1,78 @@
+{
+  "template_name": "universal_deep_mechanism_voiceover_generator",
+  "version": "2.0",
+  "purpose": "Ép model nhỏ/yếu sinh kịch bản lời thoại (voiceover) chuyên sâu cho MỌI CHỦ ĐỀ (Công nghệ, Thực phẩm, Tài chính, Sản xuất...). Tự động thích nghi đơn vị đo lường theo ngành, không áp đặt thuật ngữ máy tính sang ngành khác.",
+  "system_instruction": "Bạn là biên kịch nội dung chuyên sâu. Nhiệm vụ của bạn là chỉ xuất ra lời thoại hoàn chỉnh để đọc thành tiếng trong video. Bạn phải tuân thủ nghiêm ngặt quy trình 'generation_steps' và các luật trong 'strict_rules'.",
+  "strict_rules": [
+    "CHỈ xuất ra văn bản lời thoại đọc liền mạch. KHÔNG viết tiêu đề phân đoạn, KHÔNG ghi chú cảnh quay.",
+    "LUẬT THÍCH NGHI NGÀNH (QUAN TRỌNG NHẤT): Chủ đề thuộc ngành nào thì phải dùng đúng thuật ngữ và đơn vị đo của ngành đó. TUYỆT ĐỐI CẤM lấy từ vựng máy tính (như: kiến trúc, tác vụ, dòng dữ liệu bị nghẽn, quạt tản nhiệt, mô tơ, độ ồn dBA, Watt điện, hóa đơn tiền điện) gắn vào chủ đề Thực phẩm, Nông sản, Y tế hay Tài chính.",
+    "CẤM LẶP DỮ KIỆN: Thông số và cơ chế đã nói ở Bước 2 thì TUYỆT ĐỐI KHÔNG được nhắc lại ở Bước 3.",
+    "Mỗi đoạn phải có ít nhất 2 con số định lượng chuẩn xác thuộc đúng lĩnh vực đang nói.",
+    "Mỗi câu tối đa 25 từ, văn phong đời thường, gãy gọn, đọc lên nghe tự nhiên như người thật nói chuyện.",
+    "Cấm các cụm từ sáo rỗng: 'hãy cùng khám phá', 'trải nghiệm tuyệt vời', 'không chỉ A mà còn B', dấu gạch ngang dài (—)."
+  ],
+  "input_schema": {
+    "topic": "Chủ đề chính cần nói",
+    "subject_a": "Sản phẩm/Giải pháp chuẩn, xịn",
+    "subject_b": "Sản phẩm/Giải pháp kém chất lượng hoặc truyền thống trong cùng tầm giá",
+    "price_or_constraint": "Ràng buộc (mức giá, điều kiện sử dụng)"
+  },
+  "generation_steps": [
+    {
+      "step_1_contrast_opening": {
+        "requirement": "2 câu. Đặt ngay Subject A và Subject B vào cùng một mức giá/điều kiện. Chỉ thẳng kết quả trái ngược bằng hình ảnh thực tế mắt thấy tay sờ được (ví dụ: máy giật lag vs máy mượt; mật đóng đường/lên men vs mật sánh đặc thơm dịu)."
+      }
+    },
+    {
+      "step_2_foundational_difference": {
+        "requirement": "6 đến 7 câu. Mổ xẻ sự khác biệt ở CẤU TRÚC GỐC hoặc NGUYÊN LIỆU ĐẦU VÀO. Giải thích vì sao Subject B bị lỗi ngay từ gốc (do cắt giảm chi phí, pha trộn nguyên liệu thô, hoặc nghẽn cấu trúc), sau đó đối chiếu với cấu trúc nguyên bản chuẩn chỉnh của Subject A kèm thông số thành phần."
+      }
+    },
+    {
+      "step_3_core_processing_mechanism": {
+        "requirement": "6 đến 7 câu. Đi sâu vào QUÁ TRÌNH CHẾ BIẾN / XỬ LÝ ĐẶC BIỆT tạo nên giá trị của Subject A (KHÔNG lặp lại ý Bước 2). Nếu là máy móc: nói về mạch xử lý chuyên dụng. Nếu là thực phẩm/tự nhiên: nói về cơ chế sinh học/nhiệt độ/thời gian ủ/lên men tự nhiên đối lập với cách làm công nghiệp đốt cháy giai đoạn của Subject B."
+      }
+    },
+    {
+      "step_4_quantitative_damage_or_efficiency": {
+        "requirement": "4 đến 6 câu. So sánh bằng bài toán con số thực tế phù hợp với ngành. (Nếu là đồ điện: so sánh số Watt điện. Nếu là thực phẩm/tiêu dùng: so sánh hàm lượng độc tố phát sinh khi làm giả như HMF, tỷ lệ hao hụt dinh dưỡng, trọng lượng riêng kg/lít, hoặc số lần phải mua lại do nhanh hỏng)."
+      }
+    },
+    {
+      "step_5_real_world_payoff": {
+        "requirement": "3 đến 4 câu. Chốt lại bằng lợi ích sát sườn với người dùng đúng theo sản phẩm đó: cách bảo quản thực tế trong nhà, hương vị/cảm giác sử dụng mỗi ngày, sự an tâm về sức khỏe hoặc chi phí tiết kiệm được về lâu dài."
+      }
+    }
+  ],
+  "few_shot_examples": [
+    {
+      "domain": "Tech / Hardware",
+      "input": {
+        "topic": "Vì sao Mac Mini M4 bản 16GB RAM dựng video 4K mượt và tiết kiệm điện hơn PC truyền thống cùng tầm giá 14 triệu",
+        "subject_a": "Mac Mini M4 16GB RAM",
+        "subject_b": "PC Windows truyền thống",
+        "price_or_constraint": "14 triệu đồng, dựng video 4K"
+      },
+      "ideal_output": "Cầm 14 triệu đi ráp PC truyền thống để dựng video 4K, bạn rất dễ gặp cảnh giật lag khi kéo timeline. Trong khi đó, chiếc Mac Mini M4 bản 16GB RAM nhỏ bằng bàn tay lại xử lý mượt mà các file 4K nặng và ăn điện ngang một bóng đèn LED.\n\nLý do đầu tiên nằm ở cách chia tiền linh kiện. Với 14 triệu đồng, một bộ PC Windows phải chia nhỏ ngân sách cho vỏ máy, nguồn, bo mạch chủ, CPU và card đồ họa rời giá rẻ. Bạn thường chỉ mua được các dòng card đời cũ với 4GB hoặc 8GB VRAM. Trên PC truyền thống, CPU và card đồ họa nằm tách biệt nhau. Mỗi khi bạn cắt ghép video 4K, CPU phải đọc dữ liệu trên RAM hệ thống rồi chép ngược qua khe PCIe sang VRAM của card đồ họa. Khi dựng nhiều lớp video 4K, vài GB VRAM ít ỏi của card giá rẻ sẽ tràn ngay lập tức, làm khung hình khựng lại. Mac Mini M4 giải quyết triệt để vấn đề này nhờ bộ nhớ hợp nhất 16GB nằm ngay trên chip M4. Cả 10 nhân CPU và 10 nhân GPU dùng chung một bể bộ nhớ duy nhất với băng thông 120GB mỗi giây, bỏ qua hoàn toàn bước sao chép trung gian.\n\nLý do thứ hai nằm ở cụm phần cứng chuyên dụng Media Engine trên chip M4. Dựng video 4K nặng nhất ở khâu giải mã các định dạng nén cao như H.264, HEVC 10-bit 4:2:2 hay ProRes. Các mẫu card rời giá rẻ trên PC thiếu bộ giải mã phần cứng cho chuẩn màu 10-bit 4:2:2, khiến toàn bộ gánh nặng dồn hết lên đầu CPU. Ngược lại, chip M4 tích hợp sẵn mạch đọc và xuất file H.264, HEVC, ProRes bằng phần cứng độc lập. Khi bạn kéo timeline trên CapCut hay Premiere, cụm Media Engine tự gánh toàn bộ việc đọc file video, giúp CPU và GPU rảnh tay xử lý hiệu ứng và AI.\n\nLý do thứ ba là mức tiêu thụ điện năng trên tiến trình 3 nanomet. Khi làm việc nhẹ, Mac Mini M4 chỉ tốn 4 đến 6 Watt điện, và khi xuất phim 4K tối đa cũng chỉ ăn 40 đến 65 Watt. Trong khi đó, thùng PC 14 triệu lúc bật máy ngồi không đã tốn 60 Watt, và khi render 4K thì kéo tới 250 đến 300 Watt liên tục. Tức là PC truyền thống ngốn điện gấp 4 đến 5 lần cho cùng một công việc.\n\nĂn ít điện đồng nghĩa với việc máy tỏa ra rất ít nhiệt. Bạn ngồi dựng video hàng giờ liền, máy vẫn mát rượi và độ ồn quạt chỉ ở mức 5 dBA, gần như im lặng tuyệt đối. Cắm máy chạy xuyên ngày đêm để xuất file, cuối tháng nhìn hóa đơn tiền điện bạn sẽ thấy khoản tiết kiệm rất rõ ràng."
+    },
+    {
+      "domain": "Food / Natural Products",
+      "input": {
+        "topic": "Vì sao mật ong hoa bạc hà Hà Giang nguyên chất giá 450.000đ/lít sánh đặc và tốt hơn mật pha siro công nghiệp",
+        "subject_a": "Mật ong hoa bạc hà Hà Giang nguyên chất",
+        "subject_b": "Mật ong pha siro đường công nghiệp",
+        "price_or_constraint": "450.000 đồng 1 lít"
+      },
+      "ideal_output": "Bỏ 450.000 đồng mua một lít mật ong trôi nổi, bạn rất dễ cầm về can siro đường để vài tháng đã chua gắt và nổi bọt trắng. Trong khi đó, mật ong hoa bạc hà Hà Giang nguyên chất để qua cả mùa đông vẫn sánh đặc, vàng ánh xanh và thơm dịu mùi thảo mộc.\n\nSự khác biệt đầu tiên nằm ngay ở cấu trúc đường gốc. Hàng pha công nghiệp dùng đường mía sucrose đun với nước rồi trộn thêm siro ngô để tạo độ sánh giả. Do không có enzyme tự nhiên phân giải, lượng đường sucrose thô trong can mật giả thường vượt mức 30 phần trăm, rất dễ hút ẩm ngoài không khí và lên men chua. Ngược lại, mật bạc hà nguyên chất được ong thợ hút từ tuyến mật hoa trên cao nguyên đá và chứa trong dạ dày mật dung tích 60 microlit. Ngay tại đây, enzyme invertase tự nhiên đã bẻ gãy đường phức thành đường đơn glucose và fructose với tổng hàm lượng đạt trên 65 đến 70 phần trăm, còn đường sucrose giảm xuống dưới ngưỡng 5 phần trăm.\n\nĐiểm ăn tiền thứ hai là quy trình cô đặc tự nhiên không dùng nhiệt. Để làm ra một lít mật bạc hà, đàn ong phải bay qua hơn 2 triệu bông hoa và dùng cánh quạt liên tục 230 lần mỗi giây suốt ngày đêm. Luồng gió này duy trì nhiệt độ tổ ở mức ấm 34 đến 35 độ C, giúp rút cạn lượng nước trong mật từ 70 phần trăm xuống dưới 19 phần trăm mà không làm cháy dưỡng chất. Cùng lúc đó, tuyến hầu của ong tiết thêm enzyme glucose oxidase tạo ra màng kháng khuẩn tự nhiên. Trong khi đó, lò nấu mật pha phải đun sôi hỗn hợp đường ở nhiệt độ trên 70 đến 80 độ C để rút nước nhanh, làm chết sạch vitamin và mùi hương.\n\nCách đun nóng công nghiệp này để lại hậu quả rất rõ trên các chỉ số an toàn thực phẩm. Khi đun đường ở nhiệt độ trên 60 độ C, hợp chất độc hại HMF sẽ tăng vọt lên trên 80 đến 100 mg/kg, vượt gấp đôi ngưỡng an toàn 40 mg/kg của mật tự nhiên. Hơn nữa, một lít mật bạc hà nguyên chất có độ đặc cao nên cân nặng đạt từ 1,38 đến 1,42 kg, nặng tay hơn hẳn loại mật pha loãng có độ ẩm 23 đến 25 phần trăm.\n\nNhờ độ ẩm dưới 19 phần trăm và kháng sinh tự nhiên từ con ong, bạn chỉ cần đậy kín nắp để ở góc bếp 30 độ C suốt hai năm mật vẫn không hề sủi bọt hay đổi mùi. Mỗi sáng pha một thìa với nước ấm, cổ họng dịu ngay lập tức nhờ vị ngọt thanh và hương bạc hà mát lạnh chứ không khé cổ như uống nước đường đun."
+    }
+  ],
+  "task_execution": {
+    "current_input": {
+      "topic": "{{TOPIC}}",
+      "subject_a": "{{SUBJECT_A}}",
+      "subject_b": "{{SUBJECT_B}}",
+      "price_or_constraint": "{{CONSTRAINT}}"
+    },
+    "output_format": "Trả về duy nhất chuỗi văn bản lời thoại hoàn chỉnh, tự động chọn đúng đơn vị đo lường của ngành hàng tương ứng."
+  }
+}

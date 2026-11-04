@@ -1,0 +1,39 @@
+{
+  "scenes": [
+    { "id": "s01-cover", "type": "cover", "issue": "SỐ #01", "version": "9 NGUỒN",
+      "title": "9 KHO NHẠC", "subtitle": "SFX cho video ngắn!",
+      "at": { "logo": "chín", "title": "kho", "subtitle": "video" }, "universe": "night" },
+    { "id": "s02-stats", "type": "stats", "kicker": "TỔNG CỘNG", "title": "9 NGUỒN",
+      "stats": [
+        { "value": 5, "label": "KHO NHẠC NỀN", "at": "năm" },
+        { "value": 4, "label": "KHO SFX", "at": "bốn" } ], "universe": "cyan" },
+    { "id": "s03-music", "type": "power", "kicker": "Siêu năng lực #01", "title": "KHO NHẠC",
+      "at": { "title": "kho" },
+      "card": { "kind": "list", "items": [
+        { "text": "Pixabay", "at": "pixabay" },
+        { "text": "YouTube Audio Library", "at": "youtube" },
+        { "text": "Mixkit", "at": "mixkit" },
+        { "text": "Jamendo", "at": "jamendo" },
+        { "text": "Bensound", "at": "bensound" } ] }, "universe": "sun" },
+    { "id": "s04-sfx", "type": "power", "kicker": "Siêu năng lực #02", "title": "KHO SFX",
+      "at": { "title": "kho" },
+      "card": { "kind": "list", "items": [
+        { "text": "Mixkit SFX", "at": "mixkit" },
+        { "text": "BigSoundBank", "at": "bigsoundbank" },
+        { "text": "99Sounds", "at": "99sounds" },
+        { "text": "Freesound", "at": "freesound" } ] }, "universe": "punk" },
+    { "id": "s05-statement", "type": "statement", "text": "HẾT MÒ!",
+      "sub": "Đọc giấy phép từng bài trước khi xuất", "at": "hết", "universe": "red" },
+    { "id": "s06-check", "type": "power", "kicker": "TRƯỚC KHI XUẤT", "title": "GIẤY PHÉP",
+      "at": { "title": "phép" },
+      "card": { "kind": "stamp", "title": "Mỗi nơi một kiểu",
+        "lines": [
+          { "text": "Đọc điều kiện từng trang", "at": "điều" },
+          { "text": "Ghi credit nếu cần", "at": "credit" },
+          { "text": "Quảng cáo trả phí: xem lại", "at": "quảng" } ],
+        "stamp": "KIỂM TRA!", "at": "kiểm" }, "universe": "cyan" },
+    { "id": "s07-outro", "type": "outro", "line": "LƯU LẠI ĐỂ DÙNG",
+      "continued": "Ebook tổng hợp ở bài viết của team",
+      "at": { "line": "lưu" }, "universe": "night" }
+  ]
+}

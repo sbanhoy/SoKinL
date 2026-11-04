@@ -1,0 +1,11 @@
+{
+  "title": "AgentVid intro (sample)",
+  "source": "agentvid-v3/README.md",
+  "voice": { "style": "Energetic, upbeat tech product launch announcer. Confident, warm, crisp diction, smiling voice.", "outroStyle": "Calm, warm and intimate, a quiet hopeful promise." },
+  "align": "auto",
+  "scenes": [
+    { "id": "s01-cover", "lines": [{ "text": "Meet AgentVid." }, { "text": "Describe the video you want." }] },
+    { "id": "s02-agent", "lines": [{ "text": "An AI agent cuts, captions and renders it for you." }] },
+    { "id": "s03-outro", "outro": true, "lines": [{ "text": "AgentVid. Coming soon." }] }
+  ]
+}

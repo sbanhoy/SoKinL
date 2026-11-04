@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>mapvideo</title>
+<link href="maplibre-gl.css" rel="stylesheet">
+<link href="manrope.css" rel="stylesheet">
+<script src="maplibre-gl.js"></script>
+<script src="presets/style-dark.js"></script>
+<script src="data.js"></script>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:720px;height:1280px;overflow:hidden;background:#07080a;
+    font-family:'Manrope',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  #map{position:absolute;inset:0}
+  #scrim{position:absolute;inset:0;pointer-events:none;background:
+    linear-gradient(180deg, rgba(5,7,9,.92) 0%, rgba(5,7,9,.58) 21%, rgba(5,7,9,0) 39%),
+    linear-gradient(0deg, rgba(5,7,9,.90) 0%, rgba(5,7,9,.38) 14%, rgba(5,7,9,0) 27%)}
+  #vig{position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(115% 70% at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,.62) 100%)}
+  #grain{position:absolute;inset:0;pointer-events:none;opacity:.075;mix-blend-mode:overlay}
+  /* ---- hook ---- */
+  #hook{position:absolute;inset:0;overflow:hidden;background:#0a0b0d}
+  #hookimg{position:absolute;inset:-4%;background-size:cover;background-position:center;
+    transform-origin:52% 46%}
+  #hookshade{position:absolute;inset:0;background:
+    linear-gradient(180deg, rgba(4,5,7,.72) 0%, rgba(4,5,7,.10) 34%, rgba(4,5,7,.55) 78%, rgba(4,5,7,.92) 100%)}
+  #photocap{position:absolute;left:48px;bottom:300px;font-weight:800;font-size:19px;color:#fff;
+    letter-spacing:.2px;text-shadow:0 2px 12px rgba(0,0,0,.95);background:rgba(6,8,11,.6);
+    border-left:3px solid #b7ff3b;padding:7px 14px;border-radius:4px}
+  #disc{position:absolute;left:0;right:0;top:34px;text-align:center;
+    font-weight:800;font-size:12px;letter-spacing:2.6px;color:rgba(255,255,255,.74)}
+  /* ---- text ---- */
+  #title{position:absolute;left:48px;top:104px;width:610px;pointer-events:none}
+  #kicker{font-weight:800;font-size:14px;letter-spacing:3.6px;color:#9aabbd;margin-bottom:12px}
+  #t1,#t2{font-weight:800;font-size:64px;line-height:.94;letter-spacing:-1.8px;
+    text-shadow:0 2px 10px rgba(0,0,0,.95), 0 10px 42px rgba(0,0,0,.85)}
+  #t1{color:#fff} #t2{color:#b7ff3b;margin-top:5px}
+  /* ---- hud ---- */
+  #hud{position:absolute;left:48px;bottom:238px;pointer-events:none}
+  #hudrow{display:flex;align-items:baseline;gap:14px}
+  #hga{font-weight:800;font-size:30px;color:#b7ff3b;letter-spacing:-.6px}
+  #hga small{font-size:15px;letter-spacing:1.6px;color:#8798ab;margin-left:3px}
+  #hsep{width:34px;height:2px;background:rgba(255,255,255,.20);transform:translateY(-6px)}
+  #hkm{font-weight:800;font-size:30px;color:#fff;letter-spacing:-.6px}
+  #hmin{font-weight:800;font-size:15px;letter-spacing:1.8px;color:#8798ab}
+  #credit{position:absolute;right:20px;bottom:252px;font-size:11px;letter-spacing:.4px;color:rgba(255,255,255,.34)}
+  #fade{position:absolute;inset:0;background:#07080a;pointer-events:none}
+  .sl{position:absolute;transform:translate(-50%,-50%);pointer-events:none;
+    font-weight:800;font-size:19px;letter-spacing:.2px;color:#f2ffe4;
+    background:rgba(6,8,11,.93);border:1.4px solid rgba(183,255,59,.62);border-radius:9px;
+    text-shadow:0 1px 6px rgba(0,0,0,.9);box-shadow:0 3px 14px rgba(0,0,0,.55);
+    padding:7px 14px;white-space:nowrap;opacity:0}
+</style></head>
+<body>
+<div id="map"></div>
+<div id="scrim"></div><div id="vig"></div>
+<svg id="grain" width="720" height="1280"><filter id="n">
+  <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+  <feColorMatrix type="saturate" values="0"/></filter>
+  <rect width="100%" height="100%" filter="url(#n)"/></svg>
+<div id="hook"><div id="hookimg"></div><div id="hookshade"></div><div id="disc"></div><div id="photocap"></div></div>
+<div id="title"><div id="kicker"></div><div id="t1"></div><div id="t2"></div></div>
+<div id="hud"><div id="hudrow">
+  <div id="hga"></div><div id="hsep"></div><div id="hkm"></div><div id="hmin"></div>
+</div></div>
+<div id="credit"></div>
+<div id="fade"></div>
+<script>
+const CFG = window.__CFG, D = window.__DATA;
+const LINE = D.line, ST = D.stations, TOTAL = D.km;
+const DUR = CFG.duration, TK = CFG.travel, MIN = CFG.minutes;
+const C = { neon:'#b7ff3b', dim:'#2b3644' };
+
+document.getElementById('kicker').textContent = CFG.title.kicker;
+document.getElementById('t1').textContent = CFG.title.line1;
+document.getElementById('t2').textContent = CFG.title.line2;
+document.getElementById('disc').textContent = CFG.hook.disclosure || '';
+document.getElementById('credit').textContent = CFG.credit;
+const PHOTOS = (CFG.photos && CFG.photos.length) ? CFG.photos : (CFG.hook.image ? [{image:CFG.hook.image,cap:'',disclosure:CFG.hook.disclosure}] : []);
+if(CFG.hook.disclosure) document.getElementById('disc').textContent = CFG.hook.disclosure;
+const hImg = document.getElementById('hookimg');
+if(PHOTOS[0]) hImg.style.backgroundImage = `url(${PHOTOS[0].image})`;
+
+const map = new maplibregl.Map({
+  container:'map', style:window.__STYLE, center:[105.79,20.99], zoom:CFG.zoomStart,
+  attributionControl:false, interactive:false, fadeDuration:0, pitch:0, bearing:0
+});
+const hav=(a,b)=>Math.hypot((b[0]-a[0])*Math.cos(a[1]*Math.PI/180), b[1]-a[1])*111.32;
+const CUM=[0]; for(let i=1;i<LINE.length;i++) CUM.push(CUM[i-1]+hav(LINE[i-1],LINE[i]));
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};
+
+function slice(km){
+  if(km<=0) return [LINE[0],LINE[1]];
+  const out=[];
+  for(let i=0;i<LINE.length;i++){
+    if(CUM[i]<=km){ out.push(LINE[i]); continue; }
+    const a=LINE[i-1], b=LINE[i], seg=CUM[i]-CUM[i-1], f=seg>0?(km-CUM[i-1])/seg:0;
+    out.push([a[0]+(b[0]-a[0])*f, a[1]+(b[1]-a[1])*f]); break;
+  }
+  return out.length>1?out:[LINE[0],LINE[1]];
+}
+const at=km=>{const s=slice(km);return s[s.length-1];};
+
+let ready=false; const labels=[]; let FIT=null;
+map.on('load',()=>{
+  map.addSource('full',{type:'geojson',data:{type:'Feature',geometry:{type:'LineString',coordinates:LINE}}});
+  map.addSource('done',{type:'geojson',data:{type:'Feature',geometry:{type:'LineString',coordinates:LINE.slice(0,2)}}});
+  map.addSource('head',{type:'geojson',data:{type:'Feature',geometry:{type:'Point',coordinates:LINE[0]}}});
+  map.addSource('st',{type:'geojson',data:{type:'FeatureCollection',features:ST.map((s,i)=>({
+    type:'Feature',properties:{i},geometry:{type:'Point',coordinates:s.coord}}))}});
+  map.addLayer({id:'l-full',type:'line',source:'full',paint:{'line-color':'#3d4b5c','line-width':6,'line-opacity':1}});
+  map.addLayer({id:'l-glow',type:'line',source:'done',paint:{'line-color':C.neon,'line-width':26,'line-blur':28,'line-opacity':.24}});
+  map.addLayer({id:'l-glow2',type:'line',source:'done',paint:{'line-color':C.neon,'line-width':15,'line-blur':12,'line-opacity':.52}});
+  map.addLayer({id:'l-core',type:'line',source:'done',paint:{'line-color':C.neon,'line-width':5.2}});
+  map.addLayer({id:'l-core2',type:'line',source:'done',paint:{'line-color':'#f2ffd6','line-width':1.8}});
+  map.addLayer({id:'s-dot',type:'circle',source:'st',paint:{
+    'circle-radius':6.5,'circle-color':'#0b0d10','circle-stroke-width':2.4,'circle-stroke-color':'#7f8ea3'}});
+  map.addLayer({id:'h-glow',type:'circle',source:'head',paint:{'circle-radius':20,'circle-color':C.neon,'circle-blur':1,'circle-opacity':.42}});
+  map.addLayer({id:'h-dot',type:'circle',source:'head',paint:{'circle-radius':6.5,'circle-color':'#f6ffe4','circle-stroke-width':2.4,'circle-stroke-color':C.neon}});
+  FIT = map.cameraForBounds(
+    [[Math.min(...LINE.map(p=>p[0])), Math.min(...LINE.map(p=>p[1]))],
+     [Math.max(...LINE.map(p=>p[0])), Math.max(...LINE.map(p=>p[1]))]],
+    { padding: { top: 300, bottom: 380, left: 90, right: 90 } });
+  window.__FIT = FIT;
+  ST.forEach(s=>{const d=document.createElement('div');d.className='sl';d.textContent=s.name;document.body.appendChild(d);labels.push(d);});
+  ready=true; map.once('idle',()=>{document.title='READY';});
+});
+
+window.renderAt = async (t)=>{
+  if(!ready) throw new Error('chưa load');
+  const HS = CFG.hook.seconds, fadeEnd = HS + 1.1;
+  const travel = smooth((t-TK.start)/(TK.end-TK.start));
+  const km = TOTAL*travel, head = at(km);
+  const out = smooth((t-TK.end)/3.2);
+  const inz = smooth((t-fadeEnd)/1.8);
+  const zBase = CFG.zoomStart + (CFG.zoomFollow-CFG.zoomStart)*inz;
+  const zoom = FIT ? zBase*(1-out) + FIT.zoom*out : zBase - CFG.zoomOut*out;
+  const center = (FIT && out>0)
+    ? [head[0]+(FIT.center.lng-head[0])*out, head[1]+(FIT.center.lat-head[1])*out]
+    : head;
+  map.jumpTo({center, zoom, bearing:0, pitch:0});
+  map.getSource('done').setData({type:'Feature',geometry:{type:'LineString',coordinates:slice(km)}});
+  map.getSource('head').setData({type:'Feature',geometry:{type:'Point',coordinates:head}});
+
+  if(ST.length){
+    const passed = ST.filter(s=>s.km<=km).length-1;
+    map.setPaintProperty('s-dot','circle-color',['case',['<=',['get','i'],passed],C.neon,'#0b0d10']);
+    map.setPaintProperty('s-dot','circle-stroke-color',['case',['<=',['get','i'],passed],'#0b0d10','#7f8ea3']);
+  }
+
+  // HUD kiểu Reelcrew: GA 4/8 · 4,4 KM · ≈ 8 PHÚT — số ga khớp với tên ga đang hiện trên tiêu đề
+  const upIdx = ST.length ? ST.findIndex(s=>s.km > km+0.02) : -1;
+  const shown = upIdx < 0 ? ST.length : upIdx + 1;
+  const hgaEl = document.getElementById('hga');
+  hgaEl.innerHTML = ST.length ? `${shown}<small>/${ST.length} GA</small>` : '';
+  document.getElementById('hsep').style.display = ST.length ? '' : 'none';
+  document.getElementById('hkm').textContent = km.toFixed(1).replace('.',',')+' KM';
+  const hminEl = document.getElementById('hmin');
+  hminEl.style.display = (CFG.hudMinutes === false) ? 'none' : '';
+  hminEl.textContent = '≈ '+Math.round(MIN*(km/TOTAL))+' PHÚT';
+
+  // nhãn ga — tránh chồng nhau
+  const c = map.getCenter(); const placed = [];
+  ST.forEach((s,i)=>{
+    const p = map.project(s.coord);
+    const dkm = hav([c.lng,c.lat], s.coord);
+    let o = clamp(1-(dkm-0.5)/0.85, 0, 1);
+    if(t < fadeEnd) o = 0;
+    if(t > TK.end+0.5 && (i === ST.length-1 || i === 0)) o = 1;
+    if(s.km>km+0.05) o *= 0.62;
+    const el = labels[i];
+    const clash = placed.some(q => Math.abs(q.x-p.x) < 190 && Math.abs(q.y-p.y) < 52);
+    if(s.km < km-0.02 && !(t > TK.end+0.5)) o = 0;      // ga đã qua: ẩn, tránh lệch với tiêu đề
+    const thinOut = (map.getZoom() < 12.9 && i % 2 === 1 && i !== 0 && i !== ST.length-1);
+    if(o<0.02 || clash || thinOut || p.x<86 || p.x>634 || p.y<130 || p.y>1120){ el.style.opacity=0; return; }
+    placed.push({x:p.x,y:p.y});
+    el.style.opacity = o.toFixed(3);
+    el.style.left = p.x+'px';
+    el.style.top = (p.y-32)+'px';
+  });
+
+  // hook ảnh + tan vào map
+  const hookOp = 1 - clamp((t-HS)/1.1,0,1);
+  const hk = document.getElementById('hook');
+  hk.style.opacity = hookOp.toFixed(3);
+  if(PHOTOS.length){
+    const per = HS/Math.max(PHOTOS.length,1);
+    const pi = clamp(Math.floor(t/per), 0, PHOTOS.length-1);
+    if(pi !== window.__pi){ window.__pi = pi; hImg.style.backgroundImage = `url(${PHOTOS[pi].image})`; }
+    const local = (t - pi*per)/per;
+    hImg.style.transform = `scale(${(1.03+0.09*clamp(local,0,1)).toFixed(4)})`;
+    const capEl = document.getElementById('photocap');
+    capEl.textContent = PHOTOS[pi].cap || '';
+    capEl.style.opacity = (hookOp * clamp(local*3,0,1)).toFixed(3);
+  }
+
+  // tiêu đề
+  const a1 = clamp((t-0.55)/0.85,0,1);
+  let up = ST.find(s=>s.km > km+0.02) || ST[ST.length-1];
+  const flash = clamp(1-Math.abs(km-up.km)/0.22,0,1);
+  const t1=document.getElementById('t1'), t2=document.getElementById('t2');
+  if(t < fadeEnd+0.4){ t1.textContent=CFG.title.line1; t2.textContent=CFG.title.line2; }
+  else if(t > TK.end+0.4){ t1.textContent=CFG.title.line1; t2.textContent=CFG.title.line2; }
+  else if(up===ST[ST.length-1]){ t1.textContent=up.name.toUpperCase(); t2.textContent='ĐIỂM ĐẾN'; }
+  else { t1.textContent=up.name.toUpperCase(); t2.textContent=CFG.title.line2; }
+  t1.style.opacity=(1-0.5*flash).toFixed(3);
+  t1.style.transform=`translateY(${(-6*flash).toFixed(1)}px)`;
+  const el=document.getElementById('title');
+  el.style.opacity=a1;
+  el.style.transform=`translateY(${(1-a1)*16}px)`;
+  document.getElementById('hud').style.opacity = clamp((t-fadeEnd)/0.7,0,1);
+  document.getElementById('credit').style.opacity = clamp((t-fadeEnd)/0.7,0,1).toFixed(3);
+  document.getElementById('fade').style.opacity = 1-clamp(t/0.5,0,1);
+
+  await Promise.race([
+    new Promise(res=>{ map.once('render',()=>requestAnimationFrame(res)); }),
+    new Promise(res=>setTimeout(res,80)),
+  ]);
+  return true;
+};
+</script></body></html>

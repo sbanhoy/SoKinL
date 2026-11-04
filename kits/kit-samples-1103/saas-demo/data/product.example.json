@@ -1,0 +1,35 @@
+{
+  "name": "Nếp Studio",
+  "category": "SAAS DEMO",
+  "style": "studio-dark",
+  "tagline": "Tự Động Hóa Video Ngắn Cho Creator",
+  "headline": "Biến Ý Tưởng Thành Video Triệu View",
+  "voice": false,
+  "music": "audio/music/raw-minimal.mp3",
+  "features": [
+    {
+      "id": "feat-1",
+      "title": "Smart Script Engine",
+      "desc": "Tự động phân tích và tạo nhịp chuyển động 5 màn"
+    },
+    {
+      "id": "feat-2",
+      "title": "Multi-Aspect Export",
+      "desc": "Xuất đồng thời 9:16 dọc và 16:9 ngang từ 1 kịch bản"
+    },
+    {
+      "id": "feat-3",
+      "title": "Auto CSS 3D Motion",
+      "desc": "Chuyển động mượt mà không cần render Three.js nặng nề"
+    }
+  ],
+  "proof": {
+    "metric": "+320%",
+    "label": "Tăng trưởng tương tác",
+    "quote": "Tiết kiệm 85% thời gian sản xuất video mỗi tuần."
+  },
+  "cta": {
+    "label": "Trải nghiệm miễn phí",
+    "url": "nepstudio.ai"
+  }
+}

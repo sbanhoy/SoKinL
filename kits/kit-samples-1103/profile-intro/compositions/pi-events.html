@@ -1,0 +1,84 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        /* Scene 5 (0.5 s title + 0.5 s per event, 1–9 events): a title beat, then one full-bleed event photo per
+           beat, wiped in from the right, with a role badge (HOST / SPEAKER / PANEL / ON AIR), name and date. */
+        #pi-events { position: absolute; inset: 0; overflow: hidden; background: var(--bg); color: var(--fg); }
+        #pi-events .intro { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 140px; }
+        #pi-events .intro .big { font-family: var(--sans); font-weight: 900; font-size: 260px; line-height: 0.9; letter-spacing: -0.05em; white-space: nowrap; }
+        #pi-events .intro .big i { font-style: normal; color: var(--accent-text); }
+        #pi-events .intro .sub { margin-top: 36px; font-family: var(--mono); font-size: 32px; letter-spacing: 0.3em; color: var(--accent-hi); white-space: nowrap; }
+        /* over photographs the text stays light on a dark shade in every style */
+        #pi-events .ev { position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 0 0 100%); color: var(--photo-fg); background: #000; }
+        #pi-events .ev img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        #pi-events .ev .shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(var(--photo-shade), 0.94) 0%, rgba(var(--photo-shade), 0.55) 34%, rgba(var(--photo-shade), 0) 62%); }
+        #pi-events .ev .info { position: absolute; left: 120px; right: 120px; bottom: 120px; }
+        #pi-events .ev .role { display: inline-flex; align-items: center; gap: 12px; padding: 12px 24px; font-family: var(--mono); font-weight: 700; font-size: 28px; letter-spacing: 0.24em; }
+        #pi-events .ev .role.host { background: var(--accent); color: var(--on-accent); }
+        #pi-events .ev .role.speaker, #pi-events .ev .role.panel { background: #f4f2ec; color: #0a1422; }
+        #pi-events .ev .role.on-air { background: #e8484f; color: #fff; }
+        #pi-events .ev .role b { display: block; width: 14px; height: 14px; border-radius: 50%; background: currentColor; }
+        #pi-events .ev .name { margin-top: 22px; font-family: var(--sans); font-weight: 900; font-size: 128px; line-height: 1.05; letter-spacing: -0.04em; white-space: nowrap; }
+        #pi-events .ev .meta { margin-top: 20px; font-family: var(--mono); font-size: 28px; letter-spacing: 0.12em; white-space: nowrap; }
+        #pi-events .ev .count { position: absolute; right: 120px; top: 130px; font-family: var(--sans); font-weight: 900; font-size: 96px; line-height: 1; }
+        #pi-events .ev .count small { font-size: 40px; color: color-mix(in srgb, var(--accent) 65%, #ffffff); }
+      </style>
+
+      <div id="pi-events" data-composition-id="pi-events" data-width="1920" data-height="1080">
+        <div class="intro"><div class="big"><span class="big-text"></span><i>.</i></div><div class="sub"></div></div>
+      </div>
+
+      <script>
+        (() => {
+          const root = document.getElementById("pi-events");
+          const q = (s) => root.querySelector(s);
+          const d = PI.profile().events || {};
+          const items = (d.items || []).slice(0, 9);
+          const ROLE = { host: "HOST", speaker: "SPEAKER", panel: "PANEL", "on-air": "ON AIR" };
+          q(".big-text").textContent = d.title || "ON STAGE";
+          q(".intro .sub").textContent = d.subtitle || "";
+          PI.fit(q(".intro .big"), { base: 260, maxWidth: 1640, texts: [`${d.title || "ON STAGE"}.`] });
+          PI.fit(q(".intro .sub"), { base: 32, min: 20, maxWidth: 1640, weight: 400, fontVar: "--mono" });
+
+          const total = String(items.length).padStart(2, "0");
+          const slides = items.map((it, i) => {
+            const ev = document.createElement("div");
+            ev.className = "ev";
+            ev.setAttribute("data-layout-allow-overflow", "");
+            ev.innerHTML = '<img alt="" /><div class="shade"></div><div class="count"></div><div class="info"><span class="role"><b></b><span class="role-text"></span></span><div class="name"></div><div class="meta"></div></div>';
+            const img = ev.querySelector("img");
+            img.src = it.photo || ""; img.alt = it.name || "";
+            if (it.focus) img.style.objectPosition = it.focus;
+            const role = ROLE[it.role] ? it.role : "speaker";
+            ev.querySelector(".role").classList.add(role);
+            ev.querySelector(".role-text").textContent = it.roleLabel || ROLE[role];
+            ev.querySelector(".name").textContent = it.name || "";
+            ev.querySelector(".meta").textContent = it.meta || "";
+            ev.querySelector(".count").innerHTML = `${String(i + 1).padStart(2, "0")}<small>/${total}</small>`;
+            root.appendChild(ev);
+            PI.fit(ev.querySelector(".name"), { base: 128, maxWidth: 1680 });
+            PI.fit(ev.querySelector(".meta"), { base: 28, min: 18, maxWidth: 1680, weight: 400, fontVar: "--mono" });
+            return ev;
+          });
+
+          const tl = gsap.timeline({ paused: true });
+          tl.fromTo(q(".intro .big"), { scale: 1.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "expo.out", transformOrigin: "0% 50%" }, 0);
+          tl.fromTo(q(".intro .sub"), { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.25, ease: "power3.out" }, 0.1);
+          slides.forEach((ev, i) => {
+            const t = 0.5 + i * 0.5;
+            tl.fromTo(ev, { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.14, ease: "power4.out" }, t - 0.04);
+            tl.fromTo(ev.querySelector("img"), { scale: 1.18, x: 40 }, { scale: 1.04, x: 0, duration: 0.7, ease: "power2.out" }, t - 0.04);
+            tl.fromTo(ev.querySelector(".role"), { scale: 0, rotation: -8 }, { scale: 1, rotation: 0, duration: 0.22, ease: "back.out(2.5)", transformOrigin: "0% 50%" }, t + 0.02);
+            tl.fromTo(ev.querySelector(".name"), { x: 160, opacity: 0 }, { x: 0, opacity: 1, duration: 0.25, ease: "expo.out" }, t + 0.04);
+            tl.fromTo(ev.querySelector(".meta"), { opacity: 0 }, { opacity: 1, duration: 0.15 }, t + 0.1);
+            tl.fromTo(ev.querySelector(".count"), { yPercent: -60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.2, ease: "power3.out" }, t + 0.02);
+          });
+          window.__timelines["pi-events"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

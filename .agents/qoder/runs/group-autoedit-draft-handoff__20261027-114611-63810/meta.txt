@@ -1,0 +1,4 @@
+# run group-autoedit-draft-handoff__20261027-114611-63810
+# task .agents/tasks/group-autoedit-draft-handoff.md
+# model=DeepSeek-Flash effort=high max_turns=160 timeout=2700s risk=normal approved_by=lead start=2026-10-27T11:46:11+0700
+# cmd: qodercli -p <prompt trong prompt.md> -o json --permission-mode auto --max-turns 160 -m DeepSeek-Flash --reasoning-effort high --no-session-persistence

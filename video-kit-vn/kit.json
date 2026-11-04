@@ -1,0 +1,410 @@
+{
+  "name": "Video Kit VN",
+  "version": "3.0.0",
+  "description": "Kit dựng video 9:16 từ FOOTAGE TỰ QUAY: bóc băng có mốc thời gian từng chữ, cắt bỏ đoạn nói vô nghĩa, phụ đề 3–4 chữ/cụm khớp tiếng, bum thông tin nổi ở lower-third, audio chuẩn -14 LUFS. Không cần biết code.",
+  "runtime": {
+    "entrypoint": "studio/run.py",
+    "pipeline": [
+      "studio/transcribe.py  — prepare_source() + transcribe_to_words() (whisper word_timestamps)",
+      "studio/captions.py    — align_srt_to_words() + clean_words() + chunk_words()",
+      "studio/content_plan.py— build_plan() + remap_plan_to_timeline() + detect_gaps()",
+      "studio/edl.py         — EDL cắt đoạn",
+      "studio/compose.py     — cut_segments(punch-in) + render_overlay() + compose(loudnorm 2 bước)",
+      "studio/overlay.py     — HTML overlay: caption cửa sổ + bum + watermark SoKinL AI",
+      "studio/bumps.py       — engine bum/animation",
+      "studio/capcut.py      — xuất draft CapCut"
+    ],
+    "edl": "studio/edl.py",
+    "capcut": "studio/capcut.py",
+    "renderer": "studio/overlay.py + studio/compose.py",
+    "selftest": "studio/selftest-src.sh",
+    "docs": [
+      "studio/PIPELINE-V3.md",
+      "studio/HUONG-DAN-QUAY.md"
+    ]
+  },
+  "resolution": {
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "fps": 30
+  },
+  "license": "MIT (Fonts under SIL OFL 1.1)",
+  "styles": [
+    {
+      "id": "bang-kem",
+      "name": "Bảng Kem",
+      "file": "styles/bang-kem.html",
+      "preview": "styles/preview/bang-kem.jpg",
+      "description": "Phong cách brutalist notion với nền kem ấm, card viền đen đậm, highlight vàng dạ quang và typography nổi bật.",
+      "colors": [
+        "#F7F4EB",
+        "#1A1A1A",
+        "#FFE853",
+        "#FFFFFF"
+      ]
+    },
+    {
+      "id": "studio-toi",
+      "name": "Studio Tối",
+      "file": "styles/studio-toi.html",
+      "preview": "styles/preview/studio-toi.jpg",
+      "description": "Phong cách công nghệ cao với nền đen sâu, điểm nhấn neon cyan, giao diện HUD thời gian và chỉ số tập trung.",
+      "colors": [
+        "#0A0D14",
+        "#00F0FF",
+        "#3B82F6",
+        "#FFFFFF"
+      ]
+    },
+    {
+      "id": "bao-giay",
+      "name": "Báo Giấy",
+      "file": "styles/bao-giay.html",
+      "preview": "styles/preview/bao-giay.jpg",
+      "description": "Phong cách tạp chí báo giấy editorial cổ điển hiện đại với nền giấy ngà, đường kẻ đôi mảnh, drop-cap và cột báo.",
+      "colors": [
+        "#FAF6ED",
+        "#24211E",
+        "#991B1B",
+        "#F2ECE0"
+      ]
+    },
+    {
+      "id": "avatar",
+      "name": "Avatar Faceless",
+      "file": "styles/avatar.html",
+      "preview": "styles/preview/avatar.jpg",
+      "description": "Phong cách video không lộ mặt (faceless) với hệ thống bento blocks hình học lớn, số liệu khổng lồ và badge trực quan.",
+      "colors": [
+        "#0F172A",
+        "#F97316",
+        "#8B5CF6",
+        "#FFFFFF"
+      ]
+    }
+  ],
+  "hooks": [
+    {
+      "id": "fan-out",
+      "name": "Thẻ Nan Quạt (Fan Out)",
+      "file": "hooks/fan-out.html",
+      "preview": "hooks/preview/fan-out.jpg",
+      "duration_sec": 2.5,
+      "description": "Nhiều thẻ bài xoè hình nan quạt từ tâm dạt sang hai bên mở ra câu hỏi chính."
+    },
+    {
+      "id": "giant-word",
+      "name": "Từ Khoá Khổng Lồ (Giant Word)",
+      "file": "hooks/giant-word.html",
+      "preview": "hooks/preview/giant-word.jpg",
+      "duration_sec": 2.0,
+      "description": "Từ khoá cảnh báo khổng lồ dội mạnh chiếm trọn màn hình với motion blur giả lập."
+    },
+    {
+      "id": "done-wall",
+      "name": "Checklist Xong (Done Wall)",
+      "file": "hooks/done-wall.html",
+      "preview": "hooks/preview/done-wall.jpg",
+      "duration_sec": 2.5,
+      "description": "Các đầu việc dập dấu DONE liên tiếp tạo cảm giác hiệu suất và hoàn thành đột phá."
+    },
+    {
+      "id": "profile-scroll",
+      "name": "Lướt Profile Triệu View (Profile Scroll)",
+      "file": "hooks/profile-scroll.html",
+      "preview": "hooks/preview/profile-scroll.jpg",
+      "duration_sec": 2.5,
+      "description": "Giao diện trang cá nhân cuộn vùn vụt rồi dừng khựng ở con số follower ấn tượng."
+    },
+    {
+      "id": "wall-to-one",
+      "name": "Thu Về Một (Wall to One)",
+      "file": "hooks/wall-to-one.html",
+      "preview": "hooks/preview/wall-to-one.jpg",
+      "duration_sec": 2.5,
+      "description": "Bức tường nhiều ô phức tạp co cụm và mờ đi, chỉ còn lại duy nhất một giải pháp cốt lõi."
+    },
+    {
+      "id": "sticker-stack",
+      "name": "Xếp Chồng Tem Nhãn (Sticker Stack)",
+      "file": "hooks/sticker-stack.html",
+      "preview": "hooks/preview/sticker-stack.jpg",
+      "duration_sec": 2.0,
+      "description": "Các nhãn dán tem cảnh báo, huy hiệu lần lượt rơi ập xuống chồng chéo lên nhau."
+    },
+    {
+      "id": "number-slam",
+      "name": "Dập Số Khổng Lồ (Number Slam)",
+      "file": "hooks/number-slam.html",
+      "preview": "hooks/preview/number-slam.jpg",
+      "duration_sec": 2.0,
+      "description": "Con số 0Đ hoặc 10X khổng lồ rơi từ trên trời dập uỳnh xuống kèm chấn động thị giác."
+    },
+    {
+      "id": "question-hold",
+      "name": "Dấu Hỏi Kích Thích Tò Mò (Question Hold)",
+      "file": "hooks/question-hold.html",
+      "preview": "hooks/preview/question-hold.jpg",
+      "duration_sec": 2.5,
+      "description": "Dấu hỏi chấm khổng lồ nhịp thở giữ chân người xem suy nghĩ trước câu hỏi then chốt."
+    }
+  ],
+  "titles": [
+    {
+      "id": "pop-bounce",
+      "name": "Pop Nảy Bật",
+      "file": "titles/pop-bounce.html",
+      "preview": "titles/preview/pop-bounce.jpg",
+      "duration_sec": 1.5,
+      "sfx": "pop-bounce.wav",
+      "group": "pop",
+      "description": "Khối tiêu đề nảy bật từ tâm theo chuyển động lò xo đàn hồi."
+    },
+    {
+      "id": "pop-flash",
+      "name": "Pop Loé Sáng",
+      "file": "titles/pop-flash.html",
+      "preview": "titles/preview/pop-flash.jpg",
+      "duration_sec": 1.5,
+      "sfx": "pop-flash.wav",
+      "group": "pop",
+      "description": "Tiêu đề bật ra kèm ánh sáng loé flash nhẹ nhàng khai mở ý tưởng."
+    },
+    {
+      "id": "pop-bubble",
+      "name": "Pop Bong Bóng",
+      "file": "titles/pop-bubble.html",
+      "preview": "titles/preview/pop-bubble.jpg",
+      "duration_sec": 1.5,
+      "sfx": "pop-flashcard.mp3",
+      "group": "pop",
+      "description": "Viên thuốc pill tròn nở to vỡ ra tiêu đề xanh mướt mát mắt."
+    },
+    {
+      "id": "wipe-slide",
+      "name": "Quét Dải Màu Ngang",
+      "file": "titles/wipe-slide.html",
+      "preview": "titles/preview/wipe-slide.jpg",
+      "duration_sec": 1.8,
+      "sfx": "whoosh-fast.wav",
+      "group": "wipe",
+      "description": "Khối màu cam quét nhanh qua màn hình để lại dòng chữ phía sau."
+    },
+    {
+      "id": "wipe-diagonal",
+      "name": "Quét Cắt Chéo",
+      "file": "titles/wipe-diagonal.html",
+      "preview": "titles/preview/wipe-diagonal.jpg",
+      "duration_sec": 1.8,
+      "sfx": "whoosh-cut.wav",
+      "group": "wipe",
+      "description": "Góc cắt chéo 45 độ sắc lẹm mở ra tiêu đề tư duy đột phá."
+    },
+    {
+      "id": "wipe-curtain",
+      "name": "Quét Mở Rèm",
+      "file": "titles/wipe-curtain.html",
+      "preview": "titles/preview/wipe-curtain.jpg",
+      "duration_sec": 1.8,
+      "sfx": "page-flip.mp3",
+      "group": "wipe",
+      "description": "Mở rộng từ trục giữa sang hai bên như bức rèm chào đón cơ hội mới."
+    },
+    {
+      "id": "typewriter-classic",
+      "name": "Đánh Máy Cổ Điển",
+      "file": "titles/typewriter-classic.html",
+      "preview": "titles/preview/typewriter-classic.jpg",
+      "duration_sec": 2.0,
+      "sfx": "typewriter-key.wav",
+      "group": "typewriter",
+      "description": "Từng chữ gõ nhịp nhàng với con trỏ nhấp nháy trên nền tối."
+    },
+    {
+      "id": "typewriter-cursor",
+      "name": "Đánh Máy Con Trỏ Khối",
+      "file": "titles/typewriter-cursor.html",
+      "preview": "titles/preview/typewriter-cursor.jpg",
+      "duration_sec": 2.0,
+      "sfx": "chalk-writing.mp3",
+      "group": "typewriter",
+      "description": "Con trỏ khối xanh ngọc nhấp nháy nhịp nhàng nhấn mạnh sự học hỏi."
+    },
+    {
+      "id": "stamp-hard",
+      "name": "Đóng Dấu Đỏ Thẩm Quyền",
+      "file": "titles/stamp-hard.html",
+      "preview": "titles/preview/stamp-hard.jpg",
+      "duration_sec": 1.5,
+      "sfx": "stamp-impact.wav",
+      "group": "stamp",
+      "description": "Con dấu đỏ dập mạnh nghiêng 4 độ khẳng định tính xác thực."
+    },
+    {
+      "id": "stamp-double",
+      "name": "Đóng Dấu Kép",
+      "file": "titles/stamp-double.html",
+      "preview": "titles/preview/stamp-double.jpg",
+      "duration_sec": 1.8,
+      "sfx": "double-click.wav",
+      "group": "stamp",
+      "description": "Hai huy hiệu dập liên tiếp: ĐÃ DUYỆT và ÁP DỤNG NGAY."
+    },
+    {
+      "id": "glitch-cyber",
+      "name": "Nhiễu Sóng Cyber",
+      "file": "titles/glitch-cyber.html",
+      "preview": "titles/preview/glitch-cyber.jpg",
+      "duration_sec": 1.5,
+      "sfx": "glitch-buzz.wav",
+      "group": "glitch",
+      "description": "Hiệu ứng tách kênh màu RGB đỏ-xanh đậm chất cyberpunk công nghệ."
+    },
+    {
+      "id": "glitch-static",
+      "name": "Cảnh Báo Nhiễu Tĩnh",
+      "file": "titles/glitch-static.html",
+      "preview": "titles/preview/glitch-static.jpg",
+      "duration_sec": 1.5,
+      "sfx": "wrong-buzz.mp3",
+      "group": "glitch",
+      "description": "Khung đỏ rung lắc cảnh báo lỗi sai lầm chí mạng cần tránh."
+    },
+    {
+      "id": "split-horizontal",
+      "name": "Tách Ghép Ngang",
+      "file": "titles/split-horizontal.html",
+      "preview": "titles/preview/split-horizontal.jpg",
+      "duration_sec": 1.8,
+      "sfx": "slice-snap.wav",
+      "group": "split",
+      "description": "Dòng trên trượt từ trái, dòng dưới trượt từ phải ghép lại chính giữa."
+    },
+    {
+      "id": "split-vertical",
+      "name": "Tách Trục Dọc",
+      "file": "titles/split-vertical.html",
+      "preview": "titles/preview/split-vertical.jpg",
+      "duration_sec": 1.8,
+      "sfx": "whoosh-soft.wav",
+      "group": "split",
+      "description": "Tách đôi từ đường trung tâm bung lên trên và xuống dưới."
+    },
+    {
+      "id": "underline-draw",
+      "name": "Gạch Chân Bút Dạ (Marker)",
+      "file": "titles/underline-draw.html",
+      "preview": "titles/preview/underline-draw.jpg",
+      "duration_sec": 2.0,
+      "sfx": "marker-swipe.wav",
+      "group": "underline",
+      "description": "Nét vẽ bút dạ màu vàng nghệ vẽ uốn lượn dưới từ khoá quan trọng."
+    },
+    {
+      "id": "underline-glow",
+      "name": "Gạch Chân Phát Sáng",
+      "file": "titles/underline-glow.html",
+      "preview": "titles/preview/underline-glow.jpg",
+      "duration_sec": 2.0,
+      "sfx": "correct-ting.mp3",
+      "group": "underline",
+      "description": "Tia sáng xanh cyan chạy ngang để lại vệt gạch chân neon rực rỡ."
+    },
+    {
+      "id": "counter-number",
+      "name": "Bộ Đếm 100%",
+      "file": "titles/counter-number.html",
+      "preview": "titles/preview/counter-number.jpg",
+      "duration_sec": 2.0,
+      "sfx": "counter-tick.wav",
+      "group": "counter",
+      "description": "Chỉ số 100% màu xanh ngọc lục bảo dập mạnh với tick âm thanh chuẩn xác."
+    }
+  ],
+  "prompts": [
+    {
+      "id": "auto-cut",
+      "title": "Tự Động Cắt Thô (Auto-Cut)",
+      "file": "prompts/auto-cut.md",
+      "target_tool": "ChatGPT / Claude / Gemini / CapCut",
+      "description": "Lọc bỏ 40 phút ậm ừ, vấp thoại chỉ còn 6 phút tinh hoa xuất ra file EDL/JSON."
+    },
+    {
+      "id": "b-roll-match",
+      "title": "Khớp B-Roll Theo Nhịp Thoại",
+      "file": "prompts/b-roll-match.md",
+      "target_tool": "Midjourney / Flux / Pexels",
+      "description": "Cứ 3 giây đổi cảnh 1 lần với bảng prompt hình ảnh và từ khoá stock tương ứng."
+    },
+    {
+      "id": "caption-style",
+      "title": "Quy Chuẩn Phụ Đề Video Ngắn",
+      "file": "prompts/caption-style.md",
+      "target_tool": "CapCut / Premiere / Remotion",
+      "description": "3 phong cách phụ đề Karaoke, Hero-Word, Stack và safe zone 9:16 chuẩn xác."
+    },
+    {
+      "id": "folder-setup",
+      "title": "Quy Chuẩn Tổ Chức Thư Mục",
+      "file": "prompts/folder-setup.md",
+      "target_tool": "Workspace Model",
+      "description": "Setup thư mục chuẩn một lần dùng mãi mãi theo 5 phân khu khoa học."
+    }
+  ],
+  "updated": "2026-11-01",
+  "id": "footage-bum",
+  "bumps": {
+    "engine": "studio/bumps.py",
+    "types": [
+      "stamp",
+      "card",
+      "stat",
+      "chip",
+      "kinetic",
+      "arrow",
+      "progress"
+    ],
+    "anchors_px_1080x1920": {
+      "top": 300,
+      "mid": 1240,
+      "low": 1400
+    },
+    "rule": "Neo theo bbox mặt đo trên footage: mặt 28–63% chiều cao; bum không được che mặt.",
+    "animation": "Tính bằng JS trong window.__seek(t) — không dùng CSS keyframes (lệch khi render từng khung)."
+  },
+  "brand": {
+    "watermark": "SoKinL AI",
+    "asset": "sokinl-brand/assets/logo-mark.png",
+    "colors": {
+      "primary": "#52D6A4",
+      "secondary": "#264A40",
+      "accent": "#FFC21A"
+    },
+    "note": "Chỉ MỘT watermark. Nhãn kênh bịa đã bị cấm (bài học 2026-11-01)."
+  },
+  "audio": {
+    "target_lufs": -14.0,
+    "true_peak": -1.5,
+    "method": "measure → gain → re-measure để bù limiter"
+  },
+  "gates": {
+    "content_gap": "content_plan.detect_gaps(); run.py dừng trước khi render nếu còn gap (bỏ qua bằng --force)",
+    "kit_formation": {
+      "G0_slot": ".agents/state/kit-roadmap.md #27",
+      "G1_research": "sokinl-ai/docs/research/KIT-footage-bum-2026-11-01.md",
+      "G2_split": "mục 'Luật tách' trong file research",
+      "G3_evidence": "out/footage-bum/qc.json + master.mp4"
+    }
+  },
+  "sample": {
+    "project": "du-an-01",
+    "out": "out/du-an-01-final/master.mp4",
+    "duration_s": 57.37,
+    "captions_chunks": 41,
+    "avg_words_per_chunk": 3.44,
+    "bumps": 11,
+    "lufs": -14.2,
+    "true_peak": -1.4
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "hook",
+      "bg": "assets/media/chom-chom-1-card.jpg",
+      "lines": [
+        {
+          "text": "Chôm chôm vườn Quảng Ngãi chỉ"
+        }
+      ],
+      "sub": "Từ nhà vườn"
+    },
+    {
+      "id": "s02",
+      "type": "label",
+      "top": "NHÀ VƯỜN",
+      "title": "Chôm chôm vườn Quảng Ngãi",
+      "bottom": "",
+      "stamp": "LÀM TAY"
+    },
+    {
+      "id": "s03",
+      "type": "photo",
+      "no": "01",
+      "photos": [
+        {
+          "src": "assets/media/chom-chom-1-full.jpg",
+          "ratio": "4:5"
+        }
+      ],
+      "tag": "Hôm nay",
+      "notes": ""
+    },
+    {
+      "id": "s04",
+      "type": "tips",
+      "title": "Cách dùng",
+      "card": {
+        "head": "Gọn và dễ",
+        "rows": [
+          {
+            "label": "",
+            "text": "video 30 giây"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s05",
+      "type": "offer",
+      "bg": "assets/media/chom-chom-1-card.jpg",
+      "price": "60.000",
+      "unit": "",
+      "per": "sản phẩm",
+      "stamp": "GIÁ THAM KHẢO",
+      "cta": "Nhắn nhà vườn"
+    }
+  ]
+}

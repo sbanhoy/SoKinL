@@ -1,0 +1,4 @@
+#!/bin/sh
+# Same x265 ABI shim as scripts-local/tools/bin/ffmpeg (see that file).
+HERE=$(cd "$(dirname "$0")/.." && pwd)
+DYLD_LIBRARY_PATH="$HERE/lib${DYLD_LIBRARY_PATH:+:$DYLD_LIBRARY_PATH}" exec /opt/homebrew/bin/ffprobe "$@"

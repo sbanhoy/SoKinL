@@ -1,0 +1,136 @@
+{
+  "title": "Prompt, RAG, fine-tune hay agent: chọn cách nào để AI hiểu dữ liệu công ty?",
+  "source": "Ví dụ minh hoạ (tự viết, không trích nguyên văn). Định nghĩa theo tài liệu phổ biến của các nhà cung cấp mô hình; trước khi đăng, ghi nguồn và ngày đọc vào data/facts.md.",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Hải Đăng",
+    "tempo": 1
+  },
+  "align": "auto",
+  "scenes": [
+    {
+      "id": "s01-stack",
+      "lines": [
+        {
+          "text": "Prompt, RAG, fine-tune, agent: bốn thứ, rất dễ chọn nhầm."
+        }
+      ]
+    },
+    {
+      "id": "s02-prompt",
+      "lines": [
+        {
+          "text": "Prompt là dán thông tin vào câu hỏi, để mô hình đọc rồi trả lời."
+        },
+        {
+          "text": "Nhanh để thử, nhưng bị giới hạn bởi độ dài ngữ cảnh."
+        }
+      ]
+    },
+    {
+      "id": "s03-rag",
+      "lines": [
+        {
+          "text": "RAG là tìm đoạn liên quan trong kho tài liệu,"
+        },
+        {
+          "text": "rồi đưa cho mô hình, tài liệu đổi thì cập nhật kho."
+        }
+      ]
+    },
+    {
+      "id": "s04-finetune",
+      "lines": [
+        {
+          "text": "Fine-tune là cho mô hình học thêm từ các ví dụ của bạn."
+        },
+        {
+          "text": "Hợp để đổi giọng và định dạng."
+        },
+        {
+          "text": "Muốn nhớ tài liệu thì thường RAG hợp hơn."
+        }
+      ]
+    },
+    {
+      "id": "s05-agent",
+      "lines": [
+        {
+          "text": "Agent là mô hình tự làm nhiều bước."
+        },
+        {
+          "text": "Nó gọi công cụ, xem kết quả, rồi làm tiếp."
+        },
+        {
+          "text": "Linh hoạt hơn, nhưng khó kiểm soát hơn."
+        }
+      ]
+    },
+    {
+      "id": "s06-pick",
+      "lines": [
+        {
+          "text": "Chọn nhanh nhé."
+        },
+        {
+          "text": "Dữ liệu ngắn: prompt."
+        },
+        {
+          "text": "Tài liệu nhiều, hay đổi: RAG."
+        },
+        {
+          "text": "Cần giọng riêng: fine-tune."
+        },
+        {
+          "text": "Còn agent?"
+        }
+      ]
+    },
+    {
+      "id": "s07-focus",
+      "lines": [
+        {
+          "text": "Agent chỉ khi việc cần nhiều bước."
+        },
+        {
+          "text": "Gọi công cụ, đọc kết quả, quyết định bước tiếp."
+        },
+        {
+          "text": "Cần kiểm tra kết quả từng bước."
+        }
+      ]
+    },
+    {
+      "id": "s08-rule",
+      "lines": [
+        {
+          "text": "Bắt đầu từ prompt."
+        },
+        {
+          "text": "Thiếu dữ liệu thì thêm RAG."
+        },
+        {
+          "text": "Agent: khi một lần hỏi không đủ."
+        }
+      ]
+    },
+    {
+      "id": "s09-teaser",
+      "lines": [
+        {
+          "text": "Tập sau: dựng thử một agent nhỏ."
+        }
+      ]
+    },
+    {
+      "id": "s10-outro",
+      "outro": true,
+      "lines": [
+        {
+          "text": "Bạn đang chọn cách nào? Kể mình nghe nhé."
+        }
+      ]
+    }
+  ],
+  "language": "vi"
+}

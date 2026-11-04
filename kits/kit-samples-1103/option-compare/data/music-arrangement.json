@@ -1,0 +1,21 @@
+{
+ "source": "assets/audio/music/bgm-raw.mp3",
+ "output": "assets/audio/music/bgm.flac",
+ "bpm": 116,
+ "beat0": 0,
+ "crossfade": 0.025,
+ "fadeOut": {
+  "beat": 44,
+  "seconds": 2.8
+ },
+ "segments": [
+  {
+   "to": [
+    0,
+    50
+   ],
+   "from": 0,
+   "role": "straight copy of steady groove 116 BPM under the whole video"
+  }
+ ]
+}

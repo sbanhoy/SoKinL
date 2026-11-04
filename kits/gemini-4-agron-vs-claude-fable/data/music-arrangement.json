@@ -1,0 +1,14 @@
+{
+  "synth": true,
+  "bpm": 96,
+  "beat0": 0,
+  "dropScene": "s06",
+  "dropBeat": 64,
+  "output": "assets/audio/music/bgm-raw.wav",
+  "beats": "assets/audio/music/beats.json",
+  "segments": [],
+  "fadeOut": {
+    "beat": 80,
+    "seconds": 2.5
+  }
+}

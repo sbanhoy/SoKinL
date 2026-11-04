@@ -1,0 +1,19 @@
+1
+00:00:00,250 --> 00:00:03,110
+Bận đi làm? Thử lộ trình 90 ngày.
+
+2
+00:00:03,200 --> 00:00:08,980
+Ngày 30, luyện phản xạ câu hỏi cơ bản: chào hỏi, giới thiệu và trả lời ngắn.
+
+3
+00:00:10,200 --> 00:00:16,180
+Ngày 60, tập hội thoại công việc: trình bày việc đang làm, hỏi và xác nhận thông tin.
+
+4
+00:00:17,200 --> 00:00:22,880
+Ngày 90, thử thuyết trình hai phút về chủ đề quen thuộc, ghi hình rồi tự xem lại.
+
+5
+00:00:24,300 --> 00:00:28,540
+Tiến độ tùy nhịp luyện tập. Lưu lộ trình và bắt đầu từ mốc đầu tiên.

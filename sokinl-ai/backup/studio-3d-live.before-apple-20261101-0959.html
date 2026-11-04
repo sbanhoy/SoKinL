@@ -1,0 +1,2856 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SoKinL studio — Dựng video 8 kiểu, miễn phí, ngay trên máy bạn</title>
+<style>
+/* ============================================================================
+   STUDIO V2 · 3D LIVE TIME EDITION
+   Kế thừa 5 nguyên tắc cốt lõi của anh Long từ studio-v2.html:
+   1) Màn đầu là lưới 8 khung video mẫu — chữ chỉ là nhãn, hình là 3D thời gian thực
+   2) Chọn kiểu là đổi da (Theme Morph) + ĐỔI BỐ CỤC riêng của từng kiểu
+   3) Thao tác: chạm / kéo xoay 3D / chip gợi ý + ô chat "Làm cho tôi video..."
+   4) Riêng tư: "Máy này thôi" bật mặc định + Chế độ che khi demo
+   5) Nâng cấp 3D Live Time:
+      - 8 sân khấu 3D Procedural chạy thời gian thực 60fps ($0 API)
+      - 3 chế độ xem màn đầu: Dải 3D (Rail) · Vòng xoay 3D 360° (Ring) · Lưới 8 (Grid)
+      - Tương tác trực tiếp: Kéo chuột xoay 360°, lăn chuột zoom, bật/tắt "Xem dạng khung",
+        tách lớp 3D, đổi góc xem (Xoay quanh / Nhìn nghiêng / Từ dưới lên / Soi thật gần)
+      - Sửa chữ/chọn chip ở cột trái → vật thể & nhãn trong không gian 3D đổi ngay lập tức
+      - Thanh Timeline 60–90s theo chuẩn vàng (0–3s Hook 30% → Luận đề → Luận điểm → Phản biện → CTA)
+   ============================================================================ */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-ui);
+  -webkit-font-smoothing:antialiased;
+  overflow:hidden;
+  transition:background .32s cubic-bezier(.22,1,.36,1),color .32s cubic-bezier(.22,1,.36,1);
+}
+
+/* ---------------- 8 BỘ DA THEO KIỂU VIDEO ---------------- */
+body[data-type="english-learning"]{
+  --bg:#fbf8f1;--surface:#fffdf7;--surface2:#f4efe2;--ink:#17150f;--ink2:#3f392d;--muted:#8a7f6a;
+  --line:#e3d9c4;--accent:#52d6a4;--accent2:#1f4a3d;--on:#effaf5;--r:12px;
+  --sh:0 14px 34px rgba(70,58,32,.12);
+  --font-ui:"Avenir Next","Helvetica Neue",system-ui,sans-serif;--font-display:var(--font-ui);
+  --tex:repeating-linear-gradient(0deg,rgba(110,92,52,.045) 0 1px,transparent 1px 28px),
+        repeating-linear-gradient(90deg,rgba(110,92,52,.045) 0 1px,transparent 1px 28px);
+}
+body[data-type="farm"]{
+  --bg:#d8bf99;--surface:#f3e7cf;--surface2:#e6d4b3;--ink:#241b12;--ink2:#4b3b28;--muted:#7d6849;
+  --line:#b69b6f;--accent:#35592f;--accent2:#7a2f1d;--on:#f8f0dd;--r:4px;
+  --sh:0 16px 32px rgba(60,40,18,.22);
+  --font-ui:"Iowan Old Style",Georgia,serif;--font-display:var(--font-ui);
+  --tex:repeating-linear-gradient(115deg,rgba(90,60,25,.05) 0 2px,transparent 2px 8px),
+        repeating-linear-gradient(25deg,rgba(255,255,255,.09) 0 1px,transparent 1px 10px);
+}
+body[data-type="option-compare"]{
+  --bg:#090d10;--surface:#11181e;--surface2:#162028;--ink:#e9f1f4;--ink2:#b9c8d1;--muted:#7f929d;
+  --line:#22303a;--accent:#6fe3c1;--accent2:#6fe3c1;--on:#04120e;--r:3px;
+  --sh:0 0 0 1px #22303a,0 22px 46px rgba(0,0,0,.55);
+  --font-ui:"SF Mono",ui-monospace,Menlo,monospace;--font-display:var(--font-ui);
+  --tex:repeating-linear-gradient(0deg,rgba(111,227,193,.04) 0 1px,transparent 1px 3px);
+}
+body[data-type="product-promo"]{
+  --bg:#f5eff0;--surface:#fffbfb;--surface2:#f2e4e7;--ink:#1b1416;--ink2:#483135;--muted:#8f787d;
+  --line:#e4d3d6;--accent:#ff4d6d;--accent2:#1b1416;--on:#fff;--r:18px;
+  --sh:0 18px 40px rgba(130,45,65,.16);
+  --font-ui:"Avenir Next","Helvetica Neue",system-ui,sans-serif;
+  --font-display:"Avenir Next Condensed","Avenir Next",sans-serif;--tex:none;
+}
+body[data-type="tech"]{
+  --bg:#0a1419;--surface:#102027;--surface2:#152a33;--ink:#e6f3f2;--ink2:#b3cbcb;--muted:#7896a0;
+  --line:#1e3a42;--accent:#74e0c8;--accent2:#74e0c8;--on:#03211c;--r:4px;
+  --sh:0 0 0 1px #1e3a42,0 20px 44px rgba(0,0,0,.5);
+  --font-ui:"Avenir Next","Helvetica Neue",system-ui,sans-serif;--font-display:var(--font-ui);
+  --tex:repeating-linear-gradient(0deg,rgba(116,224,200,.045) 0 1px,transparent 1px 26px),
+        repeating-linear-gradient(90deg,rgba(116,224,200,.045) 0 1px,transparent 1px 26px);
+}
+body[data-type="comic"]{
+  --bg:#f7f2e7;--surface:#fffdf8;--surface2:#efe7d6;--ink:#14110e;--ink2:#3a332b;--muted:#7c7061;
+  --line:#14110e;--accent:#e5352b;--accent2:#14110e;--on:#fff;--r:2px;
+  --sh:5px 5px 0 #14110e;
+  --font-ui:"Avenir Next Condensed","Avenir Next",sans-serif;--font-display:var(--font-ui);--tex:none;
+}
+body[data-type="explainer"]{
+  --bg:#f7f3ea;--surface:#fffdf8;--surface2:#ede6d6;--ink:#26262a;--ink2:#4a4a52;--muted:#85837c;
+  --line:#ddd6c6;--accent:#4a6da8;--accent2:#26262a;--on:#fff;--r:5px;
+  --sh:0 12px 26px rgba(60,55,40,.10);
+  --font-ui:"Avenir Next",system-ui,sans-serif;--font-display:var(--font-ui);
+  --tex:repeating-linear-gradient(0deg,rgba(90,110,140,.08) 0 1px,transparent 1px 22px);
+}
+body[data-type="profile-intro"]{
+  --bg:#f2ede4;--surface:#fffcf5;--surface2:#e8e0d2;--ink:#101b2d;--ink2:#2f3f57;--muted:#7d8798;
+  --line:#ddd3c2;--accent:#b08a3e;--accent2:#101b2d;--on:#fff;--r:6px;
+  --sh:0 16px 34px rgba(40,40,60,.14);
+  --font-ui:"Iowan Old Style",Georgia,serif;--font-display:var(--font-ui);--tex:none;
+}
+
+/* ---------------- SHELL & HEADER ---------------- */
+.frame{height:100dvh;display:flex;flex-direction:column;position:relative}
+.frame::before{content:"";position:absolute;inset:0;background:var(--tex);pointer-events:none;z-index:0}
+header{
+  display:flex;align-items:center;gap:10px;padding:13px 36px;position:relative;z-index:10;
+  border-bottom:1px solid color-mix(in srgb,var(--line) 65%,transparent);
+  backdrop-filter:blur(10px);
+}
+.wordmark{font-family:var(--font-display);font-size:18px;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.wordmark span{color:var(--muted);font-weight:400}
+.tag-3d{
+  font-family:"SF Mono",ui-monospace,monospace;font-size:10px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;padding:3px 8px;border-radius:999px;
+  background:color-mix(in srgb,var(--accent) 22%,var(--surface));
+  color:var(--accent2);border:1px solid color-mix(in srgb,var(--accent2) 30%,transparent);
+}
+.grow{flex:1}
+.hdr-group{display:flex;align-items:center;gap:6px}
+.pill{
+  display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ink2);
+  border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--surface);
+}
+.pill b{font-weight:600}
+.live{
+  width:6px;height:6px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 26%,transparent);
+  animation:pulseLive 2s infinite ease-in-out;
+}
+@keyframes pulseLive{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:.7}}
+button.toggle{
+  border:1px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:999px;
+  padding:5px 11px;font-size:11.5px;font-family:inherit;cursor:pointer;
+  transition:all .18s cubic-bezier(.22,1,.36,1);display:inline-flex;align-items:center;gap:5px;
+}
+button.toggle:hover{border-color:var(--accent2);color:var(--ink)}
+button.toggle.on{background:var(--accent2);color:var(--on);border-color:var(--accent2)}
+.fps-pill{
+  font-family:"SF Mono",ui-monospace,monospace;font-size:10.5px;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:var(--surface);
+}
+.fps-pill b{color:var(--accent2)}
+
+main{flex:1;overflow:auto;position:relative;z-index:2;display:flex;flex-direction:column}
+.wrap{max-width:1280px;width:100%;margin:auto;padding:12px 36px 22px;display:flex;flex-direction:column;gap:14px}
+
+/* ---------------- MÀN 1: HEAD & FILTERS ---------------- */
+.head-row{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+h1.ask{font-family:var(--font-display);font-size:32px;line-height:1.08;letter-spacing:-.025em;font-weight:700}
+h1.ask em{font-style:normal;color:var(--accent2)}
+.sub-ask{font-size:13.5px;color:var(--ink2);margin-top:3px;line-height:1.45}
+.head-controls{display:flex;gap:8px;margin-left:auto;align-items:center;flex-wrap:wrap}
+.mode-switch,.filters{display:flex;gap:4px;background:var(--surface2);padding:3px;border-radius:999px;border:1px solid var(--line)}
+.mode-switch button,.filters button{
+  border:0;background:transparent;color:var(--ink2);border-radius:999px;
+  padding:4px 10px;font-size:11px;font-family:inherit;cursor:pointer;transition:all .16s ease;
+}
+.mode-switch button.on,.filters button.on{background:var(--ink);color:var(--bg);font-weight:600}
+
+/* ---------------- MÀN 1: 3 CHẾ ĐỘ SÂN KHẤU 3D (RAIL / RING 360 / GRID 8) ---------------- */
+.stage-box{position:relative;min-height:330px;display:flex;flex-direction:column;justify-content:center}
+/* Đủ 1 màn: dải thẻ + H1 + ô nhập cùng nằm trong khung nhìn */
+@media (min-width:1100px){.rail-view{max-width:1080px;margin:0 auto}}
+@media (min-width:1100px){.rail-item .tick{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}
+@media (min-height:860px) and (max-height:980px){.wrap{padding-top:8px;gap:10px}}
+
+/* 1. Dải 3D (Rail) */
+.rail{width:100%;min-width:0}
+.rail-main{position:relative;perspective:1400px}
+.rail-view{overflow:hidden;border-radius:calc(var(--r) + 6px);padding:10px 12px}
+.rail-track{
+  --rail-gap:16px;display:flex;gap:var(--rail-gap);
+  transition:transform .55s cubic-bezier(.22,1,.36,1);will-change:transform;
+}
+.rail-item{flex:0 0 calc((100% - 3*var(--rail-gap))/4);min-width:0}
+.rail-nav{
+  position:absolute;top:44%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;
+  font-size:18px;line-height:1;cursor:pointer;z-index:6;box-shadow:var(--sh);
+  transition:transform .18s ease,background .18s ease;
+}
+.rail-nav:hover{transform:translateY(-50%) scale(1.08);background:var(--accent2);color:var(--on)}
+.rail-nav.prev{left:-16px}
+.rail-nav.next{right:-16px}
+.rail-dots{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.rail-dots button{
+  width:6px;height:6px;padding:0;border:0;border-radius:999px;background:var(--line);
+  cursor:pointer;transition:width .25s ease,background .25s ease;
+}
+.rail-dots button.on{width:22px;background:var(--accent2)}
+
+/* 2. Danh sách dọc: ảnh minh hoạ bên trái — tóm tắt bên phải */
+.klist{display:flex;flex-direction:column;gap:14px;width:100%}
+.krow{
+  border:1px solid var(--line);border-radius:calc(var(--r) + 6px);background:var(--surface);
+  padding:16px 18px 18px;box-shadow:var(--sh);cursor:pointer;
+  transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.krow:hover{border-color:var(--accent2);transform:translateY(-2px);
+  box-shadow:0 20px 40px rgba(60,45,25,.16)}
+.krow-title{
+  font-family:var(--font-display);font-size:20px;font-weight:800;letter-spacing:.02em;
+  text-transform:uppercase;line-height:1.2;margin-bottom:12px;
+}
+.krow-body{display:grid;grid-template-columns:minmax(200px,320px) minmax(0,1fr);gap:20px;align-items:start}
+.krow-media{
+  position:relative;aspect-ratio:3/4;border-radius:var(--r);overflow:hidden;
+  border:1px solid var(--line);background:var(--surface2);
+}
+.krow-media canvas.live3d{position:absolute;inset:0;width:100%;height:100%;display:block}
+.krow-media img{object-position:50% 28%}
+.krow-info{display:flex;flex-direction:column;gap:10px;min-width:0}
+.krow-info .ki{display:grid;grid-template-columns:116px minmax(0,1fr);gap:10px;font-size:14px;line-height:1.45;margin:0}
+.krow-info .ki b{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);
+  font-weight:700;padding-top:2px}
+.krow-info .ki span{color:var(--ink2)}
+.krow-info .ki.eg span{color:var(--ink);font-style:italic}
+.krow-actions{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:4px}
+.krow-actions .cta{margin-left:auto;font-size:13.5px;font-weight:800;color:var(--accent2);white-space:nowrap}
+@media (max-width:760px){
+  .krow-body{grid-template-columns:1fr}
+  .krow-media{aspect-ratio:3/4;max-height:260px}
+  .krow-title{font-size:16px}
+  .krow-info .ki{grid-template-columns:96px minmax(0,1fr);font-size:13px}
+  .krow-info .ki b{font-size:10px}
+}
+/* ---------------- THẺ VIDEO 3D (TILE & SHOT) ---------------- */
+.tile{
+  position:relative;cursor:pointer;text-align:left;background:none;border:0;padding:0;
+  font-family:inherit;color:inherit;transform-style:preserve-3d;
+  transition:transform .2s cubic-bezier(.22,1,.36,1);
+}
+.shot{
+  position:relative;width:100%;aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;
+  border:1px solid var(--line);background:var(--surface);box-shadow:var(--sh);
+  transition:transform .22s cubic-bezier(.22,1,.36,1),border-color .22s ease,box-shadow .22s ease;
+}
+.tile:hover .shot{
+  border-color:var(--accent2);
+  box-shadow:0 18px 38px rgba(0,0,0,.22);
+}
+.shot.wide{aspect-ratio:16/9}
+.shot canvas.live3d{
+  position:absolute;inset:0;width:100%;height:100%;display:block;
+}
+.shot-hud{
+  position:absolute;left:8px;right:8px;top:8px;z-index:4;display:flex;justify-content:space-between;
+  align-items:center;pointer-events:none;
+}
+.hud-tag{
+  font-family:"SF Mono",ui-monospace,monospace;font-size:8.5px;letter-spacing:.07em;
+  text-transform:uppercase;padding:2px 6px;border-radius:4px;
+  background:rgba(10,14,18,.68);color:#e9f1f4;backdrop-filter:blur(4px);
+  border:1px solid rgba(255,255,255,.14);
+}
+.hud-cam{
+  font-family:"SF Mono",ui-monospace,monospace;font-size:8px;padding:2px 5px;border-radius:4px;
+  background:rgba(82,214,164,.18);color:#52d6a4;border:1px solid rgba(82,214,164,.35);
+}
+.play{
+  position:absolute;left:9px;bottom:9px;width:28px;height:28px;border-radius:50%;z-index:4;
+  background:rgba(255,255,255,.94);color:#111;display:grid;place-items:center;font-size:9.5px;
+  box-shadow:0 3px 9px rgba(0,0,0,.28);pointer-events:none;
+}
+.dur{
+  position:absolute;right:9px;bottom:11px;z-index:4;font-size:9.5px;color:#fff;
+  background:rgba(0,0,0,.65);padding:2px 6px;border-radius:3px;letter-spacing:.04em;
+  font-family:"SF Mono",ui-monospace,monospace;pointer-events:none;
+}
+.cap{margin-top:8px;font-size:16px;font-weight:800;line-height:1.2;text-transform:uppercase;letter-spacing:.01em}
+.tick{
+  display:block;font-size:13px;color:var(--ink2);font-weight:400;margin-top:4px;line-height:1.35;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;
+}
+.tags{margin-top:4px;display:flex;gap:5px;flex-wrap:wrap}
+.badge{
+  font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent2);
+  border:1px solid color-mix(in srgb,var(--accent2) 32%,transparent);border-radius:999px;padding:2px 7px;
+}
+/* Thông tin đầy đủ hiện lên khi rà chuột vào một kiểu */
+.tile-info{
+  position:absolute;left:0;right:0;bottom:0;z-index:5;padding:12px 13px 14px;
+  background:color-mix(in srgb, var(--surface) 94%, transparent);
+  border-top:1px solid var(--line);backdrop-filter:blur(8px);
+  transform:translateY(101%);opacity:0;
+  transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .22s ease;
+  pointer-events:none;
+}
+.tile-info b{display:block;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:5px;font-weight:700}
+.tile-info p{font-size:13.5px;line-height:1.42;color:var(--ink);margin:0}
+.tile-info .ti-result{font-size:13px;line-height:1.4;color:var(--ink)}
+.tile-info .ti-who{margin-top:5px;font-size:12px;color:var(--muted)}
+.tile-info .ti-need{margin-top:5px;font-size:12.5px;color:var(--ink2)}
+@media (hover:hover){
+  .tile:hover .tile-info,.tile:focus-visible .tile-info{transform:translateY(0);opacity:1}
+}
+/* Người mới không có chuột (mobile/tablet): đọc được "kết quả" + "cần đưa gì" ngay trên thẻ */
+@media (hover:none){
+  .tile-info{transform:none;opacity:1;padding:8px 10px 9px;backdrop-filter:blur(6px)}
+  .tile-info b,.tile-info .ti-who{display:none}
+  .tile-info p{-webkit-line-clamp:2;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+  .tile-info .ti-result{font-size:11px;line-height:1.3}
+  .tile-info .ti-need{margin-top:3px;font-size:10.5px;-webkit-line-clamp:1}
+}
+
+/* ---------------- Ô CHAT & GỢI Ý NHANH ---------------- */
+.chat{display:flex;flex-direction:column;gap:8px;padding-top:2px}
+.chat h1.ask{margin:0;font-size:27px;line-height:1.1}
+.chat .sub-ask{margin:0 0 2px}
+.chat-hint{font-size:11.5px;color:var(--muted);margin:0}
+.suggests{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.suggests span.lbl{font-size:11px;color:var(--muted);margin-right:2px}
+.suggests button{
+  border:1px dashed var(--line);background:var(--surface);color:var(--ink2);border-radius:999px;
+  padding:5px 11px;font-size:11.5px;font-family:inherit;cursor:pointer;transition:all .15s ease;
+}
+.suggests button:hover{border-style:solid;border-color:var(--accent2);color:var(--ink);transform:translateY(-1px)}
+.chatbar{position:relative}
+.chatbar input{
+  width:100%;height:52px;border-radius:14px;border:1px solid var(--line);background:var(--surface);
+  color:var(--ink);font-family:inherit;font-size:14.5px;padding:0 136px 0 46px;box-shadow:var(--sh);outline:none;
+  transition:border-color .18s ease;
+}
+.chatbar input:focus{border-color:var(--accent2)}
+.chatbar .mic{position:absolute;left:16px;top:14px;font-size:17px;opacity:.75}
+.chatbar button{
+  position:absolute;right:6px;top:6px;height:40px;padding:0 16px;border:0;border-radius:10px;
+  background:var(--accent2);color:var(--on);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;
+}
+.reply{
+  display:none;gap:10px;align-items:center;font-size:12.5px;color:var(--ink2);
+  border-left:2px solid var(--accent);padding:3px 0 3px 12px;
+}
+.reply.show{display:flex}
+.foot{display:flex;gap:12px;font-size:11px;color:var(--muted);flex-wrap:wrap}
+.foot b{color:var(--ink2);font-weight:600}
+
+/* ---------------- CHẾ ĐỘ CHE KHI DEMO ---------------- */
+body.demo .shot canvas.live3d{filter:blur(9px) saturate(.55)}
+body.demo .shot::after{
+  content:"🔒 ĐÃ CHE KHI DEMO";position:absolute;inset:auto 8px 8px auto;z-index:6;font-size:9px;
+  font-family:"SF Mono",ui-monospace,monospace;
+  color:#fff;background:rgba(0,0,0,.68);padding:3px 8px;border-radius:999px;
+}
+body.demo .demo-note{display:block}
+.demo-note{display:none;font-size:11px;color:var(--muted);margin-top:-4px}
+
+/* ---------------- MÀN 2: WORKSPACE THEO KIỂU + SÂN KHẤU 3D TƯƠNG TÁC ---------------- */
+.ws-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.back{
+  display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2);
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  font-family:inherit;cursor:pointer;padding:5px 12px;transition:all .15s ease;
+}
+.back:hover{border-color:var(--accent2);color:var(--ink)}
+.ws-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ws-draft{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:8px}
+.ws-goal{margin:0;font-size:15px;line-height:1.4;color:var(--ink);font-weight:600}
+.ws-draft-row{display:flex;gap:8px}
+.ws-draft-row input{flex:1;min-width:0;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--soft,#f7f7f4);color:var(--ink);font-family:inherit;font-size:13.5px;padding:0 13px;outline:none}
+.ws-draft-row input:focus{border-color:var(--accent2)}
+.ws-draft-row .btn{white-space:nowrap}
+details.adv summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--ink2)}
+details.adv[open] summary{margin-bottom:2px}
+@media (max-width:700px){.ws-draft-row{flex-direction:column}.ws-draft-row .btn{height:40px}}
+.ws-head h2{font-family:var(--font-display);font-size:24px;letter-spacing:-.02em}
+.chip{
+  font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2);
+  border:1px solid color-mix(in srgb,var(--accent2) 32%,transparent);border-radius:999px;padding:3px 8px;
+  font-family:"SF Mono",ui-monospace,monospace;
+}
+.ws{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;align-items:start}
+.ws.wide-ws{grid-template-columns:minmax(0,1fr) 460px}
+.panel{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--sh);padding:14px 16px;
+}
+.panel h3{
+  font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);
+  font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;
+}
+.hint{font-size:11.5px;color:var(--muted)}
+.row-btns{display:flex;gap:7px;flex-wrap:wrap}
+.btn{
+  border:1px solid var(--line);background:var(--surface2);color:var(--ink2);border-radius:9px;
+  padding:7px 12px;font-family:inherit;font-size:12px;cursor:pointer;transition:all .15s ease;
+}
+.btn:hover{border-color:var(--accent2);color:var(--ink)}
+.btn.on,.btn.primary{background:var(--accent2);color:var(--on);border-color:var(--accent2);font-weight:700}
+.btn.mint{background:var(--accent);color:#06231a;border-color:var(--accent);font-weight:700}
+
+/* Điều khiển 3D Live Time trong Workspace */
+.ctrl-3d-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.slider-row{display:flex;flex-direction:column;gap:4px}
+.slider-row label{
+  font-size:11px;color:var(--ink2);display:flex;justify-content:space-between;
+  font-family:"SF Mono",ui-monospace,monospace;
+}
+.slider-row input[type="range"]{width:100%;accent-color:var(--accent2);cursor:pointer}
+
+/* Timeline 5 Beat chuẩn 60-90s */
+.beat-bar{display:flex;flex-direction:column;gap:7px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.beats{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.beat-btn{
+  border:1px solid var(--line);background:var(--surface2);color:var(--ink2);border-radius:6px;
+  padding:5px 4px;font-size:10px;text-align:center;cursor:pointer;font-family:inherit;
+  transition:all .15s ease;
+}
+.beat-btn b{display:block;font-family:"SF Mono",ui-monospace,monospace;font-size:9px;color:var(--muted)}
+.beat-btn.on{background:var(--accent2);color:var(--on);border-color:var(--accent2)}
+.beat-btn.on b{color:var(--on);opacity:.85}
+
+/* Cột phải: Sân khấu 3D Live Preview */
+.preview{position:sticky;top:6px;display:flex;flex-direction:column;gap:8px}
+.preview .shot{aspect-ratio:9/16;cursor:grab}
+.preview .shot:active{cursor:grabbing}
+.preview .shot.wide{aspect-ratio:16/9}
+.stage-overlay-bottom{
+  position:absolute;left:10px;right:10px;bottom:10px;z-index:5;
+  display:flex;justify-content:space-between;align-items:center;pointer-events:none;
+}
+.stage-telemetry{
+  font-family:"SF Mono",ui-monospace,monospace;font-size:9.5px;color:#e9f1f4;
+  background:rgba(8,13,16,.76);backdrop-filter:blur(6px);padding:4px 8px;border-radius:6px;
+  border:1px solid rgba(255,255,255,.15);
+}
+.preview .meta{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+
+/* --- BỐ CỤC RIÊNG TỪNG KIỂU --- */
+/* 1. edu (giấy nhớ) */
+.lay-notes{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.note{
+  background:#ffe9a8;padding:11px;border-radius:3px;font-family:"Bradley Hand","Chalkboard SE",cursive;
+  color:#2b2410;font-size:14px;line-height:1.4;transform:rotate(var(--r,-1.2deg));
+  cursor:pointer;border:1px solid #efd585;transition:transform .15s ease,box-shadow .15s ease;
+}
+.note:hover{transform:rotate(0deg) scale(1.02)}
+.note b{color:#a8321f;text-decoration:line-through}
+.note em{color:#1c6b45;font-style:normal;font-weight:700;display:block;margin-top:2px}
+.note.sel{outline:2.5px solid var(--accent2);outline-offset:2px;box-shadow:0 6px 14px rgba(0,0,0,.12)}
+
+/* 2. farm (lưới ảnh + nhãn hũ 3D) */
+.lay-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.photo{
+  aspect-ratio:4/4;border-radius:4px;border:1px solid var(--line);
+  background:linear-gradient(160deg,#e6cfa5,#c9a97a);display:grid;place-items:center;
+  color:#523d22;font-size:11px;cursor:pointer;font-weight:600;
+}
+.photo.sel{outline:2px solid var(--accent2);outline-offset:1px}
+.photo.add{background:transparent;border:2px dashed var(--line);color:var(--muted)}
+.field{display:flex;flex-direction:column;gap:5px;margin-top:9px}
+.field label{font-size:11px;color:var(--muted)}
+.field input{
+  height:36px;border:1px solid var(--line);border-radius:6px;background:var(--surface2);
+  color:var(--ink);font-family:inherit;font-size:12.5px;padding:0 10px;outline:none;
+}
+.field input:focus{border-color:var(--accent2)}
+
+/* 3. compare (3 cột tháp 3D) */
+.lay-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.col{
+  border:1px solid var(--line);border-radius:4px;padding:9px;display:flex;
+  flex-direction:column;gap:6px;background:var(--surface2);cursor:pointer;
+}
+.col .k{font-family:"SF Mono",monospace;font-size:13px;font-weight:700;display:flex;justify-content:space-between}
+.col.a{border-color:#ff7a7a}.col.a .k{color:#ff7a7a}
+.col.b{border-color:#6fe3c1}.col.b .k{color:#6fe3c1}
+.col.c{border-color:#ffb84d}.col.c .k{color:#ffb84d}
+.col.win{box-shadow:0 0 0 2px var(--accent)}
+.col input[type="text"]{
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  font-family:inherit;font-size:11.5px;padding:4px 6px;border-radius:3px;width:100%;
+}
+
+/* 4. tech (bảng bóc tách phần cứng 3D) */
+.bullets{display:flex;flex-direction:column;gap:6px}
+.bullets input{
+  border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);
+  font-family:inherit;font-size:12.5px;padding:5px 2px;outline:none;
+}
+.bullets input:focus{border-bottom-color:var(--accent2)}
+
+/* 5. comic (4 khung parallax 3D) */
+.lay-panels{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.panelbox{
+  padding:12px 10px;border:2px solid var(--ink);display:flex;flex-direction:column;gap:4px;
+  font-family:inherit;font-size:11.5px;color:var(--ink);background:var(--surface2);cursor:pointer;
+}
+.panelbox.sel{background:#ffe9a8;box-shadow:3px 3px 0 #14110e}
+.panelbox b{font-size:10px;text-transform:uppercase;color:var(--accent)}
+
+/* 6. explainer (3 khối quy trình 3D) */
+.lay-steps{display:flex;flex-direction:column;gap:6px}
+.step{
+  display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);
+  border-radius:6px;background:var(--surface2);cursor:pointer;
+}
+.step.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface))}
+.step .num{
+  width:22px;height:22px;border-radius:50%;border:1.5px solid var(--accent);
+  display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--accent);flex:none;
+}
+.step input{
+  border:0;background:transparent;color:var(--ink);font-family:inherit;font-size:12.5px;width:100%;outline:none;
+}
+
+/* 7. promo (dải sản phẩm bàn xoay 3D) */
+.lay-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.prod{
+  aspect-ratio:4/4;border-radius:12px;background:linear-gradient(160deg,#ff4d6d,#a5152f);
+  display:grid;place-items:end center;color:#fff;font-size:11px;padding-bottom:8px;
+  font-weight:700;cursor:pointer;border:2px solid transparent;
+}
+.prod:nth-child(2){background:linear-gradient(160deg,#f8ebdd,#c9a48b);color:#1b1416}
+.prod:nth-child(3){background:linear-gradient(160deg,#1b1416,#3a2a2f);color:#fff}
+.prod.sel{border-color:var(--ink);transform: translateY(-2px)}
+.price{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.price input{
+  width:110px;height:36px;border:1px solid var(--line);border-radius:9px;
+  background:var(--surface2);color:var(--ink);font-family:inherit;font-size:13px;padding:0 10px;font-weight:700;
+}
+
+/* 8. profile (khung ngang 16:9 cột mốc 3D) */
+.lay-wide{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:start}
+.portrait{
+  aspect-ratio:3/4;border-radius:6px;background:linear-gradient(160deg,#cdb992,#8e7550);
+  display:grid;place-items:end center;padding-bottom:8px;font-size:10px;color:#fff;
+}
+.marks{display:flex;flex-direction:column;gap:7px}
+.marks input{
+  border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);
+  font-family:inherit;font-size:12.5px;padding:5px 2px;outline:none;
+}
+
+@media (max-width:960px){
+  header{padding:10px 16px}
+  .wrap{padding:10px 16px 20px}
+  main{justify-content:flex-start}
+  h1.ask{font-size:24px}
+  .rail-item{flex-basis:calc((100% - var(--rail-gap))/2)}
+  .rail-item .tick{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .ws,.ws.wide-ws{grid-template-columns:1fr}
+  .preview{position:static;order:-1}
+  .preview .shot{max-width:260px;margin:0 auto}
+  .preview .shot.wide{max-width:100%}
+  .pill span.long{display:none}
+}
+</style>
+
+<style>
+/* ================= TRANG HƯỚNG DẪN TỪNG KIỂU (gd-*) ================= */
+#view{gap:16px}
+.gd-head{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:0;border:0;backdrop-filter:none;position:relative;z-index:1;box-shadow:none}
+#view:has(.gd-head){margin-top:8px}
+#view>.back{align-self:flex-start}
+.gd-head .gd-result{text-align:left}
+.gd-kicker{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.gd-title{font-family:var(--font-display);font-size:clamp(26px,3.4vw,40px);line-height:1.05;letter-spacing:-.025em}
+.gd-result{font-size:15px;line-height:1.5;color:var(--ink2);max-width:760px}
+.gd-result span{display:inline-block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-right:6px}
+.gd-chips{display:flex;gap:6px;flex-wrap:wrap}
+.gd-chips span{font-size:11.5px;color:var(--ink2);background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.gd-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px;align-items:start}
+.gd-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh)}
+.gd-card h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.gd-card h3 b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accent2);color:var(--on);font-size:11px;letter-spacing:0}
+.gd-prep{list-style:none;display:flex;flex-direction:column;gap:9px}
+.gd-prep li{display:grid;grid-template-columns:16px 1fr;gap:9px;font-size:12.8px;line-height:1.45;color:var(--ink2)}
+.gd-prep li::before{content:"☐";font-size:13px;color:var(--accent2);line-height:1.3}
+.gd-steps{list-style:none;display:flex;flex-direction:column;gap:13px;counter-reset:gd}
+.gd-steps li{display:grid;grid-template-columns:24px 1fr;gap:10px}
+.gd-steps li::before{counter-increment:gd;content:counter(gd);display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--surface2);border:1px solid var(--line);font:700 11.5px/1 ui-monospace,monospace;color:var(--ink2)}
+.gd-steps b{display:block;font-size:13px;margin-bottom:2px}
+.gd-steps span{font-size:12.4px;line-height:1.45;color:var(--ink2)}
+.gd-cta{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:10px}
+.gd-cta h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.gd-cta h3 b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accent2);color:var(--on);font-size:11px;letter-spacing:0}
+.gd-ideas{display:flex;gap:6px;flex-wrap:wrap}
+.gd-idea{border:1px solid var(--line);background:var(--surface2);color:var(--ink2);border-radius:999px;padding:6px 11px;font-family:inherit;font-size:12px;cursor:pointer;text-align:left;transition:all .15s}
+.gd-idea:hover{border-color:var(--accent2);color:var(--ink)}
+.gd-row{display:flex;gap:8px}
+.gd-row input{flex:1;min-width:0;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-family:inherit;font-size:13.5px;padding:0 14px;outline:none;caret-color:var(--accent2)}
+.gd-row input::placeholder{color:var(--muted);opacity:1}
+.gd-row input:focus{background:var(--surface)}
+.gd-row input:focus{border-color:var(--accent2)}
+.gd-row .btn{white-space:nowrap;height:44px;padding:0 18px}
+.gd-start{font-size:11.8px;line-height:1.5;color:var(--ink2);background:var(--surface2);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:8px 11px;margin:0}
+.gd-start.warn{border-left-color:#d97706}
+.gd-foot{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:11.6px;color:var(--muted)}
+.gd-foot .tip{flex:1;min-width:240px;line-height:1.5}
+.gd-foot .tip b{color:var(--ink2)}
+.gd-foot a{color:var(--ink2);text-decoration:none;border-bottom:1px dashed var(--line)}
+@media (max-width:900px){.gd-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){.gd-row{flex-direction:column}.gd-row .btn{height:44px;width:100%}}
+
+/* Khối đính kèm ảnh/clip trong trang hướng dẫn (gd-attach) */
+.gd-attach{display:flex;flex-direction:column;gap:10px;padding:13px 14px;background:var(--surface2);border:1px dashed var(--line);border-radius:10px;margin:4px 0 2px}
+.gd-attach-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.gd-attach-title{font-size:13.5px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:6px}
+.gd-attach-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;font-size:13px;font-weight:600;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--ink);user-select:none;transition:all .15s ease}
+.gd-attach-btn:hover{border-color:var(--accent2);color:var(--ink)}
+.gd-file-input{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0;opacity:0;pointer-events:none}
+.gd-attach-hint{font-size:13px;color:var(--muted);line-height:1.45;margin:0}
+.gd-file-list{display:flex;flex-direction:column;gap:8px}
+.gd-file-item{display:flex;align-items:center;gap:10px;padding:6px 10px;background:var(--surface);border:1px solid var(--line);border-radius:8px;max-width:100%;box-sizing:border-box}
+.gd-file-thumb{width:44px;height:44px;border-radius:6px;object-fit:cover;border:1px solid var(--line);flex:none;background:var(--surface2)}
+.gd-file-icon{width:44px;height:44px;border-radius:6px;display:grid;place-items:center;font-size:20px;background:var(--surface2);border:1px solid var(--line);flex:none}
+.gd-file-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.gd-file-name{font-size:13px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gd-file-size{font-size:11.5px;color:var(--muted);font-family:"SF Mono",ui-monospace,monospace}
+.gd-file-del{background:transparent;border:0;cursor:pointer;font-size:14px;padding:8px;min-width:44px;min-height:44px;display:grid;place-items:center;color:var(--muted);border-radius:6px;transition:background .15s;flex:none}
+.gd-file-del:hover{background:var(--surface2);color:var(--ink)}
+.gd-file-alert{font-size:13px;color:#c92a2a;background:rgba(201,42,42,.08);padding:6px 10px;border-radius:6px}
+@media (max-width:480px){
+  .gd-attach{padding:11px}
+  .gd-attach-bar{flex-direction:column;align-items:stretch}
+  .gd-attach-btn{width:100%}
+  .gd-file-item{padding:6px 8px}
+  .gd-file-name{font-size:13px}
+}
+</style>
+
+<style>
+/* ================= TRANG CHỦ: LƯỚI 8 THẺ TĨNH (ảnh thật) ================= */
+.grid8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:100%}
+.vcard{
+  display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);
+  border-radius:calc(var(--r) + 4px);overflow:hidden;cursor:pointer;text-align:left;
+  font-family:inherit;color:inherit;padding:0;box-shadow:var(--sh);
+  transition:transform .18s cubic-bezier(.22,1,.36,1),border-color .18s ease,box-shadow .18s ease;
+}
+.vcard:hover{transform:translateY(-3px);border-color:var(--accent2);box-shadow:0 20px 40px rgba(60,45,25,.18)}
+.vcard:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.vcard-media{position:relative;aspect-ratio:16/9;background:var(--surface2);overflow:hidden}
+.vcard-media img{width:100%;height:100%;object-fit:cover;object-position:50% 26%;display:block}
+.vcard-media .noimg{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  background:linear-gradient(150deg,var(--surface2),var(--surface));color:var(--muted);
+  font-size:11.5px;line-height:1.4;text-align:center;padding:14px;
+}
+.vcard-media .noimg b{font-size:13px;color:var(--ink2)}
+.vcard-badges{position:absolute;left:8px;right:8px;top:8px;display:flex;justify-content:space-between;gap:6px;pointer-events:none}
+.vcard-badges span{
+  font:700 10.5px/1 ui-monospace,"SF Mono",monospace;letter-spacing:.04em;padding:4px 7px;border-radius:5px;
+  background:rgba(12,16,20,.72);color:#fff;backdrop-filter:blur(4px);
+}
+.vcard-body{padding:9px 11px 10px;display:flex;flex-direction:column;gap:4px;flex:1}
+.vcard-name{font-size:15px;font-weight:800;letter-spacing:-.01em;line-height:1.2;display:flex;align-items:center;gap:6px}
+.vcard-name .arr{margin-left:auto;color:var(--accent2);font-weight:800;font-size:14px}
+.vcard-line{font-size:12px;line-height:1.4;color:var(--ink2);margin:0;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.vcard-line b{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);
+  font-weight:700;display:inline;margin-right:4px}
+.vcard-line.one{-webkit-line-clamp:1}
+.vcard-cta{display:none}
+@media (max-width:1150px){.grid8{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:880px){.grid8{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){
+  .grid8{grid-template-columns:minmax(0,1fr);gap:10px}
+  .vcard{flex-direction:row;align-items:stretch}
+  .vcard-media{aspect-ratio:auto;width:38%;min-height:132px;flex:0 0 38%}
+  .vcard-body{padding:11px 12px}
+  .vcard-name{font-size:15px}
+}
+
+/* Lật trang kiểu video & thẻ sắp có (Task 1030) */
+.pager{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px}
+.pager button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:18px;font-weight:800;cursor:pointer}
+.pager button:disabled{opacity:.38;cursor:default}
+.pager-cap{font-size:12.5px;color:var(--muted);letter-spacing:.02em}
+
+.vsoon{
+  display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);
+  border-radius:calc(var(--r) + 4px);overflow:hidden;text-align:left;
+  font-family:inherit;color:inherit;padding:0;box-shadow:var(--sh);
+}
+.vsoon-media{position:relative;aspect-ratio:16/9;background:var(--surface2);display:grid;place-items:center;color:var(--muted);overflow:hidden}
+.vsoon-ghost{font:800 13px/1 ui-monospace,"SF Mono",monospace;letter-spacing:.08em;color:var(--muted);opacity:.55;text-transform:uppercase}
+.vsoon-badge{position:absolute;right:8px;top:8px;pointer-events:none;font:700 10.5px/1 ui-monospace,"SF Mono",monospace;letter-spacing:.04em;padding:4px 7px;border-radius:5px;background:rgba(12,16,20,.72);color:#fff;backdrop-filter:blur(4px)}
+.vsoon-body{padding:9px 11px 10px;display:flex;flex-direction:column;gap:4px;flex:1}
+.vsoon-name{font-size:15px;font-weight:800;letter-spacing:-.01em;line-height:1.2;color:var(--muted)}
+.vsoon-line{font-size:12px;line-height:1.4;color:var(--muted);margin:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+
+.vsoon-cta{grid-column:1/-1;display:flex;flex-direction:row;align-items:center;gap:10px;padding:12px 16px;border-style:dashed;cursor:pointer;background:var(--surface);border-color:var(--line);transition:border-color .18s ease,background .18s ease}
+.vsoon-cta:hover{border-color:var(--accent2);background:var(--surface2)}
+.vsoon-cta-icon{font-size:18px;flex:none}
+.vsoon-cta-txt{flex:1;min-width:0;font-size:13.5px;color:var(--ink2);line-height:1.45}
+
+@keyframes pgIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.grid8.pg-in{animation:pgIn .34s var(--ease-spring)}
+
+@media (max-width:600px){
+  .vsoon{flex-direction:row;align-items:stretch}
+  .vsoon-media{aspect-ratio:auto;width:38%;min-height:132px;flex:0 0 38%}
+  .vsoon-body{padding:11px 12px}
+  .vsoon-cta{padding:10px 12px;align-items:center}
+  .vsoon-cta-txt{font-size:13px}
+}
+@media (max-width:420px){
+  .pager-extra{display:none}
+}
+
+/* Tinh chỉnh chiều cao dải thẻ 1 màn trên desktop để ô nhập luôn nằm trong 800px */
+@media (min-width:1100px){
+  #view:has(.pager),.wrap:has(.pager){gap:10px;padding-top:6px}
+  .stage-box:has(.pager) .grid8{gap:8px}
+  .stage-box:has(.pager) .vcard-body{padding:6px 9px 6px;gap:2px}
+  .stage-box:has(.pager) .vcard-name{line-height:1.15}
+  .stage-box:has(.pager) .vcard-line{line-height:1.25}
+}
+
+/* Ô nhập là việc chính -> to, viền đậm, nổi hẳn khỏi nền */
+.chat .chatbar{
+  border:2px solid var(--accent2);border-radius:14px;background:var(--surface);
+  box-shadow:0 10px 28px rgba(60,45,25,.14);padding:4px 4px 4px 12px;align-items:center;
+}
+.chat .chatbar input{height:52px;font-size:16px;color:var(--ink);background:transparent;border:0;outline:none}
+.chat .chatbar input::placeholder{color:var(--muted);opacity:1}
+.chat .chatbar #go{height:52px;min-height:52px;padding:0 22px;font-size:15px;font-weight:800;border-radius:11px}
+.chat .chatbar:focus-within{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent2) 18%,transparent),0 10px 28px rgba(60,45,25,.16)}
+.chat h1.ask{font-size:26px}
+@media (max-width:700px){.chat .chatbar input{height:48px;font-size:15px}.chat .chatbar #go{height:48px;min-height:48px;font-size:14px}}
+
+/* Nút/chữ đủ lớn cho ngón tay (nhận xét 29/10) */
+.mode-switch button,.filters button{min-height:44px;padding:8px 14px;font-size:13px}
+.suggests button{min-height:44px;padding:10px 14px;font-size:13px}
+#view .back{min-height:44px;font-size:13px}
+.gd-chips span{font-size:12px}
+.gd-idea{min-height:44px;font-size:12.8px}
+.badge{font-size:11px}
+
+/* Hàng lọc/chip: trên điện thoại cuộn ngang, không bẻ chữ */
+.mode-switch,.filters{flex-wrap:nowrap}
+.mode-switch button,.filters button{white-space:nowrap}
+@media (max-width:760px){
+  .head-controls{width:100%;margin-left:0;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px;scrollbar-width:none}
+  .head-controls::-webkit-scrollbar{display:none}
+  .suggests{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .suggests::-webkit-scrollbar{display:none}
+  .suggests button{white-space:nowrap}
+}
+</style>
+
+<style>
+/* ================= KHỐI DỰNG 1 BẤM (trang hướng dẫn) ================= */
+.bld{display:flex;flex-direction:column;gap:10px}
+.bld-head{font-size:13.5px;font-weight:750}
+.bld-steps{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin:0;padding:0}
+.bld-steps li{display:grid;grid-template-columns:18px 1fr;gap:8px;font-size:12.6px;line-height:1.4;color:var(--muted);align-items:start}
+.bld-steps li .dot{font-size:12px;line-height:1.4;width:18px;text-align:center;color:var(--muted)}
+.bld-steps li.running{color:var(--ink);font-weight:650}
+.bld-steps li.running .dot{color:var(--accent2)}
+.bld-steps li.done{color:var(--ink2)}
+.bld-steps li.done .dot{color:#0f7a4d;font-weight:800}
+.bld-steps li.error{color:#b91c1c;font-weight:700}
+.bld-done{display:flex;flex-direction:column;gap:10px}
+.bld-done video{width:100%;max-height:440px;border-radius:10px;background:#000;border:1px solid var(--line)}
+.bld-actions{display:flex;flex-wrap:wrap;gap:8px}
+.bld-actions .btn{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;text-decoration:none;font-size:13px}
+.bld-fail{font-size:12.6px;color:#b91c1c}
+.bld-fail a{color:var(--ink)}
+@media (max-width:700px){.bld-steps{grid-template-columns:1fr}}
+</style>
+
+<style>
+/* ============================================================================
+   APPLE DESIGN LAYER — 30/10/2026 (theo skill `apple-design`)
+   Chỉ ĐÁP LÊN trên tầng style cũ; KHÔNG đổi kích thước / thứ tự / vị trí khối:
+   lưới 2×4 → H1 → ô nhập → dải chip → chân trang giữ nguyên như đã chốt.
+   Đã áp: phản hồi ngay lúc nhấn · chuyển động lò xo, ngắt được · vật liệu mờ +
+   viền sáng trên mặt · typography theo cỡ chữ · tôn trọng reduced-motion /
+   -transparency / -contrast của hệ điều hành.
+   ============================================================================ */
+:root{
+  --ease-spring:cubic-bezier(.32,.72,0,1);
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --press-ms:100ms;
+}
+/* Apple-style spring easing: CSS `linear()` (Chrome 113+, Safari 17.2+) — có fallback ở trên */
+@supports (transition-timing-function:linear(0,1)){
+  :root{--ease-spring:linear(0,0.29 9%,0.65 18%,0.9 27%,1.01 36%,1.03 45%,1.01 58%,1 72%,1)}
+}
+
+/* ---------- 1. TYPOGRAPHY: optical sizing, tracking theo cỡ, cân dòng ---------- */
+body{font-optical-sizing:auto;font-kerning:normal;text-rendering:optimizeLegibility}
+h1.ask,.chat h1.ask{letter-spacing:-.028em;text-wrap:balance}
+.vcard-name,.krow-title,.ws-head h2,.gd-title{letter-spacing:-.018em}
+.vcard-line b,.vcard-badges span,.krow-info .ki b,.gd-kicker,.badge{letter-spacing:.075em}
+.foot,.pill,.fps-pill,.stage-telemetry{font-variant-numeric:tabular-nums}
+::selection{background:color-mix(in srgb,var(--accent) 38%,transparent);color:var(--ink)}
+
+/* ---------- 2. MATERIALS: lớp mờ có chiều sâu (header, mặt thẻ, viền sáng trên) ---------- */
+header{
+  background:color-mix(in srgb,var(--bg) 76%,transparent);
+  backdrop-filter:blur(22px) saturate(180%);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);
+  border-bottom-color:color-mix(in srgb,var(--line) 55%,transparent);
+  box-shadow:0 1px 0 rgba(255,255,255,.45),0 8px 26px color-mix(in srgb,var(--ink) 6%,transparent);
+}
+.vcard,.krow,.panel,.gd-cta,.tile .shot{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),var(--sh);
+  transition:transform .28s var(--ease-spring),border-color .18s ease,box-shadow .26s var(--ease-out);
+}
+.vcard-media img{transition:transform .55s var(--ease-spring);will-change:transform}
+.vcard-name .arr{transition:transform .3s var(--ease-spring)}
+.tile-info{transform:translateY(101%) scale(.985);transition:transform .34s var(--ease-spring),opacity .2s ease}
+
+/* ---------- 3. BEHAVIOUR: hover mượt, "nhặt" thẻ lên bằng transform/opacity ---------- */
+.vcard{will-change:transform}
+.vcard:hover{transform:translateY(-3px)}
+.vcard:hover .vcard-media img{transform:scale(1.035)}
+.vcard:hover .vcard-name .arr{transform:translateX(3px)}
+@media (hover:hover){.tile:hover .tile-info,.tile:focus-visible .tile-info{transform:translateY(0) scale(1);opacity:1}}
+/* máy cảm ứng: không có hover thật -> không giữ trạng thái "nhặt lên" sau khi chạm */
+@media (hover:none){.vcard:hover,.suggests button:hover{transform:none}.vcard:hover .vcard-media img,.vcard:hover .vcard-name .arr{transform:none}}
+.suggests button,.gd-idea,.btn,.back{transition:transform .22s var(--ease-spring),border-color .18s ease,color .18s ease,background .18s ease}
+.suggests button:hover{transform:translateY(-2px)}
+.chat .chatbar{transition:box-shadow .3s var(--ease-spring),border-color .2s ease}
+.chat .chatbar:focus-within{box-shadow:0 0 0 5px color-mix(in srgb,var(--accent2) 16%,transparent),0 12px 30px rgba(60,45,25,.16)}
+.gd-row input,.ws-draft-row input{transition:border-color .18s ease,box-shadow .28s var(--ease-spring)}
+.gd-row input:focus,.ws-draft-row input:focus{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent2) 14%,transparent)}
+.chat .chatbar #go{transition:transform .2s var(--ease-spring),filter .18s ease,box-shadow .26s ease}
+.chat .chatbar #go:hover{filter:brightness(1.08);box-shadow:0 8px 18px color-mix(in srgb,var(--accent2) 28%,transparent)}
+.chat .chatbar #go:active{filter:brightness(.96)}
+
+/* ---------- 4. FOCUS: bàn phím luôn thấy đang ở đâu ---------- */
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--accent2);outline-offset:2px;border-radius:8px}
+.chat .chatbar input:focus-visible,.gd-row input:focus-visible,.ws-draft-row input:focus-visible,.chatbar input:focus-visible{outline:none}
+
+/* ---------- 5. RESPONSE: phản hồi TỨC THÌ lúc nhấn xuống (không chờ thả) ---------- */
+/* đặt sau các rule :hover để khi vừa trỏ vừa nhấn thì trạng thái nhấn thắng */
+.vcard:active,.krow:active,.tile:active{transform:translateY(0) scale(.985)!important;transition-duration:var(--press-ms)!important;transition-timing-function:ease-out!important}
+.chat .chatbar #go:active,.gd-row .btn:active,.bld-actions .btn:active{transform:scale(.965)!important;transition-duration:var(--press-ms)!important}
+.suggests button:active,.mode-switch button:active,.filters button:active,.gd-idea:active,.back:active,.btn:active{transform:scale(.96)!important;transition-duration:var(--press-ms)!important;transition-timing-function:ease-out!important}
+
+/* ---------- 6. DELIGHT: các khối "hiện ra" (vật liệu hoá) theo nhịp, chỉ opacity+transform ---------- */
+@keyframes apple-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.grid8 .vcard{animation:apple-rise .44s var(--ease-spring) backwards;animation-delay:calc(var(--i,0)*24ms)}
+.grid8 .vcard:nth-child(1){--i:0}.grid8 .vcard:nth-child(2){--i:1}.grid8 .vcard:nth-child(3){--i:2}.grid8 .vcard:nth-child(4){--i:3}
+.grid8 .vcard:nth-child(5){--i:4}.grid8 .vcard:nth-child(6){--i:5}.grid8 .vcard:nth-child(7){--i:6}.grid8 .vcard:nth-child(8){--i:7}
+.head-row{animation:apple-rise .38s var(--ease-spring) backwards}
+.chat{animation:apple-rise .46s var(--ease-spring) .1s backwards}
+
+/* ---------- 7. ACCESSIBILITY: tôn trọng thiết lập của hệ điều hành ---------- */
+@media (prefers-reduced-motion:reduce){
+  .grid8 .vcard,.head-row,.chat,.live,.grid8.pg-in{animation:none!important}
+  .vcard,.krow,.tile,.panel,.gd-cta,.tile .shot,.suggests button,.gd-idea,.btn,.back,.chat .chatbar,.gd-row input,.ws-draft-row input,.chat .chatbar #go,.vcard-media img,.vcard-name .arr{transition:none!important}
+  .vcard:hover,.krow:hover,.tile:hover,.suggests button:hover,.chat .chatbar #go:hover{transform:none!important;filter:none}
+  .vcard:hover .vcard-media img,.vcard:hover .vcard-name .arr{transform:none}
+  .tile-info{transform:none!important;transition:none!important}
+  .rail-track{transition:none}
+  .chat .chatbar:focus-within{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent2) 18%,transparent),0 10px 28px rgba(60,45,25,.16)}
+}
+@media (prefers-reduced-transparency:reduce){
+  header{background:var(--bg)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 1px 0 var(--line)}
+  .vcard-badges span,.hud-tag,.tile-info,.stage-telemetry{backdrop-filter:none!important;background:var(--surface)!important;color:var(--ink)!important}
+  .vcard,.panel,.gd-cta,.krow,.tile .shot{box-shadow:0 0 0 1px var(--line)}
+}
+@media (prefers-contrast:more){
+  .vcard,.panel,.gd-cta,.krow,.tile .shot{border-color:var(--ink2)}
+  .vcard-line,.krow-info .ki span,.chat-hint,.sub-ask,.foot,.gd-start,.vcard-line b{color:var(--ink)}
+  .vcard-badges span{background:#000!important;color:#fff!important}
+  .chat .chatbar{border-color:var(--ink)}
+}
+
+/* ---------- iOS Safari hardening 30/10/2026 (không đổi bố cục desktop) ---------- */
+/* Ô nhập 15px làm iOS tự zoom khi focus -> 16px ở mobile; chữ không bị tự phóng to */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:700px){.chat .chatbar input{font-size:16px;height:48px}}
+/* Bỏ trễ 300ms khi chạm; chỉ chỉnh hành vi chạm, không đổi kích thước */
+.btn,.back,.mode-switch button,.filters button,.suggests button,.kit-option,.vcard,.pager button,.vsoon-cta{touch-action:manipulation}
+</style>
+</head>
+<body data-type="english-learning">
+<div class="frame">
+  <header>
+    <div class="wordmark">
+      SoKinL <span>studio</span>
+      <em class="tag-3d">Dựng videos miễn phí</em>
+    </div>
+    <div class="grow"></div>
+    <div class="hdr-group" id="hdrSlot"></div>
+  </header>
+  <main id="main">
+    <div class="wrap" id="view"></div>
+  </main>
+</div>
+
+<script>
+/* ============================================================================
+   1. DANH MỤC 8 KIỂU VIDEO + TRẠNG THÁI DỮ LIỆU THỜI GIAN THỰC (LIVE STATE)
+   ============================================================================ */
+const TYPES = [
+  { id:"english-learning", name:"Dạy con tiếng Anh", cat:"edu", tags:["75s","không cần ảnh"], okNoAsset:true,
+    sub:"Sửa lỗi con nói sai, có phiên âm", art:"edu", layout:"notes", meshName:"PARROT + NOTE 3D",
+    canDo:"Sửa 2–3 lỗi ngữ pháp con hay nói sai, có phiên âm và giọng đọc mẫu để con bắt chước.",
+    need:"Một câu con nói sai (hoặc chọn từ mẫu) — không cần ảnh.",
+    result:"Video 75 giây sửa 2–3 lỗi tiếng Anh con bạn nói sai mỗi ngày, có phiên âm chuẩn.",
+    forWho:"Phụ huynh có con 6–11 tuổi, giáo viên tiểu học.",
+    ideas:["Con tôi nói I'm agree mỗi ngày","Con nói informations","Con nói I very like"],
+    example:"“Con nói I’m agree mỗi ngày” → sửa thành “I agree”, kèm phiên âm /aɪ əˈɡriː/." },
+  { id:"farm", name:"Bán nông sản", cat:"sell", tags:["35s","3–5 ảnh"],
+    sub:"Kể chuyện món hàng trên bàn xoay 3D", art:"farm", layout:"photos", meshName:"HONEY JAR 3D",
+    canDo:"Kể chuyện một món hàng trên bàn xoay 3D: tên món, giá, nguồn gốc, cách đặt.",
+    need:"3–5 ảnh chụp thật của người bán + tên món + giá + kênh đặt hàng.",
+    result:"Video 35 giây kể chuyện một món hàng bằng ảnh thật của bạn.",
+    forWho:"Nhà vườn, người bán nông sản online ở tỉnh.",
+    ideas:["Nhà tôi bán mật ong rừng","Chôm chôm Long Khánh 45k/kg, đặt qua Zalo","Vựa xoài nhà tôi mới hái hôm nay"],
+    example:"“Nhà tôi bán chôm chôm Long Khánh 45k/kg, đặt qua Zalo”." },
+  { id:"tech", name:"Giải thích công nghệ", cat:"edu", tags:["60s","dẫn nguồn"], okNoAsset:true,
+    sub:"Bóc tách phần cứng & thông số 3D", art:"tech", layout:"board", meshName:"ISO HARDWARE 3D",
+    canDo:"Bóc tách lớp phần cứng/thông số thành bảng vẽ 3D dần, có dẫn nguồn ở cảnh cuối.",
+    need:"Chủ đề + 3 ý chính + 1 nguồn để dẫn.",
+    result:"Video 60 giây giải thích một tin công nghệ, có dẫn nguồn ở cảnh cuối.",
+    forWho:"Người làm nội dung công nghệ, chủ kênh review đồ.",
+    ideas:["Giải thích Wi-Fi 7 khác Wi-Fi 6 ở đâu","Chip 3nm nhanh hơn 5nm bao nhiêu"],
+    example:"“Wi-Fi 7 khác Wi-Fi 6 ở đâu” — nhanh hơn 2,4 lần, 320 MHz, nguồn Wi-Fi Alliance." },
+  { id:"option-compare", name:"So sánh lựa chọn", cat:"edu", tags:["48s","không cần ảnh"], okNoAsset:true,
+    sub:"3 tháp dữ liệu 3D cạnh nhau, chốt 1 cái", art:"compare", layout:"cols", meshName:"DATA TOWERS 3D",
+    canDo:"Dựng 3–4 lựa chọn thành tháp dữ liệu 3D cạnh nhau rồi chốt một phương án ở cảnh cuối.",
+    need:"Tên 3–4 lựa chọn đang cân nhắc — không cần ảnh.",
+    result:"Video 48 giây đặt 3–4 lựa chọn cạnh nhau và chốt một cái.",
+    forWho:"Người đang phân vân chọn mua, người hay tư vấn trong group.",
+    ideas:["CapCut, Premiere hay AI editor cho người mới?"],
+    example:"“So sánh CapCut, Premiere và AI editor cho người mới” → chốt CapCut." },
+  { id:"explainer", name:"Giải thích quy trình", cat:"edu", tags:["75s","chỉ nhạc"], okNoAsset:true,
+    sub:"3 bước: việc tay → máy làm thay", art:"explainer", layout:"steps", meshName:"FLOW NODES 3D",
+    canDo:"Dựng quy trình đang làm tay thành 3 khối 3D, luồng hạt chạy qua từng bước để thấy máy làm thay.",
+    need:"3 bước bạn đang làm tay — không cần ảnh.",
+    result:"Video 75 giây biến một việc làm tay thành quy trình có phần mềm làm thay.",
+    forWho:"Chủ hộ kinh doanh, người làm nghề muốn dạy lại cho nhân viên.",
+    ideas:["Nghề tôi đang ghi sổ tay, muốn giải thích cách tự động hoá","Mỗi tối chép công nợ vào sổ"],
+    example:"“Mỗi tối chép công nợ vào sổ → cuối tháng đối soát → máy tự nhắc khách”." },
+  { id:"comic", name:"Truyện tranh ra mắt", cat:"story", tags:["35s","không cần ảnh"], okNoAsset:true,
+    sub:"4 khung truyện đa tầng chiều sâu", art:"comic", layout:"panels", meshName:"COMIC PARALLAX 3D",
+    canDo:"Chia một thông báo thành 4 khung truyện nhiều lớp chiều sâu, có câu bùng nổ ở khung cuối.",
+    need:"Tin cần báo + 1 câu bùng nổ — không cần ảnh.",
+    result:"Video 35 giây truyện tranh cho một thông báo ra mắt.",
+    forWho:"Chủ thương hiệu nhỏ cần báo tin ra mắt hoặc bùng nổ.",
+    ideas:["Ra mắt bộ 12 mẫu dựng mới","Khai trương chi nhánh thứ 2"],
+    example:"“Ra mắt 12 mẫu túi mới” → khung cuối “BÙM! 12 mẫu mới”." },
+  { id:"product-promo", name:"Quảng cáo shop", cat:"sell", tags:["20s","1–6 ảnh"],
+    sub:"Bàn xoay studio 3D, nhịp nhanh", art:"promo", layout:"strip", meshName:"STUDIO MONOLITH 3D",
+    canDo:"Dải sản phẩm trên bàn xoay studio 3D, ánh sáng rim-light, nhịp nhanh, không lời.",
+    need:"1–6 ảnh sản phẩm + giá lớn.",
+    result:"Video 20 giây cho 1–6 sản phẩm, nhịp nhanh, không cần thu giọng.",
+    forWho:"Chủ shop online bán ít mẫu, cần video nhanh trong ngày.",
+    ideas:["Shop tôi có 3 mẫu túi da mới, 199k","Mới về 5 mẫu áo hè"],
+    example:"“Shop có 3 mẫu túi da mới, 199k”." },
+  { id:"profile-intro", name:"Giới thiệu hồ sơ", cat:"story", tags:["40s","khổ ngang"],
+    sub:"Showreel 16:9 cột mốc sự nghiệp 3D", art:"profile", layout:"wide", meshName:"TIMELINE MONUMENT 3D",
+    canDo:"Dựng 3 cột mốc sự nghiệp thành khối 3D trên trục thời gian, khổ ngang 16:9.",
+    need:"3 cột mốc (năm + thành tích) hoặc link website để tự lấy số liệu.",
+    result:"Video 40 giây hồ sơ nghề nghiệp, khổ ngang, lấy từ website.",
+    forWho:"Người hành nghề muốn gửi khách một hồ sơ ngắn.",
+    ideas:["Giới thiệu tôi là kiến trúc sư 12 năm nghề","Tôi làm mộc 8 năm, xưởng ở Thủ Đức"],
+    example:"“2012 tốt nghiệp kiến trúc · 2018 40 công trình · 2026 studio riêng”." },
+  { id:"big-canvas", name:"Bản đồ tư duy lớn", cat:"edu", tags:["90–180s","không cần ảnh"], okNoAsset:true,
+    sub:"Vẽ tay MỘT bản đồ tư duy nhiều nhánh, camera đi theo nét vẽ", art:"bigcanvas", layout:"canvas", meshName:"INK MAP 3D",
+    canDo:"Vẽ MỘT bản đồ tư duy lớn trên giấy ấm bằng bút mực: mỗi nhánh một màu, camera đi theo nét vẽ, giọng đọc dẫn từ nhánh gốc ra từng nhánh.",
+    need:"Một chủ đề nhiều nhánh + 3–6 ý cho mỗi nhánh — không cần ảnh.",
+    result:"Video 90–180 giây vẽ trọn một bản đồ tư duy về một chủ đề, xem hết là hiểu.",
+    forWho:"Người dạy học, người làm nội dung kiến thức, người thuyết trình nội bộ.",
+    ideas:["Vì sao lạm phát ảnh hưởng ví tiền của bạn","Não bộ học từ vựng thế nào","Toàn cảnh AI tạo sinh 2026 có những gì"],
+    example:"“Vì sao lạm phát ảnh hưởng ví tiền của bạn” → bản đồ 4 nhánh: lãi suất, lương, giá nhà, tiết kiệm." }
+];
+const byId = Object.fromEntries(TYPES.map(t => [t.id, t]));
+
+/* Lộ trình 20 kiểu: 9 đã có + 11 sắp có (giả lập "coming soon", không bấm được). */
+const COMING = [
+  { n:10, name:"Cắt ý podcast",        promise:"Cắt 3–5 đoạn đắt nhất từ podcast dài thành short." },
+  { n:11, name:"Mở hộp sản phẩm",      promise:"Mở hộp + thông số + giá, ghép từ ảnh thật của bạn." },
+  { n:12, name:"Tin nhanh 60 giây",    promise:"Một tin đáng chú ý mỗi ngày, có dẫn nguồn ở cảnh cuối." },
+  { n:13, name:"Kể chuyện thiếu nhi",  promise:"Truyện cổ tích 2–3 phút, giọng kể ấm, hình vẽ tay." },
+  { n:14, name:"Món ăn 30 giây",       promise:"Công thức 3 bước, quay nguyên liệu thật của bạn." },
+  { n:15, name:"Tóm tắt sách",         promise:"Một cuốn sách trong 90 giây, 3 ý đáng nhớ nhất." },
+  { n:16, name:"Điểm đến du lịch",     promise:"Một địa điểm trong 45 giây: ảnh thật + lịch trình." },
+  { n:17, name:"Lộ trình học",         promise:"Biến mục tiêu thành lộ trình từng tuần, có mốc kiểm tra." },
+  { n:18, name:"Ra mắt sản phẩm",      promise:"Teaser 15 giây cho sản phẩm mới, nhịp nhanh, có giá." },
+  { n:19, name:"Tuyển dụng",           promise:"Một vị trí tuyển dụng trong 40 giây: việc, lương, cách nộp." },
+  { n:20, name:"Gỡ hiểu lầm",          promise:"Bẻ một tin sai phổ biến bằng bằng chứng, có dẫn nguồn." },
+];
+
+/* Hướng dẫn làm video riêng cho từng kiểu — hiển thị khi bấm 1 thẻ ở màn đầu.
+   prep: chuẩn bị trước; steps: 4 bước; tip: mẹo ngắn; start: cách có bản nháp. */
+const GUIDE = {
+  "english-learning": {
+    prep: ["1 câu con đang nói sai (hoặc chọn 1 trong 3 câu mẫu)", "Tuổi của con (không bắt buộc) — để lời thoại xưng hô đúng", "Không cần ảnh, không cần quay gì"],
+    steps: [
+      { t: "Chọn 1 câu sai cần sửa", d: "Bấm 1 câu mẫu, hoặc gõ đúng câu con bạn nói sai mỗi ngày. Một video chỉ sửa 2–3 lỗi." },
+      { t: "Bấm dựng", d: "Dự án có sẵn khung kịch bản mẫu 60–90 giây; bạn thay câu của con vào là xong." },
+      { t: "Kiểm phiên âm và giọng đọc", d: "Nghe lại giọng đọc mẫu; sai dấu hay sai phiên âm thì sửa ở phần kịch bản." },
+      { t: "Duyệt rồi tải", d: "Duyệt bước A (nội dung) và B (khung hình), rồi tải MP4 kèm phụ đề .srt." }
+    ],
+    tip: "Cùng một lỗi lặp 3 lần trong tuần tốt hơn 10 lỗi trong 1 video — con chỉ nhớ cái được lặp.",
+    start: "Kiểu này dùng khung kịch bản mẫu — bạn chỉ cần thay câu của con rồi duyệt."
+  },
+  "farm": {
+    prep: ["3–5 ảnh thật của món hàng (chụp dọc, đủ sáng)", "Tên món + giá bán (VD: chôm chôm Long Khánh 45k/kg)", "Kênh nhận đơn: Zalo / Facebook / số điện thoại", "Có clip ngắn lúc hái hoặc đóng gói thì càng tốt"],
+    steps: [
+      { t: "Chọn 3–5 ảnh thật", d: "Ảnh tự nhiên ở vườn hay trên bàn nhà tốt hơn ảnh studio. Không dùng ảnh lấy trên mạng." },
+      { t: "Gõ 1 câu: món + giá + kênh", d: "VD “Nhà tôi bán chôm chôm Long Khánh 45k/kg, đặt qua Zalo”." },
+      { t: "Bấm dựng — studio viết nháp", d: "Kịch bản 35 giây: mở bằng món hàng → nguồn gốc → giá → cách đặt." },
+      { t: "Thêm ảnh, duyệt A/B, tải MP4", d: "Mở xưởng dựng, thả ảnh vào mục Nguồn liệu, duyệt nội dung rồi mới xuất video." }
+    ],
+    tip: "Chụp dọc 9:16 cho khỏi bị cắt; ảnh ngang sẽ mất hai bên khi dựng video dọc.",
+    start: "Bấm dựng là studio tự viết bản nháp kịch bản từ đúng câu của bạn."
+  },
+  "tech": {
+    prep: ["Chủ đề cần giải thích, gói trong 1 câu", "3 ý chính — mỗi ý nên có 1 con số hoặc 1 so sánh", "1 nguồn để dẫn ở cảnh cuối (link bài báo / trang hãng)"],
+    steps: [
+      { t: "Chốt 1 luận đề", d: "Một video trả lời đúng một câu hỏi. Đừng gộp 3 chủ đề vào 60 giây." },
+      { t: "Gom 3 ý + 1 nguồn", d: "Số liệu phải có nguồn — số không nguồn sẽ bị chặn ở bước duyệt A." },
+      { t: "Bấm dựng", d: "Studio viết nháp 60–240 giây, có cảnh bảng số và cảnh dẫn nguồn ở cuối." },
+      { t: "Duyệt A → B → tải MP4", d: "Bước A kiểm số liệu và nguồn; sai số phải sửa trước khi xuất video." }
+    ],
+    tip: "Không có nguồn thì bỏ con số đi và so sánh định tính — thà ít số còn hơn số sai.",
+    start: "Bấm dựng là studio tự viết bản nháp kịch bản từ đúng câu của bạn."
+  },
+  "comic": {
+    prep: ["Tin cần báo, gói trong 1 câu", "1 câu bùng nổ ngắn 2–4 từ (VD “BÙM! 12 mẫu mới”)", "Không cần ảnh"],
+    steps: [
+      { t: "Viết tin cần báo", d: "Ra mắt gì, cho ai, khi nào — chỉ một tin duy nhất." },
+      { t: "Chọn câu bùng nổ", d: "Càng ngắn càng mạnh; viết hoa và đặt ở khung truyện cuối." },
+      { t: "Bấm dựng rồi tạo nháp mẫu", d: "Vào xưởng dựng, bấm “Tạo dữ liệu nháp mẫu” để có 4 khung truyện mẫu." },
+      { t: "Duyệt rồi tải", d: "Sửa chữ trong từng khung, duyệt A/B, xuất MP4 20–60 giây." }
+    ],
+    tip: "Đừng nhồi 2 thông báo vào 1 video comic — khung cuối chỉ nên có đúng 1 câu.",
+    start: "Bấm dựng để mở dự án, rồi bấm “Tạo dữ liệu nháp mẫu” trong xưởng dựng."
+  },
+  "option-compare": {
+    prep: ["Tên 3–4 lựa chọn đang cân nhắc", "Tiêu chí so: giá / dễ dùng / tốc độ / pin…", "Không cần ảnh"],
+    steps: [
+      { t: "Liệt kê 3–4 lựa chọn", d: "Quá 4 lựa chọn là người xem không nhớ nổi thứ tự." },
+      { t: "Nói rõ tiêu chí so", d: "Cùng một thang điểm cho mọi lựa chọn — đừng so bằng cảm tính." },
+      { t: "Bấm dựng rồi tạo nháp mẫu", d: "3 tháp dữ liệu cạnh nhau, cảnh cuối chốt đúng một phương án." },
+      { t: "Duyệt A/B rồi tải", d: "Kiểm điểm số hiển thị trên hình có khớp nhau trước khi xuất." }
+    ],
+    tip: "Người xem vào để biết CHỐT CÁI NÀO — câu chốt phải nằm trong 5 giây cuối.",
+    start: "Bấm dựng để mở dự án, rồi bấm “Tạo dữ liệu nháp mẫu” trong xưởng dựng."
+  },
+  "explainer": {
+    prep: ["3 bước bạn đang làm tay, đúng thứ tự", "Bước nào muốn máy làm thay", "Không cần ảnh — video chỉ có nhạc"],
+    steps: [
+      { t: "Viết 3 bước đang làm tay", d: "VD: chép sổ tay mỗi tối → đối soát hoá đơn → nhắc công nợ." },
+      { t: "Chỉ ra chỗ máy làm thay", d: "Chọn 1 bước để phần mềm làm hộ; đừng tự động hoá cả 3." },
+      { t: "Bấm dựng rồi tạo nháp mẫu", d: "Ba khối nối nhau, luồng chạy qua từng bước để thấy máy làm thay." },
+      { t: "Duyệt rồi tải", d: "Video không lời, nên chữ trên hình phải tự đọc được: duyệt kỹ bước B." }
+    ],
+    tip: "Dùng đúng từ nghề của bạn (công nợ, sổ tay, vựa) — người xem phải thấy quen.",
+    start: "Bấm dựng để mở dự án, rồi bấm “Tạo dữ liệu nháp mẫu” trong xưởng dựng."
+  },
+  "product-promo": {
+    prep: ["1–6 ảnh sản phẩm, cùng nền và cùng ánh sáng", "Tên sản phẩm + giá lớn (199K, 250.000đ)", "Không cần giọng đọc"],
+    steps: [
+      { t: "Chọn 1–6 ảnh đẹp nhất", d: "Cùng một nền, cùng ánh sáng — ảnh nền sạch lên video gọn hơn." },
+      { t: "Ghi tên + giá", d: "Giá phải đọc được ngay 2 giây đầu, vì video không có lời." },
+      { t: "Bấm dựng rồi tạo nháp mẫu", d: "Dải sản phẩm trên bàn xoay, nhịp nhanh, 15–25 giây." },
+      { t: "Duyệt rồi tải", d: "Xuất 9:16 cho TikTok/Reels/Shorts, hoặc xuất CapCut nếu muốn sửa tay." }
+    ],
+    tip: "Video không lời thì mọi thông tin phải nằm trên hình: tên, giá, kênh đặt hàng.",
+    start: "Bấm dựng để mở dự án, rồi bấm “Tạo dữ liệu nháp mẫu” trong xưởng dựng."
+  },
+  "profile-intro": {
+    prep: ["3 cột mốc: năm + thành tích có số", "Link website/portfolio (nếu có)", "Ảnh chân dung (tuỳ chọn)", "Kiểu này xuất khổ ngang 16:9"],
+    steps: [
+      { t: "Gom 3 cột mốc", d: "VD: 2012 tốt nghiệp · 2018 40 công trình · 2026 studio riêng." },
+      { t: "Điền 3 cột mốc vào dự án", d: "Kiểu này chưa có nháp tự động — bạn nhập 3 cột mốc trong xưởng dựng." },
+      { t: "Kiểm tên, năm, con số", d: "Video hồ sơ là thứ gửi khách, sai một con số là mất uy tín." },
+      { t: "Duyệt A/B rồi tải", d: "Xuất 16:9 để gửi khách/đối tác, không dùng cho TikTok." }
+    ],
+    tip: "Mỗi cột mốc nên có một con số, và ba mốc phải khác nhau về ý — đừng lặp.",
+    start: "Kiểu này chưa có nháp tự động: bấm dựng để tạo dự án, rồi nhập 3 cột mốc trong xưởng dựng."
+  },
+  "big-canvas": {
+    prep: ["Một chủ đề đủ lớn để chia 3–5 nhánh (VD: lạm phát, AI tạo sinh, cách học từ vựng)", "Mỗi nhánh 3–6 ý ngắn — càng cụ thể càng dễ vẽ", "Không cần ảnh, không cần quay gì"],
+    steps: [
+      { t: "Chốt chủ đề và các nhánh", d: "Gõ chủ đề + liệt kê 3–5 nhánh, mỗi nhánh 3–6 ý. Video dài 90–180 giây nên chủ đề phải đủ rộng." },
+      { t: "Bấm dựng — studio xếp bản đồ", d: "Studio dựng bản đồ tư duy bằng bút mực, mỗi nhánh một màu, camera đi theo nét vẽ." },
+      { t: "Nghe giọng đọc, sửa nhánh sai", d: "Nghe lại phần dẫn từng nhánh; sai ý hay sai dấu thì sửa ở phần kịch bản, rồi dựng lại." },
+      { t: "Duyệt rồi tải", d: "Duyệt bước A (nội dung) và B (khung hình), rồi tải MP4 kèm phụ đề .srt." }
+    ],
+    tip: "Một bản đồ chỉ nên có 3–5 nhánh; nhiều hơn thì tách thành 2 video để người xem nhớ được.",
+    start: "Bấm dựng là studio tự viết bản nháp kịch bản từ đúng chủ đề của bạn."
+  }
+};
+
+
+const CAM_MODES = [
+  { id:"orbit", label:"Xoay quanh", pitch:0.28, fov:3.4, speed:1.0 },
+  { id:"iso",   label:"Nhìn nghiêng", pitch:0.62, fov:3.8, speed:0.55 },
+  { id:"tilt",  label:"Từ dưới lên", pitch:-0.18, fov:3.1, speed:0.8 },
+  { id:"macro", label:"Soi thật gần", pitch:0.15, fov:2.25, speed:0.45 }
+];
+
+const BEATS_60_90 = [
+  { id:0, time:"0–3s",   name:"Hook mồi 30%", desc:"Đánh trúng lỗi/nỗi đau quen thuộc" },
+  { id:1, time:"3–15s",  name:"Luận đề",      desc:"Chốt nguyên tắc cốt lõi ngắn gọn" },
+  { id:2, time:"15–45s", name:"2 Luận điểm",  desc:"Bóc tách bằng chứng trực quan 3D" },
+  { id:3, time:"45–60s", name:"Phản biện",    desc:"Trường hợp ngoại lệ cần lưu ý" },
+  { id:4, time:"60–75s", name:"Quyết định/CTA", desc:"Áp dụng ngay trong 1 bước" }
+];
+
+const STATE = {
+  gridPage: 0,
+  stageMode: "grid", // "grid" | "list"
+  filter: "all",     // "all" | "sell" | "edu" | "story"
+  wireframe: false,
+  camModeIdx: 0,
+  explode: 0.35,     // 0..1 độ tách lớp 3D
+  speed: 1.0,        // tốc độ xoay 3D
+  beatIdx: 0,        // 0..4 beat hiện tại
+  ringAngle: 0,      // góc xoay vòng 3D
+  // Dữ liệu live của từng kiểu (sửa ở cột trái -> đổi ngay trong cảnh 3D)
+  edu: {
+    wrong: "I'm agree",
+    right: "I agree",
+    ipa: "/aɪ əˈɡriː/",
+    voiceOn: true
+  },
+  farm: {
+    title: "CHANH ĐÀO MẬT ONG",
+    price: "250.000đ / hũ",
+    cta: "Nhắn Zalo đặt hàng",
+    variant: 0
+  },
+  tech: {
+    topic: "Wi-Fi 7 vs Wi-Fi 6",
+    b1: "Tốc độ nhanh hơn 2,4 lần",
+    b2: "Băng thông 320 MHz",
+    b3: "Độ trễ giảm 75%",
+    src: "Wi-Fi Alliance"
+  },
+  compare: {
+    aName: "CapCut",   aScore: 68,
+    bName: "SoKinL 3D", bScore: 94,
+    cName: "Premiere", cScore: 76,
+    winner: "B"
+  },
+  explainer: {
+    s1: "1. Chép sổ tay mỗi tối",
+    s2: "2. Đối soát hoá đơn",
+    s3: "3. Máy tự nhắc công nợ",
+    activeStep: 2
+  },
+  comic: {
+    fx: "BÙM!",
+    sub: "RA MẮT 12 MẪU MỚI",
+    activePanel: 0
+  },
+  promo: {
+    skuName: "Túi Da Ruby",
+    price: "199K",
+    mood: "rose" // "rose" | "gold" | "obsidian"
+  },
+  profile: {
+    m1: "2012 · Kiến trúc sư",
+    m2: "2018 · 40 Công trình",
+    m3: "2026 · Studio riêng"
+  }
+};
+
+/* ============================================================================
+   2. ENGINE ĐỒ HOẠ 3D THỜI GIAN THỰC (REAL-TIME 3D PROJECTION & SHADING ENGINE)
+   Chạy mượt 60fps trên mọi trình duyệt + hỗ trợ 8 viewport 3D cùng lúc
+   ============================================================================ */
+const activeViewports = new Set();
+
+function rotX(p, a) {
+  const c = Math.cos(a), s = Math.sin(a);
+  return [p[0], p[1]*c - p[2]*s, p[1]*s + p[2]*c];
+}
+function rotY(p, a) {
+  const c = Math.cos(a), s = Math.sin(a);
+  return [p[0]*c + p[2]*s, p[1], -p[0]*s + p[2]*c];
+}
+function rotZ(p, a) {
+  const c = Math.cos(a), s = Math.sin(a);
+  return [p[0]*c - p[1]*s, p[0]*s + p[1]*c, p[2]];
+}
+function transformPt(p, rx, ry, rz, tx=0, ty=0, tz=0) {
+  let v = [p[0], p[1], p[2]];
+  if (rz) v = rotZ(v, rz);
+  if (ry) v = rotY(v, ry);
+  if (rx) v = rotX(v, rx);
+  return [v[0]+tx, v[1]+ty, v[2]+tz];
+}
+function projectPt(p, w, h, fovScale, camDist) {
+  const z = p[2] + camDist;
+  const safeZ = Math.max(0.4, z);
+  const scale = (Math.min(w, h) * 0.92) / (fovScale * safeZ) * 2.2;
+  return {
+    x: w * 0.5 + p[0] * scale,
+    y: h * 0.52 - p[1] * scale,
+    z: safeZ,
+    scale
+  };
+}
+
+// Hàm tính độ sáng mặt 3D theo góc chiếu sáng (Real-time Lambertian Shading)
+function shadeColor(hex, v0, v1, v2, rx, ry, rz) {
+  if (!hex || hex[0] !== "#" || hex.length !== 7) return hex;
+  const a = transformPt(v0, rx, ry, rz);
+  const b = transformPt(v1, rx, ry, rz);
+  const c = transformPt(v2, rx, ry, rz);
+  const ux = b[0]-a[0], uy = b[1]-a[1], uz = b[2]-a[2];
+  const vx = c[0]-a[0], vy = c[1]-a[1], vz = c[2]-a[2];
+  let nx = uy*vz - uz*vy, ny = uz*vx - ux*vz, nz = ux*vy - uy*vx;
+  const len = Math.hypot(nx, ny, nz) || 1;
+  nx /= len; ny /= len; nz /= len;
+  const dot = nx * 0.45 + ny * 0.68 + nz * 0.58;
+  const factor = 0.86 + dot * 0.24;
+  const r = Math.min(255, Math.max(0, Math.round(parseInt(hex.slice(1,3), 16) * factor)));
+  const g = Math.min(255, Math.max(0, Math.round(parseInt(hex.slice(3,5), 16) * factor)));
+  const bl = Math.min(255, Math.max(0, Math.round(parseInt(hex.slice(5,7), 16) * factor)));
+  return `rgb(${r},${g},${bl})`;
+}
+
+// Tạo hình hộp 3D (6 mặt, 8 đỉnh)
+function makeBoxFaces(hx, hy, hz, colorTop, colorSide, colorFront, opts={}) {
+  const tx = opts.tx||0, ty = opts.ty||0, tz = opts.tz||0;
+  const lrx = opts.rx||opts.lrx||0, lry = opts.ry||opts.lry||0, lrz = opts.rz||opts.lrz||0;
+  const v = [
+    [-hx,-hy,-hz], [hx,-hy,-hz], [hx,hy,-hz], [-hx,hy,-hz],
+    [-hx,-hy, hz], [hx,-hy, hz], [hx,hy, hz], [-hx,hy, hz]
+  ].map(pt => transformPt(pt, lrx, lry, lrz, tx, ty, tz));
+  return [
+    { idx:[3,2,6,7], col:colorTop,   stroke:opts.stroke }, // top
+    { idx:[0,1,5,4], col:colorSide,  stroke:opts.stroke }, // bottom
+    { idx:[4,5,6,7], col:colorFront, stroke:opts.stroke, label:opts.label }, // front
+    { idx:[1,0,3,2], col:colorSide,  stroke:opts.stroke }, // back
+    { idx:[0,4,7,3], col:colorSide,  stroke:opts.stroke }, // left
+    { idx:[5,1,2,6], col:colorSide,  stroke:opts.stroke }  // right
+  ].map(f => ({ verts: f.idx.map(i => v[i]), col: f.col, stroke: f.stroke, label: f.label }));
+}
+
+// Tạo hình trụ/lăng trụ đa giác 3D (vd: hũ mật ong, chai mỹ phẩm, ống kính)
+function makePrismFaces(radiusTop, radiusBot, height, segs, colTop, colSideA, colSideB, opts={}) {
+  const tx = opts.tx||0, ty = opts.ty||0, tz = opts.tz||0;
+  const lrx = opts.rx||opts.lrx||0, lry = opts.ry||opts.lry||0, lrz = opts.rz||opts.lrz||0;
+  const hy = height * 0.5;
+  const topRing = [], botRing = [];
+  for (let i=0; i<segs; i++) {
+    const a = (i / segs) * Math.PI * 2;
+    const ca = Math.cos(a), sa = Math.sin(a);
+    topRing.push(transformPt([ca*radiusTop, hy, sa*radiusTop], lrx, lry, lrz, tx, ty, tz));
+    botRing.push(transformPt([ca*radiusBot, -hy, sa*radiusBot], lrx, lry, lrz, tx, ty, tz));
+  }
+  const faces = [];
+  for (let i=0; i<segs; i++) {
+    const ni = (i + 1) % segs;
+    faces.push({
+      verts: [botRing[i], botRing[ni], topRing[ni], topRing[i]],
+      col: i % 2 === 0 ? colSideA : colSideB,
+      stroke: opts.stroke
+    });
+  }
+  faces.push({ verts: topRing, col: colTop, stroke: opts.stroke });
+  return faces;
+}
+
+// Tạo khối bát diện / tinh thể 3D
+function makeOctahedronFaces(r, colA, colB, opts={}) {
+  const tx = opts.tx||0, ty = opts.ty||0, tz = opts.tz||0;
+  const top = [tx, ty + r*1.25, tz];
+  const bot = [tx, ty - r*1.25, tz];
+  const ring = [
+    [tx+r, ty, tz], [tx, ty, tz+r], [tx-r, ty, tz], [tx, ty, tz-r]
+  ];
+  const faces = [];
+  for (let i=0; i<4; i++) {
+    const ni = (i+1)%4;
+    faces.push({ verts:[top, ring[i], ring[ni]], col: i%2===0 ? colA : colB, stroke:opts.stroke });
+    faces.push({ verts:[bot, ring[ni], ring[i]], col: i%2===0 ? colB : colA, stroke:opts.stroke });
+  }
+  return faces;
+}
+
+// Vẽ lưới sàn 3D (Floor Grid)
+function drawFloorGrid(ctx, w, h, rx, ry, fov, camDist, gridY, gridColor) {
+  ctx.save();
+  ctx.strokeStyle = gridColor;
+  ctx.lineWidth = 1;
+  const size = 1.9, steps = 6;
+  for (let i = -steps; i <= steps; i++) {
+    const t = (i / steps) * size;
+    const p1 = projectPt(transformPt([-size, gridY, t], rx, ry, 0), w, h, fov, camDist);
+    const p2 = projectPt(transformPt([ size, gridY, t], rx, ry, 0), w, h, fov, camDist);
+    ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+
+    const p3 = projectPt(transformPt([t, gridY, -size], rx, ry, 0), w, h, fov, camDist);
+    const p4 = projectPt(transformPt([t, gridY,  size], rx, ry, 0), w, h, fov, camDist);
+    ctx.beginPath(); ctx.moveTo(p3.x, p3.y); ctx.lineTo(p4.x, p4.y); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// Render danh sách mặt 3D có sắp xếp chiều sâu (Painter's Z-buffer + Lambertian Shading)
+function renderFaces(ctx, faces, w, h, rx, ry, rz, fov, camDist, wireframe) {
+  const projected = faces.map(f => {
+    const pts = f.verts.map(v => projectPt(transformPt(v, rx, ry, rz), w, h, fov, camDist));
+    const avgZ = pts.reduce((acc, p) => acc + p.z, 0) / pts.length;
+    const litCol = f.verts.length >= 3 ? shadeColor(f.col, f.verts[0], f.verts[1], f.verts[2], rx, ry, rz) : f.col;
+    return { pts, avgZ, col: litCol, stroke: f.stroke, label: f.label };
+  });
+  projected.sort((a, b) => b.avgZ - a.avgZ);
+
+  for (const pf of projected) {
+    ctx.beginPath();
+    ctx.moveTo(pf.pts[0].x, pf.pts[0].y);
+    for (let i=1; i<pf.pts.length; i++) ctx.lineTo(pf.pts[i].x, pf.pts[i].y);
+    ctx.closePath();
+    if (!wireframe) {
+      ctx.fillStyle = pf.col;
+      ctx.fill();
+    }
+    ctx.strokeStyle = wireframe ? (pf.stroke || "#52d6a4") : (pf.stroke || "rgba(255,255,255,0.16)");
+    ctx.lineWidth = wireframe ? 1.35 : 0.9;
+    ctx.stroke();
+  }
+}
+
+// Vẽ nhãn 3D neo theo toạ độ không gian (3D Anchored Floating Callout)
+function draw3DBadge(ctx, pt3d, text, subText, w, h, rx, ry, fov, camDist, bg, fg, accent) {
+  const p = projectPt(transformPt(pt3d, rx, ry, 0), w, h, fov, camDist);
+  ctx.save();
+  ctx.font = "700 11px 'Avenir Next', system-ui, sans-serif";
+  const tw = ctx.measureText(text).width;
+  const sw = subText ? ctx.measureText(subText).width * 0.85 : 0;
+  const bw = Math.max(tw, sw) + 18;
+  const bh = subText ? 34 : 22;
+  const bx = Math.max(8, Math.min(w - bw - 8, p.x - bw * 0.5));
+  const by = Math.max(26, Math.min(h - bh - 34, p.y - bh * 0.5));
+
+  ctx.fillStyle = bg;
+  ctx.strokeStyle = accent;
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.roundRect(bx, by, bw, bh, 6);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = fg;
+  ctx.textAlign = "center";
+  ctx.fillText(text, bx + bw * 0.5, by + 14);
+  if (subText) {
+    ctx.font = "500 9.5px 'SF Mono', ui-monospace, monospace";
+    ctx.fillStyle = accent;
+    ctx.fillText(subText, bx + bw * 0.5, by + 27);
+  }
+  ctx.restore();
+}
+
+/* ============================================================================
+   3. DỰNG 8 SÂN KHẤU 3D PROCEDURAL RIÊNG BIỆT CHO 8 KIỂU VIDEO
+   ============================================================================ */
+function drawSceneByType(vp, tSec) {
+  const { canvas, ctx, typeId } = vp;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const cw = canvas.clientWidth || 240;
+  const ch = canvas.clientHeight || 400;
+  if (canvas.width !== Math.round(cw * dpr) || canvas.height !== Math.round(ch * dpr)) {
+    canvas.width = Math.round(cw * dpr);
+    canvas.height = Math.round(ch * dpr);
+  }
+  ctx.save();
+  ctx.scale(dpr, dpr);
+
+  const cam = CAM_MODES[STATE.camModeIdx];
+  const rx = vp.userRx != null ? vp.userRx : cam.pitch + Math.sin(tSec * 0.7) * 0.06;
+  const ry = (vp.userRy != null ? vp.userRy : tSec * 0.65 * cam.speed * STATE.speed) + vp.hoverYaw;
+  const fov = cam.fov * (vp.zoom || 1);
+  const camDist = 3.6;
+  const wire = STATE.wireframe;
+  const ex = STATE.explode; // 0..1
+
+  let faces = [];
+
+  if (typeId === "english-learning") {
+    // Nền giấy kem ấm + Lưới 3D + Bảng giấy nhớ 3D + Vẹt Mint Voxel 3D + Sóng âm IPA
+    ctx.fillStyle = "#fbf8f1";
+    ctx.fillRect(0, 0, cw, ch);
+    drawFloorGrid(ctx, cw, ch, rx, ry, fov, camDist, -1.25, "rgba(82,214,164,0.28)");
+
+    // Tấm bảng giấy nhớ 3D nghiêng trong không gian
+    faces.push(...makeBoxFaces(0.95, 0.68, 0.07, "#fff3bf", "#efd585", "#ffe9a8", {
+      tx: -0.18, ty: 0.28 + Math.sin(tSec*2)*0.05, tz: -0.15 - ex*0.3, lrz: -0.06, stroke:"#d4b85c"
+    }));
+    // Thẻ câu đúng màu Mint nổi phía trước
+    faces.push(...makeBoxFaces(0.82, 0.28, 0.08, "#7ef0c4", "#2f9d77", "#52d6a4", {
+      tx: 0.12, ty: -0.35 + Math.cos(tSec*2.2)*0.04, tz: 0.35 + ex*0.35, stroke:"#1f4a3d"
+    }));
+    // Vẹt Voxel 3D (Thân + Đầu + Mỏ vàng + Cánh vỗ)
+    const wingY = Math.sin(tSec * 6) * 0.08;
+    faces.push(...makeBoxFaces(0.28, 0.34, 0.26, "#6ef2be", "#288563", "#52d6a4", {
+      tx: 0.68, ty: 0.15 + wingY, tz: 0.45, stroke:"#1f4a3d"
+    }));
+    faces.push(...makeBoxFaces(0.16, 0.1, 0.14, "#ffc21a", "#c98a00", "#ffae00", {
+      tx: 0.88, ty: 0.22 + wingY, tz: 0.52, stroke:"#8a5a00"
+    }));
+
+    renderFaces(ctx, faces, cw, ch, rx, ry, 0, fov, camDist, wire);
+
+    // Sóng âm IPA 3D nếu bật giọng đọc
+    if (STATE.edu.voiceOn) {
+      ctx.strokeStyle = "rgba(31,74,61,0.35)";
+      ctx.lineWidth = 1.5;
+      for (let r=1; r<=3; r++) {
+        const rad = ((tSec * 28 + r * 18) % 54);
+        const center = projectPt(transformPt([0.68, 0.15, 0.45], rx, ry, 0), cw, ch, fov, camDist);
+        ctx.beginPath();
+        ctx.arc(center.x, center.y, rad * 0.5, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+
+    draw3DBadge(ctx, [-0.15, 0.42, 0.2], `${STATE.edu.wrong} ✗`, `→ ${STATE.edu.right} ✓`, cw, ch, rx, ry, fov, camDist, "rgba(255,253,247,0.94)", "#a8321f", "#1f4a3d");
+    draw3DBadge(ctx, [0.1, -1.55, 0.5], STATE.edu.ipa, "Giọng Ngọc Huyền · 3D", cw, ch, rx, ry, fov, camDist, "#1f4a3d", "#effaf5", "#52d6a4");
+
+  } else if (typeId === "farm") {
+    // Nền đất ấm + Bàn xoay gỗ 3D + Hũ mật ong lục giác 3D + Nắp đỏ + Lá xoay quanh
+    const grad = ctx.createLinearGradient(0, 0, 0, ch);
+    grad.addColorStop(0, "#dec7a1");
+    grad.addColorStop(1, "#b59361");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, cw, ch);
+    drawFloorGrid(ctx, cw, ch, rx, ry, fov, camDist, -1.2, "rgba(75,59,40,0.22)");
+
+    // Đế gỗ tròn xoay
+    faces.push(...makePrismFaces(1.05, 1.12, 0.22, 10, "#9c7444", "#7d592e", "#694820", {
+      ty: -0.95, stroke:"#4b3b28"
+    }));
+    // Thân hũ mật ong 3D (tách lớp theo STATE.explode)
+    faces.push(...makePrismFaces(0.66, 0.62, 1.15, 8, "#f5c86c", "#e09f3e", "#b8731c", {
+      ty: -0.15, stroke:"#f8f0dd"
+    }));
+    // Lõi mật ong vàng óng bên trong
+    faces.push(...makePrismFaces(0.50, 0.48, 0.78, 6, "#ffda75", "#f2ae2e", "#d4880f", {
+      ty: -0.18 + ex*0.25, stroke:"#ffe9a8"
+    }));
+    // Nắp hũ đỏ nâu (nhấc lên khi kéo Explode)
+    faces.push(...makePrismFaces(0.70, 0.70, 0.24, 8, "#9e3522", "#7a2f1d", "#5c1f10", {
+      ty: 0.58 + ex * 0.55, stroke:"#f3e7cf"
+    }));
+
+    // 3 chiếc lá xanh bay quanh hũ mật ong
+    for (let i=0; i<3; i++) {
+      const ang = tSec * 1.1 + i * (Math.PI * 2 / 3);
+      faces.push(...makeBoxFaces(0.18, 0.04, 0.1, "#4e8046", "#35592f", "#3f6a38", {
+        tx: Math.cos(ang)*1.05, ty: 0.1 + Math.sin(tSec*2+i)*0.15, tz: Math.sin(ang)*1.05,
+        ry: -ang, stroke:"#d8bf99"
+      }));
+    }
+
+    renderFaces(ctx, faces, cw, ch, rx, ry, 0, fov, camDist, wire);
+    draw3DBadge(ctx, [0, 0.95 + ex*0.3, 0], STATE.farm.price, STATE.farm.title, cw, ch, rx, ry, fov, camDist, "#35592f", "#f8f0dd", "#d8bf99");
+
+  } else if (typeId === "tech") {
+    // Nền xanh đen công nghệ + 4 tầng phần cứng Isometric Exploded View
+    ctx.fillStyle = "#0a1419";
+    ctx.fillRect(0, 0, cw, ch);
+    drawFloorGrid(ctx, cw, ch, rx, ry, fov, camDist, -1.28, "rgba(116,224,200,0.18)");
+
+    const gap = 0.26 + ex * 0.42;
+    // Tầng 1: Đế tản nhiệt hợp kim
+    faces.push(...makeBoxFaces(0.95, 0.12, 0.95, "#19333d", "#102229", "#152c35", {
+      ty: -gap*1.4, stroke:"#2c5766"
+    }));
+    // Tầng 2: Bo mạch PCB + Chip xử lý trung tâm
+    faces.push(...makeBoxFaces(0.82, 0.08, 0.82, "#134e43", "#0b332b", "#176355", {
+      ty: -gap*0.4, stroke:"#52d6a4"
+    }));
+    // Tầng 3: Lõi lượng tử bát diện phát sáng
+    faces.push(...makeOctahedronFaces(0.36, "#74e0c8", "#299c84", {
+      ty: gap*0.45, stroke:"#e6f3f2"
+    }));
+    // Tầng 4: Khung vòm ăng-ten 320 MHz
+    faces.push(...makeBoxFaces(0.75, 0.06, 0.75, "#204452", "#142e38", "#74e0c8", {
+      ty: gap*1.45, stroke:"#74e0c8"
+    }));
+
+    renderFaces(ctx, faces, cw, ch, rx, ry, 0, fov, camDist, wire);
+    draw3DBadge(ctx, [0, gap*1.75, 0], STATE.tech.topic, STATE.tech.b1, cw, ch, rx, ry, fov, camDist, "rgba(16,32,39,0.92)", "#e6f3f2", "#74e0c8");
+
+  } else if (typeId === "option-compare") {
+    // Nền HUD đen + 3 cột tháp 3D (A, B, C) cao thấp theo điểm số thực tế
+    ctx.fillStyle = "#090d10";
+    ctx.fillRect(0, 0, cw, ch);
+    drawFloorGrid(ctx, cw, ch, rx, ry, fov, camDist, -1.15, "rgba(111,227,193,0.2)");
+
+    const hA = Math.max(0.25, (STATE.compare.aScore / 100) * 1.05);
+    const hB = Math.max(0.25, (STATE.compare.bScore / 100) * 1.05);
+    const hC = Math.max(0.25, (STATE.compare.cScore / 100) * 1.05);
+
+    faces.push(...makeBoxFaces(0.32, hA, 0.32, "#ff9494", "#a83838", "#ff7a7a", {
+      tx: -0.82, ty: -1.15 + hA, stroke:"#ff7a7a"
+    }));
+    faces.push(...makeBoxFaces(0.36, hB, 0.36, "#9df5da", "#2a8569", "#6fe3c1", {
+      tx: 0, ty: -1.15 + hB, stroke:"#e9f1f4"
+    }));
+    faces.push(...makeBoxFaces(0.32, hC, 0.32, "#ffd085", "#9e6714", "#ffb84d", {
+      tx: 0.82, ty: -1.15 + hC, stroke:"#ffb84d"
+    }));
+
+    renderFaces(ctx, faces, cw, ch, rx, ry, 0, fov, camDist, wire);
+
+    const winX = STATE.compare.winner === "A" ? -0.82 : STATE.compare.winner === "C" ? 0.82 : 0;
+    const winName = STATE.compare.winner === "A" ? STATE.compare.aName : STATE.compare.winner === "C" ? STATE.compare.cName : STATE.compare.bName;
+    draw3DBadge(ctx, [winX, 0.92, 0], `✔ CHỐT ${STATE.compare.winner}: ${winName}`, `${STATE.compare.bScore} điểm · Tối ưu`, cw, ch, rx, ry, fov, camDist, "#11181e", "#e9f1f4", "#6fe3c1");
+
+  } else if (typeId === "explainer") {
+    // 3 khối quy trình 3D nối với nhau + các hạt dữ liệu chạy dọc đường ống 3D
+    ctx.fillStyle = "#f7f3ea";
+    ctx.fillRect(0, 0, cw, ch);
+    drawFloorGrid(ctx, cw, ch, rx, ry, fov, camDist, -1.2, "rgba(74,109,168,0.2)");
+
+    const nodes = [
+      { pos: [-0.75, 0.65, -0.2], col: ["#6c8ec9","#3b598f","#4a6da8"] },
+      { pos: [ 0.0,  0.0,   0.1], col: ["#6c8ec9","#3b598f","#4a6da8"] },
+      { pos: [ 0.75,-0.65,  0.3], col: ["#52d6a4","#1f4a3d","#36b384"] }
+    ];
+    nodes.forEach((n, idx) => {
+      const pulse = STATE.explainer.activeStep === idx ? 0.08 : 0;
+      faces.push(...makeBoxFaces(0.36+pulse, 0.26+pulse, 0.36+pulse, n.col[0], n.col[1], n.col[2], {
+        tx: n.pos[0], ty: n.pos[1], tz: n.pos[2], stroke:"#26262a"
+      }));
+    });
+
+    renderFaces(ctx, faces, cw, ch, rx, ry, 0, fov, camDist, wire);
+
+    // Đường nối 3D & hạt chạy giữa các bước
+    const pPts = nodes.map(n => projectPt(transformPt(n.pos, rx, ry, 0), cw, ch, fov, camDist));
+    ctx.strokeStyle = "#4a6da8";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(pPts[0].x, pPts[0].y);
+    ctx.lineTo(pPts[1].x, pPts[1].y);
+    ctx.lineTo(pPts[2].x, pPts[2].y);
+    ctx.stroke();
+
+    const prog = (tSec * 0.9) % 2;
+    const seg = prog < 1 ? 0 : 1;
+    const localT = prog - seg;
+    const fx = pPts[seg].x + (pPts[seg+1].x - pPts[seg].x) * localT;
+    const fy = pPts[seg].y + (pPts[seg+1].y - pPts[seg].y) * localT;
+    ctx.fillStyle = "#e5352b";
+    ctx.beginPath(); ctx.arc(fx, fy, 5, 0, Math.PI*2); ctx.fill();
+
+    const curText = [STATE.explainer.s1, STATE.explainer.s2, STATE.explainer.s3][STATE.explainer.activeStep] || STATE.explainer.s3;
+    draw3DBadge(ctx, [0, 1.0, 0], curText, "Quy trình 3 bước 3D", cw, ch, rx, ry, fov, camDist, "#26262a", "#fffdf8", "#4a6da8");
+
+  } else if (typeId === "comic") {
+    // 4 tấm khung truyện tranh xếp lớp Z-space Parallax + Khối nổ ngôi sao 3D
+    ctx.fillStyle = "#f7f2e7";
+    ctx.fillRect(0, 0, cw, ch);
+    drawFloorGrid(ctx, cw, ch, rx, ry, fov, camDist, -1.25, "rgba(20,17,14,0.18)");
+
+    const zSep = 0.25 + ex * 0.45;
+    const panels = [
+      { tx:-0.48, ty: 0.45, tz:-zSep, col:"#fffdf8" },
+      { tx: 0.48, ty: 0.45, tz: 0,    col:"#ffe9a8" },
+      { tx:-0.48, ty:-0.35, tz: zSep*0.6, col:"#ffd6d2" },
+      { tx: 0.48, ty:-0.35, tz: zSep*1.2, col:"#d8f6ea" }
+    ];
+    panels.forEach((p, idx) => {
+      const boost = STATE.comic.activePanel === idx ? 0.08 : 0;
+      faces.push(...makeBoxFaces(0.42+boost, 0.34+boost, 0.05, p.col, "#14110e", p.col, {
+        tx: p.tx, ty: p.ty, tz: p.tz, stroke:"#14110e"
+      }));
+    });
+    faces.push(...makeOctahedronFaces(0.32, "#e5352b", "#ffbe2e", {
+      tx: 0, ty: 0.05, tz: zSep*1.5, stroke:"#14110e"
+    }));
+
+    renderFaces(ctx, faces, cw, ch, rx, ry, 0, fov, camDist, wire);
+    draw3DBadge(ctx, [0, 0.05, zSep*1.7], STATE.comic.fx, STATE.comic.sub, cw, ch, rx, ry, fov, camDist, "#e5352b", "#fff", "#14110e");
+
+  } else if (typeId === "product-promo") {
+    // Studio bàn xoay tối sang trọng + Khối sản phẩm + Vòng ánh sáng + Giá 199K
+    const bgCol = STATE.promo.mood === "gold" ? "#261c10" : STATE.promo.mood === "obsidian" ? "#0d1117" : "#1e1216";
+    ctx.fillStyle = bgCol;
+    ctx.fillRect(0, 0, cw, ch);
+    drawFloorGrid(ctx, cw, ch, rx, ry, fov, camDist, -1.18, "rgba(255,77,109,0.24)");
+
+    // Đế bàn xoay Studio
+    faces.push(...makePrismFaces(1.0, 1.08, 0.16, 12, "#382329", "#241519", "#170d10", {
+      ty: -0.95, stroke:"#ff4d6d"
+    }));
+    // Sản phẩm chính (Túi/Chai flagship)
+    faces.push(...makeBoxFaces(0.54, 0.72, 0.28, "#ff758f", "#a5152f", "#ff4d6d", {
+      tx: -0.22, ty: -0.1, tz: 0.12, stroke:"#fff"
+    }));
+    // Sản phẩm phụ 2
+    faces.push(...makePrismFaces(0.32, 0.36, 0.92, 8, "#fff5eb", "#d9b89c", "#b89272", {
+      tx: 0.45, ty: -0.25 + ex*0.3, tz: -0.25, stroke:"#ff4d6d"
+    }));
+
+    renderFaces(ctx, faces, cw, ch, rx, ry, 0, fov, camDist, wire);
+    draw3DBadge(ctx, [0, 0.88, 0.2], `${STATE.promo.skuName} · ${STATE.promo.price}`, "Bàn xoay 3D Studio", cw, ch, rx, ry, fov, camDist, "#ff4d6d", "#fff", "#ffd84d");
+
+  } else if (typeId === "profile-intro") {
+    // Khổ ngang 16:9: 3 khối kiến trúc cột mốc sự nghiệp (2012 - 2018 - 2026)
+    ctx.fillStyle = "#101b2d";
+    ctx.fillRect(0, 0, cw, ch);
+    drawFloorGrid(ctx, cw, ch, rx, ry, fov, camDist, -1.1, "rgba(176,138,62,0.25)");
+
+    faces.push(...makeBoxFaces(0.36, 0.45, 0.36, "#d9c398", "#8c6d32", "#b08a3e", {
+      tx: -0.95, ty: -0.65, tz: -0.2, stroke:"#fffcf5"
+    }));
+    faces.push(...makeBoxFaces(0.38, 0.72, 0.38, "#e6d4b1", "#997736", "#c9a24d", {
+      tx: 0, ty: -0.38, tz: 0.05, stroke:"#fffcf5"
+    }));
+    faces.push(...makeBoxFaces(0.42, 1.0, 0.42, "#fff3d6", "#b08a3e", "#e0b95b", {
+      tx: 0.95, ty: -0.1, tz: 0.28, stroke:"#52d6a4"
+    }));
+
+    renderFaces(ctx, faces, cw, ch, rx, ry, 0, fov, camDist, wire);
+    draw3DBadge(ctx, [0.2, 0.95, 0.2], STATE.profile.m3, `${STATE.profile.m1} → ${STATE.profile.m2}`, cw, ch, rx, ry, fov, camDist, "rgba(255,252,245,0.95)", "#101b2d", "#b08a3e");
+  }
+
+  // Thanh tiến trình thời gian thực dưới đáy khung
+  const progress = ((tSec * 12) % 100) / 100;
+  ctx.fillStyle = "rgba(255,255,255,0.22)";
+  ctx.fillRect(0, ch - 3, cw, 3);
+  ctx.fillStyle = "#52d6a4";
+  ctx.fillRect(0, ch - 3, cw * progress, 3);
+
+  ctx.restore();
+}
+
+// Vòng lặp 60fps toàn cục cho tất cả khung 3D đang hiển thị
+let lastFpsTime = performance.now(), framesCount = 0;
+function tickAll3D(now) {
+  framesCount++;
+  if (now - lastFpsTime >= 600) {
+    const fps = Math.min(60, Math.round((framesCount * 1000) / (now - lastFpsTime)));
+    const el = document.getElementById("fpsNum");
+    if (el) el.textContent = String(fps);
+    framesCount = 0;
+    lastFpsTime = now;
+  }
+  const tSec = now * 0.001;
+  activeViewports.forEach(vp => {
+    if (vp.canvas.isConnected) drawSceneByType(vp, tSec);
+  });
+  requestAnimationFrame(tickAll3D);
+}
+requestAnimationFrame(tickAll3D);
+
+// Gắn sự kiện kéo xoay 3D & nghiêng thẻ theo chuột cho mọi canvas.live3d
+function bindLive3DCanvases(root) {
+  activeViewports.clear();
+  root.querySelectorAll("canvas.live3d").forEach(canvas => {
+    const typeId = canvas.dataset.scene || "english-learning";
+    const interactive = canvas.dataset.interactive === "1";
+    const vp = {
+      canvas,
+      ctx: canvas.getContext("2d"),
+      typeId,
+      hoverYaw: 0,
+      userRx: null,
+      userRy: null,
+      zoom: 1
+    };
+    activeViewports.add(vp);
+
+    const shot = canvas.closest(".shot");
+    const tile = canvas.closest(".tile");
+
+    if (tile && !interactive) {
+      // Màn 1: Di chuột lên thẻ -> nghiêng 3D (Perspective Card Tilt) + xoay nhẹ vật thể 3D bên trong
+      tile.addEventListener("mousemove", e => {
+        const rect = shot.getBoundingClientRect();
+        const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        shot.style.transform = `perspective(700px) rotateY(${nx * 8}deg) rotateX(${-ny * 8}deg) translateY(-4px)`;
+        vp.hoverYaw = nx * 0.65;
+      });
+      tile.addEventListener("mouseleave", () => {
+        shot.style.transform = "";
+        vp.hoverYaw = 0;
+      });
+    }
+
+    if (interactive) {
+      // Màn 2: Kéo chuột xoay 360° tự do + lăn chuột zoom
+      let dragging = false, sx = 0, sy = 0;
+      canvas.addEventListener("pointerdown", e => {
+        dragging = true;
+        sx = e.clientX; sy = e.clientY;
+        if (vp.userRx === null) vp.userRx = CAM_MODES[STATE.camModeIdx].pitch;
+        if (vp.userRy === null) vp.userRy = 0.4;
+        canvas.setPointerCapture(e.pointerId);
+      });
+      canvas.addEventListener("pointermove", e => {
+        if (!dragging) return;
+        const dx = e.clientX - sx, dy = e.clientY - sy;
+        sx = e.clientX; sy = e.clientY;
+        vp.userRy += dx * 0.012;
+        vp.userRx = Math.max(-0.85, Math.min(1.05, vp.userRx + dy * 0.01));
+        const tel = document.getElementById("stageTelemetry");
+        if (tel) {
+          const degY = Math.round(((vp.userRy * 180 / Math.PI) % 360 + 360) % 360);
+          const degX = Math.round(vp.userRx * 180 / Math.PI);
+          tel.textContent = `YAW ${degY}° · PITCH ${degX}° · ZOOM ${(1/vp.zoom).toFixed(1)}x`;
+        }
+      });
+      canvas.addEventListener("pointerup", () => { dragging = false; });
+      canvas.addEventListener("dblclick", () => {
+        vp.userRx = null; vp.userRy = null; vp.zoom = 1;
+        const tel = document.getElementById("stageTelemetry");
+        if (tel) tel.textContent = "AUTO ORBIT 360°";
+      });
+      canvas.addEventListener("wheel", e => {
+        e.preventDefault();
+        vp.zoom = Math.max(0.65, Math.min(1.55, vp.zoom + e.deltaY * 0.001));
+      }, { passive: false });
+    }
+  });
+}
+
+/* ============================================================================
+   4. MÀN 1: LƯỚI 8 KIỂU VIDEO 3D LIVE TIME (RAIL / RING 360 / GRID 8)
+   ============================================================================ */
+function filteredTypes() {
+  if (STATE.filter === "all") return TYPES;
+  return TYPES.filter(t => t.cat === STATE.filter);
+}
+
+const KIT_PHOTO = new Set(["farm","tech","option-compare","explainer","comic","product-promo","big-canvas"]);
+
+function vcardMedia(t) {
+  if (KIT_PHOTO.has(t.id)) {
+    return `<img src="/thumbs/${t.id}.jpg" alt="Khung hình từ video mẫu ${esc(t.name)}" loading="lazy" />`;
+  }
+  return `<div class="noimg"><b>Chưa có video mẫu</b>Bấm để xem hướng dẫn làm kiểu này</div>`;
+}
+
+function renderCardTile(t, extraClass="") {
+  const wide = t.id === "profile-intro";
+  return `<button class="vcard ${extraClass}" data-open="${t.id}" aria-label="Xem hướng dẫn làm video kiểu ${t.name}">
+    <div class="vcard-media">
+      ${vcardMedia(t)}
+      <div class="vcard-badges"><span>${t.tags[0]}</span><span>${wide ? "16:9" : "9:16"}</span></div>
+    </div>
+    <div class="vcard-body">
+      <span class="vcard-name">${t.name}<span class="arr" aria-hidden="true">→</span></span>
+      <p class="vcard-line"><b>Kết quả</b>${t.result}</p>
+      <p class="vcard-line one"><b>Dành cho ai</b>${t.forWho}</p>
+      <p class="vcard-line one"><b>Cần đưa gì</b>${t.okNoAsset ? "Không cần ảnh — chỉ cần 1 câu mô tả" : t.need}</p>
+    </div>
+  </button>`;
+}
+
+/* Dòng trong chế độ Danh sách: tiêu đề hoa ở trên, ảnh minh hoạ trái, tóm tắt phải */
+function renderListRow(t) {
+  return `<article class="krow" data-open="${t.id}" data-route="${esc(t.ideas[0])}" aria-label="Dựng video kiểu ${t.name}">
+    <h3 class="krow-title">${t.name}</h3>
+    <div class="krow-body">
+      <div class="krow-media">
+        ${KIT_PHOTO.has(t.id)
+          ? `<img src="/thumbs/${t.id}.jpg" alt="Khung hình từ video mẫu ${esc(t.name)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block" />`
+          : `<div class="noimg" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-size:11.5px;color:var(--muted)">Chưa có video mẫu</div>`}
+        <div class="shot-hud"><span class="hud-tag">${t.tags[0]}</span></div>
+      </div>
+      <div class="krow-info">
+        <p class="ki"><b>Kết quả</b><span>${t.result}</span></p>
+        <p class="ki"><b>Dành cho ai</b><span>${t.forWho}</span></p>
+        <p class="ki"><b>Cần đưa gì</b><span>${t.okNoAsset ? "Không cần ảnh — chỉ cần 1 câu mô tả" : t.need}</span></p>
+        <p class="ki eg"><b>Ví dụ</b><span>${t.example}</span></p>
+        <div class="krow-actions">
+          <span class="badge">${t.okNoAsset ? "không cần ảnh" : t.tags[1]}</span>
+          <span class="cta">Mở hướng dẫn kiểu này →</span>
+        </div>
+      </div>
+    </div>
+  </article>`;
+}
+
+function renderSoonCard(c) {
+  return `<div class="vsoon" aria-label="Kiểu sắp có: ${esc(c.name)}">
+    <div class="vsoon-media">
+      <span class="vsoon-ghost">SẮP CÓ #${c.n}</span>
+      <span class="vsoon-badge">Sắp có</span>
+    </div>
+    <div class="vsoon-body">
+      <span class="vsoon-name">${esc(c.name)}</span>
+      <p class="vsoon-line">${esc(c.promise)}</p>
+    </div>
+  </div>`;
+}
+
+function renderSoonCta() {
+  return `<div class="vsoon vsoon-cta" id="vsoonCta" role="button" tabindex="0" aria-label="Góp ý kiểu video mới">
+    <span class="vsoon-cta-icon" aria-hidden="true">💡</span>
+    <span class="vsoon-cta-txt">Kiểu video bạn cần chưa có? Gõ mô tả vào ô bên dưới — studio sẽ chọn kiểu gần nhất hoặc đưa vào lộ trình.</span>
+  </div>`;
+}
+
+function viewStageContent(list) {
+  if (STATE.stageMode === "list") {
+    return `<div class="klist">${list.map(t => renderListRow(t)).join("")}</div>`;
+  }
+  const isFilterAll = STATE.filter === "all";
+  const allItems = isFilterAll ? [...TYPES, ...COMING] : list;
+  const PAGE = 8;
+  const pages = Math.max(1, Math.ceil(allItems.length / PAGE));
+  if (typeof STATE.gridPage !== "number" || STATE.gridPage < 0) STATE.gridPage = 0;
+  if (STATE.gridPage >= pages) STATE.gridPage = pages - 1;
+
+  const pageItems = allItems.slice(STATE.gridPage * PAGE, STATE.gridPage * PAGE + PAGE);
+  const isLast = STATE.gridPage === pages - 1;
+  const showCta = isFilterAll && isLast;
+
+  const cardsHtml = pageItems.map(item => item.id ? renderCardTile(item) : renderSoonCard(item)).join("")
+    + (showCta ? renderSoonCta() : "");
+
+  const pagerHtml = pages > 1 ? `
+    <div class="pager" aria-label="Lật trang kiểu video">
+      <button data-pg="prev" aria-label="Trang kiểu video trước" ${STATE.gridPage === 0 ? "disabled" : ""}>‹</button>
+      <span class="pager-cap">Trang ${STATE.gridPage + 1}/${pages}<span class="pager-extra"> · ${TYPES.length} kiểu đã có · ${COMING.length} kiểu sắp có</span></span>
+      <button data-pg="next" aria-label="Trang kiểu video sau" ${isLast ? "disabled" : ""}>›</button>
+    </div>` : "";
+
+  return `<div class="grid8 pg-in">${cardsHtml}</div>${pagerHtml}`;
+}
+
+function viewHome() {
+  const list = filteredTypes();
+  const ideaChips = TYPES.map(t =>
+    `<button data-say="${esc(t.ideas[0])}" title="${esc(t.name)}">“${esc(t.ideas[0])}”</button>`).join("");
+  return `<div class="head-row">
+      <div class="head-controls">
+        <div class="mode-switch" role="tablist" aria-label="Cách bày kiểu video">
+          <button data-mode="grid" class="${STATE.stageMode!=="list"?"on":""}">Lưới kiểu</button>
+          <button data-mode="list" class="${STATE.stageMode==="list"?"on":""}">Danh sách</button>
+        </div>
+        <div class="filters" role="tablist" aria-label="Lọc theo mục đích">
+          <button data-filter="all" class="${STATE.filter==="all"?"on":""}">Tất cả ${TYPES.length}</button>
+          <button data-filter="sell" class="${STATE.filter==="sell"?"on":""}">Bán hàng</button>
+          <button data-filter="edu" class="${STATE.filter==="edu"?"on":""}">Dạy &amp; giải thích</button>
+          <button data-filter="story" class="${STATE.filter==="story"?"on":""}">Kể chuyện</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage-box">
+      ${viewStageContent(list)}
+    </div>
+
+    <div class="chat">
+      <h1 class="ask">Bạn muốn làm video về việc gì? <em>— studio tự chọn kiểu.</em></h1>
+      <p class="sub-ask"><b>${TYPES.length} kiểu video · ${TYPES.filter(t=>t.okNoAsset).length}/${TYPES.length} kiểu không cần ảnh · miễn phí 0đ · lưu trên máy bạn</b> — chỉ cần 1 câu mô tả.</p>
+      <div class="chatbar">
+        <span class="mic">🎙</span>
+        <input id="say" placeholder="Con tôi nói I’m agree mỗi ngày" autocomplete="off" />
+        <button id="go">Để studio chọn kiểu →</button>
+      </div>
+      <div class="suggests">
+        <span class="lbl">Thử nhanh 1 câu:</span>
+        ${ideaChips}
+      </div>
+      <p class="chat-hint">Chưa có gì cũng được — bấm một ý mẫu, sửa lại, rồi bấm nút. ${TYPES.filter(t=>t.okNoAsset).length}/${TYPES.length} kiểu không cần ảnh.</p>
+      <div class="reply" id="reply"></div>
+      <div class="foot">
+        <span><b>${TYPES.length} kiểu video</b> dựng sẵn</span><span>·</span>
+        <span><b>${TYPES.filter(t=>t.okNoAsset).length}/${TYPES.length} kiểu</b> không cần ảnh</span><span>·</span>
+        <span><b>0đ</b>, không tốn API credit</span><span>·</span>
+        <span>Lưu trên máy bạn, không cần tài khoản</span><span>·</span>
+        <span>Chuẩn <b>60–90 giây</b> (Hook mồi 30%)</span><span>·</span>
+        <a href="/index.html" style="color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--line)">Studio đầy đủ</a>
+      </div>
+    </div>`;
+}
+
+/* ============================================================================
+   5. MÀN 2: BỐ CỤC RIÊNG THEO KIỂU + ĐIỀU KHIỂN 3D TRỰC TIẾP
+   ============================================================================ */
+function controlsByType(t) {
+  switch (t.layout) {
+    case "notes":
+      return `<div class="panel">
+        <h3><span>Chọn lỗi con hay nói (đổi nhãn 3D tức thì)</span><span>4 mẫu có sẵn</span></h3>
+        <div class="lay-notes">
+          <div class="note ${STATE.edu.wrong==="I'm agree"?"sel":""}" data-wrong="I'm agree" data-right="I agree" data-ipa="/aɪ əˈɡriː/" style="--r:-1.5deg">
+            <b>I'm agree</b> ✗<em>→ I agree ✓</em>
+          </div>
+          <div class="note ${STATE.edu.wrong==="informations"?"sel":""}" data-wrong="informations" data-right="information" data-ipa="/ˌɪnfəˈmeɪʃn/" style="--r:1.4deg">
+            <b>informations</b> ✗<em>→ information ✓</em>
+          </div>
+          <div class="note ${STATE.edu.wrong==="I very like"?"sel":""}" data-wrong="I very like" data-right="I really like" data-ipa="/aɪ ˈrɪəli laɪk/" style="--r:-.8deg">
+            <b>I very like</b> ✗<em>→ I really like ✓</em>
+          </div>
+          <div class="note ${STATE.edu.wrong==="people is"?"sel":""}" data-wrong="people is" data-right="people are" data-ipa="/ˈpiːpl ɑːr/" style="--r:1.8deg">
+            <b>people is</b> ✗<em>→ people are ✓</em>
+          </div>
+        </div>
+        <div class="row-btns" style="margin-top:12px">
+          <button class="btn ${STATE.edu.voiceOn?"mint":""}" id="toggleEduVoice">🔊 Giọng Ngọc Huyền + Sóng âm 3D: ${STATE.edu.voiceOn?"BẬT":"TẮT"}</button>
+        </div>
+      </div>`;
+
+    case "photos":
+      return `<div class="panel">
+        <h3><span>Nhãn hũ 3D &amp; ảnh nguyên liệu</span><span>3–5 ảnh là đủ</span></h3>
+        <div class="lay-photos">
+          <div class="photo sel">Hũ mật ong 3D</div>
+          <div class="photo">Lát chanh đào</div>
+          <div class="photo add">+ Thêm ảnh thật</div>
+        </div>
+        <div class="field">
+          <label>Tên món hàng (hiện trực tiếp trên hũ 3D)</label>
+          <input id="farmTitleIn" value="${STATE.farm.title}" />
+        </div>
+        <div class="field">
+          <label>Giá bán nổi trong không gian 3D</label>
+          <input id="farmPriceIn" value="${STATE.farm.price}" />
+        </div>
+      </div>`;
+
+    case "cols":
+      return `<div class="panel">
+        <h3><span>3 tháp dữ liệu 3D (kéo thanh điểm để đổi chiều cao tháp)</span><span>So sánh trực quan</span></h3>
+        <div class="lay-cols">
+          <div class="col a ${STATE.compare.winner==="A"?"win":""}" data-win="A">
+            <span class="k"><span>A</span><b>${STATE.compare.aScore}đ</b></span>
+            <input type="text" id="cmpAName" value="${STATE.compare.aName}" />
+            <input type="range" id="cmpAScore" min="20" max="100" value="${STATE.compare.aScore}" />
+          </div>
+          <div class="col b ${STATE.compare.winner==="B"?"win":""}" data-win="B">
+            <span class="k"><span>B</span><b>${STATE.compare.bScore}đ</b></span>
+            <input type="text" id="cmpBName" value="${STATE.compare.bName}" />
+            <input type="range" id="cmpBScore" min="20" max="100" value="${STATE.compare.bScore}" />
+          </div>
+          <div class="col c ${STATE.compare.winner==="C"?"win":""}" data-win="C">
+            <span class="k"><span>C</span><b>${STATE.compare.cScore}đ</b></span>
+            <input type="text" id="cmpCName" value="${STATE.compare.cName}" />
+            <input type="range" id="cmpCScore" min="20" max="100" value="${STATE.compare.cScore}" />
+          </div>
+        </div>
+        <p class="hint" style="margin-top:8px">Bấm vào cột A / B / C để chốt phương án thắng cuộc trên sân khấu 3D.</p>
+      </div>`;
+
+    case "board":
+      return `<div class="panel">
+        <h3><span>Bóc tách kỹ thuật 3D (Isometric Exploded View)</span><span>Chuẩn Tech Brief</span></h3>
+        <div class="field">
+          <label>Chủ đề chính trên HUD 3D</label>
+          <input id="techTopicIn" value="${STATE.tech.topic}" />
+        </div>
+        <div class="field">
+          <label>Luận điểm nổi bật</label>
+          <div class="bullets">
+            <input id="techB1In" value="${STATE.tech.b1}" />
+            <input id="techB2In" value="${STATE.tech.b2}" />
+            <input id="techB3In" value="${STATE.tech.b3}" />
+          </div>
+        </div>
+      </div>`;
+
+    case "panels":
+      return `<div class="panel">
+        <h3><span>4 khung truyện Parallax 3D + Nhãn nổ</span><span>Chiều sâu Z-Space</span></h3>
+        <div class="lay-panels">
+          <div class="panelbox ${STATE.comic.activePanel===0?"sel":""}" data-panel="0"><b>Khung 1 · Hook</b><span>Khách hỏi gấp lúc nửa đêm</span></div>
+          <div class="panelbox ${STATE.comic.activePanel===1?"sel":""}" data-panel="1"><b>Khung 2 · Cao trào</b><span>Bật 3D Studio trong 10 giây</span></div>
+          <div class="panelbox ${STATE.comic.activePanel===2?"sel":""}" data-panel="2"><b>Khung 3 · Giải pháp</b><span>12 mẫu dựng tự động</span></div>
+          <div class="panelbox ${STATE.comic.activePanel===3?"sel":""}" data-panel="3"><b>Khung 4 · Kết</b><span>Xuất MP4 1080×1920 tức thì</span></div>
+        </div>
+        <div class="row-btns" style="margin-top:10px">
+          <button class="btn ${STATE.comic.fx==="BÙM!"?"on":""}" data-fx="BÙM!">💥 BÙM!</button>
+          <button class="btn ${STATE.comic.fx==="RA MẮT!"?"on":""}" data-fx="RA MẮT!">🚀 RA MẮT!</button>
+          <button class="btn ${STATE.comic.fx==="MỚI TOANH!"?"on":""}" data-fx="MỚI TOANH!">⚡ MỚI TOANH!</button>
+        </div>
+      </div>`;
+
+    case "steps":
+      return `<div class="panel">
+        <h3><span>3 khối quy trình 3D (bấm bước nào sáng khối đó)</span><span>Luồng hạt tự động</span></h3>
+        <div class="lay-steps">
+          <div class="step ${STATE.explainer.activeStep===0?"sel":""}" data-step="0">
+            <span class="num">1</span><input id="expS1" value="${STATE.explainer.s1}" />
+          </div>
+          <div class="step ${STATE.explainer.activeStep===1?"sel":""}" data-step="1">
+            <span class="num">2</span><input id="expS2" value="${STATE.explainer.s2}" />
+          </div>
+          <div class="step ${STATE.explainer.activeStep===2?"sel":""}" data-step="2">
+            <span class="num">3</span><input id="expS3" value="${STATE.explainer.s3}" />
+          </div>
+        </div>
+      </div>`;
+
+    case "strip":
+      return `<div class="panel">
+        <h3><span>Bàn xoay sản phẩm 3D &amp; Ánh sáng Studio</span><span>1–6 sản phẩm</span></h3>
+        <div class="lay-strip">
+          <div class="prod ${STATE.promo.mood==="rose"?"sel":""}" data-mood="rose" data-sku="Túi Da Ruby">Túi Da Ruby</div>
+          <div class="prod ${STATE.promo.mood==="gold"?"sel":""}" data-mood="gold" data-sku="Túi Kem Amber">Túi Kem Amber</div>
+          <div class="prod ${STATE.promo.mood==="obsidian"?"sel":""}" data-mood="obsidian" data-sku="Túi Đen Carbon">Túi Đen Carbon</div>
+        </div>
+        <div class="price">
+          <label class="hint">Giá nổi 3D:</label>
+          <input id="promoPriceIn" value="${STATE.promo.price}" />
+        </div>
+      </div>`;
+
+    case "wide":
+      return `<div class="panel">
+        <h3><span>Cột mốc hồ sơ 3D (Khổ ngang 16:9)</span><span>3 tượng đài cột mốc</span></h3>
+        <div class="lay-wide">
+          <div class="portrait">Chân dung / Logo</div>
+          <div class="marks">
+            <input id="profM1" value="${STATE.profile.m1}" />
+            <input id="profM2" value="${STATE.profile.m2}" />
+            <input id="profM3" value="${STATE.profile.m3}" />
+          </div>
+        </div>
+      </div>`;
+  }
+  return "";
+}
+
+let KIT_STYLES_CACHE = null;
+async function fillStyleOptions(sel, kitId) {
+  if (!sel) return;
+  try {
+    if (!KIT_STYLES_CACHE) {
+      const r = await fetch("/api/kits");
+      const list = await r.json();
+      KIT_STYLES_CACHE = new Map((Array.isArray(list) ? list : []).map(k => [k.id, k.styles || []]));
+    }
+    const styles = KIT_STYLES_CACHE.get(kitId) || [];
+    if (!styles.length) return;
+    sel.innerHTML = `<option value="">Phong cách: tự động theo món + giá</option>` +
+      styles.map(x => `<option value="${esc(x.id)}">${esc(x.name)}${x.hint ? " — " + esc(x.hint) : ""}</option>`).join("");
+  } catch (e) {
+    /* offline: giữ nguyên option tĩnh */
+  }
+}
+
+function viewTypeWorkspace(t) {
+  const wide = t.id === "profile-intro";
+  const g = GUIDE[t.id] || GUIDE.farm;
+  const prep = g.prep.map(x => `<li>${x}</li>`).join("");
+  const steps = g.steps.map(x => `<li><div><b>${x.t}</b><span>${x.d}</span></div></li>`).join("");
+  const ideas = t.ideas.map(x => `<button class="gd-idea" data-idea="${esc(x)}">“${esc(x)}”</button>`).join("");
+  const warn = t.id === "profile-intro" ? " warn" : "";
+  const needAssetHint = (t.id === "farm" || t.id === "farm-market" || t.id === "product-promo" || t.id === "option-compare");
+  return `<button class="back" data-back>← Chọn kiểu khác</button>
+
+    <header class="gd-head">
+      <p class="gd-kicker">Hướng dẫn làm video · kiểu <b>${t.id}</b></p>
+      <h2 class="gd-title">${t.name}</h2>
+      <p class="gd-result"><span>Bạn sẽ nhận được</span>${t.result}</p>
+      <div class="gd-chips">
+        <span>${t.tags[0]}</span>
+        <span>${wide ? "khổ ngang 16:9" : "dọc 9:16"}</span>
+        <span>${t.okNoAsset ? "không cần ảnh" : t.tags[1]}</span>
+        <span>dành cho: ${t.forWho}</span>
+      </div>
+    </header>
+
+    <div class="gd-grid">
+      <section class="gd-card">
+        <h3><b>1</b>Chuẩn bị trước (khoảng 2 phút)</h3>
+        <ul class="gd-prep">${prep}</ul>
+      </section>
+      <section class="gd-card">
+        <h3><b>2</b>Làm thế nào — 4 bước</h3>
+        <ol class="gd-steps">${steps}</ol>
+      </section>
+    </div>
+
+    <section class="gd-cta">
+      <h3><b>3</b>Nói 1 câu về video của bạn rồi dựng</h3>
+      <div class="gd-ideas">${ideas}</div>
+      <div class="gd-attach" id="gdAttach">
+        <div class="gd-attach-bar">
+          <span class="gd-attach-title">Ảnh/clip của bạn (không bắt buộc)</span>
+          <label class="btn gd-attach-btn" for="wsFileInput">
+            <span>📁 Chọn ảnh/clip</span>
+            <input type="file" id="wsFileInput" multiple accept="image/*,video/*" class="gd-file-input" />
+          </label>
+        </div>
+        ${needAssetHint ? `<p class="gd-attach-hint" id="wsFileHint">Kiểu này nên có 1–3 ảnh sản phẩm/nguồn</p>` : `<p class="gd-attach-hint" id="wsFileHint" style="display:none"></p>`}
+        <div class="gd-file-list" id="wsFileList"></div>
+      </div>
+      <div class="gd-row">
+        <input id="wsPrompt" value="${esc(t.ideas[0])}" placeholder="1 câu mô tả video của bạn" autocomplete="off" aria-label="Mô tả video" />
+        <button id="wsBuild" class="btn primary">Dựng video kiểu này →</button>
+      </div>
+      <div class="gd-intake" id="wsIntake" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px;padding:12px;border:1px dashed var(--line);border-radius:12px;background:var(--surface)">
+        <div style="grid-column:1/-1;font-size:12px;color:var(--muted)">Bán hàng thì điền thêm (bỏ trống vẫn dựng được) — giá và kênh nhận đơn sẽ thành cảnh chốt đơn:</div>
+        <input id="wsName" placeholder="Tên món — VD: Khô mực Đức Lợi" autocomplete="off" aria-label="Tên món" />
+        <input id="wsPrice" placeholder="Giá — VD: 960.000" inputmode="decimal" autocomplete="off" aria-label="Giá bán" />
+        <input id="wsUnit" placeholder="Đơn vị — VD: kg" autocomplete="off" aria-label="Đơn vị" />
+        <input id="wsChannel" placeholder="Kênh nhận đơn — VD: Zalo 0933 522 175" autocomplete="off" aria-label="Kênh nhận đơn" />
+        <select id="wsStyle" aria-label="Phong cách" style="grid-column:1/-1">
+          <option value="">Phong cách: tự động theo món + giá</option>
+          <option value="gift">Quà biếu — serif + gold (đặc sản, giá cao)</option>
+          <option value="kraft">Chợ quê kraft (nhà vườn, giá bình dân)</option>
+          <option value="fresh">Tươi sạch sticker (văn phòng, tiện)</option>
+        </select>
+      </div>
+      <p class="gd-start${warn}">${g.start}</p>
+      <div class="reply" id="wsReply"></div>
+    </section>
+
+    <footer class="gd-foot">
+      <span class="tip"><b>Mẹo cho kiểu này:</b> ${g.tip}</span>
+      <a href="/advanced.html">Vào xưởng dựng trực tiếp →</a>
+    </footer>`;
+}
+
+/* ============================================================================
+   6. DẢI RAIL & VÒNG XOAY 360° (CAROUSEL & RING CONTROLLERS)
+   ============================================================================ */
+let railCtl = null;
+let askTimer = null;
+let draftTimer = null, draftSeq = false, draftSeqId = null;
+
+function mountRail() {
+  if (railCtl) { railCtl.stop(); railCtl = null; }
+  const rail = view.querySelector(".rail");
+  if (!rail) return;
+  const track = rail.querySelector(".rail-track");
+  const dotsBox = rail.querySelector(".rail-dots");
+  const items = track.children;
+  if (!items.length) return;
+  const AUTO_MS = 4200;
+  let page = 0, timer = null, paused = false;
+  const per = () => window.matchMedia("(max-width:960px)").matches ? 2 : 4;
+  const pages = () => Math.max(1, Math.ceil(items.length / per()));
+  const gapPx = () => parseFloat(getComputedStyle(track).gap) || 16;
+
+  function go(p) {
+    page = ((p % pages()) + pages()) % pages();
+    const first = items[0];
+    if (first) {
+      const step = per() * (first.getBoundingClientRect().width + gapPx());
+      track.style.transform = `translate3d(${-page * step}px,0,0)`;
+    }
+    dotsBox.querySelectorAll("button").forEach((d, i) => d.classList.toggle("on", i === page));
+  }
+  function drawDots() {
+    dotsBox.innerHTML = Array.from({ length: pages() }, (_, i) =>
+      `<button data-dot="${i}" class="${i === page ? "on" : ""}" aria-label="Nhóm ${i + 1}"></button>`
+    ).join("");
+    dotsBox.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { go(+b.dataset.dot); start(); }));
+  }
+  const stop = () => { if (timer) clearInterval(timer); timer = null; };
+  const start = () => {
+    stop();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    timer = setInterval(() => { if (!paused && !document.hidden) go(page + 1); }, AUTO_MS);
+  };
+  rail.querySelector("[data-rail-prev]").addEventListener("click", () => { go(page - 1); start(); });
+  rail.querySelector("[data-rail-next]").addEventListener("click", () => { go(page + 1); start(); });
+  rail.addEventListener("mouseenter", () => { paused = true; });
+  rail.addEventListener("mouseleave", () => { paused = false; });
+  rail.addEventListener("focusin", () => { paused = true; });
+  rail.addEventListener("focusout", () => { paused = false; });
+  const onVis = () => { document.hidden ? stop() : start(); };
+  document.addEventListener("visibilitychange", onVis);
+  let sx = null;
+  const viewport = rail.querySelector(".rail-view");
+  viewport.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
+  viewport.addEventListener("touchend", e => {
+    if (sx === null) return;
+    const dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(dx) > 40) { go(page + (dx < 0 ? 1 : -1)); start(); }
+  }, { passive: true });
+  const onResize = () => { drawDots(); go(Math.min(page, pages() - 1)); };
+  window.addEventListener("resize", onResize);
+  drawDots(); go(0); start();
+  railCtl = { stop() {
+    stop();
+    document.removeEventListener("visibilitychange", onVis);
+    window.removeEventListener("resize", onResize);
+  } };
+}
+
+/* Placeholder tự đổi ví dụ trong ô “Dựng video …” */
+const SAMPLE_ASK = [
+  "Dựng video giới thiệu chôm chôm Long Khánh 45k/kg",
+  "Dựng video giới thiệu Don Quảng Ngãi",
+  "Dựng video bán mật ong rừng 250k/hũ",
+  "Dựng video so sánh CapCut và Premiere cho người mới",
+  "Dựng video giải thích Wi-Fi 7 khác Wi-Fi 6",
+  "Dựng video sửa lỗi con nói I’m agree"
+];
+function mountAskCycle() {
+  if (askTimer) { clearInterval(askTimer); askTimer = null; }
+  const input = document.getElementById("say");
+  if (!input) return;
+  let i = 0, ch = 0, hold = false, holdUntil = 0;
+  input.placeholder = "";
+  askTimer = setInterval(() => {
+    if (document.activeElement === input || input.value || document.hidden) return;
+    if (hold) {
+      if (performance.now() < holdUntil) return;
+      hold = false; i = (i + 1) % SAMPLE_ASK.length; ch = 0;
+      input.placeholder = "";
+      return;
+    }
+    const full = SAMPLE_ASK[i];
+    ch++;
+    input.placeholder = full.slice(0, ch);
+    if (ch >= full.length) { hold = true; holdUntil = performance.now() + 1700; }
+  }, 45);
+}
+
+/* ============================================================================
+   7. ĐIỀU HƯỚNG & RÀNG BUỘC DỮ LIỆU THỜI GIAN THỰC (TWO-WAY LIVE BINDING)
+   ============================================================================ */
+const view = document.getElementById("view");
+let currentId = null;
+let pendingFiles = [];
+let pendingItems = [];
+
+function render(id) {
+  if (id === "farm-market") id = "farm";
+  if (pendingItems && pendingItems.length) {
+    pendingItems.forEach(it => {
+      if (it.previewUrl) {
+        try { URL.revokeObjectURL(it.previewUrl); } catch {}
+      }
+    });
+    pendingItems = [];
+    pendingFiles = [];
+  }
+  if (askTimer) { clearInterval(askTimer); askTimer = null; }
+  if (draftTimer && !(draftSeq && id === draftSeqId)) {
+    clearInterval(draftTimer); draftTimer = null; draftSeq = false; draftSeqId = null;
+  }
+  currentId = byId[id] ? id : null;
+  if (currentId) {
+    document.body.dataset.type = currentId;
+    view.innerHTML = viewTypeWorkspace(byId[currentId]);
+    // Phong cách theo đúng kit đang mở (farm có kraft/gift/fresh, tech có night-teal/grid-whiteboard…).
+    // Lấy từ /api/kits để không phải chép tay danh sách; lỗi mạng thì giữ option tĩnh trong HTML.
+    fillStyleOptions(view.querySelector("#wsStyle"), currentId);
+  } else {
+    document.body.dataset.type = "english-learning";
+    view.innerHTML = viewHome();
+  }
+
+  // Mở kiểu video
+  view.querySelectorAll("[data-open]").forEach(el => {
+    el.addEventListener("click", () => {
+      // Bấm kiểu -> mở trang hướng dẫn làm video của đúng kiểu đó, rồi mới dựng
+      render(el.dataset.open);
+    });
+  });
+  const back = view.querySelector("[data-back]");
+  if (back) back.addEventListener("click", () => render(null));
+  const scroller = document.getElementById("main");
+  if (scroller) scroller.scrollTop = 0;
+
+  // Chuyển chế độ sân khấu (Dải 3D / Danh sách)
+  view.querySelectorAll("[data-mode]").forEach(b => {
+    b.addEventListener("click", () => {
+      STATE.stageMode = b.dataset.mode;
+      STATE.gridPage = 0;
+      render(null);
+    });
+  });
+
+  // Bộ lọc mục đích
+  view.querySelectorAll("[data-filter]").forEach(b => {
+    b.addEventListener("click", () => {
+      STATE.filter = b.dataset.filter;
+      STATE.gridPage = 0;
+      render(null);
+    });
+  });
+
+  // Lật trang kiểu video
+  view.querySelectorAll("[data-pg]").forEach(b => {
+    b.addEventListener("click", () => {
+      const isPrev = b.dataset.pg === "prev";
+      STATE.gridPage += isPrev ? -1 : 1;
+      render(null);
+    });
+  });
+
+  // Bấm thẻ CTA -> focus vào ô nhập ý tưởng
+  view.querySelectorAll(".vsoon-cta").forEach(el => {
+    const focusSay = () => {
+      const s = document.getElementById("say");
+      if (s) {
+        s.focus();
+        s.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    };
+    el.addEventListener("click", focusSay);
+    el.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        focusSay();
+      }
+    });
+  });
+
+  // Chat & gợi ý
+  const go = document.getElementById("go");
+  if (go) go.addEventListener("click", sayVideo);
+  const sayIn = document.getElementById("say");
+  if (sayIn) sayIn.addEventListener("keydown", e => { if (e.key === "Enter") sayVideo(); });
+  view.querySelectorAll("[data-say]").forEach(el => {
+    el.addEventListener("click", () => {
+      document.getElementById("say").value = el.dataset.say;
+      sayVideo();
+    });
+  });
+
+  // Sự kiện trong Workspace (Màn 2)
+  if (currentId) bindWorkspaceControls(currentId);
+
+  mountRail();
+  mountAskCycle();
+  bindLive3DCanvases(view);
+}
+
+function bindWorkspaceControls(id) {
+  // Khối đính kèm ảnh/clip
+  const fileInp = document.getElementById("wsFileInput");
+  const fileList = document.getElementById("wsFileList");
+  const fileHint = document.getElementById("wsFileHint");
+  const attachBlock = document.getElementById("gdAttach");
+
+  function syncFiles() {
+    pendingFiles = pendingItems
+      .filter(it => it.data)
+      .map(it => ({ name: it.name, data: it.data }));
+  }
+
+  function updateHint() {
+    if (!fileHint) return;
+    const needAsset = (id === "farm" || id === "farm-market" || id === "product-promo" || id === "option-compare");
+    if (needAsset) {
+      if (pendingItems.length === 0) {
+        fileHint.textContent = "Kiểu này nên có 1–3 ảnh sản phẩm/nguồn";
+        fileHint.style.display = "block";
+      } else {
+        fileHint.style.display = "none";
+      }
+    } else {
+      fileHint.style.display = "none";
+    }
+  }
+
+  function showFileAlert(msg) {
+    let alertBox = document.getElementById("wsFileAlert");
+    if (!alertBox && attachBlock) {
+      alertBox = document.createElement("div");
+      alertBox.id = "wsFileAlert";
+      alertBox.className = "gd-file-alert";
+      attachBlock.appendChild(alertBox);
+    }
+    if (alertBox) {
+      alertBox.textContent = msg;
+      alertBox.style.display = "block";
+      setTimeout(() => { if (alertBox) alertBox.style.display = "none"; }, 4000);
+    }
+  }
+
+  function renderFiles() {
+    if (!fileList) return;
+    fileList.innerHTML = pendingItems.map((it, idx) => {
+      const isImg = !!it.previewUrl;
+      const thumb = isImg
+        ? `<img src="${it.previewUrl}" class="gd-file-thumb" alt="${esc(it.name)}" />`
+        : `<span class="gd-file-icon">🎬</span>`;
+      const sz = it.size > 1048576
+        ? (it.size / 1048576).toFixed(1) + " MB"
+        : Math.max(1, Math.round(it.size / 1024)) + " KB";
+      return `<div class="gd-file-item" data-idx="${idx}">
+        ${thumb}
+        <div class="gd-file-info">
+          <span class="gd-file-name" title="${esc(it.name)}">${esc(it.name)}</span>
+          <span class="gd-file-size">${sz}</span>
+        </div>
+        <button type="button" class="gd-file-del" data-del="${idx}" title="Xoá file" aria-label="Xoá file ${esc(it.name)}">❌</button>
+      </div>`;
+    }).join("");
+
+    fileList.querySelectorAll("[data-del]").forEach(btn => {
+      btn.addEventListener("click", e => {
+        e.preventDefault();
+        e.stopPropagation();
+        const idx = +btn.dataset.del;
+        if (pendingItems[idx]) {
+          if (pendingItems[idx].previewUrl) {
+            try { URL.revokeObjectURL(pendingItems[idx].previewUrl); } catch {}
+          }
+          pendingItems.splice(idx, 1);
+          syncFiles();
+          renderFiles();
+          updateHint();
+        }
+      });
+    });
+    updateHint();
+  }
+
+  if (fileInp) {
+    fileInp.addEventListener("click", e => e.stopPropagation());
+    fileInp.addEventListener("change", () => {
+      const files = Array.from(fileInp.files || []);
+      let hasOverSize = false;
+      let hasOverCount = false;
+
+      for (const f of files) {
+        if (pendingItems.length >= 6) {
+          hasOverCount = true;
+          break;
+        }
+        if (f.size > 25 * 1024 * 1024) {
+          hasOverSize = true;
+          continue; // Bỏ file vượt quá 25 MB
+        }
+        const isImg = f.type.startsWith("image/") || /\.(png|jpe?g|webp|gif|svg)$/i.test(f.name);
+        const previewUrl = isImg ? URL.createObjectURL(f) : "";
+        const item = {
+          file: f,
+          name: f.name,
+          size: f.size,
+          type: f.type,
+          previewUrl,
+          data: ""
+        };
+        pendingItems.push(item);
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          const res = String(reader.result || "");
+          item.data = res.includes(",") ? res.split(",")[1] : res;
+          syncFiles();
+        };
+        reader.readAsDataURL(f);
+      }
+
+      if (hasOverSize) {
+        showFileAlert("File lớn hơn 25 MB đã bị bỏ qua.");
+      }
+      if (hasOverCount) {
+        showFileAlert("Tối đa 6 ảnh/clip.");
+      }
+
+      syncFiles();
+      renderFiles();
+    });
+  }
+
+  // Camera preset buttons
+  view.querySelectorAll("[data-cam]").forEach(b => {
+    b.addEventListener("click", () => {
+      STATE.camModeIdx = +b.dataset.cam;
+      render(id);
+    });
+  });
+
+  const wsWire = document.getElementById("wsWireBtn");
+  if (wsWire) wsWire.addEventListener("click", () => toggleWireframe());
+
+  // Dựng thật từ trang con: 1 câu mô tả -> POST /api/quickstart kèm kit
+  const wsBuild = document.getElementById("wsBuild");
+  if (wsBuild) {
+    const runBuild = async () => {
+      const inp = document.getElementById("wsPrompt");
+      const v = ((inp && inp.value) || "").trim() || (byId[id] && byId[id].ideas && byId[id].ideas[0]) || byId[id]?.name || "";
+      const box = document.getElementById("wsReply");
+      if (!box) return;
+      const oldTxt = wsBuild.textContent;
+      wsBuild.disabled = true;
+      wsBuild.textContent = "Đang dựng…";
+      box.className = "reply show";
+      box.innerHTML = `<div class="bld"><div class="bld-head">⏳ Đang tạo dự án…</div></div>`;
+      const t0 = Date.now();
+      try {
+        if (pendingItems && pendingItems.length) {
+          await Promise.all(pendingItems.map(it => {
+            if (it.data) return Promise.resolve();
+            return new Promise(res => {
+              const r = new FileReader();
+              r.onload = () => {
+                const s = String(r.result || "");
+                it.data = s.includes(",") ? s.split(",")[1] : s;
+                res();
+              };
+              r.onerror = res;
+              r.readAsDataURL(it.file);
+            });
+          }));
+          syncFiles();
+        }
+        const qs = await fetch("/api/quickstart", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ prompt: v, kit: id, files: pendingFiles, product: intakeProduct(), style: intakeStyle() })
+        });
+        const data = await qs.json().catch(() => ({}));
+        if (!qs.ok || !data.ok) {
+          box.innerHTML = `<div class="bld"><div class="bld-head">✕ Không tạo được dự án</div><div class="bld-fail">${esc(data.message || data.error || ("máy dựng trả lỗi " + qs.status))}</div></div>`;
+          return;
+        }
+        const pj = data.project || {};
+        box.innerHTML = `<div class="bld">
+          <div class="bld-head" id="bldHead">⏳ Đang dựng video — thường 1–3 phút, anh giữ trang này mở</div>
+          <ol class="bld-steps" id="bldSteps"></ol>
+        </div>`;
+        const ab = await fetch(`/api/projects/${encodeURIComponent(pj.id)}/auto-build`, { method: "POST" });
+        const abd = await ab.json().catch(() => ({}));
+        if (!ab.ok || !abd.job) {
+          box.querySelector("#bldHead").innerHTML = `✕ Không bắt đầu dựng được: ${esc(abd.error || ("lỗi " + ab.status))}`;
+          return;
+        }
+        const list = box.querySelector("#bldSteps");
+        list.innerHTML = (abd.steps || []).map(st =>
+          `<li data-step="${esc(st.id)}"><span class="dot">·</span><span>${esc(st.label)}</span></li>`).join("");
+        const draw = (job) => {
+          (job.steps || []).forEach(st => {
+            const li = list.querySelector(`[data-step="${st.id}"]`);
+            if (!li) return;
+            li.className = st.state || "";
+            const d = li.querySelector(".dot");
+            if (d) d.textContent = st.state === "done" ? "✓" : st.state === "running" ? "…" : st.state === "error" ? "✕" : "·";
+          });
+        };
+        const poll = async () => {
+          try {
+            const r = await fetch(`/api/jobs/${abd.job.id}`);
+            const jd = await r.json();
+            const job = jd.job || {};
+            draw(job);
+            const secs = Math.round((Date.now() - t0) / 1000);
+            const head = box.querySelector("#bldHead");
+            if (head) head.textContent = `⏳ Đang dựng video — ${secs}s · ${(job.currentStep && job.currentStep.label) || "chuẩn bị"}`;
+            if (job.state === "done") { await finishBuild(pj.id, box, secs); return; }
+            if (job.state === "failed" || job.state === "canceled") {
+              if (head) head.innerHTML = `✕ Dựng chưa xong sau ${secs}s`;
+              box.insertAdjacentHTML("beforeend", `<div class="bld-fail">${esc((job.error || "").slice(0, 220))}<br>Vẫn mở được <a href="/advanced.html?project=${encodeURIComponent(pj.id)}">bản chuyên sâu</a> để xem log và sửa tay.</div>`);
+              return;
+            }
+            setTimeout(poll, 2500);
+          } catch (e) {
+            const head = box.querySelector("#bldHead");
+            if (head) head.textContent = "⚠ mất kết nối tới studio — thử tải lại trang, dự án vẫn đang chạy";
+          }
+        };
+        setTimeout(poll, 2000);
+      } catch (err) {
+        box.innerHTML = `<div class="bld"><div class="bld-fail">Không gọi được studio: ${esc(err.message)}</div></div>`;
+      } finally {
+        wsBuild.disabled = false;
+        wsBuild.textContent = oldTxt;
+      }
+    };
+    wsBuild.addEventListener("click", runBuild);
+    const wsIn = document.getElementById("wsPrompt");
+    if (wsIn) wsIn.addEventListener("keydown", e => { if (e.key === "Enter") runBuild(); });
+  }
+
+  // Hiện video + nút tải ngay trên trang cơ bản
+  async function finishBuild(projectId, box, secs) {
+    let detail = {};
+    try { detail = await (await fetch(`/api/projects/${encodeURIComponent(projectId)}`)).json(); } catch {}
+    const hasVideo = !!detail.videoPath;
+    const needsPhoto = byId[id] && !byId[id].okNoAsset;
+    const dl = (p) => `/api/projects/${encodeURIComponent(projectId)}/file?path=${encodeURIComponent(p)}&download=1`;
+    box.innerHTML = `<div class="bld">
+      <div class="bld-head">✓ Xong sau ${secs} giây${hasVideo ? "" : " — nhưng chưa thấy file MP4"}</div>
+      ${hasVideo ? `<video src="/api/projects/${encodeURIComponent(projectId)}/video" controls playsinline preload="metadata"></video>` : ""}
+      <div class="bld-actions">
+        ${hasVideo ? `<a class="btn primary" href="${dl(detail.videoPath)}">Tải MP4</a>` : ""}
+        ${detail.poster ? `<a class="btn" href="${dl(detail.poster)}">Tải ảnh bìa</a>` : ""}
+        <a class="btn" href="/advanced.html?project=${encodeURIComponent(projectId)}">Sửa lời thoại / thêm ảnh</a>
+      </div>
+      ${needsPhoto ? `<p class="hint">Kiểu này cần ảnh thật: bấm “Sửa lời thoại / thêm ảnh” để thả 3–5 ảnh vào rồi dựng lại — bản này chỉ có chữ và giọng.</p>` : ""}
+      <p class="hint">Bản nháp tự động: studio tự duyệt chặng A (nội dung) và B (khung hình). Muốn soát kỹ từng cảnh thì vào “Sửa lời thoại / thêm ảnh”.</p>
+    </div>`;
+  }
+
+  // Chip câu mẫu trong trang hướng dẫn: bấm là điền vào ô mô tả
+  const wsInp = document.getElementById("wsPrompt");
+  view.querySelectorAll("[data-idea]").forEach(el => {
+    el.addEventListener("click", () => {
+      if (!wsInp) return;
+      wsInp.value = el.dataset.idea;
+      wsInp.focus();
+      wsInp.setSelectionRange(wsInp.value.length, wsInp.value.length);
+    });
+  });
+
+  // Sliders: Explode & Speed
+  const expR = document.getElementById("explodeRange");
+  if (expR) {
+    expR.addEventListener("input", () => {
+      STATE.explode = +expR.value / 100;
+      document.getElementById("expVal").textContent = `${expR.value}%`;
+    });
+  }
+  const spdR = document.getElementById("speedRange");
+  if (spdR) {
+    spdR.addEventListener("input", () => {
+      STATE.speed = +spdR.value / 10;
+      document.getElementById("spdVal").textContent = `${STATE.speed.toFixed(1)}x`;
+    });
+  }
+
+  // Beat selector (0-3s Hook 30% -> CTA)
+  view.querySelectorAll("[data-beat]").forEach(b => {
+    b.addEventListener("click", () => {
+      STATE.beatIdx = +b.dataset.beat;
+      STATE.explode = STATE.beatIdx === 2 ? 0.85 : STATE.beatIdx === 0 ? 0.15 : 0.45;
+      render(id);
+    });
+  });
+
+  // Ràng buộc dữ liệu riêng từng kiểu
+  if (id === "english-learning") {
+    view.querySelectorAll(".note").forEach(n => {
+      n.addEventListener("click", () => {
+        STATE.edu.wrong = n.dataset.wrong;
+        STATE.edu.right = n.dataset.right;
+        STATE.edu.ipa = n.dataset.ipa;
+        render(id);
+      });
+    });
+    const vBtn = document.getElementById("toggleEduVoice");
+    if (vBtn) vBtn.addEventListener("click", () => { STATE.edu.voiceOn = !STATE.edu.voiceOn; render(id); });
+  }
+
+  if (id === "farm") {
+    const tIn = document.getElementById("farmTitleIn");
+    const pIn = document.getElementById("farmPriceIn");
+    if (tIn) tIn.addEventListener("input", () => { STATE.farm.title = tIn.value; });
+    if (pIn) pIn.addEventListener("input", () => { STATE.farm.price = pIn.value; });
+  }
+
+  if (id === "option-compare") {
+    ["A","B","C"].forEach(k => {
+      const nIn = document.getElementById(`cmp${k}Name`);
+      const sIn = document.getElementById(`cmp${k}Score`);
+      if (nIn) nIn.addEventListener("input", () => { STATE.compare[`${k.toLowerCase()}Name`] = nIn.value; });
+      if (sIn) sIn.addEventListener("input", () => {
+        STATE.compare[`${k.toLowerCase()}Score`] = +sIn.value;
+        sIn.closest(".col").querySelector("b").textContent = `${sIn.value}đ`;
+      });
+    });
+    view.querySelectorAll(".col[data-win]").forEach(c => {
+      c.addEventListener("click", e => {
+        if (e.target.tagName === "INPUT") return;
+        STATE.compare.winner = c.dataset.win;
+        render(id);
+      });
+    });
+  }
+
+  if (id === "tech") {
+    const tIn = document.getElementById("techTopicIn");
+    const b1 = document.getElementById("techB1In");
+    if (tIn) tIn.addEventListener("input", () => { STATE.tech.topic = tIn.value; });
+    if (b1) b1.addEventListener("input", () => { STATE.tech.b1 = b1.value; });
+  }
+
+  if (id === "comic") {
+    view.querySelectorAll("[data-panel]").forEach(p => {
+      p.addEventListener("click", () => { STATE.comic.activePanel = +p.dataset.panel; render(id); });
+    });
+    view.querySelectorAll("[data-fx]").forEach(b => {
+      b.addEventListener("click", () => { STATE.comic.fx = b.dataset.fx; render(id); });
+    });
+  }
+
+  if (id === "explainer") {
+    view.querySelectorAll("[data-step]").forEach(s => {
+      s.addEventListener("click", () => { STATE.explainer.activeStep = +s.dataset.step; render(id); });
+    });
+    ["1","2","3"].forEach(n => {
+      const inp = document.getElementById(`expS${n}`);
+      if (inp) inp.addEventListener("input", () => { STATE.explainer[`s${n}`] = inp.value; });
+    });
+  }
+
+  if (id === "product-promo") {
+    view.querySelectorAll(".prod[data-mood]").forEach(p => {
+      p.addEventListener("click", () => {
+        STATE.promo.mood = p.dataset.mood;
+        STATE.promo.skuName = p.dataset.sku;
+        render(id);
+      });
+    });
+    const prIn = document.getElementById("promoPriceIn");
+    if (prIn) prIn.addEventListener("input", () => { STATE.promo.price = prIn.value; });
+  }
+
+  if (id === "profile-intro") {
+    ["1","2","3"].forEach(n => {
+      const inp = document.getElementById(`profM${n}`);
+      if (inp) inp.addEventListener("input", () => { STATE.profile[`m${n}`] = inp.value; });
+    });
+  }
+
+  // Nút xem thử nhịp 5 beat (chỉ diễn hoạt trên sân khấu 3D — KHÔNG xuất video)
+  const qBtn = document.getElementById("quickDraftBtn");
+  if (qBtn) {
+    qBtn.addEventListener("click", () => {
+      if (draftTimer) { clearInterval(draftTimer); draftTimer = null; }
+      let step = 0;
+      draftSeq = true; draftSeqId = id;
+      draftTimer = setInterval(() => {
+        STATE.beatIdx = step % 5;
+        STATE.explode = STATE.beatIdx === 2 ? 0.9 : 0.3;
+        step++;
+        if (step >= 5) {
+          clearInterval(draftTimer); draftTimer = null; draftSeq = false; draftSeqId = null;
+          render(id);
+          const stAfter = document.getElementById("draftStatus");
+          if (stAfter) stAfter.innerHTML = `<b style="color:var(--accent2)">Đã chạy hết 5 nhịp: Hook 30% → Luận đề → 2 Luận điểm → Phản biện → CTA.</b> Đây chỉ là xem nhịp trên sân khấu 3D — chưa xuất file video. Bấm “Dựng video” ở màn đầu để render thật.`;
+        } else {
+          render(id);
+        }
+      }, 450);
+    });
+  }
+}
+
+function esc(t) {
+  return String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function guessKitFor(v) {
+  return /tiếng anh|i'm agree|con|lỗi/i.test(v) ? "english-learning"
+    : /shop|sản phẩm|túi|mỹ phẩm/i.test(v) ? "product-promo"
+    : /nông|vườn|mật ong|chanh|chôm chôm|trái cây|xoài|vải|thanh long|đặc sản/i.test(v) ? "farm"
+    : /so sánh|hay là|chọn/i.test(v) ? "option-compare"
+    : /wi-fi|công nghệ|chip|ai/i.test(v) ? "tech"
+    : /quy trình|sổ tay|tự động/i.test(v) ? "explainer"
+    : /truyện|ra mắt|bùm/i.test(v) ? "comic"
+    : /hồ sơ|kiến trúc|website/i.test(v) ? "profile-intro" : "english-learning";
+}
+
+function bindJump(box) {
+  const j = box.querySelector("[data-jump]");
+  if (j) j.addEventListener("click", () => render(j.dataset.jump));
+}
+
+/* Intake fields (tên · giá · đơn vị · kênh) → /api/quickstart `product`; `style` overrides the router. */
+function intakeProduct() {
+  const val = (id) => (document.getElementById(id)?.value || "").trim();
+  const p = { name: val("wsName"), price: val("wsPrice"), currency: "đ", per: val("wsUnit"), channel: val("wsChannel") };
+  return p.name || p.price || p.per || p.channel ? p : null;
+}
+function intakeStyle() {
+  const el = document.getElementById("wsStyle");
+  return el && el.value ? el.value : undefined;
+}
+async function sayVideoWithKit(v, kit) {
+  const box = document.getElementById("reply");
+  const btn = document.getElementById("go");
+  box.className = "reply show";
+  box.innerHTML = `<div>⏳ Đang tạo dự án kiểu <b>${esc(byId[kit]?.name || kit)}</b>…</div>`;
+  if (btn) { btn.disabled = true; btn.textContent = "Đang dựng…"; }
+  try {
+    const res = await fetch("/api/quickstart", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt: v, kit, files: pendingFiles, product: intakeProduct(), style: intakeStyle() })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) {
+      box.innerHTML = `<div>${esc(data.message || data.error || ("Máy dựng trả lỗi " + res.status))}</div>`;
+      return;
+    }
+    const p = data.project || {};
+    box.innerHTML = `<div>✓ Đã tạo dự án <b>${esc(p.slug || p.id)}</b> · kiểu <b>${esc(byId[kit]?.name || kit)}</b>.
+      ${byId[kit] && !byId[kit].okNoAsset ? "Nhớ thêm 3–5 ảnh thật trong bản chuyên sâu trước khi Build." : ""}
+      <div style="margin-top:7px;display:flex;flex-wrap:wrap;gap:7px">
+        <a class="btn primary" style="text-decoration:none" href="/advanced.html?project=${encodeURIComponent(p.id)}">Mở bản chuyên sâu →</a>
+        <button class="btn" data-jump="${esc(kit)}">Xem hướng dẫn kiểu này</button>
+      </div></div>`;
+    bindJump(box);
+  } catch (err) {
+    box.innerHTML = `<div>Không gọi được máy dựng: ${esc(err.message)}</div>`;
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = "Dựng video"; }
+  }
+}
+
+async function sayVideo() {
+  const input = document.getElementById("say");
+  const v = (input?.value || "").trim();
+  const box = document.getElementById("reply");
+  if (!v) { input.focus(); return; }
+  const guess = guessKitFor(v);
+  const btn = document.getElementById("go");
+  box.className = "reply show";
+
+  // Mở bằng tệp (file://) thì không gọi được máy dựng — nói thẳng, không giả vờ
+  if (location.protocol === "file:") {
+    box.innerHTML = `<div>Trang đang mở dạng tệp nên chưa gọi được máy dựng. Muốn dựng thật: chạy
+      <b>cd sokinl-ai &amp;&amp; npm start</b> rồi mở <b>http://127.0.0.1:4317</b>.<br>
+      Trong lúc đó xem sân khấu 3D của kiểu <b>${esc(byId[guess].name)}</b>:
+      <button class="btn primary" style="margin-left:8px" data-jump="${guess}">Mở hướng dẫn kiểu này →</button></div>`;
+    bindJump(box);
+    return;
+  }
+
+  box.innerHTML = `<div>⏳ Đang tạo dự án và dựng bản nháp cho: “${esc(v)}”…</div>`;
+  if (btn) { btn.disabled = true; btn.textContent = "Đang dựng…"; }
+  try {
+    const res = await fetch("/api/quickstart", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt: v, files: pendingFiles, product: intakeProduct(), style: intakeStyle() })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) {
+      box.innerHTML = `<div>${esc(data.message || data.error || ("Máy dựng trả lỗi " + res.status))}
+        ${data.url ? `<a href="${esc(data.url)}" target="_blank" rel="noreferrer">Mở xưởng Flow →</a>` : ""}</div>`;
+      return;
+    }
+    const p = data.project || {};
+    const kitId = data.route?.kit || guess;
+    const kitName = byId[kitId]?.name || kitId;
+    const needAsset = byId[kitId] && !byId[kitId].okNoAsset;
+    const altKit = guess !== kitId && byId[guess] ? guess : null;
+    const altNeed = altKit && !byId[altKit].okNoAsset;
+    box.innerHTML = `<div>✓ Đã tạo dự án <b>${esc(p.slug || p.id)}</b> · kiểu <b>${esc(kitName)}</b>.
+      ${needAsset
+        ? "Kiểu này cần ảnh thật — mở bản chuyên sâu để thêm 3–5 ảnh rồi bấm Build."
+        : "Bản nháp đã có sẵn — mở bản chuyên sâu để đọc lại lời thoại rồi Build."}
+      <div style="margin-top:7px;display:flex;flex-wrap:wrap;gap:7px">
+        <a class="btn primary" style="text-decoration:none" href="/advanced.html?project=${encodeURIComponent(p.id)}">Mở bản chuyên sâu →</a>
+        <button class="btn" data-jump="${esc(kitId)}">Xem hướng dẫn kiểu này</button>
+        ${altKit ? `<button class="btn" data-alt="${esc(altKit)}">Dựng bằng kiểu ${esc(byId[altKit].name)}${altNeed ? " (cần ảnh)" : ""}</button>` : ""}
+      </div>
+      ${data.route?.reason ? `<div style="margin-top:7px;font-size:11.5px;color:var(--muted)">Vì sao kiểu này: ${esc(data.route.reason)}</div>` : ""}</div>`;
+    bindJump(box);
+    const alt = box.querySelector("[data-alt]");
+    if (alt) alt.addEventListener("click", () => sayVideoWithKit(v, alt.dataset.alt));
+  } catch (err) {
+    box.innerHTML = `<div>Không gọi được máy dựng: ${esc(err.message)}. Kiểm tra studio đang chạy
+      (<b>cd sokinl-ai &amp;&amp; npm start</b>) rồi thử lại.</div>`;
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = "Dựng video"; }
+  }
+}
+
+function toggleWireframe() {
+  STATE.wireframe = !STATE.wireframe;
+  if (currentId) render(currentId);
+}
+
+// Khởi chạy từ URL query (?type=...&mode=rail|ring|grid&wire=1)
+const q = new URLSearchParams(location.search);
+if (["rail","list"].includes(q.get("mode"))) STATE.stageMode = q.get("mode");
+if (q.get("wire") === "1") STATE.wireframe = true;
+render(q.get("type"));
+</script>
+</body>
+</html>

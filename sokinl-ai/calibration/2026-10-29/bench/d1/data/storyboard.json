@@ -1,0 +1,81 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "stack",
+      "count": {
+        "unit": "CÁCH"
+      },
+      "items": [
+        {
+          "opt": 1,
+          "at": "cach-1"
+        },
+        {
+          "opt": 2,
+          "at": "cach-2"
+        },
+        {
+          "opt": 3,
+          "at": "cach-3"
+        }
+      ],
+      "alert": {
+        "text": "Sạc gọn khi đi xa",
+        "at": "nhầm"
+      }
+    },
+    {
+      "id": "s02",
+      "type": "option",
+      "opt": 1,
+      "at": "cach-2",
+      "chips": [
+        {
+          "text": "Giá 350K",
+          "at": "chọn"
+        },
+        {
+          "text": "ĐÁNG THỬ",
+          "at": "thử"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "type": "option",
+      "opt": 2,
+      "at": "cach-3",
+      "chips": [
+        {
+          "text": "Giá 180K",
+          "at": "chọn"
+        },
+        {
+          "text": "ĐÁNG THỬ",
+          "at": "thử"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "pick",
+      "title": {
+        "text": "CHỌN NHANH",
+        "at": "chọn"
+      },
+      "rows": [
+        {
+          "opt": 1,
+          "text": "Giá 350K",
+          "at": "chọn"
+        },
+        {
+          "opt": 2,
+          "text": "Giá 180K",
+          "at": "chọn"
+        }
+      ]
+    }
+  ]
+}

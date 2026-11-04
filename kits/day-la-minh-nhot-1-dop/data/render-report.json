@@ -1,0 +1,34 @@
+{
+ "video": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/day-la-minh-nhot-1-dop/renders/nha-vuon.mp4",
+ "checks": {
+  "size": [
+   "1080x1920",
+   true
+  ],
+  "fps": [
+   "30/1",
+   true
+  ],
+  "duration": [
+   37.5,
+   true
+  ],
+  "audio": [
+   "48000 Hz 2 ch",
+   true
+  ],
+  "loudness": [
+   -14,
+   true
+  ],
+  "truePeak": [
+   -2,
+   true
+  ],
+  "blackFrames": [
+   [],
+   true
+  ]
+ },
+ "failed": []
+}

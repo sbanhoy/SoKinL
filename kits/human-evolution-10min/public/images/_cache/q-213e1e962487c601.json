@@ -1,0 +1,38 @@
+{
+ "query": "Neanderthal skull La Chapelle-aux-Saints museum",
+ "at": "2026-10-27T05:43:23.349Z",
+ "candidates": [
+  {
+   "title": "File:Replica skulls of a Neanderthal (Homo neanderthalensis) and a human (Homo sapiens sapiens), Lee Kong Chian Natural History Museum, Singapore - 20150808.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Replica_skulls_of_a_Neanderthal_(Homo_neanderthalensis)_and_a_human_(Homo_sapiens_sapiens),_Lee_Kong_Chian_Natural_History_Museum,_Singapore_-_20150808.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/2/22/Replica_skulls_of_a_Neanderthal_%28Homo_neanderthalensis%29_and_a_human_%28Homo_sapiens_sapiens%29%2C_Lee_Kong_Chian_Natural_History_Museum%2C_Singapore_-_20150808.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Replica_skulls_of_a_Neanderthal_%28Homo_neanderthalensis%29_and_a_human_%28Homo_sapiens_sapiens%29%2C_Lee_Kong_Chian_Natural_History_Museum%2C_Singapore_-_20150808.jpg/1920px-Replica_skulls_of_a_Neanderthal_%28Homo_neanderthalensis%29_and_a_human_%28Homo_sapiens_sapiens%29%2C_Lee_Kong_Chian_Natural_History_Museum%2C_Singapore_-_20150808.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbWidth": 1600,
+   "thumbHeight": 2133,
+   "width": 2448,
+   "height": 3264,
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Jacklee",
+   "credit": "Own work",
+   "_rank": 0
+  },
+  {
+   "title": "File:Replica skulls of Homo neanderthalensis & Homo sapiens, Lee Kong Chian Natural History Museum (101936).jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Replica_skulls_of_Homo_neanderthalensis_%26_Homo_sapiens,_Lee_Kong_Chian_Natural_History_Museum_(101936).jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Replica_skulls_of_Homo_neanderthalensis_%26_Homo_sapiens%2C_Lee_Kong_Chian_Natural_History_Museum_%28101936%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Replica_skulls_of_Homo_neanderthalensis_%26_Homo_sapiens%2C_Lee_Kong_Chian_Natural_History_Museum_%28101936%29.jpg/1920px-Replica_skulls_of_Homo_neanderthalensis_%26_Homo_sapiens%2C_Lee_Kong_Chian_Natural_History_Museum_%28101936%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbWidth": 1600,
+   "thumbHeight": 2400,
+   "width": 2667,
+   "height": 4000,
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Moheen Reeyad",
+   "credit": "Own work",
+   "_rank": 1
+  }
+ ]
+}

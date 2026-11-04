@@ -1,0 +1,70 @@
+{
+ "query": "Australopithecus afarensis reconstruction model",
+ "at": "2026-10-27T05:42:44.095Z",
+ "candidates": [
+  {
+   "title": "File:Australopithecus afarensis.png",
+   "mime": "image/png",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Australopithecus_afarensis.png",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/2/22/Australopithecus_afarensis.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/2/22/Australopithecus_afarensis.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbWidth": 1600,
+   "thumbHeight": 1422,
+   "width": 557,
+   "height": 495,
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Cicero Moraes",
+   "credit": "Own work",
+   "_rank": 0
+  },
+  {
+   "title": "File:Ardi and Lucy Reconstruction Comparison.png",
+   "mime": "image/png",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Ardi_and_Lucy_Reconstruction_Comparison.png",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Ardi_and_Lucy_Reconstruction_Comparison.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Ardi_and_Lucy_Reconstruction_Comparison.png/1920px-Ardi_and_Lucy_Reconstruction_Comparison.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbWidth": 1600,
+   "thumbHeight": 900,
+   "width": 2560,
+   "height": 1440,
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Keith Chan",
+   "credit": "Own work",
+   "_rank": 1
+  },
+  {
+   "title": "File:Selam (Australopithecus afarensis) model at California Academy of Sciences.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Selam_(Australopithecus_afarensis)_model_at_California_Academy_of_Sciences.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Selam_%28Australopithecus_afarensis%29_model_at_California_Academy_of_Sciences.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Selam_%28Australopithecus_afarensis%29_model_at_California_Academy_of_Sciences.jpg/1920px-Selam_%28Australopithecus_afarensis%29_model_at_California_Academy_of_Sciences.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbWidth": 1600,
+   "thumbHeight": 2328,
+   "width": 2506,
+   "height": 3647,
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "artist": "Ryan Schwark",
+   "credit": "Own work",
+   "_rank": 2
+  },
+  {
+   "title": "File:20260307 „Lucy“ (Australopithecus afarensis) Nationalmuseum Prag anagoria.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:20260307_%E2%80%9ELucy%E2%80%9C_(Australopithecus_afarensis)_Nationalmuseum_Prag_anagoria.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/1/15/20260307_%E2%80%9ELucy%E2%80%9C_%28Australopithecus_afarensis%29_Nationalmuseum_Prag_anagoria.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/20260307_%E2%80%9ELucy%E2%80%9C_%28Australopithecus_afarensis%29_Nationalmuseum_Prag_anagoria.jpg/1920px-20260307_%E2%80%9ELucy%E2%80%9C_%28Australopithecus_afarensis%29_Nationalmuseum_Prag_anagoria.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbWidth": 1600,
+   "thumbHeight": 1901,
+   "width": 10099,
+   "height": 12000,
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "anagoria",
+   "credit": "Own work",
+   "_rank": 3
+  }
+ ]
+}

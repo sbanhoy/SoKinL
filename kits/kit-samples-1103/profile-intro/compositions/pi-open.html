@@ -1,0 +1,153 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        /* Scene 1 (0 → music drop, 8 s): a web of tools bursts out, one heavy word glitches, everything falls onto
+           one accent line, the person's tagline rises off it, then the line irises open into the drop. */
+        #pi-open { position: absolute; inset: 0; overflow: hidden; background: var(--bg); color: var(--fg); }
+        #pi-open .glow { position: absolute; left: 50%; top: 50%; width: 1400px; height: 1400px; margin: -700px 0 0 -700px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent) 0%, transparent 60%); }
+        #pi-open .ghost { position: absolute; left: -40px; top: 150px; font-family: var(--sans); font-weight: 900; font-size: 420px; line-height: 1; letter-spacing: -0.04em; color: color-mix(in srgb, var(--fg) 5%, var(--bg)); white-space: nowrap; }
+        #pi-open svg.tangle { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+        #pi-open svg.tangle line { stroke: color-mix(in srgb, var(--fg) 35%, transparent); stroke-width: 2; }
+        #pi-open svg.tangle circle { fill: var(--fg); }
+        #pi-open svg.tangle text { fill: var(--mute); font-family: var(--mono); font-size: 22px; letter-spacing: 0.06em; }
+        #pi-open .complex-wrap { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        #pi-open .kicker { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 64px; margin-bottom: 18px; }
+        #pi-open .word { position: relative; font-family: var(--sans); font-weight: 900; font-size: 250px; line-height: 1.05; letter-spacing: -0.04em; white-space: nowrap; }
+        #pi-open .word span { display: block; }
+        #pi-open .word .ch-r, #pi-open .word .ch-g { position: absolute; left: 0; top: 0; mix-blend-mode: screen; }
+        #pi-open .word .ch-r { color: #ff4d6d; }
+        #pi-open .word .ch-g { color: #3be8ff; }
+        #pi-open .word .ch-main { position: relative; }
+        #pi-open .the-line { position: absolute; left: 160px; top: 640px; width: 1600px; height: 6px; background: var(--accent); }
+        #pi-open .tag { position: absolute; left: 160px; right: 160px; bottom: 440px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 36px; visibility: hidden; }
+        #pi-open .tag .mask { display: block; overflow: hidden; padding: 30px 6px 18px; margin-top: -30px; }
+        #pi-open .tag .w { display: block; font-family: var(--serif); font-weight: 700; font-size: 150px; line-height: 1.05; letter-spacing: -0.02em; white-space: nowrap; }
+        #pi-open .tag .w.it { font-style: italic; font-weight: 500; color: var(--accent-hi); }
+        #pi-open .sub { visibility: hidden; position: absolute; left: 166px; top: 680px; font-family: var(--mono); font-size: 30px; letter-spacing: 0.22em; white-space: nowrap; }
+        #pi-open .sub .caret { display: inline-block; width: 16px; height: 30px; background: var(--accent); vertical-align: -4px; margin-left: 6px; }
+        #pi-open .iris { position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; background: var(--accent); }
+      </style>
+
+      <div id="pi-open" data-composition-id="pi-open" data-width="1920" data-height="1080">
+        <div class="glow" data-layout-ignore></div>
+        <div class="ghost" data-layout-ignore></div>
+        <svg class="tangle" viewBox="0 0 1920 1080"><g class="lines"></g><g class="nodes"></g><g class="labels"></g></svg>
+        <div class="complex-wrap">
+          <div class="kicker"></div>
+          <div class="word"><span class="ch-r" data-layout-ignore></span><span class="ch-g" data-layout-ignore></span><span class="ch-main"></span></div>
+        </div>
+        <div class="the-line"></div>
+        <div class="tag"></div>
+        <div class="sub"><span class="sub-text"></span><span class="caret"></span></div>
+        <div class="iris"></div>
+      </div>
+
+      <script>
+        (() => {
+          const root = document.getElementById("pi-open");
+          const q = (s) => root.querySelector(s);
+          const qa = (s) => Array.from(root.querySelectorAll(s));
+          const NS = "http://www.w3.org/2000/svg";
+          const d = PI.profile().open || {};
+          const rnd = PI.rnd(20260928);
+
+          // --- content
+          q(".ghost").textContent = d.ghost || d.word || "";
+          q(".kicker").textContent = d.kicker || "";
+          for (const el of qa(".word span")) el.textContent = d.word || "";
+          PI.fit(q(".word"), { base: 250, maxWidth: 1600, texts: [d.word] });
+          const parts = (d.tagline || []).slice(0, 3);
+          parts.forEach((p, i) => {
+            const m = document.createElement("span");
+            m.className = "mask";
+            const w = document.createElement("span");
+            w.className = `w${i === parts.length - 1 && parts.length > 1 ? " it" : ""}`;
+            w.textContent = p;
+            m.appendChild(w);
+            q(".tag").appendChild(m);
+          });
+          PI.fit(qa(".tag .w"), { base: 150, maxWidth: 1600, weight: 700, fontVar: "--serif" });
+
+          // --- seeded tool web, kept clear of the headline band
+          const tools = (d.tools || []).slice(0, 14);
+          const N = 30, nodes = [];
+          for (let i = 0; i < N; i++) {
+            let x, y;
+            do { x = 120 + rnd() * 1680; y = 110 + rnd() * 860; } while (Math.abs(x - 960) < 560 && Math.abs(y - 540) < 190);
+            nodes.push({ x, y, r: 5 + rnd() * 7 });
+          }
+          const lines = [];
+          for (let i = 0; i < 46; i++) {
+            const a = nodes[Math.floor(rnd() * N)], b = nodes[Math.floor(rnd() * N)];
+            if (a === b) continue;
+            const l = document.createElementNS(NS, "line");
+            l.setAttribute("x1", a.x); l.setAttribute("y1", a.y); l.setAttribute("x2", b.x); l.setAttribute("y2", b.y);
+            const len = Math.hypot(a.x - b.x, a.y - b.y);
+            l.style.strokeDasharray = len; l.style.strokeDashoffset = len;
+            q(".lines").appendChild(l); lines.push({ el: l, a, b });
+          }
+          const circles = nodes.map((n) => {
+            const c = document.createElementNS(NS, "circle");
+            c.setAttribute("cx", n.x); c.setAttribute("cy", n.y); c.setAttribute("r", n.r);
+            q(".nodes").appendChild(c); return c;
+          });
+          const labels = tools.map((t, i) => {
+            const n = nodes[i * 2];
+            const tx = document.createElementNS(NS, "text");
+            tx.setAttribute("x", n.x + 16); tx.setAttribute("y", n.y - 12); tx.textContent = t;
+            q(".labels").appendChild(tx); return tx;
+          });
+
+          const tl = gsap.timeline({ paused: true });
+          tl.fromTo(q(".glow"), { scale: 0.8, opacity: 0.6 }, { scale: 1.15, opacity: 1, duration: 4, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
+          tl.fromTo(q(".ghost"), { x: 0 }, { x: -260, duration: 8, ease: "none" }, 0);
+          // 0–1.6 burst, web draws on
+          circles.forEach((c, i) => {
+            const n = nodes[i];
+            tl.fromTo(c, { attr: { cx: 960, cy: 540 }, scale: 0, transformOrigin: "50% 50%" }, { attr: { cx: n.x, cy: n.y }, scale: 1, duration: 0.9, ease: "expo.out" }, 0.15 + i * 0.018);
+          });
+          lines.forEach((l, i) => tl.to(l.el, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, 0.55 + i * 0.016));
+          labels.forEach((tx, i) => tl.fromTo(tx, { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "steps(1)", repeat: 3, yoyo: true }, 0.8 + i * 0.05));
+          tl.fromTo(q("svg.tangle"), { x: 0, rotation: 0 }, { x: 8, rotation: 0.6, duration: 0.12, ease: "steps(2)", repeat: 13, yoyo: true, transformOrigin: "50% 50%" }, 1.6);
+          // 1.8 the heavy word slams with an RGB split
+          tl.fromTo(q(".kicker"), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 1.6);
+          tl.fromTo(q(".word"), { scale: 1.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "expo.out" }, 1.8);
+          tl.fromTo(q(".ch-r"), { x: -28 }, { x: 0, duration: 0.5, ease: "elastic.out(1.2, 0.25)" }, 1.8);
+          tl.fromTo(q(".ch-g"), { x: 28 }, { x: 0, duration: 0.5, ease: "elastic.out(1.2, 0.25)" }, 1.8);
+          tl.to(q(".ch-r"), { x: -14, duration: 0.06, repeat: 3, yoyo: true, ease: "steps(1)" }, 2.7);
+          tl.to(q(".ch-g"), { x: 14, duration: 0.06, repeat: 3, yoyo: true, ease: "steps(1)" }, 2.7);
+          // 3.3–4.0 everything falls onto one line
+          tl.to(q(".complex-wrap"), { scaleY: 0, opacity: 0, duration: 0.3, ease: "power3.in" }, 3.3);
+          circles.forEach((c, i) => tl.to(c, { attr: { cx: 160 + (i / (N - 1)) * 1600, cy: 643 }, duration: 0.55, ease: "expo.inOut" }, 3.3 + (i % 5) * 0.012));
+          lines.forEach((l) => tl.to(l.el, { attr: { x1: 160 + (nodes.indexOf(l.a) / (N - 1)) * 1600, y1: 643, x2: 160 + (nodes.indexOf(l.b) / (N - 1)) * 1600, y2: 643 }, duration: 0.55, ease: "expo.inOut" }, 3.3));
+          tl.to(q(".labels"), { opacity: 0, duration: 0.2 }, 3.3);
+          tl.fromTo(q(".the-line"), { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "expo.out" }, 3.8);
+          tl.to(q("svg.tangle"), { opacity: 0, duration: 0.25 }, 3.95);
+          // 4.0–7.0 tagline word by word on the beat, subtitle types
+          tl.set(q(".tag"), { autoAlpha: 1 }, 3.95);
+          qa(".tag .w").forEach((w, i) => {
+            tl.set(w, { autoAlpha: 0 }, 0);
+            tl.set(w, { autoAlpha: 1 }, 4.05 + i * 0.5);
+            tl.fromTo(w, { yPercent: 110 }, { yPercent: 0, duration: 0.6, ease: "expo.out", immediateRender: false }, 4.05 + i * 0.5);
+          });
+          tl.set(q(".sub"), { autoAlpha: 1 }, 5.35);
+          const subText = d.subtitle || "", subEl = q(".sub-text"), typer = { n: 0 };
+          tl.fromTo(typer, { n: 0 }, { n: subText.length, duration: 1.1, ease: "none", onUpdate: () => { subEl.textContent = subText.slice(0, Math.round(typer.n)); } }, 5.4);
+          tl.fromTo(q(".caret"), { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "steps(1)", repeat: 7, yoyo: true }, 5.4);
+          tl.fromTo(q(".tag"), { x: 0 }, { x: 40, duration: 3.5, ease: "none" }, 4.0);
+          // 7.25–8.0 exit: the line contracts to a dot that irises open into the drop
+          tl.to(qa(".tag .w"), { yPercent: 110, duration: 0.35, ease: "power3.in", stagger: 0.04 }, 7.25);
+          tl.set(qa(".tag .w"), { autoAlpha: 0 }, 7.7);
+          tl.to(q(".sub"), { opacity: 0, duration: 0.2 }, 7.3);
+          tl.to(q(".the-line"), { scaleX: 0.004, duration: 0.3, ease: "expo.in" }, 7.35);
+          tl.fromTo(q(".iris"), { scale: 0 }, { scale: 0.4, duration: 0.1, ease: "none" }, 7.62);
+          tl.to(q(".iris"), { scale: 42, duration: 0.3, ease: "expo.in" }, 7.7);
+          window.__timelines["pi-open"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

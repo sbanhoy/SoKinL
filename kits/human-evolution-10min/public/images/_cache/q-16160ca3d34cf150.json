@@ -1,0 +1,54 @@
+{
+ "query": "Mary Leakey Laetoli",
+ "at": "2026-10-27T06:06:16.191Z",
+ "candidates": [
+  {
+   "title": "File:Earliest known human footprints - one set - australopithecus afarensis - Smithsonian Museum of Natural History - 2012-05-17.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Earliest_known_human_footprints_-_one_set_-_australopithecus_afarensis_-_Smithsonian_Museum_of_Natural_History_-_2012-05-17.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/9/90/Earliest_known_human_footprints_-_one_set_-_australopithecus_afarensis_-_Smithsonian_Museum_of_Natural_History_-_2012-05-17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Earliest_known_human_footprints_-_one_set_-_australopithecus_afarensis_-_Smithsonian_Museum_of_Natural_History_-_2012-05-17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbWidth": 1600,
+   "thumbHeight": 1173,
+   "width": 1000,
+   "height": 733,
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "artist": "Tim Evanson",
+   "credit": "https://www.flickr.com/photos/23165290@N00/7282890638/",
+   "_rank": 0
+  },
+  {
+   "title": "File:Australopithecus afarensis footprint.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Australopithecus_afarensis_footprint.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/4/40/Australopithecus_afarensis_footprint.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/4/40/Australopithecus_afarensis_footprint.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbWidth": 1600,
+   "thumbHeight": 2399,
+   "width": 667,
+   "height": 1000,
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "artist": "Tim from Washington, D.C., United States of America",
+   "credit": "Australopithecus afarensis footprint - Smithsonian Museum of Natural History - 2012-05-17 Uploaded…",
+   "_rank": 1
+  },
+  {
+   "title": "File:Ictonyx harrisoni Skeletal.png",
+   "mime": "image/png",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Ictonyx_harrisoni_Skeletal.png",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Ictonyx_harrisoni_Skeletal.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Ictonyx_harrisoni_Skeletal.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbWidth": 1600,
+   "thumbHeight": 1200,
+   "width": 1791,
+   "height": 1343,
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Olmagon",
+   "credit": "Own work",
+   "_rank": 2
+  }
+ ]
+}

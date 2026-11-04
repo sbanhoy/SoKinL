@@ -1,0 +1,42 @@
+```json
+{
+  "hinh_anh": 5,
+  "nhip": 6,
+  "chu_caption": 5,
+  "am_thanh": 7,
+  "ke_chuyen": 6,
+  "chuyen_nghiep": 5,
+  "uu_diem": [
+    "Giây 0:00-0:02: Mẫu sọ Sahelanthropus (Toumaï) hiển thị rõ nét, ánh sáng khối chuẩn bảo tàng, kết hợp box đồ hoạ niên đại/địa danh góc trên bên trái tạo cảm giác tư liệu nhập đề nhanh và gãy gọn.",
+    "Giây 0:19-0:23: Đồ họa bản đồ châu Phi xuất hiện đúng thời điểm lời bình nhắc tới mốc 6 triệu năm và vị trí mẫu xương đùi, việc tô màu nổi bật quốc gia Kenya kèm icon định vị vàng giúp neo không gian địa lý rất tốt.",
+    "Giây 0:05-0:10: Giọng đọc TTS âm sắc trầm ấm, phát âm tiếng Việt rõ ràng, kết hợp nhạc nền ambient kịch tính tạo được không khí tò mò khám phá bí ẩn cổ nhân chủng học."
+  ],
+  "nhuoc_diem": [
+    "Giây 0:03-0:04: Cắt cảnh chèn ảnh chụp sàn sọ trong y khoa thô, lộ nguyên nhãn tiếng Anh nguồn ('CRISTA GALLI', 'CRIBRIFORM PLATE'), sai vị trí giải phẫu so với lời bình (lời bình nói về lỗ cắm cột sống/lỗ chẩm ở đáy sọ sau, nhưng hình lại chụp mào gà/mảnh sàng ở sàn sọ trước), lại tồn tại quá chớp nhoáng gây giật cục thị giác.",
+    "Giây 0:11-0:18: Đoạn tài liệu học thuật scan đen trắng mảnh xương (chữ F, G) bị neo tĩnh quá lâu (gần 7 giây), chất lượng hình tương phản gắt như bản photo tài liệu cũ, thiếu hoàn toàn đồ họa call-out giải thích khiến nhịp phim bị chững lại.",
+    "Giây 0:03-0:05: Lỗi ngắt dòng phụ đề nghiêm trọng khi ký tự 'u' trong cụm 'hình chữ U' bị rớt xuống đầu dòng tiếp theo thành chữ thường ('u trán thấp nhưng ở đáy sọ...'), đồng thời hiệu ứng chạy chữ karaoke màu vàng kiểu TikTok/Reels làm giảm độ sang trọng của phim tài liệu dài tập."
+  ],
+  "loi_nghiem_trong": [
+    {
+      "loi": "Hình ảnh minh hoạ ở giây 0:03 dùng ảnh y khoa dính nhãn tiếng Anh thô và sai lệch cấu trúc giải phẫu (chiếu Crista Galli thay vì Foramen Magnum - lỗ chẩm) làm mất uy tín khoa học chuẩn Discovery/Netflix",
+      "muc_do": 4
+    },
+    {
+      "loi": "Cảnh tư liệu đen trắng F/G (giây 0:11-0:18) quá thô sơ và đứng yên tới 7 giây không có chuyển động hay visual cue, dễ khiến khán giả tưởng video bị đơ hoặc slide bài giảng lỗi",
+      "muc_do": 4
+    },
+    {
+      "loi": "Watermark 'SOKNG AI' ở góc dưới bên phải hiện diện xuyên suốt, để lộ dấu vết công cụ tự động khiến sản phẩm mất đi tính độc bản và chuẩn mực phát hành",
+      "muc_do": 3
+    }
+  ],
+  "goi_y": [
+    "Sửa cảnh 0:03-0:05: Thay ảnh chụp y khoa 'Crista Galli' bằng mô hình 3D mặt cắt đáy sọ dưới (norma basilaris), có mũi tên/vòng tròn đồ hoạ chỉ đích danh lỗ chẩm (Foramen Magnum) lệch về trước so với vượn để khớp tuyệt đối với lời bình.",
+    "Sửa cảnh 0:11-0:18: Thay hình scan đen trắng bằng ảnh chụp phục dựng 3D hoặc ảnh hiện vật xương đùi Orrorin tugenensis trên phông nền tối cao cấp, bổ sung đồ hoạ quét tia sáng chỉ vào cổ xương đùi.",
+    "Sửa toàn bộ phụ đề: Bỏ hoàn toàn hiệu ứng đổi màu karaoke kiểu mạng xã hội; chuyển sang subtitle 1-2 dòng chuẩn điện ảnh (font sans-serif thanh lịch, viền đổ bóng nhẹ); fix dứt điểm thuật toán ngắt dòng để không làm rớt cụm từ 'chữ U'.",
+    "Sửa cảnh 0:19-0:23: Nâng cấp bản đồ 2D phẳng thành bản đồ vệ tinh địa hình 3D (Thung lũng tách giãn Rift Valley), camera zoom cinematic xuống khu vực đồi Tugen (Kenya) khi ghim vị trí.",
+    "Sửa thiết kế âm thanh (Sound Design): Bổ sung hiệu ứng SFX (tiếng whoosh khi đổi cảnh, tiếng ping/click cơ học khi ghim bản đồ Kenya, tiếng sub-bass dồn dập khi nêu ý kiến phản đối) và điều chỉnh ngắt nghỉ của TTS ở câu 'nếu đúng vậy thì nó đã đứng thẳng' để giàu cảm xúc hơn."
+  ],
+  "cam_xuc": "Khán giả sẽ thấy đây là một video tóm tắt kiến thức YouTube có giọng đọc dễ nghe và ý tưởng tốt, nhưng phần hình ảnh cắt ghép tài liệu còn vụng về và phụ đề karaoke làm clip giống video ngắn lướt vội hơn là một thước phim tài liệu chuẩn mực."
+}
+```

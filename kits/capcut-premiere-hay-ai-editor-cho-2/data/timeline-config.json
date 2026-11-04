@@ -1,0 +1,22 @@
+{
+  "duration": 60,
+  "fps": 30,
+  "tempo": 1,
+  "kick": [],
+  "drops": [],
+  "anchors": {
+    "s01-stack": {},
+    "s02-prompt": {},
+    "s03-rag": {},
+    "s04-finetune": {},
+    "s05-agent": {},
+    "s06-pick": {},
+    "s07-focus": {},
+    "s08-rule": {},
+    "s09-teaser": {},
+    "s10-outro": {}
+  },
+  "outroBed": null,
+  "musicDb": -1,
+  "fadeOut": 3
+}

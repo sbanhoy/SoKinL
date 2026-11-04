@@ -1,0 +1,74 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "hook",
+      "bg": "assets/media/1792655256735-2010859968901430204-3604339162792820561-2643f6b894dae854457e7bb916b32013-card.jpg",
+      "lines": [
+        {
+          "text": "Xin gIới thiệu với mọi người cái"
+        }
+      ],
+      "sub": "Từ nhà vườn"
+    },
+    {
+      "id": "s02",
+      "type": "label",
+      "top": "NHÀ VƯỜN",
+      "title": "Xin gIới thiệu với mọi",
+      "bottom": "",
+      "stamp": "LÀM TAY"
+    },
+    {
+      "id": "s03",
+      "type": "photo",
+      "no": "01",
+      "photos": [
+        {
+          "src": "assets/media/1792655256735-2010859968901430204-3604339162792820561-2643f6b894dae854457e7bb916b32013-full.jpg",
+          "ratio": "4:5"
+        }
+      ],
+      "tag": "Hôm nay",
+      "notes": ""
+    },
+    {
+      "id": "s04",
+      "type": "tips",
+      "title": "Cách dùng",
+      "card": {
+        "head": "Gọn và dễ",
+        "rows": [
+          {
+            "label": "",
+            "text": "gọi là cái \"QUẢ\" nó hình nải chuối"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s05",
+      "type": "offer",
+      "bg": "assets/media/1792655256735-2010859968901430204-3604339162792820561-2643f6b894dae854457e7bb916b32013-card.jpg",
+      "price": "250",
+      "unit": "",
+      "per": "sản phẩm",
+      "stamp": "GIÁ THAM KHẢO",
+      "cta": "Nhắn nhà vườn"
+    },
+    {
+      "id": "s06",
+      "type": "tips",
+      "title": "Ghi chú",
+      "card": {
+        "head": "",
+        "rows": [
+          {
+            "label": "",
+            "text": "giá bán là 250 cá"
+          }
+        ]
+      }
+    }
+  ]
+}

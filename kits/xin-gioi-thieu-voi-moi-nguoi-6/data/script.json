@@ -1,0 +1,62 @@
+{
+  "title": "Xin gIới thiệu với mọi người cái dĩa đựng trái cây độc lạ ha",
+  "source": "data/facts.md",
+  "language": "vi",
+  "align": "estimate",
+  "scenes": [
+    {
+      "id": "s01",
+      "lines": [
+        {
+          "text": "Xin gIới thiệu với mọi người cái"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "lines": [
+        {
+          "text": "dĩa đựng trái cây độc lạ hay - còn"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "lines": [
+        {
+          "text": "gọi là cái \"QUẢ\" nó hình nải chuối"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "lines": [
+        {
+          "text": "nhưng nó cũng là cái dĩa"
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "lines": [
+        {
+          "text": "nó trái cây nhưng nó cũng đựng được trái cây"
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "lines": [
+        {
+          "text": "giá bán là 250 cá"
+        }
+      ],
+      "outro": false
+    }
+  ],
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Ngọc Huyền",
+    "tempo": 1
+  }
+}

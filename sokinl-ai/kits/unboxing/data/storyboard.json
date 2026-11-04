@@ -1,0 +1,13 @@
+{
+  "kit": "unboxing",
+  "aspect": "9:16",
+  "fps": 30,
+  "durationSec": 25,
+  "style": "ban-go-am",
+  "beats": [
+    { "id": "cold-open", "start": 0, "end": 3, "image": "img/01-sealed.jpg", "text": "hộp nặng hơn tôi tưởng", "motion": "handheld-push-in" },
+    { "id": "open", "start": 3, "end": 8, "image": "img/02-peel.jpg", "text": "mở lớp ngoài đã", "motion": "punch-in-6" },
+    { "id": "detail", "start": 8, "end": 18, "image": "img/03-detail.jpg", "text": "thông số 1", "motion": "macro-scan" },
+    { "id": "close", "start": 18, "end": 25, "image": "img/04-hero.jpg", "text": "giá + nơi mua", "motion": "slow-push-out" }
+  ]
+}

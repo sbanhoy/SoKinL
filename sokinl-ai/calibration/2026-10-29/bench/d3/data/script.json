@@ -1,0 +1,75 @@
+{
+  "title": "Cảnh Báo: 5% Là Cạm Bẫy",
+  "source": "data/facts.md",
+  "editorial_core": {
+    "target_audience": "Người trẻ, nhân viên văn phòng sử dụng thẻ tín dụng nhưng chưa hiểu về lãi suất.",
+    "pain_or_curiosity": "Họ đang sợ việc mình đang mất tiền vào lãi phạt mà không nhận ra.",
+    "core_message": "Trả tối thiểu 5% là tự đặt mình vào bẫy tài chính không lối thoát."
+  },
+  "hook_selection": {
+    "hook_candidates": [
+      {
+        "angle": "pain_or_mistake",
+        "text": "Trả tối thiểu 5% thẻ tín dụng là đang tự mất trắng."
+      },
+      {
+        "angle": "result_or_stat",
+        "text": "Chỉ trả 5% mỗi tháng, tiền lãi ăn mòn tài sản bạn."
+      },
+      {
+        "angle": "curiosity_question",
+        "text": "Tại sao trả tối thiểu lại khiến bạn nợ không hết?"
+      }
+    ],
+    "selected_hook": "Trả tối thiểu 5% thẻ tín dụng là đang tự mất trắng.",
+    "selection_reason": "Đánh thẳng vào hành vi sai lầm và hậu quả tài chính (mất trắng)."
+  },
+  "language": "vi",
+  "align": "estimate",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Thanh Bình"
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "voiceover": "Trả tối thiểu năm phần trăm, bạn đang đốt tiền vô ích đấy.",
+      "on_screen_text": "Mắc bẫy minimum 5%",
+      "lines": [
+        {
+          "text": "Trả tối thiểu năm phần trăm, bạn đang đốt tiền vô ích đấy."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "voiceover": "Số tiền còn lại bị tính lãi cao ngất ngưởng.",
+      "on_screen_text": "Lãi chồng lãi nuôi nợ",
+      "lines": [
+        {
+          "text": "Số tiền còn lại bị tính lãi cao ngất ngưởng."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "voiceover": "Cứ thế ăn dại, đến cuối tháng mất cả chục triệu.",
+      "on_screen_text": "Tốn hơn tiền gốc",
+      "lines": [
+        {
+          "text": "Cứ thế ăn dại, đến cuối tháng mất cả chục triệu."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "voiceover": "Muốn thoát nợ, inbox ngay cho mình học cách quản lý tiền.",
+      "on_screen_text": "Inbox mẹ kế tài chính",
+      "lines": [
+        {
+          "text": "Muốn thoát nợ, inbox ngay cho mình học cách quản lý tiền."
+        }
+      ]
+    }
+  ]
+}

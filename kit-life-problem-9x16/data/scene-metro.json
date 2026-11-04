@@ -1,0 +1,325 @@
+{
+  "id": "metro-1-14-ga-3d",
+  "assets": {
+    "sat": "assets/sat/manifest.json",
+    "line": "assets/osm/line1.json",
+    "buildings": "assets/osm/buildings.json"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "banner": {
+        "text": "MẤY GA?",
+        "tab": "ĐỐ",
+        "variant": "ticket"
+      },
+      "cam": {
+        "lat": 10.7718,
+        "lon": 106.6948,
+        "alt": 480,
+        "lookLat": 10.7792,
+        "lookLon": 106.705,
+        "lookAlt": 0,
+        "fov": 42
+      },
+      "reveal": 0.22,
+      "train": 0.06,
+      "moveTime": 2.2,
+      "labels": [],
+      "style": "clay",
+      "pins": [
+        {
+          "lat": 10.786,
+          "lon": 106.718,
+          "text": "SÔNG SÀI GÒN",
+          "delay": 0.5
+        },
+        {
+          "lat": 10.776,
+          "lon": 106.699,
+          "text": "Q.1",
+          "delay": 0.8
+        }
+      ]
+    },
+    {
+      "id": "so-ga",
+      "banner": {
+        "text": "14 GA TRONG 19,7 KM",
+        "tab": "SỐ"
+      },
+      "cam": {
+        "lat": 10.8255,
+        "lon": 106.755,
+        "alt": 31000,
+        "lookLat": 10.8255,
+        "lookLon": 106.7551,
+        "lookAlt": 0,
+        "fov": 34
+      },
+      "reveal": 1,
+      "train": 0.3,
+      "moveTime": 1.6,
+      "pills": [
+        {
+          "x": 300,
+          "y": 880,
+          "text": "≈1,4 KM",
+          "sub": "MỘT GA — TRUNG BÌNH",
+          "tone": "cream",
+          "delay": 0.25
+        }
+      ],
+      "whip": {
+        "dir": 1,
+        "dur": 0.34
+      }
+    },
+    {
+      "id": "ngam-vs-cao",
+      "banner": {
+        "text": "3 NGẦM · 11 TRÊN CAO",
+        "tab": "GA"
+      },
+      "cam": {
+        "lat": 10.7712,
+        "lon": 106.694,
+        "alt": 1600,
+        "lookLat": 10.7845,
+        "lookLon": 106.711,
+        "lookAlt": 0,
+        "fov": 42
+      },
+      "reveal": 1,
+      "train": 0.16,
+      "moveTime": 1.8,
+      "pills": [],
+      "style": "clay"
+    },
+    {
+      "id": "vi-sao",
+      "banner": {
+        "text": "CHỈ CHÔN KHÚC ĐÔNG",
+        "tab": "LÝ DO"
+      },
+      "cam": {
+        "lat": 10.78,
+        "lon": 106.7,
+        "alt": 1200,
+        "lookLat": 10.79,
+        "lookLon": 106.71,
+        "lookAlt": 0,
+        "fov": 40
+      },
+      "mode": "cutaway",
+      "reveal": 1,
+      "hideTrain": true,
+      "pills": [],
+      "cutLabels": [
+        {
+          "x": 540,
+          "y": 470,
+          "text": "MẶT ĐẤT",
+          "tone": "dark"
+        },
+        {
+          "x": 268,
+          "y": 742,
+          "text": "TƯỜNG VÂY",
+          "tone": "dark"
+        },
+        {
+          "x": 706,
+          "y": 880,
+          "text": "GA NGẦM · 3 TẦNG",
+          "tone": "accent"
+        },
+        {
+          "x": 268,
+          "y": 1002,
+          "text": "NƯỚC NGẦM",
+          "tone": "amber"
+        }
+      ]
+    },
+    {
+      "id": "ba-ga",
+      "banner": {
+        "text": "3 GA NGẦM",
+        "tab": "TÊN"
+      },
+      "cam": {
+        "lat": 10.77,
+        "lon": 106.6918,
+        "alt": 1050,
+        "lookLat": 10.7782,
+        "lookLon": 106.7045,
+        "lookAlt": 0,
+        "fov": 40
+      },
+      "reveal": 1,
+      "train": 0.12,
+      "moveTime": 1.8,
+      "labels": [
+        {
+          "station": 0,
+          "text": "BẾN THÀNH",
+          "side": "left",
+          "delay": 0.15
+        },
+        {
+          "station": 1,
+          "text": "NHÀ HÁT TP",
+          "side": "right",
+          "dy": -70,
+          "delay": 0.45
+        },
+        {
+          "station": 2,
+          "text": "BA SON",
+          "side": "right",
+          "dy": 40,
+          "delay": 0.75
+        }
+      ],
+      "style": "clay",
+      "pins": [
+        {
+          "lat": 10.786,
+          "lon": 106.72,
+          "text": "SÔNG SÀI GÒN",
+          "delay": 0.6
+        }
+      ]
+    },
+    {
+      "id": "ra-ngoai-thanh",
+      "banner": {
+        "text": "RA NGOẠI THÀNH",
+        "tab": "GA"
+      },
+      "cam": {
+        "lat": 10.845,
+        "lon": 106.774,
+        "alt": 3000,
+        "lookLat": 10.879,
+        "lookLon": 106.813,
+        "lookAlt": 0,
+        "fov": 40
+      },
+      "reveal": 1,
+      "train": 0.78,
+      "moveTime": 2.4,
+      "labels": [
+        {
+          "station": 10,
+          "text": "THỦ ĐỨC",
+          "side": "left",
+          "delay": 0.2
+        },
+        {
+          "station": 11,
+          "text": "KHU CÔNG NGHỆ CAO",
+          "side": "left",
+          "dy": 70,
+          "delay": 0.5
+        },
+        {
+          "station": 13,
+          "text": "BẾN XE SUỐI TIÊN",
+          "side": "right",
+          "delay": 0.8
+        }
+      ],
+      "whip": {
+        "dir": 1,
+        "dur": 0.34
+      },
+      "pins": [
+        {
+          "lat": 10.848,
+          "lon": 106.776,
+          "text": "THỦ ĐỨC",
+          "delay": 0.5
+        }
+      ]
+    },
+    {
+      "id": "cach-doc",
+      "banner": {
+        "text": "GA DÀY ≠ GA THƯA",
+        "tab": "GA"
+      },
+      "cam": {
+        "lat": 10.8255,
+        "lon": 106.755,
+        "alt": 24000,
+        "lookLat": 10.8255,
+        "lookLon": 106.7551,
+        "lookAlt": 0,
+        "fov": 36
+      },
+      "reveal": 1,
+      "train": 0.92,
+      "moveTime": 1.6,
+      "pills": [],
+      "whip": {
+        "dir": 1,
+        "dur": 0.34
+      }
+    },
+    {
+      "id": "chot",
+      "banner": {
+        "text": "",
+        "tab": ""
+      },
+      "cam": {
+        "lat": 10.818,
+        "lon": 106.742,
+        "alt": 13500,
+        "lookLat": 10.826,
+        "lookLon": 106.7555,
+        "lookAlt": 0,
+        "fov": 38
+      },
+      "reveal": 1,
+      "train": 0.6,
+      "moveTime": 2.0,
+      "big": {
+        "line1": "ĐẾM GA\nLÀ BIẾT",
+        "line2": "Số ga và vị trí ga cho biết tuyến tàu phục vụ ai — không cần đọc hồ sơ dự án."
+      },
+      "mascot": true
+    },
+    {
+      "id": "nhac",
+      "banner": {
+        "text": "14 GA · 3 NGẦM",
+        "tab": "NHỚ"
+      },
+      "cam": {
+        "lat": 10.815,
+        "lon": 106.738,
+        "alt": 9000,
+        "lookLat": 10.826,
+        "lookLon": 106.7555,
+        "lookAlt": 0,
+        "fov": 40
+      },
+      "reveal": 1,
+      "train": 0.98,
+      "moveTime": 1.6,
+      "pills": [
+        {
+          "x": 540,
+          "y": 1180,
+          "text": "1,4 KM / GA",
+          "sub": "TRUNG BÌNH CẢ TUYẾN",
+          "tone": "cream",
+          "delay": 0.4
+        }
+      ]
+    }
+  ]
+}

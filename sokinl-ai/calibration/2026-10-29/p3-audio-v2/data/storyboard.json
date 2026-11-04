@@ -1,0 +1,93 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "stack",
+      "count": {
+        "unit": "CÁCH"
+      },
+      "items": [
+        {
+          "opt": 1,
+          "at": "cach-1"
+        },
+        {
+          "opt": 2,
+          "at": "cach-2"
+        },
+        {
+          "opt": 3,
+          "at": "cach-3"
+        }
+      ],
+      "alert": {
+        "text": "Sạc gọn khi đi xa",
+        "at": "nhầm"
+      },
+      "audioDuration": 2.8,
+      "sceneDuration": 3.3,
+      "duration": 3.3
+    },
+    {
+      "id": "s02",
+      "type": "option",
+      "opt": 1,
+      "at": "cach-2",
+      "chips": [
+        {
+          "text": "Giá 350K",
+          "at": "chọn"
+        },
+        {
+          "text": "ĐÁNG THỬ",
+          "at": "thử"
+        }
+      ],
+      "audioDuration": 3.44,
+      "sceneDuration": 3.94,
+      "duration": 3.94
+    },
+    {
+      "id": "s03",
+      "type": "option",
+      "opt": 2,
+      "at": "cach-3",
+      "chips": [
+        {
+          "text": "Giá 180K",
+          "at": "chọn"
+        },
+        {
+          "text": "ĐÁNG THỬ",
+          "at": "thử"
+        }
+      ],
+      "audioDuration": 2.72,
+      "sceneDuration": 3.22,
+      "duration": 3.22
+    },
+    {
+      "id": "s04",
+      "type": "pick",
+      "title": {
+        "text": "CHỌN NHANH",
+        "at": "chọn"
+      },
+      "rows": [
+        {
+          "opt": 1,
+          "text": "Giá 350K",
+          "at": "chọn"
+        },
+        {
+          "opt": 2,
+          "text": "Giá 180K",
+          "at": "chọn"
+        }
+      ],
+      "audioDuration": 3.28,
+      "sceneDuration": 3.78,
+      "duration": 3.78
+    }
+  ]
+}

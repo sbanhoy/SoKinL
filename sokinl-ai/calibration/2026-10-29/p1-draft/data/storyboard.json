@@ -1,0 +1,50 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "hook",
+      "lines": [
+        {
+          "text": "Sai lầm khi chọn sạc"
+        }
+      ],
+      "sub": "Đặt trực tiếp tại vườn"
+    },
+    {
+      "id": "s02",
+      "type": "label",
+      "top": "NGUYÊN CHẤT",
+      "title": "Sạc 3 thiết bị tốc độ cao",
+      "bottom": "",
+      "stamp": "CHỌN LỌC"
+    },
+    {
+      "id": "s03",
+      "type": "tips",
+      "title": "Chất lượng",
+      "card": {
+        "head": "Đặc tính",
+        "rows": [
+          {
+            "label": "",
+            "text": "One sạc, tất cả thiết bị"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s04",
+      "type": "tips",
+      "title": "Cách dùng",
+      "card": {
+        "head": "Gọn và dễ",
+        "rows": [
+          {
+            "label": "",
+            "text": "Chọn tiện lợi, tiết kiệm thời gian"
+          }
+        ]
+      }
+    }
+  ]
+}

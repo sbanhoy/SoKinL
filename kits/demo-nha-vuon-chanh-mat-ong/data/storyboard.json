@@ -1,0 +1,176 @@
+{
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "type": "hook",
+      "bg": "assets/media/jar-full.jpg",
+      "lines": [
+        {
+          "text": "Gió về,",
+          "at": "gió"
+        },
+        {
+          "text": "cổ họng *khô ran?*",
+          "at": "cổ"
+        }
+      ],
+      "sub": {
+        "text": "1 thìa chanh mật ong",
+        "at": "pha"
+      }
+    },
+    {
+      "id": "s02-intro",
+      "type": "label",
+      "bg": "assets/media/jar-full.jpg",
+      "top": "Chanh vàng ngâm",
+      "title": "Mật ong rừng",
+      "bottom": "& gừng sẻ",
+      "stamp": "NHÀ VƯỜN LÀM TAY",
+      "at": {
+        "label": "chanh",
+        "stamp": "làm"
+      }
+    },
+    {
+      "id": "s03-chanh",
+      "type": "photo",
+      "no": 1,
+      "photos": [
+        {
+          "src": "assets/media/lemon-tree-full.jpg",
+          "pan": "left"
+        },
+        {
+          "src": "assets/media/lemon-split-full.jpg",
+          "at": "tép",
+          "pan": "in"
+        }
+      ],
+      "tag": {
+        "text": "Chanh vàng",
+        "at": "chanh"
+      },
+      "notes": [
+        {
+          "text": "Vỏ mỏng · thơm dịu",
+          "at": "vỏ"
+        },
+        {
+          "text": "Tép mọng · chua thanh",
+          "at": "tép"
+        }
+      ]
+    },
+    {
+      "id": "s04-mat-ong",
+      "type": "photo",
+      "no": 2,
+      "photos": [
+        {
+          "src": "assets/media/honey-full.jpg",
+          "pan": "right"
+        }
+      ],
+      "tag": {
+        "text": "Mật ong rừng",
+        "at": "mật"
+      },
+      "notes": [
+        {
+          "text": "Sánh mịn · ngọt dịu",
+          "at": "sánh"
+        },
+        {
+          "text": "Thơm hoa rừng",
+          "at": "hoa"
+        }
+      ]
+    },
+    {
+      "id": "s05-gung",
+      "type": "photo",
+      "no": 3,
+      "photos": [
+        {
+          "src": "assets/media/ginger-full.jpg",
+          "pan": "up"
+        }
+      ],
+      "tag": {
+        "text": "Gừng sẻ",
+        "at": "gừng"
+      },
+      "notes": [
+        {
+          "text": "Cay nồng · ấm bụng",
+          "at": "cay"
+        },
+        {
+          "text": "Cân vị vừa đủ",
+          "at": "cân"
+        }
+      ]
+    },
+    {
+      "id": "s06-cach-dung",
+      "type": "howto",
+      "title": "Cách dùng",
+      "src": "assets/media/cup-card.jpg",
+      "steps": [
+        {
+          "n": "1",
+          "text": "Múc 1 thìa",
+          "at": "múc"
+        },
+        {
+          "n": "2",
+          "text": "Pha nước ấm",
+          "at": "pha"
+        },
+        {
+          "n": "3",
+          "text": "Khuấy đều",
+          "at": "khuấy"
+        }
+      ]
+    },
+    {
+      "id": "s07-bao-quan",
+      "type": "tips",
+      "title": "Bảo quản",
+      "photo": "assets/media/jar-card.jpg",
+      "card": {
+        "kind": "checklist",
+        "items": [
+          {
+            "text": "Dùng thìa khô sạch",
+            "at": "thìa"
+          },
+          {
+            "text": "Đậy nắp thật kín",
+            "at": "nắp"
+          },
+          {
+            "text": "Cất ngăn mát",
+            "at": "ngăn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s08-offer",
+      "type": "offer",
+      "bg": "assets/media/jar-full.jpg",
+      "price": 450,
+      "unit": "K",
+      "per": "hũ 1 lít · tham khảo 10/2026",
+      "stamp": "GIÁ VƯỜN",
+      "cta": "Nhắn vườn giữ một hũ",
+      "at": {
+        "price": "bốn",
+        "cta": "nhắn"
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+ "query": "hominin hand bones",
+ "at": "2026-10-27T06:06:27.937Z",
+ "candidates": [
+  {
+   "title": "File:Distal-phalanges-comparison-Journal.pone.0011727.g002.png",
+   "mime": "image/png",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Distal-phalanges-comparison-Journal.pone.0011727.g002.png",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/9/90/Distal-phalanges-comparison-Journal.pone.0011727.g002.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Distal-phalanges-comparison-Journal.pone.0011727.g002.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbWidth": 1600,
+   "thumbHeight": 1545,
+   "width": 956,
+   "height": 923,
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "Almécija, Moyà-Solà & Alba",
+   "credit": "Almécija S, Moyà-Solà S, Alba DM (2010) Early Origin for Human-Like Precision Grasping: A Comparati…",
+   "_rank": 0
+  },
+  {
+   "title": "File:Distal-phalanges-thumb-index Journal.pone.0011727.g001.png",
+   "mime": "image/png",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Distal-phalanges-thumb-index_Journal.pone.0011727.g001.png",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/7/71/Distal-phalanges-thumb-index_Journal.pone.0011727.g001.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Distal-phalanges-thumb-index_Journal.pone.0011727.g001.png/1920px-Distal-phalanges-thumb-index_Journal.pone.0011727.g001.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbWidth": 1600,
+   "thumbHeight": 1419,
+   "width": 2868,
+   "height": 2543,
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "artist": "Almécija, Moyà-Solà & Alba",
+   "credit": "Almécija S, Moyà-Solà S, Alba DM (2010) Early Origin for Human-Like Precision Grasping: A Comparati…",
+   "_rank": 1
+  },
+  {
+   "title": "File:Homo naledi metacarpals.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Homo_naledi_metacarpals.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Homo_naledi_metacarpals.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Homo_naledi_metacarpals.jpg/1920px-Homo_naledi_metacarpals.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbWidth": 1600,
+   "thumbHeight": 491,
+   "width": 4204,
+   "height": 1289,
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Lee Roger Berger research team",
+   "credit": "http://elifesciences.org/content/4/e09560",
+   "_rank": 2
+  }
+ ]
+}

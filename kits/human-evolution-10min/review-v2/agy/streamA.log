@@ -1,0 +1,27 @@
+cat: review-v2/prompts/hook.txt: No such file or directory
+15:32:25 START hook (review-v2/clips/clip-hook.mp4)
+15:32:25 END hook rc=0 bytes=0
+cat: review-v2/prompts/ch1.txt: No such file or directory
+15:32:25 START ch1 (review-v2/clips/clip-ch1.mp4)
+15:32:25 END ch1 rc=0 bytes=0
+cat: review-v2/prompts/ch2.txt: No such file or directory
+15:32:25 START ch2 (review-v2/clips/clip-ch2.mp4)
+15:32:25 END ch2 rc=0 bytes=0
+cat: review-v2/prompts/ch3.txt: No such file or directory
+15:32:25 START ch3 (review-v2/clips/clip-ch3.mp4)
+15:32:25 END ch3 rc=0 bytes=0
+cat: review-v2/prompts/ch4.txt: No such file or directory
+15:32:25 START ch4 (review-v2/clips/clip-ch4.mp4)
+15:32:25 END ch4 rc=0 bytes=0
+15:32:25 DONE-ALL hook ch1 ch2 ch3 ch4
+15:34:16 START hook (review-v2/clips/clip-hook.mp4)
+15:36:09 END hook rc=0 bytes=4629
+15:36:09 START ch1 (review-v2/clips/clip-ch1.mp4)
+15:37:53 END ch1 rc=0 bytes=4757
+15:37:53 START ch2 (review-v2/clips/clip-ch2.mp4)
+15:39:16 END ch2 rc=0 bytes=3987
+15:39:16 START ch3 (review-v2/clips/clip-ch3.mp4)
+15:41:13 END ch3 rc=0 bytes=4176
+15:41:13 START ch4 (review-v2/clips/clip-ch4.mp4)
+15:44:00 END ch4 rc=0 bytes=4983
+15:44:00 DONE-ALL hook ch1 ch2 ch3 ch4

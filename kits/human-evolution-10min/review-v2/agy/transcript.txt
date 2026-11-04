@@ -1,0 +1,48 @@
+```json
+{
+  "diem_tong": 7.8,
+  "diem_hook": 7.5,
+  "diem_humanize": 7.5,
+  "diem_nhip": 7.0,
+  "diem_discovery": 8.0,
+  "uu_diem": [
+    "Tránh được lối mở đầu sáo rỗng, giáo điều kiểu sách giáo khoa; vào thẳng hình ảnh hộp sọ nhỏ hơn nắm tay nhưng đã giữ thẳng đứng.",
+    "Mạch logic tiến hóa rất mạch lạc và sắc sảo: Đi hai chân -> Tay giải phóng ghè đá -> Kiểm soát lửa -> Não bộ mở rộng -> Tư duy trừu tượng/Kể chuyện -> Di cư toàn cầu -> Nông nghiệp.",
+    "Nhiều câu thoại đắt giá, đậm chất triết lý Discovery: 'Chúng ta không mạnh nhất, chúng ta chỉ là loài đi xa nhất', 'Chúng ta vẽ cái không có thật', 'Chữ, lúc đầu, để đếm'.",
+    "Nhịp câu ngắn, gọn gàng, khớp tốt với visual pacing và subtitle của phim tài liệu hiện đại."
+  ],
+  "nhuoc_diem": [
+    "Câu 6-7 ngay sau đoạn intro bị lặp từ và lặp thông tin vụng về ('Bảy triệu năm trước, Trung Phi').",
+    "Cách gọi các hóa thạch nổi tiếng như Lucy và Ardi là 'một con cái' nghe lạnh lùng, khô cứng như hồ sơ sinh học thay vì khơi gợi cảm xúc về tổ tiên đồng loại.",
+    "Đoạn gần cuối (từ mốc 11.000 năm đến năm 2022) bị 'xả' số liệu và niên đại dồn dập theo kiểu liệt kê, làm gãy nhịp cảm xúc.",
+    "Còn thiếu từ ngữ miêu tả giác quan (gió rít thảo nguyên, cái lạnh kỷ băng hà, ánh lửa bập bùng trong hang tối) để đẩy mạnh tính điện ảnh."
+  ],
+  "loi_chinh_ta": [
+    "Không nhất quán trong quy chuẩn danh từ riêng: vừa dùng tên quốc tế (Dmanisi, Sulawesi, Beringia, Wonderwerk) lại vừa dùng phiên âm gạch nối cũ ('Xi-bia', 'Ma-rốc').",
+    "Dùng từ 'phân khối' để đo dung tích sọ não nghe giống thông số xe máy; trong cổ nhân học nên dùng 'centimet khối (cm³)' hoặc diễn đạt theo kích cỡ não bộ.",
+    "Bỏ qua hoàn toàn các tên hóa thạch kinh điển đã đi vào văn hóa đại chúng (Toumaï, Ardi, Lucy, Cậu bé Turkana) khiến kịch bản giảm bớt tính định danh hấp dẫn."
+  ],
+  "cau_viet_lai": [
+    {
+      "goc": "Cái sọ này nằm ở Trung Phi. Nó có từ bảy triệu năm trước, và mảnh sọ ấy còn bị bóp méo sau khi chôn.",
+      "moi": "Vùi sâu dưới lớp cát sa mạc Chad, mảnh sọ hóa thạch này đã biến dạng sau bảy triệu năm phong hóa. Nhưng bên dưới những vết nứt là một manh mối làm thay đổi toàn bộ lịch sử."
+    },
+    {
+      "goc": "Ba phẩy hai triệu năm trước, một con cái chết trong bùn. Người ta tìm thấy bốn mươi phần trăm bộ xương của nó. Cao một mét một.",
+      "moi": "Ba triệu hai trăm nghìn năm trước, một nàng vượn người ngã xuống bên bờ suối bùn lầy—hóa thạch sau này được đặt tên là Lucy. Bộ xương còn lại 40% cho thấy nàng chỉ cao vỏn vẹn 1 mét 1, vừa có thể đi thẳng, vừa leo trèo thoăn thoắt."
+    },
+    {
+      "goc": "Đá. Ở Gona, Ethiopia, những mảnh đá vỡ có cạnh sắc đã nằm đó từ hai phẩy sáu triệu năm trước. Ai đập đá đầu tiên?",
+      "moi": "Rồi bước ngoặt vĩ đại xuất hiện từ một vật vô tri: những hòn đá. Tại Gona, người ta phát hiện những mảnh cuội vỡ sắc lẹm từ 2,6 triệu năm trước—dấu tích đầu tiên cho thấy tổ tiên chúng ta đã biết chế tác công cụ."
+    },
+    {
+      "goc": "Hộp sọ của họ lớn hơn hộp sọ chúng ta, trung bình một nghìn bốn trăm sáu mươi đến một nghìn sáu trăm bốn mươi phân khối. Cơ thể chắc, ngắn, chịu lạnh.",
+      "moi": "Não của người Neanderthal thậm chí còn lớn hơn não chúng ta ngày nay. Sở hữu khung xương vạm vỡ, lồng ngực dày và các chi ngắn, họ là những cỗ máy sinh tồn hoàn hảo giữa kỷ băng hà buốt giá."
+    },
+    {
+      "goc": "Mười một nghìn năm, năm nghìn hai trăm, năm một nghìn bảy trăm sáu mươi, năm hai nghìn không trăm hai mươi hai. Mười hai nghìn năm cuối chỉ là không phẩy hai phần trăm của cả câu chuyện.",
+      "moi": "Từ hạt lúa đầu tiên được gieo, con chữ đầu tiên khắc trên đất sét, đến tiếng gầm của máy hơi nước và cột mốc 8 tỷ người hôm nay—toàn bộ nền văn minh rực rỡ ấy thực chất chỉ chiếm chưa đầy 0,2% chiều dài cuốn sử thi tiến hóa."
+    }
+  ]
+}
+```

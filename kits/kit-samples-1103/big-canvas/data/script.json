@@ -1,0 +1,25 @@
+{
+  "title": "Cửa hàng online không chỉ là website",
+  "source": "Tự viết, không số liệu.",
+  "audience": {
+    "who": "Bạn mới mở shop",
+    "knows": "Có web, nhận đơn",
+    "wants": "Biết cần gì",
+    "worry": "Sợ quá nhiều"
+  },
+  "voice": { "engine": "vieneu", "voice": "Thiện Minh", "tempo": 1 },
+  "align": "auto",
+  "scenes": [
+    {"id": "s01-hook", "lines": [{"text": "Cửa hàng > website?"}, {"text": "Vẽ map"}, {"text": "8 nhánh"}]},
+    {"id": "s02-web", "lines": [{"text": "Website = mặt tiền"}, {"text": "Xem, mua, thanh toán"}, {"text": "Ảnh, mô tả, giá"}, {"text": "Chỉ là nhìn"}]},
+    {"id": "s03-channels", "lines": [{"text": "Kênh bán đa dạng"}, {"text": "Mạng, sàn, tin"}, {"text": "Mua riêng"}, {"text": "Hiện đúng chỗ"}]},
+    {"id": "s04-ads", "lines": [{"text": "Quảng cáo thu hút"}, {"text": "Không thấy vô nghĩa"}, {"text": "Cần quảng cáo, nội dung"}, {"text": "Quảng cáo nhanh, nội dung bền"}, {"text": "Chi phí đo lường"}]},
+    {"id": "s05-stock", "lines": [{"text": "Hàng hoá, kho"}, {"text": "Hết hàng mất khách"}, {"text": "Tồn quá mất vốn"}, {"text": "Biết số tồn"}, {"text": "Giảm giá combo"}]},
+    {"id": "s06-ship", "lines": [{"text": "Thanh toán, giao hàng"}, {"text": "Đóng gói đúng hẹn"}, {"text": "Phí, thời gian ảnh hưởng"}, {"text": "Đổi trả, hoàn tiền"}]},
+    {"id": "s07-care", "lines": [{"text": "Chăm sóc khách"}, {"text": "Mua lại quan trọng"}, {"text": "Vòng lặp mua‑dùng‑đánh giá"}, {"text": "Cảm ơn, giảm giá, tin nhắn"}, {"text": "Giữ khách cũ nhẹ"}]},
+    {"id": "s08-data", "lines": [{"text": "Dữ liệu đơn hàng"}, {"text": "Theo dõi chỉ số"}, {"text": "Biết gì bán tốt"}, {"text": "Chọn vài chỉ số"}]},
+    {"id": "s09-auto", "lines": [{"text": "Tự động hoá"}, {"text": "Lặp lại giao việc"}, {"text": "Máy không mệt, không quên"}, {"text": "Con người suy nghĩ"}]},
+    {"id": "s10-recap", "outro": true, "lines": [{"text": "Nhìn lại bản đồ"}, {"text": "10 nhánh, toàn hệ"}, {"text": "Website là lá"}, {"text": "Hệ thống phía sau"}, {"text": "Biết điểm yếu"}]}
+  ],
+  "language": "vi"
+}

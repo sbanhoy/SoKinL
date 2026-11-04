@@ -1,0 +1,8 @@
+Đây là TOÀN BỘ phụ đề (lời kể) của phim tài liệu tiếng Việt 10 phút "TỪ VƯỢN ĐẾN NGƯỜI" phong cách Discovery về tiến hoá loài người. Hãy đọc và đánh giá phần LỜI KỂ / KỊCH BẢN như biên tập viên:
+1. hook 30 giây đầu: có kéo người xem không? câu mở có sáo rỗng/học thuật không?
+2. độ humanize: có giọng văn tự nhiên, đời thường, có nhịp cảm xúc không? hay đọc như Wikipedia/sách giáo khoa?
+3. nhịp thông tin: câu có quá dài, quá nhiều số liệu/niên đại không? chỗ nào nên cắt hoặc đổi cách diễn đạt?
+4. lỗi chính tả/dấu tiếng Việt, thuật ngữ không nhất quán, từ lặp lại nhiều lần
+5. tính Discovery: có hình ảnh hoá được không (mỗi câu có gợi được cảnh quay không), có kể chuyện (story) hay chỉ liệt kê sự kiện?
+6. 5 câu/đoạn viết lại mẫu cho 5 chỗ yếu nhất — viết lại bằng tiếng Việt tự nhiên hơn, giữ nguyên sự thật.
+Trả lời tiếng Việt, gọn, dạng JSON: {"diem_tong":0-10,"diem_hook":0-10,"diem_humanize":0-10,"diem_nhip":0-10,"diem_discovery":0-10,"uu_diem":["..."],"nhuoc_diem":["..."],"loi_chinh_ta":["..."],"cau_viet_lai":[{"goc":"...","moi":"..."}]}

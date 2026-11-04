@@ -1,0 +1,128 @@
+{
+  "cases": [
+    {
+      "before": "Sạc GaN 65W 3 cổng giá 350k",
+      "after": "Sạc GaN 65W 3 cổng giá ba trăm năm mươi nghìn đồng",
+      "changed": true,
+      "wordsBefore": 7,
+      "wordsAfter": 12
+    },
+    {
+      "before": "Sạc thường 20W 1 cổng giá 180k",
+      "after": "Sạc thường 20W 1 cổng giá một trăm tám mươi nghìn đồng",
+      "changed": true,
+      "wordsBefore": 7,
+      "wordsAfter": 12
+    },
+    {
+      "before": "tốc độ 300mm/s",
+      "after": "tốc độ 300mm/s",
+      "changed": false,
+      "wordsBefore": 3,
+      "wordsAfter": 3
+    },
+    {
+      "before": "sai số 0.02mm",
+      "after": "sai số không phẩy không2mm",
+      "changed": true,
+      "wordsBefore": 3,
+      "wordsAfter": 5
+    },
+    {
+      "before": "trọng lượng 1kg",
+      "after": "trọng lượng một kilogam",
+      "changed": true,
+      "wordsBefore": 3,
+      "wordsAfter": 4
+    },
+    {
+      "before": "giá 280k một cuộn",
+      "after": "giá hai trăm tám mươi nghìn đồng một cuộn",
+      "changed": true,
+      "wordsBefore": 4,
+      "wordsAfter": 9
+    },
+    {
+      "before": "0.02mm",
+      "after": "không phẩy không2mm",
+      "changed": true,
+      "wordsBefore": 1,
+      "wordsAfter": 3
+    },
+    {
+      "before": "0.2mm",
+      "after": "0.2mm",
+      "changed": false,
+      "wordsBefore": 1,
+      "wordsAfter": 1
+    },
+    {
+      "before": "1.5kg",
+      "after": "một phẩy năm kilogam",
+      "changed": true,
+      "wordsBefore": 1,
+      "wordsAfter": 4
+    },
+    {
+      "before": "15,7mg",
+      "after": "mười lăm phẩy bảy miligram",
+      "changed": true,
+      "wordsBefore": 1,
+      "wordsAfter": 5
+    },
+    {
+      "before": "0933.522.175",
+      "after": "không chín ba ba, năm hai hai, một bảy năm",
+      "changed": true,
+      "wordsBefore": 1,
+      "wordsAfter": 10
+    },
+    {
+      "before": "100%",
+      "after": "một trăm phần trăm",
+      "changed": true,
+      "wordsBefore": 1,
+      "wordsAfter": 4
+    }
+  ],
+  "prompts": {
+    "P1": {
+      "before": "So sánh củ sạc nhanh GaN 65W 3 cổng giá 350k và sạc thường 20W 1 cổng giá 180k khi đi công tác",
+      "after": "So sánh củ sạc nhanh GaN 65W 3 cổng giá ba trăm năm mươi nghìn đồng và sạc thường 20W 1 cổng giá một trăm tám mươi nghìn đồng khi đi công tác",
+      "wordsBefore": 23,
+      "wordsAfter": 33
+    },
+    "P2": {
+      "before": "Cuộn nhựa in 3D PETG tốc độ cao 300mm/s trọng lượng 1kg sai số 0.02mm không kéo sợi, giá 280k một cuộn",
+      "after": "Cuộn nhựa in 3D PETG tốc độ cao 300mm/s trọng lượng một kilogam sai số không phẩy không2mm không kéo sợi, giá hai trăm tám mươi nghìn đồng một cuộn",
+      "wordsBefore": 22,
+      "wordsAfter": 30
+    }
+  },
+  "shippedP1": [
+    {
+      "id": "s01",
+      "before": "Nếu bạn hay đi công tác, đừng bỏ qua điều này.",
+      "after": "Nếu bạn hay đi công tác, đừng bỏ qua điều này.",
+      "changed": false
+    },
+    {
+      "id": "s02",
+      "before": "Sạc GaN 65W cùng ba thiết bị siêu nhanh, chẳng cần đợi.",
+      "after": "Sạc GaN 65W cùng ba thiết bị siêu nhanh, chẳng cần đợi.",
+      "changed": false
+    },
+    {
+      "id": "s03",
+      "before": "Chỉ cần một củ GaN, gọn nhẹ mang theo mọi chuyến đi.",
+      "after": "Chỉ cần một củ GaN, gọn nhẹ mang theo mọi chuyến đi.",
+      "changed": false
+    },
+    {
+      "id": "s04",
+      "before": "Đầu tư cho GaN 65W là đầu tư thời gian của bạn",
+      "after": "Đầu tư cho GaN 65W là đầu tư thời gian của bạn",
+      "changed": false
+    }
+  ]
+}

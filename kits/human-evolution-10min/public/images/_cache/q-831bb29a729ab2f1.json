@@ -1,0 +1,54 @@
+{
+ "query": "Australopithecus afarensis skeleton Lucy reconstruction",
+ "at": "2026-10-27T05:43:20.139Z",
+ "candidates": [
+  {
+   "title": "File:Squelette de Lucy.JPG",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Squelette_de_Lucy.JPG",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/d/da/Squelette_de_Lucy.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/d/da/Squelette_de_Lucy.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbWidth": 1600,
+   "thumbHeight": 4093,
+   "width": 206,
+   "height": 527,
+   "license": "Public domain",
+   "licenseUrl": "https://en.wikipedia.org/wiki/Public_domain",
+   "artist": "Unknown (Wikimedia Commons)",
+   "credit": "",
+   "_rank": 0
+  },
+  {
+   "title": "File:Reconstruction of the fossil skeleton of \"Lucy\" the Australopithecus afarensis.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Reconstruction_of_the_fossil_skeleton_of_%22Lucy%22_the_Australopithecus_afarensis.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Reconstruction_of_the_fossil_skeleton_of_%22Lucy%22_the_Australopithecus_afarensis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Reconstruction_of_the_fossil_skeleton_of_%22Lucy%22_the_Australopithecus_afarensis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbWidth": 1600,
+   "thumbHeight": 3861,
+   "width": 1000,
+   "height": 2413,
+   "license": "CC BY 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+   "artist": "120",
+   "credit": "own picture worked with photoshop",
+   "_rank": 1
+  },
+  {
+   "title": "File:Ethiopia IMG 5752 Addis Abeba (25052958627).jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Ethiopia_IMG_5752_Addis_Abeba_(25052958627).jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/4/48/Ethiopia_IMG_5752_Addis_Abeba_%2825052958627%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/4/48/Ethiopia_IMG_5752_Addis_Abeba_%2825052958627%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbWidth": 1600,
+   "thumbHeight": 3221,
+   "width": 1726,
+   "height": 3475,
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "artist": "Ninara from Helsinki, Finland",
+   "credit": "IMG_5752 Addis Abeba",
+   "_rank": 2
+  }
+ ]
+}

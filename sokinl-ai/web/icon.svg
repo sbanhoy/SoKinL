@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="116" ry="116" fill="#101214"/>
+  <rect x="18" y="18" width="476" height="476" rx="102" ry="102" fill="none" stroke="#f7f7f4" stroke-opacity="0.10" stroke-width="2"/>
+  <text x="50%" y="52%" text-anchor="middle" dominant-baseline="central"
+        font-family="-apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="300" font-weight="700" letter-spacing="-12" fill="#f7f7f4">S</text>
+  <circle cx="380" cy="372" r="26" fill="#e8552d"/>
+</svg>

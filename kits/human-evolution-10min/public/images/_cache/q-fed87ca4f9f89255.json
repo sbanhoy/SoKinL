@@ -1,0 +1,38 @@
+{
+ "query": "hominin skull base",
+ "at": "2026-10-27T05:43:37.114Z",
+ "candidates": [
+  {
+   "title": "File:Homo naledi holotype specimen (DH1).jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Homo_naledi_holotype_specimen_(DH1).jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Homo_naledi_holotype_specimen_%28DH1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Homo_naledi_holotype_specimen_%28DH1%29.jpg/1920px-Homo_naledi_holotype_specimen_%28DH1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbWidth": 1600,
+   "thumbHeight": 1219,
+   "width": 2750,
+   "height": 2095,
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Lee Roger Berger research team",
+   "credit": "http://elifesciences.org/content/4/e09560",
+   "_rank": 0
+  },
+  {
+   "title": "File:Homo heidelbergensis. 2026.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Homo_heidelbergensis._2026.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Homo_heidelbergensis._2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Homo_heidelbergensis._2026.jpg/1920px-Homo_heidelbergensis._2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbWidth": 1600,
+   "thumbHeight": 1985,
+   "width": 2062,
+   "height": 2558,
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Bioanthropologist1",
+   "credit": "Own work",
+   "_rank": 1
+  }
+ ]
+}

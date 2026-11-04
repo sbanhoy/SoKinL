@@ -1,0 +1,196 @@
+{
+  "items": [
+    {
+      "kind": "photo",
+      "src": "1.jpg",
+      "size": [
+        1200,
+        624
+      ],
+      "orientation": "landscape",
+      "full": "assets/media/1-full.jpg",
+      "card": "assets/media/1-card.jpg",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "shows": null
+    },
+    {
+      "kind": "photo",
+      "src": "10.jpg",
+      "size": [
+        1290,
+        860
+      ],
+      "orientation": "landscape",
+      "full": "assets/media/10-full.jpg",
+      "card": "assets/media/10-card.jpg",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "shows": null
+    },
+    {
+      "kind": "photo",
+      "src": "2.jpg",
+      "size": [
+        1505,
+        860
+      ],
+      "orientation": "landscape",
+      "full": "assets/media/2-full.jpg",
+      "card": "assets/media/2-card.jpg",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "shows": null
+    },
+    {
+      "kind": "photo",
+      "src": "3.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "orientation": "portrait",
+      "full": "assets/media/3-full.jpg",
+      "card": "assets/media/3-card.jpg",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "shows": null
+    },
+    {
+      "kind": "photo",
+      "src": "4.jpg",
+      "size": [
+        1279,
+        720
+      ],
+      "orientation": "landscape",
+      "full": "assets/media/4-full.jpg",
+      "card": "assets/media/4-card.jpg",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "shows": null
+    },
+    {
+      "kind": "photo",
+      "src": "5.jpg",
+      "size": [
+        1290,
+        860
+      ],
+      "orientation": "landscape",
+      "full": "assets/media/5-full.jpg",
+      "card": "assets/media/5-card.jpg",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "shows": null
+    },
+    {
+      "kind": "photo",
+      "src": "6.jpg",
+      "size": [
+        1360,
+        784
+      ],
+      "orientation": "landscape",
+      "full": "assets/media/6-full.jpg",
+      "card": "assets/media/6-card.jpg",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "shows": null
+    },
+    {
+      "kind": "photo",
+      "src": "7.jpg",
+      "size": [
+        1216,
+        832
+      ],
+      "orientation": "landscape",
+      "full": "assets/media/7-full.jpg",
+      "card": "assets/media/7-card.jpg",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "shows": null
+    },
+    {
+      "kind": "photo",
+      "src": "8.jpg",
+      "size": [
+        1408,
+        768
+      ],
+      "orientation": "landscape",
+      "full": "assets/media/8-full.jpg",
+      "card": "assets/media/8-card.jpg",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "shows": null
+    },
+    {
+      "kind": "photo",
+      "src": "9.jpg",
+      "size": [
+        1577,
+        860
+      ],
+      "orientation": "landscape",
+      "full": "assets/media/9-full.jpg",
+      "card": "assets/media/9-card.jpg",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "shows": null
+    },
+    {
+      "kind": "photo",
+      "src": "Fable.jpg",
+      "size": [
+        800,
+        800
+      ],
+      "orientation": "portrait",
+      "full": "assets/media/fable-full.jpg",
+      "card": "assets/media/fable-card.jpg",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "shows": null
+    },
+    {
+      "kind": "photo",
+      "src": "argon.jpg",
+      "size": [
+        871,
+        800
+      ],
+      "orientation": "landscape",
+      "full": "assets/media/argon-full.jpg",
+      "card": "assets/media/argon-card.jpg",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "shows": null
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "mode": "auto-draft",
+  "selected_kit": "option-compare",
+  "engine": "ollama-llm",
+  "editorial_core": {
+    "target_audience": "Người xem thường xuyên đi công tác, cần các giải pháp tối giản và hiệu quả về pin/sạc.",
+    "pain_or_curiosity": "Sự bực mình khi phải mang nhiều cục sạc khác nhau và thời gian chờ lâu khi sử dụng sạc yếu.",
+    "core_message": "Sạc GaN 65W ba cổng là lựa chọn thông minh giúp tối giản đồ dùng khi đi xa."
+  },
+  "selected_hook": "Đi công tác, bạn không muốn mang thêm mấy cục sạc nữa.",
+  "word_rate_status": "passed (<= 12 words/scene, 2.5–3 wps)",
+  "text_overflow_status": "passed (<= 7 words, < 40 chars/scene)",
+  "note": "Bản nháp có giải thích khoa học từ LLM (ollama-llm), hook 3 góc, tách voiceover vs on_screen_text."
+}

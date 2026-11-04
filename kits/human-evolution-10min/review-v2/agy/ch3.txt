@@ -1,0 +1,40 @@
+{
+  "hinh_anh": 5,
+  "nhip": 5,
+  "chu_caption": 5,
+  "am_thanh": 6,
+  "ke_chuyen": 6,
+  "chuyen_nghiep": 5,
+  "uu_diem": [
+    "Giây 0-4: Ảnh hộp sọ Homo erectus (KNM-ER 3733) chọn góc nghiêng 3/4 có độ chi tiết tốt, chuyển động zoom Ken Burns chậm tạo được chiều sâu tư liệu.",
+    "Giây 6-13: Lời dẫn đưa ra các con số đắt giá và tạo hình ảnh cụ thể ('108 mảnh xương', 'cao 1m54 mới 8 tuổi'), cung cấp thông tin khoa học kích thích trí tò mò.",
+    "Giây 16-22: Hiện vật rìu tay hai mặt Acheulean có độ sắc nét cao, bề mặt ghè đẽo phản ánh chính xác nội dung thuyết minh về kỹ thuật ghè đá có tính toán."
+  ],
+  "nhuoc_diem": [
+    "Giây 5-15: Lỗi bố cục hình ảnh nặng ở cảnh Turkana Boy — khung hình bị crop mất toàn bộ đầu sọ và thân trên, chỉ quay cận vùng xương chậu và chân trong tủ kính; lộ vệt lóa đèn bảo tàng và bảng chú thích tiếng Anh ('BIG BOY TURKANA BOY'); cảnh bị giữ tĩnh quá lâu (gần 11 giây).",
+    "Giây 0-24: Hoàn toàn không có âm thanh hiệu ứng (SFX/Foley) — đặc biệt giây 17-21 nói 'đập mấy chục nhát' nhưng không có tiếng gõ đá ghè đẽo, giây 6-9 nói 'bên hồ ở Kenya' không có âm thanh ambient thiên nhiên hoang dã.",
+    "Giây 5 và giây 15: Giọng đọc TTS chạy liên tục không có nhịp thở hay khoảng lặng phân đoạn giữa các chủ đề; lời thoại bị gối sớm ('cầm một...' ở giây 15 khi hình ảnh vẫn đang là bộ xương Turkana Boy)."
+  ],
+  "loi_nghiem_trong": [
+    {
+      "loi": "Khung hình cảnh Turkana Boy (giây 5-15) cắt mất đầu sọ nhân vật chính, chỉ chiếu xương chậu và đùi kèm vết lóa đèn tủ kính bảo tàng, gây cảm giác cẩu thả, nghiệp dư.",
+      "muc_do": 4
+    },
+    {
+      "loi": "Lỗi chính tả và ngắt dòng phụ đề: Danh từ riêng không viết hoa ('nam phi' ở giây 0, 'kenya' ở giây 7-8); thuật toán chia dòng máy móc làm đứt gãy cụm từ ('một trăm / lẻ tám mảnh', 'mới / tám tuổi').",
+      "muc_do": 3
+    },
+    {
+      "loi": "Thông tin đồ họa (HUD) không đồng bộ và khó đọc: Cảnh Turkana Boy ở Kenya nhưng thanh định vị góc trên vẫn đề 'NAM PHI • GEORGIA • ISRAEL'; dòng tên hiện vật màu xám chìm vào nền tối.",
+      "muc_do": 3
+    }
+  ],
+  "goi_y": [
+    "Cảnh Turkana Boy (giây 5-15): Điều chỉnh framing lấy toàn thân hoặc pan chuyển động từ hộp sọ xuống dưới, xử lý xóa/mờ bảng chú thích tiếng Anh và vệt lóa đèn tủ kính; có thể cắt dựng xen kẽ 1 shot toàn thân và 1 shot cận hộp sọ.",
+    "Phụ đề & Typography: Sửa viết hoa các danh từ riêng ('Nam Phi', 'Kenya'), căn chỉnh logic ngắt dòng theo cụm ngữ pháp có nghĩa, đồng thời loại bỏ watermark 'SOKNG AI' ở góc dưới bên phải.",
+    "Nhịp dựng & Sync (giây 5, 15): Thêm khoảng lặng 0.8s - 1.0s giữa 3 phân đoạn để khán giả kịp thẩm thấu; căn chỉnh chính xác câu 'cầm một chiếc rìu đá' xuất hiện đúng thời điểm khung hình rìu đá hiện ra (giây 16).",
+    "Đồ họa thông tin góc trên bên trái: Cập nhật tag địa danh động theo từng cảnh (đổi thành 'KENYA' ở giây 5-15), đổi màu chữ dòng tên hóa thạch/niên đại sang màu trắng viền mờ để đảm bảo độ tương phản đọc được.",
+    "Thiết kế âm thanh (Sound Design): Bổ sung tiếng gõ đá lách cách (foley stone flaking) ở giây 17-21, tiếng gió đồng cỏ hoang sơ ở giây 6-9, và sub-bass hit hoặc whoosh nhẹ khi chuyển giữa các hiện vật."
+  ],
+  "cam_xuc": "Đoạn clip có thông tin lịch sử thú vị nhưng mang đậm cảm giác một video faceless tóm tắt kiến thức tạo tự động bằng AI hơn là một tác phẩm tài liệu truyền hình chuyên nghiệp."
+}

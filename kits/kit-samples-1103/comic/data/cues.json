@@ -1,0 +1,8 @@
+[
+  { "sfx": "scratch", "abs": 0.05, "vol": 0.45 },
+  { "sfx": "punch", "scene": "p01-manual", "at": 0.4, "vol": 0.5 },
+  { "sfx": "glitch", "scene": "p02-autoedit", "at": 0.1, "vol": 0.45 },
+  { "sfx": "pop", "scene": "p02-autoedit", "at": 1.2, "vol": 0.4 },
+  { "sfx": "boom", "scene": "p03-clean", "at": 0.1, "vol": 0.55 },
+  { "sfx": "stamp", "scene": "p03-clean", "at": 1.5, "vol": 0.5 }
+]

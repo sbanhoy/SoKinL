@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, height=1920">
+  <title>Title: Underline Draw</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../assets/fonts/script.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 1080px; height: 1920px; overflow: hidden;
+      background: #FDFBF7; font-family: 'Be Vietnam Pro', sans-serif;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .safe-zone {
+      position: absolute; left: 72px; top: 300px; width: 936px; height: 1300px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+    }
+    .draw-headline {
+      font-size: 86px; font-weight: 900; color: #18181B;
+      letter-spacing: -2px; line-height: 1.25; position: relative;
+    }
+    .marker-wrap {
+      position: relative; display: inline-block;
+    }
+    .marker-svg {
+      position: absolute; left: 0; bottom: -20px; width: 100%; height: 32px;
+    }
+    .marker-path {
+      stroke-dasharray: 600; stroke-dashoffset: 600;
+      animation: drawLine 0.7s 0.2s ease forwards;
+    }
+    @keyframes drawLine {
+      to { stroke-dashoffset: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="safe-zone">
+    <h1 class="draw-headline">
+      BÍ QUYẾT DUY NHẤT LÀ <br>
+      <span class="marker-wrap">
+        SỰ NHẤT QUÁN
+        <svg class="marker-svg" viewBox="0 0 500 24" fill="none" preserveAspectRatio="none">
+          <path class="marker-path" d="M5 18 C 150 4, 350 24, 495 10" stroke="#F59E0B" stroke-width="14" stroke-linecap="round"/>
+        </svg>
+      </span>
+    </h1>
+  </div>
+  <script>
+    window.SFX = "marker-swipe.wav";
+    window.__seek = function(t) {
+      document.querySelector('.marker-path').style.animation = 'none';
+      document.querySelector('.marker-path').style.strokeDashoffset = '0';
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "type": "result",
+  "subtype": "success",
+  "duration_ms": 1137921,
+  "duration_api_ms": 625432,
+  "is_error": false,
+  "num_turns": 129,
+  "result": "{\"status\":\"done\",\"summary\":\"Đã đóng gói pipeline product-intro 9:16 thành skill tái dùng trong video-lib/product-intro: template Remotion 4 đọc 100% nội dung từ data/video.json (7 cảnh hook→cta, timeline 0/98/196/360/491/622/753/900), 3 script new-video/make-video/verify và install-skill.sh idempotent (chưa chạy cài theo yêu cầu). Audio CC0 đã bundle trong template (bed 110 BPM + 9 SFX), mix AAC 48k stereo, loudnorm 2-pass. Demo hư cấu DEMO BANK đã render lại với template mới: 30.0s, 1080×1920@30, QC 10 pass/0 warn/0 fail, −15.2 LUFS/−1.2 dBTP, đủ master/poster/8 stills/contact-sheet/facts/README; verify example PASS, JSON thiếu nguồn+disclaimer exit 1. Đã sửa 2 lỗi phát hiện khi QC cuối: montage ghi nhầm file still cuối và ffmpeg không xuất được frame 899.\",\"files_written\":[\"SKILL.md\",\"README.md\",\"template/package.json\",\"template/src/index.jsx\",\"template/src/Root.jsx\",\"template/src/Video.jsx\",\"template/src/data.js\",\"template/src/theme.js\",\"template/src/ui.jsx\",\"template/src/scenes/Scene1.jsx\",\"template/src/scenes/Scene2.jsx\",\"template/src/scenes/Scene3.jsx\",\"template/src/scenes/Scene4.jsx\",\"template/src/scenes/Scene5.jsx\",\"template/src/scenes/Scene6.jsx\",\"template/src/scenes/Scene7.jsx\",\"template/src/fonts.js\",\"template/public/fonts/be-vietnam-pro-400.ttf\",\"template/public/fonts/be-vietnam-pro-700.ttf\",\"template/public/fonts/be-vietnam-pro-800.ttf\",\"template/public/fonts/archivo-900.ttf\",\"template/public/audio/bed-110.mp3\",\"template/public/audio/sfx/*.mp3\",\"template/public/audio/LICENSE.txt\",\"template/data/video.example.json\",\"scripts/lib.mjs\",\"scripts/new-video.mjs\",\"scripts/make-video.mjs\",\"scripts/verify.mjs\",\"scripts/install-skill.sh\",\"examples/demo.video.json\",\"examples/assets/brand/logo-light.png\",\"examples/assets/brand/logo-dark.png\",\"examples/assets/assets/kv-card.jpg\",\"demo/data/video.json\",\"demo/src/**\",\"demo/public/brand/logo-light.png\",\"demo/public/assets/kv-card.jpg\",\"demo/public/audio/bed-110.mp3\",\"demo/public/audio/sfx/*.mp3\",\"demo/public/audio/mix.m4a\",\"demo/out/master-9x16.mp4\",\"demo/out/poster.jpg\",\"demo/out/stills/f090.jpg\",\"demo/out/stills/f185.jpg\",\"demo/out/stills/f350.jpg\",\"demo/out/stills/f480.jpg\",\"demo/out/stills/f615.jpg\",\"demo/out/stills/f745.jpg\",\"demo/out/stills/f890.jpg\",\"demo/out/stills/f899.jpg\",\"demo/out/contact-sheet.jpg\",\"demo/out/qc-report.txt\",\"demo/out/facts.md\",\"demo/out/README.md\",\"demo/out/verify-negative.txt\"],\"qc\":[{\"check\":\"required files present\",\"result\":\"pass\",\"evidence\":\"16/16 test -f PASS (SKILL, README, example JSON, 4 scripts, master, qc-report, f090)\"},{\"check\":\"master 1080x1920@30 h264/aac\",\"result\":\"pass\",\"evidence\":\"ffprobe: 1080,1920 · 30/1 · aac,48000,2 · 30.10s\"},{\"check\":\"video QC\",\"result\":\"pass\",\"evidence\":\"qc-report.txt SUMMARY 10 pass, 0 warn, 0 fail; −15.2 LUFS, −1.2 dBTP\"},{\"check\":\"all artifacts\",\"result\":\"pass\",\"evidence\":\"poster.jpg 1080x1920, 8 stills 1080x1920, contact-sheet.jpg 1112x976, facts.md + README.md\"},{\"check\":\"verify example JSON\",\"result\":\"pass\",\"evidence\":\"node scripts/verify.mjs --example template/data/video.example.json → exit 0\"},{\"check\":\"verify rejects missing facts/disclaimer\",\"result\":\"pass\",\"evidence\":\"bỏ facts.sources + cta.legal → exit 1, 4 lỗi; lưu demo/out/verify-negative.txt\"},{\"check\":\"project artifact verify\",\"result\":\"pass\",\"evidence\":\"node scripts/verify.mjs demo --qc → PASS (1080x1920 h264/aac 30/1 30.10s)\"},{\"check\":\"no hardcoded brand copy\",\"result\":\"pass\",\"evidence\":\"grep -ri shinhan template/src → 0; không có SoKinL/AgentVid trong template/src\"},{\"check\":\"demo is fictional\",\"result\":\"pass\",\"evidence\":\"DEMO BANK/NOVACARD, 0 lần 'shinhan' trong demo JSON; DEMO nêu trong facts.md và out/README.md\"},{\"check\":\"SKILL.md length\",\"result\":\"pass\",\"evidence\":\"222 dòng, có lệnh thật + integration contract --json-result\"},{\"check\":\"install-skill.sh syntax\",\"result\":\"pass\",\"evidence\":\"bash -n OK; không chạy cài trong task này\"}],\"next\":\"Lead chạy: bash video-lib/product-intro/scripts/install-skill.sh (hoặc --copy) để cài ~/.claude/skills/ds-product-intro-9x16; sau đó thay examples/assets bằng asset thật và chạy node scripts/make-video.mjs <json> --out <dir>.\",\"risks\":[\"Frame 899 nằm sát cuối clip; extractor có fallback lùi 0.5 frame nên f899 là frame cuối render được.\",\"Template bundle 2.8MB audio CC0; nếu đổi nhạc phải cập nhật audio.bed.file/audio.sfxDir.\",\"Demo dùng asset hư cấu (DEMO BANK), không đại diện ngân hàng/sản phẩm thật.\"],\"assumptions\":[\"qc-video.sh có tại ~/.claude/skills/ds-tao-video/scripts/qc-video.sh.\",\"node_modules tái dùng Remotion 4.0.538 từ dự án tham chiếu (symlink) cho demo.\"]}",
+  "stop_reason": "end_turn",
+  "total_cost_usd": 0,
+  "total_credits": 0,
+  "usage": {
+    "input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 0,
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "request_id": "a82ff6ee-493a-4a70-bb51-e17e7fc882c4",
+    "context_usage_ratio": 0.078857
+  },
+  "modelUsage": {
+    "dfmodel": {
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0,
+      "contextWindow": 0,
+      "maxOutputTokens": 0,
+      "credits": 0
+    }
+  },
+  "permission_denials": [],
+  "fast_mode_state": "off",
+  "uuid": "d76ed523-66b7-47be-ae30-05f1b627b50a",
+  "session_id": "8d55624c-cf2d-405a-9cf6-02d66a4db3f5"
+}

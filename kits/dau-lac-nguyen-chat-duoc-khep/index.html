@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!--
+  agentvid-motion-farm-market composition (9:16). Look = styles/<style>.css picked by new-project --style.
+  Do not write scenes here: describe them in data/storyboard.json. build-timeline.mjs injects TIMING, BRAND and STORYBOARD;
+  scripts/ingest-raw-media.py sets the clip length on <video id="clip"> (or removes it when there is no video).
+-->
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <title>Farm market</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="scenes.css">
+    <link rel="stylesheet" href="layout.css">
+    <link rel="stylesheet" href="farm.css">
+    <link rel="stylesheet" href="styles/kraft.css">
+  </head>
+  <body class="style-kraft">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="37.5" data-width="1080" data-height="1920" style="width: 1080px; height: 1920px">
+      <div id="paper" class="layer"></div>
+      <!-- the customer's hero clip (assets/media/clip.mp4 from ingest-raw-media.py); hook + label scenes are transparent over it -->
+      <!-- FARM_CLIP_SLOT -->      <div id="shake" class="layer"><div id="pulse" class="layer"><div id="stage" class="layer"></div></div></div>
+      <div id="mascot"></div><!-- the shared ink-paper runtime expects it; farm styles hide it -->
+      <div id="captions" class="layer"></div>
+      <div id="sig"><div class="sig-txt"></div></div>
+      <div id="flash" class="layer"></div>
+      <div id="fade" class="layer"></div>
+      <audio id="mix" src="assets/audio/mix.m4a" data-start="0" data-duration="37.5" data-track-index="10" data-volume="1"></audio>
+    </div>
+
+    <script>/*TIMING:BEGIN*/window.TIMING={"duration":37.5,"fps":30,"language":"vi","aspect":{"width":1080,"height":1920,"safe":{"top":220,"right":130,"bottom":420,"left":60},"captions":{"maxWords":5,"maxChars":30,"bottom":440,"width":900,"fontSize":52}},"beat0":0,"beatLen":0.5,"kick":[[4,60]],"drops":[],"outroBeat":24,"scenes":{"s01":{"start":0,"end":3,"outro":false,"lines":[{"on":0.05,"off":2.716,"words":[["dầu",0.05,0.26],["lạc",0.278,0.488],["nguyên",0.506,0.842],["chất",0.871,1.123],["được",1.145,1.397],["khép",1.419,1.671],["từ",1.693,1.86],["đậu",1.875,2.085],["phộng",2.103,2.397],["100",2.423,2.716]]}]},"s02":{"start":3,"end":4.5,"outro":false,"lines":[{"on":3.05,"off":3.96,"words":[["rất",3.05,3.278],["giàu",3.298,3.571],["lipid",3.595,3.96]]}]},"s03":{"start":4.5,"end":8.5,"outro":false,"lines":[{"on":4.7,"off":8.134,"words":[["dựa",4.7,4.873],["vào",4.888,5.061],["phân",5.076,5.283],["tích",5.301,5.509],["các",5.527,5.7],["chuyên",5.715,5.991],["gia",6.016,6.188],["thành",6.203,6.446],["phần",6.467,6.674],["dinh",6.692,6.9],["dưỡng",6.918,7.16],["trong",7.181,7.423],["100g",7.444,7.651],["dầu",7.67,7.842],["phộng",7.857,8.134]]}]},"s04":{"start":8.5,"end":12,"outro":false,"lines":[{"on":8.7,"off":11.388,"words":[["giàu",8.7,8.859],["chất",8.873,9.031],["béo",9.045,9.177],["tốt",9.188,9.347],["vitamin",9.579,9.941],["e",9.973,10.093],["và",10.104,10.265],["khoáng",10.279,10.601],["chất",10.629,10.87],["tự",10.891,11.052],["nhiên",11.066,11.388]]}]},"s05":{"start":12,"end":15,"outro":false,"lines":[{"on":12.2,"off":14.284,"words":[["dầu",12.2,12.358],["phộng",12.372,12.594],["nguyên",12.613,12.867],["chất",12.889,13.08],["là",13.096,13.223],["rất",13.234,13.393],["an",13.407,13.534],["toàn",13.545,13.735],["khi",13.752,13.91],["sử",13.924,14.051],["dụng",14.062,14.284]]}]},"s06":{"start":15,"end":37.5,"outro":false,"lines":[{"on":15.2,"off":20.102,"words":[["giá",15.2,15.394],["chỉ",15.411,15.604],["300000",15.621,15.97],["đồng",16.001,16.233],["lít",16.254,16.486],["liên",17.241,17.815],["hệ",17.865,18.248],["long",18.282,18.856],["0933522175",18.906,20.102]]}]}},"captions":[{"start":-0.07,"end":1.259,"words":[["Dầu",0.05],["lạc",0.278],["nguyên",0.506],["chất",0.871],["được",1.145]]},{"start":1.299,"end":2.89,"words":[["khép",1.419],["từ",1.693],["đậu",1.875],["phộng",2.103],["100%",2.423]]},{"start":2.93,"end":4.46,"words":[["rất",3.05],["giàu",3.298],["lipid",3.595]]},{"start":4.58,"end":5.555,"words":[["Dựa",4.7],["vào",4.888],["phân",5.076],["tích",5.301],["các",5.527]]},{"start":5.595,"end":6.758,"words":[["chuyên",5.715],["gia",6.016],["thành",6.203],["phần",6.467],["dinh",6.692]]},{"start":6.798,"end":8.54,"words":[["dưỡng",6.918],["trong",7.181],["100g",7.444],["dầu",7.67],["phộng",7.857]]},{"start":8.58,"end":9.419,"words":[["Giàu",8.7],["chất",8.873],["béo",9.045],["tốt,",9.188]]},{"start":9.459,"end":11.888,"words":[["vitamin",9.579],["E",9.973],["và",10.104],["khoáng",10.279],["chất",10.629],["tự",10.891],["nhiên",11.066]]},{"start":12.08,"end":13.074,"words":[["Dầu",12.2],["phộng",12.372],["nguyên",12.613],["chất",12.889],["là",13.096]]},{"start":13.114,"end":14.784,"words":[["rất",13.234],["an",13.407],["toàn",13.545],["khi",13.752],["sử",13.924],["dụng.",14.062]]},{"start":15.08,"end":17.081,"words":[["Giá",15.2],["chỉ",15.411],["300.000",15.621],["đồng",16.001],["/lít",16.254]]},{"start":17.121,"end":20.602,"words":[["Liên",17.241],["hệ",17.865],["Long",18.282],["0933.522.175",18.906]]}],"sfx":[],"env":[0,0,0,0.01,0.37,0.8,1,1,1,1,1,1,0.2,0.03,0.02,0.58,0.87,0.69,0.56,0.31,0.11,0.53,0.69,0.21,0.02,0.01,0.32,1,1,0.33,0.07,0.09,0.56,0.77,0.71,0.05,0.02,0.01,0.01,0.37,1,1,0.73,1,1,0.15,0.04,0.05,1,1,0.91,0.22,0.26,0.24,0.3,0.65,0.74,0.31,0.02,0.01,0.17,0.78,0.71,0.43,0.33,0.04,0.38,0.52,0.3,0.25,0.03,0.17,0.91,0.99,0.81,0.71,0.6,0.2,0.02,0.01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.02,0.14,0.33,1,0.98,0.12,0.02,0,0,0.28,1,1,1,1,0.94,0.66,0.81,0.99,0.96,0.06,0.02,0.68,0.7,0.76,0.58,0.05,0.01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.01,0.34,0.63,0.82,1,1,0.12,0.33,0.88,0.86,0.79,0.44,0.03,0.35,0.42,0.46,0.26,0.04,0.69,0.32,0.02,0.01,0.02,0.63,0.45,0.01,0.04,0.44,0.37,0.45,0.46,0.37,0.84,0.83,0.69,0.49,0.37,0.16,0.01,0.01,0.12,0.49,0.41,0.27,0.16,0.04,0.27,0.58,0.38,0.31,0.23,0.42,0.7,0.27,0.37,0.28,0.31,1,0.94,0.82,0.73,0.52,0.31,0.31,0.18,0.04,0,0,0,0,0.27,0.83,0.82,0.47,0.44,0.46,0.51,0.68,0.91,0.61,0.07,0.02,0,0,0.3,0.79,0.51,0.41,0.39,0.41,0.75,0.37,0.4,0.44,0.84,0.75,0.26,0.03,0.71,0.97,1,0.78,0.23,0.21,0.11,0.01,0.01,0.01,0,0,0,0,0,0,0,0,0,0,0,0,0.01,0.29,1,1,1,0.64,0.07,0.22,0.56,0.23,0.03,0.58,0.78,0.56,0.11,0.03,0.63,0.55,0.62,0.69,0.28,0.02,0.01,0,0,0,0.01,0.58,0.86,0.21,0.31,0.89,0.45,0.44,0.65,0.54,0.25,0.18,0.42,0.67,0.73,0.74,0.61,0.3,0.05,0.01,0.01,0,0,0,0,0.13,0.36,1,1,1,0.83,0.54,0.04,0.04,0.27,0.71,0.57,0.6,0.42,0.06,0.51,0.74,0.33,0.03,0.01,0.56,1,1,0.51,0.38,0.43,0.61,0.9,0.89,0.62,0.35,0.11,0.01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.02,0.42,1,1,0.69,0.09,0.39,0.6,0.19,0.38,0.47,0.59,0.51,0.31,0.03,0.24,0.73,0.65,0.1,0.02,0.01,0.19,0.36,0.89,1,0.8,0.78,0.8,0.4,0.05,0.08,0.65,0.32,0.03,0.07,0.46,0.6,0.48,0.42,0.24,0.02,0.01,0.67,0.97,0.91,0.61,0.29,0.22,0.07,0.01,0.08,0.65,0.5,0.22,0.24,0.71,0.35,0.17,0.42,1,0.94,0.73,0.28,0.19,0.05,0.01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.02,0.31,1,0.83,0.11,0.03,0.51,0.88,1,0.73,0.63,0.52,0.09,0.58,0.64,0.56,0.22,0.1,0.58,0.56,0.43,0.52,0.45,0.45,0.38,0.5,1,1,0.67,0.36,0.32,0.07,0.15,0.85,0.79,0.55,0.58,0.84,1,0.89,0.04,0.03,0.02,0.01,0.01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.54,0.83,0.57,0.24,0.67,0.91,0.75,0.46,0.65,0.98,0.82,0.55,0.59,0.41,0.04,0.05,0.35,0.85,0.73,0.66,0.18,0.1,0.85,0.45,0.3,0.25,0.4,0.62,0.51,0.29,0.87,0.83,0.79,0.19,0.03,0.44,0.92,0.76,0.39,0.38,0.3,0.3,0.29,0.5,0.59,0.73,0.44,0.2,0.37,0.58,0.74,0.54,0.24,0.26,0.45,0.55,0.69,0.93,0.94,0.22,0.02,0.01,0.01,0.01,0.01,0,0,0,0.1,1,1,0.45,0.37,0.9,0.93,0.14,0.17,1,0.83,0.74,0.3,0.38,0.48,0.63,0.75,0.85,0.8,0.29,0.01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]};/*TIMING:END*/</script>
+    <script>/*BRAND:BEGIN*/window.BRAND={"name":"SoKinL AI","slug":"sokinl-ai","signature":"SoKinL AI","signatureAt":1,"tagline":"Làm video từ những gì bạn có.","hudLabel":"SOKINL AI","outroLine":"","url":"editor.kimminso.com","logo":"assets/brand/logo-dark-bg.png","logoOnLight":"assets/brand/logo-light-bg.png","logoMark":"assets/brand/logo-mark.png","colors":{"primary":"#b5530f","secondary":"#e8a317","accent":"#c0392b"}};/*BRAND:END*/</script>
+    <script>/*STORYBOARD:BEGIN*/window.STORYBOARD={"scenes":[{"id":"s01","type":"hook","bg":"assets/media/contact-sheet.jpg","lines":[{"text":"Dầu lạc nguyên chất được khép từ"}],"sub":"Từ nhà vườn"},{"id":"s02","type":"label","top":"NHÀ VƯỜN","title":"Dầu lạc nguyên chất được","bottom":"","stamp":"LÀM TAY"},{"id":"s03","type":"photo","no":"01","photos":[{"src":"assets/media/dau-dau-phong-ep-thu-cong-shop-que1-card.jpg","ratio":"4:5"}],"tag":"Hôm nay","notes":""},{"id":"s04","type":"tips","title":"Cách dùng","card":{"head":"Gọn và dễ","rows":[{"label":"","text":"Dựa vào phân tích các chuyên gia"}]}},{"id":"s05","type":"offer","bg":"assets/media/contact-sheet.jpg","price":"100","unit":"","per":"sản phẩm","stamp":"GIÁ THAM KHẢO","cta":"Nhắn nhà vườn"},{"id":"s06","type":"tips","title":"Ghi chú","card":{"head":"","rows":[{"label":"","text":"Năng lượng: 3,699 kj (884 kcal)"}]}}]};/*STORYBOARD:END*/</script>
+    <script src="runtime/motion-runtime.js"></script>
+    <script src="runtime/karaoke-captions.js"></script>
+    <script src="runtime/brand-signature.js"></script>
+    <script src="runtime/scene-registry.js"></script>
+    <script src="scenes/ink-dom.js"></script>
+    <script src="scenes/ink-scenes.js"></script>
+    <script src="scenes/ink-cards.js"></script>
+    <script src="scenes/ink-main.js"></script>
+    <script src="scenes/farm-scenes.js"></script>
+    <script>
+      (() => {
+        document.documentElement.lang = window.TIMING.language || "vi";
+        const kit = MotionKit.create(window.TIMING);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = kit.tl; // explicit registration: hyperframes lint checks this file
+        InkTheme.build(kit, {
+          // a hard cut ("none", used by the label over the running clip) swaps at once; paper moves keep the old sheet
+          // until the new one covers it
+          pickTransition: FarmScenes.pickTransition,
+          outro: (el, t1, next) => kit.tl.set(el, { autoAlpha: 0 }, next === "none" ? t1 : t1 + 0.65),
+        });
+      })();
+    </script>
+  </body>
+</html>

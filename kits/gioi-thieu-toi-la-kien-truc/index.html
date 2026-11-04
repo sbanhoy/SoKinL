@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="fonts.css" />
+    <style>
+      /* Default look = style-library "showreel-ink". A --styles build adds styles.css, whose [data-style] blocks
+         override these tokens on #root; the person's accent (profile.json "accent") is set inline on #root. */
+      :root {
+        --bg: #0a1422;
+        --surface: #0e1a2b;
+        --fg: #f4f2ec;
+        --accent: #5fa67c;
+        --accent-hi: #7cc79a;
+        --mute: #8f9bab;
+        --on-accent: #050a12;
+        --serif: "Lora", Georgia, serif;
+        --sans: "Be Vietnam Pro", "Montserrat", sans-serif;
+        --mono: "JetBrains Mono", monospace;
+        /* text drawn over photographs keeps light-on-dark in every style */
+        --photo-fg: #f4f2ec;
+        --photo-shade: 10, 20, 34;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0a1422; }
+      /* accent used as TEXT on the canvas: pulled toward the text colour so it keeps contrast on light and dark styles
+         (declared on #root, where style and person accent are set, so it follows both) */
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--fg);
+        --accent-text: color-mix(in srgb, var(--accent) 78%, var(--fg));
+        /* lining figures: old-style serif numerals (Cormorant) turn "1" into "ı" */
+        font-variant-numeric: lining-nums; }
+      [data-composition-id="main"] > div[data-composition-src] { position: absolute; inset: 0; }
+    </style>
+    <script>
+      /*PROFILE:BEGIN*/ window.__PROFILE = {}; window.__SLOTS = { duration: 30, scenes: [] }; /*PROFILE:END*/
+    </script>
+    <script src="scenes/profile-kit.js"></script>
+      <link rel="stylesheet" href="styles.css">
+      <link rel="stylesheet" href="styles-fonts.css">
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1920" data-height="1080">
+      <!--SLOTS:BEGIN--><!--SLOTS:END-->
+    </div>
+    <script>
+      // Every scene animates inside its own sub-composition; the root timeline only holds the length.
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

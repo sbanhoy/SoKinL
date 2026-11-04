@@ -1,0 +1,385 @@
+{
+ "hero": {
+  "kicker": "Video giải thích",
+  "title": "Video <em>NotebookLM</em>",
+  "sub": "Từ tài liệu, bài viết và ảnh thật thành video giải thích có giọng đọc, nhạc nền và Shorts. Chi phí tạo video bằng 0.",
+  "stats": [
+   [
+    "6",
+    "video"
+   ],
+   [
+    "2",
+    "quy trình N1 · N2"
+   ],
+   [
+    "16:9 · 9:16",
+    "ngang và Shorts"
+   ]
+  ],
+  "posters": [
+   {
+    "code": "n2b",
+    "p": "p/n2b.jpg"
+   },
+   {
+    "code": "nlm1",
+    "p": "p/nlm1.jpg"
+   },
+   {
+    "code": "n2c",
+    "p": "p/n2c.jpg"
+   },
+   {
+    "code": "n2a",
+    "p": "p/n2a.jpg"
+   },
+   {
+    "code": "n2d",
+    "p": "p/n2d.jpg"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "n",
+   "title": "Hai <em>quy trình</em>",
+   "desc": "Bấm từng bước để xem ảnh của bước đó.",
+   "items": [
+    {
+     "code": "N1",
+     "name": "Giải thích quy trình",
+     "desc": "Tài liệu quy trình và ảnh trang phục thật vào NotebookLM; cảnh minh hoạ được thay bằng chính thành phẩm của các QT.",
+     "nodes": [
+      {
+       "id": "doc",
+       "k": "txt",
+       "label": "Tài liệu 31 quy trình",
+       "col": 0
+      },
+      {
+       "id": "ph1",
+       "k": "in",
+       "label": "Ảnh trang phục thật",
+       "col": 0,
+       "img": "i/21279b578b.jpg"
+      },
+      {
+       "id": "ph2",
+       "k": "in",
+       "label": "Ảnh sản phẩm thật",
+       "col": 0,
+       "img": "i/4afebfd53d.jpg"
+      },
+      {
+       "id": "nlm",
+       "k": "ai",
+       "label": "NotebookLM Video Overview",
+       "col": 1
+      },
+      {
+       "id": "stt",
+       "k": "txt",
+       "label": "Bóc lời, khớp cảnh",
+       "col": 2
+      },
+      {
+       "id": "cover",
+       "k": "vid",
+       "label": "Phủ thành phẩm QT",
+       "col": 3,
+       "img": "p/nlm1.jpg"
+      },
+      {
+       "id": "music",
+       "k": "aud",
+       "label": "Nhạc Flow dưới giọng",
+       "col": 3
+      },
+      {
+       "id": "end",
+       "k": "ai",
+       "label": "Che watermark, thẻ kết",
+       "col": 4
+      },
+      {
+       "id": "out",
+       "k": "out",
+       "label": "Bản gọn + bản đầy đủ",
+       "col": 5
+      }
+     ],
+     "edges": [
+      [
+       "doc",
+       "nlm"
+      ],
+      [
+       "ph1",
+       "nlm"
+      ],
+      [
+       "ph2",
+       "nlm"
+      ],
+      [
+       "nlm",
+       "stt"
+      ],
+      [
+       "stt",
+       "cover"
+      ],
+      [
+       "cover",
+       "end"
+      ],
+      [
+       "music",
+       "end"
+      ],
+      [
+       "end",
+       "out"
+      ]
+     ],
+     "videos": [
+      {
+       "code": "nlm1",
+       "tag": "N1 · Bản gọn",
+       "ttl": "Làm video thời trang AI với 31 quy trình",
+       "m": {
+        "v": "v/nlm1.mp4",
+        "p": "p/nlm1.jpg",
+        "dur": 88.0,
+        "w": 1920,
+        "h": 1080
+       }
+      },
+      {
+       "code": "nlm1_long",
+       "tag": "N1 · Bản đầy đủ",
+       "ttl": "Toàn bộ phần giải thích",
+       "m": {
+        "v": "v/nlm1_long.mp4",
+        "p": "p/nlm1_long.jpg",
+        "dur": 296.9,
+        "w": 1280,
+        "h": 720
+       }
+      }
+     ]
+    },
+    {
+     "code": "N2",
+     "name": "Bài blog thành video + Shorts",
+     "desc": "Một bài viết và ảnh nhà máy thật thành video YouTube 16:9, ba Shorts 9:16 có phụ đề, ảnh bìa và mô tả. Một lệnh, khoảng 17 phút.",
+     "nodes": [
+      {
+       "id": "post",
+       "k": "txt",
+       "label": "Bài blog",
+       "col": 0
+      },
+      {
+       "id": "ph",
+       "k": "in",
+       "label": "Ảnh nhà máy thật",
+       "col": 0,
+       "img": "n/n2/photo.jpg"
+      },
+      {
+       "id": "nlm",
+       "k": "ai",
+       "label": "NotebookLM Video Overview",
+       "col": 1
+      },
+      {
+       "id": "broll",
+       "k": "vid",
+       "label": "Phủ clip thư viện thật",
+       "col": 2,
+       "img": "n/n2/broll.jpg"
+      },
+      {
+       "id": "music",
+       "k": "aud",
+       "label": "Nhạc nền Flow Music",
+       "col": 2
+      },
+      {
+       "id": "logo",
+       "k": "ai",
+       "label": "Logo che watermark, thẻ kết",
+       "col": 3,
+       "img": "n/n2/end.jpg"
+      },
+      {
+       "id": "thumb",
+       "k": "img",
+       "label": "Ảnh bìa từ ảnh thật",
+       "col": 3,
+       "img": "n/n2/thumb.jpg"
+      },
+      {
+       "id": "out",
+       "k": "out",
+       "label": "Video 16:9",
+       "col": 4
+      },
+      {
+       "id": "short",
+       "k": "out",
+       "label": "3 Shorts 9:16",
+       "col": 4
+      }
+     ],
+     "edges": [
+      [
+       "post",
+       "nlm"
+      ],
+      [
+       "ph",
+       "nlm"
+      ],
+      [
+       "nlm",
+       "broll"
+      ],
+      [
+       "broll",
+       "logo"
+      ],
+      [
+       "music",
+       "logo"
+      ],
+      [
+       "ph",
+       "thumb"
+      ],
+      [
+       "logo",
+       "out"
+      ],
+      [
+       "logo",
+       "short"
+      ]
+     ],
+     "videos": [
+      {
+       "code": "n2a",
+       "tag": "N2 · YouTube",
+       "ttl": "Okoume Veneer Finishing — European furniture factory",
+       "m": {
+        "v": "v/n2a.mp4",
+        "p": "p/n2a.jpg",
+        "dur": 344.5,
+        "w": 1280,
+        "h": 720
+       }
+      },
+      {
+       "code": "n2b",
+       "tag": "N2 · Short 1",
+       "ttl": "",
+       "m": {
+        "v": "v/n2b.mp4",
+        "p": "p/n2b.jpg",
+        "dur": 41.3,
+        "w": 720,
+        "h": 1280
+       }
+      },
+      {
+       "code": "n2c",
+       "tag": "N2 · Short 2",
+       "ttl": "",
+       "m": {
+        "v": "v/n2c.mp4",
+        "p": "p/n2c.jpg",
+        "dur": 41.7,
+        "w": 720,
+        "h": 1280
+       }
+      },
+      {
+       "code": "n2d",
+       "tag": "N2 · Short 3",
+       "ttl": "",
+       "m": {
+        "v": "v/n2d.mp4",
+        "p": "p/n2d.jpg",
+        "dur": 35.8,
+        "w": 720,
+        "h": 1280
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "foot": "Cập nhật 19/10/2026",
+ "page": "nlm",
+ "nav": [
+  {
+   "key": "aff",
+   "label": "Affiliate",
+   "color": "#ec4c84",
+   "tint": "#ffd1e0",
+   "count": "31 quy trình",
+   "blurb": "Thời trang và review sản phẩm cho shop, KOL Lucy.",
+   "href": "https://claude.ai/artifact/6LJSk5C6prCaZUVgiQmRvi",
+   "thumbs": [
+    "<9704 chars base64 thumb emitted>",
+    "<6788 chars base64 thumb emitted>",
+    "<10760 chars base64 thumb emitted>"
+   ]
+  },
+  {
+   "key": "kids",
+   "label": "Kids",
+   "color": "#ff7a45",
+   "tint": "#ffd9c6",
+   "count": "5 phim hoạt hình",
+   "blurb": "Hoạt hình dạy tiếng Anh cho bé, phụ đề Anh–Việt.",
+   "href": "https://claude.ai/artifact/3oQrJuC8r8GKoKjGY7awbt",
+   "thumbs": [
+    "<8404 chars base64 thumb emitted>",
+    "<9960 chars base64 thumb emitted>",
+    "<10404 chars base64 thumb emitted>"
+   ]
+  },
+  {
+   "key": "nlm",
+   "label": "NotebookLM",
+   "color": "#8b63f2",
+   "tint": "#e2d7ff",
+   "count": "6 video giải thích",
+   "blurb": "Video giải thích từ tài liệu và ảnh thật, kèm Shorts.",
+   "href": "https://claude.ai/artifact/TseqpXwD1izrYDpEcgzdpJ",
+   "thumbs": [
+    "<4484 chars base64 thumb emitted>",
+    "<9808 chars base64 thumb emitted>",
+    "<6684 chars base64 thumb emitted>"
+   ]
+  },
+  {
+   "key": "cv",
+   "label": "Code Video",
+   "color": "#14a88a",
+   "tint": "#c9f1e6",
+   "count": "41 video",
+   "blurb": "Dựng hoàn toàn bằng code, không tốn lượt tạo video.",
+   "href": "https://claude.ai/artifact/NTFoLoDTXVqZHxVYj2fhfz",
+   "thumbs": [
+    "<7956 chars base64 thumb emitted>",
+    "<7504 chars base64 thumb emitted>",
+    "<7224 chars base64 thumb emitted>"
+   ]
+  }
+ ]
+}

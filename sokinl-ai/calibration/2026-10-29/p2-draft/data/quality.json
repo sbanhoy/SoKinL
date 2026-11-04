@@ -1,0 +1,14 @@
+{
+  "mode": "auto-draft",
+  "selected_kit": "tech",
+  "engine": "ollama-llm",
+  "editorial_core": {
+    "target_audience": "Người dùng in 3D nâng cao đang gặp vấn đề về chất lượng vật liệu và tốc độ in",
+    "pain_or_curiosity": "Tại sao vật liệu PETG chất lượng cao vẫn bị lỗi ở tốc độ in nhanh?",
+    "core_message": "Chất lượng vật liệu được quyết định bởi việc tuân thủ thông số kỹ thuật chính xác."
+  },
+  "selected_hook": "Đừng cố ép PETG chạy tốc độ cao.",
+  "word_rate_status": "passed (<= 12 words/scene, 2.5–3 wps)",
+  "text_overflow_status": "passed (<= 7 words, < 40 chars/scene)",
+  "note": "Bản nháp có giải thích khoa học từ LLM (ollama-llm), hook 3 góc, tách voiceover vs on_screen_text."
+}

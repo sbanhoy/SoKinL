@@ -1,0 +1,87 @@
+{
+  "title": "Khô mực Đức Lợi dày mình",
+  "source": "data/facts.md",
+  "language": "vi",
+  "align": "estimate",
+  "scenes": [
+    {
+      "id": "s01",
+      "voiceover": "Mua nhầm mực mỏng tanh, nướng lên teo tóp.",
+      "on_screen_text": "Mực mỏng teo tóp",
+      "lines": [
+        {
+          "text": "Mua nhầm mực mỏng tanh, nướng lên teo tóp."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "voiceover": "Khô mực Đức Lợi loại này cực kỳ dày mình.",
+      "on_screen_text": "Đức Lợi dày mình",
+      "lines": [
+        {
+          "text": "Khô mực Đức Lợi loại này cực kỳ dày mình."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "voiceover": "Thịt ngọt đậm đà, nướng lên thơm lừng góc nhà.",
+      "on_screen_text": "Thơm lừng đậm vị",
+      "lines": [
+        {
+          "text": "Thịt ngọt đậm đà, nướng lên thơm lừng góc nhà."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "voiceover": "Mức giá chín trăm sáu mươi nghìn đồng một ký, rất đáng tiền.",
+      "on_screen_text": "Giá 960K",
+      "lines": [
+        {
+          "text": "Mức giá chín trăm sáu mươi nghìn đồng một ký, rất đáng tiền."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "voiceover": "Gọi 0933 522 175 đặt hàng nhé.",
+      "on_screen_text": "Đặt hàng: 0933 522 175",
+      "lines": [
+        {
+          "text": "Gọi 0933 522 175 đặt hàng nhé."
+        }
+      ]
+    }
+  ],
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Ngọc Huyền",
+    "tempo": 1
+  },
+  "editorial_core": {
+    "target_audience": "Người thích ăn hải sản khô, mua quà biếu",
+    "pain_or_curiosity": "Mua nhầm mực mỏng, nướng lên teo tóp và dai",
+    "core_message": "Khô mực Đức Lợi dày mình, thơm ngọt chuẩn vị"
+  },
+  "hook_selection": {
+    "hook_candidates": [
+      {
+        "angle": "pain_or_mistake",
+        "text": "Mua nhầm mực mỏng tanh, nướng lên teo tóp."
+      },
+      {
+        "angle": "result_or_stat",
+        "text": "Khô mực Đức Lợi dày mình, ngọt thịt thơm lừng."
+      },
+      {
+        "angle": "curiosity_question",
+        "text": "Ăn mực khô mà dai ngoách là do đâu?"
+      }
+    ],
+    "selected_hook": "Mua nhầm mực mỏng tanh, nướng lên teo tóp.",
+    "selection_reason": "Đánh trúng nỗi đau thực tế khi mua mực kém chất lượng",
+    "selected_angle": "pain_or_mistake"
+  }
+}

@@ -1,0 +1,509 @@
+#!/usr/bin/env bash
+# gem-account — quản lý "cổng" tài khoản Google cho cầu DSH → Gemini (agy).
+#
+# agy giữ đăng nhập trong 1 slot keychain cố định (service=gemini, account=antigravity).
+# gem-account lưu chứng thư từng tài khoản thành file riêng để gem-task nạp đúng
+# chứng thư cho từng worker → chạy N worker song song trên N tài khoản.
+#
+# Dùng:
+#   gem-account list                 bảng tài khoản + slot hiện tại + cooldown
+#   gem-account capture              lưu tài khoản đang đăng nhập thành file
+#   gem-account use <email|file>     nạp tài khoản vào slot (rồi kiểm tra agy)
+#   gem-account verify [email|--all] chạy `agy models` để chắc slot đăng nhập được
+#   gem-account heal [email|--all] [--dry-run] [--force] tự làm mới access token không cần browser
+#   gem-account add                  thêm tài khoản Google mới (mở cửa sổ Terminal để đăng nhập)
+#   gem-account login                (nội bộ, cần TTY) đăng nhập tài khoản mới + lưu
+#   gem-account remove <email>       xoá file tài khoản
+#   gem-account path                 in thư mục chứa chứng thư
+#
+# Lưu ý bảo mật: .agents/accounts/*.json chứa refresh token → giữ 600, không chia sẻ/commit.
+set -uo pipefail
+
+SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+SELF="$SELF_DIR/$(basename "${BASH_SOURCE[0]}")"
+ROOT="$(cd "$SELF_DIR/../.." && pwd -P)"
+AGENTS="$ROOT/.agents"
+ACCOUNTS="$AGENTS/accounts"
+STATE="$AGENTS/state"
+PY="${PYTHON_PATH:-$(command -v python3 2>/dev/null || true)}"
+[ -n "${PY:-}" ] || PY="/opt/homebrew/bin/python3"
+CRED="$SELF_DIR/gem_cred.py"
+
+# agy path: ưu tiên config.env của cầu, fallback mặc định
+if [ -f "$AGENTS/config.env" ]; then
+  # shellcheck disable=SC1090
+  . "$AGENTS/config.env"
+fi
+AGY="${GEM_AGY_PATH:-${AGY_PATH:-/Applications/Gemini.app/Contents/Helpers/agy}}"
+
+die() { printf 'gem-account: %s\n' "$1" >&2; exit "${2:-1}"; }
+ok() { printf '✓ %s\n' "$1"; }
+
+cred() { "$PY" "$CRED" "$@"; }
+
+mkdir -p "$ACCOUNTS" "$STATE"
+chmod 700 "$ACCOUNTS" "$STATE" 2>/dev/null || true
+
+LOGIN_DONE=0
+LOGIN_PREV_BLOB=""
+restore_prev_on_exit() {
+  if [ "${LOGIN_DONE:-0}" != "1" ] && [ -n "${LOGIN_PREV_BLOB:-}" ] && [ -f "$LOGIN_PREV_BLOB" ]; then
+    cred write "$LOGIN_PREV_BLOB" >/dev/null 2>&1 || true
+  fi
+}
+
+run_with_timeout() { # giây cmd...
+  local t="$1"; shift
+  "$@" & local p=$!
+  local i=0
+  while kill -0 "$p" 2>/dev/null; do
+    if [ "$i" -ge "$t" ]; then
+      kill -TERM "$p" 2>/dev/null; sleep 1; kill -KILL "$p" 2>/dev/null
+      return 124
+    fi
+    sleep 1; i=$((i + 1))
+  done
+  wait "$p"
+}
+
+slot_email() { cred slot-email 2>/dev/null || true; }
+
+account_file_for() { # email|path -> path
+  local want="$1"
+  if [ -f "$want" ]; then printf '%s' "$want"; return 0; fi
+  local f
+  for f in "$ACCOUNTS"/*.json; do
+    [ -f "$f" ] || continue
+    if [ "$(cred email "$f" 2>/dev/null)" = "$want" ]; then printf '%s' "$f"; return 0; fi
+  done
+  return 1
+}
+
+# ---------- list ----------
+cmd_list() {
+  cred table --busy "$(busy_emails)"
+  printf '\nthêm tài khoản mới: bash .agents/bin/gem-task account add   (chạy trong Terminal)\n' >&2
+}
+
+busy_emails() {
+  local d out=""
+  for d in "$AGENTS"/.locks/slots/slot-*; do
+    [ -d "$d" ] || continue
+    if [ -f "$d/account" ]; then
+      out="$out,$(cat "$d/account" 2>/dev/null)"
+    fi
+  done
+  printf '%s' "${out#,}"
+}
+
+# ---------- capture ----------
+cmd_capture() {
+  local out
+  out="$(cred capture 2>&1)" || { printf 'gem-account: %s\n' "$out" >&2; return 2; }
+  "$PY" -c 'import json,sys;d=json.loads(sys.argv[1]);print("✓ đã lưu:",d["saved"]);print("  email :",d["email"]);print("  token còn:",(d.get("expires_in") or 0)//60,"phút")' "$out"
+}
+
+# ---------- use / verify / heal ----------
+cmd_use() {
+  local want="${1:-}" f out
+  [ -n "$want" ] || die "thiếu email hoặc đường dẫn file tài khoản (xem: gem-account list)"
+  f="$(account_file_for "$want")" || die "không thấy tài khoản '$want' trong $ACCOUNTS"
+  out="$(cred write "$f")" || die "ghi keychain thất bại: $out"
+  ok "đã nạp $(cred email "$f") vào slot keychain"
+}
+
+cmd_verify() {
+  local want="${1:-}"
+  if [ "$want" = "--all" ]; then
+    local orig_slot files f em failed=0 count=0
+    orig_slot="$(slot_email)"
+    files=("$ACCOUNTS"/*.json)
+    for f in "${files[@]}"; do
+      [ -f "$f" ] || continue
+      em="$(cred email "$f" 2>/dev/null || true)"
+      [ -n "$em" ] || continue
+      count=$((count + 1))
+      printf '• verify %s...\n' "$em"
+      if ! cmd_verify "$em"; then
+        failed=$((failed + 1))
+      fi
+    done
+    if [ -n "$orig_slot" ]; then
+      local orig_f
+      orig_f="$(account_file_for "$orig_slot" 2>/dev/null || true)"
+      if [ -n "$orig_f" ]; then
+        cred write "$orig_f" >/dev/null 2>&1 || true
+      fi
+    fi
+    if [ "$failed" -gt 0 ]; then
+      printf 'gem-account: %s/%s tài khoản verify thất bại\n' "$failed" "$count" >&2
+      return 2
+    fi
+    ok "tất cả $count tài khoản verify OK"
+    return 0
+  fi
+
+  local target_file=""
+  if [ -n "$want" ]; then
+    target_file="$(account_file_for "$want")" || die "không thấy tài khoản '$want' trong $ACCOUNTS"
+    cmd_use "$want"
+  else
+    local cur_em
+    cur_em="$(slot_email)"
+    [ -n "$cur_em" ] && target_file="$(account_file_for "$cur_em" 2>/dev/null || true)"
+  fi
+  local email log rc
+  email="$(slot_email)"
+  [ -n "$email" ] || die "slot chưa có đăng nhập (chạy: gem-account capture hoặc gem-account add)" 2
+  log="$STATE/verify-cli.log"
+  rm -f "$log"
+  run_with_timeout 90 "$AGY" --log-file "$log" models >/dev/null 2>&1
+  rc=$?
+  local got
+  got="$(grep -aoE 'applyAuthResult: email=[^,]+' "$log" 2>/dev/null | head -1 | sed 's/.*email=//')"
+  if [ "$rc" -ne 0 ] || [ "$got" != "$email" ]; then
+    printf 'gem-account: verify lỗi (rc=%s, slot=%s, agy thấy=%s)\n' "$rc" "$email" "${got:-?}" >&2
+    return 2
+  fi
+  # cập nhật lại chứng thư sau khi agy refresh token
+  if [ -n "$target_file" ]; then
+    cred capture "$target_file" --expect "$email" >/dev/null 2>&1 || true
+  else
+    cred capture >/dev/null 2>&1 || true
+  fi
+  ok "verify OK: $email (agy models chạy được)"
+}
+
+cmd_heal() {
+  local dry_run=0 force=0 want_email="" want_all=0
+  for arg in "$@"; do
+    case "$arg" in
+      --dry-run) dry_run=1 ;;
+      --force) force=1 ;;
+      --all) want_all=1 ;;
+      *)
+        if [ -z "$want_email" ]; then
+          want_email="$arg"
+        fi
+        ;;
+    esac
+  done
+
+  local files=() f em
+  if [ -n "$want_email" ] && [ "$want_all" -ne 1 ]; then
+    f="$(account_file_for "$want_email")" || die "không thấy tài khoản '$want_email' trong $ACCOUNTS"
+    files=("$f")
+  else
+    for f in "$ACCOUNTS"/*.json; do
+      [ -f "$f" ] && files+=("$f")
+    done
+  fi
+
+  if [ "${#files[@]}" -eq 0 ]; then
+    printf 'gem-account: không có tài khoản nào trong %s\n' "$ACCOUNTS" >&2
+    return 0
+  fi
+
+  if [ "$dry_run" -eq 1 ]; then
+    printf '== dry-run heal token Gemini ==\n'
+    printf '%-34s %-9s %-14s %s\n' "email" "refresh" "hết hạn sau" "dự kiến"
+    for f in "${files[@]}"; do
+      local em exp ref exp_s action
+      em="$(cred email "$f" 2>/dev/null || true)"
+      exp="$(cred refresh-check "$f" 2>/dev/null | grep -aoE '"expires_in": -?[0-9]+' | sed 's/.*: //' || true)"
+      ref="$(cred refresh-check "$f" 2>/dev/null | grep -aoE '"has_refresh": (true|false)' | sed 's/.*: //' || true)"
+      if [ "$ref" = "true" ]; then ref="có"; else ref="không"; fi
+      if [ -z "$exp" ]; then
+        exp_s="—"
+        action="bỏ qua (không có token)"
+      elif [ "$exp" -le 0 ]; then
+        exp_s="hết hạn"
+        action="sẽ heal"
+      else
+        exp_s="$((exp / 60))m"
+        if [ "$exp" -lt 300 ] || [ "$force" -eq 1 ]; then
+          action="sẽ heal"
+        else
+          action="bỏ qua (còn >300s)"
+        fi
+      fi
+      printf '%-34s %-9s %-14s %s\n' "$em" "$ref" "$exp_s" "$action"
+    done
+    return 0
+  fi
+
+  # Kiểm tra busy slots trước (nếu có -> từ chối, in "đang có worker")
+  local busy
+  busy="$(busy_emails)"
+  if [ -n "$busy" ]; then
+    printf 'gem-account heal: đang có worker (%s) — từ chối heal để tránh tranh chấp slot\n' "$busy" >&2
+    return 2
+  fi
+
+  mkdir -p "$AGENTS/logs"
+  local orig_slot
+  orig_slot="$(slot_email)"
+  local had_err=0 count=0 ok_count=0
+
+  for f in "${files[@]}"; do
+    local em exp ref
+    em="$(cred email "$f" 2>/dev/null || true)"
+    [ -n "$em" ] || continue
+    exp="$(cred refresh-check "$f" 2>/dev/null | grep -aoE '"expires_in": -?[0-9]+' | sed 's/.*: //' || true)"
+    ref="$(cred refresh-check "$f" 2>/dev/null | grep -aoE '"has_refresh": (true|false)' | sed 's/.*: //' || true)"
+    count=$((count + 1))
+
+    if [ "$ref" != "true" ]; then
+      printf '✗ %s: không có refresh token — CẦN ĐĂNG NHẬP LẠI: bash .agents/bin/gem-account add\n' "$em" >&2
+      cred clear-cooldown "$em" >/dev/null 2>&1 || true
+      had_err=1
+      continue
+    fi
+
+    if [ -n "$exp" ] && [ "$exp" -ge 300 ] && [ "$force" -ne 1 ]; then
+      printf '• %s: token còn %dm (>300s), bỏ qua (dùng --force nếu muốn)\n' "$em" "$((exp / 60))"
+      continue
+    fi
+
+    printf '• đang heal token cho: %s...\n' "$em"
+    if ! cred write "$f" >/dev/null 2>&1; then
+      printf 'gem-account: không nạp được chứng thư cho %s\n' "$em" >&2
+      had_err=1
+      continue
+    fi
+
+    local ts log got="" i=0 agy_pid rc
+    ts="$(date '+%Y%m%d-%H%M%S')"
+    log="$AGENTS/logs/heal-${em}-${ts}.log"
+    rm -f "$log"
+
+    run_with_timeout 90 "$AGY" --log-file "$log" models >/dev/null 2>&1 &
+    agy_pid=$!
+    while [ "$i" -lt 20 ]; do
+      if [ -f "$log" ]; then
+        got="$(grep -aoE 'applyAuthResult: email=[^, ]+' "$log" 2>/dev/null | head -1 | sed 's/.*email=//')"
+        [ -n "$got" ] && break
+      fi
+      kill -0 "$agy_pid" 2>/dev/null || break
+      sleep 1; i=$((i + 1))
+    done
+    wait "$agy_pid" 2>/dev/null
+    rc=$?
+
+    if grep -qaE 'invalid_grant|refresh token.*(expired|revoked)' "$log" 2>/dev/null; then
+      printf '✗ %s: CẦN ĐĂNG NHẬP LẠI: bash .agents/bin/gem-account add\n' "$em" >&2
+      cred clear-cooldown "$em" >/dev/null 2>&1 || true
+      had_err=1
+      continue
+    fi
+
+    if [ "$rc" -ne 0 ] || [ "$got" != "$em" ]; then
+      printf 'gem-account: heal lỗi cho %s (rc=%s, agy thấy=%s)\n' "$em" "$rc" "${got:-?}" >&2
+      had_err=1
+      continue
+    fi
+
+    # Cập nhật chứng thư mới vào file
+    cred capture "$f" --expect "$em" >/dev/null 2>&1 || true
+    local new_exp
+    new_exp="$(cred refresh-check "$f" 2>/dev/null | grep -aoE '"expires_in": -?[0-9]+' | sed 's/.*: //' || true)"
+    ok "heal OK: $em (còn ${new_exp:-?}s)"
+    ok_count=$((ok_count + 1))
+  done
+
+  # Khôi phục slot về ban đầu
+  if [ -n "$orig_slot" ]; then
+    local orig_f
+    orig_f="$(account_file_for "$orig_slot" 2>/dev/null || true)"
+    if [ -n "$orig_f" ]; then
+      cred write "$orig_f" >/dev/null 2>&1 || true
+    fi
+  fi
+
+  if [ "$had_err" -ne 0 ]; then
+    return 2
+  fi
+  return 0
+}
+
+# ---------- login / add ----------
+# Ghi kết quả đăng nhập để lệnh `add` (chạy nền) đọc được
+write_login_result() { # ok email message
+  "$PY" - "$STATE/login-result.json" "$1" "$2" "$3" <<'PYEOF'
+import json,sys,time
+path, ok, email, msg = sys.argv[1:5]
+json.dump({"ok": ok=="1", "email": email, "message": msg, "ts": time.time()},
+          open(path, "w"), ensure_ascii=False, indent=1)
+PYEOF
+}
+
+cmd_login() {
+  [ -t 0 ] || die "login cần chạy trong Terminal (có TTY). Dùng: gem-account add" 2
+  [ -x "$AGY" ] || die "không thấy agy: $AGY"
+  local prev_email clilog loginout prompt watcher
+  prev_email="$(slot_email)"
+  LOGIN_PREV_BLOB="$STATE/login-prev.blob"
+  LOGIN_DONE=0
+  rm -f "$LOGIN_PREV_BLOB"
+  if [ -n "$prev_email" ]; then
+    cred capture "$LOGIN_PREV_BLOB" >/dev/null 2>&1 || true
+    printf '• tài khoản đang dùng : %s (đã lưu tạm)\n' "$prev_email"
+  else
+    printf '• slot hiện tại       : (chưa đăng nhập)\n'
+  fi
+
+  local active
+  active="$(ls -1d "$AGENTS"/.locks/slots/slot-*/ 2>/dev/null | wc -l | tr -d ' ')"
+  [ "${active:-0}" -gt 0 ] && printf '⚠️ đang có %s worker chạy — nên thêm account lúc cầu rảnh để không ảnh hưởng token đang dùng.\n' "$active"
+  trap 'restore_prev_on_exit' EXIT INT TERM
+  cat <<'EOF'
+
+== THÊM TÀI KHOẢN GOOGLE MỚI ==
+1) Ngay sau đây cửa sổ này in một LINK đăng nhập Google (dài).
+   Cmd+click vào link để mở trình duyệt (hoặc copy link dán sang trình duyệt).
+2) Trên trình duyệt: chọn ĐÚNG tài khoản Google cần thêm → Cho phép/Continue.
+3) Trang antigravity hiện mã → bấm "Copy to Clipboard".
+4) Quay lại CỬA SỔ NÀY, dán (Cmd+V) rồi Enter NGAY — CLI chỉ chờ ~60 giây.
+5) Xong: tự lưu thành .agents/accounts/<email>.json và khôi phục tài khoản cũ.
+   Quá 60s không sao: chạy lại lệnh này.
+EOF
+  printf '\n• đang đăng xuất slot cũ để buộc đăng nhập tài khoản mới...\n'
+  cred delete-slot >/dev/null 2>&1 || true
+
+  clilog="$STATE/login-cli.log"
+  loginout="$STATE/login-out.log"
+  rm -f "$clilog" "$loginout" "$STATE/login-url.txt"
+  : > "$clilog"
+  : > "$loginout"
+  prompt="Trả lời đúng một từ: OK"
+  # tee stdout ra file + tự mở trình duyệt khi thấy link (GEM_NO_OPEN=1 để tắt)
+  (
+    local i=0 url
+    while [ "$i" -lt 240 ]; do
+      url="$(grep -aoE 'https://accounts\.google\.com/o/oauth2/auth[^[:space:]]+' "$loginout" 2>/dev/null | head -1)"
+      if [ -n "$url" ]; then
+        printf '%s' "$url" > "$STATE/login-url.txt"
+        if [ "${GEM_NO_OPEN:-0}" != "1" ]; then
+          open "$url" >/dev/null 2>&1 || true
+        fi
+        break
+      fi
+      sleep 0.5; i=$((i + 1))
+    done
+  ) &
+  local watcher=$!
+  "$AGY" -p "$prompt" --print-timeout 600s --log-file "$clilog" 2>&1 | tee "$loginout"
+  local rc=${PIPESTATUS[0]}
+  kill "$watcher" 2>/dev/null || true
+  wait "$watcher" 2>/dev/null || true
+
+  local new_email
+  new_email="$(slot_email)"
+  if [ -z "$new_email" ]; then
+    write_login_result 0 "" "không nhận được đăng nhập (rc=$rc)"
+    if [ -f "$LOGIN_PREV_BLOB" ]; then cred write "$LOGIN_PREV_BLOB" >/dev/null 2>&1 || true; fi
+    printf '\n✗ chưa đăng nhập được tài khoản mới. Đã khôi phục slot cũ.\n' >&2
+    return 2
+  fi
+  local saved
+  saved="$(cred capture 2>&1)" || {
+    write_login_result 0 "$new_email" "không lưu được chứng thư"
+    printf '\n✗ lưu chứng thư lỗi: %s\n' "$saved" >&2
+    return 2
+  }
+  local saved_path
+  saved_path="$("$PY" -c 'import json,sys;print(json.loads(sys.argv[1])["saved"])' "$saved")"
+
+  LOGIN_DONE=1
+  # khôi phục tài khoản cũ vào slot để workers đang/next chạy như trước
+  if [ -n "$prev_email" ] && [ "$prev_email" != "$new_email" ] && [ -f "$LOGIN_PREV_BLOB" ]; then
+    cred write "$LOGIN_PREV_BLOB" >/dev/null 2>&1 || true
+  fi
+  write_login_result 1 "$new_email" "$saved_path" || true
+
+  printf '\n✓ ĐÃ LƯU TÀI KHOẢN: %s\n' "$new_email"
+  printf '  file  : %s\n' "$saved_path"
+  if [ -n "$prev_email" ] && [ "$prev_email" != "$new_email" ]; then
+    printf '  slot keychain đã khôi phục về: %s\n' "$prev_email"
+  fi
+  printf '  thêm account khác: bash .agents/bin/gem-account add\n'
+}
+
+cmd_add() {
+  # chạy trực tiếp trong Terminal thì login luôn tại chỗ (khỏi mở cửa sổ thứ 2)
+  if [ -t 0 ] && [ -t 1 ]; then
+    exec bash "$SELF" login
+  fi
+  local marker result
+  marker="$STATE/login-result.json"
+  rm -f "$marker"
+  # lưu tài khoản đang đăng nhập (nếu chưa có)
+  local cur
+  cur="$(slot_email)"
+  if [ -n "$cur" ] && ! account_file_for "$cur" >/dev/null 2>&1; then
+    cmd_capture >/dev/null 2>&1 || true
+    printf '• đã lưu tài khoản đang dùng: %s\n' "$cur"
+  fi
+  printf '• mở cửa sổ Terminal để đăng nhập tài khoản Google mới...\n'
+  if command -v osascript >/dev/null 2>&1; then
+    osascript >/dev/null 2>&1 <<EOF
+tell application "Terminal"
+  activate
+  do script "cd '$ROOT' && bash '$SELF' login"
+end tell
+EOF
+    if [ $? -ne 0 ]; then
+      printf 'gem-account: không mở được Terminal tự động. Anh chạy tay lệnh sau trong Terminal:\n  cd "%s" && bash "%s" login\n' "$ROOT" "$SELF" >&2
+      return 2
+    fi
+  else
+    printf 'Anh chạy tay lệnh sau trong Terminal:\n  cd "%s" && bash "%s" login\n' "$ROOT" "$SELF" >&2
+    return 2
+  fi
+  printf '  (đang chờ đăng nhập xong — tối đa 10 phút, Ctrl+C để huỷ)\n'
+  local i=0
+  while [ "$i" -lt 600 ]; do
+    if [ -f "$marker" ]; then
+      result="$("$PY" -c 'import json,sys;d=json.load(open(sys.argv[1]));print(("OK\t"+d.get("email","")+"\t"+d.get("message","")) if d.get("ok") else ("FAIL\t\t"+d.get("message","")))' "$marker")"
+      rm -f "$marker"
+      case "$result" in
+        OK*)
+          local email; email="$(printf '%s' "$result" | cut -f2)"
+          ok "đã thêm tài khoản: $email"
+          printf '\nGiờ bật thêm cổng: sửa MAX_PARALLEL=auto trong .agents/config.env (hoặc set số slot), rồi:\n  bash .agents/bin/gem-task health\n'
+          return 0 ;;
+        FAIL*)
+          printf 'gem-account: đăng nhập thất bại: %s\n' "$(printf '%s' "$result" | cut -f3)" >&2
+          return 2 ;;
+      esac
+    fi
+    sleep 2; i=$((i + 2))
+  done
+  printf 'gem-account: hết thời gian chờ đăng nhập (10 phút).\n' >&2
+  return 5
+}
+
+# ---------- remove ----------
+cmd_remove() {
+  local want="${1:-}" f
+  [ -n "$want" ] || die "thiếu email tài khoản cần xoá"
+  f="$(account_file_for "$want")" || die "không thấy tài khoản '$want'"
+  rm -f "$f"
+  ok "đã xoá $f (slot keychain không đổi)"
+}
+
+case "${1:-}" in
+  list|ls)     cmd_list ;;
+  capture)     cmd_capture ;;
+  use)         shift; cmd_use "${1:-}" ;;
+  verify)      shift; cmd_verify "${1:-}" ;;
+  heal)        shift; cmd_heal "$@" ;;
+  add)         cmd_add ;;
+  login)       cmd_login ;;
+  remove|rm)   shift; cmd_remove "${1:-}" ;;
+  path)        printf '%s\n' "$ACCOUNTS" ;;
+  ""|-h|--help|help)
+    sed -n '2,25p' "$SELF" | sed 's/^# \{0,1\}//'
+    ;;
+  *) die "lệnh không hợp lệ: $1 (dùng: list|capture|use|verify|heal|add|login|remove|path)" 2 ;;
+esac

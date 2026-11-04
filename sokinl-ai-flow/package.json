@@ -1,0 +1,12 @@
+{
+  "name": "sokinl-ai-flow",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SoKinL AI · Flow v3 — app local trên Google Flow (gflow CLI): brief + refs → segment map + prompt pack + Agent brief + Veo clips, có credit guard và QC/assembly.",
+  "scripts": {
+    "start": "node app/server.mjs",
+    "dev": "node --watch app/server.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

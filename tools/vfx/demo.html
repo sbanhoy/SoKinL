@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<style>
+  :root{--ink:#fff;--dim:rgba(255,255,255,.62);--card:rgba(18,18,20,.82);--stroke:rgba(255,255,255,.14);--orange:#E2703A}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;overflow:hidden}
+  body{background:#0e0e10;font-family:-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif;color:var(--ink);
+       background:transparent;-webkit-font-smoothing:antialiased}
+  body.withbg{background:#000 center/cover no-repeat}
+  .layer{position:absolute;inset:0}
+  .cap{position:absolute;left:0;right:0;text-align:center}
+  .cap.scrim{background:radial-gradient(ellipse 78% 150% at center,rgba(0,0,0,.80) 0%,rgba(0,0,0,.66) 45%,rgba(0,0,0,.30) 68%,rgba(0,0,0,0) 86%);
+    padding:26px 0 30px}
+  .cap b{display:block;font-size:44px;font-weight:700;letter-spacing:-.4px;text-shadow:0 6px 18px rgba(0,0,0,.65)}
+  .cap i{display:block;margin-top:10px;font-family:"New York","Times New Roman",serif;font-size:36px;
+         font-style:italic;color:rgba(255,255,255,.92);text-shadow:0 6px 16px rgba(0,0,0,.6)}
+  .metric{position:absolute;width:300px;padding:18px 20px 22px;border-radius:34px;background:var(--card);
+    border:1px solid var(--stroke);backdrop-filter:blur(18px);
+    box-shadow:0 26px 60px rgba(0,0,0,.62),0 6px 16px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.10)}
+  .metric .lbl{display:flex;align-items:center;gap:10px;font-size:20px;color:var(--dim);letter-spacing:.6px}
+  .metric .lbl::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;opacity:.9}
+  .metric .val{font-size:52px;font-weight:800;letter-spacing:-1.2px;margin-top:6px}
+  .metric .unit{font-size:19px;color:var(--dim);margin-top:-2px}
+  .glass{position:absolute;left:60px;top:900px;width:960px;padding:40px 40px 30px;border-radius:52px;
+    background:linear-gradient(160deg,rgba(34,35,40,.62),rgba(18,19,23,.74));
+    border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(48px) saturate(112%);
+    box-shadow:0 30px 70px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.06)}
+  .glass .t{font-size:24px;color:rgba(255,255,255,.8);letter-spacing:.4px}
+  .glass .n{font-size:82px;font-weight:800;letter-spacing:-2.5px;margin-top:4px}
+  .bars{display:flex;align-items:flex-end;gap:26px;height:200px;margin-top:22px}
+  .bars div{flex:1;border-radius:12px 12px 6px 6px;
+    background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.45));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9);transform-origin:bottom}
+  .social{display:flex;gap:34px;margin-top:26px;font-size:19px;color:rgba(255,255,255,.78)}
+  .tag{position:absolute;border-radius:16px;font-weight:700}
+  .tag.name{background:#fff;color:#1D1715;font-size:40px;font-weight:800;padding:18px 30px;transform:rotate(-6deg)}
+  .tag.role{background:#E67E59;color:#111;font-size:28px;font-weight:800;letter-spacing:3px;padding:14px 26px;transform:rotate(3deg)}
+  .pill{position:absolute;left:50%;transform:translateX(-50%);top:860px;display:flex;align-items:center;gap:14px;
+    padding:14px 28px;border-radius:999px;background:rgba(18,18,20,.72);border:1px solid var(--stroke);
+    font-size:24px;color:rgba(255,255,255,.9)}
+  .pill .dot{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff}
+  .tiers{position:absolute;left:60px;top:930px;width:960px;border-radius:52px;overflow:hidden;
+    background:rgba(18,18,21,.84);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(26px);
+    box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .row{display:flex;align-items:center;gap:24px;padding:15px 24px;border-top:1px solid rgba(255,255,255,.08)}
+  .row:first-child{border-top:0}
+  .sq{width:78px;height:78px;border-radius:16px;display:grid;place-items:center;font-size:34px;font-weight:800;color:#111;flex:none}
+  .chips{display:flex;gap:14px;flex-wrap:wrap}
+  .chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);border-radius:13px;
+    padding:8px 18px;font-size:24px}
+  .bigscrim{position:absolute;left:0;right:0;height:760px;display:flex;align-items:center;justify-content:center;
+    background-image:radial-gradient(ellipse at center,rgba(8,8,10,.55),rgba(8,8,10,.25) 55%,rgba(8,8,10,0) 78%)}
+  .big{position:relative;text-align:center;font-weight:900;letter-spacing:-0.04em;line-height:1;
+    color:#F4F6F9;text-shadow:0 14px 34px rgba(0,0,0,.75),0 4px 10px rgba(0,0,0,.55);transform-origin:center 40%}
+</style>
+</head>
+<body>
+<div class="layer" id="root"></div>
+<script>
+const S = new URLSearchParams(location.search);
+const e = S.get('e'), part = S.get('part') || 'all', bg = S.get('bg');
+if (bg) { document.body.classList.add('withbg'); document.body.style.backgroundImage = `url(${bg})`; }
+const root = document.getElementById('root');
+const N = k => Number(S.get(k) || 0);
+const L = {lx:N('lx'), ly:N('ly'), rx:N('rx'), ry:N('ry'), ty:N('ty')};
+const CAP = {'1':'thẻ số liệu sau lưng','2':'biểu đồ kính','3':'sticker dừng hình',
+             '4':'bảng xếp hạng AI','5':'chữ sau đầu','6':'chỉnh màu phim'};
+const cap = (top) => `<div class="cap${e === '4' ? ' scrim' : ''}" id="cap" style="top:${top}px"><b>${CAP[e]}</b><i>chỉ với một câu lệnh</i></div>`;
+
+function build() {
+  if (e === '1') {
+    root.innerHTML = `<div class="metric" id="mL" style="left:${L.lx}px;top:${L.ly}px">
+        <div class="lbl">VIDEO 1</div><div class="val" id="v1">0</div><div class="unit">lượt xem</div></div>
+      <div class="metric" id="mR" style="left:${L.rx}px;top:${L.ry}px">
+        <div class="lbl">VIDEO 2</div><div class="val" id="v2">0</div><div class="unit">lượt xem</div></div>`;
+  } else if (e === '2') {
+    root.innerHTML = `<div class="glass" id="g">
+        <div class="t">Lượt xem · một reel</div><div class="n" id="n2">0</div>
+        <div class="bars">${[86,72,62,54,40].map((h,i)=>`<div class="bar" id="b${i}" style="height:${h}%"></div>`).join('')}</div>
+        <div class="social" id="soc"><span>♡ Thích</span><span>💬 Bình luận</span><span>↻ Đăng lại</span><span>↗ Chia sẻ</span><span>⌂ Lưu</span></div>
+      </div>`;
+  } else if (e === '4') {
+    root.innerHTML = `<div class="pill" id="pill"><span class="dot"></span> Đang xếp hạng AI...</div>
+      <div class="tiers" id="tiers">${['S','A','B','C','D'].map((t,i)=>{
+        const colors=['#EE5A44','#EE9A23','#F5CE56','#7ED321','#4A90E2'];
+        const items={'A':['ChatGPT','Sora'],'B':['Canva','Gemini'],'C':['Runway'],'D':['Grok']}[t]||[];
+        return `<div class="row" id="r${i}"><div class="sq" style="background:${colors[i]}">${t}</div>
+          <div class="chips">${items.map((x,j)=>`<span class="chip" id="c${i}_${j}">${x}</span>`).join('')}</div></div>`;
+      }).join('')}</div>`;
+  } else if (e === '5') {
+    root.innerHTML = `<div class="bigscrim" id="scrim"><div class="big" id="big">98K</div></div>`;
+  } else if (e === '3') {
+    root.innerHTML = `<div class="tag name" id="tN" style="left:296px;top:1120px">Mai Kim Quý</div>
+      <div class="tag role" id="tR" style="left:340px;top:1234px">FOUNDER</div>`;
+  }
+  if (e !== '6' && CAP[e] && part !== 'back') root.insertAdjacentHTML('beforeend', cap(e === '4' ? 1580 : 1400));
+  if (e === '6') root.innerHTML = `<div class="cap" id="cap" style="top:1400px"><b>chỉnh màu phim</b><i>chỉ với một câu lệnh</i></div>`;
+  const big = document.getElementById('big');
+  const scrim = document.getElementById('scrim');
+  if (scrim && big) { scrim.style.top = (L.ty + 40) + 'px'; }
+  if (big) { const fs = Number(S.get('fs') || 520); big.style.top = L.ty + 'px'; big.style.fontSize = fs + 'px';
+    const c = document.createElement('canvas').getContext('2d');
+    c.font = `900 ${fs}px ${getComputedStyle(big).fontFamily}`;
+    const w = c.measureText('98K').width - 2 * fs * 0.04;
+    if (w > 960) big.style.fontSize = Math.floor(fs * 960 / w) + 'px';
+  }
+}
+build();
+function markLayers(){
+  const back = {1:['mL','mR'],3:[],5:['big']}[e] || [];
+  back.forEach(id => { const el = document.getElementById(id); if (el) el.dataset.layer = 'back'; });
+  ['cap','tN','tR'].forEach(id => { const el = document.getElementById(id); if (el) el.dataset.layer = 'front'; });
+}
+window.setPart = function (p) {
+  markLayers();
+  const show = (p === 'back' || p === 'all') ? ['back'] : [];
+  const showF = (p === 'front' || p === 'all') ? ['front'] : [];
+  document.querySelectorAll('[data-layer]').forEach(el => {
+    el.style.display = (show.includes(el.dataset.layer) || showF.includes(el.dataset.layer)) ? '' : 'none';
+  });
+};
+window.setBg = function (url) { document.body.classList.add('withbg'); document.body.style.backgroundImage = `url(${url})`; };
+
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const eOut = p => 1 - Math.pow(1 - p, 3);
+const eBack = p => { const c = 1.70158; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+const fmt = (v, dec, suffix) => {
+  const s = dec ? v.toFixed(dec).replace('.', ',') : Math.round(v).toLocaleString('de-DE');
+  return s + suffix;
+};
+
+window.setT = function (ms) {
+  if (e === '1') {
+    const pl = clamp(ms / 320), pr = clamp((ms - 130) / 320);
+    const mL = document.getElementById('mL'), mR = document.getElementById('mR');
+    if (mL) { mL.style.opacity = pl; mL.style.transform = `translateY(${(1 - pl) * 34 + Math.sin(ms / 620) * 3}px) scale(${.94 + .06 * eOut(pl)})`; }
+    if (mR) { mR.style.opacity = pr; mR.style.transform = `translateY(${(1 - pr) * 34 + Math.cos(ms / 700) * 3}px) scale(${.94 + .06 * eOut(pr)})`; }
+    const c = eOut(clamp((ms - 200) / 1200));
+    const v1 = document.getElementById('v1'), v2 = document.getElementById('v2');
+    if (v1) v1.textContent = fmt(71.8 * c, 1, 'K');
+    if (v2) v2.textContent = fmt(71.6 * c, 1, 'K');
+  } else if (e === '2') {
+    const p = clamp(ms / 340);
+    const g = document.getElementById('g');
+    if (g) { g.style.opacity = p; g.style.transform = `scale(${.94 + .06 * eOut(p)})`; }
+    const c = eOut(clamp((ms - 200) / 1300));
+    const n2 = document.getElementById('n2');
+    if (n2) n2.textContent = fmt(92728 * c, 0, '');
+    [86,72,62,54,40].forEach((h,i) => {
+      const b = document.getElementById('b' + i);
+      if (!b) return;
+      const pb = clamp((ms - 380 - i * 90) / 620);
+      b.style.transform = `scaleY(${Math.max(0, eBack(pb))})`;
+      b.style.opacity = pb > 0 ? 1 : 0;
+    });
+    const soc = document.getElementById('soc');
+    if (soc) soc.style.opacity = clamp((ms - 1150) / 300);
+  } else if (e === '3') {
+    const pN = clamp((ms - 180) / 260), pR = clamp((ms - 320) / 260);
+    const tN = document.getElementById('tN'), tR = document.getElementById('tR');
+    if (tN) { tN.style.opacity = pN; tN.style.transform = `rotate(-6deg) scale(${.7 + .3 * eBack(pN)})`; }
+    if (tR) { tR.style.opacity = pR; tR.style.transform = `rotate(3deg) scale(${.7 + .3 * eBack(pR)})`; }
+  } else if (e === '4') {
+    const pp = clamp(ms / 300);
+    const pill = document.getElementById('pill');
+    if (pill) { pill.style.opacity = pp; pill.style.transform = `translateX(-50%) translateY(${(1 - pp) * -18}px)`; }
+    ['S','A','B','C','D'].forEach((_, i) => {
+      const r = document.getElementById('r' + i);
+      const pr = clamp((ms - 200 - i * 90) / 320);
+      if (r) { r.style.opacity = pr; r.style.transform = `translateX(${(1 - pr) * -60}px)`; }
+    });
+    for (let i = 0; i < 5; i++) for (let j = 0; j < 3; j++) {
+      const chip = document.getElementById(`c${i}_${j}`);
+      if (!chip) continue;
+      const pc = clamp((ms - 520 - i * 110 - j * 40) / 300);
+      chip.style.opacity = pc;
+      chip.style.transform = `translateY(${(1 - pc) * -26}px) scale(${.9 + .1 * eBack(pc)})`;
+    }
+  } else if (e === '5') {
+    const p = clamp(ms / 620);
+    const big = document.getElementById('big');
+    if (big) { big.style.opacity = p; big.style.transform = `scale(${1.05 - .05 * eOut(p)}) translateY(${(1 - p) * 10}px)`; }
+  } else if (e === '6') {
+    const p = clamp(ms / 400);
+    const capEl = document.getElementById('cap');
+    if (capEl) capEl.style.opacity = clamp((ms - 700) / 400);
+  }
+};
+if (e === '4') { const t = document.getElementById('tiers'); const pl = document.getElementById('pill');
+  [t, pl].forEach(el => { if (el) { el.style.transform = 'scale(0.88)'; el.style.transformOrigin = 'top center'; } }); }
+window.setT(0);
+</script>
+</body>
+</html>

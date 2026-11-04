@@ -1,0 +1,42 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "title",
+      "title": "Bẫy trả 5% thẻ",
+      "sub": "Tóm tắt nhanh",
+      "source": ""
+    },
+    {
+      "id": "s02",
+      "type": "flow",
+      "steps": [
+        {
+          "label": "01",
+          "text": "Gốc đứng yên, lãi tăng"
+        },
+        {
+          "label": "02",
+          "text": "Nợ gốc không hề giảm"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "type": "segments",
+      "title": "Chi tiết",
+      "parts": [
+        {
+          "text": "Nợ gốc không hề giảm"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "outro",
+      "question": "Trả sạch nợ, lưu video",
+      "cta": "Lưu video để xem lại",
+      "credit": "SoKinL Studio"
+    }
+  ]
+}

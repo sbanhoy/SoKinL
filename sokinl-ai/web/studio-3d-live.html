@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f4" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a" />
+<meta name="color-scheme" content="light dark" />
+<link rel="canonical" href="https://studio.kimminso.com/" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="apple-touch-icon" href="/icon-192.png?v=10dbc09a" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="SoKinL" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<title>SoKinL studio — Dựng video 16 kiểu, miễn phí, ngay trên máy bạn</title>
+<link rel="stylesheet" href="studio-3d-live.css?v=a5ea77a5" />
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="apple-create.css" />
+</head>
+<body data-type="english-learning">
+<div class="frame">
+  <header>
+    <div class="wordmark">
+      SoKinL <span>studio</span>
+      <em class="tag-3d">Dựng videos miễn phí</em>
+    </div>
+    <div class="grow"></div>
+    <div class="hdr-group" id="hdrSlot"></div>
+  </header>
+  <main id="main">
+    <div class="wrap" id="view"></div>
+  </main>
+</div>
+
+<script src="studio-3d-live.js?v=ef459270"></script>
+<script src="apple-create.js"></script>
+<script>
+/* PWA: chỉ đăng ký khi chạy qua http(s) — file:// thì bỏ qua */
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+}
+</script>
+</body>
+</html>

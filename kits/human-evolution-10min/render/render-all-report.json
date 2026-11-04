@@ -1,0 +1,92 @@
+{
+  "mode": "real",
+  "concurrency": 6,
+  "totalSeconds": 491.6,
+  "renderedFrames": 7750,
+  "overallFps": 15.764,
+  "segments": [
+    {
+      "id": "intro",
+      "status": "skip",
+      "frames": 470,
+      "seconds": 0,
+      "fps": null
+    },
+    {
+      "id": "title",
+      "status": "skip",
+      "frames": 840,
+      "seconds": 0,
+      "fps": null
+    },
+    {
+      "id": "ch1",
+      "status": "skip",
+      "frames": 2099,
+      "seconds": 0,
+      "fps": null
+    },
+    {
+      "id": "ch2",
+      "status": "skip",
+      "frames": 2144,
+      "seconds": 0,
+      "fps": null
+    },
+    {
+      "id": "ch3",
+      "status": "skip",
+      "frames": 2249,
+      "seconds": 0,
+      "fps": null
+    },
+    {
+      "id": "ch4",
+      "status": "skip",
+      "frames": 2448,
+      "seconds": 0,
+      "fps": null
+    },
+    {
+      "id": "ch5",
+      "status": "ok",
+      "frames": 2210,
+      "seconds": 158.1,
+      "fps": 13.978,
+      "issues": []
+    },
+    {
+      "id": "ch6",
+      "status": "ok",
+      "frames": 2192,
+      "seconds": 147.94,
+      "fps": 14.817,
+      "issues": []
+    },
+    {
+      "id": "ch7",
+      "status": "ok",
+      "frames": 2026,
+      "seconds": 138.47,
+      "fps": 14.632,
+      "issues": []
+    },
+    {
+      "id": "outro",
+      "status": "ok",
+      "frames": 461,
+      "seconds": 33.64,
+      "fps": 13.705,
+      "issues": []
+    },
+    {
+      "id": "credits",
+      "status": "ok",
+      "frames": 861,
+      "seconds": 13.04,
+      "fps": 66.048,
+      "issues": []
+    }
+  ],
+  "finishedAt": "2026-10-27T07:00:22.926Z"
+}

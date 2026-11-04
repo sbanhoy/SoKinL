@@ -1,0 +1,100 @@
+{
+  "items": [
+    {
+      "kind": "photo",
+      "src": "cup.jpg",
+      "size": [
+        805,
+        1024
+      ],
+      "orientation": "portrait",
+      "full": "assets/media/cup-full.jpg",
+      "card": "assets/media/cup-card.jpg",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "shows": "Ly thuỷ tinh nước ấm với lát chanh vàng (ảnh minh hoạ)"
+    },
+    {
+      "kind": "photo",
+      "src": "ginger.jpg",
+      "size": [
+        1920,
+        2560
+      ],
+      "orientation": "portrait",
+      "full": "assets/media/ginger-full.jpg",
+      "card": "assets/media/ginger-card.jpg",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "shows": "Gừng tươi trên thớt gỗ, cạnh chanh xanh và bát gừng bột (ảnh minh hoạ)"
+    },
+    {
+      "kind": "photo",
+      "src": "honey.jpg",
+      "size": [
+        1780,
+        2700
+      ],
+      "orientation": "portrait",
+      "full": "assets/media/honey-full.jpg",
+      "card": "assets/media/honey-card.jpg",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "shows": "Hũ mật ong vàng, que khuấy mật ong, bánh mì nướng (ảnh minh hoạ)"
+    },
+    {
+      "kind": "photo",
+      "src": "jar.jpg",
+      "size": [
+        1920,
+        2440
+      ],
+      "orientation": "portrait",
+      "full": "assets/media/jar-full.jpg",
+      "card": "assets/media/jar-card.jpg",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "shows": "Hũ thuỷ tinh chanh ngâm, nắp gài, đặt trên gỗ (ảnh minh hoạ)"
+    },
+    {
+      "kind": "photo",
+      "src": "lemon-split.jpg",
+      "size": [
+        1920,
+        1280
+      ],
+      "orientation": "landscape",
+      "full": "assets/media/lemon-split-full.jpg",
+      "card": "assets/media/lemon-split-card.jpg",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "shows": "Chanh vàng nguyên quả và nửa quả bổ đôi (ảnh minh hoạ)"
+    },
+    {
+      "kind": "photo",
+      "src": "lemon-tree.jpg",
+      "size": [
+        1920,
+        2560
+      ],
+      "orientation": "portrait",
+      "full": "assets/media/lemon-tree-full.jpg",
+      "card": "assets/media/lemon-tree-card.jpg",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "shows": "Chùm chanh vàng trên cành, nền ruộng xanh (ảnh minh hoạ)"
+    }
+  ]
+}

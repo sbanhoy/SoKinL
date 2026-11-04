@@ -1,0 +1,59 @@
+{
+  "format": "hypit.result-value@1",
+  "value": {
+    "id": "karaoke-track",
+    "kind": "visual",
+    "presents": [
+      {
+        "elements": [
+          {
+            "id": "karaoke-visual",
+            "kind": "program",
+            "order": 0,
+            "program": {
+              "artifacts": [],
+              "format": "hypit.html-visual@1",
+              "payload": {
+                "css": "\n      :scope {\n        width: 100%;\n        height: 100%;\n        overflow: hidden;\n        font-family: \"Be Vietnam Pro\", system-ui, -apple-system, sans-serif;\n        box-sizing: border-box;\n      }\n      .karaoke-container {\n        position: absolute;\n        inset: 0;\n        display: flex;\n        align-items: center;\n        justify-content: center;\n        padding: 0 40px;\n      }\n      .caption-pill {\n        max-width: 960px;\n        padding: 16px 36px;\n        border-radius: 999px;\n        background: rgba(11, 26, 36, 0.85);\n        backdrop-filter: blur(12px);\n        border: 2px solid rgba(82, 214, 164, 0.35);\n        box-shadow: 0 10px 30px rgba(0,0,0,0.6);\n        transition: opacity 0.15s ease;\n      }\n      .caption-content {\n        font-size: 52px;\n        font-weight: 800;\n        text-align: center;\n        line-height: 1.35;\n        letter-spacing: -0.5px;\n        white-space: normal;\n        display: flex;\n        flex-wrap: wrap;\n        justify-content: center;\n        gap: 12px 16px;\n      }\n      .w-item {\n        color: #ffffff;\n        transition: color 0.1s ease, transform 0.1s ease;\n        display: inline-block;\n      }\n      .w-item.active {\n        color: #ffc21a;\n        text-shadow: 0 0 20px rgba(255, 194, 26, 0.5);\n        transform: scale(1.08);\n      }\n    ",
+                "html": "\n      <div class=\"karaoke-container\">\n        <div class=\"caption-pill\" id=\"capBox\">\n          <div class=\"caption-content\" id=\"capText\"></div>\n        </div>\n      </div>\n    ",
+                "setup": "\n      const rootEl = root;\n      const capBox = rootEl.querySelector('#capBox');\n      const capText = rootEl.querySelector('#capText');\n      const cues = [{\"idx\":1,\"start\":0,\"end\":0.87,\"text\":\"Chín kho nhạc,\",\"words\":[{\"word\":\"Chín\",\"start\":0,\"end\":0.29},{\"word\":\"kho\",\"start\":0.29,\"end\":0.507},{\"word\":\"nhạc,\",\"start\":0.507,\"end\":0.87}]},{\"idx\":2,\"start\":0.91,\"end\":1.97,\"text\":\"hiệu ứng miễn phí!\",\"words\":[{\"word\":\"hiệu\",\"start\":0.91,\"end\":1.193},{\"word\":\"ứng\",\"start\":1.193,\"end\":1.405},{\"word\":\"miễn\",\"start\":1.405,\"end\":1.687},{\"word\":\"phí!\",\"start\":1.687,\"end\":1.97}]},{\"idx\":3,\"start\":2.01,\"end\":3.708,\"text\":\"Dành cho người làm video ngắn!\",\"words\":[{\"word\":\"Dành\",\"start\":2.01,\"end\":2.282},{\"word\":\"cho\",\"start\":2.282,\"end\":2.485},{\"word\":\"người\",\"start\":2.485,\"end\":2.825},{\"word\":\"làm\",\"start\":2.825,\"end\":3.029},{\"word\":\"video\",\"start\":3.029,\"end\":3.368},{\"word\":\"ngắn!\",\"start\":3.368,\"end\":3.708}]},{\"idx\":4,\"start\":3.748,\"end\":5.688,\"text\":\"Chín nguồn, chia làm hai nhóm.\",\"words\":[{\"word\":\"Chín\",\"start\":3.748,\"end\":4.058},{\"word\":\"nguồn,\",\"start\":4.058,\"end\":4.524},{\"word\":\"chia\",\"start\":4.524,\"end\":4.834},{\"word\":\"làm\",\"start\":4.834,\"end\":5.067},{\"word\":\"hai\",\"start\":5.067,\"end\":5.3},{\"word\":\"nhóm.\",\"start\":5.3,\"end\":5.688}]},{\"idx\":5,\"start\":5.728,\"end\":6.568,\"text\":\"Năm kho nhạc,\",\"words\":[{\"word\":\"Năm\",\"start\":5.728,\"end\":5.957},{\"word\":\"kho\",\"start\":5.957,\"end\":6.186},{\"word\":\"nhạc,\",\"start\":6.186,\"end\":6.568}]},{\"idx\":6,\"start\":6.608,\"end\":7.888,\"text\":\"bốn kho hiệu ứng.\",\"words\":[{\"word\":\"bốn\",\"start\":6.608,\"end\":6.882},{\"word\":\"kho\",\"start\":6.882,\"end\":7.157},{\"word\":\"hiệu\",\"start\":7.157,\"end\":7.522},{\"word\":\"ứng.\",\"start\":7.522,\"end\":7.888}]},{\"idx\":7,\"start\":8.112,\"end\":9.272,\"text\":\"Siêu năng lực một:\",\"words\":[{\"word\":\"Siêu\",\"start\":8.112,\"end\":8.421},{\"word\":\"năng\",\"start\":8.421,\"end\":8.731},{\"word\":\"lực\",\"start\":8.731,\"end\":8.963},{\"word\":\"một:\",\"start\":8.963,\"end\":9.272}]},{\"idx\":8,\"start\":9.312,\"end\":10.472,\"text\":\"năm kho nhạc nền.\",\"words\":[{\"word\":\"năm\",\"start\":9.312,\"end\":9.561},{\"word\":\"kho\",\"start\":9.561,\"end\":9.809},{\"word\":\"nhạc\",\"start\":9.809,\"end\":10.141},{\"word\":\"nền.\",\"start\":10.141,\"end\":10.472}]},{\"idx\":9,\"start\":10.512,\"end\":11.812,\"text\":\"Pixabay, YouTube Audio\",\"words\":[{\"word\":\"Pixabay,\",\"start\":10.512,\"end\":11.032},{\"word\":\"YouTube\",\"start\":11.032,\"end\":11.487},{\"word\":\"Audio\",\"start\":11.487,\"end\":11.812}]},{\"idx\":10,\"start\":11.852,\"end\":14.672,\"text\":\"Library, Mixkit, Jamendo, Bensound.\",\"words\":[{\"word\":\"Library,\",\"start\":11.852,\"end\":12.557},{\"word\":\"Mixkit,\",\"start\":12.557,\"end\":13.174},{\"word\":\"Jamendo,\",\"start\":13.174,\"end\":13.879},{\"word\":\"Bensound.\",\"start\":13.879,\"end\":14.672}]}];\n\n      let activeCueIdx = -1;\n\n      return (frame) => {\n        const t = frame / 30.0;\n        const currentCue = cues.find(c => t >= c.start && t <= c.end);\n\n        if (!currentCue) {\n          capBox.style.opacity = '0';\n          return;\n        }\n\n        capBox.style.opacity = '1';\n\n        if (activeCueIdx !== currentCue.idx) {\n          activeCueIdx = currentCue.idx;\n          capText.innerHTML = '';\n          currentCue.words.forEach((w, wi) => {\n            const span = document.createElement('span');\n            span.className = 'w-item';\n            span.textContent = w.word;\n            span.id = 'w-' + wi;\n            capText.appendChild(span);\n          });\n        }\n\n        currentCue.words.forEach((w, wi) => {\n          const el = capText.querySelector('#w-' + wi);\n          if (el) {\n            if (t >= w.start && t <= w.end) {\n              el.classList.add('active');\n            } else {\n              el.classList.remove('active');\n            }\n          }\n        });\n      };\n    "
+              }
+            },
+            "style": [
+              {
+                "name": "height",
+                "value": "280px"
+              },
+              {
+                "name": "left",
+                "value": "40px"
+              },
+              {
+                "name": "position",
+                "value": "absolute"
+              },
+              {
+                "name": "top",
+                "value": "1500px"
+              },
+              {
+                "name": "width",
+                "value": "1000px"
+              }
+            ]
+          }
+        ],
+        "id": "karaoke-present",
+        "order": 0,
+        "span": {
+          "endFrameExclusive": 450,
+          "startFrame": 0
+        },
+        "z": 80
+      }
+    ],
+    "timelineId": "main-timeline",
+    "visualIr": "hypit.visual-ir@1"
+  },
+  "resources": []
+}

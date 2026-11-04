@@ -1,0 +1,27 @@
+{
+  "scenes": [
+    { "id": "s01-cover", "type": "cover", "issue": "SỐ #01", "version": "DESKTOP", "title": "Đội dựng video AI", "subtitle": "Ngay trên máy tính của bạn!",
+      "at": { "version": "số", "title": "đội", "subtitle": "máy" } },
+    { "id": "s02-workflows", "type": "power", "kicker": "Siêu năng lực #01", "title": "3 quy trình",
+      "card": { "kind": "list", "items": [
+        { "text": "Dọn video ngắn", "at": "dọn" },
+        { "text": "Video dài → shorts", "at": "dài" },
+        { "text": "Lồng tiếng, phụ đề", "at": "lồng" } ] } },
+    { "id": "s03-gate", "type": "power", "kicker": "Siêu năng lực #02", "title": "Cổng kiểm soát",
+      "card": { "kind": "flow", "nodes": [
+        { "label": "Trợ lý", "sub": "đề xuất", "at": "đề" },
+        { "label": "AgentVid", "sub": "kiểm tra", "at": "kiểm#2" },
+        { "label": "Công cụ", "sub": "thực hiện", "at": "thực" } ] } },
+    { "id": "s04-qc", "type": "statement", "text": "KIỂM TRA!", "sub": "Chưa kiểm tra, chưa xuất", "at": "chưa" },
+    { "id": "s05-chat", "type": "power", "kicker": "Siêu năng lực #03", "title": "Cứ nói",
+      "card": { "kind": "chat", "messages": [
+        { "from": "user", "text": "Cắt khoảng lặng?", "at": "cắt" },
+        { "from": "agent", "text": "Xong! ✓", "at": "xong" } ] } },
+    { "id": "s06-keys", "type": "power", "kicker": "Siêu năng lực #04", "title": "Của bạn",
+      "card": { "kind": "stamp", "title": "Bạn nắm quyền", "lines": [
+        { "text": "Khoá mô hình riêng", "at": "khoá" },
+        { "text": "Tệp trên máy bạn", "at": "tệp" },
+        { "text": "Mở lại vẫn chạy tiếp", "at": "mở" } ], "stamp": "CỦA BẠN!", "at": "tiếp" } },
+    { "id": "s07-outro", "type": "outro", "line": "Sắp ra mắt", "continued": "Còn tiếp…", "at": { "line": "sắp" } }
+  ]
+}

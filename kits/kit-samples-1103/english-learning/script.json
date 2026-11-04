@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.1",
+  "title": "5 direction words",
+  "subtitle": "Learn basic directions",
+  "audience": "Parents teaching young children basic direction words in Vietnamese with English examples.",
+  "intro": {
+    "prompt": "Bạn muốn học cách chỉ đường?",
+    "line1": "Turn left",
+    "line2a": "Turn right",
+    "line2b": "Go straight"
+  },
+  "outro": {
+    "line1": "Stop when needed",
+    "line2": "Crosswalk ahead",
+    "line3": "Great job!",
+    "credit": "Cambridge Dictionary pronunciations and IPA examples"
+  },
+  "labels": {
+    "before": "Before",
+    "after": "After"
+  },
+  "scenes": [
+    {
+      "title": "Turn left",
+      "pose": "talking",
+      "before": "Example: Turn left at the park.",
+      "after": "Turn left done.",
+      "widget": {"kind": "flashcard", "heading": "turn left", "content": "Turn left /tɜːn lɛft/"},
+      "vo": "Bạn hãy nói: Turn left, rồi thực hành.",
+      "layout": "card"
+    },
+    {
+      "title": "Turn left practice",
+      "pose": "thinking",
+      "before": "Choose the correct direction.",
+      "after": "Practice complete.",
+      "widget": {"kind": "quiz", "question": "Which way?", "options": ["Turn left", "Turn right"], "answer": "Turn left"},
+      "vo": "Which way? Turn left.",
+      "layout": "notes"
+    },
+    {
+      "title": "Turn right",
+      "pose": "pointing",
+      "before": "Example: Turn right after the store.",
+      "after": "Turn right done.",
+      "widget": {"kind": "flashcard", "heading": "turn right", "content": "Turn right /tɜːn raɪt/"},
+      "vo": "Bạn hãy nói: Turn right, rồi thực hành.",
+      "layout": "card"
+    },
+    {
+      "title": "Turn right practice",
+      "pose": "thinking",
+      "before": "Select the correct direction.",
+      "after": "Practice complete.",
+      "widget": {"kind": "quiz", "question": "Which way?", "options": ["Turn left", "Turn right"], "answer": "Turn right"},
+      "vo": "Which way? Turn right.",
+      "layout": "notes"
+    },
+    {
+      "title": "Go straight",
+      "pose": "talking",
+      "before": "Example: Go straight to the school.",
+      "after": "Go straight done.",
+      "widget": {"kind": "flashcard", "heading": "go straight", "content": "Go straight /ɡoʊ streɪt/"},
+      "vo": "Bạn hãy nói: Go straight, rồi thực hành.",
+      "layout": "card"
+    },
+    {
+      "title": "Go straight practice",
+      "pose": "thinking",
+      "before": "Pick the right direction.",
+      "after": "Practice complete.",
+      "widget": {"kind": "quiz", "question": "Direction?", "options": ["Go straight", "Turn left"], "answer": "Go straight"},
+      "vo": "Direction? Go straight.",
+      "layout": "notes"
+    },
+    {
+      "title": "Stop",
+      "pose": "thinking",
+      "before": "Example: Stop at the red light.",
+      "after": "Stop done.",
+      "widget": {"kind": "caption-marker", "content": "Stop /stɒp/"},
+      "vo": "Bạn hãy nói: Stop, rồi dừng lại.",
+      "layout": "notes"
+    },
+    {
+      "title": "Crosswalk",
+      "pose": "thinking",
+      "before": "Example: Use the crosswalk safely.",
+      "after": "Crosswalk done.",
+      "widget": {"kind": "caption-marker", "content": "Crosswalk /ˈkrɒsˌwɔːk/"},
+      "vo": "Bạn hãy nói: Crosswalk, rồi băng qua.",
+      "layout": "notes"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "title": "Sạc 65W vs 20W đi công tác",
+  "source": "data/facts.md",
+  "editorial_core": {
+    "target_audience": "Người xem thường xuyên đi công tác, cần các giải pháp tối giản và hiệu quả về pin/sạc.",
+    "pain_or_curiosity": "Sự bực mình khi phải mang nhiều cục sạc khác nhau và thời gian chờ lâu khi sử dụng sạc yếu.",
+    "core_message": "Sạc GaN 65W ba cổng là lựa chọn thông minh giúp tối giản đồ dùng khi đi xa."
+  },
+  "hook_selection": {
+    "hook_candidates": [
+      {
+        "angle": "pain_or_mistake",
+        "text": "Đi công tác, bạn phải mang bao nhiêu cục sạc?",
+        "category": "Pain/Mistake"
+      },
+      {
+        "angle": "result_or_stat",
+        "text": "GaN 65W sạc nhanh hơn 20W gấp nhiều lần",
+        "category": "Result/Stat"
+      },
+      {
+        "angle": "curiosity_question",
+        "text": "180k hay 350k? Chọn sạc nào là tiết kiệm?",
+        "category": "Curiosity"
+      }
+    ],
+    "selected_hook": "Đi công tác, bạn không muốn mang thêm mấy cục sạc nữa.",
+    "selection_reason": "Đánh thẳng vào nỗi đau phổ biến của dân công sở/đi công tác (sự rắc rối, lỉnh kỉnh đồ)."
+  },
+  "language": "vi",
+  "align": "estimate",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Hải Đăng"
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "voiceover": "Đi công tác, bạn không muốn mang thêm máy sạc nào nữa.",
+      "on_screen_text": "Sạc gọn khi đi xa",
+      "lines": [
+        {
+          "text": "Đi công tác, bạn không muốn mang thêm máy sạc nào nữa."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "voiceover": "GaN sáu mươi lăm oát ba cổng, giá ba trăm năm mươi nghìn đồng",
+      "on_screen_text": "Giá 350K",
+      "lines": [
+        {
+          "text": "GaN sáu mươi lăm oát ba cổng, giá ba trăm năm mươi nghìn đồng"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "voiceover": "Sạc thường hai mươi oát, giá một trăm tám mươi nghìn đồng",
+      "on_screen_text": "Giá 180K",
+      "lines": [
+        {
+          "text": "Sạc thường hai mươi oát, giá một trăm tám mươi nghìn đồng"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "voiceover": "Đi xa thì nên chọn sáu mươi lăm oát này. Lưu lại để dùng lần",
+      "on_screen_text": "Check trước khi đi",
+      "lines": [
+        {
+          "text": "Đi xa thì nên chọn sáu mươi lăm oát này. Lưu lại để dùng lần"
+        }
+      ]
+    }
+  ]
+}

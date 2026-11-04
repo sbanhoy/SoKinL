@@ -1,0 +1,151 @@
+{
+  "tag": "p2",
+  "prompt": "Cuộn nhựa in 3D PETG tốc độ cao 300mm/s trọng lượng 1kg sai số 0.02mm không kéo sợi, giá 280k một cuộn",
+  "route": {
+    "request": "Cuộn nhựa in 3D PETG tốc độ cao 300mm/s trọng lượng 1kg sai số 0.02mm không kéo sợi, giá 280k một cuộn",
+    "mode": "tech",
+    "selected_kit": "tech",
+    "reason": "Khớp mục tiêu Kiến thức / Tin tức công nghệ, chọn kit Tech brief (bảng vẽ đồ hoạ 9:16).",
+    "intent": "knowledge",
+    "app": "sokinl-ai",
+    "kit": "tech",
+    "style": "night-teal",
+    "styleWhy": "mặc định tin/tool công nghệ",
+    "runtime": 80,
+    "aspect": "9:16",
+    "language": "vi",
+    "voice": "Hải Đăng",
+    "music": "synth bed tự soạn CC0 (compose-synth-music)",
+    "confidence": 90,
+    "ambiguous": false,
+    "scores": {
+      "tech": 90
+    },
+    "reasons": [
+      "Khớp mục tiêu Kiến thức / Tin tức công nghệ, chọn kit Tech brief (bảng vẽ đồ hoạ 9:16).",
+      "mặc định tin/tool công nghệ"
+    ],
+    "missing": [
+      "1 nguồn cho mỗi con số (link hoặc ảnh chụp công khai)",
+      "facts.md: claim | nguồn + ngày | verified/derived/illustrative"
+    ],
+    "nextActions": [
+      "Tạo project Tech với style đã chọn",
+      "Chụp screenshot nguồn (capture-shot)",
+      "Viết facts/script/storyboard",
+      "Build → Gate A/B → Render"
+    ],
+    "label": "🖥️ Tech brief",
+    "ask": null,
+    "prefilter": {
+      "passed": [
+        "tech",
+        "comic",
+        "option-compare",
+        "explainer",
+        "english-learning"
+      ],
+      "rejected": {
+        "farm": "Kit yêu cầu ảnh sản phẩm/ảnh chân dung nhưng người dùng chưa cung cấp ảnh",
+        "product-promo": "Kit yêu cầu ảnh sản phẩm/ảnh chân dung nhưng người dùng chưa cung cấp ảnh",
+        "profile-intro": "Không khớp tỷ lệ khung hình 9:16 (kit yêu cầu 16:9)"
+      }
+    }
+  },
+  "sceneCount": 5,
+  "elapsedSec": 69.86,
+  "rawChars": 1729,
+  "parsed": true,
+  "title": "In PLA/PETG tốc độ cao",
+  "scenes": [
+    {
+      "idx": 1,
+      "id": "s01",
+      "voiceoverRaw": "In nhựa tốc độ cao mà suốt ngày bị kẹt?",
+      "wordsRaw": 10,
+      "afterNormalize": "In nhựa tốc độ cao mà suốt ngày bị kẹt?",
+      "wordsAfterNormalize": 10,
+      "shippedVoiceover": "In nhựa tốc độ cao mà suốt ngày bị kẹt?",
+      "wordsShipped": 10,
+      "onScreenRaw": "Lỗi in vật liệu? Xem ngay."
+    },
+    {
+      "idx": 2,
+      "id": "s02",
+      "voiceoverRaw": "Thực chất PETG có độ đàn hồi rất cao.",
+      "wordsRaw": 9,
+      "afterNormalize": "Thực chất PETG có độ đàn hồi rất cao.",
+      "wordsAfterNormalize": 9,
+      "shippedVoiceover": "Thực chất PETG có độ đàn hồi rất cao.",
+      "wordsShipped": 9,
+      "onScreenRaw": "PETG: Độ đàn hồi lớn"
+    },
+    {
+      "idx": 3,
+      "id": "s03",
+      "voiceoverRaw": "Nhiệt độ làm PETG mềm chỉ từ hai trăm ba mươi C.",
+      "wordsRaw": 12,
+      "afterNormalize": "Nhiệt độ làm PETG mềm chỉ từ hai trăm ba mươi C.",
+      "wordsAfterNormalize": 12,
+      "shippedVoiceover": "Nhiệt độ làm PETG mềm chỉ từ hai trăm ba mươi C.",
+      "wordsShipped": 12,
+      "onScreenRaw": "PETG mềm từ 230°C."
+    },
+    {
+      "idx": 4,
+      "id": "s04",
+      "voiceoverRaw": "Dấu hiệu sai thông số khiến vật liệu không chảy đều.",
+      "wordsRaw": 11,
+      "afterNormalize": "Dấu hiệu sai thông số khiến vật liệu không chảy đều.",
+      "wordsAfterNormalize": 11,
+      "shippedVoiceover": "Dấu hiệu sai thông số khiến vật liệu không chảy đều.",
+      "wordsShipped": 11,
+      "onScreenRaw": "Không chảy đều khi quá nhiệt."
+    },
+    {
+      "idx": 5,
+      "id": "s05",
+      "voiceoverRaw": "Hãy chọn tham số phù hợp cho từng loại nhựa. Lưu video này nhé.",
+      "wordsRaw": 14,
+      "afterNormalize": "Hãy chọn tham số phù hợp cho từng loại nhựa. Lưu video này nhé.",
+      "wordsAfterNormalize": 14,
+      "shippedVoiceover": "Hãy chọn tham số phù hợp cho từng loại nhựa. Lưu video",
+      "wordsShipped": 12,
+      "onScreenRaw": "Chọn thông số chuẩn. Lưu clip."
+    }
+  ],
+  "tokens": {
+    "65W": {
+      "before": "thử 65W nhé",
+      "after": "thử 65W nhé"
+    },
+    "20W": {
+      "before": "thử 20W nhé",
+      "after": "thử 20W nhé"
+    },
+    "350k": {
+      "before": "thử 350k nhé",
+      "after": "thử ba trăm năm mươi nghìn đồng nhé"
+    },
+    "180k": {
+      "before": "thử 180k nhé",
+      "after": "thử một trăm tám mươi nghìn đồng nhé"
+    },
+    "300mm/s": {
+      "before": "thử 300mm/s nhé",
+      "after": "thử 300mm/s nhé"
+    },
+    "0.02mm": {
+      "before": "thử 0.02mm nhé",
+      "after": "thử không phẩy không2mm nhé"
+    },
+    "1kg": {
+      "before": "thử 1kg nhé",
+      "after": "thử một kilogam nhé"
+    },
+    "280k": {
+      "before": "thử 280k nhé",
+      "after": "thử hai trăm tám mươi nghìn đồng nhé"
+    }
+  }
+}

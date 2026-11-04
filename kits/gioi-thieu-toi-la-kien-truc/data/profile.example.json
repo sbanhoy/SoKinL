@@ -1,0 +1,89 @@
+{
+  "_doc": "One profile intro = this file + the photos it names under assets/profile/. Every fact comes from the person's own site (keep data/facts.md with the source URL of each). Limits and every field: references/profile-schema.md. Then: node scripts/build-profile.mjs",
+  "language": "vi",
+  "style": "showreel-ink",
+  "accent": "#5FA67C",
+  "music": "drive",
+  "hudTitle": "VÕ QUỐC CƯỜNG — REEL 2026",
+  "person": {
+    "name": "Võ Quốc Cường",
+    "nameLines": ["VÕ QUỐC", "CƯỜNG"],
+    "role": "FOUNDER & CEO — EGANY",
+    "roleLine": "FOUNDER & CEO · EGANY · AI AUTOMATION",
+    "company": "EGANY",
+    "chips": ["18+ YEARS", "eCOMMERCE", "AI AUTOMATION"],
+    "portrait": "assets/profile/portrait.png",
+    "portraitFocus": "0% 40%",
+    "avatar": "assets/profile/avatar.png",
+    "logo": "assets/profile/logo-light.webp",
+    "ghost": "Cường Hóa",
+    "url": "voquoccuong.com",
+    "outroLine": "Tối ưu vận hành & gia tăng hiệu suất mỗi ngày cho Doanh Nghiệp."
+  },
+  "open": {
+    "kicker": "Business today is",
+    "word": "COMPLEX.",
+    "ghost": "COMPLEXITY",
+    "tools": ["ERP", "CRM", "POS", "SHEETS", "ZALO", "ADS", "INVENTORY", "WEBSITE", "EMAIL", "KPI", "ORDERS", "CHAT", "INVOICES", "HR"],
+    "tagline": ["Tối ưu", "& đơn giản hóa", "mỗi ngày."],
+    "subtitle": "OPTIMIZE & SIMPLIFY — EVERY DAY"
+  },
+  "journey": {
+    "label": "THE JOURNEY — 18+ YEARS",
+    "now": "NOW",
+    "stations": [
+      { "year": "2005", "title": "Cà Mau → Sài Gòn", "detail": "SURVIVAL JOBS · UNIVERSITY · FIRST ENTERPRISE SOFTWARE" },
+      { "year": "2010", "title": "ERP & Retail", "detail": "MS DYNAMICS NAV · LS RETAIL · AJINOMOTO · TRUNG NGUYÊN" },
+      { "year": "2014", "title": "eCommerce CRO", "detail": "HARAVAN · SAPO · SHOPIFY · 10,000+ SMEs" },
+      { "year": "2021", "title": "AI Automation & Agents", "detail": "ENTERPRISE AUTOMATION · AI AGENT DEPLOYMENT" }
+    ]
+  },
+  "stats": {
+    "kicker": "IMPACT",
+    "items": [
+      { "value": 18, "suffix": "+", "label": "years building for business" },
+      { "value": 10500, "suffix": "+", "label": "businesses served, 11 years" },
+      { "value": 100, "suffix": "+", "label": "solutions shipped" },
+      { "value": 30, "suffix": "+", "label": "trusted partners" }
+    ],
+    "logoWall": "assets/profile/client-logos.webp"
+  },
+  "events": {
+    "title": "ON STAGE",
+    "subtitle": "HOST · SPEAKER · ON AIR — 2023 → 2026",
+    "items": [
+      { "name": "GearVN × NVIDIA", "meta": "24.07.2026 · DATA → OPERATIONS WORKSHOP", "role": "host", "roleSource": "quoted", "photo": "assets/profile/events/01-gearvn-nvidia-01.jpg" },
+      { "name": "SAPO RESET 2026", "meta": "13.07.2026 · AI FOR RETAIL PANEL · HCMC", "role": "speaker", "roleSource": "quoted", "photo": "assets/profile/events/sapo-reset-2026-1.jpg" },
+      { "name": "CafeTalk #3", "meta": "24.06.2026 · CxO AI AUTOMATION CLUB", "role": "host", "roleSource": "inferred", "photo": "assets/profile/events/cafetalk-3-1.jpg" },
+      { "name": "GBE Bootcamp", "meta": "HỒ TRÀM & THUẬN AN · 2026", "role": "speaker", "roleSource": "inferred", "photo": "assets/profile/events/07-gbe-bootcamp-03.jpg" },
+      { "name": "CafeTalk #2", "meta": "14.05.2026 · AI IN REAL OPERATIONS", "role": "host", "roleSource": "inferred", "photo": "assets/profile/events/cafetalk-2-4.jpg" },
+      { "name": "VIAS 2025", "meta": "VIETNAM INNOVATORS & AI SUMMIT", "role": "speaker", "roleSource": "inferred", "photo": "assets/profile/events/22-vias-01.jpg" },
+      { "name": "PhanLamSale", "meta": "03.07.2025 · DIGITAL TRANSFORMATION", "role": "speaker", "roleSource": "inferred", "photo": "assets/profile/events/28-phanlamsale-01.jpg" },
+      { "name": "WebSummit 2024", "meta": "VIETNAM WEBSUMMIT · eCOMMERCE", "role": "speaker", "roleSource": "quoted", "photo": "assets/profile/events/vietnam-websummit-2024.jpg" },
+      { "name": "VTV1", "meta": "“TẾT CÓ BÁNH CHƯNG 4” · 2023", "role": "on-air", "roleSource": "quoted", "photo": "assets/profile/events/vtv1-tcbc4-2023.jpg" }
+    ]
+  },
+  "wall": {
+    "kicker": "9 EVENTS · 2023 → 2026",
+    "label": "PHOTOS",
+    "line": "Host. Speaker. On air.",
+    "hero": "assets/profile/events/24-vias-03.jpg",
+    "photos": ["assets/profile/events/*.jpg"]
+  },
+  "ecosystem": {
+    "kicker": "ECOSYSTEM & COMMUNITY",
+    "hub": "Cường Hóa",
+    "hubSub": "OPTIMIZE · SIMPLIFY",
+    "nodes": [
+      { "label": "eCommerce for SMEs", "tag": "10,500+" },
+      "NextLevelBuilder", "AgenticWorking", "BuildinPublicVN", "EGA Sell", "CxO AI Automation Club", "Cường Hóa AI", "AgentVid", "AgentBrain"
+    ],
+    "focus": { "node": 0, "value": 10500, "suffix": "+", "caption": "businesses trust our eCommerce solutions" }
+  },
+  "philosophy": {
+    "whisper": "Tools are only the surface.",
+    "whisperSub": "CÔNG CỤ CHỈ LÀ PHẦN NGỌN",
+    "slams": [["OPTIMIZE", "OPERATIONS.", "TỐI ƯU QUY TRÌNH VẬN HÀNH"], ["BUILD", "CAPACITY.", "BỒI DƯỠNG NĂNG LỰC"]]
+  },
+  "scenes": { "journey": true, "stats": true, "events": true, "wall": true, "ecosystem": true }
+}

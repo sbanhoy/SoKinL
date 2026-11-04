@@ -1,0 +1,375 @@
+{
+  "id": "metro-1-14-ga",
+  "title": "Metro số 1: 19,7 km mà có tới 14 ga — đếm ga là biết tuyến tàu phục vụ ai",
+  "bannerVariant": "ticket",
+  "voice": "Thiện Minh",
+  "route": {
+    "points": [
+      [
+        214,
+        1520
+      ],
+      [
+        352,
+        1400
+      ],
+      [
+        468,
+        1272
+      ],
+      [
+        560,
+        1146
+      ],
+      [
+        636,
+        1010
+      ],
+      [
+        700,
+        860
+      ],
+      [
+        752,
+        700
+      ],
+      [
+        800,
+        540
+      ],
+      [
+        846,
+        392
+      ]
+    ],
+    "stations": [
+      {
+        "at": 0,
+        "label": "Bến Thành",
+        "kind": "ngam"
+      },
+      {
+        "at": 0.085,
+        "label": "Nhà hát Thành phố",
+        "kind": "ngam"
+      },
+      {
+        "at": 0.17,
+        "label": "Ba Son",
+        "kind": "ngam"
+      },
+      {
+        "at": 0.235,
+        "label": "Công viên Văn Thánh",
+        "kind": "cao"
+      },
+      {
+        "at": 0.3,
+        "label": "Tân Cảng",
+        "kind": "cao"
+      },
+      {
+        "at": 0.365,
+        "label": "Thảo Điền",
+        "kind": "cao"
+      },
+      {
+        "at": 0.43,
+        "label": "An Phú",
+        "kind": "cao"
+      },
+      {
+        "at": 0.5,
+        "label": "Rạch Chiếc",
+        "kind": "cao"
+      },
+      {
+        "at": 0.565,
+        "label": "Phước Long",
+        "kind": "cao"
+      },
+      {
+        "at": 0.63,
+        "label": "Bình Thái",
+        "kind": "cao"
+      },
+      {
+        "at": 0.695,
+        "label": "Thủ Đức",
+        "kind": "cao"
+      },
+      {
+        "at": 0.76,
+        "label": "Khu Công nghệ cao",
+        "kind": "cao"
+      },
+      {
+        "at": 0.825,
+        "label": "Đại học Quốc gia",
+        "kind": "cao"
+      },
+      {
+        "at": 0.895,
+        "label": "Bến xe Suối Tiên",
+        "kind": "cao"
+      }
+    ]
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "say": "Metro số 1 Sài Gòn dài gần hai mươi cây số. Đố bạn, tuyến này có mấy ga?",
+      "banner": {
+        "text": "MẤY GA?",
+        "tab": "ĐỐ",
+        "variant": "ticket"
+      },
+      "camera": {
+        "cx": 540,
+        "cy": 1010,
+        "s": 0.94
+      },
+      "routeReveal": 0.34,
+      "annotations": [
+        {
+          "type": "stat",
+          "x": 286,
+          "y": 1180,
+          "value": "?",
+          "size": 250,
+          "color": "#FF6A1A"
+        }
+      ]
+    },
+    {
+      "id": "so-ga",
+      "say": "Mười bốn ga. Trung bình cứ một phẩy bốn cây số lại dừng một lần.",
+      "banner": {
+        "text": "14 GA TRONG 19,7 KM",
+        "tab": "SỐ"
+      },
+      "camera": {
+        "cx": 540,
+        "cy": 980,
+        "s": 0.9
+      },
+      "routeReveal": 1,
+      "annotations": [
+        {
+          "type": "pill",
+          "x": 300,
+          "y": 900,
+          "text": "≈1,4 KM",
+          "sub": "MỘT GA — TRUNG BÌNH",
+          "tone": "cream",
+          "size": 58,
+          "delay": 0.2
+        },
+        {
+          "type": "arrow",
+          "x1": 500,
+          "y1": 930,
+          "x2": 600,
+          "y2": 985,
+          "delay": 0.7
+        }
+      ]
+    },
+    {
+      "id": "ngam-vs-cao",
+      "say": "Nhưng trong mười bốn ga đó, chỉ có ba ga là nằm dưới đất. Mười một ga còn lại nằm trên cao.",
+      "banner": {
+        "text": "3 NGẦM · 11 TRÊN CAO",
+        "tab": "GA"
+      },
+      "camera": {
+        "cx": 430,
+        "cy": 1290,
+        "s": 1.32
+      },
+      "routeReveal": 1,
+      "annotations": [
+        {
+          "type": "pill",
+          "x": 252,
+          "y": 1320,
+          "text": "3 GA NGẦM",
+          "tone": "accent",
+          "size": 46,
+          "delay": 0.12
+        },
+        {
+          "type": "pill",
+          "x": 716,
+          "y": 902,
+          "text": "11 GA TRÊN CAO",
+          "tone": "blue",
+          "size": 44,
+          "delay": 0.55
+        }
+      ]
+    },
+    {
+      "id": "vi-sao",
+      "say": "Chôn ga xuống đất tốn kém hơn hẳn làm trên cao. Nên ai làm metro cũng chỉ chôn đúng khúc đông nhất.",
+      "banner": {
+        "text": "CHỈ CHÔN KHÚC ĐÔNG",
+        "tab": "LÝ DO"
+      },
+      "camera": {
+        "cx": 540,
+        "cy": 960,
+        "s": 1.0
+      },
+      "routeReveal": 1,
+      "mode": "cutaway",
+      "annotations": [
+        {
+          "type": "pill",
+          "x": 540,
+          "y": 610,
+          "text": "GA NGẦM ĐẮT HƠN GA TRÊN CAO",
+          "tone": "cream",
+          "size": 40,
+          "delay": 0.15
+        }
+      ]
+    },
+    {
+      "id": "ba-ga",
+      "say": "Ba ga ngầm đó là Bến Thành, Nhà hát Thành phố và Ba Son. Đúng khúc trung tâm.",
+      "banner": {
+        "text": "3 GA NGẦM",
+        "tab": "TÊN"
+      },
+      "camera": {
+        "cx": 352,
+        "cy": 1452,
+        "s": 1.42
+      },
+      "routeReveal": 1,
+      "annotations": [
+        {
+          "type": "station",
+          "index": 0,
+          "dx": 72,
+          "dy": 70,
+          "text": "BẾN THÀNH",
+          "delay": 0.1
+        },
+        {
+          "type": "station",
+          "index": 1,
+          "dx": 72,
+          "dy": -16,
+          "text": "NHÀ HÁT TP",
+          "delay": 0.32
+        },
+        {
+          "type": "station",
+          "index": 2,
+          "dx": 72,
+          "dy": -96,
+          "text": "BA SON",
+          "delay": 0.54
+        }
+      ]
+    },
+    {
+      "id": "ra-ngoai-thanh",
+      "say": "Ra khỏi trung tâm, tàu lên cao, ga mở đều ra tới Suối Tiên.",
+      "banner": {
+        "text": "RA NGOẠI THÀNH",
+        "tab": "GA"
+      },
+      "camera": {
+        "cx": 760,
+        "cy": 700,
+        "s": 1.42
+      },
+      "routeReveal": 1,
+      "annotations": [
+        {
+          "type": "station",
+          "index": 10,
+          "dx": -230,
+          "dy": -30,
+          "text": "THỦ ĐỨC",
+          "delay": 0.12
+        },
+        {
+          "type": "station",
+          "index": 12,
+          "dx": -260,
+          "dy": -20,
+          "text": "ĐH QUỐC GIA",
+          "delay": 0.34
+        },
+        {
+          "type": "station",
+          "index": 13,
+          "dx": -250,
+          "dy": -40,
+          "text": "BX SUỐI TIÊN",
+          "delay": 0.56
+        }
+      ]
+    },
+    {
+      "id": "cach-doc",
+      "say": "Ga dày là tàu gom khách dọc đường. Ga thưa là tàu nối hai đầu, giống cái thang máy nằm ngang.",
+      "banner": {
+        "text": "GA DÀY ≠ GA THƯA",
+        "tab": "ĐỌC"
+      },
+      "camera": {
+        "cx": 540,
+        "cy": 980,
+        "s": 0.92
+      },
+      "routeReveal": 1,
+      "annotations": [
+        {
+          "type": "pill",
+          "x": 380,
+          "y": 1218,
+          "text": "GA DÀY → GOM KHÁCH",
+          "tone": "accent",
+          "size": 42,
+          "delay": 0.1
+        },
+        {
+          "type": "pill",
+          "x": 644,
+          "y": 860,
+          "text": "GA THƯA → NỐI 2 ĐẦU",
+          "tone": "blue",
+          "size": 40,
+          "delay": 0.45
+        }
+      ]
+    },
+    {
+      "id": "chot",
+      "say": "Muốn biết tuyến tàu làm cho ai, khỏi đọc hồ sơ. Đếm ga là biết.",
+      "banner": {
+        "text": "",
+        "tab": ""
+      },
+      "camera": {
+        "cx": 540,
+        "cy": 1020,
+        "s": 1.02
+      },
+      "routeReveal": 1,
+      "big": {
+        "line1": "ĐẾM GA\nLÀ BIẾT",
+        "line2": "Số ga và vị trí ga cho biết tuyến tàu phục vụ ai — không cần đọc hồ sơ dự án."
+      },
+      "mascot": {
+        "delay": 0.6
+      },
+      "dimWorld": true
+    }
+  ]
+}

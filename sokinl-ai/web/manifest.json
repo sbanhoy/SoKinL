@@ -1,0 +1,32 @@
+{
+  "name": "SoKinL Studio — dựng video 8 kiểu",
+  "short_name": "SoKinL",
+  "description": "Dựng video 9:16 (farm market, tech brief, explainer, promo…) miễn phí, ngay trên máy bạn.",
+  "lang": "vi",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7f7f4",
+  "theme_color": "#f7f7f4",
+  "icons": [
+    {
+      "src": "/icon-192.png?v=10dbc09a",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png?v=57bbee34",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png?v=154de622",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

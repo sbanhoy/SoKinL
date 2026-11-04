@@ -1,0 +1,76 @@
+{
+  "title": "M4: Tiết Kiệm & Hiệu Năng",
+  "source": "data/facts.md",
+  "editorial_core": {
+    "target_audience": "Các nhà sáng tạo nội dung, YouTuber, hoặc editor video",
+    "pain_or_curiosity": "Sự mâu thuẫn giữa hiệu năng cao và tính ổn định/tiết kiệm điện khi dựng video",
+    "core_message": "Kiến trúc chip M4 đồng nhất giúp cân mọi tác vụ nặng hiệu quả và bền bỉ"
+  },
+  "hook_selection": {
+    "hook_candidates": [
+      {
+        "angle": "pain_or_mistake",
+        "text": "PC 14 triệu vẫn bị treo khi dựng phim 4K?"
+      },
+      {
+        "angle": "result_or_stat",
+        "text": "M4 và 16GB RAM, thực sự mượt hơn PC cũ."
+      },
+      {
+        "angle": "curiosity_question",
+        "text": "Tiết kiệm điện mà cấu hình lại khủng cỡ này?"
+      }
+    ],
+    "selected_hook": "Tiết kiệm điện mà cấu hình lại khủng cỡ này?",
+    "selection_reason": "Mở ra sự tò mò về cách M4 đạt được sự cân bằng giữa hiệu năng và nguồn điện"
+  },
+  "language": "vi",
+  "align": "estimate",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Hải Đăng"
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "voiceover": "Tiết kiệm điện mà cấu hình lại khủng cỡ này?",
+      "on_screen_text": "Hiệu năng siêu tiết kiệm",
+      "lines": [
+        {
+          "text": "Tiết kiệm điện mà cấu hình lại khủng cỡ này?"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "voiceover": "Vì M4 dùng kiến trúc đồng",
+      "on_screen_text": "M-Series: Bộ nhớ thống nhất",
+      "lines": [
+        {
+          "text": "Vì M4 dùng kiến trúc đồng"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "voiceover": "Với chỉ mười hai oát, nó cân cả việc render video 4K chất lượng cao.",
+      "on_screen_text": "12W cân 4K mượt mà",
+      "lines": [
+        {
+          "text": "Với chỉ mười hai oát, nó cân cả việc render video 4K chất lượng cao."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "voiceover": "Muốn dựng phim ổn định, hãy xem chiếc M4. Đừng quên lưu video này.",
+      "on_screen_text": "Chọn M4 cho sự ổn định",
+      "lines": [
+        {
+          "text": "Muốn dựng phim ổn định, hãy xem chiếc M4. Đừng quên lưu video này."
+        }
+      ],
+      "outro": true
+    }
+  ]
+}

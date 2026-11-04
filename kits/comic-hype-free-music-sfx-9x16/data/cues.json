@@ -1,0 +1,10 @@
+[
+  { "sfx": "scratch", "abs": 0.05, "vol": 0.45 },
+  { "sfx": "punch", "scene": "s01-cover", "at": 0.35, "vol": 0.5 },
+  { "sfx": "pop", "scene": "s02-stats", "at": 0.1, "vol": 0.45 },
+  { "sfx": "page", "scene": "s03-music", "at": 0, "vol": 0.45 },
+  { "sfx": "glitch", "scene": "s04-sfx", "at": 0, "vol": 0.4 },
+  { "sfx": "boom", "scene": "s05-statement", "at": 0, "vol": 0.6 },
+  { "sfx": "stamp", "scene": "s06-check", "at": 0.6, "vol": 0.5 },
+  { "sfx": "shimmer", "scene": "s07-outro", "at": 0.8, "vol": 0.3 }
+]

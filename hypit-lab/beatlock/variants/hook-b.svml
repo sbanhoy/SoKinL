@@ -1,0 +1,70 @@
+<?svml using="@hypit/markup@1"?>
+<svml>
+  <import as="asset" from="@hypit/media@1"/>
+  <import as="visual" from="@hypit/visual-track@1"/>
+  <import as="audio" from="@hypit/audio-track@1"/>
+  <import as="mediaop" from="@hypit/media-operations@1"/>
+  <import as="time" from="@hypit/timeline-author@1"/>
+  <import as="space" from="@hypit/spatial@1"/>
+  <import as="film" from="@hypit/film@1"/>
+  <import as="html" from="@hypit/html-video@1"/>
+  <import as="style" source="./style.svs"/>
+
+  <import as="hook" from="@sokinl/hook@1"/>
+  <import as="bignumber" from="@sokinl/big-number@1"/>
+  <import as="threecards" from="@sokinl/three-cards@1"/>
+  <import as="flowsteps" from="@sokinl/flow-steps@1"/>
+  <import as="outrocta" from="@sokinl/outro-cta@1"/>
+  <import as="karaoke" from="@sokinl/karaoke@1"/>
+
+  <space:Canvas id="vertical" width="1080" height="1920"/>
+  <space:Frame id="full-frame" within={vertical.bounds} left="0%" top="0%" right="100%" bottom="100%"/>
+  <space:Frame id="logo-frame" within={vertical.bounds} left="60px" top="60px" right="260px" bottom="116px"/>
+  <space:Frame id="caption-frame" within={vertical.bounds} left="40px" top="1500px" right="1040px" bottom="1780px"/>
+
+  <space:Extent id="logo-extent" width="1200" height="307"/>
+
+  <time:Clock id="clock" frame-rate="30"/>
+
+  <asset:Audio id="mix" src="./assets/audio-15s.m4a"/>
+  <mediaop:Normalize id="audio-media" source={mix} video="none" audio="default" span-authority="audio" clock={clock}/>
+
+  <asset:Image id="logo-img" src="./assets/logo-dark-bg.png"/>
+
+  <time:Timeline id="main-timeline" clock={clock} end="450f">
+    <time:Window id="full-window" from="start" until="450f"/>
+    <time:Window id="win-s01-hook" from="0f" until="118f"/>
+    <time:Window id="win-s02-bignum" from="118f" until="216f"/>
+    <time:Window id="win-s03-cards" from="216f" until="319f"/>
+    <time:Window id="win-s04-flow" from="319f" until="394f"/>
+    <time:Window id="win-s05-outro" from="394f" until="450f"/>
+  </time:Timeline>
+
+  <audio:Track id="mix-track" timeline={main-timeline.timeline}>
+    <audio:Clip id="mix-clip" source={audio-media.media} during={main-timeline.full-window}/>
+  </audio:Track>
+
+  <visual:Track id="logo-track" timeline={main-timeline.timeline}>
+    <visual:Clip id="logo-clip" image={logo-img} extent={logo-extent} frame={logo-frame} z="90" fit="contain" during={main-timeline.full-window}/>
+  </visual:Track>
+
+  <hook:Scene id="s01-hook-scene" timeline={main-timeline.timeline} within={vertical.bounds} during={main-timeline.win-s01-hook} badge1="BÍ MẬT EDIT" badge2="TIẾT KIỆM TRIỆU ĐỒNG" line1="9 Nguồn âm thanh" statNumber="0Đ" line2="dân dựng phim giấu?" card1Title="Kho tài nguyên số 1" card1Desc="Nhạc bản quyền thương mại" card2Title="Tải về miễn phí" card2Desc="Dùng ngay cho TikTok &amp; Reels"/>
+  <bignumber:Scene id="s02-bignum-scene" timeline={main-timeline.timeline} within={vertical.bounds} during={main-timeline.win-s02-bignum} badge="TỔNG NGUỒN TÀI NGUYÊN" title="9 Kho Nhạc &amp; Hiệu Ứng" sub="Chia làm 2 nhóm phục vụ creator" targetNum="9" unit="Kho Free" tag="5 Nhạc + 4 SFX" side6Title="Kho Nhạc Nền" side6Val="5 nguồn" mult="5 + 4" side7Title="Kho Hiệu Ứng" side7Val="4 nguồn"/>
+  <threecards:Scene id="s03-cards-scene" timeline={main-timeline.timeline} within={vertical.bounds} during={main-timeline.win-s03-cards} badge="SIÊU NĂNG LỰC 01" title="5 Kho Nhạc Nền Đỉnh" sub="Nguồn nhạc bản quyền sạch cho video" c1Name="Pixabay" c1Chip="Phổ biến" c1Desc="Hàng triệu bài nhạc miễn phí" c2Name="YouTube Studio" c2Chip="Chính chủ" c2Desc="Kho Audio Library chuẩn 100%" c3Name="Mixkit &amp; Bensound" c3Chip="Chất lượng" c3Desc="Tải 1-click không cần đăng ký"/>
+  <flowsteps:Scene id="s04-flow-scene" timeline={main-timeline.timeline} within={vertical.bounds} during={main-timeline.win-s04-flow} badge="DANH SÁCH CHI TIẾT" title="Kho Nhạc Nổi Bật" s1Title="Pixabay Audio" s1Desc="Đủ thể loại, lọc theo nhịp BPM" s2Title="YouTube Library" s2Desc="Tích hợp sẵn trong Studio" s3Title="Mixkit Music" s3Desc="Bản quyền thương mại tự do" s4Title="Jamendo &amp; Bensound" s4Desc="Giai điệu bắt tai cho short video"/>
+  <outrocta:Scene id="s05-outro-scene" timeline={main-timeline.timeline} within={vertical.bounds} during={main-timeline.win-s05-outro} badge="TỔNG KẾT" question="Bạn hay lấy nhạc dựng phim ở đâu?" chipCta="Bình luận chia sẻ ngay" brandName="SoKinL AI" brandTagline="Nền tảng sáng tạo nội dung tự động" url="sokinl.ai"/>
+  <karaoke:Scene id="karaoke-scene" timeline={main-timeline.timeline} within={caption-frame} during={main-timeline.full-window}/>
+
+  <film:Film id="main" canvas={vertical.canvas} timeline={main-timeline.timeline} appearance={style.film.main}>
+    <film:Track source={mix-track.audio}/>
+    <film:Track source={s01-hook-scene.visual}/>
+    <film:Track source={s02-bignum-scene.visual}/>
+    <film:Track source={s03-cards-scene.visual}/>
+    <film:Track source={s04-flow-scene.visual}/>
+    <film:Track source={s05-outro-scene.visual}/>
+    <film:Track source={logo-track.visual}/>
+    <film:Track source={karaoke-scene.visual}/>
+  </film:Film>
+
+  <html:Video id="final" composition={main.composition} timeline={main-timeline.timeline}/>
+</svml>

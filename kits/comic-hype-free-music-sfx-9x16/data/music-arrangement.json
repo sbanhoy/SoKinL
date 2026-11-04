@@ -1,0 +1,14 @@
+{
+  "source": "assets/audio/music/bgm-raw.mp3",
+  "output": "assets/audio/music/bgm.flac",
+  "bpm": 110.0,
+  "beat0": 0.0,
+  "crossfade": 0.025,
+  "fadeOut": { "beat": 74, "seconds": 1.09 },
+  "segments": [
+    { "to": [0, 28], "from": 0, "role": "intro: source bars 1-7 (0.00-15.27s) — cover, stats, power #01" },
+    { "to": [28, 44], "from": 48, "role": "build: source bars 13-16 (source beat 48) — 16 beats riser/roll before the drop" },
+    { "to": [44, 68], "from": 64, "role": "drop: source bar 17+ (source beat 64) — statement HẾT MÒ! lands on this beat" },
+    { "to": [68, 76], "from": 104, "role": "outro: source bars 27-28 (source beat 104) — calm, drums thin, final hit" }
+  ]
+}

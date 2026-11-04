@@ -1,0 +1,147 @@
+{
+  "format": "mythfact",
+  "slug": "mythfact-vpn-anonymity",
+  "meta": {
+    "title": "VPN có làm bạn ẩn danh?",
+    "sub": "MYTH VS FACT",
+    "hookQuestion": "VPN CÓ LÀM BẠN ẨN DANH?"
+  },
+  "brand": {
+    "name": "SoKinL AI",
+    "url": "https://editor.kimminso.com"
+  },
+  "ticker": [
+    "MYTH vs FACT",
+    "·",
+    "VPN & ẨN DANH",
+    "·",
+    "NGUỒN: EFF · MOZILLA"
+  ],
+  "sources": [
+    {
+      "label": "EFF — Choosing the VPN That's Right for You",
+      "url": "https://ssd.eff.org/module/choosing-vpn-thats-right-you"
+    },
+    {
+      "label": "Mozilla — Do you need a VPN?",
+      "url": "https://blog.mozilla.org/en/firefox/do-you-need-a-vpn/"
+    },
+    {
+      "label": "EFF — Why Public Wi-Fi is a Lot Safer Than You Think",
+      "url": "https://www.eff.org/deeplinks/2020/01/why-public-wi-fi-lot-safer-you-think"
+    },
+    {
+      "label": "EFF — HTTPS Is Actually Everywhere",
+      "url": "https://www.eff.org/deeplinks/2021/09/https-actually-everywhere"
+    }
+  ],
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Hải Đăng"
+  },
+  "highlights": [
+    "VPN",
+    "HTTPS",
+    "IP",
+    "tên miền",
+    "cookie",
+    "provider",
+    "ẩn danh",
+    "Wi-Fi"
+  ],
+  "scenes": [
+    {
+      "id": "myth1",
+      "pad": 0.6
+    },
+    {
+      "id": "fact1",
+      "pad": 0.5
+    },
+    {
+      "id": "myth2",
+      "pad": 0.6
+    },
+    {
+      "id": "fact2",
+      "pad": 0.5
+    },
+    {
+      "id": "cta",
+      "pad": 0.8
+    }
+  ],
+  "lines": [
+    {
+      "id": "myth-1",
+      "text": "Hiểu lầm: bật VPN là ẩn danh tuyệt đối.",
+      "scene": "myth1",
+      "offset": 0.25
+    },
+    {
+      "id": "myth-fact-1",
+      "text": "Sự thật: VPN chỉ đổi đường đi. Nhà cung cấp VPN vẫn thấy IP thật và lịch sử kết nối; cookie vẫn nhận ra bạn.",
+      "scene": "fact1",
+      "offset": 0.25
+    },
+    {
+      "id": "myth-2",
+      "text": "Hiểu lầm: không có VPN thì Wi-Fi công cộng đọc được mọi thứ.",
+      "scene": "myth2",
+      "offset": 0.25
+    },
+    {
+      "id": "myth-fact-2",
+      "text": "Sự thật: đa số web đã HTTPS nên nội dung kín, nhưng tên miền vẫn lộ. VPN che tên miền khỏi Wi-Fi — nhưng nhà cung cấp VPN lại thấy.",
+      "scene": "fact2",
+      "offset": 0.25
+    },
+    {
+      "id": "myth-cta",
+      "text": "Dùng VPN khi cần giấu IP. Đừng coi là ẩn danh.",
+      "scene": "cta",
+      "offset": 0.4
+    }
+  ],
+  "content": {
+    "mythfact": {
+      "pairs": [
+        {
+          "n": 1,
+          "myth": "Bật VPN là ẩn danh tuyệt đối.",
+          "fact": "VPN chỉ đổi đường đi. Nhà cung cấp VPN vẫn thấy IP thật, lịch sử kết nối; cookie vẫn nhận ra bạn.",
+          "factType": "chips",
+          "chips": [
+            "IP THẬT",
+            "LỊCH SỬ",
+            "COOKIE"
+          ],
+          "sourceLine": "NGUỒN: EFF · MOZILLA (đọc 23/10/2026)",
+          "mythLineId": "myth-1",
+          "factLineId": "myth-fact-1"
+        },
+        {
+          "n": 2,
+          "myth": "Không VPN, Wi‑Fi công cộng đọc được mọi thứ.",
+          "fact": "Đa số web đã HTTPS: nội dung kín, tên miền vẫn lộ. VPN che tên miền khỏi Wi‑Fi — nhà cung cấp VPN lại thấy.",
+          "factType": "chips",
+          "chips": [
+            "HTTPS",
+            "TÊN MIỀN",
+            "PROVIDER"
+          ],
+          "sourceLine": "NGUỒN: EFF · MOZILLA (đọc 23/10/2026)",
+          "mythLineId": "myth-2",
+          "factLineId": "myth-fact-2"
+        }
+      ],
+      "cta": {
+        "lines": [
+          "VPN LÀ ĐƯỜNG HẦM,",
+          "DÙNG KHI CẦN GIẤU IP,\nKHÔNG PHẢI ẨN DANH."
+        ],
+        "source": "Nguồn: EFF · Mozilla\nĐọc ngày 23/10/2026"
+      }
+    }
+  }
+}

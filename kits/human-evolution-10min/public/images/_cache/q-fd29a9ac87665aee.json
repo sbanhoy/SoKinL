@@ -1,0 +1,54 @@
+{
+ "query": "Bering Strait ice age map",
+ "at": "2026-10-27T06:09:13.238Z",
+ "candidates": [
+  {
+   "title": "File:Beringlandbrug - ontgletsjeringsperiode-nl.png",
+   "mime": "image/png",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Beringlandbrug_-_ontgletsjeringsperiode-nl.png",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Beringlandbrug_-_ontgletsjeringsperiode-nl.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Beringlandbrug_-_ontgletsjeringsperiode-nl.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbWidth": 1600,
+   "thumbHeight": 2207,
+   "width": 269,
+   "height": 371,
+   "license": "Public domain",
+   "licenseUrl": "https://en.wikipedia.org/wiki/Public_domain",
+   "artist": "United States Geological Survey. Translations done by Danielm .",
+   "credit": "Translated from the English version, Image:Berengia - deglaciation period.gif , which in turn was o…",
+   "_rank": 0
+  },
+  {
+   "title": "File:Beringlandbrug - eind Weichselien.png",
+   "mime": "image/png",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Beringlandbrug_-_eind_Weichselien.png",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Beringlandbrug_-_eind_Weichselien.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Beringlandbrug_-_eind_Weichselien.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbWidth": 1600,
+   "thumbHeight": 2207,
+   "width": 269,
+   "height": 371,
+   "license": "Public domain",
+   "licenseUrl": "https://en.wikipedia.org/wiki/Public_domain",
+   "artist": "USGS (original) Danielm at Dutch Wikipedia (translation to Dutch)",
+   "credit": "Original version from http://esp.cr.usgs.gov/research/alaska/alaskaC.html",
+   "_rank": 1
+  },
+  {
+   "title": "File:Beringia 8000bp 3.png",
+   "mime": "image/png",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Beringia_8000bp_3.png",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Beringia_8000bp_3.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Beringia_8000bp_3.png/1920px-Beringia_8000bp_3.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbWidth": 1600,
+   "thumbHeight": 742,
+   "width": 3066,
+   "height": 1422,
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Merikanto",
+   "credit": "Own work",
+   "_rank": 2
+  }
+ ]
+}

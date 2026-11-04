@@ -1,0 +1,83 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "title",
+      "title": "So sánh sức mạnh giữa công cụ 4 Argon và",
+      "sub": "Tóm tắt nhanh",
+      "source": ""
+    },
+    {
+      "id": "s02",
+      "type": "flow",
+      "steps": [
+        {
+          "label": "Bước 1",
+          "text": "Argon và Claude Fable 5.1"
+        },
+        {
+          "label": "Bước 2",
+          "text": "Một ví dụ dễ thấy."
+        },
+        {
+          "label": "Bước 3",
+          "text": "Điều cần lưu ý."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "type": "segments",
+      "title": "Cấu phần",
+      "parts": [
+        {
+          "text": "Một ví dụ dễ thấy."
+        },
+        {
+          "text": "Điều cần lưu ý."
+        },
+        {
+          "text": "Tóm lại trong một câu."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "s04",
+      "type": "outro",
+      "question": "Bạn đã thử chưa?",
+      "cta": "Để lại một dòng",
+      "credit": "SoKinL Studio"
+    },
+    {
+      "id": "s05",
+      "type": "segments",
+      "title": "Chi tiết",
+      "parts": [
+        {
+          "text": "Tóm lại trong một câu."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "type": "segments",
+      "title": "Chi tiết",
+      "parts": [
+        {
+          "text": "Điểm chính cần nắm."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "type": "segments",
+      "title": "Chi tiết",
+      "parts": [
+        {
+          "text": "Cách nó hoạt động."
+        }
+      ]
+    }
+  ]
+}

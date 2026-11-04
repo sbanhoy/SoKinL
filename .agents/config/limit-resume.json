@@ -1,0 +1,20 @@
+{
+  "_doc": "Manifest cho .agents/bin/limit-resume — tự resume các chat DSH dừng vì limit Command Code. Sửa xong không cần restart gì: watcher đọc file này 1 lần lúc khởi động.",
+  "created_at": "2026-10-30T17:06:00+07:00",
+  "reset_at": "2026-10-30T12:35:39Z",
+  "buffer_seconds": 120,
+  "max_attempts": 6,
+  "retry_seconds": 600,
+  "run_timeout_seconds": 900,
+  "prompt": "Tự chạy lại sau khi limit Command Code reset (hẹn 19:37 hôm nay). Đọc turn cuối của chat này, tiếp tục đúng công việc đang dở. Tối đa 6 bước, không mở việc mới ngoài scope turn cuối. Cuối turn trả lời ngắn ≤10 dòng: đã làm gì, còn gì dở, next step.",
+  "sessions": [
+    {
+      "id": "session-0a4cbb55-484f-4104-acec-c3633b35fc06",
+      "topic": "Đọc HANDOFF và phản biện kit lộ trình học / KIT17-RESEARCH"
+    },
+    {
+      "id": "session-8d30fc1c-ca62-4dc0-a639-c0b89ff7f015",
+      "topic": "Đọc HANDOFF-hypit-1030.md, đánh giá hypit vs comic-hype / big-canvas / product-promo"
+    }
+  ]
+}

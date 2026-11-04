@@ -1,0 +1,74 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "hook",
+      "lines": [
+        {
+          "text": "Mật ong giả, mất tiền oan"
+        }
+      ],
+      "audioDuration": 2.56,
+      "sceneDuration": 3.06,
+      "duration": 3.06
+    },
+    {
+      "id": "s02",
+      "type": "label",
+      "top": "MẬT ONG RỪNG CHUẨN",
+      "title": "Đặc quánh, không chảy",
+      "bottom": "",
+      "audioDuration": 2.87,
+      "sceneDuration": 3.37,
+      "duration": 3.37
+    },
+    {
+      "id": "s03",
+      "type": "tips",
+      "title": "Chất lượng",
+      "card": {
+        "label": "Đặc tính",
+        "items": [
+          {
+            "text": "Thơm hoa rừng, ngọt thanh"
+          }
+        ]
+      },
+      "audioDuration": 2.9,
+      "sceneDuration": 3.4,
+      "duration": 3.4
+    },
+    {
+      "id": "s04",
+      "type": "tips",
+      "title": "Cách dùng",
+      "card": {
+        "label": "Gọn và dễ",
+        "items": [
+          {
+            "text": "Nhà tự khai thác 100%"
+          }
+        ]
+      },
+      "audioDuration": 3.38,
+      "sceneDuration": 3.88,
+      "duration": 3.88
+    },
+    {
+      "id": "s05",
+      "type": "tips",
+      "title": "Liên hệ",
+      "card": {
+        "label": "",
+        "items": [
+          {
+            "text": "Nhắn đặt mật rừng ngay"
+          }
+        ]
+      },
+      "audioDuration": 2.77,
+      "sceneDuration": 3.27,
+      "duration": 3.27
+    }
+  ]
+}

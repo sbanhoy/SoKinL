@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# QODER ĐÃ BỊ XOÁ ngày 2026-10-27 (hết credit — anh Long lệnh xoá).
+# Worker free: Gemini (gem-task) + command-code free (command-code -p -m reflection/beam:free). Gemma4/Ollama đã gỡ 2026-10-31.
+# Luật cứng chống đốt tiền: AGENTS.md §0.2. Wrapper cũ đã archive ở .agents/backup/qoder-disabled-2026-10-27/
+echo "QODER ĐÃ XOÁ 2026-10-27 (hết credit). Dùng: bash .agents/bin/gem-task run .agents/tasks/<id>.md — xem AGENTS.md §0.2" >&2
+exit 78

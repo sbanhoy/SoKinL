@@ -1,0 +1,87 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        /* Scene 8 (3.5 s, the music hit at 1.5 s): a whisper line surfaces in the dip, then two slams (1.0 s each)
+           with a flash and an RGB split; everything squashes into the accent line that carries into the outro. */
+        #pi-philosophy { position: absolute; inset: 0; overflow: hidden; background: var(--bg); color: var(--fg); }
+        #pi-philosophy .whisper { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        #pi-philosophy .whisper p { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 88px; line-height: 1.1; white-space: nowrap; }
+        #pi-philosophy .whisper p .wd { display: inline-block; margin: 0 0.14em; }
+        #pi-philosophy .whisper .u { margin-top: 30px; width: 520px; height: 3px; background: var(--accent); }
+        #pi-philosophy .whisper .vi { margin-top: 26px; font-family: var(--mono); font-size: 24px; letter-spacing: 0.2em; color: var(--mute); white-space: nowrap; }
+        #pi-philosophy .flash { position: absolute; inset: 0; background: var(--fg); opacity: 0; }
+        #pi-philosophy .slam { position: absolute; inset: 0; padding: 0 140px; display: flex; flex-direction: column; justify-content: center; opacity: 0; }
+        #pi-philosophy .slam .a, #pi-philosophy .slam .b { display: block; position: relative; font-family: var(--sans); font-weight: 900; line-height: 0.92; letter-spacing: -0.05em; white-space: nowrap; }
+        #pi-philosophy .slam .a { font-size: 250px; }
+        #pi-philosophy .slam .b { font-size: 190px; color: var(--accent-text); }
+        #pi-philosophy .slam .ghost-r, #pi-philosophy .slam .ghost-c { position: absolute; left: 0; top: 0; mix-blend-mode: screen; }
+        #pi-philosophy .slam .ghost-r { color: #ff4d6d; }
+        #pi-philosophy .slam .ghost-c { color: #3be8ff; }
+        #pi-philosophy .slam .txt { position: relative; }
+        #pi-philosophy .slam .vi { margin-top: 30px; font-family: var(--mono); font-size: 28px; letter-spacing: 0.22em; white-space: nowrap; }
+        #pi-philosophy .bar { position: absolute; left: 0; top: 536px; width: 1920px; height: 8px; background: var(--accent); }
+      </style>
+
+      <div id="pi-philosophy" data-composition-id="pi-philosophy" data-width="1920" data-height="1080">
+        <div class="whisper"><p></p><div class="u"></div><div class="vi"></div></div>
+        <div class="flash"></div>
+        <div class="bar"></div>
+      </div>
+
+      <script>
+        (() => {
+          const root = document.getElementById("pi-philosophy");
+          const q = (s) => root.querySelector(s);
+          const d = PI.profile().philosophy || {};
+          const p = q(".whisper p");
+          for (const w of String(d.whisper || "").split(/\s+/).filter(Boolean)) {
+            const s = document.createElement("span");
+            s.className = "wd"; s.textContent = w;
+            p.appendChild(s);
+          }
+          q(".whisper .vi").textContent = d.whisperSub || "";
+          PI.fit(p, { base: 88, maxWidth: 1640, weight: 500, fontVar: "--serif", texts: [d.whisper || ""] });
+          const slams = (d.slams || []).slice(0, 2).map(([a, b, sub]) => {
+            const el = document.createElement("div");
+            el.className = "slam";
+            el.innerHTML = '<span class="a" data-layout-allow-overlap><span class="ghost-r" data-layout-ignore></span><span class="ghost-c" data-layout-ignore></span><span class="txt"></span></span><span class="b"></span><span class="vi"></span>';
+            for (const s of el.querySelectorAll(".a span")) s.textContent = a || "";
+            el.querySelector(".b").textContent = b || "";
+            el.querySelector(".vi").textContent = sub || "";
+            root.insertBefore(el, q(".bar"));
+            PI.fit(el.querySelector(".a"), { base: 250, maxWidth: 1640, texts: [a || ""] });
+            PI.fit(el.querySelector(".b"), { base: 190, maxWidth: 1640, texts: [b || ""] });
+            PI.fit(el.querySelector(".vi"), { base: 28, min: 18, maxWidth: 1640, weight: 400, fontVar: "--mono" });
+            return el;
+          });
+
+          const tl = gsap.timeline({ paused: true });
+          tl.fromTo(root.querySelectorAll(".whisper .wd"), { opacity: 0, y: 30, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.12 }, 0.05);
+          tl.fromTo(q(".whisper .u"), { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power3.inOut" }, 0.5);
+          tl.fromTo(q(".whisper .vi"), { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.7);
+          tl.fromTo(q(".whisper"), { scale: 1 }, { scale: 1.06, duration: 1.5, ease: "none" }, 0);
+          tl.to(q(".whisper"), { opacity: 0, filter: "blur(16px)", duration: 0.2, ease: "power2.in" }, 1.3);
+          tl.fromTo(q(".flash"), { opacity: 0.9 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 1.5);
+          slams.forEach((el, i) => {
+            const t = 1.5 + i * 1.0;
+            tl.set(el, { opacity: 1 }, t);
+            if (i > 0) tl.set(slams[i - 1], { opacity: 0 }, t);
+            tl.fromTo(el.querySelector(".a"), { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "expo.out", transformOrigin: "0% 50%" }, t);
+            tl.fromTo(el.querySelector(".b"), { x: 400, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "expo.out" }, t + 0.12);
+            tl.fromTo(el.querySelector(".ghost-r"), { x: -30 }, { x: 0, duration: 0.45, ease: "elastic.out(1.2, 0.3)" }, t);
+            tl.fromTo(el.querySelector(".ghost-c"), { x: 30 }, { x: 0, duration: 0.45, ease: "elastic.out(1.2, 0.3)" }, t);
+            tl.fromTo(el.querySelector(".vi"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, t + 0.25);
+            tl.fromTo(el, { x: -16 }, { x: 0, duration: 0.3, ease: "elastic.out(1.5, 0.25)" }, t);
+          });
+          const lastSlam = slams[slams.length - 1];
+          if (lastSlam) tl.to(lastSlam, { scaleY: 0, duration: 0.25, ease: "expo.in", transformOrigin: "50% 50%" }, 3.2);
+          tl.fromTo(q(".bar"), { scaleX: 0 }, { scaleX: 1, duration: 0.25, ease: "expo.out" }, 3.3);
+          window.__timelines["pi-philosophy"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,4 @@
+# run sokinl-editor-kits-golive-1027__20261027-100704-96388
+# task .agents/tasks/sokinl-editor-kits-golive-1027.md
+# model=DeepSeek-Flash effort=high max_turns=80 timeout=4200s risk=high approved_by=anh start=2026-10-27T10:07:04+0700
+# cmd: qodercli -p <prompt trong prompt.md> -o json --permission-mode auto --max-turns 80 -m DeepSeek-Flash --reasoning-effort high --no-session-persistence

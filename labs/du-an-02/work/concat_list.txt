@@ -1,0 +1,4 @@
+file '/Users/luongthanhvanlong/VScode/Content Creater/du-an-02/work/01-hook.mp4'
+file '/Users/luongthanhvanlong/VScode/Content Creater/du-an-02/work/02-demo.mp4'
+file '/Users/luongthanhvanlong/VScode/Content Creater/du-an-02/work/03-proof.mp4'
+file '/Users/luongthanhvanlong/VScode/Content Creater/du-an-02/work/04-cta.mp4'

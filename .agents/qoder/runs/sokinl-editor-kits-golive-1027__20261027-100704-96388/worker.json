@@ -1,0 +1,53 @@
+{
+  "type": "result",
+  "subtype": "error_max_turns",
+  "duration_ms": 386562,
+  "duration_api_ms": 320504,
+  "is_error": true,
+  "num_turns": 80,
+  "stop_reason": "tool_use",
+  "total_cost_usd": 0,
+  "total_credits": 0,
+  "usage": {
+    "input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 0,
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "request_id": "7e205e92-fc29-4002-b219-07ea753412f8",
+    "context_usage_ratio": 0.166112
+  },
+  "modelUsage": {
+    "dfmodel": {
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0,
+      "contextWindow": 0,
+      "maxOutputTokens": 0,
+      "credits": 0
+    }
+  },
+  "permission_denials": [],
+  "errors": [
+    "Reached maximum number of turns (80)"
+  ],
+  "terminal_reason": "max_turns",
+  "error_code": 47902,
+  "fast_mode_state": "off",
+  "uuid": "3332f897-a03d-48f2-af89-bdfe460bc40c",
+  "session_id": "8219735f-91a0-40ea-a281-514a6b98c5ae"
+}

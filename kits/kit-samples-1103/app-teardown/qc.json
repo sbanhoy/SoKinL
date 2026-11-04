@@ -1,0 +1,33 @@
+{
+  "kit": "app-teardown",
+  "style": "—",
+  "file": "out/app-teardown/app-teardown.v4-render.mp4",
+  "measured": {
+    "durationSec": 15.1,
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "sar": "1:1",
+    "loudnessLUFS": -14.5,
+    "truePeakDBTP": -1,
+    "blackEvents": 0,
+    "freezeEvents": 0,
+    "freezeMinSec": 2,
+    "videoCodec": "h264",
+    "audioCodec": "aac",
+    "sizeBytes": 7414676
+  },
+  "checks": {
+    "duration": true,
+    "aspect": true,
+    "fps": true,
+    "sar": true,
+    "audioTrack": true,
+    "loudness": true,
+    "truePeak": true,
+    "noBlackFrames": true,
+    "noFrozenFrames": true
+  },
+  "verdict": "pass",
+  "checkedAt": "2026-11-03T10:54:53.047Z"
+}

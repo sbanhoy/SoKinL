@@ -1,0 +1,83 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        /* Scene 9 (4 s): the accent line retracts into a ring around the avatar; name rises, role, URL types,
+           closing line; held to the end. */
+        #pi-outro { position: absolute; inset: 0; overflow: hidden; background: var(--bg); color: var(--fg); }
+        #pi-outro .glow { position: absolute; left: 50%; top: 50%; width: 1600px; height: 1600px; margin: -800px 0 0 -800px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 24%, transparent) 0%, transparent 58%); }
+        #pi-outro .dots { position: absolute; left: -120px; top: -120px; width: 2160px; height: 1320px; background-image: radial-gradient(color-mix(in srgb, var(--fg) 13%, transparent) 2px, transparent 2.5px); background-size: 60px 60px; }
+        #pi-outro .bar { position: absolute; left: 0; top: 536px; width: 1920px; height: 8px; background: var(--accent); transform-origin: 490px 50%; }
+        #pi-outro .lockup { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 70px; padding: 0 120px; }
+        #pi-outro .avatar { position: relative; width: 340px; height: 340px; flex: 0 0 340px; }
+        #pi-outro .avatar .clipper { position: absolute; left: 20px; top: 20px; width: 300px; height: 300px; border-radius: 50%; overflow: hidden; background: var(--surface); }
+        #pi-outro .avatar img { width: 100%; height: 100%; object-fit: cover; }
+        #pi-outro .avatar svg { position: absolute; inset: 0; width: 340px; height: 340px; }
+        #pi-outro .avatar circle { fill: none; stroke: var(--accent); stroke-width: 8; stroke-linecap: round; }
+        #pi-outro .text { display: flex; flex-direction: column; min-width: 0; }
+        #pi-outro .name { display: flex; font-family: var(--serif); font-weight: 500; font-size: 128px; line-height: 1.12; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; padding: 30px 0 6px; margin-top: -30px; }
+        #pi-outro .name .ch { display: block; }
+        #pi-outro .name .sp { display: block; width: 0.26em; }
+        #pi-outro .role { margin-top: 6px; font-family: var(--mono); font-size: 28px; letter-spacing: 0.2em; color: var(--mute); white-space: nowrap; }
+        #pi-outro .url { position: relative; margin-top: 34px; align-self: flex-start; font-family: var(--mono); font-weight: 700; font-size: 46px; letter-spacing: 0.04em; color: var(--accent-hi); white-space: nowrap; }
+        #pi-outro .url i { position: absolute; left: 0; bottom: -10px; width: 100%; height: 4px; background: var(--accent-hi); transform-origin: 0 50%; }
+        #pi-outro .tag { margin-top: 40px; max-width: 900px; font-family: var(--serif); font-style: italic; font-size: 42px; line-height: 1.25; }
+      </style>
+
+      <div id="pi-outro" data-composition-id="pi-outro" data-width="1920" data-height="1080">
+        <div class="glow" data-layout-ignore></div>
+        <div class="dots" data-layout-ignore></div>
+        <div class="lockup" data-layout-allow-overflow>
+          <div class="avatar">
+            <div class="clipper"><img alt="" /></div>
+            <svg viewBox="0 0 340 340"><circle cx="170" cy="170" r="164"></circle></svg>
+          </div>
+          <div class="text">
+            <div class="name"></div>
+            <div class="role"></div>
+            <div class="url"><span class="u-txt"></span><i></i></div>
+            <div class="tag"></div>
+          </div>
+        </div>
+        <div class="bar"></div>
+      </div>
+
+      <script>
+        (() => {
+          const root = document.getElementById("pi-outro");
+          const q = (s) => root.querySelector(s);
+          const p = PI.profile().person || {};
+          const img = q(".avatar img");
+          if (p.avatar || p.portrait) { img.src = p.avatar || p.portrait; img.alt = p.name || ""; if (p.avatarFocus) img.style.objectPosition = p.avatarFocus; }
+          const chars = PI.splitChars(q(".name"), p.name || "");
+          PI.fit(q(".name"), { base: 128, maxWidth: 1180, weight: 500, fontVar: "--serif", texts: [p.name || ""] });
+          q(".role").textContent = p.roleLine || p.role || "";
+          PI.fit(q(".role"), { base: 28, min: 18, maxWidth: 1180, weight: 400, fontVar: "--mono" });
+          q(".tag").textContent = p.outroLine || "";
+          const hold = Math.max(4, PI.slot("outro").duration || 4);
+          const circ = q(".avatar circle");
+          const C = 2 * Math.PI * 164;
+          circ.style.strokeDasharray = C;
+
+          const tl = gsap.timeline({ paused: true });
+          tl.fromTo(q(".glow"), { scale: 0.7, opacity: 0.4 }, { scale: 1.1, opacity: 1, duration: hold, ease: "sine.out" }, 0);
+          tl.fromTo(q(".dots"), { x: 0, y: 0 }, { x: -60, y: -30, duration: hold, ease: "none" }, 0);
+          tl.fromTo(q(".bar"), { scaleX: 1 }, { scaleX: 0, duration: 0.45, ease: "expo.inOut" }, 0);
+          tl.fromTo(circ, { strokeDashoffset: C, rotation: -90, svgOrigin: "170 170" }, { strokeDashoffset: 0, rotation: 270, duration: 1.0, ease: "expo.inOut" }, 0.25);
+          tl.fromTo(q(".avatar .clipper"), { scale: 0 }, { scale: 1, duration: 0.6, ease: "back.out(1.8)" }, 0.45);
+          tl.fromTo(img, { scale: 1.4 }, { scale: 1.05, duration: 2.5, ease: "power2.out" }, 0.45);
+          tl.fromTo(chars, { yPercent: 110 }, { yPercent: 0, duration: 0.7, ease: "expo.out", stagger: 0.03 }, 0.6);
+          tl.fromTo(q(".role"), { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 1.0);
+          const url = p.url || "", uEl = q(".u-txt"), ty = { n: 0 };
+          tl.fromTo(ty, { n: 0 }, { n: url.length, duration: 0.6, ease: "none", onUpdate: () => { uEl.textContent = url.slice(0, Math.round(ty.n)); } }, 1.2);
+          tl.fromTo(q(".url i"), { scaleX: 0 }, { scaleX: url ? 1 : 0, duration: 0.5, ease: "power3.out" }, 1.75);
+          tl.fromTo(q(".tag"), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 1.9);
+          tl.fromTo(q(".lockup"), { scale: 1 }, { scale: 1.03, duration: hold, ease: "sine.out" }, 0);
+          window.__timelines["pi-outro"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

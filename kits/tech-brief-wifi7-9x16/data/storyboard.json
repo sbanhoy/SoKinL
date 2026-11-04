@@ -1,0 +1,398 @@
+{
+  "topic": "Wi-Fi 7 nhanh hơn Wi-Fi 6 nhờ đâu?",
+  "accent": "orange",
+  "keywords": [
+    "2,4 lần",
+    "160 MHz",
+    "320 MHz",
+    "9,6 Gbps",
+    "23 Gbps",
+    "QAM",
+    "MLO",
+    "Không",
+    "lý thuyết",
+    "thực tế",
+    "router",
+    "1 Gbps",
+    "kênh"
+  ],
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "type": "title",
+      "title": "Wi-Fi 7 nhanh gấp *2,4 lần* Wi-Fi 6?",
+      "sub": "Con số trên giấy, và chuyện ngoài đời",
+      "at": {
+        "title": "nhanh",
+        "sub": "thực"
+      },
+      "chips": [
+        {
+          "text": "lý thuyết",
+          "tone": "amber",
+          "at": "lý"
+        },
+        {
+          "text": "thực tế",
+          "tone": "blue",
+          "at": "thực"
+        }
+      ],
+      "source": "Nguồn: IEEE 802.11be-2024 · Wi-Fi Alliance 01/2024"
+    },
+    {
+      "id": "s02-old",
+      "type": "stack",
+      "top": {
+        "text": "Wi-Fi 6",
+        "tag": "802.11ax",
+        "tone": "mute",
+        "tagTone": "blue",
+        "at": "kênh"
+      },
+      "rows": [
+        {
+          "label": "Kênh tối đa",
+          "value": "160 MHz",
+          "tone": "mute",
+          "valueTone": "blue",
+          "at": "kênh"
+        },
+        {
+          "label": "Điều chế",
+          "value": "1024-QAM · 10 bit",
+          "tone": "mute",
+          "valueTone": "blue",
+          "at": "điều"
+        },
+        {
+          "label": "Băng tần",
+          "value": "một lúc một băng",
+          "tone": "mute",
+          "valueTone": "mute",
+          "at": "mỗi"
+        },
+        {
+          "label": "Tốc độ lý thuyết",
+          "value": "9,6 Gbps",
+          "tone": "mute",
+          "valueTone": "amber",
+          "at": "tối"
+        }
+      ],
+      "highlight": [
+        {
+          "row": 3,
+          "at": "tối"
+        }
+      ],
+      "chips": [
+        {
+          "text": "802.11ax",
+          "tone": "blue",
+          "at": "kênh"
+        }
+      ]
+    },
+    {
+      "id": "s03-secret",
+      "type": "tree",
+      "header": {
+        "text": "Wi-Fi 7 thêm gì?",
+        "sub": "802.11be",
+        "tone": "mint",
+        "at": "chuẩn"
+      },
+      "root": {
+        "text": "Wi-Fi 7",
+        "tone": "mint",
+        "at": "chuẩn"
+      },
+      "children": [
+        {
+          "icon": "↔",
+          "title": "320 MHz",
+          "sub": "gấp đôi kênh Wi-Fi 6",
+          "tone": "blue",
+          "at": "kênh"
+        },
+        {
+          "icon": "◆",
+          "title": "QAM 12 bit",
+          "sub": "4K-QAM · +20%",
+          "tone": "amber",
+          "at": "bit"
+        },
+        {
+          "icon": "⛓",
+          "title": "MLO",
+          "sub": "gộp 3 băng tần",
+          "tone": "mint",
+          "at": "cộng"
+        }
+      ],
+      "focus": [
+        {
+          "child": 0,
+          "at": "kênh"
+        },
+        {
+          "child": 1,
+          "at": "bit"
+        },
+        {
+          "child": 2,
+          "at": "cộng"
+        },
+        {
+          "child": -1,
+          "at": "lý"
+        }
+      ],
+      "chips": [
+        {
+          "text": "chứng nhận từ 01/2024",
+          "tone": "mint",
+          "at": "chứng"
+        }
+      ]
+    },
+    {
+      "id": "s04-numbers",
+      "type": "bars",
+      "keepHeader": true,
+      "ghost": true,
+      "chips": [
+        {
+          "text": "⚡ ×2,4 lần",
+          "tone": "amber",
+          "at": "lần"
+        }
+      ],
+      "bars": [
+        {
+          "label": "Wi-Fi 6",
+          "value": 9.6,
+          "dec": 1,
+          "unit": " Gbps",
+          "tone": "blue",
+          "at": "tối"
+        },
+        {
+          "label": "Wi-Fi 7",
+          "value": 23,
+          "dec": 0,
+          "unit": " Gbps",
+          "tone": "mint",
+          "at": "gấp"
+        }
+      ],
+      "note": "Tốc độ lý thuyết tối đa trên một băng tần",
+      "at": {
+        "note": "tốc"
+      }
+    },
+    {
+      "id": "s05-compare",
+      "type": "compare",
+      "header": {
+        "text": "Khác nhau ở đâu?",
+        "tone": "mint",
+        "at": "rộng"
+      },
+      "a": {
+        "name": "Wi-Fi 6",
+        "tone": "blue",
+        "sub": "802.11ax",
+        "at": "từ"
+      },
+      "b": {
+        "name": "Wi-Fi 7",
+        "tone": "mint",
+        "sub": "802.11be",
+        "at": "từ"
+      },
+      "rows": [
+        {
+          "a": "Kênh 160 MHz",
+          "b": "Kênh 320 MHz",
+          "at": "đôi",
+          "atB": "đôi"
+        },
+        {
+          "a": "1024-QAM",
+          "b": "4096-QAM",
+          "at": "thêm",
+          "atB": "thêm"
+        },
+        {
+          "a": "Một băng tần",
+          "b": "MLO · 3 băng",
+          "at": "và",
+          "atB": "và"
+        }
+      ],
+      "side": [
+        {
+          "side": "a",
+          "at": "rộng"
+        },
+        {
+          "side": "b",
+          "at": "thêm"
+        },
+        {
+          "side": "both",
+          "at": "và"
+        }
+      ]
+    },
+    {
+      "id": "s06-proof",
+      "type": "shot",
+      "src": "assets/shots/wfa-press.png",
+      "ratio": 0.75,
+      "w": 860,
+      "push": true,
+      "caption": "Nguồn: Wi-Fi Alliance · Wi-Fi CERTIFIED 7, 08/01/2024",
+      "marks": [
+        {
+          "rect": [
+            3,
+            51,
+            26,
+            6
+          ],
+          "at": "ngày"
+        },
+        {
+          "rect": [
+            30,
+            84,
+            34,
+            6
+          ],
+          "at": "dự"
+        }
+      ],
+      "at": {
+        "card": "chứng",
+        "caption": "tháng"
+      },
+      "chips": [
+        {
+          "text": "nguồn chính chủ",
+          "tone": "mint",
+          "at": "chứng"
+        }
+      ]
+    },
+    {
+      "id": "s07-limit",
+      "type": "stat",
+      "label": "Wi-Fi 7 làm internet nhà bạn nhanh hơn?",
+      "word": {
+        "text": "Không",
+        "tone": "red"
+      },
+      "verdict": {
+        "text": "nhanh hơn *đoạn cục phát – máy*",
+        "tone": "mint"
+      },
+      "sub": "Gói mạng bao nhiêu vẫn là bấy nhiêu",
+      "at": {
+        "label": "mạng",
+        "big": "không#2",
+        "verdict": "đoạn",
+        "sub": "gói"
+      },
+      "source": "Suy luận từ kiến trúc mạng LAN · Wi-Fi chỉ là chặng cuối"
+    },
+    {
+      "id": "s08-apply",
+      "type": "flow",
+      "header": {
+        "text": "Muốn thấy khác biệt",
+        "tone": "amber",
+        "at": "khác"
+      },
+      "steps": [
+        {
+          "label": "Cục phát Wi-Fi 7",
+          "at": "cục"
+        },
+        {
+          "label": "Cổng ≥ 1 Gbps",
+          "at": "cổng"
+        },
+        {
+          "label": "Thiết bị Wi-Fi 7",
+          "at": "thiết"
+        },
+        {
+          "label": "Ở gần cục phát",
+          "at": "gần"
+        }
+      ]
+    },
+    {
+      "id": "s09-tips",
+      "type": "stack",
+      "top": {
+        "text": "Đáng nâng khi",
+        "tag": "chọn thiết bị",
+        "tone": "amber",
+        "tagTone": "mint",
+        "at": "đáng"
+      },
+      "rows": [
+        {
+          "label": "Nhà đông thiết bị",
+          "value": "nhiều kết nối",
+          "tone": "mint",
+          "at": "nhà"
+        },
+        {
+          "label": "Cloud game, VR",
+          "value": "cần độ trễ thấp",
+          "tone": "mint",
+          "at": "chơi"
+        },
+        {
+          "label": "Truyền file LAN",
+          "value": "nhanh hơn rõ",
+          "tone": "blue",
+          "at": "truyền"
+        },
+        {
+          "label": "Mạng nhà còn chậm",
+          "value": "chưa cần vội",
+          "tone": "mute",
+          "at": "chậm"
+        }
+      ],
+      "highlight": [
+        {
+          "row": 3,
+          "at": "chậm"
+        }
+      ]
+    },
+    {
+      "id": "s10-outro",
+      "type": "outro",
+      "question": "Cục phát nhà bạn đang là *Wi-Fi mấy*?",
+      "cta": "Bình luận để mình cùng xem",
+      "credit": "Phong cách: night-teal · AgentVid",
+      "sources": [
+        "Wi-Fi Alliance, Wi-Fi CERTIFIED 7, 08/01/2024",
+        "Wikipedia: Wi-Fi 7 / IEEE 802.11be-2024"
+      ],
+      "at": {
+        "question": "mấy",
+        "cta": "bình",
+        "foot": "cục"
+      }
+    }
+  ]
+}

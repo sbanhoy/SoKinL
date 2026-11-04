@@ -1,0 +1,40 @@
+{
+  "hinh_anh": 5,
+  "nhip": 5,
+  "chu_caption": 5,
+  "am_thanh": 7,
+  "ke_chuyen": 6,
+  "chuyen_nghiep": 5,
+  "uu_diem": [
+    "Giây 17-22: Đồ họa bản đồ di cư ('BẢN ĐỒ DI CƯ / Đi khắp hành tinh') thiết kế trực quan, luồng sáng phát nhánh từ Đông Phi đi các châu lục có animation mượt, minh họa rất rõ ý phân tách dòng gen.",
+    "Giây 0-7: Lời bình (script) giàu chất văn học và tính gợi hình ('men theo bờ biển về phía mặt trời mọc, chân trần, tay cầm giáo gỗ...'), tạo được cảm giác sử thi tiền sử.",
+    "Giây 0-24: Nhạc nền ambient trầm ấm, huyền bí, mix âm lượng cân bằng tốt với giọng đọc, không bị chói gắt hay lấn át voiceover."
+  ],
+  "nhuoc_diem": [
+    "Giây 0-8: Lệch pha hoàn toàn giữa lời và hình (visual-audio mismatch) — lời dẫn tả người tiền sử cầm giáo gỗ men theo bờ biển, nhưng hình ảnh lại là bộ xương voi ma mút trong bảo tàng dính cả rào chắn nhung đỏ và đèn rọi hiện đại, phá vỡ tính nhập tâm (immersion).",
+    "Giây 8-14: Khoảng lặng thị giác chết (dead screen) kéo dài tới 6 giây chỉ với màn hình đen tuyền và một dòng chữ ('Madjedbebe • Australia...'), tụt nhịp nghiêm trọng giống slide thuyết trình thay vì phim tài liệu.",
+    "Giây 15-17: Cắt cảnh giật cục và mâu thuẫn nội dung — bản đồ Đông Nam Á màu đỏ chỉ chớp nhoáng 2 giây rồi cắt cụt, đồng thời lời bình vừa nói 'không có bản đồ' thì màn hình lại lập tức hiện ra bản đồ."
+  ],
+  "loi_nghiem_trong": [
+    {
+      "loi": "Phụ đề karaoke sai chính tả danh từ riêng nghiêm trọng (viết thường 'ấn độ dương' ở giây 6-7, 'australia' ở giây 10-11, 'châu âu' ở giây 23), thiếu toàn bộ dấu câu và dùng hiệu ứng nhảy chữ vàng phong cách TikTok/Shorts làm mất uy tín phim khoa học.",
+      "muc_do": 4
+    },
+    {
+      "loi": "Màn hình đen trơn kéo dài 6 giây (giây 8-14) tạo cảm giác video bị lỗi render/mất footage, khiến khán giả dễ thoát clip ngay lập tức.",
+      "muc_do": 4
+    },
+    {
+      "loi": "Dính logo/watermark 'SEEKING AI' ở góc dưới bên phải suốt 24 giây, lập tức gắn mác 'video AI tạo hàng loạt' thay vì tác phẩm tài liệu chỉn chu chuẩn Discovery/Netflix.",
+      "muc_do": 3
+    }
+  ],
+  "goi_y": [
+    "Cảnh 00:00 - 00:08: Thay ảnh bộ xương bảo tàng bằng footage/ảnh bờ biển hoang sơ, dấu chân trên cát hoặc tranh phục dựng người tiền sử ven biển để ăn khớp với câu 'men theo bờ biển... chân trần, tay cầm giáo gỗ'.",
+    "Cảnh 00:08 - 00:14: Bỏ hoàn toàn màn hình đen; thay bằng hình ảnh di chỉ/địa tầng hang đá Madjedbebe hoặc nghệ thuật đá thổ dân Úc, chuyển dòng chữ 'Madjedbebe • Australia • 65.000 ± 6.000 năm' thành đồ họa lower-third trang nhã.",
+    "Toàn clip (00:00 - 00:24): Đổi toàn bộ phụ đề từ karaoke chữ vàng sang phụ đề chuẩn điện ảnh (font chữ thanh lịch, chữ trắng viền mờ, hiển thị theo cụm câu tĩnh, viết hoa đúng chính tả 'Ấn Độ Dương', 'Australia', 'Châu Âu' và có dấu phẩy/chấm).",
+    "Cảnh 00:15 - 00:22: Bỏ nhát cắt giật ở giây 17; kết hợp bản đồ khu vực vào bản đồ thế giới bằng hiệu ứng camera chuyển mượt, đồng thời phóng to kích thước chữ các mốc năm ('65 nghìn năm trước', '45 nghìn năm trước') để người xem kịp đọc.",
+    "Toàn clip (00:00 - 00:24): Xóa bỏ watermark 'SEEKING AI' và bổ sung sound effects (SFX) tinh tế (tiếng sóng vỗ nhẹ ở giây 0-5, tiếng whoosh trầm khi các nhánh di cư phát sáng trên bản đồ ở giây 18-21)."
+  ],
+  "cam_xuc": "Lời bình và nhạc nền mở đầu rất cuốn hút như một bộ phim tài liệu thực thụ, nhưng phần hình ảnh lạc quẻ dính rào chắn bảo tàng, cú ngắt đen 6 giây và chữ nhảy kiểu TikTok khiến tôi hụt hẫng nhận ra đây chỉ là video ghép tự động bằng AI chưa được trau chuốt."
+}

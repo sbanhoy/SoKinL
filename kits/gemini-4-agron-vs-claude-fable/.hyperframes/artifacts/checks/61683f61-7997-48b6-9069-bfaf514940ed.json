@@ -1,0 +1,1550 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 14,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-box.tb-title",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 110,
+          "top": 595.63,
+          "right": 899.27,
+          "bottom": 795.7,
+          "width": 789.27,
+          "height": 200.07
+        },
+        "containerSelector": "div.tb-col.tb-flow > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(1) > b:nth-of-type(1)",
+        "text": "công cụ 4 Agron vs Claude Fable 5.1",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 110,
+          "y": 595.63,
+          "width": 789.27,
+          "height": 200.07
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-col.tb-flow > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(1) > b:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 292.2,
+          "top": 711.7,
+          "right": 447.8,
+          "bottom": 767.7,
+          "width": 155.6,
+          "height": 56
+        },
+        "containerSelector": "#sc-s03 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "text": "Bước 2",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 292.2,
+          "y": 711.7,
+          "width": 155.6,
+          "height": 56
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "#sc-s03 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 380.47,
+          "top": 583.55,
+          "right": 699.52,
+          "bottom": 666.55,
+          "width": 319.05,
+          "height": 83
+        },
+        "containerSelector": "div.tb-box.tb-question",
+        "text": "Cấu phần",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 380.47,
+          "y": 583.55,
+          "width": 319.05,
+          "height": 83
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "#sc-s03 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 36.22,
+          "top": 733.44,
+          "right": 339.83,
+          "bottom": 762.44,
+          "width": 303.61,
+          "height": 29
+        },
+        "containerSelector": "#sc-s05 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(1)",
+        "text": "bài kiểm tra thực chiến",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 36.22,
+          "y": 733.44,
+          "width": 303.61,
+          "height": 29
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "#sc-s03 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 347.52,
+          "top": 733.44,
+          "right": 360.72,
+          "bottom": 762.44,
+          "width": 13.2,
+          "height": 29
+        },
+        "containerSelector": "#sc-s05 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(1)",
+        "text": "-",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 347.52,
+          "y": 733.44,
+          "width": 13.2,
+          "height": 29
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "#sc-s03 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(2) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 368.41,
+          "top": 733.44,
+          "right": 817.22,
+          "bottom": 762.44,
+          "width": 448.81,
+          "height": 29
+        },
+        "containerSelector": "div.tb-box.tb-cta",
+        "text": "Không chấm điểm bằng lời quảng cáo",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 368.41,
+          "y": 733.44,
+          "width": 448.81,
+          "height": 29
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "#sc-s03 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 824.91,
+          "top": 733.44,
+          "right": 838.11,
+          "bottom": 762.44,
+          "width": 13.2,
+          "height": 29
+        },
+        "containerSelector": "#sc-s06 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(1)",
+        "text": "-",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 824.91,
+          "y": 733.44,
+          "width": 13.2,
+          "height": 29
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "#sc-s03 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(2) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 845.8,
+          "top": 733.44,
+          "right": 1043.8,
+          "bottom": 762.44,
+          "width": 198,
+          "height": 29
+        },
+        "containerSelector": "#sc-s06 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(1)",
+        "text": "mà bằng kết quả",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 845.8,
+          "y": 733.44,
+          "width": 198,
+          "height": 29
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-box.tb-question",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 168.13,
+          "top": 578.66,
+          "right": 911.86,
+          "bottom": 687.66,
+          "width": 743.73,
+          "height": 109
+        },
+        "containerSelector": "#sc-s05 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "text": "Bạn đã thử chưa?",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 168.13,
+          "y": 578.66,
+          "width": 743.73,
+          "height": 109
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "div.tb-box.tb-cta",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 365.69,
+          "top": 741.55,
+          "right": 714.31,
+          "bottom": 797.55,
+          "width": 348.62,
+          "height": 56
+        },
+        "containerSelector": "#sc-s05 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(1)",
+        "text": "Để lại một dòng",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 365.69,
+          "y": 741.55,
+          "width": 348.62,
+          "height": 56
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "#sc-s05 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 416.8,
+          "top": 558.55,
+          "right": 663.19,
+          "bottom": 641.55,
+          "width": 246.39,
+          "height": 83
+        },
+        "containerSelector": "#sc-s06 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "text": "Chi tiết",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 416.8,
+          "y": 558.55,
+          "width": 246.39,
+          "height": 83
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "#sc-s05 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 270,
+          "top": 708.44,
+          "right": 810,
+          "bottom": 787.44,
+          "width": 540,
+          "height": 79
+        },
+        "containerSelector": "#sc-s06 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(1)",
+        "text": "mà bằng kết quả",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 270,
+          "y": 708.44,
+          "width": 540,
+          "height": 79
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "#sc-s06 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 416.8,
+          "top": 568.05,
+          "right": 663.19,
+          "bottom": 651.05,
+          "width": 246.39,
+          "height": 83
+        },
+        "containerSelector": "#sc-s07 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "text": "Chi tiết",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 416.8,
+          "y": 568.05,
+          "width": 246.39,
+          "height": 83
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0,
+        "selector": "#sc-s06 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 108,
+          "top": 717.94,
+          "right": 972,
+          "bottom": 777.94,
+          "width": 864,
+          "height": 60
+        },
+        "containerSelector": "#sc-s07 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(1)",
+        "text": "khả năng phản biện và cách xử lý",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 108,
+          "y": 717.94,
+          "width": 864,
+          "height": 60
+        },
+        "firstSeen": 0,
+        "lastSeen": 0,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0
+        ]
+      }
+    ],
+    "duration": 72,
+    "samples": [
+      4,
+      12,
+      20,
+      28,
+      36,
+      44,
+      52,
+      60,
+      68
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 14,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      4,
+      20,
+      36,
+      52,
+      68
+    ],
+    "checked": 36,
+    "passed": 36
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 51,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Không ai được thắng chỉ\" (5 words) is on screen 0.73 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Không ai được thắng chỉ",
+        "selector": "#captions > div:nth-of-type(2) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 210.92,
+          "y": 1305.05,
+          "width": 658.1600000000001,
+          "height": 68
+        },
+        "time": 1.734,
+        "words": 5,
+        "seconds": 0.734,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"nhờ nói hay.\" (3 words) is on screen 0.56 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "nhờ nói hay.",
+        "selector": "#captions > div:nth-of-type(3) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 376.5,
+          "y": 1302.05,
+          "width": 327,
+          "height": 68
+        },
+        "time": 2.539,
+        "words": 3,
+        "seconds": 0.563,
+        "floorSeconds": 1.05
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Hôm nay, chúng ta kiểm\" (5 words) is on screen 0.66 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Hôm nay, chúng ta kiểm",
+        "selector": "#captions > div:nth-of-type(4) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 217.2,
+          "y": 1302.08,
+          "width": 645.6000000000001,
+          "height": 68
+        },
+        "time": 3.172,
+        "words": 5,
+        "seconds": 0.664,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"tra xem ai thực sự\" (5 words) is on screen 0.83 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "tra xem ai thực sự",
+        "selector": "#captions > div:nth-of-type(5) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 299.58,
+          "y": 1301.95,
+          "width": 480.84,
+          "height": 68
+        },
+        "time": 3.906,
+        "words": 5,
+        "seconds": 0.828,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"\"Đưa tôi mục tiêu,\" (4 words) is on screen 0.77 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "\"Đưa tôi mục tiêu,",
+        "selector": "#captions > div:nth-of-type(7) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 298.38,
+          "y": 1303.85,
+          "width": 483.23,
+          "height": 68
+        },
+        "time": 7,
+        "words": 4,
+        "seconds": 0.773,
+        "floorSeconds": 1.275
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"dữ liệu và công cụ.\" (5 words) is on screen 1.20 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "dữ liệu và công cụ.",
+        "selector": "#captions > div:nth-of-type(8) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 288.89,
+          "y": 1303.08,
+          "width": 502.22,
+          "height": 68
+        },
+        "time": 7.836,
+        "words": 5,
+        "seconds": 1.203,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Tôi sẽ tìm cách biến\" (5 words) is on screen 0.73 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Tôi sẽ tìm cách biến",
+        "selector": "#captions > div:nth-of-type(9) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 271.45,
+          "y": 1305.86,
+          "width": 537.0999999999999,
+          "height": 68
+        },
+        "time": 9.102,
+        "words": 5,
+        "seconds": 0.734,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"yêu cầu thành kết quả\"\" (5 words) is on screen 1.40 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "yêu cầu thành kết quả\"",
+        "selector": "#captions > div:nth-of-type(10) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 231.63,
+          "y": 1301.95,
+          "width": 616.7500000000001,
+          "height": 68
+        },
+        "time": 9.906,
+        "words": 5,
+        "seconds": 1.398,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"\"Khoan đã. Làm nhanh không\" (5 words) is on screen 1.07 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "\"Khoan đã. Làm nhanh không",
+        "selector": "#captions > div:nth-of-type(11) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 144.98,
+          "y": 1304.44,
+          "width": 790.04,
+          "height": 68
+        },
+        "time": 11.367,
+        "words": 5,
+        "seconds": 1.07,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"có nghĩa là làm đúng.\" (5 words) is on screen 1.00 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "có nghĩa là làm đúng.",
+        "selector": "#captions > div:nth-of-type(12) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 251.42,
+          "y": 1305.24,
+          "width": 577.16,
+          "height": 68
+        },
+        "time": 12.5,
+        "words": 5,
+        "seconds": 1,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Trước tiên, ta cần biết\" (5 words) is on screen 0.93 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Trước tiên, ta cần biết",
+        "selector": "#captions > div:nth-of-type(13) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 238.16,
+          "y": 1302.59,
+          "width": 603.6800000000001,
+          "height": 68
+        },
+        "time": 13.57,
+        "words": 5,
+        "seconds": 0.93,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"thế nào mới được xem\" (5 words) is on screen 0.70 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "thế nào mới được xem",
+        "selector": "#captions > div:nth-of-type(14) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 242.91,
+          "y": 1303.03,
+          "width": 594.18,
+          "height": 68
+        },
+        "time": 14.57,
+        "words": 5,
+        "seconds": 0.703,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"là thành công\"\" (3 words) is on screen 0.97 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "là thành công\"",
+        "selector": "#captions > div:nth-of-type(15) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 344.17,
+          "y": 1303.44,
+          "width": 391.63999999999993,
+          "height": 68
+        },
+        "time": 15.336,
+        "words": 3,
+        "seconds": 0.969,
+        "floorSeconds": 1.05
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Không được đoán khi chưa\" (5 words) is on screen 0.80 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Không được đoán khi chưa",
+        "selector": "#captions > div:nth-of-type(16) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 179.11,
+          "y": 1304.37,
+          "width": 721.78,
+          "height": 68
+        },
+        "time": 16.367,
+        "words": 5,
+        "seconds": 0.805,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"kiểm tra. Không được tuyên\" (5 words) is on screen 1.10 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "kiểm tra. Không được tuyên",
+        "selector": "#captions > div:nth-of-type(17) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 167.69,
+          "y": 1304.32,
+          "width": 744.6099999999999,
+          "height": 68
+        },
+        "time": 17.234,
+        "words": 5,
+        "seconds": 1.102,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 3 text elements stay under it for 0.5 s or more, the smallest \"bài kiểm tra thực chiến\" at 22 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "bài kiểm tra thực chiến",
+        "selector": "#sc-s03 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 36.22,
+          "y": 733.44,
+          "width": 303.61,
+          "height": 29
+        },
+        "time": 17.625,
+        "times": [
+          17.625,
+          18.25,
+          19
+        ],
+        "fontPx": 21.92,
+        "floorPx": 28,
+        "seconds": 2.625,
+        "elements": [
+          {
+            "selector": "#sc-s03 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "bài kiểm tra thực chiến",
+            "fontPx": 21.92,
+            "time": 17.625,
+            "seconds": 2.625
+          },
+          {
+            "selector": "#sc-s03 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Không chấm điểm bằng lời quảng cáo",
+            "fontPx": 21.92,
+            "time": 18.25,
+            "seconds": 2
+          },
+          {
+            "selector": "#sc-s03 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "mà bằng kết quả",
+            "fontPx": 21.92,
+            "time": 19,
+            "seconds": 1.25
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"bố hoàn thành khi chưa\" (5 words) is on screen 0.70 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "bố hoàn thành khi chưa",
+        "selector": "#captions > div:nth-of-type(18) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 224.06,
+          "y": 1301.97,
+          "width": 631.8799999999999,
+          "height": 68
+        },
+        "time": 18.406,
+        "words": 5,
+        "seconds": 0.695,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"có bằng chứng\" (3 words) is on screen 0.87 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "có bằng chứng",
+        "selector": "#captions > div:nth-of-type(19) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 338.5,
+          "y": 1302.24,
+          "width": 402.98,
+          "height": 68
+        },
+        "time": 19.172,
+        "words": 3,
+        "seconds": 0.867,
+        "floorSeconds": 1.05
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Tôi sẽ ưu tiên vấn\" (5 words) is on screen 0.60 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Tôi sẽ ưu tiên vấn",
+        "selector": "#captions > div:nth-of-type(20) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 307.06,
+          "y": 1305.68,
+          "width": 465.86000000000007,
+          "height": 68
+        },
+        "time": 20.102,
+        "words": 5,
+        "seconds": 0.602,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"đề nghiêm trọng,\" (3 words) is on screen 0.66 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "đề nghiêm trọng,",
+        "selector": "#captions > div:nth-of-type(21) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 309.48,
+          "y": 1301.95,
+          "width": 461.03999999999996,
+          "height": 68
+        },
+        "time": 20.773,
+        "words": 3,
+        "seconds": 0.664,
+        "floorSeconds": 1.05
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"kiểm tra từng giả thuyết\" (5 words) is on screen 0.91 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "kiểm tra từng giả thuyết",
+        "selector": "#captions > div:nth-of-type(22) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 214.94,
+          "y": 1305.95,
+          "width": 650.1199999999999,
+          "height": 68
+        },
+        "time": 21.5,
+        "words": 5,
+        "seconds": 0.906,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"và đưa ra phương án\" (5 words) is on screen 0.73 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "và đưa ra phương án",
+        "selector": "#captions > div:nth-of-type(23) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 263.19,
+          "y": 1303.07,
+          "width": 553.6200000000001,
+          "height": 68
+        },
+        "time": 22.469,
+        "words": 5,
+        "seconds": 0.734,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"sửa có thể kiểm chứng\" (5 words) is on screen 1.43 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "sửa có thể kiểm chứng",
+        "selector": "#captions > div:nth-of-type(24) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 237.13,
+          "y": 1301.96,
+          "width": 605.73,
+          "height": 68
+        },
+        "time": 23.273,
+        "words": 5,
+        "seconds": 1.43,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Kết luận này dựa trên\" (5 words) is on screen 0.80 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Kết luận này dựa trên",
+        "selector": "#captions > div:nth-of-type(25) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 252.91,
+          "y": 1301.98,
+          "width": 574.18,
+          "height": 68
+        },
+        "time": 24.773,
+        "words": 5,
+        "seconds": 0.797,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"dữ liệu nào?\" (3 words) is on screen 0.77 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "dữ liệu nào?",
+        "selector": "#captions > div:nth-of-type(26) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 375.98,
+          "y": 1302.01,
+          "width": 328.03999999999996,
+          "height": 68
+        },
+        "time": 25.672,
+        "words": 3,
+        "seconds": 0.766,
+        "floorSeconds": 1.05
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Nếu chưa chạy thử,\" (4 words) is on screen 1.00 s (±0.06 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Nếu chưa chạy thử,",
+        "selector": "#captions > div:nth-of-type(27) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 280.13,
+          "y": 1304.92,
+          "width": 519.75,
+          "height": 68
+        },
+        "time": 26.5,
+        "words": 4,
+        "seconds": 1,
+        "floorSeconds": 1.275
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"tại sao lại nói đã hoạt động?\" (7 words) is on screen 1.63 s (±0.06 s), under its 1.95 s floor: hold it about 0.5 s + 0.3 s a word (2.60 s here) before it leaves or changes; see references/motion.md.",
+        "text": "tại sao lại nói đã hoạt động?",
+        "selector": "#captions > div:nth-of-type(28) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 188.55,
+          "y": 1305.91,
+          "width": 702.9000000000001,
+          "height": 62
+        },
+        "time": 27.5,
+        "words": 7,
+        "seconds": 1.625,
+        "floorSeconds": 1.95
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Không chấm điểm bằng phong\" (5 words) is on screen 0.88 s (±0.06 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Không chấm điểm bằng phong",
+        "selector": "#captions > div:nth-of-type(29) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 130.03,
+          "y": 1303.85,
+          "width": 819.94,
+          "height": 68
+        },
+        "time": 29.5,
+        "words": 5,
+        "seconds": 0.875,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"cách trả lời.\" (3 words) is on screen 0.88 s (±0.06 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "cách trả lời.",
+        "selector": "#captions > div:nth-of-type(30) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 375.19,
+          "y": 1302.69,
+          "width": 329.61000000000007,
+          "height": 68
+        },
+        "time": 30.375,
+        "words": 3,
+        "seconds": 0.875,
+        "floorSeconds": 1.05
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Chấm bằng độ chính xác,\" (5 words) is on screen 1.00 s (±0.06 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Chấm bằng độ chính xác,",
+        "selector": "#captions > div:nth-of-type(31) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 195.28,
+          "y": 1302,
+          "width": 689.4200000000001,
+          "height": 68
+        },
+        "time": 31.375,
+        "words": 5,
+        "seconds": 1,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"mức độ hoàn thành,\" (4 words) is on screen 0.88 s (±0.06 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "mức độ hoàn thành,",
+        "selector": "#captions > div:nth-of-type(32) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 270.86,
+          "y": 1305.44,
+          "width": 538.27,
+          "height": 68
+        },
+        "time": 32.375,
+        "words": 4,
+        "seconds": 0.875,
+        "floorSeconds": 1.275
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"số lỗi bỏ sót và\" (5 words) is on screen 0.50 s (±0.06 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "số lỗi bỏ sót và",
+        "selector": "#captions > div:nth-of-type(33) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 337.38,
+          "y": 1302.34,
+          "width": 405.23,
+          "height": 68
+        },
+        "time": 33.375,
+        "words": 5,
+        "seconds": 0.5,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"khả năng giải thích quyết\" (5 words) is on screen 0.88 s (±0.06 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "khả năng giải thích quyết",
+        "selector": "#captions > div:nth-of-type(34) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 197.66,
+          "y": 1302.3,
+          "width": 684.67,
+          "height": 68
+        },
+        "time": 34,
+        "words": 5,
+        "seconds": 0.875,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"biết bảo vệ câu trả\" (5 words) is on screen 0.75 s (±0.06 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "biết bảo vệ câu trả",
+        "selector": "#captions > div:nth-of-type(36) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 283.84,
+          "y": 1301.95,
+          "width": 512.3199999999999,
+          "height": 68
+        },
+        "time": 36.5,
+        "words": 5,
+        "seconds": 0.75,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"lời. Nó phải biết sửa\" (5 words) is on screen 1.13 s (±0.06 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "lời. Nó phải biết sửa",
+        "selector": "#captions > div:nth-of-type(37) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 271.02,
+          "y": 1301.95,
+          "width": 537.96,
+          "height": 68
+        },
+        "time": 37.375,
+        "words": 5,
+        "seconds": 1.125,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"câu trả lời khi có\" (5 words) is on screen 0.75 s (±0.06 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "câu trả lời khi có",
+        "selector": "#captions > div:nth-of-type(38) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 314.44,
+          "y": 1303.07,
+          "width": 451.12000000000006,
+          "height": 68
+        },
+        "time": 38.625,
+        "words": 5,
+        "seconds": 0.75,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"bằng chứng mới\" (3 words) is on screen 0.63 s (±0.06 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "bằng chứng mới",
+        "selector": "#captions > div:nth-of-type(39) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 322.98,
+          "y": 1301.97,
+          "width": 434.03999999999996,
+          "height": 68
+        },
+        "time": 39.5,
+        "words": 3,
+        "seconds": 0.625,
+        "floorSeconds": 1.05
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Nếu Gemini hoàn thành tốt\" (5 words) is on screen 1.13 s (±0.06 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Nếu Gemini hoàn thành tốt",
+        "selector": "#captions > div:nth-of-type(40) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 180.84,
+          "y": 1305.68,
+          "width": 718.32,
+          "height": 68
+        },
+        "time": 40.125,
+        "words": 5,
+        "seconds": 1.125,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"hơn, Gemini thắng vòng thực\" (5 words) is on screen 1.38 s (±0.06 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "hơn, Gemini thắng vòng thực",
+        "selector": "#captions > div:nth-of-type(41) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 159.44,
+          "y": 1305.5,
+          "width": 761.1200000000001,
+          "height": 67
+        },
+        "time": 41.25,
+        "words": 5,
+        "seconds": 1.375,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"thi. Nếu Claude phát hiện\" (5 words) is on screen 1.13 s (±0.06 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "thi. Nếu Claude phát hiện",
+        "selector": "#captions > div:nth-of-type(42) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 199.14,
+          "y": 1302.07,
+          "width": 681.72,
+          "height": 68
+        },
+        "time": 42.75,
+        "words": 5,
+        "seconds": 1.125,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"lỗi nghiêm trọng mà đối\" (5 words) is on screen 0.75 s (±0.06 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "lỗi nghiêm trọng mà đối",
+        "selector": "#captions > div:nth-of-type(43) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 222.47,
+          "y": 1302.04,
+          "width": 635.0600000000001,
+          "height": 68
+        },
+        "time": 44,
+        "words": 5,
+        "seconds": 0.75,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"thủ bỏ qua,\" (3 words) is on screen 0.50 s (±0.06 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "thủ bỏ qua,",
+        "selector": "#captions > div:nth-of-type(44) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 386.38,
+          "y": 1301.95,
+          "width": 307.25,
+          "height": 68
+        },
+        "time": 44.875,
+        "words": 3,
+        "seconds": 0.5,
+        "floorSeconds": 1.05
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Claude thắng vòng kiểm định.\" (5 words) is on screen 1.25 s (±0.06 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Claude thắng vòng kiểm định.",
+        "selector": "#captions > div:nth-of-type(45) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 159.69,
+          "y": 1302.71,
+          "width": 760.6200000000001,
+          "height": 65
+        },
+        "time": 45.5,
+        "words": 5,
+        "seconds": 1.25,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Tổng kết phải dựa trên\" (5 words) is on screen 0.63 s (±0.06 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Tổng kết phải dựa trên",
+        "selector": "#captions > div:nth-of-type(46) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 236.3,
+          "y": 1301.98,
+          "width": 607.4000000000001,
+          "height": 68
+        },
+        "time": 46.875,
+        "words": 5,
+        "seconds": 0.625,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Cuối cùng, câu hỏi không\" (5 words) is on screen 1.25 s (±0.06 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Cuối cùng, câu hỏi không",
+        "selector": "#captions > div:nth-of-type(48) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 199.25,
+          "y": 1305.62,
+          "width": 681.5,
+          "height": 68
+        },
+        "time": 48.875,
+        "words": 5,
+        "seconds": 1.25,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"phải AI nào nói thông\" (5 words) is on screen 0.88 s (±0.06 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "phải AI nào nói thông",
+        "selector": "#captions > div:nth-of-type(49) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 253.36,
+          "y": 1301.95,
+          "width": 573.28,
+          "height": 68
+        },
+        "time": 50.25,
+        "words": 5,
+        "seconds": 0.875,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"minh hơn. Mà là AI\" (5 words) is on screen 1.13 s (±0.06 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "minh hơn. Mà là AI",
+        "selector": "#captions > div:nth-of-type(50) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 294.23,
+          "y": 1301.95,
+          "width": 491.53999999999996,
+          "height": 68
+        },
+        "time": 51.25,
+        "words": 5,
+        "seconds": 1.125,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"nào tạo ra kết quả\" (5 words) is on screen 0.88 s (±0.06 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "nào tạo ra kết quả",
+        "selector": "#captions > div:nth-of-type(51) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 291.73,
+          "y": 1302.23,
+          "width": 496.53999999999996,
+          "height": 68
+        },
+        "time": 52.5,
+        "words": 5,
+        "seconds": 0.875,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"tốt hơn, ít sai hơn\" (5 words) is on screen 1.13 s (±0.06 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "tốt hơn, ít sai hơn",
+        "selector": "#captions > div:nth-of-type(52) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 303.16,
+          "y": 1301.95,
+          "width": 473.68,
+          "height": 68
+        },
+        "time": 53.5,
+        "words": 5,
+        "seconds": 1.125,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"và biết nhận sai đúng\" (5 words) is on screen 0.88 s (±0.06 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "và biết nhận sai đúng",
+        "selector": "#captions > div:nth-of-type(53) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 252.22,
+          "y": 1302,
+          "width": 575.55,
+          "height": 68
+        },
+        "time": 54.75,
+        "words": 5,
+        "seconds": 0.875,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 7.75 s (61.25–69.00 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 61.25,
+        "seconds": 7.75,
+        "floorSeconds": 3,
+        "until": 69
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 576
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

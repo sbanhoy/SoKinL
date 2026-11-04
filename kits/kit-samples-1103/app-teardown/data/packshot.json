@@ -1,0 +1,10 @@
+[
+  {
+    "id": "device-core",
+    "source": "/Users/luongthanhvanlong/.claude/skills/agentvid-motion-app-teardown-9x16/data/sample-raw-device.png",
+    "output": "public/packshot/device-core.png",
+    "cutoutMethod": "pil-corner-chroma",
+    "hasAlpha": true,
+    "processedAt": "2026-11-01T06:37:32.893Z"
+  }
+]

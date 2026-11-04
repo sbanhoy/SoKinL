@@ -1,0 +1,27 @@
+{
+  "scenes": [
+    { "id": "s01-cover", "type": "cover", "issue": "ISSUE #01", "version": "DESKTOP", "title": "Your AI video crew", "subtitle": "Right on your desktop!",
+      "at": { "version": "issue", "title": "crew", "subtitle": "desktop" } },
+    { "id": "s02-workflows", "type": "power", "title": "3 workflows",
+      "card": { "kind": "list", "items": [
+        { "text": "Short video cleanup", "at": "cleanup" },
+        { "text": "Long video → shorts", "at": "long" },
+        { "text": "News dub & sub", "at": "dub" } ] } },
+    { "id": "s03-gate", "type": "power", "title": "The gate",
+      "card": { "kind": "flow", "nodes": [
+        { "label": "Agent", "sub": "asks", "at": "asks" },
+        { "label": "AgentVid", "sub": "checks", "at": "checks" },
+        { "label": "Tools", "sub": "do the work", "at": "tools" } ] } },
+    { "id": "s04-qc", "type": "statement", "text": "QC FIRST!", "sub": "Nothing ships without QC", "at": "nothing" },
+    { "id": "s05-chat", "type": "power", "title": "Just ask",
+      "card": { "kind": "chat", "messages": [
+        { "from": "user", "text": "Cut the silences?", "at": "cut" },
+        { "from": "agent", "text": "Done! ✓", "at": "done" } ] } },
+    { "id": "s06-keys", "type": "power", "title": "Your keys",
+      "card": { "kind": "stamp", "title": "Your control", "lines": [
+        { "text": "Your model key", "at": "keys" },
+        { "text": "Your files", "at": "files" },
+        { "text": "Resumes after restart", "at": "jobs" } ], "stamp": "YOURS!", "at": "pick" } },
+    { "id": "s07-outro", "type": "outro", "line": "Coming soon", "continued": "To be continued…", "at": { "line": "coming" } }
+  ]
+}

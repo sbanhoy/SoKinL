@@ -1,0 +1,98 @@
+{
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "type": "hook",
+      "bg": "assets/media/mit-mui-chin-full.jpg",
+      "lines": [
+        {
+          "text": "Chọn mít Thái ngon,",
+          "at": "chọn"
+        },
+        {
+          "text": "nhớ ngay *3 dấu hiệu*",
+          "at": "nhớ"
+        }
+      ],
+      "sub": {
+        "text": "3 mẹo nhà vườn",
+        "at": "ba"
+      }
+    },
+    {
+      "id": "s02-gai",
+      "type": "photo",
+      "no": 1,
+      "photos": [
+        {
+          "src": "assets/media/mit-gai-no-full.jpg",
+          "pan": "left"
+        }
+      ],
+      "tag": {
+        "text": "Gai nở to đều",
+        "at": "thứ"
+      },
+      "notes": [
+        {
+          "text": "Gai nở to, đầu gai tù",
+          "at": "nở"
+        },
+        {
+          "text": "Khoảng cách gai giãn rộng",
+          "at": "khoảng"
+        }
+      ]
+    },
+    {
+      "id": "s03-cuong",
+      "type": "photo",
+      "no": 2,
+      "photos": [
+        {
+          "src": "assets/media/mit-cuong-nhua-full.jpg",
+          "pan": "right"
+        }
+      ],
+      "tag": {
+        "text": "Cuống còn tươi",
+        "at": "cuống"
+      },
+      "notes": [
+        {
+          "text": "Cuống xanh tươi tự nhiên",
+          "at": "tươi"
+        },
+        {
+          "text": "Bấm nhẹ thấy ứa mủ trắng",
+          "at": "bấm"
+        }
+      ]
+    },
+    {
+      "id": "s04-vai",
+      "type": "photo",
+      "no": 3,
+      "photos": [
+        {
+          "src": "assets/media/mit-vai-tron-full.jpg",
+          "pan": "up"
+        }
+      ],
+      "tag": {
+        "text": "Vai tròn đầy",
+        "at": "vai"
+      },
+      "notes": [
+        {
+          "text": "Vai tròn, không eo lõm",
+          "at": "tròn"
+        },
+        {
+          "text": "Cầm chắc, nặng trịch tay",
+          "at": "cầm"
+        }
+      ]
+    }
+  ]
+}

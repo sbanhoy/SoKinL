@@ -1,0 +1,29 @@
+{
+  "format": "hypit.result-value@1",
+  "value": {
+    "audio": {
+      "artifact": null
+    },
+    "frameDomain": {
+      "frameCount": 2580,
+      "frameRate": {
+        "denominator": 1,
+        "numerator": 30
+      }
+    }
+  },
+  "resources": [
+    {
+      "at": [
+        "audio",
+        "artifact"
+      ],
+      "file": {
+        "kind": "build-file",
+        "path": "files/file-0001.wav",
+        "size": 16512078,
+        "mediaType": "audio/wav"
+      }
+    }
+  ]
+}

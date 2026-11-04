@@ -1,0 +1,169 @@
+{
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "type": "hook",
+      "bg": "assets/media/img-6158-full.jpg",
+      "lines": [
+        {
+          "text": "Mùa se lạnh,",
+          "at": "mùa"
+        },
+        {
+          "text": "tặng gì cho *người thương?*",
+          "at": "tặng"
+        }
+      ],
+      "sub": {
+        "text": "Chanh vàng ngâm mật ong rừng",
+        "at": "một"
+      }
+    },
+    {
+      "id": "s02-intro",
+      "type": "label",
+      "bg": "assets/media/clip-last.jpg",
+      "top": "Chanh vàng ngâm",
+      "title": "Mật ong rừng",
+      "bottom": "& gừng sẻ",
+      "stamp": "LÀM TAY",
+      "at": {
+        "label": "chanh",
+        "stamp": "làm"
+      }
+    },
+    {
+      "id": "s03-chanh",
+      "type": "photo",
+      "no": 1,
+      "photos": [
+        {
+          "src": "assets/media/img-6155-full.jpg",
+          "pan": "left"
+        }
+      ],
+      "tag": {
+        "text": "Chanh vàng",
+        "at": "chanh"
+      },
+      "notes": [
+        {
+          "text": "Hái tại vườn",
+          "at": "hái"
+        },
+        {
+          "text": "Vỏ thơm · tép mọng",
+          "at": "vỏ"
+        }
+      ]
+    },
+    {
+      "id": "s04-mat-ong",
+      "type": "photo",
+      "no": 2,
+      "photos": [
+        {
+          "src": "assets/media/img-6156-full.jpg",
+          "pan": "right"
+        },
+        {
+          "src": "assets/media/img-6157-full.jpg",
+          "pan": "up",
+          "at": "ngọt"
+        }
+      ],
+      "tag": {
+        "text": "Mật ong rừng",
+        "at": "mật"
+      },
+      "notes": [
+        {
+          "text": "Rừng tự nhiên",
+          "at": "khai"
+        },
+        {
+          "text": "Ngọt đượm",
+          "at": "ngọt"
+        }
+      ]
+    },
+    {
+      "id": "s05-gung",
+      "type": "illus",
+      "no": 3,
+      "src": "assets/media/illus-ginger.png",
+      "caption": "ảnh minh hoạ",
+      "tag": {
+        "text": "Gừng sẻ",
+        "at": "gừng"
+      },
+      "notes": [
+        {
+          "text": "Vườn nhà",
+          "at": "vườn"
+        },
+        {
+          "text": "Cay nồng, ấm áp",
+          "at": "cay"
+        }
+      ]
+    },
+    {
+      "id": "s06-cach-dung",
+      "type": "howto",
+      "title": "Cách dùng",
+      "src": "assets/media/illus-cup.png",
+      "caption": "ảnh minh hoạ",
+      "steps": [
+        {
+          "n": "1–2",
+          "text": "thìa chanh",
+          "at": "một"
+        },
+        {
+          "n": "+",
+          "text": "nước ấm",
+          "at": "cốc"
+        },
+        {
+          "n": "~",
+          "text": "sớm mai",
+          "at": "cổ"
+        }
+      ]
+    },
+    {
+      "id": "s07-bao-quan",
+      "type": "tips",
+      "title": "Bảo quản",
+      "photo": "assets/media/clip-last.jpg",
+      "card": {
+        "kind": "checklist",
+        "items": [
+          {
+            "text": "Thìa khô, sạch",
+            "at": "thìa"
+          },
+          {
+            "text": "Mở nắp: ngăn mát",
+            "at": "mở"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s08-offer",
+      "type": "offer",
+      "bg": "assets/media/img-6158-full.jpg",
+      "price": 450,
+      "unit": "K",
+      "per": "hũ một lít",
+      "stamp": "ĐẶC SẢN NHÀ VƯỜN",
+      "cta": "Nhắn đặt hũ làm quà",
+      "at": {
+        "price": "bốn",
+        "cta": "nhắn"
+      }
+    }
+  ]
+}

@@ -1,0 +1,348 @@
+{
+ "version": 1,
+ "tools": [
+  {
+   "name": "audio-extract",
+   "description": "Tách track audio mono 22 kHz từ video/file bất kỳ (ffmpeg), phục vụ phân tích nhịp.",
+   "lane": "audio",
+   "cost": 0,
+   "inputs": {
+    "src": {
+     "type": "string",
+     "required": true,
+     "desc": "file video hoặc audio"
+    },
+    "out": {
+     "type": "string",
+     "required": true,
+     "desc": "file wav đích"
+    }
+   },
+   "outputs": {
+    "out": {
+     "type": "string"
+    }
+   },
+   "run": {
+    "cmd": [
+     "ffmpeg",
+     "-v",
+     "error",
+     "-y",
+     "-i",
+     "{src}",
+     "-ac",
+     "1",
+     "-ar",
+     "22050",
+     "{out}"
+    ]
+   },
+   "accept": "file wav tồn tại và > 0 byte"
+  },
+  {
+   "name": "beatcut",
+   "description": "Dò BPM + nhịp, sinh điểm cắt video bám beat; xuất JSON và/hoặc script ffmpeg cắt clip.",
+   "lane": "audio",
+   "cost": 0,
+   "inputs": {
+    "audio": {
+     "type": "string",
+     "required": true,
+     "desc": "file audio/video"
+    },
+    "min_cut": {
+     "type": "number",
+     "default": 1.2,
+     "desc": "khoảng cách tối thiểu giữa 2 cut (giây)"
+    },
+    "bpm": {
+     "type": "number",
+     "desc": "ép BPM nếu tự dò sai (half-time)"
+    },
+    "fps": {
+     "type": "number",
+     "default": 0,
+     "desc": "0 = giữ ms; >0 = snap lưới frame"
+    },
+    "emit_ffmpeg": {
+     "type": "string",
+     "desc": "đường dẫn script cắt clip"
+    }
+   },
+   "outputs": {
+    "bpm": {
+     "type": "number"
+    },
+    "cuts_count": {
+     "type": "number"
+    },
+    "cuts": {
+     "type": "array"
+    }
+   },
+   "run": {
+    "cmd": [
+     "python3",
+     "tools/beat-sync/beatcut.py",
+     "{audio}",
+     "--min-cut",
+     "{min_cut}",
+     "--fps",
+     "{fps}"
+    ],
+    "json": true
+   },
+   "accept": "cuts_count >= 4 và bpm trong 55..200"
+  },
+  {
+   "name": "loudnorm",
+   "description": "Chuẩn hoá độ to về -14 LUFS (mức chuẩn cho TikTok/Reels/Shorts).",
+   "lane": "audio",
+   "cost": 0,
+   "inputs": {
+    "src": {
+     "type": "string",
+     "required": true
+    },
+    "out": {
+     "type": "string",
+     "required": true
+    },
+    "i": {
+     "type": "number",
+     "default": -14
+    }
+   },
+   "outputs": {
+    "out": {
+     "type": "string"
+    }
+   },
+   "run": {
+    "cmd": [
+     "ffmpeg",
+     "-v",
+     "error",
+     "-y",
+     "-i",
+     "{src}",
+     "-af",
+     "loudnorm=I={i}:TP=-1.5:LRA=11",
+     "-c:v",
+     "copy",
+     "{out}"
+    ]
+   },
+   "accept": "out tồn tại"
+  },
+  {
+   "name": "concat",
+   "description": "Ghép nhiều clip cùng codec thành 1 master bằng concat demuxer (không re-encode).",
+   "lane": "video",
+   "cost": 0,
+   "inputs": {
+    "list": {
+     "type": "string",
+     "required": true,
+     "desc": "file danh sách clip (concat format)"
+    },
+    "out": {
+     "type": "string",
+     "required": true
+    }
+   },
+   "outputs": {
+    "out": {
+     "type": "string"
+    }
+   },
+   "run": {
+    "cmd": [
+     "ffmpeg",
+     "-v",
+     "error",
+     "-y",
+     "-f",
+     "concat",
+     "-safe",
+     "0",
+     "-i",
+     "{list}",
+     "-c",
+     "copy",
+     "{out}"
+    ]
+   },
+   "accept": "out tồn tại"
+  },
+  {
+   "name": "poster",
+   "description": "Lấy 1 frame làm poster/thumbnail tại mốc thời gian chỉ định.",
+   "lane": "video",
+   "cost": 0,
+   "inputs": {
+    "src": {
+     "type": "string",
+     "required": true
+    },
+    "out": {
+     "type": "string",
+     "required": true
+    },
+    "at": {
+     "type": "number",
+     "default": 1.0
+    }
+   },
+   "outputs": {
+    "out": {
+     "type": "string"
+    }
+   },
+   "run": {
+    "cmd": [
+     "ffmpeg",
+     "-v",
+     "error",
+     "-y",
+     "-ss",
+     "{at}",
+     "-i",
+     "{src}",
+     "-frames:v",
+     "1",
+     "-q:v",
+     "3",
+     "{out}"
+    ]
+   },
+   "accept": "out tồn tại"
+  },
+  {
+   "name": "probe",
+   "description": "Đọc thông số file (duration, resolution, fps, codec) bằng ffprobe → JSON.",
+   "lane": "meta",
+   "cost": 0,
+   "inputs": {
+    "src": {
+     "type": "string",
+     "required": true
+    }
+   },
+   "outputs": {
+    "duration": {
+     "type": "number"
+    },
+    "width": {
+     "type": "number"
+    },
+    "height": {
+     "type": "number"
+    }
+   },
+   "run": {
+    "cmd": [
+     "ffprobe",
+     "-v",
+     "error",
+     "-print_format",
+     "json",
+     "-show_format",
+     "-show_streams",
+     "{src}"
+    ],
+    "json": true
+   },
+   "accept": "có streams"
+  },
+  {
+   "name": "hypit-render",
+   "description": "Dựng video MP4 từ SRT/words + plan.json + audio bằng Hypit engine (0đ, không phụ thuộc cloud).",
+   "lane": "video",
+   "cost": 0,
+   "inputs": {
+    "srt": {
+     "type": "string",
+     "desc": "file phụ đề SRT"
+    },
+    "words": {
+     "type": "string",
+     "desc": "file timing từng từ JSON (tuỳ chọn thay srt)"
+    },
+    "plan": {
+     "type": "string",
+     "required": true,
+     "desc": "file timeline plan.json"
+    },
+    "audio": {
+     "type": "string",
+     "required": true,
+     "desc": "file audio nền/voice"
+    },
+    "out": {
+     "type": "string",
+     "required": true,
+     "desc": "file video MP4 đích"
+    }
+   },
+   "outputs": {
+    "out": {
+     "type": "string"
+    },
+    "video": {
+     "type": "string"
+    }
+   },
+   "run": {
+    "cmd": [
+     "bash",
+     "tools/hypit-render/render.sh",
+     "--srt",
+     "{srt}",
+     "--plan",
+     "{plan}",
+     "--audio",
+     "{audio}",
+     "--out",
+     "{out}"
+    ]
+   },
+   "accept": "out tồn tại và > 0 byte"
+  },
+  {
+   "name": "map-video",
+   "description": "Dựng video bản đồ tuyến 9:16 (720x1280, 30fps) từ danh sách ga/điểm dừng: bản đồ tối không nhãn, tuyến neon vẽ dần, nhãn ga, HUD GA/KM/PHÚT, hook ảnh AI + disclosure, QC loudness/black.",
+   "lane": "video",
+   "cost": 0,
+   "inputs": {
+    "config": {
+     "type": "string",
+     "required": true,
+     "desc": "project JSON (xem tools/map-video/README.md)"
+    },
+    "audio": {
+     "type": "string",
+     "required": false,
+     "desc": "nhạc/tiếng nền, mặc định không tiếng"
+    }
+   },
+   "outputs": {
+    "out": {
+     "type": "string"
+    }
+   },
+   "run": {
+    "cmd": [
+     "node",
+     "tools/map-video/build.mjs",
+     "--config",
+     "{config}",
+     "--audio",
+     "{audio}"
+    ]
+   },
+   "accept": "out/map-video/<id>/qc.json có durationOk=true và loudOk=true"
+  }
+ ]
+}

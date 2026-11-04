@@ -1,0 +1,54 @@
+{
+ "query": "human brain modern anatomy",
+ "at": "2026-10-27T06:10:05.921Z",
+ "candidates": [
+  {
+   "title": "File:Vesalius 606c.png",
+   "mime": "image/png",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Vesalius_606c.png",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Vesalius_606c.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Vesalius_606c.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbWidth": 1600,
+   "thumbHeight": 1854,
+   "width": 718,
+   "height": 832,
+   "license": "Public domain",
+   "licenseUrl": "https://en.wikipedia.org/wiki/Public_domain",
+   "artist": "Unknown (Wikimedia Commons)",
+   "credit": "",
+   "_rank": 0
+  },
+  {
+   "title": "File:Gyrus cinguli.png",
+   "mime": "image/png",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Gyrus_cinguli.png",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Gyrus_cinguli.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Gyrus_cinguli.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbWidth": 1600,
+   "thumbHeight": 934,
+   "width": 800,
+   "height": 467,
+   "license": "Public domain",
+   "licenseUrl": "https://en.wikipedia.org/wiki/Public_domain",
+   "artist": "Gray727_cingulate_gyrus.png : Brodmann, Mysid. Colured by was_a_bee. Gray727.svg : Mysid derivative work: Boskoop ( talk )",
+   "credit": "Gray727_cingulate_gyrus.png Gray727.svg",
+   "_rank": 1
+  },
+  {
+   "title": "File:طاقة إنسان.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:%D8%B7%D8%A7%D9%82%D8%A9_%D8%A5%D9%86%D8%B3%D8%A7%D9%86.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/f/f0/%D8%B7%D8%A7%D9%82%D8%A9_%D8%A5%D9%86%D8%B3%D8%A7%D9%86.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/%D8%B7%D8%A7%D9%82%D8%A9_%D8%A5%D9%86%D8%B3%D8%A7%D9%86.jpg/1920px-%D8%B7%D8%A7%D9%82%D8%A9_%D8%A5%D9%86%D8%B3%D8%A7%D9%86.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbWidth": 1600,
+   "thumbHeight": 1833,
+   "width": 3000,
+   "height": 3437,
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "artist": "الشيماء 26",
+   "credit": "Own work",
+   "_rank": 2
+  }
+ ]
+}

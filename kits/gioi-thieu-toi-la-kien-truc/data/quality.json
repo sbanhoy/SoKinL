@@ -1,0 +1,6 @@
+{
+  "mode": "kit-template",
+  "selected_kit": "profile-intro",
+  "reason": "Chọn kit thủ công: Profile intro",
+  "note": "Kit Profile intro: khung project đã tạo (Chọn kit thủ công: Profile intro). Viết data/profile.json + data/facts.md trước khi bấm Build."
+}

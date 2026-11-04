@@ -1,0 +1,21 @@
+{
+  "faceoff": [
+    { "id": "face-hook", "text": "5G và 6G khác nhau ở đâu? Có cần chờ 6G không?" },
+    { "id": "face-5g", "text": "5G là thế hệ mạng đang được triển khai và dùng ngay trên điện thoại hiện có." },
+    { "id": "face-6g", "text": "6G, tên chính thức là IMT-2030, là thế hệ kế tiếp đang được ITU định nghĩa." },
+    { "id": "face-crit-intro", "text": "Ba tiêu chí đáng so." },
+    { "id": "face-crit-1", "text": "Một, trạng thái: 5G đang dùng, 6G còn đang chuẩn hoá." },
+    { "id": "face-crit-2", "text": "Hai, tốc độ đỉnh: 5G đạt 20 gigabit mỗi giây theo yêu cầu IMT-2020. 6G chưa có con số chốt." },
+    { "id": "face-crit-3", "text": "Ba, ứng dụng: 5G có ba nhóm quen thuộc; 6G thêm những nhóm mới như AI và cảm biến tích hợp." },
+    { "id": "face-insight", "text": "Vậy 6G chưa phải để chọn hôm nay. Là để chuẩn bị." },
+    { "id": "face-cta", "text": "Lưu lại khi cần quyết định." }
+  ],
+  "myth": [
+    { "id": "myth-1", "text": "Hiểu lầm: 6G sẽ thay 5G ngay khi ra mắt." },
+    { "id": "myth-fact-1", "text": "Sự thật: 3GPP dự kiến chốt chuẩn kỹ thuật 6G vào tháng 12 năm 2028." },
+    { "id": "myth-2", "text": "Hiểu lầm: 6G chỉ là 5G nhanh hơn." },
+    { "id": "myth-fact-2", "text": "Sự thật: IMT-2030 có sáu nhóm ứng dụng mới, gồm AI và cảm biến tích hợp." },
+    { "id": "myth-cta", "text": "Hiểu đúng trước khi chờ 6G." }
+  ],
+  "voice": "Hải Đăng"
+}

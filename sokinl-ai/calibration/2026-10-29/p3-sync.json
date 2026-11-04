@@ -1,0 +1,115 @@
+{
+  "projectDir": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/sokinl-ai/calibration/2026-10-29/p3-audio",
+  "syncRes": {
+    "ok": true,
+    "audioDurations": {
+      "s01": 2.8,
+      "s02": 4.08,
+      "s03": 3.28,
+      "s04": 3.76
+    },
+    "totalAudioDuration": 13.92,
+    "updatedTimeline": false,
+    "updatedStoryboard": true
+  },
+  "timelineDurationBefore": null,
+  "timeline": {
+    "duration": 54,
+    "anchors": {
+      "s01": {},
+      "s02": {},
+      "s03": {},
+      "s04": {}
+    }
+  },
+  "rows": [
+    {
+      "scene_id": "s01",
+      "words": 11,
+      "wav": "s01.wav",
+      "wavDurationSec": 2.8,
+      "headerDurationSec": 2.8,
+      "audioDuration": 2.8,
+      "sceneDuration": 3.3,
+      "storyboardDuration": 3.3,
+      "charsPerSec": 16.43,
+      "wordsPerSec": 3.93
+    },
+    {
+      "scene_id": "s02",
+      "words": 12,
+      "wav": "s02.wav",
+      "wavDurationSec": 4.08,
+      "headerDurationSec": 4.08,
+      "audioDuration": 4.08,
+      "sceneDuration": 4.58,
+      "storyboardDuration": 4.58,
+      "charsPerSec": 13.48,
+      "wordsPerSec": 2.94
+    },
+    {
+      "scene_id": "s03",
+      "words": 12,
+      "wav": "s03.wav",
+      "wavDurationSec": 3.28,
+      "headerDurationSec": 3.28,
+      "audioDuration": 3.28,
+      "sceneDuration": 3.78,
+      "storyboardDuration": 3.78,
+      "charsPerSec": 15.85,
+      "wordsPerSec": 3.66
+    },
+    {
+      "scene_id": "s04",
+      "words": 12,
+      "wav": "s04.wav",
+      "wavDurationSec": 3.76,
+      "headerDurationSec": 3.76,
+      "audioDuration": 3.76,
+      "sceneDuration": 4.26,
+      "storyboardDuration": 4.26,
+      "charsPerSec": 12.23,
+      "wordsPerSec": 3.19
+    }
+  ],
+  "storyboardBefore": [
+    {
+      "id": "s01",
+      "duration": null
+    },
+    {
+      "id": "s02",
+      "duration": null
+    },
+    {
+      "id": "s03",
+      "duration": null
+    },
+    {
+      "id": "s04",
+      "duration": null
+    }
+  ],
+  "storyboardAfter": [
+    {
+      "id": "s01",
+      "duration": 3.3,
+      "audioDuration": 2.8
+    },
+    {
+      "id": "s02",
+      "duration": 4.58,
+      "audioDuration": 4.08
+    },
+    {
+      "id": "s03",
+      "duration": 3.78,
+      "audioDuration": 3.28
+    },
+    {
+      "id": "s04",
+      "duration": 4.26,
+      "audioDuration": 3.76
+    }
+  ]
+}

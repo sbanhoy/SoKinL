@@ -1,0 +1,100 @@
+{
+  "skill_name": "agentvid-motion-profile-intro-16x9",
+  "title": "Profile intro showreel (16:9, music only)",
+  "aspect": "landscape-16x9",
+  "defaultLanguage": "vi",
+  "narration": "none",
+  "brand": {
+    "name": "Profile",
+    "slug": "profile-intro",
+    "signature": "",
+    "hudLabel": "PROFILE",
+    "outroLine": "",
+    "url": ""
+  },
+  "fonts": [
+    {
+      "family": "Lora",
+      "weights": [
+        500,
+        700
+      ]
+    },
+    {
+      "family": "Lora",
+      "weights": [
+        500,
+        700
+      ],
+      "italic": true
+    },
+    {
+      "family": "Be Vietnam Pro",
+      "weights": [
+        300,
+        500,
+        800,
+        900
+      ]
+    },
+    {
+      "family": "JetBrains Mono",
+      "weights": [
+        400,
+        700
+      ]
+    }
+  ],
+  "render": {
+    "blackPictureThreshold": 0.995
+  },
+  "styleTokens": {
+    "--bg": "palette.bg",
+    "--surface": "palette.surface",
+    "--fg": "palette.ink",
+    "--accent": "palette.accent",
+    "--accent-hi": "palette.accent2",
+    "--mute": "palette.mute",
+    "--on-accent": "palette.onAccent",
+    "--serif": "fonts.display",
+    "--sans": "fonts.body",
+    "--mono": "fonts.mono"
+  },
+  "styleTones": [
+    "dark",
+    "light"
+  ],
+  "defaultStyle": "showreel-ink",
+  "buildStyles": [
+    "showreel-ink",
+    "linen-editorial",
+    "swiss-grid",
+    "sage-ink-press"
+  ],
+  "review": {
+    "brandBlocklist": [
+      "Facebook",
+      "TikTok",
+      "Zalo",
+      "Shopee",
+      "Lazada"
+    ],
+    "risks": [
+      {
+        "pattern": "(?<!\\w)(?:hàng đầu|số 1|số một|top \\d+|giải thưởng|chuyên gia số|leading|award|top \\d+)(?!\\w)",
+        "note": "a claim about the person or company (ranking, award): needs proof the owner confirmed"
+      },
+      {
+        "pattern": "(?<!\\w)(?:giảm \\d+ ?%|miễn phí|free|bảo đảm|đảm bảo|guarantee|money-back|hoàn tiền)(?!\\w)",
+        "note": "an offer or guarantee: it must match the real terms and the date"
+      }
+    ],
+    "checklist": [
+      "Name, title, years, clients and awards were confirmed by the owner of the profile.",
+      "Logos shown belong to the owner or have permission."
+    ]
+  },
+  "aspects": [
+    "portrait-9x16"
+  ]
+}

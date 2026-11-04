@@ -1,0 +1,53 @@
+{
+ "clips": [
+  {
+   "id": "hook",
+   "start": 0.0,
+   "label": "MỞ ĐẦU + TITLE (0:00-0:24)"
+  },
+  {
+   "id": "ch1",
+   "start": 49.0,
+   "label": "CHƯƠNG 1 — ĐỨNG DẬY (0:49-1:13)"
+  },
+  {
+   "id": "ch2",
+   "start": 119.0,
+   "label": "CHƯƠNG 2 — BÀN TAY VÀ HÒN ĐÁ (1:59-2:23)"
+  },
+  {
+   "id": "ch3",
+   "start": 190.0,
+   "label": "CHƯƠNG 3 — LỬA (3:10-3:34)"
+  },
+  {
+   "id": "ch4",
+   "start": 265.0,
+   "label": "CHƯƠNG 4 — NGƯỜI ANH EM KHÁC LOÀI (4:25-4:49)"
+  },
+  {
+   "id": "ch5",
+   "start": 347.0,
+   "label": "CHƯƠNG 5 — TRÍ TƯỞNG TƯỢNG (5:47-6:11)"
+  },
+  {
+   "id": "ch6",
+   "start": 421.0,
+   "label": "CHƯƠNG 6 — ĐI KHẮP HÀNH TINH (7:01-7:25)"
+  },
+  {
+   "id": "ch7",
+   "start": 494.0,
+   "label": "CHƯƠNG 7 — CHÚNG TA (8:14-8:38)"
+  },
+  {
+   "id": "outro",
+   "start": 556.0,
+   "label": "KẾT PHIM (9:16-9:40)"
+  }
+ ],
+ "inputs": {
+  "transcript": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/human-evolution-10min/out/captions.srt",
+  "visual": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/human-evolution-10min/out/contact-sheet.jpg"
+ }
+}

@@ -1,0 +1,339 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "[storyboard] s01: word \"undefined\" not spoken; using fallback",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "17",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "",
+        "line": 214
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 3,
+    "findings": [
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 6.611,
+        "selector": "div.jl-top",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 292.7,
+          "top": 618,
+          "right": 687.28,
+          "bottom": 690,
+          "width": 394.58,
+          "height": 72
+        },
+        "containerSelector": "#sc-s03",
+        "text": "NGUYÊN CHẤT",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 292.7,
+          "y": 618,
+          "width": 394.58,
+          "height": 72
+        },
+        "firstSeen": 6.611,
+        "lastSeen": 6.611,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.611
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 6.611,
+        "selector": "div.jl-title",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 180.19,
+          "top": 696.89,
+          "right": 799.8,
+          "bottom": 970.48,
+          "width": 619.61,
+          "height": 273.59
+        },
+        "containerSelector": "#sc-s03",
+        "text": "Cùi dày giòn rụm",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 180.19,
+          "y": 696.89,
+          "width": 619.61,
+          "height": 273.59
+        },
+        "firstSeen": 6.611,
+        "lastSeen": 6.611,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.611
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 6.611,
+        "selector": "div.stamp.rv > span:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 709.31,
+          "top": 1117.2,
+          "right": 830.67,
+          "bottom": 1201,
+          "width": 121.36,
+          "height": 83.8
+        },
+        "containerSelector": "#sc-s03",
+        "text": "CHỌN LỌC",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 709.31,
+          "y": 1117.2,
+          "width": 121.36,
+          "height": 83.8
+        },
+        "firstSeen": 6.611,
+        "lastSeen": 6.611,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.611
+        ]
+      }
+    ],
+    "duration": 17,
+    "samples": [
+      0.944,
+      2.833,
+      4.722,
+      6.611,
+      8.5,
+      10.389,
+      12.278,
+      14.167,
+      16.056
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 3,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      0.944,
+      4.722,
+      8.5,
+      12.278,
+      16.056
+    ],
+    "checked": 21,
+    "passed": 21
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 6,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Mua chôm chôm hay gặp\" (5 words) is on screen 0.93 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Mua chôm chôm hay gặp",
+        "selector": "#captions > div:nth-of-type(1) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 255.73,
+          "y": 1409.58,
+          "width": 568.52,
+          "height": 58
+        },
+        "time": 0.039,
+        "words": 5,
+        "seconds": 0.93,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"quả sâu đầu,\" (3 words) is on screen 0.77 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "quả sâu đầu,",
+        "selector": "#captions > div:nth-of-type(2) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 392.88,
+          "y": 1413.45,
+          "width": 294.23,
+          "height": 58
+        },
+        "time": 1,
+        "words": 3,
+        "seconds": 0.773,
+        "floorSeconds": 1.05
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Chôm chôm Long Khánh cùi\" (5 words) is on screen 0.96 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Chôm chôm Long Khánh cùi",
+        "selector": "#captions > div:nth-of-type(4) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 223.48,
+          "y": 1409.2,
+          "width": 633.02,
+          "height": 58
+        },
+        "time": 3.141,
+        "words": 5,
+        "seconds": 0.961,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Tươi ngon tận vườn,\" (4 words) is on screen 0.96 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Tươi ngon tận vườn,",
+        "selector": "#captions > div:nth-of-type(6) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 315.64,
+          "y": 1409.2,
+          "width": 448.70000000000005,
+          "height": 58
+        },
+        "time": 6.141,
+        "words": 4,
+        "seconds": 0.961,
+        "floorSeconds": 1.275
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"giá chuẩn bốn mươi lăm\" (5 words) is on screen 0.80 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "giá chuẩn bốn mươi lăm",
+        "selector": "#captions > div:nth-of-type(7) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 269.55,
+          "y": 1412.15,
+          "width": 540.9000000000001,
+          "height": 58
+        },
+        "time": 7.234,
+        "words": 5,
+        "seconds": 0.805,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Nhắn nhắn tin đặt ngay\" (5 words) is on screen 1.00 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Nhắn nhắn tin đặt ngay",
+        "selector": "#captions > div:nth-of-type(9) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 275.73,
+          "y": 1409.2,
+          "width": 528.54,
+          "height": 58
+        },
+        "time": 9.641,
+        "words": 5,
+        "seconds": 1,
+        "floorSeconds": 1.5
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 136
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

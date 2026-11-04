@@ -1,0 +1,387 @@
+{
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "totalSeconds": 600.0,
+  "totalFrames": 18000,
+  "generatedAt": "2026-10-27T13:34:23+0700",
+  "segments": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "number": 0,
+      "title": "Lời mở",
+      "startFrame": 0,
+      "durationFrames": 470,
+      "audioFile": "assets/audio/voice/intro.wav",
+      "audioStartSec": 0.0,
+      "audioDurationSec": 14.053,
+      "cardFrames": 0,
+      "leadFrames": 30,
+      "tailFrames": 18
+    },
+    {
+      "id": "title",
+      "kind": "title",
+      "number": null,
+      "title": "(title sequence)",
+      "startFrame": 470,
+      "durationFrames": 840,
+      "audioFile": null,
+      "audioStartSec": null,
+      "audioDurationSec": null,
+      "cardFrames": 0,
+      "leadFrames": 0,
+      "tailFrames": 840
+    },
+    {
+      "id": "ch1",
+      "kind": "chapter",
+      "number": 1,
+      "title": "ĐỨNG DẬY",
+      "startFrame": 1310,
+      "durationFrames": 2099,
+      "audioFile": "assets/audio/voice/ch1.wav",
+      "audioStartSec": 14.053,
+      "audioDurationSec": 67.973,
+      "cardFrames": 42,
+      "leadFrames": 0,
+      "tailFrames": 18
+    },
+    {
+      "id": "ch2",
+      "kind": "chapter",
+      "number": 2,
+      "title": "BÀN TAY VÀ HÒN ĐÁ",
+      "startFrame": 3409,
+      "durationFrames": 2144,
+      "audioFile": "assets/audio/voice/ch2.wav",
+      "audioStartSec": 82.026,
+      "audioDurationSec": 69.453,
+      "cardFrames": 42,
+      "leadFrames": 0,
+      "tailFrames": 18
+    },
+    {
+      "id": "ch3",
+      "kind": "chapter",
+      "number": 3,
+      "title": "LỬA",
+      "startFrame": 5553,
+      "durationFrames": 2249,
+      "audioFile": "assets/audio/voice/ch3.wav",
+      "audioStartSec": 151.479,
+      "audioDurationSec": 72.97,
+      "cardFrames": 42,
+      "leadFrames": 0,
+      "tailFrames": 18
+    },
+    {
+      "id": "ch4",
+      "kind": "chapter",
+      "number": 4,
+      "title": "NGƯỜI ANH EM KHÁC LOÀI",
+      "startFrame": 7802,
+      "durationFrames": 2448,
+      "audioFile": "assets/audio/voice/ch4.wav",
+      "audioStartSec": 224.449,
+      "audioDurationSec": 79.608,
+      "cardFrames": 42,
+      "leadFrames": 0,
+      "tailFrames": 18
+    },
+    {
+      "id": "ch5",
+      "kind": "chapter",
+      "number": 5,
+      "title": "TRÍ TƯỞNG TƯỢNG",
+      "startFrame": 10250,
+      "durationFrames": 2210,
+      "audioFile": "assets/audio/voice/ch5.wav",
+      "audioStartSec": 304.057,
+      "audioDurationSec": 71.659,
+      "cardFrames": 42,
+      "leadFrames": 0,
+      "tailFrames": 18
+    },
+    {
+      "id": "ch6",
+      "kind": "chapter",
+      "number": 6,
+      "title": "ĐI KHẮP HÀNH TINH",
+      "startFrame": 12460,
+      "durationFrames": 2192,
+      "audioFile": "assets/audio/voice/ch6.wav",
+      "audioStartSec": 375.716,
+      "audioDurationSec": 71.065,
+      "cardFrames": 42,
+      "leadFrames": 0,
+      "tailFrames": 18
+    },
+    {
+      "id": "ch7",
+      "kind": "chapter",
+      "number": 7,
+      "title": "CHÚNG TA",
+      "startFrame": 14652,
+      "durationFrames": 2026,
+      "audioFile": "assets/audio/voice/ch7.wav",
+      "audioStartSec": 446.781,
+      "audioDurationSec": 65.529,
+      "cardFrames": 42,
+      "leadFrames": 0,
+      "tailFrames": 18
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "number": null,
+      "title": "Kết",
+      "startFrame": 16678,
+      "durationFrames": 461,
+      "audioFile": "assets/audio/voice/outro.wav",
+      "audioStartSec": 512.31,
+      "audioDurationSec": 14.76,
+      "cardFrames": 0,
+      "leadFrames": 0,
+      "tailFrames": 18
+    },
+    {
+      "id": "credits",
+      "kind": "credits",
+      "number": null,
+      "title": "Credit",
+      "startFrame": 17139,
+      "durationFrames": 861,
+      "audioFile": null,
+      "audioStartSec": null,
+      "audioDurationSec": null,
+      "cardFrames": 0,
+      "leadFrames": 0,
+      "tailFrames": 861
+    }
+  ],
+  "music": {
+    "file": "assets/audio/music/bgm.wav",
+    "fadeInSec": 3,
+    "fadeOutSec": 5
+  },
+  "sfx": [
+    {
+      "file": "assets/audio/sfx/shimmer.wav",
+      "atSec": 0.7,
+      "gainDb": -21.0,
+      "kind": "shimmer"
+    },
+    {
+      "file": "assets/audio/sfx/whoosh.wav",
+      "atSec": 15.117,
+      "gainDb": -17.0,
+      "kind": "whoosh"
+    },
+    {
+      "file": "assets/audio/sfx/boom.wav",
+      "atSec": 16.067,
+      "gainDb": -13.0,
+      "kind": "boom"
+    },
+    {
+      "file": "assets/audio/sfx/shimmer.wav",
+      "atSec": 21.667,
+      "gainDb": -22.0,
+      "kind": "shimmer"
+    },
+    {
+      "file": "assets/audio/sfx/riser.wav",
+      "atSec": 41.167,
+      "gainDb": -17.0,
+      "kind": "riser"
+    },
+    {
+      "file": "assets/audio/sfx/boom.wav",
+      "atSec": 43.697,
+      "gainDb": -11.0,
+      "kind": "boom"
+    },
+    {
+      "file": "assets/audio/sfx/page.wav",
+      "atSec": 44.217,
+      "gainDb": -25.0,
+      "kind": "page"
+    },
+    {
+      "file": "assets/audio/sfx/whoosh.wav",
+      "atSec": 44.967,
+      "gainDb": -15.0,
+      "kind": "whoosh"
+    },
+    {
+      "file": "assets/audio/sfx/riser.wav",
+      "atSec": 111.133,
+      "gainDb": -17.0,
+      "kind": "riser"
+    },
+    {
+      "file": "assets/audio/sfx/boom.wav",
+      "atSec": 113.663,
+      "gainDb": -11.0,
+      "kind": "boom"
+    },
+    {
+      "file": "assets/audio/sfx/page.wav",
+      "atSec": 114.183,
+      "gainDb": -25.0,
+      "kind": "page"
+    },
+    {
+      "file": "assets/audio/sfx/whoosh.wav",
+      "atSec": 114.933,
+      "gainDb": -15.0,
+      "kind": "whoosh"
+    },
+    {
+      "file": "assets/audio/sfx/riser.wav",
+      "atSec": 182.6,
+      "gainDb": -17.0,
+      "kind": "riser"
+    },
+    {
+      "file": "assets/audio/sfx/boom.wav",
+      "atSec": 185.13,
+      "gainDb": -11.0,
+      "kind": "boom"
+    },
+    {
+      "file": "assets/audio/sfx/page.wav",
+      "atSec": 185.65,
+      "gainDb": -25.0,
+      "kind": "page"
+    },
+    {
+      "file": "assets/audio/sfx/whoosh.wav",
+      "atSec": 186.4,
+      "gainDb": -15.0,
+      "kind": "whoosh"
+    },
+    {
+      "file": "assets/audio/sfx/riser.wav",
+      "atSec": 257.567,
+      "gainDb": -17.0,
+      "kind": "riser"
+    },
+    {
+      "file": "assets/audio/sfx/boom.wav",
+      "atSec": 260.097,
+      "gainDb": -11.0,
+      "kind": "boom"
+    },
+    {
+      "file": "assets/audio/sfx/page.wav",
+      "atSec": 260.617,
+      "gainDb": -25.0,
+      "kind": "page"
+    },
+    {
+      "file": "assets/audio/sfx/whoosh.wav",
+      "atSec": 261.367,
+      "gainDb": -15.0,
+      "kind": "whoosh"
+    },
+    {
+      "file": "assets/audio/sfx/riser.wav",
+      "atSec": 339.167,
+      "gainDb": -17.0,
+      "kind": "riser"
+    },
+    {
+      "file": "assets/audio/sfx/boom.wav",
+      "atSec": 341.697,
+      "gainDb": -11.0,
+      "kind": "boom"
+    },
+    {
+      "file": "assets/audio/sfx/page.wav",
+      "atSec": 342.217,
+      "gainDb": -25.0,
+      "kind": "page"
+    },
+    {
+      "file": "assets/audio/sfx/whoosh.wav",
+      "atSec": 342.967,
+      "gainDb": -15.0,
+      "kind": "whoosh"
+    },
+    {
+      "file": "assets/audio/sfx/riser.wav",
+      "atSec": 412.833,
+      "gainDb": -17.0,
+      "kind": "riser"
+    },
+    {
+      "file": "assets/audio/sfx/boom.wav",
+      "atSec": 415.363,
+      "gainDb": -11.0,
+      "kind": "boom"
+    },
+    {
+      "file": "assets/audio/sfx/page.wav",
+      "atSec": 415.883,
+      "gainDb": -25.0,
+      "kind": "page"
+    },
+    {
+      "file": "assets/audio/sfx/whoosh.wav",
+      "atSec": 416.633,
+      "gainDb": -15.0,
+      "kind": "whoosh"
+    },
+    {
+      "file": "assets/audio/sfx/riser.wav",
+      "atSec": 485.9,
+      "gainDb": -17.0,
+      "kind": "riser"
+    },
+    {
+      "file": "assets/audio/sfx/boom.wav",
+      "atSec": 488.43,
+      "gainDb": -11.0,
+      "kind": "boom"
+    },
+    {
+      "file": "assets/audio/sfx/page.wav",
+      "atSec": 488.95,
+      "gainDb": -25.0,
+      "kind": "page"
+    },
+    {
+      "file": "assets/audio/sfx/whoosh.wav",
+      "atSec": 489.7,
+      "gainDb": -15.0,
+      "kind": "whoosh"
+    },
+    {
+      "file": "assets/audio/sfx/shimmer.wav",
+      "atSec": 556.633,
+      "gainDb": -20.0,
+      "kind": "shimmer"
+    },
+    {
+      "file": "assets/audio/sfx/whoosh.wav",
+      "atSec": 571.3,
+      "gainDb": -16.0,
+      "kind": "whoosh"
+    },
+    {
+      "file": "assets/audio/sfx/boom.wav",
+      "atSec": 571.35,
+      "gainDb": -15.0,
+      "kind": "boom"
+    },
+    {
+      "file": "assets/audio/sfx/page.wav",
+      "atSec": 572.2,
+      "gainDb": -24.0,
+      "kind": "page"
+    }
+  ]
+}

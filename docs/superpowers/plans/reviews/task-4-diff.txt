@@ -1,0 +1,857 @@
+COMMITS
+686e5ed feat(worker): idempotent sync with server-issued sequence
+
+STAT
+ worker/migrations/0002_events_op_id.sql |   3 +
+ worker/src/auth.ts                      |  15 +-
+ worker/src/index.ts                     |  16 +-
+ worker/src/sync.ts                      | 299 +++++++++++++++++++++++++++++
+ worker/test/auth.test.ts                |  15 +-
+ worker/test/sync.test.ts                | 330 ++++++++++++++++++++++++++++++++
+ 6 files changed, 666 insertions(+), 12 deletions(-)
+
+DIFF
+diff --git a/worker/migrations/0002_events_op_id.sql b/worker/migrations/0002_events_op_id.sql
+new file mode 100644
+index 0000000..f0da4b6
+--- /dev/null
++++ b/worker/migrations/0002_events_op_id.sql
+@@ -0,0 +1,3 @@
++-- op_id để client biết event nào do chính nó đẩy lên, và hạ fieldTs về số server cấp.
++-- NULL = event không rõ nguồn (dữ liệu cũ hoặc ghi tay).
++ALTER TABLE events ADD COLUMN op_id TEXT;
+diff --git a/worker/src/auth.ts b/worker/src/auth.ts
+index 57cfb81..b2878e0 100644
+--- a/worker/src/auth.ts
++++ b/worker/src/auth.ts
+@@ -106,23 +106,32 @@ export async function verifySession(cookieValue: string, key: string): Promise<b
+ 
+   try {
+     const exp = Number(new TextDecoder().decode(b64urlToBytes(payload)));
+     if (!Number.isFinite(exp)) return false;
+     return exp > Math.floor(Date.now() / 1000);
+   } catch {
+     return false;
+   }
+ }
+ 
+-/** `sid=<token>; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=<maxAgeSec>`. */
+-export function cookieHeader(token: string, maxAgeSec: number = SESSION_TTL_SEC): string {
+-  return `sid=${token}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${maxAgeSec}`;
++/** Request HTTPS mới được gắn `Secure`; http://localhost vẫn đăng nhập được khi dev. */
++export function isSecureRequest(req: Request): boolean {
++  return new URL(req.url).protocol === "https:";
++}
++
++/**
++ * `sid=<token>; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=<maxAgeSec>`.
++ * `Secure` chỉ có trên HTTPS; `HttpOnly` và `SameSite=Lax` luôn có.
++ */
++export function cookieHeader(token: string, req: Request, maxAgeSec: number = SESSION_TTL_SEC): string {
++  const secure = isSecureRequest(req) ? "; Secure" : "";
++  return `sid=${token}; HttpOnly${secure}; SameSite=Lax; Path=/; Max-Age=${maxAgeSec}`;
+ }
+ 
+ /** Đọc cookie theo tên từ header `Cookie`; null nếu không có. */
+ export function readCookie(req: Request, name: string): string | null {
+   const raw = req.headers.get("cookie");
+   if (!raw) return null;
+   for (const part of raw.split(";")) {
+     const eq = part.indexOf("=");
+     if (eq < 0) continue;
+     if (part.slice(0, eq).trim() === name) return part.slice(eq + 1).trim();
+diff --git a/worker/src/index.ts b/worker/src/index.ts
+index 394e703..d82b667 100644
+--- a/worker/src/index.ts
++++ b/worker/src/index.ts
+@@ -5,20 +5,21 @@ import {
+   cookieHeader,
+   countRecentFails,
+   getMeta,
+   hashPassphrase,
+   isSetupDone,
+   newSalt,
+   requireAuth,
+   signSession,
+ } from "./auth";
+ import { dbHealthy, type Env } from "./db";
++import { handleSync } from "./sync";
+ 
+ export type { Env } from "./db";
+ 
+ export type Handler = (req: Request, env: Env) => Promise<Response>;
+ 
+ // Bảng route nội bộ: khoá là "<METHOD> <path>". Task 3+ đăng ký thêm qua route().
+ const routes = new Map<string, Handler>();
+ 
+ export function route(method: string, path: string, handler: Handler): void {
+   routes.set(`${method.toUpperCase()} ${path}`, handler);
+@@ -43,22 +44,22 @@ async function readJson(req: Request): Promise<Record<string, unknown> | null> {
+ 
+ function asString(value: unknown): string {
+   return typeof value === "string" ? value : "";
+ }
+ 
+ function clientIp(req: Request): string {
+   // `cf-connecting-ip` do Cloudflare đặt; khi test/chạy local thì dồn về một khoá chung.
+   return req.headers.get("cf-connecting-ip") ?? "local";
+ }
+ 
+-function sessionCookie(token: string): Record<string, string> {
+-  return { "set-cookie": cookieHeader(token) };
++function sessionCookie(req: Request, token: string): Record<string, string> {
++  return { "set-cookie": cookieHeader(token, req) };
+ }
+ 
+ route("GET", "/api/health", async (_req, env) => {
+   const db = await dbHealthy(env);
+   const setup = await isSetupDone(env);
+   return json({ ok: true, db, setup });
+ });
+ 
+ route("POST", "/api/setup", async (req, env) => {
+   if (await isSetupDone(env)) return json({ error: "already_setup" }, 410);
+@@ -78,21 +79,21 @@ route("POST", "/api/setup", async (req, env) => {
+   const passHash = await hashPassphrase(passphrase, salt);
+ 
+   // Một batch = một transaction: setup_done chỉ thành true khi salt + hash đã ghi.
+   await env.DB.batch([
+     env.DB.prepare("INSERT OR REPLACE INTO meta (k, v) VALUES ('salt', ?)").bind(salt),
+     env.DB.prepare("INSERT OR REPLACE INTO meta (k, v) VALUES ('pass_hash', ?)").bind(passHash),
+     env.DB.prepare("INSERT OR REPLACE INTO meta (k, v) VALUES ('setup_done', '1')"),
+   ]);
+ 
+   const exp = Math.floor(Date.now() / 1000) + SESSION_TTL_SEC;
+-  return json({ ok: true }, 200, sessionCookie(await signSession(exp, env.SESSION_KEY)));
++  return json({ ok: true }, 200, sessionCookie(req, await signSession(exp, env.SESSION_KEY)));
+ });
+ 
+ route("POST", "/api/login", async (req, env) => {
+   const ip = clientIp(req);
+   const now = Date.now();
+ 
+   // Rate limit đứng trước mọi kiểm tra passphrase.
+   if ((await countRecentFails(env, ip, now)) >= LOGIN_MAX_FAILS) {
+     return json({ error: "rate_limited" }, 429);
+   }
+@@ -108,33 +109,36 @@ route("POST", "/api/login", async (req, env) => {
+   }
+ 
+   if (!ok) {
+     await env.DB.prepare("INSERT INTO login_fails (ip, at) VALUES (?, ?)").bind(ip, now).run();
+     return json({ error: "bad_pass" }, 401);
+   }
+ 
+   await env.DB.prepare("DELETE FROM login_fails WHERE ip = ?").bind(ip).run();
+ 
+   const exp = Math.floor(now / 1000) + SESSION_TTL_SEC;
+-  return json({ ok: true }, 200, sessionCookie(await signSession(exp, env.SESSION_KEY)));
++  return json({ ok: true }, 200, sessionCookie(req, await signSession(exp, env.SESSION_KEY)));
+ });
+ 
+-route("POST", "/api/logout", async () => {
++route("POST", "/api/logout", async (req) => {
+   // Xoá cookie phía client; token cũ vẫn hợp lệ tới khi hết hạn (stateless session).
+-  return json({ ok: true }, 200, { "set-cookie": cookieHeader("", 0) });
++  return json({ ok: true }, 200, { "set-cookie": cookieHeader("", req, 0) });
+ });
+ 
+ route("GET", "/api/me", async (req, env) => {
+   if (!(await requireAuth(req, env))) return json({ error: "unauthorized" }, 401);
+   return json({ ok: true });
+ });
+ 
++// Sync tự kiểm tra cookie (401) và giới hạn op (413), nên đăng ký thẳng handler.
++route("POST", "/api/sync", handleSync);
++
+ export default {
+   async fetch(req: Request, env: Env): Promise<Response> {
+     const { pathname } = new URL(req.url);
+     const handler = routes.get(`${req.method.toUpperCase()} ${pathname}`);
+     if (!handler) return json({ error: "not_found" }, 404);
+     try {
+       return await handler(req, env);
+     } catch (err) {
+       // Log nội bộ, không trả stack ra ngoài.
+       console.error("route handler failed", err);
+diff --git a/worker/src/sync.ts b/worker/src/sync.ts
+new file mode 100644
+index 0000000..aa7cc34
+--- /dev/null
++++ b/worker/src/sync.ts
+@@ -0,0 +1,299 @@
++import { applyOp, type Op, type Task, type TaskPatch } from "../../shared/merge";
++import { requireAuth } from "./auth";
++import type { Env } from "./db";
++
++/**
++ * `/api/sync`: push op idempotent + pull event theo cursor.
++ *
++ * Ba bất biến:
++ * - Cùng `opId` gửi lại bao nhiêu lần cũng chỉ áp một lần (`ops_seen`).
++ * - `at` luôn do server cấp từ bảng `counter`; `op.ts` của client không được dùng để quyết định gì.
++ * - Client luôn nhận được event mới hơn cursor; nếu log đã bị dọn quá cursor thì trả `reset: true`.
++ */
++
++/** Trần số op mỗi request; vượt là 413 để một client lỗi không đốt cả request. */
++const MAX_OPS = 200;
++
++/** Trần số event trả về mỗi lần pull. */
++const PULL_LIMIT = 500;
++
++/** Giữ 20.000 event gần nhất; cũ hơn bị dọn để log không phình mãi. */
++const KEEP_EVENTS = 20_000;
++
++export interface SyncRequest {
++  cursor: number;
++  ops: Op[];
++}
++
++export interface SyncEvent {
++  id: number;
++  taskId: string;
++  patch: TaskPatch;
++  at: number;
++  opId: string | null;
++}
++
++export interface SyncResponse {
++  cursor: number;
++  events: SyncEvent[];
++  reset?: true;
++}
++
++/** Một dòng bảng `tasks` (snake_case, số nguyên cho boolean). */
++export interface TaskRow {
++  id: string;
++  title: string;
++  note: string;
++  due_date: string | null;
++  priority: number;
++  done: number;
++  done_at: number | null;
++  deleted: number;
++  created_at: number;
++  updated_at: number;
++  updated_by: string;
++  field_ts: string;
++}
++
++/** Một dòng bảng `events`. `op_id` NULL với dữ liệu cũ/ghi tay. */
++interface EventRow {
++  id: number;
++  task_id: string;
++  patch: string;
++  at: number;
++  op_id: string | null;
++}
++
++function json(body: unknown, status = 200): Response {
++  return new Response(JSON.stringify(body), {
++    status,
++    headers: { "content-type": "application/json; charset=utf-8" },
++  });
++}
++
++async function readJson(req: Request): Promise<Record<string, unknown> | null> {
++  try {
++    const value: unknown = await req.json();
++    if (value === null || typeof value !== "object" || Array.isArray(value)) return null;
++    return value as Record<string, unknown>;
++  } catch {
++    return null;
++  }
++}
++
++/** `field_ts` hỏng/rỗng vẫn phải đọc được: fallback `{}` thay vì ném lỗi. */
++function parseFieldTs(raw: string | null): Record<string, number> {
++  if (!raw) return {};
++  try {
++    const parsed: unknown = JSON.parse(raw);
++    if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) return {};
++    const out: Record<string, number> = {};
++    for (const [key, value] of Object.entries(parsed)) {
++      if (typeof value === "number" && Number.isFinite(value)) out[key] = value;
++    }
++    return out;
++  } catch {
++    return {};
++  }
++}
++
++/** Patch của event do chính server ghi; hỏng thì trả `{}` để một dòng xấu không chặn cả pull. */
++function parsePatch(raw: string): TaskPatch {
++  try {
++    const parsed: unknown = JSON.parse(raw);
++    if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) return {};
++    return parsed as TaskPatch;
++  } catch {
++    return {};
++  }
++}
++
++export function rowToTask(row: TaskRow): Task {
++  return {
++    id: row.id,
++    title: row.title ?? "",
++    note: row.note ?? "",
++    dueDate: row.due_date ?? null,
++    priority: row.priority ? 1 : 0,
++    done: Boolean(row.done),
++    doneAt: row.done_at ?? null,
++    deleted: Boolean(row.deleted),
++    createdAt: row.created_at,
++    updatedAt: row.updated_at,
++    updatedBy: row.updated_by ?? "",
++    fieldTs: parseFieldTs(row.field_ts),
++  };
++}
++
++export function taskToRow(t: Task): TaskRow {
++  return {
++    id: t.id,
++    title: t.title,
++    note: t.note,
++    due_date: t.dueDate,
++    priority: t.priority ? 1 : 0,
++    done: t.done ? 1 : 0,
++    done_at: t.doneAt,
++    deleted: t.deleted ? 1 : 0,
++    created_at: t.createdAt,
++    updated_at: t.updatedAt,
++    updated_by: t.updatedBy,
++    field_ts: JSON.stringify(t.fieldTs ?? {}),
++  };
++}
++
++/**
++ * Số thứ tự do server cấp. Một UPDATE ... RETURNING là atomic trong D1, nên hai request
++ * đồng thời không thể nhận cùng một `at`.
++ */
++export async function nextAt(db: D1Database): Promise<number> {
++  const row = await db.prepare("UPDATE counter SET v = v + 1 RETURNING v").first<{ v: number }>();
++  if (!row) throw new Error("counter row missing");
++  return row.v;
++}
++
++const PATCH_FIELDS = ["title", "note", "dueDate", "priority", "done", "doneAt", "deleted"] as const;
++
++function isPatchValue(key: (typeof PATCH_FIELDS)[number], value: unknown): boolean {
++  switch (key) {
++    case "title":
++    case "note":
++      return typeof value === "string";
++    case "dueDate":
++      return value === null || typeof value === "string";
++    case "priority":
++      return value === 0 || value === 1;
++    case "done":
++    case "deleted":
++      return typeof value === "boolean";
++    case "doneAt":
++      return value === null || (typeof value === "number" && Number.isFinite(value));
++  }
++}
++
++function isOp(value: unknown): value is Op {
++  if (value === null || typeof value !== "object") return false;
++  const op = value as Record<string, unknown>;
++  const patch = op.patch;
++  if (patch === null || typeof patch !== "object" || Array.isArray(patch)) return false;
++  // Key lạ bị bỏ qua (applyOp cũng chỉ đọc PATCH_KEYS); key quen mà sai kiểu thì từ chối cả request
++  // trước khi ghi, để không có cột nào nhận rác.
++  for (const key of PATCH_FIELDS) {
++    const fieldValue = (patch as Record<string, unknown>)[key];
++    if (fieldValue === undefined) continue;
++    if (!isPatchValue(key, fieldValue)) return false;
++  }
++  return (
++    typeof op.opId === "string" &&
++    op.opId.length > 0 &&
++    typeof op.taskId === "string" &&
++    op.taskId.length > 0 &&
++    typeof op.deviceId === "string" &&
++    typeof op.ts === "number" &&
++    Number.isFinite(op.ts)
++  );
++}
++
++/** Áp một op và ghi task + event + ops_seen trong một batch (một transaction). */
++async function applyOne(db: D1Database, op: Op): Promise<void> {
++  const seen = await db.prepare("SELECT 1 AS ok FROM ops_seen WHERE op_id = ?").bind(op.opId).first();
++  if (seen) return; // op trùng: không tạo event, không đổi task.
++
++  const at = await nextAt(db);
++
++  const row = await db.prepare("SELECT * FROM tasks WHERE id = ?").bind(op.taskId).first<TaskRow>();
++  const current = row ? rowToTask(row) : null;
++  const next = taskToRow(applyOp(current, op, at));
++
++  await db.batch([
++    db
++      .prepare(
++        `INSERT OR REPLACE INTO tasks
++           (id, title, note, due_date, priority, done, done_at, deleted, created_at, updated_at, updated_by, field_ts)
++         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
++      )
++      .bind(
++        next.id,
++        next.title,
++        next.note,
++        next.due_date,
++        next.priority,
++        next.done,
++        next.done_at,
++        next.deleted,
++        next.created_at,
++        next.updated_at,
++        next.updated_by,
++        next.field_ts,
++      ),
++    db
++      .prepare("INSERT INTO events (task_id, patch, at, op_id) VALUES (?, ?, ?, ?)")
++      .bind(op.taskId, JSON.stringify(op.patch), at, op.opId),
++    db.prepare("INSERT INTO ops_seen (op_id, at) VALUES (?, ?)").bind(op.opId, at),
++  ]);
++}
++
++/** Dọn event cũ hơn dòng thứ `KEEP_EVENTS`. Bảng nhỏ thì câu DELETE không xoá gì. */
++async function pruneEvents(db: D1Database): Promise<void> {
++  try {
++    await db
++      .prepare(
++        `DELETE FROM events WHERE id <= (
++           SELECT id FROM events ORDER BY id DESC LIMIT 1 OFFSET ?
++         )`,
++      )
++      .bind(KEEP_EVENTS)
++      .run();
++  } catch (err) {
++    // Dọn log là việc phụ: lỗi ở đây không được làm hỏng response của lần push đã commit.
++    console.error("prune events failed", err);
++  }
++}
++
++export async function handleSync(req: Request, env: Env): Promise<Response> {
++  if (!(await requireAuth(req, env))) return json({ error: "unauthorized" }, 401);
++
++  const body = await readJson(req);
++  if (!body) return json({ error: "bad_request" }, 400);
++
++  const rawCursor = body.cursor;
++  if (typeof rawCursor !== "number" || !Number.isInteger(rawCursor) || rawCursor < 0) {
++    return json({ error: "bad_request" }, 400);
++  }
++  const cursor = rawCursor;
++
++  const rawOps = body.ops;
++  if (!Array.isArray(rawOps)) return json({ error: "bad_request" }, 400);
++  if (rawOps.length > MAX_OPS) return json({ error: "too_many_ops" }, 413);
++  if (!rawOps.every(isOp)) return json({ error: "bad_request" }, 400);
++  const ops = rawOps as Op[];
++
++  const db = env.DB;
++  for (const op of ops) await applyOne(db, op);
++
++  const rows = await db
++    .prepare("SELECT id, task_id, patch, at, op_id FROM events WHERE id > ? ORDER BY id LIMIT ?")
++    .bind(cursor, PULL_LIMIT)
++    .all<EventRow>();
++  const events: SyncEvent[] = (rows.results ?? []).map((row) => ({
++    id: row.id,
++    taskId: row.task_id,
++    patch: parsePatch(row.patch),
++    at: row.at,
++    opId: row.op_id ?? null,
++  }));
++
++  // MIN(id) đọc trước khi prune để quyết định reset trên đúng tập event client vừa thấy.
++  const minRow = await db.prepare("SELECT MIN(id) AS min_id FROM events").first<{ min_id: number | null }>();
++  const minId = minRow?.min_id ?? null;
++
++  await pruneEvents(db);
++
++  // Log đã bị dọn quá cursor: client phải pull lại từ đầu thay vì tưởng mình đã đồng bộ.
++  if (cursor > 0 && minId !== null && cursor < minId) {
++    return json({ reset: true, cursor: 0, events: [] } satisfies SyncResponse);
++  }
++
++  const nextCursor = events.length > 0 ? Math.max(...events.map((e) => e.id)) : cursor;
++  return json({ cursor: nextCursor, events } satisfies SyncResponse);
++}
+diff --git a/worker/test/auth.test.ts b/worker/test/auth.test.ts
+index f402097..a9d0ef1 100644
+--- a/worker/test/auth.test.ts
++++ b/worker/test/auth.test.ts
+@@ -186,23 +186,32 @@ describe("session token", () => {
+     const token = await signSession(exp, KEY);
+     expect(await verifySession(token, "other-key")).toBe(false);
+     expect(await verifySession("", KEY)).toBe(false);
+     expect(await verifySession("abc", KEY)).toBe(false);
+     expect(await verifySession("a.b.c", KEY)).toBe(false);
+     expect(await verifySession("!!!.???", KEY)).toBe(false);
+   });
+ });
+ 
+ describe("cookie helpers", () => {
+-  it("cookieHeader mặc định 90 ngày, đổi được max-age", () => {
+-    expect(cookieHeader("t")).toBe("sid=t; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=7776000");
+-    expect(cookieHeader("", 0)).toContain("Max-Age=0");
++  it("cookieHeader: https có Secure, http thì không; HttpOnly/SameSite luôn có", () => {
++    const https = new Request("https://x/api/me");
++    expect(cookieHeader("t", https)).toBe(
++      "sid=t; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=7776000",
++    );
++    expect(cookieHeader("", https, 0)).toContain("Max-Age=0");
++
++    // Dev chạy http://localhost:8787: thiếu Secure thì trình duyệt mới lưu cookie.
++    const http = new Request("http://localhost:8787/api/me");
++    const header = cookieHeader("t", http);
++    expect(header).toBe("sid=t; HttpOnly; SameSite=Lax; Path=/; Max-Age=7776000");
++    expect(header).not.toContain("Secure");
+   });
+ 
+   it("readCookie đọc đúng tên, không lẫn cookie khác", () => {
+     const req = new Request("https://x/api/me", { headers: { cookie: "a=1; sid=abc.def; b=2" } });
+     expect(readCookie(req, "sid")).toBe("abc.def");
+     expect(readCookie(req, "nope")).toBeNull();
+     expect(readCookie(new Request("https://x/api/me"), "sid")).toBeNull();
+   });
+ 
+   it("requireAuth dùng SESSION_KEY và từ chối khi thiếu cookie", async () => {
+diff --git a/worker/test/sync.test.ts b/worker/test/sync.test.ts
+new file mode 100644
+index 0000000..f0c604e
+--- /dev/null
++++ b/worker/test/sync.test.ts
+@@ -0,0 +1,330 @@
++import { env, SELF } from "cloudflare:test";
++import { beforeEach, describe, expect, it } from "vitest";
++import type { Op } from "../../shared/types";
++import { signSession } from "../src/auth";
++import type { SyncResponse } from "../src/sync";
++
++/**
++ * Test cho `/api/sync`. Mọi test đi qua HTTP thật (SELF.fetch) để kiểm luôn route + auth,
++ * và đọc thẳng D1 để chắc chắn không có ghi trùng.
++ */
++
++function opOf(opId: string, taskId: string, patch: Op["patch"], ts = Date.now()): Op {
++  return { opId, taskId, patch, ts, deviceId: "dev-a" };
++}
++
++async function authCookie(): Promise<string> {
++  const token = await signSession(Math.floor(Date.now() / 1000) + 3600, env.SESSION_KEY);
++  return `sid=${token}`;
++}
++
++async function sync(body: unknown, cookie?: string): Promise<Response> {
++  const headers: Record<string, string> = { "content-type": "application/json" };
++  if (cookie) headers.cookie = cookie;
++  return SELF.fetch("https://x/api/sync", {
++    method: "POST",
++    headers,
++    body: JSON.stringify(body),
++  });
++}
++
++async function syncJson(
++  body: unknown,
++  cookie?: string,
++): Promise<{ status: number; body: SyncResponse }> {
++  const res = await sync(body, cookie);
++  return { status: res.status, body: (await res.json()) as SyncResponse };
++}
++
++async function count(table: "events" | "tasks" | "ops_seen"): Promise<number> {
++  const row = await env.DB.prepare(`SELECT COUNT(*) AS n FROM ${table}`).first<{ n: number }>();
++  return row?.n ?? 0;
++}
++
++interface TaskRowCheck {
++  id: string;
++  title: string;
++  done: number;
++  done_at: number | null;
++  field_ts: string;
++  created_at: number;
++  updated_at: number;
++}
++
++async function taskRow(id: string): Promise<TaskRowCheck | null> {
++  return env.DB.prepare(
++    "SELECT id, title, done, done_at, field_ts, created_at, updated_at FROM tasks WHERE id = ?",
++  )
++    .bind(id)
++    .first<TaskRowCheck>();
++}
++
++interface EventRowCheck {
++  id: number;
++  task_id: string;
++  patch: string;
++  at: number;
++  op_id: string | null;
++}
++
++async function eventRows(): Promise<EventRowCheck[]> {
++  const rows = await env.DB.prepare(
++    "SELECT id, task_id, patch, at, op_id FROM events ORDER BY id",
++  ).all<EventRowCheck>();
++  return rows.results ?? [];
++}
++
++beforeEach(async () => {
++  await env.DB.batch([
++    env.DB.prepare("DELETE FROM events"),
++    env.DB.prepare("DELETE FROM tasks"),
++    env.DB.prepare("DELETE FROM ops_seen"),
++    env.DB.prepare("UPDATE counter SET v = 0"),
++  ]);
++});
++
++describe("push", () => {
++  it("push 1 op tạo task → events đúng 1 dòng, cursor = id dòng đó, 200", async () => {
++    const cookie = await authCookie();
++    const op = opOf("op-1", "t1", { title: "mua sữa" });
++
++    const { status, body } = await syncJson({ cursor: 0, ops: [op] }, cookie);
++    expect(status).toBe(200);
++
++    const events = await eventRows();
++    expect(events).toHaveLength(1);
++    expect(body.cursor).toBe(events[0].id);
++    expect(body.events).toHaveLength(1);
++    expect(body.events[0]).toMatchObject({
++      id: events[0].id,
++      taskId: "t1",
++      patch: { title: "mua sữa" },
++      at: 1,
++      opId: "op-1",
++    });
++    expect(body.reset).toBeUndefined();
++
++    expect(await count("tasks")).toBe(1);
++    const task = await taskRow("t1");
++    expect(task?.title).toBe("mua sữa");
++    expect(task?.done).toBe(0);
++    expect(JSON.parse(task?.field_ts ?? "{}")).toEqual({
++      title: 1,
++    });
++  });
++
++  it("push cùng op_id hai lần → events vẫn 1 dòng, tasks vẫn 1 dòng", async () => {
++    const cookie = await authCookie();
++    const op = opOf("op-dup", "t1", { title: "một lần thôi" });
++
++    const first = await syncJson({ cursor: 0, ops: [op] }, cookie);
++    expect(first.status).toBe(200);
++
++    // Retry y như client thật: gửi lại cùng op, kèm cursor đã nhận.
++    const second = await syncJson({ cursor: first.body.cursor, ops: [op] }, cookie);
++    expect(second.status).toBe(200);
++    expect(second.body.cursor).toBe(first.body.cursor);
++    expect(second.body.events).toEqual([]);
++
++    expect(await count("events")).toBe(1);
++    expect(await count("tasks")).toBe(1);
++    expect(await count("ops_seen")).toBe(1);
++    expect((await taskRow("t1"))?.title).toBe("một lần thôi");
++    expect((await taskRow("t1"))?.updated_at).toBe(1);
++  });
++
++  it("cùng op_id hai lần trong một request → chỉ áp một lần, không nổ UNIQUE", async () => {
++    const cookie = await authCookie();
++    const op = opOf("op-twice", "t1", { title: "một" });
++
++    const res = await syncJson({ cursor: 0, ops: [op, op] }, cookie);
++    expect(res.status).toBe(200);
++    expect(res.body.events).toHaveLength(1);
++    expect(await count("events")).toBe(1);
++    expect(await count("ops_seen")).toBe(1);
++  });
++
++  it("2 op khác field trên cùng task → task có cả hai", async () => {
++    const cookie = await authCookie();
++    await syncJson({ cursor: 0, ops: [opOf("op-a", "t1", { title: "học bài" })] }, cookie);
++    await syncJson({ cursor: 0, ops: [opOf("op-b", "t1", { done: true, doneAt: 111 })] }, cookie);
++
++    const task = await taskRow("t1");
++    expect(task?.title).toBe("học bài");
++    expect(task?.done).toBe(1);
++    expect(task?.done_at).toBe(111);
++    expect(JSON.parse(task?.field_ts ?? "{}")).toEqual({ title: 1, done: 2, doneAt: 2 });
++    expect(await count("tasks")).toBe(1);
++    expect(await count("events")).toBe(2);
++  });
++});
++
++describe("pull", () => {
++  it("pull cursor = 0 → trả đủ event theo id tăng dần", async () => {
++    const cookie = await authCookie();
++    await syncJson(
++      {
++        cursor: 0,
++        ops: [
++          opOf("op-1", "t1", { title: "một" }),
++          opOf("op-2", "t2", { title: "hai" }),
++          opOf("op-3", "t1", { done: true }),
++        ],
++      },
++      cookie,
++    );
++
++    const { status, body } = await syncJson({ cursor: 0, ops: [] }, cookie);
++    expect(status).toBe(200);
++    expect(body.events.map((e) => e.id)).toEqual([1, 2, 3]);
++    expect(body.events.map((e) => e.taskId)).toEqual(["t1", "t2", "t1"]);
++    expect(body.events.map((e) => e.at)).toEqual([1, 2, 3]);
++    expect(body.cursor).toBe(3);
++  });
++
++  it("pull cursor = max(id) → events rỗng, cursor giữ nguyên", async () => {
++    const cookie = await authCookie();
++    const pushed = await syncJson(
++      { cursor: 0, ops: [opOf("op-1", "t1", { title: "a" }), opOf("op-2", "t2", { title: "b" })] },
++      cookie,
++    );
++    const maxId = pushed.body.cursor;
++
++    const { status, body } = await syncJson({ cursor: maxId, ops: [] }, cookie);
++    expect(status).toBe(200);
++    expect(body.events).toEqual([]);
++    expect(body.cursor).toBe(maxId);
++    expect(body.reset).toBeUndefined();
++  });
++
++  it("client cũ: MIN(id) > cursor → reset: true, cursor 0, events rỗng", async () => {
++    const cookie = await authCookie();
++    await syncJson({ cursor: 0, ops: [opOf("op-1", "t1", { title: "cũ" })] }, cookie);
++
++    // Log bị dọn mất, rồi có event mới: id tiếp tục tăng nên MIN(id) > cursor của client.
++    await env.DB.prepare("DELETE FROM events").run();
++    await syncJson({ cursor: 0, ops: [opOf("op-2", "t2", { title: "mới" })] }, cookie);
++    const events = await eventRows();
++    expect(events).toHaveLength(1);
++    expect(events[0].id).toBeGreaterThan(1);
++
++    const { status, body } = await syncJson({ cursor: 1, ops: [] }, cookie);
++    expect(status).toBe(200);
++    expect(body).toEqual({ reset: true, cursor: 0, events: [] });
++  });
++
++  it("events rỗng thì không reset dù cursor > 0", async () => {
++    const cookie = await authCookie();
++    const { status, body } = await syncJson({ cursor: 5, ops: [] }, cookie);
++    expect(status).toBe(200);
++    expect(body).toEqual({ cursor: 5, events: [] });
++  });
++});
++
++describe("giới hạn và quyền", () => {
++  it("201 op trong một request → 413 too_many_ops, không ghi gì", async () => {
++    const cookie = await authCookie();
++    const ops = Array.from({ length: 201 }, (_, i) => opOf(`op-${i}`, `t${i}`, { title: `t${i}` }));
++
++    const res = await sync({ cursor: 0, ops }, cookie);
++    expect(res.status).toBe(413);
++    expect(await res.json()).toEqual({ error: "too_many_ops" });
++    expect(await count("events")).toBe(0);
++    expect(await count("tasks")).toBe(0);
++  });
++
++  it("không cookie → 401 unauthorized, không ghi gì", async () => {
++    const res = await sync({ cursor: 0, ops: [opOf("op-1", "t1", { title: "x" })] });
++    expect(res.status).toBe(401);
++    expect(await res.json()).toEqual({ error: "unauthorized" });
++    expect(await count("events")).toBe(0);
++    expect(await count("tasks")).toBe(0);
++  });
++
++  it("op sai kiểu (title là số) → 400 bad_request, không ghi gì", async () => {
++    const cookie = await authCookie();
++    const bad = opOf("op-bad", "t1", { title: 123 as unknown as string });
++    const res = await sync({ cursor: 0, ops: [bad] }, cookie);
++    expect(res.status).toBe(400);
++    expect(await res.json()).toEqual({ error: "bad_request" });
++    expect(await count("events")).toBe(0);
++    expect(await count("tasks")).toBe(0);
++  });
++});
++
++describe("đồng hồ server và opId", () => {
++  it("at do server cấp, không phải op.ts (ts năm 2100 vẫn thua op áp sau)", async () => {
++    const cookie = await authCookie();
++    const year2100 = Date.UTC(2100, 0, 1);
++
++    await syncJson(
++      { cursor: 0, ops: [opOf("op-future", "t1", { title: "từ tương lai" }, year2100)] },
++      cookie,
++    );
++
++    const events = await eventRows();
++    expect(events).toHaveLength(1);
++    expect(events[0].at).toBe(1);
++    expect(events[0].at).toBeLessThan(1_000_000);
++    expect(JSON.parse((await taskRow("t1"))?.field_ts ?? "{}")).toEqual({ title: 1 });
++
++    // ts client nhỏ hơn nhưng được server áp sau (at = 2) → vẫn thắng.
++    await syncJson(
++      { cursor: 0, ops: [opOf("op-now", "t1", { title: "bây giờ" }, Date.now())] },
++      cookie,
++    );
++
++    const task = await taskRow("t1");
++    expect(task?.title).toBe("bây giờ");
++    expect(JSON.parse(task?.field_ts ?? "{}")).toEqual({ title: 2 });
++    expect((await eventRows()).map((e) => e.at)).toEqual([1, 2]);
++  });
++
++  it("event trả về có opId đúng op_id, và null cho event không rõ nguồn", async () => {
++    const cookie = await authCookie();
++    const pushed = await syncJson(
++      { cursor: 0, ops: [opOf("op-abc", "t1", { title: "có nguồn" })] },
++      cookie,
++    );
++    expect(pushed.body.events[0].opId).toBe("op-abc");
++
++    // Dữ liệu cũ/ghi tay: không có op_id.
++    await env.DB.prepare("INSERT INTO events (task_id, patch, at) VALUES (?, ?, ?)")
++      .bind("t2", JSON.stringify({ title: "mồ côi" }), 99)
++      .run();
++
++    const pulled = await syncJson({ cursor: 0, ops: [] }, cookie);
++    const orphan = pulled.body.events.find((e) => e.at === 99);
++    expect(orphan).toBeDefined();
++    expect(orphan?.opId).toBeNull();
++    expect(orphan?.patch).toEqual({ title: "mồ côi" });
++  });
++});
++
++describe("dọn log", () => {
++  it("chỉ giữ 20.000 event gần nhất, không xoá oan khi bảng còn nhỏ", async () => {
++    const cookie = await authCookie();
++
++    // Bảng nhỏ: prune phải là no-op.
++    await syncJson({ cursor: 0, ops: [opOf("op-first", "t1", { title: "giữ" })] }, cookie);
++    expect(await count("events")).toBe(1);
++
++    // 20.005 event cũ (id 2..20006), rồi push thêm 1 event (id 20007).
++    await env.DB.prepare(
++      `WITH RECURSIVE seq(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM seq WHERE n < 20005)
++       INSERT INTO events (task_id, patch, at) SELECT 'old-' || n, '{}', n FROM seq`,
++    ).run();
++
++    const res = await syncJson({ cursor: 0, ops: [opOf("op-last", "t2", { title: "mới" })] }, cookie);
++    expect(res.status).toBe(200);
++
++    const stat = await env.DB.prepare("SELECT COUNT(*) AS n, MIN(id) AS mn, MAX(id) AS mx FROM events").first<{
++      n: number;
++      mn: number;
++      mx: number;
++    }>();
++    expect(stat?.n).toBe(20_000);
++    expect(stat?.mx).toBe(20_007);
++    expect(stat?.mn).toBe(8); // 20.001st newest = id 7, xoá <= 7
++  });
++});

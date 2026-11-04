@@ -1,0 +1,62 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "hook",
+      "lines": [
+        {
+          "text": "Sai lầm khi bảo quản"
+        }
+      ],
+      "sub": "Đặt trực tiếp tại vườn",
+      "audioDuration": 2.17,
+      "sceneDuration": 2.67,
+      "duration": 2.67
+    },
+    {
+      "id": "s02",
+      "type": "label",
+      "top": "NGUYÊN CHẤT",
+      "title": "Khí ethylene thúc chín",
+      "bottom": "",
+      "stamp": "CHỌN LỌC",
+      "audioDuration": 2.98,
+      "sceneDuration": 3.48,
+      "duration": 3.48
+    },
+    {
+      "id": "s03",
+      "type": "tips",
+      "title": "Chất lượng",
+      "card": {
+        "head": "Đặc tính",
+        "rows": [
+          {
+            "label": "",
+            "text": "Nhiệt độ chuẩn 12 độ C"
+          }
+        ]
+      },
+      "audioDuration": 2.92,
+      "sceneDuration": 3.42,
+      "duration": 3.42
+    },
+    {
+      "id": "s04",
+      "type": "tips",
+      "title": "Cách dùng",
+      "card": {
+        "head": "Gọn và dễ",
+        "rows": [
+          {
+            "label": "",
+            "text": "Mẹo giữ xoài tươi lâu"
+          }
+        ]
+      },
+      "audioDuration": 3.13,
+      "sceneDuration": 3.63,
+      "duration": 3.63
+    }
+  ]
+}

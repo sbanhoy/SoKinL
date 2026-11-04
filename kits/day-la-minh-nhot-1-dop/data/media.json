@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "kind": "photo",
+      "src": "7679fecc-9647-4a78-976e-0ac15235327f.jpg",
+      "size": [
+        412,
+        413
+      ],
+      "orientation": "portrait",
+      "full": "assets/media/7679fecc-9647-4a78-976e-0ac15235327f-full.jpg",
+      "card": "assets/media/7679fecc-9647-4a78-976e-0ac15235327f-card.jpg",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "shows": null
+    }
+  ]
+}

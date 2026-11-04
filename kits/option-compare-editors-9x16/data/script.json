@@ -1,0 +1,82 @@
+{
+  "title": "CapCut, Premiere, After Effects hay AI agent: chọn công cụ nào để dựng video?",
+  "source": "agentvid-kits-2026-10/FACTS-option-compare-editors.md — tính năng/license/giá kiểm từ trang chính thức ngày 23/10/2026 (capcut.com, adobe.com Premiere/After Effects/Creative Cloud, tài liệu skill AgentVid). Mọi claim trên hình/voice trace về data/facts.md.",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Hải Đăng",
+    "tempo": 1
+  },
+  "align": "auto",
+  "language": "vi",
+  "scenes": [
+    {
+      "id": "s01-stack",
+      "lines": [
+        { "text": "CapCut, Premiere, After Effects, AI agent:" },
+        { "text": "Bốn cách dựng, dễ chọn nhầm." }
+      ]
+    },
+    {
+      "id": "s02-capcut",
+      "lines": [
+        { "text": "CapCut: app dựng video điện thoại, máy tính." },
+        { "text": "Free đủ cơ bản; Pro thêm template, AI." }
+      ]
+    },
+    {
+      "id": "s03-premiere",
+      "lines": [
+        { "text": "Premiere là phần mềm dựng phim chuyên nghiệp." },
+        { "text": "Mạnh timeline, audio, chỉnh màu; thuê bao Adobe." }
+      ]
+    },
+    {
+      "id": "s04-after",
+      "lines": [
+        { "text": "After Effects chuyên chuyển động, hiệu ứng." },
+        { "text": "Cắt dựng chính vẫn là Premiere; cũng thuê bao." }
+      ]
+    },
+    {
+      "id": "s05-ai",
+      "lines": [
+        { "text": "AI agent nhận mô tả, tự dựng video dọc." },
+        { "text": "Voice, phụ đề, nhạc theo mẫu." },
+        { "text": "Không sửa từng khung như editor." }
+      ]
+    },
+    {
+      "id": "s06-pick",
+      "lines": [
+        { "text": "Chọn nhanh:" },
+        { "text": "Điện thoại: CapCut." },
+        { "text": "Video dài: Premiere." },
+        { "text": "Hiệu ứng: After Effects." },
+        { "text": "Còn AI agent?" }
+      ]
+    },
+    {
+      "id": "s07-focus",
+      "lines": [
+        { "text": "AI agent chỉ khi cần hàng loạt video ngắn." },
+        { "text": "Cùng mẫu, nhiều chủ đề." },
+        { "text": "Không chỉnh từng khung; chất lượng theo mẫu." }
+      ]
+    },
+    {
+      "id": "s08-rule",
+      "lines": [
+        { "text": "Không có công cụ nào hợp mọi việc." },
+        { "text": "Chọn theo việc, không theo tên." },
+        { "text": "Việc lặp lại thì giao cho agent." }
+      ]
+    },
+    {
+      "id": "s09-outro",
+      "outro": true,
+      "lines": [
+        { "text": "Lưu lại khi chọn công cụ." }
+      ]
+    }
+  ]
+}

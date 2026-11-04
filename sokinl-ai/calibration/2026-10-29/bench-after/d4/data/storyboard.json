@@ -1,0 +1,42 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "title",
+      "title": "PC dựng 4K giật đơ",
+      "sub": "Tóm tắt nhanh",
+      "source": ""
+    },
+    {
+      "id": "s02",
+      "type": "flow",
+      "steps": [
+        {
+          "label": "01",
+          "text": "Kiến trúc chip hợp nhất"
+        },
+        {
+          "label": "02",
+          "text": "16GB RAM cân mọi file"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "type": "segments",
+      "title": "Chi tiết",
+      "parts": [
+        {
+          "text": "16GB RAM cân mọi file"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "outro",
+      "question": "Đầu tư thông minh, lưu ngay",
+      "cta": "Lưu video để xem lại",
+      "credit": "SoKinL Studio"
+    }
+  ]
+}

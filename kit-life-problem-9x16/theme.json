@@ -1,0 +1,103 @@
+{
+  "$schema": "./data/theme.schema.json",
+  "kit": "life-problem",
+  "name": "Kit giải thích vấn đề cuộc sống",
+  "voice": {
+    "default": "Thiện Minh",
+    "profiles": [
+      "life-problem",
+      "documentary",
+      "explainer"
+    ],
+    "style": "nam, kể chuyện, hơi cà khịa, không lên gân — như người ngồi cà phê nói cho bạn nghe"
+  },
+  "frame": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "safeTop": 200,
+    "safeBottom": 330,
+    "bannerY": 236,
+    "captionY": 1478
+  },
+  "palette": {
+    "bg": "#060B12",
+    "land": "#0C151E",
+    "block": "#152230",
+    "blockEdge": "#1E2E3D",
+    "street": "#22323E",
+    "water": "#05202F",
+    "waterHi": "#0A3348",
+    "ink": "#0A0C10",
+    "cream": "#F5F0E4",
+    "accent": "#FF6A1A",
+    "accent2": "#2FA8E0",
+    "warn": "#FFC21A",
+    "paper": "#E9E3D4",
+    "dim": "#5A6672",
+    "white": "#FFFFFF"
+  },
+  "font": {
+    "display": "Be Vietnam Pro 800",
+    "label": "Be Vietnam Pro 600",
+    "mono": "JetBrains Mono 700",
+    "files": {
+      "display": "assets/fonts/be-vietnam-pro-800.ttf",
+      "label": "assets/fonts/be-vietnam-pro-600.ttf",
+      "mono": "assets/fonts/jetbrains-mono-700.ttf"
+    }
+  },
+  "banner": {
+    "variants": {
+      "ticket": {
+        "label": "VÉ",
+        "bg": "cream",
+        "ink": "ink",
+        "tab": "accent",
+        "why": "chuyện đi lại, tuyến, ga, giao thông, dịch vụ công"
+      },
+      "hazard": {
+        "label": "CÔNG TRƯỜNG",
+        "bg": "warn",
+        "ink": "ink",
+        "tab": "ink",
+        "why": "chuyện thi công, rào chắn, quy hoạch đang làm"
+      },
+      "doc": {
+        "label": "HỒ SƠ",
+        "bg": "paper",
+        "ink": "ink",
+        "tab": "accent2",
+        "why": "chuyện hợp đồng, giấy tờ, phí, lương, bảo hiểm"
+      },
+      "bill": {
+        "label": "HOÁ ĐƠN",
+        "bg": "white",
+        "ink": "ink",
+        "tab": "accent",
+        "why": "chuyện tiền: giá, phí, hoá đơn, lãi vay"
+      }
+    }
+  },
+  "motion": {
+    "enter": 0.42,
+    "exit": 0.26,
+    "easeInOut": "0.16, 1, 0.3, 1",
+    "cameraDrift": 0.045,
+    "beatPaceTarget": [
+      2.8,
+      3.6
+    ]
+  },
+  "captions": {
+    "enabled": true,
+    "maxWords": 6,
+    "case": "upper",
+    "align": "center",
+    "note": "caption chỉ để đọc theo, không được che banner, pill hay mascot"
+  },
+  "disclaimer": {
+    "text": "HÌNH MINH HOẠ — KHÔNG PHẢI BẢN ĐỒ THẬT",
+    "note": "bắt buộc hiện suốt video khi hình là bản đồ/sơ đồ dựng lại, không phải ảnh chụp thật"
+  }
+}

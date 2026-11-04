@@ -1,0 +1,18 @@
+{
+  "name": "Nhà vườn",
+  "slug": "nha-vuon",
+  "signature": "",
+  "signatureAt": 1,
+  "tagline": "",
+  "hudLabel": "",
+  "outroLine": "",
+  "url": "",
+  "logo": "assets/brand/logo-dark-bg.png",
+  "logoOnLight": "assets/brand/logo-light-bg.png",
+  "logoMark": "assets/brand/logo-mark.png",
+  "colors": {
+    "primary": "#b5530f",
+    "secondary": "#e8a317",
+    "accent": "#c0392b"
+  }
+}

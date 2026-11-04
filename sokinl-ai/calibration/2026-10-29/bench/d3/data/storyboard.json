@@ -1,0 +1,50 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "hook",
+      "lines": [
+        {
+          "text": "Mắc bẫy minimum 5%"
+        }
+      ],
+      "sub": "Đặt trực tiếp tại vườn"
+    },
+    {
+      "id": "s02",
+      "type": "label",
+      "top": "NGUYÊN CHẤT",
+      "title": "Lãi chồng lãi nuôi nợ",
+      "bottom": "",
+      "stamp": "CHỌN LỌC"
+    },
+    {
+      "id": "s03",
+      "type": "tips",
+      "title": "Chất lượng",
+      "card": {
+        "head": "Đặc tính",
+        "rows": [
+          {
+            "label": "",
+            "text": "Tốn hơn tiền gốc"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s04",
+      "type": "tips",
+      "title": "Cách dùng",
+      "card": {
+        "head": "Gọn và dễ",
+        "rows": [
+          {
+            "label": "",
+            "text": "Inbox mẹ kế tài chính"
+          }
+        ]
+      }
+    }
+  ]
+}

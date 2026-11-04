@@ -1,0 +1,6339 @@
+{
+ "hero": {
+  "kicker": "Video mẫu AI",
+  "title": "Video <em>Affiliate</em> cho shop thời trang",
+  "sub": "31 quy trình dựng sẵn. Đổi KOL, đổi sản phẩm, giữ nguyên công thức.",
+  "stats": [
+   [
+    "31",
+    "quy trình"
+   ],
+   [
+    "11",
+    "phút video mẫu"
+   ],
+   [
+    "1080p",
+    "chất lượng gốc"
+   ]
+  ],
+  "posters": [
+   {
+    "code": "qt07",
+    "p": "p/qt07.jpg"
+   },
+   {
+    "code": "qt20",
+    "p": "p/qt20.jpg"
+   },
+   {
+    "code": "qt24",
+    "p": "p/qt24.jpg"
+   },
+   {
+    "code": "qt02",
+    "p": "p/qt02.jpg"
+   },
+   {
+    "code": "qt09",
+    "p": "p/qt09.jpg"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "qt",
+   "type": "rows",
+   "chips": true,
+   "title": "Quy trình <em>QT01 – QT31</em>",
+   "desc": "Bấm từng bước để xem ảnh của bước đó.",
+   "items": [
+    {
+     "code": "qt01",
+     "tag": "QT01",
+     "title": "Một chiếc váy hồng, cả một thước phim",
+     "desc": "Từ một storyboard, Lucy bước qua từng khung hình như một thước phim thời trang.",
+     "nodes": [
+      {
+       "id": "mediaSource_1783706758926",
+       "k": "in",
+       "label": "Nguồn Media",
+       "col": 0
+      },
+      {
+       "id": "imageGen_1783706765563",
+       "k": "img",
+       "label": "",
+       "col": 1,
+       "img": "n/qt01/imageGen_1783706765563.jpg"
+      },
+      {
+       "id": "imageGen_1783706922093",
+       "k": "img",
+       "label": "",
+       "col": 2,
+       "img": "n/qt01/imageGen_1783706922093.jpg"
+      },
+      {
+       "id": "mediaSource_1783706953215",
+       "k": "in",
+       "label": "Nguồn Media",
+       "col": 0
+      },
+      {
+       "id": "imageGen_1783707051649",
+       "k": "img",
+       "label": "",
+       "col": 3,
+       "img": "n/qt01/imageGen_1783707051649.jpg"
+      },
+      {
+       "id": "videoGen_1783707123369",
+       "k": "vid",
+       "label": "",
+       "col": 4,
+       "img": "n/qt01/videoGen_1783707123369.jpg"
+      },
+      {
+       "id": "imageGen_1783707493556",
+       "k": "img",
+       "label": "",
+       "col": 3,
+       "img": "n/qt01/imageGen_1783707493556.jpg"
+      },
+      {
+       "id": "videoGen_1783707529978",
+       "k": "vid",
+       "label": "",
+       "col": 4,
+       "img": "n/qt01/videoGen_1783707529978.jpg"
+      },
+      {
+       "id": "imageGen_1783708013960",
+       "k": "img",
+       "label": "",
+       "col": 3,
+       "img": "n/qt01/imageGen_1783708013960.jpg"
+      },
+      {
+       "id": "videoGen_1783708030911",
+       "k": "vid",
+       "label": "",
+       "col": 4,
+       "img": "n/qt01/videoGen_1783708030911.jpg"
+      },
+      {
+       "id": "videoGen_1783918928349",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt01/videoGen_1783918928349.jpg"
+      },
+      {
+       "id": "videoGen_1783919003854",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt01/videoGen_1783919003854.jpg"
+      },
+      {
+       "id": "final",
+       "k": "out",
+       "label": "Dựng & cắt theo nhịp",
+       "col": 5
+      }
+     ],
+     "edges": [
+      [
+       "mediaSource_1783706758926",
+       "imageGen_1783706765563"
+      ],
+      [
+       "mediaSource_1783706953215",
+       "imageGen_1783706922093"
+      ],
+      [
+       "imageGen_1783706765563",
+       "imageGen_1783706922093"
+      ],
+      [
+       "imageGen_1783706922093",
+       "imageGen_1783707051649"
+      ],
+      [
+       "imageGen_1783707051649",
+       "videoGen_1783707123369"
+      ],
+      [
+       "imageGen_1783706765563",
+       "videoGen_1783707123369"
+      ],
+      [
+       "imageGen_1783706922093",
+       "imageGen_1783707493556"
+      ],
+      [
+       "imageGen_1783707493556",
+       "videoGen_1783707529978"
+      ],
+      [
+       "imageGen_1783706765563",
+       "videoGen_1783707529978"
+      ],
+      [
+       "imageGen_1783706922093",
+       "imageGen_1783708013960"
+      ],
+      [
+       "imageGen_1783708013960",
+       "videoGen_1783708030911"
+      ],
+      [
+       "imageGen_1783706765563",
+       "videoGen_1783708030911"
+      ],
+      [
+       "imageGen_1783706922093",
+       "videoGen_1783918928349"
+      ],
+      [
+       "imageGen_1783706922093",
+       "videoGen_1783919003854"
+      ],
+      [
+       "videoGen_1783707123369",
+       "final"
+      ],
+      [
+       "videoGen_1783707529978",
+       "final"
+      ],
+      [
+       "videoGen_1783708030911",
+       "final"
+      ],
+      [
+       "videoGen_1783918928349",
+       "final"
+      ],
+      [
+       "videoGen_1783919003854",
+       "final"
+      ]
+     ],
+     "m": {
+      "v": "v/qt01.mp4",
+      "p": "p/qt01.jpg",
+      "dur": 29.6,
+      "w": 1080,
+      "h": 1920
+     }
+    },
+    {
+     "code": "qt02",
+     "tag": "QT02",
+     "title": "Từ bãi đất trống thành biệt thự trong mơ",
+     "desc": "Một bãi đất trống mọc lên thành biệt thự: móng, khung, tường, mái, hoàn thiện, cùng một góc máy.",
+     "nodes": [
+      {
+       "id": "imageGen_batch_1784040504037_0",
+       "k": "in",
+       "label": "Ảnh 1",
+       "col": 0,
+       "img": "i/dfab24b48d.jpg"
+      },
+      {
+       "id": "videoGen_batch_1784040504037_0",
+       "k": "vid",
+       "label": "",
+       "col": 1,
+       "img": "n/qt02/videoGen_batch_1784040504037_0.jpg"
+      },
+      {
+       "id": "imageGen_batch_1784040504037_1",
+       "k": "in",
+       "label": "Ảnh 2",
+       "col": 0,
+       "img": "i/fcd612f926.jpg"
+      },
+      {
+       "id": "videoGen_batch_1784040504037_1",
+       "k": "vid",
+       "label": "",
+       "col": 1,
+       "img": "n/qt02/videoGen_batch_1784040504037_1.jpg"
+      },
+      {
+       "id": "imageGen_batch_1784040504037_2",
+       "k": "in",
+       "label": "Ảnh 3",
+       "col": 0,
+       "img": "i/2b07724982.jpg"
+      },
+      {
+       "id": "videoGen_batch_1784040504037_2",
+       "k": "vid",
+       "label": "",
+       "col": 1,
+       "img": "n/qt02/videoGen_batch_1784040504037_2.jpg"
+      },
+      {
+       "id": "imageGen_batch_1784040504037_3",
+       "k": "in",
+       "label": "Ảnh 4",
+       "col": 0,
+       "img": "i/740eb3a61d.jpg"
+      },
+      {
+       "id": "videoGen_batch_1784040504037_3",
+       "k": "vid",
+       "label": "",
+       "col": 1,
+       "img": "n/qt02/videoGen_batch_1784040504037_3.jpg"
+      },
+      {
+       "id": "imageGen_batch_1784040504037_4",
+       "k": "in",
+       "label": "Ảnh 5",
+       "col": 0,
+       "img": "i/7890ea048f.jpg"
+      },
+      {
+       "id": "videoGen_batch_1784040504037_4",
+       "k": "vid",
+       "label": "",
+       "col": 1,
+       "img": "n/qt02/videoGen_batch_1784040504037_4.jpg"
+      },
+      {
+       "id": "imageGen_batch_1784040504037_5",
+       "k": "in",
+       "label": "Ảnh 6",
+       "col": 0,
+       "img": "i/67db3ac35c.jpg"
+      },
+      {
+       "id": "final",
+       "k": "out",
+       "label": "Dựng & cắt theo nhịp",
+       "col": 2
+      }
+     ],
+     "edges": [
+      [
+       "imageGen_batch_1784040504037_0",
+       "videoGen_batch_1784040504037_0"
+      ],
+      [
+       "imageGen_batch_1784040504037_1",
+       "videoGen_batch_1784040504037_0"
+      ],
+      [
+       "imageGen_batch_1784040504037_1",
+       "videoGen_batch_1784040504037_1"
+      ],
+      [
+       "imageGen_batch_1784040504037_2",
+       "videoGen_batch_1784040504037_1"
+      ],
+      [
+       "imageGen_batch_1784040504037_2",
+       "videoGen_batch_1784040504037_2"
+      ],
+      [
+       "imageGen_batch_1784040504037_3",
+       "videoGen_batch_1784040504037_2"
+      ],
+      [
+       "imageGen_batch_1784040504037_3",
+       "videoGen_batch_1784040504037_3"
+      ],
+      [
+       "imageGen_batch_1784040504037_4",
+       "videoGen_batch_1784040504037_3"
+      ],
+      [
+       "imageGen_batch_1784040504037_4",
+       "videoGen_batch_1784040504037_4"
+      ],
+      [
+       "imageGen_batch_1784040504037_5",
+       "videoGen_batch_1784040504037_4"
+      ],
+      [
+       "videoGen_batch_1784040504037_0",
+       "final"
+      ],
+      [
+       "videoGen_batch_1784040504037_1",
+       "final"
+      ],
+      [
+       "videoGen_batch_1784040504037_2",
+       "final"
+      ],
+      [
+       "videoGen_batch_1784040504037_3",
+       "final"
+      ],
+      [
+       "videoGen_batch_1784040504037_4",
+       "final"
+      ]
+     ],
+     "m": {
+      "v": "v/qt02.mp4",
+      "p": "p/qt02.jpg",
+      "dur": 27.3,
+      "w": 1080,
+      "h": 1920
+     }
+    },
+    {
+     "code": "qt03",
+     "tag": "QT03",
+     "title": "Chàng trai mặc đẹp dưới mọi góc máy",
+     "desc": "Người mẫu nam, nhiều góc máy, cắt theo nhịp nhạc.",
+     "nodes": [
+      {
+       "id": "mediaSource_1784346181726",
+       "k": "in",
+       "label": "Mẫu",
+       "col": 0,
+       "img": "i/eccf55f0e6.jpg"
+      },
+      {
+       "id": "mediaSource_1784346214688",
+       "k": "in",
+       "label": "Váy",
+       "col": 0,
+       "img": "i/1e6ba63695.jpg"
+      },
+      {
+       "id": "imageGen_1784346252622",
+       "k": "img",
+       "label": "tách nền váy",
+       "col": 1,
+       "img": "n/qt03/imageGen_1784346252622.jpg"
+      },
+      {
+       "id": "imageGen_1784346444793",
+       "k": "img",
+       "label": "full body",
+       "col": 2,
+       "img": "n/qt03/imageGen_1784346444793.jpg"
+      },
+      {
+       "id": "imageGen_1784557635523",
+       "k": "img",
+       "label": "cầm quần áo",
+       "col": 2,
+       "img": "n/qt03/imageGen_1784557635523.jpg"
+      },
+      {
+       "id": "imageGen_batch_1784558471633_0",
+       "k": "img",
+       "label": "HIGH",
+       "col": 3,
+       "img": "n/qt03/imageGen_batch_1784558471633_0.jpg"
+      },
+      {
+       "id": "imageGen_batch_1784558471633_1",
+       "k": "img",
+       "label": "LOW",
+       "col": 3,
+       "img": "n/qt03/imageGen_batch_1784558471633_1.jpg"
+      },
+      {
+       "id": "imageGen_batch_1784558471633_2",
+       "k": "img",
+       "label": "BACK",
+       "col": 3,
+       "img": "n/qt03/imageGen_batch_1784558471633_2.jpg"
+      },
+      {
+       "id": "imageGen_batch_1784558471633_3",
+       "k": "img",
+       "label": "MEDIUM",
+       "col": 3,
+       "img": "n/qt03/imageGen_batch_1784558471633_3.jpg"
+      },
+      {
+       "id": "imageGen_batch_1784558471633_4",
+       "k": "img",
+       "label": "CLOSE",
+       "col": 3,
+       "img": "n/qt03/imageGen_batch_1784558471633_4.jpg"
+      },
+      {
+       "id": "videoGen_1784559115143",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt03/videoGen_1784559115143.jpg"
+      },
+      {
+       "id": "videoGen_1784559146890",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt03/videoGen_1784559146890.jpg"
+      },
+      {
+       "id": "videoGen_1784559163522",
+       "k": "vid",
+       "label": "",
+       "col": 4,
+       "img": "n/qt03/videoGen_1784559163522.jpg"
+      },
+      {
+       "id": "videoGen_1784559179675",
+       "k": "vid",
+       "label": "",
+       "col": 4,
+       "img": "n/qt03/videoGen_1784559179675.jpg"
+      },
+      {
+       "id": "videoGen_1784559180860",
+       "k": "vid",
+       "label": "",
+       "col": 4,
+       "img": "n/qt03/videoGen_1784559180860.jpg"
+      },
+      {
+       "id": "videoGen_1784559181819",
+       "k": "vid",
+       "label": "",
+       "col": 4,
+       "img": "n/qt03/videoGen_1784559181819.jpg"
+      },
+      {
+       "id": "videoGen_1784559183129",
+       "k": "vid",
+       "label": "",
+       "col": 4,
+       "img": "n/qt03/videoGen_1784559183129.jpg"
+      },
+      {
+       "id": "final",
+       "k": "out",
+       "label": "Dựng & cắt theo nhịp",
+       "col": 5
+      }
+     ],
+     "edges": [
+      [
+       "mediaSource_1784346214688",
+       "imageGen_1784346252622"
+      ],
+      [
+       "mediaSource_1784346181726",
+       "imageGen_1784346444793"
+      ],
+      [
+       "imageGen_1784346252622",
+       "imageGen_1784346444793"
+      ],
+      [
+       "mediaSource_1784346181726",
+       "imageGen_1784557635523"
+      ],
+      [
+       "imageGen_1784346252622",
+       "imageGen_1784557635523"
+      ],
+      [
+       "imageGen_1784346444793",
+       "imageGen_batch_1784558471633_1"
+      ],
+      [
+       "imageGen_1784346444793",
+       "imageGen_batch_1784558471633_0"
+      ],
+      [
+       "imageGen_1784346444793",
+       "imageGen_batch_1784558471633_2"
+      ],
+      [
+       "imageGen_1784346444793",
+       "imageGen_batch_1784558471633_3"
+      ],
+      [
+       "imageGen_1784346444793",
+       "imageGen_batch_1784558471633_4"
+      ],
+      [
+       "imageGen_1784346252622",
+       "imageGen_batch_1784558471633_4"
+      ],
+      [
+       "imageGen_1784346252622",
+       "imageGen_batch_1784558471633_1"
+      ],
+      [
+       "imageGen_1784346252622",
+       "imageGen_batch_1784558471633_0"
+      ],
+      [
+       "imageGen_1784346252622",
+       "imageGen_batch_1784558471633_2"
+      ],
+      [
+       "imageGen_1784346252622",
+       "imageGen_batch_1784558471633_3"
+      ],
+      [
+       "mediaSource_1784346181726",
+       "videoGen_1784559179675"
+      ],
+      [
+       "imageGen_1784346252622",
+       "videoGen_1784559179675"
+      ],
+      [
+       "imageGen_batch_1784558471633_4",
+       "videoGen_1784559179675"
+      ],
+      [
+       "mediaSource_1784346181726",
+       "videoGen_1784559181819"
+      ],
+      [
+       "imageGen_1784346252622",
+       "videoGen_1784559181819"
+      ],
+      [
+       "imageGen_batch_1784558471633_2",
+       "videoGen_1784559181819"
+      ],
+      [
+       "mediaSource_1784346181726",
+       "videoGen_1784559146890"
+      ],
+      [
+       "imageGen_1784346252622",
+       "videoGen_1784559146890"
+      ],
+      [
+       "imageGen_1784346444793",
+       "videoGen_1784559146890"
+      ],
+      [
+       "mediaSource_1784346181726",
+       "videoGen_1784559163522"
+      ],
+      [
+       "imageGen_1784346252622",
+       "videoGen_1784559163522"
+      ],
+      [
+       "imageGen_batch_1784558471633_1",
+       "videoGen_1784559163522"
+      ],
+      [
+       "mediaSource_1784346181726",
+       "videoGen_1784559180860"
+      ],
+      [
+       "imageGen_1784346252622",
+       "videoGen_1784559180860"
+      ],
+      [
+       "imageGen_batch_1784558471633_0",
+       "videoGen_1784559180860"
+      ],
+      [
+       "mediaSource_1784346181726",
+       "videoGen_1784559183129"
+      ],
+      [
+       "imageGen_1784346252622",
+       "videoGen_1784559183129"
+      ],
+      [
+       "imageGen_batch_1784558471633_3",
+       "videoGen_1784559183129"
+      ],
+      [
+       "mediaSource_1784346181726",
+       "videoGen_1784559115143"
+      ],
+      [
+       "imageGen_1784346252622",
+       "videoGen_1784559115143"
+      ],
+      [
+       "imageGen_1784557635523",
+       "videoGen_1784559115143"
+      ],
+      [
+       "videoGen_1784559115143",
+       "final"
+      ],
+      [
+       "videoGen_1784559146890",
+       "final"
+      ],
+      [
+       "videoGen_1784559163522",
+       "final"
+      ],
+      [
+       "videoGen_1784559179675",
+       "final"
+      ],
+      [
+       "videoGen_1784559180860",
+       "final"
+      ],
+      [
+       "videoGen_1784559181819",
+       "final"
+      ],
+      [
+       "videoGen_1784559183129",
+       "final"
+      ]
+     ],
+     "m": {
+      "v": "v/qt03.mp4",
+      "p": "p/qt03.jpg",
+      "dur": 29.6,
+      "w": 1080,
+      "h": 1920
+     }
+    },
+    {
+     "code": "qt04",
+     "tag": "QT04",
+     "title": "Vừa ngủ dậy đã có outfit xinh",
+     "desc": "Vừa thức dậy, chớp mắt đã lên đồ đi chơi.",
+     "nodes": [
+      {
+       "id": "mediaSource_1784346181726",
+       "k": "in",
+       "label": "Mẫu",
+       "col": 0,
+       "img": "i/7f263813e9.jpg"
+      },
+      {
+       "id": "mediaSource_1784346214688",
+       "k": "in",
+       "label": "Váy",
+       "col": 0,
+       "img": "i/83cfe441a7.jpg"
+      },
+      {
+       "id": "imageGen_1784346252622",
+       "k": "img",
+       "label": "tách nền váy",
+       "col": 1,
+       "img": "n/qt04/imageGen_1784346252622.jpg"
+      },
+      {
+       "id": "imageGen_1784346291084",
+       "k": "img",
+       "label": "ngủ dậy",
+       "col": 1,
+       "img": "n/qt04/imageGen_1784346291084.jpg"
+      },
+      {
+       "id": "imageGen_1784346374736",
+       "k": "img",
+       "label": "mở hộp",
+       "col": 2,
+       "img": "n/qt04/imageGen_1784346374736.jpg"
+      },
+      {
+       "id": "imageGen_1784346444793",
+       "k": "img",
+       "label": "mở hộp 2",
+       "col": 2,
+       "img": "n/qt04/imageGen_1784346444793.jpg"
+      },
+      {
+       "id": "imageGen_1784346619480",
+       "k": "img",
+       "label": "dáng 1",
+       "col": 3,
+       "img": "n/qt04/imageGen_1784346619480.jpg"
+      },
+      {
+       "id": "imageGen_1784346728896",
+       "k": "img",
+       "label": "Dáng 2",
+       "col": 4,
+       "img": "n/qt04/imageGen_1784346728896.jpg"
+      },
+      {
+       "id": "imageGen_1784346769233",
+       "k": "img",
+       "label": "Dáng 3",
+       "col": 4,
+       "img": "n/qt04/imageGen_1784346769233.jpg"
+      },
+      {
+       "id": "imageGen_1784346837640",
+       "k": "img",
+       "label": "Dáng 4",
+       "col": 4,
+       "img": "n/qt04/imageGen_1784346837640.jpg"
+      },
+      {
+       "id": "imageGen_1784346930401",
+       "k": "img",
+       "label": "Dáng 5",
+       "col": 4,
+       "img": "n/qt04/imageGen_1784346930401.jpg"
+      },
+      {
+       "id": "imageGen_1784346978042",
+       "k": "img",
+       "label": "Dáng 5",
+       "col": 4,
+       "img": "n/qt04/imageGen_1784346978042.jpg"
+      },
+      {
+       "id": "videoGen_1784347092091",
+       "k": "vid",
+       "label": "",
+       "col": 2,
+       "img": "n/qt04/videoGen_1784347092091.jpg"
+      },
+      {
+       "id": "videoGen_1784347170643",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt04/videoGen_1784347170643.jpg"
+      },
+      {
+       "id": "videoGen_1784347172171",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt04/videoGen_1784347172171.jpg"
+      },
+      {
+       "id": "videoGen_1784347380685",
+       "k": "vid",
+       "label": "",
+       "col": 4,
+       "img": "n/qt04/videoGen_1784347380685.jpg"
+      },
+      {
+       "id": "videoGen_1784347480122",
+       "k": "vid",
+       "label": "",
+       "col": 5,
+       "img": "n/qt04/videoGen_1784347480122.jpg"
+      },
+      {
+       "id": "videoGen_1784347539581",
+       "k": "vid",
+       "label": "",
+       "col": 5,
+       "img": "n/qt04/videoGen_1784347539581.jpg"
+      },
+      {
+       "id": "videoGen_1784347597746",
+       "k": "vid",
+       "label": "",
+       "col": 5,
+       "img": "n/qt04/videoGen_1784347597746.jpg"
+      },
+      {
+       "id": "videoGen_1784347689461",
+       "k": "vid",
+       "label": "",
+       "col": 5,
+       "img": "n/qt04/videoGen_1784347689461.jpg"
+      },
+      {
+       "id": "videoGen_1784347737830",
+       "k": "vid",
+       "label": "",
+       "col": 5,
+       "img": "n/qt04/videoGen_1784347737830.jpg"
+      },
+      {
+       "id": "final",
+       "k": "out",
+       "label": "Dựng & cắt theo nhịp",
+       "col": 6
+      }
+     ],
+     "edges": [
+      [
+       "mediaSource_1784346214688",
+       "imageGen_1784346252622"
+      ],
+      [
+       "mediaSource_1784346181726",
+       "imageGen_1784346291084"
+      ],
+      [
+       "imageGen_1784346291084",
+       "imageGen_1784346374736"
+      ],
+      [
+       "mediaSource_1784346181726",
+       "imageGen_1784346444793"
+      ],
+      [
+       "imageGen_1784346252622",
+       "imageGen_1784346444793"
+      ],
+      [
+       "imageGen_1784346291084",
+       "imageGen_1784346444793"
+      ],
+      [
+       "mediaSource_1784346181726",
+       "imageGen_1784346619480"
+      ],
+      [
+       "imageGen_1784346252622",
+       "imageGen_1784346619480"
+      ],
+      [
+       "imageGen_1784346444793",
+       "imageGen_1784346619480"
+      ],
+      [
+       "imageGen_1784346619480",
+       "imageGen_1784346728896"
+      ],
+      [
+       "imageGen_1784346619480",
+       "imageGen_1784346769233"
+      ],
+      [
+       "imageGen_1784346619480",
+       "imageGen_1784346837640"
+      ],
+      [
+       "imageGen_1784346619480",
+       "imageGen_1784346930401"
+      ],
+      [
+       "imageGen_1784346619480",
+       "imageGen_1784346978042"
+      ],
+      [
+       "mediaSource_1784346181726",
+       "videoGen_1784347092091"
+      ],
+      [
+       "imageGen_1784346291084",
+       "videoGen_1784347092091"
+      ],
+      [
+       "mediaSource_1784346181726",
+       "videoGen_1784347170643"
+      ],
+      [
+       "imageGen_1784346252622",
+       "videoGen_1784347170643"
+      ],
+      [
+       "imageGen_1784346374736",
+       "videoGen_1784347170643"
+      ],
+      [
+       "mediaSource_1784346181726",
+       "videoGen_1784347172171"
+      ],
+      [
+       "imageGen_1784346252622",
+       "videoGen_1784347172171"
+      ],
+      [
+       "imageGen_1784346444793",
+       "videoGen_1784347172171"
+      ],
+      [
+       "mediaSource_1784346181726",
+       "videoGen_1784347380685"
+      ],
+      [
+       "imageGen_1784346252622",
+       "videoGen_1784347380685"
+      ],
+      [
+       "imageGen_1784346619480",
+       "videoGen_1784347380685"
+      ],
+      [
+       "mediaSource_1784346181726",
+       "videoGen_1784347480122"
+      ],
+      [
+       "imageGen_1784346252622",
+       "videoGen_1784347480122"
+      ],
+      [
+       "imageGen_1784346728896",
+       "videoGen_1784347480122"
+      ],
+      [
+       "mediaSource_1784346181726",
+       "videoGen_1784347539581"
+      ],
+      [
+       "imageGen_1784346252622",
+       "videoGen_1784347539581"
+      ],
+      [
+       "imageGen_1784346930401",
+       "videoGen_1784347539581"
+      ],
+      [
+       "mediaSource_1784346181726",
+       "videoGen_1784347597746"
+      ],
+      [
+       "imageGen_1784346252622",
+       "videoGen_1784347597746"
+      ],
+      [
+       "imageGen_1784346769233",
+       "videoGen_1784347597746"
+      ],
+      [
+       "mediaSource_1784346181726",
+       "videoGen_1784347689461"
+      ],
+      [
+       "imageGen_1784346252622",
+       "videoGen_1784347689461"
+      ],
+      [
+       "imageGen_1784346837640",
+       "videoGen_1784347689461"
+      ],
+      [
+       "mediaSource_1784346181726",
+       "videoGen_1784347737830"
+      ],
+      [
+       "imageGen_1784346252622",
+       "videoGen_1784347737830"
+      ],
+      [
+       "imageGen_1784346978042",
+       "videoGen_1784347737830"
+      ],
+      [
+       "videoGen_1784347092091",
+       "final"
+      ],
+      [
+       "videoGen_1784347170643",
+       "final"
+      ],
+      [
+       "videoGen_1784347172171",
+       "final"
+      ],
+      [
+       "videoGen_1784347380685",
+       "final"
+      ],
+      [
+       "videoGen_1784347480122",
+       "final"
+      ],
+      [
+       "videoGen_1784347539581",
+       "final"
+      ],
+      [
+       "videoGen_1784347597746",
+       "final"
+      ],
+      [
+       "videoGen_1784347689461",
+       "final"
+      ],
+      [
+       "videoGen_1784347737830",
+       "final"
+      ]
+     ],
+     "m": {
+      "v": "v/qt04.mp4",
+      "p": "p/qt04.jpg",
+      "dur": 29.1,
+      "w": 1080,
+      "h": 1920
+     }
+    },
+    {
+     "code": "qt05",
+     "tag": "QT05",
+     "title": "Hai cô bạn thân đổi đồ trong chớp mắt",
+     "desc": "Hai cô gái cùng khoe hai bộ đồ và tự giới thiệu chất liệu.",
+     "nodes": [
+      {
+       "id": "mediaSource_1788585461027",
+       "k": "in",
+       "label": "thời trang 1",
+       "col": 0,
+       "img": "i/fabc6a0fc7.jpg"
+      },
+      {
+       "id": "mediaSource_1788585468312",
+       "k": "in",
+       "label": "Thời trang 2",
+       "col": 0,
+       "img": "i/709feca125.jpg"
+      },
+      {
+       "id": "mediaSource_1788585487550",
+       "k": "in",
+       "label": "Ảnh hai cô gái",
+       "col": 0,
+       "img": "i/a852c39664.jpg"
+      },
+      {
+       "id": "imageGen_1788585527908",
+       "k": "img",
+       "label": "Tách nền trang phục 1",
+       "col": 1,
+       "img": "n/qt05/imageGen_1788585527908.jpg"
+      },
+      {
+       "id": "imageGen_1788585555857",
+       "k": "img",
+       "label": "Tách nền trang phục 2",
+       "col": 1,
+       "img": "n/qt05/imageGen_1788585555857.jpg"
+      },
+      {
+       "id": "imageGen_1788585591520",
+       "k": "img",
+       "label": "",
+       "col": 2,
+       "img": "n/qt05/imageGen_1788585591520.jpg"
+      },
+      {
+       "id": "aiAgent_1788585632054",
+       "k": "ai",
+       "label": "",
+       "col": 2
+      },
+      {
+       "id": "aiAgent_1788585666424",
+       "k": "ai",
+       "label": "",
+       "col": 2
+      },
+      {
+       "id": "text_1788585685645",
+       "k": "txt",
+       "label": "",
+       "col": 3
+      },
+      {
+       "id": "text_1788585694442",
+       "k": "txt",
+       "label": "",
+       "col": 3
+      },
+      {
+       "id": "aiAgent_1788585703030",
+       "k": "ai",
+       "label": "",
+       "col": 3
+      },
+      {
+       "id": "text_1788585735582",
+       "k": "txt",
+       "label": "",
+       "col": 4
+      },
+      {
+       "id": "videoGen_1788585744034",
+       "k": "vid",
+       "label": "",
+       "col": 5,
+       "img": "n/qt05/videoGen_1788585744034.jpg"
+      },
+      {
+       "id": "final",
+       "k": "out",
+       "label": "Dựng & cắt theo nhịp",
+       "col": 6
+      }
+     ],
+     "edges": [
+      [
+       "mediaSource_1788585461027",
+       "imageGen_1788585527908"
+      ],
+      [
+       "mediaSource_1788585468312",
+       "imageGen_1788585555857"
+      ],
+      [
+       "mediaSource_1788585487550",
+       "imageGen_1788585591520"
+      ],
+      [
+       "imageGen_1788585527908",
+       "imageGen_1788585591520"
+      ],
+      [
+       "imageGen_1788585555857",
+       "imageGen_1788585591520"
+      ],
+      [
+       "imageGen_1788585527908",
+       "aiAgent_1788585632054"
+      ],
+      [
+       "imageGen_1788585555857",
+       "aiAgent_1788585666424"
+      ],
+      [
+       "aiAgent_1788585632054",
+       "text_1788585685645"
+      ],
+      [
+       "aiAgent_1788585666424",
+       "text_1788585694442"
+      ],
+      [
+       "imageGen_1788585591520",
+       "aiAgent_1788585703030"
+      ],
+      [
+       "aiAgent_1788585703030",
+       "text_1788585735582"
+      ],
+      [
+       "imageGen_1788585591520",
+       "videoGen_1788585744034"
+      ],
+      [
+       "text_1788585735582",
+       "videoGen_1788585744034"
+      ],
+      [
+       "text_1788585685645",
+       "videoGen_1788585744034"
+      ],
+      [
+       "text_1788585694442",
+       "videoGen_1788585744034"
+      ],
+      [
+       "videoGen_1788585744034",
+       "final"
+      ]
+     ],
+     "m": {
+      "v": "v/qt05.mp4",
+      "p": "p/qt05.jpg",
+      "dur": 13.2,
+      "w": 1080,
+      "h": 1920
+     }
+    },
+    {
+     "code": "qt06",
+     "tag": "QT06",
+     "title": "Lucy mách nhỏ cách phối đồ đi làm",
+     "desc": "Lucy ngồi podcast, nói chuyện thẳng vào ống kính.",
+     "nodes": [
+      {
+       "id": "aiAgent_1788888463771",
+       "k": "ai",
+       "label": "",
+       "col": 1
+      },
+      {
+       "id": "text_1788888509615",
+       "k": "txt",
+       "label": "",
+       "col": 0
+      },
+      {
+       "id": "text_1788888596054",
+       "k": "txt",
+       "label": "",
+       "col": 2
+      },
+      {
+       "id": "mediaSource_1788888689412",
+       "k": "in",
+       "label": "Lucy",
+       "col": 0,
+       "img": "i/7e2a3501a1.jpg"
+      },
+      {
+       "id": "videoGen_1788888727436",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt06/videoGen_1788888727436.jpg"
+      },
+      {
+       "id": "imageExtractor_1788889069362",
+       "k": "ext",
+       "label": "",
+       "col": 4,
+       "img": "n/qt06/imageExtractor_1788889069362.jpg"
+      },
+      {
+       "id": "text_1788889128041",
+       "k": "txt",
+       "label": "",
+       "col": 0
+      },
+      {
+       "id": "aiAgent_1788889129183",
+       "k": "ai",
+       "label": "",
+       "col": 1
+      },
+      {
+       "id": "videoGen_1788890532573",
+       "k": "vid",
+       "label": "",
+       "col": 5,
+       "img": "n/qt06/videoGen_1788890532573.jpg"
+      },
+      {
+       "id": "final",
+       "k": "out",
+       "label": "Dựng & cắt theo nhịp",
+       "col": 6
+      }
+     ],
+     "edges": [
+      [
+       "text_1788888509615",
+       "aiAgent_1788888463771"
+      ],
+      [
+       "aiAgent_1788888463771",
+       "text_1788888596054"
+      ],
+      [
+       "mediaSource_1788888689412",
+       "videoGen_1788888727436"
+      ],
+      [
+       "text_1788888596054",
+       "videoGen_1788888727436"
+      ],
+      [
+       "videoGen_1788888727436",
+       "imageExtractor_1788889069362"
+      ],
+      [
+       "text_1788889128041",
+       "aiAgent_1788889129183"
+      ],
+      [
+       "imageExtractor_1788889069362",
+       "videoGen_1788890532573"
+      ],
+      [
+       "aiAgent_1788889129183",
+       "videoGen_1788890532573"
+      ],
+      [
+       "videoGen_1788890532573",
+       "final"
+      ]
+     ],
+     "m": {
+      "v": "v/qt06.mp4",
+      "p": "p/qt06.jpg",
+      "dur": 21.8,
+      "w": 1080,
+      "h": 1920
+     }
+    },
+    {
+     "code": "qt07",
+     "tag": "QT07",
+     "title": "Đi xem nhà phố biển cùng Lucy",
+     "desc": "Lucy dẫn khách đi một vòng khu biệt thự cao cấp và nói suốt video.",
+     "nodes": [
+      {
+       "id": "mediaSource_1789184413023",
+       "k": "in",
+       "label": "Lucy",
+       "col": 0,
+       "img": "i/fdbe0925c7.jpg"
+      },
+      {
+       "id": "mediaSource_1789184472997",
+       "k": "in",
+       "label": "Bối cảnh",
+       "col": 0,
+       "img": "i/e70aec7389.jpg"
+      },
+      {
+       "id": "imageGen_1789184938538",
+       "k": "img",
+       "label": "",
+       "col": 1,
+       "img": "n/qt07/imageGen_1789184938538.jpg"
+      },
+      {
+       "id": "videoGen_1789185345852",
+       "k": "vid",
+       "label": "",
+       "col": 2,
+       "img": "n/qt07/videoGen_1789185345852.jpg"
+      },
+      {
+       "id": "text_1789185352928",
+       "k": "txt",
+       "label": "",
+       "col": 0
+      },
+      {
+       "id": "text_1789185839549",
+       "k": "txt",
+       "label": "",
+       "col": 0
+      },
+      {
+       "id": "imageExtractor_1789185891397",
+       "k": "ext",
+       "label": "",
+       "col": 3,
+       "img": "n/qt07/imageExtractor_1789185891397.jpg"
+      },
+      {
+       "id": "videoGen_1789185931013",
+       "k": "vid",
+       "label": "",
+       "col": 4,
+       "img": "n/qt07/videoGen_1789185931013.jpg"
+      },
+      {
+       "id": "mediaSource_1789186204351",
+       "k": "in",
+       "label": "Bối cảnh",
+       "col": 0,
+       "img": "i/ee0c9c7a10.jpg"
+      },
+      {
+       "id": "imageGen_1789186309913",
+       "k": "img",
+       "label": "",
+       "col": 1,
+       "img": "n/qt07/imageGen_1789186309913.jpg"
+      },
+      {
+       "id": "videoGen_1789186351240",
+       "k": "vid",
+       "label": "",
+       "col": 2,
+       "img": "n/qt07/videoGen_1789186351240.jpg"
+      },
+      {
+       "id": "text_1789186360628",
+       "k": "txt",
+       "label": "",
+       "col": 0
+      },
+      {
+       "id": "text_1789186420175",
+       "k": "txt",
+       "label": "",
+       "col": 0
+      },
+      {
+       "id": "videoGen_1789186445969",
+       "k": "vid",
+       "label": "",
+       "col": 1,
+       "img": "n/qt07/videoGen_1789186445969.jpg"
+      },
+      {
+       "id": "final",
+       "k": "out",
+       "label": "Dựng & cắt theo nhịp",
+       "col": 5
+      }
+     ],
+     "edges": [
+      [
+       "mediaSource_1789184413023",
+       "imageGen_1789184938538"
+      ],
+      [
+       "mediaSource_1789184472997",
+       "imageGen_1789184938538"
+      ],
+      [
+       "text_1789185352928",
+       "videoGen_1789185345852"
+      ],
+      [
+       "imageGen_1789184938538",
+       "videoGen_1789185345852"
+      ],
+      [
+       "videoGen_1789185345852",
+       "imageExtractor_1789185891397"
+      ],
+      [
+       "imageExtractor_1789185891397",
+       "videoGen_1789185931013"
+      ],
+      [
+       "text_1789185839549",
+       "videoGen_1789185931013"
+      ],
+      [
+       "mediaSource_1789184413023",
+       "imageGen_1789186309913"
+      ],
+      [
+       "mediaSource_1789186204351",
+       "imageGen_1789186309913"
+      ],
+      [
+       "imageGen_1789186309913",
+       "videoGen_1789186351240"
+      ],
+      [
+       "text_1789186360628",
+       "videoGen_1789186351240"
+      ],
+      [
+       "mediaSource_1789184413023",
+       "videoGen_1789186445969"
+      ],
+      [
+       "text_1789186420175",
+       "videoGen_1789186445969"
+      ],
+      [
+       "videoGen_1789185931013",
+       "final"
+      ],
+      [
+       "videoGen_1789186351240",
+       "final"
+      ],
+      [
+       "videoGen_1789186445969",
+       "final"
+      ]
+     ],
+     "m": {
+      "v": "v/qt07.mp4",
+      "p": "p/qt07.jpg",
+      "dur": 29.4,
+      "w": 1080,
+      "h": 1920
+     }
+    },
+    {
+     "code": "qt08",
+     "tag": "QT08",
+     "title": "Đạp xe dạo phố cực chill",
+     "desc": "Lucy đạp xe theo đúng chuyển động của clip mẫu.",
+     "nodes": [
+      {
+       "id": "mediaSource_1788585461027",
+       "k": "in",
+       "label": "Trang phục",
+       "col": 0,
+       "img": "i/38d712dd6b.jpg"
+      },
+      {
+       "id": "mediaSource_1788585487550",
+       "k": "in",
+       "label": "Người mẫu",
+       "col": 0,
+       "img": "i/7f263813e9.jpg"
+      },
+      {
+       "id": "imageGen_1788585527908",
+       "k": "img",
+       "label": "Tách nền trang phục 1",
+       "col": 1,
+       "img": "n/qt08/imageGen_1788585527908.jpg"
+      },
+      {
+       "id": "imageGen_1788585591520",
+       "k": "img",
+       "label": "mặc đồ",
+       "col": 2,
+       "img": "n/qt08/imageGen_1788585591520.jpg"
+      },
+      {
+       "id": "videoGen_1788585744034",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt08/videoGen_1788585744034.jpg"
+      },
+      {
+       "id": "mediaSource_1790235775109",
+       "k": "in",
+       "label": "video tham chiếu",
+       "col": 0,
+       "img": "i/02cb1e038c.jpg"
+      },
+      {
+       "id": "final",
+       "k": "out",
+       "label": "Dựng & cắt theo nhịp",
+       "col": 4
+      }
+     ],
+     "edges": [
+      [
+       "mediaSource_1788585461027",
+       "imageGen_1788585527908"
+      ],
+      [
+       "mediaSource_1788585487550",
+       "imageGen_1788585591520"
+      ],
+      [
+       "imageGen_1788585527908",
+       "imageGen_1788585591520"
+      ],
+      [
+       "imageGen_1788585591520",
+       "videoGen_1788585744034"
+      ],
+      [
+       "mediaSource_1790235775109",
+       "videoGen_1788585744034"
+      ],
+      [
+       "videoGen_1788585744034",
+       "final"
+      ]
+     ],
+     "m": {
+      "v": "v/qt08.mp4",
+      "p": "p/qt08.jpg",
+      "dur": 12.7,
+      "w": 1080,
+      "h": 1920
+     }
+    },
+    {
+     "code": "qt09",
+     "tag": "QT09",
+     "title": "Xoài cát Chu ngọt lịm từ vườn",
+     "desc": "Review nông sản, cận cảnh, có lời thoại.",
+     "nodes": [
+      {
+       "id": "aiAgent_1790270460462",
+       "k": "ai",
+       "label": "scene 1",
+       "col": 1
+      },
+      {
+       "id": "text_1790270560226",
+       "k": "txt",
+       "label": "Tên cây trồng",
+       "col": 0
+      },
+      {
+       "id": "text_1790270811287",
+       "k": "txt",
+       "label": "tên sản phẩm",
+       "col": 0
+      },
+      {
+       "id": "aiAgent_1790271383288",
+       "k": "ai",
+       "label": "scene 2",
+       "col": 1
+      },
+      {
+       "id": "videoGen_1790271408498",
+       "k": "vid",
+       "label": "",
+       "col": 2,
+       "img": "n/qt09/videoGen_1790271408498.jpg"
+      },
+      {
+       "id": "text_1790271679944",
+       "k": "txt",
+       "label": "",
+       "col": 0
+      },
+      {
+       "id": "imageGen_1790271740526",
+       "k": "img",
+       "label": "",
+       "col": 1,
+       "img": "n/qt09/imageGen_1790271740526.jpg"
+      },
+      {
+       "id": "text_1790271816260",
+       "k": "txt",
+       "label": "PROMPT SCENE 1",
+       "col": 1
+      },
+      {
+       "id": "mediaSource_1790272077374",
+       "k": "in",
+       "label": "Sản phẩm",
+       "col": 0,
+       "img": "i/dc361a5490.jpg"
+      },
+      {
+       "id": "videoGen_1790272746475",
+       "k": "vid",
+       "label": "",
+       "col": 2,
+       "img": "n/qt09/videoGen_1790272746475.jpg"
+      },
+      {
+       "id": "aiAgent_1790272836747",
+       "k": "ai",
+       "label": "scene 3",
+       "col": 1
+      },
+      {
+       "id": "videoGen_1790273270153",
+       "k": "vid",
+       "label": "",
+       "col": 2,
+       "img": "n/qt09/videoGen_1790273270153.jpg"
+      },
+      {
+       "id": "videoGen_1790273890232",
+       "k": "vid",
+       "label": "",
+       "col": 1,
+       "img": "n/qt09/videoGen_1790273890232.jpg"
+      },
+      {
+       "id": "final",
+       "k": "out",
+       "label": "Dựng & cắt theo nhịp",
+       "col": 3
+      }
+     ],
+     "edges": [
+      [
+       "text_1790270560226",
+       "aiAgent_1790270460462"
+      ],
+      [
+       "text_1790270811287",
+       "aiAgent_1790270460462"
+      ],
+      [
+       "text_1790270560226",
+       "aiAgent_1790271383288"
+      ],
+      [
+       "text_1790270811287",
+       "aiAgent_1790271383288"
+      ],
+      [
+       "text_1790271679944",
+       "imageGen_1790271740526"
+      ],
+      [
+       "imageGen_1790271740526",
+       "videoGen_1790271408498"
+      ],
+      [
+       "text_1790271816260",
+       "videoGen_1790271408498"
+      ],
+      [
+       "aiAgent_1790270460462",
+       "videoGen_1790271408498"
+      ],
+      [
+       "text_1790271679944",
+       "text_1790271816260"
+      ],
+      [
+       "mediaSource_1790272077374",
+       "videoGen_1790271408498"
+      ],
+      [
+       "text_1790271816260",
+       "videoGen_1790272746475"
+      ],
+      [
+       "imageGen_1790271740526",
+       "videoGen_1790272746475"
+      ],
+      [
+       "mediaSource_1790272077374",
+       "videoGen_1790272746475"
+      ],
+      [
+       "aiAgent_1790271383288",
+       "videoGen_1790272746475"
+      ],
+      [
+       "text_1790270560226",
+       "aiAgent_1790272836747"
+      ],
+      [
+       "text_1790270811287",
+       "aiAgent_1790272836747"
+      ],
+      [
+       "imageGen_1790271740526",
+       "videoGen_1790273270153"
+      ],
+      [
+       "mediaSource_1790272077374",
+       "videoGen_1790273270153"
+      ],
+      [
+       "text_1790271816260",
+       "videoGen_1790273270153"
+      ],
+      [
+       "aiAgent_1790272836747",
+       "videoGen_1790273270153"
+      ],
+      [
+       "text_1790270560226",
+       "videoGen_1790273890232"
+      ],
+      [
+       "videoGen_1790271408498",
+       "final"
+      ],
+      [
+       "videoGen_1790272746475",
+       "final"
+      ],
+      [
+       "videoGen_1790273270153",
+       "final"
+      ],
+      [
+       "videoGen_1790273890232",
+       "final"
+      ]
+     ],
+     "m": {
+      "v": "v/qt09.mp4",
+      "p": "p/qt09.jpg",
+      "dur": 23.4,
+      "w": 1080,
+      "h": 1920
+     }
+    },
+    {
+     "code": "qt10",
+     "tag": "QT10",
+     "title": "Lucy nhảy TikTok, đổi váy liền tay",
+     "desc": "Lucy nhảy theo điệu trend TikTok, giữ nguyên từng động tác.",
+     "nodes": [
+      {
+       "id": "mediaSource_1788585461027",
+       "k": "in",
+       "label": "Trang phục",
+       "col": 0,
+       "img": "i/daf66bc905.jpg"
+      },
+      {
+       "id": "mediaSource_1788585487550",
+       "k": "in",
+       "label": "Người mẫu",
+       "col": 0,
+       "img": "i/7f263813e9.jpg"
+      },
+      {
+       "id": "imageGen_1788585527908",
+       "k": "img",
+       "label": "Tách nền trang phục 1",
+       "col": 1,
+       "img": "n/qt10/imageGen_1788585527908.jpg"
+      },
+      {
+       "id": "imageGen_1788585591520",
+       "k": "img",
+       "label": "mặc đồ",
+       "col": 2,
+       "img": "n/qt10/imageGen_1788585591520.jpg"
+      },
+      {
+       "id": "videoGen_1788585744034",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt10/videoGen_1788585744034.jpg"
+      },
+      {
+       "id": "mediaSource_1790235775109",
+       "k": "in",
+       "label": "video tham chiếu",
+       "col": 0,
+       "img": "i/7ffc6847f0.jpg"
+      },
+      {
+       "id": "imageGen_1790330092975",
+       "k": "img",
+       "label": "mặc đồ 7",
+       "col": 2,
+       "img": "n/qt10/imageGen_1790330092975.jpg"
+      },
+      {
+       "id": "mediaSource_1790330100666",
+       "k": "in",
+       "label": "video tham chiếu 8",
+       "col": 0,
+       "img": "i/b0d7761443.jpg"
+      },
+      {
+       "id": "videoGen_1790330106963",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt10/videoGen_1790330106963.jpg"
+      },
+      {
+       "id": "imageGen_1790362511410",
+       "k": "img",
+       "label": "Tách nền trang phục 3",
+       "col": 1,
+       "img": "n/qt10/imageGen_1790362511410.jpg"
+      },
+      {
+       "id": "mediaSource_1790362516791",
+       "k": "in",
+       "label": "Trang phục 4",
+       "col": 0,
+       "img": "i/02b9c5f8cd.jpg"
+      },
+      {
+       "id": "final",
+       "k": "out",
+       "label": "Dựng & cắt theo nhịp",
+       "col": 4
+      }
+     ],
+     "edges": [
+      [
+       "mediaSource_1788585461027",
+       "imageGen_1788585527908"
+      ],
+      [
+       "mediaSource_1788585487550",
+       "imageGen_1788585591520"
+      ],
+      [
+       "imageGen_1788585527908",
+       "imageGen_1788585591520"
+      ],
+      [
+       "imageGen_1788585591520",
+       "videoGen_1788585744034"
+      ],
+      [
+       "mediaSource_1790235775109",
+       "videoGen_1788585744034"
+      ],
+      [
+       "mediaSource_1788585487550",
+       "imageGen_1790330092975"
+      ],
+      [
+       "imageGen_1790330092975",
+       "videoGen_1790330106963"
+      ],
+      [
+       "mediaSource_1790330100666",
+       "videoGen_1790330106963"
+      ],
+      [
+       "mediaSource_1790362516791",
+       "imageGen_1790362511410"
+      ],
+      [
+       "imageGen_1790362511410",
+       "imageGen_1790330092975"
+      ],
+      [
+       "videoGen_1788585744034",
+       "final"
+      ],
+      [
+       "videoGen_1790330106963",
+       "final"
+      ]
+     ],
+     "m": {
+      "v": "v/qt10.mp4",
+      "p": "p/qt10.jpg",
+      "dur": 14.6,
+      "w": 1080,
+      "h": 1920
+     }
+    },
+    {
+     "code": "qt11",
+     "tag": "QT11",
+     "title": "Ba cô nàng, một phong cách",
+     "desc": "Ba người mẫu cùng gương mặt Lucy, mỗi người một set đồ.",
+     "nodes": [
+      {
+       "id": "mediaSource_1788585461027",
+       "k": "in",
+       "label": "Trang phục",
+       "col": 0,
+       "img": "i/46e8e758fd.jpg"
+      },
+      {
+       "id": "mediaSource_1788585487550",
+       "k": "in",
+       "label": "Người mẫu",
+       "col": 0,
+       "img": "i/801ebd52da.jpg"
+      },
+      {
+       "id": "imageGen_1788585527908",
+       "k": "img",
+       "label": "Tách nền trang phục 1",
+       "col": 1,
+       "img": "n/qt11/imageGen_1788585527908.jpg"
+      },
+      {
+       "id": "imageGen_1788585591520",
+       "k": "img",
+       "label": "mặc đồ",
+       "col": 2,
+       "img": "n/qt11/imageGen_1788585591520.jpg"
+      },
+      {
+       "id": "videoGen_1788585744034",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt11/videoGen_1788585744034.jpg"
+      },
+      {
+       "id": "videoGen_1790483006852",
+       "k": "vid",
+       "label": "",
+       "col": 3
+      },
+      {
+       "id": "videoGen_1790488058387",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt11/videoGen_1790488058387.jpg"
+      },
+      {
+       "id": "final",
+       "k": "out",
+       "label": "Dựng & cắt theo nhịp",
+       "col": 4
+      }
+     ],
+     "edges": [
+      [
+       "mediaSource_1788585461027",
+       "imageGen_1788585527908"
+      ],
+      [
+       "mediaSource_1788585487550",
+       "imageGen_1788585591520"
+      ],
+      [
+       "imageGen_1788585527908",
+       "imageGen_1788585591520"
+      ],
+      [
+       "imageGen_1788585591520",
+       "videoGen_1788585744034"
+      ],
+      [
+       "imageGen_1788585591520",
+       "videoGen_1790483006852"
+      ],
+      [
+       "mediaSource_1788585487550",
+       "videoGen_1790488058387"
+      ],
+      [
+       "imageGen_1788585591520",
+       "videoGen_1790488058387"
+      ],
+      [
+       "videoGen_1788585744034",
+       "final"
+      ],
+      [
+       "videoGen_1790483006852",
+       "final"
+      ],
+      [
+       "videoGen_1790488058387",
+       "final"
+      ]
+     ],
+     "m": {
+      "v": "v/qt11.mp4",
+      "p": "p/qt11.jpg",
+      "dur": 12.9,
+      "w": 1080,
+      "h": 1920
+     }
+    },
+    {
+     "code": "qt12",
+     "tag": "QT12",
+     "title": "Phim hoạt hình: Cáo và Vịt con",
+     "desc": "Phim hoạt hình ngắn dựng từ kịch bản, phụ đề Anh và Việt.",
+     "nodes": [
+      {
+       "id": "text_1790673563883",
+       "k": "txt",
+       "label": "cài đặt",
+       "col": 0
+      },
+      {
+       "id": "text_1790673569097",
+       "k": "txt",
+       "label": "kịch bản",
+       "col": 0
+      },
+      {
+       "id": "aiAgent_1790673577813",
+       "k": "ai",
+       "label": "",
+       "col": 1
+      },
+      {
+       "id": "videoGen_1790673582371",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt12/videoGen_1790673582371.jpg"
+      },
+      {
+       "id": "videoGen_1790675474658",
+       "k": "vid",
+       "label": "",
+       "col": 5,
+       "img": "n/qt12/videoGen_1790675474658.jpg"
+      },
+      {
+       "id": "imageExtractor_1790675485323",
+       "k": "ext",
+       "label": "",
+       "col": 4,
+       "img": "n/qt12/imageExtractor_1790675485323.jpg"
+      },
+      {
+       "id": "imageExtractor_1790675698095",
+       "k": "ext",
+       "label": "",
+       "col": 6,
+       "img": "n/qt12/imageExtractor_1790675698095.jpg"
+      },
+      {
+       "id": "videoGen_1790675705138",
+       "k": "vid",
+       "label": "",
+       "col": 7,
+       "img": "n/qt12/videoGen_1790675705138.jpg"
+      },
+      {
+       "id": "imageGen_1790679328664",
+       "k": "img",
+       "label": "",
+       "col": 2,
+       "img": "n/qt12/imageGen_1790679328664.jpg"
+      },
+      {
+       "id": "text_1790706494953",
+       "k": "txt",
+       "label": "Danh sách phong cách",
+       "col": 0
+      },
+      {
+       "id": "final",
+       "k": "out",
+       "label": "Dựng & cắt theo nhịp",
+       "col": 8
+      }
+     ],
+     "edges": [
+      [
+       "text_1790673563883",
+       "aiAgent_1790673577813"
+      ],
+      [
+       "text_1790673569097",
+       "aiAgent_1790673577813"
+      ],
+      [
+       "videoGen_1790673582371",
+       "imageExtractor_1790675485323"
+      ],
+      [
+       "videoGen_1790675474658",
+       "imageExtractor_1790675698095"
+      ],
+      [
+       "text_1790673563883",
+       "videoGen_1790673582371"
+      ],
+      [
+       "text_1790673563883",
+       "videoGen_1790675474658"
+      ],
+      [
+       "text_1790673563883",
+       "videoGen_1790675705138"
+      ],
+      [
+       "aiAgent_1790673577813",
+       "imageGen_1790679328664"
+      ],
+      [
+       "text_1790673563883",
+       "imageGen_1790679328664"
+      ],
+      [
+       "imageGen_1790679328664",
+       "videoGen_1790673582371"
+      ],
+      [
+       "imageGen_1790679328664",
+       "videoGen_1790675474658"
+      ],
+      [
+       "imageExtractor_1790675485323",
+       "videoGen_1790675474658"
+      ],
+      [
+       "imageGen_1790679328664",
+       "videoGen_1790675705138"
+      ],
+      [
+       "imageExtractor_1790675698095",
+       "videoGen_1790675705138"
+      ],
+      [
+       "aiAgent_1790673577813",
+       "videoGen_1790673582371"
+      ],
+      [
+       "aiAgent_1790673577813",
+       "videoGen_1790675474658"
+      ],
+      [
+       "aiAgent_1790673577813",
+       "videoGen_1790675705138"
+      ],
+      [
+       "videoGen_1790675705138",
+       "final"
+      ]
+     ],
+     "m": {
+      "v": "v/qt12.mp4",
+      "p": "p/qt12.jpg",
+      "dur": 29.2,
+      "w": 1920,
+      "h": 1080
+     },
+     "link": {
+      "href": "https://claude.ai/artifact/3oQrJuC8r8GKoKjGY7awbt",
+      "label": "Xem thêm phim hoạt hình ở D92 Kids"
+     }
+    },
+    {
+     "code": "qt13",
+     "tag": "QT13",
+     "title": "Thử đồ cùng ma-nơ-canh trong boutique",
+     "desc": "Ma-nơ-canh trong boutique hoá thành Lucy mặc từng bộ đồ.",
+     "nodes": [
+      {
+       "id": "imageGen_1788585527908",
+       "k": "img",
+       "label": "Tách nền trang phục 1",
+       "col": 1,
+       "img": "n/qt13/imageGen_1788585527908.jpg"
+      },
+      {
+       "id": "imageGen_1788585591520",
+       "k": "img",
+       "label": "",
+       "col": 2,
+       "img": "n/qt13/imageGen_1788585591520.jpg"
+      },
+      {
+       "id": "videoGen_1788585744034",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt13/videoGen_1788585744034.jpg"
+      },
+      {
+       "id": "mediaSource_1788752506390",
+       "k": "in",
+       "label": "Nguồn media 2",
+       "col": 0,
+       "img": "i/2590a4e61f.jpg"
+      },
+      {
+       "id": "mediaSource_1788754266362",
+       "k": "in",
+       "label": "Người mẫu",
+       "col": 0,
+       "img": "i/f17047e24f.jpg"
+      },
+      {
+       "id": "mediaSource_1790754683694",
+       "k": "in",
+       "label": "Bối cảnh",
+       "col": 0,
+       "img": "i/dd61d44865.jpg"
+      },
+      {
+       "id": "mediaSource_1790755441289",
+       "k": "in",
+       "label": "Nguồn media 4",
+       "col": 0,
+       "img": "i/46e8e758fd.jpg"
+      },
+      {
+       "id": "imageGen_1790755510076",
+       "k": "img",
+       "label": "Tách nền trang phục 2",
+       "col": 1,
+       "img": "n/qt13/imageGen_1790755510076.jpg"
+      },
+      {
+       "id": "mediaSource_1790755872239",
+       "k": "in",
+       "label": "Lucy",
+       "col": 0,
+       "img": "i/a03efa4407.jpg"
+      },
+      {
+       "id": "imageGen_1790755931676",
+       "k": "img",
+       "label": "",
+       "col": 1,
+       "img": "n/qt13/imageGen_1790755931676.jpg"
+      },
+      {
+       "id": "imageGen_1790756635544",
+       "k": "img",
+       "label": "",
+       "col": 3,
+       "img": "n/qt13/imageGen_1790756635544.jpg"
+      },
+      {
+       "id": "videoGen_1790757586253",
+       "k": "vid",
+       "label": "",
+       "col": 4,
+       "img": "n/qt13/videoGen_1790757586253.jpg"
+      },
+      {
+       "id": "mediaSource_1790757701343",
+       "k": "in",
+       "label": "Nguồn media 6",
+       "col": 0,
+       "img": "i/087cfa3670.jpg"
+      },
+      {
+       "id": "imageGen_1790757740559",
+       "k": "img",
+       "label": "Tách nền trang phục 5",
+       "col": 1,
+       "img": "n/qt13/imageGen_1790757740559.jpg"
+      },
+      {
+       "id": "imageGen_1790757755602",
+       "k": "img",
+       "label": "",
+       "col": 4,
+       "img": "n/qt13/imageGen_1790757755602.jpg"
+      },
+      {
+       "id": "videoGen_1790757799277",
+       "k": "vid",
+       "label": "",
+       "col": 5,
+       "img": "n/qt13/videoGen_1790757799277.jpg"
+      },
+      {
+       "id": "imageGen_1790758138854",
+       "k": "img",
+       "label": "",
+       "col": 5,
+       "img": "n/qt13/imageGen_1790758138854.jpg"
+      },
+      {
+       "id": "videoGen_1790758520383",
+       "k": "vid",
+       "label": "",
+       "col": 6,
+       "img": "n/qt13/videoGen_1790758520383.jpg"
+      },
+      {
+       "id": "final",
+       "k": "out",
+       "label": "Dựng & cắt theo nhịp",
+       "col": 7
+      }
+     ],
+     "edges": [
+      [
+       "imageGen_1788585591520",
+       "videoGen_1788585744034"
+      ],
+      [
+       "mediaSource_1788752506390",
+       "imageGen_1788585527908"
+      ],
+      [
+       "mediaSource_1790755441289",
+       "imageGen_1790755510076"
+      ],
+      [
+       "mediaSource_1790755872239",
+       "imageGen_1790755931676"
+      ],
+      [
+       "mediaSource_1788754266362",
+       "imageGen_1790755931676"
+      ],
+      [
+       "mediaSource_1790754683694",
+       "imageGen_1790755931676"
+      ],
+      [
+       "imageGen_1790755931676",
+       "imageGen_1788585591520"
+      ],
+      [
+       "imageGen_1788585527908",
+       "imageGen_1788585591520"
+      ],
+      [
+       "imageGen_1788585591520",
+       "imageGen_1790756635544"
+      ],
+      [
+       "imageGen_1788585527908",
+       "imageGen_1790756635544"
+      ],
+      [
+       "imageGen_1790755510076",
+       "imageGen_1790756635544"
+      ],
+      [
+       "imageGen_1790756635544",
+       "videoGen_1790757586253"
+      ],
+      [
+       "mediaSource_1790757701343",
+       "imageGen_1790757740559"
+      ],
+      [
+       "imageGen_1790756635544",
+       "imageGen_1790757755602"
+      ],
+      [
+       "imageGen_1790755510076",
+       "imageGen_1790757755602"
+      ],
+      [
+       "imageGen_1790757740559",
+       "imageGen_1790757755602"
+      ],
+      [
+       "imageGen_1790757755602",
+       "videoGen_1790757799277"
+      ],
+      [
+       "imageGen_1790757755602",
+       "imageGen_1790758138854"
+      ],
+      [
+       "imageGen_1790757740559",
+       "imageGen_1790758138854"
+      ],
+      [
+       "imageGen_1790758138854",
+       "videoGen_1790758520383"
+      ],
+      [
+       "videoGen_1788585744034",
+       "final"
+      ],
+      [
+       "videoGen_1790757586253",
+       "final"
+      ],
+      [
+       "videoGen_1790757799277",
+       "final"
+      ],
+      [
+       "videoGen_1790758520383",
+       "final"
+      ]
+     ],
+     "m": {
+      "v": "v/qt13.mp4",
+      "p": "p/qt13.jpg",
+      "dur": 26.6,
+      "w": 1080,
+      "h": 1920
+     }
+    },
+    {
+     "code": "qt14",
+     "tag": "QT14",
+     "title": "Chạm là đổi đồ – kiểu thử đồ mới",
+     "desc": "Chọn món đồ trên giao diện, Lucy mặc ngay món đó.",
+     "nodes": [
+      {
+       "id": "mediaSource_1790787551682",
+       "k": "in",
+       "label": "ảnh tham chiếu",
+       "col": 0,
+       "img": "i/ce4be0f050.jpg"
+      },
+      {
+       "id": "mediaSource_1790787558717",
+       "k": "in",
+       "label": "trang phục 1",
+       "col": 0,
+       "img": "i/0b995032f5.jpg"
+      },
+      {
+       "id": "mediaSource_1790787564884",
+       "k": "in",
+       "label": "trang phục 2",
+       "col": 0,
+       "img": "i/e31a547180.jpg"
+      },
+      {
+       "id": "mediaSource_1790787583212",
+       "k": "in",
+       "label": "trang phục 3",
+       "col": 0,
+       "img": "i/2590a4e61f.jpg"
+      },
+      {
+       "id": "imageGen_1790787602626",
+       "k": "img",
+       "label": "",
+       "col": 1,
+       "img": "n/qt14/imageGen_1790787602626.jpg"
+      },
+      {
+       "id": "imageGen_1790787639300",
+       "k": "img",
+       "label": "",
+       "col": 1,
+       "img": "n/qt14/imageGen_1790787639300.jpg"
+      },
+      {
+       "id": "imageGen_1790787647505",
+       "k": "img",
+       "label": "",
+       "col": 1,
+       "img": "n/qt14/imageGen_1790787647505.jpg"
+      },
+      {
+       "id": "imageGen_1790787857600",
+       "k": "img",
+       "label": "",
+       "col": 3,
+       "img": "n/qt14/imageGen_1790787857600.jpg"
+      },
+      {
+       "id": "aiAgent_1790788966703",
+       "k": "ai",
+       "label": "",
+       "col": 2
+      },
+      {
+       "id": "aiAgent_1790788968400",
+       "k": "ai",
+       "label": "",
+       "col": 2
+      },
+      {
+       "id": "aiAgent_1790788973566",
+       "k": "ai",
+       "label": "",
+       "col": 2
+      },
+      {
+       "id": "videoGen_1790790947827",
+       "k": "vid",
+       "label": "",
+       "col": 4,
+       "img": "n/qt14/videoGen_1790790947827.jpg"
+      },
+      {
+       "id": "mediaSource_1790794919802",
+       "k": "in",
+       "label": "khuôn mặt",
+       "col": 0,
+       "img": "i/d4fc60a737.jpg"
+      },
+      {
+       "id": "imageGen_1790794967484",
+       "k": "img",
+       "label": "",
+       "col": 1,
+       "img": "n/qt14/imageGen_1790794967484.jpg"
+      },
+      {
+       "id": "final",
+       "k": "out",
+       "label": "Dựng & cắt theo nhịp",
+       "col": 5
+      }
+     ],
+     "edges": [
+      [
+       "mediaSource_1790787558717",
+       "imageGen_1790787602626"
+      ],
+      [
+       "mediaSource_1790787564884",
+       "imageGen_1790787639300"
+      ],
+      [
+       "mediaSource_1790787583212",
+       "imageGen_1790787647505"
+      ],
+      [
+       "imageGen_1790787602626",
+       "aiAgent_1790788966703"
+      ],
+      [
+       "imageGen_1790787639300",
+       "aiAgent_1790788968400"
+      ],
+      [
+       "imageGen_1790787647505",
+       "aiAgent_1790788973566"
+      ],
+      [
+       "aiAgent_1790788966703",
+       "videoGen_1790790947827"
+      ],
+      [
+       "aiAgent_1790788968400",
+       "videoGen_1790790947827"
+      ],
+      [
+       "aiAgent_1790788973566",
+       "videoGen_1790790947827"
+      ],
+      [
+       "imageGen_1790787857600",
+       "videoGen_1790790947827"
+      ],
+      [
+       "mediaSource_1790794919802",
+       "imageGen_1790794967484"
+      ],
+      [
+       "mediaSource_1790787551682",
+       "imageGen_1790794967484"
+      ],
+      [
+       "imageGen_1790794967484",
+       "imageGen_1790787857600"
+      ],
+      [
+       "imageGen_1790787602626",
+       "imageGen_1790787857600"
+      ],
+      [
+       "imageGen_1790787639300",
+       "imageGen_1790787857600"
+      ],
+      [
+       "imageGen_1790787647505",
+       "imageGen_1790787857600"
+      ],
+      [
+       "aiAgent_1790788966703",
+       "imageGen_1790787857600"
+      ],
+      [
+       "aiAgent_1790788968400",
+       "imageGen_1790787857600"
+      ],
+      [
+       "aiAgent_1790788973566",
+       "imageGen_1790787857600"
+      ],
+      [
+       "imageGen_1790787602626",
+       "videoGen_1790790947827"
+      ],
+      [
+       "imageGen_1790787639300",
+       "videoGen_1790790947827"
+      ],
+      [
+       "imageGen_1790787647505",
+       "videoGen_1790790947827"
+      ],
+      [
+       "videoGen_1790790947827",
+       "final"
+      ]
+     ],
+     "m": {
+      "v": "v/qt14.mp4",
+      "p": "p/qt14.jpg",
+      "dur": 13.2,
+      "w": 1080,
+      "h": 1920
+     }
+    },
+    {
+     "code": "qt15",
+     "tag": "QT15",
+     "title": "Xoay 360 độ, phối đồ cực mượt",
+     "desc": "Lucy xoay 360 độ, mỗi vòng một cách phối đồ.",
+     "nodes": [
+      {
+       "id": "aiAgent_1790911910637",
+       "k": "ai",
+       "label": "",
+       "col": 1
+      },
+      {
+       "id": "mediaSource_1790912006793",
+       "k": "in",
+       "label": "trang phục 1",
+       "col": 0,
+       "img": "i/8b87ec6555.jpg"
+      },
+      {
+       "id": "imageGen_1790912187169",
+       "k": "img",
+       "label": "",
+       "col": 2,
+       "img": "n/qt15/imageGen_1790912187169.jpg"
+      },
+      {
+       "id": "aiAgent_1790917475517",
+       "k": "ai",
+       "label": "",
+       "col": 1
+      },
+      {
+       "id": "aiAgent_1790917563325",
+       "k": "ai",
+       "label": "",
+       "col": 1
+      },
+      {
+       "id": "mediaSource_1790918335009",
+       "k": "in",
+       "label": "người mẫu",
+       "col": 0,
+       "img": "i/7f263813e9.jpg"
+      },
+      {
+       "id": "imageGen_1790918844043",
+       "k": "img",
+       "label": "tách trang phục 1",
+       "col": 1,
+       "img": "n/qt15/imageGen_1790918844043.jpg"
+      },
+      {
+       "id": "mediaSource_1790919019254",
+       "k": "in",
+       "label": "trang phục 2",
+       "col": 0,
+       "img": "i/0cf52ae4a5.jpg"
+      },
+      {
+       "id": "imageGen_1790919023493",
+       "k": "img",
+       "label": "tách trang phục 2",
+       "col": 1,
+       "img": "n/qt15/imageGen_1790919023493.jpg"
+      },
+      {
+       "id": "aiAgent_1790919036831",
+       "k": "ai",
+       "label": "",
+       "col": 1
+      },
+      {
+       "id": "aiAgent_1790919045827",
+       "k": "ai",
+       "label": "",
+       "col": 1
+      },
+      {
+       "id": "aiAgent_1790919051120",
+       "k": "ai",
+       "label": "",
+       "col": 1
+      },
+      {
+       "id": "imageGen_1790919104881",
+       "k": "img",
+       "label": "",
+       "col": 3,
+       "img": "n/qt15/imageGen_1790919104881.jpg"
+      },
+      {
+       "id": "videoGen_1790920885597",
+       "k": "vid",
+       "label": "",
+       "col": 4,
+       "img": "n/qt15/videoGen_1790920885597.jpg"
+      },
+      {
+       "id": "imageExtractor_1790922163430",
+       "k": "ext",
+       "label": "",
+       "col": 5,
+       "img": "n/qt15/imageExtractor_1790922163430.jpg"
+      },
+      {
+       "id": "videoGen_1790922209569",
+       "k": "vid",
+       "label": "",
+       "col": 6,
+       "img": "n/qt15/videoGen_1790922209569.jpg"
+      },
+      {
+       "id": "final",
+       "k": "out",
+       "label": "Dựng & cắt theo nhịp",
+       "col": 7
+      }
+     ],
+     "edges": [
+      [
+       "mediaSource_1790912006793",
+       "aiAgent_1790911910637"
+      ],
+      [
+       "mediaSource_1790912006793",
+       "aiAgent_1790917475517"
+      ],
+      [
+       "mediaSource_1790912006793",
+       "aiAgent_1790917563325"
+      ],
+      [
+       "aiAgent_1790911910637",
+       "imageGen_1790912187169"
+      ],
+      [
+       "aiAgent_1790917475517",
+       "imageGen_1790912187169"
+      ],
+      [
+       "aiAgent_1790917563325",
+       "imageGen_1790912187169"
+      ],
+      [
+       "mediaSource_1790918335009",
+       "imageGen_1790912187169"
+      ],
+      [
+       "mediaSource_1790912006793",
+       "imageGen_1790918844043"
+      ],
+      [
+       "imageGen_1790918844043",
+       "imageGen_1790912187169"
+      ],
+      [
+       "mediaSource_1790919019254",
+       "imageGen_1790919023493"
+      ],
+      [
+       "mediaSource_1790919019254",
+       "aiAgent_1790919051120"
+      ],
+      [
+       "mediaSource_1790919019254",
+       "aiAgent_1790919045827"
+      ],
+      [
+       "mediaSource_1790919019254",
+       "aiAgent_1790919036831"
+      ],
+      [
+       "aiAgent_1790919036831",
+       "imageGen_1790919104881"
+      ],
+      [
+       "aiAgent_1790919045827",
+       "imageGen_1790919104881"
+      ],
+      [
+       "aiAgent_1790919051120",
+       "imageGen_1790919104881"
+      ],
+      [
+       "mediaSource_1790918335009",
+       "imageGen_1790919104881"
+      ],
+      [
+       "imageGen_1790919023493",
+       "imageGen_1790919104881"
+      ],
+      [
+       "imageGen_1790912187169",
+       "videoGen_1790920885597"
+      ],
+      [
+       "imageGen_1790919104881",
+       "videoGen_1790920885597"
+      ],
+      [
+       "imageGen_1790912187169",
+       "imageGen_1790919104881"
+      ],
+      [
+       "videoGen_1790920885597",
+       "imageExtractor_1790922163430"
+      ],
+      [
+       "imageExtractor_1790922163430",
+       "videoGen_1790922209569"
+      ],
+      [
+       "videoGen_1790922209569",
+       "final"
+      ]
+     ],
+     "m": {
+      "v": "v/qt15.mp4",
+      "p": "p/qt15.jpg",
+      "dur": 12.9,
+      "w": 1080,
+      "h": 1920
+     }
+    },
+    {
+     "code": "qt16",
+     "tag": "QT16",
+     "title": "Từ xưởng may đến sàn diễn",
+     "desc": "Từ xưởng may đến sàn diễn: bộ đồ thành hình trên người Lucy.",
+     "nodes": [
+      {
+       "id": "mediaSource_1790995961207",
+       "k": "in",
+       "label": "trang phục",
+       "col": 0,
+       "img": "i/d8dadda99a.jpg"
+      },
+      {
+       "id": "imageGen_1790996369231",
+       "k": "img",
+       "label": "",
+       "col": 3,
+       "img": "n/qt16/imageGen_1790996369231.jpg"
+      },
+      {
+       "id": "mediaSource_1790996385215",
+       "k": "in",
+       "label": "người mẫu",
+       "col": 0,
+       "img": "i/a03efa4407.jpg"
+      },
+      {
+       "id": "imageGen_1790996608019",
+       "k": "img",
+       "label": "tách trang phục",
+       "col": 1,
+       "img": "n/qt16/imageGen_1790996608019.jpg"
+      },
+      {
+       "id": "imageGen_1790996864767",
+       "k": "img",
+       "label": "chi tiết trang phục",
+       "col": 2,
+       "img": "n/qt16/imageGen_1790996864767.jpg"
+      },
+      {
+       "id": "videoGen_1790997141243",
+       "k": "vid",
+       "label": "",
+       "col": 4,
+       "img": "n/qt16/videoGen_1790997141243.jpg"
+      },
+      {
+       "id": "imageGen_1790997750464",
+       "k": "img",
+       "label": "",
+       "col": 3,
+       "img": "n/qt16/imageGen_1790997750464.jpg"
+      },
+      {
+       "id": "videoGen_1790997846246",
+       "k": "vid",
+       "label": "",
+       "col": 4,
+       "img": "n/qt16/videoGen_1790997846246.jpg"
+      },
+      {
+       "id": "imageGen_1790997928273",
+       "k": "img",
+       "label": "",
+       "col": 3,
+       "img": "n/qt16/imageGen_1790997928273.jpg"
+      },
+      {
+       "id": "videoGen_1790998068776",
+       "k": "vid",
+       "label": "",
+       "col": 4,
+       "img": "n/qt16/videoGen_1790998068776.jpg"
+      },
+      {
+       "id": "imageGen_1790998108450",
+       "k": "img",
+       "label": "",
+       "col": 3,
+       "img": "n/qt16/imageGen_1790998108450.jpg"
+      },
+      {
+       "id": "videoGen_1790998202349",
+       "k": "vid",
+       "label": "",
+       "col": 4,
+       "img": "n/qt16/videoGen_1790998202349.jpg"
+      },
+      {
+       "id": "imageGen_1790998258956",
+       "k": "img",
+       "label": "",
+       "col": 3,
+       "img": "n/qt16/imageGen_1790998258956.jpg"
+      },
+      {
+       "id": "videoGen_1790998348780",
+       "k": "vid",
+       "label": "",
+       "col": 4,
+       "img": "n/qt16/videoGen_1790998348780.jpg"
+      },
+      {
+       "id": "videoGen_1790998799382",
+       "k": "vid",
+       "label": "",
+       "col": 5,
+       "img": "n/qt16/videoGen_1790998799382.jpg"
+      },
+      {
+       "id": "imageGen_1790998920920",
+       "k": "img",
+       "label": "",
+       "col": 4,
+       "img": "n/qt16/imageGen_1790998920920.jpg"
+      },
+      {
+       "id": "final",
+       "k": "out",
+       "label": "Dựng & cắt theo nhịp",
+       "col": 6
+      }
+     ],
+     "edges": [
+      [
+       "mediaSource_1790996385215",
+       "imageGen_1790996369231"
+      ],
+      [
+       "mediaSource_1790995961207",
+       "imageGen_1790996608019"
+      ],
+      [
+       "imageGen_1790996608019",
+       "imageGen_1790996369231"
+      ],
+      [
+       "imageGen_1790996608019",
+       "imageGen_1790996864767"
+      ],
+      [
+       "imageGen_1790996864767",
+       "imageGen_1790996369231"
+      ],
+      [
+       "imageGen_1790996369231",
+       "videoGen_1790997141243"
+      ],
+      [
+       "mediaSource_1790996385215",
+       "imageGen_1790997750464"
+      ],
+      [
+       "imageGen_1790996608019",
+       "imageGen_1790997750464"
+      ],
+      [
+       "imageGen_1790996864767",
+       "imageGen_1790997750464"
+      ],
+      [
+       "imageGen_1790997750464",
+       "videoGen_1790997846246"
+      ],
+      [
+       "mediaSource_1790996385215",
+       "imageGen_1790997928273"
+      ],
+      [
+       "imageGen_1790996608019",
+       "imageGen_1790997928273"
+      ],
+      [
+       "imageGen_1790996864767",
+       "imageGen_1790997928273"
+      ],
+      [
+       "imageGen_1790997928273",
+       "videoGen_1790998068776"
+      ],
+      [
+       "mediaSource_1790996385215",
+       "imageGen_1790998108450"
+      ],
+      [
+       "imageGen_1790996608019",
+       "imageGen_1790998108450"
+      ],
+      [
+       "imageGen_1790996864767",
+       "imageGen_1790998108450"
+      ],
+      [
+       "imageGen_1790998108450",
+       "videoGen_1790998202349"
+      ],
+      [
+       "mediaSource_1790996385215",
+       "imageGen_1790998258956"
+      ],
+      [
+       "imageGen_1790996608019",
+       "imageGen_1790998258956"
+      ],
+      [
+       "imageGen_1790996864767",
+       "imageGen_1790998258956"
+      ],
+      [
+       "imageGen_1790998258956",
+       "videoGen_1790998348780"
+      ],
+      [
+       "mediaSource_1790996385215",
+       "imageGen_1790998920920"
+      ],
+      [
+       "imageGen_1790996608019",
+       "imageGen_1790998920920"
+      ],
+      [
+       "imageGen_1790998258956",
+       "imageGen_1790998920920"
+      ],
+      [
+       "imageGen_1790998920920",
+       "videoGen_1790998799382"
+      ],
+      [
+       "videoGen_1790997141243",
+       "final"
+      ],
+      [
+       "videoGen_1790997846246",
+       "final"
+      ],
+      [
+       "videoGen_1790998068776",
+       "final"
+      ],
+      [
+       "videoGen_1790998202349",
+       "final"
+      ],
+      [
+       "videoGen_1790998348780",
+       "final"
+      ],
+      [
+       "videoGen_1790998799382",
+       "final"
+      ]
+     ],
+     "m": {
+      "v": "v/qt16.mp4",
+      "p": "p/qt16.jpg",
+      "dur": 18.9,
+      "w": 1080,
+      "h": 1920
+     }
+    },
+    {
+     "code": "qt17",
+     "tag": "QT17",
+     "title": "Bé xinh dạo phố: chú chụp một tấm nhé",
+     "desc": "Thời trang trẻ em quay góc POV, nhẹ nhàng và vui.",
+     "nodes": [
+      {
+       "id": "videoGen_1791190952957",
+       "k": "vid",
+       "label": "",
+       "col": 1,
+       "img": "n/qt17/videoGen_1791190952957.jpg"
+      },
+      {
+       "id": "mediaSource_1791191090647",
+       "k": "in",
+       "label": "Ảnh thời trang bé",
+       "col": 0,
+       "img": "i/931a4188a5.jpg"
+      },
+      {
+       "id": "imageExtractor_1791191590854",
+       "k": "ext",
+       "label": "",
+       "col": 2,
+       "img": "n/qt17/imageExtractor_1791191590854.jpg"
+      },
+      {
+       "id": "videoGen_1791191950876",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt17/videoGen_1791191950876.jpg"
+      },
+      {
+       "id": "imageGen_1791192069021",
+       "k": "img",
+       "label": "",
+       "col": 3,
+       "img": "n/qt17/imageGen_1791192069021.jpg"
+      },
+      {
+       "id": "imageGen_1791192082673",
+       "k": "img",
+       "label": "",
+       "col": 3,
+       "img": "n/qt17/imageGen_1791192082673.jpg"
+      },
+      {
+       "id": "imageGen_1791192106566",
+       "k": "img",
+       "label": "",
+       "col": 3,
+       "img": "n/qt17/imageGen_1791192106566.jpg"
+      },
+      {
+       "id": "imageGen_1791192117578",
+       "k": "img",
+       "label": "",
+       "col": 3,
+       "img": "n/qt17/imageGen_1791192117578.jpg"
+      },
+      {
+       "id": "videoGen_1791193438717",
+       "k": "vid",
+       "label": "",
+       "col": 4,
+       "img": "n/qt17/videoGen_1791193438717.jpg"
+      },
+      {
+       "id": "videoGen_1791193547327",
+       "k": "vid",
+       "label": "",
+       "col": 4,
+       "img": "n/qt17/videoGen_1791193547327.jpg"
+      },
+      {
+       "id": "videoGen_1791193606491",
+       "k": "vid",
+       "label": "",
+       "col": 4,
+       "img": "n/qt17/videoGen_1791193606491.jpg"
+      },
+      {
+       "id": "videoGen_1791193658520",
+       "k": "vid",
+       "label": "",
+       "col": 4,
+       "img": "n/qt17/videoGen_1791193658520.jpg"
+      },
+      {
+       "id": "final",
+       "k": "out",
+       "label": "Dựng & cắt theo nhịp",
+       "col": 5
+      }
+     ],
+     "edges": [
+      [
+       "mediaSource_1791191090647",
+       "videoGen_1791190952957"
+      ],
+      [
+       "videoGen_1791190952957",
+       "imageExtractor_1791191590854"
+      ],
+      [
+       "imageExtractor_1791191590854",
+       "videoGen_1791191950876"
+      ],
+      [
+       "imageExtractor_1791191590854",
+       "imageGen_1791192069021"
+      ],
+      [
+       "imageExtractor_1791191590854",
+       "imageGen_1791192082673"
+      ],
+      [
+       "imageExtractor_1791191590854",
+       "imageGen_1791192106566"
+      ],
+      [
+       "imageExtractor_1791191590854",
+       "imageGen_1791192117578"
+      ],
+      [
+       "imageGen_1791192069021",
+       "videoGen_1791193438717"
+      ],
+      [
+       "imageGen_1791192082673",
+       "videoGen_1791193547327"
+      ],
+      [
+       "imageGen_1791192106566",
+       "videoGen_1791193606491"
+      ],
+      [
+       "imageGen_1791192117578",
+       "videoGen_1791193658520"
+      ],
+      [
+       "videoGen_1791191950876",
+       "final"
+      ],
+      [
+       "videoGen_1791193438717",
+       "final"
+      ],
+      [
+       "videoGen_1791193547327",
+       "final"
+      ],
+      [
+       "videoGen_1791193606491",
+       "final"
+      ],
+      [
+       "videoGen_1791193658520",
+       "final"
+      ]
+     ],
+     "m": {
+      "v": "v/qt17.mp4",
+      "p": "p/qt17.jpg",
+      "dur": 28.3,
+      "w": 1080,
+      "h": 1920
+     }
+    },
+    {
+     "code": "qt18",
+     "tag": "QT18",
+     "title": "Lucy hóa thân cổ phục Việt",
+     "desc": "Lucy trong áo dài, nhật bình, tứ thân, giao lĩnh.",
+     "nodes": [
+      {
+       "id": "mediaSource_1791261619488",
+       "k": "in",
+       "label": "trang phục 1",
+       "col": 0,
+       "img": "i/ba802efdb7.jpg"
+      },
+      {
+       "id": "mediaSource_1791261628871",
+       "k": "in",
+       "label": "Trang phục",
+       "col": 0,
+       "img": "i/b00f5aa847.jpg"
+      },
+      {
+       "id": "mediaSource_1791261644828",
+       "k": "in",
+       "label": "Trang phục",
+       "col": 0,
+       "img": "i/53c51297ae.jpg"
+      },
+      {
+       "id": "mediaSource_1791261654392",
+       "k": "in",
+       "label": "Trang phục",
+       "col": 0,
+       "img": "i/791cbdace5.jpg"
+      },
+      {
+       "id": "mediaSource_1791261662780",
+       "k": "in",
+       "label": "Trang phục",
+       "col": 0,
+       "img": "i/d64b759eb3.jpg"
+      },
+      {
+       "id": "imageGen_1791261680349",
+       "k": "img",
+       "label": "",
+       "col": 1,
+       "img": "n/qt18/imageGen_1791261680349.jpg"
+      },
+      {
+       "id": "imageGen_1791261697672",
+       "k": "img",
+       "label": "",
+       "col": 1,
+       "img": "n/qt18/imageGen_1791261697672.jpg"
+      },
+      {
+       "id": "imageGen_1791261704204",
+       "k": "img",
+       "label": "",
+       "col": 1,
+       "img": "n/qt18/imageGen_1791261704204.jpg"
+      },
+      {
+       "id": "imageGen_1791261708410",
+       "k": "img",
+       "label": "",
+       "col": 1,
+       "img": "n/qt18/imageGen_1791261708410.jpg"
+      },
+      {
+       "id": "imageGen_1791261714144",
+       "k": "img",
+       "label": "",
+       "col": 1,
+       "img": "n/qt18/imageGen_1791261714144.jpg"
+      },
+      {
+       "id": "mediaSource_1791261741514",
+       "k": "in",
+       "label": "người mẫu",
+       "col": 0,
+       "img": "i/a03efa4407.jpg"
+      },
+      {
+       "id": "imageGen_1791274424387",
+       "k": "img",
+       "label": "",
+       "col": 2,
+       "img": "n/qt18/imageGen_1791274424387.jpg"
+      },
+      {
+       "id": "imageGen_1791274539345",
+       "k": "img",
+       "label": "",
+       "col": 2,
+       "img": "n/qt18/imageGen_1791274539345.jpg"
+      },
+      {
+       "id": "imageGen_1791274547556",
+       "k": "img",
+       "label": "",
+       "col": 2,
+       "img": "n/qt18/imageGen_1791274547556.jpg"
+      },
+      {
+       "id": "imageGen_1791274555472",
+       "k": "img",
+       "label": "",
+       "col": 2,
+       "img": "n/qt18/imageGen_1791274555472.jpg"
+      },
+      {
+       "id": "imageGen_1791274585414",
+       "k": "img",
+       "label": "",
+       "col": 2,
+       "img": "n/qt18/imageGen_1791274585414.jpg"
+      },
+      {
+       "id": "videoGen_1791277278207",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt18/videoGen_1791277278207.jpg"
+      },
+      {
+       "id": "videoGen_1791277370888",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt18/videoGen_1791277370888.jpg"
+      },
+      {
+       "id": "videoGen_1791277382699",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt18/videoGen_1791277382699.jpg"
+      },
+      {
+       "id": "videoGen_1791277396347",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt18/videoGen_1791277396347.jpg"
+      },
+      {
+       "id": "videoGen_1791278332752",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt18/videoGen_1791278332752.jpg"
+      },
+      {
+       "id": "final",
+       "k": "out",
+       "label": "Dựng & cắt theo nhịp",
+       "col": 4
+      }
+     ],
+     "edges": [
+      [
+       "mediaSource_1791261619488",
+       "imageGen_1791261680349"
+      ],
+      [
+       "mediaSource_1791261628871",
+       "imageGen_1791261697672"
+      ],
+      [
+       "mediaSource_1791261644828",
+       "imageGen_1791261704204"
+      ],
+      [
+       "mediaSource_1791261654392",
+       "imageGen_1791261708410"
+      ],
+      [
+       "mediaSource_1791261662780",
+       "imageGen_1791261714144"
+      ],
+      [
+       "mediaSource_1791261741514",
+       "imageGen_1791274424387"
+      ],
+      [
+       "imageGen_1791261680349",
+       "imageGen_1791274424387"
+      ],
+      [
+       "mediaSource_1791261741514",
+       "imageGen_1791274539345"
+      ],
+      [
+       "mediaSource_1791261741514",
+       "imageGen_1791274547556"
+      ],
+      [
+       "mediaSource_1791261741514",
+       "imageGen_1791274555472"
+      ],
+      [
+       "mediaSource_1791261741514",
+       "imageGen_1791274585414"
+      ],
+      [
+       "imageGen_1791261697672",
+       "imageGen_1791274539345"
+      ],
+      [
+       "imageGen_1791261704204",
+       "imageGen_1791274547556"
+      ],
+      [
+       "imageGen_1791261708410",
+       "imageGen_1791274555472"
+      ],
+      [
+       "imageGen_1791261714144",
+       "imageGen_1791274585414"
+      ],
+      [
+       "imageGen_1791274424387",
+       "videoGen_1791277278207"
+      ],
+      [
+       "imageGen_1791274539345",
+       "videoGen_1791277278207"
+      ],
+      [
+       "imageGen_1791274539345",
+       "videoGen_1791277370888"
+      ],
+      [
+       "imageGen_1791274547556",
+       "videoGen_1791277370888"
+      ],
+      [
+       "imageGen_1791274547556",
+       "videoGen_1791277382699"
+      ],
+      [
+       "imageGen_1791274555472",
+       "videoGen_1791277382699"
+      ],
+      [
+       "imageGen_1791274555472",
+       "videoGen_1791277396347"
+      ],
+      [
+       "imageGen_1791274585414",
+       "videoGen_1791277396347"
+      ],
+      [
+       "imageGen_1791274585414",
+       "videoGen_1791278332752"
+      ],
+      [
+       "videoGen_1791277278207",
+       "final"
+      ],
+      [
+       "videoGen_1791277370888",
+       "final"
+      ],
+      [
+       "videoGen_1791277382699",
+       "final"
+      ],
+      [
+       "videoGen_1791277396347",
+       "final"
+      ],
+      [
+       "videoGen_1791278332752",
+       "final"
+      ]
+     ],
+     "m": {
+      "v": "v/qt18.mp4",
+      "p": "p/qt18.jpg",
+      "dur": 23.6,
+      "w": 1080,
+      "h": 1920
+     }
+    },
+    {
+     "code": "qt19",
+     "tag": "QT19",
+     "title": "Bảng màu thời trang biết chuyển động",
+     "desc": "Mỗi mã màu là một bộ đồ, chuyển cảnh theo chuyển động.",
+     "nodes": [
+      {
+       "id": "mediaSource_1791261619488",
+       "k": "in",
+       "label": "trang phục 1",
+       "col": 0,
+       "img": "i/21279b578b.jpg"
+      },
+      {
+       "id": "imageGen_1791261680349",
+       "k": "img",
+       "label": "",
+       "col": 1,
+       "img": "n/qt19/imageGen_1791261680349.jpg"
+      },
+      {
+       "id": "mediaSource_1791261741514",
+       "k": "in",
+       "label": "người mẫu",
+       "col": 0,
+       "img": "i/a03efa4407.jpg"
+      },
+      {
+       "id": "imageGen_1791274424387",
+       "k": "img",
+       "label": "",
+       "col": 2,
+       "img": "n/qt19/imageGen_1791274424387.jpg"
+      },
+      {
+       "id": "mediaSource_1791351314695",
+       "k": "in",
+       "label": "tham chiếu 2",
+       "col": 0,
+       "img": "i/520fb41481.jpg"
+      },
+      {
+       "id": "imageGen_1791351384008",
+       "k": "img",
+       "label": "",
+       "col": 3,
+       "img": "n/qt19/imageGen_1791351384008.jpg"
+      },
+      {
+       "id": "aiAgent_1791359123612",
+       "k": "ai",
+       "label": "",
+       "col": 2
+      },
+      {
+       "id": "imageGen_1791360133708",
+       "k": "img",
+       "label": "",
+       "col": 1,
+       "img": "n/qt19/imageGen_1791360133708.jpg"
+      },
+      {
+       "id": "mediaSource_1791360325351",
+       "k": "in",
+       "label": "Tham chiếu 1",
+       "col": 0,
+       "img": "i/80b98a9296.jpg"
+      },
+      {
+       "id": "imageGen_1791360685638",
+       "k": "img",
+       "label": "",
+       "col": 1,
+       "img": "n/qt19/imageGen_1791360685638.jpg"
+      },
+      {
+       "id": "imageGen_1791360689588",
+       "k": "img",
+       "label": "",
+       "col": 2,
+       "img": "n/qt19/imageGen_1791360689588.jpg"
+      },
+      {
+       "id": "aiAgent_1791360692634",
+       "k": "ai",
+       "label": "",
+       "col": 2
+      },
+      {
+       "id": "imageGen_1791360719015",
+       "k": "img",
+       "label": "",
+       "col": 3,
+       "img": "n/qt19/imageGen_1791360719015.jpg"
+      },
+      {
+       "id": "mediaSource_1791360723556",
+       "k": "in",
+       "label": "trang phục 2",
+       "col": 0,
+       "img": "i/d8dadda99a.jpg"
+      },
+      {
+       "id": "mediaSource_1791360857962",
+       "k": "in",
+       "label": "trang phục 3",
+       "col": 0,
+       "img": "i/4afebfd53d.jpg"
+      },
+      {
+       "id": "imageGen_1791360876018",
+       "k": "img",
+       "label": "",
+       "col": 1,
+       "img": "n/qt19/imageGen_1791360876018.jpg"
+      },
+      {
+       "id": "imageGen_1791360893952",
+       "k": "img",
+       "label": "",
+       "col": 2,
+       "img": "n/qt19/imageGen_1791360893952.jpg"
+      },
+      {
+       "id": "aiAgent_1791360896966",
+       "k": "ai",
+       "label": "",
+       "col": 2
+      },
+      {
+       "id": "imageGen_1791360902462",
+       "k": "img",
+       "label": "",
+       "col": 3,
+       "img": "n/qt19/imageGen_1791360902462.jpg"
+      },
+      {
+       "id": "mediaSource_1791361020337",
+       "k": "in",
+       "label": "trang phục 4",
+       "col": 0,
+       "img": "i/cb26eccc63.jpg"
+      },
+      {
+       "id": "imageGen_1791361096781",
+       "k": "img",
+       "label": "",
+       "col": 1,
+       "img": "n/qt19/imageGen_1791361096781.jpg"
+      },
+      {
+       "id": "imageGen_1791361110168",
+       "k": "img",
+       "label": "",
+       "col": 2,
+       "img": "n/qt19/imageGen_1791361110168.jpg"
+      },
+      {
+       "id": "aiAgent_1791361156158",
+       "k": "ai",
+       "label": "",
+       "col": 2
+      },
+      {
+       "id": "imageGen_1791361171366",
+       "k": "img",
+       "label": "",
+       "col": 3,
+       "img": "n/qt19/imageGen_1791361171366.jpg"
+      },
+      {
+       "id": "videoGen_1791363705886",
+       "k": "vid",
+       "label": "",
+       "col": 4,
+       "img": "n/qt19/videoGen_1791363705886.jpg"
+      },
+      {
+       "id": "videoGen_1791365142092",
+       "k": "vid",
+       "label": "",
+       "col": 4,
+       "img": "n/qt19/videoGen_1791365142092.jpg"
+      },
+      {
+       "id": "videoGen_1791365520952",
+       "k": "vid",
+       "label": "",
+       "col": 4,
+       "img": "n/qt19/videoGen_1791365520952.jpg"
+      },
+      {
+       "id": "videoGen_1791365543455",
+       "k": "vid",
+       "label": "",
+       "col": 4,
+       "img": "n/qt19/videoGen_1791365543455.jpg"
+      },
+      {
+       "id": "final",
+       "k": "out",
+       "label": "Dựng & cắt theo nhịp",
+       "col": 5
+      }
+     ],
+     "edges": [
+      [
+       "mediaSource_1791261619488",
+       "imageGen_1791261680349"
+      ],
+      [
+       "mediaSource_1791261741514",
+       "imageGen_1791274424387"
+      ],
+      [
+       "imageGen_1791261680349",
+       "imageGen_1791274424387"
+      ],
+      [
+       "imageGen_1791274424387",
+       "imageGen_1791351384008"
+      ],
+      [
+       "mediaSource_1791351314695",
+       "imageGen_1791351384008"
+      ],
+      [
+       "imageGen_1791261680349",
+       "aiAgent_1791359123612"
+      ],
+      [
+       "aiAgent_1791359123612",
+       "imageGen_1791351384008"
+      ],
+      [
+       "mediaSource_1791261741514",
+       "imageGen_1791360133708"
+      ],
+      [
+       "mediaSource_1791360325351",
+       "imageGen_1791360133708"
+      ],
+      [
+       "mediaSource_1791360723556",
+       "imageGen_1791360685638"
+      ],
+      [
+       "mediaSource_1791261741514",
+       "imageGen_1791360689588"
+      ],
+      [
+       "imageGen_1791360685638",
+       "imageGen_1791360689588"
+      ],
+      [
+       "imageGen_1791360685638",
+       "aiAgent_1791360692634"
+      ],
+      [
+       "aiAgent_1791360692634",
+       "imageGen_1791360719015"
+      ],
+      [
+       "imageGen_1791360689588",
+       "imageGen_1791360719015"
+      ],
+      [
+       "mediaSource_1791351314695",
+       "imageGen_1791360719015"
+      ],
+      [
+       "mediaSource_1791360857962",
+       "imageGen_1791360876018"
+      ],
+      [
+       "mediaSource_1791261741514",
+       "imageGen_1791360893952"
+      ],
+      [
+       "imageGen_1791360876018",
+       "imageGen_1791360893952"
+      ],
+      [
+       "imageGen_1791360876018",
+       "aiAgent_1791360896966"
+      ],
+      [
+       "imageGen_1791360893952",
+       "imageGen_1791360902462"
+      ],
+      [
+       "mediaSource_1791351314695",
+       "imageGen_1791360902462"
+      ],
+      [
+       "aiAgent_1791360896966",
+       "imageGen_1791360902462"
+      ],
+      [
+       "mediaSource_1791361020337",
+       "imageGen_1791361096781"
+      ],
+      [
+       "mediaSource_1791261741514",
+       "imageGen_1791361110168"
+      ],
+      [
+       "imageGen_1791361096781",
+       "imageGen_1791361110168"
+      ],
+      [
+       "imageGen_1791361096781",
+       "aiAgent_1791361156158"
+      ],
+      [
+       "imageGen_1791361110168",
+       "imageGen_1791361171366"
+      ],
+      [
+       "aiAgent_1791361156158",
+       "imageGen_1791361171366"
+      ],
+      [
+       "mediaSource_1791351314695",
+       "imageGen_1791361171366"
+      ],
+      [
+       "imageGen_1791360133708",
+       "videoGen_1791363705886"
+      ],
+      [
+       "imageGen_1791351384008",
+       "videoGen_1791363705886"
+      ],
+      [
+       "imageGen_1791351384008",
+       "videoGen_1791365142092"
+      ],
+      [
+       "imageGen_1791360719015",
+       "videoGen_1791365142092"
+      ],
+      [
+       "imageGen_1791360719015",
+       "videoGen_1791365520952"
+      ],
+      [
+       "imageGen_1791360902462",
+       "videoGen_1791365520952"
+      ],
+      [
+       "imageGen_1791360902462",
+       "videoGen_1791365543455"
+      ],
+      [
+       "imageGen_1791361171366",
+       "videoGen_1791365543455"
+      ],
+      [
+       "videoGen_1791363705886",
+       "final"
+      ],
+      [
+       "videoGen_1791365142092",
+       "final"
+      ],
+      [
+       "videoGen_1791365520952",
+       "final"
+      ],
+      [
+       "videoGen_1791365543455",
+       "final"
+      ]
+     ],
+     "m": {
+      "v": "v/qt19.mp4",
+      "p": "p/qt19.jpg",
+      "dur": 12.9,
+      "w": 1080,
+      "h": 1920
+     }
+    },
+    {
+     "code": "qt20",
+     "tag": "QT20",
+     "title": "Quạt trần quay, váy mới hiện ra",
+     "desc": "Quạt trần 3 cánh khổng lồ quay chậm, mỗi lần một cánh quét qua Lucy đổi sang bộ đồ tiếp theo.",
+     "nodes": [
+      {
+       "id": "in0",
+       "k": "in",
+       "label": "Lucy nằm · Jeans",
+       "col": 0,
+       "img": "n/qt20/o0.jpg"
+      },
+      {
+       "id": "in1",
+       "k": "in",
+       "label": "Lucy nằm · Váy vàng",
+       "col": 0,
+       "img": "n/qt20/o1.jpg"
+      },
+      {
+       "id": "in2",
+       "k": "in",
+       "label": "Lucy nằm · Váy sọc đỏ",
+       "col": 0,
+       "img": "n/qt20/o2.jpg"
+      },
+      {
+       "id": "in3",
+       "k": "in",
+       "label": "Lucy nằm · Bộ thể thao tím",
+       "col": 0,
+       "img": "n/qt20/o3.jpg"
+      },
+      {
+       "id": "in4",
+       "k": "in",
+       "label": "Lucy nằm · Cardigan hồng",
+       "col": 0,
+       "img": "n/qt20/o4.jpg"
+      },
+      {
+       "id": "vid",
+       "k": "vid",
+       "label": "Omni: 5 clip 4 giây, Lucy cử động nhẹ",
+       "col": 1,
+       "img": "n/qt20/o2.jpg"
+      },
+      {
+       "id": "fan",
+       "k": "img",
+       "label": "Quạt 3 cánh trên nền xanh",
+       "col": 1,
+       "img": "n/qt20/fan.jpg"
+      },
+      {
+       "id": "pass",
+       "k": "ai",
+       "label": "Cánh quét qua, đổi một bộ",
+       "col": 2,
+       "img": "n/qt20/pass.jpg"
+      },
+      {
+       "id": "final",
+       "k": "out",
+       "label": "Dựng & cắt theo nhịp",
+       "col": 3
+      }
+     ],
+     "edges": [
+      [
+       "in0",
+       "vid"
+      ],
+      [
+       "in1",
+       "vid"
+      ],
+      [
+       "in2",
+       "vid"
+      ],
+      [
+       "in3",
+       "vid"
+      ],
+      [
+       "in4",
+       "vid"
+      ],
+      [
+       "vid",
+       "pass"
+      ],
+      [
+       "fan",
+       "pass"
+      ],
+      [
+       "pass",
+       "final"
+      ]
+     ],
+     "m": {
+      "v": "v/qt20.mp4",
+      "p": "p/qt20.jpg",
+      "dur": 13.6,
+      "w": 1080,
+      "h": 1920
+     }
+    },
+    {
+     "code": "qt21",
+     "tag": "QT21",
+     "title": "Review đôi slingback hồng gắn nơ",
+     "desc": "Review đôi giày trên chân người mẫu, từng góc cận.",
+     "nodes": [
+      {
+       "id": "mediaSource_1791523913397",
+       "k": "in",
+       "label": "sản phẩm",
+       "col": 0,
+       "img": "i/a9fb6f8fe6.jpg"
+      },
+      {
+       "id": "text_1791523983732",
+       "k": "txt",
+       "label": "mô tả sản phẩm",
+       "col": 0
+      },
+      {
+       "id": "aiAgent_1791523990912",
+       "k": "ai",
+       "label": "tạo kịch bản",
+       "col": 1
+      },
+      {
+       "id": "aiAgent_1791536062898",
+       "k": "ai",
+       "label": "phân cảnh 1",
+       "col": 2
+      },
+      {
+       "id": "mediaSource_1791536810872",
+       "k": "in",
+       "label": "người mẫu",
+       "col": 0,
+       "img": "i/99b08724bb.jpg"
+      },
+      {
+       "id": "aiAgent_1791536882432",
+       "k": "ai",
+       "label": "mô tả người mẫu",
+       "col": 1
+      },
+      {
+       "id": "aiAgent_1791537032257",
+       "k": "ai",
+       "label": "phân tích sản phẩm",
+       "col": 1
+      },
+      {
+       "id": "videoGen_1791537221288",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt21/videoGen_1791537221288.jpg"
+      },
+      {
+       "id": "aiAgent_1791537963279",
+       "k": "ai",
+       "label": "phân cảnh 2",
+       "col": 2
+      },
+      {
+       "id": "aiAgent_1791537992294",
+       "k": "ai",
+       "label": "phân cảnh 3",
+       "col": 2
+      },
+      {
+       "id": "videoGen_1791538079211",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt21/videoGen_1791538079211.jpg"
+      },
+      {
+       "id": "videoGen_1791538082103",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt21/videoGen_1791538082103.jpg"
+      },
+      {
+       "id": "final",
+       "k": "out",
+       "label": "Dựng & cắt theo nhịp",
+       "col": 4
+      }
+     ],
+     "edges": [
+      [
+       "text_1791523983732",
+       "aiAgent_1791523990912"
+      ],
+      [
+       "mediaSource_1791523913397",
+       "aiAgent_1791523990912"
+      ],
+      [
+       "aiAgent_1791523990912",
+       "aiAgent_1791536062898"
+      ],
+      [
+       "mediaSource_1791536810872",
+       "aiAgent_1791536882432"
+      ],
+      [
+       "mediaSource_1791523913397",
+       "aiAgent_1791537032257"
+      ],
+      [
+       "mediaSource_1791536810872",
+       "videoGen_1791537221288"
+      ],
+      [
+       "mediaSource_1791523913397",
+       "videoGen_1791537221288"
+      ],
+      [
+       "aiAgent_1791536882432",
+       "videoGen_1791537221288"
+      ],
+      [
+       "aiAgent_1791537032257",
+       "videoGen_1791537221288"
+      ],
+      [
+       "aiAgent_1791536062898",
+       "videoGen_1791537221288"
+      ],
+      [
+       "aiAgent_1791523990912",
+       "aiAgent_1791537963279"
+      ],
+      [
+       "aiAgent_1791523990912",
+       "aiAgent_1791537992294"
+      ],
+      [
+       "aiAgent_1791536882432",
+       "videoGen_1791538079211"
+      ],
+      [
+       "aiAgent_1791537032257",
+       "videoGen_1791538079211"
+      ],
+      [
+       "mediaSource_1791536810872",
+       "videoGen_1791538079211"
+      ],
+      [
+       "mediaSource_1791523913397",
+       "videoGen_1791538079211"
+      ],
+      [
+       "mediaSource_1791536810872",
+       "videoGen_1791538082103"
+      ],
+      [
+       "mediaSource_1791523913397",
+       "videoGen_1791538082103"
+      ],
+      [
+       "aiAgent_1791536882432",
+       "videoGen_1791538082103"
+      ],
+      [
+       "aiAgent_1791537032257",
+       "videoGen_1791538082103"
+      ],
+      [
+       "aiAgent_1791537963279",
+       "videoGen_1791538079211"
+      ],
+      [
+       "aiAgent_1791537992294",
+       "videoGen_1791538082103"
+      ],
+      [
+       "videoGen_1791537221288",
+       "final"
+      ],
+      [
+       "videoGen_1791538079211",
+       "final"
+      ],
+      [
+       "videoGen_1791538082103",
+       "final"
+      ]
+     ],
+     "m": {
+      "v": "v/qt21.mp4",
+      "p": "p/qt21.jpg",
+      "dur": 21.7,
+      "w": 1080,
+      "h": 1920
+     }
+    },
+    {
+     "code": "qt22",
+     "tag": "QT22",
+     "title": "Đập hộp chiếc túi hồng chần bông",
+     "desc": "Review túi xách góc nhìn thứ nhất.",
+     "nodes": [
+      {
+       "id": "mediaSource_1791523913397",
+       "k": "in",
+       "label": "sản phẩm 1",
+       "col": 0,
+       "img": "i/2cba500b96.jpg"
+      },
+      {
+       "id": "aiAgent_1791537032257",
+       "k": "ai",
+       "label": "phân tích sản phẩm 1",
+       "col": 1
+      },
+      {
+       "id": "videoGen_1791537221288",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt22/videoGen_1791537221288.jpg"
+      },
+      {
+       "id": "imageGen_1791556120122",
+       "k": "img",
+       "label": "",
+       "col": 2,
+       "img": "n/qt22/imageGen_1791556120122.jpg"
+      },
+      {
+       "id": "imageGen_1791556465960",
+       "k": "img",
+       "label": "",
+       "col": 2,
+       "img": "n/qt22/imageGen_1791556465960.jpg"
+      },
+      {
+       "id": "videoGen_1791556534377",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt22/videoGen_1791556534377.jpg"
+      },
+      {
+       "id": "imageGen_1791556800153",
+       "k": "img",
+       "label": "",
+       "col": 2,
+       "img": "n/qt22/imageGen_1791556800153.jpg"
+      },
+      {
+       "id": "videoGen_1791557030091",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt22/videoGen_1791557030091.jpg"
+      },
+      {
+       "id": "imageGen_1791557216621",
+       "k": "img",
+       "label": "",
+       "col": 2,
+       "img": "n/qt22/imageGen_1791557216621.jpg"
+      },
+      {
+       "id": "videoGen_1791557393087",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt22/videoGen_1791557393087.jpg"
+      },
+      {
+       "id": "final",
+       "k": "out",
+       "label": "Dựng & cắt theo nhịp",
+       "col": 4
+      }
+     ],
+     "edges": [
+      [
+       "mediaSource_1791523913397",
+       "aiAgent_1791537032257"
+      ],
+      [
+       "aiAgent_1791537032257",
+       "imageGen_1791556120122"
+      ],
+      [
+       "mediaSource_1791523913397",
+       "imageGen_1791556120122"
+      ],
+      [
+       "imageGen_1791556120122",
+       "videoGen_1791537221288"
+      ],
+      [
+       "aiAgent_1791537032257",
+       "imageGen_1791556465960"
+      ],
+      [
+       "aiAgent_1791537032257",
+       "videoGen_1791556534377"
+      ],
+      [
+       "imageGen_1791556465960",
+       "videoGen_1791556534377"
+      ],
+      [
+       "mediaSource_1791523913397",
+       "imageGen_1791556465960"
+      ],
+      [
+       "aiAgent_1791537032257",
+       "imageGen_1791556800153"
+      ],
+      [
+       "mediaSource_1791523913397",
+       "imageGen_1791556800153"
+      ],
+      [
+       "imageGen_1791556800153",
+       "videoGen_1791557030091"
+      ],
+      [
+       "aiAgent_1791537032257",
+       "videoGen_1791557030091"
+      ],
+      [
+       "aiAgent_1791537032257",
+       "imageGen_1791557216621"
+      ],
+      [
+       "mediaSource_1791523913397",
+       "imageGen_1791557216621"
+      ],
+      [
+       "imageGen_1791557216621",
+       "videoGen_1791557393087"
+      ],
+      [
+       "aiAgent_1791537032257",
+       "videoGen_1791557393087"
+      ],
+      [
+       "aiAgent_1791537032257",
+       "videoGen_1791537221288"
+      ],
+      [
+       "videoGen_1791537221288",
+       "final"
+      ],
+      [
+       "videoGen_1791556534377",
+       "final"
+      ],
+      [
+       "videoGen_1791557030091",
+       "final"
+      ],
+      [
+       "videoGen_1791557393087",
+       "final"
+      ]
+     ],
+     "m": {
+      "v": "v/qt22.mp4",
+      "p": "p/qt22.jpg",
+      "dur": 24.8,
+      "w": 1080,
+      "h": 1920
+     }
+    },
+    {
+     "code": "qt23",
+     "tag": "QT23",
+     "title": "Lucy đánh cầu lông cực ngầu",
+     "desc": "Lucy đánh cầu lông theo chuyển động của clip thật.",
+     "nodes": [
+      {
+       "id": "mediaSource_1791688227692",
+       "k": "in",
+       "label": "video 1 8s",
+       "col": 0,
+       "img": "i/488126e08c.jpg"
+      },
+      {
+       "id": "imageExtractor_1791688337329",
+       "k": "ext",
+       "label": "",
+       "col": 1,
+       "img": "n/qt23/imageExtractor_1791688337329.jpg"
+      },
+      {
+       "id": "imageGen_1791688346966",
+       "k": "img",
+       "label": "",
+       "col": 2,
+       "img": "n/qt23/imageGen_1791688346966.jpg"
+      },
+      {
+       "id": "mediaSource_1791688425465",
+       "k": "in",
+       "label": "người mẫu",
+       "col": 0,
+       "img": "i/c626e48bdc.jpg"
+      },
+      {
+       "id": "videoGen_1791688488806",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt23/videoGen_1791688488806.jpg"
+      },
+      {
+       "id": "mediaSource_1791701597234",
+       "k": "in",
+       "label": "video 2 8s",
+       "col": 0,
+       "img": "i/08383dc9bb.jpg"
+      },
+      {
+       "id": "imageExtractor_1791701691547",
+       "k": "ext",
+       "label": "",
+       "col": 1,
+       "img": "n/qt23/imageExtractor_1791701691547.jpg"
+      },
+      {
+       "id": "imageGen_1791701706387",
+       "k": "img",
+       "label": "",
+       "col": 2,
+       "img": "n/qt23/imageGen_1791701706387.jpg"
+      },
+      {
+       "id": "videoGen_1791701729048",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt23/videoGen_1791701729048.jpg"
+      },
+      {
+       "id": "mediaSource_1791701888895",
+       "k": "in",
+       "label": "video 3 8s",
+       "col": 0,
+       "img": "i/d2b77d7ed1.jpg"
+      },
+      {
+       "id": "imageExtractor_1791702031739",
+       "k": "ext",
+       "label": "",
+       "col": 1,
+       "img": "n/qt23/imageExtractor_1791702031739.jpg"
+      },
+      {
+       "id": "imageGen_1791702037625",
+       "k": "img",
+       "label": "",
+       "col": 2,
+       "img": "n/qt23/imageGen_1791702037625.jpg"
+      },
+      {
+       "id": "videoGen_1791702050426",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt23/videoGen_1791702050426.jpg"
+      },
+      {
+       "id": "final",
+       "k": "out",
+       "label": "Dựng & cắt theo nhịp",
+       "col": 4
+      }
+     ],
+     "edges": [
+      [
+       "mediaSource_1791688227692",
+       "imageExtractor_1791688337329"
+      ],
+      [
+       "mediaSource_1791688425465",
+       "imageGen_1791688346966"
+      ],
+      [
+       "imageExtractor_1791688337329",
+       "imageGen_1791688346966"
+      ],
+      [
+       "imageGen_1791688346966",
+       "videoGen_1791688488806"
+      ],
+      [
+       "mediaSource_1791688227692",
+       "videoGen_1791688488806"
+      ],
+      [
+       "mediaSource_1791701597234",
+       "imageExtractor_1791701691547"
+      ],
+      [
+       "mediaSource_1791688425465",
+       "imageGen_1791701706387"
+      ],
+      [
+       "imageExtractor_1791701691547",
+       "imageGen_1791701706387"
+      ],
+      [
+       "imageGen_1791701706387",
+       "videoGen_1791701729048"
+      ],
+      [
+       "mediaSource_1791701597234",
+       "videoGen_1791701729048"
+      ],
+      [
+       "mediaSource_1791701888895",
+       "imageExtractor_1791702031739"
+      ],
+      [
+       "imageGen_1791702037625",
+       "videoGen_1791702050426"
+      ],
+      [
+       "mediaSource_1791701888895",
+       "videoGen_1791702050426"
+      ],
+      [
+       "mediaSource_1791688425465",
+       "imageGen_1791702037625"
+      ],
+      [
+       "imageExtractor_1791702031739",
+       "imageGen_1791702037625"
+      ],
+      [
+       "videoGen_1791688488806",
+       "final"
+      ],
+      [
+       "videoGen_1791701729048",
+       "final"
+      ],
+      [
+       "videoGen_1791702050426",
+       "final"
+      ]
+     ],
+     "m": {
+      "v": "v/qt23.mp4",
+      "p": "p/qt23.jpg",
+      "dur": 20.2,
+      "w": 1080,
+      "h": 1920
+     }
+    },
+    {
+     "code": "qt24",
+     "tag": "QT24",
+     "title": "Nhảy giữa vườn hoa giấy",
+     "desc": "Giữ nguyên động tác, đổi hẳn bối cảnh.",
+     "nodes": [
+      {
+       "id": "mediaSource_1791688227692",
+       "k": "in",
+       "label": "video 1 8s",
+       "col": 0,
+       "img": "i/7e2a229369.jpg"
+      },
+      {
+       "id": "imageExtractor_1791688337329",
+       "k": "ext",
+       "label": "",
+       "col": 1,
+       "img": "n/qt24/imageExtractor_1791688337329.jpg"
+      },
+      {
+       "id": "imageGen_1791688346966",
+       "k": "img",
+       "label": "",
+       "col": 2,
+       "img": "n/qt24/imageGen_1791688346966.jpg"
+      },
+      {
+       "id": "mediaSource_1791688425465",
+       "k": "in",
+       "label": "người mẫu",
+       "col": 0,
+       "img": "i/7f263813e9.jpg"
+      },
+      {
+       "id": "videoGen_1791688488806",
+       "k": "vid",
+       "label": "",
+       "col": 4,
+       "img": "n/qt24/videoGen_1791688488806.jpg"
+      },
+      {
+       "id": "mediaSource_1791741488938",
+       "k": "in",
+       "label": "bối cảnh",
+       "col": 0,
+       "img": "i/7dbedc2c8e.jpg"
+      },
+      {
+       "id": "imageGen_1791741555171",
+       "k": "img",
+       "label": "",
+       "col": 3,
+       "img": "n/qt24/imageGen_1791741555171.jpg"
+      },
+      {
+       "id": "aiAgent_1791741626531",
+       "k": "ai",
+       "label": "",
+       "col": 1
+      },
+      {
+       "id": "final",
+       "k": "out",
+       "label": "Dựng & cắt theo nhịp",
+       "col": 5
+      }
+     ],
+     "edges": [
+      [
+       "mediaSource_1791688227692",
+       "imageExtractor_1791688337329"
+      ],
+      [
+       "mediaSource_1791688425465",
+       "imageGen_1791688346966"
+      ],
+      [
+       "imageExtractor_1791688337329",
+       "imageGen_1791688346966"
+      ],
+      [
+       "mediaSource_1791688227692",
+       "videoGen_1791688488806"
+      ],
+      [
+       "imageGen_1791688346966",
+       "imageGen_1791741555171"
+      ],
+      [
+       "mediaSource_1791741488938",
+       "imageGen_1791741555171"
+      ],
+      [
+       "mediaSource_1791741488938",
+       "aiAgent_1791741626531"
+      ],
+      [
+       "aiAgent_1791741626531",
+       "imageGen_1791741555171"
+      ],
+      [
+       "imageGen_1791741555171",
+       "videoGen_1791688488806"
+      ],
+      [
+       "aiAgent_1791741626531",
+       "videoGen_1791688488806"
+      ],
+      [
+       "videoGen_1791688488806",
+       "final"
+      ]
+     ],
+     "m": {
+      "v": "v/qt24.mp4",
+      "p": "p/qt24.jpg",
+      "dur": 14.8,
+      "w": 1080,
+      "h": 1920
+     }
+    },
+    {
+     "code": "qt25",
+     "tag": "QT25",
+     "title": "Dạo bước qua 4 bộ váy cho 4 dịp",
+     "desc": "Lucy đi bộ, mỗi bước chân đổi một bộ đồ.",
+     "nodes": [
+      {
+       "id": "mediaSource_1791793968600",
+       "k": "in",
+       "label": "outfit1",
+       "col": 0
+      },
+      {
+       "id": "aiAgent_1791793979924",
+       "k": "ai",
+       "label": "",
+       "col": 1
+      },
+      {
+       "id": "mediaSource_1791794293991",
+       "k": "in",
+       "label": "người mẫu",
+       "col": 0
+      },
+      {
+       "id": "videoGen_1791794370836",
+       "k": "vid",
+       "label": "",
+       "col": 2
+      },
+      {
+       "id": "mediaSource_1791795199949",
+       "k": "in",
+       "label": "outfit 2",
+       "col": 0
+      },
+      {
+       "id": "aiAgent_1791795310871",
+       "k": "ai",
+       "label": "",
+       "col": 1
+      },
+      {
+       "id": "videoGen_1791795312731",
+       "k": "vid",
+       "label": "",
+       "col": 2
+      },
+      {
+       "id": "mediaSource_1791795756692",
+       "k": "in",
+       "label": "outfit 3",
+       "col": 0
+      },
+      {
+       "id": "mediaSource_1791795768703",
+       "k": "in",
+       "label": "outfit 4",
+       "col": 0
+      },
+      {
+       "id": "aiAgent_1791795784640",
+       "k": "ai",
+       "label": "",
+       "col": 1
+      },
+      {
+       "id": "aiAgent_1791795789582",
+       "k": "ai",
+       "label": "",
+       "col": 1
+      },
+      {
+       "id": "videoGen_1791795822328",
+       "k": "vid",
+       "label": "",
+       "col": 2
+      },
+      {
+       "id": "videoGen_1791795826573",
+       "k": "vid",
+       "label": "",
+       "col": 2
+      },
+      {
+       "id": "final",
+       "k": "out",
+       "label": "Dựng & cắt theo nhịp",
+       "col": 3
+      }
+     ],
+     "edges": [
+      [
+       "mediaSource_1791793968600",
+       "aiAgent_1791793979924"
+      ],
+      [
+       "mediaSource_1791794293991",
+       "videoGen_1791794370836"
+      ],
+      [
+       "mediaSource_1791793968600",
+       "videoGen_1791794370836"
+      ],
+      [
+       "aiAgent_1791793979924",
+       "videoGen_1791794370836"
+      ],
+      [
+       "mediaSource_1791795199949",
+       "aiAgent_1791795310871"
+      ],
+      [
+       "mediaSource_1791794293991",
+       "videoGen_1791795312731"
+      ],
+      [
+       "mediaSource_1791795199949",
+       "videoGen_1791795312731"
+      ],
+      [
+       "aiAgent_1791795310871",
+       "videoGen_1791795312731"
+      ],
+      [
+       "mediaSource_1791795756692",
+       "aiAgent_1791795784640"
+      ],
+      [
+       "mediaSource_1791795768703",
+       "aiAgent_1791795789582"
+      ],
+      [
+       "aiAgent_1791795784640",
+       "videoGen_1791795822328"
+      ],
+      [
+       "aiAgent_1791795789582",
+       "videoGen_1791795826573"
+      ],
+      [
+       "mediaSource_1791794293991",
+       "videoGen_1791795822328"
+      ],
+      [
+       "mediaSource_1791794293991",
+       "videoGen_1791795826573"
+      ],
+      [
+       "mediaSource_1791795756692",
+       "videoGen_1791795822328"
+      ],
+      [
+       "mediaSource_1791795768703",
+       "videoGen_1791795826573"
+      ],
+      [
+       "videoGen_1791794370836",
+       "final"
+      ],
+      [
+       "videoGen_1791795312731",
+       "final"
+      ],
+      [
+       "videoGen_1791795822328",
+       "final"
+      ],
+      [
+       "videoGen_1791795826573",
+       "final"
+      ]
+     ],
+     "m": {
+      "v": "v/qt25.mp4",
+      "p": "p/qt25.jpg",
+      "dur": 26.3,
+      "w": 1080,
+      "h": 1920
+     }
+    },
+    {
+     "code": "qt26",
+     "tag": "QT26",
+     "title": "Vừa nhảy vừa thay 5 bộ đồ",
+     "desc": "Vừa nhảy vừa thay đồ, khớp từng phách.",
+     "nodes": [
+      {
+       "id": "mediaSource_1788585461027",
+       "k": "in",
+       "label": "Trang phục 1",
+       "col": 0,
+       "img": "i/fabc6a0fc7.jpg"
+      },
+      {
+       "id": "mediaSource_1788585487550",
+       "k": "in",
+       "label": "Người mẫu",
+       "col": 0,
+       "img": "i/7f263813e9.jpg"
+      },
+      {
+       "id": "imageGen_1788585527908",
+       "k": "img",
+       "label": "Tách nền trang phục 1",
+       "col": 1,
+       "img": "n/qt26/imageGen_1788585527908.jpg"
+      },
+      {
+       "id": "imageGen_1788585591520",
+       "k": "img",
+       "label": "mặc đồ 1",
+       "col": 2,
+       "img": "n/qt26/imageGen_1788585591520.jpg"
+      },
+      {
+       "id": "videoGen_1788585744034",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt26/videoGen_1788585744034.jpg"
+      },
+      {
+       "id": "mediaSource_1790235775109",
+       "k": "in",
+       "label": "video 1 8s",
+       "col": 0,
+       "img": "i/c299ddd845.jpg"
+      },
+      {
+       "id": "mediaSource_1791913164152",
+       "k": "in",
+       "label": "video 2 8s",
+       "col": 0,
+       "img": "i/b0d7761443.jpg"
+      },
+      {
+       "id": "mediaSource_1791913266751",
+       "k": "in",
+       "label": "Trang phục 2",
+       "col": 0,
+       "img": "i/46e8e758fd.jpg"
+      },
+      {
+       "id": "mediaSource_1791913272861",
+       "k": "in",
+       "label": "Trang phục 3",
+       "col": 0,
+       "img": "i/daf66bc905.jpg"
+      },
+      {
+       "id": "imageGen_1791913282152",
+       "k": "img",
+       "label": "Tách nền trang phục 2",
+       "col": 1,
+       "img": "n/qt26/imageGen_1791913282152.jpg"
+      },
+      {
+       "id": "imageGen_1791913292220",
+       "k": "img",
+       "label": "mặc đồ 2",
+       "col": 2,
+       "img": "n/qt26/imageGen_1791913292220.jpg"
+      },
+      {
+       "id": "mediaSource_1791913403603",
+       "k": "in",
+       "label": "Trang phục 4",
+       "col": 0,
+       "img": "i/709feca125.jpg"
+      },
+      {
+       "id": "mediaSource_1791913408878",
+       "k": "in",
+       "label": "Trang phục 5",
+       "col": 0,
+       "img": "i/83cfe441a7.jpg"
+      },
+      {
+       "id": "imageGen_1791913447327",
+       "k": "img",
+       "label": "Tách nền trang phục 3",
+       "col": 1,
+       "img": "n/qt26/imageGen_1791913447327.jpg"
+      },
+      {
+       "id": "imageGen_1791913462031",
+       "k": "img",
+       "label": "Tách nền trang phục 4",
+       "col": 1,
+       "img": "n/qt26/imageGen_1791913462031.jpg"
+      },
+      {
+       "id": "imageGen_1791913470437",
+       "k": "img",
+       "label": "Tách nền trang phục 5",
+       "col": 1,
+       "img": "n/qt26/imageGen_1791913470437.jpg"
+      },
+      {
+       "id": "imageGen_1791913524851",
+       "k": "img",
+       "label": "mặc đồ 3",
+       "col": 2,
+       "img": "n/qt26/imageGen_1791913524851.jpg"
+      },
+      {
+       "id": "imageGen_1791913530081",
+       "k": "img",
+       "label": "mặc đồ 4",
+       "col": 2,
+       "img": "n/qt26/imageGen_1791913530081.jpg"
+      },
+      {
+       "id": "imageGen_1791913533534",
+       "k": "img",
+       "label": "mặc đồ 5",
+       "col": 2,
+       "img": "n/qt26/imageGen_1791913533534.jpg"
+      },
+      {
+       "id": "videoGen_1791913592742",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt26/videoGen_1791913592742.jpg"
+      },
+      {
+       "id": "videoGen_1791913597500",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt26/videoGen_1791913597500.jpg"
+      },
+      {
+       "id": "videoGen_1791913648143",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt26/videoGen_1791913648143.jpg"
+      },
+      {
+       "id": "videoGen_1791913651765",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt26/videoGen_1791913651765.jpg"
+      },
+      {
+       "id": "final",
+       "k": "out",
+       "label": "Dựng & cắt theo nhịp",
+       "col": 4
+      }
+     ],
+     "edges": [
+      [
+       "mediaSource_1788585461027",
+       "imageGen_1788585527908"
+      ],
+      [
+       "mediaSource_1788585487550",
+       "imageGen_1788585591520"
+      ],
+      [
+       "imageGen_1788585527908",
+       "imageGen_1788585591520"
+      ],
+      [
+       "imageGen_1788585591520",
+       "videoGen_1788585744034"
+      ],
+      [
+       "mediaSource_1790235775109",
+       "videoGen_1788585744034"
+      ],
+      [
+       "mediaSource_1791913266751",
+       "imageGen_1791913282152"
+      ],
+      [
+       "mediaSource_1791913272861",
+       "imageGen_1791913447327"
+      ],
+      [
+       "mediaSource_1791913403603",
+       "imageGen_1791913462031"
+      ],
+      [
+       "mediaSource_1791913408878",
+       "imageGen_1791913470437"
+      ],
+      [
+       "mediaSource_1788585487550",
+       "imageGen_1791913292220"
+      ],
+      [
+       "mediaSource_1788585487550",
+       "imageGen_1791913524851"
+      ],
+      [
+       "mediaSource_1788585487550",
+       "imageGen_1791913530081"
+      ],
+      [
+       "mediaSource_1788585487550",
+       "imageGen_1791913533534"
+      ],
+      [
+       "imageGen_1791913282152",
+       "imageGen_1791913292220"
+      ],
+      [
+       "imageGen_1791913447327",
+       "imageGen_1791913524851"
+      ],
+      [
+       "imageGen_1791913462031",
+       "imageGen_1791913530081"
+      ],
+      [
+       "imageGen_1791913470437",
+       "imageGen_1791913533534"
+      ],
+      [
+       "imageGen_1791913292220",
+       "videoGen_1791913592742"
+      ],
+      [
+       "imageGen_1791913524851",
+       "videoGen_1791913597500"
+      ],
+      [
+       "mediaSource_1790235775109",
+       "videoGen_1791913592742"
+      ],
+      [
+       "mediaSource_1790235775109",
+       "videoGen_1791913597500"
+      ],
+      [
+       "imageGen_1791913530081",
+       "videoGen_1791913648143"
+      ],
+      [
+       "imageGen_1791913533534",
+       "videoGen_1791913651765"
+      ],
+      [
+       "mediaSource_1791913164152",
+       "videoGen_1791913648143"
+      ],
+      [
+       "mediaSource_1791913164152",
+       "videoGen_1791913651765"
+      ],
+      [
+       "videoGen_1788585744034",
+       "final"
+      ],
+      [
+       "videoGen_1791913592742",
+       "final"
+      ],
+      [
+       "videoGen_1791913597500",
+       "final"
+      ],
+      [
+       "videoGen_1791913648143",
+       "final"
+      ],
+      [
+       "videoGen_1791913651765",
+       "final"
+      ]
+     ],
+     "m": {
+      "v": "v/qt26.mp4",
+      "p": "p/qt26.jpg",
+      "dur": 29.6,
+      "w": 1080,
+      "h": 1920
+     }
+    },
+    {
+     "code": "qt27",
+     "tag": "QT27",
+     "title": "Váy tự bay – thời trang không người mẫu",
+     "desc": "Ghost mannequin: bộ đồ tự chuyển động, không cần người mẫu.",
+     "nodes": [
+      {
+       "id": "mediaSource_1788585461027",
+       "k": "in",
+       "label": "Trang phục",
+       "col": 0,
+       "img": "i/0b995032f5.jpg"
+      },
+      {
+       "id": "imageGen_1788585527908",
+       "k": "img",
+       "label": "Tách nền trang phục 1",
+       "col": 1,
+       "img": "n/qt27/imageGen_1788585527908.jpg"
+      },
+      {
+       "id": "videoGen_1788585744034",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt27/videoGen_1788585744034.jpg"
+      },
+      {
+       "id": "imageGen_1791917240977",
+       "k": "img",
+       "label": "",
+       "col": 2,
+       "img": "n/qt27/imageGen_1791917240977.jpg"
+      },
+      {
+       "id": "mediaSource_1791918223470",
+       "k": "in",
+       "label": "Trang phục 1",
+       "col": 0,
+       "img": "i/8b3fe2df68.jpg"
+      },
+      {
+       "id": "imageGen_1791918225847",
+       "k": "img",
+       "label": "Tách nền trang phục 2",
+       "col": 1,
+       "img": "n/qt27/imageGen_1791918225847.jpg"
+      },
+      {
+       "id": "imageGen_1791918227097",
+       "k": "img",
+       "label": "",
+       "col": 2,
+       "img": "n/qt27/imageGen_1791918227097.jpg"
+      },
+      {
+       "id": "videoGen_1791918228294",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt27/videoGen_1791918228294.jpg"
+      },
+      {
+       "id": "mediaSource_1791918264365",
+       "k": "in",
+       "label": "Trang phục 2",
+       "col": 0,
+       "img": "i/8b87ec6555.jpg"
+      },
+      {
+       "id": "imageGen_1791918265677",
+       "k": "img",
+       "label": "Tách nền trang phục 4",
+       "col": 1,
+       "img": "n/qt27/imageGen_1791918265677.jpg"
+      },
+      {
+       "id": "imageGen_1791918266901",
+       "k": "img",
+       "label": "",
+       "col": 2,
+       "img": "n/qt27/imageGen_1791918266901.jpg"
+      },
+      {
+       "id": "videoGen_1791918268212",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt27/videoGen_1791918268212.jpg"
+      },
+      {
+       "id": "final",
+       "k": "out",
+       "label": "Dựng & cắt theo nhịp",
+       "col": 4
+      }
+     ],
+     "edges": [
+      [
+       "mediaSource_1788585461027",
+       "imageGen_1788585527908"
+      ],
+      [
+       "imageGen_1788585527908",
+       "imageGen_1791917240977"
+      ],
+      [
+       "imageGen_1791917240977",
+       "videoGen_1788585744034"
+      ],
+      [
+       "mediaSource_1791918223470",
+       "imageGen_1791918225847"
+      ],
+      [
+       "imageGen_1791918225847",
+       "imageGen_1791918227097"
+      ],
+      [
+       "imageGen_1791918227097",
+       "videoGen_1791918228294"
+      ],
+      [
+       "mediaSource_1791918264365",
+       "imageGen_1791918265677"
+      ],
+      [
+       "imageGen_1791918265677",
+       "imageGen_1791918266901"
+      ],
+      [
+       "imageGen_1791918266901",
+       "videoGen_1791918268212"
+      ],
+      [
+       "videoGen_1788585744034",
+       "final"
+      ],
+      [
+       "videoGen_1791918228294",
+       "final"
+      ],
+      [
+       "videoGen_1791918268212",
+       "final"
+      ]
+     ],
+     "m": {
+      "v": "v/qt27.mp4",
+      "p": "p/qt27.jpg",
+      "dur": 20.8,
+      "w": 1080,
+      "h": 1920
+     }
+    },
+    {
+     "code": "qt28",
+     "tag": "QT28",
+     "title": "Biến hình đổi đồ chỉ trong một cú xoay",
+     "desc": "Góc POV: biến hình và thay trang phục trong một cú máy.",
+     "nodes": [
+      {
+       "id": "mediaSource_1791688425465",
+       "k": "in",
+       "label": "trang phục 1",
+       "col": 0,
+       "img": "i/d8dadda99a.jpg"
+      },
+      {
+       "id": "mediaSource_1791972708744",
+       "k": "in",
+       "label": "trang phục 2",
+       "col": 0,
+       "img": "i/cb26eccc63.jpg"
+      },
+      {
+       "id": "videoGen_1791972739353",
+       "k": "vid",
+       "label": "",
+       "col": 2,
+       "img": "n/qt28/videoGen_1791972739353.jpg"
+      },
+      {
+       "id": "aiAgent_1791972831104",
+       "k": "ai",
+       "label": "",
+       "col": 1
+      },
+      {
+       "id": "mediaSource_1791972834929",
+       "k": "in",
+       "label": "Người mẫu",
+       "col": 0,
+       "img": "i/a03efa4407.jpg"
+      },
+      {
+       "id": "aiAgent_1791972947901",
+       "k": "ai",
+       "label": "",
+       "col": 1
+      },
+      {
+       "id": "aiAgent_1791972990826",
+       "k": "ai",
+       "label": "",
+       "col": 1
+      },
+      {
+       "id": "final",
+       "k": "out",
+       "label": "Dựng & cắt theo nhịp",
+       "col": 3
+      }
+     ],
+     "edges": [
+      [
+       "mediaSource_1791972834929",
+       "aiAgent_1791972831104"
+      ],
+      [
+       "mediaSource_1791688425465",
+       "aiAgent_1791972947901"
+      ],
+      [
+       "mediaSource_1791972708744",
+       "aiAgent_1791972990826"
+      ],
+      [
+       "aiAgent_1791972831104",
+       "videoGen_1791972739353"
+      ],
+      [
+       "aiAgent_1791972947901",
+       "videoGen_1791972739353"
+      ],
+      [
+       "aiAgent_1791972990826",
+       "videoGen_1791972739353"
+      ],
+      [
+       "mediaSource_1791972834929",
+       "videoGen_1791972739353"
+      ],
+      [
+       "mediaSource_1791688425465",
+       "videoGen_1791972739353"
+      ],
+      [
+       "mediaSource_1791972708744",
+       "videoGen_1791972739353"
+      ],
+      [
+       "videoGen_1791972739353",
+       "final"
+      ]
+     ],
+     "m": {
+      "v": "v/qt28.mp4",
+      "p": "p/qt28.jpg",
+      "dur": 12.1,
+      "w": 1920,
+      "h": 1080
+     }
+    },
+    {
+     "code": "qt29",
+     "tag": "QT29",
+     "title": "Từ quán cà phê bước vào cung điện",
+     "desc": "Từ quán cà phê hiện đại xuyên không vào cung điện cổ phục.",
+     "nodes": [
+      {
+       "id": "mediaSource_1792120110932",
+       "k": "in",
+       "label": "mẫu nam",
+       "col": 0,
+       "img": "i/760193b217.jpg"
+      },
+      {
+       "id": "mediaSource_1792120118712",
+       "k": "in",
+       "label": "mẫu nữ",
+       "col": 0,
+       "img": "i/a03efa4407.jpg"
+      },
+      {
+       "id": "imageGen_1792120121855",
+       "k": "img",
+       "label": "",
+       "col": 1,
+       "img": "n/qt29/imageGen_1792120121855.jpg"
+      },
+      {
+       "id": "videoGen_1792120250551",
+       "k": "vid",
+       "label": "",
+       "col": 2,
+       "img": "n/qt29/videoGen_1792120250551.jpg"
+      },
+      {
+       "id": "imageGen_1792120662420",
+       "k": "img",
+       "label": "",
+       "col": 3,
+       "img": "n/qt29/imageGen_1792120662420.jpg"
+      },
+      {
+       "id": "aiAgent_1792120953744",
+       "k": "ai",
+       "label": "phân tích bối cảnh",
+       "col": 1
+      },
+      {
+       "id": "mediaSource_1792120956261",
+       "k": "in",
+       "label": "bối cảnh cung điện",
+       "col": 0,
+       "img": "i/dd826436c7.jpg"
+      },
+      {
+       "id": "mediaSource_1792121142300",
+       "k": "in",
+       "label": "trang phục nữ",
+       "col": 0,
+       "img": "i/b00f5aa847.jpg"
+      },
+      {
+       "id": "imageGen_1792121355882",
+       "k": "img",
+       "label": "",
+       "col": 1,
+       "img": "n/qt29/imageGen_1792121355882.jpg"
+      },
+      {
+       "id": "aiAgent_1792121422045",
+       "k": "ai",
+       "label": "phân tích trang phục nữ",
+       "col": 2
+      },
+      {
+       "id": "videoGen_1792122876637",
+       "k": "vid",
+       "label": "",
+       "col": 4,
+       "img": "n/qt29/videoGen_1792122876637.jpg"
+      },
+      {
+       "id": "imageGen_1792123728428",
+       "k": "img",
+       "label": "",
+       "col": 2,
+       "img": "n/qt29/imageGen_1792123728428.jpg"
+      },
+      {
+       "id": "videoGen_1792123778163",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt29/videoGen_1792123778163.jpg"
+      },
+      {
+       "id": "mediaSource_1792124445423",
+       "k": "in",
+       "label": "trang phục nam",
+       "col": 0,
+       "img": "i/a340926901.jpg"
+      },
+      {
+       "id": "imageGen_1792124515369",
+       "k": "img",
+       "label": "",
+       "col": 1,
+       "img": "n/qt29/imageGen_1792124515369.jpg"
+      },
+      {
+       "id": "aiAgent_1792124521528",
+       "k": "ai",
+       "label": "phân tích trang phục nam",
+       "col": 2
+      },
+      {
+       "id": "imageGen_1792124532211",
+       "k": "img",
+       "label": "",
+       "col": 3,
+       "img": "n/qt29/imageGen_1792124532211.jpg"
+      },
+      {
+       "id": "videoGen_1792125024641",
+       "k": "vid",
+       "label": "",
+       "col": 4,
+       "img": "n/qt29/videoGen_1792125024641.jpg"
+      },
+      {
+       "id": "videoGen_1792125623599",
+       "k": "vid",
+       "label": "",
+       "col": 6,
+       "img": "n/qt29/videoGen_1792125623599.jpg"
+      },
+      {
+       "id": "imageExtractor_1792125998011",
+       "k": "ext",
+       "label": "",
+       "col": 5,
+       "img": "n/qt29/imageExtractor_1792125998011.jpg"
+      },
+      {
+       "id": "final",
+       "k": "out",
+       "label": "Dựng & cắt theo nhịp",
+       "col": 7
+      }
+     ],
+     "edges": [
+      [
+       "mediaSource_1792120110932",
+       "imageGen_1792120121855"
+      ],
+      [
+       "mediaSource_1792120118712",
+       "imageGen_1792120121855"
+      ],
+      [
+       "imageGen_1792120121855",
+       "videoGen_1792120250551"
+      ],
+      [
+       "mediaSource_1792120118712",
+       "imageGen_1792120662420"
+      ],
+      [
+       "mediaSource_1792120956261",
+       "aiAgent_1792120953744"
+      ],
+      [
+       "aiAgent_1792120953744",
+       "imageGen_1792120662420"
+      ],
+      [
+       "mediaSource_1792121142300",
+       "imageGen_1792121355882"
+      ],
+      [
+       "imageGen_1792121355882",
+       "aiAgent_1792121422045"
+      ],
+      [
+       "aiAgent_1792121422045",
+       "imageGen_1792120662420"
+      ],
+      [
+       "imageGen_1792121355882",
+       "imageGen_1792120662420"
+      ],
+      [
+       "mediaSource_1792120956261",
+       "imageGen_1792120662420"
+      ],
+      [
+       "mediaSource_1792120118712",
+       "videoGen_1792122876637"
+      ],
+      [
+       "imageGen_1792120662420",
+       "videoGen_1792122876637"
+      ],
+      [
+       "aiAgent_1792121422045",
+       "videoGen_1792122876637"
+      ],
+      [
+       "imageGen_1792121355882",
+       "videoGen_1792122876637"
+      ],
+      [
+       "mediaSource_1792120956261",
+       "videoGen_1792122876637"
+      ],
+      [
+       "imageGen_1792120121855",
+       "imageGen_1792123728428"
+      ],
+      [
+       "imageGen_1792123728428",
+       "videoGen_1792123778163"
+      ],
+      [
+       "mediaSource_1792120110932",
+       "videoGen_1792123778163"
+      ],
+      [
+       "mediaSource_1792120118712",
+       "videoGen_1792123778163"
+      ],
+      [
+       "imageGen_1792120121855",
+       "videoGen_1792123778163"
+      ],
+      [
+       "mediaSource_1792124445423",
+       "imageGen_1792124515369"
+      ],
+      [
+       "imageGen_1792124515369",
+       "aiAgent_1792124521528"
+      ],
+      [
+       "mediaSource_1792120118712",
+       "imageGen_1792124532211"
+      ],
+      [
+       "mediaSource_1792120110932",
+       "imageGen_1792124532211"
+      ],
+      [
+       "aiAgent_1792121422045",
+       "imageGen_1792124532211"
+      ],
+      [
+       "aiAgent_1792124521528",
+       "imageGen_1792124532211"
+      ],
+      [
+       "mediaSource_1792120956261",
+       "imageGen_1792124532211"
+      ],
+      [
+       "imageGen_1792124515369",
+       "imageGen_1792124532211"
+      ],
+      [
+       "imageGen_1792121355882",
+       "imageGen_1792124532211"
+      ],
+      [
+       "imageGen_1792124532211",
+       "videoGen_1792125024641"
+      ],
+      [
+       "mediaSource_1792120110932",
+       "videoGen_1792125024641"
+      ],
+      [
+       "mediaSource_1792120118712",
+       "videoGen_1792125024641"
+      ],
+      [
+       "imageGen_1792121355882",
+       "videoGen_1792125024641"
+      ],
+      [
+       "imageGen_1792124515369",
+       "videoGen_1792125024641"
+      ],
+      [
+       "aiAgent_1792121422045",
+       "videoGen_1792125024641"
+      ],
+      [
+       "aiAgent_1792124521528",
+       "videoGen_1792125024641"
+      ],
+      [
+       "videoGen_1792125024641",
+       "imageExtractor_1792125998011"
+      ],
+      [
+       "imageExtractor_1792125998011",
+       "videoGen_1792125623599"
+      ],
+      [
+       "mediaSource_1792120110932",
+       "videoGen_1792125623599"
+      ],
+      [
+       "mediaSource_1792120118712",
+       "videoGen_1792125623599"
+      ],
+      [
+       "imageGen_1792121355882",
+       "videoGen_1792125623599"
+      ],
+      [
+       "imageGen_1792124515369",
+       "videoGen_1792125623599"
+      ],
+      [
+       "videoGen_1792120250551",
+       "final"
+      ],
+      [
+       "videoGen_1792122876637",
+       "final"
+      ],
+      [
+       "videoGen_1792123778163",
+       "final"
+      ],
+      [
+       "videoGen_1792125623599",
+       "final"
+      ]
+     ],
+     "m": {
+      "v": "v/qt29.mp4",
+      "p": "p/qt29.jpg",
+      "dur": 26.9,
+      "w": 1080,
+      "h": 1920
+     }
+    },
+    {
+     "code": "qt30",
+     "tag": "QT30",
+     "title": "Lucy thử váy cưới – khoảnh khắc cô dâu",
+     "desc": "Lookbook cô dâu: Lucy thử váy cưới trong studio.",
+     "nodes": [
+      {
+       "id": "mediaSource_1792262711403",
+       "k": "in",
+       "label": "NGƯỜI MẪU",
+       "col": 0,
+       "img": "i/a03efa4407.jpg"
+      },
+      {
+       "id": "imageGen_1792262726148",
+       "k": "img",
+       "label": "",
+       "col": 1,
+       "img": "n/qt30/imageGen_1792262726148.jpg"
+      },
+      {
+       "id": "imageGen_1792262753090",
+       "k": "img",
+       "label": "",
+       "col": 2,
+       "img": "n/qt30/imageGen_1792262753090.jpg"
+      },
+      {
+       "id": "imageGen_1792262776974",
+       "k": "img",
+       "label": "",
+       "col": 2,
+       "img": "n/qt30/imageGen_1792262776974.jpg"
+      },
+      {
+       "id": "imageGen_1792262826426",
+       "k": "img",
+       "label": "",
+       "col": 2,
+       "img": "n/qt30/imageGen_1792262826426.jpg"
+      },
+      {
+       "id": "videoGen_1792263207374",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt30/videoGen_1792263207374.jpg"
+      },
+      {
+       "id": "videoGen_1792263312137",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt30/videoGen_1792263312137.jpg"
+      },
+      {
+       "id": "videoGen_1792263387469",
+       "k": "vid",
+       "label": "",
+       "col": 3,
+       "img": "n/qt30/videoGen_1792263387469.jpg"
+      },
+      {
+       "id": "mediaSource_1792266055466",
+       "k": "in",
+       "label": "Váy cưới",
+       "col": 0,
+       "img": "i/b5e8e1cecc.jpg"
+      },
+      {
+       "id": "final",
+       "k": "out",
+       "label": "Dựng & cắt theo nhịp",
+       "col": 4
+      }
+     ],
+     "edges": [
+      [
+       "mediaSource_1792262711403",
+       "imageGen_1792262726148"
+      ],
+      [
+       "imageGen_1792262726148",
+       "imageGen_1792262826426"
+      ],
+      [
+       "imageGen_1792262726148",
+       "imageGen_1792262753090"
+      ],
+      [
+       "imageGen_1792262726148",
+       "imageGen_1792262776974"
+      ],
+      [
+       "imageGen_1792262753090",
+       "videoGen_1792263207374"
+      ],
+      [
+       "imageGen_1792262776974",
+       "videoGen_1792263207374"
+      ],
+      [
+       "imageGen_1792262726148",
+       "videoGen_1792263207374"
+      ],
+      [
+       "imageGen_1792262826426",
+       "videoGen_1792263207374"
+      ],
+      [
+       "imageGen_1792262753090",
+       "videoGen_1792263312137"
+      ],
+      [
+       "imageGen_1792262776974",
+       "videoGen_1792263312137"
+      ],
+      [
+       "imageGen_1792262726148",
+       "videoGen_1792263312137"
+      ],
+      [
+       "imageGen_1792262826426",
+       "videoGen_1792263312137"
+      ],
+      [
+       "imageGen_1792262753090",
+       "videoGen_1792263387469"
+      ],
+      [
+       "imageGen_1792262776974",
+       "videoGen_1792263387469"
+      ],
+      [
+       "imageGen_1792262726148",
+       "videoGen_1792263387469"
+      ],
+      [
+       "imageGen_1792262826426",
+       "videoGen_1792263387469"
+      ],
+      [
+       "mediaSource_1792266055466",
+       "imageGen_1792262726148"
+      ],
+      [
+       "videoGen_1792263207374",
+       "final"
+      ],
+      [
+       "videoGen_1792263312137",
+       "final"
+      ],
+      [
+       "videoGen_1792263387469",
+       "final"
+      ]
+     ],
+     "m": {
+      "v": "v/qt30.mp4",
+      "p": "p/qt30.jpg",
+      "dur": 24.7,
+      "w": 1920,
+      "h": 1080
+     }
+    },
+    {
+     "code": "qt31",
+     "tag": "QT31",
+     "title": "Cô dâu Lucy giữa vườn hồng cổ tích",
+     "desc": "Váy cưới ngoại cảnh giữa vườn hồng.",
+     "nodes": [
+      {
+       "id": "mediaSource_1792340593747",
+       "k": "in",
+       "label": "người mẫu",
+       "col": 0,
+       "img": "i/a03efa4407.jpg"
+      },
+      {
+       "id": "mediaSource_1792340961957",
+       "k": "in",
+       "label": "váy cưới",
+       "col": 0,
+       "img": "i/b5e8e1cecc.jpg"
+      },
+      {
+       "id": "imageGen_1792345622365",
+       "k": "img",
+       "label": "tách trang phục",
+       "col": 1,
+       "img": "n/qt31/imageGen_1792345622365.jpg"
+      },
+      {
+       "id": "imageGen_1792346003824",
+       "k": "img",
+       "label": "REF_LOOK",
+       "col": 2,
+       "img": "n/qt31/imageGen_1792346003824.jpg"
+      },
+      {
+       "id": "imageGen_1792346083076",
+       "k": "in",
+       "label": "REF_FACE",
+       "col": 0,
+       "img": "i/93f533a078.jpg"
+      },
+      {
+       "id": "imageGen_1792346185950",
+       "k": "in",
+       "label": "REF_Angle",
+       "col": 0,
+       "img": "i/a03efa4407.jpg"
+      },
+      {
+       "id": "imageGen_1792346396671",
+       "k": "img",
+       "label": "REF_DEtail",
+       "col": 3,
+       "img": "n/qt31/imageGen_1792346396671.jpg"
+      },
+      {
+       "id": "videoGen_1792346534264",
+       "k": "vid",
+       "label": "",
+       "col": 4,
+       "img": "n/qt31/videoGen_1792346534264.jpg"
+      },
+      {
+       "id": "videoGen_1792346869437",
+       "k": "vid",
+       "label": "",
+       "col": 4,
+       "img": "n/qt31/videoGen_1792346869437.jpg"
+      },
+      {
+       "id": "videoGen_1792346872394",
+       "k": "vid",
+       "label": "",
+       "col": 4,
+       "img": "n/qt31/videoGen_1792346872394.jpg"
+      },
+      {
+       "id": "final",
+       "k": "out",
+       "label": "Dựng & cắt theo nhịp",
+       "col": 5
+      }
+     ],
+     "edges": [
+      [
+       "mediaSource_1792340961957",
+       "imageGen_1792345622365"
+      ],
+      [
+       "mediaSource_1792340593747",
+       "imageGen_1792346003824"
+      ],
+      [
+       "imageGen_1792345622365",
+       "imageGen_1792346003824"
+      ],
+      [
+       "imageGen_1792345622365",
+       "imageGen_1792346396671"
+      ],
+      [
+       "imageGen_1792346003824",
+       "imageGen_1792346396671"
+      ],
+      [
+       "imageGen_1792346083076",
+       "videoGen_1792346534264"
+      ],
+      [
+       "imageGen_1792346185950",
+       "videoGen_1792346534264"
+      ],
+      [
+       "imageGen_1792346003824",
+       "videoGen_1792346534264"
+      ],
+      [
+       "imageGen_1792346396671",
+       "videoGen_1792346534264"
+      ],
+      [
+       "imageGen_1792346083076",
+       "videoGen_1792346869437"
+      ],
+      [
+       "imageGen_1792346185950",
+       "videoGen_1792346869437"
+      ],
+      [
+       "imageGen_1792346003824",
+       "videoGen_1792346869437"
+      ],
+      [
+       "imageGen_1792346396671",
+       "videoGen_1792346869437"
+      ],
+      [
+       "imageGen_1792346083076",
+       "videoGen_1792346872394"
+      ],
+      [
+       "imageGen_1792346185950",
+       "videoGen_1792346872394"
+      ],
+      [
+       "imageGen_1792346003824",
+       "videoGen_1792346872394"
+      ],
+      [
+       "imageGen_1792346396671",
+       "videoGen_1792346872394"
+      ],
+      [
+       "videoGen_1792346534264",
+       "final"
+      ],
+      [
+       "videoGen_1792346869437",
+       "final"
+      ],
+      [
+       "videoGen_1792346872394",
+       "final"
+      ]
+     ],
+     "m": {
+      "v": "v/qt31.mp4",
+      "p": "p/qt31.jpg",
+      "dur": 20.9,
+      "w": 1080,
+      "h": 1920
+     }
+    }
+   ]
+  }
+ ],
+ "foot": "Cập nhật 19/10/2026",
+ "page": "aff",
+ "nav": [
+  {
+   "key": "aff",
+   "label": "Affiliate",
+   "color": "#ec4c84",
+   "tint": "#ffd1e0",
+   "count": "31 quy trình",
+   "blurb": "Thời trang và review sản phẩm cho shop, KOL Lucy.",
+   "href": "https://claude.ai/artifact/6LJSk5C6prCaZUVgiQmRvi",
+   "thumbs": [
+    "<9704 chars base64 thumb emitted>",
+    "<6788 chars base64 thumb emitted>",
+    "<10760 chars base64 thumb emitted>"
+   ]
+  },
+  {
+   "key": "kids",
+   "label": "Kids",
+   "color": "#ff7a45",
+   "tint": "#ffd9c6",
+   "count": "5 phim hoạt hình",
+   "blurb": "Hoạt hình dạy tiếng Anh cho bé, phụ đề Anh–Việt.",
+   "href": "https://claude.ai/artifact/3oQrJuC8r8GKoKjGY7awbt",
+   "thumbs": [
+    "<8404 chars base64 thumb emitted>",
+    "<9960 chars base64 thumb emitted>",
+    "<10404 chars base64 thumb emitted>"
+   ]
+  },
+  {
+   "key": "nlm",
+   "label": "NotebookLM",
+   "color": "#8b63f2",
+   "tint": "#e2d7ff",
+   "count": "6 video giải thích",
+   "blurb": "Video giải thích từ tài liệu và ảnh thật, kèm Shorts.",
+   "href": "https://claude.ai/artifact/TseqpXwD1izrYDpEcgzdpJ",
+   "thumbs": [
+    "<4484 chars base64 thumb emitted>",
+    "<9808 chars base64 thumb emitted>",
+    "<6684 chars base64 thumb emitted>"
+   ]
+  },
+  {
+   "key": "cv",
+   "label": "Code Video",
+   "color": "#14a88a",
+   "tint": "#c9f1e6",
+   "count": "41 video",
+   "blurb": "Dựng hoàn toàn bằng code, không tốn lượt tạo video.",
+   "href": "https://claude.ai/artifact/NTFoLoDTXVqZHxVYj2fhfz",
+   "thumbs": [
+    "<7956 chars base64 thumb emitted>",
+    "<7504 chars base64 thumb emitted>",
+    "<7224 chars base64 thumb emitted>"
+   ]
+  }
+ ]
+}

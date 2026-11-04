@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!--
+  agentvid-motion-farm-market composition (9:16). Look = styles/<style>.css picked by new-project --style.
+  Do not write scenes here: describe them in data/storyboard.json. build-timeline.mjs injects TIMING, BRAND and STORYBOARD;
+  scripts/ingest-raw-media.py sets the clip length on <video id="clip"> (or removes it when there is no video).
+-->
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <title>Farm market</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="scenes.css">
+    <link rel="stylesheet" href="layout.css">
+    <link rel="stylesheet" href="farm.css">
+    <link rel="stylesheet" href="styles/gift.css">
+  </head>
+  <body class="style-gift">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="37.5" data-width="1080" data-height="1920" style="width: 1080px; height: 1920px">
+      <div id="paper" class="layer"></div>
+      <!-- the customer's hero clip (assets/media/clip.mp4 from ingest-raw-media.py); hook + label scenes are transparent over it -->
+      <!-- FARM_CLIP_SLOT -->      <div id="shake" class="layer"><div id="pulse" class="layer"><div id="stage" class="layer"></div></div></div>
+      <div id="mascot"></div><!-- the shared ink-paper runtime expects it; farm styles hide it -->
+      <div id="captions" class="layer"></div>
+      <div id="sig"><div class="sig-txt"></div></div>
+      <div id="flash" class="layer"></div>
+      <div id="fade" class="layer"></div>
+      <audio id="mix" src="assets/audio/mix.m4a" data-start="0" data-duration="37.5" data-track-index="10" data-volume="1"></audio>
+    </div>
+
+    <script>/*TIMING:BEGIN*/window.TIMING={"duration":37.5,"fps":30,"language":"vi","aspect":{"width":1080,"height":1920,"safe":{"top":220,"right":130,"bottom":420,"left":60},"captions":{"maxWords":5,"maxChars":30,"bottom":440,"width":900,"fontSize":52}},"beat0":0,"beatLen":0.5,"kick":[[4,60]],"drops":[],"outroBeat":24,"scenes":{"s01":{"start":0,"end":2,"outro":false,"lines":[{"on":0.05,"off":1.574,"words":[["xin",0.05,0.223],["giới",0.238,0.446],["thiệu",0.464,0.706],["với",0.727,0.9],["mọi",0.915,1.088],["người",1.103,1.345],["cái",1.366,1.574]]}]},"s02":{"start":2,"end":4.5,"outro":false,"lines":[{"on":2.2,"off":4.192,"words":[["dĩa",2.2,2.405],["đựng",2.423,2.67],["trái",2.692,2.939],["cây",2.961,3.166],["độc",3.184,3.39],["lạ",3.408,3.573],["hay",3.587,3.793],["còn",3.945,4.192]]}]},"s03":{"start":4.5,"end":7,"outro":false,"lines":[{"on":4.7,"off":6.292,"words":[["gọi",4.7,4.869],["là",4.884,5.019],["cái",5.03,5.199],["quả",5.214,5.451],["nó",5.471,5.606],["hình",5.618,5.821],["nải",5.838,6.007],["chuối",6.022,6.292]]}]},"s04":{"start":7,"end":9,"outro":false,"lines":[{"on":7.2,"off":8.295,"words":[["nhưng",7.2,7.424],["nó",7.443,7.571],["cũng",7.582,7.774],["là",7.79,7.918],["cái",7.929,8.089],["dĩa",8.103,8.295]]}]},"s05":{"start":9,"end":12,"outro":false,"lines":[{"on":9.2,"off":11.261,"words":[["nó",9.2,9.336],["trái",9.348,9.553],["cây",9.571,9.742],["nhưng",9.757,9.996],["nó",10.016,10.153],["cũng",10.165,10.37],["đựng",10.388,10.593],["được",10.61,10.815],["trái",10.833,11.038],["cây",11.056,11.261]]}]},"s06":{"start":12,"end":37.5,"outro":false,"lines":[{"on":12.2,"off":13.708,"words":[["giá",12.2,12.494],["bán",12.519,12.813],["là",12.839,13.074],["250",13.095,13.389],["cá",13.414,13.708]]}]}},"captions":[{"start":-0.07,"end":2.04,"words":[["Xin",0.05],["gIới",0.238],["thiệu",0.464],["với",0.727],["mọi",0.915],["người",1.103],["cái",1.366]]},{"start":2.08,"end":3.248,"words":[["dĩa",2.2],["đựng",2.423],["trái",2.692],["cây",2.961],["độc",3.184]]},{"start":3.288,"end":4.54,"words":[["lạ",3.408],["hay",3.587],["còn",3.945]]},{"start":4.58,"end":5.458,"words":[["gọi",4.7],["là",4.884],["cái",5.03],["\"QUẢ\"",5.214],["nó",5.471]]},{"start":5.498,"end":6.792,"words":[["hình",5.618],["nải",5.838],["chuối",6.022]]},{"start":7.08,"end":8.795,"words":[["nhưng",7.2],["nó",7.443],["cũng",7.582],["là",7.79],["cái",7.929],["dĩa",8.103]]},{"start":9.08,"end":10.005,"words":[["nó",9.2],["trái",9.348],["cây",9.571],["nhưng",9.757],["nó",10.016]]},{"start":10.045,"end":11.761,"words":[["cũng",10.165],["đựng",10.388],["được",10.61],["trái",10.833],["cây",11.056]]},{"start":12.08,"end":14.208,"words":[["giá",12.2],["bán",12.519],["là",12.839],["250",13.095],["cá",13.414]]}],"sfx":[],"env":[0,0,0.01,0.17,0.28,0.36,0.88,1,1,0.84,0.25,0.58,1,0.93,0.2,0.09,0.3,1,1,0.71,0.53,0.27,0.12,0.36,0.94,0.94,0.9,0.82,0.73,0.75,0.72,0.28,0.32,0.67,0.75,0.81,0.97,0.84,0.39,0.03,0.12,0.15,0.64,0.64,0.5,0.52,0.46,0.19,0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.02,0.46,0.36,0.29,0.82,1,1,0.36,0.72,0.93,0.52,0.37,0.48,0.03,0.23,0.2,0.7,0.85,0.94,0.23,0.02,0.11,0.85,1,1,0.96,0.65,0.69,0.64,1,0.52,0.05,0.04,0.5,0.76,0.67,0.66,0.24,0.29,0.23,0.18,0.59,0.86,0.84,0.85,0.62,0.03,0,0,0,0,0,0,0,0.01,0.24,1,1,0.76,0.4,0.31,0.09,0.01,0,0,0,0,0,0,0,0,0,0,0,0,0.02,0.41,0.62,1,0.92,0.53,0.57,0.79,0.78,0.77,0.33,0.01,0.43,0.99,0.72,0.08,0.1,0.06,0.96,1,0.91,0.62,0.63,0.6,0.66,0.77,0.71,0.66,0.71,0.7,0.93,0.76,0.81,0.89,0.88,0.84,0.72,0.6,0.55,0.52,0.24,0.04,0.16,0.1,0.71,1,1,0.99,0.67,0.24,0.01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.02,0.85,1,1,0.97,0.96,0.97,0.95,0.85,0.42,0.04,0.09,0.92,0.72,0.65,0.72,0.97,0.92,0.96,0.75,0.21,0.02,0.15,0.47,0.71,0.8,0.55,0.27,0.23,0.64,0.71,0.64,1,0.76,0.08,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.01,0.69,1,1,1,0.56,0.11,0.2,0.88,1,0.62,0.06,0.08,0.63,1,1,1,0.94,0.43,0.09,0.01,0,0,0.11,0.78,0.97,0.93,0.94,1,1,0.87,0.77,0.75,0.34,0.03,0.09,0.61,0.64,0.59,0.44,0.65,1,0.56,0.2,0.12,0.27,0.78,0.88,0.51,0.05,0.01,0.06,0.19,0.49,0.68,0.59,0.06,0.08,0.5,0.92,1,1,0.62,0.12,0.01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.02,0.41,0.28,0.5,0.87,0.84,0.84,0.57,0.55,0.71,0.9,0.88,0.68,0.71,0.65,0.73,0.76,0.74,0.53,0.3,0.61,0.83,0.87,0.35,0.12,0.21,0.82,0.86,0.96,0.86,0.76,0.83,0.7,0.8,0.83,0.86,0.9,0.77,0.09,0.09,0.13,0.71,0.76,0.77,0.69,0.53,0.33,0.03,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]};/*TIMING:END*/</script>
+    <script>/*BRAND:BEGIN*/window.BRAND={"name":"Nhà vườn","slug":"nha-vuon","signature":"","signatureAt":1,"tagline":"","hudLabel":"","outroLine":"","url":"","logo":"assets/brand/logo-dark-bg.png","logoOnLight":"assets/brand/logo-light-bg.png","logoMark":"assets/brand/logo-mark.png","colors":{"primary":"#b5530f","secondary":"#e8a317","accent":"#c0392b"}};/*BRAND:END*/</script>
+    <script>/*STORYBOARD:BEGIN*/window.STORYBOARD={"scenes":[{"id":"s01","type":"hook","bg":"assets/media/1792655256735-2010859968901430204-3604339162792820561-2643f6b894dae854457e7bb916b32013-card.jpg","lines":[{"text":"Xin gIới thiệu với mọi người cái"}],"sub":"Từ nhà vườn"},{"id":"s02","type":"label","top":"NHÀ VƯỜN","title":"Xin gIới thiệu với mọi","bottom":"","stamp":"LÀM TAY"},{"id":"s03","type":"photo","no":"01","photos":[{"src":"assets/media/1792655256735-2010859968901430204-3604339162792820561-2643f6b894dae854457e7bb916b32013-full.jpg","ratio":"4:5"}],"tag":"Hôm nay","notes":""},{"id":"s04","type":"tips","title":"Cách dùng","card":{"head":"Gọn và dễ","rows":[{"label":"","text":"gọi là cái \"QUẢ\" nó hình nải chuối"}]}},{"id":"s05","type":"offer","bg":"assets/media/1792655256735-2010859968901430204-3604339162792820561-2643f6b894dae854457e7bb916b32013-card.jpg","price":"250","unit":"","per":"sản phẩm","stamp":"GIÁ THAM KHẢO","cta":"Nhắn nhà vườn"},{"id":"s06","type":"tips","title":"Ghi chú","card":{"head":"","rows":[{"label":"","text":"giá bán là 250 cá"}]}}]};/*STORYBOARD:END*/</script>
+    <script src="runtime/motion-runtime.js"></script>
+    <script src="runtime/karaoke-captions.js"></script>
+    <script src="runtime/brand-signature.js"></script>
+    <script src="runtime/scene-registry.js"></script>
+    <script src="scenes/ink-dom.js"></script>
+    <script src="scenes/ink-scenes.js"></script>
+    <script src="scenes/ink-cards.js"></script>
+    <script src="scenes/ink-main.js"></script>
+    <script src="scenes/farm-scenes.js"></script>
+    <script>
+      (() => {
+        document.documentElement.lang = window.TIMING.language || "vi";
+        const kit = MotionKit.create(window.TIMING);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = kit.tl; // explicit registration: hyperframes lint checks this file
+        InkTheme.build(kit, {
+          // a hard cut ("none", used by the label over the running clip) swaps at once; paper moves keep the old sheet
+          // until the new one covers it
+          pickTransition: FarmScenes.pickTransition,
+          outro: (el, t1, next) => kit.tl.set(el, { autoAlpha: 0 }, next === "none" ? t1 : t1 + 0.65),
+        });
+      })();
+    </script>
+  </body>
+</html>

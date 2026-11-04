@@ -1,0 +1,109 @@
+{
+  "matcher": "number-aware canonical digits",
+  "segments": [
+    {
+      "id": "intro",
+      "matchPct": 97.67,
+      "exactPct": 97.67,
+      "coveredTokens": 42,
+      "displayTokens": 43,
+      "numberRuns": 1,
+      "numberRunsMatched": 1,
+      "numberTokensCovered": 0
+    },
+    {
+      "id": "ch1",
+      "matchPct": 93.69,
+      "exactPct": 91.26,
+      "coveredTokens": 193,
+      "displayTokens": 206,
+      "numberRuns": 3,
+      "numberRunsMatched": 3,
+      "numberTokensCovered": 5
+    },
+    {
+      "id": "ch2",
+      "matchPct": 93.4,
+      "exactPct": 84.43,
+      "coveredTokens": 198,
+      "displayTokens": 212,
+      "numberRuns": 9,
+      "numberRunsMatched": 8,
+      "numberTokensCovered": 19
+    },
+    {
+      "id": "ch3",
+      "matchPct": 96.88,
+      "exactPct": 91.07,
+      "coveredTokens": 217,
+      "displayTokens": 224,
+      "numberRuns": 7,
+      "numberRunsMatched": 6,
+      "numberTokensCovered": 13
+    },
+    {
+      "id": "ch4",
+      "matchPct": 94.51,
+      "exactPct": 85.23,
+      "coveredTokens": 224,
+      "displayTokens": 237,
+      "numberRuns": 6,
+      "numberRunsMatched": 6,
+      "numberTokensCovered": 22
+    },
+    {
+      "id": "ch5",
+      "matchPct": 96.4,
+      "exactPct": 86.49,
+      "coveredTokens": 214,
+      "displayTokens": 222,
+      "numberRuns": 7,
+      "numberRunsMatched": 5,
+      "numberTokensCovered": 22
+    },
+    {
+      "id": "ch6",
+      "matchPct": 92.52,
+      "exactPct": 87.85,
+      "coveredTokens": 198,
+      "displayTokens": 214,
+      "numberRuns": 7,
+      "numberRunsMatched": 4,
+      "numberTokensCovered": 10
+    },
+    {
+      "id": "ch7",
+      "matchPct": 97.09,
+      "exactPct": 62.14,
+      "coveredTokens": 200,
+      "displayTokens": 206,
+      "numberRuns": 22,
+      "numberRunsMatched": 21,
+      "numberTokensCovered": 72
+    },
+    {
+      "id": "outro",
+      "matchPct": 97.87,
+      "exactPct": 95.74,
+      "coveredTokens": 46,
+      "displayTokens": 47,
+      "numberRuns": 2,
+      "numberRunsMatched": 1,
+      "numberTokensCovered": 1
+    }
+  ],
+  "total": {
+    "expectedParts": 1663,
+    "matchedParts": 1377,
+    "matchPct": 82.8,
+    "asrWords": 1531,
+    "displayTokens": 1611,
+    "coveredTokens": 1532,
+    "coveragePct": 95.1,
+    "exactCoveredTokens": 1368,
+    "exactPct": 84.92,
+    "numberTokensCovered": 164,
+    "numberRuns": 64,
+    "numberRunsMatched": 55
+  }
+}

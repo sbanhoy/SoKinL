@@ -1,0 +1,253 @@
+{
+  "mode": "real",
+  "checkedAt": "2026-10-27T07:15:31.228Z",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "rows": [
+    {
+      "id": "intro",
+      "expected": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "frames": 470
+      },
+      "probe": {
+        "file": "render/raw/intro.mp4",
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "frames": 470,
+        "durationSec": 15.666667,
+        "codec": "h264",
+        "sizeBytes": 7455464
+      },
+      "issues": []
+    },
+    {
+      "id": "title",
+      "expected": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "frames": 840
+      },
+      "probe": {
+        "file": "render/raw/title.mp4",
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "frames": 840,
+        "durationSec": 28,
+        "codec": "h264",
+        "sizeBytes": 9225528
+      },
+      "issues": []
+    },
+    {
+      "id": "ch1",
+      "expected": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "frames": 2099
+      },
+      "probe": {
+        "file": "render/raw/ch1.mp4",
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "frames": 2099,
+        "durationSec": 69.966667,
+        "codec": "h264",
+        "sizeBytes": 26811392
+      },
+      "issues": []
+    },
+    {
+      "id": "ch2",
+      "expected": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "frames": 2144
+      },
+      "probe": {
+        "file": "render/raw/ch2.mp4",
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "frames": 2144,
+        "durationSec": 71.466667,
+        "codec": "h264",
+        "sizeBytes": 31437862
+      },
+      "issues": []
+    },
+    {
+      "id": "ch3",
+      "expected": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "frames": 2249
+      },
+      "probe": {
+        "file": "render/raw/ch3.mp4",
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "frames": 2249,
+        "durationSec": 74.966667,
+        "codec": "h264",
+        "sizeBytes": 29055714
+      },
+      "issues": []
+    },
+    {
+      "id": "ch4",
+      "expected": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "frames": 2448
+      },
+      "probe": {
+        "file": "render/raw/ch4.mp4",
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "frames": 2448,
+        "durationSec": 81.6,
+        "codec": "h264",
+        "sizeBytes": 30198244
+      },
+      "issues": []
+    },
+    {
+      "id": "ch5",
+      "expected": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "frames": 2210
+      },
+      "probe": {
+        "file": "render/raw/ch5.mp4",
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "frames": 2210,
+        "durationSec": 73.666667,
+        "codec": "h264",
+        "sizeBytes": 39586062
+      },
+      "issues": []
+    },
+    {
+      "id": "ch6",
+      "expected": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "frames": 2192
+      },
+      "probe": {
+        "file": "render/raw/ch6.mp4",
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "frames": 2192,
+        "durationSec": 73.066667,
+        "codec": "h264",
+        "sizeBytes": 26840610
+      },
+      "issues": []
+    },
+    {
+      "id": "ch7",
+      "expected": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "frames": 2026
+      },
+      "probe": {
+        "file": "render/raw/ch7.mp4",
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "frames": 2026,
+        "durationSec": 67.533333,
+        "codec": "h264",
+        "sizeBytes": 24010104
+      },
+      "issues": []
+    },
+    {
+      "id": "outro",
+      "expected": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "frames": 461
+      },
+      "probe": {
+        "file": "render/raw/outro.mp4",
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "frames": 461,
+        "durationSec": 15.366667,
+        "codec": "h264",
+        "sizeBytes": 5165973
+      },
+      "issues": []
+    },
+    {
+      "id": "credits",
+      "expected": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "frames": 861
+      },
+      "probe": {
+        "file": "render/raw/credits.mp4",
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "frames": 861,
+        "durationSec": 28.7,
+        "codec": "h264",
+        "sizeBytes": 2483251
+      },
+      "issues": []
+    }
+  ],
+  "failures": [],
+  "concat": {
+    "output": "out/master-video.mp4",
+    "list": "render/concat-list.txt"
+  },
+  "masterProbe": {
+    "file": "out/master-video.mp4",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "frames": 18000,
+    "durationSec": 600,
+    "codec": "h264",
+    "sizeBytes": 232265344
+  },
+  "masterIssues": [],
+  "stills": [
+    "out/stills/final-01.jpg",
+    "out/stills/final-02.jpg",
+    "out/stills/final-03.jpg",
+    "out/stills/final-04.jpg",
+    "out/stills/final-05.jpg",
+    "out/stills/final-06.jpg"
+  ]
+}

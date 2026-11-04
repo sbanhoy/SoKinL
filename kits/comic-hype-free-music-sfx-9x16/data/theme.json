@@ -1,0 +1,106 @@
+{
+  "skill_name": "agentvid-motion-comic-hype-9x16",
+  "title": "Comic hype (9:16)",
+  "aspect": "portrait-9x16",
+  "aspects": [
+    "square-1x1"
+  ],
+  "defaultLanguage": "en",
+  "voices": {
+    "en": {
+      "engine": "gemini",
+      "voice": "Fenrir",
+      "model": "gemini-3.8-flash-tts",
+      "tempo": 1.08
+    },
+    "vi": {
+      "engine": "vieneu",
+      "voice": "Thanh Bình",
+      "tempo": 1.0
+    }
+  },
+  "sceneTypes": [
+    "cover",
+    "stats",
+    "power",
+    "statement",
+    "outro"
+  ],
+  "cardKinds": [
+    "list",
+    "flow",
+    "chat",
+    "terminal",
+    "stamp"
+  ],
+  "fonts": [
+    {
+      "family": "Anton",
+      "weights": [
+        400
+      ]
+    },
+    {
+      "family": "Bangers",
+      "weights": [
+        400
+      ]
+    },
+    {
+      "family": "Be Vietnam Pro",
+      "weights": [
+        700,
+        800
+      ]
+    },
+    {
+      "family": "JetBrains Mono",
+      "weights": [
+        700
+      ]
+    },
+    {
+      "family": "Permanent Marker",
+      "weights": [
+        400
+      ],
+      "latinOnly": true
+    }
+  ],
+  "styleTokens": {
+    "--ink": "palette.bg",
+    "--paper": "palette.ink",
+    "--magenta": "palette.accent",
+    "--cyan": "palette.accent2",
+    "--red": "palette.bad",
+    "--green": "palette.ok",
+    "--head": "fonts.display",
+    "--pop": "fonts.accent",
+    "--body": "fonts.body",
+    "--mono": "fonts.mono"
+  },
+  "defaultStyle": "comic-halftone",
+  "review": {
+    "brandBlocklist": [
+      "Facebook",
+      "TikTok",
+      "Zalo",
+      "Shopee",
+      "Lazada"
+    ],
+    "risks": [
+      {
+        "pattern": "(?<!\\w)(?:số 1|số một|tốt nhất|rẻ nhất|nhanh nhất|đầu tiên trên thế giới|best|cheapest|fastest|number one)(?!\\w)",
+        "note": "a superlative: show the source or soften"
+      },
+      {
+        "pattern": "(?<!\\w)(?:giảm \\d+ ?%|miễn phí|free|bảo đảm|đảm bảo|guarantee|money-back|hoàn tiền)(?!\\w)",
+        "note": "an offer or guarantee: it must match the real terms and the date"
+      }
+    ],
+    "checklist": [
+      "Hype lines are playful, not claims: no result, price or ranking is promised.",
+      "No real person, character or brand is shown."
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "SoKinL AI",
+  "slug": "sokinl-ai",
+  "signature": "SoKinL AI",
+  "signatureAt": 1.0,
+  "tagline": "Làm video từ những gì bạn có.",
+  "hudLabel": "SOKINL AI",
+  "outroLine": "",
+  "url": "editor.kimminso.com",
+  "logo": "assets/brand/logo-dark-bg.png",
+  "colors": {
+    "primary": "#52d6a4",
+    "secondary": "#264a40",
+    "accent": "#ffc21a"
+  }
+}

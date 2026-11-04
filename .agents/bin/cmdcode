@@ -1,0 +1,180 @@
+#!/usr/bin/env bash
+# cmdcode — cầu DSH -> Command Code Provider API (OpenAI/Anthropic-compatible).
+# Xem .agents/CMDCODE-PROVIDER.md
+#
+#   cmdcode status                 # key + model mặc định của 2 profile
+#   cmdcode set-key <CMD_API_KEY>  # ghi key vào .agents/state/cmdcode.env + 2 profile patch
+#   cmdcode test [model]           # gọi thử thật qua API (mặc định reflection/beam:free)
+#   cmdcode models [filter]        # danh sách model public (id, ctx, endpoints)
+#   cmdcode on <model-id>          # đặt DSH mặc định = model CC (claude-* -> provider claude)
+#   cmdcode off                    # trả mặc định về deepseek-account/deepseek-flash
+#
+# Env override để test: CMDCODE_PROFILES="/tmp/a.yml /tmp/b.yml"
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+STATE="$ROOT/.agents/state"
+KEYFILE="$STATE/cmdcode.env"
+BASE="https://api.commandcode.ai/provider/v1"
+PLACEHOLDER="CMD_API_KEY_CHUA_CO"
+PROFILES=(
+  "$HOME/.dsh/profiles/desktop/cordis.patch.yml"
+  "$HOME/.dsh/profiles/web/cordis.patch.yml"
+)
+if [[ -n "${CMDCODE_PROFILES:-}" ]]; then
+  read -r -a PROFILES <<<"$CMDCODE_PROFILES"
+fi
+
+red() { printf '\033[31m%s\033[0m\n' "$*"; }
+grn() { printf '\033[32m%s\033[0m\n' "$*"; }
+
+key_get() { [[ -f "$KEYFILE" ]] && awk -F= '/^CMD_API_KEY=/{print $2}' "$KEYFILE" || true; }
+
+pyfile_edit() { # $1=mode $2=file $3=provider $4=model
+  python3 - "$@" <<'PY'
+import re, sys
+mode, path, provider, model = sys.argv[1:5]
+src = open(path, encoding="utf-8").read()
+
+if mode == "setkey":
+    key = provider  # arg shift: provider giữ key ở mode này
+    out, inside = [], False
+    for line in src.splitlines(True):
+        if re.match(r'^      commandcode(-claude)?:\s*$', line):
+            inside = True
+        elif inside and re.match(r'^      \S', line):
+            inside = False
+        if inside and re.match(r'^          Authorization: "Bearer .*"\s*$', line):
+            line = '          Authorization: "Bearer %s"\n' % key
+        out.append(line)
+    open(path, "w", encoding="utf-8").write("".join(out))
+    sys.exit(0)
+
+if mode == "default":
+    lines, inside, done = src.splitlines(True), False, False
+    out = []
+    for line in lines:
+        if re.match(r'^- id: agent-default-model\s*$', line):
+            inside = True
+            out.append(line)
+            continue
+        if inside:
+            if re.match(r'^- \S', line):
+                inside = False
+            elif re.match(r'^    provider:', line):
+                out.append('    provider: %s\n' % provider); done = True
+                continue
+            elif re.match(r'^    model:', line):
+                out.append('    model: %s\n' % model)
+                continue
+            elif re.match(r'^    reasoningEffort:', line):
+                if provider.startswith("deepseek"):
+                    out.append('    reasoningEffort: high\n')
+                continue
+        out.append(line)
+    if not done:
+        sys.exit("agent-default-model block not found in %s" % path)
+    open(path, "w", encoding="utf-8").write("".join(out))
+    sys.exit(0)
+PY
+}
+
+cmd_status() {
+  local k; k="$(key_get)"
+  echo "== key =="
+  if [[ -n "$k" ]]; then echo "  CMD_API_KEY: ${k:0:6}…${k: -4} (đã lưu $KEYFILE)"; else echo "  CMD_API_KEY: (chưa có — chạy: cmdcode set-key <KEY>)"; fi
+  echo "== model mặc định =="
+  for f in "${PROFILES[@]}"; do
+    [[ -f "$f" ]] || { echo "  $f: (không có)"; continue; }
+    python3 - "$f" <<'PY'
+import re,sys
+p=sys.argv[1]; lines=open(p,encoding="utf-8").read().splitlines()
+cur={}; inside=False
+for l in lines:
+    if re.match(r'^- id: agent-default-model\s*$', l): inside=True; continue
+    if inside:
+        if re.match(r'^- \S', l): inside=False
+        elif m:=re.match(r'^    (provider|model|reasoningEffort): (.*)$', l): cur[m.group(1)]=m.group(2)
+print(f"  {p.split('/')[-2]}: {cur.get('provider','?')} / {cur.get('model','?')} / effort={cur.get('reasoningEffort','-')}")
+PY
+  done
+  echo "== provider trong patch =="
+  for f in "${PROFILES[@]}"; do
+    [[ -f "$f" ]] || continue
+    printf '  %-8s' "$(basename "$(dirname "$f")")"
+    grep -c '^      commandcode:' "$f" | tr '\n' ' '; echo "entry(ies) commandcode"
+  done
+}
+
+cmd_set_key() {
+  local key="$1"
+  [[ -n "$key" ]] || { red "Thiếu key. Dùng: cmdcode set-key <CMD_API_KEY>"; exit 2; }
+  mkdir -p "$STATE"
+  ( umask 077; printf 'CMD_API_KEY=%s\n' "$key" > "$KEYFILE" )
+  chmod 600 "$KEYFILE"
+  for f in "${PROFILES[@]}"; do
+    [[ -f "$f" ]] || continue
+    cp "$f" "$f.bak-cmdcode-$(date +%Y%m%d-%H%M%S)"
+    pyfile_edit setkey "$f" "$key" ""
+  done
+  grn "Đã ghi key vào $KEYFILE và 2 profile patch. Test: cmdcode test"
+}
+
+cmd_test() {
+  local model="${1:-reflection/beam:free}" key; key="$(key_get)"
+  [[ -n "$key" ]] || { red "Chưa có key — chạy: cmdcode set-key <KEY>"; exit 2; }
+  echo "-- POST $BASE/chat/completions  model=$model"
+  local t0 t1
+  t0=$(python3 -c 'import time;print(time.time())')
+  local resp http
+  resp=$(curl -sS -w $'\n%{http_code}' --max-time 90 "$BASE/chat/completions" \
+    -H "Authorization: Bearer $key" -H "Content-Type: application/json" \
+    -d "{\"model\":\"$model\",\"messages\":[{\"role\":\"user\",\"content\":\"Reply with exactly: PONG\"}],\"max_tokens\":16,\"stream\":false}")
+  http="${resp##*$'\n'}"; resp="${resp%$'\n'*}"
+  t1=$(python3 -c 'import time;print(time.time())')
+  echo "HTTP $http  (${t1%.*}-${t0%.*}s)"
+  echo "$resp" | head -c 700; echo
+  [[ "$http" == "200" ]] && grn "OK" || red "FAIL (401 = key sai / chưa mua plan có API; 404 = model sai)"
+}
+
+cmd_models() {
+  curl -sS --max-time 25 "$BASE/models" | python3 -c '
+import json,sys
+q=(sys.argv[1] if len(sys.argv)>1 else "").lower()
+for m in json.load(sys.stdin)["data"]:
+    if q and q not in m["id"].lower() and q not in m.get("name","").lower(): continue
+    print("%-38s %-30s ctx=%-8s %s" % (m["id"], m.get("name","")[:30], m.get("context_length"), ",".join(m.get("supported_endpoints",[]))))
+' "${1:-}"
+}
+
+cmd_on() {
+  local model="${1:-}"
+  [[ -n "$model" ]] || { red "Thiếu model. Xem: cmdcode models"; exit 2; }
+  local provider="commandcode"
+  [[ "$model" == claude-* ]] && provider="commandcode-claude"
+  for f in "${PROFILES[@]}"; do
+    [[ -f "$f" ]] || continue
+    cp "$f" "$f.bak-cmdcode-$(date +%Y%m%d-%H%M%S)"
+    pyfile_edit default "$f" "$provider" "$model"
+  done
+  grn "DSH mặc định -> $provider / $model . Mở lại DSH để patch có hiệu lực."
+}
+
+cmd_off() {
+  for f in "${PROFILES[@]}"; do
+    [[ -f "$f" ]] || continue
+    cp "$f" "$f.bak-cmdcode-$(date +%Y%m%d-%H%M%S)"
+    pyfile_edit default "$f" "deepseek-account" "deepseek-flash"
+  done
+  grn "Đã trả mặc định về deepseek-account / deepseek-flash. Mở lại DSH."
+}
+
+case "${1:-status}" in
+  status)   cmd_status ;;
+  set-key)  cmd_set_key "${2:-}" ;;
+  test)     cmd_test "${2:-}" ;;
+  models)   cmd_models "${2:-}" ;;
+  on)       cmd_on "${2:-}" ;;
+  off)      cmd_off ;;
+  *) echo "Dùng: cmdcode {status|set-key <KEY>|test [model]|models [filter]|on <model-id>|off}"; exit 1 ;;
+esac

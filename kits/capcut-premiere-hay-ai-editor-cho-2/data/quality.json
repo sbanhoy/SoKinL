@@ -1,0 +1,6 @@
+{
+  "mode": "kit-template",
+  "selected_kit": "option-compare",
+  "reason": "Chọn kit thủ công: Option compare",
+  "note": "Kit Option compare: khung project đã tạo (Chọn kit thủ công: Option compare). Viết data/script.json + data/storyboard.json trước khi bấm Build."
+}

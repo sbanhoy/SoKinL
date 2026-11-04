@@ -1,0 +1,34 @@
+{
+  "duration": 19.6364,
+  "fps": 30,
+  "tempo": 1,
+  "kick": [
+    [
+      0,
+      36
+    ]
+  ],
+  "drops": [
+    24
+  ],
+  "anchors": {
+    "p01-manual": {
+      "scene": {
+        "beat": 0
+      }
+    },
+    "p02-autoedit": {
+      "scene": {
+        "beat": 12
+      }
+    },
+    "p03-clean": {
+      "scene": {
+        "beat": 24
+      }
+    }
+  },
+  "outroBed": null,
+  "musicDb": -5.5,
+  "fadeOut": 1.5
+}

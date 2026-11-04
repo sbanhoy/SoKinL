@@ -1,0 +1,17 @@
+{
+  "name": "custom-faceoff-proof-10s",
+  "private": true,
+  "version": "0.2.0",
+  "scripts": {
+    "render:proof": "remotion render src/index.jsx FaceOffProof out/proof-10s-9x16.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p --concurrency=4",
+    "render:faceoff": "remotion render src/index.jsx FaceOff5G6G out/faceoff/master-9x16.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p --concurrency=4",
+    "render:myth": "remotion render src/index.jsx MythFact5G6G out/mythfact/master-9x16.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p --concurrency=4"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.538",
+    "@remotion/fonts": "^4.0.538",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.538"
+  }
+}

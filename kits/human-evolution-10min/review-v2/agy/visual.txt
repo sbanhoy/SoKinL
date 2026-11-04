@@ -1,0 +1,26 @@
+```json
+{
+  "diem_art": 6,
+  "tinh_nhat_quan": 7,
+  "da_dang": 5,
+  "chat_luong_tu_lieu": 6,
+  "do_hoa": 7,
+  "uu_diem": [
+    "Tone màu tối (dark/moody) và hiệu ứng vignette được duy trì khá đồng bộ, tạo không khí khảo cổ tập trung vào hiện vật.",
+    "Hệ thống định danh (thẻ mốc thời gian góc trên trái, logo, phụ đề) có vị trí cố định, font sans-serif sạch sẽ, hiện đại.",
+    "Infographic timeline (khung 4, 7) thiết kế tối giản, phân nhánh thời gian rõ ràng, dễ theo dõi."
+  ],
+  "nhuoc_diem": [
+    "Cảm giác tổng thể giống video essay trên YouTube hoặc slide bài giảng nâng cao hơn là phim Discovery thực thụ: thiếu hoàn toàn cảnh bối cảnh thiên nhiên (savan, hang động), cảnh tái hiện mô phỏng (CGI/reenactment) và bản đồ địa lý di cư.",
+    "Lặp tư liệu tĩnh: Đa số là ảnh chụp hiện vật/hóa thạch trôi nổi trên nền đen.",
+    "Tư liệu xử lý chưa sạch: Khung 5 bê nguyên ảnh bài báo khoa học còn nguyên nhãn B, C và viền chia ô; Khung 9 và 10 lộ bối cảnh bảo tàng hiện đại (rào chắn nhung đỏ, trần đèn tuýp, sàn gạch) làm gãy không gian tiền sử; Khung 1 (tiêu đề) bị lỗi đè chữ/ký tự lạ.",
+    "Phụ đề highlight chữ vàng theo kiểu video ngắn (TikTok/Reels) làm giảm tính trang trọng, hàn lâm của phim tài liệu truyền hình."
+  ],
+  "goi_y": [
+    "Bổ sung B-roll ngoại cảnh tự nhiên, mô phỏng 3D môi trường cổ đại hoặc cận cảnh lửa/công cụ để tăng chất điện ảnh và độ đa dạng cảnh.",
+    "Hậu kỳ kỹ lại tư liệu: Crop/xóa ký tự nhãn khoa học (B, C), tách nền hóa thạch voi ma mút thay vì để nguyên cảnh chụp trong bảo tàng.",
+    "Thay thế một trong hai timeline chữ bằng bản đồ di cư 2D/3D (route map Out of Africa) để tăng sức nặng khoa học.",
+    "Sửa lỗi typography ở khung tiêu đề và chuyển style subtitle sang dạng cinema/documentary caption truyền thống."
+  ]
+}
+```

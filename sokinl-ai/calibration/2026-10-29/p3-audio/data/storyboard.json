@@ -1,0 +1,62 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "hook",
+      "lines": [
+        {
+          "text": "Sai lầm khi chọn sạc"
+        }
+      ],
+      "sub": "Đặt trực tiếp tại vườn",
+      "audioDuration": 2.8,
+      "sceneDuration": 3.3,
+      "duration": 3.3
+    },
+    {
+      "id": "s02",
+      "type": "label",
+      "top": "NGUYÊN CHẤT",
+      "title": "Sạc 3 thiết bị tốc độ cao",
+      "bottom": "",
+      "stamp": "CHỌN LỌC",
+      "audioDuration": 4.08,
+      "sceneDuration": 4.58,
+      "duration": 4.58
+    },
+    {
+      "id": "s03",
+      "type": "tips",
+      "title": "Chất lượng",
+      "card": {
+        "head": "Đặc tính",
+        "rows": [
+          {
+            "label": "",
+            "text": "One sạc, tất cả thiết bị"
+          }
+        ]
+      },
+      "audioDuration": 3.28,
+      "sceneDuration": 3.78,
+      "duration": 3.78
+    },
+    {
+      "id": "s04",
+      "type": "tips",
+      "title": "Cách dùng",
+      "card": {
+        "head": "Gọn và dễ",
+        "rows": [
+          {
+            "label": "",
+            "text": "Chọn tiện lợi, tiết kiệm thời gian"
+          }
+        ]
+      },
+      "audioDuration": 3.76,
+      "sceneDuration": 4.26,
+      "duration": 4.26
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "synth": true,
+  "bpm": 96,
+  "beat0": 0,
+  "output": "assets/audio/music/bgm-raw.wav",
+  "beats": "assets/audio/music/beats.json",
+  "segments": [],
+  "fadeOut": {
+    "beat": 124,
+    "seconds": 3
+  }
+}

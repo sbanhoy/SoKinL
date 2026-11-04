@@ -1,0 +1,34 @@
+{
+ "video": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/so-sanh-suc-manh-giua-gemini/renders/agentvid.mp4",
+ "checks": {
+  "size": [
+   "1080x1920",
+   true
+  ],
+  "fps": [
+   "30/1",
+   true
+  ],
+  "duration": [
+   72,
+   true
+  ],
+  "audio": [
+   "48000 Hz 2 ch",
+   true
+  ],
+  "loudness": [
+   -14,
+   true
+  ],
+  "truePeak": [
+   -2.3,
+   true
+  ],
+  "blackFrames": [
+   [],
+   true
+  ]
+ },
+ "failed": []
+}

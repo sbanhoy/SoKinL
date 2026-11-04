@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, height=1920">
+  <title>Hook: Giant Word (Từ Khoá Khổng Lồ)</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #000000;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      color: #FFFFFF;
+      position: relative;
+    }
+    .safe-zone {
+      position: absolute;
+      left: 72px;
+      top: 300px;
+      width: 936px;
+      height: 1300px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .giant-word-container {
+      animation: zoomSlam 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+    }
+    .giant-word {
+      font-size: 190px;
+      font-weight: 900;
+      line-height: 0.9;
+      letter-spacing: -6px;
+      color: #FF003C;
+      text-shadow: 0 0 50px rgba(255, 0, 60, 0.8), 0 0 100px rgba(255, 0, 60, 0.4);
+      margin-bottom: 40px;
+      text-transform: uppercase;
+    }
+    .sub-hook {
+      font-size: 58px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -1px;
+      animation: fadeIn 0.6s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .sub-hook span {
+      background: #FACC15;
+      color: #000000;
+      padding: 2px 14px;
+      border-radius: 8px;
+    }
+
+    @keyframes zoomSlam {
+      0% { transform: scale(3.5); opacity: 0; filter: blur(20px); }
+      70% { transform: scale(0.95); opacity: 1; filter: blur(0px); }
+      100% { transform: scale(1); opacity: 1; filter: blur(0px); }
+    }
+    @keyframes fadeIn {
+      0% { transform: translateY(40px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="safe-zone">
+    <div class="giant-word-container">
+      <div class="giant-word">DỪNG LẠI!</div>
+    </div>
+    <div class="sub-hook">
+      Nếu bạn vẫn đang làm video <br>
+      bằng cách <span>thủ công này</span>...
+    </div>
+  </div>
+
+  <script>
+    window.__seek = function(t) {
+      document.querySelector('.giant-word-container').style.animation = 'none';
+      document.querySelector('.sub-hook').style.animation = 'none';
+      document.querySelector('.giant-word-container').style.opacity = '1';
+      document.querySelector('.sub-hook').style.opacity = '1';
+    };
+  </script>
+</body>
+</html>

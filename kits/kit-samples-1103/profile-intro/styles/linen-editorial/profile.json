@@ -1,0 +1,64 @@
+{
+  "id": "linen-editorial",
+  "title": "Linen editorial",
+  "aliases": ["linen editorial", "magazine editorial", "interiors magazine", "editorial paper", "website theme launch", "phong cach tap chi noi that"],
+  "mood": "calm, premium, editorial, trustworthy",
+  "for": "website/interface theme launches, product tours that should feel like a design magazine spread rather than a tech demo",
+  "tone": "light",
+  "palette": {
+    "bg": "#EEE7DB",
+    "ink": "#2A211C",
+    "accent": "#A9502F",
+    "accent2": "#9A4829",
+    "surface": "#FBF8F3",
+    "mute": "#6A5B4F",
+    "onAccent": "#ffffff"
+  },
+  "fonts": {
+    "display": "Cormorant Garamond",
+    "body": "Be Vietnam Pro"
+  },
+  "texture": "linen paper with a subtle fractal-noise grain overlay and a soft radial page vignette (lighter centre, darker edge)",
+  "easing": {
+    "enter": "power3.out (rise/slideX), power2.out (photo reveals); chapter sheet slides power3.inOut",
+    "exit": "outro-only: fade + rise up (y 0 -> -20, power2.in 0.4s); other scenes are simply covered by the next scene's transition",
+    "slide": "power3.inOut (paper chapter-sheet slide)",
+    "pop": "back.out(1.6) (platform logo, links)"
+  },
+  "transition": "a paper 'chapter sheet' slides in from the right holding the chapter number+name then exits left at the cut (0.6s in, 0.65s out, power3.inOut) on chapter changes; otherwise a quiet 'soft' rise (y 28->0, power3.out 0.7s); first scene is a hard cut",
+  "caption": "quiet paper strip (no hard border, translucent paper background), 34px Be Vietnam Pro 500; waiting words 55%-mixed ink, active word full ink with a champagne underline, spoken words full ink",
+  "motif": "magazine folio HUD (logo left, chapter label + serif page count right, hairline rule under); a giant translucent 'ghost' chapter numeral (Cormorant Garamond italic, 7% opacity) behind feature scenes; hairline rules that draw on left-to-right; italic serif accent words/roman numerals in champagne-deep; dotted-leader table-of-contents recap",
+  "music": "acoustic guitar + piano, warm and unhurried, editorial/premium mid-low tempo",
+  "sfx": "paper page-turn on chapter-sheet transitions, soft camera-shutter or click on screenshot reveals",
+  "aspects": ["16:9"],
+  "engines": {
+    "motion": {
+      "themes": ["egany-themes-16x9"],
+      "tokens": {
+        "--bg": "palette.bg",
+        "--navy": "palette.ink",
+        "--champagne": "palette.accent",
+        "--champagne-deep": "palette.accent2",
+        "--paper": "palette.surface",
+        "--ink-muted": "palette.mute",
+        "--serif": "fonts.display",
+        "--sans": "fonts.body"
+      },
+      "notes": "Default seed is 'linen / espresso / terracotta' (bg #EEE7DB, ink #2A211C, accent #A9502F), but the theme is designed to be re-coloured per project: `scripts/extract-site-palette.mjs <demo-url> --write` reads the real theme's own website and writes `brand.json palette:{bg,ink,accent}`; `LinenPalette.apply()` then derives every other token (--bg-hi/-lo, --paper, --ivory, --linen, --line, --navy-soft, --ink-muted, --champagne-deep/--champagne-ink/--champagne-soft/--champagne-wash) by mixing toward black/white until each reaches its target contrast ratio (ink 9:1, navy-soft 7:1, ink-muted 4.6:1, champagne-deep 3.2:1 large-text, champagne-ink 4.6:1 small-text). palette.accent2 above maps to --champagne-deep (large serif accents); small accent text uses --champagne-ink (#8E4327), a slightly darker variant not separately represented in the schema."
+    }
+  },
+  "source": {
+    "kind": "extracted",
+    "from": "kits/motion-kit/themes/egany-themes-16x9",
+    "evidence": [
+      "kits/motion-kit/themes/egany-themes-16x9/theme.json",
+      "kits/motion-kit/themes/egany-themes-16x9/template/linen-theme.css",
+      "kits/motion-kit/themes/egany-themes-16x9/template/fonts.css",
+      "kits/motion-kit/themes/egany-themes-16x9/skill/SKILL.md",
+      "kits/motion-kit/themes/egany-themes-16x9/template/scenes/linen-main.js",
+      "kits/motion-kit/themes/egany-themes-16x9/template/scenes/linen-scenes-story.js",
+      "kits/motion-kit/themes/egany-themes-16x9/template/scenes/linen-scene-feature.js",
+      "kits/motion-kit/themes/egany-themes-16x9/template/scenes/linen-palette.js"
+    ]
+  }
+}

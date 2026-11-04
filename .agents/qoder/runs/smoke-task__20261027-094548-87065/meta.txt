@@ -1,0 +1,4 @@
+# run smoke-task__20261027-094548-87065
+# task .agents/qoder/smoke-task.md
+# model=efficient effort=high max_turns=80 timeout=600s risk=normal approved_by=lead start=2026-10-27T09:45:48+0700
+# cmd: qodercli -p <prompt trong prompt.md> -o json --permission-mode auto --max-turns 80 -m efficient --reasoning-effort high --no-session-persistence

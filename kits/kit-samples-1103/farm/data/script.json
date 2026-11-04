@@ -1,0 +1,58 @@
+{
+  "title": "Chọn mít Thái khi mua: 3 dấu hiệu",
+  "source": "data/facts.md",
+  "language": "vi",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Thùy Dung",
+    "tempo": 1.05
+  },
+  "align": "auto",
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "lines": [
+        {
+          "text": "Chọn mít Thái ngon,"
+        },
+        {
+          "text": "nhớ ngay ba dấu hiệu này."
+        }
+      ]
+    },
+    {
+      "id": "s02-gai",
+      "lines": [
+        {
+          "text": "Thứ nhất, gai mít nở to đều,"
+        },
+        {
+          "text": "đầu gai tù, khoảng cách giãn rộng."
+        }
+      ]
+    },
+    {
+      "id": "s03-cuong",
+      "lines": [
+        {
+          "text": "Thứ hai, cuống mít còn tươi xanh,"
+        },
+        {
+          "text": "bấm nhẹ thấy mủ trắng chảy ra."
+        }
+      ]
+    },
+    {
+      "id": "s04-vai",
+      "outro": true,
+      "lines": [
+        {
+          "text": "Thứ ba, vai mít tròn đầy, không eo lõm,"
+        },
+        {
+          "text": "cầm nặng trịch tay là mít già chuẩn ngon."
+        }
+      ]
+    }
+  ]
+}

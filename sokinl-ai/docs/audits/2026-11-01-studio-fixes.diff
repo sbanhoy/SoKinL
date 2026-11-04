@@ -1,0 +1,293 @@
+--- .backup/studio-3d-live.20261101-212449.html	2026-11-01 21:24:49
++++ studio-3d-live.html	2026-11-01 21:32:07
+@@ -2,7 +2,10 @@
+ <html lang="vi">
+ <head>
+ <meta charset="utf-8" />
+-<meta name="viewport" content="width=device-width, initial-scale=1" />
++<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
++<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f4" />
++<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a" />
++<meta name="color-scheme" content="light dark" />
+ <title>SoKinL studio — Dựng video 8 kiểu, miễn phí, ngay trên máy bạn</title>
+ <style>
+ /* ============================================================================
+@@ -118,13 +121,13 @@
+   box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 26%,transparent);
+   animation:pulseLive 2s infinite ease-in-out;
+ }
+-@keyframes pulseLive{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:.7}}
++@keyframes pulseLive{0%,100%{opacity:1}50%{opacity:.45}}
+ button.toggle{
+   border:1px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:999px;
+   padding:5px 11px;font-size:11.5px;font-family:inherit;cursor:pointer;
+-  transition:all .18s cubic-bezier(.22,1,.36,1);display:inline-flex;align-items:center;gap:5px;
+-}
+-button.toggle:hover{border-color:var(--accent2);color:var(--ink)}
++  transition:border-color .18s ease,color .18s ease,background .18s ease;display:inline-flex;align-items:center;gap:5px;
++}@media (hover:hover) and (pointer:fine){
++button.toggle:hover{border-color:var(--accent2);color:var(--ink)}}
+ button.toggle.on{background:var(--accent2);color:var(--on);border-color:var(--accent2)}
+ .fps-pill{
+   font-family:"SF Mono",ui-monospace,monospace;font-size:10.5px;color:var(--muted);
+@@ -144,7 +147,7 @@
+ .mode-switch,.filters{display:flex;gap:4px;background:var(--surface2);padding:3px;border-radius:999px;border:1px solid var(--line)}
+ .mode-switch button,.filters button{
+   border:0;background:transparent;color:var(--ink2);border-radius:999px;
+-  padding:4px 10px;font-size:11px;font-family:inherit;cursor:pointer;transition:all .16s ease;
++  padding:4px 10px;font-size:11px;font-family:inherit;cursor:pointer;transition:color .16s ease,background .16s ease;
+ }
+ .mode-switch button.on,.filters button.on{background:var(--ink);color:var(--bg);font-weight:600}
+ 
+@@ -161,7 +164,7 @@
+ .rail-view{overflow:hidden;border-radius:calc(var(--r) + 6px);padding:10px 12px}
+ .rail-track{
+   --rail-gap:16px;display:flex;gap:var(--rail-gap);
+-  transition:transform .55s cubic-bezier(.22,1,.36,1);will-change:transform;
++  transition:transform .55s cubic-bezier(.22,1,.36,1);
+ }
+ .rail-item{flex:0 0 calc((100% - 3*var(--rail-gap))/4);min-width:0}
+ .rail-nav{
+@@ -169,14 +172,14 @@
+   border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;
+   font-size:18px;line-height:1;cursor:pointer;z-index:6;box-shadow:var(--sh);
+   transition:transform .18s ease,background .18s ease;
+-}
+-.rail-nav:hover{transform:translateY(-50%) scale(1.08);background:var(--accent2);color:var(--on)}
++}@media (hover:hover) and (pointer:fine){
++.rail-nav:hover{transform:translateY(-50%) scale(1.08);background:var(--accent2);color:var(--on)}}
+ .rail-nav.prev{left:-16px}
+ .rail-nav.next{right:-16px}
+ .rail-dots{display:flex;gap:6px;justify-content:center;margin-top:8px}
+ .rail-dots button{
+   width:6px;height:6px;padding:0;border:0;border-radius:999px;background:var(--line);
+-  cursor:pointer;transition:width .25s ease,background .25s ease;
++  cursor:pointer;transition:width .18s ease,background .18s ease;
+ }
+ .rail-dots button.on{width:22px;background:var(--accent2)}
+ 
+@@ -186,9 +189,9 @@
+   border:1px solid var(--line);border-radius:calc(var(--r) + 6px);background:var(--surface);
+   padding:16px 18px 18px;box-shadow:var(--sh);cursor:pointer;
+   transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease;
+-}
++}@media (hover:hover) and (pointer:fine){
+ .krow:hover{border-color:var(--accent2);transform:translateY(-2px);
+-  box-shadow:0 20px 40px rgba(60,45,25,.16)}
++  box-shadow:0 20px 40px rgba(60,45,25,.16)}}
+ .krow-title{
+   font-family:var(--font-display);font-size:20px;font-weight:800;letter-spacing:.02em;
+   text-transform:uppercase;line-height:1.2;margin-bottom:12px;
+@@ -225,11 +228,11 @@
+   position:relative;width:100%;aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;
+   border:1px solid var(--line);background:var(--surface);box-shadow:var(--sh);
+   transition:transform .22s cubic-bezier(.22,1,.36,1),border-color .22s ease,box-shadow .22s ease;
+-}
++}@media (hover:hover) and (pointer:fine){
+ .tile:hover .shot{
+   border-color:var(--accent2);
+   box-shadow:0 18px 38px rgba(0,0,0,.22);
+-}
++}}
+ .shot.wide{aspect-ratio:16/9}
+ .shot canvas.live3d{
+   position:absolute;inset:0;width:100%;height:100%;display:block;
+@@ -304,9 +307,9 @@
+ .suggests span.lbl{font-size:11px;color:var(--muted);margin-right:2px}
+ .suggests button{
+   border:1px dashed var(--line);background:var(--surface);color:var(--ink2);border-radius:999px;
+-  padding:5px 11px;font-size:11.5px;font-family:inherit;cursor:pointer;transition:all .15s ease;
+-}
+-.suggests button:hover{border-style:solid;border-color:var(--accent2);color:var(--ink);transform:translateY(-1px)}
++  padding:5px 11px;font-size:11.5px;font-family:inherit;cursor:pointer;transition:border-color .15s ease,color .15s ease,background .15s ease,transform .15s var(--ease-spring);
++}@media (hover:hover) and (pointer:fine){
++.suggests button:hover{border-style:solid;border-color:var(--accent2);color:var(--ink);transform:translateY(-1px)}}
+ .chatbar{position:relative}
+ .chatbar input{
+   width:100%;height:52px;border-radius:14px;border:1px solid var(--line);background:var(--surface);
+@@ -342,9 +345,9 @@
+ .back{
+   display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2);
+   background:var(--surface);border:1px solid var(--line);border-radius:999px;
+-  font-family:inherit;cursor:pointer;padding:5px 12px;transition:all .15s ease;
+-}
+-.back:hover{border-color:var(--accent2);color:var(--ink)}
++  font-family:inherit;cursor:pointer;padding:5px 12px;transition:border-color .15s ease,color .15s ease,background .15s ease,transform .15s var(--ease-spring);
++}@media (hover:hover) and (pointer:fine){
++.back:hover{border-color:var(--accent2);color:var(--ink)}}
+ .ws-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+ .ws-draft{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:8px}
+ .ws-goal{margin:0;font-size:15px;line-height:1.4;color:var(--ink);font-weight:600}
+@@ -375,9 +378,9 @@
+ .row-btns{display:flex;gap:7px;flex-wrap:wrap}
+ .btn{
+   border:1px solid var(--line);background:var(--surface2);color:var(--ink2);border-radius:9px;
+-  padding:7px 12px;font-family:inherit;font-size:12px;cursor:pointer;transition:all .15s ease;
+-}
+-.btn:hover{border-color:var(--accent2);color:var(--ink)}
++  padding:7px 12px;font-family:inherit;font-size:12px;cursor:pointer;transition:border-color .15s ease,color .15s ease,background .15s ease,transform .15s var(--ease-spring);
++}@media (hover:hover) and (pointer:fine){
++.btn:hover{border-color:var(--accent2);color:var(--ink)}}
+ .btn.on,.btn.primary{background:var(--accent2);color:var(--on);border-color:var(--accent2);font-weight:700}
+ .btn.mint{background:var(--accent);color:#06231a;border-color:var(--accent);font-weight:700}
+ 
+@@ -396,7 +399,7 @@
+ .beat-btn{
+   border:1px solid var(--line);background:var(--surface2);color:var(--ink2);border-radius:6px;
+   padding:5px 4px;font-size:10px;text-align:center;cursor:pointer;font-family:inherit;
+-  transition:all .15s ease;
++  transition:border-color .15s ease,color .15s ease,background .15s ease,transform .15s var(--ease-spring);
+ }
+ .beat-btn b{display:block;font-family:"SF Mono",ui-monospace,monospace;font-size:9px;color:var(--muted)}
+ .beat-btn.on{background:var(--accent2);color:var(--on);border-color:var(--accent2)}
+@@ -425,8 +428,8 @@
+   background:#ffe9a8;padding:11px;border-radius:3px;font-family:"Bradley Hand","Chalkboard SE",cursive;
+   color:#2b2410;font-size:14px;line-height:1.4;transform:rotate(var(--r,-1.2deg));
+   cursor:pointer;border:1px solid #efd585;transition:transform .15s ease,box-shadow .15s ease;
+-}
+-.note:hover{transform:rotate(0deg) scale(1.02)}
++}@media (hover:hover) and (pointer:fine){
++.note:hover{transform:rotate(0deg) scale(1.02)}}
+ .note b{color:#a8321f;text-decoration:line-through}
+ .note em{color:#1c6b45;font-style:normal;font-weight:700;display:block;margin-top:2px}
+ .note.sel{outline:2.5px solid var(--accent2);outline-offset:2px;box-shadow:0 6px 14px rgba(0,0,0,.12)}
+@@ -568,8 +571,8 @@
+ .gd-cta h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+ .gd-cta h3 b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accent2);color:var(--on);font-size:11px;letter-spacing:0}
+ .gd-ideas{display:flex;gap:6px;flex-wrap:wrap}
+-.gd-idea{border:1px solid var(--line);background:var(--surface2);color:var(--ink2);border-radius:999px;padding:6px 11px;font-family:inherit;font-size:12px;cursor:pointer;text-align:left;transition:all .15s}
+-.gd-idea:hover{border-color:var(--accent2);color:var(--ink)}
++.gd-idea{border:1px solid var(--line);background:var(--surface2);color:var(--ink2);border-radius:999px;padding:6px 11px;font-family:inherit;font-size:12px;cursor:pointer;text-align:left;transition:border-color .15s ease,color .15s ease}@media (hover:hover) and (pointer:fine){
++.gd-idea:hover{border-color:var(--accent2);color:var(--ink)}}
+ .gd-row{display:flex;gap:8px}
+ .gd-row input{flex:1;min-width:0;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-family:inherit;font-size:13.5px;padding:0 14px;outline:none;caret-color:var(--accent2)}
+ .gd-row input::placeholder{color:var(--muted);opacity:1}
+@@ -589,8 +592,8 @@
+ .gd-attach{display:flex;flex-direction:column;gap:10px;padding:13px 14px;background:var(--surface2);border:1px dashed var(--line);border-radius:10px;margin:4px 0 2px}
+ .gd-attach-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+ .gd-attach-title{font-size:13.5px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:6px}
+-.gd-attach-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;font-size:13px;font-weight:600;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--ink);user-select:none;transition:all .15s ease}
+-.gd-attach-btn:hover{border-color:var(--accent2);color:var(--ink)}
++.gd-attach-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;font-size:13px;font-weight:600;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--ink);user-select:none;transition:border-color .15s ease,color .15s ease,background .15s ease,transform .15s var(--ease-spring)}@media (hover:hover) and (pointer:fine){
++.gd-attach-btn:hover{border-color:var(--accent2);color:var(--ink)}}
+ .gd-file-input{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0;opacity:0;pointer-events:none}
+ .gd-attach-hint{font-size:13px;color:var(--muted);line-height:1.45;margin:0}
+ .gd-file-list{display:flex;flex-direction:column;gap:8px}
+@@ -600,8 +603,8 @@
+ .gd-file-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+ .gd-file-name{font-size:13px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .gd-file-size{font-size:11.5px;color:var(--muted);font-family:"SF Mono",ui-monospace,monospace}
+-.gd-file-del{background:transparent;border:0;cursor:pointer;font-size:14px;padding:8px;min-width:44px;min-height:44px;display:grid;place-items:center;color:var(--muted);border-radius:6px;transition:background .15s;flex:none}
+-.gd-file-del:hover{background:var(--surface2);color:var(--ink)}
++.gd-file-del{background:transparent;border:0;cursor:pointer;font-size:14px;padding:8px;min-width:44px;min-height:44px;display:grid;place-items:center;color:var(--muted);border-radius:6px;transition:background .15s;flex:none}@media (hover:hover) and (pointer:fine){
++.gd-file-del:hover{background:var(--surface2);color:var(--ink)}}
+ .gd-file-alert{font-size:13px;color:#c92a2a;background:rgba(201,42,42,.08);padding:6px 10px;border-radius:6px}
+ @media (max-width:480px){
+   .gd-attach{padding:11px}
+@@ -620,8 +623,8 @@
+   border-radius:calc(var(--r) + 4px);overflow:hidden;cursor:pointer;text-align:left;
+   font-family:inherit;color:inherit;padding:0;box-shadow:var(--sh);
+   transition:transform .18s cubic-bezier(.22,1,.36,1),border-color .18s ease,box-shadow .18s ease;
+-}
+-.vcard:hover{transform:translateY(-3px);border-color:var(--accent2);box-shadow:0 20px 40px rgba(60,45,25,.18)}
++}@media (hover:hover) and (pointer:fine){
++.vcard:hover{transform:translateY(-3px);border-color:var(--accent2);box-shadow:0 20px 40px rgba(60,45,25,.18)}}
+ .vcard:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+ .vcard-media{position:relative;aspect-ratio:16/9;background:var(--surface2);overflow:hidden}
+ .vcard-media img{width:100%;height:100%;object-fit:cover;object-position:50% 26%;display:block}
+@@ -673,8 +676,8 @@
+ .vsoon-name{font-size:15px;font-weight:800;letter-spacing:-.01em;line-height:1.2;color:var(--muted)}
+ .vsoon-line{font-size:12px;line-height:1.4;color:var(--muted);margin:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+ 
+-.vsoon-cta{grid-column:1/-1;display:flex;flex-direction:row;align-items:center;gap:10px;padding:12px 16px;border-style:dashed;cursor:pointer;background:var(--surface);border-color:var(--line);transition:border-color .18s ease,background .18s ease}
+-.vsoon-cta:hover{border-color:var(--accent2);background:var(--surface2)}
++.vsoon-cta{grid-column:1/-1;display:flex;flex-direction:row;align-items:center;gap:10px;padding:12px 16px;border-style:dashed;cursor:pointer;background:var(--surface);border-color:var(--line);transition:border-color .18s ease,background .18s ease}@media (hover:hover) and (pointer:fine){
++.vsoon-cta:hover{border-color:var(--accent2);background:var(--surface2)}}
+ .vsoon-cta-icon{font-size:18px;flex:none}
+ .vsoon-cta-txt{flex:1;min-width:0;font-size:13.5px;color:var(--ink2);line-height:1.45}
+ 
+@@ -711,7 +714,7 @@
+ .chat .chatbar #go{height:52px;min-height:52px;padding:0 22px;font-size:15px;font-weight:800;border-radius:11px}
+ .chat .chatbar:focus-within{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent2) 18%,transparent),0 10px 28px rgba(60,45,25,.16)}
+ .chat h1.ask{font-size:26px}
+-@media (max-width:700px){.chat .chatbar input{height:48px;font-size:15px}.chat .chatbar #go{height:48px;min-height:48px;font-size:14px}}
++@media (max-width:700px){.chat .chatbar input{height:48px;font-size:16px}.chat .chatbar #go{height:48px;min-height:48px;font-size:14px}}
+ 
+ /* Nút/chữ đủ lớn cho ngón tay (nhận xét 29/10) */
+ .mode-switch button,.filters button{min-height:44px;padding:8px 14px;font-size:13px}
+@@ -793,26 +796,23 @@
+   box-shadow:inset 0 1px 0 rgba(255,255,255,.55),var(--sh);
+   transition:transform .28s var(--ease-spring),border-color .18s ease,box-shadow .26s var(--ease-out);
+ }
+-.vcard-media img{transition:transform .55s var(--ease-spring);will-change:transform}
++.vcard-media img{transition:transform .32s var(--ease-spring)}
+ .vcard-name .arr{transition:transform .3s var(--ease-spring)}
+ .tile-info{transform:translateY(101%) scale(.985);transition:transform .34s var(--ease-spring),opacity .2s ease}
+ 
+-/* ---------- 3. BEHAVIOUR: hover mượt, "nhặt" thẻ lên bằng transform/opacity ---------- */
+-.vcard{will-change:transform}
+-.vcard:hover{transform:translateY(-3px)}
+-.vcard:hover .vcard-media img{transform:scale(1.035)}
+-.vcard:hover .vcard-name .arr{transform:translateX(3px)}
++/* ---------- 3. BEHAVIOUR: hover mượt, "nhặt" thẻ lên bằng transform/opacity ---------- */@media (hover:hover) and (pointer:fine){
++.vcard:hover{transform:translateY(-3px)}}@media (hover:hover) and (pointer:fine){
++.vcard:hover .vcard-media img{transform:scale(1.035)}}@media (hover:hover) and (pointer:fine){
++.vcard:hover .vcard-name .arr{transform:translateX(3px)}}
+ @media (hover:hover){.tile:hover .tile-info,.tile:focus-visible .tile-info{transform:translateY(0) scale(1);opacity:1}}
+-/* máy cảm ứng: không có hover thật -> không giữ trạng thái "nhặt lên" sau khi chạm */
+-@media (hover:none){.vcard:hover,.suggests button:hover{transform:none}.vcard:hover .vcard-media img,.vcard:hover .vcard-name .arr{transform:none}}
+-.suggests button,.gd-idea,.btn,.back{transition:transform .22s var(--ease-spring),border-color .18s ease,color .18s ease,background .18s ease}
+-.suggests button:hover{transform:translateY(-2px)}
++.suggests button,.gd-idea,.btn,.back{transition:transform .22s var(--ease-spring),border-color .18s ease,color .18s ease,background .18s ease}@media (hover:hover) and (pointer:fine){
++.suggests button:hover{transform:translateY(-2px)}}
+ .chat .chatbar{transition:box-shadow .3s var(--ease-spring),border-color .2s ease}
+ .chat .chatbar:focus-within{box-shadow:0 0 0 5px color-mix(in srgb,var(--accent2) 16%,transparent),0 12px 30px rgba(60,45,25,.16)}
+ .gd-row input,.ws-draft-row input{transition:border-color .18s ease,box-shadow .28s var(--ease-spring)}
+ .gd-row input:focus,.ws-draft-row input:focus{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent2) 14%,transparent)}
+-.chat .chatbar #go{transition:transform .2s var(--ease-spring),filter .18s ease,box-shadow .26s ease}
+-.chat .chatbar #go:hover{filter:brightness(1.08);box-shadow:0 8px 18px color-mix(in srgb,var(--accent2) 28%,transparent)}
++.chat .chatbar #go{transition:transform .2s var(--ease-spring),filter .18s ease,box-shadow .26s ease}@media (hover:hover) and (pointer:fine){
++.chat .chatbar #go:hover{filter:brightness(1.08);box-shadow:0 8px 18px color-mix(in srgb,var(--accent2) 28%,transparent)}}
+ .chat .chatbar #go:active{filter:brightness(.96)}
+ 
+ /* ---------- 4. FOCUS: bàn phím luôn thấy đang ở đâu ---------- */
+@@ -836,10 +836,10 @@
+ /* ---------- 7. ACCESSIBILITY: tôn trọng thiết lập của hệ điều hành ---------- */
+ @media (prefers-reduced-motion:reduce){
+   .grid8 .vcard,.head-row,.chat,.live,.grid8.pg-in{animation:none!important}
+-  .vcard,.krow,.tile,.panel,.gd-cta,.tile .shot,.suggests button,.gd-idea,.btn,.back,.chat .chatbar,.gd-row input,.ws-draft-row input,.chat .chatbar #go,.vcard-media img,.vcard-name .arr{transition:none!important}
+-  .vcard:hover,.krow:hover,.tile:hover,.suggests button:hover,.chat .chatbar #go:hover{transform:none!important;filter:none}
+-  .vcard:hover .vcard-media img,.vcard:hover .vcard-name .arr{transform:none}
+-  .tile-info{transform:none!important;transition:none!important}
++  .vcard,.krow,.tile,.panel,.gd-cta,.tile .shot,.suggests button,.gd-idea,.btn,.back,.chat .chatbar,.gd-row input,.ws-draft-row input,.chat .chatbar #go,.vcard-media img,.vcard-name .arr{transition:color .15s ease,background-color .15s ease,border-color .15s ease,box-shadow .15s ease!important}@media (hover:hover) and (pointer:fine){
++  .vcard:hover,.krow:hover,.tile:hover,.suggests button:hover,.chat .chatbar #go:hover{transform:none!important;filter:none}}@media (hover:hover) and (pointer:fine){
++  .vcard:hover .vcard-media img,.vcard:hover .vcard-name .arr{transform:none}}
++  .tile-info{transform:none!important;transition:opacity .15s ease!important}
+   .rail-track{transition:none}
+   .chat .chatbar:focus-within{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent2) 18%,transparent),0 10px 28px rgba(60,45,25,.16)}
+ }
+@@ -861,6 +861,15 @@
+ @media (max-width:700px){.chat .chatbar input{font-size:16px;height:48px}}
+ /* Bỏ trễ 300ms khi chạm; chỉ chỉnh hành vi chạm, không đổi kích thước */
+ .btn,.back,.mode-switch button,.filters button,.suggests button,.kit-option,.vcard,.pager button,.vsoon-cta{touch-action:manipulation}
++
++/* ---------- 8. PLATFORM MOBILE: audit 2026-11-01 (mobile-native) ---------- */
++html{-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
++body{overscroll-behavior:none}
++main{overscroll-behavior:contain}
++canvas.live3d{touch-action:none}
++button,[role="button"],.rail-nav,.rail-dots button{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
++@media (pointer:coarse){.gd-row input,.ws-draft-row input{font-size:16px}}
++.frame{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+ </style>
+ <link rel="stylesheet" href="apple-create.css" />
+ </head>
+@@ -2297,6 +2306,8 @@
+   rail.addEventListener("mouseleave", () => { paused = false; });
+   rail.addEventListener("focusin", () => { paused = true; });
+   rail.addEventListener("focusout", () => { paused = false; });
++  // audit 2026-11-01: máy cảm ứng không có mouseenter -> chạm là dừng autoplay
++  rail.addEventListener("pointerdown", () => { paused = true; }, { passive: true });
+   const onVis = () => { document.hidden ? stop() : start(); };
+   document.addEventListener("visibilitychange", onVis);
+   let sx = null;

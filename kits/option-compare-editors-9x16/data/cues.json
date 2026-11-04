@@ -1,0 +1,15 @@
+[
+ {"sfx": "sfx-stamp", "scene": "s01-stack", "word": "nhầm", "vol": 0.6},
+ {"sfx": "sfx-glitch", "scene": "s02-capcut", "at": 0, "offset": -0.05, "vol": 0.45},
+ {"sfx": "sfx-glitch", "scene": "s03-premiere", "at": 0, "offset": -0.05, "vol": 0.45},
+ {"sfx": "sfx-glitch", "scene": "s04-after", "at": 0, "offset": -0.05, "vol": 0.45},
+ {"sfx": "sfx-glitch", "scene": "s05-ai", "at": 0, "offset": -0.05, "vol": 0.45},
+ {"sfx": "sfx-glitch", "scene": "s06-pick", "at": 0, "offset": -0.05, "vol": 0.45},
+ {"sfx": "sfx-glitch", "scene": "s07-focus", "at": 0, "offset": -0.05, "vol": 0.45},
+ {"sfx": "sfx-glitch", "scene": "s08-rule", "at": 0, "offset": -0.05, "vol": 0.45},
+ {"sfx": "sfx-glitch", "scene": "s09-outro", "at": 0, "offset": -0.05, "vol": 0.45},
+ {"sfx": "sfx-tick", "scene": "s02-capcut", "at": 1.2, "vol": 0.25},
+ {"sfx": "sfx-tick", "scene": "s03-premiere", "at": 1.2, "vol": 0.25},
+ {"sfx": "sfx-tick", "scene": "s04-after", "at": 1.2, "vol": 0.25},
+ {"sfx": "sfx-tick", "scene": "s05-ai", "at": 1.2, "vol": 0.25}
+]

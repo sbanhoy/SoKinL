@@ -1,0 +1,49 @@
+{
+  "type": "result",
+  "subtype": "success",
+  "duration_ms": 220005,
+  "duration_api_ms": 198417,
+  "is_error": false,
+  "num_turns": 21,
+  "result": "{\"status\":\"done\",\"summary\":\"Đã xây CLI sinh SVG isometric 30°, palette 4-tone, viewBox 1080×1920, nhóm layer/part và class độ sâu. TestSchematic.svg hợp lệ XML; toàn bộ QC PASS.\",\"files_written\":[\"tools/generate-schematic.mjs\",\"video-lib/blueprint/README.md\",\"video-lib/blueprint/samples/TestSchematic.json\",\"video-lib/blueprint/samples/TestSchematic.svg\"],\"qc\":[{\"check\":\"test -f tools/generate-schematic.mjs\",\"result\":\"pass\",\"evidence\":\"Script tồn tại\"},{\"check\":\"node --check tools/generate-schematic.mjs\",\"result\":\"pass\",\"evidence\":\"Không có lỗi cú pháp\"},{\"check\":\"test -f video-lib/blueprint/IsometricWrapper.tsx\",\"result\":\"pass\",\"evidence\":\"Component tồn tại\"},{\"check\":\"grep -q \\\"IsometricWrapper\\\" video-lib/blueprint/README.md\",\"result\":\"pass\",\"evidence\":\"README có hướng dẫn tích hợp\"},{\"check\":\"xmllint --noout video-lib/blueprint/samples/TestSchematic.svg\",\"result\":\"pass\",\"evidence\":\"SVG hợp lệ XML\"},{\"check\":\"CLI generation\",\"result\":\"pass\",\"evidence\":\"Sinh SVG 1080×1920 với đủ 4 màu và class độ sâu\"}],\"next\":\"Nhúng TestSchematic.svg vào scene tech-brief hoặc explainer qua IsometricWrapper.\",\"assumptions\":[\"Repo anatomy không có packages/core; dùng core thực tế tại anatomy/kit/iso-kit.mjs và iso-kit.ts.\"]}",
+  "stop_reason": "end_turn",
+  "total_cost_usd": 0,
+  "total_credits": 97.4512909876,
+  "usage": {
+    "input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 0,
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "request_id": "88c30e4d-4b55-4c84-8345-1667a80a644d",
+    "context_usage_ratio": 0.093509
+  },
+  "modelUsage": {
+    "ultimate": {
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0,
+      "contextWindow": 0,
+      "maxOutputTokens": 0,
+      "credits": 97.4512909876
+    }
+  },
+  "permission_denials": [],
+  "fast_mode_state": "off",
+  "uuid": "809ae94b-634d-4225-a8f5-7dec58a5dc33",
+  "session_id": "ba697e1a-c434-4f83-978f-d18f9f945b98"
+}

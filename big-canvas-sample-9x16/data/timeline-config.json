@@ -1,0 +1,32 @@
+{
+ "duration": 100.5,
+ "fps": 30,
+ "tempo": 1,
+ "kick": [
+  [
+   16,
+   104
+  ],
+  [
+   108,
+   156
+  ]
+ ],
+ "drops": [
+  108
+ ],
+ "anchors": {
+  "s07-kiem-tra": {
+   "scene": {
+    "beat": 132
+   }
+  },
+  "s06-hinh-anh": {
+   "scene": {
+    "beat": 108
+   }
+  }
+ },
+ "outroBed": null,
+ "musicDb": -3
+}

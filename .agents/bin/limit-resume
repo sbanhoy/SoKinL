@@ -1,0 +1,132 @@
+#!/usr/bin/env bash
+# .agents/bin/limit-resume — tự chạy lại các chat DSH bị dừng vì limit Command Code (429 / 5h window).
+#
+# Cách dùng:
+#   bash .agents/bin/limit-resume            # chạy nền (nên nohup + chạy ngoài sandbox DSH)
+#   bash .agents/bin/limit-resume --now      # bỏ qua chờ, resume ngay (test/khẩn)
+#   bash .agents/bin/limit-resume --status   # xem trạng thái watcher đang hẹn
+#
+# Đọc manifest: .agents/config/limit-resume.json (reset_at, sessions, prompt).
+# Ghi log: .agents/logs/limit-resume-<ts>.log · kết quả: .agents/state/limit-resume-result.md
+# Gửi Telegram (tools/tg.sh notify) khi bắt đầu / xong / lỗi.
+set -uo pipefail
+
+SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+ROOT="$(cd "$SELF_DIR/../.." && pwd -P)"
+MANIFEST="$ROOT/.agents/config/limit-resume.json"
+PATCH="$ROOT/.agents/config/dsh-headless-cc.yml"
+DSH_BIN="${DSH_BIN:-/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh}"
+LOG_DIR="$ROOT/.agents/logs"
+STATE_DIR="$ROOT/.agents/state"
+PID_FILE="$STATE_DIR/limit-resume.pid"
+RESULT_FILE="$STATE_DIR/limit-resume-result.md"
+SELFTEST_FILE="$STATE_DIR/limit-resume-selftest.json"
+mkdir -p "$LOG_DIR" "$STATE_DIR"
+LOG="$LOG_DIR/limit-resume-$(date +%Y%m%d-%H%M%S).log"
+
+say() { printf '[%s] %s\n' "$(date '+%H:%M:%S')" "$*" | tee -a "$LOG"; }
+tg() {
+  [ -x "$ROOT/tools/tg.sh" ] || return 0
+  bash "$ROOT/tools/tg.sh" notify "$1" >>"$LOG" 2>&1 || say "tg notify lỗi (bỏ qua)"
+}
+
+manifest() { jq -r "$1" "$MANIFEST"; }
+
+if [ "${1:-}" = "--status" ]; then
+  reset="$(manifest .reset_at)"; target=$(( $(TZ=UTC date -j -f "%Y-%m-%dT%H:%M:%SZ" "$reset" +%s 2>/dev/null || python3 -c "import datetime,sys;print(int(datetime.datetime.strptime('$reset','%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=datetime.timezone.utc).timestamp()))") + $(manifest .buffer_seconds) ))
+  now=$(date +%s)
+  printf 'reset_at   %s (epoch %s)\n' "$reset" "$target"
+  [ "$now" -lt "$target" ] && printf 'còn        %d phút %d giây\n' $(( (target-now)/60 )) $(( (target-now)%60 )) || printf 'đã qua mốc reset\n'
+  printf 'watcher    '; [ -f "$PID_FILE" ] && kill -0 "$(cat "$PID_FILE" 2>/dev/null || echo 0)" 2>/dev/null && printf 'chạy pid %s\n' "$(cat "$PID_FILE")" || printf 'tắt\n'
+  printf 'log        %s\n' "$LOG"
+  exit 0
+fi
+
+[ -f "$MANIFEST" ] || { echo "thiếu manifest: $MANIFEST" >&2; exit 1; }
+echo $$ > "$PID_FILE"
+
+RESET_AT="$(manifest .reset_at)"
+BUFFER="$(manifest .buffer_seconds)"
+MAX_ATTEMPTS="$(manifest .max_attempts)"
+RETRY="$(manifest .retry_seconds)"
+RUN_TIMEOUT="$(manifest .run_timeout_seconds)"
+PROMPT="$(manifest .prompt)"
+TARGET_EPOCH="$(TZ=UTC date -j -f "%Y-%m-%dT%H:%M:%SZ" "$RESET_AT" +%s 2>/dev/null || python3 -c "import datetime;print(int(datetime.datetime.strptime('$RESET_AT','%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=datetime.timezone.utc).timestamp()))")"
+TARGET_EPOCH=$(( TARGET_EPOCH + BUFFER ))
+
+SESSIONS=()
+while IFS= read -r line; do [ -n "$line" ] && SESSIONS+=("$line"); done < <(jq -r '.sessions[] | .id + "|" + .topic' "$MANIFEST")
+
+say "watcher armed · reset=$RESET_AT (+${BUFFER}s) · ${#SESSIONS[@]} session · log=$LOG"
+
+# --- Chờ tới mốc reset (trừ khi --now) ---
+if [ "${1:-}" != "--now" ]; then
+  now=$(date +%s)
+  wait_s=$(( TARGET_EPOCH - now ))
+  if [ "$wait_s" -gt 0 ]; then
+    say "chờ $((wait_s/60)) phút $((wait_s%60)) giây tới mốc reset…"
+    tg "⏳ Đã hẹn tự resume ${#SESSIONS[@]} chat DSH dừng vì limit Command Code lúc $(date -r "$TARGET_EPOCH" '+%H:%M %d/%m'). Em sẽ báo lại khi chạy xong."
+    while [ "$(date +%s)" -lt "$TARGET_EPOCH" ]; do
+      remaining=$(( TARGET_EPOCH - $(date +%s) ))
+      [ "$remaining" -le 0 ] && break
+      [ "$remaining" -gt 60 ] && sleep 60 || sleep "$remaining"
+    done
+  fi
+fi
+
+# --- Self-test provider: nếu patch headless hỏng thì dừng, báo Telegram ---
+if [ -f "$SELFTEST_FILE" ] && [ "$(jq -r '.status // "unknown"' "$SELFTEST_FILE" 2>/dev/null)" = "provider_fail" ]; then
+  say "self-test provider FAIL — không chạy resume. Xem $SELFTEST_FILE"
+  tg "⚠️ limit-resume KHÔNG chạy: patch headless Command Code lỗi (self-test provider_fail). Cần DSH kiểm tra lại .agents/config/dsh-headless-cc.yml."
+  printf '# limit-resume — %s\n\nDỪNG: self-test provider FAIL. Xem `%s`.\n' "$(date '+%Y-%m-%d %H:%M:%S %z')" "$SELFTEST_FILE" > "$RESULT_FILE"
+  exit 2
+fi
+
+# --- Resume từng session ---
+overall="ok"
+{
+  printf '# limit-resume — %s\n\n' "$(date '+%Y-%m-%d %H:%M:%S %z')"
+  printf 'Reset limit: `%s` · bắt đầu chạy: `%s` · log: `%s`\n\n' "$RESET_AT" "$(date '+%H:%M:%S')" "$LOG"
+} > "$RESULT_FILE"
+
+for entry in "${SESSIONS[@]}"; do
+  sid="${entry%%|*}"; topic="${entry#*|}"
+  say "=== resume $sid — $topic"
+  attempt=1; status="fail"
+  while [ "$attempt" -le "$MAX_ATTEMPTS" ]; do
+    say "attempt $attempt/$MAX_ATTEMPTS · $(basename "$sid")"
+    out="$(printf '%s' "$PROMPT" | perl -e 'alarm shift; exec @ARGV' "$RUN_TIMEOUT" "$DSH_BIN" headless --patch "$PATCH" --session-id "$sid" --json - 2>&1)"
+    rc=$?
+    {
+      printf '\n----- %s · %s · attempt %s (rc=%s) -----\n' "$sid" "$(date '+%H:%M:%S')" "$attempt" "$rc"
+      printf '%s\n' "$out" | tail -25
+    } >> "$LOG"
+    if [ "$rc" -eq 0 ]; then
+      status="ok"; say "OK $sid"; break
+    fi
+    if printf '%s' "$out" | grep -qiE 'RATE_LIMITED|rate_limit|5-hour usage limit|429'; then
+      say "vẫn còn limit — chờ ${RETRY}s rồi thử lại"
+      attempt=$((attempt+1)); [ "$attempt" -le "$MAX_ATTEMPTS" ] && sleep "$RETRY"
+      continue
+    fi
+    say "lỗi khác (không phải rate limit) — dừng session này. tail:"; printf '%s\n' "$out" | tail -5 | sed 's/^/    /' | tee -a "$LOG"
+    attempt=$((attempt+1))
+    [ "$attempt" -le "$MAX_ATTEMPTS" ] && sleep "$RETRY"
+  done
+  [ "$status" = "ok" ] || overall="fail"
+  printf -- '- `%s` — **%s** — %s\n' "$sid" "$status" "$topic" >> "$RESULT_FILE"
+done
+
+{
+  printf '\n## Kết luận: **%s**\n\n' "$overall"
+  printf 'Kiểm tra: mở lại 2 chat trong DSH (mỗi chat phải có turn mới sau %s), hoặc đọc log `%s`.\n' "$(date '+%H:%M')" "$LOG"
+} >> "$RESULT_FILE"
+
+say "DONE overall=$overall · result=$RESULT_FILE"
+if [ "$overall" = "ok" ]; then
+  tg "✅ limit-resume XONG: ${#SESSIONS[@]}/${#SESSIONS[@]} chat DSH đã được tự chạy lại sau khi hồi limit. Mở DSH xem 2 chat có turn mới. Chi tiết: .agents/state/limit-resume-result.md"
+else
+  tg "⚠️ limit-resume chạy xong nhưng có session FAIL (xem .agents/state/limit-resume-result.md + .agents/logs/). KHÔNG tự bật goal dài — chờ anh xem."
+fi
+rm -f "$PID_FILE"
+exit 0

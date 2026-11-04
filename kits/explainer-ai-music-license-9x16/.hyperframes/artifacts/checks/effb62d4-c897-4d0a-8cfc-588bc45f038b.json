@@ -1,0 +1,376 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"explainer\"> is a timeline element that contains nested <div id=\"paper\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#explainer",
+        "dataAttributes": {},
+        "sourceFile": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/explainer-ai-music-license-9x16/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"explainer\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "text_box_overflow",
+        "severity": "info",
+        "time": 68,
+        "selector": "div.ck-list > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Text extends outside its nearest visual/container box.",
+        "rect": {
+          "left": 126.36,
+          "top": 510.24,
+          "right": 161.75,
+          "bottom": 568.65,
+          "width": 35.39,
+          "height": 58.41
+        },
+        "containerSelector": "div.ck-list > div:nth-of-type(1) > div:nth-of-type(1)",
+        "text": "✓",
+        "fixHint": "Text is 35px x 58px inside 50px x 50px and overflows by up to 9px; increase the container height to at least ~59px or shrink font-size from 42px to ~36px, or allow wrapping with max-width/fitTextFontSize.",
+        "containerRect": {
+          "left": 119,
+          "top": 519,
+          "right": 169,
+          "bottom": 569,
+          "width": 50,
+          "height": 50
+        },
+        "overflow": {
+          "top": 8.76
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 126.36,
+          "y": 510.24,
+          "width": 35.39,
+          "height": 58.41
+        },
+        "firstSeen": 68,
+        "lastSeen": 68,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          68
+        ]
+      }
+    ],
+    "duration": 81.6,
+    "samples": [
+      4.533,
+      13.6,
+      22.667,
+      31.733,
+      40.8,
+      49.867,
+      58.933,
+      68,
+      77.067
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 1,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      4.533,
+      22.667,
+      40.8,
+      58.933,
+      77.067
+    ],
+    "checked": 35,
+    "passed": 35
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 25 text elements stay under it for 0.5 s or more, the smallest \"Mình\" at 20 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Mình",
+        "selector": "div.ch-list > div:nth-of-type(1) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 142,
+          "y": 398.74,
+          "width": 47.92,
+          "height": 25
+        },
+        "time": 39.233,
+        "times": [
+          8.446,
+          8.446,
+          8.446,
+          8.446,
+          8.446,
+          8.446,
+          8.446,
+          8.446,
+          8.446,
+          8.446,
+          8.446,
+          9.4,
+          10.217,
+          11.034,
+          29.289,
+          29.561,
+          30.379,
+          30.651,
+          31.468,
+          31.741,
+          39.233,
+          40.051,
+          41.413,
+          42.23,
+          78.058
+        ],
+        "fontPx": 20,
+        "floorPx": 28,
+        "seconds": 9.4,
+        "elements": [
+          {
+            "selector": "div.ch-list > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "Mình",
+            "fontPx": 20,
+            "time": 39.233,
+            "seconds": 9.4
+          },
+          {
+            "selector": "div.ch-list > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "AI agent",
+            "fontPx": 20,
+            "time": 40.051,
+            "seconds": 8.582
+          },
+          {
+            "selector": "div.ch-list > div:nth-of-type(3) > div:nth-of-type(1)",
+            "text": "Mình",
+            "fontPx": 20,
+            "time": 41.413,
+            "seconds": 7.22
+          },
+          {
+            "selector": "div.ch-list > div:nth-of-type(4) > div:nth-of-type(1)",
+            "text": "AI agent",
+            "fontPx": 20,
+            "time": 42.23,
+            "seconds": 6.403
+          },
+          {
+            "selector": "#stage > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3)",
+            "text": "8h",
+            "fontPx": 24,
+            "time": 8.446,
+            "seconds": 8.31
+          },
+          {
+            "selector": "#stage > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(4)",
+            "text": "9h",
+            "fontPx": 24,
+            "time": 8.446,
+            "seconds": 8.31
+          },
+          {
+            "selector": "#stage > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(5)",
+            "text": "10h",
+            "fontPx": 24,
+            "time": 8.446,
+            "seconds": 8.31
+          },
+          {
+            "selector": "#stage > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(6)",
+            "text": "11h",
+            "fontPx": 24,
+            "time": 8.446,
+            "seconds": 8.31
+          },
+          {
+            "selector": "#stage > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(7)",
+            "text": "12h",
+            "fontPx": 24,
+            "time": 8.446,
+            "seconds": 8.31
+          },
+          {
+            "selector": "#stage > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(8)",
+            "text": "13h",
+            "fontPx": 24,
+            "time": 8.446,
+            "seconds": 8.31
+          },
+          {
+            "selector": "#stage > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(9)",
+            "text": "14h",
+            "fontPx": 24,
+            "time": 8.446,
+            "seconds": 8.31
+          },
+          {
+            "selector": "#stage > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(10)",
+            "text": "15h",
+            "fontPx": 24,
+            "time": 8.446,
+            "seconds": 8.31
+          },
+          {
+            "selector": "#stage > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(11)",
+            "text": "16h",
+            "fontPx": 24,
+            "time": 8.446,
+            "seconds": 8.31
+          },
+          {
+            "selector": "#stage > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(12)",
+            "text": "17h",
+            "fontPx": 24,
+            "time": 8.446,
+            "seconds": 8.31
+          },
+          {
+            "selector": "#stage > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(13)",
+            "text": "18h",
+            "fontPx": 24,
+            "time": 8.446,
+            "seconds": 8.31
+          },
+          {
+            "selector": "div.f3-row > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "BƯỚC 1",
+            "fontPx": 24,
+            "time": 29.289,
+            "seconds": 8.309
+          },
+          {
+            "selector": "div.f3-row > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "BƯỚC 2",
+            "fontPx": 24,
+            "time": 30.379,
+            "seconds": 7.219
+          },
+          {
+            "selector": "div.f3-row > div:nth-of-type(3) > div:nth-of-type(2)",
+            "text": "BƯỚC 3",
+            "fontPx": 24,
+            "time": 31.468,
+            "seconds": 6.13
+          },
+          {
+            "selector": "div.credit",
+            "text": "Số liệu là ví dụ minh hoạ, không phải cam kết",
+            "fontPx": 24,
+            "time": 78.058,
+            "seconds": 3.542
+          },
+          {
+            "selector": "div.f3-row > div:nth-of-type(1) > div:nth-of-type(4)",
+            "text": "Vui tươi, 30 giây",
+            "fontPx": 25,
+            "time": 29.561,
+            "seconds": 8.037
+          },
+          {
+            "selector": "div.f3-row > div:nth-of-type(2) > div:nth-of-type(4)",
+            "text": "Chỉ giữ bài có giấy phép",
+            "fontPx": 25,
+            "time": 30.651,
+            "seconds": 6.947
+          },
+          {
+            "selector": "div.f3-row > div:nth-of-type(3) > div:nth-of-type(4)",
+            "text": "Kèm nguồn, giấy phép",
+            "fontPx": 25,
+            "time": 31.741,
+            "seconds": 5.857
+          },
+          {
+            "selector": "#stage > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(14)",
+            "text": "Mò nhạc, nghe thử",
+            "fontPx": 26,
+            "time": 9.4,
+            "seconds": 7.356
+          },
+          {
+            "selector": "#stage > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(15)",
+            "text": "Đọc giấy phép",
+            "fontPx": 26,
+            "time": 10.217,
+            "seconds": 6.539
+          },
+          {
+            "selector": "#stage > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(16)",
+            "text": "Ghi nguồn",
+            "fontPx": 26,
+            "time": 11.034,
+            "seconds": 5.722
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.136000000000001,
+    "samples": 599
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

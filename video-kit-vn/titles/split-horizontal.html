@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, height=1920">
+  <title>Title: Split Horizontal</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 1080px; height: 1920px; overflow: hidden;
+      background: #020617; font-family: 'Be Vietnam Pro', sans-serif;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .safe-zone {
+      position: absolute; left: 72px; top: 300px; width: 936px; height: 1300px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+    }
+    .split-wrap {
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .split-top {
+      font-size: 88px; font-weight: 900; color: #FFFFFF;
+      letter-spacing: -2px;
+      animation: slideFromLeft 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .split-bottom {
+      font-size: 88px; font-weight: 900; color: #38BDF8;
+      letter-spacing: -2px;
+      animation: slideFromRight 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    @keyframes slideFromLeft {
+      0% { transform: translateX(-150px); opacity: 0; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes slideFromRight {
+      0% { transform: translateX(150px); opacity: 0; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="safe-zone">
+    <div class="split-wrap">
+      <div class="split-top">CHIA ĐÔI THỊ TRƯỜNG</div>
+      <div class="split-bottom">DẪN ĐẦU XU HƯỚNG</div>
+    </div>
+  </div>
+  <script>
+    window.SFX = "slice-snap.wav";
+    window.__seek = function(t) {
+      document.querySelectorAll('.split-top, .split-bottom').forEach(el => {
+        el.style.animation = 'none';
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+      });
+    };
+  </script>
+</body>
+</html>

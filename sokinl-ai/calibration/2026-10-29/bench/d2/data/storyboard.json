@@ -1,0 +1,59 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "hook",
+      "lines": [
+        {
+          "text": "Đứt sợi? Tốn tiền vô ích"
+        }
+      ],
+      "sub": "Đặt trực tiếp tại vườn"
+    },
+    {
+      "id": "s02",
+      "type": "label",
+      "top": "NGUYÊN CHẤT",
+      "title": "Tốc độ 300mm/s: In siêu nhanh",
+      "bottom": "",
+      "stamp": "CHỌN LỌC"
+    },
+    {
+      "id": "s03",
+      "type": "tips",
+      "title": "Chất lượng",
+      "card": {
+        "head": "Đặc tính",
+        "rows": [
+          {
+            "label": "",
+            "text": "Sai số 0.02mm: Độ khít hoàn hảo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s04",
+      "type": "tips",
+      "title": "Giá bán",
+      "card": {
+        "head": "Ưu đãi",
+        "rows": [
+          {
+            "label": "",
+            "text": "Giá 280K"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s05",
+      "type": "offer",
+      "price": "300",
+      "unit": "",
+      "per": "sản phẩm",
+      "stamp": "GIÁ THAM KHẢO",
+      "cta": "Đặt trực tiếp tại vườn"
+    }
+  ]
+}

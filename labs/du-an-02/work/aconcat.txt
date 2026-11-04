@@ -1,0 +1,4 @@
+file '/Users/luongthanhvanlong/VScode/Content Creater/du-an-02/work/a1.m4a'
+file '/Users/luongthanhvanlong/VScode/Content Creater/du-an-02/work/silence.m4a'
+file '/Users/luongthanhvanlong/VScode/Content Creater/du-an-02/work/a3.m4a'
+file '/Users/luongthanhvanlong/VScode/Content Creater/du-an-02/work/a4.m4a'

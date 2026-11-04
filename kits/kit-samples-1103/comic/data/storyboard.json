@@ -1,0 +1,61 @@
+{
+  "scenes": [
+    {
+      "id": "p01-manual",
+      "type": "power",
+      "kicker": "PANEL #01",
+      "title": "DỰNG TAY MỆT",
+      "at": { "title": "thủ" },
+      "card": {
+        "kind": "stamp",
+        "title": "Cắt ghép thủ công",
+        "lines": [
+          { "text": "Lọc từng khoảng lặng", "at": "dựng" },
+          { "text": "Cắt từng câu nói vấp", "at": "video" },
+          { "text": "Mỏi mắt rà từng giây", "at": "thủ" }
+        ],
+        "stamp": "QUÁ MỆT!",
+        "tone": "no",
+        "at": "mệt"
+      },
+      "universe": "punk"
+    },
+    {
+      "id": "p02-autoedit",
+      "type": "power",
+      "kicker": "PANEL #02",
+      "title": "BẤM AUTO-EDIT",
+      "at": { "title": "bấm" },
+      "card": {
+        "kind": "terminal",
+        "title": "Studio Auto-edit",
+        "lines": [
+          { "kind": "cmd", "text": "studio auto-edit footage.mp4", "at": "chỉ" },
+          { "kind": "ok", "text": "Tự lọc im lặng và từ đệm", "at": "bấm" },
+          { "kind": "ok", "text": "Tự gọt câu nói lặp", "at": "chạy" }
+        ]
+      },
+      "universe": "cyan"
+    },
+    {
+      "id": "p03-clean",
+      "type": "power",
+      "kicker": "PANEL #03",
+      "title": "BẢN CẮT GỌN",
+      "at": { "title": "cắt" },
+      "card": {
+        "kind": "stamp",
+        "title": "Bản dựng hoàn chỉnh",
+        "lines": [
+          { "text": "Mạch nói liền mạch tự nhiên", "at": "bản" },
+          { "text": "Giữ nguyên 60 khung hình", "at": "cắt" },
+          { "text": "Xuất ngay video sạch đẹp", "at": "liền" }
+        ],
+        "stamp": "HOÀN TẤT!",
+        "tone": "ok",
+        "at": "ngay"
+      },
+      "universe": "sun"
+    }
+  ]
+}

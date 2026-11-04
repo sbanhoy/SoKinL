@@ -1,0 +1,30 @@
+{
+  "capturedAt": "2026-11-03T17:34:49.000Z",
+  "total": 3,
+  "items": [
+    {
+      "id": "hero",
+      "url": "public/fixture/step1-kit.html",
+      "viewport": "9x16",
+      "permission": "owner",
+      "capturedAt": "2026-11-03T17:34:47.465Z",
+      "note": "Bước 1: Chọn kit video trong SoKinL Studio"
+    },
+    {
+      "id": "features",
+      "url": "public/fixture/step2-look.html",
+      "viewport": "16x9",
+      "permission": "owner",
+      "capturedAt": "2026-11-03T17:34:48.140Z",
+      "note": "Bước 2: Chọn look & style trong SoKinL Studio"
+    },
+    {
+      "id": "analytics",
+      "url": "public/fixture/step3-export.html",
+      "viewport": "16x9",
+      "permission": "owner",
+      "capturedAt": "2026-11-03T17:34:48.867Z",
+      "note": "Bước 3: Xuất bản video & kiểm định kỹ thuật"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        /* Scene 4 (1.0 s per stat, 2–4 stats): hard background flips (accent → canvas → inverted → canvas), the
+           number punches in while it counts up; an optional logo wall slides in beside the last stat. */
+        #pi-stats { position: absolute; inset: 0; overflow: hidden; background: var(--bg); }
+        #pi-stats .slam { position: absolute; inset: 0; padding: 0 140px; display: flex; flex-direction: column; justify-content: center; opacity: 0; }
+        #pi-stats .slam.t-accent { background: var(--accent); color: var(--on-accent); }
+        #pi-stats .slam.t-canvas { background: var(--bg); color: var(--fg); }
+        #pi-stats .slam.t-invert { background: var(--fg); color: var(--bg); }
+        #pi-stats .idx { font-family: var(--mono); font-size: 26px; letter-spacing: 0.24em; margin-bottom: 40px; }
+        #pi-stats .num { display: flex; align-items: flex-start; font-family: var(--sans); font-weight: 900; font-size: 400px; line-height: 0.9; letter-spacing: -0.055em; white-space: nowrap; }
+        #pi-stats .num .plus { font-size: 0.6em; line-height: 1; margin-left: 10px; }
+        #pi-stats .t-canvas .plus { color: var(--accent-text); }
+        #pi-stats .t-invert .plus { color: color-mix(in srgb, var(--accent) 78%, var(--bg)); }
+        #pi-stats .lab { margin-top: 56px; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 84px; line-height: 1; white-space: nowrap; }
+        #pi-stats .rule { position: absolute; left: 140px; right: 140px; bottom: 150px; height: 4px; background: currentColor; transform-origin: 0 50%; opacity: 0.6; }
+        #pi-stats .logos { position: absolute; right: 120px; top: 50%; width: 860px; height: 447px; margin-top: -223px; background: #fff; overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45); }
+        #pi-stats .logos img { width: 100%; height: 100%; object-fit: contain; }
+      </style>
+
+      <div id="pi-stats" data-composition-id="pi-stats" data-width="1920" data-height="1080"></div>
+
+      <script>
+        (() => {
+          const root = document.getElementById("pi-stats");
+          const d = PI.profile().stats || {};
+          const items = (d.items || []).slice(0, 4);
+          const tones = ["t-accent", "t-canvas", "t-invert", "t-canvas"];
+          const fmt = (n) => Math.round(n).toLocaleString(PI.profile().numberLocale || "en-US");
+
+          const slams = items.map((it, i) => {
+            const s = document.createElement("div");
+            s.className = `slam ${tones[i]}`;
+            s.innerHTML = '<div class="idx" data-layout-allow-overlap></div><div class="num" data-layout-allow-overlap data-layout-allow-overflow><span class="v">0</span><span class="plus"></span></div><div class="lab" data-layout-allow-overlap></div><div class="rule"></div>';
+            s.querySelector(".idx").textContent = `${d.kicker || "IMPACT"} ${String(i + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`;
+            s.querySelector(".plus").textContent = it.suffix || "";
+            s.querySelector(".lab").textContent = it.label || "";
+            root.appendChild(s);
+            return s;
+          });
+          const withLogos = d.logoWall && slams.length;
+          if (withLogos) {
+            const box = document.createElement("div");
+            box.className = "logos";
+            box.setAttribute("data-layout-allow-overflow", "");
+            const img = document.createElement("img");
+            img.src = d.logoWall; img.alt = "Clients and partners";
+            box.appendChild(img);
+            slams[slams.length - 1].appendChild(box);
+          }
+          slams.forEach((s, i) => {
+            const it = items[i];
+            const w = withLogos && i === slams.length - 1 ? 760 : 1640; // leave room for the logo wall
+            PI.fit(s.querySelector(".num"), { base: 400, min: 160, maxWidth: w, texts: [`${fmt(it.value)}${it.suffix || ""}`] });
+            PI.fit(s.querySelector(".lab"), { base: 84, maxWidth: w, weight: 500, fontVar: "--serif" });
+          });
+
+          const tl = gsap.timeline({ paused: true });
+          slams.forEach((s, i) => {
+            const t = i * 1.0;
+            tl.set(s, { opacity: 1 }, t);
+            if (i > 0) tl.set(slams[i - 1], { opacity: 0 }, t);
+            const v = s.querySelector(".v"), c = { n: 0 }, target = Number(items[i].value) || 0;
+            tl.fromTo(c, { n: 0 }, { n: target, duration: 0.55, ease: "expo.out", onUpdate: () => { v.textContent = fmt(c.n); } }, t);
+            tl.fromTo(s.querySelector(".num"), { scale: 1.35, x: 120, skewX: -12 }, { scale: 1, x: 0, skewX: 0, duration: 0.5, ease: "expo.out", transformOrigin: "0% 60%" }, t);
+            tl.fromTo(s.querySelector(".plus"), { rotation: -180, scale: 0 }, { rotation: 0, scale: 1, duration: 0.5, ease: "back.out(2.2)" }, t + 0.1);
+            tl.fromTo(s.querySelector(".idx"), { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, t + 0.05);
+            tl.fromTo(s.querySelector(".lab"), { yPercent: 80, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, t + 0.15);
+            tl.fromTo(s.querySelector(".rule"), { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power2.out" }, t + 0.1);
+            tl.fromTo(s, { y: 14 }, { y: 0, duration: 0.25, ease: "elastic.out(1.4, 0.3)" }, t);
+          });
+          const lastT = (slams.length - 1) * 1.0;
+          const logos = root.querySelector(".logos");
+          if (logos) {
+            tl.fromTo(logos, { x: 900, rotation: 6 }, { x: 0, rotation: -2, duration: 0.55, ease: "expo.out" }, lastT + 0.2);
+            tl.fromTo(logos.querySelector("img"), { scale: 1.2 }, { scale: 1, duration: 0.8, ease: "power2.out" }, lastT + 0.2);
+          }
+          if (slams.length) tl.to(slams[slams.length - 1], { scale: 0.85, opacity: 0, duration: 0.2, ease: "power3.in" }, lastT + 0.8);
+          window.__timelines["pi-stats"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

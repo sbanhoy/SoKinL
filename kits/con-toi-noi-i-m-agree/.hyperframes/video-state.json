@@ -1,0 +1,957 @@
+{
+  "version": 1,
+  "historyId": "02561bd3-a598-4556-a929-ec28b73174dd",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "assets/fonts/noto-sans-400.ttf": {
+      "hash": "5be701a9511117e73603bdab95947feef4f18bd1851dbddc30659370b26c69f1",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/5b/5be701a9511117e73603bdab95947feef4f18bd1851dbddc30659370b26c69f1"
+    },
+    "assets/fonts/nunito-400.ttf": {
+      "hash": "9ecbdba35fa74f10a1a916c31649b802a12deb9e66c7b1fe4650afcfd4d16971",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/9e/9ecbdba35fa74f10a1a916c31649b802a12deb9e66c7b1fe4650afcfd4d16971"
+    },
+    "assets/fonts/nunito-700.ttf": {
+      "hash": "1a025dfce6e6e03bbe31ba82277ec5ed96df8b8dd58b3df6267269490b90b1dc",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/1a/1a025dfce6e6e03bbe31ba82277ec5ed96df8b8dd58b3df6267269490b90b1dc"
+    },
+    "assets/fonts/nunito-800.ttf": {
+      "hash": "c5776505c7b3df3c3ca763477b795d6bbc6517760bede0462ab77d1fb44954a6",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/c5/c5776505c7b3df3c3ca763477b795d6bbc6517760bede0462ab77d1fb44954a6"
+    },
+    "assets/fonts/pangolin-400.ttf": {
+      "hash": "6ff60c2ddfee8b8985902b9d2698c58cca398f356a939431a3282f24c2432b5e",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/6f/6ff60c2ddfee8b8985902b9d2698c58cca398f356a939431a3282f24c2432b5e"
+    },
+    "assets/mascot-cheer.png": {
+      "hash": "addacfdeee820a28dc0199528cf03772d062b65ea2b84c32052436bb978d2bfd",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/ad/addacfdeee820a28dc0199528cf03772d062b65ea2b84c32052436bb978d2bfd"
+    },
+    "assets/mascot-pointing.png": {
+      "hash": "970144ef6e8b368bb55d112e2ba34a823b814cafa52a8adbfd1d202139329e84",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/97/970144ef6e8b368bb55d112e2ba34a823b814cafa52a8adbfd1d202139329e84"
+    },
+    "assets/mascot-talking.png": {
+      "hash": "57dad2c3b4edecc5a80a677a874a0abe00495700d5eec228de201dc937e4d425",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/57/57dad2c3b4edecc5a80a677a874a0abe00495700d5eec228de201dc937e4d425"
+    },
+    "assets/mascot-thinking.png": {
+      "hash": "d7622d9216db837ef584d423719b93cb1a006304b394c83ce90ad27741651f62",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/d7/d7622d9216db837ef584d423719b93cb1a006304b394c83ce90ad27741651f62"
+    },
+    "assets/prop-bubble.png": {
+      "hash": "09c779409e72b7fefe6935157906ed55a3bdf36e0b41049ad8899dcbebf7b95e",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/09/09c779409e72b7fefe6935157906ed55a3bdf36e0b41049ad8899dcbebf7b95e"
+    },
+    "assets/prop-chalkboard.png": {
+      "hash": "0cb912b196876b521782bf94e7ecd84054ed3053df8b5465a965ad5799c2f6aa",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/0c/0cb912b196876b521782bf94e7ecd84054ed3053df8b5465a965ad5799c2f6aa"
+    },
+    "assets/prop-dictionary.png": {
+      "hash": "7550c1fbb5a22781153fdaf96a0e59716a6ea00b09183d340478887a97e7dca4",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/75/7550c1fbb5a22781153fdaf96a0e59716a6ea00b09183d340478887a97e7dca4"
+    },
+    "assets/prop-headphones.png": {
+      "hash": "b19e340724330398b1124b7106d18319539b6e9708f7f65b6b9697e36b5430ad",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/b1/b19e340724330398b1124b7106d18319539b6e9708f7f65b6b9697e36b5430ad"
+    },
+    "assets/prop-notebook.png": {
+      "hash": "37e3dfe19b16299f8447ae8f7d59456fc9937ac7e6f05753d619425fddf7bb19",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/37/37e3dfe19b16299f8447ae8f7d59456fc9937ac7e6f05753d619425fddf7bb19"
+    },
+    "assets/prop-sticky.png": {
+      "hash": "e101b374f5acd0ad8fa1b9fa351cd0dd2f6744d94e5af0de7a2e99e565bddd14",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/e1/e101b374f5acd0ad8fa1b9fa351cd0dd2f6744d94e5af0de7a2e99e565bddd14"
+    },
+    "explainer-core.js": {
+      "hash": "fddccefdf5f4b473909b7149c1b6a59f8391a312598c6e8d01c4692d23fd0063",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/fd/fddccefdf5f4b473909b7149c1b6a59f8391a312598c6e8d01c4692d23fd0063"
+    },
+    "explainer-diagnostics.js": {
+      "hash": "717e855d1c408196aacad60c8a8333f3f536b856cf57e877d54e554bc26093aa",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/71/717e855d1c408196aacad60c8a8333f3f536b856cf57e877d54e554bc26093aa"
+    },
+    "explainer-engine.js": {
+      "hash": "6625b540224a24992986da0b42548ddaf2cc8426c2f81340ea93e29e5e7a1fb3",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/66/6625b540224a24992986da0b42548ddaf2cc8426c2f81340ea93e29e5e7a1fb3"
+    },
+    "explainer-layout.js": {
+      "hash": "a7eef210f57953a01086122a395c381d7bf27c8629c9382982dd6fb100dc45aa",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/a7/a7eef210f57953a01086122a395c381d7bf27c8629c9382982dd6fb100dc45aa"
+    },
+    "index.html": {
+      "hash": "e7da0d9a44ecfa43f61ad0eec8f0622a250d5dec503df2bfcb1ecfa6a0bf1da8",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/e7/e7da0d9a44ecfa43f61ad0eec8f0622a250d5dec503df2bfcb1ecfa6a0bf1da8"
+    },
+    "palette.css": {
+      "hash": "ff0fb7991cd218cbc7dc4be57d8fd2d7508e7366595f804ac75137205e767a73",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/ff/ff0fb7991cd218cbc7dc4be57d8fd2d7508e7366595f804ac75137205e767a73"
+    },
+    "palettes/light.css": {
+      "hash": "ff0fb7991cd218cbc7dc4be57d8fd2d7508e7366595f804ac75137205e767a73",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/ff/ff0fb7991cd218cbc7dc4be57d8fd2d7508e7366595f804ac75137205e767a73"
+    },
+    "project-data.js": {
+      "hash": "29efe70620522aff2855f8ba70451997add741c7622ab073e180fe25a64db00e",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/29/29efe70620522aff2855f8ba70451997add741c7622ab073e180fe25a64db00e"
+    },
+    "review/content-review.json": {
+      "hash": "309cf9fdafebea6dfaa06add63fd757713078975e9c762eecfc4c5eb72b080c0",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/30/309cf9fdafebea6dfaa06add63fd757713078975e9c762eecfc4c5eb72b080c0"
+    },
+    "review/content-review.md": {
+      "hash": "4ab891ded3d49c46e69461b20886da944fc21e4ee080e42c9df3a4a4ea6678a0",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/4a/4ab891ded3d49c46e69461b20886da944fc21e4ee080e42c9df3a4a4ea6678a0"
+    },
+    "review/plain-retell.template.json": {
+      "hash": "9f2d8d564f2cbdeb200c532fa2b46cae1621e5256fc82fc2bfc21ea8db00f46b",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/9f/9f2d8d564f2cbdeb200c532fa2b46cae1621e5256fc82fc2bfc21ea8db00f46b"
+    },
+    "safe-zone-presets.js": {
+      "hash": "f142164acbc5d33f1efcce1d7b5a383ddb5329d00d32157db0fb8eee4d8899eb",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/f1/f142164acbc5d33f1efcce1d7b5a383ddb5329d00d32157db0fb8eee4d8899eb"
+    },
+    "script.json": {
+      "hash": "bf13c2a13b9436f3b24dc9579c6c0757982d8211ab6afdf5a1442a40c68ca182",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/bf/bf13c2a13b9436f3b24dc9579c6c0757982d8211ab6afdf5a1442a40c68ca182"
+    },
+    "sokinl-kit.json": {
+      "hash": "c3f6f7f87e08736a5ef9524a0198556036e198e8042f2d76c8472d93fc286f7a",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/c3/c3f6f7f87e08736a5ef9524a0198556036e198e8042f2d76c8472d93fc286f7a"
+    },
+    "theme.css": {
+      "hash": "aa4d7c121e24f522c5e284f6fea6008a68639aae3169bccbef98d9e81dc6131e",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/aa/aa4d7c121e24f522c5e284f6fea6008a68639aae3169bccbef98d9e81dc6131e"
+    },
+    "theme.js": {
+      "hash": "177076b3bf47cd5b94dd38ab708122294a59c5d6b79e198753d64898597777a7",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/17/177076b3bf47cd5b94dd38ab708122294a59c5d6b79e198753d64898597777a7"
+    },
+    "widgets/caption-marker.js": {
+      "hash": "7b45de6bfc2a5527aeff8cb926731a8e3c76202bba381e3ba5f8f957f924d579",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/7b/7b45de6bfc2a5527aeff8cb926731a8e3c76202bba381e3ba5f8f957f924d579"
+    },
+    "widgets/chat.js": {
+      "hash": "c0bf3d522560f30d489bb1fe8bf3b5907db64de316d16a88c56c41d2cdd055d1",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/c0/c0bf3d522560f30d489bb1fe8bf3b5907db64de316d16a88c56c41d2cdd055d1"
+    },
+    "widgets/checklist.js": {
+      "hash": "c2aa6f1cf23cdb7cce3b7c7d76ec955c65c688cd6b74cca649d0c25701831fc0",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/c2/c2aa6f1cf23cdb7cce3b7c7d76ec955c65c688cd6b74cca649d0c25701831fc0"
+    },
+    "widgets/flashcard.js": {
+      "hash": "b7273b42e7fb8046f6c747c7b25b7a560283d85035325156fb7b7076ca22affb",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/b7/b7273b42e7fb8046f6c747c7b25b7a560283d85035325156fb7b7076ca22affb"
+    },
+    "widgets/intro-sticky.js": {
+      "hash": "b0c933afe76295492b7b5da07f4a2c13b2d0ea1a041b488be99e0dc7f4d34c4a",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/b0/b0c933afe76295492b7b5da07f4a2c13b2d0ea1a041b488be99e0dc7f4d34c4a"
+    },
+    "widgets/ipa.js": {
+      "hash": "0d8e07b238fab4aab7b0524945cdef0196782a03335e89abb6b4f04e6c00e9e5",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/0d/0d8e07b238fab4aab7b0524945cdef0196782a03335e89abb6b4f04e6c00e9e5"
+    },
+    "widgets/outro-remember.js": {
+      "hash": "525e60375834b2ebc69c685b4aea2cfd9a408f5f94fafa75d4106e2f79af52f6",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/52/525e60375834b2ebc69c685b4aea2cfd9a408f5f94fafa75d4106e2f79af52f6"
+    },
+    "widgets/quiz.js": {
+      "hash": "766766ba85326f5f2e9b76fd0d182ddb4788244d3449922b0f1312c25222a9c2",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/76/766766ba85326f5f2e9b76fd0d182ddb4788244d3449922b0f1312c25222a9c2"
+    },
+    "widgets/strike-correct.js": {
+      "hash": "23f499bbe2a3ceb47c9dccbf6a3f1311ad3afde88c3755e86f5c80f1360b9e2c",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/23/23f499bbe2a3ceb47c9dccbf6a3f1311ad3afde88c3755e86f5c80f1360b9e2c"
+    },
+    "widgets/transition-peel.js": {
+      "hash": "0fd7dee53452e8fb9c2ebe809d433c011558c900092c925b4c5bd35e9ba89054",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/0f/0fd7dee53452e8fb9c2ebe809d433c011558c900092c925b4c5bd35e9ba89054"
+    },
+    "assets/audio/bgm-default.m4a": {
+      "hash": "5dacdba8742d00ef8151cfd7ea81736c4f8b9c896af136088cf4b19801ac0840",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/5d/5dacdba8742d00ef8151cfd7ea81736c4f8b9c896af136088cf4b19801ac0840"
+    },
+    "assets/audio/bgm.m4a": {
+      "hash": "b908c384c1033b4f76bfd385ca8a775604c947b55abafdc4cfe047d01b172f4d",
+      "content": "/Users/luongthanhvanlong/.cache/hyperframes/history/02561bd3-a598-4556-a929-ec28b73174dd/blobs/b9/b908c384c1033b4f76bfd385ca8a775604c947b55abafdc4cfe047d01b172f4d"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": {
+      "revision": null,
+      "id": "dca19f38-ab41-4af8-b617-2d17bead8159"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "id": "2cf0a1fe-9a82-4cfe-adca-38968d9154e8",
+        "scope": "project",
+        "report": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/con-toi-noi-i-m-agree/.hyperframes/artifacts/checks/2cf0a1fe-9a82-4cfe-adca-38968d9154e8.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": true,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 10000,
+            "contrast": true,
+            "strict": false,
+            "snapshots": false,
+            "browserGpuMode": "auto"
+          }
+        },
+        "createdAt": 1793432885916,
+        "contentHash": "d898fccdcd7273cabf9a18b82ffb3d6500dd4bbc6808d28e7e7fe792f55ab5c3",
+        "revision": null,
+        "inputFingerprint": "768fa4894bfcf772d83fe1a33a18c037d06f9b4aea5e299bbfe7a40f49e57283",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "id": "dca19f38-ab41-4af8-b617-2d17bead8159",
+        "scope": "project",
+        "report": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/con-toi-noi-i-m-agree/.hyperframes/artifacts/checks/dca19f38-ab41-4af8-b617-2d17bead8159.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": true,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 10000,
+            "contrast": true,
+            "strict": false,
+            "snapshots": false,
+            "browserGpuMode": "auto"
+          }
+        },
+        "createdAt": 1793432906450,
+        "contentHash": "d898fccdcd7273cabf9a18b82ffb3d6500dd4bbc6808d28e7e7fe792f55ab5c3",
+        "revision": null,
+        "inputFingerprint": "768fa4894bfcf772d83fe1a33a18c037d06f9b4aea5e299bbfe7a40f49e57283",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "f0716006-4722-4d23-9d44-4164b479541a-10"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "5d6927bb-6bc1-4f4f-805a-1459d0247598-0",
+        "image": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/con-toi-noi-i-m-agree/.hyperframes/artifacts/snapshots/d8319e48-bae2-4cba-a57d-dcf32dd904a5/frame-00-at-3s.png",
+        "time": 3,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [
+            "1 image(s) failed to load at 3s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 5s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 6s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 14.1s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 21.4s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 28.9s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 37.8s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 47.3s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 54.8s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 61.3s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 62.05s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png"
+          ],
+          "partial": true
+        },
+        "createdAt": 1793432899761,
+        "contentHash": "e31c3f41da543b426638e0677ee67836d3b34c0a97c13118470ad6361e2c8feb",
+        "revision": null,
+        "inputFingerprint": "768fa4894bfcf772d83fe1a33a18c037d06f9b4aea5e299bbfe7a40f49e57283",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "5d6927bb-6bc1-4f4f-805a-1459d0247598-1",
+        "image": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/con-toi-noi-i-m-agree/.hyperframes/artifacts/snapshots/d8319e48-bae2-4cba-a57d-dcf32dd904a5/frame-01-at-5s.png",
+        "time": 5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [
+            "1 image(s) failed to load at 3s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 5s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 6s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 14.1s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 21.4s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 28.9s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 37.8s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 47.3s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 54.8s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 61.3s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 62.05s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png"
+          ],
+          "partial": true
+        },
+        "createdAt": 1793432899761,
+        "contentHash": "fbe7302f128e7e97a1a79cb4021e5d09d6c34937674c9ae1cf78c8283a45c57b",
+        "revision": null,
+        "inputFingerprint": "768fa4894bfcf772d83fe1a33a18c037d06f9b4aea5e299bbfe7a40f49e57283",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "5d6927bb-6bc1-4f4f-805a-1459d0247598-2",
+        "image": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/con-toi-noi-i-m-agree/.hyperframes/artifacts/snapshots/d8319e48-bae2-4cba-a57d-dcf32dd904a5/frame-02-at-6s.png",
+        "time": 6,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [
+            "1 image(s) failed to load at 3s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 5s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 6s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 14.1s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 21.4s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 28.9s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 37.8s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 47.3s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 54.8s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 61.3s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 62.05s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png"
+          ],
+          "partial": true
+        },
+        "createdAt": 1793432899761,
+        "contentHash": "79925bb32007ac15db649020043cac55812b975c6ccd375036f713037bc63214",
+        "revision": null,
+        "inputFingerprint": "768fa4894bfcf772d83fe1a33a18c037d06f9b4aea5e299bbfe7a40f49e57283",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "5d6927bb-6bc1-4f4f-805a-1459d0247598-3",
+        "image": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/con-toi-noi-i-m-agree/.hyperframes/artifacts/snapshots/d8319e48-bae2-4cba-a57d-dcf32dd904a5/frame-03-at-14.1s.png",
+        "time": 14.1,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [
+            "1 image(s) failed to load at 3s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 5s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 6s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 14.1s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 21.4s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 28.9s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 37.8s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 47.3s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 54.8s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 61.3s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 62.05s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png"
+          ],
+          "partial": true
+        },
+        "createdAt": 1793432899761,
+        "contentHash": "f99dd7317d455141a85adaa8c7dbe0cca9dd4fd727355bb46f942ed4ef80f46f",
+        "revision": null,
+        "inputFingerprint": "768fa4894bfcf772d83fe1a33a18c037d06f9b4aea5e299bbfe7a40f49e57283",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "5d6927bb-6bc1-4f4f-805a-1459d0247598-4",
+        "image": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/con-toi-noi-i-m-agree/.hyperframes/artifacts/snapshots/d8319e48-bae2-4cba-a57d-dcf32dd904a5/frame-04-at-21.4s.png",
+        "time": 21.4,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [
+            "1 image(s) failed to load at 3s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 5s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 6s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 14.1s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 21.4s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 28.9s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 37.8s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 47.3s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 54.8s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 61.3s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 62.05s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png"
+          ],
+          "partial": true
+        },
+        "createdAt": 1793432899761,
+        "contentHash": "265f8701d039522962e89d563e449afd38d9019830305cec24a6f1cfb459f2df",
+        "revision": null,
+        "inputFingerprint": "768fa4894bfcf772d83fe1a33a18c037d06f9b4aea5e299bbfe7a40f49e57283",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "5d6927bb-6bc1-4f4f-805a-1459d0247598-5",
+        "image": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/con-toi-noi-i-m-agree/.hyperframes/artifacts/snapshots/d8319e48-bae2-4cba-a57d-dcf32dd904a5/frame-05-at-28.9s.png",
+        "time": 28.9,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [
+            "1 image(s) failed to load at 3s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 5s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 6s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 14.1s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 21.4s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 28.9s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 37.8s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 47.3s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 54.8s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 61.3s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 62.05s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png"
+          ],
+          "partial": true
+        },
+        "createdAt": 1793432899761,
+        "contentHash": "73c0056d126939a09d7a03ab1d61401ccb97bd5c18be5e9bcc9963282bd10edb",
+        "revision": null,
+        "inputFingerprint": "768fa4894bfcf772d83fe1a33a18c037d06f9b4aea5e299bbfe7a40f49e57283",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "5d6927bb-6bc1-4f4f-805a-1459d0247598-6",
+        "image": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/con-toi-noi-i-m-agree/.hyperframes/artifacts/snapshots/d8319e48-bae2-4cba-a57d-dcf32dd904a5/frame-06-at-37.8s.png",
+        "time": 37.8,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [
+            "1 image(s) failed to load at 3s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 5s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 6s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 14.1s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 21.4s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 28.9s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 37.8s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 47.3s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 54.8s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 61.3s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 62.05s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png"
+          ],
+          "partial": true
+        },
+        "createdAt": 1793432899761,
+        "contentHash": "18b1bf0ba3facdfa43ccc8831b3cf52ea3a9332cd9f4715c1245e3b3193660c0",
+        "revision": null,
+        "inputFingerprint": "768fa4894bfcf772d83fe1a33a18c037d06f9b4aea5e299bbfe7a40f49e57283",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "5d6927bb-6bc1-4f4f-805a-1459d0247598-7",
+        "image": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/con-toi-noi-i-m-agree/.hyperframes/artifacts/snapshots/d8319e48-bae2-4cba-a57d-dcf32dd904a5/frame-07-at-47.3s.png",
+        "time": 47.3,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [
+            "1 image(s) failed to load at 3s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 5s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 6s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 14.1s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 21.4s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 28.9s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 37.8s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 47.3s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 54.8s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 61.3s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 62.05s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png"
+          ],
+          "partial": true
+        },
+        "createdAt": 1793432899761,
+        "contentHash": "6ee06f3a2a73b6501b6e9b1dc5c667a2386c59cbd65167bd8229bc9ef3a20939",
+        "revision": null,
+        "inputFingerprint": "768fa4894bfcf772d83fe1a33a18c037d06f9b4aea5e299bbfe7a40f49e57283",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "5d6927bb-6bc1-4f4f-805a-1459d0247598-8",
+        "image": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/con-toi-noi-i-m-agree/.hyperframes/artifacts/snapshots/d8319e48-bae2-4cba-a57d-dcf32dd904a5/frame-08-at-54.8s.png",
+        "time": 54.8,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [
+            "1 image(s) failed to load at 3s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 5s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 6s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 14.1s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 21.4s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 28.9s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 37.8s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 47.3s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 54.8s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 61.3s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 62.05s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png"
+          ],
+          "partial": true
+        },
+        "createdAt": 1793432899761,
+        "contentHash": "7e29abc2443f9a24037e75a14de8bc42eb92ee73c65fd8e4b263cb0b8b628ced",
+        "revision": null,
+        "inputFingerprint": "768fa4894bfcf772d83fe1a33a18c037d06f9b4aea5e299bbfe7a40f49e57283",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "5d6927bb-6bc1-4f4f-805a-1459d0247598-9",
+        "image": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/con-toi-noi-i-m-agree/.hyperframes/artifacts/snapshots/d8319e48-bae2-4cba-a57d-dcf32dd904a5/frame-09-at-61.3s.png",
+        "time": 61.3,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [
+            "1 image(s) failed to load at 3s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 5s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 6s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 14.1s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 21.4s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 28.9s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 37.8s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 47.3s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 54.8s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 61.3s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 62.05s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png"
+          ],
+          "partial": true
+        },
+        "createdAt": 1793432899761,
+        "contentHash": "e5160355255465b6ab2a19905bc7ff2fdb1e8a2ac69020c984a55fa4346515ea",
+        "revision": null,
+        "inputFingerprint": "768fa4894bfcf772d83fe1a33a18c037d06f9b4aea5e299bbfe7a40f49e57283",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "5d6927bb-6bc1-4f4f-805a-1459d0247598-10",
+        "image": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/con-toi-noi-i-m-agree/.hyperframes/artifacts/snapshots/d8319e48-bae2-4cba-a57d-dcf32dd904a5/frame-10-at-62.05s.png",
+        "time": 62.05,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [
+            "1 image(s) failed to load at 3s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 5s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 6s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 14.1s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 21.4s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 28.9s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 37.8s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 47.3s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 54.8s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 61.3s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png",
+            "1 image(s) failed to load at 62.05s, so the frame may be missing them: http://127.0.0.1:63989/assets/watermark.png"
+          ],
+          "partial": true
+        },
+        "createdAt": 1793432899761,
+        "contentHash": "e5160355255465b6ab2a19905bc7ff2fdb1e8a2ac69020c984a55fa4346515ea",
+        "revision": null,
+        "inputFingerprint": "768fa4894bfcf772d83fe1a33a18c037d06f9b4aea5e299bbfe7a40f49e57283",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "f0716006-4722-4d23-9d44-4164b479541a-0",
+        "image": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/con-toi-noi-i-m-agree/.hyperframes/artifacts/snapshots/eac422ad-3754-41cd-b739-5ce0d03503b6/frame-00-at-3s.png",
+        "time": 3,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [
+            "1 image(s) failed to load at 3s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 5s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 6s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 14.1s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 21.4s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 28.9s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 37.8s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 47.3s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 54.8s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 61.3s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 62.05s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png"
+          ],
+          "partial": true
+        },
+        "createdAt": 1793432915036,
+        "contentHash": "e31c3f41da543b426638e0677ee67836d3b34c0a97c13118470ad6361e2c8feb",
+        "revision": null,
+        "inputFingerprint": "768fa4894bfcf772d83fe1a33a18c037d06f9b4aea5e299bbfe7a40f49e57283",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "f0716006-4722-4d23-9d44-4164b479541a-1",
+        "image": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/con-toi-noi-i-m-agree/.hyperframes/artifacts/snapshots/eac422ad-3754-41cd-b739-5ce0d03503b6/frame-01-at-5s.png",
+        "time": 5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [
+            "1 image(s) failed to load at 3s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 5s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 6s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 14.1s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 21.4s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 28.9s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 37.8s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 47.3s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 54.8s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 61.3s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 62.05s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png"
+          ],
+          "partial": true
+        },
+        "createdAt": 1793432915036,
+        "contentHash": "fbe7302f128e7e97a1a79cb4021e5d09d6c34937674c9ae1cf78c8283a45c57b",
+        "revision": null,
+        "inputFingerprint": "768fa4894bfcf772d83fe1a33a18c037d06f9b4aea5e299bbfe7a40f49e57283",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "f0716006-4722-4d23-9d44-4164b479541a-2",
+        "image": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/con-toi-noi-i-m-agree/.hyperframes/artifacts/snapshots/eac422ad-3754-41cd-b739-5ce0d03503b6/frame-02-at-6s.png",
+        "time": 6,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [
+            "1 image(s) failed to load at 3s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 5s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 6s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 14.1s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 21.4s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 28.9s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 37.8s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 47.3s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 54.8s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 61.3s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 62.05s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png"
+          ],
+          "partial": true
+        },
+        "createdAt": 1793432915036,
+        "contentHash": "79925bb32007ac15db649020043cac55812b975c6ccd375036f713037bc63214",
+        "revision": null,
+        "inputFingerprint": "768fa4894bfcf772d83fe1a33a18c037d06f9b4aea5e299bbfe7a40f49e57283",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "f0716006-4722-4d23-9d44-4164b479541a-3",
+        "image": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/con-toi-noi-i-m-agree/.hyperframes/artifacts/snapshots/eac422ad-3754-41cd-b739-5ce0d03503b6/frame-03-at-14.1s.png",
+        "time": 14.1,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [
+            "1 image(s) failed to load at 3s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 5s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 6s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 14.1s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 21.4s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 28.9s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 37.8s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 47.3s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 54.8s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 61.3s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 62.05s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png"
+          ],
+          "partial": true
+        },
+        "createdAt": 1793432915036,
+        "contentHash": "f99dd7317d455141a85adaa8c7dbe0cca9dd4fd727355bb46f942ed4ef80f46f",
+        "revision": null,
+        "inputFingerprint": "768fa4894bfcf772d83fe1a33a18c037d06f9b4aea5e299bbfe7a40f49e57283",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "f0716006-4722-4d23-9d44-4164b479541a-4",
+        "image": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/con-toi-noi-i-m-agree/.hyperframes/artifacts/snapshots/eac422ad-3754-41cd-b739-5ce0d03503b6/frame-04-at-21.4s.png",
+        "time": 21.4,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [
+            "1 image(s) failed to load at 3s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 5s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 6s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 14.1s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 21.4s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 28.9s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 37.8s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 47.3s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 54.8s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 61.3s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 62.05s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png"
+          ],
+          "partial": true
+        },
+        "createdAt": 1793432915036,
+        "contentHash": "265f8701d039522962e89d563e449afd38d9019830305cec24a6f1cfb459f2df",
+        "revision": null,
+        "inputFingerprint": "768fa4894bfcf772d83fe1a33a18c037d06f9b4aea5e299bbfe7a40f49e57283",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "f0716006-4722-4d23-9d44-4164b479541a-5",
+        "image": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/con-toi-noi-i-m-agree/.hyperframes/artifacts/snapshots/eac422ad-3754-41cd-b739-5ce0d03503b6/frame-05-at-28.9s.png",
+        "time": 28.9,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [
+            "1 image(s) failed to load at 3s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 5s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 6s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 14.1s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 21.4s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 28.9s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 37.8s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 47.3s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 54.8s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 61.3s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 62.05s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png"
+          ],
+          "partial": true
+        },
+        "createdAt": 1793432915036,
+        "contentHash": "73c0056d126939a09d7a03ab1d61401ccb97bd5c18be5e9bcc9963282bd10edb",
+        "revision": null,
+        "inputFingerprint": "768fa4894bfcf772d83fe1a33a18c037d06f9b4aea5e299bbfe7a40f49e57283",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "f0716006-4722-4d23-9d44-4164b479541a-6",
+        "image": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/con-toi-noi-i-m-agree/.hyperframes/artifacts/snapshots/eac422ad-3754-41cd-b739-5ce0d03503b6/frame-06-at-37.8s.png",
+        "time": 37.8,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [
+            "1 image(s) failed to load at 3s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 5s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 6s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 14.1s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 21.4s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 28.9s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 37.8s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 47.3s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 54.8s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 61.3s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 62.05s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png"
+          ],
+          "partial": true
+        },
+        "createdAt": 1793432915036,
+        "contentHash": "18b1bf0ba3facdfa43ccc8831b3cf52ea3a9332cd9f4715c1245e3b3193660c0",
+        "revision": null,
+        "inputFingerprint": "768fa4894bfcf772d83fe1a33a18c037d06f9b4aea5e299bbfe7a40f49e57283",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "f0716006-4722-4d23-9d44-4164b479541a-7",
+        "image": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/con-toi-noi-i-m-agree/.hyperframes/artifacts/snapshots/eac422ad-3754-41cd-b739-5ce0d03503b6/frame-07-at-47.3s.png",
+        "time": 47.3,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [
+            "1 image(s) failed to load at 3s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 5s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 6s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 14.1s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 21.4s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 28.9s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 37.8s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 47.3s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 54.8s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 61.3s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 62.05s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png"
+          ],
+          "partial": true
+        },
+        "createdAt": 1793432915036,
+        "contentHash": "6ee06f3a2a73b6501b6e9b1dc5c667a2386c59cbd65167bd8229bc9ef3a20939",
+        "revision": null,
+        "inputFingerprint": "768fa4894bfcf772d83fe1a33a18c037d06f9b4aea5e299bbfe7a40f49e57283",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "f0716006-4722-4d23-9d44-4164b479541a-8",
+        "image": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/con-toi-noi-i-m-agree/.hyperframes/artifacts/snapshots/eac422ad-3754-41cd-b739-5ce0d03503b6/frame-08-at-54.8s.png",
+        "time": 54.8,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [
+            "1 image(s) failed to load at 3s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 5s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 6s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 14.1s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 21.4s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 28.9s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 37.8s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 47.3s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 54.8s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 61.3s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 62.05s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png"
+          ],
+          "partial": true
+        },
+        "createdAt": 1793432915036,
+        "contentHash": "7e29abc2443f9a24037e75a14de8bc42eb92ee73c65fd8e4b263cb0b8b628ced",
+        "revision": null,
+        "inputFingerprint": "768fa4894bfcf772d83fe1a33a18c037d06f9b4aea5e299bbfe7a40f49e57283",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "f0716006-4722-4d23-9d44-4164b479541a-9",
+        "image": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/con-toi-noi-i-m-agree/.hyperframes/artifacts/snapshots/eac422ad-3754-41cd-b739-5ce0d03503b6/frame-09-at-61.3s.png",
+        "time": 61.3,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [
+            "1 image(s) failed to load at 3s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 5s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 6s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 14.1s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 21.4s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 28.9s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 37.8s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 47.3s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 54.8s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 61.3s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 62.05s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png"
+          ],
+          "partial": true
+        },
+        "createdAt": 1793432915036,
+        "contentHash": "e5160355255465b6ab2a19905bc7ff2fdb1e8a2ac69020c984a55fa4346515ea",
+        "revision": null,
+        "inputFingerprint": "768fa4894bfcf772d83fe1a33a18c037d06f9b4aea5e299bbfe7a40f49e57283",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "f0716006-4722-4d23-9d44-4164b479541a-10",
+        "image": "/Users/luongthanhvanlong/Documents/VScode/Content Creater/con-toi-noi-i-m-agree/.hyperframes/artifacts/snapshots/eac422ad-3754-41cd-b739-5ce0d03503b6/frame-10-at-62.05s.png",
+        "time": 62.05,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [
+            "1 image(s) failed to load at 3s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 5s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 6s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 14.1s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 21.4s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 28.9s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 37.8s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 47.3s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 54.8s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 61.3s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png",
+            "1 image(s) failed to load at 62.05s, so the frame may be missing them: http://127.0.0.1:64214/assets/watermark.png"
+          ],
+          "partial": true
+        },
+        "createdAt": 1793432915036,
+        "contentHash": "e5160355255465b6ab2a19905bc7ff2fdb1e8a2ac69020c984a55fa4346515ea",
+        "revision": null,
+        "inputFingerprint": "768fa4894bfcf772d83fe1a33a18c037d06f9b4aea5e299bbfe7a40f49e57283",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  }
+}

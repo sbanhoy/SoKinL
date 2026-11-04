@@ -1,0 +1,1 @@
+cần GPU 8GB + 4 API key

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<title>SAFARI-APPLE-CHECK boot</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<style>
+  body{margin:0;background:#101418;color:#e9f1f4;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace}
+  #bar{padding:8px 12px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+  #bar b{font-size:15px}
+  #sum{padding:2px 8px;border-radius:6px;background:#233;font-weight:700}
+  #sum.bad{background:#5c2230;color:#ffd7de}
+  #sum.good{background:#1f4433;color:#d6ffe9}
+  #checks{padding:4px 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px 18px;font-size:12px}
+  .p{color:#9ff0c4}.f{color:#ff9db0}.n{color:#ffd9a0}
+  #meta{padding:2px 12px 6px;color:#8fa3ad;font-size:11.5px}
+  #frames{display:flex;gap:10px;align-items:flex-start;padding:0 12px 12px;overflow:hidden}
+  .wrap{border:1px solid #2b3a42;border-radius:6px;overflow:hidden}
+  .wrap > span{display:block;padding:3px 6px;color:#8fa3ad;font-size:11px}
+  #d{width:1440px;height:760px;border:0;display:block;flex:none;transform:scale(.62);transform-origin:0 0;margin-bottom:-288px}
+  #m{width:390px;height:844px;border:0;display:block;flex:none;transform:scale(.62);transform-origin:0 0;margin-bottom:-320px}
+</style>
+</head>
+<body>
+  <div id="bar"><b>REAL SAFARI · Apple layer check</b><span id="sum">running…</span><span id="ua"></span></div>
+  <div id="meta"></div>
+  <div id="checks"></div>
+  <div id="frames">
+    <div class="wrap"><span>studio home · iframe 1440×760 (desktop)</span><iframe id="d" src="/" title="desktop"></iframe></div>
+    <div class="wrap"><span>studio home · iframe 390×844 (iPhone viewport)</span><iframe id="m" src="/" title="mobile"></iframe></div>
+  </div>
+<script>
+const out = document.getElementById("checks");
+const sumEl = document.getElementById("sum");
+const rows = [];
+const add = (kind, name, ok, extra="") => rows.push({kind, name, ok, extra});
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const sheetText = (w) => [...w.document.styleSheets].map(ss => { try { return [...ss.cssRules].map(r => r.cssText || "").join("\n"); } catch { return ""; } }).join("\n");
+
+function checks(g, label, minWidth) {
+  const d = g.document, w = g, HTML = d.documentElement;
+  const style = sheetText(w);
+  const head = d.querySelector("header");
+  const csHead = head ? w.getComputedStyle(head) : null;
+  const cards = d.querySelectorAll(".grid8 .vcard");
+  const grid = d.querySelector(".grid8");
+  const gcs = grid ? w.getComputedStyle(grid) : null;
+  const card0 = cards[0] ? w.getComputedStyle(cards[0]) : null;
+  const btn = d.querySelector(".chatbar input, .chat input, .kit-option");
+  const bcs = btn ? w.getComputedStyle(btn) : null;
+  const hoverGuard = style.includes("(hover:hover)") || style.includes("(hover: hover)");
+  add("check", `${label} · backdrop-filter hỗ trợ`, CSS.supports("backdrop-filter", "blur(4px)") || CSS.supports("-webkit-backdrop-filter","blur(4px)"));
+  add("check", `${label} · header blur áp thật`, !!csHead && ((csHead.backdropFilter||csHead.webkitBackdropFilter||"").includes("blur")), csHead ? ((csHead.backdropFilter||csHead.webkitBackdropFilter)||"").slice(0,24) : "no-header");
+  add("check", `${label} · linear() spring gate @supports`, style.includes("transition-timing-function:linear(0,1)") || style.includes("transition-timing-function: linear(0,1)"));
+  const ease = w.getComputedStyle(HTML).getPropertyValue("--ease-spring").trim();
+  add("check", `${label} · --ease-spring hợp lệ`, ease.length > 8, ease.slice(0,22));
+  const easeCard = card0 ? (card0.transitionTimingFunction||"") : "";
+  add("check", `${label} · thẻ dùng easing spring`, /linear\(|cubic-bezier/.test(easeCard), easeCard.slice(0,26));
+  add("check", `${label} · đủ 8 thẻ, không tràn ngang`, cards.length === 8 && HTML.scrollWidth <= w.innerWidth + 1, `${cards.length} thẻ · ${HTML.scrollWidth}/${w.innerWidth}`);
+  add("check", `${label} · apple-rise animation`, !!card0 && (card0.animationName+"").includes("apple-rise"), card0 ? card0.animationName : "n/a");
+  add("check", `${label} · hover có media guard`, hoverGuard, hoverGuard ? "" : "thiếu @media(hover:hover)");
+  add("check", `${label} · focus-visible ring`, style.includes("focus-visible"));
+  const cols = gcs ? gcs.gridTemplateColumns.trim().split(/\s+/).length : 0;
+  if (minWidth >= 1000) add("check", `${label} · lưới 4 cột`, cols === 4, `${cols} cột`);
+  else add("check", `${label} · lưới ≤2 cột`, cols <= 2, `${cols} cột`);
+  add("check", `${label} · :has() hỗ trợ (kit-option)`, !!d.querySelector(".kit-preview") ? CSS.supports("selector(:has(*))") : true);
+  add("note", `${label} · safe-area-inset trong CSS`, style.includes("safe-area-inset"), style.includes("safe-area-inset") ? "có" : "KHÔNG có (notch/home-bar)");
+  add("note", `${label} · dvh cho viewport động`, style.includes("100dvh"), style.includes("100dvh") ? "có" : "không");
+  add("note", `${label} · input font ≥16px (tránh iOS zoom)`, bcs ? parseFloat(bcs.fontSize) >= 16 : false, bcs ? bcs.fontSize : "no-input");
+  add("note", `${label} · -webkit-backdrop-filter trong CSS`, style.includes("-webkit-backdrop-filter"));
+  return { d, w };
+}
+
+async function run() {
+  const t0 = performance.now();
+  document.getElementById("ua").textContent = navigator.userAgent;
+  await sleep(2800);
+  const dF = document.getElementById("d"), mF = document.getElementById("m");
+  checks(dF.contentWindow, "desktop1440", 1440);
+  checks(mF.contentWindow, "mobile390", 390);
+  const mw = mF.contentWindow, md = mw.document;
+  const foot = md.querySelector("footer");
+  if (foot) { const fr = foot.getBoundingClientRect(); add("check", "mobile390 · footer trong khung", fr.bottom <= mw.innerHeight + 2, `${Math.round(fr.bottom)}/${mw.innerHeight}`); }
+  const style = sheetText(dF.contentWindow);
+  add("check", "desktop · phản hồi nhấn (:active)", style.includes(":active"));
+  add("check", "desktop · reduced-motion block", style.includes("prefers-reduced-motion"));
+  add("check", "desktop · reduced-transparency block", style.includes("prefers-reduced-transparency"));
+  add("check", "desktop · contrast block", style.includes("prefers-contrast"));
+  add("note", "môi trường", true, `touch=${'ontouchstart' in window} · dpr=${devicePixelRatio} · reduceMotion=${matchMedia("(prefers-reduced-motion: reduce)").matches}`);
+  const pass = rows.filter(r => r.kind === "check" && r.ok).length;
+  const fail = rows.filter(r => r.kind === "check" && !r.ok).length;
+  sumEl.textContent = `${pass} PASS · ${fail} FAIL`;
+  sumEl.className = fail ? "bad" : "good";
+  out.innerHTML = rows.map(r => `<span class="${r.kind === "note" ? "n" : (r.ok ? "p" : "f")}">${r.kind === "note" ? "NOTE" : (r.ok ? "PASS" : "FAIL")} ${r.name}${r.extra ? " · " + r.extra : ""}</span>`).join("");
+  document.getElementById("meta").textContent = `Safari ${/Version\/([\d.]+)/.exec(navigator.userAgent)?.[1] || "?"} · WebKit ${/AppleWebKit\/([\d.]+)/.exec(navigator.userAgent)?.[1] || "?"} · ${Math.round(performance.now() - t0)} ms · ${new Date().toISOString()}`;
+  document.title = `SAFARI-APPLE-CHECK PASS=${pass} FAIL=${fail}`;
+}
+run().catch(e => { document.title = "SAFARI-APPLE-CHECK ERROR"; sumEl.textContent = "ERROR " + e.message; sumEl.className = "bad"; });
+</script>
+</body>
+</html>

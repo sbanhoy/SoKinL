@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        /* Teaser scene 3 (4 s, 1080x1920): one number from the fact registry counts up on an inverted slab. */
+        #pi-teaser-stat { position: absolute; inset: 0; overflow: hidden; background: var(--fg); color: var(--bg); }
+        #pi-teaser-stat .kick { position: absolute; left: 60px; top: 380px; font-family: var(--mono); font-size: 28px; letter-spacing: 0.3em; color: color-mix(in srgb, var(--bg) 70%, transparent); white-space: nowrap; }
+        #pi-teaser-stat .slab { position: absolute; left: 60px; top: 460px; width: 890px; height: 440px; background: var(--accent); color: var(--on-accent); display: flex; align-items: center; justify-content: flex-start; padding: 0 40px; transform-origin: 0 50%; }
+        #pi-teaser-stat .num { font-family: var(--sans); font-weight: 900; line-height: 1; letter-spacing: -0.04em; white-space: nowrap; font-size: 330px; }
+        #pi-teaser-stat .label { position: absolute; left: 60px; top: 960px; width: 890px; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 76px; line-height: 1.15; }
+        #pi-teaser-stat .rule { position: absolute; left: 60px; top: 1210px; width: 560px; height: 6px; background: color-mix(in srgb, var(--bg) 60%, transparent); transform-origin: 0 50%; }
+      </style>
+
+      <div id="pi-teaser-stat" data-composition-id="pi-teaser-stat" data-width="1080" data-height="1920">
+        <div class="kick"></div>
+        <div class="slab"><span class="num"></span></div>
+        <div class="label"></div>
+        <div class="rule"></div>
+      </div>
+
+      <script>
+        (() => {
+          const root = document.getElementById("pi-teaser-stat");
+          const q = (s) => root.querySelector(s);
+          const prof = PI.profile();
+          const items = prof.stats?.items || [];
+          const it = items[prof.teaser?.stat ?? 0] || items[0] || { value: 0, suffix: "", label: "" };
+          const fmt = (n) => Math.round(n).toLocaleString(prof.numberLocale || "en-US");
+          const suffix = it.suffix || "";
+          q(".kick").textContent = prof.stats?.kicker || "";
+          q(".label").textContent = it.label || "";
+          const num = q(".num");
+          num.textContent = `${fmt(it.value)}${suffix}`;
+          PI.fit(num, { base: 330, min: 140, maxWidth: 640, texts: [`${fmt(it.value)}${suffix}`] });
+
+          const tl = gsap.timeline({ paused: true });
+          const c = { n: 0 };
+          tl.fromTo(q(".kick"), { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 0.1);
+          tl.fromTo(q(".slab"), { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "expo.out" }, 0.1);
+          tl.fromTo(c, { n: 0 }, { n: Number(it.value) || 0, duration: 1.3, ease: "expo.out", onUpdate: () => { num.textContent = `${fmt(c.n)}${suffix}`; } }, 0.35);
+          tl.fromTo(q(".label"), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 1.2);
+          tl.fromTo(q(".rule"), { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "expo.out" }, 1.6);
+          tl.to(root, { opacity: 0, duration: 0.2, ease: "power2.in" }, 3.8);
+          window.__timelines["pi-teaser-stat"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

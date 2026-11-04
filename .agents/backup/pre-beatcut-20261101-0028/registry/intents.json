@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "intents": [
+    {
+      "id": "beat-cut",
+      "aliases": [
+        "cắt theo nhịp", "cắt theo beat", "cắt theo nhạc", "nhịp nhạc",
+        "beat sync", "sync nhạc", "bám nhịp", "dựng theo nhịp", "cắt beat"
+      ],
+      "steps": ["probe", "beatcut"],
+      "note": "Mốc cắt bám beat; nhạc half-time thì ép --bpm gấp đôi."
+    },
+    {
+      "id": "audio-extract",
+      "aliases": ["tách audio", "tách nhạc", "lấy nhạc nền", "extract audio", "tách tiếng"],
+      "steps": ["probe", "audio-extract"]
+    },
+    {
+      "id": "loudness",
+      "aliases": ["chuẩn hoá âm lượng", "chuẩn hoá âm thanh", "cân âm", "loudnorm", "lufs", "-14 lufs"],
+      "steps": ["probe", "loudnorm"]
+    },
+    {
+      "id": "assemble",
+      "aliases": ["ghép clip", "nối clip", "ghép video", "concat", "nối video"],
+      "steps": ["concat", "probe"]
+    },
+    {
+      "id": "poster",
+      "aliases": ["poster", "thumbnail", "ảnh bìa", "ảnh đại diện video"],
+      "steps": ["probe", "poster"]
+    },
+    {
+      "id": "inspect",
+      "aliases": ["kiểm tra file", "thông số video", "probe", "duration", "độ dài bao nhiêu"],
+      "steps": ["probe"]
+    }
+  ]
+}

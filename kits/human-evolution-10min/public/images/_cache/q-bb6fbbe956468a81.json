@@ -1,0 +1,38 @@
+{
+ "query": "Hublin at Jebel Irhoud",
+ "at": "2026-10-27T06:17:10.474Z",
+ "candidates": [
+  {
+   "title": "File:Hublin at Jebel Irhoud.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Hublin_at_Jebel_Irhoud.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/5/55/Hublin_at_Jebel_Irhoud.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/5/55/Hublin_at_Jebel_Irhoud.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbWidth": 1600,
+   "thumbHeight": 1204,
+   "width": 307,
+   "height": 231,
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "artist": "Shannon McPherron, MPI EVA Leipzig",
+   "credit": "https://www.eva.mpg.de/homo-sapiens/presskit.html or https://web.archive.org/web/20170607113313/htt…",
+   "_rank": 0
+  },
+  {
+   "title": "File:Jean-Jacques Hublin at Jebel Irhoud.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Jean-Jacques_Hublin_at_Jebel_Irhoud.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Jean-Jacques_Hublin_at_Jebel_Irhoud.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Jean-Jacques_Hublin_at_Jebel_Irhoud.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbWidth": 1600,
+   "thumbHeight": 1200,
+   "width": 1868,
+   "height": 1401,
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "artist": "Shannon McPherron, Max Planck Institute for Evolutionary Anthropology. Leipzig, Germany",
+   "credit": "https://www.eva.mpg.de/fileadmin/_processed_/7/9/csm_Figure_8_faa7ef6bc4.jpg",
+   "_rank": 1
+  }
+ ]
+}

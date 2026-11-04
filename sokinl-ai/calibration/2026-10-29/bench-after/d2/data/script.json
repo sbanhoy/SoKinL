@@ -1,0 +1,85 @@
+{
+  "title": "Nhựa in 3D PETG 300mm/s",
+  "source": "data/facts.md",
+  "editorial_core": {
+    "target_audience": "Người dùng máy in 3D",
+    "pain_or_curiosity": "In PETG tốc độ cao hay bị kéo sợi và lỗi",
+    "core_message": "Nhựa PETG 300mm/s chuẩn xác, không kéo sợi, giá tốt"
+  },
+  "hook_selection": {
+    "hook_candidates": [
+      {
+        "angle": "pain_or_mistake",
+        "text": "In PETG tốc độ cao hay bị kéo sợi."
+      },
+      {
+        "angle": "result_or_stat",
+        "text": "In PETG 300mm/s dễ hỏng bản in."
+      },
+      {
+        "angle": "curiosity_question",
+        "text": "In PETG tốc độ cao sao cho không lỗi?"
+      }
+    ],
+    "selected_hook": "In PETG tốc độ cao hay bị kéo sợi.",
+    "selection_reason": "Đánh trúng nỗi đau trực diện của người in 3D."
+  },
+  "language": "vi",
+  "align": "estimate",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Thanh Bình"
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "voiceover": "In PETG tốc độ cao hay bị kéo sợi.",
+      "on_screen_text": "In PETG dễ kéo sợi",
+      "lines": [
+        {
+          "text": "In PETG tốc độ cao hay bị kéo sợi."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "voiceover": "Chạy ba trăm mi-li-mét trên giây mượt mà, không lo nghẹt nhựa.",
+      "on_screen_text": "300mm/s không nghẹt nhựa",
+      "lines": [
+        {
+          "text": "Chạy ba trăm mi-li-mét trên giây mượt mà, không lo nghẹt nhựa."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "voiceover": "Sai số không phẩy không hai mi-li-mét giúp mối ghép khít chuẩn.",
+      "on_screen_text": "Sai số 0.02mm cực khít",
+      "lines": [
+        {
+          "text": "Sai số không phẩy không hai mi-li-mét giúp mối ghép khít chuẩn."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "voiceover": "Cuộn một kilogam chuẩn màu, in thả ga không hết.",
+      "on_screen_text": "Cuộn 1kg chuẩn màu",
+      "lines": [
+        {
+          "text": "Cuộn một kilogam chuẩn màu, in thả ga không hết."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "voiceover": "Giá hai trăm tám mươi nghìn đồng một cuộn, chốt đơn ngay nhé.",
+      "on_screen_text": "Giá 280K",
+      "lines": [
+        {
+          "text": "Giá hai trăm tám mươi nghìn đồng một cuộn, chốt đơn ngay nhé."
+        }
+      ]
+    }
+  ]
+}

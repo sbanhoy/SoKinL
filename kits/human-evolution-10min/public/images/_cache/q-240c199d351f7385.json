@@ -1,0 +1,54 @@
+{
+ "query": "Neanderthal skull side view",
+ "at": "2026-10-27T06:07:50.759Z",
+ "candidates": [
+  {
+   "title": "File:Rhodesian Man.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Rhodesian_Man.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Rhodesian_Man.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Rhodesian_Man.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbWidth": 1600,
+   "thumbHeight": 1115,
+   "width": 1042,
+   "height": 726,
+   "license": "Public domain",
+   "licenseUrl": "https://en.wikipedia.org/wiki/Public_domain",
+   "artist": "J. Arthur Thomson.",
+   "credit": "http://www.gutenberg.org/files/20417/20417-h/20417-h.htm",
+   "_rank": 0
+  },
+  {
+   "title": "File:The Gibralter Neanderthal skull and Rhodesian skull Wellcome L0067078.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:The_Gibralter_Neanderthal_skull_and_Rhodesian_skull_Wellcome_L0067078.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/0/0b/The_Gibralter_Neanderthal_skull_and_Rhodesian_skull_Wellcome_L0067078.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/The_Gibralter_Neanderthal_skull_and_Rhodesian_skull_Wellcome_L0067078.jpg/1920px-The_Gibralter_Neanderthal_skull_and_Rhodesian_skull_Wellcome_L0067078.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbWidth": 1600,
+   "thumbHeight": 2412,
+   "width": 2890,
+   "height": 4356,
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "artist": "Unknown (Wikimedia Commons)",
+   "credit": "https://wellcomeimages.org/indexplus/obf_images/e9/76/b078d0b1005cb049f675682cf4e2.jpg Gallery: htt…",
+   "_rank": 1
+  },
+  {
+   "title": "File:P.23-Palæolithic Man and Terramara Settlements in Europe.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:P.23-Pal%C3%A6olithic_Man_and_Terramara_Settlements_in_Europe.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/2/24/P.23-Pal%C3%A6olithic_Man_and_Terramara_Settlements_in_Europe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/2/24/P.23-Pal%C3%A6olithic_Man_and_Terramara_Settlements_in_Europe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbWidth": 1600,
+   "thumbHeight": 1267,
+   "width": 1024,
+   "height": 811,
+   "license": "Public domain",
+   "licenseUrl": "https://en.wikipedia.org/wiki/Public_domain",
+   "artist": "See File:Palæolithic Man and Terramara Settlements in Europe.djvu",
+   "credit": "Copyright status is the same as that of File:Palæolithic Man and Terramara Settlements in Europe.dj…",
+   "_rank": 2
+  }
+ ]
+}

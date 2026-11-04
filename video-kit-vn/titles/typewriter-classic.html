@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, height=1920">
+  <title>Title: Typewriter Classic</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 1080px; height: 1920px; overflow: hidden;
+      background: #0C0A09; font-family: 'Be Vietnam Pro', monospace;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .safe-zone {
+      position: absolute; left: 72px; top: 300px; width: 936px; height: 1300px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+    }
+    .typing-box {
+      border: 2px dashed #44403C; padding: 48px; border-radius: 24px;
+      background: rgba(28, 25, 23, 0.7);
+    }
+    .typewriter-text {
+      font-size: 76px; font-weight: 800; color: #FAFAF9;
+      letter-spacing: -1px; display: inline-block;
+      overflow: hidden; white-space: nowrap;
+      border-right: 6px solid #F59E0B;
+      animation: typing 1.5s steps(22) both, blink 0.75s step-end infinite;
+    }
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+    @keyframes blink {
+      from, to { border-color: transparent; }
+      50% { border-color: #F59E0B; }
+    }
+  </style>
+</head>
+<body>
+  <div class="safe-zone">
+    <div class="typing-box">
+      <div class="typewriter-text">KHÔNG GÌ LÀ BẤT KHẢ THI.</div>
+    </div>
+  </div>
+  <script>
+    window.SFX = "typewriter-key.wav";
+    window.__seek = function(t) {
+      document.querySelector('.typewriter-text').style.animation = 'none';
+      document.querySelector('.typewriter-text').style.width = '100%';
+      document.querySelector('.typewriter-text').style.borderRight = '6px solid #F59E0B';
+    };
+  </script>
+</body>
+</html>

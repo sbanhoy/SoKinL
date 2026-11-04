@@ -1,0 +1,69 @@
+{
+  "_doc": "Demo project for kit #6 agentvid-motion-product-promo-9x16",
+  "language": "vi",
+  "style": "pastel-band",
+  "accent": "#D99A2B",
+  "music": "drive",
+  "shop": {
+    "name": "Nhà vườn",
+    "tagline": "Nông sản & Thảo mộc"
+  },
+  "products": [
+    {
+      "kicker": "Đặc sản nhà vườn",
+      "name": "Chanh ngâm mật ong",
+      "ghost": "CHANH",
+      "price": "450.000đ",
+      "image": "assets/products/jar.jpg",
+      "imageKind": "photo",
+      "photos": [
+        "assets/products/lemon-split.jpg",
+        "assets/products/cup.jpg"
+      ]
+    },
+    {
+      "kicker": "Nguyên chất",
+      "name": "Mật ong rừng",
+      "ghost": "MẬT ONG",
+      "price": "320.000đ",
+      "image": "assets/products/honey.jpg",
+      "imageKind": "photo",
+      "photos": [
+        "assets/products/cup.jpg",
+        "assets/products/lemon-tree.jpg"
+      ]
+    },
+    {
+      "kicker": "Gia vị nhà vườn",
+      "name": "Gừng sẻ",
+      "ghost": "GỪNG SẺ",
+      "price": "95.000đ",
+      "image": "assets/products/ginger.jpg",
+      "imageKind": "photo",
+      "photos": [
+        "assets/products/ginger.jpg",
+        "assets/products/lemon-split.jpg"
+      ]
+    }
+  ],
+  "slam": {
+    "words": [
+      "Thơm",
+      "từ",
+      "nhà",
+      "vườn"
+    ]
+  },
+  "grid": {
+    "title": "Chọn hũ của bạn",
+    "highlight": "của bạn"
+  },
+  "outro": {
+    "line": "Ghé nhà vườn mỗi sáng",
+    "highlight": "nhà vườn",
+    "contact": {
+      "label": "Website",
+      "value": "nhavuon.demo"
+    }
+  }
+}

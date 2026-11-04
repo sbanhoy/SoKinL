@@ -1,0 +1,33 @@
+{
+  "kit": "property",
+  "style": "—",
+  "file": "out/property/property.v1-sample.mp4",
+  "measured": {
+    "durationSec": 25,
+    "width": 720,
+    "height": 1280,
+    "fps": "30/1",
+    "sar": "1:1",
+    "loudnessLUFS": -14.5,
+    "truePeakDBTP": -2.4,
+    "blackEvents": 0,
+    "freezeEvents": 0,
+    "freezeMinSec": 2,
+    "videoCodec": "h264",
+    "audioCodec": "aac",
+    "sizeBytes": 8784405
+  },
+  "checks": {
+    "duration": true,
+    "aspect": true,
+    "fps": true,
+    "sar": true,
+    "audioTrack": true,
+    "loudness": true,
+    "truePeak": true,
+    "noBlackFrames": true,
+    "noFrozenFrames": true
+  },
+  "verdict": "pass",
+  "checkedAt": "2026-11-03T12:09:58.122Z"
+}

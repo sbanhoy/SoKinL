@@ -1,0 +1,102 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        /* Scene 2 (on the drop, 2.5 s): an accent shutter lifts, portrait on the left, name letters rise from masks. */
+        #pi-name { position: absolute; inset: 0; overflow: hidden; background: var(--bg); color: var(--fg); }
+        #pi-name .ghost { position: absolute; right: -80px; bottom: -70px; font-family: var(--serif); font-style: italic; font-weight: 700; font-size: 330px; line-height: 1; color: color-mix(in srgb, var(--accent) 13%, var(--bg)); white-space: nowrap; }
+        #pi-name .photo { position: absolute; left: 0; top: 0; width: 900px; height: 1080px; overflow: hidden; background: var(--surface); }
+        #pi-name .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        #pi-name .photo .fade { position: absolute; right: 0; top: 0; width: 360px; height: 100%; background: linear-gradient(90deg, transparent 0%, var(--bg) 100%); }
+        #pi-name .photo .bar { position: absolute; left: 0; bottom: 0; width: 100%; height: 10px; background: var(--accent); transform-origin: 0 50%; }
+        #pi-name .copy { position: absolute; left: 820px; top: 0; bottom: 0; right: 120px; display: flex; flex-direction: column; justify-content: center; }
+        #pi-name .role { font-family: var(--mono); font-size: 26px; letter-spacing: 0.24em; color: var(--accent-hi); margin-bottom: 26px; display: flex; align-items: center; gap: 18px; white-space: nowrap; }
+        #pi-name .role i { display: block; width: 70px; height: 3px; background: var(--accent-hi); transform-origin: 0 50%; }
+        #pi-name .line { display: block; overflow: hidden; padding: 40px 0 8px; margin-top: -40px; }
+        #pi-name .name { display: flex; font-family: var(--sans); font-weight: 900; font-size: 196px; line-height: 1.02; letter-spacing: -0.035em; white-space: nowrap; }
+        #pi-name .name .ch { display: block; }
+        #pi-name .name .sp { display: block; width: 0.26em; }
+        #pi-name .facts { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 22px; }
+        #pi-name .chip { font-family: var(--mono); font-size: 24px; letter-spacing: 0.1em; padding: 12px 22px; border: 2px solid color-mix(in srgb, var(--fg) 45%, transparent); white-space: nowrap; }
+        #pi-name .logo { position: absolute; right: 120px; top: 120px; max-width: 260px; max-height: 90px; object-fit: contain; }
+        #pi-name .panel { position: absolute; inset: 0; background: var(--accent); }
+      </style>
+
+      <div id="pi-name" data-composition-id="pi-name" data-width="1920" data-height="1080">
+        <div class="ghost" data-layout-ignore></div>
+        <div class="photo"><div class="fade"></div><div class="bar"></div></div>
+        <div class="copy">
+          <div class="role"><i></i><span class="role-text"></span></div>
+          <div class="lines"></div>
+          <div class="facts"></div>
+        </div>
+        <div class="panel"></div>
+      </div>
+
+      <script>
+        (() => {
+          const root = document.getElementById("pi-name");
+          const q = (s) => root.querySelector(s);
+          const qa = (s) => Array.from(root.querySelectorAll(s));
+          const p = PI.profile().person || {};
+
+          q(".ghost").textContent = p.ghost || "";
+          // images are created only when the profile names them (an empty <img> counts as duplicate media)
+          const img = document.createElement("img");
+          if (p.portrait) { img.src = p.portrait; img.alt = p.name || ""; img.style.objectPosition = p.portraitFocus || "30% 40%"; q(".photo").prepend(img); }
+          // light styles: use person.logoOnLight when given, otherwise darken the (light) logo so it stays visible
+          const bg = getComputedStyle(root).getPropertyValue("--bg").trim();
+          const m = /^#?([0-9a-f]{6})$/i.exec(bg);
+          const lightCanvas = m ? [0, 2, 4].reduce((s, i, k) => s + parseInt(m[1].slice(i, i + 2), 16) * [0.2126, 0.7152, 0.0722][k], 0) > 150 : false;
+          const logo = document.createElement("img");
+          logo.className = "logo";
+          const logoSrc = lightCanvas && p.logoOnLight ? p.logoOnLight : p.logo;
+          if (logoSrc) {
+            logo.src = logoSrc; logo.alt = p.company || "";
+            if (lightCanvas && !p.logoOnLight) logo.style.filter = "brightness(0.18)";
+            root.insertBefore(logo, q(".copy"));
+          }
+          q(".role-text").textContent = p.role || "";
+          PI.fit(q(".role"), { base: 26, min: 18, maxWidth: 980, weight: 400, fontVar: "--mono", texts: [(p.roleLead ?? "——") ? `${p.roleLead ?? "——"} ${p.role || ""}` : `${p.role || ""}`] });
+          // name: explicit nameLines, else split the name into two lines at the middle word
+          const words = String(p.name || "").toUpperCase().split(/\s+/).filter(Boolean);
+          const lines = p.nameLines?.length ? p.nameLines : words.length > 2 ? [words.slice(0, Math.ceil(words.length / 2)).join(" "), words.slice(Math.ceil(words.length / 2)).join(" ")] : [words.join(" ")];
+          const nameEls = lines.slice(0, 2).map((t) => {
+            const wrap = document.createElement("span");
+            wrap.className = "line";
+            const n = document.createElement("span");
+            n.className = "name";
+            PI.splitChars(n, t);
+            wrap.appendChild(n);
+            q(".lines").appendChild(wrap);
+            return n;
+          });
+          PI.fit(nameEls, { base: 196, maxWidth: 980, texts: lines.slice(0, 2) });
+          for (const c of (p.chips || []).slice(0, 3)) {
+            const s = document.createElement("span");
+            s.className = "chip"; s.textContent = c;
+            q(".facts").appendChild(s);
+          }
+
+          const tl = gsap.timeline({ paused: true });
+          tl.fromTo(q(".panel"), { yPercent: 0 }, { yPercent: -100, duration: 0.45, ease: "expo.inOut" }, 0);
+          if (p.portrait) tl.fromTo(img, { scale: 1.25, x: -60 }, { scale: 1.04, x: -40, duration: 2.5, ease: "power2.out", transformOrigin: "30% 40%" }, 0);
+          tl.fromTo(q(".photo .bar"), { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "expo.out" }, 0.3);
+          tl.fromTo(q(".ghost"), { x: 120, opacity: 0 }, { x: -60, opacity: 1, duration: 2.5, ease: "power1.out" }, 0.1);
+          tl.fromTo(q(".role i"), { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "expo.out" }, 0.3);
+          tl.fromTo(q(".role-text"), { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 0.35);
+          nameEls.forEach((el, li) => tl.fromTo(el.querySelectorAll(".ch"), { yPercent: 115, rotation: 8 }, { yPercent: 0, rotation: 0, duration: 0.7, ease: "expo.out", stagger: 0.035 }, 0.35 + li * 0.22));
+          if (qa(".chip").length) tl.fromTo(qa(".chip"), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)", stagger: 0.08 }, 1.0);
+          if (logoSrc) tl.fromTo(logo, { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.8);
+          // whip left into the journey
+          tl.to(q(".copy"), { x: -700, opacity: 0, duration: 0.3, ease: "expo.in" }, 2.2);
+          tl.to(q(".photo"), { x: -900, duration: 0.3, ease: "expo.in" }, 2.2);
+          if (logoSrc) tl.to(logo, { x: -900, opacity: 0, duration: 0.3, ease: "expo.in" }, 2.22);
+          window.__timelines["pi-name"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

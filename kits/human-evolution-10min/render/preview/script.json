@@ -1,0 +1,1525 @@
+{
+  "meta": {
+    "title": "TỪ VƯỢN ĐẾN NGƯỜI",
+    "subtitle": "Bảy triệu năm tiến hoá",
+    "language": "vi",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "targetSeconds": 600
+  },
+  "voice": {
+    "engine": "vieneu",
+    "name": "Thiền Tâm Đức"
+  },
+  "pronounce": {
+    "Neanderthal": "Nê-an-đơ-tan",
+    "sapiens": "sa-pi-en",
+    "Ethiopia": "Ê-ti-ô-pi-a",
+    "Kenya": "Kê-ni-a",
+    "Tanzania": "Tan-đa-ni-a",
+    "Australia": "Ô-xtrây-li-a",
+    "Alaska": "A-lát-xca",
+    "Dmanisi": "Đơ-ma-ni-xi",
+    "Georgia": "Gru-di-a",
+    "Denisovan": "Đê-ni-xô-van",
+    "Denisova": "Đê-ni-xô-va",
+    "Sulawesi": "Xu-la-uê-xi",
+    "Beringia": "Bê-rin-gi-a",
+    "Wrangel": "Vơ-ran-ghen",
+    "Çatalhöyük": "Sa-ta-huy-úc",
+    "Wonderwerk": "Uôn-đơ-uốc",
+    "Gona": "Gô-na"
+  },
+  "chapters": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "Lời mở",
+      "number": 0,
+      "era": "7 triệu năm trước",
+      "location": "Chad · Trung Phi",
+      "narration": "Bảy triệu năm trước, ở phía bắc Trung Phi, một sinh vật nhỏ đã đứng dậy. Hộp sọ nó lớn hơn nắm tay người lớn một chút. Vậy mà cái đầu đã giữ thẳng trên cột sống, trước khi bộ não kịp lớn.",
+      "shots": [
+        {
+          "id": "intro-s01",
+          "kind": "kenburns",
+          "imageQuery": "Sahelanthropus tchadensis skull Toumai",
+          "camera": "push-in",
+          "focus": [
+            0.5,
+            0.42
+          ],
+          "durationSec": 5,
+          "anchor": "Bảy triệu năm trước, ở phía",
+          "caption": "Sahelanthropus tchadensis · Toumaï · ~7 triệu năm"
+        },
+        {
+          "id": "intro-s02",
+          "kind": "kenburns",
+          "imageQuery": "Sahelanthropus tchadensis reconstruction model",
+          "camera": "pull-out",
+          "focus": [
+            0.5,
+            0.45
+          ],
+          "durationSec": 4,
+          "anchor": "Hộp sọ nó lớn hơn nắm"
+        },
+        {
+          "id": "intro-s03",
+          "kind": "card",
+          "durationSec": 6,
+          "anchor": "Vậy mà cái đầu đã giữ",
+          "cardTitle": "TỪ VƯỢN ĐẾN NGƯỜI",
+          "cardSub": "Bảy triệu năm tiến hoá"
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "kind": "title",
+      "title": "(title sequence)",
+      "era": "",
+      "location": "",
+      "narration": "",
+      "shots": [
+        {
+          "id": "title-s01",
+          "kind": "kenburns",
+          "imageQuery": "Sahelanthropus tchadensis fossil cranium",
+          "camera": "push-in",
+          "focus": [
+            0.5,
+            0.42
+          ],
+          "durationSec": 4,
+          "caption": "Sahelanthropus tchadensis · ~7 triệu năm"
+        },
+        {
+          "id": "title-s02",
+          "kind": "kenburns",
+          "imageQuery": "Australopithecus afarensis skeleton Lucy reconstruction",
+          "camera": "pull-out",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 4
+        },
+        {
+          "id": "title-s03",
+          "kind": "kenburns",
+          "imageQuery": "Oldowan stone tools chopper",
+          "camera": "slow-pan",
+          "focus": [
+            0.5,
+            0.55
+          ],
+          "durationSec": 4
+        },
+        {
+          "id": "title-s04",
+          "kind": "kenburns",
+          "imageQuery": "Neanderthal skull La Chapelle-aux-Saints museum",
+          "camera": "tilt-up",
+          "focus": [
+            0.5,
+            0.42
+          ],
+          "durationSec": 4
+        },
+        {
+          "id": "title-s05",
+          "kind": "kenburns",
+          "imageQuery": "Chauvet Cave painting horse",
+          "camera": "pan-right",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 4
+        },
+        {
+          "id": "title-s06",
+          "kind": "kenburns",
+          "imageQuery": "early human migration map world",
+          "camera": "push-in",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 4
+        },
+        {
+          "id": "title-s07",
+          "kind": "card",
+          "durationSec": 2,
+          "cardTitle": "7.000.000 NĂM",
+          "cardSub": "TỪ VƯỢN ĐẾN NGƯỜI"
+        },
+        {
+          "id": "title-s08",
+          "kind": "card",
+          "durationSec": 2,
+          "cardTitle": "TỪ VƯỢN ĐẾN NGƯỜI",
+          "cardSub": "Một phim tài liệu của SoKinL AI"
+        }
+      ]
+    },
+    {
+      "id": "ch1",
+      "kind": "chapter",
+      "title": "ĐỨNG DẬY",
+      "number": 1,
+      "era": "7 – 4,4 triệu năm trước",
+      "location": "Chad · Kenya · Ethiopia",
+      "narration": "Cái sọ này nằm ở Trung Phi. Nó có từ bảy triệu năm trước, và mảnh sọ ấy còn bị bóp méo sau khi chôn. Mặt dẹt, hàm răng hình chữ U, trán thấp. Nhưng ở đáy sọ, chỗ cột sống cắm vào đầu, có một lỗ nằm lệch về phía trước. Nếu đúng vậy thì nó đã đứng thẳng. Dù vậy, đến nay vẫn còn người phản đối, vì một cái lỗ trong xương không đủ. Sáu triệu năm trước, một mẩu xương đùi cũng nói vậy. Mấy mảnh xương chỉ đủ để thấy một điều: phần đầu xương đùi đã xoay về phía trước, đúng cái hướng mà một cơ thể đi hai chân cần có. Bốn phẩy bốn triệu năm trước, ở Ethiopia, một con cái gần như còn nguyên vẹn. Khung chậu của nó vừa đủ để đi, vừa đủ để leo, và ngón chân còn dài, còn quặp được vào cành. Nó sống trong rừng, chứ không phải ngoài đồng trống. Đặt cạnh hộp sọ tinh tinh, hộp sọ của chúng vẫn nhỏ, và đứng thẳng đã có trước bộ não lớn. Khi hai tay trống ra, chúng bắt đầu cầm đá. Đứng thẳng trước, não lớn sau, đá đến sau.",
+      "shots": [
+        {
+          "id": "ch1-s01",
+          "kind": "kenburns",
+          "imageQuery": "Sahelanthropus tchadensis fossil cranium front view",
+          "camera": "push-in",
+          "focus": [
+            0.5,
+            0.42
+          ],
+          "durationSec": 3,
+          "anchor": "Cái sọ này nằm ở Trung",
+          "caption": "Sahelanthropus tchadensis · Chad · ~7 triệu năm"
+        },
+        {
+          "id": "ch1-s02",
+          "kind": "kenburns",
+          "imageQuery": "Sahelanthropus tchadensis cranium side view",
+          "camera": "pull-out",
+          "focus": [
+            0.45,
+            0.5
+          ],
+          "durationSec": 6,
+          "anchor": "Nó có từ bảy triệu năm"
+        },
+        {
+          "id": "ch1-s03",
+          "kind": "kenburns",
+          "imageQuery": "hominin skull base foramen magnum",
+          "camera": "tilt-up",
+          "focus": [
+            0.5,
+            0.6
+          ],
+          "durationSec": 3,
+          "anchor": "Mặt dẹt, hàm răng hình chữ"
+        },
+        {
+          "id": "ch1-s04",
+          "kind": "kenburns",
+          "imageQuery": "Sahelanthropus tchadensis skull reconstruction 3d",
+          "camera": "slow-pan",
+          "focus": [
+            0.5,
+            0.4
+          ],
+          "durationSec": 6,
+          "anchor": "Nhưng ở đáy sọ, chỗ cột"
+        },
+        {
+          "id": "ch1-s05",
+          "kind": "kenburns",
+          "imageQuery": "Orrorin tugenensis femur fossil",
+          "camera": "push-in",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 8,
+          "anchor": "Nếu đúng vậy thì nó đã",
+          "caption": "Orrorin tugenensis · Kenya · ~6 triệu năm"
+        },
+        {
+          "id": "ch1-s06",
+          "kind": "kenburns",
+          "imageQuery": "Orrorin tugenensis fossil fragments museum",
+          "camera": "tilt-down",
+          "focus": [
+            0.5,
+            0.55
+          ],
+          "durationSec": 4,
+          "anchor": "Sáu triệu năm trước, một mẩu"
+        },
+        {
+          "id": "ch1-s07",
+          "kind": "kenburns",
+          "imageQuery": "Ardipithecus ramidus skeleton reconstruction",
+          "camera": "pull-out",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 10,
+          "anchor": "Mấy mảnh xương chỉ đủ để",
+          "caption": "Ardipithecus ramidus · Ardi · 4,4 triệu năm"
+        },
+        {
+          "id": "ch1-s08",
+          "kind": "kenburns",
+          "imageQuery": "Ardipithecus ramidus pelvis fossil",
+          "camera": "slow-pan",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 5,
+          "anchor": "Bốn phẩy bốn triệu năm trước,"
+        },
+        {
+          "id": "ch1-s09",
+          "kind": "kenburns",
+          "imageQuery": "African woodland ancient forest reconstruction",
+          "camera": "pan-right",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 7,
+          "anchor": "Khung chậu của nó vừa đủ"
+        },
+        {
+          "id": "ch1-s10",
+          "kind": "kenburns",
+          "imageQuery": "hominin foot bones fossil Ardipithecus",
+          "camera": "tilt-up",
+          "focus": [
+            0.5,
+            0.55
+          ],
+          "durationSec": 3,
+          "anchor": "Nó sống trong rừng, chứ không"
+        },
+        {
+          "id": "ch1-s11",
+          "kind": "compare",
+          "imageQuery": "chimpanzee skull vs hominin skull comparison",
+          "camera": "push-in",
+          "focus": [
+            0.5,
+            0.45
+          ],
+          "durationSec": 7,
+          "anchor": "Đặt cạnh hộp sọ tinh tinh,",
+          "sceneData": {
+            "left": {
+              "imageQuery": "chimpanzee skull museum specimen",
+              "label": "Tinh tinh",
+              "sub": "Sọ nhỏ, mặt nhô ra trước"
+            },
+            "right": {
+              "imageQuery": "Sahelanthropus tchadensis cranium",
+              "label": "Hominin đầu tiên",
+              "sub": "Sọ nhỏ, đứng thẳng"
+            }
+          }
+        },
+        {
+          "id": "ch1-s12",
+          "kind": "card",
+          "durationSec": 6,
+          "anchor": "Khi hai tay trống ra, chúng",
+          "cardTitle": "BÀN TAY VÀ HÒN ĐÁ",
+          "cardSub": "3,7 – 2,6 triệu năm trước"
+        }
+      ]
+    },
+    {
+      "id": "ch2",
+      "kind": "chapter",
+      "title": "BÀN TAY VÀ HÒN ĐÁ",
+      "number": 2,
+      "era": "3,7 – 2,6 triệu năm trước",
+      "location": "Ethiopia · Tanzania",
+      "narration": "Ba phẩy hai triệu năm trước, một con cái chết trong bùn. Người ta tìm thấy bốn mươi phần trăm bộ xương của nó. Cao một mét một. Hai chân dài, khung chậu hẹp, ngón tay cong. Nó vẫn leo, dù đã đứng thẳng. Ba phẩy bảy triệu năm trước, ở Tanzania, có ba người đi trên lớp tro núi lửa còn mềm. Dấu chân in xuống, rồi khô cứng lại trong đá. Vệt dài hai mươi bốn mét, và đó là bằng chứng chắc nhất cho việc đi hai chân thời ấy, lâu trước khi có bất kỳ công cụ nào. Mary Leakey đào chỗ đó năm một chín bảy tám, khi chưa ai từng thấy dấu chân người cổ rõ đến thế. Đá. Ở Gona, Ethiopia, những mảnh đá vỡ có cạnh sắc đã nằm đó từ hai phẩy sáu triệu năm trước. Ai đập đá đầu tiên? Không phải người hiện đại, cũng chưa phải người tinh khôn, vậy mà bàn tay đã biết cầm hòn đá này đập vào hòn đá khác, và công cụ đá có trước cái tên người khéo tay. Bảy triệu năm xuống còn hai phẩy sáu, và mỗi mốc, cơ thể lại đổi một chút. Đến một lúc, có thứ gì đó cháy.",
+      "shots": [
+        {
+          "id": "ch2-s01",
+          "kind": "kenburns",
+          "imageQuery": "Lucy Australopithecus skeleton AL 288-1",
+          "camera": "push-in",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 8,
+          "anchor": "Ba phẩy hai triệu năm trước,",
+          "caption": "Australopithecus afarensis · AL 288-1 · 3,2 triệu năm"
+        },
+        {
+          "id": "ch2-s02",
+          "kind": "kenburns",
+          "imageQuery": "Lucy Australopithecus pelvis femur bones",
+          "camera": "slow-pan",
+          "focus": [
+            0.5,
+            0.55
+          ],
+          "durationSec": 4,
+          "anchor": "Cao một mét một. Hai chân"
+        },
+        {
+          "id": "ch2-s03",
+          "kind": "kenburns",
+          "imageQuery": "Australopithecus afarensis reconstruction model",
+          "camera": "pull-out",
+          "focus": [
+            0.5,
+            0.45
+          ],
+          "durationSec": 2,
+          "anchor": "Nó vẫn leo, dù đã đứng"
+        },
+        {
+          "id": "ch2-s04",
+          "kind": "kenburns",
+          "imageQuery": "Laetoli footprints fossil trackway",
+          "camera": "pan-right",
+          "focus": [
+            0.5,
+            0.6
+          ],
+          "durationSec": 6,
+          "anchor": "Ba phẩy bảy triệu năm trước,",
+          "caption": "Laetoli · Tanzania · 3,7 triệu năm"
+        },
+        {
+          "id": "ch2-s05",
+          "kind": "kenburns",
+          "imageQuery": "Laetoli footprints site G wide view",
+          "camera": "pan-left",
+          "focus": [
+            0.5,
+            0.55
+          ],
+          "durationSec": 3,
+          "anchor": "Dấu chân in xuống, rồi khô"
+        },
+        {
+          "id": "ch2-s06",
+          "kind": "kenburns",
+          "imageQuery": "Mary Leakey Laetoli excavation 1978",
+          "camera": "tilt-up",
+          "focus": [
+            0.5,
+            0.4
+          ],
+          "durationSec": 10,
+          "anchor": "Vệt dài hai mươi bốn mét,",
+          "caption": "Laetoli Site G · 1976–1978"
+        },
+        {
+          "id": "ch2-s07",
+          "kind": "kenburns",
+          "imageQuery": "Oldowan stone tools Gona Ethiopia",
+          "camera": "push-in",
+          "focus": [
+            0.5,
+            0.55
+          ],
+          "durationSec": 7,
+          "anchor": "Mary Leakey đào chỗ đó năm",
+          "caption": "Oldowan · Gona, Ethiopia · ~2,6 triệu năm"
+        },
+        {
+          "id": "ch2-s08",
+          "kind": "kenburns",
+          "imageQuery": "Oldowan chopper core stone tool close up",
+          "camera": "tilt-down",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 7,
+          "anchor": "Đá. Ở Gona, Ethiopia, những mảnh"
+        },
+        {
+          "id": "ch2-s09",
+          "kind": "kenburns",
+          "imageQuery": "hominin hand bones precision grip fossil",
+          "camera": "slow-pan",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 2,
+          "anchor": "Ai đập đá đầu tiên?"
+        },
+        {
+          "id": "ch2-s10",
+          "kind": "kenburns",
+          "imageQuery": "Homo habilis skull KNM-ER 1813",
+          "camera": "push-in",
+          "focus": [
+            0.5,
+            0.42
+          ],
+          "durationSec": 12,
+          "anchor": "Không phải người hiện đại, cũng",
+          "caption": "Homo habilis · não 500–900 cm³ · 2,4–1,65 triệu năm"
+        },
+        {
+          "id": "ch2-s11",
+          "kind": "timeline",
+          "durationSec": 6,
+          "anchor": "Bảy triệu năm xuống còn hai",
+          "sceneData": {
+            "title": "Từ đứng thẳng tới đồ đá",
+            "markers": [
+              {
+                "label": "Hộp sọ cổ nhất",
+                "year": "7 triệu năm"
+              },
+              {
+                "label": "Xương đùi biết đi",
+                "year": "6 triệu năm"
+              },
+              {
+                "label": "Ardi còn leo",
+                "year": "4,4 triệu năm"
+              },
+              {
+                "label": "Lucy",
+                "year": "3,2 triệu năm"
+              },
+              {
+                "label": "Dấu chân Laetoli",
+                "year": "3,7 triệu năm"
+              },
+              {
+                "label": "Đồ đá Oldowan",
+                "year": "2,6 triệu năm"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ch2-s12",
+          "kind": "card",
+          "durationSec": 3,
+          "anchor": "Đến một lúc, có thứ gì",
+          "cardTitle": "LỬA",
+          "cardSub": "2 – 1 triệu năm trước"
+        }
+      ]
+    },
+    {
+      "id": "ch3",
+      "kind": "chapter",
+      "title": "LỬA",
+      "number": 3,
+      "era": "2 – 1 triệu năm trước",
+      "location": "Nam Phi · Georgia · Israel",
+      "narration": "Hai triệu năm trước, chân đã dài, hông đã hẹp, mũi đã nhô ra. Ở Nam Phi, có một cái sọ khoảng hai triệu năm tuổi, sớm nhất của dòng người đứng thẳng. Một cậu bé chết bên hồ ở Kenya. Bộ xương còn gần nguyên vẹn: một trăm lẻ tám mảnh, cao một mét năm mươi tư, mới tám tuổi. Người lớn lúc đó đã biết cầm một chiếc rìu đá hai mặt, đập mấy chục nhát, nhát nào cũng tính trước. Tay và mắt đã tập nói với nhau. Có người rời châu Phi từ rất sớm. Một phẩy tám triệu năm trước, họ tới Dmanisi. Trong hố đó có mấy cái sọ nhỏ. Lửa có từ đâu? Bằng chứng nằm trong hang Wonderwerk, Nam Phi, khoảng một triệu năm trước, còn ở một nơi khác, hạt và đá cháy đã bảy trăm chín mươi nghìn năm. Tro nằm sâu trong hang, chỗ lửa rừng không với tới, và cùng lớp đất ấy có xương thú bị nướng cháy, đủ để nói rằng họ đã biết giữ lửa. Răng hàm nhỏ dần, ruột ngắn lại, năng lượng dư ra nuôi một thứ tốn kém hơn: bộ não. Rồi ai đó để miếng thịt rơi vào lửa. Nhưng lửa không thuộc riêng một loài, và ngoài kia còn những người anh em khác.",
+      "shots": [
+        {
+          "id": "ch3-s01",
+          "kind": "kenburns",
+          "imageQuery": "Homo erectus reconstruction museum",
+          "camera": "push-in",
+          "focus": [
+            0.5,
+            0.42
+          ],
+          "durationSec": 4,
+          "anchor": "Hai triệu năm trước, chân đã"
+        },
+        {
+          "id": "ch3-s02",
+          "kind": "kenburns",
+          "imageQuery": "Homo erectus skull DNH 134 Drimolen",
+          "camera": "slow-pan",
+          "focus": [
+            0.5,
+            0.45
+          ],
+          "durationSec": 5,
+          "anchor": "Ở Nam Phi, có một cái",
+          "caption": "Homo erectus · DNH 134 · ~2,04 triệu năm"
+        },
+        {
+          "id": "ch3-s03",
+          "kind": "kenburns",
+          "imageQuery": "Turkana Boy skeleton KNM-WT 15000",
+          "camera": "pull-out",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 3,
+          "anchor": "Một cậu bé chết bên hồ",
+          "caption": "KNM-WT 15000 · Turkana Boy · 1,5–1,6 triệu năm"
+        },
+        {
+          "id": "ch3-s04",
+          "kind": "kenburns",
+          "imageQuery": "Turkana Boy skeleton museum display",
+          "camera": "tilt-down",
+          "focus": [
+            0.5,
+            0.55
+          ],
+          "durationSec": 7,
+          "anchor": "Bộ xương còn gần nguyên vẹn:"
+        },
+        {
+          "id": "ch3-s05",
+          "kind": "kenburns",
+          "imageQuery": "Acheulean hand axe stone tool",
+          "camera": "push-in",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 10,
+          "anchor": "Người lớn lúc đó đã biết",
+          "caption": "Acheulean · rìu tay hai mặt · ~1,76 triệu năm"
+        },
+        {
+          "id": "ch3-s06",
+          "kind": "kenburns",
+          "imageQuery": "Acheulean hand axe close up symmetry",
+          "camera": "slow-pan",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 3,
+          "anchor": "Có người rời châu Phi từ"
+        },
+        {
+          "id": "ch3-s07",
+          "kind": "map",
+          "imageQuery": "early human migration map out of Africa",
+          "camera": "tilt-up",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 3,
+          "anchor": "Một phẩy tám triệu năm trước,",
+          "sceneData": {
+            "title": "Ra khỏi châu Phi lần đầu",
+            "routes": [
+              {
+                "from": "Đông Phi",
+                "to": "Dmanisi, Georgia",
+                "year": "1,8 triệu năm trước"
+              },
+              {
+                "from": "Dmanisi, Georgia",
+                "to": "Đông Á",
+                "year": "1,7 triệu năm trước"
+              },
+              {
+                "from": "Ethiopia",
+                "to": "Nam Phi",
+                "year": "2 triệu năm trước"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ch3-s08",
+          "kind": "kenburns",
+          "imageQuery": "Dmanisi skulls Georgia museum",
+          "camera": "tilt-up",
+          "focus": [
+            0.5,
+            0.42
+          ],
+          "durationSec": 3,
+          "anchor": "Trong hố đó có mấy cái",
+          "caption": "Dmanisi · Georgia · 1,78–1,85 triệu năm"
+        },
+        {
+          "id": "ch3-s09",
+          "kind": "kenburns",
+          "imageQuery": "Wonderwerk Cave excavation interior",
+          "camera": "pan-right",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 2,
+          "anchor": "Lửa có từ đâu?"
+        },
+        {
+          "id": "ch3-s10",
+          "kind": "kenburns",
+          "imageQuery": "burned flint seeds Gesher Benot Ya'aqov",
+          "camera": "pan-left",
+          "focus": [
+            0.5,
+            0.55
+          ],
+          "durationSec": 20,
+          "anchor": "Bằng chứng nằm trong hang Wonderwerk,",
+          "caption": "Wonderwerk Cave 1,0–1,79 triệu năm · Gesher Benot Ya'aqov 790.000 năm"
+        },
+        {
+          "id": "ch3-s11",
+          "kind": "kenburns",
+          "imageQuery": "Homo erectus skull comparison teeth",
+          "camera": "push-in",
+          "focus": [
+            0.5,
+            0.45
+          ],
+          "durationSec": 6,
+          "anchor": "Răng hàm nhỏ dần, ruột ngắn"
+        },
+        {
+          "id": "ch3-s12",
+          "kind": "card",
+          "durationSec": 3,
+          "anchor": "Rồi ai đó để miếng thịt",
+          "cardTitle": "BẾP LỬA ĐẦU TIÊN",
+          "cardSub": "Nấu ăn đổi hình cơ thể"
+        },
+        {
+          "id": "ch3-s13",
+          "kind": "card",
+          "durationSec": 5,
+          "anchor": "Nhưng lửa không thuộc riêng một",
+          "cardTitle": "NGƯỜI ANH EM KHÁC LOÀI",
+          "cardSub": "400 – 40 nghìn năm trước"
+        }
+      ]
+    },
+    {
+      "id": "ch4",
+      "kind": "chapter",
+      "title": "NGƯỜI ANH EM KHÁC LOÀI",
+      "number": 4,
+      "era": "400 – 40 nghìn năm trước",
+      "location": "châu Âu · Tây Á · Xi-bia",
+      "narration": "Năm một nghìn tám trăm năm mươi sáu, ở một thung lũng nước Đức, công nhân đào được mấy cái xương. Họ gọi những người đó là Neanderthal, theo tên thung lũng. Hộp sọ của họ lớn hơn hộp sọ chúng ta, trung bình một nghìn bốn trăm sáu mươi đến một nghìn sáu trăm bốn mươi phân khối. Cơ thể chắc, ngắn, chịu lạnh. Họ sống ở châu Âu và Tây Á rất lâu. Họ đẽo đá theo cách riêng: mảnh mỏng, nhỏ, gọn. Họ chôn người chết. Trong một hang đá ở Tây Á, phấn hoa nằm quanh một bộ xương, và đến nay vẫn còn cãi nhau đó là hoa hay là gió. Xương móng của họ gần giống của chúng ta, nên có thể họ đã nói được. Năm hai nghìn mười, trong một hang bên Xi-bia, người ta nhặt được mảnh xương ngón tay. Mảnh xương bé xíu ấy giữ DNA của một nhóm người khác: Denisovan. Rồi người ta so gen, và thấy Neanderthal cùng Denisovan không hề biến mất. Họ để lại gen trong phần lớn người sống hôm nay, ngoài châu Phi khoảng một đến hai phần trăm, còn ở châu Đại Dương thì bốn đến sáu phần trăm, và bạn có thể mang một phần trong đó. Nhưng ở lại trong gen chưa phải là tất cả, và có một thứ chỉ nhánh của chúng ta làm được.",
+      "shots": [
+        {
+          "id": "ch4-s01",
+          "kind": "kenburns",
+          "imageQuery": "Neanderthal 1 skull Neander Valley 1856",
+          "camera": "push-in",
+          "focus": [
+            0.5,
+            0.42
+          ],
+          "durationSec": 6,
+          "anchor": "Năm một nghìn tám trăm năm",
+          "caption": "Neanderthal 1 · thung lũng Neander, Đức · 1856"
+        },
+        {
+          "id": "ch4-s02",
+          "kind": "kenburns",
+          "imageQuery": "Neanderthal skull La Chapelle-aux-Saints",
+          "camera": "slow-pan",
+          "focus": [
+            0.5,
+            0.42
+          ],
+          "durationSec": 4,
+          "anchor": "Họ gọi những người đó là"
+        },
+        {
+          "id": "ch4-s03",
+          "kind": "kenburns",
+          "imageQuery": "Neanderthal skull side view museum",
+          "camera": "pull-out",
+          "focus": [
+            0.5,
+            0.45
+          ],
+          "durationSec": 9,
+          "anchor": "Hộp sọ của họ lớn hơn",
+          "caption": "Não Neanderthal · 1.460–1.640 cm³ · người hiện đại ~1.330 cm³"
+        },
+        {
+          "id": "ch4-s04",
+          "kind": "kenburns",
+          "imageQuery": "Neanderthal reconstruction museum full body",
+          "camera": "tilt-up",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 5,
+          "anchor": "Cơ thể chắc, ngắn, chịu lạnh."
+        },
+        {
+          "id": "ch4-s05",
+          "kind": "kenburns",
+          "imageQuery": "Mousterian stone tools flint flakes",
+          "camera": "push-in",
+          "focus": [
+            0.5,
+            0.55
+          ],
+          "durationSec": 3,
+          "anchor": "Họ đẽo đá theo cách riêng:",
+          "caption": "Mousterian · 300.000 – 40.000 năm"
+        },
+        {
+          "id": "ch4-s06",
+          "kind": "kenburns",
+          "imageQuery": "Shanidar Cave excavation Neanderthal burial",
+          "camera": "pan-right",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 2,
+          "anchor": "Họ chôn người chết."
+        },
+        {
+          "id": "ch4-s07",
+          "kind": "kenburns",
+          "imageQuery": "Shanidar Cave interior Iraq",
+          "camera": "pan-left",
+          "focus": [
+            0.5,
+            0.55
+          ],
+          "durationSec": 9,
+          "anchor": "Trong một hang đá ở Tây",
+          "caption": "Shanidar Cave · I-rắc · chôn cất có phấn hoa"
+        },
+        {
+          "id": "ch4-s08",
+          "kind": "kenburns",
+          "imageQuery": "Neanderthal hyoid bone fossil",
+          "camera": "tilt-down",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 5,
+          "anchor": "Xương móng của họ gần giống"
+        },
+        {
+          "id": "ch4-s09",
+          "kind": "kenburns",
+          "imageQuery": "Denisova Cave Altai Siberia exterior",
+          "camera": "push-in",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 6,
+          "anchor": "Năm hai nghìn mười, trong một",
+          "caption": "Denisova Cave · Altai, Xi-bia"
+        },
+        {
+          "id": "ch4-s10",
+          "kind": "kenburns",
+          "imageQuery": "Denisovan finger bone phalanx fossil",
+          "camera": "slow-pan",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 4,
+          "anchor": "Mảnh xương bé xíu ấy giữ",
+          "caption": "Denisovan · mảnh xương ngón tay · nhận diện 2010"
+        },
+        {
+          "id": "ch4-s11",
+          "kind": "compare",
+          "imageQuery": "Neanderthal modern human skull comparison",
+          "camera": "push-in",
+          "focus": [
+            0.5,
+            0.45
+          ],
+          "durationSec": 5,
+          "anchor": "Rồi người ta so gen, và",
+          "sceneData": {
+            "left": {
+              "imageQuery": "Neanderthal skull side view",
+              "label": "Neanderthal",
+              "sub": "Sọ dài, chẩm vồng ra sau"
+            },
+            "right": {
+              "imageQuery": "modern human skull museum",
+              "label": "Người hiện đại",
+              "sub": "Sọ tròn, trán cao"
+            }
+          }
+        },
+        {
+          "id": "ch4-s12",
+          "kind": "timeline",
+          "durationSec": 13,
+          "anchor": "Họ để lại gen trong phần",
+          "sceneData": {
+            "title": "Ba nhánh người",
+            "markers": [
+              {
+                "label": "Neanderthal tách nhánh",
+                "year": "640 nghìn năm"
+              },
+              {
+                "label": "Người hiện đại sớm",
+                "year": "315 nghìn năm"
+              },
+              {
+                "label": "Denisovan",
+                "year": "200 nghìn năm"
+              },
+              {
+                "label": "Rời châu Phi",
+                "year": "70 nghìn năm"
+              },
+              {
+                "label": "Neanderthal biến mất",
+                "year": "40 nghìn năm"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ch4-s13",
+          "kind": "card",
+          "durationSec": 7,
+          "anchor": "Nhưng ở lại trong gen chưa",
+          "cardTitle": "TRÍ TƯỞNG TƯỢNG",
+          "cardSub": "315 – 35 nghìn năm trước"
+        }
+      ]
+    },
+    {
+      "id": "ch5",
+      "kind": "chapter",
+      "title": "TRÍ TƯỞNG TƯỢNG",
+      "number": 5,
+      "era": "315 – 35 nghìn năm trước",
+      "location": "Ma-rốc · Nam Phi · Sulawesi",
+      "narration": "Ba trăm mười lăm nghìn năm trước, ở Ma-rốc, có một cái sọ gần giống hộp sọ của bạn. Hai trăm ba mươi ba nghìn năm trước, ở Ethiopia, một cái sọ khác còn giống hơn. Hai cái sọ ấy gần như người hiện đại, nhưng chưa có gì cho thấy họ biết kể chuyện. Bảy mươi ba nghìn năm trước, ở Nam Phi, có người lấy viên đá đỏ, khắc lên chín đường. Đó là bức vẽ trừu tượng lâu đời nhất mà người ta biết. Trong cùng hang ấy, người ta tìm thấy những chuỗi vỏ sò nhỏ, loại vỏ mang từ xa tới. Xâu lại, rồi đeo lên người. Bốn mươi lăm nghìn năm trước, trên đảo Sulawesi, có người vẽ một con lợn lên vách. Ba mươi lăm nghìn năm trước, ở Pháp, sư tử, tê giác, ngựa hiện lên trên đá, bằng than. Muốn vẽ vậy phải có lửa, có bột màu, có chỗ đứng, và có người dạy người khác. Não của chúng ta không lớn hơn Neanderthal, nhưng chúng ta vẽ cái không có thật. Từ ba trăm nghìn năm trước tới ba mươi lăm nghìn năm trước, những dấu vết này nối lại thành một câu chuyện. Và khi đã kể được, người ta bắt đầu đi, tới những nơi không ai từng tới.",
+      "shots": [
+        {
+          "id": "ch5-s01",
+          "kind": "kenburns",
+          "imageQuery": "Jebel Irhoud skull Morocco",
+          "camera": "push-in",
+          "focus": [
+            0.5,
+            0.42
+          ],
+          "durationSec": 6,
+          "anchor": "Ba trăm mười lăm nghìn năm",
+          "caption": "Jebel Irhoud · Ma-rốc · 315.000 năm"
+        },
+        {
+          "id": "ch5-s02",
+          "kind": "kenburns",
+          "imageQuery": "Omo Kibish 1 skull fossil",
+          "camera": "slow-pan",
+          "focus": [
+            0.5,
+            0.45
+          ],
+          "durationSec": 5,
+          "anchor": "Hai trăm ba mươi ba nghìn",
+          "caption": "Omo Kibish 1 · Ethiopia · 233.000 năm"
+        },
+        {
+          "id": "ch5-s03",
+          "kind": "kenburns",
+          "imageQuery": "Omo Kibish skull reconstruction",
+          "camera": "pull-out",
+          "focus": [
+            0.5,
+            0.45
+          ],
+          "durationSec": 7,
+          "anchor": "Hai cái sọ ấy gần như"
+        },
+        {
+          "id": "ch5-s04",
+          "kind": "kenburns",
+          "imageQuery": "Blombos Cave ochre engraving",
+          "camera": "push-in",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 7,
+          "anchor": "Bảy mươi ba nghìn năm trước,",
+          "caption": "Blombos Cave · đá đỏ khắc · 73.000 năm"
+        },
+        {
+          "id": "ch5-s05",
+          "kind": "kenburns",
+          "imageQuery": "Blombos Cave ochre block close up",
+          "camera": "tilt-up",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 5,
+          "anchor": "Đó là bức vẽ trừu tượng"
+        },
+        {
+          "id": "ch5-s06",
+          "kind": "kenburns",
+          "imageQuery": "Blombos Cave shell beads Nassarius",
+          "camera": "pan-right",
+          "focus": [
+            0.5,
+            0.55
+          ],
+          "durationSec": 7,
+          "anchor": "Trong cùng hang ấy, người ta"
+        },
+        {
+          "id": "ch5-s07",
+          "kind": "kenburns",
+          "imageQuery": "shell beads prehistoric jewellery museum",
+          "camera": "slow-pan",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 2,
+          "anchor": "Xâu lại, rồi đeo lên người."
+        },
+        {
+          "id": "ch5-s08",
+          "kind": "kenburns",
+          "imageQuery": "Sulawesi cave painting warty pig Leang Tedongnge",
+          "camera": "pan-left",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 6,
+          "anchor": "Bốn mươi lăm nghìn năm trước,",
+          "caption": "Sulawesi · tranh hang · ≥45.500 năm"
+        },
+        {
+          "id": "ch5-s09",
+          "kind": "kenburns",
+          "imageQuery": "Chauvet Cave painting lions rhinoceros horse",
+          "camera": "push-in",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 7,
+          "anchor": "Ba mươi lăm nghìn năm trước,",
+          "caption": "Chauvet Cave · Pháp · 35.000 năm"
+        },
+        {
+          "id": "ch5-s10",
+          "kind": "kenburns",
+          "imageQuery": "Chauvet Cave paintings panel",
+          "camera": "pull-out",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 6,
+          "anchor": "Muốn vẽ vậy phải có lửa,"
+        },
+        {
+          "id": "ch5-s11",
+          "kind": "compare",
+          "imageQuery": "modern human skull vs Neanderthal comparison",
+          "camera": "push-in",
+          "focus": [
+            0.5,
+            0.45
+          ],
+          "durationSec": 6,
+          "anchor": "Não của chúng ta không lớn",
+          "sceneData": {
+            "left": {
+              "imageQuery": "Jebel Irhoud skull fossil",
+              "label": "Người hiện đại sớm",
+              "sub": "315.000 năm trước"
+            },
+            "right": {
+              "imageQuery": "modern human skull museum",
+              "label": "Bạn",
+              "sub": "Hộp sọ gần như giống hệt"
+            }
+          }
+        },
+        {
+          "id": "ch5-s12",
+          "kind": "timeline",
+          "durationSec": 8,
+          "anchor": "Từ ba trăm nghìn năm trước",
+          "sceneData": {
+            "title": "Não, tay, biểu tượng",
+            "markers": [
+              {
+                "label": "Sọ Ma-rốc",
+                "year": "315 nghìn năm"
+              },
+              {
+                "label": "Omo Kibish",
+                "year": "233 nghìn năm"
+              },
+              {
+                "label": "Khắc đá đỏ Blombos",
+                "year": "73 nghìn năm"
+              },
+              {
+                "label": "Lợn trên vách Sulawesi",
+                "year": "45 nghìn năm"
+              },
+              {
+                "label": "Hang Chauvet",
+                "year": "35 nghìn năm"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ch5-s13",
+          "kind": "card",
+          "durationSec": 6,
+          "anchor": "Và khi đã kể được, người",
+          "cardTitle": "ĐI KHẮP HÀNH TINH",
+          "cardSub": "70 – 4 nghìn năm trước"
+        }
+      ]
+    },
+    {
+      "id": "ch6",
+      "kind": "chapter",
+      "title": "ĐI KHẮP HÀNH TINH",
+      "number": 6,
+      "era": "70 – 4 nghìn năm trước",
+      "location": "châu Phi · châu Âu · châu Mỹ",
+      "narration": "Bảy mươi nghìn năm trước, một nhóm nhỏ rời châu Phi, chưa tới một nghìn người. Họ đi men theo bờ biển, về phía mặt trời mọc, chân trần, tay cầm giáo gỗ. Dấu vết họ để lại nằm dọc bờ Ấn Độ Dương. Sáu mươi lăm nghìn năm trước, đã có người ở Australia, và con số này vẫn còn tranh luận. Không có bản đồ, chỉ có bờ biển làm dấu. Đường đi chia nhiều nhánh, mỗi nhánh là một dòng gen khác nhau. Rồi châu Âu: bốn mươi lăm nghìn năm trước, người ta đã ở trong các hang đá nước Đức. Rồi tới châu Mỹ. Khoảng mười lăm nghìn năm trước, có người qua Beringia, cái eo đất từng nối Xi-bia với Alaska. Băng tan, nước dâng, con đường biến mất. Mười một nghìn năm trước, ở Lưỡi liềm Màu mỡ, người ta bắt đầu trồng cây lương thực, rồi ngồi lại một chỗ. Người ta chọn hạt giống và giữ lại con vật hiền. Lúa mì và lúa mạch. Voi ma mút còn sống tới bốn nghìn năm trước. Chúng ta không mạnh nhất, chúng ta chỉ là loài đi xa nhất. Đi xa rồi, chúng ta dừng lại, và khi dừng lại, mọi thứ bắt đầu nhanh hơn.",
+      "shots": [
+        {
+          "id": "ch6-s01",
+          "kind": "kenburns",
+          "imageQuery": "early human migration out of Africa route",
+          "camera": "push-in",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 6,
+          "anchor": "Bảy mươi nghìn năm trước, một",
+          "caption": "Ra khỏi châu Phi · 70.000 – 50.000 năm trước"
+        },
+        {
+          "id": "ch6-s02",
+          "kind": "kenburns",
+          "imageQuery": "prehistoric coastal migration route Asia",
+          "camera": "pan-right",
+          "focus": [
+            0.5,
+            0.55
+          ],
+          "durationSec": 10,
+          "anchor": "Họ đi men theo bờ biển,"
+        },
+        {
+          "id": "ch6-s03",
+          "kind": "kenburns",
+          "imageQuery": "Madjedbebe rock shelter Australia excavation",
+          "camera": "slow-pan",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 7,
+          "anchor": "Sáu mươi lăm nghìn năm trước,",
+          "caption": "Madjedbebe · Australia · 65.000 ± 6.000 năm"
+        },
+        {
+          "id": "ch6-s04",
+          "kind": "kenburns",
+          "imageQuery": "prehistoric coastline ancient landscape",
+          "camera": "tilt-down",
+          "focus": [
+            0.5,
+            0.55
+          ],
+          "durationSec": 3,
+          "anchor": "Không có bản đồ, chỉ có"
+        },
+        {
+          "id": "ch6-s05",
+          "kind": "map",
+          "imageQuery": "human migration map world routes",
+          "camera": "pull-out",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 4,
+          "anchor": "Đường đi chia nhiều nhánh, mỗi",
+          "sceneData": {
+            "title": "Đi khắp hành tinh",
+            "routes": [
+              {
+                "from": "Đông Phi",
+                "to": "Tây Á",
+                "year": "70 nghìn năm trước"
+              },
+              {
+                "from": "Tây Á",
+                "to": "Australia",
+                "year": "65 nghìn năm trước"
+              },
+              {
+                "from": "Tây Á",
+                "to": "châu Âu",
+                "year": "45 nghìn năm trước"
+              },
+              {
+                "from": "Beringia",
+                "to": "châu Mỹ",
+                "year": "15 nghìn năm trước"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ch6-s06",
+          "kind": "kenburns",
+          "imageQuery": "Aurignacian cave occupation Germany",
+          "camera": "push-in",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 6,
+          "anchor": "Rồi châu Âu: bốn mươi lăm"
+        },
+        {
+          "id": "ch6-s07",
+          "kind": "kenburns",
+          "imageQuery": "Beringia land bridge reconstruction",
+          "camera": "pan-left",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 2,
+          "anchor": "Rồi tới châu Mỹ.",
+          "caption": "Beringia · cầu đất nối Xi-bia – Alaska"
+        },
+        {
+          "id": "ch6-s08",
+          "kind": "kenburns",
+          "imageQuery": "Bering Strait ice age map",
+          "camera": "slow-pan",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 6,
+          "anchor": "Khoảng mười lăm nghìn năm trước,"
+        },
+        {
+          "id": "ch6-s09",
+          "kind": "kenburns",
+          "imageQuery": "Neolithic Fertile Crescent early farming",
+          "camera": "pan-right",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 3,
+          "anchor": "Băng tan, nước dâng, con đường",
+          "caption": "Nông nghiệp · Lưỡi liềm Màu mỡ · ~11.000 năm"
+        },
+        {
+          "id": "ch6-s10",
+          "kind": "kenburns",
+          "imageQuery": "Neolithic village reconstruction",
+          "camera": "tilt-up",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 13,
+          "anchor": "Mười một nghìn năm trước, ở"
+        },
+        {
+          "id": "ch6-s11",
+          "kind": "kenburns",
+          "imageQuery": "woolly mammoth Wrangel Island",
+          "camera": "push-in",
+          "focus": [
+            0.5,
+            0.45
+          ],
+          "durationSec": 3,
+          "anchor": "Voi ma mút còn sống tới",
+          "caption": "Voi ma mút lông dài · đảo Wrangel · ~4.000 năm"
+        },
+        {
+          "id": "ch6-s12",
+          "kind": "card",
+          "durationSec": 4,
+          "anchor": "Chúng ta không mạnh nhất, chúng",
+          "cardTitle": "LOÀI ĐI XA NHẤT",
+          "cardSub": "Không phải loài mạnh nhất"
+        },
+        {
+          "id": "ch6-s13",
+          "kind": "card",
+          "durationSec": 6,
+          "anchor": "Đi xa rồi, chúng ta dừng",
+          "cardTitle": "CHÚNG TA",
+          "cardSub": "11.500 năm trước – hôm nay"
+        }
+      ]
+    },
+    {
+      "id": "ch7",
+      "kind": "chapter",
+      "title": "CHÚNG TA",
+      "number": 7,
+      "era": "11.500 năm trước – hôm nay",
+      "location": "Lưỡi liềm Màu mỡ · Anatolia · toàn cầu",
+      "narration": "Mười một nghìn năm trước, người ta bắt đầu ở lại một chỗ. Chín nghìn năm trăm năm trước, ở Thổ Nhĩ Kỳ. Ở đó người ta sống gần hai nghìn năm. Nhà sát nhà, không có đường phố. Năm nghìn hai trăm năm trước, ở Lưỡng Hà, người ta bắt đầu ghi lên đất sét. Dấu đầu tiên là số: mấy giỏ lúa, mấy con cừu. Và chữ, lúc đầu, để đếm. Năm một nghìn bảy trăm sáu mươi, máy bắt đầu chạy. Từ một tỷ người lên tám tỷ, chỉ mất hai trăm mười tám năm. Trước đó, phải mất ba trăm nghìn năm để chạm một tỷ người. Tháng mười một năm hai nghìn không trăm hai mươi hai, dân số thế giới chạm tám tỷ. Bộ não của bạn bây giờ là một nghìn ba trăm ba mươi phân khối, còn của Neanderthal thì lớn hơn. Mười một nghìn năm, năm nghìn hai trăm, năm một nghìn bảy trăm sáu mươi, năm hai nghìn không trăm hai mươi hai. Mười hai nghìn năm cuối chỉ là không phẩy hai phần trăm của cả câu chuyện. Vậy mười nghìn năm nữa, hậu duệ của chúng ta sẽ nhìn lại chúng ta thế nào?",
+      "shots": [
+        {
+          "id": "ch7-s01",
+          "kind": "kenburns",
+          "imageQuery": "Neolithic settlement agriculture reconstruction",
+          "camera": "pan-right",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 3,
+          "anchor": "Mười một nghìn năm trước, người"
+        },
+        {
+          "id": "ch7-s02",
+          "kind": "kenburns",
+          "imageQuery": "Catalhoyuk reconstruction Neolithic town",
+          "camera": "push-in",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 6,
+          "anchor": "Chín nghìn năm trăm năm trước,",
+          "caption": "Çatalhöyük · Anatolia · 7.500–5.600 TCN"
+        },
+        {
+          "id": "ch7-s03",
+          "kind": "kenburns",
+          "imageQuery": "Catalhoyuk houses rooftops access reconstruction",
+          "camera": "tilt-down",
+          "focus": [
+            0.5,
+            0.55
+          ],
+          "durationSec": 2,
+          "anchor": "Nhà sát nhà, không có đường"
+        },
+        {
+          "id": "ch7-s04",
+          "kind": "kenburns",
+          "imageQuery": "Sumerian cuneiform tablet clay",
+          "camera": "slow-pan",
+          "focus": [
+            0.5,
+            0.55
+          ],
+          "durationSec": 6,
+          "anchor": "Năm nghìn hai trăm năm trước,",
+          "caption": "Chữ viết Lưỡng Hà · ~3.400–3.100 TCN"
+        },
+        {
+          "id": "ch7-s05",
+          "kind": "kenburns",
+          "imageQuery": "cuneiform accounting tokens Mesopotamia",
+          "camera": "push-in",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 6,
+          "anchor": "Dấu đầu tiên là số: mấy"
+        },
+        {
+          "id": "ch7-s06",
+          "kind": "kenburns",
+          "imageQuery": "Industrial Revolution textile mill 1760",
+          "camera": "pull-out",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 4,
+          "anchor": "Năm một nghìn bảy trăm sáu",
+          "caption": "Cách mạng công nghiệp · Anh · từ 1760"
+        },
+        {
+          "id": "ch7-s07",
+          "kind": "kenburns",
+          "imageQuery": "world population growth chart",
+          "camera": "slow-pan",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 9,
+          "anchor": "Từ một tỷ người lên tám"
+        },
+        {
+          "id": "ch7-s08",
+          "kind": "kenburns",
+          "imageQuery": "human brain modern anatomy model",
+          "camera": "push-in",
+          "focus": [
+            0.5,
+            0.45
+          ],
+          "durationSec": 6,
+          "anchor": "Tháng mười một năm hai nghìn",
+          "caption": "8 tỷ người · 15.11.2022 · não người hiện đại ~1.330 cm³"
+        },
+        {
+          "id": "ch7-s09",
+          "kind": "kenburns",
+          "imageQuery": "Neanderthal skull museum side",
+          "camera": "tilt-up",
+          "focus": [
+            0.5,
+            0.45
+          ],
+          "durationSec": 7,
+          "anchor": "Bộ não của bạn bây giờ"
+        },
+        {
+          "id": "ch7-s10",
+          "kind": "timeline",
+          "durationSec": 8,
+          "anchor": "Mười một nghìn năm, năm nghìn",
+          "sceneData": {
+            "title": "Mười hai nghìn năm",
+            "markers": [
+              {
+                "label": "Nông nghiệp",
+                "year": "11 nghìn năm"
+              },
+              {
+                "label": "Çatalhöyük",
+                "year": "9,5 nghìn năm"
+              },
+              {
+                "label": "Chữ viết",
+                "year": "5,2 nghìn năm"
+              },
+              {
+                "label": "Máy móc",
+                "year": "1760"
+              },
+              {
+                "label": "Tám tỷ người",
+                "year": "2022"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ch7-s11",
+          "kind": "card",
+          "durationSec": 5,
+          "anchor": "Mười hai nghìn năm cuối chỉ",
+          "cardTitle": "0,2 PHẦN TRĂM",
+          "cardSub": "12.000 / 7.000.000 năm"
+        },
+        {
+          "id": "ch7-s12",
+          "kind": "card",
+          "durationSec": 6,
+          "anchor": "Vậy mười nghìn năm nữa, hậu",
+          "cardTitle": "CÂU HỎI CÒN MỞ",
+          "cardSub": "Mười nghìn năm nữa"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "title": "Kết",
+      "era": "hôm nay",
+      "location": "",
+      "narration": "Quay lại cái sọ đầu tiên, bảy triệu năm, một vết nứt nhỏ ở đáy sọ. Tất cả bắt đầu từ một tư thế đứng, rồi tay, rồi lửa, rồi câu chuyện. Câu chuyện này vẫn đang được viết, và trang tiếp theo chưa có ai viết.",
+      "shots": [
+        {
+          "id": "outro-s01",
+          "kind": "kenburns",
+          "imageQuery": "Sahelanthropus tchadensis skull Toumai",
+          "camera": "push-in",
+          "focus": [
+            0.5,
+            0.42
+          ],
+          "durationSec": 6,
+          "anchor": "Quay lại cái sọ đầu tiên,",
+          "caption": "Sahelanthropus tchadensis · ~7 triệu năm"
+        },
+        {
+          "id": "outro-s02",
+          "kind": "kenburns",
+          "imageQuery": "modern human family documentary portrait",
+          "camera": "pull-out",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "durationSec": 5,
+          "anchor": "Tất cả bắt đầu từ một"
+        },
+        {
+          "id": "outro-s03",
+          "kind": "card",
+          "durationSec": 5,
+          "anchor": "Câu chuyện này vẫn đang được",
+          "cardTitle": "SOKINL AI",
+          "cardSub": "Từ vượn đến người"
+        }
+      ]
+    },
+    {
+      "id": "credits",
+      "kind": "credits",
+      "title": "Credit",
+      "era": "",
+      "location": "",
+      "narration": "",
+      "shots": [
+        {
+          "id": "credits-s01",
+          "kind": "card",
+          "durationSec": 16,
+          "cardTitle": "Nguồn hình ảnh và dữ kiện",
+          "cardSub": "Wikimedia Commons · Wikipedia"
+        },
+        {
+          "id": "credits-s02",
+          "kind": "card",
+          "durationSec": 16,
+          "cardTitle": "SoKinL AI",
+          "cardSub": "Làm video từ những gì bạn có"
+        }
+      ]
+    }
+  ]
+}

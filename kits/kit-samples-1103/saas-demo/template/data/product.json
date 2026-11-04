@@ -1,0 +1,35 @@
+{
+  "name": "SoKinL Studio",
+  "category": "SAAS DEMO",
+  "style": "studio-dark",
+  "tagline": "3 Bước Chọn Look Chuẩn",
+  "headline": "Chạy Thử Studio SoKinL",
+  "voice": false,
+  "music": "audio/music/raw-minimal.mp3",
+  "features": [
+    {
+      "id": "feat-1",
+      "title": "Bước 1: Chọn Kit",
+      "desc": "Mẫu SaaS Demo 9:16 chuyên nghiệp"
+    },
+    {
+      "id": "feat-2",
+      "title": "Bước 2: Chọn Look",
+      "desc": "Studio Dark tương phản cao cấp"
+    },
+    {
+      "id": "feat-3",
+      "title": "Bước 3: Xuất Bản",
+      "desc": "Chuẩn màu Rec.709 và -14 LUFS"
+    }
+  ],
+  "proof": {
+    "metric": "3 BƯỚC",
+    "label": "Tối Ưu Quy Trình",
+    "quote": "Xuất video dọc 9:16 chuẩn âm thanh & màu sắc chỉ với 3 thao tác."
+  },
+  "cta": {
+    "label": "Trải Nghiệm Ngay",
+    "url": "sokinl.ai"
+  }
+}

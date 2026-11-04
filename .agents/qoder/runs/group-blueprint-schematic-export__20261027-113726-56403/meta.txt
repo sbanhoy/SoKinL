@@ -1,0 +1,4 @@
+# run group-blueprint-schematic-export__20261027-113726-56403
+# task .agents/tasks/group-blueprint-schematic-export.md
+# model=ultimate effort=high max_turns=80 timeout=2700s risk=normal approved_by=lead start=2026-10-27T11:37:26+0700
+# cmd: qodercli -p <prompt trong prompt.md> -o json --permission-mode auto --max-turns 80 -m ultimate --reasoning-effort high --no-session-persistence

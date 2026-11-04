@@ -1,0 +1,8 @@
+#!/bin/sh
+# Wrapper for the Homebrew ffmpeg on this machine.
+# Homebrew's ffmpeg 8.1.1 links against libx265 ABI 216, but /opt/homebrew/opt/x265
+# now only ships 217 (x265 4.3), so the binary fails to start. PyAV's bundled
+# libx265.216.dylib is symlinked into scripts-local/tools/lib; expose it via
+# DYLD_LIBRARY_PATH so dyld can satisfy the reference.
+HERE=$(cd "$(dirname "$0")/.." && pwd)
+DYLD_LIBRARY_PATH="$HERE/lib${DYLD_LIBRARY_PATH:+:$DYLD_LIBRARY_PATH}" exec /opt/homebrew/bin/ffmpeg "$@"

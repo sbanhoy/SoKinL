@@ -1,0 +1,293 @@
+{
+  "topic": "Một video AI gồm những gì",
+  "root": {
+    "label": "Một video AI",
+    "tone": "ink"
+  },
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "type": "hook",
+      "rootAt": "vẽ",
+      "sticky": {
+        "lines": [
+          {
+            "text": "Một video AI",
+            "at": "video"
+          },
+          {
+            "text": "= sáu lớp việc",
+            "at": "sáu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s02-y-tuong",
+      "type": "branch",
+      "node": {
+        "label": "Ý tưởng",
+        "tone": "blue",
+        "side": "left",
+        "row": -1,
+        "icon": "lightbulb",
+        "at": "tưởng",
+        "sub": "ba giây đầu",
+        "subAt": "giây",
+        "note": "= câu chốt duy nhất",
+        "noteAt": "chốt"
+      },
+      "parts": [
+        {
+          "kind": "list",
+          "items": [
+            {
+              "text": "Câu hỏi",
+              "icon": "search",
+              "at": "hỏi"
+            },
+            {
+              "text": "Điều lạ",
+              "icon": "sparkles",
+              "at": "lạ"
+            },
+            {
+              "text": "Một câu chốt",
+              "icon": "target",
+              "at": "nhất"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s03-kich-ban",
+      "type": "branch",
+      "node": {
+        "label": "Kịch bản",
+        "tone": "teal",
+        "side": "right",
+        "row": -1,
+        "icon": "file-text",
+        "at": "kịch",
+        "sub": "bốn nhịp",
+        "subAt": "nhịp",
+        "note": "= mỗi nhịp một ý",
+        "noteAt": "ý"
+      },
+      "parts": [
+        {
+          "kind": "list",
+          "items": [
+            {
+              "text": "Mở",
+              "icon": "book-open",
+              "at": "mở"
+            },
+            {
+              "text": "Thân",
+              "icon": "list-checks",
+              "at": "thân"
+            },
+            {
+              "text": "Chốt",
+              "icon": "target",
+              "at": "chốt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s04-giong-doc",
+      "type": "branch",
+      "node": {
+        "label": "Giọng đọc",
+        "tone": "purple",
+        "side": "left",
+        "row": 0,
+        "icon": "mic",
+        "at": "giọng",
+        "sub": "một lần cho cả bài",
+        "subAt": "lần",
+        "note": "= giọng giữ người xem",
+        "noteAt": "giữ"
+      },
+      "parts": [
+        {
+          "kind": "list",
+          "items": [
+            {
+              "text": "Một lần thu",
+              "icon": "mic",
+              "at": "thu"
+            },
+            {
+              "text": "Tốc độ vừa",
+              "icon": "clock",
+              "at": "phải"
+            },
+            {
+              "text": "Nghỉ đúng chỗ",
+              "icon": "list-checks",
+              "at": "nghỉ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s05-nhac-nen",
+      "type": "branch",
+      "node": {
+        "label": "Nhạc nền",
+        "tone": "orange",
+        "side": "right",
+        "row": 0,
+        "icon": "repeat",
+        "at": "nhạc",
+        "sub": "dưới giọng vài dB",
+        "subAt": "dưới",
+        "note": "= nhịp thở của video",
+        "noteAt": "thở"
+      },
+      "parts": [
+        {
+          "kind": "list",
+          "items": [
+            {
+              "text": "Nền nhỏ",
+              "icon": "layers",
+              "at": "nhỏ"
+            },
+            {
+              "text": "Tiếng động",
+              "icon": "bell",
+              "at": "tiếng"
+            },
+            {
+              "text": "Giữ nhịp",
+              "icon": "clock",
+              "at": "nhịp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s06-hinh-anh",
+      "type": "branch",
+      "node": {
+        "label": "Hình ảnh",
+        "tone": "magenta",
+        "side": "left",
+        "row": 1,
+        "icon": "image",
+        "at": "hình",
+        "sub": "khung dọc 9:16",
+        "subAt": "khung",
+        "note": "= chuyển cảnh theo nhịp",
+        "noteAt": "chuyển"
+      },
+      "parts": [
+        {
+          "kind": "list",
+          "items": [
+            {
+              "text": "Khung dọc",
+              "icon": "smartphone",
+              "at": "dọc"
+            },
+            {
+              "text": "Vùng an toàn",
+              "icon": "scan-line",
+              "at": "vùng"
+            },
+            {
+              "text": "Chuyển cảnh",
+              "icon": "refresh-cw",
+              "at": "cảnh"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s07-kiem-tra",
+      "type": "branch",
+      "node": {
+        "label": "Kiểm tra",
+        "tone": "green",
+        "side": "right",
+        "row": 1,
+        "icon": "check",
+        "at": "kiểm",
+        "sub": "trước khi đăng",
+        "subAt": "đăng",
+        "note": "= lớp dễ bỏ qua nhất",
+        "noteAt": "này"
+      },
+      "parts": [
+        {
+          "kind": "list",
+          "items": [
+            {
+              "text": "Đúng khung",
+              "icon": "scan-line",
+              "at": "khung"
+            },
+            {
+              "text": "Đúng âm lượng",
+              "icon": "zap",
+              "at": "lượng"
+            },
+            {
+              "text": "Soát chữ",
+              "icon": "file-search",
+              "at": "chữ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s08-recap",
+      "type": "recap",
+      "sticky": {
+        "items": [
+          {
+            "text": "1. ý tưởng",
+            "at": "tưởng"
+          },
+          {
+            "text": "2. kịch bản",
+            "at": "kịch"
+          },
+          {
+            "text": "3. giọng đọc",
+            "at": "giọng"
+          },
+          {
+            "text": "4. nhạc nền",
+            "at": "nhạc"
+          },
+          {
+            "text": "5. hình",
+            "at": "hình"
+          },
+          {
+            "text": "6. kiểm tra",
+            "at": "kiểm"
+          }
+        ],
+        "closing": {
+          "lines": [
+            "Sáu lớp việc",
+            "một video."
+          ],
+          "at": "chốt"
+        }
+      }
+    }
+  ]
+}

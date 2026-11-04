@@ -1,0 +1,9 @@
+[
+  { "sfx": "sfx-stamp", "scene": "s01-stack", "word": "chọn", "vol": 0.6 },
+  { "sfx": "sfx-glitch", "scene": "s02-opt1", "at": 0, "offset": -0.05, "vol": 0.45 },
+  { "sfx": "sfx-tick", "scene": "s02-opt1", "at": 1.2, "vol": 0.25 },
+  { "sfx": "sfx-glitch", "scene": "s03-opt2", "at": 0, "offset": -0.05, "vol": 0.45 },
+  { "sfx": "sfx-tick", "scene": "s03-opt2", "at": 1.2, "vol": 0.25 },
+  { "sfx": "sfx-glitch", "scene": "s04-pick", "at": 0, "offset": -0.05, "vol": 0.45 },
+  { "sfx": "sfx-glitch", "scene": "s05-rule", "at": 0, "offset": -0.05, "vol": 0.45 }
+]

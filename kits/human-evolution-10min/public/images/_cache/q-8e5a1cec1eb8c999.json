@@ -1,0 +1,70 @@
+{
+ "query": "Orrorin tugenensis fossils",
+ "at": "2026-10-27T06:11:29.028Z",
+ "candidates": [
+  {
+   "title": "File:Orrorin tugenensis.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Orrorin_tugenensis.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Orrorin_tugenensis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Orrorin_tugenensis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbWidth": 1600,
+   "thumbHeight": 1600,
+   "width": 370,
+   "height": 370,
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "artist": "it:User:Lucius",
+   "credit": "it:wp ( original image page here )",
+   "_rank": 0
+  },
+  {
+   "title": "File:Em - Hominidae sp. - 6.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Em_-_Hominidae_sp._-_6.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/0/05/Em_-_Hominidae_sp._-_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Em_-_Hominidae_sp._-_6.jpg/1920px-Em_-_Hominidae_sp._-_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbWidth": 1600,
+   "thumbHeight": 2400,
+   "width": 3240,
+   "height": 4860,
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Emőke Dénes",
+   "credit": "kindly granted by the author",
+   "_rank": 1
+  },
+  {
+   "title": "File:Orrorin NMNH.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Orrorin_NMNH.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/0/04/Orrorin_NMNH.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/0/04/Orrorin_NMNH.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbWidth": 1600,
+   "thumbHeight": 4868,
+   "width": 852,
+   "height": 2592,
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Jonathan Chen",
+   "credit": "Own work",
+   "_rank": 2
+  },
+  {
+   "title": "File:Hominin phylogeny including early members of Homo.jpg",
+   "mime": "image/jpeg",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Hominin_phylogeny_including_early_members_of_Homo.jpg",
+   "original": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Hominin_phylogeny_including_early_members_of_Homo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Hominin_phylogeny_including_early_members_of_Homo.jpg/1920px-Hominin_phylogeny_including_early_members_of_Homo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbWidth": 1600,
+   "thumbHeight": 958,
+   "width": 3716,
+   "height": 2225,
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "artist": "Bioanthropologist1",
+   "credit": "Own work",
+   "_rank": 3
+  }
+ ]
+}

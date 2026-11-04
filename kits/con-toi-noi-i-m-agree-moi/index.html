@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!--
+  agentvid-motion-tech-brief composition: one news item / tool explained on ONE continuous dark stage (1080x1920, portrait-9x16-universal).
+  Wordmark top-left, a board of items in the middle (tree, stack, compare, bars, flow, stat, shot, quote, code, meme, title, outro),
+  one-line chunk caption near y 1335, empty bottom third. Do not write scenes here: describe them in data/storyboard.json.
+  build-timeline.mjs injects TIMING, BRAND and STORYBOARD. The look (tokens) is styles/night-teal.css.
+-->
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <title>Tech brief</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="styles/night-teal.css">
+    <link rel="stylesheet" href="tb-base.css">
+    <link rel="stylesheet" href="tb-scenes.css">
+  </head>
+  <body class="style-night-teal">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="60" data-width="1080" data-height="1920" data-style="night-teal" style="width: 1080px; height: 1920px">
+      <div id="stage-bg" class="layer"><div id="glow" data-layout-allow-overflow></div></div>
+      <div id="stage" class="layer"></div>
+      <div id="mascot" class="layer"></div>
+      <div id="hdr" class="layer"></div>
+      <div id="wordmark" data-brand="name">SoKinL AI</div>
+      <div id="captions" class="layer"></div>
+      <div id="fade" class="layer"></div>
+      <audio id="mix" src="assets/audio/mix.m4a" data-start="0" data-duration="60" data-track-index="10" data-volume="1"></audio>
+    </div>
+
+    <script>/*TIMING:BEGIN*/window.TIMING=null;/*TIMING:END*/</script>
+    <script>/*BRAND:BEGIN*/window.BRAND=null;/*BRAND:END*/</script>
+    <script>/*STORYBOARD:BEGIN*/window.STORYBOARD=null;/*STORYBOARD:END*/</script>
+    <script src="runtime/motion-runtime.js"></script>
+    <script src="runtime/brand-signature.js"></script>
+    <script src="runtime/scene-registry.js"></script>
+    <script src="scenes/tb-calc.js"></script>
+    <script src="scenes/tb-dom.js"></script>
+    <script src="scenes/tb-brand-logo.js"></script>
+    <script src="scenes/tb-captions.js"></script>
+    <script src="scenes/tb-scene-title-stat-outro.js"></script>
+    <script src="scenes/tb-scene-tree-stack.js"></script>
+    <script src="scenes/tb-scene-compare-bars.js"></script>
+    <script src="scenes/tb-scene-flow-code.js"></script>
+    <script src="scenes/tb-scene-media.js"></script>
+    <script src="scenes/tb-scene-segments.js"></script>
+    <script src="scenes/tb-mascot.js"></script>
+    <script src="scenes/tb-main.js"></script>
+    <script>
+      (() => {
+        document.documentElement.lang = window.TIMING.language || "vi";
+        const kit = MotionKit.create(window.TIMING);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = kit.tl; // explicit registration: hyperframes lint checks this file
+        TB.build(kit);
+      })();
+    </script>
+  </body>
+</html>

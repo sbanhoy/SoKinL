@@ -1,0 +1,14 @@
+{
+  "mode": "auto-draft",
+  "selected_kit": "option-compare",
+  "engine": "ollama-llm",
+  "editorial_core": {
+    "target_audience": "Người đi công tác và người dùng công nghệ bận rộn",
+    "pain_or_curiosity": "Mất thời gian chờ sạc và phải mang nhiều củ sạc cồng kềnh",
+    "core_message": "Sự tiện lợi và tốc độ của sạc GaN vượt xa giá trị ban đầu"
+  },
+  "selected_hook": "Nếu bạn hay đi công tác, đừng bỏ qua điều này.",
+  "word_rate_status": "passed (<= 12 words/scene, 2.5–3 wps)",
+  "text_overflow_status": "passed (<= 7 words, < 40 chars/scene)",
+  "note": "Bản nháp có giải thích khoa học từ LLM (ollama-llm), hook 3 góc, tách voiceover vs on_screen_text."
+}

@@ -1,0 +1,24 @@
+{
+  "format": "hypit.result-value@1",
+  "value": {
+    "end": {
+      "frame": 2580,
+      "id": "main-timeline.full-window.end",
+      "subjectId": "main-timeline.full-window",
+      "timelineId": "main-timeline"
+    },
+    "id": "main-timeline.full-window",
+    "span": {
+      "endFrameExclusive": 2580,
+      "startFrame": 0
+    },
+    "start": {
+      "frame": 0,
+      "id": "main-timeline.full-window.start",
+      "subjectId": "main-timeline.full-window",
+      "timelineId": "main-timeline"
+    },
+    "subjectId": "main-timeline.full-window"
+  },
+  "resources": []
+}

@@ -86,5 +86,5 @@ path.ghost { fill: none; stroke: var(--ghost); stroke-linecap: round; }
 .nlabel > span, .tx > span, .cap > span, .sticky .sl > span { position: relative; z-index: 4; }
 
 /* recap: 8 dòng trên khổ dọc, hạ cỡ để danh sách không che sơ đồ bên dưới */
-.sticky.list .sl { font-size: 40px; }
+.sticky.list .sl { font-size: 36px; }
 .sticky.list { max-width: 1000px; padding-left: 34px; padding-right: 34px; }

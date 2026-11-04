@@ -1,6 +1,6 @@
 {
-  "updated": "2026-11-04T13:10+07:00",
-  "verdict": "Đã sửa lại 04/11 13:10 — v2-cauke cho cả hai, QC pass. Còn nợ bố cục engine (xem docs/TONG-HOP §Lượt 16).",
+  "updated": "2026-11-04T13:40+07:00",
+  "verdict": "Đã sửa 04/11 13:40 — v2-cauke (big-canvas) + v2-cauke (explainer), QC pass. Còn 1 lỗi mỹ thuật: cảnh nhánh còn khoảng trống nửa dưới.",
   "items": [
     {
       "kit": "big-canvas",
@@ -16,7 +16,7 @@
       "log": "docs/verify/2026-11-04-f7-quality-debt/bc-render.log",
       "redo_file": "out/big-canvas/big-canvas.v2-cauke.mp4",
       "done_at": "2026-11-04 13:10",
-      "note": "Kịch bản viết lại thành câu kể (31 câu), voice đọc câu, drift 5% ở tầng composition, không hậu kỳ grain; QC pass 9/9."
+      "note": "Kịch bản câu kể 31 câu; bố cục: phóng tối đa 1,22x cho nhóm ít nội dung, recap tách nửa trên (sơ đồ) / nửa dưới (danh sách 36px) nên không còn che; drift nhịp 14s ở tầng composition, không hậu kỳ. QC PASS 9/9."
     },
     {
       "kit": "explainer",

@@ -13,10 +13,10 @@
     <link rel="stylesheet" href="fonts.css">
     <link rel="stylesheet" href="theme.css">
   <style id="qd-drift">
-/* Trôi chậm cả khung trong suốt video: mắt không rời khung khi cảnh đã vẽ xong.
-   Đặt ở tầng composition (không phải hậu kỳ ffmpeg), 5% trong 78s. */
-#root { animation: qdDrift 78s linear forwards; transform-origin: 50% 50%; will-change: transform; }
-@keyframes qdDrift { from { transform: scale(1); } to { transform: scale(1.05); } }
+/* Trôi khung: nhịp 14s scale 1 → 1,03 → 1 để không có cửa sổ 3s nào đứng hình.
+   Đặt ở tầng composition, không hậu kỳ ffmpeg. */
+#root { animation: qdDrift 14s ease-in-out infinite; transform-origin: 50% 50%; will-change: transform; }
+@keyframes qdDrift { 0% { transform: scale(1); } 50% { transform: scale(1.03); } 100% { transform: scale(1); } }
 </style>
 </head>
   <body>

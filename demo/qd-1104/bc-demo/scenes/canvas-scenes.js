@@ -69,6 +69,8 @@
           rig.camKey({ t: content.at(-1).t + 0.6, d: 1.0, cx: fr.cx, cy: low, s: 1, ease: "power2.inOut" });
         }
       }
+      const holdUp = Math.max(P.stat.lastEnd + 0.2, c.start + 3);
+      if (c.end - holdUp > 1.2) rig.camKey({ t: holdUp, d: Math.max(1.2, c.end - holdUp), cx: fr.cx, cy: low, s: 1.025, ease: "linear" });
       return;
     }
     // too tall for the box, below the hub: start with the node near the top of the box and drift down as parts reach its bottom
@@ -81,20 +83,24 @@
         rig.camKey({ t: d.t + 0.8, d: 1.0, cx: fr.cx, cy, s: 1, ease: "power2.inOut" });
       }
     }
+    const holdDn = Math.max(P.stat.lastEnd + 0.2, c.start + 3);
+    if (c.end - holdDn > 1.2) rig.camKey({ t: holdDn, d: Math.max(1.2, c.end - holdDn), cx: fr.cx, cy, s: 1.025, ease: "linear" });
   });
 
   MotionKit.registerScene("recap", (el, spec, c) => {
     const { P, L, rig, kit } = st();
     // the whole map inside the safe box: centre of the box = (VIS.top + VIS.bottom) / 2
-    const b = L.bounds, fit = Math.min(1000 / (b.maxX - b.minX), (VIS.bottom - VIS.top) / (b.maxY - b.minY));
-    const mid = (VIS.top + VIS.bottom) / 2 - rig.SCREEN.cy;
+    // Sơ đồ chỉ chiếm nửa trên: danh sách kết luận nằm nửa dưới, không đè lên nhánh cuối.
+    const bandTop = VIS.top, bandBottom = 1090, bandMid = (bandTop + bandBottom) / 2;
+    const b = L.bounds, fit = Math.min(1000 / (b.maxX - b.minX), (bandBottom - bandTop) / (b.maxY - b.minY));
+    const mid = bandMid - rig.SCREEN.cy;
     rig.camKey({ t: c.start + 2.4, d: 2.4, cx: (b.minX + b.maxX) / 2, cy: (b.minY + b.maxY) / 2 - mid / fit, s: fit, ease: "power2.inOut" });
     const sk = spec.sticky || {};
     const items = (sk.items || []).map((i) => (typeof i === "string" ? { text: i } : i));
     let listEnd = c.start;
     let note = null;
     if (items.length) {
-      note = sticky(P, kit.tl, { lines: items.map((i) => i.text), cls: "list", align: "l", head: sk.head, rot: -2, t: c.start + 2.6 });
+      note = sticky(P, kit.tl, { lines: items.map((i) => i.text), cls: "list", align: "l", head: sk.head, rot: -2, y: 1150, t: c.start + 2.6 });
       note.spans.forEach((sp, i) => P.writeScreen(sp, Math.max(note.ready, c.at(items[i].at, c.start + 3.4 + i * 1.2))));
       listEnd = P.stat.lastEnd;
     }

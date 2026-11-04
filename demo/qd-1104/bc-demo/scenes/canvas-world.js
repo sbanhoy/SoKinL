@@ -170,7 +170,8 @@
     const withHub = { y: [Math.min(g[0], hub[0]), Math.max(g[1], hub[1])], x: [Math.min(gx[0], hubX[0]), Math.max(gx[1], hubX[1])] };
     for (const c of [withHub, { y: g, x: gx }]) {
       if (c === withHub && c.y[0] === g[0] && c.y[1] === g[1]) continue;       // the hub adds nothing vertically: same as the group alone
-      const s = Math.min(1, (boxH - 2 * padY) / (c.y[1] - c.y[0]), (W - 2 * padX) / (c.x[1] - c.x[0]));
+      // Cho phép phóng vào tối đa 1,22x: nhóm ít nội dung không còn lơ lửng giữa khung dọc.
+      const s = Math.min(1.22, (boxH - 2 * padY) / (c.y[1] - c.y[0]), (W - 2 * padX) / (c.x[1] - c.x[0]));
       if (s < MIN_S) continue;
       return { mode: "fit", s, cx: (c.x[0] + c.x[1]) / 2, cy: (c.y[0] + c.y[1]) / 2 - (mid - screenCy) / s, box: c.y, withHub: c === withHub };
     }

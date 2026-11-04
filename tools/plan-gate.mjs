@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // plan-gate.mjs — cổng quy trình cho plan đang mở (AGENTS.md §13.1).
 //
-// Chỉ chấm plan ĐANG MỞ: sửa trong 24h, hoặc có file <plan>.progress.md cùng tên.
-// Plan đã đóng (có dòng "> Đóng:" ở đầu, hoặc cũ hơn 24h và không có progress) thì bỏ qua.
+// Chỉ chấm plan ĐANG MỞ: mọi plan chưa có dòng "> Đóng:" đều là đang mở, bất kể cũ bao lâu.
+// (Trước 04/11: plan ngâm quá 24h mà không có .progress.md thì tự "chìm" và được coi là đã đóng
+//  → cổng bỏ qua đúng những plan vi phạm nặng nhất. Đã bỏ điều kiện thời gian.)
 // Plan đang mở phải: không còn ô "- [ ]" và phải có .progress.md.
 //
 // Dùng: node tools/plan-gate.mjs [--all] [--json]
@@ -31,7 +32,7 @@ for (const f of files) {
   const closedMark = /^>\s*Đóng:/m.test(src);
   const hasProgress = fs.existsSync(path.join(DIR, f.replace(/\.md$/, ".progress.md")));
   const fresh = Date.now() - fs.statSync(p).mtimeMs < DAY;
-  const open = !closedMark && (fresh || hasProgress);
+  const open = !closedMark;
   const unchecked = (src.match(/^\s*-\s+\[ \]/gm) || []).length;
   const checked = (src.match(/^\s*-\s+\[x\]/gim) || []).length;
   const problems = [];
@@ -54,7 +55,7 @@ if (asJson) {
   console.log("-".repeat(104));
   for (const r of judged) {
     const state = r.problems.length ? "FAIL" : r.open ? "đang mở" : "đã đóng";
-    const note = r.problems.length ? r.problems.join(" · ") : r.open ? "ok" : r.closedMark ? "đánh dấu đóng" : "cũ >24h, không progress";
+    const note = r.problems.length ? r.problems.join(" · ") : r.open ? "ok" : "đánh dấu đóng";
     console.log(r.file.padEnd(52) + state.padEnd(12) + `${r.unchecked} / ${r.checked}`.padEnd(14) + note);
   }
   console.log("-".repeat(104));

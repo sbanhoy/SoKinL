@@ -533,3 +533,21 @@ Bảng tiến độ sống: `node tools/f7-progress.mjs --write` → `docs/F7-TR
 - Lý do kỹ thuật đáng nhớ: explainer qua `noFrozenFrames` bằng **hack ffmpeg** (push-in 6% + `noise=alls=2`);
   big-canvas còn **1 cảnh báo `text_occluded`** ở 13,89–19,44s và voice một take đều nhịp.
 - Tracker in thêm mục "Nợ chất lượng": `node tools/f7-progress.mjs --write` → `docs/F7-TRACKER.md`.
+
+---
+
+### Lượt 15: DSH xử lý 5 lỗi E-NEW (11:35–11:45 ngày 04/11/2026)
+
+Anh Long: "Làm toàn bộ đi em". Đã sửa 5 việc còn sống trong bảng E-NEW, verify bằng lệnh thật.
+
+| Mã | Đã sửa gì | Bằng chứng |
+|---|---|---|
+| E-NEW-6 | `tools/studio-health.sh`: thêm `export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"`; state đổi sang file phẳng `health-alert.state` (`KEY=epoch`, đọc/ghi bằng awk nên **không phụ thuộc node**); backup_stale cooldown 24h; bỏ số giả `999` | `launchctl kickstart com.sokinl.health` → `health.log` rỗng (trước: 840 dòng `node: command not found`), không bắn tin. Thử marker 72h: bắn đúng 1 tin `cách đây 72h`, kickstart lần 2 **không bắn lại** |
+| E-NEW-6b | `tools/backup-to-drive.sh`: ghi mốc `.agents/state/last-backup.epoch` sau mỗi lần đẩy thành công. Lý do: launchd chỉ thấy thư mục gốc CloudStorage, **không liệt kê được** `My Drive/SoKinL-backup/` (đã đo bằng debug), nên health không thể tự đo tuổi backup từ Drive | Cùng lần kickstart trên: health đọc mốc 8h, không cảnh báo sai "chưa có backup" |
+| E-NEW-1 | `company-context.mjs` + `rm-bridge.mjs`: fallback `process.cwd()` chỉ chạy khi **không** truyền `dataDir` | `node --test test/` trong `sokinl-house`: **155/155 pass** (trước: 1 fail `readRmSnapshot`) |
+| E-NEW-2 | `tools/plan-gate.mjs`: `open = !closedMark` — bỏ điều kiện `fresh \|\| hasProgress`, plan không có `> Đóng:` là mở vĩnh viễn | `node tools/plan-gate.mjs` → PASS, 11 plan đã đóng (không phát sinh fail giả) |
+| E-NEW-7 | `telegram.mjs`: bỏ đoán trạng thái từ file `pid`; chỉ kết luận fail khi run **im 120s** (`RUN_GRACE_MS`) mà không có `RESULT.json`; khoá chống trùng đổi từ `runId:status` sang **`runId`**, `seedExistingRuns` cũng seed theo `runId` | Restart `com.sokinl.house`: không bắn lại 107 run cũ (tg-sent.log đứng ở 995) |
+| E-NEW-8 | `telegram.mjs formatReport`: ẩn `Phòng:` / `Người nhận:` khi là `—`; chỉ in khối QC khi thực có dữ liệu QC; summary lấy thêm `note`/`error`/`reason` từ `RESULT.json` | Gọi trực tiếp `formatReport` với run CLI thật: tin còn 4 dòng, hiện đúng `Your AI credits balance is too low to continue.` thay vì `Tiến trình worker dừng bất thường` |
+
+Còn nguyên: **E-NEW-5** (publish `vay.kimminso.com`) — chờ anh duyệt deploy.
+Ghi chú: E-NEW-7/8 verify bằng code path + gọi hàm trực tiếp, chưa có run thật nào fail sau khi sửa để chứng kiến end-to-end.

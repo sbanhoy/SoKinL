@@ -75,6 +75,11 @@ fi
 echo "✓ đã đẩy: $OUT"
 echo "  $SZ · $N file · sha256 ${SHA:0:16}… khớp"
 
+# Mốc cho studio-health.sh: launchd không liệt kê được nội dung CloudStorage nên health
+# không tự đo được tuổi bản backup trên Drive. Ghi epoch sau mỗi lần đẩy thành công.
+mkdir -p "$ROOT/.agents/state" 2>/dev/null || true
+date +%s > "$ROOT/.agents/state/last-backup.epoch" 2>/dev/null || true
+
 if [ "$PRUNE" = 1 ]; then
   n=0
   while IFS= read -r old; do

@@ -6,13 +6,19 @@
 #   bash tools/studio-health.sh --json     # in JSON (cho bot/agent khác đọc)
 #
 # Ngưỡng đổi bằng env: STUDIO_QUEUE_MAX=10 STUDIO_DISK_MIN_GB=15 STUDIO_RAM_MIN_MB=1500
-# Chống spam: mỗi loại cảnh báo im 30 phút sau khi bắn (state: .agents/state/health-alert.json).
+# Chống spam: mỗi loại cảnh báo im 30 phút sau khi bắn, riêng backup_stale im 24h.
+# State: .agents/state/health-alert.state (file phẳng KEY=epoch, không cần node để đọc/ghi).
 set -uo pipefail
+
+# launchd chỉ có PATH=/usr/bin:/bin:/usr/sbin:/sbin nên không thấy node của Homebrew.
+# Thiếu dòng này thì mọi thứ dùng node (đọc state, parse queue) chết lặng và cooldown
+# về 0 → bắn Telegram mỗi 5 phút (sự cố 999h ngày 04/11/2026).
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 
 SELF="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 ROOT="$(cd "$SELF/.." && pwd -P)"
 STATE_DIR="$ROOT/.agents/state"
-STATE="$STATE_DIR/health-alert.json"
+STATE="$STATE_DIR/health-alert.state"
 URL="${STUDIO_URL:-http://127.0.0.1:4317}"
 QUEUE_MAX="${STUDIO_QUEUE_MAX:-10}"
 DISK_MIN_GB="${STUDIO_DISK_MIN_GB:-15}"
@@ -54,13 +60,23 @@ ram_mb=$(vm_stat | awk '
 
 # Bản backup Drive gần nhất (backup không được canh thì không phải backup)
 DRIVE="$(ls -d "$HOME"/Library/CloudStorage/GoogleDrive-*/ 2>/dev/null | head -1)"
-backup_h=999
+backup_h=""   # rỗng = chưa có bản backup nào trên Drive; không bịa số 999
 if [ -n "$DRIVE" ]; then
   latest_bk=$(ls -t "$DRIVE""My Drive"/SoKinL-backup/studio-*.tgz 2>/dev/null | head -1)
   if [ -n "$latest_bk" ]; then
     backup_h=$(( ( now - $(stat -f %m "$latest_bk") ) / 3600 ))
   fi
 fi
+# launchd KHÔNG liệt kê được nội dung CloudStorage (chỉ thấy thư mục gốc), nên khi chạy qua
+# launchd `latest_bk` luôn rỗng. Đọc mốc do backup-to-drive.sh ghi sau mỗi lần đẩy thành công.
+BACKUP_MARK="$STATE_DIR/last-backup.epoch"
+if [ -z "$backup_h" ] && [ -f "$BACKUP_MARK" ]; then
+  ep=$(tr -dc '0-9' < "$BACKUP_MARK" 2>/dev/null)
+  [ -n "$ep" ] && backup_h=$(( ( now - ep ) / 3600 ))
+fi
+# Phân biệt "chưa từng có backup" với "có Drive nhưng không đọc được" — đừng báo sai.
+backup_unreadable=0
+if [ -z "$backup_h" ] && [ -n "$DRIVE" ]; then backup_unreadable=1; fi
 
 # --- quyết định -----------------------------------------------------------
 alerts=()
@@ -68,23 +84,38 @@ alerts=()
 [ "${disk_gb:-99}" -lt "$DISK_MIN_GB" ] 2>/dev/null && alerts+=("disk_low|Đĩa còn ${disk_gb} GB (ngưỡng ${DISK_MIN_GB} GB) — chạy: bash tools/disk-top.sh")
 [ "${ram_mb:-9999}" -lt "$RAM_MIN_MB" ] 2>/dev/null && alerts+=("ram_low|RAM còn ${ram_mb} MB (ngưỡng ${RAM_MIN_MB} MB) — job render có thể phải chờ")
 [ "$queue_total" -gt "$QUEUE_MAX" ] 2>/dev/null && alerts+=("queue_long|${queue_total} job đang xếp hàng (ngưỡng ${QUEUE_MAX}) — $q_run đang chạy")
-if [ "$backup_h" -gt 48 ] 2>/dev/null; then
+if [ "$backup_unreadable" = "1" ]; then
+  alerts+=("backup_stale|Không đọc được bản backup Drive (launchd không liệt kê CloudStorage) — kiểm tra tay: ls ~/Library/CloudStorage/GoogleDrive-*/\"My Drive\"/SoKinL-backup/")
+elif [ -z "$backup_h" ]; then
+  alerts+=("backup_stale|Chưa có bản backup Drive nào — chạy: bash tools/backup-to-drive.sh --apply")
+elif [ "$backup_h" -gt 48 ] 2>/dev/null; then
   alerts+=("backup_stale|Bản backup Drive gần nhất cách đây ${backup_h}h — chạy: bash tools/backup-to-drive.sh --apply")
 fi
 
 # --- chống spam + gửi -----------------------------------------------------
+# State là file phẳng "KEY=epoch", đọc/ghi bằng awk. Không phụ thuộc node → launchd
+# thiếu PATH cũng không thể làm cooldown chết như sự cố 04/11.
+COOLDOWN_BACKUP_MIN="${STUDIO_BACKUP_ALERT_COOLDOWN_MIN:-1440}"
+last_for() {
+  [ -f "$STATE" ] || { echo 0; return; }
+  awk -F= -v k="$1" '$1==k{print $2; f=1} END{if(!f) print 0}' "$STATE" 2>/dev/null
+}
+set_for() {
+  local k="$1" t="$2"
+  { [ -f "$STATE" ] && awk -F= -v k="$k" '$1!=k' "$STATE"; printf '%s=%s\n' "$k" "$t"; } > "$STATE.tmp" && mv "$STATE.tmp" "$STATE"
+}
 sent=()
 if [ ${#alerts[@]} -gt 0 ]; then
-  prev=$(cat "$STATE" 2>/dev/null || echo '{}')
   for item in "${alerts[@]}"; do
     key="${item%%|*}"; msg="${item#*|}"
-    last=$(printf '%s' "$prev" | node -e "let d='';process.stdin.on('data',c=>d+=c).on('end',()=>{try{console.log(JSON.parse(d)['$key']||0)}catch{console.log(0)}})" 2>/dev/null || echo 0)
-    if [ $(( now - last )) -ge $(( COOLDOWN_MIN * 60 )) ]; then
+    cd_min="$COOLDOWN_MIN"
+    [ "$key" = "backup_stale" ] && cd_min="$COOLDOWN_BACKUP_MIN"
+    last=$(last_for "$key")
+    if [ $(( now - ${last:-0} )) -ge $(( cd_min * 60 )) ]; then
       bash "$ROOT/tools/tg.sh" notify "⚠️ Studio · $msg" >/dev/null 2>&1 && sent+=("$key")
-      prev=$(printf '%s' "$prev" | KEY="$key" NOW="$now" node -e "let d='';process.stdin.on('data',c=>d+=c).on('end',()=>{try{const o=JSON.parse(d);o[process.env.KEY]=Number(process.env.NOW);console.log(JSON.stringify(o))}catch{console.log(JSON.stringify({[process.env.KEY]:Number(process.env.NOW)}))}})")
+      set_for "$key" "$now"
     fi
   done
-  printf '%s' "$prev" > "$STATE"
 fi
 
 # --- in -------------------------------------------------------------------

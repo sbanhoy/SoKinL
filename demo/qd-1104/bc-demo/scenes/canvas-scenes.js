@@ -44,14 +44,33 @@
   MotionKit.registerScene("branch", (el, spec, c) => {
     const { P, L, rig, curveSet } = st();
     const info = L.nodes[spec.id];
+    // A scene that overran its window used to leave the pen busy, so every later scene queued behind the backlog and its
+    // group was still half-drawn when the camera arrived. Each scene starts with a free pen.
+    P.freePen();
     const r = CWORLD.buildNode(P, L, curveSet, spec, c);
     if (P.stat.lastEnd > c.end - 0.6) // the last words must be readable before the camera moves on
       console.warn(`[canvas] ${spec.id}: the pen finishes ${(P.stat.lastEnd - c.end).toFixed(1)} s from the scene end (needs <= -0.6): anchor the last items on earlier words or cut parts`);
     const arrive = Math.max(c.start + 1.0, Math.min(r.nodeT + 0.3, c.start + 2.4));
     const fr = CWORLD.framing(info, VIS, rig.SCREEN.cy, { hubRx: CWORLD.hubRx(st().board) });
     if (fr.mode === "fit") {
-      // the whole cluster sits centred in the safe box with equal margins: one move, no drift (a slight zoom-out when it is a little too big)
-      rig.camKey({ t: arrive, d: Math.min(2.0, arrive - c.start), cx: fr.cx, cy: fr.cy, s: fr.s });
+      // The whole cluster fits the box, but its parts are written top to bottom: hold the closer shot on what is already
+      // on the paper, then pull back step by step to the whole cluster. Without it the first seconds of the scene are a
+      // ring on empty paper (a 9:16 frame with the lower two thirds blank).
+      const view = { hubRx: CWORLD.hubRx(st().board), padX: 40 };
+      const content = r.drops.filter((d) => d.kind !== "nodeSub");
+      const band = (bottom, cap) => CWORLD.frameBand(info, VIS, rig.SCREEN.cy, view, info.top - 36, Math.min(bottom + 24, info.top + info.H), cap);
+      // first shot: the ring plus the part being written (the paper under them is what the eye should follow), then the
+      // camera pulls back to the whole cluster once the last part lands. Two moves, not a stop per part: the pen is the
+      // only thing moving inside a shot.
+      const first = content[0] || { bottom: info.top + info.H };
+      const f0 = band(first.bottom, 1.55) || fr;
+      rig.camKey({ t: arrive, d: Math.min(2.0, arrive - c.start), cx: f0.cx, cy: f0.cy, s: f0.s, ease: "power2.inOut" });
+      const last = content.at(-1);
+      const widen = content.length > 1 ? band(content.at(-2).bottom, 1.35) : null;
+      if (widen) rig.camKey({ t: Math.min(content.at(-2).t + 0.6, c.end - 1.8), d: 1.0, cx: widen.cx, cy: widen.cy, s: widen.s, ease: "power2.inOut" });
+      // the last part lands, the camera shows the whole cluster (the shot the scene used to hold from the start)
+      const finalT = Math.min(Math.max((last?.t ?? arrive) + 0.5, arrive + 1.2), c.end - 1.3);
+      rig.camKey({ t: finalT, d: 1.0, cx: fr.cx, cy: fr.cy, s: fr.s, ease: "power2.inOut" });
       // Vẽ xong mà máy quay đứng im thì mắt rời khung. Trôi chậm 2% tới hết cảnh (thiết kế, không phải hậu kỳ).
       const hold = Math.max(P.stat.lastEnd + 0.2, c.start + 2.6);
       if (c.end - hold > 1.2) rig.camKey({ t: hold, d: Math.max(1.2, c.end - hold), cx: fr.cx, cy: fr.cy, s: fr.s * 1.02, ease: "linear" });

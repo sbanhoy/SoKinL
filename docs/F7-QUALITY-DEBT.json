@@ -1,38 +1,38 @@
 {
-  "updated": "2026-11-04T13:40+07:00",
-  "verdict": "Đã sửa 04/11 13:40 — v2-cauke (big-canvas) + v2-cauke (explainer), QC pass. Còn 1 lỗi mỹ thuật: cảnh nhánh còn khoảng trống nửa dưới.",
-  "items": [
-    {
-      "kit": "big-canvas",
-      "file": "out/big-canvas/big-canvas.v1-sample.mp4",
-      "qc": "pass",
-      "quality": "done",
-      "reasons": [
-        "còn cảnh báo text_occluded \"Kênh bán\" (chữ bị ảnh pen-art che) ở 13,89-19,44s",
-        "voice VieNeu một take, nhịp đều, ít nhấn",
-        "nhạc bed synth đều, không có drop thật"
-      ],
-      "task": ".agents/tasks/f7-redo-big-canvas.md",
-      "log": "docs/verify/2026-11-04-f7-quality-debt/bc-render.log",
-      "redo_file": "out/big-canvas/big-canvas.v2-cauke.mp4",
-      "done_at": "2026-11-04 13:10",
-      "note": "Kịch bản câu kể 31 câu; bố cục: phóng tối đa 1,22x cho nhóm ít nội dung, recap tách nửa trên (sơ đồ) / nửa dưới (danh sách 36px) nên không còn che; drift nhịp 14s ở tầng composition, không hậu kỳ. QC PASS 9/9."
-    },
-    {
-      "kit": "explainer",
-      "file": "out/explainer/explainer.v1-sample.mp4",
-      "qc": "pass",
-      "quality": "done",
-      "reasons": [
-        "push-in 6% + grain nhẹ là hack để qua noFrozenFrames, không phải thiết kế",
-        "nhịp cảnh tĩnh (nhiều đoạn giữ ≥2s) chưa sửa ở nguồn",
-        "music-only, không voice/caption"
-      ],
-      "task": ".agents/tasks/f7-redo-explainer.md",
-      "log": "docs/verify/2026-11-04-f7-quality-debt/explainer.ffprobe.json",
-      "redo_file": "out/explainer/explainer.v2-cauke.mp4",
-      "done_at": "2026-11-04 13:10",
-      "note": "Bỏ cảnh lý thuyết, còn 6 cảnh, grain 0,22 → 0,05, drift 5% ở tầng composition, loudnorm -14, QC pass 9/9. Chưa có voice (kit music-only)."
-    }
-  ]
+ "updated": "2026-11-04T15:52+07:00",
+ "verdict": "big-canvas: cảnh nhánh đã hết trống nửa dưới (v3-frame, QC pass). Còn 2 cảnh (s07, s08) pen vượt cửa sổ cảnh 1,9-2,6 s nên part cuối hiện trễ.",
+ "items": [
+  {
+   "kit": "big-canvas",
+   "file": "out/big-canvas/big-canvas.v1-sample.mp4",
+   "qc": "pass",
+   "quality": "done",
+   "reasons": [
+    "còn cảnh báo text_occluded \"Kênh bán\" (chữ bị ảnh pen-art che) ở 13,89-19,44s",
+    "voice VieNeu một take, nhịp đều, ít nhấn",
+    "nhạc bed synth đều, không có drop thật"
+   ],
+   "task": ".agents/tasks/f7-redo-big-canvas.md",
+   "log": "docs/verify/2026-11-04-f7-quality-debt/bc-render.log",
+   "redo_file": "out/big-canvas/big-canvas.v3-frame.mp4",
+   "done_at": "2026-11-04 13:10",
+   "note": "v3 04/11 15:45: camera lùi dần trong cảnh nhánh (frameBand + 2 key) và mỗi cảnh bắt đầu với pen rảnh (P.freePen) nên không còn tồn đọng. Đo safe box trống: 47s 76,5→55,2%; 49,5s 38,1→20,0%; 51s 21,0→21,0%; 53s 36,2→12,4%. QC PASS 9/9. Còn nợ: pen vẫn vượt cảnh 2,6 s (s07) và 1,9 s (s08) — part cuối hiện trễ."
+  },
+  {
+   "kit": "explainer",
+   "file": "out/explainer/explainer.v1-sample.mp4",
+   "qc": "pass",
+   "quality": "done",
+   "reasons": [
+    "push-in 6% + grain nhẹ là hack để qua noFrozenFrames, không phải thiết kế",
+    "nhịp cảnh tĩnh (nhiều đoạn giữ ≥2s) chưa sửa ở nguồn",
+    "music-only, không voice/caption"
+   ],
+   "task": ".agents/tasks/f7-redo-explainer.md",
+   "log": "docs/verify/2026-11-04-f7-quality-debt/explainer.ffprobe.json",
+   "redo_file": "out/explainer/explainer.v2-cauke.mp4",
+   "done_at": "2026-11-04 13:10",
+   "note": "Bỏ cảnh lý thuyết, còn 6 cảnh, grain 0,22 → 0,05, drift 5% ở tầng composition, loudnorm -14, QC pass 9/9. Chưa có voice (kit music-only)."
+  }
+ ]
 }

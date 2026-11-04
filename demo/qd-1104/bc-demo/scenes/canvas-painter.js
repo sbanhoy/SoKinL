@@ -176,7 +176,9 @@
     const relayout = () => fits.forEach((f) => f());
     const fit = (fn) => { fits.push(fn); fn(); };
 
-    return { h, svg, path, shape, setD, ink, write, writeScreen, text, icon, drawIcon, fit, relayout, claim, stat, kit, world, rig };
+    /** start a scene with a free pen: a scene that overran its window must not queue the next scene behind it */
+    const freePen = () => { busy.length = 0; };
+    return { h, svg, path, shape, setD, ink, write, writeScreen, text, icon, drawIcon, fit, relayout, claim, freePen, stat, kit, world, rig };
   }
 
   window.CPaint = { create };

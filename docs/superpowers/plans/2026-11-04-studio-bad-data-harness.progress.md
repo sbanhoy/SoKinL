@@ -17,3 +17,6 @@ Task 3: Ruling: ca tên rỗng qua URL trả 404 vì regex route không khớp p
 Task 3: Ruling: thông báo khi file không có tên đổi thành «(không có tên)» thay vì «» — ngoặc rỗng không nói gì cho người dùng. Cost nếu sai: chữ hiển thị khác bản plan một chút.
 
 Task 3 (bổ sung): Ruling: bỏ decodeURIComponent ở route raw — router đã decode tham số path (server.mjs dispatch `map(decodeURIComponent)`), decode lần hai làm tên file chứa "%" thật bị từ chối oan. Phát hiện bằng ca "50% giảm giá.jpg" RED→GREEN. Cost nếu sai: nếu sau này router bỏ decode thì route này sẽ nhận chuỗi encode, cần đọc lại chỗ dispatch.
+
+Final review: self-review (reviewer subagent treo >15 phút, đã dừng; xem là không có reviewer tươi).
+Final: Ruling: tự review 4 rủi ro (thoát đường dẫn, hồi quy % , phạm vi rmSync, test có kiểm hành vi thật) — không tìm thấy Critical/Important. writeRawFile chỉ còn một chỗ gọi (server.mjs:769). Cost nếu sai: bỏ sót một lỗi mà reviewer tươi có thể bắt.

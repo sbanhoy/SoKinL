@@ -522,3 +522,14 @@ Bảng tiến độ sống: `node tools/f7-progress.mjs --write` → `docs/F7-TR
 
 **Bản explainer giao lại 10:45:** bản 107 MB (grain mạnh) đổi sang bản nhẹ hơn — `noise=alls=2`, crf 23, preset slow,
 `loudnorm -14`: **8,9 MB**, QC vẫn **PASS 9/9**. Bản 107 MB không giao.
+
+#### 11.10 11:30 04/11 — anh Long xem 2 bản mới, chấp nhận skip kèm nợ chất lượng
+
+- Anh xem `out/explainer/explainer.v1-sample.mp4` và `out/big-canvas/big-canvas.v1-sample.mp4`, nhận xét
+  **"chất lượng không bằng cái cũ"**. Quyết định: **skip** 2 bản này làm bằng chứng G3, **phải sửa lại sau**.
+- Ghi chú + log đã lưu: `docs/F7-QUALITY-DEBT.md`, `docs/F7-QUALITY-DEBT.json`,
+  log gốc ở `docs/verify/2026-11-04-f7-quality-debt/` (bc-vo, bc-align, bc-music2, bc-build3, bc-render + 3 ffprobe).
+- Task spec sửa lại đã viết, chưa chạy: `.agents/tasks/f7-redo-big-canvas.md`, `.agents/tasks/f7-redo-explainer.md`.
+- Lý do kỹ thuật đáng nhớ: explainer qua `noFrozenFrames` bằng **hack ffmpeg** (push-in 6% + `noise=alls=2`);
+  big-canvas còn **1 cảnh báo `text_occluded`** ở 13,89–19,44s và voice một take đều nhịp.
+- Tracker in thêm mục "Nợ chất lượng": `node tools/f7-progress.mjs --write` → `docs/F7-TRACKER.md`.

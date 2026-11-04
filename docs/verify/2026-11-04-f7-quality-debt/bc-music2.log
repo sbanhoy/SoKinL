@@ -1,0 +1,6 @@
+synth music: 90 BPM, 19 bars (50.67 s), drop scene s08-data
+  scene cut b49 (32.67 s) -> downbeat b48 = bar 12 (32 s), cut nudged by -1 beat(s)
+  sections: calm@0+4  drive@4+7  break@11+1  drop@12+3  outro@15+4
+  bed -> assets/audio/music/bgm-raw.wav (50.67 s, rendered in 1.1 s)
+  timeline-config: drops [48]; kick [[16,44],[48,60]]; anchor s08-data = beat 48
+  sfx -> assets/audio/sfx/synth-{whoosh,riser,impact,pop,tick,success,error}.mp3 (use "synth-<name>" in data/cues.json)

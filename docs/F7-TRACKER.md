@@ -1,4 +1,4 @@
-# F7 — bảng tiến độ (cập nhật 2026-11-04 10:39:21)
+# F7 — bảng tiến độ (cập nhật 2026-11-04 11:31:18)
 
 **16/16 kit có G3 pass** · còn 0: không
 
@@ -38,3 +38,10 @@ không có tiến trình nào
 [2026-11-04 10:09:58] done f7-b5b-big-canvas rc=1
 [2026-11-04 10:09:58] xong, gate ở /tmp/f7f-gate.txt
 ```
+
+## Nợ chất lượng (đã skip, phải sửa lại)
+
+| Kit | file | vì sao | task |
+|---|---|---|---|
+| big-canvas | out/big-canvas/big-canvas.v1-sample.mp4 | còn cảnh báo text_occluded "Kênh bán" (chữ bị ảnh pen-art che) ở 13,89-19,44s; voice VieNeu một take, nhịp đều, ít nhấn; nhạc bed synth đều, không có drop thật | .agents/tasks/f7-redo-big-canvas.md |
+| explainer | out/explainer/explainer.v1-sample.mp4 | push-in 6% + grain nhẹ là hack để qua noFrozenFrames, không phải thiết kế; nhịp cảnh tĩnh (nhiều đoạn giữ ≥2s) chưa sửa ở nguồn; music-only, không voice/caption | .agents/tasks/f7-redo-explainer.md |

@@ -1,0 +1,50 @@
+s08-data: cut at 32.00 clips the previous voice (32.24)
+s08-data: only 0.11 s after the previous voice — move its anchor later or drop it
+s07-care: voice runs past its scene end (32.24 > 32.00)
+s01-hook                0.00 (b0.0) →    3.33  0.05–1.35 | 1.59–1.95 | 1.95–2.43
+s02-web                 3.33 (b5.0) →    8.00  3.53–4.43 | 4.43–5.59 | 5.59–6.63 | 6.63–7.21
+s03-channels            8.00 (b12.0) →   11.33  8.20–8.94 | 8.94–9.80 | 9.80–10.18 | 10.18–10.76
+s04-ads                11.33 (b17.0) →   17.33  11.53–12.17 | 12.17–13.03 | 13.03–14.31 | 14.31–15.69 | 15.69–16.49
+s05-stock              17.33 (b26.0) →   22.00  17.53–18.31 | 18.31–19.03 | 19.03–20.07 | 20.07–20.65 | 20.65–21.33
+s06-ship               22.00 (b33.0) →   26.67  22.20–23.16 | 23.16–23.96 | 23.96–25.12 | 25.12–26.08
+s07-care               26.67 (b40.0) →   32.00  26.81–27.51 | 27.51–28.33 | 28.33–29.51 | 29.51–31.23 | 31.23–32.09
+s08-data               32.00 (b48.0) →   36.00  32.20–32.88 | 32.88–33.68 | 33.68–34.54 | 34.54–35.44
+s09-auto               36.00 (b54.0) →   40.67  36.20–36.82 | 36.82–37.54 | 37.54–38.94 | 38.94–39.78
+s10-recap              40.67 (b61.0) →   50.00  40.87–41.69 | 41.69–42.71 | 42.71–43.67 | 43.67–44.39 | 44.39–44.99
+storyboard: s02-web: anchor "trang" is not spoken in this scene
+storyboard: s02-web: anchor "danh" is not spoken in this scene
+storyboard: s02-web: anchor "sản" is not spoken in this scene
+storyboard: s02-web: anchor "tìm" is not spoken in this scene
+storyboard: s02-web: anchor "giỏ" is not spoken in this scene
+storyboard: s03-channels: anchor "khách" is not spoken in this scene
+storyboard: s03-channels: anchor "nhắn" is not spoken in this scene
+storyboard: s03-channels: anchor "chủ" is not spoken in this scene
+storyboard: s03-channels: anchor "tình" is not spoken in this scene
+storyboard: s04-ads: anchor "kéo" is not spoken in this scene
+storyboard: s04-ads: anchor "tìm" is not spoken in this scene
+storyboard: s04-ads: anchor "email" is not spoken in this scene
+storyboard: s05-stock: anchor "chậm" #2 is not spoken in this scene
+storyboard: s06-ship: anchor "đơn" is not spoken in this scene
+storyboard: s06-ship: anchor "giao" #2 is not spoken in this scene
+storyboard: s07-care: anchor "mua" #3 is not spoken in this scene
+storyboard: s07-care: anchor "dùng" is not spoken in this scene
+storyboard: s07-care: anchor "đánh" is not spoken in this scene
+storyboard: s07-care: anchor "lại" #2 is not spoken in this scene
+storyboard: s07-care: anchor "mã" is not spoken in this scene
+storyboard: s07-care: anchor "hỏi" is not spoken in this scene
+storyboard: s08-data: anchor "lượt" is not spoken in this scene
+storyboard: s08-data: anchor "chạy" is not spoken in this scene
+storyboard: s08-data: anchor "lỗ" is not spoken in this scene
+storyboard: s09-auto: anchor "xác" is not spoken in this scene
+storyboard: s09-auto: anchor "nhắc" is not spoken in this scene
+storyboard: s09-auto: anchor "báo" is not spoken in this scene
+storyboard: s09-auto: anchor "luật" is not spoken in this scene
+storyboard: s10-recap: anchor "kênh" is not spoken in this scene
+storyboard: s10-recap: anchor "quảng" is not spoken in this scene
+storyboard: s10-recap: anchor "hoá" is not spoken in this scene
+storyboard: s10-recap: anchor "giao" is not spoken in this scene
+storyboard: s10-recap: anchor "chăm" is not spoken in this scene
+storyboard: s10-recap: anchor "dữ" is not spoken in this scene
+storyboard: s10-recap: anchor "tự" is not spoken in this scene
+mix -> assets/audio/mix.m4a (premix -17.39 LUFS -> -14)
+captions 45, sfx 13, env frames 1500 -> index.html

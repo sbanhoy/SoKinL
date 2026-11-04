@@ -89,6 +89,19 @@ out.push(running.length ? "```\n" + running.join("\n") + "\n```" : "không có t
 out.push("", "## Log runner `/tmp/f7f.log`", "");
 out.push(runnerLog.length ? "```\n" + runnerLog.join("\n") + "\n```" : "_(chưa có)_");
 
+// nợ chất lượng: anh Long đã xem, chấp nhận skip nhưng phải sửa lại (docs/F7-QUALITY-DEBT.json)
+let debt = [];
+try {
+  debt = JSON.parse(fs.readFileSync(path.join(root, "docs/F7-QUALITY-DEBT.json"), "utf8")).items || [];
+} catch {}
+const open = debt.filter((d) => (d.quality || "redo") !== "done");
+out.push("", "## Nợ chất lượng (đã skip, phải sửa lại)", "");
+if (!open.length) out.push("không còn nợ");
+else {
+  out.push("| Kit | file | vì sao | task |", "|---|---|---|---|");
+  for (const d of open) out.push(`| ${d.kit} | ${d.file} | ${(d.reasons || []).join("; ")} | ${d.task || "—"} |`);
+}
+
 const text = out.join("\n") + "\n";
 console.log(text);
 if (write) {

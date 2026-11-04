@@ -1,0 +1,32 @@
+{
+  "updated": "2026-11-04T11:30+07:00",
+  "verdict": "Anh Long: chất lượng không bằng bản cũ — chấp nhận skip, phải sửa lại",
+  "items": [
+    {
+      "kit": "big-canvas",
+      "file": "out/big-canvas/big-canvas.v1-sample.mp4",
+      "qc": "pass",
+      "quality": "redo",
+      "reasons": [
+        "còn cảnh báo text_occluded \"Kênh bán\" (chữ bị ảnh pen-art che) ở 13,89-19,44s",
+        "voice VieNeu một take, nhịp đều, ít nhấn",
+        "nhạc bed synth đều, không có drop thật"
+      ],
+      "task": ".agents/tasks/f7-redo-big-canvas.md",
+      "log": "docs/verify/2026-11-04-f7-quality-debt/bc-render.log"
+    },
+    {
+      "kit": "explainer",
+      "file": "out/explainer/explainer.v1-sample.mp4",
+      "qc": "pass",
+      "quality": "redo",
+      "reasons": [
+        "push-in 6% + grain nhẹ là hack để qua noFrozenFrames, không phải thiết kế",
+        "nhịp cảnh tĩnh (nhiều đoạn giữ ≥2s) chưa sửa ở nguồn",
+        "music-only, không voice/caption"
+      ],
+      "task": ".agents/tasks/f7-redo-explainer.md",
+      "log": "docs/verify/2026-11-04-f7-quality-debt/explainer.ffprobe.json"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+voice: vieneu / Thiện Minh (vi)
+take 1: 10 scenes, 771 chars, one call
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+vieneu: model loaded in 6.7s, voice Thiện Minh
+vieneu: ._take-1-92b9a320-7e23-40b5-a119-cbed35ef2f51.wav in 9.3s
+local asr (small): 166 words in 12.6s
+vo s01-hook             0.00-2.79 s of take 1 (9 words)
+vo s02-web              2.79-7.18 s of take 1 (15 words)
+vo s03-channels         7.18-10.51 s of take 1 (12 words)
+vo s04-ads              10.51-16.22 s of take 1 (23 words)
+vo s05-stock            16.22-20.79 s of take 1 (17 words)
+vo s06-ship             20.79-25.39 s of take 1 (17 words)
+vo s07-care             25.39-31.08 s of take 1 (23 words)
+vo s08-data             31.08-35.00 s of take 1 (16 words)
+vo s09-auto             35.00-39.25 s of take 1 (16 words)
+vo s10-recap            39.25-43.87 s of take 1 (18 words)

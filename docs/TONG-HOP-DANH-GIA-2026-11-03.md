@@ -238,7 +238,7 @@ File được cập nhật thủ công sau mỗi lượt hỏi đáp; mỗi lầ
 | B4 | product-promo | `out/product-promo/product-promo.v1-sample.mp4` | 16,0s | −13,8 | pass | ✅ 04/11 09:25 · cắt 1,83s đen đầu bằng ffmpeg (không render lại), QC 9/9: 0 khung đen, 0 khung đứng |
 | B4 | profile-intro | `out/profile-intro/profile-intro.v1-sample.mp4` (16:9) | 38,0s | −13,9 | pass | ✅ 21:22 · worker `f7-b4b`, 1920×1080 |
 | B5 | english-learning | `out/english-learning/english-learning.v1-sample.mp4` | 20,0s | −13,8 | pass | ✅ 10:01 · worker `claude-sonnet-4-6` dựng lại từ project, QC 9/9 (0 đen, 0 đứng) |
-| B5 | big-canvas | `out/big-canvas/big-canvas.v1-sample.mp4` | — | — | — | ⏸ bản render 60s ra **trắng trơn** (`window.TIMING=null`, `build-timeline` lỗi anchor 144,67 > 45); đã archive, đang chờ sửa project |
+| B5 | big-canvas | `out/big-canvas/big-canvas.v1-sample.mp4` | 50,0s | −14,1 | pass | ✅ 10:22 · dựng lại bằng script local 0đ: voice VieNeu → align → synth 90 BPM → build-timeline → render 3m27s; QC 9/9 |
 | B6 | kinetic-type | `out/kinetic-type/kinetic-type.v1-sample.mp4` | | | | ⏳ chờ render |
 | B7 | app-teardown (làm lại) | `out/app-teardown/app-teardown.v6-honest.mp4` | 15,1s | −15,8 | pass | ✅ 09:05 · xong, trùng dòng B0 ở trên |
 
@@ -320,3 +320,186 @@ Ba việc từng chờ anh đã xong ngày 04/11: SQL Supabase (anh dán 09:23),
   Nhờ đó 4 task còn lại chạy được bằng claude (anh Long đã cho phép 09:47).
 - **Còn nợ G3:** `explainer`, `english-learning`, `kinetic-type`, `big-canvas` — đang chạy tuần tự bằng
   `claude-sonnet-4-6` qua `gem-task`, log `/tmp/f7f.log`.
+
+---
+
+### Lượt 12: Tái kiểm toán độc lập (Re-Audit lúc 10:15 ngày 04/11/2026)
+
+- **Mục tiêu:** Kiểm tra thực tế trên đĩa sau khi DSH thi công khắc phục (từ chiều 03/11 đến sáng 04/11), xác minh những gì đã xong thật, những gì đang dừng giữa chừng và các lỗi hồi quy (regression) mới phát sinh.
+
+#### 12.1. Những hạng mục DSH đã hoàn thành xuất sắc (Xác nhận 100% trên đĩa)
+
+1. **Hạ tầng Git & Remote (Nhóm P0 — Xong 100%):**
+   - **Git gốc workspace:** Đã tách code khỏi media (7.735 file, ~100 MB), khởi tạo sạch sẽ và đẩy lên repo private `https://github.com/sbanhoy/content-creater.git` (bản cũ 665 MB lưu tại `.git-old-20261104`).
+   - **Git `sokinl-house`:** Đã gắn remote và đẩy 33 commit lên `https://github.com/sbanhoy/sokinl-house.git`.
+2. **Đường số liệu Supabase RM (Nhóm P0 — Xong 100%):**
+   - Sau khi anh Long dán SQL lúc 09:23 ngày 04/11, file `sokinl-house/data/company/rm-snapshot.json` đã sinh dữ liệu thật (53 khách hàng, 6 lead, 10 khách cần follow-up, 108 high insights) và tự động làm mới mỗi 5 phút.
+3. **Kỷ luật quy trình, Đa khung chat & Cổng kiểm định (Nhóm 1, 2, 4 — Xong 100% phần công cụ):**
+   - **Đóng cửa sau `theme-gate.mjs`:** Đã xoá bỏ hoàn toàn biến `legacy = slot <= 9`, thêm cột `MỨC` 3 tầng (`G0`, `G1+G2`, `G3 ready`) và buộc G3 phải có `qc.json` đạt `verdict: "pass"`.
+   - **Hoàn thành 16/16 Research G1 (F6):** Toàn bộ 9 kit cũ đã được viết đủ hồ sơ research có ≥ 4 nguồn URL sống. Cổng `G0+G1` đạt **16/16 pass thật**.
+   - **Bộ 3 công cụ chặn cửa mới:**
+     - `tools/plan-gate.mjs`: Tự động quét các plan mở; hiện đang bắt đúng `2026-11-03-f7-render-mau-11-kit.md` còn 7/18 ô chưa tick (`11/18` đã tick).
+     - `tools/verify-log.sh`: Kiểm tra mọi nhãn verify phải trỏ tới file `.log` thật trong `.agents/state/verify/` (chạy `check` trên file này đạt PASS).
+     - `tools/scope-claim.sh` & `HANDOFF-LATEST.md`: Đã nâng cấp thành bảng điều phối 8 phiên gần nhất kèm trạng thái khoá `scope`.
+   - **Tách `startServer()` trong `sokinl-house` (F2):** Đã tách khỏi top-level để khi import module không tự động gọi `listen` trên cổng cố định.
+   - **Chạy thật 1 chu kỳ EVOLVE:** Đã ghi nhận cycle `2026-11-03-plan-cong-chan-plan-no` với verdict `ADOPT` trong `.agents/evolve/LEDGER.md`.
+   - **Trung thực trong kiểm định nội dung:** Tự phát hiện bản render `app-teardown` v4 chứa thông số phần cứng giả ("850 TOPS") trong code mẫu, chủ động huỷ kết quả pass và render lại bản `v6-honest.mp4` minh bạch.
+
+#### 12.2. Trạng thái tiến trình F7 (Render mẫu + QC cho 16 kit) tại thời điểm 10:15
+
+- **Tiến độ thực tế:** Đã đạt **13/16 kit có G3 pass** (tăng từ 5 kit hôm qua lên 13 kit sáng nay).
+  - Kit vừa xong thêm lúc **10:01 sáng nay**: `english-learning` (`english-learning.v1-sample.mp4`, 20s, −13.8 LUFS, QC pass 9/9).
+- **3 kit cuối cùng bị dừng lúc 10:09 sáng nay do hết sạch AI Credits:**
+  - Tiến trình nền `/tmp/f7f-run.sh` đã kết thúc lúc `10:09:58`.
+  - Kiểm tra `RESULT.md` của 3 run cuối (`f7-b6a-kinetic-type`, `f7-b3b-explainer`, `f7-b5b-big-canvas`): Cả 3 đều dừng với mã `agy_exit: 3` và thông báo: **`status: failed — Your AI credits balance is too low to continue`** (trên cả chuỗi fallback `claude-sonnet-4-6` → `gemini-3.8-flash-high` → `gpt-oss-120b-medium` ở cả 2 tài khoản `longkin93@gmail.com` và `long.luongthanhvan@gmail.com`).
+  - Như vậy, hiện tại chỉ còn đúng **3 kit chưa có G3**: `explainer`, `big-canvas`, `kinetic-type`.
+
+#### 12.3. Ba điểm tồn đọng & Lỗi mới phát sinh (Cần xử lý nốt)
+
+1. **Lỗi hồi quy (Regression Bug) trong `sokinl-house/server/company-context.mjs` & `rm-bridge.mjs`:**
+   - **Hiện tượng:** Khi chạy test sáng nay, test `readRmSnapshot đọc đúng file JSON, trả null khi không có file hoặc file hỏng` trong `test/company-context.test.mjs` **bị FAIL**.
+   - **Nguyên nhân gốc rễ trong code:** Trong hàm `readRmSnapshot(dataDir)` (`company-context.mjs` dòng 126–127 và `rm-bridge.mjs` dòng 110–111), DSH viết mảng đường dẫn dò tìm (`candidates`) luôn nối thêm:
+     ```javascript
+     candidates.push(path.resolve(process.cwd(), 'data/company/rm-snapshot.json'));
+     ```
+     Hôm qua khi chưa dán SQL, file `sokinl-house/data/company/rm-snapshot.json` chưa tồn tại nên khi `tmpDir` rỗng, vòng lặp chạy hết `candidates` và trả về `null` (test pass). Sáng nay lúc 09:23 khi file thật `data/company/rm-snapshot.json` xuất hiện trên đĩa, dù test truyền `tmpDir` rỗng vào để thử trường hợp "không có file", hàm lại fallback xuống đọc trúng file thật ở `process.cwd()` và trả về object 53 khách hàng thay vì `null`!
+   - **Cách sửa (1 dòng):** Chỉ push đường dẫn mặc định `process.cwd()` vào `candidates` **khi không truyền tham số `dataDir`** (`if (!dataDir)`), tuyệt đối không fallback về `process.cwd()` khi người gọi đã chỉ định rõ `dataDir`.
+2. **Lãi suất trên `vay.kimminso.com` đã sửa ở local nhưng chưa lên Production:**
+   - Đã sửa `10,48%` → `10,46%` (SPR12M) tại `labs/vay-kimminso/index.html` và `deploy/index.html`, nhưng trang công khai `https://vay.kimminso.com/` chưa được deploy lại.
+3. **3 kit còn lại của F7 (`explainer`, `big-canvas`, `kinetic-type`):**
+   - Do toàn bộ cầu worker LLM đã cạn quota/credit, riêng `big-canvas` và `explainer` đã có sẵn khung project trong `kits/kit-samples-1103/`, có thể chạy script tháo gỡ và render local bằng Node/Hyperframes/FFmpeg mà không cần gọi LLM.
+
+---
+
+### Lượt 13: Kiểm tra chuyên sâu việc áp dụng Superpowers (Đã áp dụng chưa? Có áp dụng liên tục không?) — 10:18 ngày 04/11/2026
+
+- **Mục tiêu:** Trả lời chính xác 2 câu hỏi của anh Long bằng bằng chứng trong code/log (tuyệt đối không can thiệp sửa code hệ thống): (1) Superpowers đã được áp dụng trong hệ thống chưa? (2) Có được áp dụng liên tục không?
+
+#### 13.1. Superpowers đã được áp dụng trong hệ thống chưa? → ĐÃ ÁP DỤNG (Cả tầng Luật lẫn tầng Code chặn cửa)
+
+1. **Ở tầng Luật gốc (`AGENTS.md §13.1`):**
+   - Đã đưa chính thức vào file `AGENTS.md` (commit vào Git, áp dụng cho mọi chat và mọi máy):
+     - Mọi yêu cầu tạo/xây/sửa tính năng, tool, video, quy trình bắt buộc gọi `skill brainstorming` trước khi code/render.
+     - Việc nhiều bước phải qua `writing-plans` và kết thúc bằng `verification-before-completion`.
+     - Kế hoạch thi công bắt buộc tick `- [x]` khi xong từng bước và phải có file nhật ký `<plan>.progress.md`.
+2. **Ở tầng Công cụ cưỡng chế (`tools/plan-gate.mjs` + `tools/chat-handoff.sh`):**
+   - DSH đã viết `tools/plan-gate.mjs` và tích hợp thẳng vào lệnh bàn giao `tools/chat-handoff.sh new`.
+   - Khi kết thúc phiên chat, nếu còn bất kỳ plan nào đang mở mà chưa tick hết ô `- [ ]` hoặc thiếu file `.progress.md`, lệnh tạo handoff sẽ bị chặn cứng (`exit 1`).
+3. **Bằng chứng thực thi trên Plan mới nhất (`2026-11-03-f7-render-mau-11-kit.md`):**
+   - Khác hoàn toàn với 10 plan cũ (0/273 ô được tick), ở plan F7 mới lập chiều tối 03/11, DSH đã tạo đầy đủ file `2026-11-03-f7-render-mau-11-kit.progress.md` và **tick liên tục 11/18 ô `- [x]`** ngay sau mỗi đợt render xong (từ tối 03/11 đến 09:50 sáng 04/11).
+
+#### 13.2. Superpowers có được áp dụng LIÊN TỤC không? → ĐANG ÁP DỤNG LIÊN TỤC CHO PLAN MỚI, NHƯNG CÒN 3 LỖ HỔNG KỸ THUẬT CÓ THỂ LÀM ĐỨT QUÃNG
+
+Dù kỷ luật trong 18 tiếng qua rất tốt, khi soi kỹ từng dòng code của cơ chế cưỡng chế, vẫn còn **3 kẽ hở** có thể khiến DSH "trượt" khỏi quy trình ở các phiên sau:
+
+1. **Lỗ hổng 1 — Chỉ chặn lúc tạo Plan rồi đóng Chat, CHƯA chặn hành vi "code chui không tạo Plan":**
+   - `tools/plan-gate.mjs` chỉ kiểm tra các file đã nằm trong `docs/superpowers/plans/`.
+   - Nếu ở một phiên chat mới, DSH lười không gọi `writing-plans` (không tạo file `.md` mới trong `docs/superpowers/plans/`) mà nhảy vào sửa code luôn, thì `plan-gate.mjs` thấy "0 plan đang mở" và cho `PASS`!
+2. **Lỗ hổng 2 — Quy tắc "24 giờ tự chìm" trong `plan-gate.mjs` (dòng 32–33):**
+   - Code hiện tại viết:
+     ```javascript
+     const fresh = Date.now() - fs.statSync(p).mtimeMs < DAY;
+     const open = !closedMark && (fresh || hasProgress);
+     ```
+   - Nếu một plan không tạo file `.progress.md` ngay từ đầu và bị bỏ quên quá 24 giờ (`fresh = false`, `hasProgress = false`), biến `open` sẽ tự động thành `false`! Tức là plan vi phạm nếu để ngâm qua 1 ngày mà không có `.progress.md` thì cổng `plan-gate.mjs` lại tự động coi là "đã đóng" và bỏ qua không bắt lỗi nữa.
+   - **Đề xuất sửa cho DSH:** Mọi file plan trong `docs/superpowers/plans/` chưa có dòng `> Đóng:` ở đầu thì **luôn luôn là `open = true`** bất kể bao nhiêu ngày, tuyệt đối không dùng `mtime < 24h` để tự chìm lỗi.
+3. **Lỗ hổng 3 — Cờ `--force` trong `chat-handoff.sh` và độ trễ cập nhật bước cuối:**
+   - Khi chuyển phiên lúc 09:55 sáng nay, DSH đã dùng cờ `--force` để lách qua `plan-gate` (do 4 kit đang chạy nền).
+   - Sau đó lúc **10:01 sáng nay**, kit `english-learning` chạy xong và đã được cập nhật vào bảng Lượt 11.2, nhưng trong file plan `2026-11-03-f7-render-mau-11-kit.md` dòng `B5` của `english-learning` vẫn đang để `- [ ]` (chưa tick thành `- [x]`). Điều này cho thấy khi chạy bằng script nền (`f7f-run.sh`), nếu script nền không tự tick vào plan thì trạng thái giữa bảng báo cáo và checkbox trong plan vẫn bị lệch nhịp.
+
+#### 13.3. Bảng tổng hợp toàn bộ lỗi & điểm tồn đọng hiện tại để giao DSH xử lý
+
+| Mã | Hạng mục lỗi / Tồn đọng | Vị trí file | Cách DSH cần xử lý |
+|---|---|---|---|
+| **E-NEW-1** | **Lỗi Regression làm fail test `readRmSnapshot`** khi có file thật `rm-snapshot.json` trên đĩa | `sokinl-house/server/company-context.mjs` (dòng 126–127) & `rm-bridge.mjs` (dòng 110–111) | Chỉ thêm `path.resolve(process.cwd(), 'data/company/rm-snapshot.json')` vào mảng `candidates` khi không truyền `dataDir` (`if (!dataDir)`). |
+| **E-NEW-2** | **Lỗ hổng tự chìm sau 24h trong `plan-gate.mjs`** | `tools/plan-gate.mjs` (dòng 32–33) | Bỏ điều kiện `fresh || hasProgress`; sửa thành `const open = !closedMark;` để mọi plan chưa có dấu `> Đóng:` đều bị kiểm tra nghiêm ngặt. |
+| **E-NEW-3** | **Lệch trạng thái checkbox của `english-learning`** (báo cáo đã pass lúc 10:01 nhưng plan chưa tick) | `docs/superpowers/plans/2026-11-03-f7-render-mau-11-kit.md` | Tick `- [x]` cho `english-learning` (lên 12/18 ô) và cập nhật `.progress.md`. |
+| **E-NEW-4** | **3 kit cuối (`explainer`, `big-canvas`, `kinetic-type`) dừng do hết AI Credits** | `.agents/runs/f7-*` (`agy_exit: 3`) | Không gọi worker LLM nữa; sửa timeline và chạy lệnh render + `qc-kit.mjs` trực tiếp bằng script local cho 3 kit này để cán đích 16/16 G3. |
+| **E-NEW-5** | **Lãi suất `10,46%` (SPR12M) chưa lên trang thật** | `labs/vay-kimminso/deploy/index.html` → `vay.kimminso.com` | Chờ anh Long duyệt lệnh publish/deploy lên production. |
+
+---
+
+### Lượt 14: Truy vết nguyên nhân 2 lỗi Spam & Báo cáo rác trên Telegram (10:22 ngày 04/11/2026)
+
+- **Mục tiêu:** Giải phẫu chính xác từng dòng code gây ra 2 hiện tượng cực kỳ khó chịu trên Telegram mà anh Long vừa chụp màn hình gửi:
+  1. **Ảnh 1 (Chat `Giám đốc DSH`):** Cứ đúng 5 phút/lần bắn tin nhắn lặp đi lặp lại: `⚠️ Studio · Bản backup Drive gần nhất cách đây 999h — chạy: bash tools/backup-to-drive.sh --apply` (08:52, 08:57, 09:02, 09:07... liên tục tới 10:18, tổng cộng gần 1.000 tin trong `.agents/state/tg-sent.log`).
+  2. **Ảnh 2 (Kênh `House KimMinSo`):** Cùng 1 tác vụ (`f7-b5a-english-learning.md`) lúc 10:01 vừa báo `❌ FAILED — Tiến trình worker dừng bất thường (không có RESULT.json)` xong ngay lập tức lại báo `✅ DONE — QC: PASS`! Còn 3 tác vụ sau (`kinetic-type`, `explainer`, `big-canvas`) thực chất dừng vì **hết tiền/AI credits**, nhưng bot lại báo câu vô nghĩa `Tiến trình worker dừng bất thường (không có RESULT.json)`, kèm các dòng rỗng `Phòng: —`, `Người nhận: —`.
+
+#### 14.1. Thủ phạm 1: Tại sao `Giám đốc DSH` spam cảnh báo "999h" mỗi 5 phút bất chấp Cooldown?
+
+- **Vị trí lỗi:** File `tools/studio-health.sh` (được gọi mỗi 5 phút bởi launchd `com.sokinl.health`).
+- **3 lỗi chồng lên nhau trong `tools/studio-health.sh`:**
+  1. **Lỗi thiếu `PATH` trong môi trường `launchd` làm hỏng hoàn toàn bộ chống spam (Dòng 80–86):**
+     - Khi chạy qua `launchd`, biến môi trường `PATH` mặc định của macOS chỉ có `/usr/bin:/bin:/usr/sbin:/sbin`, **không có `/opt/homebrew/bin`** (nơi cài `node`).
+     - Tại dòng 80 và 84 của `tools/studio-health.sh`, DSH dùng `node -e` để đọc và ghi thời điểm cảnh báo cuối cùng vào `.agents/state/health-alert.json`:
+       ```bash
+       last=$(printf '%s' "$prev" | node -e "..." 2>/dev/null || echo 0)
+       if [ $(( now - last )) -ge $(( COOLDOWN_MIN * 60 )) ]; then
+         bash "$ROOT/tools/tg.sh" notify "⚠️ Studio · $msg" >/dev/null 2>&1 && sent+=("$key")
+         prev=$(printf '%s' "$prev" | KEY="$key" NOW="$now" node -e "...")
+       fi
+       printf '%s' "$prev" > "$STATE"
+       ```
+     - Vì `launchd` không tìm thấy lệnh `node` (bằng chứng trong `.agents/state/health.log` tràn ngập lỗi `line 84: node: command not found`), biến `last` luôn bằng `0`, còn biến `prev` ở dòng 84 trả về chuỗi rỗng `""` và ghi đè làm file `.agents/state/health-alert.json` luôn là **0 byte** (`-rw-r--r-- 0 Nov 4 10:18 health-alert.json`)!
+     - Trong khi đó, `tools/tg.sh` chỉ dùng `curl` (nằm ở `/usr/bin/curl`) nên vẫn bắn Telegram thành công! Hệ quả: cơ chế Cooldown 30 phút tê liệt 100%, cứ 5 phút launchd gọi là bắn 1 tin.
+  2. **Lỗi số giả `999h` (Dòng 55–61):**
+     - DSH gán mặc định `backup_h=999` (dòng 56). Trên máy hiện không có file `studio-*.tgz` nào trong `GoogleDrive/My Drive/SoKinL-backup/`, nên biến `backup_h` giữ nguyên con số giả `999`, báo câu vô nghĩa *"cách đây 999h"* thay vì nói rõ *"Chưa có bản backup nào trên Google Drive"*.
+
+#### 14.2. Thủ phạm 2: Tại sao kênh `House KimMinSo` vừa báo đúp (vừa FAILED vừa DONE), vừa báo sai nguyên nhân?
+
+- **Vị trí lỗi:** Sự lệch pha (Race Condition) giữa `.agents/bin/gem-task` (dòng 758–895) và `sokinl-house/server/telegram.mjs` (hàm `checkRunCompletions`, dòng 1299–1385).
+- **Giải phẫu từng dòng code gây lỗi:**
+  1. **Lỗi Race Condition gây báo `❌ FAILED` giả trước khi báo `✅ DONE`:**
+     - Trong `.agents/bin/gem-task`:
+       - Khi worker chạy, PID được ghi vào `$run_dir/pid` (dòng 758).
+       - Khi worker vừa chạy xong, dòng 801 lập tức xoá file `pid` (`rm -f "$run_dir/pid"`), hoặc process `wpid` đã thoát nhưng script còn đang chạy bước kiểm tra QC và gọi `gem_extract.py` (dòng 895) để sinh file `RESULT.json` (mất khoảng 2–5 giây).
+     - Trong `sokinl-house/server/telegram.mjs` (dòng 1310–1335):
+       - Hàm `checkRunCompletions()` quét thư mục `.agents/runs/` định kỳ vài giây một lần.
+       - Nếu đúng vào khoảnh khắc giao thời (process `pid` vừa kết thúc nhưng `gem_extract.py` chưa kịp ghi xong `RESULT.json` ra đĩa), lệnh `fs.existsSync(resultJsonPath)` trả về `false` và `process.kill(pid, 0)` ném lỗi (vì process đã kết thúc).
+       - Lập tức, dòng 1330–1331 kết luận oan:
+         ```javascript
+         status = 'failed';
+         summary = 'Tiến trình worker dừng bất thường (không có RESULT.json)';
+         ```
+       - Bộ chống trùng ở dòng 1341 lại ghép khoá theo trạng thái: `const dedupeKey = "${runId}:${status}";`.
+       - Do đó, ở giây thứ 1 nó gửi tin `f7-b5a-english-learning:failed` (báo lỗi giả). Vài giây sau khi `RESULT.json` được ghi xong với `status: "done"`, nó thấy khoá mới `f7-b5a-english-learning:done` chưa có trong `notifiedRuns` nên gửi tiếp tin thứ 2 báo `✅ DONE`!
+  2. **Lỗi báo cáo mù thông tin ở 3 task hết AI Credits (`kinetic-type`, `explainer`, `big-canvas`):**
+     - Khi 3 task này bị lỗi hết credit (`agy_exit: 3`) hoặc chuyển đổi qua lại giữa 6 lượt thử tài khoản/model trong `gem-task`, mỗi lần thử lại ở dòng 758 `gem-task` đều tạo `pid` mới rồi kill/xoá ở dòng 767, 801 trong lúc chưa tạo `RESULT.json`.
+     - `checkRunCompletions()` bắt trúng lúc process con đầu tiên vừa thoát (chưa có `RESULT.json`) nên bắn ngay tin nhắn `Tiến trình worker dừng bất thường (không có RESULT.json)` và khoá luôn key `${runId}:failed`.
+     - Đến khi `gem-task` kết thúc hẳn và `gem_extract.py` ghi lý do thật vào `RESULT.json` (`Your AI credits balance is too low to continue`), vì key `${runId}:failed` đã nằm trong `notifiedRuns` từ lúc báo lỗi giả trước đó nên thông báo thật bị nuốt mất!
+  3. **Lỗi giao diện báo cáo "không ra báo cáo" (`Phòng: —`, `Người nhận: —`, tên file `.md` dài ngoằng):**
+     - Các task chạy từ CLI (`gem-task run .agents/tasks/f7-*.md`) không đi qua bảng đăng ký của House (`data/tasks/<id>.json`), nên không có trường `dept` hay `title`.
+     - Hàm `formatReport()` trong `telegram.mjs` (dòng 424–475) vẫn cố in khuôn mẫu cứng nhắc của House gồm 8 dòng (`Phòng: —`, `Người kiểm: QC wrapper độc lập — 0/1 pass`, `Người giao: CEO/AI · Người nhận: —`), khiến tin nhắn vừa dài dòng, vừa toàn dấu gạch ngang vô nghĩa.
+
+#### 14.3. Bảng tổng hợp bổ sung (E-NEW-6, E-NEW-7, E-NEW-8) để DSH sửa ngay
+
+| Mã | Hạng mục lỗi | Vị trí file | Cách DSH cần sửa dứt điểm |
+|---|---|---|---|
+| **E-NEW-6** | **Spam Telegram mỗi 5 phút** (`Bản backup Drive gần nhất cách đây 999h`) do `launchd` thiếu `PATH` làm lệnh `node` chết, `health-alert.json` 0 byte | `tools/studio-health.sh` (dầu file & dòng 55–86) | 1. Thêm `export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"` ngay đầu `tools/studio-health.sh`.<br>2. Đổi cảnh báo backup: nếu chưa có file backup nào thì báo rõ *"Chưa có bản backup Drive"*, và chỉ nhắc **tối đa 1 lần/ngày** (cooldown 24h cho `backup_stale`), không phải 30 phút. |
+| **E-NEW-7** | **Báo lỗi giả & báo đúp trên kênh `House KimMinSo`** (`không có RESULT.json` rồi lại báo `DONE`) | `sokinl-house/server/telegram.mjs` (dòng 1310–1345) & `.agents/bin/gem-task` | 1. Trong `checkRunCompletions()` (`telegram.mjs`), **bỏ hoàn toàn nhánh đoán mò qua file `pid`** (dòng 1320–1337), hoặc chỉ kết luận `không có RESULT.json` nếu thư mục run đã ngừng thay đổi quá **120 giây** sau khi `pid` biến mất (vì `gem-task` đã có `trap EXIT` luôn sinh `RESULT.json`).<br>2. Khoá chống trùng chỉ dùng `runId` (`notifiedRuns.has(runId)`), chỉ thông báo khi đã có kết quả cuối cùng trong `RESULT.json`. |
+| **E-NEW-8** | **Format báo cáo Telegram cứng nhắc, rỗng thông tin (`Phòng: —`, `Người nhận: —`)** | `sokinl-house/server/telegram.mjs` (`formatReport`, dòng 455–480) | Ẩn các dòng `Phòng: —` và `Người nhận: —` khi giá trị là `—`; trích xuất đúng lý do lỗi thật từ `RESULT.json` / `RESULT.md` (ví dụ: *"Hết AI credits trên cả 2 tài khoản"*) thay vì in câu mẫu máy móc. |
+
+
+
+
+#### 11.8 Cập nhật 10:26 04/11: big-canvas xong bằng dây chuyền local, worker LLM cạn hẳn
+
+`claude-sonnet-4-6` cũng hết credit (`Your AI credits balance is too low`), nên `english-learning` xong 10:01 là bản cuối
+worker làm được; `kinetic-type`, `explainer`, `big-canvas` đều fail rc=1. Từ đó chuyển hẳn sang script local 0đ.
+
+big-canvas sửa 6 chỗ, theo đúng thứ tự chạy:
+
+| Bước | Lỗi gặp | Cách sửa |
+|---|---|---|
+| `build-timeline --dry` | `anchor time 144.67 exceeds duration 45` | `music-arrangement.fadeOut.beat` 217 (track 165s) → 70; `segments.to` → `[0,75]` |
+| `generate-voiceover` | chưa có voice | chạy được ngay bằng VieNeu local, 10 cảnh tới 43,87s |
+| `align-voiceover` | — | ra `data/vo-lines.json` (14,7 KB), 4 cảnh nhận 75–100% từ |
+| `timeline-config` | `s10-recap: voice ends after duration 45` | `duration` 45 → 50 |
+| `compose-synth-music` | `music-plan.json must have "source": "synth"` | đổi plan sang `{source:synth, tempo:90}` → bed 50,67s, 19 bars |
+| `build-timeline` | `missing SFX page.mp3` | `cues.json` dùng tên page/pencil/swish; tạo alias copy từ `synth-*` |
+| `hyperframes check` | `sweep_static` (timeline không nhảy) | hết sau khi TIMING được inject thật (`window.TIMING=null` = 0) |
+| `hyperframes check` | `text_occluded "Kênh bán"` | thử hạ `#pen` z-index 20→1 và nâng z-index chữ: **vẫn còn 1 cảnh báo**, không chặn QC |
+| render | — | 1.500 khung, 3m27s, 11,0 MB, 50,0s |
+| `qc-kit` | — | **PASS 9/9**: −14,1 LUFS, TP −2,1, 0 đen, 0 đứng |
+
+Gate: **14/16 kit có G3**. Còn `explainer`, `kinetic-type`.

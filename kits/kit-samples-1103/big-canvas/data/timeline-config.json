@@ -1,11 +1,28 @@
 {
-  "duration": 45,
-  "language": "vi",
-  "fps": 30,
-  "tempo": 1.0,
-  "kick": [],
-  "drops": [],
-  "anchors": {},
-  "outroBed": null,
-  "musicDb": 0.5
+ "duration": 50,
+ "language": "vi",
+ "fps": 30,
+ "tempo": 1,
+ "kick": [
+  [
+   16,
+   44
+  ],
+  [
+   48,
+   60
+  ]
+ ],
+ "drops": [
+  48
+ ],
+ "anchors": {
+  "s08-data": {
+   "scene": {
+    "beat": 48
+   }
+  }
+ },
+ "outroBed": null,
+ "musicDb": 0.5
 }

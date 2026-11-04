@@ -1,21 +1,14 @@
 {
-  "source": "assets/audio/music/bgm-raw.mp3",
-  "output": "assets/audio/music/bgm.flac",
+  "synth": true,
   "bpm": 90,
-  "beat0": 0.0,
-  "crossfade": 0.025,
+  "beat0": 0,
+  "dropScene": "s08-data",
+  "dropBeat": 48,
+  "output": "assets/audio/music/bgm-raw.wav",
+  "beats": "assets/audio/music/beats.json",
+  "segments": [],
   "fadeOut": {
-    "beat": 217,
-    "seconds": 3
-  },
-  "segments": [
-    {
-      "to": [
-        0,
-        220
-      ],
-      "from": 0,
-      "role": "whole track, no drop. Set bpm/beat0 from fit-beat-grid; `to` = [0, floor(duration x 1.5 / 4) x 4] at 90 BPM; fadeOut.beat = (duration - 3) x 1.5; the track needs at least that many beats"
-    }
-  ]
+    "beat": 60,
+    "seconds": 2.67
+  }
 }

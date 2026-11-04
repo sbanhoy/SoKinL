@@ -1251,7 +1251,9 @@ route("POST", /^\/api\/projects\/([a-z0-9-]+)\/raw\/(.+)$/, async (req, res, [id
   const dir = safeProjectDir(id);
   let safeName;
   try {
-    safeName = safeRawFilename(decodeURIComponent(filename));
+    // Router đã decode tham số path rồi (dispatch `map(decodeURIComponent)`),
+    // decode thêm lần nữa làm hỏng tên file có dấu % thật.
+    safeName = safeRawFilename(filename);
   } catch (err) {
     return json(res, 400, { error: `Không nhận được file «${err?.filename ?? filename}»: ${filenameRejectText(err?.reason)}` });
   }

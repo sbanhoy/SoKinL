@@ -25,6 +25,10 @@
       "expect": 201
     },
     {
+      "name": "50% giảm giá.jpg",
+      "expect": 201
+    },
+    {
       "name": "../../etc/passwd",
       "expect": 400
     },

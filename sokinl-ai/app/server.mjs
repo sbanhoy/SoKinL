@@ -12,10 +12,13 @@ import { KIT_LIST, KITS, kitById, skillDir, kitAspect, aspectTag, MUSIC_ONLY_KIT
 import {
   WORKSPACE,
   createProject,
+  invalidateProjectList,
   listProjects,
   projectDetail,
   resolveProjectFile,
   safeProjectDir,
+  safeRawFilename,
+  filenameRejectText,
   writeRawFile,
 } from "./projects.mjs";
 import { envFor, preflight } from "./preflight.mjs";
@@ -761,9 +764,16 @@ route("POST", /^\/api\/quickstart$/, async (req, res) => {
   writeJsonAtomic(path.join(dir, "data", "intake.json"), intake);
 
   for (const f of files) {
-    const name = String(f.name || "file").slice(0, 120);
-    if (!f.data) continue;
-    writeRawFile(id, name, Buffer.from(String(f.data), "base64"));
+    if (!f?.data) continue;
+    try {
+      writeRawFile(id, f.name, Buffer.from(String(f.data), "base64"));
+    } catch (err) {
+      // Project đã tạo ở trên: không dọn thì người dùng bấm lại là sinh thêm thư mục rác.
+      rmSync(dir, { recursive: true, force: true });
+      invalidateProjectList?.();
+      const ten = String(err?.filename ?? f?.name ?? "không rõ");
+      return json(res, 400, { ok: false, error: `Không nhận được file «${ten}»: ${filenameRejectText(err?.reason)}` });
+    }
   }
   const driveResults = [];
   for (const url of driveLinks) driveResults.push(await downloadDrive(url, dir));
@@ -1239,8 +1249,11 @@ route("GET", /^\/api\/projects\/([a-z0-9-]+)\/video$/, async (req, res, [id]) =>
 });
 route("POST", /^\/api\/projects\/([a-z0-9-]+)\/raw\/(.+)$/, async (req, res, [id, filename]) => {
   const dir = safeProjectDir(id);
-  if (!/^[A-Za-z0-9._ ()\-]{1,120}$/.test(filename || "") || filename === "." || filename === ".." || filename.includes("..")) {
-    throw Object.assign(new Error("tên file không hợp lệ"), { status: 400 });
+  let safeName;
+  try {
+    safeName = safeRawFilename(decodeURIComponent(filename));
+  } catch (err) {
+    return json(res, 400, { error: `Không nhận được file «${err?.filename ?? filename}»: ${filenameRejectText(err?.reason)}` });
   }
 
   const uploadErrMsg = `File quá lớn: tối đa ${UPLOAD_MAX_MB} MB (ảnh nên ≤ 5 MB)`;
@@ -1262,8 +1275,8 @@ route("POST", /^\/api\/projects\/([a-z0-9-]+)\/raw\/(.+)$/, async (req, res, [id
   const rawDir = path.join(dir, "assets", "raw");
   mkdirSync(rawDir, { recursive: true });
 
-  const partPath = path.join(rawDir, `.${filename}.part`);
-  const targetPath = path.join(rawDir, filename);
+  const partPath = path.join(rawDir, `.${safeName}.part`);
+  const targetPath = path.join(rawDir, safeName);
 
   const cleanupPart = () => {
     try {

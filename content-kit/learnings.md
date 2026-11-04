@@ -167,3 +167,9 @@
    lưới 4 cột đẩy ô nhập ý tưởng xuống y≈1644 (mất khỏi màn 900 px). Lưới 5 cột + 5 thẻ/trang mới giữ ô nhập ở y≈865.
 5. **GIF 9:16 nặng gấp ~3 lần 16:9 cùng chiều rộng.** Cảnh bản đồ nhiều nhiễu (property) không xuống dưới
    1,3 MB dù hạ 300 px/6 fps/48 màu → phải cho trần dung lượng riêng từng kit thay vì một trần chung.
+6. **Luật tên file ASCII-only là bẫy người Việt.** `writeRawFile` chỉ cho `[A-Za-z0-9._ ()-]` nên mọi ảnh
+   đặt tên có dấu bị chặn ngay ở `/api/quickstart`, mà project đã tạo trước đó vẫn nằm lại (mồ côi).
+   Bài học: validator cho dữ liệu người dùng phải đếm **byte UTF-8** chứ không phải code unit, và mọi
+   đường ghi file sau khi tạo tài nguyên phải có rollback.
+7. **Router tự decode tham số path rồi.** Decode thêm lần nữa ở handler làm tên file có `%` thật bị
+   từ chối oan. Trước khi thêm `decodeURIComponent`, đọc chỗ dispatch.

@@ -519,3 +519,6 @@ Hai kit cuối đều làm bằng script local 0đ, không qua LLM (mọi cầu 
   thêm push-in 6% + grain nhẹ (ffmpeg) và `loudnorm` → **PASS** −14,1 LUFS, 0 đứng.
 
 Bảng tiến độ sống: `node tools/f7-progress.mjs --write` → `docs/F7-TRACKER.md` (watcher 2 phút/lần).
+
+**Bản explainer giao lại 10:45:** bản 107 MB (grain mạnh) đổi sang bản nhẹ hơn — `noise=alls=2`, crf 23, preset slow,
+`loudnorm -14`: **8,9 MB**, QC vẫn **PASS 9/9**. Bản 107 MB không giao.

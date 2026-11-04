@@ -29,6 +29,7 @@
 
   MotionKit.registerScene("hook", (el, spec, c) => {
     const { P, L, board, rig, kit } = st();
+    P.setDeadline(null);
     st().curveSet = CWORLD.buildCurves(P, L, board);
     CWORLD.buildRoot(P, board, L, c);
     rig.camKey({ t: 0, cx: 0, cy: -30, s: 0.9 });
@@ -47,6 +48,7 @@
     // A scene that overran its window used to leave the pen busy, so every later scene queued behind the backlog and its
     // group was still half-drawn when the camera arrived. Each scene starts with a free pen.
     P.freePen();
+    P.setDeadline(c.end - 0.7); // the pen must be done before the camera leaves, not while the next node is on screen
     const r = CWORLD.buildNode(P, L, curveSet, spec, c);
     if (P.stat.lastEnd > c.end - 0.6) // the last words must be readable before the camera moves on
       console.warn(`[canvas] ${spec.id}: the pen finishes ${(P.stat.lastEnd - c.end).toFixed(1)} s from the scene end (needs <= -0.6): anchor the last items on earlier words or cut parts`);
@@ -108,6 +110,7 @@
 
   MotionKit.registerScene("recap", (el, spec, c) => {
     const { P, L, rig, kit } = st();
+    P.setDeadline(c.end - 0.9);
     // the whole map inside the safe box: centre of the box = (VIS.top + VIS.bottom) / 2
     // Sơ đồ chỉ chiếm nửa trên: danh sách kết luận nằm nửa dưới, không đè lên nhánh cuối.
     const bandTop = VIS.top, bandBottom = 1090, bandMid = (bandTop + bandBottom) / 2;

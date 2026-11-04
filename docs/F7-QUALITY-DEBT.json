@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-04T15:52+07:00",
- "verdict": "big-canvas: cảnh nhánh đã hết trống nửa dưới (v3-frame, QC pass). Còn 2 cảnh (s07, s08) pen vượt cửa sổ cảnh 1,9-2,6 s nên part cuối hiện trễ.",
+ "updated": "2026-11-04T20:45+07:00",
+ "verdict": "big-canvas: xong cả 3 nợ — cảnh nhánh hết trống nửa dưới (v4), pen không vượt cửa sổ cảnh, kit gốc đã nhận bản sửa. QC pass 9/9.",
  "items": [
   {
    "kit": "big-canvas",
@@ -14,9 +14,9 @@
    ],
    "task": ".agents/tasks/f7-redo-big-canvas.md",
    "log": "docs/verify/2026-11-04-f7-quality-debt/bc-render.log",
-   "redo_file": "out/big-canvas/big-canvas.v3-frame.mp4",
+   "redo_file": "out/big-canvas/big-canvas.v4-troncanh.mp4",
    "done_at": "2026-11-04 13:10",
-   "note": "v3 04/11 15:45: camera lùi dần trong cảnh nhánh (frameBand + 2 key) và mỗi cảnh bắt đầu với pen rảnh (P.freePen) nên không còn tồn đọng. Đo safe box trống: 47s 76,5→55,2%; 49,5s 38,1→20,0%; 51s 21,0→21,0%; 53s 36,2→12,4%. QC PASS 9/9. Còn nợ: pen vẫn vượt cảnh 2,6 s (s07) và 1,9 s (s08) — part cuối hiện trễ."
+   "note": "v4 04/11 15:59: camera lùi dần (frameBand), mỗi cảnh bắt đầu pen rảnh, và đặt deadline cảnh nên nét vẽ co lại để kết thúc trước khi cắt cảnh — không còn cảnh báo 'pen finishes ... from the scene end'. Đo safe box trống: 47s 76,5→55,2%; 49,5s 38,1→20,0%; 51s 21,0→21,0%; 53s 36,2→13,7%. Soi 52,8s: v3 thiếu 'lời cảm ơn/mã giảm giá/hỏi thăm', v4 có đủ. QC PASS 9/9."
   },
   {
    "kit": "explainer",

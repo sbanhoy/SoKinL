@@ -158,19 +158,36 @@
    *  zoom than that returns mode "tall": the scene then starts at its top and drifts down as parts are written.
    *  vis = safe box {top, bottom}; screenCy = the screen y of a camera key; view = { width, hubRx, padX, padY } */
   const MIN_S = 0.84;
+  /** horizontal extent of the group: its 560 px column, the icon badge on the outer side, and its lane */
+  function groupX(info) {
+    const ext = estRx(info.spec?.node?.label || "") + 64 + 48 + 14;
+    const gx = info.side < 0 ? [info.gx - ext, info.gx + 290] : [info.gx - 290, info.gx + ext];
+    if (info.laneX) { const edge = Math.abs(info.laneX) + 36; if (info.side < 0) gx[0] = Math.min(gx[0], -edge); else gx[1] = Math.max(gx[1], edge); }
+    return gx;
+  }
+
+  /** frame one horizontal band of a group (y0..y1 in world px) at up to `cap` zoom: the scene starts closer on the
+   *  part being written and pulls back to the whole cluster. Same width as framing(), so nothing is cut sideways;
+   *  returns null when the band cannot be shown above MIN_S (the caller then keeps the whole-cluster shot). */
+  function frameBand(info, vis, screenCy, view, y0, y1, cap = 1.55) {
+    const W = view.width ?? 1080, padX = view.padX ?? 56, padY = view.padY ?? 88;
+    const boxH = vis.bottom - vis.top, mid = (vis.top + vis.bottom) / 2, gx = groupX(info);
+    const s = Math.min(cap, (boxH - 2 * padY) / Math.max(1, y1 - y0), (W - 2 * padX) / (gx[1] - gx[0]));
+    if (s < MIN_S) return null;
+    return { mode: "fit", s, cx: (gx[0] + gx[1]) / 2, cy: (y0 + y1) / 2 - (mid - screenCy) / s, box: [y0, y1] };
+  }
+
   function framing(info, vis, screenCy, view = {}) {
-    const W = view.width ?? 1080, padX = view.padX ?? 34, padY = view.padY ?? 70;
+    const W = view.width ?? 1080, padX = view.padX ?? 56, padY = view.padY ?? 88;
     const boxH = vis.bottom - vis.top, mid = (vis.top + vis.bottom) / 2;
     const g = [info.top - 36, info.top + info.H + 24], hub = [-ROOT_RY - 16, ROOT_RY + 16];
-    // horizontal extent of the group: its 560 px column, the icon badge on the outer side, and its lane
-    const ext = estRx(info.spec?.node?.label || "") + 64 + 48 + 14;
-    let gx = info.side < 0 ? [info.gx - ext, info.gx + 290] : [info.gx - 290, info.gx + ext];
-    if (info.laneX) { const edge = Math.abs(info.laneX) + 36; if (info.side < 0) gx[0] = Math.min(gx[0], -edge); else gx[1] = Math.max(gx[1], edge); }
+    const gx = groupX(info);
     const hubRx = view.hubRx ?? 340, hubX = [-hubRx - 10, hubRx + 10];
     const withHub = { y: [Math.min(g[0], hub[0]), Math.max(g[1], hub[1])], x: [Math.min(gx[0], hubX[0]), Math.max(gx[1], hubX[1])] };
     for (const c of [withHub, { y: g, x: gx }]) {
       if (c === withHub && c.y[0] === g[0] && c.y[1] === g[1]) continue;       // the hub adds nothing vertically: same as the group alone
-      const s = Math.min(1, (boxH - 2 * padY) / (c.y[1] - c.y[0]), (W - 2 * padX) / (c.x[1] - c.x[0]));
+      // Cho phép phóng vào tối đa 1,22x: nhóm ít nội dung không còn lơ lửng giữa khung dọc.
+      const s = Math.min(1.22, (boxH - 2 * padY) / (c.y[1] - c.y[0]), (W - 2 * padX) / (c.x[1] - c.x[0]));
       if (s < MIN_S) continue;
       return { mode: "fit", s, cx: (c.x[0] + c.x[1]) / 2, cy: (c.y[0] + c.y[1]) / 2 - (mid - screenCy) / s, box: c.y, withHub: c === withHub };
     }
@@ -279,5 +296,5 @@
   /** half-width of the hub ring: measured once fonts are in, else estimated from the label (the camera is built before that) */
   const hubRx = (board) => CP_ROOT.rx || String(board.root?.label || "").length * 19 + 58;
 
-  window.CWORLD = { layout, route, framing, hubRx, rimPoint, rimSlot, buildRoot, buildCurves, buildNode, NODE_CY, GW, GX };
+  window.CWORLD = { layout, route, framing, frameBand, groupX, hubRx, rimPoint, rimSlot, buildRoot, buildCurves, buildNode, NODE_CY, GW, GX };
 })();

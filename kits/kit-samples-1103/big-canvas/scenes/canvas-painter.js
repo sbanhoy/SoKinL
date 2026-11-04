@@ -24,15 +24,27 @@
       return q;
     })();
     const stat = { lastEnd: 0, mark: Infinity }; // latest pen end so far; earliest start since the last reset (parts / scenes read these)
+    let deadline = null;                         // per-scene: every stroke must end by this time (see place)
     const tl = kit.tl;
     /** first start >= t0 where the pen is free for d seconds (requests are placed by time, not by build order) */
-    const claim = (t0, d) => {
-      let t = t0;
-      for (const [a, b] of [...busy].sort((x, y) => x[0] - y[0])) if (t < b && t + d + PEN_GAP > a) t = b;
-      busy.push([t, t + d + PEN_GAP]);
-      stat.lastEnd = Math.max(stat.lastEnd, t + d);
+    const claim = (t0, d) => place(t0, d).t;
+    /** same as claim, but returns { t, dur }: a scene can set a deadline (P.setDeadline) and the stroke is then squeezed
+     *  so it FINISHES inside the scene instead of running into the next one, where the camera has already moved on */
+    const place = (t0, d) => {
+      let t = t0, dur = d;
+      if (deadline != null) {
+        t = Math.min(t, Math.max(0, deadline - 0.35));                 // too late to be seen at all: write it at once
+        dur = Math.min(dur, Math.max(0.3, deadline - t));
+      }
+      for (const [a, b] of [...busy].sort((x, y) => x[0] - y[0])) if (t < b && t + dur + PEN_GAP > a) t = b;
+      if (deadline != null) {
+        t = Math.min(t, Math.max(0, deadline - 0.3));                    // the queue may have pushed it past the window
+        if (t + dur > deadline) dur = Math.max(0.25, deadline - t);
+      }
+      busy.push([t, t + dur + PEN_GAP]);
+      stat.lastEnd = Math.max(stat.lastEnd, t + dur);
       stat.mark = Math.min(stat.mark, t);
-      return t;
+      return { t, dur };
     };
 
     /** a div with a class, optional inner html and inline style, appended to parent */
@@ -99,11 +111,11 @@
 
     /** draw a path on in one pen move; the pen tip rides the same eased progress. Returns the start time actually used. */
     function ink(p, s, t0, d = 0.7, ease = "power2.inOut") {
-      const t = claim(t0, d);
+      const { t, dur } = place(t0, d);
       tl.set(p, { opacity: 1 }, t); // hidden until its pen move starts (a zero-length dash would leave a dot)
-      tl.fromTo(p, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d, ease, immediateRender: false }, t);
+      tl.fromTo(p, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: dur, ease, immediateRender: false }, t);
       rig.penSeg({
-        t0: t, t1: t + d, ease, wobble: false,
+        t0: t, t1: t + dur, ease, wobble: false,
         at: (u) => {
           // length read live: a ring is re-fitted when the fonts load, so a cached length would go stale
           const o = CP.worldPos(s.box, world), q = p.getPointAtLength(p.getTotalLength() * u);
@@ -115,8 +127,8 @@
 
     /** reveal a text span left to right under the pen; returns the start time actually used */
     function write(span, t0, d) {
-      const dur = d ?? Math.min(1.1, Math.max(0.35, span.textContent.length * 0.036));
-      const t = claim(t0, dur);
+      const want = d ?? Math.min(1.1, Math.max(0.35, span.textContent.length * 0.036));
+      const { t, dur } = place(t0, want);
       tl.fromTo(span, { clipPath: "inset(-15% 101% -15% -3%)" }, { clipPath: "inset(-15% -3% -15% -3%)", duration: dur, ease: "none", immediateRender: false }, t);
       rig.penSeg({
         t0: t, t1: t + dur, wobble: true,
@@ -131,8 +143,8 @@
     }
     /** same wipe for a span that lives in screen space (stickies): pen position is a screen point */
     function writeScreen(span, t0, d) {
-      const dur = d ?? Math.min(1.1, Math.max(0.35, span.textContent.length * 0.036));
-      const t = claim(t0, dur);
+      const want = d ?? Math.min(1.1, Math.max(0.35, span.textContent.length * 0.036));
+      const { t, dur } = place(t0, want);
       tl.fromTo(span, { clipPath: "inset(-15% 101% -15% -3%)" }, { clipPath: "inset(-15% -3% -15% -3%)", duration: dur, ease: "none", immediateRender: false }, t);
       rig.penSeg({
         t0: t, t1: t + dur, wobble: true,
@@ -176,7 +188,11 @@
     const relayout = () => fits.forEach((f) => f());
     const fit = (fn) => { fits.push(fn); fn(); };
 
-    return { h, svg, path, shape, setD, ink, write, writeScreen, text, icon, drawIcon, fit, relayout, claim, stat, kit, world, rig };
+    /** start a scene with a free pen: a scene that overran its window must not queue the next scene behind it */
+    const freePen = () => { busy.length = 0; stat.lastEnd = 0; }; // a scene starts with a free pen and its own clock
+    /** the scene window: strokes are squeezed so they end by t (null clears it) */
+    const setDeadline = (t) => { deadline = t; };
+    return { h, svg, path, shape, setD, ink, write, writeScreen, text, icon, drawIcon, fit, relayout, claim, freePen, setDeadline, stat, kit, world, rig };
   }
 
   window.CPaint = { create };

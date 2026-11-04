@@ -13,10 +13,14 @@ Phạm vi ghi: `demo/qd-1104/bc-demo/scenes/`, `out/big-canvas/`, `docs/`.
 - [x] 5. Render `out/big-canvas/big-canvas.v3-frame.mp4` + QC 9/9.
 - [x] 6. Soi 3 khung bằng vision; cập nhật `docs/F7-QUALITY-DEBT.json`; commit; handoff.
 
+- [x] 7. Deadline theo cảnh trong `canvas-painter.js` (`place()` + `setDeadline()`): nét vẽ cuối kết thúc trước khi cắt cảnh.
+- [x] 8. Port 3 file scenes sang `kits/kit-samples-1103/big-canvas`, smoke test 8 node, 0 lỗi.
+- [x] 9. Render `big-canvas.v4-troncanh.mp4`, QC 9/9; soi 52,8 s thấy đủ 3 chip cuối (v3 thiếu).
+
 ## Verify
 
 ```
-node tools/kit-gate/qc-kit.mjs out/big-canvas/big-canvas.v3-frame.mp4 --kit big-canvas
+node tools/kit-gate/qc-kit.mjs out/big-canvas/big-canvas.v4-troncanh.mp4 --kit big-canvas
 node tools/kit-gate/theme-gate.mjs --strict
 node tools/plan-gate.mjs
 ```

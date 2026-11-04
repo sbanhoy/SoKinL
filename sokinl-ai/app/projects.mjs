@@ -432,13 +432,54 @@ function applyProfileStyle(dir, styleId) {
   } catch {}
 }
 
+const FILENAME_MAX_BYTES = 200;
+
+// Tên file người dùng gửi lên phải đi qua được tên tiếng Việt, emoji và dấu câu
+// thường gặp, nhưng không được thoát khỏi assets/raw hay làm hỏng đường dẫn.
+// Trước 2026-11-04 luật này chỉ cho ASCII nên mọi file tên có dấu đều bị chặn.
+export function safeRawFilename(rawName) {
+  const name = String(rawName ?? "").normalize("NFC").trim();
+  const reject = (reason) =>
+    Object.assign(new Error("tên file không hợp lệ"), { status: 400, code: "FILENAME_REJECTED", filename: name, reason });
+  if (!name) throw reject("empty");
+  if (/[\u0000-\u001f\u007f]/.test(name)) throw reject("control");
+  // ".." kiểm trước dấu phân cách để chuỗi thoát đường dẫn báo đúng lý do.
+  if (name.includes("..")) throw reject("traversal");
+  if (/[/\\]/.test(name)) throw reject("separator");
+  if (/[<>:"|?*]/.test(name)) throw reject("reserved");
+  if (name.startsWith(".")) throw reject("leading-dot");
+  // APFS chặn ở 255 byte, tiếng Việt tốn 2–3 byte một ký tự: đếm byte, không đếm ký tự.
+  if (Buffer.byteLength(name, "utf8") > FILENAME_MAX_BYTES) throw reject("too-long");
+  return name;
+}
+
+export function filenameRejectText(reason) {
+  switch (reason) {
+    case "empty":
+      return "tên file rỗng";
+    case "too-long":
+      return "tên file quá dài (tối đa 200 byte)";
+    case "control":
+      return "tên file có ký tự điều khiển";
+    case "reserved":
+      return "tên file có ký tự không dùng được trên mọi máy";
+    case "separator":
+      return "tên file không được chứa dấu / hoặc \\";
+    case "traversal":
+    case "leading-dot":
+      return "tên file không dùng được";
+    default:
+      return "tên file không hợp lệ";
+  }
+}
+
 export function writeRawFile(id, filename, buffer) {
   const dir = safeProjectDir(id);
-  if (!/^[A-Za-z0-9._ ()\-]{1,120}$/.test(filename || "")) throw Object.assign(new Error("tên file không hợp lệ"), { status: 400 });
+  const safe = safeRawFilename(filename);
   const rawDir = path.join(dir, "assets", "raw");
   mkdirSync(rawDir, { recursive: true });
-  writeFileSync(path.join(rawDir, filename), buffer);
-  return { ok: true, file: path.join("assets", "raw", filename), rawCount: readdirSync(rawDir).length };
+  writeFileSync(path.join(rawDir, safe), buffer);
+  return { ok: true, file: path.join("assets", "raw", safe), rawCount: readdirSync(rawDir).length };
 }
 
 export function resolveProjectFile(id, rel) {

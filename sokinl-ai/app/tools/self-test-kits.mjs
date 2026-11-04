@@ -21,7 +21,8 @@ const EXPECTED_KITS = [
 ];
 
 // Verify registry contains exactly expected kits
-assert.strictEqual(KIT_LIST.length, 9, `KITS registry phải có 9 kit, hiện có ${KIT_LIST.length}`);
+// Con số này đi theo roadmap .agents/state/kit-roadmap.md; kit mới phải qua cổng G0–G3 (tools/kit-gate).
+assert.strictEqual(KIT_LIST.length, 16, `KITS registry phải có 16 kit, hiện có ${KIT_LIST.length}`);
 for (const id of EXPECTED_KITS) {
   assert.ok(KITS[id], `Kit "${id}" thiếu trong KITS registry`);
 }

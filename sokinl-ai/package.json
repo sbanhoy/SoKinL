@@ -8,7 +8,7 @@
     "start": "node app/server.mjs",
     "dev": "node --watch app/server.mjs",
     "preflight": "node app/preflight.mjs",
-    "test": "node app/tools/self-test-kits.mjs && node app/tools/test-pipeline-upgrade.mjs && node app/tools/test-safe-filename.mjs"
+    "test": "node app/tools/test-safe-filename.mjs && node app/tools/test-quickstart-rollback.mjs && node app/tools/self-test-kits.mjs && node app/tools/test-pipeline-upgrade.mjs"
   },
   "engines": {
     "node": ">=20"

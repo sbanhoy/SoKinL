@@ -198,7 +198,12 @@ build_args() { # $1 prompt, $2 timeout seconds, $3 model (rỗng = auto), $4 eff
   ARGS=("$AGY" -p "$1" --output-format json --json-schema "$SCHEMA" \
         --dangerously-skip-permissions --print-timeout "${2}s" --add-dir "$ROOT")
   [ "$OPT_MODE" != "auto" ] && ARGS+=(--mode "$OPT_MODE")
-  [ -n "${4:-}" ] && ARGS+=(--effort "$4")
+  # model họ claude-* của Antigravity không nhận --effort (agy trả "invalid model selection");
+  # với các model đó bỏ cờ effort, giữ nguyên model.
+  case "${3:-}" in
+    claude*) : ;;
+    *) [ -n "${4:-}" ] && ARGS+=(--effort "$4") ;;
+  esac
   [ -n "${3:-}" ] && ARGS+=(--model "$3")
   [ -n "${AGY_PROJECT:-}" ] && ARGS+=(--project "$AGY_PROJECT")
   return 0

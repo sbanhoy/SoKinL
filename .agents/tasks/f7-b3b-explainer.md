@@ -3,7 +3,7 @@
 <!-- meta
 mode=accept-edits
 effort=high
-model=
+model=claude-sonnet-4-6
 timeout_min=75
 risk=normal
 approved_by=lead

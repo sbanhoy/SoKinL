@@ -46,3 +46,14 @@ Nhật ký thi công (SDD ledger). Mỗi mục ghi lệnh + kết quả đo, kh�
 - app-teardown: v4 pass 9/9 nhưng có "850 TOPS" bịa → đã archive, quay lại trạng thái fail cho tới khi render v5.
 - Chặn: quota free `gemini-3.8-flash-high` hết trên 2 account, `gpt-oss-120b-medium` 503; english-learning treo
   "chờ 1h30" → `gem-task stop` + `resume`.
+
+## Cập nhật 04/11 09:25 — product-promo xong, worker free cạn
+
+| Kit | Đo được | Ghi chú |
+|---|---|---|
+| product-promo | 16,0s −13,8 pass | cắt 1,83s đen đầu bằng ffmpeg; QC 9/9; bản cũ vào `archive/` |
+| big-canvas | đang render | render local `hyperframes@0.8.75`, 10 cảnh; audio mix rỗng phải thay nhạc CC0 |
+| explainer, english-learning, kinetic-type | chưa có | glm-5.3 hết hạn mức tuần, gemini hết quota, gpt-oss hay treo |
+
+- `theme-gate --strict`: 6 lỗi → **4 lỗi** (explainer, english-learning, big-canvas, kinetic-type).
+- big-canvas worker treo 45 phút chờ background task không tồn tại → `gem-task stop`, render lock nhả.

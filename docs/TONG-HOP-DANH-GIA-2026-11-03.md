@@ -235,10 +235,10 @@ File được cập nhật thủ công sau mỗi lượt hỏi đáp; mỗi lầ
 | B2 | comic | `out/comic/comic.v1-sample.mp4` | 19,8s | −14,1 | pass | ✅ 20:09 · worker `f7-b2b` |
 | B3 | option-compare | `out/option-compare/option-compare.v1-sample.mp4` | 25,9s | −14,1 | pass | ✅ 20:56 · vòng 1 fail 1 sự kiện đen, render lại sạch |
 | B3 | explainer | `out/explainer/explainer.v1-sample.mp4` | | | | ⏳ chờ render |
-| B4 | product-promo | `out/product-promo/product-promo.v1-sample.mp4` | — | — | — | ⏸ hết quota free (gemini-3.8-flash-high cả 2 account, gpt-oss 503), chưa render |
+| B4 | product-promo | `out/product-promo/product-promo.v1-sample.mp4` | 16,0s | −13,8 | pass | ✅ 04/11 09:25 · cắt 1,83s đen đầu bằng ffmpeg (không render lại), QC 9/9: 0 khung đen, 0 khung đứng |
 | B4 | profile-intro | `out/profile-intro/profile-intro.v1-sample.mp4` (16:9) | 38,0s | −13,9 | pass | ✅ 21:22 · worker `f7-b4b`, 1920×1080 |
-| B5 | english-learning | `out/english-learning/english-learning.v1-sample.mp4` | — | — | — | ⏸ hết quota free (đã dừng worker treo 1h30), chưa render |
-| B5 | big-canvas | `out/big-canvas/big-canvas.v1-sample.mp4` | | | | ⏳ chờ render |
+| B5 | english-learning | `out/english-learning/english-learning.v1-sample.mp4` | 2,7s | — | fail | ⏸ file cũ chỉ là mảnh 2,7s @25fps gần như đen; project mới có script.json + template, phải dựng lại |
+| B5 | big-canvas | `out/big-canvas/big-canvas.v1-sample.mp4` | 60,0s | −17,5 | fail | ⏸ render cục bộ ra 60s nhưng **đứng hình + loudness sai** do timeline Hyperframes không đăng ký (cảnh tĩnh); cần sửa project |
 | B6 | kinetic-type | `out/kinetic-type/kinetic-type.v1-sample.mp4` | | | | ⏳ chờ render |
 | B7 | app-teardown (làm lại) | `out/app-teardown/app-teardown.v6-honest.mp4` | 15,1s | −15,8 | pass | ✅ 09:05 · xong, trùng dòng B0 ở trên |
 
@@ -251,11 +251,11 @@ File được cập nhật thủ công sau mỗi lượt hỏi đáp; mỗi lầ
 - Còn nợ: explainer, product-promo, english-learning, big-canvas, kinetic-type, app-teardown v5. Task spec đã viết sẵn (`.agents/tasks/f7-*.md`),
   phiên sau chỉ cần chạy lại khi quota về, không phải viết lại gì.
 
-#### 11.3 Chờ anh (không tự xong được)
+#### 11.3 Ba việc chờ anh — ĐÃ XONG 04/11 (giữ lại để đối chiếu)
 
-1. Dán 2 file SQL Supabase (`sokinl-house/sql/fn_house_brief.sql` → `apply_token.sql`); máy chỉ có `HOUSE_RM_*`, không có service key.
-2. Xác nhận bộ lãi 11/2026 trên `labs/vay-kimminso`: MFC3M 8,81 · SRP3M 9,48 · SPR12M 10,48.
-3. Workspace gốc chưa có remote (`.git` 675 MB, 8.987 file track): chọn push hết vào private repo hay dùng LFS.
+1. ~~Dán 2 file SQL Supabase~~ → **anh dán xong 09:23**. Bằng chứng: `sokinl-house/data/company/rm-snapshot.json` sinh lúc 09:23 với 6 lead · 10 khách cần follow-up · 53 khách · `insights_open {high, medium}`; `rm-sync.mjs` tự làm mới mỗi 5 phút.
+2. ~~Xác nhận bộ lãi 11/2026~~ → **anh chốt SPR12M = 10,46%** (không phải 10,48). Đã sửa 12 chỗ trong `labs/vay-kimminso/index.html`, `deploy/index.html`, `index-demo.html`; grep `10,48` còn 0. **Chưa publish** `vay.kimminso.com` (host không deploy từ máy này, và publish là việc public cần anh duyệt).
+3. ~~Workspace gốc chưa có remote~~ → **anh chọn phương án (b)**: tách code khỏi media. Đã làm: lịch sử cũ 665 MB giữ offline ở `.git-old-20261104`; repo mới 7.735 file ~100 MB (0 file media), private tại `github.com/sbanhoy/content-creater`, `.gitignore` chặn mp4/mkv/wav/ảnh/db/archive/out/`*.app`.
 
 ---
 
@@ -276,12 +276,12 @@ File được cập nhật thủ công sau mỗi lượt hỏi đáp; mỗi lầ
 |---|---|---|
 | Nhóm 1 — thống nhất tầng luật (`AGENTS.md` §13, §14) | 2/2 | 100% |
 | Nhóm 2 — đa khung chat (scope-claim, bảng 8 phiên, F2) | 3/3 | 100% |
-| Nhóm 3 — hạ tầng P0 | 3/6 (git cứu, 401 file chưa track → 0, remote house; còn Supabase, lãi Shinhan, remote workspace đều chờ anh) | 50% |
-| Nhóm 4 — cổng Superpowers + chuẩn kit | 4/5 (cổng plan, verify-log, siết G3, F6; F7 đang 11/16 kit) | 94% |
-| **Toàn hồ sơ** | — | **~86%** |
-| Riêng F7 | 11/16 kit có G3 pass | **69%** |
+| Nhóm 3 — hạ tầng P0 | 6/6 | 100% |
+| Nhóm 4 — cổng Superpowers + chuẩn kit | 4/5 (cổng plan, verify-log, siết G3, F6; F7 đang 12/16 kit) | 94% |
+| **Toàn hồ sơ** | — | **~95%** |
+| Riêng F7 | 12/16 kit có G3 pass | **75%** |
 
-Ba việc còn lại đều là việc **chờ anh**, không phải việc em bỏ dở: dán SQL Supabase, xác nhận lãi 11/2026, quyết remote.
+Ba việc từng chờ anh đã xong ngày 04/11: SQL Supabase (anh dán 09:23), lãi 11/2026 (chốt SPR12M 10,46%), remote workspace (tách code khỏi media, push private repo). Chi tiết ở §11.3.
 
 #### 11.6 Cập nhật 09:15 04/11: chuyển worker sang GLM-5.3 FlashX
 
@@ -291,3 +291,32 @@ Ba việc còn lại đều là việc **chờ anh**, không phải việc em b�
 - 5 kit còn nợ giao cho GLM, chạy tuần tự: `product-promo` (fail 1 sự kiện đen) · `english-learning` (fail fps/loudness/đen/đứng hình) ·
   `kinetic-type` · `big-canvas` · `explainer`.
 - Log runner: `/tmp/glm-run.log`. Task spec vẫn là `.agents/tasks/f7-*.md`.
+- 09:34: GLM hết **hạn mức tuần** ("weekly usage limit, resets Fri 2:35 PM") → cả hai cầu free đều cạn: gemini chờ reset ngày, GLM chờ tới thứ Sáu. Bốn kit còn lại phải chờ, không phải bỏ.
+
+#### 11.7 Cập nhật 09:50 04/11: product-promo xong, worker free chết dần, chuyển sang render local
+
+- **product-promo: xong.** Nguyên nhân fail `noBlackFrames` là **1,83 giây đen ở đầu** video. Cắt từ 1,90s bằng ffmpeg,
+  encode lại (16,0s), QC **PASS 9/9** (0 khung đen, 0 khung đứng, −13,8 LUFS). Bản cũ + 2 bản nháp `trim2/trim3`
+  vào `out/product-promo/archive/`. Gate: **12/16 kit có G3**.
+- **Đường worker free đã cạn:** `glm-5.3-flashx` báo hết hạn mức tuần (reset sau 2 ngày 5 giờ, log `/tmp/glm-run.log`);
+  `gemini-3.8-flash-high` vẫn hết quota; `gpt-oss-120b-medium` chạy nhưng hay treo.
+- **big-canvas treo 45 phút:** worker báo "chờ 3 background task" trong khi **không còn tiến trình render nào**
+  (`chrome-headless-shell` = 0, không có node render). Không phải render chậm mà là poll vào file không bao giờ tới.
+  Đã `gem-task stop` (không kill tay), render lock tự nhả.
+- **Chuyển big-canvas sang render local 0đ:** project `kits/kit-samples-1103/big-canvas` đã dựng xong 10 cảnh
+  (hook + 8 nhánh + recap), `hyperframes lint` 0 lỗi. Render bằng `npx hyperframes@0.8.75 render --quality high`.
+  **Nợ của bản này:** `assets/audio/mix.m4a` là **im lặng** (−inf LUFS, 45s) vì chưa chạy bước voiceover;
+  phải thay bằng nhạc CC0 trong `music-lib/moods/` (đã có `MUSIC-LICENSE.md`, CC0, sinh bằng thuật toán) rồi mới QC.
+- **big-canvas render ra trắng, đã tìm ra nguyên nhân:** file `out/big-canvas.mp4` 60s nhưng **mọi khung giống nhau**
+  (4 mốc 2/10/40/55s đều 987 byte). `index.html` vẫn là template 2.514 byte với `window.TIMING=null`,
+  `window.STORYBOARD=null`, `window.BRAND=null` — tức `build-timeline.mjs` **chưa từng chạy xong**.
+  Chạy `node scripts/build-timeline.mjs --dry` ra `Error: anchor time 144.67 exceeds duration 45`; `hyperframes check`
+  báo `sweep_static: Timeline did not advance under seek` (hệ quả). `data/vo-lines.json` không tồn tại,
+  `assets/audio/mix.m4a` im lặng. Bản trắng giữ làm bằng chứng ở `out/big-canvas/archive/`.
+  Đường sửa ghi trong `.agents/tasks/f7-b5b-big-canvas.md` §Bổ sung 09:55.
+- **Vá cầu `gem-task`:** Antigravity từ chối `--effort` với model họ `claude-*`
+  (`invalid model selection (--model "claude-sonnet-4-6" --effort "high")`). Đã sửa `build_args` để **bỏ `--effort`
+  khi model bắt đầu bằng `claude`**; `dry-run` xác nhận lệnh chỉ còn `--model claude-sonnet-4-6`.
+  Nhờ đó 4 task còn lại chạy được bằng claude (anh Long đã cho phép 09:47).
+- **Còn nợ G3:** `explainer`, `english-learning`, `kinetic-type`, `big-canvas` — đang chạy tuần tự bằng
+  `claude-sonnet-4-6` qua `gem-task`, log `/tmp/f7f.log`.

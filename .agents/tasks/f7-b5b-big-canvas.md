@@ -61,3 +61,23 @@ Mỗi nhánh 2–3 nút con, tổng 10–12 nút; chữ ngắn ≤ 4 từ/nút. 
 - Mọi lệnh dài (voice, align, render) chạy **foreground**. Nếu buộc phải chạy nền thì phải tự `sleep 30` rồi kiểm file,
   lặp lại trong cùng lượt, tới khi có artifact rồi mới kết luận.
 - Trả kết quả cuối chỉ khi: (a) đã đạt Acceptance, hoặc (b) ghi `status: blocked` + lý do cụ thể + lệnh đã chạy.
+
+## Bổ sung 2026-11-04 09:55 — vì sao bản render đầu ra trắng
+
+Render local `npx hyperframes@0.8.75 render --quality high` chạy xong nhưng **mọi khung giống nhau, trắng trơn**
+(qc-kit: `noFrozenFrames` fail, loudness −70, truePeak null; 4 khung cách nhau 2/10/40/55s đều 987 byte).
+
+Nguyên nhân đo được, không phải đoán:
+
+1. `index.html` vẫn là **template 2.514 byte**: `window.TIMING=null`, `window.STORYBOARD=null`, `window.BRAND=null`.
+   `build-timeline.mjs` chưa từng chạy xong nên không có gì để vẽ.
+2. `node scripts/build-timeline.mjs --dry` báo: `Error: anchor time 144.66666666666666 exceeds duration 45`
+   (đọc `data/timeline-config.json` / music-plan; anchor 144,67s nằm ngoài duration 45s).
+3. `npx hyperframes check` cũng báo `sweep_static: Timeline did not advance under seek` — đúng hệ quả của (1).
+4. `assets/audio/mix.m4a` là **im lặng** (−inf), 45s; `data/vo-lines.json` **không tồn tại** (chưa chạy voiceover).
+
+Đường sửa, theo đúng thứ tự engine:
+`node scripts/generate-voiceover.mjs` → `node scripts/align-voiceover.mjs` → `node scripts/compose-synth-music.mjs`
+→ `node scripts/build-timeline.mjs` (phải inject TIMING/STORYBOARD; kiểm `grep -c 'window.TIMING=null' index.html` = 0)
+→ `npx hyperframes@0.8.75 check` phải hết `sweep_static` → render → `qc-kit` PASS.
+Nếu anchor 144,67 vẫn còn: sửa `data/timeline-config.json` cho khớp duration 45 (hoặc đặt 45–50s) trước khi build.

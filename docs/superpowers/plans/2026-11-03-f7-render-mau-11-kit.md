@@ -16,9 +16,9 @@
 - [x] B1 `tech`, `property`
 - [x] B2 `farm`, `comic`
 - [x] B3a `option-compare` xong · [ ] B3b `explainer` nợ quota
-- [x] B4b `profile-intro` (16:9) xong · [ ] B4a `product-promo` nợ quota
-- [ ] B5 `english-learning`, `big-canvas` (nợ quota)
-- [ ] B6 `kinetic-type` (nợ quota)
+- [x] B4b `profile-intro` (16:9) xong · [x] B4a `product-promo` xong 04/11 09:25 (cắt 1,83s đen, QC 9/9)
+- [ ] B5 `english-learning`, `big-canvas` (big-canvas đang render local; english-learning nợ)
+- [ ] B6 `kinetic-type` (nợ)
 
 ## Giai đoạn C — đồng bộ hồ sơ (sau mỗi đợt)
 

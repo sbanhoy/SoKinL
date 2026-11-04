@@ -1,0 +1,117 @@
+{
+  "skill_name": "agentvid-motion-kinetic-type-9x16",
+  "title": "Kinetic Type 9:16: Chữ động, quote, insight và số liệu (music-only, 9:16)",
+  "aspect": "portrait-9x16-universal",
+  "defaultLanguage": "vi",
+  "defaultStyle": "ink-editorial",
+  "styleTokens": {
+    "--bg": "palette.bg",
+    "--ink": "palette.ink",
+    "--accent": "palette.accent",
+    "--accent2": "palette.accent2",
+    "--mute": "palette.mute",
+    "--surface": "palette.surface",
+    "--sans": "fonts.body",
+    "--display": "fonts.display",
+    "--mono": "fonts.mono"
+  },
+  "styles": {
+    "ink-editorial": {
+      "title": "Ink Editorial",
+      "for": "giấy ngà, mực đen, gạch chân marker, phù hợp câu quote sâu sắc, triết lý, bài học kinh doanh",
+      "cards": [
+        "paper-title-card",
+        "marker-underline-title",
+        "typewriter-moves"
+      ],
+      "music": "calm organic lo-fi / acoustic texture, no hard drop",
+      "palette": {
+        "bg": "#f7f4ed",
+        "ink": "#18181b",
+        "surface": "#ebe7dc",
+        "accent": "#ea580c",
+        "accent2": "#f59e0b",
+        "mute": "#71717a"
+      }
+    },
+    "neon-signal": {
+      "title": "Neon Signal",
+      "for": "nền tối, chữ phát sáng, glitch nhẹ, phù hợp tin công nghệ đột phá, AI vibe, cảnh báo",
+      "cards": [
+        "glitch-cycle",
+        "gradient-word-sweep",
+        "scanline-annotate-focus"
+      ],
+      "music": "cyberpunk synth / dark techno beat, sharp digital drops",
+      "palette": {
+        "bg": "#09090b",
+        "ink": "#f4f4f5",
+        "surface": "#18181b",
+        "accent": "#00ffcc",
+        "accent2": "#ff007f",
+        "mute": "#a1a1aa"
+      }
+    },
+    "kinetic-brutal": {
+      "title": "Kinetic Brutal",
+      "for": "chữ khối lớn, bung theo cụm từ, tương phản cực mạnh, nhịp dồn dập, tuyên ngôn năng lượng cao",
+      "cards": [
+        "flying-words",
+        "word-relay-geometry",
+        "type-assembly-moves"
+      ],
+      "music": "energetic drill / trap beat, hard hits",
+      "palette": {
+        "bg": "#000000",
+        "ink": "#ffffff",
+        "surface": "#27272a",
+        "accent": "#ff3b30",
+        "accent2": "#ffcc00",
+        "mute": "#8e8e93"
+      }
+    }
+  },
+  "brand": {
+    "name": "SoKinL AI"
+  },
+  "fonts": [
+    {
+      "family": "Be Vietnam Pro",
+      "weights": [
+        500,
+        700,
+        900
+      ]
+    },
+    {
+      "family": "JetBrains Mono",
+      "weights": [
+        500,
+        700
+      ]
+    }
+  ],
+  "sceneTypes": [
+    "01-hook-word",
+    "02-quote-assemble",
+    "03-number-slam",
+    "04-payoff",
+    "05-outro"
+  ],
+  "review": {
+    "brandBlocklist": [
+      "Facebook",
+      "TikTok",
+      "Zalo",
+      "Shopee",
+      "Lazada"
+    ],
+    "checklist": [
+      "Chữ trên màn hình luôn nằm trong safe box 9:16 (aspect.json).",
+      "Không quá 5 từ / 30 ký tự trên mỗi dòng hiển thị chính.",
+      "Outro SoKinL AI giữ tối thiểu 1.0 s theo luật R1.",
+      "Âm thanh: nhạc nền -12dB đến -18dB so với đỉnh SFX."
+    ]
+  },
+  "narration": "none"
+}

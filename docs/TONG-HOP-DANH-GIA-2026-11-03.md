@@ -549,5 +549,7 @@ Anh Long: "Làm toàn bộ đi em". Đã sửa 5 việc còn sống trong bảng
 | E-NEW-7 | `telegram.mjs`: bỏ đoán trạng thái từ file `pid`; chỉ kết luận fail khi run **im 120s** (`RUN_GRACE_MS`) mà không có `RESULT.json`; khoá chống trùng đổi từ `runId:status` sang **`runId`**, `seedExistingRuns` cũng seed theo `runId` | Restart `com.sokinl.house`: không bắn lại 107 run cũ (tg-sent.log đứng ở 995) |
 | E-NEW-8 | `telegram.mjs formatReport`: ẩn `Phòng:` / `Người nhận:` khi là `—`; chỉ in khối QC khi thực có dữ liệu QC; summary lấy thêm `note`/`error`/`reason` từ `RESULT.json` | Gọi trực tiếp `formatReport` với run CLI thật: tin còn 4 dòng, hiện đúng `Your AI credits balance is too low to continue.` thay vì `Tiến trình worker dừng bất thường` |
 
-Còn nguyên: **E-NEW-5** (publish `vay.kimminso.com`) — chờ anh duyệt deploy.
+**E-NEW-5 ĐÓNG 11:52** (anh duyệt "Duyệt"): repo thật `~/Developer/vscode/shinhan-banker-web`, sửa 4 chỗ SPR12M
+10,48 → 10,46, `build_worker.py` sinh lại `worker.js` (CI bắt buộc), push `bd2adb7`, Actions deploy success.
+Kiểm trang thật: `curl https://vay.kimminso.com/` trả **4 chỗ 10,46%, 0 chỗ 10,48%**.
 Ghi chú: E-NEW-7/8 verify bằng code path + gọi hàm trực tiếp, chưa có run thật nào fail sau khi sửa để chứng kiến end-to-end.

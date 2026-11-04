@@ -1,0 +1,193 @@
+{
+  "title": "Cửa hàng online không chỉ là website",
+  "source": "Tự viết, không số liệu.",
+  "audience": {
+    "who": "Bạn mới mở shop",
+    "knows": "Có web, nhận đơn",
+    "wants": "Biết cần gì",
+    "worry": "Sợ quá nhiều"
+  },
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Thiện Minh",
+    "tempo": 1
+  },
+  "align": "auto",
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "lines": [
+        {
+          "text": "Cửa hàng online."
+        },
+        {
+          "text": "Nhiều người nghĩ chỉ cần một cái website."
+        },
+        {
+          "text": "Mở ra rồi mới thấy thiếu đủ thứ."
+        }
+      ]
+    },
+    {
+      "id": "s02-web",
+      "lines": [
+        {
+          "text": "Website là mặt tiền."
+        },
+        {
+          "text": "Có trang chủ, danh mục, sản phẩm,"
+        },
+        {
+          "text": "tìm kiếm, giỏ hàng, thanh toán."
+        },
+        {
+          "text": "Ảnh, mô tả, giá. Khách nhìn là biết."
+        }
+      ]
+    },
+    {
+      "id": "s03-channels",
+      "lines": [
+        {
+          "text": "Nhưng khách không chỉ ghé một chỗ."
+        },
+        {
+          "text": "Họ thấy bạn trên mạng xã hội, trên sàn, trong tin nhắn."
+        },
+        {
+          "text": "Có người chủ động tìm, có người tình cờ thấy."
+        },
+        {
+          "text": "Kênh nào cũng phải hiện đúng."
+        }
+      ]
+    },
+    {
+      "id": "s04-ads",
+      "lines": [
+        {
+          "text": "Muốn người ta tìm thấy thì phải quảng cáo."
+        },
+        {
+          "text": "Quảng cáo kéo người lạ về nhanh."
+        },
+        {
+          "text": "Còn muốn bền thì phải có nội dung:"
+        },
+        {
+          "text": "bài viết, video, email."
+        },
+        {
+          "text": "Chi phí đo được."
+        }
+      ]
+    },
+    {
+      "id": "s05-stock",
+      "lines": [
+        {
+          "text": "Hàng hoá phải đếm được."
+        },
+        {
+          "text": "Hết hàng thì mất khách."
+        },
+        {
+          "text": "Tồn quá nhiều thì mất vốn."
+        },
+        {
+          "text": "Chậm vòng quay."
+        },
+        {
+          "text": "Biết số tồn để giảm giá combo."
+        }
+      ]
+    },
+    {
+      "id": "s06-ship",
+      "lines": [
+        {
+          "text": "Thanh toán và giao hàng là lúc khách sốt ruột nhất."
+        },
+        {
+          "text": "Đóng gói đúng hẹn, phí rõ ràng, thời gian nói trước."
+        },
+        {
+          "text": "Đơn giao đúng thì khách quay lại."
+        }
+      ]
+    },
+    {
+      "id": "s07-care",
+      "lines": [
+        {
+          "text": "Chăm sóc khách cũ rẻ hơn tìm khách mới."
+        },
+        {
+          "text": "Một vòng lặp:"
+        },
+        {
+          "text": "mua, dùng, đánh giá."
+        },
+        {
+          "text": "Cảm ơn, hỏi thăm, gửi mã giảm giá."
+        },
+        {
+          "text": "Khách mua lại là lãi nhất."
+        }
+      ]
+    },
+    {
+      "id": "s08-data",
+      "lines": [
+        {
+          "text": "Dữ liệu đơn hàng cho biết cái gì đang chạy."
+        },
+        {
+          "text": "Đừng xem hết."
+        },
+        {
+          "text": "Chọn vài chỉ số:"
+        },
+        {
+          "text": "lượt mua, tỉ lệ lỗi."
+        }
+      ]
+    },
+    {
+      "id": "s09-auto",
+      "lines": [
+        {
+          "text": "Việc lặp lại thì giao cho máy."
+        },
+        {
+          "text": "Máy tự nhắc, tự báo, tự xác nhận theo luật mình đặt."
+        },
+        {
+          "text": "Người chỉ nghĩ việc khó."
+        }
+      ]
+    },
+    {
+      "id": "s10-recap",
+      "outro": true,
+      "lines": [
+        {
+          "text": "Nhìn lại: website, kênh bán, quảng cáo,"
+        },
+        {
+          "text": "hàng hoá, giao hàng, chăm sóc,"
+        },
+        {
+          "text": "dữ liệu, tự động hoá."
+        },
+        {
+          "text": "Cửa hàng chỉ là phần nổi."
+        },
+        {
+          "text": "Phía sau là cả một hệ thống."
+        }
+      ]
+    }
+  ],
+  "language": "vi"
+}

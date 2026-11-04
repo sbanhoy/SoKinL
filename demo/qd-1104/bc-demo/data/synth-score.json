@@ -1,0 +1,54 @@
+{
+  "tempo": 90,
+  "bars": 30,
+  "seed": 598204638,
+  "key": "Am",
+  "chords": [
+    "Fmaj7",
+    "G",
+    "C",
+    "Am7"
+  ],
+  "chordBars": 1,
+  "sections": [
+    {
+      "name": "calm",
+      "bar": 0,
+      "bars": 4,
+      "pattern": "calm",
+      "energy": 0.45
+    },
+    {
+      "name": "drive",
+      "bar": 4,
+      "bars": 12,
+      "pattern": "drive",
+      "energy": 0.75
+    },
+    {
+      "name": "break",
+      "bar": 16,
+      "bars": 1,
+      "pattern": "break",
+      "energy": 0.6
+    },
+    {
+      "name": "drop",
+      "bar": 17,
+      "bars": 8,
+      "pattern": "pulse",
+      "energy": 1
+    },
+    {
+      "name": "outro",
+      "bar": 25,
+      "bars": 5,
+      "pattern": "calm",
+      "energy": 0.5
+    }
+  ],
+  "drops": [
+    17
+  ],
+  "fadeOutBeats": 4
+}

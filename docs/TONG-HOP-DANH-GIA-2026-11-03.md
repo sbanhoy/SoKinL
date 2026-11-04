@@ -553,3 +553,23 @@ Anh Long: "Làm toàn bộ đi em". Đã sửa 5 việc còn sống trong bảng
 10,48 → 10,46, `build_worker.py` sinh lại `worker.js` (CI bắt buộc), push `bd2adb7`, Actions deploy success.
 Kiểm trang thật: `curl https://vay.kimminso.com/` trả **4 chỗ 10,46%, 0 chỗ 10,48%**.
 Ghi chú: E-NEW-7/8 verify bằng code path + gọi hàm trực tiếp, chưa có run thật nào fail sau khi sửa để chứng kiến end-to-end.
+
+
+---
+
+### Lượt 16: Đóng nợ chất lượng F7 — hai bản v2 "câu kể" (13:10 ngày 04/11/2026)
+
+Anh Long chốt tiêu chí: **dễ hiểu, dễ nhìn, dễ nhớ**, không chọn theo độ dài. Demo 12:31 duyệt hướng "câu kể".
+
+| Kit | Bản mới | Dài | QC |
+|---|---|---|---|
+| big-canvas | `out/big-canvas/big-canvas.v2-cauke.mp4` | 78s | PASS 9/9, 0 freeze, −14,2 LUFS |
+| explainer | `out/explainer/explainer.v2-cauke.mp4` | 78,4s | PASS 9/9, 0 freeze, −14 LUFS |
+
+Đã sửa: kịch bản từ nhãn rời thành câu kể (31 câu, giữ từ neo cho engine); bỏ cảnh "Hiểu nôm na";
+grain explainer 0,22 → 0,05; drift 5% đặt ở tầng composition (không hậu kỳ ffmpeg); recap 8 dòng hạ còn 40px;
+padding khung 34 → 56.
+
+**Còn nợ bố cục engine** (đo bằng vision, chưa sửa): explainer có khung trống ~2s ở cảnh 3 (entrance);
+cảnh branch của big-canvas còn khoảng trống dưới; recap vẫn che một phần sơ đồ. Sửa cần đụng
+`scenes/canvas-world.js` + `explainer-layout.js`, khoảng 2-3 giờ, chưa làm.

@@ -1,0 +1,14 @@
+{
+  "synth": true,
+  "bpm": 90,
+  "beat0": 0,
+  "dropScene": "s07-care",
+  "dropBeat": 68,
+  "output": "assets/audio/music/bgm-raw.wav",
+  "beats": "assets/audio/music/beats.json",
+  "segments": [],
+  "fadeOut": {
+    "beat": 100,
+    "seconds": 2.67
+  }
+}

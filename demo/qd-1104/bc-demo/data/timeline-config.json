@@ -1,0 +1,28 @@
+{
+ "duration": 78,
+ "language": "vi",
+ "fps": 30,
+ "tempo": 1,
+ "kick": [
+  [
+   16,
+   64
+  ],
+  [
+   68,
+   100
+  ]
+ ],
+ "drops": [
+  68
+ ],
+ "anchors": {
+  "s07-care": {
+   "scene": {
+    "beat": 68
+   }
+  }
+ },
+ "outroBed": null,
+ "musicDb": 0.5
+}

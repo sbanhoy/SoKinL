@@ -1,32 +1,38 @@
 {
-  "updated": "2026-11-04T11:30+07:00",
-  "verdict": "Anh Long: chất lượng không bằng bản cũ — chấp nhận skip, phải sửa lại",
+  "updated": "2026-11-04T13:10+07:00",
+  "verdict": "Đã sửa lại 04/11 13:10 — v2-cauke cho cả hai, QC pass. Còn nợ bố cục engine (xem docs/TONG-HOP §Lượt 16).",
   "items": [
     {
       "kit": "big-canvas",
       "file": "out/big-canvas/big-canvas.v1-sample.mp4",
       "qc": "pass",
-      "quality": "redo",
+      "quality": "done",
       "reasons": [
         "còn cảnh báo text_occluded \"Kênh bán\" (chữ bị ảnh pen-art che) ở 13,89-19,44s",
         "voice VieNeu một take, nhịp đều, ít nhấn",
         "nhạc bed synth đều, không có drop thật"
       ],
       "task": ".agents/tasks/f7-redo-big-canvas.md",
-      "log": "docs/verify/2026-11-04-f7-quality-debt/bc-render.log"
+      "log": "docs/verify/2026-11-04-f7-quality-debt/bc-render.log",
+      "redo_file": "out/big-canvas/big-canvas.v2-cauke.mp4",
+      "done_at": "2026-11-04 13:10",
+      "note": "Kịch bản viết lại thành câu kể (31 câu), voice đọc câu, drift 5% ở tầng composition, không hậu kỳ grain; QC pass 9/9."
     },
     {
       "kit": "explainer",
       "file": "out/explainer/explainer.v1-sample.mp4",
       "qc": "pass",
-      "quality": "redo",
+      "quality": "done",
       "reasons": [
         "push-in 6% + grain nhẹ là hack để qua noFrozenFrames, không phải thiết kế",
         "nhịp cảnh tĩnh (nhiều đoạn giữ ≥2s) chưa sửa ở nguồn",
         "music-only, không voice/caption"
       ],
       "task": ".agents/tasks/f7-redo-explainer.md",
-      "log": "docs/verify/2026-11-04-f7-quality-debt/explainer.ffprobe.json"
+      "log": "docs/verify/2026-11-04-f7-quality-debt/explainer.ffprobe.json",
+      "redo_file": "out/explainer/explainer.v2-cauke.mp4",
+      "done_at": "2026-11-04 13:10",
+      "note": "Bỏ cảnh lý thuyết, còn 6 cảnh, grain 0,22 → 0,05, drift 5% ở tầng composition, loudnorm -14, QC pass 9/9. Chưa có voice (kit music-only)."
     }
   ]
 }

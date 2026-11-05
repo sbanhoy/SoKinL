@@ -384,14 +384,34 @@ runner.registerCustom("deliver", async (ctx) => {
     }
   })();
   const pick = (names) => names.map((n) => path.join(rendersDir, n)).find((p) => existsSync(p));
-  const master =
-    [path.join(outDir, masterName), path.join(rendersDir, masterName), ...list.filter((n) => n.endsWith(".mp4") && !n.includes("-social")).map((n) => path.join(rendersDir, n))]
-      .filter((p) => existsSync(p))
-      .sort((a, b) => b.length - a.length)[0] || pick([`${brand.slug || "video"}.mp4`]);
+  // [FIX 2026-11-05]: kit house-review render ra out/review.mp4 (không phải renders/master-*), nên deliver
+  // không tìm thấy master và auto-build chết ở bước cuối với "không thấy file MP4 nào trong renders/".
+  // Lấy thêm ứng viên trong out/ và chọn theo mtime thật (trước đây sort theo độ dài chuỗi nên chọn sai).
+  const outList = readdirSafe(outDir);
+  const isMasterish = (n) => n.endsWith(".mp4") && !n.includes("-social") && !n.includes("-hook");
+  const mtimeOf = (p) => {
+    try {
+      return statSync(p).mtimeMs;
+    } catch {
+      return 0;
+    }
+  };
+  const master = [
+    path.join(outDir, masterName),
+    path.join(rendersDir, masterName),
+    ...list.filter(isMasterish).map((n) => path.join(rendersDir, n)),
+    ...outList.filter(isMasterish).map((n) => path.join(outDir, n)),
+  ]
+    .filter((p) => existsSync(p))
+    .sort((a, b) => mtimeOf(b) - mtimeOf(a))[0] || pick([`${brand.slug || "video"}.mp4`]);
   const social =
     [path.join(outDir, socialName), ...list.filter((n) => n.includes("-social") && n.endsWith(".mp4")).map((n) => path.join(rendersDir, n))].find((p) => existsSync(p)) || null;
-  if (!master) throw new Error("không thấy file MP4 nào trong renders/ — chạy Render trước");
-  copyFileSync(master, path.join(outDir, masterName));
+  if (!master) {
+    const seen = [...outList, ...list].filter((n) => n.endsWith(".mp4")).join(", ") || "không có mp4 nào";
+    throw new Error(`không thấy file MP4 nào trong renders/ hay out/ — chạy Render trước (đang có: ${seen})`);
+  }
+  const destMaster = path.join(outDir, masterName);
+  if (path.resolve(master) !== path.resolve(destMaster)) copyFileSync(master, destMaster);
   ctx.log(`✓ out/${masterName} ← ${path.relative(dir, master)} (${(statSize(master) / 1048576).toFixed(1)} MB)`, "system");
   if (social) {
     copyFileSync(social, path.join(outDir, socialName));

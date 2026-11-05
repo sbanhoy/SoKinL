@@ -513,7 +513,9 @@ export class JobRunner {
             }
           }
 
-          state.state = "done";
+          // [FIX 2026-11-05]: giữ trạng thái "warn" của bước mềm đã lỗi, không ghi đè thành "done"
+          // (trước đây gate/aiReview lỗi vẫn hiện ✓ trên UI, người dùng tưởng video đã được duyệt).
+          if (state.state !== "warn") state.state = "done";
           state.endedAt = new Date().toISOString();
           try { this.journal?.save(job); } catch {}
         } finally {

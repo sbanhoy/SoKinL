@@ -68,8 +68,17 @@ export async function preflight() {
   for (const kit of KIT_LIST) {
     const dir = path.join(SKILLS_DIR, kit.skillName);
     const ok = existsSync(path.join(dir, "SKILL.md"));
-    add(`skill-${kit.id}`, `Skill ${kit.name}`, ok, ok ? dir : "chưa cài vào ~/.claude/skills",
-      `giải nén kit vào ${SKILLS_DIR}/${kit.skillName}`);
+    // [FIX 2026-11-05]: skill theo kit là chỉ tiêu "tuỳ chọn" — thiếu skill của một kit chưa dùng
+    // không được làm cả máy chủ báo đỏ (toast "Máy chủ còn thiếu công cụ" hiện ở mọi trang).
+    // Kit thiếu skill vẫn hiện ✗ trong tab Kiểm tra máy chủ, và sẽ chặn đúng lúc tạo video của kit đó.
+    checks.push({
+      id: `skill-${kit.id}`,
+      label: `Skill ${kit.name}`,
+      ok,
+      detail: ok ? dir : "chưa cài vào ~/.claude/skills",
+      hint: `giải nén kit vào ${SKILLS_DIR}/${kit.skillName}`,
+      optional: true,
+    });
   }
 
   const workspace = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -79,12 +88,12 @@ export async function preflight() {
   add("keys", "API keys (tuỳ chọn)", true, keys.length ? keys.join(", ") : "không có key — dùng VieNeu + synth CC0 (miễn phí)",
     "không bắt buộc; có SONIOX_API_KEY thì align chuẩn hơn, có GEMINI/ELEVENLABS thì thêm giọng/nhạc cloud");
 
-  return { ok: checks.every((c) => c.ok || c.id === "keys"), checks, checkedAt: new Date().toISOString() };
+  return { ok: checks.every((c) => c.ok || c.optional || c.id === "keys"), checks, checkedAt: new Date().toISOString() };
 }
 
 if (process.argv[1] && process.argv[1].endsWith("preflight.mjs")) {
   preflight().then((r) => {
-    for (const c of r.checks) console.log(`${c.ok ? "✓" : "✗"} ${c.label.padEnd(38)} ${c.detail}`);
+    for (const c of r.checks) console.log(`${c.ok ? "✓" : c.optional ? "–" : "✗"} ${c.label.padEnd(38)} ${c.detail}${c.optional && !c.ok ? " (tuỳ chọn — chỉ cần khi dùng kit này)" : ""}`);
     process.exit(r.ok ? 0 : 1);
   });
 }

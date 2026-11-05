@@ -150,6 +150,18 @@ async function aiReviewForJob(ctx) {
   const gates = Array.isArray(ctx.meta?.gates) && ctx.meta.gates.length ? ctx.meta.gates : ["A", "B"];
   for (const gate of gates) {
     ctx.log(`\n▶ AI review gate ${gate}`);
+    // [FIX 2026-11-05]: kit có reviewer trong skill nhưng skill thiếu script (vd house-review chỉ có
+    // SKILL.md + template) thì trước đây lệnh python lỗi, bước mềm bị đánh dấu done → UI hiện ✓
+    // "duyệt thật" trong khi video chưa hề được đọc. Giờ nói thẳng là bỏ qua và đánh dấu warn.
+    if (rootScript) {
+      const scriptName = gate === "A" ? "review-script.py" : gate === "B" ? "review-ui.py" : null;
+      if (scriptName && !existsSync(path.join(sk, "scripts", scriptName))) {
+        ctx.log(`⚠ kit ${kit.id} chưa có ${scriptName} trong skill (${sk}/scripts) — bỏ qua gate ${gate}, KHÔNG stamp. Video này coi như chưa được AI duyệt.`, "error");
+        const st = ctx.job?.steps?.find((s) => s.id === "aiReview");
+        if (st) st.state = "warn";
+        continue;
+      }
+    }
     if (gate === "A") {
       await ctx.cmd(rootScript ? `python ${shq(sk + "/scripts/review-script.py")} --project .` : "python scripts/review-motion-script.py --project .");
     } else if (gate === "B") {

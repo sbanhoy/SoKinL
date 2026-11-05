@@ -119,6 +119,22 @@ function encode(audio) {
 }
 
 /* ---------- 4. qc ---------- */
+// [FIX 2026-11-05]: video dài bằng audio thật, nên so với audio chứ không so với CFG.duration.
+// Trước đây project khai duration 36 nhưng audio 32s → QC luôn durationOk:false dù bản dựng đúng.
+function expectedDuration() {
+  const src = arg("audio") || CFG.audio;
+  if (src) {
+    const p = path.resolve(ROOT, src);
+    if (existsSync(p)) {
+      try {
+        const d = +execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]).toString().trim();
+        if (Number.isFinite(d) && d > 0) return { seconds: d, from: "audio" };
+      } catch {}
+    }
+  }
+  return { seconds: DURATION, from: "config" };
+}
+
 function qc(mp4) {
   const probe = JSON.parse(execFileSync("ffprobe", ["-v", "error", "-show_entries",
     "format=duration,size,bit_rate:stream=codec_name,width,height,r_frame_rate", "-of", "json", mp4]).toString());
@@ -131,11 +147,13 @@ function qc(mp4) {
   const black = spawnSync("ffmpeg", ["-hide_banner", "-nostats", "-i", mp4, "-vf",
     "blackdetect=d=0.4:pix_th=0.06", "-f", "null", "-"], { encoding: "utf8" }).stderr || "";
   const blacks = (black.match(/black_start/g) || []).length;
+  const expect = expectedDuration();
   const report = {
     file: path.basename(mp4), duration: +dur.toFixed(2), w: v.width, h: v.height,
     fps: v.r_frame_rate, bitrate: +(+probe.format.bit_rate / 1e6).toFixed(2),
     lufs: m ? +m[1] : null, truePeak: tp ? +tp[1] : null, blackSegments: blacks,
-    durationOk: Math.abs(dur - DURATION) < 0.2,
+    expectDuration: +expect.seconds.toFixed(2), durationFrom: expect.from,
+    durationOk: Math.abs(dur - expect.seconds) < 0.5,
     loudOk: m ? Math.abs(+m[1] + 14) <= 1.5 : false,
   };
   writeFileSync(path.join(OUT, "qc.json"), JSON.stringify(report, null, 1));

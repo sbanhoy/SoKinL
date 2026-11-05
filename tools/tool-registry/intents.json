@@ -1,6 +1,118 @@
 {
- "version": 1,
+ "version": 2,
  "intents": [
+  {
+   "id": "power-bundle",
+   "aliases": [
+    "nạp skill",
+    "chọn skill",
+    "power bundle",
+    "skill router",
+    "vũ khí bắt buộc",
+    "chuẩn bị làm video"
+   ],
+   "steps": [
+    "skill-router",
+    "power-gate"
+   ],
+   "note": "Tự động tra cứu và cưỡng chế nạp đúng bộ skill/tool mạnh trước khi build."
+  },
+  {
+   "id": "gsap-motion-audit",
+   "aliases": [
+    "kiểm tra gsap",
+    "gsap gate",
+    "soi animation",
+    "kiểm tra chuyển động",
+    "chống đứng hình",
+    "seek safe"
+   ],
+   "steps": [
+    "gsap-gate",
+    "power-gate"
+   ],
+   "note": "Đảm bảo 16 rule GSAP seek-safe và kích hoạt SplitText/DrawSVG/Flip/MotionTiers."
+  },
+  {
+   "id": "ui-design-check",
+   "aliases": [
+    "kiểm tra ui",
+    "soi giao diện",
+    "impeccable",
+    "chống ai slop",
+    "kiểm tra html css",
+    "safe box"
+   ],
+   "steps": [
+    "impeccable-check"
+   ],
+   "note": "Quét 251 rules thiết kế của Impeccable (0đ, offline binary)."
+  },
+  {
+   "id": "kit-gate-qc",
+   "aliases": [
+    "kiểm tra kit",
+    "theme gate",
+    "qc kit",
+    "đo motion energy",
+    "nghiệm thu video",
+    "bằng chứng g3"
+   ],
+   "steps": [
+    "qc-kit",
+    "theme-gate"
+   ],
+   "note": "Đo MP4 (container, -14 LUFS, black/freeze, motionEnergy) và đối chiếu cổng G0-G3."
+  },
+  {
+   "id": "voice-and-caption",
+   "aliases": [
+    "sinh giọng đọc",
+    "tạo voice",
+    "kiểm tra phụ đề",
+    "tạo srt",
+    "qc voice",
+    "qc srt"
+   ],
+   "steps": [
+    "voice-gen",
+    "voice-qc",
+    "srt-from-align",
+    "srt-qc"
+   ],
+   "note": "Pipeline giọng đọc VieNeu 1-take + phụ đề từng từ chuẩn vùng an toàn."
+  },
+  {
+   "id": "3d-and-assets",
+   "aliases": [
+    "xoay 3d",
+    "turntable",
+    "blender 3d",
+    "vẽ sơ đồ",
+    "schematic",
+    "tải icon"
+   ],
+   "steps": [
+    "agentvid-icons",
+    "generate-schematic",
+    "blender-turntable"
+   ],
+   "note": "Sinh nguyên liệu đồ hoạ SVG, icon và mô hình 3D cho scene."
+  },
+  {
+   "id": "vision-inspect",
+   "aliases": [
+    "soi ảnh",
+    "nhìn frame",
+    "vision check",
+    "soi snapshot",
+    "kiểm tra ảnh"
+   ],
+   "steps": [
+    "vision-ask"
+   ],
+   "note": "Gọi model Vision 0đ qua proxy local để soi lỗi đè chữ, mất cân đối bố cục."
+  },
   {
    "id": "beat-cut",
    "aliases": [

@@ -1,6 +1,183 @@
 {
- "version": 1,
+ "version": 2,
  "tools": [
+  {
+   "name": "skill-router",
+   "description": "Định tuyến tự động bộ Skill & Power Bundle bắt buộc theo task, thư mục dự án hoặc ý định tiếng Việt.",
+   "lane": "meta",
+   "cost": 0,
+   "inputs": {
+    "target": {
+     "type": "string",
+     "required": true,
+     "desc": "đường dẫn task.md, thư mục dự án, hoặc từ khoá ý định"
+    }
+   },
+   "outputs": {
+    "bundle": {
+     "type": "string"
+    }
+   },
+   "run": {
+    "cmd": [
+     "bash",
+     "tools/skill-router.sh",
+     "--for-task",
+     "{target}"
+    ]
+   },
+   "accept": "in ra danh sách POWER BUNDLE"
+  },
+  {
+   "name": "power-gate",
+   "description": "Cổng cưỡng chế sức mạnh: kiểm tra dự án có thực sự dùng GSAP 3.14 plugins / MotionTiers V5 / Three.js / GSAP Gate / QC motionEnergy thay vì slide tĩnh.",
+   "lane": "qc",
+   "cost": 0,
+   "inputs": {
+    "project": {
+     "type": "string",
+     "required": true,
+     "desc": "thư mục dự án cần kiểm tra"
+    }
+   },
+   "outputs": {
+    "ok": {
+     "type": "boolean"
+    }
+   },
+   "run": {
+    "cmd": [
+     "node",
+     "tools/power-gate.mjs",
+     "--check",
+     "{project}",
+     "--json"
+    ],
+    "json": true
+   },
+   "accept": "ok=true và gsapGate.errors=0"
+  },
+  {
+   "name": "gsap-gate",
+   "description": "Cổng kiểm tra tĩnh 16 mã lỗi GSAP seek-safe (S1-S3: paused timeline, không Date.now/Math.random, registerPlugin, immediateRender).",
+   "lane": "qc",
+   "cost": 0,
+   "inputs": {
+    "path": {
+     "type": "string",
+     "required": true,
+     "desc": "thư mục hoặc file HTML/JS engine"
+    }
+   },
+   "outputs": {
+    "errors": {
+     "type": "number"
+    }
+   },
+   "run": {
+    "cmd": [
+     "node",
+     "tools/gsap-gate/check.mjs",
+     "--path",
+     "{path}",
+     "--strict"
+    ]
+   },
+   "accept": "exit code 0 (0 error)"
+  },
+  {
+   "name": "impeccable-check",
+   "description": "Cầu thiết kế Impeccable (251 rules chống AI slop, kiểm tra typography, màu sắc, safe-area và bố cục UI/HTML/CSS).",
+   "lane": "qc",
+   "cost": 0,
+   "inputs": {
+    "scope": {
+     "type": "string",
+     "required": true,
+     "desc": "file HTML/CSS hoặc thư mục giao diện"
+    }
+   },
+   "outputs": {
+    "verdict": {
+     "type": "string"
+    }
+   },
+   "run": {
+    "cmd": [
+     "bash",
+     "tools/impeccable-agent.sh",
+     "check",
+     "{scope}"
+    ]
+   },
+   "accept": "exit code 0"
+  },
+  {
+   "name": "theme-gate",
+   "description": "Cổng kiểm tra 4 bước G0-G3 cho toàn bộ 40 slot kit (Slot, Research >=3 nguồn, Luật tách, Video mẫu + qc.json pass).",
+   "lane": "qc",
+   "cost": 0,
+   "inputs": {
+    "mode": {
+     "type": "string",
+     "default": "--strict",
+     "desc": "--strict để kiểm tra đủ G0-G3"
+    }
+   },
+   "outputs": {
+    "verdict": {
+     "type": "string"
+    }
+   },
+   "run": {
+    "cmd": [
+     "node",
+     "tools/kit-gate/theme-gate.mjs",
+     "{mode}"
+    ]
+   },
+   "accept": "exit code 0"
+  },
+  {
+   "name": "qc-kit",
+   "description": "Đo MP4 toàn diện và xuất qc.json chuẩn G3 (duration, aspect, -14 LUFS, blackdetect, freezedetect và motionEnergy chống đứng hình/nhiễu giả).",
+   "lane": "qc",
+   "cost": 0,
+   "inputs": {
+    "video": {
+     "type": "string",
+     "required": true,
+     "desc": "đường dẫn file MP4"
+    },
+    "kit": {
+     "type": "string",
+     "required": true,
+     "desc": "id của kit"
+    },
+    "aspect": {
+     "type": "string",
+     "default": "9:16",
+     "desc": "tỉ lệ khung hình (9:16, 16:9, 1:1)"
+    }
+   },
+   "outputs": {
+    "verdict": {
+     "type": "string"
+    }
+   },
+   "run": {
+    "cmd": [
+     "node",
+     "tools/kit-gate/qc-kit.mjs",
+     "{video}",
+     "--kit",
+     "{kit}",
+     "--aspect",
+     "{aspect}"
+    ]
+   },
+   "accept": "qc.json có verdict=pass và motionEnergy=true"
+  },
   {
    "name": "audio-extract",
    "description": "Tách track audio mono 22 kHz từ video/file bất kỳ (ffmpeg), phục vụ phân tích nhịp.",
@@ -343,6 +520,367 @@
     ]
    },
    "accept": "out/map-video/<id>/qc.json có durationOk=true và loudOk=true"
+  },
+  {
+   "name": "voice-gen",
+   "description": "Sinh giọng đọc tiếng Việt VieNeu local 1-take (0đ) từ kịch bản.",
+   "lane": "audio",
+   "cost": 0,
+   "inputs": {
+    "script": {
+     "type": "string",
+     "required": true,
+     "desc": "file kịch bản hoặc text"
+    },
+    "out": {
+     "type": "string",
+     "required": true,
+     "desc": "file wav/mp3 đầu ra"
+    }
+   },
+   "outputs": {
+    "out": {
+     "type": "string"
+    }
+   },
+   "run": {
+    "cmd": [
+     "python3",
+     "tools/voice-gen.py",
+     "{script}",
+     "{out}"
+    ]
+   },
+   "accept": "file voice tồn tại"
+  },
+  {
+   "name": "voice-qc",
+   "description": "Kiểm tra chất lượng file voiceover (khoảng lặng, clipping, tốc độ đọc, LUFS).",
+   "lane": "qc",
+   "cost": 0,
+   "inputs": {
+    "audio": {
+     "type": "string",
+     "required": true,
+     "desc": "file voiceover cần kiểm tra"
+    }
+   },
+   "outputs": {
+    "verdict": {
+     "type": "string"
+    }
+   },
+   "run": {
+    "cmd": [
+     "python3",
+     "tools/voice-qc.py",
+     "{audio}"
+    ]
+   },
+   "accept": "exit code 0"
+  },
+  {
+   "name": "srt-from-align",
+   "description": "Sinh phụ đề SRT chuẩn nhịp từng từ từ file word-alignment JSON.",
+   "lane": "caption",
+   "cost": 0,
+   "inputs": {
+    "align": {
+     "type": "string",
+     "required": true,
+     "desc": "file align JSON"
+    },
+    "out": {
+     "type": "string",
+     "required": true,
+     "desc": "file SRT đích"
+    }
+   },
+   "outputs": {
+    "srt": {
+     "type": "string"
+    }
+   },
+   "run": {
+    "cmd": [
+     "python3",
+     "tools/srt-from-align.py",
+     "{align}",
+     "{out}"
+    ]
+   },
+   "accept": "file SRT tồn tại"
+  },
+  {
+   "name": "srt-qc",
+   "description": "Kiểm tra phụ đề SRT (≤5 từ/cụm, ≤30 ký tự, không chồng lấp timestamp, không lẻ chữ).",
+   "lane": "qc",
+   "cost": 0,
+   "inputs": {
+    "srt": {
+     "type": "string",
+     "required": true,
+     "desc": "file SRT cần kiểm tra"
+    }
+   },
+   "outputs": {
+    "verdict": {
+     "type": "string"
+    }
+   },
+   "run": {
+    "cmd": [
+     "python3",
+     "tools/srt-qc.py",
+     "{srt}"
+    ]
+   },
+   "accept": "exit code 0"
+  },
+  {
+   "name": "music-pick",
+   "description": "Chọn nhạc nền CC0 từ music-lib theo mood/BPM/thời lượng phù hợp với kịch bản.",
+   "lane": "audio",
+   "cost": 0,
+   "inputs": {
+    "mood": {
+     "type": "string",
+     "default": "upbeat",
+     "desc": "mood hoặc thể loại nhạc"
+    }
+   },
+   "outputs": {
+    "track": {
+     "type": "string"
+    }
+   },
+   "run": {
+    "cmd": [
+     "bash",
+     "tools/music-pick.sh",
+     "{mood}"
+    ]
+   },
+   "accept": "trả về đường dẫn file nhạc"
+  },
+  {
+   "name": "auto-edit",
+   "description": "Tự động cắt khoảng lặng, ghép footage thô và cân chỉnh âm thanh.",
+   "lane": "video",
+   "cost": 0,
+   "inputs": {
+    "src": {
+     "type": "string",
+     "required": true,
+     "desc": "video footage đầu vào"
+    },
+    "out": {
+     "type": "string",
+     "required": true,
+     "desc": "video đầu ra sau khi cắt"
+    }
+   },
+   "outputs": {
+    "out": {
+     "type": "string"
+    }
+   },
+   "run": {
+    "cmd": [
+     "bash",
+     "tools/auto-edit.sh",
+     "{src}",
+     "{out}"
+    ]
+   },
+   "accept": "out tồn tại"
+  },
+  {
+   "name": "blender-turntable",
+   "description": "Render vòng xoay 3D turntable / packshot sản phẩm hoặc mascot GLB bằng Blender headless.",
+   "lane": "3d",
+   "cost": 0,
+   "inputs": {
+    "model": {
+     "type": "string",
+     "required": true,
+     "desc": "file .glb/.blend hoặc ảnh sản phẩm"
+    },
+    "out": {
+     "type": "string",
+     "required": true,
+     "desc": "file MP4 hoặc thư mục frame"
+    }
+   },
+   "outputs": {
+    "out": {
+     "type": "string"
+    }
+   },
+   "run": {
+    "cmd": [
+     "bash",
+     "tools/blender-turntable.sh",
+     "{model}",
+     "{out}"
+    ]
+   },
+   "accept": "out tồn tại"
+  },
+  {
+   "name": "generate-schematic",
+   "description": "Sinh sơ đồ kỹ thuật / kiến trúc SVG động chuẩn brand cho các kit giải thích công nghệ, khoa học, hệ thống.",
+   "lane": "asset",
+   "cost": 0,
+   "inputs": {
+    "spec": {
+     "type": "string",
+     "required": true,
+     "desc": "file mô tả sơ đồ JSON hoặc tên preset"
+    },
+    "out": {
+     "type": "string",
+     "required": true,
+     "desc": "file SVG đích"
+    }
+   },
+   "outputs": {
+    "svg": {
+     "type": "string"
+    }
+   },
+   "run": {
+    "cmd": [
+     "node",
+     "tools/generate-schematic.mjs",
+     "{spec}",
+     "{out}"
+    ]
+   },
+   "accept": "file SVG tồn tại"
+  },
+  {
+   "name": "agentvid-icons",
+   "description": "Tải nhanh bộ icon SVG từ Iconify phục vụ minh hoạ trong các scene video.",
+   "lane": "asset",
+   "cost": 0,
+   "inputs": {
+    "icons": {
+     "type": "string",
+     "required": true,
+     "desc": "danh sách icon (vd: lucide:cpu,lucide:zap)"
+    },
+    "out_dir": {
+     "type": "string",
+     "default": "assets/icons",
+     "desc": "thư mục lưu SVG"
+    }
+   },
+   "outputs": {
+    "out_dir": {
+     "type": "string"
+    }
+   },
+   "run": {
+    "cmd": [
+     "bash",
+     "tools/agentvid-icons.sh",
+     "{icons}",
+     "{out_dir}"
+    ]
+   },
+   "accept": "có file SVG trong out_dir"
+  },
+  {
+   "name": "product-url-to-shorts",
+   "description": "Thu thập ảnh, thông số, giá từ URL sản phẩm và khởi tạo nhanh bộ nguyên liệu video 9:16.",
+   "lane": "ingest",
+   "cost": 0,
+   "inputs": {
+    "url": {
+     "type": "string",
+     "required": true,
+     "desc": "URL trang sản phẩm"
+    },
+    "out_dir": {
+     "type": "string",
+     "required": true,
+     "desc": "thư mục dự án đích"
+    }
+   },
+   "outputs": {
+    "out_dir": {
+     "type": "string"
+    }
+   },
+   "run": {
+    "cmd": [
+     "bash",
+     "tools/product-url-to-shorts.sh",
+     "{url}",
+     "{out_dir}"
+    ]
+   },
+   "accept": "out_dir có dữ liệu sản phẩm"
+  },
+  {
+   "name": "evolve-video",
+   "description": "Vòng lặp tự tiến hoá chất lượng video (đo điểm chuyển động, bố cục, âm thanh và đề xuất cải tiến).",
+   "lane": "qc",
+   "cost": 0,
+   "inputs": {
+    "project": {
+     "type": "string",
+     "required": true,
+     "desc": "thư mục dự án video"
+    }
+   },
+   "outputs": {
+    "score": {
+     "type": "number"
+    }
+   },
+   "run": {
+    "cmd": [
+     "node",
+     "tools/evolve-video.mjs",
+     "--project",
+     "{project}"
+    ]
+   },
+   "accept": "exit code 0"
+  },
+  {
+   "name": "vision-ask",
+   "description": "Soi ảnh / frame video bằng model Vision 0đ qua proxy Antigravity local (dành cho agent text-only).",
+   "lane": "vision",
+   "cost": 0,
+   "inputs": {
+    "image": {
+     "type": "string",
+     "required": true,
+     "desc": "đường dẫn file ảnh PNG/JPG"
+    },
+    "prompt": {
+     "type": "string",
+     "default": "Kiểm tra bố cục, chữ bị che, vùng safe box và độ tương phản của frame này.",
+     "desc": "câu hỏi soi ảnh"
+    }
+   },
+   "outputs": {
+    "answer": {
+     "type": "string"
+    }
+   },
+   "run": {
+    "cmd": [
+     "python3",
+     "tools/vision-ask.py",
+     "{image}",
+     "{prompt}"
+    ]
+   },
+   "accept": "trả về nhận xét thị giác"
   }
  ]
 }

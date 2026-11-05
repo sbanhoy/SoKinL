@@ -173,19 +173,27 @@ validate_task() { # task
 
 # ---------- prompt / args ----------
 build_prompt() { # $1 = task path tương đối so với ROOT
+  local power_bundle=""
+  if [ -f "$ROOT/tools/skill-router.sh" ]; then
+    power_bundle="$(bash "$ROOT/tools/skill-router.sh" --for-task "$ROOT/$1" 2>/dev/null || true)"
+  fi
   cat <<EOF
 Bạn là Gemini Worker chạy headless trong workspace: $ROOT
-Vai trò: thực thi task được giao. DSH (DeepSeek Harness) là tổng chỉ huy — không cần hỏi lại DSH.
+Vai trò: thực thi task được giao với SỨC MẠNH TỐI ĐA của bộ công cụ & skill đã cài. DSH (DeepSeek Harness) là tổng chỉ huy — không cần hỏi lại DSH.
 
 ĐỌC TRƯỚC KHI LÀM:
-1. $WORKER_MD  (luật worker: write-scope, QC, golive, báo cáo, subagent)
+1. $WORKER_MD  (luật worker: write-scope, QC, golive, báo cáo, subagent, cưỡng chế dùng Power Stack)
 2. $ROOT/$1  (task spec: mục tiêu, write_scope, acceptance, qc)
 3. Chỉ khi task liên quan video/nội dung/2 agent: $ROOT/AGENTS.md và $ROOT/COORDINATION.md
 
-NGUYÊN TẮC:
+${power_bundle}
+
+NGUYÊN TẮC CƯỠNG CHẾ SỨC MẠNH:
+- CẤM làm chay / lười biếng: phải đọc và áp dụng các SKILL.md trong POWER BUNDLE ở trên (đặc biệt: \`motion-design\`, \`gsap-core\`, \`gsap-timeline\`, \`gsap-plugins\` [SplitText/DrawSVG/Flip], \`MotionTiers\`, \`threejs-webgl\`, \`impeccable\`, \`quy-luat-content-viet\`).
+- Engine video của Studio là HTML/DOM + GSAP 3.14 + Three.js chụp từng frame qua Puppeteer (\`window.__timelines.main\` / \`window.renderAt\`), vì vậy MỌI skill Web/Motion/GSAP/Emil đều áp trực tiếp vào scene video.
 - Chỉ ghi trong write_scope của task; không sửa file ngoài phạm vi.
 - Không hỏi lại; thiếu thông tin thì tự chọn giả định hợp lý và ghi vào "assumptions".
-- Làm thật, kiểm chứng thật: chạy QC, dẫn chứng path/số đo — không báo xong khi chưa có artifact.
+- Làm thật, kiểm chứng thật: chạy \`node tools/power-gate.mjs --check <dir>\`, \`gsap-gate\`, \`impeccable-agent.sh\`, \`qc-kit.mjs\` và các lệnh \`qc=\` trong task — không báo xong khi chưa có artifact đạt chuẩn.
 - Task risk=high (golive/xoá/tiền): chỉ làm khi meta approved_by có tên user; nếu không, dừng và trả status=blocked.
 - Nếu task meta ghi subagents=allow và việc chia được ≥2 phần độc lập: dùng subagent của CLI để chạy
   song song (tối đa 3), mỗi subagent tự kiểm phần việc; KHÔNG dùng subagent cho render/ffmpeg.

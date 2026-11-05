@@ -2697,6 +2697,18 @@ function bindWorkspaceControls(id) {
         if (doneObj && doneObj.projectId && Date.now() - (doneObj.at || 0) < 6 * 3600 * 1000) {
           box.className = "reply show";
           await finishBuild(doneObj.projectId, box, doneObj.secs || 20);
+          return;
+        }
+      }
+      // Fallback: tự động nạp dự án gần nhất đã có video của chính kit này ngay khi mở trang kit
+      const pRes = await fetch("/api/projects");
+      if (pRes.ok) {
+        const pData = await pRes.json().catch(() => ({}));
+        const list = Array.isArray(pData.projects) ? pData.projects : (Array.isArray(pData) ? pData : []);
+        const match = list.find((p) => p && p.kit === id && (p.videoPath || p.hasVideo));
+        if (match && match.id) {
+          box.className = "reply show";
+          await finishBuild(match.id, box, 25);
         }
       }
     } catch {}

@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""skill-tiers — quản lý 3 tầng skill: HOT (nạp mọi turn) / LIBRARY (ngoài catalog) / ARCHIVE (rác, ngoài catalog).
+"""skill-tiers — quản lý 3 tầng skill: HOT (nạp mọi turn) / LIBRARY (ngoài catalog, gọi qua skill-router) / ARCHIVE (rác, ngoài catalog).
 
 Nguyên tắc an toàn:
 - KHÔNG xoá file nào. Chỉ MOVE ra khỏi 2 root nạp skill (~/.claude/skills, ~/.agents/skills).
 - LIBRARY -> ~/.agents/skill-library/<name>/, ARCHIVE -> ~/.agents/skill-archive/<name>/
 - Khôi phục/hạ tầng bằng 1 lệnh: --restore <name> | --hide <name>
-- Kits sokinl-*/agentvid-* và ds-* luôn thuộc HOT (tầng đóng băng theo COORDINATION.md)
+- Kits sokinl-*/agentvid-* và ds-* luôn được bảo vệ (tầng đóng băng theo COORDINATION.md)
+- Đã cập nhật 2026-11-05: giữ trọn bộ vũ khí cốt lõi (GSAP core/timeline/plugins/utils/performance,
+  motion-design, design-dna, threejs-webgl, impeccable, emil suite, superpowers core) ở tầng HOT.
 
 Dùng:
   python3 tools/skill-tiers.py --plan      # xem phân loại, không đụng file
@@ -16,36 +18,60 @@ Dùng:
 """
 import os, re, shutil, argparse
 
-HOME = os.path.expanduser('~')
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+m_user = re.match(r'^(/Users/[^/]+)', BASE)
+HOME = m_user.group(1) if m_user else os.path.expanduser('~')
+
 ROOTS = {
     'claude': os.path.join(HOME, '.claude/skills'),
     'agents': os.path.join(HOME, '.agents/skills'),
 }
-# SỰ THẬT ĐO ĐƯỢC 2026-10-30: catalog skill của DSH chỉ đọc ~/.agents/skills.
-# ~/.claude/skills chỉ là nơi giữ bản thật (Claude Code đọc) -> dùng làm STORE.
 VIS = ROOTS['agents']      # root DUY NHẤT nạp vào catalog mỗi turn
 STORE = ROOTS['claude']    # bản thật, KHÔNG tự nạp
 LIB = os.path.join(HOME, '.agents/skill-library')
 ARC = os.path.join(HOME, '.agents/skill-archive')
-BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TSV = os.path.join(BASE, '.agents/catalog/SKILLS-TIERS.tsv')
 
+# Tầng HOT: toàn bộ vũ khí chiến lược cho Video Engine (HTML/DOM + GSAP + Three.js + Puppeteer),
+# Thẩm mỹ UI (Impeccable + Emil + Design DNA), Kịch bản Việt, và Cổng Superpowers.
 HOT = set("""
-ds-tao-video ds-flow-video ds-viet-writing sokinl-video sokinl-custom-formats
-article-writing content-engine crosspost brand-voice quy-luat-content-viet
+ds-tao-video ds-flow-video ds-viet-writing sokinl-video quy-luat-content-viet
+motion-design framejam design-dna threejs-webgl impeccable
+gsap-core gsap-timeline gsap-plugins gsap-utils gsap-performance
 emil-design-eng animate review-animations animation-vocabulary animation-performance
 find-animation-opportunities improve-animations remove-animations break-ui apple-design
-remotion-video-creation video-editing ui-demo fal-ai-media
-ds-top-skill skill-stocktake find-skills
+mobile-native prototype pick-ui-library
+brainstorming writing-plans executing-plans subagent-driven-development
+test-driven-development systematic-debugging verification-before-completion
+diagnosing-superpowers writing-skills using-superpowers
+ds-top-skill skill-stocktake
 """.split())
 
-PLAYBOOK = set("""agentvid-motion-big-canvas-mindmap-9x16 agentvid-motion-comic-hype-9x16 agentvid-motion-farm-market-9x16
+# Tầng PLAYBOOK: các kit video chuyên biệt (nằm ở STORE, đọc trực tiếp khi trúng kit)
+PLAYBOOK = set("""
+agentvid-motion-big-canvas-mindmap-9x16 agentvid-motion-comic-hype-9x16 agentvid-motion-farm-market-9x16
 agentvid-motion-option-compare-basic-9x16 agentvid-motion-option-compare-pro-9x16
 agentvid-motion-product-promo-9x16 agentvid-motion-profile-intro-16x9 agentvid-motion-tech-brief-9x16
+agentvid-motion-kinetic-type-9x16 agentvid-motion-saas-demo-9x16
+agentvid-property-9x16 agentvid-house-review-9x16
+explainer-ai-for-business-music explainer-english-learning-voice
 sokinl-kit-farm-market sokinl-kit-tech-brief sokinl-kit-comic-hype sokinl-kit-option-compare
-sokinl-kit-explainer sokinl-kit-product-promo sokinl-kit-big-canvas""".split())
+sokinl-kit-explainer sokinl-kit-product-promo sokinl-kit-big-canvas sokinl-kit-life-problem
+sokinl-kit-property sokinl-kit-review sokinl-kit-kinetic-type sokinl-kit-saas-demo
+""".split())
+
+# Tầng LIBRARY: giữ nguyên trong máy để gọi theo ngữ cảnh (React/Web cuộn, viết bài dài, PR/worktree),
+# không xoá nhưng không tốn token catalog mỗi turn nếu ẩn sang skill-library.
+LIBRARY_EXPLICIT = set("""
+gsap-scrolltrigger gsap-react gsap-frameworks ask-sonner
+article-writing content-engine crosspost brand-voice
+fal-ai-media remotion-video-creation video-editing ui-demo sokinl-custom-formats
+requesting-code-review receiving-code-review using-git-worktrees
+finishing-a-development-branch dispatching-parallel-agents find-skills
+""".split())
 
 ARCHIVE = set("""
+learned
 defi-amm-security django-security evm-token-decimals healthcare-phi-compliance hipaa-compliance
 laravel-security llm-trading-agent-security nodejs-keccak256 perl-security springboot-security
 security-bounty-hunter security-review security-scan typesafe-ai
@@ -58,10 +84,10 @@ rust-review save-session setup-pm skill-create skill-health test-coverage update
 """.split()}
 
 NOTE = {
-    'HOT': 'nạp mọi turn — việc chính của workspace',
-    'LIBRARY': 'ngoài catalog — tra bằng tools/skill-router.sh, kéo về bằng --restore',
-    'PLAYBOOK': 'kit video: file nằm nguyên ở ~/.claude/skills, KHÔNG nạp catalog — đọc theo path',
-    'ARCHIVE': 'rác với workspace content/video — giữ file, không nạp',
+    'HOT': 'vũ khí chủ lực nạp mọi turn (Motion/GSAP/3D/Impeccable/Emil/Kịch bản Việt/Superpowers)',
+    'LIBRARY': 'vũ khí dự bị — tra bằng tools/skill-router.sh, kéo về bằng --restore khi mở dự án tương ứng',
+    'PLAYBOOK': 'kit video: file nằm nguyên ở ~/.claude/skills, đọc theo path khi chạy kit',
+    'ARCHIVE': 'rác hoặc không thuộc lĩnh vực studio — giữ bản lưu ngoài catalog',
 }
 
 
@@ -79,6 +105,8 @@ def scan():
             t = open(f, encoding='utf-8', errors='ignore').read()
             m = re.search(r'^name:\s*(.+)$', t, re.M)
             name = (m.group(1) if m else d).strip().strip(chr(34)).strip(chr(39))
+            if name == 'ds-gu-anh-long':
+                continue
             out.setdefault(name, []).append((rk, p, os.path.islink(p)))
     return out
 
@@ -86,7 +114,7 @@ def scan():
 def tier_of(name):
     if name in HOT:
         return 'HOT'
-    if name in PLAYBOOK:
+    if name in PLAYBOOK or name.startswith('sokinl-kit-') or name.startswith('agentvid-'):
         return 'PLAYBOOK'
     if name in ARCHIVE:
         return 'ARCHIVE'
@@ -141,7 +169,6 @@ def apply(sk, dry):
                     os.makedirs(os.path.dirname(target), exist_ok=True)
                     shutil.move(path, target)
             else:
-                # bản trùng ở root còn lại: KHÔNG xoá, dời vào _dups/
                 dup = os.path.join(os.path.dirname(target), '_dups', f'{name}__{rk}')
                 moves.append((f'move-dup {path} -> {dup}', tier))
                 if not dry:
@@ -151,14 +178,12 @@ def apply(sk, dry):
             moves.append((f'unlink {path}', tier))
             if not dry and os.path.islink(path):
                 os.unlink(path)
-    # HOT: bảo đảm có mặt trong VIS (symlink -> bản thật ở STORE)
     for name in sorted(HOT):
         entries = sk.get(name, [])
         if any(p.startswith(VIS) for _, p, _ in entries):
             continue
         real = next((p for _, p, l in entries if not l), None)
         if not real:
-            # HOT sống ở library/archive -> đưa về STORE rồi mới link vào catalog
             for base in (LIB, ARC):
                 src = os.path.join(base, name)
                 if os.path.isdir(src):
@@ -191,7 +216,6 @@ def restore(name, dry):
             if not dry:
                 os.symlink(src, dst)
             return
-    # PLAYBOOK: bản thật nằm ở STORE -> chỉ cần symlink lại vào VIS
     if name in PLAYBOOK:
         for d in os.listdir(STORE):
             f = os.path.join(STORE, d, 'SKILL.md')
@@ -252,7 +276,16 @@ def main():
     if a.hide:
         return hide(a.hide, False)
     sk = scan()
-    rows = write_tsv(sk)
+    if sk:
+        rows = write_tsv(sk)
+    else:
+        rows = []
+        if os.path.isfile(TSV):
+            for line in open(TSV, encoding='utf-8'):
+                if not line.startswith('#') and line.strip():
+                    parts = line.rstrip('\n').split('\t')
+                    if len(parts) >= 4:
+                        rows.append((tier_of(parts[1]), parts[1], parts[2], NOTE[tier_of(parts[1])]))
     in_catalog = {n for n, e in sk.items() if any(p.startswith(VIS) for _, p, _ in e)}
     cnt, tok = {}, {}
     for t in ('HOT', 'PLAYBOOK', 'LIBRARY', 'ARCHIVE'):
@@ -267,23 +300,13 @@ def main():
                     chars += c
                     break
         tok[t] = chars / 3.6
-    for t, base in (('LIBRARY', LIB), ('ARCHIVE', ARC)):
-        if cnt[t] == 0 and os.path.isdir(base):
-            ds = [d for d in os.listdir(base) if os.path.isdir(os.path.join(base, d)) and d != '_dups']
-            cnt[t] = len(ds)
-            tok[t] = sum(desc_chars(os.path.join(base, d)) for d in ds) / 3.6
-    total = sum(tok.values())
-    print(f"quản lý {len(sk)} skill · catalog DSH {len(in_catalog)} entry · "
-          f"mô tả đang nạp ≈ {tok['HOT']:,.0f} token/turn (nếu nạp tất cả: {total:,.0f})")
+    total = max(sum(tok.values()), 1)
+    print(f"quản lý {len(rows)} skill · catalog DSH {len(in_catalog)} entry · "
+          f"mô tả đang nạp ≈ {tok['HOT']:,.0f} token/turn")
     for t in ('HOT', 'PLAYBOOK', 'LIBRARY', 'ARCHIVE'):
-        print(f"  {t:<8}{cnt[t]:>4} skill  ≈ {tok[t]:>6,.0f} token/turn")
-    after = total - tok['LIBRARY'] - tok['ARCHIVE']
-    print(f"  sau dọn: {after:,.0f} token/turn · catalog {len(sk)} -> {cnt['HOT']} entry "
-          f"(-{100 * (1 - cnt['HOT'] / max(len(sk), 1)):.0f}%), token -{100 * (1 - after / max(total, 1)):.0f}%")
+        print(f"  {t:<8}{cnt[t]:>4} skill  ≈ {tok[t]:>6,.0f} token/turn  ({NOTE[t]})")
     if a.status:
-        print(f"\nLIBRARY dir: {len(os.listdir(LIB)) if os.path.isdir(LIB) else 0} · "
-              f"ARCHIVE dir: {len(os.listdir(ARC)) if os.path.isdir(ARC) else 0}")
-        print(f"TSV: {TSV}")
+        print(f"\nTSV: {TSV}")
         return
     if a.apply or a.plan:
         moves = apply(sk, dry=not a.apply)

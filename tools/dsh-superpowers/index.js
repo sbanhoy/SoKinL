@@ -49,7 +49,7 @@ const TOOL_MAPPING = [
 ].join('\n')
 
 const PRECEDENCE = [
-  '## Precedence and process gates',
+  '## Precedence, Process Gates & Power Arsenal Enforcement',
   '',
   '`AGENTS.md` and `AGENTS.local.md` take precedence over this skill. In this',
   'workspace, AGENTS.md §0/§0.2 decides who implements work (delegate heavy',
@@ -58,6 +58,11 @@ const PRECEDENCE = [
   '`brainstorming` before writing files or running build/render commands, even',
   'when the request looks clear or small. Brainstorm first, then plan, then',
   'delegate implementation.',
+  '',
+  '### Power Arsenal Enforcement (Mandatory — Never Underutilize Installed Tools/Skills)',
+  '- **Video Engine Reality**: Studio renders HTML/DOM + GSAP 3.14 + Three.js/WebGL frame-by-frame via Puppeteer (`window.__timelines.main` / `window.renderAt(t)`). Therefore, Web/Motion/GSAP/Emil/3D skills (`motion-design`, `gsap-core`, `gsap-timeline`, `gsap-plugins`, `gsap-utils`, `gsap-performance`, `threejs-webgl`, `design-dna`, `impeccable`, `emil-design-eng`, `animate`, `find-animation-opportunities`, `improve-animations`, `review-animations`, `break-ui`, `quy-luat-content-viet`) apply DIRECTLY to every video kit and scene.',
+  '- **Mandatory Pre-Flight Routing**: Before writing a task spec or building any project, run `bash tools/skill-router.sh --for-task <task.md|dir|intent>` and `node tools/tool-registry/registry.mjs plan "<intent>"` to lock in the required skills, tools, and `qc=` gates.',
+  '- **Mandatory Power Gate in Task Acceptance**: Every video/UI/kit task spec MUST include `qc=node tools/power-gate.mjs --check <project_dir>` alongside `gsap-gate/check.mjs`, `impeccable-agent.sh check`, and `kit-gate/qc-kit.mjs`.',
 ].join('\n')
 
 /**

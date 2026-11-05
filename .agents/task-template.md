@@ -16,26 +16,35 @@ subagents=no
 # constitution: đường dẫn hiến pháp dự án + điều nào ràng buộc task này (vd .agents/state/CONSTITUTION-sokinl.md#II,III)
 # để trống nếu dự án chưa có; task phải ghi kết quả kiểm từng điều vào báo cáo
 constitution=
-approved_at=2026-10-23T12:00+07:00
+approved_at=2026-11-05T10:00+07:00
 write_scope=duong/dan/**
 write_scope=path/khac/**
-qc=test -f duong/dan/out/master.mp4
-qc=ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 duong/dan/out/master.mp4 | grep -q '^1080,1920$'
+qc=node tools/power-gate.mjs --check duong/dan
+qc=node tools/gsap-gate/check.mjs --path duong/dan --strict
+qc=bash tools/impeccable-agent.sh check duong/dan
+qc=test -f duong/dan/out/master-9x16.mp4
+qc=node tools/kit-gate/qc-kit.mjs duong/dan/out/master-9x16.mp4 --kit <kit_id> --aspect 9:16
 -->
 
 ## Mục tiêu
 <1 tới 3 câu, kết quả cuối cùng phải có>
 
+## Vũ khí bắt buộc (Power Bundle — sinh từ `bash tools/skill-router.sh --for-task <task.md>`)
+- **Motion & GSAP**: `motion-design`, `gsap-core`, `gsap-timeline`, `gsap-plugins` (`SplitText`, `DrawSVGPlugin`, `Flip`), `gsap-utils`, `gsap-performance`, `MotionTiers` (`enterHero`, `enterCard`, `enterText`, `sheen`, `rhythm`, `sharedElement`).
+- **Thẩm mỹ & UI**: `impeccable`, `emil-design-eng`, `find-animation-opportunities`, `review-animations`, `break-ui`.
+- **Kịch bản & Hook Việt**: `quy-luat-content-viet`, `ds-viet-writing`.
+- **3D (nếu có)**: `threejs-webgl`, `design-dna`, `tools/blender-turntable.sh`.
+
 ## Input
 - <file/asset/link/kit cần dùng>
 
 ## Việc phải làm
-1. ...
+1. Đọc Power Bundle (`bash tools/skill-router.sh --for-task <task.md>`) và chốt nhịp/choreography trước khi code.
 2. ...
 
 ## Acceptance (đo được)
 - [ ] Artifact: `<path>` tồn tại; thông số: ...
-- [ ] Tất cả `qc=` pass
+- [ ] Tất cả `qc=` pass (bao gồm `power-gate.mjs`, `gsap-gate`, `impeccable-agent.sh`, `qc-kit.mjs` có `motionEnergy: true`)
 - [ ] Constitution: mọi điều ghi ở meta `constitution=` đã kiểm, kết quả từng điều ghi trong báo cáo
 - [ ] Không đụng file ngoài `write_scope`
 - [ ] Báo cáo: JSON đúng schema
@@ -48,7 +57,7 @@ qc=ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of cs
 - Thời gian tối đa: `timeout_min` phút.
 
 ## Gợi ý kỹ thuật (worker được tự do hơn)
-- ...
+- Tra cứu thêm tool trong pipeline bằng: `node tools/tool-registry/registry.mjs list` hoặc `plan "<ý định>"`.
 
 ## Báo cáo cần có
 - Tóm tắt; file đã ghi; QC (lệnh + kết quả); rủi ro; việc tiếp theo.

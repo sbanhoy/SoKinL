@@ -3,7 +3,7 @@
 import http from "node:http";
 import path from "node:path";
 import { createReadStream, createWriteStream, existsSync, readFileSync, writeFileSync, mkdirSync, copyFileSync, cpSync, readdirSync, statSync, rmSync, renameSync, unlinkSync } from "node:fs";
-import { randomUUID } from "node:crypto";
+import { randomUUID, createHash } from "node:crypto";
 import { execFile } from "node:child_process";
 import os from "node:os";
 import { fileURLToPath } from "node:url";
@@ -144,6 +144,35 @@ function resolveGateScript(sk, name) {
   return candidates.find((p) => existsSync(p)) || null;
 }
 
+// [2026-11-05] Stamp tự động cho gate do SCRIPT kiểm (kit có reviewer riêng như Review nhà): người dùng
+// không phải mở form bấm tay nữa, nhưng stamp vẫn ghi đúng người kiểm là script + sha của report.
+// Gate C (duyệt nội dung video) vẫn để người thật stamp vì máy không xem được clip.
+function stampScriptGate(dir, gate, scriptName, reportFile, notes) {
+  const reviewDir = path.join(dir, "review");
+  const gatesPath = path.join(reviewDir, "gates.json");
+  let gates = {};
+  try {
+    gates = JSON.parse(readFileSync(gatesPath, "utf8"));
+  } catch {}
+  let sha = "";
+  try {
+    sha = createHash("sha256").update(readFileSync(path.join(reviewDir, reportFile))).digest("hex").slice(0, 16);
+  } catch {}
+  mkdirSync(reviewDir, { recursive: true });
+  gates[gate] = {
+    verdict: "pass",
+    reviewer: scriptName,
+    reviewerKind: "script",
+    author: "studio",
+    at: new Date().toISOString().slice(0, 19),
+    notes: notes || `Script kiểm tự động pass; chi tiết review/${reportFile}`,
+    report: `review/${reportFile}`,
+    reportSha: sha,
+  };
+  writeFileSync(gatesPath, JSON.stringify(gates, null, 1));
+  return gates[gate];
+}
+
 async function aiReviewForJob(ctx) {  const dir = ctx.projectDir;
   const detail = projectDetail(ctx.job.projectId);
   const kit = KITS[detail.kit] || {};
@@ -177,6 +206,8 @@ async function aiReviewForJob(ctx) {  const dir = ctx.projectDir;
         // gate A fail thì vẫn chạy tiếp gate B rồi mới báo lỗi ở cuối, để người duyệt có đủ 2 report.
         try {
           await ctx.cmd(`python3 ${shq(resolveGateScript(sk, "review-script.py"))} --project .`);
+          const st = stampScriptGate(dir, "A", "review-script.py", "content-review.json");
+          ctx.log(`✓ gate A stamped pass — reviewer ${st.reviewer} (${st.reviewerKind})`, "system");
         } catch (e) {
           gateFailures.push(`gate A: ${String(e.message || e).slice(0, 160)}`);
           ctx.log("✖ gate A fail — xem review/content-review.md", "error");
@@ -188,7 +219,8 @@ async function aiReviewForJob(ctx) {  const dir = ctx.projectDir;
       if (rootScript) {
         try {
           await ctx.cmd(`python3 ${shq(resolveGateScript(sk, "review-ui.py"))} --project . --capture`);
-          ctx.log(`gate B report: review/ui-review.json (${kit.id} --capture)`, "system");
+          const st = stampScriptGate(dir, "B", "review-ui.py", "ui-review.json");
+          ctx.log(`✓ gate B stamped pass — reviewer ${st.reviewer} (${st.reviewerKind}) · report review/ui-review.json`, "system");
         } catch (e) {
           gateFailures.push(`gate B: ${String(e.message || e).slice(0, 160)}`);
           ctx.log("✖ gate B fail — xem review/ui-review.md", "error");

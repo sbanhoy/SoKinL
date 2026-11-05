@@ -124,7 +124,12 @@ def check(project_dir):
         if not (URL_RE.search(credit) or DATE_RE.search(credit)):
             warnings.append("outro.credit thiếu URL/ngày truy cập — khó kiểm chứng.")
 
-    # 5) ảnh AI phải có disclosure
+    # 5) ảnh: nếu dùng ảnh thì credit phải nêu nguồn ảnh (luật kit: chỉ ảnh có quyền)
+    photos = d.get("photos") or []
+    if photos and not re.search(r"ảnh", credit, re.I):
+        errors.append("Có dùng ảnh nhưng outro.credit không nêu nguồn ảnh (luật kit: chỉ dùng ảnh có quyền).")
+
+    # 5b) ảnh AI phải có disclosure
     ai_img = bool(re.search(r"\b(imgAi|aiImage|imageAi)\b", json.dumps(d, ensure_ascii=False)))
     if ai_img and not re.search(r"\bAI\b|trí tuệ nhân tạo", text_all + credit, re.I):
         errors.append("Có ảnh AI nhưng không có dòng disclosure AI trên hình/credit.")

@@ -1183,8 +1183,6 @@ function filteredTypes() {
   return TYPES.filter(t => t.cat === STATE.filter);
 }
 
-const KIT_PHOTO = new Set(["farm","tech","option-compare","explainer","comic","product-promo","big-canvas","life-problem","property","review","kinetic-type","footage-bum","saas-demo","app-teardown","system-decode","whiteboard-draw","beat-motion","math-formula","niche-explainer","stickman-meme"]);
-
 // Kit có GIF động sinh từ chính video mẫu (tools/kit-gifs/build.sh). `review` chưa có video mẫu nên ở lại ảnh tĩnh.
 const KIT_GIF = new Set(["farm","tech","option-compare","explainer","comic","product-promo","big-canvas","life-problem","property","kinetic-type","footage-bum","saas-demo","app-teardown"]);
 
@@ -1196,10 +1194,30 @@ const FINE_POINTER = typeof window !== "undefined" && window.matchMedia
 function kitMediaImg(t, styleExtra = "") {
   const still = `/thumbs/${t.id}.jpg`;
   const style = styleExtra ? ` style="${styleExtra}"` : "";
+  const onerr = ` onerror="kitThumbFallback(this)"`;
   if (KIT_GIF.has(t.id)) {
-    return `<img class="kit-media" src="${still}" data-still="${still}" data-gif="/thumbs/${t.id}.gif" alt="Video mẫu dạng ảnh động của kiểu ${esc(t.name)}" loading="lazy" decoding="async"${style} />`;
+    return `<img class="kit-media" src="${still}" data-still="${still}" data-gif="/thumbs/${t.id}.gif" alt="Video mẫu dạng ảnh động của kiểu ${esc(t.name)}" loading="lazy" decoding="async"${style}${onerr} />`;
   }
-  return `<img class="kit-media" src="${still}" alt="Khung hình từ video mẫu ${esc(t.name)}" loading="lazy" decoding="async"${style} />`;
+  return `<img class="kit-media" src="${still}" alt="Khung hình từ video mẫu ${esc(t.name)}" loading="lazy" decoding="async"${style}${onerr} />`;
+}
+
+function kitThumbFallback(img) {
+  if (!img || img.dataset.kitFallbackDone) return;
+  img.dataset.kitFallbackDone = "1";
+  const parent = img.parentElement;
+  const div = document.createElement("div");
+  if (parent && parent.classList.contains("krow-media")) {
+    div.className = "noimg";
+    div.style.cssText = "position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-size:11.5px;color:var(--muted)";
+    div.textContent = "Chưa có video mẫu";
+  } else {
+    div.className = "noimg";
+    const b = document.createElement("b");
+    b.textContent = "Chưa có video mẫu";
+    div.appendChild(b);
+    div.appendChild(document.createTextNode("Bấm để xem hướng dẫn làm kiểu này"));
+  }
+  img.replaceWith(div);
 }
 
 function wireKitGifs(root) {
@@ -1219,8 +1237,7 @@ function wireKitGifs(root) {
 }
 
 function vcardMedia(t) {
-  if (KIT_PHOTO.has(t.id)) return kitMediaImg(t);
-  return `<div class="noimg"><b>Chưa có video mẫu</b>Bấm để xem hướng dẫn làm kiểu này</div>`;
+  return kitMediaImg(t);
 }
 
 function renderCardTile(t, extraClass="") {
@@ -1246,9 +1263,7 @@ function renderListRow(t) {
     <h3 class="krow-title">${t.name}</h3>
     <div class="krow-body">
       <div class="krow-media">
-        ${KIT_PHOTO.has(t.id)
-          ? kitMediaImg(t, "width:100%;height:100%;object-fit:cover;display:block")
-          : `<div class="noimg" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-size:11.5px;color:var(--muted)">Chưa có video mẫu</div>`}
+        ${kitMediaImg(t, "width:100%;height:100%;object-fit:cover;display:block")}
         <div class="shot-hud"><span class="hud-tag">${t.tags[0]}</span></div>
       </div>
       <div class="krow-info">
@@ -1290,9 +1305,7 @@ function viewStageContent(list) {
     return `<div class="klist">${list.map(t => renderListRow(t)).join("")}</div>`;
   }
   const isFilterAll = STATE.filter === "all";
-  // thẻ có ảnh mẫu lên trước: thẻ trống đầu lưới làm mất tin ở giây đầu
-  const withPhotoFirst = [...TYPES].sort((a, b) => (KIT_PHOTO.has(b.id) ? 1 : 0) - (KIT_PHOTO.has(a.id) ? 1 : 0));
-  const allItems = isFilterAll ? [...withPhotoFirst, ...COMING] : list;
+  const allItems = isFilterAll ? [...TYPES, ...COMING] : list;
   const PAGE = 5;
   const pages = Math.max(1, Math.ceil(allItems.length / PAGE));
   if (typeof STATE.gridPage !== "number" || STATE.gridPage < 0) STATE.gridPage = 0;
@@ -1757,16 +1770,17 @@ function initDraft(kitId) {
 
 function viewTypeWorkspace(t) {
   const aspectTag = t.id === "profile-intro" ? "16:9" : t.id === "stickman-meme" ? "1:1" : "9:16";
+  const wide = aspectTag === "16:9";
   const g = GUIDE[t.id] || GUIDE.farm;
   const prep = g.prep.map(x => `<li>${x}</li>`).join("");
   const steps = g.steps.map(x => `<li><div><b>${x.t}</b><span>${x.d}</span></div></li>`).join("");
   const ideas = t.ideas.map(x => `<button type="button" class="gd-idea" data-idea="${esc(x)}">“${esc(x)}”</button>`).join("");
   const CAT = { sell: "Bán hàng &amp; sản phẩm", edu: "Kiến thức &amp; hướng dẫn", story: "Kể chuyện &amp; hồ sơ" };
   const cat = CAT[t.cat] || "Kit dựng sẵn";
-  const hasPhoto = KIT_PHOTO.has(t.id);
-  const ratio = wide ? "16:9" : "9:16";
-  const orient = wide ? "ngang" : "dọc";
-  const size = wide ? "1920×1080" : "1080×1920";
+  const hasPhoto = true;
+  const ratio = aspectTag;
+  const orient = aspectTag === "16:9" ? "ngang" : aspectTag === "1:1" ? "vuông" : "dọc";
+  const size = aspectTag === "16:9" ? "1920×1080" : aspectTag === "1:1" ? "1080×1080" : "1080×1920";
   const secs = esc(t.tags[0] || "");
   const needAssetHint = (t.id === "farm" || t.id === "farm-market" || t.id === "product-promo" || t.id === "option-compare");
   const warn = wide ? " warn" : "";

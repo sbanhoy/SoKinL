@@ -134,8 +134,17 @@ function gateScriptFor(kit, dir) {
 // Other kits keep their kit skeleton and ask for their own data file — the draft route returns 400 with a hint.
 const DRAFT_KITS = new Set(["farm", "tech", "option-compare", "comic", "product-promo", "life-problem"]);
 
-async function aiReviewForJob(ctx) {
-  const dir = ctx.projectDir;
+// [2026-11-05] Gate A/B của một kit có thể nằm trong skill (<skill>/scripts) hoặc trong workspace
+// (tools/house-review) khi skill chưa đóng gói scripts/. Kit Review nhà thuộc trường hợp sau.
+function resolveGateScript(sk, name) {
+  const candidates = [
+    path.join(sk, "scripts", name),
+    path.resolve(STUDIO_DIR, "..", "tools", "house-review", name),
+  ];
+  return candidates.find((p) => existsSync(p)) || null;
+}
+
+async function aiReviewForJob(ctx) {  const dir = ctx.projectDir;
   const detail = projectDetail(ctx.job.projectId);
   const kit = KITS[detail.kit] || {};
   const sk = skillDir(kit);
@@ -148,6 +157,7 @@ async function aiReviewForJob(ctx) {
   }
   const rootScript = ROOT_SCRIPT_KITS.has(kit.id);
   const gates = Array.isArray(ctx.meta?.gates) && ctx.meta.gates.length ? ctx.meta.gates : ["A", "B"];
+  const gateFailures = [];
   for (const gate of gates) {
     ctx.log(`\n▶ AI review gate ${gate}`);
     // [FIX 2026-11-05]: kit có reviewer trong skill nhưng skill thiếu script (vd house-review chỉ có
@@ -155,7 +165,7 @@ async function aiReviewForJob(ctx) {
     // "duyệt thật" trong khi video chưa hề được đọc. Giờ nói thẳng là bỏ qua và đánh dấu warn.
     if (rootScript) {
       const scriptName = gate === "A" ? "review-script.py" : gate === "B" ? "review-ui.py" : null;
-      if (scriptName && !existsSync(path.join(sk, "scripts", scriptName))) {
+      if (scriptName && !resolveGateScript(sk, scriptName)) {
         ctx.log(`⚠ kit ${kit.id} chưa có ${scriptName} trong skill (${sk}/scripts) — bỏ qua gate ${gate}, KHÔNG stamp. Video này coi như chưa được AI duyệt.`, "error");
         const st = ctx.job?.steps?.find((s) => s.id === "aiReview");
         if (st) st.state = "warn";
@@ -163,11 +173,26 @@ async function aiReviewForJob(ctx) {
       }
     }
     if (gate === "A") {
-      await ctx.cmd(rootScript ? `python ${shq(sk + "/scripts/review-script.py")} --project .` : "python scripts/review-motion-script.py --project .");
+      if (rootScript) {
+        // gate A fail thì vẫn chạy tiếp gate B rồi mới báo lỗi ở cuối, để người duyệt có đủ 2 report.
+        try {
+          await ctx.cmd(`python3 ${shq(resolveGateScript(sk, "review-script.py"))} --project .`);
+        } catch (e) {
+          gateFailures.push(`gate A: ${String(e.message || e).slice(0, 160)}`);
+          ctx.log("✖ gate A fail — xem review/content-review.md", "error");
+        }
+      } else {
+        await ctx.cmd("python scripts/review-motion-script.py --project .");
+      }
     } else if (gate === "B") {
       if (rootScript) {
-        await ctx.cmd(`python ${shq(sk + "/scripts/review-ui.py")} --project . --capture`);
-        ctx.log(`gate B report: review/ui-review.json (${kit.id} --capture)`, "system");
+        try {
+          await ctx.cmd(`python3 ${shq(resolveGateScript(sk, "review-ui.py"))} --project . --capture`);
+          ctx.log(`gate B report: review/ui-review.json (${kit.id} --capture)`, "system");
+        } catch (e) {
+          gateFailures.push(`gate B: ${String(e.message || e).slice(0, 160)}`);
+          ctx.log("✖ gate B fail — xem review/ui-review.md", "error");
+        }
       } else {
         const py = `import json;t=json.load(open('data/timeline.json'));sc=t['scenes'];pairs=[(v.get('id') or f's{i}',v) for i,v in enumerate(sc)] if isinstance(sc,list) else list(sc.items());print(','.join(str(round(v['start']+(v.get('duration') or (v['end']-v['start']))*0.85,1)) for k,v in pairs))`;
         const r = await execFileAsync("python3", ["-c", py], { cwd: dir, env: envFor() });
@@ -225,6 +250,7 @@ async function aiReviewForJob(ctx) {
     await ctx.cmd(cmd);
     ctx.log(`✓ gate ${gate} stamped pass — reviewer ai-reviewer/${backend.kind} (${kind})`);
   }
+  if (gateFailures.length) throw new Error(`review fail — ${gateFailures.join(" · ")}`);
 }
 
 /* ------------------------------------------------------------------ helpers */

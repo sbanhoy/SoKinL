@@ -79,10 +79,10 @@ export const PATTERNS = [
   },
   {
     code: "gate_failed",
-    match: /require-review|gate\s*[ABC]/i,
-    title: "Chưa đạt tiêu chuẩn kiểm duyệt",
-    detail: "Nội dung cần duyệt lại tại cổng kiểm soát chất lượng. Mở phần nâng cao để xem chi tiết.",
-    actions: ["open_advanced"],
+    match: /require-review|gate\s*[ABC]|review fail|review-(script|ui)\.py/i,
+    title: "Cổng review chưa đạt — video chưa được duyệt",
+    detail: "Script review của kit báo lỗi. Mở phần nâng cao xem review/content-review.md (nội dung) hoặc review/ui-review.md (giao diện); sửa đúng dòng được chỉ rồi chạy lại bước review.",
+    actions: ["open_advanced", "retry_step"],
   },
   {
     code: "llm_down",

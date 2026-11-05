@@ -37,6 +37,7 @@ def build_models_block(provider):
             "            contextWindow: %d\n"
             "            maxTokens: 16384\n"
             "            reasoningEfforts: false\n" % (m["id"], m["name"], m["ctx"])
+            + (("            input: [\"%s\"]\n" % '", "'.join(m["input"])) if m.get("input") else "")
         )
     return "        models:\n" + "".join(items)
 

@@ -119,20 +119,29 @@ if (dry) {
 
 // PROPOSE
 run("bash", ["tools/evolve.sh", "new", slug]); // new tự ghép ngày vào tên cycle
-// PROBE — n ≥ 3 probe/arm
+// PROBE — n ≥ 3 probe/arm. evolve.sh chỉ nhận qc|first_try|tokens|minutes, nên điểm viral
+// không ghi thành dòng riêng (đã nằm trong dòng ledger); ghi sai định dạng thì báo lỗi, không im lặng.
+const probeFails = [];
 for (const [i, r] of rows.entries()) {
-  run("bash", ["tools/evolve.sh", "record", cycleId, "A", "qc", r.scoreA >= 8 ? "1" : "0"]);
-  run("bash", ["tools/evolve.sh", "record", cycleId, "B", "qc", r.scoreB >= 8 ? "1" : "0"]);
-  run("bash", ["tools/evolve.sh", "record", slug, "A", "viral", String(r.scoreA)]);
-  run("bash", ["tools/evolve.sh", "record", slug, "B", "viral", String(r.scoreB)]);
+  for (const [arm, sc] of [["A", r.scoreA], ["B", r.scoreB]]) {
+    const rec = run("bash", ["tools/evolve.sh", "record", cycleId, arm, "qc", sc >= 8 ? "1" : "0"]);
+    if (rec.status !== 0) probeFails.push(`${arm} đề ${i + 1}: ${(rec.stderr || rec.stdout || "").trim()}`);
+  }
 }
+if (probeFails.length) console.warn(`[probe] ${probeFails.length} dòng không ghi được:\n${probeFails.join("\n")}`);
 // SELECT
 const v = run("bash", ["tools/evolve.sh", "verdict", cycleId]);
 console.log(`${v.stdout || ""}${v.stderr || ""}`.trim());
 // INHERIT — chỉ ghi sổ khi verdict đọc được; việc sửa preset/hook formula vẫn do người duyệt
+const evolveRoot = process.env.EVOLVE_ROOT || path.join(".agents", "evolve");
 const verdict = (() => {
-  const f = path.join(WS, ".agents/evolve", cycleId, "verdict.txt");
-  try { return fs.readFileSync(f, "utf8").split("\n")[0].trim(); } catch { return "?"; }
+  const f = path.isAbsolute(evolveRoot) ? path.join(evolveRoot, cycleId, "verdict.txt") : path.join(WS, evolveRoot, cycleId, "verdict.txt");
+  try {
+    // verdict.txt = dòng 1 ngày, dòng 2 verdict — đọc theo nội dung, không theo số dòng
+    const hit = fs.readFileSync(f, "utf8").split("\n").map((s) => s.trim())
+      .find((s) => /^(ADOPT|REJECT|NEED-MORE)/.test(s));
+    return hit ? hit.split(/\s+/)[0] : "?";
+  } catch { return "?"; }
 })();
 run("bash", ["tools/evolve.sh", "ledger", cycleId, `mutant hook góc khác + preset nhịp mạnh (viral A=${sumA} B=${sumB}, motion A=${rows.reduce((t,r)=>t+r.mA,0)} B=${rows.reduce((t,r)=>t+r.mB,0)}, verdict ${verdict})`]);
 console.log(`\nSổ: .agents/evolve/${cycleId}/ · ledger .agents/evolve/LEDGER.md`);

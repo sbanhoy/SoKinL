@@ -116,7 +116,7 @@ ledger_add() {
   [ -n "$c" ] || usage
   local d="$ROOT/$c"
   [ -d "$d" ] || { echo "FAIL không thấy cycle $d"; exit 1; }
-  local v="(chưa verdict)"; [ -f "$d/verdict.txt" ] && v="$(sed -n '2p' "$d/verdict.txt" | cut -c1-40)"
+  local v="(chưa verdict)"; [ -f "$d/verdict.txt" ] && v="$(grep -m1 -E '^(ADOPT|REJECT|NEED-MORE)' "$d/verdict.txt" | cut -c1-40)"
   [ -d "$ROOT" ] || mkdir -p "$ROOT"
   if [ ! -f "$LEDGER" ]; then
     printf '# LEDGER — sổ tiến hoá harness (append-only, mới nhất ở dưới)\n\n| ngày | cycle | mutant | verdict |\n|---|---|---|---|\n' > "$LEDGER"

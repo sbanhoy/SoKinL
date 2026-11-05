@@ -30,37 +30,31 @@ Cập nhật 2026-10-30 (sau khi mua GOAT). Nguồn: `cmd --list-models`, trang
 Điểm = thang Intelligence của Command Code (1 số, không tách "code vs viết"); phần "mạnh nhất ở"
 lấy từ mô tả chính thức của model trong `cmd --list-models`.
 
-## 2. Bảng giao việc (role → model)
+## 2. Bảng giao việc (role → model) — đổi 2026-11-06 theo lệnh anh Long
 
-`role` ghi trong meta task (`role=...`) hoặc gọi `--role`. Model đầu tiên là mặc định, sau là dự phòng.
+Từ 06/11/2026: **toàn bộ role trỏ `deepseek/deepseek-v4.1-flash`** (0.15/0.60, cache 0.003, ctx 1M,
+**có vision**). Lý do: một model cho mọi việc, cache rẻ nhất, bớt chia tuyến. Đánh đổi đã biết:
+điểm Intelligence 39.5 thấp hơn sonnet 56 / mimo 46, nên task code khó có thể hụt so với trước.
 
 | role | Model | Dùng cho |
 |---|---|---|
-| `plan` | sonnet-5-5 → muse-spark-1.3 → deepseek-v4-pro | bóc spec, kiến trúc, quyết định khó, plan nhiều ràng buộc |
-| `code` | **mimo-v2.6-pro** → Kimi-K3.1-Pro → sonnet-5-5 | viết/sửa code, build, refactor lớn, chạy test |
-| `code_hard` | **Kimi-K3.1-Pro** → sonnet-5-5 → Step-5-Preview | code khó/nhiều bước mà mimo fail: agentic coding 1M của Moonshot |
-| `code_fast` | glm-5.3-flashx → haiku-5-5 → minimax-m3.1-flash | sửa nhỏ, đổi CSS/text, script 1 phát |
-| `debug` | sonnet-5-5 → muse-spark-1.3 → mimo-v2.6-pro | lỗi khó, log dài, treo render |
-| `content` | **haiku-5-5** → gemini-3.8-flash → sonnet-5-5 | viết nháp tiếng Việt: hook, caption, script, mô tả |
-| `content_final` | sonnet-5-5 → muse-spark-1.3 | bản cuối đăng công khai, duyệt giọng brand |
-| `review` | sonnet-5-5 → muse-spark-1.3 → grok-4.7 | QC độc lập (phải khác model tác giả) |
-| `summarize` | deepseek-v4.1-flash → ling-3.1-flash | tóm tắt file/log dài, audit, phân loại |
-| `vision` | gemini-3.8-flash → qwen3.8-omni-flash → nemotron-3.5-super-vl | đọc ảnh, screenshot lỗi UI, OCR, soi thumbnail |
-| `free` | beam:free | việc nhẹ, thử nghiệm, khi cần tuyệt đối 0 credit |
+| `plan` | deepseek-v4.1-flash | bóc spec, kiến trúc, plan |
+| `code` | deepseek-v4.1-flash | viết/sửa code, build |
+| `code_hard` | deepseek-v4.1-flash | code khó (trước là Kimi K3.1 Pro) |
+| `code_fast` | deepseek-v4.1-flash | sửa nhỏ, script 1 phát |
+| `debug` | deepseek-v4.1-flash | lỗi khó, log dài |
+| `content` | deepseek-v4.1-flash | nháp tiếng Việt |
+| `content_final` | deepseek-v4.1-flash | bản cuối |
+| `review` | deepseek-v4.1-flash | QC độc lập |
+| `summarize` | deepseek-v4.1-flash | tóm tắt file/log dài |
+| `vision` | deepseek-v4.1-flash | đọc ảnh, screenshot, OCR, thumbnail (đã test 06/11) |
+| `free` | reflection/beam:free | **giữ nguyên** đường 0đ, không đổi sang model trả tiền |
 
-**Luật chống đốt tiền:**
-1. Model closed (`claude-*`, `gpt-*`) có allowance riêng **rất nhỏ** trên GOAT → chỉ dùng khi task
-   đã fail 2 lần với model open, hoặc cho review cuối. Không để làm worker mặc định.
-2. Việc nặng/nhiều token (đọc repo, log, video manifest) → model **cache-read rẻ**: `deepseek-v4.1-flash`
-   (0.003) hoặc `mimo-v2.6-pro` (0.0036). Chênh 5–10× so với sonnet/gemini.
-3. Giờ **peak** (T2–T6, 08–11h và 13–17h VN) DeepSeek bị ×2 → việc lớn nên đẩy ra ngoài khung này.
-4. Harness `cmd` có ~100k token system prompt/lần chạy → 1 run tối thiểu ≈ $0.02–0.04; đừng giao
-   việc vụn 1 dòng, gộp 3–7 việc/task.
-5. **Kimi K3.1 Pro** mạnh agentic coding nhưng đắt: input $2.00, cache read $0.20 (≈13× mimo, 66×
-   deepseek-v4.1-flash). Để riêng role `code_hard`. **Đo thật 30/10 (cùng 20 turn):**
-   Kimi **$4,37** (1,86M in + 1,75M cacheRead) vs mimo **$0,39** (0,85M + 0,80M) → **đắt 11×**.
-   Kết luận: Kimi chỉ dùng khi mimo fail 2 lần mà task đáng tiền; và ưu tiên task **1–3 turn**
-   (cacheRead $0.20/M nhân theo số turn là thứ đốt tiền, không phải giá input).
+**Vision:** model này nhận `input: ["text","image"]`. Profile DSH khai đúng; `cc-dsh-sync` đã sửa để
+không làm rơi cờ này khi rebuild. Không cần gọi proxy Gemini trước khi soi ảnh.
+
+**Luật chống đốt tiền vẫn giữ:** việc nặng/nhiều token dùng model cache-read rẻ (giờ là chính nó),
+peak T2–T6 08–11h/13–17h VN DeepSeek ×2 → việc lớn đẩy ra ngoài khung.
 
 ## 3. Ngân sách GOAT $10 (up to $100 credit)
 

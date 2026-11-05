@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-04T20:45+07:00",
+ "updated": "2026-11-04T21:25+07:00",
  "verdict": "big-canvas: xong cả 3 nợ — cảnh nhánh hết trống nửa dưới (v4), pen không vượt cửa sổ cảnh, kit gốc đã nhận bản sửa. QC pass 9/9.",
  "items": [
   {
@@ -32,7 +32,8 @@
    "log": "docs/verify/2026-11-04-f7-quality-debt/explainer.ffprobe.json",
    "redo_file": "out/explainer/explainer.v2-cauke.mp4",
    "done_at": "2026-11-04 13:10",
-   "note": "Bỏ cảnh lý thuyết, còn 6 cảnh, grain 0,22 → 0,05, drift 5% ở tầng composition, loudnorm -14, QC pass 9/9. Chưa có voice (kit music-only)."
+   "note": "Bỏ cảnh lý thuyết, còn 6 cảnh, grain 0,22 → 0,05, drift 5% ở tầng composition, loudnorm -14, QC pass 9/9. Chưa có voice (kit music-only). V5 04/11 21:20: đã mở đường voice cho kit — `demo/qd-1104/expl/build-timings.mjs` đo voice từng section rồi vá window.PLAN (data/timings.json); đặt assets/audio/vo/<section>.wav là có voice + caption, không phải sửa engine.",
+   "voice_ready": true
   }
  ]
 }

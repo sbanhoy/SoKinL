@@ -1,0 +1,14 @@
+{
+  "title": "Sạc qua đêm có làm chai pin?",
+  "source": "data/facts.md",
+  "language": "vi",
+  "voice": { "engine": "vieneu", "voice": "Minh Đức", "tempo": 1.04 },
+  "align": "estimate",
+  "scenes": [
+    { "id": "s01-hook", "lines": [ { "text": "Sạc qua đêm không làm chai pin." }, { "text": "Nhiệt mới làm chai." } ] },
+    { "id": "s02-rumor", "lines": [ { "text": "Lời đồn: sạc qua đêm làm chai pin." }, { "text": "Sai." } ] },
+    { "id": "s03-nhiet", "lines": [ { "text": "Trên ba mươi lăm độ, dung lượng pin có thể hỏng vĩnh viễn." } ] },
+    { "id": "s04-vong", "lines": [ { "text": "Sạc đầy một trăm phần trăm mỗi lần," }, { "text": "pin chỉ được ba đến năm trăm vòng." } ] },
+    { "id": "s05-close", "lines": [ { "text": "Sạc qua đêm không làm chai pin." }, { "text": "Nhiệt mới làm chai. Lưu lại khi cần." } ] }
+  ]
+}

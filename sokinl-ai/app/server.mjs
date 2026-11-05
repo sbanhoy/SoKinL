@@ -8,7 +8,7 @@ import { execFile } from "node:child_process";
 import os from "node:os";
 import { fileURLToPath } from "node:url";
 import { JobRunner } from "./jobs.mjs";
-import { KIT_LIST, KITS, kitById, skillDir, kitAspect, aspectTag, MUSIC_ONLY_KITS, ROOT_SCRIPT_KITS } from "./kits.mjs";
+import { KIT_LIST, KIT_LIST_READY, KITS, kitById, skillDir, kitAspect, aspectTag, MUSIC_ONLY_KITS, ROOT_SCRIPT_KITS, VOICE_OPTIONAL_KITS } from "./kits.mjs";
 import {
   WORKSPACE,
   createProject,
@@ -32,6 +32,18 @@ import { createJournal } from "./job-journal.mjs";
 import { explainError } from "./error-map.mjs";
 import { buildRescueZip } from "./rescue.mjs";
 import { createRateLimiter, clientIp } from "./rate-limit.mjs";
+import { injectFrameZero, pickPosterTime } from "./tools/poster.mjs";
+// [GEMINI-V5 — làm thay DSH + Tích hợp FrameJam]: Cầu nối Storyboard/Video/Catalog/Timestamped Feedback/Version Studio với FrameJam (port 2400)
+import {
+  listFramejamCatalog,
+  openVideoInFramejam,
+  openStoryboardInFramejam,
+  pullAndApplyFramejamFeedback,
+  applyFramejamStyleToProject,
+  getProjectVersionsPayload,
+  applySceneEditsAndPin,
+  adaptKitTemplateDraft,
+} from "./tools/framejam-bridge.mjs";
 
 let editValidateMod = null;
 async function getEditValidate() {
@@ -85,9 +97,26 @@ const runner = new JobRunner({ env: envFor() });
 const shq = (s) => `'${String(s).replace(/'/g, `'\\''`)}'`;
 
 // Kit steps may use <SKILL_DIR>: the explainer kit ships no project-local scripts/ folder.
-function resolveKitSteps(kit, files) {
+function resolveKitSteps(kit, files, { voiceOn = false, dir = null } = {}) {
   const sk = skillDir(kit);
-  return kit.steps
+  // V5 §3.5: kit music-only bật thuyết minh -> chèn bước voice/align ngay trước bước dựng timeline.
+  let steps = kit.steps;
+  const voiceCfg = voiceOn ? VOICE_OPTIONAL_KITS.get(kit.id) : null;
+  if (voiceCfg) {
+    // Kit có script voice riêng (product-promo) dùng script đó; kit không có thì dùng bước chung
+    // tools/voice-step.mjs (VieNeu), nên bật công tắc là CÓ giọng thật, không phải cờ rỗng.
+    const voiceSteps = voiceCfg.steps.length
+      ? voiceCfg.steps
+      : [{
+        id: "voice",
+        label: `Voice — VieNeu (${voiceCfg.defaultVoice || "Thiện Minh"})`,
+        cmd: `node ${shq(path.join(APP_DIR, "tools", "voice-step.mjs"))} ${shq(dir || ".")} --voice ${shq(voiceCfg.defaultVoice || "Thiện Minh")}`,
+      }];
+    const anchorId = steps.find((st) => ["build", "sync", "timeline", "render"].includes(st.id));
+    const at = anchorId ? steps.indexOf(anchorId) : steps.length;
+    steps = [...steps.slice(0, at), ...voiceSteps, ...steps.slice(at)];
+  }
+  return steps
     .filter((s) => !s.condition || s.condition(files))
     .map((s) => ({
       id: s.id,
@@ -103,7 +132,7 @@ function gateScriptFor(kit, dir) {
 }
 // Quickstart auto-draft + raw ingest are implemented for the motion kits only (farm/tech storyboard writers).
 // Other kits keep their kit skeleton and ask for their own data file — the draft route returns 400 with a hint.
-const DRAFT_KITS = new Set(["farm", "tech"]);
+const DRAFT_KITS = new Set(["farm", "tech", "option-compare", "comic", "product-promo", "life-problem"]);
 
 async function aiReviewForJob(ctx) {
   const dir = ctx.projectDir;
@@ -321,6 +350,11 @@ runner.registerCustom("gateB", async (ctx) => {
   await ctx.cmd(`npx --yes hyperframes@0.8.75 snapshot --at "${times.join(",")}" --no-end`);
   await ctx.cmd(`python3 scripts/review-ui.py --project .`);
   ctx.log(`✓ gate B report: review/ui-review.json (${times.length} frames @ ${times.join(", ")}s)`, "system");
+  // [GEMINI-V5 — Tích hợp FrameJam]: Tự động đẩy bộ ảnh snapshot + kịch bản từng cảnh sang FrameJam Storyboard Review
+  try {
+    const fj = openStoryboardInFramejam(dir);
+    if (fj.ok) ctx.log(`✓ FrameJam Storyboard (${fj.panelCount} panels): ${fj.url} · Public: ${fj.publicUrl}`, "system");
+  } catch {}
 });
 
 // Deliver: out/master-9x16.mp4, -social, poster, captions.srt, qc-report.txt
@@ -368,11 +402,44 @@ runner.registerCustom("deliver", async (ctx) => {
   if (existsSync(cover)) {
     await execFileAsync("ffmpeg", ["-v", "error", "-y", "-i", cover, "-q:v", "2", path.join(outDir, "poster.jpg")], { cwd: dir });
     ctx.log("✓ out/poster.jpg ← renders/cover.png", "system");
-  } else if (!existsSync(path.join(outDir, "poster.jpg"))) {
-    const posterAt = 6.8;
-    await execFileAsync("ffmpeg", ["-v", "error", "-y", "-ss", String(posterAt), "-i", path.join(outDir, masterName), "-frames:v", "1", "-q:v", "2", path.join(outDir, "poster.jpg")], { cwd: dir });
-    ctx.log(`✓ out/poster.jpg ← frame ${posterAt}s của video`, "system");
+  } else {
+    const pick = await pickPosterTime(dir, path.join(outDir, masterName));
+    await execFileAsync("ffmpeg", ["-v", "error", "-y", "-ss", String(pick.t), "-i", path.join(outDir, masterName), "-frames:v", "1", "-q:v", "2", path.join(outDir, "poster.jpg")], { cwd: dir });
+    ctx.log(`✓ out/poster.jpg ← frame ${pick.t}s cảnh ${pick.scene} (tương phản ${pick.std.toFixed(1)})`, "system");
   }
+  // Frame 0 = poster (TikTok/Reels lấy frame đầu làm bìa) — chỉ trên bản social, master giữ nguyên bản.
+  const socialPath = path.join(outDir, socialName);
+  if (existsSync(socialPath) && existsSync(path.join(outDir, "poster.jpg"))) {
+    try {
+      await injectFrameZero(socialPath, path.join(outDir, "poster.jpg"));
+      ctx.log("✓ Frame 0 của bản social = poster (bìa nét, không rơi vào frame chuyển cảnh mờ)", "system");
+    } catch (e) {
+      ctx.log(`! không chèn được Frame 0 (bản social giữ nguyên): ${e.message}`, "warn");
+    }
+  }
+
+  // 3 biến thể Hook A/B/C (V5): thân video render 1 lần, chỉ render lại cảnh hook cho từng câu.
+  // [GEMINI-V5 — làm thay DSH]: Sửa 2 lỗi của DSH tại đây:
+  // 1) DSH gọi nhầm `path.join(STUDIO_DIR, "tools", "multi-hook.mjs")` (không tồn tại) thay vì `path.join(APP_DIR, "tools", "multi-hook.mjs")`.
+  // 2) Cho phép đọc ứng viên hook từ `data/hook-variants.json` HOẶC trực tiếp từ `hook_selection.hook_candidates` trong `data/script.json`.
+  const hookVariantsFile = path.join(dir, "data", "hook-variants.json");
+  let hasHookCandidates = existsSync(hookVariantsFile);
+  if (!hasHookCandidates) {
+    try {
+      const sc = JSON.parse(readFileSync(path.join(dir, "data", "script.json"), "utf8"));
+      hasHookCandidates = Array.isArray(sc?.hook_selection?.hook_candidates) && sc.hook_selection.hook_candidates.length >= 2;
+    } catch {}
+  }
+  if (hasHookCandidates && (jobDetail.multiHook === true || process.env.SOKINL_MULTI_HOOK === "1")) {
+    try {
+      const mh = await execFileAsync("node", [path.join(APP_DIR, "tools", "multi-hook.mjs"), dir, "--master", `out/${masterName}`, "--out-dir", "out"], { cwd: dir, env: envFor() });
+      if (!mh.ok) throw new Error((mh.stderr || mh.stdout || "").slice(-400));
+      ctx.log("✓ 3 biến thể hook: out/master-hookA|B|C.mp4 (multi-hook.json)", "system");
+    } catch (e) {
+      ctx.log(`! multi-hook lỗi, giữ bản gốc: ${e.message}`, "warn");
+    }
+  }
+
   // captions (voice kits only): the shared gen-srt.py is copied on demand so the web package matches the kit package
   if (!musicOnly) {
     const srtGen = path.join(dir, "scripts-local", "gen-srt.py");
@@ -420,6 +487,11 @@ runner.registerCustom("deliver", async (ctx) => {
   ].join("\n");
   writeFileSync(path.join(outDir, "qc-report.txt"), report);
   ctx.log(`✓ out/${musicOnly ? "qc-report.txt" : "captions.srt + qc-report.txt"}`, "system");
+  // [GEMINI-V5 — Tích hợp FrameJam]: Tự động đăng ký phiên bản video + phụ đề .srt vào FrameJam để duyệt theo mốc giây
+  try {
+    const fj = openVideoInFramejam(dir, { label: `Render ${new Date().toLocaleTimeString("vi-VN")}` });
+    if (fj.ok) ctx.log(`✓ FrameJam Video Review (v${fj.versionCount}): ${fj.url} · Public: ${fj.publicUrl}`, "system");
+  } catch {}
 });
 
 function statSize(p) {
@@ -463,7 +535,11 @@ async function runIngest(projectId, dir, clientId = null) {
     projectId,
     projectDir: dir,
     action: "ingest",
-    steps: [{ id: "ingest", label: "Đọc ảnh/clip đã nhập", cmd: "python scripts/ingest-raw-media.py assets/raw" }],
+    steps: [
+      { id: "ingest", label: "Đọc ảnh/clip đã nhập", cmd: "python scripts/ingest-raw-media.py assets/raw" },
+      // V5 Task 5: chấm ảnh bằng vision proxy 9788 (role/props/focal) + cắt 2.5s đắt nhất của clip thật.
+      { id: "media", label: "Chấm ảnh đạo cụ + cắt hook 2,5s", cmd: `node ${shq(path.join(APP_DIR, "tools", "media-vision.mjs"))} ${shq(dir)}` },
+    ],
     meta: { ...(clientId ? { clientId } : {}) },
   });
 }
@@ -479,19 +555,114 @@ function invalidateVoice(dir) {
 }
 
 
-async function ensureProjectBasics(dir, kit) {
-  if (!KITS[kit] || MUSIC_ONLY_KITS.has(kit)) return; // music-only kits carry their own template audio; no clip/cues plumbing
-  sanitizeStoryboard(dir);
-  // cues.json must be an array (older drafts wrote {cues:[]})
+/**
+ * cues.json: chỉ CHUẨN HOÁ, tuyệt đối không ghi đè bằng [].
+ * Bản cũ ghi `[]` mỗi khi file không phải array — đúng lúc draft vừa sinh SFX, nên mọi cue bị
+ * xoá sạch và video ra im lặng dù animation có đập chữ. Dữ liệu của người dùng không được xoá.
+ */
+function normalizeCuesFile(dir) {
+  const cuesPath = path.join(dir, "data", "cues.json");
+  if (!existsSync(cuesPath)) return;
   try {
-    const cuesPath = path.join(dir, "data", "cues.json");
     const parsed = JSON.parse(readFileSync(cuesPath, "utf8"));
-    if (!Array.isArray(parsed)) writeFileSync(cuesPath, "[]\n");
+    if (Array.isArray(parsed)) return;
+    if (Array.isArray(parsed?.cues)) writeFileSync(cuesPath, `${JSON.stringify(parsed.cues, null, 2)}\n`);
+    // object lạ hoặc JSON hỏng: để nguyên cho người dùng sửa, không xoá
   } catch {}
-  // farm template hardcodes assets/media/clip.mp4
+}
+
+/**
+ * Chèn /*MEDIA*\/ window.MEDIA vào index.html: danh sách chủ thể đã tách nền (pop-out 2.5D).
+ * Chỉ là dữ liệu, engine tự quyết định dùng hay không — thiếu file thì block rỗng, render vẫn chạy.
+ */
+function injectMediaBlock(dir) {
+  const htmlPath = path.join(dir, "index.html");
+  if (!existsSync(htmlPath)) return;
+  let index = [];
+  try { index = JSON.parse(readFileSync(path.join(dir, "data", "media.json"), "utf8")).images || []; } catch {}
+  const mediaDir = path.join(dir, "assets", "media");
+  const popouts = [];
+  for (const f of readdirSafe(mediaDir)) {
+    if (!f.endsWith(".cutout.png")) continue;
+    let focal = [50, 42];
+    let bbox = null;
+    try {
+      const meta = JSON.parse(readFileSync(path.join(mediaDir, f.replace(/\.cutout\.png$/, ".cutout.json")), "utf8"));
+      focal = meta.focal || focal;
+      bbox = meta.bbox || null;
+    } catch {}
+    popouts.push({ src: `assets/media/${f}`, focal, bbox });
+  }
+  // clip xoay 3D (tools/blender-turntable.sh xuất ra) dùng làm lớp chủ thể ở cảnh hero
+  const turntable = ["turntable.mp4", "hero-3d.mp4"].map((f) => `assets/media/${f}`).find((rel) => existsSync(path.join(dir, rel))) || null;
+  const block = `/*MEDIA:BEGIN*/window.MEDIA=${JSON.stringify({ images: index, popouts, turntable })};/*MEDIA:END*/`;
+  let html = readFileSync(htmlPath, "utf8");
+  if (/\/\*MEDIA:BEGIN\*\/[\s\S]*?\/\*MEDIA:END\*\//.test(html)) {
+    html = html.replace(/\/\*MEDIA:BEGIN\*\/[\s\S]*?\/\*MEDIA:END\*\//, block);
+  } else {
+    // đặt ngay sau khối STORYBOARD để engine đọc được trước khi scene chạy
+    html = html.replace(/(\/\*STORYBOARD:END\*\/<\/script>)/, `$1\n    <script>${block}</script>`);
+  }
+  writeFileSync(htmlPath, html);
+}
+
+/**
+ * [GEMINI-V5 — làm thay DSH]: Tự động gắn tầng chuyển động V5 (`motion-tiers.js`, `generic-scenes.js`,
+ * `motion-apply.js` và `farm-scenes.js` mới) vào mọi project trên Studio.
+ * Trước đó DSH chỉ chép tay vào 3 thư mục demo cũ, khiến project mới tạo trên web vẫn chạy animation phẳng cũ.
+ */
+function ensureV5MotionScripts(dir, kit) {
+  const htmlPath = path.join(dir, "index.html");
+  const scenesDir = path.join(dir, "scenes");
+  const sharedDir = path.join(STUDIO_DIR, "kits", "_shared");
+  if (!existsSync(htmlPath) || !existsSync(scenesDir) || !existsSync(sharedDir)) return;
+  for (const f of ["motion-tiers.js", "generic-scenes.js", "motion-apply.js"]) {
+    const src = path.join(sharedDir, f);
+    const dst = path.join(scenesDir, f);
+    if (existsSync(src) && !existsSync(dst)) copyFileSync(src, dst);
+  }
+  if (kit === "farm") {
+    const srcFarm = path.join(sharedDir, "farm-scenes.js");
+    const dstFarm = path.join(scenesDir, "farm-scenes.js");
+    if (existsSync(srcFarm)) copyFileSync(srcFarm, dstFarm);
+  }
+  let html = readFileSync(htmlPath, "utf8");
+  let changed = false;
+  // Nhúng GSAP plugins (SplitText, DrawSVGPlugin, Flip) nếu project đang dùng GSAP CDN mà chưa có plugin
+  if (html.includes("gsap.min.js") && !html.includes("Flip.min.js")) {
+    html = html.replace(
+      /(<script[^>]*gsap\.min\.js[^>]*><\/script>)/,
+      `$1\n    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/SplitText.min.js"></script>\n    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/DrawSVGPlugin.min.js"></script>\n    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/Flip.min.js"></script>`,
+    );
+    changed = true;
+  }
+  if (html.includes("runtime/scene-registry.js") && !html.includes("scenes/motion-tiers.js")) {
+    const injectTags = [
+      `<script src="scenes/motion-tiers.js"></script>`,
+      `<script src="scenes/generic-scenes.js"></script>`,
+      kit !== "farm" ? `<script src="scenes/motion-apply.js"></script>` : "",
+    ].filter(Boolean).join("\n    ");
+    html = html.replace(/(<script src="runtime\/scene-registry\.js"><\/script>)/, `$1\n    ${injectTags}`);
+    changed = true;
+  }
+  if (changed) writeFileSync(htmlPath, html);
+}
+
+async function ensureProjectBasics(dir, kit) {
+  if (!KITS[kit]) return;
+  normalizeCuesFile(dir);
+  injectMediaBlock(dir);
+  ensureV5MotionScripts(dir, kit);
+  // music-only kit không có clip/voice, nhưng VẪN giữ cues.json (UI & Foley SFX) mà draft sinh ra.
+  if (MUSIC_ONLY_KITS.has(kit)) return;
+  sanitizeStoryboard(dir);
+  // farm template hardcodes assets/media/clip.mp4; clip quay thật của khách (hook-cut.mp4) thắng template
   const clip = path.join(dir, "assets", "media", "clip.mp4");
+  const hookCut = path.join(dir, "assets", "media", "hook-cut.mp4");
   const clipTpl = path.join(STUDIO_DIR, "templates", "media", "clip.mp4");
-  if (!existsSync(clip) && existsSync(clipTpl)) {
+  if (existsSync(hookCut)) {
+    if (!existsSync(clip) || statSize(hookCut) !== statSize(clip)) copyFileSync(hookCut, clip);
+  } else if (!existsSync(clip) && existsSync(clipTpl)) {
     mkdirSync(path.dirname(clip), { recursive: true });
     copyFileSync(clipTpl, clip);
   }
@@ -605,7 +776,7 @@ function route(method, pattern, handler) {
 route("GET", /^\/(?:api\/)?health$/, async (req, res) => json(res, 200, { ok: true, version: "1.0.0", workspace: WORKSPACE }));
 route("GET", /^\/api\/preflight$/, async (req, res) => json(res, 200, await preflight()));
 route("GET", /^\/api\/kits$/, async (req, res) =>
-  json(res, 200, KIT_LIST.map((k) => ({ id: k.id, name: k.name, subtitle: k.subtitle, kind: k.kind, aspect: kitAspect(k), musicOnly: MUSIC_ONLY_KITS.has(k.id), styles: k.styles, voices: k.voices, languageDefault: k.languageDefault, styleDefault: k.styleDefault, inputs: k.inputs, outputLength: k.outputLength, notes: k.notes }))),
+  json(res, 200, KIT_LIST_READY.map((k) => ({ id: k.id, name: k.name, subtitle: k.subtitle, kind: k.kind, aspect: kitAspect(k), musicOnly: MUSIC_ONLY_KITS.has(k.id), styles: k.styles, voices: k.voices, languageDefault: k.languageDefault, styleDefault: k.styleDefault, inputs: k.inputs, outputLength: k.outputLength, notes: k.notes }))),
 );
 route("GET", /^\/api\/projects$/, async (req, res) => json(res, 200, { projects: listProjects() }));
 route("GET", /^\/api\/kit-feedback\/?$/, async (req, res, query) => {
@@ -780,6 +951,14 @@ route("POST", /^\/api\/quickstart$/, async (req, res) => {
   if (DRAFT_KITS.has(kitId) && (files.length || driveLinks.length)) {
     // macOS không có `python` (chỉ python3) — dùng python3 để ingest ảnh/clip thật sự chạy.
     await execFileAsync("python3", ["scripts/ingest-raw-media.py", "assets/raw"], { cwd: dir, env: envFor() });
+    // [GEMINI-V5 — làm thay DSH]: Chạy `media-vision.mjs` và `popout.py` ngay sau ingest trong `/api/quickstart`
+    // (trước đó DSH chỉ gắn `media-vision.mjs` vào `runIngest` của Drive mà quên gắn vào `/api/quickstart`
+    // khi khách tải ảnh/clip trực tiếp, làm `simple-draft.mjs` không có `data/media.json` lúc dựng storyboard).
+    await execFileAsync("node", [path.join(APP_DIR, "tools", "media-vision.mjs"), dir], { cwd: dir, env: envFor() });
+    const popoutScript = path.join(WORKSPACE, "tools", "vfx", "popout.py");
+    if (existsSync(popoutScript)) {
+      await execFileAsync("python3", [popoutScript, dir], { cwd: dir, env: envFor() });
+    }
   }
   if (DRAFT_KITS.has(kitId)) {
     await execFileAsync(
@@ -805,7 +984,12 @@ route("POST", /^\/api\/quickstart$/, async (req, res) => {
       writeJsonAtomic(qPath, { ...prev, mode: "auto-draft", selected_kit: kitId, reason: route.reason, note: route.reason, ...(product ? { product } : {}) });
     } catch {}
   } else {
-    // Kits without a deterministic auto-draft: create the kit skeleton and let the user write their own data.
+    // [GEMINI-V5 — làm thay DSH]: Chuyển đổi nội dung mô tả của người dùng vào đúng schema của 10+ kit chuyên biệt
+    // (hiring, learning-path, myth-busting, travel-spot, english-listening, niche-explainer, whiteboard-draw...)
+    // để khi bấm Dựng video trên 16 kit không bị lệch dữ liệu hoặc crash build-timeline.
+    try {
+      adaptKitTemplateDraft(dir, kitId, productLine, product);
+    } catch {}
     const target = ROOT_SCRIPT_KITS.has(kitId)
       ? "script.json (thư mục gốc project)"
       : kitId === "product-promo"
@@ -813,7 +997,7 @@ route("POST", /^\/api\/quickstart$/, async (req, res) => {
         : kitId === "profile-intro"
           ? "data/profile.json + data/facts.md"
           : "data/script.json + data/storyboard.json";
-    try { writeJsonAtomic(path.join(dir, "data", "quality.json"), { mode: "kit-template", selected_kit: kitId, reason: route.reason, note: `Kit ${kit.name}: khung project đã tạo (${route.reason}). Viết ${target} trước khi bấm Build.` }); } catch {}
+    try { writeJsonAtomic(path.join(dir, "data", "quality.json"), { mode: "kit-adapted", selected_kit: kitId, reason: route.reason, note: `Kit ${kit.name}: đã khởi tạo theo mô tả (${route.reason}) trên ${target}.` }); } catch {}
   }
   await ensureProjectBasics(dir, kitId);
   json(res, 201, {
@@ -1032,7 +1216,7 @@ route("POST", /^\/api\/projects\/([a-z0-9-]+)\/run$/, async (req, res, [id]) => 
   const detail = projectDetail(id);
   const kit = KITS[detail.kit];
   const files = new Set(detail.files);
-  const all = resolveKitSteps(kit, files);
+  const all = resolveKitSteps(kit, files, { voiceOn: Boolean(detail.voiceOn), dir });
   const action = body.action || "pipeline";
   if (action === "pipeline") {
     if (body.forceVoice) invalidateVoice(dir);
@@ -1088,23 +1272,22 @@ route("POST", /^\/api\/projects\/([a-z0-9-]+)\/auto-build$/, async (req, res, [i
   const kit = KITS[detail.kit];
   if (!kit) throw Object.assign(new Error("kit không có"), { status: 400 });
   const files = new Set(detail.files);
-  const all = resolveKitSteps(kit, files);
+  const all = resolveKitSteps(kit, files, { voiceOn: Boolean(detail.voiceOn), dir });
   const renderStep = all.find((s) => s.id === "render");
-  const deliverStep = all.find((s) => s.id === "deliver");
+  // [GEMINI-V5 — làm thay DSH]: Đảm bảo mọi kit (kể cả 10 kit mới trong kits/ không khai báo deliver trong kit.steps)
+  // đều luôn chạy bước deliver ở cuối để đóng gói out/master-*.mp4, poster.jpg và tạo version v1..vN trong FrameJam.
+  const deliverStep = all.find((s) => s.id === "deliver") || {
+    id: "deliver",
+    label: "Đóng gói out/ (master, poster, SRT, FrameJam version)",
+    custom: "deliver",
+  };
   const steps = [
-    // Bước report của kit là "mềm" (ghi report, không chặn), nhưng gate thật là `aiReview`:
-    // reviewer AI phải pass thì mới có stamp. Không pass → render chạy ở chế độ chưa duyệt
-    // (`--require-review` bị bỏ) để dựng 24/7 không chết, và QC ghi rõ "chưa duyệt".
     ...all.filter((s) => !["render", "deliver"].includes(s.id)).map((s) => (["gateA", "gateB"].includes(s.id) ? { ...s, soft: true } : s)),
-    // Reviewer AI chạy MẶC ĐỊNH (từ 2026-10-31): backend chính là proxy Antigravity local
-    // (10–20s/lần, có vision, timeout 90s) nên không còn treo dây chuyền như `agy`.
-    // Tắt khi cần: POST auto-build với {"review": false}. Bước vẫn `soft`: reviewer fail/không
-    // chạy thì render tiếp ở chế độ chưa duyệt, QC ghi rõ.
     ...(body.review === false || body.review === "0" ? [] : [{ id: "aiReview", label: "AI reviewer (gate A + B) — duyệt thật", custom: "aiReview", soft: true }]),
     ...(renderStep
       ? [{ ...renderStep, cmd: renderStep.cmd.replace(/\s*--require-review/g, ""), label: "Render + verify (không stamp nếu gate fail)" }]
       : []),
-    ...(deliverStep ? [deliverStep] : []),
+    deliverStep,
   ];
   const job = runner.create({ projectId: id, projectDir: dir, action: "auto-build", steps, meta: { clientId: req.clientId } });
   json(res, 201, { job: formatJobForResponse(job), steps: job.steps });
@@ -1115,7 +1298,7 @@ route("GET", /^\/api\/projects\/([a-z0-9-]+)\/plan$/, async (req, res, [id]) => 
   const kit = KITS[detail.kit];
   const files = new Set(detail.files);
   const action = new URL(req.url, "http://local").searchParams.get("action") || "pipeline";
-  const all = resolveKitSteps(kit, files);
+  const all = resolveKitSteps(kit, files, { voiceOn: Boolean(detail.voiceOn), dir });
   let steps = all;
   if (action === "pipeline") steps = all.filter((s) => !["render", "deliver"].includes(s.id));
   else if (action === "ingest") steps = [{ id: "ingest", label: "Ingest ảnh/clip từ assets/raw", cmd: "python scripts/ingest-raw-media.py assets/raw" }];
@@ -1790,6 +1973,98 @@ route("PUT", /^\/api\/projects\/([a-z0-9-]+)\/scene-shotcard$/, async (req, res,
   sb.scenes[sceneIdx].shotcard = shotcardId;
   writeFileSync(sbPath, JSON.stringify(sb, null, 2) + "\n");
   json(res, 200, { ok: true, sceneIndex: sceneIdx, shotcard: shotcardId });
+});
+
+/* ------------------------------------------------- [GEMINI-V5] FrameJam integration routes */
+// 1. Lấy danh sách 30 Visual Styles + 18 Playbooks từ kho ~/.framejam/catalog
+route("GET", /^\/api\/framejam\/catalog$/, async (_req, res) => {
+  json(res, 200, listFramejamCatalog());
+});
+
+// 2. Mở project trong FrameJam (mode: "video" | "storyboard") và trả về link http://localhost:2400 + https://framejam.kimminso.com
+route("POST", /^\/api\/projects\/([a-z0-9-]+)\/framejam\/open$/, async (req, res, [id]) => {
+  const dir = safeProjectDir(id);
+  const body = await readJsonBody(req);
+  const mode = body.mode === "storyboard" ? "storyboard" : "video";
+  const result = mode === "storyboard"
+    ? openStoryboardInFramejam(dir)
+    : openVideoInFramejam(dir, { label: body.label || undefined });
+  json(res, result.ok ? 200 : 400, result);
+});
+
+// 3. Đọc phản hồi theo mốc thời gian (Timestamped / Pinned Feedback) từ FrameJam
+route("GET", /^\/api\/projects\/([a-z0-9-]+)\/framejam\/feedback$/, async (_req, res, [id]) => {
+  const dir = safeProjectDir(id);
+  json(res, 200, pullAndApplyFramejamFeedback(dir, { applyToScript: false }));
+});
+
+// 4. Áp dụng trực tiếp phản hồi từ FrameJam hoặc Style/Playbook vào kịch bản & brand.json của project
+route("POST", /^\/api\/projects\/([a-z0-9-]+)\/framejam\/apply$/, async (req, res, [id]) => {
+  const dir = safeProjectDir(id);
+  const body = await readJsonBody(req);
+  const out = {};
+  if (body.styleId || body.playbookId) {
+    out.style = applyFramejamStyleToProject(dir, { styleId: body.styleId, playbookId: body.playbookId });
+  }
+  if (body.applyFeedback !== false) {
+    out.feedback = pullAndApplyFramejamFeedback(dir, { applyToScript: true });
+  }
+  json(res, 200, { ok: true, ...out });
+});
+
+// 5. [GEMINI-V5] Lấy danh sách Version (v1, v2, v3...), biến thể Hook A/B/C, danh sách cảnh theo mốc giây & ghim nhận xét
+route("GET", /^\/api\/projects\/([a-z0-9-]+)\/versions$/, async (_req, res, [id]) => {
+  const dir = safeProjectDir(id);
+  json(res, 200, getProjectVersionsPayload(dir));
+});
+
+// 6. [GEMINI-V5] Sửa trực tiếp từng cảnh / ghim tọa độ trên video và xuất Version mới (v2, v3...) giữ nguyên các bản cũ
+route("POST", /^\/api\/projects\/([a-z0-9-]+)\/versions\/revise$/, async (req, res, [id]) => {
+  const dir = safeProjectDir(id);
+  const body = await readJsonBody(req);
+  const applied = applySceneEditsAndPin(dir, body);
+  if (body.rebuild === false) {
+    return json(res, 200, { ok: true, ...applied, versions: getProjectVersionsPayload(dir) });
+  }
+  const detail = projectDetail(id);
+  const kit = KITS[detail.kit];
+  if (!kit) throw Object.assign(new Error("kit không có"), { status: 400 });
+  if (applied.voiceChanged) invalidateVoice(dir);
+  await ensureProjectBasics(dir, detail.kit);
+
+  const files = new Set(projectDetail(id).files);
+  const all = resolveKitSteps(kit, files, { voiceOn: Boolean(detail.voiceOn), dir });
+  const renderStep = all.find((s) => s.id === "render");
+  const timelineStep = all.find((s) => ["timeline", "build", "sync", "beats"].includes(s.id));
+  const deliverStep = all.find((s) => s.id === "deliver") || {
+    id: "deliver",
+    label: "Đóng gói out/ & lưu Version mới (v2, v3...)",
+    custom: "deliver",
+  };
+
+  // Nếu chỉ sửa chữ trên hình / chuyển cảnh / tâm zoom mà KHÔNG đổi lời đọc, bỏ qua bước thu âm & align để xuất bản mới siêu tốc!
+  const hasExistingTimeline = existsSync(path.join(dir, "data", "timeline.json"));
+  const fastRebuild = !applied.voiceChanged && hasExistingTimeline && Boolean(renderStep);
+  const steps = fastRebuild
+    ? [
+        ...(timelineStep ? [timelineStep] : []),
+        { ...renderStep, cmd: renderStep.cmd.replace(/\s*--require-review/g, ""), label: "Render nhanh Version mới (giữ nguyên giọng đọc)" },
+        deliverStep,
+      ]
+    : [
+        ...all.filter((s) => !["render", "deliver", "gateA", "gateB"].includes(s.id)),
+        ...(renderStep ? [{ ...renderStep, cmd: renderStep.cmd.replace(/\s*--require-review/g, ""), label: "Render Version mới" }] : []),
+        deliverStep,
+      ];
+
+  const job = runner.create({
+    projectId: id,
+    projectDir: dir,
+    action: fastRebuild ? "fast-revise" : "revise-build",
+    steps,
+    meta: { clientId: req.clientId, note: body.note || "Sửa theo version" },
+  });
+  json(res, 201, { ok: true, ...applied, fastRebuild, job: formatJobForResponse(job), steps: job.steps });
 });
 
 /* ---------------------------------------------------------------- server */

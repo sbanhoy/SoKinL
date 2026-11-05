@@ -41,7 +41,7 @@ export function loadTimeline(root) {
   const beatLen = 60 / bpm;
   const beat = (n) => beat0 + beatLen * n;
   const nextBeat = (t) => beat(Math.ceil((t - beat0) / beatLen - 1e-6));
-  const time = (v) => {
+  const time = (v, opts = {}) => {
     if (v == null) return null;
     if (typeof v !== "number" && (!v || typeof v !== "object" || Array.isArray(v) ||
       Object.keys(v).some((key) => !["beat", "plus"].includes(key)) ||
@@ -49,25 +49,46 @@ export function loadTimeline(root) {
       throw new Error("anchor must be finite seconds or { beat, plus }");
     const t = typeof v === "number" ? v : beat(v.beat) + (v.plus ?? 0);
     finite("anchor time", t);
-    if (t > cfg.duration) throw new Error(`anchor time ${t} exceeds duration ${cfg.duration}`);
+    if (t > cfg.duration) {
+      // V5 fix (2026-11-05): mốc neo viết theo thời lượng mẫu của kit; sau TTS video thật có thể ngắn
+      // hơn nên mốc cuối vượt duration. Mốc cảnh/câu (soft) bỏ neo cho scheduler tự xếp; mốc lưới
+      // nhạc (kick/drops) vẫn lỗi cứng. Trước đây throw làm cả build chết.
+      if (opts.soft) {
+        console.warn(`timeline: mốc ${t.toFixed(2)}s vượt duration ${cfg.duration}s — bỏ neo, dùng mốc tự động`);
+        return null;
+      }
+      throw new Error(`anchor time ${t} exceeds duration ${cfg.duration}`);
+    }
     return t;
   };
   if (!cfg.anchors || typeof cfg.anchors !== "object" || Array.isArray(cfg.anchors)) throw new Error("anchors must be an object");
   for (const anchor of Object.values(cfg.anchors)) {
     if (!anchor || typeof anchor !== "object" || Array.isArray(anchor)) throw new Error("scene anchor must be an object");
-    time(anchor.scene);
+    const sceneAt = time(anchor.scene, { soft: true });
+    if (anchor.scene != null) { if (sceneAt == null) delete anchor.scene; else anchor.scene = sceneAt; }
     if (anchor.lines != null && !Array.isArray(anchor.lines)) throw new Error("anchor lines must be an array");
-    (anchor.lines || []).forEach(time);
+    // Chuẩn hoá mốc câu về giây; mốc nào vượt duration thì thành null để scheduler tự xếp.
+    if (Array.isArray(anchor.lines)) anchor.lines = anchor.lines.map((l) => (l == null ? null : time(l, { soft: true })));
   }
   if (!Array.isArray(cfg.drops) || !Array.isArray(cfg.kick)) throw new Error("drops and kick must be arrays");
-  cfg.drops.forEach((n) => { finite("drop beat", n); time({ beat: n }); });
+  // Mốc lưới nhạc (drops/kick) template đặt theo thời lượng mẫu; TTS làm video ngắn lại thì kẹp về
+  // nhịp cuối còn nằm trong duration thay vì throw "anchor time … exceeds duration" (V5 fix 05/11).
+  const maxBeatInDuration = Math.max(0, Math.floor((cfg.duration - 0.02 - beat0) / beatLen));
+  cfg.drops = cfg.drops.filter((n) => { finite("drop beat", n); return n <= maxBeatInDuration; });
+  const kickRanges = [];
   for (const range of cfg.kick) {
     if (!Array.isArray(range) || range.length !== 2) throw new Error("kick must contain [from, to] beat ranges");
     range.forEach((n) => finite("kick beat", n));
     if (range[1] <= range[0]) throw new Error("kick beat range must increase");
-    range.forEach((n) => time({ beat: n }));
+    const from = Math.min(range[0], maxBeatInDuration);
+    const to = Math.min(range[1], maxBeatInDuration);
+    if (to > from) kickRanges.push([from, to]);
   }
-  const outroBeat = arrangement?.fadeOut?.beat ?? Math.floor((cfg.duration - beat0) / beatLen);
+  cfg.kick = kickRanges;
+  // Nhịp outro lấy từ music-arrangement có thể nằm sau khi TTS làm video ngắn lại — kẹp về nhịp
+  // cuối còn nằm trong duration thay vì throw "anchor time … exceeds duration" (V5 fix 05/11).
+  const lastBeatInDuration = Math.max(0, Math.floor((cfg.duration - 0.05 - beat0) / beatLen));
+  const outroBeat = Math.min(arrangement?.fadeOut?.beat ?? lastBeatInDuration, lastBeatInDuration);
   finite("outroBeat", outroBeat);
   time({ beat: outroBeat });
   return { cfg, arrangement, bpm, beat0, beatLen, beat, nextBeat, time, outroBeat };

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "myth": "Sạc qua đêm làm chai pin",
+    "truth": "Sạc qua đêm không làm chai pin. Nhiệt mới làm chai",
+    "claim_scope": "Kiến thức chung về pin Li-ion, không phải chỉ định cho một máy cụ thể",
+    "note": "Dữ liệu mẫu cho video demo kit myth-busting; nguồn kiểm ở data/facts.md"
+  },
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "type": "mb-hook",
+      "layout": "hook",
+      "kicker": "SỰ THẬT VỀ PIN",
+      "title": "SẠC QUA ĐÊM KHÔNG LÀM CHAI PIN",
+      "note": "Nhiệt mới là thứ làm chai"
+    },
+    {
+      "id": "s02-rumor",
+      "type": "mb-rumor",
+      "layout": "rumor",
+      "kicker": "ĐÍNH CHÍNH",
+      "title": "AI CŨNG NGHE CÂU NÀY",
+      "rumor": { "label": "LỜI ĐỒN", "text": "Sạc qua đêm làm chai pin.", "stamp": "SAI" },
+      "note": "Pin đầy thì mạch sạc ngừng nạp, không nạp mãi"
+    },
+    {
+      "id": "s03-nhiet",
+      "type": "mb-evidence",
+      "layout": "evidence",
+      "kicker": "BẰNG CHỨNG 1",
+      "title": "NGƯỠNG NHIỆT",
+      "evidence": { "value": "35°C", "unit": "trở lên" },
+      "claim": "Trên 35°C có thể làm hỏng dung lượng pin vĩnh viễn.",
+      "source": "Apple · apple.com/vn/batteries"
+    },
+    {
+      "id": "s04-vong",
+      "type": "mb-evidence",
+      "layout": "evidence",
+      "kicker": "BẰNG CHỨNG 2",
+      "title": "SỐ VÒNG SẠC",
+      "evidence": { "value": "300–500", "unit": "vòng" },
+      "claim": "Sạc đầy 100% mỗi lần: pin được 300–500 vòng.",
+      "source": "Battery University · BU-808"
+    },
+    {
+      "id": "s05-close",
+      "type": "mb-close",
+      "layout": "close",
+      "kicker": "CHỐT LẠI",
+      "title": "SẠC QUA ĐÊM KHÔNG LÀM CHAI PIN",
+      "note": "Nhiệt mới làm chai: đừng để máy nóng khi sạc, đừng sạc trong xe nắng.",
+      "source": "Nguồn: Apple · Battery University BU-808",
+      "cta": "LƯU LẠI KHI CẦN"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <title>Làm video từ thứ bạn có</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="beat-motion.css">
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920">
+      <div id="bm-bg"></div>
+      <div id="bm-grid"></div>
+      <div id="bm-scan"></div>
+      <div id="bm-block"></div>
+      <div id="bm-stage"></div>
+      <div id="bm-dots"></div>
+      <audio id="mix" src="assets/audio/mix.m4a" data-start="0" data-duration="30" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>/*TIMING:BEGIN*/window.TIMING={"duration":30,"fps":30,"language":"vi","aspect":{"width":1080,"height":1920,"safe":{"top":120,"right":100,"bottom":220,"left":60},"captions":{"maxWords":5,"maxChars":30,"bottom":360,"width":920,"fontSize":48}},"beat0":0,"beatLen":0.652174,"kick":[],"drops":[24,32],"outroBeat":42,"scenes":{},"captions":[],"sfx":[],"env":[]};/*TIMING:END*/</script>
+    <script>/*BRAND:BEGIN*/window.BRAND={"name":"SoKinL AI","slug":"beat-motion","signature":"SoKinL AI","signatureAt":1,"tagline":"Làm video từ những gì bạn có.","hudLabel":"SOKINL AI","outroLine":"","url":"editor.kimminso.com","logo":"assets/brand/logo-dark-bg.png","logoOnLight":"assets/brand/logo-light-bg.png","logoMark":"assets/brand/logo-mark.png","colors":{"primary":"#e8402a","secondary":"#0b0b0b","accent":"#f2f2ee"}};/*BRAND:END*/</script>
+    <script>/*STORYBOARD:BEGIN*/window.STORYBOARD={"meta":{"bpm":92,"style":"brutalist","note":"mẫu kit beat-motion: chỉ nhạc, cắt theo beat, ≤ 4 từ/khung"},"cues":[{"beat":0,"section":"intro","text":"LÀM VIDEO","kicker":"01 / 06"},{"beat":8,"section":"build","text":"TỪ THỨ\nBẠN CÓ","kicker":"02 / 06"},{"beat":16,"section":"build","text":"KHÔNG CẦN\nMÁY QUAY","kicker":"03 / 06"},{"beat":24,"section":"drop","text":"MỘT\nĐIỆN THOẠI","kicker":"04 / 06"},{"beat":32,"section":"drop","text":"LÀ ĐỦ","kicker":"05 / 06"},{"beat":40,"section":"outro","text":"SOKINL AI","kicker":"SOKINL AI","credit":"nhạc: SoKinL AI bed 92 BPM"}]};/*STORYBOARD:END*/</script>
+    <script src="scenes/beat-motion-scenes.js"></script>
+    <script>
+      const tl = window.BeatMotionScenes.build(window.TIMING, window.STORYBOARD, window.BRAND);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

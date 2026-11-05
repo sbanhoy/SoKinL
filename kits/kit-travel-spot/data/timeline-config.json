@@ -1,0 +1,21 @@
+{
+  "duration": 45,
+  "fps": 30,
+  "tempo": 1.03,
+  "voLead": 0.15,
+  "cutAfter": 0.25,
+  "kick": [],
+  "drops": [],
+  "anchors": {
+    "s01-hook": { "scene": 0, "lines": [0.15, 1.55] },
+    "s02-dinh-vi": { "scene": 3, "lines": [3.25, null] },
+    "s03-ngay-1-sang": { "scene": 8, "lines": [8.25, null] },
+    "s04-ngay-1-chieu": { "scene": 15, "lines": [15.25, null] },
+    "s05-ngay-2-sang": { "scene": 21.5, "lines": [21.75, null] },
+    "s06-ngay-2-chieu": { "scene": 28.5, "lines": [28.75, null] },
+    "s07-luu-y": { "scene": 35, "lines": [35.3, 38.3, 42, 43.15] }
+  },
+  "outroBed": null,
+  "musicDb": -14,
+  "fadeOut": 3
+}

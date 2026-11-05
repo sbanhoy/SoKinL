@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "story": "A Saturday market",
+    "level": "A2",
+    "sentences": 5,
+    "grammar": "present simple",
+    "note": "Bài nghe mẫu cho video demo kit english-listening; câu đúng ngữ pháp, nghĩa Việt dịch theo câu"
+  },
+  "scenes": [
+    { "id": "s01-cover", "type": "el-cover", "layout": "cover", "kicker": "LUYỆN NGHE · A2", "title": "A SATURDAY MARKET", "note": "5 câu · nghe một lượt · 1 câu hỏi" },
+    { "id": "s02-l1", "type": "el-line", "layout": "line", "kicker": "CÂU 1 / 5", "title": "", "en": "Linh goes to the market every Saturday morning.", "vi": "Sáng thứ bảy nào Linh cũng ra chợ." },
+    { "id": "s03-l2", "type": "el-line", "layout": "line", "kicker": "CÂU 2 / 5", "title": "", "en": "She buys tomatoes, eggs, and a small bag of rice.", "vi": "Cô mua cà chua, trứng và một túi gạo nhỏ." },
+    { "id": "s04-l3", "type": "el-line", "layout": "line", "kicker": "CÂU 3 / 5", "title": "", "en": "The market is busy, so she walks slowly.", "vi": "Chợ đông nên cô đi chậm." },
+    { "id": "s05-l4", "type": "el-line", "layout": "line", "kicker": "CÂU 4 / 5", "title": "", "en": "She pays with her phone and says thank you.", "vi": "Cô trả tiền bằng điện thoại và nói cảm ơn." },
+    { "id": "s06-l5", "type": "el-line", "layout": "line", "kicker": "CÂU 5 / 5", "title": "", "en": "Then she drinks coffee with her friend Nam.", "vi": "Sau đó cô uống cà phê với bạn tên Nam." },
+    { "id": "s07-q", "type": "el-question", "layout": "question", "kicker": "CÂU HỎI", "title": "", "en": "What does Linh buy at the market?", "options": ["Bread and milk", "Tomatoes and eggs", "Coffee and rice", "Fish and fruit"] },
+    { "id": "s08-a", "type": "el-answer", "layout": "answer", "kicker": "ĐÁP ÁN", "title": "", "answer": "B — TOMATOES AND EGGS", "en": "The answer is B. Tomatoes and eggs.", "note": "Nghe lại câu 2: cô mua cà chua, trứng và một túi gạo nhỏ." }
+  ]
+}

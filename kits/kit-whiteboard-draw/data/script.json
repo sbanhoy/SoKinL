@@ -1,0 +1,74 @@
+{
+  "title": "Giá vốn một món gồm ba phần",
+  "source": "data/facts.md",
+  "language": "vi",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Thanh Bình",
+    "tempo": 0.85
+  },
+  "align": "estimate",
+  "scenes": [
+    {
+      "id": "s01-ba-phan",
+      "lines": [
+        {
+          "text": "Giá vốn một món không phải chỉ tiền nguyên liệu."
+        },
+        {
+          "text": "Nó gồm ba phần, và phần nào cũng là tiền mình đã bỏ ra."
+        },
+        {
+          "text": "Phần một là nguyên liệu, cân theo gram và mililít."
+        },
+        {
+          "text": "Phần hai là công làm, tính cả thời gian sơ chế và rửa dọn."
+        },
+        {
+          "text": "Phần ba là chi phí chung: điện, nước, mặt bằng, bao bì."
+        },
+        {
+          "text": "Hao hụt cũng nằm ở phần ba: rơi, hỏng, bán không hết."
+        },
+        {
+          "text": "Ba phần cộng lại mới ra giá vốn thật của một món."
+        },
+        {
+          "text": "Món nhỏ cũng đủ ba phần, chỉ là số tiền nhỏ hơn."
+        }
+      ]
+    },
+    {
+      "id": "s02-thieu-mot-phan",
+      "lines": [
+        {
+          "text": "Nhiều quán chỉ tính nguyên liệu, bỏ hai phần còn lại."
+        },
+        {
+          "text": "Phần công làm thường bị coi là công của mình, không tính tiền."
+        },
+        {
+          "text": "Phần chung thì khó thấy, nên dễ bị bỏ qua nhất."
+        },
+        {
+          "text": "Cách chia: lấy tổng chi phí tháng chia cho số món bán ra."
+        },
+        {
+          "text": "Món bán càng nhiều thì phần chung mỗi món càng nhỏ."
+        },
+        {
+          "text": "Nhưng bỏ hẳn phần đó thì giá vốn thấp giả tạo."
+        },
+        {
+          "text": "Bán tưởng có lời, cuối tháng lại lỗ."
+        },
+        {
+          "text": "Tính đủ ba phần trước khi đặt giá."
+        },
+        {
+          "text": "Đặt giá thấp hơn giá vốn là tự trả tiền cho khách."
+        }
+      ]
+    }
+  ]
+}

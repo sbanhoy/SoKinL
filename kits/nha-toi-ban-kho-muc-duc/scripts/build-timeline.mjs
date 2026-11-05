@@ -21,6 +21,15 @@ const args = parseArgs();
 const grid = loadTimeline(root);
 const script = readJson(root, "data/script.json");
 const scenes = scheduleVoiceLines(script, readJson(root, "data/vo-lines.json"), grid);
+// Scheduler có thể NỚI duration khi giọng đọc dài hơn template; phải ghi lại vào timeline-config.json,
+// nếu không render-and-verify đọc số cũ và fail gate "duration" lệch > 0,2s (ca english-listening 05/11).
+{
+  const cfgFile = readJsonIf(root, "data/timeline-config.json", null);
+  if (cfgFile && Number(cfgFile.duration) !== Number(grid.cfg.duration)) {
+    writeJson(root, "data/timeline-config.json", { ...cfgFile, duration: grid.cfg.duration });
+    console.log(`timeline: ghi duration mới ${grid.cfg.duration}s vào timeline-config.json`);
+  }
+}
 
 const beatOf = (t) => ((t - grid.beat0) / grid.beatLen).toFixed(1);
 for (const s of scenes) {

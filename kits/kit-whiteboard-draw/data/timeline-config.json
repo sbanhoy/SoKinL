@@ -1,0 +1,13 @@
+{
+  "duration": 51,
+  "fps": 30,
+  "tempo": 1.0,
+  "voLead": 0.12,
+  "cutAfter": 0.3,
+  "kick": [],
+  "drops": [],
+  "anchors": { "s02-thieu-mot-phan": { "scene": 26.3 } },
+  "outroBed": null,
+  "musicDb": -20,
+  "fadeOut": 2
+}

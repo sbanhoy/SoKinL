@@ -1,0 +1,4 @@
+2026-11-04 22:22
+A  qc=0.667 first_try=0.000 tokens=0 minutes=0.0 (n=3)
+B  qc=0.667 first_try=0.000 tokens=0 minutes=0.0 (n=3)
+REJECT — không thắng strictly[q/f]; 

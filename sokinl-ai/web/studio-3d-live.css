@@ -878,3 +878,29 @@ button,[role="button"],.rail-nav,.rail-dots button{user-select:none;-webkit-user
 .kfb-msg{margin:0;font-size:12.5px;color:var(--ink2);min-height:18px;font-weight:600}
 .kfb-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:600px){.kfb-row{flex-direction:column;align-items:stretch}}
+
+/* ------------------------------------------------- [GEMINI-V5] Nhúng trình duyệt & sửa theo Version kiểu FrameJam */
+.fj-studio{margin-top:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:14px 16px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--sh)}
+.fj-ver-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.fj-ver-title{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.fj-ver-pill{border:1px solid var(--line);background:var(--surface2);color:var(--ink2);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer;font-family:"SF Mono",ui-monospace,monospace;transition:all .15s ease}
+.fj-ver-pill.active{background:var(--accent2);color:var(--on);border-color:var(--accent2)}
+.fj-ver-pill.hook{border-style:dashed}
+.fj-ver-note{font-size:12px;color:var(--muted);margin-left:auto}
+.fj-main-grid{display:grid;grid-template-columns:minmax(220px,290px) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:780px){.fj-main-grid{grid-template-columns:1fr}}
+.fj-video-stage{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#090d10}
+.fj-video-stage video{display:block;width:100%;height:auto;max-height:480px;cursor:crosshair}
+.fj-pin-badge{position:absolute;transform:translate(-50%,-100%);background:#e63946;color:#fff;font:700 10.5px/1.2 "SF Mono",monospace;padding:3px 7px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.45);pointer-events:none;z-index:5;white-space:nowrap}
+.fj-pin-pop{margin-top:8px;padding:10px 12px;border-radius:10px;border:1px solid var(--accent2);background:var(--surface2);display:flex;flex-direction:column;gap:7px;font-size:12.5px}
+.fj-pin-pop input[type="text"]{width:100%;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:13px}
+.fj-scene-col{display:flex;flex-direction:column;gap:9px;max-height:510px;overflow:auto;padding-right:4px}
+.fj-scene-card{border:1px solid var(--line);border-radius:10px;background:var(--surface2);padding:10px 12px;display:flex;flex-direction:column;gap:7px;transition:border-color .15s ease,box-shadow .15s ease}
+.fj-scene-card.active{border-color:var(--accent2);box-shadow:0 0 0 1.5px var(--accent2)}
+.fj-scene-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}
+.fj-scene-time{font-family:"SF Mono",ui-monospace,monospace;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--surface);border:1px solid var(--line);cursor:pointer;color:var(--accent2)}
+.fj-scene-field{display:grid;grid-template-columns:86px minmax(0,1fr);gap:8px;align-items:center;font-size:12px}
+.fj-scene-field label{color:var(--muted);font-weight:600;font-size:11px}
+.fj-scene-field input,.fj-scene-field select{width:100%;padding:6px 9px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:12.5px}
+.fj-revise-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--line)}
+.fj-revise-hint{font-size:11.5px;color:var(--muted)}

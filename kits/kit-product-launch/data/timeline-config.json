@@ -1,0 +1,19 @@
+{
+  "duration": 14.4,
+  "fps": 30,
+  "tempo": 1.08,
+  "voLead": 0.12,
+  "cutAfter": 0.24,
+  "kick": [],
+  "drops": [],
+  "anchors": {
+    "s05-cta": {
+      "scene": {
+        "beat": 16
+      }
+    }
+  },
+  "outroBed": null,
+  "musicDb": -17,
+  "fadeOut": 1.2
+}

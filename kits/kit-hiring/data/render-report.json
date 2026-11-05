@@ -1,0 +1,34 @@
+{
+ "video": "/Users/luongthanhvanlong/VScode/Content Creater/kits/kit-hiring/renders/hiring.v3-mau.mp4",
+ "checks": {
+  "size": [
+   "1080x1920",
+   true
+  ],
+  "fps": [
+   "30/1",
+   true
+  ],
+  "duration": [
+   30,
+   true
+  ],
+  "audio": [
+   "48000 Hz 2 ch",
+   true
+  ],
+  "loudness": [
+   -14.3,
+   true
+  ],
+  "truePeak": [
+   -2.3,
+   true
+  ],
+  "blackFrames": [
+   [],
+   true
+  ]
+ },
+ "failed": []
+}

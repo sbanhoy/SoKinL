@@ -1,0 +1,22 @@
+{
+  "title": "English listening — bài nghe A2",
+  "defaultLanguage": "en",
+  "voiceProfile": "english-listening",
+  "voices": { "en": { "engine": "macsay", "voice": "Samantha", "rate": 150 } },
+  "sceneTypes": ["el-cover", "el-line", "el-question", "el-answer"],
+  "fonts": [
+    { "family": "Be Vietnam Pro", "weights": [400, 600, 700, 800] },
+    { "family": "Inter", "weights": [400, 600, 700, 800] }
+  ],
+  "review": { "required": false, "brandBlocklist": [], "risks": [], "checklist": ["Câu tiếng Anh đúng ngữ pháp, chỉ ngắn.", "Đáp án không hiện cùng lúc với câu hỏi.", "Một giọng tiếng Anh suốt video."] },
+  "base": "hyperframes-english-listening",
+  "skill_name": "sokinl-kit-english-listening",
+  "aspect": "portrait-9x16",
+  "defaultStyle": "lop-nghe",
+  "styles": {
+    "lop-nghe": { "title": "Lớp nghe", "for": "người tự học A2–B1", "music": "không nhạc ở đoạn nghe" },
+    "di-cho": { "title": "Đi chợ", "for": "bài nghe tình huống", "music": "không nhạc ở đoạn nghe" }
+  },
+  "brand": { "name": "SoKinL AI", "colors": { "primary": "#46c8ff", "secondary": "#0f3346", "accent": "#57e39b" } },
+  "transitionTypes": ["cut", "fade"]
+}

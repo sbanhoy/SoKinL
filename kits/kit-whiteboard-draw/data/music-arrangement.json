@@ -1,0 +1,9 @@
+{
+  "source": "assets/audio/music/bgm-raw.mp3",
+  "output": "assets/audio/music/bgm.flac",
+  "bpm": 92,
+  "beat0": 0,
+  "crossfade": 0.02,
+  "fadeOut": { "beat": 76, "seconds": 2 },
+  "segments": [ { "to": [0, 80], "from": 0, "role": "one pass" } ]
+}

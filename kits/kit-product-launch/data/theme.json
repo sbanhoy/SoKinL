@@ -1,0 +1,22 @@
+{
+  "title": "Product launch — teaser 15 giây",
+  "defaultLanguage": "vi",
+  "voiceProfile": "product-launch",
+  "voices": { "vi": { "engine": "vieneu", "voice": "Hải Đăng", "tempo": 1.08 } },
+  "sceneTypes": ["pl-hook", "pl-friction", "pl-reveal", "pl-price", "pl-cta"],
+  "fonts": [
+    { "family": "Be Vietnam Pro", "weights": [400, 600, 700, 800] },
+    { "family": "Baloo 2", "weights": [600, 700, 800] }
+  ],
+  "review": { "required": false, "brandBlocklist": [], "risks": [], "checklist": ["Giá, offer, CTA khớp trang bán trước khi golive.", "Thông điệp hiểu trọn khi tắt tiếng."] },
+  "base": "hyperframes-product-launch",
+  "skill_name": "sokinl-kit-product-launch",
+  "aspect": "portrait-9x16",
+  "defaultStyle": "nong-nhiet",
+  "styles": {
+    "nong-nhiet": { "title": "Nóng nhiệt", "for": "đồ gia dụng, đồ ăn, khuyến mãi", "music": "nhịp nhanh, 110 bpm" },
+    "lanh-gon": { "title": "Lạnh gọn", "for": "đồ điện tử, phụ kiện", "music": "nhịp nhanh, tối giản" }
+  },
+  "brand": { "name": "SoKinL AI", "colors": { "primary": "#ff7a1a", "secondary": "#4a2408", "accent": "#ffd9a8" } },
+  "transitionTypes": ["cut", "fade"]
+}

@@ -90,8 +90,23 @@ const unitSpoken = (u) => UNIT_SPOKEN[String(u).toLowerCase()] || String(u).toLo
 // Decimal digits are read one by one so 0.02 is "không phẩy không hai", not "không phẩy hai".
 const readDecimalDigits = (digits) => String(digits).split("").map((c) => DIGITS[+c] ?? c).join(" ");
 
+/**
+ * Từ viết tắt / tên công nghệ đọc theo khẩu ngữ người Việt. Phải chạy TRƯỚC các luật số để
+ * "4K" không bị luật giá "k" bắt, và để "Wi-Fi"/"AI" không bị đọc rời từng ký tự.
+ */
+const ACRONYMS = [
+  [/\bwi[\s-]?fi\b/gi, "oai phai"],
+  [/\bAI\b/g, "ây ai"],
+  [/\bRAM\b/gi, "ram"],
+  [/\bsale\b/gi, "sêu"],
+  [/(?<![\p{L}\p{N}])([48])\s*K(?![\p{L}\p{N}])/gu, (m, n) => `${n === "4" ? "bốn" : "tám"} ka`],
+];
+
 export function normalizeSpokenNumbers(text) {
   let s = String(text || "");
+
+  // 0. Viết tắt / độ phân giải: "Wi-Fi" -> "oai phai", "AI" -> "ây ai", "4K" -> "bốn ka"
+  for (const [re, to] of ACRONYMS) s = s.replace(re, to);
 
   // 1. Phone numbers: 10-11 digits e.g. 0933.522.175, 0933 522 175, 0933522175
   s = s.replace(/(\b0\d{2,3})[.\s]?(\d{3})[.\s]?(\d{3,4})\b/g, (_, p1, p2, p3) => {
@@ -113,8 +128,7 @@ export function normalizeSpokenNumbers(text) {
   // 4. Price in K: e.g. 300k, 50k (lowercase k only — "4K"/"8K" is a resolution, not a price)
   s = s.replace(/(?<![\p{L}\p{N}])(\d+)\s*k\b/gu, (_, n) => `${readNumber(+n)} nghìn đồng`);
 
-  // 4b. Display resolution: 4K / 8K (uppercase K) -> "bốn ca" / "tám ca"
-  s = s.replace(/(?<![\p{L}\p{N}])([48])\s*K(?![\p{L}\p{N}])/gu, (_, n) => `${readNumber(+n)} ca`);
+  // 4b. Display resolution 4K / 8K đã xử lý ở bước 0 (đọc "bốn ka" / "tám ka").
 
   // 5. Currency with unit: e.g. 300.000đ, 300.000 vnđ, 300.000 đồng
   s = s.replace(/(\d{1,3}(?:[.,]\d{3})+|\d+)\s*(?:đ|vnđ|đồng)\b/gi, (_, n) => {

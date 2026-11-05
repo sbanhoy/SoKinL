@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+# cc-kit — giao 1 kit cho worker command-code (Pro) chạy headless, ghi log riêng.
+# Dùng: bash .agents/bin/cc-kit run <kit-id> [research|build] [model]
+#       bash .agents/bin/cc-kit status
+# Tắt khẩn: touch .agents/STOP
+set -uo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+cd "$ROOT" || exit 1
+# Cache npm gốc có file root-owned, sandbox chặn ghi $HOME → npx EPERM. Worker render phải dùng cache tạm.
+export npm_config_cache="${npm_config_cache:-/tmp/npmcache2}"
+
+CMD="${1:-status}"
+ID="${2:-}"
+PHASE="${3:-build}"
+MODEL="${4:-}"
+TSV=".agents/state/kit-batch.tsv"
+RUNS=".agents/runs"
+
+case "$CMD" in
+  status)
+    printf '%-18s %-16s %s\n' KIT TRẠNG-THÁI LOG
+    for d in "$RUNS"/kit-*; do
+      [ -d "$d" ] || continue
+      id="$(basename "$d" | sed 's/^kit-//')"
+      st="chưa chạy"
+      if [ -f "$d/.lock" ] && kill -0 "$(cat "$d/.lock" 2>/dev/null)" 2>/dev/null; then st="đang chạy"; fi
+      [ -f "$d/BUILD-RESULT.md" ] && st="có BUILD-RESULT"
+      [ -f "$d/RESEARCH-RESULT.md" ] && [ "$st" = "chưa chạy" ] && st="có RESEARCH"
+      printf '%-18s %-16s %s\n' "$id" "$st" "$(du -h "$d" 2>/dev/null | tail -1 | cut -f1)"
+    done
+    ;;
+  run)
+    [ -n "$ID" ] || { echo "thiếu kit id"; exit 2; }
+    [ -f "$TSV" ] || { echo "thiếu $TSV"; exit 2; }
+    [ -f .agents/STOP ] && { echo "STOP đang bật, không chạy"; exit 3; }
+    row="$(awk -F'|' -v id="$ID" '$1==id {print; exit}' "$TSV")"
+    [ -n "$row" ] || { echo "kit $ID không có trong $TSV"; exit 2; }
+    SLOT="$(echo "$row" | cut -d'|' -f2)"
+    NAME="$(echo "$row" | cut -d'|' -f3)"
+    PROMISE="$(echo "$row" | cut -d'|' -f4)"
+    FAMILY="$(echo "$row" | cut -d'|' -f5)"
+    IDU="$(echo "$ID" | tr '[:lower:]' '[:upper:]')"
+
+    case "$PHASE" in
+      research) TPL=".agents/tasks/KIT-RESEARCH-TEMPLATE.md"; MODEL="${MODEL:-${CC_MODEL_RESEARCH:-qwen/qwen3.8-max}}"; TURNS=60 ;;
+      build)    TPL=".agents/tasks/KIT-BUILD-TEMPLATE.md";    MODEL="${MODEL:-${CC_MODEL_BUILD:-moonshotai/kimi-k3.1-pro}}"; TURNS=160 ;;
+      *) echo "phase phải là research|build"; exit 2 ;;
+    esac
+    [ -f "$TPL" ] || { echo "thiếu $TPL"; exit 2; }
+
+    mkdir -p "$RUNS/kit-$ID" "out/$ID" "kits/kit-$ID" ".agents/state/kit-blocks"
+    LOCK="$RUNS/kit-$ID/.lock"
+    if [ -f "$LOCK" ] && kill -0 "$(cat "$LOCK" 2>/dev/null)" 2>/dev/null; then
+      echo "kit $ID đang chạy (pid $(cat "$LOCK"))"; exit 4
+    fi
+    PROMPT="$(sed -e "s/{{IDU}}/$IDU/g" -e "s/{{ID}}/$ID/g" -e "s/{{NAME}}/$NAME/g" \
+      -e "s/{{SLOT}}/$SLOT/g" -e "s/{{PROMISE}}/$PROMISE/g" -e "s/{{FAMILY}}/$FAMILY/g" "$TPL")"
+    LOG="$RUNS/kit-$ID/agent-$PHASE.log"
+    PRI="$(printf '%s' "$PROMPT" > "$RUNS/kit-$ID/prompt-$PHASE.txt"; echo "$RUNS/kit-$ID/prompt-$PHASE.txt")"
+    echo "== cc-kit $ID $PHASE ($MODEL) $(date '+%F %T') ==" | tee "$LOG"
+    echo $$ > "$LOCK"
+    nohup bash -c "command-code -p -m '$MODEL' --yolo --max-turns $TURNS --permission-mode yolo --output-format json \"\$(cat '$PRI')\" >> '$LOG' 2>&1; echo '== exit \$? $(date '+%F %T') ==' >> '$LOG'; rm -f '$LOCK'" >/dev/null 2>&1 &
+    echo "đã giao $ID/$PHASE · log $LOG"
+    ;;
+  *)
+    echo "dùng: cc-kit run <kit-id> [research|build] [model] | cc-kit status"; exit 1;;
+esac

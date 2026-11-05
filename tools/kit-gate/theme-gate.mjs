@@ -31,7 +31,7 @@ for (let i = 0; i < marks.length; i++) {
 
 // ---- roadmap rows: | 01 | Kiểu | live | kit-id | ghi chú |
 const roadmap = read(ROADMAP);
-const slots = new Map();
+const slotRows = [];
 for (const line of roadmap.split("\n")) {
   const m = line.match(/^\|\s*(\d{2})\s*\|\s*([^|]+?)\s*\|\s*([^|]*?)\s*\|\s*([^|]*?)\s*\|/);
   if (!m) continue;
@@ -39,8 +39,17 @@ for (const line of roadmap.split("\n")) {
   if (!key || key === "—") continue;
   // roadmap ghi tên skill rút gọn (farm-market, tech-brief...) → khớp theo kit id hoặc substring của skillName
   const hit = kits.find((k) => k.id === key || k.skill.includes(key));
-  if (hit) slots.set(hit.id, { slot: m[1], type: m[2], status: m[3] });
+  slotRows.push({ slot: m[1], type: m[2].trim(), status: m[3].trim(), key, id: hit?.id || key });
 }
+// Slot chưa có block trong kits.mjs (các kiểu "Sắp có") vẫn phải nằm trong cổng.
+// Trước 2026-11-04 cổng chỉ quét kits.mjs nên báo PASS trong khi mặt tiền còn 24 thẻ rỗng.
+const knownIds = new Set(kits.map((k) => k.id));
+for (const r of slotRows) {
+  if (knownIds.has(r.id)) continue;
+  kits.push({ id: r.id, name: r.type, skill: r.key, body: "", synthetic: true });
+  knownIds.add(r.id);
+}
+const slots = new Map(slotRows.map((r) => [r.id, r]));
 
 // ---- research files
 const researchFiles = fs.existsSync(RESEARCH_DIR) ? fs.readdirSync(RESEARCH_DIR) : [];
@@ -117,8 +126,13 @@ for (const k of kits) {
   const g2 = split ? "✓" : "✗";
   const g3 = mp4 && qc && ev.verdict === "pass" ? "✓" : "✗";
   if (!slot || sources < 3) fail++;
-  if (strict && (g2 === "✗" || g3 === "✗")) fail++;
-  const g3note = g3 === "✓"
+  // G2/G3 là bằng chứng của một KIT ĐÃ DỰNG (khác biệt + video mẫu QC pass). Slot trong roadmap
+  // chưa có kit trong registry thì không thể có video mẫu — vẫn hiện ✗ trên bảng và ghi
+  // "slot chưa dựng kit", nhưng không tính là fail, nếu không cổng đòi sản phẩm của thứ chưa tồn tại.
+  if (strict && !k.synthetic && (g2 === "✗" || g3 === "✗")) fail++;
+  const g3note = k.synthetic
+    ? "slot chưa dựng kit (chưa tới G2/G3)"
+    : g3 === "✓"
     ? ""
     : !mp4
       ? "chưa có video mẫu"

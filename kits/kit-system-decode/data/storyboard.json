@@ -1,0 +1,82 @@
+{
+  "meta": {
+    "system": "Một đơn hàng online",
+    "stations": 5,
+    "broken": "Trạm 04 gom tuyến",
+    "note": "Mẫu cho kit system-decode: chỉ mô tả cơ chế, không nêu số liệu của sàn nào"
+  },
+  "stations": [
+    { "n": "01", "label": "NHẬN ĐƠN", "sub": "xác nhận thanh toán", "scene": "s02-tram1" },
+    { "n": "02", "label": "KHO", "sub": "tìm món, đóng gói", "scene": "s03-tram2" },
+    { "n": "03", "label": "TRUNG CHUYỂN TỈNH", "sub": "hàng về kho tỉnh", "scene": "s04-tram34" },
+    { "n": "04", "label": "GOM TUYẾN", "sub": "chờ đủ chuyến", "scene": "s04-tram34", "bottleneck": true },
+    { "n": "05", "label": "GIAO CHẶNG CUỐI", "sub": "đi từng điểm", "scene": "s05-tram5" }
+  ],
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "type": "sd-hook",
+      "layout": "hook",
+      "kicker": "GIẢI MÃ HỆ THỐNG",
+      "title": "MỘT ĐƠN HÀNG ĐI QUA 5 TRẠM",
+      "note": "Bấm mua ở đây, hàng tới cửa ở kia."
+    },
+    {
+      "id": "s02-tram1",
+      "type": "sd-action",
+      "layout": "action",
+      "kicker": "TRẠM 01 · NHẬN ĐƠN",
+      "title": "XÁC NHẬN VÀ GIỮ CHỖ",
+      "note": "Đầu ra: một đơn có mã."
+    },
+    {
+      "id": "s03-tram2",
+      "type": "sd-action",
+      "layout": "action",
+      "kicker": "TRẠM 02 · KHO",
+      "title": "TÌM MÓN, ĐÓNG GÓI, DÁN NHÃN",
+      "note": "Đầu ra: kiện hàng đã có tuyến."
+    },
+    {
+      "id": "s04-tram34",
+      "type": "sd-action",
+      "layout": "action",
+      "kicker": "TRẠM 03 · 04",
+      "title": "VỀ TỈNH RỒI GOM TUYẾN",
+      "note": "Đầu ra: một chuyến đã đóng."
+    },
+    {
+      "id": "s05-tram5",
+      "type": "sd-action",
+      "layout": "action",
+      "kicker": "TRẠM 05 · GIAO",
+      "title": "ĐI TỪNG ĐIỂM",
+      "note": "Đầu ra: hàng tới tay."
+    },
+    {
+      "id": "s06-sai-thu-tu",
+      "type": "sd-action",
+      "layout": "action",
+      "kicker": "SAI THỨ TỰ THÌ SAO",
+      "title": "SAI TUYẾN LÀ ĐI VÒNG",
+      "note": "Kiện quay lại kho, đơn cũ hơn lại tới sau."
+    },
+    {
+      "id": "s07-vi-sao",
+      "type": "sd-action",
+      "layout": "focus",
+      "kicker": "CHỖ HỎNG",
+      "title": "TRẠM 04 CHỜ ĐỦ CHUYẾN",
+      "note": "Tuyến ít đơn: kiện nằm chờ, trạng thái đứng yên."
+    },
+    {
+      "id": "s08-chot",
+      "type": "sd-close",
+      "layout": "close",
+      "kicker": "CHỐT",
+      "title": "ĐƠN KHÔNG MẤT, NÓ ĐANG XẾP HÀNG",
+      "note": "Hỏi đang chờ chuyến nào thay vì đoán là mất.",
+      "cta": "LƯU LẠI KHI CẦN"
+    }
+  ]
+}

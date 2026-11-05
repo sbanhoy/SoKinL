@@ -1,0 +1,10 @@
+{
+  "meta": { "goal": "Chạy 5km", "weeks": 8, "note": "Lộ trình mẫu cho người mới, không phải chỉ định y tế" },
+  "scenes": [
+    { "id": "s01-hook", "type": "lp-hook", "layout": "hook", "kicker": "LỘ TRÌNH 8 TUẦN", "title": "TỪ 0 ĐẾN 5KM", "badge": "8 TUẦN", "note": "3 buổi mỗi tuần · không cần đồng hồ" },
+    { "id": "s02-tuan12", "type": "lp-step", "layout": "list", "kicker": "MỐC 1 · TUẦN 1–2", "title": "ĐI BỘ NHANH 20 PHÚT", "points": ["3 buổi mỗi tuần", "Chưa chạy, chỉ đi nhanh", "Đo bằng số phút, không đo quãng"] },
+    { "id": "s03-tuan34", "type": "lp-step", "layout": "list", "kicker": "MỐC 2 · TUẦN 3–4", "title": "CHẠY 1 · ĐI 2", "points": ["Chạy 1 phút, đi bộ 2 phút", "Lặp 6 lần là 18 phút", "Thấy hụt hơi thì giảm còn 4 lần"] },
+    { "id": "s04-tuan56", "type": "lp-step", "layout": "list", "kicker": "MỐC 3 · TUẦN 5–6", "title": "CHẠY LIỀN 15 PHÚT", "points": ["Chạy liền 15 phút", "Đi bộ 5 phút, rồi lặp lại", "Tuần này bỏ bớt một buổi cũng được"] },
+    { "id": "s05-tuan78", "type": "lp-close", "layout": "close", "kicker": "MỐC 4 · TUẦN 7–8", "title": "5KM ĐẦU TIÊN", "note": "Chạy liền 25 phút là đủ 5km", "cta": "LƯU LẠI ĐỂ TẬP" }
+  ]
+}

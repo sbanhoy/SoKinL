@@ -1,0 +1,136 @@
+/* kit-english-listening — bài nghe một lượt, 9:16.
+   Luật nhìn: câu tiếng Anh là chữ lớn nhất trên khung và tự sáng theo từng từ khi đọc; nghĩa tiếng Việt
+   hiện SAU khi câu đọc xong, cỡ nhỏ hơn, nằm dưới. Một màu nhấn duy nhất cho từ đang đọc.
+   Không ảnh, không nhân vật: chữ + nhịp. */
+
+:root {
+  --ink: #071018;
+  --ink-2: #10202c;
+  --paper: #f2f7ff;
+  --cyan: #46c8ff;
+  --muted: #8fa5b8;
+  --ok: #57e39b;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 1080px; height: 1920px; overflow: hidden;
+  background: var(--ink);
+  font-family: "Be Vietnam Pro", "Inter", system-ui, sans-serif;
+  color: var(--paper);
+}
+
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+
+#el-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(115% 62% at 18% 4%, rgba(70, 200, 255, .20), transparent 62%),
+    radial-gradient(90% 52% at 100% 98%, rgba(87, 227, 155, .10), transparent 60%),
+    var(--ink);
+}
+#el-bg::after {
+  content: ""; position: absolute; inset: 0; opacity: .13;
+  background-image: linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px);
+  background-size: 100% 88px;
+}
+
+#el-stage { position: absolute; inset: 0; }
+
+.el-scene {
+  position: absolute; inset: 0;
+  padding: 220px 76px 330px;
+  transform-origin: 50% 45%;
+  display: flex; flex-direction: column; justify-content: center;
+}
+
+.scene-kicker {
+  display: inline-flex; align-self: flex-start;
+  padding: 12px 24px; border: 2px solid var(--cyan); border-radius: 999px;
+  background: #071018; color: var(--cyan);
+  font-size: 24px; font-weight: 800; letter-spacing: 3px;
+}
+
+.scene-title {
+  margin-top: 24px; color: #fff;
+  font-size: 82px; line-height: 1.04; font-weight: 800; letter-spacing: -1px;
+}
+.layout-cover .scene-title { font-size: 92px; }
+
+.scene-note { margin-top: 22px; color: var(--muted); font-size: 33px; font-weight: 600; line-height: 1.32; }
+
+/* câu tiếng Anh: mỗi từ một span, sáng dần theo audio */
+.sentence {
+  margin-top: 18px;
+  display: flex; flex-wrap: wrap; gap: 10px 16px;
+  font-size: 74px; line-height: 1.16; font-weight: 800; letter-spacing: -1px;
+  color: #cfdcea;
+}
+.sentence .w { color: #93a6b8; transition: none; }
+.sentence .w.lit { color: #ffffff; }
+
+.vi {
+  margin-top: 34px;
+  padding: 20px 26px; border-radius: 16px;
+  background: var(--ink-2);
+  border-left: 6px solid var(--cyan);
+  color: #dce9f5; font-size: 36px; line-height: 1.32; font-weight: 600;
+}
+
+.options { margin-top: 34px; display: flex; flex-direction: column; gap: 20px; }
+.option {
+  display: flex; align-items: center; gap: 20px;
+  padding: 22px 26px; border-radius: 16px;
+  background: var(--ink-2); border: 2px solid rgba(70, 200, 255, .28);
+  color: #fff; font-size: 40px; font-weight: 700;
+}
+.option .key {
+  flex: 0 0 auto; width: 52px; height: 52px; border-radius: 12px;
+  display: grid; place-items: center;
+  background: rgba(70, 200, 255, .18); color: var(--cyan);
+  font-size: 28px; font-weight: 800;
+}
+
+.answer {
+  margin-top: 32px; align-self: flex-start;
+  padding: 26px 32px; border-radius: 18px;
+  background: rgba(87, 227, 155, .14); border: 2px solid var(--ok);
+  color: var(--ok); font-size: 46px; font-weight: 800; line-height: 1.24;
+}
+
+.cta {
+  margin-top: 34px; align-self: flex-start;
+  padding: 20px 32px; border-radius: 999px;
+  background: var(--cyan); color: #061b26;
+  font-size: 36px; font-weight: 800; letter-spacing: 1px;
+}
+
+#el-brand {
+  position: absolute; z-index: 40; top: 150px; left: 76px;
+  display: flex; align-items: center; gap: 12px;
+  color: #fff; font-size: 24px; font-weight: 800; letter-spacing: 3px;
+}
+#el-brand .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--cyan); }
+
+#el-progress { position: absolute; z-index: 40; top: 0; left: 0; right: 0; height: 8px; background: rgba(255,255,255,.08); }
+#el-progress-fill { width: 100%; height: 100%; background: var(--cyan); transform-origin: left center; }
+
+#el-captions { position: absolute; z-index: 40; left: 0; right: 0; bottom: 0; }
+
+.el-caption {
+  position: absolute; left: 80px; bottom: 300px; width: 920px;
+  display: flex; flex-wrap: wrap; gap: 8px 12px; justify-content: center;
+  min-height: 84px; padding: 16px 24px; border-radius: 18px;
+  background: #04090e; color: #fff;
+  font-size: 42px; line-height: 1.15; font-weight: 700; text-align: center;
+  visibility: hidden; opacity: 0;
+}
+.el-caption span { color: #fff; }
+
+.drift {
+  position: absolute; inset: -13%;
+  background: radial-gradient(42% 30% at 32% 28%, rgba(70, 200, 255, .28), transparent 70%);
+  filter: blur(2px);
+  will-change: transform;
+}

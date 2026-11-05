@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "FrameJam",
+    "description": "Connects the local FrameJam MCP server and opens video and storyboard reviews in a right-sidebar Browser tab."
+  }
+}

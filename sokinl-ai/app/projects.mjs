@@ -3,7 +3,7 @@ import { readdirSync, readFileSync, statSync, existsSync, mkdirSync, writeFileSy
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFile } from "node:child_process";
-import { KITS, KIT_LIST, kitForSkill, skillDir, kitAspect, MUSIC_ONLY_KITS, ROOT_SCRIPT_KITS } from "./kits.mjs";
+import { KITS, KIT_LIST, HIDDEN_KITS, kitForSkill, skillDir, kitAspect, MUSIC_ONLY_KITS, ROOT_SCRIPT_KITS } from "./kits.mjs";
 
 const APP_DIR = path.dirname(fileURLToPath(import.meta.url));
 export const STUDIO_DIR = path.resolve(APP_DIR, "..");
@@ -385,11 +385,49 @@ export function projectDetail(id) {
 export function createProject({ kitId, slug, style, language, voice }) {
   const kit = KITS[kitId];
   if (!kit) throw Object.assign(new Error(`kit "${kitId}" không có`), { status: 400 });
+  // Kit chưa có khung tạo project: báo rõ đang hoàn thiện thay vì 500 "Cannot find module".
+  if (HIDDEN_KITS.has(kitId)) throw Object.assign(new Error(`kit "${kitId}" đang hoàn thiện bộ khung tạo project — chọn kiểu khác, hoặc thử lại sau`), { status: 409 });
   if (!/^[a-z0-9][a-z0-9-]{0,60}$/.test(slug || "")) throw Object.assign(new Error("slug phải kebab-case: chỉ a-z, 0-9, dấu -"), { status: 400 });
   const target = path.join(WORKSPACE, slug);
   if (existsSync(target)) throw Object.assign(new Error(`${slug} đã tồn tại`), { status: 409 });
   const styleId = style || kit.styleDefault;
   if (!kit.styles.some((s) => s.id === styleId)) throw Object.assign(new Error(`style "${styleId}" không có trong kit ${kit.id}`), { status: 400 });
+
+  // Kit-copy kits (dựng thẳng trong workspace `kits/kit-<id>`): chính thư mục kit là project mẫu.
+  // Copy bỏ renders/snapshots/out và media nặng; giữ index.html, data/, scenes/, scripts/, runtime/.
+  if (kit.createMode === "kit-copy") {
+    const src = skillDir(kit);
+    if (!existsSync(src)) throw Object.assign(new Error(`kit ${kit.id}: không thấy thư mục nguồn ${src}`), { status: 500 });
+    // Chỉ bỏ thứ sinh ra trong lúc dựng (renders/snapshots/out) và bản ghi tạm (audio/vo, raw).
+    // Giữ assets/audio/music: bgm.flac là nhạc nền kit đã có phép, build-timeline đọc thẳng.
+    const SKIP_DIR = /(^|\/)(renders|snapshots|out|node_modules|\.git|raw|vo)(\/|$)/;
+    cpSync(src, target, {
+      recursive: true,
+      filter: (from) => {
+        const rel = path.relative(src, from).split(path.sep).join("/");
+        if (!rel) return true;
+        if (SKIP_DIR.test(rel)) return false;
+        if (/^assets\/audio\/(vo|raw)(\/|$)/.test(rel)) return false;
+        return true;
+      },
+    });
+    try {
+      const scriptPath = path.join(target, "data", "script.json");
+      const s = JSON.parse(readFileSync(scriptPath, "utf8"));
+      s.language = language || kit.languageDefault;
+      writeFileSync(scriptPath, JSON.stringify(s, null, 2) + "\n");
+    } catch {}
+    try {
+      const themePath = path.join(target, "data", "theme.json");
+      const t = JSON.parse(readFileSync(themePath, "utf8"));
+      const ids = (t.styles || []).map((x) => (typeof x === "string" ? x : x.id));
+      if (ids.includes(styleId)) t.defaultStyle = styleId;
+      writeFileSync(themePath, JSON.stringify(t, null, 2) + "\n");
+    } catch {}
+    writeFileSync(path.join(target, KIT_MARKER), JSON.stringify({ kit: kit.id, aspect: kitAspect(kit) }, null, 2) + "\n");
+    invalidateProjectList();
+    return Promise.resolve({ ok: true, project: projectSummary(target, slug), log: `kit copied from ${path.basename(src)} → ${slug}` });
+  }
 
   // Template-copy kits (explainer, english-learning) ship a ready project template: copy it as-is.
   if (kit.createMode === "template-copy") {

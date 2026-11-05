@@ -1,0 +1,6 @@
+{
+ "schema": 2,
+ "key": "{\"schema\":2,\"engine\":\"vieneu\",\"model\":null,\"voice\":\"Thanh Bình\",\"style\":null,\"language\":\"vi\",\"text\":\"Bấm mua một món, vài hôm sau nó tới cửa. Ở giữa là năm trạm, và một chỗ hay kẹt.\\n\\nTrạm một, hệ thống nhận đơn, xác nhận thanh toán và giữ chỗ món hàng. Xong bước này, đơn mới có mã để đi tiếp. Đơn đã xác nhận thì vào hàng chờ của kho.\\n\\nTrạm hai, kho tìm đúng món, đóng gói rồi dán nhãn vận chuyển. Cái nhãn đó quyết định hàng sẽ đi tuyến nào. Nhãn in đúng tuyến thì hàng mới đi thẳng.\\n\\nTrạm ba, kiện hàng về kho trung chuyển của tỉnh nhận. Trạm bốn, hàng được gom theo tuyến giao. Chờ đủ chuyến thì xe mới chạy.\\n\\nTrạm năm, người giao nhận chuyến và đi từng điểm. Tới đây thì đơn mới thật sự tới tay.\\n\\nNhãn dán sai tuyến thì kiện hàng về nhầm kho tỉnh. Nó phải quay lại, nên đơn cũ hơn lại tới sau. Một kiện sai tuyến phải đi thêm một vòng về kho.\\n\\nChỗ hay kẹt nằm ở trạm bốn. Chuyến càng đầy thì chi phí mỗi kiện càng thấp. Tuyến ít đơn phải chờ gom, nên trạng thái đứng yên. Nhìn vào chuyến xe là biết vì sao phải chờ.\\n\\nĐơn không mất, nó đang xếp hàng. Chọn nơi có nhiều chuyến thì hàng đi nhanh hơn. Lần sau thấy đứng yên, thử hỏi đang chờ chuyến nào.\"}",
+ "seconds": 57.06,
+ "sha256": "efa9020e769ceb05d01a3dbfa558dd9f867c5095ef58d36cb91bd3d40bd07721"
+}

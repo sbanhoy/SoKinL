@@ -1,0 +1,155 @@
+== V5 VERIFY 2026-11-04 21:25:18 ==
+PASS: Đã kiểm tra 40 file. Không phát hiện vi phạm nào.
+
+Bảng tổng kết vi phạm:
+--------------------------------------------------------------------------------
+Mã         Mức     Số lượng
+--------------------------------------------------------------------------------
+(Không có vi phạm nào)
+--------------------------------------------------------------------------------
+Files: 40 (engine: 4)  Errors: 0  Warns: 0  Infos: 0
+SELF-TEST PASS 16/16
+=== Self-test 21 SoKinL AI Kits: routeForKit & consistency ===
+
+  [PASS] farm             | mode=farm             | aspect=9:16 | runtime=35s (25–45 s  ) | style=kraft           | "🌾 Farm market"
+  [PASS] tech             | mode=tech             | aspect=9:16 | runtime=80s (60–240 s ) | style=night-teal      | "🖥️ Tech brief"
+  [PASS] comic            | mode=comic            | aspect=9:16 | runtime=35s (20–60 s  ) | style=comic-halftone  | "🦸 Comic hype"
+  [PASS] option-compare   | mode=option-compare   | aspect=9:16 | runtime=48s (40–56 s  ) | style=crt-signal-hud  | "🆚 Option compare"
+  [PASS] explainer        | mode=explainer        | aspect=9:16 | runtime=75s (60–90 s  ) | style=pencil-notebook | "🧑‍🏫 Explainer AI"
+  [PASS] product-promo    | mode=product-promo    | aspect=9:16 | runtime=20s (15–25 s  ) | style=night-block     | "🛍️ Product promo"
+  [PASS] profile-intro    | mode=profile-intro    | aspect=16:9 | runtime=38s (30–45 s  ) | style=showreel-ink    | "Profile intro (16:9)"
+  [PASS] english-learning | mode=english-learning | aspect=9:16 | runtime=75s (60–90 s  ) | style=sticky-doodle   | "English lesson"
+  [PASS] big-canvas       | mode=big-canvas       | aspect=9:16 | runtime=135s (90–180 s ) | style=sketch-mindmap-canvas | "🧠 Big canvas mind map"
+  [PASS] unboxing         | mode=unboxing         | aspect=9:16 | runtime=25s (20–30 s  ) | style=ban-go-am       | "Mở hộp sản phẩm"
+  [PASS] kids-story       | mode=kids-story       | aspect=9:16 | runtime=120s (60–180 s ) | style=storybook-pastel | "Kể chuyện thiếu nhi"
+  [PASS] food-recipe      | mode=food-recipe      | aspect=9:16 | runtime=32s (18–45 s  ) | style=bep-sang        | "Món ăn 30 giây"
+  [PASS] book-summary     | mode=book-summary     | aspect=9:16 | runtime=75s (60–90 s  ) | style=giay-sach       | "Tóm tắt sách 90 giây"
+  [PASS] travel-spot      | mode=travel-spot      | aspect=9:16 | runtime=45s (40–50 s  ) | style=giay-travel     | "Điểm đến du lịch"
+
+ Kết quả: 14/14 kit PASS tự kiểm tra!
+SOI 25 MẪU GIỌNG — out/voice-samples/  (F0: <150 nam · >175 nữ · ở giữa: chưa chắc; tốc: ký tự/giây)
+giọng           nhãn   đo          F0    p10    p90    dài   tốc    RMS   lặng
+Adam bựa        male   ?          162    130    207    5.0s  19.9  -19.8    20%
+Adam            male   male       110     81    175    4.1s  22.7  -18.5    15%
+Hải Đăng        male   male       150    119    206    4.4s  24.0  -19.9    25%
+Kim Thanh       female female     247    187    300    6.6s  16.4  -20.3    28%
+Mai Anh         female female     214    164    269    4.9s  20.4  -19.9    20%
+Minh Triết      male   ?          156    127    222    4.6s  22.7  -18.9    24%
+Minh Đức        male   ?          158     97    218    5.8s  19.2  -19.7    28%
+Mỹ Duyên        female female     248    190    312    5.9s  17.5  -18.8    24%
+Ngọc Huyền      female female     207    164    282    4.6s  22.0  -19.0    23%
+Ngọc Linh       female female     207    176    275    4.5s  22.4  -18.6    21%
+Ngọc Trân       female female     188    135    239    5.0s  21.1  -19.1    26%
+Phạm Tuyên      male   male       105     84    133    4.4s  23.0  -19.7    22%
+Quang Sơn       male   male       144    110    184    4.7s  26.0  -19.3    36%
+Quốc Tuấn       male   male       146    117    204    4.4s  22.6  -18.8    21%
+Quỳnh Anh       female female     205    166    308    5.0s  20.4  -20.2    22%
+Thanh Bình      male   female     185    138    360    4.3s  24.4  -19.3    25%  ← LỆCH
+Thiền Tâm Đức   male   male       100     85    153    6.1s  19.0  -19.2    31%
+Thiện Minh      male   male       108     82    148    4.4s  23.9  -19.6    25%
+Thái Sơn        male   male       126    102    202    5.1s  19.0  -19.3    19%
+Thùy Dung       female female     215    178    292    4.1s  23.3  -19.2    17%
+Thục Đoan       female female     245    189    316    5.3s  21.2  -20.0    30%
+Trúc Ly         female female     248    198    342    4.1s  23.8  -19.1    19%
+Xuân Vĩnh       male   male       102     87    128    4.5s  23.0  -19.3    23%
+Đoan Trang      female female     247    194    294    4.8s  22.7  -19.1    28%
+Đức Trí         male   male       100     83    133    6.8s  16.7  -19.5    30%
+
+CẢNH BÁO (âm thanh / nhãn):
+  ! Hải Đăng: đỉnh -0.2 dBFS — sát trần, dễ vỡ tiếng
+  ! Thanh Bình: nhãn 'male' nhưng đo ra 'female' (F0 185.0 Hz)
+  ! Kim Thanh: đọc chậm hơn nhóm 26% (16.4 ký tự/giây)
+  ! Đức Trí: đọc chậm hơn nhóm 25% (16.7 ký tự/giây)
+qc-quickstart-fuzz: 17/17 đạt
+báo cáo: /Users/luongthanhvanlong/VScode/Content Creater/qc-lead/quickstart-fuzz/2026-11-04.md
+đã gửi Telegram
+0
+==================================================================
+  SOKINL STUDIO PIPELINE UPGRADE: UNIT & INTEGRATION TEST SUITE   
+==================================================================
+
+--- 1. TEMPLATE ROUTER & HARD FILTER ---
+  ✓ PASS: 1.1 Bán sản phẩm CÓ ảnh -> chọn Farm market (9:16)
+  ✓ PASS: 1.2 Bán sản phẩm KHÔNG CÓ ảnh -> khóa Farm/Product-promo, chuyển sang Comic/Tech text-motion
+  ✓ PASS: 1.3 Video kiến thức/công nghệ text-only -> chọn Tech brief
+  ✓ PASS: 1.4 Video so sánh lựa chọn -> chọn Option compare
+  ✓ PASS: 1.5 Prompt cụt lủn / quá ngắn -> fallback an toàn Tech brief
+  ✓ PASS: 1.6 Lọc cứng Aspect Ratio 16:9 với ảnh -> chọn Profile intro
+
+--- 2. PREFLIGHT & TECHNICAL GATES ---
+  ✓ PASS: 2.1 Word-rate Check: cảnh 4s có 10 từ -> ĐẠT
+  ✓ PASS: 2.2 Word-rate Check: cảnh 4s có 22 từ -> VI PHẠM, kích hoạt auto-shorten/extend
+  ✓ PASS: 2.3 Text-overflow Check: on_screen_text 4 từ, 22 ký tự -> ĐẠT
+  ✓ PASS: 2.4 Text-overflow Check: on_screen_text 18 từ, 95 ký tự -> VI PHẠM & tự cắt gọt
+  ✓ PASS: 2.5 Editorial Schema: phát hiện và chặn câu mở đầu sáo rỗng
+
+--- 3. AUDIO-FIRST SYNC GATE ---
+  ✓ PASS: 3.1 syncAudioDurations cập nhật timeline-config VÀ thời lượng từng cảnh trong storyboard.json khớp s01.wav & s02.wav
+
+--- 4. DRAFTING PIPELINE, DUAL-TRACK TEXT & CTA RULES ---
+  ✓ PASS: 4.1 deterministicRegexDraft tạo đủ editorial_core, 3 hook candidates, và tách biệt voiceover vs on_screen
+  ✓ PASS: 4.2 Quy tắc CTA cho intent 'knowledge': cấm hoàn toàn các từ bán hàng ('mua ngay', 'liên hệ', 'đặt hàng', 'giá chỉ')
+
+--- 5. RETRY GATE & AUTO-SHORTEN FALLBACK (MOCK LLM) ---
+[RetryGate] Lần thử 1/3 vi phạm: Cảnh s01 có 33 từ > 12 từ. Đang retry...
+  ✓ PASS: 5.1 Mock LLM trả về câu thoại 25 từ ở lần 1 -> retry lần 2 sửa thành công (retries = 1, engine = llm)
+[RetryGate] Lần thử 1/3 vi phạm: Cảnh s01 có 33 từ > 12 từ. Đang retry...
+[RetryGate] Lần thử 2/3 vi phạm: Cảnh s01 có 33 từ > 12 từ. Đang retry...
+[RetryGate] Lần thử 3/3 vi phạm: Cảnh s01 có 33 từ > 12 từ. Đang retry...
+[RetryGate] Quá 2 lần retry, kích hoạt fallback code an toàn để không treo hệ thống.
+  ✓ PASS: 5.2 Mock LLM liên tục trả về câu thoại 25 từ quá 2 lần retry -> tự kích hoạt fallback auto-shorten bằng code
+
+--- 6. CALIBRATION FIXES (2026-10-29) ---
+  ✓ PASS: 6.1 spoken-vietnamese: 0.02mm / 65W / 300mm/s / mm-cm-m đọc đúng
+  ✓ PASS: 6.2 cleanSpokenLine không cắt cụt câu 13 từ chứa 65W
+  ✓ PASS: 6.3 syncAudioDurations co ngắn timeline 54s về đúng tổng cảnh thực tế
+  ✓ PASS: 6.4 Fact Gate: giữ đủ thông số ĐẠT, rơi >nửa hoặc bịa số TRƯỢT
+  ✓ PASS: 6.5 Router: 'giá 280k' là sales, khóa farm/product-promo, reason nêu lý do ảnh
+  ✓ PASS: 6.6 Voice + storyboard đúng kit option-compare
+
+--- 7. FILTER HARDENING (2026-10-29) ---
+  ✓ PASS: 7.1 extractMandatorySpecs: Đề 4 lấy đủ 16GB, 4K, 14 triệu
+  ✓ PASS: 7.2 extractMandatorySpecs: GB/TB/Hz + tiền viết bằng chữ (triệu/tỷ/nghìn)
+  ✓ PASS: 7.3 extractMandatorySpecs: P1 vẫn đủ 65W/20W/350k/180k (không hồi quy)
+  ✓ PASS: 7.4 Fact Gate: quy đổi số viết bằng chữ + đơn vị
+  ✓ PASS: 7.5 Fact Gate chặn 'mười hai oát' bịa ở Đề 4, không chặn số thật
+  ✓ PASS: 7.6 Fact Gate chặn 'chục triệu' bịa ở Đề 3, cho phép 'năm phần trăm'
+  ✓ PASS: 7.7 Intent: 'Tại sao … lãi phạt/mất trắng' -> knowledge (tech/explainer), không phải sales
+  ✓ PASS: 7.8 cleanSpokenLine: câu 2 vượt trần bị bỏ TRỌN VẸN, không cắt cụt chữ cuối
+  ✓ PASS: 7.9 cleanSpokenLine: không câu nào vượt 15 từ sau khi bung số
+  ✓ PASS: 7.10 System prompt ép 8–11 từ/cảnh (trước khi bung số)
+  ✓ PASS: 7.11 Chuỗi LLM cục bộ: cloud → proxy 9788 → agy → command-code (Ollama đã gỡ)
+--- 8. SHORT-FORM 60–90s & HOOK 30% ---
+  ✓ PASS: 8.1 planShortform(<60s) trả null, giữ hành vi cũ
+  ✓ PASS: 8.2 planShortform 60/75/90: sceneCount 14/18/21, đủ 7 beat, tổng cảnh khớp
+  ✓ PASS: 8.3 estimateDraftDuration: 60/75/90s nằm trong 60–90s và ≈ runtime
+  ✓ PASS: 8.4 validateHookBait nhận hook mồi đạt luật 30%
+  ✓ PASS: 8.5 validateHookBait từ chối hook sáo rỗng / quá dài / thiếu tín hiệu
+  ✓ PASS: 8.6 buildDraftUserPrompt shortform in beat map + luật 30% + số cảnh
+  ✓ PASS: 8.7 getDraftSystemPrompt shortform nhúng luật 30% / video mồi
+drafted: 18 scenes · kit tech · media 0 · engine: fallback-regex · viral 8/10 · hook: "Đừng mua Mac Mini M4 khi chưa rõ giá."
+  ✓ PASS: 8.8 draftProject runtime=75 (fallback) -> 14–22 cảnh, 60–90s, hook đạt luật 30%
+drafted: 4 scenes · kit farm · media 0 · engine: fallback-regex · viral 8/10 · hook: "Sai lầm phổ biến khi tìm hiểu Xoài sấy dẻo."
+  ✓ PASS: 8.9 draftProject runtime=30 giữ 4–5 cảnh và dưới 60s
+
+==================================================================
+  HOÀN THÀNH TOÀN BỘ TEST: 42/42 TEST CASE PASS!
+==================================================================
+
+node:internal/modules/cjs/loader:1607
+  throw err;
+  ^
+
+Error: Cannot find module '/Users/luongthanhvanlong/VScode/Content Creater/sokinl-ai/app/tools/qc-motion-energy.mjs'
+    at node:internal/modules/cjs/loader:1603:15
+    at node:internal/main/check_syntax:33:20 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v26.13.0
+test-quickstart-rollback: ok
+PASS out/big-canvas/big-canvas.v2-cauke.mp4 → ../../../../tmp/bc-v5.json
+--- chi tiết grain:
+    "motionEnergy": false
+  "verdict": "fail",

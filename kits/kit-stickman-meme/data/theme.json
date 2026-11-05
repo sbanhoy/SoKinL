@@ -1,0 +1,34 @@
+{
+  "title": "Stickman meme — meme động người que",
+  "defaultLanguage": "vi",
+  "voiceProfile": "stickman-meme",
+  "voices": {},
+  "sceneTypes": ["sm-loop"],
+  "fonts": [
+    { "family": "Mali", "weights": [600, 700] },
+    { "family": "Be Vietnam Pro", "weights": [700, 800] }
+  ],
+  "review": {
+    "required": false,
+    "brandBlocklist": [],
+    "risks": [],
+    "checklist": [
+      "Đúng 8 giây, 1:1, frame cuối khớp frame đầu.",
+      "Một twist, không hai.",
+      "Chữ một dòng, tối đa 4 từ."
+    ]
+  },
+  "base": "hyperframes-stickman-meme",
+  "skill_name": "sokinl-kit-stickman-meme",
+  "aspect": "square-1x1",
+  "defaultStyle": "net-tay-meme",
+  "styles": {
+    "net-tay-meme": {
+      "title": "Nét tay meme",
+      "for": "meme 8 giây lặp vòng, một tình huống, một twist",
+      "music": "loop ngắn, một tiếng pop ở twist"
+    }
+  },
+  "brand": { "name": "SoKinL AI", "colors": { "primary": "#e5482f", "secondary": "#f7f3ea", "accent": "#2b2b2b" } },
+  "transitionTypes": ["none"]
+}

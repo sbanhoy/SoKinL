@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "destination": "Ninh Bình",
+    "duration": "2 ngày 1 đêm",
+    "channel": "SoKinL AI",
+    "disclosure": "Ảnh thật từ Wikimedia Commons"
+  },
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "type": "travel-hook",
+      "photo": "assets/media/01-trang-an-hero.jpg",
+      "layout": "hook",
+      "eyebrow": "NINH BÌNH · 2 NGÀY 1 ĐÊM",
+      "title": "4 ĐIỂM DỪNG VỪA SỨC",
+      "note": "Lịch trình đi được thật",
+      "credit": "Ảnh: Jakub Hałun · CC BY 4.0",
+      "pan": { "x": -2.2, "y": -1.4, "scale": 1.14 }
+    },
+    {
+      "id": "s02-dinh-vi",
+      "type": "travel-location",
+      "photo": "assets/media/02-trang-an-temple.jpg",
+      "layout": "location",
+      "eyebrow": "ĐỊNH VỊ CHUYẾN ĐI",
+      "title": "SÔNG NƯỚC & DI TÍCH",
+      "note": "Hợp chuyến tự túc ngắn",
+      "credit": "Ảnh: Jakub Hałun · CC BY 4.0",
+      "pan": { "x": 2.0, "y": -1.8, "scale": 1.13 }
+    },
+    {
+      "id": "s03-ngay-1-sang",
+      "type": "travel-stop",
+      "photo": "assets/media/04-trang-an-boats.jpg",
+      "layout": "stop",
+      "eyebrow": "NGÀY 1 · SÁNG",
+      "title": "THUYỀN TRÀNG AN",
+      "note": "Đến sớm, tránh giờ đông",
+      "credit": "Ảnh: VN.NguyenDucDuy · CC BY-SA 4.0",
+      "pan": { "x": -2.4, "y": 1.5, "scale": 1.15 }
+    },
+    {
+      "id": "s04-ngay-1-chieu",
+      "type": "travel-stop",
+      "photo": "assets/media/03-hoa-lu.jpg",
+      "layout": "stop",
+      "eyebrow": "NGÀY 1 · CHIỀU",
+      "title": "CỐ ĐÔ HOA LƯ",
+      "note": "Đi chậm giữa di tích",
+      "credit": "Ảnh: Jakub Hałun · CC BY 4.0",
+      "pan": { "x": 2.1, "y": 1.8, "scale": 1.14 }
+    },
+    {
+      "id": "s05-ngay-2-sang",
+      "type": "travel-stop",
+      "photo": "assets/media/05-hang-mua-view.jpg",
+      "layout": "stop",
+      "eyebrow": "NGÀY 2 · SÁNG",
+      "title": "HANG MÚA",
+      "note": "Mang giày đế bám",
+      "credit": "Ảnh: Jakub Hałun · CC BY 4.0",
+      "pan": { "x": -1.8, "y": -2.0, "scale": 1.15 }
+    },
+    {
+      "id": "s06-ngay-2-chieu",
+      "type": "travel-stop",
+      "photo": "assets/media/06-tam-coc.jpg",
+      "layout": "stop",
+      "eyebrow": "NGÀY 2 · CHIỀU",
+      "title": "THUYỀN TAM CỐC",
+      "note": "Giữ đồ khi xuống thuyền",
+      "credit": "Ảnh: Andre Hospers · CC BY 4.0",
+      "pan": { "x": 2.3, "y": -1.5, "scale": 1.14 }
+    },
+    {
+      "id": "s07-luu-y",
+      "type": "travel-close",
+      "photo": "assets/media/07-hang-mua-steps.jpg",
+      "layout": "close",
+      "eyebrow": "LƯU Ý THẬT",
+      "title": "HANG MÚA NHIỀU BẬC ĐÁ",
+      "note": "Đi chậm · mang nước",
+      "detail": "Cuối tuần: chủ động đến sớm",
+      "ctaTitle": "LƯU LẠI KẺO TRÔI",
+      "ctaNote": "THEO DÕI SOKINL AI",
+      "credit": "Ảnh: Shyamal · CC BY-SA 4.0",
+      "pan": { "x": -2.0, "y": -2.2, "scale": 1.16 }
+    }
+  ]
+}

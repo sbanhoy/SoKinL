@@ -573,3 +573,10 @@ padding khung 34 → 56.
 **Còn nợ bố cục engine** (đo bằng vision, chưa sửa): explainer có khung trống ~2s ở cảnh 3 (entrance);
 cảnh branch của big-canvas còn khoảng trống dưới; recap vẫn che một phần sơ đồ. Sửa cần đụng
 `scenes/canvas-world.js` + `explainer-layout.js`, khoảng 2-3 giờ, chưa làm.
+
+**Cập nhật 13:40 — sửa bố cục big-canvas:** phóng tối đa 1,22x cho nhóm ít nội dung; recap tách nửa trên
+(sơ đồ) / nửa dưới (danh sách 36px ở y=1150) nên không còn che; thay drift 5%/78s bằng keyframe 14s
+(scale 1→1,03→1) đặt ở tầng composition. QC PASS 9/9, `check` 0 error.
+Còn một lỗi mỹ thuật chưa sửa: cảnh nhánh (vd 47s) vẫn trống nửa dưới vì sơ đồ hình quạt dồn lên trên —
+muốn lấp phải đổi cách bố trí nhánh, không phải chỉnh camera.
+Explainer: khung "trống" ở 29s là mốc cắt cảnh (scene-3 bắt đầu đúng 29,0s), không phải lỗi.

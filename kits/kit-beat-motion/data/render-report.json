@@ -1,0 +1,34 @@
+{
+ "video": "/Users/luongthanhvanlong/VScode/Content Creater/kits/kit-beat-motion/renders/master-9x16.mp4",
+ "checks": {
+  "size": [
+   "1080x1920",
+   true
+  ],
+  "fps": [
+   "30/1",
+   true
+  ],
+  "duration": [
+   30,
+   true
+  ],
+  "audio": [
+   "48000 Hz 2 ch",
+   true
+  ],
+  "loudness": [
+   -13.9,
+   true
+  ],
+  "truePeak": [
+   -5.8,
+   true
+  ],
+  "blackFrames": [
+   [],
+   true
+  ]
+ },
+ "failed": []
+}

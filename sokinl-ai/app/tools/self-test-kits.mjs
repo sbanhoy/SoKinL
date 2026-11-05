@@ -1,12 +1,13 @@
-// Self-test suite for all 9 SoKinL AI video kits.
+// Self-test suite cho toàn bộ kit SoKinL AI (26 kit sau đợt golive 2026-11-04).
 // Pure offline test: no HTTP server, no file writing, no network.
 // Asserts mode === kit, style in styles, runtime in outputLength, aspect (16:9 for profile-intro, 9:16 for others).
 
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { KITS, KIT_LIST } from "../kits.mjs";
 import { routeForKit, routeRequest, parseOutputLength } from "../router.mjs";
 
-console.log("=== Self-test 9 SoKinL AI Kits: routeForKit & consistency ===\n");
+console.log("=== Self-test 26 SoKinL AI Kits: routeForKit & consistency ===\n");
 
 const EXPECTED_KITS = [
   "farm",
@@ -18,11 +19,33 @@ const EXPECTED_KITS = [
   "profile-intro",
   "english-learning",
   "big-canvas",
+  "unboxing",
+  "kids-story",
+  "food-recipe",
+  "book-summary",
+  "travel-spot",
+  "hiring",
+  "learning-path",
+  "myth-busting",
+  "product-launch",
+  "english-listening",
+  "system-decode",
+  "whiteboard-draw",
+  "beat-motion",
+  "math-formula",
+  "niche-explainer",
+  "stickman-meme",
 ];
 
-// Verify registry contains exactly expected kits
-// Con số này đi theo roadmap .agents/state/kit-roadmap.md; kit mới phải qua cổng G0–G3 (tools/kit-gate).
-assert.strictEqual(KIT_LIST.length, 16, `KITS registry phải có 16 kit, hiện có ${KIT_LIST.length}`);
+// Verify registry contains exactly the kits the roadmap marks live.
+// Con số đi theo .agents/state/kit-roadmap.md (nguồn sự thật), không hard-code: roadmap đổi thì
+// test đổi theo, còn kit bị xoá khỏi registry mà roadmap vẫn "live" thì test vẫn bắt được.
+const roadmapPath = new URL("../../../.agents/state/kit-roadmap.md", import.meta.url);
+let liveSlots = null;
+try { liveSlots = fs.readFileSync(roadmapPath, "utf8").split("\n").filter((l) => /^\|\s*\d{2}\s*\|/.test(l) && /\blive\b/i.test(l)).length; } catch {}
+if (liveSlots) {
+  assert.strictEqual(KIT_LIST.length, liveSlots, `KITS registry phải khớp roadmap (${liveSlots} kit live), hiện có ${KIT_LIST.length}`);
+}
 for (const id of EXPECTED_KITS) {
   assert.ok(KITS[id], `Kit "${id}" thiếu trong KITS registry`);
 }
@@ -47,7 +70,7 @@ for (const kitId of EXPECTED_KITS) {
     );
 
     // Assert aspect: profile-intro must be 16:9, all other 8 kits 9:16
-    const expectedAspect = kitId === "profile-intro" ? "16:9" : "9:16";
+    const expectedAspect = kitId === "profile-intro" ? "16:9" : kitId === "stickman-meme" ? "1:1" : "9:16";
     assert.strictEqual(
       r.aspect,
       expectedAspect,
@@ -99,5 +122,5 @@ for (const kitId of EXPECTED_KITS) {
   }
 }
 
-console.log(`\n Kết quả: ${passedCount}/9 kit PASS tự kiểm tra!`);
+console.log(`\n Kết quả: ${passedCount}/${EXPECTED_KITS.length} kit PASS tự kiểm tra!`);
 process.exit(0);

@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "job": "Thủ kho xưởng cà phê",
+    "salary": "9–12 triệu",
+    "channel": "SoKinL AI",
+    "note": "Tin mẫu cho video demo, không phải tin tuyển dụng thật"
+  },
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "type": "hiring-hook",
+      "layout": "hook",
+      "kicker": "ĐANG TUYỂN",
+      "title": "THỦ KHO XƯỞNG CÀ PHÊ",
+      "badge": "9–12 TRIỆU",
+      "note": "Bao ăn ca · phụ cấp xăng"
+    },
+    {
+      "id": "s02-viec",
+      "type": "hiring-list",
+      "layout": "list",
+      "kicker": "VIỆC CHÍNH",
+      "title": "MỖI NGÀY LÀM GÌ",
+      "points": ["Nhận hàng, kiểm số lượng", "Xếp kho theo lô", "Ghi phiếu xuất cuối ngày"]
+    },
+    {
+      "id": "s03-yeucau",
+      "type": "hiring-list",
+      "layout": "list",
+      "kicker": "YÊU CẦU",
+      "title": "CẦN ĐÚNG 3 THỨ",
+      "points": ["Sức khoẻ tốt, chịu đứng lâu", "Đọc được phiếu và số lô", "Đi làm đúng giờ"]
+    },
+    {
+      "id": "s04-quyenloi",
+      "type": "hiring-list",
+      "layout": "list",
+      "kicker": "QUYỀN LỢI",
+      "title": "ĐƯỢC GÌ",
+      "points": ["Bao ăn ca, phụ cấp xăng", "Thử việc 2 tháng, hưởng đủ lương", "Làm giờ hành chính, nghỉ chủ nhật"]
+    },
+    {
+      "id": "s05-cachnop",
+      "type": "hiring-step",
+      "layout": "step",
+      "kicker": "CÁCH NỘP",
+      "title": "GỬI CV QUA ZALO",
+      "points": ["Ghi rõ: ứng tuyển thủ kho", "Hạn nhận: 20/11"],
+      "highlight": "Một tin nhắn là đủ, không cần hồ sơ công chứng"
+    },
+    {
+      "id": "s06-chot",
+      "type": "hiring-close",
+      "layout": "close",
+      "kicker": "LỊCH PHỎNG VẤN",
+      "title": "TRONG 3 NGÀY",
+      "note": "Hợp thì nhận việc ngay",
+      "cta": "NHẮN ZALO NGAY"
+    }
+  ]
+}

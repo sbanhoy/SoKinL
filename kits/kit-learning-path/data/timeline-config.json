@@ -1,0 +1,49 @@
+{
+  "duration": 26,
+  "fps": 30,
+  "tempo": 1.02,
+  "voLead": 0.15,
+  "cutAfter": 0.25,
+  "kick": [],
+  "drops": [],
+  "anchors": {
+    "s01-hook": {
+      "scene": 0,
+      "lines": [
+        0.15,
+        null
+      ]
+    },
+    "s02-tuan12": {
+      "scene": 3.9,
+      "lines": [
+        4.05,
+        null
+      ]
+    },
+    "s03-tuan34": {
+      "scene": 7.7,
+      "lines": [
+        7.85,
+        null
+      ]
+    },
+    "s04-tuan56": {
+      "scene": 11.9,
+      "lines": [
+        12.05,
+        null
+      ]
+    },
+    "s05-tuan78": {
+      "scene": 16,
+      "lines": [
+        16.15,
+        null
+      ]
+    }
+  },
+  "outroBed": null,
+  "musicDb": -18,
+  "fadeOut": 2
+}

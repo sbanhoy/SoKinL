@@ -1,0 +1,68 @@
+{
+  "title": "Hiring — tin tuyển dụng 30 giây",
+  "defaultLanguage": "vi",
+  "voiceProfile": "hiring",
+  "voices": {
+    "vi": {
+      "engine": "vieneu",
+      "voice": "Hải Đăng",
+      "tempo": 1.0
+    }
+  },
+  "sceneTypes": [
+    "hiring-hook",
+    "hiring-list",
+    "hiring-step",
+    "hiring-close"
+  ],
+  "fonts": [
+    {
+      "family": "Be Vietnam Pro",
+      "weights": [
+        400,
+        600,
+        700,
+        800
+      ]
+    },
+    {
+      "family": "Playfair Display",
+      "weights": [
+        600
+      ],
+      "italic": true
+    }
+  ],
+  "review": {
+    "required": false,
+    "brandBlocklist": [],
+    "risks": [],
+    "checklist": [
+      "Không đưa giá hoặc giờ mở cửa khi chưa có nguồn.",
+      "Mỗi ảnh có tác giả và license; lịch trình đúng thứ tự ngày và buổi."
+    ]
+  },
+  "base": "hyperframes-hiring",
+  "skill_name": "sokinl-kit-hiring",
+  "aspect": "portrait-9x16",
+  "defaultStyle": "tin-tuyen-dung",
+  "styles": {
+    "di-san-song-nuoc": {
+      "title": "Di sản sông nước",
+      "for": "điểm đến thiên nhiên và di tích Việt Nam",
+      "music": "ambient acoustic nhẹ, 120 bpm"
+    }
+  },
+  "brand": {
+    "name": "SoKinL AI",
+    "colors": {
+      "primary": "#52d6a4",
+      "secondary": "#264a40",
+      "accent": "#ffc21a"
+    }
+  },
+  "transitionTypes": [
+    "cut",
+    "fade"
+  ]
+}

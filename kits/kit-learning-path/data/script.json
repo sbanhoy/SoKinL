@@ -1,0 +1,14 @@
+{
+  "title": "Từ 0 đến chạy 5km trong 8 tuần",
+  "source": "data/facts.md",
+  "language": "vi",
+  "voice": { "engine": "vieneu", "voice": "Thanh Bình", "tempo": 1.02 },
+  "align": "estimate",
+  "scenes": [
+    { "id": "s01-hook", "lines": [ { "text": "Từ không chạy được, đến năm cây số." }, { "text": "Tám tuần, mỗi tuần ba buổi." } ] },
+    { "id": "s02-tuan12", "lines": [ { "text": "Tuần một và hai, đi bộ nhanh hai mươi phút," }, { "text": "ba buổi, chưa cần chạy." } ] },
+    { "id": "s03-tuan34", "lines": [ { "text": "Tuần ba và bốn, chạy một phút," }, { "text": "rồi đi bộ hai phút, lặp sáu lần." } ] },
+    { "id": "s04-tuan56", "lines": [ { "text": "Tuần năm và sáu, chạy liền mười lăm phút," }, { "text": "đi bộ năm phút rồi làm lại." } ] },
+    { "id": "s05-tuan78", "lines": [ { "text": "Tuần bảy và tám, chạy liền hai mươi lăm phút." }, { "text": "Hết tám tuần là đủ năm cây số." } ] }
+  ]
+}

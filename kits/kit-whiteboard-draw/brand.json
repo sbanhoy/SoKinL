@@ -1,0 +1,14 @@
+{
+  "name": "SoKinL AI",
+  "slug": "whiteboard-draw",
+  "signature": "SoKinL AI",
+  "signatureAt": 1,
+  "tagline": "Làm video từ những gì bạn có.",
+  "hudLabel": "SOKINL AI",
+  "outroLine": "",
+  "url": "editor.kimminso.com",
+  "logo": "assets/brand/logo-dark-bg.png",
+  "logoOnLight": "assets/brand/logo-light-bg.png",
+  "logoMark": "assets/brand/logo-mark.png",
+  "colors": { "primary": "#d4543c", "secondary": "#1f2328", "accent": "#f4c04a" }
+}

@@ -1,0 +1,132 @@
+/* kit-system-decode — look "bản vẽ kỹ thuật": nền xanh đêm, lưới mờ, khối băng chuyền sáng dần.
+   Vị trí trong file này là cố định cho 9:16 (1080×1920); kit khác tỉ lệ phải sửa layout trước. */
+
+:root {
+  --bg0: #0a1220;
+  --bg1: #05090f;
+  --ink: #e8f1ff;
+  --muted: #93b2d0;
+  --accent: #52a8ff;
+  --ok: #4ade9b;
+  --warn: #ff5f56;
+  --gold: #ffd166;
+  --line: rgba(96, 146, 204, 0.22);
+  --display: "Be Vietnam Pro", sans-serif;
+  --round: "Baloo 2", "Be Vietnam Pro", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg1); }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--display); color: var(--ink); }
+
+/* ---------- nền ---------- */
+#sd-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 18% 10%, rgba(82, 168, 255, 0.18), rgba(82, 168, 255, 0) 52%),
+    radial-gradient(circle at 84% 92%, rgba(74, 222, 155, 0.1), rgba(74, 222, 155, 0) 58%),
+    linear-gradient(168deg, var(--bg0) 0%, #070d17 52%, var(--bg1) 100%);
+}
+#sd-bg::before {
+  content: ""; position: absolute; inset: -40px;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(120, 170, 220, 0.06) 0 1px, rgba(0, 0, 0, 0) 1px 64px),
+    repeating-linear-gradient(90deg, rgba(120, 170, 220, 0.06) 0 1px, rgba(0, 0, 0, 0) 1px 64px);
+}
+#sd-bg .drift {
+  position: absolute; left: -10%; top: -10%; width: 120%; height: 120%;
+  background: radial-gradient(circle at 50% 50%, rgba(82, 168, 255, 0.16), rgba(82, 168, 255, 0) 46%);
+}
+
+/* ---------- băng chuyền ---------- */
+#sd-chain-wrap { position: absolute; left: 60px; right: 100px; top: 620px; }
+#sd-chain { display: flex; flex-direction: column; gap: 20px; transform-origin: 50% 50%; }
+
+.sd-row {
+  position: relative; display: flex; align-items: center; gap: 22px;
+  height: 112px; padding: 0 22px; border-radius: 18px;
+  background: linear-gradient(180deg, rgba(22, 38, 60, 0.94), rgba(12, 21, 34, 0.94));
+  border: 2px solid var(--line);
+  box-shadow: 0 16px 34px rgba(3, 10, 20, 0.45);
+}
+.sd-row .num {
+  flex: none; width: 72px; height: 72px; border-radius: 15px; display: grid; place-items: center;
+  font: 800 32px/1 var(--round); color: #9dc4ee; background: rgba(120, 170, 220, 0.16);
+}
+.sd-row .body { flex: 1; min-width: 0; }
+.sd-row .label { font: 800 34px/1.1 var(--display); letter-spacing: 0.005em; color: #ddebfb; }
+.sd-row .sub { margin-top: 3px; font: 600 24px/1.2 var(--display); color: var(--muted); }
+.sd-row .dot {
+  flex: none; width: 20px; height: 20px; border-radius: 50%;
+  border: 3px solid rgba(140, 180, 220, 0.45); background: transparent;
+}
+.sd-row + .sd-row::before {
+  content: ""; position: absolute; left: 58px; top: -24px; width: 2px; height: 24px;
+  background: linear-gradient(rgba(82, 168, 255, 0.55), rgba(82, 168, 255, 0.08));
+}
+
+/* tem KẸT trên trạm hỏng */
+.sd-badge {
+  position: absolute; right: -12px; top: -20px;
+  padding: 8px 20px 10px; border-radius: 999px;
+  background: var(--warn); color: #2a0605;
+  font: 800 26px/1 var(--round); letter-spacing: 0.12em;
+  box-shadow: 0 10px 22px rgba(255, 95, 86, 0.4);
+}
+
+/* kiện hàng xếp hàng chờ chuyến */
+.sd-queue { display: flex; gap: 8px; margin-left: 10px; }
+.sd-queue .parcel {
+  width: 26px; height: 26px; border-radius: 6px;
+  background: rgba(255, 209, 102, 0.85); border: 2px solid rgba(255, 209, 102, 0.5);
+}
+
+/* ---------- chữ từng cảnh ---------- */
+.sd-scene { position: absolute; inset: 0; }
+.sd-kicker {
+  position: absolute; left: 62px; top: 232px;
+  font: 700 28px/1 var(--display); letter-spacing: 0.24em; color: var(--accent);
+}
+.sd-title {
+  position: absolute; left: 62px; right: 100px; top: 278px;
+  font: 800 66px/1.07 var(--display); letter-spacing: -0.012em; color: #eef6ff;
+  text-wrap: balance;
+}
+.layout-hook .sd-title { font-size: 80px; top: 272px; }
+.sd-note {
+  position: absolute; left: 62px; right: 110px; top: 486px;
+  font: 600 32px/1.34 var(--display); color: #9fbcd8;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.layout-hook .sd-note { top: 498px; font-size: 34px; }
+.sd-cta {
+  position: absolute; left: 50%; top: 1540px; transform: translateX(-50%);
+  padding: 18px 40px 20px; border-radius: 999px;
+  background: var(--gold); color: #241a02;
+  font: 800 30px/1 var(--round); letter-spacing: 0.08em;
+  box-shadow: 0 14px 30px rgba(255, 209, 102, 0.28);
+}
+.layout-focus .sd-title { color: #ffd6d3; }
+
+/* ---------- thanh tiến trình + nhãn kênh ---------- */
+#sd-progress { position: absolute; left: 0; top: 0; width: 1080px; height: 8px; background: rgba(120, 170, 220, 0.14); }
+#sd-progress-fill { width: 100%; height: 100%; transform-origin: 0 50%; background: linear-gradient(90deg, var(--accent), var(--ok)); }
+
+#sd-brand {
+  position: absolute; left: 62px; top: 1752px;
+  display: flex; align-items: center; gap: 12px;
+  font: 700 24px/1 var(--display); letter-spacing: 0.2em; color: rgba(150, 185, 220, 0.75);
+}
+#sd-brand .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+
+/* ---------- phụ đề ---------- */
+#sd-captions { position: absolute; left: 0; right: 0; bottom: 400px; z-index: 40; }
+.sd-caption {
+  position: absolute; left: 60px; bottom: 0; width: 940px;
+  display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: center; align-items: center;
+  min-height: 92px; padding: 16px 28px; border-radius: 18px;
+  background: rgba(6, 12, 20, 0.82); border: 2px solid rgba(96, 146, 204, 0.28);
+  font: 800 44px/1.2 var(--display); color: #f4f9ff; text-align: center;
+  visibility: hidden; opacity: 0;
+}
+.sd-caption span { color: #f4f9ff; }

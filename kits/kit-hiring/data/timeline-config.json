@@ -1,0 +1,56 @@
+{
+  "duration": 30,
+  "fps": 30,
+  "tempo": 1.0,
+  "voLead": 0.15,
+  "cutAfter": 0.25,
+  "kick": [],
+  "drops": [],
+  "anchors": {
+    "s01-hook": {
+      "scene": 0,
+      "lines": [
+        0.15,
+        null
+      ]
+    },
+    "s02-viec": {
+      "scene": 4.2,
+      "lines": [
+        4.35,
+        null
+      ]
+    },
+    "s03-yeucau": {
+      "scene": 8.4,
+      "lines": [
+        8.55,
+        null
+      ]
+    },
+    "s04-quyenloi": {
+      "scene": 11.6,
+      "lines": [
+        11.75,
+        null
+      ]
+    },
+    "s05-cachnop": {
+      "scene": 15.4,
+      "lines": [
+        15.55,
+        null
+      ]
+    },
+    "s06-chot": {
+      "scene": 19.8,
+      "lines": [
+        19.95,
+        null
+      ]
+    }
+  },
+  "outroBed": null,
+  "musicDb": -18,
+  "fadeOut": 2
+}

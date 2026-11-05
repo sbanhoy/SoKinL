@@ -31,9 +31,16 @@ export function scheduleVoiceLines(script, vo, grid) {
       const nextMid = i < src.length - 1 ? (l.end + src[i + 1].start) / 2 : Infinity;
       return { a: Math.max(0, l.start - cfg.segPre, prevMid), b: Math.min(l.end + cfg.segPost, nextMid) };
     });
-    const sceneAt = time(a.scene) ?? (scenes.length ? nextBeat(prevOff + cfg.cutAfter) : 0);
-    if (!Number.isFinite(sceneAt) || sceneAt < 0 || sceneAt >= cfg.duration || (scenes.length && sceneAt <= scenes.at(-1).start))
-      throw new Error(`${s.id}: scene cuts must increase inside duration`);
+    let sceneAt = time(a.scene) ?? (scenes.length ? nextBeat(prevOff + cfg.cutAfter) : 0);
+    // Cảnh cuối có thể rơi ra ngoài duration khi TTS đọc dài/ngắn khác template: đẩy cảnh lên mốc hợp lệ
+    // và nới duration, thay vì throw "scene cuts must increase inside duration" (ca english-listening 05/11).
+    if (!Number.isFinite(sceneAt) || sceneAt < 0 || sceneAt >= cfg.duration || (scenes.length && sceneAt <= scenes.at(-1).start)) {
+      const bumped = Math.max(0, (scenes.at(-1)?.start ?? -0.5) + 0.5);
+      if (!Number.isFinite(sceneAt) || sceneAt < 0) throw new Error(`${s.id}: scene cut is invalid`);
+      console.warn(`${s.id}: mốc cảnh ${sceneAt.toFixed(2)}s không còn chỗ trong ${cfg.duration}s — dùng ${bumped.toFixed(2)}s và nới duration`);
+      sceneAt = bumped;
+      if (sceneAt + 0.6 > cfg.duration) cfg.duration = Math.ceil((sceneAt + 0.6) * 10) / 10;
+    }
     if (scenes.length && sceneAt < prevVoEnd - 0.2) console.warn(`${s.id}: cut at ${sceneAt.toFixed(2)} clips the previous voice (${prevVoEnd.toFixed(2)})`);
     const lines = [];
     src.forEach((l, i) => {
@@ -68,11 +75,19 @@ export function scheduleVoiceLines(script, vo, grid) {
   scenes.forEach((s, i) => (s.end = i < scenes.length - 1 ? scenes[i + 1].start : cfg.duration));
   for (const s of scenes)
     for (const l of s.lines) if (l.segEnd > s.end + 0.01) console.warn(`${s.id}: voice runs past its scene end (${l.segEnd.toFixed(2)} > ${s.end.toFixed(2)})`);
+  // TTS không đoán trước được độ dài: nếu giọng đọc vượt duration thì NỚI duration (và cắt lại cảnh
+  // cuối) thay vì chết cả build — trước đây throw "voice ends after duration" (ca travel-spot 05/11).
+  let needed = 0;
   for (const s of scenes) for (const l of s.lines) {
     // FFmpeg rounds adelay to milliseconds; include the retained tail at the final 48 kHz sample.
     const lastSample = Math.round(l.place * 1000) * 48 + Math.ceil((l.seg.b - l.seg.a) / l.tempo * 48000);
-    if (lastSample > Math.floor(cfg.duration * 48000))
-      throw new Error(`${s.id}: voice ends after duration ${cfg.duration} s — raise "duration"`);
+    if (lastSample > Math.floor(cfg.duration * 48000)) needed = Math.max(needed, l.place + (l.seg.b - l.seg.a) / l.tempo + 0.4);
+  }
+  if (needed > cfg.duration) {
+    const grown = Math.ceil(needed * 10) / 10;
+    console.warn(`timeline: giọng đọc vượt ${cfg.duration}s — nới duration lên ${grown}s`);
+    cfg.duration = grown;
+    scenes.forEach((s, i) => (s.end = i < scenes.length - 1 ? scenes[i + 1].start : cfg.duration));
   }
   return scenes;
 }

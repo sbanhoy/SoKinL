@@ -1,0 +1,17 @@
+# FrameJam: local MCP server (stdio) + the shipped right-sidebar Browser, plus a
+# Client half that opens the FrameJam UI in that Browser once.
+- id: ui-sidebar-browser
+  disabled: false
+
+- insert:
+    - id: framejam-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: framejam
+        transport: stdio
+        command: npx
+        args: ['-y', 'framejam', '--stdio']
+        failOnStartupError: true
+
+    - id: framejam-browser-open
+      name: '@local/dsh-framejam'

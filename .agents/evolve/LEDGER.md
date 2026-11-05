@@ -6,3 +6,4 @@ Không sửa/xoá dòng cũ. Revert thì thêm dòng mới ghi `REVERT <cycle l�
 | ngày | cycle | mutant | verdict |
 |---|---|---|---|
 | 2026-11-03 | 2026-11-03-plan-cong-chan-plan-no | thêm plan-gate chặn handoff khi plan mở còn ô chưa tick/thiếu .progress.md | A  qc=0.000 first_try=0.000 tokens=0 min |
+| 2026-11-04 | 2026-11-04-kiem-tra-3 | mutant hook góc khác + preset nhịp mạnh (viral A=21 B=21, motion A=14 B=21, verdict 2026-11-04 22:22) | A  qc=0.667 first_try=0.000 tokens=0 min |

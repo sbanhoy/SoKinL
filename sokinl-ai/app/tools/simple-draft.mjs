@@ -12,6 +12,7 @@ import {
   checkWordRate,
   checkTextOverflow,
   validateEditorialSchema,
+  scoreViralReadiness,
   extractMandatorySpecs,
   hasSpecTokens,
   BANNED_HOOK_CLICHES,
@@ -19,11 +20,12 @@ import {
 import { detectIntent } from "../router.mjs";
 import { KITS } from "../kits.mjs";
 
+// Tên nền tảng là tên riêng: người bán nói "nhắn Zalo", "đặt trên Shopee", "đăng TikTok" thì
+// phải giữ nguyên. Trước đây 3 luật dưới viết lại thành "nhắn tin"/"sàn"/"video ngắn" nên câu
+// thoại mất đúng kênh khách dùng. Các nhãn còn lại (Facebook, Instagram, YouTube, Google) vẫn
+// được trung tính hoá vì chúng không phải kênh nhận đơn của kit.
 const SAFE_BRANDS = [
-  [/zalo/gi, "nhắn tin"],
   [/facebook|messenger|\bfb\b/gi, "nhắn tin"],
-  [/tiktok/gi, "video ngắn"],
-  [/shopee|lazada|tiki/gi, "sàn"],
   [/instagram|insta|\big\b/gi, "trang cá nhân"],
   [/youtube/gi, "kênh video"],
   [/google|gemini|chatgpt|openai/gi, "công cụ"],
@@ -175,8 +177,14 @@ export function validateHookBait(text) {
 
 const readJson = (p, d = null) => { try { return JSON.parse(readFileSync(p, "utf8")); } catch { return d; } };
 
-export const OLLAMA_URL = process.env.OLLAMA_URL || "http://127.0.0.1:11434/v1/chat/completions";
-export const GEMMA_MODEL = process.env.GEMMA_MODEL || "gemma4:e4b-it-qat";
+// Ollama/Gemma đã gỡ khỏi máy 2026-10-31 — giữ 2 hằng số này chỉ để code cũ không vỡ import.
+export const OLLAMA_URL = process.env.OLLAMA_URL || "http://127.0.0.1:9788/v1/chat/completions";
+export const GEMMA_MODEL = process.env.GEMMA_MODEL || "gemini-3.8-flash-high";
+// Chuỗi LLM cục bộ miễn phí: proxy Antigravity 9788 -> agy CLI -> command-code free.
+export const LOCAL_LLM_URL = process.env.LOCAL_LLM_URL || "http://127.0.0.1:9788/v1/chat/completions";
+export const LOCAL_LLM_MODEL = process.env.LOCAL_LLM_MODEL || "gemini-3.8-flash-high";
+export const COMMAND_CODE_BIN = process.env.COMMAND_CODE_BIN || "command-code";
+export const COMMAND_CODE_MODEL = process.env.COMMAND_CODE_MODEL || "reflection/beam:free";
 export const AGY_PATH = process.env.AGY_PATH || "/Applications/Gemini.app/Contents/Helpers/agy";
 export const AGY_MODEL = process.env.AGY_MODEL || "gemini-3.8-flash-low";
 
@@ -200,80 +208,79 @@ function setAgyCooldown(reason = "quota") {
   } catch {}
 }
 
-/**
- * Call agy CLI (Gemini.app/Antigravity) with system+user prompt, returns JSON response.
- * Returns null fast when the CLI is missing, in quota cooldown, or the account is exhausted.
- */
-export async function callAgyLlm(systemPrompt, userPrompt, { timeoutMs = 60000, model = AGY_MODEL } = {}) {
-  if (!existsSync(AGY_PATH)) return null;
-  if (agyCooldownActive()) return null;
+/** Key của proxy 9788 (đọc từ .agents/state/gemini-provider.env, không in ra log). */
+function localLlmKey() {
+  if (process.env.ADMIN_API_KEY) return process.env.ADMIN_API_KEY;
+  for (const file of CLOUDCODE_ENV_CANDIDATES) {
+    if (!file || !existsSync(file)) continue;
+    const env = readEnvFile(file);
+    if (env.ADMIN_API_KEY) return env.ADMIN_API_KEY;
+  }
+  return "";
+}
 
+/** Tầng 1: proxy Antigravity 9788 (OpenAI-compatible, 0đ, chạy cùng máy). */
+export async function callProxyLlm(messages, { timeoutMs = 180000, model = LOCAL_LLM_MODEL } = {}) {
+  const key = localLlmKey();
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(new Error(`proxy 9788 timeout ${timeoutMs}ms`)), timeoutMs);
+  try {
+    const res = await fetch(LOCAL_LLM_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...(key ? { Authorization: `Bearer ${key}` } : {}) },
+      body: JSON.stringify({ model, messages, temperature: 0.7, max_tokens: 8000, response_format: { type: "json_object" }, stream: false }),
+      signal: controller.signal,
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    return data.choices?.[0]?.message?.content || null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/** Tầng 3: command-code free (cloud, 0đ) — nhận prompt qua stdin. */
+export function callCommandCodeLlm(messages, { timeoutMs = 180000, model = COMMAND_CODE_MODEL } = {}) {
+  const prompt = messages.map((m) => (m.role === "system" ? `[SYSTEM]\n${m.content}` : m.content)).join("\n\n");
   return new Promise((resolve) => {
-    const fullPrompt = `${systemPrompt}\n\n---\n${userPrompt}`;
-    const child = spawn(AGY_PATH, [
-      "-p", fullPrompt,
-      "--output-format", "json",
-      "--dangerously-skip-permissions",
-      "--print-timeout", "0",
-      "--model", model
-    ], { stdio: ["ignore", "pipe", "pipe"] });
-
+    let child;
+    try {
+      child = spawn(COMMAND_CODE_BIN, ["-p", "-m", model], { stdio: ["pipe", "pipe", "pipe"] });
+    } catch {
+      return resolve(null);
+    }
     let stdout = "";
-    let stderr = "";
     const timer = setTimeout(() => {
       try { child.kill("SIGTERM"); } catch {}
       resolve(null);
     }, timeoutMs);
-
-    child.stdout.on("data", (d) => { stdout += d; });
-    child.stderr.on("data", (d) => { stderr += d; });
     child.on("error", () => { clearTimeout(timer); resolve(null); });
+    child.stdout.on("data", (d) => { stdout += d; });
     child.on("close", (code) => {
       clearTimeout(timer);
-      const exhausted = /RESOURCE_EXHAUSTED|credits balance is too low|code 429|quota/i.test(stderr + stdout);
-      if (exhausted) {
-        setAgyCooldown("quota");
-        return resolve(null);
-      }
-      if (code !== 0) return resolve(null);
-      try {
-        const data = JSON.parse(stdout);
-        if (data.status === "SUCCESS" && data.response) {
-          resolve(data.response);
-        } else {
-          resolve(null);
-        }
-      } catch {
-        resolve(null);
-      }
+      resolve(code === 0 ? stdout.trim() || null : null);
     });
+    try { child.stdin.write(prompt); child.stdin.end(); } catch { resolve(null); }
   });
 }
 
 /**
- * Call Ollama chat completion API with timeout and JSON formatting.
+ * Chuỗi gọi LLM cục bộ: proxy 9788 -> agy CLI -> command-code free.
+ * Tên `callGemmaChat` giữ lại để /refine-script và Tier 3 không phải sửa call site, nhưng
+ * KHÔNG còn gọi Ollama (Gemma 4 đã gỡ 2026-10-31).
  */
-export async function callGemmaChat(messages, { timeoutMs = 180000, model = GEMMA_MODEL } = {}) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(new Error(`Ollama timeout after ${timeoutMs}ms`)), timeoutMs);
-  try {
-    const res = await fetch(OLLAMA_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model,
-        messages,
-        format: "json",
-        stream: false,
-      }),
-      signal: controller.signal,
-    });
-    if (!res.ok) throw new Error(`Ollama HTTP ${res.status} ${res.statusText}`);
-    const data = await res.json();
-    return data.choices?.[0]?.message?.content || null;
-  } finally {
-    clearTimeout(timer);
+export async function callGemmaChat(messages, opts = {}) {
+  const sys = messages.filter((m) => m.role === "system").map((m) => m.content).join("\n\n");
+  const usr = messages.filter((m) => m.role !== "system").map((m) => m.content).join("\n\n");
+  const got = await callProxyLlm(messages, opts);
+  if (got) return got;
+  if (existsSync(AGY_PATH) && !agyCooldownActive()) {
+    const viaAgy = await callAgyLlm(sys, usr, { timeoutMs: opts.timeoutMs || 90000 });
+    if (viaAgy) return viaAgy;
   }
+  return callCommandCodeLlm(messages, opts);
 }
 
 /* ------------- Multi-tier LLM: cloud (paid / Cloud Code) → agy (free) → Ollama ------------- */
@@ -473,9 +480,22 @@ Xuất DUY NHẤT một JSON hợp lệ, KHÔNG suy nghĩ, KHÔNG giải thích,
   },
   "title": "Tiêu đề video dưới 30 ký tự",
   "scenes": [
-    { "id": "s01", "voiceover": "Câu thoại mở đầu (dùng selected_hook), 8–11 từ", "on_screen_text": "Chữ màn hình 3–6 từ, dưới 40 ký tự" }
+    {
+      "id": "s01",
+      "scene_type": "hook",
+      "voiceover": "Câu thoại mở đầu (dùng selected_hook), 8–11 từ",
+      "on_screen_text": "Chữ màn hình 3–6 từ, dưới 40 ký tự",
+      "highlight_word": "từ đắt nhất trong câu, đúng như nó được ĐỌC",
+      "motion_preset": "hero | card | text | popout | counter",
+      "sfx_cue": "pop | whoosh | impact | tick | riser",
+      "visual_prop": "đạo cụ/hình ảnh nên hiện, hoặc null"
+    }
   ]
 }
+
+LOẠI CẢNH ĐƯỢC PHÉP (scene_type, chọn đúng 1 trong 19): hook · label · photo · illus · howto · tips · offer · stats · feature · statement · outro · compare · figure · formula · reveal · choice · stairs · balance · power.
+Chọn loại theo NỘI DUNG cảnh, đừng lặp một loại cho cả video: cảnh nêu con số dùng stats/figure, cảnh so sánh dùng compare, cảnh chốt dùng offer/outro.
+Trường highlight_word phải là từ CÓ trong câu thoại sau khi đọc số (viết "oát" chứ không phải "65W" nếu máy đọc thành "sáu mươi lăm oát").
 
 QUY TẮC BIÊN TẬP BẮT BUỘC:
 1. CẤU TRÚC 4–5 CẢNH THEO MẠCH NHÂN QUẢ:
@@ -766,7 +786,35 @@ export function priceStamp(date = new Date()) {
   return `${m}/${y}`;
 }
 
-export function farmStoryboard(ids, voiceoverLines = [], onScreenLines = [], media = [], shortTitle = "", price = null, cta = "", hint = "") {
+/**
+ * 19 loại cảnh có renderer thật: 7 trong scenes/farm-scenes.js + 12 trong
+ * sokinl-ai/kits/_shared/generic-scenes.js (nạp cùng mọi kit đã nối file này).
+ */
+const FARM_SCENE_TYPES = new Set([
+  "hook", "label", "photo", "illus", "howto", "tips", "offer",
+  "stats", "feature", "statement", "outro", "compare", "figure", "formula", "reveal", "choice", "stairs", "balance", "power",
+]);
+/** 19 loại trong từ vựng LLM -> loại gần nhất mà engine của kit vẽ được. */
+const SCENE_TYPE_FALLBACK = {
+  stats: "tips", figure: "tips", formula: "tips", compare: "tips", choice: "tips", balance: "tips",
+  feature: "tips", statement: "tips", reveal: "photo", stairs: "howto", power: "label", outro: "offer",
+};
+
+/**
+ * Chọn loại cảnh: ưu tiên loại LLM đề xuất nếu engine của kit có handler, không thì rơi về
+ * loại gần nghĩa nhất, cuối cùng mới về mặc định của builder. Nhờ vậy LLM dùng được cả 19 loại
+ * mà không scene nào render ra khung trắng.
+ */
+export function resolveSceneType(suggested, fallback, { allowed = FARM_SCENE_TYPES, hasMedia = false } = {}) {
+  const t = String(suggested || "").trim();
+  if (allowed.has(t)) return t;
+  const mapped = SCENE_TYPE_FALLBACK[t];
+  if (mapped === "photo" && !hasMedia) return allowed.has("tips") ? "tips" : fallback;
+  return mapped && allowed.has(mapped) ? mapped : fallback;
+}
+
+export function farmStoryboard(ids, voiceoverLines = [], onScreenLines = [], media = [], shortTitle = "", price = null, cta = "", hint = "", types = [], clip = false) {
+  const typeAt = (i, def) => resolveSceneType(types[i], def, { hasMedia: media.length > 0 });
   const ostAt = (i, fallback) => cleanOnScreenLine(onScreenLines[i] || fallback);
   const pickMedia = (i) => media.length ? media[i % media.length] : null;
   // Schema của kit farm (tầng đóng băng): scene "tips" vẽ cards.checklist → {label, items:[{text}]}.
@@ -783,17 +831,21 @@ export function farmStoryboard(ids, voiceoverLines = [], onScreenLines = [], med
   const priceFits = String(priceNumber).length <= 5; // 960.000 -> 7 ký tự là quá dài cho badge
 
   const scenes = [];
+  // Có clip quay thật -> cảnh mở màn là clip (Real-to-Motion), câu hook nằm trong banner 20%H
+  // để chữ không che mặt/sản phẩm thật (V5 §4.4).
+  const hasClip = Boolean(clip);
   scenes.push({
     id: ids[0],
-    type: "hook",
+    type: typeAt(0, "hook"),
     ...(pickMedia(0) ? { bg: pickMedia(0) } : {}),
+    ...(hasClip ? { banner: ostAt(0, "Chuẩn hàng nguyên chất") } : {}),
     lines: [{ text: ostAt(0, "Chuẩn hàng nguyên chất") }],
     // Không gắn pill số điện thoại ở hook: kênh đặt hàng chỉ xuất hiện ở cảnh chốt đơn,
     // còn hook phải là câu mồi (nhồi SĐT ở 2 giây đầu là lạc đề — Gate A bắt).
   });
   scenes.push({
     id: ids[1],
-    type: "label",
+    type: typeAt(1, "label"),
     // Nhãn trên/label chỉ lấy từ dữ liệu người bán nhập; "NGUYÊN CHẤT"/"CHỌN LỌC" là claim
     // không có chứng cứ trong facts.md nên đã bỏ (Gate A bắt).
     top: String(shortTitle || "").toUpperCase().split(/\s+/).slice(0, 4).join(" ") || "SẢN PHẨM",
@@ -804,7 +856,7 @@ export function farmStoryboard(ids, voiceoverLines = [], onScreenLines = [], med
     if (media.length) {
       scenes.push({
         id: ids[2],
-        type: "photo",
+        type: typeAt(2, "photo"),
         no: "01",
         photos: [{ src: pickMedia(1), ratio: "4:5" }],
         tag: ostAt(2, "Hôm nay"),
@@ -813,7 +865,7 @@ export function farmStoryboard(ids, voiceoverLines = [], onScreenLines = [], med
     } else {
       scenes.push({
         id: ids[2],
-        type: "tips",
+        type: typeAt(2, "tips"),
         title: "Chất lượng",
         card: tipsCard("Đặc tính", ostAt(2, "Nguyên liệu tươi sạch")),
       });
@@ -824,7 +876,7 @@ export function farmStoryboard(ids, voiceoverLines = [], onScreenLines = [], med
     const s3Head = /giá|\d+k|\d+\s*đ/i.test(onScreenLines[3] || "") ? "Ưu đãi" : "Gọn và dễ";
     scenes.push({
       id: ids[3],
-      type: "tips",
+      type: typeAt(3, "tips"),
       title: s3Title,
       card: tipsCard(s3Head, ostAt(3, "Bảo quản dễ dàng")),
     });
@@ -833,7 +885,7 @@ export function farmStoryboard(ids, voiceoverLines = [], onScreenLines = [], med
     if (price) {
       scenes.push({
         id: ids[4],
-        type: "offer",
+        type: typeAt(4, "offer"),
         ...(pickMedia(0) ? { bg: pickMedia(0) } : {}),
         // Số thật để renderer đếm lên (vi-VN); không parse được thì giữ nguyên chuỗi.
         price: Number.isFinite(priceNumber) && priceNumber > 0
@@ -848,7 +900,7 @@ export function farmStoryboard(ids, voiceoverLines = [], onScreenLines = [], med
     } else {
       scenes.push({
         id: ids[4],
-        type: "tips",
+        type: typeAt(4, "tips"),
         title: "Liên hệ",
         card: tipsCard("", ostAt(4, hint || "Nhắn tin đặt hàng")),
       });
@@ -1155,39 +1207,8 @@ export function deterministicRegexDraft(prompt, kit, sceneCount, intent = "knowl
     });
   }
 
-  // Short-form 60–90s: deterministic fallback must still fill the word budget so the
-  // rendered read time lands inside [runtime×0.85, runtime×1.1].
-  if (plan?.targetWords) {
-    const TAILS = [
-      "Cụ thể là vậy.",
-      "Điều này rất đáng chú ý.",
-      "Nên cân nhắc kỹ.",
-      "Con số này đáng để ý.",
-      "Ai cũng nên biết.",
-      "Điều này ảnh hưởng trực tiếp.",
-    ];
-    let total = scenes.reduce((s2, sc) => s2 + countWords(normalizeSpokenNumbers(sc.voiceover)), 0);
-    let guard = 0;
-    let tailIdx = 0;
-    while (total < plan.targetWords && guard < 400) {
-      guard++;
-      let appended = false;
-      for (let i = 1; i < scenes.length - 1 && total < plan.targetWords; i++) {
-        const sc = scenes[i];
-        const room = 12 - countWords(normalizeSpokenNumbers(sc.voiceover));
-        const tail = TAILS[tailIdx % TAILS.length];
-        const tailWords = countWords(normalizeSpokenNumbers(tail));
-        if (room >= tailWords) {
-          sc.voiceover = `${sc.voiceover} ${tail}`.trim();
-          sc.lines = [{ text: sc.voiceover }];
-          total += tailWords;
-          appended = true;
-        }
-        tailIdx++;
-      }
-      if (!appended) break;
-    }
-  }
+  // Đã bỏ khối TAILS độn chữ: nó kéo đủ số từ bằng câu rỗng, làm video dài nhưng không thêm
+  // thông tin. Bản fallback giờ giữ đúng số cảnh theo ý đề; thiếu từ thì để Gate A chấm.
 
   return {
     title: fullTitle,
@@ -1237,12 +1258,130 @@ export function releaseLlmSlot() {
 /**
  * Main drafting function with Retry Gate and Preflight validation.
  */
+/* ---------------------------------------------------------------- V5: chuyển động & giọng */
+
+/** 19 loại cảnh có animation riêng mà LLM được phép chọn (thay vì luôn ra hook/photo/tips). */
+export const MOTION_SCENE_TYPES = [
+  "hook", "label", "photo", "illus", "howto", "tips", "offer", "stats", "feature",
+  "statement", "outro", "compare", "figure", "formula", "reveal", "choice", "stairs", "balance", "power",
+];
+
+/** Preset chuyển động 3 tầng (khớp engine: hero = slam/overshoot, card = tilt+clip, text = mask). */
+export const MOTION_PRESETS = {
+  hero: "slam-overshoot",   // .em / .pt-num / .hook-line: scale 1.45→0.96→1.0 back.out(1.8)
+  card: "tilt-clip",        // .card / .plank: rotationX 14→0, y 64→0, expo.out + clip-path
+  text: "mask-reveal",      // chữ dẫn: yPercent 115→0, stagger 0.035
+  popout: "pop-out-parallax", // chủ thể tách nền nổi trước khung thẻ + ring sweep
+  counter: "counter-roll",  // số chạy + bump 1.06
+};
+
+const VOICE_MAP_PATH = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "data", "voice-map.json");
+
+/** Chọn giọng theo kit + từ khoá đề bài (voice-map.json). Locked không bao giờ được chọn. */
+export function pickVoiceForMood(kit = "farm", prompt = "") {
+  const map = readJson(VOICE_MAP_PATH, null);
+  if (!map) return defaultDraftVoice(kit);
+  const locked = map.locked || {};
+  const hints = map.keywordHints || {};
+  const lower = String(prompt || "").toLowerCase();
+  let mood = (map.kits || {})[kit] || "story";
+  // đề bài nói rõ cảm xúc thì thắng mặc định của kit
+  for (const [id, words] of Object.entries(hints)) {
+    if (words.some((w) => lower.includes(w))) { mood = id; break; }
+  }
+  const entry = (map.moods || {})[mood] || {};
+  const pool = [entry.voice, ...(entry.voices || [])].filter((v) => v && !locked[v]);
+  const fallback = defaultDraftVoice(kit);
+  return pool[0] || (locked[fallback] ? "Thiện Minh" : fallback);
+}
+
+const SPOKEN_STOPWORDS = new Set(["của", "và", "là", "thì", "mà", "cho", "với", "những", "các", "có", "không", "này", "đó", "để",
+  "khi", "rồi", "nhé", "thêm", "rất", "hơn", "cũng", "đang", "bị", "ở", "ra", "vào", "lên", "xuống", "mình", "bạn", "anh", "em"]);
+
+/**
+ * Từ đắt nhất trong câu ĐÃ ĐỌC (đi qua normalizeSpokenNumbers) — vì cues.json neo vào từ
+ * trong bản align, không phải chữ số trên script: "65W" được đọc thành "sáu mươi lăm oát" nên
+ * từ neo phải là "oát", không phải "65w".
+ */
+export function pickHighlightWord(text = "") {
+  const spoken = normalizeSpokenNumbers(String(text));
+  const words = spoken.normalize("NFC").split(/\s+/)
+    .map((w) => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "").toLowerCase())
+    .filter((w) => w && !SPOKEN_STOPWORDS.has(w));
+  if (!words.length) return "";
+  const strong = words.find((w) => /\d/.test(w));
+  if (strong) return strong;
+  return [...words].sort((a, b) => b.length - a.length)[0];
+}
+
+/** Gán preset chuyển động theo vị trí cảnh (đầu = hero, giữa = card/text, cuối = hero CTA). */
+export function assignMotionPreset(index, total, type = "") {
+  if (["offer", "stats", "figure", "compare", "power"].includes(type)) return MOTION_PRESETS.counter;
+  if (index === 0 || index === total - 1) return MOTION_PRESETS.hero;
+  if (["label", "feature", "statement", "reveal"].includes(type)) return MOTION_PRESETS.text;
+  return index % 2 ? MOTION_PRESETS.card : MOTION_PRESETS.text;
+}
+
+/**
+ * Sinh data/cues.json tự động, khớp 1-1 với animation (đề xuất V5 §3.1):
+ *   - 0.08s: tiếng chặn tay người lướt (pop/bottle-open)
+ *   - mỗi chuyển cảnh: whoosh (offset −0.06 để tiếng đáp trước khi hình cắt)
+ *   - từ khoá đắt (highlight_word): impact (offset −0.02)
+ *   - nét vẽ ở cảnh checklist/howto: tick
+ *   - trước cảnh cuối (climax/CTA) 1 nhịp: riser
+ * Chỉ dùng SFX id CÓ THẬT trong assets/audio/sfx (hoặc khai báo trong data/sfx.json) — cue trỏ
+ * vào file không tồn tại sẽ làm render-audio-mix ném lỗi giữa pipeline.
+ */
+export function buildCueSheet(scenes = [], { available = [], sceneTypes = {} } = {}) {
+  const pick = (names) => names.find((n) => available.includes(n)) || null;
+  const hookSfx = pick(["pop", "bottle-open", "stamp", "swish"]);
+  const moveSfx = pick(["synth-whoosh", "whoosh", "swish", "page"]);
+  const hitSfx = pick(["synth-impact", "impact", "stamp", "swish"]);
+  const tickSfx = pick(["synth-tick", "marker-stroke", "pencil", "swish", "page"]);
+  const riserSfx = pick(["synth-riser", "riser", "chime", "swish"]);
+  const cues = [];
+  const push = (c) => { if (c && !cues.some((x) => x.scene === c.scene && x.sfx === c.sfx && (x.at ?? 0) === (c.at ?? 0))) cues.push(c); };
+  if (!scenes.length) return cues;
+  const climaxId = scenes[scenes.length - 1].id;
+  const spokenOf = (sc) => normalizeSpokenNumbers(String(sc.voiceover || sc.lines?.[0]?.text || "")).toLowerCase();
+  if (hookSfx) push({ scene: scenes[0].id, at: 0.08, sfx: hookSfx, vol: 0.5 });
+  scenes.forEach((s, i) => {
+    const type = sceneTypes[s.id] || s.type || "";
+    // cảnh cao trào/CTA: riser kéo lên đón phách thay cho whoosh thường (một tiếng, không chồng)
+    if (i > 0) {
+      if (s.id === climaxId && riserSfx) push({ scene: s.id, at: 0, offset: -0.5, sfx: riserSfx, vol: 0.4 });
+      else if (moveSfx) push({ scene: s.id, at: 0, offset: -0.06, sfx: moveSfx, vol: 0.45 });
+    }
+    const hw = s.highlight_word;
+    // chỉ neo vào từ khi từ đó thật sự được đọc trong cảnh, tránh resolve-sfx-cues ném lỗi
+    if (hitSfx && hw && spokenOf(s).includes(String(hw).toLowerCase())) {
+      push({ scene: s.id, word: hw, offset: -0.02, sfx: hitSfx, vol: 0.55 });
+    }
+    if (tickSfx && ["tips", "howto"].includes(type)) push({ scene: s.id, at: 0.5, sfx: tickSfx, vol: 0.4 });
+  });
+  return cues;
+}
+
+/** SFX id dùng được trong project: file .mp3/.wav có sẵn + id khai báo trong data/sfx.json. */
+export function availableSfxIds(dir) {
+  const ids = new Set();
+  try {
+    for (const f of readdirSync(path.join(dir, "assets", "audio", "sfx"))) {
+      if (/\.(mp3|wav|m4a|ogg)$/i.test(f)) ids.add(f.replace(/\.[^.]+$/, ""));
+    }
+  } catch {}
+  const spec = readJson(path.join(dir, "data", "sfx.json"), null) || readJson(path.join(dir, "data", "sfx.example.json"), null);
+  if (Array.isArray(spec)) for (const x of spec) if (x?.id) ids.add(x.id);
+  return [...ids];
+}
+
 export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 30, timeoutMs = 180000, product = null }) {
   if (!dir || !existsSync(dir)) throw new Error("need --project with valid directory");
   const scriptPath = path.join(dir, "data/script.json");
   const base = readJson(scriptPath, {}) || {};
   const language = base.language || "vi";
-  const voice = base.voice || { engine: "vieneu", voice: defaultDraftVoice(kit) };
+  // tempo 1.14: V5 §3.2 — đọc 3.5–4.0 từ/giây mới giữ được nhịp short-form; 1.0 nghe như đọc chậm.
+  const voice = base.voice || { engine: "vieneu", voice: pickVoiceForMood(kit, prompt), tempo: 1.14 };
 
   const userClauses = extractClauses(prompt);
   // 60–90s short-form: the beat map drives the scene count (hook mồi → … → CTA).
@@ -1306,14 +1445,14 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
               rawContent = await callAgyLlm(systemPrompt, userPrompt);
               if (rawContent) llmEngine = "agy-llm";
             }
-            // Tier 3: local Ollama with the few-shot prompt.
+            // Tier 3: chuỗi cục bộ miễn phí — proxy 9788 → agy → command-code free.
             if (!rawContent) {
               const messages = [
                 { role: "system", content: systemPrompt },
                 { role: "user", content: userPrompt },
               ];
-              rawContent = await callGemmaChat(messages, { timeoutMs, model: GEMMA_MODEL });
-              if (rawContent) llmEngine = "ollama-llm";
+              rawContent = await callGemmaChat(messages, { timeoutMs });
+              if (rawContent) llmEngine = "local-chain (9788→agy→command-code)";
             }
             
             const parsed = parseGemmaJson(rawContent);
@@ -1327,8 +1466,10 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
               // NOT a retry trigger — retrying only burns another ~60s of local model time.
               const toVal = checkTextOverflow(parsed.scenes);
 
-              if (!edVal.ok || !wrVal.ok) {
-                feedback = [...edVal.errors, ...wrVal.violations.map((v) => `Cảnh ${v.id} đọc thành ${v.words} từ (tối đa ${v.limit ?? 15} từ)`)].join("; ");
+              // Gate A+ (V5): 5 nhịp viral, ngưỡng 8/10 — kịch bản phẳng thì retry kèm lý do.
+              const viralVal = scoreViralReadiness({ scenes: parsed.scenes });
+              if (!edVal.ok || !wrVal.ok || !viralVal.ok) {
+                feedback = [...edVal.errors, ...wrVal.violations.map((v) => `Cảnh ${v.id} đọc thành ${v.words} từ (tối đa ${v.limit ?? 15} từ)`), ...viralVal.reasons.map((r) => `Điểm viral ${viralVal.score}/10 — ${r}`)].join("; ");
                 if (attempt < maxRetries) {
                   console.warn(`[simple-draft] Retry ${attempt + 1}/${maxRetries} do: ${feedback}`);
                   attempt++;
@@ -1447,23 +1588,41 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
     editorial_core: editorialCore,
     hook_selection: hookSelection,
     language,
-    align: "estimate",
+    align: "auto",
     voice,
-    scenes: scenes.map((s) => ({
+    scenes: scenes.map((s, i) => ({
       id: s.id,
       voiceover: s.voiceover,
       on_screen_text: s.on_screen_text,
+      // V5: mỗi cảnh mang đủ dữ kiện cho engine chuyển động + bộ sinh SFX.
+      highlight_word: s.highlight_word || pickHighlightWord(s.voiceover),
+      motion_preset: s.motion_preset || assignMotionPreset(i, scenes.length, s.type),
+      sfx_cue: s.sfx_cue || (["tips", "howto"].includes(s.type) ? "tick" : "impact"),
+      visual_prop: s.visual_prop || null,
       lines: [{ text: s.voiceover }],
       ...(s.outro ? { outro: true } : {}),
     })),
   };
+
+  // V5 §3.2: tempo mặc định 1.14 (3.5–4.0 từ/giây). Chỉ đổi khi project còn để mặc định 1 —
+  // không ghi đè con số người dùng đã chỉnh tay.
+  try {
+    const tcfgPath = path.join(dir, "data", "timeline-config.json");
+    if (existsSync(tcfgPath)) {
+      const tcfg = JSON.parse(readFileSync(tcfgPath, "utf8"));
+      if (Number(tcfg.tempo) === 1) {
+        tcfg.tempo = 1.14;
+        writeFileSync(tcfgPath, `${JSON.stringify(tcfg, null, 2)}\n`);
+      }
+    }
+  } catch {}
 
   const ids = scenes.map((s) => s.id);
   const storyboard = kit === "tech"
     ? techStoryboard(ids, sceneVoLines, sceneOstLines, title, intent)
     : kit === "option-compare"
       ? optionCompareStoryboard(ids, sceneVoLines, sceneOstLines, title, intent)
-      : farmStoryboard(ids, sceneVoLines, sceneOstLines, media, shortTitle, price, ctaLine, hintLine);
+      : farmStoryboard(ids, sceneVoLines, sceneOstLines, media, shortTitle, price, ctaLine, hintLine, scenes.map((x) => x.scene_type || x.type), existsSync(path.join(dir, "assets", "media", "clip.mp4")));
 
   // selected_hook ghi lại đúng câu hook đã dùng: sau các lần retry từ-giới-hạn, LLM có thể đổi
   // câu hook, và Gate A đọc metadata này để đối chiếu với s01.
@@ -1474,8 +1633,32 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
       selected_angle: (script.hook_selection || {}).selected_angle || "pain_or_mistake",
     };
   }
+  const viralScore = scoreViralReadiness({ scenes: script.scenes.map((sc, i) => ({ ...sc, voiceover: scenes[i]?.voiceover || sc.voiceover })) });
+  script.viral_score = { score: viralScore.score, max: viralScore.max, ok: viralScore.ok, beats: viralScore.beats };
   writeFileSync(scriptPath, JSON.stringify(script, null, 2) + "\n");
   writeFileSync(path.join(dir, "data/storyboard.json"), JSON.stringify(storyboard, null, 2) + "\n");
+
+  // V5 §4.1: giữ NGUYÊN cả 3 hook candidate để còn xuất 3 biến thể A/B/C (multi-hook.mjs).
+  const cands = (script.hook_selection && Array.isArray(script.hook_selection.hook_candidates))
+    ? script.hook_selection.hook_candidates.filter((c) => c && c.text)
+    : [];
+  const hookVariants = cands.length >= 2 ? cands.slice(0, 3) : [];
+  if (hookVariants.length >= 2) {
+    writeFileSync(
+      path.join(dir, "data/hook-variants.json"),
+      JSON.stringify({ selected: "A", selected_text: script.hook_selection?.selected_hook || scenes[0]?.voiceover, candidates: hookVariants }, null, 2) + "\n",
+    );
+  }
+
+  // V5 §3.1: SFX khớp từng động tác animation — sinh cues.json thay vì để trống rồi /deliver xoá.
+  const sceneTypes = Object.fromEntries((storyboard.scenes || []).map((b) => [b.id, b.type]));
+  const cues = buildCueSheet(
+    script.scenes.map((sc) => ({ ...sc, type: sceneTypes[sc.id] })),
+    { available: availableSfxIds(dir), sceneTypes },
+  );
+  if (cues.length) {
+    writeFileSync(path.join(dir, "data/cues.json"), JSON.stringify(cues, null, 2) + "\n");
+  }
   // The seller's own intake (name / price / unit / order channel) stays next to the script so the
   // offer card, Gate A and the next editor read the same numbers the seller typed.
   if (product && Object.keys(product).length) {
@@ -1501,6 +1684,7 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
           engine: llmEngine,
           editorial_core: editorialCore,
           selected_hook: hookSelection?.selected_hook || scenes[0]?.voiceover,
+          viral_score: `${viralScore.score}/${viralScore.max} (${viralScore.ok ? "đạt Gate A+" : "dưới ngưỡng 8 — xem viral_score.beats"})`,
           word_rate_status: "passed (<= 12 words/scene, 2.5–3 wps)",
           text_overflow_status: "passed (<= 7 words, < 40 chars/scene)",
           note: usedLlm ? `Bản nháp có giải thích khoa học từ LLM (${llmEngine}), hook 3 góc, tách voiceover vs on_screen_text.` : "Bản nháp chuẩn thương mại (fallback regex có hook 3 góc).",
@@ -1511,7 +1695,7 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
     );
   } catch {}
 
-  const summary = `drafted: ${scenes.length} scenes · kit ${kit} · media ${media.length} · engine: ${llmEngine} · hook: "${hookSelection?.selected_hook || scenes[0]?.voiceover}"`;
+  const summary = `drafted: ${scenes.length} scenes · kit ${kit} · media ${media.length} · engine: ${llmEngine} · viral ${viralScore.score}/10 · hook: "${hookSelection?.selected_hook || scenes[0]?.voiceover}"`;
   console.log(summary);
   return {
     ok: true,
@@ -1520,6 +1704,7 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
     title,
     editorial_core: editorialCore,
     hook_selection: hookSelection,
+    viral_score: { score: viralScore.score, max: viralScore.max, ok: viralScore.ok },
     scenes,
     storyboard,
     summary,

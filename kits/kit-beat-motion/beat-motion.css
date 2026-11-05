@@ -1,0 +1,68 @@
+/* kit-beat-motion — brutalist: đen tuyệt đối, chữ trắng cỡ lớn, một màu nhấn đỏ, lưới lệch.
+   Mọi chuyển động vào đúng beat, không fade dài. */
+
+:root {
+  --void: #0b0b0b;
+  --paper: #f2f2ee;
+  --accent: #e8402a;
+  --display: "Be Vietnam Pro", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--void); }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--void); color: var(--paper); font-family: var(--display); }
+
+#bm-bg { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, #161616 0%, #0b0b0b 60%, #050505 100%); }
+
+/* lưới mảnh, lệch 24px để không "canh giữa" kiểu slide */
+#bm-grid { position: absolute; inset: -24px; opacity: 0.14; }
+#bm-grid i {
+  position: absolute; background: var(--paper);
+}
+#bm-grid i.v { width: 1px; height: 100%; }
+#bm-grid i.h { height: 1px; width: 100%; }
+
+/* vệt quét dọc: giữ khung không đứng yên tuyệt đối */
+#bm-scan {
+  position: absolute; left: 0; top: -200px; width: 1080px; height: 200px;
+  background: linear-gradient(180deg, rgba(232, 64, 42, 0), rgba(232, 64, 42, 0.10), rgba(232, 64, 42, 0));
+}
+
+#bm-stage { position: absolute; inset: 0; }
+
+.bm-cue { position: absolute; inset: 0; }
+.bm-kicker {
+  position: absolute; left: 64px; top: 148px;
+  font: 700 26px/1 var(--display); letter-spacing: 0.3em; color: rgba(242, 242, 238, 0.55);
+}
+.bm-text {
+  position: absolute; left: 58px; right: 60px; top: 620px;
+  font: 800 168px/0.94 var(--display); letter-spacing: -0.045em; text-transform: uppercase;
+  color: var(--paper); white-space: pre-line;
+}
+.bm-text.small { font-size: 118px; letter-spacing: -0.03em; }
+.bm-text.short { font-size: 224px; letter-spacing: -0.055em; }
+.bm-text.outline { color: transparent; -webkit-text-stroke: 3px var(--paper); }
+.bm-bar {
+  position: absolute; left: 52px; top: 596px; width: 380px; height: 22px;
+  background: var(--accent);
+}
+.bm-credit {
+  position: absolute; left: 64px; bottom: 300px;
+  font: 600 24px/1.3 var(--display); letter-spacing: 0.16em; color: rgba(242, 242, 238, 0.6);
+}
+.bm-mark {
+  position: absolute; width: 26px; height: 26px; border: 3px solid var(--paper); opacity: 0.65;
+}
+.bm-mark.tl { left: 60px; top: 236px; border-right: 0; border-bottom: 0; }
+.bm-mark.tr { right: 60px; top: 236px; border-left: 0; border-bottom: 0; }
+.bm-mark.bl { left: 60px; bottom: 250px; border-right: 0; border-top: 0; }
+.bm-mark.br { right: 60px; bottom: 250px; border-left: 0; border-top: 0; }
+
+/* khối đỏ nhảy vị trí mỗi 4 beat */
+#bm-block { position: absolute; width: 220px; height: 220px; background: var(--accent); opacity: 0.92; }
+
+/* 4 chấm đếm beat */
+#bm-dots { position: absolute; left: 64px; bottom: 200px; display: flex; gap: 14px; }
+#bm-dots span { width: 16px; height: 16px; background: rgba(242, 242, 238, 0.22); }
+#bm-dots span.on { background: var(--accent); }

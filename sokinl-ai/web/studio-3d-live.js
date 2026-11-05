@@ -130,38 +130,160 @@ const TYPES = [
     result:"Video 45–60 giây gọt sạch khoảng lặng, phụ đề karaoke, thẻ bum kiến thức. Hai chế độ con (tách highlight, hiệu ứng chữ) đang bổ sung.",
     forWho:"KOL/KOC, chuyên gia chia sẻ kiến thức, chủ doanh nghiệp xây kênh cá nhân.",
     ideas:["Chia sẻ 3 sai lầm người mới khởi nghiệp hay mắc phải","Kinh nghiệm tối ưu chi phí quảng cáo TikTok Shop 2026","Cách tôi quản lý thời gian khi làm 2 dự án cùng lúc"],
-    example:"“3 sai lầm đốt tiền khi chạy ads” → cắt khoảng lặng → bum số liệu ROI 2.5x và cảnh báo tránh lãng phí." }
+    example:"“3 sai lầm đốt tiền khi chạy ads” → cắt khoảng lặng → bum số liệu ROI 2.5x và cảnh báo tránh lãng phí." },
+  { id:"unboxing", name:"Mở hộp sản phẩm", cat:"sell", tags:["25s","4–8 ảnh"], okNoAsset:true,
+    sub:"4 nhịp mở hộp từ ảnh thật của shop", art:"unboxing", layout:"photos", meshName:"SEALED BOX 3D",
+    canDo:"Dựng lại đúng cảm giác nhận hàng: tay bóc seal, mở 2 lớp hộp, 2–3 chi tiết kèm thông số thật, chốt giá và kênh mua.",
+    need:"4–8 ảnh lúc mở hộp (niêm phong, đang bóc, sản phẩm, chi tiết) + 3 thông số thật + giá + kênh mua.",
+    result:"Video 25 giây mở hộp một sản phẩm bằng ảnh thật của shop bạn.",
+    forWho:"Chủ shop online có hộp thật và ảnh lúc mở, bán qua Zalo, Shopee, TikTok Shop.",
+    ideas:["Shop tôi mới về lô tai nghe, có ảnh lúc bóc seal","Mở hộp set mỹ phẩm 350k khách hỏi nhiều nhất","Hộp mật ong quà Tết vừa đóng xong, muốn làm video mở hộp"],
+    example:"“Mở hộp lô tai nghe mới về” → bóc seal → mở 2 lớp → 3 thông số → 350k, đặt qua Zalo." },
+  { id:"kids-story", name:"Kể chuyện thiếu nhi", cat:"story", tags:["80s","không cần ảnh"], okNoAsset:true,
+    sub:"Truyện dân gian kể kiểu sách tranh, có câu lặp", art:"kids", layout:"notes", meshName:"STORYBOOK PAGES 3D",
+    canDo:"Biến một truyện dân gian thành 7 cảnh sách tranh: nhân vật quen, câu lặp để bé đọc theo, moral một câu rõ ràng, giọng kể lên xuống.",
+    need:"Tên truyện + nguồn (dân gian VN hoặc bản kể có quyền) + moral một câu — không cần ảnh.",
+    result:"Video 80 giây kể chuyện cho bé 3–8 tuổi, có câu lặp và moral, an toàn made-for-kids.",
+    forWho:"Phụ huynh kể chuyện tối cho con, người làm kênh thiếu nhi 3–8 tuổi.",
+    ideas:["Kể truyện dân gian Củ Cải Trắng cho con 4 tuổi trước khi ngủ","Con tôi mê ngụ ngôn Kiến và Bồ Câu, làm thành video đi","Kể sự tích Bánh Chưng Bánh Dày dịp Tết cho bé 6 tuổi"],
+    example:"“Kể truyện Củ Cải Trắng” → 7 cảnh: thỏ giới thiệu → cái đói → 3 nhịp chia sẻ → câu lặp “Trời lạnh rồi, mình cùng chia sẻ nhé!” → moral một câu + credit." },
+  { id:"food-recipe", name:"Món ăn 30 giây", cat:"edu", tags:["25s","1–3 ảnh"], okNoAsset:true,
+    sub:"Mở bằng món thành phẩm, 3 bước có định lượng", art:"food", layout:"photos", meshName:"RECIPE BOWL 3D",
+    canDo:"Dạy một món trong 3 bước: mở bằng cận cảnh món thành phẩm, mỗi bước có định lượng và thời gian chính xác, cuối nhắc lưu công thức.",
+    need:"≥1 ảnh món thành phẩm + 3 bước với định lượng (số + đơn vị) và thời gian nấu + số người ăn.",
+    result:"Video công thức 25 giây mang ra bếp làm theo được ngay, định lượng đọc rõ từng khung.",
+    forWho:"Người làm kênh nấu ăn, người nội trợ muốn lưu công thức cho cả nhà.",
+    ideas:["Làm thịt kho trứng 15 phút cho cả nhà","Chỉ tôi 3 bước làm sinh tố bơ không bị đắng","Gà rán kiểu Hàn 20 phút thì làm thế nào"],
+    example:"“Thịt kho trứng 15 phút” → frame 0 cận miếng kho sóng sánh → 300g ba chỉ · 2 trứng · 15 phút → 3 bước → lưu công thức nấu dần." },
+  { id:"book-summary", name:"Tóm tắt sách 90 giây", cat:"edu", tags:["70s","không cần ảnh"], okNoAsset:true,
+    sub:"Một câu trích đắt → 3 ý → hành động trong 24h", art:"book", layout:"notes", meshName:"OPEN BOOK 3D",
+    canDo:"Gói một cuốn sách thành 3 ý cốt lõi: mở bằng câu trích chạm nỗi đau, mỗi ý có ví dụ đời thường và hành động nhỏ, kết bằng 1 việc làm được ngay hôm nay.",
+    need:"Tên sách + tác giả + một câu trích ≤25 từ + 3 ý chính — không cần ảnh.",
+    result:"Video 70 giây tóm tắt một cuốn sách, có 3 ý và 1 hành động làm được trong 24h, credit tác giả đầy đủ.",
+    forWho:"Người làm kênh sách, reviewer BookTok, người muốn chia sẻ cuốn sách mình vừa đọc.",
+    ideas:["Tóm tắt Trầm Tưởng của Marcus Aurelius trong 3 ý","Cuốn Atomic Habits có gì áp dụng được ngay?","Làm video 90 giây về Nhà Giả Kim cho kênh BookTok"],
+    example:"“Trầm Tưởng” Marcus Aurelius → câu trích Quyển II đoạn 1 (19 từ) → 3 ý kèm ví dụ → tối nay viết ra 3 việc mình biết ơn." },
+  { id:"travel-spot", name:"Điểm đến du lịch", cat:"story", tags:["45s","4–8 ảnh"], okNoAsset:true,
+    sub:"Lịch trình 2 ngày bằng ảnh thật, mỗi điểm dừng một khung", art:"travel", layout:"photos", meshName:"MAP PIN 3D",
+    canDo:"Kể một điểm đến trong 45 giây: mở bằng ảnh mạnh nhất, chia lịch trình theo buổi, mỗi điểm dừng một câu lý do, chốt bằng một lưu ý thật và credit ảnh.",
+    need:"4–8 ảnh thật có giấy phép + lịch trình theo buổi + 1 lưu ý thật.",
+    result:"Video 45 giây giới thiệu một điểm đến, đủ để người xem lưu lại làm lịch trình.",
+    forWho:"Kênh du lịch, homestay, hướng dẫn viên tự do, người làm content địa phương.",
+    ideas:["Ninh Bình 2 ngày 1 đêm, đi 4 điểm vừa sức","Đà Lạt 3 ngày cho người không lái xe","Quy Nhơn cuối tuần: biển nào ít đông"],
+    example:"“Ninh Bình 2 ngày” → ảnh Tràng An mở → sáng Hoa Lư → chiều Tam Cốc → sáng Hang Múa → lưu ý giày đế bám → credit ảnh." },
+  { id:"hiring", name:"Tuyển dụng", cat:"sell", tags:["30s","không cần ảnh"], okNoAsset:true,
+    sub:"Tin tuyển dụng 6 nhịp, đọc ra là hiểu", art:"hiring", layout:"board", meshName:"JOB CARD 3D",
+    canDo:"Gói một vị trí tuyển dụng vào 30 giây: lương hiện ngay đầu, 3 việc chính, 3 yêu cầu, quyền lợi thật, cách nộp và hạn cuối.",
+    need:"Tên vị trí + mức lương + 3 việc + 3 yêu cầu + quyền lợi + cách nộp và hạn nhận.",
+    result:"Video 30 giây đăng được lên TikTok/Facebook tuyển dụng, người xem biết ngay có nộp được hay không.",
+    forWho:"Chủ xưởng, cửa hàng, nhà máy, nhân sự nhỏ chưa có phòng tuyển dụng.",
+    ideas:["Tuyển thủ kho xưởng cà phê, 9–12 triệu, bao ăn ca","Cần 2 bạn pha chế ca chiều, không cần kinh nghiệm","Tuyển kế toán bán thời gian cho shop online"],
+    example:"“Tuyển thủ kho 9–12 triệu” → 3 việc chính → 3 yêu cầu → bao ăn ca, thử việc 2 tháng → nộp Zalo trước 20/11." },
+  { id:"learning-path", name:"Lộ trình học", cat:"edu", tags:["26s","không cần ảnh"], okNoAsset:true,
+    sub:"Mục tiêu chia 4 mốc tuần, mốc nào cũng có việc để làm", art:"path", layout:"board", meshName:"PATH STEPS 3D",
+    canDo:"Biến một mục tiêu thành 3–4 mốc theo tuần: mốc đầu dễ đến mức làm được ngay, mỗi mốc có cách kiểm, kết bằng việc làm hôm nay.",
+    need:"Mục tiêu đo được + số tuần + số buổi/tuần + 3–4 mốc + cách kiểm.",
+    result:"Video 26 giây biến mục tiêu thành lộ trình, người xem biết tuần này làm gì.",
+    forWho:"Giáo viên, huấn luyện viên, người bán khoá học, kênh kỹ năng.",
+    ideas:["Từ 0 đến chạy 5km trong 8 tuần","Học Excel cơ bản trong 4 tuần, mỗi ngày 20 phút","Pha được 5 món cà phê trong 6 tuần"],
+    example:"“0 đến 5km trong 8 tuần” → mốc 1 đi bộ 20 phút → mốc 2 chạy 1 đi 2 → mốc 3 chạy liền 15 phút → mốc 4 đủ 5km." },
+  { id:"myth-busting", name:"Gỡ hiểu lầm", cat:"edu", tags:["30s","không cần ảnh"], okNoAsset:true,
+    sub:"Một tin sai, một sự thật, hai bằng chứng có nguồn", art:"myth", layout:"board", meshName:"MYTH → FACT",
+    canDo:"Bẻ một tin sai đang lưu hành: nêu lời đồn đúng 1 lần, dẫn 2 bằng chứng có nguồn mở được, chốt lại sự thật.",
+    need:"Lời đồn ≤ 15 từ + sự thật ≤ 12 từ + 2–3 bằng chứng kèm URL mở được.",
+    result:"Video 30 giây đính chính có nguồn, người xem lưu lại để dẫn cho người khác.",
+    forWho:"Kênh sức khoẻ, tiêu dùng, kỹ thuật, giáo viên, người làm nội dung chuyên môn.",
+    ideas:["Sạc qua đêm có làm chai pin?","Uống cà phê trước khi ngủ có mất ngủ?","Đèn LED có thật sự tiết kiệm điện?"],
+    example:"“Sạc qua đêm làm chai pin” → thẻ lời đồn + tem SAI → 35°C (Apple) → 300–500 vòng (BU-808) → chốt lại sự thật." },
+  { id:"product-launch", name:"Ra mắt sản phẩm", cat:"commerce", tags:["15s","ảnh sản phẩm"], okNoAsset:true,
+    sub:"15 giây: nỗi đau, sản phẩm, giá, một hành động", art:"launch", layout:"board", meshName:"LAUNCH 15S",
+    canDo:"Dựng teaser 15 giây cho một sản phẩm mới: mở bằng đúng nỗi đau của khách, reveal kết quả, chốt giá, một CTA.",
+    need:"Tên + 3–6 ảnh thật + 1 nỗi đau + 1 cơ chế + giá/offer + 1 CTA.",
+    result:"Video 15 giây đọc được khi tắt tiếng, người xem biết giá và biết bấm vào đâu.",
+    forWho:"Shop nhỏ, thương hiệu mới, người bán online, agency chạy launch.",
+    ideas:["Nồi chiên không dầu 5 lít — 1.290.000đ","Sổ tay da thuộc 120 trang","Khoá học Excel 4 tuần"],
+    example:"“Chiên xong cả nhà ám mùi dầu” → khí nóng 360° → 3 lợi ích → 1.290.000đ → nhắn Zalo nhận báo giá." },
+  { id:"english-listening", name:"Luyện nghe tiếng Anh", cat:"edu", tags:["40s","không cần ảnh"], okNoAsset:true,
+    sub:"Nghe 5 câu A2, hiện nghĩa sau mỗi câu, rồi tự kiểm bằng 1 câu hỏi", art:"listen", layout:"board", meshName:"LISTEN A2",
+    canDo:"Dựng bài nghe một lượt: câu tiếng Anh đọc chậm và sáng dần theo từng từ, nghĩa Việt hiện sau, chốt bằng 1 câu hỏi 4 lựa chọn.",
+    need:"3–8 câu tiếng Anh A2–B1 + nghĩa Việt từng câu + 1 câu hỏi 4 lựa chọn.",
+    result:"Video 30–45 giây để người tự học nghe hiểu và tự kiểm, không cần giáo viên.",
+    forWho:"Giáo viên tiếng Anh, kênh học tiếng Anh, người tự học A2–B1.",
+    ideas:["A Saturday market (A2)","At the airport check-in (A2)","A short phone call about a meeting (B1)"],
+    example:"“A Saturday market” → 5 câu thì hiện tại đơn → câu hỏi 'What does Linh buy?' → đáp án B." },
+  { id:"system-decode", name:"Giải mã hệ thống", cat:"edu", tags:["60–150s","không cần ảnh"], okNoAsset:true,
+    sub:"Năm trạm, một chỗ kẹt — cho thấy hệ thống ăn khớp ra sao", art:"system", layout:"board", meshName:"SYSTEM → BLOCKS",
+    canDo:"Mổ một hệ thống đang chạy thành 3–5 khối có đầu vào/đầu ra, cho một sản phẩm chạy xuyên suốt, rồi chỉ đúng một chỗ nghẽn và giải thích cơ chế.",
+    need:"1 hệ thống cụ thể + 3–5 khối (nhãn ≤ 4 từ, 1 đầu ra mỗi khối) + 1 chỗ hỏng kèm lý do.",
+    result:"Video giải thích 60–150 giây có sơ đồ khối chạy thử, người xem hiểu vì sao đúng thứ tự đó.",
+    forWho:"Kênh kỹ thuật, nhà máy đào tạo nội bộ, giáo viên công nghệ, người làm nội dung vận hành.",
+    ideas:["Một đơn hàng online đi qua 5 trạm","Dây chuyền đóng gói cà phê: tem dán sai thì kẹt ở đâu","Hồ sơ xin phép đi qua mấy cửa"],
+    example:"“Một đơn hàng đi qua 5 trạm”: nhận đơn → kho → trung chuyển tỉnh → gom tuyến → giao chặng cuối; kẹt ở trạm gom tuyến vì phải chờ đủ chuyến." },
+  { id:"whiteboard-draw", name:"Vẽ tay bảng trắng", cat:"edu", tags:["25–35s/cảnh","không cần ảnh"], okNoAsset:true,
+    sub:"Bảng trắng, nét bút vẽ dần theo lời giảng", art:"whiteboard", layout:"board", meshName:"DRAW → EXPLAIN",
+    canDo:"Dựng bài giảng bảng trắng: nét bút vẽ dần đúng lúc giọng đọc nói tới từng ý, chữ viết tay, giữ hình cuối cảnh để người xem chụp lại.",
+    need:"Script hoặc SRT theo cảnh + danh sách nét vẽ (loại hình, toạ độ, neo dòng thoại).",
+    result:"Bài giảng 2–6 phút, mỗi cảnh 25–35 giây, có phụ đề và hình hoàn chỉnh giữ 2–3 giây.",
+    forWho:"Giáo viên, người làm khoá học, doanh nghiệp đào tạo nội bộ, kênh kiến thức.",
+    ideas:["Giá vốn một món gồm ba phần","Quy trình 5 bước xử lý khiếu nại","Ba câu hỏi trước khi ký hợp đồng thuê nhà"],
+    example:"“Giá vốn một món”: vẽ ba khối nguyên liệu / công làm / chi phí chung → ngoặc nhọn = giá vốn → gạch X hai phần bị bỏ → khoanh đỏ “LỖ”." },
+  { id:"beat-motion", name:"Motion theo nhịp nhạc", cat:"promo", tags:["15–60s","chỉ nhạc"], okNoAsset:true,
+    sub:"Cắt hình đúng beat, không cần giọng, không cần footage", art:"beat", layout:"board", meshName:"BEAT → CUT",
+    canDo:"Dựng teaser/opening cắt đúng lưới beat: chữ vào ở beat, khối nhảy mỗi 4 beat, nháy sáng ở drop, outro có credit nhạc.",
+    need:"1 bản nhạc có giấy phép + BPM + ≤ 6 khung chữ (≤ 4 từ/khung).",
+    result:"Video 15–60 giây đúng nhịp, dùng làm teaser nhãn hàng, opening khoá học, video flex portfolio.",
+    forWho:"Kênh nhạc, nhãn hàng làm teaser, DJ, người bán khoá học, portfolio motion.",
+    ideas:["Teaser 30 giây cho khoá học quay bằng điện thoại","Opening 20 giây cho kênh nhạc","Countdown 15 giây cho buổi ra mắt"],
+    example:"“LÀM VIDEO / TỪ THỨ BẠN CÓ / KHÔNG CẦN MÁY QUAY / MỘT ĐIỆN THOẠI / LÀ ĐỦ” — 92 BPM, 30 giây, brutalist." },
+  { id:"math-formula", name:"Giải thích công thức toán", cat:"edu", tags:["45–120s","không cần ảnh"], okNoAsset:true,
+    sub:"Công thức hiện từng ký hiệu, hình vẽ dần quanh nó", art:"formula", layout:"board", meshName:"SYMBOL → SHAPE",
+    canDo:"Bóc một công thức thành từng ký hiệu: mỗi ký hiệu hiện đúng lúc giọng đọc nói tới, được khoanh và gọi tên, rồi hình học (đường tròn, đồ thị) mọc ra từ cùng tham số; kết bằng một ví dụ số.",
+    need:"LaTeX từng ký hiệu + tên gọi + một giá trị, lời đọc 6 cảnh, và hình minh hoạ dựng từ tham số.",
+    result:"Video 45–120 giây, công thức chiếm nửa trên khung, có phụ đề, kết bằng ví dụ số và câu 'dùng khi nào'.",
+    forWho:"Giáo viên toán, kênh học tập, sinh viên ôn thi, người làm khoá học số.",
+    ideas:["Vì sao e mũ i pi cộng một bằng không","Công thức lãi kép: tiền tăng theo đường cong nào","Định lý Pythagore nhìn bằng diện tích"],
+    example:"“e^{iπ}+1=0”: e hiện trước, i và π mọc thành số mũ; khoanh e (hằng số tăng 2,718), i (đơn vị ảo), π (nửa vòng tròn); đường tròn đơn vị vẽ từ 1 sang −1; thay số cos π = −1, sin π = 0." },
+  { id:"niche-explainer", name:"Giải thích ngắn theo ngách", cat:"edu", tags:["60–90s","không cần ảnh"], okNoAsset:true,
+    sub:"Mascot riêng + widget số, một câu hỏi ngách", art:"mascot", layout:"board", meshName:"MASCOT → NUMBER",
+    canDo:"Dựng video 60–90 giây cho một ngách hẹp: mascot cố định dẫn nội dung, ba mảnh trả lời mỗi mảnh một widget số (thẻ số, thanh so sánh, đồng hồ), một lỗi phổ biến, một việc làm được ngay.",
+    need:"Câu hỏi ngách, 3 mảnh trả lời có số tự tính, một lỗi phổ biến.",
+    result:"Video 60–90 giây, mascot xuất hiện 3–6 lần, tối đa 2 widget, có phụ đề.",
+    forWho:"Chủ kênh ngách nhỏ, giáo viên dạy nghề, người bán khoá học.",
+    ideas:["Chạy 5K lần đầu: ba việc giữ sức","Nuôi tép cảnh: ba thông số phải kiểm trước khi thả","Sửa xe ga: ba tiếng kêu không nên bỏ qua"],
+    example:"“Chạy 5K lần đầu”: Sên hỏi pace; thẻ 6:00/km; thanh chia đều 18:00 vs chạy dốc 19:00; đồng hồ khởi động 5:00; lỗi 500m đầu; việc mai làm." },
+  { id:"stickman-meme", name:"Meme động người que", cat:"sell", tags:["8s","vuông 1:1","không cần ảnh"], okNoAsset:true,
+    sub:"Người que nét tay, một cú twist, lặp vòng", art:"stickman", layout:"board", meshName:"LOOP → TWIST",
+    canDo:"Dựng meme vuông 8 giây lặp vô hạn: người que vẽ tay, một tình huống đời thường, một vật thể gây twist đổi màu, chữ một dòng; không cần giọng đọc.",
+    need:"Một dòng chữ ≤ 4 từ + một twist + 6 mốc thời gian.",
+    result:"MP4 1080×1080, 8,0 giây, lặp liền mạch, ≤ 4 MB, có một tiếng pop.",
+    forWho:"Kênh giải trí, admin page, cộng đồng, người giữ nhịp đăng bài.",
+    ideas:["Lương về rồi (tiền bay ra rồi bị hút về)","Mở app đặt đồ ăn lúc 11 giờ đêm","Hứa ngủ sớm, rồi 2 giờ sáng vẫn lướt"],
+    example:"“Lương về rồi”: người que mở ví, 5 tờ tiền bay ra, twist đổi sang đỏ rồi bị hút ngược vào ví, chữ “LƯƠNG VỀ RỒI” ở nửa dưới." },
 ];
+/* Kit chưa có bộ khung tạo project (thiếu scripts/new-project.mjs hoặc template/) — bấm vào là
+   server trả lỗi. Ẩn khỏi lưới cho tới khi có khung; server đọc set tương ứng trong
+   app/kits.mjs (HIDDEN_KITS). Bỏ id ở CẢ HAI nơi khi kit đã tạo được. */
+const HIDDEN_KIT_IDS = new Set([
+  // thiếu khung tạo project (skill cũ, không có new-project.mjs lẫn template/)
+  "life-problem", "footage-bum",
+  // chưa có implementation
+  "unboxing",
+]);
+for (let i = TYPES.length - 1; i >= 0; i--) if (HIDDEN_KIT_IDS.has(TYPES[i].id)) TYPES.splice(i, 1);
 const byId = Object.fromEntries(TYPES.map(t => [t.id, t]));
 
 /* Lộ trình sắp có: 24 kiểu, đánh số 1..24 (không bấm được). Một phần tên lấy từ
    danh mục công khai tại reelcrew.io/huong-dan. "Tách highlight" và "hiệu ứng chữ" đã gộp thành
    chế độ con của "Video tự quay"; "Nhà máy isometric" + "Cỗ máy isometric" gộp thành "Giải mã hệ thống". */
 const COMING = [
-  { n:1 , name:"Mở hộp sản phẩm",                  promise:"Mở hộp + thông số + giá, ghép từ ảnh thật của bạn." },
   { n:2 , name:"Bản tin ảnh dọc (tin nóng)",       promise:"Bản tin 40–55 giây: ảnh báo chí, tiêu đề cố định, giọng đọc." },
-  { n:3 , name:"Kể chuyện thiếu nhi",              promise:"Truyện cổ tích 2–3 phút, giọng kể ấm, hình vẽ tay." },
-  { n:4 , name:"Món ăn 30 giây",                   promise:"Công thức 3 bước, quay nguyên liệu thật của bạn." },
-  { n:5 , name:"Tóm tắt sách",                     promise:"Một cuốn sách trong 90 giây, 3 ý đáng nhớ nhất." },
-  { n:6 , name:"Điểm đến du lịch",                 promise:"Một địa điểm trong 45 giây: ảnh thật + lịch trình." },
-  { n:7 , name:"Lộ trình học",                     promise:"Biến mục tiêu thành lộ trình từng tuần, có mốc kiểm tra." },
-  { n:8 , name:"Ra mắt sản phẩm",                  promise:"Teaser 15 giây cho sản phẩm mới, nhịp nhanh, có giá." },
-  { n:9 , name:"Tuyển dụng",                       promise:"Một vị trí tuyển dụng trong 40 giây: việc, lương, cách nộp." },
-  { n:10, name:"Gỡ hiểu lầm",                      promise:"Bẻ một tin sai phổ biến bằng bằng chứng, có dẫn nguồn." },
   { n:11, name:"Clip giải thích điện ảnh",         promise:"Clip 30 giây giải thích hiện tượng, hình minh hoạ điện ảnh." },
   { n:12, name:"Bài giảng hoạt hình",              promise:"Bài giảng 3–4 phút vẽ tay hoạt hình, có phụ đề." },
   { n:13, name:"Giải thích bài báo khoa học",      promise:"Bài báo khoa học 3–5 phút, biểu đồ hiện dần theo lời đọc." },
-  { n:14, name:"Giải thích công thức toán",        promise:"Nền đen, công thức toán, hình vẽ dần quanh công thức gốc." },
   { n:15, name:"Phim tranh khắc biên tập",         promise:"Phim 2,5–3 phút kiểu bản khắc sepia: triết học, lịch sử." },
   { n:16, name:"Tư liệu cắt dán giấy",             promise:"Cắt dán giấy kiểu Vox: ảnh bán sắc, dây đỏ, con dấu." },
   { n:17, name:"Phim tư liệu",                     promise:"Phim 8–10 phút: ảnh có phép, trang báo cũ, đồ hoạ." },
-  { n:18, name:"Giải mã hệ thống",                 promise:"Hai chế độ: băng chuyền hệ thống hoặc cỗ máy cơ chế." },
-  { n:19, name:"Video giải thích ngắn theo ngách", promise:"Video dọc 60–90 giây cho một ngách: mascot, widget riêng." },
-  { n:20, name:"Video motion theo nhịp nhạc",      promise:"Motion graphics cắt theo nhịp nhạc, 10 phong cách." },
-  { n:21, name:"Meme động người que",              promise:"Meme vuông 8 giây lặp vòng: người que tự vẽ, tiền bay, chữ z." },
   { n:22, name:"Linh vật 3D cho thương hiệu",      promise:"Mascot 3D từ ảnh hoặc GLB, promo 16:9 / 9:16, hero loop." },
-  { n:23, name:"Video luyện nghe tiếng Anh",       promise:"Video dọc 15–80 giây luyện nghe: truyện song ngữ, đoán từ." },
-  { n:24, name:"Video vẽ tay bảng trắng",          promise:"Vẽ tay bảng trắng từ SRT, mỗi cảnh 25–35 giây." },
 ];
 
 /* Hướng dẫn làm video riêng cho từng kiểu — hiển thị khi bấm 1 thẻ ở màn đầu.
@@ -1061,7 +1183,7 @@ function filteredTypes() {
   return TYPES.filter(t => t.cat === STATE.filter);
 }
 
-const KIT_PHOTO = new Set(["farm","tech","option-compare","explainer","comic","product-promo","big-canvas","life-problem","property","review","kinetic-type","footage-bum","saas-demo","app-teardown"]);
+const KIT_PHOTO = new Set(["farm","tech","option-compare","explainer","comic","product-promo","big-canvas","life-problem","property","review","kinetic-type","footage-bum","saas-demo","app-teardown","system-decode","whiteboard-draw","beat-motion","math-formula","niche-explainer","stickman-meme"]);
 
 // Kit có GIF động sinh từ chính video mẫu (tools/kit-gifs/build.sh). `review` chưa có video mẫu nên ở lại ảnh tĩnh.
 const KIT_GIF = new Set(["farm","tech","option-compare","explainer","comic","product-promo","big-canvas","life-problem","property","kinetic-type","footage-bum","saas-demo","app-teardown"]);
@@ -1102,11 +1224,11 @@ function vcardMedia(t) {
 }
 
 function renderCardTile(t, extraClass="") {
-  const wide = t.id === "profile-intro";
+  const aspectTag = t.id === "profile-intro" ? "16:9" : t.id === "stickman-meme" ? "1:1" : "9:16";
   return `<button class="vcard ${extraClass}" data-open="${t.id}" aria-label="Xem hướng dẫn làm video kiểu ${t.name}">
     <div class="vcard-media">
       ${vcardMedia(t)}
-      <div class="vcard-badges"><span>${t.tags[0]}</span><span>${wide ? "16:9" : "9:16"}</span></div>
+      <div class="vcard-badges"><span>${t.tags[0]}</span><span>${aspectTag}</span></div>
     </div>
     <div class="vcard-body">
       <span class="vcard-name">${t.name}<span class="arr" aria-hidden="true">→</span></span>
@@ -1634,7 +1756,7 @@ function initDraft(kitId) {
 }
 
 function viewTypeWorkspace(t) {
-  const wide = t.id === "profile-intro";
+  const aspectTag = t.id === "profile-intro" ? "16:9" : t.id === "stickman-meme" ? "1:1" : "9:16";
   const g = GUIDE[t.id] || GUIDE.farm;
   const prep = g.prep.map(x => `<li>${x}</li>`).join("");
   const steps = g.steps.map(x => `<li><div><b>${x.t}</b><span>${x.d}</span></div></li>`).join("");
@@ -2258,6 +2380,10 @@ function bindWorkspaceControls(id) {
         }
         let activeJobId = abd.job.id;
         let t0 = Date.now();
+        // [GEMINI-V5 — làm thay DSH]: Lưu trạng thái job vào localStorage để tải lại trang / tắt màn hình điện thoại vẫn tự nối lại
+        try {
+          localStorage.setItem("sokinlActiveJob", JSON.stringify({ projectId: pj.id, jobId: activeJobId, kit: id, t0, steps: abd.steps || [] }));
+        } catch {}
         const list = box.querySelector("#bldSteps");
         list.innerHTML = (abd.steps || []).map(st =>
           `<li data-step="${esc(st.id)}"><span class="dot">·</span><span>${esc(st.label)}</span></li>`).join("");
@@ -2284,7 +2410,14 @@ function bindWorkspaceControls(id) {
             } else {
               if (head) head.textContent = `⏳ Đang dựng video — ${secs}s · ${(job.currentStep && job.currentStep.label) || "chuẩn bị"}`;
             }
-            if (job.state === "done") { await finishBuild(pj.id, box, secs); return; }
+            if (job.state === "done") {
+              try {
+                localStorage.setItem("sokinlLastDoneProject:" + id, JSON.stringify({ projectId: pj.id, secs, at: Date.now() }));
+                localStorage.removeItem("sokinlActiveJob");
+              } catch {}
+              await finishBuild(pj.id, box, secs);
+              return;
+            }
             if (job.state === "interrupted") {
               if (head) head.innerHTML = "Phiên dựng bị ngắt (máy chủ khởi động lại)";
               renderInterruptedCard(box, job, pj.id, (newJob) => {
@@ -2515,26 +2648,319 @@ function bindWorkspaceControls(id) {
     }
   }
 
-  // Hiện video + nút tải ngay trên trang cơ bản
+  // [GEMINI-V5 — làm thay DSH]: Tự động khôi phục job đang chạy hoặc trình sửa Version gần nhất khi người dùng tải lại trang
+  (async function restoreSessionIfNeeded() {
+    const box = document.getElementById("wsReply");
+    if (!box) return;
+    try {
+      const rawActive = localStorage.getItem("sokinlActiveJob");
+      if (rawActive) {
+        const saved = JSON.parse(rawActive);
+        if (saved && saved.kit === id && saved.projectId && saved.jobId) {
+          const r = await fetch(`/api/jobs/${encodeURIComponent(saved.jobId)}`);
+          if (r.ok) {
+            const jd = await r.json();
+            const job = jd.job || {};
+            box.className = "reply show";
+            if (job.state === "done") {
+              localStorage.removeItem("sokinlActiveJob");
+              await finishBuild(saved.projectId, box, Math.max(1, Math.round((Date.now() - (saved.t0 || Date.now())) / 1000)));
+              return;
+            }
+          }
+        }
+      }
+      const rawDone = localStorage.getItem("sokinlLastDoneProject:" + id);
+      if (rawDone) {
+        const doneObj = JSON.parse(rawDone);
+        if (doneObj && doneObj.projectId && Date.now() - (doneObj.at || 0) < 6 * 3600 * 1000) {
+          box.className = "reply show";
+          await finishBuild(doneObj.projectId, box, doneObj.secs || 20);
+        }
+      }
+    } catch {}
+  })();
+
+  // [GEMINI-V5 — làm thay DSH]: Nhúng trình duyệt & sửa theo từng Version kiểu FrameJam (v1 -> v2 -> v3 + Hook A/B/C + Ghim trên khung hình + Sửa cảnh trực tiếp)
   async function finishBuild(projectId, box, secs) {
     let detail = {};
-    try { detail = await (await fetch(`/api/projects/${encodeURIComponent(projectId)}`)).json(); } catch {}
-    const hasVideo = !!detail.videoPath;
+    let verData = { versions: [], hookVariants: [], scenes: [], comments: [] };
+    try {
+      const [dRes, vRes] = await Promise.all([
+        fetch(`/api/projects/${encodeURIComponent(projectId)}`),
+        fetch(`/api/projects/${encodeURIComponent(projectId)}/versions`),
+      ]);
+      detail = await dRes.json().catch(() => ({}));
+      verData = await vRes.json().catch(() => ({ versions: [], hookVariants: [], scenes: [], comments: [] }));
+    } catch {}
+
+    const hasVideo = !!detail.videoPath || (Array.isArray(verData.versions) && verData.versions.length > 0);
     const hasDataOrOut = (detail.dataFiles && detail.dataFiles.length > 0) || (detail.outFiles && detail.outFiles.length > 0);
-    const needsPhoto = byId[id] && !byId[id].okNoAsset;
     const dl = (p) => `/api/projects/${encodeURIComponent(projectId)}/file?path=${encodeURIComponent(p)}&download=1`;
+    const streamFile = (p) => `/api/projects/${encodeURIComponent(projectId)}/file?path=${encodeURIComponent(p)}`;
+
+    const versions = Array.isArray(verData.versions) && verData.versions.length
+      ? verData.versions
+      : (detail.videoPath ? [{ number: 1, label: "v1", note: "Bản dựng v1 (Gốc)", videoPath: detail.videoPath }] : []);
+    const latestVer = versions[versions.length - 1] || { number: 1, label: "v1", note: "Bản dựng v1", videoPath: detail.videoPath || "out/master-9x16.mp4" };
+    const nextVerNum = (latestVer.number || versions.length || 1) + 1;
+    const hookVariants = Array.isArray(verData.hookVariants) ? verData.hookVariants : [];
+    const scenes = Array.isArray(verData.scenes) ? verData.scenes : [];
+
+    const verPillsHtml = versions.map((v, i) => {
+      const isAct = i === versions.length - 1 ? " active" : "";
+      return `<button type="button" class="fj-ver-pill${isAct}" data-ver-src="${esc(streamFile(v.videoPath))}" data-ver-dl="${esc(dl(v.videoPath))}" data-ver-note="${esc(v.note || v.label)}" data-ver-num="${v.number}">${esc(v.label || ("v" + v.number))}</button>`;
+    }).join("");
+
+    const hookPillsHtml = hookVariants.map((hv) => {
+      return `<button type="button" class="fj-ver-pill hook" data-ver-src="${esc(streamFile(hv.videoPath))}" data-ver-dl="${esc(dl(hv.videoPath))}" data-ver-note="${esc(hv.key + ": " + hv.text)}">${esc(hv.key)}</button>`;
+    }).join("");
+
+    const scenesHtml = scenes.map((sc) => {
+      const trOpts = ["auto", "sweep", "zoomThrough", "whipPan", "flipMorph", "splitWipe", "lift"]
+        .map((tr) => `<option value="${tr}"${sc.transition === tr ? " selected" : ""}>${tr === "auto" ? "Tự động theo nhịp" : tr}</option>`)
+        .join("");
+      return `<div class="fj-scene-card" data-scene-card="${esc(sc.id)}" data-start="${sc.start}" data-end="${sc.end}">
+        <div class="fj-scene-head">
+          <b>Cảnh ${esc(sc.id)} <span style="font-weight:400;color:var(--muted)">(${esc(sc.type)})</span></b>
+          <button type="button" class="fj-scene-time" data-seek="${sc.start}" title="Bấm để tua video tới cảnh này">▶ ${sc.start}s – ${sc.end}s</button>
+        </div>
+        <div class="fj-scene-field">
+          <label>Chữ màn hình</label>
+          <input type="text" data-edit-ost="${esc(sc.id)}" value="${esc(sc.on_screen_text)}" placeholder="Tiêu đề ngắn trên khung hình (≤ 7 từ)" />
+        </div>
+        <div class="fj-scene-field">
+          <label>Lời thuyết minh</label>
+          <input type="text" data-edit-vo="${esc(sc.id)}" value="${esc(sc.voiceover)}" placeholder="Câu đọc của cảnh này" />
+        </div>
+        <div class="fj-scene-field">
+          <label>Chuyển cảnh</label>
+          <select data-edit-tr="${esc(sc.id)}">${trOpts}</select>
+        </div>
+      </div>`;
+    }).join("");
+
+    const initSrc = latestVer.videoPath ? streamFile(latestVer.videoPath) : `/api/projects/${encodeURIComponent(projectId)}/video`;
+    const initDl = latestVer.videoPath ? dl(latestVer.videoPath) : (detail.videoPath ? dl(detail.videoPath) : "#");
+
     box.innerHTML = `<div class="bld">
-      <div class="bld-head">✓ Xong sau ${secs} giây${hasVideo ? "" : " — nhưng chưa thấy file MP4"}</div>
-      ${hasVideo ? `<video src="/api/projects/${encodeURIComponent(projectId)}/video" controls playsinline preload="metadata"></video>` : ""}
-      <div class="bld-actions">
-        ${hasVideo ? `<a class="btn primary" href="${dl(detail.videoPath)}">Tải MP4</a>` : ""}
-        ${detail.poster ? `<a class="btn" href="${dl(detail.poster)}">Tải ảnh bìa</a>` : ""}
-        ${hasDataOrOut ? `<a class="btn" href="/api/projects/${encodeURIComponent(projectId)}/rescue.zip">Tải bản cứu hộ (zip)</a>` : ""}
-        <a class="btn" href="/advanced.html?project=${encodeURIComponent(projectId)}">Sửa lời thoại / thêm ảnh</a>
+      <div class="bld-head">✓ Đã dựng xong (${secs}s) · Đang xem <b>${esc(latestVer.label || "v1")}</b> — Sửa trực tiếp từng cảnh & quản lý Version kiểu FrameJam</div>
+      <div class="fj-studio" id="fjStudioBox">
+        <div class="fj-ver-bar">
+          <span class="fj-ver-title">Phiên bản:</span>
+          ${verPillsHtml}
+          ${hookPillsHtml}
+          <span class="fj-ver-note" id="fjVerNote">${esc(latestVer.note || "Bản dựng mới nhất")}</span>
+        </div>
+        <div class="fj-main-grid">
+          <div>
+            <div class="fj-video-stage" id="fjVideoStage" title="Bấm vào vị trí bất kỳ trên khung hình để ghim điểm sửa hoặc đặt tâm Zoom">
+              ${hasVideo ? `<video id="fjVideoPlayer" src="${esc(initSrc)}" controls playsinline preload="metadata"></video>` : `<div style="padding:24px;color:#fff">Chưa thấy file MP4</div>`}
+              <div id="fjPinBadge" class="fj-pin-badge" style="display:none"></div>
+            </div>
+            <p class="hint" style="margin-top:6px">💡 <b>Mẹo FrameJam:</b> Bấm thẳng lên khung hình video để ghim tọa độ sửa hoặc đặt tâm phóng kính lúp (Magnifier Focal).</p>
+            <div id="fjPinPopover" class="fj-pin-pop" style="display:none">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <b id="fjPinLabel">📍 Ghim tại 0.0s</b>
+                <button type="button" class="btn" id="fjPinClose" style="padding:2px 8px;font-size:11px">Đóng</button>
+              </div>
+              <input type="text" id="fjPinInput" placeholder="Ghi chú sửa tại điểm này (VD: chữ màn hình: Giá 250k, hoặc zoom cận)..." />
+              <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer">
+                <input type="checkbox" id="fjPinFocal" checked />
+                <span>🎯 Đặt vị trí vừa chấm làm tâm Zoom cận (Magnifier Focal)</span>
+              </label>
+            </div>
+          </div>
+          <div class="fj-scene-col" id="fjSceneList">
+            ${scenesHtml || `<div class="hint">Dự án này sử dụng cấu trúc cảnh riêng. Bạn vẫn có thể ghim nhận xét trên video hoặc mở bản chuyên sâu.</div>`}
+          </div>
+        </div>
+        <div class="fj-revise-bar">
+          <span class="fj-revise-hint">⚡ Sửa <b>Chữ màn hình / Chuyển cảnh / Tâm Zoom</b>: dựng nhanh ~15s (giữ nguyên giọng). Sửa <b>Lời thuyết minh</b>: tự thu lại giọng mới.</span>
+          <div class="bld-actions" style="margin:0">
+            <button type="button" class="btn primary" id="fjBtnRevise">✨ Xuất bản v${nextVerNum} (Giữ nguyên v1..v${latestVer.number || 1})</button>
+            ${hasVideo ? `<a class="btn" id="fjBtnDownload" href="${esc(initDl)}">Tải bản đang chọn (.MP4)</a>` : ""}
+            ${detail.poster ? `<a class="btn" href="${dl(detail.poster)}">Tải ảnh bìa</a>` : ""}
+            ${verData.framejamPublicUrl ? `<a class="btn" href="${esc(verData.framejamPublicUrl)}" target="_blank" rel="noreferrer">Mở trên FrameJam ↗</a>` : ""}
+            ${hasDataOrOut ? `<a class="btn" href="/api/projects/${encodeURIComponent(projectId)}/rescue.zip">Tải zip</a>` : ""}
+          </div>
+        </div>
       </div>
-      ${needsPhoto ? `<p class="hint">Kiểu này cần ảnh thật: bấm “Sửa lời thoại / thêm ảnh” để thả 3–5 ảnh vào rồi dựng lại — bản này chỉ có chữ và giọng.</p>` : ""}
-      <p class="hint">Bản nháp tự động: studio tự duyệt chặng A (nội dung) và B (khung hình). Muốn soát kỹ từng cảnh thì vào “Sửa lời thoại / thêm ảnh”.</p>
     </div>`;
+
+    const videoEl = box.querySelector("#fjVideoPlayer");
+    const noteEl = box.querySelector("#fjVerNote");
+    const dlBtn = box.querySelector("#fjBtnDownload");
+    const stageEl = box.querySelector("#fjVideoStage");
+    const pinBadge = box.querySelector("#fjPinBadge");
+    const pinPop = box.querySelector("#fjPinPopover");
+    const pinLabel = box.querySelector("#fjPinLabel");
+    const pinInput = box.querySelector("#fjPinInput");
+    const pinFocal = box.querySelector("#fjPinFocal");
+    let currentPin = null;
+
+    // 1. Chuyển đổi qua lại giữa các Version (v1, v2, v3, Hook A/B/C)
+    box.querySelectorAll(".fj-ver-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        box.querySelectorAll(".fj-ver-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        if (videoEl && pill.dataset.verSrc) {
+          const curTime = videoEl.currentTime || 0;
+          videoEl.src = pill.dataset.verSrc;
+          videoEl.currentTime = curTime;
+          videoEl.play().catch(() => {});
+        }
+        if (noteEl && pill.dataset.verNote) noteEl.textContent = pill.dataset.verNote;
+        if (dlBtn && pill.dataset.verDl) dlBtn.href = pill.dataset.verDl;
+      });
+    });
+
+    // 2. Đồng bộ highlight cảnh đang phát + bấm mốc giây để tua video
+    if (videoEl) {
+      videoEl.addEventListener("timeupdate", () => {
+        const t = videoEl.currentTime || 0;
+        box.querySelectorAll("[data-scene-card]").forEach((card) => {
+          const s = parseFloat(card.dataset.start || "0");
+          const e = parseFloat(card.dataset.end || "999");
+          card.classList.toggle("active", t >= s && t <= e);
+        });
+      });
+    }
+    box.querySelectorAll("[data-seek]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!videoEl) return;
+        videoEl.currentTime = parseFloat(btn.dataset.seek || "0");
+        videoEl.play().catch(() => {});
+      });
+    });
+
+    // 3. Click lên khung hình video để ghim tọa độ (Pin-on-Frame)
+    if (stageEl && videoEl) {
+      stageEl.addEventListener("click", (e) => {
+        const rect = videoEl.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        // Bỏ qua nếu bấm vào thanh điều khiển ở 42px dưới cùng của video
+        if (e.clientY > rect.bottom - 42) return;
+        videoEl.pause();
+        const xPct = Math.max(5, Math.min(95, Math.round(((e.clientX - rect.left) / rect.width) * 100)));
+        const yPct = Math.max(5, Math.min(95, Math.round(((e.clientY - rect.top) / rect.height) * 100)));
+        const t = Number((videoEl.currentTime || 0).toFixed(2));
+        const hitScene = scenes.find((sc) => t >= sc.start && t <= sc.end) || scenes[0] || { id: "s01" };
+        currentPin = { time: t, x: xPct / 100, y: yPct / 100, sceneId: hitScene.id, version: latestVer.number || 1 };
+        if (pinBadge) {
+          pinBadge.style.left = `${xPct}%`;
+          pinBadge.style.top = `${yPct}%`;
+          pinBadge.textContent = `📍 ${t}s (${hitScene.id})`;
+          pinBadge.style.display = "block";
+        }
+        if (pinPop && pinLabel) {
+          pinLabel.textContent = `📍 Ghim tại ${t}s · Cảnh ${hitScene.id} (Tọa độ ${xPct}%, ${yPct}%)`;
+          pinPop.style.display = "flex";
+          if (pinInput) pinInput.focus();
+        }
+        const card = box.querySelector(`[data-scene-card="${hitScene.id}"]`);
+        if (card) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    }
+    const closePinBtn = box.querySelector("#fjPinClose");
+    if (closePinBtn) {
+      closePinBtn.addEventListener("click", () => {
+        currentPin = null;
+        if (pinBadge) pinBadge.style.display = "none";
+        if (pinPop) pinPop.style.display = "none";
+      });
+    }
+
+    // 4. Bấm "Xuất bản v{N+1}" -> gửi toàn bộ chỉnh sửa cảnh & ghim lên /api/projects/:id/versions/revise
+    const reviseBtn = box.querySelector("#fjBtnRevise");
+    if (reviseBtn) {
+      reviseBtn.addEventListener("click", async () => {
+        const sceneEdits = scenes.map((sc) => {
+          const ostEl = box.querySelector(`[data-edit-ost="${sc.id}"]`);
+          const voEl = box.querySelector(`[data-edit-vo="${sc.id}"]`);
+          const trEl = box.querySelector(`[data-edit-tr="${sc.id}"]`);
+          return {
+            id: sc.id,
+            index: sc.index,
+            on_screen_text: ostEl ? ostEl.value : sc.on_screen_text,
+            voiceover: voEl ? voEl.value : sc.voiceover,
+            transition: trEl ? trEl.value : sc.transition,
+          };
+        });
+        const pinPayload = currentPin
+          ? { ...currentPin, text: (pinInput && pinInput.value) || "Ghim chỉnh sửa trên khung hình", setFocal: Boolean(pinFocal && pinFocal.checked) }
+          : null;
+        reviseBtn.disabled = true;
+        reviseBtn.textContent = `⏳ Đang khởi tạo bản v${nextVerNum}…`;
+        try {
+          const r = await fetch(`/api/projects/${encodeURIComponent(projectId)}/versions/revise`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              sceneEdits,
+              pin: pinPayload,
+              note: pinPayload?.text ? `v${nextVerNum}: ${pinPayload.text}` : `v${nextVerNum}: Chỉnh sửa trực tiếp trên Studio`,
+              rebuild: true,
+            }),
+          });
+          const d = await r.json().catch(() => ({}));
+          if (!r.ok || !d.job) {
+            alert("Không tạo được version mới: " + (d.error || ("lỗi " + r.status)));
+            reviseBtn.disabled = false;
+            reviseBtn.textContent = `✨ Xuất bản v${nextVerNum}`;
+            return;
+          }
+          const revJobId = d.job.id;
+          const revT0 = Date.now();
+          try {
+            localStorage.setItem("sokinlActiveJob", JSON.stringify({ projectId, jobId: revJobId, kit: id, t0: revT0, steps: d.steps || [] }));
+          } catch {}
+          box.innerHTML = `<div class="bld">
+            <div class="bld-head" id="bldHead">⏳ Đang xuất bản v${nextVerNum} (${d.fastRebuild ? "Dựng nhanh giữ giọng đọc" : "Thu lại giọng & dựng mới"})…</div>
+            <ol class="bld-steps" id="bldSteps">${(d.steps || []).map((st) => `<li data-step="${esc(st.id)}"><span class="dot">·</span><span>${esc(st.label)}</span></li>`).join("")}</ol>
+          </div>`;
+          const list = box.querySelector("#bldSteps");
+          const pollRev = async () => {
+            try {
+              const jr = await fetch(`/api/jobs/${revJobId}`);
+              const jd = await jr.json();
+              const job = jd.job || {};
+              (job.steps || []).forEach((st) => {
+                const li = list && list.querySelector(`[data-step="${st.id}"]`);
+                if (!li) return;
+                li.className = st.state || "";
+                const dot = li.querySelector(".dot");
+                if (dot) dot.textContent = st.state === "done" ? "✓" : st.state === "running" ? "…" : st.state === "error" ? "✕" : "·";
+              });
+              const elapsed = Math.round((Date.now() - revT0) / 1000);
+              const head = box.querySelector("#bldHead");
+              if (head) head.textContent = `⏳ Đang xuất bản v${nextVerNum} — ${elapsed}s · ${(job.currentStep && job.currentStep.label) || "đang xử lý"}`;
+              if (job.state === "done") {
+                try {
+                  localStorage.setItem("sokinlLastDoneProject:" + id, JSON.stringify({ projectId, secs: elapsed, at: Date.now() }));
+                  localStorage.removeItem("sokinlActiveJob");
+                } catch {}
+                await finishBuild(projectId, box, elapsed);
+                return;
+              }
+              if (job.state === "failed" || job.state === "canceled") {
+                if (head) head.textContent = `✕ Xuất bản v${nextVerNum} chưa thành công sau ${elapsed}s`;
+                renderErrorCard(box, job, projectId, () => finishBuild(projectId, box, elapsed));
+                return;
+              }
+              setTimeout(pollRev, 2000);
+            } catch {
+              setTimeout(pollRev, 3000);
+            }
+          };
+          setTimeout(pollRev, 1500);
+        } catch (err) {
+          alert("Lỗi kết nối: " + err.message);
+          reviseBtn.disabled = false;
+          reviseBtn.textContent = `✨ Xuất bản v${nextVerNum}`;
+        }
+      });
+    }
   }
 
   // Chip câu mẫu trong trang hướng dẫn: bấm là điền vào ô mô tả

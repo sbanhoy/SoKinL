@@ -1,0 +1,55 @@
+{
+  "title": "Tuyển thủ kho xưởng cà phê — 9–12 triệu",
+  "source": "data/facts.md",
+  "language": "vi",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Hải Đăng",
+    "tempo": 1.0
+  },
+  "align": "estimate",
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "lines": [
+        { "text": "Tuyển thủ kho cho xưởng cà phê." },
+        { "text": "Chín đến mười hai triệu, bao ăn ca." }
+      ]
+    },
+    {
+      "id": "s02-viec",
+      "lines": [
+        { "text": "Việc chính là nhận hàng, kiểm số lượng," },
+        { "text": "xếp kho và ghi phiếu xuất mỗi ngày." }
+      ]
+    },
+    {
+      "id": "s03-yeucau",
+      "lines": [
+        { "text": "Cần sức khoẻ tốt, biết đọc phiếu," },
+        { "text": "và đi làm đúng giờ." }
+      ]
+    },
+    {
+      "id": "s04-quyenloi",
+      "lines": [
+        { "text": "Được bao ăn ca, phụ cấp xăng xe," },
+        { "text": "thử việc hai tháng hưởng đủ lương." }
+      ]
+    },
+    {
+      "id": "s05-cachnop",
+      "lines": [
+        { "text": "Nộp CV qua Zalo, ghi rõ thủ kho." },
+        { "text": "Hạn nhận đến hai mươi tháng mười một." }
+      ]
+    },
+    {
+      "id": "s06-chot",
+      "lines": [
+        { "text": "Phỏng vấn trong ba ngày." },
+        { "text": "Hợp thì nhận việc ngay." }
+      ]
+    }
+  ]
+}

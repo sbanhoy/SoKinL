@@ -1,0 +1,42 @@
+{
+  "title": "System decode — giải mã hệ thống",
+  "defaultLanguage": "vi",
+  "voiceProfile": "system-decode",
+  "voices": {
+    "vi": {
+      "engine": "vieneu",
+      "voice": "Thanh Bình",
+      "tempo": 0.85
+    }
+  },
+  "sceneTypes": ["sd-hook", "sd-action", "sd-close"],
+  "fonts": [
+    { "family": "Be Vietnam Pro", "weights": [400, 600, 700, 800] },
+    { "family": "Baloo 2", "weights": [700, 800] }
+  ],
+  "review": {
+    "required": false,
+    "brandBlocklist": [],
+    "risks": [],
+    "checklist": [
+      "Mỗi trạm phải nói được đầu vào và đầu ra; thiếu một là hiểu sai thứ tự.",
+      "Có đúng một chỗ hỏng, nêu rõ ở trạm nào và vì sao."
+    ]
+  },
+  "base": "hyperframes-system-decode",
+  "skill_name": "sokinl-kit-system-decode",
+  "aspect": "portrait-9x16",
+  "defaultStyle": "ban-ve-ky-thuat",
+  "styles": {
+    "ban-ve-ky-thuat": {
+      "title": "Bản vẽ kỹ thuật",
+      "for": "dây chuyền, quy trình, hệ thống có đầu vào và đầu ra",
+      "music": "ambient điện tử tối giản, 92 bpm"
+    }
+  },
+  "brand": {
+    "name": "SoKinL AI",
+    "colors": { "primary": "#52a8ff", "secondary": "#132b46", "accent": "#ffd166" }
+  },
+  "transitionTypes": ["cut", "fade"]
+}

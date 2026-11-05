@@ -1,0 +1,14 @@
+{
+  "title": "Ra mắt nồi chiên không dầu 5 lít",
+  "source": "data/facts.md",
+  "language": "vi",
+  "voice": { "engine": "vieneu", "voice": "Hải Đăng", "tempo": 1.08 },
+  "align": "estimate",
+  "scenes": [
+    { "id": "s01-hook", "lines": [ { "text": "Chiên xong, cả nhà ám mùi dầu." } ] },
+    { "id": "s02-friction", "lines": [ { "text": "Hai tiếng mở cửa sổ, quần áo vẫn mùi." } ] },
+    { "id": "s03-reveal", "lines": [ { "text": "Khí nóng ba trăm sáu mươi độ, không cần dầu." } ] },
+    { "id": "s04-price", "lines": [ { "text": "Một triệu hai trăm chín mươi nghìn." } ] },
+    { "id": "s05-cta", "lines": [ { "text": "Nhắn Zalo nhận báo giá." } ] }
+  ]
+}

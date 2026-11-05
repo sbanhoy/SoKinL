@@ -2,10 +2,14 @@
 // qc-kit.mjs — đo 1 file mp4 và ghi qc.json chuẩn bàn giao kit (cùng schema với kits/unboxing/out/qc.json).
 //
 // Dùng: node tools/kit-gate/qc-kit.mjs <file.mp4> --kit <id> [--expect-sec 30] [--aspect 9:16] [--out <path>]
+//        [--timeline data/timeline.json] [--flat-max 1.2]
+// Ngoài container/loudness/black/freeze, cổng còn chấm `motionEnergy` (xem qc-motion-energy.mjs):
+// video chỉ có hạt nhiễu hoặc dịch 1px trên khung tĩnh KHÔNG còn qua được cổng này.
 // Mặc định ghi qc.json cạnh file mp4. Exit 0 = verdict pass, 1 = fail, 2 = lỗi dùng/không đọc được file.
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { measureMotionEnergy } from "./qc-motion-energy.mjs";
 
 const args = process.argv.slice(2);
 const src = args.find((a) => !a.startsWith("--") && a !== args[args.indexOf("--kit") + 1]);
@@ -68,6 +72,15 @@ let truePeakDBTP = null;
   truePeakDBTP = Number((tail.match(/Peak:\s*(-?[0-9.]+)\s*dBFS/) || [])[1] ?? NaN);
 }
 
+// ---- motion energy (chặn trò lách cổng animation: grain / dịch 1px vẫn phải là animation thật)
+// Mỗi cảnh phải có >= 2 đỉnh xung chuyển động cấu trúc (đo sau gblur=sigma=3 nên hạt nhiễu bị triệt tiêu).
+let motion = null;
+try {
+  motion = measureMotionEnergy(src, { timeline: flag("timeline"), flatMax: flag("flat-max") });
+} catch (e) {
+  motion = { ok: false, checks: { motionEnergy: false }, measured: { error: e.message }, scenes: [] };
+}
+
 // ---- checks
 const near = (x, y, tol) => Number.isFinite(x) && Math.abs(x - y) <= tol;
 const rate = (r) => { const [n, d] = String(r).split("/").map(Number); return d ? n / d : n; };
@@ -81,6 +94,7 @@ const checks = {
   truePeak: truePeakDBTP <= -1,
   noBlackFrames: blackEvents === 0,
   noFrozenFrames: freezeEvents === 0,
+  motionEnergy: Boolean(motion && motion.checks.motionEnergy),
 };
 checks.sar = sar === "1:1" || sar === "0:1" || sar === "N/A";
 
@@ -102,6 +116,7 @@ const report = {
     videoCodec: v.codec_name || "",
     audioCodec: a?.codec_name || "",
     sizeBytes: fs.statSync(src).size,
+    motion: motion ? { ...motion.measured, scenes: motion.scenes } : null,
   },
   checks,
   verdict: Object.values(checks).every(Boolean) ? "pass" : "fail",

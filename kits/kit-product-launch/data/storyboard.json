@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "product": "Nồi chiên không dầu 5 lít",
+    "price": "1.290.000đ",
+    "cta": "Nhắn Zalo nhận báo giá",
+    "note": "Sản phẩm và giá là dữ liệu mẫu cho video demo kit product-launch, không phải offer thật"
+  },
+  "scenes": [
+    { "id": "s01-hook", "type": "pl-hook", "layout": "hook", "kicker": "RA MẮT", "title": "CHIÊN XONG KHÔNG ÁM MÙI DẦU", "note": "Nồi chiên không dầu 5 lít" },
+    { "id": "s02-friction", "type": "pl-friction", "layout": "friction", "kicker": "CHUYỆN THƯỜNG NGÀY", "title": "MỖI LẦN CHIÊN, CẢ NHÀ ÁM MÙI", "note": "Mở cửa sổ 2 tiếng, quần áo treo vẫn mùi dầu" },
+    { "id": "s03-reveal", "type": "pl-reveal", "layout": "reveal", "kicker": "CÁCH NÓ XỬ LÝ", "title": "KHÍ NÓNG 360° QUANH LỒNG CHIÊN", "points": ["Giòn mà không cần dầu", "Lồng 5 lít đủ cho 4 người", "Lồng tháo rời, rửa một lần là sạch"] },
+    { "id": "s04-price", "type": "pl-price", "layout": "price", "kicker": "GIÁ RA MẮT", "title": "MỘT LẦN MUA, DÙNG MỖI NGÀY", "badge": "1.290.000Đ", "note": "Bảo hành 12 tháng · giao trong 2 ngày" },
+    { "id": "s05-cta", "type": "pl-cta", "layout": "cta", "kicker": "ĐẶT HÀNG", "title": "NHẮN ZALO NHẬN BÁO GIÁ", "cta": "MỘT TIN NHẮN LÀ ĐỦ" }
+  ]
+}

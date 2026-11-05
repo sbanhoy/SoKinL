@@ -13,6 +13,9 @@ resource=normal
 depends_on=
 # subagents: allow = cho worker chia subagent song song khi task lớn (tối đa 3); no = 1 agent
 subagents=no
+# constitution: đường dẫn hiến pháp dự án + điều nào ràng buộc task này (vd .agents/state/CONSTITUTION-sokinl.md#II,III)
+# để trống nếu dự án chưa có; task phải ghi kết quả kiểm từng điều vào báo cáo
+constitution=
 approved_at=2026-10-23T12:00+07:00
 write_scope=duong/dan/**
 write_scope=path/khac/**
@@ -21,7 +24,7 @@ qc=ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of cs
 -->
 
 ## Mục tiêu
-<1–3 câu, kết quả cuối cùng phải có>
+<1 tới 3 câu, kết quả cuối cùng phải có>
 
 ## Input
 - <file/asset/link/kit cần dùng>
@@ -33,6 +36,7 @@ qc=ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of cs
 ## Acceptance (đo được)
 - [ ] Artifact: `<path>` tồn tại; thông số: ...
 - [ ] Tất cả `qc=` pass
+- [ ] Constitution: mọi điều ghi ở meta `constitution=` đã kiểm, kết quả từng điều ghi trong báo cáo
 - [ ] Không đụng file ngoài `write_scope`
 - [ ] Báo cáo: JSON đúng schema
 

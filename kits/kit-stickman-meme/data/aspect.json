@@ -1,0 +1,8 @@
+{
+  "name": "square-1x1",
+  "width": 1080,
+  "height": 1080,
+  "safe": { "top": 80, "right": 70, "bottom": 80, "left": 70 },
+  "captions": { "maxWords": 4, "maxChars": 24, "bottom": 40, "width": 900, "fontSize": 40 },
+  "notes": "Meme vuông 1:1, chữ nửa dưới, không phụ đề karaoke."
+}

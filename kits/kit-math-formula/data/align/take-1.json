@@ -1,0 +1,6 @@
+{
+ "schema": 2,
+ "key": "{\"schema\":2,\"engine\":\"vieneu\",\"model\":null,\"voice\":\"Thanh Bình\",\"style\":null,\"language\":\"vi\",\"text\":\"Có một dòng chỉ gồm năm ký hiệu. Mà trong đó có bốn hằng số nổi tiếng nhất của toán học.\\n\\nNó đây: e mũ i pi, cộng một, bằng không. Đọc lên thì gọn. Nhưng mỗi ký hiệu là một thế giới riêng.\\n\\ne là hằng số của sự tăng, khoảng hai phẩy bảy một tám. Nó có mặt khi một đại lượng lớn lên theo tỉ lệ với chính nó. i là đơn vị ảo. Bình phương của nó bằng trừ một. Không số thực nào làm được vậy, nên i nằm trên trục thứ hai. pi là nửa vòng tròn, khoảng ba phẩy mười bốn. Trong công thức này, pi là một góc quay, không phải diện tích. Một là đơn vị thật. Không là chỗ hai bên cân bằng nhau.\\n\\nNhân e với i pi, nghĩa là quay nửa vòng trên đường tròn đơn vị. Bắt đầu ở một, quay nửa vòng, hạ xuống trừ một. Cộng thêm một, ta về đúng không.\\n\\nThay bằng số: cos pi bằng trừ một, sin pi bằng không. Nên e mũ i pi bằng trừ một. Trừ một cộng một bằng không. Không có gì bí ẩn ở đây.\\n\\nDùng nó khi cần đổi phép nhân thành phép quay. Đừng dùng khi bài toán chỉ cần cộng trừ số thực.\"}",
+ "seconds": 53.63,
+ "sha256": "53e0a065e9b3c4174de6c27678fa4df060473f501d86efdffd5c9b62ecc4a901"
+}

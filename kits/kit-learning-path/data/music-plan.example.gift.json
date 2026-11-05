@@ -1,0 +1,81 @@
+{
+  "positive_global_styles": [
+    "instrumental",
+    "elegant warm acoustic",
+    "exactly 80 bpm",
+    "soft felt piano",
+    "plucked zither accents",
+    "light cello pad",
+    "graceful and heartfelt",
+    "premium gift feeling",
+    "steady 4/4 grid",
+    "clean gentle mix"
+  ],
+  "negative_global_styles": [
+    "vocals",
+    "singing",
+    "lyrics",
+    "spoken word",
+    "choir",
+    "aggressive",
+    "distortion",
+    "tempo changes",
+    "long silence",
+    "epic orchestra"
+  ],
+  "sections": [
+    {
+      "section_name": "Intro",
+      "positive_local_styles": [
+        "solo felt piano",
+        "tender"
+      ],
+      "negative_local_styles": [
+        "drums",
+        "full band"
+      ],
+      "duration_ms": 12000,
+      "lines": []
+    },
+    {
+      "section_name": "Theme",
+      "positive_local_styles": [
+        "plucked zither melody joins",
+        "soft brushed percussion"
+      ],
+      "negative_local_styles": [
+        "big lift"
+      ],
+      "duration_ms": 15000,
+      "lines": []
+    },
+    {
+      "section_name": "Lift",
+      "positive_local_styles": [
+        "warm cello swell",
+        "fuller piano chords",
+        "hopeful"
+      ],
+      "negative_local_styles": [
+        "breakdown",
+        "loud drums"
+      ],
+      "duration_ms": 12000,
+      "lines": []
+    },
+    {
+      "section_name": "Tail",
+      "positive_local_styles": [
+        "percussion stops",
+        "one sustained piano chord",
+        "gentle fade"
+      ],
+      "negative_local_styles": [
+        "drums",
+        "new melody"
+      ],
+      "duration_ms": 6000,
+      "lines": []
+    }
+  ]
+}

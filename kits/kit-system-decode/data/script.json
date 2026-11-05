@@ -1,0 +1,122 @@
+{
+  "title": "Một đơn hàng online đi qua 5 trạm",
+  "source": "data/facts.md",
+  "language": "vi",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Thanh Bình",
+    "tempo": 0.85
+  },
+  "align": "estimate",
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "lines": [
+        {
+          "text": "Bấm mua một món, vài hôm sau nó tới cửa."
+        },
+        {
+          "text": "Ở giữa là năm trạm, và một chỗ hay kẹt."
+        }
+      ]
+    },
+    {
+      "id": "s02-tram1",
+      "lines": [
+        {
+          "text": "Trạm một, hệ thống nhận đơn, xác nhận thanh toán và giữ chỗ món hàng."
+        },
+        {
+          "text": "Xong bước này, đơn mới có mã để đi tiếp."
+        },
+        {
+          "text": "Đơn đã xác nhận thì vào hàng chờ của kho."
+        }
+      ]
+    },
+    {
+      "id": "s03-tram2",
+      "lines": [
+        {
+          "text": "Trạm hai, kho tìm đúng món, đóng gói rồi dán nhãn vận chuyển."
+        },
+        {
+          "text": "Cái nhãn đó quyết định hàng sẽ đi tuyến nào."
+        },
+        {
+          "text": "Nhãn in đúng tuyến thì hàng mới đi thẳng."
+        }
+      ]
+    },
+    {
+      "id": "s04-tram34",
+      "lines": [
+        {
+          "text": "Trạm ba, kiện hàng về kho trung chuyển của tỉnh nhận."
+        },
+        {
+          "text": "Trạm bốn, hàng được gom theo tuyến giao."
+        },
+        {
+          "text": "Chờ đủ chuyến thì xe mới chạy."
+        }
+      ]
+    },
+    {
+      "id": "s05-tram5",
+      "lines": [
+        {
+          "text": "Trạm năm, người giao nhận chuyến và đi từng điểm."
+        },
+        {
+          "text": "Tới đây thì đơn mới thật sự tới tay."
+        }
+      ]
+    },
+    {
+      "id": "s06-sai-thu-tu",
+      "lines": [
+        {
+          "text": "Nhãn dán sai tuyến thì kiện hàng về nhầm kho tỉnh."
+        },
+        {
+          "text": "Nó phải quay lại, nên đơn cũ hơn lại tới sau."
+        },
+        {
+          "text": "Một kiện sai tuyến phải đi thêm một vòng về kho."
+        }
+      ]
+    },
+    {
+      "id": "s07-vi-sao",
+      "lines": [
+        {
+          "text": "Chỗ hay kẹt nằm ở trạm bốn."
+        },
+        {
+          "text": "Chuyến càng đầy thì chi phí mỗi kiện càng thấp."
+        },
+        {
+          "text": "Tuyến ít đơn phải chờ gom, nên trạng thái đứng yên."
+        },
+        {
+          "text": "Nhìn vào chuyến xe là biết vì sao phải chờ."
+        }
+      ]
+    },
+    {
+      "id": "s08-chot",
+      "lines": [
+        {
+          "text": "Đơn không mất, nó đang xếp hàng."
+        },
+        {
+          "text": "Chọn nơi có nhiều chuyến thì hàng đi nhanh hơn."
+        },
+        {
+          "text": "Lần sau thấy đứng yên, thử hỏi đang chờ chuyến nào."
+        }
+      ]
+    }
+  ]
+}

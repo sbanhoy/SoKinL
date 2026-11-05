@@ -1,0 +1,85 @@
+/* kit-whiteboard-draw — bảng trắng, nét than, một màu nhấn đỏ gạch.
+   Vị trí cố định cho 9:16 (1080×1920). Vùng vẽ 960×980 ở (60,280); chữ viết tay 130–270; phụ đề đáy. */
+
+:root {
+  --paper: #f7f5ef;
+  --paper-2: #ece9e0;
+  --ink: #1f2328;
+  --ink-soft: #4b5259;
+  --accent: #d4543c;
+  --hand: "Mali", "Be Vietnam Pro", cursive;
+  --body: "Be Vietnam Pro", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--body); color: var(--ink); }
+
+/* ---------- bảng ---------- */
+#wb-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 40%, #fffefb 0%, var(--paper) 55%, var(--paper-2) 100%);
+}
+#wb-bg::after {
+  content: ""; position: absolute; inset: 0;
+  box-shadow: inset 0 0 160px rgba(120, 112, 96, 0.18);
+}
+/* quầng sáng trôi: giữ khung cuối cảnh không đứng yên tuyệt đối (qc bắt freeze nếu mọi pixel đứng > 1,2s) */
+#wb-light {
+  position: absolute; left: -20%; top: -14%; width: 140%; height: 120%;
+  background: radial-gradient(30% 22% at 50% 50%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 72%);
+  mix-blend-mode: soft-light; opacity: 0.55;
+}
+
+/* vệt lau bảng rất nhạt: giữ nền không phẳng lì */
+#wb-bg .smudge {
+  position: absolute; left: -12%; top: 10%; width: 124%; height: 70%;
+  background: radial-gradient(38% 30% at 30% 40%, rgba(150, 140, 120, 0.09), rgba(150, 140, 120, 0) 70%),
+              radial-gradient(30% 26% at 74% 62%, rgba(150, 140, 120, 0.07), rgba(150, 140, 120, 0) 72%);
+}
+
+/* ---------- tiêu đề viết tay ---------- */
+#wb-head { position: absolute; left: 62px; right: 100px; top: 126px; }
+.wb-kicker {
+  font: 700 24px/1 var(--body); letter-spacing: 0.26em; color: var(--accent);
+}
+.wb-title {
+  margin-top: 12px; font: 700 50px/1.16 var(--hand); color: var(--ink); letter-spacing: 0.005em;
+}
+.wb-title .bar { display: block; margin-top: 10px; width: 100%; height: 6px; background: var(--accent); opacity: 0.85; border-radius: 3px; transform-origin: 0 50%; }
+
+/* ---------- vùng vẽ ---------- */
+#wb-board { position: absolute; left: 60px; top: 280px; width: 960px; height: 980px; }
+#wb-board svg { position: absolute; inset: 0; width: 960px; height: 980px; overflow: visible; }
+#wb-breath { position: absolute; inset: 0; transform-origin: 50% 50%; }
+#wb-labels { position: absolute; inset: 0; }
+.wb-stroke { fill: none; stroke: var(--ink); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.wb-stroke.accent { stroke: var(--accent); }
+.wb-hand {
+  position: absolute; font: 700 40px/1.1 var(--hand); color: var(--ink); white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+.wb-hand.big { font-size: 62px; }
+.wb-hand.accent { color: var(--accent); }
+.wb-hand.small { font-size: 32px; color: var(--ink-soft); }
+
+/* ---------- phụ đề ---------- */
+#wb-captions { position: absolute; left: 0; right: 0; bottom: 400px; z-index: 40; }
+.wb-caption {
+  position: absolute; left: 60px; bottom: 0; width: 940px;
+  display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; align-items: center;
+  min-height: 88px; padding: 14px 26px; border-radius: 16px;
+  background: rgba(31, 35, 40, 0.92); color: #f7f5ef;
+  font: 700 42px/1.2 var(--body); text-align: center;
+  visibility: hidden; opacity: 0;
+}
+.wb-caption span { color: #f7f5ef; }
+
+/* ---------- tiến trình + nhãn kênh ---------- */
+#wb-progress { position: absolute; left: 0; top: 0; width: 1080px; height: 6px; background: rgba(31, 35, 40, 0.1); }
+#wb-progress-fill { width: 100%; height: 100%; transform-origin: 0 50%; background: var(--ink); }
+#wb-brand {
+  position: absolute; left: 62px; top: 1748px;
+  font: 700 22px/1 var(--body); letter-spacing: 0.22em; color: #6b7078;
+}

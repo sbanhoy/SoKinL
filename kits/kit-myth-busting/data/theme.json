@@ -1,0 +1,22 @@
+{
+  "title": "Myth busting — gỡ hiểu lầm",
+  "defaultLanguage": "vi",
+  "voiceProfile": "myth-busting",
+  "voices": { "vi": { "engine": "vieneu", "voice": "Minh Đức", "tempo": 1.04 } },
+  "sceneTypes": ["mb-hook", "mb-rumor", "mb-evidence", "mb-close"],
+  "fonts": [
+    { "family": "Be Vietnam Pro", "weights": [400, 600, 700, 800] },
+    { "family": "Playfair Display", "weights": [600], "italic": true }
+  ],
+  "review": { "required": false, "brandBlocklist": [], "risks": [], "checklist": ["Mỗi bằng chứng có URL mở được, tên nguồn hiện cạnh bằng chứng.", "Lời đồn chỉ xuất hiện 1 lần và nhỏ hơn sự thật."] },
+  "base": "hyperframes-myth-busting",
+  "skill_name": "sokinl-kit-myth-busting",
+  "aspect": "portrait-9x16",
+  "defaultStyle": "dinh-chinh-ro",
+  "styles": {
+    "dinh-chinh-ro": { "title": "Đính chính rõ", "for": "sức khoẻ, tiêu dùng, kỹ thuật", "music": "ambient tối giản, 110 bpm" },
+    "phong-thi-nghiem": { "title": "Phòng thí nghiệm", "for": "khoa học, y tế", "music": "ambient tối giản" }
+  },
+  "brand": { "name": "SoKinL AI", "colors": { "primary": "#4ade9b", "secondary": "#14342a", "accent": "#ffce4d" } },
+  "transitionTypes": ["cut", "fade"]
+}

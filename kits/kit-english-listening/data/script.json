@@ -1,0 +1,17 @@
+{
+  "title": "Listening A2 — A Saturday market",
+  "source": "data/facts.md",
+  "language": "en",
+  "voice": { "engine": "macsay", "voice": "Samantha", "rate": 150 },
+  "align": "local",
+  "scenes": [
+    { "id": "s01-cover", "lines": [ { "text": "Listening practice. Level A2." }, { "text": "Five sentences about a Saturday market." } ] },
+    { "id": "s02-l1", "lines": [ { "text": "Linh goes to the market every Saturday morning." } ] },
+    { "id": "s03-l2", "lines": [ { "text": "She buys tomatoes, eggs, and a small bag of rice." } ] },
+    { "id": "s04-l3", "lines": [ { "text": "The market is busy, so she walks slowly." } ] },
+    { "id": "s05-l4", "lines": [ { "text": "She pays with her phone and says thank you." } ] },
+    { "id": "s06-l5", "lines": [ { "text": "Then she drinks coffee with her friend Nam." } ] },
+    { "id": "s07-q", "lines": [ { "text": "Question. What does Linh buy at the market?" } ] },
+    { "id": "s08-a", "lines": [ { "text": "The answer is B. Tomatoes and eggs." } ] }
+  ]
+}

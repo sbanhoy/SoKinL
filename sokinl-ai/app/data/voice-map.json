@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "updated": "2026-11-04",
+  "note": "Chọn giọng VieNeu theo cảm xúc đề bài. Locked = không bao giờ chọn tự động.",
+  "locked": {
+    "Thanh Bình": "nhãn F0 lệch (đo 185 Hz, thực tế là giọng nữ nhưng catalog ghi nam) — không dùng tự động"
+  },
+  "moods": {
+    "story": { "label": "Kể chuyện / đời sống", "voice": "Thiện Minh" },
+    "news": { "label": "Tin nhanh / công nghệ", "voices": ["Mai Anh", "Hải Đăng"] },
+    "sales-south": { "label": "Bán hàng miền Nam thân mật", "voice": "Thùy Dung" }
+  },
+  "kits": {
+    "farm": "sales-south",
+    "product-promo": "sales-south",
+    "tech": "news",
+    "option-compare": "news",
+    "comic": "story",
+    "life-problem": "story",
+    "explainer": "story",
+    "profile-intro": "story",
+    "english-learning": "story",
+    "big-canvas": "news"
+  },
+  "keywordHints": {
+    "news": ["giá", "so sánh", "thông số", "review", "công nghệ", "wifi", "chip", "pin", "cấu hình"],
+    "sales-south": ["mua", "bán", "đặt hàng", "ship", "giá chỉ", "combo", "khuyến mãi"],
+    "story": ["câu chuyện", "kể", "ngày xưa", "mẹ", "bà", "làng", "quê"]
+  }
+}

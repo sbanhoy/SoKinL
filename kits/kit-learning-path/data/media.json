@@ -1,0 +1,95 @@
+{
+  "items": [
+    {
+      "kind": "photo",
+      "src": "01-trang-an-hero.jpg",
+      "size": [
+        1440,
+        2560
+      ],
+      "orientation": "portrait",
+      "full": "assets/media/01-trang-an-hero.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Trang_An_Landscape_Complex,_Ninh_Binh_Province,_Vietnam,_20240202_1407_5224.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Jakub Hałun"
+    },
+    {
+      "kind": "photo",
+      "src": "02-trang-an-temple.jpg",
+      "size": [
+        1440,
+        2560
+      ],
+      "orientation": "portrait",
+      "full": "assets/media/02-trang-an-temple.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Trang_An_Landscape_Complex,_Ninh_Binh_Province,_20240202_1410_5232.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Jakub Hałun"
+    },
+    {
+      "kind": "photo",
+      "src": "03-hoa-lu.jpg",
+      "size": [
+        1440,
+        2560
+      ],
+      "orientation": "portrait",
+      "full": "assets/media/03-hoa-lu.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Dinh_Bo_Linh_Shrine,_Hoa_L%C6%B0,_Ninh_B%C3%ACnh,_Vietnam,_20240203_1458_5685.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Jakub Hałun"
+    },
+    {
+      "kind": "photo",
+      "src": "04-trang-an-boats.jpg",
+      "size": [
+        1440,
+        2560
+      ],
+      "orientation": "portrait",
+      "full": "assets/media/04-trang-an-boats.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Trang_An_Landscape_Complex_in_Ninh_Binh.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "VN.NguyenDucDuy"
+    },
+    {
+      "kind": "photo",
+      "src": "05-hang-mua-view.jpg",
+      "size": [
+        1440,
+        2560
+      ],
+      "orientation": "portrait",
+      "full": "assets/media/05-hang-mua-view.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Mua_Cave,_Ninh_Binh,_Vietnam,_20240202_0926_4964.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Jakub Hałun"
+    },
+    {
+      "kind": "photo",
+      "src": "06-tam-coc.jpg",
+      "size": [
+        1440,
+        2560
+      ],
+      "orientation": "portrait",
+      "full": "assets/media/06-tam-coc.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Tam_Coc_Ninh_Binh_(29079).jpg",
+      "license": "CC BY 4.0",
+      "artist": "Andre Hospers"
+    },
+    {
+      "kind": "photo",
+      "src": "07-hang-mua-steps.jpg",
+      "size": [
+        1440,
+        2560
+      ],
+      "orientation": "portrait",
+      "full": "assets/media/07-hang-mua-steps.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Hang_Mua_7.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Shyamal"
+    }
+  ]
+}

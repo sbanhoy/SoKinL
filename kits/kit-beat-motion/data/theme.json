@@ -1,0 +1,28 @@
+{
+  "title": "Beat motion — cắt theo nhịp nhạc",
+  "defaultLanguage": "vi",
+  "voiceProfile": "beat-motion",
+  "voices": {},
+  "sceneTypes": ["bm-cue"],
+  "fonts": [ { "family": "Be Vietnam Pro", "weights": [400, 600, 700, 800] } ],
+  "render": { "blackPictureThreshold": 0.995 },
+  "review": {
+    "required": false,
+    "brandBlocklist": [],
+    "risks": [],
+    "checklist": [
+      "BPM khớp file nhạc thật; mốc cắt chia hết cho beatLen ±0,02.",
+      "≤ 4 từ mỗi khung, ≤ 6 khung chữ; nhấn mỗi 4 beat, không cắt ở mọi beat.",
+      "Nhạc có giấy phép, ghi credit ở khung cuối."
+    ]
+  },
+  "base": "hyperframes-beat-motion",
+  "skill_name": "sokinl-kit-beat-motion",
+  "aspect": "portrait-9x16",
+  "defaultStyle": "brutalist-den-trang",
+  "styles": {
+    "brutalist-den-trang": { "title": "Brutalist đen trắng", "for": "teaser nhãn hàng, portfolio, video flex", "music": "một track 92 bpm, chỉ nhạc" }
+  },
+  "brand": { "name": "SoKinL AI", "colors": { "primary": "#e8402a", "secondary": "#0b0b0b", "accent": "#f2f2ee" } },
+  "transitionTypes": ["cut"]
+}

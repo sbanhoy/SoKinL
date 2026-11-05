@@ -1,0 +1,62 @@
+{
+  "title": "Vì sao e mũ i pi cộng một bằng không",
+  "source": "data/facts.md",
+  "language": "vi",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Thanh Bình",
+    "tempo": 0.95
+  },
+  "align": "estimate",
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "lines": [
+        { "text": "Có một dòng chỉ gồm năm ký hiệu." },
+        { "text": "Mà trong đó có bốn hằng số nổi tiếng nhất của toán học." }
+      ]
+    },
+    {
+      "id": "s02-formula",
+      "lines": [
+        { "text": "Nó đây: e mũ i pi, cộng một, bằng không." },
+        { "text": "Đọc lên thì gọn. Nhưng mỗi ký hiệu là một thế giới riêng." }
+      ]
+    },
+    {
+      "id": "s03-boc",
+      "lines": [
+        { "text": "e là hằng số của sự tăng, khoảng hai phẩy bảy một tám." },
+        { "text": "Nó có mặt khi một đại lượng lớn lên theo tỉ lệ với chính nó." },
+        { "text": "i là đơn vị ảo. Bình phương của nó bằng trừ một." },
+        { "text": "Không số thực nào làm được vậy, nên i nằm trên trục thứ hai." },
+        { "text": "pi là nửa vòng tròn, khoảng ba phẩy mười bốn." },
+        { "text": "Trong công thức này, pi là một góc quay, không phải diện tích." },
+        { "text": "Một là đơn vị thật. Không là chỗ hai bên cân bằng nhau." }
+      ]
+    },
+    {
+      "id": "s04-hinh",
+      "lines": [
+        { "text": "Nhân e với i pi, nghĩa là quay nửa vòng trên đường tròn đơn vị." },
+        { "text": "Bắt đầu ở một, quay nửa vòng, hạ xuống trừ một." },
+        { "text": "Cộng thêm một, ta về đúng không." }
+      ]
+    },
+    {
+      "id": "s05-so",
+      "lines": [
+        { "text": "Thay bằng số: cos pi bằng trừ một, sin pi bằng không." },
+        { "text": "Nên e mũ i pi bằng trừ một." },
+        { "text": "Trừ một cộng một bằng không. Không có gì bí ẩn ở đây." }
+      ]
+    },
+    {
+      "id": "s06-chot",
+      "lines": [
+        { "text": "Dùng nó khi cần đổi phép nhân thành phép quay." },
+        { "text": "Đừng dùng khi bài toán chỉ cần cộng trừ số thực." }
+      ]
+    }
+  ]
+}

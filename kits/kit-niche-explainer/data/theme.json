@@ -1,0 +1,39 @@
+{
+  "title": "Niche explainer — video giải thích ngắn theo ngách",
+  "defaultLanguage": "vi",
+  "voiceProfile": "niche-explainer",
+  "voices": {
+    "vi": { "engine": "vieneu", "voice": "Thanh Bình", "tempo": 1.02 }
+  },
+  "sceneTypes": ["ne-hook", "ne-why", "ne-pieces", "ne-mistake", "ne-now"],
+  "fonts": [
+    { "family": "Be Vietnam Pro", "weights": [400, 600, 700, 800] },
+    { "family": "Baloo 2", "weights": [700, 800] }
+  ],
+  "review": {
+    "required": false,
+    "brandBlocklist": [],
+    "risks": [],
+    "checklist": [
+      "Từ ngách phải xuất hiện nguyên văn trong 4 giây đầu.",
+      "Mỗi widget phải mang một con số tự tính, không phải hình trang trí.",
+      "Một lỗi phổ biến, không liệt kê năm lỗi."
+    ]
+  },
+  "base": "hyperframes-niche-explainer",
+  "skill_name": "sokinl-kit-niche-explainer",
+  "aspect": "portrait-9x16",
+  "defaultStyle": "mascot-ngach",
+  "styles": {
+    "mascot-ngach": {
+      "title": "Mascot ngách",
+      "for": "kênh ngách nhỏ: một mascot cố định, widget số liệu, 60–90 giây",
+      "music": "nền nhẹ, pop khi widget hiện"
+    }
+  },
+  "brand": {
+    "name": "SoKinL AI",
+    "colors": { "primary": "#ff8a3d", "secondary": "#141a1f", "accent": "#ffd166" }
+  },
+  "transitionTypes": ["cut", "fade"]
+}

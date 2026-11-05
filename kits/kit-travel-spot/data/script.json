@@ -1,0 +1,65 @@
+{
+  "title": "Ninh Bình 2 ngày 1 đêm: 4 điểm dừng vừa sức",
+  "source": "data/facts.md",
+  "language": "vi",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Ngọc Huyền",
+    "tempo": 1.02
+  },
+  "align": "estimate",
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "lines": [
+        { "text": "Hai ngày một đêm ở Ninh Bình," },
+        { "text": "đi bốn điểm vừa sức." }
+      ]
+    },
+    {
+      "id": "s02-dinh-vi",
+      "lines": [
+        { "text": "Ninh Bình hợp cho chuyến tự túc ngắn," },
+        { "text": "thích sông nước và di tích." }
+      ]
+    },
+    {
+      "id": "s03-ngay-1-sang",
+      "lines": [
+        { "text": "Ngày một buổi sáng, đi thuyền Tràng An." },
+        { "text": "Đến sớm để tránh giờ đông." }
+      ]
+    },
+    {
+      "id": "s04-ngay-1-chieu",
+      "lines": [
+        { "text": "Chiều ngày một, ghé cố đô Hoa Lư." },
+        { "text": "Đi chậm giữa không gian di tích." }
+      ]
+    },
+    {
+      "id": "s05-ngay-2-sang",
+      "lines": [
+        { "text": "Sáng ngày hai, lên Hang Múa ngắm núi sông." },
+        { "text": "Mang giày đế bám để leo bậc đá." }
+      ]
+    },
+    {
+      "id": "s06-ngay-2-chieu",
+      "lines": [
+        { "text": "Chiều ngày hai, đi thuyền ở Tam Cốc." },
+        { "text": "Giữ đồ cẩn thận khi lên xuống thuyền." }
+      ]
+    },
+    {
+      "id": "s07-luu-y",
+      "outro": true,
+      "lines": [
+        { "text": "Hang Múa có nhiều bậc đá, đi chậm và mang nước." },
+        { "text": "Nếu đi cuối tuần, chủ động đến sớm hơn." },
+        { "text": "Lưu lại kẻo trôi," },
+        { "text": "theo dõi SoKinL AI." }
+      ]
+    }
+  ]
+}

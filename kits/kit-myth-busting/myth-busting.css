@@ -1,0 +1,151 @@
+/* kit-myth-busting — gỡ một hiểu lầm bằng bằng chứng có nguồn, 9:16.
+   Không ảnh: chữ là nhân vật chính. Sự thật to, lời đồn nhỏ + tem SAI, nguồn luôn hiện cạnh bằng chứng.
+   Tương phản tuyệt đối: mọi khối chữ có plate đặc, không chồng lên ảnh. */
+
+:root {
+  --ink: #0a0c10;
+  --ink-2: #141a23;
+  --paper: #eef2f7;
+  --truth: #4ade9b;
+  --wrong: #ff5d5d;
+  --amber: #ffce4d;
+  --muted: #97a3b3;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 1080px; height: 1920px; overflow: hidden;
+  background: var(--ink);
+  font-family: "Be Vietnam Pro", "Inter", system-ui, sans-serif;
+  color: var(--paper);
+}
+
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+
+#mb-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(120% 65% at 15% 6%, rgba(74, 222, 155, .16), transparent 60%),
+    radial-gradient(95% 55% at 100% 96%, rgba(255, 93, 93, .12), transparent 62%),
+    var(--ink);
+}
+#mb-bg::after {
+  content: ""; position: absolute; inset: 0; opacity: .14;
+  background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+#mb-stage { position: absolute; inset: 0; }
+
+.mb-scene {
+  position: absolute; inset: 0;
+  padding: 210px 72px 320px;
+  transform-origin: 50% 44%;
+  display: flex; flex-direction: column; justify-content: center;
+}
+
+.scene-kicker {
+  display: inline-flex; align-self: flex-start; align-items: center;
+  padding: 13px 24px; border: 2px solid var(--truth); border-radius: 999px;
+  background: #0a0c10; color: var(--truth);
+  font-size: 25px; font-weight: 800; letter-spacing: 3px;
+}
+
+.scene-title {
+  margin-top: 26px; color: #fff;
+  font-size: 84px; line-height: 1.04; font-weight: 800; letter-spacing: -2px;
+}
+.layout-hook .scene-title { font-size: 88px; }
+.layout-close .scene-title { font-size: 78px; color: var(--truth); }
+
+.scene-note { margin-top: 24px; color: var(--muted); font-size: 34px; font-weight: 600; line-height: 1.32; }
+
+/* thẻ lời đồn: nhỏ hơn sự thật, có tem SAI nghiêng */
+.rumor {
+  position: relative; margin-top: 44px;
+  padding: 34px 34px; border-radius: 20px;
+  background: var(--ink-2); border: 2px dashed rgba(255, 93, 93, .55);
+}
+.rumor .label {
+  display: inline-block; margin-bottom: 16px;
+  color: var(--wrong); font-size: 26px; font-weight: 800; letter-spacing: 3px;
+}
+.rumor .text { color: #cfd6df; font-size: 46px; line-height: 1.24; font-weight: 600; }
+.stamp {
+  position: absolute; right: -14px; top: -34px;
+  padding: 10px 26px; border: 5px solid var(--wrong); border-radius: 14px;
+  background: rgba(10, 12, 16, .92); color: var(--wrong);
+  font-size: 54px; font-weight: 800; letter-spacing: 6px;
+  transform: rotate(-11deg);
+}
+
+/* thẻ bằng chứng: số to + câu khẳng định + nguồn */
+.evidence { margin-top: 34px; display: flex; align-items: baseline; gap: 22px; }
+.evidence .value {
+  padding: 10px 22px; border-radius: 16px;
+  background: var(--truth); color: #06231a;
+  font-size: 96px; font-weight: 800; letter-spacing: -3px; line-height: 1;
+}
+.evidence .unit { color: var(--truth); font-size: 34px; font-weight: 700; letter-spacing: 1px; }
+
+.claim { margin-top: 30px; color: #fff; font-size: 52px; line-height: 1.24; font-weight: 700; }
+
+.source {
+  margin-top: 30px; align-self: flex-start;
+  padding: 16px 24px; border-radius: 14px;
+  background: var(--ink-2); border-left: 6px solid var(--amber);
+  color: var(--amber); font-size: 28px; font-weight: 700; line-height: 1.3;
+}
+
+.points { margin-top: 38px; display: flex; flex-direction: column; gap: 22px; }
+.point {
+  padding: 24px 26px; border-radius: 18px; background: var(--ink-2);
+  border-left: 6px solid var(--truth);
+  color: #fff; font-size: 40px; line-height: 1.28; font-weight: 600;
+}
+
+.badge {
+  align-self: flex-start; margin-bottom: 22px;
+  padding: 16px 28px; border-radius: 16px;
+  background: var(--amber); color: #191204;
+  font-size: 50px; font-weight: 800; letter-spacing: -1px;
+}
+
+.cta {
+  margin-top: 40px; align-self: flex-start;
+  padding: 22px 34px; border-radius: 999px;
+  background: var(--truth); color: #06231a;
+  font-size: 38px; font-weight: 800; letter-spacing: 1px;
+}
+
+#mb-brand {
+  position: absolute; z-index: 40; top: 150px; left: 72px;
+  display: flex; align-items: center; gap: 12px;
+  color: #fff; font-size: 24px; font-weight: 800; letter-spacing: 3px;
+}
+#mb-brand .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--truth); }
+
+#mb-progress { position: absolute; z-index: 40; top: 0; left: 0; right: 0; height: 8px; background: rgba(255,255,255,.08); }
+#mb-progress-fill { width: 100%; height: 100%; background: var(--truth); transform-origin: left center; }
+
+#mb-captions { position: absolute; z-index: 40; left: 0; right: 0; bottom: 0; }
+
+.mb-caption {
+  position: absolute; left: 80px; bottom: 320px; width: 920px;
+  display: flex; flex-wrap: wrap; gap: 8px 14px; justify-content: center; align-items: center;
+  min-height: 96px; padding: 18px 26px; border-radius: 20px;
+  background: #05070a; color: #fff;
+  font-size: 48px; line-height: 1.16; font-weight: 800; text-align: center;
+  visibility: hidden; opacity: 0;
+}
+.mb-caption span { color: #fff; }
+
+/* Lớp sáng trôi rất chậm: khung cuối không đứng yên (qc báo freeze nếu mọi pixel đứng > 2s). */
+.drift {
+  position: absolute; inset: -12%;
+  background: radial-gradient(42% 30% at 34% 30%, rgba(74, 222, 155, .26), transparent 72%);
+  filter: blur(2px);
+  will-change: transform;
+}

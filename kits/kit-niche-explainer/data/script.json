@@ -1,0 +1,54 @@
+{
+  "title": "Chạy 5K lần đầu: ba việc giữ sức",
+  "source": "data/facts.md",
+  "language": "vi",
+  "voice": { "engine": "vieneu", "voice": "Thanh Bình", "tempo": 1.02 },
+  "align": "estimate",
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "lines": [
+        { "text": "Chạy năm cây số lần đầu, sao ai cũng hụt hơi ở cây thứ hai?" },
+        { "text": "Không phải vì bạn yếu. Vì bạn chia sức sai." }
+      ]
+    },
+    {
+      "id": "s02-why",
+      "lines": [
+        { "text": "Hai cây đầu, bạn chạy bằng cảm hứng. Ba cây sau, bạn chạy bằng phần sức còn lại." },
+        { "text": "Phần sức đó có hạn. Và nó cạn nhanh hơn cảm giác của bạn." },
+        { "text": "Người mới thường nghĩ mình còn nhiều hơn thực tế." }
+      ]
+    },
+    {
+      "id": "s03-pieces",
+      "lines": [
+        { "text": "Việc đầu tiên: chọn một pace chậm hơn bạn nghĩ." },
+        { "text": "Ba mươi phút cho năm cây, tức sáu phút một cây." },
+        { "text": "Nghe chậm, nhưng đó là pace giữ được từ cây một tới cây năm." },
+        { "text": "Việc thứ hai: chia đều, đừng chạy dốc." },
+        { "text": "Chặng đầu nhanh, chặng cuối thở dốc." },
+        { "text": "Ba chặng lệch nhau, cộng lại mất thêm cả phút." },
+        { "text": "Việc thứ ba: năm phút khởi động trước khi bấm giờ." },
+        { "text": "Đi bộ nhanh hai phút, rồi chạy chậm ba phút." },
+        { "text": "Xuất phát từ trạng thái đứng yên là tự trừ sức của mình." }
+      ]
+    },
+    {
+      "id": "s04-mistake",
+      "lines": [
+        { "text": "Lỗi phổ biến nhất: năm trăm mét đầu chạy hết sức." },
+        { "text": "Đoạn đó không ai tính thành tích, nhưng nó lấy sức của ba cây sau." },
+        { "text": "Cảm giác hụt hơi ở cây thứ hai thường bắt đầu từ đây." }
+      ]
+    },
+    {
+      "id": "s05-now",
+      "lines": [
+        { "text": "Mai thử: một cây số, pace sáu rưỡi." },
+        { "text": "Chậm hơn bạn muốn, đúng bằng bạn cần." },
+        { "text": "Chạy xong, ghi lại con số. Tuần sau lặp lại." }
+      ]
+    }
+  ]
+}

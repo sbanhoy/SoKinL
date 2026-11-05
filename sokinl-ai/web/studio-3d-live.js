@@ -259,6 +259,14 @@ const TYPES = [
     forWho:"Kênh giải trí, admin page, cộng đồng, người giữ nhịp đăng bài.",
     ideas:["Lương về rồi (tiền bay ra rồi bị hút về)","Mở app đặt đồ ăn lúc 11 giờ đêm","Hứa ngủ sớm, rồi 2 giờ sáng vẫn lướt"],
     example:"“Lương về rồi”: người que mở ví, 5 tờ tiền bay ra, twist đổi sang đỏ rồi bị hút ngược vào ví, chữ “LƯƠNG VỀ RỒI” ở nửa dưới." },
+  { id:"science-paper", name:"Giải thích bài báo khoa học", cat:"edu", tags:["3–5 phút","biểu đồ dần"], okNoAsset:true,
+    sub:"Bóc một bài báo thật: mẫu, cách đo, con số, giới hạn", art:"chart", layout:"board", meshName:"PAPER → CHART",
+    canDo:"Dựng video 3–5 phút giải thích một bài báo: dẫn DOI, dựng biểu đồ SVG hiện dần theo lời đọc, chốt bằng giới hạn nghiên cứu.",
+    need:"Một bài báo mở được (DOI/PDF) + 2–4 số liệu công khai + cỡ mẫu.",
+    result:"Video dọc 3–5 phút có biểu đồ khớp lời đọc, dùng cho kênh khoa học, lớp học, bản tin nghiên cứu.",
+    forWho:"Kênh khoa học, giáo viên, sinh viên làm bài giảng, page tin nghiên cứu.",
+    ideas:["Bóc một nghiên cứu về giấc ngủ và trí nhớ","Giải thích một bài báo dinh dưỡng có con số gây tranh cãi","Tóm tắt một nghiên cứu AI mới có 3 biểu đồ so sánh"],
+    example:"“Một bài báo, một con số” — 200 giây, 3 biểu đồ cột, Walker et al. 2002, DOI 10.1016/S0896-6273(02)00746-8." },
 ];
 /* Kit chưa có bộ khung tạo project (thiếu scripts/new-project.mjs hoặc template/) — bấm vào là
    server trả lỗi. Ẩn khỏi lưới cho tới khi có khung; server đọc set tương ứng trong
@@ -279,7 +287,6 @@ const COMING = [
   { n:2 , name:"Bản tin ảnh dọc (tin nóng)",       promise:"Bản tin 40–55 giây: ảnh báo chí, tiêu đề cố định, giọng đọc." },
   { n:11, name:"Clip giải thích điện ảnh",         promise:"Clip 30 giây giải thích hiện tượng, hình minh hoạ điện ảnh." },
   { n:12, name:"Bài giảng hoạt hình",              promise:"Bài giảng 3–4 phút vẽ tay hoạt hình, có phụ đề." },
-  { n:13, name:"Giải thích bài báo khoa học",      promise:"Bài báo khoa học 3–5 phút, biểu đồ hiện dần theo lời đọc." },
   { n:15, name:"Phim tranh khắc biên tập",         promise:"Phim 2,5–3 phút kiểu bản khắc sepia: triết học, lịch sử." },
   { n:16, name:"Tư liệu cắt dán giấy",             promise:"Cắt dán giấy kiểu Vox: ảnh bán sắc, dây đỏ, con dấu." },
   { n:17, name:"Phim tư liệu",                     promise:"Phim 8–10 phút: ảnh có phép, trang báo cũ, đồ hoạ." },

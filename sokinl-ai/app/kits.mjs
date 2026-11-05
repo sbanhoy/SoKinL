@@ -1805,6 +1805,79 @@ export const KITS = {
     "Không dùng logo/hình thương hiệu người khác làm twist; không nội dung miệt thị."
   ]
 },
+  "science-paper": {
+  "id": "science-paper",
+  "playbook": "sokinl-kit-science-paper",
+  "name": "Giải thích bài báo khoa học",
+  "aspect": "9:16",
+  "subtitle": "Bóc một bài báo thật: câu hỏi, mẫu, cách đo, rồi 2–4 biểu đồ hiện dần đúng lúc giọng đọc nói tới con số — 3–5 phút",
+  "skillName": "sokinl-kit-science-paper",
+  "kind": "edu",
+  "primaryIntent": "explain",
+  "requiredAssets": [
+    "Một bài báo thật, mở được (DOI hoặc PDF) có 2–4 con số công khai",
+    "Số liệu đã đối chiếu: cỡ mẫu, đơn vị, giới hạn của nghiên cứu"
+  ],
+  "languageDefault": "vi",
+  "styleDefault": "tap-chi-sang",
+  "styles": [
+    {
+      "id": "tap-chi-sang",
+      "name": "Tạp chí sáng",
+      "hint": "nền giấy trắng ngà, lưới mảnh, cột bo nhẹ, nhãn số đặt trên đỉnh cột"
+    },
+    {
+      "id": "lab-toi",
+      "name": "Phòng lab tối",
+      "hint": "nền than chì, cột phát sáng, trục mảnh, chữ mono cho nhãn số"
+    },
+    {
+      "id": "bao-in",
+      "name": "Báo in",
+      "hint": "đen trắng, đường kẻ dày, serif, biểu đồ như bản in offset"
+    }
+  ],
+  "voiceDefault": "Thanh Bình",
+  "voices": [
+    "Thanh Bình",
+    "Minh Anh"
+  ],
+  "inputs": [
+    "Bài báo + DOI (ghi vào data/facts.md, kèm giới hạn nghiên cứu)",
+    "2–4 biểu đồ, mỗi biểu đồ ≤ 8 điểm dữ liệu, một thông điệp duy nhất",
+    "Kịch bản 6 nhịp: hook, bối cảnh, cách làm, kết quả, thay số, chốt + giới hạn"
+  ],
+  "outputLength": "180–300 s",
+  "steps": [
+    {
+      "id": "voice",
+      "label": "Sinh giọng đọc tiếng Việt theo 6 nhịp",
+      "cmd": "node scripts/generate-voiceover.mjs"
+    },
+    {
+      "id": "timeline",
+      "label": "Canh lời đọc vào cảnh + mốc biểu đồ hiện dần",
+      "cmd": "node scripts/build-timeline.mjs"
+    },
+    {
+      "id": "render",
+      "label": "Render 1080×1920 + tự kiểm QC",
+      "cmd": "node scripts/render-and-verify.mjs --out=renders/master-9x16.mp4 --low-memory"
+    }
+  ],
+  "quickActions": [
+    "voice",
+    "timeline",
+    "render"
+  ],
+  "notes": [
+    "Biểu đồ khai trong data/storyboard.json → charts[]: { id, type: bar, title, unit, data:[{label,value}], when:[cảnh, trễ] }.",
+    "Nguyên tắc vẽ: trục trước, cột mọc sau, nhãn số hiện cuối cùng — đúng thứ tự lời đọc nói tới con số.",
+    "Mỗi biểu đồ chỉ một thông điệp; quá 8 điểm dữ liệu là phải tách cảnh.",
+    "Số liệu phải khớp data/facts.md, phải nêu cỡ mẫu và giới hạn; cấm đổi đơn vị hay làm tròn khác bài gốc.",
+    "Chữ số dùng LaTeX qua KaTeX đã có trong assets/vendor; đừng thêm thư viện chart ngoài."
+  ]
+},
 };
 
 export const KIT_LIST = Object.values(KITS);

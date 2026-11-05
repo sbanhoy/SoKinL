@@ -1,0 +1,99 @@
+{
+  "meta": {
+    "topic": "Giấc ngủ giúp nhớ bài thế nào",
+    "source": "Walker et al. 2002, DOI 10.1016/S0896-6273(02)00746-8",
+    "rule": "mỗi biểu đồ một thông điệp; trục trước, cột sau, nhãn số cuối",
+    "note": "Mẫu cho kit science-paper: 3 biểu đồ SVG hiện dần theo lời đọc"
+  },
+  "charts": [
+    {
+      "id": "night-sleep",
+      "type": "bar",
+      "title": "Cải thiện kỹ năng gõ phím sau 12 giờ",
+      "unit": "%",
+      "data": [
+        { "label": "Ngủ đủ", "value": 18.9 },
+        { "label": "Thức", "value": 1.4 }
+      ],
+      "when": [0, 0.4]
+    },
+    {
+      "id": "nap",
+      "type": "bar",
+      "title": "Cải thiện sau giấc trưa 60–90 phút",
+      "unit": "%",
+      "data": [
+        { "label": "Có trưa", "value": 16 },
+        { "label": "Không trưa", "value": 0 }
+      ],
+      "when": [2, 0.3]
+    },
+    {
+      "id": "words-recalled",
+      "type": "bar",
+      "title": "Số từ nhớ lại sau giấc ngủ",
+      "unit": "từ",
+      "data": [
+        { "label": "Ngủ đủ", "value": 4.7 },
+        { "label": "Thiếu ngủ", "value": 2.8 }
+      ],
+      "when": [1, 0.2]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "type": "mf-hook",
+      "layout": "hook",
+      "kicker": "MỘT BÀI BÁO, MỘT CON SỐ",
+      "title": "GIẤC NGỦ GIÚP NHỚ BÀI THẾ NÀO",
+      "note": "Không cần nhớ mọi chi tiết. Chỉ cần hiểu con số."
+    },
+    {
+      "id": "s02-formula",
+      "type": "mf-formula",
+      "layout": "formula",
+      "kicker": "BỐI CẢNH",
+      "title": "NGỦ GIÚP NHỚ, NHƯNG ĐO RÕ CHƯA?",
+      "note": ""
+    },
+    {
+      "id": "s03-boc",
+      "type": "mf-break",
+      "layout": "break",
+      "kicker": "CÁCH LÀM",
+      "title": "MẪU, NHIỆM VỤ, THEO DÕI",
+      "note": ""
+    },
+    {
+      "id": "s04-hinh",
+      "type": "mf-picture",
+      "layout": "picture",
+      "kicker": "KẾT QUẢ",
+      "title": "BIỂU ĐỒ HIỆN DẦN THEO LỜI ĐỌC",
+      "note": "Mỗi biểu đồ một thông điệp."
+    },
+    {
+      "id": "s05-so",
+      "type": "mf-numbers",
+      "layout": "numbers",
+      "kicker": "THAY SỐ",
+      "title": "CON SỐ CỤ THỂ",
+      "note": ""
+    },
+    {
+      "id": "s06-chot",
+      "type": "mf-close",
+      "layout": "close",
+      "kicker": "CHỐT",
+      "title": "NGỦ LÀ MỘT PHẦN CỦA HỌC",
+      "note": "Giới hạn: chỉ motor skill, không phải mọi loại trí nhớ.",
+      "cta": "ĐỌC BÀI GỐC QUA DOI"
+    }
+  ],
+  "numbers": [
+    { "latex": "n = 18", "when": [0, 0.3] },
+    { "latex": "18{,}9\\% \\text{ vs } 1{,}4\\%", "when": [0, 0.6] },
+    { "latex": "4{,}7 \\pm 4 \\text{ từ}", "when": [1, 0.3] }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "title": "Science paper — giải thích bài báo khoa học",
+  "defaultLanguage": "vi",
+  "voiceProfile": "math-formula",
+  "voices": {
+    "vi": {
+      "engine": "vieneu",
+      "voice": "Thanh Bình",
+      "tempo": 0.95
+    }
+  },
+  "sceneTypes": ["mf-hook", "mf-formula", "mf-break", "mf-picture", "mf-numbers", "mf-close"],
+  "fonts": [
+    { "family": "Be Vietnam Pro", "weights": [400, 600, 700, 800] },
+    { "family": "Baloo 2", "weights": [700, 800] }
+  ],
+  "review": {
+    "required": false,
+    "brandBlocklist": [],
+    "risks": [],
+    "checklist": [
+      "Công thức phải là vectơ (KaTeX), không phải ảnh chụp.",
+      "Mỗi ký hiệu được bóc phải có tên và một ví dụ số.",
+      "Hình vẽ dựng từ cùng tham số với công thức, không vẽ ước lượng."
+    ]
+  },
+  "base": "hyperframes-math-formula",
+  "skill_name": "sokinl-kit-math-formula",
+  "aspect": "portrait-9x16",
+  "defaultStyle": "bang-den-ky-hieu",
+  "styles": {
+    "bang-den-ky-hieu": {
+      "title": "Bảng đen ký hiệu",
+      "for": "một công thức, một chứng minh ngắn, hình học mọc quanh ký hiệu",
+      "music": "ambient tối giản, gần như im"
+    }
+  },
+  "brand": {
+    "name": "SoKinL AI",
+    "colors": { "primary": "#5ee3c2", "secondary": "#0b0d10", "accent": "#ffd166" }
+  },
+  "transitionTypes": ["cut", "fade"]
+}

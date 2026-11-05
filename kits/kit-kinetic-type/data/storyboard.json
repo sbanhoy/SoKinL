@@ -1,0 +1,15 @@
+{
+  "meta": { "bpm": 96, "style": "neon-signal", "note": "Mẫu kit kinetic-type: 5 cảnh kể chuyện, chữ là nhân vật chính, không voice, cắt trên mốc bar (2,5s)." },
+  "scenes": [
+    { "id": "kt-hook", "type": "kt-hook", "at": 0, "dur": 5, "kicker": "01 / 05",
+      "word": "MUA RẺ" },
+    { "id": "kt-quote", "type": "kt-quote", "at": 5, "dur": 2.5, "kicker": "02 / 05",
+      "lines": ["Không hỏng ngay", "hỏng đúng lúc"] },
+    { "id": "kt-number", "type": "kt-number", "at": 7.5, "dur": 2.5, "kicker": "03 / 05",
+      "numbers": [ { "value": 2, "suffix": " LẦN", "label": "tiền cho một món" } ] },
+    { "id": "kt-payoff", "type": "kt-payoff", "at": 10, "dur": 2.5, "kicker": "04 / 05",
+      "text": "Rẻ là một cái giá" },
+    { "id": "kt-outro", "type": "kt-outro", "at": 12.5, "dur": 2.5, "kicker": "SoKinL AI",
+      "word": "SoKinL AI", "credit": "nhạc: SoKinL AI synth bed 96 BPM (CC0)" }
+  ]
+}

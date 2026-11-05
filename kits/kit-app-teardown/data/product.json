@@ -1,0 +1,32 @@
+{
+  "name": "SoKinL NeuralCore X1",
+  "shortName": "NeuralCore X1",
+  "category": "Mô-đun xử lý AI flagship",
+  "price": "24.990.000 ₫",
+  "tagline": "Sức mạnh điện toán biên thế hệ mới.",
+  "style": "lab-steel",
+  "packshot": "assets/packshot/device-core.png",
+  "specs": [
+    { "label": "Tiến trình", "value": "4nm", "unit": "FinFET" },
+    { "label": "Hiệu năng NPU", "value": "850", "unit": "TOPS", "hero": true },
+    { "label": "Băng thông", "value": "1.2", "unit": "TB/s" },
+    { "label": "Tản nhiệt", "value": "Buồng hơi", "unit": "kép" }
+  ],
+  "layers": [
+    { "id": "shield", "index": "01", "label": "Giáp bảo vệ EMI Graphene", "short": "EMI shield", "z": 480, "w": 520 },
+    { "id": "cooling", "index": "02", "label": "Buồng hơi tản nhiệt đồng kép", "short": "Vapor chamber", "z": 360, "w": 580 },
+    { "id": "chipset", "index": "03", "label": "Vi xử lý NeuralCore X1 SoC", "short": "SoC", "z": 240, "w": 640 },
+    { "id": "pcb", "index": "04", "label": "Bo mạch chủ HDI 12 lớp", "short": "HDI 12L", "z": 120, "w": 700 },
+    { "id": "casing", "index": "05", "label": "Vỏ đáy nhôm nguyên khối CNC", "short": "CNC shell", "z": 0, "w": 760 }
+  ],
+  "details": [
+    { "title": "Cổng kết nối", "desc": "PCIe 5.0 x16 mạ vàng", "zoom": 2.4, "x": -120, "y": 90 },
+    { "title": "Vật liệu", "desc": "Nhôm anodized hàng không", "zoom": 2.0, "x": 140, "y": -80 }
+  ],
+  "outro": {
+    "brand": "SoKinL AI",
+    "badge": "HARDWARE TEARDOWN LAB",
+    "tagline": "Bóc máy. Đo đạc. Hiểu tới lớp cuối.",
+    "url": "sokinl.ai"
+  }
+}

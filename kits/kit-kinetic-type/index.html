@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <title>Kinetic type — chữ động theo nhạc</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="kinetic-type.css">
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920" data-style="neon-signal">
+      <div id="kt-bg"></div>
+      <div id="kt-grid"></div>
+      <div id="kt-sweep"></div>
+      <div id="kt-rule"></div>
+      <div id="kt-stage"></div>
+      <div id="kt-grain"></div>
+      <div id="kt-vignette"></div>
+      <div id="kt-flash"></div>
+      <div id="kt-fade"></div>
+      <audio id="mix" src="assets/audio/mix.m4a" data-start="0" data-duration="15" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>/*TIMING:BEGIN*/window.TIMING={"duration":15,"fps":30,"language":"vi","aspect":{"width":1080,"height":1920,"safe":{"top":360,"right":180,"bottom":300,"left":80},"captions":{"maxWords":5,"maxChars":30,"bottom":300,"width":820,"fontSize":52}},"beat0":0,"beatLen":0.625,"kick":[],"drops":[16],"outroBeat":20,"scenes":{"kt-hook":{"start":0,"end":5,"lines":[]},"kt-quote":{"start":5,"end":7.5,"lines":[]},"kt-number":{"start":7.5,"end":10,"lines":[]},"kt-payoff":{"start":10,"end":12.5,"lines":[]},"kt-outro":{"start":12.5,"end":15,"lines":[]}},"captions":[],"sfx":[],"env":[]};/*TIMING:END*/</script>
+    <script>/*BRAND:BEGIN*/window.BRAND={"name":"SoKinL AI","slug":"kinetic-type","signature":"SoKinL AI","signatureAt":1,"tagline":"Chữ là nhân vật chính.","hudLabel":"SOKINL AI","outroLine":"Tự động hoá sản xuất video ngắn.","url":"sokinl.ai","logo":"assets/brand/logo-dark-bg.png","logoOnLight":"assets/brand/logo-light-bg.png","logoMark":"assets/brand/logo-mark.png","colors":{"primary":"#00ffcc","secondary":"#09090b","accent":"#ff007f"}};/*BRAND:END*/</script>
+    <script>/*STORYBOARD:BEGIN*/window.STORYBOARD={"meta":{"bpm":96,"style":"neon-signal","note":"Mẫu kit kinetic-type: 5 cảnh kể chuyện, chữ là nhân vật chính, không voice, cắt trên mốc bar (2,5s)."},"scenes":[{"id":"kt-hook","type":"kt-hook","at":0,"dur":5,"kicker":"01 / 05","word":"MUA RẺ"},{"id":"kt-quote","type":"kt-quote","at":5,"dur":2.5,"kicker":"02 / 05","lines":["Không hỏng ngay","hỏng đúng lúc"]},{"id":"kt-number","type":"kt-number","at":7.5,"dur":2.5,"kicker":"03 / 05","numbers":[{"value":2,"suffix":" LẦN","label":"tiền cho một món"}]},{"id":"kt-payoff","type":"kt-payoff","at":10,"dur":2.5,"kicker":"04 / 05","text":"Rẻ là một cái giá"},{"id":"kt-outro","type":"kt-outro","at":12.5,"dur":2.5,"kicker":"SoKinL AI","word":"SoKinL AI","credit":"nhạc: SoKinL AI synth bed 96 BPM (CC0)"}]};/*STORYBOARD:END*/</script>
+    <script src="scenes/kinetic-type-scenes.js"></script>
+    <script>
+      const tl = window.KineticTypeScenes.build(window.TIMING, window.STORYBOARD, window.BRAND);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

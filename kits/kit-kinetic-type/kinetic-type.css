@@ -1,0 +1,198 @@
+/* kit-kinetic-type — chữ là nhân vật chính. 3 style đổi bằng #root[data-style], không nhân ba code path.
+   Mọi chuyển động do scenes/kinetic-type-scenes.js điều khiển; CSS ở đây chỉ dựng hình.
+   Safe box 9:16: y 360–1620, x 80–900 (data/aspect.json). */
+
+:root {
+  --bg: #09090b;
+  --ink: #f4f4f5;
+  --surface: #18181b;
+  --accent: #00ffcc;
+  --accent2: #ff007f;
+  --mute: #a1a1aa;
+  --display: "Be Vietnam Pro", sans-serif;
+  --mono: "JetBrains Mono", monospace;
+  --track: -0.045em;
+  --weight: 800;
+  --glow: 0 0 42px rgba(0, 255, 204, 0.45);
+}
+
+/* ---------- style 1: neon signal ---------- */
+#root[data-style="neon-signal"] {
+  --bg: #09090b; --ink: #f4f4f5; --surface: #18181b;
+  --accent: #00ffcc; --accent2: #ff007f; --mute: #a1a1aa;
+  --track: -0.05em; --weight: 800;
+  --glow: 0 0 42px rgba(0, 255, 204, 0.5);
+}
+
+/* ---------- style 2: ink editorial ---------- */
+#root[data-style="ink-editorial"] {
+  --bg: #f7f4ed; --ink: #18181b; --surface: #ebe7dc;
+  --accent: #ea580c; --accent2: #f59e0b; --mute: #71717a;
+  --track: -0.03em; --weight: 700;
+  --glow: none;
+}
+
+/* ---------- style 3: kinetic brutal ---------- */
+#root[data-style="kinetic-brutal"] {
+  --bg: #000000; --ink: #ffffff; --surface: #27272a;
+  --accent: #ff3b30; --accent2: #ffcc00; --mute: #8e8e93;
+  --track: -0.06em; --weight: 800;
+  --glow: none;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); }
+
+#root {
+  position: relative; width: 1080px; height: 1920px; overflow: hidden;
+  background: var(--bg); color: var(--ink);
+  font-family: var(--display); font-weight: var(--weight);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- nền chung ---------- */
+#kt-bg { position: absolute; inset: 0; z-index: 0; }
+#root[data-style="neon-signal"] #kt-bg {
+  background:
+    radial-gradient(circle at 50% 38%, #14202a 0%, #09090b 58%, #040405 100%),
+    linear-gradient(180deg, rgba(0, 255, 204, 0.04), transparent 45%);
+}
+#root[data-style="ink-editorial"] #kt-bg {
+  background:
+    radial-gradient(circle at 50% 40%, #fbf8f1 0%, #f2ede2 62%, #e7e0d1 100%);
+}
+#root[data-style="kinetic-brutal"] #kt-bg {
+  background: linear-gradient(180deg, #000 0%, #050505 70%, #000 100%);
+}
+
+#kt-grid { position: absolute; inset: -40px; z-index: 1; opacity: 0.16; }
+#kt-grid i { position: absolute; background: var(--ink); }
+#kt-grid i.v { width: 1px; height: 100%; }
+#kt-grid i.h { height: 1px; width: 100%; }
+#root[data-style="ink-editorial"] #kt-grid { opacity: 0.1; }
+#root[data-style="kinetic-brutal"] #kt-grid { opacity: 0.08; }
+
+/* quầng sáng chạy dọc: giữ khung không đứng yên tuyệt đối suốt 15s */
+#kt-sweep {
+  position: absolute; left: -200px; top: 0; width: 1480px; height: 320px; z-index: 2;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--accent) 16%, transparent), transparent);
+  filter: blur(18px);
+}
+
+#kt-grain {
+  position: absolute; inset: 0; z-index: 60; pointer-events: none; opacity: 0.05;
+  background-image: repeating-conic-gradient(from 0deg, var(--ink) 0deg 0.6deg, transparent 0.6deg 1.4deg);
+  mix-blend-mode: overlay;
+}
+
+/* dải màu nhấn chạy ngang đáy khung */
+#kt-rule {
+  position: absolute; left: 80px; right: 180px; bottom: 300px; height: 6px; z-index: 20;
+  background: var(--accent); transform-origin: 0 50%;
+}
+#root[data-style="ink-editorial"] #kt-rule { background: var(--ink); height: 4px; }
+
+#kt-stage { position: absolute; inset: 0; z-index: 10; }
+.scene { position: absolute; inset: 0; isolation: isolate; }
+
+/* ---------- khối chung ---------- */
+.kt-kicker {
+  position: absolute; left: 80px; top: 396px;
+  font-family: var(--mono); font-weight: 700; font-size: 26px; letter-spacing: 0.32em;
+  color: var(--mute); text-transform: uppercase;
+}
+.kt-credit {
+  position: absolute; left: 80px; bottom: 250px;
+  font-family: var(--mono); font-weight: 500; font-size: 22px; letter-spacing: 0.14em;
+  color: var(--mute);
+}
+
+/* chữ chính: mỗi dòng một khối, cắt bằng mask để chữ "trồi lên" */
+.kt-mask { position: absolute; left: 80px; right: 180px; overflow: hidden; z-index: 1; }
+.kt-line {
+  display: block; font-size: 168px; line-height: 0.92; letter-spacing: var(--track);
+  text-transform: uppercase; color: var(--ink); white-space: pre-line;
+}
+#root[data-style="neon-signal"] .kt-line { text-shadow: var(--glow); }
+#root[data-style="ink-editorial"] .kt-line { text-transform: none; font-size: 140px; line-height: 1.02; }
+#root[data-style="kinetic-brutal"] .kt-line { font-size: 186px; line-height: 0.86; }
+
+.kt-line.small { font-size: 118px; }
+.kt-line.xl { font-size: 226px; letter-spacing: -0.055em; }
+.kt-line.mono { font-family: var(--mono); font-size: 108px; letter-spacing: -0.02em; text-transform: none; }
+
+/* khối màu nhấn */
+.kt-block { position: absolute; background: var(--accent); z-index: 0; }
+#root[data-style="ink-editorial"] .kt-block { background: color-mix(in srgb, var(--accent) 26%, transparent); }
+#root[data-style="kinetic-brutal"] .kt-block { background: var(--accent); }
+
+/* gạch chân marker (style biên tập) */
+.kt-underline { position: absolute; height: 18px; background: var(--accent); transform-origin: 0 50%; opacity: 0.55; }
+#root[data-style="neon-signal"] .kt-underline { background: var(--accent2); height: 6px; box-shadow: 0 0 24px var(--accent2); }
+#root[data-style="kinetic-brutal"] .kt-underline { background: var(--accent2); height: 22px; opacity: 0.9; }
+
+/* ---------- hook ---------- */
+#sc-kt-hook .kt-mask { top: 700px; }
+#sc-kt-hook .kt-ghost {
+  position: absolute; left: 80px; top: 640px; font-size: 168px; line-height: 0.92;
+  letter-spacing: var(--track); text-transform: uppercase;
+  /* fill mờ nhưng vẫn có màu thật: chữ viền trong suốt hoàn toàn bị check coi là chữ không vẽ */
+  color: color-mix(in srgb, var(--ink) 12%, transparent);
+  -webkit-text-fill-color: color-mix(in srgb, var(--ink) 12%, transparent);
+  -webkit-text-stroke: 2px color-mix(in srgb, var(--accent) 45%, transparent);
+  white-space: pre-line;
+}
+#root[data-style="ink-editorial"] #sc-kt-hook .kt-ghost { display: none; }
+
+/* ---------- quote ---------- */
+#sc-kt-quote .kt-mask { top: 720px; }
+#sc-kt-quote .kt-line { font-size: 128px; line-height: 1.04; }
+#root[data-style="ink-editorial"] #sc-kt-quote .kt-line { font-size: 118px; }
+#sc-kt-quote .kt-quote-mark {
+  position: absolute; left: 62px; top: 560px; font-size: 260px; line-height: 1;
+  color: color-mix(in srgb, var(--accent) 40%, transparent); font-family: var(--mono);
+}
+
+/* ---------- number ---------- */
+#sc-kt-number .kt-numwrap { position: absolute; left: 80px; right: 180px; top: 660px; }
+#sc-kt-number .kt-numline { display: flex; align-items: baseline; gap: 22px; min-height: 380px; padding-bottom: 26px; }
+#sc-kt-number .kt-number {
+  font-size: 330px; line-height: 0.94; letter-spacing: -0.05em; color: var(--ink);
+  display: block;
+}
+#sc-kt-number .kt-numsuffix {
+  font-size: 96px; line-height: 1; letter-spacing: -0.01em; color: var(--accent);
+  text-transform: uppercase; align-self: flex-end; padding-bottom: 26px;
+}
+#root[data-style="ink-editorial"] #sc-kt-number .kt-number { color: var(--accent); }
+#sc-kt-number .kt-numlabel {
+  display: block; margin-top: 12px;
+  font-family: var(--mono); font-weight: 500; font-size: 54px; letter-spacing: 0.02em;
+  color: var(--mute); text-transform: none;
+}
+
+/* ---------- payoff ---------- */
+#sc-kt-payoff .kt-mask { top: 760px; }
+#sc-kt-payoff .kt-line { font-size: 132px; line-height: 1.06; }
+#root[data-style="kinetic-brutal"] #sc-kt-payoff .kt-line { text-transform: uppercase; }
+
+/* ---------- outro ---------- */
+#sc-kt-outro .kt-outro-wrap { position: absolute; left: 80px; right: 180px; top: 820px; }
+#sc-kt-outro .kt-logo { width: 132px; height: auto; display: block; margin-bottom: 36px; }
+#sc-kt-outro .kt-sign {
+  font-size: 132px; line-height: 1; letter-spacing: -0.03em; text-transform: none;
+  color: var(--ink);
+}
+#root[data-style="neon-signal"] #sc-kt-outro .kt-sign { text-shadow: var(--glow); }
+
+#kt-flash { position: absolute; inset: 0; background: var(--ink); opacity: 0; z-index: 55; }
+
+/* vignette giữ khung có chiều sâu; fade đen cuối video */
+#kt-vignette {
+  position: absolute; inset: 0; z-index: 50; pointer-events: none; opacity: 0.6;
+  background: radial-gradient(ellipse at 50% 46%, transparent 42%, rgba(0, 0, 0, 0.55) 100%);
+}
+#root[data-style="ink-editorial"] #kt-vignette {
+  background: radial-gradient(ellipse at 50% 46%, transparent 48%, rgba(90, 78, 58, 0.28) 100%);
+}
+#kt-fade { position: absolute; inset: 0; background: #000; opacity: 0; z-index: 70; }

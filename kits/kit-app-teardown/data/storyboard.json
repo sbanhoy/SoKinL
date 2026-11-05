@@ -1,0 +1,73 @@
+{
+  "meta": {
+    "bpm": 96,
+    "style": "lab-steel",
+    "device": "SoKinL NeuralCore X1",
+    "note": "Mẫu kit app-teardown: 5 cảnh bóc máy 15s, music-only, cắt cảnh 2,5 / 6,5 / 9,5 / 12 trên lưới 96 BPM."
+  },
+  "scenes": [
+    {
+      "id": "at-hero",
+      "type": "at-hero",
+      "at": 0,
+      "dur": 2.5,
+      "kicker": "01 / 05 — TEARDOWN",
+      "name": "NeuralCore X1",
+      "category": "Mô-đun xử lý AI flagship",
+      "price": "24.990.000 ₫",
+      "shot": "assets/packshot/device-core.png",
+      "shotBox": { "w": 860, "top": 520 }
+    },
+    {
+      "id": "at-exploded",
+      "type": "at-exploded",
+      "at": 2.5,
+      "dur": 4.0,
+      "kicker": "02 / 05 — EXPLODED VIEW",
+      "layers": [
+        { "index": "01", "label": "Giáp bảo vệ EMI Graphene", "short": "EMI shield", "z": 480, "w": 520, "kind": "shield" },
+        { "index": "02", "label": "Buồng hơi tản nhiệt đồng kép", "short": "Vapor chamber", "z": 360, "w": 580, "kind": "cooling" },
+        { "index": "03", "label": "Vi xử lý NeuralCore X1 SoC", "short": "SoC", "z": 240, "w": 640, "kind": "chip" },
+        { "index": "04", "label": "Bo mạch chủ HDI 12 lớp", "short": "HDI 12L", "z": 120, "w": 700, "kind": "pcb" },
+        { "index": "05", "label": "Vỏ đáy nhôm nguyên khối CNC", "short": "CNC shell", "z": 0, "w": 760, "kind": "casing", "shot": "assets/packshot/device-core.png" }
+      ]
+    },
+    {
+      "id": "at-hud",
+      "type": "at-hud",
+      "at": 6.5,
+      "dur": 3.0,
+      "kicker": "03 / 05 — TELEMETRY",
+      "readout": "LOCK-ON / CORE",
+      "specs": [
+        { "label": "Tiến trình", "value": "4nm", "unit": "FinFET" },
+        { "label": "Hiệu năng NPU", "value": "850", "unit": "TOPS", "hero": true },
+        { "label": "Băng thông", "value": "1.2", "unit": "TB/s" },
+        { "label": "Tản nhiệt", "value": "Buồng hơi", "unit": "kép" }
+      ]
+    },
+    {
+      "id": "at-detail",
+      "type": "at-detail",
+      "at": 9.5,
+      "dur": 2.5,
+      "kicker": "04 / 05 — MACRO",
+      "shot": "assets/packshot/device-core.png",
+      "cuts": [
+        { "title": "Cổng kết nối", "desc": "PCIe 5.0 x16 mạ vàng", "zoom": 2.4, "x": -120, "y": 90 },
+        { "title": "Vật liệu", "desc": "Nhôm anodized hàng không", "zoom": 2.0, "x": 140, "y": -80 }
+      ]
+    },
+    {
+      "id": "at-outro",
+      "type": "at-outro",
+      "at": 12.0,
+      "dur": 3.0,
+      "kicker": "SoKinL AI",
+      "badge": "HARDWARE TEARDOWN LAB",
+      "tagline": "Bóc máy. Đo đạc. Hiểu tới lớp cuối.",
+      "url": "sokinl.ai",
+      "credit": "nhạc: SoKinL AI synth bed 96 BPM (CC0)"
+    }
+  ]
+}

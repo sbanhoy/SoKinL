@@ -1,0 +1,259 @@
+/* kit-app-teardown — bóc máy phần cứng 9:16, music-only.
+   3 style đổi bằng #root[data-style], không nhân ba code path. Mọi chuyển động do
+   scenes/app-teardown-scenes.js điều khiển; CSS chỉ dựng hình. Camera Z-axis bằng CSS 3D thuần.
+   Safe box: x 80–900, y 360–1620 (data/aspect.json). */
+
+:root {
+  --bg: #0e1318;
+  --ink: #f1f5f9;
+  --surface: #182028;
+  --accent: #38bdf8;
+  --accent2: #a78bfa;
+  --mute: #94a3b8;
+  --line: #2d3b4b;
+  --display: "Be Vietnam Pro", sans-serif;
+  --mono: "JetBrains Mono", monospace;
+  --radius: 4px;
+  --glow: 0 0 44px rgba(56, 189, 248, 0.32);
+  --plate-shadow: 0 40px 90px rgba(0, 0, 0, 0.6), 0 2px 0 rgba(255, 255, 255, 0.06) inset;
+  --track: -0.02em;
+  --weight: 700;
+}
+
+/* ---------- style 1: lab steel ---------- */
+#root[data-style="lab-steel"] {
+  --bg: #0e1318; --ink: #f1f5f9; --surface: #182028;
+  --accent: #38bdf8; --accent2: #a78bfa; --mute: #94a3b8; --line: #2d3b4b;
+  --radius: 4px; --track: -0.02em; --weight: 700;
+  --glow: 0 0 44px rgba(56, 189, 248, 0.32);
+  --plate-shadow: 0 40px 90px rgba(0, 0, 0, 0.62), 0 2px 0 rgba(255, 255, 255, 0.06) inset;
+}
+
+/* ---------- style 2: studio warm ---------- */
+#root[data-style="studio-warm"] {
+  --bg: #f6f3ed; --ink: #1c1917; --surface: #ffffff;
+  --accent: #ea580c; --accent2: #b45309; --mute: #78716c; --line: #d5cdc1;
+  --radius: 22px; --track: -0.028em; --weight: 600;
+  --glow: 0 24px 60px rgba(41, 37, 36, 0.18);
+  --plate-shadow: 0 46px 90px rgba(41, 37, 36, 0.2), 0 2px 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+/* ---------- style 3: neon teardown ---------- */
+#root[data-style="neon-teardown"] {
+  --bg: #09090d; --ink: #f8fafc; --surface: #12121a;
+  --accent: #00f5d4; --accent2: #f72585; --mute: #a5b4fc; --line: #312e52;
+  --radius: 0px; --track: -0.035em; --weight: 800;
+  --glow: 0 0 40px rgba(0, 245, 212, 0.55);
+  --plate-shadow: 0 0 60px rgba(247, 37, 133, 0.22), 0 0 0 1px rgba(0, 245, 212, 0.24) inset;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); }
+
+#root {
+  position: relative; width: 1080px; height: 1920px; overflow: hidden;
+  background: var(--bg); color: var(--ink);
+  font-family: var(--display); font-weight: var(--weight);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- nền ---------- */
+#at-bg { position: absolute; inset: 0; z-index: 0; }
+#root[data-style="lab-steel"] #at-bg {
+  background:
+    radial-gradient(circle at 50% 34%, #1a2733 0%, #0e1318 54%, #060a0d 100%),
+    linear-gradient(180deg, rgba(56, 189, 248, 0.05), transparent 40%);
+}
+#root[data-style="studio-warm"] #at-bg {
+  background: radial-gradient(circle at 50% 36%, #fffdf8 0%, #f4efe5 58%, #e8e0d2 100%);
+}
+#root[data-style="neon-teardown"] #at-bg {
+  background:
+    radial-gradient(circle at 50% 34%, #14122a 0%, #09090d 56%, #040407 100%),
+    linear-gradient(180deg, rgba(0, 245, 212, 0.06), transparent 42%);
+}
+
+/* lưới tọa độ micromet (lab) / sọc scan (neon) / sạch (warm) */
+#at-grid { position: absolute; inset: -60px; z-index: 1; opacity: 0.5; }
+#at-grid i { position: absolute; background: var(--line); }
+#at-grid i.v { width: 1px; height: 100%; }
+#at-grid i.h { height: 1px; width: 100%; }
+#root[data-style="neon-teardown"] #at-grid { opacity: 0.42; }
+#root[data-style="neon-teardown"] #at-grid i.v { background: color-mix(in srgb, var(--accent2) 45%, #09090d); }
+#root[data-style="studio-warm"] #at-grid { opacity: 0.28; }
+
+/* quầng sáng quét dọc, giữ khung không đứng yên suốt 15s */
+#at-scan {
+  position: absolute; left: -160px; top: 0; width: 1400px; height: 260px; z-index: 2;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0), color-mix(in srgb, var(--accent) 18%, transparent), rgba(0, 0, 0, 0));
+  filter: blur(16px);
+}
+#root[data-style="studio-warm"] #at-scan { opacity: 0.35; }
+
+#at-grain {
+  position: absolute; inset: 0; z-index: 6; pointer-events: none; opacity: 0.05;
+  background-image: repeating-conic-gradient(from 0deg, var(--ink) 0deg 0.6deg, transparent 0.6deg 1.4deg);
+  mix-blend-mode: overlay;
+}
+#root[data-style="studio-warm"] #at-grain { opacity: 0.03; }
+
+#at-stage { position: absolute; inset: 0; z-index: 10; }
+.scene { position: absolute; inset: 0; isolation: isolate; }
+
+/* ---------- khối chung ---------- */
+.at-kicker {
+  position: absolute; left: 80px; top: 392px;
+  font-family: var(--mono); font-weight: 700; font-size: 26px; letter-spacing: 0.3em;
+  color: var(--mute); text-transform: uppercase;
+}
+.at-readout {
+  position: absolute; right: 180px; top: 392px;
+  font-family: var(--mono); font-weight: 700; font-size: 24px; letter-spacing: 0.22em;
+  color: var(--accent);
+}
+.at-credit {
+  position: absolute; left: 80px; bottom: 244px;
+  font-family: var(--mono); font-weight: 500; font-size: 22px; letter-spacing: 0.12em;
+  color: var(--mute);
+}
+
+/* ---------- 1. hero ---------- */
+.at-plate { position: absolute; left: 130px; top: 452px; width: 820px; height: 820px; }
+.at-plate .at-shot { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 30px 70px rgba(0, 0, 0, 0.55)); }
+#root[data-style="studio-warm"] .at-plate .at-shot { filter: drop-shadow(0 32px 56px rgba(41, 37, 36, 0.28)); }
+#root[data-style="neon-teardown"] .at-plate .at-shot { filter: drop-shadow(0 0 34px rgba(0, 245, 212, 0.45)); }
+
+/* vệt sheen quét qua vỏ kim loại — luật Q4: đúng 1 lần cho chủ thể chính */
+.at-sheen {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background-image: linear-gradient(104deg, rgba(0, 0, 0, 0) 42%, rgba(255, 255, 255, 0.62) 50%, rgba(0, 0, 0, 0) 58%);
+  background-size: 320% 100%; background-position: 100% 0;
+  mix-blend-mode: screen; opacity: 0.85;
+}
+#root[data-style="kinetic-brutal"] .at-sheen { opacity: 0.5; }
+
+.at-name-mask { position: absolute; left: 80px; right: 180px; top: 1300px; overflow: hidden; }
+.at-name {
+  display: block; font-size: 118px; line-height: 0.96; letter-spacing: var(--track);
+  text-transform: uppercase; color: var(--ink);
+}
+#root[data-style="studio-warm"] .at-name { text-transform: none; font-size: 108px; font-weight: 600; }
+#root[data-style="neon-teardown"] .at-name { text-shadow: var(--glow); }
+.at-cat {
+  position: absolute; left: 80px; top: 1462px;
+  font-family: var(--mono); font-weight: 500; font-size: 30px; letter-spacing: 0.14em;
+  color: var(--mute); text-transform: uppercase;
+}
+.at-price {
+  position: absolute; left: 80px; top: 1546px;
+  font-family: var(--mono); font-weight: 700; font-size: 30px; letter-spacing: 0.06em;
+  color: var(--accent); border-left: 4px solid var(--accent); padding-left: 18px; line-height: 1.2;
+}
+
+/* ---------- 2. exploded ---------- */
+.at-rig {
+  position: absolute; inset: 0; perspective: 1600px; perspective-origin: 50% 44%;
+  transform-style: preserve-3d;
+}
+.at-tilt { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-style: preserve-3d; }
+.at-layer {
+  position: absolute; left: 50%; top: 780px; transform-style: preserve-3d;
+  background: color-mix(in srgb, var(--surface) 82%, var(--accent) 18%);
+  border: 1px solid color-mix(in srgb, var(--accent) 48%, var(--line));
+  border-radius: var(--radius);
+  box-shadow: var(--plate-shadow), 0 -2px 0 color-mix(in srgb, var(--accent) 62%, transparent) inset;
+  overflow: hidden;
+}
+.at-layer::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--accent) 22%, transparent) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--accent) 16%, transparent) 0 1px, transparent 1px 26px);
+  opacity: 0.5;
+}
+#root[data-style="studio-warm"] .at-layer::after { opacity: 0.22; }
+#root[data-style="studio-warm"] .at-layer { background: var(--surface); border-color: color-mix(in srgb, var(--accent2) 40%, var(--line)); }
+#root[data-style="neon-teardown"] .at-layer::after {
+  background-image:
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--accent2) 34%, transparent) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--accent) 26%, transparent) 0 1px, transparent 1px 22px);
+  opacity: 0.62;
+}
+.at-layer .at-layer-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.at-layer .at-layer-tag {
+  position: absolute; left: 14px; top: 12px; z-index: 2;
+  font-family: var(--mono); font-weight: 700; font-size: 20px; letter-spacing: 0.24em;
+  color: var(--accent); text-transform: uppercase;
+}
+#root[data-style="studio-warm"] .at-layer .at-layer-tag { color: var(--accent2); }
+
+/* nhãn callout 2D nằm ngoài khối 3D cho dễ đọc */
+.at-calls { position: absolute; left: 80px; top: 1140px; width: 820px; }
+.at-call { display: flex; align-items: baseline; gap: 18px; padding: 10px 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
+.at-call i { font-family: var(--mono); font-weight: 700; font-size: 22px; letter-spacing: 0.16em; color: var(--accent); font-style: normal; }
+.at-call span { font-size: 32px; line-height: 1.16; letter-spacing: -0.01em; color: var(--ink); }
+.at-call b { margin-left: auto; font-family: var(--mono); font-weight: 500; font-size: 20px; letter-spacing: 0.18em; color: var(--mute); text-transform: uppercase; }
+
+/* ---------- 3. hud ---------- */
+.at-hud-shot { position: absolute; left: 250px; top: 470px; width: 580px; height: 580px; object-fit: contain; opacity: 0.9; }
+.at-frame { position: absolute; left: 196px; top: 430px; width: 688px; height: 660px; }
+.at-corner { position: absolute; width: 96px; height: 96px; border: 3px solid var(--accent); }
+.at-corner.tl { left: 0; top: 0; border-right: 0; border-bottom: 0; }
+.at-corner.tr { right: 0; top: 0; border-left: 0; border-bottom: 0; }
+.at-corner.bl { left: 0; bottom: 0; border-right: 0; border-top: 0; }
+.at-corner.br { right: 0; bottom: 0; border-left: 0; border-top: 0; }
+#root[data-style="neon-teardown"] .at-corner { border-color: var(--accent2); box-shadow: 0 0 22px rgba(247, 37, 133, 0.5); }
+#root[data-style="studio-warm"] .at-corner { border-color: var(--accent2); border-width: 2px; }
+
+.at-cross { position: absolute; background: var(--accent); opacity: 0.85; }
+.at-cross.h { left: 40px; right: 40px; top: 50%; height: 2px; }
+.at-cross.v { top: 40px; bottom: 40px; left: 50%; width: 2px; }
+#root[data-style="neon-teardown"] .at-cross { background: var(--accent2); }
+
+.at-specs { position: absolute; left: 80px; right: 180px; top: 1130px; }
+.at-spec { display: flex; align-items: baseline; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.at-spec .lab { font-family: var(--mono); font-weight: 500; font-size: 28px; letter-spacing: 0.16em; color: var(--mute); text-transform: uppercase; }
+.at-spec .val { font-size: 74px; line-height: 1; letter-spacing: -0.03em; color: var(--ink); font-weight: 800; }
+.at-spec .val em { font-family: var(--mono); font-style: normal; font-size: 32px; letter-spacing: 0.08em; color: var(--accent); margin-left: 12px; }
+.at-spec.hero .val { font-size: 96px; color: var(--accent); }
+#root[data-style="neon-teardown"] .at-spec.hero .val { text-shadow: 0 0 36px rgba(0, 245, 212, 0.6); }
+#root[data-style="studio-warm"] .at-spec.hero .val { color: var(--accent2); }
+
+/* ---------- 4. detail ---------- */
+.at-macro { position: absolute; inset: 0; overflow: hidden; }
+.at-macro-shot { position: absolute; left: 50%; top: 430px; margin-left: -450px; width: 900px; height: 860px; object-fit: contain; transform-origin: 50% 50%; }
+.at-laser { position: absolute; left: 0; right: 0; height: 4px; background: var(--accent); box-shadow: 0 0 34px 6px color-mix(in srgb, var(--accent) 55%, transparent); }
+#root[data-style="neon-teardown"] .at-laser { background: var(--accent2); box-shadow: 0 0 34px 6px color-mix(in srgb, var(--accent2) 60%, transparent); }
+.at-meta { position: absolute; left: 80px; top: 640px; }
+.at-meta b { display: block; font-family: var(--mono); font-weight: 500; font-size: 22px; letter-spacing: 0.22em; color: var(--mute); text-transform: uppercase; line-height: 2.1; }
+.at-meta b em { font-style: normal; color: var(--accent); }
+.at-cut-title { position: absolute; left: 80px; top: 1330px; font-size: 82px; line-height: 1.02; letter-spacing: var(--track); text-transform: uppercase; }
+.at-cut-desc { position: absolute; left: 80px; top: 1452px; font-family: var(--mono); font-weight: 500; font-size: 32px; letter-spacing: 0.06em; color: var(--mute); }
+.at-bracket { position: absolute; width: 74px; height: 74px; border: 2px solid var(--accent); }
+.at-bracket.tl { left: 180px; top: 520px; border-right: 0; border-bottom: 0; }
+.at-bracket.br { left: 826px; top: 1120px; border-left: 0; border-top: 0; }
+
+/* ---------- 5. outro ---------- */
+.at-particles { position: absolute; inset: 0; }
+.at-p { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); opacity: 0; }
+#root[data-style="studio-warm"] .at-p { background: var(--accent2); }
+.at-logo { position: absolute; left: 50%; top: 690px; width: 216px; margin-left: -108px; display: block; }
+.at-outro-badge {
+  position: absolute; left: 80px; right: 180px; top: 980px; text-align: center;
+  font-family: var(--mono); font-weight: 700; font-size: 24px; letter-spacing: 0.34em; color: var(--mute); text-transform: uppercase;
+}
+.at-outro-name { position: absolute; left: 80px; right: 180px; top: 1030px; text-align: center; font-size: 108px; line-height: 1; letter-spacing: var(--track); }
+#root[data-style="neon-teardown"] .at-outro-name { text-shadow: var(--glow); }
+.at-outro-tag { position: absolute; left: 80px; right: 180px; top: 1180px; text-align: center; font-family: var(--mono); font-weight: 500; font-size: 30px; letter-spacing: 0.04em; color: var(--mute); }
+.at-outro-url { position: absolute; left: 80px; right: 180px; top: 1290px; text-align: center; font-family: var(--mono); font-weight: 700; font-size: 32px; letter-spacing: 0.18em; color: var(--accent); }
+
+/* ---------- lớp phủ ---------- */
+#at-flash { position: absolute; inset: 0; background: var(--ink); opacity: 0; z-index: 55; }
+#at-vignette {
+  position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: 0.72;
+  background: radial-gradient(ellipse at 50% 44%, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.62) 100%);
+}
+#root[data-style="studio-warm"] #at-vignette {
+  background: radial-gradient(ellipse at 50% 44%, rgba(0, 0, 0, 0) 46%, rgba(103, 90, 72, 0.26) 100%);
+}
+#at-fade { position: absolute; inset: 0; background: #000; opacity: 0; z-index: 70; }

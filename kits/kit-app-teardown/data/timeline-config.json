@@ -1,0 +1,13 @@
+{
+  "duration": 15,
+  "fps": 30,
+  "tempo": 1.0,
+  "voLead": 0.05,
+  "cutAfter": 0.1,
+  "kick": [],
+  "drops": [10],
+  "anchors": {},
+  "outroBed": null,
+  "musicDb": 0,
+  "fadeOut": 1.2
+}

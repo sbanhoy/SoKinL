@@ -1,0 +1,14 @@
+{
+  "name": "SoKinL AI",
+  "slug": "app-teardown",
+  "signature": "SoKinL AI",
+  "signatureAt": 1,
+  "tagline": "Bóc máy. Đo đạc. Hiểu tới lớp cuối.",
+  "hudLabel": "TEARDOWN LAB",
+  "outroLine": "Mổ xẻ phần cứng, không cắt góc.",
+  "url": "sokinl.ai",
+  "logo": "assets/brand/logo-dark-bg.png",
+  "logoOnLight": "assets/brand/logo-light-bg.png",
+  "logoMark": "assets/brand/logo-mark.png",
+  "colors": { "primary": "#38bdf8", "secondary": "#0e1318", "accent": "#f59e0b" }
+}

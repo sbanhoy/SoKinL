@@ -1,0 +1,9 @@
+{
+  "name": "portrait-9x16-universal",
+  "width": 1080,
+  "height": 1920,
+  "safe": { "top": 360, "right": 180, "bottom": 300, "left": 80 },
+  "captions": { "maxWords": 5, "maxChars": 30, "bottom": 300, "width": 820, "fontSize": 52 },
+  "signature": { "right": 200, "bottom": 330 },
+  "notes": "Một safe box dùng chung TikTok + FB Reels: chữ x 80–900, y 360–1620. TikTok che ~190px đáy, FB Reels che ~350px đỉnh, cả hai che ~180px phải."
+}

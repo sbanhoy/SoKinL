@@ -1,0 +1,14 @@
+{
+  "name": "SoKinL AI",
+  "slug": "kinetic-type",
+  "signature": "SoKinL AI",
+  "signatureAt": 1,
+  "tagline": "Chữ là nhân vật chính.",
+  "hudLabel": "SOKINL AI",
+  "outroLine": "Tự động hoá sản xuất video ngắn.",
+  "url": "sokinl.ai",
+  "logo": "assets/brand/logo-dark-bg.png",
+  "logoOnLight": "assets/brand/logo-light-bg.png",
+  "logoMark": "assets/brand/logo-mark.png",
+  "colors": { "primary": "#00ffcc", "secondary": "#09090b", "accent": "#ff007f" }
+}

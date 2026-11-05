@@ -496,6 +496,8 @@ export const KITS = {
 
   "kinetic-type": {
     id: "kinetic-type",
+    dir: "kits/kit-kinetic-type",
+    createMode: "kit-copy",
     name: "Chữ động theo nhạc",
     aspect: "9:16",
     subtitle: "Video chữ động 10–25s: chữ là nhân vật chính (hook word, quote, số liệu, payoff, outro; không voice, chỉ nhạc)",
@@ -505,11 +507,11 @@ export const KITS = {
     primaryIntent: "knowledge",
     requiredAssets: [],
     languageDefault: "vi",
-    styleDefault: "night-teal",
+    styleDefault: "neon-signal",
     styles: [
-      { id: "night-teal", name: "Night teal", hint: "sân khấu tối (#0b1014), quầng sáng teal trôi chậm, chữ mint và điểm nhấn hổ phách" },
-      { id: "grid-whiteboard", name: "Grid whiteboard", hint: "bảng trắng kẻ ô vuông (#f2f2f2), mực navy, thẻ trắng viền mực có bóng cứng" },
-      { id: "paper-type", name: "Paper type", hint: "giấy ngà cổ điển (#f6f1e5), mực đen đậm, gạch chân marker hổ phách" },
+      { id: "neon-signal", name: "Neon signal", hint: "nền tối, chữ neon, nhịp cắt theo phách mạnh" },
+      { id: "ink-editorial", name: "Mực biên tập", hint: "giấy ngà, mực đen, gạch chân marker" },
+      { id: "kinetic-brutal", name: "Brutal", hint: "chữ khối lớn, tương phản mạnh, không bo góc" },
     ],
     voiceDefault: null,
     voices: [],
@@ -568,6 +570,8 @@ export const KITS = {
 
   "app-teardown": {
     id: "app-teardown",
+    dir: "kits/kit-app-teardown",
+    createMode: "kit-copy",
     name: "Bung máy",
     aspect: "9:16",
     subtitle: "Video bung máy thiết bị công nghệ 13–32s: Z-axis exploded view, macro quét chi tiết, HUD đo thông số vi mô (music-only)",
@@ -588,14 +592,14 @@ export const KITS = {
     inputs: ["1 ảnh packshot chính diện ≥1200×1200px", "≥3 thông số kỹ thuật thật (specs)", "3–5 lớp linh kiện bóc tách (layers)"],
     outputLength: "13–32 s",
     steps: [
-      { id: "cutout", label: "Tách nền packshot (cutout-packshot)", cmd: "node <SKILL_DIR>/scripts/cutout-packshot.mjs" },
-      { id: "snapshots", label: "Snapshot các cảnh (snapshot-scenes)", cmd: "node <SKILL_DIR>/scripts/snapshot-scenes.mjs" },
-      { id: "gateA", label: "Gate A — nội dung (≥3 specs, 3–5 layers)", custom: "gateA" },
+      { id: "build", label: "Build — timeline & nhạc", cmd: "node scripts/build-timeline.mjs" },
+      { id: "snapshots", label: "Snapshot mọi cảnh", cmd: "node scripts/snapshot-scenes.mjs" },
+      { id: "gateA", label: "Gate A — nội dung (≥3 specs, 3–5 layers)", cmd: "python scripts/review-motion-script.py --project ." },
       { id: "gateB", label: "Gate B — UI frames & safe box 9:16", custom: "gateB" },
-      { id: "render", label: "Render + verify (1080×1920 @30fps, 13–32s)", cmd: "node <SKILL_DIR>/scripts/render-and-verify.mjs" },
-      { id: "deliver", label: "Đóng gói out/ (proof-15s, QA)", custom: "deliver" },
+      { id: "render", label: "Render + verify (1080×1920 @30fps, 15s)", cmd: "node scripts/render-and-verify.mjs --out=out/master-9x16.mp4" },
+      { id: "deliver", label: "Đóng gói out/ (master, poster, QC)", custom: "deliver" },
     ],
-    quickActions: ["cutout", "snapshots", "gateB", "render", "deliver"],
+    quickActions: ["build", "snapshots", "gateB", "render", "deliver"],
     notes: [
       "Dành riêng cho thiết bị phần cứng/công nghệ có ≥3 chi tiết kỹ thuật đáng khoe; không dùng cho đồ ăn/thời trang mềm.",
       "Cần 1 ảnh packshot chính diện độ phân giải cao (≥1200×1200px) trên nền đơn sắc để tách nền kênh alpha và cấu hình 3–5 layers bóc tách.",

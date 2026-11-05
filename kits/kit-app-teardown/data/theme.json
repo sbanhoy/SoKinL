@@ -1,0 +1,47 @@
+{
+  "title": "App teardown — bóc máy phần cứng (music-only, 9:16)",
+  "defaultLanguage": "vi",
+  "voices": {},
+  "narration": "none",
+  "sceneTypes": ["at-hero", "at-exploded", "at-hud", "at-detail", "at-outro"],
+  "fonts": [
+    { "family": "Be Vietnam Pro", "weights": [400, 600, 700, 800] },
+    { "family": "JetBrains Mono", "weights": [500, 700] }
+  ],
+  "render": { "blackPictureThreshold": 0.995 },
+  "review": {
+    "required": false,
+    "brandBlocklist": ["Facebook", "TikTok", "Zalo", "Shopee", "Lazada"],
+    "risks": [],
+    "checklist": [
+      "Packshot phải có alpha, không viền đen trên nền sáng (style studio-warm).",
+      "Exploded view phải bung ≥3 lớp theo trục Z và hold tĩnh ≥0,8s (luật R1).",
+      "Outro logo giữ tối thiểu 1,0s (luật R1); chữ nằm trong safe box 9:16.",
+      "Hiệu ứng toàn màn hình ≤3 lần/video (luật R4); cấm rung handheld (Q3).",
+      "Music-only: không caption, không voice; nhạc −14 LUFS, TP ≤ −1,0 dBFS."
+    ]
+  },
+  "base": "hyperframes-app-teardown",
+  "skill_name": "sokinl-kit-app-teardown",
+  "aspect": "portrait-9x16-universal",
+  "defaultStyle": "lab-steel",
+  "styles": {
+    "lab-steel": {
+      "name": "Lab steel",
+      "for": "bàn mổ than thép, lưới đo micromet, ánh sáng xanh băng lạnh",
+      "palette": { "bg": "#0e1318", "ink": "#f1f5f9", "surface": "#182028", "accent": "#38bdf8", "accent2": "#a78bfa", "mute": "#94a3b8", "line": "#2d3b4b" }
+    },
+    "studio-warm": {
+      "name": "Studio warm",
+      "for": "nền kem ấm, bóng studio mềm, tôn vật liệu nhôm và kính",
+      "palette": { "bg": "#f6f3ed", "ink": "#1c1917", "surface": "#ffffff", "accent": "#ea580c", "accent2": "#b45309", "mute": "#78716c", "line": "#d5cdc1" }
+    },
+    "neon-teardown": {
+      "name": "Neon teardown",
+      "for": "nền tối cực đại, viền neon cyan/magenta, HUD FUI phát quang",
+      "palette": { "bg": "#09090d", "ink": "#f8fafc", "surface": "#12121a", "accent": "#00f5d4", "accent2": "#f72585", "mute": "#a5b4fc", "line": "#312e52" }
+    }
+  },
+  "brand": { "name": "SoKinL AI", "colors": { "primary": "#38bdf8", "secondary": "#0e1318", "accent": "#f59e0b" } },
+  "transitionTypes": ["cut", "flash"]
+}

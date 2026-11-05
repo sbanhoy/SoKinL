@@ -1,0 +1,9 @@
+{
+  "name": "portrait-9x16-universal",
+  "width": 1080,
+  "height": 1920,
+  "safe": { "top": 360, "right": 180, "bottom": 300, "left": 80 },
+  "captions": { "maxWords": 5, "maxChars": 30, "bottom": 300, "width": 820, "fontSize": 52 },
+  "signature": { "right": 200, "bottom": 330 },
+  "notes": "Safe box dọc 9:16 cho cả thiết bị lẫn HUD callout: top 360, bottom 300, left 80, right 180 (data/aspect.json của kit gốc app-teardown)."
+}

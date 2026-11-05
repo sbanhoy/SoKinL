@@ -1,0 +1,59 @@
+{
+ "duration": 15,
+ "fps": 30,
+ "language": "vi",
+ "aspect": {
+  "width": 1080,
+  "height": 1920,
+  "safe": {
+   "top": 360,
+   "right": 180,
+   "bottom": 300,
+   "left": 80
+  },
+  "captions": {
+   "maxWords": 5,
+   "maxChars": 30,
+   "bottom": 300,
+   "width": 820,
+   "fontSize": 52
+  }
+ },
+ "beat0": 0,
+ "beatLen": 0.625,
+ "kick": [],
+ "drops": [
+  16
+ ],
+ "outroBeat": 20,
+ "scenes": {
+  "kt-hook": {
+   "start": 0,
+   "end": 5,
+   "lines": []
+  },
+  "kt-quote": {
+   "start": 5,
+   "end": 7.5,
+   "lines": []
+  },
+  "kt-number": {
+   "start": 7.5,
+   "end": 10,
+   "lines": []
+  },
+  "kt-payoff": {
+   "start": 10,
+   "end": 12.5,
+   "lines": []
+  },
+  "kt-outro": {
+   "start": 12.5,
+   "end": 15,
+   "lines": []
+  }
+ },
+ "captions": [],
+ "sfx": [],
+ "env": []
+}

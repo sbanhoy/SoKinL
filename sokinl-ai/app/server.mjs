@@ -1341,10 +1341,12 @@ route("POST", /^\/api\/projects\/([a-z0-9-]+)\/auto-build$/, async (req, res, [i
   };
   const steps = [
     ...all.filter((s) => !["render", "deliver"].includes(s.id)).map((s) => (["gateA", "gateB"].includes(s.id) ? { ...s, soft: true } : s)),
-    ...(body.review === false || body.review === "0" ? [] : [{ id: "aiReview", label: "AI reviewer (gate A + B) — duyệt thật", custom: "aiReview", soft: true }]),
     ...(renderStep
       ? [{ ...renderStep, cmd: renderStep.cmd.replace(/\s*--require-review/g, ""), label: "Render + verify (không stamp nếu gate fail)" }]
       : []),
+    // [FIX 2026-11-05] review chạy SAU render: gate B phải soi frame của bản vừa dựng, không đọc frame cũ
+    // (trước đây aiReview đứng trước render nên gate B duyệt frame của lần dựng trước đó).
+    ...(body.review === false || body.review === "0" ? [] : [{ id: "aiReview", label: "AI reviewer (gate A + B) — duyệt thật", custom: "aiReview", soft: true }]),
     deliverStep,
   ];
   const job = runner.create({ projectId: id, projectDir: dir, action: "auto-build", steps, meta: { clientId: req.clientId } });

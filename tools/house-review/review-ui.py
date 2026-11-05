@@ -89,6 +89,10 @@ def main():
         if not path.exists():
             errors.append(f"cảnh {scene}: thiếu frame {path.name} (t={t:.2f}s) — render lại trước khi duyệt UI.")
             continue
+        # Frame cũ hơn project.json = frame của bản dựng trước, không được dùng để duyệt.
+        if path.stat().st_mtime < (project / "project.json").stat().st_mtime - 1:
+            errors.append(f"cảnh {scene}: frame {path.name} cũ hơn project.json — render lại trước khi duyệt UI.")
+            continue
         img = Image.open(path)
         w, h = img.size
         ratio = w / h if h else 0

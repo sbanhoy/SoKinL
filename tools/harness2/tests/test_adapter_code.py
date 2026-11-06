@@ -48,6 +48,17 @@ def _write(path: Path, text: str, *, mode: int = 0o644) -> None:
     path.chmod(mode)
 
 
+def _run_qc(task_id: str, workspace: Path) -> subprocess.CompletedProcess:
+    """Chạy đúng lệnh qc của spec trong bản sao; không mạng, không cc-task."""
+    return subprocess.run(
+        ["bash", "-c", adapter_code.TASKS[task_id].qc[0]],
+        cwd=str(workspace),
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+
+
 class FixtureRepo(unittest.TestCase):
     """Dựng repo git tối thiểu, không dùng repo thật."""
 
@@ -69,20 +80,22 @@ class FixtureRepo(unittest.TestCase):
         _write(self.repo / ".agents/bin/cc-task", "#!/usr/bin/env bash\n", mode=0o755)
         _write(self.repo / ".agents/config/cc-routing.json", "{}\n")
         _git(self.repo, "add", ".")
-        _git(self.repo, "commit", "-q", "-m", "fixture")
-        # Bản working tree đã sửa, bản HEAD còn lỗi.
+        _git(self.repo, "commit", "-q", "-m", "fixture broken")
+        # HEAD^ = bản lỗi, HEAD = bản đã sửa.
         _write(self.repo / self.file_rel, self.fixed, mode=0o755)
+        _git(self.repo, "add", ".")
+        _git(self.repo, "commit", "-q", "-m", "fixture fixed")
 
 
 class TestPrepareWorkspace(FixtureRepo):
-    def test_restores_head_version_byte_for_byte(self):
+    def test_restores_requested_ref_byte_for_byte(self):
         dest = adapter_code.prepare_workspace(
-            "sync-input", repo_root=self.repo, work_root=self.work
+            "sync-input", repo_root=self.repo, work_root=self.work, git_ref="HEAD^"
         )
 
         restored = dest / self.file_rel
         expected = subprocess.run(
-            ["git", "-C", str(self.repo), "show", f"HEAD:{self.file_rel}"],
+            ["git", "-C", str(self.repo), "show", f"HEAD^:{self.file_rel}"],
             check=True,
             capture_output=True,
         ).stdout
@@ -91,9 +104,26 @@ class TestPrepareWorkspace(FixtureRepo):
         self.assertEqual(restored.read_text(encoding="utf-8"), self.broken)
         self.assertNotEqual(restored.read_text(encoding="utf-8"), self.fixed)
 
+    def test_git_ref_override_switches_between_broken_and_fixed(self):
+        broken_dir = adapter_code.prepare_workspace(
+            "sync-input",
+            repo_root=self.repo,
+            work_root=self.work / "broken",
+            git_ref="HEAD^",
+        )
+        fixed_dir = adapter_code.prepare_workspace(
+            "sync-input",
+            repo_root=self.repo,
+            work_root=self.work / "fixed",
+            git_ref="HEAD",
+        )
+
+        self.assertEqual((broken_dir / self.file_rel).read_text(), self.broken)
+        self.assertEqual((fixed_dir / self.file_rel).read_text(), self.fixed)
+
     def test_restores_directory_of_source_files(self):
         dest = adapter_code.prepare_workspace(
-            "kit-gate", repo_root=self.repo, work_root=self.work
+            "kit-gate", repo_root=self.repo, work_root=self.work, git_ref="HEAD"
         )
 
         self.assertTrue((dest / "tools/kit-gate/theme-gate.mjs").is_file())
@@ -105,13 +135,13 @@ class TestPrepareWorkspace(FixtureRepo):
 
     def test_twice_does_not_duplicate_files(self):
         first = adapter_code.prepare_workspace(
-            "sync-input", repo_root=self.repo, work_root=self.work
+            "sync-input", repo_root=self.repo, work_root=self.work, git_ref="HEAD^"
         )
         before = sorted(p.relative_to(first).as_posix() for p in first.rglob("*") if p.is_file())
         content = (first / self.file_rel).read_bytes()
 
         second = adapter_code.prepare_workspace(
-            "sync-input", repo_root=self.repo, work_root=self.work
+            "sync-input", repo_root=self.repo, work_root=self.work, git_ref="HEAD^"
         )
         after = sorted(p.relative_to(second).as_posix() for p in second.rglob("*") if p.is_file())
 
@@ -126,7 +156,9 @@ class TestPrepareWorkspace(FixtureRepo):
         _git(self.repo, "commit", "-q", "-m", "drop file")
 
         with self.assertRaises(adapter_code.PrepareError) as ctx:
-            adapter_code.prepare_workspace("sync-input", repo_root=self.repo, work_root=self.work)
+            adapter_code.prepare_workspace(
+                "sync-input", repo_root=self.repo, work_root=self.work, git_ref="HEAD"
+            )
         message = str(ctx.exception)
         self.assertIn("sync-input", message)
         self.assertIn(self.file_rel, message)
@@ -168,6 +200,7 @@ class TestCodeAdapter(FixtureRepo):
             dry=dry,
             repo_root=self.repo,
             work_root=self.work,
+            git_ref="HEAD^",
         )
 
     def test_wires_substrate_and_spec(self):
@@ -291,6 +324,74 @@ class TestRepoTaskSpecsMatchRealFiles(unittest.TestCase):
                 with self.subTest(task=task_id, scope=rel):
                     self.assertFalse(Path(rel).is_absolute())
                     self.assertNotIn("..", Path(rel).parts)
+
+
+class TestBrokenBaselineOnRealRepo(unittest.TestCase):
+    """Spec trỏ mốc trước bản sửa; qc phải fail trên mốc đó và pass trên HEAD."""
+
+    PRE_FIX = "d4cdc68^"
+
+    def test_all_specs_pin_the_pre_fix_ref(self):
+        got = {task_id: spec.git_ref for task_id, spec in adapter_code.TASKS.items()}
+        self.assertEqual(
+            got,
+            {"sync-input": self.PRE_FIX, "evolve-record": self.PRE_FIX, "kit-gate": self.PRE_FIX},
+        )
+
+    def test_sync_input_restores_pre_fix_and_qc_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = adapter_code.prepare_workspace(
+                "sync-input", repo_root=REPO_ROOT, work_root=tmp
+            )
+            restored = (dest / ".agents/bin/cc-dsh-sync").read_text(encoding="utf-8")
+            expected = subprocess.run(
+                ["git", "-C", str(REPO_ROOT), "show", f"{self.PRE_FIX}:.agents/bin/cc-dsh-sync"],
+                check=True,
+                capture_output=True,
+                text=True,
+            ).stdout
+            self.assertEqual(restored, expected)
+            self.assertNotIn("input", restored)
+            done = _run_qc("sync-input", dest)
+            self.assertNotEqual(done.returncode, 0, done.stdout + done.stderr)
+
+    def test_sync_input_head_is_fixed_and_qc_passes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = adapter_code.prepare_workspace(
+                "sync-input", repo_root=REPO_ROOT, work_root=tmp, git_ref="HEAD"
+            )
+            restored = (dest / ".agents/bin/cc-dsh-sync").read_text(encoding="utf-8")
+            self.assertIn("input:", restored)
+            done = _run_qc("sync-input", dest)
+            self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+
+    def test_evolve_record_restores_pre_fix_and_qc_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = adapter_code.prepare_workspace(
+                "evolve-record", repo_root=REPO_ROOT, work_root=tmp
+            )
+            restored = (dest / "tools/evolve.sh").read_text(encoding="utf-8")
+            expected = subprocess.run(
+                ["git", "-C", str(REPO_ROOT), "show", f"{self.PRE_FIX}:tools/evolve.sh"],
+                check=True,
+                capture_output=True,
+                text=True,
+            ).stdout
+            self.assertEqual(restored, expected)
+            self.assertIn("sed -n '2p'", restored)
+            done = _run_qc("evolve-record", dest)
+            self.assertNotEqual(done.returncode, 0, done.stdout + done.stderr)
+
+    def test_evolve_record_head_is_fixed_and_qc_passes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = adapter_code.prepare_workspace(
+                "evolve-record", repo_root=REPO_ROOT, work_root=tmp, git_ref="HEAD"
+            )
+            restored = (dest / "tools/evolve.sh").read_text(encoding="utf-8")
+            self.assertNotIn("sed -n '2p'", restored)
+            self.assertIn("grep -m1 -E '^(ADOPT|REJECT|NEED-MORE)'", restored)
+            done = _run_qc("evolve-record", dest)
+            self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
 
 
 if __name__ == "__main__":

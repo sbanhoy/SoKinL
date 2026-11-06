@@ -3,7 +3,8 @@
 Adapter giữ đúng seam của upstream (`BenchmarkAdapter`) và tự chạy `.agents/bin/cc-task`
 làm executor. Mỗi probe chạy trong bản sao `/tmp/h2-work/<task>/`, không bao giờ chạy
 trên file thật của repo: trước khi chạy, các file gốc của task được phục hồi từ
-`git show HEAD:<file>` (đúng quyết định của controller), còn file hạ tầng
+`git show <git_ref>:<file>` với `git_ref` ghi trong spec task (mốc ngay trước
+commit sửa, nên bản sao khởi đầu ở đúng bản lỗi), còn file hạ tầng
 (`.agents/bin/cc-task`, `.agents/config/cc-routing.json`) được copy nguyên bản.
 
 Chỉ hai chế độ:
@@ -70,13 +71,15 @@ class TaskSpec:
     qc: tuple[str, ...]
     files: tuple[str, ...]
     timeout_min: int = 10
+    git_ref: str = "HEAD"
 
 
 def _parse_spec(task_id: str, text: str) -> TaskSpec:
-    """Đọc spec task: dòng ``key=value`` + hai mục ``Mục tiêu`` và ``File gốc``."""
+    """Đọc spec task: dòng ``key=value``/``key: value`` + hai mục ``Mục tiêu``, ``File gốc``."""
     scope: list[str] = []
     qc: list[str] = []
     timeout_min = 10
+    git_ref = "HEAD"
     sections: dict[str, list[str]] = {}
     current: str | None = None
     for raw in text.splitlines():
@@ -95,8 +98,11 @@ def _parse_spec(task_id: str, text: str) -> TaskSpec:
         if current:
             sections[current].append(line)
             continue
-        key, sep, value = line.partition("=")
-        if not sep:
+        if "=" in line:
+            key, _, value = line.partition("=")
+        elif ":" in line:
+            key, _, value = line.partition(":")
+        else:
             continue
         key, value = key.strip(), value.strip()
         if key == "write_scope" and value:
@@ -105,6 +111,8 @@ def _parse_spec(task_id: str, text: str) -> TaskSpec:
             qc.append(value)
         elif key == "timeout_min" and value:
             timeout_min = int(value)
+        elif key in ("git_ref", "git-ref") and value:
+            git_ref = value
 
     goal = "\n".join(sections.get("goal", [])).strip()
     files: list[str] = []
@@ -122,6 +130,7 @@ def _parse_spec(task_id: str, text: str) -> TaskSpec:
         qc=tuple(qc),
         files=tuple(files),
         timeout_min=timeout_min,
+        git_ref=git_ref,
     )
 
 
@@ -166,9 +175,9 @@ def _git(repo: Path, *args: str) -> bytes:
     return done.stdout
 
 
-def _head_entries(repo: Path, rel: str) -> list[tuple[str, str]]:
-    """Các file ở HEAD dưới ``rel`` (file hoặc thư mục), kèm mode git."""
-    raw = _git(repo, "ls-tree", "-r", "-z", "HEAD", "--", rel)
+def _head_entries(repo: Path, rel: str, git_ref: str) -> list[tuple[str, str]]:
+    """Các file ở ``git_ref`` dưới ``rel`` (file hoặc thư mục), kèm mode git."""
+    raw = _git(repo, "ls-tree", "-r", "-z", git_ref, "--", rel)
     entries: list[tuple[str, str]] = []
     for record in raw.split(b"\0"):
         if not record:
@@ -181,7 +190,8 @@ def _head_entries(repo: Path, rel: str) -> list[tuple[str, str]]:
         entries.append((name.decode("utf-8", "replace"), mode))
     if not entries:
         raise PrepareError(
-            f"không thấy {rel!r} ở HEAD của {repo}: không thể phục hồi bản gốc cho probe"
+            f"không thấy {rel!r} ở {git_ref} của {repo}: "
+            f"không thể phục hồi bản gốc cho probe"
         )
     return entries
 
@@ -193,18 +203,20 @@ def _safe_rel(rel: str) -> str:
     return rel.rstrip("/")
 
 
-def _collect(repo: Path, task_id: str, files: Iterable[str]) -> dict[str, tuple[bytes, str]]:
+def _collect(
+    repo: Path, task_id: str, files: Iterable[str], git_ref: str
+) -> dict[str, tuple[bytes, str]]:
     """Đọc toàn bộ nội dung cần ghi trước khi ghi, để lỗi không để lại bản sao dở."""
     pending: dict[str, tuple[bytes, str]] = {}
     for rel in files:
         rel = _safe_rel(rel)
         try:
-            entries = _head_entries(repo, rel)
+            entries = _head_entries(repo, rel, git_ref)
         except PrepareError as exc:
             raise PrepareError(f"task {task_id!r}: {exc}") from exc
         for name, mode in entries:
             try:
-                pending[name] = (_git(repo, "show", f"HEAD:{name}"), mode)
+                pending[name] = (_git(repo, "show", f"{git_ref}:{name}"), mode)
             except PrepareError as exc:
                 raise PrepareError(f"task {task_id!r}: {exc}") from exc
     for rel in SUPPORT_FILES:
@@ -224,16 +236,24 @@ def prepare_workspace(
     *,
     repo_root: Path | str | None = None,
     work_root: Path | str | None = None,
+    git_ref: str | None = None,
 ) -> Path:
-    """Dựng ``<work_root>/<task_id>/`` từ file gốc ở HEAD của repo.
+    """Dựng ``<work_root>/<task_id>/`` từ file gốc ở ``git_ref`` của repo.
+
+    ``git_ref`` mặc định lấy từ spec task (``git_ref:`` trong md, hiện là mốc
+    ngay trước commit sửa ``d4cdc68``), nên bản sao khởi đầu ở đúng bản lỗi.
+    Truyền ``git_ref=`` để chọn mốc khác, ví dụ ``"HEAD"`` cho bản đã sửa.
 
     Gọi nhiều lần cho cùng task là idempotent: mọi file được ghi đè bằng đúng nội
-    dung ``git show HEAD:<file>``, không sinh thêm bản copy.
+    dung ``git show <git_ref>:<file>``, không sinh thêm bản copy.
     """
     spec = _spec(task_id)
     repo = Path(repo_root) if repo_root is not None else DEFAULT_REPO_ROOT
     work = Path(work_root) if work_root is not None else DEFAULT_WORK_ROOT
-    pending = _collect(repo, task_id, spec.files)
+    ref = (git_ref if git_ref is not None else spec.git_ref).strip()
+    if not ref:
+        raise PrepareError(f"task {task_id!r}: git_ref rỗng, không biết phục hồi mốc nào")
+    pending = _collect(repo, task_id, spec.files, ref)
 
     dest = work / task_id
     with _PREPARE_LOCKS[task_id]:
@@ -303,12 +323,14 @@ class CodeAdapter:
         dry: bool = False,
         repo_root: Path | str | None = None,
         work_root: Path | str | None = None,
+        git_ref: str | None = None,
         model: str = "deepseek/deepseek-v4.1-flash",
     ) -> None:
         self.root = Path(root).expanduser()
         self.dry = dry
         self.repo_root = Path(repo_root) if repo_root is not None else DEFAULT_REPO_ROOT
         self.work_root = Path(work_root) if work_root is not None else DEFAULT_WORK_ROOT
+        self.git_ref = git_ref
         self.runs_root = self.root / "runs"
         self.substrate = OpencodeSubstrate()
         channel = ChannelSpec("opencode", model)
@@ -396,7 +418,10 @@ class CodeAdapter:
             return run_dir
 
         workspace = prepare_workspace(
-            task_id, repo_root=self.repo_root, work_root=self.work_root
+            task_id,
+            repo_root=self.repo_root,
+            work_root=self.work_root,
+            git_ref=self.git_ref,
         )
         task_md = run_dir / "task.md"
         task_md.write_text(self._compose_task(spec, harness_dir), encoding="utf-8")

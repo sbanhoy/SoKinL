@@ -135,6 +135,15 @@ def backup(path: str) -> str:
 
 
 def write_atomic(path: str, events: list[dict]) -> None:
+    """Ghi lại file nhưng GIỮ NGUYÊN mtime/atime của file và thư mục.
+
+    DSH sắp lịch sử chat theo thời gian file/thư mục session; vá file mà đổi mtime thì
+    danh sách chat nhảy loạn (mọi session vừa vá thành "mới nhất"). Vì vậy chép lại
+    timestamp gốc sau khi ghi.
+    """
+    dir_path = os.path.dirname(path)
+    file_stat = os.stat(path)
+    dir_stat = os.stat(dir_path)
     plain = "\n".join(json.dumps(ev, ensure_ascii=False, separators=(",", ":")) for ev in events) + "\n"
     tmp_plain = path + ".tmp"
     with open(tmp_plain, "w", encoding="utf-8") as fh:
@@ -145,6 +154,8 @@ def write_atomic(path: str, events: list[dict]) -> None:
     if proc.returncode != 0:
         raise RuntimeError("zstd nén lỗi: " + proc.stderr.decode("utf-8", "replace")[:200])
     os.replace(tmp_zst, path)
+    os.utime(path, (file_stat.st_atime, file_stat.st_mtime))
+    os.utime(dir_path, (dir_stat.st_atime, dir_stat.st_mtime))
 
 
 def cmd_scan(args) -> int:
@@ -213,6 +224,31 @@ def cmd_fix(args) -> int:
     return 0
 
 
+def cmd_restore_mtime(args) -> int:
+    """Vá file làm mtime nhảy về 'bây giờ' -> trả lại mtime gốc lấy từ backup."""
+    backups = sorted(glob.glob(os.path.join(BACKUP_ROOT, "*", "*.zstd")))
+    if not backups:
+        print("không thấy backup nào trong", BACKUP_ROOT)
+        return 1
+    live = {}
+    for path in glob.glob(SESSIONS_GLOB):
+        live[os.path.basename(os.path.dirname(path))] = path
+    done = miss = 0
+    for backup_path in backups:
+        sess = os.path.basename(backup_path)[: -len(".zstd")]
+        target = live.get(sess)
+        if not target:
+            miss += 1
+            continue
+        st = os.stat(backup_path)
+        if args.apply:
+            os.utime(target, (st.st_atime, st.st_mtime))
+            os.utime(os.path.dirname(target), (st.st_atime, st.st_mtime))
+        done += 1
+    print(f"{(len(backups))} backup · {'đã trả' if args.apply else 'sẽ trả'} {done} · không tìm thấy {miss} · apply={args.apply}")
+    return 0
+
+
 def cmd_check(args) -> int:
     for path in args.files:
         try:
@@ -242,6 +278,10 @@ def main() -> int:
     p_fix.add_argument("--apply", action="store_true")
     p_fix.add_argument("--glob", default="")
     p_fix.set_defaults(func=cmd_fix)
+
+    p_mtime = sub.add_parser("restore-mtime", help="trả mtime file+thư mục session về như bản backup")
+    p_mtime.add_argument("--apply", action="store_true")
+    p_mtime.set_defaults(func=cmd_restore_mtime)
 
     p_check = sub.add_parser("check", help="validate 1 hoặc nhiều file")
     p_check.add_argument("files", nargs="+")

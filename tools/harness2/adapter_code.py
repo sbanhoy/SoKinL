@@ -18,7 +18,11 @@ Chỉ hai chế độ:
 from __future__ import annotations
 
 import json
+import os
+import shutil
+import signal
 import subprocess
+import tempfile
 import threading
 from dataclasses import dataclass
 from pathlib import Path
@@ -53,8 +57,18 @@ SUPPORT_FILES = (
     ".agents/config/cc-routing.json",
 )
 
+#: Thư mục `cc-task` ghi trước khi chạy; thiếu là FileNotFoundError ngay.
+RUNTIME_DIRS = (
+    ".agents/state",
+    ".agents/runs",
+    ".agents/tasks",
+)
+
 #: Timeout mặc định một rollout (plan: 600 giây).
 DEFAULT_TIMEOUT = 600
+
+#: Thời gian thêm cho qc sau khi `cc-task` xong, để budget chặn cả hai.
+QC_BUDGET = 180
 
 
 class PrepareError(RuntimeError):
@@ -257,12 +271,24 @@ def prepare_workspace(
 
     dest = work / task_id
     with _PREPARE_LOCKS[task_id]:
-        dest.mkdir(parents=True, exist_ok=True)
-        for name, (data, mode) in sorted(pending.items()):
-            target = dest / name
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(data)
-            target.chmod(0o755 if mode == "100755" else 0o644)
+        work.mkdir(parents=True, exist_ok=True)
+        staging = Path(tempfile.mkdtemp(prefix=f".{task_id}.tmp-", dir=str(work)))
+        try:
+            for name, (data, mode) in sorted(pending.items()):
+                target = staging / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(data)
+                target.chmod(0o755 if mode == "100755" else 0o644)
+            for rel in RUNTIME_DIRS:
+                (staging / rel).mkdir(parents=True, exist_ok=True)
+            if dest.is_dir():
+                shutil.rmtree(dest)
+            elif dest.exists():
+                dest.unlink()
+            os.replace(staging, dest)
+        except BaseException:
+            shutil.rmtree(staging, ignore_errors=True)
+            raise
     return dest
 
 
@@ -270,18 +296,33 @@ def _read_tree(directory: Path, surface) -> dict[str, str]:
     return harness_tree.read_tree(surface, directory)
 
 
-def _run_cc_task(task_md: Path, workspace: Path, *, timeout: int) -> subprocess.CompletedProcess:
-    """Chạy `cc-task` trong bản sao; tách riêng để test patch được."""
+def _run_cc_task(task_md: Path, workspace: Path, *, timeout: float) -> subprocess.CompletedProcess:
+    """Chạy `cc-task` trong bản sao; tách riêng để test patch được.
+
+    `start_new_session=True` + killpg để timeout không bỏ lại process con.
+    """
     executor = workspace / ".agents/bin/cc-task"
     if not executor.is_file():
         raise FileNotFoundError(f"không thấy executor {executor}")
-    return subprocess.run(
-        ["bash", str(executor), "run", str(task_md), "--role", "code"],
+    cmd = ["bash", str(executor), "run", str(task_md), "--role", "code"]
+    proc = subprocess.Popen(
+        cmd,
         cwd=str(workspace),
-        capture_output=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
         text=True,
-        timeout=timeout,
+        start_new_session=True,
     )
+    try:
+        out, err = proc.communicate(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):
+            proc.kill()
+        out, err = proc.communicate()
+        raise subprocess.TimeoutExpired(cmd, timeout, output=out, stderr=err) from None
+    return subprocess.CompletedProcess(cmd, proc.returncode, out, err)
 
 
 BASE_HARNESS = {
@@ -372,7 +413,12 @@ class CodeAdapter:
 
     def task_files(self, task_id: str) -> Path:
         _spec(task_id)
-        return self.work_root / task_id
+        return prepare_workspace(
+            task_id,
+            repo_root=self.repo_root,
+            work_root=self.work_root,
+            git_ref=self.git_ref,
+        )
 
     def base_harness(self) -> Path:
         base = self.root / "base"
@@ -417,15 +463,24 @@ class CodeAdapter:
             )
             return run_dir
 
-        workspace = prepare_workspace(
-            task_id,
-            repo_root=self.repo_root,
-            work_root=self.work_root,
-            git_ref=self.git_ref,
-        )
+        workspace = self.work_root / task_id
         task_md = run_dir / "task.md"
-        task_md.write_text(self._compose_task(spec, harness_dir), encoding="utf-8")
-        limit = DEFAULT_TIMEOUT if timeout is None else int(timeout)
+        try:
+            workspace = prepare_workspace(
+                task_id,
+                repo_root=self.repo_root,
+                work_root=self.work_root,
+                git_ref=self.git_ref,
+            )
+            task_md.write_text(self._compose_task(spec, harness_dir), encoding="utf-8")
+        except (PrepareError, ValueError, OSError) as exc:
+            self._write_failure(
+                run_dir, workspace, f"{type(exc).__name__}: {exc}"
+            )
+            return run_dir
+
+        base_limit = DEFAULT_TIMEOUT if timeout is None else int(timeout)
+        limit = base_limit + QC_BUDGET
         runs_before = self._run_names(workspace)
 
         try:
@@ -434,7 +489,7 @@ class CodeAdapter:
             self._write_failure(
                 run_dir,
                 workspace,
-                f"timeout sau {limit}s: {exc}",
+                f"timeout sau {limit}s (cc-task {base_limit}s + qc {QC_BUDGET}s): {exc}",
                 stdout=exc.stdout,
                 stderr=exc.stderr,
             )
@@ -498,6 +553,7 @@ class CodeAdapter:
             "role=code",
             f"timeout_min={spec.timeout_min}",
             *[f"write_scope={item}" for item in spec.write_scope],
+            *[f"qc={item}" for item in spec.qc],
             "-->",
             "",
             "# Harness (always-on)",

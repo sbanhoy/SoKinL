@@ -10,6 +10,7 @@ import json
 import os
 import subprocess
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -77,8 +78,24 @@ class FixtureRepo(unittest.TestCase):
         _write(self.repo / self.file_rel, self.broken, mode=0o755)
         _write(self.repo / "tools/kit-gate/theme-gate.mjs", "// gate\n")
         _write(self.repo / "tools/evolve.sh", "#!/usr/bin/env bash\n# evolve\n", mode=0o755)
-        _write(self.repo / ".agents/bin/cc-task", "#!/usr/bin/env bash\n", mode=0o755)
-        _write(self.repo / ".agents/config/cc-routing.json", "{}\n")
+        # Dùng cc-task thật để test --dry chứng minh bản sao chạy được.
+        _write(
+            self.repo / ".agents/bin/cc-task",
+            (REPO_ROOT / ".agents/bin/cc-task").read_text(encoding="utf-8"),
+            mode=0o755,
+        )
+        _write(
+            self.repo / ".agents/config/cc-routing.json",
+            json.dumps(
+                {
+                    "default": "deepseek/deepseek-v4.1-flash",
+                    "roles": {},
+                    "models": {},
+                    "dsh_models": [],
+                }
+            )
+            + "\n",
+        )
         _git(self.repo, "add", ".")
         _git(self.repo, "commit", "-q", "-m", "fixture broken")
         # HEAD^ = bản lỗi, HEAD = bản đã sửa.
@@ -215,6 +232,70 @@ class TestCodeAdapter(FixtureRepo):
         self.assertEqual(adapter.domain_of("sync-input"), "repo")
         self.assertEqual(adapter.domain_of("bat-ky"), "repo")
 
+    def test_task_files_materialises_the_copy(self):
+        adapter = self.make_adapter()
+        dest = adapter.task_files("sync-input")
+
+        self.assertEqual(dest, self.work / "sync-input")
+        self.assertEqual((dest / self.file_rel).read_text(encoding="utf-8"), self.broken)
+        for rel in (".agents/state", ".agents/runs", ".agents/tasks"):
+            self.assertTrue((dest / rel).is_dir(), f"thiếu thư mục {rel}")
+
+    def test_cc_task_dry_runs_inside_the_prepared_copy(self):
+        adapter = self.make_adapter()
+        dest = adapter.task_files("sync-input")
+        task_md = Path(self._tmp.name) / "dry-task.md"
+        task_md.write_text(
+            "# Dry\n<!-- meta\nrole=code\nwrite_scope=.agents/bin/cc-dsh-sync\n-->\nBody\n",
+            encoding="utf-8",
+        )
+
+        done = subprocess.run(
+            ["bash", str(dest / ".agents/bin/cc-task"), "run", str(task_md), "--dry"],
+            cwd=str(dest),
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertIn("DRY", done.stdout)
+        self.assertTrue((dest / ".agents/state/.cc-prompt.md").is_file())
+        self.assertTrue(any((dest / ".agents/runs").iterdir()))
+
+    def test_stale_files_are_removed_before_reprepare(self):
+        adapter = self.make_adapter()
+        dest = adapter.task_files("sync-input")
+        (dest / "stale.txt").write_text("old", encoding="utf-8")
+        old_run = dest / ".agents/runs/old"
+        old_run.mkdir()
+        (old_run / "RESULT.md").write_text("old", encoding="utf-8")
+
+        again = adapter.task_files("sync-input")
+
+        self.assertFalse((again / "stale.txt").exists())
+        self.assertFalse((again / ".agents/runs/old").exists())
+        self.assertTrue((again / ".agents/runs").is_dir())
+
+    def test_composed_task_md_puts_qc_inside_meta(self):
+        adapter = self.make_adapter()
+        text = adapter._compose_task(adapter_code.TASKS["sync-input"], None)
+        meta = text.partition("<!-- meta")[2].partition("-->")[0]
+
+        self.assertIn("qc=" + adapter_code.TASKS["sync-input"].qc[0], meta)
+        self.assertNotIn("qc: none", meta.lower())
+
+    def test_run_cc_task_kills_child_on_timeout(self):
+        workspace = Path(self._tmp.name) / "slow"
+        _write(workspace / ".agents/bin/cc-task", "#!/usr/bin/env bash\nsleep 30\n", mode=0o755)
+        task_md = workspace / "task.md"
+        task_md.write_text("x\n", encoding="utf-8")
+
+        started = time.monotonic()
+        with self.assertRaises(subprocess.TimeoutExpired):
+            adapter_code._run_cc_task(task_md, workspace, timeout=0.3)
+        self.assertLess(time.monotonic() - started, 5)
+
     def test_task_prompt_is_the_goal_text(self):
         adapter = self.make_adapter()
         for task_id in adapter.tasks():
@@ -284,11 +365,26 @@ class TestCodeAdapter(FixtureRepo):
             run_dir = adapter.execute("sync-input", None, "run-1", timeout=42)
 
         self.assertEqual(captured["workspace"], self.work / "sync-input")
-        self.assertEqual(captured["timeout"], 42)
+        self.assertEqual(captured["timeout"], 42 + adapter_code.QC_BUDGET)
         self.assertEqual(captured["task_md"].parent, run_dir)
         self.assertEqual(adapter.deliverable_text(run_dir), "## RESULT\nfixed the tool\n")
         self.assertIn("fixed the tool", adapter.trajectory(run_dir, obs_trunc=10_000))
         self.assertAlmostEqual(adapter.cost_usd, 0.05)
+
+    def test_prepare_failure_becomes_a_failed_run_not_an_exception(self):
+        adapter = adapter_code.CodeAdapter(
+            Path(self._tmp.name) / "bad-runs",
+            repo_root=Path(self._tmp.name) / "missing-repo",
+            work_root=Path(self._tmp.name) / "bad-work",
+            git_ref="HEAD",
+        )
+
+        run_dir = adapter.execute("sync-input", None, "run-bad")
+
+        self.assertTrue(run_dir.is_dir())
+        self.assertFalse((run_dir / "answer.txt").exists())
+        log = (run_dir / "cc-task.log").read_text(encoding="utf-8")
+        self.assertIn("PrepareError", log)
 
     def test_failed_cc_task_is_a_failed_delivery_not_a_crash(self):
         adapter = self.make_adapter()

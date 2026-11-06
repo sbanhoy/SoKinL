@@ -38,7 +38,7 @@
 **Interfaces:**
 - Produces: `score(signals: dict) -> float` với khoá `tests_pass: bool`, `no_regression: bool`, `time_ratio: float`, `lint_clean: bool`, trả 0..10 làm tròn 1 chữ số.
 
-- [ ] **Step 1: Viết test fail trước**
+- [x] **Step 1: Viết test fail trước**
 
 ```python
 import unittest
@@ -58,21 +58,21 @@ class TestScore(unittest.TestCase):
                                 "time_ratio": 1.5, "lint_clean": True}), 9.0)
 ```
 
-- [ ] **Step 2: Chạy để thấy fail**
+- [x] **Step 2: Chạy để thấy fail**
 
 Run: `cd "/Users/luongthanhvanlong/VScode/Content Creater" && python3 -m unittest tools.harness2.tests.test_verify_code -v`
 Expected: FAIL `ModuleNotFoundError`.
 
-- [ ] **Step 3: Viết `score` trong `tools/harness2/verify_code.py`**
+- [x] **Step 3: Viết `score` trong `tools/harness2/verify_code.py`**
 
 `time_ratio` ≤ 1.0 là đạt (1 điểm), > 1.0 là 0 điểm. Không nhận `time_ratio` âm.
 
-- [ ] **Step 4: Chạy test, phải pass**
+- [x] **Step 4: Chạy test, phải pass**
 
 Run: `python3 -m unittest tools.harness2.tests.test_verify_code -v`
 Expected: 3 test OK.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add tools/harness2/verify_code.py tools/harness2/tests/test_verify_code.py
@@ -93,11 +93,11 @@ git commit -m "feat(harness2): verifier co trong so cho task code"
 - Produces: `CodeAdapter(root: Path, *, dry: bool = False)` với `tasks()`, `domain_of()`, `task_prompt()`, `task_files()`, `base_harness()`, `validate_tree()`, `execute(task_id, harness_dir, run_id, timeout=None) -> Path`, `delivered(run_dir)`, `trajectory(run_dir, obs_trunc)`, `deliverable_text(run_dir)`, `deliverable_files(run_dir)`; thuộc tính `substrate` (dùng `harness2.substrate.opencode.OpencodeSubstrate()`), `spec` (`BenchSpec`), `cost_usd`.
 - Produces: `prepare_workspace(task_id: str) -> Path` tạo `/tmp/h2-work/<task>/` từ file trong task spec, phục hồi bản lỗi bằng `git show HEAD:<file>`.
 
-- [ ] **Step 1: Viết test fail trước** cho `prepare_workspace`: trả thư mục có đúng file, và file khôi phục khớp `git show HEAD:<file>`; gọi 2 lần không nhân đôi file.
-- [ ] **Step 2: Chạy thấy fail** (module chưa có).
-- [ ] **Step 3: Viết `adapter_code.py` + 3 task spec.** Mỗi task md có: mục tiêu, `write_scope`, `qc`, danh sách file gốc.
-- [ ] **Step 4: Chạy test pass.** Thêm test: `execute` với `dry=True` trả run_dir có `answer.txt` rỗng và không gọi `cc-task`.
-- [ ] **Step 5: Commit.**
+- [x] **Step 1: Viết test fail trước** cho `prepare_workspace`: trả thư mục có đúng file, và file khôi phục khớp `git show HEAD:<file>`; gọi 2 lần không nhân đôi file.
+- [x] **Step 2: Chạy thấy fail** (module chưa có).
+- [x] **Step 3: Viết `adapter_code.py` + 3 task spec.** Mỗi task md có: mục tiêu, `write_scope`, `qc`, danh sách file gốc.
+- [x] **Step 4: Chạy test pass.** Thêm test: `execute` với `dry=True` trả run_dir có `answer.txt` rỗng và không gọi `cc-task`.
+- [x] **Step 5: Commit.**
 
 ---
 

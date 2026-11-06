@@ -43,6 +43,10 @@ test('injects one bootstrap context into a root agent', async () => {
     await fire({ agent: root, source: 'startup' })
 
     assert.equal(injected.length, 1)
+    // DSH persist payload nguyên văn thành user/message và validate id/role khi nạp lại.
+    assert.equal(injected[0].role, 'user')
+    assert.equal(typeof injected[0].id, 'string')
+    assert.ok(injected[0].id.length >= 8)
     assert.equal(injected[0].source.kind, 'superpowers')
     assert.match(injected[0].content[0].text, /# Superpowers/)
     assert.match(injected[0].content[0].text, /Tool Mapping for DeepSeek Harness/)

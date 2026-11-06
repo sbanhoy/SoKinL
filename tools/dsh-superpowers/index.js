@@ -14,6 +14,7 @@
  * a fresh injection for the compacted history.
  */
 
+import { randomUUID } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
@@ -161,7 +162,12 @@ export function apply(ctx, config = {}) {
 
     try {
       const body = await readSkill(skillPath, maxBytes)
+      // DSH ghi nguyên payload thành event user/message và bắt buộc message phải có
+      // id + role (xem dsh-session-persistence-jsonl: "lacks an identified message").
+      // Thiếu 2 trường này thì mọi session có bootstrap sẽ hỏng khi nạp lại lịch sử.
       await agent.inject({
+        id: randomUUID(),
+        role: 'user',
         content: [{ type: 'text', text: buildBootstrap(body) }],
         source: { kind: 'superpowers' },
       })

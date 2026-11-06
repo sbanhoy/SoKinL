@@ -322,14 +322,19 @@ const TYPES = [
     forWho:"Kênh chiều sâu, toà soạn không có footage quay, thương hiệu kể câu chuyện nguồn gốc.",
     ideas:["Cầu Long Biên: cây cầu đã sống lâu hơn nước Việt Nam hiện đại","Một làng nghề sống qua ba thế hệ bằng một nghề duy nhất","Con sông đổi dòng và cái chợ đi theo"],
     example:"“Cầu Long Biên” → 46 cảnh, 5 hồi, 46 ảnh Commons: gỉ sét dầm cầu → bối cảnh 1902 → xây dựng, chiến tranh, xây lại → xuống cấp và cầu mới → trả lời vì sao người ta vẫn đi bộ trên cầu. 480s, −14,6 LUFS, QC pass." },
+  { id:"website-build-reel", name:"Trang web tự dựng", cat:"sell", tags:["20s","khổ ngang","cần URL site"], okNoAsset:true, aspect:"16:9",
+    sub:"Trang web tự lắp từng khối, khung xương xanh kèm kích thước, con trỏ bấm đặt", art:"web", layout:"wide", meshName:"BROWSER FRAME 3D",
+    canDo:"Quay màn hình dựng một trang web từ đầu: khung xương hiện dần, từng khối được kéo vào đúng chỗ, con trỏ có tên bấm đặt, kết bằng CTA rơi đúng ô.",
+    need:"1 URL website đang chạy + tên 5 con trỏ (mặc định lấy tên thương hiệu và 4 sản phẩm/đội ngũ); font, màu, ảnh lấy từ chính site.",
+    result:"Video 15–25 giây khổ ngang 16:9: trang web tự lắp từng khối, khung xương xanh kèm số đo, kết ở CTA.",
+    forWho:"Studio thiết kế web, đội sản phẩm, người bán template muốn khoe quy trình dựng site.",
+    ideas:["Tôi dựng lại trang chủ shop mất 20 giây","Từ Figma tới web chạy được trong một clip","Landing page mới của tôi lắp từng khối thế nào"],
+    example:"“20 giây dựng lại trang chủ” → khung xương xanh → khối hero rơi vào → 3 card sản phẩm → footer → CTA. 20s, 1920×1080." },
 ];
 
 /* Kit chưa có bộ khung tạo project (thiếu scripts/new-project.mjs hoặc template/) — ẩn khỏi lưới
    cho tới khi có khung; đồng bộ với HIDDEN_KITS trong app/kits.mjs. */
-const HIDDEN_KIT_IDS = new Set([
-  "life-problem", "footage-bum",
-  "unboxing",
-]);
+const HIDDEN_KIT_IDS = new Set([]);
 for (let i = TYPES.length - 1; i >= 0; i--) if (HIDDEN_KIT_IDS.has(TYPES[i].id)) TYPES.splice(i, 1);
 const byId = Object.fromEntries(TYPES.map(t => [t.id, t]));
 
@@ -975,6 +980,60 @@ function filteredTypes() {
 // Kit có GIF động sinh từ chính video mẫu (tools/kit-gifs/build.sh).
 const KIT_GIF = new Set(["farm","tech","option-compare","explainer","comic","product-promo","big-canvas","life-problem","property","kinetic-type","footage-bum","saas-demo","app-teardown"]);
 
+/* Video mẫu của kit: có youtubeId thì khung mẫu phát iframe YouTube, chưa có thì hiện poster.
+   Dữ liệu do tools/youtube/build-kit-videos.mjs sinh ra trong kit-videos.js. */
+function kitMedia(t) {
+  const v = (typeof window !== "undefined" && window.KIT_VIDEOS && window.KIT_VIDEOS[t.id]) || null;
+  const id = v && v.youtubeId ? String(v.youtubeId) : "";
+  const aspectTag = (t.tags && t.tags[1]) || "";
+  const ratio = (v && v.aspect) || t.aspect || (aspectTag === "khổ ngang" ? "16:9" : "9:16");
+  return { kind: id ? "video" : "none", youtubeId: id, ratio, cssRatio: ratio.replace(":", " / ") };
+}
+
+/* Khung video mẫu ở đầu trang con: poster + nút play, bấm mới chèn iframe YouTube.
+   Tỉ lệ lấy từ dữ liệu kit (9:16, 16:9, 1:1) nên khung dọc/ngang/vuông đều đúng. */
+function heroShot(t) {
+  const m = kitMedia(t);
+  const still = `/thumbs/${t.id}.jpg`;
+  const gif = KIT_GIF.has(t.id);
+  const src = gif ? `/thumbs/${t.id}.gif` : still;
+  const alt = `${gif ? "Video mẫu dạng ảnh động" : "Khung hình mẫu"} của kiểu ${esc(t.name)}`;
+  const img = `<img src="${src}" alt="${alt}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${still}'" />`;
+  const play = m.kind === "video"
+    ? `<button class="ap-play" type="button" data-ap-play="${esc(m.youtubeId)}" aria-label="Phát video mẫu của ${esc(t.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>`
+    : "";
+  const tag = m.kind === "video" ? "Video mẫu" : "Video mẫu đang cập nhật";
+  const link = m.kind === "video"
+    ? `<a class="ap-yt-link" href="https://youtu.be/${esc(m.youtubeId)}" target="_blank" rel="noopener">Mở trên YouTube</a>`
+    : "";
+  return `<figure class="ap-shot" style="--ap-ratio: ${m.cssRatio}" data-ratio="${esc(m.ratio)}"${m.kind === "video" ? "" : ' data-empty="1"'}>
+          ${img}${play}<span class="ap-shot-tag">${tag}</span>
+        </figure>${link}`;
+}
+
+/* Bấm nút play mới nhúng iframe (youtube-nocookie) để trang không nặng và không lỗi 153. */
+function wireKitVideos(root) {
+  const scope = root || document;
+  scope.querySelectorAll("[data-ap-play]").forEach((btn) => {
+    if (btn.dataset.wired) return;
+    btn.dataset.wired = "1";
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.apPlay;
+      const fig = btn.closest(".ap-shot");
+      if (!fig || !id) return;
+      const frame = document.createElement("iframe");
+      frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+      frame.allow = "autoplay; encrypted-media; picture-in-picture";
+      frame.allowFullscreen = true;
+      frame.title = "Video mẫu";
+      fig.classList.add("playing");
+      fig.querySelector("img")?.remove();
+      btn.remove();
+      fig.prepend(frame);
+    });
+  });
+}
+
 const FINE_POINTER = typeof window !== "undefined" && window.matchMedia
   && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
@@ -1380,10 +1439,7 @@ function viewTypeWorkspace(t) {
       </div>
       <div class="ap-hero-visual">
         <div class="ap-visual-stack">
-        <figure class="ap-shot${wide ? " wide" : ""}${hasPhoto ? "" : " noimg"}">
-          ${hasPhoto ? `<img src="${KIT_GIF.has(t.id) ? `/thumbs/${t.id}.gif` : `/thumbs/${t.id}.jpg`}" alt="${KIT_GIF.has(t.id) ? "Video mẫu dạng ảnh động" : "Khung hình mẫu"} của kiểu ${esc(t.name)}" loading="lazy" decoding="async" onerror="this.remove();this.closest('.ap-shot').classList.add('noimg')" />` : ""}
-          <span class="ap-shot-tag">Video mẫu</span>
-        </figure>
+        ${heroShot(t)}
         <div class="ap-float"><i>✦</i><div><b>Dựng tự động</b><span>1–3 phút</span></div><em class="ap-float-meta">${size}</em></div>
         </div>
       </div>
@@ -1634,6 +1690,7 @@ function render(id) {
   if (currentId) {
     document.body.dataset.type = currentId;
     view.innerHTML = viewTypeWorkspace(byId[currentId]);
+    wireKitVideos(view);
     fillStyleOptions(view.querySelector("#wsStyle"), currentId).then(() => {
       initDraft(currentId);
     });

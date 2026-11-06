@@ -322,19 +322,14 @@ const TYPES = [
     forWho:"Kênh chiều sâu, toà soạn không có footage quay, thương hiệu kể câu chuyện nguồn gốc.",
     ideas:["Cầu Long Biên: cây cầu đã sống lâu hơn nước Việt Nam hiện đại","Một làng nghề sống qua ba thế hệ bằng một nghề duy nhất","Con sông đổi dòng và cái chợ đi theo"],
     example:"“Cầu Long Biên” → 46 cảnh, 5 hồi, 46 ảnh Commons: gỉ sét dầm cầu → bối cảnh 1902 → xây dựng, chiến tranh, xây lại → xuống cấp và cầu mới → trả lời vì sao người ta vẫn đi bộ trên cầu. 480s, −14,6 LUFS, QC pass." },
-  { id:"website-build-reel", name:"Trang web tự dựng", cat:"sell", tags:["20s","khổ ngang","cần URL site"],
-    sub:"Trang web tự lắp từng khối, khung xương xanh kèm kích thước, con trỏ bấm đặt", art:"web", layout:"wide", meshName:"BROWSER FRAME 3D",
-    canDo:"Quay màn hình dựng một trang web từ đầu: khung xương hiện dần, từng khối được kéo vào đúng chỗ, con trỏ có tên bấm đặt, kết bằng CTA rơi đúng ô.",
-    need:"1 URL website đang chạy + tên 5 con trỏ (mặc định lấy tên thương hiệu và 4 sản phẩm/đội ngũ); font, màu, ảnh lấy từ chính site.",
-    result:"Video 15–25 giây khổ ngang 16:9: trang web tự lắp từng khối, khung xương xanh kèm số đo, kết ở CTA.",
-    forWho:"Studio thiết kế web, đội sản phẩm, người bán template muốn khoe quy trình dựng site.",
-    ideas:["Tôi dựng lại trang chủ shop mất 20 giây","Từ Figma tới web chạy được trong một clip","Landing page mới của tôi lắp từng khối thế nào"],
-    example:"“20 giây dựng lại trang chủ” → khung xương xanh → khối hero rơi vào → 3 card sản phẩm → footer → CTA. 20s, 1920×1080." },
 ];
 
-/* Đã kiểm 2026-11-06: cả 41 kit tạo được project (3 kit cũ ẩn dùng createMode:"kit-copy").
-   Giữ set rỗng để sau này có kit chưa xong khung thì thêm id vào đây. */
-const HIDDEN_KIT_IDS = new Set([]);
+/* Kit chưa có bộ khung tạo project (thiếu scripts/new-project.mjs hoặc template/) — ẩn khỏi lưới
+   cho tới khi có khung; đồng bộ với HIDDEN_KITS trong app/kits.mjs. */
+const HIDDEN_KIT_IDS = new Set([
+  "life-problem", "footage-bum",
+  "unboxing",
+]);
 for (let i = TYPES.length - 1; i >= 0; i--) if (HIDDEN_KIT_IDS.has(TYPES[i].id)) TYPES.splice(i, 1);
 const byId = Object.fromEntries(TYPES.map(t => [t.id, t]));
 
@@ -978,16 +973,7 @@ function filteredTypes() {
 }
 
 // Kit có GIF động sinh từ chính video mẫu (tools/kit-gifs/build.sh).
-// Danh sách do tools/youtube/build-kit-videos.mjs sinh ra trong kit-videos.js.
-const KIT_GIF = new Set((typeof window !== "undefined" && window.KIT_GIF_IDS) || []);
-
-/* Video mẫu của kit: có youtubeId thì trang con phát iframe, chưa có thì hiện poster. */
-function kitMedia(t) {
-  const v = (typeof window !== "undefined" && window.KIT_VIDEOS && window.KIT_VIDEOS[t.id]) || null;
-  const id = v && v.youtubeId ? String(v.youtubeId) : "";
-  const ratio = (v && v.aspect) || t.aspect || "9:16";
-  return { kind: id ? "video" : "none", youtubeId: id, ratio, cssRatio: ratio.replace(":", " / ") };
-}
+const KIT_GIF = new Set(["farm","tech","option-compare","explainer","comic","product-promo","big-canvas","life-problem","property","kinetic-type","footage-bum","saas-demo","app-teardown"]);
 
 const FINE_POINTER = typeof window !== "undefined" && window.matchMedia
   && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -1002,49 +988,6 @@ function kitMediaImg(t, styleExtra = "") {
     return `<img class="kit-media" src="${still}" data-still="${still}" data-gif="/thumbs/${t.id}.gif" alt="Video mẫu dạng ảnh động của kiểu ${esc(t.name)}" loading="lazy" decoding="async"${style}${onerr} />`;
   }
   return `<img class="kit-media" src="${still}" alt="Khung hình từ video mẫu ${esc(t.name)}" loading="lazy" decoding="async"${style}${onerr} />`;
-}
-
-/* Khung video mẫu ở đầu trang con: poster + nút play, bấm mới chèn iframe YouTube.
-   Tỉ lệ lấy từ dữ liệu kit (9:16, 16:9, 1:1) nên khung dọc/ngang/vuông đều đúng. */
-function heroShot(t) {
-  const m = kitMedia(t);
-  const still = `/thumbs/${t.id}.jpg`;
-  const gif = KIT_GIF.has(t.id);
-  const src = gif ? `/thumbs/${t.id}.gif` : still;
-  const alt = `${gif ? "Video mẫu dạng ảnh động" : "Khung hình mẫu"} của kiểu ${esc(t.name)}`;
-  const img = `<img src="${src}" alt="${alt}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${still}'" />`;
-  const play = m.kind === "video"
-    ? `<button class="ap-play" type="button" data-ap-play="${esc(m.youtubeId)}" aria-label="Phát video mẫu của ${esc(t.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>`
-    : "";
-  const tag = m.kind === "video" ? "Video mẫu" : "Video mẫu đang cập nhật";
-  const link = m.kind === "video"
-    ? `<a class="ap-yt-link" href="https://youtu.be/${esc(m.youtubeId)}" target="_blank" rel="noopener">Mở trên YouTube</a>`
-    : "";
-  return `<figure class="ap-shot" style="--ap-ratio: ${m.cssRatio}" data-ratio="${esc(m.ratio)}"${m.kind === "video" ? "" : ' data-empty="1"'}>
-          ${img}${play}<span class="ap-shot-tag">${tag}</span>
-        </figure>${link}`;
-}
-
-function wireKitVideos(root) {
-  const scope = root || document;
-  scope.querySelectorAll("[data-ap-play]").forEach((btn) => {
-    if (btn.dataset.wired) return;
-    btn.dataset.wired = "1";
-    btn.addEventListener("click", () => {
-      const id = btn.dataset.apPlay;
-      const fig = btn.closest(".ap-shot");
-      if (!fig || !id) return;
-      const frame = document.createElement("iframe");
-      frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
-      frame.allow = "autoplay; encrypted-media; picture-in-picture";
-      frame.allowFullscreen = true;
-      frame.title = "Video mẫu";
-      fig.classList.add("playing");
-      fig.querySelector("img")?.remove();
-      btn.remove();
-      fig.prepend(frame);
-    });
-  });
 }
 
 function kitThumbFallback(img) {
@@ -1437,7 +1380,10 @@ function viewTypeWorkspace(t) {
       </div>
       <div class="ap-hero-visual">
         <div class="ap-visual-stack">
-        ${heroShot(t)}
+        <figure class="ap-shot${wide ? " wide" : ""}${hasPhoto ? "" : " noimg"}">
+          ${hasPhoto ? `<img src="${KIT_GIF.has(t.id) ? `/thumbs/${t.id}.gif` : `/thumbs/${t.id}.jpg`}" alt="${KIT_GIF.has(t.id) ? "Video mẫu dạng ảnh động" : "Khung hình mẫu"} của kiểu ${esc(t.name)}" loading="lazy" decoding="async" onerror="this.remove();this.closest('.ap-shot').classList.add('noimg')" />` : ""}
+          <span class="ap-shot-tag">Video mẫu</span>
+        </figure>
         <div class="ap-float"><i>✦</i><div><b>Dựng tự động</b><span>1–3 phút</span></div><em class="ap-float-meta">${size}</em></div>
         </div>
       </div>
@@ -1458,20 +1404,74 @@ function viewTypeWorkspace(t) {
     <section class="ap-card ap-composer" id="ap-composer">
       <header class="ap-comp-head">
         <div>
-          <h2>Tạo video</h2>
-          <p>Gõ một câu mô tả hoặc chọn câu mẫu — hệ thống tự lên kịch bản, chọn giọng đọc và dựng hoàn chỉnh.</p>
+          <h2>Bước 1 (Bắt buộc): Khởi tạo Ý tưởng &amp; Đóng gói Project</h2>
+          <p>Nhập nội dung (hoặc bấm 1 Thẻ Ý Tưởng Tức Thì bên dưới), chọn Playbook &amp; Style của Kit rồi bấm <b>Tạo Video &amp; Đóng Gói Project Riêng</b>. Hệ thống sẽ dựng video đầu tiên (v1) và đóng gói thành Project riêng lưu trực tiếp trên máy/điện thoại của bạn.</p>
         </div>
-        <span class="ap-ready"><i></i><span class="ap-ready-text">Sẵn sàng</span></span>
+        <span class="ap-ready"><i></i><span class="ap-ready-text">Miễn phí · Lưu tại máy bạn</span></span>
       </header>
 
-      <div class="ap-block">
-        <div class="ap-label-row"><span class="ap-label">Gợi ý mẫu</span><span class="ap-hint">bấm để điền nhanh</span></div>
-        <div class="gd-ideas">${ideas}</div>
+      <!-- [BIG UPDATE v12] KHO LƯU TRỮ TRÊN MÁY NGƯỜI DÙNG (CLIENT-OWNED VAULT) -->
+      <div class="su-vault-bar" id="wsClientVaultBar">
+        <div class="su-vault-info">
+          <span class="su-vault-badge">🔒 Zero Mac mini Retention</span>
+          <span>Project, kịch bản &amp; lịch sử chỉnh sửa được lưu trực tiếp trên <b>Trình duyệt / Máy tính / Điện thoại / Cloud riêng</b> của bạn (không giữ cố định trên Mac mini).</span>
+        </div>
+        <div class="su-vault-actions">
+          <button type="button" class="fc-btn sm ghost" id="wsBtnBindLocalFolder" title="Gắn thư mục trên máy tính hoặc iCloud / Google Drive để tự động đồng bộ file .sokinl-project.json">📂 Gắn thư mục máy / Cloud</button>
+          <label class="fc-btn sm ghost" style="cursor:pointer;margin:0" title="Mở lại file .sokinl-project.json từ máy tính hoặc điện thoại của bạn">
+            📤 Mở file Project (.json)
+            <input type="file" id="wsImportVaultFile" accept=".json,application/json" style="display:none" />
+          </label>
+        </div>
+      </div>
+
+      <!-- [BIG UPDATE v12] 2 CHẾ ĐỘ NGƯỜI DÙNG + PLAYBOOK & STYLE RIÊNG CỦA TỪNG KIT -->
+      <div class="su-kit-studio-box" id="wsKitPlaybooksBox">
+        <div class="su-persona-row">
+          <span class="ap-label">Mục tiêu của bạn:</span>
+          <div class="su-persona-tabs" role="tablist">
+            <button type="button" class="su-persona-tab on" data-persona-mode="casual" aria-selected="true">
+              ⚡ <b>Làm nhanh đăng MXH</b> <span>(Chọn ý tưởng → Có ngay video v1)</span>
+            </button>
+            <button type="button" class="su-persona-tab" data-persona-mode="marketer" aria-selected="false">
+              🎯 <b>Edit chuyên sâu Marketing</b> <span>(Đóng gói Project → Mở cửa sổ FrameJam chỉnh sửa sâu)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="su-ideation-wrap">
+          <div class="ap-label-row">
+            <span class="ap-label">💡 Thẻ Ý Tưởng Tức Thì (Không cần suy nghĩ bắt đầu từ đâu)</span>
+            <span class="ap-hint">bấm 1 chạm để điền kịch bản + tự chọn Playbook &amp; Style chuẩn nhất</span>
+          </div>
+          <div class="su-ideation-grid" id="wsIdeationCardsGrid">
+            <div class="gd-ideas">${ideas}</div>
+          </div>
+        </div>
+
+        <div class="su-pb-style-grid">
+          <div class="su-pb-col">
+            <div class="ap-label-row">
+              <span class="ap-label">📐 Kit Playbook (Công thức kịch bản &amp; nhịp dựng)</span>
+              <span class="ap-hint" id="wsPlaybookCountHint">3 Playbooks riêng cho ${esc(t.name)}</span>
+            </div>
+            <div class="su-card-list" id="wsKitPlaybooksList"></div>
+            <input type="hidden" id="wsSelectedPlaybook" value="${esc(t.id)}--instant-social" />
+          </div>
+          <div class="su-st-col">
+            <div class="ap-label-row">
+              <span class="ap-label">🎨 Kit Visual Style (Bảng màu, Font &amp; Chuyển cảnh)</span>
+              <span class="ap-hint" id="wsStyleCountHint">Chuẩn FrameJam</span>
+            </div>
+            <div class="su-card-list" id="wsKitStylesList"></div>
+            <input type="hidden" id="wsSelectedKitStyle" value="" />
+          </div>
+        </div>
       </div>
 
       <div id="wsDraftSlot"></div>
       <div class="ap-block">
-        <div class="ap-label-row"><label class="ap-label" for="wsPrompt">Nội dung bạn muốn làm</label><span class="ap-hint">viết bằng tiếng Việt tự nhiên</span></div>
+        <div class="ap-label-row"><label class="ap-label" for="wsPrompt">Nội dung video bạn muốn làm (Bắt buộc nhập hoặc chọn gợi ý ở trên)</label><span class="ap-hint">viết bằng tiếng Việt tự nhiên</span></div>
         <div class="ap-field">
           <span class="ap-field-icon" aria-hidden="true">✦</span>
           <input id="wsPrompt" value="" placeholder="${esc(t.ideas[0])}" autocomplete="off" aria-label="Mô tả video" />
@@ -1496,8 +1496,8 @@ function viewTypeWorkspace(t) {
       ${sellDisclosureHtml}
 
       <div class="ap-cta-row">
-        <button id="wsBuild" class="ap-btn ap-btn-primary ap-btn-lg" type="button">Dựng video</button>
-        <span class="ap-cta-note">Thường mất 1–3 phút · nhận file MP4, ảnh bìa và phụ đề</span>
+        <button id="wsBuild" class="ap-btn ap-btn-primary ap-btn-lg" type="button">🚀 Tạo Video &amp; Đóng Gói Project Riêng</button>
+        <span class="ap-cta-note">Tạo bản v1 trong 1–3 phút · đóng gói thành Project chuẩn FrameJam lưu về máy bạn</span>
       </div>
       <p class="gd-start${warn}">${g.start}</p>
       <div class="reply" id="wsReply"></div>
@@ -1634,7 +1634,6 @@ function render(id) {
   if (currentId) {
     document.body.dataset.type = currentId;
     view.innerHTML = viewTypeWorkspace(byId[currentId]);
-    wireKitVideos(view);
     fillStyleOptions(view.querySelector("#wsStyle"), currentId).then(() => {
       initDraft(currentId);
     });
@@ -1856,14 +1855,33 @@ function bindWorkspaceControls(id) {
   if (wsBuild) {
     const runBuild = async () => {
       const inp = document.getElementById("wsPrompt");
-      const v = ((inp && inp.value) || "").trim() || (byId[id] && byId[id].ideas && byId[id].ideas[0]) || byId[id]?.name || "";
+      const rawInput = ((inp && inp.value) || "").trim();
+      const prod = intakeProduct();
       const box = document.getElementById("wsReply");
       if (!box) return;
+      // Bắt buộc bước 1: Người dùng phải nhập nội dung, chọn ít nhất 1 thẻ ý tưởng mẫu hoặc đính kèm file/sản phẩm trước khi đóng gói Project!
+      if (!rawInput && (!pendingItems || pendingItems.length === 0) && !prod) {
+        box.className = "reply show";
+        box.innerHTML = `<div class="bld" style="border-color:#f59e0b;background:rgba(245,158,11,0.08)">
+          <div class="bld-head" style="color:#d97706">👆 Bước 1 bắt buộc: Hãy nhập ý tưởng hoặc bấm chọn 1 Thẻ Ý Tưởng Tức Thì ở trên trước khi Tạo Video!</div>
+          <div style="font-size:12.5px;color:var(--ink2);margin-top:4px">Giống 100% quy trình của FrameJam: bạn chỉ cần nhập vài từ hoặc bấm vào 1 thẻ gợi ý có sẵn ở trên, Studio sẽ đóng gói thành Project riêng cho bạn để tạo video v1 và mở cửa sổ FrameJam chỉnh sửa.</div>
+        </div>`;
+        if (inp) {
+          inp.focus();
+          inp.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        return;
+      }
+      const v = rawInput || (prod && prod.name) || (byId[id] && byId[id].ideas && byId[id].ideas[0]) || byId[id]?.name || "";
+      const selectedPlaybookId = document.getElementById("wsSelectedPlaybook")?.value || `${id}--instant-social`;
+      const selectedKitStyleId = document.getElementById("wsSelectedKitStyle")?.value || "";
+      const activePersonaBtn = document.querySelector(".su-persona-tab.on");
+      const personaMode = activePersonaBtn?.dataset?.personaMode || "casual";
       const oldTxt = wsBuild.textContent;
       wsBuild.disabled = true;
-      wsBuild.textContent = "Đang dựng…";
+      wsBuild.textContent = "⏳ Đang đóng gói Project & dựng v1…";
       box.className = "reply show";
-      box.innerHTML = `<div class="bld"><div class="bld-head">⏳ Đang khởi tạo dự án…</div></div>`;
+      box.innerHTML = `<div class="bld"><div class="bld-head">⏳ Đang đóng gói Project riêng (${esc(selectedPlaybookId)}) &amp; khởi tạo kịch bản…</div></div>`;
       try {
         if (pendingItems && pendingItems.length) {
           await Promise.all(pendingItems.map(it => {
@@ -1884,7 +1902,16 @@ function bindWorkspaceControls(id) {
         const qs = await fetch("/api/quickstart", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ prompt: v, kit: id, files: pendingFiles, product: intakeProduct(), style: intakeStyle() })
+          body: JSON.stringify({
+            prompt: v,
+            kit: id,
+            files: pendingFiles,
+            product: prod,
+            style: intakeStyle(),
+            styleId: selectedKitStyleId || undefined,
+            playbookId: selectedPlaybookId,
+            personaMode
+          })
         });
         const data = await qs.json().catch(() => ({}));
         if (!qs.ok || !data.ok) {
@@ -2277,11 +2304,172 @@ function bindWorkspaceControls(id) {
     });
   }
 
-  // Tự động khôi phục job đang chạy hoặc mở ngay trình chỉnh sửa FrameJam v7 Clone cho từng Kit
+  // [BIG UPDATE v12] Nạp bộ Playbooks, Styles & Thẻ Ý Tưởng Tức Thì riêng của Kit + Khởi tạo Client Vault
+  (async function mountKitPlaybooksAndVault() {
+    const pbListEl = document.getElementById("wsKitPlaybooksList");
+    const stListEl = document.getElementById("wsKitStylesList");
+    const ideaGridEl = document.getElementById("wsIdeationCardsGrid");
+    const pbInput = document.getElementById("wsSelectedPlaybook");
+    const stInput = document.getElementById("wsSelectedKitStyle");
+    const wsInp = document.getElementById("wsPrompt");
+    const wsStyleSel = document.getElementById("wsStyle");
+
+    // Chuyển tab Persona (Casual vs Marketer)
+    document.querySelectorAll(".su-persona-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".su-persona-tab").forEach((b) => {
+          b.classList.remove("on");
+          b.setAttribute("aria-selected", "false");
+        });
+        tab.classList.add("on");
+        tab.setAttribute("aria-selected", "true");
+        const mode = tab.dataset.personaMode;
+        const targetPb = mode === "marketer" ? `${id}--marketing-conversion` : `${id}--instant-social`;
+        const card = pbListEl?.querySelector(`[data-pb-id="${targetPb}"]`);
+        if (card) card.click();
+      });
+    });
+
+    // Nút gắn thư mục máy tính / Cloud riêng & Mở file .sokinl-project.json
+    const bindBtn = document.getElementById("wsBtnBindLocalFolder");
+    if (bindBtn && window.SoKinLClientVault) {
+      bindBtn.addEventListener("click", async () => {
+        const res = await window.SoKinLClientVault.bindLocalSyncDirectory();
+        if (res.ok) {
+          bindBtn.textContent = `✓ Đã gắn: ${res.folderName}`;
+          bindBtn.classList.add("primary");
+        } else if (res.message) {
+          alert(res.message);
+        }
+      });
+    }
+    const impInput = document.getElementById("wsImportVaultFile");
+    if (impInput && window.SoKinLClientVault) {
+      impInput.addEventListener("change", async () => {
+        const file = impInput.files?.[0];
+        if (!file) return;
+        const box = document.getElementById("wsReply");
+        if (box) {
+          box.className = "reply show";
+          box.innerHTML = `<div class="bld"><div class="bld-head">⏳ Đang khôi phục Project từ thiết bị của bạn…</div></div>`;
+        }
+        try {
+          const res = await window.SoKinLClientVault.importProjectFromJsonFile(file);
+          if (res?.projectId && box) {
+            await finishBuild(res.projectId, box, null);
+          }
+        } catch (err) {
+          alert("Không mở được file Project: " + err.message);
+        }
+      });
+    }
+
+    try {
+      const r = await fetch(`/api/kits/${encodeURIComponent(id)}/playbooks-styles`);
+      if (!r.ok) return;
+      const bundle = await r.json();
+      const playbooks = Array.isArray(bundle.playbooks) ? bundle.playbooks : [];
+      const styles = Array.isArray(bundle.styles) ? bundle.styles : [];
+      const ideationCards = Array.isArray(bundle.ideationCards) ? bundle.ideationCards : [];
+
+      if (ideaGridEl && ideationCards.length) {
+        ideaGridEl.innerHTML = ideationCards.map((card) => `
+          <button type="button" class="su-idea-card" data-idea-prompt="${esc(card.promptToFill)}" data-idea-pb="${esc(card.recommendedPlaybookId)}" data-idea-st="${esc(card.recommendedStyleId)}">
+            <div class="su-idea-top">
+              <span class="su-idea-badge">${esc(card.badge)}</span>
+              <span class="su-idea-time">⏱ ${card.estimatedSeconds || 30}s</span>
+            </div>
+            <div class="su-idea-title">“${esc(card.promptToFill)}”</div>
+            <div class="su-idea-hook">🎯 Hook: ${esc(card.hookPreview)}</div>
+          </button>
+        `).join("");
+        ideaGridEl.querySelectorAll("[data-idea-prompt]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            ideaGridEl.querySelectorAll(".su-idea-card").forEach((b) => b.classList.remove("on"));
+            btn.classList.add("on");
+            if (wsInp) {
+              wsInp.value = btn.dataset.ideaPrompt || "";
+              wsInp.focus();
+            }
+            const pbId = btn.dataset.ideaPb;
+            const stId = btn.dataset.ideaSt;
+            if (pbId && pbListEl) {
+              const pbBtn = pbListEl.querySelector(`[data-pb-id="${pbId}"]`);
+              if (pbBtn) pbBtn.click();
+            }
+            if (stId && stListEl) {
+              const stBtn = stListEl.querySelector(`[data-st-id="${stId}"]`);
+              if (stBtn) stBtn.click();
+            }
+          });
+        });
+      }
+
+      if (pbListEl && playbooks.length) {
+        pbListEl.innerHTML = playbooks.map((pb, idx) => `
+          <button type="button" class="su-pick-card${idx === 0 ? " on" : ""}" data-pb-id="${esc(pb.id)}" data-pb-feat="${esc((pb.featuredStyles || [])[0] || "")}">
+            <div class="su-pick-head">
+              <b>${esc(pb.name)}</b>
+              <span class="fc-kbd">${esc(pb.format || "9:16")}</span>
+            </div>
+            <div class="su-pick-desc">${esc(pb.tagline)}</div>
+          </button>
+        `).join("");
+        if (pbInput && playbooks[0]) pbInput.value = playbooks[0].id;
+        pbListEl.querySelectorAll("[data-pb-id]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            pbListEl.querySelectorAll(".su-pick-card").forEach((b) => b.classList.remove("on"));
+            btn.classList.add("on");
+            if (pbInput) pbInput.value = btn.dataset.pbId || "";
+          });
+        });
+      }
+
+      if (stListEl && styles.length) {
+        stListEl.innerHTML = styles.map((st, idx) => {
+          const pal = st.palette || {};
+          const swatches = [pal.background || pal.paper, pal.text || pal.ink, pal.accent, pal.secondary].filter(Boolean).slice(0, 4);
+          return `
+            <button type="button" class="su-pick-card${idx === 0 ? " on" : ""}" data-st-id="${esc(st.id)}" data-raw-st="${esc(st.rawStyleId || "")}">
+              <div class="su-pick-head">
+                <b>${esc(st.name)}</b>
+                <span class="su-swatch-row">${swatches.map((c) => `<i style="background:${esc(c)}"></i>`).join("")}</span>
+              </div>
+              <div class="su-pick-desc">${esc(st.tagline)}</div>
+            </button>
+          `;
+        }).join("");
+        if (stInput && styles[0]) stInput.value = styles[0].id;
+        stListEl.querySelectorAll("[data-st-id]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            stListEl.querySelectorAll(".su-pick-card").forEach((b) => b.classList.remove("on"));
+            btn.classList.add("on");
+            if (stInput) stInput.value = btn.dataset.stId || "";
+            if (wsStyleSel && btn.dataset.rawSt) wsStyleSel.value = btn.dataset.rawSt;
+          });
+        });
+      }
+    } catch {}
+  })();
+
+  // [BIG UPDATE v12] Tuân thủ nghiêm ngặt quy trình 2 bước của FrameJam:
+  // - Bước 1: Người dùng vào Kit phải nhập thông tin / chọn ý tưởng + Playbook + Style rồi bấm "Tạo Video & Đóng Gói Project" ít nhất 1 lần.
+  // - KHÔNG tự động nạp sẵn project mẫu của server làm mở cửa sổ FrameJam trước khi người dùng tạo video.
+  // - Chỉ khôi phục khi có Job đang dựng dở, hoặc hiển thị danh sách Project đã lưu trên chính thiết bị của người dùng (Client Vault) để họ bấm mở lại nếu muốn.
   (async function restoreSessionIfNeeded() {
     const box = document.getElementById("wsReply");
     if (!box) return;
     try {
+      const uParams = new URLSearchParams(location.search);
+      const explicitProject = uParams.get("project");
+      if (explicitProject) {
+        box.className = "reply show";
+        if (window.SoKinLClientVault) {
+          await window.SoKinLClientVault.ensureProjectHydratedForFrameJam(explicitProject).catch(() => {});
+        }
+        await finishBuild(explicitProject, box, null);
+        return;
+      }
       const rawActive = localStorage.getItem("sokinlActiveJob");
       if (rawActive) {
         const saved = JSON.parse(rawActive);
@@ -2290,44 +2478,57 @@ function bindWorkspaceControls(id) {
           if (r.ok) {
             const jd = await r.json();
             const job = jd.job || {};
-            box.className = "reply show";
             if (job.state === "done") {
               localStorage.removeItem("sokinlActiveJob");
+              box.className = "reply show";
               await finishBuild(saved.projectId, box, Math.max(1, Math.round((Date.now() - (saved.t0 || Date.now())) / 1000)));
               return;
             }
           }
         }
       }
-      const isStalePeanut = (obj) => /đậu phộng|dau\s*phong|dau[-_]phong|co-thon-nu-viet-nam-ban|dau-lac-nguyen-chat/i.test(JSON.stringify(obj || {}));
-      const pRes = await fetch("/api/projects");
-      let kitProjects = [];
-      if (pRes.ok) {
-        const pData = await pRes.json().catch(() => ({}));
-        const list = Array.isArray(pData.projects) ? pData.projects : (Array.isArray(pData) ? pData : []);
-        kitProjects = list.filter((p) => p && p.kit === id && !isStalePeanut(p));
-      }
-      const rawDone = localStorage.getItem("sokinlLastDoneProject:" + id);
-      if (rawDone) {
-        const doneObj = JSON.parse(rawDone);
-        if (isStalePeanut(doneObj)) {
-          localStorage.removeItem("sokinlLastDoneProject:" + id);
-        } else if (doneObj && doneObj.projectId && Date.now() - (doneObj.at || 0) < 30 * 60 * 1000) {
+      // Hiển thị gọn danh sách Project của riêng người dùng lưu trên trình duyệt/máy tính (IndexedDB Client Vault)
+      if (window.SoKinLClientVault) {
+        const vaultList = await window.SoKinLClientVault.listProjectsFromBrowserVault({ kit: id }).catch(() => []);
+        if (Array.isArray(vaultList) && vaultList.length > 0) {
           box.className = "reply show";
-          await finishBuild(doneObj.projectId, box, doneObj.secs || 20, kitProjects);
-          return;
+          box.innerHTML = `<div class="su-vault-saved-box">
+            <div class="su-vault-saved-head">
+              <b>📁 Project của bạn đã lưu trên thiết bị này (${vaultList.length})</b>
+              <span>Bấm để mở lại cửa sổ FrameJam chỉnh sửa tiếp hoặc tải file .json về máy</span>
+            </div>
+            <div class="su-vault-saved-list">
+              ${vaultList.slice(0, 6).map((vp) => `
+                <div class="su-vault-saved-item">
+                  <div>
+                    <b>${esc(vp.title || vp.projectId)}</b>
+                    <span>Cập nhật: ${new Date(vp.savedAt || Date.now()).toLocaleString("vi-VN")}</span>
+                  </div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap">
+                    <button type="button" class="fc-btn sm primary" data-open-vault-proj="${esc(vp.projectId)}">🎬 Mở cửa sổ FrameJam &amp; Chỉnh sửa</button>
+                    <button type="button" class="fc-btn sm ghost" data-dl-vault-proj="${esc(vp.projectId)}">💾 Tải .json</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>`;
+          box.querySelectorAll("[data-open-vault-proj]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              const pid = btn.dataset.openVaultProj;
+              btn.disabled = true;
+              btn.textContent = "⏳ Đang nạp Project…";
+              await window.SoKinLClientVault.ensureProjectHydratedForFrameJam(pid).catch(() => {});
+              await finishBuild(pid, box, null);
+            });
+          });
+          box.querySelectorAll("[data-dl-vault-proj]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              const pid = btn.dataset.dlVaultProj;
+              await window.SoKinLClientVault.downloadProjectJsonToDevice(pid);
+            });
+          });
         }
       }
-      // Tự động nạp dự án mẫu chính thức của Kit (sample: true, VD: Chanh vàng ngâm mật ong rừng cho kit farm)
-      // hoặc dự án sạch đã có sẵn video MP4 để người dùng bấm vào bất kỳ Kit nào cũng có ngay video thật,
-      // filmstrip 12 khung hình, transcript từng từ và ghim toạ độ hoạt động 100% như FrameJam gốc!
-      const defaultProj =
-        kitProjects.find((p) => p.sample && p.hasVideo) ||
-        kitProjects.find((p) => p.hasVideo) ||
-        kitProjects[0] ||
-        null;
-      box.className = "reply show";
-      await finishBuild(defaultProj ? defaultProj.id : null, box, null, kitProjects);
     } catch {}
   })();
 
@@ -2506,7 +2707,36 @@ function bindWorkspaceControls(id) {
         ? `Dự án: ${detail.title || projectId} · Version ${activeVersionNum} of ${versions.length}`
         : `Chế độ xem & cấu hình trực tiếp trên Kit ${kitMeta.name || id} (bấm Dựng video ở trên hoặc ghim chỉnh sửa ngay)`;
 
+    // Tự động đồng bộ Project vừa đóng gói về Kho lưu trữ trên trình duyệt/máy tính của người dùng (Client Vault)
+    if (projectId && window.SoKinLClientVault) {
+      window.SoKinLClientVault.syncProjectFromServerToClient(projectId).catch(() => {});
+    }
+
     box.innerHTML = `<div class="fc-rshell${projectId ? " bld-done" : ""}" id="fcRootShell">
+      <!-- [BIG UPDATE v12] BANNER ĐÓNG GÓI PROJECT & PHÂN LUỒNG 2 NHÓM NGƯỜI DÙNG -->
+      ${projectId ? `<div class="su-postbuild-banner">
+        <div class="su-pb-col-casual">
+          <div class="su-pb-tag">🎉 ĐÃ ĐÓNG GÓI PROJECT RIÊNG · LƯU TRÊN MÁY BẠN</div>
+          <h4>1. Dành cho người làm nhanh đăng MXH</h4>
+          <p>Video gợi ý đầu tiên (<b>v1</b>) đã dựng xong! Bạn có thể tải ngay MP4 về điện thoại/máy tính để đăng mạng xã hội hoặc lưu gói Project về Cloud riêng.</p>
+          <div class="su-pb-actions">
+            ${initVideoSrc ? `<a class="fc-btn sm primary" href="${esc(initDlHref)}" download>⬇ Tải ngay Video MP4 (v1)</a>` : ""}
+            <button type="button" class="fc-btn sm" id="fcBtnSaveVaultJson" title="Tải file .sokinl-project.json về máy tính, điện thoại hoặc Google Drive / iCloud của bạn">💾 Lưu Project về Máy/Cloud (.json)</button>
+            <a class="fc-btn sm ghost" href="/api/vault/export/${encodeURIComponent(projectId)}.zip" download>📦 Tải Gói Đầy Đủ (.zip)</a>
+            <button type="button" class="fc-btn sm ghost" id="fcBtnPurgeServerCopy" style="color:var(--fc-danger)" title="Xoá ngay bản tạm trên Mac mini sau khi đã lưu về máy bạn">🧹 Xoá bản tạm trên Mac mini</button>
+          </div>
+        </div>
+        <div class="su-pb-col-pro">
+          <div class="su-pb-tag pro">🎯 DÀNH CHO NGƯỜI CẦN EDIT CHUYÊN SÂU ĐỂ MARKETING</div>
+          <h4>2. Tự do chỉnh sửa bằng bộ công cụ FrameJam</h4>
+          <p>Muốn sửa câu chữ, chấm ghim toạ độ (Pin), khoanh vùng đoạn giây (Range), đổi Playbook/Style và xuất bản <b>v2, v3</b>? Hãy mở cửa sổ FrameJam riêng cho Project này!</p>
+          <div class="su-pb-actions">
+            <button type="button" class="fc-btn sm primary" id="fcBtnOpenFramejamWindow" style="background:#d4ff3a;color:#0c0c0d;font-weight:700">🎬 Mở Cửa Sổ FrameJam Cho Project Này ↗</button>
+            <button type="button" class="fc-btn sm" id="fcBtnFocusInlineEditor">✎ Chỉnh sửa ngay bên dưới</button>
+          </div>
+        </div>
+      </div>` : ""}
+
       <!-- 1. TOP HEADER BAR -->
       <div class="fc-rhead">
         <div class="fc-rhead-left">

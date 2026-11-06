@@ -59,6 +59,29 @@ import {
   generateFramejamFeedbackPrompt,
   applyAllFramejamCommentsToProject,
 } from "./tools/framejam-bridge.mjs";
+import {
+  buildKitPlaybooks,
+  buildKitStyles,
+  buildIdeationCards,
+  getKitPlaybooksAndStylesBundle,
+  listAllStudioAndFramejamCatalog,
+  resolvePlaybookById,
+  resolveStyleById,
+} from "./tools/kit-playbooks-styles.mjs";
+import {
+  registerEphemeralProject,
+  touchEphemeralProject,
+  purgeProjectFromServerDisk,
+  sweepExpiredEphemeralProjects,
+  buildClientVaultSnapshot,
+  createPortableProjectZip,
+  restoreProjectFromClientSnapshot,
+} from "./tools/ephemeral-vault.mjs";
+import {
+  MCP_SERVER_INFO,
+  MCP_TOOLS,
+  handleMcpJsonRpc,
+} from "./mcp-server.mjs";
 
 let editValidateMod = null;
 async function getEditValidate() {
@@ -1052,17 +1075,25 @@ route("POST", /^\/api\/quickstart$/, async (req, res) => {
   let n = 2;
   while (existsSync(path.join(WORKSPACE, slug))) slug = `${base}-${n++}`;
 
+  const playbookId = body.playbookId ? String(body.playbookId).trim() : `${kitId}--instant-social`;
+  const framejamStyleId = body.styleId ? String(body.styleId).trim() : `${kitId}--${styleId}`;
+  const personaMode = body.personaMode === "marketer" ? "marketer" : "casual";
+
   const intake = {
     prompt,
     product,
     kit: kitId,
     style: styleId,
+    styleId: framejamStyleId,
+    playbookId,
+    personaMode,
     length: Number(body.length) || route.runtime || 30,
     files: files.map((f) => ({
       name: String(f.name || "file"),
       size: f.size || (f.data ? Buffer.byteLength(String(f.data), "base64") : 0),
     })),
     clientId: req.clientId,
+    ephemeral: true,
     createdAt: new Date().toISOString(),
   };
 
@@ -1074,6 +1105,11 @@ route("POST", /^\/api\/quickstart$/, async (req, res) => {
   }
   const id = created.project.id;
   const dir = safeProjectDir(id);
+
+  // Đăng ký Project tạm thời trên Mac mini (tự động giải phóng ổ cứng sau khi đồng bộ về máy khách)
+  try {
+    registerEphemeralProject(id, dir);
+  } catch {}
 
   // Intake trước, làm sau: ghi data/intake.json TRƯỚC mọi bước nặng
   writeJsonAtomic(path.join(dir, "data", "intake.json"), intake);
@@ -1125,7 +1161,7 @@ route("POST", /^\/api\/quickstart$/, async (req, res) => {
       try {
         prev = JSON.parse(readFileSync(qPath, "utf8"));
       } catch {}
-      writeJsonAtomic(qPath, { ...prev, mode: "auto-draft", selected_kit: kitId, reason: route.reason, note: route.reason, ...(product ? { product } : {}) });
+      writeJsonAtomic(qPath, { ...prev, mode: "auto-draft", selected_kit: kitId, playbookId, styleId: framejamStyleId, personaMode, reason: route.reason, note: route.reason, ...(product ? { product } : {}) });
     } catch {}
   } else {
     // [GEMINI-V5 — làm thay DSH]: Chuyển đổi nội dung mô tả của người dùng vào đúng schema của 10+ kit chuyên biệt
@@ -1141,12 +1177,15 @@ route("POST", /^\/api\/quickstart$/, async (req, res) => {
         : kitId === "profile-intro"
           ? "data/profile.json + data/facts.md"
           : "data/script.json + data/storyboard.json";
-    try { writeJsonAtomic(path.join(dir, "data", "quality.json"), { mode: "kit-adapted", selected_kit: kitId, reason: route.reason, note: `Kit ${kit.name}: đã khởi tạo theo mô tả (${route.reason}) trên ${target}.` }); } catch {}
+    try { writeJsonAtomic(path.join(dir, "data", "quality.json"), { mode: "kit-adapted", selected_kit: kitId, playbookId, styleId: framejamStyleId, personaMode, reason: route.reason, note: `Kit ${kit.name}: đã khởi tạo theo mô tả (${route.reason}) trên ${target}.` }); } catch {}
   }
   await ensureProjectBasics(dir, kitId);
+  try {
+    applyFramejamStyleToProject(dir, { styleId: framejamStyleId, playbookId, kitId });
+  } catch {}
   json(res, 201, {
     ok: true,
-    route: { ...route, kit: kitId, style: styleId },
+    route: { ...route, kit: kitId, style: styleId, playbookId, styleId: framejamStyleId },
     project: projectDetail(id),
     job: null,
     drive: driveResults,
@@ -2623,14 +2662,78 @@ route("GET", /^\/(?:review\/[^/]+|pick\/[^/]+|styles|playbooks)$/, async (req, r
   streamFileWithRange(req, res, fjIndex);
 });
 
+/* ------------------------------------------------- [BIG UPDATE v12] KIT PLAYBOOKS/STYLES, CLIENT VAULT & MCP SERVER */
+// 1. Lấy trọn bộ Playbooks, Styles và Thẻ Ý Tưởng Tức Thì (Ideation Cards) riêng của từng Kit
+route("GET", /^\/api\/kits\/([a-z0-9-]+)\/playbooks-styles$/, async (req, res, [kitId]) => {
+  const u = new URL(req.url, "http://local");
+  const topic = u.searchParams.get("topic") || "";
+  json(res, 200, getKitPlaybooksAndStylesBundle(kitId, topic));
+});
+
+// 2. Tạo nhanh 3 phương án Ý tưởng + Hook + Gợi ý Playbook/Style cho người dùng chưa biết bắt đầu từ đâu
+route("POST", /^\/api\/ideate$/, async (req, res) => {
+  const body = await readJsonBody(req);
+  const kitId = String(body.kitId || body.kit || "farm");
+  const topic = String(body.topic || body.prompt || "");
+  json(res, 200, getKitPlaybooksAndStylesBundle(kitId, topic));
+});
+
+// 3. Client-Owned Storage Vault API (Lưu về Máy tính / Laptop / Điện thoại / Cloud riêng, giải phóng Mac mini)
+route("GET", /^\/api\/vault\/snapshot\/([a-zA-Z0-9_-]+)$/, async (_req, res, [id]) => {
+  const snapshot = buildClientVaultSnapshot(id, WORKSPACE);
+  json(res, 200, { ok: true, snapshot });
+});
+
+route("GET", /^\/api\/vault\/export\/([a-zA-Z0-9_-]+)\.zip$/, async (req, res, [id]) => {
+  const zipInfo = createPortableProjectZip(id, WORKSPACE);
+  streamFileWithRange(req, res, zipInfo.zipPath, zipInfo.filename);
+});
+
+route("POST", /^\/api\/vault\/import$/, async (req, res) => {
+  const body = await readJsonBody(req, 32 * 1024 * 1024, "Gói dữ liệu Project quá lớn");
+  const snapshot = body.snapshot || body;
+  const restored = restoreProjectFromClientSnapshot(snapshot, WORKSPACE);
+  invalidateProjectList?.();
+  json(res, 201, restored);
+});
+
+route("POST", /^\/api\/vault\/purge\/([a-zA-Z0-9_-]+)$/, async (_req, res, [id]) => {
+  const out = purgeProjectFromServerDisk(id, WORKSPACE);
+  invalidateProjectList?.();
+  json(res, out.ok ? 200 : 400, out);
+});
+
+// 4. Dual Architecture: HTTP MCP Endpoint (/mcp & /api/mcp) cho Claude, Cursor, Codex, DSH, Gemini
+route("GET", /^\/(?:api\/)?mcp$/, async (_req, res) => {
+  json(res, 200, {
+    ok: true,
+    serverInfo: MCP_SERVER_INFO,
+    tools: MCP_TOOLS,
+    stdioCommand: `node ${path.join(APP_DIR, "mcp-server.mjs")}`,
+    httpEndpoint: "https://studio.kimminso.com/mcp",
+  });
+});
+
+route("POST", /^\/(?:api\/)?mcp$/, async (req, res) => {
+  const body = await readJsonBody(req, 16 * 1024 * 1024);
+  const rpcRes = await handleMcpJsonRpc(body);
+  json(res, 200, rpcRes || { jsonrpc: "2.0", result: {} });
+});
+
+// Tự động quét & giải phóng các Project tạm thời đã hết hạn trên Mac mini mỗi 5 phút
+setInterval(() => {
+  try {
+    sweepExpiredEphemeralProjects(WORKSPACE);
+  } catch {}
+}, 5 * 60 * 1000).unref();
+
 /* ---------------------------------------------------------------- server */
 const server = http.createServer(async (req, res) => {
   // Baseline security headers (áp cho mọi response, kể cả /login và 404)
   res.setHeader("Strict-Transport-Security", "max-age=15552000; includeSubDomains");
   res.setHeader("X-Frame-Options", "SAMEORIGIN");
   res.setHeader("X-Content-Type-Options", "nosniff");
-  // Gửi origin (không gửi path) khi sang domain khác — YouTube embed cần referer, thiếu thì lỗi 153.
-  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.setHeader("Referrer-Policy", "no-referrer");
   try {
     let clientId = getCookie(req, "sokinl_client");
     if (!clientId) {

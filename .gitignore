@@ -126,3 +126,14 @@ kits/*/renders/
 kits/*/assets/
 *.app/
 *.dmg/
+
+# ===== SoKinL Studio v12 (2026-11-06) =====
+# Gói Project người dùng + hàng đợi ephemeral của Mac mini: dữ liệu người dùng, không vào git
+*.sokinl-project.json
+*.sokinl-project.zip
+sokinl-ai/data/ephemeral.json
+sokinl-ai/.npm-cache/
+sokinl-ai/.studio/
+sokinl-ai/renders/
+sokinl-ai/snapshots/
+sokinl-ai/review/framejam-store/

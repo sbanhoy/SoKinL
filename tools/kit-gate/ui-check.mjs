@@ -86,6 +86,7 @@ try {
         text: el.textContent || "",
         hasLink: Boolean(document.querySelector('a[href*="youtu.be/"]')),
         poster: Boolean(el.querySelector("img")),
+        hasVideo: Boolean(el.querySelector("[data-ap-play]")),
       };
     });
 
@@ -94,7 +95,7 @@ try {
     log(shot.iframes === 0, `iframe=0 trước khi bấm — ${id} (${shot.iframes})`);
     log(shot.poster, `poster hiện — ${id}`);
 
-    if (fixture === "video") {
+    if (fixture === "video" || shot.hasVideo) {
       log(shot.play === 1, `có nút play — ${id}`);
       log(shot.hasLink, `có link youtu.be — ${id}`);
       await page.click(".ap-shot [data-ap-play]").catch(() => {});

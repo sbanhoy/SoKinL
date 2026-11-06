@@ -1,123 +1,123 @@
 {
   "farm": {
-    "youtubeId": "",
+    "youtubeId": "oKSxqAj1q5g",
     "aspect": "9:16",
     "durationSec": 21,
     "title": "Bán nông sản — video mẫu | SoKinL Studio",
     "privacy": "unlisted",
-    "uploadedAt": null,
+    "uploadedAt": "2026-11-06T15:19:03.340Z",
     "source": "out/farm/farm.v1-sample.mp4",
-    "sha256": null,
+    "sha256": "eeedda09d451194106f054e20fbcf20a4a436faf4ec68bfb844b379333472b37",
     "madeForKids": false,
-    "status": "pending"
+    "status": "processed"
   },
   "tech": {
-    "youtubeId": "",
+    "youtubeId": "XcladzJ2CqI",
     "aspect": "9:16",
     "durationSec": 28,
     "title": "Giải thích công nghệ — video mẫu | SoKinL Studio",
     "privacy": "unlisted",
-    "uploadedAt": null,
+    "uploadedAt": "2026-11-06T15:29:48.452Z",
     "source": "out/tech/tech.v1-sample.mp4",
-    "sha256": null,
+    "sha256": "4ea48174affee17198e9e9a0a405bf0758ef3039ee67ec24d765423bef852e2b",
     "madeForKids": false,
-    "status": "pending"
+    "status": "processed"
   },
   "comic": {
-    "youtubeId": "",
+    "youtubeId": "yYkmFIR9_4A",
     "aspect": "9:16",
     "durationSec": 19.7,
     "title": "Truyện tranh ra mắt — video mẫu | SoKinL Studio",
     "privacy": "unlisted",
-    "uploadedAt": null,
+    "uploadedAt": "2026-11-06T15:30:35.036Z",
     "source": "out/comic/comic.v1-sample.mp4",
-    "sha256": null,
+    "sha256": "f50e6020cba7b609e7282ab209d69d107ed6203a1f0bd610f5050519368f2fbf",
     "madeForKids": false,
-    "status": "pending"
+    "status": "processed"
   },
   "option-compare": {
-    "youtubeId": "",
+    "youtubeId": "Ibhg7gdZtqg",
     "aspect": "9:16",
     "durationSec": 25.9,
     "title": "So sánh lựa chọn — video mẫu | SoKinL Studio",
     "privacy": "unlisted",
-    "uploadedAt": null,
+    "uploadedAt": "2026-11-06T15:31:26.132Z",
     "source": "out/option-compare/option-compare.mp4",
-    "sha256": null,
+    "sha256": "99b1f957533f17b9570bdd14b5e7e12725eb08bb7d507b8f001e89b3981a2702",
     "madeForKids": false,
-    "status": "pending"
+    "status": "processed"
   },
   "explainer": {
-    "youtubeId": "",
+    "youtubeId": "1iREvm0-J4o",
     "aspect": "9:16",
     "durationSec": 78.4,
     "title": "Giải thích quy trình — video mẫu | SoKinL Studio",
     "privacy": "unlisted",
-    "uploadedAt": null,
+    "uploadedAt": "2026-11-06T15:32:20.505Z",
     "source": "out/explainer/explainer.v2-cauke.mp4",
-    "sha256": null,
+    "sha256": "d53f558c73a18b77c6daafc6a36de9885c444131288da4c326666af145d7281f",
     "madeForKids": false,
-    "status": "pending"
+    "status": "processed"
   },
   "product-promo": {
-    "youtubeId": "",
+    "youtubeId": "aAfI22SMf-4",
     "aspect": "9:16",
     "durationSec": 16,
     "title": "Quảng cáo shop — video mẫu | SoKinL Studio",
     "privacy": "unlisted",
-    "uploadedAt": null,
+    "uploadedAt": "2026-11-06T15:32:56.010Z",
     "source": "out/product-promo/product-promo.v1-sample.mp4",
-    "sha256": null,
+    "sha256": "379499d2246d5622f80f87c1b5399bbbcba5a23736a4392e977460ecccc79c2d",
     "madeForKids": false,
-    "status": "pending"
+    "status": "processed"
   },
   "profile-intro": {
-    "youtubeId": "",
+    "youtubeId": "bXBx2q2rK9M",
     "aspect": "16:9",
     "durationSec": 38,
     "title": "Giới thiệu hồ sơ — video mẫu | SoKinL Studio",
     "privacy": "unlisted",
-    "uploadedAt": null,
+    "uploadedAt": "2026-11-06T15:34:28.935Z",
     "source": "out/profile-intro/profile-intro.v1-sample.mp4",
-    "sha256": null,
+    "sha256": "6be8e0964c4cafc0d44df520706d55292351348702c6e2fef4723ce5cce02d5d",
     "madeForKids": false,
-    "status": "pending"
+    "status": "processed"
   },
   "english-learning": {
-    "youtubeId": "",
+    "youtubeId": "9bOpODJ_vms",
     "aspect": "9:16",
     "durationSec": 20,
     "title": "Dạy con tiếng Anh — video mẫu | SoKinL Studio",
     "privacy": "unlisted",
-    "uploadedAt": null,
+    "uploadedAt": "2026-11-06T15:35:34.015Z",
     "source": "out/english-learning/english-learning.v1-sample.mp4",
-    "sha256": null,
+    "sha256": "a3324fe56be9101b1317389b0d55254b6e2755b6c0e7c0990cbd846f41ba0ec4",
     "madeForKids": false,
-    "status": "pending"
+    "status": "processed"
   },
   "big-canvas": {
-    "youtubeId": "",
+    "youtubeId": "fEV7Rczz8fs",
     "aspect": "9:16",
     "durationSec": 78,
     "title": "Bản đồ tư duy lớn — video mẫu | SoKinL Studio",
     "privacy": "unlisted",
-    "uploadedAt": null,
+    "uploadedAt": "2026-11-06T15:36:19.018Z",
     "source": "out/big-canvas/big-canvas.v4-troncanh.mp4",
-    "sha256": null,
+    "sha256": "961edc42c04deba9a855aa1d02e083f86beabeed747a806ce511349dcfffa53a",
     "madeForKids": false,
-    "status": "pending"
+    "status": "processed"
   },
   "life-problem": {
-    "youtubeId": "",
+    "youtubeId": "GRBaBiYj-rA",
     "aspect": "9:16",
     "durationSec": 30.5,
     "title": "Giải thích vấn đề cuộc sống — video mẫu | SoKinL Studio",
     "privacy": "unlisted",
-    "uploadedAt": null,
+    "uploadedAt": "2026-11-06T15:37:19.583Z",
     "source": "out/life-problem/life-problem-metro-dab17194-011126.mp4",
-    "sha256": null,
+    "sha256": "57852cb547a89133ed428a8cefd15af73d22cc8aec55cd540820d95c9e5b59de",
     "madeForKids": false,
-    "status": "pending"
+    "status": "processed"
   },
   "property": {
     "youtubeId": "",
@@ -129,7 +129,7 @@
     "source": "out/property/property.v1-sample.mp4",
     "sha256": null,
     "madeForKids": false,
-    "status": "pending"
+    "status": "failed"
   },
   "review": {
     "youtubeId": "",
@@ -141,7 +141,7 @@
     "source": "out/house-review/sunview-go-dua/review.v3-clean.mp4",
     "sha256": null,
     "madeForKids": false,
-    "status": "pending"
+    "status": "failed"
   },
   "kinetic-type": {
     "youtubeId": "",
@@ -153,7 +153,7 @@
     "source": "kits/kit-kinetic-type/renders/master-9x16.mp4",
     "sha256": null,
     "madeForKids": false,
-    "status": "pending"
+    "status": "failed"
   },
   "saas-demo": {
     "youtubeId": "",
@@ -165,7 +165,7 @@
     "source": "out/saas-demo/saas-demo.v4-render.mp4",
     "sha256": null,
     "madeForKids": false,
-    "status": "pending"
+    "status": "failed"
   },
   "app-teardown": {
     "youtubeId": "",
@@ -177,7 +177,7 @@
     "source": "kits/kit-app-teardown/renders/master-9x16.mp4",
     "sha256": null,
     "madeForKids": false,
-    "status": "pending"
+    "status": "failed"
   },
   "website-build-reel": {
     "youtubeId": "",
@@ -189,7 +189,7 @@
     "source": "out/website-build-reel/master-16x9.mp4",
     "sha256": null,
     "madeForKids": false,
-    "status": "pending"
+    "status": "failed"
   },
   "footage-bum": {
     "youtubeId": "",
@@ -201,7 +201,7 @@
     "source": "out/footage-bum/footage-bum.v1-90s.mp4",
     "sha256": null,
     "madeForKids": false,
-    "status": "pending"
+    "status": "failed"
   },
   "unboxing": {
     "youtubeId": "",
@@ -213,7 +213,7 @@
     "source": "out/unboxing/master-9x16.mp4",
     "sha256": null,
     "madeForKids": false,
-    "status": "pending"
+    "status": "failed"
   },
   "kids-story": {
     "youtubeId": "",
@@ -225,7 +225,7 @@
     "source": "kits/kit-kids-story/renders/master-9x16-af.mp4",
     "sha256": null,
     "madeForKids": true,
-    "status": "pending"
+    "status": "failed"
   },
   "food-recipe": {
     "youtubeId": "",
@@ -237,7 +237,7 @@
     "source": "out/food-recipe/master-9x16.mp4",
     "sha256": null,
     "madeForKids": false,
-    "status": "pending"
+    "status": "failed"
   },
   "book-summary": {
     "youtubeId": "",
@@ -249,7 +249,7 @@
     "source": "out/book-summary/master-9x16.mp4",
     "sha256": null,
     "madeForKids": false,
-    "status": "pending"
+    "status": "failed"
   },
   "travel-spot": {
     "youtubeId": "",
@@ -261,7 +261,7 @@
     "source": "out/travel-spot/master-9x16.mp4",
     "sha256": null,
     "madeForKids": false,
-    "status": "pending"
+    "status": "failed"
   },
   "hiring": {
     "youtubeId": "",
@@ -273,7 +273,7 @@
     "source": "out/hiring/master-9x16.mp4",
     "sha256": null,
     "madeForKids": false,
-    "status": "pending"
+    "status": "failed"
   },
   "learning-path": {
     "youtubeId": "",
@@ -285,7 +285,7 @@
     "source": "out/learning-path/master-9x16.mp4",
     "sha256": null,
     "madeForKids": false,
-    "status": "pending"
+    "status": "failed"
   },
   "myth-busting": {
     "youtubeId": "",
@@ -297,7 +297,7 @@
     "source": "out/myth-busting/master-9x16.mp4",
     "sha256": null,
     "madeForKids": false,
-    "status": "pending"
+    "status": "failed"
   },
   "product-launch": {
     "youtubeId": "",
@@ -309,7 +309,7 @@
     "source": "out/product-launch/master-9x16.mp4",
     "sha256": null,
     "madeForKids": false,
-    "status": "pending"
+    "status": "failed"
   },
   "english-listening": {
     "youtubeId": "",
@@ -321,7 +321,7 @@
     "source": "out/english-listening/master-9x16.mp4",
     "sha256": null,
     "madeForKids": false,
-    "status": "pending"
+    "status": "failed"
   },
   "system-decode": {
     "youtubeId": "",
@@ -333,7 +333,7 @@
     "source": "out/system-decode/master-9x16.mp4",
     "sha256": null,
     "madeForKids": false,
-    "status": "pending"
+    "status": "failed"
   },
   "whiteboard-draw": {
     "youtubeId": "",
@@ -345,7 +345,7 @@
     "source": "out/whiteboard-draw/master-9x16.mp4",
     "sha256": null,
     "madeForKids": false,
-    "status": "pending"
+    "status": "failed"
   },
   "beat-motion": {
     "youtubeId": "",
@@ -357,7 +357,7 @@
     "source": "out/beat-motion/master-9x16.mp4",
     "sha256": null,
     "madeForKids": false,
-    "status": "pending"
+    "status": "failed"
   },
   "math-formula": {
     "youtubeId": "",
@@ -369,7 +369,7 @@
     "source": "out/math-formula/master-9x16.mp4",
     "sha256": null,
     "madeForKids": false,
-    "status": "pending"
+    "status": "failed"
   },
   "niche-explainer": {
     "youtubeId": "",
@@ -381,7 +381,7 @@
     "source": "out/niche-explainer/master-9x16.mp4",
     "sha256": null,
     "madeForKids": false,
-    "status": "pending"
+    "status": "failed"
   },
   "stickman-meme": {
     "youtubeId": "",
@@ -393,7 +393,7 @@
     "source": "out/stickman-meme/master-9x16.mp4",
     "sha256": null,
     "madeForKids": false,
-    "status": "pending"
+    "status": "failed"
   },
   "science-paper": {
     "youtubeId": "",
@@ -405,7 +405,7 @@
     "source": "out/science-paper/master-9x16.mp4",
     "sha256": null,
     "madeForKids": false,
-    "status": "pending"
+    "status": "failed"
   },
   "cinematic-explain": {
     "youtubeId": "",
@@ -417,7 +417,7 @@
     "source": "out/cinematic-explain/cinematic-explain.v2-tuong-phan.mp4",
     "sha256": null,
     "madeForKids": false,
-    "status": "pending"
+    "status": "failed"
   },
   "paper-collage": {
     "youtubeId": "",
@@ -429,7 +429,7 @@
     "source": "out/paper-collage/paper-collage.v4-gon-duoi.mp4",
     "sha256": null,
     "madeForKids": false,
-    "status": "pending"
+    "status": "failed"
   },
   "woodcut-film": {
     "youtubeId": "",
@@ -441,7 +441,7 @@
     "source": "out/woodcut-film/woodcut-film.mp4",
     "sha256": null,
     "madeForKids": false,
-    "status": "pending"
+    "status": "failed"
   },
   "animated-lecture": {
     "youtubeId": "",
@@ -453,7 +453,7 @@
     "source": "out/animated-lecture/animated-lecture.v2-vuot-chu.mp4",
     "sha256": null,
     "madeForKids": false,
-    "status": "pending"
+    "status": "failed"
   },
   "mascot-3d": {
     "youtubeId": "",
@@ -465,7 +465,7 @@
     "source": "out/mascot-3d/mascot-3d.v3-nhac-14s.mp4",
     "sha256": null,
     "madeForKids": false,
-    "status": "pending"
+    "status": "failed"
   },
   "news-reel": {
     "youtubeId": "",
@@ -477,7 +477,7 @@
     "source": "out/news-reel/news-reel.v1-apollo11.mp4",
     "sha256": null,
     "madeForKids": false,
-    "status": "pending"
+    "status": "failed"
   },
   "documentary": {
     "youtubeId": "",
@@ -489,6 +489,6 @@
     "source": "out/documentary/documentary.mp4",
     "sha256": null,
     "madeForKids": false,
-    "status": "pending"
+    "status": "failed"
   }
 }

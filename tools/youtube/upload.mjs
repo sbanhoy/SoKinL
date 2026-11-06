@@ -12,7 +12,7 @@ const ROOT = process.cwd();
 const DATA = path.join(ROOT, "sokinl-ai/data/kit-videos.json");
 const ENV_FILE = path.join(ROOT, ".agents/state/youtube.env");
 const CRED_FILE = path.join(ROOT, ".agents/state/oauth-desktop.json");
-const SCOPE = "https://www.googleapis.com/auth/youtube.upload";
+const SCOPE = "https://www.googleapis.com/auth/youtube";
 const OAUTH_PORT = Number(process.env.YT_OAUTH_PORT || 8901);
 const REDIRECT = `http://127.0.0.1:${OAUTH_PORT}`;
 const API = "https://www.googleapis.com/youtube/v3";
@@ -193,11 +193,27 @@ export async function uploadAll(opts, deps = {}) {
       result.skipped.push(id);
       continue;
     }
+    // Đã upload nhưng chưa xử lý xong: chỉ hỏi lại trạng thái, không đăng lần hai.
+    if (video.youtubeId && video.sha256 === sha) {
+      const st = await pollProcessed({
+        videoId: video.youtubeId, token, fetchImpl, log,
+        tries: opts.pollTries ?? 20, gapMs: opts.pollGapMs ?? 15000,
+      });
+      if (deps.updateVideo) await deps.updateVideo(id, { status: st });
+      else saveVideo(id, { status: st });
+      log(`${id} đã có video ${video.youtubeId} → ${st}`);
+      result.skipped.push(id);
+      continue;
+    }
     const up = await insertVideo({ id, video, token, fetchImpl, readFileImpl, log });
     if (!up.ok) {
-      if (up.reason === "quotaExceeded") {
-        result.blocked = "quotaExceeded";
-        log("DỪNG: hết quota ngày (6 video/ngày). Chạy lại ngày mai với --resume.");
+      if (up.reason === "quotaExceeded" || up.reason === "uploadLimitExceeded") {
+        result.blocked = up.reason;
+        log(
+          up.reason === "uploadLimitExceeded"
+            ? "DỪNG: kênh đã chạm giới hạn số video mỗi ngày. Chạy lại ngày mai (--resume). Xác minh kênh tại youtube.com/verify để nâng giới hạn."
+            : "DỪNG: hết quota API ngày. Chạy lại ngày mai với --resume.",
+        );
         break;
       }
       log(`FAIL ${id} — ${up.reason}`);
@@ -220,8 +236,8 @@ export async function uploadAll(opts, deps = {}) {
       token,
       fetchImpl,
       log,
-      tries: opts.pollTries ?? 30,
-      gapMs: opts.pollGapMs ?? 60000,
+      tries: opts.pollTries ?? 20,
+      gapMs: opts.pollGapMs ?? 15000,
     });
     if (deps.updateVideo) await deps.updateVideo(id, { status: st });
     else saveVideo(id, { status: st });

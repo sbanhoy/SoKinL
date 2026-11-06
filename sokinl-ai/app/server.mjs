@@ -43,6 +43,21 @@ import {
   getProjectVersionsPayload,
   applySceneEditsAndPin,
   adaptKitTemplateDraft,
+  extractFrameThumbnail,
+  resolveFramejamReviewContext,
+  listAllFramejamReviews,
+  getFramejamReviewDetail,
+  getFramejamVersionTranscript,
+  resolveFramejamVersionVideoFile,
+  resolveFramejamVersionPanelFile,
+  addFramejamComment,
+  updateFramejamComment,
+  deleteFramejamComment,
+  resolveFramejamThumbFile,
+  submitFramejamReview,
+  reopenFramejamReview,
+  generateFramejamFeedbackPrompt,
+  applyAllFramejamCommentsToProject,
 } from "./tools/framejam-bridge.mjs";
 
 let editValidateMod = null;
@@ -655,9 +670,41 @@ function normalizeCuesFile(dir) {
   if (!existsSync(cuesPath)) return;
   try {
     const parsed = JSON.parse(readFileSync(cuesPath, "utf8"));
-    if (Array.isArray(parsed)) return;
-    if (Array.isArray(parsed?.cues)) writeFileSync(cuesPath, `${JSON.stringify(parsed.cues, null, 2)}\n`);
-    // object lạ hoặc JSON hỏng: để nguyên cho người dùng sửa, không xoá
+    let list = Array.isArray(parsed) ? parsed : Array.isArray(parsed?.cues) ? parsed.cues : null;
+    if (!list) return;
+    // Đối chiếu với data/script.json: nếu cue trỏ tới scene không có hoặc word không tồn tại trong lời thoại
+    // (như "email" sót lại từ template tech-brief) thì chuyển về mốc đầu cảnh để build-timeline.mjs không bao giờ crash.
+    const scriptPath = path.join(dir, "data", "script.json");
+    if (existsSync(scriptPath)) {
+      const scObj = JSON.parse(readFileSync(scriptPath, "utf8"));
+      const scenes = Array.isArray(scObj?.scenes) ? scObj.scenes : [];
+      if (scenes.length) {
+        const textByScene = new Map(
+          scenes.map((s) => [
+            s.id,
+            String(s.voiceover || (s.lines || []).map((l) => l.text || "").join(" ") || "").toLowerCase(),
+          ]),
+        );
+        list = list
+          .filter((c) => c && (!c.scene || textByScene.has(c.scene)))
+          .map((c) => {
+            const sfx = c.sfx || "synth-pop";
+            if (c.word && c.scene) {
+              const txt = textByScene.get(c.scene) || "";
+              const w = String(c.word).toLowerCase().trim();
+              if (!w || !txt.includes(w)) {
+                const { word: _drop, nth: _dropNth, ...rest } = c;
+                return { ...rest, sfx, at: c.at ?? c.offset ?? 0.15, vol: c.vol ?? 0.2 };
+              }
+            }
+            if (!c.sfx) {
+              return { sfx, scene: c.scene, at: c.at ?? c.offset ?? 0.15, vol: c.vol ?? 0.2 };
+            }
+            return c;
+          });
+      }
+    }
+    writeFileSync(cuesPath, `${JSON.stringify(list, null, 2)}\n`);
   } catch {}
 }
 
@@ -868,7 +915,14 @@ route("GET", /^\/api\/preflight$/, async (req, res) => json(res, 200, await pref
 route("GET", /^\/api\/kits$/, async (req, res) =>
   json(res, 200, KIT_LIST_READY.map((k) => ({ id: k.id, name: k.name, subtitle: k.subtitle, kind: k.kind, aspect: kitAspect(k), musicOnly: MUSIC_ONLY_KITS.has(k.id), styles: k.styles, voices: k.voices, languageDefault: k.languageDefault, styleDefault: k.styleDefault, inputs: k.inputs, outputLength: k.outputLength, notes: k.notes }))),
 );
-route("GET", /^\/api\/projects$/, async (req, res) => json(res, 200, { projects: listProjects() }));
+route("GET", /^\/api\/projects$/, async (req, res) => {
+  const u = new URL(req.url, "http://local");
+  const all = listProjects();
+  const filtered = u.searchParams.get("includeAll") === "1"
+    ? all
+    : all.filter((p) => !/đậu phộng|dau[-_\s]*phong|co-thon-nu-viet-nam-ban|dau-lac-nguyen-chat/i.test(`${p?.id || ""} ${p?.slug || ""} ${p?.title || ""} ${p?.videoPath || ""}`));
+  json(res, 200, { projects: filtered });
+});
 route("GET", /^\/api\/kit-feedback\/?$/, async (req, res, query) => {
   const url = new URL(req.url, "http://local");
   const kit = String(url.searchParams.get("kit") || "");
@@ -1078,7 +1132,7 @@ route("POST", /^\/api\/quickstart$/, async (req, res) => {
     // (hiring, learning-path, myth-busting, travel-spot, english-listening, niche-explainer, whiteboard-draw...)
     // để khi bấm Dựng video trên 16 kit không bị lệch dữ liệu hoặc crash build-timeline.
     try {
-      adaptKitTemplateDraft(dir, kitId, productLine, product);
+      await adaptKitTemplateDraft(dir, kitId, productLine, product);
     } catch {}
     const target = ROOT_SCRIPT_KITS.has(kitId)
       ? "script.json (thư mục gốc project)"
@@ -1129,7 +1183,11 @@ route("POST", /^\/api\/projects\/([a-z0-9-]+)\/draft$/, async (req, res, [id]) =
   const detail = projectDetail(id);
   const prompt = String(body.prompt || "").trim();
   if (!prompt) throw Object.assign(new Error("cần mô tả"), { status: 400 });
-  if (!DRAFT_KITS.has(detail.kit)) throw Object.assign(new Error(`kit ${detail.kit} chưa có auto-draft — viết script/storyboard trực tiếp trong project rồi chạy pipeline`), { status: 400 });
+  if (!DRAFT_KITS.has(detail.kit)) {
+    const adapted = await adaptKitTemplateDraft(dir, detail.kit, prompt, body.product || null);
+    await ensureProjectBasics(dir, detail.kit);
+    return json(res, 200, { ok: true, project: projectDetail(id), adapted, log: `Đã tạo kịch bản viral cho kit ${detail.kit}` });
+  }
   const r = await execFileAsync("node", [path.join(APP_DIR, "tools", "simple-draft.mjs"), "--project", dir, "--kit", detail.kit, "--prompt", prompt, "--runtime", String(body.runtime || 30)], { cwd: dir, env: envFor() });
   if (!r.ok) throw Object.assign(new Error(r.stderr || r.stdout || "draft lỗi"), { status: 500 });
   json(res, 200, { ok: true, project: projectDetail(id), log: r.stdout.trim() });
@@ -1361,6 +1419,7 @@ route("POST", /^\/api\/projects\/([a-z0-9-]+)\/auto-build$/, async (req, res, [i
   const detail = projectDetail(id);
   const kit = KITS[detail.kit];
   if (!kit) throw Object.assign(new Error("kit không có"), { status: 400 });
+  await ensureProjectBasics(dir, detail.kit);
   const files = new Set(detail.files);
   const all = resolveKitSteps(kit, files, { voiceOn: Boolean(detail.voiceOn), dir });
   const renderStep = all.find((s) => s.id === "render");
@@ -1488,22 +1547,61 @@ route("GET", /^\/api\/projects\/([a-z0-9-]+)\/current-job$/, async (req, res, [i
   const job = runner.forProject(id);
   json(res, 200, { job: job ? formatJobForResponse(job, { logs: 200 }) : null });
 });
+function streamFileWithRange(req, res, file, forceDownloadName = null) {
+  if (!file || !existsSync(file) || !statSync(file).isFile()) {
+    res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+    res.end("Not found");
+    return;
+  }
+  const st = statSync(file);
+  const ext = path.extname(file).toLowerCase();
+  const contentType = MIME[ext] || "application/octet-stream";
+  const baseHeaders = {
+    "Content-Type": contentType,
+    "Accept-Ranges": "bytes",
+    "Cache-Control": "no-store",
+  };
+  if (forceDownloadName || ext === ".zip") {
+    baseHeaders["Content-Disposition"] = `attachment; filename="${forceDownloadName || path.basename(file)}"`;
+  }
+  const range = req.headers.range;
+  if (range && !forceDownloadName && (ext === ".mp4" || ext === ".webm" || ext === ".mov" || ext === ".mp3" || ext === ".wav")) {
+    const m = /bytes=(\d*)-(\d*)/.exec(range);
+    let start = m && m[1] ? parseInt(m[1], 10) : 0;
+    let end = m && m[2] ? parseInt(m[2], 10) : st.size - 1;
+    if (m && !m[1] && m[2]) {
+      start = Math.max(0, st.size - parseInt(m[2], 10));
+      end = st.size - 1;
+    }
+    if (start >= st.size || end < start) {
+      res.writeHead(416, { "Content-Range": `bytes */${st.size}` });
+      res.end();
+      return;
+    }
+    end = Math.min(end, st.size - 1);
+    res.writeHead(206, {
+      ...baseHeaders,
+      "Content-Range": `bytes ${start}-${end}/${st.size}`,
+      "Content-Length": end - start + 1,
+    });
+    createReadStream(file, { start, end }).pipe(res);
+    return;
+  }
+  res.writeHead(200, { ...baseHeaders, "Content-Length": st.size });
+  createReadStream(file).pipe(res);
+}
+
 route("GET", /^\/api\/projects\/([a-z0-9-]+)\/file$/, async (req, res, [id]) => {
   const url = new URL(req.url, "http://local");
   const rel = url.searchParams.get("path") || "";
   const file = resolveProjectFile(id, rel);
-  const ext = path.extname(file).toLowerCase();
-  const headers = { "Content-Type": MIME[ext] || "application/octet-stream", "Cache-Control": "no-store" };
-  if (ext === ".zip" || url.searchParams.get("download") === "1") {
-    headers["Content-Disposition"] = `attachment; filename="${path.basename(file)}"`;
-  }
-  res.writeHead(200, headers);
-  createReadStream(file).pipe(res);
+  const isDl = url.searchParams.get("download") === "1";
+  streamFileWithRange(req, res, file, isDl ? path.basename(file) : null);
 });
 route("GET", /^\/api\/projects\/([a-z0-9-]+)\/video$/, async (req, res, [id]) => {
   const detail = projectDetail(id);
   if (!detail.videoPath) throw Object.assign(new Error("project chưa có video"), { status: 404 });
-  const file = path.join(detail.dir, detail.videoPath);
+  const file = resolveProjectFile(id, detail.videoPath);
   const st = statSync(file);
   const range = req.headers.range;
   if (!range) {
@@ -2067,13 +2165,365 @@ route("PUT", /^\/api\/projects\/([a-z0-9-]+)\/scene-shotcard$/, async (req, res,
   json(res, 200, { ok: true, sceneIndex: sceneIdx, shotcard: shotcardId });
 });
 
-/* ------------------------------------------------- [GEMINI-V5] FrameJam integration routes */
-// 1. Lấy danh sách 30 Visual Styles + 18 Playbooks từ kho ~/.framejam/catalog
+/* ------------------------------------------------- [GEMINI-V5] Full Cloned FrameJam Engine & Routes */
+// 1. Lấy danh sách 30 Visual Styles + 18 Playbooks từ kho FrameJam
 route("GET", /^\/api\/framejam\/catalog$/, async (_req, res) => {
   json(res, 200, listFramejamCatalog());
 });
+route("GET", /^\/api\/catalog$/, async (_req, res) => {
+  json(res, 200, { enabled: true, url: "https://studio.kimminso.com/api/framejam/catalog" });
+});
+route("GET", /^\/api\/skill-status$/, async (_req, res) => {
+  json(res, 200, { installed: true, version: 7, upToDate: true });
+});
+route("GET", /^\/api\/update$/, async (_req, res) => {
+  json(res, 200, { current: "0.7.0", latest: "0.7.0", updateAvailable: false });
+});
 
-// 2. Mở project trong FrameJam (mode: "video" | "storyboard") và trả về link http://localhost:2400 + https://framejam.kimminso.com
+// 2. Native FrameJam Presets (30 Styles) & Playbooks (18 Playbooks) routes
+route("GET", /^\/api\/presets$/, async (req, res) => {
+  const u = new URL(req.url, "http://local");
+  const mood = u.searchParams.get("mood") || "";
+  const pacing = u.searchParams.get("pacing") || "";
+  const format = u.searchParams.get("format") || "";
+  const q = (u.searchParams.get("q") || "").trim().toLowerCase();
+  const { styles } = listFramejamCatalog();
+  const filtered = styles.filter((s) => {
+    if (mood && !(s.mood || []).some((m) => String(m).toLowerCase() === mood.toLowerCase())) return false;
+    if (pacing && s.pacing !== pacing) return false;
+    if (format && s.format !== format) return false;
+    if (q) {
+      const hay = [s.name, s.tagline, s.description, ...(s.mood || [])].join(" ").toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  json(res, 200, { presets: filtered });
+});
+route("GET", /^\/api\/presets\/([^/]+)$/, async (_req, res, [id]) => {
+  const { styles } = listFramejamCatalog();
+  const found = styles.find((s) => s.id === id);
+  if (!found) return json(res, 404, { error: "Preset not found" });
+  json(res, 200, { preset: found, files: found.templateFiles || [] });
+});
+route("GET", /^\/api\/playbooks$/, async (req, res) => {
+  const u = new URL(req.url, "http://local");
+  const q = (u.searchParams.get("q") || "").trim().toLowerCase();
+  const { playbooks } = listFramejamCatalog();
+  const filtered = q
+    ? playbooks.filter((p) => [p.name, p.tagline, p.description, p.get, ...(p.bring || [])].join(" ").toLowerCase().includes(q))
+    : playbooks;
+  json(res, 200, { playbooks: filtered });
+});
+route("GET", /^\/api\/playbooks\/([^/]+)$/, async (_req, res, [id]) => {
+  const { playbooks } = listFramejamCatalog();
+  const found = playbooks.find((p) => p.id === id);
+  if (!found) return json(res, 404, { error: "Playbook not found" });
+  json(res, 200, { playbook: found });
+});
+
+
+function resolveTargetDirOrId(id) {
+  if (!id || String(id).startsWith("rev_")) return id;
+  try {
+    return safeProjectDir(id);
+  } catch {
+    return id;
+  }
+}
+
+async function triggerFramejamRevisionJob(projectDir, body = {}, clientId = null) {
+  if (!projectDir || !existsSync(projectDir)) return null;
+  const applied = applySceneEditsAndPin(projectDir, body);
+  if (body.rebuild === false || body.autoBuild === false) return { applied, job: null };
+
+  // Tìm projectId hợp lệ cho projectDir
+  let projId = path.basename(projectDir);
+  let detail = null;
+  try {
+    detail = projectDetail(projId);
+  } catch {
+    const all = listProjects();
+    const hit = all.find((p) => p.dir && path.resolve(p.dir) === path.resolve(projectDir));
+    if (hit) {
+      projId = hit.id;
+      detail = projectDetail(projId);
+    }
+  }
+  if (!detail) return { applied, job: null };
+  const kit = KITS[detail.kit];
+  if (!kit) return { applied, job: null };
+  if (applied.voiceChanged) invalidateVoice(projectDir);
+  await ensureProjectBasics(projectDir, detail.kit);
+
+  const files = new Set(projectDetail(projId).files);
+  const allSteps = resolveKitSteps(kit, files, { voiceOn: Boolean(detail.voiceOn), dir: projectDir });
+  const renderStep = allSteps.find((s) => s.id === "render");
+  const timelineStep = allSteps.find((s) => ["timeline", "build", "sync", "beats"].includes(s.id));
+  const deliverStep = allSteps.find((s) => s.id === "deliver") || {
+    id: "deliver",
+    label: "Đóng gói out/ & lưu Version mới (v2, v3...)",
+    custom: "deliver",
+  };
+
+  const hasExistingTimeline = existsSync(path.join(projectDir, "data", "timeline.json"));
+  const fastRebuild = !applied.voiceChanged && hasExistingTimeline && Boolean(renderStep);
+  const steps = fastRebuild
+    ? [
+        ...(timelineStep ? [timelineStep] : []),
+        { ...renderStep, cmd: renderStep.cmd.replace(/\s*--require-review/g, ""), label: "Render nhanh Version mới (giữ nguyên giọng đọc)" },
+        deliverStep,
+      ]
+    : [
+        ...allSteps.filter((s) => !["render", "deliver", "gateA", "gateB"].includes(s.id)),
+        ...(renderStep ? [{ ...renderStep, cmd: renderStep.cmd.replace(/\s*--require-review/g, ""), label: "Render Version mới" }] : []),
+        deliverStep,
+      ];
+
+  const job = runner.create({
+    projectId: projId,
+    projectDir,
+    action: fastRebuild ? "fast-revise" : "revise-build",
+    steps,
+    meta: { clientId, note: body.note || body.message || "Finish review — Tự động dựng Version mới" },
+  });
+  return { applied, fastRebuild, job: formatJobForResponse(job), steps: job.steps, projectId: projId };
+}
+
+// 3. Native FrameJam Reviews API (/api/reviews & /api/projects/:id/framejam/*)
+route("GET", /^\/api\/reviews$/, async (_req, res) => {
+  json(res, 200, listAllFramejamReviews(WORKSPACE));
+});
+route("GET", /^\/api\/reviews\/([^/]+)$/, async (req, res, [id]) => {
+  const u = new URL(req.url, "http://local");
+  const mode = u.searchParams.get("mode") === "storyboard" ? "storyboard" : "video";
+  const rev = getFramejamReviewDetail(resolveTargetDirOrId(id), WORKSPACE, mode);
+  if (!rev) return json(res, 404, { error: `Review not found: ${id}` });
+  json(res, 200, rev);
+});
+route("GET", /^\/api\/reviews\/([^/]+)\/poster$/, async (req, res, [id]) => {
+  const ctx = resolveFramejamReviewContext(resolveTargetDirOrId(id), WORKSPACE, "video");
+  if (!ctx || !ctx.review) {
+    res.writeHead(404);
+    res.end("Review not found");
+    return;
+  }
+  const latest = (ctx.review.versions || []).at(-1) || { number: 1 };
+  if (latest.panels?.length) {
+    const pFile = resolveFramejamVersionPanelFile(id, latest.number, 1, WORKSPACE);
+    return streamFileWithRange(req, res, pFile);
+  }
+  if (ctx.projectDir) {
+    const posterCand = [path.join(ctx.projectDir, "out", "poster.jpg"), path.join(ctx.projectDir, "renders", "cover.png")].find((p) => existsSync(p));
+    if (posterCand) return streamFileWithRange(req, res, posterCand);
+  }
+  const vFile = resolveFramejamVersionVideoFile(id, latest.number, WORKSPACE);
+  if (vFile) {
+    const jpeg = await extractFrameThumbnail(vFile, 1.0);
+    if (jpeg) {
+      res.writeHead(200, { "Content-Type": "image/jpeg", "Cache-Control": "no-cache" });
+      res.end(jpeg);
+      return;
+    }
+  }
+  res.writeHead(404);
+  res.end("No poster");
+});
+route("GET", /^\/api\/reviews\/([^/]+)\/events$/, async (req, res, [id]) => {
+  res.writeHead(200, {
+    "Content-Type": "text/event-stream",
+    "Cache-Control": "no-cache",
+    Connection: "keep-alive",
+  });
+  const getFp = () => {
+    const rev = getFramejamReviewDetail(id, WORKSPACE, "video");
+    return rev ? `${rev.updatedAt}:${(rev.comments || []).length}:${(rev.versions || []).length}` : "0";
+  };
+  let last = getFp();
+  res.write(`event: ready\ndata: ${last}\n\n`);
+  const timer = setInterval(() => {
+    const cur = getFp();
+    if (cur !== last) {
+      last = cur;
+      res.write(`event: changed\ndata: ${cur}\n\n`);
+    }
+  }, 1000);
+  req.on("close", () => clearInterval(timer));
+});
+
+// Thêm comment (Pin / Range / Time / Panel / WholeVideo / Transcript selection)
+route("POST", /^\/api\/reviews\/([^/]+)\/comments$/, async (req, res, [id]) => {
+  const body = await readJsonBody(req);
+  const comment = await addFramejamComment(resolveTargetDirOrId(id), body, WORKSPACE);
+  json(res, 201, comment);
+});
+route("POST", /^\/api\/projects\/([a-z0-9-]+)\/framejam\/comments$/, async (req, res, [id]) => {
+  const dir = safeProjectDir(id);
+  const body = await readJsonBody(req);
+  const comment = await addFramejamComment(dir, body, WORKSPACE);
+  json(res, 201, { ok: true, comment, versions: getProjectVersionsPayload(dir) });
+});
+
+// Sửa comment (PATCH / PUT / POST)
+const handleUpdateComment = async (req, res, [id, cid]) => {
+  const body = await readJsonBody(req);
+  const target = resolveTargetDirOrId(id);
+  const updated = updateFramejamComment(target, cid, body, WORKSPACE);
+  json(res, 200, updated);
+};
+route("PATCH", /^\/api\/reviews\/([^/]+)\/comments\/([^/]+)$/, handleUpdateComment);
+route("PUT", /^\/api\/reviews\/([^/]+)\/comments\/([^/]+)$/, handleUpdateComment);
+route("POST", /^\/api\/projects\/([a-z0-9-]+)\/framejam\/comments\/([^/]+)$/, async (req, res, [id, cid]) => {
+  const dir = safeProjectDir(id);
+  const body = await readJsonBody(req);
+  if (body._action === "delete") {
+    const del = deleteFramejamComment(dir, cid, WORKSPACE);
+    return json(res, 200, { ...del, versions: getProjectVersionsPayload(dir) });
+  }
+  const updated = updateFramejamComment(dir, cid, body, WORKSPACE);
+  json(res, 200, { ok: true, comment: updated, versions: getProjectVersionsPayload(dir) });
+});
+
+// Xoá comment
+route("DELETE", /^\/api\/reviews\/([^/]+)\/comments\/([^/]+)$/, async (_req, res, [id, cid]) => {
+  const target = resolveTargetDirOrId(id);
+  json(res, 200, deleteFramejamComment(target, cid, WORKSPACE));
+});
+route("DELETE", /^\/api\/projects\/([a-z0-9-]+)\/framejam\/comments\/([^/]+)$/, async (_req, res, [id, cid]) => {
+  const dir = safeProjectDir(id);
+  const del = deleteFramejamComment(dir, cid, WORKSPACE);
+  json(res, 200, { ...del, versions: getProjectVersionsPayload(dir) });
+});
+
+// Submit ("Finish review") & Reopen ("Edit comments") — Tự động áp dụng nhận xét & kích hoạt dựng Version mới chuẩn FrameJam!
+route("POST", /^\/api\/reviews\/([^/]+)\/submit$/, async (req, res, [id]) => {
+  const body = await readJsonBody(req).catch(() => ({}));
+  const target = resolveTargetDirOrId(id);
+  const resSubmit = submitFramejamReview(target, { ...body, allowEmpty: true }, WORKSPACE);
+  const ctx = resolveFramejamReviewContext(target, WORKSPACE, body.mode === "storyboard" ? "storyboard" : "video");
+  let revJob = null;
+  if (ctx?.projectDir && body.autoBuild !== false) {
+    try {
+      revJob = await triggerFramejamRevisionJob(ctx.projectDir, body, req.clientId);
+    } catch {}
+  }
+  json(res, 200, {
+    ...resSubmit,
+    ...(revJob ? { job: revJob.job, steps: revJob.steps, fastRebuild: revJob.fastRebuild, projectId: revJob.projectId } : {}),
+  });
+});
+route("POST", /^\/api\/projects\/([a-z0-9-]+)\/framejam\/submit$/, async (req, res, [id]) => {
+  const dir = safeProjectDir(id);
+  const body = await readJsonBody(req).catch(() => ({}));
+  const resSubmit = submitFramejamReview(dir, { ...body, allowEmpty: true }, WORKSPACE);
+  let revJob = null;
+  if (body.autoBuild !== false) {
+    try {
+      revJob = await triggerFramejamRevisionJob(dir, body, req.clientId);
+    } catch {}
+  }
+  json(res, 200, {
+    ...resSubmit,
+    ...(revJob ? { job: revJob.job, steps: revJob.steps, fastRebuild: revJob.fastRebuild } : {}),
+    versions: getProjectVersionsPayload(dir),
+  });
+});
+
+route("POST", /^\/api\/reviews\/([^/]+)\/reopen$/, async (req, res, [id]) => {
+  const body = await readJsonBody(req).catch(() => ({}));
+  const target = resolveTargetDirOrId(id);
+  json(res, 200, reopenFramejamReview(target, body, WORKSPACE));
+});
+route("POST", /^\/api\/projects\/([a-z0-9-]+)\/framejam\/reopen$/, async (req, res, [id]) => {
+  const dir = safeProjectDir(id);
+  const body = await readJsonBody(req).catch(() => ({}));
+  const resReopen = reopenFramejamReview(dir, body, WORKSPACE);
+  json(res, 200, { ...resReopen, versions: getProjectVersionsPayload(dir) });
+});
+
+// Xuất Markdown Prompt chuẩn FrameJam ("Copy comments as text")
+route("GET", /^\/api\/reviews\/([^/]+)\/prompt$/, async (req, res, [id]) => {
+  const u = new URL(req.url, "http://local");
+  const version = Number(u.searchParams.get("version")) || undefined;
+  const mode = u.searchParams.get("mode") === "storyboard" ? "storyboard" : "video";
+  const target = resolveTargetDirOrId(id);
+  const text = generateFramejamFeedbackPrompt(target, { version, mode, baseUrl: "https://studio.kimminso.com" }, WORKSPACE);
+  res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" });
+  res.end(text);
+});
+route("GET", /^\/api\/projects\/([a-z0-9-]+)\/framejam\/prompt$/, async (req, res, [id]) => {
+  const dir = safeProjectDir(id);
+  const u = new URL(req.url, "http://local");
+  const version = Number(u.searchParams.get("version")) || undefined;
+  const mode = u.searchParams.get("mode") === "storyboard" ? "storyboard" : "video";
+  const prompt = generateFramejamFeedbackPrompt(dir, { version, mode, baseUrl: "https://studio.kimminso.com" }, WORKSPACE);
+  json(res, 200, { ok: true, prompt });
+});
+
+// Phục vụ ảnh Thumbnail có chấm ghim của comment
+route("GET", /^\/api\/reviews\/([^/]+)\/thumbs\/([^/]+)$/, async (req, res, [id, fileName]) => {
+  const target = resolveTargetDirOrId(id);
+  const file = resolveFramejamThumbFile(target, fileName, WORKSPACE);
+  streamFileWithRange(req, res, file);
+});
+route("GET", /^\/api\/projects\/([a-z0-9-]+)\/framejam\/thumbs\/([^/]+)$/, async (req, res, [id, fileName]) => {
+  const dir = safeProjectDir(id);
+  const file = resolveFramejamThumbFile(dir, fileName, WORKSPACE);
+  streamFileWithRange(req, res, file);
+});
+
+// Phục vụ Video, Transcript, Transcription, Download và Storyboard Panels theo từng Version n
+route("GET", /^\/api\/reviews\/([^/]+)\/versions\/(\d+)\/video$/, async (req, res, [id, n]) => {
+  const target = resolveTargetDirOrId(id);
+  const file = resolveFramejamVersionVideoFile(target, Number(n), WORKSPACE);
+  streamFileWithRange(req, res, file);
+});
+route("GET", /^\/api\/reviews\/([^/]+)\/versions\/(\d+)\/transcript$/, async (_req, res, [id, n]) => {
+  const target = resolveTargetDirOrId(id);
+  const tr = getFramejamVersionTranscript(target, Number(n), WORKSPACE);
+  if (!tr || !Array.isArray(tr.words) || !tr.words.length) {
+    return json(res, 404, { error: "This version has no transcript" });
+  }
+  json(res, 200, tr);
+});
+route("GET", /^\/api\/reviews\/([^/]+)\/versions\/(\d+)\/transcription$/, async (_req, res, [id, n]) => {
+  const target = resolveTargetDirOrId(id);
+  const tr = getFramejamVersionTranscript(target, Number(n), WORKSPACE);
+  if (tr && Array.isArray(tr.words) && tr.words.length) {
+    return json(res, 200, { state: "done", local: false });
+  }
+  json(res, 200, { state: "ready" });
+});
+route("POST", /^\/api\/reviews\/([^/]+)\/versions\/(\d+)\/transcription$/, async (_req, res, [id, n]) => {
+  const target = resolveTargetDirOrId(id);
+  const tr = getFramejamVersionTranscript(target, Number(n), WORKSPACE);
+  json(res, 200, { state: tr?.words?.length ? "done" : "ready", transcript: tr });
+});
+route("POST", /^\/api\/reviews\/([^/]+)\/versions\/(\d+)\/download$/, async (_req, res, [id, n]) => {
+  const target = resolveTargetDirOrId(id);
+  const file = resolveFramejamVersionVideoFile(target, Number(n), WORKSPACE);
+  if (!file) return json(res, 404, { error: "This version has no rendered video" });
+  json(res, 200, { path: file, chosen: false });
+});
+route("GET", /^\/api\/reviews\/([^/]+)\/versions\/(\d+)\/panels\/(\d+)$/, async (req, res, [id, n, panel]) => {
+  const target = resolveTargetDirOrId(id);
+  const file = resolveFramejamVersionPanelFile(target, Number(n), Number(panel), WORKSPACE);
+  streamFileWithRange(req, res, file);
+});
+route("GET", /^\/api\/projects\/([a-z0-9-]+)\/framejam\/panels\/(\d+)$/, async (req, res, [id, panel]) => {
+  const dir = safeProjectDir(id);
+  const u = new URL(req.url, "http://local");
+  const ver = Number(u.searchParams.get("version")) || 1;
+  const file = resolveFramejamVersionPanelFile(dir, ver, Number(panel), WORKSPACE);
+  streamFileWithRange(req, res, file);
+});
+
+// Picks API
+route("GET", /^\/api\/picks\/active$/, async (_req, res) => {
+  json(res, 200, { pick: null });
+});
+
+// Mở project trong FrameJam (mode: "video" | "storyboard") — nay trả về cả link nội bộ trên chính Kit Studio (/review/:id)
 route("POST", /^\/api\/projects\/([a-z0-9-]+)\/framejam\/open$/, async (req, res, [id]) => {
   const dir = safeProjectDir(id);
   const body = await readJsonBody(req);
@@ -2081,16 +2531,21 @@ route("POST", /^\/api\/projects\/([a-z0-9-]+)\/framejam\/open$/, async (req, res
   const result = mode === "storyboard"
     ? openStoryboardInFramejam(dir)
     : openVideoInFramejam(dir, { label: body.label || undefined });
-  json(res, result.ok ? 200 : 400, result);
+  const revId = mode === "storyboard" ? result.storyboardReviewId : result.videoReviewId;
+  json(res, result.ok ? 200 : 400, {
+    ...result,
+    reviewId: revId,
+    embeddedUrl: `/review/${revId}`,
+  });
 });
 
-// 3. Đọc phản hồi theo mốc thời gian (Timestamped / Pinned Feedback) từ FrameJam
+// Đọc phản hồi theo mốc thời gian (Timestamped / Pinned Feedback) từ FrameJam
 route("GET", /^\/api\/projects\/([a-z0-9-]+)\/framejam\/feedback$/, async (_req, res, [id]) => {
   const dir = safeProjectDir(id);
   json(res, 200, pullAndApplyFramejamFeedback(dir, { applyToScript: false }));
 });
 
-// 4. Áp dụng trực tiếp phản hồi từ FrameJam hoặc Style/Playbook vào kịch bản & brand.json của project
+// Áp dụng trực tiếp phản hồi từ FrameJam hoặc Style/Playbook vào kịch bản & brand.json của project
 route("POST", /^\/api\/projects\/([a-z0-9-]+)\/framejam\/apply$/, async (req, res, [id]) => {
   const dir = safeProjectDir(id);
   const body = await readJsonBody(req);
@@ -2099,21 +2554,24 @@ route("POST", /^\/api\/projects\/([a-z0-9-]+)\/framejam\/apply$/, async (req, re
     out.style = applyFramejamStyleToProject(dir, { styleId: body.styleId, playbookId: body.playbookId });
   }
   if (body.applyFeedback !== false) {
-    out.feedback = pullAndApplyFramejamFeedback(dir, { applyToScript: true });
+    out.feedback = applyAllFramejamCommentsToProject(dir, body);
   }
-  json(res, 200, { ok: true, ...out });
+  json(res, 200, { ok: true, ...out, versions: getProjectVersionsPayload(dir) });
 });
 
-// 5. [GEMINI-V5] Lấy danh sách Version (v1, v2, v3...), biến thể Hook A/B/C, danh sách cảnh theo mốc giây & ghim nhận xét
+// Lấy danh sách Version (v1, v2, v3...), biến thể Hook A/B/C, danh sách cảnh, transcript & toàn bộ comments
 route("GET", /^\/api\/projects\/([a-z0-9-]+)\/versions$/, async (_req, res, [id]) => {
   const dir = safeProjectDir(id);
   json(res, 200, getProjectVersionsPayload(dir));
 });
 
-// 6. [GEMINI-V5] Sửa trực tiếp từng cảnh / ghim tọa độ trên video và xuất Version mới (v2, v3...) giữ nguyên các bản cũ
+// Sửa trực tiếp từng cảnh / áp dụng toàn bộ comments FrameJam (Pin, Range, Transcript, Storyboard, WholeVideo, Style) và xuất Version mới (v2, v3...)
 route("POST", /^\/api\/projects\/([a-z0-9-]+)\/versions\/revise$/, async (req, res, [id]) => {
   const dir = safeProjectDir(id);
   const body = await readJsonBody(req);
+  if (body.submitReview) {
+    try { submitFramejamReview(dir, { message: body.note, allowEmpty: true }, WORKSPACE); } catch {}
+  }
   const applied = applySceneEditsAndPin(dir, body);
   if (body.rebuild === false) {
     return json(res, 200, { ok: true, ...applied, versions: getProjectVersionsPayload(dir) });
@@ -2134,7 +2592,7 @@ route("POST", /^\/api\/projects\/([a-z0-9-]+)\/versions\/revise$/, async (req, r
     custom: "deliver",
   };
 
-  // Nếu chỉ sửa chữ trên hình / chuyển cảnh / tâm zoom mà KHÔNG đổi lời đọc, bỏ qua bước thu âm & align để xuất bản mới siêu tốc!
+  // Nếu chỉ sửa chữ trên hình / chuyển cảnh / tâm zoom / style mà KHÔNG đổi lời đọc, bỏ qua bước thu âm & align để xuất bản mới siêu tốc!
   const hasExistingTimeline = existsSync(path.join(dir, "data", "timeline.json"));
   const fastRebuild = !applied.voiceChanged && hasExistingTimeline && Boolean(renderStep);
   const steps = fastRebuild
@@ -2154,9 +2612,15 @@ route("POST", /^\/api\/projects\/([a-z0-9-]+)\/versions\/revise$/, async (req, r
     projectDir: dir,
     action: fastRebuild ? "fast-revise" : "revise-build",
     steps,
-    meta: { clientId: req.clientId, note: body.note || "Sửa theo version" },
+    meta: { clientId: req.clientId, note: body.note || "Sửa theo version FrameJam" },
   });
   json(res, 201, { ok: true, ...applied, fastRebuild, job: formatJobForResponse(job), steps: job.steps });
+});
+
+// Phục vụ trực tiếp SPA gốc của FrameJam tại /review/:id, /pick/:id, /styles, /playbooks ngay trên cổng của Kit Studio
+route("GET", /^\/(?:review\/[^/]+|pick\/[^/]+|styles|playbooks)$/, async (req, res) => {
+  const fjIndex = path.join(WEB_DIR, "framejam-dist", "index.html");
+  streamFileWithRange(req, res, fjIndex);
 });
 
 /* ---------------------------------------------------------------- server */
@@ -2165,7 +2629,8 @@ const server = http.createServer(async (req, res) => {
   res.setHeader("Strict-Transport-Security", "max-age=15552000; includeSubDomains");
   res.setHeader("X-Frame-Options", "SAMEORIGIN");
   res.setHeader("X-Content-Type-Options", "nosniff");
-  res.setHeader("Referrer-Policy", "no-referrer");
+  // Gửi origin (không gửi path) khi sang domain khác — YouTube embed cần referer, thiếu thì lỗi 153.
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
   try {
     let clientId = getCookie(req, "sokinl_client");
     if (!clientId) {

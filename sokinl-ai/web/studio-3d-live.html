@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="SoKinL" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<title>SoKinL studio — Dựng video 16 kiểu, miễn phí, ngay trên máy bạn</title>
+<title>SoKinL Studio — Dựng video từ một câu mô tả, miễn phí</title>
 <link rel="stylesheet" href="studio-3d-live.css?v=4f1b5c6c" />
 
 
@@ -24,13 +24,14 @@
 
 
 <link rel="stylesheet" href="apple-create.css" />
+<link rel="stylesheet" href="framejam-clone.css?v=framejam-apple-v10" />
 </head>
 <body data-type="english-learning">
 <div class="frame">
   <header>
     <div class="wordmark">
       SoKinL <span>studio</span>
-      <em class="tag-3d">Dựng videos miễn phí</em>
+      <em class="tag-3d">Dựng video miễn phí</em>
     </div>
     <div class="grow"></div>
     <div class="hdr-group" id="hdrSlot"></div>
@@ -40,10 +41,17 @@
   </main>
 </div>
 
-<script src="studio-3d-live.js?v=01b6515e"></script>
+<script src="kit-videos.js"></script>
+<script src="studio-3d-live.js?v=framejam-apple-v11"></script>
 <script src="apple-create.js"></script>
 <script>
 /* PWA: chỉ đăng ký khi chạy qua http(s) — file:// thì bỏ qua */
+try {
+  if (!localStorage.getItem("sokinlSwPurgeV9") && "caches" in window) {
+    caches.keys().then(keys => keys.forEach(k => caches.delete(k))).catch(() => {});
+    localStorage.setItem("sokinlSwPurgeV9", "1");
+  }
+} catch {}
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
 }

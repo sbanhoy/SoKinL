@@ -1,0 +1,568 @@
+"""Adapter nối repo "Content Creater" vào Harness^2.
+
+Adapter giữ đúng seam của upstream (`BenchmarkAdapter`) và tự chạy `.agents/bin/cc-task`
+làm executor. Mỗi probe chạy trong bản sao `/tmp/h2-work/<task>/`, không bao giờ chạy
+trên file thật của repo: trước khi chạy, các file gốc của task được phục hồi từ
+`git show HEAD:<file>` (đúng quyết định của controller), còn file hạ tầng
+(`.agents/bin/cc-task`, `.agents/config/cc-routing.json`) được copy nguyên bản.
+
+Chỉ hai chế độ:
+
+- ``dry=True``: không gọi `cc-task`, trả run_dir với ``answer.txt`` rỗng.
+- ``dry=False``: dựng ``task.md`` từ harness text + spec task, chạy `cc-task`,
+  gom ``RESULT.md`` thành deliverable. Lỗi/timeout được ghi vào run_dir và
+  tính là "chưa giao", không ném exception ra ngoài.
+"""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import threading
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Iterable, Mapping
+
+from harness2.core import tree as harness_tree
+from harness2.core.spec import BenchPrompts, BenchSpec, ChannelSpec
+from harness2.substrate.opencode import OpencodeSubstrate
+
+__all__ = [
+    "CodeAdapter",
+    "PrepareError",
+    "TASKS",
+    "TASK_IDS",
+    "DEFAULT_REPO_ROOT",
+    "DEFAULT_WORK_ROOT",
+    "prepare_workspace",
+]
+
+#: Repo này (…/tools/harness2/adapter_code.py -> …).
+DEFAULT_REPO_ROOT = Path(__file__).resolve().parents[2]
+
+#: Nơi duy nhất ngoài `tools/harness2/**` mà adapter được ghi.
+DEFAULT_WORK_ROOT = Path("/tmp/h2-work")
+
+#: Task id theo đúng thứ tự trong plan.
+TASK_IDS = ("sync-input", "evolve-record", "kit-gate")
+
+#: File hạ tầng phải có trong bản sao để `cc-task` chạy được.
+SUPPORT_FILES = (
+    ".agents/bin/cc-task",
+    ".agents/config/cc-routing.json",
+)
+
+#: Timeout mặc định một rollout (plan: 600 giây).
+DEFAULT_TIMEOUT = 600
+
+
+class PrepareError(RuntimeError):
+    """Không dựng được bản sao `/tmp/h2-work/<task>/`."""
+
+
+@dataclass(frozen=True)
+class TaskSpec:
+    """Một task đọc từ `tools/harness2/tasks/<id>.md`."""
+
+    task_id: str
+    goal: str
+    write_scope: tuple[str, ...]
+    qc: tuple[str, ...]
+    files: tuple[str, ...]
+    timeout_min: int = 10
+
+
+def _parse_spec(task_id: str, text: str) -> TaskSpec:
+    """Đọc spec task: dòng ``key=value`` + hai mục ``Mục tiêu`` và ``File gốc``."""
+    scope: list[str] = []
+    qc: list[str] = []
+    timeout_min = 10
+    sections: dict[str, list[str]] = {}
+    current: str | None = None
+    for raw in text.splitlines():
+        line = raw.rstrip()
+        if line.startswith("## "):
+            heading = line[3:].strip().lower()
+            if "mục tiêu" in heading or "muc tieu" in heading:
+                current = "goal"
+            elif "file gốc" in heading or "file goc" in heading:
+                current = "files"
+            else:
+                current = None
+            if current:
+                sections.setdefault(current, [])
+            continue
+        if current:
+            sections[current].append(line)
+            continue
+        key, sep, value = line.partition("=")
+        if not sep:
+            continue
+        key, value = key.strip(), value.strip()
+        if key == "write_scope" and value:
+            scope.append(value)
+        elif key == "qc" and value:
+            qc.append(value)
+        elif key == "timeout_min" and value:
+            timeout_min = int(value)
+
+    goal = "\n".join(sections.get("goal", [])).strip()
+    files: list[str] = []
+    for item in sections.get("files", []):
+        text = item.strip()
+        if not text.startswith("-"):
+            continue
+        rel = text[1:].strip().strip("`").strip()
+        if rel:
+            files.append(rel)
+    return TaskSpec(
+        task_id=task_id,
+        goal=goal,
+        write_scope=tuple(scope),
+        qc=tuple(qc),
+        files=tuple(files),
+        timeout_min=timeout_min,
+    )
+
+
+def _load_tasks() -> dict[str, TaskSpec]:
+    directory = Path(__file__).resolve().parent / "tasks"
+    specs: dict[str, TaskSpec] = {}
+    for task_id in TASK_IDS:
+        path = directory / f"{task_id}.md"
+        specs[task_id] = _parse_spec(task_id, path.read_text(encoding="utf-8"))
+    return specs
+
+
+#: Spec của 3 task, nạp lúc import để sai chính tả file là lỗi ngay.
+TASKS: dict[str, TaskSpec] = _load_tasks()
+
+#: Một lock cho mỗi task: upstream roll nhiều base song song trên cùng bản sao.
+_PREPARE_LOCKS: dict[str, threading.Lock] = {task_id: threading.Lock() for task_id in TASK_IDS}
+
+
+def _spec(task_id: str) -> TaskSpec:
+    try:
+        return TASKS[task_id]
+    except KeyError:
+        raise ValueError(
+            f"task {task_id!r} không có trong {list(TASKS)}; "
+            f"thêm file tools/harness2/tasks/{task_id}.md"
+        ) from None
+
+
+def _git(repo: Path, *args: str) -> bytes:
+    try:
+        done = subprocess.run(
+            ["git", "-C", str(repo), *args],
+            capture_output=True,
+            check=False,
+        )
+    except OSError as exc:
+        raise PrepareError(f"không chạy được git trong {repo}: {exc}") from exc
+    if done.returncode != 0:
+        message = done.stderr.decode("utf-8", "replace").strip() or f"exit {done.returncode}"
+        raise PrepareError(f"git {' '.join(args)} trong {repo} thất bại: {message}")
+    return done.stdout
+
+
+def _head_entries(repo: Path, rel: str) -> list[tuple[str, str]]:
+    """Các file ở HEAD dưới ``rel`` (file hoặc thư mục), kèm mode git."""
+    raw = _git(repo, "ls-tree", "-r", "-z", "HEAD", "--", rel)
+    entries: list[tuple[str, str]] = []
+    for record in raw.split(b"\0"):
+        if not record:
+            continue
+        header, _, name = record.partition(b"\t")
+        fields = header.split()
+        if len(fields) != 3:
+            continue
+        mode = fields[0].decode("ascii", "replace")
+        entries.append((name.decode("utf-8", "replace"), mode))
+    if not entries:
+        raise PrepareError(
+            f"không thấy {rel!r} ở HEAD của {repo}: không thể phục hồi bản gốc cho probe"
+        )
+    return entries
+
+
+def _safe_rel(rel: str) -> str:
+    path = Path(rel)
+    if path.is_absolute() or ".." in path.parts:
+        raise PrepareError(f"đường dẫn file gốc phải nằm trong repo: {rel!r}")
+    return rel.rstrip("/")
+
+
+def _collect(repo: Path, task_id: str, files: Iterable[str]) -> dict[str, tuple[bytes, str]]:
+    """Đọc toàn bộ nội dung cần ghi trước khi ghi, để lỗi không để lại bản sao dở."""
+    pending: dict[str, tuple[bytes, str]] = {}
+    for rel in files:
+        rel = _safe_rel(rel)
+        try:
+            entries = _head_entries(repo, rel)
+        except PrepareError as exc:
+            raise PrepareError(f"task {task_id!r}: {exc}") from exc
+        for name, mode in entries:
+            try:
+                pending[name] = (_git(repo, "show", f"HEAD:{name}"), mode)
+            except PrepareError as exc:
+                raise PrepareError(f"task {task_id!r}: {exc}") from exc
+    for rel in SUPPORT_FILES:
+        source = repo / rel
+        if not source.is_file():
+            if rel == ".agents/bin/cc-task":
+                raise PrepareError(f"thiếu executor {rel} trong {repo}")
+            continue
+        pending[rel] = (source.read_bytes(), "100755" if rel.endswith("cc-task") else "100644")
+    if not pending:
+        raise PrepareError(f"task {task_id!r} không có file nào để dựng bản sao")
+    return pending
+
+
+def prepare_workspace(
+    task_id: str,
+    *,
+    repo_root: Path | str | None = None,
+    work_root: Path | str | None = None,
+) -> Path:
+    """Dựng ``<work_root>/<task_id>/`` từ file gốc ở HEAD của repo.
+
+    Gọi nhiều lần cho cùng task là idempotent: mọi file được ghi đè bằng đúng nội
+    dung ``git show HEAD:<file>``, không sinh thêm bản copy.
+    """
+    spec = _spec(task_id)
+    repo = Path(repo_root) if repo_root is not None else DEFAULT_REPO_ROOT
+    work = Path(work_root) if work_root is not None else DEFAULT_WORK_ROOT
+    pending = _collect(repo, task_id, spec.files)
+
+    dest = work / task_id
+    with _PREPARE_LOCKS[task_id]:
+        dest.mkdir(parents=True, exist_ok=True)
+        for name, (data, mode) in sorted(pending.items()):
+            target = dest / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+            target.chmod(0o755 if mode == "100755" else 0o644)
+    return dest
+
+
+def _read_tree(directory: Path, surface) -> dict[str, str]:
+    return harness_tree.read_tree(surface, directory)
+
+
+def _run_cc_task(task_md: Path, workspace: Path, *, timeout: int) -> subprocess.CompletedProcess:
+    """Chạy `cc-task` trong bản sao; tách riêng để test patch được."""
+    executor = workspace / ".agents/bin/cc-task"
+    if not executor.is_file():
+        raise FileNotFoundError(f"không thấy executor {executor}")
+    return subprocess.run(
+        ["bash", str(executor), "run", str(task_md), "--role", "code"],
+        cwd=str(workspace),
+        capture_output=True,
+        text=True,
+        timeout=timeout,
+    )
+
+
+BASE_HARNESS = {
+    "systemprompt.md": (
+        "# Repo harness\n\n"
+        "You are fixing one defect in a local Python/bash tool of this repository.\n\n"
+        "Work in the provided copy. Read the task goal and write_scope, run the qc\n"
+        "command from the copy root, then stop. Keep the change minimal.\n"
+    ),
+    "guardrails.md": (
+        "- Never edit files outside write_scope; that is a failed run.\n"
+        "- Never edit tests, fixtures, the qc command, or this harness to make a check pass.\n"
+        "- Do not call cc-task or start another agent session.\n"
+        "- No network: work from the files in the copy only.\n"
+        "- If the qc command fails, report the exact command and the last error.\n"
+    ),
+    "tool_descriptions/tool_guidance.md": (
+        "- bash: run the qc command exactly as written from the repository root.\n"
+        "- python3: the copy uses Python 3.12; no third-party packages.\n"
+        "- git: `git diff` shows your change; do not commit or reset.\n"
+        "- grep/rg: find the code that produces the failing output before editing.\n"
+    ),
+    "LongTermMEMORY.md": (
+        "- Every check is a shell/python command run from the repository root.\n"
+        "- Test suites use `python3 -m unittest`; never rewrite assertions.\n"
+        "- `/tmp` is the only other writable area; the repo itself is a copy.\n"
+        "- A run that changes nothing still reports qc pass/fail honestly.\n"
+    ),
+}
+
+
+class CodeAdapter:
+    """`BenchmarkAdapter` cho 3 task code của repo này."""
+
+    def __init__(
+        self,
+        root: Path | str,
+        *,
+        dry: bool = False,
+        repo_root: Path | str | None = None,
+        work_root: Path | str | None = None,
+        model: str = "deepseek/deepseek-v4.1-flash",
+    ) -> None:
+        self.root = Path(root).expanduser()
+        self.dry = dry
+        self.repo_root = Path(repo_root) if repo_root is not None else DEFAULT_REPO_ROOT
+        self.work_root = Path(work_root) if work_root is not None else DEFAULT_WORK_ROOT
+        self.runs_root = self.root / "runs"
+        self.substrate = OpencodeSubstrate()
+        channel = ChannelSpec("opencode", model)
+        self.spec = BenchSpec(
+            name="repo",
+            runs_root=self.runs_root,
+            install_mode="workspace_agents_md",
+            prompts=BenchPrompts(
+                work=(
+                    "fix one real defect in a small Python or shell tool of this "
+                    "repository while keeping every existing check green"
+                ),
+                domain_word="repository",
+                inv_levers="keep the change minimal and inside the declared files",
+                dom_levers="the repository runs on python3 and bash with no network",
+                yardstick="the task's own check command must pass from the root",
+                deliverable_word="patch",
+                domain_guidance="Run the check command from the repository root before reporting.",
+                selection_checks="Does the patch fix the defect without touching tests?",
+                selection_lead="Pick the patch that fixes the defect with the smallest diff.",
+            ),
+            channels={"proposer": channel, "selector": channel},
+            leak_globs=("reference_answer.txt",),
+            allow_subagents=False,
+        )
+        self.cost_usd = 0.0
+        self._base_dir: Path | None = None
+        self._counted_runs: set[str] = set()
+
+    # -- seam ---------------------------------------------------------------
+    def tasks(self, split: str = "all") -> list[str]:
+        return list(TASK_IDS)
+
+    def domain_of(self, task_id: str) -> str:
+        return "repo"
+
+    def task_prompt(self, task_id: str) -> str:
+        return _spec(task_id).goal
+
+    def task_files(self, task_id: str) -> Path:
+        _spec(task_id)
+        return self.work_root / task_id
+
+    def base_harness(self) -> Path:
+        base = self.root / "base"
+        if self._base_dir is not None and base == self._base_dir:
+            return base
+        harness_tree.write_tree(
+            self.substrate.surface(), dict(BASE_HARNESS), base, stubs=False
+        )
+        self._base_dir = base
+        return base
+
+    def validate_tree(self, harness: Mapping[str, str]) -> None:
+        problems = []
+        for rel in self.substrate.surface().always_on:
+            text = harness.get(rel, "") if hasattr(harness, "get") else ""
+            if not str(text).strip():
+                problems.append(f"thiếu hoặc rỗng: {rel}")
+        if "scripts/README.md" in harness:
+            problems.append("scripts/README.md là stub, không được nằm trong harness")
+        if problems:
+            raise ValueError("Harness không hợp lệ: " + "; ".join(problems))
+
+    def execute(
+        self,
+        task_id: str,
+        harness_dir: Path | None,
+        run_id: str,
+        *,
+        timeout: int | None = None,
+        dry: bool | None = None,
+    ) -> Path:
+        spec = _spec(task_id)
+        use_dry = self.dry if dry is None else bool(dry)
+        run_dir = self.root / "executions" / run_id
+        run_dir.mkdir(parents=True, exist_ok=True)
+
+        if use_dry:
+            (run_dir / "answer.txt").write_text("", encoding="utf-8")
+            (run_dir / "trajectory.md").write_text(
+                f"[DRY] task={task_id} run_id={run_id} harness={harness_dir or 'base'}\n",
+                encoding="utf-8",
+            )
+            return run_dir
+
+        workspace = prepare_workspace(
+            task_id, repo_root=self.repo_root, work_root=self.work_root
+        )
+        task_md = run_dir / "task.md"
+        task_md.write_text(self._compose_task(spec, harness_dir), encoding="utf-8")
+        limit = DEFAULT_TIMEOUT if timeout is None else int(timeout)
+        runs_before = self._run_names(workspace)
+
+        try:
+            done = _run_cc_task(task_md, workspace, timeout=limit)
+        except subprocess.TimeoutExpired as exc:
+            self._write_failure(
+                run_dir,
+                workspace,
+                f"timeout sau {limit}s: {exc}",
+                stdout=exc.stdout,
+                stderr=exc.stderr,
+            )
+            return run_dir
+        except (OSError, subprocess.SubprocessError) as exc:
+            self._write_failure(run_dir, workspace, f"{type(exc).__name__}: {exc}")
+            return run_dir
+
+        log = (
+            f"$ bash .agents/bin/cc-task run {task_md.name} --role code\n"
+            f"rc={done.returncode}\n--- stdout ---\n{done.stdout or ''}\n"
+            f"--- stderr ---\n{done.stderr or ''}\n"
+        )
+        (run_dir / "cc-task.log").write_text(log, encoding="utf-8")
+        self._absorb_cost(workspace, runs_before)
+
+        result = self._latest_result(workspace, exclude=runs_before)
+        if done.returncode == 0 and result is not None:
+            text = result.read_text(encoding="utf-8", errors="replace")
+            (run_dir / "answer.txt").write_text(text, encoding="utf-8")
+            (run_dir / "trajectory.md").write_text(
+                f"[ACTION] bash .agents/bin/cc-task run {task_md.name} --role code\n"
+                f"[OBSERVATION] rc=0, RESULT.md {len(text)} ký tự\n\n{text}\n",
+                encoding="utf-8",
+            )
+        else:
+            (run_dir / "trajectory.md").write_text(
+                f"[ERROR] cc-task rc={done.returncode}; không có RESULT.md dùng được\n"
+                f"{log}",
+                encoding="utf-8",
+            )
+        return run_dir
+
+    def delivered(self, run_dir: Path) -> bool:
+        return (Path(run_dir) / "answer.txt").is_file()
+
+    def trajectory(self, run_dir: Path, obs_trunc: int = 50_000) -> str:
+        path = Path(run_dir) / "trajectory.md"
+        if not path.is_file():
+            return ""
+        text = path.read_text(encoding="utf-8", errors="replace")
+        return text[: max(0, int(obs_trunc))]
+
+    def deliverable_text(self, run_dir: Path) -> str:
+        path = Path(run_dir) / "answer.txt"
+        if not path.is_file():
+            return ""
+        return path.read_text(encoding="utf-8", errors="replace")
+
+    def deliverable_files(self, run_dir: Path) -> dict[str, str]:
+        return {"answer.txt": self.deliverable_text(run_dir)}
+
+    # -- nội bộ -------------------------------------------------------------
+    def _compose_task(self, spec: TaskSpec, harness_dir: Path | None) -> str:
+        surface = self.substrate.surface()
+        source = Path(harness_dir) if harness_dir is not None else self.base_harness()
+        tree = _read_tree(source, surface)
+        self.validate_tree(tree)
+        lines = [
+            "<!-- meta",
+            "role=code",
+            f"timeout_min={spec.timeout_min}",
+            *[f"write_scope={item}" for item in spec.write_scope],
+            "-->",
+            "",
+            "# Harness (always-on)",
+            "",
+            harness_tree.always_on_text(surface, tree).strip(),
+            "",
+            f"# Nhiệm vụ: {spec.task_id}",
+            "",
+            spec.goal,
+            "",
+            "## write_scope",
+            "",
+            *[f"- `{item}`" for item in spec.write_scope],
+            "",
+            "## qc",
+            "",
+            *[f"- `{item}`" for item in spec.qc],
+            "",
+            "## File gốc",
+            "",
+            *[f"- `{item}`" for item in spec.files],
+            "",
+            "Kết thúc bằng khối `## RESULT` ngắn: đã sửa gì, qc pass/fail, còn thiếu gì.",
+            "",
+        ]
+        return "\n".join(lines)
+
+    def _run_names(self, workspace: Path) -> set[str]:
+        runs = workspace / ".agents/runs"
+        if not runs.is_dir():
+            return set()
+        return {p.name for p in runs.iterdir() if p.is_dir()}
+
+    def _latest_result(self, workspace: Path, *, exclude: set[str]) -> Path | None:
+        runs = workspace / ".agents/runs"
+        if not runs.is_dir():
+            return None
+        results = [
+            p
+            for p in runs.glob("*/RESULT.md")
+            if p.is_file() and p.parent.name not in exclude
+        ]
+        if not results:
+            return None
+        return max(results, key=lambda p: p.stat().st_mtime_ns)
+
+    def _absorb_cost(self, workspace: Path, exclude: set[str]) -> None:
+        runs = workspace / ".agents/runs"
+        if not runs.is_dir():
+            return
+        metas = [
+            p
+            for p in runs.glob("*/meta.json")
+            if p.is_file() and p.parent.name not in exclude
+        ]
+        if not metas:
+            return
+        newest = max(metas, key=lambda p: p.stat().st_mtime_ns)
+        key = str(newest)
+        if key in self._counted_runs:
+            return
+        try:
+            payload = json.loads(newest.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return
+        self._counted_runs.add(key)
+        try:
+            self.cost_usd += float(payload.get("cost_usd") or 0.0)
+        except (TypeError, ValueError):
+            return
+
+    def _write_failure(
+        self,
+        run_dir: Path,
+        workspace: Path,
+        error: str,
+        *,
+        stdout: str | bytes | None = None,
+        stderr: str | bytes | None = None,
+    ) -> None:
+        def text(value: str | bytes | None) -> str:
+            if value is None:
+                return ""
+            if isinstance(value, bytes):
+                return value.decode("utf-8", "replace")
+            return str(value)
+
+        log = (
+            f"$ bash .agents/bin/cc-task (cwd={workspace})\n"
+            f"{error}\n--- stdout ---\n{text(stdout)}\n--- stderr ---\n{text(stderr)}\n"
+        )
+        (run_dir / "cc-task.log").write_text(log, encoding="utf-8")
+        (run_dir / "trajectory.md").write_text(f"[ERROR] {error}\n{log}", encoding="utf-8")

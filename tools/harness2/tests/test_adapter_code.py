@@ -1,0 +1,297 @@
+"""Test cho adapter Harness^2 của repo này.
+
+Toàn bộ test chạy trong thư mục tạm: không gọi mạng, không gọi `cc-task`, không
+đọc/ghi file thật của repo (trừ việc đọc module đang được test).
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+from harness2.core.tree import read_tree
+
+from tools.harness2 import adapter_code
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
+
+def _git(repo: Path, *args: str) -> str:
+    """Chạy git trong repo fixture, trả stdout dạng text."""
+    env = dict(os.environ)
+    env.update(
+        {
+            "GIT_AUTHOR_NAME": "Test",
+            "GIT_AUTHOR_EMAIL": "test@example.com",
+            "GIT_COMMITTER_NAME": "Test",
+            "GIT_COMMITTER_EMAIL": "test@example.com",
+        }
+    )
+    done = subprocess.run(
+        ["git", "-C", str(repo), *args],
+        check=True,
+        capture_output=True,
+        text=True,
+        env=env,
+    )
+    return done.stdout
+
+
+def _write(path: Path, text: str, *, mode: int = 0o644) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    path.chmod(mode)
+
+
+class FixtureRepo(unittest.TestCase):
+    """Dựng repo git tối thiểu, không dùng repo thật."""
+
+    file_rel = ".agents/bin/cc-dsh-sync"
+    broken = "#!/usr/bin/env bash\n# ban loi: rebuild lam roi input\n"
+    fixed = "#!/usr/bin/env bash\n# ban da sua: co input\n"
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        base = Path(self._tmp.name)
+        self.repo = base / "repo"
+        self.work = base / "work"
+        self.repo.mkdir()
+        _git(self.repo, "init", "-q")
+        _write(self.repo / self.file_rel, self.broken, mode=0o755)
+        _write(self.repo / "tools/kit-gate/theme-gate.mjs", "// gate\n")
+        _write(self.repo / "tools/evolve.sh", "#!/usr/bin/env bash\n# evolve\n", mode=0o755)
+        _write(self.repo / ".agents/bin/cc-task", "#!/usr/bin/env bash\n", mode=0o755)
+        _write(self.repo / ".agents/config/cc-routing.json", "{}\n")
+        _git(self.repo, "add", ".")
+        _git(self.repo, "commit", "-q", "-m", "fixture")
+        # Bản working tree đã sửa, bản HEAD còn lỗi.
+        _write(self.repo / self.file_rel, self.fixed, mode=0o755)
+
+
+class TestPrepareWorkspace(FixtureRepo):
+    def test_restores_head_version_byte_for_byte(self):
+        dest = adapter_code.prepare_workspace(
+            "sync-input", repo_root=self.repo, work_root=self.work
+        )
+
+        restored = dest / self.file_rel
+        expected = subprocess.run(
+            ["git", "-C", str(self.repo), "show", f"HEAD:{self.file_rel}"],
+            check=True,
+            capture_output=True,
+        ).stdout
+        self.assertTrue(restored.is_file())
+        self.assertEqual(restored.read_bytes(), expected)
+        self.assertEqual(restored.read_text(encoding="utf-8"), self.broken)
+        self.assertNotEqual(restored.read_text(encoding="utf-8"), self.fixed)
+
+    def test_restores_directory_of_source_files(self):
+        dest = adapter_code.prepare_workspace(
+            "kit-gate", repo_root=self.repo, work_root=self.work
+        )
+
+        self.assertTrue((dest / "tools/kit-gate/theme-gate.mjs").is_file())
+        self.assertEqual(
+            (dest / "tools/kit-gate/theme-gate.mjs").read_text(encoding="utf-8"),
+            "// gate\n",
+        )
+        self.assertTrue((dest / ".agents/bin/cc-task").is_file())
+
+    def test_twice_does_not_duplicate_files(self):
+        first = adapter_code.prepare_workspace(
+            "sync-input", repo_root=self.repo, work_root=self.work
+        )
+        before = sorted(p.relative_to(first).as_posix() for p in first.rglob("*") if p.is_file())
+        content = (first / self.file_rel).read_bytes()
+
+        second = adapter_code.prepare_workspace(
+            "sync-input", repo_root=self.repo, work_root=self.work
+        )
+        after = sorted(p.relative_to(second).as_posix() for p in second.rglob("*") if p.is_file())
+
+        self.assertEqual(first, second)
+        self.assertEqual(before, after)
+        self.assertEqual((second / self.file_rel).read_bytes(), content)
+
+    def test_missing_source_file_fails_loudly(self):
+        _write(self.repo / "tools/evolve.sh", "#!/usr/bin/env bash\n")
+        (self.repo / ".agents/bin/cc-dsh-sync").unlink()
+        _git(self.repo, "add", "-A")
+        _git(self.repo, "commit", "-q", "-m", "drop file")
+
+        with self.assertRaises(adapter_code.PrepareError) as ctx:
+            adapter_code.prepare_workspace("sync-input", repo_root=self.repo, work_root=self.work)
+        message = str(ctx.exception)
+        self.assertIn("sync-input", message)
+        self.assertIn(self.file_rel, message)
+
+    def test_unknown_task_id_is_rejected(self):
+        with self.assertRaises(ValueError) as ctx:
+            adapter_code.prepare_workspace("khong-co", repo_root=self.repo, work_root=self.work)
+        self.assertIn("sync-input", str(ctx.exception))
+        self.assertFalse((self.work / "khong-co").exists())
+
+
+class TestTaskSpecs(unittest.TestCase):
+    def test_three_tasks_in_stable_order(self):
+        self.assertEqual(
+            list(adapter_code.TASKS), ["sync-input", "evolve-record", "kit-gate"]
+        )
+
+    def test_every_spec_has_goal_scope_qc_and_files(self):
+        for task_id, spec in adapter_code.TASKS.items():
+            with self.subTest(task=task_id):
+                self.assertTrue(spec.goal.strip(), "thiếu mục tiêu")
+                self.assertTrue(spec.write_scope, "thiếu write_scope")
+                self.assertEqual(len(spec.qc), 1, "phải có đúng 1 lệnh qc")
+                self.assertTrue(spec.files, "thiếu danh sách file gốc")
+                for rel in spec.files:
+                    self.assertFalse(Path(rel).is_absolute(), f"file gốc phải tương đối: {rel}")
+
+    def test_source_files_really_exist_in_this_repo(self):
+        for task_id, spec in adapter_code.TASKS.items():
+            for rel in spec.files:
+                with self.subTest(task=task_id, file=rel):
+                    self.assertTrue((REPO_ROOT / rel).exists(), f"không thấy {rel}")
+
+
+class TestCodeAdapter(FixtureRepo):
+    def make_adapter(self, *, dry: bool = False):
+        return adapter_code.CodeAdapter(
+            Path(self._tmp.name) / "runs",
+            dry=dry,
+            repo_root=self.repo,
+            work_root=self.work,
+        )
+
+    def test_wires_substrate_and_spec(self):
+        adapter = self.make_adapter()
+
+        self.assertEqual(adapter.substrate.name, "oc")
+        self.assertEqual(adapter.spec.name, "repo")
+        self.assertEqual(adapter.spec.runs_root, Path(self._tmp.name) / "runs/runs")
+        self.assertFalse(adapter.spec.allow_subagents)
+        self.assertEqual(adapter.cost_usd, 0.0)
+        self.assertEqual(adapter.tasks(), ["sync-input", "evolve-record", "kit-gate"])
+        self.assertEqual(adapter.domain_of("sync-input"), "repo")
+        self.assertEqual(adapter.domain_of("bat-ky"), "repo")
+
+    def test_task_prompt_is_the_goal_text(self):
+        adapter = self.make_adapter()
+        for task_id in adapter.tasks():
+            with self.subTest(task=task_id):
+                prompt = adapter.task_prompt(task_id)
+                self.assertIn(adapter_code.TASKS[task_id].goal.strip(), prompt)
+
+    def test_base_harness_is_a_valid_tree(self):
+        adapter = self.make_adapter()
+        base = adapter.base_harness()
+
+        self.assertTrue(base.is_dir())
+        for rel in adapter.substrate.surface().always_on:
+            self.assertTrue((base / rel).is_file(), f"thiếu {rel}")
+            self.assertTrue((base / rel).read_text(encoding="utf-8").strip(), f"{rel} rỗng")
+        adapter.validate_tree(read_tree(adapter.substrate.surface(), base))
+        self.assertEqual(adapter.base_harness(), base)
+
+    def test_validate_tree_names_the_missing_part(self):
+        adapter = self.make_adapter()
+        with self.assertRaises(ValueError) as ctx:
+            adapter.validate_tree({})
+        self.assertIn("systemprompt.md", str(ctx.exception))
+
+    def test_dry_execute_writes_empty_answer_without_calling_cc_task(self):
+        adapter = self.make_adapter()
+        with mock.patch.object(
+            adapter_code, "_run_cc_task", side_effect=AssertionError("cc-task bị gọi")
+        ):
+            run_dir = adapter.execute("sync-input", None, "run-dry-1", dry=True)
+
+        self.assertEqual(run_dir, Path(self._tmp.name) / "runs/executions/run-dry-1")
+        self.assertTrue((run_dir / "answer.txt").is_file())
+        self.assertEqual((run_dir / "answer.txt").read_text(encoding="utf-8"), "")
+        self.assertTrue(adapter.delivered(run_dir))
+        self.assertEqual(adapter.deliverable_text(run_dir), "")
+        self.assertEqual(adapter.deliverable_files(run_dir), {"answer.txt": ""})
+        self.assertIn("dry", adapter.trajectory(run_dir, obs_trunc=1000).lower())
+        self.assertEqual(adapter.cost_usd, 0.0)
+        self.assertFalse((self.work / "sync-input" / ".agents/runs").exists())
+
+    def test_constructor_dry_flag_is_honoured_without_the_per_call_flag(self):
+        adapter = self.make_adapter(dry=True)
+        with mock.patch.object(
+            adapter_code, "_run_cc_task", side_effect=AssertionError("cc-task bị gọi")
+        ):
+            run_dir = adapter.execute("sync-input", None, "run-dry-2")
+
+        self.assertEqual((run_dir / "answer.txt").read_text(encoding="utf-8"), "")
+
+    def test_execute_wires_cc_task_result_into_the_run_directory(self):
+        adapter = self.make_adapter()
+        captured = {}
+
+        def fake_run(task_md: Path, workspace: Path, *, timeout: int):
+            captured["task_md"] = Path(task_md)
+            captured["workspace"] = Path(workspace)
+            captured["timeout"] = timeout
+            self.assertIn("# Nhiệm vụ: sync-input", Path(task_md).read_text(encoding="utf-8"))
+            run = Path(workspace) / ".agents/runs/fake__1"
+            run.mkdir(parents=True, exist_ok=True)
+            (run / "RESULT.md").write_text("## RESULT\nfixed the tool\n", encoding="utf-8")
+            (run / "meta.json").write_text(json.dumps({"cost_usd": 0.05}), encoding="utf-8")
+            return subprocess.CompletedProcess(["cc-task"], 0, "OK\n", "")
+
+        with mock.patch.object(adapter_code, "_run_cc_task", side_effect=fake_run):
+            run_dir = adapter.execute("sync-input", None, "run-1", timeout=42)
+
+        self.assertEqual(captured["workspace"], self.work / "sync-input")
+        self.assertEqual(captured["timeout"], 42)
+        self.assertEqual(captured["task_md"].parent, run_dir)
+        self.assertEqual(adapter.deliverable_text(run_dir), "## RESULT\nfixed the tool\n")
+        self.assertIn("fixed the tool", adapter.trajectory(run_dir, obs_trunc=10_000))
+        self.assertAlmostEqual(adapter.cost_usd, 0.05)
+
+    def test_failed_cc_task_is_a_failed_delivery_not_a_crash(self):
+        adapter = self.make_adapter()
+
+        def failing_run(task_md: Path, workspace: Path, *, timeout: int):
+            return subprocess.CompletedProcess(["cc-task"], 3, "", "boom\n")
+
+        with mock.patch.object(adapter_code, "_run_cc_task", side_effect=failing_run):
+            run_dir = adapter.execute("sync-input", None, "run-fail")
+
+        self.assertTrue(run_dir.is_dir())
+        self.assertFalse(adapter.delivered(run_dir))
+        self.assertIn("boom", adapter.trajectory(run_dir, obs_trunc=10_000))
+        self.assertIn("boom", (run_dir / "cc-task.log").read_text(encoding="utf-8"))
+
+
+class TestRepoTaskSpecsMatchRealFiles(unittest.TestCase):
+    """Đọc spec thật, không chạy gì trong repo."""
+
+    def test_qc_commands_are_local_and_mention_a_source_file(self):
+        for task_id, spec in adapter_code.TASKS.items():
+            with self.subTest(task=task_id):
+                command = spec.qc[0]
+                self.assertNotIn("cc-task", command)
+                self.assertTrue(
+                    any(rel.rstrip("/") in command for rel in spec.files),
+                    f"qc không nhắc file gốc nào của {task_id}",
+                )
+
+    def test_write_scope_paths_are_inside_the_repo(self):
+        for task_id, spec in adapter_code.TASKS.items():
+            for rel in spec.write_scope:
+                with self.subTest(task=task_id, scope=rel):
+                    self.assertFalse(Path(rel).is_absolute())
+                    self.assertNotIn("..", Path(rel).parts)
+
+
+if __name__ == "__main__":
+    unittest.main()

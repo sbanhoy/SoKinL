@@ -3,9 +3,9 @@
 
 :root {
   --paper: #f7f5ef;
-  --paper-2: #ece9e0;
+  --paper-2: color-mix(in srgb, var(--paper, #f7f5ef) 94%, var(--ink, #1f2328));
   --ink: #1f2328;
-  --ink-soft: #4b5259;
+  --ink-soft: color-mix(in srgb, var(--ink, #1f2328) 78%, var(--paper, #f7f5ef));
   --accent: #d4543c;
   --hand: "Mali", "Be Vietnam Pro", cursive;
   --body: "Be Vietnam Pro", sans-serif;
@@ -19,7 +19,7 @@ html, body { margin: 0; background: var(--paper); }
 #wb-bg {
   position: absolute; inset: 0;
   background:
-    radial-gradient(ellipse at 50% 40%, #fffefb 0%, var(--paper) 55%, var(--paper-2) 100%);
+    radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--paper, #f7f5ef) 17%, white) 0%, var(--paper) 55%, var(--paper-2) 100%);
 }
 #wb-bg::after {
   content: ""; position: absolute; inset: 0;
@@ -70,16 +70,16 @@ html, body { margin: 0; background: var(--paper); }
   position: absolute; left: 60px; bottom: 0; width: 940px;
   display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; align-items: center;
   min-height: 88px; padding: 14px 26px; border-radius: 16px;
-  background: rgba(31, 35, 40, 0.92); color: #f7f5ef;
+  background: rgb(var(--ink-rgb, 31 35 40) / 0.92); color: var(--paper, #f7f5ef);
   font: 700 42px/1.2 var(--body); text-align: center;
   visibility: hidden; opacity: 0;
 }
-.wb-caption span { color: #f7f5ef; }
+.wb-caption span { color: var(--paper, #f7f5ef); }
 
 /* ---------- tiến trình + nhãn kênh ---------- */
-#wb-progress { position: absolute; left: 0; top: 0; width: 1080px; height: 6px; background: rgba(31, 35, 40, 0.1); }
+#wb-progress { position: absolute; left: 0; top: 0; width: 1080px; height: 6px; background: rgb(var(--ink-rgb, 31 35 40) / 0.1); }
 #wb-progress-fill { width: 100%; height: 100%; transform-origin: 0 50%; background: var(--ink); }
 #wb-brand {
   position: absolute; left: 62px; top: 1748px;
-  font: 700 22px/1 var(--body); letter-spacing: 0.22em; color: #6b7078;
+  font: 700 22px/1 var(--body); letter-spacing: 0.22em; color: color-mix(in srgb, var(--ink, #1f2328) 64%, white);
 }

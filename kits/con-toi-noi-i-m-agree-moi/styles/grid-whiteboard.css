@@ -29,11 +29,11 @@ body.style-grid-whiteboard #wordmark i:nth-child(5n+3) { color: var(--l3); }
 body.style-grid-whiteboard #wordmark i:nth-child(5n+4) { color: var(--l4); }
 body.style-grid-whiteboard #wordmark i:nth-child(5n+5) { color: var(--l5); }
 .tb-card { border-radius: 10px; }
-.tb-pill { box-shadow: 4px 4px 0 rgba(37, 46, 59, 0.16); }
-.tb-shot, .tb-term { box-shadow: 6px 6px 0 rgba(37, 46, 59, 0.16); }
+.tb-pill { box-shadow: 4px 4px 0 rgb(var(--ink-rgb, 37 46 59) / 0.16); }
+.tb-shot, .tb-term { box-shadow: 6px 6px 0 rgb(var(--ink-rgb, 37 46 59) / 0.16); }
 .tb-shot { border-color: var(--blue); border-width: 3px; }
 .tb-hdr { color: var(--ink); }
 .tb-link path.draw { stroke-width: 4; }
-.tb-mascot { filter: drop-shadow(0 6px 0 rgba(37, 46, 59, 0.12)); }
+.tb-mascot { filter: drop-shadow(0 6px 0 rgb(var(--ink-rgb, 37 46 59) / 0.12)); }
 /* chips: tone text on a 14% tint of itself is too light on paper, so darken the text (contrast >= 4.5:1 for every tone) */
 body.style-grid-whiteboard .tb-chip { color: color-mix(in srgb, var(--tone) 62%, #000); background: color-mix(in srgb, var(--tone) 12%, #fff); }

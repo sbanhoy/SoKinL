@@ -3,11 +3,11 @@
 
 :root {
   --ink: #0b0e11;
-  --ink-2: #121821;
+  --ink-2: color-mix(in srgb, var(--ink, #0b0e11) 95%, var(--paper, #eceff3));
   --paper: #eceff3;
   --mint: #5aa9ff;
   --amber: #ffd166;
-  --muted: #9aa4b0;
+  --muted: color-mix(in srgb, var(--ink, #0b0e11) 33%, var(--paper, #eceff3));
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -44,7 +44,7 @@ html, body {
 .scene-kicker {
   display: inline-flex; align-items: center; align-self: flex-start;
   padding: 14px 26px; border: 2px solid var(--mint); border-radius: 999px;
-  background: #0b0e11; color: var(--mint);
+  background: var(--ink, #0b0e11); color: var(--mint);
   font-size: 26px; font-weight: 800; letter-spacing: 3px;
 }
 .scene-title {
@@ -101,7 +101,7 @@ html, body {
   position: absolute; left: 80px; bottom: 320px; width: 920px;
   display: flex; flex-wrap: wrap; gap: 8px 14px; justify-content: center; align-items: center;
   min-height: 96px; padding: 18px 26px; border-radius: 20px;
-  background: #05070a; color: #fff;
+  background: color-mix(in srgb, var(--ink, #0b0e11) 54%, black); color: #fff;
   font-size: 48px; line-height: 1.16; font-weight: 800; text-align: center;
   visibility: hidden; opacity: 0;
 }

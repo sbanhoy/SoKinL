@@ -1334,15 +1334,24 @@ export function applyFramejamStyleToProject(projectDir, styleOrOpts) {
   const paper = pal.paper || pal.background || pal.bg || "#fcf9f2";
   const ink = pal.ink || pal.text || pal.foreground || "#14100a";
   const accent = pal.electricBlue || pal.emphasisRed || pal.accent || pal.primary || "#c0392b";
+  const rgbChannels = (hex) => {
+    const h = String(hex).replace("#", "");
+    const full = h.length === 3 ? h.split("").map((c) => c + c).join("") : h.slice(0, 6);
+    return [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16)).join(" ");
+  };
 
   const cssOverride = [
     `/* [GEMINI-V5] FrameJam style override: ${picked.name} (${picked.id}) */`,
+    `/* --paper / --ink / --accent là 3 biến gốc; --*-rgb dùng cho rgb(var(--x-rgb) / alpha) trong Kit CSS */`,
     `:root {`,
     `  --paper: ${paper};`,
     `  --bg: ${paper};`,
+    `  --paper-rgb: ${rgbChannels(paper)};`,
     `  --ink: ${ink};`,
     `  --text: ${ink};`,
+    `  --ink-rgb: ${rgbChannels(ink)};`,
     `  --accent: ${accent};`,
+    `  --accent-rgb: ${rgbChannels(accent)};`,
     `}`,
   ].join("\n") + "\n";
 

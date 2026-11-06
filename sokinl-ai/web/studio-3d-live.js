@@ -2721,6 +2721,7 @@ function bindWorkspaceControls(id) {
           <p>Video gợi ý đầu tiên (<b>v1</b>) đã dựng xong! Bạn có thể tải ngay MP4 về điện thoại/máy tính để đăng mạng xã hội hoặc lưu gói Project về Cloud riêng.</p>
           <div class="su-pb-actions">
             ${initVideoSrc ? `<a class="fc-btn sm primary" href="${esc(initDlHref)}" download>⬇ Tải ngay Video MP4 (v1)</a>` : ""}
+            <button type="button" class="fc-btn sm" id="fcBtnShareNative" title="iPhone/Android: mở bảng chia sẻ của máy để lưu 1 chạm MP4 + gói project vào Google Drive, iCloud Drive, Zalo…">📤 Chia sẻ 1 chạm (Drive · iCloud · Zalo)</button>
             <button type="button" class="fc-btn sm" id="fcBtnSaveVaultJson" title="Tải file .sokinl-project.json về máy tính, điện thoại hoặc Google Drive / iCloud của bạn">💾 Lưu Project về Máy/Cloud (.json)</button>
             <a class="fc-btn sm ghost" href="/api/vault/export/${encodeURIComponent(projectId)}.zip" download>📦 Tải Gói Đầy Đủ (.zip)</a>
             <button type="button" class="fc-btn sm ghost" id="fcBtnPurgeServerCopy" style="color:var(--fc-danger)" title="Xoá ngay bản tạm trên Mac mini sau khi đã lưu về máy bạn">🧹 Xoá bản tạm trên Mac mini</button>
@@ -3024,6 +3025,92 @@ function bindWorkspaceControls(id) {
           finishBuild(null, box, null, kitProjects);
         } else {
           finishBuild(projSel.value, box, null, kitProjects);
+        }
+      });
+    }
+
+    // [DSH v12.1] Nối các nút của Banner "Đóng gói Project & Phân luồng 2 nhóm người dùng".
+    // Bản v12 chỉ có markup, chưa gắn handler -> bấm không có tác dụng. Khối này nối lại toàn bộ:
+    // Casual: tải MP4 / chia sẻ 1 chạm (Web Share API) / lưu .json / tải .zip / xoá bản tạm trên Mac mini.
+    // Marketer: mở cửa sổ FrameJam riêng /review/<reviewId> để ghim & xuất v2, v3.
+    const suToast = (msg, kind = "ok") => {
+      try {
+        let el = document.getElementById("suToastHost");
+        if (!el) {
+          el = document.createElement("div");
+          el.id = "suToastHost";
+          el.style.cssText = "position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:99999;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none";
+          document.body.appendChild(el);
+        }
+        const item = document.createElement("div");
+        const bg = kind === "err" ? "#3a1013" : kind === "info" ? "#15161a" : "#12290f";
+        const bd = kind === "err" ? "#ff5a5f" : kind === "info" ? "#3a3d46" : "#7be26a";
+        item.style.cssText = `pointer-events:auto;max-width:min(88vw,620px);padding:10px 14px;border-radius:10px;font:600 13px/1.45 system-ui,-apple-system,"Be Vietnam Pro",sans-serif;color:#fff;background:${bg};border:1px solid ${bd};box-shadow:0 10px 30px rgba(0,0,0,.35)`;
+        item.textContent = msg;
+        el.appendChild(item);
+        setTimeout(() => item.remove(), kind === "err" ? 7000 : 4200);
+      } catch {}
+    };
+
+    if (projectId) {
+      const vault = window.SoKinLClientVault;
+      const projectLabel = detail?.title || kitMeta?.name || projectId;
+
+      box.querySelector("#fcBtnShareNative")?.addEventListener("click", async () => {
+        if (!vault || typeof vault.shareProjectPackage !== "function") {
+          suToast("Trình duyệt này chưa nạp Client Vault — tải file bằng nút bên cạnh.", "err");
+          return;
+        }
+        try {
+          suToast("Đang gom MP4 + gói project để chia sẻ…", "info");
+          const res = await vault.shareProjectPackage(projectId, {
+            videoUrl: initVideoSrc || initDlHref,
+            title: `SoKinL Studio · ${projectLabel}`,
+            text: `Video ${projectLabel} + gói project (.sokinl-project.json) mở lại được trên SoKinL Studio`,
+          });
+          if (res.mode === "shared") suToast(`✓ Đã gửi ${res.count} tệp qua bảng chia sẻ của máy.`);
+          else if (res.mode === "downloaded") suToast(`Máy chưa hỗ trợ chia sẻ tệp — đã tải ${res.count} tệp về máy.`, "info");
+          else if (res.mode === "cancelled") suToast("Bạn đã đóng bảng chia sẻ.", "info");
+        } catch (err) {
+          suToast(`Không chia sẻ được: ${err.message}`, "err");
+        }
+      });
+
+      box.querySelector("#fcBtnSaveVaultJson")?.addEventListener("click", async () => {
+        if (!vault || typeof vault.saveToUserLocalFolder !== "function") return suToast("Client Vault chưa sẵn sàng.", "err");
+        try {
+          const res = await vault.saveToUserLocalFolder(projectId);
+          suToast(res.mode === "directory-api"
+            ? `✓ Đã ghi ${res.filename} vào thư mục bạn chọn.`
+            : `✓ Đã tải ${res.filename} về máy (chọn Google Drive / iCloud trong hộp lưu).`);
+        } catch (err) {
+          if (err && /abort/i.test(err.name || err.message || "")) return;
+          suToast(`Không lưu được: ${err.message}`, "err");
+        }
+      });
+
+      box.querySelector("#fcBtnPurgeServerCopy")?.addEventListener("click", async () => {
+        if (!window.confirm("Xoá bản tạm của project này trên Mac mini?\nProject đã lưu trong trình duyệt/máy bạn vẫn mở lại được.")) return;
+        try {
+          const r = await fetch(`/api/vault/purge/${encodeURIComponent(projectId)}`, { method: "POST" });
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          suToast("🧹 Đã xoá bản tạm trên Mac mini. Dữ liệu vẫn nằm trên thiết bị của bạn.");
+        } catch (err) {
+          suToast(`Không xoá được: ${err.message}`, "err");
+        }
+      });
+
+      box.querySelector("#fcBtnOpenFramejamWindow")?.addEventListener("click", () => {
+        const url = `/review/${encodeURIComponent(reviewId)}`;
+        const w = window.open(url, `framejam_${projectId}`, "noopener,width=1440,height=960");
+        if (!w) suToast("Trình duyệt chặn cửa sổ bật lên — mở trực tiếp: " + url, "err");
+      });
+
+      box.querySelector("#fcBtnFocusInlineEditor")?.addEventListener("click", () => {
+        const inp = box.querySelector("#fcCommentInput");
+        if (inp) {
+          inp.scrollIntoView({ behavior: "smooth", block: "center" });
+          setTimeout(() => inp.focus(), 250);
         }
       });
     }

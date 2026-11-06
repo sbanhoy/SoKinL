@@ -71,7 +71,7 @@
 
 /* ---------- flat aged-cream paper instead of the theme's golden parchment; captions in the body face; mascot clear of the card ---------- */
 [data-style="sage-ink-press"] #paper,
-[data-style="sage-ink-press"] .scene { background: radial-gradient(ellipse at 50% 42%, #F1EADA 0%, #EFE6D2 55%, #E6DAC0 100%); }
+[data-style="sage-ink-press"] .scene { background: radial-gradient(ellipse at 50% 42%, var(--paper, #F1EADA) 0%, color-mix(in srgb, var(--paper, #F1EADA) 98%, black) 55%, #E6DAC0 100%); }
 [data-style="sage-ink-press"] .scene { box-shadow: -14px 0 24px rgba(19, 33, 58, 0.1); }
 [data-style="sage-ink-press"] .cap-box { font-family: var(--body); font-weight: 700; }
 [data-style="sage-ink-press"] #mascot { top: 1020px; }

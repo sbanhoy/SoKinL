@@ -2680,8 +2680,19 @@ route("POST", /^\/api\/ideate$/, async (req, res) => {
 
 // 3. Client-Owned Storage Vault API (Lưu về Máy tính / Laptop / Điện thoại / Cloud riêng, giải phóng Mac mini)
 route("GET", /^\/api\/vault\/snapshot\/([a-zA-Z0-9_-]+)$/, async (_req, res, [id]) => {
-  const snapshot = buildClientVaultSnapshot(id, WORKSPACE);
-  json(res, 200, { ok: true, snapshot });
+  // Project đã bị dọn khỏi Mac mini (hết TTL / người dùng bấm xoá) -> 404 để client biết
+  // mà re-hydrate từ IndexedDB hay thư mục trên máy họ, thay vì lỗi 500.
+  try {
+    const snapshot = buildClientVaultSnapshot(id, WORKSPACE);
+    json(res, 200, { ok: true, snapshot });
+  } catch (err) {
+    json(res, 404, {
+      ok: false,
+      projectId: id,
+      error: err.message,
+      hint: "Project không còn trong vùng đệm tạm — mở lại từ bản lưu trên máy bạn.",
+    });
+  }
 });
 
 route("GET", /^\/api\/vault\/export\/([a-zA-Z0-9_-]+)\.zip$/, async (req, res, [id]) => {

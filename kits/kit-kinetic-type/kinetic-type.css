@@ -3,9 +3,9 @@
    Safe box 9:16: y 360–1620, x 80–900 (data/aspect.json). */
 
 :root {
-  --bg: #09090b;
-  --ink: #f4f4f5;
-  --surface: #18181b;
+  --bg: color-mix(in srgb, var(--paper, #000000) 96%, var(--ink, #ffffff));
+  --ink: color-mix(in srgb, var(--ink, #ffffff) 96%, var(--paper, #000000));
+  --surface: color-mix(in srgb, var(--paper, #000000) 90%, var(--ink, #ffffff));
   --accent: #00ffcc;
   --accent2: #ff007f;
   --mute: #a1a1aa;
@@ -18,7 +18,7 @@
 
 /* ---------- style 1: neon signal ---------- */
 #root[data-style="neon-signal"] {
-  --bg: #09090b; --ink: #f4f4f5; --surface: #18181b;
+  --bg: color-mix(in srgb, var(--paper, #000000) 96%, var(--ink, #ffffff)); --ink: color-mix(in srgb, var(--ink, #ffffff) 96%, var(--paper, #000000)); --surface: color-mix(in srgb, var(--paper, #000000) 90%, var(--ink, #ffffff));
   --accent: #00ffcc; --accent2: #ff007f; --mute: #a1a1aa;
   --track: -0.05em; --weight: 800;
   --glow: 0 0 42px rgba(0, 255, 204, 0.5);
@@ -26,7 +26,7 @@
 
 /* ---------- style 2: ink editorial ---------- */
 #root[data-style="ink-editorial"] {
-  --bg: #f7f4ed; --ink: #18181b; --surface: #ebe7dc;
+  --bg: color-mix(in srgb, var(--paper, #000000) 5%, var(--ink, #ffffff)); --ink: color-mix(in srgb, var(--ink, #ffffff) 10%, var(--paper, #000000)); --surface: #ebe7dc;
   --accent: #ea580c; --accent2: #f59e0b; --mute: #71717a;
   --track: -0.03em; --weight: 700;
   --glow: none;
@@ -34,7 +34,7 @@
 
 /* ---------- style 3: kinetic brutal ---------- */
 #root[data-style="kinetic-brutal"] {
-  --bg: #000000; --ink: #ffffff; --surface: #27272a;
+  --bg: #000000; --ink: #ffffff; --surface: color-mix(in srgb, var(--paper, #000000) 84%, var(--ink, #ffffff));
   --accent: #ff3b30; --accent2: #ffcc00; --mute: #8e8e93;
   --track: -0.06em; --weight: 800;
   --glow: none;
@@ -54,15 +54,15 @@ html, body { margin: 0; background: var(--bg); }
 #kt-bg { position: absolute; inset: 0; z-index: 0; }
 #root[data-style="neon-signal"] #kt-bg {
   background:
-    radial-gradient(circle at 50% 38%, #14202a 0%, #09090b 58%, #040405 100%),
-    linear-gradient(180deg, rgba(0, 255, 204, 0.04), transparent 45%);
+    radial-gradient(circle at 50% 38%, #14202a 0%, var(--paper, #09090b) 58%, color-mix(in srgb, var(--ink, #ffffff) 2%, black) 100%),
+    linear-gradient(180deg, rgb(var(--accent-rgb, 0 255 204) / 0.04), transparent 45%);
 }
 #root[data-style="ink-editorial"] #kt-bg {
   background:
-    radial-gradient(circle at 50% 40%, #fbf8f1 0%, #f2ede2 62%, #e7e0d1 100%);
+    radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--accent, #ff3b30) 5%, white) 0%, #f2ede2 62%, #e7e0d1 100%);
 }
 #root[data-style="kinetic-brutal"] #kt-bg {
-  background: linear-gradient(180deg, #000 0%, #050505 70%, #000 100%);
+  background: linear-gradient(180deg, var(--paper, #000) 0%, color-mix(in srgb, var(--ink, #ffffff) 2%, black) 70%, var(--paper, #000) 100%);
 }
 
 #kt-grid { position: absolute; inset: -40px; z-index: 1; opacity: 0.16; }
@@ -190,9 +190,9 @@ html, body { margin: 0; background: var(--bg); }
 /* vignette giữ khung có chiều sâu; fade đen cuối video */
 #kt-vignette {
   position: absolute; inset: 0; z-index: 50; pointer-events: none; opacity: 0.6;
-  background: radial-gradient(ellipse at 50% 46%, transparent 42%, rgba(0, 0, 0, 0.55) 100%);
+  background: radial-gradient(ellipse at 50% 46%, transparent 42%, rgb(var(--paper-rgb, 0 0 0) / 0.55) 100%);
 }
 #root[data-style="ink-editorial"] #kt-vignette {
   background: radial-gradient(ellipse at 50% 46%, transparent 48%, rgba(90, 78, 58, 0.28) 100%);
 }
-#kt-fade { position: absolute; inset: 0; background: #000; opacity: 0; z-index: 70; }
+#kt-fade { position: absolute; inset: 0; background: var(--paper, #000); opacity: 0; z-index: 70; }

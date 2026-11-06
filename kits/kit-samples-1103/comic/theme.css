@@ -40,7 +40,7 @@ html, body { margin: 0; background: var(--ink); }
 #flash { background: #fff; opacity: 0; }
 /* print grain over the panels: a pseudo-element, so layout checks never see it as an occluder */
 #shake::after { content: ""; position: absolute; inset: 0; background-image: url("assets/images/grain.png"); background-size: 256px; mix-blend-mode: overlay; pointer-events: none; }
-#edge { background: radial-gradient(120% 90% at 50% 45%, transparent 60%, rgba(13, 10, 26, 0.55)); }
+#edge { background: radial-gradient(120% 90% at 50% 45%, transparent 60%, rgb(var(--ink-rgb, 13 10 26) / 0.55)); }
 #fade { background: #000; opacity: 1; }
 
 /* ---------- shared comic furniture ---------- */
@@ -78,7 +78,7 @@ html[lang="vi"] .hl { line-height: 1.2; }
 .cap { position: absolute; left: 60px; width: 890px; bottom: var(--cap-bottom, 440px); display: flex; justify-content: center; }
 .cap-box { padding: 12px 26px 10px; background: var(--yellow); border: 5px solid var(--ink); box-shadow: 8px 8px 0 var(--ink), -5px -4px 0 var(--cyan);
   font: 800 var(--cap-size, 50px)/1.22 var(--body); color: var(--ink); text-align: center; }
-.cw { color: rgba(13, 10, 26, 0.55); }
+.cw { color: rgb(var(--ink-rgb, 13 10 26) / 0.55); }
 .cw[data-s="on"] { color: #a3005a; }
 .cw[data-s="done"] { color: var(--ink); }
 #sig { display: none; }

@@ -4,7 +4,7 @@
 
 :root {
   --ink: #0a0c10;
-  --ink-2: #141a23;
+  --ink-2: color-mix(in srgb, var(--ink, #0a0c10) 94%, var(--paper, #eef2f7));
   --paper: #eef2f7;
   --truth: #4ade9b;
   --wrong: #ff5d5d;
@@ -49,7 +49,7 @@ html, body {
 .scene-kicker {
   display: inline-flex; align-self: flex-start; align-items: center;
   padding: 13px 24px; border: 2px solid var(--truth); border-radius: 999px;
-  background: #0a0c10; color: var(--truth);
+  background: var(--ink, #0a0c10); color: var(--truth);
   font-size: 25px; font-weight: 800; letter-spacing: 3px;
 }
 
@@ -72,11 +72,11 @@ html, body {
   display: inline-block; margin-bottom: 16px;
   color: var(--wrong); font-size: 26px; font-weight: 800; letter-spacing: 3px;
 }
-.rumor .text { color: #cfd6df; font-size: 46px; line-height: 1.24; font-weight: 600; }
+.rumor .text { color: color-mix(in srgb, var(--ink, #0a0c10) 12%, var(--paper, #eef2f7)); font-size: 46px; line-height: 1.24; font-weight: 600; }
 .stamp {
   position: absolute; right: -14px; top: -34px;
   padding: 10px 26px; border: 5px solid var(--wrong); border-radius: 14px;
-  background: rgba(10, 12, 16, .92); color: var(--wrong);
+  background: rgb(var(--ink-rgb, 10 12 16) / .92); color: var(--wrong);
   font-size: 54px; font-weight: 800; letter-spacing: 6px;
   transform: rotate(-11deg);
 }
@@ -136,7 +136,7 @@ html, body {
   position: absolute; left: 80px; bottom: 320px; width: 920px;
   display: flex; flex-wrap: wrap; gap: 8px 14px; justify-content: center; align-items: center;
   min-height: 96px; padding: 18px 26px; border-radius: 20px;
-  background: #05070a; color: #fff;
+  background: color-mix(in srgb, var(--ink, #0a0c10) 58%, black); color: #fff;
   font-size: 48px; line-height: 1.16; font-weight: 800; text-align: center;
   visibility: hidden; opacity: 0;
 }

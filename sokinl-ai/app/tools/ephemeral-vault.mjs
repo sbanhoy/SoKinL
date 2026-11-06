@@ -19,10 +19,59 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 
-const DEFAULT_EPHEMERAL_TTL_MS = 30 * 60 * 1000; // 30 phút tự động dọn sạch ổ cứng Mac mini
+// Mặc định 2 giờ theo Luật Bất Biến #2 của BIG UPDATE v12 (quét mỗi 5 phút trong server.mjs).
+const DEFAULT_EPHEMERAL_TTL_MS = 2 * 60 * 60 * 1000;
 const ephemeralRegistry = new Map();
+
+/**
+ * Sổ đăng ký project tạm được ghi xuống `data/ephemeral.json` để sống sót qua lần restart.
+ * Không có file này thì sau khi restart Mac mini sẽ "quên" project cũ và không bao giờ dọn
+ * chúng nữa — trái với luật Zero Permanent Server Retention.
+ */
+const STATE_FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "data", "ephemeral.json");
+
+function loadRegistryFromDisk() {
+  try {
+    if (!fs.existsSync(STATE_FILE)) return;
+    const raw = JSON.parse(fs.readFileSync(STATE_FILE, "utf8"));
+    const entries = Array.isArray(raw?.projects) ? raw.projects : [];
+    for (const e of entries) {
+      if (!e || !e.projectId || !e.projectDir) continue;
+      ephemeralRegistry.set(e.projectId, {
+        projectId: e.projectId,
+        projectDir: e.projectDir,
+        touchedAt: Number(e.touchedAt) || Date.now(),
+        expiresAt: Number(e.expiresAt) || Date.now() + DEFAULT_EPHEMERAL_TTL_MS,
+      });
+    }
+  } catch (err) {
+    console.warn("[EphemeralVault] Không đọc được sổ project tạm:", err.message);
+  }
+}
+
+function persistRegistryToDisk() {
+  try {
+    fs.mkdirSync(path.dirname(STATE_FILE), { recursive: true });
+    const payload = {
+      updatedAt: new Date().toISOString(),
+      ttlMs: DEFAULT_EPHEMERAL_TTL_MS,
+      projects: [...ephemeralRegistry.values()].map((e) => ({
+        projectId: e.projectId,
+        projectDir: e.projectDir,
+        touchedAt: e.touchedAt,
+        expiresAt: e.expiresAt,
+      })),
+    };
+    fs.writeFileSync(STATE_FILE, JSON.stringify(payload, null, 2), "utf8");
+  } catch (err) {
+    console.warn("[EphemeralVault] Không ghi được sổ project tạm:", err.message);
+  }
+}
+
+loadRegistryFromDisk();
 
 /**
  * Đánh dấu 1 project là tạm thời (ephemeral) trên Mac mini để tự động dọn dẹp
@@ -36,6 +85,7 @@ export function registerEphemeralProject(projectId, projectDir, ttlMs = DEFAULT_
     touchedAt: Date.now(),
     expiresAt
   });
+  persistRegistryToDisk();
 }
 
 /**
@@ -46,6 +96,7 @@ export function touchEphemeralProject(projectId, ttlMs = DEFAULT_EPHEMERAL_TTL_M
   if (entry) {
     entry.touchedAt = Date.now();
     entry.expiresAt = Date.now() + Math.max(60_000, Number(ttlMs) || DEFAULT_EPHEMERAL_TTL_MS);
+    persistRegistryToDisk();
   }
 }
 
@@ -57,6 +108,7 @@ export function purgeProjectFromServerDisk(projectId, workspaceDir) {
   if (!safeId) return { ok: false, error: "Invalid projectId" };
   const targetDir = path.join(workspaceDir, safeId);
   ephemeralRegistry.delete(safeId);
+  persistRegistryToDisk();
   try {
     if (fs.existsSync(targetDir)) {
       fs.rmSync(targetDir, { recursive: true, force: true });
@@ -80,6 +132,7 @@ export function sweepExpiredEphemeralProjects(workspaceDir) {
       if (res.ok) purgedIds.push(projectId);
     }
   }
+  if (purgedIds.length) persistRegistryToDisk();
   return { sweptAt: new Date(now).toISOString(), purgedCount: purgedIds.length, purgedIds };
 }
 

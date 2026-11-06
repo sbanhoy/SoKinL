@@ -1,7 +1,7 @@
 /* tech-brief base layout (1080x1920, portrait-9x16-universal). Look tokens come from styles/<style>.css.
    Zones (px): wordmark y 110-160 | stage band y 300-1180 (content centred) | caption line y ~1335 | bottom third (y > 1450) stays EMPTY. */
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--bg, #0b1014); }
+html, body { margin: 0; background: var(--bg, var(--paper, #0b1014)); }
 #root { position: relative; overflow: hidden; color: var(--ink); font-family: var(--sans); background: var(--bg); }
 .layer { position: absolute; inset: 0; }
 em { font-style: normal; color: var(--em, var(--amber)); }

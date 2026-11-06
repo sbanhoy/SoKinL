@@ -4,9 +4,9 @@
    Safe box: x 80–900, y 360–1620 (data/aspect.json). */
 
 :root {
-  --bg: #0e1318;
-  --ink: #f1f5f9;
-  --surface: #182028;
+  --bg: color-mix(in srgb, var(--paper, #09090d) 97%, var(--ink, #f8fafc));
+  --ink: color-mix(in srgb, var(--ink, #f8fafc) 98%, var(--paper, #09090d));
+  --surface: color-mix(in srgb, var(--paper, #09090d) 91%, var(--ink, #f8fafc));
   --accent: #38bdf8;
   --accent2: #a78bfa;
   --mute: #94a3b8;
@@ -22,7 +22,7 @@
 
 /* ---------- style 1: lab steel ---------- */
 #root[data-style="lab-steel"] {
-  --bg: #0e1318; --ink: #f1f5f9; --surface: #182028;
+  --bg: color-mix(in srgb, var(--paper, #09090d) 97%, var(--ink, #f8fafc)); --ink: color-mix(in srgb, var(--ink, #f8fafc) 98%, var(--paper, #09090d)); --surface: color-mix(in srgb, var(--paper, #09090d) 91%, var(--ink, #f8fafc));
   --accent: #38bdf8; --accent2: #a78bfa; --mute: #94a3b8; --line: #2d3b4b;
   --radius: 4px; --track: -0.02em; --weight: 700;
   --glow: 0 0 44px rgba(56, 189, 248, 0.32);
@@ -31,7 +31,7 @@
 
 /* ---------- style 2: studio warm ---------- */
 #root[data-style="studio-warm"] {
-  --bg: #f6f3ed; --ink: #1c1917; --surface: #ffffff;
+  --bg: color-mix(in srgb, var(--paper, #09090d) 4%, var(--ink, #f8fafc)); --ink: color-mix(in srgb, var(--ink, #f8fafc) 6%, var(--paper, #09090d)); --surface: color-mix(in srgb, var(--paper, #09090d) 0%, var(--ink, #f8fafc));
   --accent: #ea580c; --accent2: #b45309; --mute: #78716c; --line: #d5cdc1;
   --radius: 22px; --track: -0.028em; --weight: 600;
   --glow: 0 24px 60px rgba(41, 37, 36, 0.18);
@@ -40,7 +40,7 @@
 
 /* ---------- style 3: neon teardown ---------- */
 #root[data-style="neon-teardown"] {
-  --bg: #09090d; --ink: #f8fafc; --surface: #12121a;
+  --bg: #09090d; --ink: #f8fafc; --surface: color-mix(in srgb, var(--paper, #09090d) 95%, var(--ink, #f8fafc));
   --accent: #00f5d4; --accent2: #f72585; --mute: #a5b4fc; --line: #312e52;
   --radius: 0px; --track: -0.035em; --weight: 800;
   --glow: 0 0 40px rgba(0, 245, 212, 0.55);
@@ -61,16 +61,16 @@ html, body { margin: 0; background: var(--bg); }
 #at-bg { position: absolute; inset: 0; z-index: 0; }
 #root[data-style="lab-steel"] #at-bg {
   background:
-    radial-gradient(circle at 50% 34%, #1a2733 0%, #0e1318 54%, #060a0d 100%),
-    linear-gradient(180deg, rgba(56, 189, 248, 0.05), transparent 40%);
+    radial-gradient(circle at 50% 34%, #1a2733 0%, var(--paper, #0e1318) 54%, color-mix(in srgb, var(--paper, #09090d) 89%, black) 100%),
+    linear-gradient(180deg, rgb(var(--accent-rgb, 56 189 248) / 0.05), transparent 40%);
 }
 #root[data-style="studio-warm"] #at-bg {
-  background: radial-gradient(circle at 50% 36%, #fffdf8 0%, #f4efe5 58%, #e8e0d2 100%);
+  background: radial-gradient(circle at 50% 36%, color-mix(in srgb, var(--paper, #09090d) 1%, white) 0%, #f4efe5 58%, #e8e0d2 100%);
 }
 #root[data-style="neon-teardown"] #at-bg {
   background:
-    radial-gradient(circle at 50% 34%, #14122a 0%, #09090d 56%, #040407 100%),
-    linear-gradient(180deg, rgba(0, 245, 212, 0.06), transparent 42%);
+    radial-gradient(circle at 50% 34%, #14122a 0%, var(--paper, #09090d) 56%, color-mix(in srgb, var(--paper, #09090d) 50%, black) 100%),
+    linear-gradient(180deg, rgb(var(--accent-rgb, 0 245 212) / 0.06), transparent 42%);
 }
 
 /* lưới tọa độ micromet (lab) / sọc scan (neon) / sạch (warm) */
@@ -79,7 +79,7 @@ html, body { margin: 0; background: var(--bg); }
 #at-grid i.v { width: 1px; height: 100%; }
 #at-grid i.h { height: 1px; width: 100%; }
 #root[data-style="neon-teardown"] #at-grid { opacity: 0.42; }
-#root[data-style="neon-teardown"] #at-grid i.v { background: color-mix(in srgb, var(--accent2) 45%, #09090d); }
+#root[data-style="neon-teardown"] #at-grid i.v { background: color-mix(in srgb, var(--accent2) 45%, var(--paper, #09090d)); }
 #root[data-style="studio-warm"] #at-grid { opacity: 0.28; }
 
 /* quầng sáng quét dọc, giữ khung không đứng yên suốt 15s */
@@ -121,7 +121,7 @@ html, body { margin: 0; background: var(--bg); }
 .at-plate { position: absolute; left: 130px; top: 452px; width: 820px; height: 820px; }
 .at-plate .at-shot { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 30px 70px rgba(0, 0, 0, 0.55)); }
 #root[data-style="studio-warm"] .at-plate .at-shot { filter: drop-shadow(0 32px 56px rgba(41, 37, 36, 0.28)); }
-#root[data-style="neon-teardown"] .at-plate .at-shot { filter: drop-shadow(0 0 34px rgba(0, 245, 212, 0.45)); }
+#root[data-style="neon-teardown"] .at-plate .at-shot { filter: drop-shadow(0 0 34px rgb(var(--accent-rgb, 0 245 212) / 0.45)); }
 
 /* vệt sheen quét qua vỏ kim loại — luật Q4: đúng 1 lần cho chủ thể chính */
 .at-sheen {
@@ -216,7 +216,7 @@ html, body { margin: 0; background: var(--bg); }
 .at-spec .val { font-size: 74px; line-height: 1; letter-spacing: -0.03em; color: var(--ink); font-weight: 800; }
 .at-spec .val em { font-family: var(--mono); font-style: normal; font-size: 32px; letter-spacing: 0.08em; color: var(--accent); margin-left: 12px; }
 .at-spec.hero .val { font-size: 96px; color: var(--accent); }
-#root[data-style="neon-teardown"] .at-spec.hero .val { text-shadow: 0 0 36px rgba(0, 245, 212, 0.6); }
+#root[data-style="neon-teardown"] .at-spec.hero .val { text-shadow: 0 0 36px rgb(var(--accent-rgb, 0 245 212) / 0.6); }
 #root[data-style="studio-warm"] .at-spec.hero .val { color: var(--accent2); }
 
 /* ---------- 4. detail ---------- */

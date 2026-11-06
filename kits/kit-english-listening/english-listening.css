@@ -5,7 +5,7 @@
 
 :root {
   --ink: #071018;
-  --ink-2: #10202c;
+  --ink-2: color-mix(in srgb, var(--ink, #071018) 94%, var(--paper, #f2f7ff));
   --paper: #f2f7ff;
   --cyan: #46c8ff;
   --muted: #8fa5b8;
@@ -48,7 +48,7 @@ html, body {
 .scene-kicker {
   display: inline-flex; align-self: flex-start;
   padding: 12px 24px; border: 2px solid var(--cyan); border-radius: 999px;
-  background: #071018; color: var(--cyan);
+  background: var(--ink, #071018); color: var(--cyan);
   font-size: 24px; font-weight: 800; letter-spacing: 3px;
 }
 
@@ -122,7 +122,7 @@ html, body {
   position: absolute; left: 80px; bottom: 300px; width: 920px;
   display: flex; flex-wrap: wrap; gap: 8px 12px; justify-content: center;
   min-height: 84px; padding: 16px 24px; border-radius: 18px;
-  background: #04090e; color: #fff;
+  background: color-mix(in srgb, var(--ink, #071018) 58%, black); color: #fff;
   font-size: 42px; line-height: 1.15; font-weight: 700; text-align: center;
   visibility: hidden; opacity: 0;
 }

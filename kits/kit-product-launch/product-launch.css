@@ -3,7 +3,7 @@
 
 :root {
   --ink: #0b0704;
-  --ink-2: #1b120b;
+  --ink-2: color-mix(in srgb, var(--ink, #0b0704) 95%, var(--paper, #fff6ec));
   --paper: #fff6ec;
   --fire: #ff7a1a;
   --cream: #ffd9a8;
@@ -87,7 +87,7 @@ html, body {
 }
 #pl-rail .pip {
   flex: 1; height: 8px; border-radius: 999px;
-  background: rgba(255, 246, 236, .16);
+  background: rgb(var(--paper-rgb, 255 246 236) / .16);
   transform-origin: left center;
 }
 
@@ -111,7 +111,7 @@ html, body {
   position: absolute; left: 80px; bottom: 380px; width: 920px;
   display: flex; flex-wrap: wrap; gap: 8px 14px; justify-content: center; align-items: center;
   min-height: 92px; padding: 16px 24px; border-radius: 18px;
-  background: #050301; color: #fff;
+  background: color-mix(in srgb, var(--ink, #0b0704) 40%, black); color: #fff;
   font-size: 46px; line-height: 1.15; font-weight: 800; text-align: center;
   visibility: hidden; opacity: 0;
 }

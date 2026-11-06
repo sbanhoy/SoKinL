@@ -12,6 +12,8 @@
  * 3. Hỗ trợ xuất 1-click gói `.sokinl-project.zip` hoặc `.sokinl.json` để lưu vào Google Drive / iCloud / OneDrive / Điện thoại.
  * 4. Hỗ trợ Nhập (Import) lại gói Project từ máy tính/điện thoại/Cloud bất cứ lúc nào để mở lại cửa sổ FrameJam chỉnh sửa tiếp!
  * 5. Sau khi đã đóng gói & lưu về thiết bị của người dùng, tự động gửi lệnh giải phóng bộ nhớ tạm trên Mac mini (`/api/vault/purge/:id`).
+ * 6. [v12.1] Web Share API (`navigator.share({ files })`): trên iPhone/Android bấm 1 chạm là gửi thẳng
+ *    MP4 + `.sokinl-project.json` + `.sokinl-project.zip` vào Google Drive / iCloud Drive / Zalo / AirDrop.
  */
 
 (function initSoKinLClientVault(globalScope) {
@@ -213,6 +215,127 @@
     return snapshot;
   }
 
+  /* ============================================================================
+   * [DSH v12.1] WEB SHARE API — 1 CHẠM LƯU MP4 + GÓI PROJECT VÀO DRIVE / iCLOUD / ZALO
+   * iOS Safari / Android Chrome không có `showDirectoryPicker`, nhưng có `navigator.share`
+   * với `files`: bấm 1 lần là hiện sheet chia sẻ của hệ điều hành, người dùng chọn
+   * Google Drive, iCloud Drive, Zalo, Telegram, AirDrop… là lưu được cả video lẫn gói project.
+   * ========================================================================== */
+  function canShareFiles(files) {
+    if (typeof navigator === "undefined") return false;
+    if (typeof navigator.share !== "function" || typeof navigator.canShare !== "function") return false;
+    try {
+      return Array.isArray(files) && files.length > 0 && navigator.canShare({ files });
+    } catch {
+      return false;
+    }
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }
+
+  /**
+   * Gom 3 tệp để chia sẻ: MP4 (nếu có), .sokinl-project.json và .sokinl-project.zip.
+   * Không ném lỗi khi một tệp thiếu — tệp nào lấy được thì chia sẻ tệp đó.
+   */
+  async function buildShareFiles(projectId, { videoUrl = null, includeZip = true, onStep = null } = {}) {
+    const files = [];
+    const note = (s) => { try { onStep && onStep(s); } catch {} };
+    if (videoUrl) {
+      note("Đang lấy video MP4…");
+      try {
+        const r = await fetch(videoUrl, { credentials: "same-origin" });
+        if (r.ok) {
+          const blob = await r.blob();
+          if (blob.size > 0) files.push(new File([blob], `${projectId}.mp4`, { type: blob.type || "video/mp4" }));
+        }
+      } catch (err) {
+        console.warn("[SoKinLVault] Không lấy được MP4:", err.message);
+      }
+    }
+    note("Đang gom dữ liệu project…");
+    const snap = (await getDeviceProject(projectId)) || (await syncProjectFromServerToClient(projectId));
+    if (snap) {
+      files.push(new File([JSON.stringify(snap, null, 2)], `${projectId}.sokinl-project.json`, { type: "application/json" }));
+    }
+    if (includeZip) {
+      note("Đang nén gói project…");
+      try {
+        const z = await fetch(`/api/vault/export/${encodeURIComponent(projectId)}.zip`);
+        if (z.ok) {
+          const blob = await z.blob();
+          if (blob.size > 0) files.push(new File([blob], `${projectId}.sokinl-project.zip`, { type: "application/zip" }));
+        }
+      } catch (err) {
+        console.warn("[SoKinLVault] Không lấy được .zip:", err.message);
+      }
+    }
+    return files;
+  }
+
+  /**
+   * Chia sẻ 1 chạm qua Web Share API. Trả về { ok, mode }:
+   *  - "shared": người dùng đã chọn đích (Drive/iCloud/Zalo…)
+   *  - "downloaded": trình duyệt không hỗ trợ chia sẻ tệp -> tải lần lượt về máy
+   *  - "cancelled": người dùng đóng sheet chia sẻ
+   */
+  async function shareProjectPackage(projectId, opts = {}) {
+    if (!projectId) throw new Error("Thiếu projectId để chia sẻ");
+    const files = await buildShareFiles(projectId, opts);
+    if (!files.length) throw new Error("Không có tệp nào để chia sẻ (project chưa được đóng gói).");
+    const title = opts.title || `SoKinL Studio · ${projectId}`;
+    const text = opts.text || "Video + gói project SoKinL Studio (mở lại được bằng .sokinl-project.json)";
+
+    if (canShareFiles(files)) {
+      try {
+        await navigator.share({ files, title, text });
+        return { ok: true, mode: "shared", count: files.length, filenames: files.map((f) => f.name) };
+      } catch (err) {
+        if (err && err.name === "AbortError") return { ok: false, mode: "cancelled", count: 0, filenames: [] };
+        console.warn("[SoKinLVault] navigator.share lỗi, chuyển sang tải file:", err.message);
+      }
+    }
+    for (const f of files) downloadBlob(f, f.name);
+    return { ok: true, mode: "downloaded", count: files.length, filenames: files.map((f) => f.name) };
+  }
+
+  /** Chỉ chia sẻ riêng video MP4 (nhẹ hơn, dùng khi chỉ muốn gửi video cho khách xem). */
+  async function shareVideoOnly(projectId, videoUrl, opts = {}) {
+    if (!projectId || !videoUrl) throw new Error("Thiếu projectId hoặc videoUrl");
+    const r = await fetch(videoUrl, { credentials: "same-origin" });
+    if (!r.ok) throw new Error(`Không tải được video (HTTP ${r.status})`);
+    const blob = await r.blob();
+    const file = new File([blob], `${projectId}.mp4`, { type: blob.type || "video/mp4" });
+    if (canShareFiles([file])) {
+      try {
+        await navigator.share({ files: [file], title: opts.title || `SoKinL Studio · ${projectId}`, text: opts.text || "Video SoKinL Studio" });
+        return { ok: true, mode: "shared", filenames: [file.name] };
+      } catch (err) {
+        if (err && err.name === "AbortError") return { ok: false, mode: "cancelled", filenames: [] };
+      }
+    }
+    downloadBlob(file, file.name);
+    return { ok: true, mode: "downloaded", filenames: [file.name] };
+  }
+
+  function shareCapability() {
+    if (typeof navigator === "undefined") return { share: false, files: false, directoryPicker: false };
+    return {
+      share: typeof navigator.share === "function",
+      files: typeof navigator.canShare === "function" && canShareFiles([new File(["x"], "probe.txt", { type: "text/plain" })]),
+      directoryPicker: typeof globalScope.showDirectoryPicker === "function",
+    };
+  }
+
   globalScope.SoKinLClientVault = {
     saveProjectToDeviceVault,
     listDeviceProjects,
@@ -222,5 +345,9 @@
     ensureProjectHydratedForFrameJam,
     saveToUserLocalFolder,
     importFromUserFile,
+    buildShareFiles,
+    shareProjectPackage,
+    shareVideoOnly,
+    shareCapability,
   };
 })(typeof window !== "undefined" ? window : globalThis);

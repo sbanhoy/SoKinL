@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-11-06T16:04:47.095Z",
+  "root": "/Users/luongthanhvanlong/VScode/Content Creater/sokinl-ai/kits",
+  "write": false,
+  "totals": {
+    "files": 0,
+    "changed": 0,
+    "hex": 0,
+    "rgb": 0
+  },
+  "files": [
+    {
+      "file": "/Users/luongthanhvanlong/VScode/Content Creater/sokinl-ai/kits/kit10-study-roadmap/engine/fonts.css",
+      "error": "tokens.values is not a function or its return value is not iterable"
+    },
+    {
+      "file": "/Users/luongthanhvanlong/VScode/Content Creater/sokinl-ai/kits/kit10-study-roadmap/engine/theme.css",
+      "error": "tokens.values is not a function or its return value is not iterable"
+    },
+    {
+      "file": "/Users/luongthanhvanlong/VScode/Content Creater/sokinl-ai/kits/kit10-study-roadmap/engine/theme.dark.bak.css",
+      "error": "tokens.values is not a function or its return value is not iterable"
+    }
+  ]
+}

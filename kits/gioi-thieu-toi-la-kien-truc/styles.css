@@ -40,7 +40,7 @@
 /* swiss-grid: cream flush-left grid canvas, giant flush-left numeral in --accent, thin black rules.
    Scoped to the scene wrapper via [data-style="swiss-grid"]; no theme adopts this profile yet. */
 [data-style="swiss-grid"] {
-  background: var(--bg, #f3f0ea);
+  background: var(--bg, var(--paper, #f3f0ea));
 }
 [data-style="swiss-grid"]::before {
   /* faint column grid */
@@ -48,29 +48,29 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: linear-gradient(90deg, rgba(20, 20, 20, 0.06) 1px, transparent 1px);
+  background-image: linear-gradient(90deg, rgb(var(--ink-rgb, 20 20 20) / 0.06) 1px, transparent 1px);
   background-size: calc(100% / 12) 100%;
 }
 [data-style="swiss-grid"] .rule {
   height: 3px;
-  background: var(--ink, #141414);
+  background: var(--ink, var(--ink, #141414));
   transform-origin: left center;
 }
 [data-style="swiss-grid"] .numeral {
-  color: var(--accent, #d81f26);
+  color: var(--accent, var(--accent, #d81f26));
   font-weight: 900;
   line-height: 0.85;
 }
 [data-style="swiss-grid"] .card {
   background: var(--surface, #ffffff);
   border-radius: 0;
-  border-left: 6px solid var(--ink, #141414);
+  border-left: 6px solid var(--ink, var(--ink, #141414));
 }
 [data-style="swiss-grid"] .spec-label {
   font-family: var(--mono, "IBM Plex Mono", monospace);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--mute, #6b6b66);
+  color: var(--mute, color-mix(in srgb, var(--paper, #EFE6D2) 47%, black));
 }
 
 [data-style="sage-ink-press"] {
@@ -90,9 +90,9 @@
    Paint only: the theme positions everything. The bare block sets custom properties; palette tokens come from theme.json styleTokens. */
 [data-style="sage-ink-press"] {
   --shadow: #2f7a55;                      /* the hard offset shadow of cards, in sage ink instead of faint brown */
-  --accent-hi: #1f5a3d;                   /* profile-intro: small accent text on cream needs a darker sage than the fill (turmeric stays for highlighters) */
+  --accent-hi: color-mix(in srgb, var(--accent, #2F7A55) 72%, black);                   /* profile-intro: small accent text on cream needs a darker sage than the fill (turmeric stays for highlighters) */
   --vermilion: #c2402a;                   /* the one vermilion element per scene (profile-intro teaser stamp) */
-  --t-main: #2f7a55; --t-green: #2f7a55; --t-blue: #13213a; --t-gold: #e6b04a; --t-plum: #c2402a;   /* agent-diagram tile tones */
+  --t-main: var(--accent, #2f7a55); --t-green: #2f7a55; --t-blue: #13213a; --t-gold: #e6b04a; --t-plum: #c2402a;   /* agent-diagram tile tones */
 }
 
 /* wooden plank sign -> Lora title on a sage rule */
@@ -103,7 +103,7 @@
 [data-style="sage-ink-press"] .plank span,
 [data-style="sage-ink-press"] .cover-title,
 [data-style="sage-ink-press"] .state-text,
-[data-style="sage-ink-press"] .stat-num { text-shadow: 3px 3px 0 rgba(47, 122, 85, 0.42); }
+[data-style="sage-ink-press"] .stat-num { text-shadow: 3px 3px 0 rgb(var(--accent-rgb, 47 122 85) / 0.42); }
 
 /* captions: the spoken word gets a turmeric highlighter on its lower part instead of a coloured underline */
 [data-style="sage-ink-press"] .cw[data-s="on"] { color: var(--ink); border-bottom-color: transparent;
@@ -135,7 +135,7 @@
 [data-style="sage-ink-press"] .cl-chip { font: 700 36px/1 var(--mono, "JetBrains Mono", monospace); padding: 12px 26px; border: 4px dashed var(--ink); background: rgba(247, 241, 227, 0.72); white-space: nowrap; }
 [data-style="sage-ink-press"] .cl-line { position: absolute; left: 60px; top: 668px; width: 700px; height: 56px; }
 [data-style="sage-ink-press"] .cl-line svg { width: 100%; height: 100%; overflow: visible; }
-[data-style="sage-ink-press"] .cl-title { position: absolute; left: 60px; right: 130px; top: 750px; font: 700 var(--hero-size, 96px)/1.12 var(--display); text-shadow: 4px 4px 0 rgba(47, 122, 85, 0.42); }
+[data-style="sage-ink-press"] .cl-title { position: absolute; left: 60px; right: 130px; top: 750px; font: 700 var(--hero-size, 96px)/1.12 var(--display); text-shadow: 4px 4px 0 rgb(var(--accent-rgb, 47 122 85) / 0.42); }
 [data-style="sage-ink-press"] .cl-title { text-wrap: balance; }
 [data-style="sage-ink-press"] .cl-title .w { display: inline-block; margin-right: 0.22em; }
 [data-style="sage-ink-press"] .cl-title em { font-style: normal; color: var(--ink); padding: 0 8px; background: linear-gradient(transparent 52%, var(--hl) 52% 92%, transparent 92%) no-repeat 0 0 / 0% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
@@ -143,11 +143,11 @@
 
 [data-style="sage-ink-press"] .sg-box { position: absolute; left: 60px; right: 130px; top: 300px; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
 [data-style="sage-ink-press"] .sg-seal { width: 380px; height: 380px; border-radius: 50%; object-fit: cover; border: 8px solid var(--ink); box-shadow: 14px 14px 0 var(--shadow); filter: sepia(0.3) contrast(1.05); }
-[data-style="sage-ink-press"] .sg-name { font: 700 96px/1.05 var(--display); text-shadow: 4px 4px 0 rgba(47, 122, 85, 0.42); margin-top: 20px; }
+[data-style="sage-ink-press"] .sg-name { font: 700 96px/1.05 var(--display); text-shadow: 4px 4px 0 rgb(var(--accent-rgb, 47 122 85) / 0.42); margin-top: 20px; }
 [data-style="sage-ink-press"] .sg-role { font: 700 28px/1.3 var(--mono, "JetBrains Mono", monospace); letter-spacing: 0.16em; color: var(--muted); }
 [data-style="sage-ink-press"] .sg-url { font: italic 600 52px/1.2 var(--display); color: var(--accent); }
 [data-style="sage-ink-press"] .sg-line { font: 600 44px/1.35 var(--body); }
-[data-style="sage-ink-press"] .sg-stamp { margin-top: 36px; padding: 16px 36px; border: 7px double var(--bad); color: var(--bad); font: 800 36px/1 var(--mono, "JetBrains Mono", monospace); letter-spacing: 0.06em; white-space: nowrap; transform-origin: center; background: rgba(239, 230, 210, 0.4); }
+[data-style="sage-ink-press"] .sg-stamp { margin-top: 36px; padding: 16px 36px; border: 7px double var(--bad); color: var(--bad); font: 800 36px/1 var(--mono, "JetBrains Mono", monospace); letter-spacing: 0.06em; white-space: nowrap; transform-origin: center; background: rgb(var(--paper-rgb, 239 230 210) / 0.4); }
 
 [data-style="sage-ink-press"] .reflection { padding: 40px 44px 52px; display: flex; flex-direction: column; gap: 18px; position: relative; }
 [data-style="sage-ink-press"] .rf-head { font: italic 600 84px/1.05 var(--display); color: var(--accent); }
@@ -159,8 +159,8 @@
 
 /* ---------- flat aged-cream paper instead of the theme's golden parchment; captions in the body face; mascot clear of the card ---------- */
 [data-style="sage-ink-press"] #paper,
-[data-style="sage-ink-press"] .scene { background: radial-gradient(ellipse at 50% 42%, #F1EADA 0%, #EFE6D2 55%, #E6DAC0 100%); }
-[data-style="sage-ink-press"] .scene { box-shadow: -14px 0 24px rgba(19, 33, 58, 0.1); }
+[data-style="sage-ink-press"] .scene { background: radial-gradient(ellipse at 50% 42%, color-mix(in srgb, var(--paper, #EFE6D2) 83%, white) 0%, var(--paper, #EFE6D2) 55%, color-mix(in srgb, var(--paper, #EFE6D2) 94%, black) 100%); }
+[data-style="sage-ink-press"] .scene { box-shadow: -14px 0 24px rgb(var(--ink-rgb, 19 33 58) / 0.1); }
 [data-style="sage-ink-press"] .cap-box { font-family: var(--body); font-weight: 700; }
 [data-style="sage-ink-press"] #mascot { top: 1020px; }
 [data-style="sage-ink-press"] .state-text em.st-mk { font-style: normal; color: var(--ink); padding: 0 10px; background: linear-gradient(transparent 52%, var(--hl) 52% 92%, transparent 92%) no-repeat 0 0 / 0% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; }

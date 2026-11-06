@@ -4,10 +4,10 @@
 :root {
   --paper: #f7f5ed;
   --ink: #26241f;
-  --muted: #8f8c80;
+  --muted: color-mix(in srgb, var(--ink, #26241f) 51%, var(--paper, #f7f5ed));
   --ghost: #cfcbbd;
   --ghost-text: #918e85; /* ghost labels still pass 3:1 on the paper; the dashed ring carries the faint look */
-  --accent: #d1332e;
+  --accent: var(--accent, #d1332e);
   --hl: #f6dd6c;
   --display: "Baloo 2", system-ui, sans-serif;
   --body: "Baloo 2", system-ui, sans-serif;

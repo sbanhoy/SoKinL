@@ -3,7 +3,7 @@
    live in styles/layout-crt.css. 1080x1920, universal safe box: text x 80-900, y 360-1620. Zones: HUD y 372-415, stage y 440-1400,
    captions y 1440-1620. */
 :root {
-  --bg: #0a0c16; --ink: #f4f2ec; --accent: #3fe0b0; --accent2: #4d8dff; --surface: #141829; --mute: #878ca3; --bad: #ff3b4f;
+  --bg: #0a0c16; --ink: #f4f2ec; --accent: #3fe0b0; --accent2: #4d8dff; --surface: color-mix(in srgb, var(--paper, #0a0c16) 94%, var(--ink, #f4f2ec)); --mute: #878ca3; --bad: #ff3b4f;
   --opt-1: #3fe0b0; --opt-2: #4d8dff; --opt-3: #f45cff; --opt-4: #ff8a3d;
   --display: "Archivo", "Be Vietnam Pro", sans-serif; --body: "Be Vietnam Pro", sans-serif; --mono: "JetBrains Mono", monospace;
   --brand-primary: #3fe0b0; --brand-secondary: #4d8dff; --brand-accent: #ff3b4f;
@@ -37,7 +37,7 @@ em { font-style: normal; color: var(--accent); }
 #captions { --act: var(--accent); }
 #captions[data-o="1"] { --act: var(--opt-1); } #captions[data-o="2"] { --act: var(--opt-2); } #captions[data-o="3"] { --act: var(--opt-3); } #captions[data-o="4"] { --act: var(--opt-4); }
 .cap { position: absolute; left: 80px; width: 820px; bottom: 300px; display: flex; justify-content: flex-start; }
-.cap-box { max-width: 100%; padding: 10px 22px 10px 20px; border-left: 4px solid var(--act); background: rgba(10, 12, 22, 0.82); font: 700 46px/1.3 var(--body); }
-.cw { color: rgba(244, 242, 236, 0.55); }
+.cap-box { max-width: 100%; padding: 10px 22px 10px 20px; border-left: 4px solid var(--act); background: rgb(var(--paper-rgb, 10 12 22) / 0.82); font: 700 46px/1.3 var(--body); }
+.cw { color: rgb(var(--ink-rgb, 244 242 236) / 0.55); }
 .cw[data-s="on"] { color: var(--act); }
 .cw[data-s="done"] { color: var(--ink); }

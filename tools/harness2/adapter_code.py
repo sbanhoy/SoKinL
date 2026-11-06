@@ -17,8 +17,10 @@ Chỉ hai chế độ:
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
+import re
 import shutil
 import signal
 import subprocess
@@ -69,6 +71,12 @@ DEFAULT_TIMEOUT = 600
 
 #: Thời gian thêm cho qc sau khi `cc-task` xong, để budget chặn cả hai.
 QC_BUDGET = 180
+
+#: Thời gian tối đa chờ dọn pipe sau khi đã SIGKILL process group.
+KILL_WAIT = 5
+
+#: Thư mục bản sao dùng cho `task_files()`; chỉ đọc, không thuộc rollout nào.
+BASE_WORKSPACE = "__base__"
 
 
 class PrepareError(RuntimeError):
@@ -160,8 +168,10 @@ def _load_tasks() -> dict[str, TaskSpec]:
 #: Spec của 3 task, nạp lúc import để sai chính tả file là lỗi ngay.
 TASKS: dict[str, TaskSpec] = _load_tasks()
 
-#: Một lock cho mỗi task: upstream roll nhiều base song song trên cùng bản sao.
-_PREPARE_LOCKS: dict[str, threading.Lock] = {task_id: threading.Lock() for task_id in TASK_IDS}
+#: Một lock cho mỗi task, giữ suốt vòng đời một execute (không chỉ lúc prepare).
+_TASK_LOCKS: dict[str, threading.RLock] = {
+    task_id: threading.RLock() for task_id in TASK_IDS
+}
 
 
 def _spec(task_id: str) -> TaskSpec:
@@ -172,6 +182,29 @@ def _spec(task_id: str) -> TaskSpec:
             f"task {task_id!r} không có trong {list(TASKS)}; "
             f"thêm file tools/harness2/tasks/{task_id}.md"
         ) from None
+
+
+def _safe_run_id(run_id: str) -> str:
+    """Một component thư mục an toàn cho run_id (upstream dùng ``/`` trong id)."""
+    raw = str(run_id)
+    text = re.sub(r"[^A-Za-z0-9._-]+", "_", raw).strip("._")
+    if not text:
+        raise ValueError(f"run_id không dùng được làm tên thư mục: {run_id!r}")
+    if text != raw.strip("._") or "/" in raw:
+        text = f"{text}-{hashlib.sha1(raw.encode('utf-8')).hexdigest()[:8]}"
+    return text
+
+
+def workspace_path(
+    task_id: str,
+    run_id: str | None = None,
+    *,
+    work_root: Path | str | None = None,
+) -> Path:
+    """Đường dẫn bản sao của một rollout; ``run_id=None`` là bản base đọc-only."""
+    _spec(task_id)
+    root = (Path(work_root) if work_root is not None else DEFAULT_WORK_ROOT) / task_id
+    return root / (BASE_WORKSPACE if run_id is None else _safe_run_id(run_id))
 
 
 def _git(repo: Path, *args: str) -> bytes:
@@ -251,15 +284,19 @@ def prepare_workspace(
     repo_root: Path | str | None = None,
     work_root: Path | str | None = None,
     git_ref: str | None = None,
+    run_id: str | None = None,
 ) -> Path:
-    """Dựng ``<work_root>/<task_id>/`` từ file gốc ở ``git_ref`` của repo.
+    """Dựng ``<work_root>/<task_id>/<run_id>/`` từ file gốc ở ``git_ref`` của repo.
 
     ``git_ref`` mặc định lấy từ spec task (``git_ref:`` trong md, hiện là mốc
     ngay trước commit sửa ``d4cdc68``), nên bản sao khởi đầu ở đúng bản lỗi.
     Truyền ``git_ref=`` để chọn mốc khác, ví dụ ``"HEAD"`` cho bản đã sửa.
 
-    Gọi nhiều lần cho cùng task là idempotent: mọi file được ghi đè bằng đúng nội
-    dung ``git show <git_ref>:<file>``, không sinh thêm bản copy.
+    ``run_id=None`` dựng bản base ``__base__`` cho ``task_files()``; mỗi rollout
+    truyền ``run_id`` riêng nên hai rollout song song không xoá bản sao của nhau.
+
+    Gọi nhiều lần cho cùng task/run_id là idempotent: mọi file được ghi đè bằng
+    đúng nội dung ``git show <git_ref>:<file>``, không sinh thêm bản copy.
     """
     spec = _spec(task_id)
     repo = Path(repo_root) if repo_root is not None else DEFAULT_REPO_ROOT
@@ -269,10 +306,10 @@ def prepare_workspace(
         raise PrepareError(f"task {task_id!r}: git_ref rỗng, không biết phục hồi mốc nào")
     pending = _collect(repo, task_id, spec.files, ref)
 
-    dest = work / task_id
-    with _PREPARE_LOCKS[task_id]:
-        work.mkdir(parents=True, exist_ok=True)
-        staging = Path(tempfile.mkdtemp(prefix=f".{task_id}.tmp-", dir=str(work)))
+    dest = workspace_path(task_id, run_id, work_root=work)
+    with _TASK_LOCKS[task_id]:
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        staging = Path(tempfile.mkdtemp(prefix=f".{dest.name}.tmp-", dir=str(dest.parent)))
         try:
             for name, (data, mode) in sorted(pending.items()):
                 target = staging / name
@@ -320,7 +357,14 @@ def _run_cc_task(task_md: Path, workspace: Path, *, timeout: float) -> subproces
             os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
         except (ProcessLookupError, PermissionError):
             proc.kill()
-        out, err = proc.communicate()
+        try:
+            out, err = proc.communicate(timeout=KILL_WAIT)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+            try:
+                out, err = proc.communicate(timeout=KILL_WAIT)
+            except subprocess.TimeoutExpired:
+                out, err = "", ""
         raise subprocess.TimeoutExpired(cmd, timeout, output=out, stderr=err) from None
     return subprocess.CompletedProcess(cmd, proc.returncode, out, err)
 
@@ -463,65 +507,67 @@ class CodeAdapter:
             )
             return run_dir
 
-        workspace = self.work_root / task_id
-        task_md = run_dir / "task.md"
-        try:
-            workspace = prepare_workspace(
-                task_id,
-                repo_root=self.repo_root,
-                work_root=self.work_root,
-                git_ref=self.git_ref,
+        with _TASK_LOCKS[task_id]:
+            workspace = workspace_path(task_id, run_id, work_root=self.work_root)
+            task_md = run_dir / "task.md"
+            try:
+                workspace = prepare_workspace(
+                    task_id,
+                    repo_root=self.repo_root,
+                    work_root=self.work_root,
+                    git_ref=self.git_ref,
+                    run_id=run_id,
+                )
+                task_md.write_text(self._compose_task(spec, harness_dir), encoding="utf-8")
+            except (PrepareError, ValueError, OSError) as exc:
+                self._write_failure(
+                    run_dir, workspace, f"{type(exc).__name__}: {exc}"
+                )
+                return run_dir
+
+            base_limit = DEFAULT_TIMEOUT if timeout is None else int(timeout)
+            limit = base_limit + QC_BUDGET
+            runs_before = self._run_names(workspace)
+
+            try:
+                done = _run_cc_task(task_md, workspace, timeout=limit)
+            except subprocess.TimeoutExpired as exc:
+                self._write_failure(
+                    run_dir,
+                    workspace,
+                    f"timeout sau {limit}s (cc-task {base_limit}s + qc {QC_BUDGET}s): {exc}",
+                    stdout=exc.stdout,
+                    stderr=exc.stderr,
+                )
+                return run_dir
+            except (OSError, subprocess.SubprocessError) as exc:
+                self._write_failure(run_dir, workspace, f"{type(exc).__name__}: {exc}")
+                return run_dir
+
+            log = (
+                f"$ bash .agents/bin/cc-task run {task_md.name} --role code\n"
+                f"rc={done.returncode}\n--- stdout ---\n{done.stdout or ''}\n"
+                f"--- stderr ---\n{done.stderr or ''}\n"
             )
-            task_md.write_text(self._compose_task(spec, harness_dir), encoding="utf-8")
-        except (PrepareError, ValueError, OSError) as exc:
-            self._write_failure(
-                run_dir, workspace, f"{type(exc).__name__}: {exc}"
-            )
+            (run_dir / "cc-task.log").write_text(log, encoding="utf-8")
+            self._absorb_cost(workspace, runs_before)
+
+            result = self._latest_result(workspace, exclude=runs_before)
+            if done.returncode == 0 and result is not None:
+                text = result.read_text(encoding="utf-8", errors="replace")
+                (run_dir / "answer.txt").write_text(text, encoding="utf-8")
+                (run_dir / "trajectory.md").write_text(
+                    f"[ACTION] bash .agents/bin/cc-task run {task_md.name} --role code\n"
+                    f"[OBSERVATION] rc=0, RESULT.md {len(text)} ký tự\n\n{text}\n",
+                    encoding="utf-8",
+                )
+            else:
+                (run_dir / "trajectory.md").write_text(
+                    f"[ERROR] cc-task rc={done.returncode}; không có RESULT.md dùng được\n"
+                    f"{log}",
+                    encoding="utf-8",
+                )
             return run_dir
-
-        base_limit = DEFAULT_TIMEOUT if timeout is None else int(timeout)
-        limit = base_limit + QC_BUDGET
-        runs_before = self._run_names(workspace)
-
-        try:
-            done = _run_cc_task(task_md, workspace, timeout=limit)
-        except subprocess.TimeoutExpired as exc:
-            self._write_failure(
-                run_dir,
-                workspace,
-                f"timeout sau {limit}s (cc-task {base_limit}s + qc {QC_BUDGET}s): {exc}",
-                stdout=exc.stdout,
-                stderr=exc.stderr,
-            )
-            return run_dir
-        except (OSError, subprocess.SubprocessError) as exc:
-            self._write_failure(run_dir, workspace, f"{type(exc).__name__}: {exc}")
-            return run_dir
-
-        log = (
-            f"$ bash .agents/bin/cc-task run {task_md.name} --role code\n"
-            f"rc={done.returncode}\n--- stdout ---\n{done.stdout or ''}\n"
-            f"--- stderr ---\n{done.stderr or ''}\n"
-        )
-        (run_dir / "cc-task.log").write_text(log, encoding="utf-8")
-        self._absorb_cost(workspace, runs_before)
-
-        result = self._latest_result(workspace, exclude=runs_before)
-        if done.returncode == 0 and result is not None:
-            text = result.read_text(encoding="utf-8", errors="replace")
-            (run_dir / "answer.txt").write_text(text, encoding="utf-8")
-            (run_dir / "trajectory.md").write_text(
-                f"[ACTION] bash .agents/bin/cc-task run {task_md.name} --role code\n"
-                f"[OBSERVATION] rc=0, RESULT.md {len(text)} ký tự\n\n{text}\n",
-                encoding="utf-8",
-            )
-        else:
-            (run_dir / "trajectory.md").write_text(
-                f"[ERROR] cc-task rc={done.returncode}; không có RESULT.md dùng được\n"
-                f"{log}",
-                encoding="utf-8",
-            )
-        return run_dir
 
     def delivered(self, run_dir: Path) -> bool:
         return (Path(run_dir) / "answer.txt").is_file()

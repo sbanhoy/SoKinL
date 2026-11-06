@@ -12,6 +12,7 @@ import subprocess
 import tempfile
 import time
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from unittest import mock
 
@@ -236,7 +237,7 @@ class TestCodeAdapter(FixtureRepo):
         adapter = self.make_adapter()
         dest = adapter.task_files("sync-input")
 
-        self.assertEqual(dest, self.work / "sync-input")
+        self.assertEqual(dest, self.work / "sync-input" / adapter_code.BASE_WORKSPACE)
         self.assertEqual((dest / self.file_rel).read_text(encoding="utf-8"), self.broken)
         for rel in (".agents/state", ".agents/runs", ".agents/tasks"):
             self.assertTrue((dest / rel).is_dir(), f"thiếu thư mục {rel}")
@@ -364,12 +365,50 @@ class TestCodeAdapter(FixtureRepo):
         with mock.patch.object(adapter_code, "_run_cc_task", side_effect=fake_run):
             run_dir = adapter.execute("sync-input", None, "run-1", timeout=42)
 
-        self.assertEqual(captured["workspace"], self.work / "sync-input")
+        self.assertEqual(
+            captured["workspace"], adapter_code.workspace_path("sync-input", "run-1", work_root=self.work)
+        )
         self.assertEqual(captured["timeout"], 42 + adapter_code.QC_BUDGET)
         self.assertEqual(captured["task_md"].parent, run_dir)
         self.assertEqual(adapter.deliverable_text(run_dir), "## RESULT\nfixed the tool\n")
         self.assertIn("fixed the tool", adapter.trajectory(run_dir, obs_trunc=10_000))
         self.assertAlmostEqual(adapter.cost_usd, 0.05)
+
+    def test_parallel_executes_do_not_share_or_wipe_a_workspace(self):
+        adapter = self.make_adapter()
+
+        def fake_run(task_md: Path, workspace: Path, *, timeout: int):
+            name = Path(workspace).name
+            run = Path(workspace) / ".agents/runs" / f"own-{name}"
+            run.mkdir(parents=True)
+            (run / "RESULT.md").write_text(f"## RESULT\n{name}\n", encoding="utf-8")
+            # Thread kia phải chờ lock; nếu prepare của nó xoá bản sao này, assert dưới fail.
+            time.sleep(0.3)
+            target = Path(workspace) / ".agents/runs" / f"own-{name}" / "RESULT.md"
+            self.assertTrue(target.is_file(), f"mất RESULT.md của {name}")
+            (run / "meta.json").write_text(json.dumps({"cost_usd": 0.01}), encoding="utf-8")
+            return subprocess.CompletedProcess(["cc-task"], 0, "", "")
+
+        with mock.patch.object(adapter_code, "_run_cc_task", side_effect=fake_run):
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                runs = list(
+                    pool.map(
+                        lambda i: adapter.execute("sync-input", None, f"run-{i}"),
+                        (1, 2),
+                    )
+                )
+
+        texts = [adapter.deliverable_text(run) for run in runs]
+        self.assertEqual(len(set(texts)), 2)
+        self.assertIn("run-1", texts[0])
+        self.assertIn("run-2", texts[1])
+        for run_id in ("run-1", "run-2"):
+            workspace = adapter_code.workspace_path(
+                "sync-input", run_id, work_root=self.work
+            )
+            names = {p.name for p in (workspace / ".agents/runs").iterdir()}
+            self.assertEqual(names, {f"own-{run_id}"})
+        self.assertAlmostEqual(adapter.cost_usd, 0.02)
 
     def test_prepare_failure_becomes_a_failed_run_not_an_exception(self):
         adapter = adapter_code.CodeAdapter(

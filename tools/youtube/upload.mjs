@@ -177,6 +177,11 @@ export async function uploadAll(opts, deps = {}) {
   for (const id of ids) {
     if (result.uploaded.length >= limit) break;
     const video = videos[id];
+    // Đã lên kênh và xong xử lý: bỏ qua trước khi kiểm file, vì bản nguồn có thể đã được dọn.
+    if (video.youtubeId && video.status === "processed") {
+      result.skipped.push(id);
+      continue;
+    }
     const file = path.join(ROOT, video.source);
     if (!fs.existsSync(file)) {
       log(`MISS ${id} — không thấy ${video.source}`);

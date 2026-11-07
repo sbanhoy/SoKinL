@@ -24,6 +24,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { transformCss, applyKitAliases, KIT_ALIASES } from "./kit-css-vars.mjs";
 import { listFramejamCatalog } from "./framejam-bridge.mjs";
+import { detectPaletteRoles, swapPaletteForInverted } from "./kit-style-roles.mjs";
 
 const ROOT_VARS = new Set(["--paper", "--ink", "--accent", "--surface", "--paper-rgb", "--ink-rgb", "--accent-rgb"]);
 
@@ -84,9 +85,20 @@ function walkFiles(dir, exts) {
   return out.sort();
 }
 
+function collectRoleSources(files) {
+  const out = [];
+  for (const file of files) {
+    try {
+      out.push({ file: path.basename(file), text: fs.readFileSync(file, "utf8") });
+    } catch {
+      continue;
+    }
+  }
+  return out;
+}
+
 function roleForVar(name) {
-  const bare = name.replace(/^--/, "").toLowerCase();
-  if (ROOT_VARS.has(`--${bare}`)) return null;
+  const bare = name.replace(/^--/, "").toLowerCase();  if (ROOT_VARS.has(`--${bare}`)) return null;
   if (bare.endsWith("-rgb")) return null;
   for (const [role, names] of Object.entries(ROLE_NAMES)) if (names.includes(bare)) return role;
   // `--w-ink`, `--doc-bg`, `--nr-fg`: tiền tố ngắn, không phải từ phái sinh.
@@ -489,11 +501,39 @@ export function injectKitStylePalette(projectDir, styleId, kitId, opts = {}) {
   const dir = path.resolve(projectDir);
   const applied = [];
   const notes = [];
-  if (!fs.existsSync(dir)) return { ok: false, applied: ["none"], notes: [`không thấy project: ${dir}`] };
+  if (!fs.existsSync(dir)) {
+    return {
+      ok: false,
+      applied: ["none"],
+      notes: [`không thấy project: ${dir}`],
+      roles: { bgVar: null, fgVar: null, inverted: false, swapped: false },
+    };
+  }
 
-  const pal = resolvePalette(styleId, opts.palette);
   const cssFiles = walkFiles(dir, new Set([".css"])).filter((f) => path.basename(f) !== "framejam-style.css");
   const htmlFiles = walkFiles(dir, new Set([".html", ".htm"]));
+
+  // Vai trò màu phải đọc TRƯỚC bước 1: transformCss đổi hex cứng sang var(--paper/--ink) nên
+  // sau bước đó dấu vết "biến nào làm nền" đã mất. Bridge đã resolve + hoán đổi rồi thì dùng lại
+  // roles của bridge (`rolesSwapped: true`) để không hoán đổi hai lần.
+  const roles =
+    opts.roles && typeof opts.roles === "object"
+      ? {
+          bgVar: opts.roles.bgVar ?? null,
+          fgVar: opts.roles.fgVar ?? null,
+          inverted: opts.roles.inverted === true,
+          votes: opts.roles.votes || { bg: {}, fg: {} },
+        }
+      : detectPaletteRoles(collectRoleSources([...cssFiles, ...htmlFiles]));
+
+  const basePal = resolvePalette(styleId, opts.palette);
+  let pal = basePal;
+  let swapped = false;
+  if (opts.rolesSwapped !== true) {
+    const resolved = swapPaletteForInverted(basePal, roles);
+    pal = { paper: resolved.paper, ink: resolved.ink, accent: resolved.accent };
+    swapped = resolved.swapped;
+  }
 
   // 1. CSS + khối <style> inline
   let cssChanged = 0;
@@ -613,7 +653,12 @@ export function injectKitStylePalette(projectDir, styleId, kitId, opts = {}) {
     notes.push("không có CSS/theme/renderer để đổi màu — chỉ ghi framejam-style.css");
   }
 
-  return { ok: true, applied, notes };
+  return {
+    ok: true,
+    applied,
+    notes,
+    roles: { bgVar: roles.bgVar, fgVar: roles.fgVar, inverted: roles.inverted, swapped },
+  };
 }
 
 /** Dựng thư mục project giả lập (chỉ tệp chữ) từ template của Kit — dùng cho tools/kit-style-coverage.mjs. */

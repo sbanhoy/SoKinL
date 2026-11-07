@@ -1,0 +1,2858 @@
+{
+  "generatedAt": "2026-11-07T07:27:11.785Z",
+  "styleId": "midnight-launch",
+  "command": "node tools/kit-style-pixels.mjs --all --style midnight-launch",
+  "kits": [
+    {
+      "kit": "capcut-premiere-hay-ai-editor-cho-2",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.099,
+        0.151,
+        0.09
+      ],
+      "afterLums": [
+        0.084,
+        0.143,
+        0.075
+      ],
+      "delta": -0.013,
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.113 → sau 0.101, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=paper fg=ink, inject=css+theme",
+      "roles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 3
+          },
+          "fg": {
+            "ink": 5,
+            "paper": 2
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        20,
+        51
+      ],
+      "duration": 60,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "chom-chom-long-khanh-45k-kg",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.109,
+        0.908,
+        0.539
+      ],
+      "afterLums": [
+        0.109,
+        0.283,
+        0.416
+      ],
+      "delta": -0.249,
+      "reason": "Style tối đi đúng hướng: trước 0.519 → sau 0.269, delta -0.249, 2/3 mốc đổi ≥0.10 (+0 / -0.625 / -0.123)",
+      "roles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2
+          },
+          "fg": {
+            "ink": 10
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        16.7,
+        14.45
+      ],
+      "duration": 17,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "chom-chom-vuon-quang-ngai-chi",
+      "styleId": "midnight-launch",
+      "verdict": "NO-EFFECT",
+      "beforeLums": [
+        0.752,
+        0.398,
+        0.393
+      ],
+      "afterLums": [
+        0.32,
+        0.426,
+        0.421
+      ],
+      "delta": -0.125,
+      "reason": "đổi quá ít: trước 0.514 → sau 0.389, delta -0.125, 1/3 mốc đổi ≥0.10 (-0.432 / +0.028 / +0.028)",
+      "roles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2
+          },
+          "fg": {
+            "ink": 14
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        20,
+        31.88
+      ],
+      "duration": 37.5,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "UNSUPPORTED",
+      "unsupportedReason": "scene-media-phu-toan-khung",
+      "unsupportedNote": "<video id=clip> + farm.css object-fit:cover phủ toàn khung, CSS chỉ đổi khung chữ. mean Δ -0.125; mốc 1 đổi -0.432 là nội dung cảnh trôi, không phải palette."
+    },
+    {
+      "kit": "comic-hype-free-music-sfx-9x16",
+      "styleId": "midnight-launch",
+      "verdict": "NO-EFFECT",
+      "beforeLums": [
+        0.478,
+        0.641,
+        0.24
+      ],
+      "afterLums": [
+        0.363,
+        0.47,
+        0.315
+      ],
+      "delta": -0.07,
+      "reason": "đổi quá ít: trước 0.453 → sau 0.383, delta -0.07, 2/3 mốc đổi ≥0.10 (-0.115 / -0.171 / +0.075)",
+      "roles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "ink": 4,
+            "paper": 5
+          },
+          "fg": {
+            "ink": 10,
+            "paper": 8
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        20,
+        35.24
+      ],
+      "duration": 41.4545,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "UNSUPPORTED",
+      "unsupportedReason": "scene-media-phu-toan-khung",
+      "unsupportedNote": "theme.css khai --paper/--ink 1 lần nhưng nền phần lớn là lớp ảnh texture (grain, distress, graffiti-tags) + cảnh đổi nội dung. mean Δ -0.070, per-mốc -0.115/-0.171/+0.075 nên không tách được đóng góp của palette."
+    },
+    {
+      "kit": "con-noi-i-very-like",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.951,
+        0.951,
+        0.951
+      ],
+      "afterLums": [
+        0.044,
+        0.044,
+        0.044
+      ],
+      "delta": -0.907,
+      "reason": "Style tối đi đúng hướng: trước 0.951 → sau 0.044, delta -0.907, 3/3 mốc đổi ≥0.10 (-0.907 / -0.907 / -0.907)",
+      "roles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": null,
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {},
+          "fg": {
+            "ink": 1
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        20,
+        60
+      ],
+      "duration": null,
+      "timesSource": "fallback 3/20/60s",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "con-toi-noi-i-m-agree",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.884,
+        0.941,
+        0.861
+      ],
+      "afterLums": [
+        0.172,
+        0.052,
+        0.23
+      ],
+      "delta": -0.744,
+      "reason": "Style tối đi đúng hướng: trước 0.895 → sau 0.151, delta -0.744, 3/3 mốc đổi ≥0.10 (-0.712 / -0.889 / -0.631)",
+      "roles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": null,
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {},
+          "fg": {
+            "ink": 1
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        20,
+        60
+      ],
+      "duration": null,
+      "timesSource": "fallback 3/20/60s",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "con-toi-noi-i-m-agree-moi",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0,
+        0,
+        0
+      ],
+      "afterLums": [
+        0,
+        0,
+        0
+      ],
+      "delta": 0,
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0 → sau 0, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=paper fg=ink, inject=css+theme",
+      "roles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2
+          },
+          "fg": {
+            "ink": 5
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        20,
+        60
+      ],
+      "duration": null,
+      "timesSource": "fallback 3/20/60s",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "dau-lac-nguyen-chat-duoc-khep",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.641,
+        0.826,
+        0.828
+      ],
+      "afterLums": [
+        0.26,
+        0.262,
+        0.24
+      ],
+      "delta": -0.511,
+      "reason": "Style tối đi đúng hướng: trước 0.765 → sau 0.254, delta -0.511, 3/3 mốc đổi ≥0.10 (-0.381 / -0.564 / -0.588)",
+      "roles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2
+          },
+          "fg": {
+            "ink": 9
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        20,
+        31.88
+      ],
+      "duration": 37.5,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "day-la-minh-nhot-1-dop",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.74,
+        0.908,
+        0.908
+      ],
+      "afterLums": [
+        0.327,
+        0.499,
+        0.499
+      ],
+      "delta": -0.41,
+      "reason": "Style tối đi đúng hướng: trước 0.852 → sau 0.442, delta -0.41, 3/3 mốc đổi ≥0.10 (-0.413 / -0.409 / -0.409)",
+      "roles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2
+          },
+          "fg": {
+            "ink": 14
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        20,
+        31.88
+      ],
+      "duration": 37.5,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "demo-farm-market-v2-chanh-mat-ong",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.238,
+        0.48,
+        0.291
+      ],
+      "afterLums": [
+        0.238,
+        0.488,
+        0.262
+      ],
+      "delta": -0.007,
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.336 → sau 0.329, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=paper fg=ink, inject=css+theme",
+      "roles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 3
+          },
+          "fg": {
+            "ink": 17
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        20,
+        31.88
+      ],
+      "duration": 37.5,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "demo-nha-vuon-chanh-mat-ong",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.292,
+        0.508,
+        0.361
+      ],
+      "afterLums": [
+        0.301,
+        0.483,
+        0.373
+      ],
+      "delta": -0.001,
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.387 → sau 0.386, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=paper fg=ink, inject=css+theme",
+      "roles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2
+          },
+          "fg": {
+            "ink": 9
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        20,
+        31.88
+      ],
+      "duration": 37.5,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "explainer-ai-music-license-9x16",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.822,
+        0.822,
+        0.822
+      ],
+      "afterLums": [
+        0.332,
+        0.332,
+        0.332
+      ],
+      "delta": -0.49,
+      "reason": "Style tối đi đúng hướng: trước 0.822 → sau 0.332, delta -0.49, 3/3 mốc đổi ≥0.10 (-0.49 / -0.49 / -0.49)",
+      "roles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": null,
+        "fgVar": null,
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {},
+          "fg": {}
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        20,
+        60
+      ],
+      "duration": null,
+      "timesSource": "fallback 3/20/60s",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "gemini-4-agron-vs-claude-fable",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.922,
+        0.935,
+        0.939
+      ],
+      "afterLums": [
+        0.125,
+        0.111,
+        0.105
+      ],
+      "delta": -0.818,
+      "reason": "Style tối đi đúng hướng: trước 0.932 → sau 0.114, delta -0.818, 3/3 mốc đổi ≥0.10 (-0.797 / -0.824 / -0.834)",
+      "roles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2
+          },
+          "fg": {
+            "ink": 6
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        20,
+        61.2
+      ],
+      "duration": 72,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "gioi-thieu-toi-la-kien-truc",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.084,
+        0.084,
+        0.084
+      ],
+      "afterLums": [
+        0.041,
+        0.041,
+        0.041
+      ],
+      "delta": -0.043,
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.084 → sau 0.041, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=paper fg=ink, inject=css+theme",
+      "roles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 15,
+            "ink": 6
+          },
+          "fg": {
+            "ink": 23,
+            "paper": 3
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        20,
+        60
+      ],
+      "duration": null,
+      "timesSource": "fallback 3/20/60s",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "hay-giai-thich-du-an-doanh",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.822,
+        0.822,
+        0.822
+      ],
+      "afterLums": [
+        0.332,
+        0.332,
+        0.332
+      ],
+      "delta": -0.49,
+      "reason": "Style tối đi đúng hướng: trước 0.822 → sau 0.332, delta -0.49, 3/3 mốc đổi ≥0.10 (-0.49 / -0.49 / -0.49)",
+      "roles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": null,
+        "fgVar": null,
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {},
+          "fg": {}
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        20,
+        60
+      ],
+      "duration": null,
+      "timesSource": "fallback 3/20/60s",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "kit-animated-lecture",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.892,
+        0.881,
+        0.9
+      ],
+      "afterLums": [
+        0.294,
+        0.301,
+        0.299
+      ],
+      "delta": -0.593,
+      "reason": "Style tối đi đúng hướng: trước 0.891 → sau 0.298, delta -0.593, 3/3 mốc đổi ≥0.10 (-0.598 / -0.58 / -0.601)",
+      "roles": {
+        "bgVar": null,
+        "fgVar": null,
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": null,
+        "fgVar": null,
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {},
+          "fg": {}
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        20,
+        153
+      ],
+      "duration": 180,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "kit-app-teardown",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.1,
+        0.094,
+        0.053
+      ],
+      "afterLums": [
+        0.083,
+        0.077,
+        0.043
+      ],
+      "delta": -0.015,
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.082 → sau 0.068, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=paper fg=ink, inject=css+theme",
+      "roles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2,
+            "ink": 1
+          },
+          "fg": {
+            "ink": 4
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        14.7,
+        12.75
+      ],
+      "duration": 15,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "kit-beat-motion",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.097,
+        0.092,
+        0.099
+      ],
+      "afterLums": [
+        0.016,
+        0.018,
+        0.018
+      ],
+      "delta": -0.079,
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.096 → sau 0.017, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=paper fg=paper, inject=css+theme",
+      "roles": {
+        "bgVar": "paper",
+        "fgVar": "paper",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "paper",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 1
+          },
+          "fg": {
+            "paper": 2
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        20,
+        25.5
+      ],
+      "duration": 30,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "kit-cinematic-explain",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.308,
+        0.214,
+        0.213
+      ],
+      "afterLums": [
+        0.308,
+        0.214,
+        0.213
+      ],
+      "delta": 0,
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.245 → sau 0.245, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=? fg=?, inject=css+theme",
+      "roles": {
+        "bgVar": null,
+        "fgVar": null,
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": null,
+        "fgVar": null,
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {},
+          "fg": {}
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        20,
+        25.5
+      ],
+      "duration": 30,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "kit-documentary",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.203,
+        0.13,
+        0.318
+      ],
+      "afterLums": [
+        0.181,
+        0.12,
+        0.295
+      ],
+      "delta": -0.018,
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.217 → sau 0.199, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=? fg=?, inject=css+theme",
+      "roles": {
+        "bgVar": null,
+        "fgVar": null,
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": null,
+        "fgVar": null,
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {},
+          "fg": {}
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        20,
+        408
+      ],
+      "duration": 480,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "kit-english-listening",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.114,
+        0.116,
+        0.135
+      ],
+      "afterLums": [
+        0.094,
+        0.097,
+        0.116
+      ],
+      "delta": -0.019,
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.122 → sau 0.102, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=ink fg=paper (bridge đã hoán đổi palette), inject=css+theme",
+      "roles": {
+        "bgVar": "ink",
+        "fgVar": "paper",
+        "inverted": true
+      },
+      "styleRoles": {
+        "bgVar": "ink",
+        "fgVar": "paper",
+        "inverted": true,
+        "swapped": true,
+        "votes": {
+          "bg": {
+            "ink": 2
+          },
+          "fg": {
+            "paper": 1
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": true,
+      "times": [
+        3,
+        20,
+        34.42
+      ],
+      "duration": 40.5,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "kit-hiring",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.121,
+        0.102,
+        0.111
+      ],
+      "afterLums": [
+        0.109,
+        0.089,
+        0.098
+      ],
+      "delta": -0.013,
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.111 → sau 0.099, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=ink fg=paper (bridge đã hoán đổi palette), inject=css+theme",
+      "roles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": "ink",
+        "fgVar": "paper",
+        "inverted": true,
+        "swapped": true,
+        "votes": {
+          "bg": {
+            "ink": 2
+          },
+          "fg": {
+            "paper": 1
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": true,
+      "times": [
+        3,
+        20,
+        25.5
+      ],
+      "duration": 30,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "kit-kids-story",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.906,
+        0.906,
+        0.919
+      ],
+      "afterLums": [
+        0.536,
+        0.536,
+        0.415
+      ],
+      "delta": -0.415,
+      "reason": "Style tối đi đúng hướng: trước 0.91 → sau 0.496, delta -0.415, 3/3 mốc đổi ≥0.10 (-0.37 / -0.37 / -0.504)",
+      "roles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2
+          },
+          "fg": {
+            "ink": 6
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        20,
+        69.7
+      ],
+      "duration": 82,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "kit-kinetic-type",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.077,
+        0.066,
+        0.036
+      ],
+      "afterLums": [
+        0.08,
+        0.069,
+        0.055
+      ],
+      "delta": 0.008,
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.06 → sau 0.068, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=? fg=ink, inject=css+theme",
+      "roles": {
+        "bgVar": null,
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": null,
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 3,
+            "ink": 3
+          },
+          "fg": {
+            "ink": 4
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        14.7,
+        12.75
+      ],
+      "duration": 15,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "kit-learning-path",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.118,
+        0.117,
+        0.118
+      ],
+      "afterLums": [
+        0.106,
+        0.105,
+        0.105
+      ],
+      "delta": -0.012,
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.118 → sau 0.105, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=ink fg=paper (bridge đã hoán đổi palette), inject=css+theme",
+      "roles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": "ink",
+        "fgVar": "paper",
+        "inverted": true,
+        "swapped": true,
+        "votes": {
+          "bg": {
+            "ink": 2
+          },
+          "fg": {
+            "paper": 1
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": true,
+      "times": [
+        3,
+        20,
+        22.1
+      ],
+      "duration": 26,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "kit-mascot-3d",
+      "styleId": "midnight-launch",
+      "verdict": "NO-EFFECT",
+      "beforeLums": [
+        0.608,
+        0.615,
+        0.64
+      ],
+      "afterLums": [
+        0.602,
+        0.609,
+        0.635
+      ],
+      "delta": -0.006,
+      "reason": "đổi quá ít: trước 0.621 → sau 0.615, delta -0.006, 0/3 mốc đổi ≥0.10 (-0.006 / -0.006 / -0.005)",
+      "roles": {
+        "bgVar": null,
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": null,
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {},
+          "fg": {
+            "ink": 1
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        13.7,
+        11.9
+      ],
+      "duration": 14,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "UNSUPPORTED",
+      "unsupportedReason": "scene-media-phu-toan-khung",
+      "unsupportedNote": "storyboard.json trỏ assets/images/cinematic/*.jpg phủ khung + theme.json quyết màu; CSS chỉ còn khung chữ nên Δ -0.006."
+    },
+    {
+      "kit": "kit-math-formula",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.079,
+        0.078,
+        0.074
+      ],
+      "afterLums": [
+        0.068,
+        0.068,
+        0.063
+      ],
+      "delta": -0.011,
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.077 → sau 0.066, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=? fg=?, inject=css+theme",
+      "roles": {
+        "bgVar": null,
+        "fgVar": null,
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": null,
+        "fgVar": null,
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {},
+          "fg": {}
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        20,
+        47.6
+      ],
+      "duration": 56,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "kit-myth-busting",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.112,
+        0.112,
+        0.112
+      ],
+      "afterLums": [
+        0.104,
+        0.104,
+        0.104
+      ],
+      "delta": -0.008,
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.112 → sau 0.104, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=ink fg=paper (bridge đã hoán đổi palette), inject=css+theme",
+      "roles": {
+        "bgVar": "ink",
+        "fgVar": "paper",
+        "inverted": true
+      },
+      "styleRoles": {
+        "bgVar": "ink",
+        "fgVar": "paper",
+        "inverted": true,
+        "swapped": true,
+        "votes": {
+          "bg": {
+            "ink": 2
+          },
+          "fg": {
+            "paper": 1
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": true,
+      "times": [
+        3,
+        20,
+        21.25
+      ],
+      "duration": 25,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "kit-news-reel",
+      "styleId": "midnight-launch",
+      "verdict": "NO-EFFECT",
+      "beforeLums": [
+        0.608,
+        0.284,
+        0.607
+      ],
+      "afterLums": [
+        0.608,
+        0.284,
+        0.607
+      ],
+      "delta": 0,
+      "reason": "đổi quá ít: trước 0.5 → sau 0.5, delta +0, 0/3 mốc đổi ≥0.10 (+0 / +0 / +0)",
+      "roles": {
+        "bgVar": null,
+        "fgVar": null,
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": null,
+        "fgVar": null,
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {},
+          "fg": {}
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        20,
+        46.75
+      ],
+      "duration": 55,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "UNSUPPORTED",
+      "unsupportedReason": "renderer-khong-doc-palette",
+      "unsupportedNote": "news-reel.css không khai --paper/--ink (0 khai báo, chỉ 1 chỗ dùng var(--paper)). framejam-style.css có được link nhưng không có biến gốc để đọc. Δ 0.000 ở cả 3 mốc."
+    },
+    {
+      "kit": "kit-niche-explainer",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.898,
+        0.898,
+        0.895
+      ],
+      "afterLums": [
+        0.083,
+        0.099,
+        0.1
+      ],
+      "delta": -0.803,
+      "reason": "Style tối đi đúng hướng: trước 0.897 → sau 0.094, delta -0.803, 3/3 mốc đổi ≥0.10 (-0.815 / -0.799 / -0.795)",
+      "roles": {
+        "bgVar": null,
+        "fgVar": null,
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": null,
+        "fgVar": null,
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {},
+          "fg": {}
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        20,
+        49.3
+      ],
+      "duration": 58,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "kit-paper-collage",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.795,
+        0.784,
+        0.777
+      ],
+      "afterLums": [
+        0.089,
+        0.078,
+        0.073
+      ],
+      "delta": -0.705,
+      "reason": "Style tối đi đúng hướng: trước 0.785 → sau 0.08, delta -0.705, 3/3 mốc đổi ≥0.10 (-0.706 / -0.706 / -0.704)",
+      "roles": {
+        "bgVar": null,
+        "fgVar": null,
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": null,
+        "fgVar": null,
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {},
+          "fg": {}
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        20,
+        52.7
+      ],
+      "duration": 62,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "kit-product-launch",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.096,
+        0.094,
+        0.092
+      ],
+      "afterLums": [
+        0.106,
+        0.104,
+        0.103
+      ],
+      "delta": 0.01,
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.094 → sau 0.104, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=ink fg=paper (bridge đã hoán đổi palette), inject=css+theme",
+      "roles": {
+        "bgVar": "ink",
+        "fgVar": "paper",
+        "inverted": true
+      },
+      "styleRoles": {
+        "bgVar": "ink",
+        "fgVar": "paper",
+        "inverted": true,
+        "swapped": true,
+        "votes": {
+          "bg": {
+            "ink": 1
+          },
+          "fg": {
+            "paper": 1
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": true,
+      "times": [
+        3,
+        14.1,
+        12.24
+      ],
+      "duration": 14.4,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "kit-science-paper",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.08,
+        0.082,
+        0.09
+      ],
+      "afterLums": [
+        0.069,
+        0.071,
+        0.08
+      ],
+      "delta": -0.011,
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.084 → sau 0.073, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=? fg=?, inject=css+theme",
+      "roles": {
+        "bgVar": null,
+        "fgVar": null,
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": null,
+        "fgVar": null,
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {},
+          "fg": {}
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        20,
+        170
+      ],
+      "duration": 200,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "kit-stickman-meme",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.871,
+        0.889,
+        0.889
+      ],
+      "afterLums": [
+        0.08,
+        0.074,
+        0.074
+      ],
+      "delta": -0.807,
+      "reason": "Style tối đi đúng hướng: trước 0.883 → sau 0.076, delta -0.807, 3/3 mốc đổi ≥0.10 (-0.791 / -0.815 / -0.815)",
+      "roles": {
+        "bgVar": null,
+        "fgVar": null,
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": null,
+        "fgVar": null,
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {},
+          "fg": {}
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        7.7,
+        6.8
+      ],
+      "duration": 8,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "kit-system-decode",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.138,
+        0.134,
+        0.136
+      ],
+      "afterLums": [
+        0.125,
+        0.122,
+        0.124
+      ],
+      "delta": -0.012,
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.136 → sau 0.124, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=? fg=ink, inject=css+theme",
+      "roles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": null,
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {},
+          "fg": {
+            "ink": 1
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        20,
+        51
+      ],
+      "duration": 60,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "kit-travel-spot",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.236,
+        0.164,
+        0.18
+      ],
+      "afterLums": [
+        0.232,
+        0.159,
+        0.175
+      ],
+      "delta": -0.005,
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.193 → sau 0.189, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=ink fg=paper (bridge đã hoán đổi palette), inject=css+theme",
+      "roles": {
+        "bgVar": null,
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": "ink",
+        "fgVar": "paper",
+        "inverted": true,
+        "swapped": true,
+        "votes": {
+          "bg": {
+            "ink": 3
+          },
+          "fg": {
+            "paper": 2
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": true,
+      "times": [
+        3,
+        20,
+        38.25
+      ],
+      "duration": 45,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "kit-website-build-reel",
+      "styleId": "midnight-launch",
+      "verdict": "NO-EFFECT",
+      "beforeLums": [
+        0.869,
+        0.505,
+        0.464
+      ],
+      "afterLums": [
+        0.869,
+        0.505,
+        0.464
+      ],
+      "delta": 0,
+      "reason": "đổi quá ít: trước 0.613 → sau 0.613, delta +0, 0/3 mốc đổi ≥0.10 (+0 / +0 / +0)",
+      "roles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2
+          },
+          "fg": {
+            "ink": 3
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        19.7,
+        17
+      ],
+      "duration": 20,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "UNSUPPORTED",
+      "unsupportedReason": "palette-khai-o-container",
+      "unsupportedNote": "website-build-reel.css tự khai --paper/--ink 3 lần (:root + 2 khối theme theo cảnh). framejam-style.css chỉ override :root nên khối scene đè lại. 3 frame trước/sau trùng md5 từng byte, Δ 0.000 ở cả 3 mốc."
+    },
+    {
+      "kit": "kit-whiteboard-draw",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.914,
+        0.898,
+        0.888
+      ],
+      "afterLums": [
+        0.258,
+        0.27,
+        0.277
+      ],
+      "delta": -0.632,
+      "reason": "Style tối đi đúng hướng: trước 0.9 → sau 0.268, delta -0.632, 3/3 mốc đổi ≥0.10 (-0.656 / -0.628 / -0.611)",
+      "roles": {
+        "bgVar": null,
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": null,
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 1,
+            "ink": 1
+          },
+          "fg": {
+            "ink": 3,
+            "paper": 2
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        20,
+        43.35
+      ],
+      "duration": 51,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "kit-woodcut-film",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.648,
+        0.387,
+        0.585
+      ],
+      "afterLums": [
+        0.154,
+        0.151,
+        0.155
+      ],
+      "delta": -0.387,
+      "reason": "Style tối đi đúng hướng: trước 0.54 → sau 0.153, delta -0.387, 3/3 mốc đổi ≥0.10 (-0.494 / -0.236 / -0.43)",
+      "roles": {
+        "bgVar": null,
+        "fgVar": null,
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": null,
+        "fgVar": null,
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {},
+          "fg": {}
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        20,
+        140.25
+      ],
+      "duration": 165,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "moi-ve-5-mau-ao-he",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.05,
+        0.05,
+        0.05
+      ],
+      "afterLums": [
+        0.041,
+        0.041,
+        0.041
+      ],
+      "delta": -0.009,
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.05 → sau 0.041, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=paper fg=ink, inject=css+theme",
+      "roles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 4
+          },
+          "fg": {
+            "ink": 4
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        20,
+        60
+      ],
+      "duration": null,
+      "timesSource": "fallback 3/20/60s",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "nha-toi-ban-dau-dau-phong",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.724,
+        0.619,
+        0.363
+      ],
+      "afterLums": [
+        0.2,
+        0.272,
+        0.426
+      ],
+      "delta": -0.269,
+      "reason": "Style tối đi đúng hướng: trước 0.569 → sau 0.299, delta -0.269, 2/3 mốc đổi ≥0.10 (-0.524 / -0.347 / +0.063)",
+      "roles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2
+          },
+          "fg": {
+            "ink": 10
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        15.6,
+        13.52
+      ],
+      "duration": 15.9,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "nha-toi-ban-dua-luoi-hoang",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.326,
+        0.822,
+        0.5
+      ],
+      "afterLums": [
+        0.165,
+        0.263,
+        0.405
+      ],
+      "delta": -0.272,
+      "reason": "Style tối đi đúng hướng: trước 0.549 → sau 0.278, delta -0.272, 2/3 mốc đổi ≥0.10 (-0.161 / -0.559 / -0.095)",
+      "roles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2
+          },
+          "fg": {
+            "ink": 9
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        16.7,
+        14.45
+      ],
+      "duration": 17,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "nha-toi-ban-kho-muc-duc",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.11,
+        0.9,
+        0.536
+      ],
+      "afterLums": [
+        0.11,
+        0.27,
+        0.409
+      ],
+      "delta": -0.252,
+      "reason": "Style tối đi đúng hướng: trước 0.515 → sau 0.263, delta -0.252, 2/3 mốc đổi ≥0.10 (+0 / -0.63 / -0.127)",
+      "roles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2
+          },
+          "fg": {
+            "ink": 10
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        11.8,
+        10.29
+      ],
+      "duration": 12.1,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "nha-toi-ban-mat-ong-rung",
+      "styleId": "midnight-launch",
+      "verdict": "NO-EFFECT",
+      "beforeLums": [
+        0.245,
+        0.859,
+        0.509
+      ],
+      "afterLums": [
+        0.205,
+        0.393,
+        0.488
+      ],
+      "delta": -0.176,
+      "reason": "đổi quá ít: trước 0.538 → sau 0.362, delta -0.176, 1/3 mốc đổi ≥0.10 (-0.04 / -0.466 / -0.021)",
+      "roles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 3
+          },
+          "fg": {
+            "ink": 17
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        14.4,
+        12.5
+      ],
+      "duration": 14.7,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "UNSUPPORTED",
+      "unsupportedReason": "scene-media-phu-toan-khung",
+      "unsupportedNote": "<video id=clip> + farm.css object-fit:cover. mean Δ -0.176; mốc 2 đổi -0.466 là nội dung cảnh."
+    },
+    {
+      "kit": "option-compare-editors-9x16",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.102,
+        0.153,
+        0.129
+      ],
+      "afterLums": [
+        0.087,
+        0.145,
+        0.115
+      ],
+      "delta": -0.012,
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.128 → sau 0.116, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=paper fg=ink, inject=css+theme",
+      "roles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 3
+          },
+          "fg": {
+            "ink": 5,
+            "paper": 2
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        20,
+        42.65
+      ],
+      "duration": 50.1724,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "so-sanh-suc-manh-giua-gemini",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.939,
+        0.94,
+        0.938
+      ],
+      "afterLums": [
+        0.104,
+        0.105,
+        0.107
+      ],
+      "delta": -0.834,
+      "reason": "Style tối đi đúng hướng: trước 0.939 → sau 0.105, delta -0.834, 3/3 mốc đổi ≥0.10 (-0.835 / -0.835 / -0.831)",
+      "roles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2
+          },
+          "fg": {
+            "ink": 6
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        20,
+        61.2
+      ],
+      "duration": 72,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "tech-brief-wifi7-9x16",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.114,
+        0.112,
+        0.105
+      ],
+      "afterLums": [
+        0.099,
+        0.097,
+        0.088
+      ],
+      "delta": -0.016,
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.11 → sau 0.095, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=paper fg=ink, inject=css+theme",
+      "roles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2
+          },
+          "fg": {
+            "ink": 5
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        20,
+        73.1
+      ],
+      "duration": 86,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "test6-product-promo-9x16",
+      "styleId": "midnight-launch",
+      "verdict": "NO-EFFECT",
+      "beforeLums": [
+        0.468,
+        0.54,
+        0.544
+      ],
+      "afterLums": [
+        0.468,
+        0.54,
+        0.544
+      ],
+      "delta": 0,
+      "reason": "đổi quá ít: trước 0.517 → sau 0.517, delta +0, 0/3 mốc đổi ≥0.10 (+0 / +0 / +0)",
+      "roles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 4
+          },
+          "fg": {
+            "ink": 4
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        17.72,
+        15.32
+      ],
+      "duration": 18.02,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "UNSUPPORTED",
+      "unsupportedReason": "renderer-khong-doc-palette",
+      "unsupportedNote": "CSS của kit chỉ có fonts.css, 0 khai báo và 0 chỗ dùng var(--paper)/var(--ink); màu nằm ở theme.json + renderer. Δ 0.000 ở cả 3 mốc."
+    },
+    {
+      "kit": "video-ban-kho-muc-duc-loi",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.329,
+        0.891,
+        0.37
+      ],
+      "afterLums": [
+        0.126,
+        0.265,
+        0.418
+      ],
+      "delta": -0.26,
+      "reason": "Style tối đi đúng hướng: trước 0.53 → sau 0.27, delta -0.26, 2/3 mốc đổi ≥0.10 (-0.203 / -0.626 / +0.048)",
+      "roles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2
+          },
+          "fg": {
+            "ink": 10
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        15.8,
+        13.69
+      ],
+      "duration": 16.1,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "video-videoagent-kit-9x16",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.112,
+        0.107,
+        0.137
+      ],
+      "afterLums": [
+        0.097,
+        0.091,
+        0.122
+      ],
+      "delta": -0.015,
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.119 → sau 0.103, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=paper fg=ink, inject=css+theme",
+      "roles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2
+          },
+          "fg": {
+            "ink": 5
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        20,
+        68
+      ],
+      "duration": 80,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "vua-xoai-nha-toi-moi-hai",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.326,
+        0.822,
+        0.5
+      ],
+      "afterLums": [
+        0.166,
+        0.263,
+        0.405
+      ],
+      "delta": -0.271,
+      "reason": "Style tối đi đúng hướng: trước 0.549 → sau 0.278, delta -0.271, 2/3 mốc đổi ≥0.10 (-0.16 / -0.559 / -0.095)",
+      "roles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2
+          },
+          "fg": {
+            "ink": 9
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        15.7,
+        13.6
+      ],
+      "duration": 16,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    },
+    {
+      "kit": "xin-gioi-thieu-voi-moi-nguoi-6",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "beforeLums": [
+        0.714,
+        0.909,
+        0.909
+      ],
+      "afterLums": [
+        0.199,
+        0.282,
+        0.282
+      ],
+      "delta": -0.59,
+      "reason": "Style tối đi đúng hướng: trước 0.844 → sau 0.254, delta -0.59, 3/3 mốc đổi ≥0.10 (-0.515 / -0.627 / -0.627)",
+      "roles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2
+          },
+          "fg": {
+            "ink": 10
+          }
+        }
+      },
+      "swapped": false,
+      "bridgeSwapped": false,
+      "times": [
+        3,
+        20,
+        31.88
+      ],
+      "duration": 37.5,
+      "timesSource": "data/timeline.json",
+      "styleDark": true,
+      "stylePaper": "#0a0a0b",
+      "styleInk": "#f2f2f3",
+      "polarityMidpoint": 0.446,
+      "appliedVia": "applyFramejamStyleToProject",
+      "injected": [
+        "css",
+        "theme"
+      ],
+      "classification": "SUPPORTED"
+    }
+  ],
+  "summary": {
+    "total": 52,
+    "byVerdict": {
+      "PASS": 45,
+      "PASS-SWAPPED": 0,
+      "NO-EFFECT": 7,
+      "INVERTED": 0
+    },
+    "byClassification": {
+      "SUPPORTED": 45,
+      "UNSUPPORTED": 7
+    }
+  },
+  "classification": {
+    "note": "41 là số kit trong TYPES; thư mục kits/ có 52 kit có index.html/hyperframes.json nên cổng quét 52. verdict là số đo thô của cổng pixel, classification là kết luận sau khi đọc CSS/scene.",
+    "measured": "2026-11-07T07:27:11.785Z",
+    "supported": 45,
+    "unsupported": 7,
+    "unsupportedReasons": {
+      "scene-media-phu-toan-khung": 4,
+      "renderer-khong-doc-palette": 2,
+      "palette-khai-o-container": 1
+    }
+  },
+  "fullScanCommand": "node tools/kit-style-pixels.mjs --all --style midnight-launch",
+  "fullScanLog": "/tmp/kits-pixels.log",
+  "lastPartialRerun": "2026-11-07T07:27:11Z: --kit kit-website-build-reel --keep (chỉ làm mới 1 entry, 51 entry còn lại từ lần --all)"
+}

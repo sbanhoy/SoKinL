@@ -26,6 +26,7 @@ import { fileURLToPath } from "node:url";
 import { buildViralKitDraft, buildViralKidsStoryDraft as engineKidsDraft, KIT_VIRAL_DNA, getKitViralPromptBlock } from "./viral-kits-engine.mjs";
 import { listAllStudioAndFramejamCatalog, resolvePlaybookById, resolveStyleById } from "./kit-playbooks-styles.mjs";
 import { injectKitStylePalette } from "./kit-style-inject.mjs";
+import { detectPaletteRoles, swapPaletteForInverted } from "./kit-style-roles.mjs";
 
 const FRAMEJAM_LOCAL_URL = process.env.FRAMEJAM_URL || "http://localhost:2400";
 const FRAMEJAM_PUBLIC_URL = process.env.FRAMEJAM_PUBLIC_URL || "https://framejam.kimminso.com";
@@ -1374,6 +1375,100 @@ function collectPaletteAliases(dir) {
   return found;
 }
 
+const ROLE_SKIP_DIRS = new Set(["node_modules", "renders", "snapshots", "out", "history", ".git", "review"]);
+
+function walkRoleFiles(root, exts) {
+  const out = [];
+  const stack = [root];
+  let guard = 0;
+  while (stack.length && guard++ < 400) {
+    const cur = stack.pop();
+    let entries = [];
+    try {
+      entries = fs.readdirSync(cur, { withFileTypes: true });
+    } catch {
+      continue;
+    }
+    for (const e of entries) {
+      if (e.name.startsWith(".") && e.name !== ".well-known") continue;
+      const p = path.join(cur, e.name);
+      if (e.isDirectory()) {
+        if (!ROLE_SKIP_DIRS.has(e.name)) stack.push(p);
+      } else if (e.isFile() && exts.has(path.extname(e.name).toLowerCase())) {
+        out.push(p);
+      }
+    }
+  }
+  return out.sort();
+}
+
+/**
+ * Gom nguồn CSS của project để nhận vai trò màu.
+ *
+ * Ưu tiên ĐÚNG các stylesheet mà `index.html` thật sự nạp (`<link href="...css">`, theo thứ
+ * tự xuất hiện): kit-hiring/learning-path còn rác scaffold (`farm.css`, `theme.css`,
+ * `scenes.css`, `layout.css`) không được link và mang quy ước ngược, quét mọi `*.css` sẽ
+ * kéo phiếu sai -> kit bị lật màu khi áp Style.
+ *
+ * Không tìm được link nào thì fallback như cũ: quét mọi `*.css` + `*.html`
+ * (trừ `framejam-style.css` do bridge tự sinh).
+ */
+export function collectRoleSources(dir) {
+  const root = path.resolve(dir);
+  const all = walkRoleFiles(root, new Set([".css", ".html", ".htm"])).filter(
+    (f) => path.basename(f) !== "framejam-style.css",
+  );
+  const read = (f) => {
+    try {
+      return fs.readFileSync(f, "utf8");
+    } catch {
+      return null;
+    }
+  };
+
+  // index.html đầu tiên (thứ tự tên tệp) có thẻ <html>.
+  let htmlFile = null;
+  let htmlText = "";
+  for (const f of all) {
+    if (!/\.html?$/i.test(f)) continue;
+    const t = read(f);
+    if (t && /<html[\s>]/i.test(t)) {
+      htmlFile = f;
+      htmlText = t;
+      break;
+    }
+  }
+
+  // Stylesheet được link, đúng thứ tự xuất hiện; bỏ link ngoài (scheme) và file không tồn tại.
+  const linked = [];
+  if (htmlText) {
+    for (const m of htmlText.matchAll(/<link\b[^>]*href\s*=\s*["']([^"']+)["'][^>]*>/gi)) {
+      const href = m[1].trim();
+      if (!href || href.startsWith("#") || /^[a-z][a-z0-9+.-]*:/i.test(href)) continue;
+      const clean = href.split(/[?#]/)[0];
+      if (!clean || !/\.css$/i.test(clean) || path.basename(clean) === "framejam-style.css") continue;
+      const cands = [path.resolve(root, clean), path.resolve(path.dirname(htmlFile), clean)];
+      const hit = cands.find((p) => {
+        try {
+          return fs.statSync(p).isFile();
+        } catch {
+          return false;
+        }
+      });
+      if (hit && !linked.includes(hit)) linked.push(hit);
+    }
+  }
+
+  const chosen = linked.length ? linked : all;
+  const out = [];
+  for (const f of chosen) {
+    const text = read(f);
+    if (text === null) continue;
+    out.push({ file: path.relative(root, f), text });
+  }
+  return out;
+}
+
 /** Áp dụng bảng màu (`palette`) và nhịp (`pacing`) từ một Style/Playbook của FrameJam vào project Studio. */
 export function applyFramejamStyleToProject(projectDir, styleOrOpts) {
   const dir = path.resolve(projectDir);
@@ -1398,24 +1493,38 @@ export function applyFramejamStyleToProject(projectDir, styleOrOpts) {
     return [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16)).join(" ");
   };
 
+  // Nhận vai trò màu của kit TRƯỚC khi ghi framejam-style.css: kit dùng quy ước ngược
+  // (`background: var(--ink)` + `color: var(--paper)`) phải nhận palette hoán đổi, nếu không
+  // nền thành sáng và chữ sáng -> không đọc được.
+  const roles = detectPaletteRoles(collectRoleSources(dir));
+  const swappedPal = swapPaletteForInverted({ paper, ink, accent }, roles);
+  const rolePaper = swappedPal.paper; // giá trị phát cho `--paper` theo quy ước của kit
+  const roleInk = swappedPal.ink; // giá trị phát cho `--ink` theo quy ước của kit
+  const bgVar = roles.bgVar === "ink" ? "--ink" : "--paper"; // biến đang giữ vai trò NỀN
+  const fgVar = bgVar === "--ink" ? "--paper" : "--ink"; // biến đang giữ vai trò CHỮ
+  const roleVar = (role) =>
+    role === "paper" ? `var(${bgVar})` : role === "ink" ? `var(${fgVar})` : `var(--${role})`;
+
   const paletteAliases = [...collectPaletteAliases(dir).entries()];
 
   const cssOverride = [
     `/* [GEMINI-V5] FrameJam style override: ${picked.name} (${picked.id}) */`,
-    `/* --paper / --ink / --accent là 3 biến gốc; --*-rgb dùng cho rgb(var(--x-rgb) / alpha) trong Kit CSS */`,    `:root {`,
-    `  --paper: ${paper};`,
-    `  --bg: ${paper};`,
-    `  --paper-rgb: ${rgbChannels(paper)};`,
-    `  --ink: ${ink};`,
-    `  --text: ${ink};`,
-    `  --ink-rgb: ${rgbChannels(ink)};`,
+    `/* --paper / --ink / --accent là 3 biến gốc; --*-rgb dùng cho rgb(var(--x-rgb) / alpha) trong Kit CSS */`,
+    `/* vai trò màu: bg=${roles.bgVar || "?"} fg=${roles.fgVar || "?"} inverted=${roles.inverted ? "yes" : "no"} swapped=${swappedPal.swapped ? "yes" : "no"} */`,
+    `:root {`,
+    `  --paper: ${rolePaper};`,
+    `  --bg: var(${bgVar});`,
+    `  --paper-rgb: ${rgbChannels(rolePaper)};`,
+    `  --ink: ${roleInk};`,
+    `  --text: var(${fgVar});`,
+    `  --ink-rgb: ${rgbChannels(roleInk)};`,
     `  --accent: ${accent};`,
     `  --accent-rgb: ${rgbChannels(accent)};`,
-    // v12.2: nền card/khối sáng — suy ra từ paper+ink nên Style tối cũng tối theo, không còn khối trắng
-    `  --surface: color-mix(in srgb, var(--paper) 92%, var(--ink));`,
-    `  --surface-2: color-mix(in srgb, var(--paper) 84%, var(--ink));`,
+    // v12.2: nền card/khối sáng — suy từ biến đang làm NỀN của kit (không phải luôn --paper)
+    `  --surface: color-mix(in srgb, var(${bgVar}) 92%, var(${fgVar}));`,
+    `  --surface-2: color-mix(in srgb, var(${bgVar}) 84%, var(${fgVar}));`,
     `  --card: var(--surface);`,
-    ...paletteAliases.map(([name, role]) => `  ${name}: var(--${role});`),
+    ...paletteAliases.map(([name, role]) => `  ${name}: ${roleVar(role)};`),
     `}`,
   ].join("\n") + "\n";
 
@@ -1442,11 +1551,28 @@ export function applyFramejamStyleToProject(projectDir, styleOrOpts) {
   // không ném lỗi để 35 kit đang chạy được không bị ảnh hưởng.
   let styleInjection = { ok: true, applied: ["none"], notes: [] };
   try {
-    styleInjection = injectKitStylePalette(dir, picked.id, kitId, { palette: { paper, ink, accent } });
+    styleInjection = injectKitStylePalette(dir, picked.id, kitId, {
+      palette: { paper: rolePaper, ink: roleInk, accent },
+      roles,
+      rolesSwapped: true,
+    });
   } catch (err) {
     styleInjection = { ok: false, applied: ["none"], notes: [`inject lỗi: ${err.message}`] };
   }
-  return { ok: true, style: picked, playbook: pickedPlaybook || null, injectedCss: "framejam-style.css", styleInjection };
+  return {
+    ok: true,
+    style: picked,
+    playbook: pickedPlaybook || null,
+    injectedCss: "framejam-style.css",
+    styleRoles: {
+      bgVar: roles.bgVar,
+      fgVar: roles.fgVar,
+      inverted: roles.inverted,
+      swapped: swappedPal.swapped,
+      votes: roles.votes,
+    },
+    styleInjection,
+  };
 }
 
 

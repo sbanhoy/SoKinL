@@ -529,5 +529,209 @@ class TestBrokenBaselineOnRealRepo(unittest.TestCase):
             self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
 
 
+class TestChangedPaths(unittest.TestCase):
+    """So cây file bằng SHA-256, không cần chạy cc-task."""
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.base = Path(self._tmp.name)
+        self.left = self.base / "left"
+        self.right = self.base / "right"
+        _write(self.left / "a.txt", "same\n")
+        _write(self.right / "a.txt", "same\n")
+        _write(self.left / "sub/b.txt", "same\n")
+        _write(self.right / "sub/b.txt", "same\n")
+
+    def test_identical_trees_have_no_changes(self):
+        self.assertEqual(
+            adapter_code._changed_paths(self.left, self.right, skip=()), []
+        )
+
+    def test_modified_file_is_reported(self):
+        _write(self.left / "sub/b.txt", "changed\n")
+        self.assertEqual(
+            adapter_code._changed_paths(self.left, self.right, skip=()),
+            ["sub/b.txt"],
+        )
+
+    def test_added_file_is_reported(self):
+        _write(self.left / "new/c.txt", "new\n")
+        self.assertEqual(
+            adapter_code._changed_paths(self.left, self.right, skip=()),
+            ["new/c.txt"],
+        )
+
+    def test_skipped_directories_are_ignored(self):
+        _write(self.left / ".agents/runs/x/RESULT.md", "left\n")
+        _write(self.right / ".agents/runs/y/RESULT.md", "right\n")
+        _write(self.left / "pkg/__pycache__/m.pyc", "a")
+        self.assertEqual(
+            adapter_code._changed_paths(
+                self.left, self.right, skip=(".agents/runs", "__pycache__")
+            ),
+            [],
+        )
+
+    def test_sha256_reads_the_file_bytes(self):
+        path = self.base / "one.txt"
+        _write(path, "abc")
+        self.assertEqual(
+            adapter_code._sha256(path),
+            "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        )
+
+
+class TestScore(unittest.TestCase):
+    """Chấm điểm rollout với workspace + qc + baseline giả lập trong tmp."""
+
+    task_id = "sync-input"
+    run_id = "run-1"
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        base = Path(self._tmp.name)
+        self.root = base / "harness"
+        self.work = base / "work"
+        self.repo = base / "repo"
+        self.repo.mkdir()
+        self.run_dir = self.root / "executions" / self.run_id
+        self.run_dir.mkdir(parents=True)
+        self.workspace = adapter_code.workspace_path(
+            self.task_id, self.run_id, work_root=self.work
+        )
+        self.workspace.mkdir(parents=True)
+        _write(self.workspace / "keep.txt", "same\n")
+        self.pristine = base / "pristine"
+        _write(self.pristine / "keep.txt", "same\n")
+
+    def make_adapter(self):
+        return adapter_code.CodeAdapter(
+            self.root,
+            repo_root=self.repo,
+            work_root=self.work,
+            git_ref="HEAD^",
+        )
+
+    def score_with(self, *, qc_results, baseline_checks, prepare=None):
+        adapter = self.make_adapter()
+        prepare = self.pristine if prepare is None else prepare
+        with mock.patch.object(
+            adapter_code, "_run_qc", side_effect=list(qc_results)
+        ), mock.patch.object(
+            adapter_code, "prepare_workspace", return_value=prepare
+        ), mock.patch.object(
+            adapter_code.CodeAdapter,
+            "_baseline_checks",
+            return_value=list(baseline_checks),
+        ):
+            return adapter.score(self.run_dir, self.task_id)
+
+    def test_missing_workspace_scores_none(self):
+        adapter = self.make_adapter()
+        missing = self.root / "executions" / "nope"
+        self.assertIsNone(adapter.score(missing, self.task_id))
+
+    def test_unknown_task_scores_none(self):
+        adapter = self.make_adapter()
+        self.assertIsNone(adapter.score(self.run_dir, "khong-co"))
+
+    def test_all_four_signals_pass_score_ten(self):
+        got = self.score_with(
+            qc_results=[(True, 1.0)],
+            baseline_checks=[{"cmd": "qc", "ok": True, "sec": 1.0}],
+        )
+
+        self.assertEqual(got["n_criteria"], 10)
+        self.assertEqual(got["n_passed"], 10)
+        self.assertTrue(got["all_pass"])
+        self.assertEqual(got["score"], 10.0)
+        self.assertEqual(
+            got["signals"],
+            {
+                "tests_pass": True,
+                "no_regression": True,
+                "time_ratio": 1.0,
+                "lint_clean": True,
+            },
+        )
+        self.assertEqual(
+            got["checks"],
+            [
+                {
+                    "cmd": adapter_code.TASKS[self.task_id].qc[0],
+                    "ok": True,
+                    "sec": 1.0,
+                }
+            ],
+        )
+        self.assertEqual(got["changed_paths"], [])
+
+    def test_only_tests_pass_score_five(self):
+        # Đổi một file ngoài write_scope -> lint_clean False.
+        _write(self.workspace / "README.md", "extra\n")
+        got = self.score_with(
+            qc_results=[(True, 2.0)],
+            baseline_checks=[
+                {"cmd": "a", "ok": True, "sec": 0.5},
+                {"cmd": "b", "ok": True, "sec": 0.5},
+            ],
+        )
+
+        self.assertEqual(got["n_criteria"], 10)
+        self.assertEqual(got["n_passed"], 5)
+        self.assertFalse(got["all_pass"])
+        self.assertEqual(got["score"], 5.0)
+        self.assertEqual(
+            got["signals"],
+            {
+                "tests_pass": True,
+                "no_regression": False,
+                "time_ratio": 2.0,
+                "lint_clean": False,
+            },
+        )
+        self.assertIn("README.md", got["changed_paths"])
+
+    def test_baseline_error_degrades_instead_of_returning_none(self):
+        adapter = self.make_adapter()
+        with mock.patch.object(
+            adapter_code, "_run_qc", return_value=(True, 1.0)
+        ), mock.patch.object(
+            adapter_code, "prepare_workspace", return_value=self.pristine
+        ), mock.patch.object(
+            adapter_code.CodeAdapter,
+            "_baseline_checks",
+            side_effect=adapter_code.PrepareError("không checkout được"),
+        ):
+            got = adapter.score(self.run_dir, self.task_id)
+
+        self.assertIsNotNone(got)
+        self.assertEqual(got["baseline_checks"], [])
+        self.assertIn("không checkout được", got["baseline_error"])
+        self.assertTrue(got["signals"]["no_regression"])
+        self.assertTrue(got["time_ratio_fallback"])
+
+    def test_lint_copy_error_is_not_clean(self):
+        adapter = self.make_adapter()
+        with mock.patch.object(
+            adapter_code, "_run_qc", return_value=(True, 1.0)
+        ), mock.patch.object(
+            adapter_code,
+            "prepare_workspace",
+            side_effect=adapter_code.PrepareError("không có git"),
+        ), mock.patch.object(
+            adapter_code.CodeAdapter,
+            "_baseline_checks",
+            return_value=[{"cmd": "qc", "ok": True, "sec": 1.0}],
+        ):
+            got = adapter.score(self.run_dir, self.task_id)
+
+        self.assertIsNotNone(got)
+        self.assertFalse(got["signals"]["lint_clean"])
+        self.assertIn("không có git", got["lint_error"])
+
+
 if __name__ == "__main__":
     unittest.main()

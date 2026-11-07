@@ -26,6 +26,7 @@ import signal
 import subprocess
 import tempfile
 import threading
+import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable, Mapping
@@ -34,6 +35,8 @@ from harness2.core import tree as harness_tree
 from harness2.core.spec import BenchPrompts, BenchSpec, ChannelSpec
 from harness2.substrate.opencode import OpencodeSubstrate
 
+from tools.harness2 import verify_code
+
 __all__ = [
     "CodeAdapter",
     "PrepareError",
@@ -41,6 +44,7 @@ __all__ = [
     "TASK_IDS",
     "DEFAULT_REPO_ROOT",
     "DEFAULT_WORK_ROOT",
+    "BASELINE_FALLBACK_RATIO",
     "prepare_workspace",
 ]
 
@@ -74,6 +78,15 @@ QC_BUDGET = 180
 
 #: Thời gian tối đa chờ dọn pipe sau khi đã SIGKILL process group.
 KILL_WAIT = 5
+
+#: Mốc dùng làm baseline so sánh: "HEAD" là bản đã sửa của task.
+BASELINE_REF = "HEAD"
+
+#: Tỉ lệ thời gian thay thế khi baseline không có giây hợp lệ nhưng probe có.
+BASELINE_FALLBACK_RATIO = 2.0
+
+#: Bỏ qua khi so workspace rollout với bản sạch (thư mục runtime + rác build).
+COMPARE_SKIP = tuple(dict.fromkeys((*RUNTIME_DIRS, ".git", "__pycache__")))
 
 #: Thư mục bản sao dùng cho `task_files()`; chỉ đọc, không thuộc rollout nào.
 BASE_WORKSPACE = "__base__"
@@ -369,6 +382,130 @@ def _run_cc_task(task_md: Path, workspace: Path, *, timeout: float) -> subproces
     return subprocess.CompletedProcess(cmd, proc.returncode, out, err)
 
 
+def _sha256(path: Path) -> str:
+    """SHA-256 của một file, đọc theo khối để không nạp cả file lớn."""
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as handle:
+        for chunk in iter(lambda: handle.read(65536), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _skipped(rel: str, skip: tuple[str, ...]) -> bool:
+    """``rel`` (dạng posix) khớp một mục bị bỏ qua, hoặc nằm dưới một mục đó."""
+    parts = rel.split("/")
+    for item in skip:
+        entry = item.strip("/")
+        if not entry:
+            continue
+        if rel == entry or rel.startswith(entry + "/"):
+            return True
+        if entry in parts:
+            return True
+    return False
+
+
+def _files_under(root: Path, skip: tuple[str, ...]) -> dict[str, Path]:
+    """Map đường dẫn tương đối (posix) -> file, bỏ qua mọi mục trong ``skip``."""
+    found: dict[str, Path] = {}
+    base = Path(root)
+    if not base.is_dir():
+        return found
+    for path in base.rglob("*"):
+        if not path.is_file():
+            continue
+        rel = path.relative_to(base).as_posix()
+        if _skipped(rel, skip):
+            continue
+        found[rel] = path
+    return found
+
+
+def _changed_paths(
+    workspace: Path, pristine: Path, *, skip: tuple[str, ...]
+) -> list[str]:
+    """Đường dẫn (posix, đã sắp xếp) khác nhau giữa workspace rollout và bản sạch.
+
+    File chỉ có ở một bên cũng tính là đổi; so nội dung bằng SHA-256.
+    """
+    left = _files_under(workspace, skip)
+    right = _files_under(pristine, skip)
+    changed: list[str] = []
+    for rel in sorted(set(left) | set(right)):
+        here, there = left.get(rel), right.get(rel)
+        if here is None or there is None:
+            changed.append(rel)
+            continue
+        try:
+            if _sha256(here) != _sha256(there):
+                changed.append(rel)
+        except OSError:
+            changed.append(rel)
+    return changed
+
+
+def _in_scope(rel: str, scope: tuple[str, ...]) -> bool:
+    """``rel`` khớp tiền tố (sau khi bỏ ``/`` thừa) của một mục trong write_scope."""
+    for item in scope:
+        prefix = item.strip().strip("/")
+        if not prefix:
+            continue
+        if rel == prefix or rel.startswith(prefix + "/"):
+            return True
+    return False
+
+
+def _run_qc(
+    cmd: str, workspace: Path, *, timeout: float | None = None
+) -> tuple[bool, float]:
+    """Chạy một lệnh qc trong ``workspace``; trả ``(ok, sec)``, không raise.
+
+    Timeout/OSError đều tính là lệnh fail nhưng vẫn ghi thời gian thật.
+    ``start_new_session=True`` + killpg để timeout không bỏ lại process con.
+    """
+    limit = QC_BUDGET if timeout is None else float(timeout)
+    started = time.monotonic()
+    try:
+        proc = subprocess.Popen(
+            ["bash", "-c", cmd],
+            cwd=str(workspace),
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            start_new_session=True,
+        )
+    except OSError:
+        return False, time.monotonic() - started
+    try:
+        proc.communicate(timeout=limit)
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):
+            proc.kill()
+        try:
+            proc.communicate(timeout=KILL_WAIT)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+            try:
+                proc.communicate(timeout=KILL_WAIT)
+            except subprocess.TimeoutExpired:
+                pass
+        return False, time.monotonic() - started
+    except OSError:
+        return False, time.monotonic() - started
+    return proc.returncode == 0, time.monotonic() - started
+
+
+def _run_checks(commands: Iterable[str], workspace: Path) -> list[dict]:
+    """Chạy toàn bộ lệnh qc của một spec trong ``workspace``."""
+    checks: list[dict] = []
+    for cmd in commands:
+        ok, sec = _run_qc(cmd, workspace)
+        checks.append({"cmd": cmd, "ok": ok, "sec": sec})
+    return checks
+
+
 BASE_HARNESS = {
     "systemprompt.md": (
         "# Repo harness\n\n"
@@ -588,7 +725,132 @@ class CodeAdapter:
     def deliverable_files(self, run_dir: Path) -> dict[str, str]:
         return {"answer.txt": self.deliverable_text(run_dir)}
 
+    def score(self, run_dir: Path, task_id: str) -> dict | None:
+        """Chấm một rollout: chạy qc trong bản sao rồi so với mốc trên ``HEAD``.
+
+        Trả dict đúng khoá `judge` đọc (``n_passed``, ``n_criteria``,
+        ``all_pass``, ``score``, ``signals``, ``checks``,
+        ``baseline_checks``, ``changed_paths``). Không chấm được (thiếu
+        workspace, sai task, lỗi dựng bản sao) thì trả ``None``: judge coi là
+        fail chứ không phải 0 điểm.
+        """
+        try:
+            spec = _spec(task_id)
+            run_id = Path(run_dir).name
+            workspace = workspace_path(task_id, run_id, work_root=self.work_root)
+        except (OSError, ValueError):
+            return None
+        if not workspace.is_dir():
+            return None
+
+        # So lint TRƯỚC khi chạy qc: qc của task có thể tự ghi file trong workspace.
+        lint_error = ""
+        changed: list[str] = []
+        lint_clean = False
+        try:
+            pristine = prepare_workspace(
+                spec.task_id,
+                repo_root=self.repo_root,
+                work_root=self.root / "lint-work",
+                git_ref=spec.git_ref,
+                run_id=f"{run_id}-lint",
+            )
+            changed = _changed_paths(workspace, pristine, skip=COMPARE_SKIP)
+            lint_clean = all(_in_scope(rel, spec.write_scope) for rel in changed)
+        except (OSError, ValueError, PrepareError) as exc:
+            lint_error = f"{type(exc).__name__}: {exc}"
+
+        checks = _run_checks(spec.qc, workspace)
+
+        baseline_error = ""
+        try:
+            baseline = self._baseline_checks(spec)
+        except (OSError, ValueError, PrepareError) as exc:
+            baseline = []
+            baseline_error = f"{type(exc).__name__}: {exc}"
+
+        probe_passed = sum(1 for check in checks if check["ok"])
+        base_passed = sum(1 for check in baseline if check.get("ok"))
+        probe_sec = sum(float(check["sec"]) for check in checks)
+        base_sec = sum(float(check["sec"]) for check in baseline)
+
+        time_ratio_fallback = False
+        if base_sec > 0:
+            time_ratio = probe_sec / base_sec
+        elif probe_sec <= 0:
+            time_ratio = 1.0
+        else:
+            time_ratio = BASELINE_FALLBACK_RATIO
+            time_ratio_fallback = True
+
+        signals = {
+            "tests_pass": all(check["ok"] for check in checks),
+            "no_regression": probe_passed >= base_passed,
+            "time_ratio": time_ratio,
+            "lint_clean": lint_clean,
+        }
+        try:
+            raw = verify_code.score(signals)
+        except (KeyError, TypeError, ValueError):
+            return None
+
+        result: dict = {
+            "n_passed": int(round(raw)),
+            "n_criteria": 10,
+            "all_pass": raw >= 10.0,
+            "score": raw,
+            "signals": signals,
+            "checks": checks,
+            "baseline_checks": baseline,
+            "changed_paths": changed,
+        }
+        if baseline_error:
+            result["baseline_error"] = baseline_error
+        if lint_error:
+            result["lint_error"] = lint_error
+        if time_ratio_fallback:
+            result["time_ratio_fallback"] = True
+        return result
+
     # -- nội bộ -------------------------------------------------------------
+    def _baseline_checks(self, spec: TaskSpec) -> list[dict]:
+        """Chạy qc trên bản sao sạch ở ``HEAD``; cache JSON để không chạy lại."""
+        cache = self.root / "baseline" / f"{spec.task_id}.json"
+        if cache.is_file():
+            try:
+                payload = json.loads(cache.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                payload = None
+            if (
+                isinstance(payload, dict)
+                and payload.get("git_ref") == BASELINE_REF
+                and isinstance(payload.get("checks"), list)
+            ):
+                return payload["checks"]
+
+        workspace = prepare_workspace(
+            spec.task_id,
+            repo_root=self.repo_root,
+            work_root=self.root / "baseline-work",
+            git_ref=BASELINE_REF,
+            run_id="__baseline__",
+        )
+        checks = _run_checks(spec.qc, workspace)
+        payload = {
+            "checks": checks,
+            "git_ref": BASELINE_REF,
+            "created": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        }
+        try:
+            cache.parent.mkdir(parents=True, exist_ok=True)
+            cache.write_text(
+                json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+                encoding="utf-8",
+            )
+        except OSError:
+            pass
+        return checks
+
     def _compose_task(self, spec: TaskSpec, harness_dir: Path | None) -> str:
         surface = self.substrate.surface()
         source = Path(harness_dir) if harness_dir is not None else self.base_harness()

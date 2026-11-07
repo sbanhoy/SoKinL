@@ -123,34 +123,134 @@ class _FakeProposer:
 
 def _fake_run_domain(domain, tasks, k, **kwargs):
     """Giả ``run_domain``: cộng 0.5 rollout + 0.1 proposer mỗi task, không chạm đĩa."""
-    kwargs["adapter"].cost_usd += 0.5
-    kwargs["prop"]._calls.append(Reply(label="x", text="", ok=True, cost_usd=0.1))
-    return {"tasks": [{"status": "ok"}], "done": 1, "failed": 0}
+    rows = []
+    for task in tasks:
+        kwargs["adapter"].cost_usd += 0.5
+        kwargs["prop"]._calls.append(Reply(label="x", text="", ok=True, cost_usd=0.1))
+        rows.append({"task": task, "status": "ok"})
+    return {"tasks": rows, "done": len(rows), "failed": 0}
 
 
 class TestRunCountsProposerCost(unittest.TestCase):
-    """Trần ``--max-usd`` và JSON tổng kết tính cả tiền proposer."""
+    """JSON tổng kết tính cả tiền proposer và gắn ``cost_usd_after`` mỗi dòng."""
 
-    def test_budget_and_summary_include_proposer(self):
+    def test_summary_includes_proposer(self):
         buffer = io.StringIO()
         with tempfile.TemporaryDirectory() as tmp:
             with (
                 mock.patch.object(run, "CodeAdapter", _FakeAdapter),
                 mock.patch.object(run, "LLMProposer", _FakeProposer),
-                mock.patch("harness2.core.schedule.run_domain", _fake_run_domain),
+                mock.patch.object(run, "run_domain", _fake_run_domain),
                 contextlib.redirect_stdout(buffer),
             ):
-                code = run.main(["--max-usd", "0.8", "--out", tmp])
+                code = run.main(["--out", tmp])
         self.assertEqual(code, 0)
         payload = json.loads(buffer.getvalue())
-        self.assertEqual(payload["rollout_cost_usd"], 1.0)
-        self.assertEqual(payload["proposer_cost_usd"], 0.2)
-        self.assertEqual(payload["cost_usd"], 1.2)
-        self.assertEqual(len(payload["tasks"]), 2)
-        self.assertIs(payload["aborted"], True)
+        self.assertEqual(payload["rollout_cost_usd"], 1.5)
+        self.assertEqual(payload["proposer_cost_usd"], 0.3)
+        self.assertEqual(payload["cost_usd"], 1.8)
+        self.assertEqual(len(payload["tasks"]), 3)
+        self.assertIs(payload["aborted"], False)
         self.assertEqual(
-            [row["cost_usd_after"] for row in payload["tasks"]], [0.6, 1.2]
+            [row["cost_usd_after"] for row in payload["tasks"]], [1.8, 1.8, 1.8]
         )
+
+
+class TestCostGuard(unittest.TestCase):
+    """``CostGuard`` chuyển thuộc tính sang adapter và chặn ``execute`` khi vượt trần."""
+
+    def _adapter(self, cost: float) -> mock.Mock:
+        adapter = mock.Mock()
+        adapter.cost_usd = cost
+        adapter.execute = mock.Mock(return_value="run-dir")
+        return adapter
+
+    def test_execute_below_budget_calls_adapter(self):
+        adapter = self._adapter(0.2)
+        prop = mock.Mock(_calls=[])
+        guard = run.CostGuard(adapter, prop, 1.0)
+        self.assertEqual(guard.execute("t", None, "rid"), "run-dir")
+        adapter.execute.assert_called_once_with("t", None, "rid")
+
+    def test_execute_over_budget_raises_system_exit(self):
+        adapter = self._adapter(0.9)
+        prop = mock.Mock(_calls=[Reply(label="x", text="", ok=True, cost_usd=0.2)])
+        guard = run.CostGuard(adapter, prop, 1.0)
+        with self.assertRaises(SystemExit) as caught:
+            guard.execute("t", None, "rid")
+        self.assertIn("h2-abort", str(caught.exception))
+        adapter.execute.assert_not_called()
+
+    def test_forwards_attributes_to_adapter(self):
+        adapter = mock.Mock()
+        adapter.tasks.return_value = ["sync-input"]
+        adapter.cost_usd = 0.0
+        guard = run.CostGuard(adapter, mock.Mock(_calls=[]), 1.0)
+        self.assertEqual(guard.tasks(), ["sync-input"])
+        self.assertEqual(guard.cost_usd, 0.0)
+
+
+class TestSingleDomainCall(unittest.TestCase):
+    """Ghim lỗi: ``run_domain`` phải được gọi đúng MỘT lần cho cả danh sách task."""
+
+    def _run(self, argv: list[str]) -> tuple[int, dict, list]:
+        calls: list[tuple[str, list[str], int]] = []
+
+        def fake(domain, tasks, k, **kwargs):
+            calls.append((domain, list(tasks), k))
+            rows = [{"task": task, "status": "ok"} for task in tasks]
+            return {"tasks": rows, "done": len(rows), "failed": 0}
+
+        buffer = io.StringIO()
+        with tempfile.TemporaryDirectory() as tmp:
+            with (
+                mock.patch.object(run, "CodeAdapter", _FakeAdapter),
+                mock.patch.object(run, "LLMProposer", _FakeProposer),
+                mock.patch.object(run, "run_domain", fake),
+                contextlib.redirect_stdout(buffer),
+            ):
+                code = run.main([*argv, "--out", tmp])
+        return code, json.loads(buffer.getvalue()), calls
+
+    def test_one_call_for_whole_list(self):
+        code, payload, calls = self._run([])
+        self.assertEqual(code, 0)
+        self.assertIs(payload["aborted"], False)
+        self.assertEqual(len(payload["tasks"]), 3)
+        self.assertEqual(len(calls), 1)
+        self.assertGreaterEqual(len(calls[0][1]), 2)
+        self.assertEqual(calls[0][1], ["sync-input", "evolve-record", "kit-gate"])
+
+    def test_subset_keeps_adapter_order(self):
+        code, payload, calls = self._run(["--tasks", "kit-gate,sync-input"])
+        self.assertEqual(code, 0)
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(calls[0][1], ["sync-input", "kit-gate"])
+        self.assertEqual(len(payload["tasks"]), 2)
+
+
+class TestAborted(unittest.TestCase):
+    """``SystemExit`` từ ``run_domain``/``CostGuard`` -> ``aborted`` true, exit 0."""
+
+    def test_system_exit_marks_aborted(self):
+        def boom(domain, tasks, k, **kwargs):
+            raise SystemExit("h2-abort: vượt trần")
+
+        buffer = io.StringIO()
+        with tempfile.TemporaryDirectory() as tmp:
+            with (
+                mock.patch.object(run, "CodeAdapter", _FakeAdapter),
+                mock.patch.object(run, "LLMProposer", _FakeProposer),
+                mock.patch.object(run, "run_domain", boom),
+                contextlib.redirect_stdout(buffer),
+                contextlib.redirect_stderr(io.StringIO()),
+            ):
+                code = run.main(["--out", tmp])
+        self.assertEqual(code, 0)
+        payload = json.loads(buffer.getvalue())
+        self.assertIs(payload["aborted"], True)
+        self.assertEqual(payload["tasks"], [])
+        self.assertEqual(payload["execution_count"], 0)
 
 
 if __name__ == "__main__":

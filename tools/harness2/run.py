@@ -1,8 +1,13 @@
 """Runner một lệnh cho Harness^2 (Task 4).
 
-Chạy một vòng ``run_domain`` cho từng task của adapter rồi in một JSON tổng kết
-ra stdout. Có trần chi phí (``--max-usd``) và chế độ ``--dry`` chỉ in kế hoạch:
-không dựng ``run_domain``, không dựng proposer, không ghi gì ra đĩa.
+Chạy **một** vòng ``run_domain`` cho cả danh sách task đã chọn rồi in một JSON
+tổng kết ra stdout. Trần chi phí (``--max-usd``) được giữ bằng ``CostGuard``
+chặn ngay trước mỗi lần ``execute``; chế độ ``--dry`` chỉ in kế hoạch: không
+dựng ``run_domain``, không dựng proposer, không ghi gì ra đĩa.
+
+Gọi ``run_domain`` một lần cho cả danh sách là điều kiện đúng: ``run_domain``
+mở đầu mỗi task bằng ``lib.retain(task_ids[: i - 1])``, nên gọi nó với danh sách
+một phần tử sẽ ``retain([])`` và xoá sạch library trước mỗi task.
 """
 
 from __future__ import annotations
@@ -13,6 +18,7 @@ import json
 import sys
 import time
 from pathlib import Path
+from typing import Any, Sequence
 
 from tools.harness2.adapter_code import TASK_IDS, CodeAdapter
 from tools.harness2.proposer_llm import LLMProposer
@@ -22,7 +28,9 @@ __all__ = [
     "DEFAULT_K",
     "DEFAULT_MAX_USD",
     "DEFAULT_SEED",
+    "CostGuard",
     "proposer_cost",
+    "run_domain",
     "main",
 ]
 
@@ -55,6 +63,53 @@ def proposer_cost(prop: object) -> float:
             continue
         total += float(value)
     return round(total, 4)
+
+
+class CostGuard:
+    """Bọc adapter, chặn ``execute`` khi tổng tiền đã vượt trần.
+
+    Mọi thuộc tính khác chuyển nguyên sang adapter thật qua ``__getattr__``;
+    ``cost_usd`` là property đọc/ghi thẳng vào adapter. Khi tổng
+    (``adapter.cost_usd + proposer_cost(prop)``) vượt ``max_usd``,
+    ``execute`` ném ``SystemExit``; ``run_domain`` chỉ bắt ``Exception`` nên
+    tín hiệu này thoát ra ngoài cho ``main`` in JSON tổng kết.
+    """
+
+    def __init__(self, adapter: Any, prop: Any, max_usd: float) -> None:
+        self._adapter = adapter
+        self._prop = prop
+        self._max_usd = float(max_usd)
+
+    @property
+    def cost_usd(self) -> float:
+        return self._adapter.cost_usd
+
+    @cost_usd.setter
+    def cost_usd(self, value: float) -> None:
+        self._adapter.cost_usd = value
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self._adapter, name)
+
+    def execute(self, *args: Any, **kwargs: Any) -> Any:
+        total = round(self._adapter.cost_usd + proposer_cost(self._prop), 4)
+        if total > self._max_usd:
+            raise SystemExit(
+                f"h2-abort: vượt trần {self._max_usd} USD (đã {total} USD)"
+            )
+        return self._adapter.execute(*args, **kwargs)
+
+
+def run_domain(domain: str, task_ids: Sequence[str], k: int, **kwargs: Any) -> dict:
+    """Lớp mỏng để test patch ``tools.harness2.run.run_domain``.
+
+    Tra upstream lúc gọi (không import ở đầu module) để cả patch
+    ``tools.harness2.run.run_domain`` lẫn ``harness2.core.schedule.run_domain``
+    đều có tác dụng.
+    """
+    from harness2.core.schedule import run_domain as _run_domain
+
+    return _run_domain(domain, task_ids, k, **kwargs)
 
 
 def _modes(mode: str) -> tuple[str, ...]:
@@ -125,53 +180,22 @@ def _plan(args: argparse.Namespace, tasks: list[str]) -> dict:
     }
 
 
-def _run_task(
-    adapter: CodeAdapter,
-    prop: LLMProposer,
-    out_root: Path,
-    task: str,
-    args: argparse.Namespace,
-) -> dict:
-    """Chạy một task; lỗi được ghi thành ``status="exception"`` thay vì ném ra."""
-    from harness2.core.schedule import run_domain
-
-    try:
-        with contextlib.redirect_stdout(sys.stderr):
-            result = run_domain(
-                "repo",
-                [task],
-                args.k,
-                adapter=adapter,
-                prop=prop,
-                runs_root=out_root / "runs",
-                library_root=out_root / "library",
-                modes=_modes(args.mode),
-                seed=args.seed,
-                tag=task,
-            )
-    except Exception as exc:
-        return {
-            "task": task,
-            "status": "exception",
-            "error": f"{type(exc).__name__}: {exc}",
-            "cost_usd_after": round(adapter.cost_usd + proposer_cost(prop), 4),
-            "done": 0,
-            "failed": 0,
-        }
-
-    rows = result.get("tasks") if isinstance(result, dict) else None
-    row = rows[0] if isinstance(rows, list) and rows else {}
-    return {
-        "task": task,
-        "status": str(row.get("status") or "unknown"),
-        "cost_usd_after": round(adapter.cost_usd + proposer_cost(prop), 4),
-        "done": int(result.get("done") or 0),
-        "failed": int(result.get("failed") or 0),
-    }
+def _rows(result: object, adapter: Any, prop: object) -> list[dict]:
+    """Dòng JSON từ ``result["tasks"]`` của upstream, thêm ``cost_usd_after``."""
+    raw = result.get("tasks") if isinstance(result, dict) else None
+    if not isinstance(raw, list):
+        return []
+    total = round(adapter.cost_usd + proposer_cost(prop), 4)
+    rows: list[dict] = []
+    for item in raw:
+        row = dict(item) if isinstance(item, dict) else {"status": str(item)}
+        row["cost_usd_after"] = total
+        rows.append(row)
+    return rows
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Chạy một vòng; trả mã thoát (0 khi xong, kể cả có task lỗi)."""
+    """Chạy một vòng; trả mã thoát (0 khi xong, kể cả khi bị chặn trần)."""
     parser = _parser()
     args = parser.parse_args(argv)
     if args.k < 1:
@@ -179,10 +203,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.max_usd <= 0:
         parser.error(f"--max-usd phải > 0, nhận {args.max_usd}")
 
-    tasks = _split_tasks(args.tasks, list(TASK_IDS), parser)
+    picked = _split_tasks(args.tasks, list(TASK_IDS), parser)
 
     if args.dry:
-        print(json.dumps(_plan(args, tasks), ensure_ascii=False, indent=2))
+        print(json.dumps(_plan(args, picked), ensure_ascii=False, indent=2))
         return 0
 
     out_root = Path(args.out).expanduser() if args.out else _default_out()
@@ -194,17 +218,31 @@ def main(argv: list[str] | None = None) -> int:
         print(f"không dựng được adapter/proposer: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 1
 
-    wanted = set(tasks)
-    rows: list[dict] = []
-    aborted = False
-    for task in adapter.tasks():
-        if task not in wanted:
-            continue
-        if adapter.cost_usd + proposer_cost(prop) >= args.max_usd:
-            aborted = True
-            break
-        rows.append(_run_task(adapter, prop, out_root, task, args))
+    wanted = set(picked)
+    selected = [task for task in adapter.tasks() if task in wanted]
 
+    guard = CostGuard(adapter, prop, args.max_usd)
+    result: object = None
+    aborted = False
+    try:
+        with contextlib.redirect_stdout(sys.stderr):
+            result = run_domain(
+                "repo",
+                selected,
+                args.k,
+                adapter=guard,
+                prop=prop,
+                runs_root=out_root / "runs",
+                library_root=out_root / "library",
+                modes=_modes(args.mode),
+                seed=args.seed,
+            )
+    except SystemExit as exc:
+        aborted = True
+        message = str(exc) or "h2-abort"
+        print(message, file=sys.stderr)
+
+    rows = _rows(result, adapter, prop)
     rollout_usd = round(adapter.cost_usd, 4)
     proposer_usd = round(proposer_cost(prop), 4)
     summary = {

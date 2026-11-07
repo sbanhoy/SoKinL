@@ -17,7 +17,14 @@ from pathlib import Path
 from tools.harness2.adapter_code import TASK_IDS, CodeAdapter
 from tools.harness2.proposer_llm import LLMProposer
 
-__all__ = ["MODES", "DEFAULT_K", "DEFAULT_MAX_USD", "DEFAULT_SEED", "main"]
+__all__ = [
+    "MODES",
+    "DEFAULT_K",
+    "DEFAULT_MAX_USD",
+    "DEFAULT_SEED",
+    "proposer_cost",
+    "main",
+]
 
 #: Hai chế độ upstream; ``both`` mở cả hai.
 MODES = ("agg", "seq")
@@ -30,6 +37,24 @@ DEFAULT_SEED = 7
 def _default_out() -> Path:
     """Thư mục gốc mặc định cho một vòng chạy thật."""
     return Path("/tmp/h2-run") / time.strftime("%Y%m%d-%H%M%S")
+
+
+def proposer_cost(prop: object) -> float:
+    """Tổng ``cost_usd`` của mọi lần gọi proposer, làm tròn 4 chữ số.
+
+    Đọc ``prop._calls``; phần tử thiếu ``cost_usd`` hoặc không phải số bị bỏ qua.
+    Không bao giờ ném exception.
+    """
+    calls = getattr(prop, "_calls", None)
+    if not isinstance(calls, (list, tuple)):
+        return 0.0
+    total = 0.0
+    for call in calls:
+        value = getattr(call, "cost_usd", None)
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            continue
+        total += float(value)
+    return round(total, 4)
 
 
 def _modes(mode: str) -> tuple[str, ...]:
@@ -95,6 +120,8 @@ def _plan(args: argparse.Namespace, tasks: list[str]) -> dict:
         "tasks": tasks,
         "execution_count": args.k * len(tasks),
         "cost_usd": 0.0,
+        "rollout_cost_usd": 0.0,
+        "proposer_cost_usd": 0.0,
     }
 
 
@@ -127,7 +154,7 @@ def _run_task(
             "task": task,
             "status": "exception",
             "error": f"{type(exc).__name__}: {exc}",
-            "cost_usd_after": round(adapter.cost_usd, 4),
+            "cost_usd_after": round(adapter.cost_usd + proposer_cost(prop), 4),
             "done": 0,
             "failed": 0,
         }
@@ -137,7 +164,7 @@ def _run_task(
     return {
         "task": task,
         "status": str(row.get("status") or "unknown"),
-        "cost_usd_after": round(adapter.cost_usd, 4),
+        "cost_usd_after": round(adapter.cost_usd + proposer_cost(prop), 4),
         "done": int(result.get("done") or 0),
         "failed": int(result.get("failed") or 0),
     }
@@ -173,11 +200,13 @@ def main(argv: list[str] | None = None) -> int:
     for task in adapter.tasks():
         if task not in wanted:
             continue
-        if adapter.cost_usd >= args.max_usd:
+        if adapter.cost_usd + proposer_cost(prop) >= args.max_usd:
             aborted = True
             break
         rows.append(_run_task(adapter, prop, out_root, task, args))
 
+    rollout_usd = round(adapter.cost_usd, 4)
+    proposer_usd = round(proposer_cost(prop), 4)
     summary = {
         "dry": False,
         "k": args.k,
@@ -185,7 +214,9 @@ def main(argv: list[str] | None = None) -> int:
         "max_usd": args.max_usd,
         "tasks": rows,
         "execution_count": args.k * len(rows),
-        "cost_usd": round(adapter.cost_usd, 4),
+        "cost_usd": round(rollout_usd + proposer_usd, 4),
+        "rollout_cost_usd": rollout_usd,
+        "proposer_cost_usd": proposer_usd,
         "aborted": aborted,
         "out": str(out_root),
     }

@@ -6,7 +6,7 @@
   --kraft: color-mix(in srgb, var(--paper, #eedcb6) 84%, var(--ink, #2f2a1f)); --surface: #fbf3df; --on-photo: #fffaf0; --hook-em: #ffc94a;
   --tag-rot: -3; --label-rot: -2; --stamp-rot: -14; --price-rot: 4; }
 #paper, .scene { background:
-  radial-gradient(ellipse at 25% 15%, rgba(255, 246, 220, 0.8), rgba(255, 246, 220, 0) 55%),
+  radial-gradient(ellipse at 25% 15%, rgb(var(--paper-rgb, 238 220 182) / 0.55), rgb(var(--paper-rgb, 238 220 182) / 0) 55%),
   radial-gradient(ellipse at 50% 55%, color-mix(in srgb, var(--paper, #eedcb6) 99%, var(--accent, #b5530f)) 35%, color-mix(in srgb, var(--paper, #eedcb6) 73%, var(--accent, #b5530f)) 100%); }
 #mascot, #sig { display: none; }
 /* over the clip: transparent even when a style repaints every .scene */

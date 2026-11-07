@@ -3,12 +3,13 @@
    Safe box 9:16: y 360–1620, x 80–900 (data/aspect.json). */
 
 :root {
-  --bg: color-mix(in srgb, var(--paper, #000000) 96%, var(--ink, #ffffff));
-  --ink: color-mix(in srgb, var(--ink, #ffffff) 96%, var(--paper, #000000));
-  --surface: color-mix(in srgb, var(--paper, #000000) 90%, var(--ink, #ffffff));
+  --paper: #000000;
+  --ink: #ffffff;
+  --bg: var(--paper);
+  --surface: color-mix(in srgb, var(--paper) 90%, var(--ink));
   --accent: #00ffcc;
   --accent2: #ff007f;
-  --mute: rgb(var(--ink-rgb, 161 161 170) / 0.62);
+  --mute: rgb(var(--ink-rgb, 161 161 170) / 0.85);
   --display: "Be Vietnam Pro", sans-serif;
   --mono: "JetBrains Mono", monospace;
   --track: -0.045em;
@@ -18,8 +19,7 @@
 
 /* ---------- style 1: neon signal ---------- */
 #root[data-style="neon-signal"] {
-  --bg: color-mix(in srgb, var(--paper, #000000) 96%, var(--ink, #ffffff)); --ink: color-mix(in srgb, var(--ink, #ffffff) 96%, var(--paper, #000000)); --surface: color-mix(in srgb, var(--paper, #000000) 90%, var(--ink, #ffffff));
-  --accent: #00ffcc; --accent2: #ff007f; --mute: rgb(var(--ink-rgb, 161 161 170) / 0.62);
+  --accent: #00ffcc; --accent2: #ff007f; --mute: rgb(var(--ink-rgb, 161 161 170) / 0.85);
   --track: -0.05em; --weight: 800;
   --glow: 0 0 42px rgba(0, 255, 204, 0.5);
 }

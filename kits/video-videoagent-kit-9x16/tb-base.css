@@ -4,7 +4,7 @@
 html, body { margin: 0; background: var(--bg, var(--paper, #0b1014)); }
 #root { position: relative; overflow: hidden; color: var(--ink); font-family: var(--sans); background: var(--bg); }
 .layer { position: absolute; inset: 0; }
-em { font-style: normal; color: var(--em, var(--amber)); }
+em { font-style: normal; color: var(--ink, var(--em, var(--amber))); }
 #fade { background: #000; opacity: 1; pointer-events: none; }
 
 #wordmark { position: absolute; left: 60px; top: 108px; font: 600 44px/1.1 var(--sans); letter-spacing: 0.01em; color: var(--wordmark); }

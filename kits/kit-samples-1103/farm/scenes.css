@@ -25,7 +25,7 @@
 /* checklist */
 .checklist { padding: 36px 44px; display: flex; flex-direction: column; gap: 26px; }
 .check-row { display: flex; align-items: center; gap: 24px; font: 600 var(--item-size, 44px)/1.2 var(--body); }
-.check-row .box { position: relative; flex: none; width: 58px; height: 58px; border: 4px solid var(--ink); border-radius: 10px; background: #fff; }
+.check-row .box { position: relative; flex: none; width: 58px; height: 58px; border: 4px solid var(--ink); border-radius: 10px; background: var(--surface, #fff); }
 .check-row .box svg { position: absolute; left: -6px; top: -14px; width: 72px; height: 72px; overflow: visible; }
 
 /* steps */
@@ -41,7 +41,7 @@
 .cmp-head.after { color: var(--ok); border-color: var(--ok); }
 .cmp-col { display: flex; flex-direction: column; gap: 14px; }
 .cmp-item { padding: 12px 16px; border: 2.5px dashed var(--ink); border-radius: 8px; font: 500 var(--cmp-size, 30px)/1.25 var(--body); background: rgba(255, 255, 255, 0.5); }
-.cmp-col.after .cmp-item { border: 2.5px solid var(--ok); background: #fff; }
+.cmp-col.after .cmp-item { border: 2.5px solid var(--ok); background: var(--surface, #fff); }
 .cmp-total { font: 700 56px/1 var(--display); color: var(--bad); padding-top: 6px; }
 .cmp-col.after .cmp-total { color: var(--ok); }
 .cmp-arrow { align-self: center; justify-self: center; width: 64px; height: 64px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font: 700 36px/1 var(--body); }
@@ -50,7 +50,7 @@
 .chat { padding: 34px 36px; display: flex; flex-direction: column; gap: 22px; }
 .bubble-row { display: flex; }
 .bubble-row.user { justify-content: flex-end; }
-.bubble { max-width: 82%; padding: 18px 26px; border: 3px solid var(--ink); border-radius: 26px; background: #fff; font: 600 var(--chat-size, 36px)/1.3 var(--body); }
+.bubble { max-width: 82%; padding: 18px 26px; border: 3px solid var(--ink); border-radius: 26px; background: var(--surface, #fff); font: 600 var(--chat-size, 36px)/1.3 var(--body); }
 .bubble-row.user .bubble { background: var(--accent); color: #fff; border-color: var(--accent); border-bottom-right-radius: 6px; }
 .bubble-row.agent .bubble { border-bottom-left-radius: 6px; }
 

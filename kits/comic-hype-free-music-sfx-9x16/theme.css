@@ -37,7 +37,7 @@ html, body { margin: 0; background: var(--ink); }
 #glitch-bars { opacity: 0; }
 #glitch-bars i { position: absolute; left: -5%; width: 110%; height: 70px; mix-blend-mode: screen; }
 #dots-wipe { visibility: hidden; --r: 0px; background: radial-gradient(circle, var(--ink) var(--r), transparent calc(var(--r) + 1px)) 0 0 / 48px 48px; }
-#flash { background: #fff; opacity: 0; }
+#flash { background: var(--surface, #fff); opacity: 0; }
 /* print grain over the panels: a pseudo-element, so layout checks never see it as an occluder */
 #shake::after { content: ""; position: absolute; inset: 0; background-image: url("assets/images/grain.png"); background-size: 256px; mix-blend-mode: overlay; pointer-events: none; }
 #edge { background: radial-gradient(120% 90% at 50% 45%, transparent 60%, rgb(var(--ink-rgb, 13 10 26) / 0.55)); }

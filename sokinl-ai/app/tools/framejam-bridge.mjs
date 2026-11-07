@@ -1352,6 +1352,10 @@ export function applyFramejamStyleToProject(projectDir, styleOrOpts) {
     `  --ink-rgb: ${rgbChannels(ink)};`,
     `  --accent: ${accent};`,
     `  --accent-rgb: ${rgbChannels(accent)};`,
+    // v12.2: nền card/khối sáng — suy ra từ paper+ink nên Style tối cũng tối theo, không còn khối trắng
+    `  --surface: color-mix(in srgb, var(--paper) 92%, var(--ink));`,
+    `  --surface-2: color-mix(in srgb, var(--paper) 84%, var(--ink));`,
+    `  --card: var(--surface);`,
     `}`,
   ].join("\n") + "\n";
 

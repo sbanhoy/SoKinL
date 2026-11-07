@@ -2,12 +2,12 @@
    Mọi trạng thái đổi bằng GSAP. CSS chỉ giữ hình và chữ. */
 
 :root {
-  --ne-bg: #f6efe6;
-  --ne-ink: #1d2329;
+  --ne-bg: var(--paper, #f6efe6);
+  --ne-ink: var(--ink, #1d2329);
   --ne-dim: #5d6a73;
-  --ne-accent: #ff8a3d;
+  --ne-accent: var(--accent, #ff8a3d);
   --ne-deep: #c9501a;
-  --ne-card: #fffdf9;
+  --ne-card: var(--surface, #fffdf9);
   --ne-line: rgba(29, 35, 41, 0.12);
 }
 
@@ -186,7 +186,7 @@ html, body {
   top: 1010px;
   max-width: 420px;
   padding: 16px 22px;
-  background: #ffffff;
+  background: var(--surface, #ffffff);
   border: 2px solid var(--ne-line);
   border-radius: 18px;
   font-weight: 700;

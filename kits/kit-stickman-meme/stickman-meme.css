@@ -2,9 +2,9 @@
    Vuông 1080×1080, 8 giây, lặp liền mạch. Không phụ đề, không logo. */
 
 :root {
-  --sm-paper: #f7f3ea;
-  --sm-ink: #2b2b2b;
-  --sm-accent: #e5482f;
+  --sm-paper: var(--paper, #f7f3ea);
+  --sm-ink: var(--ink, #2b2b2b);
+  --sm-accent: var(--accent, #e5482f);
 }
 
 * { box-sizing: border-box; }

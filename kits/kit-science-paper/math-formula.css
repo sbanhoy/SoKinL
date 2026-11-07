@@ -2,10 +2,10 @@
    Mọi trạng thái đổi bằng GSAP (seek được). CSS chỉ giữ hình và chữ. */
 
 :root {
-  --mf-bg: #0b0d10;
-  --mf-ink: #eef2f4;
+  --mf-bg: var(--paper, #0b0d10);
+  --mf-ink: var(--ink, #eef2f4);
   --mf-dim: #8b98a6;
-  --mf-accent: #5ee3c2;
+  --mf-accent: var(--accent, #5ee3c2);
   --mf-warm: #ffd166;
   --mf-line: rgba(238, 242, 244, 0.14);
   --mf-panel: rgba(14, 18, 22, 0.92);

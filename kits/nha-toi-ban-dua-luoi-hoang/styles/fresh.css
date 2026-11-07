@@ -10,10 +10,10 @@
 .hook-box { top: 600px; }
 .hook-line { font: 800 104px/1.25 var(--display); }
 .hook-line .em { background: var(--lemon); color: var(--ink); border-radius: 24px; padding: 0 16px; text-shadow: none; }
-.kraft-pill { background: #fff; border: 0; border-radius: 999px; transform: none; color: var(--accent); font: 800 52px/1.2 var(--display); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2); }
+.kraft-pill { background: var(--surface, #fff); border: 0; border-radius: 999px; transform: none; color: var(--accent); font: 800 52px/1.2 var(--display); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2); }
 
 /* product label as a big white sticker + a lemon sticker */
-.jar-label { background: #fff; border: 0; border-radius: 60px; box-shadow: 0 0 0 16px var(--lime), 0 30px 60px rgba(0, 0, 0, 0.3); }
+.jar-label { background: var(--surface, #fff); border: 0; border-radius: 60px; box-shadow: 0 0 0 16px var(--lime), 0 30px 60px rgba(0, 0, 0, 0.3); }
 .jl-top, .jl-bottom { font: 700 56px/1.45 var(--display); color: color-mix(in srgb, var(--paper, #eaf6df) 12%, var(--ink, #17301f)); }
 .jl-title { font: 800 110px/1.4 var(--display); color: var(--accent); margin: 20px 0; } /* Baloo runs tall: room between lines */
 .stamp { width: 260px; height: 260px; border: 10px solid #fff; background: var(--lemon); color: var(--ink); box-shadow: 0 16px 30px rgb(var(--ink-rgb, 23 48 31) / 0.3); }
@@ -27,7 +27,7 @@
 .tag-hole { display: none; }
 .no { left: 820px; top: 960px; width: 140px; height: 140px; background: var(--lemon); border: 8px solid #fff; color: var(--ink); font: 800 50px/1 var(--display); }
 .tapes { left: 90px; right: 130px; top: 1190px; flex-direction: row; flex-wrap: wrap; gap: 16px; }
-.tape, .tape.t0, .tape.t1 { padding: 10px 30px; margin: 0; background: #fff; border: 4px solid var(--lime); border-radius: 999px; box-shadow: none; transform: none; font: 700 44px/1.25 var(--display); color: var(--accent); }
+.tape, .tape.t0, .tape.t1 { padding: 10px 30px; margin: 0; background: var(--surface, #fff); border: 4px solid var(--lime); border-radius: 999px; box-shadow: none; transform: none; font: 700 44px/1.25 var(--display); color: var(--accent); }
 .tk { display: none; }
 
 /* illustration + how-to + tips */
@@ -36,7 +36,7 @@
 .howto-note { left: 620px; top: 1030px; }
 .plank { left: 140px; width: 720px; top: 250px; height: 150px; padding: 0; background: var(--accent); border: 10px solid #fff; border-radius: 999px; box-shadow: 0 16px 30px rgb(var(--ink-rgb, 23 48 31) / 0.25); }
 .plank span { font: 800 72px/1.2 var(--display); color: #fff; }
-.chip, .card { background: #fff; border: 0; border-radius: 36px; box-shadow: 0 20px 40px rgb(var(--ink-rgb, 23 48 31) / 0.15); }
+.chip, .card { background: var(--surface, #fff); border: 0; border-radius: 36px; box-shadow: 0 20px 40px rgb(var(--ink-rgb, 23 48 31) / 0.15); }
 .chip b { background: var(--lemon); color: var(--ink); font-family: var(--display); }
 .check-row { font-family: var(--display); font-weight: 700; }
 .check-row .box { border-color: var(--lime); border-radius: 50%; }
@@ -55,5 +55,5 @@
 .cta { left: 100px; width: 880px; top: 1190px; white-space: nowrap; background: var(--bad); border: 8px solid #fff; box-shadow: 0 16px 30px rgba(0, 0, 0, 0.3); font: 800 58px/1.2 var(--display); }
 
 /* captions: white pill, the spoken word underlined in lemon */
-.cap-box { background: #fff; border: 0; border-radius: 999px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); padding: 8px 28px; }
+.cap-box { background: var(--surface, #fff); border: 0; border-radius: 999px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); padding: 8px 28px; }
 .cw[data-s="on"] { color: var(--accent); border-bottom-color: var(--lemon); }

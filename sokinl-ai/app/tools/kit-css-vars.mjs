@@ -157,10 +157,12 @@ function blendToBase(hex, base, tolerance = Number(process.env.KIT_CSS_TOLERANCE
   return best;
 }
 
-/** Mã màu này có đang nằm trong fallback của một var(...) không? (idempotent guard) */
+/**
+ * Mã màu này có đang nằm trong fallback của một var(...) không? (idempotent guard)
+ * Tên biến và dấu phẩy nằm SAU dấu "(", nên phải soi chuỗi giữa "(" và vị trí màu.
+ */
 function insideVarFallback(s, offset, opts = {}) {
   let depth = 0;
-  const wantRgb = Boolean(opts.rgb);
   for (let i = offset - 1; i >= 0; i--) {
     const c = s[i];
     if (c === ")") depth++;
@@ -169,8 +171,9 @@ function insideVarFallback(s, offset, opts = {}) {
         depth--;
         continue;
       }
-      const head = s.slice(Math.max(0, i - 80), i + 1);
-      return wantRgb ? /var\(\s*--[\w-]*-rgb\s*,\s*$/i.test(head) : /var\(\s*--[\w-]+\s*,\s*$/i.test(head);
+      const inner = s.slice(i + 1, offset);
+      if (!/^\s*--[\w-]+\s*,/.test(inner)) return false;
+      return opts.rgb ? /^\s*--[\w-]+-rgb\s*,/.test(inner) : true;
     }
   }
   return false;
@@ -273,6 +276,55 @@ function applyShadeTokens(css, shades) {
   return out;
 }
 
+/** Nền trắng thuần -> var(--surface, #fff) để Style tối đổi được nền card (v12, mở rộng HM#1).
+ *  Chỉ nhận khi CẢ giá trị là trắng thuần (`background: #fff`), không đụng `color-mix(..., white)`
+ *  hay gradient, vì đó là điểm trộn màu chứ không phải nền card. */
+function surfaceize(value, stats) {
+  const m = /^(\s*)(#ffffff|#fff|white)(\s*(?:!\s*important)?\s*[;}]?\s*)$/i.exec(value);
+  if (!m) return value;
+  stats.surface = (stats.surface || 0) + 1;
+  const hex = /^white$/i.test(m[2]) ? "#fff" : m[2];
+  return `${m[1]}var(--surface, ${hex})${m[3]}`;
+}
+
+/**
+ * Bảng alias cho các Kit đời mới: chúng đặt palette riêng (--wc-*, --doc-*, --nr-*…) nên đổi Style
+ * không có tác dụng. Chỉ sửa KHAI BÁO GỐC của kit thành var(--<đích>, #màu-gốc); chỗ dùng giữ nguyên.
+ * Bảng chốt từ dữ liệu dùng thật (`git log` / đo property nào dùng biến nào), không đoán.
+ */
+const KIT_ALIASES = {
+  "kit-woodcut-film": { "wc-paper": "paper", "wc-ink": "ink" },
+  "kit-documentary": { "doc-bg": "paper", "doc-ink": "ink", "doc-cream": "ink" },
+  "kit-news-reel": { "nr-bg": "paper", "nr-fg": "ink", "nr-accent": "accent" },
+  "kit-math-formula": { "mf-bg": "paper", "mf-ink": "ink", "mf-accent": "accent" },
+  "kit-science-paper": { "mf-bg": "paper", "mf-ink": "ink", "mf-accent": "accent" },
+  "kit-paper-collage": { "pc-paper": "paper", "pc-ink": "ink", "pc-stamp": "accent" },
+  "kit-cinematic-explain": { "ce-bg": "paper", "ce-fg": "ink", "ce-accent": "accent" },
+  "kit-animated-lecture": { "lec-paper": "paper", "lec-ink": "ink", "lec-accent": "accent", "lec-board": "surface" },
+  "kit-stickman-meme": { "sm-paper": "paper", "sm-ink": "ink", "sm-accent": "accent" },
+  "kit-niche-explainer": { "ne-bg": "paper", "ne-ink": "ink", "ne-accent": "accent", "ne-card": "surface" },
+};
+
+function aliasesForFile(file) {
+  for (const [kit, map] of Object.entries(KIT_ALIASES)) {
+    if (file.includes(`${path.sep}${kit}${path.sep}`)) return map;
+  }
+  return null;
+}
+
+function applyKitAliases(css, aliases, stats) {
+  if (!aliases) return css;
+  let out = css;
+  for (const [name, target] of Object.entries(aliases)) {
+    const re = new RegExp(`(--${name}\\s*:\\s*)(#[0-9a-fA-F]{3,8})`, "i");
+    out = out.replace(re, (m, head, hex) => {
+      stats.alias = (stats.alias || 0) + 1;
+      return `${head}var(--${target}, ${hex})`;
+    });
+  }
+  return out;
+}
+
 function transformCss(css, stats) {
   // Bảo vệ comment: mã màu / dấu ':' trong comment không được xử lý
   const comments = [];
@@ -294,7 +346,9 @@ function transformCss(css, stats) {
     const prop = seg.slice(0, colon);
     if (/^\s*--[\w-]+\s*$/.test(prop)) return seg; // định nghĩa token: giữ hex gốc làm fallback
     const value = seg.slice(colon + 1);
-    return prop + ":" + transformValue(value, tokens, stats, base);
+    let outVal = transformValue(value, tokens, stats, base);
+    if (/^\s*background(-color)?\s*$/i.test(prop)) outVal = surfaceize(outVal, stats);
+    return prop + ":" + outVal;
   });
   let out = rebuilt.join("");
   const raw = [...out.matchAll(/--([a-zA-Z0-9_-]+)\s*:\s*(#[0-9a-fA-F]{3,8})\s*(?:;|})/g)].map((m) => ({ name: m[1], hex: m[2] }));
@@ -348,10 +402,10 @@ function main() {
   else for (const f of walkCss(root)) files.push(f);
 
   const rows = [];
-  const totals = { files: 0, changed: 0, hex: 0, rgb: 0, shades: 0, blend: 0, maxDrift: 0 };
+  const totals = { files: 0, changed: 0, hex: 0, rgb: 0, shades: 0, blend: 0, surface: 0, alias: 0, maxDrift: 0 };
   for (const file of files) {
     const css = fs.readFileSync(file, "utf8");
-    const stats = { hex: 0, rgb: 0, shades: 0, blend: 0, maxDrift: 0 };
+    const stats = { hex: 0, rgb: 0, shades: 0, blend: 0, surface: 0, alias: 0, maxDrift: 0 };
     let res;
     try {
       res = transformCss(css, stats);
@@ -360,25 +414,28 @@ function main() {
       continue;
     }
     totals.files++;
+    const finalCss = applyKitAliases(res.css, aliasesForFile(file), stats);
     const channels = [...new Set([...res.tokens.values()].map((t) => t.channel))].sort();
-    if (res.css !== css) {
+    if (finalCss !== css) {
       totals.changed++;
       totals.hex += stats.hex;
       totals.rgb += stats.rgb;
       totals.shades += stats.shades || 0;
       totals.blend += stats.blend || 0;
+      totals.surface += stats.surface || 0;
+      totals.alias += stats.alias || 0;
       totals.maxDrift = Math.max(totals.maxDrift || 0, stats.maxDrift || 0);
-      if (write) fs.writeFileSync(file, res.css);
+      if (write) fs.writeFileSync(file, finalCss);
     }
-    rows.push({ file: path.relative(process.cwd(), file), hex: stats.hex, rgb: stats.rgb, shades: stats.shades || 0, blend: stats.blend || 0, maxDrift: stats.maxDrift || 0, channels });
+    rows.push({ file: path.relative(process.cwd(), file), hex: stats.hex, rgb: stats.rgb, shades: stats.shades || 0, blend: stats.blend || 0, surface: stats.surface || 0, alias: stats.alias || 0, maxDrift: stats.maxDrift || 0, channels });
   }
 
   for (const r of rows) {
     if (r.error) console.log(`✗ ${r.file}: ${r.error}`);
-    else if (r.hex || r.rgb || r.shades) console.log(`${write ? "✓" : "·"} ${r.file}  hex=${r.hex} rgba=${r.rgb} shades=${r.shades} [${r.channels.join(",")}]`);
+    else if (r.hex || r.rgb || r.shades || r.surface || r.alias) console.log(`${write ? "✓" : "·"} ${r.file}  hex=${r.hex} rgba=${r.rgb} shades=${r.shades} surface=${r.surface} alias=${r.alias} [${r.channels.join(",")}]`);
   }
   console.log(
-    `\n${write ? "ĐÃ GHI" : "DRY-RUN"}: ${totals.changed}/${totals.files} file cần đổi · ${totals.hex} mã hex · ${totals.rgb} rgba · ${totals.shades} token phụ · ${totals.blend} màu blend (lệch tối đa ${totals.maxDrift}/255) · gốc ${root}`
+    `\n${write ? "ĐÃ GHI" : "DRY-RUN"}: ${totals.changed}/${totals.files} file cần đổi · ${totals.hex} mã hex · ${totals.rgb} rgba · ${totals.shades} token phụ · ${totals.blend} màu blend · ${totals.surface} nền trắng→surface · ${totals.alias} alias kit · gốc ${root}`
   );
   fs.mkdirSync(path.resolve(process.cwd(), "docs"), { recursive: true });
   fs.writeFileSync(

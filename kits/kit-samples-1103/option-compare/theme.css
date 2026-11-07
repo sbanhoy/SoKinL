@@ -23,7 +23,7 @@ em { font-style: normal; color: var(--accent); }
 #board { background: var(--bg); }
 .scene { visibility: hidden; }
 #fade { background: #000; opacity: 0; }
-#flash { background: #fff; opacity: 0; }
+#flash { background: var(--surface, #fff); opacity: 0; }
 
 /* ---------- HUD: channel slug, REC timecode, progress line ---------- */
 #hud { position: absolute; left: 80px; top: 372px; width: 820px; height: 44px; font: 700 22px/28px var(--mono); letter-spacing: 0.06em; color: var(--ink); }

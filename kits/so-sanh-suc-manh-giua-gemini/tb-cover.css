@@ -21,7 +21,7 @@
 .cv-slider { width: 880px; }
 .cv-track { position: relative; height: 26px; border-radius: 14px; background: var(--track); }
 .cv-track .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 14px; background: var(--tone); }
-.cv-track .thumb { position: absolute; top: 50%; width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; background: #fff; border: 8px solid var(--tone); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35); }
+.cv-track .thumb { position: absolute; top: 50%; width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; background: var(--surface, #fff); border: 8px solid var(--tone); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35); }
 .cv-slider .ends { display: flex; justify-content: space-between; margin-top: 34px; font: 800 44px/1.1 var(--sans); color: var(--ink); }
 .cv-bigpill { font-size: 96px; padding: 30px 80px; }
 .cv-tape { position: absolute; left: -60px; right: -60px; bottom: 150px; height: 120px; transform: rotate(-3deg); display: flex; align-items: center; justify-content: center;

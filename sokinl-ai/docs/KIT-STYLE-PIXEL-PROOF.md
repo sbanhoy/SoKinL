@@ -109,3 +109,27 @@ node tools/kit-style-pixels.mjs --kit kit-woodcut-film --style midnight-launch -
 - **JSON bị ghi đè khi chạy lại cổng.** `mergeReport()` dựng lại toàn bộ object báo cáo, nên chạy lại `--all` (hoặc `--kit`) sẽ làm mất trường `classification`/`unsupportedReason` và block `classification` cấp cao nhất. Việc này đã xảy ra một lần trong chính phiên làm việc này và được gắn lại bằng tay; script gắn lại nằm ở `/tmp/kit-style-classify.mjs` (file tạm, mất sau khi reboot), còn bảng ở mục 3 là nguồn lâu bền để gắn lại.
 - **Style sáng chưa quét.** Toàn bộ số liệu trên là Style tối `midnight-launch`. Nhánh Style sáng mới có luật đối xứng trong hàm quyết định, chưa có lần chạy toàn bộ nào.
 - **Ảnh so sánh chỉ ở mốc 3s.** Ba ảnh trong mục 2 là một mốc đại diện, không phải toàn bộ timeline; số liệu ba mốc nằm trong JSON.
+
+## 9. Cổng tương phản chữ/nền — giới hạn đo đã biết (2026-11-07, commit 8452c30)
+
+Cổng `tools/kit-style-contrast.mjs` quét 52 kit × 2 Style, đo bằng `hyperframes validate --json`.
+Sau mạch này: **94 PASS / 0 STYLE-BROKEN / 0 ALREADY-BROKEN / 0 UNMEASURED / 10 NO-TEXT** (mẫu số 94).
+
+- **NO-TEXT khác NO-DATA.** 5 kit (con-noi-i-very-like, explainer-ai-music-license-9x16,
+  gioi-thieu-toi-la-kien-truc, hay-giai-thich-du-an-doanh, moi-ve-5-mau-ao-he) không dựng chữ bằng
+  DOM/CSS nên **không có gì để đo**. Chúng ra khỏi mẫu số đạt/không đạt; `--include-legacy` để tính vào.
+  Đừng gộp lại: gộp thì 5 kit bị tính là "nợ tương phản" trong khi lỗi nằm ở kỳ vọng, không ở kit.
+- **Đo mù im lặng là lỗi thật, không phải giả thuyết.** `.cta` của `demo-farm-market-v2-chanh-mat-ong`
+  dùng `var(--surface)`; Style inject `--surface: color-mix(...)` → Chrome serialize `color(srgb …)` →
+  `hyperframes validate` bỏ phần tử đó (`if (!fg) continue`). Số phần tử đo được tụt 25 → 24 (**4%**),
+  dưới ngưỡng UNMEASURED 20%, nên cổng báo PASS trong khi tương phản thật ~2.1 (dưới 3.0).
+  Sửa: `color: var(--surface-soft)` (token kit khai, Style không ghi đè) → entries 25/25, PASS thật.
+- **Ngưỡng 20% của UNMEASURED bỏ lọt ca tụt 1 phần tử.** Muốn bịt hẳn phải so **danh tính phần tử**
+  (selector + text) giữa lần gốc và lần Style, không so tổng số. Đây là việc còn nợ, đã ghi ở `--lint`
+  dưới dạng nhóm BLIND-TEXT để ít nhất biết kit nào có màu chữ không đo được.
+- **BLIND-TEXT: 11/52 kit, 17 khai báo** màu chữ dùng `color-mix()/color()/lab()/oklch()/hwb()`.
+  Những khai báo đó **không được đo**. Quy ước: màu chữ chỉ viết `rgb(var(--<x>-rgb) / a)`, không `color-mix()`.
+- **`--lint` giờ là cổng dùng được:** 45/52 → **12/52**, chỉ còn khai báo `color`/`background` thật
+  (bỏ box-shadow/mask/border/gradient pattern/token chết). Còn 12 kit là nợ token thật, không phải false positive.
+- **`kit-css-vars`:** 3/298 → **0/298** (5 màu blend thay bằng token). Chạy `--write` rồi **đo lại tương phản ngay**;
+  màu nền đổi nhẹ (drift ≤ 4.8/255) vẫn có thể làm tụt ratio.

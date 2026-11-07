@@ -21,6 +21,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const CHANNELS = {
   paper: { varName: "--paper", rgbaVar: "--paper-rgb", names: ["paper", "bg", "page", "canvas", "background", "backdrop"] },
@@ -257,6 +258,8 @@ function deriveShadeTokens(css, rawTokens, base) {
     }
     if (!from) continue;
     if (!to) to = from === base.paper ? (base.ink || "#000000") : base.paper;
+    // Kit không khai đủ token gốc (vd. kit-system-decode): bỏ qua token phụ thay vì ném lỗi.
+    if (!to) continue;
     const sol = solveMix(hex, from, to);
     if (!sol || sol.delta > 8) continue;
     out.push({ name, hex, pct: sol.pct, delta: sol.delta, from: from === base.paper ? "paper" : from === base.ink ? "ink" : "accent", to: to === base.paper ? "paper" : to === base.ink ? "ink" : "accent", fromHex: from, toHex: to });
@@ -352,7 +355,10 @@ function transformCss(css, stats) {
   });
   let out = rebuilt.join("");
   const raw = [...out.matchAll(/--([a-zA-Z0-9_-]+)\s*:\s*(#[0-9a-fA-F]{3,8})\s*(?:;|})/g)].map((m) => ({ name: m[1], hex: m[2] }));
-  const shades = deriveShadeTokens(out, raw, base);
+  // `skipShades` dành cho khối `<style>` inline trong HTML: token gốc giữ hex làm fallback và
+  // được bind trực tiếp vào vai trò (--bg -> var(--paper)); không suy color-mix từ base của một
+  // file nhiều style (product-promo) vì base là "hex cuối cùng thắng" -> dễ đảo sáng/tối.
+  const shades = stats.skipShades ? [] : deriveShadeTokens(out, raw, base);
   if (shades.length) {
     out = applyShadeTokens(out, shades);
     stats.shades = (stats.shades || 0) + shades.length;
@@ -384,7 +390,7 @@ function* walkCss(dir) {
   }
 }
 
-function main() {
+export function main() {
   const args = process.argv.slice(2);
   const write = args.includes("--write");
   const pathArg = (() => {
@@ -444,4 +450,9 @@ function main() {
   );
 }
 
-main();
+// Chỉ chạy CLI khi gọi trực tiếp; khi `import` (kit-style-inject.mjs) thì không quét `kits/`
+// và không ghi docs/KIT-CSS-VARS-REPORT.json.
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) main();
+
+export { transformCss, applyKitAliases, aliasesForFile, walkCss, KIT_ALIASES, collectTokens };

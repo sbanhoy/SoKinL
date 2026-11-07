@@ -31,6 +31,7 @@ __all__ = [
     "ENDPOINT",
     "MODEL",
     "MAX_TOKENS",
+    "REASONING_EFFORT",
     "TIMEOUT_S",
     "USER_AGENT",
     "ACCEPT",
@@ -52,8 +53,13 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 
 ENDPOINT = "https://api.commandcode.ai/provider/v1/chat/completions"
 MODEL = "deepseek/deepseek-v4.1-flash"
-MAX_TOKENS = 2000
+MAX_TOKENS = 16_000
 TIMEOUT_S = 120
+
+#: Model luôn suy luận và tính `reasoning_tokens` vào `completion_tokens`; không
+#: hạ mức này thì `max_tokens` bị ăn hết, `content` rỗng, `finish_reason=length`.
+#: `"none"` bị API trả 400 — đừng dùng.
+REASONING_EFFORT = "low"
 
 #: Cloudflare chặn request không có User-Agent (HTTP 403, error code 1010).
 USER_AGENT = "command-code/1.3 (dsh)"
@@ -364,7 +370,12 @@ class LLMProposer(Proposer):
         )
 
         body = json.dumps(
-            {"model": MODEL, "messages": messages, "max_tokens": MAX_TOKENS}
+            {
+                "model": MODEL,
+                "messages": messages,
+                "max_tokens": MAX_TOKENS,
+                "reasoning_effort": REASONING_EFFORT,
+            }
         ).encode("utf-8")
         request = urllib.request.Request(
             ENDPOINT,
@@ -390,12 +401,22 @@ class LLMProposer(Proposer):
 
         try:
             payload = json.loads(raw or b"{}")
-            content = payload["choices"][0]["message"]["content"]
+            choice = payload["choices"][0]
+            content = choice["message"]["content"]
+            finish_reason = choice.get("finish_reason")
         except (ValueError, KeyError, IndexError, TypeError) as exc:
             return self._fail(label, f"{type(exc).__name__}: {exc}", started)
 
         cost = cost_of(_routing(), MODEL, _usage(payload), peak=_peak_now())
         if not isinstance(content, str) or not content.strip():
+            if finish_reason == "length":
+                return self._fail(
+                    label,
+                    "reply cụt: hết max_tokens "
+                    f"({MAX_TOKENS}) trước khi có nội dung",
+                    started,
+                    cost_usd=cost,
+                )
             return self._fail(label, "reply rỗng", started, cost_usd=cost)
 
         workspace: Path | None = None

@@ -413,5 +413,105 @@ class TestLLMProposerHarvest(unittest.TestCase):
         self.assertIsNone(reply.workspace)
 
 
+class TestReasoningBudget(unittest.TestCase):
+    """Lỗi thật: model luôn suy luận, `max_tokens=2000` bị reasoning ăn hết."""
+
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp(prefix="h2reason-"))
+        self.addCleanup(shutil.rmtree, self.root, True)
+        self.harness = self.root / "harness"
+        self.harness.mkdir()
+        (self.harness / "systemprompt.md").write_text("bản cũ\n", encoding="utf-8")
+
+    def _call(self, payload: dict, *, harvest: str | None = None):
+        proposer = LLMProposer()
+        captured: dict = {}
+
+        def fake_urlopen(request, timeout=None):
+            captured["body"] = json.loads(request.data.decode("utf-8"))
+            return _FakeResponse(payload)
+
+        with mock.patch.dict(
+            os.environ, {"CMD_API_KEY": "test-key"}, clear=False
+        ), mock.patch.object(
+            proposer_llm, "CMD_ENV_FILE", self.root / "khong-co.env"
+        ), mock.patch.object(
+            proposer_llm.urllib.request, "urlopen", side_effect=fake_urlopen
+        ):
+            reply = proposer.call("sửa harness", self.root, "probe.a1", harvest=harvest)
+        return reply, captured["body"]
+
+    def test_constants_are_pinned(self):
+        self.assertEqual(proposer_llm.MAX_TOKENS, 16_000)
+        self.assertEqual(proposer_llm.REASONING_EFFORT, "low")
+
+    def test_body_carries_effort_and_budget(self):
+        _, body = self._call(_payload("OK"))
+
+        self.assertEqual(
+            set(body), {"model", "messages", "max_tokens", "reasoning_effort"}
+        )
+        self.assertEqual(body["model"], MODEL)
+        self.assertEqual(body["max_tokens"], 16_000)
+        self.assertEqual(body["reasoning_effort"], "low")
+        self.assertIsInstance(body["messages"], list)
+        self.assertTrue(body["messages"])
+
+    def test_truncated_reply_reports_max_tokens(self):
+        payload = {
+            "choices": [
+                {
+                    "message": {"content": ""},
+                    "finish_reason": "length",
+                }
+            ],
+            "usage": {"prompt_tokens": 10, "completion_tokens": 16_000},
+        }
+        reply, body = self._call(payload)
+
+        self.assertEqual(body["reasoning_effort"], "low")
+        self.assertIs(reply.ok, False)
+        self.assertIn("max_tokens", reply.error)
+        self.assertIn("16000", reply.error)
+        self.assertIsNone(reply.workspace)
+
+    def test_empty_reply_without_length_keeps_old_error(self):
+        reply, _ = self._call(
+            {"choices": [{"message": {"content": ""}, "finish_reason": "stop"}]}
+        )
+
+        self.assertIs(reply.ok, False)
+        self.assertEqual(reply.error, "reply rỗng")
+
+    def test_full_reply_with_two_blocks_harvests_workspace(self):
+        content = (
+            "=== FILE: systemprompt.md ===\n"
+            "# Bản mới\n"
+            "=== END FILE ===\n"
+            "=== FILE: them.md ===\n"
+            "file thêm\n"
+            "=== END FILE ===\n"
+        )
+        reply, body = self._call(
+            {
+                "choices": [
+                    {"message": {"content": content}, "finish_reason": "stop"}
+                ],
+                "usage": {"prompt_tokens": 10, "completion_tokens": 20},
+            },
+            harvest="context/harness",
+        )
+
+        self.assertEqual(body["reasoning_effort"], "low")
+        self.assertIs(reply.ok, True)
+        self.assertIsNotNone(reply.workspace)
+        self.addCleanup(shutil.rmtree, reply.workspace, True)
+        self.assertTrue((reply.workspace / "systemprompt.md").is_file())
+        self.assertTrue((reply.workspace / "them.md").is_file())
+        self.assertEqual(
+            (reply.workspace / "them.md").read_text(encoding="utf-8"), "file thêm"
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

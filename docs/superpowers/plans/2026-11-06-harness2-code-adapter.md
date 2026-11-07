@@ -111,11 +111,11 @@ git commit -m "feat(harness2): verifier co trong so cho task code"
 - Consumes: `Reply` của `harness2.core.proposer`.
 - Produces: `LLMProposer(Proposer)` với `call(mission, context_dir, label, **kw) -> Reply`; hàm thuần `parse_choice(text) -> str | None` đọc khối ```choice```; `parse_edits(text) -> list[tuple[str, str]]` đọc `<edits>` thành `(component, change)`.
 
-- [ ] **Step 1: Test fail** cho `parse_choice` (có/không có khối), `parse_edits` (2 dòng component), và trường hợp text rác trả `None`/`[]`.
-- [ ] **Step 2: Chạy thấy fail.**
-- [ ] **Step 3: Viết parser + `call`.** `call` gửi prompt tới `https://api.commandcode.ai/provider/v1/chat/completions`, model cố định, `max_tokens` 2000, timeout 120s; lỗi mạng trả `Reply(ok=False, error=...)`.
-- [ ] **Step 4: Test pass** (parser thuần, không gọi mạng).
-- [ ] **Step 5: Commit.**
+- [x] **Step 1: Test fail** cho `parse_choice` (có/không có khối), `parse_edits` (2 dòng component), và trường hợp text rác trả `None`/`[]`.
+- [x] **Step 2: Chạy thấy fail.**
+- [x] **Step 3: Viết parser + `call`.** `call` gửi prompt tới `https://api.commandcode.ai/provider/v1/chat/completions`, model cố định, `max_tokens` 2000, timeout 120s; lỗi mạng trả `Reply(ok=False, error=...)`.
+- [x] **Step 4: Test pass** (parser thuần, không gọi mạng).
+- [x] **Step 5: Commit.**
 
 ---
 
@@ -129,11 +129,11 @@ git commit -m "feat(harness2): verifier co trong so cho task code"
 - Consumes: `CodeAdapter`, `LLMProposer`.
 - Produces: CLI `python3 -m tools.harness2.run --k 2 --mode agg --dry --max-usd 2`; in JSON tổng kết ra stdout; `--dry` không gọi model.
 
-- [ ] **Step 1: Test fail** cho `--dry`: exit 0, JSON có `tasks`, `execution_count`, `cost_usd` = 0.
-- [ ] **Step 2: Chạy thấy fail.**
-- [ ] **Step 3: Viết `run.py`** gọi `run_domain` cho domain `repo`, dừng khi `adapter.cost_usd > max_usd`.
-- [ ] **Step 4: Test pass.**
-- [ ] **Step 5: Commit.**
+- [x] **Step 1: Test fail** cho `--dry`: exit 0, JSON có `tasks`, `execution_count`, `cost_usd` = 0.
+- [x] **Step 2: Chạy thấy fail.**
+- [x] **Step 3: Viết `run.py`** gọi `run_domain` cho domain `repo`, dừng khi `adapter.cost_usd > max_usd`.
+- [x] **Step 4: Test pass.**
+- [x] **Step 5: Commit.**
 
 ---
 

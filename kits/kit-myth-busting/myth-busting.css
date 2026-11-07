@@ -9,7 +9,7 @@
   --truth: #4ade9b;
   --wrong: #ff5d5d;
   --amber: #ffce4d;
-  --muted: #97a3b3;
+  --muted: rgb(var(--paper-rgb, 238 242 247) / 0.72);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -49,16 +49,16 @@ html, body {
 .scene-kicker {
   display: inline-flex; align-self: flex-start; align-items: center;
   padding: 13px 24px; border: 2px solid var(--truth); border-radius: 999px;
-  background: var(--ink, #0a0c10); color: var(--truth);
+  background: var(--ink, #0a0c10); color: var(--paper, #eef2f7); border-color: var(--truth, #4ade9b);
   font-size: 25px; font-weight: 800; letter-spacing: 3px;
 }
 
 .scene-title {
-  margin-top: 26px; color: #fff;
+  margin-top: 26px; color: var(--paper, #eef2f7);
   font-size: 84px; line-height: 1.04; font-weight: 800; letter-spacing: -2px;
 }
 .layout-hook .scene-title { font-size: 88px; }
-.layout-close .scene-title { font-size: 78px; color: var(--truth); }
+.layout-close .scene-title { font-size: 78px; color: var(--accent, #4ade9b); }
 
 .scene-note { margin-top: 24px; color: var(--muted); font-size: 34px; font-weight: 600; line-height: 1.32; }
 
@@ -70,13 +70,13 @@ html, body {
 }
 .rumor .label {
   display: inline-block; margin-bottom: 16px;
-  color: var(--wrong); font-size: 26px; font-weight: 800; letter-spacing: 3px;
+  color: var(--accent, #ff5d5d); font-size: 26px; font-weight: 800; letter-spacing: 3px;
 }
-.rumor .text { color: color-mix(in srgb, var(--ink, #0a0c10) 12%, var(--paper, #eef2f7)); font-size: 46px; line-height: 1.24; font-weight: 600; }
+.rumor .text { color: var(--paper, #eef2f7); font-size: 46px; line-height: 1.24; font-weight: 600; }
 .stamp {
   position: absolute; right: -14px; top: -34px;
-  padding: 10px 26px; border: 5px solid var(--wrong); border-radius: 14px;
-  background: rgb(var(--ink-rgb, 10 12 16) / .92); color: var(--wrong);
+  padding: 10px 26px; border: 5px solid var(--accent, #ff5d5d); border-radius: 14px;
+  background: var(--ink, #0a0c10); color: var(--accent, #ff5d5d);
   font-size: 54px; font-weight: 800; letter-spacing: 6px;
   transform: rotate(-11deg);
 }
@@ -88,22 +88,22 @@ html, body {
   background: var(--truth); color: #06231a;
   font-size: 96px; font-weight: 800; letter-spacing: -3px; line-height: 1;
 }
-.evidence .unit { color: var(--truth); font-size: 34px; font-weight: 700; letter-spacing: 1px; }
+.evidence .unit { color: var(--accent, #4ade9b); font-size: 34px; font-weight: 700; letter-spacing: 1px; }
 
-.claim { margin-top: 30px; color: #fff; font-size: 52px; line-height: 1.24; font-weight: 700; }
+.claim { margin-top: 30px; color: var(--paper, #eef2f7); font-size: 52px; line-height: 1.24; font-weight: 700; }
 
 .source {
   margin-top: 30px; align-self: flex-start;
   padding: 16px 24px; border-radius: 14px;
   background: var(--ink-2); border-left: 6px solid var(--amber);
-  color: var(--amber); font-size: 28px; font-weight: 700; line-height: 1.3;
+  color: var(--paper, #eef2f7); font-size: 28px; font-weight: 700; line-height: 1.3;
 }
 
 .points { margin-top: 38px; display: flex; flex-direction: column; gap: 22px; }
 .point {
   padding: 24px 26px; border-radius: 18px; background: var(--ink-2);
   border-left: 6px solid var(--truth);
-  color: #fff; font-size: 40px; line-height: 1.28; font-weight: 600;
+  color: var(--paper, #eef2f7); font-size: 40px; line-height: 1.28; font-weight: 600;
 }
 
 .badge {
@@ -123,7 +123,7 @@ html, body {
 #mb-brand {
   position: absolute; z-index: 40; top: 150px; left: 72px;
   display: flex; align-items: center; gap: 12px;
-  color: #fff; font-size: 24px; font-weight: 800; letter-spacing: 3px;
+  color: var(--paper, #eef2f7); font-size: 24px; font-weight: 800; letter-spacing: 3px;
 }
 #mb-brand .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--truth); }
 
@@ -136,11 +136,11 @@ html, body {
   position: absolute; left: 80px; bottom: 320px; width: 920px;
   display: flex; flex-wrap: wrap; gap: 8px 14px; justify-content: center; align-items: center;
   min-height: 96px; padding: 18px 26px; border-radius: 20px;
-  background: color-mix(in srgb, var(--ink, #0a0c10) 58%, black); color: #fff;
+  background: var(--ink, #0a0c10); color: var(--paper, #eef2f7);
   font-size: 48px; line-height: 1.16; font-weight: 800; text-align: center;
   visibility: hidden; opacity: 0;
 }
-.mb-caption span { color: #fff; }
+.mb-caption span { color: var(--paper, #eef2f7); }
 
 /* Lớp sáng trôi rất chậm: khung cuối không đứng yên (qc báo freeze nếu mọi pixel đứng > 2s). */
 .drift {

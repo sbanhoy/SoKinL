@@ -173,7 +173,7 @@
       const start = Math.max(0, cue.start);
       const end = Math.min(T.duration, cue.end);
       tl.set(caption, { autoAlpha: 1 }, start);
-      words.forEach(({ span, at: t }) => tl.set(span, { color: "#f4c04a" }, Math.max(start, t)));
+      words.forEach(({ span, at: t }) => tl.set(span, { color: "var(--accent, #f4c04a)" }, Math.max(start, t)));
       tl.set(caption, { autoAlpha: 0 }, end);
     });
 

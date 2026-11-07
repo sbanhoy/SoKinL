@@ -8,7 +8,7 @@
   --ink-2: color-mix(in srgb, var(--ink, #071018) 94%, var(--paper, #f2f7ff));
   --paper: #f2f7ff;
   --cyan: #46c8ff;
-  --muted: #8fa5b8;
+  --muted: rgb(var(--paper-rgb, 242 247 255) / 0.72);
   --ok: #57e39b;
 }
 
@@ -48,12 +48,12 @@ html, body {
 .scene-kicker {
   display: inline-flex; align-self: flex-start;
   padding: 12px 24px; border: 2px solid var(--cyan); border-radius: 999px;
-  background: var(--ink, #071018); color: var(--cyan);
+  background: var(--ink, #071018); color: var(--paper, #f2f7ff);
   font-size: 24px; font-weight: 800; letter-spacing: 3px;
 }
 
 .scene-title {
-  margin-top: 24px; color: #fff;
+  margin-top: 24px; color: var(--paper, #f2f7ff);
   font-size: 82px; line-height: 1.04; font-weight: 800; letter-spacing: -1px;
 }
 .layout-cover .scene-title { font-size: 92px; }
@@ -67,8 +67,8 @@ html, body {
   font-size: 74px; line-height: 1.16; font-weight: 800; letter-spacing: -1px;
   color: #cfdcea;
 }
-.sentence .w { color: #93a6b8; transition: none; }
-.sentence .w.lit { color: #ffffff; }
+.sentence .w { color: rgb(var(--paper-rgb, 242 247 255) / 0.62); transition: none; }
+.sentence .w.lit { color: var(--paper, #f2f7ff); }
 
 .vi {
   margin-top: 34px;
@@ -83,12 +83,12 @@ html, body {
   display: flex; align-items: center; gap: 20px;
   padding: 22px 26px; border-radius: 16px;
   background: var(--ink-2); border: 2px solid rgba(70, 200, 255, .28);
-  color: #fff; font-size: 40px; font-weight: 700;
+  color: var(--paper, #f2f7ff); font-size: 40px; font-weight: 700;
 }
 .option .key {
   flex: 0 0 auto; width: 52px; height: 52px; border-radius: 12px;
   display: grid; place-items: center;
-  background: rgba(70, 200, 255, .18); color: var(--cyan);
+  background: rgb(var(--accent-rgb, 70 200 255) / 0.18); color: var(--accent, #46c8ff);
   font-size: 28px; font-weight: 800;
 }
 
@@ -96,7 +96,7 @@ html, body {
   margin-top: 32px; align-self: flex-start;
   padding: 26px 32px; border-radius: 18px;
   background: rgba(87, 227, 155, .14); border: 2px solid var(--ok);
-  color: var(--ok); font-size: 46px; font-weight: 800; line-height: 1.24;
+  color: var(--paper, #f2f7ff); font-size: 46px; font-weight: 800; line-height: 1.24;
 }
 
 .cta {
@@ -109,7 +109,7 @@ html, body {
 #el-brand {
   position: absolute; z-index: 40; top: 150px; left: 76px;
   display: flex; align-items: center; gap: 12px;
-  color: #fff; font-size: 24px; font-weight: 800; letter-spacing: 3px;
+  color: var(--paper, #f2f7ff); font-size: 24px; font-weight: 800; letter-spacing: 3px;
 }
 #el-brand .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--cyan); }
 
@@ -122,11 +122,11 @@ html, body {
   position: absolute; left: 80px; bottom: 300px; width: 920px;
   display: flex; flex-wrap: wrap; gap: 8px 12px; justify-content: center;
   min-height: 84px; padding: 16px 24px; border-radius: 18px;
-  background: color-mix(in srgb, var(--ink, #071018) 58%, black); color: #fff;
+  background: var(--ink, #071018); color: var(--paper, #f2f7ff);
   font-size: 42px; line-height: 1.15; font-weight: 700; text-align: center;
   visibility: hidden; opacity: 0;
 }
-.el-caption span { color: #fff; }
+.el-caption span { color: var(--paper, #f2f7ff); }
 
 .drift {
   position: absolute; inset: -13%;

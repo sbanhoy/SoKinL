@@ -7,7 +7,7 @@
   --paper: #fff6ec;
   --fire: #ff7a1a;
   --cream: #ffd9a8;
-  --muted: #b7a493;
+  --muted: rgb(var(--paper-rgb, 255 246 236) / 0.62);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -51,11 +51,11 @@ html, body {
 }
 
 .scene-title {
-  margin-top: 26px; color: #fff;
+  margin-top: 26px; color: var(--paper, #fff6ec);
   font-size: 86px; line-height: 1.03; font-weight: 800; letter-spacing: -2px;
 }
 .layout-hook .scene-title { font-size: 94px; }
-.layout-cta .scene-title { color: var(--fire); }
+.layout-cta .scene-title { color: var(--accent, #ff7a1a); }
 
 .scene-note { margin-top: 24px; color: var(--muted); font-size: 34px; font-weight: 600; line-height: 1.3; }
 
@@ -71,7 +71,7 @@ html, body {
   display: flex; align-items: center; gap: 20px;
   padding: 24px 26px; border-radius: 16px; background: var(--ink-2);
   border-left: 6px solid var(--fire);
-  color: #fff; font-size: 40px; line-height: 1.26; font-weight: 700;
+  color: var(--paper, #fff6ec); font-size: 40px; line-height: 1.26; font-weight: 700;
 }
 .point .idx {
   flex: 0 0 auto; width: 46px; height: 46px; border-radius: 50%;
@@ -101,7 +101,7 @@ html, body {
 #pl-brand {
   position: absolute; z-index: 40; top: 150px; left: 72px;
   display: flex; align-items: center; gap: 12px;
-  color: #fff; font-size: 24px; font-weight: 800; letter-spacing: 3px;
+  color: var(--paper, #fff6ec); font-size: 24px; font-weight: 800; letter-spacing: 3px;
 }
 #pl-brand .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--fire); }
 
@@ -111,11 +111,11 @@ html, body {
   position: absolute; left: 80px; bottom: 380px; width: 920px;
   display: flex; flex-wrap: wrap; gap: 8px 14px; justify-content: center; align-items: center;
   min-height: 92px; padding: 16px 24px; border-radius: 18px;
-  background: color-mix(in srgb, var(--ink, #0b0704) 40%, black); color: #fff;
+  background: var(--ink, #0b0704); color: var(--paper, #fff6ec);
   font-size: 46px; line-height: 1.15; font-weight: 800; text-align: center;
   visibility: hidden; opacity: 0;
 }
-.pl-caption span { color: #fff; }
+.pl-caption span { color: var(--paper, #fff6ec); }
 
 .drift {
   position: absolute; inset: -14%;

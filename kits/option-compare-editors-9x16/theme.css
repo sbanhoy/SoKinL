@@ -39,5 +39,5 @@ em { font-style: normal; color: var(--accent); }
 .cap { position: absolute; left: 80px; width: 820px; bottom: 300px; display: flex; justify-content: flex-start; }
 .cap-box { max-width: 100%; padding: 10px 22px 10px 20px; border-left: 4px solid var(--act); background: rgb(var(--paper-rgb, 10 12 22) / 0.82); font: 700 46px/1.3 var(--body); }
 .cw { color: rgb(var(--ink-rgb, 244 242 236) / 0.55); }
-.cw[data-s="on"] { color: var(--act); }
+.cw[data-s="on"] { color: var(--accent, var(--act)); }
 .cw[data-s="done"] { color: var(--ink); }

@@ -99,7 +99,7 @@
       // karaoke tại chỗ: từ sáng đúng lúc giọng đọc tới từ đó
       if (sentence) {
         sentence.spans.forEach((span, i) => {
-          tl.set(span, { color: "#ffffff" }, Math.max(timing.start, sentence.at[i]));
+          tl.set(span, { color: "var(--paper, #f2f7ff)" }, Math.max(timing.start, sentence.at[i]));
         });
         // câu đọc xong thì hạ sáng cả câu về màu nền để mắt chuyển xuống nghĩa Việt
         if (line) tl.to(sentence.box, { color: "#c3d3e2", duration: 0.3 }, Math.min(timing.end - 0.25, line.off + 0.15));

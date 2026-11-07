@@ -2,16 +2,16 @@
    ~54 px with #dfdfdf lines, navy ink #252e3b, green wordmark top-right, white cards with ink border and a small hard shadow, flat charts).
    Same token names as night-teal.css: tb-base.css / tb-scenes.css read only these, so every scene type works in both looks. */
 :root {
-  --bg: #f2f2f2; --grid: #dfdfdf; --cell: 54px;
+  --bg: var(--paper, #f2f2f2); --grid: rgb(var(--ink-rgb, 37 46 59) / 0.12); --cell: 54px;
   --mint: #1f9a5a; --blue: #4a6fd0; --amber: #c28500; --red: #e04848; --orange: #d4621f;
   --accent: var(--orange); --em: #e04848;
-  --ink: #252e3b; --mute: #7d8794; --mute-dim: rgba(37, 46, 59, 0.55);
-  --card: #ffffff; --card-line: #252e3b; --line-alpha: 1;
-  --card-glow: 4px 4px 0 rgba(37, 46, 59, 0.16);
+  --ink: #252e3b; --mute: rgb(var(--ink-rgb, 37 46 59) / 0.62); --mute-dim: rgb(var(--ink-rgb, 37 46 59) / 0.55);
+  --card: var(--surface, #ffffff); --card-line: var(--ink, #252e3b); --line-alpha: 1;
+  --card-glow: 4px 4px 0 rgb(var(--ink-rgb, 37 46 59) / 0.16);
   --sans: "Be Vietnam Pro", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace;
   --wordmark: var(--mint);
   --cap-wait: var(--mute-dim); --cap-now: var(--ink); --cap-key: #e04848;
-  --on-tone: #ffffff; --rail: rgba(37, 46, 59, 0.4); --track: rgba(37, 46, 59, 0.1); --row-line: #252e3b; --term-ink: #f0f0f0;
+  --on-tone: #ffffff; --rail: rgb(var(--ink-rgb, 37 46 59) / 0.4); --track: rgb(var(--ink-rgb, 37 46 59) / 0.1); --row-line: var(--ink, #252e3b); --term-ink: var(--surface, #f0f0f0);
   /* multi-colour word logo: one colour per letter (storyboard "wordmarkMulti": true) */
   --l1: #23395d; --l2: #b3841e; --l3: #e04848; --l4: #6b4fbb; --l5: #23897d;
 }

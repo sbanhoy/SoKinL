@@ -8,7 +8,7 @@
   --surface: color-mix(in srgb, var(--paper, #000000) 90%, var(--ink, #ffffff));
   --accent: #00ffcc;
   --accent2: #ff007f;
-  --mute: #a1a1aa;
+  --mute: rgb(var(--ink-rgb, 161 161 170) / 0.62);
   --display: "Be Vietnam Pro", sans-serif;
   --mono: "JetBrains Mono", monospace;
   --track: -0.045em;
@@ -19,7 +19,7 @@
 /* ---------- style 1: neon signal ---------- */
 #root[data-style="neon-signal"] {
   --bg: color-mix(in srgb, var(--paper, #000000) 96%, var(--ink, #ffffff)); --ink: color-mix(in srgb, var(--ink, #ffffff) 96%, var(--paper, #000000)); --surface: color-mix(in srgb, var(--paper, #000000) 90%, var(--ink, #ffffff));
-  --accent: #00ffcc; --accent2: #ff007f; --mute: #a1a1aa;
+  --accent: #00ffcc; --accent2: #ff007f; --mute: rgb(var(--ink-rgb, 161 161 170) / 0.62);
   --track: -0.05em; --weight: 800;
   --glow: 0 0 42px rgba(0, 255, 204, 0.5);
 }

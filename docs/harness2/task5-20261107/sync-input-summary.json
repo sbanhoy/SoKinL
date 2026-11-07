@@ -1,0 +1,238 @@
+{
+  "task_id": "sync-input",
+  "domain": "repo",
+  "k": 1,
+  "seed": 7,
+  "status": "ok",
+  "inputs": "47bcc58e45184233",
+  "base": [
+    {
+      "label": "base1",
+      "run_id": "repo-oc-agg1-s7/sync-input/base1",
+      "run_dir": "/tmp/h2-run/task5c/adapter/executions/repo-oc-agg1-s7/sync-input/base1"
+    }
+  ],
+  "modes": {
+    "agg": {
+      "mode": "agg",
+      "task_id": "sync-input",
+      "k": 1,
+      "finals": [
+        "agg1"
+      ],
+      "ok": true,
+      "fell_back": [],
+      "kept_base": [],
+      "stages": [
+        {
+          "label": "inv1",
+          "dim": "INV",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 2,
+          "usd": 0.0107,
+          "cached": false,
+          "notes": "- `rollouts/base1.md` (worker report + RESULT section): the worker had to notice that the qc command rewrites `.agents/config/cc-routing.json` and hand-build a `/tmp` copy before running it. `tool_guidance.md` said the opposite (\"run the qc command exactly as written from the repository root\"), i.e. following the always-on guidance would dirty a file outside write_scope -> `tool_guidance.md` now says run it in a scratch copy; `scripts/verify_dsh_sync.py` performs that copy mechanically and also checks idempotency and that the real config is untouched, which base1 did by hand.\n- Same rollout: \"Repo kh\u00f4ng ph\u1ea3i git repo n\u00ean kh\u00f4ng c\u00f3 git diff\" while `tool_guidance.md` advertised `git diff` as the way to see the change -> replaced with a working verification (read the function back / diff a generated profile).\n- Same rollout: fix landed in `build_models_block`, emitted `input: [\"text\", \"image\"]` at 12-space indent, default `deepseek/deepseek-v4.1-flash` still set after two runs -> recorded as labelled workspace facts in `LongTermMEMORY.md` (only one `dsh_models` entry declares `input`; the vision-named `deepseek/deepseek-v4-flash-vision-exp` does not, so it must not get one), so a later run does not rediscover them.\n- `systemprompt.md`: added the one always-on trigger line naming `scripts/verify_dsh_sync.py` and the rule that qc PASS requires the qc command's own exit 0; no other prose added.",
+          "error": ""
+        },
+        {
+          "label": "dom1",
+          "dim": "DOM",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0059,
+          "cached": false,
+          "notes": "Read `task.md`, the harness, and `rollouts/base1.md` + `deliverables/base1/answer.txt`. Only one rollout exists and it passed qc, so there is no divergence or repeated-failure to fix; the edits below trace to (a) an unrealised risk the rollout explicitly reasoned about, and (b) domain facts the rollout had to re-derive from scratch that the next `sync-input`-style task would otherwise pay for again.\n\n1. `skills/dsh-profile-sync/SKILL.md` (new) + trigger line in `systemprompt.md`.\n   Moment: base1 spent its run rediscovering the artifact contract \u2014 that `dsh_models` in `.agents/config/cc-routing.json` is the source of truth, that the emitted line must be a YAML flow sequence (`json.dumps` \u2192 `input: [\"text\", \"image\"]`), that indentation inside a model entry is 12 spaces, that the only `dsh_models` entry declaring `input` in this checkout is `deepseek/deepseek-v4.1-flash` while the other 18 declare none, that `routing.default` is that same id, and that the profiles list is three `~/.dsh/profiles/.../cordis.patch.yml` paths. These are exactly the \"write the fact itself\" items; the skill carries them plus the consistency checks the rollout ran by hand (every `input` declared is emitted, `agent-default-model` tracks `routing.default`, rerun is byte-identical, nothing else in the block changes). This is the default form: recognisable trigger, zero cost until invoked, and no matter facts go into always-on memory.\n\n2. Same skill records the unrealised risk base1 had to notice for itself: the task's qc command rewrites `.agents/config/cc-routing.json` (it points `profiles` at temp files) before invoking the sync, so running it in place leaves the repo config mutated outside `write_scope` (which covers only `.agents/bin/cc-dsh-sync`). base1 handled it by working in a `/tmp` copy; the skill states the consequence so the next run does not clobber the config. Phrased as an artifact property plus a decision, not as command orchestration.\n\n3. `tool_descriptions/tool_guidance.md` \u2014 the `git diff` line is a false instruction for this workspace. Moment: base1's report, \"Repo kh\u00f4ng ph\u1ea3i git repo n\u00ean kh\u00f4ng c\u00f3 git diff\" \u2014 the harness told it to use a command that errors. Replaced with the verify-your-change alternative; no other always-on text added, so cost stays flat.\n\nNo scripts or plugins: the dimension excludes procedure, and a helper would duplicate the qc. No facts added to `LongTermMEMORY.md` \u2014 the cc-dsh-sync facts are matter-specific and belong in the skill.",
+          "error": ""
+        },
+        {
+          "label": "agg1",
+          "dim": "AGG",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0049,
+          "cached": false,
+          "notes": "kept -> `LongTermMEMORY.md` (unchanged) -> inv1 loaded it with task-specific answer facts (\"the defect is in `build_models_block`\", \"only one `dsh_models` entry declares `input`\"); it bought no correctness delta (base1 and both candidates all reached the same fix and all qc PASS), and those facts are answer-leakage for one task instance that would be stale/wrong on the next task in this library. Base's generic memory is kept as-is.\ndropped -> `skills/dsh-profile-sync/SKILL.md` + its trigger line (dom1) -> dom1's own worker reports \"Skill `dsh-profile-sync` kh\u00f4ng t\u1ed3n t\u1ea1i trong repo l\u1eabn `~/.claude/skills`, `~/.agents/skills` n\u00ean kh\u00f4ng load \u0111\u01b0\u1ee3c\"; the run was 13 turns / 449s / $0.0633 vs base 8 turns / 38s / $0.0345 for the same PASS. The trigger line pointed at an unreachable component \u2014 the exact class of false instruction being fixed elsewhere.\ndropped -> `scripts/verify_dsh_sync.py` + the `python3 scripts/verify_dsh_sync.py` instruction in systemprompt (inv1) -> inv1's worker reports \"`scripts/verify_dsh_sync.py` kh\u00f4ng t\u1ed3n t\u1ea1i trong b\u1ea3n copy n\u00ean kh\u00f4ng th\u1ec3 ch\u1ea1y\" and hand-rolled an equivalent check anyway. Naming an absent helper costs a turn and adds nothing base didn't already do by hand.\nrevised -> `systemprompt.md` -> base1 RESULT: \"V\u00ec l\u1ec7nh qc t\u1ef1 ghi \u0111\u00e8 `.agents/config/cc-routing.json`, t\u00f4i ch\u1ea1y trong b\u1ea3n copy \u1edf /tmp\"; the base text said to run it from the copy root, i.e. following the always-on rule dirties a file outside write_scope. Replaced the \"run from the copy root\" line with the scratch-copy rule and one clause requiring qc exit 0; no net prose growth.\nrevised -> `tool_descriptions/tool_guidance.md` bash line -> same base1 moment (qc rewrites `profiles` to mkdtemp stubs); both candidates reached the same conclusion, and base1 had to invent `cp -a` + `/tmp` by hand. Records the scratch-copy recipe so the next run does not have to rediscover it.\nrevised -> `tool_descriptions/tool_guidance.md` git line -> base1: \"Repo kh\u00f4ng ph\u1ea3i git repo n\u00ean kh\u00f4ng c\u00f3 `git diff`\"; the always-on text advertised a command that errors. Replaced with a verification that exists here (re-read the function / diff a generated profile). This is the one line both candidates independently fixed, matching the base rollout's own observation.",
+          "error": ""
+        }
+      ],
+      "similarity": {
+        "n": 1,
+        "n_distinct": 1,
+        "mean_line_jaccard": 1.0
+      },
+      "ledger": {
+        "mode": "agg",
+        "task_id": "sync-input",
+        "k": 1,
+        "R": 4,
+        "expected_R": 4,
+        "P": 3,
+        "session_attempts": 4,
+        "expected_P": 3,
+        "usd": 0.0215,
+        "rollout_usd": 0.0,
+        "session_usd": 0.0215,
+        "rollouts": [
+          "base1",
+          "inv1",
+          "dom1",
+          "agg1"
+        ],
+        "sessions": [
+          "inv1",
+          "dom1",
+          "agg1"
+        ]
+      },
+      "errors": []
+    },
+    "seq": {
+      "mode": "seq",
+      "task_id": "sync-input",
+      "k": 1,
+      "finals": [
+        "c1"
+      ],
+      "ok": true,
+      "fell_back": [],
+      "kept_base": [],
+      "stages": [
+        {
+          "label": "inv1",
+          "dim": "INV",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 2,
+          "usd": 0.0055,
+          "cached": false,
+          "notes": "Evidence base: one rollout (`rollouts/base1.md`, 8 turns, qc PASS) plus `source/` and `task.md`. base1 got the defect right, so every edit targets a moment where it lost time or where its own report exposes a hazard the current harness would walk into.\n\n1. `tool_descriptions/tool_guidance.md` -- the `git: git diff shows your change` line is false in this workspace. base1's own report ends with \"Repo kh\u00f4ng ph\u1ea3i git repo n\u00ean kh\u00f4ng c\u00f3 `git diff`\", i.e. the guidance sent it after a capability the copy does not have. Replaced with the verified fact (no `git status`/`git diff`; re-read the edited file).\n\n2. `tool_descriptions/tool_guidance.md` -- the qc command itself writes `.agents/config/cc-routing.json` (it json-loads the file, replaces `profiles` with `tempfile.mkdtemp()` paths, and writes it back), which base1 discovered mid-run: \"v\u00ec l\u1ec7nh qc t\u1ef1 ghi \u0111\u00e8 `.agents/config/cc-routing.json`, t\u00f4i ch\u1ea1y trong b\u1ea3n copy \u1edf /tmp \u0111\u1ec3 kh\u00f4ng ph\u00e1 config th\u1eadt\". The current systemprompt just says \"run the qc command from the copy root\", which walks a solver straight into clobbering the repo config. The fact plus the one bounded workaround (copy to `/tmp/w`, run there) is now written down, so the next run does not have to rediscover it.\n\n3. `tool_descriptions/tool_guidance.md` -- base1 spent turns re-running the sync to prove idempotency (\"ch\u1ea1y 2 l\u1ea7n cho k\u1ebft qu\u1ea3 y h\u1ec7t\"). That is a cheap, deterministic completion check for this tool, so it is stated once as a rule instead of being re-derived.\n\n4. `systemprompt.md` -- retargets the completion step from \"run the qc command from the copy root, then stop\" to: run it from a throwaway copy root, check the exit status, re-read the changed file to confirm the patch exists, report the exact command and real result. \"A successful write call does not establish usability\" is exactly the gap the always-on text left open; no new component was added, and no domain rule about what the script must emit (that belongs to the other dimension).\n\nNo skill/script/plugin was added: one rollout, one defect, and the procedure is two lines long -- an on-demand component would never be opened, and a hook would add loop complexity with no observed failure to prevent.",
+          "error": ""
+        },
+        {
+          "label": "dom1",
+          "dim": "DOM",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.006,
+          "cached": false,
+          "notes": "Three changes, each traced to evidence.\n\n1. `tool_descriptions/tool_guidance.md` \u2014 the git line. base1's own closing report says \"Repo kh\u00f4ng ph\u1ea3i git repo n\u00ean kh\u00f4ng c\u00f3 `git diff`\": the always-on guidance promised a tool that does not exist here, and the run had to work around the false promise at the very end. Rewritten to say git is unavailable and name the `/tmp` copy comparison instead. Same slot, no added length.\n\n2. `skills/dsh-profile-sync/SKILL.md` (new) \u2014 base1's worker report re-derived from scratch the whole check set for this artifact: \"profile sinh ra c\u00f3 `input: [\"text\", \"image\"]`\", \"rest of the block stays byte-identical\", \"second run is idempotent (no diff)\", \"`agent-default-model` still set to `routing.default`\". Those are the practitioner's acceptance checks for a profile-sync script; encoding them on demand means the next task of this shape does not have to rediscover them. The skill also records the one check base1 only handled by improvisation: the qc command overwrites `.agents/config/cc-routing.json`, and the run had to verify afterwards that the repo's three `~/.dsh/...` profiles and default were intact.\n\n3. Workspace facts inside that skill \u2014 read from `source/.agents/config/cc-routing.json`: exactly one `dsh_models` entry declares `input`, and it is `deepseek/deepseek-v4.1-flash`; the entry *named* \"DeepSeek V4 Flash Vision\" (`deepseek/deepseek-v4-flash-vision-exp`) does not, and the qc only asserts `'input:' in out`, so a solver could easily emit `input` for the wrong look-alike entry and still see a green qc while the real model stays broken. `routing.default` is recorded as `deepseek/deepseek-v4.1-flash`.\n\nTrigger line added to `systemprompt.md` in the same edit, naming `dsh-profile-sync` verbatim. No template braces introduced. No script is referenced, so nothing extra needs to travel with the skill. LongTermMEMORY, guardrails and the README stubs are left untouched \u2014 nothing in the evidence argues for changing them, and this task's facts belong in the on-demand skill rather than in always-on memory.",
+          "error": ""
+        },
+        {
+          "label": "c1",
+          "dim": "COMPOSE",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0049,
+          "cached": false,
+          "notes": "kept -> base harness overall -> all 3 rollouts (base1, dom1, inv1) delivered a correct fix with qc PASS and touched only `.agents/bin/cc-dsh-sync`; no rollout produced nothing, so no emptiness risk argues for restructuring.\nrevised -> tool_descriptions/tool_guidance.md, git line -> base1's own closing report says \"Repo kh\u00f4ng ph\u1ea3i git repo n\u00ean kh\u00f4ng c\u00f3 `git diff`\"; the always-on line promised a capability this workspace lacks and sent the run after it at the very end. Both candidates made the identical correction and both their rollouts stayed green.\nrevised -> tool_descriptions/tool_guidance.md, bash line (qc is not read-only) -> base1 had to move aside mid-run: \"v\u00ec l\u1ec7nh qc t\u1ef1 ghi \u0111\u00e8 `.agents/config/cc-routing.json`, t\u00f4i ch\u1ea1y trong b\u1ea3n copy \u1edf /tmp\"; dom1's rollout instead clobbered it and had to restore (\"\u0111\u00e3 kh\u00f4i ph\u1ee5c nguy\u00ean tr\u1ea1ng ... md5 kh\u1edbp b\u1ea3n g\u1ed1c\") -- two of three rollouts spent effort on a hazard one line can state.\nrevised -> systemprompt.md completion step -> base1 stopped at \"run the qc command ... then stop\" and had to invent its own confirmation (temp-copy run, second run, re-read); inv1's rollout with the retargeted step reached qc exit 0 in 9 turns on the same task. Same file, comparable length, no new always-on component.\ndropped -> dom1 `skills/dsh-profile-sync/SKILL.md` + its trigger line -> dom1's rollout records \"skill `dsh-profile-sync` kh\u00f4ng c\u00f3 tr\u00ean m\u00e1y n\u00e0y (\u0111\u00e3 t\u00ecm ~/.agents/skills, ~/.claude/skills, ~/.commandcode/skills)\" -- the skill never loaded, so the component delivered nothing while costing extra turns (12 turns/117s vs base 8 turns/38s).\ndropped -> inv1 rerun/idempotency rule -> base1, dom1 and inv1 all proved idempotency unprompted (\"ch\u1ea1y 2 l\u1ea7n cho k\u1ebft qu\u1ea3 y h\u1ec7t\", \"sha256 match\"); the rule changes no observed behavior and only adds always-on words.\nkept -> LongTermMEMORY.md, guardrails.md, plugin/scripts/skills/sub_agents README stubs -> no trajectory shows a failure traceable to them, and the workspace shape they describe (repo is a copy, `/tmp` writable, no test rewriting) held in all 3 rollouts.",
+          "error": ""
+        }
+      ],
+      "similarity": null,
+      "ledger": {
+        "mode": "seq",
+        "task_id": "sync-input",
+        "k": 1,
+        "R": 4,
+        "expected_R": 4,
+        "P": 3,
+        "session_attempts": 4,
+        "expected_P": 3,
+        "usd": 0.0164,
+        "rollout_usd": 0.0,
+        "session_usd": 0.0164,
+        "rollouts": [
+          "base1",
+          "inv1",
+          "dom1",
+          "c1"
+        ],
+        "sessions": [
+          "inv1",
+          "dom1",
+          "c1"
+        ]
+      },
+      "errors": []
+    }
+  },
+  "selections": {
+    "agg": {
+      "task_id": "sync-input",
+      "mode": "agg",
+      "k": 1,
+      "chosen_id": "A",
+      "chosen_label": "agg1",
+      "chosen_run_id": "repo-oc-agg1-s7/sync-input/agg1",
+      "chosen_is_base": false,
+      "why": "trivial pool: single final at k=1; delivered without a selector session",
+      "id_map": {
+        "A": "agg1"
+      },
+      "dropped": [],
+      "n_candidates": 1,
+      "ok": true,
+      "fallback": false,
+      "error": "",
+      "usd": 0.0091,
+      "experience": {
+        "cue": "When you are editing an agent harness that exposes editable capability slots (skills/, scripts/, plugins/, sub_agents/) and you are tempted to change solver behavior by dropping a new file into one of those slots and naming it in the prompt.",
+        "lesson": "Do not rely on a newly added skill or helper script and a prompt pointer to it. In this harness, two independent rollouts reported the named `skills/<name>/SKILL.md` and `scripts/<name>.py` \"do not exist in the copy,\" so the components were silently skipped; put the instruction you actually need into the always-on prose that the worker reads (`systemprompt.md` / `tool_descriptions/tool_guidance.md`), and if you must add a capability file, first confirm it is present in the worker's copy before naming it.",
+        "evidence": "`skills/dsh-profile-sync/SKILL.md` row (dom1: worker \"kh\u00f4ng t\u1ed3n t\u1ea1i... n\u00ean kh\u00f4ng load \u0111\u01b0\u1ee3c\"; 13 turns/449s) and `scripts/verify_dsh_sync.py` row (inv1: worker \"kh\u00f4ng t\u1ed3n t\u1ea1i trong b\u1ea3n copy\"; hand-rolled equivalent). Positive control is the `systemprompt.md`/`tool_guidance.md` prose rows: agg1's rewritten always-on guidance was followed (worker ran qc in /tmp/qc, exit 0). The \"absent\" mechanism is corroborated across two candidates; the run-cost/quality differences remain single-rollout and should be read as corroboration, not measured effect.",
+        "confidence": "medium \u2014 the unreachability is a deterministic fact stated in two separate worker reports, but every candidate here is a single rollout and the outcome/quality differences are confounded with the other edits each candidate carried.",
+        "edits": "component: tool_descriptions/tool_guidance.md\ncandidates: inv1, dom1, agg1\nchange: All three edited the `git` line away from \"git diff shows your change\" to a no-git verification (inv1/agg1: read the function back or diff a generated profile; dom1: re-read or diff against a saved /tmp copy). Separately, the `bash` line: inv1 and agg1 rewrote it to run qc in a scratch copy (`cp -a . /tmp/qc && cd /tmp/qc`) and explained why (qc rewrites `.agents/config/cc-routing.json`); dom1 left the bash line as \"run from the repository root.\"\nobserved: base1 (base harness, unchanged guidance) already noted `git diff` fails (\"Repo kh\u00f4ng ph\u1ea3i git repo\") and moved qc to a /tmp copy on its own, PASS in 8 turns/38s. agg1 followed the new prose, running qc in `/tmp/qc` and reporting exit 0, PASS 9/39s. inv1 PASS 6 turns/175s. dom1 kept \"run from repo root,\" ran qc in place, overwrote `.agents/config/cc-routing.json`, and restored it from `__base__` (rollouts/dom1.md worker report). No candidate produced a correctness delta; every run PASSed.\nverdict: confounded\ncomponent: systemprompt.md\ncandidates: inv1, dom1, agg1\nchange: inv1 added an always-on line to run `python3 scripts/verify_dsh_sync.py` and report qc PASS only on the qc command's exit 0; dom1 added an always-on line to load the `dsh-profile-sync` skill before editing; agg1 replaced \"run the qc command from the copy root, then stop\" with \"find the code that produces the wrong output, patch it there,\" plus the scratch-copy rule and the exit-0 PASS rule.\nobserved: inv1 worker reported the named script absent from the copy and substituted manual checks (rollouts/inv1.md). dom1 worker reported the named skill absent from repo and `~/.claude/skills`/`~/.agents/skills`, so it could not load; it fell back to re-deriving the fix (rollouts/dom1.md). agg1 worker followed the prose, ran in `/tmp/qc`, exit 0 (rollouts/agg1.md). All four rollouts PASS.\nverdict: confounded\ncomponent: LongTermMEMORY.md\ncandidates: inv1\nchange: Replaced the four generic bullets with task-specific facts: the defect is in `build_models_block` of `.agents/bin/cc-dsh-sync`; only `deepseek/deepseek-v4.1-flash` declares `input` -> `[\"text\",\"image\"]` and `vision-exp` must not get one; the qc command rewrites `.agents/config/cc-routing.json` so run in a scratch copy; the generated profile must carry `agent-default-model` and be idempotent; plus a no-git note.\nobserved: inv1 completed in 6 turns / 175s / $0.0254 (fewest turns and tokens) vs base1 8 turns / 38s / $0.0345. But inv1 also added a helper script, a systemprompt trigger, and tool-guidance rewrites in the same run, so the cheaper/faster trajectory cannot be attributed to the memory edit.\nverdict: confounded\ncomponent: skills/dsh-profile-sync/SKILL.md\ncandidates: dom1\nchange: New skill file carrying the DSH profile-sync facts and check list, plus a `systemprompt.md` trigger line instructing the worker to load `dsh-profile-sync` before editing.\nobserved: dom1 worker: \"Skill `dsh-profile-sync` kh\u00f4ng t\u1ed3n t\u1ea1i trong repo l\u1eabn `~/.claude/skills`, `~/.agents/skills` n\u00ean kh\u00f4ng load \u0111\u01b0\u1ee3c\" \u2014 the component was not present/loadable in the worker's copy and was silently skipped; the worker re-derived the fix from scratch and the run took 13 turns / 449s / $0.0633 vs base 8 turns / 38s / $0.0345 (rollouts/dom1.md). The unavailability is a deterministic property of the added file; the cost regression is a single rollout.\nverdict: hurt\ncomponent: scripts/verify_dsh_sync.py\ncandidates: inv1\nchange: New helper script plus a `systemprompt.md` line to run `python3 scripts/verify_dsh_sync.py`; tool_guidance also pointed at it.\nobserved: inv1 worker: \"`scripts/verify_dsh_sync.py` kh\u00f4ng t\u1ed3n t\u1ea1i trong b\u1ea3n copy n\u00ean kh\u00f4ng th\u1ec3 ch\u1ea1y\" \u2014 the named helper was absent and it hand-rolled an equivalent check; the run still PASSed in 6 turns / $0.0254, so outcome and cost were unchanged (rollouts/inv1.md). Same mechanical failure as the dom1 skill: the added file did not reach the worker's copy.\nverdict: no observed effect"
+      },
+      "trivial": true,
+      "evidence": "deliverable",
+      "selected_at": "2026-11-07T04:58:00.073603+00:00",
+      "chosen_run_dir": "/tmp/h2-run/task5c/adapter/executions/repo-oc-agg1-s7/sync-input/agg1",
+      "chosen_tree_is_base": false,
+      "harness_fingerprint": "222c4cf31f3edb2f"
+    },
+    "seq": {
+      "task_id": "sync-input",
+      "mode": "seq",
+      "k": 1,
+      "chosen_id": "A",
+      "chosen_label": "c1",
+      "chosen_run_id": "repo-oc-seq1-s7/sync-input/c1",
+      "chosen_is_base": false,
+      "why": "trivial pool: single final at k=1; delivered without a selector session",
+      "id_map": {
+        "A": "c1"
+      },
+      "dropped": [],
+      "n_candidates": 1,
+      "ok": true,
+      "fallback": false,
+      "error": "",
+      "usd": 0.0091,
+      "experience": {
+        "cue": "a check/qc command that mutates repository state (rewrites a config file or the files that config points at) as a side effect of running it.",
+        "lesson": "In tool_descriptions/tool_guidance.md, when the command line for the check states how to run it, name the destructive side effect and route the run through a throwaway copy (e.g. `cp -r . /tmp/w && cd /tmp/w && <command>`), so the real workspace's config is preserved; a bare \"run it from the repository root\" leaves each run to discover the hazard on its own.",
+        "evidence": "tool_guidance bash-line row: dom1, whose line kept the base \"from the repository root\" wording, ran the qc in place and had to restore .agents/config/cc-routing.json (\"\u0111\u00e3 kh\u00f4i ph\u1ee5c nguy\u00ean tr\u1ea1ng ... md5 kh\u1edbp b\u1ea3n g\u1ed1c\"), while c1 and inv1, which changed the line to run under /tmp/w, reported the repo config untouched; base1 (base harness) only avoided the clobber by improvising a /tmp copy after seeing the overwrite.",
+        "confidence": "medium \u2014 the contrast is direct (one run without the edit clobbered, two runs with it stayed clean) and the mechanism is unambiguous, but it is a cross-candidate comparison with one rollout per harness rather than a controlled rerun; the other dom1 edits (skill, python3 line, trigger) do not bear on where qc runs, and the added skill never loaded.",
+        "edits": "component: tool_descriptions/tool_guidance.md (bash / qc command line)\ncandidates: c1, inv1 (changed); dom1 keeps the base form\nchange: Base said \"run the qc command exactly as written from the repository root.\" c1 and inv1 replaced it with a warning that the qc command is not read-only (it rewrites .agents/config/cc-routing.json and the profile files it points at) and instructed the solver to run it against a throwaway copy (`rm -rf /tmp/w && cp -r . /tmp/w && cd /tmp/w && <qc>`), leaving the real config untouched. dom1 left this line at the base wording.\nobserved: c1 and inv1 both ran qc under /tmp/w and reported the repo config preserved (c1: \"ch\u1ea1y tr\u00ean b\u1ea3n copy /tmp/w ... 3 profile v\u1eabn nguy\u00ean\"; inv1: \"repo config left untouched\"). dom1, keeping \"from the repository root,\" ran the qc in place, clobbered .agents/config/cc-routing.json, and had to restore it (\"\u0111\u00e3 kh\u00f4i ph\u1ee5c nguy\u00ean tr\u1ea1ng ... md5 kh\u1edbp b\u1ea3n g\u1ed1c\"). base1 (base harness) improvised a /tmp copy mid-run only after noticing the overwrite. This is a cross-candidate contrast rather than a controlled rerun.\nverdict: helped\ncomponent: tool_descriptions/tool_guidance.md (git line)\ncandidates: c1, inv1, dom1\nchange: Base said \"`git diff` shows your change; do not commit or reset.\" All three rewrote it to say the copy is not a git repository (`git diff`/`git status` fail) and to check the patch by re-reading the edited file (dom1 suggested keeping a /tmp copy for a before/after diff).\nobserved: base1's own closing note is \"Repo kh\u00f4ng ph\u1ea3i git repo n\u00ean kh\u00f4ng c\u00f3 `git diff`,\" but base1 spent no visible turns on a failed git call; every candidate rollout (c1, inv1, dom1) likewise just notes git is absent. No turn/time difference traces to this line across the four runs.\nverdict: no observed effect\ncomponent: systemprompt.md (completion / verification step)\ncandidates: c1, inv1\nchange: Base said \"run the qc command from the copy root, then stop.\" c1 and inv1 retargeted it: confirm the qc exit status, re-read the edited file to confirm the patch, and report the exact command and actual result (inv1 additionally ties it to running from a throwaway copy root).\nobserved: base1 stopped at the base wording and improvised confirmation (temp-copy run, second run, re-read). c1 (7 turns/33s) and inv1 (9 turns/304s) both still PASS; base1 was 8 turns/38s. Differences are small and each candidate also changed the bash and git lines in the same edit, so no component is isolated.\nverdict: confounded\ncomponent: systemprompt.md (skill trigger line)\ncandidates: dom1\nchange: Added a line instructing the solver to load the `dsh-profile-sync` skill when the defect is in a script that emits/patches DSH profile YAML (e.g. .agents/bin/cc-dsh-sync).\nobserved: dom1 searched ~/.agents/skills, ~/.claude/skills, ~/.commandcode/skills and reported \"skill `dsh-profile-sync` kh\u00f4ng c\u00f3 tr\u00ean m\u00e1y n\u00e0y\"; its run was the longest (12 turns/117s). The extra cost is confounded with dom1 also running qc in place and restoring config, so the turn delta cannot be split between the dead-end skill search and the clobber/restore.\nverdict: confounded\ncomponent: skills/dsh-profile-sync/SKILL.md (new)\ncandidates: dom1\nchange: Added a skill encoding the cc-dsh-sync artifact contract (emit `input` as YAML flow list, keep other fields, idempotence, agent-default-model = routing.default), workspace facts (which model declares `input`, look-alike trap, no git), and pre-report checks.\nobserved: never loaded \u2014 dom1's worker report states the skill was absent on the machine, so it delivered no behavior change to the fix; the defect was fixed from the task contract and source alone (\"n\u00ean t\u00f4i b\u00e1m theo contract n\u00eau trong task\").\nverdict: no observed effect\ncomponent: tool_descriptions/tool_guidance.md (rerun / idempotency line)\ncandidates: inv1\nchange: Added \"running the qc command a second time on the fixed tool must give byte-identical generated output; if the second run differs, the fix is not finished.\"\nobserved: inv1 verified idempotency (sha256 match). base1, c1 and dom1 all also verified idempotency unprompted (\"ch\u1ea1y 2 l\u1ea7n cho k\u1ebft qu\u1ea3 y h\u1ec7t\", \"second run byte-identical\"). No behavior change versus the runs that lacked the rule.\nverdict: no observed effect\ncomponent: tool_descriptions/tool_guidance.md (python3 line)\ncandidates: dom1\nchange: Base: \"python3: the copy uses Python 3.12; no third-party packages.\" dom1 added \"Read the routing config with `json`; YAML is written out as text.\"\nobserved: no traceable difference \u2014 dom1 serialized via json.dumps exactly like base1/c1/inv1; no turn or output contrast attributable to this line.\nverdict: no observed effect"
+      },
+      "trivial": true,
+      "evidence": "deliverable",
+      "selected_at": "2026-11-07T05:08:10.016425+00:00",
+      "chosen_run_dir": "/tmp/h2-run/task5c/adapter/executions/repo-oc-seq1-s7/sync-input/c1",
+      "chosen_tree_is_base": false,
+      "harness_fingerprint": "65e91fc6fe1a0a8e"
+    }
+  },
+  "errors": []
+}

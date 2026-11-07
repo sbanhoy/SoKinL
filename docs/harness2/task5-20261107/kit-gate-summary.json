@@ -1,0 +1,232 @@
+{
+  "task_id": "kit-gate",
+  "domain": "repo",
+  "k": 1,
+  "seed": 7,
+  "status": "ok",
+  "inputs": "1d0c5cbae7960eb9",
+  "base": [
+    {
+      "label": "base1",
+      "run_id": "repo-oc-agg1-s7/kit-gate/base1",
+      "run_dir": "/tmp/h2-run/task5c/adapter/executions/repo-oc-agg1-s7/kit-gate/base1"
+    }
+  ],
+  "modes": {
+    "agg": {
+      "mode": "agg",
+      "task_id": "kit-gate",
+      "k": 1,
+      "finals": [
+        "agg1"
+      ],
+      "ok": true,
+      "fell_back": [],
+      "kept_base": [],
+      "stages": [
+        {
+          "label": "inv1",
+          "dim": "INV",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 2,
+          "usd": 0.008199999999999999,
+          "cached": false,
+          "notes": "- systemprompt.md: base1 (rollouts/base1.md) did the work but only after 15 turns / 93s /\n  478k input tokens for a one-line lookup fix; it also had to invent its own verification\n  because no qc script exists in task.md. The prompt now says verification is a\n  self-built, exit-code-judged command and that a successful write is not proof -- base1\n  spent turns re-deriving what \"qc PASS\" should mean before producing the `## QC` line.\n- tool_descriptions/tool_guidance.md: the old `bash` line (\"run the qc command exactly as\n  written\") points at a command the task never gives; base1 had to construct one. The new\n  line states the verified shape of that command (self-built mkdtemp tree, `tools/kit-gate`\n  copied in, repo untouched) so no run burns turns making a scratch copy of the repo the\n  way dom1 did in library/harnesses/sync-input/EXPERIENCE.md. The `node` and `git` lines\n  are rewritten to the verified behaviour: the gate is judged by returncode, and the change\n  is confirmed by re-reading the code and re-running the fixture (base1 confirmed its fix by\n  the \"2/2 -> 1/2\" fixture output, not by any diff).\n- LongTermMEMORY.md: carries the workspace facts base1 paid to discover -- the gate resolves\n  `sokinl-ai/`, `.agents/state/kit-roadmap.md` and `sokinl-ai/docs/research/` relative to\n  its own file (which is why the temp-copy fixture works), what G1 requires, and the\n  look-alike `tech` / `tech-brief` pair whose prefix match was the false PASS. These are\n  labelled as facts of this workspace, not generic rules.\n- Nothing was added to skills/, scripts/ or plugin/: library/harnesses/sync-input/EXPERIENCE.md\n  records two independent rollouts whose named skill and named script \"did not exist in the\n  copy\" and were silently skipped, while the always-on prose edits were followed. The\n  inherent-unittest bullet was dropped (no test files ship in source/tools/kit-gate, and\n  guardrails.md already forbids editing tests) to pay for the added facts.",
+          "error": ""
+        },
+        {
+          "label": "dom1",
+          "dim": "DOM",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 2,
+          "usd": 0.0078,
+          "cached": false,
+          "notes": "- Files edited in place under `context/harness/`: `systemprompt.md`, `tool_descriptions/tool_guidance.md`, `LongTermMEMORY.md`. Nothing else changed.\n- `rollouts/base1.md` (the only rollout) already PASSes, but it spends 15 turns re-deriving two things that are knowable up front: (a) the gate's fixture anatomy \u2014 its qc command (`deliverables/base1/answer.txt`, QC section) shows the gate reads `sokinl-ai/app/kits.mjs`, `.agents/state/kit-roadmap.md`, `sokinl-ai/docs/research/KIT-<ID-UPPER>.md` and `sokinl-ai/kits/<id>/`, and that a hand run must rebuild those in a `tempfile.mkdtemp()` tree because it `copytree`s only `tools/kit-gate`; (b) the look-alike that is the defect \u2014 base1's worker report states `tech` was borrowing `KIT-TECH-BRIEF.md` because ids collide by prefix. Both are now labelled workspace facts in `LongTermMEMORY.md`, so the next solver starts at the join instead of rediscovering it.\n- `systemprompt.md`: base1's report argues correctness from \"tr\u01b0\u1edbc khi s\u1eeda / sau khi s\u1eeda\", i.e. it did establish both directions itself; the added sentence makes the two-direction acceptance contract (task.md: must exit 1 on missing research AND exit 0 on the complete kit) explicit rather than incidental, and keeps the PASS-only-on-exit-0 rule.\n- `tool_descriptions/tool_guidance.md`: the `git` line asserted `git diff` shows the change. The library's `harnesses/sync-input/EXPERIENCE.md` records a worker on this same base harness reporting \"Repo kh\u00f4ng ph\u1ea3i git repo\", so the line invites a wasted or misleading verification step; it now offers the read-back fallback. Added a `node` line because the tool under repair is an ESM `.mjs` gate (node availability is established by base1's qc run invoking `node`).\n- Deliberately did NOT add a skill/script: `library/harnesses/sync-input/EXPERIENCE.md` documents two independent rollouts on this harness where a newly added `skills/<name>/SKILL.md` and `scripts/<name>.py` \"do not exist in the copy\" and were silently skipped. The always-on route is the one shown to be read (that entry's prose row was followed).\n- No fact about the defect's fix location was invented; every path, filename, id-collision and G1 requirement above is taken from `task.md`, base1's qc command and base1's worker report.",
+          "error": ""
+        },
+        {
+          "label": "agg1",
+          "dim": "AGG",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0059,
+          "cached": false,
+          "notes": "kept -> guardrails.md, plugin/README.md, scripts/README.md, skills/README.md, sub_agents/README.md -> untouched: no rollout produced nothing (base1 PASS 15 turns/478k in-tokens, dom1 PASS 11/321k, inv1 PASS 8/209k), guardrails already forbids editing tests/fixtures/qc, and library/harnesses/sync-input/EXPERIENCE.md records two independent rollouts whose added skill and added script \"do not exist in the copy\"/\"kh\u00f4ng t\u1ed3n t\u1ea1i\" and were silently skipped -- so no new capability file is proposed.\nrevised -> systemprompt.md -> task.md hands NO qc command, yet base systemprompt said \"run the qc command from the copy root\": base1's RESULT QC line is a self-built `python3 -c` mkdtemp fixture it had to invent over 15 turns/478k in-tokens, and its report argues correctness from \"tr\u01b0\u1edbc khi s\u1eeda / sau khi s\u1eeda\". Carried inv1's \"verification is your own command, judged by exit code ... a successful write call does not show the defect is fixed\", dom1's both-direction contract (its worker then exercised 3 cases: missing research exit 1, tech/tech-brief exit 1, complete kit exit 0), and a hedge to run a task-supplied qc command as written so base behaviour is preserved where one exists.\nrevised -> tool_descriptions/tool_guidance.md -> two base lines are factually false here: base said \"bash: run the qc command exactly as written\" (no such command exists; dom1's near-identical line still left its worker writing its own command) and \"git: git diff shows your change\" (dom1 worker: \"Not a git repo, n\u00ean t\u00f4i x\u00e1c nh\u1eadn thay \u0111\u1ed5i b\u1eb1ng \u0111\u1ecdc l\u1ea1i file\"; inv1 candidate's git line already replaced it with read-back + re-run the fixture). The bash/node/python3 lines now state the verified shape from base1's own QC string -- mkdtemp tree, `copytree('tools/kit-gate')`, judge `returncode` 1 vs 0, both branches in one command -- which is the exact command inv1's worker ran to PASS in 8 turns.\nrevised -> LongTermMEMORY.md -> base1's worker report spends turns re-deriving the `tech` / `KIT-TECH-BRIEF.md` prefix collision, and its QC string spells out the four repo-relative paths and the mkdtemp fixture. Replaced the four generic bullets with those facts as inv1 did (inv1 was the cheapest run at 8 turns/209k); the G1 requirement (3 URLs + \"Lu\u1eadt t\u00e1ch\" + mp4 + qc.json pass) is taken verbatim from task.md, the relative-path resolution from base1's working QC fixture. Cost delta is single-rollout and confounded -- the facts themselves are checkable against base1's own QC command.\ndropped -> dom1's \"name the cases you exercised\" sentence -> not carried: all three workers named their cases unprompted (dom1 lists 3, inv1 lists the tech/tech-brief regression, base1 lists before/after), so the sentence buys words without changing behaviour.\ndropped -> any new skills/ or scripts/ component (both candidate harnesses also avoided this) -> library/harnesses/sync-input/EXPERIENCE.md: dom1's named `dsh-profile-sync` skill \"kh\u00f4ng t\u1ed3n t\u1ea1i trong repo l\u1eabn ~/.claude/skills\" (13 turns/449s) and inv1's named `verify_dsh_sync.py` \"kh\u00f4ng t\u1ed3n t\u1ea1i trong b\u1ea3n copy\"; the always-on prose rows there are the ones the workers actually followed.",
+          "error": ""
+        }
+      ],
+      "similarity": {
+        "n": 1,
+        "n_distinct": 1,
+        "mean_line_jaccard": 1.0
+      },
+      "ledger": {
+        "mode": "agg",
+        "task_id": "kit-gate",
+        "k": 1,
+        "R": 4,
+        "expected_R": 4,
+        "P": 3,
+        "session_attempts": 5,
+        "expected_P": 3,
+        "usd": 0.0219,
+        "rollout_usd": 0.0,
+        "session_usd": 0.0219,
+        "rollouts": [
+          "base1",
+          "inv1",
+          "dom1",
+          "agg1"
+        ],
+        "sessions": [
+          "inv1",
+          "dom1",
+          "agg1"
+        ]
+      },
+      "errors": []
+    },
+    "seq": {
+      "mode": "seq",
+      "task_id": "kit-gate",
+      "k": 1,
+      "finals": [
+        "c1"
+      ],
+      "ok": true,
+      "fell_back": [],
+      "kept_base": [],
+      "stages": [
+        {
+          "label": "inv1",
+          "dim": "INV",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0051,
+          "cached": false,
+          "notes": "Evidence is thin: `context/rollouts/base1.md` contains only the wrapper call (`cc-task run task.md --role code`) plus the produced `RESULT.md`; the solver's own turns are not visible. The single rollout PASSED qc (15 turns/93s), so nothing here is a divergence between runs. Two things in the artifact are still traceable to concrete moments, and both are about *verification*, which is my dimension:\n\n1. `deliverables/base1/answer.txt` \u2014 base1's worker report: \"tr\u01b0\u1edbc khi s\u1eeda, k\u1ecbch b\u1ea3n tech/tech-brief cho 2/2 qua c\u1ed5ng G0+G1 \u2026 sau khi s\u1eeda b\u00e1o 1/2\". base1 had to *invent* a `tech` / `tech-brief` scenario because the shipped qc command (visible verbatim in the same file) only builds kit `alpha-kit`. With no research file present, even the unfixed gate exits 1 for `alpha-kit`, so **the qc as written passes the buggy code** \u2014 it certifies nothing about the defect. A solver that stops at \"qc PASS\" has not shown the bug is gone. That is the \"a successful write call does not establish usability\" failure, and it is the one step in this task where a run can look green and be wrong. Encoded as procedure in `tool_descriptions/tool_guidance.md` (bash line).\n\n2. Same report gives the two workspace facts that make the reproduction cheap: the research note the gate looks for is `sokinl-ai/docs/research/KIT-<ID>.md` (confirmed by the qc command itself, which writes `KIT-ALPHA-KIT.md` for kit `alpha-kit`), and the false pass comes from a prefix lookup letting kit `tech` borrow `KIT-TECH-BRIEF.md`. Written into `LongTermMEMORY.md` as labelled workspace facts so the next run does not have to rediscover the collision.\n\nDeliberately NOT changed: the `git` line (no rollout in this evidence shows a git call or a failure \u2014 the library's \"not a git repo\" note belongs to a different workspace and `.h2-base.json` here still carries a `git_ref`); the `python3` line; `guardrails.md`; `systemprompt.md` (base1 ran the qc from the copy root and stopped, as told); no skill/plugin/script \u2014 a one-file `.mjs` fix with a 2-branch verification is not a recurring multi-step workflow, and a hook that blocks exit before a patch exists would risk blocking valid completion.",
+          "error": ""
+        },
+        {
+          "label": "dom1",
+          "dim": "DOM",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0048,
+          "cached": false,
+          "notes": "- Added `skills/kit-gate/SKILL.md` \u2014 the rollout in `context/rollouts/base1.md` and `context/deliverables/base1/answer.txt` show the whole fix turning on one domain fact the agent had to reconstruct from scratch across 15 turns / 478k input tokens: the research file for kit id `<id>` is the exact stem `KIT-<ID>.md` (verified by the qc fixture: kit `alpha-kit` \u2194 `KIT-ALPHA-KIT.md`), and the false pass came from a `startsWith('kit-<id>')` lookup letting `tech` borrow `KIT-TECH-BRIEF.md` (\"tech \u0111\u01b0\u1ee3c t\u00ednh c\u00f3 G1 ... 2/2 qua c\u1ed5ng G0+G1\"). Recording that join and the prefix trap on demand removes the hardest step; the skill also carries the pass conditions the qc fixture encodes (\u22653 URLs, `## Lu\u1eadt t\u00e1ch`, video + `qc.json` verdict pass) and the pre-report check (reproduce pre-fix verdict, confirm positive case still exits 0), which base1 did spontaneously and would otherwise have to rediscover.\n- Edited `systemprompt.md` only to add the verbatim trigger line for that skill (one sentence); the rest of the always-on text is untouched, so the run cost is unchanged unless the gate situation arises.\n- Deliberately did NOT change `tool_descriptions/tool_guidance.md` (the `git` and `bash` lines): the sync-input library lesson about a mutating qc and a non-git copy is a different task's workspace, and this task's qc builds its fixture in a temp dir \u2014 no evidence here supports changing those lines. Left `LongTermMEMORY.md` and `guardrails.md` untouched.",
+          "error": ""
+        },
+        {
+          "label": "c1",
+          "dim": "COMPOSE",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0061,
+          "cached": false,
+          "notes": "kept -> systemprompt.md left at base wording -> base1 ran exactly that text and delivered (15 turns/93s, qc PASS); inv1 kept it unchanged and was the cheapest run of the set (12 turns/61s/317k in); dom1's extra trigger sentence bought nothing because the skill it names never loaded, so there is no moment it can be credited with.\ndropped -> skills/kit-gate/SKILL.md + the trigger line added to dom1's systemprompt.md -> dom1's own rollout ends with \"skill `kit-gate` m\u00e0 harness y\u00eau c\u1ea7u kh\u00f4ng c\u00f3 tr\u00ean m\u00e1y (`~/.claude/skills`, `~/.agents/skills` kh\u00f4ng c\u00f3 m\u1ee5c n\u00e0y)\": it was never opened, the run cost 17 turns/194s vs inv1's 12/61s, and the report had to explain a missing component; the same non-load of a dom1-authored skill repeats in library/harnesses/sync-input/EXPERIENCE.md (\"skill `dsh-profile-sync` kh\u00f4ng c\u00f3 tr\u00ean m\u00e1y n\u00e0y\"). Not an empty run, but the mechanism is demonstrably inert here, so it is dead always-on weight.\nrevised -> tool_descriptions/tool_guidance.md bash line -> the qc command visible verbatim in every RESULT.txt builds exactly one kit (`alpha-kit`) and writes `KIT-ALPHA-KIT.md`, so it exits 1-before-research / 0-after-research with the unfixed gate as well; inv1's rollout is the only one that states this and acts on it (\"Proof in /tmp: old gate -> 2/2 exit 0; fixed gate -> tech ... n\u1ee3 research G1 ... exit 1; adding KIT-TECH.md restores exit 0\"), which is the one step where a run could stop at \"qc PASS\" certified against nothing.\nrevised -> tool_descriptions/tool_guidance.md new bash (proving the fix) line -> base1 reached a real reproduction only by improvising it across 15 turns/478k input tokens and had to invert the fixture by hand; inv1, steered to a /tmp repro that must fail pre-fix, got there in 12 turns/317k. The rule keeps the pre-fix-verdict step that base1 discovered and makes it mandatory rather than incidental; it is worded as a check, not as extra report content, so the delivered artifact shape is unchanged.\nrevised -> LongTermMEMORY.md workspace facts (trimmed from inv1's three lines to two) -> the `KIT-<ID>.md` stem is confirmed by the qc fixture itself in all three RESULT.txt (`\"alpha-kit\"` -> `KIT-ALPHA-KIT.md`), and the prefix collision (`startsWith('kit-<id>')`, `tech` borrowing `KIT-TECH-BRIEF.md`) is reported independently by base1, dom1 and inv1 after reading the copy, so the fact is corroborated three ways rather than taken from one run. The third inv1 line (qc covers only alpha-kit, proves neither bug nor fix) was moved into tool_guidance as procedure to avoid paying always-on context for it twice.\nkept -> guardrails.md, plugin/README.md, scripts/README.md, sub_agents/README.md -> no rollout in this set shows a guardrail breach, a slow hand-rolled deterministic step, or a bounded large-input/small-answer sub-task; base1, dom1 and inv1 all delivered with qc PASS and none produced nothing, so no component is argued for. No edit here comes from a non-delivering rollout: base1, dom1 and inv1 all returned qc PASS.",
+          "error": ""
+        }
+      ],
+      "similarity": null,
+      "ledger": {
+        "mode": "seq",
+        "task_id": "kit-gate",
+        "k": 1,
+        "R": 4,
+        "expected_R": 4,
+        "P": 3,
+        "session_attempts": 3,
+        "expected_P": 3,
+        "usd": 0.016,
+        "rollout_usd": 0.0,
+        "session_usd": 0.016,
+        "rollouts": [
+          "base1",
+          "inv1",
+          "dom1",
+          "c1"
+        ],
+        "sessions": [
+          "inv1",
+          "dom1",
+          "c1"
+        ]
+      },
+      "errors": []
+    }
+  },
+  "selections": {
+    "agg": {
+      "task_id": "kit-gate",
+      "mode": "agg",
+      "k": 1,
+      "chosen_id": "A",
+      "chosen_label": "agg1",
+      "chosen_run_id": "repo-oc-agg1-s7/kit-gate/agg1",
+      "chosen_is_base": false,
+      "why": "trivial pool: single final at k=1; delivered without a selector session",
+      "id_map": {
+        "A": "agg1"
+      },
+      "dropped": [],
+      "n_candidates": 1,
+      "ok": true,
+      "fallback": false,
+      "error": "",
+      "usd": 0.0104,
+      "experience": {},
+      "trivial": true,
+      "evidence": "deliverable",
+      "selected_at": "2026-11-07T05:41:07.982443+00:00",
+      "chosen_run_dir": "/tmp/h2-run/task5c/adapter/executions/repo-oc-agg1-s7/kit-gate/agg1",
+      "chosen_tree_is_base": false,
+      "harness_fingerprint": "c1085817119947af"
+    },
+    "seq": {
+      "task_id": "kit-gate",
+      "mode": "seq",
+      "k": 1,
+      "chosen_id": "A",
+      "chosen_label": "c1",
+      "chosen_run_id": "repo-oc-seq1-s7/kit-gate/c1",
+      "chosen_is_base": false,
+      "why": "trivial pool: single final at k=1; delivered without a selector session",
+      "id_map": {
+        "A": "c1"
+      },
+      "dropped": [],
+      "n_candidates": 1,
+      "ok": true,
+      "fallback": false,
+      "error": "",
+      "usd": 0.0081,
+      "experience": {
+        "cue": "A harness adds an on-demand component (skill, plugin, or subagent) under its own tree and names it in always-on text (e.g. systemprompt.md) so the solver should load it.",
+        "lesson": "Before wiring a trigger in systemprompt.md that names a skill added under skills/, verify the solver runtime actually loads skills from the harness's skills/ directory (it may read only fixed paths like ~/.claude/skills or ~/.agents/skills). If that path isn't mounted, the SKILL.md is inert and the trigger only produces a failed lookup, extra turns, and a report that must explain the missing component \u2014 either confirm loadability first, or move the content into an always-on file (LongTermMEMORY.md) instead.",
+        "evidence": "skills/kit-gate/SKILL.md row (no observed effect: dom1's own deliverable says the skill was \"kh\u00f4ng c\u00f3 tr\u00ean m\u00e1y\" and it was never opened) plus the systemprompt.md row (dom1 17 turns/194s vs base 15/93s with no correctness change). The non-load is directly documented; c1.md notes the same failure repeats in another harness (sync-input's `dsh-profile-sync`), so the pattern rather than the exact cost is what the record supports.",
+        "confidence": "low \u2014 the trigger's cost impact rests on one rollout (confounded with the new skill file); only the \"file never loaded\" fact is concrete and recurring.",
+        "edits": "component: LongTermMEMORY.md\ncandidates: c1, inv1\nchange: c1 appended two workspace-fact lines \u2014 the exact research join (`KIT-<ID>.md`, upper-cased, hyphens kept, kit `alpha-kit` \u2192 `KIT-ALPHA-KIT.md`, exact stem) and the prefix-collision false pass (`tech` inside `tech-brief`, so `startsWith('kit-<id>')` lets `tech` borrow `KIT-TECH-BRIEF.md`). inv1 appended the same two facts in its own wording plus a third line stating the qc only builds `alpha-kit` and passes on the unfixed gate. The underlying facts are identical; the third fact lives in c1's tool_guidance instead. No candidate added one fact without the other, and no candidate left this file untouched while changing the co-edited tool_guidance.\nobserved: base1 (unchanged LongTermMEMORY, base tool_guidance) delivered the correct fix in 15 turns / 93s / 478k input tokens; c1 in 7 turns / 30s / 175k; inv1 in 12 turns / 61s / 317k. All three reproduced the pre-fix verdict and delivered qc PASS. The two candidates carrying the facts were cheaper than base, but in both the facts were bundled with tool_guidance edits (and inv1 moved one fact into a different file), so no run isolates the facts.\nverdict: confounded\ncomponent: tool_descriptions/tool_guidance.md\ncandidates: c1, inv1\nchange: both expanded the bash line (qc copies `tools/kit-gate` to its own temp tree and shells out to `node`, so it does not touch the copy; `node` must be on PATH) and added a new \"bash (proving the fix)\" line: the shipped qc builds only `alpha-kit` and passes on the unfixed gate, so build a throwaway `/tmp` repro (copy of `tools/kit-gate`, roadmap row, research files; e.g. the `tech` / `tech-brief` pair with only `tech-brief` research) that FAILS pre-fix and PASSES post-fix. c1 says \"repository root\", inv1 says \"copy root\"; otherwise the same instruction.\nobserved: the target behavior the added line was meant to force \u2014 a repro that fails before the edit \u2014 was already performed by base1 with no guidance (\"tr\u01b0\u1edbc khi s\u1eeda \u2026 2/2 qua c\u1ed5ng G0+G1 \u2026 sau khi s\u1eeda b\u00e1o 1/2\"), and by every edited candidate. inv1 cites the guidance (\"qc passes both before and after, as noted in the harness\"). So the line changed no observed behavior on the one step it targets; the only delta is cost, entangled with the LongTermMEMORY facts.\nverdict: confounded\ncomponent: systemprompt.md\ncandidates: dom1\nchange: appended one always-on sentence \u2014 when the defect is in a gate script under `tools/kit-gate/` (kits, roadmap G0/G1, research docs, `--strict`), load the `kit-gate` skill before editing. Base wording otherwise untouched.\nobserved: dom1 was the slowest run (17 turns / 194s / 538k) and its own deliverable ends with \"C\u00f2n thi\u1ebfu: skill `kit-gate` m\u00e0 harness y\u00eau c\u1ea7u kh\u00f4ng c\u00f3 tr\u00ean m\u00e1y (`~/.claude/skills`, `~/.agents/skills` kh\u00f4ng c\u00f3 m\u1ee5c n\u00e0y), n\u00ean t\u00f4i l\u00e0m tr\u1ef1c ti\u1ebfp t\u1eeb code.\" The skill lookup failed; no correctness change (still fixed + qc PASS). Bundled with the new skill file and a single rollout, so the trigger's effect is not isolated from the file's.\nverdict: confounded\ncomponent: skills/kit-gate/SKILL.md\ncandidates: dom1\nchange: new on-demand skill carrying the domain contract (KITS + roadmap reconcile, exact `KIT-<ID>.md` stem, prefix-trap, pass conditions, before-reporting checks).\nobserved: never opened in dom1's run; the deliverable states the skill was not present where the runtime looks (`~/.claude/skills`, `~/.agents/skills`). The file is therefore inert \u2014 it produced no behavior and no benefit, and the run paid the cost of the failed lookup instead.\nverdict: no observed effect"
+      },
+      "trivial": true,
+      "evidence": "deliverable",
+      "selected_at": "2026-11-07T05:49:39.965874+00:00",
+      "chosen_run_dir": "/tmp/h2-run/task5c/adapter/executions/repo-oc-seq1-s7/kit-gate/c1",
+      "chosen_tree_is_base": false,
+      "harness_fingerprint": "13c72ca972c2131d"
+    }
+  },
+  "errors": []
+}

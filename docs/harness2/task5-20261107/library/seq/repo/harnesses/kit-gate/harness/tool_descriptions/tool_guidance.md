@@ -1,0 +1,5 @@
+- bash: run the qc command exactly as written from the repository root, and run it again after your edit — it is the check that must stay green. It copies `tools/kit-gate` into its own temp tree and shells out to `node`, so it does not modify the copy; `node` must be on PATH.
+- bash (proving the fix): the qc fixture builds only kit `alpha-kit`, so it exits 0 on the unfixed gate too — the qc alone proves neither the bug nor the fix. Also build a throwaway reproduction under `/tmp` (a copy of `tools/kit-gate`, a roadmap row, and research files) that FAILS on the unfixed gate and PASSES on yours, e.g. the `tech` / `tech-brief` pair with only the `tech-brief` research present. If it also passes before your edit it is not hitting the defect — adjust it rather than repeating the run.
+- python3: the copy uses Python 3.12; no third-party packages.
+- git: `git diff` shows your change; do not commit or reset.
+- grep/rg: find the code that produces the failing output before editing.

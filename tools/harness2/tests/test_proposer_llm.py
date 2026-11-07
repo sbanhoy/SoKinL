@@ -481,7 +481,8 @@ class TestReasoningBudget(unittest.TestCase):
         )
 
         self.assertIs(reply.ok, False)
-        self.assertEqual(reply.error, "reply rỗng")
+        self.assertTrue(reply.error.startswith("reply rỗng"))
+        self.assertIn("finish_reason=stop", reply.error)
 
     def test_full_reply_with_two_blocks_harvests_workspace(self):
         content = (
@@ -511,6 +512,134 @@ class TestReasoningBudget(unittest.TestCase):
         self.assertEqual(
             (reply.workspace / "them.md").read_text(encoding="utf-8"), "file thêm"
         )
+
+
+class TestProposeSystemMessage(unittest.TestCase):
+    """Lỗi thật: mission upstream dặn "sửa file trên đĩa" nên model bỏ qua khối FILE."""
+
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp(prefix="h2sys-"))
+        self.addCleanup(shutil.rmtree, self.root, True)
+        self.harness = self.root / "harness"
+        self.harness.mkdir()
+        (self.harness / "systemprompt.md").write_text("bản cũ\n", encoding="utf-8")
+        self.audit_dir = self.root / "audit"
+
+    def test_system_prompt_pinned_and_mentions_file_block(self):
+        self.assertIn("KHÔNG có công cụ", proposer_llm.SYSTEM_PROPOSE)
+        self.assertIn("=== FILE:", proposer_llm.SYSTEM_PROPOSE)
+        self.assertIn("<edits>", proposer_llm.SYSTEM_PROPOSE)
+
+    def test_audit_dir_defaults_to_tmp(self):
+        self.assertEqual(
+            proposer_llm.AUDIT_DIR, Path(tempfile.gettempdir()) / "h2-proposer"
+        )
+
+    def _call(self, content: str, *, harvest: str | None, system: str = ""):
+        proposer = LLMProposer()
+        captured: dict = {}
+
+        def fake_urlopen(request, timeout=None):
+            captured["body"] = json.loads(request.data.decode("utf-8"))
+            return _FakeResponse(_payload(content))
+
+        with mock.patch.dict(
+            os.environ, {"CMD_API_KEY": "test-key"}, clear=False
+        ), mock.patch.object(
+            proposer_llm, "CMD_ENV_FILE", self.root / "khong-co.env"
+        ), mock.patch.object(
+            proposer_llm, "AUDIT_DIR", self.audit_dir
+        ), mock.patch.object(
+            proposer_llm.urllib.request, "urlopen", side_effect=fake_urlopen
+        ):
+            reply = proposer.call(
+                "Your edits on disk ARE the proposal.",
+                self.root,
+                "harness.a1",
+                system=system,
+                harvest=harvest,
+            )
+        return reply, captured["body"]
+
+    def test_harvest_prepends_system_with_file_rule(self):
+        reply, body = self._call(
+            "=== FILE: systemprompt.md ===\n# Mới\n=== END FILE ===",
+            harvest="context/harness",
+        )
+
+        self.assertIs(reply.ok, True)
+        if reply.workspace is not None:
+            self.addCleanup(shutil.rmtree, reply.workspace, True)
+        self.assertEqual(body["messages"][0]["role"], "system")
+        self.assertIn("=== FILE:", body["messages"][0]["content"])
+        self.assertEqual(body["messages"][-1]["role"], "user")
+
+    def test_caller_system_comes_after_propose_system(self):
+        _, body = self._call(
+            "=== FILE: systemprompt.md ===\n# Mới\n=== END FILE ===",
+            harvest="context/harness",
+            system="hướng dẫn riêng của caller",
+        )
+
+        self.assertEqual(body["messages"][0]["role"], "system")
+        self.assertIn("=== FILE:", body["messages"][0]["content"])
+        self.assertEqual(body["messages"][1]["role"], "system")
+        self.assertEqual(body["messages"][1]["content"], "hướng dẫn riêng của caller")
+
+    def test_select_branch_has_no_propose_system(self):
+        reply, body = self._call("```choice\nB\n```", harvest=None)
+
+        self.assertIs(reply.ok, True)
+        self.assertFalse(
+            any(
+                m["role"] == "system" and "=== FILE:" in m["content"]
+                for m in body["messages"]
+            )
+        )
+        self.assertIsNone(reply.audit)
+
+    def test_missing_file_block_carries_finish_reason_and_writes_audit(self):
+        reply, _ = self._call("tôi đã sửa file trên đĩa xong rồi", harvest="x/y")
+
+        self.assertIs(reply.ok, False)
+        self.assertIn("finish_reason", reply.error)
+        self.assertIn("=== FILE: ===", reply.error)
+        self.assertIn("tôi đã sửa file", reply.error)
+        self.assertIsNone(reply.workspace)
+        self.assertIsNotNone(reply.audit)
+        self.assertTrue(Path(reply.audit).is_file())
+        self.addCleanup(shutil.rmtree, self.audit_dir, True)
+        written = Path(reply.audit).read_text(encoding="utf-8")
+        self.assertIn("Your edits on disk ARE the proposal.", written)
+        self.assertIn("tôi đã sửa file trên đĩa xong rồi", written)
+        self.assertIn("finish_reason", written)
+
+    def test_two_file_blocks_give_workspace_and_audit(self):
+        content = (
+            "=== FILE: systemprompt.md ===\n"
+            "# Bản mới\n"
+            "=== END FILE ===\n"
+            "=== FILE: them.md ===\n"
+            "file thêm\n"
+            "=== END FILE ===\n"
+        )
+        reply, _ = self._call(content, harvest="context/harness")
+
+        self.assertIs(reply.ok, True)
+        self.assertIsNotNone(reply.workspace)
+        self.addCleanup(shutil.rmtree, reply.workspace, True)
+        self.assertTrue((reply.workspace / "systemprompt.md").is_file())
+        self.assertTrue((reply.workspace / "them.md").is_file())
+        self.assertIsNotNone(reply.audit)
+        self.assertTrue(Path(reply.audit).is_file())
+        self.assertIn("=== FILE: them.md ===", Path(reply.audit).read_text(encoding="utf-8"))
+
+    def test_audit_dir_created_when_missing(self):
+        self.assertFalse(self.audit_dir.exists())
+        reply, _ = self._call("không có khối file", harvest="x/y")
+
+        self.assertTrue(self.audit_dir.is_dir())
+        self.assertTrue(Path(reply.audit).is_file())
 
 
 if __name__ == "__main__":

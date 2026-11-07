@@ -295,8 +295,18 @@ function injectThemeFile(file, styleId, pal) {
   return true;
 }
 
-/** Bảng màu Python (`themes = {...}`) — vd. kit footage-bum. */
+/** Bảng màu Python (`themes = {...}`) — vd. kit footage-bum. Áp Style lần 2 = cập nhật tại chỗ. */
 function injectPythonThemes(dir, styleId, pal) {
+  const key = "framejam";
+  const values = {
+    bg: pal.paper,
+    dot: mixHex(pal.paper, pal.ink, 88),
+    ink: pal.ink,
+    accent: pal.accent,
+    card_bg: mixHex(pal.paper, pal.ink, 92),
+    border: pal.ink,
+    badge_color: pal.accent,
+  };
   for (const file of walkFiles(dir, new Set([".py"]))) {
     let src = "";
     try {
@@ -305,20 +315,38 @@ function injectPythonThemes(dir, styleId, pal) {
       continue;
     }
     if (!/themes\s*=\s*\{/.test(src) || !/themes\.get\(style/.test(src)) continue;
-    const key = "framejam";
-    if (src.includes(`themes["${key}"]`)) return { file, key, changed: false };
+
+    // Đã chèn ở lần áp Style trước -> cập nhật màu trong block, để đổi Style vẫn ăn.
+    const existing = src.indexOf(`themes["${key}"]`);
+    if (existing >= 0) {
+      const open = src.indexOf("{", existing);
+      let depth = 0;
+      let end = -1;
+      for (let i = open; i >= 0 && i < src.length; i++) {
+        if (src[i] === "{") depth++;
+        else if (src[i] === "}") {
+          depth--;
+          if (depth === 0) {
+            end = i;
+            break;
+          }
+        }
+      }
+      if (open < 0 || end < 0) return { file, key, changed: false };
+      const body = src.slice(open, end + 1);
+      const patched = body.replace(/"(\w+)"\s*:\s*"#[0-9a-fA-F]{3,8}"/g, (m, name) =>
+        Object.prototype.hasOwnProperty.call(values, name) ? `"${name}": "${values[name]}"` : m,
+      );
+      if (patched === body) return { file, key, changed: false };
+      fs.writeFileSync(file, src.slice(0, open) + patched + src.slice(end + 1));
+      return { file, key, changed: false, updated: true };
+    }
+
     const anchor = src.indexOf("th = themes.get(style");
     if (anchor < 0) continue;
-    const surface = mixHex(pal.paper, pal.ink, 92);
     const block = [
       `themes["${key}"] = {`,
-      `        "bg": "${pal.paper}",`,
-      `        "dot": "${mixHex(pal.paper, pal.ink, 88)}",`,
-      `        "ink": "${pal.ink}",`,
-      `        "accent": "${pal.accent}",`,
-      `        "card_bg": "${surface}",`,
-      `        "border": "${pal.ink}",`,
-      `        "badge_color": "${pal.accent}",`,
+      ...Object.entries(values).map(([k, v]) => `        "${k}": "${v}",`),
       "    }",
       "",
       "    ",
@@ -349,8 +377,14 @@ function injectPythonPilFills(dir, pal) {
     const paper = rgb(mixHex(pal.paper, pal.ink, 88)).join(", ");
     const ink = rgb(pal.ink).join(", ");
     let next = src
-      .replace(/fill=\(0,\s*0,\s*0,\s*(\d{1,3})\)/g, `fill=(${paper}, $1)`)
-      .replace(/fill=\(255,\s*255,\s*255,\s*255\)/g, `fill=(${ink}, 255)`);
+      // Lần áp Style thứ 2 trở đi: dòng đã đóng dấu `# fj-paper` / `# fj-ink` -> thay màu,
+      // giữ nguyên alpha và marker (marker là thứ duy nhất cho biết dòng này do ta sinh ra).
+      .replace(
+        /fill=\(\s*\d{1,3},\s*\d{1,3},\s*\d{1,3},\s*(\d{1,3})\)(\s*#\s*fj-(paper|ink))/g,
+        (m, alpha, tail, role) => `fill=(${role === "paper" ? paper : ink}, ${alpha})${tail}`,
+      )
+      .replace(/fill=\(0,\s*0,\s*0,\s*(\d{1,3})\)/g, (m, alpha) => `fill=(${paper}, ${alpha})  # fj-paper`)
+      .replace(/fill=\(255,\s*255,\s*255,\s*255\)/g, `fill=(${ink}, 255)  # fj-ink`);
     if (next === src) continue;
     fs.writeFileSync(file, next);
     return { file, changed: true };
@@ -415,6 +449,36 @@ function injectTsStyles(dir, styleId, pal) {
     return { file, key, changed: true };
   }
   return null;
+}
+
+/**
+ * Trỏ `style` của dữ liệu project sang `framejam-<styleId>`.
+ * Vì sao cần: có kit chọn theme từ DỮ LIỆU chứ không từ CSS — vd. `saas-demo` đọc
+ * `data/product.json` → `style` → `script.style` → `STYLES[styleKey]`. Chỉ thêm entry vào
+ * `STYLES` mà không trỏ `style` thì palette mới không bao giờ được chọn.
+ * Chỉ đụng tệp dữ liệu quen tên (project/product/script[.example].json) và chỉ khi field
+ * `style` đang là chuỗi, để không phá kit dùng `style` cho việc khác.
+ */
+function injectDataStylePointer(dir, styleId) {
+  const target = `framejam-${styleId}`;
+  const changed = [];
+  for (const file of walkFiles(dir, new Set([".json"]))) {
+    const rel = path.relative(dir, file).split(path.sep).join("/");
+    if (!/(^|\/)(project|product|script)(\.example)?\.json$/.test(rel)) continue;
+    if (/\.example\.json$/.test(rel)) continue; // tệp mẫu cho người dùng đọc, không phải dữ liệu chạy thật
+    let json;
+    try {
+      json = JSON.parse(fs.readFileSync(file, "utf8"));
+    } catch {
+      continue;
+    }
+    if (!json || typeof json !== "object" || Array.isArray(json)) continue;
+    if (typeof json.style !== "string" || json.style === target) continue;
+    json.style = target;
+    fs.writeFileSync(file, JSON.stringify(json, null, 2) + "\n");
+    changed.push(rel);
+  }
+  return changed;
 }
 
 /**
@@ -483,19 +547,33 @@ export function injectKitStylePalette(projectDir, styleId, kitId, opts = {}) {
 
   // 4. Bảng màu nằm trong code renderer (CSS có thể đúng nhưng khung hình do Python/TS vẽ).
   try {
+    const markRenderer = () => {
+      if (!applied.includes("renderer")) applied.push("renderer");
+    };
     const py = injectPythonThemes(dir, styleId, pal);
     if (py && py.changed) {
-      applied.push("renderer");
+      markRenderer();
       notes.push(`chèn themes["${py.key}"] vào ${path.relative(dir, py.file)} và chọn mặc định`);
+    } else if (py && py.updated) {
+      markRenderer();
+      notes.push(`cập nhật themes["${py.key}"] theo Style mới trong ${path.relative(dir, py.file)}`);
     }
     const ts = injectTsStyles(dir, styleId, pal);
-    if (ts && ts.changed) {
-      applied.push("renderer");
-      notes.push(`chèn '${ts.key}' vào STYLES của ${path.relative(dir, ts.file)}`);
+    if (ts) {
+      if (ts.changed) {
+        markRenderer();
+        notes.push(`chèn '${ts.key}' vào STYLES của ${path.relative(dir, ts.file)}`);
+      }
+      // Kit chọn theme từ dữ liệu (saas-demo): trỏ `style` sang key vừa chèn, nếu không palette mới nằm im.
+      const pointers = injectDataStylePointer(dir, styleId);
+      if (pointers.length) {
+        markRenderer();
+        notes.push(`trỏ style -> framejam-${styleId} trong ${pointers.join(", ")}`);
+      }
     }
     const pil = injectPythonPilFills(dir, pal);
     if (pil && pil.changed) {
-      applied.push("renderer");
+      markRenderer();
       notes.push(`đổi màu overlay PIL trong ${path.relative(dir, pil.file)}`);
     }
   } catch (err) {

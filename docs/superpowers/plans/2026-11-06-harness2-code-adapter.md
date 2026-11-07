@@ -142,11 +142,11 @@ git commit -m "feat(harness2): verifier co trong so cho task code"
 **Files:**
 - Modify: `docs/superpowers/plans/2026-11-06-harness2-code-adapter.progress.md` (tạo mới, tick từng bước)
 
-- [ ] **Step 1:** Chạy `python3 -m tools.harness2.run --k 1 --mode agg --max-usd 2` trên 3 task.
-- [ ] **Step 2:** Kiểm `library/agg/repo/**/EXPERIENCE.md` có ít nhất 3 mục, mỗi mục đủ 4 dòng cue/lesson/evidence/confidence.
-- [ ] **Step 3:** `bash .agents/bin/cc-task cost` ghi lại số tiền thật vào progress.
-- [ ] **Step 4:** Nếu vòng hỏng: ghi nguyên nhân + lệnh tái hiện vào progress, không sửa lung tung.
-- [ ] **Step 5:** Commit kết quả và progress.
+- [x] **Step 1:** Chạy `python3 -m tools.harness2.run --k 1 --mode agg --max-usd 2` trên 3 task.
+- [x] **Step 2:** Kiểm `library/agg/repo/**/EXPERIENCE.md` có ít nhất 3 mục, mỗi mục đủ 4 dòng cue/lesson/evidence/confidence.
+- [x] **Step 3:** `bash .agents/bin/cc-task cost` ghi lại số tiền thật vào progress.
+- [x] **Step 4:** Nếu vòng hỏng: ghi nguyên nhân + lệnh tái hiện vào progress, không sửa lung tung.
+- [x] **Step 5:** Commit kết quả và progress.
 
 ---
 

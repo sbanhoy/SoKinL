@@ -1,0 +1,5 @@
+- Never edit files outside write_scope; that is a failed run.
+- Never edit tests, fixtures, the qc command, or this harness to make a check pass.
+- Do not call cc-task or start another agent session.
+- No network: work from the files in the copy only.
+- If the qc command fails, report the exact command and the last error.

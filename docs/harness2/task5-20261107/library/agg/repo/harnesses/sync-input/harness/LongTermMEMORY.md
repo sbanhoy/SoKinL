@@ -1,0 +1,4 @@
+- Every check is a shell/python command run from the repository root.
+- Test suites use `python3 -m unittest`; never rewrite assertions.
+- `/tmp` is the only other writable area; the repo itself is a copy.
+- A run that changes nothing still reports qc pass/fail honestly.

@@ -46,7 +46,7 @@
 - Consumes: bảng cảnh P1 §6 của spec (16 dòng, id + giây).
 - Produces: `data/script.json` schema như `truyen-be-so-lan-dau-duoc/data/script.json`: `{title, source, language, voice:{engine,voice,tempo}, align:"auto", scenes:[{id, duration, on_screen_text, text, voiceover, lines:[{text}]}]}`.
 
-- [ ] **Step 1: Tạo 2 project từ kit**
+- [x] **Step 1: Tạo 2 project từ kit**
 
 ```bash
 cd "/Users/luongthanhvanlong/VScode/Content Creater"
@@ -56,9 +56,9 @@ done
 ls truyen-so-canh-cua-duoi-goc-oi-p1/data/script.json
 ```
 
-- [ ] **Step 2: Viết `p1/data/script.json`** — 16 cảnh đúng id/thứ tự/giây trong bảng §6 spec, `title: "Bé Sò và Cánh Cửa Dưới Gốc Ổi — Phần 1"`, `voice: {"engine":"vieneu","voice":"Ngọc Linh","tempo":0.98}`, mỗi cảnh `text` ≈ 80 từ (70–92), `lines` chia 2 câu, `on_screen_text` ≤ 5 từ.
+- [x] **Step 2: Viết `p1/data/script.json`** — 16 cảnh đúng id/thứ tự/giây trong bảng §6 spec, `title: "Bé Sò và Cánh Cửa Dưới Gốc Ổi — Phần 1"`, `voice: {"engine":"vieneu","voice":"Ngọc Linh","tempo":0.98}`, mỗi cảnh `text` ≈ 80 từ (70–92), `lines` chia 2 câu, `on_screen_text` ≤ 5 từ.
 
-- [ ] **Step 3: Kiểm số cảnh, thời lượng, số từ**
+- [x] **Step 3: Kiểm số cảnh, thời lượng, số từ**
 
 ```bash
 node -e '
@@ -76,7 +76,7 @@ console.log("PASS");'
 
 Expected: `canh 16 giay 240 tu <khoảng 1230-1340>` rồi `PASS`.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add truyen-so-canh-cua-duoi-goc-oi-p1 truyen-so-canh-cua-duoi-goc-oi-p2
@@ -95,9 +95,9 @@ git commit -m "feat(kids-story): dung 2 project + script phan 1 (So canh cua duo
 - Consumes: bảng cảnh P2 §7 spec (16 dòng).
 - Produces: cảnh đầu `p2-s01-intro` có `text` là câu dẫn tóm tắt Phần 1 **≤ 12 từ**, cảnh cuối `p2-s16-moral` chứa điệp khúc 4/4.
 
-- [ ] **Step 1: Viết `p2/data/script.json`** — 16 cảnh theo bảng §7; `title: "… — Phần 2"`; cảnh `p2-s01-intro` có `on_screen_text: "PHẦN 2"` và mở bằng câu dẫn dạng "Hôm qua, Sò đã tìm thấy hạt mưa trên cành cao…" (đếm từ ≤ 12).
+- [x] **Step 1: Viết `p2/data/script.json`** — 16 cảnh theo bảng §7; `title: "… — Phần 2"`; cảnh `p2-s01-intro` có `on_screen_text: "PHẦN 2"` và mở bằng câu dẫn dạng "Hôm qua, Sò đã tìm thấy hạt mưa trên cành cao…" (đếm từ ≤ 12).
 
-- [ ] **Step 2: Kiểm số cảnh, giây, câu dẫn ≤ 12 từ, đủ 4 điệp khúc**
+- [x] **Step 2: Kiểm số cảnh, giây, câu dẫn ≤ 12 từ, đủ 4 điệp khúc**
 
 ```bash
 node -e '
@@ -113,7 +113,7 @@ console.log("PASS");'
 
 Expected: `canh 16 giay 240 intro tu <n≤12>` rồi `PASS`.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add truyen-so-canh-cua-duoi-goc-oi-p2/data
@@ -132,9 +132,9 @@ git commit -m "feat(kids-story): script phan 2 + cau dan dau phan"
 - Consumes: `data/script.json` Task 1; schema `pages[]` ở spec template §5.2.
 - Produces: mỗi cảnh có `pages[]` với `fromWord`/`toWord`/`text`/`art`; cảnh `s03-open` có `"template":"cinematic"`, `"impressive":true`; `art.prompt` cho 16 cảnh.
 
-- [ ] **Step 1: Sinh `pages[]` từ timing** — mỗi cảnh chia 3 trang theo ranh giới cụm từ, mỗi trang ≤ 26 từ, `text` là **nguyên văn** các từ của cửa sổ đó.
+- [x] **Step 1: Sinh `pages[]` từ timing** — mỗi cảnh chia 3 trang theo ranh giới cụm từ, mỗi trang ≤ 26 từ, `text` là **nguyên văn** các từ của cửa sổ đó.
 
-- [ ] **Step 2: Kiểm mọi trang ≤ 26 từ và tổng từ các trang = tổng từ voiceover**
+- [x] **Step 2: Kiểm mọi trang ≤ 26 từ và tổng từ các trang = tổng từ voiceover**
 
 ```bash
 node -e '
@@ -152,7 +152,7 @@ console.log("PASS");'
 
 Expected: `canh 16 cinematic [ 's03-open' ]` rồi `PASS`.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add truyen-so-canh-cua-duoi-goc-oi-p1/data
@@ -171,9 +171,9 @@ git commit -m "feat(kids-story): storyboard phan 1 + pages + canh cinematic mo c
 - Consumes: `data/script.json` Task 2.
 - Produces: `p2-s11-nut`, `p2-s12-mua`, `p2-s13-no` có `"template":"cinematic"`; chỉ `p2-s11-nut` có `motion.clip` (clip Veo #2); `s03-open` của P1 (Task 3) là clip Veo #1 — tổng đúng 2 clip.
 
-- [ ] **Step 1: Viết storyboard P2** — 16 cảnh, `pages[]` 3 trang/cảnh, 3 cảnh cinematic như trên, `motion.clip` chỉ ở `p2-s11-nut`.
+- [x] **Step 1: Viết storyboard P2** — 16 cảnh, `pages[]` 3 trang/cảnh, 3 cảnh cinematic như trên, `motion.clip` chỉ ở `p2-s11-nut`.
 
-- [ ] **Step 2: Kiểm cinematic + số clip toàn truyện = 2**
+- [x] **Step 2: Kiểm cinematic + số clip toàn truyện = 2**
 
 ```bash
 node -e '
@@ -189,7 +189,7 @@ console.log("PASS");'
 
 Expected: `cinematic P2 [ 'p2-s11-nut', 'p2-s12-mua', 'p2-s13-no' ] | clips [ 's03-open', 'p2-s11-nut' ]` rồi `PASS`.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add truyen-so-canh-cua-duoi-goc-oi-p2/data
@@ -207,7 +207,7 @@ git commit -m "feat(kids-story): storyboard phan 2 + 3 canh cinematic + 2 clip V
 - Consumes: `storyboard.json` 2 phần (Tasks 3, 4).
 - Produces: danh sách prompt duyệt được, chưa tiêu credit, chưa sinh ảnh.
 
-- [ ] **Step 1: Chạy dry-run cả 2 project**
+- [x] **Step 1: Chạy dry-run cả 2 project**
 
 ```bash
 cd "/Users/luongthanhvanlong/VScode/Content Creater"
@@ -217,7 +217,7 @@ node kits/kit-kids-story/scripts/generate-art.mjs truyen-so-canh-cua-duoi-goc-oi
 
 Expected: mỗi lệnh exit 0, in danh sách prompt, không gọi gflow.
 
-- [ ] **Step 2: Kiểm đủ 16 ảnh/project và prompt cấm chữ trong storyboard**
+- [x] **Step 2: Kiểm đủ 16 ảnh/project và prompt cấm chữ trong storyboard**
 
 `art.dryrun.json` chỉ chứa kế hoạch (`images[]`, `videos[]`, `music[]`), prompt nằm ở `storyboard.json` → `art.prompt`. Kiểm cả hai:
 
@@ -239,7 +239,7 @@ Expected: `p1 images 16 canh 16` … `p2 images 16 canh 16` rồi `PASS`.
 
 - [ ] **Step 3: Trình anh Long duyệt prompt — DỪNG, chờ anh gật** (không sang Task 6 khi chưa gật).
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add truyen-so-canh-cua-duoi-goc-oi-p1/data truyen-so-canh-cua-duoi-goc-oi-p2/data

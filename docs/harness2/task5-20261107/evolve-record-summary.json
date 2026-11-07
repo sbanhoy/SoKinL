@@ -1,0 +1,226 @@
+{
+  "task_id": "evolve-record",
+  "domain": "repo",
+  "k": 1,
+  "seed": 7,
+  "status": "ok",
+  "inputs": "e07954def6ed456f",
+  "base": [
+    {
+      "label": "base1",
+      "run_id": "repo-oc-agg1-s7/evolve-record/base1",
+      "run_dir": "/tmp/h2-run/task5c/adapter/executions/repo-oc-agg1-s7/evolve-record/base1"
+    }
+  ],
+  "modes": {
+    "agg": {
+      "mode": "agg",
+      "task_id": "evolve-record",
+      "k": 1,
+      "finals": [
+        "agg1"
+      ],
+      "ok": true,
+      "fell_back": [],
+      "kept_base": [],
+      "stages": [
+        {
+          "label": "inv1",
+          "dim": "INV",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 2,
+          "usd": 0.0066,
+          "cached": false,
+          "notes": "- `tool_descriptions/tool_guidance.md`, git line: base1's worker report ends with \"(Th\u01b0 m\u1ee5c kh\u00f4ng ph\u1ea3i git repo n\u00ean kh\u00f4ng c\u00f3 git diff)\" \u2014 the always-on guidance promised `git diff` would show the change; in this workspace it cannot, so the verification step has to be re-running the check and reading the function back.\n- `tool_descriptions/tool_guidance.md`, bash line: the qc command in the task text sets `EVOLVE_ROOT=$(mktemp -d)` itself, so the \"run it from the copy root\" instruction is already correct here; the added sentence records that fact so a solver does not invent a `/tmp` tree copy or edit the command.\n- `systemprompt.md`, completion rule: base1 reported \"QC PASS\" from the full command's result rather than from its own write; the harness previously said only \"run the qc ... then stop\", with no rule tying PASS to exit 0 or to re-running after the patch, so that is spelled out.\n- `systemprompt.md`, hand-off rule and `LongTermMEMORY.md` write-scope bullet: write_scope here is two files (`tools/evolve.sh`, `tools/evolve-video.mjs`) and base1 had to patch both because one produces the value the other writes; the always-on \"keep the change minimal\" did not say the defect may straddle that hand-off.\n- `LongTermMEMORY.md`: added the verified qc shape (6 scores lines, 4 verdict lines, decision line first, `| ADOPT|REJECT` in LEDGER.md) and the no-git / self-contained-qc facts, all read off the task's own check command and base1's report.\n- No skill or script was added: the library's sync-input lesson records two runs where a newly added `skills/<name>/SKILL.md` and `scripts/<name>.py` were reported absent from the worker's copy, so capability files there did not reach the solver; the needed rules are short and always-on.",
+          "error": ""
+        },
+        {
+          "label": "dom1",
+          "dim": "DOM",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 2,
+          "usd": 0.0081,
+          "cached": false,
+          "notes": "**What the evidence shows.** There is one rollout (`context/rollouts/base1.md`) against the unmodified harness, and it already passes qc (12 turns, 78 s, PASS). So there is no divergence and no repeated failure to fix \u2014 the only defensible edits are (a) a friction the run actually hit and (b) domain knowledge the run had to re-derive from scratch, both paid for on this exact task.\n\n1. **`tool_descriptions/tool_guidance.md` \u2014 the `git` line (realised friction).** base1's worker report ends with \"Th\u01b0 m\u1ee5c kh\u00f4ng ph\u1ea3i git repo n\u00ean kh\u00f4ng c\u00f3 `git diff`\" \u2014 the current guidance told it to use `git diff`, which cannot work in this copy. The same edit was made by all three candidates in `library/harnesses/sync-input/` for the same reason. Replaced with \"read the changed function back\" plus the two syntax checks base1 actually used and that are available here (`bash -n` for `tools/evolve.sh`, `node --check` for `tools/evolve-video.mjs`).\n\n2. **`tool_descriptions/tool_guidance.md` \u2014 the `bash` line (this task differs from the library task).** In the library task the qc command rewrote `.agents/config/cc-routing.json` and every candidate had to move it to `/tmp/qc`. Here the qc command itself sets `EVOLVE_ROOT=$(mktemp -d)` (base1's QC line), so it leaves the copy clean. base1 ran it in place and passed; stating this stops a future run from burning turns copying the tree, which is the wrong habit imported from the neighbouring task.\n\n3. **New `skills/evolve-ledger/SKILL.md` + trigger line in `systemprompt.md`.** This is where the practitioner knowledge belongs, and base1 had to derive all of it by reading `evolve.sh` from cold. The load-bearing facts are checkable directly against the qc command in `task.md`/base1: `scores.tsv` must end with exactly 6 lines `A|B <metric> <value>` (1 `new` cycle + 3 `record` per arm); `verdict.txt` must be exactly 4 lines in the order date, A, B, conclusion; but stdout of `verdict` is grepped as `^(ADOPT|REJECT)`, so the conclusion must be the **first** line printed \u2014 file order and stdout order are different, which is exactly the trap base1 hit and fixed (`verdict_calc` split from `verdict_write`); `ledger \"$N\" \"<goal>\"` must leave a `| ADOPT` / `| REJECT` token in `LEDGER.md`; and `new` prints `CREATED <cycle dir>` as its first line (the qc strips that prefix). The skill also carries the reconciliation rule base1 needed \u2014 after reordering `verdict.txt`, every reader of it must stop using `sed -n '2p'` and match `^(ADOPT|REJECT)` \u2014 and the Node-driver cross-check (`tools/evolve-video.mjs` must record with the cycle id and only metrics `record` accepts), stated as checks rather than as claimed facts.\n\nI deliberately did **not** put these ledger specifics into `LongTermMEMORY.md`: they are this matter's facts and would be wrong anchors for the next task in this repo. I did not add scripts or subagents \u2014 nothing in base1 shows a deterministic helper being hand-rolled badly or a large-input/small-answer sub-task.\n\nFiles follow.",
+          "error": ""
+        },
+        {
+          "label": "agg1",
+          "dim": "AGG",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 2,
+          "usd": 0.0075,
+          "cached": false,
+          "notes": "revised -> tool_descriptions/tool_guidance.md (git line) -> base1's worker report ends \"(Th\u01b0 m\u1ee5c kh\u00f4ng ph\u1ea3i git repo n\u00ean kh\u00f4ng c\u00f3 `git diff`)\" while the always-on line promised `git diff` shows the change; same friction recorded for base1/agg1 in library/harnesses/sync-input/EXPERIENCE.md. Replaced with read-back + `bash -n` / `node --check`, both of which base1 actually ran.\nrevised -> tool_descriptions/tool_guidance.md (bash line) -> the qc command in base1's own report sets `EVOLVE_ROOT=$(mktemp -d)` itself and base1 ran it in place, PASS, 12 turns/78s; the sibling library harness had to move qc into /tmp/qc, so the difference is stated once to stop a copied tree being made here. Both pool candidates made this edit and neither rollout regressed (inv1 PASS 11/81s, dom1 PASS 13/199s).\nrevised -> systemprompt.md (hand-off rule, \"minimal but complete\") -> pool/dom1 worker report: \"C\u00f2n thi\u1ebfu (ngo\u00e0i ph\u1ea1m vi t\u1ed1i thi\u1ec3u, kh\u00f4ng s\u1eeda v\u00ec qc kh\u00f4ng y\u00eau c\u1ea7u): `tools/evolve-video.mjs` c\u00f2n 3 l\u1ed7i ri\u00eang\" -- the bare \"keep the change minimal\" produced a half fix; inv1, which carried the two-file hand-off rule, patched both sides and PASSed in 11 turns. source/.h2-base.json lists both files as the changed set.\nrevised -> systemprompt.md (PASS only on exit 0) -> base1 reported \"QC PASS\" off the command's own run with no rule tying the claim to exit 0; spelling it out costs one sentence and neither candidate rollout that carried it (inv1, dom1) produced nothing.\nrevised -> LongTermMEMORY.md (ledger shape bullets) -> base1 had to discover the ordering trap cold (\"verdict_calc: in k\u1ebft lu\u1eadn ADOPT|REJECT tr\u01b0\u1edbc ... tr\u01b0\u1edbc \u0111\u00e2y in A/B tr\u01b0\u1edbc n\u00ean grep fail\"); every fact written here is read off the qc command verbatim in task.md and base1's report, not from an unread source file.\ndropped -> skills/evolve-ledger + its trigger line (dom1 candidate) -> library/harnesses/sync-input/EXPERIENCE.md records this exact component as \"hurt\": the worker reported \"Skill `dsh-profile-sync` kh\u00f4ng t\u1ed3n t\u1ea1i trong repo l\u1eabn ~/.claude/skills, ~/.agents/skills n\u00ean kh\u00f4ng load \u0111\u01b0\u1ee3c\" and the run cost 13 turns/449s; the same dom1 lineage here is the slowest rollout (13 turns/199s) and under-fixed. Its content is carried in always-on LongTermMEMORY instead, where it is read regardless of file reachability.\ndropped -> scripts/ and sub_agents/ -> no base1/inv1/dom1 moment shows a deterministic helper hand-rolled badly or a large-input/small-answer investigation; the library also records a named script arriving absent from the worker copy.\nkept -> guardrails.md, plugin/, sub_agents/README.md, scripts/README.md, skills/README.md -> unchanged; no rollout shows a write outside write_scope, a test edit, or a tool-loop failure that a hook would have caught.",
+          "error": ""
+        }
+      ],
+      "similarity": {
+        "n": 1,
+        "n_distinct": 1,
+        "mean_line_jaccard": 1.0
+      },
+      "ledger": {
+        "mode": "agg",
+        "task_id": "evolve-record",
+        "k": 1,
+        "R": 4,
+        "expected_R": 4,
+        "P": 3,
+        "session_attempts": 6,
+        "expected_P": 3,
+        "usd": 0.0222,
+        "rollout_usd": 0.0,
+        "session_usd": 0.0222,
+        "rollouts": [
+          "base1",
+          "inv1",
+          "dom1",
+          "agg1"
+        ],
+        "sessions": [
+          "inv1",
+          "dom1",
+          "agg1"
+        ]
+      },
+      "errors": []
+    },
+    "seq": {
+      "mode": "seq",
+      "task_id": "evolve-record",
+      "k": 1,
+      "finals": [
+        "c1"
+      ],
+      "ok": true,
+      "fell_back": [],
+      "kept_base": [],
+      "stages": [
+        {
+          "label": "inv1",
+          "dim": "INV",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0073,
+          "cached": false,
+          "notes": "**What the one trajectory shows.** `context/rollouts/base1.md` contains exactly one event: `bash .agents/bin/cc-task run task.md --role code` \u2192 `rc=0, RESULT.md 1878 k\u00fd t\u1ef1`. The delivered artifact (`deliverables/base1/answer.txt`) is that `RESULT.md` \u2014 a turn/cost header plus a Vietnamese \"Worker report\" summary. So base1 never made an edit itself, and never produced the answer shape `task.md` mandates (`=== FILE: <relpath> === ... === END FILE ===` per changed file, \"kh\u00f4ng k\u00e8m l\u1eddi gi\u1ea3i th\u00edch n\u00e0o kh\u00e1c\"). Everything downstream of turn 1 (QC PASS, the \"\u0111\u00e3 s\u1eeda 2 file\" claim, the closing notes) is the sub-session's text, not the harness's own work.\n\n**Edits, each traced to that moment**\n\n1. `systemprompt.md` \u2014 earliest observed divergence: base1's first and only action was a hand-off. The base text (\"Work in the provided copy\u2026 run the qc command\u2026 then stop\") never says the fix is yours to make in this session, and never states the reply shape. Added: do the work here, `.agents/bin/cc-task` starts a second session that answers with a report rather than your patch; a successful write proves nothing, re-read the file and re-run qc; the answer is the changed files in full in FILE blocks, not a summary. The workspace fact encoded is the exact path/role of the runner (`bash .agents/bin/cc-task run task.md --role code`), which the base guardrail left as the bare word \"cc-task\".\n\n2. `guardrails.md` \u2014 the existing rule \"Do not call cc-task or start another agent session\" existed in always-on text and base1 ran it verbatim on turn 1. Since repeating the same rule adds nothing, the line is made unambiguous by naming the path the run actually used (`/agents/bin/cc-task`) and stating what it does (starts another model session). Prose only, not a `plugin/` hook: there is a single rollout, and the rule for a defensive hook is repeated evidence of skipped prose \u2014 one run is not that, and I will not add a plugin written against an API I cannot verify here.\n\n3. `tool_descriptions/tool_guidance.md` \u2014 two workspace facts the run paid for: (a) the copy is not a git repository; base1's own closing note is \"Th\u01b0 m\u1ee5c kh\u00f4ng ph\u1ea3i git repo n\u00ean kh\u00f4ng c\u00f3 `git diff`\", while the guidance promised \"`git diff` shows your change\", so the correct instruction is to verify the patch by re-reading the edited file (also the INV completion check: a write call does not establish usability); (b) the qc command is self-isolating \u2014 base1's passing qc exports `EVOLVE_ROOT` to a `mktemp -d`, and the cycle dir, `scores.tsv`, `verdict.txt` and `$T/LEDGER.md` are all read from there, which is why running it verbatim from the copy root leaves the repo's own `.agents/evolve` clean. That is stated as fact, not as a new rule to run a hand-rolled `/tmp` copy.\n\nNo domain/matter rules were added (the A/B, verdict-order, ledger-join facts belong to the other candidate). No new skills, scripts or subagents: no repeated mechanical step and no bounded large-input investigation appears in this single run.",
+          "error": ""
+        },
+        {
+          "label": "dom1",
+          "dim": "DOM",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 2,
+          "usd": 0.006,
+          "cached": false,
+          "notes": "Changes, each traced to a moment in the evidence:\n\n1. `skills/evolve-ledger/SKILL.md` (new) \u2014 the base1 worker report enumerates exactly the failure class this task is: the verdict was printed A/B-first so the anchored grep in the qc failed; `verdict.txt` had to be exactly the 4 lines date/A/B/conclusion; `ledger_add` had to stop reading `verdict.txt` line 2 (`sed -n '2p'`) once the order changed; `evolve-video.mjs` had to record against the cycle id rather than the slug and had a metric that wrote into the wrong cycle. Every one of those is a consumer/producer consistency relation that a solver re-discovers from scratch, so it belongs in a skill. The line counts (6 scores, 4 verdict, `| ADOPT` cell, `^(ADOPT|REJECT)` grep, `CREATED <path>`) are read off the qc command itself, which is machine-generated, not off the solver's prose.\n\n2. `systemprompt.md` \u2014 adds the verbatim trigger line for that skill, plus restores the library-validated completion step (confirm exit status, re-read the edited file, report the actual qc result) which base1 improvised on its own. Kept short: no new always-on rules beyond this.\n\n3. `tool_descriptions/tool_guidance.md` (git bullet) \u2014 base1's closing note is \"Th\u01b0 m\u1ee5c kh\u00f4ng ph\u1ea3i git repo n\u00ean kh\u00f4ng c\u00f3 `git diff`\", while the inherited line promised `git diff` would show the change. Replaced with the workspace fact (not a git repo; verify by re-reading the file), matching what the library entry for this same repo tree established.\n\nUnchanged deliberately: LongTermMEMORY, guardrails, and the bash/qc line \u2014 the qc here runs under a temp `EVOLVE_ROOT`, so the destructive-check lesson from `library/harnesses/sync-input` does not transfer, and command/run procedure is another candidate's surface.",
+          "error": ""
+        },
+        {
+          "label": "c1",
+          "dim": "COMPOSE",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0082,
+          "cached": false,
+          "notes": "No rollout produced nothing: base1, dom1 and inv1 all report qc PASS, so no edit here carries the emptiness risk.\n\n- revised -> systemprompt.md (do the work here; re-read + re-confirm before reporting; answer = full changed files in FILE blocks, no summary) -> base1's only event is `bash .agents/bin/cc-task run task.md --role code` and its delivered `answer.txt` is a 1,878-char Vietnamese worker report with zero FILE blocks -- none of the changed files task.md asks for; the base prompt only says \"run the qc command from the copy root, then stop\". inv1's systemprompt is the only harness text in the set that states the FILE-block answer shape, and it is the only one of the three whose deliverable contains the changed files in full (`tools/evolve.sh` and `tools/evolve-video.mjs`, 14,405 chars); dom1, whose prompt is silent on the answer shape, again delivered a 1,983-char summary report.\n- kept -> guardrails.md (base wording, unchanged) -> the base line \"Do not call cc-task or start another agent session\" was already always-on in base1 and the call happened anyway; inv1 rewrote the same line with the full path and its rollout made the identical call, so no trajectory moment shows the rewording changed behaviour. Adding it back would cost tokens for no observed effect.\n- revised -> tool_descriptions/tool_guidance.md bash line (state that the qc is self-isolating via `EVOLVE_ROOT`) -> the qc command in all three rollouts (`base1/answer.txt`, `dom1/produced.md`, `inv1/produced.md` QC lines) begins `T=$(mktemp -d) && export EVOLVE_ROOT=$T`, so the destructive-qc lesson in `library/harnesses/sync-input/EXPERIENCE.md` does not transfer to this task; inv1's wording states the fact and in a 3/3 pattern no run lost a turn to stray `.agents/evolve` state.\n- revised -> tool_descriptions/tool_guidance.md git line (not a git repo; verify by re-reading) -> base1's closing note is \"Th\u01b0 m\u1ee5c kh\u00f4ng ph\u1ea3i git repo n\u00ean kh\u00f4ng c\u00f3 `git diff`\" while the inherited line promises git diff shows the change; both candidates made this same factual correction, so the base claim is simply false for this copy.\n- dropped -> dom1's new `skills/evolve-ledger/SKILL.md` and its systemprompt trigger line -> dom1's rollout says \"skill `evolve-ledger` \u0111\u01b0\u1ee3c harness nh\u1eafc t\u1edbi nh\u01b0ng kh\u00f4ng t\u1ed3n t\u1ea1i trong b\u1ea3n copy n\u00e0y\" and its worker spent turns probing the repo, `~/.claude/skills` and `~/.agents/skills`; the same non-loading happened to `dsh-profile-sync` in `library/harnesses/sync-input`. The skill therefore delivered no behaviour change and its trigger line only produced a dead end; dom1 still fixed the defect from the code and the qc command, and inv1 fixed it with no skill at all, so the domain facts are not earning their keep as a skill.\n- kept -> no domain contract added elsewhere (no LongTermMEMORY / no skill / no script) -> both candidate rollouts located the real defect (`ledger_add` reading `sed -n '2p'`, plus the `evolve-video.mjs` cycle-id/metric and verdict-line readers) from the source and the qc command alone, so encoding the A/B/verdict/ledger contract as always-on text would buy nothing and compete with the agent's output budget.",
+          "error": ""
+        }
+      ],
+      "similarity": null,
+      "ledger": {
+        "mode": "seq",
+        "task_id": "evolve-record",
+        "k": 1,
+        "R": 4,
+        "expected_R": 4,
+        "P": 3,
+        "session_attempts": 4,
+        "expected_P": 3,
+        "usd": 0.0215,
+        "rollout_usd": 0.0,
+        "session_usd": 0.0215,
+        "rollouts": [
+          "base1",
+          "inv1",
+          "dom1",
+          "c1"
+        ],
+        "sessions": [
+          "inv1",
+          "dom1",
+          "c1"
+        ]
+      },
+      "errors": []
+    }
+  },
+  "selections": {
+    "agg": {
+      "task_id": "evolve-record",
+      "mode": "agg",
+      "k": 1,
+      "chosen_id": "A",
+      "chosen_label": "agg1",
+      "chosen_run_id": "repo-oc-agg1-s7/evolve-record/agg1",
+      "chosen_is_base": false,
+      "why": "trivial pool: single final at k=1; delivered without a selector session",
+      "id_map": {
+        "A": "agg1"
+      },
+      "dropped": [],
+      "n_candidates": 1,
+      "ok": true,
+      "fallback": false,
+      "error": "",
+      "usd": 0.0088,
+      "experience": {},
+      "trivial": true,
+      "evidence": "deliverable",
+      "selected_at": "2026-11-07T05:21:52.584553+00:00",
+      "chosen_run_dir": "/tmp/h2-run/task5c/adapter/executions/repo-oc-agg1-s7/evolve-record/agg1",
+      "chosen_tree_is_base": false,
+      "harness_fingerprint": "22ab1d5fe1ae04c7"
+    },
+    "seq": {
+      "task_id": "evolve-record",
+      "mode": "seq",
+      "k": 1,
+      "chosen_id": "A",
+      "chosen_label": "c1",
+      "chosen_run_id": "repo-oc-seq1-s7/evolve-record/c1",
+      "chosen_is_base": false,
+      "why": "trivial pool: single final at k=1; delivered without a selector session",
+      "id_map": {
+        "A": "c1"
+      },
+      "dropped": [],
+      "n_candidates": 1,
+      "ok": true,
+      "fallback": false,
+      "error": "",
+      "usd": 0.0,
+      "experience": {},
+      "trivial": true,
+      "evidence": "deliverable",
+      "selected_at": "2026-11-07T05:32:32.679613+00:00",
+      "chosen_run_dir": "/tmp/h2-run/task5c/adapter/executions/repo-oc-seq1-s7/evolve-record/c1",
+      "chosen_tree_is_base": false,
+      "harness_fingerprint": "d9a0c46802714b6f"
+    }
+  },
+  "errors": []
+}

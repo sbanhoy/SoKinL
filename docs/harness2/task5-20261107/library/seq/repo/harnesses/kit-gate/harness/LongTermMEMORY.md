@@ -1,0 +1,6 @@
+- Every check is a shell/python command run from the repository root.
+- Test suites use `python3 -m unittest`; never rewrite assertions.
+- `/tmp` is the only other writable area; the repo itself is a copy.
+- A run that changes nothing still reports qc pass/fail honestly.
+- Workspace fact: a kit's G1 research note lives at `sokinl-ai/docs/research/KIT-<ID>.md` — the kit id upper-cased with hyphens kept (kit `alpha-kit` -> `KIT-ALPHA-KIT.md`), exact stem, no prefix, no suffix. G1 passes on at least 3 source URLs plus a `## Luật tách` section; the kit side needs a sample video and `qc.json` with `verdict: "pass"`.
+- Workspace fact: kit ids here prefix one another (`tech` inside `tech-brief`), so a `startsWith('kit-<id>')` research lookup lets `tech` borrow `KIT-TECH-BRIEF.md` and report G1 done — a false PASS. The lookup must match the exact `KIT-<ID>.md` name.

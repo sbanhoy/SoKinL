@@ -28,8 +28,12 @@
       #root[data-style="pastel-band"] {
         --bg: var(--accent);
         --surface: color-mix(in srgb, var(--accent) 82%, #ffffff);
-        --fg: #ffffff;
-        --accent-hi: #ffd35c;
+        /* nền look này là chính --accent (vàng đất #D99A2B): chữ phải là mực tối --on-accent.
+           Chữ trắng trên vàng chỉ được 2.2-2.4 (dưới WCAG 3.0 cho chữ lớn). --accent-hi dùng hex
+           tĩnh, không dùng color-mix cho token chữ: Chrome serialize thành color(srgb …) nên cổng
+           đo tương phản bỏ qua màu đó và báo 0 lỗi giả. */
+        --fg: var(--on-accent, #101412);
+        --accent-hi: #4a2f00;
         --mute: color-mix(in srgb, var(--fg) 70%, var(--accent));
         --display: "Be Vietnam Pro", "Montserrat", sans-serif;
         --sig-color: var(--on-accent, #101412);

@@ -31,17 +31,17 @@ html[lang="vi"] .flow-node b { line-height: 1.25; }
 /* list */
 .list { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%) rotate(-1deg); padding: 40px 40px 44px; display: flex; flex-direction: column; gap: 34px; }
 .list-row { display: flex; align-items: center; gap: 26px; font: 800 60px/1.1 var(--body); color: var(--ink); }
-.list-row i { flex: none; width: 84px; height: 84px; display: grid; place-items: center; font: 400 48px/1 var(--pop); font-style: normal; color: var(--paper);
-  background: var(--magenta); border: 5px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); transform: rotate(-6deg); }
-.list-row:nth-child(odd) i { background: var(--cyan); color: var(--ink); transform: rotate(5deg); }
+.list-row i { flex: none; width: 84px; height: 84px; display: grid; place-items: center; font: 400 48px/1 var(--pop); font-style: normal; color: rgb(var(--cm-solid-ink-rgb));
+  background: var(--magenta); border: 5px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); transform: rotate(-6deg); } /* chip magenta/cyan là màu cố định -> mực cố định, không theo Style */
+.list-row:nth-child(odd) i { background: var(--cyan); transform: rotate(5deg); }
 
 /* flow */
 .flow { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
 .flow-node { width: 680px; padding: 18px 28px 16px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .flow-node b { font: 400 64px/1 var(--head); text-transform: uppercase; letter-spacing: 0.01em; }
 .flow-node span { font: 400 34px/1 var(--pop); letter-spacing: 0.05em; color: var(--red); }
-.flow-node.last { background: var(--magenta); color: var(--paper); }
-.flow-node.last span { color: var(--ink); }
+.flow-node.last { background: var(--magenta); color: rgb(var(--cm-solid-paper-rgb)); } /* nền magenta cố định -> chữ cố định */
+.flow-node.last span { color: rgb(var(--cm-solid-ink-rgb)); }
 .flow-arrow { height: 54px; }
 
 /* chat */
@@ -57,7 +57,7 @@ html[lang="vi"] .flow-node b { line-height: 1.25; }
 
 /* terminal */
 .term { padding: 26px 30px 30px; display: flex; flex-direction: column; gap: 16px; transform: rotate(1deg); }
-.term .tag { align-self: flex-start; background: var(--yellow); color: var(--ink); }
+.term .tag { align-self: flex-start; background: var(--yellow); color: rgb(var(--cm-solid-ink-rgb)); } /* tấm vàng cố định -> mực cố định */
 .term-line { font: 700 36px/1.3 var(--mono); color: var(--paper); }
 .term-line .prompt { color: var(--yellow); margin-right: 16px; }
 .term-line.out { color: #c8c3e6; padding-left: 38px; }
@@ -66,7 +66,7 @@ html[lang="vi"] .flow-node b { line-height: 1.25; }
 
 /* stamp */
 .stamp-panel { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); padding: 36px 40px 170px; display: flex; flex-direction: column; gap: 22px; }
-.stamp-line { font: 800 56px/1.15 var(--body); border-bottom: 4px dashed rgba(13, 10, 26, 0.3); padding-bottom: 12px; }
+.stamp-line { font: 800 56px/1.15 var(--body); border-bottom: 4px dashed rgb(var(--cm-ink-rgb) / 0.3); padding-bottom: 12px; }
 .stamp { position: absolute; right: 30px; bottom: 30px; padding: 26px 30px 6px; font: 400 104px/1 var(--head); letter-spacing: 0.04em; border: 10px solid currentColor; border-radius: 14px;
   -webkit-mask-image: url("assets/images/distress.png"); mask-image: url("assets/images/distress.png"); -webkit-mask-size: 512px; mask-size: 512px; }
 .stamp.ok { color: #0c9a5f; }
@@ -84,7 +84,7 @@ html[lang="vi"] .flow-node b { line-height: 1.25; }
 .outro-logo { width: 820px; height: auto; filter: drop-shadow(8px 8px 0 var(--ink)); }
 .outro-line { font: 400 120px/0.95 var(--head); text-transform: uppercase; color: var(--yellow); -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill;
   text-shadow: var(--rx) 0 0 var(--cyan), calc(var(--rx) * -1) 0 0 var(--magenta), 9px 9px 0 var(--ink); transform: rotate(-2deg); }
-.outro-cont { font: 400 60px/1 var(--pop); color: var(--paper); letter-spacing: 0.06em; }
+.outro-cont { font: 400 60px/1 var(--pop); color: rgb(var(--cm-solid-paper-rgb)); letter-spacing: 0.06em; } /* universe #u-night cố định -> chữ cố định sáng */
 
 /* ---------- square-1x1: comic scenes rescaled to fit a 1080-tall canvas (native width stays 1080, mostly unchanged) ---------- */
 /* cover: comic-scenes.js GSAP-animates the ".cover" element's own scale/rotation (entrance pop), which would

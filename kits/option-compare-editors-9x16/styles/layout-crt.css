@@ -61,7 +61,7 @@
 .oc-rule div.last { color: var(--ink, #f4f2ec); }
 .oc-rule-bar { position: absolute; left: 80px; top: 690px; width: 120px; height: 6px; background: var(--accent); }
 .oc-label { position: absolute; left: 80px; top: 470px; width: 820px; text-align: center; font: 700 28px/1 var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
-.oc-frame { position: absolute; left: 80px; top: 540px; width: 820px; height: 640px; border: 4px solid var(--accent); border-radius: 14px; overflow: hidden; background: #05060d; box-shadow: 0 0 44px color-mix(in srgb, var(--accent) 38%, transparent); }
+.oc-frame { position: absolute; left: 80px; top: 540px; width: 820px; height: 640px; border: 4px solid var(--accent); border-radius: 14px; overflow: hidden; background: var(--bg); box-shadow: 0 0 44px color-mix(in srgb, var(--accent) 38%, transparent); }
 .oc-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .oc-term { padding: 62px 34px 20px; font: 700 34px/1.65 var(--mono); }
 .oc-term::before { content: ""; position: absolute; left: 20px; top: 18px; width: 12px; height: 12px; border-radius: 50%; background: var(--bad); box-shadow: 22px 0 0 var(--opt-4), 44px 0 0 var(--opt-1); }

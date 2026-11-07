@@ -19,8 +19,16 @@
 //   PASS           — không phần tử nào dưới ngưỡng ở cả hai lần đo
 //   STYLE-BROKEN   — gốc đạt, sau Style có phần tử dưới ngưỡng  => lỗi do Style, PHẢI SỬA
 //   ALREADY-BROKEN — gốc đã có phần tử dưới ngưỡng             => lỗi sẵn của kit, ghi riêng
-//   NO-DATA        — validate không trả phần tử tương phản nào  => không được tính là đạt
+//   NO-TEXT        — validate chạy được nhưng không có phần tử CHỮ nào đo được => kit không dựng
+//                    chữ bằng DOM/CSS. Tách khỏi NO-DATA và tách khỏi mẫu số đạt/không đạt:
+//                    không tính là đạt, cũng không phải kit tương phản kém. Cờ --include-legacy
+//                    để đưa nhóm này vào mẫu số khi cần nhìn nợ đo.
+//   NO-DATA        — validate KHÔNG đo được (lỗi/crash) => không được tính là đạt
 //   UNMEASURED     — sau khi áp Style, số phần tử đo được tụt mạnh => ĐO BỊ MÙ, không được tính là đạt
+//
+// Vì sao tách NO-TEXT khỏi NO-DATA: NO-DATA là "cổng mù, phải sửa cổng", NO-TEXT là "kit này không
+// có chữ DOM để đo, phải sửa kỳ vọng". Gộp hai thứ đó làm mẫu số đạt/không đạt sai: 5 kit video
+// render sẵn bị tính là nợ tương phản trong khi chúng không hề có phần tử chữ nào để đo.
 //
 // Vì sao có UNMEASURED: Chrome serialize `color-mix()` thành `color(srgb ...)`, và hyperframes bỏ qua
 // màu không phải rgb()/rgba(). Kit dùng color-mix sẽ biến khỏi danh sách đo và báo "0 lỗi" giả tạo.
@@ -40,7 +48,11 @@ const REPORT_JSON = path.join(WORKSPACE, "sokinl-ai", "docs", "KIT-STYLE-CONTRAS
 const REPORT_MD = path.join(WORKSPACE, "sokinl-ai", "docs", "KIT-STYLE-CONTRAST.md");
 const BRIDGE_PATH = path.join(WORKSPACE, "sokinl-ai", "app", "tools", "framejam-bridge.mjs");
 
+// CONTRAST_VERDICTS = các kết luận ĐO ĐƯỢC (dùng để chấm đạt/không đạt). NO-TEXT đứng ngoài danh
+// sách này có chủ ý: nó là nhãn "không đo được vì không có chữ", không phải một kết luận tương phản.
 export const CONTRAST_VERDICTS = ["PASS", "STYLE-BROKEN", "ALREADY-BROKEN", "NO-DATA", "UNMEASURED"];
+export const NO_TEXT_VERDICT = "NO-TEXT";
+export const ALL_VERDICTS = [...CONTRAST_VERDICTS, NO_TEXT_VERDICT];
 export const DEFAULT_STYLES = { dark: "midnight-launch", light: "mono-changelog" };
 export const AA_NORMAL = 4.5;
 export const AA_LARGE = 3.0;
@@ -107,12 +119,30 @@ function worstOf(entries) {
 /**
  * Phân loại một kit. Thứ tự kiểm quan trọng: một kit vừa có lỗi sẵn vừa bị Style làm hỏng thì
  * báo STYLE-BROKEN (vì đó là việc của mạch này), preexisting vẫn được ghi lại để không giấu.
+ *
+ * noText: nơi gọi đã đo được (validate chạy OK) nhưng không có phần tử CHỮ nào ⇒ NO-TEXT.
+ * Khác noData: noData là validate lỗi nên cổng mù. Không truyền cờ nào ⇒ giữ nguyên hành vi cũ.
  */
-export function classifyKit({ baseline, styled, noData = false } = {}) {
+export function classifyKit({ baseline, styled, noData = false, noText = false } = {}) {
   const baseEntries = baseline?.entries ?? [];
   const styledEntries = styled?.entries ?? [];
   // counts là SỐ VI PHẠM (không phải số phần tử đo được): báo cáo cần "lỗi gốc / lỗi sau Style".
   const counts = { baseline: 0, styled: 0, entriesBaseline: baseEntries.length, entriesStyled: styledEntries.length };
+
+  // NO-TEXT: kit không dựng chữ bằng DOM/CSS nên không có gì để đo. Tách khỏi NO-DATA (cổng mù),
+  // và nơi tổng hợp sẽ trừ nhóm này khỏi mẫu số đạt/không đạt.
+  if (noText) {
+    return {
+      verdict: NO_TEXT_VERDICT,
+      reason: "không có phần tử chữ nào đo được (entriesBaseline = 0): kit không dựng chữ bằng DOM/CSS, không phải kit tương phản kém",
+      worst: null,
+      introduced: [],
+      preexisting: [],
+      styledViolations: [],
+      captionWarnings: [],
+      counts,
+    };
+  }
 
   // NO-DATA chỉ khi nơi gọi nói rõ là không đo được. Rỗng không tự động là "sạch" cũng không tự
   // động là "hỏng": runKit là nơi biết điều đó và truyền noData.
@@ -256,12 +286,14 @@ export async function runKit(kitId, opts = {}) {
   let styled = { entries: [], contrastFailures: 0 };
   let styleRoles = null;
   let noData = false;
+  let baselineMeasured = false;
 
   try {
     copyKit(kitDir, tmp);
 
     try {
       baseline = validateJson(tmp);
+      baselineMeasured = true;
     } catch (err) {
       errors.push(`lần đo gốc: ${err.message}`);
       noData = true;
@@ -281,12 +313,15 @@ export async function runKit(kitId, opts = {}) {
     }
 
     if (baseline.entries.length === 0 && styled.entries.length === 0) noData = true;
-    const classified = classifyKit({ baseline, styled, noData });
+    // Đo được (validate chạy OK) mà không có phần tử chữ nào ⇒ NO-TEXT, không phải NO-DATA.
+    const noText = baselineMeasured && baseline.entries.length === 0 && styled.entries.length === 0;
+    const classified = classifyKit({ baseline, styled, noData: noData && !noText, noText });
 
     return {
       kit: path.basename(kitDir),
       styleId,
       verdict: classified.verdict,
+      reason: classified.reason,
       counts: classified.counts,
       worst: classified.worst,
       introduced: classified.introduced,
@@ -308,6 +343,31 @@ const HEX_RE = /#([0-9a-fA-F]{6})\b/g;
 const HEX3_RE = /#([0-9a-fA-F]{3})\b/g;
 const RGBA_RE = /rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*(?:,\s*([\d.]+)\s*)?\)/g;
 const DATA_URI_STROKE_RE = /stroke=['"]%23([0-9a-fA-F]{6}|[0-9a-fA-F]{3})['"]/g;
+const CSS_COMMENT_RE = /\/\*[\s\S]*?\*\//g;
+
+/** Thuộc tính TÔ MÀU CHỮ/NỀN thật: đổi màu ở đây thì tương phản đổi theo. */
+export const PAINT_PROPERTIES = new Set([
+  "color",
+  "background",
+  "background-color",
+  "fill",
+  "stroke",
+  "-webkit-text-fill-color",
+]);
+
+/**
+ * Token gốc của palette (`--paper`, `--ink`, ...) là NGUỒN của màu chứ không phải literal lệch:
+ * kitPalette() đọc chính chúng để biết palette, nên bắt chúng là tự bắt chính mình. Chỉ bắt literal
+ * ở token PHÁI SINH (`--wc-paper-42`, `--band-ink`, ...) vì chúng đứng yên khi Style đổi palette.
+ */
+export const PALETTE_ROOT_PROPERTIES = new Set([
+  "--paper",
+  "--ink",
+  "--bg",
+  "--background",
+  "--text",
+  "--fg",
+]);
 
 function hexToRgb(hex) {
   const h = hex.replace("#", "");
@@ -321,17 +381,125 @@ function closeTo(rgb, target, tolerance = 3) {
 }
 
 /**
+ * Thay chú thích CSS bằng khoảng trắng, GIỮ nguyên số dòng và offset ký tự.
+ * Không làm bước này thì hex nằm trong chú thích (`/* nền giấy #FFFDF5 *\/`) bị tính là hit: 10 kit
+ * dính đúng lớp nhiễu này và prop đọc ra còn sai (`-teal` từ chữ "night-teal:" trong chú thích).
+ */
+export function stripCssComments(cssText) {
+  return String(cssText || "").replace(CSS_COMMENT_RE, (m) => m.replace(/[^\n]/g, " "));
+}
+
+/**
+ * Với mỗi vị trí ký tự, trả về TÊN THUỘC TÍNH của khai báo đang chứa nó (null nếu không nằm trong
+ * khai báo nào). Theo dõi dấu nháy + độ sâu ngoặc nên `;` trong `url("data:...;utf8,...")` hay `:`
+ * trong `data:image/svg+xml` không bị đọc nhầm thành ranh giới khai báo.
+ * Đây là chỗ sửa lỗi cũ: propAt() cắt theo `;` gần nhất nên `border-bottom:` ra prop `-bottom`,
+ * `background-image:` ra `-image`, và mọi literal trang trí lọt qua như khai báo màu thật.
+ */
+export function declarationProps(cssText) {
+  const text = String(cssText || "");
+  const props = new Array(text.length).fill(null);
+  let segStart = 0;
+  let depth = 0;
+  let quote = null;
+  let current = null; // null = chưa gặp ':' khai báo · "" = vùng không phải khai báo
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quote) {
+      if (ch === "\\") {
+        props[i] = current;
+        i++;
+        if (i < text.length) props[i] = current;
+        continue;
+      }
+      if (ch === quote) quote = null;
+      props[i] = current;
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      quote = ch;
+      props[i] = current;
+      continue;
+    }
+    if (ch === "(") {
+      depth++;
+      props[i] = current;
+      continue;
+    }
+    if (ch === ")") {
+      depth = Math.max(0, depth - 1);
+      props[i] = current;
+      continue;
+    }
+    if (depth === 0 && (ch === "{" || ch === "}" || ch === ";")) {
+      segStart = i + 1;
+      current = null;
+      props[i] = null;
+      continue;
+    }
+    if (depth === 0 && ch === ":" && current === null) {
+      const name = text.slice(segStart, i).trim();
+      current = /^-{0,2}[A-Za-z][\w-]*$/.test(name) ? name : "";
+    }
+    props[i] = current;
+  }
+  return props;
+}
+
+/**
+ * Quyền sở hữu màu: khai báo này có thật sự tô chữ/nền không?
+ *  - `color`, `background`, `background-color`, `fill`, `stroke`, `-webkit-text-fill-color` ⇒ CÓ.
+ *  - thuộc tính trang trí (`box-shadow`, `text-shadow`, `mask*`, `border*`, `outline*`,
+ *    `background-image`, `filter`, ...) ⇒ KHÔNG: bóng đổ/mask/pattern/viền không quyết định tương
+ *    phản chữ/nền nên bắt chúng làm cổng báo 45/52 và không ai tin.
+ *  - token `--*`: CÓ (token phái sinh giữ literal là đúng lớp lỗi woodcut), trừ token gốc palette.
+ */
+export function ownsTextOrBackgroundPaint(prop) {
+  if (prop === null || prop === undefined) return false;
+  const name = String(prop).trim().toLowerCase();
+  if (!name) return false;
+  if (name.startsWith("--")) return !PALETTE_ROOT_PROPERTIES.has(name);
+  return PAINT_PROPERTIES.has(name);
+}
+
+// Hàm sinh ẢNH/PATTERN: literal màu nằm trong đó là điểm dừng của gradient/ảnh nền, không phải màu
+// tô phẳng của chữ/nền. Spec gọi nhóm này là "pattern/ảnh nền trang trí" nên bỏ qua.
+const PATTERN_FN_RE = /(?:-webkit-)?(?:repeating-)?(?:linear-|radial-|conic-)?gradient\(|url\(|image-set\(|cross-fade\(|element\(|paint\(/gi;
+
+/** Khoảng [start, end) của mọi hàm sinh ảnh/pattern trong CSS. */
+export function patternRanges(cssText) {
+  const text = String(cssText || "");
+  const ranges = [];
+  for (const m of text.matchAll(PATTERN_FN_RE)) {
+    let depth = 0;
+    for (let i = m.index; i < text.length; i++) {
+      if (text[i] === "(") depth++;
+      else if (text[i] === ")" && --depth === 0) {
+        ranges.push([m.index, i + 1]);
+        break;
+      }
+    }
+  }
+  return ranges;
+}
+
+/**
  * Tìm màu LITERAL trùng họ palette gốc mà không đi qua var(). Đây đúng lớp lỗi của kít woodcut:
  * 5 token phụ khai rgba literal nên đứng yên khi Style đổi --paper/--ink.
- * Bỏ qua literal nằm trong `var(--x, #hex)` vì đó là fallback đúng.
+ * Bỏ qua: literal trong `var(--x, #hex)` (fallback hợp lệ), literal trong chú thích, literal thuộc
+ * khai báo TRANG TRÍ (xem ownsTextOrBackgroundPaint), literal trong hàm gradient/url (pattern), và
+ * (khi nơi gọi truyền paintTokens) token chết không được var() nào dùng để vẽ.
  */
-export function lintLiteralPalette(cssText, { paperHex, inkHex } = {}) {
+export function lintLiteralPalette(cssText, { paperHex, inkHex, paintTokens = null } = {}) {
   const paper = paperHex ? hexToRgb(paperHex) : null;
   const ink = inkHex ? hexToRgb(inkHex) : null;
   if (!paper && !ink) return [];
 
-  const text = String(cssText || "");
-  if (!text) return [];
+  const text = stripCssComments(cssText);
+  if (!text.trim()) return [];
+  const props = declarationProps(text);
+  const patterns = patternRanges(text);
+  const inPattern = (idx) => patterns.some(([a, b]) => idx >= a && idx < b);
 
   // Chỉ bỏ literal NẰM TRONG `var(--x, #hex)` (đó là fallback hợp lệ). Bản trước bỏ cả dòng khi
   // dòng có chữ "var(" — CSS minify một dòng sẽ ra 0 hit, tức lint im lặng bỏ sót đúng lớp lỗi cần bắt.
@@ -352,18 +520,20 @@ export function lintLiteralPalette(cssText, { paperHex, inkHex } = {}) {
     for (let i = 0; i < idx; i++) if (text[i] === "\n") n++;
     return n;
   };
-  // Prop gần nhất TRƯỚC vị trí match, để dòng nhiều khai báo vẫn báo đúng tên.
-  const propAt = (idx) => {
-    const before = text.slice(0, idx);
-    const boundary = Math.max(before.lastIndexOf(";"), before.lastIndexOf("{"), before.lastIndexOf("}"), before.lastIndexOf("\n"));
-    const m = before.slice(boundary + 1).match(/(--?[\w-]+)\s*:/);
-    return m ? m[1] : null;
-  };
 
   const hits = [];
-  const push = (idx, value, rgb, alpha, propOverride) => {
+  // displayProp: tên hiển thị trong báo cáo (`data-uri` cho hit trong data URI, hợp đồng cũ).
+  // declProp: thuộc tính THẬT sở hữu màu, dùng để lọc chữ/nền vs trang trí.
+  const push = (idx, value, rgb, alpha, displayProp = null, { allowInPattern = false } = {}) => {
     if (inVar(idx)) return;
-    const hit = { line: lineOf(idx), prop: propOverride || propAt(idx), value, alpha, matches: null };
+    // Pattern/ảnh nền là trang trí nên bỏ qua, TRỪ stroke trong data URI: icon SVG vẽ bằng --ink
+    // cũng là chỗ tô màu thật, bỏ qua thì lint im lặng tha đúng lớp lỗi ink cứng.
+    if (!allowInPattern && inPattern(idx)) return;
+    const declProp = props[idx] || null;
+    if (!ownsTextOrBackgroundPaint(declProp)) return;
+    // Token chết (không var() nào dùng để vẽ) không tô gì nên không thể sai tương phản.
+    if (paintTokens && declProp && String(declProp).startsWith("--") && !paintTokens.has(declProp)) return;
+    const hit = { line: lineOf(idx), prop: displayProp || declProp, declProp, value, alpha, matches: null };
     if (closeTo(rgb, paper)) hits.push({ ...hit, matches: "paper" });
     else if (closeTo(rgb, ink)) hits.push({ ...hit, matches: "ink" });
   };
@@ -373,10 +543,81 @@ export function lintLiteralPalette(cssText, { paperHex, inkHex } = {}) {
     if (rgb.some((v) => v > 255)) continue;
     push(m.index, m[0], rgb, m[4] !== undefined ? Number(m[4]) : 1);
   }
-  for (const m of text.matchAll(DATA_URI_STROKE_RE)) push(m.index, `stroke %23${m[1]}`, hexToRgb(m[1]), 1, "data-uri");
+  for (const m of text.matchAll(DATA_URI_STROKE_RE)) push(m.index, `stroke %23${m[1]}`, hexToRgb(m[1]), 1, "data-uri", { allowInPattern: true });
   for (const m of text.matchAll(HEX_RE)) push(m.index, `#${m[1]}`, hexToRgb(m[1]), 1);
   for (const m of text.matchAll(HEX3_RE)) push(m.index, `#${m[1]}`, hexToRgb(m[1]), 1);
   return hits;
+}
+
+/* ---------------------------------------------------------------- màu chữ ĐO MÙ (BLIND-TEXT) */
+
+/**
+ * Hàm màu mà `hyperframes validate` (audit WCAG) KHÔNG đọc được: Chrome serialize `color-mix()`
+ * thành `color(srgb ...)`, và hyperframes chỉ nhận `rgb()/rgba()`. Khai báo `color:` dùng các hàm
+ * này biến khỏi danh sách đo ở CẢ lần gốc lẫn lần Style, nên số phần tử không tụt và verdict
+ * UNMEASURED (dựa trên tụt số phần tử) không bắt được: cổng mù im lặng.
+ * `hsl()` không nằm trong nhóm này: Chrome quy nó về `rgb()` nên vẫn đo được.
+ */
+export const BLIND_TEXT_PROPERTIES = new Set(["color", "fill", "-webkit-text-fill-color"]);
+export const BLIND_COLOR_FUNCTIONS = ["color-mix", "color", "lab", "lch", "oklab", "oklch", "hwb"];
+const BLIND_COLOR_FN_RE = /(?:^|[^\w-])(color-mix|color|lab|lch|oklab|oklch|hwb)\(/i;
+
+/** Có phải giá trị màu "đo mù" (không phải rgb()/rgba()/hex/var() trần)? */
+export function isBlindColorValue(value) {
+  const raw = String(value || "").trim();
+  if (!raw) return false;
+  return BLIND_COLOR_FN_RE.test(raw);
+}
+
+/**
+ * Liệt kê khai báo MÀU CHỮ mà cổng không đo được: prop `color`/`fill`/`-webkit-text-fill-color`
+ * với giá trị dùng `color-mix(`/`color(`/`lab(`/`oklch(`/`hwb(`...
+ * Chỉ để BÁO CÁO (không phải vi phạm chặn): mục đích là không im lặng bỏ qua chỗ đo bị mù.
+ */
+export function detectBlindTextColor(cssText) {
+  const text = stripCssComments(cssText);
+  if (!text.trim()) return [];
+  const out = [];
+  const seen = new Set();
+  for (const m of text.matchAll(/(?:^|[;{])\s*([-A-Za-z][\w-]*)\s*:/g)) {
+    const prop = m[1];
+    if (!BLIND_TEXT_PROPERTIES.has(prop.toLowerCase())) continue;
+    // Giá trị khai báo: từ sau ':' tới ';' / '}' ở cùng độ sâu.
+    const start = m.index + m[0].length;
+    let depth = 0;
+    let quote = null;
+    let end = text.length;
+    for (let i = start; i < text.length; i++) {
+      const ch = text[i];
+      if (quote) {
+        if (ch === quote) quote = null;
+        continue;
+      }
+      if (ch === '"' || ch === "'") quote = ch;
+      else if (ch === "(") depth++;
+      else if (ch === ")") depth = Math.max(0, depth - 1);
+      else if (depth === 0 && (ch === ";" || ch === "}")) {
+        end = i;
+        break;
+      }
+    }
+    const rawValue = text.slice(start, end);
+    const value = rawValue.replace(/\s+/g, " ").trim();
+    if (!isBlindColorValue(value)) continue;
+    const valueStart = start + (rawValue.length - rawValue.trimStart().length);
+    const hit = { line: lineOfIndex(text, valueStart), prop, value, selector: selectorAt(text, start) };
+    const key = `${hit.line}|${prop}|${value}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(hit);
+  }
+  return out;
+}
+
+function lineOfIndex(text, idx) {
+  let n = 1;
+  for (let i = 0; i < idx && i < text.length; i++) if (text[i] === "\n") n++;
+  return n;
 }
 
 /** Chỉ lấy stylesheet mà index.html nạp thật (theo link + @import), bỏ rác scaffold không link. */
@@ -427,24 +668,79 @@ export function collectKitStylesheets(kitDir) {
   return out;
 }
 
-/** Palette gốc của kít: đọc --paper/--ink literal trong :root, kể cả dạng var(--x, #hex). */
+/** Selector của rule đang chứa vị trí idx (dùng cho báo cáo BLIND-TEXT). */
+export function selectorAt(cssText, idx) {
+  const text = String(cssText || "");
+  const open = text.lastIndexOf("{", idx);
+  if (open < 0) return "";
+  const prevBoundary = Math.max(text.lastIndexOf("}", open), text.lastIndexOf(";", open));
+  return text
+    .slice(prevBoundary + 1, open)
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+// Selector khai báo palette gốc: chỉ :root/html/body/* mới là palette của kit, không phải biến thể
+// theo Style (`#root[data-style="kinetic-brutal"]`) vốn chỉ đúng cho một look.
+const ROOT_SELECTOR_RE = /(^|,)\s*(:root|html|body|\*)\s*($|,)/i;
+
+/**
+ * Palette gốc của kít: đọc --paper/--ink literal trong :root, kể cả dạng var(--x, #hex).
+ * Theo CASCADE thật (link order, khai báo sau thắng) chứ không phải "file đầu tiên thắng":
+ * bản cũ lấy --paper của theme.css (#efe2c6) trong khi styles/gift.css link sau đặt #f5ecda,
+ * nên `--kraft: #efe2c8` bị báo là "trùng palette" trong khi palette thật của look là #f5ecda.
+ * Đây là false positive của phép đọc palette, không phải lỗi của kit.
+ */
 export function kitPalette(kitDir) {
   let paperHex = null;
   let inkHex = null;
+  let paperFallback = null;
+  let inkFallback = null;
+  const pick = (text, names) => {
+    let fallback = null;
+    for (const name of names) {
+      let direct = null;
+      for (const m of text.matchAll(new RegExp(`--${name}\\s*:\\s*(#[0-9a-fA-F]{3,6})`, "g"))) {
+        if (ROOT_SELECTOR_RE.test(selectorAt(text, m.index))) direct = m[1]; // khai báo sau thắng
+      }
+      for (const m of text.matchAll(new RegExp(`var\\(--${name}\\s*,\\s*(#[0-9a-fA-F]{3,6})`, "g"))) {
+        fallback = fallback || m[1];
+      }
+      if (direct) return { direct, fallback };
+    }
+    return { direct: null, fallback };
+  };
   for (const file of collectKitStylesheets(kitDir)) {
-    if (!/[:/\\]framejam-style\.css$/i.test(file)) {
-      const text = fs.readFileSync(file, "utf8");
-      const grab = (name) => {
-        const direct = text.match(new RegExp(`--${name}\\s*:\\s*(#[0-9a-fA-F]{3,6})`));
-        if (direct) return direct[1];
-        const fallback = text.match(new RegExp(`var\\(--${name}\\s*,\\s*(#[0-9a-fA-F]{3,6})`));
-        return fallback ? fallback[1] : null;
-      };
-      paperHex = paperHex || grab("paper") || grab("bg") || grab("background");
-      inkHex = inkHex || grab("ink") || grab("text") || grab("fg");
+    if (/framejam-style\.css$/i.test(file)) continue;
+    const text = stripCssComments(fs.readFileSync(file, "utf8"));
+    const p = pick(text, ["paper", "bg", "background"]);
+    const i = pick(text, ["ink", "text", "fg"]);
+    if (p.direct) paperHex = p.direct;
+    if (i.direct) inkHex = i.direct;
+    paperFallback = paperFallback || p.fallback;
+    inkFallback = inkFallback || i.fallback;
+  }
+  return { paperHex: paperHex || paperFallback, inkHex: inkHex || inkFallback };
+}
+
+/**
+ * Tập token `--*` được dùng làm MÀU VẼ trong chính kit (var(--x) nằm trong khai báo color/background/
+ * background-color/fill/stroke/-webkit-text-fill-color, tính cả index.html).
+ * Dùng để bỏ token chết: `--void: #0b0b0b` không được var() nào gọi thì không tô gì cả, không thể
+ * làm sai tương phản. Chỉ áp dụng khi runLint truyền ngữ cảnh; lint một chuỗi CSS đơn lẻ thì bỏ qua.
+ */
+export function collectPaintTokens(texts = []) {
+  const out = new Set();
+  for (const raw of [].concat(texts)) {
+    const text = stripCssComments(raw);
+    if (!text) continue;
+    const props = declarationProps(text);
+    for (const m of text.matchAll(/var\(\s*(--[\w-]+)/g)) {
+      const owner = props[m.index];
+      if (owner && PAINT_PROPERTIES.has(String(owner).toLowerCase())) out.add(m[1]);
     }
   }
-  return { paperHex, inkHex };
+  return out;
 }
 
 export function runLint(kitIds) {
@@ -454,46 +750,73 @@ export function runLint(kitIds) {
     try {
       kitDir = resolveKitDir(kitId);
     } catch (err) {
-      results.push({ kit: kitId, error: err.message, hits: [] });
+      results.push({ kit: kitId, error: err.message, hits: [], blindText: [] });
       continue;
     }
     const palette = kitPalette(kitDir);
-    const hits = [];
-    for (const file of collectKitStylesheets(kitDir)) {
+    const files = collectKitStylesheets(kitDir);
+    const texts = [];
+    for (const file of files) {
       if (/framejam-style\.css$/i.test(file)) continue;
-      const found = lintLiteralPalette(fs.readFileSync(file, "utf8"), palette);
-      for (const h of found) hits.push({ ...h, file: path.relative(kitDir, file) });
+      texts.push(fs.readFileSync(file, "utf8"));
     }
-    results.push({ kit: kitId, palette, hits });
+    // index.html có thể chứa style inline dùng var(--token): tính vào ngữ cảnh "token còn sống".
+    for (const htmlName of ["index.html", "index.htm"]) {
+      const htmlPath = path.join(kitDir, htmlName);
+      if (fs.existsSync(htmlPath)) texts.push(fs.readFileSync(htmlPath, "utf8"));
+    }
+    const paintTokens = collectPaintTokens(texts);
+    const hits = [];
+    const blindText = [];
+    for (const file of files) {
+      if (/framejam-style\.css$/i.test(file)) continue;
+      const text = fs.readFileSync(file, "utf8");
+      const found = lintLiteralPalette(text, { ...palette, paintTokens });
+      for (const h of found) hits.push({ ...h, file: path.relative(kitDir, file) });
+      for (const b of detectBlindTextColor(text)) blindText.push({ ...b, file: path.relative(kitDir, file) });
+    }
+    results.push({ kit: kitId, palette, hits, blindText });
   }
   return results;
 }
 
 /* ---------------------------------------------------------------- tổng hợp + báo cáo */
 
-export function summarize(entries = []) {
+/**
+ * Đếm kết luận. `extended: true` thêm `noText` + `sample` (mẫu số đạt/không đạt, đã trừ NO-TEXT).
+ * Mặc định giữ đúng hợp đồng cũ (5 khoá) để caller/test cũ không vỡ; NO-TEXT không bị gộp vào noData.
+ */
+export function summarize(entries = [], { extended = false } = {}) {
   const out = { pass: 0, styleBroken: 0, alreadyBroken: 0, noData: 0, unmeasured: 0, total: entries.length };
+  let noText = 0;
   for (const e of entries) {
     if (e.verdict === "PASS") out.pass++;
     else if (e.verdict === "STYLE-BROKEN") out.styleBroken++;
     else if (e.verdict === "ALREADY-BROKEN") out.alreadyBroken++;
     else if (e.verdict === "UNMEASURED") out.unmeasured++;
+    else if (e.verdict === NO_TEXT_VERDICT) noText++;
     else out.noData++;
   }
-  return out;
+  if (!extended) return out;
+  // NO-TEXT ra khỏi mẫu số: kit không có phần tử chữ thì không thể "đạt" hay "không đạt" tương phản.
+  return { ...out, noText, sample: out.total - noText };
 }
 
 function mdCell(v) {
   return String(v ?? "").replace(/\|/g, "\\|").replace(/\n/g, " ");
 }
 
-export function writeReports(entries, { jsonPath = REPORT_JSON, mdPath = REPORT_MD, command = "" } = {}) {
-  const summary = summarize(entries);
+export function writeReports(entries, { jsonPath = REPORT_JSON, mdPath = REPORT_MD, command = "", includeLegacy = false } = {}) {
+  const counted = summarize(entries, { extended: true });
+  // Mẫu số đạt/không đạt: mặc định trừ nhóm NO-TEXT; --include-legacy thì tính cả nhóm đó (để nhìn nợ đo).
+  const sample = includeLegacy ? counted.total : counted.sample;
+  const summary = { ...counted, sample };
   const payload = {
     generatedAt: new Date().toISOString(),
     command,
     styles: DEFAULT_STYLES,
     thresholds: { normal: AA_NORMAL, large: AA_LARGE },
+    includeLegacy,
     summary,
     kits: entries,
   };
@@ -504,6 +827,7 @@ export function writeReports(entries, { jsonPath = REPORT_JSON, mdPath = REPORT_
   const already = entries.filter((e) => e.verdict === "ALREADY-BROKEN");
   const noData = entries.filter((e) => e.verdict === "NO-DATA");
   const unmeasured = entries.filter((e) => e.verdict === "UNMEASURED");
+  const noText = entries.filter((e) => e.verdict === NO_TEXT_VERDICT);
   const lines = [];
 
   lines.push("# KIT-STYLE-CONTRAST: tương phản chữ/nền sau khi áp Style");
@@ -521,7 +845,13 @@ export function writeReports(entries, { jsonPath = REPORT_JSON, mdPath = REPORT_
   lines.push(`| ALREADY-BROKEN | ${summary.alreadyBroken} | Gốc đã dưới ngưỡng — lỗi sẵn của kit, không tính là đạt |`);
   lines.push(`| NO-DATA | ${summary.noData} | Không đo được phần tử tương phản nào — không tính là đạt |`);
   lines.push(`| UNMEASURED | ${summary.unmeasured} | Đo bị mù: số phần tử tụt sau Style — không tính là đạt |`);
-  lines.push(`| **Tổng** | **${summary.total}** |  |`);
+  lines.push(`| NO-TEXT | ${summary.noText} | Không có phần tử CHỮ để đo (kit không dựng chữ bằng DOM/CSS) — tách khỏi mẫu số |`);
+  lines.push(`| **Tổng** | **${summary.total}** | mẫu số đạt/không đạt: **${sample}** |`);
+  lines.push("");
+  lines.push(
+    `NO-TEXT ra khỏi mẫu số nên mẫu số đạt/không đạt là **${sample}**, không phải ${summary.total}.` +
+      (includeLegacy ? " Lần này chạy với `--include-legacy`: nhóm NO-TEXT được tính vào mẫu số." : " Chạy `--include-legacy` để tính cả nhóm này vào mẫu số.")
+  );
   lines.push("");
 
   if (broken.length) {
@@ -569,11 +899,25 @@ export function writeReports(entries, { jsonPath = REPORT_JSON, mdPath = REPORT_
     lines.push("");
   }
 
+  if (noText.length) {
+    lines.push("## 6b. Kit không có phần tử chữ để đo (NO-TEXT)");
+    lines.push("");
+    lines.push("Validate chạy được nhưng không trả phần tử chữ nào (`counts.entriesBaseline = 0`):");
+    lines.push("kit không dựng chữ bằng DOM/CSS nên không có gì để chấm tương phản.");
+    lines.push("Nhóm này KHÔNG tính là đạt và cũng KHÔNG phải kit tương phản kém; mặc định nó ra khỏi mẫu số.");
+    lines.push("");
+    lines.push("| Kit | Style | Phần tử chữ đo được |");
+    lines.push("|---|---|---|");
+    for (const e of noText) lines.push(`| ${mdCell(e.kit)} | ${mdCell(e.styleId)} | ${e.counts?.entriesBaseline ?? 0} |`);
+    lines.push("");
+  }
+
   lines.push("## 7. Hạn chế của phép đo");
   lines.push("");
   lines.push("- `validate` chỉ đo ở các mốc thời gian nó tự chọn, không phải mọi frame. Caption chỉ xuất hiện ngoài các mốc đó có thể lọt. Đây là lý do báo cáo ghi từng phần tử kèm `time`, không tuyên bố phủ 100% frame.");
   lines.push("- Caption \"chưa đọc tới\" được thiết kế mờ có chủ ý. Nếu ratio nằm trong khoảng 3.0–4.5, cổng ghi cảnh báo riêng (`captionWarnings`) chứ không tính là hỏng: 3.0 là ngưỡng WCAG cho chữ lớn, và caption là chữ lớn.");
-  lines.push("- Kit phủ toàn khung bằng ảnh/video hoặc renderer không dựng DOM chữ sẽ ra `NO-DATA`/ít phần tử. Không được đọc là \"đã đạt\".");
+  lines.push("- Kit phủ toàn khung bằng ảnh/video hoặc renderer không dựng DOM chữ sẽ ra `NO-TEXT` (không có phần tử chữ) hoặc `NO-DATA` (validate lỗi). Không được đọc là \"đã đạt\".");
+  lines.push("- Màu chữ khai bằng `color-mix()`/`color()`/`lab()`/`oklch()`/`hwb()` bị Chrome serialize thành dạng hyperframes bỏ qua ⇒ phần tử đó KHÔNG được đo. `--lint` liệt kê các khai báo này ở nhóm BLIND-TEXT để không im lặng bỏ qua.");
   lines.push("");
   lines.push("## 8. Lệnh tái lập");
   lines.push("");
@@ -581,6 +925,7 @@ export function writeReports(entries, { jsonPath = REPORT_JSON, mdPath = REPORT_
   lines.push("node tools/kit-style-contrast.mjs --only kit-woodcut-film --both-styles");
   lines.push("node tools/kit-style-contrast.mjs --both-styles --jobs 3");
   lines.push("node tools/kit-style-contrast.mjs --lint");
+  lines.push("node tools/kit-style-contrast.mjs --both-styles --include-legacy   # tính cả nhóm NO-TEXT vào mẫu số");
   lines.push("```");
   lines.push("");
 
@@ -593,12 +938,12 @@ export function writeReports(entries, { jsonPath = REPORT_JSON, mdPath = REPORT_
  * Chỉ cập nhật các dòng vừa đo vào báo cáo đã có, không cần quét lại 52 kit.
  * Dùng khi vừa sửa 1-2 kit: `--only <kit> --both-styles --write`.
  */
-export function mergeReportRows(entries, { jsonPath = REPORT_JSON, mdPath = REPORT_MD, command = "" } = {}) {
+export function mergeReportRows(entries, { jsonPath = REPORT_JSON, mdPath = REPORT_MD, command = "", includeLegacy = false } = {}) {
   const old = fs.existsSync(jsonPath) ? JSON.parse(fs.readFileSync(jsonPath, "utf8")) : { kits: [] };
   const byKey = new Map((old.kits || []).map((k) => [`${k.kit}|${k.styleId}`, k]));
   for (const e of entries) byKey.set(`${e.kit}|${e.styleId}`, e);
   const merged = [...byKey.values()].sort((a, b) => `${a.kit}|${a.styleId}`.localeCompare(`${b.kit}|${b.styleId}`));
-  return writeReports(merged, { jsonPath, mdPath, command: command || old.command || "" });
+  return writeReports(merged, { jsonPath, mdPath, command: command || old.command || "", includeLegacy: includeLegacy || !!old.includeLegacy });
 }
 
 export function readReport(jsonPath = REPORT_JSON) {
@@ -609,7 +954,7 @@ export function readReport(jsonPath = REPORT_JSON) {
 /* ---------------------------------------------------------------- CLI */
 
 function parseArgs(argv) {
-  const out = { only: null, style: null, bothStyles: false, jobs: 3, lint: false, report: false, keep: false, write: false, help: false };
+  const out = { only: null, style: null, bothStyles: false, jobs: 3, lint: false, report: false, keep: false, write: false, includeLegacy: false, help: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--only") out.only = argv[++i];
@@ -620,6 +965,7 @@ function parseArgs(argv) {
     else if (a === "--report") out.report = true;
     else if (a === "--keep") out.keep = true;
     else if (a === "--write") out.write = true;
+    else if (a === "--include-legacy") out.includeLegacy = true;
     else if (a === "--help" || a === "-h") out.help = true;
   }
   return out;
@@ -650,10 +996,18 @@ async function main() {
         "  --both-styles       chạy cả Style tối và sáng",
         "  --style <id>        chạy 1 Style cụ thể",
         "  --jobs <n>          số kit chạy song song (mặc định 3)",
-        "  --lint              lint token màu literal trùng palette gốc",
+        "  --lint              lint token màu literal trùng palette gốc + báo nhóm BLIND-TEXT",
         "  --report            đọc báo cáo đã có và in lại (không chạy)",
         "  --keep              giữ thư mục tạm để soi",
         "  --write             với --only: cập nhật đúng dòng vừa đo vào báo cáo đã có",
+        "  --include-legacy    tính cả kit NO-TEXT (không có phần tử chữ đo được) vào mẫu số",
+        "",
+        "Nhãn NO-TEXT: kit không dựng chữ bằng DOM/CSS nên không có phần tử chữ để đo. Nhóm này ra",
+        "khỏi mẫu số đạt/không đạt (không tính là đạt, cũng không phải kit tương phản kém);",
+        "chỉ tính vào mẫu số khi có --include-legacy.",
+        "",
+        "Nhóm BLIND-TEXT (chỉ để báo, KHÔNG đổi exit code): khai báo màu CHỮ dùng color-mix()/color()/",
+        "lab()/oklch()/hwb() nên hyperframes bỏ qua ⇒ phần tử đó không được đo (đo mù im lặng).",
         "",
         "Mặc định (không có --only) chạy toàn bộ 52 kit và GHI báo cáo.",
         "",
@@ -665,8 +1019,26 @@ async function main() {
   if (args.report && !args.only && !args.bothStyles && !args.style) {
     const report = readReport();
     process.stdout.write(`${report.generatedAt} · ${report.command}\n`);
-    for (const e of report.kits) process.stdout.write(formatRow(e) + "\n");
-    process.stdout.write(`\n${JSON.stringify(report.summary)}\n`);
+    for (const e of report.kits) {
+      process.stdout.write(formatRow(e) + "\n");
+      if (e.verdict === NO_TEXT_VERDICT && e.reason) process.stdout.write(`   lý do: ${e.reason}\n`);
+    }
+    // Tổng kết đọc từ JSON có sẵn; entry cũ (sinh trước khi có NO-TEXT) vẫn đọc được.
+    const summary = summarize(report.kits, { extended: true });
+    const sample = args.includeLegacy ? summary.total : summary.sample;
+    process.stdout.write(`\n${JSON.stringify({ ...summary, sample })}\n`);
+    if (summary.noText) {
+      process.stdout.write(
+        `NO-TEXT: ${summary.noText} dòng không có phần tử chữ để đo — mặc định ra khỏi mẫu số (mẫu số ${sample}/${summary.total}).\n`
+      );
+    } else {
+      // Báo cáo sinh trước khi có nhãn NO-TEXT: các dòng NO-DATA không có lỗi mà entriesBaseline = 0
+      // nhiều khả năng chính là NO-TEXT. Không tự sửa số liệu, chỉ nhắc quét lại.
+      const legacyish = report.kits.filter((e) => e.verdict === "NO-DATA" && !(e.errors || []).length && (e.counts?.entriesBaseline ?? -1) === 0);
+      if (legacyish.length) {
+        process.stdout.write(`báo cáo cũ: ${legacyish.length} dòng NO-DATA có entriesBaseline = 0 nhiều khả năng là NO-TEXT — chạy lại quét để phân loại lại.\n`);
+      }
+    }
     return report.summary.styleBroken > 0 || (report.summary.unmeasured || 0) > 0 ? 1 : 0;
   }
 
@@ -679,6 +1051,16 @@ async function main() {
       process.stdout.write(`${String(r.hits.length).padStart(2)}  ${r.kit}\n`);
       for (const h of r.hits.slice(0, 8)) {
         process.stdout.write(`      ${h.file}:${h.line}  ${h.value}  ~ ${h.matches}\n`);
+      }
+    }
+    // BLIND-TEXT: khai báo màu CHỮ mà hyperframes không đo được. CHỈ BÁO CÁO, không tính vi phạm,
+    // không đổi exit code: đây là lỗ hổng của phép đo, không phải lỗi tương phản đã chứng minh.
+    const blind = results.filter((r) => (r.blindText || []).length > 0);
+    process.stdout.write(`\nmàu chữ đo mù: ${blind.length}/${results.length} kit có khai báo màu chữ không đo được (color-mix/color/lab/oklch/hwb)\n`);
+    for (const r of blind) {
+      process.stdout.write(`\n${String(r.blindText.length).padStart(2)}  ${r.kit}\n`);
+      for (const b of r.blindText.slice(0, 8)) {
+        process.stdout.write(`      ${b.file}:${b.line}  ${b.prop}: ${b.value}${b.selector ? `   [${b.selector}]` : ""}\n`);
       }
     }
     return dirty.length > 0 ? 1 : 0;
@@ -709,16 +1091,17 @@ async function main() {
       process.stdout.write(formatRow(e) + "\n");
       for (const v of e.introduced) process.stdout.write(`   vi phạm mới: ${v.selector} "${v.text}" ratio ${Number(v.ratio).toFixed(2)} fg ${v.fg} bg ${v.bg}\n`);
       for (const w of e.captionWarnings) process.stdout.write(`   cảnh báo caption: ${w.selector} "${w.text}" ratio ${Number(w.ratio).toFixed(2)} (>=3.0, <4.5, chủ ý thiết kế)\n`);
+      if (e.verdict === NO_TEXT_VERDICT && e.reason) process.stdout.write(`   lý do: ${e.reason}\n`);
       for (const err of e.errors) process.stdout.write(`   lỗi: ${err}\n`);
     }
     if (args.write) {
-      const { summary } = mergeReportRows(entries, { command: `node tools/kit-style-contrast.mjs ${process.argv.slice(2).join(" ")}`.trim() });
+      const { summary } = mergeReportRows(entries, { command: `node tools/kit-style-contrast.mjs ${process.argv.slice(2).join(" ")}`.trim(), includeLegacy: args.includeLegacy });
       process.stdout.write(`\nđã cập nhật báo cáo: ${JSON.stringify(summary)}\n`);
     }
     return entries.every((e) => e.verdict === "PASS") ? 0 : 1;
   }
 
-  const { summary } = writeReports(entries, { command: `node tools/kit-style-contrast.mjs ${process.argv.slice(2).join(" ")}`.trim() });
+  const { summary } = writeReports(entries, { command: `node tools/kit-style-contrast.mjs ${process.argv.slice(2).join(" ")}`.trim(), includeLegacy: args.includeLegacy });
   process.stdout.write(`\n${JSON.stringify(summary)}\n`);
   process.stdout.write(`báo cáo: ${path.relative(WORKSPACE, REPORT_JSON)} · ${path.relative(WORKSPACE, REPORT_MD)}\n`);
   return summary.styleBroken > 0 || summary.unmeasured > 0 ? 1 : 0;

@@ -1,24 +1,24 @@
 {
-  "generatedAt": "2026-11-07T08:11:53.430Z",
+  "generatedAt": "2026-11-07T15:50:28.940Z",
   "styleId": "midnight-launch",
-  "command": "node tools/kit-style-pixels.mjs --kit kit-woodcut-film --style midnight-launch",
+  "command": "node tools/kit-style-pixels.mjs --kit capcut-premiere-hay-ai-editor-cho-2 --style midnight-launch",
   "kits": [
     {
       "kit": "capcut-premiere-hay-ai-editor-cho-2",
       "styleId": "midnight-launch",
       "verdict": "PASS",
       "beforeLums": [
-        0.099,
-        0.151,
+        0.105,
+        0.156,
         0.09
       ],
       "afterLums": [
-        0.084,
-        0.143,
+        0.09,
+        0.148,
         0.075
       ],
       "delta": -0.013,
-      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.113 → sau 0.101, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=paper fg=ink, inject=css+theme",
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.117 → sau 0.104, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=paper fg=ink, inject=css+theme",
       "roles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -31,11 +31,10 @@
         "swapped": false,
         "votes": {
           "bg": {
-            "paper": 3
+            "paper": 4
           },
           "fg": {
-            "ink": 5,
-            "paper": 2
+            "ink": 17
           }
         }
       },
@@ -56,8 +55,7 @@
       "injected": [
         "css",
         "theme"
-      ],
-      "classification": "SUPPORTED"
+      ]
     },
     {
       "kit": "chom-chom-long-khanh-45k-kg",
@@ -177,34 +175,34 @@
       "verdict": "NO-EFFECT",
       "beforeLums": [
         0.478,
-        0.641,
+        0.64,
         0.24
       ],
       "afterLums": [
-        0.363,
-        0.47,
-        0.315
+        0.353,
+        0.458,
+        0.313
       ],
-      "delta": -0.07,
-      "reason": "đổi quá ít: trước 0.453 → sau 0.383, delta -0.07, 2/3 mốc đổi ≥0.10 (-0.115 / -0.171 / +0.075)",
+      "delta": -0.078,
+      "reason": "đổi quá ít: trước 0.453 → sau 0.375, delta -0.078, 2/3 mốc đổi ≥0.10 (-0.125 / -0.182 / +0.073)",
       "roles": {
         "bgVar": "paper",
-        "fgVar": "ink",
+        "fgVar": null,
         "inverted": false
       },
       "styleRoles": {
         "bgVar": "paper",
-        "fgVar": "ink",
+        "fgVar": null,
         "inverted": false,
         "swapped": false,
         "votes": {
           "bg": {
-            "ink": 4,
+            "ink": 3,
             "paper": 5
           },
           "fg": {
-            "ink": 10,
-            "paper": 8
+            "ink": 5,
+            "paper": 5
           }
         }
       },
@@ -225,10 +223,7 @@
       "injected": [
         "css",
         "theme"
-      ],
-      "classification": "UNSUPPORTED",
-      "unsupportedReason": "scene-media-phu-toan-khung",
-      "unsupportedNote": "theme.css khai --paper/--ink 1 lần nhưng nền phần lớn là lớp ảnh texture (grain, distress, graffiti-tags) + cảnh đổi nội dung. mean Δ -0.070, per-mốc -0.115/-0.171/+0.075 nên không tách được đóng góp của palette."
+      ]
     },
     {
       "kit": "con-noi-i-very-like",
@@ -504,17 +499,17 @@
       "styleId": "midnight-launch",
       "verdict": "PASS",
       "beforeLums": [
-        0.238,
-        0.48,
-        0.291
+        0.239,
+        0.484,
+        0.294
       ],
       "afterLums": [
-        0.238,
-        0.488,
-        0.262
+        0.227,
+        0.461,
+        0.198
       ],
-      "delta": -0.007,
-      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.336 → sau 0.329, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=paper fg=ink, inject=css+theme",
+      "delta": -0.044,
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.339 → sau 0.295, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=paper fg=ink, inject=css+theme",
       "roles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -530,7 +525,7 @@
             "paper": 3
           },
           "fg": {
-            "ink": 17
+            "ink": 18
           }
         }
       },
@@ -551,8 +546,7 @@
       "injected": [
         "css",
         "theme"
-      ],
-      "classification": "SUPPORTED"
+      ]
     },
     {
       "kit": "demo-nha-vuon-chanh-mat-ong",
@@ -877,17 +871,17 @@
       "styleId": "midnight-launch",
       "verdict": "PASS",
       "beforeLums": [
-        0.1,
-        0.094,
-        0.053
+        0.076,
+        0.091,
+        0.052
       ],
       "afterLums": [
-        0.083,
-        0.077,
-        0.043
+        0.075,
+        0.09,
+        0.051
       ],
-      "delta": -0.015,
-      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.082 → sau 0.068, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=paper fg=ink, inject=css+theme",
+      "delta": -0.001,
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.073 → sau 0.072, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=paper fg=ink, inject=css+theme",
       "roles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -925,8 +919,7 @@
       "injected": [
         "css",
         "theme"
-      ],
-      "classification": "SUPPORTED"
+      ]
     },
     {
       "kit": "kit-beat-motion",
@@ -1947,17 +1940,17 @@
       "styleId": "midnight-launch",
       "verdict": "NO-EFFECT",
       "beforeLums": [
-        0.869,
-        0.505,
-        0.464
+        0.879,
+        0.511,
+        0.471
       ],
       "afterLums": [
-        0.869,
-        0.505,
-        0.464
+        0.879,
+        0.511,
+        0.471
       ],
       "delta": 0,
-      "reason": "đổi quá ít: trước 0.613 → sau 0.613, delta +0, 0/3 mốc đổi ≥0.10 (+0 / +0 / +0)",
+      "reason": "đổi quá ít: trước 0.62 → sau 0.62, delta +0, 0/3 mốc đổi ≥0.10 (+0 / +0 / +0)",
       "roles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -1973,7 +1966,7 @@
             "paper": 2
           },
           "fg": {
-            "ink": 3
+            "ink": 4
           }
         }
       },
@@ -1994,10 +1987,7 @@
       "injected": [
         "css",
         "theme"
-      ],
-      "classification": "UNSUPPORTED",
-      "unsupportedReason": "palette-khai-o-container",
-      "unsupportedNote": "website-build-reel.css tự khai --paper/--ink 3 lần (:root + 2 khối theme theo cảnh). framejam-style.css chỉ override :root nên khối scene đè lại. 3 frame trước/sau trùng md5 từng byte, Δ 0.000 ở cả 3 mốc."
+      ]
     },
     {
       "kit": "kit-whiteboard-draw",
@@ -2388,17 +2378,17 @@
       "styleId": "midnight-launch",
       "verdict": "PASS",
       "beforeLums": [
-        0.102,
-        0.153,
+        0.108,
+        0.159,
         0.129
       ],
       "afterLums": [
-        0.087,
-        0.145,
+        0.094,
+        0.151,
         0.115
       ],
       "delta": -0.012,
-      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.128 → sau 0.116, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=paper fg=ink, inject=css+theme",
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.132 → sau 0.12, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=paper fg=ink, inject=css+theme",
       "roles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -2411,11 +2401,10 @@
         "swapped": false,
         "votes": {
           "bg": {
-            "paper": 3
+            "paper": 4
           },
           "fg": {
-            "ink": 5,
-            "paper": 2
+            "ink": 17
           }
         }
       },
@@ -2436,8 +2425,7 @@
       "injected": [
         "css",
         "theme"
-      ],
-      "classification": "SUPPORTED"
+      ]
     },
     {
       "kit": "so-sanh-suc-manh-giua-gemini",
@@ -2555,16 +2543,16 @@
       "verdict": "NO-EFFECT",
       "beforeLums": [
         0.468,
-        0.54,
-        0.544
+        0.508,
+        0.511
       ],
       "afterLums": [
         0.468,
-        0.54,
-        0.544
+        0.508,
+        0.511
       ],
       "delta": 0,
-      "reason": "đổi quá ít: trước 0.517 → sau 0.517, delta +0, 0/3 mốc đổi ≥0.10 (+0 / +0 / +0)",
+      "reason": "đổi quá ít: trước 0.496 → sau 0.496, delta +0, 0/3 mốc đổi ≥0.10 (+0 / +0 / +0)",
       "roles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -2601,10 +2589,7 @@
       "injected": [
         "css",
         "theme"
-      ],
-      "classification": "UNSUPPORTED",
-      "unsupportedReason": "renderer-khong-doc-palette",
-      "unsupportedNote": "CSS của kit chỉ có fonts.css, 0 khai báo và 0 chỗ dùng var(--paper)/var(--ink); màu nằm ở theme.json + renderer. Δ 0.000 ở cả 3 mốc."
+      ]
     },
     {
       "kit": "video-ban-kho-muc-duc-loi",

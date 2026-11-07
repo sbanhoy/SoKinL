@@ -6,6 +6,15 @@
   --purple: #5b1fd1; --violet: #1a0b3d; --orange: #ff7a1a; --green: #2ee59d;
   --brand-primary: #ff7a1a; --brand-secondary: #ffc21a; --brand-accent: #ff4d2e;
   --rx: 0px;
+  /* Mực/giấy phái sinh: framejam-style.css cấp --ink-rgb / --paper-rgb khi áp Style FrameJam,
+     fallback là mực giấy gốc của kit. Màu chữ chỉ được viết rgb(var(--cm-*-rgb) / a):
+     color-mix() bị Chrome serialize thành color(srgb …) nên cổng tương phản bỏ qua (đo mù). */
+  --cm-ink-rgb: var(--ink-rgb, 13 10 26);
+  /* Mảng nền CỐ ĐỊNH của kit (universe, chip cyan/magenta, tag mực) không đi theo Style,
+     nên chữ trên đó dùng mực/giấy gốc cố định — cùng cách kit-woodcut-film xử lý tấm kick vàng.
+     Không làm vậy thì Style tối đảo --ink thành sáng: chữ sáng trên nền hồng nhạt, ratio 1.21. */
+  --cm-solid-ink-rgb: 13 10 26;
+  --cm-solid-paper-rgb: 255 246 229;
   --head: "Anton", "Be Vietnam Pro", sans-serif;
   --pop: "Bangers", "Be Vietnam Pro", sans-serif;
   --body: "Be Vietnam Pro", sans-serif;
@@ -52,8 +61,10 @@ html, body { margin: 0; background: var(--ink); }
   color: #1a1206; }
 .kick b { color: #b8002a; font-weight: 400; } /* darker red: 4.5:1 on yellow */
 .hl { position: absolute; left: 66px; top: 380px; padding-top: 34px; width: 900px; font: 400 150px/1.06 var(--head); text-transform: uppercase; color: var(--yellow);
-  -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill;
-  text-shadow: var(--rx) 0 0 var(--cyan), calc(var(--rx) * -1) 0 0 var(--magenta), 9px 9px 0 var(--ink);
+  /* Universe phía sau .hl là mảng màu CỐ ĐỊNH -> mực viền cũng phải cố định. Dùng var(--ink) thì
+     Style tối biến mực thành sáng, chữ sáng trên nền hồng nhạt: "KHO"/"NHẠC"/"SFX" 1.21–1.33. */
+  -webkit-text-stroke: 5px rgb(var(--cm-solid-ink-rgb)); paint-order: stroke fill;
+  text-shadow: var(--rx) 0 0 var(--cyan), calc(var(--rx) * -1) 0 0 var(--magenta), 9px 9px 0 rgb(var(--cm-solid-ink-rgb));
   -webkit-mask-image: url("assets/images/distress.png"); mask-image: url("assets/images/distress.png"); -webkit-mask-size: 512px; mask-size: 512px; }
 .hl .w { display: inline-block; }
 .hl.long { font-size: 112px; }
@@ -66,7 +77,9 @@ html[lang="vi"] .hl { line-height: 1.2; }
   -webkit-mask-image: linear-gradient(225deg, #000, transparent 70%); mask-image: linear-gradient(225deg, #000, transparent 70%); pointer-events: none; }
 .panel.dark { background: var(--ink); color: var(--paper); }
 .panel.dark::before { background-image: url("assets/images/dots-pink.png"); opacity: 0.35; }
-.tag { display: inline-block; padding: 6px 14px 2px; background: var(--ink); color: var(--yellow); font: 400 32px/1 var(--pop); letter-spacing: 0.05em; }
+/* Tag mực: tấm nền này là mực gốc CỐ ĐỊNH của kit (chữ vàng trên mực), không đi theo Style —
+   dùng var(--ink) thì Style tối biến nền tag thành sáng và chữ vàng chỉ còn 1.28. */
+.tag { display: inline-block; padding: 6px 14px 2px; background: rgb(var(--cm-solid-ink-rgb)); color: var(--yellow); font: 400 32px/1 var(--pop); letter-spacing: 0.05em; }
 
 /* ---------- HUD ---------- */
 #hud { position: absolute; right: 150px; top: 196px; width: 250px; transform: rotate(2deg); background: var(--paper); border: 5px solid var(--ink);

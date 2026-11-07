@@ -7,8 +7,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import {
   CONTRAST_VERDICTS,
+  ALL_VERDICTS,
+  NO_TEXT_VERDICT,
   DEFAULT_STYLES,
   captionThreshold,
   captionWarnings,
@@ -16,7 +20,12 @@ import {
   classifyKit,
   formatRow,
   summarize,
+  writeReports,
   lintLiteralPalette,
+  declarationProps,
+  ownsTextOrBackgroundPaint,
+  detectBlindTextColor,
+  isBlindColorValue,
 } from "./kit-style-contrast.mjs";
 
 const styled = JSON.parse(
@@ -200,9 +209,12 @@ test("runKit woodcut chạy thật: đo được phần tử, không NO-DATA, kh
   // bắt được lỗi cũ nằm ở test "fixture thật" (dữ liệu validate chụp trước khi sửa: 28 lỗi, ratio 1.03).
   assert.equal(r.verdict, "PASS");
   assert.equal(r.counts.styled, 0);
-  assert.ok(r.countsEntries.styled > 10, `chỉ đo được ${r.countsEntries.styled} phần tử, nghi validate hỏng`);
+  assert.ok(r.counts.entriesStyled > 10, `chỉ đo được ${r.counts.entriesStyled} phần tử, nghi validate hỏng`);
   assert.deepEqual(r.errors, []);
-  assert.ok(r.worst && r.worst.ratio > 4.5);
+  // PASS = mọi phần tử đạt ngưỡng CỦA NÓ, không phải "mọi phần tử > 4.5": caption `span.cw` là chữ
+  // lớn (ngưỡng 3.0) nên ratio 3.39 vẫn PASS và được ghi ở captionWarnings. Assertion cũ (> 4.5)
+  // sai sẵn từ trước, chỉ chưa lộ vì test này bị skip.
+  assert.ok(r.worst && r.worst.ratio >= 3.0, `worst ratio ${r.worst && r.worst.ratio} dưới ngưỡng chữ lớn 3.0`);
 });
 
 test("lint: CSS minify 1 dòng vẫn bắt literal (không bỏ cả dòng vì có var())", () => {
@@ -219,4 +231,161 @@ test("lint: bắt stroke=\"%23rrggbb\" trong data URI (nháy kép trong url nhá
   assert.equal(hits.length, 1);
   assert.equal(hits[0].matches, "ink");
   assert.equal(hits[0].prop, "data-uri");
+});
+
+/* ------------------------------------------------------------------ bộ lọc thuộc tính màu */
+
+const PAL = { paperHex: "#efe6d4", inkHex: "#2a1f16" };
+
+test("lọc: box-shadow / text-shadow / border / outline / mask không phải màu chữ-nền", () => {
+  const css = [
+    ".card { box-shadow: 0 8px 24px rgba(239, 230, 212, 0.4); }",
+    ".t { text-shadow: 0 2px 6px rgba(42, 31, 22, 0.5); }",
+    ".b { border-bottom: 4px dashed rgba(42, 31, 22, 0.3); }",
+    ".o { outline: 2px solid #efe6d4; }",
+    ".m { mask-image: linear-gradient(#efe6d4, transparent); }",
+    ".f { filter: drop-shadow(0 0 6px #2a1f16); }",
+  ].join("\n");
+  assert.deepEqual(lintLiteralPalette(css, PAL), []);
+});
+
+test("lọc: màu chữ/nền thật vẫn bắt (color, background, background-color, fill, stroke, -webkit-text-fill-color)", () => {
+  const css = [
+    ".a { color: rgba(42, 31, 22, 0.9); }",
+    ".b { background: #efe6d4; }",
+    ".c { background-color: rgba(239, 230, 212, 0.8); }",
+    ".d { fill: #2a1f16; }",
+    ".e { stroke: #efe6d4; }",
+    ".g { -webkit-text-fill-color: #2a1f16; }",
+  ].join("\n");
+  const hits = lintLiteralPalette(css, PAL);
+  assert.equal(hits.length, 6);
+  assert.deepEqual(new Set(hits.map((h) => h.declProp)), new Set(["color", "background", "background-color", "fill", "stroke", "-webkit-text-fill-color"]));
+});
+
+test("lọc: hex nằm trong chú thích CSS không tính (nhiễu 'nền giấy #FFFDF5' trong comment)", () => {
+  const css = `/* nền giấy kem #efe6d4, ink #2a1f16 */\n.real { color: #123456; }`;
+  assert.deepEqual(lintLiteralPalette(css, PAL), []);
+});
+
+test("lọc: token gốc palette (--paper/--ink) không tính, token phái sinh thì tính", () => {
+  const css = ":root { --paper: #efe6d4; --ink: #2a1f16; --card-line: #efe6d4; }";
+  const hits = lintLiteralPalette(css, PAL);
+  assert.equal(hits.length, 1);
+  assert.equal(hits[0].declProp, "--card-line");
+  assert.equal(ownsTextOrBackgroundPaint("--paper"), false);
+  assert.equal(ownsTextOrBackgroundPaint("--card-line"), true);
+  assert.equal(ownsTextOrBackgroundPaint("box-shadow"), false);
+});
+
+test("lọc: màu trong gradient/url (pattern/ảnh nền) không tính", () => {
+  const css = [
+    ".bg { background: radial-gradient(#efe6d4 0%, #2a1f16 100%); }",
+    ".img { background-image: url('data:image/svg+xml;utf8,<svg fill=\"#efe6d4\"/></svg>'); }",
+  ].join("\n");
+  assert.deepEqual(lintLiteralPalette(css, PAL), []);
+});
+
+test("lọc: token chết (không var() nào dùng để vẽ) không tính khi có paintTokens", () => {
+  const css = ":root { --dead: #2a1f16; --live: #efe6d4; }";
+  const hits = lintLiteralPalette(css, { ...PAL, paintTokens: new Set(["--live"]) });
+  assert.equal(hits.length, 1);
+  assert.equal(hits[0].declProp, "--live");
+  // Không truyền paintTokens thì giữ hành vi cũ (lint một chuỗi CSS đơn lẻ).
+  assert.equal(lintLiteralPalette(css, PAL).length, 2);
+});
+
+test("declarationProps đọc đúng tên thuộc tính, không cắt thành '-bottom'/'-image'", () => {
+  const css = ".a { border-bottom: 1px solid #efe6d4; background-image: url(x.png); color: #2a1f16; }";
+  const props = declarationProps(css);
+  const at = (needle) => props[css.indexOf(needle)];
+  assert.equal(at("#efe6d4"), "border-bottom");
+  assert.equal(at("x.png"), "background-image");
+  assert.equal(at("#2a1f16"), "color");
+});
+
+/* ------------------------------------------------------------------ NO-TEXT */
+
+test("NO-TEXT: kit không có phần tử chữ đo được → verdict NO-TEXT kèm lý do, KHÔNG phải NO-DATA", () => {
+  const r = classifyKit({
+    baseline: { entries: [], contrastFailures: 0 },
+    styled: { entries: [], contrastFailures: 0 },
+    noText: true,
+  });
+  assert.equal(r.verdict, NO_TEXT_VERDICT);
+  assert.equal(r.verdict, "NO-TEXT");
+  assert.match(r.reason, /không có phần tử chữ/);
+  assert.equal(r.counts.entriesBaseline, 0);
+  assert.equal(r.counts.baseline, 0);
+  assert.notEqual(r.verdict, "NO-DATA");
+  assert.equal(CONTRAST_VERDICTS.includes("NO-TEXT"), false, "NO-TEXT không phải kết luận đo được");
+  assert.equal(ALL_VERDICTS.includes("NO-TEXT"), true);
+});
+
+test("NO-TEXT: không tính là PASS, ra khỏi mẫu số đạt/không đạt khi summarize extended", () => {
+  const entries = [
+    { kit: "a", styleId: "s", verdict: "PASS" },
+    { kit: "b", styleId: "s", verdict: "NO-TEXT" },
+    { kit: "c", styleId: "s", verdict: "STYLE-BROKEN" },
+  ];
+  const legacy = summarize(entries);
+  assert.deepEqual(legacy, { pass: 1, styleBroken: 1, alreadyBroken: 0, noData: 0, unmeasured: 0, total: 3 });
+  const full = summarize(entries, { extended: true });
+  assert.equal(full.noText, 1);
+  assert.equal(full.sample, 2, "NO-TEXT phải ra khỏi mẫu số");
+  assert.equal(full.noData, 0, "NO-TEXT không bị gộp vào NO-DATA");
+});
+
+test("writeReports ghi NO-TEXT thành mục riêng và mẫu số đã trừ, --include-legacy thì tính vào mẫu số", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ksc-test-"));
+  const jsonPath = path.join(dir, "report.json");
+  const mdPath = path.join(dir, "report.md");
+  const entries = [
+    { kit: "kids", styleId: "midnight-launch", verdict: "PASS", counts: { baseline: 0, styled: 0 } },
+    { kit: "legacy-video", styleId: "midnight-launch", verdict: "NO-TEXT", counts: { baseline: 0, styled: 0, entriesBaseline: 0 } },
+  ];
+  const out = writeReports(entries, { jsonPath, mdPath, command: "test" });
+  assert.equal(out.summary.noText, 1);
+  assert.equal(out.summary.sample, 1);
+  const md = fs.readFileSync(mdPath, "utf8");
+  assert.match(md, /NO-TEXT/);
+  assert.match(md, /legacy-video/);
+  assert.match(md, /mẫu số đạt\/không đạt: \*\*1\*\*/);
+  const withLegacy = writeReports(entries, { jsonPath, mdPath, command: "test", includeLegacy: true });
+  assert.equal(withLegacy.summary.sample, 2);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+/* ------------------------------------------------------------------ BLIND-TEXT */
+
+test("BLIND-TEXT: bắt color dùng color-mix() (Chrome serialize thành color(srgb ...) nên bị bỏ đo)", () => {
+  const css = ".hook-line { color: color-mix(in srgb, var(--paper) 32%, white); }";
+  const hits = detectBlindTextColor(css);
+  assert.equal(hits.length, 1);
+  assert.equal(hits[0].prop, "color");
+  assert.equal(hits[0].line, 1);
+  assert.equal(hits[0].selector, ".hook-line");
+  assert.match(hits[0].value, /color-mix/);
+});
+
+test("BLIND-TEXT: KHÔNG bắt rgb(var(--ink-rgb) / 1) hay hex/var() trần (đo được bình thường)", () => {
+  const css = [
+    ".a { color: rgb(var(--ink-rgb, 29 35 41) / 1); }",
+    ".b { color: var(--ink); }",
+    ".c { color: #2a1f16; }",
+    ".d { color: rgba(42, 31, 22, 0.9); }",
+  ].join("\n");
+  assert.deepEqual(detectBlindTextColor(css), []);
+  assert.equal(isBlindColorValue("rgb(var(--ink-rgb) / 1)"), false);
+  assert.equal(isBlindColorValue("color-mix(in srgb, red, blue)"), true);
+});
+
+test("BLIND-TEXT: chỉ xét màu CHỮ (color/fill/-webkit-text-fill-color), không xét background", () => {
+  const css = [
+    ".bg { background-color: color-mix(in srgb, var(--ink) 10%, transparent); }",
+    ".x { fill: oklch(0.7 0.1 200); }",
+  ].join("\n");
+  const hits = detectBlindTextColor(css);
+  assert.equal(hits.length, 1);
+  assert.equal(hits[0].prop, "fill");
 });

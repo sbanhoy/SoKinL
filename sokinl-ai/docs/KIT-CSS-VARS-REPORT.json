@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-11-07T03:07:49.816Z",
+  "generatedAt": "2026-11-07T15:48:28.627Z",
   "root": "/Users/luongthanhvanlong/VScode/Content Creater/kits",
   "write": false,
   "totals": {
-    "files": 297,
+    "files": 298,
     "changed": 0,
     "hex": 0,
     "rgb": 0,
@@ -553,8 +553,7 @@
       "alias": 0,
       "maxDrift": 0,
       "channels": [
-        "ink",
-        "paper"
+        "ink"
       ]
     },
     {
@@ -617,7 +616,9 @@
       "surface": 0,
       "alias": 0,
       "maxDrift": 0,
-      "channels": []
+      "channels": [
+        "ink"
+      ]
     },
     {
       "file": "../kits/nha-toi-ban-mat-ong-rung/farm.css",
@@ -1297,8 +1298,18 @@
       "channels": []
     },
     {
-      "file": "/Users/luongthanhvanlong/VScode/Content Creater/kits/kit-system-decode/system-decode.css",
-      "error": "Cannot read properties of undefined (reading 'replace')"
+      "file": "../kits/kit-system-decode/system-decode.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink"
+      ]
     },
     {
       "file": "../kits/kit-system-decode/theme.css",
@@ -2289,8 +2300,7 @@
       "alias": 0,
       "maxDrift": 0,
       "channels": [
-        "ink",
-        "paper"
+        "ink"
       ]
     },
     {
@@ -2743,8 +2753,7 @@
       "alias": 0,
       "maxDrift": 0,
       "channels": [
-        "ink",
-        "paper"
+        "ink"
       ]
     },
     {
@@ -3691,7 +3700,9 @@
       "surface": 0,
       "alias": 0,
       "maxDrift": 0,
-      "channels": []
+      "channels": [
+        "ink"
+      ]
     },
     {
       "file": "../kits/ai-edit-suite-9x16/assets/fonts/fonts.css",

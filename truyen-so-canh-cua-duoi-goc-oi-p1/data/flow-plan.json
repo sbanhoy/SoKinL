@@ -1,0 +1,234 @@
+{
+  "kitId": "kids-story",
+  "tier": "STYLIZED_CHARACTER_ART",
+  "reason": "Chuẩn 2 template Sách lật trang (page-turn) & Điện ảnh (cinematic) với character-sheet giữ đồng nhất Bé Sò/Thỏ Trắng.",
+  "styleLock": "flat 2D children's picture book illustration, warm gouache and colored pencil texture on cream cotton paper, thick expressive outlines, cozy pastel palette, gentle storybook lighting",
+  "character": {
+    "name": "Bé Sò",
+    "desc": "Bé trai bốn tuổi, tóc xoăn tít màu hạt dẻ, mắt tròn xoe, mặc áo thun xanh da trời trong quần yếm màu kem",
+    "visualLockEn": "4-year-old Vietnamese boy named Be So, short fluffy dark-chestnut curly hair (#3E2723), big round curious dark eyes, chubby rosy cheeks, ALWAYS wearing a sky-blue long-sleeve cotton t-shirt (#4FC3F7) underneath warm oat-beige corduroy overalls (#D7CCC8) with two round wooden buttons, and clean white canvas sneakers",
+    "color": "#FFF3E0",
+    "accent": "#FFB74D"
+  },
+  "musicTask": {
+    "id": "bgm-kids-story",
+    "type": "flow-music-stem",
+    "cost": 0,
+    "cacheKey": "assets/music-cache/kids-story-stem.wav",
+    "prompt": "gentle whimsical children's music box, warm acoustic guitar and celesta, 88 BPM, bedtime story lullaby"
+  },
+  "imageTasks": [
+    {
+      "id": "character-sheet",
+      "type": "nano-pro-t2i",
+      "cost": 0,
+      "outputFile": "assets/illustrations/character.png",
+      "prompt": "flat 2D children's picture book illustration, warm gouache and colored pencil texture on cream cotton paper, thick expressive outlines, cozy pastel palette, gentle storybook lighting. Character turnaround reference sheet on clean solid warm cream paper background, three full-body views (front, three-quarter, side) of the exact same main character: 4-year-old Vietnamese boy named Be So, short fluffy dark-chestnut curly hair (#3E2723), big round curious dark eyes, chubby rosy cheeks, ALWAYS wearing a sky-blue long-sleeve cotton t-shirt (#4FC3F7) underneath warm oat-beige corduroy overalls (#D7CCC8) with two round wooden buttons, and clean white canvas sneakers. Consistent clothing and proportions. no text, no letters, no words, no numbers, no Vietnamese signage, no watermark, no signature, no logo, no UI, no plastic skin, no uncanny human face, no extra fingers, no neon cyan magenta AI glow, no oversaturated HDR, no blurry background artifacts"
+    },
+    {
+      "id": "img-s01-hook",
+      "sceneId": "s01-hook",
+      "sceneCaption": "",
+      "sceneNarrative": "Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper texture, gentle lighting. No text, no letters, no words, no watermark. A little 4-year-old Vietnamese boy with curly chestnut-brown hair, big round dark eyes, sky-blue long-sleeve t-shirt under warm oat-beige corduroy overalls, sitting on the ground under an old guava tree in a late-afternoon garden, arranging small pebbles in a circle, golden sunset light.",
+      "type": "nano-pro-i2i",
+      "refImage": "assets/illustrations/character.png",
+      "cost": 0,
+      "outputFile": "assets/illustrations/s01-hook.png",
+      "prompt": "flat 2D children's picture book illustration, warm gouache and colored pencil texture on cream cotton paper, thick expressive outlines, cozy pastel palette, gentle storybook lighting. Consistent character: 4-year-old Vietnamese boy named Be So, short fluffy dark-chestnut curly hair (#3E2723), big round curious dark eyes, chubby rosy cheeks, ALWAYS wearing a sky-blue long-sleeve cotton t-shirt (#4FC3F7) underneath warm oat-beige corduroy overalls (#D7CCC8) with two round wooden buttons, and clean white canvas sneakers. Scene action: Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper ure, gentle lighting. No , no letters, no words, no watermark. A little 4-year-old Vietnamese boy with curly chestnut-brown hair, big round dark eyes, sky-blue long-sleeve t-shirt under warm oat-beige corduroy overalls, sitting on the ground under an old guava tree in a late-afternoon garden, arranging small pebbles in a circle, golden sunset light.. vertical 9:16 composition with 30% clean negative space at top and bottom for typography overlay. no text, no letters, no words, no numbers, no Vietnamese signage, no watermark, no signature, no logo, no UI, no plastic skin, no uncanny human face, no extra fingers, no neon cyan magenta AI glow, no oversaturated HDR, no blurry background artifacts"
+    },
+    {
+      "id": "img-s02-discovery",
+      "sceneId": "s02-discovery",
+      "sceneCaption": "",
+      "sceneNarrative": "Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper texture, gentle lighting. No text, no letters, no words, no watermark. The same boy kneeling beside the thick roots of the old guava tree, discovering a tiny wooden door with a green brass handle hidden between the roots, dirt on his knees.",
+      "type": "nano-pro-i2i",
+      "refImage": "assets/illustrations/character.png",
+      "cost": 0,
+      "outputFile": "assets/illustrations/s02-discovery.png",
+      "prompt": "flat 2D children's picture book illustration, warm gouache and colored pencil texture on cream cotton paper, thick expressive outlines, cozy pastel palette, gentle storybook lighting. Consistent character: 4-year-old Vietnamese boy named Be So, short fluffy dark-chestnut curly hair (#3E2723), big round curious dark eyes, chubby rosy cheeks, ALWAYS wearing a sky-blue long-sleeve cotton t-shirt (#4FC3F7) underneath warm oat-beige corduroy overalls (#D7CCC8) with two round wooden buttons, and clean white canvas sneakers. Scene action: Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper ure, gentle lighting. No , no letters, no words, no watermark. The same boy kneeling beside the thick roots of the old guava tree, discovering a tiny wooden door with a green brass handle hidden between the roots, dirt on his knees.. vertical 9:16 composition with 30% clean negative space at top and bottom for typography overlay. no text, no letters, no words, no numbers, no Vietnamese signage, no watermark, no signature, no logo, no UI, no plastic skin, no uncanny human face, no extra fingers, no neon cyan magenta AI glow, no oversaturated HDR, no blurry background artifacts"
+    },
+    {
+      "id": "img-s03-open",
+      "sceneId": "s03-open",
+      "sceneCaption": "",
+      "sceneNarrative": "Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper texture, gentle lighting. No text, no letters, no words, no watermark. The tiny wooden door swinging open in a flood of soft white light that pours over the boy's hands and face, his eyes squinting, roots framing the doorway.",
+      "type": "nano-pro-i2i",
+      "refImage": "assets/illustrations/character.png",
+      "cost": 0,
+      "outputFile": "assets/illustrations/s03-open.png",
+      "prompt": "flat 2D children's picture book illustration, warm gouache and colored pencil texture on cream cotton paper, thick expressive outlines, cozy pastel palette, gentle storybook lighting. Consistent character: 4-year-old Vietnamese boy named Be So, short fluffy dark-chestnut curly hair (#3E2723), big round curious dark eyes, chubby rosy cheeks, ALWAYS wearing a sky-blue long-sleeve cotton t-shirt (#4FC3F7) underneath warm oat-beige corduroy overalls (#D7CCC8) with two round wooden buttons, and clean white canvas sneakers. Scene action: Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper ure, gentle lighting. No , no letters, no words, no watermark. The tiny wooden door swinging open in a flood of soft white light that pours over the boy's hands and face, his eyes squinting, roots framing the doorway.. vertical 9:16 composition with 30% clean negative space at top and bottom for typography overlay. no text, no letters, no words, no numbers, no Vietnamese signage, no watermark, no signature, no logo, no UI, no plastic skin, no uncanny human face, no extra fingers, no neon cyan magenta AI glow, no oversaturated HDR, no blurry background artifacts"
+    },
+    {
+      "id": "img-s04-meet",
+      "sceneId": "s04-meet",
+      "sceneCaption": "",
+      "sceneNarrative": "Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper texture, gentle lighting. No text, no letters, no words, no watermark. Inside a withered magical garden with cracked earth and yellowed leaves: a cloud fairy with pink cloud-like hair in a cream-white robe, three small clouds circling her wrist, sitting on a flat stone, sad gentle eyes, the boy standing at the edge of the garden.",
+      "type": "nano-pro-i2i",
+      "refImage": "assets/illustrations/character.png",
+      "cost": 0,
+      "outputFile": "assets/illustrations/s04-meet.png",
+      "prompt": "flat 2D children's picture book illustration, warm gouache and colored pencil texture on cream cotton paper, thick expressive outlines, cozy pastel palette, gentle storybook lighting. Consistent character: 4-year-old Vietnamese boy named Be So, short fluffy dark-chestnut curly hair (#3E2723), big round curious dark eyes, chubby rosy cheeks, ALWAYS wearing a sky-blue long-sleeve cotton t-shirt (#4FC3F7) underneath warm oat-beige corduroy overalls (#D7CCC8) with two round wooden buttons, and clean white canvas sneakers. Scene action: Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper ure, gentle lighting. No , no letters, no words, no watermark. Inside a withered magical garden with cracked earth and yellowed leaves: a cloud fairy with pink cloud-like hair in a cream-white robe, three small clouds circling her wrist, sitting on a flat stone, sad gentle eyes, the boy standing at the edge of the garden.. vertical 9:16 composition with 30% clean negative space at top and bottom for typography overlay. no text, no letters, no words, no numbers, no Vietnamese signage, no watermark, no signature, no logo, no UI, no plastic skin, no uncanny human face, no extra fingers, no neon cyan magenta AI glow, no oversaturated HDR, no blurry background artifacts"
+    },
+    {
+      "id": "img-s05-mission",
+      "sceneId": "s05-mission",
+      "sceneCaption": "",
+      "sceneNarrative": "Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper texture, gentle lighting. No text, no letters, no words, no watermark. The cloud fairy pointing up toward the tallest bare branch of a guava tree while the little boy listens, wilted dry plants and cracked soil all around them.",
+      "type": "nano-pro-i2i",
+      "refImage": "assets/illustrations/character.png",
+      "cost": 0,
+      "outputFile": "assets/illustrations/s05-mission.png",
+      "prompt": "flat 2D children's picture book illustration, warm gouache and colored pencil texture on cream cotton paper, thick expressive outlines, cozy pastel palette, gentle storybook lighting. Consistent character: 4-year-old Vietnamese boy named Be So, short fluffy dark-chestnut curly hair (#3E2723), big round curious dark eyes, chubby rosy cheeks, ALWAYS wearing a sky-blue long-sleeve cotton t-shirt (#4FC3F7) underneath warm oat-beige corduroy overalls (#D7CCC8) with two round wooden buttons, and clean white canvas sneakers. Scene action: Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper ure, gentle lighting. No , no letters, no words, no watermark. The cloud fairy pointing up toward the tallest bare branch of a guava tree while the little boy listens, wilted dry plants and cracked soil all around them.. vertical 9:16 composition with 30% clean negative space at top and bottom for typography overlay. no text, no letters, no words, no numbers, no Vietnamese signage, no watermark, no signature, no logo, no UI, no plastic skin, no uncanny human face, no extra fingers, no neon cyan magenta AI glow, no oversaturated HDR, no blurry background artifacts"
+    },
+    {
+      "id": "img-s06-refrain",
+      "sceneId": "s06-refrain",
+      "sceneCaption": "",
+      "sceneNarrative": "Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper texture, gentle lighting. No text, no letters, no words, no watermark. Close-up of the little boy clenching his small fist, chin up, determined and slightly scared expression, dry magical garden blurred behind him.",
+      "type": "nano-pro-i2i",
+      "refImage": "assets/illustrations/character.png",
+      "cost": 0,
+      "outputFile": "assets/illustrations/s06-refrain.png",
+      "prompt": "flat 2D children's picture book illustration, warm gouache and colored pencil texture on cream cotton paper, thick expressive outlines, cozy pastel palette, gentle storybook lighting. Consistent character: 4-year-old Vietnamese boy named Be So, short fluffy dark-chestnut curly hair (#3E2723), big round curious dark eyes, chubby rosy cheeks, ALWAYS wearing a sky-blue long-sleeve cotton t-shirt (#4FC3F7) underneath warm oat-beige corduroy overalls (#D7CCC8) with two round wooden buttons, and clean white canvas sneakers. Scene action: Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper ure, gentle lighting. No , no letters, no words, no watermark. Close-up of the little boy clenching his small fist, chin up, determined and slightly scared expression, dry magical garden blurred behind him.. vertical 9:16 composition with 30% clean negative space at top and bottom for typography overlay. no text, no letters, no words, no numbers, no Vietnamese signage, no watermark, no signature, no logo, no UI, no plastic skin, no uncanny human face, no extra fingers, no neon cyan magenta AI glow, no oversaturated HDR, no blurry background artifacts"
+    },
+    {
+      "id": "img-s07-suoi",
+      "sceneId": "s07-suoi",
+      "sceneCaption": "",
+      "sceneNarrative": "Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper texture, gentle lighting. No text, no letters, no words, no watermark. A dried-out creek bed of cracked mud, an old grey-green frog sitting on a single pebble in the middle, its skin dry and cracked, the little boy approaching.",
+      "type": "nano-pro-i2i",
+      "refImage": "assets/illustrations/character.png",
+      "cost": 0,
+      "outputFile": "assets/illustrations/s07-suoi.png",
+      "prompt": "flat 2D children's picture book illustration, warm gouache and colored pencil texture on cream cotton paper, thick expressive outlines, cozy pastel palette, gentle storybook lighting. Consistent character: 4-year-old Vietnamese boy named Be So, short fluffy dark-chestnut curly hair (#3E2723), big round curious dark eyes, chubby rosy cheeks, ALWAYS wearing a sky-blue long-sleeve cotton t-shirt (#4FC3F7) underneath warm oat-beige corduroy overalls (#D7CCC8) with two round wooden buttons, and clean white canvas sneakers. Scene action: Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper ure, gentle lighting. No , no letters, no words, no watermark. A dried-out creek bed of cracked mud, an old grey-green frog sitting on a single pebble in the middle, its skin dry and cracked, the little boy approaching.. vertical 9:16 composition with 30% clean negative space at top and bottom for typography overlay. no text, no letters, no words, no numbers, no Vietnamese signage, no watermark, no signature, no logo, no UI, no plastic skin, no uncanny human face, no extra fingers, no neon cyan magenta AI glow, no oversaturated HDR, no blurry background artifacts"
+    },
+    {
+      "id": "img-s08-ech",
+      "sceneId": "s08-ech",
+      "sceneCaption": "",
+      "sceneNarrative": "Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper texture, gentle lighting. No text, no letters, no words, no watermark. The old frog pointing one long toe down a path of cracked mud toward a distant old tree, the boy kneeling beside the pebble listening.",
+      "type": "nano-pro-i2i",
+      "refImage": "assets/illustrations/character.png",
+      "cost": 0,
+      "outputFile": "assets/illustrations/s08-ech.png",
+      "prompt": "flat 2D children's picture book illustration, warm gouache and colored pencil texture on cream cotton paper, thick expressive outlines, cozy pastel palette, gentle storybook lighting. Consistent character: 4-year-old Vietnamese boy named Be So, short fluffy dark-chestnut curly hair (#3E2723), big round curious dark eyes, chubby rosy cheeks, ALWAYS wearing a sky-blue long-sleeve cotton t-shirt (#4FC3F7) underneath warm oat-beige corduroy overalls (#D7CCC8) with two round wooden buttons, and clean white canvas sneakers. Scene action: Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper ure, gentle lighting. No , no letters, no words, no watermark. The old frog pointing one long toe down a path of cracked mud toward a distant old tree, the boy kneeling beside the pebble listening.. vertical 9:16 composition with 30% clean negative space at top and bottom for typography overlay. no text, no letters, no words, no numbers, no Vietnamese signage, no watermark, no signature, no logo, no UI, no plastic skin, no uncanny human face, no extra fingers, no neon cyan magenta AI glow, no oversaturated HDR, no blurry background artifacts"
+    },
+    {
+      "id": "img-s09-tochim",
+      "sceneId": "s09-tochim",
+      "sceneCaption": "",
+      "sceneNarrative": "Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper texture, gentle lighting. No text, no letters, no words, no watermark. A high bare branch with a small nest woven from dry grass, a tiny brown-yellow fledgling lying in it with its beak open but silent, the boy climbing up carefully.",
+      "type": "nano-pro-i2i",
+      "refImage": "assets/illustrations/character.png",
+      "cost": 0,
+      "outputFile": "assets/illustrations/s09-tochim.png",
+      "prompt": "flat 2D children's picture book illustration, warm gouache and colored pencil texture on cream cotton paper, thick expressive outlines, cozy pastel palette, gentle storybook lighting. Consistent character: 4-year-old Vietnamese boy named Be So, short fluffy dark-chestnut curly hair (#3E2723), big round curious dark eyes, chubby rosy cheeks, ALWAYS wearing a sky-blue long-sleeve cotton t-shirt (#4FC3F7) underneath warm oat-beige corduroy overalls (#D7CCC8) with two round wooden buttons, and clean white canvas sneakers. Scene action: Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper ure, gentle lighting. No , no letters, no words, no watermark. A high bare branch with a small nest woven from dry grass, a tiny brown-yellow fledgling lying in it with its beak open but silent, the boy climbing up carefully.. vertical 9:16 composition with 30% clean negative space at top and bottom for typography overlay. no text, no letters, no words, no numbers, no Vietnamese signage, no watermark, no signature, no logo, no UI, no plastic skin, no uncanny human face, no extra fingers, no neon cyan magenta AI glow, no oversaturated HDR, no blurry background artifacts"
+    },
+    {
+      "id": "img-s10-chimchi",
+      "sceneId": "s10-chimchi",
+      "sceneCaption": "",
+      "sceneNarrative": "Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper texture, gentle lighting. No text, no letters, no words, no watermark. The little fledgling flying up in a spiral above the boy's head, pointing its beak toward a distant high branch, its wings soft and fluffy.",
+      "type": "nano-pro-i2i",
+      "refImage": "assets/illustrations/character.png",
+      "cost": 0,
+      "outputFile": "assets/illustrations/s10-chimchi.png",
+      "prompt": "flat 2D children's picture book illustration, warm gouache and colored pencil texture on cream cotton paper, thick expressive outlines, cozy pastel palette, gentle storybook lighting. Consistent character: 4-year-old Vietnamese boy named Be So, short fluffy dark-chestnut curly hair (#3E2723), big round curious dark eyes, chubby rosy cheeks, ALWAYS wearing a sky-blue long-sleeve cotton t-shirt (#4FC3F7) underneath warm oat-beige corduroy overalls (#D7CCC8) with two round wooden buttons, and clean white canvas sneakers. Scene action: Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper ure, gentle lighting. No , no letters, no words, no watermark. The little fledgling flying up in a spiral above the boy's head, pointing its beak toward a distant high branch, its wings soft and fluffy.. vertical 9:16 composition with 30% clean negative space at top and bottom for typography overlay. no text, no letters, no words, no numbers, no Vietnamese signage, no watermark, no signature, no logo, no UI, no plastic skin, no uncanny human face, no extra fingers, no neon cyan magenta AI glow, no oversaturated HDR, no blurry background artifacts"
+    },
+    {
+      "id": "img-s11-buigai",
+      "sceneId": "s11-buigai",
+      "sceneCaption": "",
+      "sceneNarrative": "Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper texture, gentle lighting. No text, no letters, no words, no watermark. A tall thorn bush with sharp dry spikes blocking the way, the little boy standing before it hesitating, one hand half raised, dry leaves on the ground.",
+      "type": "nano-pro-i2i",
+      "refImage": "assets/illustrations/character.png",
+      "cost": 0,
+      "outputFile": "assets/illustrations/s11-buigai.png",
+      "prompt": "flat 2D children's picture book illustration, warm gouache and colored pencil texture on cream cotton paper, thick expressive outlines, cozy pastel palette, gentle storybook lighting. Consistent character: 4-year-old Vietnamese boy named Be So, short fluffy dark-chestnut curly hair (#3E2723), big round curious dark eyes, chubby rosy cheeks, ALWAYS wearing a sky-blue long-sleeve cotton t-shirt (#4FC3F7) underneath warm oat-beige corduroy overalls (#D7CCC8) with two round wooden buttons, and clean white canvas sneakers. Scene action: Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper ure, gentle lighting. No , no letters, no words, no watermark. A tall thorn bush with sharp dry spikes blocking the way, the little boy standing before it hesitating, one hand half raised, dry leaves on the ground.. vertical 9:16 composition with 30% clean negative space at top and bottom for typography overlay. no text, no letters, no words, no numbers, no Vietnamese signage, no watermark, no signature, no logo, no UI, no plastic skin, no uncanny human face, no extra fingers, no neon cyan magenta AI glow, no oversaturated HDR, no blurry background artifacts"
+    },
+    {
+      "id": "img-s12-tho",
+      "sceneId": "s12-tho",
+      "sceneCaption": "",
+      "sceneNarrative": "Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper texture, gentle lighting. No text, no letters, no words, no watermark. A small cream-white rabbit with slightly drooping ears and dirt on its fur, digging a low tunnel under the thorn bush, soil flying behind it, the boy watching.",
+      "type": "nano-pro-i2i",
+      "refImage": "assets/illustrations/character.png",
+      "cost": 0,
+      "outputFile": "assets/illustrations/s12-tho.png",
+      "prompt": "flat 2D children's picture book illustration, warm gouache and colored pencil texture on cream cotton paper, thick expressive outlines, cozy pastel palette, gentle storybook lighting. Consistent character: 4-year-old Vietnamese boy named Be So, short fluffy dark-chestnut curly hair (#3E2723), big round curious dark eyes, chubby rosy cheeks, ALWAYS wearing a sky-blue long-sleeve cotton t-shirt (#4FC3F7) underneath warm oat-beige corduroy overalls (#D7CCC8) with two round wooden buttons, and clean white canvas sneakers. Scene action: Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper ure, gentle lighting. No , no letters, no words, no watermark. A small cream-white rabbit with slightly drooping ears and dirt on its fur, digging a low tunnel under the thorn bush, soil flying behind it, the boy watching.. vertical 9:16 composition with 30% clean negative space at top and bottom for typography overlay. no text, no letters, no words, no numbers, no Vietnamese signage, no watermark, no signature, no logo, no UI, no plastic skin, no uncanny human face, no extra fingers, no neon cyan magenta AI glow, no oversaturated HDR, no blurry background artifacts"
+    },
+    {
+      "id": "img-s13-thay",
+      "sceneId": "s13-thay",
+      "sceneCaption": "",
+      "sceneNarrative": "Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper texture, gentle lighting. No text, no letters, no words, no watermark. Looking up at the highest branch of the old tree: a glowing translucent cocoon the size of an egg holding a tiny shining seed of rain inside, the boy small at the foot of the tree.",
+      "type": "nano-pro-i2i",
+      "refImage": "assets/illustrations/character.png",
+      "cost": 0,
+      "outputFile": "assets/illustrations/s13-thay.png",
+      "prompt": "flat 2D children's picture book illustration, warm gouache and colored pencil texture on cream cotton paper, thick expressive outlines, cozy pastel palette, gentle storybook lighting. Consistent character: 4-year-old Vietnamese boy named Be So, short fluffy dark-chestnut curly hair (#3E2723), big round curious dark eyes, chubby rosy cheeks, ALWAYS wearing a sky-blue long-sleeve cotton t-shirt (#4FC3F7) underneath warm oat-beige corduroy overalls (#D7CCC8) with two round wooden buttons, and clean white canvas sneakers. Scene action: Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper ure, gentle lighting. No , no letters, no words, no watermark. Looking up at the highest branch of the old tree: a glowing translucent cocoon the size of an egg holding a tiny shining seed of rain inside, the boy small at the foot of the tree.. vertical 9:16 composition with 30% clean negative space at top and bottom for typography overlay. no text, no letters, no words, no numbers, no Vietnamese signage, no watermark, no signature, no logo, no UI, no plastic skin, no uncanny human face, no extra fingers, no neon cyan magenta AI glow, no oversaturated HDR, no blurry background artifacts"
+    },
+    {
+      "id": "img-s14-so",
+      "sceneId": "s14-so",
+      "sceneCaption": "",
+      "sceneNarrative": "Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper texture, gentle lighting. No text, no letters, no words, no watermark. The little boy climbing a low branch high above the ground, gripping the branch tightly, dusk falling, long shadows, his face worried.",
+      "type": "nano-pro-i2i",
+      "refImage": "assets/illustrations/character.png",
+      "cost": 0,
+      "outputFile": "assets/illustrations/s14-so.png",
+      "prompt": "flat 2D children's picture book illustration, warm gouache and colored pencil texture on cream cotton paper, thick expressive outlines, cozy pastel palette, gentle storybook lighting. Consistent character: 4-year-old Vietnamese boy named Be So, short fluffy dark-chestnut curly hair (#3E2723), big round curious dark eyes, chubby rosy cheeks, ALWAYS wearing a sky-blue long-sleeve cotton t-shirt (#4FC3F7) underneath warm oat-beige corduroy overalls (#D7CCC8) with two round wooden buttons, and clean white canvas sneakers. Scene action: Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper ure, gentle lighting. No , no letters, no words, no watermark. The little boy climbing a low branch high above the ground, gripping the branch tightly, dusk falling, long shadows, his face worried.. vertical 9:16 composition with 30% clean negative space at top and bottom for typography overlay. no text, no letters, no words, no numbers, no Vietnamese signage, no watermark, no signature, no logo, no UI, no plastic skin, no uncanny human face, no extra fingers, no neon cyan magenta AI glow, no oversaturated HDR, no blurry background artifacts"
+    },
+    {
+      "id": "img-s15-cliff",
+      "sceneId": "s15-cliff",
+      "sceneCaption": "",
+      "sceneNarrative": "Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper texture, gentle lighting. No text, no letters, no words, no watermark. Twilight in the withered garden, the boy standing at the foot of the old tree looking up at a faint glowing cocoon, the last sliver of light on the horizon.",
+      "type": "nano-pro-i2i",
+      "refImage": "assets/illustrations/character.png",
+      "cost": 0,
+      "outputFile": "assets/illustrations/s15-cliff.png",
+      "prompt": "flat 2D children's picture book illustration, warm gouache and colored pencil texture on cream cotton paper, thick expressive outlines, cozy pastel palette, gentle storybook lighting. Consistent character: 4-year-old Vietnamese boy named Be So, short fluffy dark-chestnut curly hair (#3E2723), big round curious dark eyes, chubby rosy cheeks, ALWAYS wearing a sky-blue long-sleeve cotton t-shirt (#4FC3F7) underneath warm oat-beige corduroy overalls (#D7CCC8) with two round wooden buttons, and clean white canvas sneakers. Scene action: Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper ure, gentle lighting. No , no letters, no words, no watermark. Twilight in the withered garden, the boy standing at the foot of the old tree looking up at a faint glowing cocoon, the last sliver of light on the horizon.. vertical 9:16 composition with 30% clean negative space at top and bottom for typography overlay. no text, no letters, no words, no numbers, no Vietnamese signage, no watermark, no signature, no logo, no UI, no plastic skin, no uncanny human face, no extra fingers, no neon cyan magenta AI glow, no oversaturated HDR, no blurry background artifacts"
+    },
+    {
+      "id": "img-s16-outro",
+      "sceneId": "s16-outro",
+      "sceneCaption": "",
+      "sceneNarrative": "Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper texture, gentle lighting. No text, no letters, no words, no watermark. The boy back in the real garden under the old guava tree at dusk, holding a small water bottle, fireflies rising from the grass, warm evening light.",
+      "type": "nano-pro-i2i",
+      "refImage": "assets/illustrations/character.png",
+      "cost": 0,
+      "outputFile": "assets/illustrations/s16-outro.png",
+      "prompt": "flat 2D children's picture book illustration, warm gouache and colored pencil texture on cream cotton paper, thick expressive outlines, cozy pastel palette, gentle storybook lighting. Consistent character: 4-year-old Vietnamese boy named Be So, short fluffy dark-chestnut curly hair (#3E2723), big round curious dark eyes, chubby rosy cheeks, ALWAYS wearing a sky-blue long-sleeve cotton t-shirt (#4FC3F7) underneath warm oat-beige corduroy overalls (#D7CCC8) with two round wooden buttons, and clean white canvas sneakers. Scene action: Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper ure, gentle lighting. No , no letters, no words, no watermark. The boy back in the real garden under the old guava tree at dusk, holding a small water bottle, fireflies rising from the grass, warm evening light.. vertical 9:16 composition with 30% clean negative space at top and bottom for typography overlay. no text, no letters, no words, no numbers, no Vietnamese signage, no watermark, no signature, no logo, no UI, no plastic skin, no uncanny human face, no extra fingers, no neon cyan magenta AI glow, no oversaturated HDR, no blurry background artifacts"
+    }
+  ],
+  "videoTasks": [
+    {
+      "id": "clip-s03-open",
+      "sceneId": "s03-open",
+      "type": "veo-fast-i2v",
+      "initialFrame": "assets/illustrations/s03-open.png",
+      "durationSec": 6,
+      "cost": 20,
+      "outputFile": "assets/clips/s03-open.mp4",
+      "prompt": "Subtle cinematic 2.5D camera push-in 3%, natural atmospheric motion only, (Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper ure, gentle lighting. No , no letters, no words, no watermark. The tiny wooden door swinging open in a flood of soft white light that pours over the boy's hands and face, his eyes squinting, roots framing the doorway.), gentle wind or warm light shift, strict character and object consistency, zero morphing, no sudden camera cuts, no text, no letters, no words, no numbers, no Vietnamese signage, no watermark, no signature, no logo, no UI, no plastic skin, no uncanny human face, no extra fingers, no neon cyan magenta AI glow, no oversaturated HDR, no blurry background artifacts"
+    },
+    {
+      "id": "clip-s15-cliff",
+      "sceneId": "s15-cliff",
+      "type": "veo-fast-i2v",
+      "initialFrame": "assets/illustrations/s15-cliff.png",
+      "durationSec": 6,
+      "cost": 20,
+      "outputFile": "assets/clips/s15-cliff.mp4",
+      "prompt": "Subtle cinematic 2.5D camera push-in 3%, natural atmospheric motion only, (Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper ure, gentle lighting. No , no letters, no words, no watermark. Twilight in the withered garden, the boy standing at the foot of the old tree looking up at a faint glowing cocoon, the last sliver of light on the horizon.), gentle wind or warm light shift, strict character and object consistency, zero morphing, no sudden camera cuts, no text, no letters, no words, no numbers, no Vietnamese signage, no watermark, no signature, no logo, no UI, no plastic skin, no uncanny human face, no extra fingers, no neon cyan magenta AI glow, no oversaturated HDR, no blurry background artifacts"
+    }
+  ],
+  "budget": {
+    "imageCount": 17,
+    "videoCount": 2,
+    "estimatedCredits": 40,
+    "maxAllowedCredits": 40,
+    "withinBudget": true
+  }
+}

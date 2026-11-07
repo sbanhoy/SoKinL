@@ -1,0 +1,38 @@
+{
+  "tempo": 96,
+  "bars": 34,
+  "seed": 528561183,
+  "key": "Am",
+  "chords": [
+    "Am7",
+    "Fmaj7",
+    "C",
+    "G"
+  ],
+  "chordBars": 2,
+  "sections": [
+    {
+      "name": "intro",
+      "bar": 0,
+      "bars": 2,
+      "pattern": "break",
+      "energy": 0.4
+    },
+    {
+      "name": "body",
+      "bar": 2,
+      "bars": 30,
+      "pattern": "calm",
+      "energy": 0.5
+    },
+    {
+      "name": "outro",
+      "bar": 32,
+      "bars": 2,
+      "pattern": "break",
+      "energy": 0.4
+    }
+  ],
+  "drops": [],
+  "fadeOutBeats": 4
+}

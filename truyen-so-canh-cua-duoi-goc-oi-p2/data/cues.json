@@ -1,0 +1,11 @@
+[
+  { "sfx": "synth-pop", "scene": "s01-hook", "at": 0.15, "vol": 0.22 },
+  { "sfx": "synth-whoosh", "scene": "s02-problem", "at": 0, "vol": 0.16 },
+  { "sfx": "synth-whoosh", "scene": "s03-beat1", "at": 0, "vol": 0.18 },
+  { "sfx": "synth-success", "scene": "s03-beat1", "at": 1.2, "vol": 0.22 },
+  { "sfx": "synth-whoosh", "scene": "s04-beat2", "at": 0, "vol": 0.16 },
+  { "sfx": "synth-whoosh", "scene": "s05-beat3", "at": 0, "vol": 0.18 },
+  { "sfx": "synth-pop", "scene": "s05-beat3", "at": 1.0, "vol": 0.2 },
+  { "sfx": "synth-success", "scene": "s06-refrain", "at": 0.2, "vol": 0.24 },
+  { "sfx": "synth-whoosh", "scene": "s07-moral", "at": 0, "vol": 0.16 }
+]

@@ -1,0 +1,388 @@
+{
+ "topic": "Why a small model classifies faster and cheaper than a big chatbot",
+ "keywords": [
+  "urgent",
+  "slow",
+  "expensive",
+  "rambles",
+  "small model",
+  "runs",
+  "once",
+  "one number",
+  "no",
+  "90",
+  "10",
+  "40 milliseconds",
+  "2 seconds",
+  "50 times",
+  "done",
+  "ask the big chatbot"
+ ],
+ "scenes": [
+  {
+   "id": "s01-hook",
+   "type": "title",
+   "title": "*Small* model or *big* chatbot?",
+   "sub": "One question, two ways to answer",
+   "at": {
+    "title": "email",
+    "sub": "2",
+    "source": 0.3
+   },
+   "chips": [
+    {
+     "text": "2 s · costs money",
+     "tone": "red",
+     "at": "seconds"
+    },
+    {
+     "text": "40 ms",
+     "tone": "mint",
+     "at": "40"
+    }
+   ],
+   "source": "Illustrative numbers"
+  },
+  {
+   "id": "s02-old",
+   "type": "stack",
+   "top": {
+    "text": "The old way",
+    "tag": "call a big chatbot",
+    "tone": "red",
+    "at": "until"
+   },
+   "rows": [
+    {
+     "label": "Read the whole email",
+     "value": "costs tokens",
+     "tone": "mute",
+     "at": "reads"
+    },
+    {
+     "label": "Write a paragraph",
+     "value": "costs time",
+     "tone": "mute",
+     "at": "writes"
+    },
+    {
+     "label": "Then decide",
+     "value": "",
+     "tone": "mute",
+     "at": "decides"
+    }
+   ],
+   "highlight": [
+    {
+     "row": 1,
+     "at": "slow"
+    },
+    {
+     "row": 0,
+     "at": "expensive"
+    },
+    {
+     "row": 1,
+     "at": "rambles"
+    }
+   ]
+  },
+  {
+   "id": "s03-secret",
+   "type": "tree",
+   "root": {
+    "text": "Email in",
+    "tone": "mint",
+    "at": "email"
+   },
+   "children": [
+    {
+     "icon": "✓",
+     "title": "Urgent",
+     "sub": "score 0.90",
+     "tone": "mint",
+     "extra": {
+      "type": "bar",
+      "value": 0.9,
+      "label": "0.90"
+     },
+     "at": "90"
+    },
+    {
+     "icon": "✕",
+     "title": "Not urgent",
+     "sub": "score 0.10",
+     "tone": "blue",
+     "extra": {
+      "type": "bar",
+      "value": 0.1,
+      "label": "0.10"
+     },
+     "at": "10"
+    }
+   ]
+  },
+  {
+   "id": "s04-run",
+   "type": "code",
+   "title": "model.py",
+   "lines": [
+    {
+     "text": "email = \"Meeting at 9am\"",
+     "at": "runs",
+     "tone": "ink"
+    },
+    {
+     "text": "model.score(email)",
+     "at": "number",
+     "tone": "mint"
+    },
+    {
+     "text": "→ urgent: 0.90",
+     "at": "sentence",
+     "tone": "amber"
+    }
+   ],
+   "chip": {
+    "text": "model runs: 1",
+    "tone": "blue",
+    "at": "write"
+   },
+   "at": {
+    "box": 0
+   }
+  },
+  {
+   "id": "s04b-id",
+   "type": "segments",
+   "title": "Email ID",
+   "parts": [
+    {
+     "text": "20261015",
+     "label": "date",
+     "tone": "red",
+     "at": "date"
+    },
+    {
+     "text": "MAIL",
+     "label": "kind",
+     "tone": "blue",
+     "at": "kind"
+    },
+    {
+     "text": "0042",
+     "label": "number",
+     "tone": "mint",
+     "at": "number"
+    }
+   ],
+   "note": "Illustrative ID, not real data",
+   "at": {
+    "note": "number"
+   }
+  },
+  {
+   "id": "s05-compare",
+   "type": "compare",
+   "header": {
+    "text": "Two ways to work",
+    "at": "chatbot"
+   },
+   "a": {
+    "name": "Small model",
+    "tone": "mint",
+    "sub": "a scale",
+    "at": "small"
+   },
+   "b": {
+    "name": "Big chatbot",
+    "tone": "mute",
+    "sub": "chatty secretary",
+    "at": "chatbot"
+   },
+   "rows": [
+    {
+     "a": "*One run*",
+     "b": "Writes word by word",
+     "at": "secretary"
+    },
+    {
+     "a": "Low cost",
+     "b": "Pay per word",
+     "at": "scale"
+    },
+    {
+     "a": "Outputs a label",
+     "b": "Outputs a paragraph",
+     "at": "different"
+    }
+   ],
+   "side": [
+    {
+     "side": "b",
+     "at": "secretary"
+    },
+    {
+     "side": "a",
+     "at": "scale"
+    },
+    {
+     "side": "both",
+     "at": "each"
+    }
+   ]
+  },
+  {
+   "id": "s06-numbers",
+   "type": "bars",
+   "keepHeader": true,
+   "chips": [
+    {
+     "text": "⚡ ×50 faster",
+     "tone": "amber",
+     "at": "50"
+    }
+   ],
+   "bars": [
+    {
+     "label": "Small model",
+     "value": 40,
+     "unit": "ms",
+     "tone": "mint",
+     "at": "small"
+    },
+    {
+     "label": "Big chatbot",
+     "value": 2100,
+     "unit": "ms",
+     "tone": "blue",
+     "at": "chatbot"
+    }
+   ],
+   "note": "Illustrative numbers for the sample video · 500 emails",
+   "at": {
+    "note": "slower"
+   }
+  },
+  {
+   "id": "s07-proof",
+   "type": "shot",
+   "src": "assets/example/example-benchmark.png",
+   "ratio": 0.6,
+   "w": 800,
+   "push": true,
+   "marks": [
+    {
+     "rect": [
+      3,
+      30,
+      94,
+      18
+     ],
+     "at": "first"
+    },
+    {
+     "rect": [
+      3,
+      52,
+      94,
+      18
+     ],
+     "at": "second"
+    }
+   ],
+   "caption": "Illustrative numbers for the sample video",
+   "at": {
+    "card": "table",
+    "caption": "test"
+   }
+  },
+  {
+   "id": "s08-limit",
+   "type": "stat",
+   "label": "Is the small model smarter than the chatbot?",
+   "word": {
+    "text": "No",
+    "tone": "red"
+   },
+   "verdict": {
+    "text": "good at *one job*",
+    "tone": "mint"
+   },
+   "at": {
+    "label": "smarter",
+    "big": "no",
+    "verdict": "job"
+   }
+  },
+  {
+   "id": "s09-meme",
+   "type": "meme",
+   "src": "assets/example/example-sticker-chick.png",
+   "w": 440,
+   "top": "Don't use a *sledgehammer*",
+   "chip": "small job, small model",
+   "at": {
+    "top": "don't",
+    "sticker": "sledgehammer",
+    "chip": "nut"
+   }
+  },
+  {
+   "id": "s10-apply",
+   "type": "flow",
+   "steps": [
+    {
+     "label": "Email in",
+     "at": "email"
+    },
+    {
+     "label": "Small model scores",
+     "note": "a number 0 → 1",
+     "tone": "mint",
+     "at": "scores"
+    },
+    {
+     "label": "Low score: done",
+     "note": "most emails",
+     "tone": "mint",
+     "at": "low"
+    },
+    {
+     "label": "Middle: ask the chatbot",
+     "tone": "orange",
+     "at": "middle"
+    }
+   ]
+  },
+  {
+   "id": "s11-tip",
+   "type": "quote",
+   "author": {
+    "name": "SoKinL AI",
+    "handle": "my tip"
+   },
+   "text": "Call the big chatbot only when *the small model is unsure*. For the rest, *one number* is enough.",
+   "marks": [
+    "small",
+    "number"
+   ],
+   "source": "note from the sample video",
+   "at": {
+    "card": 0
+   }
+  },
+  {
+   "id": "s12-outro",
+   "type": "outro",
+   "question": "Which of your jobs needs *just one number*?",
+   "cta": "Tell me in the comments",
+   "credit": "Style: 200Lab",
+   "at": {
+    "question": "which",
+    "cta": "tell",
+    "foot": "comments"
+   }
+  }
+ ]
+}

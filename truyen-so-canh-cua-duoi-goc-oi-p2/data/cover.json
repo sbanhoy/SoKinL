@@ -1,0 +1,13 @@
+{
+  "title": ["Model nhỏ"],
+  "line2": { "text": "thắng chatbot lớn?", "tone": "amber" },
+  "bubble": "40 ms vs 2.100 ms",
+  "visual": {
+    "kind": "bars",
+    "bars": [
+      { "label": "Model nhỏ", "value": 40, "text": "40 ms", "tone": "mint" },
+      { "label": "Chatbot lớn", "value": 2100, "text": "2.100 ms", "tone": "blue" }
+    ]
+  },
+  "wordmark": true
+}

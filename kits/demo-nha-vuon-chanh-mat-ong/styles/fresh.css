@@ -1,10 +1,10 @@
 /* fresh: tươi sạch sticker, for office workers and apartment dwellers who like clean, tidy, convenient. Mint page, white
    rounded photo card, green/lemon stickers, Baloo 2 rounded bold, orange call to action. Loaded after farm.css; same DOM. */
-:root { --paper: #eaf6df; --ink: #17301f; --muted: color-mix(in srgb, var(--ink, #17301f) 79%, var(--paper, #eaf6df)); --accent: #1a6b32; --ok: #1a6b32; --bad: #d84a1f; /* white on --bad >= 4:1 */ --lemon: #ffd23f; --lime: #9bd35a;
+:root { --paper: #eaf6df; --ink: #17301f; --muted: rgb(var(--ink-rgb, 42 31 22) / 0.79); --accent: #1a6b32; --ok: #1a6b32; --bad: #d84a1f; /* white on --bad >= 4:1 */ --lemon: #ffd23f; --lime: #9bd35a;
   --kraft: #ffffff; --surface: #ffffff; --on-photo: #ffffff; --hook-em: var(--ink);
   --display: "Baloo 2", "Be Vietnam Pro", sans-serif;
   --tag-rot: -4; --label-rot: -1; --stamp-rot: 10; --price-rot: -6; }
-#paper, .scene { background: radial-gradient(ellipse at 30% 20%, #ffffff 0%, rgba(255, 255, 255, 0) 55%), radial-gradient(ellipse at 50% 60%, color-mix(in srgb, var(--paper, #eaf6df) 79%, white) 40%, #d5ecc4 100%); }
+#paper, .scene { background: radial-gradient(ellipse at 30% 20%, #ffffff 0%, rgba(255, 255, 255, 0) 55%), radial-gradient(ellipse at 50% 60%, color-mix(in srgb, var(--paper, #eaf6df) 79%, var(--paper)) 40%, #d5ecc4 100%); }
 
 /* hook: rounded bold words, the key words on a lemon highlight */
 .hook-box { top: 600px; }

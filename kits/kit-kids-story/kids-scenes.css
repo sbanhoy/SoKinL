@@ -1,0 +1,189 @@
+/* kids-scenes.css: UI & animations cho 7 cảnh kit kids-story:
+ * hook-character, problem, beat-1, beat-2, beat-3, refrain, moral
+ * Safe zone: y: 320 -> 1600.
+ */
+
+.kids-scene-wrap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1080px;
+  height: 1920px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 320px 70px 320px 70px;
+  box-sizing: border-box;
+  font-family: var(--sans);
+  color: var(--ink);
+  pointer-events: none;
+}
+
+/* 1. Header Badges */
+.kids-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 32px;
+  border-radius: 999px;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 28px;
+  box-shadow: 0 8px 24px rgba(180, 160, 140, 0.12);
+  border: 3px solid rgba(255, 255, 255, 0.8);
+}
+.badge-mint { background: var(--surface, #E8F5E9); color: var(--ink, #1B5E20); border-color: var(--surface, #C8E6C9); }
+.badge-blue { background: var(--surface, #E1F5FE); color: var(--ink, #01579B); border-color: var(--surface, #B3E5FC); }
+.badge-amber { background: var(--surface, #FFF3E0); color: var(--ink, #BF360C); border-color: var(--surface, #FFE082); }
+.badge-pink { background: var(--surface, #FCE4EC); color: var(--ink, #880E4F); border-color: var(--surface, #F8BBD0); }
+.badge-lavender { background: var(--surface, #EDE7F6); color: var(--ink, #4A148C); border-color: var(--surface, #D1C4E9); }
+
+/* 2. Main Illustration Stage */
+.kids-illustration-stage {
+  width: 880px;
+  height: 680px;
+  border-radius: 44px;
+  background: var(--surface, #FFFFFF);
+  border: 4px solid #F0ECE1;
+  box-shadow: 0 20px 48px rgba(180, 160, 130, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+
+/* Background elements in stage */
+.stage-bg-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* 3. On-screen Caption Pill (<= 6 từ) */
+.kids-caption-pill {
+  background: var(--surface, rgba(255, 255, 255, 0.95));
+  padding: 18px 40px;
+  border-radius: 36px;
+  border: 3px solid #EDE7DB;
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--ink, #2D3142);
+  box-shadow: 0 12px 32px rgba(160, 140, 120, 0.1);
+  text-align: center;
+  max-width: 880px;
+}
+
+/* 4. Refrain Banner (Câu lặp hiện to, đọc chậm) */
+.kids-refrain-card {
+  width: 920px;
+  border-radius: 44px;
+  background: var(--surface, linear-gradient(135deg, #FFF8E1 0%, #FFFDE7 100%));
+  border: 5px solid #FFD54F;
+  box-shadow: 0 24px 60px rgba(255, 179, 0, 0.2);
+  padding: 56px 44px;
+  box-sizing: border-box;
+  text-align: center;
+  position: relative;
+}
+.refrain-sparkle {
+  font-size: 54px;
+  margin-bottom: 12px;
+}
+.refrain-text {
+  font-size: 54px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--ink, #BF360C);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+.refrain-sub {
+  margin-top: 18px;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--ink-soft, #4E342E);
+}
+
+/* 5. Moral Card (Bài học 1 câu <= 20 từ, giữ 3s + credit) */
+.kids-moral-card {
+  width: 900px;
+  border-radius: 44px;
+  background: var(--surface, #FFFFFF);
+  border: 4px solid #C8E6C9;
+  box-shadow: 0 24px 56px rgba(76, 175, 80, 0.16);
+  padding: 50px 48px;
+  box-sizing: border-box;
+  text-align: center;
+  margin-bottom: 24px;
+}
+.moral-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+}
+.moral-heading {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--ink, #1B5E20);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+.moral-quote {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.45;
+  color: var(--ink, #1A237E);
+  margin-bottom: 28px;
+}
+.moral-credit-box {
+  background: var(--surface, #F9FBE7);
+  border-radius: 24px;
+  padding: 16px 28px;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ink-soft, #33691E);
+  border: 2px dashed #DCEDC8;
+}
+
+/* 6. Made for kids footer */
+.kids-safety-note {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink-soft, #37474F);
+  text-align: center;
+  margin-top: 14px;
+}
+
+/* Sub-captions adjustments for readability on light background */
+#captions {
+  font-family: var(--sans);
+  font-size: 48px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.35;
+  color: var(--ink, #1A202C);
+  text-shadow: 0 2px 8px rgba(255, 255, 255, 0.95);
+}
+
+/* 7. Layout guard: pill sits under the badge, above the stage.
+ * It used to be the last flex child, so on two-line scenes it landed on the karaoke
+ * #captions strip and the two texts overlapped (frame 40, render 2026-11-05). */
+.kids-badge { order: 1; }
+.kids-caption-pill { order: 2; margin: 0 0 26px; }
+.kids-illustration-stage { order: 3; margin-bottom: 0; }
+
+/* 8. Moral scene is the tallest card: shrink it and drop the duplicate caption pill,
+ * otherwise the pill and the karaoke strip collide at the bottom (frame 7, 2026-11-05). */
+.kids-scene-wrap:has(.kids-moral-card) .kids-caption-pill { display: none; }
+.kids-scene-wrap:has(.kids-moral-card) .kids-moral-card { padding: 32px 32px; margin-bottom: 12px; }
+.kids-scene-wrap:has(.kids-moral-card) .moral-icon { font-size: 44px; margin-bottom: 8px; }
+.kids-scene-wrap:has(.kids-moral-card) .moral-quote { font-size: 36px; margin-bottom: 18px; }
+.kids-scene-wrap:has(.kids-moral-card) .kids-safety-note { font-size: 20px; margin-top: 6px; }
+
+/* Badge must sit above the moral card: cards default to order 0, which pushed the badge
+ * under the card and onto the credit line (frame 7, 2026-11-05). */
+.kids-moral-card { order: 2; }
+.kids-scene-wrap:has(.kids-moral-card) .kids-safety-note { order: 3; }

@@ -1,0 +1,45 @@
+/* storybook-pastel: Look Kể chuyện thiếu nhi (agentvid-kids-story-9x16).
+ * Nền giấy kem ấm #FFFDF5, khối màu phẳng mềm (mây, đồi cỏ, bầu trời), typography tròn, góc bo lớn.
+ * Nhân vật = khối hình học + mắt chấm (không Disney/Pixar/Peppa, không ảnh trẻ thật).
+ */
+:root {
+  --bg: var(--paper, #FFFDF5);
+  --glow: rgba(255, 236, 179, 0.55);
+  --glow-mid: rgba(225, 245, 254, 0.45);
+  --ink: #2D3142;
+  --ink-soft: rgb(var(--ink-rgb, 45 49 66) / 0.78);
+  --mute: rgb(var(--ink-rgb, 45 49 66) / 0.6);
+  --mute-dim: rgb(var(--ink-rgb, 45 49 66) / 0.45);
+  --card: var(--surface, #FFFFFF);
+  --card-line: color-mix(in srgb, var(--ink, #2D3142) 9%, var(--paper, #FFFDF5));
+  --mint: #81C784;
+  --blue: #64B5F6;
+  --amber: #FFB74D;
+  --pink: #F48FB1;
+  --lavender: #CE93D8;
+  --accent: var(--mint);
+  --sans: "Be Vietnam Pro", system-ui, sans-serif;
+  --wordmark: var(--ink);
+  --on-tone: #FFFFFF;
+  --cap-wait: rgb(var(--ink-rgb, 45 49 66) / 0.35);
+  --cap-now: var(--ink, #2D3142);
+  --cap-key: #E65100;
+}
+
+#stage-bg {
+  background: var(--bg);
+  background-image: 
+    radial-gradient(circle at 50% 15%, color-mix(in srgb, var(--paper, var(--paper, #FFFDF5)) 97%, black) 0%, rgb(var(--paper-rgb, 255 253 245) / 0) 60%),
+    radial-gradient(circle at 15% 85%, color-mix(in srgb, var(--ink, #2D3142) 8%, var(--paper, #FFFDF5)) 0%, rgb(var(--paper-rgb, 255 253 245) / 0) 50%),
+    radial-gradient(circle at 85% 75%, color-mix(in srgb, var(--paper, #FFFDF5) 88%, var(--blue, #64B5F6)) 0%, rgb(var(--paper-rgb, 255 253 245) / 0) 45%);
+}
+
+#glow {
+  position: absolute;
+  left: -100px;
+  top: 100px;
+  width: 1280px;
+  height: 1280px;
+  background: radial-gradient(closest-side, var(--glow) 0%, var(--glow-mid) 40%, rgb(var(--paper-rgb, 255 253 245) / 0) 80%);
+  pointer-events: none;
+}

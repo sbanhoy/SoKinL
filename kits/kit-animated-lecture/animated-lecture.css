@@ -1,0 +1,238 @@
+/* animated-lecture.css — bài giảng hoạt hình: giấy ấm, mực than, một màu nhấn, nhân vật vector bên bảng.
+   Khung 1080×1920. Vùng an toàn: 120px trên, 220px dưới.
+   Hai cỡ chữ duy nhất: 64px (tiêu đề / câu chốt) và 48px (nhãn, phụ đề, thương hiệu). */
+
+:root {
+  --lec-paper: var(--paper, #f3efe6);
+  --lec-paper-2: color-mix(in srgb, var(--lec-paper, #f3efe6) 86%, var(--lec-ink, #1b1b1f));
+  --lec-board: var(--surface, #fffdf7);
+  --lec-ink: var(--ink, #1b1b1f);
+  --lec-ink-soft: rgb(var(--ink-rgb, 27 27 31) / 0.72);
+  --lec-accent: var(--accent, #d4543c);
+  --fs-lg: 64px;
+  --fs-md: 48px;
+  --hand: "Mali", "Be Vietnam Pro", cursive;
+  --body: "Be Vietnam Pro", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; }
+#root {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: var(--lec-paper);
+  color: var(--lec-ink);
+  font-family: var(--body);
+}
+
+/* ---------- nền giấy ---------- */
+#nr-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(rgba(120, 108, 88, 0.055) 1px, transparent 1.4px) 0 0 / 26px 26px,
+    radial-gradient(120% 90% at 50% 18%, color-mix(in srgb, var(--lec-paper, #f3efe6) 45%, var(--lec-board, #fffdf7)) 0%, var(--lec-paper) 56%, var(--lec-paper-2) 100%);
+}
+#nr-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 180px rgba(116, 100, 76, 0.14);
+  pointer-events: none;
+}
+/* quầng sáng trôi rất chậm: giữ khung hình luôn có chuyển động thật giữa hai nét vẽ */
+#lec-glow {
+  position: absolute;
+  left: -22%;
+  top: -16%;
+  width: 144%;
+  height: 128%;
+  background: radial-gradient(34% 26% at 50% 50%, rgb(var(--paper-rgb, 243 239 230) / 0.95), rgb(var(--paper-rgb, 243 239 230) / 0) 72%);
+  mix-blend-mode: soft-light;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* ---------- bảng giấy ---------- */
+#lec-board {
+  position: absolute;
+  left: 330px;
+  top: 230px;
+  width: 660px;
+  height: 940px;
+  background: var(--lec-board);
+  border-radius: 18px;
+  box-shadow:
+    0 26px 64px rgba(74, 58, 38, 0.18),
+    0 3px 0 rgba(255, 255, 255, 0.7) inset,
+    0 0 0 1px rgba(120, 104, 82, 0.12);
+  z-index: 2;
+}
+#lec-board::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -18px;
+  width: 190px;
+  height: 38px;
+  transform: translateX(-50%) rotate(-1.2deg);
+  background: rgba(214, 198, 166, 0.62);
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(90, 72, 48, 0.12);
+}
+
+/* ---------- nhãn phần + tiêu đề cảnh ---------- */
+#nr-headline-bar {
+  position: absolute;
+  left: 60px;
+  top: 120px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  z-index: 12;
+}
+#nr-headline {
+  font: 700 var(--fs-md) / 1 var(--body);
+  letter-spacing: 0.14em;
+  color: var(--lec-accent);
+}
+#nr-headline::before {
+  content: "";
+  display: inline-block;
+  width: 46px;
+  height: 6px;
+  margin-right: 18px;
+  border-radius: 3px;
+  background: var(--lec-accent);
+  vertical-align: middle;
+}
+
+.lec-section-chip {
+  position: absolute;
+  left: 370px;
+  top: 1072px;
+  z-index: 14;
+  padding: 14px 26px;
+  border-radius: 12px;
+  background: var(--lec-ink);
+  color: var(--lec-paper);
+  font: 700 var(--fs-md) / 1 var(--body);
+  letter-spacing: 0.02em;
+  visibility: hidden;
+  opacity: 0;
+}
+/* ---------- các cảnh ---------- */
+#nr-stage { position: absolute; inset: 0; z-index: 4; }
+.scene { position: absolute; inset: 0; visibility: hidden; }
+.scene .lec-title {
+  position: absolute;
+  left: 370px;
+  top: 254px;
+  width: 584px;
+  font: 700 var(--fs-lg) / 1.12 var(--hand);
+  color: var(--lec-ink);
+  letter-spacing: 0.005em;
+}
+.scene .lec-title .w { display: inline-block; }
+.scene .lec-words { display: inline; }
+.scene .lec-notes { position: absolute; left: 330px; top: 230px; width: 660px; height: 940px; }
+.scene .lec-title .lec-bar {
+  display: block;
+  width: 100%;
+  height: 6px;
+  margin-top: 12px;
+  border-radius: 3px;
+  background: var(--lec-accent);
+  transform-origin: 0 50%;
+}
+.scene svg.lec-draw {
+  position: absolute;
+  left: 330px;
+  top: 230px;
+  width: 660px;
+  height: 940px;
+  overflow: visible;
+}
+.lec-stroke {
+  fill: none;
+  stroke: var(--lec-ink);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lec-stroke.accent { stroke: var(--lec-accent); }
+.lec-stroke.thin { stroke-width: 5; }
+.lec-stroke.dash { stroke-dasharray: 18 14; }
+.lec-note {
+  position: absolute;
+  font: 700 var(--fs-md) / 1.12 var(--hand);
+  color: var(--lec-ink);
+  /* chữ dài phải xuống dòng trong khung, không chạy ra ngoài mép 1080 (lỗi bản worker: "VIỆC QUÁ LỚN" tràn) */
+  white-space: normal;
+  max-width: 600px;
+  overflow-wrap: break-word;
+}
+.lec-note.big { font-size: var(--fs-lg); }
+.lec-note.accent { color: var(--lec-accent); }
+
+/* ---------- nhân vật ---------- */
+#lec-char {
+  position: absolute;
+  left: 18px;
+  top: 770px;
+  width: 306px;
+  height: 640px;
+  z-index: 8;
+  overflow: visible;
+}
+#lec-char .lec-limb { transform-box: fill-box; }
+#lec-char .lec-eye { transform-box: fill-box; transform-origin: 50% 50%; }
+#lec-char #lec-head { transform-box: fill-box; transform-origin: 50% 92%; }
+#lec-char #lec-mouth { transform-box: fill-box; transform-origin: 50% 50%; }
+#lec-char #lec-body { transform-box: fill-box; transform-origin: 50% 100%; }
+
+/* ---------- phụ đề ---------- */
+#nr-captions { position: absolute; left: 0; right: 0; bottom: 360px; z-index: 30; }
+.cap { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; }
+.cap-box {
+  display: inline-block;
+  max-width: 860px;
+  padding: 14px 26px;
+  border-radius: 14px;
+  background: rgba(27, 27, 31, 0.93);
+  color: #f7f4ec;
+  font: 700 var(--fs-md) / 1.2 var(--body);
+  text-align: center;
+}
+.cw { opacity: 0.62; }
+.cw[data-s="on"] { opacity: 1; color: #f3c9a0; }
+.cw[data-s="done"] { opacity: 0.84; }
+
+/* ---------- thương hiệu + tiến trình ---------- */
+#nr-brand {
+  position: absolute;
+  right: 100px;
+  bottom: 250px;
+  z-index: 10;
+  font: 700 var(--fs-md) / 1 var(--body);
+  letter-spacing: 0.16em;
+  color: var(--lec-ink-soft);
+}
+#nr-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 6px;
+  background: rgba(27, 27, 31, 0.1);
+  z-index: 40;
+}
+#nr-progress-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 50%;
+  background: var(--lec-accent);
+}
+#fade { position: absolute; inset: 0; background: var(--lec-ink); opacity: 0; pointer-events: none; z-index: 50; }

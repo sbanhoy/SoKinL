@@ -188,6 +188,129 @@ class TestPrepareWorkspace(FixtureRepo):
         self.assertFalse((self.work / "khong-co").exists())
 
 
+class TestExecutorBundle(unittest.TestCase):
+    """Bản sao phải mang theo executor bundle, nếu không rollout thật chết ngay.
+
+    Repo giả dựng trong tmp; `repo_root` luôn được truyền (và `DEFAULT_REPO_ROOT`
+    được patch) nên test không đọc `.agents/bin/cc-task` thật của workspace và
+    không chạy `cc-task`.
+    """
+
+    task_id = "evolve-record"
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        base = Path(self._tmp.name)
+        self.repo = base / "repo"
+        self.work = base / "work"
+        self.repo.mkdir()
+        _git(self.repo, "init", "-q")
+        _write(
+            self.repo / ".agents/bin/cc-task",
+            "#!/usr/bin/env bash\nexit 0\n",
+            mode=0o755,
+        )
+        _write(
+            self.repo / ".agents/bin/cc-khac",
+            "#!/usr/bin/env bash\nexit 0\n",
+            mode=0o755,
+        )
+        _write(self.repo / ".agents/config/cc-routing.json", '{"default": "x"}\n')
+        _write(
+            self.repo / "tools/evolve.sh",
+            "#!/usr/bin/env bash\n# evolve\n",
+            mode=0o755,
+        )
+        _write(self.repo / "tools/evolve-video.mjs", "// evolve video\n")
+        _git(self.repo, "add", ".")
+        _git(self.repo, "commit", "-q", "-m", "repo gia")
+
+    def prepare(self, **kwargs) -> Path:
+        return adapter_code.prepare_workspace(
+            self.task_id, repo_root=self.repo, work_root=self.work, git_ref="HEAD", **kwargs
+        )
+
+    def test_bundle_constant_lists_executor_and_optional_config(self):
+        self.assertEqual(
+            adapter_code.EXECUTOR_BUNDLE,
+            (
+                (".agents/bin/cc-task", True),
+                (".agents/config/cc-routing.json", True),
+                (".agents/config.env", False),
+            ),
+        )
+
+    def test_copy_carries_the_executor_bundle_and_nothing_else(self):
+        dest = self.prepare()
+
+        executor = dest / ".agents/bin/cc-task"
+        self.assertTrue(executor.is_file())
+        self.assertTrue(os.access(executor, os.X_OK))
+        self.assertEqual(
+            executor.read_bytes(), (self.repo / ".agents/bin/cc-task").read_bytes()
+        )
+        self.assertEqual(
+            sorted(p.name for p in (dest / ".agents/bin").iterdir()), ["cc-task"]
+        )
+        self.assertTrue((dest / ".agents/config/cc-routing.json").is_file())
+        self.assertFalse((dest / ".agents/config.env").exists())
+
+    def test_missing_executor_fails_before_leaving_a_copy(self):
+        (self.repo / ".agents/bin/cc-task").unlink()
+
+        with self.assertRaises(adapter_code.PrepareError) as ctx:
+            self.prepare()
+
+        self.assertIn("cc-task", str(ctx.exception))
+        self.assertFalse(
+            (self.work / self.task_id / adapter_code.BASE_WORKSPACE).exists()
+        )
+
+    def test_missing_optional_config_env_still_prepares(self):
+        self.assertFalse((self.repo / ".agents/config.env").exists())
+
+        dest = self.prepare()
+
+        self.assertTrue((dest / ".agents/bin/cc-task").is_file())
+        self.assertTrue((dest / ".agents/config/cc-routing.json").is_file())
+
+    def test_optional_config_env_is_copied_when_present(self):
+        _write(self.repo / ".agents/config.env", "CC_MODEL=x\n")
+
+        dest = self.prepare()
+
+        self.assertEqual(
+            (dest / ".agents/config.env").read_text(encoding="utf-8"), "CC_MODEL=x\n"
+        )
+
+    def test_second_prepare_keeps_the_bundle_identical(self):
+        first = self.prepare(run_id="run-bundle")
+        before = sorted(
+            p.relative_to(first).as_posix() for p in first.rglob("*") if p.is_file()
+        )
+
+        second = self.prepare(run_id="run-bundle")
+        after = sorted(
+            p.relative_to(second).as_posix() for p in second.rglob("*") if p.is_file()
+        )
+
+        self.assertEqual(first, second)
+        self.assertEqual(before, after)
+        self.assertEqual(
+            (second / ".agents/bin/cc-task").read_bytes(),
+            (self.repo / ".agents/bin/cc-task").read_bytes(),
+        )
+        self.assertTrue(os.access(second / ".agents/bin/cc-task", os.X_OK))
+
+    def test_repo_root_argument_beats_the_real_workspace(self):
+        missing = Path(self._tmp.name) / "khong-co"
+        with mock.patch.object(adapter_code, "DEFAULT_REPO_ROOT", missing):
+            dest = self.prepare()
+
+        self.assertTrue((dest / ".agents/bin/cc-task").is_file())
+
+
 class TestTaskSpecs(unittest.TestCase):
     def test_three_tasks_in_stable_order(self):
         self.assertEqual(

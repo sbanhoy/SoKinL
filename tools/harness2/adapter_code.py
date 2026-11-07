@@ -44,6 +44,7 @@ __all__ = [
     "TASK_IDS",
     "DEFAULT_REPO_ROOT",
     "DEFAULT_WORK_ROOT",
+    "EXECUTOR_BUNDLE",
     "BASELINE_FALLBACK_RATIO",
     "prepare_workspace",
 ]
@@ -57,10 +58,13 @@ DEFAULT_WORK_ROOT = Path("/tmp/h2-work")
 #: Task id theo đúng thứ tự trong plan.
 TASK_IDS = ("sync-input", "evolve-record", "kit-gate")
 
-#: File hạ tầng phải có trong bản sao để `cc-task` chạy được.
-SUPPORT_FILES = (
-    ".agents/bin/cc-task",
-    ".agents/config/cc-routing.json",
+#: Executor bundle: ``(đường dẫn tương đối, bắt buộc)`` copy từ repo gốc sang bản sao.
+#: `cc-task` tự tính `ROOT = dirname($0)/../..`, nên bản sao có `.agents/bin/cc-task`
+#: thì nó ghi `.agents/runs`, `.agents/state` trong bản sao, không rò ra repo thật.
+EXECUTOR_BUNDLE: tuple[tuple[str, bool], ...] = (
+    (".agents/bin/cc-task", True),
+    (".agents/config/cc-routing.json", True),
+    (".agents/config.env", False),
 )
 
 #: Thư mục `cc-task` ghi trước khi chạy; thiếu là FileNotFoundError ngay.
@@ -279,16 +283,30 @@ def _collect(
                 pending[name] = (_git(repo, "show", f"{git_ref}:{name}"), mode)
             except PrepareError as exc:
                 raise PrepareError(f"task {task_id!r}: {exc}") from exc
-    for rel in SUPPORT_FILES:
-        source = repo / rel
-        if not source.is_file():
-            if rel == ".agents/bin/cc-task":
-                raise PrepareError(f"thiếu executor {rel} trong {repo}")
-            continue
-        pending[rel] = (source.read_bytes(), "100755" if rel.endswith("cc-task") else "100644")
     if not pending:
         raise PrepareError(f"task {task_id!r} không có file nào để dựng bản sao")
     return pending
+
+
+def _bundle(repo: Path) -> dict[str, tuple[bytes, int]]:
+    """Đọc `EXECUTOR_BUNDLE` từ repo gốc trước khi ghi, để bản sao không dở dang.
+
+    File bắt buộc thiếu là `PrepareError`; file tuỳ chọn thiếu thì bỏ qua.
+    Mode giữ nguyên file gốc (0755 khi còn bit thực thi, ngược lại 0644).
+    """
+    files: dict[str, tuple[bytes, int]] = {}
+    for rel, required in EXECUTOR_BUNDLE:
+        source = repo / rel
+        if not source.is_file():
+            if required:
+                raise PrepareError(f"bản sao thiếu {rel} (executor bundle)")
+            continue
+        mode = 0o755 if os.access(source, os.X_OK) else 0o644
+        try:
+            files[rel] = (source.read_bytes(), mode)
+        except OSError as exc:
+            raise PrepareError(f"không đọc được {rel} trong {repo}: {exc}") from exc
+    return files
 
 
 def prepare_workspace(
@@ -310,6 +328,13 @@ def prepare_workspace(
 
     Gọi nhiều lần cho cùng task/run_id là idempotent: mọi file được ghi đè bằng
     đúng nội dung ``git show <git_ref>:<file>``, không sinh thêm bản copy.
+
+    Bản sao luôn có executor bundle (`EXECUTOR_BUNDLE`): ``.agents/bin/cc-task``
+    (giữ bit thực thi), ``.agents/config/cc-routing.json`` và ``.agents/config.env``
+    nếu repo gốc có. `cc-task` lấy ``ROOT = dirname($0)/../..`` nên nó ghi
+    ``.agents/runs``/``.agents/state`` trong bản sao, không rò ra repo thật.
+    File bundle bắt buộc thiếu thì báo lỗi trước khi ``os.replace``, nên không
+    để lại bản sao nửa vời.
     """
     spec = _spec(task_id)
     repo = Path(repo_root) if repo_root is not None else DEFAULT_REPO_ROOT
@@ -318,6 +343,7 @@ def prepare_workspace(
     if not ref:
         raise PrepareError(f"task {task_id!r}: git_ref rỗng, không biết phục hồi mốc nào")
     pending = _collect(repo, task_id, spec.files, ref)
+    bundle = _bundle(repo)
 
     dest = workspace_path(task_id, run_id, work_root=work)
     with _TASK_LOCKS[task_id]:
@@ -329,6 +355,11 @@ def prepare_workspace(
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(data)
                 target.chmod(0o755 if mode == "100755" else 0o644)
+            for rel, (data, mode) in sorted(bundle.items()):
+                target = staging / rel
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(data)
+                target.chmod(mode)
             for rel in RUNTIME_DIRS:
                 (staging / rel).mkdir(parents=True, exist_ok=True)
             if dest.is_dir():

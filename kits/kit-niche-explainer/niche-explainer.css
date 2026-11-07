@@ -4,11 +4,11 @@
 :root {
   --ne-bg: var(--paper, #f6efe6);
   --ne-ink: var(--ink, #1d2329);
-  --ne-dim: #5d6a73;
+  --ne-dim: rgb(var(--ink-rgb, 29 35 41) / 0.62);
   --ne-accent: var(--accent, #ff8a3d);
-  --ne-deep: #c9501a;
+  --ne-deep: rgb(var(--ink-rgb, 29 35 41) / 1);
   --ne-card: var(--surface, #fffdf9);
-  --ne-line: rgba(29, 35, 41, 0.12);
+  --ne-line: rgb(var(--ink-rgb, 29 35 41) / 0.12);
 }
 
 * { box-sizing: border-box; }
@@ -75,8 +75,8 @@ html, body {
   display: inline-block;
   padding: 8px 18px;
   border-radius: 999px;
-  background: rgba(255, 138, 61, 0.16);
-  border: 2px solid rgba(255, 138, 61, 0.5);
+  background: rgb(var(--accent-rgb, 255 138 61) / 0.16);
+  border: 2px solid rgb(var(--accent-rgb, 255 138 61) / 0.5);
   font-weight: 800;
   font-size: 26px;
   letter-spacing: 3px;

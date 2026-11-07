@@ -9,10 +9,10 @@
 }
 
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--void); }
-#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--void); color: var(--paper); font-family: var(--display); }
+html, body { margin: 0; background: var(--ink, #0b0b0b); }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--ink, #0b0b0b); color: var(--paper); font-family: var(--display); }
 
-#bm-bg { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--paper, #f2f2ee) 9%, black) 0%, color-mix(in srgb, var(--paper, #f2f2ee) 5%, black) 60%, color-mix(in srgb, var(--paper, #f2f2ee) 2%, black) 100%); }
+#bm-bg { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--ink, #0b0b0b) 9%, transparent) 0%, color-mix(in srgb, var(--ink, #0b0b0b) 5%, transparent) 60%, color-mix(in srgb, var(--ink, #0b0b0b) 2%, transparent) 100%); }
 
 /* lưới mảnh, lệch 24px để không "canh giữa" kiểu slide */
 #bm-grid { position: absolute; inset: -24px; opacity: 0.14; }

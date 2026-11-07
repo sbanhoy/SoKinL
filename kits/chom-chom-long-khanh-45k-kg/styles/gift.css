@@ -1,11 +1,11 @@
 /* gift: quà quê cao cấp. Cream paper, a thin double gold frame, wine accent, Playfair Display serif. Photos sit in a
    gold arch, the name is a centred serif title, notes are one italic line, the price is a wax seal with a gold ribbon.
    Everything hangs straight (rotation vars 0). Loaded after farm.css; same DOM. */
-:root { --paper: #f5ecda; --ink: #2a1f16; --muted: #6d5a44; --accent: #6e1c1c; --bad: #6e1c1c; --ok: #8a6a2a; --gold: #b8893b;
+:root { --paper: #f5ecda; --ink: #2a1f16; --muted: rgb(var(--ink-rgb, 42 31 22) / 0.62); --accent: #6e1c1c; --bad: #6e1c1c; --ok: #8a6a2a; --gold: #b8893b;
   --kraft: #efe2c8; --surface: #fbf6ea; --on-photo: #fff8ec; --hook-em: #f1d9a8;
   --display: "Playfair Display", "Be Vietnam Pro", serif;
   --tag-rot: 0; --label-rot: 0; --stamp-rot: 0; --price-rot: 0; }
-#paper, .scene { background: radial-gradient(ellipse at 50% 35%, color-mix(in srgb, var(--paper, #f5ecda) 66%, white) 30%, color-mix(in srgb, var(--paper, #f5ecda) 91%, var(--accent, #6e1c1c)) 100%); }
+#paper, .scene { background: radial-gradient(ellipse at 50% 35%, var(--paper, #f5ecda) 30%, color-mix(in srgb, var(--paper, #f5ecda) 91%, var(--accent, #6e1c1c)) 100%); }
 #shake::after { content: ""; position: absolute; inset: 40px; border: 4px solid var(--gold); outline: 2px solid var(--gold); outline-offset: -18px; pointer-events: none; }
 
 /* hook: a deeper veil so the light serif reads over any clip */

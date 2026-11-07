@@ -2,7 +2,7 @@
    red rubber stamps, hanging kraft tags, tape notes, real photos full-bleed). styles/<style>.css loads after this and
    restyles the same DOM (gift, fresh). 1080x1920; key content stays in x 60..950, y 220..1380 (captions sit above the
    Reels UI at bottom 440). Rotations used by farm-scenes.js come from the --*-rot variables. */
-:root { --paper: #eedcb6; --ink: #2f2a1f; --muted: #6a5536; --ok: #4f7a26; --bad: #c0392b; --accent: #b5530f;
+:root { --paper: #eedcb6; --ink: #2f2a1f; --muted: rgb(var(--ink-rgb, 47 42 31) / 0.62); --ok: #4f7a26; --bad: #c0392b; --accent: #b5530f;
   --kraft: #e7cf9f; --surface: #fbf3df; --on-photo: #fffaf0; --hook-em: #ffc94a;
   --tag-rot: -3; --label-rot: -2; --stamp-rot: -14; --price-rot: 4; }
 #paper, .scene { background:
@@ -68,7 +68,7 @@
 
 /* tips: checklist on top, the product polaroid below */
 .tips-area { top: 470px; bottom: auto; }
-.polaroid { position: absolute; left: 300px; top: 800px; width: 440px; padding: 22px 22px 70px; background: color-mix(in srgb, var(--paper, #eedcb6) 10%, white); border: 3px solid var(--ink);
+.polaroid { position: absolute; left: 300px; top: 800px; width: 440px; padding: 22px 22px 70px; background: var(--surface, #fbf3df); border: 3px solid var(--ink);
   box-shadow: 10px 12px 0 rgba(60, 40, 10, 0.25); }
 .polaroid img { display: block; width: 100%; height: 440px; object-fit: cover; }
 
@@ -84,7 +84,7 @@
   background: var(--ok); border: 5px solid var(--ink); border-radius: 999px; box-shadow: 8px 10px 0 rgba(0, 0, 0, 0.4); font: 700 60px/1.1 var(--display); color: #fff; }
 
 /* captions on a paper strip so they read over photos */
-.cap-box { background: rgba(251, 243, 223, 0.95); border: 3px solid var(--ink); border-radius: 12px; box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.3); padding: 8px 20px; }
+.cap-box { background: var(--surface, rgba(251, 243, 223, 0.95)); border: 3px solid var(--ink); border-radius: 12px; box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.3); padding: 8px 20px; }
 .cw { color: rgb(var(--ink-rgb, 47 42 31) / 0.72); }
 
 /* ---- shared structure added for the v2 motion layer (the look lives in styles/<style>.css) ---- */

@@ -4,11 +4,11 @@
 :root {
   --mf-bg: var(--paper, #0b0d10);
   --mf-ink: var(--ink, #eef2f4);
-  --mf-dim: #8b98a6;
+  --mf-dim: rgb(var(--ink-rgb, 238 242 244) / 0.62);
   --mf-accent: var(--accent, #5ee3c2);
   --mf-warm: #ffd166;
-  --mf-line: rgba(238, 242, 244, 0.14);
-  --mf-panel: rgba(14, 18, 22, 0.92);
+  --mf-line: rgb(var(--ink-rgb, 238 242 244) / 0.14);
+  --mf-panel: var(--surface, rgba(14, 18, 22, 0.92));
 }
 
 * { box-sizing: border-box; }
@@ -39,8 +39,8 @@ html, body {
   position: absolute;
   inset: -120px;
   background-image:
-    linear-gradient(to right, rgba(238, 242, 244, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(238, 242, 244, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgb(var(--ink-rgb, 238 242 244) / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--ink-rgb, 238 242 244) / 0.045) 1px, transparent 1px);
   background-size: 90px 90px;
   will-change: transform;
 }
@@ -152,7 +152,7 @@ html, body {
   font-family: "Be Vietnam Pro", sans-serif;
   font-weight: 600;
   font-size: 36px;
-  color: #cfdbe4;
+  color: rgb(var(--ink-rgb, 238 242 244) / 0.88);
   margin-top: 8px;
 }
 
@@ -208,7 +208,7 @@ html, body {
   font-weight: 600;
   font-size: 38px;
   line-height: 1.4;
-  color: #b9c6d1;
+  color: rgb(var(--ink-rgb, 238 242 244) / 0.78);
 }
 
 .mf-close-cta {
@@ -232,7 +232,7 @@ html, body {
   font-size: 24px;
   font-weight: 700;
   letter-spacing: 3px;
-  color: rgba(238, 242, 244, 0.5);
+  color: rgb(var(--ink-rgb, 238 242 244) / 0.5);
 }
 
 #mf-progress {
@@ -241,7 +241,7 @@ html, body {
   top: 0;
   width: 1080px;
   height: 6px;
-  background: rgba(238, 242, 244, 0.08);
+  background: rgb(var(--ink-rgb, 238 242 244) / 0.08);
 }
 
 #mf-progress-fill {
@@ -273,15 +273,15 @@ html, body {
   max-width: var(--cap-width, 920px);
   padding: 14px 26px;
   border-radius: 16px;
-  background: rgba(8, 10, 12, 0.82);
+  background: var(--mf-panel);
   font-family: "Be Vietnam Pro", sans-serif;
   font-weight: 700;
   font-size: var(--cap-size, 48px);
   line-height: 1.25;
-  color: #ffffff;
+  color: var(--mf-ink, #eef2f4);
   text-align: center;
 }
 
-.cw { color: rgba(255, 255, 255, 0.52); }
-.cw[data-s="on"] { color: #ffffff; }
-.cw[data-s="done"] { color: rgba(255, 255, 255, 0.9); }
+.cw { color: rgb(var(--ink-rgb, 238 242 244) / 0.62); }
+.cw[data-s="on"] { color: var(--mf-ink, #eef2f4); }
+.cw[data-s="done"] { color: rgb(var(--ink-rgb, 238 242 244) / 0.9); }

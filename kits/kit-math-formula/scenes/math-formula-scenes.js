@@ -11,8 +11,8 @@
      3. mọi trạng thái đổi bằng GSAP, không dùng callback (renderer tua timeline, callback không chắc chạy). */
 
 (function () {
-  const ACCENT = "#5ee3c2";
-  const INK = "#eef2f4";
+  const ACCENT = "var(--accent, #5ee3c2)";
+  const INK = "var(--ink, #eef2f4)";
   const NS = "http://www.w3.org/2000/svg";
 
   const el = (tag, cls, text) => {
@@ -23,7 +23,10 @@
   };
   const svgEl = (tag, attrs) => {
     const n = document.createElementNS(NS, tag);
-    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if ((k === "fill" || k === "stroke") && String(v).includes("var(")) n.style[k] = v;
+      else n.setAttribute(k, v);
+    }
     return n;
   };
 
@@ -305,7 +308,7 @@
       });
     });
 
-    if (B?.colors?.primary) document.documentElement.style.setProperty("--mf-accent", B.colors.primary);
+    if (B?.colors?.primary) document.documentElement.style.setProperty("--mf-accent", `var(--accent, ${B.colors.primary})`);
     return tl;
   }
 

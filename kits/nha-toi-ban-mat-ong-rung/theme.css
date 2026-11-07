@@ -3,7 +3,7 @@
    body font (Be Vietnam Pro). The accent follows the brand but is mixed toward rust so any brand colour sits on paper.
    Positions live in layout.css (one per aspect); this file only holds the look. */
 :root {
-  --ink: #2a2520; --paper: #efe2c6; --muted: #6b5a44; --ok: #3f7d3a; --bad: #b8412f; --hl: #f3c56a;
+  --ink: #2a2520; --paper: #efe2c6; --muted: rgb(var(--ink-rgb, 42 37 32) / 0.62); --ok: #3f7d3a; --bad: #b8412f; --hl: #f3c56a;
   --brand-primary: #ff7a1a; --brand-secondary: #ffc21a; --brand-accent: #ff4d2e;
   --accent: color-mix(in srgb, var(--brand-primary) 58%, #6e3510);
   --surface: rgba(255, 252, 240, 0.9); --shadow: rgba(60, 45, 25, 0.16);

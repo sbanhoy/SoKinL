@@ -12,7 +12,7 @@
       background: var(--surface-2); font-size: 29px; line-height: 1.22; align-self: flex-start; }
     .ch-msg.me { align-self: flex-end; border-radius: 22px 22px 6px 22px; background: color-mix(in srgb, var(--accent) 16%, var(--surface-2)); border-color: var(--accent); }
     .ch-who { font-size: 20px; font-weight: 700; color: var(--muted); margin-bottom: 2px; }
-    .ch-msg.me .ch-who { color: var(--accent); }
+    .ch-msg.me .ch-who { color: var(--ink); }
     .ch-typing { position: absolute; right: 22px; bottom: 16px; font-size: 40px; letter-spacing: 6px; color: var(--accent); line-height: 1; }
   `);
   register("chat", (card, sc, at) => {

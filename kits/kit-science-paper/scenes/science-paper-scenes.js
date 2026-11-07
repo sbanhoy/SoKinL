@@ -6,8 +6,8 @@
      SB.numbers = [{ latex, when:[dòng,chờ] }]
    Luật: mọi lớp gsap.set(autoAlpha:0) ngay khi dựng, trừ cảnh đầu; `when` neo vào (dòng, giây chờ). */
 (function () {
-  const ACCENT = "#5ee3c2";
-  const INK = "#eef2f4";
+  const ACCENT = "var(--accent, #5ee3c2)";
+  const INK = "var(--ink, #eef2f4)";
   const NS = "http://www.w3.org/2000/svg";
 
   const el = (tag, cls, text) => {
@@ -18,7 +18,10 @@
   };
   const svgEl = (tag, attrs) => {
     const n = document.createElementNS(NS, tag);
-    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if ((k === "fill" || k === "stroke") && String(v).includes("var(")) n.style[k] = v;
+      else n.setAttribute(k, v);
+    }
     return n;
   };
 
@@ -269,7 +272,7 @@
     pulseHead(NUMBERS, at(NUMBERS, 1, 0));
     pulseHead(CLOSE, at(CLOSE, 1, 0));
 
-    if (B?.colors?.primary) document.documentElement.style.setProperty("--mf-accent", B.colors.primary);
+    if (B?.colors?.primary) document.documentElement.style.setProperty("--mf-accent", `var(--accent, ${B.colors.primary})`);
 
     window.renderAt = async (t) => {
       tl.time(t, false);

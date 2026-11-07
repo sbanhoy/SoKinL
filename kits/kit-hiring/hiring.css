@@ -44,15 +44,15 @@ html, body {
 .scene-kicker {
   display: inline-flex; align-items: center; align-self: flex-start;
   padding: 14px 26px; border: 2px solid var(--mint); border-radius: 999px;
-  background: var(--ink, #0b0e11); color: var(--mint);
+  background: var(--ink, #0b0e11); color: var(--paper, #eceff3); border-color: var(--accent, #52d6a4);
   font-size: 26px; font-weight: 800; letter-spacing: 3px;
 }
 .scene-title {
-  margin-top: 28px; color: #fff;
+  margin-top: 28px; color: var(--paper, #eceff3);
   font-size: 86px; line-height: 1.02; font-weight: 800; letter-spacing: -2px;
 }
 .layout-hook .scene-title { font-size: 92px; }
-.layout-close .scene-title { color: var(--amber); }
+.layout-close .scene-title { color: var(--accent, #ffc21a); }
 
 .scene-note { margin-top: 26px; color: var(--muted); font-size: 36px; font-weight: 600; line-height: 1.3; }
 
@@ -68,14 +68,14 @@ html, body {
   display: flex; align-items: flex-start; gap: 22px;
   padding: 26px 28px; border-radius: 18px; background: var(--ink-2);
   border-left: 6px solid var(--mint);
-  color: #fff; font-size: 40px; line-height: 1.28; font-weight: 600;
+  color: var(--paper, #eceff3); font-size: 40px; line-height: 1.28; font-weight: 600;
 }
-.point .mark { flex: 0 0 auto; color: var(--mint); font-size: 40px; font-weight: 800; line-height: 1.28; }
+.point .mark { flex: 0 0 auto; color: var(--accent, #52d6a4); font-size: 40px; font-weight: 800; line-height: 1.28; }
 
 .highlight {
   margin-top: 34px; padding: 24px 28px; border-radius: 18px;
   background: rgba(82, 214, 164, .14); border: 2px solid rgba(82, 214, 164, .5);
-  color: var(--mint); font-size: 34px; line-height: 1.3; font-weight: 700;
+  color: var(--accent, #52d6a4); font-size: 34px; line-height: 1.3; font-weight: 700;
 }
 
 .cta {
@@ -88,7 +88,7 @@ html, body {
 #hiring-brand {
   position: absolute; z-index: 40; top: 150px; left: 72px;
   display: flex; align-items: center; gap: 12px;
-  color: #fff; font-size: 24px; font-weight: 800; letter-spacing: 3px;
+  color: var(--paper, #eceff3); font-size: 24px; font-weight: 800; letter-spacing: 3px;
 }
 #hiring-brand .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--mint); }
 
@@ -101,11 +101,11 @@ html, body {
   position: absolute; left: 80px; bottom: 320px; width: 920px;
   display: flex; flex-wrap: wrap; gap: 8px 14px; justify-content: center; align-items: center;
   min-height: 96px; padding: 18px 26px; border-radius: 20px;
-  background: color-mix(in srgb, var(--ink, #0b0e11) 54%, black); color: #fff;
+  background: var(--ink, #0b0e11); color: var(--paper, #eceff3);
   font-size: 48px; line-height: 1.16; font-weight: 800; text-align: center;
   visibility: hidden; opacity: 0;
 }
-.hiring-caption span { color: #fff; }
+.hiring-caption span { color: var(--paper, #eceff3); }
 
 /* Lớp sáng trôi rất chậm: giữ khung cuối không đứng yên (qc sẽ báo freeze nếu mọi pixel đứng > 2s). */
 .drift {

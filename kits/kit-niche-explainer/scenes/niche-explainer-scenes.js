@@ -335,7 +335,7 @@
     nowCard.append(big);
     nowCard.append(el("div", "sub", "một cây số, mai chạy thử"));
     const cta = el("div");
-    cta.style.cssText = `margin-top:18px;display:inline-block;padding:12px 20px;border-radius:14px;background:rgba(255,138,61,0.16);border:2px solid rgba(255,138,61,0.6);color:${DEEP};font-weight:800;font-size:28px;letter-spacing:1px`;
+    cta.style.cssText = `margin-top:18px;display:inline-block;padding:12px 20px;border-radius:14px;background:rgb(var(--accent-rgb, 255 138 61) / 0.16);border:2px solid rgb(var(--accent-rgb, 255 138 61) / 0.6);color:var(--ne-ink, #1d2329);font-weight:800;font-size:28px;letter-spacing:1px`;
     cta.textContent = now.cta || "";
     nowCard.append(cta);
     gsap.set(nowCard, { autoAlpha: 0, y: 24 });

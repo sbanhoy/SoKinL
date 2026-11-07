@@ -5,7 +5,7 @@
   const { tl, h, fadeUp, show } = K;
   K.css(`
     .or-note { position: absolute; left: 130px; top: 300px; width: 820px; height: 560px; box-sizing: border-box; padding: 70px 60px;
-      background: var(--hl); border-radius: 4px 4px 40px 4px; box-shadow: 10px 16px 0 var(--shadow); transform: rotate(2deg); display: block; }
+      background: var(--surface, var(--hl)); border-radius: 4px 4px 40px 4px; box-shadow: 10px 16px 0 var(--shadow); transform: rotate(2deg); display: block; }
     .or-note::before { content: ""; position: absolute; left: 50%; top: -26px; width: 220px; height: 52px; margin-left: -110px;
       background: rgba(255,255,255,0.65); border: 2px solid rgba(0,0,0,0.08); transform: rotate(-3deg); }
     .or-head { font: 400 64px/1.1 var(--font-display); color: var(--accent); }

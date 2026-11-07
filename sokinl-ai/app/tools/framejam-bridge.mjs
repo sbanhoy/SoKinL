@@ -1316,6 +1316,63 @@ export function pullAndApplyFramejamFeedback(projectDir, opts = {}) {
   };
 }
 
+/**
+ * Khoá phủ 100%: template của một số Kit nằm ở tầng skill (đóng băng) và tự đặt tên biến palette
+ * (`--fg`, `--bg`, `--surface`, `--w-ink`…). Thay vì sửa tầng đóng băng, khi áp Style ta quét CSS
+ * của CHÍNH project rồi phát alias `--fg: var(--ink)` để mọi kit đi theo Style mà không đụng template.
+ * Chỉ nhận tên biến đúng vai trò (so khớp chính xác hoặc có tiền tố `--<kit>-`), không đoán mò.
+ */
+const PALETTE_ROLES = {
+  paper: ["paper", "bg", "page", "canvas", "backdrop", "background"],
+  ink: ["ink", "fg", "text", "foreground", "copy"],
+  accent: ["accent", "primary", "brand", "cta"],
+  surface: ["surface", "card", "panel", "sheet"],
+};
+const BRIDGE_OWNED = new Set(["--paper", "--bg", "--ink", "--text", "--accent", "--surface", "--surface-2", "--card"]);
+
+function collectPaletteAliases(dir) {
+  const found = new Map();
+  const stack = [dir];
+  let guard = 0;
+  while (stack.length && guard++ < 400) {
+    const cur = stack.pop();
+    let entries = [];
+    try {
+      entries = fs.readdirSync(cur, { withFileTypes: true });
+    } catch {
+      continue;
+    }
+    for (const e of entries) {
+      const p = path.join(cur, e.name);
+      if (e.isDirectory()) {
+        if (["node_modules", "renders", "snapshots", "out", "history", ".git", "review"].includes(e.name)) continue;
+        stack.push(p);
+        continue;
+      }
+      if (!e.isFile() || !e.name.endsWith(".css")) continue;
+      if (e.name === "framejam-style.css") continue;
+      let css = "";
+      try {
+        css = fs.readFileSync(p, "utf8");
+      } catch {
+        continue;
+      }
+      for (const m of css.matchAll(/--([\w-]+)\s*:\s*#[0-9a-fA-F]{3,8}\b/g)) {
+        const name = `--${m[1].toLowerCase()}`;
+        if (BRIDGE_OWNED.has(name) || found.has(name)) continue;
+        const base = name.replace(/^--(?:[a-z0-9]+-)?/, ""); // --w-ink -> ink
+        for (const [role, names] of Object.entries(PALETTE_ROLES)) {
+          if (names.includes(base) || names.includes(name.slice(2))) {
+            found.set(name, role);
+            break;
+          }
+        }
+      }
+    }
+  }
+  return found;
+}
+
 /** Áp dụng bảng màu (`palette`) và nhịp (`pacing`) từ một Style/Playbook của FrameJam vào project Studio. */
 export function applyFramejamStyleToProject(projectDir, styleOrOpts) {
   const dir = path.resolve(projectDir);
@@ -1340,10 +1397,11 @@ export function applyFramejamStyleToProject(projectDir, styleOrOpts) {
     return [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16)).join(" ");
   };
 
+  const paletteAliases = [...collectPaletteAliases(dir).entries()];
+
   const cssOverride = [
     `/* [GEMINI-V5] FrameJam style override: ${picked.name} (${picked.id}) */`,
-    `/* --paper / --ink / --accent là 3 biến gốc; --*-rgb dùng cho rgb(var(--x-rgb) / alpha) trong Kit CSS */`,
-    `:root {`,
+    `/* --paper / --ink / --accent là 3 biến gốc; --*-rgb dùng cho rgb(var(--x-rgb) / alpha) trong Kit CSS */`,    `:root {`,
     `  --paper: ${paper};`,
     `  --bg: ${paper};`,
     `  --paper-rgb: ${rgbChannels(paper)};`,
@@ -1356,6 +1414,7 @@ export function applyFramejamStyleToProject(projectDir, styleOrOpts) {
     `  --surface: color-mix(in srgb, var(--paper) 92%, var(--ink));`,
     `  --surface-2: color-mix(in srgb, var(--paper) 84%, var(--ink));`,
     `  --card: var(--surface);`,
+    ...paletteAliases.map(([name, role]) => `  ${name}: var(--${role});`),
     `}`,
   ].join("\n") + "\n";
 

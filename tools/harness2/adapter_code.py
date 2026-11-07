@@ -46,6 +46,7 @@ __all__ = [
     "DEFAULT_WORK_ROOT",
     "EXECUTOR_BUNDLE",
     "BASELINE_FALLBACK_RATIO",
+    "BASE_MARKER",
     "prepare_workspace",
 ]
 
@@ -89,11 +90,17 @@ BASELINE_REF = "HEAD"
 #: Tỉ lệ thời gian thay thế khi baseline không có giây hợp lệ nhưng probe có.
 BASELINE_FALLBACK_RATIO = 2.0
 
-#: Bỏ qua khi so workspace rollout với bản sạch (thư mục runtime + rác build).
-COMPARE_SKIP = tuple(dict.fromkeys((*RUNTIME_DIRS, ".git", "__pycache__")))
-
 #: Thư mục bản sao dùng cho `task_files()`; chỉ đọc, không thuộc rollout nào.
 BASE_WORKSPACE = "__base__"
+
+#: Marker nằm ở gốc bản sao, cho biết bản base đã dựng từ mốc nào và gồm file nào.
+BASE_MARKER = ".h2-base.json"
+
+#: Bỏ qua khi so workspace rollout với bản sạch (thư mục runtime + rác build).
+#: Marker `.h2-base.json` thuộc bản sao, không phải file task, nên cũng bỏ qua.
+COMPARE_SKIP = tuple(
+    dict.fromkeys((*RUNTIME_DIRS, BASE_MARKER, ".git", "__pycache__"))
+)
 
 
 class PrepareError(RuntimeError):
@@ -224,6 +231,37 @@ def workspace_path(
     return root / (BASE_WORKSPACE if run_id is None else _safe_run_id(run_id))
 
 
+def _resolve_ref(task_id: str, git_ref: str | None) -> str:
+    """Mốc git thật sẽ dùng: ``git_ref`` truyền vào, không có thì lấy từ spec."""
+    ref = (git_ref if git_ref is not None else _spec(task_id).git_ref).strip()
+    if not ref:
+        raise PrepareError(f"task {task_id!r}: git_ref rỗng, không biết phục hồi mốc nào")
+    return ref
+
+
+def _marker_payload(dest: Path) -> dict | None:
+    """Payload marker của một bản sao; thiếu/hỏng/không phải dict thì ``None``."""
+    try:
+        payload = json.loads((Path(dest) / BASE_MARKER).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return payload if isinstance(payload, dict) else None
+
+
+def _base_is_current(task_id: str, dest: Path, ref: str) -> bool:
+    """Bản base đã đúng chưa: thư mục tồn tại + marker khớp task/mốc/danh sách file."""
+    if not Path(dest).is_dir():
+        return False
+    payload = _marker_payload(dest)
+    if payload is None:
+        return False
+    return (
+        payload.get("git_ref") == ref
+        and payload.get("task") == task_id
+        and payload.get("files") == list(_spec(task_id).files)
+    )
+
+
 def _git(repo: Path, *args: str) -> bytes:
     try:
         done = subprocess.run(
@@ -335,13 +373,15 @@ def prepare_workspace(
     ``.agents/runs``/``.agents/state`` trong bản sao, không rò ra repo thật.
     File bundle bắt buộc thiếu thì báo lỗi trước khi ``os.replace``, nên không
     để lại bản sao nửa vời.
+
+    Bản sao có marker ``.h2-base.json`` (``git_ref``, ``task``, ``files``) để
+    ``task_files()`` nhận ra bản base đã đúng và không dựng lại. Marker bị bỏ
+    qua khi so workspace với bản sạch.
     """
     spec = _spec(task_id)
     repo = Path(repo_root) if repo_root is not None else DEFAULT_REPO_ROOT
     work = Path(work_root) if work_root is not None else DEFAULT_WORK_ROOT
-    ref = (git_ref if git_ref is not None else spec.git_ref).strip()
-    if not ref:
-        raise PrepareError(f"task {task_id!r}: git_ref rỗng, không biết phục hồi mốc nào")
+    ref = _resolve_ref(task_id, git_ref)
     pending = _collect(repo, task_id, spec.files, ref)
     bundle = _bundle(repo)
 
@@ -362,6 +402,11 @@ def prepare_workspace(
                 target.chmod(mode)
             for rel in RUNTIME_DIRS:
                 (staging / rel).mkdir(parents=True, exist_ok=True)
+            marker = {"git_ref": ref, "task": task_id, "files": list(spec.files)}
+            (staging / BASE_MARKER).write_text(
+                json.dumps(marker, ensure_ascii=False, sort_keys=True) + "\n",
+                encoding="utf-8",
+            )
             if dest.is_dir():
                 shutil.rmtree(dest)
             elif dest.exists():
@@ -624,13 +669,25 @@ class CodeAdapter:
         return _spec(task_id).goal
 
     def task_files(self, task_id: str) -> Path:
-        _spec(task_id)
-        return prepare_workspace(
-            task_id,
-            repo_root=self.repo_root,
-            work_root=self.work_root,
-            git_ref=self.git_ref,
-        )
+        """Bản base của task; dựng lại chỉ khi marker không khớp mốc/danh sách file.
+
+        Các stage bằng chứng gọi phương thức này song song, nên bản base đã đúng
+        được trả ngay: dựng lại giữa lúc stage khác đang ``rglob`` sẽ làm nó
+        ``FileNotFoundError`` (thư mục bị ``rmtree`` rồi ``os.replace``).
+        Khoá theo task chỉ để 4 thread gọi cùng lúc dựng đúng một lần.
+        """
+        spec = _spec(task_id)
+        ref = _resolve_ref(task_id, self.git_ref)
+        dest = workspace_path(task_id, None, work_root=self.work_root)
+        with _TASK_LOCKS[task_id]:
+            if _base_is_current(task_id, dest, ref):
+                return dest
+            return prepare_workspace(
+                spec.task_id,
+                repo_root=self.repo_root,
+                work_root=self.work_root,
+                git_ref=self.git_ref,
+            )
 
     def base_harness(self) -> Path:
         base = self.root / "base"

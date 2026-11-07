@@ -273,6 +273,77 @@ class TestLLMProposer(unittest.TestCase):
         self.assertEqual(proposer._calls, [reply])
 
 
+class TestRequestHeaders(unittest.TestCase):
+    """Lỗi thật: request không có `User-Agent` bị Cloudflare chặn (403, code 1010)."""
+
+    def _call(self, content: str = "OK"):
+        proposer = LLMProposer()
+        captured: dict = {}
+
+        def fake_urlopen(request, timeout=None):
+            captured["request"] = request
+            captured["timeout"] = timeout
+            return _FakeResponse(_payload(content))
+
+        with mock.patch.dict(
+            os.environ, {"CMD_API_KEY": "test-key"}, clear=False
+        ), mock.patch.object(
+            proposer_llm, "CMD_ENV_FILE", Path("/khong/co/cmdcode.env")
+        ), mock.patch.object(
+            proposer_llm.urllib.request, "urlopen", side_effect=fake_urlopen
+        ) as urlopen:
+            reply = proposer.call("Chỉ trả lời: OK", None, "probe")
+        return proposer, reply, captured["request"], urlopen
+
+    def test_constants_are_pinned(self):
+        self.assertEqual(proposer_llm.USER_AGENT, "command-code/1.3 (dsh)")
+        self.assertEqual(proposer_llm.ACCEPT, "application/json")
+
+    def test_call_sends_user_agent_and_accept(self):
+        proposer, reply, request, urlopen = self._call()
+
+        self.assertIs(reply.ok, True)
+        self.assertEqual(urlopen.call_count, 1)
+        self.assertEqual(request.get_header("User-agent"), proposer_llm.USER_AGENT)
+        self.assertEqual(request.headers.get("User-agent"), proposer_llm.USER_AGENT)
+        self.assertEqual(request.headers.get("Accept"), proposer_llm.ACCEPT)
+
+    def test_call_keeps_authorization_and_content_type(self):
+        _, reply, request, _ = self._call()
+
+        self.assertIs(reply.ok, True)
+        self.assertEqual(
+            request.headers.get("Authorization"), "Bearer test-key"
+        )
+        self.assertEqual(request.headers.get("Content-type"), "application/json")
+
+    def test_headers_are_sent_for_the_harvest_branch_too(self):
+        content = "=== FILE: systemprompt.md ===\nnội dung\n=== END FILE ===\n"
+        proposer = LLMProposer()
+        captured: dict = {}
+        root = Path(tempfile.mkdtemp(prefix="h2hdr-"))
+        self.addCleanup(shutil.rmtree, root, True)
+
+        def fake_urlopen(request, timeout=None):
+            captured["request"] = request
+            return _FakeResponse(_payload(content))
+
+        with mock.patch.dict(
+            os.environ, {"CMD_API_KEY": "test-key"}, clear=False
+        ), mock.patch.object(
+            proposer_llm, "CMD_ENV_FILE", root / "khong-co.env"
+        ), mock.patch.object(
+            proposer_llm.urllib.request, "urlopen", side_effect=fake_urlopen
+        ):
+            reply = proposer.call("sửa harness", root, "harness.a1", harvest="x/y")
+
+        self.assertIs(reply.ok, True)
+        if reply.workspace is not None:
+            self.addCleanup(shutil.rmtree, reply.workspace, True)
+        sent = {k.lower(): v for k, v in captured["request"].headers.items()}
+        self.assertEqual(sent.get("user-agent"), proposer_llm.USER_AGENT)
+
+
 class TestLLMProposerHarvest(unittest.TestCase):
     def setUp(self):
         self.root = Path(tempfile.mkdtemp(prefix="h2ctx-"))

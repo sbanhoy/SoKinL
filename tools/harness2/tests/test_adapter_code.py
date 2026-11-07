@@ -387,19 +387,101 @@ class TestCodeAdapter(FixtureRepo):
         self.assertTrue((dest / ".agents/state/.cc-prompt.md").is_file())
         self.assertTrue(any((dest / ".agents/runs").iterdir()))
 
-    def test_stale_files_are_removed_before_reprepare(self):
+    def test_stale_files_are_removed_when_the_base_is_rebuilt(self):
         adapter = self.make_adapter()
         dest = adapter.task_files("sync-input")
         (dest / "stale.txt").write_text("old", encoding="utf-8")
         old_run = dest / ".agents/runs/old"
         old_run.mkdir()
         (old_run / "RESULT.md").write_text("old", encoding="utf-8")
+        # Marker cũ biến mất -> bản base không còn được coi là đúng -> dựng lại.
+        (dest / adapter_code.BASE_MARKER).unlink()
 
         again = adapter.task_files("sync-input")
 
+        self.assertEqual(again, dest)
         self.assertFalse((again / "stale.txt").exists())
         self.assertFalse((again / ".agents/runs/old").exists())
         self.assertTrue((again / ".agents/runs").is_dir())
+
+    def test_marker_records_ref_task_and_files(self):
+        adapter = self.make_adapter()
+        dest = adapter.task_files("sync-input")
+
+        payload = json.loads(
+            (dest / adapter_code.BASE_MARKER).read_text(encoding="utf-8")
+        )
+        self.assertEqual(payload["git_ref"], "HEAD^")
+        self.assertEqual(payload["task"], "sync-input")
+        self.assertEqual(payload["files"], list(adapter_code.TASKS["sync-input"].files))
+
+    def test_second_task_files_call_reuses_the_base_without_touching_disk(self):
+        adapter = self.make_adapter()
+        dest = adapter.task_files("sync-input")
+        marker = dest / adapter_code.BASE_MARKER
+        marker_before = marker.stat().st_mtime_ns
+        sentinel = dest / "sentinel.txt"
+        sentinel.write_text("giữ nguyên\n", encoding="utf-8")
+
+        again = adapter.task_files("sync-input")
+
+        self.assertEqual(again, dest)
+        self.assertEqual(marker.stat().st_mtime_ns, marker_before)
+        self.assertTrue(sentinel.is_file(), "bản base bị dựng lại, mất file của stage khác")
+
+    def test_marker_with_another_ref_triggers_a_rebuild(self):
+        adapter = self.make_adapter()
+        dest = adapter.task_files("sync-input")
+        marker = dest / adapter_code.BASE_MARKER
+        payload = json.loads(marker.read_text(encoding="utf-8"))
+        payload["git_ref"] = "HEAD"
+        marker.write_text(json.dumps(payload), encoding="utf-8")
+        (dest / "stale.txt").write_text("old", encoding="utf-8")
+
+        again = adapter.task_files("sync-input")
+
+        self.assertEqual(again, dest)
+        self.assertFalse((again / "stale.txt").exists())
+        fresh = json.loads((again / adapter_code.BASE_MARKER).read_text(encoding="utf-8"))
+        self.assertEqual(fresh["git_ref"], "HEAD^")
+
+    def test_four_parallel_task_files_calls_build_one_base(self):
+        adapter = self.make_adapter()
+
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            paths = list(pool.map(lambda _: adapter.task_files("sync-input"), range(4)))
+
+        self.assertEqual(len(set(paths)), 1)
+        dest = paths[0]
+        self.assertTrue(dest.is_dir())
+        self.assertTrue((dest / self.file_rel).is_file())
+        self.assertTrue((dest / adapter_code.BASE_MARKER).is_file())
+        self.assertEqual(
+            json.loads((dest / adapter_code.BASE_MARKER).read_text(encoding="utf-8"))[
+                "git_ref"
+            ],
+            "HEAD^",
+        )
+
+    def test_marker_is_not_counted_as_a_changed_file(self):
+        adapter = self.make_adapter()
+        dest = adapter.task_files("sync-input")
+        pristine = adapter_code.prepare_workspace(
+            "sync-input",
+            repo_root=self.repo,
+            work_root=self.work / "pristine",
+            git_ref="HEAD^",
+        )
+        (pristine / adapter_code.BASE_MARKER).write_text(
+            json.dumps({"git_ref": "khác", "task": "x", "files": []}), encoding="utf-8"
+        )
+
+        self.assertEqual(
+            adapter_code._changed_paths(
+                dest, pristine, skip=adapter_code.COMPARE_SKIP
+            ),
+            [],
+        )
 
     def test_composed_task_md_puts_qc_inside_meta(self):
         adapter = self.make_adapter()

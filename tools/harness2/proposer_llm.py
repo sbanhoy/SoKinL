@@ -32,6 +32,8 @@ __all__ = [
     "MODEL",
     "MAX_TOKENS",
     "TIMEOUT_S",
+    "USER_AGENT",
+    "ACCEPT",
     "CHANNEL",
     "CMD_ENV_FILE",
     "ROUTING_FILE",
@@ -52,6 +54,12 @@ ENDPOINT = "https://api.commandcode.ai/provider/v1/chat/completions"
 MODEL = "deepseek/deepseek-v4.1-flash"
 MAX_TOKENS = 2000
 TIMEOUT_S = 120
+
+#: Cloudflare chặn request không có User-Agent (HTTP 403, error code 1010).
+USER_AGENT = "command-code/1.3 (dsh)"
+
+#: Kiểu nội dung mong đợi ở reply.
+ACCEPT = "application/json"
 
 #: Nhãn kênh ghi vào `Reply.channel`.
 CHANNEL = "commandcode"
@@ -362,6 +370,8 @@ class LLMProposer(Proposer):
             ENDPOINT,
             data=body,
             headers={
+                "User-Agent": USER_AGENT,
+                "Accept": ACCEPT,
                 "Authorization": f"Bearer {key}",
                 "Content-Type": "application/json",
             },

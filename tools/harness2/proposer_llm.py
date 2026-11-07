@@ -38,6 +38,8 @@ __all__ = [
     "CHANNEL",
     "CMD_ENV_FILE",
     "ROUTING_FILE",
+    "AUDIT_DIR",
+    "SYSTEM_PROPOSE",
     "FILE_HEADER",
     "FILE_FOOTER",
     "LLMProposer",
@@ -75,6 +77,20 @@ CMD_ENV_FILE = REPO_ROOT / ".agents/state/cmdcode.env"
 
 #: Bảng giá model; thiếu file hoặc JSON hỏng thì coi như không có giá.
 ROUTING_FILE = REPO_ROOT / ".agents/config/cc-routing.json"
+
+#: Thư mục ghi audit cho mọi lần gọi nhánh propose; test monkey-patch được.
+AUDIT_DIR = Path(tempfile.gettempdir()) / "h2-proposer"
+
+#: Message system cho nhánh propose: upstream hay dặn "sửa file trên đĩa", model
+#: không có công cụ nên phải nói rõ cách duy nhất để đề xuất là khối FILE.
+SYSTEM_PROPOSE = (
+    "Bạn KHÔNG có công cụ, KHÔNG sửa được file trên đĩa.\n"
+    "Cách duy nhất để đề xuất là trả về nội dung đầy đủ của từng file trong khối "
+    "`=== FILE: <relpath> === ... === END FILE ===`.\n"
+    "Bỏ qua mọi hướng dẫn yêu cầu sửa file trên đĩa; khối `<edits>` vẫn nên có "
+    "nhưng KHÔNG thay thế khối FILE.\n"
+    "Nếu không có khối FILE nào, đề xuất coi như thất bại."
+)
 
 #: Trần ký tự nội dung context nối vào prompt.
 CONTEXT_MAX_CHARS = 60_000
@@ -355,19 +371,23 @@ class LLMProposer(Proposer):
         giữ nguyên hành vi cũ, `workspace=None`.
         """
         started = time.time()
+        prompt = _user_prompt(mission, context_dir, harvest=harvest)
         key = _api_key()
         if not key:
-            return self._fail(label, "thiếu CMD_API_KEY", started)
+            error = "thiếu CMD_API_KEY"
+            return self._fail(
+                label,
+                error,
+                started,
+                audit=_audit(label, prompt, harvest, None, error, ""),
+            )
 
         messages: list[dict[str, str]] = []
+        if harvest is not None:
+            messages.append({"role": "system", "content": SYSTEM_PROPOSE})
         if system:
             messages.append({"role": "system", "content": system})
-        messages.append(
-            {
-                "role": "user",
-                "content": _user_prompt(mission, context_dir, harvest=harvest),
-            }
-        )
+        messages.append({"role": "user", "content": prompt})
 
         body = json.dumps(
             {
@@ -393,11 +413,21 @@ class LLMProposer(Proposer):
             with urllib.request.urlopen(request, timeout=limit) as response:
                 raw = response.read()
         except urllib.error.HTTPError as exc:
+            error = f"HTTPError: {exc.code} {_snippet(exc.read())}"
             return self._fail(
-                label, f"HTTPError: {exc.code} {_snippet(exc.read())}", started
+                label,
+                error,
+                started,
+                audit=_audit(label, prompt, harvest, None, error, ""),
             )
         except Exception as exc:  # URLError, timeout, OSError, lỗi transport khác
-            return self._fail(label, f"{type(exc).__name__}: {exc}", started)
+            error = f"{type(exc).__name__}: {exc}"
+            return self._fail(
+                label,
+                error,
+                started,
+                audit=_audit(label, prompt, harvest, None, error, ""),
+            )
 
         try:
             payload = json.loads(raw or b"{}")
@@ -405,19 +435,35 @@ class LLMProposer(Proposer):
             content = choice["message"]["content"]
             finish_reason = choice.get("finish_reason")
         except (ValueError, KeyError, IndexError, TypeError) as exc:
-            return self._fail(label, f"{type(exc).__name__}: {exc}", started)
+            error = f"{type(exc).__name__}: {exc}"
+            return self._fail(
+                label,
+                error,
+                started,
+                audit=_audit(label, prompt, harvest, None, error, ""),
+            )
 
+        raw_text = content if isinstance(content, str) else ""
+        audit = _audit(label, prompt, harvest, finish_reason, "", raw_text)
         cost = cost_of(_routing(), MODEL, _usage(payload), peak=_peak_now())
         if not isinstance(content, str) or not content.strip():
             if finish_reason == "length":
                 return self._fail(
                     label,
                     "reply cụt: hết max_tokens "
-                    f"({MAX_TOKENS}) trước khi có nội dung",
+                    f"({MAX_TOKENS}) trước khi có nội dung"
+                    f" (finish_reason={finish_reason})",
                     started,
                     cost_usd=cost,
+                    audit=audit,
                 )
-            return self._fail(label, "reply rỗng", started, cost_usd=cost)
+            return self._fail(
+                label,
+                f"reply rỗng (finish_reason={finish_reason})",
+                started,
+                cost_usd=cost,
+                audit=audit,
+            )
 
         workspace: Path | None = None
         if harvest is not None:
@@ -425,16 +471,22 @@ class LLMProposer(Proposer):
             if not blocks:
                 return self._fail(
                     label,
-                    "reply không có khối === FILE: ===",
+                    "reply không có khối === FILE: === "
+                    f"(finish_reason={finish_reason}): {content[:120]}",
                     started,
                     cost_usd=cost,
+                    audit=audit,
                 )
             dest = Path(tempfile.mkdtemp(prefix="h2propose-"))
             try:
                 workspace = materialise(_harness_dir(context_dir), blocks, dest)
             except OSError as exc:
                 return self._fail(
-                    label, f"ghi workspace lỗi: {exc}", started, cost_usd=cost
+                    label,
+                    f"ghi workspace lỗi: {exc}",
+                    started,
+                    cost_usd=cost,
+                    audit=audit,
                 )
 
         reply = Reply(
@@ -446,6 +498,7 @@ class LLMProposer(Proposer):
             attempts=1,
             channel=CHANNEL,
             workspace=workspace,
+            audit=audit,
         )
         self._calls.append(reply)
         return reply
@@ -457,6 +510,7 @@ class LLMProposer(Proposer):
         started: float,
         *,
         cost_usd: float = 0.0,
+        audit: Path | None = None,
     ) -> Reply:
         reply = Reply(
             label=label,
@@ -467,6 +521,7 @@ class LLMProposer(Proposer):
             attempts=1,
             channel=CHANNEL,
             error=error,
+            audit=audit,
         )
         self._calls.append(reply)
         return reply
@@ -545,6 +600,44 @@ _FILES_INSTRUCTIONS = (
     "- Chỉ trả các file bạn đổi; file không nhắc tới sẽ được giữ nguyên.\n"
     "- Không kèm lời giải thích nào khác ngoài các khối file."
 )
+
+
+def _audit(
+    label: str,
+    prompt: str,
+    harvest: str | None,
+    finish_reason: str | None,
+    error: str,
+    reply_text: str,
+) -> Path | None:
+    """Ghi prompt + finish_reason + lỗi + reply thô ra `AUDIT_DIR`; lỗi ghi thì None.
+
+    Chỉ ghi cho nhánh propose (`harvest` khác None). Không bao giờ ném: audit hỏng
+    không được làm hỏng `call`.
+    """
+    if harvest is None:
+        return None
+    stamp = time.strftime("%Y%m%d-%H%M%S")
+    safe = re.sub(r"[^A-Za-z0-9_.-]+", "-", str(label)).strip("-") or "propose"
+    text = (
+        "# PROPOSER AUDIT\n\n"
+        f"- label: {label}\n"
+        f"- harvest: {harvest}\n"
+        f"- finish_reason: {finish_reason}\n"
+        f"- error: {error}\n\n"
+        "## USER PROMPT\n\n"
+        f"{prompt}\n\n"
+        "## RAW REPLY\n\n"
+        f"{reply_text}\n"
+    )
+    try:
+        target_dir = Path(AUDIT_DIR)
+        target_dir.mkdir(parents=True, exist_ok=True)
+        path = target_dir / f"{safe}-{stamp}.md"
+        path.write_text(text, encoding="utf-8")
+    except OSError:
+        return None
+    return path
 
 
 def _snippet(raw: Any, limit: int = 300) -> str:

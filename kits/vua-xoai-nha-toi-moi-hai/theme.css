@@ -32,7 +32,7 @@ html, body { margin: 0; background: var(--paper); }
 /* ---------- plank title + counter ---------- */
 .plank { position: absolute; display: flex; align-items: center; justify-content: center; padding: 0 90px 10px;
   background: url("assets/images/plank-sign.png") center / 100% 100% no-repeat; transform-origin: 50% 0; }
-.plank span { font: 700 var(--plank-size, 60px)/1.15 var(--display); color: var(--ink); text-align: center; letter-spacing: 0.01em; }
+.plank span { font: 700 var(--plank-size, 60px)/1.15 var(--display); color: var(--plank-ink, #2f2a1f); text-align: center; letter-spacing: 0.01em; }
 .counter { position: absolute; display: grid; place-items: center; border-radius: 50%; border: 4px solid var(--accent); background: var(--surface);
   font: 700 30px/1 var(--display); color: var(--accent); }
 

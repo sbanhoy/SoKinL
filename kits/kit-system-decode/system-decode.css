@@ -23,9 +23,9 @@ html, body { margin: 0; background: var(--bg1); }
 #sd-bg {
   position: absolute; inset: 0;
   background:
-    radial-gradient(circle at 18% 10%, rgba(82, 168, 255, 0.18), rgba(82, 168, 255, 0) 52%),
+    radial-gradient(circle at 18% 10%, rgb(var(--accent-rgb, 82 168 255) / 0.18), rgb(var(--accent-rgb, 82 168 255) / 0) 52%),
     radial-gradient(circle at 84% 92%, rgba(74, 222, 155, 0.1), rgba(74, 222, 155, 0) 58%),
-    linear-gradient(168deg, var(--bg0) 0%, #070d17 52%, var(--bg1) 100%);
+    linear-gradient(168deg, var(--bg0) 0%, color-mix(in srgb, var(--accent, #52a8ff) 9%, black) 52%, var(--bg1) 100%);
 }
 #sd-bg::before {
   content: ""; position: absolute; inset: -40px;
@@ -35,7 +35,7 @@ html, body { margin: 0; background: var(--bg1); }
 }
 #sd-bg .drift {
   position: absolute; left: -10%; top: -10%; width: 120%; height: 120%;
-  background: radial-gradient(circle at 50% 50%, rgba(82, 168, 255, 0.16), rgba(82, 168, 255, 0) 46%);
+  background: radial-gradient(circle at 50% 50%, rgb(var(--accent-rgb, 82 168 255) / 0.16), rgb(var(--accent-rgb, 82 168 255) / 0) 46%);
 }
 
 /* ---------- băng chuyền ---------- */
@@ -54,7 +54,7 @@ html, body { margin: 0; background: var(--bg1); }
   font: 800 32px/1 var(--round); color: #9dc4ee; background: rgba(120, 170, 220, 0.16);
 }
 .sd-row .body { flex: 1; min-width: 0; }
-.sd-row .label { font: 800 34px/1.1 var(--display); letter-spacing: 0.005em; color: #ddebfb; }
+.sd-row .label { font: 800 34px/1.1 var(--display); letter-spacing: 0.005em; color: color-mix(in srgb, var(--accent, #52a8ff) 7%, var(--ink, #e8f1ff)); }
 .sd-row .sub { margin-top: 3px; font: 600 24px/1.2 var(--display); color: var(--muted); }
 .sd-row .dot {
   flex: none; width: 20px; height: 20px; border-radius: 50%;
@@ -62,7 +62,7 @@ html, body { margin: 0; background: var(--bg1); }
 }
 .sd-row + .sd-row::before {
   content: ""; position: absolute; left: 58px; top: -24px; width: 2px; height: 24px;
-  background: linear-gradient(rgba(82, 168, 255, 0.55), rgba(82, 168, 255, 0.08));
+  background: linear-gradient(rgb(var(--accent-rgb, 82 168 255) / 0.55), rgb(var(--accent-rgb, 82 168 255) / 0.08));
 }
 
 /* tem KẸT trên trạm hỏng */
@@ -89,7 +89,7 @@ html, body { margin: 0; background: var(--bg1); }
 }
 .sd-title {
   position: absolute; left: 62px; right: 100px; top: 278px;
-  font: 800 66px/1.07 var(--display); letter-spacing: -0.012em; color: #eef6ff;
+  font: 800 66px/1.07 var(--display); letter-spacing: -0.012em; color: color-mix(in srgb, var(--accent, #52a8ff) 10%, white);
   text-wrap: balance;
 }
 .layout-hook .sd-title { font-size: 80px; top: 272px; }
@@ -126,7 +126,7 @@ html, body { margin: 0; background: var(--bg1); }
   display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: center; align-items: center;
   min-height: 92px; padding: 16px 28px; border-radius: 18px;
   background: rgba(6, 12, 20, 0.82); border: 2px solid rgba(96, 146, 204, 0.28);
-  font: 800 44px/1.2 var(--display); color: #f4f9ff; text-align: center;
+  font: 800 44px/1.2 var(--display); color: color-mix(in srgb, var(--ink, #e8f1ff) 46%, white); text-align: center;
   visibility: hidden; opacity: 0;
 }
-.sd-caption span { color: #f4f9ff; }
+.sd-caption span { color: color-mix(in srgb, var(--ink, #e8f1ff) 46%, white); }

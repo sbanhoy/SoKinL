@@ -25,6 +25,7 @@ import { spawn, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { buildViralKitDraft, buildViralKidsStoryDraft as engineKidsDraft, KIT_VIRAL_DNA, getKitViralPromptBlock } from "./viral-kits-engine.mjs";
 import { listAllStudioAndFramejamCatalog, resolvePlaybookById, resolveStyleById } from "./kit-playbooks-styles.mjs";
+import { injectKitStylePalette } from "./kit-style-inject.mjs";
 
 const FRAMEJAM_LOCAL_URL = process.env.FRAMEJAM_URL || "http://localhost:2400";
 const FRAMEJAM_PUBLIC_URL = process.env.FRAMEJAM_PUBLIC_URL || "https://framejam.kimminso.com";
@@ -1435,7 +1436,17 @@ export function applyFramejamStyleToProject(projectDir, styleOrOpts) {
       fs.writeFileSync(htmlPath, html);
     }
   }
-  return { ok: true, style: picked, playbook: pickedPlaybook || null, injectedCss: "framejam-style.css" };
+
+  // Phủ nốt các kit không đọc trực tiếp `var(--paper/--ink/--accent)`: CSS/`<style>` hex cứng,
+  // `theme.json`, alias vai trò, hoặc bảng màu nằm trong renderer. Không có nguồn -> ["none"],
+  // không ném lỗi để 35 kit đang chạy được không bị ảnh hưởng.
+  let styleInjection = { ok: true, applied: ["none"], notes: [] };
+  try {
+    styleInjection = injectKitStylePalette(dir, picked.id, kitId, { palette: { paper, ink, accent } });
+  } catch (err) {
+    styleInjection = { ok: false, applied: ["none"], notes: [`inject lỗi: ${err.message}`] };
+  }
+  return { ok: true, style: picked, playbook: pickedPlaybook || null, injectedCss: "framejam-style.css", styleInjection };
 }
 
 

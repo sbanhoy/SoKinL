@@ -1,0 +1,374 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "contrast": [
+    {
+      "time": 16.5,
+      "selector": "div.wc-title",
+      "text": "QUANH MỘT ĐỐM LỬA",
+      "ratio": 17.79,
+      "wcagAA": true,
+      "large": true,
+      "fg": "rgb(242,242,243)",
+      "bg": "rgb(9,9,10)"
+    },
+    {
+      "time": 16.5,
+      "selector": "div.wc-credit",
+      "text": "hình dựng theo tranh khắc",
+      "ratio": 1.14,
+      "wcagAA": false,
+      "large": true,
+      "fg": "rgb(32,24,18)",
+      "bg": "rgb(9,9,10)"
+    },
+    {
+      "time": 16.5,
+      "selector": "#wc-brand",
+      "text": "SOKINL AI",
+      "ratio": 1.14,
+      "wcagAA": false,
+      "large": true,
+      "fg": "rgb(31,24,18)",
+      "bg": "rgb(9,9,10)"
+    },
+    {
+      "time": 16.5,
+      "selector": "span.cw",
+      "text": "Quanh",
+      "ratio": 17.38,
+      "wcagAA": true,
+      "large": true,
+      "fg": "rgb(10,10,11)",
+      "bg": "rgb(240,240,241)"
+    },
+    {
+      "time": 16.5,
+      "selector": "span.cw",
+      "text": "lửa,",
+      "ratio": 1.03,
+      "wcagAA": false,
+      "large": true,
+      "fg": "rgb(240,236,229)",
+      "bg": "rgb(240,240,241)"
+    },
+    {
+      "time": 16.5,
+      "selector": "span.cw",
+      "text": "người",
+      "ratio": 1.03,
+      "wcagAA": false,
+      "large": true,
+      "fg": "rgb(240,236,229)",
+      "bg": "rgb(240,240,241)"
+    },
+    {
+      "time": 16.5,
+      "selector": "span.cw",
+      "text": "ta",
+      "ratio": 1.03,
+      "wcagAA": false,
+      "large": true,
+      "fg": "rgb(240,236,229)",
+      "bg": "rgb(240,240,241)"
+    },
+    {
+      "time": 16.5,
+      "selector": "span.cw",
+      "text": "ngồi",
+      "ratio": 1.03,
+      "wcagAA": false,
+      "large": true,
+      "fg": "rgb(240,236,229)",
+      "bg": "rgb(240,240,241)"
+    },
+    {
+      "time": 49.5,
+      "selector": "div.wc-title",
+      "text": "NƠI LẠNH",
+      "ratio": 17.79,
+      "wcagAA": true,
+      "large": true,
+      "fg": "rgb(242,242,243)",
+      "bg": "rgb(9,9,10)"
+    },
+    {
+      "time": 49.5,
+      "selector": "div.wc-credit",
+      "text": "Rijksmuseum, CC0 (RP-P-OB-208.000) · hình dựng the",
+      "ratio": 1.14,
+      "wcagAA": false,
+      "large": true,
+      "fg": "rgb(32,24,18)",
+      "bg": "rgb(9,9,10)"
+    },
+    {
+      "time": 49.5,
+      "selector": "#wc-brand",
+      "text": "SOKINL AI",
+      "ratio": 1.14,
+      "wcagAA": false,
+      "large": true,
+      "fg": "rgb(31,24,18)",
+      "bg": "rgb(9,9,10)"
+    },
+    {
+      "time": 49.5,
+      "selector": "span.cw",
+      "text": "Luận",
+      "ratio": 1.05,
+      "wcagAA": false,
+      "large": true,
+      "fg": "rgb(239,234,224)",
+      "bg": "rgb(240,240,241)"
+    },
+    {
+      "time": 49.5,
+      "selector": "span.cw",
+      "text": "cứ",
+      "ratio": 1.05,
+      "wcagAA": false,
+      "large": true,
+      "fg": "rgb(239,234,224)",
+      "bg": "rgb(240,240,241)"
+    },
+    {
+      "time": 49.5,
+      "selector": "span.cw",
+      "text": "thứ",
+      "ratio": 1.05,
+      "wcagAA": false,
+      "large": true,
+      "fg": "rgb(239,234,224)",
+      "bg": "rgb(240,240,241)"
+    },
+    {
+      "time": 49.5,
+      "selector": "span.cw",
+      "text": "hai:",
+      "ratio": 1.05,
+      "wcagAA": false,
+      "large": true,
+      "fg": "rgb(239,234,224)",
+      "bg": "rgb(240,240,241)"
+    },
+    {
+      "time": 82.5,
+      "selector": "div.wc-title",
+      "text": "KÉO DÀI NGÀY",
+      "ratio": 17.79,
+      "wcagAA": true,
+      "large": true,
+      "fg": "rgb(242,242,243)",
+      "bg": "rgb(9,9,10)"
+    },
+    {
+      "time": 82.5,
+      "selector": "div.wc-credit",
+      "text": "hình dựng theo tranh khắc",
+      "ratio": 1.14,
+      "wcagAA": false,
+      "large": true,
+      "fg": "rgb(32,24,18)",
+      "bg": "rgb(9,9,10)"
+    },
+    {
+      "time": 82.5,
+      "selector": "#wc-brand",
+      "text": "SOKINL AI",
+      "ratio": 1.14,
+      "wcagAA": false,
+      "large": true,
+      "fg": "rgb(31,24,18)",
+      "bg": "rgb(9,9,10)"
+    },
+    {
+      "time": 82.5,
+      "selector": "span.cw",
+      "text": "việc",
+      "ratio": 1.05,
+      "wcagAA": false,
+      "large": true,
+      "fg": "rgb(239,234,224)",
+      "bg": "rgb(240,240,241)"
+    },
+    {
+      "time": 82.5,
+      "selector": "span.cw",
+      "text": "cũng",
+      "ratio": 17.38,
+      "wcagAA": true,
+      "large": true,
+      "fg": "rgb(10,10,11)",
+      "bg": "rgb(240,240,241)"
+    },
+    {
+      "time": 82.5,
+      "selector": "span.cw",
+      "text": "dài",
+      "ratio": 1.03,
+      "wcagAA": false,
+      "large": true,
+      "fg": "rgb(240,236,229)",
+      "bg": "rgb(240,240,241)"
+    },
+    {
+      "time": 82.5,
+      "selector": "span.cw",
+      "text": "ra.",
+      "ratio": 1.03,
+      "wcagAA": false,
+      "large": true,
+      "fg": "rgb(240,236,229)",
+      "bg": "rgb(240,240,241)"
+    },
+    {
+      "time": 115.5,
+      "selector": "div.wc-title",
+      "text": "MỘT BÊN LÀ CHÁY",
+      "ratio": 17.79,
+      "wcagAA": true,
+      "large": true,
+      "fg": "rgb(242,242,243)",
+      "bg": "rgb(9,9,10)"
+    },
+    {
+      "time": 115.5,
+      "selector": "div.wc-credit",
+      "text": "hình dựng theo tranh khắc",
+      "ratio": 1.14,
+      "wcagAA": false,
+      "large": true,
+      "fg": "rgb(32,24,18)",
+      "bg": "rgb(9,9,10)"
+    },
+    {
+      "time": 115.5,
+      "selector": "#wc-brand",
+      "text": "SOKINL AI",
+      "ratio": 1.14,
+      "wcagAA": false,
+      "large": true,
+      "fg": "rgb(31,24,18)",
+      "bg": "rgb(9,9,10)"
+    },
+    {
+      "time": 115.5,
+      "selector": "span.cw",
+      "text": "một",
+      "ratio": 1.03,
+      "wcagAA": false,
+      "large": true,
+      "fg": "rgb(240,236,229)",
+      "bg": "rgb(240,240,241)"
+    },
+    {
+      "time": 115.5,
+      "selector": "span.cw",
+      "text": "làng",
+      "ratio": 1.03,
+      "wcagAA": false,
+      "large": true,
+      "fg": "rgb(240,236,229)",
+      "bg": "rgb(240,240,241)"
+    },
+    {
+      "time": 115.5,
+      "selector": "span.cw",
+      "text": "trong",
+      "ratio": 1.03,
+      "wcagAA": false,
+      "large": true,
+      "fg": "rgb(240,236,229)",
+      "bg": "rgb(240,240,241)"
+    },
+    {
+      "time": 115.5,
+      "selector": "span.cw",
+      "text": "một",
+      "ratio": 1.03,
+      "wcagAA": false,
+      "large": true,
+      "fg": "rgb(240,236,229)",
+      "bg": "rgb(240,240,241)"
+    },
+    {
+      "time": 115.5,
+      "selector": "span.cw",
+      "text": "đêm.",
+      "ratio": 1.03,
+      "wcagAA": false,
+      "large": true,
+      "fg": "rgb(240,236,229)",
+      "bg": "rgb(240,240,241)"
+    },
+    {
+      "time": 148.5,
+      "selector": "div.wc-title",
+      "text": "Ở LẠI",
+      "ratio": 17.79,
+      "wcagAA": true,
+      "large": true,
+      "fg": "rgb(242,242,243)",
+      "bg": "rgb(9,9,10)"
+    },
+    {
+      "time": 148.5,
+      "selector": "div.wc-credit",
+      "text": "hình dựng theo tranh khắc",
+      "ratio": 1.14,
+      "wcagAA": false,
+      "large": true,
+      "fg": "rgb(32,24,18)",
+      "bg": "rgb(9,9,10)"
+    },
+    {
+      "time": 148.5,
+      "selector": "#wc-brand",
+      "text": "SOKINL AI",
+      "ratio": 1.14,
+      "wcagAA": false,
+      "large": true,
+      "fg": "rgb(31,24,18)",
+      "bg": "rgb(9,9,10)"
+    },
+    {
+      "time": 148.5,
+      "selector": "span.cw",
+      "text": "điều",
+      "ratio": 1.05,
+      "wcagAA": false,
+      "large": true,
+      "fg": "rgb(239,234,224)",
+      "bg": "rgb(240,240,241)"
+    },
+    {
+      "time": 148.5,
+      "selector": "span.cw",
+      "text": "khiển",
+      "ratio": 1.05,
+      "wcagAA": false,
+      "large": true,
+      "fg": "rgb(239,234,224)",
+      "bg": "rgb(240,240,241)"
+    },
+    {
+      "time": 148.5,
+      "selector": "span.cw",
+      "text": "được.",
+      "ratio": 17.38,
+      "wcagAA": true,
+      "large": true,
+      "fg": "rgb(10,10,11)",
+      "bg": "rgb(240,240,241)"
+    }
+  ],
+  "contrastFailures": 28,
+  "_meta": {
+    "version": "0.8.75",
+    "latestVersion": "0.9.19",
+    "updateAvailable": true,
+    "deprecated": true
+  }
+}

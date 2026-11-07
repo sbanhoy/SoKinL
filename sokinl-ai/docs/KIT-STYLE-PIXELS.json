@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-07T07:27:11.785Z",
+  "generatedAt": "2026-11-07T08:11:53.430Z",
   "styleId": "midnight-launch",
-  "command": "node tools/kit-style-pixels.mjs --all --style midnight-launch",
+  "command": "node tools/kit-style-pixels.mjs --kit kit-woodcut-film --style midnight-launch",
   "kits": [
     {
       "kit": "capcut-premiere-hay-ai-editor-cho-2",
@@ -2061,17 +2061,17 @@
       "styleId": "midnight-launch",
       "verdict": "PASS",
       "beforeLums": [
-        0.648,
-        0.387,
-        0.585
+        0.653,
+        0.39,
+        0.59
       ],
       "afterLums": [
-        0.154,
-        0.151,
-        0.155
+        0.181,
+        0.186,
+        0.19
       ],
-      "delta": -0.387,
-      "reason": "Style tối đi đúng hướng: trước 0.54 → sau 0.153, delta -0.387, 3/3 mốc đổi ≥0.10 (-0.494 / -0.236 / -0.43)",
+      "delta": -0.359,
+      "reason": "Style tối đi đúng hướng: trước 0.544 → sau 0.186, delta -0.359, 3/3 mốc đổi ≥0.10 (-0.472 / -0.204 / -0.4)",
       "roles": {
         "bgVar": null,
         "fgVar": null,
@@ -2104,8 +2104,7 @@
       "injected": [
         "css",
         "theme"
-      ],
-      "classification": "SUPPORTED"
+      ]
     },
     {
       "kit": "moi-ve-5-mau-ao-he",
@@ -2835,24 +2834,6 @@
       "PASS-SWAPPED": 0,
       "NO-EFFECT": 7,
       "INVERTED": 0
-    },
-    "byClassification": {
-      "SUPPORTED": 45,
-      "UNSUPPORTED": 7
     }
-  },
-  "classification": {
-    "note": "41 là số kit trong TYPES; thư mục kits/ có 52 kit có index.html/hyperframes.json nên cổng quét 52. verdict là số đo thô của cổng pixel, classification là kết luận sau khi đọc CSS/scene.",
-    "measured": "2026-11-07T07:27:11.785Z",
-    "supported": 45,
-    "unsupported": 7,
-    "unsupportedReasons": {
-      "scene-media-phu-toan-khung": 4,
-      "renderer-khong-doc-palette": 2,
-      "palette-khai-o-container": 1
-    }
-  },
-  "fullScanCommand": "node tools/kit-style-pixels.mjs --all --style midnight-launch",
-  "fullScanLog": "/tmp/kits-pixels.log",
-  "lastPartialRerun": "2026-11-07T07:27:11Z: --kit kit-website-build-reel --keep (chỉ làm mới 1 entry, 51 entry còn lại từ lần --all)"
+  }
 }

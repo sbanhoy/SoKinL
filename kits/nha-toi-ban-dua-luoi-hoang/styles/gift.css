@@ -2,7 +2,7 @@
    gold arch, the name is a centred serif title, notes are one italic line, the price is a wax seal with a gold ribbon.
    Everything hangs straight (rotation vars 0). Loaded after farm.css; same DOM. */
 :root { --paper: #f5ecda; --ink: #2a1f16; --muted: #6d5a44; --accent: #6e1c1c; --bad: #6e1c1c; --ok: #8a6a2a; --gold: #b8893b;
-  --kraft: #efe2c8; --surface: #fbf6ea; --on-photo: #fff8ec; --hook-em: #f1d9a8;
+  --kraft: #efe2c8; --surface: rgb(var(--paper-rgb, 251 246 234)); --on-photo: #fff8ec; --hook-em: #f1d9a8;
   --display: "Playfair Display", "Be Vietnam Pro", serif;
   --tag-rot: 0; --label-rot: 0; --stamp-rot: 0; --price-rot: 0; }
 #paper, .scene { background: radial-gradient(ellipse at 50% 35%, color-mix(in srgb, var(--paper, #f5ecda) 66%, var(--paper)) 30%, color-mix(in srgb, var(--paper, #f5ecda) 91%, var(--accent, #6e1c1c)) 100%); }
@@ -17,7 +17,7 @@
 
 /* product label + wax seal */
 .jar-label { border: 4px solid var(--gold); border-radius: 12px; box-shadow: 0 0 0 12px var(--surface), 0 0 0 16px var(--gold), 0 30px 60px rgba(0, 0, 0, 0.35); }
-.jl-top, .jl-bottom { font: italic 600 54px/1.35 var(--display); color: var(--muted); }
+.jl-top, .jl-bottom { font: italic 600 54px/1.35 var(--display); color: var(--ink); }
 .jl-title { font: 700 108px/1.2 var(--display); color: var(--accent); }
 .stamp { left: 650px; top: 1040px; width: 240px; height: 240px; border: 6px solid var(--gold); background: var(--accent); color: #f5e6c4; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
 .stamp span { font: 700 34px/1.2 var(--body); letter-spacing: 0.12em; }

@@ -64,15 +64,21 @@ Bốn kit đầu có số đo trước/sau của lần hỏng cũ. Hai kit cuố
 
 Hai ca đổi mạnh để đối chiếu: `kit-woodcut-film` 0.648 → 0.154 (Δ -0.387) và `kit-animated-lecture` 0.892 → 0.294 (Δ -0.593).
 
-## 5. Ca còn hỏng, ghi trung thực
+## 5. Ca từng hỏng: dải caption woodcut — ĐÃ SỬA (2026-11-07)
 
-**`kit-woodcut-film` qua cổng pixel nhưng còn một dải chữ mất tương phản.** Dải caption ở đáy khung (dòng "Không phải một lời dạy.") sau khi áp Style vẫn giữ nền giấy sáng, còn chữ thành màu kem nên gần như không đọc được, chỉ một từ còn rõ. Chữ chính trong khung đọc tốt, mean luminance vẫn giảm -0.387 và cổng kết luận `PASS`. Đây là lỗi thật, không phải artifact đo.
+**Trước:** `kit-woodcut-film` qua cổng pixel nhưng dải caption đáy mất tương phản. Dòng "Không phải một lời dạy." có nền giấy sáng còn chữ thành màu kem, gần như không đọc được. Đo được: `span.cw` ratio **1.03** (`fg rgb(240,236,229)` trên `bg rgb(240,240,241)`). Cổng pixel vẫn kết luận `PASS` vì nó chỉ đo độ sáng trung bình của frame.
 
-![dải chữ đáy woodcut sau khi áp Style](kit-woodcut-film-footer-contrast.jpg)
+![dải chữ đáy woodcut trước khi sửa](kit-woodcut-film-footer-contrast.jpg)
 
-**Đo bằng số thì cổng nói PASS, đọc bằng mắt thì thấy dải đáy hỏng.** Nguyên nhân nằm ở cách kit vẽ nền dải đáy, muốn sửa phải đụng CSS/scene của kit, việc đó ngoài phạm vi task này, nên ghi lại để người quyết.
+**Nguyên nhân:** `woodcut.css` khai 5 token phụ bằng rgba **literal** của palette gốc. Style đổi `--paper`/`--ink` thì 2 token gốc đi theo, còn 5 token literal đứng yên.
 
-Bảy kit `UNSUPPORTED` ở mục 3 chưa có bản sửa. Chúng giữ màu gốc, video vẫn render bình thường, chỉ là Style không đi vào pixel.
+**Đã sửa:** tông phụ suy từ bộ ba `--ink-rgb`/`--paper-rgb` của Style, hatch đổi sang mask tô `var(--wc-ink)`, vignette dùng token. Sau khi sửa: `span.cw` ratio **3.39** (Style tối) và **4.79** (Style sáng), 0 lỗi ở cả hai.
+
+![dải chữ đáy woodcut sau khi sửa](kit-woodcut-film-footer-contrast-fixed.jpg)
+
+**Bài học đo lường (quan trọng hơn cả bản sửa):** bản sửa đầu tiên dùng `color-mix()` và cổng tương phản báo `PASS` với worst ratio **17.69**. Con số đó là giả: Chrome serialize `color-mix()` thành `color(srgb …)`, và `hyperframes validate` bỏ qua màu không phải `rgb()/rgba()`, nên chính các phần tử hỏng biến khỏi danh sách đo (entries 36 → 8). Cổng tương phản nay có verdict `UNMEASURED` để tự bắt đúng ca này: số phần tử đo được tụt quá 20% sau khi áp Style thì kết luận là đo bị mù, không phải đạt.
+
+**Cổng tương phản:** [`KIT-STYLE-CONTRAST.md`](KIT-STYLE-CONTRAST.md) + `node tools/kit-style-contrast.mjs`. Hai cổng đo hai thứ khác nhau và phải chạy cả hai: pixel đo độ sáng, contrast đo chữ trên nền.
 
 ## 6. Lệnh tái lập
 

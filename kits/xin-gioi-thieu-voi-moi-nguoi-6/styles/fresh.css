@@ -1,7 +1,7 @@
 /* fresh: tươi sạch sticker, for office workers and apartment dwellers who like clean, tidy, convenient. Mint page, white
    rounded photo card, green/lemon stickers, Baloo 2 rounded bold, orange call to action. Loaded after farm.css; same DOM. */
 :root { --paper: #eaf6df; --ink: #17301f; --muted: rgb(var(--ink-rgb, 42 31 22) / 0.79); --accent: #1a6b32; --ok: #1a6b32; --bad: #d84a1f; /* white on --bad >= 4:1 */ --lemon: #ffd23f; --lime: #9bd35a;
-  --kraft: #ffffff; --surface: #ffffff; --on-photo: #ffffff; --hook-em: var(--ink);
+  --kraft: #ffffff; --surface: rgb(var(--paper-rgb, 255 255 255)); --on-photo: #ffffff; --hook-em: var(--ink);
   --display: "Baloo 2", "Be Vietnam Pro", sans-serif;
   --tag-rot: -4; --label-rot: -1; --stamp-rot: 10; --price-rot: -6; }
 #paper, .scene { background: radial-gradient(ellipse at 30% 20%, #ffffff 0%, rgba(255, 255, 255, 0) 55%), radial-gradient(ellipse at 50% 60%, color-mix(in srgb, var(--paper, #eaf6df) 79%, var(--paper)) 40%, #d5ecc4 100%); }
@@ -10,11 +10,11 @@
 .hook-box { top: 600px; }
 .hook-line { font: 800 104px/1.25 var(--display); }
 .hook-line .em { background: var(--lemon); color: var(--ink); border-radius: 24px; padding: 0 16px; text-shadow: none; }
-.kraft-pill { background: var(--surface, #fff); border: 0; border-radius: 999px; transform: none; color: var(--accent); font: 800 52px/1.2 var(--display); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2); }
+.kraft-pill { background: var(--surface, #fff); border: 0; border-radius: 999px; transform: none; color: var(--ink); font: 800 52px/1.2 var(--display); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2); }
 
 /* product label as a big white sticker + a lemon sticker */
 .jar-label { background: var(--surface, #fff); border: 0; border-radius: 60px; box-shadow: 0 0 0 16px var(--lime), 0 30px 60px rgba(0, 0, 0, 0.3); }
-.jl-top, .jl-bottom { font: 700 56px/1.45 var(--display); color: color-mix(in srgb, var(--paper, #eaf6df) 12%, var(--ink, #17301f)); }
+.jl-top, .jl-bottom { font: 700 56px/1.45 var(--display); color: var(--ink); }
 .jl-title { font: 800 110px/1.4 var(--display); color: var(--accent); margin: 20px 0; } /* Baloo runs tall: room between lines */
 .stamp { width: 260px; height: 260px; border: 10px solid #fff; background: var(--lemon); color: var(--ink); box-shadow: 0 16px 30px rgb(var(--ink-rgb, 23 48 31) / 0.3); }
 .stamp span { font: 800 44px/1.1 var(--display); letter-spacing: 0; }

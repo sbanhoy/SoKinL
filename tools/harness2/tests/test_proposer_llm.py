@@ -1,12 +1,15 @@
 """Test cho proposer LLM của Harness^2.
 
-Chỉ test parser thuần, bảng giá và nhánh thiếu key: không gọi mạng, không đọc
-file thật ngoài repo (đường dẫn key được trỏ sang chỗ không tồn tại).
+Chỉ test parser thuần, bảng giá, nhánh thiếu key và nhánh harvest: không gọi
+mạng, không đọc file thật ngoài repo (đường dẫn key được trỏ sang chỗ không tồn tại).
 """
 
 from __future__ import annotations
 
+import json
 import os
+import shutil
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -16,9 +19,35 @@ from tools.harness2.proposer_llm import (
     MODEL,
     LLMProposer,
     cost_of,
+    materialise,
     parse_choice,
     parse_edits,
+    parse_files,
 )
+
+
+class _FakeResponse:
+    """Giả lập response của `urlopen` cho một payload JSON."""
+
+    def __init__(self, payload: dict) -> None:
+        self._raw = json.dumps(payload).encode("utf-8")
+
+    def read(self) -> bytes:
+        return self._raw
+
+    def __enter__(self) -> "_FakeResponse":
+        return self
+
+    def __exit__(self, *exc: object) -> bool:
+        return False
+
+
+def _payload(content: str) -> dict:
+    """Payload OpenAI tối thiểu quanh nội dung reply."""
+    return {
+        "choices": [{"message": {"content": content}}],
+        "usage": {"prompt_tokens": 10, "completion_tokens": 20},
+    }
 
 
 class TestParseChoice(unittest.TestCase):
@@ -119,6 +148,105 @@ class TestCostOf(unittest.TestCase):
         self.assertEqual(cost_of({}, "m", {"inputTokens": 5}, peak=False), 0.0)
 
 
+class TestParseFiles(unittest.TestCase):
+    def test_two_blocks_keep_multiline_content(self):
+        text = (
+            "=== FILE: systemprompt.md ===\n"
+            "# Vai trò\n"
+            "```python\n"
+            "print('giữ nguyên')\n"
+            "```\n"
+            "=== END FILE ===\n"
+            "rác giữa hai khối\n"
+            "=== FILE: tool_descriptions/tool_guidance.md ===\n"
+            "dòng một\n"
+            "\n"
+            "dòng ba\n"
+            "=== END FILE ===\n"
+        )
+        self.assertEqual(
+            parse_files(text),
+            {
+                "systemprompt.md": (
+                    "# Vai trò\n```python\nprint('giữ nguyên')\n```"
+                ),
+                "tool_descriptions/tool_guidance.md": "dòng một\n\ndòng ba",
+            },
+        )
+
+    def test_markers_are_case_insensitive(self):
+        text = "=== file: a.md ===\nnội dung\n=== end file ==="
+        self.assertEqual(parse_files(text), {"a.md": "nội dung"})
+
+    def test_missing_end_marker_drops_block(self):
+        text = (
+            "=== FILE: thieu.md ===\n"
+            "nội dung không có mốc đóng\n"
+            "=== FILE: du.md ===\n"
+            "nội dung đủ\n"
+            "=== END FILE ===\n"
+        )
+        self.assertEqual(parse_files(text), {"du.md": "nội dung đủ"})
+
+    def test_empty_relpath_dropped(self):
+        text = "=== FILE:  ===\nnội dung\n=== END FILE ==="
+        self.assertEqual(parse_files(text), {})
+
+    def test_garbage_is_empty(self):
+        self.assertEqual(parse_files(""), {})
+        self.assertEqual(parse_files("không có khối file nào"), {})
+
+
+class TestMaterialise(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp(prefix="h2mat-"))
+        self.addCleanup(shutil.rmtree, self.root, True)
+        self.harness = self.root / "harness"
+        (self.harness / "tool_descriptions").mkdir(parents=True)
+        (self.harness / "systemprompt.md").write_text("bản cũ\n", encoding="utf-8")
+        (self.harness / "tool_descriptions/tool_guidance.md").write_text(
+            "hướng dẫn\n", encoding="utf-8"
+        )
+        (self.harness / "__pycache__").mkdir()
+        (self.harness / "__pycache__/x.pyc").write_bytes(b"\x00")
+
+    def test_copy_then_override_and_add(self):
+        dest = self.root / "ws"
+        files = {
+            "systemprompt.md": "bản mới",
+            "them/guardrails.md": "mới thêm",
+        }
+        result = materialise(self.harness, files, dest)
+
+        self.assertEqual(result, dest)
+        self.assertEqual(
+            sorted(p.relative_to(dest).as_posix() for p in dest.rglob("*") if p.is_file()),
+            ["systemprompt.md", "them/guardrails.md", "tool_descriptions/tool_guidance.md"],
+        )
+        self.assertEqual((dest / "systemprompt.md").read_text(encoding="utf-8"), "bản mới")
+        self.assertEqual((dest / "them/guardrails.md").read_text(encoding="utf-8"), "mới thêm")
+        self.assertEqual(
+            (dest / "tool_descriptions/tool_guidance.md").read_text(encoding="utf-8"),
+            "hướng dẫn\n",
+        )
+
+    def test_path_traversal_is_skipped(self):
+        dest = self.root / "ws"
+        materialise(
+            self.harness,
+            {"../x.md": "ra ngoài", "/etc/passwd": "tuyệt đối", "": "rỗng"},
+            dest,
+        )
+        self.assertFalse((self.root / "x.md").exists())
+        self.assertFalse((dest / "x.md").exists())
+        self.assertFalse((dest / "etc").exists())
+
+    def test_missing_harness_dir_still_writes_files(self):
+        dest = self.root / "ws2"
+        materialise(self.root / "khong-co", {"a.md": "nội dung"}, dest)
+        self.assertEqual((dest / "a.md").read_text(encoding="utf-8"), "nội dung")
+
+
 class TestLLMProposer(unittest.TestCase):
     def test_default_spec(self):
         proposer = LLMProposer()
@@ -143,6 +271,75 @@ class TestLLMProposer(unittest.TestCase):
         self.assertEqual(reply.attempts, 1)
         self.assertEqual(reply.channel, "commandcode")
         self.assertEqual(proposer._calls, [reply])
+
+
+class TestLLMProposerHarvest(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp(prefix="h2ctx-"))
+        self.addCleanup(shutil.rmtree, self.root, True)
+        self.harness = self.root / "harness"
+        self.harness.mkdir()
+        (self.harness / "systemprompt.md").write_text("bản cũ\n", encoding="utf-8")
+        (self.harness / "guardrails.md").write_text("giữ nguyên\n", encoding="utf-8")
+
+    def _call(self, content: str, *, harvest: str | None = "context/harness"):
+        proposer = LLMProposer()
+        response = _FakeResponse(_payload(content))
+        with mock.patch.dict(
+            os.environ, {"CMD_API_KEY": "test-key"}, clear=False
+        ), mock.patch.object(
+            proposer_llm, "CMD_ENV_FILE", self.root / "khong-co.env"
+        ), mock.patch.object(
+            proposer_llm.urllib.request, "urlopen", return_value=response
+        ) as urlopen:
+            reply = proposer.call(
+                "sửa harness", self.root, "harness.a1", harvest=harvest
+            )
+        return proposer, reply, urlopen
+
+    def test_workspace_comes_back_with_edits(self):
+        content = (
+            "=== FILE: systemprompt.md ===\n"
+            "# Bản mới\n"
+            "dòng hai\n"
+            "=== END FILE ===\n"
+            "=== FILE: them.md ===\n"
+            "file thêm\n"
+            "=== END FILE ===\n"
+        )
+        proposer, reply, urlopen = self._call(content)
+
+        self.assertIs(reply.ok, True)
+        self.assertIsNotNone(reply.workspace)
+        self.addCleanup(shutil.rmtree, reply.workspace, True)
+        self.assertTrue(reply.workspace.is_dir())
+        self.assertEqual(
+            (reply.workspace / "systemprompt.md").read_text(encoding="utf-8"),
+            "# Bản mới\ndòng hai",
+        )
+        self.assertEqual(
+            (reply.workspace / "them.md").read_text(encoding="utf-8"), "file thêm"
+        )
+        self.assertEqual(
+            (reply.workspace / "guardrails.md").read_text(encoding="utf-8"),
+            "giữ nguyên\n",
+        )
+        self.assertEqual(urlopen.call_count, 1)
+        self.assertEqual(proposer._calls, [reply])
+
+    def test_reply_without_file_block_fails_cleanly(self):
+        proposer, reply, _ = self._call("tôi đã sửa xong rồi nhé")
+
+        self.assertIs(reply.ok, False)
+        self.assertIn("FILE", reply.error)
+        self.assertIsNone(reply.workspace)
+        self.assertEqual(proposer._calls, [reply])
+
+    def test_select_branch_has_no_workspace(self):
+        proposer, reply, _ = self._call("```choice\nB\n```", harvest=None)
+
+        self.assertIs(reply.ok, True)
+        self.assertIsNone(reply.workspace)
 
 
 if __name__ == "__main__":

@@ -15,9 +15,12 @@ from __future__ import annotations
 import json
 import os
 import re
+import shutil
+import tempfile
 import time
 import urllib.error
 import urllib.request
+from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
@@ -32,10 +35,14 @@ __all__ = [
     "CHANNEL",
     "CMD_ENV_FILE",
     "ROUTING_FILE",
+    "FILE_HEADER",
+    "FILE_FOOTER",
     "LLMProposer",
     "cost_of",
     "parse_choice",
     "parse_edits",
+    "parse_files",
+    "materialise",
 ]
 
 #: Repo này (…/tools/harness2/proposer_llm.py -> …).
@@ -61,9 +68,90 @@ CONTEXT_MAX_CHARS = 60_000
 #: Trần số dòng liệt kê file trong context.
 CONTEXT_MAX_FILES = 100
 
+#: Mốc khối file trong reply propose: mở, đóng, và nhãn trong prompt.
+FILE_HEADER = "=== FILE: <relpath> ==="
+FILE_FOOTER = "=== END FILE ==="
+
 _CHOICE = re.compile(r"```choice\s*\n?\s*([A-Za-z0-9_-]+)\s*\n?\s*```", re.S)
 _EDITS = re.compile(r"<edits>(.*?)</edits>", re.S)
 _EDIT_LINE = re.compile(r"^(component|change)\s*:\s*(.*)$", re.I)
+_FILE_HEAD = re.compile(r"^===\s*FILE:\s*(.*?)\s*===\s*$", re.I)
+_FILE_END = re.compile(r"^===\s*END\s+FILE\s*===\s*$", re.I)
+
+
+def parse_files(text: str) -> dict[str, str]:
+    """Các khối `=== FILE: rel ===` … `=== END FILE ===` -> {rel: nội dung}.
+
+    Khối thiếu mốc đóng, relpath rỗng hoặc text không phải chuỗi đều bị bỏ. Không ném.
+    """
+    if not isinstance(text, str):
+        return {}
+    files: dict[str, str] = {}
+    rel: str | None = None
+    body: list[str] = []
+    for raw in text.splitlines():
+        match = _FILE_HEAD.match(raw.strip())
+        if match is not None:
+            name = match.group(1).strip()
+            rel = name or None
+            body = []
+            continue
+        if _FILE_END.match(raw.strip()):
+            if rel:
+                files[rel] = "\n".join(body)
+            rel = None
+            body = []
+            continue
+        if rel is not None:
+            body.append(raw)
+    return files
+
+
+def materialise(
+    harness_dir: Path, files: Mapping[str, str], dest: Path
+) -> Path:
+    """Copy `harness_dir` sang `dest` rồi ghi đè/thêm `files`; trả `dest`.
+
+    Bỏ `__pycache__`. Relpath tuyệt đối, rỗng hoặc chứa `..` bị bỏ qua để không ghi
+    ra ngoài `dest`. Lỗi đọc/ghi để `OSError` nổi lên cho `call` bắt.
+    """
+    dest = Path(dest)
+    dest.mkdir(parents=True, exist_ok=True)
+
+    src = Path(harness_dir)
+    if src.is_dir():
+        for path in sorted(p for p in src.rglob("*") if p.is_file()):
+            rel = path.relative_to(src)
+            if "__pycache__" in rel.parts:
+                continue
+            target = dest / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(path, target)
+
+    for name, content in files.items():
+        safe = _safe_rel(name)
+        if safe is None:
+            continue
+        target = dest / safe
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(content, encoding="utf-8")
+
+    return dest
+
+
+def _safe_rel(name: str) -> Path | None:
+    """Relpath an toàn trong `dest`; tuyệt đối/rỗng/có `..` thì None."""
+    if not isinstance(name, str):
+        return None
+    rel = name.strip().replace("\\", "/")
+    if not rel:
+        return None
+    path = Path(rel)
+    if path.is_absolute() or rel.startswith("/"):
+        return None
+    if any(part == ".." for part in path.parts):
+        return None
+    return path
 
 
 def parse_choice(text: str) -> str | None:
@@ -247,8 +335,10 @@ class LLMProposer(Proposer):
     ) -> Reply:
         """Một lần gọi chat completions và trả `Reply`.
 
-        `harvest` được nhận cho khớp chữ ký upstream nhưng bỏ qua: endpoint này
-        không có thư mục làm việc để copy ra.
+        `harvest` khác None là nhánh propose: reply phải chứa các khối
+        `=== FILE: rel ===`, adapter ghi chúng ra thư mục tạm và trả qua
+        `Reply.workspace` để upstream đọc lại. `harvest` None (select/experience)
+        giữ nguyên hành vi cũ, `workspace=None`.
         """
         started = time.time()
         key = _api_key()
@@ -258,7 +348,12 @@ class LLMProposer(Proposer):
         messages: list[dict[str, str]] = []
         if system:
             messages.append({"role": "system", "content": system})
-        messages.append({"role": "user", "content": _user_prompt(mission, context_dir)})
+        messages.append(
+            {
+                "role": "user",
+                "content": _user_prompt(mission, context_dir, harvest=harvest),
+            }
+        )
 
         body = json.dumps(
             {"model": MODEL, "messages": messages, "max_tokens": MAX_TOKENS}
@@ -293,6 +388,24 @@ class LLMProposer(Proposer):
         if not isinstance(content, str) or not content.strip():
             return self._fail(label, "reply rỗng", started, cost_usd=cost)
 
+        workspace: Path | None = None
+        if harvest is not None:
+            blocks = parse_files(content)
+            if not blocks:
+                return self._fail(
+                    label,
+                    "reply không có khối === FILE: ===",
+                    started,
+                    cost_usd=cost,
+                )
+            dest = Path(tempfile.mkdtemp(prefix="h2propose-"))
+            try:
+                workspace = materialise(_harness_dir(context_dir), blocks, dest)
+            except OSError as exc:
+                return self._fail(
+                    label, f"ghi workspace lỗi: {exc}", started, cost_usd=cost
+                )
+
         reply = Reply(
             label=label,
             text=content,
@@ -301,6 +414,7 @@ class LLMProposer(Proposer):
             wall_s=round(time.time() - started, 2),
             attempts=1,
             channel=CHANNEL,
+            workspace=workspace,
         )
         self._calls.append(reply)
         return reply
@@ -327,9 +441,79 @@ class LLMProposer(Proposer):
         return reply
 
 
-def _user_prompt(mission: str, context_dir: Path | str | None) -> str:
+def _user_prompt(
+    mission: str,
+    context_dir: Path | str | None,
+    *,
+    harvest: str | None = None,
+) -> str:
+    """Prompt user: mission + context, kèm chỉ dẫn khối FILE khi là nhánh propose."""
     context = _context_text(context_dir)
-    return f"{mission}\n\n{context}" if context else mission
+    text = f"{mission}\n\n{context}" if context else mission
+    if harvest is None:
+        return text
+    files_text = _harness_text(_harness_dir(context_dir))
+    prompt = text + "\n\n" + _FILES_INSTRUCTIONS
+    return prompt + ("\n\n" + files_text if files_text else "")
+
+
+def _harness_dir(context_dir: Path | str | None) -> Path:
+    """`<context_dir>/harness` nếu có thư mục con đó, ngược lại chính `context_dir`."""
+    if not context_dir:
+        return REPO_ROOT / "__khong_co_harness__"
+    root = Path(context_dir)
+    nested = root / "harness"
+    return nested if nested.is_dir() else root
+
+
+def _harness_text(harness_dir: Path, limit: int = CONTEXT_MAX_CHARS) -> str:
+    """Danh sách + nội dung mọi file trong thư mục harness, có trần ký tự."""
+    root = Path(harness_dir)
+    if not root.is_dir():
+        return ""
+    try:
+        files = sorted(
+            p
+            for p in root.rglob("*")
+            if p.is_file() and "__pycache__" not in p.parts
+        )
+    except OSError:
+        return ""
+    rels = [p.relative_to(root).as_posix() for p in files]
+    parts: list[str] = []
+    if rels:
+        parts.append("# HARNESS FILES\n" + "\n".join(rels[:CONTEXT_MAX_FILES]))
+    budget = limit
+    blocks: list[str] = []
+    for path, rel in zip(files, rels):
+        header = f"--- {rel} ---\n"
+        if len(header) >= budget:
+            break
+        try:
+            body = path.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        body = body[: budget - len(header)]
+        blocks.append(header + body)
+        budget -= len(header) + len(body)
+        if budget <= 0:
+            break
+    if blocks:
+        parts.append("# HARNESS CONTENTS\n" + "".join(blocks))
+    return "\n\n".join(parts)
+
+
+_FILES_INSTRUCTIONS = (
+    "# CÁCH TRẢ LỜI (bắt buộc)\n"
+    "Trả về toàn bộ nội dung của từng file bạn sửa hoặc thêm, mỗi file đúng 3 phần:\n\n"
+    f"{FILE_HEADER}\n"
+    "(toàn bộ nội dung file, giữ nguyên xuống dòng)\n"
+    f"{FILE_FOOTER}\n\n"
+    "- `relpath` là đường dẫn tương đối so với thư mục harness (ví dụ "
+    "`systemprompt.md`, `tool_descriptions/tool_guidance.md`).\n"
+    "- Chỉ trả các file bạn đổi; file không nhắc tới sẽ được giữ nguyên.\n"
+    "- Không kèm lời giải thích nào khác ngoài các khối file."
+)
 
 
 def _snippet(raw: Any, limit: int = 300) -> str:

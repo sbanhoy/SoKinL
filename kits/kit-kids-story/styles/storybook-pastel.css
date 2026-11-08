@@ -29,7 +29,7 @@
 #stage-bg {
   background: var(--bg);
   background-image: 
-    radial-gradient(circle at 50% 15%, color-mix(in srgb, var(--paper, var(--paper, #FFFDF5)) 97%, black) 0%, rgb(var(--paper-rgb, 255 253 245) / 0) 60%),
+    radial-gradient(circle at 50% 15%, color-mix(in srgb, var(--paper, #FFFDF5) 97%, black) 0%, rgb(var(--paper-rgb, 255 253 245) / 0) 60%),
     radial-gradient(circle at 15% 85%, color-mix(in srgb, var(--ink, #2D3142) 8%, var(--paper, #FFFDF5)) 0%, rgb(var(--paper-rgb, 255 253 245) / 0) 50%),
     radial-gradient(circle at 85% 75%, color-mix(in srgb, var(--paper, #FFFDF5) 88%, var(--blue, #64B5F6)) 0%, rgb(var(--paper-rgb, 255 253 245) / 0) 45%);
 }

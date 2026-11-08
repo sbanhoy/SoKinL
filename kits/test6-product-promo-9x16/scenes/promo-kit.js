@@ -61,7 +61,8 @@
     // readable text colour on a background colour (#rrggbb): dark ink on light, white on dark
     onColor: (bg) => (lum(bg) > 0.3 ? "#101412" : "#ffffff"),
     // pastel-band card backgrounds in turn: brand field, cream, then the band colours
-    cardColors: () => ["--accent", "--cream", "--c2", "--c1", "--c3", "--c4"].map(cssVar),
+    // ô đầu là NỀN brand field: đọc vai trò paper để Style FrameJam đổi được (fallback vẫn là accent brand)
+    cardColors: () => ["--t6-paper", "--cream", "--c2", "--c1", "--c3", "--c4"].map(cssVar),
 
     rnd(seed) {
       let s = seed | 0;

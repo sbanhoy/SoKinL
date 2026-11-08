@@ -14,16 +14,25 @@ import {
   ALL_VERDICTS,
   NO_TEXT_VERDICT,
   VANISHED_VERDICT,
+  SURFACE_STUCK_VERDICT,
+  SURFACE_DARK_L,
+  SURFACE_MIN_SIDE,
+  isBlockLike,
   DEFAULT_STYLES,
   captionThreshold,
   captionWarnings,
   parseValidateJson,
+  parseColor,
+  relativeLuminance100,
+  isNearWhiteSurface,
+  surfaceStuckElements,
   classifyKit,
   vanishedElements,
   identityCounts,
   formatRow,
   summarize,
   writeReports,
+  writeSurfaceReport,
   lintLiteralPalette,
   declarationProps,
   ownsTextOrBackgroundPaint,
@@ -539,4 +548,151 @@ test("VANISHED nằm trong ALL_VERDICTS nhưng KHÔNG trong CONTRAST_VERDICTS (g
   assert.equal(ALL_VERDICTS.includes("VANISHED"), true);
   assert.equal(CONTRAST_VERDICTS.includes("VANISHED"), false);
   assert.equal(VANISHED_VERDICT, "VANISHED");
+});
+
+/* ------------------------------------------------ SURFACE-STUCK: khối nền gần trắng giữa Style tối */
+
+const stuckSurfaceCountFor = (probe) => surfaceStuckElements(probe).length;
+
+const darkSurfaceProbe = (blocks = [], extra = {}) => ({
+  ok: true,
+  bgRole: "--paper",
+  bgValue: "#0a0a0b",
+  bgL: 0.3,
+  paperValue: "#0a0a0b",
+  paperL: 0.3,
+  dark: true,
+  blocks,
+  ...extra,
+});
+
+test("SURFACE: parseColor + relativeLuminance100 đọc đúng rgb()/rgba()/hex/color(srgb)", () => {
+  assert.deepEqual(parseColor("rgb(255, 255, 255)"), { r: 255, g: 255, b: 255, a: 1 });
+  assert.deepEqual(parseColor("rgba(255, 255, 255, 0.08)"), { r: 255, g: 255, b: 255, a: 0.08 });
+  assert.deepEqual(parseColor("#fff"), { r: 255, g: 255, b: 255, a: 1 });
+  assert.deepEqual(parseColor("#0a0a0b"), { r: 10, g: 10, b: 11, a: 1 });
+  const srgb = parseColor("color(srgb 1 1 1)");
+  assert.ok(srgb && Math.round(srgb.r) === 255 && Math.round(srgb.b) === 255);
+  assert.equal(parseColor("transparent"), null);
+  assert.equal(parseColor(""), null);
+  assert.equal(Math.round(relativeLuminance100(parseColor("#ffffff"))), 100);
+  assert.equal(Math.round(relativeLuminance100(parseColor("#000000"))), 0);
+  assert.ok(relativeLuminance100(parseColor("#0a0a0b")) < SURFACE_DARK_L, "nền midnight-launch phải là nền tối");
+  assert.ok(relativeLuminance100(parseColor("#f2f2f3")) > SURFACE_DARK_L, "màu chữ sáng không được coi là nền tối");
+});
+
+test("SURFACE: card #fff cứng trong Style tối bị bắt, var(--surface) nền tối thì không", () => {
+  const probe = darkSurfaceProbe([
+    { selector: "div.card", bg: "rgb(255, 255, 255)", area: 40000, width: 200, height: 200, text: "Gói Pro" },
+    { selector: "div.surface", bg: "rgb(21, 21, 24)", area: 40000, width: 200, height: 200, text: "Gói Basic" },
+    { selector: "div.small", bg: "rgb(255, 255, 255)", area: 1200, width: 40, height: 30 },
+    { selector: "div.veil", bg: "rgba(255, 255, 255, 0.08)", area: 86400, width: 320, height: 270 },
+    { selector: "div.near", bg: "rgb(230, 230, 230)", area: 40000, width: 200, height: 200 },
+    { selector: "div.flash", bg: "rgb(255, 255, 255)", area: 2073600, width: 1080, height: 1920, opacity: 0 },
+  ]);
+  const stuck = surfaceStuckElements(probe);
+  assert.equal(stuck.length, 1);
+  assert.equal(stuck[0].selector, "div.card");
+  assert.equal(stuck[0].area, 40000);
+  assert.equal(stuck[0].text, "Gói Pro");
+  assert.equal(isNearWhiteSurface(parseColor("rgb(234, 234, 234)")), false, "dưới 235 không tính là gần trắng");
+  assert.equal(isNearWhiteSurface(parseColor("rgba(255,255,255,0.08)")), false, "lớp phủ trong suốt không phải nền trắng");
+});
+
+test("SURFACE: Style chưa tối (L >= 60) hoặc probe lỗi thì KHÔNG báo", () => {
+  const card = { selector: "div.card", bg: "rgb(255, 255, 255)", area: 40000, width: 200, height: 200 };
+  assert.equal(surfaceStuckElements(darkSurfaceProbe([card], { dark: false, bgL: 92 })).length, 0);
+  assert.equal(surfaceStuckElements({ ok: false, dark: false, blocks: [card], error: "không mở được Chrome" }).length, 0);
+  assert.equal(surfaceStuckElements(null).length, 0);
+});
+
+test("SURFACE: classifyKit ra SURFACE-STUCK (tính như lỗi), bật allowSurfaceStuck thì quay lại PASS", () => {
+  const baseline = { entries: [E("span.cw", "x")], contrastFailures: 0 };
+  const styled = { entries: [E("span.cw", "x")], contrastFailures: 0 };
+  const probe = darkSurfaceProbe([{ selector: "div.card", bg: "rgb(255, 255, 255)", area: 40000, width: 200, height: 200 }]);
+  const strict = classifyKit({ baseline, styled, surface: probe });
+  assert.equal(strict.verdict, "SURFACE-STUCK");
+  assert.equal(strict.counts.stuck, 1);
+  assert.match(strict.reason, /gần trắng tuyệt đối/);
+  assert.equal(strict.surface.stuckCount, 1);
+  const relaxed = classifyKit({ baseline, styled, surface: probe, allowSurfaceStuck: true });
+  assert.equal(relaxed.verdict, "PASS");
+  assert.deepEqual(relaxed.stuck, []);
+  // STYLE-BROKEN vẫn thắng SURFACE-STUCK khi vừa có vi phạm tương phản mới.
+  const styledBroken = { entries: [E("span.cw", "x", 1.4)], contrastFailures: 1 };
+  assert.equal(classifyKit({ baseline, styled: styledBroken, surface: probe }).verdict, "STYLE-BROKEN");
+});
+
+test("SURFACE: summarize đếm riêng, KHÔNG tính là PASS, giữ hợp đồng 5 khoá cũ khi không có ca", () => {
+  const entries = [
+    { kit: "a", styleId: "s", verdict: "PASS" },
+    { kit: "b", styleId: "s", verdict: "SURFACE-STUCK" },
+  ];
+  const full = summarize(entries, { extended: true });
+  assert.equal(full.stuck, 1);
+  assert.equal(full.pass, 1);
+  assert.equal(full.total, 2);
+  assert.deepEqual(summarize([{ verdict: "PASS" }]), { pass: 1, styleBroken: 0, alreadyBroken: 0, noData: 0, unmeasured: 0, total: 1 });
+  assert.equal(summarize(entries).stuck, 1);
+  assert.equal(ALL_VERDICTS.includes("SURFACE-STUCK"), true);
+  assert.equal(CONTRAST_VERDICTS.includes("SURFACE-STUCK"), false);
+  assert.equal(SURFACE_STUCK_VERDICT, "SURFACE-STUCK");
+});
+
+test("SURFACE: writeSurfaceReport ghi đủ 52 dòng kit + totals.stuck + elements", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ksc-surface-"));
+  const jsonPath = path.join(dir, "surface.json");
+  const entries = Array.from({ length: 52 }, (_, i) => ({
+    kit: `kit-${String(i).padStart(2, "0")}`,
+    styleId: "midnight-launch",
+    verdict: "PASS",
+    surface: { ok: true, dark: true, bgL: 0.3 },
+    stuck: [],
+  }));
+  entries[0].verdict = "SURFACE-STUCK";
+  entries[0].stuck = [{ selector: "div.card", bg: "rgb(255, 255, 255)", area: 40000, width: 200, height: 200, text: "Gói Pro" }];
+  entries[1].verdict = "SURFACE-STUCK";
+  entries[1].stuck = [
+    { selector: "div.panel", bg: "rgb(255, 255, 255)", area: 25000, width: 250, height: 100 },
+    { selector: "div.tile", bg: "rgb(250, 250, 250)", area: 9000, width: 90, height: 100 },
+  ];
+  const out = writeSurfaceReport(entries, { jsonPath, command: "test" });
+  const payload = JSON.parse(fs.readFileSync(jsonPath, "utf8"));
+  assert.equal(payload.kits.length, 52);
+  assert.equal(payload.styleId, "midnight-launch");
+  assert.equal(payload.totals.kits, 52);
+  assert.equal(payload.totals.stuck, 2, "totals.stuck là SỐ KIT có khối trắng");
+  assert.equal(payload.totals.elements, 3, "elements là tổng số khối trắng");
+  assert.equal(payload.kits[0].elements[0].selector, "div.card");
+  assert.equal(payload.kits[0].elements[0].bg, "rgb(255, 255, 255)");
+  assert.equal(payload.kits[0].elements[0].area, 40000);
+  assert.equal(payload.kits[2].stuck, 0);
+  assert.equal(out.totals.elements, 3);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("SURFACE: vạch lưới 1×2000px và thanh tiến trình 1080×6px KHÔNG bị bắt (không phải khối nền)", () => {
+  const probe = darkSurfaceProbe([
+    // ca thật kit-kinetic-type: 11 vạch lưới 1px × 2000px = đúng 2000px² (chạm ngưỡng diện tích)
+    { selector: "i.v", bg: "rgb(242, 242, 243)", area: 2000, width: 1, height: 2000, opacity: 0.16 },
+    // ca thật kit-whiteboard-draw: thanh tiến trình 1080×6px, fill là màu mực theo thiết kế
+    { selector: "div#wb-progress-fill", bg: "rgb(242, 242, 243)", area: 6480, width: 1080, height: 6 },
+  ]);
+  assert.equal(stuckSurfaceCountFor(probe), 0);
+  assert.equal(isBlockLike({ area: 2000, width: 1, height: 2000 }), false, "vạch 1px không phải khối");
+  assert.equal(isBlockLike({ area: 6480, width: 1080, height: 6 }), false, "thanh 6px không phải khối");
+  assert.equal(isBlockLike({ area: 40000, width: 200, height: 200 }), true, "khối 200×200 vẫn là khối");
+  assert.equal(isBlockLike({ area: 40000 }), false, "thiếu số đo hai chiều ⇒ không kết luận được hình dạng");
+});
+
+test("SURFACE: khối 200×200 trắng vẫn bị bắt sau khi siết cạnh nhỏ nhất 16px", () => {
+  const probe = darkSurfaceProbe([{ selector: "div.card", bg: "rgb(255, 255, 255)", area: 40000, width: 200, height: 200 }]);
+  const stuck = stuckSurfaceCountFor(probe);
+  assert.equal(stuck, 1);
+  assert.equal(surfaceStuckElements(probe)[0].width, 200);
+  assert.equal(surfaceStuckElements(probe)[0].height, 200);
+  assert.equal(SURFACE_MIN_SIDE, 16);
+  // 16×16 = 256px² vẫn dưới ngưỡng diện tích nên không bị bắt; 40×50 = 2000px² thì bắt.
+  assert.equal(stuckSurfaceCountFor(darkSurfaceProbe([{ selector: "div.dot", bg: "rgb(255,255,255)", area: 256, width: 16, height: 16 }])), 0);
+  assert.equal(stuckSurfaceCountFor(darkSurfaceProbe([{ selector: "div.chip", bg: "rgb(255,255,255)", area: 2000, width: 40, height: 50 }])), 1);
 });

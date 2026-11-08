@@ -53,18 +53,18 @@
 }
 [data-style="swiss-grid"] .rule {
   height: 3px;
-  background: var(--ink, var(--ink, #141414));
+  background: var(--ink, #141414);
   transform-origin: left center;
 }
 [data-style="swiss-grid"] .numeral {
-  color: var(--accent, var(--accent, #d81f26));
+  color: var(--accent, #d81f26);
   font-weight: 900;
   line-height: 0.85;
 }
 [data-style="swiss-grid"] .card {
   background: var(--surface, #ffffff);
   border-radius: 0;
-  border-left: 6px solid var(--ink, var(--ink, #141414));
+  border-left: 6px solid var(--ink, #141414);
 }
 [data-style="swiss-grid"] .spec-label {
   font-family: var(--mono, "IBM Plex Mono", monospace);

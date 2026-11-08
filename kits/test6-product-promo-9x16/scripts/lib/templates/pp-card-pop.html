@@ -36,9 +36,9 @@
           const idx = Number("__INDEX__");
           const p = PP.products()[idx] || {};
           // colour field of this card: the brand colour, then the pop colours in turn
-          const cols = [PP.cssVar("--accent"), PP.cssVar("--c2"), PP.cssVar("--c3"), PP.cssVar("--c1"), PP.cssVar("--c4")];
+          const cols = [PP.cssVar("--t6-accent"), PP.cssVar("--c2"), PP.cssVar("--c3"), PP.cssVar("--c1"), PP.cssVar("--c4")];
           const bg = cols[idx % cols.length];
-          const badgeBg = PP.lum(bg) > 0.45 ? PP.cssVar("--accent") : "#ffe14d";
+          const badgeBg = PP.lum(bg) > 0.45 ? PP.cssVar("--t6-accent") : "#ffe14d";
           root.style.setProperty("--p-bg", bg);
           root.style.setProperty("--p-ink", "#1d1030");
           root.style.setProperty("--p-blob", "rgba(255,255,255,.55)");

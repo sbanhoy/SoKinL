@@ -12,7 +12,7 @@
         #pp-finale .title { position: absolute; left: 80px; top: 400px; width: 820px; font-family: var(--f-title-font); font-size: 84px; line-height: 1.05; white-space: nowrap; color: var(--f-title); text-shadow: var(--f-title-shadow); }
         #pp-finale .title .pill { display: inline-block; padding: 10px 28px 14px; border-radius: 22px; background: var(--f-title-bg); }
         #pp-finale .title em { font-style: normal; color: var(--f-title-hi); }
-        #pp-finale[data-look="editorial-mono"] em { font-style: normal; font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 5px; text-underline-offset: 9px; }
+        #pp-finale[data-look="editorial-mono"] em { font-style: normal; font-weight: 700; text-decoration: underline; text-decoration-color: var(--t6-accent); text-decoration-thickness: 5px; text-underline-offset: 9px; }
         #pp-finale .cta { position: absolute; left: 80px; width: 820px; top: 470px; height: 1000px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 30px; }
         #pp-finale .cta .mark { max-width: 640px; max-height: 260px; object-fit: contain; }
         #pp-finale .cta .word { font-family: var(--f-mark-font); font-weight: var(--f-mark-weight); font-size: 150px; line-height: 1; letter-spacing: var(--f-mark-ls); text-transform: var(--f-mark-case); white-space: nowrap; color: var(--f-fg); text-shadow: var(--f-mark-shadow); }
@@ -43,23 +43,23 @@
           const shop = PP.shop();
           const slot = PP.slot("finale");
           const cta = slot.cta, dur = slot.duration;
-          const acc = PP.cssVar("--accent");
-          const bg0 = PP.cssVar("--bg");
+          const acc = PP.cssVar("--t6-accent");
+          const bg0 = PP.cssVar("--t6-paper");
           // per-look finishing tokens (colours, type, veil) read by the CSS above
           const THEMES = {
             "night-block": {
               bg: `radial-gradient(90% 55% at 50% 50%, color-mix(in srgb, ${acc} 38%, #0b0d0e), #0b0d0e)`, /* never a black frame while the wall pops in */
-              fg: "#ffffff", hi: PP.cssVar("--accent-hi"), title: "#ffffff", titleBg: "rgba(11,13,14,.82)", titleShadow: "0 4px 24px rgba(0,0,0,.7)",
+              fg: "#ffffff", hi: PP.cssVar("--t6-accent-hi"), title: "#ffffff", titleBg: "rgba(11,13,14,.82)", titleShadow: "0 4px 24px rgba(0,0,0,.7)",
               veil: "linear-gradient(180deg, rgba(11,13,14,.30), rgba(11,13,14,.72)), radial-gradient(70% 36% at 50% 50%, rgba(11,13,14,.78), transparent)",
               markWeight: 700, markLs: "0.01em", markCase: "uppercase", rule: acc, ruleH: "10px",
               lineStyle: "normal", lineWeight: 700, lineCase: "uppercase",
               urlBg: acc, urlFg: PP.onColor(acc), urlRadius: "10px", urlLs: "0.02em", urlCase: "none", blur: 3 },
             "soft-luxe": {
-              bg: bg0, fg: PP.cssVar("--fg"), hi: PP.cssVar("--accent-hi"), title: PP.cssVar("--fg"), titleBg: "rgba(244,239,232,.86)", titleShadow: "0 2px 18px rgba(244,239,232,.85)",
+              bg: bg0, fg: PP.cssVar("--t6-ink"), hi: PP.cssVar("--t6-accent-hi"), title: PP.cssVar("--t6-ink"), titleBg: "rgba(244,239,232,.86)", titleShadow: "0 2px 18px rgba(244,239,232,.85)",
               veil: "radial-gradient(75% 36% at 50% 52%, rgba(244,239,232,.95) 0%, rgba(244,239,232,.78) 60%, rgba(244,239,232,.12) 100%)",
               markWeight: 600, markLs: "0.02em", markCase: "none", rule: PP.cssVar("--gold"), ruleH: "2px",
               lineStyle: "italic", lineWeight: 500, lineCase: "none",
-              urlBg: "transparent", urlFg: PP.cssVar("--accent-hi"), urlRadius: "0", urlLs: "0.2em", urlCase: "uppercase", blur: 3 },
+              urlBg: "transparent", urlFg: PP.cssVar("--t6-accent-hi"), urlRadius: "0", urlLs: "0.2em", urlCase: "uppercase", blur: 3 },
             "editorial-mono": {
               bg: bg0, fg: "#111111", hi: "#111111", title: "#111111", titleBg: "rgba(245,244,240,.92)", titleShadow: "none",
               veil: "linear-gradient(180deg, rgba(245,244,240,.62), rgba(245,244,240,.9)), radial-gradient(70% 34% at 50% 52%, rgba(245,244,240,.95), rgba(245,244,240,0))",
@@ -73,9 +73,10 @@
               lineStyle: "normal", lineWeight: 800, lineCase: "none",
               urlBg: "#ffe14d", urlFg: "#1d1030", urlRadius: "999px", urlLs: "0", urlCase: "none", blur: 5 },
             "pastel-band": {
-              bg: bg0, fg: PP.cssVar("--fg"), hi: PP.cssVar("--accent-hi"), title: PP.cssVar("--fg"), titleBg: `color-mix(in srgb, ${acc} 88%, transparent)`, titleShadow: "none",
-              veil: `color-mix(in srgb, ${acc} 86%, transparent)`,
-              markWeight: 900, markLs: "-0.01em", markCase: "none", rule: PP.cssVar("--accent-hi"), ruleH: "0px",
+              // veil + titleBg là brand FIELD (nền), không phải accent: đọc --paper để Style đổi được.
+              bg: bg0, fg: PP.cssVar("--t6-ink"), hi: PP.cssVar("--t6-accent-hi"), title: PP.cssVar("--t6-ink"), titleBg: `color-mix(in srgb, ${bg0} 88%, transparent)`, titleShadow: "none",
+              veil: `color-mix(in srgb, ${bg0} 86%, transparent)`,
+              markWeight: 900, markLs: "-0.01em", markCase: "none", rule: PP.cssVar("--t6-accent-hi"), ruleH: "0px",
               lineStyle: "normal", lineWeight: 800, lineCase: "none",
               urlBg: "#ffffff", urlFg: "#101412", urlRadius: "999px", urlLs: "0", urlCase: "none", blur: 6 },
           };

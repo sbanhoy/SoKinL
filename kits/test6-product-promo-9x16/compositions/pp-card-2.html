@@ -18,13 +18,13 @@
         #pp-card-2 .stage { position: absolute; left: 0; top: 560px; width: 1080px; height: 640px; }
         #pp-card-2 .shadow { position: absolute; left: 190px; top: 560px; width: 700px; height: 60px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,0.5), transparent); }
         #pp-card-2 .hero { position: absolute; left: 90px; top: 0; width: 900px; height: 600px; object-fit: contain; }
-        #pp-card-2 .frame { position: absolute; left: 110px; top: 0; width: 860px; height: 620px; overflow: hidden; clip-path: polygon(7% 0, 100% 0, 93% 100%, 0 100%); background: var(--surface); }
+        #pp-card-2 .frame { position: absolute; left: 110px; top: 0; width: 860px; height: 620px; overflow: hidden; clip-path: polygon(7% 0, 100% 0, 93% 100%, 0 100%); background: var(--t6-surface); }
         #pp-card-2 .frame img { width: 100%; height: 100%; object-fit: cover; }
         #pp-card-2 .kicker { position: absolute; left: 80px; top: 1214px; width: 820px; font-family: var(--sans); font-weight: 800; font-size: 38px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--card-ink); white-space: nowrap; }
         #pp-card-2 .name { position: absolute; left: 80px; top: 1272px; width: 820px; font-family: var(--sans); font-weight: 900; font-size: 124px; line-height: 1.02; letter-spacing: -0.02em; text-transform: uppercase; overflow: hidden; padding-bottom: 8px; }
         #pp-card-2 .name span { display: block; white-space: nowrap; }
         #pp-card-2 .price { position: absolute; left: 80px; top: 1500px; padding: 12px 30px 14px; background: var(--card-accent); color: var(--card-on-accent); font-family: var(--sans); font-weight: 800; font-size: 62px; letter-spacing: 0.02em; white-space: nowrap; }
-        #pp-card-2 .blocks i { position: absolute; background: var(--accent); display: block; }
+        #pp-card-2 .blocks i { position: absolute; background: var(--t6-accent); display: block; }
       </style>
 
       <div id="pp-card-2" data-composition-id="pp-card-2" data-width="1080" data-height="1920">
@@ -51,16 +51,16 @@
           const night = look === "night-block";
 
           // card colours: night-block = black card, accent chips; pastel-band = card colour cycles, text picked for contrast
-          const cardBg = night ? PP.cssVar("--bg") : PP.cardColors()[idx % 6];
-          const cardFg = night ? PP.cssVar("--fg") : PP.onColor(cardBg);
-          const accent = night ? PP.cssVar("--accent") : (PP.lum(cardBg) > 0.3 ? PP.cssVar("--accent") : "#ffffff");
-          const cardInk = night ? PP.cssVar("--accent") : PP.onColor(cardBg);
+          const cardBg = night ? PP.cssVar("--t6-paper") : PP.cardColors()[idx % 6];
+          const cardFg = night ? PP.cssVar("--t6-ink") : PP.onColor(cardBg);
+          const accent = night ? PP.cssVar("--t6-accent") : (PP.lum(cardBg) > 0.3 ? PP.cssVar("--t6-accent") : "#ffffff");
+          const cardInk = night ? PP.cssVar("--t6-accent") : PP.onColor(cardBg);
           root.style.setProperty("--card-bg", cardBg);
           root.style.setProperty("--card-fg", cardFg);
           root.style.setProperty("--card-accent", accent);
           root.style.setProperty("--card-on-accent", PP.onColor(accent));
           root.style.setProperty("--card-ink", cardInk);
-          root.style.setProperty("--ghost", night ? "color-mix(in srgb, var(--accent) 24%, var(--bg))" : `color-mix(in srgb, ${cardFg} 9%, ${cardBg})`);
+          root.style.setProperty("--ghost", night ? "color-mix(in srgb, var(--t6-accent) 24%, var(--t6-paper))" : `color-mix(in srgb, ${cardFg} 9%, ${cardBg})`);
           root.style.setProperty("--disc", night ? "transparent" : `color-mix(in srgb, ${cardFg} 12%, ${cardBg})`);
 
           const word = String(p.ghost || p.name || "").toUpperCase();

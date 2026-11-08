@@ -157,7 +157,7 @@ html, body {
 .ne-seg {
   height: 100%;
   border-radius: 10px;
-  background: rgba(29, 35, 41, 0.16);
+  background: rgb(var(--ink-rgb, 29 35 41) / 0.16);
   flex: 1;
 }
 
@@ -212,7 +212,7 @@ html, body {
   top: 0;
   width: 1080px;
   height: 6px;
-  background: rgba(29, 35, 41, 0.08);
+  background: rgb(var(--ink-rgb, 29 35 41) / 0.08);
 }
 
 #ne-progress-fill { width: 0%; height: 100%; background: var(--ne-accent); }

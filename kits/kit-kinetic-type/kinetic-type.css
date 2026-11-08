@@ -66,6 +66,11 @@ html, body { margin: 0; background: var(--bg); }
 }
 
 #kt-grid { position: absolute; inset: -40px; z-index: 1; opacity: 0.16; }
+/* Lưới mảnh trang trí: đường 1px nên diện tích đúng 1×2000 = 2000px² (chạm ngưỡng "khối") và màu là
+   --ink. Cổng style-contrast có thể báo SURFACE-STUCK ở đây khi áp Style tối, nhưng đây là NGOẠI LỆ ĐO
+   ĐƯỢC, không phải card trắng: (1) bản thân #kt-grid có opacity 0.16 nên nét chỉ là vạch sáng rất nhẹ,
+   (2) kit này vốn đã nền tối/chữ sáng (neon-signal: --paper #000, --ink #fff) nên Style tối không đảo
+   vai trò gì. Đổi sang --surface/--paper sẽ làm lưới biến mất. Không sửa. */
 #kt-grid i { position: absolute; background: var(--ink); }
 #kt-grid i.v { width: 1px; height: 100%; }
 #kt-grid i.h { height: 1px; width: 100%; }

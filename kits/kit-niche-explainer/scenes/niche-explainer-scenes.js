@@ -376,8 +376,9 @@
     });
 
     if (B?.colors?.primary) {
-      document.documentElement.style.setProperty("--ne-accent", B.colors.primary);
-      ACCENT = B.colors.primary;
+      // Style FrameJam thắng nhưng vẫn giữ brand khi không áp Style: bind qua var(--accent, brand).
+      document.documentElement.style.setProperty("--ne-accent", `var(--accent, ${B.colors.primary})`);
+      ACCENT = getComputedStyle(document.documentElement).getPropertyValue("--ne-accent").trim() || B.colors.primary;
     }
     return tl;
   }

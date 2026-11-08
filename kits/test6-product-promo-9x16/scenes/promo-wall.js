@@ -39,7 +39,7 @@
         const pic = pool.length ? pool[(c * 2 + r * 3) % pool.length] : null;
         const h = pic && pic.kind === "photo" ? H : 330;
         const tile = document.createElement("div");
-        const bg = look === "night-block" ? "linear-gradient(160deg,var(--surface),color-mix(in srgb,var(--accent) 22%,var(--bg)))"
+        const bg = look === "night-block" ? "linear-gradient(160deg,var(--t6-surface),color-mix(in srgb,var(--t6-accent) 22%,var(--t6-paper)))"
           : look === "soft-luxe" ? "linear-gradient(160deg,#f1e9dc,#decdb4)" : tint[(c + r) % tint.length];
         const frame = look === "editorial-mono" ? "#e6e4de" : bg;
         tile.style.cssText = `position:absolute;left:0;top:${y}px;width:${W}px;height:${h}px;border-radius:${L.radius}px;overflow:hidden;background:${frame};box-shadow:${L.shadow};${L.border ? `border:${L.border};` : ""}`;

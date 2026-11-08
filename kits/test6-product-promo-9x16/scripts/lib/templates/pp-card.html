@@ -51,10 +51,10 @@
           const night = look === "night-block";
 
           // card colours: night-block = black card, accent chips; pastel-band = card colour cycles, text picked for contrast
-          const cardBg = night ? PP.cssVar("--bg") : PP.cardColors()[idx % 6];
-          const cardFg = night ? PP.cssVar("--fg") : PP.onColor(cardBg);
-          const accent = night ? PP.cssVar("--accent") : (PP.lum(cardBg) > 0.3 ? PP.cssVar("--accent") : "#ffffff");
-          const cardInk = night ? PP.cssVar("--accent") : PP.onColor(cardBg);
+          const cardBg = night ? PP.cssVar("--t6-paper") : PP.cardColors()[idx % 6];
+          const cardFg = night ? PP.cssVar("--t6-ink") : PP.onColor(cardBg);
+          const accent = night ? PP.cssVar("--t6-accent") : (PP.lum(cardBg) > 0.3 ? PP.cssVar("--t6-accent") : "#ffffff");
+          const cardInk = night ? PP.cssVar("--t6-accent") : PP.onColor(cardBg);
           root.style.setProperty("--card-bg", cardBg);
           root.style.setProperty("--card-fg", cardFg);
           root.style.setProperty("--card-accent", accent);

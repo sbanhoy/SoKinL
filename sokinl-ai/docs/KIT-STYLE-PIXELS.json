@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-08T01:57:05.464Z",
+  "generatedAt": "2026-11-08T02:43:08.952Z",
   "styleId": "midnight-launch",
-  "command": "node tools/kit-style-pixels.mjs --all --style midnight-launch",
+  "command": "node tools/kit-style-pixels.mjs --kit test6-product-promo-9x16 --style midnight-launch",
   "kits": [
     {
       "kit": "capcut-premiere-hay-ai-editor-cho-2",
@@ -1338,19 +1338,19 @@
     {
       "kit": "kit-mascot-3d",
       "styleId": "midnight-launch",
-      "verdict": "NO-EFFECT",
+      "verdict": "PASS",
       "beforeLums": [
         0.608,
         0.615,
         0.64
       ],
       "afterLums": [
-        0.602,
-        0.609,
-        0.616
+        0.105,
+        0.084,
+        0.084
       ],
-      "delta": -0.012,
-      "reason": "đổi quá ít: trước 0.621 → sau 0.609, delta -0.012, 0/3 mốc đổi ≥0.10 (-0.006 / -0.006 / -0.024)",
+      "delta": -0.53,
+      "reason": "Style tối đi đúng hướng: trước 0.621 → sau 0.091, delta -0.53, 3/3 mốc đổi ≥0.10 (-0.503 / -0.531 / -0.556)",
       "roles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -1555,10 +1555,10 @@
       "afterLums": [
         0.084,
         0.101,
-        0.102
+        0.104
       ],
-      "delta": -0.814,
-      "reason": "Style tối đi đúng hướng: trước 0.91 → sau 0.096, delta -0.814, 3/3 mốc đổi ≥0.10 (-0.827 / -0.813 / -0.802)",
+      "delta": -0.813,
+      "reason": "Style tối đi đúng hướng: trước 0.91 → sau 0.096, delta -0.813, 3/3 mốc đổi ≥0.10 (-0.827 / -0.813 / -0.8)",
       "roles": {
         "bgVar": null,
         "fgVar": null,
@@ -1908,19 +1908,19 @@
     {
       "kit": "kit-website-build-reel",
       "styleId": "midnight-launch",
-      "verdict": "NO-EFFECT",
+      "verdict": "PASS",
       "beforeLums": [
         0.879,
         0.511,
         0.471
       ],
       "afterLums": [
-        0.879,
-        0.511,
-        0.471
+        0.086,
+        0.144,
+        0.151
       ],
-      "delta": 0,
-      "reason": "đổi quá ít: trước 0.62 → sau 0.62, delta +0, 0/3 mốc đổi ≥0.10 (+0 / +0 / +0)",
+      "delta": -0.493,
+      "reason": "Style tối đi đúng hướng: trước 0.62 → sau 0.127, delta -0.493, 3/3 mốc đổi ≥0.10 (-0.793 / -0.367 / -0.32)",
       "roles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -1933,10 +1933,10 @@
         "swapped": false,
         "votes": {
           "bg": {
-            "paper": 2
+            "paper": 1
           },
           "fg": {
-            "ink": 4
+            "ink": 1
           }
         }
       },
@@ -2502,19 +2502,19 @@
     {
       "kit": "test6-product-promo-9x16",
       "styleId": "midnight-launch",
-      "verdict": "NO-EFFECT",
+      "verdict": "PASS",
       "beforeLums": [
         0.468,
         0.508,
         0.511
       ],
       "afterLums": [
-        0.468,
-        0.508,
-        0.511
+        0.175,
+        0.13,
+        0.136
       ],
-      "delta": 0,
-      "reason": "đổi quá ít: trước 0.496 → sau 0.496, delta +0, 0/3 mốc đổi ≥0.10 (+0 / +0 / +0)",
+      "delta": -0.349,
+      "reason": "Style tối đi đúng hướng: trước 0.496 → sau 0.147, delta -0.349, 3/3 mốc đổi ≥0.10 (-0.293 / -0.378 / -0.375)",
       "roles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -2527,10 +2527,10 @@
         "swapped": false,
         "votes": {
           "bg": {
-            "paper": 4
+            "paper": 1
           },
           "fg": {
-            "ink": 4
+            "ink": 1
           }
         }
       },
@@ -2775,9 +2775,9 @@
   "summary": {
     "total": 52,
     "byVerdict": {
-      "PASS": 46,
+      "PASS": 49,
       "PASS-SWAPPED": 0,
-      "NO-EFFECT": 6,
+      "NO-EFFECT": 3,
       "INVERTED": 0
     }
   }

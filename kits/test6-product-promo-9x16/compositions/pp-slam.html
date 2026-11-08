@@ -5,7 +5,7 @@
     <template>
       <style>
         /* Word slam: one huge word per beat (half beat for long lines), a new picture under every word, hard cuts. */
-        #pp-slam { position: absolute; inset: 0; overflow: hidden; background: var(--bg); }
+        #pp-slam { position: absolute; inset: 0; overflow: hidden; background: var(--t6-paper); }
         #pp-slam .w { position: absolute; inset: 0; visibility: hidden; overflow: hidden; }
         #pp-slam .w .word { position: absolute; left: 80px; width: 820px; text-align: center; white-space: nowrap; font-family: var(--display); font-weight: 700; text-transform: uppercase; line-height: 1; }
         #pp-slam .w .pic { position: absolute; left: 0; width: 1080px; object-fit: contain; }
@@ -33,7 +33,7 @@
           if (PP.look() === "soft-luxe" || PP.look() === "editorial-mono") {
             const mono = PP.look() === "editorial-mono";
             // a phrase that builds word by word over one slowly zooming photo behind an ivory veil
-            root.style.background = mono ? "#111" : PP.cssVar("--bg");
+            root.style.background = mono ? "#111" : PP.cssVar("--t6-paper");
             const photos = pool.filter((x) => x.kind === "photo");
             const bgPic = (photos[0] || pool[0]);
             if (bgPic) { const im = PP.img(root, bgPic.src, "bg"); im.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" + (mono ? "filter:grayscale(1) contrast(1.08);" : ""); tl.fromTo(im, { scale: 1.2 }, { scale: 1.0, duration: dur, ease: "power1.out" }, 0); }
@@ -46,7 +46,7 @@
             const els = words.map((text, i) => {
               const d = document.createElement("div");
               d.textContent = text;
-              d.style.cssText = `font-family:var(--display);font-weight:${i % 2 ? 500 : 700};font-style:${i % 2 ? "italic" : "normal"};font-size:${phraseBase}px;line-height:1.02;color:${mono ? "#f5f4f0" : i % 2 ? PP.cssVar("--accent-hi") : PP.cssVar("--fg")};white-space:nowrap;${mono ? "text-transform:" + (i % 2 ? "none" : "uppercase") + ";" : ""}`;
+              d.style.cssText = `font-family:var(--display);font-weight:${i % 2 ? 500 : 700};font-style:${i % 2 ? "italic" : "normal"};font-size:${phraseBase}px;line-height:1.02;color:${mono ? "#f5f4f0" : i % 2 ? PP.cssVar("--t6-accent-hi") : PP.cssVar("--t6-ink")};white-space:nowrap;${mono ? "text-transform:" + (i % 2 ? "none" : "uppercase") + ";" : ""}`;
               box.appendChild(d);
               PP.fit(d, { base: phraseBase, min: 60, maxWidth: 800, weight: mono ? 700 : 600, fontVar: "--display", texts: [mono && i % 2 === 0 ? text.toUpperCase() : text] });
               tl.fromTo(d, { opacity: 0, y: 40, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.9, ease: "power3.out" }, 0.1 + i * step);
@@ -63,7 +63,7 @@
             const word = document.createElement("div"); word.className = "word";
             let ink, bg;
             if (PP.look() === "pop-sticker") {
-              const cols = [PP.cssVar("--accent"), PP.cssVar("--c2"), PP.cssVar("--c3"), PP.cssVar("--c1"), PP.cssVar("--c4")];
+              const cols = [PP.cssVar("--t6-accent"), PP.cssVar("--c2"), PP.cssVar("--c3"), PP.cssVar("--c1"), PP.cssVar("--c4")];
               bg = cols[i % cols.length];
               ink = PP.onColor(bg) === "#ffffff" ? "#ffffff" : "#1d1030";
               w.style.background = bg;
@@ -78,8 +78,8 @@
               }
             } else if (night) {
               const light = i % 3 === 0;
-              bg = light ? PP.cssVar("--light-bg") : PP.cssVar("--bg");
-              ink = light ? PP.cssVar("--light-fg") : PP.cssVar("--accent");
+              bg = light ? PP.cssVar("--light-bg") : PP.cssVar("--t6-paper");
+              ink = light ? PP.cssVar("--light-fg") : PP.cssVar("--t6-accent");
               w.style.background = bg;
               word.style.top = "420px"; word.style.fontSize = "380px";
               if (pic) {

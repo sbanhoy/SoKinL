@@ -1,38 +1,38 @@
 /* website-build-reel.css — khung 16:9, 3 style đổi bằng #root[data-style] */
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); }
-body { font-family: "Be Vietnam Pro", "Helvetica Neue", Arial, sans-serif; color: var(--ink); }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--paper, #f5edd8); }
+body { font-family: "Be Vietnam Pro", "Helvetica Neue", Arial, sans-serif; color: var(--ink, #1d2740); }
 
 #root {
-  --paper: #f5edd8;
-  --paper-white: #fbf7ec;
-  --ink: #1d2740;
-  --ink-soft: #4b536a;
-  --accent: #b5372a;
+  --wb-paper: var(--paper, #f5edd8);
+  --wb-paper-white: var(--surface, #fbf7ec);
+  --wb-ink: var(--ink, #1d2740);
+  --wb-ink-soft: rgb(var(--ink-rgb, 75 83 106) / 1);
+  --wb-accent: var(--accent, #b5372a);
   --wire: #2f6bff;
   --hl: #f0cf5a;
   --radius: 14px;
   --band: #1d2740;
   --band-ink: #f5edd8;
-  color: var(--ink);
+  color: var(--wb-ink);
 }
 #root[data-style="night-grid"] {
-  --paper: #0b0f17;
-  --paper-white: #141b28;
-  --ink: #e8eefc;
-  --ink-soft: #9fb0cc;
-  --accent: #ff4d6d;
+  --wb-paper: var(--paper, #0b0f17);
+  --wb-paper-white: var(--surface, #141b28);
+  --wb-ink: var(--ink, #e8eefc);
+  --wb-ink-soft: rgb(var(--ink-rgb, 159 176 204) / 1);
+  --wb-accent: var(--accent, #ff4d6d);
   --wire: #46e0ff;
   --hl: #ffd166;
   --band: #05080e;
   --band-ink: #e8eefc;
 }
 #root[data-style="paper-build"] {
-  --paper: #f2eee6;
-  --paper-white: #ffffff;
-  --ink: #1b1b1f;
-  --ink-soft: color-mix(in srgb, var(--ink, #1b1b1f) 70%, var(--paper, #f2eee6));
-  --accent: #d9542b;
+  --wb-paper: var(--paper, #f2eee6);
+  --wb-paper-white: var(--surface, #ffffff);
+  --wb-ink: var(--ink, #1b1b1f);
+  --wb-ink-soft: rgb(var(--ink-rgb, 75 83 106) / 1);
+  --wb-accent: var(--accent, #d9542b);
   --wire: #1b1b1f;
   --hl: #e8c547;
   --radius: 0px;
@@ -42,8 +42,8 @@ body { font-family: "Be Vietnam Pro", "Helvetica Neue", Arial, sans-serif; color
 
 #stage {
   position: absolute; inset: 0; overflow: hidden;
-  background-color: var(--paper);
-  background-image: radial-gradient(color-mix(in srgb, var(--ink) 13%, transparent) 1.6px, transparent 1.8px);
+  background-color: var(--wb-paper);
+  background-image: radial-gradient(color-mix(in srgb, var(--wb-ink) 13%, transparent) 1.6px, transparent 1.8px);
   background-size: 34px 34px;
 }
 #root[data-style="night-grid"] #stage {
@@ -58,40 +58,40 @@ body { font-family: "Be Vietnam Pro", "Helvetica Neue", Arial, sans-serif; color
 #root[data-style="paper-build"] .disp { font-weight: 800; letter-spacing: -0.03em; }
 h2.disp { font-size: 92px; line-height: 1.05; }
 .name { font-size: 148px; line-height: 1.02; }
-.sub { font-weight: 600; font-size: 34px; color: var(--ink-soft); }
+.sub { font-weight: 600; font-size: 34px; color: var(--wb-ink-soft); }
 .headline { font-size: 58px; line-height: 1.24; width: 1080px; }
-.body { font-size: 30px; line-height: 1.55; width: 980px; color: var(--ink-soft); }
+.body { font-size: 30px; line-height: 1.55; width: 980px; color: var(--wb-ink-soft); }
 /* .btn là tấm nền sáng + mực đậm (plate), không phải nền mực chữ giấy: khi phần tử bị cắt
    một phần ở mép trên (trôi dưới #nav), pixel nền đo được là nền giấy của nav -> chữ giấy cũ
    trên nền giấy cho ratio 1.12. Cặp --paper-white/--ink đổi vai trò vẫn giữ tương phản cao ở cả
    3 look (wire-blue / night-grid / paper-build) vì luôn là cặp nền/chữ tương phản của look đó. */
-.btn { background: var(--paper-white, #fbf7ec); color: var(--ink, #1d2740); font-weight: 700; font-size: 32px; padding: 24px 50px; border-radius: 6px 14px 8px 12px; border: 3px solid var(--ink, #1d2740); box-shadow: 0 6px 0 color-mix(in srgb, var(--ink, #1d2740) 18%, transparent); }
-#root[data-style="paper-build"] .btn { border-radius: 0; border: 2px solid var(--ink); box-shadow: none; }
+.btn { background: var(--wb-paper-white, #fbf7ec); color: var(--wb-ink, #1d2740); font-weight: 700; font-size: 32px; padding: 24px 50px; border-radius: 6px 14px 8px 12px; border: 3px solid var(--wb-ink, #1d2740); box-shadow: 0 6px 0 color-mix(in srgb, var(--wb-ink, #1d2740) 18%, transparent); }
+#root[data-style="paper-build"] .btn { border-radius: 0; border: 2px solid var(--wb-ink); box-shadow: none; }
 
 .hl { background: linear-gradient(transparent 18%, var(--hl) 18%, var(--hl) 86%, transparent 86%) no-repeat; background-size: var(--hlw, 0%) 100%; border-radius: 8px; }
 
-.card { background: var(--paper-white); border: 3px solid color-mix(in srgb, var(--ink) 62%, transparent); border-radius: var(--radius); overflow: hidden; box-shadow: 0 10px 24px color-mix(in srgb, var(--ink) 14%, transparent); }
-.card .ph { height: 300px; background: linear-gradient(135deg, color-mix(in srgb, var(--wire) 72%, color-mix(in srgb, var(--paper, var(--paper, #f2eee6)) 7%, black)), color-mix(in srgb, var(--hl) 62%, color-mix(in srgb, var(--paper, var(--paper, #f2eee6)) 7%, black))); }
-.card .tag { font-weight: 700; font-size: 22px; color: var(--accent); margin: 22px 26px 6px; text-transform: uppercase; letter-spacing: 0.06em; }
+.card { background: var(--wb-paper-white); border: 3px solid color-mix(in srgb, var(--wb-ink) 62%, transparent); border-radius: var(--radius); overflow: hidden; box-shadow: 0 10px 24px color-mix(in srgb, var(--wb-ink) 14%, transparent); }
+.card .ph { height: 300px; background: linear-gradient(135deg, color-mix(in srgb, var(--wire) 72%, color-mix(in srgb, var(--wb-paper, #f2eee6) 7%, black)), color-mix(in srgb, var(--hl) 62%, color-mix(in srgb, var(--wb-paper, #f2eee6) 7%, black))); }
+.card .tag { font-weight: 700; font-size: 22px; color: var(--wb-accent); margin: 22px 26px 6px; text-transform: uppercase; letter-spacing: 0.06em; }
 .card .t { font-weight: 700; font-size: 36px; line-height: 1.2; margin: 0 26px; }
-.card .note { font-size: 23px; line-height: 1.4; color: var(--ink-soft); margin: 12px 26px 0; }
+.card .note { font-size: 23px; line-height: 1.4; color: var(--wb-ink-soft); margin: 12px 26px 0; }
 
-.stat .n { font-weight: 800; font-size: 104px; line-height: 1; color: var(--ink); }
-.stat .l { font-size: 27px; line-height: 1.35; color: var(--ink-soft); width: 330px; margin-top: 12px; }
+.stat .n { font-weight: 800; font-size: 104px; line-height: 1; color: var(--wb-ink); }
+.stat .l { font-size: 27px; line-height: 1.35; color: var(--wb-ink-soft); width: 330px; margin-top: 12px; }
 
-#nav { position: absolute; left: 0; top: 0; width: 1920px; height: 96px; background: color-mix(in srgb, var(--paper) 94%, transparent); border-bottom: 2px solid color-mix(in srgb, var(--ink) 12%, transparent); z-index: 5; }
+#nav { position: absolute; left: 0; top: 0; width: 1920px; height: 96px; background: color-mix(in srgb, var(--wb-paper) 94%, transparent); border-bottom: 2px solid color-mix(in srgb, var(--wb-ink) 12%, transparent); z-index: 5; }
 #nav .brand { position: absolute; left: 180px; top: 22px; font-size: 38px; }
 #nav .links { position: absolute; right: 180px; top: 26px; display: flex; gap: 44px; font-size: 27px; font-weight: 600; }
 
 /* lớp dựng: wireframe + nhãn kích thước + con trỏ (engine tạo) */
 .wire { position: absolute; border: 2px solid var(--wire); background: transparent; pointer-events: none; z-index: 3; }
-.wire i { position: absolute; width: 12px; height: 12px; background: var(--paper-white); border: 2px solid var(--wire); }
+.wire i { position: absolute; width: 12px; height: 12px; background: var(--wb-paper-white); border: 2px solid var(--wire); }
 .wire i:nth-child(1) { left: -7px; top: -7px; }
 .wire i:nth-child(2) { right: -7px; top: -7px; }
 .wire i:nth-child(3) { left: -7px; bottom: -7px; }
 .wire i:nth-child(4) { right: -7px; bottom: -7px; }
 .wire b { position: absolute; left: 50%; top: -42px; transform: translateX(-50%); background: var(--wire); color: #fff; font: 600 18px/1 "Be Vietnam Pro", sans-serif; padding: 8px 12px; border-radius: 6px; white-space: nowrap; }
-.cur { position: absolute; left: 0; top: 0; z-index: 20; filter: drop-shadow(0 4px 6px color-mix(in srgb, var(--ink) 25%, transparent)); }
+.cur { position: absolute; left: 0; top: 0; z-index: 20; filter: drop-shadow(0 4px 6px color-mix(in srgb, var(--wb-ink) 25%, transparent)); }
 .cur span { position: absolute; left: 30px; top: 30px; color: #fff; font: 600 22px/1 "Be Vietnam Pro", sans-serif; padding: 8px 14px; border-radius: 4px 14px 14px 14px; white-space: nowrap; }
 
 #fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 50; }

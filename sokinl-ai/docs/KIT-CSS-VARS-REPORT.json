@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-08T01:42:22.552Z",
+  "generatedAt": "2026-11-08T04:12:52.061Z",
   "root": "/Users/luongthanhvanlong/VScode/Content Creater/kits",
   "write": false,
   "totals": {
@@ -1216,7 +1216,6 @@
       "nested": 0,
       "maxDrift": 0,
       "channels": [
-        "accent",
         "ink",
         "paper"
       ]

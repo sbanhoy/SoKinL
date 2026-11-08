@@ -5,8 +5,8 @@
     <template>
       <style>
         /* Opening bar (ends on the music drop): colour sweeps in, the shop logo lands on the beat, tagline wipes in. */
-        #pp-open { position: absolute; inset: 0; overflow: hidden; background: var(--bg); color: var(--fg); }
-        #pp-open .line { position: absolute; left: 0; top: 960px; width: 1080px; height: 6px; background: var(--accent); transform-origin: 0 50%; }
+        #pp-open { position: absolute; inset: 0; overflow: hidden; background: var(--t6-paper); color: var(--t6-ink); }
+        #pp-open .line { position: absolute; left: 0; top: 960px; width: 1080px; height: 6px; background: var(--t6-accent); transform-origin: 0 50%; }
         #pp-open .bands { position: absolute; inset: -200px; display: none; transform: rotate(-24deg); }
         #pp-open .bands i { position: absolute; left: 0; width: 100%; height: 150px; }
         #pp-open .lockup { position: absolute; left: 80px; width: 820px; top: 700px; height: 520px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
@@ -20,8 +20,8 @@
         #pp-open[data-look="soft-luxe"] .tag span { letter-spacing: 0.34em; }
         #pp-open[data-look="pop-sticker"] .tag span { letter-spacing: 0.04em; }
         #pp-open[data-look="soft-luxe"] .line { background: var(--gold); height: 2px; top: 1010px; left: 270px; width: 540px; }
-        #pp-open[data-look="soft-luxe"] .name { text-transform: none; font-weight: 600; font-size: 170px; color: var(--fg); }
-        #pp-open[data-look="soft-luxe"] .tag { font-family: var(--sans); font-weight: 600; font-size: 28px; letter-spacing: 0.34em; color: var(--accent-hi); }
+        #pp-open[data-look="soft-luxe"] .name { text-transform: none; font-weight: 600; font-size: 170px; color: var(--t6-ink); }
+        #pp-open[data-look="soft-luxe"] .tag { font-family: var(--sans); font-weight: 600; font-size: 28px; letter-spacing: 0.34em; color: var(--t6-accent-hi); }
         #pp-open .dots i { position: absolute; display: block; border-radius: 50%; }
         #pp-open[data-look="pop-sticker"] .name { font-weight: 800; font-size: 170px; text-transform: none; color: #fff; text-shadow: 8px 8px 0 #1d1030; }
         #pp-open[data-look="pop-sticker"] .tag { font-family: var(--sans); font-weight: 800; font-size: 34px; letter-spacing: 0.04em; color: #1d1030; background: #ffe14d; padding: 12px 30px 16px; border-radius: 999px; transform: rotate(-3deg); }
@@ -56,7 +56,7 @@
           const q = (s) => root.querySelector(s);
           const shop = PP.shop();
           const look = PP.look();
-          const bg = PP.cssVar("--bg");
+          const bg = PP.cssVar("--t6-paper");
           const tl = gsap.timeline({ paused: true });
 
           // logo lockup: the logo image, else the shop name set as a heavy wordmark

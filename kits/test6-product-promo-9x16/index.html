@@ -9,11 +9,11 @@
       /* Two looks live here as tokens on #root[data-style]: night-block (default) and pastel-band. build-promo.mjs sets
          data-style and the shop's brand colour (--accent, inline) from data/product.json. */
       :root {
-        --bg: #0b0d0e;
-        --surface: #16181b;
-        --fg: #f4f2ec;
-        --accent: #e66624;
-        --accent-hi: #ff8a4c;
+        --t6-paper: var(--paper, #0b0d0e);
+        --t6-surface: var(--surface, #16181b);
+        --t6-ink: var(--ink, #f4f2ec);
+        --t6-accent: var(--accent, #e66624);
+        --t6-accent-hi: #ff8a4c;
         --mute: #8d9096;
         --on-accent: #14090a;
         --display: "Oswald", "Be Vietnam Pro", sans-serif;
@@ -24,25 +24,25 @@
         --cream: #efede6; --c1: #f6a1c4; --c2: #f9a24b; --c3: #a8d8f0; --c4: #b6df5b;
         --sig-color: #f4f2ec;
       }
-      #root { --accent-hi: color-mix(in srgb, var(--accent) 72%, #ffffff); }
+      #root { --t6-accent-hi: color-mix(in srgb, var(--t6-accent) 72%, #ffffff); }
       #root[data-style="pastel-band"] {
-        --bg: var(--accent);
-        --surface: color-mix(in srgb, var(--accent) 82%, #ffffff);
+        --t6-paper: var(--paper, #d99a2b);
+        --t6-surface: var(--surface, #e3b76c);
         /* nền look này là chính --accent (vàng đất #D99A2B): chữ phải là mực tối --on-accent.
            Chữ trắng trên vàng chỉ được 2.2-2.4 (dưới WCAG 3.0 cho chữ lớn). --accent-hi dùng hex
            tĩnh, không dùng color-mix cho token chữ: Chrome serialize thành color(srgb …) nên cổng
            đo tương phản bỏ qua màu đó và báo 0 lỗi giả. */
-        --fg: var(--on-accent, #101412);
-        --accent-hi: #4a2f00;
-        --mute: color-mix(in srgb, var(--fg) 70%, var(--accent));
+        --t6-ink: var(--ink, #101412);
+        --t6-accent-hi: var(--ink, #4a2f00);
+        --mute: color-mix(in srgb, var(--t6-ink) 70%, var(--t6-accent));
         --display: "Be Vietnam Pro", "Montserrat", sans-serif;
         --sig-color: var(--on-accent, #101412);
       }
       #root[data-style="soft-luxe"] {
-        --bg: #f4efe8;
-        --surface: #ece3d6;
-        --fg: #2b2420;
-        --accent-hi: #8c6a3a;
+        --t6-paper: var(--paper, #f4efe8);
+        --t6-surface: var(--surface, #ece3d6);
+        --t6-ink: var(--ink, #2b2420);
+        --t6-accent-hi: #8c6a3a;
         --mute: #8a7b6b;
         --display: "Cormorant Garamond", "Be Vietnam Pro", serif;
         --gold: #b08d57;
@@ -50,28 +50,27 @@
         --sig-color: #2b2420;
       }
       #root[data-style="pop-sticker"] {
-        --bg: var(--accent);
-        --surface: #ffffff;
-        --fg: #1d1030;
-        --accent-hi: #ffe14d;
+        --t6-paper: var(--paper, #d99a2b);
+        --t6-surface: var(--surface, #ffffff);
+        --t6-ink: var(--ink, #1d1030);
+        --t6-accent-hi: #ffe14d;
         --mute: #6b5b8a;
         --display: "Baloo 2", "Be Vietnam Pro", sans-serif;
-        --ink: #1d1030;
         --cream: #fff6e0; --c1: #ff9ec4; --c2: #ffd23f; --c3: #7fdcc7; --c4: #8ec5ff;
         --sig-color: var(--on-accent, #1d1030);
       }
       #root[data-style="editorial-mono"] {
-        --bg: #f5f4f0;
-        --surface: #e6e4de;
-        --fg: #111111;
-        --accent-hi: #111111;
+        --t6-paper: var(--paper, #f5f4f0);
+        --t6-surface: var(--surface, #e6e4de);
+        --t6-ink: var(--ink, #111111);
+        --t6-accent-hi: #111111;
         --mute: #77756f;
         --display: "Playfair Display", "Be Vietnam Pro", serif;
         --sig-color: #111111;
       }
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0d0e; }
-      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--fg);
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--t6-paper, #0b0d0e); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--t6-paper); color: var(--t6-ink);
         font-variant-numeric: lining-nums; }
       [data-composition-id="main"] > div[data-composition-src] { position: absolute; inset: 0; }
       #sig {
@@ -122,7 +121,7 @@
     <script src="scenes/promo-wall.js"></script>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="18.02" data-width="1080" data-height="1920" data-style="pastel-band" style="--accent: #D99A2B; --on-accent: #101412;">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="18.02" data-width="1080" data-height="1920" data-style="pastel-band" style="--t6-accent: var(--accent, #D99A2B); --on-accent: #101412;">
       <!--SLOTS:BEGIN-->
       <div id="el-open" data-composition-id="pp-open" data-composition-src="compositions/pp-open.html" data-start="0" data-duration="2.02" data-track-index="1" data-width="1080" data-height="1920"></div>
       <div id="el-card-1" data-composition-id="pp-card-1" data-composition-src="compositions/pp-card-1.html" data-start="2.02" data-duration="2" data-track-index="1" data-width="1080" data-height="1920"></div>

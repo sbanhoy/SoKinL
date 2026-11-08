@@ -29,6 +29,11 @@
 //                    ở lần Style => ĐO BỊ MÙ CẤP PHẦN TỬ, không được tính là đạt. Ca thật: kit farm,
 //                    `.cta`, 25 -> 24 phần tử (-4%) nên ngưỡng tụt 20% của UNMEASURED không bắt được,
 //                    trong khi tương phản thật của phần tử đó ~2.1. Cờ --allow-vanish tắt nhóm này.
+//   SURFACE-STUCK  — Style tối đã làm nền tối (biến giữ vai trò NỀN có L < 60) nhưng còn KHỐI
+//                    (diện tích >= 2000px², CẢ HAI chiều >= 16px) có computed background-color gần trắng tuyệt đối
+//                    (cả 3 kênh >= 235). Đây là nợ audit v12 mục c: card `#fff` cứng không đi qua
+//                    --surface nên vẫn trắng chói giữa nền tối. Tính vào exit code như STYLE-BROKEN;
+//                    cờ --allow-surface-stuck tắt nhóm này khi nghi báo động giả.
 //
 // Vì sao tách NO-TEXT khỏi NO-DATA: NO-DATA là "cổng mù, phải sửa cổng", NO-TEXT là "kit này không
 // có chữ DOM để đo, phải sửa kỳ vọng". Gộp hai thứ đó làm mẫu số đạt/không đạt sai: 5 kit video
@@ -41,6 +46,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { createRequire } from "node:module";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -59,10 +65,33 @@ const BRIDGE_PATH = path.join(WORKSPACE, "sokinl-ai", "app", "tools", "framejam-
 export const CONTRAST_VERDICTS = ["PASS", "STYLE-BROKEN", "ALREADY-BROKEN", "NO-DATA", "UNMEASURED"];
 export const NO_TEXT_VERDICT = "NO-TEXT";
 export const VANISHED_VERDICT = "VANISHED";
-export const ALL_VERDICTS = [...CONTRAST_VERDICTS, NO_TEXT_VERDICT, VANISHED_VERDICT];
+export const SURFACE_STUCK_VERDICT = "SURFACE-STUCK";
+export const ALL_VERDICTS = [...CONTRAST_VERDICTS, NO_TEXT_VERDICT, VANISHED_VERDICT, SURFACE_STUCK_VERDICT];
 export const DEFAULT_STYLES = { dark: "midnight-launch", light: "mono-changelog" };
 export const AA_NORMAL = 4.5;
 export const AA_LARGE = 3.0;
+
+// SURFACE-STUCK (audit v12 mục c): Style tối đã làm nền tối nhưng khối card/panel/tile vẫn giữ
+// background-color gần trắng tuyệt đối (literal #fff cứng, không đi qua --surface/--paper), nên
+// một khối trắng chói nằm giữa nền tối. Ngưỡng đo (không được nới khi chưa có ca thật):
+//   - SURFACE_WHITE_MIN = 235: cả 3 kênh R,G,B đều >= 235 (0–255) mới coi là "gần trắng tuyệt đối".
+//   - SURFACE_MIN_AREA = 2000 px²: chỉ xét KHỐI có diện tích đáng kể; chấm/nhãn nhỏ không tính.
+//   - SURFACE_DARK_L = 60: nền sau Style phải TỐI theo độ sáng tương đối L (thang 0–100, công thức
+//     WCAG: chuẩn hoá kênh 0–1, c = c<=0.04045 ? c/12.92 : ((c+0.055)/1.055)^2.4,
+//     L = (0.2126*R + 0.7152*G + 0.0722*B) * 100). L >= 60 thì Style không phải Style tối ⇒ không báo.
+export const SURFACE_WHITE_MIN = 235;
+export const SURFACE_MIN_AREA = 2000;
+export const SURFACE_DARK_L = 60;
+export const SURFACE_MIN_ALPHA = 0.5;
+// Khối phải THẬT SỰ NHÌN THẤY: flash/fade chuyển cảnh giữ `opacity: 0` lúc nghỉ nên nền trắng của
+// chúng không bao giờ hiện thành "card trắng chói". Bỏ phần tử có độ mờ hiệu dụng (tích opacity của
+// chính nó + tổ tiên) dưới ngưỡng này; đây là lọc HIỂN THỊ, không phải nới ngưỡng trắng/diện tích.
+export const SURFACE_MIN_VISIBLE_OPACITY = 0.05;
+// Khối phải có CẢ HAI CHIỀU đủ lớn: vạch lưới 1px×2000px hay thanh tiến trình 1080×6px đều vượt ngưỡng
+// DIỆN TÍCH 2000px² nhưng không phải "nền khối" (chúng là đường kẻ/thanh mảnh, nền trắng ở đó là màu
+// mực theo thiết kế). Vì vậy đo thêm cạnh nhỏ nhất: min(width, height) >= 16px.
+export const SURFACE_MIN_SIDE = 16;
+export const SURFACE_REPORT_JSON = path.join(WORKSPACE, "sokinl-ai", "docs", "KIT-SURFACE-STUCK.json");
 
 const SKIP_DIRS = new Set(["node_modules", "snapshots", "renders", "out", "review", "history", ".git", ".cache"]);
 
@@ -169,6 +198,293 @@ function worstOf(entries) {
   return worst;
 }
 
+/* ---------------------------------------------------------------- SURFACE-STUCK (nền khối cứng) */
+
+/**
+ * Đọc một chuỗi màu computed của Chrome thành `{ r, g, b, a }` (0–255 cho kênh).
+ * Nhận: `rgb()/rgba()` (dấu phẩy hoặc khoảng trắng + `/ alpha`), `color(srgb r g b / a)` (dạng Chrome
+ * serialize `color-mix()`), hex 3/6, `transparent`/rỗng. Không đọc được ⇒ null (nơi gọi bỏ qua phần tử,
+ * không tự coi là trắng).
+ */
+export function parseColor(value) {
+  const raw = String(value ?? "").trim();
+  if (!raw || /^transparent$/i.test(raw)) return null;
+  const hex = raw.match(/^#([0-9a-fA-F]{3,8})$/);
+  if (hex) {
+    const h = hex[1];
+    const expand = (s) => parseInt(s.length === 1 ? s + s : s, 16);
+    if (h.length === 3 || h.length === 4) {
+      return { r: expand(h[0]), g: expand(h[1]), b: expand(h[2]), a: h.length === 4 ? expand(h[3]) / 255 : 1 };
+    }
+    if (h.length === 6 || h.length === 8) {
+      return {
+        r: parseInt(h.slice(0, 2), 16),
+        g: parseInt(h.slice(2, 4), 16),
+        b: parseInt(h.slice(4, 6), 16),
+        a: h.length === 8 ? parseInt(h.slice(6, 8), 16) / 255 : 1,
+      };
+    }
+    return null;
+  }
+  const rgb = raw.match(/^rgba?\(([^)]+)\)$/i);
+  if (rgb) {
+    const parts = rgb[1].split(/[\s,/]+/).filter(Boolean).map(Number);
+    if (parts.length < 3 || !parts.slice(0, 3).every((v) => Number.isFinite(v))) return null;
+    const a = parts.length > 3 && Number.isFinite(parts[3]) ? parts[3] : 1;
+    return { r: parts[0], g: parts[1], b: parts[2], a };
+  }
+  const srgb = raw.match(/^color\(\s*srgb\s+([^)]+)\)$/i);
+  if (srgb) {
+    const parts = srgb[1].split(/[\s/]+/).filter(Boolean).map(Number);
+    if (parts.length < 3 || !parts.slice(0, 3).every((v) => Number.isFinite(v))) return null;
+    const a = parts.length > 3 && Number.isFinite(parts[3]) ? parts[3] : 1;
+    return { r: parts[0] * 255, g: parts[1] * 255, b: parts[2] * 255, a };
+  }
+  return null;
+}
+
+/**
+ * Độ sáng tương đối L theo công thức WCAG, thang 0–100 (để so ngưỡng SURFACE_DARK_L = 60).
+ * Ghi rõ công thức trong code vì spec yêu cầu: chuẩn hoá kênh về 0–1, gamma-expand
+ * c = c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ^ 2.4, rồi
+ * L = (0.2126*R + 0.7152*G + 0.0722*B) * 100.
+ */
+export function relativeLuminance100(color) {
+  const c = color || {};
+  const linear = (v) => {
+    const n = Math.max(0, Math.min(255, Number(v) || 0)) / 255;
+    return n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4;
+  };
+  return (0.2126 * linear(c.r) + 0.7152 * linear(c.g) + 0.0722 * linear(c.b)) * 100;
+}
+
+/** Khối có nền "gần trắng tuyệt đối": cả 3 kênh >= SURFACE_WHITE_MIN và không phải lớp phủ trong suốt. */
+export function isNearWhiteSurface(color) {
+  if (!color) return false;
+  const alpha = color.a === undefined ? 1 : Number(color.a);
+  if (!Number.isFinite(alpha) || alpha < SURFACE_MIN_ALPHA) return false;
+  return color.r >= SURFACE_WHITE_MIN && color.g >= SURFACE_WHITE_MIN && color.b >= SURFACE_WHITE_MIN;
+}
+
+/**
+ * Có phải "khối nền" đúng nghĩa? PHẢI đủ CẢ BA:
+ *  - diện tích >= SURFACE_MIN_AREA (2000px²),
+ *  - có số đo HAI CHIỀU (thiếu width/height ⇒ không kết luận được hình dạng ⇒ không phải khối),
+ *  - min(width, height) >= SURFACE_MIN_SIDE (16px): loại vạch 1×2000px và thanh 1080×6px.
+ */
+export function isBlockLike(block = {}) {
+  const area = Number(block.area);
+  const width = Number(block.width);
+  const height = Number(block.height);
+  if (!Number.isFinite(area) || area < SURFACE_MIN_AREA) return false;
+  if (!Number.isFinite(width) || !Number.isFinite(height)) return false;
+  return Math.min(width, height) >= SURFACE_MIN_SIDE;
+}
+
+/**
+ * Lọc danh sách khối đo được thành các ca SURFACE-STUCK.
+ * Điều kiện: (1) Style đã tối thật (probe.dark = biến giữ vai trò NỀN có L < SURFACE_DARK_L),
+ * (2) là KHỐI theo `isBlockLike` (diện tích + cả hai chiều), (3) computed background-color gần trắng.
+ * `--allow-surface-stuck` (allowSurfaceStuck) ⇒ trả rỗng, đúng hành vi trước khi có nhóm này.
+ * Probe lỗi (probe.ok = false) ⇒ trả rỗng và nơi gọi ghi lỗi vào `errors`, KHÔNG tự coi là đạt.
+ */
+export function surfaceStuckElements(probe = null, { allowSurfaceStuck = false } = {}) {
+  if (allowSurfaceStuck) return [];
+  if (!probe || !probe.ok || !probe.dark) return [];
+  const blocks = Array.isArray(probe.blocks) ? probe.blocks : [];
+  return blocks
+    .filter((b) => isBlockLike(b) && isNearWhiteSurface(parseColor(b.bg)))
+    // Lọc HIỂN THỊ: khối opacity 0 (flash/fade chuyển cảnh) không phải card trắng chói đang thấy.
+    .filter((b) => b.opacity === undefined || !(Number(b.opacity) < SURFACE_MIN_VISIBLE_OPACITY))
+    .map((b) => ({
+      selector: String(b.selector || ""),
+      bg: String(b.bg || ""),
+      area: Number(b.area) || 0,
+      width: Number(b.width),
+      height: Number(b.height),
+      ...(b.opacity !== undefined ? { opacity: Number(b.opacity) } : {}),
+      ...(b.text ? { text: String(b.text).slice(0, 80) } : {}),
+    }));
+}
+
+/* ---------------------------------------------------------------- puppeteer: đo khối sau khi áp Style */
+
+let _puppeteer = null;
+let _puppeteerResolved = false;
+
+/** Nạp `puppeteer-core` từ môi trường sẵn có (không cài dependency mới). */
+export function loadPuppeteer() {
+  if (_puppeteerResolved) return _puppeteer;
+  _puppeteerResolved = true;
+  const bases = [];
+  try {
+    bases.push(path.join(path.dirname(path.dirname(findHyperframes())), "")); // .../node_modules
+  } catch {}
+  bases.push(path.join(WORKSPACE, "hypit-lab", "probe"), WORKSPACE);
+  for (const base of bases) {
+    try {
+      const req = createRequire(base.endsWith(path.sep) ? base : base + path.sep);
+      _puppeteer = req("puppeteer-core");
+      return _puppeteer;
+    } catch {}
+  }
+  _puppeteer = null;
+  return null;
+}
+
+/** Chrome: env KSC_CHROME → Chrome hệ thống → Chromium → bản headless shell hyperframes đã cache. */
+export function findChrome() {
+  if (process.env.KSC_CHROME && fs.existsSync(process.env.KSC_CHROME)) return process.env.KSC_CHROME;
+  const fixed = ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/Applications/Chromium.app/Contents/MacOS/Chromium"];
+  for (const p of fixed) if (fs.existsSync(p)) return p;
+  const root = path.join(os.homedir(), ".cache", "hyperframes", "chrome");
+  const walk = (dir, depth) => {
+    if (depth > 4) return null;
+    let entries = [];
+    try {
+      entries = fs.readdirSync(dir, { withFileTypes: true });
+    } catch {
+      return null;
+    }
+    for (const e of entries) {
+      const full = path.join(dir, e.name);
+      if (e.isDirectory()) {
+        const found = walk(full, depth + 1);
+        if (found) return found;
+      } else if (e.name === "chrome-headless-shell" || e.name === "chrome" || e.name === "Chromium") {
+        return full;
+      }
+    }
+    return null;
+  };
+  return walk(root, 0);
+}
+
+let _browserPromise = null;
+
+async function surfaceBrowser() {
+  const puppeteer = loadPuppeteer();
+  if (!puppeteer) throw new Error("không nạp được puppeteer-core (cần môi trường hyperframes/hypit-lab/probe, không cài thêm dependency)");
+  const executablePath = findChrome();
+  if (!executablePath) throw new Error("không thấy Chrome để đo khối (đặt KSC_CHROME=<đường dẫn>)");
+  if (!_browserPromise) {
+    _browserPromise = puppeteer.launch({
+      executablePath,
+      headless: /headless-shell/.test(executablePath) ? "shell" : "new",
+      args: ["--no-sandbox", "--disable-dev-shm-usage", "--allow-file-access-from-files", "--hide-scrollbars"],
+    });
+  }
+  return _browserPromise;
+}
+
+/** Đóng browser dùng cho phép đo khối (main gọi ở cuối để tiến trình không treo). */
+export async function closeSurfaceBrowser() {
+  const p = _browserPromise;
+  _browserPromise = null;
+  if (!p) return;
+  try {
+    const browser = await p;
+    await browser.close();
+  } catch {}
+}
+
+/**
+ * Mở bản tạm ĐÃ ÁP STYLE bằng Chrome và đo `getComputedStyle(...).backgroundColor` của mọi KHỐI
+ * (diện tích >= SURFACE_MIN_AREA), kèm giá trị biến đang giữ vai trò NỀN để biết Style đã tối chưa.
+ * Chạy offline trên file:// — không cần HTTP. Trả `{ ok, dark, bgRole, bgValue, bgL, blocks, error }`;
+ * lỗi không ném ra ngoài: nơi gọi ghi vào `errors` và nhóm SURFACE-STUCK coi như chưa đo được.
+ */
+export async function probeSurfaces(projectDir, { styleRoles = null, settleMs = 800, timeoutMs = 20000 } = {}) {
+  const html = path.join(projectDir, "index.html");
+  if (!fs.existsSync(html)) return { ok: false, dark: false, blocks: [], error: `không thấy ${path.basename(html)} để đo khối` };
+  const browser = await surfaceBrowser();
+  const bgRole = styleRoles?.bgVar === "ink" ? "--ink" : styleRoles?.bgVar === "paper" ? "--paper" : "--paper";
+  const page = await browser.newPage();
+  try {
+    await page.setViewport({ width: 1080, height: 1920, deviceScaleFactor: 1 });
+    await page.goto(pathToFileURL(html).href, { waitUntil: "domcontentloaded", timeout: timeoutMs });
+    if (settleMs > 0) await new Promise((r) => setTimeout(r, settleMs));
+    const measured = await page.evaluate((bgVar) => {
+      const rootStyle = getComputedStyle(document.documentElement);
+      const selectorOf = (el) => {
+        const tag = el.tagName.toLowerCase();
+        if (el.id) return `${tag}#${el.id}`;
+        const classes = String(el.getAttribute("class") || "").trim().split(/\s+/).filter(Boolean).slice(0, 3);
+        return classes.length ? `${tag}.${classes.join(".")}` : tag;
+      };
+      // Độ mờ hiệu dụng = tích opacity của chính phần tử và mọi tổ tiên. Flash/fade chuyển cảnh giữ
+      // opacity 0 lúc nghỉ nên nền trắng của chúng không hiện ra: bỏ để không báo động giả.
+      const opacityCache = new Map();
+      const ownOpacity = (node) => {
+        let v = opacityCache.get(node);
+        if (v === undefined) {
+          const o = parseFloat(getComputedStyle(node).opacity);
+          v = Number.isFinite(o) ? o : 1;
+          opacityCache.set(node, v);
+        }
+        return v;
+      };
+      const effectiveOpacity = (el) => {
+        let value = 1;
+        let node = el;
+        while (node && node.nodeType === 1) {
+          value *= ownOpacity(node);
+          if (node === document.body) break;
+          node = node.parentElement;
+        }
+        return Number.isFinite(value) ? value : 1;
+      };
+      const blocks = [];
+      for (const el of document.querySelectorAll("body *")) {
+        const tag = el.tagName.toLowerCase();
+        if (tag === "script" || tag === "style" || tag === "link" || tag === "meta" || tag === "head") continue;
+        const cs = getComputedStyle(el);
+        if (cs.display === "none" || cs.visibility === "hidden") continue;
+        const rect = el.getBoundingClientRect();
+        const width = Math.round(rect.width);
+        const height = Math.round(rect.height);
+        const area = width * height;
+        if (!Number.isFinite(area) || area <= 0) continue;
+        const bg = cs.backgroundColor;
+        if (!bg || bg === "transparent" || /^rgba?\(\s*0\s*,\s*0\s*,\s*0\s*,\s*0\s*\)$/.test(bg)) continue;
+        blocks.push({
+          selector: selectorOf(el),
+          bg,
+          area,
+          width,
+          height,
+          opacity: Math.round(effectiveOpacity(el) * 1000) / 1000,
+          text: (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60),
+        });
+      }
+      return {
+        bgValue: rootStyle.getPropertyValue(bgVar).trim(),
+        paperValue: rootStyle.getPropertyValue("--paper").trim(),
+        inkValue: rootStyle.getPropertyValue("--ink").trim(),
+        bodyBg: getComputedStyle(document.body).backgroundColor,
+        blocks,
+      };
+    }, bgRole);
+    const bgColor = parseColor(measured.bgValue) || parseColor(measured.bodyBg);
+    const bgL = bgColor ? relativeLuminance100(bgColor) : null;
+    const paperColor = parseColor(measured.paperValue);
+    return {
+      ok: true,
+      bgRole,
+      bgValue: measured.bgValue,
+      bgL: bgL === null ? null : Math.round(bgL * 10) / 10,
+      paperValue: measured.paperValue,
+      paperL: paperColor ? Math.round(relativeLuminance100(paperColor) * 10) / 10 : null,
+      dark: bgL !== null && bgL < SURFACE_DARK_L,
+      blocks: measured.blocks,
+    };
+  } catch (err) {
+    return { ok: false, dark: false, blocks: [], error: String(err?.message || err) };
+  } finally {
+    await page.close().catch(() => {});
+  }
+}
+
 /**
  * Phân loại một kit. Thứ tự kiểm quan trọng: một kit vừa có lỗi sẵn vừa bị Style làm hỏng thì
  * báo STYLE-BROKEN (vì đó là việc của mạch này), preexisting vẫn được ghi lại để không giấu.
@@ -176,8 +492,18 @@ function worstOf(entries) {
  * noText: nơi gọi đã đo được (validate chạy OK) nhưng không có phần tử CHỮ nào ⇒ NO-TEXT.
  * Khác noData: noData là validate lỗi nên cổng mù. Không truyền cờ nào ⇒ giữ nguyên hành vi cũ.
  * allowVanish: tắt nhóm VANISHED (cờ --allow-vanish) ⇒ quay lại đúng hành vi trước khi có nhóm này.
+ * surface: kết quả `probeSurfaces()` (đo background-color của KHỐI + độ tối của nền sau Style).
+ * allowSurfaceStuck: tắt nhóm SURFACE-STUCK (cờ --allow-surface-stuck).
  */
-export function classifyKit({ baseline, styled, noData = false, noText = false, allowVanish = false } = {}) {
+export function classifyKit({
+  baseline,
+  styled,
+  noData = false,
+  noText = false,
+  allowVanish = false,
+  surface = null,
+  allowSurfaceStuck = false,
+} = {}) {
   const baseEntries = baseline?.entries ?? [];
   const styledEntries = styled?.entries ?? [];
   // counts là SỐ VI PHẠM (không phải số phần tử đo được): báo cáo cần "lỗi gốc / lỗi sau Style".
@@ -186,6 +512,11 @@ export function classifyKit({ baseline, styled, noData = false, noText = false, 
   const vanish = allowVanish ? { vanished: [], appeared: [] } : vanishedElements(baseEntries, styledEntries);
   const vanished = vanish.vanished;
   const appeared = vanish.appeared;
+  // SURFACE-STUCK: cũng tính TRƯỚC các nhánh return sớm để mọi verdict mang theo bằng chứng đo khối.
+  const stuck = surfaceStuckElements(surface, { allowSurfaceStuck });
+  const surfaceEvidence = surface ? { ...surface, blocks: undefined, stuckCount: stuck.length } : null;
+  counts.stuck = stuck.length;
+  const stuckPayload = { stuck, surface: surfaceEvidence };
 
   // NO-TEXT: kit không dựng chữ bằng DOM/CSS nên không có gì để đo. Tách khỏi NO-DATA (cổng mù),
   // và nơi tổng hợp sẽ trừ nhóm này khỏi mẫu số đạt/không đạt.
@@ -201,13 +532,14 @@ export function classifyKit({ baseline, styled, noData = false, noText = false, 
       vanished: [],
       appeared: [],
       counts,
+      ...stuckPayload,
     };
   }
 
   // NO-DATA chỉ khi nơi gọi nói rõ là không đo được. Rỗng không tự động là "sạch" cũng không tự
   // động là "hỏng": runKit là nơi biết điều đó và truyền noData.
   if (noData) {
-    return { verdict: "NO-DATA", worst: null, introduced: [], preexisting: [], styledViolations: [], captionWarnings: [], vanished: [], appeared: [], counts };
+    return { verdict: "NO-DATA", worst: null, introduced: [], preexisting: [], styledViolations: [], captionWarnings: [], vanished: [], appeared: [], counts, ...stuckPayload };
   }
 
   const violates = (e) => e.ratio < captionThreshold(e.selector, e.large);
@@ -222,6 +554,9 @@ export function classifyKit({ baseline, styled, noData = false, noText = false, 
 
   let verdict = "PASS";
   if (introduced.length) verdict = "STYLE-BROKEN";
+  // SURFACE-STUCK là lỗi DO STYLE (nền tối nhưng khối cứng vẫn trắng) nên đứng ngay sau
+  // STYLE-BROKEN và TRƯỚC ALREADY-BROKEN/UNMEASURED/VANISHED; nhãn cũ không bị đổi hành vi.
+  else if (stuck.length) verdict = SURFACE_STUCK_VERDICT;
   else if (preexisting.length) verdict = "ALREADY-BROKEN";
   // Tụt mạnh (>=20%) vẫn là UNMEASURED như cũ; VANISHED chỉ bắt phần tụt NHỎ mà ngưỡng 20% bỏ lọt.
   else if (measurementCollapsed) verdict = "UNMEASURED";
@@ -236,7 +571,9 @@ export function classifyKit({ baseline, styled, noData = false, noText = false, 
     reason:
       verdict === VANISHED_VERDICT
         ? `đo bị mù cấp phần tử: ${vanished.length}/${baseEntries.length} phần tử đo được ở lần gốc BIẾN MẤT sau khi áp Style (thường do color-mix() bị hyperframes bỏ qua)`
-        : undefined,
+        : verdict === SURFACE_STUCK_VERDICT
+          ? `nền sau Style đã tối (L ${surface?.bgL ?? "?"} < ${SURFACE_DARK_L}) nhưng ${stuck.length} khối vẫn có background-color gần trắng tuyệt đối (cả 3 kênh >= ${SURFACE_WHITE_MIN}, diện tích >= ${SURFACE_MIN_AREA}px² và cả hai chiều >= ${SURFACE_MIN_SIDE}px): khối không đi qua --surface/--paper`
+          : undefined,
     worst: worstOf(styledEntries) || worstOf(baseEntries),
     introduced,
     preexisting,
@@ -246,6 +583,7 @@ export function classifyKit({ baseline, styled, noData = false, noText = false, 
     appeared,
     measurementCollapsed,
     counts,
+    ...stuckPayload,
   };
 }
 
@@ -253,7 +591,8 @@ export function formatRow(entry) {
   const c = entry.counts || {};
   const worst = entry.worst ? `ratio ${Number(entry.worst.ratio).toFixed(2)} @ ${entry.worst.selector}` : "không có phần tử";
   const vanish = c.vanished ? ` · mất ${c.vanished}` : "";
-  return `${entry.verdict.padEnd(14)} ${String(entry.kit).padEnd(38)} ${String(entry.styleId).padEnd(18)} lỗi gốc ${String(c.baseline ?? 0).padStart(2)} · sau Style ${String(c.styled ?? 0).padStart(2)}${vanish} · ${worst}`;
+  const stuck = c.stuck ? ` · trắng ${c.stuck}` : "";
+  return `${entry.verdict.padEnd(14)} ${String(entry.kit).padEnd(38)} ${String(entry.styleId).padEnd(18)} lỗi gốc ${String(c.baseline ?? 0).padStart(2)} · sau Style ${String(c.styled ?? 0).padStart(2)}${vanish}${stuck} · ${worst}`;
 }
 
 /* ---------------------------------------------------------------- hạ tầng: kit, hyperframes, bridge */
@@ -355,6 +694,7 @@ export async function runKit(kitId, opts = {}) {
   let baseline = { entries: [], contrastFailures: 0 };
   let styled = { entries: [], contrastFailures: 0 };
   let styleRoles = null;
+  let surface = null;
   let noData = false;
   let baselineMeasured = false;
 
@@ -377,6 +717,13 @@ export async function runKit(kitId, opts = {}) {
         throw new Error("applyFramejamStyleToProject không sinh framejam-style.css");
       }
       styled = validateJson(tmp);
+      // Đo KHỐI ngay trên bản tạm đã áp Style: cần background-color computed + diện tích, thứ mà
+      // `hyperframes validate` không trả. Lỗi probe không được làm sập cổng: ghi vào errors, nhóm
+      // SURFACE-STUCK coi như chưa đo được (không tự coi là đạt).
+      if (!opts.skipSurfaceProbe) {
+        surface = await probeSurfaces(tmp, { styleRoles });
+        if (surface && surface.ok === false) errors.push(`lần đo khối (surface): ${surface.error || "không rõ lỗi"}`);
+      }
     } catch (err) {
       errors.push(`lần đo sau Style: ${err.message}`);
       if (baseline.entries.length === 0) noData = true;
@@ -391,6 +738,8 @@ export async function runKit(kitId, opts = {}) {
       noData: noData && !noText,
       noText,
       allowVanish: !!opts.allowVanish,
+      surface,
+      allowSurfaceStuck: !!opts.allowSurfaceStuck,
     });
 
     return {
@@ -406,6 +755,8 @@ export async function runKit(kitId, opts = {}) {
       vanished: classified.vanished,
       appeared: classified.appeared,
       captionWarnings: classified.captionWarnings,
+      stuck: classified.stuck,
+      surface: classified.surface,
       styleRoles,
       errors,
     };
@@ -868,18 +1219,22 @@ export function summarize(entries = [], { extended = false } = {}) {
   const out = { pass: 0, styleBroken: 0, alreadyBroken: 0, noData: 0, unmeasured: 0, total: entries.length };
   let noText = 0;
   let vanished = 0;
+  let stuck = 0;
   for (const e of entries) {
     if (e.verdict === "PASS") out.pass++;
     else if (e.verdict === "STYLE-BROKEN") out.styleBroken++;
     else if (e.verdict === "ALREADY-BROKEN") out.alreadyBroken++;
     else if (e.verdict === "UNMEASURED") out.unmeasured++;
     else if (e.verdict === VANISHED_VERDICT) vanished++;
+    else if (e.verdict === SURFACE_STUCK_VERDICT) stuck++;
     else if (e.verdict === NO_TEXT_VERDICT) noText++;
     else out.noData++;
   }
   // VANISHED đếm RIÊNG, không gộp vào PASS/UNMEASURED: đây là "đo mù cấp phần tử", không phải đạt.
   // Ở chế độ cũ chỉ thêm khoá khi có ca thật để giữ đúng hợp đồng 5 khoá cho caller/test cũ.
   if (vanished || extended) out.vanished = vanished;
+  // SURFACE-STUCK cũng đếm riêng (lỗi do Style, tính vào exit code) theo cùng quy ước khoá.
+  if (stuck || extended) out.stuck = stuck;
   if (!extended) return out;
   // NO-TEXT ra khỏi mẫu số: kit không có phần tử chữ thì không thể "đạt" hay "không đạt" tương phản.
   return { ...out, noText, sample: out.total - noText };
@@ -889,7 +1244,7 @@ function mdCell(v) {
   return String(v ?? "").replace(/\|/g, "\\|").replace(/\n/g, " ");
 }
 
-export function writeReports(entries, { jsonPath = REPORT_JSON, mdPath = REPORT_MD, command = "", includeLegacy = false, allowVanish = false } = {}) {
+export function writeReports(entries, { jsonPath = REPORT_JSON, mdPath = REPORT_MD, command = "", includeLegacy = false, allowVanish = false, allowSurfaceStuck = false } = {}) {
   const counted = summarize(entries, { extended: true });
   // Mẫu số đạt/không đạt: mặc định trừ nhóm NO-TEXT; --include-legacy thì tính cả nhóm đó (để nhìn nợ đo).
   const sample = includeLegacy ? counted.total : counted.sample;
@@ -898,9 +1253,10 @@ export function writeReports(entries, { jsonPath = REPORT_JSON, mdPath = REPORT_
     generatedAt: new Date().toISOString(),
     command,
     styles: DEFAULT_STYLES,
-    thresholds: { normal: AA_NORMAL, large: AA_LARGE },
+    thresholds: { normal: AA_NORMAL, large: AA_LARGE, surfaceWhiteMin: SURFACE_WHITE_MIN, surfaceMinArea: SURFACE_MIN_AREA, surfaceMinSide: SURFACE_MIN_SIDE, surfaceDarkL: SURFACE_DARK_L },
     includeLegacy,
     allowVanish,
+    allowSurfaceStuck,
     summary,
     kits: entries,
   };
@@ -913,6 +1269,7 @@ export function writeReports(entries, { jsonPath = REPORT_JSON, mdPath = REPORT_
   const unmeasured = entries.filter((e) => e.verdict === "UNMEASURED");
   const vanished = entries.filter((e) => e.verdict === VANISHED_VERDICT);
   const noText = entries.filter((e) => e.verdict === NO_TEXT_VERDICT);
+  const surfaceStuck = entries.filter((e) => e.verdict === SURFACE_STUCK_VERDICT);
   const lines = [];
 
   lines.push("# KIT-STYLE-CONTRAST: tương phản chữ/nền sau khi áp Style");
@@ -931,6 +1288,7 @@ export function writeReports(entries, { jsonPath = REPORT_JSON, mdPath = REPORT_
   lines.push(`| NO-DATA | ${summary.noData} | Không đo được phần tử tương phản nào — không tính là đạt |`);
   lines.push(`| UNMEASURED | ${summary.unmeasured} | Đo bị mù: số phần tử tụt sau Style — không tính là đạt |`);
   lines.push(`| VANISHED | ${summary.vanished || 0} | Đo mù cấp phần tử: có phần tử ở lần gốc biến mất sau Style — không tính là đạt |`);
+  lines.push(`| SURFACE-STUCK | ${summary.stuck || 0} | Nền sau Style đã tối nhưng khối (>=${SURFACE_MIN_AREA}px², hai chiều >=${SURFACE_MIN_SIDE}px) vẫn nền gần trắng (>=${SURFACE_WHITE_MIN}/255) — lỗi do Style, phải sửa |`);
   lines.push(`| NO-TEXT | ${summary.noText} | Không có phần tử CHỮ để đo (kit không dựng chữ bằng DOM/CSS) — tách khỏi mẫu số |`);
   lines.push(`| **Tổng** | **${summary.total}** | mẫu số đạt/không đạt: **${sample}** |`);
   lines.push("");
@@ -991,6 +1349,32 @@ export function writeReports(entries, { jsonPath = REPORT_JSON, mdPath = REPORT_
     lines.push("");
   }
 
+  if (surfaceStuck.length) {
+    lines.push("## 4b. Khối nền gần trắng giữa Style tối (SURFACE-STUCK)");
+    lines.push("");
+    lines.push("Đo bằng Chrome thật trên bản tạm đã áp Style: mọi phần tử khối có diện tích");
+    lines.push(`>= ${SURFACE_MIN_AREA}px² và CẢ HAI chiều >= ${SURFACE_MIN_SIDE}px (loại vạch/thanh mảnh), đọc \`getComputedStyle(el).backgroundColor\`. Chỉ báo khi biến giữ vai trò NỀN`);
+    lines.push(`sau Style có độ sáng L < ${SURFACE_DARK_L} (thang 0–100, công thức WCAG) mà khối vẫn gần trắng tuyệt đối`);
+    lines.push(`(cả 3 kênh >= ${SURFACE_WHITE_MIN}). Đây là card \`#fff\` cứng không đi qua \`--surface\`/\`--paper\`.`);
+    lines.push("Cờ `--allow-surface-stuck` tắt nhóm này khi nghi báo động giả.");
+    lines.push("");
+    lines.push("| Kit | Style | Nền sau Style (L) | Số khối | Selector | Màu nền khối | Diện tích |");
+    lines.push("|---|---|---|---|---|---|---|");
+    for (const e of surfaceStuck) {
+      const list = (e.stuck || []).slice(0, 8);
+      if (!list.length) {
+        lines.push(`| ${mdCell(e.kit)} | ${mdCell(e.styleId)} | ${e.surface?.bgL ?? "?"} | 0 | ? | ? | ? |`);
+        continue;
+      }
+      for (const v of list) {
+        lines.push(
+          `| ${mdCell(e.kit)} | ${mdCell(e.styleId)} | ${e.surface?.bgL ?? "?"} | ${e.stuck?.length ?? 0} | \`${mdCell(v.selector)}\` | \`${mdCell(v.bg)}\` | ${Number(v.area) || 0}px² |`
+        );
+      }
+    }
+    lines.push("");
+  }
+
   if (unmeasured.length) {
     lines.push("## 5. Kit đo bị mù sau khi áp Style (UNMEASURED)");
     lines.push("");
@@ -1031,6 +1415,7 @@ export function writeReports(entries, { jsonPath = REPORT_JSON, mdPath = REPORT_
   lines.push("- Kit phủ toàn khung bằng ảnh/video hoặc renderer không dựng DOM chữ sẽ ra `NO-TEXT` (không có phần tử chữ) hoặc `NO-DATA` (validate lỗi). Không được đọc là \"đã đạt\".");
   lines.push("- Màu chữ khai bằng `color-mix()`/`color()`/`lab()`/`oklch()`/`hwb()` bị Chrome serialize thành dạng hyperframes bỏ qua ⇒ phần tử đó KHÔNG được đo. `--lint` liệt kê các khai báo này ở nhóm BLIND-TEXT để không im lặng bỏ qua.");
   lines.push("- Nhóm VANISHED so `selector` + `text`. Vì `validate` tự chọn mốc thời gian, một phần tử CHỈ xuất hiện ngoài các mốc đó có thể bị báo \"biến mất\" oan. Cờ `--allow-vanish` để tắt khi nghi báo động giả; mặc định BẬT vì bỏ lọt ca đo mù nguy hiểm hơn.");
+  lines.push(`- Nhóm SURFACE-STUCK cần Chrome thật (puppeteer-core có sẵn trong môi trường hyperframes). Nếu không mở được Chrome, nhóm này KHÔNG đo được và ghi lỗi vào \`errors\`: không được đọc là \"đã đạt\". Phần tử ẩn bằng \`display:none\`/diện tích 0 ở thời điểm đo sẽ lọt (báo động giả thấp, bỏ sót cao hơn).`);
   lines.push("");
   lines.push("## 8. Lệnh tái lập");
   lines.push("");
@@ -1040,6 +1425,8 @@ export function writeReports(entries, { jsonPath = REPORT_JSON, mdPath = REPORT_
   lines.push("node tools/kit-style-contrast.mjs --lint");
   lines.push("node tools/kit-style-contrast.mjs --both-styles --include-legacy   # tính cả nhóm NO-TEXT vào mẫu số");
   lines.push("node tools/kit-style-contrast.mjs --both-styles --allow-vanish    # tắt nhóm VANISHED (đo mù cấp phần tử)");
+  lines.push("node tools/kit-style-contrast.mjs --surface-report --no-contrast-report  # chỉ quét + ghi KIT-SURFACE-STUCK.json");
+  lines.push("node tools/kit-style-contrast.mjs --only kit-hiring --allow-surface-stuck # tắt nhóm SURFACE-STUCK cho 1 kit");
   lines.push("```");
   lines.push("");
 
@@ -1049,10 +1436,54 @@ export function writeReports(entries, { jsonPath = REPORT_JSON, mdPath = REPORT_
 }
 
 /**
+ * Ghi báo cáo riêng cho nhóm SURFACE-STUCK: `sokinl-ai/docs/KIT-SURFACE-STUCK.json`.
+ * Hợp đồng: `{ generatedAt, styleId, command, totals:{kits, stuck, elements}, kits:[{kit, stuck, elements}] }`
+ * — LUÔN có đủ một dòng cho mỗi kit đã quét (kể cả kit sạch, `stuck: 0`) để `kits.length` đếm được,
+ * và `totals.stuck` là SỐ KIT có ít nhất 1 khối trắng (không phải số khối; số khối nằm ở `elements`).
+ */
+export function writeSurfaceReport(entries, { jsonPath = SURFACE_REPORT_JSON, styleId = DEFAULT_STYLES.dark, command = "" } = {}) {
+  const kits = entries.map((e) => {
+    const elements = (e.stuck || []).map((v) => ({
+      selector: v.selector,
+      bg: v.bg,
+      area: v.area,
+      ...(Number.isFinite(Number(v.width)) ? { width: Number(v.width) } : {}),
+      ...(Number.isFinite(Number(v.height)) ? { height: Number(v.height) } : {}),
+      ...(v.text ? { text: v.text } : {}),
+    }));
+    return {
+      kit: e.kit,
+      stuck: elements.length,
+      elements,
+      ...(e.surface?.ok === false ? { probeError: e.surface.error || "không đo được khối" } : {}),
+    };
+  });
+  const probed = entries.filter((e) => e.surface?.ok).length;
+  const payload = {
+    generatedAt: new Date().toISOString(),
+    styleId,
+    command,
+    thresholds: { whiteMin: SURFACE_WHITE_MIN, minArea: SURFACE_MIN_AREA, minSide: SURFACE_MIN_SIDE, darkL: SURFACE_DARK_L, minAlpha: SURFACE_MIN_ALPHA, minVisibleOpacity: SURFACE_MIN_VISIBLE_OPACITY },
+    totals: {
+      kits: kits.length,
+      stuck: kits.filter((k) => k.stuck > 0).length,
+      elements: kits.reduce((sum, k) => sum + k.stuck, 0),
+      probed,
+      probeErrors: kits.length - probed,
+    },
+    kits,
+  };
+  fs.mkdirSync(path.dirname(jsonPath), { recursive: true });
+  fs.writeFileSync(jsonPath, JSON.stringify(payload, null, 2) + "\n");
+  return { jsonPath, totals: payload.totals };
+}
+
+
+/**
  * Chỉ cập nhật các dòng vừa đo vào báo cáo đã có, không cần quét lại 52 kit.
  * Dùng khi vừa sửa 1-2 kit: `--only <kit> --both-styles --write`.
  */
-export function mergeReportRows(entries, { jsonPath = REPORT_JSON, mdPath = REPORT_MD, command = "", includeLegacy = false, allowVanish = false } = {}) {
+export function mergeReportRows(entries, { jsonPath = REPORT_JSON, mdPath = REPORT_MD, command = "", includeLegacy = false, allowVanish = false, allowSurfaceStuck = false } = {}) {
   const old = fs.existsSync(jsonPath) ? JSON.parse(fs.readFileSync(jsonPath, "utf8")) : { kits: [] };
   const byKey = new Map((old.kits || []).map((k) => [`${k.kit}|${k.styleId}`, k]));
   for (const e of entries) byKey.set(`${e.kit}|${e.styleId}`, e);
@@ -1063,6 +1494,7 @@ export function mergeReportRows(entries, { jsonPath = REPORT_JSON, mdPath = REPO
     command: command || old.command || "",
     includeLegacy: includeLegacy || !!old.includeLegacy,
     allowVanish: allowVanish || !!old.allowVanish,
+    allowSurfaceStuck: allowSurfaceStuck || !!old.allowSurfaceStuck,
   });
 }
 
@@ -1074,7 +1506,23 @@ export function readReport(jsonPath = REPORT_JSON) {
 /* ---------------------------------------------------------------- CLI */
 
 function parseArgs(argv) {
-  const out = { only: null, style: null, bothStyles: false, jobs: 3, lint: false, report: false, keep: false, write: false, includeLegacy: false, allowVanish: false, help: false };
+  const out = {
+    only: null,
+    style: null,
+    bothStyles: false,
+    jobs: 3,
+    lint: false,
+    report: false,
+    keep: false,
+    write: false,
+    includeLegacy: false,
+    allowVanish: false,
+    allowSurfaceStuck: false,
+    surfaceReport: false,
+    noContrastReport: false,
+    skipSurfaceProbe: false,
+    help: false,
+  };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--only") out.only = argv[++i];
@@ -1087,6 +1535,10 @@ function parseArgs(argv) {
     else if (a === "--write") out.write = true;
     else if (a === "--include-legacy") out.includeLegacy = true;
     else if (a === "--allow-vanish") out.allowVanish = true;
+    else if (a === "--allow-surface-stuck") out.allowSurfaceStuck = true;
+    else if (a === "--surface-report") out.surfaceReport = true;
+    else if (a === "--no-contrast-report") out.noContrastReport = true;
+    else if (a === "--skip-surface-probe") out.skipSurfaceProbe = true;
     else if (a === "--help" || a === "-h") out.help = true;
   }
   return out;
@@ -1123,6 +1575,10 @@ async function main() {
         "  --write             với --only: cập nhật đúng dòng vừa đo vào báo cáo đã có",
         "  --include-legacy    tính cả kit NO-TEXT (không có phần tử chữ đo được) vào mẫu số",
         "  --allow-vanish      TẮT nhóm VANISHED (đo mù cấp phần tử) — quay lại hành vi trước 08/11/2026",
+        "  --allow-surface-stuck  TẮT nhóm SURFACE-STUCK (khối nền gần trắng giữa Style tối)",
+        "  --surface-report    ghi báo cáo riêng sokinl-ai/docs/KIT-SURFACE-STUCK.json",
+        "  --no-contrast-report  KHÔNG ghi KIT-STYLE-CONTRAST.json/.md (chỉ dùng khi đã có báo cáo cũ)",
+        "  --skip-surface-probe  bỏ phép đo khối bằng Chrome (nhanh hơn, KHÔNG có nhóm SURFACE-STUCK)",
         "",
         "Nhãn NO-TEXT: kit không dựng chữ bằng DOM/CSS nên không có phần tử chữ để đo. Nhóm này ra",
         "khỏi mẫu số đạt/không đạt (không tính là đạt, cũng không phải kit tương phản kém);",
@@ -1136,6 +1592,12 @@ async function main() {
         "",
         "Nhóm BLIND-TEXT (chỉ để báo, KHÔNG đổi exit code): khai báo màu CHỮ dùng color-mix()/color()/",
         "lab()/oklch()/hwb() nên hyperframes bỏ qua ⇒ phần tử đó không được đo (đo mù im lặng).",
+        "",
+        "Nhãn SURFACE-STUCK (lỗi do Style, tính vào exit code như STYLE-BROKEN): sau khi áp Style tối,",
+        `${"biến giữ vai trò NỀN có L < "}${SURFACE_DARK_L} (thang 0–100, công thức WCAG) mà còn KHỐI (diện tích`,
+        `>= ${SURFACE_MIN_AREA}px², cả hai chiều >= ${SURFACE_MIN_SIDE}px) có computed background-color gần trắng tuyệt đối (cả 3 kênh >= ${SURFACE_WHITE_MIN}).`,
+        "Đây là nợ audit v12 mục c: card `#fff` cứng không đi qua --surface/--paper. Cờ",
+        "--allow-surface-stuck tắt nhóm này khi nghi báo động giả.",
         "",
         "Mặc định (không có --only) chạy toàn bộ 52 kit và GHI báo cáo.",
         "",
@@ -1151,6 +1613,7 @@ async function main() {
       process.stdout.write(formatRow(e) + "\n");
       if (e.verdict === NO_TEXT_VERDICT && e.reason) process.stdout.write(`   lý do: ${e.reason}\n`);
       for (const v of (e.vanished || []).slice(0, 8)) process.stdout.write(`   biến mất: ${v.selector} "${v.text}"\n`);
+      for (const v of (e.stuck || []).slice(0, 8)) process.stdout.write(`   khối trắng: ${v.selector} bg ${v.bg} ${v.area}px²\n`);
     }
     // Tổng kết đọc từ JSON có sẵn; entry cũ (sinh trước khi có NO-TEXT) vẫn đọc được.
     const summary = summarize(report.kits, { extended: true });
@@ -1168,7 +1631,7 @@ async function main() {
         process.stdout.write(`báo cáo cũ: ${legacyish.length} dòng NO-DATA có entriesBaseline = 0 nhiều khả năng là NO-TEXT — chạy lại quét để phân loại lại.\n`);
       }
     }
-    return report.summary.styleBroken > 0 || (report.summary.unmeasured || 0) > 0 || (report.summary.vanished || 0) > 0 ? 1 : 0;
+    return report.summary.styleBroken > 0 || (report.summary.unmeasured || 0) > 0 || (report.summary.vanished || 0) > 0 || (report.summary.stuck || 0) > 0 ? 1 : 0;
   }
 
   if (args.lint) {
@@ -1205,7 +1668,13 @@ async function main() {
 
   const entries = await mapLimit(tasks, args.jobs, async (t) => {
     try {
-      const r = await runKit(t.kit, { styleId: t.styleId, keepTmp: args.keep, allowVanish: args.allowVanish });
+      const r = await runKit(t.kit, {
+        styleId: t.styleId,
+        keepTmp: args.keep,
+        allowVanish: args.allowVanish,
+        allowSurfaceStuck: args.allowSurfaceStuck,
+        skipSurfaceProbe: args.skipSurfaceProbe,
+      });
       process.stderr.write(formatRow(r) + (r.errors.length ? `  [${r.errors.length} lỗi]` : "") + "\n");
       return r;
     } catch (err) {
@@ -1222,10 +1691,21 @@ async function main() {
       for (const w of e.captionWarnings) process.stdout.write(`   cảnh báo caption: ${w.selector} "${w.text}" ratio ${Number(w.ratio).toFixed(2)} (>=3.0, <4.5, chủ ý thiết kế)\n`);
       if (e.verdict === NO_TEXT_VERDICT && e.reason) process.stdout.write(`   lý do: ${e.reason}\n`);
       if (e.verdict === VANISHED_VERDICT && e.reason) process.stdout.write(`   lý do: ${e.reason}\n`);
+      if (e.verdict === SURFACE_STUCK_VERDICT && e.reason) process.stdout.write(`   lý do: ${e.reason}\n`);
+      for (const v of (e.stuck || []).slice(0, 12)) {
+        process.stdout.write(`   khối trắng: ${v.selector} bg ${v.bg} ${v.area}px²${v.text ? ` "${v.text}"` : ""}\n`);
+      }
       for (const v of (e.vanished || []).slice(0, 12)) {
         process.stdout.write(`   biến mất: ${v.selector} "${v.text}" (lần gốc đo được, lần Style không còn)\n`);
       }
       for (const err of e.errors) process.stdout.write(`   lỗi: ${err}\n`);
+    }
+    if (args.surfaceReport) {
+      const { jsonPath, totals } = writeSurfaceReport(entries, {
+        styleId: entries[0]?.styleId || DEFAULT_STYLES.dark,
+        command: `node tools/kit-style-contrast.mjs ${process.argv.slice(2).join(" ")}`.trim(),
+      });
+      process.stdout.write(`\nbáo cáo SURFACE-STUCK: ${path.relative(WORKSPACE, jsonPath)} · ${JSON.stringify(totals)}\n`);
     }
     if (args.write) {
       const { summary } = mergeReportRows(entries, {
@@ -1238,22 +1718,41 @@ async function main() {
     return entries.every((e) => e.verdict === "PASS") ? 0 : 1;
   }
 
+  if (args.surfaceReport) {
+    const { jsonPath, totals } = writeSurfaceReport(entries, {
+      styleId: styles[0],
+      command: `node tools/kit-style-contrast.mjs ${process.argv.slice(2).join(" ")}`.trim(),
+    });
+    process.stdout.write(`\nbáo cáo SURFACE-STUCK: ${path.relative(WORKSPACE, jsonPath)} · ${JSON.stringify(totals)}\n`);
+  }
+
+  if (args.noContrastReport) {
+    const summary = summarize(entries, { extended: true });
+    process.stdout.write(`\n${JSON.stringify(summary)}\n`);
+    return summary.styleBroken > 0 || summary.unmeasured > 0 || (summary.vanished || 0) > 0 || (summary.stuck || 0) > 0 ? 1 : 0;
+  }
+
   const { summary } = writeReports(entries, {
     command: `node tools/kit-style-contrast.mjs ${process.argv.slice(2).join(" ")}`.trim(),
     includeLegacy: args.includeLegacy,
     allowVanish: args.allowVanish,
+    allowSurfaceStuck: args.allowSurfaceStuck,
   });
   process.stdout.write(`\n${JSON.stringify(summary)}\n`);
   process.stdout.write(`báo cáo: ${path.relative(WORKSPACE, REPORT_JSON)} · ${path.relative(WORKSPACE, REPORT_MD)}\n`);
-  return summary.styleBroken > 0 || summary.unmeasured > 0 || (summary.vanished || 0) > 0 ? 1 : 0;
+  return summary.styleBroken > 0 || summary.unmeasured > 0 || (summary.vanished || 0) > 0 || (summary.stuck || 0) > 0 ? 1 : 0;
 }
 
 const invokedDirectly = process.argv[1] && path.resolve(process.argv[1]) === __filename;
 if (invokedDirectly) {
   main()
-    .then((code) => process.exit(code))
-    .catch((err) => {
+    .then(async (code) => {
+      await closeSurfaceBrowser();
+      process.exit(code);
+    })
+    .catch(async (err) => {
       process.stderr.write(`\nLỖI: ${err?.message || err}\n`);
+      await closeSurfaceBrowser();
       process.exit(2);
     });
 }

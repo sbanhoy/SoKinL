@@ -21,8 +21,13 @@
   --mono: "JetBrains Mono", monospace;
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--ink); }
-#root { position: relative; overflow: hidden; background: var(--ink); color: var(--ink); font-family: var(--body); }
+/* Nền TRANG (desk sau các panel) đọc vai trò --surface, không phải --ink: khi áp Style tối,
+   --ink bị đảo thành màu chữ sáng nên `background: var(--ink)` biến cả khung 1080×1920 thành
+   khối gần trắng giữa video tối (SURFACE-STUCK, audit v12 mục c). --surface suy từ biến đang giữ
+   vai trò NỀN nên đi đúng chiều sáng/tối của Style; khi KHÔNG áp Style thì --surface chưa tồn tại
+   và fallback #0d0a1a đúng bằng mực gốc của kit => hiển thị không đổi. */
+html, body { margin: 0; background: var(--surface, #0d0a1a); }
+#root { position: relative; overflow: hidden; background: var(--surface, #0d0a1a); color: var(--ink); font-family: var(--body); }
 .layer { position: absolute; inset: 0; }
 .rv { visibility: hidden; opacity: 0; }
 .draw { stroke-dasharray: 1; stroke-dashoffset: 1; }

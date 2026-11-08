@@ -124,9 +124,11 @@ Sau mạch này: **94 PASS / 0 STYLE-BROKEN / 0 ALREADY-BROKEN / 0 UNMEASURED / 
   `hyperframes validate` bỏ phần tử đó (`if (!fg) continue`). Số phần tử đo được tụt 25 → 24 (**4%**),
   dưới ngưỡng UNMEASURED 20%, nên cổng báo PASS trong khi tương phản thật ~2.1 (dưới 3.0).
   Sửa: `color: var(--surface-soft)` (token kit khai, Style không ghi đè) → entries 25/25, PASS thật.
-- **Ngưỡng 20% của UNMEASURED bỏ lọt ca tụt 1 phần tử.** Muốn bịt hẳn phải so **danh tính phần tử**
-  (selector + text) giữa lần gốc và lần Style, không so tổng số. Đây là việc còn nợ, đã ghi ở `--lint`
-  dưới dạng nhóm BLIND-TEXT để ít nhất biết kit nào có màu chữ không đo được.
+- **Ngưỡng 20% của UNMEASURED bỏ lọt ca tụt 1 phần tử — ĐÃ BỊT 08/11/2026.** Verdict mới `VANISHED`
+  so **danh tính phần tử** (`selector|text`, multiset) giữa lần gốc và lần Style: phần tử có ở lần gốc
+  mà mất sau Style là đo mù cấp phần tử, không tính là đạt. Cờ `--allow-vanish` tắt nhóm này.
+  Rủi ro báo oan: `validate` tự chọn mốc thời gian, phần tử chỉ hiện ngoài mốc đó có thể bị báo mất —
+  đọc selector trước khi kết luận. Quét 52 kit × 2 Style ngày 08/11: **0 VANISHED**.
 - **BLIND-TEXT: 11/52 kit, 17 khai báo** màu chữ dùng `color-mix()/color()/lab()/oklch()/hwb()`.
   Những khai báo đó **không được đo**. Quy ước: màu chữ chỉ viết `rgb(var(--<x>-rgb) / a)`, không `color-mix()`.
 - **`--lint` giờ là cổng dùng được:** 45/52 → **12/52**, chỉ còn khai báo `color`/`background` thật

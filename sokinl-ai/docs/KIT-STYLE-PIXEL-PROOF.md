@@ -1,7 +1,7 @@
 # KIT-STYLE-PIXEL-PROOF: Style FrameJam đổi màu thật, đo bằng pixel
 
-- Ngày chạy: 2026-11-07 · Style áp: `midnight-launch` (Style tối) · Máy: Mac mini, hyperframes cache sẵn
-- Dữ liệu gốc: [`KIT-STYLE-PIXELS.json`](KIT-STYLE-PIXELS.json) · Log: `/tmp/kits-pixels.log`
+- Ngày chạy: 2026-11-07 · **đo lại toàn bộ 2026-11-08 13:08 (750 giây, 52 kit, `--all --style midnight-launch`)** · Style áp: `midnight-launch` (Style tối) · Máy: Mac mini, hyperframes cache sẵn
+- Dữ liệu gốc: [`KIT-STYLE-PIXELS.json`](KIT-STYLE-PIXELS.json) (bản đo lại `2026-11-08T06:08:34Z`) · Log lần đo lại: `/tmp/qc-pixels.log`
 - Cách đo: chụp frame thật ở 3 mốc (3s, 20s, 85% thời lượng), gọi đúng `applyFramejamStyleToProject()` như Studio, chụp lại 3 mốc, đo độ sáng trung bình (mean luminance) bằng ImageMagick.
 - Luật kết luận: `delta = mean(sau) - mean(trước)`. Style tối thì `delta <= -0.20` và đa số mốc cùng giảm ≥ 0.10 → `PASS`; `delta >= +0.15` → `INVERTED`; còn lại → `NO-EFFECT`. Có thêm một nhánh `PASS` cho kit vốn đã tối sẵn ở cực của Style: pixel giữ nguyên phía cực đó, không lật, thì tính là đúng. Nhánh này áp cho 6 kit quy ước ngược ở mục 4.
 
@@ -9,43 +9,48 @@
 
 | Kết luận đo | Số kit | Nghĩa |
 |---|---|---|
-| PASS | 45 | Pixel đi đúng hướng, hoặc kit vốn đã tối sẵn và Style tối chạm đúng cực |
+| PASS | 49 | Pixel đi đúng hướng, hoặc kit vốn đã tối sẵn và Style tối chạm đúng cực |
 | PASS-SWAPPED | 0 | Không còn ca nào phải cứu ở bước hoán đổi của cổng pixel, vì bridge đã tự hoán đổi trước khi đo |
-| NO-EFFECT | 7 | Pixel gần như không đổi, xem mục 3 để biết lý do từng kit |
+| NO-EFFECT | 3 | Pixel gần như không đổi, xem mục 3 để biết lý do từng kit |
 | INVERTED | 0 | Không còn kit nào lật màu |
-| **Tổng** | **52** | 45 `SUPPORTED` + 7 `UNSUPPORTED` có lý do |
+| **Tổng** | **52** | 49 `SUPPORTED` + 3 `UNSUPPORTED` có lý do |
 
 Hai con số cần nói rõ để không hiểu sai. Con số **41** là số kit trong `TYPES` của Studio, còn thư mục `kits/` hiện có **52** kit có `index.html` hoặc `hyperframes.json`, nên cổng pixel quét đủ 52. Còn **`PASS-SWAPPED` = 0 không có nghĩa "không kit nào quy ước ngược"**: bridge `applyFramejamStyleToProject()` đã hoán đổi palette ngay khi áp, trước cả lúc cổng chụp frame "sau", nên 6 kit quy ước ngược được ghi `PASS` kèm `bridgeSwapped: true` trong JSON (`kit-english-listening`, `kit-hiring`, `kit-learning-path`, `kit-myth-busting`, `kit-product-launch`, `kit-travel-spot`).
 
 ## 2. Ảnh trước | sau
 
-`kit-myth-busting`: 0.112 → 0.104 (Δ -0.008). Trước khi sửa, kit này lật sang 0.918 khi áp Style tối. Nay nền vẫn tối, chữ trắng đọc được.
+`kit-myth-busting`: 0.113 → 0.104 (Δ -0.010). Trước khi sửa, kit này lật sang 0.918 khi áp Style tối. Nay nền vẫn tối, chữ trắng đọc được.
 
 ![myth-busting trước và sau](kit-style-before-after-kit-myth-busting.jpg)
 
-`kit-product-launch`: 0.096 → 0.106 (Δ +0.010). Cùng nhóm quy ước ngược, trước khi sửa cũng lật sang 0.90. Nay vẫn tối.
+`kit-product-launch`: 0.094 → 0.105 (Δ +0.010). Cùng nhóm quy ước ngược, trước khi sửa cũng lật sang 0.90. Nay vẫn tối.
 
 ![product-launch trước và sau](kit-style-before-after-kit-product-launch.jpg)
 
-`kit-woodcut-film`: 0.648 → 0.154 (Δ -0.387). Đây là ca đối chứng: trước khi sửa đã PASS, nay vẫn PASS, và vẫn đổi mạnh nhất trong ba ảnh ở đây.
+`kit-woodcut-film`: 0.544 → 0.096 (Δ -0.449). Đây là ca đối chứng: trước khi sửa đã PASS, nay vẫn PASS, và vẫn đổi mạnh nhất trong ba ảnh ở đây.
 
 ![woodcut-film trước và sau](kit-style-before-after-kit-woodcut-film.jpg)
 
-## 3. 7 kit NO-EFFECT, lý do từng kit
+## 3. 3 kit NO-EFFECT, lý do từng kit
 
-Δ nhỏ ở đây không cùng một nguyên nhân. Ba nhóm lý do, đã đối chiếu CSS/scene của từng kit:
+Δ nhỏ ở đây không cùng một nguyên nhân. Đã đối chiếu CSS/scene của từng kit. Số dưới đây là lần đo lại toàn bộ **2026-11-08 13:08**, khớp `KIT-STYLE-PIXELS.json`:
 
 | Kit | Độ sáng 3 mốc (trước → sau) | Δ | Lý do |
 |---|---|---|---|
-| `kit-website-build-reel` | 0.869/0.505/0.464 → y hệt | 0.000 | `palette-khai-o-container`: `website-build-reel.css` tự khai `--paper`/`--ink` 3 lần (`:root` + 2 khối theme theo cảnh). `framejam-style.css` chỉ override `:root` nên khối scene đè lại, ảnh trước và sau giống nhau từng byte (md5 trùng) |
-| `kit-news-reel` | 0.608/0.284/0.607 → y hệt | 0.000 | `renderer-khong-doc-palette`: `news-reel.css` không khai `--paper`/`--ink` (0 khai báo, chỉ 1 chỗ dùng `var(--paper)`). File style có được link nhưng không có biến gốc để đọc |
-| `test6-product-promo-9x16` | 0.468/0.540/0.544 → y hệt | 0.000 | `renderer-khong-doc-palette`: CSS của kit chỉ có `fonts.css`, 0 khai báo và 0 chỗ dùng `var(--paper)`/`var(--ink)`; màu nằm ở `theme.json` và renderer |
-| `chom-chom-vuon-quang-ngai-chi` | 0.752/0.398/0.393 → 0.320/0.426/0.421 | -0.125 | `scene-media-phu-toan-khung`: `<video id="clip">` + `farm.css` `object-fit: cover` phủ toàn khung, CSS chỉ đổi khung chữ. Mốc 1 đổi -0.432 là nội dung cảnh trôi, không phải palette |
-| `comic-hype-free-music-sfx-9x16` | 0.478/0.641/0.240 → 0.363/0.470/0.315 | -0.070 | `scene-media-phu-toan-khung`: `theme.css` khai `--paper`/`--ink` 1 lần nhưng nền phần lớn là lớp ảnh texture (`grain.png`, `distress.png`, `graffiti-tags.png`) và cảnh đổi nội dung, nên không tách được đóng góp của palette |
-| `nha-toi-ban-mat-ong-rung` | 0.245/0.859/0.509 → 0.205/0.393/0.488 | -0.176 | `scene-media-phu-toan-khung`: `<video id="clip">` + `farm.css` `object-fit: cover`. Mốc 2 đổi -0.466 là nội dung cảnh |
-| `kit-mascot-3d` | 0.608/0.615/0.640 → 0.602/0.609/0.635 | -0.006 | `scene-media-phu-toan-khung`: `storyboard.json` trỏ `assets/images/cinematic/*.jpg` phủ khung, màu do `theme.json` quyết; CSS chỉ còn khung chữ |
+| `kit-news-reel` | 0.606/0.282/0.605 → y hệt | 0.000 | `renderer-khong-doc-palette`: `news-reel.css` không khai `--paper`/`--ink` (0 khai báo, chỉ 1 chỗ dùng `var(--paper)`). File style có được link nhưng không có biến gốc để đọc |
+| `chom-chom-vuon-quang-ngai-chi` | 0.747/0.398/0.393 → 0.263/0.426/0.421 | -0.143 | `scene-media-phu-toan-khung`: `<video id="clip">` + `farm.css` `object-fit: cover` phủ toàn khung, CSS chỉ đổi khung chữ. Mốc 1 đổi -0.484 là nội dung cảnh trôi, không phải palette |
+| `comic-hype-free-music-sfx-9x16` | 0.478/0.640/0.240 → 0.353/0.458/0.313 | -0.078 | `scene-media-phu-toan-khung`: `theme.css` khai `--paper`/`--ink` 1 lần nhưng nền phần lớn là lớp ảnh texture (`grain.png`, `distress.png`, `graffiti-tags.png`) và cảnh đổi nội dung, nên không tách được đóng góp của palette |
 
-Trong JSON, 7 kit này mang `"classification": "UNSUPPORTED"` kèm `unsupportedReason` và `unsupportedNote`. `verdict` vẫn giữ nguyên số đo thô `NO-EFFECT` để không trộn kết luận với dữ liệu.
+**Bốn kit từng NO-EFFECT ngày 07/11 nay đã PASS** (ghi lại để đối chiếu, không còn là nợ):
+
+| Kit | Đo lại 08/11 | Lý do cũ ghi ngày 07/11 |
+|---|---|---|
+| `kit-website-build-reel` | 0.620 → 0.127 (Δ -0.493) | `palette-khai-o-container` |
+| `test6-product-promo-9x16` | 0.496 → 0.147 (Δ -0.349) | `renderer-khong-doc-palette` |
+| `nha-toi-ban-mat-ong-rung` | 0.526 → 0.258 (Δ -0.268) | `scene-media-phu-toan-khung` |
+| `kit-mascot-3d` | 0.621 → 0.091 (Δ -0.530) | `scene-media-phu-toan-khung` |
+
+`verdict` trong JSON vẫn là số đo thô `NO-EFFECT` cho 3 kit đầu, không trộn với kết luận. Hai khoá `classification`/`unsupportedReason` **không có** trong JSON sau lần chạy `--all` ngày 08/11 vì `mergeReport()` ghi đè (xem §8); bảng ở mục này là nguồn lâu bền để gắn lại.
 
 ## 4. Sáu kit quy ước ngược, số liệu hiện tại
 
@@ -114,6 +119,7 @@ node tools/kit-style-pixels.mjs --kit kit-woodcut-film --style midnight-launch -
 
 Cổng `tools/kit-style-contrast.mjs` quét 52 kit × 2 Style, đo bằng `hyperframes validate --json`.
 Sau mạch này: **94 PASS / 0 STYLE-BROKEN / 0 ALREADY-BROKEN / 0 UNMEASURED / 10 NO-TEXT** (mẫu số 94).
+Đo lại toàn bộ **2026-11-08 13:35** bằng `--both-styles --surface-report` (2 346 giây, 104 dòng): khớp nguyên 94 PASS / 0 lỗi / 10 NO-TEXT, thêm **0 VANISHED** và **0 SURFACE-STUCK** (`probed 104`, `probeErrors 0`).
 
 - **NO-TEXT khác NO-DATA.** 5 kit (con-noi-i-very-like, explainer-ai-music-license-9x16,
   gioi-thieu-toi-la-kien-truc, hay-giai-thich-du-an-doanh, moi-ve-5-mau-ao-he) không dựng chữ bằng
@@ -129,7 +135,7 @@ Sau mạch này: **94 PASS / 0 STYLE-BROKEN / 0 ALREADY-BROKEN / 0 UNMEASURED / 
   mà mất sau Style là đo mù cấp phần tử, không tính là đạt. Cờ `--allow-vanish` tắt nhóm này.
   Rủi ro báo oan: `validate` tự chọn mốc thời gian, phần tử chỉ hiện ngoài mốc đó có thể bị báo mất —
   đọc selector trước khi kết luận. Quét 52 kit × 2 Style ngày 08/11: **0 VANISHED**.
-- **BLIND-TEXT: 11/52 kit, 17 khai báo** màu chữ dùng `color-mix()/color()/lab()/oklch()/hwb()`.
+- **BLIND-TEXT: 6/52 kit, 6 khai báo** màu chữ dùng `color-mix()/color()/lab()/oklch()/hwb()` (đo bằng `--lint` ngày 08/11).
   Những khai báo đó **không được đo**. Quy ước: màu chữ chỉ viết `rgb(var(--<x>-rgb) / a)`, không `color-mix()`.
 - **`--lint` giờ là cổng dùng được:** 45/52 → **12/52**, chỉ còn khai báo `color`/`background` thật
   (bỏ box-shadow/mask/border/gradient pattern/token chết). Còn 12 kit là nợ token thật, không phải false positive.

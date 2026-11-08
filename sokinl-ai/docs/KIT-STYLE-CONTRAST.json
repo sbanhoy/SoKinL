@@ -1,16 +1,21 @@
 {
-  "generatedAt": "2026-11-08T01:42:15.902Z",
-  "command": "node tools/kit-style-contrast.mjs --only kit-mascot-3d --both-styles --write",
+  "generatedAt": "2026-11-08T06:35:53.346Z",
+  "command": "node tools/kit-style-contrast.mjs --both-styles --surface-report",
   "styles": {
     "dark": "midnight-launch",
     "light": "mono-changelog"
   },
   "thresholds": {
     "normal": 4.5,
-    "large": 3
+    "large": 3,
+    "surfaceWhiteMin": 235,
+    "surfaceMinArea": 2000,
+    "surfaceMinSide": 16,
+    "surfaceDarkL": 60
   },
   "includeLegacy": false,
   "allowVanish": false,
+  "allowSurfaceStuck": false,
   "summary": {
     "pass": 94,
     "styleBroken": 0,
@@ -19,6 +24,7 @@
     "unmeasured": 0,
     "total": 104,
     "vanished": 0,
+    "stuck": 0,
     "noText": 10,
     "sample": 94
   },
@@ -32,6 +38,7 @@
         "styled": 0,
         "entriesBaseline": 60,
         "entriesStyled": 60,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -50,120 +57,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": "paper",
-        "fgVar": "ink",
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {
-            "paper": 4
-          },
-          "fg": {
-            "ink": 17
-          }
-        }
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
       },
-      "errors": []
-    },
-    {
-      "kit": "capcut-premiere-hay-ai-editor-cho-2",
-      "styleId": "mono-changelog",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 60,
-        "entriesStyled": 60,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 6,
-        "selector": "span.cw",
-        "text": "hình",
-        "ratio": 4.32,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(117,118,118)",
-        "bg": "rgb(248,249,249)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [
-        {
-          "time": 6,
-          "selector": "span.cw",
-          "text": "hình",
-          "ratio": 4.32,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(117,118,118)",
-          "bg": "rgb(248,249,249)"
-        },
-        {
-          "time": 6,
-          "selector": "span.cw",
-          "text": "đọc",
-          "ratio": 4.34,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(118,118,118)",
-          "bg": "rgb(249,250,249)"
-        },
-        {
-          "time": 6,
-          "selector": "span.cw",
-          "text": "rồi",
-          "ratio": 4.35,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(117,118,118)",
-          "bg": "rgb(248,250,249)"
-        },
-        {
-          "time": 6,
-          "selector": "span.cw",
-          "text": "trả",
-          "ratio": 4.35,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(117,118,118)",
-          "bg": "rgb(248,250,249)"
-        },
-        {
-          "time": 6,
-          "selector": "span.cw",
-          "text": "lời.",
-          "ratio": 4.34,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(118,118,118)",
-          "bg": "rgb(249,250,249)"
-        },
-        {
-          "time": 42,
-          "selector": "span.cw",
-          "text": "từng",
-          "ratio": 4.32,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(118,118,118)",
-          "bg": "rgb(250,249,249)"
-        },
-        {
-          "time": 42,
-          "selector": "span.cw",
-          "text": "bước.",
-          "ratio": 4.33,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(118,117,117)",
-          "bg": "rgb(249,248,248)"
-        }
-      ],
       "styleRoles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -189,6 +93,7 @@
         "styled": 0,
         "entriesBaseline": 24,
         "entriesStyled": 24,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -207,50 +112,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": "paper",
-        "fgVar": "ink",
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {
-            "paper": 2
-          },
-          "fg": {
-            "ink": 11,
-            "paper": 2
-          }
-        }
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
       },
-      "errors": []
-    },
-    {
-      "kit": "chom-chom-long-khanh-45k-kg",
-      "styleId": "mono-changelog",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 24,
-        "entriesStyled": 24,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 5.1,
-        "selector": "div.jl-title",
-        "text": "Cùi dày giòn rụm",
-        "ratio": 4.4,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(192,57,43)",
-        "bg": "rgb(231,231,231)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
       "styleRoles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -277,6 +149,7 @@
         "styled": 0,
         "entriesBaseline": 3,
         "entriesStyled": 3,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -295,49 +168,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": "paper",
-        "fgVar": "ink",
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {
-            "paper": 2
-          },
-          "fg": {
-            "ink": 15
-          }
-        }
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
       },
-      "errors": []
-    },
-    {
-      "kit": "chom-chom-vuon-quang-ngai-chi",
-      "styleId": "mono-changelog",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 3,
-        "entriesStyled": 3,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 3.75,
-        "selector": "div.jl-title",
-        "text": "Chôm chôm vườn Quảng Ngãi",
-        "ratio": 4.4,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(192,57,43)",
-        "bg": "rgb(231,231,231)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
       "styleRoles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -363,6 +204,7 @@
         "styled": 0,
         "entriesBaseline": 53,
         "entriesStyled": 53,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -381,6 +223,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": "paper",
         "fgVar": null,
@@ -388,53 +241,8 @@
         "swapped": false,
         "votes": {
           "bg": {
-            "ink": 3,
-            "paper": 5
-          },
-          "fg": {
-            "ink": 5,
-            "paper": 5
-          }
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "comic-hype-free-music-sfx-9x16",
-      "styleId": "mono-changelog",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 53,
-        "entriesStyled": 53,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 29.018,
-        "selector": "div.stamp.ok",
-        "text": "KIỂM TRA!",
-        "ratio": 3.47,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(12,154,95)",
-        "bg": "rgb(250,250,250)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": "paper",
-        "fgVar": null,
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {
-            "ink": 3,
-            "paper": 5
+            "paper": 5,
+            "ink": 1
           },
           "fg": {
             "ink": 5,
@@ -453,7 +261,8 @@
         "baseline": 0,
         "styled": 0,
         "entriesBaseline": 0,
-        "entriesStyled": 0
+        "entriesStyled": 0,
+        "stuck": 0
       },
       "worst": null,
       "introduced": [],
@@ -462,6 +271,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": null,
         "fgVar": "ink",
@@ -477,23 +297,44 @@
       "errors": []
     },
     {
-      "kit": "con-noi-i-very-like",
-      "styleId": "mono-changelog",
-      "verdict": "NO-TEXT",
-      "reason": "không có phần tử chữ nào đo được (entriesBaseline = 0): kit không dựng chữ bằng DOM/CSS, không phải kit tương phản kém",
+      "kit": "con-toi-noi-i-m-agree",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
       "counts": {
         "baseline": 0,
         "styled": 0,
-        "entriesBaseline": 0,
-        "entriesStyled": 0
+        "entriesBaseline": 10,
+        "entriesStyled": 10,
+        "stuck": 0,
+        "vanished": 0
       },
-      "worst": null,
+      "worst": {
+        "time": 18.69,
+        "selector": "div.badge",
+        "text": "2/6",
+        "ratio": 5.46,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(255,91,58)",
+        "bg": "rgb(29,29,30)"
+      },
       "introduced": [],
       "preexisting": [],
       "styledViolations": [],
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": null,
         "fgVar": "ink",
@@ -517,6 +358,7 @@
         "styled": 0,
         "entriesBaseline": 5,
         "entriesStyled": 5,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -535,6 +377,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -546,131 +399,6 @@
           },
           "fg": {
             "ink": 5
-          }
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "con-toi-noi-i-m-agree-moi",
-      "styleId": "mono-changelog",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 5,
-        "entriesStyled": 5,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 6,
-        "selector": "#wordmark",
-        "text": "SoKinL AI",
-        "ratio": 13.66,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(110,230,182)",
-        "bg": "rgb(0,0,0)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": "paper",
-        "fgVar": "ink",
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {
-            "paper": 2
-          },
-          "fg": {
-            "ink": 5
-          }
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "con-toi-noi-i-m-agree",
-      "styleId": "midnight-launch",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 10,
-        "entriesStyled": 10,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 18.69,
-        "selector": "div.badge",
-        "text": "2/6",
-        "ratio": 5.46,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(255,91,58)",
-        "bg": "rgb(29,29,30)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": null,
-        "fgVar": "ink",
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {},
-          "fg": {
-            "ink": 1
-          }
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "con-toi-noi-i-m-agree",
-      "styleId": "mono-changelog",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 10,
-        "entriesStyled": 10,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 18.69,
-        "selector": "div.badge",
-        "text": "2/6",
-        "ratio": 4.4,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(192,57,43)",
-        "bg": "rgb(231,231,231)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": null,
-        "fgVar": "ink",
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {},
-          "fg": {
-            "ink": 1
           }
         }
       },
@@ -685,6 +413,7 @@
         "styled": 0,
         "entriesBaseline": 20,
         "entriesStyled": 20,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -703,80 +432,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": "paper",
-        "fgVar": "ink",
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {
-            "paper": 2
-          },
-          "fg": {
-            "ink": 10
-          }
-        }
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
       },
-      "errors": []
-    },
-    {
-      "kit": "dau-lac-nguyen-chat-duoc-khep",
-      "styleId": "mono-changelog",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 20,
-        "entriesStyled": 20,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 3.75,
-        "selector": "div.jl-title",
-        "text": "Dầu lạc nguyên chất được",
-        "ratio": 4.4,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(192,57,43)",
-        "bg": "rgb(231,231,231)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [
-        {
-          "time": 3.75,
-          "selector": "span.cw",
-          "text": "lipid",
-          "ratio": 4.4,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(192,57,43)",
-          "bg": "rgb(231,231,231)"
-        },
-        {
-          "time": 11.25,
-          "selector": "span.cw",
-          "text": "nhiên",
-          "ratio": 4.4,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(192,57,43)",
-          "bg": "rgb(231,231,231)"
-        },
-        {
-          "time": 18.75,
-          "selector": "span.cw",
-          "text": "Long",
-          "ratio": 4.4,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(192,57,43)",
-          "bg": "rgb(231,231,231)"
-        }
-      ],
       "styleRoles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -802,6 +468,7 @@
         "styled": 0,
         "entriesBaseline": 13,
         "entriesStyled": 13,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -820,49 +487,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": "paper",
-        "fgVar": "ink",
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {
-            "paper": 2
-          },
-          "fg": {
-            "ink": 15
-          }
-        }
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
       },
-      "errors": []
-    },
-    {
-      "kit": "day-la-minh-nhot-1-dop",
-      "styleId": "mono-changelog",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 13,
-        "entriesStyled": 13,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 3.75,
-        "selector": "div.jl-title",
-        "text": "Đây là Minh Nhọt",
-        "ratio": 4.4,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(192,57,43)",
-        "bg": "rgb(231,231,231)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
       "styleRoles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -888,6 +523,7 @@
         "styled": 0,
         "entriesBaseline": 29,
         "entriesStyled": 29,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -906,90 +542,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": "paper",
-        "fgVar": "ink",
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {
-            "paper": 3
-          },
-          "fg": {
-            "ink": 18
-          }
-        }
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
       },
-      "errors": []
-    },
-    {
-      "kit": "demo-farm-market-v2-chanh-mat-ong",
-      "styleId": "mono-changelog",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 29,
-        "entriesStyled": 29,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 11.25,
-        "selector": "span.cw",
-        "text": "thanh",
-        "ratio": 4.4,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(192,57,43)",
-        "bg": "rgb(231,231,231)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [
-        {
-          "time": 11.25,
-          "selector": "span.cw",
-          "text": "thanh",
-          "ratio": 4.4,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(192,57,43)",
-          "bg": "rgb(231,231,231)"
-        },
-        {
-          "time": 18.75,
-          "selector": "span.cw",
-          "text": "chua,",
-          "ratio": 4.4,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(192,57,43)",
-          "bg": "rgb(231,231,231)"
-        },
-        {
-          "time": 26.25,
-          "selector": "span.cw",
-          "text": "đậy",
-          "ratio": 4.4,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(192,57,43)",
-          "bg": "rgb(231,231,231)"
-        },
-        {
-          "time": 33.75,
-          "selector": "span.cw",
-          "text": "hũ",
-          "ratio": 4.4,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(192,57,43)",
-          "bg": "rgb(231,231,231)"
-        }
-      ],
       "styleRoles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -1015,6 +578,7 @@
         "styled": 0,
         "entriesBaseline": 31,
         "entriesStyled": 31,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -1033,90 +597,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": "paper",
-        "fgVar": "ink",
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {
-            "paper": 2
-          },
-          "fg": {
-            "ink": 11
-          }
-        }
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
       },
-      "errors": []
-    },
-    {
-      "kit": "demo-nha-vuon-chanh-mat-ong",
-      "styleId": "mono-changelog",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 31,
-        "entriesStyled": 31,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 11.25,
-        "selector": "span.cw",
-        "text": "thanh",
-        "ratio": 4.4,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(192,57,43)",
-        "bg": "rgb(231,231,231)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [
-        {
-          "time": 11.25,
-          "selector": "span.cw",
-          "text": "thanh",
-          "ratio": 4.4,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(192,57,43)",
-          "bg": "rgb(231,231,231)"
-        },
-        {
-          "time": 18.75,
-          "selector": "span.cw",
-          "text": "chua,",
-          "ratio": 4.4,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(192,57,43)",
-          "bg": "rgb(231,231,231)"
-        },
-        {
-          "time": 26.25,
-          "selector": "span.cw",
-          "text": "đậy",
-          "ratio": 4.4,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(192,57,43)",
-          "bg": "rgb(231,231,231)"
-        },
-        {
-          "time": 33.75,
-          "selector": "span.cw",
-          "text": "hũ",
-          "ratio": 4.4,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(192,57,43)",
-          "bg": "rgb(231,231,231)"
-        }
-      ],
       "styleRoles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -1142,7 +633,8 @@
         "baseline": 0,
         "styled": 0,
         "entriesBaseline": 0,
-        "entriesStyled": 0
+        "entriesStyled": 0,
+        "stuck": 0
       },
       "worst": null,
       "introduced": [],
@@ -1151,36 +643,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": null,
-        "fgVar": null,
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {},
-          "fg": {}
-        }
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
       },
-      "errors": []
-    },
-    {
-      "kit": "explainer-ai-music-license-9x16",
-      "styleId": "mono-changelog",
-      "verdict": "NO-TEXT",
-      "reason": "không có phần tử chữ nào đo được (entriesBaseline = 0): kit không dựng chữ bằng DOM/CSS, không phải kit tương phản kém",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 0,
-        "entriesStyled": 0
-      },
-      "worst": null,
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
       "styleRoles": {
         "bgVar": null,
         "fgVar": null,
@@ -1202,6 +675,7 @@
         "styled": 0,
         "entriesBaseline": 30,
         "entriesStyled": 30,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -1351,6 +825,17 @@
           "bg": "rgb(242,242,242)"
         }
       ],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -1368,6 +853,3260 @@
       "errors": []
     },
     {
+      "kit": "gioi-thieu-toi-la-kien-truc",
+      "styleId": "midnight-launch",
+      "verdict": "NO-TEXT",
+      "reason": "không có phần tử chữ nào đo được (entriesBaseline = 0): kit không dựng chữ bằng DOM/CSS, không phải kit tương phản kém",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 0,
+        "entriesStyled": 0,
+        "stuck": 0
+      },
+      "worst": null,
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 15,
+            "ink": 7
+          },
+          "fg": {
+            "ink": 23,
+            "paper": 3
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "hay-giai-thich-du-an-doanh",
+      "styleId": "midnight-launch",
+      "verdict": "NO-TEXT",
+      "reason": "không có phần tử chữ nào đo được (entriesBaseline = 0): kit không dựng chữ bằng DOM/CSS, không phải kit tương phản kém",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 0,
+        "entriesStyled": 0,
+        "stuck": 0
+      },
+      "worst": null,
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": null,
+        "fgVar": null,
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {},
+          "fg": {}
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "kit-animated-lecture",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 31,
+        "entriesStyled": 31,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 18,
+        "selector": "#nr-headline",
+        "text": "CHIA NHỎ · ĐO · SỬA",
+        "ratio": 6.11,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(255,91,58)",
+        "bg": "rgb(18,17,18)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": null,
+        "fgVar": null,
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {},
+          "fg": {}
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "kit-app-teardown",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 38,
+        "entriesStyled": 38,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 13.5,
+        "selector": "div.at-outro-badge",
+        "text": "HARDWARE TEARDOWN LAB",
+        "ratio": 6.71,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(159,159,160)",
+        "bg": "rgb(24,24,25)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2,
+            "ink": 1
+          },
+          "fg": {
+            "ink": 4
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "kit-beat-motion",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 10,
+        "entriesStyled": 10,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 21,
+        "selector": "div.bm-kicker",
+        "text": "05 / 06",
+        "ratio": 5.66,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(140,140,141)",
+        "bg": "rgb(16,16,17)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--ink",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#f2f2f3",
+        "paperL": 88.9,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": "ink",
+        "fgVar": "paper",
+        "inverted": true,
+        "swapped": true,
+        "votes": {
+          "bg": {
+            "ink": 2,
+            "paper": 1
+          },
+          "fg": {
+            "paper": 2
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "kit-cinematic-explain",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 61,
+        "entriesStyled": 61,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 3,
+        "selector": "div",
+        "text": "VÌ",
+        "ratio": 4.64,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(255,91,58)",
+        "bg": "rgb(50,40,39)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": null,
+        "fgVar": null,
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {},
+          "fg": {}
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "kit-documentary",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 77,
+        "entriesStyled": 77,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 48,
+        "selector": "#doc-brand",
+        "text": "SoKinL AI",
+        "ratio": 6.95,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(155,155,156)",
+        "bg": "rgb(14,14,15)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": null,
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {},
+          "fg": {
+            "ink": 2
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "kit-english-listening",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 47,
+        "entriesStyled": 47,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 36.45,
+        "selector": "span.w",
+        "text": "is",
+        "ratio": 6.32,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(157,164,167)",
+        "bg": "rgb(18,36,44)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--ink",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#f2f2f3",
+        "paperL": 88.9,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": "ink",
+        "fgVar": "paper",
+        "inverted": true,
+        "swapped": true,
+        "votes": {
+          "bg": {
+            "ink": 3
+          },
+          "fg": {
+            "paper": 9
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "kit-hiring",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 49,
+        "entriesStyled": 49,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 21,
+        "selector": "div.scene-title",
+        "text": "TRONG 3 NGÀY",
+        "ratio": 5.45,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(255,91,58)",
+        "bg": "rgb(18,32,28)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--ink",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#f2f2f3",
+        "paperL": 88.9,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": "ink",
+        "fgVar": "paper",
+        "inverted": true,
+        "swapped": true,
+        "votes": {
+          "bg": {
+            "ink": 3
+          },
+          "fg": {
+            "paper": 7
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "kit-kids-story",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 44,
+        "entriesStyled": 44,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 8.2,
+        "selector": "div.kids-safety-note",
+        "text": "Truyện cổ tích: Củ Cải Trắng",
+        "ratio": 3.12,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(214,215,216)",
+        "bg": "rgb(114,120,118)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2
+          },
+          "fg": {
+            "ink": 16
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "kit-kinetic-type",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 12,
+        "entriesStyled": 12,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 4.5,
+        "selector": "div.kt-ghost",
+        "text": "MUA RẺ",
+        "ratio": 6.25,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(160,170,172)",
+        "bg": "rgb(18,43,48)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": null,
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 3,
+            "ink": 3
+          },
+          "fg": {
+            "ink": 4
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "kit-learning-path",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 51,
+        "entriesStyled": 51,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 18.2,
+        "selector": "div.scene-title",
+        "text": "5KM ĐẦU TIÊN",
+        "ratio": 5.45,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(255,91,58)",
+        "bg": "rgb(18,32,29)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--ink",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#f2f2f3",
+        "paperL": 88.9,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": "ink",
+        "fgVar": "paper",
+        "inverted": true,
+        "swapped": true,
+        "votes": {
+          "bg": {
+            "ink": 3
+          },
+          "fg": {
+            "paper": 7
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "kit-mascot-3d",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 3,
+        "entriesStyled": 3,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 4.2,
+        "selector": "span.pill",
+        "text": "Làm video từ những gì bạn có.",
+        "ratio": 7.77,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(90,53,32)",
+        "bg": "rgb(226,219,206)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 1
+          },
+          "fg": {
+            "ink": 1
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "kit-math-formula",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 96,
+        "entriesStyled": 96,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 5.6,
+        "selector": "#mf-brand",
+        "text": "SOKINL AI",
+        "ratio": 4.88,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(126,126,127)",
+        "bg": "rgb(10,10,11)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": null,
+        "fgVar": null,
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {},
+          "fg": {}
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "kit-myth-busting",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 41,
+        "entriesStyled": 41,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 22.5,
+        "selector": "div.scene-title",
+        "text": "SẠC QUA ĐÊM KHÔNG LÀM CHAI PIN",
+        "ratio": 5.57,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(255,91,58)",
+        "bg": "rgb(16,30,25)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--ink",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#f2f2f3",
+        "paperL": 88.9,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": "ink",
+        "fgVar": "paper",
+        "inverted": true,
+        "swapped": true,
+        "votes": {
+          "bg": {
+            "ink": 4
+          },
+          "fg": {
+            "paper": 10
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "kit-news-reel",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 81,
+        "entriesStyled": 81,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 38.5,
+        "selector": "div.nr-credit",
+        "text": "Ảnh: NASA (public domain, Wikimedia Commons)",
+        "ratio": 3.89,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(255,255,255)",
+        "bg": "rgb(132,128,132)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": null,
+        "fgVar": null,
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {},
+          "fg": {}
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "kit-niche-explainer",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 63,
+        "entriesStyled": 63,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 5.8,
+        "selector": "#ne-brand",
+        "text": "SOKINL AI",
+        "ratio": 4.28,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(110,118,124)",
+        "bg": "rgb(10,10,11)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [
+        {
+          "time": 40.6,
+          "selector": "span.cw",
+          "text": "Lỗi",
+          "ratio": 4.37,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(113,114,115)",
+          "bg": "rgb(249,243,235)"
+        },
+        {
+          "time": 40.6,
+          "selector": "span.cw",
+          "text": "phổ",
+          "ratio": 4.37,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(113,114,115)",
+          "bg": "rgb(249,243,235)"
+        },
+        {
+          "time": 40.6,
+          "selector": "span.cw",
+          "text": "biến",
+          "ratio": 4.38,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(112,114,115)",
+          "bg": "rgb(248,243,235)"
+        },
+        {
+          "time": 40.6,
+          "selector": "span.cw",
+          "text": "nhất:",
+          "ratio": 4.36,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(111,114,115)",
+          "bg": "rgb(244,243,235)"
+        }
+      ],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": null,
+        "fgVar": null,
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {},
+          "fg": {}
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "kit-paper-collage",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 46,
+        "entriesStyled": 46,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 6.2,
+        "selector": "span.cw",
+        "text": "trạm",
+        "ratio": 3.64,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(192,57,43)",
+        "bg": "rgb(10,10,11)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [
+        {
+          "time": 6.2,
+          "selector": "span.cw",
+          "text": "trạm",
+          "ratio": 3.89,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(192,57,43)",
+          "bg": "rgb(232,217,181)"
+        },
+        {
+          "time": 18.6,
+          "selector": "span.cw",
+          "text": "hạt",
+          "ratio": 3.89,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(192,57,43)",
+          "bg": "rgb(232,217,181)"
+        },
+        {
+          "time": 31,
+          "selector": "span.cw",
+          "text": "đúng",
+          "ratio": 3.89,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(192,57,43)",
+          "bg": "rgb(232,217,181)"
+        },
+        {
+          "time": 6.2,
+          "selector": "span.cw",
+          "text": "trạm",
+          "ratio": 3.64,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(192,57,43)",
+          "bg": "rgb(10,10,11)"
+        },
+        {
+          "time": 18.6,
+          "selector": "span.cw",
+          "text": "hạt",
+          "ratio": 3.64,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(192,57,43)",
+          "bg": "rgb(10,10,11)"
+        },
+        {
+          "time": 31,
+          "selector": "span.cw",
+          "text": "đúng",
+          "ratio": 3.64,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(192,57,43)",
+          "bg": "rgb(10,10,11)"
+        }
+      ],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": null,
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {},
+          "fg": {
+            "ink": 1
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "kit-product-launch",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 42,
+        "entriesStyled": 42,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 7.2,
+        "selector": "span.idx",
+        "text": "1",
+        "ratio": 5.86,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(26,12,2)",
+        "bg": "rgb(226,109,24)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--ink",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#f2f2f3",
+        "paperL": 88.9,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": "ink",
+        "fgVar": "paper",
+        "inverted": true,
+        "swapped": true,
+        "votes": {
+          "bg": {
+            "ink": 2
+          },
+          "fg": {
+            "paper": 6
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "kit-science-paper",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 71,
+        "entriesStyled": 71,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 180,
+        "selector": "div.mf-close-cta",
+        "text": "ĐỌC BÀI GỐC QUA DOI",
+        "ratio": 4.1,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(255,91,58)",
+        "bg": "rgb(28,56,49)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": null,
+        "fgVar": null,
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {},
+          "fg": {}
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "kit-stickman-meme",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 19,
+        "entriesStyled": 19,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 5.6,
+        "selector": "text",
+        "text": "₫",
+        "ratio": 3.4,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(255,233,228)",
+        "bg": "rgb(229,72,47)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": null,
+        "fgVar": null,
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {},
+          "fg": {}
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "kit-system-decode",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 122,
+        "entriesStyled": 122,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 54,
+        "selector": "div.num",
+        "text": "04",
+        "ratio": 3.11,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(42,6,5)",
+        "bg": "rgb(170,64,56)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": null,
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {},
+          "fg": {
+            "ink": 1
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "kit-travel-spot",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 44,
+        "entriesStyled": 44,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 4.5,
+        "selector": "div.scene-eyebrow",
+        "text": "ĐỊNH VỊ CHUYẾN ĐI",
+        "ratio": 5.87,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(255,91,58)",
+        "bg": "rgb(18,23,22)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--ink",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#f2f2f3",
+        "paperL": 88.9,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": "ink",
+        "fgVar": "paper",
+        "inverted": true,
+        "swapped": true,
+        "votes": {
+          "bg": {
+            "ink": 3
+          },
+          "fg": {
+            "paper": 8
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "kit-website-build-reel",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 94,
+        "entriesStyled": 94,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 2,
+        "selector": "span",
+        "text": "Agent",
+        "ratio": 5.46,
+        "wcagAA": true,
+        "large": false,
+        "fg": "rgb(255,255,255)",
+        "bg": "rgb(154,90,18)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 1
+          },
+          "fg": {
+            "ink": 1
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "kit-whiteboard-draw",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 45,
+        "entriesStyled": 45,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 45.9,
+        "selector": "div.wb-hand.big",
+        "text": "LỖ",
+        "ratio": 6.02,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(255,91,58)",
+        "bg": "rgb(19,19,20)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2,
+            "ink": 1
+          },
+          "fg": {
+            "ink": 5
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "kit-woodcut-film",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 36,
+        "entriesStyled": 36,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 16.5,
+        "selector": "span.cw",
+        "text": "lửa,",
+        "ratio": 4.27,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(136,136,137)",
+        "bg": "rgb(38,38,39)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [
+        {
+          "time": 16.5,
+          "selector": "span.cw",
+          "text": "lửa,",
+          "ratio": 3.9,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(141,131,118)",
+          "bg": "rgb(50,39,31)"
+        },
+        {
+          "time": 16.5,
+          "selector": "span.cw",
+          "text": "người",
+          "ratio": 3.9,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(141,131,118)",
+          "bg": "rgb(50,39,31)"
+        },
+        {
+          "time": 16.5,
+          "selector": "span.cw",
+          "text": "ta",
+          "ratio": 3.9,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(141,131,118)",
+          "bg": "rgb(50,39,31)"
+        },
+        {
+          "time": 16.5,
+          "selector": "span.cw",
+          "text": "ngồi",
+          "ratio": 3.9,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(141,131,118)",
+          "bg": "rgb(50,39,31)"
+        },
+        {
+          "time": 82.5,
+          "selector": "span.cw",
+          "text": "dài",
+          "ratio": 3.87,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(141,131,118)",
+          "bg": "rgb(50,40,31)"
+        },
+        {
+          "time": 82.5,
+          "selector": "span.cw",
+          "text": "ra.",
+          "ratio": 3.87,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(141,131,118)",
+          "bg": "rgb(50,40,31)"
+        },
+        {
+          "time": 115.5,
+          "selector": "span.cw",
+          "text": "một",
+          "ratio": 3.87,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(141,131,118)",
+          "bg": "rgb(50,40,31)"
+        },
+        {
+          "time": 115.5,
+          "selector": "span.cw",
+          "text": "làng",
+          "ratio": 3.87,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(141,131,118)",
+          "bg": "rgb(50,40,31)"
+        },
+        {
+          "time": 115.5,
+          "selector": "span.cw",
+          "text": "trong",
+          "ratio": 3.9,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(141,131,118)",
+          "bg": "rgb(50,39,31)"
+        },
+        {
+          "time": 115.5,
+          "selector": "span.cw",
+          "text": "một",
+          "ratio": 3.9,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(141,131,118)",
+          "bg": "rgb(50,39,31)"
+        },
+        {
+          "time": 115.5,
+          "selector": "span.cw",
+          "text": "đêm.",
+          "ratio": 3.87,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(141,131,118)",
+          "bg": "rgb(50,40,31)"
+        },
+        {
+          "time": 16.5,
+          "selector": "span.cw",
+          "text": "lửa,",
+          "ratio": 4.27,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(136,136,137)",
+          "bg": "rgb(38,38,39)"
+        },
+        {
+          "time": 16.5,
+          "selector": "span.cw",
+          "text": "người",
+          "ratio": 4.27,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(136,136,137)",
+          "bg": "rgb(38,38,39)"
+        },
+        {
+          "time": 16.5,
+          "selector": "span.cw",
+          "text": "ta",
+          "ratio": 4.27,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(135,135,136)",
+          "bg": "rgb(37,37,38)"
+        },
+        {
+          "time": 16.5,
+          "selector": "span.cw",
+          "text": "ngồi",
+          "ratio": 4.27,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(136,136,137)",
+          "bg": "rgb(38,38,39)"
+        },
+        {
+          "time": 82.5,
+          "selector": "span.cw",
+          "text": "dài",
+          "ratio": 4.27,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(136,136,137)",
+          "bg": "rgb(38,38,39)"
+        },
+        {
+          "time": 82.5,
+          "selector": "span.cw",
+          "text": "ra.",
+          "ratio": 4.27,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(136,136,137)",
+          "bg": "rgb(38,38,39)"
+        },
+        {
+          "time": 115.5,
+          "selector": "span.cw",
+          "text": "một",
+          "ratio": 4.27,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(136,136,137)",
+          "bg": "rgb(38,38,39)"
+        },
+        {
+          "time": 115.5,
+          "selector": "span.cw",
+          "text": "làng",
+          "ratio": 4.27,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(136,136,137)",
+          "bg": "rgb(38,38,39)"
+        },
+        {
+          "time": 115.5,
+          "selector": "span.cw",
+          "text": "trong",
+          "ratio": 4.27,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(136,136,137)",
+          "bg": "rgb(38,38,39)"
+        },
+        {
+          "time": 115.5,
+          "selector": "span.cw",
+          "text": "một",
+          "ratio": 4.27,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(136,136,137)",
+          "bg": "rgb(38,38,39)"
+        },
+        {
+          "time": 115.5,
+          "selector": "span.cw",
+          "text": "đêm.",
+          "ratio": 4.27,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(136,136,137)",
+          "bg": "rgb(38,38,39)"
+        }
+      ],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": null,
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 1
+          },
+          "fg": {}
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "moi-ve-5-mau-ao-he",
+      "styleId": "midnight-launch",
+      "verdict": "NO-TEXT",
+      "reason": "không có phần tử chữ nào đo được (entriesBaseline = 0): kit không dựng chữ bằng DOM/CSS, không phải kit tương phản kém",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 0,
+        "entriesStyled": 0,
+        "stuck": 0
+      },
+      "worst": null,
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 4
+          },
+          "fg": {
+            "ink": 4
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "nha-toi-ban-dau-dau-phong",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 46,
+        "entriesStyled": 46,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 4.77,
+        "selector": "div.jl-title",
+        "text": "100% đậu Quảng Ngãi",
+        "ratio": 5.46,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(255,91,58)",
+        "bg": "rgb(29,29,30)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2
+          },
+          "fg": {
+            "ink": 13,
+            "paper": 2
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "nha-toi-ban-dua-luoi-hoang",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 28,
+        "entriesStyled": 28,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 5.1,
+        "selector": "span",
+        "text": "CHỌN LỌC",
+        "ratio": 4.16,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(192,57,43)",
+        "bg": "rgb(233,224,209)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2
+          },
+          "fg": {
+            "ink": 10
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "nha-toi-ban-kho-muc-duc",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 32,
+        "entriesStyled": 32,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 3.63,
+        "selector": "div.jl-title",
+        "text": "Phơi thiếu nắng, mỏng tanh",
+        "ratio": 5.46,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(255,91,58)",
+        "bg": "rgb(29,29,30)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2
+          },
+          "fg": {
+            "ink": 13,
+            "paper": 2
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "nha-toi-ban-mat-ong-rung",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 29,
+        "entriesStyled": 29,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 1.47,
+        "selector": "span.cw",
+        "text": "đường,",
+        "ratio": 5.46,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(255,91,58)",
+        "bg": "rgb(29,29,30)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 3
+          },
+          "fg": {
+            "ink": 20,
+            "paper": 1
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "option-compare-editors-9x16",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 64,
+        "entriesStyled": 64,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 45.155,
+        "selector": "span.cw",
+        "text": "lại",
+        "ratio": 5.65,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(141,141,142)",
+        "bg": "rgb(18,18,19)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 4
+          },
+          "fg": {
+            "ink": 17
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "so-sanh-suc-manh-giua-gemini",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 16,
+        "entriesStyled": 16,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 36,
+        "selector": "span.seg-txt",
+        "text": "Cách nó hoạt động.",
+        "ratio": 4.89,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(224,72,72)",
+        "bg": "rgb(10,10,11)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [
+        {
+          "time": 7.2,
+          "selector": "span.cw",
+          "text": "lưu",
+          "ratio": 3.27,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(129,134,141)",
+          "bg": "rgb(242,242,242)"
+        },
+        {
+          "time": 7.2,
+          "selector": "span.cw",
+          "text": "ý.",
+          "ratio": 3.27,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(129,134,141)",
+          "bg": "rgb(242,242,242)"
+        }
+      ],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2
+          },
+          "fg": {
+            "ink": 6
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "tech-brief-wifi7-9x16",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 71,
+        "entriesStyled": 71,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 25.8,
+        "selector": "small",
+        "text": "802.11be",
+        "ratio": 6.61,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(157,161,161)",
+        "bg": "rgb(18,29,27)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2
+          },
+          "fg": {
+            "ink": 5
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "test6-product-promo-9x16",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 14,
+        "entriesStyled": 14,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 5.406,
+        "selector": "div.price",
+        "text": "320.000đ",
+        "ratio": 3.08,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(255,255,255)",
+        "bg": "rgb(255,91,58)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 1
+          },
+          "fg": {
+            "ink": 1
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "video-ban-kho-muc-duc-loi",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 35,
+        "entriesStyled": 35,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 4.83,
+        "selector": "div.jl-title",
+        "text": "Đức Lợi dày mình",
+        "ratio": 5.46,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(255,91,58)",
+        "bg": "rgb(29,29,30)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2
+          },
+          "fg": {
+            "ink": 13,
+            "paper": 2
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "video-videoagent-kit-9x16",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 53,
+        "entriesStyled": 53,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 40,
+        "selector": "span.note",
+        "text": "chọn tool",
+        "ratio": 6.15,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(159,165,164)",
+        "bg": "rgb(23,40,36)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2
+          },
+          "fg": {
+            "ink": 5
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "vua-xoai-nha-toi-moi-hai",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 27,
+        "entriesStyled": 27,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 1.6,
+        "selector": "span.cw",
+        "text": "nguyên",
+        "ratio": 5.46,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(255,91,58)",
+        "bg": "rgb(29,29,30)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2
+          },
+          "fg": {
+            "ink": 10
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "xin-gioi-thieu-voi-moi-nguoi-6",
+      "styleId": "midnight-launch",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 13,
+        "entriesStyled": 13,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 3.75,
+        "selector": "div.jl-title",
+        "text": "Xin gIới thiệu với mọi",
+        "ratio": 5.46,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(255,91,58)",
+        "bg": "rgb(29,29,30)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#0a0a0b",
+        "bgL": 0.3,
+        "paperValue": "#0a0a0b",
+        "paperL": 0.3,
+        "dark": true,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2
+          },
+          "fg": {
+            "ink": 13,
+            "paper": 2
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "capcut-premiere-hay-ai-editor-cho-2",
+      "styleId": "mono-changelog",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 60,
+        "entriesStyled": 60,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 6,
+        "selector": "span.cw",
+        "text": "hình",
+        "ratio": 4.32,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(117,118,118)",
+        "bg": "rgb(248,249,249)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [
+        {
+          "time": 6,
+          "selector": "span.cw",
+          "text": "hình",
+          "ratio": 4.32,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(117,118,118)",
+          "bg": "rgb(248,249,249)"
+        },
+        {
+          "time": 6,
+          "selector": "span.cw",
+          "text": "đọc",
+          "ratio": 4.34,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(118,118,118)",
+          "bg": "rgb(249,250,249)"
+        },
+        {
+          "time": 6,
+          "selector": "span.cw",
+          "text": "rồi",
+          "ratio": 4.35,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(117,118,118)",
+          "bg": "rgb(248,250,249)"
+        },
+        {
+          "time": 6,
+          "selector": "span.cw",
+          "text": "trả",
+          "ratio": 4.35,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(117,118,118)",
+          "bg": "rgb(248,250,249)"
+        },
+        {
+          "time": 6,
+          "selector": "span.cw",
+          "text": "lời.",
+          "ratio": 4.34,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(118,118,118)",
+          "bg": "rgb(249,250,249)"
+        },
+        {
+          "time": 42,
+          "selector": "span.cw",
+          "text": "từng",
+          "ratio": 4.32,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(118,118,118)",
+          "bg": "rgb(250,249,249)"
+        },
+        {
+          "time": 42,
+          "selector": "span.cw",
+          "text": "bước.",
+          "ratio": 4.33,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(118,117,117)",
+          "bg": "rgb(249,248,248)"
+        }
+      ],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 4
+          },
+          "fg": {
+            "ink": 17
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "chom-chom-long-khanh-45k-kg",
+      "styleId": "mono-changelog",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 24,
+        "entriesStyled": 24,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 5.1,
+        "selector": "div.jl-title",
+        "text": "Cùi dày giòn rụm",
+        "ratio": 4.4,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(192,57,43)",
+        "bg": "rgb(231,231,231)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2
+          },
+          "fg": {
+            "ink": 11,
+            "paper": 2
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "chom-chom-vuon-quang-ngai-chi",
+      "styleId": "mono-changelog",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 3,
+        "entriesStyled": 3,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 3.75,
+        "selector": "div.jl-title",
+        "text": "Chôm chôm vườn Quảng Ngãi",
+        "ratio": 4.4,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(192,57,43)",
+        "bg": "rgb(231,231,231)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2
+          },
+          "fg": {
+            "ink": 15
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "comic-hype-free-music-sfx-9x16",
+      "styleId": "mono-changelog",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 53,
+        "entriesStyled": 53,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 29.018,
+        "selector": "div.stamp.ok",
+        "text": "KIỂM TRA!",
+        "ratio": 3.47,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(12,154,95)",
+        "bg": "rgb(250,250,250)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": null,
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 5,
+            "ink": 1
+          },
+          "fg": {
+            "ink": 5,
+            "paper": 5
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "con-noi-i-very-like",
+      "styleId": "mono-changelog",
+      "verdict": "NO-TEXT",
+      "reason": "không có phần tử chữ nào đo được (entriesBaseline = 0): kit không dựng chữ bằng DOM/CSS, không phải kit tương phản kém",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 0,
+        "entriesStyled": 0,
+        "stuck": 0
+      },
+      "worst": null,
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": null,
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {},
+          "fg": {
+            "ink": 1
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "con-toi-noi-i-m-agree",
+      "styleId": "mono-changelog",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 10,
+        "entriesStyled": 10,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 18.69,
+        "selector": "div.badge",
+        "text": "2/6",
+        "ratio": 4.4,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(192,57,43)",
+        "bg": "rgb(231,231,231)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": null,
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {},
+          "fg": {
+            "ink": 1
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "con-toi-noi-i-m-agree-moi",
+      "styleId": "mono-changelog",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 5,
+        "entriesStyled": 5,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 6,
+        "selector": "#wordmark",
+        "text": "SoKinL AI",
+        "ratio": 13.66,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(110,230,182)",
+        "bg": "rgb(0,0,0)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2
+          },
+          "fg": {
+            "ink": 5
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "dau-lac-nguyen-chat-duoc-khep",
+      "styleId": "mono-changelog",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 20,
+        "entriesStyled": 20,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 3.75,
+        "selector": "div.jl-title",
+        "text": "Dầu lạc nguyên chất được",
+        "ratio": 4.4,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(192,57,43)",
+        "bg": "rgb(231,231,231)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [
+        {
+          "time": 3.75,
+          "selector": "span.cw",
+          "text": "lipid",
+          "ratio": 4.4,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(192,57,43)",
+          "bg": "rgb(231,231,231)"
+        },
+        {
+          "time": 11.25,
+          "selector": "span.cw",
+          "text": "nhiên",
+          "ratio": 4.4,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(192,57,43)",
+          "bg": "rgb(231,231,231)"
+        },
+        {
+          "time": 18.75,
+          "selector": "span.cw",
+          "text": "Long",
+          "ratio": 4.4,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(192,57,43)",
+          "bg": "rgb(231,231,231)"
+        }
+      ],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2
+          },
+          "fg": {
+            "ink": 10
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "day-la-minh-nhot-1-dop",
+      "styleId": "mono-changelog",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 13,
+        "entriesStyled": 13,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 3.75,
+        "selector": "div.jl-title",
+        "text": "Đây là Minh Nhọt",
+        "ratio": 4.4,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(192,57,43)",
+        "bg": "rgb(231,231,231)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2
+          },
+          "fg": {
+            "ink": 15
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "demo-farm-market-v2-chanh-mat-ong",
+      "styleId": "mono-changelog",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 29,
+        "entriesStyled": 29,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 11.25,
+        "selector": "span.cw",
+        "text": "thanh",
+        "ratio": 4.4,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(192,57,43)",
+        "bg": "rgb(231,231,231)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [
+        {
+          "time": 11.25,
+          "selector": "span.cw",
+          "text": "thanh",
+          "ratio": 4.4,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(192,57,43)",
+          "bg": "rgb(231,231,231)"
+        },
+        {
+          "time": 18.75,
+          "selector": "span.cw",
+          "text": "chua,",
+          "ratio": 4.4,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(192,57,43)",
+          "bg": "rgb(231,231,231)"
+        },
+        {
+          "time": 26.25,
+          "selector": "span.cw",
+          "text": "đậy",
+          "ratio": 4.4,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(192,57,43)",
+          "bg": "rgb(231,231,231)"
+        },
+        {
+          "time": 33.75,
+          "selector": "span.cw",
+          "text": "hũ",
+          "ratio": 4.4,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(192,57,43)",
+          "bg": "rgb(231,231,231)"
+        }
+      ],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 3
+          },
+          "fg": {
+            "ink": 18
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "demo-nha-vuon-chanh-mat-ong",
+      "styleId": "mono-changelog",
+      "verdict": "PASS",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 31,
+        "entriesStyled": 31,
+        "stuck": 0,
+        "vanished": 0
+      },
+      "worst": {
+        "time": 11.25,
+        "selector": "span.cw",
+        "text": "thanh",
+        "ratio": 4.4,
+        "wcagAA": true,
+        "large": true,
+        "fg": "rgb(192,57,43)",
+        "bg": "rgb(231,231,231)"
+      },
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [
+        {
+          "time": 11.25,
+          "selector": "span.cw",
+          "text": "thanh",
+          "ratio": 4.4,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(192,57,43)",
+          "bg": "rgb(231,231,231)"
+        },
+        {
+          "time": 18.75,
+          "selector": "span.cw",
+          "text": "chua,",
+          "ratio": 4.4,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(192,57,43)",
+          "bg": "rgb(231,231,231)"
+        },
+        {
+          "time": 26.25,
+          "selector": "span.cw",
+          "text": "đậy",
+          "ratio": 4.4,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(192,57,43)",
+          "bg": "rgb(231,231,231)"
+        },
+        {
+          "time": 33.75,
+          "selector": "span.cw",
+          "text": "hũ",
+          "ratio": 4.4,
+          "wcagAA": true,
+          "large": true,
+          "fg": "rgb(192,57,43)",
+          "bg": "rgb(231,231,231)"
+        }
+      ],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": "paper",
+        "fgVar": "ink",
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {
+            "paper": 2
+          },
+          "fg": {
+            "ink": 11
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "kit": "explainer-ai-music-license-9x16",
+      "styleId": "mono-changelog",
+      "verdict": "NO-TEXT",
+      "reason": "không có phần tử chữ nào đo được (entriesBaseline = 0): kit không dựng chữ bằng DOM/CSS, không phải kit tương phản kém",
+      "counts": {
+        "baseline": 0,
+        "styled": 0,
+        "entriesBaseline": 0,
+        "entriesStyled": 0,
+        "stuck": 0
+      },
+      "worst": null,
+      "introduced": [],
+      "preexisting": [],
+      "styledViolations": [],
+      "vanished": [],
+      "appeared": [],
+      "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
+      "styleRoles": {
+        "bgVar": null,
+        "fgVar": null,
+        "inverted": false,
+        "swapped": false,
+        "votes": {
+          "bg": {},
+          "fg": {}
+        }
+      },
+      "errors": []
+    },
+    {
       "kit": "gemini-4-agron-vs-claude-fable",
       "styleId": "mono-changelog",
       "verdict": "PASS",
@@ -1376,6 +4115,7 @@
         "styled": 0,
         "entriesBaseline": 30,
         "entriesStyled": 30,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -1655,6 +4395,17 @@
           "bg": "rgb(250,250,250)"
         }
       ],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -1673,42 +4424,6 @@
     },
     {
       "kit": "gioi-thieu-toi-la-kien-truc",
-      "styleId": "midnight-launch",
-      "verdict": "NO-TEXT",
-      "reason": "không có phần tử chữ nào đo được (entriesBaseline = 0): kit không dựng chữ bằng DOM/CSS, không phải kit tương phản kém",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 0,
-        "entriesStyled": 0
-      },
-      "worst": null,
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": "paper",
-        "fgVar": "ink",
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {
-            "paper": 15,
-            "ink": 6
-          },
-          "fg": {
-            "ink": 23,
-            "paper": 3
-          }
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "gioi-thieu-toi-la-kien-truc",
       "styleId": "mono-changelog",
       "verdict": "NO-TEXT",
       "reason": "không có phần tử chữ nào đo được (entriesBaseline = 0): kit không dựng chữ bằng DOM/CSS, không phải kit tương phản kém",
@@ -1716,7 +4431,8 @@
         "baseline": 0,
         "styled": 0,
         "entriesBaseline": 0,
-        "entriesStyled": 0
+        "entriesStyled": 0,
+        "stuck": 0
       },
       "worst": null,
       "introduced": [],
@@ -1725,6 +4441,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -1733,42 +4460,12 @@
         "votes": {
           "bg": {
             "paper": 15,
-            "ink": 6
+            "ink": 7
           },
           "fg": {
             "ink": 23,
             "paper": 3
           }
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "hay-giai-thich-du-an-doanh",
-      "styleId": "midnight-launch",
-      "verdict": "NO-TEXT",
-      "reason": "không có phần tử chữ nào đo được (entriesBaseline = 0): kit không dựng chữ bằng DOM/CSS, không phải kit tương phản kém",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 0,
-        "entriesStyled": 0
-      },
-      "worst": null,
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": null,
-        "fgVar": null,
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {},
-          "fg": {}
         }
       },
       "errors": []
@@ -1782,7 +4479,8 @@
         "baseline": 0,
         "styled": 0,
         "entriesBaseline": 0,
-        "entriesStyled": 0
+        "entriesStyled": 0,
+        "stuck": 0
       },
       "worst": null,
       "introduced": [],
@@ -1791,45 +4489,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": null,
-        "fgVar": null,
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {},
-          "fg": {}
-        }
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
       },
-      "errors": []
-    },
-    {
-      "kit": "kit-animated-lecture",
-      "styleId": "midnight-launch",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 31,
-        "entriesStyled": 31,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 18,
-        "selector": "#nr-headline",
-        "text": "CHIA NHỎ · ĐO · SỬA",
-        "ratio": 6.11,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(255,91,58)",
-        "bg": "rgb(18,17,18)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
       "styleRoles": {
         "bgVar": null,
         "fgVar": null,
@@ -1851,6 +4521,7 @@
         "styled": 0,
         "entriesBaseline": 31,
         "entriesStyled": 31,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -1869,6 +4540,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": null,
         "fgVar": null,
@@ -1883,50 +4565,6 @@
     },
     {
       "kit": "kit-app-teardown",
-      "styleId": "midnight-launch",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 38,
-        "entriesStyled": 38,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 13.5,
-        "selector": "div.at-outro-badge",
-        "text": "HARDWARE TEARDOWN LAB",
-        "ratio": 6.71,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(159,159,160)",
-        "bg": "rgb(24,24,25)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": "paper",
-        "fgVar": "ink",
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {
-            "paper": 2,
-            "ink": 1
-          },
-          "fg": {
-            "ink": 4
-          }
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "kit-app-teardown",
       "styleId": "mono-changelog",
       "verdict": "PASS",
       "counts": {
@@ -1934,6 +4572,7 @@
         "styled": 0,
         "entriesBaseline": 38,
         "entriesStyled": 38,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -1952,6 +4591,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -1971,50 +4621,6 @@
     },
     {
       "kit": "kit-beat-motion",
-      "styleId": "midnight-launch",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 10,
-        "entriesStyled": 10,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 21,
-        "selector": "div.bm-kicker",
-        "text": "05 / 06",
-        "ratio": 5.66,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(140,140,141)",
-        "bg": "rgb(16,16,17)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": "ink",
-        "fgVar": "paper",
-        "inverted": true,
-        "swapped": true,
-        "votes": {
-          "bg": {
-            "ink": 2,
-            "paper": 1
-          },
-          "fg": {
-            "paper": 2
-          }
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "kit-beat-motion",
       "styleId": "mono-changelog",
       "verdict": "PASS",
       "counts": {
@@ -2022,6 +4628,7 @@
         "styled": 0,
         "entriesBaseline": 10,
         "entriesStyled": 10,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -2040,6 +4647,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--ink",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#0a0a0a",
+        "paperL": 0.3,
+        "dark": false,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": "ink",
         "fgVar": "paper",
@@ -2059,45 +4677,6 @@
     },
     {
       "kit": "kit-cinematic-explain",
-      "styleId": "midnight-launch",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 61,
-        "entriesStyled": 61,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 3,
-        "selector": "div",
-        "text": "VÌ",
-        "ratio": 4.64,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(255,91,58)",
-        "bg": "rgb(50,40,39)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": null,
-        "fgVar": null,
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {},
-          "fg": {}
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "kit-cinematic-explain",
       "styleId": "mono-changelog",
       "verdict": "PASS",
       "counts": {
@@ -2105,6 +4684,7 @@
         "styled": 0,
         "entriesBaseline": 61,
         "entriesStyled": 61,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -2144,6 +4724,17 @@
           "bg": "rgb(201,201,201)"
         }
       ],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": null,
         "fgVar": null,
@@ -2158,47 +4749,6 @@
     },
     {
       "kit": "kit-documentary",
-      "styleId": "midnight-launch",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 77,
-        "entriesStyled": 77,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 48,
-        "selector": "#doc-brand",
-        "text": "SoKinL AI",
-        "ratio": 6.95,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(155,155,156)",
-        "bg": "rgb(14,14,15)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": null,
-        "fgVar": "ink",
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {},
-          "fg": {
-            "ink": 2
-          }
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "kit-documentary",
       "styleId": "mono-changelog",
       "verdict": "PASS",
       "counts": {
@@ -2206,6 +4756,7 @@
         "styled": 0,
         "entriesBaseline": 77,
         "entriesStyled": 77,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -2224,6 +4775,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": null,
         "fgVar": "ink",
@@ -2240,49 +4802,6 @@
     },
     {
       "kit": "kit-english-listening",
-      "styleId": "midnight-launch",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 47,
-        "entriesStyled": 47,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 36.45,
-        "selector": "span.w",
-        "text": "is",
-        "ratio": 6.32,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(157,164,167)",
-        "bg": "rgb(18,36,44)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": "ink",
-        "fgVar": "paper",
-        "inverted": true,
-        "swapped": true,
-        "votes": {
-          "bg": {
-            "ink": 3
-          },
-          "fg": {
-            "paper": 9
-          }
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "kit-english-listening",
       "styleId": "mono-changelog",
       "verdict": "PASS",
       "counts": {
@@ -2290,6 +4809,7 @@
         "styled": 0,
         "entriesBaseline": 47,
         "entriesStyled": 47,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -2308,6 +4828,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--ink",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#0a0a0a",
+        "paperL": 0.3,
+        "dark": false,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": "ink",
         "fgVar": "paper",
@@ -2326,49 +4857,6 @@
     },
     {
       "kit": "kit-hiring",
-      "styleId": "midnight-launch",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 49,
-        "entriesStyled": 49,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 21,
-        "selector": "div.scene-title",
-        "text": "TRONG 3 NGÀY",
-        "ratio": 5.45,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(255,91,58)",
-        "bg": "rgb(18,32,28)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": "ink",
-        "fgVar": "paper",
-        "inverted": true,
-        "swapped": true,
-        "votes": {
-          "bg": {
-            "ink": 3
-          },
-          "fg": {
-            "paper": 7
-          }
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "kit-hiring",
       "styleId": "mono-changelog",
       "verdict": "PASS",
       "counts": {
@@ -2376,6 +4864,7 @@
         "styled": 0,
         "entriesBaseline": 49,
         "entriesStyled": 49,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -2394,6 +4883,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--ink",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#0a0a0a",
+        "paperL": 0.3,
+        "dark": false,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": "ink",
         "fgVar": "paper",
@@ -2412,49 +4912,6 @@
     },
     {
       "kit": "kit-kids-story",
-      "styleId": "midnight-launch",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 44,
-        "entriesStyled": 44,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 8.2,
-        "selector": "div.kids-safety-note",
-        "text": "Truyện cổ tích: Củ Cải Trắng",
-        "ratio": 3.12,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(214,215,216)",
-        "bg": "rgb(114,120,118)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": "paper",
-        "fgVar": "ink",
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {
-            "paper": 2
-          },
-          "fg": {
-            "ink": 16
-          }
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "kit-kids-story",
       "styleId": "mono-changelog",
       "verdict": "PASS",
       "counts": {
@@ -2462,6 +4919,7 @@
         "styled": 0,
         "entriesBaseline": 44,
         "entriesStyled": 44,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -2480,6 +4938,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -2498,50 +4967,6 @@
     },
     {
       "kit": "kit-kinetic-type",
-      "styleId": "midnight-launch",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 12,
-        "entriesStyled": 12,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 4.5,
-        "selector": "div.kt-ghost",
-        "text": "MUA RẺ",
-        "ratio": 6.25,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(160,170,172)",
-        "bg": "rgb(18,43,48)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": null,
-        "fgVar": "ink",
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {
-            "paper": 3,
-            "ink": 3
-          },
-          "fg": {
-            "ink": 4
-          }
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "kit-kinetic-type",
       "styleId": "mono-changelog",
       "verdict": "PASS",
       "counts": {
@@ -2549,6 +4974,7 @@
         "styled": 0,
         "entriesBaseline": 12,
         "entriesStyled": 12,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -2567,6 +4993,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": null,
         "fgVar": "ink",
@@ -2586,49 +5023,6 @@
     },
     {
       "kit": "kit-learning-path",
-      "styleId": "midnight-launch",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 51,
-        "entriesStyled": 51,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 18.2,
-        "selector": "div.scene-title",
-        "text": "5KM ĐẦU TIÊN",
-        "ratio": 5.45,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(255,91,58)",
-        "bg": "rgb(18,32,29)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": "ink",
-        "fgVar": "paper",
-        "inverted": true,
-        "swapped": true,
-        "votes": {
-          "bg": {
-            "ink": 3
-          },
-          "fg": {
-            "paper": 7
-          }
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "kit-learning-path",
       "styleId": "mono-changelog",
       "verdict": "PASS",
       "counts": {
@@ -2636,6 +5030,7 @@
         "styled": 0,
         "entriesBaseline": 51,
         "entriesStyled": 51,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -2654,6 +5049,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--ink",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#0a0a0a",
+        "paperL": 0.3,
+        "dark": false,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": "ink",
         "fgVar": "paper",
@@ -2672,49 +5078,6 @@
     },
     {
       "kit": "kit-mascot-3d",
-      "styleId": "midnight-launch",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 3,
-        "entriesStyled": 3,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 4.2,
-        "selector": "span.pill",
-        "text": "Làm video từ những gì bạn có.",
-        "ratio": 9.21,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(90,53,32)",
-        "bg": "rgb(247,237,220)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": "paper",
-        "fgVar": "ink",
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {
-            "paper": 1
-          },
-          "fg": {
-            "ink": 1
-          }
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "kit-mascot-3d",
       "styleId": "mono-changelog",
       "verdict": "PASS",
       "counts": {
@@ -2722,17 +5085,18 @@
         "styled": 0,
         "entriesBaseline": 3,
         "entriesStyled": 3,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
         "time": 12.6,
         "selector": "#tagline",
         "text": "Rang nhỏ, thơm lâu.",
-        "ratio": 9.04,
+        "ratio": 9.06,
         "wcagAA": true,
         "large": true,
-        "fg": "rgb(58,58,58)",
-        "bg": "rgb(230,229,228)"
+        "fg": "rgb(59,59,59)",
+        "bg": "rgb(231,231,231)"
       },
       "introduced": [],
       "preexisting": [],
@@ -2740,6 +5104,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -2758,45 +5133,6 @@
     },
     {
       "kit": "kit-math-formula",
-      "styleId": "midnight-launch",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 96,
-        "entriesStyled": 96,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 5.6,
-        "selector": "#mf-brand",
-        "text": "SOKINL AI",
-        "ratio": 4.88,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(126,126,127)",
-        "bg": "rgb(10,10,11)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": null,
-        "fgVar": null,
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {},
-          "fg": {}
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "kit-math-formula",
       "styleId": "mono-changelog",
       "verdict": "PASS",
       "counts": {
@@ -2804,6 +5140,7 @@
         "styled": 0,
         "entriesBaseline": 96,
         "entriesStyled": 96,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -2822,6 +5159,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": null,
         "fgVar": null,
@@ -2836,49 +5184,6 @@
     },
     {
       "kit": "kit-myth-busting",
-      "styleId": "midnight-launch",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 41,
-        "entriesStyled": 41,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 22.5,
-        "selector": "div.scene-title",
-        "text": "SẠC QUA ĐÊM KHÔNG LÀM CHAI PIN",
-        "ratio": 5.57,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(255,91,58)",
-        "bg": "rgb(16,30,25)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": "ink",
-        "fgVar": "paper",
-        "inverted": true,
-        "swapped": true,
-        "votes": {
-          "bg": {
-            "ink": 4
-          },
-          "fg": {
-            "paper": 10
-          }
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "kit-myth-busting",
       "styleId": "mono-changelog",
       "verdict": "PASS",
       "counts": {
@@ -2886,6 +5191,7 @@
         "styled": 0,
         "entriesBaseline": 41,
         "entriesStyled": 41,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -2904,6 +5210,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--ink",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#0a0a0a",
+        "paperL": 0.3,
+        "dark": false,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": "ink",
         "fgVar": "paper",
@@ -2922,45 +5239,6 @@
     },
     {
       "kit": "kit-news-reel",
-      "styleId": "midnight-launch",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 81,
-        "entriesStyled": 81,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 38.5,
-        "selector": "div.nr-credit",
-        "text": "Ảnh: NASA (public domain, Wikimedia Commons)",
-        "ratio": 3.89,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(255,255,255)",
-        "bg": "rgb(132,128,132)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": null,
-        "fgVar": null,
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {},
-          "fg": {}
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "kit-news-reel",
       "styleId": "mono-changelog",
       "verdict": "PASS",
       "counts": {
@@ -2968,6 +5246,7 @@
         "styled": 0,
         "entriesBaseline": 81,
         "entriesStyled": 81,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -2986,86 +5265,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": null,
-        "fgVar": null,
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {},
-          "fg": {}
-        }
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
       },
-      "errors": []
-    },
-    {
-      "kit": "kit-niche-explainer",
-      "styleId": "midnight-launch",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 63,
-        "entriesStyled": 63,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 5.8,
-        "selector": "#ne-brand",
-        "text": "SOKINL AI",
-        "ratio": 4.28,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(110,118,124)",
-        "bg": "rgb(10,10,11)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [
-        {
-          "time": 40.6,
-          "selector": "span.cw",
-          "text": "Lỗi",
-          "ratio": 4.37,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(113,114,115)",
-          "bg": "rgb(249,243,235)"
-        },
-        {
-          "time": 40.6,
-          "selector": "span.cw",
-          "text": "phổ",
-          "ratio": 4.37,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(113,114,115)",
-          "bg": "rgb(249,243,235)"
-        },
-        {
-          "time": 40.6,
-          "selector": "span.cw",
-          "text": "biến",
-          "ratio": 4.38,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(112,114,115)",
-          "bg": "rgb(248,243,235)"
-        },
-        {
-          "time": 40.6,
-          "selector": "span.cw",
-          "text": "nhất:",
-          "ratio": 4.36,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(111,114,115)",
-          "bg": "rgb(244,243,235)"
-        }
-      ],
       "styleRoles": {
         "bgVar": null,
         "fgVar": null,
@@ -3087,6 +5297,7 @@
         "styled": 0,
         "entriesBaseline": 63,
         "entriesStyled": 63,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -3146,6 +5357,17 @@
           "bg": "rgb(244,243,235)"
         }
       ],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": null,
         "fgVar": null,
@@ -3160,108 +5382,6 @@
     },
     {
       "kit": "kit-paper-collage",
-      "styleId": "midnight-launch",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 46,
-        "entriesStyled": 46,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 6.2,
-        "selector": "span.cw",
-        "text": "trạm",
-        "ratio": 3.64,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(192,57,43)",
-        "bg": "rgb(10,10,11)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [
-        {
-          "time": 6.2,
-          "selector": "span.cw",
-          "text": "trạm",
-          "ratio": 3.89,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(192,57,43)",
-          "bg": "rgb(232,217,181)"
-        },
-        {
-          "time": 18.6,
-          "selector": "span.cw",
-          "text": "hạt",
-          "ratio": 3.89,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(192,57,43)",
-          "bg": "rgb(232,217,181)"
-        },
-        {
-          "time": 31,
-          "selector": "span.cw",
-          "text": "đúng",
-          "ratio": 3.89,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(192,57,43)",
-          "bg": "rgb(232,217,181)"
-        },
-        {
-          "time": 6.2,
-          "selector": "span.cw",
-          "text": "trạm",
-          "ratio": 3.64,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(192,57,43)",
-          "bg": "rgb(10,10,11)"
-        },
-        {
-          "time": 18.6,
-          "selector": "span.cw",
-          "text": "hạt",
-          "ratio": 3.64,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(192,57,43)",
-          "bg": "rgb(10,10,11)"
-        },
-        {
-          "time": 31,
-          "selector": "span.cw",
-          "text": "đúng",
-          "ratio": 3.64,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(192,57,43)",
-          "bg": "rgb(10,10,11)"
-        }
-      ],
-      "styleRoles": {
-        "bgVar": null,
-        "fgVar": "ink",
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {},
-          "fg": {
-            "ink": 1
-          }
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "kit-paper-collage",
       "styleId": "mono-changelog",
       "verdict": "PASS",
       "counts": {
@@ -3269,6 +5389,7 @@
         "styled": 0,
         "entriesBaseline": 46,
         "entriesStyled": 46,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -3318,6 +5439,17 @@
           "bg": "rgb(232,217,181)"
         }
       ],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": null,
         "fgVar": "ink",
@@ -3334,49 +5466,6 @@
     },
     {
       "kit": "kit-product-launch",
-      "styleId": "midnight-launch",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 42,
-        "entriesStyled": 42,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 7.2,
-        "selector": "span.idx",
-        "text": "1",
-        "ratio": 5.86,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(26,12,2)",
-        "bg": "rgb(226,109,24)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": "ink",
-        "fgVar": "paper",
-        "inverted": true,
-        "swapped": true,
-        "votes": {
-          "bg": {
-            "ink": 2
-          },
-          "fg": {
-            "paper": 6
-          }
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "kit-product-launch",
       "styleId": "mono-changelog",
       "verdict": "PASS",
       "counts": {
@@ -3384,6 +5473,7 @@
         "styled": 0,
         "entriesBaseline": 42,
         "entriesStyled": 42,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -3402,6 +5492,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--ink",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#0a0a0a",
+        "paperL": 0.3,
+        "dark": false,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": "ink",
         "fgVar": "paper",
@@ -3420,45 +5521,6 @@
     },
     {
       "kit": "kit-science-paper",
-      "styleId": "midnight-launch",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 71,
-        "entriesStyled": 71,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 180,
-        "selector": "div.mf-close-cta",
-        "text": "ĐỌC BÀI GỐC QUA DOI",
-        "ratio": 4.1,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(255,91,58)",
-        "bg": "rgb(28,56,49)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": null,
-        "fgVar": null,
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {},
-          "fg": {}
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "kit-science-paper",
       "styleId": "mono-changelog",
       "verdict": "PASS",
       "counts": {
@@ -3466,6 +5528,7 @@
         "styled": 0,
         "entriesBaseline": 71,
         "entriesStyled": 71,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -3484,45 +5547,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": null,
-        "fgVar": null,
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {},
-          "fg": {}
-        }
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
       },
-      "errors": []
-    },
-    {
-      "kit": "kit-stickman-meme",
-      "styleId": "midnight-launch",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 19,
-        "entriesStyled": 19,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 5.6,
-        "selector": "text",
-        "text": "₫",
-        "ratio": 3.4,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(255,233,228)",
-        "bg": "rgb(229,72,47)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
       "styleRoles": {
         "bgVar": null,
         "fgVar": null,
@@ -3544,6 +5579,7 @@
         "styled": 0,
         "entriesBaseline": 19,
         "entriesStyled": 19,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -3562,6 +5598,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": null,
         "fgVar": null,
@@ -3576,47 +5623,6 @@
     },
     {
       "kit": "kit-system-decode",
-      "styleId": "midnight-launch",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 122,
-        "entriesStyled": 122,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 54,
-        "selector": "div.num",
-        "text": "04",
-        "ratio": 3.11,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(42,6,5)",
-        "bg": "rgb(170,64,56)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": null,
-        "fgVar": "ink",
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {},
-          "fg": {
-            "ink": 1
-          }
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "kit-system-decode",
       "styleId": "mono-changelog",
       "verdict": "PASS",
       "counts": {
@@ -3624,6 +5630,7 @@
         "styled": 0,
         "entriesBaseline": 122,
         "entriesStyled": 122,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -3642,6 +5649,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": null,
         "fgVar": "ink",
@@ -3658,49 +5676,6 @@
     },
     {
       "kit": "kit-travel-spot",
-      "styleId": "midnight-launch",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 44,
-        "entriesStyled": 44,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 4.5,
-        "selector": "div.scene-eyebrow",
-        "text": "ĐỊNH VỊ CHUYẾN ĐI",
-        "ratio": 5.87,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(255,91,58)",
-        "bg": "rgb(18,23,22)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": "ink",
-        "fgVar": "paper",
-        "inverted": true,
-        "swapped": true,
-        "votes": {
-          "bg": {
-            "ink": 3
-          },
-          "fg": {
-            "paper": 8
-          }
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "kit-travel-spot",
       "styleId": "mono-changelog",
       "verdict": "PASS",
       "counts": {
@@ -3708,6 +5683,7 @@
         "styled": 0,
         "entriesBaseline": 44,
         "entriesStyled": 44,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -3726,6 +5702,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--ink",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#0a0a0a",
+        "paperL": 0.3,
+        "dark": false,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": "ink",
         "fgVar": "paper",
@@ -3744,49 +5731,6 @@
     },
     {
       "kit": "kit-website-build-reel",
-      "styleId": "midnight-launch",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 94,
-        "entriesStyled": 94,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 2,
-        "selector": "span",
-        "text": "Agent",
-        "ratio": 5.46,
-        "wcagAA": true,
-        "large": false,
-        "fg": "rgb(255,255,255)",
-        "bg": "rgb(154,90,18)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": "paper",
-        "fgVar": "ink",
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {
-            "paper": 2
-          },
-          "fg": {
-            "ink": 4
-          }
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "kit-website-build-reel",
       "styleId": "mono-changelog",
       "verdict": "PASS",
       "counts": {
@@ -3794,60 +5738,18 @@
         "styled": 0,
         "entriesBaseline": 94,
         "entriesStyled": 94,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
-        "time": 2,
-        "selector": "span",
-        "text": "Agent",
-        "ratio": 5.46,
-        "wcagAA": true,
-        "large": false,
-        "fg": "rgb(255,255,255)",
-        "bg": "rgb(154,90,18)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": "paper",
-        "fgVar": "ink",
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {
-            "paper": 2
-          },
-          "fg": {
-            "ink": 4
-          }
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "kit-whiteboard-draw",
-      "styleId": "midnight-launch",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 45,
-        "entriesStyled": 45,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 45.9,
-        "selector": "div.wb-hand.big",
-        "text": "LỖ",
-        "ratio": 6.02,
+        "time": 6,
+        "selector": "div.tag",
+        "text": "Kiểu video",
+        "ratio": 4.4,
         "wcagAA": true,
         "large": true,
-        "fg": "rgb(255,91,58)",
-        "bg": "rgb(19,19,20)"
+        "fg": "rgb(192,57,43)",
+        "bg": "rgb(231,231,231)"
       },
       "introduced": [],
       "preexisting": [],
@@ -3855,6 +5757,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -3862,11 +5775,10 @@
         "swapped": false,
         "votes": {
           "bg": {
-            "paper": 2,
-            "ink": 1
+            "paper": 1
           },
           "fg": {
-            "ink": 5
+            "ink": 1
           }
         }
       },
@@ -3881,6 +5793,7 @@
         "styled": 0,
         "entriesBaseline": 45,
         "entriesStyled": 45,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -3899,6 +5812,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -3918,24 +5842,25 @@
     },
     {
       "kit": "kit-woodcut-film",
-      "styleId": "midnight-launch",
+      "styleId": "mono-changelog",
       "verdict": "PASS",
       "counts": {
         "baseline": 0,
         "styled": 0,
         "entriesBaseline": 36,
         "entriesStyled": 36,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
         "time": 16.5,
         "selector": "span.cw",
         "text": "lửa,",
-        "ratio": 3.39,
+        "ratio": 3.36,
         "wcagAA": true,
         "large": true,
-        "fg": "rgb(131,131,132)",
-        "bg": "rgb(242,242,243)"
+        "fg": "rgb(125,125,125)",
+        "bg": "rgb(232,232,232)"
       },
       "introduced": [],
       "preexisting": [],
@@ -4057,305 +5982,134 @@
           "time": 16.5,
           "selector": "span.cw",
           "text": "lửa,",
-          "ratio": 3.39,
+          "ratio": 3.36,
           "wcagAA": true,
           "large": true,
-          "fg": "rgb(131,131,132)",
-          "bg": "rgb(242,242,243)"
+          "fg": "rgb(125,125,125)",
+          "bg": "rgb(232,232,232)"
         },
         {
           "time": 16.5,
           "selector": "span.cw",
           "text": "người",
-          "ratio": 3.39,
+          "ratio": 3.36,
           "wcagAA": true,
           "large": true,
-          "fg": "rgb(131,131,132)",
-          "bg": "rgb(242,242,243)"
+          "fg": "rgb(125,125,125)",
+          "bg": "rgb(232,232,232)"
         },
         {
           "time": 16.5,
           "selector": "span.cw",
           "text": "ta",
-          "ratio": 3.39,
+          "ratio": 3.36,
           "wcagAA": true,
           "large": true,
-          "fg": "rgb(131,131,132)",
-          "bg": "rgb(242,242,243)"
+          "fg": "rgb(125,125,125)",
+          "bg": "rgb(232,232,232)"
         },
         {
           "time": 16.5,
           "selector": "span.cw",
           "text": "ngồi",
-          "ratio": 3.39,
+          "ratio": 3.36,
           "wcagAA": true,
           "large": true,
-          "fg": "rgb(131,131,132)",
-          "bg": "rgb(242,242,243)"
+          "fg": "rgb(125,125,125)",
+          "bg": "rgb(232,232,232)"
         },
         {
           "time": 82.5,
           "selector": "span.cw",
           "text": "dài",
-          "ratio": 3.39,
+          "ratio": 3.36,
           "wcagAA": true,
           "large": true,
-          "fg": "rgb(131,131,132)",
-          "bg": "rgb(242,242,243)"
+          "fg": "rgb(125,125,125)",
+          "bg": "rgb(232,232,232)"
         },
         {
           "time": 82.5,
           "selector": "span.cw",
           "text": "ra.",
-          "ratio": 3.39,
+          "ratio": 3.36,
           "wcagAA": true,
           "large": true,
-          "fg": "rgb(131,131,132)",
-          "bg": "rgb(242,242,243)"
+          "fg": "rgb(125,125,125)",
+          "bg": "rgb(232,232,232)"
         },
         {
           "time": 115.5,
           "selector": "span.cw",
           "text": "một",
-          "ratio": 3.39,
+          "ratio": 3.36,
           "wcagAA": true,
           "large": true,
-          "fg": "rgb(131,131,132)",
-          "bg": "rgb(242,242,243)"
+          "fg": "rgb(125,125,125)",
+          "bg": "rgb(232,232,232)"
         },
         {
           "time": 115.5,
           "selector": "span.cw",
           "text": "làng",
-          "ratio": 3.39,
+          "ratio": 3.36,
           "wcagAA": true,
           "large": true,
-          "fg": "rgb(131,131,132)",
-          "bg": "rgb(242,242,243)"
+          "fg": "rgb(125,125,125)",
+          "bg": "rgb(232,232,232)"
         },
         {
           "time": 115.5,
           "selector": "span.cw",
           "text": "trong",
-          "ratio": 3.39,
+          "ratio": 3.36,
           "wcagAA": true,
           "large": true,
-          "fg": "rgb(131,131,132)",
-          "bg": "rgb(242,242,243)"
+          "fg": "rgb(125,125,125)",
+          "bg": "rgb(232,232,232)"
         },
         {
           "time": 115.5,
           "selector": "span.cw",
           "text": "một",
-          "ratio": 3.39,
+          "ratio": 3.36,
           "wcagAA": true,
           "large": true,
-          "fg": "rgb(131,131,132)",
-          "bg": "rgb(242,242,243)"
+          "fg": "rgb(125,125,125)",
+          "bg": "rgb(232,232,232)"
         },
         {
           "time": 115.5,
           "selector": "span.cw",
           "text": "đêm.",
-          "ratio": 3.41,
+          "ratio": 3.36,
           "wcagAA": true,
           "large": true,
-          "fg": "rgb(131,131,132)",
-          "bg": "rgb(243,243,243)"
+          "fg": "rgb(125,125,125)",
+          "bg": "rgb(232,232,232)"
         }
       ],
-      "styleRoles": {
-        "bgVar": null,
-        "fgVar": null,
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {},
-          "fg": {}
-        }
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
       },
-      "errors": []
-    },
-    {
-      "kit": "kit-woodcut-film",
-      "styleId": "mono-changelog",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 36,
-        "entriesStyled": 36,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 16.5,
-        "selector": "span.cw",
-        "text": "lửa,",
-        "ratio": 4.79,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(130,130,130)",
-        "bg": "rgb(20,20,20)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [
-        {
-          "time": 16.5,
-          "selector": "span.cw",
-          "text": "lửa,",
-          "ratio": 3.9,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(141,131,118)",
-          "bg": "rgb(50,39,31)"
-        },
-        {
-          "time": 16.5,
-          "selector": "span.cw",
-          "text": "người",
-          "ratio": 3.9,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(141,131,118)",
-          "bg": "rgb(50,39,31)"
-        },
-        {
-          "time": 16.5,
-          "selector": "span.cw",
-          "text": "ta",
-          "ratio": 3.9,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(141,131,118)",
-          "bg": "rgb(50,39,31)"
-        },
-        {
-          "time": 16.5,
-          "selector": "span.cw",
-          "text": "ngồi",
-          "ratio": 3.9,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(141,131,118)",
-          "bg": "rgb(50,39,31)"
-        },
-        {
-          "time": 82.5,
-          "selector": "span.cw",
-          "text": "dài",
-          "ratio": 3.87,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(141,131,118)",
-          "bg": "rgb(50,40,31)"
-        },
-        {
-          "time": 82.5,
-          "selector": "span.cw",
-          "text": "ra.",
-          "ratio": 3.87,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(141,131,118)",
-          "bg": "rgb(50,40,31)"
-        },
-        {
-          "time": 115.5,
-          "selector": "span.cw",
-          "text": "một",
-          "ratio": 3.87,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(141,131,118)",
-          "bg": "rgb(50,40,31)"
-        },
-        {
-          "time": 115.5,
-          "selector": "span.cw",
-          "text": "làng",
-          "ratio": 3.87,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(141,131,118)",
-          "bg": "rgb(50,40,31)"
-        },
-        {
-          "time": 115.5,
-          "selector": "span.cw",
-          "text": "trong",
-          "ratio": 3.9,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(141,131,118)",
-          "bg": "rgb(50,39,31)"
-        },
-        {
-          "time": 115.5,
-          "selector": "span.cw",
-          "text": "một",
-          "ratio": 3.9,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(141,131,118)",
-          "bg": "rgb(50,39,31)"
-        },
-        {
-          "time": 115.5,
-          "selector": "span.cw",
-          "text": "đêm.",
-          "ratio": 3.87,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(141,131,118)",
-          "bg": "rgb(50,40,31)"
-        }
-      ],
-      "styleRoles": {
-        "bgVar": null,
-        "fgVar": null,
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {},
-          "fg": {}
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "moi-ve-5-mau-ao-he",
-      "styleId": "midnight-launch",
-      "verdict": "NO-TEXT",
-      "reason": "không có phần tử chữ nào đo được (entriesBaseline = 0): kit không dựng chữ bằng DOM/CSS, không phải kit tương phản kém",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 0,
-        "entriesStyled": 0
-      },
-      "worst": null,
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
       "styleRoles": {
         "bgVar": "paper",
-        "fgVar": "ink",
+        "fgVar": null,
         "inverted": false,
         "swapped": false,
         "votes": {
           "bg": {
-            "paper": 4
+            "paper": 1
           },
-          "fg": {
-            "ink": 4
-          }
+          "fg": {}
         }
       },
       "errors": []
@@ -4369,7 +6123,8 @@
         "baseline": 0,
         "styled": 0,
         "entriesBaseline": 0,
-        "entriesStyled": 0
+        "entriesStyled": 0,
+        "stuck": 0
       },
       "worst": null,
       "introduced": [],
@@ -4378,6 +6133,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -4396,50 +6162,6 @@
     },
     {
       "kit": "nha-toi-ban-dau-dau-phong",
-      "styleId": "midnight-launch",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 46,
-        "entriesStyled": 46,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 4.77,
-        "selector": "div.jl-title",
-        "text": "100% đậu Quảng Ngãi",
-        "ratio": 5.46,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(255,91,58)",
-        "bg": "rgb(29,29,30)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": "paper",
-        "fgVar": "ink",
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {
-            "paper": 2
-          },
-          "fg": {
-            "ink": 13,
-            "paper": 2
-          }
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "nha-toi-ban-dau-dau-phong",
       "styleId": "mono-changelog",
       "verdict": "PASS",
       "counts": {
@@ -4447,6 +6169,7 @@
         "styled": 0,
         "entriesBaseline": 46,
         "entriesStyled": 46,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -4465,6 +6188,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -4484,49 +6218,6 @@
     },
     {
       "kit": "nha-toi-ban-dua-luoi-hoang",
-      "styleId": "midnight-launch",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 28,
-        "entriesStyled": 28,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 5.1,
-        "selector": "span",
-        "text": "CHỌN LỌC",
-        "ratio": 4.16,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(192,57,43)",
-        "bg": "rgb(233,224,209)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": "paper",
-        "fgVar": "ink",
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {
-            "paper": 2
-          },
-          "fg": {
-            "ink": 10
-          }
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "nha-toi-ban-dua-luoi-hoang",
       "styleId": "mono-changelog",
       "verdict": "PASS",
       "counts": {
@@ -4534,6 +6225,7 @@
         "styled": 0,
         "entriesBaseline": 28,
         "entriesStyled": 28,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -4583,6 +6275,17 @@
           "bg": "rgb(231,231,231)"
         }
       ],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -4601,50 +6304,6 @@
     },
     {
       "kit": "nha-toi-ban-kho-muc-duc",
-      "styleId": "midnight-launch",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 32,
-        "entriesStyled": 32,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 3.63,
-        "selector": "div.jl-title",
-        "text": "Phơi thiếu nắng, mỏng tanh",
-        "ratio": 5.46,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(255,91,58)",
-        "bg": "rgb(29,29,30)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": "paper",
-        "fgVar": "ink",
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {
-            "paper": 2
-          },
-          "fg": {
-            "ink": 13,
-            "paper": 2
-          }
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "nha-toi-ban-kho-muc-duc",
       "styleId": "mono-changelog",
       "verdict": "PASS",
       "counts": {
@@ -4652,6 +6311,7 @@
         "styled": 0,
         "entriesBaseline": 32,
         "entriesStyled": 32,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -4670,6 +6330,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -4689,50 +6360,6 @@
     },
     {
       "kit": "nha-toi-ban-mat-ong-rung",
-      "styleId": "midnight-launch",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 29,
-        "entriesStyled": 29,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 1.47,
-        "selector": "span.cw",
-        "text": "đường,",
-        "ratio": 5.46,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(255,91,58)",
-        "bg": "rgb(29,29,30)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": "paper",
-        "fgVar": "ink",
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {
-            "paper": 3
-          },
-          "fg": {
-            "ink": 20,
-            "paper": 1
-          }
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "nha-toi-ban-mat-ong-rung",
       "styleId": "mono-changelog",
       "verdict": "PASS",
       "counts": {
@@ -4740,6 +6367,7 @@
         "styled": 0,
         "entriesBaseline": 29,
         "entriesStyled": 29,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -4809,6 +6437,17 @@
           "bg": "rgb(231,231,231)"
         }
       ],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -4828,49 +6467,6 @@
     },
     {
       "kit": "option-compare-editors-9x16",
-      "styleId": "midnight-launch",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 64,
-        "entriesStyled": 64,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 45.155,
-        "selector": "span.cw",
-        "text": "lại",
-        "ratio": 5.65,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(141,141,142)",
-        "bg": "rgb(18,18,19)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": "paper",
-        "fgVar": "ink",
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {
-            "paper": 4
-          },
-          "fg": {
-            "ink": 17
-          }
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "option-compare-editors-9x16",
       "styleId": "mono-changelog",
       "verdict": "PASS",
       "counts": {
@@ -4878,6 +6474,7 @@
         "styled": 0,
         "entriesBaseline": 64,
         "entriesStyled": 64,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -4987,6 +6584,17 @@
           "bg": "rgb(243,242,242)"
         }
       ],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -5005,70 +6613,6 @@
     },
     {
       "kit": "so-sanh-suc-manh-giua-gemini",
-      "styleId": "midnight-launch",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 16,
-        "entriesStyled": 16,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 36,
-        "selector": "span.seg-txt",
-        "text": "Cách nó hoạt động.",
-        "ratio": 4.89,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(224,72,72)",
-        "bg": "rgb(10,10,11)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [
-        {
-          "time": 7.2,
-          "selector": "span.cw",
-          "text": "lưu",
-          "ratio": 3.27,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(129,134,141)",
-          "bg": "rgb(242,242,242)"
-        },
-        {
-          "time": 7.2,
-          "selector": "span.cw",
-          "text": "ý.",
-          "ratio": 3.27,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(129,134,141)",
-          "bg": "rgb(242,242,242)"
-        }
-      ],
-      "styleRoles": {
-        "bgVar": "paper",
-        "fgVar": "ink",
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {
-            "paper": 2
-          },
-          "fg": {
-            "ink": 6
-          }
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "so-sanh-suc-manh-giua-gemini",
       "styleId": "mono-changelog",
       "verdict": "PASS",
       "counts": {
@@ -5076,6 +6620,7 @@
         "styled": 0,
         "entriesBaseline": 16,
         "entriesStyled": 16,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -5135,6 +6680,17 @@
           "bg": "rgb(250,250,250)"
         }
       ],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -5153,49 +6709,6 @@
     },
     {
       "kit": "tech-brief-wifi7-9x16",
-      "styleId": "midnight-launch",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 71,
-        "entriesStyled": 71,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 25.8,
-        "selector": "small",
-        "text": "802.11be",
-        "ratio": 6.61,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(157,161,161)",
-        "bg": "rgb(18,29,27)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": "paper",
-        "fgVar": "ink",
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {
-            "paper": 2
-          },
-          "fg": {
-            "ink": 5
-          }
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "tech-brief-wifi7-9x16",
       "styleId": "mono-changelog",
       "verdict": "PASS",
       "counts": {
@@ -5203,6 +6716,7 @@
         "styled": 0,
         "entriesBaseline": 71,
         "entriesStyled": 71,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -5221,6 +6735,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -5239,49 +6764,6 @@
     },
     {
       "kit": "test6-product-promo-9x16",
-      "styleId": "midnight-launch",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 14,
-        "entriesStyled": 14,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 16.218,
-        "selector": "em",
-        "text": "nhà vườn",
-        "ratio": 3.9,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(74,47,0)",
-        "bg": "rgb(190,134,38)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": "paper",
-        "fgVar": "ink",
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {
-            "paper": 4
-          },
-          "fg": {
-            "ink": 4
-          }
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "test6-product-promo-9x16",
       "styleId": "mono-changelog",
       "verdict": "PASS",
       "counts": {
@@ -5289,17 +6771,18 @@
         "styled": 0,
         "entriesBaseline": 14,
         "entriesStyled": 14,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
-        "time": 16.218,
-        "selector": "em",
-        "text": "nhà vườn",
-        "ratio": 3.9,
+        "time": 5.406,
+        "selector": "div.price",
+        "text": "320.000đ",
+        "ratio": 5.44,
         "wcagAA": true,
         "large": true,
-        "fg": "rgb(74,47,0)",
-        "bg": "rgb(190,134,38)"
+        "fg": "rgb(255,255,255)",
+        "bg": "rgb(192,57,43)"
       },
       "introduced": [],
       "preexisting": [],
@@ -5307,6 +6790,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -5314,54 +6808,10 @@
         "swapped": false,
         "votes": {
           "bg": {
-            "paper": 4
+            "paper": 1
           },
           "fg": {
-            "ink": 4
-          }
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "video-ban-kho-muc-duc-loi",
-      "styleId": "midnight-launch",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 35,
-        "entriesStyled": 35,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 4.83,
-        "selector": "div.jl-title",
-        "text": "Đức Lợi dày mình",
-        "ratio": 5.46,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(255,91,58)",
-        "bg": "rgb(29,29,30)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": "paper",
-        "fgVar": "ink",
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {
-            "paper": 2
-          },
-          "fg": {
-            "ink": 13,
-            "paper": 2
+            "ink": 1
           }
         }
       },
@@ -5376,6 +6826,7 @@
         "styled": 0,
         "entriesBaseline": 35,
         "entriesStyled": 35,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -5394,6 +6845,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -5413,49 +6875,6 @@
     },
     {
       "kit": "video-videoagent-kit-9x16",
-      "styleId": "midnight-launch",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 53,
-        "entriesStyled": 53,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 40,
-        "selector": "span.note",
-        "text": "chọn tool",
-        "ratio": 6.15,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(159,165,164)",
-        "bg": "rgb(23,40,36)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": "paper",
-        "fgVar": "ink",
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {
-            "paper": 2
-          },
-          "fg": {
-            "ink": 5
-          }
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "video-videoagent-kit-9x16",
       "styleId": "mono-changelog",
       "verdict": "PASS",
       "counts": {
@@ -5463,6 +6882,7 @@
         "styled": 0,
         "entriesBaseline": 53,
         "entriesStyled": 53,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -5481,6 +6901,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -5499,49 +6930,6 @@
     },
     {
       "kit": "vua-xoai-nha-toi-moi-hai",
-      "styleId": "midnight-launch",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 27,
-        "entriesStyled": 27,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 1.6,
-        "selector": "span.cw",
-        "text": "nguyên",
-        "ratio": 5.46,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(255,91,58)",
-        "bg": "rgb(29,29,30)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": "paper",
-        "fgVar": "ink",
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {
-            "paper": 2
-          },
-          "fg": {
-            "ink": 10
-          }
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "vua-xoai-nha-toi-moi-hai",
       "styleId": "mono-changelog",
       "verdict": "PASS",
       "counts": {
@@ -5549,6 +6937,7 @@
         "styled": 0,
         "entriesBaseline": 27,
         "entriesStyled": 27,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -5608,6 +6997,17 @@
           "bg": "rgb(231,231,231)"
         }
       ],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -5626,50 +7026,6 @@
     },
     {
       "kit": "xin-gioi-thieu-voi-moi-nguoi-6",
-      "styleId": "midnight-launch",
-      "verdict": "PASS",
-      "counts": {
-        "baseline": 0,
-        "styled": 0,
-        "entriesBaseline": 13,
-        "entriesStyled": 13,
-        "vanished": 0
-      },
-      "worst": {
-        "time": 3.75,
-        "selector": "div.jl-title",
-        "text": "Xin gIới thiệu với mọi",
-        "ratio": 5.46,
-        "wcagAA": true,
-        "large": true,
-        "fg": "rgb(255,91,58)",
-        "bg": "rgb(29,29,30)"
-      },
-      "introduced": [],
-      "preexisting": [],
-      "styledViolations": [],
-      "vanished": [],
-      "appeared": [],
-      "captionWarnings": [],
-      "styleRoles": {
-        "bgVar": "paper",
-        "fgVar": "ink",
-        "inverted": false,
-        "swapped": false,
-        "votes": {
-          "bg": {
-            "paper": 2
-          },
-          "fg": {
-            "ink": 13,
-            "paper": 2
-          }
-        }
-      },
-      "errors": []
-    },
-    {
-      "kit": "xin-gioi-thieu-voi-moi-nguoi-6",
       "styleId": "mono-changelog",
       "verdict": "PASS",
       "counts": {
@@ -5677,6 +7033,7 @@
         "styled": 0,
         "entriesBaseline": 13,
         "entriesStyled": 13,
+        "stuck": 0,
         "vanished": 0
       },
       "worst": {
@@ -5695,6 +7052,17 @@
       "vanished": [],
       "appeared": [],
       "captionWarnings": [],
+      "stuck": [],
+      "surface": {
+        "ok": true,
+        "bgRole": "--paper",
+        "bgValue": "#fafafa",
+        "bgL": 95.6,
+        "paperValue": "#fafafa",
+        "paperL": 95.6,
+        "dark": false,
+        "stuckCount": 0
+      },
       "styleRoles": {
         "bgVar": "paper",
         "fgVar": "ink",

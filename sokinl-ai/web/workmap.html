@@ -39,7 +39,7 @@
   .dot.fin{background:var(--ink);color:#fff}
   .stepbody{padding:2px 0 20px}
   .stitle{font-weight:750;font-size:17px;margin:0 0 3px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-  .where{font:600 11px/1 ui-monospace,Menlo,monospace;background:#efece4;color:#4a4740;padding:4px 7px;border-radius:5px;letter-spacing:.02em}
+  .where{font:600 12px/1 ui-monospace,Menlo,monospace;background:#efece4;color:#4a4740;padding:4px 7px;border-radius:5px;letter-spacing:.02em}
   .sdesc{margin:0;color:#4a4740;font-size:15px}
   .sdesc .you{font-weight:650;color:var(--ink)}
   .sdesc .mac{color:var(--mut)}
@@ -47,11 +47,11 @@
   .kits{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px}
   .kit{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c,var(--edu));border-radius:var(--r);padding:14px 15px 13px}
   .kit h3{margin:0 0 2px;font-size:16.5px;letter-spacing:-.01em}
-  .kit .id{font:600 11px/1.6 ui-monospace,Menlo,monospace;color:var(--mut)}
+  .kit .id{font:600 12px/1.6 ui-monospace,Menlo,monospace;color:var(--mut)}
   .kit p{margin:8px 0 0;font-size:13.6px;line-height:1.45;color:#45423c}
   .kit p b{color:var(--ink)}
   .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
-  .tag{font:600 11px/1 -apple-system,sans-serif;padding:4px 7px;border-radius:20px;background:#efece4;color:#4a4740}
+  .tag{font:600 12px/1 -apple-system,sans-serif;padding:4px 7px;border-radius:20px;background:#efece4;color:#4a4740}
   .tag.hot{background:#fff1e6;color:var(--sell)}
   .tag.a{background:#e7f5f2;color:var(--edu)}
   .tag.v{background:#f0eafd;color:var(--story)}
@@ -61,7 +61,7 @@
   td{padding:11px 12px;border-top:1px solid #eae6dc;vertical-align:top}
   td.tt{font-weight:700;white-space:nowrap}
   code{font:600 12.5px/1 ui-monospace,Menlo,monospace;background:#efece4;padding:3px 5px;border-radius:4px;color:#3f3c37;overflow-wrap:anywhere}
-  .pill{display:inline-block;font-size:11.5px;font-weight:750;padding:3px 8px;border-radius:20px;white-space:nowrap}
+  .pill{display:inline-block;font-size:12px;font-weight:750;padding:3px 8px;border-radius:20px;white-space:nowrap}
   .use{background:#dcfce7;color:#166534}
   .old{background:#fee2e2;color:#991b1b}
   .exp{background:#fef3c7;color:#92400e}
@@ -69,8 +69,8 @@
   /* ---------- pipeline box ---------- */
   .pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px}
   .pbox{position:relative;border:1.5px dashed var(--line);border-radius:10px;padding:14px 14px 12px;background:#fffefb}
-  .pbox .n{position:absolute;top:-10px;left:12px;background:var(--ink);color:#fff;font:700 11px/1 ui-monospace,Menlo,monospace;padding:3px 7px;border-radius:5px}
-  .pbox .k{font:700 10.5px/1 ui-monospace,Menlo,monospace;color:var(--mut);letter-spacing:.07em}
+  .pbox .n{position:absolute;top:-10px;left:12px;background:var(--ink);color:#fff;font:700 12px/1 ui-monospace,Menlo,monospace;padding:3px 7px;border-radius:5px}
+  .pbox .k{font:700 12px/1 ui-monospace,Menlo,monospace;color:var(--mut);letter-spacing:.07em}
   .pbox .v{font-weight:750;font-size:14.5px;margin-top:7px}
   .pbox .d{font-size:12.6px;color:#57534b;margin-top:4px;line-height:1.42}
   .pbox.end{border-color:var(--ok);border-style:solid;background:#f4fbf6}
@@ -334,11 +334,6 @@
         <td class="tt"><code>/login</code></td><td>Cổng mật khẩu</td>
         <td>Chỉ bật khi máy chủ có đặt <code>SOKINL_ACCESS_TOKEN</code>. Hiện tại mở, không hỏi.</td>
         <td><span class="pill sub">KHI BẬT KHOÁ</span></td>
-      </tr>
-      <tr>
-        <td class="tt"><code>:4318</code></td><td>SoKinL Flow</td>
-        <td>Xưởng <b>riêng</b> để làm phim bằng footage AI (Google Flow/Veo) — giữ khuôn mặt, góc máy. Không dùng cho explainer thường.</td>
-        <td><span class="pill use">DÙNG KHI CẦN</span></td>
       </tr>
     </tbody>
   </table>

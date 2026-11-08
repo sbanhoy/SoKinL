@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-08T04:09:58.001Z",
+  "generatedAt": "2026-11-08T06:35:53.345Z",
   "styleId": "midnight-launch",
-  "command": "node tools/kit-style-contrast.mjs --jobs 3 --surface-report --no-contrast-report",
+  "command": "node tools/kit-style-contrast.mjs --both-styles --surface-report",
   "thresholds": {
     "whiteMin": 235,
     "minArea": 2000,
@@ -11,13 +11,273 @@
     "minVisibleOpacity": 0.05
   },
   "totals": {
-    "kits": 52,
+    "kits": 104,
     "stuck": 0,
     "elements": 0,
-    "probed": 52,
+    "probed": 104,
     "probeErrors": 0
   },
   "kits": [
+    {
+      "kit": "capcut-premiere-hay-ai-editor-cho-2",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "chom-chom-long-khanh-45k-kg",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "chom-chom-vuon-quang-ngai-chi",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "comic-hype-free-music-sfx-9x16",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "con-noi-i-very-like",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "con-toi-noi-i-m-agree",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "con-toi-noi-i-m-agree-moi",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "dau-lac-nguyen-chat-duoc-khep",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "day-la-minh-nhot-1-dop",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "demo-farm-market-v2-chanh-mat-ong",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "demo-nha-vuon-chanh-mat-ong",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "explainer-ai-music-license-9x16",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "gemini-4-agron-vs-claude-fable",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "gioi-thieu-toi-la-kien-truc",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "hay-giai-thich-du-an-doanh",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "kit-animated-lecture",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "kit-app-teardown",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "kit-beat-motion",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "kit-cinematic-explain",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "kit-documentary",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "kit-english-listening",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "kit-hiring",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "kit-kids-story",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "kit-kinetic-type",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "kit-learning-path",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "kit-mascot-3d",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "kit-math-formula",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "kit-myth-busting",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "kit-news-reel",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "kit-niche-explainer",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "kit-paper-collage",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "kit-product-launch",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "kit-science-paper",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "kit-stickman-meme",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "kit-system-decode",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "kit-travel-spot",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "kit-website-build-reel",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "kit-whiteboard-draw",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "kit-woodcut-film",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "moi-ve-5-mau-ao-he",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "nha-toi-ban-dau-dau-phong",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "nha-toi-ban-dua-luoi-hoang",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "nha-toi-ban-kho-muc-duc",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "nha-toi-ban-mat-ong-rung",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "option-compare-editors-9x16",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "so-sanh-suc-manh-giua-gemini",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "tech-brief-wifi7-9x16",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "test6-product-promo-9x16",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "video-ban-kho-muc-duc-loi",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "video-videoagent-kit-9x16",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "vua-xoai-nha-toi-moi-hai",
+      "stuck": 0,
+      "elements": []
+    },
+    {
+      "kit": "xin-gioi-thieu-voi-moi-nguoi-6",
+      "stuck": 0,
+      "elements": []
+    },
     {
       "kit": "capcut-premiere-hay-ai-editor-cho-2",
       "stuck": 0,

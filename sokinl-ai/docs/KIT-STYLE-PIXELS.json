@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-08T02:43:08.952Z",
+  "generatedAt": "2026-11-08T06:08:34.444Z",
   "styleId": "midnight-launch",
-  "command": "node tools/kit-style-pixels.mjs --kit test6-product-promo-9x16 --style midnight-launch",
+  "command": "node tools/kit-style-pixels.mjs --all --style midnight-launch",
   "kits": [
     {
       "kit": "capcut-premiere-hay-ai-editor-cho-2",
@@ -194,8 +194,8 @@
         "swapped": false,
         "votes": {
           "bg": {
-            "ink": 3,
-            "paper": 5
+            "paper": 5,
+            "ink": 1
           },
           "fg": {
             "ink": 5,
@@ -726,7 +726,7 @@
         "votes": {
           "bg": {
             "paper": 15,
-            "ink": 6
+            "ink": 7
           },
           "fg": {
             "ink": 23,
@@ -812,12 +812,12 @@
         0.892
       ],
       "afterLums": [
-        0.114,
-        0.121,
+        0.112,
+        0.119,
         0.115
       ],
-      "delta": -0.766,
-      "reason": "Style tối đi đúng hướng: trước 0.883 → sau 0.117, delta -0.766, 3/3 mốc đổi ≥0.10 (-0.77 / -0.752 / -0.777)",
+      "delta": -0.768,
+      "reason": "Style tối đi đúng hướng: trước 0.883 → sau 0.115, delta -0.768, 3/3 mốc đổi ≥0.10 (-0.772 / -0.754 / -0.777)",
       "roles": {
         "bgVar": null,
         "fgVar": null,
@@ -1182,12 +1182,12 @@
         0.918
       ],
       "afterLums": [
-        0.361,
+        0.36,
         0.364,
-        0.163
+        0.162
       ],
       "delta": -0.613,
-      "reason": "Style tối đi đúng hướng: trước 0.909 → sau 0.296, delta -0.613, 3/3 mốc đổi ≥0.10 (-0.543 / -0.54 / -0.755)",
+      "reason": "Style tối đi đúng hướng: trước 0.909 → sau 0.295, delta -0.613, 3/3 mốc đổi ≥0.10 (-0.544 / -0.54 / -0.756)",
       "roles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -2024,24 +2024,26 @@
         0.59
       ],
       "afterLums": [
-        0.181,
-        0.186,
-        0.19
+        0.093,
+        0.095,
+        0.099
       ],
-      "delta": -0.359,
-      "reason": "Style tối đi đúng hướng: trước 0.544 → sau 0.186, delta -0.359, 3/3 mốc đổi ≥0.10 (-0.472 / -0.204 / -0.4)",
+      "delta": -0.449,
+      "reason": "Style tối đi đúng hướng: trước 0.544 → sau 0.096, delta -0.449, 3/3 mốc đổi ≥0.10 (-0.56 / -0.295 / -0.491)",
       "roles": {
-        "bgVar": null,
+        "bgVar": "paper",
         "fgVar": null,
         "inverted": false
       },
       "styleRoles": {
-        "bgVar": null,
+        "bgVar": "paper",
         "fgVar": null,
         "inverted": false,
         "swapped": false,
         "votes": {
-          "bg": {},
+          "bg": {
+            "paper": 1
+          },
           "fg": {}
         }
       },

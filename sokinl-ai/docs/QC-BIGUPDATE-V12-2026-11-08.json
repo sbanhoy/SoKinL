@@ -1,0 +1,955 @@
+{
+  "report": "QC BIG UPDATE v12",
+  "file": "sokinl-ai/docs/QC-BIGUPDATE-V12-2026-11-08.json",
+  "generatedAt": "2026-11-08T12:52:51+0700",
+  "runWindow": "2026-11-08T12:48:00+0700 .. 2026-11-08T12:53:00+0700",
+  "machine": "Mac mini",
+  "cwd": "/Users/luongthanhvanlong/VScode/Content Creater",
+  "gitHead": "94e55d9",
+  "gitNote": "workspace co thay doi chua commit san tu truoc; QC nay khong tao ra",
+  "studio": {
+    "url": "http://127.0.0.1:4317",
+    "pid": 31626,
+    "state": "LISTEN",
+    "healthHttp": 200,
+    "healthBody": {
+      "ok": true,
+      "version": "1.0.0",
+      "workspace": "/Users/luongthanhvanlong/VScode/Content Creater"
+    }
+  },
+  "totals": {
+    "commandGroupsFromTask": 13,
+    "summaryGroups": 8,
+    "items": 23,
+    "pass": 21,
+    "fail": 2,
+    "na": 0,
+    "note": "13 nhom lenh theo task task-6 duoc gop thanh 8 nhom trong groupsSummary"
+  },
+  "top3": [
+    "94 PASS / 0 broken / 0 vanished / 0 stuck tren 104 dong contrast (52 kit x 2 style), con 10 dong NO-TEXT vi kit khong dung chu bang DOM",
+    "49 PASS / 3 NO-EFFECT / 0 INVERTED tren 52 kit do pixel: Style toi doi mau that, khong con kit bi lat sang",
+    "41 kit API song / 41-41 co nguon mau theo Style / 10 MCP tool / 3 the ideate tren 4317"
+  ],
+  "items": [
+    {
+      "id": "1",
+      "group": "contrast",
+      "title": "Unit test cong contrast",
+      "command": "node --test tools/kit-style-contrast.test.mjs",
+      "exitCode": 0,
+      "observed": {
+        "tests": 56,
+        "pass": 55,
+        "fail": 0,
+        "skipped": 1,
+        "cancelled": 0,
+        "todo": 0,
+        "durationMs": 72.5
+      },
+      "expected": "pass 55 / fail 0 (task khong neu so, khop thuc te)",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "id": "2",
+      "group": "contrast",
+      "title": "Contrast 52 kit x 2 style",
+      "command": "node tools/kit-style-contrast.mjs --both-styles --surface-report",
+      "exitCode": 0,
+      "observed": {
+        "pass": 94,
+        "styleBroken": 0,
+        "alreadyBroken": 0,
+        "noData": 0,
+        "unmeasured": 0,
+        "total": 104,
+        "vanished": 0,
+        "stuck": 0,
+        "noText": 10,
+        "sample": 94,
+        "reportGeneratedAt": "2026-11-08T06:35:53.346Z",
+        "surfaceStuckFile": "KIT-SURFACE-STUCK.json",
+        "stdoutTail": "báo cáo SURFACE-STUCK: sokinl-ai/docs/KIT-SURFACE-STUCK.json · {\"kits\":104,\"stuck\":0,\"elements\":0,\"probed\":104,\"probeErrors\":0}"
+      },
+      "expected": {
+        "pass": 94,
+        "broken": 0,
+        "vanished": 0,
+        "stuck": 0,
+        "noText": 10
+      },
+      "verdict": "PASS",
+      "note": "do that trong phien, khong phai --report; tat ca 4 file bao cao contrast bi ghi de",
+      "measuredAt": "2026-11-08T12:56:47+0700 .. 2026-11-08T13:35:53+0700",
+      "wallTimeSeconds": 2346,
+      "expectedMatch": true
+    },
+    {
+      "id": "3",
+      "group": "contrast",
+      "title": "Lint mau literal + do mu",
+      "command": "node tools/kit-style-contrast.mjs --lint",
+      "exitCode": 0,
+      "observed": {
+        "literalKits": 0,
+        "literalTotal": 52,
+        "blindTextKits": 6,
+        "blindTextTotal": 52,
+        "blindTextDetail": [
+          {
+            "kit": "chom-chom-vuon-quang-ngai-chi",
+            "file": "styles/fresh.css:17",
+            "value": "color: color-mix(in srgb, var(--paper, #eaf6df) 12%, var(--ink, #17301f))"
+          },
+          {
+            "kit": "day-la-minh-nhot-1-dop",
+            "file": "styles/fresh.css:17",
+            "value": "color: color-mix(in srgb, var(--paper, #eaf6df) 12%, var(--ink, #17301f))"
+          },
+          {
+            "kit": "gemini-4-agron-vs-claude-fable",
+            "file": "styles/grid-whiteboard.css:39",
+            "value": "color: color-mix(in srgb, var(--tone) 62%, #000)"
+          },
+          {
+            "kit": "gioi-thieu-toi-la-kien-truc",
+            "file": "styles.css:73",
+            "value": "color: var(--mute, color-mix(in srgb, var(--paper, #EFE6D2) 47%, black))"
+          },
+          {
+            "kit": "nha-toi-ban-mat-ong-rung",
+            "file": "styles/kraft.css:109",
+            "value": "color: color-mix(in srgb, var(--paper, #f2e6d0) 32%, white)"
+          },
+          {
+            "kit": "so-sanh-suc-manh-giua-gemini",
+            "file": "styles/grid-whiteboard.css:39",
+            "value": "color: color-mix(in srgb, var(--tone) 62%, #000)"
+          }
+        ]
+      },
+      "expected": {
+        "literal": "0/52",
+        "blindText": "6/52"
+      },
+      "verdict": "PASS",
+      "expectedMatch": true,
+      "note": "6 kit BLIND-TEXT la do mu, khong phai da dat; xem exceptions.nhomB"
+    },
+    {
+      "id": "4",
+      "group": "pixel",
+      "title": "Pixel: Style co doi mau that",
+      "command": "node tools/kit-style-pixels.mjs --all --style midnight-launch",
+      "exitCode": 0,
+      "observed": {
+        "total": 52,
+        "PASS": 49,
+        "PASS-SWAPPED": 0,
+        "NO-EFFECT": 3,
+        "INVERTED": 0,
+        "bridgeSwappedTrue": 7,
+        "bridgeSwappedKits": [
+          "kit-beat-motion",
+          "kit-english-listening",
+          "kit-hiring",
+          "kit-learning-path",
+          "kit-myth-busting",
+          "kit-product-launch",
+          "kit-travel-spot"
+        ],
+        "noEffectKits": [
+          {
+            "kit": "chom-chom-vuon-quang-ngai-chi",
+            "delta": -0.143,
+            "beforeLums": [
+              0.747,
+              0.398,
+              0.393
+            ],
+            "afterLums": [
+              0.263,
+              0.426,
+              0.421
+            ],
+            "reason": "doi qua it: truoc 0.513 -> sau 0.37, delta -0.143, 1/3 moc doi >=0.10 (-0.484 / +0.028 / +0.028)"
+          },
+          {
+            "kit": "comic-hype-free-music-sfx-9x16",
+            "delta": -0.078,
+            "beforeLums": [
+              0.478,
+              0.64,
+              0.24
+            ],
+            "afterLums": [
+              0.353,
+              0.458,
+              0.313
+            ],
+            "reason": "doi qua it: truoc 0.453 -> sau 0.375, delta -0.078, 2/3 moc doi >=0.10 (-0.125 / -0.182 / +0.073)"
+          },
+          {
+            "kit": "kit-news-reel",
+            "delta": 0,
+            "beforeLums": [
+              0.606,
+              0.282,
+              0.605
+            ],
+            "afterLums": [
+              0.606,
+              0.282,
+              0.605
+            ],
+            "reason": "doi qua it: truoc 0.498 -> sau 0.498, delta +0, 0/3 moc doi >=0.10 (+0 / +0 / +0)"
+          }
+        ],
+        "reportGeneratedAt": "2026-11-08T06:08:34.444Z"
+      },
+      "expected": {
+        "PASS": 49,
+        "NO-EFFECT": 3,
+        "INVERTED": 0
+      },
+      "verdict": "PASS",
+      "expectedMatch": true,
+      "note": "do that trong phien, khong phai --report",
+      "measuredAt": "2026-11-08T12:56:04+0700 .. 2026-11-08T13:08:34+0700",
+      "wallTimeSeconds": 750
+    },
+    {
+      "id": "5",
+      "group": "coverage",
+      "title": "Coverage nguon mau 41 kit",
+      "command": "node tools/kit-style-coverage.mjs",
+      "exitCode": 0,
+      "observed": {
+        "kitsWithColorSource": 41,
+        "kitsTotal": 41,
+        "styleId": "midnight-launch",
+        "warning": "property, review chi co ban giao palette (data/theme.json) - renderer chua doc, DSH can noi buoc render.",
+        "handoffKits": [
+          "property",
+          "review"
+        ]
+      },
+      "expected": {
+        "ratio": "41/41",
+        "note": "phai ghi lai canh bao property/review"
+      },
+      "verdict": "PASS",
+      "expectedMatch": true,
+      "note": "kiem lai thuc te: 2 thu muc kit KHONG co theme.json (xem exceptions.nhomC)"
+    },
+    {
+      "id": "6",
+      "group": "css-vars",
+      "title": "CSS var trong kits",
+      "command": "node sokinl-ai/app/tools/kit-css-vars.mjs --path kits --fix-nested",
+      "exitCode": 0,
+      "observed": {
+        "mode": "DRY-RUN",
+        "changed": 0,
+        "files": 298,
+        "hex": 0,
+        "rgba": 0,
+        "shadeTokens": 0,
+        "blend": 0,
+        "surface": 0,
+        "alias": 0,
+        "root": "/Users/luongthanhvanlong/VScode/Content Creater/kits"
+      },
+      "expected": {
+        "changed": "0/298"
+      },
+      "verdict": "PASS",
+      "expectedMatch": true,
+      "note": "khong co --write nen chi dry-run, khong ghi file nao"
+    },
+    {
+      "id": "7",
+      "group": "kit-gate",
+      "title": "Cong kit G0-G3",
+      "command": "node tools/kit-gate/theme-gate.mjs --strict",
+      "exitCode": 1,
+      "observed": {
+        "kits": 41,
+        "gateG0G1": "41/41",
+        "g3Missing": 14,
+        "g3MissingKits": [
+          "farm",
+          "tech",
+          "comic",
+          "product-promo",
+          "profile-intro",
+          "english-learning",
+          "life-problem",
+          "property",
+          "review",
+          "saas-demo",
+          "website-build-reel",
+          "food-recipe",
+          "book-summary",
+          "science-paper"
+        ],
+        "g3MissingReason": "chua co mp4",
+        "stdoutTail": "KET LUAN: FAIL 14 loi"
+      },
+      "expected": "exit 0 (AGENTS.md 14.1: gate exit 1 khi thieu)",
+      "verdict": "FAIL",
+      "expectedMatch": false,
+      "note": "14 kit thieu video mau G3 (chua co mp4); G0+G1 dat 41/41, khong phai loi v12"
+    },
+    {
+      "id": "8",
+      "group": "power-gate",
+      "title": "Power gate vu khi GSAP/3D",
+      "command": "node tools/power-gate.mjs --check .",
+      "exitCode": 0,
+      "observed": {
+        "weapons": 5,
+        "weaponList": [
+          "GSAP Core/Timeline",
+          "GSAP Plugins (SplitText/DrawSVG/Flip/MotionPath)",
+          "MotionTiers V5",
+          "Three.js / WebGL 3D",
+          "Seek-safe Frame Engine (__timelines / renderAt)"
+        ],
+        "gsapGate": {
+          "error": 0,
+          "warn": 0
+        },
+        "qcMotionEnergy": "no-mp4 (motionEnergy=chua do)",
+        "suggestions": [
+          "Thieu file dinh danh du an (sokinl-kit.json / spec.md / project.json)"
+        ],
+        "verdictLine": "KET LUAN: PASS"
+      },
+      "expected": "tool ton tai va chay duoc",
+      "verdict": "PASS",
+      "expectedMatch": true,
+      "note": "1 de xuat khong chan: thieu file dinh danh du an"
+    },
+    {
+      "id": "9",
+      "group": "impeccable",
+      "title": "Impeccable a11y/typography tren sokinl-ai/web",
+      "command": "bash tools/impeccable-agent.sh check sokinl-ai/web",
+      "exitCode": 0,
+      "observed": {
+        "wrapperExitCode": 0,
+        "findings": 79,
+        "byRule": {
+          "side-tab": 15,
+          "border-accent-on-rounded": 9,
+          "dark-glow": 8,
+          "tiny-text": 8,
+          "buried-raster": 8,
+          "cramped-padding": 6,
+          "overused-font": 4,
+          "pulsing-dot": 3,
+          "cream-palette": 3,
+          "bounce-easing": 3,
+          "repeating-stripes-gradient": 3,
+          "wide-tracking": 2,
+          "kicker-above-heading": 2,
+          "em-dash-overuse": 1,
+          "marquee": 1,
+          "low-contrast": 1,
+          "organic-clip-path": 1,
+          "flat-type-hierarchy": 1
+        },
+        "verdictLine": "KET LUAN: FAIL (co loi a11y/co chu)",
+        "a11yExamples": [
+          "8 lan 11px body text (index.html 4, workmap.html 4)",
+          "placeholder 4.1:1 (need 4.5:1) o studio-scroll-demo.html"
+        ]
+      },
+      "expected": "chay duoc",
+      "verdict": "FAIL",
+      "expectedMatch": false,
+      "note": "wrapper tra exit 0 du ket luan FAIL; exit code khong phan anh verdict"
+    },
+    {
+      "id": "10a",
+      "group": "api",
+      "title": "Health",
+      "command": "curl -s http://127.0.0.1:4317/health",
+      "exitCode": 0,
+      "observed": {
+        "http": 200,
+        "body": {
+          "ok": true,
+          "version": "1.0.0",
+          "workspace": "/Users/luongthanhvanlong/VScode/Content Creater"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "10b",
+      "group": "api",
+      "title": "Danh sach kit",
+      "command": "curl -s http://127.0.0.1:4317/api/kits",
+      "exitCode": 0,
+      "observed": {
+        "http": 200,
+        "bytes": 58259,
+        "kitCount": 41,
+        "first5": [
+          "farm",
+          "tech",
+          "comic",
+          "option-compare",
+          "explainer"
+        ]
+      },
+      "expected": {
+        "kitCount": 41
+      },
+      "verdict": "PASS",
+      "expectedMatch": true
+    },
+    {
+      "id": "10c",
+      "group": "api",
+      "title": "Catalog FrameJam",
+      "command": "curl -s http://127.0.0.1:4317/api/framejam/catalog",
+      "exitCode": 0,
+      "observed": {
+        "http": 200,
+        "bytes": 1435074,
+        "styles": 157,
+        "playbooks": 141
+      },
+      "expected": "dem duoc playbook/style",
+      "verdict": "PASS",
+      "expectedMatch": true
+    },
+    {
+      "id": "10d",
+      "group": "api",
+      "title": "Ideate 3 the",
+      "command": "curl -s -X POST http://127.0.0.1:4317/api/ideate -H 'Content-Type: application/json' -d '{\"kitId\":\"farm\"}'",
+      "exitCode": 0,
+      "observed": {
+        "http": 200,
+        "bytes": 15522,
+        "ideationCards": 3,
+        "playbooks": 3,
+        "styles": 3,
+        "kitId": "farm",
+        "kitName": "Farm market"
+      },
+      "expected": {
+        "ideationCards": 3
+      },
+      "verdict": "PASS",
+      "expectedMatch": true
+    },
+    {
+      "id": "10e",
+      "group": "api",
+      "title": "MCP tools/list",
+      "command": "curl -s -X POST http://127.0.0.1:4317/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{}}'",
+      "exitCode": 0,
+      "observed": {
+        "http": 200,
+        "bytes": 5062,
+        "toolCount": 10,
+        "tools": [
+          "studio_list_kits",
+          "studio_ideate",
+          "studio_get_playbook",
+          "studio_get_style",
+          "studio_open_picker",
+          "studio_create_project",
+          "studio_open_framejam",
+          "studio_get_feedback",
+          "studio_export_user_vault",
+          "studio_import_user_vault"
+        ]
+      },
+      "expected": {
+        "toolCount": 10
+      },
+      "verdict": "PASS",
+      "expectedMatch": true
+    },
+    {
+      "id": "11",
+      "group": "syntax",
+      "title": "node --check 7 tep ban giao v12",
+      "command": "node --check <tep> (vong lap)",
+      "exitCode": 0,
+      "observed": {
+        "checked": 7,
+        "ok": 7,
+        "failed": 0,
+        "files": [
+          {
+            "file": "sokinl-ai/app/tools/kit-playbooks-styles.mjs",
+            "rc": 0
+          },
+          {
+            "file": "sokinl-ai/app/tools/ephemeral-vault.mjs",
+            "rc": 0
+          },
+          {
+            "file": "sokinl-ai/app/mcp-server.mjs",
+            "rc": 0
+          },
+          {
+            "file": "sokinl-ai/web/client-vault.js",
+            "rc": 0
+          },
+          {
+            "file": "sokinl-ai/app/tools/framejam-bridge.mjs",
+            "rc": 0
+          },
+          {
+            "file": "sokinl-ai/app/server.mjs",
+            "rc": 0
+          },
+          {
+            "file": "sokinl-ai/web/studio-3d-live.js",
+            "rc": 0
+          }
+        ],
+        "notApplicable": [
+          "sokinl-ai/web/studio-3d-live.html",
+          "sokinl-ai/web/framejam-clone.css"
+        ]
+      },
+      "expected": "7/7 rc=0",
+      "verdict": "PASS",
+      "expectedMatch": true,
+      "note": "2 tep con lai khong phai JS nen N/A theo dung task"
+    },
+    {
+      "id": "12a",
+      "group": "regression-v12",
+      "title": "Loi 1: registerEphemeralProject con nguyen",
+      "command": "grep -c registerEphemeralProject sokinl-ai/app/server.mjs",
+      "exitCode": 0,
+      "observed": {
+        "count": 2,
+        "lines": [
+          "72: import",
+          "1092: goi that"
+        ]
+      },
+      "expected": "> 0 va co trong app/server.mjs",
+      "verdict": "PASS",
+      "expectedMatch": true
+    },
+    {
+      "id": "12b",
+      "group": "regression-v12",
+      "title": "Loi 2: applyFramejamStyleToProject trong route /api/quickstart",
+      "command": "grep -n applyFramejamStyleToProject sokinl-ai/app/server.mjs + sed -n 1140,1175p",
+      "exitCode": 0,
+      "observed": {
+        "routeStart": 994,
+        "callInRoute": 1165,
+        "routeEndsAfter": 1174,
+        "importLine": 42,
+        "otherCall": 2574,
+        "wrappedInTryCatch": true
+      },
+      "expected": "co lenh goi trong than route POST /api/quickstart",
+      "verdict": "PASS",
+      "expectedMatch": true
+    },
+    {
+      "id": "12c",
+      "group": "regression-v12",
+      "title": "Loi 3: restoreSessionIfNeeded khong goi finishBuild(defaultProj",
+      "command": "grep -rn restoreSessionIfNeeded + sed -n 2500,2600p sokinl-ai/web/studio-3d-live.js + grep -c defaultProj",
+      "exitCode": 0,
+      "observed": {
+        "definedAt": "sokinl-ai/web/studio-3d-live.js:2516",
+        "defaultProjOccurrences": 0,
+        "finishBuildCallsInBlock": [
+          "finishBuild(explicitProject, box, null)",
+          "finishBuild(saved.projectId, box, secs)",
+          "finishBuild(pid, box, null)"
+        ]
+      },
+      "expected": "khong co finishBuild(defaultProj",
+      "verdict": "PASS",
+      "expectedMatch": true
+    },
+    {
+      "id": "12d",
+      "group": "regression-v12",
+      "title": "Loi 4: mcp-server.mjs dung dynamic import",
+      "command": "grep -n \"await import(\" sokinl-ai/app/mcp-server.mjs",
+      "exitCode": 0,
+      "observed": {
+        "line": 54,
+        "code": "const projMod = await import(\"./projects.mjs\");"
+      },
+      "expected": "co await import(",
+      "verdict": "PASS",
+      "expectedMatch": true
+    },
+    {
+      "id": "13a",
+      "group": "handover-hm",
+      "title": "HM#2: nut chia se o client",
+      "command": "grep -c navigator.share sokinl-ai/web/client-vault.js",
+      "exitCode": 0,
+      "observed": {
+        "count": 7
+      },
+      "expected": "> 0",
+      "verdict": "PASS",
+      "expectedMatch": true
+    },
+    {
+      "id": "13b",
+      "group": "handover-hm",
+      "title": "HM#3: MCP sokinl-studio trong cordis.patch.yml",
+      "command": "grep -c sokinl-studio ~/.dsh/profiles/web/cordis.patch.yml",
+      "exitCode": 0,
+      "observed": {
+        "count": 2
+      },
+      "expected": "> 0",
+      "verdict": "PASS",
+      "expectedMatch": true
+    },
+    {
+      "id": "13c",
+      "group": "handover-hm",
+      "title": "HM#3: sokinl-studio trong ~/.claude.json",
+      "command": "grep -c sokinl-studio ~/.claude.json",
+      "exitCode": 0,
+      "observed": {
+        "count": 1
+      },
+      "expected": "> 0",
+      "verdict": "PASS",
+      "expectedMatch": true
+    },
+    {
+      "id": "13d",
+      "group": "handover-hm",
+      "title": "HM#3: sokinl-studio trong ~/.cursor/mcp.json",
+      "command": "grep -c sokinl-studio ~/.cursor/mcp.json",
+      "exitCode": 0,
+      "observed": {
+        "count": 1
+      },
+      "expected": "> 0",
+      "verdict": "PASS",
+      "expectedMatch": true
+    }
+  ],
+  "groupsSummary": [
+    {
+      "group": "contrast (muc 1-3)",
+      "items": 3,
+      "pass": 3,
+      "fail": 0
+    },
+    {
+      "group": "pixel (muc 4)",
+      "items": 1,
+      "pass": 1,
+      "fail": 0
+    },
+    {
+      "group": "coverage/css-vars (muc 5-6)",
+      "items": 2,
+      "pass": 2,
+      "fail": 0
+    },
+    {
+      "group": "gate (muc 7-9)",
+      "items": 3,
+      "pass": 1,
+      "fail": 2
+    },
+    {
+      "group": "api song 4317 (muc 10a-10e)",
+      "items": 5,
+      "pass": 5,
+      "fail": 0
+    },
+    {
+      "group": "cu phap (muc 11)",
+      "items": 1,
+      "pass": 1,
+      "fail": 0
+    },
+    {
+      "group": "regression 4 loi v12 (muc 12)",
+      "items": 4,
+      "pass": 4,
+      "fail": 0
+    },
+    {
+      "group": "HM#2 + HM#3 (muc 13)",
+      "items": 4,
+      "pass": 4,
+      "fail": 0
+    }
+  ],
+  "exceptions": {
+    "source": "sokinl-ai/docs/KIT-STYLE-EXCEPTIONS.md (chot 2026-11-08)",
+    "nhomA_noEffectCoY": {
+      "count": 3,
+      "kits": [
+        "chom-chom-vuon-quang-ngai-chi",
+        "comic-hype-free-music-sfx-9x16",
+        "kit-news-reel"
+      ],
+      "status": "co hieu luc, khong tinh la no",
+      "reasons": {
+        "chom-chom-vuon-quang-ngai-chi": "project cu trong kits/, khong phai kit live trong sokinl-ai/app/kits.mjs; giu de doi chieu lich su",
+        "comic-hype-free-music-sfx-9x16": "palette co dinh (halftone + giay bao + muc den) la nhan dien format comic-hype",
+        "kit-news-reel": "7 anh NASA phu full-bleed toan khung; doi mau phai duotone, duotone la doi nhan dien ban tin"
+      }
+    },
+    "nhomB_blindText": {
+      "count": 6,
+      "kits": [
+        "chom-chom-vuon-quang-ngai-chi",
+        "day-la-minh-nhot-1-dop",
+        "gemini-4-agron-vs-claude-fable",
+        "gioi-thieu-toi-la-kien-truc",
+        "nha-toi-ban-mat-ong-rung",
+        "so-sanh-suc-manh-giua-gemini"
+      ],
+      "status": "la do mu, khong phai da dat",
+      "reason": "mau chu khai bang color-mix()/color()/lab()/oklch()/hwb() nen Chrome serialize thanh dang cong bo qua"
+    },
+    "nhomC_hm1Thieu": {
+      "count": 2,
+      "kits": [
+        "property",
+        "review"
+      ],
+      "status": "no that, dang cho lenh anh Long",
+      "coverageToolWarning": "property, review chi co ban giao palette (data/theme.json) - renderer chua doc",
+      "verifiedInThisSession": {
+        "checkedPaths": [
+          "~/.claude/skills/agentvid-property-9x16",
+          "~/.claude/skills/agentvid-house-review-9x16"
+        ],
+        "themeJsonFound": false,
+        "dataThemeJsonFound": false,
+        "actualContents": {
+          "agentvid-property-9x16": [
+            "template/"
+          ],
+          "agentvid-house-review-9x16": [
+            "SKILL.md",
+            "template/"
+          ]
+        },
+        "conclusion": "khong co theme.json lan data/theme.json; no that lon hon mo ta trong task: phai TAO lop token truoc roi moi noi renderer"
+      }
+    }
+  },
+  "remaining": [
+    {
+      "priority": 1,
+      "task": "Cong kit FAIL: 14 kit thieu G3 (chua co mp4 mau)",
+      "kits": [
+        "farm",
+        "tech",
+        "comic",
+        "product-promo",
+        "profile-intro",
+        "english-learning",
+        "life-problem",
+        "property",
+        "review",
+        "saas-demo",
+        "website-build-reel",
+        "food-recipe",
+        "book-summary",
+        "science-paper"
+      ],
+      "verify": "node tools/kit-gate/theme-gate.mjs --strict -> exit 0"
+    },
+    {
+      "priority": 2,
+      "task": "Impeccable FAIL: 79 findings tren sokinl-ai/web (8 cho chu 11px o index.html + workmap.html, 1 low-contrast 4.1:1 o studio-scroll-demo.html)",
+      "verify": "bash tools/impeccable-agent.sh check sokinl-ai/web -> KET LUAN PASS"
+    },
+    {
+      "priority": 3,
+      "task": "Nhom C: tao theme.json cho property + review roi noi tools/map-video va tools/house-review/build.mjs doc token (tang dong bang, cho lenh anh Long)",
+      "blockedBy": "anh Long"
+    },
+    {
+      "priority": 4,
+      "task": "Nhom B: don 6 khai bao color-mix() o thuoc tinh color, hoac doi phep do sang getComputedStyle().color de --lint ve 0/52"
+    },
+    {
+      "priority": 5,
+      "task": "DA SUA 2026-11-08: KIT-STYLE-PIXEL-PROOF.md da cap nhat 7 -> 3 kit NO-EFFECT, them bang 4 kit da len PASS voi delta moi, sua BLIND-TEXT 11/52 -> 6/52, cap ngay do lai"
+    },
+    {
+      "priority": 6,
+      "task": "classification/unsupportedReason khong co trong JSON la co chu dich: mergeReport() ghi de khi chay --all (da ghi o PIXEL-PROOF muc 8). Bang o muc 3 cua doc la nguon lau ben de gan lai; muon tu dong phai sua mergeReport(), khong phai sua doc"
+    }
+  ],
+  "provenance": {
+    "warning": "DA THAY DOI so voi ban truoc: lan nay ca contrast va pixel deu DO THAT (khong dung --report), ghi de bao cao theo write_scope Lead duyet.",
+    "reportFiles": [
+      {
+        "path": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json",
+        "generatedAt": "2026-11-08T06:35:53.346Z",
+        "measuredAt": "2026-11-08T12:56:47+0700 .. 2026-11-08T13:35:53+0700",
+        "command": "node tools/kit-style-contrast.mjs --both-styles --surface-report",
+        "coversRows": 104
+      },
+      {
+        "path": "sokinl-ai/docs/KIT-STYLE-CONTRAST.md",
+        "note": "ghi cung lan chay tren"
+      },
+      {
+        "path": "sokinl-ai/docs/KIT-SURFACE-STUCK.json",
+        "generatedAt": "2026-11-08T06:35:53.345Z",
+        "kits": 104,
+        "stuck": 0,
+        "probed": 104,
+        "probeErrors": 0
+      },
+      {
+        "path": "sokinl-ai/docs/KIT-STYLE-PIXELS.json",
+        "generatedAt": "2026-11-08T06:08:34.444Z",
+        "measuredAt": "2026-11-08T12:56:04+0700 .. 2026-11-08T13:08:34+0700",
+        "command": "node tools/kit-style-pixels.mjs --all --style midnight-launch",
+        "coversKits": 52
+      }
+    ],
+    "freshMeasurementNotRun": {
+      "status": "khong con",
+      "note": "da chay that trong task-9"
+    },
+    "wallTimeSeconds": {
+      "contrast": 2346,
+      "pixels": 750,
+      "note": "contrast 39 phut (104 dong), pixel 12,5 phut (52 kit); dung voi du kien 15-20 phut/lenh"
+    },
+    "dryRunCommands": [
+      {
+        "id": "6",
+        "flag": "--fix-nested",
+        "writeFlagPresent": false,
+        "result": "DRY-RUN 0/298, khong ghi file nao"
+      }
+    ],
+    "constraints": {
+      "filesWritten": [
+        "sokinl-ai/docs/QC-BIGUPDATE-V12-2026-11-08.md",
+        "sokinl-ai/docs/QC-BIGUPDATE-V12-2026-11-08.json",
+        "sokinl-ai/docs/KIT-STYLE-CONTRAST.json",
+        "sokinl-ai/docs/KIT-STYLE-CONTRAST.md",
+        "sokinl-ai/docs/KIT-SURFACE-STUCK.json",
+        "sokinl-ai/docs/KIT-STYLE-PIXELS.json",
+        "sokinl-ai/docs/KIT-STYLE-PIXEL-PROOF.md"
+      ],
+      "codeModified": false,
+      "kitsTouched": false,
+      "gitAddCommit": false,
+      "scopeClaimUsed": false
+    }
+  },
+  "measuredFreshWindow": "2026-11-08T12:56:04+0700 .. 2026-11-08T13:35:53+0700",
+  "measuredFreshNote": "Lan nay do THAT ca contrast va pixel (khong dung --report), ghi de bao cao theo write_scope Lead duyet",
+  "remeasure": {
+    "contrast": {
+      "command": "node tools/kit-style-contrast.mjs --both-styles --surface-report",
+      "start": "2026-11-08T12:56:47+0700",
+      "end": "2026-11-08T13:35:53+0700",
+      "wallTimeSeconds": 2346,
+      "newSummary": {
+        "pass": 94,
+        "styleBroken": 0,
+        "alreadyBroken": 0,
+        "noData": 0,
+        "unmeasured": 0,
+        "total": 104,
+        "vanished": 0,
+        "stuck": 0,
+        "noText": 10,
+        "sample": 94
+      },
+      "oldSummary": {
+        "pass": 94,
+        "styleBroken": 0,
+        "alreadyBroken": 0,
+        "noData": 0,
+        "unmeasured": 0,
+        "total": 104,
+        "vanished": 0,
+        "noText": 10,
+        "sample": 94
+      },
+      "rows": 104,
+      "verdictChanges": 0,
+      "ratioChangesOver0_5": 0,
+      "conclusion": "khop nguyen, khong lech dong nao"
+    },
+    "pixel": {
+      "command": "node tools/kit-style-pixels.mjs --all --style midnight-launch",
+      "start": "2026-11-08T12:56:04+0700",
+      "end": "2026-11-08T13:08:34+0700",
+      "wallTimeSeconds": 750,
+      "newSummary": {
+        "PASS": 49,
+        "PASS-SWAPPED": 0,
+        "NO-EFFECT": 3,
+        "INVERTED": 0
+      },
+      "oldSummary": {
+        "PASS": 49,
+        "PASS-SWAPPED": 0,
+        "NO-EFFECT": 3,
+        "INVERTED": 0
+      },
+      "kits": 52,
+      "verdictChanges": 0,
+      "bridgeSwapped": 7,
+      "deltaShiftOver0_02": [
+        {
+          "kit": "kit-woodcut-film",
+          "oldDelta": -0.359,
+          "newDelta": -0.449,
+          "verdict": "PASS",
+          "note": "kit 1,4 GB, noi dung canh doi giua cac lan chup frame; manh hon chu khong lat; khong sua kit"
+        }
+      ],
+      "noEffectKitsSame": [
+        "chom-chom-vuon-quang-ngai-chi",
+        "comic-hype-free-music-sfx-9x16",
+        "kit-news-reel"
+      ]
+    },
+    "surfaceStuck": {
+      "file": "sokinl-ai/docs/KIT-SURFACE-STUCK.json",
+      "fileKey": "totals",
+      "totals": {
+        "kits": 104,
+        "stuck": 0,
+        "elements": 0,
+        "probed": 104,
+        "probeErrors": 0
+      },
+      "rows": 104,
+      "command": "node tools/kit-style-contrast.mjs --both-styles --surface-report",
+      "note": "104 dong = 52 kit x 2 style; cong don theo tung dong cung ra stuck 0, elements 0"
+    },
+    "note": "Chi 1 cho lech: kit-woodcut-film delta -0.359 -> -0.449 (van PASS). Khong kit nao bi sua."
+  }
+}

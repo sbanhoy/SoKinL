@@ -63,7 +63,15 @@ test("probe.kind hợp lệ và đúng hình dạng từng kiểu", () => {
       assert.equal(typeof c.probe.path, "string", `${c.title}: http thiếu path`);
       assert.match(c.probe.path, /^\//, `${c.title}: http path phải bắt đầu bằng /`);
       assert.equal(typeof c.probe.expect, "object", `${c.title}: http thiếu expect`);
-      assert.equal(typeof c.probe.expect.path, "string", `${c.title}: http expect thiếu path`);
+      // Engine thật đọc JSON path ở probe.pick; expect.path bị bỏ qua nên phải cấm.
+      assert.equal(typeof c.probe.pick, "string", `${c.title}: http phải chọn JSON path bằng probe.pick`);
+      assert.ok(!("path" in c.probe.expect), `${c.title}: không được đặt path trong expect (engine bỏ qua)`);
+      for (const key of Object.keys(c.probe.expect)) {
+        assert.ok(
+          ["status", "len", "length", "equals", "equal", "deepEquals", "includes", "matches", "gte", "lte", "gt", "lt", "truthy", "truthyProp", "type", "minLen", "maxLen", "empty", "pick"].includes(key),
+          `${c.title}: khoá expect lạ ${key} (engine không hỗ trợ)`,
+        );
+      }
       if (c.probe.method === "POST") {
         assert.ok(c.probe.body, `${c.title}: POST thiếu body`);
         assert.equal(c.probe.body.jsonrpc, "2.0", `${c.title}: body.jsonrpc phải là 2.0`);
@@ -150,8 +158,8 @@ test("hợp đồng 10 tool: có tools/list trên HTTP và trên STDIO, cùng m�
 test("catalog khoá đúng 157 style và 141 playbook", () => {
   const all = criteria.map(probeJson).join("\n");
   assert.ok(all.includes("/api/framejam/catalog"), "phải có probe GET /api/framejam/catalog");
-  const http157 = criteria.some((c) => c.probe.kind === "http" && c.probe.expect.path === "styles" && c.probe.expect.len === 157);
-  const http141 = criteria.some((c) => c.probe.kind === "http" && c.probe.expect.path === "playbooks" && c.probe.expect.len === 141);
+  const http157 = criteria.some((c) => c.probe.kind === "http" && c.probe.pick === "styles" && c.probe.expect.len === 157);
+  const http141 = criteria.some((c) => c.probe.kind === "http" && c.probe.pick === "playbooks" && c.probe.expect.len === 141);
   assert.ok(http157, "phải có probe khoá 157 style");
   assert.ok(http141, "phải có probe khoá 141 playbook");
   assert.ok(all.includes("\"styles\"") && all.includes("\"playbooks\""), "phải có probe đếm cả hai kho");

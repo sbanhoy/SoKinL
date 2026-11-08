@@ -40,10 +40,25 @@ const REF = {
 
 /* ---------------------------------------------------------------- builder */
 
+// Probe engine thật (qc-probes.mjs) đọc JSON path ở `probe.pick`, còn `expect` chỉ chứa
+// ràng buộc giá trị (len/equals/includes/gte/status). Nhận `path` trong expect rồi tách ra
+// để chỗ khai báo tiêu chí vẫn đọc được "chọn chỗ nào, so cái gì".
+function splitSelector(expect) {
+  const { path: selector, ...rest } = expect || {};
+  return { selector, expect: rest };
+}
+
+function httpProbe(method, pathname, extra, expect) {
+  const { selector, expect: rest } = splitSelector(expect);
+  const probe = { kind: "http", method, path: pathname, ...extra, expect: rest };
+  if (selector) probe.pick = selector;
+  return probe;
+}
+
 function rpcPost(method, params, expect) {
   const body = { jsonrpc: "2.0", id: 1, method };
   if (params) body.params = params;
-  return { kind: "http", method: "POST", path: MCP_PATH, headers: JSON_HEADERS, body, expect };
+  return httpProbe("POST", MCP_PATH, { headers: JSON_HEADERS, body }, expect);
 }
 
 function toolProbe(name, args, expect) {
@@ -51,7 +66,7 @@ function toolProbe(name, args, expect) {
 }
 
 function getProbe(pathname, expect) {
-  return { kind: "http", method: "GET", path: pathname, expect };
+  return httpProbe("GET", pathname, {}, expect);
 }
 
 function cli(script) {
@@ -167,14 +182,12 @@ export const criteria = [
   {
     prio: "P2",
     title: "POST /mcp không tiền tố api cũng trả đúng 10 tool",
-    probe: {
-      kind: "http",
-      method: "POST",
-      path: "/mcp",
-      headers: JSON_HEADERS,
-      body: { jsonrpc: "2.0", id: 1, method: "tools/list" },
-      expect: { path: "result.tools", len: 10 },
-    },
+    probe: httpProbe(
+      "POST",
+      "/mcp",
+      { headers: JSON_HEADERS, body: { jsonrpc: "2.0", id: 1, method: "tools/list" } },
+      { path: "result.tools", len: 10 },
+    ),
     ref: REF.server,
   },
   {

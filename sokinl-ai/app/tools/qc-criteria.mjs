@@ -89,6 +89,16 @@ export function validateContract(criteria) {
     if (!VALID_KINDS.has(c.probe?.kind)) errors.push(`${c.id}: probe.kind không hợp lệ (${c.probe?.kind})`);
     if (!c.ref) errors.push(`${c.id}: thiếu ref`);
     else if (!existsSync(path.resolve(REPO_ROOT, c.ref))) errors.push(`${c.id}: ref không tồn tại (${c.ref})`);
+    // Bẫy thật 2026-11-08: engine chỉ đọc path chọn JSON ở `probe.pick`, khoá lạ trong `expect`
+    // bị bỏ qua im lặng nên probe so với nguyên body => 29 tiêu chí nhóm B fail oan.
+    if (c.probe && typeof c.probe.expect === "object" && c.probe.expect !== null) {
+      // engine đọc `probe.pick ?? expect.pick`, nên `pick` hợp lệ ở cả hai chỗ.
+      for (const k of ["path", "select", "jsonPath"]) {
+        if (Object.hasOwn(c.probe.expect, k)) {
+          errors.push(`${c.id}: expect.${k} không được engine đọc, hãy dùng probe.pick`);
+        }
+      }
+    }
   }
   return { ok: errors.length === 0, errors };
 }

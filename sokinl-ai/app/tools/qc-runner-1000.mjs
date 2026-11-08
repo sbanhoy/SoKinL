@@ -107,14 +107,55 @@ function removeQcProjects({ dryRun = false } = {}) {
   for (const name of toRemove) {
     const full = path.join(REPO_ROOT, name);
     if (!full.startsWith(REPO_ROOT + path.sep)) continue;
-    if (!dryRun) {
-      try {
-        fs.rmSync(full, { recursive: true, force: true });
-        removed.push(name);
-      } catch {
-        /* để lại, không làm sập runner */
+    if (dryRun) {
+      removed.push(name);
+      continue;
+    }
+    try {
+      fs.rmSync(full, { recursive: true, force: true });
+      removed.push(name);
+    } catch {
+      /* để lại, không làm sập runner */
+    }
+  }
+  // Xoá thư mục là chưa đủ: sổ ephemeral.json vẫn giữ id qc1000-* trỏ tới thư mục đã mất.
+  if (!dryRun && removed.length) {
+    try {
+      const stateFile = path.join(REPO_ROOT, "sokinl-ai", "data", "ephemeral.json");
+      if (fs.existsSync(stateFile)) {
+        const raw = JSON.parse(fs.readFileSync(stateFile, "utf8"));
+        const drop = new Set(removed);
+        let touched = false;
+        const cleanList = (list) =>
+          Array.isArray(list)
+            ? list.filter((entry) => {
+                const id = typeof entry === "string" ? entry : entry?.projectId || entry?.id;
+                if (id && drop.has(String(id))) {
+                  touched = true;
+                  return false;
+                }
+                return true;
+              })
+            : list;
+        const next = Array.isArray(raw)
+          ? cleanList(raw)
+          : Object.fromEntries(
+              Object.entries(raw).map(([k, v]) => {
+                if (drop.has(k)) {
+                  touched = true;
+                  return [k, undefined];
+                }
+                if (v && typeof v === "object" && !Array.isArray(v)) {
+                  return [k, { ...v, projects: cleanList(v.projects), items: cleanList(v.items) }];
+                }
+                return [k, cleanList(v)];
+              }).filter(([, v]) => v !== undefined),
+            );
+        if (touched) fs.writeFileSync(stateFile, JSON.stringify(next, null, 2) + "\n", "utf8");
       }
-    } else removed.push(name);
+    } catch {
+      /* sổ hỏng thì bỏ qua, không chặn kết quả chấm */
+    }
   }
   return removed;
 }
@@ -238,15 +279,40 @@ export async function run({ argv = [], cwd = process.cwd() } = {}) {
 
   const startedAt = new Date().toISOString();
   const emptyCtx = { ...ctx, workspace: ctx.workspace };
+
+  // Browser probe mở Chrome thật: chạy song song nhiều luồng sẽ làm Chrome dùng chung
+  // bị "detached Frame". Ép tuần tự bằng một khoá, các probe khác vẫn song song bình thường.
+  let browserLock = Promise.resolve();
+  const withBrowserLock = async (fn) => {
+    const prev = browserLock;
+    let release;
+    browserLock = new Promise((r) => {
+      release = r;
+    });
+    await prev;
+    try {
+      return await fn();
+    } finally {
+      release();
+    }
+  };
+  const isBrowserProbe = (criterion) =>
+    String(criterion.ref || "").includes("qc-browser-probe") ||
+    String(criterion.probe?.module || "").includes("qc-browser-probe") ||
+    String(criterion.probe?.args?.join?.(" ") || "").includes("qc-browser-probe");
+
   const results = await pool(criteria, opts.concurrency, async (criterion) => {
     if (infraDown && criterion.probe.kind === "http") {
       return { id: criterion.id, ok: false, skipped: false, evidence: "studio tắt, không đo được HTTP", ms: 0, error: "infra-down" };
     }
-    try {
-      return await runProbe(criterion, emptyCtx);
-    } catch (err) {
-      return { id: criterion.id, ok: false, skipped: false, evidence: `runner bắt lỗi: ${err.message}`, ms: 0, error: err.message };
-    }
+    const exec = async () => {
+      try {
+        return await runProbe(criterion, emptyCtx);
+      } catch (err) {
+        return { id: criterion.id, ok: false, skipped: false, evidence: `runner bắt lỗi: ${err.message}`, ms: 0, error: err.message };
+      }
+    };
+    return isBrowserProbe(criterion) ? withBrowserLock(exec) : exec();
   });
 
   const signoff = readSignoff();

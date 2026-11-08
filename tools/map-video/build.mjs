@@ -2,10 +2,21 @@
 // map-video — dựng video bản đồ tuyến (9:16) từ danh sách ga/điểm dừng.
 // Dùng: node tools/map-video/build.mjs --config <project.json> [--frames-only] [--from 0 --to 1080]
 //       node tools/map-video/build.mjs --config ... --qc
+//
+// PALETTE FRAMEJAM STYLE (HM#1): engine này đọc palette Style từ project rồi ghi
+// `work/framejam-style.css` và nhúng SAU `<style>` của template. Template chỉ dùng
+// `var(--token, <hex gốc>)`, nên KHÔNG có Style = look cũ y hệt từng pixel.
+//   · nguồn: `<project>/framejam-style.css`, `<project>/data/framejam-style.css`,
+//            `<project>/theme.json` / `data/theme.json` có entry `framejam-*`
+//   · hoặc chỉ định tay: `--style <thư-mục|tệp.css|tệp.json>`
+//   · xem trước palette: `node tools/map-video/style-palette.mjs --project <dir> --engine map`
+// Chrome headless trong môi trường bị chặn sandbox (macOS seatbelt) thì đặt
+// `MAPVIDEO_CHROME_NO_SANDBOX=1` để thêm `--no-sandbox --disable-crashpad`.
 import { readFileSync, writeFileSync, mkdirSync, existsSync, symlinkSync, copyFileSync, rmSync } from "node:fs";
 import { execFileSync, spawnSync } from "node:child_process";
 import path from "node:path";
 import os from "node:os";
+import { resolveStylePalette, writeStyleSheet } from "./style-palette.mjs";
 
 const HERE = path.dirname(decodeURIComponent(new URL(import.meta.url).pathname));
 const args = process.argv.slice(2);
@@ -23,6 +34,12 @@ mkdirSync(WORK, { recursive: true });
 mkdirSync(FRAMES, { recursive: true });
 
 const log = (...a) => console.log("[map-video]", ...a);
+
+/* ---------- 0. palette FrameJam Style (không có -> null = giữ mặc định) ---------- */
+const PAL = resolveStylePalette({ projectDir: ROOT, stylePath: arg("style") });
+if (PAL) log(`Style palette: ${PAL.styleId || "?"} · paper ${PAL.paper} · ink ${PAL.ink} · accent ${PAL.accent} (${PAL.kind})`);
+else if (arg("style")) log(`Style palette: CẢNH BÁO --style ${arg("style")} không đọc được palette — dùng màu mặc định`);
+else log("Style palette: không có — dùng màu mặc định của template");
 const hav = (a, b) => Math.hypot((b[0] - a[0]) * Math.cos((a[1] * Math.PI) / 180), b[1] - a[1]) * 111.32;
 const cumDist = (L) => { const c = [0]; for (let i = 1; i < L.length; i++) c.push(c[i - 1] + hav(L[i - 1], L[i])); return c; };
 const r5 = (n) => Math.round(n * 1e5) / 1e5;
@@ -86,7 +103,13 @@ function writePage(D) {
 
   const tpl = readFileSync(path.join(HERE, "template.html"), "utf8")
     .replace('<script src="data.js"></script>', '<script src="cfg.js"></script>\n<script src="data.js"></script>');
-  writeFileSync(path.join(WORK, "page.html"), tpl);
+  // Palette Style: có nguồn thì nhúng ngay sau <style> của template (thắng :root của template);
+  // không có thì không nhúng gì — fallback nằm trong `var(--token, #hex)` của template.
+  const style = writeStyleSheet(WORK, "map", PAL, `project: ${path.basename(ROOT)}`);
+  const page = style
+    ? tpl.replace("</head>", '<link rel="stylesheet" href="framejam-style.css">\n</head>')
+    : tpl;
+  writeFileSync(path.join(WORK, "page.html"), page);
 
   const link = (f, to) => { const p = path.join(WORK, to || f); if (!existsSync(p)) symlinkSync(path.join(HERE, f), p); };
   ["maplibre-gl.js", "maplibre-gl.css", "manrope.css"].forEach((f) => link(f));

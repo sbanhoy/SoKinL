@@ -16,7 +16,7 @@
        -webkit-font-smoothing:antialiased; text-rendering:geometricPrecision}
   .scene{position:absolute; inset:0; opacity:0; will-change:opacity,transform; transform-origin:50% 50%}
   .paper{background:var(--paper)}
-  .dark{background:var(--dark); color:var(--paper)}
+  .dark{background:var(--dark); color:var(--on-dark,var(--paper))}
 
   /* paper grain — deterministic, no image asset */
   .grain{position:absolute; inset:0; opacity:.5; pointer-events:none;
@@ -33,17 +33,17 @@
   #s1 .kicker{position:absolute; top:150px; left:64px; right:64px;
     font-size:19px; font-weight:800; letter-spacing:4.2px; color:var(--accent-soft)}
   #s1 .title{position:absolute; top:190px; left:60px; right:60px;
-    font-size:118px; line-height:1; font-weight:800; letter-spacing:-2.5px; color:var(--paper)}
-  #s1 .title div + div{font-size:92px; letter-spacing:9px; margin-top:30px; color:#D9D0C2}
+    font-size:118px; line-height:1; font-weight:800; letter-spacing:-2.5px; color:var(--on-dark,var(--paper))}
+  #s1 .title div + div{font-size:92px; letter-spacing:9px; margin-top:30px; color:var(--on-dark-soft,#D9D0C2)}
   #s1 .rule{position:absolute; top:474px; left:60px; height:3px; width:430px; transform-origin:left center; background:var(--accent)}
   #s1 .sub{position:absolute; top:512px; left:64px; right:64px;
-    font-size:30px; line-height:1.35; font-weight:600; color:#B9B0A3}
+    font-size:30px; line-height:1.35; font-weight:600; color:var(--on-dark-soft,#B9B0A3)}
   #s1 .pill{position:absolute; top:712px; left:64px; padding:20px 30px;
     border:2px solid var(--accent); border-radius:999px; font-size:34px; font-weight:800;
-    letter-spacing:-.4px; color:var(--paper)}
+    letter-spacing:-.4px; color:var(--on-dark,var(--paper))}
   #s1 .foot{position:absolute; bottom:300px; left:64px; right:64px;
     display:flex; justify-content:space-between; font-size:18px; font-weight:600;
-    letter-spacing:1.6px; color:#C6BDAE}
+    letter-spacing:1.6px; color:var(--on-dark-soft,#C6BDAE)}
 
   /* ---------- S2 stats ---------- */
   .h-title{font-size:21px; font-weight:800; letter-spacing:4px; color:var(--accent)}
@@ -62,7 +62,7 @@
     border-left:4px solid var(--accent); padding-left:18px}
 
   /* ---------- S3 bản đồ ---------- */
-  #smap{background:#07080a}
+  #smap{background:var(--map-bg,#07080a)}
   #map{position:absolute; inset:0}
   #mapscrim{position:absolute; inset:0; pointer-events:none; background:
       linear-gradient(180deg, rgba(5,7,9,.94) 0%, rgba(5,7,9,.55) 20%, rgba(5,7,9,0) 38%),
@@ -72,29 +72,29 @@
   #mglow{position:absolute; inset:0; pointer-events:none}
   #mgrain{position:absolute; inset:0; pointer-events:none; opacity:.07; mix-blend-mode:overlay}
   #mtitle{position:absolute; left:48px; top:150px; width:620px}
-  #mkicker{font-weight:800; font-size:15px; letter-spacing:3.8px; color:#9aabbd; margin-bottom:12px}
+  #mkicker{font-weight:800; font-size:15px; letter-spacing:3.8px; color:var(--map-muted,#9aabbd); margin-bottom:12px}
   #mt1,#mt2{font-weight:800; font-size:52px; line-height:.96; letter-spacing:-1.4px;
       text-shadow:0 2px 10px rgba(0,0,0,.95), 0 10px 42px rgba(0,0,0,.85)}
-  #mt1{color:#fff} #mt2{color:#b7ff3b; margin-top:6px}
+  #mt1{color:var(--map-ink,#fff)} #mt2{color:var(--neon,#b7ff3b); margin-top:6px}
   #mhud{position:absolute; left:48px; bottom:262px; display:flex; align-items:baseline; gap:14px}
-  #mhud .lbl{font-weight:800; font-size:17px; letter-spacing:2.2px; color:#cdd7e2;
+  #mhud .lbl{font-weight:800; font-size:17px; letter-spacing:2.2px; color:var(--map-ink-soft,#cdd7e2);
       text-shadow:0 2px 10px rgba(0,0,0,.9)}
-  #mhud .val{font-weight:800; font-size:38px; letter-spacing:-1px; color:#b7ff3b;
+  #mhud .val{font-weight:800; font-size:38px; letter-spacing:-1px; color:var(--neon,#b7ff3b);
       text-shadow:0 2px 12px rgba(0,0,0,.95)}
   #mhud .sep{width:26px; height:2px; background:rgba(255,255,255,.22); transform:translateY(-10px)}
-  #mhud .min{font-weight:800; font-size:16px; letter-spacing:1.8px; color:#8798ab}
+  #mhud .min{font-weight:800; font-size:16px; letter-spacing:1.8px; color:var(--map-muted,#8798ab)}
   #mclock{position:absolute; left:48px; bottom:318px; font-weight:800; font-size:32px; letter-spacing:-0.5px;
-      color:#b7ff3b; text-shadow:0 2px 12px rgba(0,0,0,.95); pointer-events:none; opacity:0; will-change:opacity}
+      color:var(--neon,#b7ff3b); text-shadow:0 2px 12px rgba(0,0,0,.95); pointer-events:none; opacity:0; will-change:opacity}
   #mspokes{mix-blend-mode:screen}
   #mcredit{position:absolute; left:48px; bottom:222px; font-size:12px; letter-spacing:.5px; color:rgba(255,255,255,.40)}
   .olab{background:rgba(6,8,11,.96); border-color:rgba(255,255,255,.55); color:#fff}
   .mlab{position:absolute; transform:translate(-50%,-50%); pointer-events:none;
-      font-weight:800; font-size:18px; letter-spacing:.2px; color:#f2ffe4;
-      background:rgba(6,8,11,.94); border:1.4px solid rgba(183,255,59,.62); border-radius:9px;
+      font-weight:800; font-size:18px; letter-spacing:.2px; color:var(--map-label-ink,#f2ffe4);
+      background:rgba(6,8,11,.94); border:1.4px solid var(--neon-soft-line,rgba(183,255,59,.62)); border-radius:9px;
       padding:7px 13px; white-space:nowrap; opacity:0; box-shadow:0 3px 14px rgba(0,0,0,.6)}
   .mpin{position:absolute; width:12px; height:12px; transform:translate(-50%,-50%); pointer-events:none;
-      border-radius:50%; background:#fff; border:2.5px solid #b7ff3b;
-      box-shadow:0 0 12px rgba(183,255,59,.9), 0 0 24px rgba(183,255,59,.5);
+      border-radius:50%; background:var(--map-pin-ink,#fff); border:2.5px solid var(--neon,#b7ff3b);
+      box-shadow:0 0 12px var(--neon-glow-a,rgba(183,255,59,.9)), 0 0 24px var(--neon-glow-b,rgba(183,255,59,.5));
       opacity:0; will-change:opacity}
 
   /* ---------- S4 chips ---------- */
@@ -122,19 +122,19 @@
   #s5 .note{position:absolute; bottom:268px; left:64px; right:64px;
     background:var(--paper-2); padding:26px 28px; border-radius:16px;
     font-size:24px; font-weight:700; line-height:1.45}
-  #s5 .note span{color:#8E2F1C}
+  #s5 .note span{color:var(--accent-deep,#8E2F1C)}
 
   /* ---------- S6 outro ---------- */
   #s6 .head{position:absolute; top:152px; left:64px; right:64px}
   #s6 .lines{position:absolute; top:250px; left:64px; right:64px}
   #s6 .line{display:flex; gap:20px; padding:20px 0; align-items:flex-start}
   #s6 .num{font-size:22px; font-weight:800; color:var(--accent); min-width:42px; padding-top:8px}
-  #s6 .txt{font-size:32px; font-weight:600; line-height:1.4; color:var(--paper)}
+  #s6 .txt{font-size:32px; font-weight:600; line-height:1.4; color:var(--on-dark,var(--paper))}
   #s6 .cta{position:absolute; bottom:392px; left:64px; right:64px;
-    background:var(--accent); color:#fff; text-align:center; padding:28px;
+    background:var(--accent); color:var(--on-accent,#fff); text-align:center; padding:28px;
     border-radius:16px; font-size:30px; font-weight:800; letter-spacing:.4px}
   #s6 .credit{position:absolute; bottom:300px; left:64px; right:64px;
-    font-size:17px; font-weight:600; line-height:1.5; color:#BFB5A8}
+    font-size:17px; font-weight:600; line-height:1.5; color:var(--on-dark-soft,#BFB5A8)}
 </style>
 </head>
 <body>
@@ -201,6 +201,9 @@ if (window.gsap && typeof SplitText !== "undefined") gsap.registerPlugin(SplitTe
 const CFG = window.__CFG || {};
 const SC = CFG.scenes || {};
 const $ = (s, r) => (r || document).querySelector(s);
+// Palette Style (HM#1): build.mjs ghi work/framejam-style.css; thiếu token thì trả hex gốc
+// nên không Style = y hệt bản cũ.
+const cssVar = (n, d) => (getComputedStyle(document.documentElement).getPropertyValue(n) || "").trim() || d;
 const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
 
 /* ---------- timing ---------- */
@@ -435,7 +438,10 @@ if (window.gsap) {
 
 /* ---------- bản đồ (MapLibre + style tối dùng chung với map-video) ---------- */
 const MAPDATA = (CFG.map && CFG.map.spokes && CFG.map.spokes.length) ? CFG.map : null;
-const NEON = "#b7ff3b";
+const NEON = cssVar("--neon", "#b7ff3b");
+const NEON_INK = cssVar("--map-label-ink", "#f6ffe4");
+const NEON_GLOW_A = cssVar("--neon-glow-a", "rgba(183,255,59,.9)");
+const NEON_GLOW_B = cssVar("--neon-glow-b", "rgba(183,255,59,.5)");
 const ZSTART = (CFG.map && CFG.map.zoomStart) || 14.8;
 const smooth = (x) => { x = clamp01(x); return x * x * (3 - 2 * x); };
 const fmt = (km) => (km < 20 ? km.toFixed(1) : String(Math.round(km))).replace(".", ",");
@@ -641,7 +647,7 @@ function initMap() {
     map.addLayer({ id: "o-halo", type: "circle", source: "org", paint: { "circle-radius": 64, "circle-color": NEON, "circle-blur": 1, "circle-opacity": 0.16 } });
     map.addLayer({ id: "o-glow", type: "circle", source: "org", paint: { "circle-radius": 30, "circle-color": NEON, "circle-blur": 1, "circle-opacity": 0.26 } });
     map.addLayer({ id: "o-glow2", type: "circle", source: "org", paint: { "circle-radius": 14, "circle-color": NEON, "circle-blur": 0.7, "circle-opacity": 0.45 } });
-    map.addLayer({ id: "o-dot", type: "circle", source: "org", paint: { "circle-radius": 7, "circle-color": "#f6ffe4", "circle-stroke-width": 2.4, "circle-stroke-color": NEON } });
+    map.addLayer({ id: "o-dot", type: "circle", source: "org", paint: { "circle-radius": 7, "circle-color": NEON_INK, "circle-stroke-width": 2.4, "circle-stroke-color": NEON } });
     MAPDATA.spokes.forEach(() => { const d = document.createElement("div"); d.className = "mlab"; document.body.appendChild(d); mlabels.push(d); });
     MAPDATA.spokes.forEach(() => { const p = document.createElement("div"); p.className = "mpin"; document.body.appendChild(p); mpins.push(p); });
     // quầng neon vẽ bằng SVG: blur thật, không bị vệt rẻ quạt như line-blur của MapLibre
@@ -994,10 +1000,10 @@ window.renderAt = async function (t) {
         else if (p > 0.72) pinOp = clamp01((p - 0.72) / 0.20) * 0.55;
       }
       pin.style.opacity = pinOp.toFixed(3);
-      pin.style.borderColor = (t >= travelTimes[i].end - 0.04) ? "#b06bff" : "#b7ff3b";
+      pin.style.borderColor = (t >= travelTimes[i].end - 0.04) ? "#b06bff" : NEON;
       pin.style.boxShadow = (t >= travelTimes[i].end - 0.04)
         ? "0 0 12px rgba(176,107,255,.9), 0 0 24px rgba(176,107,255,.5)"
-        : "0 0 12px rgba(183,255,59,.9), 0 0 24px rgba(183,255,59,.5)";
+        : `0 0 12px ${NEON_GLOW_A}, 0 0 24px ${NEON_GLOW_B}`;
     });
 
     // nhãn điểm: hiện khi tuyến đã vẽ ~55%, bám toạ độ pin đích, ẩn nếu đè nhau

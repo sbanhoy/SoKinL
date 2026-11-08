@@ -19,6 +19,7 @@ node tools/map-video/build.mjs --config … --no-render                       # 
 | `--no-encode` | dựng frame, không ghép MP4 |
 | `--no-render` | không dựng frame, chỉ QC |
 | `--audio` | file nhạc/tiếng (mặc định: không tiếng) |
+| `--style` | thư mục (hoặc 1 tệp `.css`/`.json`) chứa palette FrameJam Style — xem "Palette FrameJam Style" |
 
 Ra: `out/map-video/<id>/` → `metro-2a.mp4`, `frames/`, `qc.json`, `work/page.html`.
 
@@ -53,6 +54,34 @@ và building-3d, đổi màu theo bảng đo từ video tham chiếu (nền `#0c
 
 Muốn bảng màu giấy kem: chép `style-dark.js` → `style-paper.js`, đổi 4 màu gốc, thêm preset vào template.
 
+## Palette FrameJam Style (HM#1, 2026-11-08)
+
+Engine **đọc palette Style** thay vì chỉ mang hex cứng, để đổi Style trong FrameJam là video render ra
+đổi màu theo (trước đây kit `property` chỉ có bàn giao palette, renderer không đọc).
+
+Nguồn palette, theo thứ tự:
+1. `--style <thư-mục|tệp.css|tệp.json>` (chỉ định tay)
+2. `<project>/framejam-style.css`, `<project>/data/framejam-style.css`
+3. `<project>/theme.json` / `<project>/data/theme.json` có entry `framejam-*` (`paper`/`ink`/`accent`)
+
+Có nguồn → engine ghi `work/framejam-style.css` (token theo vai trò: `--paper`, `--ink`, `--muted`,
+`--accent`, `--accent-light`, `--line-dim`, `--label-*`…) và nhúng SAU `<style>` của template.
+Không có nguồn → **không ghi, không nhúng gì**: template dùng `var(--token, <hex gốc>)` nên look cũ
+giữ nguyên **từng pixel** (đã đo: byte-identical với bản trước khi sửa).
+
+```bash
+# soi palette engine sẽ dùng, chưa render
+node tools/map-video/style-palette.mjs --project out/map-video/property-vanquan --engine map
+# render 1 frame với Style tối
+node tools/map-video/build.mjs --config out/map-video/property-vanquan/project.json \
+  --style ~/.framejam/catalog/items/style/midnight-launch --from 300 --to 301 --no-encode
+```
+
+- Canvas engine này **luôn tối** (basemap dark). Style sáng được **hoán paper/ink** để chữ vẫn sáng
+  đọc được, accent quá tối được nâng sáng (cùng ý `swapPaletteForInverted()` bên `sokinl-ai`).
+- Bản đồ nền (`presets/style-dark.js`) **không** đổi theo Style — chỉ lớp chữ/HUD/nhãn/tuyến đổi màu.
+- Logic đọc palette dùng chung ở `tools/map-video/style-palette.mjs` (house-review import lại).
+
 ## QC tự động (qc.json)
 
 `duration` · `w/h` · `fps` · `bitrate` · `lufs` · `truePeak` · `blackSegments` · `durationOk` · `loudOk`.
@@ -61,6 +90,8 @@ Ngưỡng đạt: duration ±0,15s · |LUFS + 14| ≤ 1,0 · không có đoạn 
 ## Điều kiện máy
 
 - Chrome (`/Applications/Google Chrome.app/…`) — CDP tự viết, **không cần Playwright/Puppeteer**.
+  Chạy trong môi trường bị chặn sandbox (macOS seatbelt / DSH workspace-write) thì Chrome chết với
+  `sandbox initialization failed`; đặt `MAPVIDEO_CHROME_NO_SANDBOX=1` để thêm `--no-sandbox --disable-crashpad`.
 - `ffmpeg`/`ffprobe`.
 - Mạng cho tile: `tiles.openfreemap.org` (OSM tile gốc bị chặn trên máy này, đừng dùng).
 - Font Manrope bản địa (`manrope.css` + 4 woff2) để render tất định, không phụ thuộc Google Fonts.

@@ -1,9 +1,15 @@
 // Chụp từng frame tất định: mở Chrome 1 lần, gọi renderAt(t) rồi chụp.
 // node frames.mjs <html> <outDir> <fps> <durationSec> [w] [h]
+//
+// Môi trường bị chặn sandbox (macOS seatbelt, vd chạy trong DSH workspace-write) làm Chrome
+// chết ngay khi khởi động với "sandbox initialization failed: Operation not permitted".
+// Đặt `MAPVIDEO_CHROME_NO_SANDBOX=1` để thêm `--no-sandbox --disable-crashpad` (chỉ đổi cách
+// khởi động Chrome, không đổi nội dung frame). Mặc định không thêm cờ gì.
 import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync, rmSync } from "node:fs";
 
 const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const NO_SANDBOX = process.env.MAPVIDEO_CHROME_NO_SANDBOX === "1";
 const [html, outDir, fpsArg = "30", durArg = "8", wArg = "720", hArg = "1280", sArg = "0", eArg = ""] = process.argv.slice(2);
 const FPS = +fpsArg, DUR = +durArg, W = +wArg, H = +hArg;
 const N = Math.round(FPS * DUR);
@@ -15,6 +21,7 @@ const PROFILE = `/tmp/cc-frames-${PORT}`;
 mkdirSync(PROFILE, { recursive: true });
 const chrome = spawn(CHROME, [
   "--headless=new", `--remote-debugging-port=${PORT}`, `--user-data-dir=${PROFILE}`,
+  ...(NO_SANDBOX ? ["--no-sandbox", "--disable-crashpad"] : []),
   "--disable-gpu", "--enable-unsafe-swiftshader", "--hide-scrollbars", "--mute-audio",
   "--no-first-run", "--no-default-browser-check", "--disable-extensions",
   "--force-device-scale-factor=1", "--allow-file-access-from-files",

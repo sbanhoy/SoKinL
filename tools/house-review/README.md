@@ -29,6 +29,7 @@ node tools/house-review/build.mjs --config … --no-render --qc                 
 | `--from/--to` | chỉ chụp khoảng frame (audit nhanh) |
 | `--no-encode` / `--no-render` | chụp frame không ghép / ghép không chụp |
 | `--audio` | ghi đè file nhạc trong JSON |
+| `--style` | thư mục (hoặc 1 tệp `.css`/`.json`) chứa palette FrameJam Style — xem "Palette FrameJam Style" |
 
 Ra: `<id>.mp4` · `poster.jpg` · `qc.json` · `frames/` · `work/page.html`.
 
@@ -64,6 +65,32 @@ Cảnh bản đồ tự chạy: mỗi điểm một nhánh tuyến vẽ dần t�
 - Font Manrope bản địa symlink từ `tools/map-video/` → render tất định, không phụ thuộc Google Fonts.
 - 960 frame ≈ 3 phút trên Mac mini M-series; encode CRF 18.
 - Nền giấy kem nén tốt (~0,6 Mbps vẫn nét) — đừng hạ CRF xuống thấp hơn nữa.
+
+## Palette FrameJam Style (HM#1, 2026-11-08)
+
+Engine **đọc palette Style** của project (trước đây kit `review` chỉ có bàn giao palette, renderer không đọc):
+đổi Style trong FrameJam là video render ra đổi màu theo.
+
+Nguồn palette, theo thứ tự:
+1. `--style <thư-mục|tệp.css|tệp.json>`
+2. `<project>/framejam-style.css`, `<project>/data/framejam-style.css`
+3. `<project>/theme.json` / `data/theme.json` có entry `framejam-*` (`paper`/`ink`/`accent`)
+
+Có nguồn → ghi `work/framejam-style.css`, nhúng SAU `<style>` của template. Không có nguồn → không nhúng gì;
+template đã viết `var(--token, <hex gốc>)` nên look cũ giữ nguyên **từng pixel** (byte-identical đã đo).
+
+Vai trò token chính: `--paper` (nền giấy) · `--ink` (chữ trên giấy) · `--dark` (scene tối) ·
+`--on-dark` (**chữ trên scene tối** — đừng dùng `--paper` cho chữ trên scene tối, Style tối sẽ ra
+đen-trên-đen) · `--accent` · `--accent-soft` · `--accent-deep` · `--on-accent` · `--neon*` + `--map-*` (scene bản đồ).
+
+```bash
+node tools/map-video/style-palette.mjs --project out/house-review/sunview-go-dua --engine house
+node tools/house-review/build.mjs --config out/house-review/sunview-go-dua/project.json \
+  --style tmp/hm1-property-review/style-midnight-launch --from 630 --to 631 --no-encode
+```
+
+- Scene bản đồ luôn tối (basemap dark) → dùng nhóm `--map-*`/`--neon`, không dùng `--paper`.
+- Style tối: `--dark` được nhấc lên ~10% so với `--paper` để còn tách tầng (nền trang và scene tối khác nhau).
 
 ## QC tự động (`qc.json`)
 

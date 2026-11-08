@@ -8,7 +8,7 @@
 <script src="data.js"></script>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  html,body{width:720px;height:1280px;overflow:hidden;background:#07080a;
+  html,body{width:720px;height:1280px;overflow:hidden;background:var(--paper,#07080a);
     font-family:'Manrope',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
   #map{position:absolute;inset:0}
   #scrim{position:absolute;inset:0;pointer-events:none;background:
@@ -18,35 +18,35 @@
     background:radial-gradient(115% 70% at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,.62) 100%)}
   #grain{position:absolute;inset:0;pointer-events:none;opacity:.075;mix-blend-mode:overlay}
   /* ---- hook ---- */
-  #hook{position:absolute;inset:0;overflow:hidden;background:#0a0b0d}
+  #hook{position:absolute;inset:0;overflow:hidden;background:var(--hook-bg,#0a0b0d)}
   #hookimg{position:absolute;inset:-4%;background-size:cover;background-position:center;
     transform-origin:52% 46%}
   #hookshade{position:absolute;inset:0;background:
     linear-gradient(180deg, rgba(4,5,7,.72) 0%, rgba(4,5,7,.10) 34%, rgba(4,5,7,.55) 78%, rgba(4,5,7,.92) 100%)}
   #photocap{position:absolute;left:48px;bottom:300px;font-weight:800;font-size:19px;color:#fff;
     letter-spacing:.2px;text-shadow:0 2px 12px rgba(0,0,0,.95);background:rgba(6,8,11,.6);
-    border-left:3px solid #b7ff3b;padding:7px 14px;border-radius:4px}
+    border-left:3px solid var(--accent,#b7ff3b);padding:7px 14px;border-radius:4px}
   #disc{position:absolute;left:0;right:0;top:34px;text-align:center;
     font-weight:800;font-size:12px;letter-spacing:2.6px;color:rgba(255,255,255,.74)}
   /* ---- text ---- */
   #title{position:absolute;left:48px;top:104px;width:610px;pointer-events:none}
-  #kicker{font-weight:800;font-size:14px;letter-spacing:3.6px;color:#9aabbd;margin-bottom:12px}
+  #kicker{font-weight:800;font-size:14px;letter-spacing:3.6px;color:var(--muted,#9aabbd);margin-bottom:12px}
   #t1,#t2{font-weight:800;font-size:64px;line-height:.94;letter-spacing:-1.8px;
     text-shadow:0 2px 10px rgba(0,0,0,.95), 0 10px 42px rgba(0,0,0,.85)}
-  #t1{color:#fff} #t2{color:#b7ff3b;margin-top:5px}
+  #t1{color:var(--ink,#fff)} #t2{color:var(--accent,#b7ff3b);margin-top:5px}
   /* ---- hud ---- */
   #hud{position:absolute;left:48px;bottom:238px;pointer-events:none}
   #hudrow{display:flex;align-items:baseline;gap:14px}
-  #hga{font-weight:800;font-size:30px;color:#b7ff3b;letter-spacing:-.6px}
-  #hga small{font-size:15px;letter-spacing:1.6px;color:#8798ab;margin-left:3px}
+  #hga{font-weight:800;font-size:30px;color:var(--accent,#b7ff3b);letter-spacing:-.6px}
+  #hga small{font-size:15px;letter-spacing:1.6px;color:var(--muted,#8798ab);margin-left:3px}
   #hsep{width:34px;height:2px;background:rgba(255,255,255,.20);transform:translateY(-6px)}
-  #hkm{font-weight:800;font-size:30px;color:#fff;letter-spacing:-.6px}
-  #hmin{font-weight:800;font-size:15px;letter-spacing:1.8px;color:#8798ab}
+  #hkm{font-weight:800;font-size:30px;color:var(--ink,#fff);letter-spacing:-.6px}
+  #hmin{font-weight:800;font-size:15px;letter-spacing:1.8px;color:var(--muted,#8798ab)}
   #credit{position:absolute;right:20px;bottom:252px;font-size:11px;letter-spacing:.4px;color:rgba(255,255,255,.34)}
-  #fade{position:absolute;inset:0;background:#07080a;pointer-events:none}
+  #fade{position:absolute;inset:0;background:var(--paper,#07080a);pointer-events:none}
   .sl{position:absolute;transform:translate(-50%,-50%);pointer-events:none;
-    font-weight:800;font-size:19px;letter-spacing:.2px;color:#f2ffe4;
-    background:rgba(6,8,11,.93);border:1.4px solid rgba(183,255,59,.62);border-radius:9px;
+    font-weight:800;font-size:19px;letter-spacing:.2px;color:var(--label-ink,#f2ffe4);
+    background:var(--label-bg,rgba(6,8,11,.93));border:1.4px solid var(--accent-soft-line,rgba(183,255,59,.62));border-radius:9px;
     text-shadow:0 1px 6px rgba(0,0,0,.9);box-shadow:0 3px 14px rgba(0,0,0,.55);
     padding:7px 14px;white-space:nowrap;opacity:0}
 </style></head>
@@ -68,7 +68,18 @@
 const CFG = window.__CFG, D = window.__DATA;
 const LINE = D.line, ST = D.stations, TOTAL = D.km;
 const DUR = CFG.duration, TK = CFG.travel, MIN = CFG.minutes;
-const C = { neon:'#b7ff3b', dim:'#2b3644' };
+// Palette Style (HM#1): token do build.mjs ghi ở work/framejam-style.css. Không có token
+// nào thì cssVar trả hex gốc -> look mặc định y hệt bản trước khi nối palette.
+const cssVar = (n, d) => (getComputedStyle(document.documentElement).getPropertyValue(n) || '').trim() || d;
+const C = {
+  neon: cssVar('--accent', '#b7ff3b'),
+  dim: '#2b3644',
+  lineDim: cssVar('--line-dim', '#3d4b5c'),
+  accentLight: cssVar('--accent-light', '#f2ffd6'),
+  headInk: cssVar('--label-ink', '#f6ffe4'),
+  muted: cssVar('--muted', '#7f8ea3'),
+  dotBg: cssVar('--dot-bg', '#0b0d10'),
+};
 
 document.getElementById('kicker').textContent = CFG.title.kicker;
 document.getElementById('t1').textContent = CFG.title.line1;
@@ -108,15 +119,15 @@ map.on('load',()=>{
   map.addSource('head',{type:'geojson',data:{type:'Feature',geometry:{type:'Point',coordinates:LINE[0]}}});
   map.addSource('st',{type:'geojson',data:{type:'FeatureCollection',features:ST.map((s,i)=>({
     type:'Feature',properties:{i},geometry:{type:'Point',coordinates:s.coord}}))}});
-  map.addLayer({id:'l-full',type:'line',source:'full',paint:{'line-color':'#3d4b5c','line-width':6,'line-opacity':1}});
+  map.addLayer({id:'l-full',type:'line',source:'full',paint:{'line-color':C.lineDim,'line-width':6,'line-opacity':1}});
   map.addLayer({id:'l-glow',type:'line',source:'done',paint:{'line-color':C.neon,'line-width':26,'line-blur':28,'line-opacity':.24}});
   map.addLayer({id:'l-glow2',type:'line',source:'done',paint:{'line-color':C.neon,'line-width':15,'line-blur':12,'line-opacity':.52}});
   map.addLayer({id:'l-core',type:'line',source:'done',paint:{'line-color':C.neon,'line-width':5.2}});
-  map.addLayer({id:'l-core2',type:'line',source:'done',paint:{'line-color':'#f2ffd6','line-width':1.8}});
+  map.addLayer({id:'l-core2',type:'line',source:'done',paint:{'line-color':C.accentLight,'line-width':1.8}});
   map.addLayer({id:'s-dot',type:'circle',source:'st',paint:{
-    'circle-radius':6.5,'circle-color':'#0b0d10','circle-stroke-width':2.4,'circle-stroke-color':'#7f8ea3'}});
+    'circle-radius':6.5,'circle-color':C.dotBg,'circle-stroke-width':2.4,'circle-stroke-color':C.muted}});
   map.addLayer({id:'h-glow',type:'circle',source:'head',paint:{'circle-radius':20,'circle-color':C.neon,'circle-blur':1,'circle-opacity':.42}});
-  map.addLayer({id:'h-dot',type:'circle',source:'head',paint:{'circle-radius':6.5,'circle-color':'#f6ffe4','circle-stroke-width':2.4,'circle-stroke-color':C.neon}});
+  map.addLayer({id:'h-dot',type:'circle',source:'head',paint:{'circle-radius':6.5,'circle-color':C.headInk,'circle-stroke-width':2.4,'circle-stroke-color':C.neon}});
   FIT = map.cameraForBounds(
     [[Math.min(...LINE.map(p=>p[0])), Math.min(...LINE.map(p=>p[1]))],
      [Math.max(...LINE.map(p=>p[0])), Math.max(...LINE.map(p=>p[1]))]],
@@ -144,8 +155,8 @@ window.renderAt = async (t)=>{
 
   if(ST.length){
     const passed = ST.filter(s=>s.km<=km).length-1;
-    map.setPaintProperty('s-dot','circle-color',['case',['<=',['get','i'],passed],C.neon,'#0b0d10']);
-    map.setPaintProperty('s-dot','circle-stroke-color',['case',['<=',['get','i'],passed],'#0b0d10','#7f8ea3']);
+    map.setPaintProperty('s-dot','circle-color',['case',['<=',['get','i'],passed],C.neon,C.dotBg]);
+    map.setPaintProperty('s-dot','circle-stroke-color',['case',['<=',['get','i'],passed],C.dotBg,C.muted]);
   }
 
   // HUD kiểu Reelcrew: GA 4/8 · 4,4 KM · ≈ 8 PHÚT — số ga khớp với tên ga đang hiện trên tiêu đề

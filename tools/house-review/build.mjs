@@ -4,9 +4,18 @@
 //       … --from 0 --to 120 --no-encode      (dựng thử một đoạn)
 //       … --no-render --qc                    (chỉ QC lại mp4 có sẵn)
 // Engine: CDP + Chrome headless (dùng lại render-frames.mjs của map-video) → ffmpeg.
+//
+// PALETTE FRAMEJAM STYLE (HM#1): engine đọc palette Style của project rồi ghi
+// `work/framejam-style.css`, nhúng SAU `<style>` của template (template dùng
+// `var(--token, <hex gốc>)` nên KHÔNG có Style = look cũ y hệt).
+//   · nguồn: `<project>/framejam-style.css`, `data/framejam-style.css`,
+//            `theme.json` / `data/theme.json` có entry `framejam-*`
+//   · hoặc chỉ định tay: `--style <thư-mục|tệp.css|tệp.json>`
+//   · Chrome trong môi trường chặn sandbox: `MAPVIDEO_CHROME_NO_SANDBOX=1`
 import { readFileSync, writeFileSync, mkdirSync, existsSync, symlinkSync, copyFileSync } from "node:fs";
 import { execFileSync, spawnSync } from "node:child_process";
 import path from "node:path";
+import { resolveStylePalette, writeStyleSheet } from "../map-video/style-palette.mjs";
 
 const HERE = path.dirname(decodeURIComponent(new URL(import.meta.url).pathname));
 const MAPVIDEO = path.join(HERE, "..", "map-video");
@@ -25,6 +34,13 @@ mkdirSync(WORK, { recursive: true });
 mkdirSync(FRAMES, { recursive: true });
 
 const log = (...a) => console.log("[house-review]", ...a);
+
+/* ---------- 0. palette FrameJam Style (không có -> null = giữ mặc định) ---------- */
+const PAL = resolveStylePalette({ projectDir: ROOT, stylePath: arg("style") });
+if (PAL) log(`Style palette: ${PAL.styleId || "?"} · paper ${PAL.paper} · ink ${PAL.ink} · accent ${PAL.accent} (${PAL.kind})`);
+else if (arg("style")) log(`Style palette: CẢNH BÁO --style ${arg("style")} không đọc được palette — dùng màu mặc định`);
+else log("Style palette: không có — dùng màu mặc định của template");
+
 const FPS = CFG.fps || 30;
 const DURATION = CFG.duration || 32;
 
@@ -58,6 +74,9 @@ function writePage() {
       '<link rel="stylesheet" href="maplibre-gl.css">\n<script src="maplibre-gl.js"></script>\n' +
       '<script src="presets/style-dark.js"></script>\n</head>');
   }
+  // Palette Style: nhúng sau <style> của template để thắng :root mặc định.
+  const styleSheet = writeStyleSheet(WORK, "house", PAL, `project: ${path.basename(ROOT)}`);
+  if (styleSheet) tpl = tpl.replace("</head>", '<link rel="stylesheet" href="framejam-style.css">\n</head>');
   writeFileSync(path.join(WORK, "page.html"), tpl);
   const link = (f, to) => {
     const dest = path.join(WORK, to || f);

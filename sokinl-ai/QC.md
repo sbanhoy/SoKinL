@@ -691,9 +691,9 @@ Khối này do máy sinh từ `sokinl-ai/data/qc-signoff.json`. Sửa tay sẽ b
 
 | Hạng mục | Giá trị |
 |---|---|
-| Thời điểm chạy | 2026-11-08T11:49:40.520Z |
+| Thời điểm chạy | 2026-11-08T11:51:01.103Z |
 | Chế độ | mặc định (dùng cache có dấu thời điểm) |
-| Git HEAD | `b4edd92` |
+| Git HEAD | `98868c9` |
 | Điểm | **936 / 1000** |
 | PASS / FAIL / N/A | 936 / 64 / 0 |
 | N/A đã duyệt | không có |

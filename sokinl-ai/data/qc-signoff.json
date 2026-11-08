@@ -1,9 +1,9 @@
 {
   "p0ApprovedNa": [],
   "lastRun": {
-    "at": "2026-11-08T11:49:40.520Z",
+    "at": "2026-11-08T11:51:01.103Z",
     "slow": false,
-    "commit": "b4edd92",
+    "commit": "98868c9",
     "score": 936,
     "pass": 936,
     "fail": 64,
@@ -523,6 +523,12 @@
   "history": [
     {
       "at": "2026-11-08T11:49:40.520Z",
+      "score": 936,
+      "p0Fail": 31,
+      "verdict": "KHÔNG ĐẠT"
+    },
+    {
+      "at": "2026-11-08T11:51:01.103Z",
       "score": 936,
       "p0Fail": 31,
       "verdict": "KHÔNG ĐẠT"

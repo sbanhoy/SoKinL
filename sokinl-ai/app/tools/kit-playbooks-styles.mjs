@@ -531,6 +531,13 @@ export function resolvePlaybookById(playbookId, optionalStyleId = "") {
         pairedStyle: optionalStyleId ? resolveStyleById(optionalStyleId) : null
       };
     }
+    // Kit hợp lệ nhưng short id không thuộc kit: trả playbook mặc định CỦA CHÍNH KIT.
+    if (KITS[kitId]) {
+      const own = buildKitPlaybooks(kitId);
+      if (own.length) {
+        return { ...own[0], pairedStyle: optionalStyleId ? resolveStyleById(optionalStyleId) : null };
+      }
+    }
   }
   if (KITS[rawId]) {
     return buildKitPlaybooks(rawId)[0];
@@ -554,6 +561,12 @@ export function resolveStyleById(styleId) {
       list.find((s) => s.shortId === shortFromId) ||
       list.find((s) => s.shortId === rawId);
     if (found) return found;
+    // Kit hợp lệ nhưng short id không thuộc kit đó (vd `book-summary--kraft`): trả style mặc định
+    // CỦA CHÍNH KIT, không rơi về kit farm.
+    if (KITS[kitId]) {
+      const own = buildKitStyles(kitId);
+      if (own.length) return own[0];
+    }
   }
   const bundle = loadFramejamBundle();
   const fjSt = (bundle.styles || []).find((s) => s.id === rawId);

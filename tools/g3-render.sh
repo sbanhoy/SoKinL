@@ -34,7 +34,7 @@ qc() {
   # timeline: chỉ dùng khi CHÍNH project studio có data/timeline.json (cảnh dựng thật), không tự chế
   local tl=()
   [ -f "$TMP/timeline/$kit.json" ] && tl=(--timeline "$TMP/timeline/$kit.json")
-  node "$ROOT/tools/kit-gate/qc-kit.mjs" "$f" --kit "$kit" --aspect "$asp" "${tl[@]}" \
+  node "$ROOT/tools/kit-gate/qc-kit.mjs" "$f" --kit "$kit" --aspect "$asp" ${tl[@]+"${tl[@]}"} \
     --out "$OUT/$kit/qc.json" > "$OUT/$kit/qc-run.txt" 2>&1
   local rc=$?
   local d; d=$(dur_of "$f")

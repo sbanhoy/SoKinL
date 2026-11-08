@@ -1,7 +1,7 @@
 {
   "report": "QC BIG UPDATE v12",
   "file": "sokinl-ai/docs/QC-BIGUPDATE-V12-2026-11-08.json",
-  "generatedAt": "2026-11-08T14:35:00+0700",
+  "generatedAt": "2026-11-08T15:24:00+0700",
   "runWindow": "2026-11-08T12:48:00+0700 .. 2026-11-08T12:53:00+0700",
   "machine": "Mac mini",
   "cwd": "/Users/luongthanhvanlong/VScode/Content Creater",
@@ -9,8 +9,9 @@
   "gitNote": "workspace co thay doi chua commit san tu truoc; QC nay khong tao ra",
   "studio": {
     "url": "http://127.0.0.1:4317",
-    "pid": 84212,
+    "pid": 86254,
     "pidAtQC1": 31626,
+    "pidAtRound2": 84212,
     "restarted": true,
     "healthHttp": 200,
     "kitCount": 41,
@@ -24,15 +25,24 @@
     "commandGroupsFromTask": 13,
     "summaryGroups": 8,
     "items": 24,
-    "pass": 23,
-    "fail": 1,
+    "pass": 24,
+    "fail": 0,
     "na": 0,
-    "prevRound": {
-      "items": 23,
-      "pass": 21,
-      "fail": 2
-    },
-    "note": "24 hang muc = 23 muc cua QC lan 1 + 1 hang muc bug Quickstart them o task-12"
+    "prevRounds": [
+      {
+        "round": 1,
+        "items": 23,
+        "pass": 21,
+        "fail": 2
+      },
+      {
+        "round": 2,
+        "items": 24,
+        "pass": 23,
+        "fail": 1
+      }
+    ],
+    "note": "24 hang muc = 23 muc QC lan 1 + 1 hang muc bug Quickstart them o task-12; lan cuoi khong con FAIL"
   },
   "top3": [
     "94 PASS / 0 broken / 0 vanished / 0 stuck tren 104 dong contrast (52 kit x 2 style), con 10 dong NO-TEXT vi kit khong dung chu bang DOM",
@@ -282,24 +292,25 @@
       "group": "kit-gate",
       "title": "Cong kit G0-G3",
       "command": "node tools/kit-gate/theme-gate.mjs --strict",
-      "exitCode": 1,
+      "exitCode": 0,
       "observed": {
         "kits": 41,
         "gateG0G1": "41/41",
-        "g3Missing": 1,
-        "g3MissingKits": [
-          "english-learning"
+        "g3Ready": 41,
+        "g3Missing": 0,
+        "g3MissingKits": [],
+        "prevG3Missing": [
+          14,
+          1
         ],
-        "g3MissingReason": "chua co mp4",
-        "prevG3Missing": 14,
-        "stdoutTail": "KET LUAN: FAIL 1 loi"
+        "stdoutTail": "41 kit · 41/41 qua cổng G0+G1 / KET LUAN: PASS"
       },
       "expected": "exit 0 (AGENTS.md 14.1: gate exit 1 khi thieu)",
-      "verdict": "FAIL",
+      "verdict": "PASS",
       "expectedMatch": false,
-      "note": "chi con english-learning thieu mp4 mau G3; 13 kit da co mau nho nhanh J",
-      "measuredAt": "2026-11-08T14:31:00+0700",
-      "verdictChanged": "FAIL van FAIL, thu hep 14 -> 1 kit"
+      "note": "41/41 dong G3 ready; nhanh K render not english-learning",
+      "measuredAt": "2026-11-08T15:22:00+0700",
+      "verdictChanged": "FAIL -> PASS (lan 1: 14 kit thieu; lan 2: 1 kit thieu)"
     },
     {
       "id": "8",
@@ -636,10 +647,11 @@
       "title": "BUG moi: Quickstart ap style/playbook cua kit FARM cho moi project",
       "command": "git show e36588b + node --input-type=module -e \"import {resolveStyleById,resolvePlaybookById}\" + doc data/framejam-style.json 4 project cu",
       "exitCode": 0,
-      "measuredAt": "2026-11-08T14:33:00+0700",
+      "measuredAt": "2026-11-08T15:23:00+0700",
       "observed": {
         "fixCommits": [
           "e36588b (2026-11-08 14:30:03) server.mjs + kit-playbooks-styles.mjs",
+          "8e307c4 (2026-11-08 14:36:25) short id khong thuoc kit -> mac dinh CUA CHINH KIT, khong ve farm",
           "8b8ce02 (2026-11-08 14:10:01) theme-gate qc.json cung nhanh voi mp4"
         ],
         "resolverExactCase": {
@@ -652,21 +664,10 @@
           "got": "food-recipe--pb-instant-social"
         },
         "resolverSweep": {
-          "kitsTested": 10,
-          "ok": 10,
+          "kitsTested": 41,
+          "ok": 41,
           "bad": 0,
-          "kits": [
-            "farm",
-            "tech",
-            "comic",
-            "food-recipe",
-            "book-summary",
-            "product-promo",
-            "news-reel",
-            "english-learning",
-            "property",
-            "review"
-          ]
+          "method": "moi kit: resolveStyleById('<kit>--<short style mac dinh>') phai ra '<kit>--style-<short>' va kitId==kit; resolvePlaybookById('<kit>--instant-social') phai ra '<kit>--pb-instant-social'"
         },
         "beforeFixEvidence": {
           "what": "4 project tao 13:49-13:52 co kit khac farm nhung style = farm--style-kraft",
@@ -714,12 +715,36 @@
           "health": 200,
           "kitCount": 41
         },
-        "residualRisk": "short style id khong thuoc kit dang goi (vd book-summary--kraft, product-promo--midnight-launch) van roi ve farm--style-kraft; duong song khong di vao ca nay"
+        "residualClosed": {
+          "note": "ca ho lan 2 da dong boi 8e307c4",
+          "cases": [
+            {
+              "input": "book-summary--kraft",
+              "got": "book-summary--style-giay-sach",
+              "kitId": "book-summary"
+            },
+            {
+              "input": "product-promo--midnight-launch",
+              "got": "product-promo--style-night-block",
+              "kitId": "product-promo"
+            },
+            {
+              "input": "news-reel--midnight-launch",
+              "got": "news-reel--style-news",
+              "kitId": "news-reel"
+            }
+          ]
+        },
+        "stillFallbackFarm": {
+          "input": "khong-ton-tai--xyz",
+          "got": "farm--style-kraft",
+          "note": "id rac khong suy duoc kit; chap nhan"
+        }
       },
       "expected": "id style/playbook dung kit, khong con farm",
       "verdict": "PASS",
       "expectedMatch": true,
-      "note": "Em khong tu tao project moi vi khong co route xoa project, se de rac ngoai pham vi 2 file duoc ghi; dung ket qua E2E do Lead chay va ghi ro la cua Lead"
+      "note": "Da kiem chung doc lap 2 lan: lan 2 (task-12) xac nhan id dung kit; lan 3 (task-14) xac nhan 41/41 kit + ca ho short-id da dong"
     }
   ],
   "groupsSummary": [
@@ -744,8 +769,8 @@
     {
       "group": "gate (muc 7-9)",
       "items": 3,
-      "pass": 2,
-      "fail": 1
+      "pass": 3,
+      "fail": 0
     },
     {
       "group": "api song 4317 (muc 10a-10e)",
@@ -833,24 +858,28 @@
   "remaining": [
     {
       "priority": 1,
-      "task": "Cong kit con FAIL 1 kit: english-learning chua co mp4 mau G3 -> theme-gate --strict exit 1",
-      "verify": "node tools/kit-gate/theme-gate.mjs --strict -> exit 0"
+      "task": "Nhom B: 6 khai bao color-mix() lam mau chu do mu -> --lint con 6/52; don hoac doi phep do sang getComputedStyle().color",
+      "blocking": false
     },
     {
       "priority": 2,
-      "task": "Nhom B: don 6 khai bao color-mix() o thuoc tinh color, hoac doi phep do sang getComputedStyle().color de --lint ve 0/52"
+      "task": "Nhom A: 3 kit NO-EFFECT la ngoai le co ly do (KIT-STYLE-EXCEPTIONS.md), go thi phai thiet ke lai kit",
+      "blocking": false
     },
     {
       "priority": 3,
-      "task": "Nhom A: 3 kit NO-EFFECT van la ngoai le co ly do (KIT-STYLE-EXCEPTIONS.md); go thi phai thiet ke lai kit, khong sua cong"
+      "task": "2 mau G3 (property, review) xuat 720x1280, van 9:16 va qc pass; render lai 1080x1920 neu can chuan giao hang",
+      "blocking": false
     },
     {
       "priority": 4,
-      "task": "Resolver con ho nho: short style id khong thuoc kit dang goi van roi ve farm--style-kraft; sua fallback ve style mac dinh cua chinh kit neu co caller tu truyen id"
+      "task": "70 findings design-slop cua impeccable la lua chon co ly do, ghi o docs/evidence/a11y-2026-11-08/README.md",
+      "blocking": false
     },
     {
       "priority": 5,
-      "task": "DA XONG: impeccable a11y 79 -> 70 findings, 0 loi a11y, cong PASS; ly do 70 findings o docs/evidence/a11y-2026-11-08/README.md"
+      "task": "resolveStyleById voi id rac ('khong-ton-tai--xyz') van ve farm--style-kraft; khong suy duoc kit tu id rac nen chap nhan",
+      "blocking": false
     }
   ],
   "provenance": {
@@ -915,7 +944,8 @@
       "gitAddCommit": false,
       "scopeClaimUsed": false
     },
-    "note2": "Lan 2 (task-12): theme-gate, impeccable, coverage do lai that luc 14:31-14:32; contrast/pixel giu so do that luc 12:56-13:35 (khong doi trong lan nay)."
+    "note2": "Lan 2 (task-12): theme-gate, impeccable, coverage do lai that luc 14:31-14:32; contrast/pixel giu so do that luc 12:56-13:35 (khong doi trong lan nay).",
+    "note3": "Lan 3 (task-14): theme-gate, impeccable, coverage, resolver, G3 samples, diff tang dong bang deu do/kiem lai luc 15:21-15:24. Contrast/pixel giu so do that luc 12:56-13:35 (khong doi)."
   },
   "measuredFreshWindow": "2026-11-08T12:56:04+0700 .. 2026-11-08T13:35:53+0700",
   "measuredFreshNote": "Lan nay do THAT ca contrast va pixel (khong dung --report), ghi de bao cao theo write_scope Lead duyet",
@@ -1004,8 +1034,8 @@
     },
     "note": "Chi 1 cho lech: kit-woodcut-film delta -0.359 -> -0.449 (van PASS). Khong kit nao bi sua."
   },
-  "updateRound": 2,
-  "updateNote": "Cap nhat lan 2 sau khi 3 nhanh (H/I/J) xong; do lai that theme-gate, impeccable, coverage, kiem chung bug Quickstart",
+  "updateRound": 3,
+  "updateNote": "Chot lan cuoi sau khi 4 nhanh xong: theme-gate exit 0, G3 14/14, impeccable PASS, coverage 41/41, resolver 41/41, tang dong bang skill da ap",
   "changesAfterQC1": {
     "at": "2026-11-08T14:35:00+0700",
     "prevTotals": {
@@ -1050,5 +1080,216 @@
     ]
   },
   "gitHeadAtQC1": "94e55d9",
-  "gitHeadNow": "e36588b"
+  "gitHeadNow": "16047be",
+  "status": "FINAL",
+  "g3Samples": {
+    "total": 14,
+    "allPass": true,
+    "dir": "out/g3-samples/",
+    "rows": [
+      {
+        "kit": "book-summary",
+        "mp4": "master-9x16.mp4",
+        "verdict": "pass",
+        "durationSec": 27.92,
+        "res": "1080x1920",
+        "lufs": -14.2,
+        "tp": -2.9,
+        "freeze": 0
+      },
+      {
+        "kit": "comic",
+        "mp4": "master-9x16.mp4",
+        "verdict": "pass",
+        "durationSec": 19.76,
+        "res": "1080x1920",
+        "lufs": -14.1,
+        "tp": -1.3,
+        "freeze": 0
+      },
+      {
+        "kit": "english-learning",
+        "mp4": "master-9x16.mp4",
+        "verdict": "pass",
+        "durationSec": 79.5,
+        "res": "1080x1920",
+        "lufs": -14.2,
+        "tp": -2.8,
+        "freeze": 0,
+        "ffprobe": {
+          "width": 1080,
+          "height": 1920,
+          "r_frame_rate": "30/1",
+          "nb_frames": 2385,
+          "duration": "79.500000"
+        },
+        "qcCheckedAt": "2026-11-08T07:57:22.052Z",
+        "sizeBytes": 5667572,
+        "checks": {
+          "duration": true,
+          "aspect": true,
+          "fps": true,
+          "sar": true,
+          "audioTrack": true,
+          "loudness": true,
+          "truePeak": true,
+          "noBlackFrames": true,
+          "noFrozenFrames": true,
+          "motionEnergy": true
+        }
+      },
+      {
+        "kit": "farm",
+        "mp4": "master-9x16.mp4",
+        "verdict": "pass",
+        "durationSec": 21,
+        "res": "1080x1920",
+        "lufs": -14.2,
+        "tp": -2.4,
+        "freeze": 0
+      },
+      {
+        "kit": "food-recipe",
+        "mp4": "master-9x16.mp4",
+        "verdict": "pass",
+        "durationSec": 29.9,
+        "res": "1080x1920",
+        "lufs": -14,
+        "tp": -2.7,
+        "freeze": 0
+      },
+      {
+        "kit": "life-problem",
+        "mp4": "master-9x16.mp4",
+        "verdict": "pass",
+        "durationSec": 29.5,
+        "res": "1080x1920",
+        "lufs": -14.2,
+        "tp": -3.7,
+        "freeze": 0
+      },
+      {
+        "kit": "product-promo",
+        "mp4": "master-9x16.mp4",
+        "verdict": "pass",
+        "durationSec": 18.1,
+        "res": "1080x1920",
+        "lufs": -13.9,
+        "tp": -2.3,
+        "freeze": 0
+      },
+      {
+        "kit": "profile-intro",
+        "mp4": "master-16x9.mp4",
+        "verdict": "pass",
+        "durationSec": 38.1,
+        "res": "1920x1080",
+        "lufs": -13.9,
+        "tp": -2.4,
+        "freeze": 0
+      },
+      {
+        "kit": "property",
+        "mp4": "master-9x16.mp4",
+        "verdict": "pass",
+        "durationSec": 29.5,
+        "res": "720x1280",
+        "lufs": -13.6,
+        "tp": -1.9,
+        "freeze": 0
+      },
+      {
+        "kit": "review",
+        "mp4": "master-9x16.mp4",
+        "verdict": "pass",
+        "durationSec": 29.4,
+        "res": "720x1280",
+        "lufs": -14,
+        "tp": -4.5,
+        "freeze": 0
+      },
+      {
+        "kit": "saas-demo",
+        "mp4": "master-9x16.mp4",
+        "verdict": "pass",
+        "durationSec": 12.05,
+        "res": "1080x1920",
+        "lufs": -14.8,
+        "tp": -1.3,
+        "freeze": 0
+      },
+      {
+        "kit": "science-paper",
+        "mp4": "master-9x16.mp4",
+        "verdict": "pass",
+        "durationSec": 28.02,
+        "res": "1080x1920",
+        "lufs": -14.3,
+        "tp": -2.1,
+        "freeze": 0
+      },
+      {
+        "kit": "tech",
+        "mp4": "master-9x16.mp4",
+        "verdict": "pass",
+        "durationSec": 28,
+        "res": "1080x1920",
+        "lufs": -14.3,
+        "tp": -2.4,
+        "freeze": 0
+      },
+      {
+        "kit": "website-build-reel",
+        "mp4": "master-9x16.mp4",
+        "verdict": "pass",
+        "durationSec": 20,
+        "res": "1080x1920",
+        "lufs": -13.8,
+        "tp": -2.3,
+        "freeze": 0
+      }
+    ],
+    "note": "property + review xuat 720x1280 (van 9:16, qc pass); profile-intro la kit 16:9 nen master-16x9.mp4"
+  },
+  "closedAfter4Branches": {
+    "at": "2026-11-08T15:24:00+0700",
+    "items": [
+      {
+        "name": "G3 14/14 + theme-gate exit 0",
+        "status": "DONG",
+        "evidence": "theme-gate --strict exit 0, 41/41 dong G3 ready; 14/14 mau trong out/g3-samples deu verdict pass, freeze 0",
+        "by": "nhanh K"
+      },
+      {
+        "name": "impeccable a11y PASS",
+        "status": "DONG",
+        "evidence": "exit 0, findings 70, KET LUAN PASS, 0 loi a11y/co chu (truoc 79 findings / 9 loi a11y)",
+        "by": "nhanh I / task-10, commit 4110ea9"
+      },
+      {
+        "name": "coverage 41/41 + renderer doc palette",
+        "status": "DONG",
+        "evidence": "41/41, property + review = [theme + renderer(engine doc palette)], 0 canh bao",
+        "by": "nhanh G / task-8, commit 7cff883"
+      },
+      {
+        "name": "Bug Quickstart ap style/playbook FARM",
+        "status": "DONG",
+        "evidence": "e36588b (ghep id) + 8e307c4 (fallback ve dung kit); test 41/41 kit resolve dung style mac dinh + pb-instant-social, kitId khop; ca ho short-id da dong",
+        "by": "commit e36588b + 8e307c4"
+      },
+      {
+        "name": "theme-gate va loi ghep cheo qc.json",
+        "status": "DONG",
+        "evidence": "8b8ce02: qc.json phai cung nhanh voi mp4; truoc do food-recipe duoc tinh PASS oan",
+        "by": "commit 8b8ce02"
+      },
+      {
+        "name": "Ap ban va template vao tang dong bang ~/.claude/skills/explainer-english-learning-voice",
+        "status": "DONG",
+        "evidence": "11 tep template/ mang mtime 2026-11-08; diff -rq tmp/g3-english/skill/template vs skill/template = rong (exit 0, 13 tep moi ben); scripts/review-ui.py:44 pin hyperframes@0.8.75",
+        "by": "Lead, quyen mo rong"
+      }
+    ]
+  }
 }

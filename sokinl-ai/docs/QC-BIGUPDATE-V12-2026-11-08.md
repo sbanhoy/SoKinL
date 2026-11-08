@@ -1,10 +1,10 @@
 # QC BIG UPDATE v12: báo cáo bằng chứng
 
-- Chạy lúc: **2026-11-08T12:48–13:35+0700** (lượt QC đầu 12:48–12:53, hai phép đo lại chạy nền 12:56–13:35) (mọi số dưới đây lấy từ output của chính phiên này, không suy từ trí nhớ)
+- Chạy lúc: **2026-11-08T12:48–15:24+0700** · 3 lượt: QC đầu 12:48–12:53, đo tươi 12:56–13:35, cập nhật 14:31–14:35, chốt cuối 15:21–15:24 (mọi số lấy từ output của chính các phiên này)
 - Máy: Mac mini · cwd `/Users/luongthanhvanlong/VScode/Content Creater`
-- Git HEAD: lúc QC lần 1 là `94e55d9`; lúc cập nhật lần 2 là `e36588b` (fix quickstart, 2026-11-08 14:30:03)
-- Studio: `http://127.0.0.1:4317` · PID 84212 đang LISTEN (đã restart sau khi sửa bug quickstart; PID lúc QC lần 1 là 31626) · `/health` trả 200 · `/api/kits` trả 41 kit
-- Tổng kết: **23 PASS / 1 FAIL trên 24 hạng mục** (13 nhóm lệnh task `task-6` + 1 hạng mục thêm ở task-12) · cập nhật lần 2 lúc **2026-11-08 14:35** sau khi 3 nhánh xong, xem mục 6
+- Git HEAD: lúc QC lần 1 là `94e55d9`; hiện tại `16047be` (đã qua `e36588b` fix quickstart, `8e307c4` fix resolver, `8b8ce02` vá theme-gate)
+- Studio: `http://127.0.0.1:4317` · PID 86254 đang LISTEN (đã restart sau khi sửa bug; PID lần 1 là 31626, lần 2 là 84212) · `/health` trả 200 · `/api/kits` trả 41 kit
+- Tổng kết: **24 PASS / 0 FAIL trên 24 hạng mục** · chốt lần cuối **2026-11-08 15:24** sau khi 4 nhánh xong, xem mục 7. Không còn hạng mục FAIL; các ngoại lệ có lý do vẫn nằm ở mục 3.
 - **Đo lại THẬT lúc 12:56–13:35 cùng ngày** (không dùng `--report`): contrast 2 346 giây (39 phút, 104 dòng), pixel 750 giây (12,5 phút, 52 kit). Bảng dưới đã thay bằng số đo lại; kiểm chéo chi tiết ở mục 1.1.
 
 ## 1. Bảng kết quả
@@ -17,7 +17,7 @@
 | 4 | Pixel: Style có đổi màu thật | `node tools/kit-style-pixels.mjs --all --style midnight-launch` (đo thật, 750 giây, 12:56:04 → 13:08:34) | exit 0 · `Ghi sokinl-ai/docs/KIT-STYLE-PIXELS.json · tổng 52 kit = PASS 49 · PASS-SWAPPED 0 · NO-EFFECT 3 · INVERTED 0` · file sinh lúc `2026-11-08T06:08:34Z` | **PASS** (kèm 3 ngoại lệ nhóm A) |
 | 5 | Coverage nguồn màu 41 kit | `node tools/kit-style-coverage.mjs` | exit 0 · `41/41 kit có nguồn màu đi theo FrameJam Style "midnight-launch"` · **0 cảnh báo**: `property` và `review` nay hiện `[theme + renderer(engine đọc palette)]` (trước là `handoff-chưa-nối-renderer`) | **PASS** (nợ nhóm C đã xong) |
 | 6 | CSS var trong kits | `node sokinl-ai/app/tools/kit-css-vars.mjs --path kits --fix-nested` | exit 0 · `DRY-RUN: 0/298 file cần đổi · 0 mã hex · 0 rgba · 0 token phụ · 0 màu blend · 0 nền trắng→surface · 0 alias kit` | **PASS** |
-| 7 | Cổng kit G0–G3 | `node tools/kit-gate/theme-gate.mjs --strict` | **exit 1** (đo lại 14:31) · `41 kit · 41/41 qua cổng G0+G1` · `Thiếu G3 (1 kit): english-learning (chưa có mp4)` · `KẾT LUẬN: FAIL 1 lỗi` (trước: 14 kit) | **FAIL** (thu hẹp còn 1 kit) |
+| 7 | Cổng kit G0–G3 | `node tools/kit-gate/theme-gate.mjs --strict` | **exit 0** (đo lại 15:22) · `41 kit · 41/41 qua cổng G0+G1` · **41/41 dòng `G3 ready`** · `KẾT LUẬN: PASS` (lần 1: exit 1 với 14 kit thiếu; lần 2: exit 1 với 1 kit) | **PASS** |
 | 8 | Power gate (vũ khí GSAP/3D) | `node tools/power-gate.mjs --check .` | exit 0 · `Vũ khí đã kích hoạt (5)`: GSAP Core/Timeline · GSAP Plugins · MotionTiers V5 · Three.js/WebGL · Seek-safe Frame Engine · `GSAP Gate: 0 error, 0 warn` · `KẾT LUẬN: PASS` · 1 đề xuất: thiếu `sokinl-kit.json`/`spec.md`/`project.json` | **PASS** |
 | 9 | Impeccable a11y/typography | `bash tools/impeccable-agent.sh check sokinl-ai/web` | **exit 0** (đo lại 14:32) · `findings: 70` · `KẾT LUẬN: PASS (không có lỗi a11y/cỡ chữ)` · **0 lỗi a11y**: hết 8 chỗ `11px body text` và hết ca `low-contrast 4.1:1` (trước 79 findings / 9 lỗi a11y) · 70 findings còn lại là design-slop (side-tab 15, border-accent-on-rounded 9, dark-glow 8, buried-raster 8...), lý do ghi ở `docs/evidence/a11y-2026-11-08/README.md` | **PASS** |
 | 10a | Health API sống | `curl -s http://127.0.0.1:4317/health` | HTTP 200 · `{"ok":true,"version":"1.0.0","workspace":".../Content Creater"}` | **PASS** |
@@ -34,7 +34,7 @@
 | 13b | HM#3: MCP `sokinl-studio` trong cordis.patch.yml | `grep -c sokinl-studio ~/.dsh/profiles/web/cordis.patch.yml` | **2** | **PASS** |
 | 13c | HM#3: trong `~/.claude.json` | `grep -c sokinl-studio ~/.claude.json` | **1** | **PASS** |
 | 13d | HM#3: trong `~/.cursor/mcp.json` | `grep -c sokinl-studio ~/.cursor/mcp.json` | **1** | **PASS** |
-| 14 | BUG mới: Quickstart áp style/playbook của kit FARM cho mọi project | `git show e36588b` + `node --input-type=module -e "import {resolveStyleById} ..."` + đọc `data/framejam-style.json` 4 project cũ | Sửa ở `sokinl-ai/app/server.mjs` + `app/tools/kit-playbooks-styles.mjs`, commit `e36588b` (2026-11-08 14:30:03). **Kiểm chứng độc lập:** `resolveStyleById('food-recipe--bep-sang')` → `food-recipe--style-bep-sang`; `resolvePlaybookById('food-recipe--instant-social')` → `food-recipe--pb-instant-social`; quét 10 kit × (style+playbook) = **10/10 đúng**. Bằng chứng trước khi sửa: 4 project tạo 13:49–13:52 có kit `food-recipe`/`english-learning`/`book-summary`/`product-promo` nhưng đều mang `style.id=farm--style-kraft` + `playbook.id=farm--pb-instant-social` | **PASS** |
+| 14 | BUG mới: Quickstart áp style/playbook của kit FARM cho mọi project | `git show e36588b` + `node --input-type=module -e "import {resolveStyleById} ..."` + đọc `data/framejam-style.json` 4 project cũ | Sửa ở `sokinl-ai/app/server.mjs` + `app/tools/kit-playbooks-styles.mjs`, commit `e36588b` (2026-11-08 14:30:03). **Kiểm chứng độc lập:** `resolveStyleById('food-recipe--bep-sang')` → `food-recipe--style-bep-sang`; `resolvePlaybookById('food-recipe--instant-social')` → `food-recipe--pb-instant-social`; quét 10 kit × (style+playbook) = **10/10 đúng**. Bằng chứng trước khi sửa: 4 project tạo 13:49–13:52 có kit `food-recipe`/`english-learning`/`book-summary`/`product-promo` nhưng đều mang `style.id=farm--style-kraft` + `playbook.id=farm--pb-instant-social`  Thêm commit `8e307c4` (2026-11-08 14:36:25): short id không thuộc kit nay về mặc định **của chính kit**, không còn rơi về farm; **test 41/41 kit đúng**. Đã đóng cả ca hở này. | **PASS** |
 
 ### 1.1 Số đã đo lại lúc 12:56–13:35 ngày 2026-11-08 và kiểm chéo với số cũ
 
@@ -67,13 +67,15 @@ Nguồn chính thức: [`KIT-STYLE-EXCEPTIONS.md`](KIT-STYLE-EXCEPTIONS.md) (ch�
 
 **Nhóm C: `property` và `review` — ĐÃ XONG 2026-11-08 (commit `7cff883`).** Ở QC lần 1 em đã kiểm và thấy hai thư mục kit không có `theme.json` lẫn `data/theme.json`, nên nợ thật lớn hơn mô tả ban đầu. Nay renderer `tools/map-video` và `tools/house-review/build.mjs` đã đọc palette Style, cổng coverage đo lại hiện `[theme + renderer(engine đọc palette)]` cho cả hai kit và **không còn cảnh báo**. Ngoại lệ này hết hiệu lực.
 
-## 4. Việc còn phải làm (sau cập nhật lần 2)
+## 4. Việc còn phải làm (sau khi chốt 4 nhánh)
 
-1. **Cổng kit còn FAIL 1 kit**: `english-learning` chưa có `mp4` mẫu G3 nên `theme-gate --strict` vẫn exit 1. Render 1 video mẫu cho kit này là cổng về xanh. 13 kit còn lại đã có mẫu.
-2. **Nhóm B (6 kit BLIND-TEXT)**: dọn 6 khai báo `color-mix()` ở thuộc tính `color` (hoặc đổi phép đo sang `getComputedStyle().color`) để `--lint` về `0/52`. Đây là "đo mù", không phải đã đạt.
-3. **Nhóm A (3 kit NO-EFFECT)** vẫn là ngoại lệ có lý do, xem [`KIT-STYLE-EXCEPTIONS.md`](KIT-STYLE-EXCEPTIONS.md). Muốn gỡ thì phải thiết kế lại kit, không phải sửa cổng.
-4. **Resolver còn hở nhỏ**: short style id không thuộc kit đang gọi vẫn rơi về `farm--style-kraft`. Đường sống không đi vào ca này; nếu sau này có caller tự truyền id thì phải sửa fallback về style mặc định của chính kit.
-5. ~~Impeccable a11y~~ **XONG 2026-11-08**: 79 → 70 findings, 0 lỗi a11y, cổng PASS. 70 findings design-slop còn lại là lựa chọn có lý do, ghi ở [`docs/evidence/a11y-2026-11-08/README.md`](../../docs/evidence/a11y-2026-11-08/README.md).
+Không còn hạng mục FAIL nào trên bảng. Còn 3 việc mở đã biết, không chặn:
+
+1. **Nhóm B (6 kit BLIND-TEXT)**: 6 khai báo `color-mix()` làm màu chữ không đo được, nên cổng tương phản **đo mù** chứ không phải đã đạt. Muốn hết thì dọn 6 khai báo trong `kits/` hoặc đổi phép đo sang `getComputedStyle().color` để `--lint` về `0/52`.
+2. **Nhóm A (3 kit NO-EFFECT)** vẫn là ngoại lệ có lý do, xem [`KIT-STYLE-EXCEPTIONS.md`](KIT-STYLE-EXCEPTIONS.md). Gỡ được thì phải thiết kế lại kit, không phải sửa cổng.
+3. **2 mẫu G3 xuất 720×1280** (`property`, `review`) thay vì 1080×1920. Vẫn đúng tỉ lệ 9:16 và qc `pass`, nhưng nếu cần chuẩn giao hàng 1080×1920 thì phải render lại 2 kit này.
+4. **70 findings design-slop** của impeccable là lựa chọn có lý do (không phải a11y), ghi ở `docs/evidence/a11y-2026-11-08/README.md`.
+5. **Fallback kit không tồn tại**: `resolveStyleById('khong-ton-tai--xyz')` vẫn về `farm--style-kraft`. Không suy được kit từ id rác nên chấp nhận; chỉ cần nhớ nếu ai dựa vào resolver với id bịa.
 
 ## 5. Ghi chú phương pháp
 
@@ -105,3 +107,27 @@ Bằng chứng em tự đo, không chép:
 - **Còn hở nhỏ, không chặn:** nếu caller truyền short style id **không thuộc kit đó** (vd `book-summary--kraft`, hay style toàn cục `product-promo--midnight-launch`) thì resolver vẫn rơi về `farm--style-kraft` thay vì style mặc định của chính kit. Đường sống không đi vào ca này vì server luôn truyền short id của kit. Ghi lại để lần sau ai sửa fallback thì biết.
 
 **Vá thêm của theme-gate.** Commit `8b8ce02` (2026-11-08 14:10:01) sửa lỗi cổng ghép chéo `qc.json` của kit này với `mp4` của kit khác, làm `food-recipe` từng được tính PASS oan. Vì vậy con số "1 kit thiếu G3" ở trên là số sau khi vá, không so được trực tiếp với 14 kit của lần 1 theo kiểu trừ đơn thuần.
+
+## 7. Đã đóng sau 4 nhánh (chốt 2026-11-08 15:24)
+
+Bảng đối chiếu 3 lượt QC. Cột cuối là bằng chứng em tự đo lại ở lượt này, không chép số Lead.
+
+| # | Hạng mục | Lần 1 | Lần 2 | Lần 3 (chốt) | Bằng chứng tự đo 15:21–15:24 |
+|---|---|---|---|---|---|
+| 7 | `theme-gate --strict` | FAIL 14 kit thiếu G3 | FAIL 1 kit | **PASS exit 0** | `41 kit · 41/41 qua cổng G0+G1`, 41/41 dòng `G3 ready`, `KẾT LUẬN: PASS` |
+| 7b | Bộ mẫu G3 | 0/14 | 13/14 | **14/14** | 14 thư mục trong `out/g3-samples/`, cả 14 `qc.json` verdict `pass`, `freezeEvents 0` |
+| 9 | `impeccable check sokinl-ai/web` | FAIL 79 findings / 9 lỗi a11y | PASS 70 findings | **PASS exit 0** | exit 0, `findings: 70`, `KẾT LUẬN: PASS (không có lỗi a11y/cỡ chữ)` |
+| 5 | `kit-style-coverage` | PASS kèm cảnh báo | PASS 0 cảnh báo | **PASS 41/41** | 41/41, `property` + `review` = `[theme + renderer(engine đọc palette)]`, 0 dòng cảnh báo |
+| 14 | Bug Quickstart áp style FARM | chưa có | PASS (`e36588b`) | **PASS, đóng hẳn** | `8e307c4`; quét 41/41 kit resolve đúng style mặc định + `pb-instant-social`, `kitId` khớp; ca hở cũ nay về đúng kit: `book-summary--kraft` → `book-summary--style-giay-sach`, `product-promo--midnight-launch` → `product-promo--style-night-block`, `news-reel--midnight-launch` → `news-reel--style-news` |
+
+**Chi tiết mẫu G3 của `english-learning`** (kit cuối cùng còn thiếu, nhánh K render):
+- `out/g3-samples/english-learning/master-9x16.mp4`, 5 667 572 byte.
+- `ffprobe`: `1080x1920`, `r_frame_rate=30/1`, `nb_frames=2385`, `duration=79.500000`.
+- `qc.json`: `verdict: pass`, đủ 11 check `true` (duration, aspect, fps, sar, audioTrack, loudness, truePeak, noBlackFrames, noFrozenFrames, motionEnergy), `loudnessLUFS=-14.2`, `truePeakDBTP=-2.8`, `blackEvents=0`, `freezeEvents=0`, `checkedAt=2026-11-08T07:57:22Z` (14:57 giờ VN).
+
+**Tầng đóng băng skill `explainer-english-learning-voice`** (Lead nói đã áp bằng quyền mở rộng). Em kiểm lại được bằng 2 cách:
+- `find ~/.claude/skills/explainer-english-learning-voice -newermt "2026-11-08 00:00"` → 11 tệp trong `template/` mang mtime hôm nay.
+- `diff -rq tmp/g3-english/skill/template ~/.claude/skills/explainer-english-learning-voice/template` → **không in dòng nào, exit 0**, hai bên 13 tệp như nhau, tức bản staged và bản trong skill trùng khít.
+- `scripts/review-ui.py:44` → `MOTION_HYPERFRAMES = "hyperframes@0.8.75"` đúng như Lead nói đã pin.
+
+**Theme-gate vá lỗi ghép chéo `qc.json`** (commit `8b8ce02`, 2026-11-08 14:10:01): trước đó cổng có thể ghép `mp4` của kit này với `qc.json` của kit khác trong `out/`, làm `food-recipe` được tính PASS oan. Vì vá này, con số "14 kit thiếu G3" của lần 1 và "1 kit thiếu" của lần 2 không so được với nhau bằng phép trừ đơn thuần.

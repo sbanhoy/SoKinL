@@ -8,7 +8,7 @@ import path from "node:path";
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-import { criteria } from "./a-retention.mjs";
+import { criteria, diagnose, BEHAVIOR_CHECKS } from "./a-retention.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 // qc-criteria -> tools -> app -> sokinl-ai -> gốc workspace (Content Creater)
@@ -95,6 +95,12 @@ test("probe hợp lệ theo từng kiểu: file có path+match+count, cli có cm
         assert.ok(Array.isArray(p.args), `${where}: cli probe thiếu args`);
         assert.ok(p.args.every((a) => typeof a === "string"), `${where}: args phải là chuỗi`);
         assert.equal(typeof p.expectExit, "number", `${where}: cli probe phải khai expectExit`);
+      } else if (p.kind === "node") {
+        assert.equal(typeof p.module, "string", `${where}: node probe thiếu module`);
+        assert.ok(existsSync(resolveInside(p.module)), `${where}: module không tồn tại (${p.module})`);
+        assert.equal(typeof p.fn, "string", `${where}: node probe thiếu fn`);
+        assert.ok(Array.isArray(p.args) && p.args.length > 0, `${where}: node probe thiếu args`);
+        assert.ok(p.args.every((a) => typeof a === "string" && a.trim().length > 0), `${where}: args phải là chuỗi không rỗng`);
       } else if (p.kind === "http") {
         assert.equal(typeof p.path, "string", `${where}: http probe thiếu path`);
         assert.ok(p.path.startsWith("/"), `${where}: http path phải bắt đầu bằng /`);
@@ -150,6 +156,35 @@ test("mọi probe chạm project đều chỉ dùng tiền tố qc1000- (không 
       assert.ok(dangerous.test(id), `${c.title}: probe chạm project không phải qc1000- (${id})`);
     }
   }
+});
+
+test("mọi node probe gọi đúng một phép kiểm hành vi có thật trong BEHAVIOR_CHECKS", () => {
+  assert.equal(typeof diagnose, "function", "phải export diagnose");
+  const used = new Set();
+  for (const c of criteria) {
+    walkProbes(c.probe, c.title, (p) => {
+      if (p.kind !== "node") return;
+      assert.equal(p.fn, "diagnose", `node probe phải gọi diagnose: ${c.title}`);
+      const name = p.args[0];
+      assert.ok(BEHAVIOR_CHECKS.includes(name), `phép kiểm "${name}" không có trong BEHAVIOR_CHECKS`);
+      used.add(name);
+    });
+  }
+  assert.equal(used.size, BEHAVIOR_CHECKS.length, "có phép kiểm hành vi khai mà không tiêu chí nào dùng");
+});
+
+test("diagnose chạy được mọi phép kiểm và trả evidence đọc được, không ném", async () => {
+  for (const name of BEHAVIOR_CHECKS) {
+    const out = await diagnose(name);
+    assert.equal(typeof out, "object", `${name}: diagnose phải trả object`);
+    assert.equal(typeof out.ok, "boolean", `${name}: thiếu ok`);
+    assert.equal(typeof out.evidence, "string", `${name}: thiếu evidence`);
+    assert.ok(out.evidence.trim().length > 10, `${name}: evidence quá ngắn (${out.evidence})`);
+    if (!out.ok) assert.match(out.evidence, /cần|không|còn|thiếu|sném|ném|đã|vẫn|chưa/i, `${name}: evidence fail phải nói rõ vấn đề (${out.evidence})`);
+  }
+  const bogus = await diagnose("khong-co-phep-kiem-nay");
+  assert.equal(bogus.ok, false);
+  assert.match(bogus.evidence, /không có phép kiểm/);
 });
 
 test("khớp hợp đồng CONTRACT của assembler (nếu registry đã nạp được)", async () => {

@@ -494,23 +494,37 @@ const CHECKS = {
     return pass(`/tmp không còn gói zip qc1000 bị bỏ quên (${names.length} gói đang được dùng)`);
   },
 
-  async "zip-tmp-cleanup"() {
-    const { sb, mp } = copyVault();
-    const ws = path.join(sb, "projects");
-    const id = "qc1000-zip-tmp";
+  async "export-route-zip-clean"() {
+    // Chấm ở TẦNG ROUTE, không đòi thư viện tự xoá zip: thư viện phải trả zipPath để
+    // streamFileWithRange gửi đi (server.mjs:2690-2692). Rò rỉ thật là sau khi response
+    // xong mà gói tạm vẫn nằm trên /tmp của Mac mini.
+    const base = String(process.env.QC_BASE_URL || "http://127.0.0.1:4317").replace(/\/+$/, "");
+    const id = "qc1000-export-route";
     const tmpZip = path.join("/tmp", `${id}.sokinl-project.zip`);
+    const v = await loadVault();
     try {
-      put(path.join(ws, id, "data", "plan.json"), 1024);
-      const v = await loadCopy(mp);
-      v.createPortableProjectZip(id, ws);
+      v.purgeProjectFromServerDisk(id, REPO_ROOT);
+      rmrf(tmpZip);
+      const imp = await fetch(`${base}/api/vault/import`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ snapshot: { projectId: id, intake: { prompt: "qc1000 kiem tra export route" } } }),
+      });
+      if (imp.status !== 201) return fail(`import ${id} trả HTTP ${imp.status}, cần 201 để dựng project thử`);
+      const res = await fetch(`${base}/api/vault/export/${id}.zip`);
+      const bytes = Buffer.from(await res.arrayBuffer());
+      const type = String(res.headers.get("content-type") || "");
+      if (res.status !== 200) return fail(`GET /api/vault/export/${id}.zip trả HTTP ${res.status}, cần 200`);
+      if (!/zip/i.test(type)) return fail(`Content-Type của gói export là "${type}", cần application/zip`);
+      if (bytes.length === 0) return fail("gói export trả 0 byte, trình duyệt không lưu được");
       if (fs.existsSync(tmpZip)) {
         const kb = duKb(tmpZip);
-        return fail(`createPortableProjectZip còn để lại ${tmpZip} (${kb} KB) trên đĩa Mac mini`);
+        return fail(`route export gửi xong vẫn còn ${path.basename(tmpZip)} (${kb} KB) trên /tmp của Mac mini`);
       }
-      return pass("createPortableProjectZip tự dọn gói zip trong /tmp");
+      return pass(`export 200 ${type} ${bytes.length} byte, /tmp không còn gói zip sau khi response xong`);
     } finally {
       rmrf(tmpZip);
-      rmrf(sb);
+      v.purgeProjectFromServerDisk(id, REPO_ROOT);
     }
   },
 
@@ -680,7 +694,7 @@ const F7 = [
   { prio: "P0", title: "du -sk thư mục project 256 KB trước purge phải ít nhất 250 KB để phép đo có nghĩa", probe: check("du-256kb"), ref: VAULT },
   { prio: "P1", title: "du -sk giảm đúng khi purge project qc1000 có ba tệp con mỗi tệp 100 KB", probe: check("du-three-files"), ref: VAULT },
   { prio: "P1", title: "thư mục /tmp của máy chủ không còn gói zip qc1000 sót lại quá 10 phút từ lần xuất vault trước", probe: check("tmp-no-qc1000-zip"), ref: VAULT },
-  { prio: "P2", title: "createPortableProjectZip tự dọn gói zip trong /tmp sau khi xuất xong", probe: check("zip-tmp-cleanup"), ref: VAULT },
+  { prio: "P2", title: "route GET /api/vault/export gửi đúng gói zip và không để lại gói tạm trong /tmp sau khi response xong", probe: check("export-route-zip-clean"), ref: VAULT },
 ];
 
 // ---------------------------------------------------------------- F8. Zero Mac mini: không còn dấu vết qc1000-

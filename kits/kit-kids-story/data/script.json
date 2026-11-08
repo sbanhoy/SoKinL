@@ -1,0 +1,89 @@
+{
+  "language": "vi",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Ngọc Linh",
+    "tempo": 0.95
+  },
+  "align": "auto",
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "lines": [
+        {
+          "text": "Mùa đông lạnh giá đã về trên cánh rừng xanh."
+        },
+        {
+          "text": "Bé Thỏ Trắng khoác chiếc khăn ấm, vui vẻ bước ra khỏi hang nhỏ để đi tìm thức ăn."
+        }
+      ]
+    },
+    {
+      "id": "s02-problem",
+      "lines": [
+        {
+          "text": "Gió bấc thổi từng cơn lành lạnh qua những tán cây."
+        },
+        {
+          "text": "Tuyết trắng phủ kín khắp các lối đi, che lấp hết cỏ non và hạt dẻ."
+        },
+        {
+          "text": "Thỏ Trắng vừa đi vừa xoa hai tai cho đỡ rét."
+        }
+      ]
+    },
+    {
+      "id": "s03-beat1",
+      "lines": [
+        {
+          "text": "Bỗng nhiên, Thỏ Trắng reo lên vui sướng khi nhìn thấy hai củ cải trắng nằm dưới lớp tuyết. Thỏ nhổ củ cải lên và tự nhủ trong lòng: Trời lạnh rồi, mình cùng chia sẻ nhé!"
+        }
+      ]
+    },
+    {
+      "id": "s04-beat2",
+      "lines": [
+        {
+          "text": "Thỏ Trắng mang một củ cải ngon lành đến nhà bạn Dê con. Dê con đi vắng, Thỏ liền nhẹ nhàng đặt củ cải lên bàn rồi vui vẻ trở về. Căn nhà nhỏ của bạn Dê trở nên thật ấm áp."
+        }
+      ]
+    },
+    {
+      "id": "s05-beat3",
+      "lines": [
+        {
+          "text": "Dê con về nhà thấy củ cải, liền mang tặng bạn Hươu sao đang đói. Hươu sao lại nghĩ tới Thỏ Trắng, bèn đem củ cải sang đặt cạnh giường lúc Thỏ đang ngủ say. Món quà yêu thương đã đi trọn một vòng tròn kỳ diệu."
+        }
+      ]
+    },
+    {
+      "id": "s06-refrain",
+      "lines": [
+        {
+          "text": "Sáng hôm sau tỉnh dậy, Thỏ Trắng ngạc nhiên khi thấy củ cải vẫn ở trên bàn."
+        },
+        {
+          "text": "Hiểu ra tình cảm ấm áp của những người bạn thân, tất cả cùng mỉm cười hạnh phúc:"
+        },
+        {
+          "text": "Trời lạnh rồi, mình cùng chia sẻ nhé!"
+        }
+      ]
+    },
+    {
+      "id": "s07-moral",
+      "lines": [
+        {
+          "text": "Bài học cho bé: Biết yêu thương và sẻ chia sẽ mang lại niềm vui cho tất cả mọi người."
+        },
+        {
+          "text": "Các bé hãy luôn biết chia sẻ với bạn bè và người thân nhé."
+        },
+        {
+          "text": "Chúc các bé yêu có những giấc mơ thật đẹp và ngủ thật ngoan."
+        }
+      ],
+      "outro": true
+    }
+  ]
+}

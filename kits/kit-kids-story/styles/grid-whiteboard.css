@@ -1,0 +1,39 @@
+/* grid-whiteboard: the second look of the tech-brief theme. Tokens measured on the reference whiteboard video (paper #f2f2f2, square grid
+   ~54 px with #dfdfdf lines, navy ink #252e3b, green wordmark top-right, white cards with ink border and a small hard shadow, flat charts).
+   Same token names as night-teal.css: tb-base.css / tb-scenes.css read only these, so every scene type works in both looks. */
+:root {
+  --bg: #f2f2f2; --grid: #dfdfdf; --cell: 54px;
+  --mint: #1f9a5a; --blue: #4a6fd0; --amber: #c28500; --red: #e04848; --orange: #d4621f;
+  --accent: var(--orange); --em: #e04848;
+  --ink: #252e3b; --mute: #7d8794; --mute-dim: rgba(37, 46, 59, 0.55);
+  --card: #ffffff; --card-line: #252e3b; --line-alpha: 1;
+  --card-glow: 4px 4px 0 rgba(37, 46, 59, 0.16);
+  --sans: "Be Vietnam Pro", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace;
+  --wordmark: var(--mint);
+  --cap-wait: var(--mute-dim); --cap-now: var(--ink); --cap-key: #e04848;
+  --on-tone: #ffffff; --rail: rgba(37, 46, 59, 0.4); --track: rgba(37, 46, 59, 0.1); --row-line: #252e3b; --term-ink: #f0f0f0;
+  /* multi-colour word logo: one colour per letter (storyboard "wordmarkMulti": true) */
+  --l1: #23395d; --l2: #b3841e; --l3: #e04848; --l4: #6b4fbb; --l5: #23897d;
+}
+#stage-bg {
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--grid) 2px, transparent 2px), linear-gradient(90deg, var(--grid) 2px, transparent 2px);
+  background-size: var(--cell) var(--cell); background-position: 10px 14px;
+}
+#glow { display: none; }
+body.style-grid-whiteboard #wordmark { left: auto; right: 60px; top: 70px; font-weight: 800; }
+body.style-grid-whiteboard #wordmark i { font-style: normal; }
+body.style-grid-whiteboard #wordmark i:nth-child(5n+1) { color: var(--l1); }
+body.style-grid-whiteboard #wordmark i:nth-child(5n+2) { color: var(--l2); }
+body.style-grid-whiteboard #wordmark i:nth-child(5n+3) { color: var(--l3); }
+body.style-grid-whiteboard #wordmark i:nth-child(5n+4) { color: var(--l4); }
+body.style-grid-whiteboard #wordmark i:nth-child(5n+5) { color: var(--l5); }
+.tb-card { border-radius: 10px; }
+.tb-pill { box-shadow: 4px 4px 0 rgb(var(--ink-rgb, 37 46 59) / 0.16); }
+.tb-shot, .tb-term { box-shadow: 6px 6px 0 rgb(var(--ink-rgb, 37 46 59) / 0.16); }
+.tb-shot { border-color: var(--blue); border-width: 3px; }
+.tb-hdr { color: var(--ink); }
+.tb-link path.draw { stroke-width: 4; }
+.tb-mascot { filter: drop-shadow(0 6px 0 rgb(var(--ink-rgb, 37 46 59) / 0.12)); }
+/* chips: tone text on a 14% tint of itself is too light on paper, so darken the text (contrast >= 4.5:1 for every tone) */
+body.style-grid-whiteboard .tb-chip { color: color-mix(in srgb, var(--tone) 62%, #000); background: color-mix(in srgb, var(--tone) 12%, #fff); }

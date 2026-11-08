@@ -1,0 +1,282 @@
+/* styles/page-turn.css — Thiết kế Sách Truyện Thiếu Nhi Mở Phẳng + Hiệu ứng Lật Trang Vật Lý Có Độ Cong & Bóng Đổ (Fix #4) */
+
+body.template-page-turn #stage,
+#stage[data-template="page-turn"] {
+  perspective: 2400px;
+  perspective-origin: 50% 48%;
+  transform-style: preserve-3d;
+}
+
+/* Khung cuốn sách đặt trên mặt bàn gỗ/kem ấm */
+.storybook-frame {
+  position: absolute;
+  left: 64px;
+  top: 168px;
+  width: 952px;
+  height: 1420px;
+  border-radius: 18px 34px 34px 18px;
+  background: #fdf6e9;
+  box-shadow:
+    /* Độ dày xấp trang giấy bên phải và bên dưới */
+    6px 4px 0 #efe4ce,
+    12px 8px 0 #e3d5ba,
+    18px 12px 0 #d5c4a3,
+    0 36px 80px rgba(28, 19, 10, 0.38),
+    inset 0 0 0 2px rgba(138, 104, 67, 0.22);
+  transform-style: preserve-3d;
+  overflow: visible;
+}
+
+/* Gáy sách khâu chỉ bên trái + rãnh bóng đổ gáy sách (Spine Gutter) */
+.storybook-spine {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 58px;
+  border-radius: 18px 0 0 18px;
+  background: linear-gradient(
+    90deg,
+    rgba(92, 64, 38, 0.32) 0%,
+    rgba(130, 96, 58, 0.16) 38%,
+    rgba(255, 250, 240, 0.45) 72%,
+    rgba(92, 64, 38, 0.08) 92%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  z-index: 30;
+  pointer-events: none;
+}
+
+.storybook-spine::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 48px;
+  bottom: 48px;
+  width: 3px;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(110, 79, 47, 0.45) 0px,
+    rgba(110, 79, 47, 0.45) 18px,
+    transparent 18px,
+    transparent 34px
+  );
+}
+
+/* Một tờ trang sách (dùng cho cả trang dưới đang chờ và trang trên đang lật) */
+.storybook-sheet {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px 32px 32px 18px;
+  background:
+    radial-gradient(120% 90% at 50% 20%, #fffcf5 0%, #faf0dc 70%, #f3e4c8 100%);
+  transform-origin: 0% 50%;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 36px 44px 168px 66px;
+  box-sizing: border-box;
+}
+
+/* Mặt sau của tờ giấy khi lật qua > 90 độ */
+.storybook-sheet-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 32px 18px 18px 32px;
+  background: linear-gradient(
+    -90deg,
+    #e8d8bc 0%,
+    #f5ead6 35%,
+    #fdf8ee 75%,
+    #decba8 100%
+  );
+  transform-origin: 0% 50%;
+  transform: rotateY(180deg) translateZ(1px);
+  backface-visibility: hidden;
+  pointer-events: none;
+  box-shadow: -28px 0 55px rgba(24, 15, 6, 0.35);
+}
+
+/* Vệt sáng cong giấy + bóng uốn cong chạy ngang tờ giấy khi lật (Cylindrical Page Curl Highlight & Crease) */
+.page-curl-highlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 25;
+  opacity: 0;
+  background: linear-gradient(
+    102deg,
+    rgba(42, 28, 12, 0.38) 0%,
+    rgba(255, 252, 244, 0.65) 26%,
+    rgba(255, 255, 255, 0.0) 54%,
+    rgba(38, 24, 10, 0.28) 88%,
+    rgba(22, 13, 4, 0.52) 100%
+  );
+}
+
+/* Bóng đổ của trang đang lật hắt xuống trang mới nằm bên dưới */
+.page-under-shadow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 18;
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(20, 12, 4, 0.55) 0%,
+    rgba(20, 12, 4, 0.22) 38%,
+    rgba(20, 12, 4, 0.0) 75%
+  );
+}
+
+/* Khung tranh minh hoạ trong trang sách: chiếm 64% chiều cao trên, bo góc ấm áp */
+.storybook-art-box {
+  position: relative;
+  width: 100%;
+  height: 900px;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 0 3px rgba(168, 128, 82, 0.28),
+    0 12px 28px rgba(62, 41, 18, 0.14);
+  background: #f4e8d1;
+  flex-shrink: 0;
+}
+
+.storybook-art-box img,
+.storybook-art-box video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  display: block;
+}
+
+/* Phần chữ in tĩnh trên trang giấy (nằm ngay dưới tranh, trên dải karaoke) */
+.storybook-page-text {
+  margin-top: 26px;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 33px;
+  line-height: 1.44;
+  font-weight: 600;
+  color: #3b2816;
+  text-align: left;
+  letter-spacing: -0.01em;
+}
+
+/* Chân trang: tên truyện + số trang */
+.storybook-footer {
+  position: absolute;
+  left: 66px;
+  right: 44px;
+  bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 22px;
+  font-weight: 700;
+  color: #8c6d46;
+  border-top: 1.5px dashed rgba(140, 109, 70, 0.28);
+  padding-top: 12px;
+}
+
+/* Hạ dải Karaoke xuống sát đáy trang sách để không bao giờ đè lên tranh minh hoạ */
+body.template-page-turn #captions,
+#stage[data-template="page-turn"] ~ #captions {
+  top: auto !important;
+  bottom: 118px !important;
+  z-index: 60 !important;
+}
+
+/* Lớp bọc: khung sách đặt trong layer, phần trang nằm sau gáy 58px để xoay đúng trục gáy */
+.sb-wrap {
+  position: absolute;
+  inset: 0;
+}
+
+.sb-badge {
+  position: absolute;
+  left: auto;
+  right: 64px;
+  top: 104px;
+  margin: 0;
+}
+
+.sb-pages {
+  position: absolute;
+  left: 58px;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  transform-style: preserve-3d;
+}
+
+/* Mặt sau tờ giấy luôn nằm trên vệt sáng để khi lật qua > 90 độ chỉ thấy giấy lưng */
+.storybook-sheet-back {
+  z-index: 26;
+}
+
+.page-curl-highlight {
+  z-index: 25;
+}
+
+/* Trang đang lật không bị cắt bởi khung sách khi vung sang trái */
+.is-page-turn .storybook-frame {
+  overflow: visible;
+}
+
+/* ------------------------------------------------------------------
+ * CHỐT 2 — LUẬT BỐ CỤC ĐÁY AN TOÀN (áp cho cả page-turn và cinematic)
+ * Dải karaoke thật là .tb-cap (tb-base.css đặt top:1298px = giữa ảnh).
+ * Neo nó xuống sát đáy trong hộp pill tối, bỏ mọi lớp phủ mờ, để ảnh trong veo.
+ * ------------------------------------------------------------------ */
+#captions .tb-cap {
+  top: auto !important;
+  bottom: 136px !important;
+  left: 64px !important;
+  width: 952px !important;
+  height: auto !important;
+  min-height: 76px;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+#captions .tb-cap-box {
+  background: rgb(var(--paper-rgb, 12 16 24) / 1);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  border-radius: 26px;
+  padding: 12px 30px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+  color: rgb(var(--ink-rgb, 255 253 247) / 1);
+}
+
+#captions .cw {
+  color: rgb(var(--ink-rgb, 255 253 247) / 0.7);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+
+#captions .cw[data-s="on"],
+#captions .cw[data-s="done"] {
+  color: rgb(var(--ink-rgb, 255 253 247) / 1);
+}
+
+#captions .cw.k {
+  color: #ffd54f;
+  opacity: 0.8;
+}
+
+#captions .cw.k[data-s="on"],
+#captions .cw.k[data-s="done"] {
+  opacity: 1;
+}
+
+/* Mặt trước của tờ giấy: ảnh + chữ in + chân trang. Tách khỏi mặt sau để đổi mặt ở mốc 90 độ. */
+.sb-front {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}

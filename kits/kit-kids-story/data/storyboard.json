@@ -1,0 +1,67 @@
+{
+  "captions": true,
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "type": "hook-character",
+      "transition": "none",
+      "title": "Củ Cải Trắng",
+      "character": {
+        "name": "Thỏ Trắng",
+        "desc": "Bé thỏ trắng lông mềm, tốt bụng và hay quan tâm bạn bè",
+        "color": "#FFFFFF",
+        "accent": "#F8BBD0"
+      },
+      "caption": "Thỏ Trắng Tốt Bụng"
+    },
+    {
+      "id": "s02-problem",
+      "type": "problem",
+      "transition": "fade",
+      "title": "Mùa Đông Lạnh Giá",
+      "caption": "Mùa Đông Lạnh Giá"
+    },
+    {
+      "id": "s03-beat1",
+      "type": "beat-1",
+      "transition": "rise",
+      "title": "Tìm thấy củ cải",
+      "caption": "Tìm Thấy Củ Cải",
+      "refrain": "Trời lạnh rồi, mình cùng chia sẻ nhé!"
+    },
+    {
+      "id": "s04-beat2",
+      "type": "beat-2",
+      "transition": "fade",
+      "title": "Tặng bạn Dê con",
+      "caption": "Tặng Bạn Dê Con"
+    },
+    {
+      "id": "s05-beat3",
+      "type": "beat-3",
+      "transition": "rise",
+      "title": "Vòng tròn yêu thương",
+      "caption": "Vòng Tròn Yêu Thương"
+    },
+    {
+      "id": "s06-refrain",
+      "type": "refrain",
+      "transition": "fade",
+      "title": "Câu Nói Yêu Thương",
+      "caption": "Mình Cùng Chia Sẻ Nhé",
+      "refrain": "Trời lạnh rồi, mình cùng chia sẻ nhé!"
+    },
+    {
+      "id": "s07-moral",
+      "type": "moral",
+      "transition": "rise",
+      "title": "Bài Học Cho Bé",
+      "caption": "Yêu Thương Và Chia Sẻ",
+      "moral": "Biết yêu thương và sẻ chia sẽ mang lại niềm vui cho tất cả mọi người.",
+      "storyTitle": "Củ Cải Trắng",
+      "source": "Truyện dân gian VN – public domain, bản kể tự viết",
+      "credit": "Củ Cải Trắng · Truyện dân gian VN – public domain, bản kể tự viết",
+      "outro": true
+    }
+  ]
+}

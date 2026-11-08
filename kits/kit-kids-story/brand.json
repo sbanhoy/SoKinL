@@ -1,0 +1,18 @@
+{
+  "name": "Vườn Cổ Tích",
+  "slug": "kids-story",
+  "signature": "Vườn Cổ Tích",
+  "signatureAt": 1,
+  "tagline": "Truyện kể mỗi tối cho bé yêu.",
+  "hudLabel": "VƯỜN CỔ TÍCH",
+  "outroLine": "Chúc các bé ngủ thật ngon!",
+  "url": "",
+  "logo": "assets/brand/logo-dark-bg.png",
+  "logoOnLight": "assets/brand/logo-light-bg.png",
+  "logoMark": "assets/brand/logo-mark.png",
+  "colors": {
+    "primary": "#81C784",
+    "secondary": "#FFE082",
+    "accent": "#F48FB1"
+  }
+}

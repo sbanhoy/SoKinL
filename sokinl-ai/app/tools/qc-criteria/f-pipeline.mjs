@@ -358,7 +358,8 @@ export const criteria = [
     prio: "P0",
     title: "Job runner chặn job thứ hai cùng project bằng mã 409",
     probe: nodeScript(
-      `const { JobRunner } = await imp("sokinl-ai/app/jobs.mjs"); const journalDir = fs.mkdtempSync(path.join(os.tmpdir(), "qc-jobs409-")); const runner = new JobRunner({ dryRun: true, journalDir, freemem: () => 16 * 1024 * 1024 * 1024 }); const steps = [{ id: "render", label: "Render", cmd: "sleep 2" }]; const first = runner.create({ projectId: "qc1000-f409", action: "render", steps }); let status = 0; try { runner.create({ projectId: "qc1000-f409", action: "render", steps }); } catch (err) { status = err.status; } runner.cancel(first.id); if (status !== 409) throw new Error("job thứ hai không bị chặn 409, nhận: " + status);`
+      `const { JobRunner } = await imp("sokinl-ai/app/jobs.mjs"); const journalDir = fs.mkdtempSync(path.join(os.tmpdir(), "qc-jobs409-")); const runner = new JobRunner({ dryRun: true, journalDir, freemem: () => 16 * 1024 * 1024 * 1024 }); const steps = [{ id: "render", label: "Render", cmd: "sleep 2" }]; const first = runner.create({ projectId: "qc1000-f409", action: "render", steps }); let status = 0; try { runner.create({ projectId: "qc1000-f409", action: "render", steps }); } catch (err) { status = err.status; } runner.cancel(first.id); if (status !== 409) throw new Error("job thứ hai không bị chặn 409, nhận: " + status);`,
+      { env: { HOUSE_ACTIVITY_FILE: "tmp/qc-1000/activity.jsonl" } }
     ),
     ref: "sokinl-ai/app/jobs.mjs",
   },
@@ -422,7 +423,8 @@ export const criteria = [
     prio: "P0",
     title: "Job runner nạp lại job dở từ journal thành interrupted khi khởi động",
     probe: nodeScript(
-      `const { createJournal } = await imp("sokinl-ai/app/job-journal.mjs"); const { JobRunner } = await imp("sokinl-ai/app/jobs.mjs"); const journalDir = fs.mkdtempSync(path.join(os.tmpdir(), "qc-resume-")); const journal = createJournal({ dir: journalDir }); journal.save({ id: "job-crash", projectId: "qc1000-fresume", action: "render", state: "running", startedAt: new Date().toISOString() }); const runner = new JobRunner({ dryRun: true, journalDir, freemem: () => 16 * 1024 * 1024 * 1024 }); const job = runner.get("job-crash"); if (!job) throw new Error("runner không nạp job từ journal"); if (job.state !== "interrupted") throw new Error("job dở phải thành interrupted, đang: " + job.state);`
+      `const { createJournal } = await imp("sokinl-ai/app/job-journal.mjs"); const { JobRunner } = await imp("sokinl-ai/app/jobs.mjs"); const journalDir = fs.mkdtempSync(path.join(os.tmpdir(), "qc-resume-")); const journal = createJournal({ dir: journalDir }); journal.save({ id: "job-crash", projectId: "qc1000-fresume", action: "render", state: "running", startedAt: new Date().toISOString() }); const runner = new JobRunner({ dryRun: true, journalDir, freemem: () => 16 * 1024 * 1024 * 1024 }); const job = runner.get("job-crash"); if (!job) throw new Error("runner không nạp job từ journal"); if (job.state !== "interrupted") throw new Error("job dở phải thành interrupted, đang: " + job.state);`,
+      { env: { HOUSE_ACTIVITY_FILE: "tmp/qc-1000/activity.jsonl" } }
     ),
     ref: "sokinl-ai/app/jobs.mjs",
   },

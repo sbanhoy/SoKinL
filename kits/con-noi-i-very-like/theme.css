@@ -12,7 +12,7 @@
   --note-bg: #ffe9e3; --badge-bg: #ffd93d; --chip-bg: #ffffff; --pill-bg: rgba(255,255,255,0.96); --shadow: rgba(29,53,87,0.12);
   --font-body: "Nunito", "Segoe UI", sans-serif; --font-display: "Pangolin", "Comic Sans MS", cursive; --font-mono: "Nunito", "Segoe UI", sans-serif;
   --font-ipa: "Noto Sans";
-  --grain-opacity: 0.05; --art-blend: normal; --trail: #1d3557;
+  --grain-opacity: 0.05; --art-blend: normal; --trail: var(--ink, #1d3557);
 }
 #root { font-weight: 700; }
 /* Notebook paper: faint blue rules + a red margin line. */

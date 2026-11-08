@@ -25,6 +25,10 @@
 //                    để đưa nhóm này vào mẫu số khi cần nhìn nợ đo.
 //   NO-DATA        — validate KHÔNG đo được (lỗi/crash) => không được tính là đạt
 //   UNMEASURED     — sau khi áp Style, số phần tử đo được tụt mạnh => ĐO BỊ MÙ, không được tính là đạt
+//   VANISHED       — so DANH TÍNH phần tử (selector + text): có phần tử đo được ở lần gốc mà BIẾN MẤT
+//                    ở lần Style => ĐO BỊ MÙ CẤP PHẦN TỬ, không được tính là đạt. Ca thật: kit farm,
+//                    `.cta`, 25 -> 24 phần tử (-4%) nên ngưỡng tụt 20% của UNMEASURED không bắt được,
+//                    trong khi tương phản thật của phần tử đó ~2.1. Cờ --allow-vanish tắt nhóm này.
 //
 // Vì sao tách NO-TEXT khỏi NO-DATA: NO-DATA là "cổng mù, phải sửa cổng", NO-TEXT là "kit này không
 // có chữ DOM để đo, phải sửa kỳ vọng". Gộp hai thứ đó làm mẫu số đạt/không đạt sai: 5 kit video
@@ -50,9 +54,12 @@ const BRIDGE_PATH = path.join(WORKSPACE, "sokinl-ai", "app", "tools", "framejam-
 
 // CONTRAST_VERDICTS = các kết luận ĐO ĐƯỢC (dùng để chấm đạt/không đạt). NO-TEXT đứng ngoài danh
 // sách này có chủ ý: nó là nhãn "không đo được vì không có chữ", không phải một kết luận tương phản.
+// VANISHED cũng đứng ngoài để giữ nguyên hợp đồng cũ của mảng này (báo cáo/consumer đã đọc 5 nhãn);
+// nó là nhãn CHẤT LƯỢNG PHÉP ĐO (đo bị mù cấp phần tử), vẫn nằm trong ALL_VERDICTS và KHÔNG tính là đạt.
 export const CONTRAST_VERDICTS = ["PASS", "STYLE-BROKEN", "ALREADY-BROKEN", "NO-DATA", "UNMEASURED"];
 export const NO_TEXT_VERDICT = "NO-TEXT";
-export const ALL_VERDICTS = [...CONTRAST_VERDICTS, NO_TEXT_VERDICT];
+export const VANISHED_VERDICT = "VANISHED";
+export const ALL_VERDICTS = [...CONTRAST_VERDICTS, NO_TEXT_VERDICT, VANISHED_VERDICT];
 export const DEFAULT_STYLES = { dark: "midnight-launch", light: "mono-changelog" };
 export const AA_NORMAL = 4.5;
 export const AA_LARGE = 3.0;
@@ -110,6 +117,52 @@ export function parseValidateJson(stdout) {
 
 const elementKey = (e) => `${e.selector}|${e.text}`;
 
+/** Đếm số lần xuất hiện của từng DANH TÍNH phần tử (selector + text) trong một lần đo. */
+export function identityCounts(entries = []) {
+  const counts = new Map();
+  for (const e of entries) {
+    const key = elementKey(e);
+    counts.set(key, (counts.get(key) || 0) + 1);
+  }
+  return counts;
+}
+
+/**
+ * So DANH TÍNH phần tử giữa lần đo gốc và lần áp Style.
+ *
+ * Vì sao cần: Chrome serialize `color-mix()` thành `color(srgb …)` và `hyperframes validate` bỏ qua
+ * màu đó, nên phần tử BIẾN MẤT khỏi mảng `contrast[]`. Tổng số phần tử có thể chỉ tụt 1 (25 -> 24 =
+ * 4%), dưới ngưỡng 20% của UNMEASURED, nên cổng vẫn báo PASS trong khi tương phản thật của phần tử
+ * vừa mất có thể ~2.1 (ca thật: kit farm, `.cta`).
+ *
+ * So theo MULTISET của `selector|text`: caption lặp cùng một câu ở nhiều mốc thời gian là bình thường
+ * (mỗi lần đo được tính 1), nên chỉ báo biến mất khi số lần xuất hiện ở lần Style ÍT HƠN lần gốc.
+ * `appeared` là chiều ngược lại, chỉ để chẩn đoán, không đổi verdict.
+ */
+export function vanishedElements(baselineEntries = [], styledEntries = []) {
+  const baseCounts = identityCounts(baselineEntries);
+  const styledLeft = identityCounts(styledEntries);
+
+  const vanished = [];
+  for (const e of baselineEntries) {
+    const key = elementKey(e);
+    const left = styledLeft.get(key) || 0;
+    if (left > 0) styledLeft.set(key, left - 1);
+    else vanished.push(e);
+  }
+
+  const baseLeft = new Map(baseCounts);
+  const appeared = [];
+  for (const e of styledEntries) {
+    const key = elementKey(e);
+    const left = baseLeft.get(key) || 0;
+    if (left > 0) baseLeft.set(key, left - 1);
+    else appeared.push(e);
+  }
+
+  return { vanished, appeared };
+}
+
 function worstOf(entries) {
   let worst = null;
   for (const e of entries) if (!worst || e.ratio < worst.ratio) worst = e;
@@ -122,12 +175,17 @@ function worstOf(entries) {
  *
  * noText: nơi gọi đã đo được (validate chạy OK) nhưng không có phần tử CHỮ nào ⇒ NO-TEXT.
  * Khác noData: noData là validate lỗi nên cổng mù. Không truyền cờ nào ⇒ giữ nguyên hành vi cũ.
+ * allowVanish: tắt nhóm VANISHED (cờ --allow-vanish) ⇒ quay lại đúng hành vi trước khi có nhóm này.
  */
-export function classifyKit({ baseline, styled, noData = false, noText = false } = {}) {
+export function classifyKit({ baseline, styled, noData = false, noText = false, allowVanish = false } = {}) {
   const baseEntries = baseline?.entries ?? [];
   const styledEntries = styled?.entries ?? [];
   // counts là SỐ VI PHẠM (không phải số phần tử đo được): báo cáo cần "lỗi gốc / lỗi sau Style".
   const counts = { baseline: 0, styled: 0, entriesBaseline: baseEntries.length, entriesStyled: styledEntries.length };
+  // So danh tính phần tử: chạy TRƯỚC các nhánh return sớm để mọi verdict đều mang theo bằng chứng.
+  const vanish = allowVanish ? { vanished: [], appeared: [] } : vanishedElements(baseEntries, styledEntries);
+  const vanished = vanish.vanished;
+  const appeared = vanish.appeared;
 
   // NO-TEXT: kit không dựng chữ bằng DOM/CSS nên không có gì để đo. Tách khỏi NO-DATA (cổng mù),
   // và nơi tổng hợp sẽ trừ nhóm này khỏi mẫu số đạt/không đạt.
@@ -140,6 +198,8 @@ export function classifyKit({ baseline, styled, noData = false, noText = false }
       preexisting: [],
       styledViolations: [],
       captionWarnings: [],
+      vanished: [],
+      appeared: [],
       counts,
     };
   }
@@ -147,7 +207,7 @@ export function classifyKit({ baseline, styled, noData = false, noText = false }
   // NO-DATA chỉ khi nơi gọi nói rõ là không đo được. Rỗng không tự động là "sạch" cũng không tự
   // động là "hỏng": runKit là nơi biết điều đó và truyền noData.
   if (noData) {
-    return { verdict: "NO-DATA", worst: null, introduced: [], preexisting: [], styledViolations: [], captionWarnings: [], counts };
+    return { verdict: "NO-DATA", worst: null, introduced: [], preexisting: [], styledViolations: [], captionWarnings: [], vanished: [], appeared: [], counts };
   }
 
   const violates = (e) => e.ratio < captionThreshold(e.selector, e.large);
@@ -163,18 +223,27 @@ export function classifyKit({ baseline, styled, noData = false, noText = false }
   let verdict = "PASS";
   if (introduced.length) verdict = "STYLE-BROKEN";
   else if (preexisting.length) verdict = "ALREADY-BROKEN";
+  // Tụt mạnh (>=20%) vẫn là UNMEASURED như cũ; VANISHED chỉ bắt phần tụt NHỎ mà ngưỡng 20% bỏ lọt.
   else if (measurementCollapsed) verdict = "UNMEASURED";
+  else if (vanished.length) verdict = VANISHED_VERDICT;
 
   counts.baseline = preexisting.length;
   counts.styled = styledViolations.length;
+  counts.vanished = vanished.length;
 
   return {
     verdict,
+    reason:
+      verdict === VANISHED_VERDICT
+        ? `đo bị mù cấp phần tử: ${vanished.length}/${baseEntries.length} phần tử đo được ở lần gốc BIẾN MẤT sau khi áp Style (thường do color-mix() bị hyperframes bỏ qua)`
+        : undefined,
     worst: worstOf(styledEntries) || worstOf(baseEntries),
     introduced,
     preexisting,
     styledViolations,
     captionWarnings: captionWarnings([...baseEntries, ...styledEntries]),
+    vanished,
+    appeared,
     measurementCollapsed,
     counts,
   };
@@ -183,7 +252,8 @@ export function classifyKit({ baseline, styled, noData = false, noText = false }
 export function formatRow(entry) {
   const c = entry.counts || {};
   const worst = entry.worst ? `ratio ${Number(entry.worst.ratio).toFixed(2)} @ ${entry.worst.selector}` : "không có phần tử";
-  return `${entry.verdict.padEnd(14)} ${String(entry.kit).padEnd(38)} ${String(entry.styleId).padEnd(18)} lỗi gốc ${String(c.baseline ?? 0).padStart(2)} · sau Style ${String(c.styled ?? 0).padStart(2)} · ${worst}`;
+  const vanish = c.vanished ? ` · mất ${c.vanished}` : "";
+  return `${entry.verdict.padEnd(14)} ${String(entry.kit).padEnd(38)} ${String(entry.styleId).padEnd(18)} lỗi gốc ${String(c.baseline ?? 0).padStart(2)} · sau Style ${String(c.styled ?? 0).padStart(2)}${vanish} · ${worst}`;
 }
 
 /* ---------------------------------------------------------------- hạ tầng: kit, hyperframes, bridge */
@@ -315,7 +385,13 @@ export async function runKit(kitId, opts = {}) {
     if (baseline.entries.length === 0 && styled.entries.length === 0) noData = true;
     // Đo được (validate chạy OK) mà không có phần tử chữ nào ⇒ NO-TEXT, không phải NO-DATA.
     const noText = baselineMeasured && baseline.entries.length === 0 && styled.entries.length === 0;
-    const classified = classifyKit({ baseline, styled, noData: noData && !noText, noText });
+    const classified = classifyKit({
+      baseline,
+      styled,
+      noData: noData && !noText,
+      noText,
+      allowVanish: !!opts.allowVanish,
+    });
 
     return {
       kit: path.basename(kitDir),
@@ -327,6 +403,8 @@ export async function runKit(kitId, opts = {}) {
       introduced: classified.introduced,
       preexisting: classified.preexisting,
       styledViolations: classified.styledViolations,
+      vanished: classified.vanished,
+      appeared: classified.appeared,
       captionWarnings: classified.captionWarnings,
       styleRoles,
       errors,
@@ -789,14 +867,19 @@ export function runLint(kitIds) {
 export function summarize(entries = [], { extended = false } = {}) {
   const out = { pass: 0, styleBroken: 0, alreadyBroken: 0, noData: 0, unmeasured: 0, total: entries.length };
   let noText = 0;
+  let vanished = 0;
   for (const e of entries) {
     if (e.verdict === "PASS") out.pass++;
     else if (e.verdict === "STYLE-BROKEN") out.styleBroken++;
     else if (e.verdict === "ALREADY-BROKEN") out.alreadyBroken++;
     else if (e.verdict === "UNMEASURED") out.unmeasured++;
+    else if (e.verdict === VANISHED_VERDICT) vanished++;
     else if (e.verdict === NO_TEXT_VERDICT) noText++;
     else out.noData++;
   }
+  // VANISHED đếm RIÊNG, không gộp vào PASS/UNMEASURED: đây là "đo mù cấp phần tử", không phải đạt.
+  // Ở chế độ cũ chỉ thêm khoá khi có ca thật để giữ đúng hợp đồng 5 khoá cho caller/test cũ.
+  if (vanished || extended) out.vanished = vanished;
   if (!extended) return out;
   // NO-TEXT ra khỏi mẫu số: kit không có phần tử chữ thì không thể "đạt" hay "không đạt" tương phản.
   return { ...out, noText, sample: out.total - noText };
@@ -806,7 +889,7 @@ function mdCell(v) {
   return String(v ?? "").replace(/\|/g, "\\|").replace(/\n/g, " ");
 }
 
-export function writeReports(entries, { jsonPath = REPORT_JSON, mdPath = REPORT_MD, command = "", includeLegacy = false } = {}) {
+export function writeReports(entries, { jsonPath = REPORT_JSON, mdPath = REPORT_MD, command = "", includeLegacy = false, allowVanish = false } = {}) {
   const counted = summarize(entries, { extended: true });
   // Mẫu số đạt/không đạt: mặc định trừ nhóm NO-TEXT; --include-legacy thì tính cả nhóm đó (để nhìn nợ đo).
   const sample = includeLegacy ? counted.total : counted.sample;
@@ -817,6 +900,7 @@ export function writeReports(entries, { jsonPath = REPORT_JSON, mdPath = REPORT_
     styles: DEFAULT_STYLES,
     thresholds: { normal: AA_NORMAL, large: AA_LARGE },
     includeLegacy,
+    allowVanish,
     summary,
     kits: entries,
   };
@@ -827,6 +911,7 @@ export function writeReports(entries, { jsonPath = REPORT_JSON, mdPath = REPORT_
   const already = entries.filter((e) => e.verdict === "ALREADY-BROKEN");
   const noData = entries.filter((e) => e.verdict === "NO-DATA");
   const unmeasured = entries.filter((e) => e.verdict === "UNMEASURED");
+  const vanished = entries.filter((e) => e.verdict === VANISHED_VERDICT);
   const noText = entries.filter((e) => e.verdict === NO_TEXT_VERDICT);
   const lines = [];
 
@@ -845,6 +930,7 @@ export function writeReports(entries, { jsonPath = REPORT_JSON, mdPath = REPORT_
   lines.push(`| ALREADY-BROKEN | ${summary.alreadyBroken} | Gốc đã dưới ngưỡng — lỗi sẵn của kit, không tính là đạt |`);
   lines.push(`| NO-DATA | ${summary.noData} | Không đo được phần tử tương phản nào — không tính là đạt |`);
   lines.push(`| UNMEASURED | ${summary.unmeasured} | Đo bị mù: số phần tử tụt sau Style — không tính là đạt |`);
+  lines.push(`| VANISHED | ${summary.vanished || 0} | Đo mù cấp phần tử: có phần tử ở lần gốc biến mất sau Style — không tính là đạt |`);
   lines.push(`| NO-TEXT | ${summary.noText} | Không có phần tử CHỮ để đo (kit không dựng chữ bằng DOM/CSS) — tách khỏi mẫu số |`);
   lines.push(`| **Tổng** | **${summary.total}** | mẫu số đạt/không đạt: **${sample}** |`);
   lines.push("");
@@ -875,6 +961,32 @@ export function writeReports(entries, { jsonPath = REPORT_JSON, mdPath = REPORT_
     for (const e of already) {
       const w = e.preexisting[0] || e.worst;
       if (w) lines.push(`| ${mdCell(e.kit)} | ${mdCell(e.styleId)} | \`${mdCell(w.selector)}\` | ${Number(w.ratio).toFixed(2)} |`);
+    }
+    lines.push("");
+  }
+
+  if (vanished.length) {
+    lines.push("## 4. Phần tử đo được ở lần gốc nhưng BIẾN MẤT sau Style (VANISHED)");
+    lines.push("");
+    lines.push("So DANH TÍNH phần tử (`selector` + `text`) giữa hai lần đo. Phần tử có ở lần gốc mà không còn");
+    lines.push("ở lần Style nghĩa là nó bị `hyperframes validate` bỏ qua sau khi Style áp màu — thường vì");
+    lines.push("`color-mix()` bị Chrome serialize thành `color(srgb …)`. Tổng số phần tử có thể chỉ tụt vài %,");
+    lines.push("dưới ngưỡng 20% của UNMEASURED, nên nhóm này bắt đúng ca cổng báo PASS giả.");
+    lines.push("Cờ `--allow-vanish` tắt nhóm này (quay lại hành vi trước 08/11/2026).");
+    lines.push("");
+    lines.push("| Kit | Style | Phần tử gốc | Phần tử sau Style | Selector | Chữ |");
+    lines.push("|---|---|---|---|---|---|");
+    for (const e of vanished) {
+      const list = (e.vanished || []).slice(0, 8);
+      if (!list.length) {
+        lines.push(`| ${mdCell(e.kit)} | ${mdCell(e.styleId)} | ${e.counts?.entriesBaseline ?? "?"} | ${e.counts?.entriesStyled ?? "?"} | ? | ? |`);
+        continue;
+      }
+      for (const v of list) {
+        lines.push(
+          `| ${mdCell(e.kit)} | ${mdCell(e.styleId)} | ${e.counts?.entriesBaseline ?? "?"} | ${e.counts?.entriesStyled ?? "?"} | \`${mdCell(v.selector)}\` | ${mdCell(v.text)} |`
+        );
+      }
     }
     lines.push("");
   }
@@ -918,6 +1030,7 @@ export function writeReports(entries, { jsonPath = REPORT_JSON, mdPath = REPORT_
   lines.push("- Caption \"chưa đọc tới\" được thiết kế mờ có chủ ý. Nếu ratio nằm trong khoảng 3.0–4.5, cổng ghi cảnh báo riêng (`captionWarnings`) chứ không tính là hỏng: 3.0 là ngưỡng WCAG cho chữ lớn, và caption là chữ lớn.");
   lines.push("- Kit phủ toàn khung bằng ảnh/video hoặc renderer không dựng DOM chữ sẽ ra `NO-TEXT` (không có phần tử chữ) hoặc `NO-DATA` (validate lỗi). Không được đọc là \"đã đạt\".");
   lines.push("- Màu chữ khai bằng `color-mix()`/`color()`/`lab()`/`oklch()`/`hwb()` bị Chrome serialize thành dạng hyperframes bỏ qua ⇒ phần tử đó KHÔNG được đo. `--lint` liệt kê các khai báo này ở nhóm BLIND-TEXT để không im lặng bỏ qua.");
+  lines.push("- Nhóm VANISHED so `selector` + `text`. Vì `validate` tự chọn mốc thời gian, một phần tử CHỈ xuất hiện ngoài các mốc đó có thể bị báo \"biến mất\" oan. Cờ `--allow-vanish` để tắt khi nghi báo động giả; mặc định BẬT vì bỏ lọt ca đo mù nguy hiểm hơn.");
   lines.push("");
   lines.push("## 8. Lệnh tái lập");
   lines.push("");
@@ -926,6 +1039,7 @@ export function writeReports(entries, { jsonPath = REPORT_JSON, mdPath = REPORT_
   lines.push("node tools/kit-style-contrast.mjs --both-styles --jobs 3");
   lines.push("node tools/kit-style-contrast.mjs --lint");
   lines.push("node tools/kit-style-contrast.mjs --both-styles --include-legacy   # tính cả nhóm NO-TEXT vào mẫu số");
+  lines.push("node tools/kit-style-contrast.mjs --both-styles --allow-vanish    # tắt nhóm VANISHED (đo mù cấp phần tử)");
   lines.push("```");
   lines.push("");
 
@@ -938,12 +1052,18 @@ export function writeReports(entries, { jsonPath = REPORT_JSON, mdPath = REPORT_
  * Chỉ cập nhật các dòng vừa đo vào báo cáo đã có, không cần quét lại 52 kit.
  * Dùng khi vừa sửa 1-2 kit: `--only <kit> --both-styles --write`.
  */
-export function mergeReportRows(entries, { jsonPath = REPORT_JSON, mdPath = REPORT_MD, command = "", includeLegacy = false } = {}) {
+export function mergeReportRows(entries, { jsonPath = REPORT_JSON, mdPath = REPORT_MD, command = "", includeLegacy = false, allowVanish = false } = {}) {
   const old = fs.existsSync(jsonPath) ? JSON.parse(fs.readFileSync(jsonPath, "utf8")) : { kits: [] };
   const byKey = new Map((old.kits || []).map((k) => [`${k.kit}|${k.styleId}`, k]));
   for (const e of entries) byKey.set(`${e.kit}|${e.styleId}`, e);
   const merged = [...byKey.values()].sort((a, b) => `${a.kit}|${a.styleId}`.localeCompare(`${b.kit}|${b.styleId}`));
-  return writeReports(merged, { jsonPath, mdPath, command: command || old.command || "", includeLegacy: includeLegacy || !!old.includeLegacy });
+  return writeReports(merged, {
+    jsonPath,
+    mdPath,
+    command: command || old.command || "",
+    includeLegacy: includeLegacy || !!old.includeLegacy,
+    allowVanish: allowVanish || !!old.allowVanish,
+  });
 }
 
 export function readReport(jsonPath = REPORT_JSON) {
@@ -954,7 +1074,7 @@ export function readReport(jsonPath = REPORT_JSON) {
 /* ---------------------------------------------------------------- CLI */
 
 function parseArgs(argv) {
-  const out = { only: null, style: null, bothStyles: false, jobs: 3, lint: false, report: false, keep: false, write: false, includeLegacy: false, help: false };
+  const out = { only: null, style: null, bothStyles: false, jobs: 3, lint: false, report: false, keep: false, write: false, includeLegacy: false, allowVanish: false, help: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--only") out.only = argv[++i];
@@ -966,6 +1086,7 @@ function parseArgs(argv) {
     else if (a === "--keep") out.keep = true;
     else if (a === "--write") out.write = true;
     else if (a === "--include-legacy") out.includeLegacy = true;
+    else if (a === "--allow-vanish") out.allowVanish = true;
     else if (a === "--help" || a === "-h") out.help = true;
   }
   return out;
@@ -1001,10 +1122,17 @@ async function main() {
         "  --keep              giữ thư mục tạm để soi",
         "  --write             với --only: cập nhật đúng dòng vừa đo vào báo cáo đã có",
         "  --include-legacy    tính cả kit NO-TEXT (không có phần tử chữ đo được) vào mẫu số",
+        "  --allow-vanish      TẮT nhóm VANISHED (đo mù cấp phần tử) — quay lại hành vi trước 08/11/2026",
         "",
         "Nhãn NO-TEXT: kit không dựng chữ bằng DOM/CSS nên không có phần tử chữ để đo. Nhóm này ra",
         "khỏi mẫu số đạt/không đạt (không tính là đạt, cũng không phải kit tương phản kém);",
         "chỉ tính vào mẫu số khi có --include-legacy.",
+        "",
+        "Nhãn VANISHED (đo mù cấp phần tử, KHÔNG tính là đạt): so danh tính phần tử (selector + text)",
+        "giữa lần đo gốc và lần áp Style. Phần tử có ở lần gốc mà biến mất sau Style thường do",
+        "color-mix() bị Chrome serialize thành color(srgb …) và hyperframes bỏ qua. Ca thật: kit farm,",
+        "`.cta`, 25 -> 24 phần tử (-4%) nên ngưỡng tụt 20% của UNMEASURED bỏ lọt, tương phản thật ~2.1.",
+        "Dùng --allow-vanish để tắt nhóm này khi nghi báo động giả.",
         "",
         "Nhóm BLIND-TEXT (chỉ để báo, KHÔNG đổi exit code): khai báo màu CHỮ dùng color-mix()/color()/",
         "lab()/oklch()/hwb() nên hyperframes bỏ qua ⇒ phần tử đó không được đo (đo mù im lặng).",
@@ -1022,6 +1150,7 @@ async function main() {
     for (const e of report.kits) {
       process.stdout.write(formatRow(e) + "\n");
       if (e.verdict === NO_TEXT_VERDICT && e.reason) process.stdout.write(`   lý do: ${e.reason}\n`);
+      for (const v of (e.vanished || []).slice(0, 8)) process.stdout.write(`   biến mất: ${v.selector} "${v.text}"\n`);
     }
     // Tổng kết đọc từ JSON có sẵn; entry cũ (sinh trước khi có NO-TEXT) vẫn đọc được.
     const summary = summarize(report.kits, { extended: true });
@@ -1039,7 +1168,7 @@ async function main() {
         process.stdout.write(`báo cáo cũ: ${legacyish.length} dòng NO-DATA có entriesBaseline = 0 nhiều khả năng là NO-TEXT — chạy lại quét để phân loại lại.\n`);
       }
     }
-    return report.summary.styleBroken > 0 || (report.summary.unmeasured || 0) > 0 ? 1 : 0;
+    return report.summary.styleBroken > 0 || (report.summary.unmeasured || 0) > 0 || (report.summary.vanished || 0) > 0 ? 1 : 0;
   }
 
   if (args.lint) {
@@ -1076,7 +1205,7 @@ async function main() {
 
   const entries = await mapLimit(tasks, args.jobs, async (t) => {
     try {
-      const r = await runKit(t.kit, { styleId: t.styleId, keepTmp: args.keep });
+      const r = await runKit(t.kit, { styleId: t.styleId, keepTmp: args.keep, allowVanish: args.allowVanish });
       process.stderr.write(formatRow(r) + (r.errors.length ? `  [${r.errors.length} lỗi]` : "") + "\n");
       return r;
     } catch (err) {
@@ -1092,19 +1221,31 @@ async function main() {
       for (const v of e.introduced) process.stdout.write(`   vi phạm mới: ${v.selector} "${v.text}" ratio ${Number(v.ratio).toFixed(2)} fg ${v.fg} bg ${v.bg}\n`);
       for (const w of e.captionWarnings) process.stdout.write(`   cảnh báo caption: ${w.selector} "${w.text}" ratio ${Number(w.ratio).toFixed(2)} (>=3.0, <4.5, chủ ý thiết kế)\n`);
       if (e.verdict === NO_TEXT_VERDICT && e.reason) process.stdout.write(`   lý do: ${e.reason}\n`);
+      if (e.verdict === VANISHED_VERDICT && e.reason) process.stdout.write(`   lý do: ${e.reason}\n`);
+      for (const v of (e.vanished || []).slice(0, 12)) {
+        process.stdout.write(`   biến mất: ${v.selector} "${v.text}" (lần gốc đo được, lần Style không còn)\n`);
+      }
       for (const err of e.errors) process.stdout.write(`   lỗi: ${err}\n`);
     }
     if (args.write) {
-      const { summary } = mergeReportRows(entries, { command: `node tools/kit-style-contrast.mjs ${process.argv.slice(2).join(" ")}`.trim(), includeLegacy: args.includeLegacy });
+      const { summary } = mergeReportRows(entries, {
+        command: `node tools/kit-style-contrast.mjs ${process.argv.slice(2).join(" ")}`.trim(),
+        includeLegacy: args.includeLegacy,
+        allowVanish: args.allowVanish,
+      });
       process.stdout.write(`\nđã cập nhật báo cáo: ${JSON.stringify(summary)}\n`);
     }
     return entries.every((e) => e.verdict === "PASS") ? 0 : 1;
   }
 
-  const { summary } = writeReports(entries, { command: `node tools/kit-style-contrast.mjs ${process.argv.slice(2).join(" ")}`.trim(), includeLegacy: args.includeLegacy });
+  const { summary } = writeReports(entries, {
+    command: `node tools/kit-style-contrast.mjs ${process.argv.slice(2).join(" ")}`.trim(),
+    includeLegacy: args.includeLegacy,
+    allowVanish: args.allowVanish,
+  });
   process.stdout.write(`\n${JSON.stringify(summary)}\n`);
   process.stdout.write(`báo cáo: ${path.relative(WORKSPACE, REPORT_JSON)} · ${path.relative(WORKSPACE, REPORT_MD)}\n`);
-  return summary.styleBroken > 0 || summary.unmeasured > 0 ? 1 : 0;
+  return summary.styleBroken > 0 || summary.unmeasured > 0 || (summary.vanished || 0) > 0 ? 1 : 0;
 }
 
 const invokedDirectly = process.argv[1] && path.resolve(process.argv[1]) === __filename;

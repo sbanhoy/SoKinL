@@ -1,0 +1,195 @@
+/* documentary.css — phim tư liệu dọc 9:16.
+   Ba lớp hình, mỗi lớp một khung riêng:
+     1. Ảnh lưu trữ  — .plate (khung giấy 3:4, viền kem, xoay nhẹ, đổ bóng)
+     2. Bằng chứng   — .evidence (mảnh giấy/bản cắt, xoay 2–4°, mực đen trên giấy kem)
+     3. Đồ hoạ số    — .figure (thước chia đoạn, thanh tỉ lệ, danh sách mốc)
+   Chữ trên hình tối đa 7 từ/khung, hai cỡ: tiêu đề (Playfair 700) và tem/caption (Be Vietnam Pro).
+   Chừa 120px trên, 220px dưới; credit ảnh ở đáy trái, hiện 4 giây mỗi ảnh mới. */
+:root {
+  --doc-bg: var(--paper, #0d0e0f);
+  --doc-paper: var(--surface, #efe7d6);
+  --doc-paper-2: color-mix(in srgb, var(--surface, #efe7d6) 88%, var(--ink, #17150f));
+  --doc-ink: var(--ink, #17150f);
+  --doc-cream: var(--ink, #f6f1e6);
+  --doc-foot: rgb(var(--ink-rgb, 23 21 15) / 0.72);
+  --doc-dim: rgb(var(--ink-rgb, 246 241 230) / 0.72);
+  --doc-brass: #c9a164;
+  --doc-accent: var(--accent, #e8a87c);
+  --doc-warm: #ffd166;
+  --cap-bottom: 360px;
+  --cap-size: 46px;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden;
+  background: var(--doc-bg); color: var(--doc-cream);
+  font-family: "Be Vietnam Pro", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+
+/* ---------- nền ---------- */
+#doc-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(120% 80% at 50% 8%, color-mix(in srgb, var(--paper, #0d0e0f) 92%, var(--ink, #f4f1ea)) 0%, var(--paper, #0d0e0f) 62%, color-mix(in srgb, var(--paper, #0d0e0f) 94%, #000) 100%);
+}
+#doc-grain {
+  position: absolute; inset: 0; opacity: 0.16; mix-blend-mode: soft-light;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.045) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.05) 0 1px, transparent 1px 4px);
+}
+#doc-vignette {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(100% 70% at 50% 45%, transparent 42%, rgba(0,0,0,0.72) 100%);
+}
+
+/* ---------- khung ảnh lưu trữ ---------- */
+#stage { position: absolute; inset: 0; }
+.scene { position: absolute; inset: 0; opacity: 0; }
+.plate {
+  position: absolute; left: 60px; top: 150px; width: 960px; height: 1266px;
+  background: var(--doc-paper);
+  padding: 14px;
+  box-shadow: 0 34px 70px rgba(0,0,0,0.62), 0 2px 0 rgba(255,255,255,0.10) inset;
+  transform-origin: 50% 50%;
+}
+.plate-in {
+  position: relative; width: 100%; height: 100%; overflow: hidden; background: #24211d;
+}
+.plate-in img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; transform-origin: 50% 50%;
+  filter: saturate(0.92) contrast(1.06) brightness(0.97);
+}
+.plate-in::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  box-shadow: inset 0 0 120px rgba(0,0,0,0.45);
+}
+.plate-shadow {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0,0,0,0.34) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 62%, rgba(0,0,0,0.58) 100%);
+}
+
+/* tem năm · nơi — lớp chữ nhỏ, trên cùng bên trái khung ảnh */
+.stamp {
+  position: absolute; left: 30px; top: 30px; z-index: 4;
+  font-size: 26px; font-weight: 700; letter-spacing: 4px;
+  color: #f3e6cd; text-transform: uppercase;
+  padding: 8px 14px; background: rgba(10,11,12,0.62);
+  border-left: 4px solid var(--doc-brass);
+}
+/* tiêu đề — lớp chữ lớn, đáy khung ảnh */
+.title {
+  position: absolute; left: 92px; right: 132px; bottom: 214px; z-index: 4;
+  font-family: "Playfair Display", serif; font-weight: 700;
+  font-size: 60px; line-height: 1.18; letter-spacing: 0.4px;
+  color: #fffdf7; text-transform: uppercase;
+  text-shadow: 0 6px 26px rgba(0,0,0,0.92), 0 1px 0 rgba(0,0,0,0.8);
+}
+.title-rule { position: absolute; left: 92px; bottom: 190px; width: 520px; height: 6px; z-index: 4; overflow: visible; }
+.title-rule line { stroke: var(--doc-brass); stroke-width: 5; stroke-linecap: round; }
+
+/* ---------- lớp bằng chứng: mảnh giấy / bản cắt ---------- */
+.evidence {
+  position: absolute; z-index: 5;
+  background: linear-gradient(174deg, var(--doc-paper) 0%, var(--doc-paper-2) 100%);
+  color: var(--doc-ink);
+  padding: 26px 28px 22px;
+  box-shadow: 0 22px 44px rgba(0,0,0,0.55);
+  border: 1px solid rgba(20,18,14,0.22);
+}
+.evidence::before {
+  content: ""; position: absolute; inset: 8px; border: 1px solid rgba(23,21,15,0.18); pointer-events: none;
+}
+.evidence .kicker {
+  font-size: 20px; font-weight: 800; letter-spacing: 3.4px; text-transform: uppercase;
+  color: rgb(var(--ink-rgb, 23 21 15) / 0.72); margin-bottom: 28px;
+}
+.evidence .quote {
+  font-family: "Playfair Display", serif; font-weight: 700; font-size: 44px; line-height: 1.34;
+  color: var(--doc-ink, #17150f);
+}
+.evidence .quote.mono {
+  font-family: "Be Vietnam Pro", sans-serif; font-weight: 800; letter-spacing: 1.5px; font-size: 40px;
+}
+.evidence .foot { margin-top: 20px; font-size: 21px; font-weight: 600; color: var(--doc-foot); line-height: 1.32; }
+.evidence .pin {
+  position: absolute; top: -14px; left: 50%; width: 28px; height: 28px; margin-left: -14px;
+  border-radius: 50%; background: radial-gradient(circle at 34% 30%, #f0d9a8, #9a7434 70%);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.45);
+}
+.evidence.question { left: 150px; width: 720px; top: 640px; }
+.evidence.answer { left: 120px; width: 800px; top: 600px; }
+.evidence.clip { left: 132px; width: 756px; top: 700px; }
+.evidence.date { left: 210px; width: 600px; top: 660px; text-align: center; }
+.evidence.date .quote { font-size: 72px; letter-spacing: 2px; }
+.evidence.source { left: 176px; width: 660px; top: 720px; }
+.evidence.end { left: 150px; width: 720px; top: 620px; text-align: center; }
+
+/* ---------- lớp đồ hoạ số liệu ---------- */
+.figure {
+  position: absolute; left: 152px; right: 192px; top: 316px; z-index: 5;
+  background: rgb(var(--paper-rgb, 13 14 15) / 0.92);
+  border-top: 3px solid var(--doc-brass);
+  padding: 18px 22px 20px;
+}
+.figure .row { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; padding: 6px 0; }
+.figure .row + .row { border-top: 1px solid rgba(246,241,230,0.16); }
+.figure .k { font-size: 24px; font-weight: 600; letter-spacing: 1.5px; color: var(--doc-dim); text-transform: uppercase; }
+.figure .v { font-size: 34px; font-weight: 800; color: var(--doc-cream); letter-spacing: 0.5px; }
+.figure .bar-track { height: 16px; width: 100%; background: rgb(var(--ink-rgb, 23 21 15) / 0.18); transform-origin: 0 50%; margin-top: 8px; }
+.figure .bar-fill { height: 100%; background: var(--doc-brass); transform-origin: 0 50%; }
+.figure .bar-label { display: flex; justify-content: space-between; font-size: 22px; font-weight: 700; color: var(--doc-dim); margin-top: 6px; }
+.figure .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.figure .chip {
+  font-size: 24px; font-weight: 700; letter-spacing: 0.4px;
+  padding: 8px 14px; background: rgba(201,161,100,0.18); border: 1px solid rgba(201,161,100,0.55); color: var(--doc-cream);
+}
+
+/* ---------- dải mốc thời gian (hồi 3) ---------- */
+#doc-timeline {
+  position: absolute; left: 60px; right: 100px; bottom: 118px; height: 74px; z-index: 6; opacity: 0;
+}
+#doc-timeline .track { position: absolute; left: 0; right: 0; top: 30px; height: 3px; background: rgb(var(--ink-rgb, 23 21 15) / 0.26); }
+#doc-timeline .fill { position: absolute; left: 0; top: 30px; height: 3px; width: 100%; background: var(--doc-brass); transform: scaleX(0); transform-origin: 0 50%; }
+#doc-timeline .tick { position: absolute; top: 22px; width: 2px; height: 19px; background: rgb(var(--ink-rgb, 23 21 15) / 0.42); }
+#doc-timeline .lab { position: absolute; top: 46px; font-size: 21px; font-weight: 700; letter-spacing: 2.6px; color: var(--doc-dim); transform: translateX(-50%); }
+#doc-timeline .dot {
+  position: absolute; top: 24px; width: 15px; height: 15px; margin-left: -7px; border-radius: 50%;
+  background: var(--doc-warm); box-shadow: 0 0 16px rgba(255,209,102,0.7);
+}
+
+/* ---------- phụ đề ---------- */
+#doc-captions { position: absolute; left: 60px; right: 100px; bottom: var(--cap-bottom); z-index: 7; }
+.cap { position: absolute; left: 0; right: 0; bottom: 0; text-align: left; }
+.cap-box {
+  display: inline-block; padding: 10px 18px; max-width: 920px;
+  background: rgb(var(--paper-rgb, 13 14 15) / 0.72);
+  font-size: var(--cap-size); font-weight: 700; line-height: 1.26; color: var(--doc-cream);
+  text-shadow: 0 3px 12px rgba(0,0,0,0.9);
+}
+.cw { opacity: 0.62; }
+.cw[data-s="on"] { opacity: 1; color: var(--ink, #ffd166); }
+.cw[data-s="done"] { opacity: 0.9; }
+
+/* ---------- chrome ---------- */
+#doc-credit {
+  position: absolute; left: 60px; right: 100px; bottom: 232px; z-index: 7;
+  font-size: 23px; font-weight: 600; letter-spacing: 0.4px; color: rgb(var(--ink-rgb, 246 241 230) / 0.72);
+}
+#doc-brand {
+  position: absolute; right: 100px; top: 54px; z-index: 8;
+  font-size: 24px; font-weight: 800; letter-spacing: 5px; color: rgb(var(--ink-rgb, 246 241 230) / 0.62);
+}
+#doc-act {
+  position: absolute; left: 60px; top: 56px; z-index: 8; width: 620px; height: 34px; white-space: nowrap;
+  font-size: 22px; font-weight: 800; letter-spacing: 4px; color: var(--ink, #c9a164);
+}
+#doc-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: rgb(var(--ink-rgb, 23 21 15) / 0.14); z-index: 9; }
+#doc-progress-fill { height: 100%; width: 100%; background: var(--doc-brass); transform: scaleX(0); transform-origin: 0 50%; }
+#fade { position: absolute; inset: 0; background: #050505; opacity: 0; pointer-events: none; z-index: 20; }
+
+/* credit: một span mỗi cảnh, chồng đúng một chỗ */
+.credit-line { position: absolute; left: 0; right: 0; top: 0; }

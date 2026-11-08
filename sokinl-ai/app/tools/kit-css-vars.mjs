@@ -18,6 +18,7 @@
  *   node app/tools/kit-css-vars.mjs --report            # chỉ báo cáo, không ghi
  *   node app/tools/kit-css-vars.mjs --write             # ghi thật (mặc định scope kits/)
  *   node app/tools/kit-css-vars.mjs --write --path X    # giới hạn 1 thư mục/file
+ *   node app/tools/kit-css-vars.mjs --fix-nested --write --path X  # gộp thêm var() lồng do bản cũ sinh
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -161,6 +162,12 @@ function blendToBase(hex, base, tolerance = Number(process.env.KIT_CSS_TOLERANCE
 /**
  * Mã màu này có đang nằm trong fallback của một var(...) không? (idempotent guard)
  * Tên biến và dấu phẩy nằm SAU dấu "(", nên phải soi chuỗi giữa "(" và vị trí màu.
+ *
+ * Hai điểm sửa 08/11/2026 (T3):
+ *  - Gặp `(` của hàm khác (color-mix, linear-gradient…), KHÔNG kết luận ngay là "ngoài var()":
+ *    phải quét tiếp ra ngoài, vì mã màu có thể nằm trong hàm lồng trong fallback var(). Nếu không,
+ *    hex đó bị bọc thêm `var()` ⇒ sinh `var()` lồng (đúng lỗi không idempotent của tool).
+ *  - Pass rgb: mọi fallback var() đều phải giữ mã GỐC, không chỉ fallback của `--*-rgb`.
  */
 function insideVarFallback(s, offset, opts = {}) {
   let depth = 0;
@@ -172,9 +179,12 @@ function insideVarFallback(s, offset, opts = {}) {
         depth--;
         continue;
       }
+      const isVarCall = /(?:^|[^\w-])var$/i.test(s.slice(Math.max(0, i - 4), i));
+      if (!isVarCall) continue; // hàm khác: còn có thể nằm trong fallback var() phía ngoài
       const inner = s.slice(i + 1, offset);
       if (!/^\s*--[\w-]+\s*,/.test(inner)) return false;
-      return opts.rgb ? /^\s*--[\w-]+-rgb\s*,/.test(inner) : true;
+      // opts.rgb: fallback var() luôn giữ rgba() gốc; bọc rgb(var(...)) vào trong fallback là var() lồng.
+      return true;
     }
   }
   return false;
@@ -328,6 +338,73 @@ function applyKitAliases(css, aliases, stats) {
   return out;
 }
 
+/** Đọc một lời gọi `var(--tên, fallback)` bắt đầu tại `i`. Trả null nếu không cân ngoặc/không đúng cú pháp. */
+function parseVarCall(s, i) {
+  if (s.slice(i, i + 4).toLowerCase() !== "var(") return null;
+  let depth = 0;
+  let j = i;
+  for (; j < s.length; j++) {
+    if (s[j] === "(") depth++;
+    else if (s[j] === ")") {
+      depth--;
+      if (depth === 0) break;
+    }
+  }
+  if (depth !== 0) return null;
+  const body = s.slice(i + 4, j);
+  const m = /^\s*--([\w-]+)\s*(?:,([\s\S]*))?$/.exec(body);
+  if (!m) return null;
+  return { name: m[1], fallback: m[2] === undefined ? "" : m[2].trim(), end: j + 1 };
+}
+
+/**
+ * Dọn `var()` lồng do bản tool cũ sinh ra: tầng ngoài `var(--paper, …)` bọc thêm một tầng fallback
+ * cũng là `var(--paper, #hex)` → gộp còn một tầng. Chỉ gộp khi var TRÙNG TÊN và fallback chỉ gồm
+ * đúng một var() đó (bao nhiêu tầng cũng được); fallback KHÁC tên (vd. `--bg` → `--paper`) là chủ đích, KHÔNG đụng.
+ * Giữ nguyên mọi khoảng trắng khác: không gộp được thì trả lại đúng chuỗi cũ ⇒ chạy 2 lần không đổi.
+ * `--fix-nested` bật bước này (mặc định tắt để báo cáo `--report` không đổi số).
+ */
+export function normalizeNestedVars(css, stats = null) {
+  const walk = (s) => {
+    let out = "";
+    let i = 0;
+    while (i < s.length) {
+      const idx = s.indexOf("var(", i);
+      if (idx < 0) {
+        out += s.slice(i);
+        break;
+      }
+      out += s.slice(i, idx);
+      const v = parseVarCall(s, idx);
+      const original = v ? s.slice(idx, v.end) : "";
+      if (!v) {
+        out += "var(";
+        i = idx + 4;
+        continue;
+      }
+      let rebuilt = null;
+      if (v.fallback.includes("var(")) {
+        const innerRaw = v.fallback;
+        let inner = walk(innerRaw).trim();
+        let collapsed = inner !== innerRaw;
+        // gộp các tầng trùng tên liên tiếp (x → x → x → F) về một tầng (x → F)
+        for (let guard = 0; guard < 20; guard++) {
+          const nested = parseVarCall(inner, 0);
+          if (!nested || nested.end !== inner.length || nested.name !== v.name) break;
+          inner = walk(nested.fallback).trim();
+          if (stats) stats.nested = (stats.nested || 0) + 1;
+          collapsed = true;
+        }
+        if (collapsed) rebuilt = `var(--${v.name}${inner ? `, ${inner}` : ""})`;
+      }
+      out += rebuilt ?? original;
+      i = v.end;
+    }
+    return out;
+  };
+  return walk(css);
+}
+
 function transformCss(css, stats) {
   // Bảo vệ comment: mã màu / dấu ':' trong comment không được xử lý
   const comments = [];
@@ -393,6 +470,9 @@ function* walkCss(dir) {
 export function main() {
   const args = process.argv.slice(2);
   const write = args.includes("--write");
+  // --fix-nested: dọn `var()` lồng do bản tool cũ sinh (xem normalizeNestedVars). Mặc định TẮT để
+  // `--report` giữ đúng số liệu "file cần đổi" của các kit khác; bật khi chủ kit cho phép sửa.
+  const fixNested = args.includes("--fix-nested");
   const pathArg = (() => {
     const i = args.indexOf("--path");
     return i >= 0 ? args[i + 1] : null;
@@ -408,10 +488,10 @@ export function main() {
   else for (const f of walkCss(root)) files.push(f);
 
   const rows = [];
-  const totals = { files: 0, changed: 0, hex: 0, rgb: 0, shades: 0, blend: 0, surface: 0, alias: 0, maxDrift: 0 };
+  const totals = { files: 0, changed: 0, hex: 0, rgb: 0, shades: 0, blend: 0, surface: 0, alias: 0, nested: 0, maxDrift: 0 };
   for (const file of files) {
     const css = fs.readFileSync(file, "utf8");
-    const stats = { hex: 0, rgb: 0, shades: 0, blend: 0, surface: 0, alias: 0, maxDrift: 0 };
+    const stats = { hex: 0, rgb: 0, shades: 0, blend: 0, surface: 0, alias: 0, nested: 0, maxDrift: 0 };
     let res;
     try {
       res = transformCss(css, stats);
@@ -420,7 +500,8 @@ export function main() {
       continue;
     }
     totals.files++;
-    const finalCss = applyKitAliases(res.css, aliasesForFile(file), stats);
+    let finalCss = applyKitAliases(res.css, aliasesForFile(file), stats);
+    if (fixNested) finalCss = normalizeNestedVars(finalCss, stats);
     const channels = [...new Set([...res.tokens.values()].map((t) => t.channel))].sort();
     if (finalCss !== css) {
       totals.changed++;
@@ -430,18 +511,19 @@ export function main() {
       totals.blend += stats.blend || 0;
       totals.surface += stats.surface || 0;
       totals.alias += stats.alias || 0;
+      totals.nested += stats.nested || 0;
       totals.maxDrift = Math.max(totals.maxDrift || 0, stats.maxDrift || 0);
       if (write) fs.writeFileSync(file, finalCss);
     }
-    rows.push({ file: path.relative(process.cwd(), file), hex: stats.hex, rgb: stats.rgb, shades: stats.shades || 0, blend: stats.blend || 0, surface: stats.surface || 0, alias: stats.alias || 0, maxDrift: stats.maxDrift || 0, channels });
+    rows.push({ file: path.relative(process.cwd(), file), hex: stats.hex, rgb: stats.rgb, shades: stats.shades || 0, blend: stats.blend || 0, surface: stats.surface || 0, alias: stats.alias || 0, nested: stats.nested || 0, maxDrift: stats.maxDrift || 0, channels });
   }
 
   for (const r of rows) {
     if (r.error) console.log(`✗ ${r.file}: ${r.error}`);
-    else if (r.hex || r.rgb || r.shades || r.surface || r.alias) console.log(`${write ? "✓" : "·"} ${r.file}  hex=${r.hex} rgba=${r.rgb} shades=${r.shades} surface=${r.surface} alias=${r.alias} [${r.channels.join(",")}]`);
+    else if (r.hex || r.rgb || r.shades || r.surface || r.alias || r.nested) console.log(`${write ? "✓" : "·"} ${r.file}  hex=${r.hex} rgba=${r.rgb} shades=${r.shades} surface=${r.surface} alias=${r.alias}${r.nested ? ` nested=${r.nested}` : ""} [${r.channels.join(",")}]`);
   }
   console.log(
-    `\n${write ? "ĐÃ GHI" : "DRY-RUN"}: ${totals.changed}/${totals.files} file cần đổi · ${totals.hex} mã hex · ${totals.rgb} rgba · ${totals.shades} token phụ · ${totals.blend} màu blend · ${totals.surface} nền trắng→surface · ${totals.alias} alias kit · gốc ${root}`
+    `\n${write ? "ĐÃ GHI" : "DRY-RUN"}: ${totals.changed}/${totals.files} file cần đổi · ${totals.hex} mã hex · ${totals.rgb} rgba · ${totals.shades} token phụ · ${totals.blend} màu blend · ${totals.surface} nền trắng→surface · ${totals.alias} alias kit${totals.nested ? ` · ${totals.nested} var() lồng đã gộp` : ""} · gốc ${root}`
   );
   fs.mkdirSync(path.resolve(process.cwd(), "docs"), { recursive: true });
   fs.writeFileSync(

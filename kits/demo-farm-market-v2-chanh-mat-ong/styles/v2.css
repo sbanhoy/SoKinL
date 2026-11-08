@@ -107,7 +107,10 @@ em { font-style: normal; color: inherit; }
 .hook-line {
   font: 800 104px/1.06 var(--display);
   letter-spacing: -0.022em;
-  color: color-mix(in srgb, var(--paper, #f2e6d0) 32%, white);
+  /* chữ trên ảnh: dùng token --on-photo của kit (farm.css) thay color-mix(paper 32%, white) —
+     color-mix bị hyperframes bỏ qua nên trước đây khai báo này đo mù. --on-photo cùng vai trò
+     "chữ sáng trên ảnh" ở các style khác của kit (fresh/gift), cùng tông #fffaf0 ≈ #fbf7f0 cũ. */
+  color: var(--on-photo, #fffaf0);
   text-shadow: 0 3px 10px rgba(0, 0, 0, 0.55), 0 14px 44px rgba(0, 0, 0, 0.4);
 }
 .hook-line .w { display: inline-block; }

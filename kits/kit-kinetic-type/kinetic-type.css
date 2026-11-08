@@ -136,10 +136,16 @@ html, body { margin: 0; background: var(--bg); }
 #sc-kt-hook .kt-ghost {
   position: absolute; left: 80px; top: 640px; font-size: 168px; line-height: 0.92;
   letter-spacing: var(--track); text-transform: uppercase;
-  /* fill mờ nhưng vẫn có màu thật: chữ viền trong suốt hoàn toàn bị check coi là chữ không vẽ */
-  color: color-mix(in srgb, var(--ink) 12%, transparent);
-  -webkit-text-fill-color: color-mix(in srgb, var(--ink) 12%, transparent);
-  -webkit-text-stroke: 2px color-mix(in srgb, var(--accent) 45%, transparent);
+  /* fill mờ nhưng vẫn có màu thật: chữ viền trong suốt hoàn toàn bị check coi là chữ không vẽ.
+     Dùng rgb(var(--*-rgb) / a) thay color-mix(): color-mix bị Chrome serialize thành color(srgb …)
+     nên hyperframes bỏ qua ⇒ màu chữ "đo mù". */
+  color: rgb(var(--ink-rgb, 255 255 255) / 0.12);
+  -webkit-text-fill-color: rgb(var(--ink-rgb, 255 255 255) / 0.12);
+  /* Viền phải cố định màu sáng, không bám accent/ink: audit tương phản đo trên PIXEL thật và lấy
+     max(fill, stroke). Nền của chữ ghost là art tối cố định của kit (#14202a) + chữ headline phía
+     trên, nên khi Style đổi accent sang tông tối (midnight-launch #ff5c3b) hoặc ink sang tối
+     (mono-changelog) thì viền accent mờ 45% tụt còn ~1.7, dưới ngưỡng 3.0 cho chữ lớn. */
+  -webkit-text-stroke: 2px rgb(255 255 255 / 0.6);
   white-space: pre-line;
 }
 #root[data-style="ink-editorial"] #sc-kt-hook .kt-ghost { display: none; }
@@ -150,7 +156,8 @@ html, body { margin: 0; background: var(--bg); }
 #root[data-style="ink-editorial"] #sc-kt-quote .kt-line { font-size: 118px; }
 #sc-kt-quote .kt-quote-mark {
   position: absolute; left: 62px; top: 560px; font-size: 260px; line-height: 1;
-  color: color-mix(in srgb, var(--accent) 40%, transparent); font-family: var(--mono);
+  /* giữ đúng alpha 0.4 cũ của accent (dấu ngoặc kép mờ, không bị audit lấy mốc thời gian) */
+  color: rgb(var(--accent-rgb, 0 255 204) / 0.4); font-family: var(--mono);
 }
 
 /* ---------- number ---------- */

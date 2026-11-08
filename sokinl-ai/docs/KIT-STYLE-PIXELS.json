@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-07T15:50:28.940Z",
+  "generatedAt": "2026-11-08T00:47:37.915Z",
   "styleId": "midnight-launch",
-  "command": "node tools/kit-style-pixels.mjs --kit capcut-premiere-hay-ai-editor-cho-2 --style midnight-launch",
+  "command": "node tools/kit-style-pixels.mjs --kit kit-animated-lecture --style midnight-launch",
   "kits": [
     {
       "kit": "capcut-premiere-hay-ai-editor-cho-2",
@@ -820,17 +820,17 @@
       "styleId": "midnight-launch",
       "verdict": "PASS",
       "beforeLums": [
-        0.892,
-        0.881,
-        0.9
+        0.884,
+        0.873,
+        0.892
       ],
       "afterLums": [
-        0.294,
-        0.301,
-        0.299
+        0.114,
+        0.121,
+        0.115
       ],
-      "delta": -0.593,
-      "reason": "Style tối đi đúng hướng: trước 0.891 → sau 0.298, delta -0.593, 3/3 mốc đổi ≥0.10 (-0.598 / -0.58 / -0.601)",
+      "delta": -0.766,
+      "reason": "Style tối đi đúng hướng: trước 0.883 → sau 0.117, delta -0.766, 3/3 mốc đổi ≥0.10 (-0.77 / -0.752 / -0.777)",
       "roles": {
         "bgVar": null,
         "fgVar": null,
@@ -863,8 +863,7 @@
       "injected": [
         "css",
         "theme"
-      ],
-      "classification": "SUPPORTED"
+      ]
     },
     {
       "kit": "kit-app-teardown",
@@ -1032,30 +1031,32 @@
       "styleId": "midnight-launch",
       "verdict": "PASS",
       "beforeLums": [
-        0.203,
-        0.13,
-        0.318
+        0.206,
+        0.135,
+        0.321
       ],
       "afterLums": [
-        0.181,
-        0.12,
-        0.295
+        0.183,
+        0.118,
+        0.297
       ],
-      "delta": -0.018,
-      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.217 → sau 0.199, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=? fg=?, inject=css+theme",
+      "delta": -0.021,
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.221 → sau 0.199, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=? fg=ink, inject=css+theme",
       "roles": {
         "bgVar": null,
-        "fgVar": null,
+        "fgVar": "ink",
         "inverted": false
       },
       "styleRoles": {
         "bgVar": null,
-        "fgVar": null,
+        "fgVar": "ink",
         "inverted": false,
         "swapped": false,
         "votes": {
           "bg": {},
-          "fg": {}
+          "fg": {
+            "ink": 2
+          }
         }
       },
       "swapped": false,
@@ -1075,8 +1076,7 @@
       "injected": [
         "css",
         "theme"
-      ],
-      "classification": "SUPPORTED"
+      ]
     },
     {
       "kit": "kit-english-listening",
@@ -1520,17 +1520,17 @@
       "styleId": "midnight-launch",
       "verdict": "NO-EFFECT",
       "beforeLums": [
-        0.608,
-        0.284,
-        0.607
+        0.606,
+        0.282,
+        0.605
       ],
       "afterLums": [
-        0.608,
-        0.284,
-        0.607
+        0.606,
+        0.282,
+        0.605
       ],
       "delta": 0,
-      "reason": "đổi quá ít: trước 0.5 → sau 0.5, delta +0, 0/3 mốc đổi ≥0.10 (+0 / +0 / +0)",
+      "reason": "đổi quá ít: trước 0.498 → sau 0.498, delta +0, 0/3 mốc đổi ≥0.10 (+0 / +0 / +0)",
       "roles": {
         "bgVar": null,
         "fgVar": null,
@@ -1563,10 +1563,7 @@
       "injected": [
         "css",
         "theme"
-      ],
-      "classification": "UNSUPPORTED",
-      "unsupportedReason": "renderer-khong-doc-palette",
-      "unsupportedNote": "news-reel.css không khai --paper/--ink (0 khai báo, chỉ 1 chỗ dùng var(--paper)). framejam-style.css có được link nhưng không có biến gốc để đọc. Δ 0.000 ở cả 3 mốc."
+      ]
     },
     {
       "kit": "kit-niche-explainer",

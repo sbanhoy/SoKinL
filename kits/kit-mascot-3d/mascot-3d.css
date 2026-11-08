@@ -1,0 +1,124 @@
+/* mascot-3d.css — nền gradient 2 màu nhà "Hạt Nhỏ", overlay logo + tagline bằng DOM. */
+:root {
+  --roast: #4a2c1a;
+  --bean: #7c4a25;
+  --cream: #f0e2cc;
+  --ink: #2f1c0d;
+}
+
+* { box-sizing: border-box; }
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--paper, #4a2c1a);
+}
+
+#root {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  font-size: 27px;
+  font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--paper, #4a2c1a) 10%, white) 0%,
+      #f0e2cc 38%,
+      #ecd9b7 64%,
+      #dcbf95 80%,
+      #7a4e2c 93%,
+      var(--paper, #4a2c1a) 100%
+    );
+}
+
+#bg-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    46% 32% at 50% 42%,
+    rgba(255, 246, 230, 0.62),
+    rgba(255, 246, 230, 0) 72%
+  );
+}
+
+#stage {
+  position: absolute;
+  inset: 0;
+}
+
+#stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    118% 96% at 50% 40%,
+    rgba(20, 10, 4, 0) 54%,
+    rgba(30, 16, 7, 0.26) 100%
+  );
+}
+
+#endcard {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 13.5%;
+  pointer-events: none;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 0.85em;
+  padding: 0.72em 1.35em 0.78em 1.05em;
+  border-radius: 1.15em;
+  background: var(--surface, rgba(250, 242, 227, 0.93));
+  box-shadow: 0 0.55em 2.1em rgba(58, 32, 14, 0.3);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.card .mark {
+  flex: 0 0 auto;
+  width: 2.5em;
+  height: 2.5em;
+  display: block;
+}
+
+.card .txt {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12em;
+}
+
+.card .name {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+  font-size: 2.05em;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  color: rgb(var(--ink-rgb, 47 28 13) / 0.98);
+}
+
+#tagline {
+  font-size: 1.02em;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  color: rgb(var(--ink-rgb, 47 28 13) / 0.78);
+  opacity: 0;
+}

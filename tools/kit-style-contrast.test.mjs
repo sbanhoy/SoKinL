@@ -13,11 +13,14 @@ import {
   CONTRAST_VERDICTS,
   ALL_VERDICTS,
   NO_TEXT_VERDICT,
+  VANISHED_VERDICT,
   DEFAULT_STYLES,
   captionThreshold,
   captionWarnings,
   parseValidateJson,
   classifyKit,
+  vanishedElements,
+  identityCounts,
   formatRow,
   summarize,
   writeReports,
@@ -388,4 +391,152 @@ test("BLIND-TEXT: chỉ xét màu CHỮ (color/fill/-webkit-text-fill-color), kh
   const hits = detectBlindTextColor(css);
   assert.equal(hits.length, 1);
   assert.equal(hits[0].prop, "fill");
+});
+
+/* ------------------------------------------------------------------ VANISHED (đo mù cấp phần tử) */
+
+const E = (selector, text, ratio = 5) => ({ selector, text, ratio, large: true, time: 1, fg: "rgb(0,0,0)", bg: "rgb(255,255,255)" });
+
+test("VANISHED: ca thật kit farm — 25 -> 24 phần tử (-4%), 1 phần tử biến mất bị bắt", () => {
+  // 24 caption lặp (multiset: cùng selector + text nhưng nhiều mốc thời gian) + `.cta` đo ĐẠT ở lần gốc,
+  // rồi BIẾN MẤT sau Style. Tương phản thật của nó ~2.1 nhưng sau Style thì không đo được nữa.
+  const captions = Array.from({ length: 24 }, () => E("span.cw", "chanh mật ong"));
+  const cta = E(".cta", "Mua ngay", 5);
+  const baseline = { entries: [...captions, cta], contrastFailures: 0 };
+  const styled = { entries: [...captions], contrastFailures: 0 };
+
+  const r = classifyKit({ baseline, styled });
+  assert.equal(r.verdict, VANISHED_VERDICT);
+  assert.equal(r.verdict, "VANISHED");
+  assert.equal(r.counts.entriesBaseline, 25);
+  assert.equal(r.counts.entriesStyled, 24);
+  assert.equal(r.vanished.length, 1);
+  assert.equal(r.vanished[0].selector, ".cta");
+  assert.equal(r.vanished[0].text, "Mua ngay");
+  assert.match(r.reason, /BIẾN MẤT/);
+  // Không phải ca tụt mạnh 20%: đây đúng là lỗ hổng mà ngưỡng cũ bỏ lọt.
+  assert.equal(r.measurementCollapsed, false);
+  assert.equal(r.verdict === "PASS", false, "25 -> 24 không được báo PASS");
+});
+
+test("VANISHED không báo động giả khi số phần tử bằng nhau và danh tính khớp", () => {
+  const baseline = { entries: [E("span.cw", "một"), E("span.cw", "hai"), E(".cta", "Mua ngay")], contrastFailures: 0 };
+  const styled = { entries: [E("span.cw", "một", 7), E("span.cw", "hai", 8), E(".cta", "Mua ngay", 9)], contrastFailures: 0 };
+
+  const r = classifyKit({ baseline, styled });
+  assert.equal(r.verdict, "PASS");
+  assert.equal(r.vanished.length, 0);
+  assert.equal(r.appeared.length, 0);
+  assert.equal(r.counts.vanished, 0);
+  assert.equal(r.counts.entriesBaseline, 3);
+  assert.equal(r.counts.entriesStyled, 3);
+});
+
+test("vanishedElements: so theo MULTISET, caption lặp lại là bình thường", () => {
+  const baseline = [E("span.cw", "a"), E("span.cw", "a"), E("span.cw", "b")];
+  const same = [E("span.cw", "b"), E("span.cw", "a"), E("span.cw", "a")]; // đổi thứ tự không tính là mất
+  assert.deepEqual(vanishedElements(baseline, same), { vanished: [], appeared: [] });
+  assert.deepEqual(identityCounts(baseline).get("span.cw|a"), 2);
+
+  // Bớt 1 lần xuất hiện của "a" ⇒ đúng 1 phần tử biến mất, không phải 2.
+  const fewer = [E("span.cw", "a"), E("span.cw", "b")];
+  const r = vanishedElements(baseline, fewer);
+  assert.equal(r.vanished.length, 1);
+  assert.equal(r.vanished[0].text, "a");
+  assert.equal(r.appeared.length, 0);
+});
+
+test("vanishedElements: chiều ngược lại là appeared (để chẩn đoán, không đổi verdict)", () => {
+  const r = vanishedElements([E("span.cw", "a")], [E("span.cw", "a"), E(".cta", "Mới")]);
+  assert.deepEqual(r.vanished, []);
+  assert.equal(r.appeared.length, 1);
+  assert.equal(r.appeared[0].selector, ".cta");
+});
+
+test("VANISHED: tắt bằng allowVanish thì quay lại PASS (cờ --allow-vanish)", () => {
+  const captions = Array.from({ length: 24 }, () => E("span.cw", "chanh mật ong"));
+  const baseline = { entries: [...captions, E(".cta", "Mua ngay", 5)], contrastFailures: 0 };
+  const styled = { entries: [...captions], contrastFailures: 0 };
+
+  const strict = classifyKit({ baseline, styled });
+  assert.equal(strict.verdict, "VANISHED");
+  const relaxed = classifyKit({ baseline, styled, allowVanish: true });
+  assert.equal(relaxed.verdict, "PASS");
+  assert.deepEqual(relaxed.vanished, []);
+});
+
+test("VANISHED: tụt mạnh >=20% vẫn ưu tiên UNMEASURED (giữ verdict cũ), không đổi thành VANISHED", () => {
+  const baseline = { entries: Array.from({ length: 36 }, () => E("span.cw", "x")), contrastFailures: 0 };
+  const styled = { entries: Array.from({ length: 8 }, () => E("span.cw", "y")), contrastFailures: 0 };
+  const r = classifyKit({ baseline, styled });
+  assert.equal(r.verdict, "UNMEASURED");
+});
+
+test("VANISHED: phần tử gốc ĐÃ dưới ngưỡng vẫn ra ALREADY-BROKEN (giữ ưu tiên cũ), bằng chứng vẫn được giữ", () => {
+  const baseline = { entries: [E("span.cw", "a"), E(".cta", "Mua ngay", 2.1)], contrastFailures: 1 };
+  const styled = { entries: [E("span.cw", "a")], contrastFailures: 0 };
+  const r = classifyKit({ baseline, styled });
+  assert.equal(r.verdict, "ALREADY-BROKEN");
+  assert.equal(r.preexisting.length, 1);
+  assert.equal(r.vanished.length, 1, "vẫn ghi lại phần tử biến mất");
+});
+
+test("VANISHED: STYLE-BROKEN vẫn thắng khi vừa mất phần tử vừa có vi phạm mới", () => {
+  const baseline = { entries: [E("span.cw", "a"), E(".cta", "Mua ngay")], contrastFailures: 0 };
+  const styled = { entries: [E("span.cw", "a", 1.4)], contrastFailures: 1 };
+  const r = classifyKit({ baseline, styled });
+  assert.equal(r.verdict, "STYLE-BROKEN");
+  assert.equal(r.vanished.length, 1, "vẫn giữ bằng chứng phần tử biến mất để báo cáo");
+});
+
+test("summarize: VANISHED đếm riêng, không tính là đạt, không gộp UNMEASURED", () => {
+  const entries = [
+    { kit: "a", styleId: "s", verdict: "PASS" },
+    { kit: "b", styleId: "s", verdict: "VANISHED" },
+    { kit: "c", styleId: "s", verdict: "UNMEASURED" },
+  ];
+  const full = summarize(entries, { extended: true });
+  assert.equal(full.pass, 1);
+  assert.equal(full.vanished, 1);
+  assert.equal(full.unmeasured, 1);
+  assert.equal(full.total, 3);
+  assert.equal(full.sample, 3);
+  // Hợp đồng cũ (không extended) giữ nguyên 5 khoá khi không có ca VANISHED...
+  assert.deepEqual(summarize([{ verdict: "PASS" }]), { pass: 1, styleBroken: 0, alreadyBroken: 0, noData: 0, unmeasured: 0, total: 1 });
+  // ...và chỉ thêm khoá `vanished` khi có ca thật (để không lặng lẽ giấu nợ đo).
+  assert.equal(summarize(entries).vanished, 1);
+});
+
+test("writeReports: ghi mục VANISHED riêng kèm selector + text, không đếm là PASS", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ksc-vanish-"));
+  const jsonPath = path.join(dir, "report.json");
+  const mdPath = path.join(dir, "report.md");
+  const entries = [
+    { kit: "kit-ok", styleId: "midnight-launch", verdict: "PASS", counts: { baseline: 0, styled: 0, vanished: 0 } },
+    {
+      kit: "demo-farm-market-v2-chanh-mat-ong",
+      styleId: "midnight-launch",
+      verdict: "VANISHED",
+      counts: { baseline: 0, styled: 0, entriesBaseline: 25, entriesStyled: 24, vanished: 1 },
+      vanished: [{ selector: ".cta", text: "Mua ngay", ratio: 2.1 }],
+    },
+  ];
+  const out = writeReports(entries, { jsonPath, mdPath, command: "test" });
+  assert.equal(out.summary.vanished, 1);
+  assert.equal(out.summary.pass, 1);
+  const payload = JSON.parse(fs.readFileSync(jsonPath, "utf8"));
+  assert.equal(payload.allowVanish, false);
+  const md = fs.readFileSync(mdPath, "utf8");
+  assert.match(md, /VANISHED/);
+  assert.match(md, /Phần tử đo được ở lần gốc nhưng BIẾN MẤT/);
+  assert.match(md, /\.cta/);
+  assert.match(md, /Mua ngay/);
+  assert.doesNotMatch(md, /kit-ok.*VANISHED/);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("VANISHED nằm trong ALL_VERDICTS nhưng KHÔNG trong CONTRAST_VERDICTS (giữ hợp đồng 5 nhãn cũ)", () => {
+  assert.equal(ALL_VERDICTS.includes("VANISHED"), true);
+  assert.equal(CONTRAST_VERDICTS.includes("VANISHED"), false);
+  assert.equal(VANISHED_VERDICT, "VANISHED");
 });

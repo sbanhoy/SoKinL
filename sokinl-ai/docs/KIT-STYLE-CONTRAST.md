@@ -1,6 +1,6 @@
 # KIT-STYLE-CONTRAST: tương phản chữ/nền sau khi áp Style
 
-- Sinh lúc: 2026-11-07T15:48:17.554Z · Style: tối `midnight-launch`, sáng `mono-changelog` · Lệnh: `node tools/kit-style-contrast.mjs --both-styles --jobs 6`
+- Sinh lúc: 2026-11-08T01:42:15.902Z · Style: tối `midnight-launch`, sáng `mono-changelog` · Lệnh: `node tools/kit-style-contrast.mjs --only kit-mascot-3d --both-styles --write`
 - Ngưỡng: chữ lớn **3**, chữ thường **4.5** (WCAG AA, chặt hơn mức độ sáng trung bình của cổng pixel)
 - Đo bằng `hyperframes validate --json` (audit WCAG của hyperframes, headless Chrome), không tự viết engine.
 
@@ -13,6 +13,7 @@
 | ALREADY-BROKEN | 0 | Gốc đã dưới ngưỡng — lỗi sẵn của kit, không tính là đạt |
 | NO-DATA | 0 | Không đo được phần tử tương phản nào — không tính là đạt |
 | UNMEASURED | 0 | Đo bị mù: số phần tử tụt sau Style — không tính là đạt |
+| VANISHED | 0 | Đo mù cấp phần tử: có phần tử ở lần gốc biến mất sau Style — không tính là đạt |
 | NO-TEXT | 10 | Không có phần tử CHỮ để đo (kit không dựng chữ bằng DOM/CSS) — tách khỏi mẫu số |
 | **Tổng** | **104** | mẫu số đạt/không đạt: **94** |
 
@@ -27,14 +28,14 @@ Nhóm này KHÔNG tính là đạt và cũng KHÔNG phải kit tương phản k�
 | Kit | Style | Phần tử chữ đo được |
 |---|---|---|
 | con-noi-i-very-like | midnight-launch | 0 |
-| explainer-ai-music-license-9x16 | midnight-launch | 0 |
-| gioi-thieu-toi-la-kien-truc | midnight-launch | 0 |
-| hay-giai-thich-du-an-doanh | midnight-launch | 0 |
-| moi-ve-5-mau-ao-he | midnight-launch | 0 |
 | con-noi-i-very-like | mono-changelog | 0 |
+| explainer-ai-music-license-9x16 | midnight-launch | 0 |
 | explainer-ai-music-license-9x16 | mono-changelog | 0 |
+| gioi-thieu-toi-la-kien-truc | midnight-launch | 0 |
 | gioi-thieu-toi-la-kien-truc | mono-changelog | 0 |
+| hay-giai-thich-du-an-doanh | midnight-launch | 0 |
 | hay-giai-thich-du-an-doanh | mono-changelog | 0 |
+| moi-ve-5-mau-ao-he | midnight-launch | 0 |
 | moi-ve-5-mau-ao-he | mono-changelog | 0 |
 
 ## 7. Hạn chế của phép đo
@@ -43,6 +44,7 @@ Nhóm này KHÔNG tính là đạt và cũng KHÔNG phải kit tương phản k�
 - Caption "chưa đọc tới" được thiết kế mờ có chủ ý. Nếu ratio nằm trong khoảng 3.0–4.5, cổng ghi cảnh báo riêng (`captionWarnings`) chứ không tính là hỏng: 3.0 là ngưỡng WCAG cho chữ lớn, và caption là chữ lớn.
 - Kit phủ toàn khung bằng ảnh/video hoặc renderer không dựng DOM chữ sẽ ra `NO-TEXT` (không có phần tử chữ) hoặc `NO-DATA` (validate lỗi). Không được đọc là "đã đạt".
 - Màu chữ khai bằng `color-mix()`/`color()`/`lab()`/`oklch()`/`hwb()` bị Chrome serialize thành dạng hyperframes bỏ qua ⇒ phần tử đó KHÔNG được đo. `--lint` liệt kê các khai báo này ở nhóm BLIND-TEXT để không im lặng bỏ qua.
+- Nhóm VANISHED so `selector` + `text`. Vì `validate` tự chọn mốc thời gian, một phần tử CHỈ xuất hiện ngoài các mốc đó có thể bị báo "biến mất" oan. Cờ `--allow-vanish` để tắt khi nghi báo động giả; mặc định BẬT vì bỏ lọt ca đo mù nguy hiểm hơn.
 
 ## 8. Lệnh tái lập
 
@@ -51,4 +53,5 @@ node tools/kit-style-contrast.mjs --only kit-woodcut-film --both-styles
 node tools/kit-style-contrast.mjs --both-styles --jobs 3
 node tools/kit-style-contrast.mjs --lint
 node tools/kit-style-contrast.mjs --both-styles --include-legacy   # tính cả nhóm NO-TEXT vào mẫu số
+node tools/kit-style-contrast.mjs --both-styles --allow-vanish    # tắt nhóm VANISHED (đo mù cấp phần tử)
 ```

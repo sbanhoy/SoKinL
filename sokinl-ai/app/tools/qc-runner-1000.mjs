@@ -119,46 +119,26 @@ function removeQcProjects({ dryRun = false } = {}) {
     }
   }
   // Xoá thư mục là chưa đủ: sổ ephemeral.json vẫn giữ id qc1000-* trỏ tới thư mục đã mất.
+  // Dùng chính hàm của sản phẩm để ghi sổ, KHÔNG tự JSON.stringify đè (đã gây một lần
+  // "Unexpected end of JSON input" khi tranh ghi với server).
   if (!dryRun && removed.length) {
-    try {
-      const stateFile = path.join(REPO_ROOT, "sokinl-ai", "data", "ephemeral.json");
-      if (fs.existsSync(stateFile)) {
-        const raw = JSON.parse(fs.readFileSync(stateFile, "utf8"));
-        const drop = new Set(removed);
-        let touched = false;
-        const cleanList = (list) =>
-          Array.isArray(list)
-            ? list.filter((entry) => {
-                const id = typeof entry === "string" ? entry : entry?.projectId || entry?.id;
-                if (id && drop.has(String(id))) {
-                  touched = true;
-                  return false;
-                }
-                return true;
-              })
-            : list;
-        const next = Array.isArray(raw)
-          ? cleanList(raw)
-          : Object.fromEntries(
-              Object.entries(raw).map(([k, v]) => {
-                if (drop.has(k)) {
-                  touched = true;
-                  return [k, undefined];
-                }
-                if (v && typeof v === "object" && !Array.isArray(v)) {
-                  return [k, { ...v, projects: cleanList(v.projects), items: cleanList(v.items) }];
-                }
-                return [k, cleanList(v)];
-              }).filter(([, v]) => v !== undefined),
-            );
-        if (touched) fs.writeFileSync(stateFile, JSON.stringify(next, null, 2) + "\n", "utf8");
-      }
-    } catch {
-      /* sổ hỏng thì bỏ qua, không chặn kết quả chấm */
-    }
+    vaultModulePromise
+      .then((mod) => {
+        if (typeof mod?.purgeProjectFromServerDisk !== "function") return;
+        for (const name of removed) {
+          try {
+            mod.purgeProjectFromServerDisk(name, REPO_ROOT);
+          } catch {
+            /* sổ đang bận ghi thì bỏ qua, không chặn kết quả chấm */
+          }
+        }
+      })
+      .catch(() => {});
   }
   return removed;
 }
+
+const vaultModulePromise = import(path.join(HERE, "ephemeral-vault.mjs")).catch(() => null);
 
 async function healthOk(baseUrl, timeoutMs = 5000) {
   try {

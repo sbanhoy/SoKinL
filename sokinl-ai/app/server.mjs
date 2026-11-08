@@ -1038,7 +1038,11 @@ route("POST", /^\/api\/quickstart$/, async (req, res) => {
         .filter(Boolean)
         .join("\n")
     : prompt;
-  const pickedKit = KITS[String(body.kit)] ? String(body.kit) : null;
+  // QC-1000 TC-0231: kit lạ phải bị từ chối, không được route ngầm rồi trả 200.
+  if (body.kit && !KITS[String(body.kit)]) {
+    throw Object.assign(new Error(`kit "${String(body.kit)}" không có`), { status: 400 });
+  }
+  const pickedKit = body.kit && KITS[String(body.kit)] ? String(body.kit).trim() : null;
   const route = pickedKit
     ? routeForKit(pickedKit, productLine, {
         hasFiles: files.length > 0 || driveLinks.length > 0,
@@ -2688,7 +2692,35 @@ route("GET", /^\/api\/vault\/snapshot\/([a-zA-Z0-9_-]+)$/, async (_req, res, [id
 });
 
 route("GET", /^\/api\/vault\/export\/([a-zA-Z0-9_-]+)\.zip$/, async (req, res, [id]) => {
-  const zipInfo = createPortableProjectZip(id, WORKSPACE);
+  // QC-1000 TC-0077: project không tồn tại phải 404, không rơi vào catch chung thành 500.
+  if (!existsSync(path.join(WORKSPACE, id))) {
+    return json(res, 404, {
+      ok: false,
+      projectId: id,
+      error: `Project ${id} không tồn tại.`,
+      hint: "Project đã bị dọn khỏi Mac mini — mở lại từ bản lưu trên máy bạn.",
+    });
+  }
+  let zipInfo;
+  try {
+    zipInfo = createPortableProjectZip(id, WORKSPACE);
+  } catch (err) {
+    return json(res, 404, { ok: false, projectId: id, error: err.message });
+  }
+  // QC-1000 TC-0084: gói zip tạm trong /tmp phải được dọn sau khi stream xong,
+  // nếu không mỗi lần export lại để lại một gói trên ổ Mac mini.
+  let cleaned = false;
+  const cleanupZip = () => {
+    if (cleaned) return;
+    cleaned = true;
+    try {
+      unlinkSync(zipInfo.zipPath);
+    } catch {
+      /* file đã bị dọn ở chỗ khác thì thôi */
+    }
+  };
+  res.on("finish", cleanupZip);
+  res.on("close", cleanupZip);
   streamFileWithRange(req, res, zipInfo.zipPath, zipInfo.filename);
 });
 

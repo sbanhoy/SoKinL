@@ -137,3 +137,6 @@ sokinl-ai/.studio/
 sokinl-ai/renders/
 sokinl-ai/snapshots/
 sokinl-ai/review/framejam-store/
+
+# Passcode studio — không bao giờ commit (QC-1000 TC-0891)
+.access-token

@@ -18,3 +18,6 @@ review/framejam-store/
 *.flac
 *.zip
 *.sokinl-project.json
+
+# Passcode studio — không bao giờ commit (QC-1000 TC-0891)
+sokinl-ai/.access-token

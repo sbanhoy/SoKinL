@@ -79,8 +79,8 @@ function checkProject(targetDir, strict = false) {
     });
     try {
       const gJson = JSON.parse(gRun.stdout || "{}");
-      gsapErrors = Number(gJson.summary?.error ?? gJson.errors ?? 0);
-      gsapWarns = Number(gJson.summary?.warn ?? gJson.warnings ?? 0);
+      gsapErrors = Number(gJson.summary?.errors ?? gJson.summary?.error ?? gJson.errors ?? 0);
+      gsapWarns = Number(gJson.summary?.warnings ?? gJson.summary?.warn ?? gJson.warnings ?? 0);
     } catch {
       gsapErrors = gRun.status !== 0 ? 1 : 0;
     }

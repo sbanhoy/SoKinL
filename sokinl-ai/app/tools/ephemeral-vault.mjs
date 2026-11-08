@@ -106,9 +106,20 @@ export function touchEphemeralProject(projectId, ttlMs = DEFAULT_EPHEMERAL_TTL_M
 export function purgeProjectFromServerDisk(projectId, workspaceDir) {
   const safeId = String(projectId || "").replace(/[^a-zA-Z0-9_-]/g, "");
   if (!safeId) return { ok: false, error: "Invalid projectId" };
+  // QC-1000 TC-0023: thiếu workspaceDir phải trả lỗi có kiểm soát, không ném TypeError ra ngoài.
+  if (typeof workspaceDir !== "string" || !workspaceDir.trim()) {
+    return { ok: false, error: "Thiếu workspaceDir" };
+  }
   const targetDir = path.join(workspaceDir, safeId);
   ephemeralRegistry.delete(safeId);
   persistRegistryToDisk();
+  // Dọn luôn gói zip xuất khẩu còn sót trong /tmp của chính project (QC-1000 TC-0090).
+  try {
+    const leftoverZip = portableZipPath(safeId);
+    if (fs.existsSync(leftoverZip)) fs.unlinkSync(leftoverZip);
+  } catch {
+    /* không dọn được thì thôi, không chặn việc xoá project */
+  }
   try {
     if (fs.existsSync(targetDir)) {
       fs.rmSync(targetDir, { recursive: true, force: true });
@@ -231,6 +242,11 @@ export function buildClientVaultSnapshot(projectId, workspaceDir) {
  * Tạo gói nén `.sokinl.zip` hoàn chỉnh (chứa cả video, poster, phụ đề, kịch bản & dữ liệu FrameJam)
  * để người dùng tải 1 file duy nhất về máy tính / điện thoại / Google Drive / iCloud cá nhân.
  */
+// Một nguồn duy nhất cho đường dẫn gói zip xuất khẩu /tmp (QC-1000 TC-0078).
+export function portableZipPath(safeId) {
+  return path.join("/tmp", `${safeId}.sokinl-project.zip`);
+}
+
 export function createPortableProjectZip(projectId, workspaceDir) {
   const safeId = String(projectId || "").replace(/[^a-zA-Z0-9_-]/g, "");
   const projectDir = path.join(workspaceDir, safeId);
@@ -243,7 +259,7 @@ export function createPortableProjectZip(projectId, workspaceDir) {
   const manifestPath = path.join(projectDir, "sokinl-project-manifest.json");
   fs.writeFileSync(manifestPath, JSON.stringify(snapshot, null, 2), "utf8");
 
-  const zipOutPath = path.join("/tmp", `${safeId}.sokinl-project.zip`);
+  const zipOutPath = portableZipPath(safeId);
   try {
     if (fs.existsSync(zipOutPath)) fs.unlinkSync(zipOutPath);
   } catch {}

@@ -257,6 +257,13 @@ export async function run({ argv = [], cwd = process.cwd() } = {}) {
     }
   }
 
+  // Dọn rác qc1000-* TRƯỚC khi chấm: rác của lần chạy trước sẽ làm tiêu chí
+  // "gốc workspace sạch qc1000-" của nhóm A đỏ oan (bẫy thật 2026-11-08).
+  const preflightRemoved = removeQcProjects();
+  if (preflightRemoved.length && !opts.quiet) {
+    console.log(`Dọn rác qc1000-* trước khi chấm: ${preflightRemoved.length} thư mục`);
+  }
+
   const startedAt = new Date().toISOString();
   const emptyCtx = { ...ctx, workspace: ctx.workspace };
 

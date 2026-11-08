@@ -1382,11 +1382,11 @@ function viewTypeWorkspace(t) {
 
   const sellDisclosureHtml = isSellKit ? `
       <details class="ap-disclosure">
-        <summary><span class="ap-label">Thông tin bán hàng &amp; giao diện</span><span class="ap-hint">tên món · giá · kênh nhận đơn (không bắt buộc)</span><span class="ap-chev" aria-hidden="true"></span></summary>
+        <summary><span class="ap-label">Thông tin bán hàng &amp; giao diện</span><span class="ap-hint">tên món · giá · kênh nhận đơn (bắt buộc)</span><span class="ap-chev" aria-hidden="true"></span></summary>
         <div class="ap-disc-body">
           <div class="gd-intake" id="wsIntake">
-            <p class="ap-intake-note">Bạn có thể bỏ trống nếu đã ghi trong câu mô tả. Điền giá và kênh nhận đơn ở đây sẽ tạo cảnh báo giá rõ ràng ở cuối video.</p>
-            <input id="wsName" placeholder="Tên sản phẩm / dịch vụ — VD: Mật ong rừng Tây Bắc" autocomplete="off" aria-label="Tên sản phẩm" />
+            <p class="ap-intake-note">Bắt buộc điền tên sản phẩm và mức giá cho kit bán hàng. Điền giá và kênh nhận đơn ở đây sẽ tạo cảnh báo giá rõ ràng ở cuối video.</p>
+            <input id="wsName" placeholder="Tên sản phẩm / dịch vụ — VD: Mật ong rừng Tây Bắc" autocomplete="off" aria-label="Tên sản phẩm" required aria-required="true" />
             <input id="wsPrice" placeholder="Mức giá — VD: 250.000" inputmode="decimal" autocomplete="off" aria-label="Giá bán" />
             <input id="wsUnit" placeholder="Đơn vị tính — VD: hũ 500ml" autocomplete="off" aria-label="Đơn vị" />
             <input id="wsChannel" placeholder="Kênh đặt hàng — VD: Nhắn Zalo 090..." autocomplete="off" aria-label="Kênh nhận đơn" />

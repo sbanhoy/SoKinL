@@ -1084,8 +1084,12 @@ textarea { resize: vertical; line-height: 1.55; }
   .stage-wrapper { height: 400px; }
 }
 @media (max-width: 600px) {
-  .stage-wrapper { height: 320px; }
-  .preset-chips { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
+  .stage-wrapper { height: 320px; max-width: 100%; }
+  /* QC-1000 TC-0896: hàng chip nowrap đẩy min-content của cột grid vượt 360px gây tràn
+     ngang 139px. Cho cột co lại được (min-width:0) thay vì che bằng overflow:hidden. */
+  .showcase-layout { grid-template-columns: minmax(0, 1fr); }
+  .showcase-viewport-col { min-width: 0; max-width: 100%; }
+  .preset-chips { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; min-width: 0; max-width: 100%; -webkit-overflow-scrolling: touch; }
   .stage-toolbar { flex-direction: column; align-items: stretch; gap: 10px; }
   .color-palette { justify-content: flex-end; }
 }

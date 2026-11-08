@@ -1,22 +1,22 @@
 {
   "p0ApprovedNa": [],
   "lastRun": {
-    "at": "2026-11-08T11:52:48.307Z",
+    "at": "2026-11-08T15:42:48.498Z",
     "slow": false,
-    "commit": "40d4ab5",
-    "score": 936,
-    "pass": 936,
-    "fail": 64,
+    "commit": "183a1d7",
+    "score": 942,
+    "pass": 942,
+    "fail": 58,
     "na": 0,
     "naApproved": 0,
-    "p0Fail": 31,
+    "p0Fail": 28,
     "verdict": "KHÔNG ĐẠT",
     "groups": [
       {
         "group": "A",
         "total": 90,
-        "pass": 85,
-        "fail": 5,
+        "pass": 90,
+        "fail": 0,
         "na": 0
       },
       {
@@ -29,8 +29,8 @@
       {
         "group": "C",
         "total": 70,
-        "pass": 66,
-        "fail": 4,
+        "pass": 69,
+        "fail": 1,
         "na": 0
       },
       {
@@ -57,54 +57,19 @@
       {
         "group": "G",
         "total": 80,
-        "pass": 77,
-        "fail": 3,
+        "pass": 73,
+        "fail": 7,
         "na": 0
       },
       {
         "group": "H",
         "total": 70,
-        "pass": 66,
-        "fail": 4,
+        "pass": 68,
+        "fail": 2,
         "na": 0
       }
     ],
     "failIds": [
-      {
-        "id": "TC-0023",
-        "prio": "P2",
-        "title": "purge thiếu workspaceDir trả ok false có kiểm soát thay vì ném TypeError ra ngoài",
-        "ref": "sokinl-ai/app/tools/ephemeral-vault.mjs",
-        "evidence": "purge ném TypeError: The \"path\" argument must be of type string. Received undefined khi thiếu workspaceDir, cần trả ok false"
-      },
-      {
-        "id": "TC-0077",
-        "prio": "P2",
-        "title": "GET /api/vault/export của project không tồn tại trả 404 thay vì 500 kèm stack",
-        "ref": "sokinl-ai/app/server.mjs",
-        "evidence": "GET http://127.0.0.1:4317/api/vault/export/qc1000-khong-ton-tai.zip -> 500: status 500 != 404"
-      },
-      {
-        "id": "TC-0083",
-        "prio": "P1",
-        "title": "thư mục /tmp của máy chủ không còn gói zip qc1000 sót lại quá 10 phút từ lần xuất vault trước",
-        "ref": "sokinl-ai/app/tools/ephemeral-vault.mjs",
-        "evidence": "/tmp còn 2 gói zip qc1000 bị bỏ quên: qc1000-b-import-fixture.sokinl-project.zip, qc1000-kiem-tra-mcp-tool-call-5tpc.sokinl-project.zip"
-      },
-      {
-        "id": "TC-0084",
-        "prio": "P2",
-        "title": "route GET /api/vault/export gửi đúng gói zip và không để lại gói tạm trong /tmp sau khi response xong",
-        "ref": "sokinl-ai/app/tools/ephemeral-vault.mjs",
-        "evidence": "route export gửi xong vẫn còn qc1000-export-route.sokinl-project.zip (4 KB) trên /tmp của Mac mini"
-      },
-      {
-        "id": "TC-0090",
-        "prio": "P2",
-        "title": "purge project qc1000 tự dọn luôn gói zip /tmp của chính project đó",
-        "ref": "sokinl-ai/app/tools/ephemeral-vault.mjs",
-        "evidence": "purge xoá project nhưng còn gói qc1000-purge-zip-tmp.sokinl-project.zip (4 KB) trong /tmp"
-      },
       {
         "id": "TC-0102",
         "prio": "P2",
@@ -162,32 +127,11 @@
         "evidence": "node: exit 1 != 0; stdoutMatch không khớp \"PASS\""
       },
       {
-        "id": "TC-0231",
-        "prio": "P0",
-        "title": "server.mjs: phải từ chối body.kit không có trong KITS",
-        "ref": "sokinl-ai/app/server.mjs",
-        "evidence": "sokinl-ai/app/server.mjs: không khớp \"if \\\\(body\\\\.kit && !KITS\\\\[String\\\\(body\\\\.kit\\\\)\\\\]\\\\)\" (0 lượt, cần 1)"
-      },
-      {
-        "id": "TC-0232",
+        "id": "TC-0249",
         "prio": "P1",
-        "title": "server.mjs: bỏ route ngầm khi kit lạ thay vì trả 200",
-        "ref": "sokinl-ai/app/server.mjs",
-        "evidence": "sokinl-ai/app/server.mjs: không khớp \"const pickedKit = KITS\\\\[String\\\\(body\\\\.kit\\\\)\\\\] \\\\? String\\\\(body\\\\.kit\\\\) : null;\" (1 lượt, cần 0)"
-      },
-      {
-        "id": "TC-0234",
-        "prio": "P0",
-        "title": "studio-3d-live.js: bỏ nhãn không bắt buộc của khối bán hàng",
-        "ref": "sokinl-ai/web/studio-3d-live.js",
-        "evidence": "sokinl-ai/web/studio-3d-live.js: không khớp \"không bắt buộc\\\\)</span>\" (1 lượt, cần 0)"
-      },
-      {
-        "id": "TC-0235",
-        "prio": "P1",
-        "title": "studio-3d-live.js: #wsName phải required cho kit bán hàng",
-        "ref": "sokinl-ai/web/studio-3d-live.js",
-        "evidence": "sokinl-ai/web/studio-3d-live.js: không khớp \"<input id=\\\"wsName\\\"[^>]*\\\\brequired\\\\b\" (0 lượt, cần 1)"
+        "title": "test-quickstart-rollback.mjs: intake lỗi không để project mồ côi",
+        "ref": "sokinl-ai/app/tools/test-quickstart-rollback.mjs",
+        "evidence": "sokinl-ai/app/tools/test-quickstart-rollback.mjs: exit 1, cần 0"
       },
       {
         "id": "TC-0268",
@@ -474,7 +418,7 @@
         "prio": "P0",
         "title": "báo cáo contrast không còn kit STYLE-BROKEN",
         "ref": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json",
-        "evidence": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.styleBroken = 12 != 0"
+        "evidence": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.styleBroken = 29 != 0"
       },
       {
         "id": "TC-0854",
@@ -484,11 +428,39 @@
         "evidence": "sokinl-ai/docs/KIT-STYLE-PIXELS.json: kits: verdict=\"\"NO-EFFECT\"\" có 3, cần 0"
       },
       {
-        "id": "TC-0896",
+        "id": "TC-0867",
         "prio": "P1",
-        "title": "trang index không tràn ngang ở bề rộng 360",
-        "ref": "sokinl-ai/web/index.html",
-        "evidence": "index.html 360x800: tràn ngang 139px (scrollWidth 499 > clientWidth 360) tại div.showcase-viewport-col, div.preset-chips, div.stage-wrapper"
+        "title": "báo cáo contrast ghi nhận 79 kit PASS",
+        "ref": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json",
+        "evidence": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.pass = 45 != 79"
+      },
+      {
+        "id": "TC-0868",
+        "prio": "P1",
+        "title": "báo cáo contrast ghi nhận 12 kit STYLE-BROKEN",
+        "ref": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json",
+        "evidence": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.styleBroken = 29 != 12"
+      },
+      {
+        "id": "TC-0869",
+        "prio": "P1",
+        "title": "báo cáo contrast ghi nhận 3 kit vốn đã hỏng trước khi áp style",
+        "ref": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json",
+        "evidence": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.alreadyBroken = 16 != 3"
+      },
+      {
+        "id": "TC-0870",
+        "prio": "P1",
+        "title": "báo cáo contrast ghi nhận 39 vi phạm tương phản chữ",
+        "ref": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json",
+        "evidence": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.textViolations = 348 != 39"
+      },
+      {
+        "id": "TC-0875",
+        "prio": "P1",
+        "title": "báo cáo contrast không có kit biến mất hay surface kẹt",
+        "ref": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json",
+        "evidence": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.unmeasured: 6 != 0"
       },
       {
         "id": "TC-0936",
@@ -496,20 +468,6 @@
         "title": "/health không lộ đường dẫn tuyệt đối của máy chủ",
         "ref": "sokinl-ai/app/server.mjs",
         "evidence": "/opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0"
-      },
-      {
-        "id": "TC-0949",
-        "prio": "P0",
-        "title": "File .access-token không bị git theo dõi",
-        "ref": "sokinl-ai/.access-token",
-        "evidence": "/opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0"
-      },
-      {
-        "id": "TC-0951",
-        "prio": "P1",
-        "title": ".gitignore chặn file passcode .access-token",
-        "ref": ".gitignore",
-        "evidence": ".gitignore: không khớp \"access-token\" (0 lượt, cần \">=1\")"
       },
       {
         "id": "TC-0961",
@@ -543,6 +501,12 @@
       "at": "2026-11-08T11:52:48.307Z",
       "score": 936,
       "p0Fail": 31,
+      "verdict": "KHÔNG ĐẠT"
+    },
+    {
+      "at": "2026-11-08T15:42:48.498Z",
+      "score": 942,
+      "p0Fail": 28,
       "verdict": "KHÔNG ĐẠT"
     }
   ]

@@ -691,34 +691,29 @@ Khối này do máy sinh từ `sokinl-ai/data/qc-signoff.json`. Sửa tay sẽ b
 
 | Hạng mục | Giá trị |
 |---|---|
-| Thời điểm chạy | 2026-11-08T11:52:48.307Z |
+| Thời điểm chạy | 2026-11-08T15:42:48.498Z |
 | Chế độ | mặc định (dùng cache có dấu thời điểm) |
-| Git HEAD | `40d4ab5` |
-| Điểm | **936 / 1000** |
-| PASS / FAIL / N/A | 936 / 64 / 0 |
+| Git HEAD | `183a1d7` |
+| Điểm | **942 / 1000** |
+| PASS / FAIL / N/A | 942 / 58 / 0 |
 | N/A đã duyệt | không có |
-| P0 fail | 31 |
+| P0 fail | 28 |
 | Ngưỡng | ≥ 985 điểm và 0 P0 fail |
 | **KẾT LUẬN** | **KHÔNG ĐẠT** |
 
 | Nhóm | PASS | FAIL | N/A |
 |---|---|---|---|
-| A | 85 | 5 | 0 |
+| A | 90 | 0 | 0 |
 | B | 82 | 8 | 0 |
-| C | 66 | 4 | 0 |
+| C | 69 | 1 | 0 |
 | D | 98 | 2 | 0 |
 | E | 373 | 37 | 0 |
 | F | 89 | 1 | 0 |
-| G | 77 | 3 | 0 |
-| H | 66 | 4 | 0 |
+| G | 73 | 7 | 0 |
+| H | 68 | 2 | 0 |
 
-### Tiêu chí FAIL (64)
+### Tiêu chí FAIL (58)
 
-- `TC-0023` (P2) purge thiếu workspaceDir trả ok false có kiểm soát thay vì ném TypeError ra ngoài — bằng chứng: purge ném TypeError: The "path" argument must be of type string. Received undefined khi thiếu workspaceDir, cần trả ok false
-- `TC-0077` (P2) GET /api/vault/export của project không tồn tại trả 404 thay vì 500 kèm stack — bằng chứng: GET http://127.0.0.1:4317/api/vault/export/qc1000-khong-ton-tai.zip -> 500: status 500 != 404
-- `TC-0083` (P1) thư mục /tmp của máy chủ không còn gói zip qc1000 sót lại quá 10 phút từ lần xuất vault trước — bằng chứng: /tmp còn 2 gói zip qc1000 bị bỏ quên: qc1000-b-import-fixture.sokinl-project.zip, qc1000-kiem-tra-mcp-tool-call-5tpc.sokinl-project.zip
-- `TC-0084` (P2) route GET /api/vault/export gửi đúng gói zip và không để lại gói tạm trong /tmp sau khi response xong — bằng chứng: route export gửi xong vẫn còn qc1000-export-route.sokinl-project.zip (4 KB) trên /tmp của Mac mini
-- `TC-0090` (P2) purge project qc1000 tự dọn luôn gói zip /tmp của chính project đó — bằng chứng: purge xoá project nhưng còn gói qc1000-purge-zip-tmp.sokinl-project.zip (4 KB) trong /tmp
 - `TC-0102` (P2) GET /api/mcp không rò rỉ đường dẫn tuyệt đối của máy chủ — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
 - `TC-0137` (P1) studio_create_project đóng gói project qc1000 và trả reviewId — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
 - `TC-0171` (P2) Request thiếu method trả đúng mã -32600 theo chuẩn JSON-RPC — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
@@ -727,10 +722,7 @@ Khối này do máy sinh từ `sokinl-ai/data/qc-signoff.json`. Sửa tay sẽ b
 - `TC-0177` (P1) studio_import_user_vault không trả đường dẫn thư mục máy chủ — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
 - `TC-0178` (P1) Lỗi open_framejam không kèm đường dẫn tuyệt đối của project — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
 - `TC-0179` (P1) Catalog FrameJam không rò rỉ thư mục catalog tuyệt đối — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0231` (P0) server.mjs: phải từ chối body.kit không có trong KITS — bằng chứng: sokinl-ai/app/server.mjs: không khớp "if \\(body\\.kit && !KITS\\[String\\(body\\.kit\\)\\]\\)" (0 lượt, cần 1)
-- `TC-0232` (P1) server.mjs: bỏ route ngầm khi kit lạ thay vì trả 200 — bằng chứng: sokinl-ai/app/server.mjs: không khớp "const pickedKit = KITS\\[String\\(body\\.kit\\)\\] \\? String\\(body\\.kit\\) : null;" (1 lượt, cần 0)
-- `TC-0234` (P0) studio-3d-live.js: bỏ nhãn không bắt buộc của khối bán hàng — bằng chứng: sokinl-ai/web/studio-3d-live.js: không khớp "không bắt buộc\\)</span>" (1 lượt, cần 0)
-- `TC-0235` (P1) studio-3d-live.js: #wsName phải required cho kit bán hàng — bằng chứng: sokinl-ai/web/studio-3d-live.js: không khớp "<input id=\"wsName\"[^>]*\\brequired\\b" (0 lượt, cần 1)
+- `TC-0249` (P1) test-quickstart-rollback.mjs: intake lỗi không để project mồ côi — bằng chứng: sokinl-ai/app/tools/test-quickstart-rollback.mjs: exit 1, cần 0
 - `TC-0268` (P2) Transcript nhận word timings JSON theo hợp đồng skill v7 — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "OK"
 - `TC-0308` (P2) Mọi project thật đã render MP4 đều có lịch sử version — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "OK"
 - `TC-0385` (P0) Kit option-compare: G3 có video mẫu mp4 và qc.json cùng nhánh — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
@@ -771,12 +763,14 @@ Khối này do máy sinh từ `sokinl-ai/data/qc-signoff.json`. Sửa tay sẽ b
 - `TC-0745` (P0) Kit news-reel: G3 có video mẫu mp4 và qc.json cùng nhánh — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
 - `TC-0755` (P0) Kit documentary: G3 có video mẫu mp4 và qc.json cùng nhánh — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
 - `TC-0836` (P1) Số lỗi GSAP trong báo cáo power-gate khớp gsap-gate đo thật — bằng chứng: node: exit 1 != 0
-- `TC-0853` (P0) báo cáo contrast không còn kit STYLE-BROKEN — bằng chứng: sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.styleBroken = 12 != 0
+- `TC-0853` (P0) báo cáo contrast không còn kit STYLE-BROKEN — bằng chứng: sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.styleBroken = 29 != 0
 - `TC-0854` (P0) báo cáo pixel không còn kit NO-EFFECT — bằng chứng: sokinl-ai/docs/KIT-STYLE-PIXELS.json: kits: verdict=""NO-EFFECT"" có 3, cần 0
-- `TC-0896` (P1) trang index không tràn ngang ở bề rộng 360 — bằng chứng: index.html 360x800: tràn ngang 139px (scrollWidth 499 > clientWidth 360) tại div.showcase-viewport-col, div.preset-chips, div.stage-wrapper
+- `TC-0867` (P1) báo cáo contrast ghi nhận 79 kit PASS — bằng chứng: sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.pass = 45 != 79
+- `TC-0868` (P1) báo cáo contrast ghi nhận 12 kit STYLE-BROKEN — bằng chứng: sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.styleBroken = 29 != 12
+- `TC-0869` (P1) báo cáo contrast ghi nhận 3 kit vốn đã hỏng trước khi áp style — bằng chứng: sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.alreadyBroken = 16 != 3
+- `TC-0870` (P1) báo cáo contrast ghi nhận 39 vi phạm tương phản chữ — bằng chứng: sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.textViolations = 348 != 39
+- `TC-0875` (P1) báo cáo contrast không có kit biến mất hay surface kẹt — bằng chứng: sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.unmeasured: 6 != 0
 - `TC-0936` (P2) /health không lộ đường dẫn tuyệt đối của máy chủ — bằng chứng: /opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0
-- `TC-0949` (P0) File .access-token không bị git theo dõi — bằng chứng: /opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0
-- `TC-0951` (P1) .gitignore chặn file passcode .access-token — bằng chứng: .gitignore: không khớp "access-token" (0 lượt, cần ">=1")
 - `TC-0961` (P1) access.mjs so sánh passcode bằng timingSafeEqual — bằng chứng: sokinl-ai/app/access.mjs: không khớp "timingSafeEqual" (0 lượt, cần ">=1")
 
 <!-- QC:SIGN-OFF:END -->

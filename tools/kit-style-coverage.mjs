@@ -24,6 +24,11 @@ import { KIT_LIST, skillDir, WORKSPACE_ROOT } from "../sokinl-ai/app/kits.mjs";
 import { buildKitFixture, injectKitStylePalette } from "../sokinl-ai/app/tools/kit-style-inject.mjs";
 
 const STYLE_ID = process.env.KIT_STYLE_ID || "midnight-launch";
+/** Kit có theme.json bàn giao nhưng render bằng engine riêng: engine nào phải đọc palette Style. */
+const ENGINE_PALETTE_FILE = {
+  property: "tools/map-video/build.mjs",
+  review: "tools/house-review/build.mjs",
+};
 const TEXT_EXT = new Set([".css", ".html", ".htm", ".json"]);
 const SKIP_DIRS = new Set(["node_modules", ".git", "out", "renders", "snapshots", "history", "review", "_archive"]);
 
@@ -107,7 +112,16 @@ function measure(kit) {
     if ((res.applied || []).includes("renderer")) sources.push("renderer");
 
     const handoff = (res.notes || []).some((n) => n.includes("handoff"));
-    if (handoff) sources.push("handoff-chưa-nối-renderer");
+    // Kit có theme.json bàn giao nhưng engine render riêng (property, review): kiểm THẬT engine
+    // đã đọc palette Style chưa, thay vì báo "chưa nối" mãi. Nối xong 08/11/2026 (task-8):
+    // tools/map-video và tools/house-review import style-palette.mjs -> source "renderer".
+    if (handoff) {
+      const engineWired = ENGINE_PALETTE_FILE[kit.id]
+        ? fs.existsSync(path.join(WORKSPACE_ROOT, ENGINE_PALETTE_FILE[kit.id])) &&
+          fs.readFileSync(path.join(WORKSPACE_ROOT, ENGINE_PALETTE_FILE[kit.id]), "utf8").includes("style-palette")
+        : false;
+      sources.push(engineWired ? "renderer(engine đọc palette)" : "handoff-chưa-nối-renderer");
+    }
 
     if (!sources.filter((s) => !s.startsWith("handoff")).length) {
       return {

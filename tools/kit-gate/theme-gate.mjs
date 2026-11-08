@@ -99,9 +99,18 @@ function kitEvidence(id) {
     if (r) roots.add(r);
   }
   const inside = evidenceFiles.filter((f) => [...roots].some((r) => f.startsWith(r + path.sep)));
-  const qc = inside.find((p) => p.endsWith("qc.json"));
+  const mp4 = inside.find((p) => p.endsWith(".mp4"));
+  // qc.json phải nằm TRONG CÙNG nhánh bằng chứng với mp4, không được lấy qc.json của thư mục khác.
+  // Ca thật 08/11: out/g3-samples/food-recipe/master.mp4 ghép với out/food-recipe/qc.json (bản cũ
+  // verdict pass) => cổng báo PASS trong khi render mới tạch noFrozenFrames. Cổng không được có
+  // đường ghép chéo như vậy.
+  const mp4Root = mp4 ? [...roots].find((r) => mp4.startsWith(r + path.sep)) : null;
+  const qcScope = mp4Root
+    ? inside.filter((f) => f.startsWith(mp4Root + path.sep))
+    : inside;
+  const qc = qcScope.find((p) => p.endsWith("qc.json"));
   return {
-    mp4: inside.find((p) => p.endsWith(".mp4")),
+    mp4,
     qc,
     verdict: qc ? qcVerdict(qc) : null,
     roots: [...roots],

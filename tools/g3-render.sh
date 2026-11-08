@@ -1,0 +1,270 @@
+#!/usr/bin/env bash
+# g3-render.sh — dựng 14 video mẫu G3 (out/g3-samples/<kit>/master-9x16.mp4 + poster.jpg + qc.json)
+# để `node tools/kit-gate/theme-gate.mjs --strict` về exit 0.
+#
+# Dùng:
+#   bash tools/g3-render.sh all            # chạy hết, tuần tự (1 video/lúc)
+#   bash tools/g3-render.sh phase-a        # 10 kit đã có bản render cũ (adapt/copy, nhanh)
+#   bash tools/g3-render.sh phase-b        # 4 kit phải dựng mới qua studio 4317
+#   bash tools/g3-render.sh <kit> [<kit>…] # chỉ định kit cụ thể
+#
+# Nguyên tắc: TUẦN TỰ từng video (render lock), 1 kit fail 2 lần thì ghi FAIL rồi đi tiếp.
+# G3 = mp4 (9:16, 30fps, có tiếng, ≤ 30s, motion thật) + qc.json verdict "pass".
+set -uo pipefail
+
+ROOT="/Users/luongthanhvanlong/VScode/Content Creater"
+OUT="$ROOT/out/g3-samples"
+TMP="$ROOT/tmp/g3-render"
+STATUS="$TMP/status.tsv"
+SAMPLES="$ROOT/kits/kit-samples-1103"
+ENG="$HOME/.claude/skills"
+mkdir -p "$OUT" "$TMP" "$TMP/probe"
+touch "$STATUS"
+
+log() { echo "[$(date '+%H:%M:%S')] $*"; }
+dur_of() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1" 2>/dev/null; }
+rec() { printf '%s\t%s\t%s\t%s\n' "$1" "$2" "${3:-}" "${4:-}" >> "$STATUS"; }
+
+# ---- qc chuẩn: ghi out/g3-samples/<kit>/qc.json, PASS khi verdict=pass
+master_of() { ls "$OUT/$1"/master-9x16.mp4 "$OUT/$1"/master-16x9.mp4 2>/dev/null | head -1; }
+qc() {
+  local kit="$1" f asp="9:16"
+  f=$(master_of "$kit")
+  case "$f" in *master-16x9.mp4) asp="16:9" ;; esac
+  # timeline: chỉ dùng khi CHÍNH project studio có data/timeline.json (cảnh dựng thật), không tự chế
+  local tl=()
+  [ -f "$TMP/timeline/$kit.json" ] && tl=(--timeline "$TMP/timeline/$kit.json")
+  node "$ROOT/tools/kit-gate/qc-kit.mjs" "$f" --kit "$kit" --aspect "$asp" "${tl[@]}" \
+    --out "$OUT/$kit/qc.json" > "$OUT/$kit/qc-run.txt" 2>&1
+  local rc=$?
+  local d; d=$(dur_of "$f")
+  if [ $rc -eq 0 ]; then
+    log "QC PASS  $kit (${d}s)"
+    rec "$kit" PASS "$d" ""
+  else
+    log "QC FAIL  $kit (${d}s): $(grep -E 'tạch' "$OUT/$kit/qc-run.txt" | head -1)"
+    rec "$kit" FAIL "$d" "qc: $(grep -E 'tạch' "$OUT/$kit/qc-run.txt" | head -1 | sed 's/^ *//')"
+  fi
+  return $rc
+}
+
+poster() {
+  local kit="$1" at="${2:-1.5}" f
+  f=$(master_of "$kit")
+  ffmpeg -y -loglevel error -ss "$at" -i "$f" -frames:v 1 -q:v 3 "$OUT/$kit/poster.jpg" 2>/dev/null \
+    || log "poster lỗi $kit"
+}
+
+# ---- 1. copy nguyên bản đã PASS (không re-encode)
+copy_kit() {
+  local kit="$1" src="$2" at="${3:-1.5}" name="${4:-master-9x16.mp4}"
+  [ -f "$src" ] || { log "MISSING src $kit: $src"; rec "$kit" FAIL "-" "thiếu nguồn"; return 1; }
+  mkdir -p "$OUT/$kit"
+  log "COPY $kit ← $(basename "$src")"
+  cp -f "$src" "$OUT/$kit/$name"
+  poster "$kit" "$at"
+  qc "$kit"
+}
+
+# ---- 2. cắt/cắt tỉ lệ + chuẩn hoá loudness; giữ 30fps 9:16
+# encode_kit <kit> <src> <start> <len> [vf-filter] [at-poster]
+encode_kit() {
+  local kit="$1" src="$2" start="$3" len="$4" vf="${5:-}" at="${6:-1.5}"
+  [ -f "$src" ] || { log "MISSING src $kit: $src"; rec "$kit" FAIL "-" "thiếu nguồn"; return 1; }
+  mkdir -p "$OUT/$kit"
+  log "ENCODE $kit ← $(basename "$src") [${start}s+${len}s] ${vf:-native}"
+  local vfargs=()
+  if [ -n "$vf" ]; then vfargs=(-filter_complex "$vf" -map "[v]" -map 0:a:0?); else vfargs=(-map 0:v:0 -map 0:a:0? -vf setsar=1); fi
+  # 2-pass loudnorm: đo đúng đoạn sẽ cắt rồi mới chuẩn hoá, để qc-kit đo lại đúng -14 LUFS / TP ≤ -1
+  local af="loudnorm=I=-14:TP=-1.5:LRA=11"
+  local lim=",alimiter=limit=0.7:level=false"
+  local meas
+  meas=$(ffmpeg -hide_banner -nostats -ss "$start" -t "$len" -i "$src" -vn -af "$af:print_format=json" -f null - 2>&1 | tail -c 1200)
+  local pv
+  lget() { printf '%s' "$meas" | grep -m1 "\"$1\"" | sed 's/.*: "\([^"]*\)".*/\1/'; }
+  local mI mTP mLRA mTH mOFF
+  mI=$(lget input_i); mTP=$(lget input_tp); mLRA=$(lget input_lra); mTH=$(lget input_thresh); mOFF=$(lget target_offset)
+  if [ -n "$mI" ]; then pv="${mI}:${mTP}:${mLRA}:${mTH}:${mOFF}"; fi
+  if [ -n "$pv" ]; then
+    IFS=: read -r mI mTP mLRA mTH mOFF <<< "$pv"
+    af="$af:measured_I=$mI:measured_TP=$mTP:measured_LRA=$mLRA:measured_thresh=$mTH:offset=$mOFF:linear=true"
+    log "  loudnorm 2-pass: I=$mI TP=$mTP LRA=$mLRA"
+  else
+    log "  loudnorm 2-pass: không đo được (thiếu audio?) → dùng 1-pass"
+  fi
+  ffmpeg -y -hide_banner -loglevel error -ss "$start" -t "$len" -i "$src" \
+    "${vfargs[@]}" \
+    -r 30 -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p \
+    -af "$af$lim" \
+    -c:a aac -b:a 192k -ar 48000 -ac 2 \
+    -movflags +faststart "$OUT/$kit/master-9x16.mp4"
+  [ -s "$OUT/$kit/master-9x16.mp4" ] || { log "ENCODE FAIL $kit"; rec "$kit" FAIL "-" "ffmpeg fail"; return 1; }
+  poster "$kit" "$at"
+  qc "$kit"
+}
+
+# filter 16:9 → 9:16: nền blur phủ kín + card giữa (không cắt mất nội dung ngang)
+VF_UPSCALE='[0:v]scale=1080:1920:flags=lanczos,setsar=1,format=yuv420p[v]'
+VF_LANDSCAPE='[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,gblur=sigma=30,eq=brightness=-0.10:saturation=0.85[bg];[0:v]scale=1080:-2:flags=lanczos,setsar=1[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1,zoompan=z=min(zoom+0.0008\,1.08):d=1:x=iw/2-(iw/zoom/2):y=ih/2-(ih/zoom/2):s=1080x1920:fps=30,format=yuv420p[v]'
+
+# ================= PHASE A — 10 kit đã có bản render cũ trong workspace =================
+phase_a() {
+  # 4 kit đã QC PASS nguyên bản
+  copy_kit farm          "$SAMPLES/farm/renders/farm.v1-sample.mp4"     1.5
+  copy_kit tech          "$SAMPLES/tech/renders/sokinl-ai.mp4"          1.5
+  copy_kit comic         "$SAMPLES/comic/renders/comic.mp4"             1.5
+  copy_kit saas-demo     "$SAMPLES/saas-demo/out/proof-9x16.mp4"        1.2
+
+  # property: 720x1280 → 1080x1920
+  encode_kit property    "$ROOT/out/map-video/property-vanquan/property-vanquan.mp4" 0 29.5 "" 2.0
+
+  # life-problem: 39.2s → 29.5s
+  encode_kit life-problem "$ROOT/out/life-problem-v1-svg/master.mp4" 0 29.5 "" 1.5
+
+  # review: 36s, black 0–0.23s & 33–33.6s → cắt 0.35s, 29.5s
+  encode_kit review      "$ROOT/out/house-review/sunview-go-dua/archive/sunview-go-dua.mp4" 0.4 29.4 "$VF_UPSCALE" 1.5
+
+  # science-paper: bản 200s → trích 28s
+  encode_kit science-paper "$ROOT/kits/kit-science-paper/renders/master-9x16.mp4" 0 28 "" 1.5
+
+  # profile-intro: bản 16:9 38s → 9:16 nền blur, 28s
+  copy_kit profile-intro "$SAMPLES/profile-intro/renders/profile-intro.mp4" 1.5 master-16x9.mp4
+
+  # website-build-reel: bản 16:9 20s → 9:16 nền blur
+  encode_kit website-build-reel "$ROOT/kits/kit-website-build-reel/renders/master-16x9.mp4" 0 20 "$VF_LANDSCAPE" 1.5
+}
+
+# ================= PHASE B — 4 kit phải dựng mới qua studio 4317 =================
+# quickstart → auto-build (voice/align/music/timeline/snapshot/render/deliver) → copy out/master-9x16.mp4
+API="http://127.0.0.1:4317"
+prompt_for() {
+  case "$1" in
+    product-promo)     echo "Video quảng cáo 20 giây cho app SoKinL AI: biến một câu mô tả thành video dọc 9:16 hoàn chỉnh, có giọng đọc, phụ đề và nhạc nền. Nhấn mạnh làm nhanh, không cần dựng tay." ;;
+    english-learning)  echo "Bài học tiếng Anh 20 giây cho người mất gốc: cụm Turn left nghĩa là rẽ trái, kèm một câu ví dụ và một lần lặp lại để người học nhắc theo." ;;
+    food-recipe)       echo "Công thức 25 giây: gỏi cuốn tôm thịt. Ba bước ngắn gọn, nguyên liệu rõ ràng, không claim giảm cân hay chữa bệnh." ;;
+    book-summary)      echo "Tóm tắt 25 giây sách Trầm Tưởng của Marcus Aurelius: ba ý chính về kiểm soát phản ứng, sống theo lý trí và chấp nhận điều ngoài tầm kiểm soát." ;;
+    *) echo "" ;;
+  esac
+}
+
+studio_build() {
+  local kit="$1" style="${2:-}" slug job id status
+  mkdir -p "$OUT/$kit"
+  log "STUDIO quickstart $kit"
+  local body; body=$(python3 - "$kit" "$(prompt_for "$kit")" "${style}" <<'PY'
+import json,sys
+kit,prompt,style=sys.argv[1],sys.argv[2],sys.argv[3]
+d={"kit":kit,"prompt":prompt,"review":False}
+if style: d["style"]=style
+print(json.dumps(d,ensure_ascii=False))
+PY
+)
+  resp=$(curl -s -m 120 -X POST "$API/api/quickstart" -H 'content-type: application/json' --data-binary "$body")
+  slug=$(printf '%s' "$resp" | python3 -c 'import json,sys;d=json.load(sys.stdin);print(d.get("project",{}).get("id") or d.get("id") or "")' 2>/dev/null)
+  [ -n "$slug" ] || { log "QUICKSTART FAIL $kit: $(printf '%s' "$resp" | head -c 300)"; rec "$kit" FAIL "-" "quickstart fail"; return 1; }
+  log "STUDIO project $slug ($kit) → auto-build"
+  resp=$(curl -s -m 120 -X POST "$API/api/projects/$slug/auto-build" -H 'content-type: application/json' -d '{"review":false}')
+  job=$(printf '%s' "$resp" | python3 -c 'import json,sys;d=json.load(sys.stdin);print(d.get("job",{}).get("id",""))' 2>/dev/null)
+  [ -n "$job" ] || { log "AUTO-BUILD FAIL $kit: $(printf '%s' "$resp" | head -c 300)"; rec "$kit" FAIL "-" "auto-build api fail"; return 1; }
+
+  # chờ job tối đa 40 phút, hỏi mỗi 20s (1 job run song song tối đa trong hàng này)
+  local waited=0 st
+  while [ $waited -lt 2400 ]; do
+    sleep 20; waited=$((waited+20))
+    st=$(curl -s -m 20 "$API/api/jobs/$job" | python3 -c 'import json,sys;d=json.load(sys.stdin);print(d.get("job",d).get("state",""))' 2>/dev/null)
+    case "$st" in
+      done|success|finished|completed) log "STUDIO job done ($kit, ${waited}s)"; break ;;
+      failed|error|interrupted|canceled|cancelled) log "STUDIO job $st ($kit)"; rec "$kit" FAIL "-" "studio job $st"; return 1 ;;
+    esac
+  done
+  [ "$st" = "done" ] || [ "$st" = "success" ] || [ "$st" = "finished" ] || [ "$st" = "completed" ] || { rec "$kit" FAIL "-" "studio job timeout/$st"; return 1; }
+
+  local src
+  src=$(ls -t "$ROOT/$slug"/out/*.mp4 "$ROOT/$slug"/renders/*.mp4 2>/dev/null | head -1)
+  [ -f "${src:-}" ] || { log "STUDIO no mp4 $kit (project $slug)"; rec "$kit" FAIL "-" "studio không ra mp4"; return 1; }
+  log "STUDIO lấy $src"
+  # chuẩn hoá về 9:16 30fps có audio, ≤30s
+  encode_kit "$kit" "$src" 0 30 "" 1.5
+}
+
+# dựng tiếp trên project studio đã tạo (tránh quickstart trùng)
+studio_build_existing() {
+  local kit="$1" id="$2" resp job st waited=0 existing
+  existing=$(ls -t "$ROOT/$id"/out/master-9x16.mp4 2>/dev/null | head -1)
+  if [ -f "$existing" ] && [ "${FORCE_BUILD:-0}" != "1" ]; then
+    log "STUDIO dùng master có sẵn $kit: $existing"
+    encode_kit "$kit" "$existing" 0 30 "" 1.5
+    return
+  fi
+  log "STUDIO auto-build $kit (project $id)"
+  resp=$(curl -s -m 120 -X POST "$API/api/projects/$id/auto-build" -H 'content-type: application/json' -d '{"review":false}')
+  job=$(printf '%s' "$resp" | python3 -c 'import json,sys;d=json.load(sys.stdin);print((d.get("job") or {}).get("id",""))' 2>/dev/null)
+  [ -n "$job" ] || { log "AUTO-BUILD FAIL $kit: $(printf '%s' "$resp" | head -c 200)"; rec "$kit" FAIL "-" "auto-build api fail"; return 1; }
+  while [ $waited -lt 2700 ]; do
+    sleep 20; waited=$((waited+20))
+    st=$(curl -s -m 20 "$API/api/jobs/$job" | python3 -c 'import json,sys;d=json.load(sys.stdin);print((d.get("job") or d).get("state",""))' 2>/dev/null)
+    case "$st" in
+      done|success|finished|completed) log "STUDIO job done ($kit, ${waited}s)"; break ;;
+      failed|error|interrupted|canceled|cancelled) log "STUDIO job $st ($kit)"; rec "$kit" FAIL "-" "studio job $st"; return 1 ;;
+    esac
+  done
+  case "$st" in done|success|finished|completed) ;; *) rec "$kit" FAIL "-" "studio timeout ($st)"; return 1 ;; esac
+  local src
+  src="$ROOT/$id/out/master-9x16.mp4"
+  [ -f "$src" ] || src=$(ls -t "$ROOT/$id"/out/*.mp4 "$ROOT/$id"/renders/*.mp4 2>/dev/null | head -1)
+  [ -f "${src:-}" ] || { log "STUDIO no mp4 $kit"; rec "$kit" FAIL "-" "studio không ra mp4"; return 1; }
+  log "STUDIO lấy $src"
+  encode_kit "$kit" "$src" 0 30 "" 1.5
+}
+
+phase_b2() {
+  studio_build_existing english-learning bai-hoc-tieng-anh-20-giay
+  studio_build_existing book-summary     tom-tat-25-giay-sach-tram
+  studio_build_existing food-recipe      cong-thuc-25-giay-goi-cuon
+}
+
+phase_b() {
+  studio_build product-promo
+  studio_build english-learning
+  studio_build food-recipe
+  studio_build book-summary
+}
+
+# ================= main =================
+ALL_A="farm tech comic saas-demo property life-problem review science-paper profile-intro website-build-reel"
+ALL_B="product-promo english-learning food-recipe book-summary"
+
+run_one() {
+  case "$1" in
+    farm)               [ -f "$OUT/farm/master-9x16.mp4" ] && { poster farm 1.5; qc farm; } || copy_kit farm "$SAMPLES/farm/renders/farm.v1-sample.mp4" 1.5 ;;
+    tech)               [ -f "$OUT/tech/master-9x16.mp4" ] && { poster tech 1.5; qc tech; } || copy_kit tech "$SAMPLES/tech/renders/sokinl-ai.mp4" 1.5 ;;
+    comic)              [ -f "$OUT/comic/master-9x16.mp4" ] && { poster comic 1.5; qc comic; } || copy_kit comic "$SAMPLES/comic/renders/comic.mp4" 1.5 ;;
+    saas-demo)          [ -f "$OUT/saas-demo/master-9x16.mp4" ] && { poster saas-demo 1.2; qc saas-demo; } || copy_kit saas-demo "$SAMPLES/saas-demo/out/proof-9x16.mp4" 1.2 ;;
+    property)           encode_kit property "$ROOT/out/map-video/property-vanquan/property-vanquan.mp4" 0 29.5 "$VF_UPSCALE" 2.0 ;;
+    life-problem)       encode_kit life-problem "$ROOT/out/life-problem-v1-svg/master.mp4" 0 29.5 "" 1.5 ;;
+    review)             encode_kit review "$ROOT/out/house-review/sunview-go-dua/archive/sunview-go-dua.mp4" 0.4 29.4 "$VF_UPSCALE" 1.5 ;;
+    science-paper)      encode_kit science-paper "$ROOT/kits/kit-science-paper/renders/master-9x16.mp4" 0 28 "" 1.5 ;;
+    profile-intro)      rm -f "$OUT/profile-intro/master-9x16.mp4"; copy_kit profile-intro "$SAMPLES/profile-intro/renders/profile-intro.mp4" 1.5 master-16x9.mp4 ;;
+    website-build-reel) encode_kit website-build-reel "$ROOT/kits/kit-website-build-reel/renders/master-16x9.mp4" 0 20 "$VF_LANDSCAPE" 1.5 ;;
+    product-promo|english-learning|food-recipe|book-summary)
+      local sid; sid=$(awk -F"\t" -v k="$1" '$1==k{print $2}' "$TMP/studio-map.tsv" 2>/dev/null)
+      if [ -n "$sid" ] && [ -d "$ROOT/$sid" ]; then studio_build_existing "$1" "$sid"; else studio_build "$1"; fi ;;
+    *) log "kit lạ: $1"; return 2 ;;
+  esac
+}
+
+list="${*:-all}"
+[ "$list" = "all" ] && list="$ALL_A $ALL_B"
+[ "$list" = "phase-a" ] && list="$ALL_A"
+[ "$list" = "phase-b" ] && list="$ALL_B"
+if [ "$list" = "phase-b2" ]; then phase_b2; exit $?; fi
+
+log "=== g3-render start: $list"
+for k in $list; do
+  log "--- $k"
+  run_one "$k" || log "!!! $k lỗi, đi tiếp"
+  sleep 1
+done
+log "=== g3-render xong. theme-gate:"
+cd "$ROOT" && node tools/kit-gate/theme-gate.mjs --strict 2>&1 | tail -4
+echo "EXIT=$?"

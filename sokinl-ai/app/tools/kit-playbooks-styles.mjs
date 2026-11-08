@@ -514,10 +514,17 @@ export function listAllStudioAndFramejamCatalog(kitId = "") {
 
 export function resolvePlaybookById(playbookId, optionalStyleId = "") {
   const rawId = String(playbookId || "").trim();
-  if (rawId.includes("--pb-")) {
-    const [kitId] = rawId.split("--pb-");
+  // Nhận cả 3 dạng id: `<kit>--pb-<short>` (chuẩn), `<kit>--<short>` (thiếu `pb-`, dạng server cũ
+  // truyền) và shortId trần. Trước 08/11/2026 dạng thiếu `pb-` rơi về playbook kit farm.
+  const looksKitScoped = rawId.includes("--");
+  if (rawId.includes("--pb-") || looksKitScoped) {
+    const kitId = rawId.split("--")[0];
+    const shortFromId = rawId.includes("--pb-") ? rawId.split("--pb-")[1] : rawId.split("--").slice(1).join("--");
     const list = buildKitPlaybooks(kitId);
-    const found = list.find((p) => p.id === rawId || p.shortId === rawId);
+    const found =
+      list.find((p) => p.id === rawId) ||
+      list.find((p) => p.shortId === shortFromId) ||
+      list.find((p) => p.shortId === rawId);
     if (found) {
       return {
         ...found,
@@ -536,10 +543,16 @@ export function resolvePlaybookById(playbookId, optionalStyleId = "") {
 
 export function resolveStyleById(styleId) {
   const rawId = String(styleId || "").trim();
-  if (rawId.includes("--style-")) {
-    const [kitId] = rawId.split("--style-");
+  // Nhận cả `<kit>--style-<short>` (chuẩn) và `<kit>--<short>` (thiếu `style-`, dạng server cũ
+  // truyền). Trước 08/11/2026 dạng thiếu rơi về `farm--style-kraft` cho MỌI kit.
+  if (rawId.includes("--style-") || rawId.includes("--")) {
+    const kitId = rawId.split("--")[0];
+    const shortFromId = rawId.includes("--style-") ? rawId.split("--style-")[1] : rawId.split("--").slice(1).join("--");
     const list = buildKitStyles(kitId);
-    const found = list.find((s) => s.id === rawId || s.shortId === rawId);
+    const found =
+      list.find((s) => s.id === rawId) ||
+      list.find((s) => s.shortId === shortFromId) ||
+      list.find((s) => s.shortId === rawId);
     if (found) return found;
   }
   const bundle = loadFramejamBundle();

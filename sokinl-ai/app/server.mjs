@@ -22,7 +22,7 @@ import {
   writeRawFile,
 } from "./projects.mjs";
 import { envFor, preflight } from "./preflight.mjs";
-import { routeRequest, routeForKit, toFlowBrief } from "./router.mjs";
+import { routeRequest, routeForKit } from "./router.mjs";
 import { makeAccessGate } from "./access.mjs";
 import { resolveBackend, runReview, writePacket } from "./reviewer.mjs";
 import { emitHouseActivity } from "./house-activity.mjs";
@@ -963,7 +963,7 @@ route("POST", /^\/api\/kit-feedback\/?$/, async (req, res) => {
 route("POST", /^\/api\/route$/, async (req, res) => {
   const body = await readJsonBody(req);
   const request = String(body.request || "").trim();
-  const pickedKit = body.kit && (KITS[String(body.kit)] || String(body.kit) === "flow") ? String(body.kit) : null;
+  const pickedKit = body.kit && KITS[String(body.kit)] ? String(body.kit) : null;
   if (!request && !pickedKit) throw Object.assign(new Error("cần nội dung yêu cầu"), { status: 400 });
   const route = pickedKit
     ? routeForKit(pickedKit, request, { hasFiles: !!body.hasFiles, hasLinks: !!body.hasLinks, refs: !!body.refs, style: body.style })
@@ -973,27 +973,11 @@ route("POST", /^\/api\/route$/, async (req, res) => {
 route("POST", /^\/api\/route\/create$/, async (req, res) => {
   const body = await readJsonBody(req);
   const request = String(body.request || "").trim();
-  const pickedKit = body.kit && (KITS[String(body.kit)] || String(body.kit) === "flow") ? String(body.kit) : null;
+  const pickedKit = body.kit && KITS[String(body.kit)] ? String(body.kit) : null;
   if (!request && !pickedKit) throw Object.assign(new Error("cần nội dung yêu cầu"), { status: 400 });
   const route = pickedKit
     ? routeForKit(pickedKit, request, { hasFiles: !!body.hasFiles, hasLinks: !!body.hasLinks, refs: !!body.refs, style: body.style })
     : routeRequest(request, { hasFiles: !!body.hasFiles, hasLinks: !!body.hasLinks, refs: !!body.refs });
-  if (route.mode === "flow") {
-    const payload = toFlowBrief(request, route);
-    try {
-      const r = await fetch("http://127.0.0.1:4318/api/projects", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-        signal: AbortSignal.timeout(5000),
-      });
-      if (!r.ok) throw new Error((await r.text()).slice(0, 300));
-      const data = await r.json();
-      return json(res, 201, { route, app: "sokinl-flow", created: true, project: data.project, url: `http://127.0.0.1:4318/#plan` });
-    } catch (err) {
-      return json(res, 200, { route, app: "sokinl-flow", created: false, message: `SoKinL AI · Flow chưa chạy trên 4318 (${err.message}). Mở: cd sokinl-ai-flow && npm start`, url: "http://127.0.0.1:4318" });
-    }
-  }
   const base = slugifyRequest(request);
   let slug = base;
   let n = 2;
@@ -1062,9 +1046,6 @@ route("POST", /^\/api\/quickstart$/, async (req, res) => {
         defaultRuntime: Number(body.length) || undefined,
       })
     : routeRequest(productLine, { hasFiles: files.length > 0 || driveLinks.length > 0 });
-  if (!pickedKit && route.mode === "flow") {
-    return json(res, 200, { ok: false, mode: "flow", message: "Loại video này hợp với Flow Studio (dựng clip bằng AI footage).", url: "https://flow.kimminso.com" });
-  }
   const kitId = pickedKit || route.kit;
   const kit = KITS[kitId];
   if (!kit) throw Object.assign(new Error(`kit "${kitId}" không có`), { status: 400 });
@@ -1075,8 +1056,19 @@ route("POST", /^\/api\/quickstart$/, async (req, res) => {
   let n = 2;
   while (existsSync(path.join(WORKSPACE, slug))) slug = `${base}-${n++}`;
 
-  const playbookId = body.playbookId ? String(body.playbookId).trim() : `${kitId}--instant-social`;
-  const framejamStyleId = body.styleId ? String(body.styleId).trim() : `${kitId}--${styleId}`;
+  // Playbook Kit Style có dạng `<kitId>--pb-<shortId>` (vd `food-recipe--pb-instant-social`); thiếu
+  // `pb-` thì resolvePlaybookById rơi về playbook của kit farm (cùng lỗi với style bên dưới).
+  const playbookId = body.playbookId ? String(body.playbookId).trim() : `${kitId}--pb-instant-social`;
+  // ID style của Kit Style có dạng `<kitId>--style-<shortId>` (vd `food-recipe--style-bep-sang`).
+  // Trước 08/11/2026 chỗ này ghép `<kitId>--<styleId>` (thiếu `style-`) nên resolveStyleById không
+  // khớp, rơi vào fallback cuối `buildKitStyles("farm")[0]` => MỌI project tạo qua Quickstart bị áp
+  // nhầm `farm--style-kraft`, kể cả kit food/english/book. Giữ nguyên id nếu caller đã truyền id đầy đủ.
+  const styleShort = String(styleId || "").trim();
+  const framejamStyleId = body.styleId
+    ? String(body.styleId).trim()
+    : styleShort.includes("--style-") || styleShort.startsWith(`${kitId}--`)
+      ? styleShort
+      : `${kitId}--style-${styleShort}`;
   const personaMode = body.personaMode === "marketer" ? "marketer" : "casual";
 
   const intake = {

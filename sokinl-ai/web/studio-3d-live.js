@@ -966,7 +966,13 @@ function getGuideFor(t) {
 const STATE = {
   gridPage: 0,
   stageMode: "grid", // "grid" | "list"
-  filter: "all"      // "all" | "sell" | "edu" | "story"
+  filter: "all",     // "all" | "sell" | "edu" | "story"
+  // [FIX 2026-11-08] Hai nhóm người dùng chọn ngay ở Trang chủ (trước đây chỉ có trong từng Kit):
+  // casual = làm nhanh đăng MXH · marketer = đóng gói Project để chỉnh sâu trong FrameJam.
+  // Nhớ lựa chọn giữa các lần mở, và mang theo khi vào Kit / khi tạo Project.
+  personaMode: (() => {
+    try { return localStorage.getItem("sokinlPersonaMode") === "marketer" ? "marketer" : "casual"; } catch { return "casual"; }
+  })()
 };
 
 /* ============================================================================
@@ -980,56 +986,63 @@ function filteredTypes() {
 // Kit có GIF động sinh từ chính video mẫu (tools/kit-gifs/build.sh).
 const KIT_GIF = new Set(["farm","tech","option-compare","explainer","comic","product-promo","big-canvas","life-problem","property","kinetic-type","footage-bum","saas-demo","app-teardown"]);
 
-/* Video mẫu của kit: có youtubeId thì khung mẫu phát iframe YouTube, chưa có thì hiện poster.
-   Dữ liệu do tools/youtube/build-kit-videos.mjs sinh ra trong kit-videos.js. */
-function kitMedia(t) {
-  const v = (typeof window !== "undefined" && window.KIT_VIDEOS && window.KIT_VIDEOS[t.id]) || null;
-  const id = v && v.youtubeId ? String(v.youtubeId) : "";
-  const aspectTag = (t.tags && t.tags[1]) || "";
-  const ratio = (v && v.aspect) || t.aspect || (aspectTag === "khổ ngang" ? "16:9" : "9:16");
-  return { kind: id ? "video" : "none", youtubeId: id, ratio, cssRatio: ratio.replace(":", " / ") };
+/* Video mẫu của kit: phát file .mp4 nội bộ đã render (window.KIT_SAMPLES do /kit-samples.js nạp).
+   Không dùng iframe YouTube nữa — YouTube chặn nhúng (Lỗi 153) và bắt người xem rời trang. */
+function kitSample(t) {
+  const all = (typeof window !== "undefined" && window.KIT_SAMPLES) || {};
+  return all[t.id] || null;
 }
 
-/* Khung video mẫu ở đầu trang con: poster + nút play, bấm mới chèn iframe YouTube.
-   Tỉ lệ lấy từ dữ liệu kit (9:16, 16:9, 1:1) nên khung dọc/ngang/vuông đều đúng. */
+function kitMedia(t) {
+  const v = (typeof window !== "undefined" && window.KIT_VIDEOS && window.KIT_VIDEOS[t.id]) || null;
+  const sample = kitSample(t);
+  const aspectTag = (t.tags && t.tags[1]) || "";
+  const ratio = (sample && sample.ratio) || (v && v.aspect) || t.aspect || (aspectTag === "khổ ngang" ? "16:9" : "9:16");
+  return { kind: sample ? "video" : "none", sample, ratio, cssRatio: ratio.replace(":", " / ") };
+}
+
+/* Khung video mẫu ở đầu trang con: poster + nút play. Bấm là chèn thẻ <video> phát mp4 nội bộ,
+   có tiếng, có thanh tua, chạy ngay không phụ thuộc mạng ngoài. */
 function heroShot(t) {
   const m = kitMedia(t);
-  const still = `/thumbs/${t.id}.jpg`;
+  const still = (m.sample && m.sample.poster) || `/thumbs/${t.id}.jpg`;
   const gif = KIT_GIF.has(t.id);
   const src = gif ? `/thumbs/${t.id}.gif` : still;
   const alt = `${gif ? "Video mẫu dạng ảnh động" : "Khung hình mẫu"} của kiểu ${esc(t.name)}`;
-  const img = `<img src="${src}" alt="${alt}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${still}'" />`;
+  const img = `<img src="${src}" alt="${alt}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/thumbs/${t.id}.jpg'" />`;
   const play = m.kind === "video"
-    ? `<button class="ap-play" type="button" data-ap-play="${esc(m.youtubeId)}" aria-label="Phát video mẫu của ${esc(t.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>`
+    ? `<button class="ap-play" type="button" data-ap-play="${esc(t.id)}" data-ap-src="${esc(m.sample.mp4)}" data-ap-poster="${esc(still)}" aria-label="Phát video mẫu của ${esc(t.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>`
     : "";
   const tag = m.kind === "video" ? "Video mẫu" : "Video mẫu đang cập nhật";
-  const link = m.kind === "video"
-    ? `<a class="ap-yt-link" href="https://youtu.be/${esc(m.youtubeId)}" target="_blank" rel="noopener">Mở trên YouTube</a>`
-    : "";
   return `<figure class="ap-shot" style="--ap-ratio: ${m.cssRatio}" data-ratio="${esc(m.ratio)}"${m.kind === "video" ? "" : ' data-empty="1"'}>
           ${img}${play}<span class="ap-shot-tag">${tag}</span>
-        </figure>${link}`;
+        </figure>`;
 }
 
-/* Bấm nút play mới nhúng iframe (youtube-nocookie) để trang không nặng và không lỗi 153. */
+/* Bấm nút play mới tạo thẻ <video> phát file mp4 nội bộ (HTTP Range) — chạy ngay, có tiếng. */
 function wireKitVideos(root) {
   const scope = root || document;
   scope.querySelectorAll("[data-ap-play]").forEach((btn) => {
     if (btn.dataset.wired) return;
     btn.dataset.wired = "1";
     btn.addEventListener("click", () => {
-      const id = btn.dataset.apPlay;
+      const src = btn.dataset.apSrc;
       const fig = btn.closest(".ap-shot");
-      if (!fig || !id) return;
-      const frame = document.createElement("iframe");
-      frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
-      frame.allow = "autoplay; encrypted-media; picture-in-picture";
-      frame.allowFullscreen = true;
-      frame.title = "Video mẫu";
+      if (!fig || !src) return;
+      const video = document.createElement("video");
+      video.src = src;
+      if (btn.dataset.apPoster) video.poster = btn.dataset.apPoster;
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.preload = "auto";
+      video.setAttribute("aria-label", btn.getAttribute("aria-label") || "Video mẫu");
       fig.classList.add("playing");
       fig.querySelector("img")?.remove();
       btn.remove();
-      fig.prepend(frame);
+      fig.prepend(video);
+      const p = video.play();
+      if (p && p.catch) p.catch(() => {});
     });
   });
 }
@@ -1182,17 +1195,29 @@ function viewHome() {
   const samplePool = list.slice(0, 6);
   const ideaChips = samplePool.map(t =>
     `<button data-say="${esc(t.ideas[0])}" title="${esc(t.name)}">${esc(t.ideas[0])}</button>`).join("");
+  const persona = STATE.personaMode;
   return `<div class="chat">
       <div class="chat-hero-head">
         <span class="chat-eyebrow">SoKinL Studio · ${TYPES.length} bộ dựng tự động</span>
         <h1 class="ask">Bạn muốn làm video về việc gì?</h1>
         <p class="sub-ask">Mô tả bằng một câu tự nhiên — hệ thống tự chọn bố cục, viết kịch bản, thu âm giọng đọc và xuất MP4.</p>
       </div>
+      <!-- [FIX 2026-11-08] Hai nhóm người dùng đặt ngay đầu Trang chủ (trước đây giấu trong từng Kit) -->
+      <div class="home-persona" role="group" aria-label="Bạn làm video để làm gì">
+        <span class="home-persona-lbl">Bạn làm video để</span>
+        <button type="button" class="home-persona-btn${persona === "casual" ? " on" : ""}" data-home-persona="casual" aria-pressed="${persona === "casual"}">
+          <b>⚡ Làm nhanh đăng MXH</b><span>Chọn ý tưởng → có ngay video v1</span>
+        </button>
+        <button type="button" class="home-persona-btn${persona === "marketer" ? " on" : ""}" data-home-persona="marketer" aria-pressed="${persona === "marketer"}">
+          <b>🎯 Edit chuyên sâu Marketing</b><span>Đóng gói Project → chỉnh sâu trong FrameJam</span>
+        </button>
+      </div>
       <div class="chatbar">
         <span class="mic" aria-hidden="true">✦</span>
-        <input id="say" placeholder="Con tôi nói I’m agree mỗi ngày" autocomplete="off" />
+        <input id="say" placeholder="Con tôi nói I’m agree mỗi ngày" autocomplete="off" aria-describedby="homeSayHint" />
         <button id="go">Tạo video →</button>
       </div>
+      <p class="chat-hint" id="homeSayHint" role="alert" hidden>Chưa có nội dung: chọn 1 thẻ ý tưởng bên dưới hoặc nhập mô tả ngắn, ví dụ “Nhà tôi bán mật ong rừng 250k/hũ”.</p>
       <div class="suggests">
         <span class="lbl">Gợi ý nhanh:</span>
         ${ideaChips}
@@ -1469,8 +1494,8 @@ function viewTypeWorkspace(t) {
       <!-- [BIG UPDATE v12] KHO LƯU TRỮ TRÊN MÁY NGƯỜI DÙNG (CLIENT-OWNED VAULT) -->
       <div class="su-vault-bar" id="wsClientVaultBar">
         <div class="su-vault-info">
-          <span class="su-vault-badge">🔒 Zero Mac mini Retention</span>
-          <span>Project, kịch bản &amp; lịch sử chỉnh sửa được lưu trực tiếp trên <b>Trình duyệt / Máy tính / Điện thoại / Cloud riêng</b> của bạn (không giữ cố định trên Mac mini).</span>
+          <span class="su-vault-badge">🔒 Dữ liệu lưu riêng trên thiết bị của bạn</span>
+          <span>Project và lịch sử chỉnh sửa nằm trên <b>máy / điện thoại / cloud riêng</b> của bạn.</span>
         </div>
         <div class="su-vault-actions">
           <button type="button" class="fc-btn sm ghost" id="wsBtnBindLocalFolder" title="Gắn thư mục trên máy tính hoặc iCloud / Google Drive để tự động đồng bộ file .sokinl-project.json">📂 Gắn thư mục máy / Cloud</button>
@@ -1512,7 +1537,7 @@ function viewTypeWorkspace(t) {
               <span class="ap-hint" id="wsPlaybookCountHint">3 Playbooks riêng cho ${esc(t.name)}</span>
             </div>
             <div class="su-card-list" id="wsKitPlaybooksList"></div>
-            <input type="hidden" id="wsSelectedPlaybook" value="${esc(t.id)}--instant-social" />
+            <input type="hidden" id="wsSelectedPlaybook" value="${esc(t.id)}--pb-instant-social" />
           </div>
           <div class="su-st-col">
             <div class="ap-label-row">
@@ -1755,12 +1780,24 @@ function render(id) {
   const go = document.getElementById("go");
   if (go) go.addEventListener("click", sayVideo);
   const sayIn = document.getElementById("say");
-  if (sayIn) sayIn.addEventListener("keydown", e => { if (e.key === "Enter") sayVideo(); });
+  if (sayIn) {
+    sayIn.addEventListener("keydown", e => { if (e.key === "Enter") sayVideo(); });
+    // Gõ lại là xoá cảnh báo "chưa có nội dung".
+    // KHÔNG xoá theo sự kiện focus: hàm cảnh báo tự focus() vào ô nên listener focus sẽ
+    // vừa bật vừa tắt cảnh báo trong cùng một nhịp (lỗi gặp khi test 08/11).
+    sayIn.addEventListener("input", () => clearHomeInputWarning());
+  }
   view.querySelectorAll("[data-say]").forEach(el => {
     el.addEventListener("click", () => {
+      clearHomeInputWarning();
       document.getElementById("say").value = el.dataset.say;
       sayVideo();
     });
+  });
+
+  // [FIX 2026-11-08] Chuyển 2 nhóm người dùng (⚡ Làm nhanh MXH / 🎯 Edit chuyên sâu) ngay Trang chủ.
+  view.querySelectorAll("[data-home-persona]").forEach(btn => {
+    btn.addEventListener("click", () => setPersonaMode(btn.dataset.homePersona));
   });
 
   if (currentId) bindWorkspaceControls(currentId);
@@ -1930,7 +1967,7 @@ function bindWorkspaceControls(id) {
         return;
       }
       const v = rawInput || (prod && prod.name) || (byId[id] && byId[id].ideas && byId[id].ideas[0]) || byId[id]?.name || "";
-      const selectedPlaybookId = document.getElementById("wsSelectedPlaybook")?.value || `${id}--instant-social`;
+      const selectedPlaybookId = document.getElementById("wsSelectedPlaybook")?.value || `${id}--pb-instant-social`;
       const selectedKitStyleId = document.getElementById("wsSelectedKitStyle")?.value || "";
       const activePersonaBtn = document.querySelector(".su-persona-tab.on");
       const personaMode = activePersonaBtn?.dataset?.personaMode || "casual";
@@ -1939,6 +1976,7 @@ function bindWorkspaceControls(id) {
       wsBuild.textContent = "⏳ Đang đóng gói Project & dựng v1…";
       box.className = "reply show";
       box.innerHTML = `<div class="bld"><div class="bld-head">⏳ Đang đóng gói Project riêng (${esc(selectedPlaybookId)}) &amp; khởi tạo kịch bản…</div></div>`;
+      const packT0 = Date.now();
       try {
         if (pendingItems && pendingItems.length) {
           await Promise.all(pendingItems.map(it => {
@@ -1979,25 +2017,40 @@ function bindWorkspaceControls(id) {
         const draftSlot = document.getElementById("wsDraftSlot");
         if (draftSlot) draftSlot.innerHTML = "";
         const pj = data.project || {};
-        await fetch(`/api/projects/${encodeURIComponent(pj.id)}/schematic`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ syncDraft: true }) }).catch(() => {});
+        // [FIX 2026-11-08 · P0] Server trả Project trong ~1s; kịch bản v1 là job nền.
+        // Mở sẵn Project + cửa sổ FrameJam ngay, tiến độ dựng v1 chạy bên dưới (không giữ HTTP).
+        const packJob = data.job || null;
+        const packSteps = (Array.isArray(data.steps) && data.steps.length) ? data.steps : ((packJob && packJob.steps) || []);
+        const packSecs = Math.max(1, Math.round((Date.now() - packT0) / 1000));
         box.innerHTML = `<div class="bld">
-          <div class="bld-head" id="bldHead">⏳ Đang dựng video — thường mất 1–3 phút, bạn giữ trang này mở nhé</div>
+          <div class="bld-head">✓ Đã tạo Project riêng sau ${packSecs}s — bản v1 đang dựng ở chế độ nền</div>
+          <div class="bld-project">
+            <div class="bld-project-info">
+              <b>${esc(pj.title || pj.slug || pj.id || "Project mới")}</b>
+              <span>Mã Project: <code>${esc(pj.id || "")}</code> · ${esc(byId[id]?.name || id)} · ${personaMode === "marketer" ? "🎯 Edit chuyên sâu Marketing" : "⚡ Làm nhanh đăng MXH"}</span>
+            </div>
+            <div class="bld-actions">
+              <a class="btn primary" href="/review/rev_${encodeURIComponent(pj.id || "")}" target="_blank" rel="noreferrer">🎬 Mở cửa sổ FrameJam ↗</a>
+              <a class="btn" href="/api/vault/export/${encodeURIComponent(pj.id || "")}.zip" download>📦 Tải gói Project (.zip)</a>
+            </div>
+          </div>
+          <div class="bld-head" id="bldHead" style="font-weight:600">⏳ Đang viết kịch bản v1…</div>
           <ol class="bld-steps" id="bldSteps"></ol>
         </div>`;
-        const ab = await fetch(`/api/projects/${encodeURIComponent(pj.id)}/auto-build`, { method: "POST" });
-        const abd = await ab.json().catch(() => ({}));
-        if (!ab.ok || !abd.job) {
-          box.querySelector("#bldHead").innerHTML = `✕ Không bắt đầu dựng được: ${esc(abd.error || ("lỗi " + ab.status))}`;
-          return;
-        }
-        let activeJobId = abd.job.id;
-        let t0 = Date.now();
-        try {
-          localStorage.setItem("sokinlActiveJob", JSON.stringify({ projectId: pj.id, jobId: activeJobId, kit: id, t0, steps: abd.steps || [] }));
-        } catch {}
+        fetch(`/api/projects/${encodeURIComponent(pj.id)}/schematic`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ syncDraft: true }) }).catch(() => {});
         const list = box.querySelector("#bldSteps");
-        list.innerHTML = (abd.steps || []).map(st =>
-          `<li data-step="${esc(st.id)}"><span class="dot">·</span><span>${esc(st.label)}</span></li>`).join("");
+        const setStepsHtml = (steps) => {
+          list.innerHTML = (steps || []).map(st =>
+            `<li data-step="${esc(st.id)}"><span class="dot">·</span><span>${esc(st.label)}</span></li>`).join("");
+        };
+        setStepsHtml(packSteps);
+        let activeJobId = packJob && packJob.id ? packJob.id : null;
+        let phase = activeJobId ? "pack" : "build";
+        let t0 = Date.now();
+        let buildStarted = false;
+        try {
+          if (activeJobId) localStorage.setItem("sokinlActiveJob", JSON.stringify({ projectId: pj.id, jobId: activeJobId, kit: id, t0, steps: packSteps }));
+        } catch {}
         const draw = (job) => {
           (job.steps || []).forEach(st => {
             const li = list.querySelector(`[data-step="${st.id}"]`);
@@ -2007,21 +2060,51 @@ function bindWorkspaceControls(id) {
             if (d) d.textContent = st.state === "done" ? "✓" : st.state === "running" ? "…" : st.state === "error" ? "✕" : "·";
           });
         };
+        // Kịch bản xong mới bắt đầu dựng v1 (auto-build dùng chính script vừa viết).
+        const startBuild = async () => {
+          if (buildStarted) return null;
+          buildStarted = true;
+          const ab = await fetch(`/api/projects/${encodeURIComponent(pj.id)}/auto-build`, { method: "POST" });
+          const abd = await ab.json().catch(() => ({}));
+          const headEl = box.querySelector("#bldHead");
+          if (!ab.ok || !abd.job) {
+            if (headEl) headEl.textContent = `✕ Không bắt đầu dựng được: ${esc(abd.error || ("lỗi " + ab.status))}`;
+            return null;
+          }
+          activeJobId = abd.job.id;
+          t0 = Date.now();
+          setStepsHtml(abd.steps || []);
+          draw(abd.job);
+          try { localStorage.setItem("sokinlActiveJob", JSON.stringify({ projectId: pj.id, jobId: activeJobId, kit: id, t0, steps: abd.steps || [] })); } catch {}
+          if (headEl) headEl.textContent = "⏳ Đang dựng video — thường mất 1–3 phút, bạn giữ trang này mở nhé";
+          return abd.job;
+        };
         const poll = async () => {
           try {
+            if (!activeJobId) return;
             const r = await fetch(`/api/jobs/${activeJobId}`);
             const jd = await r.json();
             const job = jd.job || {};
             draw(job);
             const secs = Math.round((Date.now() - t0) / 1000);
             const head = box.querySelector("#bldHead");
+            const stepLabel = (job.currentStep && job.currentStep.label) || "đang chuẩn bị";
             if (job.queue && typeof job.queue.position === "number") {
               const etaMin = Math.ceil((job.queue.etaSec || 0) / 60) || 1;
               if (head) head.textContent = `⏳ Đang chờ tới lượt (#${job.queue.position + 1}) · khoảng ${etaMin} phút`;
             } else {
-              if (head) head.textContent = `⏳ Đang dựng video — ${secs}s · ${(job.currentStep && job.currentStep.label) || "đang chuẩn bị"}`;
+              if (head) head.textContent = phase === "pack"
+                ? `⏳ Đang viết kịch bản v1 — ${secs}s · ${stepLabel}`
+                : `⏳ Đang dựng video — ${secs}s · ${stepLabel}`;
             }
             if (job.state === "done") {
+              // Kịch bản (pack job) xong → mới chạy auto-build để lấy script vừa viết.
+              if (phase === "pack") {
+                phase = "build";
+                const nextJob = await startBuild();
+                if (nextJob) setTimeout(poll, 1200);
+                return;
+              }
               try {
                 localStorage.setItem("sokinlLastDoneProject:" + id, JSON.stringify({ projectId: pj.id, secs, at: Date.now() }));
                 localStorage.removeItem("sokinlActiveJob");
@@ -2062,7 +2145,11 @@ function bindWorkspaceControls(id) {
             setTimeout(poll, 3000);
           }
         };
-        setTimeout(poll, 1500);
+        // Có pack job → theo dõi job đó trước; không có (project đã có kịch bản) → dựng luôn.
+        if (activeJobId) setTimeout(poll, 1200);
+        else {
+          startBuild().then((j) => { if (j) setTimeout(poll, 1200); });
+        }
       } catch (err) {
         box.innerHTML = `<div class="bld"><div class="bld-fail">Không kết nối được với máy chủ: ${esc(err.message)}</div></div>`;
       } finally {
@@ -2372,20 +2459,30 @@ function bindWorkspaceControls(id) {
     const wsStyleSel = document.getElementById("wsStyle");
 
     // Chuyển tab Persona (Casual vs Marketer)
-    document.querySelectorAll(".su-persona-tab").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        document.querySelectorAll(".su-persona-tab").forEach((b) => {
-          b.classList.remove("on");
-          b.setAttribute("aria-selected", "false");
-        });
-        tab.classList.add("on");
-        tab.setAttribute("aria-selected", "true");
-        const mode = tab.dataset.personaMode;
-        const targetPb = mode === "marketer" ? `${id}--marketing-conversion` : `${id}--instant-social`;
-        const card = pbListEl?.querySelector(`[data-pb-id="${targetPb}"]`);
-        if (card) card.click();
+    // [FIX 2026-11-08] Id Playbook thật của kit là `<kit>--pb-…`; trước đây thiếu `pb-` nên bấm tab
+    // không tìm thấy card ⇒ đổi chế độ mà Playbook vẫn là mặc định. Đồng thời nhớ lựa chọn
+    // người dùng đã chọn ở Trang chủ để 2 nơi nói cùng một chuyện.
+    const personaTabs = Array.from(document.querySelectorAll(".su-persona-tab"));
+    const activatePersonaTab = (mode, { clickPlaybook = true } = {}) => {
+      const want = mode === "marketer" ? "marketer" : "casual";
+      personaTabs.forEach((b) => {
+        const on = b.dataset.personaMode === want;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
       });
+      STATE.personaMode = want;
+      try { localStorage.setItem("sokinlPersonaMode", want); } catch {}
+      const targetPb = want === "marketer" ? `${id}--pb-marketing-conversion` : `${id}--pb-instant-social`;
+      if (pbInput) pbInput.value = targetPb;
+      if (!clickPlaybook) return;
+      const card = pbListEl?.querySelector(`[data-pb-id="${targetPb}"]`);
+      if (card) card.click();
+    };
+    personaTabs.forEach((tab) => {
+      tab.addEventListener("click", () => activatePersonaTab(tab.dataset.personaMode));
     });
+    // Vào Kit thì giữ đúng chế độ đã chọn ở Trang chủ (mặc định ⚡ Làm nhanh).
+    if (personaTabs.length) activatePersonaTab(STATE.personaMode || "casual", { clickPlaybook: false });
 
     // Nút gắn thư mục máy tính / Cloud riêng & Mở file .sokinl-project.json
     const bindBtn = document.getElementById("wsBtnBindLocalFolder");
@@ -2480,6 +2577,11 @@ function bindWorkspaceControls(id) {
             if (pbInput) pbInput.value = btn.dataset.pbId || "";
           });
         });
+        // [FIX 2026-11-08] Card đầu tiên luôn được render là "on"; nếu người dùng đã chọn
+        // 🎯 Edit chuyên sâu ở Trang chủ thì chọn đúng Playbook Marketing thay vì Làm nhanh MXH.
+        const desiredPb = STATE.personaMode === "marketer" ? `${id}--pb-marketing-conversion` : `${id}--pb-instant-social`;
+        const desiredCard = pbListEl.querySelector(`[data-pb-id="${desiredPb}"]`);
+        if (desiredCard && !(playbooks[0] && playbooks[0].id === desiredPb)) desiredCard.click();
       }
 
       if (stListEl && styles.length) {
@@ -4898,6 +5000,80 @@ function esc(t) {
   return String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
+/* ============================================================================
+   [FIX 2026-11-08] TRANG CHỦ · 2 nhóm người dùng + cảnh báo ô nhập + job nền
+   ============================================================================ */
+function setPersonaMode(mode, { persist = true } = {}) {
+  STATE.personaMode = mode === "marketer" ? "marketer" : "casual";
+  if (persist) {
+    try { localStorage.setItem("sokinlPersonaMode", STATE.personaMode); } catch {}
+  }
+  document.querySelectorAll("[data-home-persona]").forEach(b => {
+    const on = b.dataset.homePersona === STATE.personaMode;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+}
+
+// Chế độ ở Trang chủ quyết định Playbook mặc định khi tạo Project (giống 2 tab trong Kit).
+function personaPlaybookId(kitId) {
+  const kit = kitId || "farm";
+  return STATE.personaMode === "marketer" ? `${kit}--pb-marketing-conversion` : `${kit}--pb-instant-social`;
+}
+
+function showHomeInputWarning() {
+  const inp = document.getElementById("say");
+  const bar = inp ? inp.closest(".chatbar") : null;
+  const hint = document.getElementById("homeSayHint");
+  if (bar) bar.classList.add("needs-input");
+  if (hint) {
+    hint.hidden = false;
+    hint.classList.add("show");
+  }
+  if (inp) {
+    inp.focus();
+    try { inp.scrollIntoView({ behavior: "smooth", block: "center" }); } catch {}
+  }
+}
+
+function clearHomeInputWarning() {
+  const inp = document.getElementById("say");
+  const bar = inp ? inp.closest(".chatbar") : null;
+  const hint = document.getElementById("homeSayHint");
+  if (bar) bar.classList.remove("needs-input");
+  if (hint) { hint.classList.remove("show"); hint.hidden = true; }
+}
+
+/* /api/quickstart giờ trả về trong ~1s kèm job nền viết kịch bản (xem server.mjs).
+   Hàm này poll job đó để cập nhật đúng 1 dòng trạng thái cho người dùng. */
+async function waitQuickstartDraft(jobId, statusEl) {
+  if (!jobId) return { state: "done" };
+  const t0 = Date.now();
+  for (let i = 0; i < 320; i++) {
+    try {
+      const r = await fetch(`/api/jobs/${encodeURIComponent(jobId)}`);
+      const jd = await r.json().catch(() => ({}));
+      const job = jd.job || jd || {};
+      const secs = Math.round((Date.now() - t0) / 1000);
+      const label = (job.currentStep && job.currentStep.label) || "";
+      if (statusEl && job.state === "running") {
+        statusEl.textContent = `⏳ Đang viết kịch bản v1… ${secs}s${label ? " · " + label : ""}`;
+      }
+      if (!job.state || ["done", "failed", "canceled", "interrupted"].includes(job.state)) {
+        if (statusEl) {
+          statusEl.textContent = job.state === "done"
+            ? "✓ Kịch bản v1 xong — mở Project để dựng hoặc chỉnh sửa tiếp."
+            : `⚠ Kịch bản v1 chưa xong (${job.state || "không rõ"}) — vẫn mở được Project, bấm Dựng video ở trang Project.`;
+        }
+        return job;
+      }
+    } catch {}
+    await new Promise(r => setTimeout(r, 1500));
+  }
+  if (statusEl) statusEl.textContent = "⏳ Kịch bản v1 vẫn chạy nền — mở Project trước cũng được.";
+  return { state: "running" };
+}
+
 function guessKitFor(v) {
   return /tiếng anh|i'm agree|con|lỗi/i.test(v) ? "english-learning"
     : /shop|sản phẩm|túi|mỹ phẩm/i.test(v) ? "product-promo"
@@ -4934,7 +5110,7 @@ async function sayVideoWithKit(v, kit) {
     const res = await fetch("/api/quickstart", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ prompt: v, kit, files: pendingFiles, product: intakeProduct(), style: intakeStyle() })
+      body: JSON.stringify({ prompt: v, kit, files: pendingFiles, product: intakeProduct(), style: intakeStyle(), personaMode: STATE.personaMode })
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.ok) {
@@ -4944,13 +5120,16 @@ async function sayVideoWithKit(v, kit) {
     try { localStorage.removeItem("sokinlDraft:" + kit); } catch {}
     const ds1 = document.getElementById("wsDraftSlot"); if (ds1) ds1.innerHTML = "";
     const p = data.project || {};
-    if (p.id) await fetch(`/api/projects/${encodeURIComponent(p.id)}/schematic`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ syncDraft: true }) }).catch(() => {});
-    box.innerHTML = `<div>✓ Đã tạo dự án <b>${esc(p.slug || p.id)}</b> · kiểu <b>${esc(byId[kit]?.name || kit)}</b>.
+    if (p.id) fetch(`/api/projects/${encodeURIComponent(p.id)}/schematic`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ syncDraft: true }) }).catch(() => {});
+    box.innerHTML = `<div>✓ Đã tạo Project <b>${esc(p.slug || p.id)}</b> · kiểu <b>${esc(byId[kit]?.name || kit)}</b> — xong trong vài giây.
       ${byId[kit] && !byId[kit].okNoAsset ? "Bạn có thể bấm vào kiểu này để thêm ảnh thật và dựng ngay." : ""}
+      <p class="chat-draftstatus" id="sayDraftStatus">⏳ Đang viết kịch bản v1…</p>
       <div style="margin-top:7px;display:flex;flex-wrap:wrap;gap:7px">
         <button class="btn primary" data-jump="${esc(kit)}">Mở trang dựng kiểu này →</button>
+        <a class="btn" href="/review/rev_${encodeURIComponent(p.id)}" target="_blank" rel="noreferrer">🎬 Mở cửa sổ FrameJam ↗</a>
       </div></div>`;
     bindJump(box);
+    waitQuickstartDraft(data.job?.id, box.querySelector("#sayDraftStatus"));
   } catch (err) {
     box.innerHTML = `<div>Không kết nối được với máy chủ: ${esc(err.message)}</div>`;
   } finally {
@@ -4962,7 +5141,12 @@ async function sayVideo() {
   const input = document.getElementById("say");
   const v = (input?.value || "").trim();
   const box = document.getElementById("reply");
-  if (!v) { input.focus(); return; }
+  // [FIX 2026-11-08] Bấm Tạo video khi ô trống: focus + viền cảnh báo + dòng nhắc chọn thẻ ý tưởng.
+  if (!v) {
+    showHomeInputWarning();
+    return;
+  }
+  clearHomeInputWarning();
   const guess = guessKitFor(v);
   const btn = document.getElementById("go");
   box.className = "reply show";
@@ -4974,13 +5158,13 @@ async function sayVideo() {
     return;
   }
 
-  box.innerHTML = `<div>⏳ Đang chọn kiểu phù hợp và tạo bản nháp cho: “${esc(v)}”…</div>`;
+  box.innerHTML = `<div>⏳ Đang tạo Project cho: “${esc(v)}”…</div>`;
   if (btn) { btn.disabled = true; btn.textContent = "Đang xử lý…"; }
   try {
     const res = await fetch("/api/quickstart", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ prompt: v, files: pendingFiles, product: intakeProduct(), style: intakeStyle() })
+      body: JSON.stringify({ prompt: v, files: pendingFiles, product: intakeProduct(), style: intakeStyle(), personaMode: STATE.personaMode })
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.ok) {
@@ -4989,7 +5173,7 @@ async function sayVideo() {
       return;
     }
     const p = data.project || {};
-    if (p.id) await fetch(`/api/projects/${encodeURIComponent(p.id)}/schematic`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ syncDraft: true }) }).catch(() => {});
+    if (p.id) fetch(`/api/projects/${encodeURIComponent(p.id)}/schematic`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ syncDraft: true }) }).catch(() => {});
     const kitId = data.route?.kit || guess;
     try { localStorage.removeItem("sokinlDraft:" + kitId); } catch {}
     const ds2 = document.getElementById("wsDraftSlot"); if (ds2) ds2.innerHTML = "";
@@ -4997,16 +5181,19 @@ async function sayVideo() {
     const needAsset = byId[kitId] && !byId[kitId].okNoAsset;
     const altKit = guess !== kitId && byId[guess] ? guess : null;
     const altNeed = altKit && !byId[altKit].okNoAsset;
-    box.innerHTML = `<div>✓ Đã chọn kiểu <b>${esc(kitName)}</b> và tạo nháp <b>${esc(p.slug || p.id)}</b>.
+    box.innerHTML = `<div>✓ Đã tạo Project <b>${esc(p.slug || p.id)}</b> · kiểu <b>${esc(kitName)}</b> — xong trong vài giây.
       ${needAsset
-        ? "Kiểu này nên có thêm vài tấm ảnh thật — bạn bấm nút bên dưới để đính kèm ảnh và dựng video nhé."
-        : "Bản nháp đã sẵn sàng — bạn bấm nút bên dưới để mở trang dựng ngay nhé."}
+        ? "Kiểu này nên có thêm vài tấm ảnh thật — mở Project để đính kèm ảnh rồi dựng nhé."
+        : "Cửa sổ Project đã mở được ngay; kịch bản v1 đang được viết ở chế độ nền."}
+      <p class="chat-draftstatus" id="sayDraftStatus">⏳ Đang viết kịch bản v1…</p>
       <div style="margin-top:7px;display:flex;flex-wrap:wrap;gap:7px">
         <button class="btn primary" data-jump="${esc(kitId)}">Mở kiểu ${esc(kitName)} để dựng →</button>
+        <a class="btn" href="/review/rev_${encodeURIComponent(p.id)}" target="_blank" rel="noreferrer">🎬 Mở cửa sổ FrameJam ↗</a>
         ${altKit ? `<button class="btn" data-alt="${esc(altKit)}">Đổi sang kiểu ${esc(byId[altKit].name)}${altNeed ? " (cần ảnh)" : ""}</button>` : ""}
       </div>
       ${data.route?.reason ? `<div style="margin-top:7px;font-size:11.5px;color:var(--muted)">Gợi ý từ hệ thống: ${esc(data.route.reason)}</div>` : ""}</div>`;
     bindJump(box);
+    waitQuickstartDraft(data.job?.id, box.querySelector("#sayDraftStatus"));
     const alt = box.querySelector("[data-alt]");
     if (alt) alt.addEventListener("click", () => sayVideoWithKit(v, alt.dataset.alt));
   } catch (err) {
@@ -5020,3 +5207,40 @@ async function sayVideo() {
 const q = new URLSearchParams(location.search);
 if (["list","grid"].includes(q.get("mode"))) STATE.stageMode = q.get("mode");
 render(q.get("type"));
+
+/* ============================================================================
+   MỞ CỬA SỔ FRAMEJAM — đăng ký review trước rồi mới mở (tránh "This project isn't here")
+   Giữ phiên tạm (ephemeral TTL) khi tab FrameJam còn mở.
+   ============================================================================ */
+function openFramejamWindow(projectId, mode) {
+  const fallback = `/review/rev_${encodeURIComponent(projectId)}`;
+  let win = null;
+  try { win = window.open("about:blank", "_blank"); } catch {}
+  const go = (url) => {
+    if (win && !win.closed) win.location.href = url;
+    else window.open(url, "_blank");
+  };
+  fetch(`/api/projects/${encodeURIComponent(projectId)}/framejam/open`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ mode: mode === "storyboard" ? "storyboard" : "video" }),
+  })
+    .then((r) => r.json().then((d) => ({ ok: r.ok, d })))
+    .then(({ d }) => go((d && (d.embeddedUrl || d.url)) || fallback))
+    .catch(() => go(fallback));
+  return true;
+}
+
+document.addEventListener(
+  "click",
+  (e) => {
+    const a = e.target && e.target.closest ? e.target.closest('a[href^="/review/rev_"], a[data-fj-open]') : null;
+    if (!a) return;
+    const href = a.getAttribute("href") || "";
+    const id = a.dataset.fjOpen || (href.startsWith("/review/rev_") ? decodeURIComponent(href.slice("/review/rev_".length)) : "");
+    if (!id) return;
+    e.preventDefault();
+    openFramejamWindow(id, a.dataset.fjMode || "video");
+  },
+  true
+);

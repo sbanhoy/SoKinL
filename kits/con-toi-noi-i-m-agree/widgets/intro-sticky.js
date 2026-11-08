@@ -10,8 +10,9 @@
       box-shadow: 8px 14px 0 var(--shadow); transform: rotate(-3deg); }
     .ist-note::before { content: ""; position: absolute; left: 50%; top: -24px; width: 200px; height: 48px; margin-left: -100px;
       background: rgba(255,255,255,0.65); border: 2px solid rgba(0,0,0,0.08); transform: rotate(2deg); }
-    .ist-text { position: relative; font: 400 70px/1.15 var(--font-display); color: var(--ink); text-align: center; display: block; }
-    .ist-strike { position: absolute; left: -16px; right: -16px; top: 52%; height: 12px; border-radius: 6px; background: var(--bad);
+    .ist-text { position: relative; font: 400 70px/1.15 var(--font-display); color: var(--ink); text-align: center; display: block;
+      max-width: 100%; overflow-wrap: break-word; word-break: normal; hyphens: auto; }
+    .ist-strike { position: absolute; left: 0; right: 0; top: 52%; height: 12px; border-radius: 6px; background: var(--bad);
       transform-origin: left center; transform: rotate(-3deg); display: block; }
     .ist-x { position: absolute; right: -40px; top: -60px; width: 130px; height: 130px; border-radius: 50%; border: 8px solid var(--bad);
       color: var(--bad); font: 700 84px/112px var(--font-display); text-align: center; background: var(--surface); display: block; }

@@ -50,10 +50,18 @@ const listFiles = (dir, prefix = "", depth = 1) => {
 
 export function safeProjectDir(id) {
   if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(id)) throw Object.assign(new Error("project id không hợp lệ"), { status: 400 });
-  const dir = path.join(WORKSPACE, id);
-  if (path.dirname(dir) !== WORKSPACE) throw Object.assign(new Error("project ngoài workspace"), { status: 400 });
-  if (!isDir(dir)) throw Object.assign(new Error(`không thấy project ${id}`), { status: 404 });
-  return dir;
+  const kitsRoot = path.join(WORKSPACE, "kits");
+  const candidates = [path.join(WORKSPACE, id), path.join(kitsRoot, id)];
+  for (const dir of candidates) {
+    const parent = path.dirname(dir);
+    if (parent !== WORKSPACE && parent !== kitsRoot) continue;
+    if (isDir(dir)) return dir;
+  }
+  if (id.startsWith("kit-")) {
+    const outSample = path.join(WORKSPACE, "out", id.slice(4), "sample-project");
+    if (isDir(outSample)) return outSample;
+  }
+  throw Object.assign(new Error(`không thấy project ${id}`), { status: 404 });
 }
 
 export function projectFiles(dir) {
@@ -86,12 +94,22 @@ export function projectFiles(dir) {
 export const KIT_MARKER = "sokinl-kit.json";
 
 function detectKit(dir) {
+  const base = path.basename(dir);
+  if (base.startsWith("kit-")) {
+    const directId = base.slice(4);
+    if (KITS[directId]) return KITS[directId];
+  }
   const theme = readJson(path.join(dir, "data", "theme.json"), {});
   const bySkill = kitForSkill(theme.skill_name);
   if (bySkill) return bySkill;
   // Template-copy kits share the same engine files, so new projects carry an explicit kit marker.
   const marker = readJson(path.join(dir, KIT_MARKER), {});
   if (marker && KITS[marker.kit]) return KITS[marker.kit];
+  for (const k of Object.keys(KITS)) {
+    if (base === k || base.startsWith(`${k}-`)) return KITS[k];
+  }
+  if (base.startsWith("house-review-")) return KITS.review || KITS.farm;
+  if (base.startsWith("english-")) return KITS["english-learning"] || KITS.farm;
   // Root-level script.json + explainer engine (older explainer projects have no marker).
   if (existsSync(path.join(dir, "explainer-engine.js")) && existsSync(path.join(dir, "script.json"))) return KITS.explainer;
   if (existsSync(path.join(dir, "data", "product.json")) || existsSync(path.join(dir, "data", "product.example.json"))) return KITS["product-promo"];
@@ -154,19 +172,35 @@ function isValidVideo(p) {
   return !!st && st.isFile() && st.size >= 100 * 1024;
 }
 
-function pickVideo(dir) {
+function pickVideo(dir, kitId = null) {
   const outDir = path.join(dir, "out");
   const rendersDir = path.join(dir, "renders");
   const candidates = [
     path.join(outDir, "master-9x16.mp4"),
+    path.join(outDir, "master-16x9.mp4"),
+    path.join(outDir, "master-1x1.mp4"),
+    path.join(outDir, "review.mp4"),
     path.join(rendersDir, "master-9x16.mp4"),
+    path.join(rendersDir, "master-16x9.mp4"),
+    path.join(rendersDir, "master-1x1.mp4"),
   ];
-  if (isDir(rendersDir)) {
-    for (const name of readdirSync(rendersDir)) {
-      if (name.endsWith(".mp4") && !name.endsWith(".partial.mp4") && !name.includes("-social")) {
-        candidates.push(path.join(rendersDir, name));
+  for (const sub of [outDir, rendersDir]) {
+    if (isDir(sub)) {
+      for (const name of readdirSync(sub)) {
+        if (name.endsWith(".mp4") && !name.endsWith(".partial.mp4") && !name.includes("-social")) {
+          candidates.push(path.join(sub, name));
+        }
       }
     }
+  }
+  const resolvedKitId = kitId || (path.basename(dir).startsWith("kit-") ? path.basename(dir).slice(4) : null);
+  if (resolvedKitId) {
+    const sharedOut = path.join(WORKSPACE, "out", resolvedKitId);
+    candidates.push(
+      path.join(sharedOut, "master-9x16.mp4"),
+      path.join(sharedOut, "master-16x9.mp4"),
+      path.join(sharedOut, "master-1x1.mp4"),
+    );
   }
   const found = candidates.find((p) => isValidVideo(p));
   if (!found) {
@@ -204,7 +238,7 @@ export function projectSummary(dir, id) {
   const cfg = rootScript ? {} : readJson(path.join(dir, "data", "timeline-config.json"), {});
   const productData = promo ? readJson(path.join(dir, "data", "product.json"), {}) : {};
   const gates = gateState(dir, kit);
-  const master = pickVideo(dir);
+  const master = pickVideo(dir, kit.id);
   const poster = existsSync(path.join(dir, "out", "poster.jpg"))
     ? "out/poster.jpg"
     : existsSync(path.join(dir, "renders", "cover.png"))
@@ -213,16 +247,21 @@ export function projectSummary(dir, id) {
         ? "renders/scene-strip.jpg"
         : existsSync(path.join(dir, "renders", "contact-sheet.jpg"))
           ? "renders/contact-sheet.jpg"
-          : null;
+          : existsSync(path.join(WORKSPACE, "out", kit.id, "poster.jpg"))
+            ? "out/poster.jpg"
+            : null;
   const rawDir = path.join(dir, "assets", "raw");
   const rawCount = isDir(rawDir) ? readdirSync(rawDir).filter((n) => !n.startsWith(".")).length : 0;
+  const relVideo = master
+    ? (master.startsWith(dir + path.sep) ? path.relative(dir, master) : `out/${path.basename(master)}`)
+    : null;
   return {
     id,
     dir,
     kit: kit.id,
     kitName: kit.name,
-    sample: /^(test5|demo)-/.test(id) || !!readJson(path.join(dir, "data", "quality.json"), {})?.mode?.includes?.("sample"),
-    title: (promo ? (productData.title || productData.shop?.name || productData.products?.[0]?.name) : null) || script.title || board.topic || brand.name || id,
+    sample: /^(test5|demo|kit)-/.test(id) || !!readJson(path.join(dir, "data", "quality.json"), {})?.mode?.includes?.("sample"),
+    title: (promo ? (productData.title || productData.shop?.name || productData.products?.[0]?.name) : null) || script.title || board.topic || brand.name || kit.name || id,
     brand: brand.name || "",
     style: detectStyle(dir) || kit.styleDefault,
     aspect: kitAspect(kit),
@@ -230,12 +269,12 @@ export function projectSummary(dir, id) {
     voice: musicOnly ? "không voice" : (script.voice?.voice || kit.voiceDefault),
     duration: rootScript ? explainerDuration(dir) : (timeline.duration || cfg.duration || null),
     hasVideo: !!master,
-    videoPath: master ? path.relative(dir, master) : null,
+    videoPath: relVideo,
     poster,
     gates,
     rawCount,
     facts: existsSync(path.join(dir, "data", "facts.md")),
-    updatedAt: statSafe(dir)?.mtime.toISOString() || null,
+    updatedAt: (master ? statSafe(master)?.mtime : statSafe(dir)?.mtime)?.toISOString() || null,
     status: master ? "rendered" : rootScript ? (existsSync(path.join(dir, "project-data.js")) ? "timeline" : "draft") : (timeline.scenes || timeline.duration) ? "timeline" : "draft",
   };
 }
@@ -250,21 +289,50 @@ export function invalidateProjectList() {
   _listCache = { at: 0, data: null };
 }
 
+// Tên project rác do phòng kiểm thử (QC-1000) tự sinh: không hiện trong danh sách người dùng
+const TEST_ARTIFACT_RE = /(^qc-?1000|^fixture-|^probe-|smoke-?test|^test\d+-|^verify-fix-|^kiem-tra-)/i;
+
 export function listProjects({ fresh = false } = {}) {
   const now = Date.now();
   if (!fresh && _listCache.data && now - _listCache.at < LIST_TTL_MS) return _listCache.data;
   const projects = [];
-  for (const name of readdirSync(WORKSPACE)) {
-    if (name.startsWith(".") || name === "sokinl-ai") continue;
-    const dir = path.join(WORKSPACE, name);
-    if (!isDir(dir)) continue;
-    const isProject = existsSync(path.join(dir, "data", "theme.json")) || existsSync(path.join(dir, "index.html"));
-    if (!isProject) continue;
-    try {
-      projects.push(projectSummary(dir, name));
-    } catch {}
+  const seen = new Set();
+  const scanRoots = [WORKSPACE, path.join(WORKSPACE, "kits")];
+  for (const rootDir of scanRoots) {
+    if (!isDir(rootDir)) continue;
+    for (const name of readdirSync(rootDir)) {
+      if (name.startsWith(".") || name === "sokinl-ai" || name === "kits" || seen.has(name)) continue;
+      if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(name)) continue;
+      // Rác phòng thử nghiệm (QC tự tạo project tên qc1000-*) không hiện cho người dùng
+      if (TEST_ARTIFACT_RE.test(name)) continue;
+      const dir = path.join(rootDir, name);
+      if (!isDir(dir)) continue;
+      const isProject = existsSync(path.join(dir, "data", "theme.json")) || existsSync(path.join(dir, "index.html")) || existsSync(path.join(dir, "data", "script.json"));
+      if (!isProject) continue;
+      try {
+        projects.push(projectSummary(dir, name));
+        seen.add(name);
+      } catch {}
+    }
   }
-  const out = projects.sort((a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || ""));
+  const outRoot = path.join(WORKSPACE, "out");
+  if (isDir(outRoot)) {
+    for (const kName of readdirSync(outRoot)) {
+      const virtualId = `kit-${kName}`;
+      if (seen.has(virtualId) || !KITS[kName]) continue;
+      const sampleDir = path.join(outRoot, kName, "sample-project");
+      if (!isDir(sampleDir)) continue;
+      try {
+        projects.push(projectSummary(sampleDir, virtualId));
+        seen.add(virtualId);
+      } catch {}
+    }
+  }
+  const out = projects.sort((a, b) => {
+    if (a.sample !== b.sample) return a.sample ? 1 : -1;
+    if (a.hasVideo !== b.hasVideo) return a.hasVideo ? -1 : 1;
+    return (b.updatedAt || "").localeCompare(a.updatedAt || "");
+  });
   _listCache = { at: now, data: out };
   return out;
 }
@@ -424,6 +492,13 @@ export function createProject({ kitId, slug, style, language, voice }) {
       if (ids.includes(styleId)) t.defaultStyle = styleId;
       writeFileSync(themePath, JSON.stringify(t, null, 2) + "\n");
     } catch {}
+    // Kit nhiều style (kinetic-type: 3 style trong một file CSS khoá bằng #root[data-style]) — ghi style đã chọn
+    // vào index.html; thiếu bước này thì mọi project ra cùng style dù theme.defaultStyle đã đổi.
+    try {
+      const htmlPath = path.join(target, "index.html");
+      const html = readFileSync(htmlPath, "utf8");
+      if (/data-style="[^"]*"/.test(html)) writeFileSync(htmlPath, html.replace(/data-style="[^"]*"/, `data-style="${styleId}"`));
+    } catch {}
     writeFileSync(path.join(target, KIT_MARKER), JSON.stringify({ kit: kit.id, aspect: kitAspect(kit) }, null, 2) + "\n");
     invalidateProjectList();
     return Promise.resolve({ ok: true, project: projectSummary(target, slug), log: `kit copied from ${path.basename(src)} → ${slug}` });
@@ -443,8 +518,33 @@ export function createProject({ kitId, slug, style, language, voice }) {
     return Promise.resolve({ ok: true, project: projectSummary(target, slug), log: `template copied → ${slug}` });
   }
 
+  // Fallback: nếu skillDir không tồn tại (trong sandbox) nhưng có sẵn out/<kitId>/sample-project hoặc kits/kit-<kitId>, copy trực tiếp
+  const skDir = skillDir(kit);
+  const newProjScript = path.join(skDir, "scripts", "new-project.mjs");
+  const fallbackSrc = [
+    path.join(WORKSPACE, "kits", `kit-${kit.id}`),
+    path.join(WORKSPACE, "out", kit.id, "sample-project"),
+  ].find((d) => isDir(d));
+
+  if (!existsSync(newProjScript) && fallbackSrc) {
+    const SKIP_DIR = /(^|\/)(renders|snapshots|out|node_modules|\.git|raw|vo)(\/|$)/;
+    cpSync(fallbackSrc, target, {
+      recursive: true,
+      filter: (from) => {
+        const rel = path.relative(fallbackSrc, from).split(path.sep).join("/");
+        if (!rel) return true;
+        if (SKIP_DIR.test(rel)) return false;
+        if (/^assets\/audio\/(vo|raw)(\/|$)/.test(rel)) return false;
+        return true;
+      },
+    });
+    writeFileSync(path.join(target, KIT_MARKER), JSON.stringify({ kit: kit.id, aspect: kitAspect(kit) }, null, 2) + "\n");
+    invalidateProjectList();
+    return Promise.resolve({ ok: true, project: projectSummary(target, slug), log: `sample copied from ${fallbackSrc} → ${slug}` });
+  }
+
   const args = [
-    path.join(skillDir(kit), "scripts", "new-project.mjs"),
+    newProjScript,
     target,
     `--style=${styleId}`,
     `--language=${language || kit.languageDefault}`,
@@ -532,8 +632,13 @@ export function resolveProjectFile(id, rel) {
   if (!allowed.some((p) => clean === p.replace(/\/$/, "") || clean.startsWith(p))) {
     throw Object.assign(new Error("file không nằm trong danh sách cho phép"), { status: 403 });
   }
-  if (!existsSync(full) || !statSafe(full).isFile()) throw Object.assign(new Error("không thấy file"), { status: 404 });
-  return full;
+  if (existsSync(full) && statSafe(full)?.isFile()) return full;
+  if (clean.startsWith("out/")) {
+    const kit = detectKit(dir);
+    const sharedFile = path.join(WORKSPACE, "out", kit.id, clean.slice(4));
+    if (existsSync(sharedFile) && statSafe(sharedFile)?.isFile()) return sharedFile;
+  }
+  throw Object.assign(new Error("không thấy file"), { status: 404 });
 }
 
 export { KIT_LIST };

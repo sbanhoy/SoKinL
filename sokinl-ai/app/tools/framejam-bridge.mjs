@@ -190,30 +190,46 @@ export function listFramejamCatalog() {
 
   if (!styles.length) styles.push(...FALLBACK_STYLES);
   if (!playbooks.length) playbooks.push(...FALLBACK_PLAYBOOKS);
-  return { ok: true, styles, playbooks };
+  // QC-1000 TC-0179: `dir` là đường dẫn tuyệt đối của kho catalog trên Mac mini — không rời khỏi máy chủ.
+  const publicItem = ({ dir: _dir, ...rest }) => rest;
+  return { ok: true, styles: styles.map(publicItem), playbooks: playbooks.map(publicItem) };
 }
 
-/** Chuyển file `.srt` hoặc `timeline.json` thành cấu trúc transcript JSON chuẩn của FrameJam (`{ words, paragraphs }`). */
+/** Chuyển file `.srt`, `timeline.json` hoặc word-timings JSON thành cấu trúc transcript FrameJam (`{ words, paragraphs }`). */
 export function buildFramejamTranscript(srtPath, timelinePath) {
   const words = [];
+  // QC-1000 TC-0268: hợp đồng skill v7 gửi thẳng word timings dạng JSON — `{words:[{t,s,e}]}`
+  // (script align) hoặc `[{text,start,end}]` (mảng phẳng). Nhận cả hai, không chỉ SRT/timeline.
+  const fromWordList = (list) => {
+    const out = [];
+    for (const w of Array.isArray(list) ? list : []) {
+      if (Array.isArray(w) && w.length >= 3) {
+        out.push({ text: String(w[0] || "").trim(), start: Number(Number(w[1] || 0).toFixed(3)), end: Number(Number(w[2] || w[1] || 0).toFixed(3)) });
+        continue;
+      }
+      if (!w || typeof w !== "object") continue;
+      const text = String(w.text ?? w.t ?? w.word ?? "").trim();
+      const start = Number(w.start ?? w.s ?? 0);
+      const end = Number(w.end ?? w.e ?? start);
+      if (!text) continue;
+      out.push({ text, start: Number(start.toFixed(3)), end: Number(Number(end || start).toFixed(3)) });
+    }
+    return out;
+  };
+  if (!words.length && srtPath && fs.existsSync(srtPath) && /\.json$/i.test(srtPath)) {
+    const doc = readJsonSafe(srtPath, null);
+    words.push(...(Array.isArray(doc) ? fromWordList(doc) : fromWordList(doc?.words)));
+  }
   const tl = timelinePath ? readJsonSafe(timelinePath, null) : null;
-  if (tl && tl.scenes) {
+  if (!words.length && tl && tl.scenes) {
     const scenes = Array.isArray(tl.scenes) ? tl.scenes : Object.values(tl.scenes);
     for (const sc of scenes) {
       for (const ln of sc.lines || []) {
-        for (const w of ln.words || []) {
-          if (Array.isArray(w) && w.length >= 3) {
-            words.push({
-              text: String(w[0] || "").trim(),
-              start: Number(Number(w[1] || 0).toFixed(3)),
-              end: Number(Number(w[2] || w[1] || 0).toFixed(3)),
-            });
-          }
-        }
+        words.push(...fromWordList(ln.words));
       }
     }
   }
-  if (!words.length && srtPath && fs.existsSync(srtPath)) {
+  if (!words.length && srtPath && fs.existsSync(srtPath) && !/\.json$/i.test(srtPath)) {
     const raw = fs.readFileSync(srtPath, "utf8").replace(/^\uFEFF/, "");
     const cueRe = /((?:\d+:)?\d{1,2}:\d{2}[.,]\d{1,3})\s*-->\s*((?:\d+:)?\d{1,2}:\d{2}[.,]\d{1,3})/;
     const toSec = (s) => s.replace(",", ".").split(":").map(Number).reduce((a, n) => a * 60 + n, 0);
@@ -237,6 +253,41 @@ export function buildFramejamTranscript(srtPath, timelinePath) {
   }
   if (!words.length) return null;
   return { words, paragraphs: [0] };
+}
+
+// Thư mục web của studio (thumbs, media)
+const STUDIO_WEB_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "web");
+
+/**
+ * Project vừa tạo, chưa render: sinh "bản nháp" 6 giây để cửa sổ FrameJam có cái mở ngay
+ * (timeline, ghim Pin, comment chạy được) thay vì báo "This project isn't here".
+ * Khung hình lấy từ ảnh mẫu của kit hoặc poster của chính project; có bản nháp rồi thì dùng lại.
+ */
+function ensureDraftVideo(dir) {
+  const outPath = path.join(dir, "out", "draft-9x16.mp4");
+  try {
+    if (fs.existsSync(outPath) && fs.statSync(outPath).size > 20000) return outPath;
+  } catch {}
+  try { fs.mkdirSync(path.join(dir, "out"), { recursive: true }); } catch {}
+  const quality = readJsonSafe(path.join(dir, "data", "quality.json"), {}) || {};
+  const theme = readJsonSafe(path.join(dir, "data", "theme.json"), {}) || {};
+  const kitId = String(quality.selected_kit || theme.kit || theme.selected_kit || "").trim();
+  const stills = [
+    kitId ? path.join(STUDIO_WEB_DIR, "thumbs", `${kitId}.jpg`) : null,
+    kitId ? path.join(STUDIO_WEB_DIR, "thumbs", `${kitId}.png`) : null,
+    path.join(dir, "out", "poster.jpg"),
+    path.join(dir, "renders", "cover.png"),
+  ].filter((p) => p && fs.existsSync(p));
+  const still = stills[0] || null;
+  const args = still
+    ? ["-y", "-loop", "1", "-i", still, "-t", "6", "-r", "30",
+       "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,format=yuv420p",
+       "-c:v", "libx264", "-preset", "veryfast", "-crf", "26", "-movflags", "+faststart", "-an", outPath]
+    : ["-y", "-f", "lavfi", "-i", "color=c=0x121216:s=1080x1920:d=6:r=30",
+       "-c:v", "libx264", "-preset", "veryfast", "-crf", "28", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", outPath];
+  const run = spawnSync("ffmpeg", args, { timeout: 90000 });
+  if (run.status === 0 && fs.existsSync(outPath) && fs.statSync(outPath).size > 10000) return outPath;
+  return null;
 }
 
 function findProjectMp4(dir, explicitPath = null) {
@@ -280,8 +331,15 @@ export function openVideoInFramejam(projectDir, opts = {}) {
   const prevMeta = readJsonSafe(metaPath, {}) || {};
   const script = readJsonSafe(path.join(dir, "data", "script.json"), {}) || readJsonSafe(path.join(dir, "script.json"), {}) || {};
   const title = String(opts.title || script.title || path.basename(dir)).trim();
-  const videoPath = findProjectMp4(dir, opts.videoPath);
-  if (!videoPath) throw new Error(`Không tìm thấy file MP4 để đưa vào FrameJam trong ${dir}`);
+  let videoPath = findProjectMp4(dir, opts.videoPath);
+  let draftMode = false;
+  // Chưa render thì mở bằng bản nháp 6s để người dùng vào chỉnh ngay, không chặn bằng lỗi.
+  if (!videoPath) {
+    videoPath = ensureDraftVideo(dir);
+    draftMode = Boolean(videoPath);
+  }
+  // QC-1000 TC-0178: thông điệp lỗi trả ra MCP/HTTP không được kèm đường dẫn tuyệt đối của Mac mini.
+  if (!videoPath) throw new Error(`Không tìm thấy file MP4 để đưa vào FrameJam trong «${path.basename(dir)}»`);
 
   const srtPath = [path.join(dir, "out", "captions.srt"), path.join(dir, "captions.srt")].find((p) => fs.existsSync(p)) || null;
   const timelinePath = path.join(dir, "data", "timeline.json");
@@ -295,7 +353,16 @@ export function openVideoInFramejam(projectDir, opts = {}) {
   const localVersionsJsonPath = path.join(dir, "data", "versions.json");
   const localVersionsData = readJsonSafe(localVersionsJsonPath, { versions: [], comments: [] }) || { versions: [], comments: [] };
   const prevLocalVer = localVersionsData.versions?.at(-1);
-  const versionNumber = prevLocalVer ? prevLocalVer.number + 1 : 1;
+  // Bấm "Mở cửa sổ FrameJam" nhiều lần không được sinh thêm v2, v3… cho cùng một bản dựng.
+  let srcStat = null;
+  try { srcStat = fs.statSync(videoPath); } catch {}
+  const sameSource = Boolean(
+    prevLocalVer && srcStat &&
+    prevLocalVer.sourcePath === videoPath &&
+    prevLocalVer.sourceSize === srcStat.size &&
+    Math.abs((prevLocalVer.sourceMtimeMs || 0) - srcStat.mtimeMs) < 1000
+  );
+  const versionNumber = sameSource ? prevLocalVer.number : (prevLocalVer ? prevLocalVer.number + 1 : 1);
   const ext = path.extname(videoPath) || ".mp4";
   const localVerRel = `out/versions/v${versionNumber}${ext}`;
   const localVerAbs = path.join(dir, localVerRel);
@@ -306,16 +373,20 @@ export function openVideoInFramejam(projectDir, opts = {}) {
     fs.copyFileSync(videoPath, localVerAbs);
   }
 
-  const noteText = opts.label || opts.note || (versionNumber === 1 ? "Bản dựng v1 (Gốc)" : `Bản sửa v${versionNumber}`);
+  const noteText = opts.label || opts.note || (draftMode ? "Bản nháp — project chưa render" : (versionNumber === 1 ? "Bản dựng v1 (Gốc)" : `Bản sửa v${versionNumber}`));
   const localVerEntry = {
     number: versionNumber,
     label: `v${versionNumber}`,
-    note: noteText,
+    note: sameSource ? prevLocalVer.note : noteText,
     videoPath: localVerRel,
-    createdAt: nowIso,
+    createdAt: sameSource ? prevLocalVer.createdAt : nowIso,
     wordCount: transcript?.words?.length || 0,
+    sourcePath: videoPath,
+    ...(srcStat ? { sourceSize: srcStat.size, sourceMtimeMs: srcStat.mtimeMs } : {}),
   };
-  localVersionsData.versions = [...(localVersionsData.versions || []), localVerEntry];
+  localVersionsData.versions = sameSource
+    ? [...(localVersionsData.versions || []).slice(0, -1), localVerEntry]
+    : [...(localVersionsData.versions || []), localVerEntry];
   writeJsonAtomic(localVersionsJsonPath, localVersionsData);
 
   for (const reviewsDir of resolveReviewDirs(dir)) {
@@ -1747,7 +1818,12 @@ export function resolveFramejamReviewContext(idOrDir, workspaceRoot = null, mode
               note: v.note || `v${v.number || 1}`,
               createdAt: v.createdAt || nowIso,
             }))
-          : [{ number: 1, videoPath: path.join(dir, "out", "master-9x16.mp4"), note: "Bản dựng v1 (Gốc)", createdAt: nowIso }],
+          : (() => {
+              // Chỉ khai báo v1 khi bản dựng THẬT SỰ tồn tại; project chưa render thì để trống version
+              // thay vì trỏ vào file không có (FrameJam sẽ hiện "video couldn't be loaded").
+              const v1 = path.join(dir, "out", "master-9x16.mp4");
+              return fs.existsSync(v1) ? [{ number: 1, videoPath: v1, note: "Bản dựng v1 (Gốc)", createdAt: nowIso }] : [];
+            })(),
         comments: versionsData.comments || [],
         batches: [],
       };
@@ -2293,13 +2369,16 @@ export function generateFramejamFeedbackPrompt(idOrDir, opts = {}, workspaceRoot
   }
 
   const lines = [];
+  // QC-1000 TC-0175: Markdown trả ra MCP/HTTP chỉ nêu đường dẫn tương đối trong project,
+  // không kèm đường dẫn tuyệt đối của Mac mini.
+  const relPath = (p) => (p ? path.relative(ctx.projectDir || process.cwd(), p).split(path.sep).join("/") : p);
   lines.push(`# ${isSb ? "Storyboard" : "Video"} feedback: ${review.title} (v${verObj.number})`);
   lines.push("");
   if (isSb && Array.isArray(verObj.panels)) {
-    lines.push(`Storyboard: ${verObj.panels.length} panels${verObj.panelsDir ? ` from \`${verObj.panelsDir}\`` : ""}`);
-    verObj.panels.forEach((p, i) => lines.push(`  ${i + 1}. \`${p.sourcePath || p.image}\`${p.title ? ` — ${p.title}` : ""}`));
+    lines.push(`Storyboard: ${verObj.panels.length} panels${verObj.panelsDir ? ` from \`${relPath(verObj.panelsDir)}\`` : ""}`);
+    verObj.panels.forEach((p, i) => lines.push(`  ${i + 1}. \`${relPath(p.sourcePath || p.image)}\`${p.title ? ` — ${p.title}` : ""}`));
   }
-  if (verObj.videoPath) lines.push(`Render: \`${verObj.videoPath}\``);
+  if (verObj.videoPath) lines.push(`Render: \`${relPath(verObj.videoPath)}\``);
   lines.push(`Review: ${baseUrl}/review/${review.id}`);
   lines.push("");
 

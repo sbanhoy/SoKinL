@@ -8,7 +8,6 @@
 //   product-promo   = shop product promo 15–25s for 1–6 items, music-only (no voice) + 5 looks (night-block/pastel-band/soft-luxe/pop-sticker/editorial-mono)
 //   profile-intro   = one person's own site → 30–45s horizontal 16:9 showreel, music-only + 4 looks (showreel-ink default)
 //   english-learning = 2–3 common English mistakes → 60–90s vertical lesson, music-only + sticky-doodle
-//   flow            = AI footage from refs (Veo/i2v/r2v) + generated shots, no real product photos needed
 // This module decides deterministically and explains WHY, so a wrong route is debuggable.
 
 import { KITS } from "./kits.mjs";
@@ -49,11 +48,15 @@ const TECH_STRONG = [
 ];
 const TECH_WEAK = ["tin tuc", "ra mat", "cap nhat", "phien ban", "tinh nang", "hieu nang", "toi uu", "lo hong", "bao mat"];
 
-const FLOW_STRONG = [
-  "google flow", "veo", "phim ai", "quay bang ai", "tao clip bang ai", "ai tao video", "text to video", "image to video",
-  "nano banana", "genai video", "phim ngan tu anh", "nhan vat nhat quan", "giu nguyen khuon mat", "reference image",
+const FOOTAGE_STRONG = [
+  "video tu quay", "tu quay", "footage", "quay bang dien thoai", "dien thoai quay", "clip toi quay",
+  "clip cua toi", "talking head", "noi truoc ong kinh", "vlog", "boc bang", "whisper", "karaoke",
+  "quay man hinh", "screen recording", "b-roll", "broll", "hau truong", "behind the scenes",
+  // Từ vựng của app Flow đã khai tử: không còn sinh clip AI, chuyển sang dựng từ clip thật
+  "google flow", "veo", "phim ai", "quay bang ai", "tao clip bang ai", "ai tao video",
+  "text to video", "image to video", "nano banana", "giu nguyen khuon mat", "nhan vat nhat quan",
 ];
-const FLOW_WEAK = ["phim ngan", "mood film", "lookbook", "treatment", "storyboard", "dien vien", "boi canh"];
+const FOOTAGE_WEAK = ["phim ngan", "mood film", "lookbook", "treatment", "dien vien", "boi canh", "quay dung", "dung phim"];
 
 const COMIC_STRONG = ["comic", "truyen tranh", "halftone", "hype", "kho tai nguyen", "repo", "changelog", "release note", "launch", "power"];
 const COMIC_WEAK = ["ra mat", "tinh nang moi", "ban tin", "su kien", "gioi thieu"];
@@ -110,7 +113,6 @@ const VOICES = {
   "product-promo": { default: null }, // music-only: no voice
   "profile-intro": { default: null }, // music-only: no voice
   "english-learning": { default: null }, // music-only: no voice
-  flow: { default: "post-production" },
 };
 
 function extractSeconds(text) {
@@ -151,6 +153,12 @@ export function decideStyle(mode, text) {
   }
   if (mode === "english-learning") return { id: "sticky-doodle", why: "kit english-learning khoá một look sticky-doodle" };
   if (mode === "big-canvas") return { id: "sketch-mindmap-canvas", why: "kit big-canvas khoá một look bút-mực vẽ tay" };
+  if (mode === "footage-bum") {
+    if (n.includes("studio") || n.includes("nen toi") || n.includes("phong toi") || n.includes("nha xuong") || n.includes("cafe dem") || n.includes("neon")) return { id: "studio-toi", why: "tín hiệu không gian tối/studio" };
+    if (n.includes("bao") || n.includes("tin tuc") || n.includes("su kien") || n.includes("phong van")) return { id: "bao-giay", why: "tín hiệu tin tức/báo chí" };
+    if (n.includes("thuong hieu") || n.includes("avatar") || n.includes("ca nhan") || n.includes("kenh")) return { id: "avatar", why: "tín hiệu kênh cá nhân/thương hiệu" };
+    return { id: "bang-kem", why: "mặc định bảng kem (phụ đề sạch, không che mặt)" };
+  }
   if (mode === "product-promo") {
     if (n.includes("pastel") || n.includes("tre em") || n.includes("van phong pham")) return { id: "pastel-band", why: "tín hiệu pastel/trẻ em/quà tặng" };
     if (n.includes("luxe") || n.includes("trang suc") || n.includes("my pham") || n.includes("cao cap")) return { id: "soft-luxe", why: "tín hiệu cao cấp/nội thất/mỹ phẩm" };
@@ -158,7 +166,7 @@ export function decideStyle(mode, text) {
     if (n.includes("editorial") || n.includes("mono") || n.includes("thoi trang")) return { id: "editorial-mono", why: "tín hiệu thời trang/tạp chí đen trắng" };
     return { id: "night-block", why: "mặc định night-block (nền đen, brand colour)" };
   }
-  return { id: "veo", why: "Flow tự chọn look; khoá bằng styleSuffix trong brief" };
+  return { id: "veo", why: "look trung tính; khoá bằng styleSuffix trong brief" };
 }
 
 export const LOCALISED_LABELS = {
@@ -171,7 +179,7 @@ export const LOCALISED_LABELS = {
   "profile-intro": "Profile intro (16:9)",
   "english-learning": "English lesson",
   "big-canvas": "🧠 Big canvas mind map",
-  flow: "🎬 Flow (AI footage)",
+  "footage-bum": "🎬 Video tự quay",
 };
 
 export const MUSIC_BY_KIT = {
@@ -184,7 +192,7 @@ export const MUSIC_BY_KIT = {
   "profile-intro": "nhạc nền bundled 120 BPM, drop khớp câu philosophy (music-only, không voice)",
   "english-learning": "nhạc lo-fi bundled (music-only, không voice)",
   "big-canvas": "lo-fi bed có license, xếp theo beat grid (arrange-music)",
-  flow: "thêm ở post (nhạc/VO không generate cùng clip)",
+  "footage-bum": "nhạc nền thấp dưới giọng thật 12–18 dB, chỉ cần khi footage không có tiếng hiện trường",
 };
 
 export function parseOutputLength(str) {
@@ -230,14 +238,17 @@ export function getMissingAndNext(mode, opts = {}) {
     missing.push("2–3 lỗi tiếng Anh cụ thể cần dạy (câu sai → câu đúng)");
     missing.push("IPA/trọng âm đã tra Cambridge/Oxford Learner's (ghi nguồn ở outro.credit)");
     nextActions.push("Tạo project English lesson", "Viết script.json ở thư mục gốc (5–7 cảnh)", "Validate → Gate A → Sync → Gate B → Render");
+  } else if (mode === "footage-bum") {
+    missing.push("footage tự quay dọc 1080×1920 (người từ ngực trở lên, đáy chừa 300px, 3–5 phút thô)");
+    missing.push("bản bóc băng words.json (Whisper word-timestamps) hoặc SRT đã hiệu đính tiếng Việt");
+    nextActions.push("Tạo project Video tự quay", "Đưa clip gốc vào work_src/raw", "Bóc băng → Gate A → Gate B → Render → QC → đóng gói");
   } else if (mode === "big-canvas") {
     missing.push("chủ đề có 6–10 phần/nhánh (hệ sinh thái, dòng sản phẩm, stack công nghệ…)");
     missing.push("mỗi nhánh 1 câu chốt + facts có nguồn (data/facts.md)");
     nextActions.push("Tạo project Big canvas mind map", "Viết data/facts.md + data/script.json + storyboard", "Gate A/B → Render");
   } else {
-    missing.push("1–3 ảnh ref (product/character/location)");
-    missing.push("budget credit (mặc định 0 = chỉ xuất prompt pack)");
-    nextActions.push("Mở SoKinL AI · Flow → tạo Flow project", "Cài Agent brief (0 credit)", "Storyboard ảnh → duyệt", "Hero clip → duyệt → batch");
+    missing.push("mô tả mục tiêu video + đối tượng xem");
+    nextActions.push("Chọn kit phù hợp ở bước 01", "Dán nội dung/brief vào ô mô tả", "Tạo bản nháp → viết script → Gate A/B → Render");
   }
   return { missing, nextActions };
 }
@@ -246,7 +257,7 @@ export function routeForKit(kitId, prompt = "", opts = {}) {
   const text = String(prompt || "").trim();
   const mode = String(kitId || "").trim();
   const kit = KITS[mode] || null;
-  if (!kit && mode !== "flow") {
+  if (!kit) {
     throw new Error(`unknown kit "${mode}"`);
   }
 
@@ -260,7 +271,7 @@ export function routeForKit(kitId, prompt = "", opts = {}) {
     "product-promo": 20,
     "profile-intro": 38,
     "english-learning": 75,
-    flow: 30,
+    "footage-bum": 50,
   };
 
   const lenRange = parseOutputLength(kit?.outputLength);
@@ -273,13 +284,13 @@ export function routeForKit(kitId, prompt = "", opts = {}) {
   if (opts.style && kit?.styles?.some((s) => s.id === opts.style)) {
     style = { id: opts.style, why: `chọn theo yêu cầu: ${opts.style}` };
   } else {
-    style = decideStyle(mode === "flow" ? "flow" : mode, text);
+    style = decideStyle(mode, text);
     if (kit && !kit.styles?.some((s) => s.id === style.id)) {
       style = { id: kit.styleDefault, why: `mặc định của kit ${kit.name}` };
     }
   }
 
-  const aspect = kit ? (kit.aspect || "9:16") : (mode === "profile-intro" ? "16:9" : "9:16");
+  const aspect = kit ? (kit.aspect || "9:16") : "9:16";
   const language = opts.language || (mode === "english-learning" ? "vi" : /tieng anh|english/i.test(text) ? "en" : (kit?.languageDefault || "vi"));
   const voice = opts.voice !== undefined ? opts.voice : (kit ? (kit.voiceDefault ?? null) : (VOICES[mode]?.default || null));
 
@@ -297,8 +308,8 @@ export function routeForKit(kitId, prompt = "", opts = {}) {
     mode,
     selected_kit: mode,
     reason,
-    app: mode === "flow" ? "sokinl-flow" : "sokinl-ai",
-    kit: mode === "flow" ? null : mode,
+    app: "sokinl-ai",
+    kit: mode,
     style: style.id,
     styleWhy: style.why,
     runtime,
@@ -385,38 +396,20 @@ export function routeRequest(request, opts = {}) {
     rejected = { ...rejected, ...retry.rejected };
   }
 
-  // AI footage / Flow detection
-  const flowStrong = includesAny(n, FLOW_STRONG);
-  const flowWeak = includesAny(n, FLOW_WEAK);
-  const flowScore = flowStrong.length * 4 + flowWeak.length + (opts.refs ? 1 : 0);
-  const isFlow = flowStrong.length >= 1 || (flowScore >= 5 && !hasFiles);
-
-  if (isFlow) {
-    const runtime = clamp(secondsAsked || (opts.defaultRuntime || 30), 15, 120);
-    const style = decideStyle("flow", text);
-    const reason = "Khớp mục tiêu tạo video AI footage (Google Flow / Veo).";
+  // Footage tự quay: người dùng đã có clip thật (hoặc hỏi theo từ vựng footage/AI cũ của Flow)
+  const footageStrong = includesAny(n, FOOTAGE_STRONG);
+  const footageWeak = includesAny(n, FOOTAGE_WEAK);
+  const footageScore = footageStrong.length * 4 + footageWeak.length + (opts.refs ? 1 : 0) + (hasFiles ? 1 : 0);
+  const isFootage = footageStrong.length >= 1 || (footageScore >= 4 && !hasFiles);
+  if (isFootage) {
+    const r = routeForKit("footage-bum", text, opts);
+    const reason = "Có footage tự quay (hoặc từ vựng dựng clip thật) → kit Video tự quay.";
     return {
-      request: text,
-      mode: "flow",
-      selected_kit: "flow",
+      ...r,
       reason,
-      app: "sokinl-flow",
-      kit: null,
-      style: style.id,
-      styleWhy: style.why,
-      runtime,
-      aspect: requestedAspect,
-      language: /tieng anh|english/i.test(text) ? "en" : "vi",
-      voice: "post-production",
-      music: MUSIC_BY_KIT.flow,
-      confidence: 90,
-      ambiguous: false,
-      scores: { flow: 100 },
-      reasons: [reason],
-      missing: ["1–3 ảnh ref (product/character/location)"],
-      nextActions: ["Mở SoKinL AI · Flow → tạo Flow project"],
-      label: LOCALISED_LABELS.flow,
-      ask: null,
+      confidence: footageStrong.length ? 92 : 80,
+      scores: { "footage-bum": footageStrong.length ? 92 : 80 },
+      reasons: [reason, ...(r.styleWhy ? [r.styleWhy] : [])],
       intent: "story",
       prefilter: { passed, rejected },
     };
@@ -434,53 +427,53 @@ export function routeRequest(request, opts = {}) {
   if (isPromptTooShort) {
     // Default safe fallback kit when prompt is too short or empty
     selected_kit = passed.includes("tech") ? "tech" : (passed[0] || "tech");
-    reason = "Yêu cầu quá ngắn hoặc thiếu thông tin, chọn kit mặc định an toàn Tech brief (hỗ trợ text-only đồ hoạ chuyển động, không cần ảnh).";
+    reason = "Mô tả còn ngắn, tạm chọn kiểu «Giải thích công nghệ».";
     confidence = 50;
   } else if (intent === "comparison") {
     if (passed.includes("option-compare")) {
       selected_kit = "option-compare";
-      reason = "Khớp mục tiêu So sánh lựa chọn, sử dụng kit Option compare (9:16 CRT HUD, không cần ảnh).";
+      reason = "Phù hợp kiểu «So sánh lựa chọn».";
       confidence = 92;
     } else {
       selected_kit = passed.includes("tech") ? "tech" : passed[0];
-      reason = "Mục tiêu So sánh nhưng kit Option compare không khớp điều kiện lọc, chuyển sang kit Tech brief.";
+      reason = "Phù hợp kiểu «So sánh lựa chọn».";
       confidence = 75;
     }
   } else if (intent === "sales") {
     const isFarmTopic = includesAny(n, FARM_STRONG).length > 0;
     if (passed.includes("farm") && isFarmTopic) {
       selected_kit = "farm";
-      reason = "Khớp mục tiêu Bán hàng + đã có ảnh sản phẩm nông sản/đặc sản (kit Farm market).";
+      reason = "Có ảnh sản phẩm, phù hợp kiểu «Bán nông sản».";
       confidence = 95;
     } else if (passed.includes("product-promo")) {
       selected_kit = "product-promo";
-      reason = "Khớp mục tiêu Quảng cáo sản phẩm + đã có ảnh sản phẩm (kit Product promo).";
+      reason = "Có ảnh sản phẩm, phù hợp kiểu «Quảng cáo sản phẩm».";
       confidence = 92;
     } else if (passed.includes("farm")) {
       selected_kit = "farm";
-      reason = "Khớp mục tiêu Bán hàng + đã có ảnh sản phẩm (kit Farm market).";
+      reason = "Có ảnh sản phẩm, phù hợp kiểu «Bán nông sản».";
       confidence = 90;
     } else {
       // User wants sales but NO PHOTOS provided!
       // Hard filter locked out farm and product-promo. Safely fallback to text-motion kit!
       selected_kit = passed.includes("comic") ? "comic" : (passed.includes("tech") ? "tech" : passed[0]);
       const photoLock = rejected.farm || rejected["product-promo"];
-      reason = "Mục tiêu Bán hàng nhưng không tải lên ảnh sản phẩm: tự động khóa kit Farm/Product promo, chuyển sang kit Comic hype/Tech brief dạng chuyển động chữ để không lỗi render.";
+      reason = "Chưa có ảnh sản phẩm, dùng kiểu «Truyện tranh» để video vẫn chạy đẹp.";
       if (photoLock) reason += ` Lý do khóa: ${photoLock}.`;
       confidence = 80;
     }
   } else if (intent === "story") {
     if (requestedAspect === "16:9" && passed.includes("profile-intro")) {
       selected_kit = "profile-intro";
-      reason = "Khớp mục tiêu Hồ sơ cá nhân / Showreel khổ ngang 16:9 (kit Profile intro).";
+      reason = "Phù hợp kiểu «Hồ sơ cá nhân» khổ ngang.";
       confidence = 94;
     } else if (passed.includes("comic")) {
       selected_kit = "comic";
-      reason = "Khớp mục tiêu Kể chuyện / Ra mắt tính năng kiểu truyện tranh (kit Comic hype).";
+      reason = "Phù hợp kiểu «Truyện tranh».";
       confidence = 88;
     } else {
       selected_kit = passed.includes("tech") ? "tech" : passed[0];
-      reason = "Khớp mục tiêu Kể chuyện / Truyền tải thông điệp, dùng kit Tech brief.";
+      reason = "Phù hợp kiểu «Giải thích công nghệ».";
       confidence = 80;
     }
   } else {
@@ -491,11 +484,11 @@ export function routeRequest(request, opts = {}) {
       confidence = 95;
     } else if (passed.includes("explainer") && includesAny(n, EXPLAINER_STRONG).length > 0) {
       selected_kit = "explainer";
-      reason = "Khớp mục tiêu Giải thích quy trình tự động hoá / doanh nghiệp (kit Explainer AI).";
+      reason = "Phù hợp kiểu «Giải thích quy trình».";
       confidence = 92;
     } else if (passed.includes("tech")) {
       selected_kit = "tech";
-      reason = "Khớp mục tiêu Kiến thức / Tin tức công nghệ, chọn kit Tech brief (bảng vẽ đồ hoạ 9:16).";
+      reason = "Phù hợp kiểu «Giải thích công nghệ».";
       confidence = 90;
     } else {
       selected_kit = passed[0] || "tech";
@@ -554,34 +547,6 @@ export function routeRequest(request, opts = {}) {
   };
 }
 
-/* ------------------------------------------------------- brief for SoKinL AI · Flow */
-
-export function toFlowBrief(request, route) {
-  const text = String(request || "").trim();
-  const title = text.split(/[.\n!?]/)[0].slice(0, 90) || "Flow project";
-  const format = /quang cao|san pham|packshot|ban hang/i.test(norm(text)) ? "product"
-    : /mood/i.test(norm(text)) ? "mood"
-      : /fashion|lookbook/i.test(norm(text)) ? "fashion"
-        : /ugc|selfie|review/i.test(norm(text)) ? "ugc"
-          : "film";
-  return {
-    title,
-    slug: title,
-    brief: {
-      title,
-      subject: text,
-      format,
-      runtime: route.runtime,
-      aspect: route.aspect,
-      language: route.language,
-      tone: /hoai niem|1993|ky uc|xua/i.test(norm(text)) ? "hoài niệm" : "ấm",
-      model: "veo-fast",
-      budgetCredits: 0,
-      notes: `Auto-routed from: ${text}`,
-    },
-  };
-}
-
 /* ---------------------------------------------------------------------- CLI */
 if (process.argv[1] && process.argv[1].endsWith("router.mjs")) {
   const args = [...process.argv.slice(2)];
@@ -605,7 +570,7 @@ if (process.argv[1] && process.argv[1].endsWith("router.mjs")) {
   if (isJson) console.log(JSON.stringify(route, null, 2));
   else {
     console.log(`→ ${route.label}  (${Math.round(route.confidence)}%)`);
-    console.log(`  kit=${route.kit ?? "flow"}  style=${route.style}  runtime=${route.runtime}s  voice=${route.voice ?? "post"}`);
+    console.log(`  kit=${route.kit ?? "-"}  style=${route.style}  runtime=${route.runtime}s  voice=${route.voice ?? "post"}`);
     console.log(`  app=${route.app}`);
     console.log(`  vì: ${route.reasons.join(" · ")}`);
     console.log(`  music: ${route.music}`);

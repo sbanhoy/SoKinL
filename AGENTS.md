@@ -226,3 +226,15 @@ Anh Long trả token, nên **không để 1 khung chat phình to**. Đo bằng `
 - Task nào đụng `*.html`/`*.css`/UI thì acceptance phải có một dòng `qc=bash tools/impeccable-agent.sh check <scope>`; FAIL = không được merge.
 - Trước khi thiết kế: `bash tools/impeccable-agent.sh context <dir>` để nạp `PRODUCT.md`/`DESIGN.md`, và `floor` để đọc sàn chất lượng.
 - DSH không có design hook, nên agent phải tự chạy cầu; không được bỏ qua vì "đã quen tay".
+
+## 15. Nghiệm thu bằng trình duyệt thật (2026-11-09, lệnh anh Long — luật cứng)
+
+Báo "xong" chỉ được tính khi **đã mở trình duyệt bấm thử như người dùng thật**. Script terminal, curl, unit test, `/health` 200 đều **không** phải bằng chứng.
+
+- Công cụ tối thiểu: `node tools/browse.mjs <url> <out.png> [--wait 3000] [--click "sel"] [--js "expr"]` (Chrome thật qua puppeteer-core trong `hypit-lab/probe/node_modules`) hoặc Chrome thật của máy. Ảnh chụp để trong `tmp/eyes/`.
+- Checklist bắt buộc cho mọi thay đổi UI `studio.kimminso.com`:
+  1. **Video mẫu**: bấm Play 4 thẻ ở trang chủ (Dạy con tiếng Anh, Bán nông sản, Giải thích công nghệ, So sánh lựa chọn) → phải có hình, có tiếng, `video.currentTime` chạy, `readyState ≥ 3`, không iframe YouTube, không "Lỗi 153".
+  2. **Danh sách Projects**: không còn project rác kiểu `qc1000-*`, `fixture-*`, `probe-*`, `test<N>-*`, `verify-fix-*`.
+  3. **Cửa sổ FrameJam**: tạo 1 project → bấm "Mở cửa sổ FrameJam" → phải ra trình dựng (video hoặc bản nháp + timeline + ghim Pin + Transcript), **không** được hiện "This project isn't here" hay kẹt "Loading project".
+- Bằng chứng phải nằm trong báo cáo: ảnh `tmp/eyes/*.png` + output JSON của lần kiểm (không mô tả suông).
+- Nếu chưa kiểm được bằng trình duyệt thì nói thẳng "chưa nghiệm thu", không được nói "xong".

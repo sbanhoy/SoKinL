@@ -622,6 +622,105 @@ runner.registerCustom("deliver", async (ctx) => {
   } catch {}
 });
 
+/* ---------------------------------------------------------------------------
+   [FIX 2026-11-08] Ba bước nặng của /api/quickstart chuyển sang job nền.
+   Mỗi handler đọc ctx.meta.intake (đã ghi data/intake.json) nên chạy lại/resume đều đúng project.
+   Thứ tự cố định: drive → media → draft → style.
+   --------------------------------------------------------------------------- */
+runner.registerCustom("quickstart-drive", async (ctx) => {
+  const dir = ctx.projectDir;
+  const urls = (ctx.meta?.driveLinks || []).map(String).filter((u) => /^https?:\/\//.test(u));
+  if (!urls.length) return;
+  for (const url of urls) {
+    const r = await downloadDrive(url, dir);
+    ctx.log(r?.ok === false ? `✕ Drive ${url}: ${r.error || "lỗi"}` : `✓ Drive ${url}`, "system");
+  }
+});
+
+runner.registerCustom("quickstart-media", async (ctx) => {
+  const dir = ctx.projectDir;
+  const kitId = String(ctx.meta?.kitId || "");
+  if (!DRAFT_KITS.has(kitId)) return;
+  // macOS không có `python` (chỉ python3) — dùng python3 để ingest ảnh/clip thật sự chạy.
+  await ctx.cmd(`python3 scripts/ingest-raw-media.py assets/raw`);
+  await execFileAsync("node", [path.join(APP_DIR, "tools", "media-vision.mjs"), dir], { cwd: dir, env: envFor(), timeout: 180000 });
+  const popoutScript = path.join(WORKSPACE, "tools", "vfx", "popout.py");
+  if (existsSync(popoutScript)) {
+    await execFileAsync("python3", [popoutScript, dir], { cwd: dir, env: envFor(), timeout: 180000 });
+  }
+});
+
+runner.registerCustom("quickstart-draft", async (ctx) => {
+  const dir = ctx.projectDir;
+  const meta = ctx.meta || {};
+  const kitId = String(meta.kitId || "");
+  const kit = KITS[kitId];
+  if (!kit) throw new Error(`kit "${kitId}" không có trong meta của job`);
+  const productLine = String(meta.productLine || meta.intake?.prompt || "");
+  const product = meta.product || null;
+  const route = meta.route || {};
+  const framejamStyleId = meta.framejamStyleId || "";
+  const playbookId = meta.playbookId || "";
+  const personaMode = meta.personaMode === "marketer" ? "marketer" : "casual";
+
+  if (DRAFT_KITS.has(kitId)) {
+    const r = await execFileAsync(
+      "node",
+      [
+        path.join(APP_DIR, "tools", "simple-draft.mjs"),
+        "--project", dir,
+        "--kit", kitId,
+        "--prompt", productLine,
+        "--runtime", String(route.runtime || 30),
+        ...(product ? ["--product", JSON.stringify(product)] : []),
+      ],
+      { cwd: dir, env: envFor(), timeout: 6 * 60 * 1000 },
+    );
+    if (!r.ok) throw new Error(`simple-draft lỗi: ${String(r.stderr || r.stdout || "").slice(-400)}`);
+    ctx.log(String(r.stdout || "").trim().slice(-1200), "system");
+    // Merge, never overwrite: the draft records `engine` (cloud-llm / agy / ollama / fallback) and the
+    // old write dropped it, so nobody could tell which model wrote the script.
+    try {
+      const qPath = path.join(dir, "data", "quality.json");
+      let prev = {};
+      try {
+        prev = JSON.parse(readFileSync(qPath, "utf8"));
+      } catch {}
+      writeJsonAtomic(qPath, { ...prev, mode: "auto-draft", selected_kit: kitId, playbookId, styleId: framejamStyleId, personaMode, reason: route.reason, note: route.reason, ...(product ? { product } : {}) });
+    } catch {}
+    return;
+  }
+
+  // [GEMINI-V5 — làm thay DSH]: Chuyển đổi nội dung mô tả của người dùng vào đúng schema của 10+ kit chuyên biệt
+  // (hiring, learning-path, myth-busting, travel-spot, english-listening, niche-explainer, whiteboard-draw...)
+  // để khi bấm Dựng video trên 16 kit không bị lệch dữ liệu hoặc crash build-timeline.
+  try {
+    await adaptKitTemplateDraft(dir, kitId, productLine, product);
+  } catch (err) {
+    ctx.log(`adaptKitTemplateDraft: ${err?.message || err}`, "system");
+  }
+  const target = ROOT_SCRIPT_KITS.has(kitId)
+    ? "script.json (thư mục gốc project)"
+    : kitId === "product-promo"
+      ? "data/product.json (thư mục data/)"
+      : kitId === "profile-intro"
+        ? "data/profile.json + data/facts.md"
+        : "data/script.json + data/storyboard.json";
+  try { writeJsonAtomic(path.join(dir, "data", "quality.json"), { mode: "kit-adapted", selected_kit: kitId, playbookId, styleId: framejamStyleId, personaMode, reason: route.reason, note: `Kit ${kit.name}: đã khởi tạo theo mô tả (${route.reason}) trên ${target}.` }); } catch {}
+});
+
+runner.registerCustom("quickstart-style", async (ctx) => {
+  const dir = ctx.projectDir;
+  const meta = ctx.meta || {};
+  const kitId = String(meta.kitId || "");
+  await ensureProjectBasics(dir, kitId);
+  try {
+    applyFramejamStyleToProject(dir, { styleId: meta.framejamStyleId, playbookId: meta.playbookId, kitId });
+  } catch (err) {
+    ctx.log(`áp Playbook/Style: ${err?.message || err}`, "system");
+  }
+});
+
 function statSize(p) {
   try {
     return statSync(p).size;
@@ -933,7 +1032,10 @@ function route(method, pattern, handler) {
   routes.push({ method, pattern, handler });
 }
 
-route("GET", /^\/(?:api\/)?health$/, async (req, res) => json(res, 200, { ok: true, version: "1.0.0", workspace: WORKSPACE }));
+// QC-1000 TC-0936: /health không được lộ đường dẫn tuyệt đối của Mac mini — chỉ nêu tên thư mục workspace.
+route("GET", /^\/(?:api\/)?health$/, async (req, res) =>
+  json(res, 200, { ok: true, version: "1.0.0", workspace: path.basename(WORKSPACE) }),
+);
 route("GET", /^\/api\/preflight$/, async (req, res) => json(res, 200, await preflight()));
 route("GET", /^\/api\/kits$/, async (req, res) =>
   json(res, 200, KIT_LIST_READY.map((k) => ({ id: k.id, name: k.name, subtitle: k.subtitle, kind: k.kind, aspect: kitAspect(k), musicOnly: MUSIC_ONLY_KITS.has(k.id), styles: k.styles, voices: k.voices, languageDefault: k.languageDefault, styleDefault: k.styleDefault, inputs: k.inputs, outputLength: k.outputLength, notes: k.notes }))),
@@ -1062,7 +1164,11 @@ route("POST", /^\/api\/quickstart$/, async (req, res) => {
 
   // Playbook Kit Style có dạng `<kitId>--pb-<shortId>` (vd `food-recipe--pb-instant-social`); thiếu
   // `pb-` thì resolvePlaybookById rơi về playbook của kit farm (cùng lỗi với style bên dưới).
-  const playbookId = body.playbookId ? String(body.playbookId).trim() : `${kitId}--pb-instant-social`;
+  // [FIX 2026-11-08] 2 nhóm người dùng ở Trang chủ giờ chọn được từ màn đầu: marketer mặc định
+  // Playbook "Marketing & Chốt Đơn Pro" thay vì "Làm Nhanh Đăng MXH".
+  const personaMode = body.personaMode === "marketer" ? "marketer" : "casual";
+  const defaultPlaybookShort = personaMode === "marketer" ? "marketing-conversion" : "instant-social";
+  const playbookId = body.playbookId ? String(body.playbookId).trim() : `${kitId}--pb-${defaultPlaybookShort}`;
   // ID style của Kit Style có dạng `<kitId>--style-<shortId>` (vd `food-recipe--style-bep-sang`).
   // Trước 08/11/2026 chỗ này ghép `<kitId>--<styleId>` (thiếu `style-`) nên resolveStyleById không
   // khớp, rơi vào fallback cuối `buildKitStyles("farm")[0]` => MỌI project tạo qua Quickstart bị áp
@@ -1073,7 +1179,6 @@ route("POST", /^\/api\/quickstart$/, async (req, res) => {
     : styleShort.includes("--style-") || styleShort.startsWith(`${kitId}--`)
       ? styleShort
       : `${kitId}--style-${styleShort}`;
-  const personaMode = body.personaMode === "marketer" ? "marketer" : "casual";
 
   const intake = {
     prompt,
@@ -1122,69 +1227,59 @@ route("POST", /^\/api\/quickstart$/, async (req, res) => {
       return json(res, 400, { ok: false, error: `Không nhận được file «${ten}»: ${filenameRejectText(err?.reason)}` });
     }
   }
-  const driveResults = [];
-  for (const url of driveLinks) driveResults.push(await downloadDrive(url, dir));
-  if (DRAFT_KITS.has(kitId) && (files.length || driveLinks.length)) {
-    // macOS không có `python` (chỉ python3) — dùng python3 để ingest ảnh/clip thật sự chạy.
-    await execFileAsync("python3", ["scripts/ingest-raw-media.py", "assets/raw"], { cwd: dir, env: envFor() });
-    // [GEMINI-V5 — làm thay DSH]: Chạy `media-vision.mjs` và `popout.py` ngay sau ingest trong `/api/quickstart`
-    // (trước đó DSH chỉ gắn `media-vision.mjs` vào `runIngest` của Drive mà quên gắn vào `/api/quickstart`
-    // khi khách tải ảnh/clip trực tiếp, làm `simple-draft.mjs` không có `data/media.json` lúc dựng storyboard).
-    await execFileAsync("node", [path.join(APP_DIR, "tools", "media-vision.mjs"), dir], { cwd: dir, env: envFor() });
-    const popoutScript = path.join(WORKSPACE, "tools", "vfx", "popout.py");
-    if (existsSync(popoutScript)) {
-      await execFileAsync("python3", [popoutScript, dir], { cwd: dir, env: envFor() });
-    }
-  }
-  if (DRAFT_KITS.has(kitId)) {
-    await execFileAsync(
-      "node",
-      [
-        path.join(APP_DIR, "tools", "simple-draft.mjs"),
-        "--project", dir,
-        "--kit", kitId,
-        "--prompt", productLine,
-        "--runtime", String(route.runtime || 30),
-        ...(product ? ["--product", JSON.stringify(product)] : []),
-      ],
-      { cwd: dir, env: envFor() },
-    );
-    // Merge, never overwrite: the draft records `engine` (cloud-llm / agy / ollama / fallback) and the
-    // old write dropped it, so nobody could tell which model wrote the script.
-    try {
-      const qPath = path.join(dir, "data", "quality.json");
-      let prev = {};
-      try {
-        prev = JSON.parse(readFileSync(qPath, "utf8"));
-      } catch {}
-      writeJsonAtomic(qPath, { ...prev, mode: "auto-draft", selected_kit: kitId, playbookId, styleId: framejamStyleId, personaMode, reason: route.reason, note: route.reason, ...(product ? { product } : {}) });
-    } catch {}
-  } else {
-    // [GEMINI-V5 — làm thay DSH]: Chuyển đổi nội dung mô tả của người dùng vào đúng schema của 10+ kit chuyên biệt
-    // (hiring, learning-path, myth-busting, travel-spot, english-listening, niche-explainer, whiteboard-draw...)
-    // để khi bấm Dựng video trên 16 kit không bị lệch dữ liệu hoặc crash build-timeline.
-    try {
-      await adaptKitTemplateDraft(dir, kitId, productLine, product);
-    } catch {}
-    const target = ROOT_SCRIPT_KITS.has(kitId)
-      ? "script.json (thư mục gốc project)"
-      : kitId === "product-promo"
-        ? "data/product.json (thư mục data/)"
-        : kitId === "profile-intro"
-          ? "data/profile.json + data/facts.md"
-          : "data/script.json + data/storyboard.json";
-    try { writeJsonAtomic(path.join(dir, "data", "quality.json"), { mode: "kit-adapted", selected_kit: kitId, playbookId, styleId: framejamStyleId, personaMode, reason: route.reason, note: `Kit ${kit.name}: đã khởi tạo theo mô tả (${route.reason}) trên ${target}.` }); } catch {}
-  }
-  await ensureProjectBasics(dir, kitId);
+  // ==========================================================================
+  // [FIX 2026-11-08 · P0 "lỗi 524"] TÁCH HTTP KHỎI PHẦN NẶNG.
+  // Trước đây route này ôm đồng bộ toàn bộ: tải link Drive → ingest ảnh/clip → media-vision →
+  // gọi LLM viết kịch bản (simple-draft) → ensureProjectBasics → áp Playbook/Style. Đo thật trên
+  // máy local: 93,5s cho 1 lần tạo Project kit farm. Qua Cloudflare Tunnel edge cắt ở 100s ⇒ trình
+  // duyệt chỉ nhận được 524 sau hơn 1 phút và người dùng mất luôn Project vừa tạo (không có job nào
+  // để theo dõi). Từ nay: route chỉ làm phần nhẹ (tạo project + intake + ghi file) rồi trả ngay
+  // trong ~vài trăm ms; phần nặng chạy thành job nền, client poll GET /api/jobs/:id rồi mới /auto-build.
+  // ==========================================================================
+  const packSteps = [];
+  if (driveLinks.length) packSteps.push({ id: "quickstart-drive", label: "Tải ảnh/clip từ link Drive", custom: "quickstart-drive" });
+  if (files.length || driveLinks.length) packSteps.push({ id: "quickstart-media", label: "Đọc ảnh/clip & chuẩn hoá media", custom: "quickstart-media" });
+  packSteps.push({ id: "quickstart-draft", label: "Viết kịch bản v1 (AI)", custom: "quickstart-draft" });
+  packSteps.push({ id: "quickstart-style", label: "Áp Playbook & Style FrameJam", custom: "quickstart-style" });
+
+  let job = null;
   try {
-    applyFramejamStyleToProject(dir, { styleId: framejamStyleId, playbookId, kitId });
-  } catch {}
+    job = runner.create({
+      projectId: id,
+      projectDir: dir,
+      action: "quickstart",
+      steps: packSteps,
+      meta: {
+        intake,
+        kitId,
+        kitName: kit.name,
+        productLine,
+        product,
+        route,
+        framejamStyleId,
+        playbookId,
+        personaMode,
+        driveLinks: driveLinks.slice(0, 8),
+      },
+    });
+  } catch (err) {
+    // Project đã tạo xong: không được biến lỗi hàng đợi thành "chưa tạo được dự án".
+    return json(res, 201, {
+      ok: true,
+      route: { ...route, kit: kitId, style: styleId, playbookId, styleId: framejamStyleId },
+      project: projectDetail(id),
+      job: null,
+      packError: err?.message || String(err),
+      intake,
+    });
+  }
+
   json(res, 201, {
     ok: true,
     route: { ...route, kit: kitId, style: styleId, playbookId, styleId: framejamStyleId },
     project: projectDetail(id),
-    job: null,
-    drive: driveResults,
+    job: formatJobForResponse(job),
+    steps: job.steps,
     intake,
   });
 });
@@ -2208,6 +2303,52 @@ route("GET", /^\/api\/framejam\/catalog$/, async (_req, res) => {
 route("GET", /^\/api\/catalog$/, async (_req, res) => {
   json(res, 200, { enabled: true, url: "https://studio.kimminso.com/api/framejam/catalog" });
 });
+
+/* --------------------------------- [V12.6] VIDEO MẪU NỘI BỘ — bỏ hẳn iframe YouTube (lỗi 153)
+   Video mẫu đã render nằm trong out/g3-samples/<kit>/master-9x16.mp4. Phát trực tiếp bằng
+   thẻ <video> (HTTP Range) nên bấm Play là chạy ngay, không phụ thuộc mạng/YouTube. */
+const SAMPLE_ROOT = path.join(WORKSPACE, "out", "g3-samples");
+let _sampleCache = { at: 0, data: {} };
+function scanKitSamples(force = false) {
+  const now = Date.now();
+  if (!force && now - _sampleCache.at < 15000) return _sampleCache.data;
+  const found = {};
+  try {
+    for (const kit of readdirSync(SAMPLE_ROOT)) {
+      const dir = path.join(SAMPLE_ROOT, kit);
+      const mp4 = path.join(dir, "master-9x16.mp4");
+      const jpg = path.join(dir, "poster.jpg");
+      if (!existsSync(mp4)) continue;
+      const st = statSync(mp4);
+      if (!st.size) continue;
+      const ver = Math.floor(st.mtimeMs / 1000);
+      found[kit] = {
+        mp4: `/media/samples/${kit}.mp4?v=${ver}`,
+        poster: existsSync(jpg) ? `/media/samples/${kit}.jpg?v=${Math.floor(statSync(jpg).mtimeMs / 1000)}` : null,
+        bytes: st.size,
+        ratio: "9:16",
+      };
+    }
+  } catch {}
+  _sampleCache = { at: now, data: found };
+  return found;
+}
+// Nạp được từ thẻ <script> tĩnh: danh sách video mẫu có sẵn, luôn mới (no-store, quét lại 15s).
+route("GET", /^\/kit-samples\.js$/, async (_req, res) => {
+  res.writeHead(200, { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "no-store" });
+  res.end(`window.KIT_SAMPLES = ${JSON.stringify(scanKitSamples())};`);
+});
+route("GET", /^\/api\/kit-samples$/, async (_req, res) => json(res, 200, scanKitSamples(true)));
+route("GET", /^\/media\/samples\/([a-z0-9-]+)\.(mp4|jpg)$/, async (req, res, [kit, ext]) => {
+  const file = path.join(SAMPLE_ROOT, kit, ext === "mp4" ? "master-9x16.mp4" : "poster.jpg");
+  if (!existsSync(file)) {
+    res.writeHead(404, { "Content-Type": "text/plain" });
+    res.end("no sample");
+    return;
+  }
+  res.setHeader("Cache-Control", "public, max-age=1800");
+  streamFileWithRange(req, res, file);
+});
 route("GET", /^\/api\/skill-status$/, async (_req, res) => {
   json(res, 200, { installed: true, version: 7, upToDate: true });
 });
@@ -2259,7 +2400,20 @@ route("GET", /^\/api\/playbooks\/([^/]+)$/, async (_req, res, [id]) => {
 
 
 function resolveTargetDirOrId(id) {
-  if (!id || String(id).startsWith("rev_")) return id;
+  const raw = String(id || "").trim();
+  if (!raw) return id;
+  if (raw.startsWith("rev_")) {
+    // Alias tiện dụng: /review/rev_<projectId> — nếu phần sau rev_ đúng là projectId trong workspace
+    // thì mở cửa sổ FrameJam theo chính project đó thay vì báo "This project isn't here".
+    const suffix = raw.slice(4);
+    if (/^[a-z0-9][a-z0-9-]{0,80}$/.test(suffix)) {
+      try {
+        const dir = safeProjectDir(suffix);
+        if (existsSync(dir)) return dir;
+      } catch {}
+    }
+    return id;
+  }
   try {
     return safeProjectDir(id);
   } catch {
@@ -2326,13 +2480,42 @@ async function triggerFramejamRevisionJob(projectDir, body = {}, clientId = null
 }
 
 // 3. Native FrameJam Reviews API (/api/reviews & /api/projects/:id/framejam/*)
+// Danh sách review cho người dùng: bỏ review của phòng thử nghiệm (qc1000/fixture/probe)
+// và review mồ côi (project đã bị dọn) để danh sách Projects sạch, không lộ rác nội bộ.
+const TEST_ARTIFACT_RE = /\b(qc-?1000|fixture|probe|leak|smoke-?test)\b/i;
 route("GET", /^\/api\/reviews$/, async (_req, res) => {
-  json(res, 200, listAllFramejamReviews(WORKSPACE));
+  const list = listAllFramejamReviews(WORKSPACE).filter((r) => {
+    const t = String(r.title || "");
+    if (TEST_ARTIFACT_RE.test(t)) return false;
+    // review trỏ tới project đã bị xoá khỏi đĩa thì ẩn
+    const pid = String(r.projectId || "");
+    if (pid && /^[a-z0-9][a-z0-9-]{0,80}$/.test(pid)) {
+      try {
+        return existsSync(safeProjectDir(pid));
+      } catch {
+        return false;
+      }
+    }
+    return true;
+  });
+  json(res, 200, list);
 });
 route("GET", /^\/api\/reviews\/([^/]+)$/, async (req, res, [id]) => {
   const u = new URL(req.url, "http://local");
   const mode = u.searchParams.get("mode") === "storyboard" ? "storyboard" : "video";
-  const rev = getFramejamReviewDetail(resolveTargetDirOrId(id), WORKSPACE, mode);
+  const target = resolveTargetDirOrId(id);
+  let rev = getFramejamReviewDetail(target, WORKSPACE, mode);
+  // Review rỗng (project mới, chưa render) làm SPA kẹt ở "Loading project".
+  // Tạo ngay một bản nháp 6s để cửa sổ FrameJam mở được, chỉnh/ghim/comment được.
+  if (rev && !(rev.versions || []).length) {
+    try {
+      const dir = typeof target === "string" && existsSync(target) && statSync(target).isDirectory() ? target : null;
+      if (dir) {
+        openVideoInFramejam(dir, { label: "Bản nháp — project chưa render" });
+        rev = getFramejamReviewDetail(target, WORKSPACE, mode);
+      }
+    } catch {}
+  }
   if (!rev) return json(res, 404, { error: `Review not found: ${id}` });
   json(res, 200, rev);
 });
@@ -2364,6 +2547,22 @@ route("GET", /^\/api\/reviews\/([^/]+)\/poster$/, async (req, res, [id]) => {
   res.writeHead(404);
   res.end("No poster");
 });
+// Giữ phiên tạm khi tab FrameJam còn mở: đẩy hạn ephemeral của project về sau (TTL trượt)
+route("POST", /^\/api\/reviews\/([^/]+)\/keepalive$/, async (_req, res, [id]) => {
+  const target = resolveTargetDirOrId(id);
+  let projectId = null;
+  try {
+    const ctx = resolveFramejamReviewContext(target, WORKSPACE, "video");
+    if (ctx && ctx.projectDir) projectId = path.basename(ctx.projectDir);
+  } catch {}
+  const name = projectId || (String(id).startsWith("rev_") ? String(id).slice(4) : String(id));
+  try {
+    const pdir = path.join(WORKSPACE, name);
+    if (existsSync(pdir) && statSync(pdir).isDirectory()) touchEphemeralProject(name);
+  } catch {}
+  json(res, 200, { ok: true, projectId: name, keptUntil: Date.now() + 2 * 60 * 60 * 1000 });
+});
+
 route("GET", /^\/api\/reviews\/([^/]+)\/events$/, async (req, res, [id]) => {
   res.writeHead(200, {
     "Content-Type": "text/event-stream",
@@ -2739,12 +2938,13 @@ route("POST", /^\/api\/vault\/purge\/([a-zA-Z0-9_-]+)$/, async (_req, res, [id])
 });
 
 // 4. Dual Architecture: HTTP MCP Endpoint (/mcp & /api/mcp) cho Claude, Cursor, Codex, DSH, Gemini
+// QC-1000 TC-0102: `stdioCommand` cũ ghép APP_DIR tuyệt đối của Mac mini — chỉ nêu đường dẫn tương đối.
 route("GET", /^\/(?:api\/)?mcp$/, async (_req, res) => {
   json(res, 200, {
     ok: true,
     serverInfo: MCP_SERVER_INFO,
     tools: MCP_TOOLS,
-    stdioCommand: `node ${path.join(APP_DIR, "mcp-server.mjs")}`,
+    stdioCommand: `node ${path.posix.join("sokinl-ai", "app", "mcp-server.mjs")}`,
     httpEndpoint: "https://studio.kimminso.com/mcp",
   });
 });

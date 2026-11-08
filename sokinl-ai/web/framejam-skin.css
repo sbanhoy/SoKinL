@@ -1,0 +1,25 @@
+/* framejam-skin.css — ẩn các thành phần dành cho lập trình viên của FrameJam gốc
+   để cửa sổ review chỉ còn thứ người dùng cuối cần: video, timeline, ghim, bình luận, transcript. */
+
+/* Badge "Your agent is waiting" ở góc phải trên */
+.fc-waiting,
+.fc-style-chip.fc-waiting {
+  display: none !important;
+}
+
+/* Thanh "Agent listening · starts when you finish" / "Agent not listening…" dưới hộp bình luận */
+.fc-agent:not(.fc-agent-card) {
+  display: none !important;
+}
+
+/* Khối cài đặt / hướng dẫn dành cho agent (npx -y framejam install …, Needs Node 22+ and ffmpeg,
+   danh sách Cursor / Claude Code / Codex, "Manual setup") */
+[data-fj-skin-hidden="1"] {
+  display: none !important;
+}
+
+/* Nút "Finish review" vẫn rõ hơn một chút cho người dùng cuối */
+.fc-composer .fc-btn,
+.fc-composer button {
+  letter-spacing: 0;
+}

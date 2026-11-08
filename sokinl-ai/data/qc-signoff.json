@@ -1,9 +1,9 @@
 {
   "p0ApprovedNa": [],
   "lastRun": {
-    "at": "2026-11-08T11:51:01.103Z",
+    "at": "2026-11-08T11:52:48.307Z",
     "slow": false,
-    "commit": "98868c9",
+    "commit": "40d4ab5",
     "score": 936,
     "pass": 936,
     "fail": 64,
@@ -94,9 +94,9 @@
       {
         "id": "TC-0084",
         "prio": "P2",
-        "title": "createPortableProjectZip tự dọn gói zip trong /tmp sau khi xuất xong",
+        "title": "route GET /api/vault/export gửi đúng gói zip và không để lại gói tạm trong /tmp sau khi response xong",
         "ref": "sokinl-ai/app/tools/ephemeral-vault.mjs",
-        "evidence": "createPortableProjectZip còn để lại /tmp/qc1000-zip-tmp.sokinl-project.zip (4 KB) trên đĩa Mac mini"
+        "evidence": "route export gửi xong vẫn còn qc1000-export-route.sokinl-project.zip (4 KB) trên /tmp của Mac mini"
       },
       {
         "id": "TC-0090",
@@ -529,6 +529,18 @@
     },
     {
       "at": "2026-11-08T11:51:01.103Z",
+      "score": 936,
+      "p0Fail": 31,
+      "verdict": "KHÔNG ĐẠT"
+    },
+    {
+      "at": "2026-11-08T11:51:50.731Z",
+      "score": 936,
+      "p0Fail": 31,
+      "verdict": "KHÔNG ĐẠT"
+    },
+    {
+      "at": "2026-11-08T11:52:48.307Z",
       "score": 936,
       "p0Fail": 31,
       "verdict": "KHÔNG ĐẠT"

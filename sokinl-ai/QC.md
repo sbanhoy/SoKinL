@@ -123,7 +123,7 @@
 | TC-0054 | P2 | GET /api/vault/purge/:id bị từ chối 404 vì chỉ nhận POST | http | `sokinl-ai/app/server.mjs` |
 | TC-0077 | P2 | GET /api/vault/export của project không tồn tại trả 404 thay vì 500 kèm stack | http | `sokinl-ai/app/server.mjs` |
 | TC-0078 | P2 | gói zip xuất vault được ghi vào /tmp của máy chủ, cần dọn để giữ Zero Mac mini | file | `sokinl-ai/app/tools/ephemeral-vault.mjs` |
-| TC-0084 | P2 | createPortableProjectZip tự dọn gói zip trong /tmp sau khi xuất xong | node | `sokinl-ai/app/tools/ephemeral-vault.mjs` |
+| TC-0084 | P2 | route GET /api/vault/export gửi đúng gói zip và không để lại gói tạm trong /tmp sau khi response xong | node | `sokinl-ai/app/tools/ephemeral-vault.mjs` |
 | TC-0090 | P2 | purge project qc1000 tự dọn luôn gói zip /tmp của chính project đó | node | `sokinl-ai/app/tools/ephemeral-vault.mjs` |
 
 ### Nhóm B — MCP & Integration (90 tiêu chí)
@@ -691,9 +691,9 @@ Khối này do máy sinh từ `sokinl-ai/data/qc-signoff.json`. Sửa tay sẽ b
 
 | Hạng mục | Giá trị |
 |---|---|
-| Thời điểm chạy | 2026-11-08T11:51:01.103Z |
+| Thời điểm chạy | 2026-11-08T11:52:48.307Z |
 | Chế độ | mặc định (dùng cache có dấu thời điểm) |
-| Git HEAD | `98868c9` |
+| Git HEAD | `40d4ab5` |
 | Điểm | **936 / 1000** |
 | PASS / FAIL / N/A | 936 / 64 / 0 |
 | N/A đã duyệt | không có |
@@ -717,7 +717,7 @@ Khối này do máy sinh từ `sokinl-ai/data/qc-signoff.json`. Sửa tay sẽ b
 - `TC-0023` (P2) purge thiếu workspaceDir trả ok false có kiểm soát thay vì ném TypeError ra ngoài — bằng chứng: purge ném TypeError: The "path" argument must be of type string. Received undefined khi thiếu workspaceDir, cần trả ok false
 - `TC-0077` (P2) GET /api/vault/export của project không tồn tại trả 404 thay vì 500 kèm stack — bằng chứng: GET http://127.0.0.1:4317/api/vault/export/qc1000-khong-ton-tai.zip -> 500: status 500 != 404
 - `TC-0083` (P1) thư mục /tmp của máy chủ không còn gói zip qc1000 sót lại quá 10 phút từ lần xuất vault trước — bằng chứng: /tmp còn 2 gói zip qc1000 bị bỏ quên: qc1000-b-import-fixture.sokinl-project.zip, qc1000-kiem-tra-mcp-tool-call-5tpc.sokinl-project.zip
-- `TC-0084` (P2) createPortableProjectZip tự dọn gói zip trong /tmp sau khi xuất xong — bằng chứng: createPortableProjectZip còn để lại /tmp/qc1000-zip-tmp.sokinl-project.zip (4 KB) trên đĩa Mac mini
+- `TC-0084` (P2) route GET /api/vault/export gửi đúng gói zip và không để lại gói tạm trong /tmp sau khi response xong — bằng chứng: route export gửi xong vẫn còn qc1000-export-route.sokinl-project.zip (4 KB) trên /tmp của Mac mini
 - `TC-0090` (P2) purge project qc1000 tự dọn luôn gói zip /tmp của chính project đó — bằng chứng: purge xoá project nhưng còn gói qc1000-purge-zip-tmp.sokinl-project.zip (4 KB) trong /tmp
 - `TC-0102` (P2) GET /api/mcp không rò rỉ đường dẫn tuyệt đối của máy chủ — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
 - `TC-0137` (P1) studio_create_project đóng gói project qc1000 và trả reviewId — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"

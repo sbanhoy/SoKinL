@@ -2,6 +2,13 @@
 // Không thêm kiểu probe thứ 7: tiêu chí dùng kind "node" gọi checkViewport ở đây.
 // Chỉ dùng Chrome đã có sẵn trên máy + puppeteer-core đã có trong repo (hypit-lab/probe).
 // Không cài gì, không ghi vào package.json.
+//
+// Chịu được gọi nhiều lần liên tiếp trong CÙNG một tiến trình node (qc-runner, node --test):
+// - Mỗi lần đo mở một Chrome mới hoàn toàn, đóng sạch trong finally, không dùng lại browser/page.
+// - Không giữ browser toàn cục, không cache giữa các lần gọi.
+// - Các lần gọi trùng thời điểm trong cùng tiến trình được xếp hàng, không giẫm Chrome của nhau.
+// - Gặp lỗi detached Frame / Target closed thì thử lại một lần.
+// - Không mở được Chrome thì trả skipped true, không ném lỗi ra ngoài.
 import path from "node:path";
 import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -11,8 +18,16 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 // sokinl-ai/app/tools -> gốc workspace (Content Creater)
 export const REPO_ROOT = path.resolve(HERE, "../../..");
 
-const NO_CHROME =
-  "không có Chrome cho browser probe";
+const NO_CHROME = "không có Chrome cho browser probe";
+// Lỗi chỉ xảy ra khi Chrome/frame bị đóng giữa lúc đo: thử lại một lần là qua.
+const RETRY_PATTERN =
+  /detached|target closed|session closed|connection closed|protocol error|frame was detached|browser has disconnected/i;
+const LAUNCH_TIMEOUT_MS = 30_000;
+const PROTOCOL_TIMEOUT_MS = 60_000;
+const NAV_TIMEOUT_MS = 30_000;
+const CLOSE_TIMEOUT_MS = 5_000;
+const SETTLE_MS = 450;
+const MAX_ATTEMPTS = 2;
 
 const CHROME_CANDIDATES = [
   process.env.QC_CHROME_PATH,
@@ -34,7 +49,7 @@ const PUPPETEER_BASES = [
   path.join(REPO_ROOT, "hypit-lab/probe/package.json"),
   path.join(REPO_ROOT, "package.json"),
   path.join(REPO_ROOT, "sokinl-ai/package.json"),
-].filter((p) => existsSync(p));
+].filter((candidate) => existsSync(candidate));
 
 function findChrome() {
   for (const candidate of CHROME_CANDIDATES) {
@@ -47,51 +62,50 @@ function findChrome() {
   return null;
 }
 
+// Chỉ cache MODULE thư viện, không cache trình duyệt.
 let puppeteerPromise = null;
 
 async function loadPuppeteer() {
-  if (puppeteerPromise) return puppeteerPromise;
-  puppeteerPromise = (async () => {
-    for (const base of PUPPETEER_BASES) {
-      try {
-        const req = createRequire(base);
-        const entry = req.resolve("puppeteer-core");
-        const mod = await import(entry);
-        return mod.default ?? mod;
-      } catch {
-        // thử base kế tiếp
+  if (!puppeteerPromise) {
+    puppeteerPromise = (async () => {
+      for (const base of PUPPETEER_BASES) {
+        try {
+          const req = createRequire(base);
+          const entry = req.resolve("puppeteer-core");
+          const mod = await import(entry);
+          return mod.default ?? mod;
+        } catch {
+          // thử base kế tiếp
+        }
       }
-    }
-    const fallback = path.join(REPO_ROOT, "hypit-lab/probe/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js");
-    if (existsSync(fallback)) {
-      const mod = await import(fallback);
-      return mod.default ?? mod;
-    }
-    return null;
-  })();
+      const fallback = path.join(
+        REPO_ROOT,
+        "hypit-lab/probe/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js",
+      );
+      if (existsSync(fallback)) {
+        const mod = await import(fallback);
+        return mod.default ?? mod;
+      }
+      return null;
+    })();
+  }
   return puppeteerPromise;
 }
 
-let activeBrowser = null;
+// Hàng đợi trong tiến trình: hai lần gọi trùng thời điểm không mở/đóng Chrome của nhau.
+let queue = Promise.resolve();
 
-async function launchBrowser(puppeteer, executablePath) {
-  activeBrowser = await puppeteer.launch({
-    executablePath,
-    headless: true,
-    args: ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu", "--hide-scrollbars"],
-  });
-  return activeBrowser;
+function serialize(task) {
+  const run = queue.then(task, task);
+  queue = run.then(
+    () => undefined,
+    () => undefined,
+  );
+  return run;
 }
 
-async function closeBrowser() {
-  const browser = activeBrowser;
-  activeBrowser = null;
-  if (!browser) return;
-  try {
-    await browser.close();
-  } catch {
-    // đóng trình duyệt lỗi không được làm hỏng probe
-  }
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 function clip(text, max = 300) {
@@ -109,13 +123,31 @@ function pageLabel(url) {
   }
 }
 
+async function closeChrome(browser) {
+  if (!browser) return;
+  try {
+    await Promise.race([
+      Promise.resolve().then(() => browser.close()).catch(() => undefined),
+      sleep(CLOSE_TIMEOUT_MS),
+    ]);
+  } catch {
+    // đóng lỗi thì đi tiếp, xử lý SIGKILL bên dưới
+  }
+  try {
+    const proc = browser.process?.();
+    if (proc && proc.exitCode === null) proc.kill("SIGKILL");
+  } catch {
+    // tiến trình đã chết hoặc không lấy được: bỏ qua
+  }
+}
+
 // Đo tràn ngang thật của cả trang: scrollWidth vượt clientWidth.
-// Phần tử con nằm trong khung cuộn ngang (overflow-x auto/scroll) không tính là tràn trang.
+// Phần tử con nằm trong khung cuộn ngang (overflow-x auto/scroll/hidden) không tính là tràn trang.
 async function measurePage(page, url, width, height) {
   await page.setViewport({ width, height, deviceScaleFactor: 1 });
-  await page.goto(url, { waitUntil: "domcontentloaded", timeout: 20000 });
+  await page.goto(url, { waitUntil: "domcontentloaded", timeout: NAV_TIMEOUT_MS });
   // chờ JS dựng xong các khối intake
-  await new Promise((resolve) => setTimeout(resolve, 450));
+  await sleep(SETTLE_MS);
   return page.evaluate(() => {
     const root = document.documentElement;
     const clientWidth = root.clientWidth || window.innerWidth;
@@ -150,58 +182,103 @@ async function measurePage(page, url, width, height) {
   });
 }
 
-/**
- * Kiểm tra một bề rộng màn hình trên một URL.
- * ok = trang không tràn ngang (scrollWidth <= clientWidth + 1).
- * Trả { ok, evidence } theo hợp đồng; kèm số đo để log.
- */
-export async function checkViewport({ url, width = 1440, height = 900 } = {}) {
-  const target = String(url ?? "");
-  if (!/^https?:\/\//i.test(target)) {
-    return { ok: false, evidence: clip(`url không hợp lệ cho browser probe: ${target}`) };
-  }
-  const executablePath = findChrome();
-  if (!executablePath) return { ok: false, skipped: true, evidence: NO_CHROME };
-
-  const puppeteer = await loadPuppeteer();
-  if (!puppeteer) {
-    return { ok: false, skipped: true, evidence: NO_CHROME };
-  }
-
-  const label = pageLabel(target);
-  let page = null;
+// Một lần thử trọn vẹn: mở Chrome mới, đo, đóng sạch. Không dùng lại gì giữa các lần.
+async function attemptMeasure({ puppeteer, executablePath, url, width, height, label }) {
+  let browser = null;
+  let stage = "launch";
   try {
-    const browser = await launchBrowser(puppeteer, executablePath);
-    page = await browser.newPage();
-    const info = await measurePage(page, target, Number(width) || 1440, Number(height) || 900);
-    const ok = info.overflow <= 1;
-    const evidence = ok
-      ? `${label} ${width}x${height}: không tràn ngang (scrollWidth ${info.scrollWidth} = clientWidth ${info.clientWidth})`
-      : `${label} ${width}x${height}: tràn ngang ${info.overflow}px (scrollWidth ${info.scrollWidth} > clientWidth ${info.clientWidth}) tại ${info.overflowing.join(", ") || "phần tử không rõ"}`;
-    return {
-      ok,
-      evidence: clip(evidence),
-      url: target,
-      width: Number(width),
-      height: Number(height),
-      scrollWidth: info.scrollWidth,
-      clientWidth: info.clientWidth,
-      overflow: info.overflow,
-      title: info.title,
-    };
-  } catch (error) {
-    return { ok: false, evidence: clip(`không mở được ${target} ở ${width}px: ${error?.message ?? error}`) };
-  } finally {
-    if (page) {
+    browser = await puppeteer.launch({
+      executablePath,
+      headless: true,
+      timeout: LAUNCH_TIMEOUT_MS,
+      protocolTimeout: PROTOCOL_TIMEOUT_MS,
+      args: ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu", "--hide-scrollbars"],
+    });
+    stage = "measure";
+    const page = await browser.newPage();
+    try {
+      const info = await measurePage(page, url, width, height);
+      const ok = info.overflow <= 1;
+      const evidence = ok
+        ? `${label} ${width}x${height}: không tràn ngang (scrollWidth ${info.scrollWidth} = clientWidth ${info.clientWidth})`
+        : `${label} ${width}x${height}: tràn ngang ${info.overflow}px (scrollWidth ${info.scrollWidth} > clientWidth ${info.clientWidth}) tại ${info.overflowing.join(", ") || "phần tử không rõ"}`;
+      return {
+        ok,
+        evidence: clip(evidence),
+        url,
+        width,
+        height,
+        scrollWidth: info.scrollWidth,
+        clientWidth: info.clientWidth,
+        overflow: info.overflow,
+        title: info.title,
+      };
+    } finally {
       try {
         await page.close();
       } catch {
         // đóng trang lỗi không được làm hỏng probe
       }
     }
-    // Mỗi lần đo mở và đóng Chrome riêng để tiến trình gọi probe (node --test,
-    // qc-runner) không bị treo vì trình duyệt còn sống.
-    await closeBrowser();
+  } catch (error) {
+    const wrapped = new Error(error?.message ?? String(error));
+    wrapped.stage = stage;
+    throw wrapped;
+  } finally {
+    await closeChrome(browser);
+  }
+}
+
+/**
+ * Kiểm tra một bề rộng màn hình trên một URL.
+ * ok = trang không tràn ngang (scrollWidth <= clientWidth + 1).
+ * Luôn trả { ok, evidence }; Chrome không dùng được thì { ok:false, skipped:true }.
+ */
+export async function checkViewport({ url, width = 1440, height = 900 } = {}) {
+  const target = String(url ?? "");
+  if (!/^https?:\/\//i.test(target)) {
+    return { ok: false, evidence: clip(`url không hợp lệ cho browser probe: ${target}`) };
+  }
+  const viewportWidth = Number(width) > 0 ? Number(width) : 1440;
+  const viewportHeight = Number(height) > 0 ? Number(height) : 900;
+  const executablePath = findChrome();
+  if (!executablePath) return { ok: false, skipped: true, evidence: NO_CHROME };
+  const label = pageLabel(target);
+
+  try {
+    return await serialize(async () => {
+      const puppeteer = await loadPuppeteer();
+      if (!puppeteer) return { ok: false, skipped: true, evidence: NO_CHROME };
+
+      let lastError = null;
+      for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
+        try {
+          return await attemptMeasure({
+            puppeteer,
+            executablePath,
+            url: target,
+            width: viewportWidth,
+            height: viewportHeight,
+            label,
+          });
+        } catch (error) {
+          lastError = error;
+          const message = String(error?.message ?? error);
+          const retriable = error?.stage === "launch" || RETRY_PATTERN.test(message);
+          if (attempt < MAX_ATTEMPTS && retriable) {
+            await sleep(300);
+            continue;
+          }
+          if (error?.stage === "launch") {
+            return { ok: false, skipped: true, evidence: clip(`${NO_CHROME} (không mở được Chrome: ${message})`) };
+          }
+          return { ok: false, evidence: clip(`lỗi browser probe ${label} ${viewportWidth}x${viewportHeight}: ${message}`) };
+        }
+      }
+      return { ok: false, evidence: clip(`lỗi browser probe sau ${MAX_ATTEMPTS} lần thử: ${lastError?.message ?? "không rõ"}`) };
+    });
+  } catch (error) {
+    return { ok: false, evidence: clip(`lỗi browser probe ${label} ${viewportWidth}x${viewportHeight}: ${error?.message ?? error}`) };
   }
 }
 

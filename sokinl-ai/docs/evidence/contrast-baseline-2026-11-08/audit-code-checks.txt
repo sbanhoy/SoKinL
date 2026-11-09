@@ -1,0 +1,39 @@
+== A. Giá trị không parse được: phải UNMEASURED, không PASS ==
+ parseColor("color(srgb 0.2 0.3 0.4)") -> {"r":51,"g":76.5,"b":102,"a":1}
+ parseColor("oklch(0.7 0.1 200)") -> null
+ parseColor("lab(50 40 30)") -> null
+ parseColor("hwb(120 10% 20%)") -> null
+ parseColor("rgb(10 20 30 / 0.5)") -> {"r":10,"g":20,"b":30,"a":0.5}
+ parseColor("not-a-color") -> null
+ parseColor("") -> null
+ parseColor("currentcolor") -> null
+ fg=oklch (Chrome serialize lạ): ok=false reason=không đọc được màu chữ "oklch(0.7 0.1 200)"
+ fg=not-a-color: ok=false reason=không đọc được màu chữ "not-a-color"
+ fontSize lạ (2rem): ok=false reason=cỡ chữ không đọc được "2rem"
+ bg layer gradient: ok=false reason=nền có gradient/ảnh (không ghép được màu sau chữ)
+ bg sibling img: ok=false reason=nền có gradient/ảnh (không ghép được màu sau chữ)
+ bg clip text: ok=false reason=chữ tô bằng nền (background-clip: text)
+
+== B. Nền không xác định: có bị coi là trắng không ==
+ html/body transparent + KHÔNG có layer nào -> ok=true bg=rgb(255,255,255) (đáy canvas trắng: đúng chuẩn trình duyệt)
+ layer alpha 0 -> ok=true bg=rgb(255,255,255) (alpha 0 bị bỏ, rơi xuống canvas: đúng)
+
+== C. Ngưỡng chữ lớn 24px / 18.66px+700 ==
+ 24px/400 -> large=true
+ 23.9px/700 -> large=true
+ 18.66px/700 -> large=true
+ 18.66px/600 -> large=false
+ 18px/700 -> large=false
+ 20px/700 -> large=true
+
+== D. Mẫu số: bỏ qua im lặng ==
+ 2 mẫu (1 ẩn, 1 chữ trong suốt): samples=2 measured=0 skipped=2 unmeasured=0 violations=0
+
+== E. Math: parse fg/bg của 39 vi phạm trong báo cáo, tự tính lại ratio ==
+ vi phạm kiểm: 39, lệch/sai: 0
+
+== F. Vi phạm đang ở mức chữ lớn 18.66-24px: threshold 3 hay 4.5 ==
+ {">=24:thr3":39}
+
+== G. Kết luận cơ học ==
+ parseColor reject: 3/3 dạng phi-sRGB (an toàn: => UNMEASURED)

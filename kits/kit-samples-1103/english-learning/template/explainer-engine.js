@@ -69,22 +69,34 @@
     const before = h("div", "note note-before", notes);
     h("div", "note-label", before, S.labels.before);
     h("div", "note-text", before, sc.before);
-    wipe(before, at(4.2));
+    const dur = s.dur || 8;
+    if (K.layout.enabled) tl.fromTo(title, { scale: 0.94 }, { scale: 1, duration: 0.35, ease: "back.out(2)" }, at(dur * 0.18));
+    tl.fromTo(card, { boxShadow: "0 0 0 0 rgba(199,62,62,0)" }, { boxShadow: "0 0 0 10px rgba(199,62,62,0.18)", duration: 0.45, yoyo: true, repeat: 1, ease: "sine.inOut" }, at(dur * 0.43));
+    wipe(before, at(dur * 0.30));
     const after = h("div", "note note-after", notes);
     h("div", "note-label accent", after, S.labels.after);
     h("div", "note-text", after, sc.after);
     if (K.layout.enabled) notes.dataset.field = "before/after";
     K.layout.fitLater(() => K.layout.fitFlow(notes, [...notes.querySelectorAll(".note-text")], notes.clientHeight, 28));
-    wipe(after, at(5.2));
+    wipe(after, at(dur * 0.56));
     const m = h("img", "mascot scene-mascot", root);
     m.src = `assets/mascot-${sc.pose}.png`;
-    tl.fromTo(m, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, at(sc.mascotAt != null ? sc.mascotAt : 4.9)); // mascotAt (base seconds): a scene whose card leaves the right column empty can show the mascot earlier
+    tl.fromTo(m, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, at(sc.mascotAt != null ? sc.mascotAt : dur * 0.70)); // mascotAt (base seconds): a scene whose card leaves the right column empty can show the mascot earlier
+    tl.fromTo(title, { rotation: -1.5 }, { rotation: -0.4, duration: 0.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, at(dur * 0.85));
     transition(root, s);
   });
 
   // ---------- outro ----------
   const so = sec("outro");
-  K.hook("outro", T.outro)(hookStage(so), { S, T, s: so, at: clock(so, 7), titleBox });
+  const outroBox = hookStage(so);
+  K.hook("outro", T.outro)(outroBox, { S, T, s: so, at: clock(so, 7), titleBox });
+  // Nhịp cuối: outro giữ lâu nên cho GIẤY nền trôi chậm (camera pan trên giấy) — giấy không bị audit safe-zone,
+  // nội dung đứng yên nên không đẩy chữ/ảnh ra ngoài khung an toàn.
+  const paper = document.getElementById("paper");
+  if (paper && so) {
+    const total = so.start + so.dur;
+    tl.fromTo(paper, { scale: 1.04, x: 0, y: 0 }, { scale: 1.10, x: -14, y: -10, duration: total, ease: "none" }, 0);
+  }
 
   // ---------- captions: narration words -> lines of <= 30 chars with show/hide times; no narration -> none ----------
   const band = h("div", `captions captions-${T.caption}`, stage);

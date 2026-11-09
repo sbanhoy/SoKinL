@@ -1,0 +1,61 @@
+Lần quét: `node tools/kit-style-contrast.mjs --both-styles --write` · sinh lúc `2026-11-08T17:44:11.536Z` · 104 dòng kit×style.
+
+| Kết luận | v3 (sau khi vá 5 lỗi) | v2 (audit đã kiểm) | Δ |
+|---|---|---|---|
+| PASS | 66 | 45 | +21 |
+| STYLE-BROKEN | 18 | 29 | -11 |
+| ALREADY-BROKEN | 5 | 16 | -11 |
+| UNMEASURED | 7 | 6 | +1 |
+| NO-TEXT | 8 | 8 | +0 |
+| NO-DATA | 0 | 0 | +0 |
+| VANISHED | 0 | 0 | +0 |
+| SURFACE-STUCK | 0 | 0 | +0 |
+| **Tổng dòng** | **104** | **104** | 0 |
+
+Lớp đo chữ: **6806** mẫu đo được · **139** chưa đo được (2.00%) · **144** vi phạm · **9** dòng bị chặn PASS vì phủ < 95%.
+
+So với v2: vi phạm 348 → **144** (-204), mẫu đo được 6758 → **6806**, mẫu chưa đo được 201 → **139**, dòng UNMEASURED 6 → **7**.
+
+Giải thích hướng thay đổi: bỏ trần 8 cụm + chấm cả texture pseudo-element + bỏ guard sameColor ⇒ phát hiện thêm vi phạm mà bản v2 bỏ sót (đúng kỳ vọng: số phải TĂNG); đồng thời overlay-above và các ca UNMEASURED giả được đo ⇒ dòng UNMEASURED giảm.
+
+UNMEASURED còn lại theo dòng:
+
+| Kit | Style | Lý do | Đo được |
+|---|---|---|---|
+| so-sanh-suc-manh-giua-gemini | midnight-launch | độ phủ phép đo chữ chỉ 40/56 mẫu (9% chưa đo được > 5%) — không được coi là đạt | 40/56 |
+| gemini-4-agron-vs-claude-fable | mono-changelog | độ phủ phép đo chữ chỉ 94/115 mẫu (7% chưa đo được > 5%) — không được coi là đạt | 94/115 |
+| kit-paper-collage | mono-changelog | độ phủ phép đo chữ chỉ 108/109 mẫu (6% chưa đo được > 5%) — không được coi là đạt | 108/109 |
+| nha-toi-ban-dau-dau-phong | mono-changelog | độ phủ phép đo chữ chỉ 68/79 mẫu (6% chưa đo được > 5%) — không được coi là đạt | 68/79 |
+| nha-toi-ban-mat-ong-rung | mono-changelog | độ phủ phép đo chữ chỉ 57/62 mẫu (8% chưa đo được > 5%) — không được coi là đạt | 57/62 |
+| so-sanh-suc-manh-giua-gemini | mono-changelog | độ phủ phép đo chữ chỉ 40/56 mẫu (20% chưa đo được > 5%) — không được coi là đạt | 40/56 |
+| video-videoagent-kit-9x16 | mono-changelog | độ phủ phép đo chữ chỉ 105/178 mẫu (10% chưa đo được > 5%) — không được coi là đạt | 105/178 |
+
+Vi phạm nặng nhất mỗi dòng (ratio < ngưỡng; nền là nền THẬT đã đo):
+
+| Kit | Style | Kết luận | Ratio | Ngưỡng | Selector | Chữ | fg | bg (thật) | nguồn nền | at |
+|---|---|---|---|---|---|---|---|---|---|---|
+| chom-chom-vuon-quang-ngai-chi | midnight-launch | STYLE-BROKEN | 1.29 | 3 | `div.no.rv` | 01/1 | rgb(242, 242, 243) | rgb(255, 210, 63) | paint-stack | 4.735 |
+| con-toi-noi-i-m-agree | midnight-launch | STYLE-BROKEN | 1.01 | 3 | `div.title-text` | Lỗi 1: agree | rgb(242, 242, 243) | rgb(255, 244, 198) | pixel-plate | 8.494 |
+| dau-lac-nguyen-chat-duoc-khep | midnight-launch | ALREADY-BROKEN | 2.46 | 3 | `span` | GIÁ THAM KHẢO | rgb(192, 57, 43) | rgb(47, 47, 48) | pixel-plate | 13.949 |
+| day-la-minh-nhot-1-dop | midnight-launch | STYLE-BROKEN | 1.29 | 3 | `div.no.rv` | 01/1 | rgb(242, 242, 243) | rgb(255, 210, 63) | paint-stack | 4.955 |
+| demo-farm-market-v2-chanh-mat-ong | midnight-launch | STYLE-BROKEN | 1.00 | 3 | `span` | Sánh mịn · ngọt dịu | rgb(242, 242, 243) | rgb(251, 241, 229) | pixel-plate | 14.06 |
+| explainer-ai-music-license-9x16 | midnight-launch | STYLE-BROKEN | 1.00 | 3 | `div.ba-arrow` | → | rgb(255, 91, 58) | rgb(255, 91, 58) | paint-stack | 22.584 |
+| kit-beat-motion | midnight-launch | STYLE-BROKEN | 2.76 | 3 | `div.bm-text` | LÀM VIDEO | rgb(242, 242, 243) | rgb(255, 91, 58) | pixel-plate | 4.286 |
+| kit-documentary | midnight-launch | STYLE-BROKEN | 2.03 | 3 | `div` | TÀU | rgb(255, 253, 247) | rgb(182, 180, 180) | pixel-plate | 11.805 |
+| kit-kinetic-type | midnight-launch | ALREADY-BROKEN | 1.03 | 3 | `span.kt-line` | hỏng đúng lúc | rgb(13, 36, 35) | rgb(55, 14, 39) | pixel-plate | 6.25 |
+| nha-toi-ban-dua-luoi-hoang | midnight-launch | ALREADY-BROKEN | 2.94 | 3 | `span` | CHỌN LỌC | rgb(192, 57, 43) | rgb(35, 34, 24) | pixel-plate | 5.163 |
+| nha-toi-ban-mat-ong-rung | midnight-launch | STYLE-BROKEN | 2.23 | 3 | `div.jl-top` | MẬT ONG RỪNG CHUẨN | rgb(242, 242, 243) | rgb(164, 164, 165) | pixel-plate | 3.301 |
+| tech-brief-wifi7-9x16 | midnight-launch | ALREADY-BROKEN | 1.20 | 3 | `div.tb-box.tb-pill.t-mint` | Wi-Fi 7 | rgb(19, 23, 27) | rgb(24, 42, 37) | pixel-plate | 15.721 |
+| con-toi-noi-i-m-agree | mono-changelog | STYLE-BROKEN | 1.08 | 3 | `span.sc-tag.bad` | SAI | rgb(192, 57, 43) | rgb(199, 62, 62) | paint-stack | 8.494 |
+| explainer-ai-music-license-9x16 | mono-changelog | STYLE-BROKEN | 1.00 | 3 | `div.ba-arrow` | → | rgb(192, 57, 43) | rgb(192, 57, 43) | paint-stack | 22.584 |
+| kit-app-teardown | mono-changelog | STYLE-BROKEN | 1.82 | 3 | `div.at-outro-tag` | Bóc máy. Đo đạc. Hiểu  | rgb(103, 103, 103) | rgb(140, 147, 156) | pixel-plate | 13.5 |
+| kit-documentary | mono-changelog | STYLE-BROKEN | 2.02 | 3 | `div` | TÀU | rgb(255, 253, 247) | rgb(183, 180, 180) | pixel-plate | 11.805 |
+| kit-english-listening | mono-changelog | STYLE-BROKEN | 1.04 | 3 | `div.vi` | Sáng thứ bảy nào Linh  | rgb(220, 233, 245) | rgb(236, 236, 236) | paint-stack | 11.571 |
+| kit-kinetic-type | mono-changelog | STYLE-BROKEN | 1.00 | 3 | `div.kt-ghost` | MUA RẺ | rgb(92, 100, 106) | rgb(91, 100, 107) | pixel-plate | static |
+| kit-travel-spot | mono-changelog | STYLE-BROKEN | 1.10 | 4.5 | `div.scene-credit` | Ảnh: Jakub Hałun · CC  | rgb(228, 228, 227) | rgb(238, 238, 238) | pixel-plate | static |
+| kit-woodcut-film | mono-changelog | STYLE-BROKEN | 2.10 | 3 | `span.cw` | Điều | rgb(140, 140, 140) | rgb(204, 204, 204) | computed+pixel | 0.574 |
+| nha-toi-ban-dua-luoi-hoang | mono-changelog | ALREADY-BROKEN | 2.94 | 3 | `span` | CHỌN LỌC | rgb(192, 57, 43) | rgb(35, 34, 24) | pixel-plate | 5.163 |
+| option-compare-editors-9x16 | mono-changelog | STYLE-BROKEN | 2.92 | 3 | `div.oc-alert.rgb` | DỄ CHỌN NHẦM | rgb(255, 62, 82) | rgb(251, 231, 233) | computed+pixel | 4.028 |
+| tech-brief-wifi7-9x16 | mono-changelog | STYLE-BROKEN | 1.65 | 3 | `small` | 802.11be | rgb(103, 103, 103) | rgb(126, 142, 138) | pixel-plate | static |
+
+Danh sách đầy đủ (không cắt) nằm trong `sokinl-ai/docs/KIT-STYLE-CONTRAST.json` (mỗi kit tối đa 20 vi phạm).

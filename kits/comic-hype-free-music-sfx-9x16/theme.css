@@ -65,13 +65,18 @@ html, body { margin: 0; background: var(--surface, #0d0a1a); }
      không dùng var(--ink): Style sáng đảo --ink thành sáng thì chữ sáng trên vàng, ratio 1.29. */
   color: #1a1206; }
 .kick b { color: #b8002a; font-weight: 400; } /* darker red: 4.5:1 on yellow */
-.hl { position: absolute; left: 66px; top: 380px; padding-top: 34px; width: 900px; font: 400 150px/1.06 var(--head); text-transform: uppercase; color: var(--yellow);
+/* Headline vàng nằm trên universe ĐỔI MÀU từng scene (vàng/hồng/cyan) nên có lúc vàng-trên-vàng 1.0:1.
+   Thêm tấm mờ tối ngay sau khối chữ: đặc .72 suốt vùng chữ, chỉ mờ dần ở 26px mép ngoài (không phải
+   hộp đen cứng, vẫn thấy ray vàng phía sau). */
+.hl { position: absolute; left: 0; top: 380px; width: 1080px; padding: 34px 98px 8px; font: 400 150px/1.06 var(--head); text-transform: uppercase; color: var(--yellow); background: linear-gradient(to bottom, rgba(10, 7, 20, 0) 0, rgba(10, 7, 20, 0.72) 30px, rgba(10, 7, 20, 0.72) calc(100% - 34px), rgba(10, 7, 20, 0) 100%);
   /* Universe phía sau .hl là mảng màu CỐ ĐỊNH -> mực viền cũng phải cố định. Dùng var(--ink) thì
      Style tối biến mực thành sáng, chữ sáng trên nền hồng nhạt: "KHO"/"NHẠC"/"SFX" 1.21–1.33. */
   -webkit-text-stroke: 5px rgb(var(--cm-solid-ink-rgb)); paint-order: stroke fill;
   text-shadow: var(--rx) 0 0 var(--cyan), calc(var(--rx) * -1) 0 0 var(--magenta), 9px 9px 0 rgb(var(--cm-solid-ink-rgb));
-  -webkit-mask-image: url("assets/images/distress.png"); mask-image: url("assets/images/distress.png"); -webkit-mask-size: 512px; mask-size: 512px; }
-.hl .w { display: inline-block; }
+}
+/* Mask distress chuyển từ .hl xuống từng chữ: mask trên .hl che luôn tấm scrim ở nền (lỗ mask để
+   universe vàng/hồng lọt qua, đo lại vẫn 1.0:1). Giữ mask ở chữ thì hình thức giữ nguyên. */
+.hl .w { display: inline-block; -webkit-mask-image: url("assets/images/distress.png"); mask-image: url("assets/images/distress.png"); -webkit-mask-size: 512px; mask-size: 512px; }
 .hl.long { font-size: 112px; }
 /* the distress mask clips to the box: the padding keeps Vietnamese tone marks above capitals inside it */
 html[lang="vi"] .hl { line-height: 1.2; }

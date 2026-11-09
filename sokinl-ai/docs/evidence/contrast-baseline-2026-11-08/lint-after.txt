@@ -1,0 +1,21 @@
+lint: 0/52 kit còn màu literal trùng palette gốc
+
+
+màu chữ khai bằng color-mix()/color()/lab()/oklch()/hwb(): 5/52 kit — đo bằng getComputedStyle (màu đã tính), không dựa vào audit của hyperframes
+
+ 1  chom-chom-vuon-quang-ngai-chi   (đã đo 36 mẫu chữ)
+      styles/fresh.css:17  color: color-mix(in srgb, var(--paper, #eaf6df) 12%, var(--ink, #17301f))   [.jl-top, .jl-bottom]
+
+ 1  day-la-minh-nhot-1-dop   (đã đo 78 mẫu chữ)
+      styles/fresh.css:17  color: color-mix(in srgb, var(--paper, #eaf6df) 12%, var(--ink, #17301f))   [.jl-top, .jl-bottom]
+
+ 1  gemini-4-agron-vs-claude-fable   (đã đo 184 mẫu chữ)
+      styles/grid-whiteboard.css:39  color: color-mix(in srgb, var(--tone) 62%, #000)   [body.style-grid-whiteboard .tb-chip]
+
+ 1  nha-toi-ban-mat-ong-rung   (đã đo 90 mẫu chữ)
+      styles/kraft.css:109  color: color-mix(in srgb, var(--paper, #f2e6d0) 32%, white)   [.hook-line]
+
+ 1  so-sanh-suc-manh-giua-gemini   (đã đo 102 mẫu chữ)
+      styles/grid-whiteboard.css:39  color: color-mix(in srgb, var(--tone) 62%, #000)   [body.style-grid-whiteboard .tb-chip]
+
+BLIND-TEXT: 0/52 kit không có đường đo màu chữ (đối chiếu báo cáo 2026-11-08T10:14:56.761Z: 5/5 kit khai báo đã có mẫu chữ đo được)

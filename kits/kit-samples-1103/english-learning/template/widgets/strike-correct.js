@@ -13,7 +13,7 @@
     .card:has(.prop) .sc-block:first-child { margin-top: 150px; }
     .sc-line { position: relative; display: inline-block; margin-top: 10px; font-family: var(--font-display); font-size: 58px; line-height: 1.15; white-space: nowrap; }
     .sc-line.bad { color: var(--muted); }
-    .sc-strike { position: absolute; left: -6px; right: -6px; top: 54%; height: 6px; border-radius: 3px; background: var(--bad); transform-origin: left center; }
+    .sc-strike { position: absolute; left: 0; right: 0; top: 54%; height: 6px; border-radius: 3px; background: var(--bad); transform-origin: left center; }
     .sc-hl { background: var(--hl); border-radius: 6px; padding: 0 4px; }
     .sc-note { position: absolute; left: 34px; right: 34px; bottom: 28px; font-size: 30px; line-height: 1.3; color: var(--ink); }
   `);

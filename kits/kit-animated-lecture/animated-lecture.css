@@ -207,7 +207,9 @@ html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hid
   text-align: center;
 }
 .cw { opacity: 0.62; }
-.cw[data-s="on"] { opacity: 1; color: #f3c9a0; }
+/* Từ đang đọc: dùng accent của kit/Style. Literal #f3c9a0 chỉ đạt 1.47:1 trên tấm caption sáng
+   (tấm caption lấy --paper-rgb của Style), và cũng sai cả ở theme gốc. */
+.cw[data-s="on"] { opacity: 1; color: var(--lec-accent, #d4543c); }
 .cw[data-s="done"] { opacity: 0.84; }
 
 /* ---------- thương hiệu + tiến trình ---------- */

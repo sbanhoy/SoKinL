@@ -1,0 +1,12 @@
+
+### chom-chom-long-khanh-45k-kg/midnight-launch span.cw: 9 entry (unique index 9) · ratio 1.02 · src pixel-plate
+  entry[0]: index 49 "sâu" fg rgb(255, 91, 58) bg rgb(184, 137, 59) bgPixel rgb(184, 137, 59) at 1.374
+  cổng: ok=false ratio=- bgPixel=- clusters=[{"r":10,"g":10,"b":11,"share":0.9372822299651568},{"r":184,"g":137,"b":59,"share":0.0627177700348432}]
+  DOM: con=0 own="sâu" html=sâu
+  tôi: fg rgb(255, 91, 58) · 2 cụm ≥2% · worst 1.02 @rgb(184,137,59)@6.4% · pixel B trùng màu chữ 0.00%
+
+### comic-hype-free-music-sfx-9x16/mono-changelog span.w.rv: 9 entry (unique index 9) · ratio 1.39,1.36,1.01,1,1.04,1.9 · src paint-stack,pixel-plate
+  entry[0]: index 117 "9" fg rgb(255, 210, 31) bg rgb(250, 250, 250) bgPixel undefined at 1.44
+  cổng: ok=true ratio=1.3884664938138616 bgPixel=- clusters=[{"r":250,"g":246,"b":248,"share":0.46704727564102566},{"r":250,"g":233,"b":242,"share":0.20062099358974358},{"r":251,"g":216,"b":234,"share":0.15364583333333334},{"r":251,"g":201,"b":227,"share":0.0843349358974359},{"r":252,"g":185,"b":219,"share":0.04026442307692308},{"r":251,"g":225,"b":239,"share":0.037760416666666664}]
+  DOM: con=0 own="9" html=9
+  tôi: fg rgb(255, 210, 31) · 12 cụm ≥2% · worst 1.02 @rgb(251,197,225)@3.1% · pixel B trùng màu chữ 0.00%

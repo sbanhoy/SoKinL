@@ -1,0 +1,102 @@
+Lần quét: `node tools/kit-style-contrast.mjs --both-styles --write` · sinh lúc `2026-11-08T14:12:48.193Z` · 104 dòng kit×style.
+
+| Kết luận | Số dòng |
+|---|---|
+| PASS | 45 |
+| STYLE-BROKEN | 29 |
+| ALREADY-BROKEN | 16 |
+| UNMEASURED | 6 |
+| NO-DATA | 0 |
+| NO-TEXT | 8 |
+| VANISHED | 0 |
+| SURFACE-STUCK | 0 |
+| **Tổng** | **104** (mẫu số đạt/không đạt: 96) |
+
+Lớp đo chữ: **6758** mẫu đo được · **201** mẫu chưa đo được (2.89%) · **348** vi phạm thật · **9** dòng bị chặn PASS vì phủ mẫu < 95%.
+
+Lý do còn UNMEASURED (mẫu đại diện, tối đa 20/kit):
+
+| Lý do | Số mẫu |
+|---|---|
+| chưa kết luận: phần tử đang mờ (opacity …) | 99 |
+| có lớp ảnh/video phía trên chữ | 50 |
+| có lớp gradient phía trên chữ | 36 |
+| màu chữ và nền trùng nhau trong ảnh chụp (không tách được để kết luận) | 14 |
+
+UNMEASURED theo dòng (kèm lý do + độ phủ):
+
+| Kit | Style | Lý do | Đo được |
+|---|---|---|---|
+| kit-paper-collage | midnight-launch | độ phủ phép đo chữ chỉ 95/109 mẫu (13% chưa đo được > 5%) — không được coi là đạt | 95/109 |
+| kit-travel-spot | midnight-launch | độ phủ phép đo chữ chỉ 83/98 mẫu (15% chưa đo được > 5%) — không được coi là đạt | 83/98 |
+| gemini-4-agron-vs-claude-fable | mono-changelog | độ phủ phép đo chữ chỉ 99/115 mẫu (7% chưa đo được > 5%) — không được coi là đạt | 99/115 |
+| kit-paper-collage | mono-changelog | độ phủ phép đo chữ chỉ 95/109 mẫu (18% chưa đo được > 5%) — không được coi là đạt | 95/109 |
+| so-sanh-suc-manh-giua-gemini | mono-changelog | độ phủ phép đo chữ chỉ 45/56 mẫu (18% chưa đo được > 5%) — không được coi là đạt | 45/56 |
+| video-videoagent-kit-9x16 | mono-changelog | độ phủ phép đo chữ chỉ 108/178 mẫu (8% chưa đo được > 5%) — không được coi là đạt | 108/178 |
+
+Vi phạm nặng nhất mỗi dòng (ratio < ngưỡng, nền dùng để tính là NỀN THẬT đã đo):
+
+| Kit | Style | Kết luận | Ratio | Ngưỡng | Selector | Chữ | fg | bg (thật) | nguồn nền | at |
+|---|---|---|---|---|---|---|---|---|---|---|
+| capcut-premiere-hay-ai-editor-cho-2 | midnight-launch | ALREADY-BROKEN | 1.50 | 3 | `div.oc-chip.rgb.fill` | DÁN VÀO CÂU HỎI | rgb(242, 242, 243) | rgb(63, 224, 176) | paint-stack | 5.071 |
+| chom-chom-long-khanh-45k-kg | midnight-launch | STYLE-BROKEN | 1.02 | 3 | `span.cw` | sâu | rgb(255, 91, 58) | rgb(184, 137, 59) | pixel-plate | 1.374 |
+| chom-chom-vuon-quang-ngai-chi | midnight-launch | STYLE-BROKEN | 1.10 | 3 | `span.w.rv` | chôm | rgb(255, 255, 255) | rgb(243, 244, 245) | pixel-plate | 0.878 |
+| comic-hype-free-music-sfx-9x16 | midnight-launch | ALREADY-BROKEN | 1.00 | 3 | `span.w.rv` | KHO | rgb(255, 210, 31) | rgb(254, 210, 36) | pixel-plate | 9.892 |
+| con-toi-noi-i-m-agree | midnight-launch | STYLE-BROKEN | 1.01 | 3 | `div.title-text` | Lỗi 1: agree | rgb(242, 242, 243) | rgb(255, 244, 198) | pixel-plate | 8.494 |
+| day-la-minh-nhot-1-dop | midnight-launch | STYLE-BROKEN | 1.29 | 3 | `div.no.rv` | 01/1 | rgb(242, 242, 243) | rgb(255, 210, 63) | paint-stack | 4.955 |
+| demo-farm-market-v2-chanh-mat-ong | midnight-launch | STYLE-BROKEN | 1.00 | 3 | `span` | Sánh mịn · ngọt dịu | rgb(242, 242, 243) | rgb(251, 241, 229) | pixel-plate | 14.06 |
+| demo-nha-vuon-chanh-mat-ong | midnight-launch | ALREADY-BROKEN | 2.85 | 3 | `span.w.rv.em` | khô ran? | rgb(255, 201, 74) | rgb(139, 119, 66) | pixel-plate | 1.875 |
+| explainer-ai-music-license-9x16 | midnight-launch | STYLE-BROKEN | 1.00 | 3 | `div.ba-arrow` | → | rgb(255, 91, 58) | rgb(255, 91, 58) | paint-stack | 22.584 |
+| kit-app-teardown | midnight-launch | ALREADY-BROKEN | 1.04 | 3 | `div.at-cat` | Mô-đun xử lý AI flagship | rgb(247, 247, 248) | rgb(242, 242, 243) | pixel-plate | 1.25 |
+| kit-beat-motion | midnight-launch | STYLE-BROKEN | 2.76 | 3 | `div.bm-text` | LÀM VIDEO | rgb(242, 242, 243) | rgb(255, 91, 58) | pixel-plate | 4.286 |
+| kit-documentary | midnight-launch | ALREADY-BROKEN | 2.02 | 3 | `div` | TÀU | rgb(255, 253, 247) | rgb(183, 180, 180) | pixel-plate | 11.805 |
+| kit-hiring | midnight-launch | ALREADY-BROKEN | 1.58 | 3 | `div.highlight` | Một tin nhắn là đủ, khôn | rgb(255, 91, 58) | rgb(51, 126, 99) | pixel-plate | 17.143 |
+| kit-kids-story | midnight-launch | STYLE-BROKEN | 1.10 | 3 | `div.kids-caption-pill` | Tìm Thấy Củ Cải | rgb(242, 242, 243) | rgb(237, 231, 218) | pixel-plate | 19.506 |
+| kit-kinetic-type | midnight-launch | ALREADY-BROKEN | 1.03 | 3 | `span.kt-line` | hỏng đúng lúc | rgb(13, 36, 35) | rgb(55, 14, 39) | pixel-plate | 6.25 |
+| kit-mascot-3d | midnight-launch | STYLE-BROKEN | 1.84 | 3 | `span.pill` | Làm video từ những gì bạ | rgb(90, 53, 32) | rgb(12, 11, 11) | pixel-plate | 4 |
+| nha-toi-ban-dau-dau-phong | midnight-launch | STYLE-BROKEN | 1.02 | 3 | `span.cw` | ăn | rgb(255, 91, 58) | rgb(184, 137, 59) | pixel-plate | 0.579 |
+| nha-toi-ban-dua-luoi-hoang | midnight-launch | ALREADY-BROKEN | 2.94 | 3 | `span` | CHỌN LỌC | rgb(192, 57, 43) | rgb(35, 34, 24) | pixel-plate | 5.163 |
+| nha-toi-ban-kho-muc-duc | midnight-launch | STYLE-BROKEN | 1.00 | 3 | `span.cw` | nhé. | rgb(250, 94, 62) | rgb(183, 138, 63) | pixel-plate | 11.387 |
+| nha-toi-ban-mat-ong-rung | midnight-launch | STYLE-BROKEN | 2.20 | 3 | `div.jl-top` | MẬT ONG RỪNG CHUẨN | rgb(242, 242, 243) | rgb(165, 165, 165) | pixel-plate | 3.301 |
+| option-compare-editors-9x16 | midnight-launch | ALREADY-BROKEN | 1.50 | 3 | `div.oc-chip.rgb.fill` | ĐIỆN THOẠI | rgb(242, 242, 243) | rgb(63, 224, 176) | paint-stack | 6.875 |
+| tech-brief-wifi7-9x16 | midnight-launch | ALREADY-BROKEN | 1.19 | 3 | `div.tb-box.tb-pill.t-mint` | Wi-Fi 7 | rgb(19, 23, 27) | rgb(23, 42, 37) | pixel-plate | 15.721 |
+| video-ban-kho-muc-duc-loi | midnight-launch | STYLE-BROKEN | 1.02 | 3 | `span.cw` | mỏng | rgb(255, 91, 58) | rgb(184, 137, 59) | pixel-plate | 0.694 |
+| xin-gioi-thieu-voi-moi-nguoi-6 | midnight-launch | STYLE-BROKEN | 1.02 | 3 | `span.cw` | đựng | rgb(255, 91, 58) | rgb(184, 137, 59) | pixel-plate | 2.664 |
+| chom-chom-long-khanh-45k-kg | mono-changelog | STYLE-BROKEN | 1.73 | 3 | `span.cw` | sâu | rgb(192, 57, 43) | rgb(184, 137, 59) | pixel-plate | 1.374 |
+| chom-chom-vuon-quang-ngai-chi | mono-changelog | ALREADY-BROKEN | 1.10 | 3 | `span.w.rv` | chôm | rgb(255, 255, 255) | rgb(243, 244, 245) | pixel-plate | 0.878 |
+| comic-hype-free-music-sfx-9x16 | mono-changelog | ALREADY-BROKEN | 1.00 | 3 | `span.w.rv` | KHO | rgb(255, 210, 31) | rgb(254, 210, 36) | pixel-plate | 9.892 |
+| con-toi-noi-i-m-agree | mono-changelog | STYLE-BROKEN | 1.08 | 3 | `span.sc-tag.bad` | SAI | rgb(192, 57, 43) | rgb(199, 62, 62) | paint-stack | 8.494 |
+| dau-lac-nguyen-chat-duoc-khep | mono-changelog | ALREADY-BROKEN | 1.24 | 3 | `span.w.rv` | lạc | rgb(255, 250, 240) | rgb(227, 226, 225) | pixel-plate | 1.5 |
+| day-la-minh-nhot-1-dop | mono-changelog | ALREADY-BROKEN | 1.61 | 3 | `span.w.rv` | Đây | rgb(255, 255, 255) | rgb(208, 203, 200) | pixel-plate | 0.75 |
+| demo-nha-vuon-chanh-mat-ong | mono-changelog | ALREADY-BROKEN | 2.86 | 3 | `span.w.rv.em` | khô ran? | rgb(255, 201, 74) | rgb(138, 119, 66) | pixel-plate | 1.875 |
+| explainer-ai-music-license-9x16 | mono-changelog | STYLE-BROKEN | 1.00 | 3 | `div.ba-arrow` | → | rgb(192, 57, 43) | rgb(192, 57, 43) | paint-stack | 22.584 |
+| kit-animated-lecture | mono-changelog | STYLE-BROKEN | 1.46 | 3 | `span.cw` | Và | rgb(243, 201, 160) | rgb(249, 249, 249) | pixel-plate | 11.883 |
+| kit-app-teardown | mono-changelog | STYLE-BROKEN | 2.31 | 4.5 | `div.at-credit` | nhạc: SoKinL AI synth be | rgb(105, 105, 105) | rgb(168, 168, 168) | pixel-plate | 13.5 |
+| kit-documentary | mono-changelog | STYLE-BROKEN | 2.02 | 3 | `div` | TÀU | rgb(255, 253, 247) | rgb(183, 180, 180) | pixel-plate | 11.805 |
+| kit-english-listening | mono-changelog | STYLE-BROKEN | 1.04 | 3 | `div.vi` | Sáng thứ bảy nào Linh cũ | rgb(220, 233, 245) | rgb(236, 236, 236) | paint-stack | 11.571 |
+| kit-kinetic-type | mono-changelog | STYLE-BROKEN | 1.00 | 3 | `div.kt-ghost` | MUA RẺ | rgb(92, 100, 106) | rgb(91, 100, 107) | pixel-plate | static |
+| kit-travel-spot | mono-changelog | STYLE-BROKEN | 1.10 | 4.5 | `div.scene-credit` | Ảnh: VN.NguyenDucDuy · C | rgb(228, 228, 228) | rgb(238, 238, 238) | pixel-plate | 8.596 |
+| nha-toi-ban-dau-dau-phong | mono-changelog | STYLE-BROKEN | 1.73 | 3 | `span.cw` | ăn | rgb(192, 57, 43) | rgb(184, 137, 59) | pixel-plate | 0.579 |
+| nha-toi-ban-dua-luoi-hoang | mono-changelog | ALREADY-BROKEN | 2.94 | 3 | `span` | CHỌN LỌC | rgb(192, 57, 43) | rgb(35, 34, 24) | pixel-plate | 5.163 |
+| nha-toi-ban-kho-muc-duc | mono-changelog | STYLE-BROKEN | 1.70 | 3 | `span.cw` | nhé. | rgb(184, 55, 41) | rgb(176, 131, 57) | pixel-plate | 11.387 |
+| option-compare-editors-9x16 | mono-changelog | STYLE-BROKEN | 2.93 | 3 | `div.oc-alert.rgb` | DỄ CHỌN NHẦM | rgb(255, 62, 81) | rgb(250, 231, 233) | paint-stack | 4.028 |
+| tech-brief-wifi7-9x16 | mono-changelog | STYLE-BROKEN | 1.73 | 3 | `small` | 802.11be | rgb(103, 103, 103) | rgb(130, 146, 141) | pixel-plate | static |
+| video-ban-kho-muc-duc-loi | mono-changelog | STYLE-BROKEN | 1.73 | 3 | `span.cw` | mỏng | rgb(192, 57, 43) | rgb(184, 137, 59) | pixel-plate | 0.694 |
+| xin-gioi-thieu-voi-moi-nguoi-6 | mono-changelog | STYLE-BROKEN | 1.73 | 3 | `span.cw` | đựng | rgb(192, 57, 43) | rgb(184, 137, 59) | pixel-plate | 2.664 |
+
+6 kit từng BLIND-TEXT:
+
+| Kit | Style | Kết luận | Mẫu đo | Vi phạm | Chưa đo được |
+|---|---|---|---|---|---|
+| chom-chom-vuon-quang-ngai-chi | midnight-launch | STYLE-BROKEN | 29/35 | 7 | 1 |
+| day-la-minh-nhot-1-dop | midnight-launch | STYLE-BROKEN | 49/53 | 2 | 1 |
+| gemini-4-agron-vs-claude-fable | midnight-launch | PASS | 99/115 | 0 | 2 |
+| gioi-thieu-toi-la-kien-truc | midnight-launch | NO-TEXT | 0/0 | 0 | 0 |
+| nha-toi-ban-mat-ong-rung | midnight-launch | STYLE-BROKEN | 57/62 | 2 | 2 |
+| so-sanh-suc-manh-giua-gemini | midnight-launch | PASS | 45/56 | 0 | 0 |
+| chom-chom-vuon-quang-ngai-chi | mono-changelog | ALREADY-BROKEN | 29/35 | 4 | 1 |
+| day-la-minh-nhot-1-dop | mono-changelog | ALREADY-BROKEN | 49/53 | 1 | 1 |
+| gemini-4-agron-vs-claude-fable | mono-changelog | UNMEASURED | 99/115 | 0 | 8 |
+| gioi-thieu-toi-la-kien-truc | mono-changelog | NO-TEXT | 0/0 | 0 | 0 |
+| nha-toi-ban-mat-ong-rung | mono-changelog | PASS | 57/62 | 0 | 3 |
+| so-sanh-suc-manh-giua-gemini | mono-changelog | UNMEASURED | 45/56 | 0 | 10 |

@@ -11,7 +11,10 @@
       display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; box-shadow: 6px 6px 0 var(--shadow); }
     .fc-front { background: var(--surface-2); }
     .fc-back { background: var(--hl); transform: rotateY(180deg); }
+    /* .fc-back tô --hl (#ffd93d) CỐ ĐỊNH: chữ trên mặt vàng phải là mực cố định, dùng --muted/--ink
+       của Style thì Style tối đảo thành chữ sáng trên vàng (1.3 / 2.3:1). #1d3557 trên #ffd93d = 8.6:1. */
     .fc-label { font-size: 24px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .fc-back .fc-label, .fc-back .fc-text { color: #1d3557; }
     .fc-text { margin-top: 14px; font-family: var(--font-display); font-size: 64px; line-height: 1.1; color: var(--ink); }
     .fc-row.two .fc-text { font-size: 50px; }
   `);

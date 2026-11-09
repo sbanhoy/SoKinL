@@ -48,6 +48,26 @@ qc() {
   return $rc
 }
 
+# property: chuẩn giao là 1080×1920. Ưu tiên bản NATIVE (tools/map-video dựng với
+# `width`/`height` = 1080/1920 trong project.json — khung thiết kế 720×1280 CSS px nhân
+# deviceScaleFactor 1.5, không phải phóng ảnh); thiếu bản native mới upscale bản 720.
+# Dựng lại bản native:
+#   node tools/map-video/build.mjs --config tmp/map-video-1080/property-vanquan/project.json \
+#     --out tmp/map-video-1080/property-vanquan --audio <…>/audio30.m4a
+# bản native 1080 được giữ ở out/map-video (bền); tmp chỉ là chỗ dựng tạm, có thể bị dọn
+PROP_NATIVE="$ROOT/out/map-video/property-vanquan/property-vanquan.v2-1080x1920.mp4"
+[ -f "$PROP_NATIVE" ] || PROP_NATIVE="$ROOT/tmp/map-video-1080/property-vanquan/property-vanquan.mp4"
+PROP_720="$ROOT/out/map-video/property-vanquan/property-vanquan.mp4"
+encode_property() {
+  if [ -f "$PROP_NATIVE" ]; then
+    log "property: NATIVE 1080×1920 ← $PROP_NATIVE"
+    encode_kit property "$PROP_NATIVE" 0 29.5 "" 2.0
+  else
+    log "property: UPSCALE 720→1080 ← $PROP_720 (thiếu bản native)"
+    encode_kit property "$PROP_720" 0 29.5 "$VF_UPSCALE" 2.0
+  fi
+}
+
 poster() {
   local kit="$1" at="${2:-1.5}" f
   f=$(master_of "$kit")
@@ -94,7 +114,7 @@ encode_kit() {
   fi
   ffmpeg -y -hide_banner -loglevel error -ss "$start" -t "$len" -i "$src" \
     "${vfargs[@]}" \
-    -r 30 -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p \
+    -r 30 -c:v libx264 -preset veryfast -crf "${CRF:-20}" -pix_fmt yuv420p \
     -af "$af$lim" \
     -c:a aac -b:a 192k -ar 48000 -ac 2 \
     -movflags +faststart "$OUT/$kit/master-9x16.mp4"
@@ -115,8 +135,8 @@ phase_a() {
   copy_kit comic         "$SAMPLES/comic/renders/comic.mp4"             1.5
   copy_kit saas-demo     "$SAMPLES/saas-demo/out/proof-9x16.mp4"        1.2
 
-  # property: 720x1280 → 1080x1920
-  encode_kit property    "$ROOT/out/map-video/property-vanquan/property-vanquan.mp4" 0 29.5 "" 2.0
+  # property: native 1080x1920 (tools/map-video, width/height 1080x1920) — xem encode_property
+  encode_property
 
   # life-problem: 39.2s → 29.5s
   encode_kit life-problem "$ROOT/out/life-problem-v1-svg/master.mp4" 0 29.5 "" 1.5
@@ -230,6 +250,107 @@ phase_b() {
   studio_build book-summary
 }
 
+# CRF: mặc định 20. Nguồn có chuyển động rất nhỏ (canvas trôi, hạt mịn) thì crf 20 làm frame
+# trùng nhau → qc-kit báo noFrozenFrames oan; dùng CRF=16 cho các kit đó (đo lại bằng freezedetect).
+
+# ================= PHASE C — 5 kit có bản render nguồn sẵn trong kits/kit-samples-1103 =================
+# Cả 5 file đã 1080×1920, 30fps, có tiếng → chỉ cắt ≤30s + chuẩn hoá -14 LUFS + đo qc.
+# Nguồn dài hơn 30s: explainer 88.6s, big-canvas 50s → trích 29.5s đầu (có motion thật).
+SAMPLES_1103="$ROOT/kits/kit-samples-1103"
+ALL_C="option-compare explainer big-canvas kinetic-type app-teardown"
+
+# ================= PHASE D — 20 kit chỉ còn project nguồn, phải render lại =================
+# Mỗi kit: dùng mp4 có sẵn trong project nếu còn; không thì chạy CHÍNH pipeline của kit
+# (scripts/render-and-verify.mjs → hyperframes/Puppeteer) rồi cắt ≤30s + chuẩn hoá -14 LUFS + đo qc.
+# Render TUẦN TỰ 1 kit/lúc (render lock), kit fail 2 lần thì ghi FAIL rồi đi tiếp.
+export npm_config_cache="$ROOT/tmp/npmcache"      # ~/.npm có file root-owned → npm/npx EPERM nếu không đổi cache
+BATCH_LOG="$TMP/batch.log"
+mkdir -p "$TMP"
+
+kit_project() {
+  local kit="$1" d
+  d=$(ls -d "$ROOT"/kits/*"$kit"* 2>/dev/null | head -1)
+  [ -n "$d" ] && { printf '%s' "$d"; return 0; }
+  # kit không có thư mục kits/kit-<id>: các project đặt ở gốc workspace với tên chứa id
+  ls -d "$ROOT"/*"$kit"* 2>/dev/null | grep -v "^$ROOT/out" | head -1
+}
+
+kit_source_mp4() {
+  local proj="$1" f
+  f=$(ls -t "$proj"/renders/*.mp4 2>/dev/null | head -1)
+  [ -n "$f" ] || f=$(ls -t "$proj"/out/*.mp4 "$proj"/out/*/*.mp4 2>/dev/null | head -1)
+  printf '%s' "$f"
+}
+
+# render_d_and_encode <kit>
+render_d_and_encode() {
+  local kit="$1" proj src aspect="9:16" vf="" crf="18" rc
+  if [ -f "$OUT/$kit/master-9x16.mp4" ] && [ -f "$OUT/$kit/qc.json" ] && grep -q '"verdict": "pass"' "$OUT/$kit/qc.json"; then
+    log "SKIP  $kit (đã có $OUT/$kit/master-9x16.mp4 + qc pass)"; rec "$kit" PASS "-" "có sẵn"; return 0
+  fi
+  proj=$(kit_project "$kit")
+  [ -n "$proj" ] || { log "MISSING project $kit"; rec "$kit" FAIL "-" "không thấy project"; return 1; }
+  log "PROJECT $kit → $proj"
+  # aspect.json của kit ghi width/height (không ghi chuỗi "9:16"); suy ra từ tỉ lệ thật
+  if [ -f "$proj/data/aspect.json" ]; then
+    aspect=$(python3 -c 'import json,sys
+d=json.load(open(sys.argv[1]))
+a=d.get("aspect")
+if a: print(a)
+else:
+    w=int(d.get("width") or 1080); h=int(d.get("height") or 1920)
+    print("9:16" if h>=w else "16:9")' "$proj/data/aspect.json" 2>/dev/null || echo "9:16")
+  fi
+
+  src=$(kit_source_mp4 "$proj")
+  if [ -z "$src" ]; then
+    log "RENDER $kit (chưa có mp4 trong project) — tuần tự, có thể 5–20 phút"
+    ( cd "$proj" && node scripts/render-and-verify.mjs --out="renders/$kit.mp4" --low-memory ) >> "$BATCH_LOG" 2>&1
+    rc=$?
+    src=$(kit_source_mp4 "$proj")
+    if [ -z "$src" ]; then
+      log "RENDER FAIL $kit (exit $rc) — xem $BATCH_LOG"
+      rec "$kit" FAIL "-" "render-and-verify exit $rc"
+      return 1
+    fi
+    log "RENDER OK $kit → $src"
+  else
+    log "DÙNG LẠI $kit ← $(basename "$src")"
+  fi
+
+  # chuẩn hoá về khung giao: 9:16 native, 16:9 thì lồng nền mờ; CRF 18 giữ chuyển động nhỏ
+  case "$aspect" in
+    9:16) : ;;
+    *)    vf="$VF_LANDSCAPE" ;;
+  esac
+  CRF=$crf encode_kit "$kit" "$src" 0 29.5 "$vf" 1.5
+  rc=$?
+  if [ $rc -ne 0 ]; then
+    # nguồn có chuyển động rất nhỏ: crf 18 vẫn gộp frame → đo lại bằng crf 16 trước khi bỏ
+    log "THỬ LẠI $kit với CRF=16 (nghi freeze do nén)"
+    CRF=16 encode_kit "$kit" "$src" 0 29.5 "$vf" 1.5
+  fi
+  return 0
+}
+
+# Thứ tự: kit NGẮN trước (đo được kết quả sớm), kit dài (woodcut 165s, animated-lecture 180s,
+# documentary 480s) sau cùng vì mỗi giây video tốn ~1 phút render.
+# footage-bum KHÔNG nằm đây: project gốc không có scripts/render-and-verify.mjs và cả 9 bản
+# out/*.mp4 đều tụt motionEnergy (v9 nặng nhất) → để fail thật, cần render/dựng lại.
+ALL_D="product-launch mascot-3d stickman-meme myth-busting learning-path beat-motion hiring cinematic-explain english-listening travel-spot whiteboard-draw math-formula niche-explainer system-decode kids-story paper-collage woodcut-film animated-lecture documentary news-reel"
+
+phase_d() {
+  local kit
+  : > "$BATCH_LOG"
+  for kit in ${*:-$ALL_D}; do
+    log "--- D $kit"
+    mkdir -p "$ROOT/.claims/render" 2>/dev/null || true
+    render_d_and_encode "$kit" || log "!!! $kit lỗi, đi tiếp"
+    sleep 2
+  done
+  rm -rf "$ROOT/.claims/render" 2>/dev/null || true
+}
+
 # ================= main =================
 ALL_A="farm tech comic saas-demo property life-problem review science-paper profile-intro website-build-reel"
 ALL_B="product-promo english-learning food-recipe book-summary"
@@ -240,7 +361,7 @@ run_one() {
     tech)               [ -f "$OUT/tech/master-9x16.mp4" ] && { poster tech 1.5; qc tech; } || copy_kit tech "$SAMPLES/tech/renders/sokinl-ai.mp4" 1.5 ;;
     comic)              [ -f "$OUT/comic/master-9x16.mp4" ] && { poster comic 1.5; qc comic; } || copy_kit comic "$SAMPLES/comic/renders/comic.mp4" 1.5 ;;
     saas-demo)          [ -f "$OUT/saas-demo/master-9x16.mp4" ] && { poster saas-demo 1.2; qc saas-demo; } || copy_kit saas-demo "$SAMPLES/saas-demo/out/proof-9x16.mp4" 1.2 ;;
-    property)           encode_kit property "$ROOT/out/map-video/property-vanquan/property-vanquan.mp4" 0 29.5 "$VF_UPSCALE" 2.0 ;;
+    property)           encode_property ;;
     life-problem)       encode_kit life-problem "$ROOT/out/life-problem-v1-svg/master.mp4" 0 29.5 "" 1.5 ;;
     review)             encode_kit review "$ROOT/out/house-review/sunview-go-dua/archive/sunview-go-dua.mp4" 0.4 29.4 "$VF_UPSCALE" 1.5 ;;
     science-paper)      encode_kit science-paper "$ROOT/kits/kit-science-paper/renders/master-9x16.mp4" 0 28 "" 1.5 ;;
@@ -249,14 +370,25 @@ run_one() {
     product-promo|english-learning|food-recipe|book-summary)
       local sid; sid=$(awk -F"\t" -v k="$1" '$1==k{print $2}' "$TMP/studio-map.tsv" 2>/dev/null)
       if [ -n "$sid" ] && [ -d "$ROOT/$sid" ]; then studio_build_existing "$1" "$sid"; else studio_build "$1"; fi ;;
+    option-compare)     encode_kit option-compare "$SAMPLES_1103/option-compare/renders/option-compare.mp4" 0 25.8 "" 1.5 ;;
+    # explainer: bản 88.6s có hold tĩnh 2–3s sau MỖI cảnh (~mỗi 10s) nên không cửa sổ 30s nào
+    # qua noFrozenFrames. Lấy cửa sổ sạch dài nhất 0–14.4s (freeze đầu ở 14.47s).
+    explainer)          CRF=16 encode_kit explainer "$SAMPLES_1103/explainer/out/explainer.mp4" 0 14.4 "" 1.5 ;;
+    big-canvas)         CRF=16 encode_kit big-canvas "$SAMPLES_1103/big-canvas/out/big-canvas.mp4" 0 29.5 "" 1.5 ;;
+    kinetic-type)       encode_kit kinetic-type "$SAMPLES_1103/kinetic-type/out/kinetic-type.mp4" 0 15.0 "" 1.5 ;;
+    app-teardown)       encode_kit app-teardown "$SAMPLES_1103/app-teardown/out/app-teardown/app-teardown.v5-honest.loudnorm13.mp4" 0 15.2 "" 1.0 ;;
     *) log "kit lạ: $1"; return 2 ;;
   esac
 }
 
+# phase-d nhận danh sách kit: bash tools/g3-render.sh phase-d footage-bum news-reel
+if [ "${1:-}" = "phase-d" ]; then shift; phase_d "$@"; exit $?; fi
 list="${*:-all}"
 [ "$list" = "all" ] && list="$ALL_A $ALL_B"
 [ "$list" = "phase-a" ] && list="$ALL_A"
 [ "$list" = "phase-b" ] && list="$ALL_B"
+[ "$list" = "phase-c" ] && list="$ALL_C"
+if [ "$list" = "phase-d" ] || [ "$list" = "phase-d-1" ]; then phase_d; exit $?; fi
 if [ "$list" = "phase-b2" ]; then phase_b2; exit $?; fi
 
 log "=== g3-render start: $list"

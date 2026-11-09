@@ -29,7 +29,8 @@
       return K.bounds = { top: 0, right: 0, bottom: 0, left: 0, width: 1080, height: 1920, preset: "legacy", guides: false };
     }
     const b = K.bounds = resolve(window.SCRIPT.safeZone);
-    document.getElementById("publication-layout-styles").media = "all";
+    const layoutStyles = document.getElementById("publication-layout-styles");
+    if (layoutStyles) layoutStyles.media = "all";
     const root = document.getElementById("root");
     root.classList.add("safe-layout");
     const { title, notes, captions, footer, gap } = band;
@@ -106,6 +107,27 @@
     if (!enabled) return;
     fitters.forEach(fn => fn());
     document.querySelectorAll(".title-text,.intro-sub,.in-text,.in-l1,.in-l2,.ost-l1,.ost-l2,.credit").forEach(el => fitText(el, el.matches(".credit") ? 22 : 28));
+    // Widget text: shrink to the space it actually owns instead of wrapping mid-sentence or crossing the card edge.
+    document.querySelectorAll(".sc-note,.ip-ipa,.ip-tip").forEach(el => fitText(el, 24));
+    document.querySelectorAll(".sc-line,.ist-text,.fc-text").forEach(el => {
+      const box = el.parentElement;
+      if (!box) return;
+      const cs = getComputedStyle(box);
+      const avail = box.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0);
+      if (avail > 0) fitWithin(el, avail, 30);
+    });
+    // IPA word: the syllable row is a flex strip, so shrink every syllable together.
+    document.querySelectorAll(".ip-word").forEach(row => {
+      const kids = [...row.querySelectorAll(".ip-syl,.ip-sep")];
+      const base = kids.map(k => parseFloat(getComputedStyle(k).fontSize));
+      for (let d = 0; d <= 70 && row.scrollWidth > row.clientWidth + 1; d += 2)
+        kids.forEach((k, i) => { k.style.fontSize = `${base[i] - d}px`; });
+    });
+  }
+  function fitWithin(el, avail, min = 24) {
+    let size = parseFloat(getComputedStyle(el).fontSize);
+    while (size > min && el.offsetWidth > avail + 1) el.style.fontSize = `${--size}px`;
+    if (el.offsetWidth > avail + 1) density(el, `text width ${el.offsetWidth}px exceeds ${avail}px at ${size}px`);
   }
   function density(el, message) {
     const scene = el.closest(".scene");

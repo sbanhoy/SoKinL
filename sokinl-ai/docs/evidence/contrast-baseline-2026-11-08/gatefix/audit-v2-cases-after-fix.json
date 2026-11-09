@@ -1,0 +1,351 @@
+[
+  {
+    "case": "a-gradient",
+    "samples": 1,
+    "measured": 1,
+    "skipped": 0,
+    "unmeasured": 0,
+    "violations": 1,
+    "worst": {
+      "ratio": 1,
+      "selector": "div.t",
+      "text": "CHỮ TRẮNG TRÊN GRADIENT",
+      "bg": "rgb(242, 242, 242)",
+      "fg": "rgb(242, 242, 242)",
+      "source": "pixel-plate"
+    },
+    "expected": {
+      "fg": "rgb(242,242,242)",
+      "changedShare": 23.1,
+      "worst": 1,
+      "worstColor": "rgb(242,242,242)@20.5%",
+      "absMin": 1,
+      "clusters": 9
+    },
+    "expectedGateV2": {
+      "ok": false,
+      "reason": "màu chữ và nền trùng nhau trong ảnh chụp (không tách được để kết luận)"
+    }
+  },
+  {
+    "case": "b-image",
+    "samples": 1,
+    "measured": 1,
+    "skipped": 0,
+    "unmeasured": 0,
+    "violations": 1,
+    "worst": {
+      "ratio": 1.12,
+      "selector": "div.t",
+      "text": "CHỮ TRẮNG TRÊN ẢNH NỬA TRẮNG",
+      "bg": "rgb(255, 255, 255)",
+      "fg": "rgb(242, 242, 242)",
+      "source": "pixel-plate"
+    },
+    "expected": {
+      "fg": "rgb(242,242,242)",
+      "changedShare": 30.6,
+      "worst": 1.12,
+      "worstColor": "rgb(255,255,255)@49.8%",
+      "absMin": 1.12,
+      "clusters": 2
+    },
+    "expectedGateV2": {
+      "ok": true,
+      "ratio": 1.12,
+      "src": "pixel-plate",
+      "bg": "rgb(255, 255, 255)",
+      "thr": 3
+    }
+  },
+  {
+    "case": "c-pseudo",
+    "samples": 1,
+    "measured": 1,
+    "skipped": 0,
+    "unmeasured": 0,
+    "violations": 1,
+    "worst": {
+      "ratio": 1,
+      "selector": "div.t",
+      "text": "CHỮ TRÊN TEXTURE PSEUDO",
+      "bg": "rgb(242, 242, 242)",
+      "fg": "rgb(242, 242, 242)",
+      "source": "computed+pixel"
+    },
+    "expected": {
+      "fg": "rgb(242,242,242)",
+      "changedShare": 13.5,
+      "worst": 1,
+      "worstColor": "rgb(242,242,242)@49.9%",
+      "absMin": 1,
+      "clusters": 2
+    },
+    "expectedGateV2": {
+      "ok": true,
+      "ratio": 17.68,
+      "src": "paint-stack",
+      "bg": "rgb(10,10,10)",
+      "thr": 3
+    }
+  },
+  {
+    "case": "d1-overlay",
+    "samples": 1,
+    "measured": 1,
+    "skipped": 0,
+    "unmeasured": 0,
+    "violations": 1,
+    "worst": {
+      "ratio": 1.66,
+      "selector": "div.t",
+      "text": "CHỮ ĐEN DƯỚI LỚP PHỦ 0.8",
+      "bg": "rgb(51, 51, 51)",
+      "fg": "rgb(0, 0, 0)",
+      "source": "paint-stack"
+    },
+    "expected": {
+      "fg": "rgb(0,0,0)",
+      "changedShare": 23.8,
+      "worst": 1.66,
+      "worstColor": "rgb(51,51,51)@100.0%",
+      "absMin": 1.66,
+      "clusters": 1
+    },
+    "expectedGateV2": {
+      "ok": true,
+      "ratio": 1.66,
+      "src": "paint-stack",
+      "bg": "rgb(51,51,51)",
+      "thr": 3
+    }
+  },
+  {
+    "case": "d2-overlaygrad",
+    "samples": 1,
+    "measured": 1,
+    "skipped": 0,
+    "unmeasured": 0,
+    "violations": 1,
+    "worst": {
+      "ratio": 1.06,
+      "selector": "div.t",
+      "text": "CHỮ ĐEN DƯỚI OVERLAY GRADIENT",
+      "bg": "rgb(10, 10, 10)",
+      "fg": "rgb(0, 0, 0)",
+      "source": "pixel-plate"
+    },
+    "expected": {
+      "fg": "rgb(0,0,0)",
+      "changedShare": 18.6,
+      "worst": 1.06,
+      "worstColor": "rgb(10,10,10)@16.7%",
+      "absMin": 1.06,
+      "clusters": 25
+    },
+    "expectedGateV2": {
+      "ok": false,
+      "reason": "có lớp gradient phía trên chữ"
+    }
+  },
+  {
+    "case": "e-canvas",
+    "samples": 1,
+    "measured": 1,
+    "skipped": 0,
+    "unmeasured": 0,
+    "violations": 1,
+    "worst": {
+      "ratio": 1.09,
+      "selector": "div.t",
+      "text": "CHỮ TRẮNG TRÊN CANVAS",
+      "bg": "rgb(232, 232, 232)",
+      "fg": "rgb(242, 242, 242)",
+      "source": "pixel-plate"
+    },
+    "expected": {
+      "fg": "rgb(242,242,242)",
+      "changedShare": 23.1,
+      "worst": 1.06,
+      "worstColor": "rgb(236,236,236)@3.3%",
+      "absMin": 1,
+      "clusters": 30
+    },
+    "expectedGateV2": {
+      "ok": true,
+      "ratio": 1.49,
+      "src": "pixel-plate",
+      "bg": "rgb(200, 200, 200)",
+      "thr": 3
+    }
+  },
+  {
+    "case": "e3-truncate",
+    "samples": 1,
+    "measured": 1,
+    "skipped": 0,
+    "unmeasured": 0,
+    "violations": 1,
+    "worst": {
+      "ratio": 2.64,
+      "selector": "div.t",
+      "text": "CHỮ XÁM TRÊN 10 DẢI MÀU",
+      "bg": "rgb(242, 242, 242)",
+      "fg": "rgb(150, 150, 150)",
+      "source": "pixel-plate"
+    },
+    "expected": {
+      "fg": "rgb(150,150,150)",
+      "changedShare": 24.1,
+      "worst": 2.64,
+      "worstColor": "rgb(242,242,242)@10.0%",
+      "absMin": 2.64,
+      "clusters": 4
+    },
+    "expectedGateV2": {
+      "ok": true,
+      "ratio": 2.64,
+      "src": "pixel-plate",
+      "bg": "rgb(242, 242, 242)",
+      "thr": 3
+    }
+  },
+  {
+    "case": "e4-truncate",
+    "samples": 1,
+    "measured": 1,
+    "skipped": 0,
+    "unmeasured": 0,
+    "violations": 1,
+    "worst": {
+      "ratio": 1.22,
+      "selector": "div.t",
+      "text": "CHỮ XÁM SÁNG TRÊN 10 DẢI",
+      "bg": "rgb(224, 224, 224)",
+      "fg": "rgb(204, 204, 204)",
+      "source": "pixel-plate"
+    },
+    "expected": {
+      "fg": "rgb(204,204,204)",
+      "changedShare": 25.4,
+      "worst": 1.22,
+      "worstColor": "rgb(224,224,224)@10.0%",
+      "absMin": 1.22,
+      "clusters": 10
+    },
+    "expectedGateV2": {
+      "ok": true,
+      "ratio": 3.08,
+      "src": "pixel-plate",
+      "bg": "rgb(112, 112, 112)",
+      "thr": 3
+    }
+  },
+  {
+    "case": "f-lowcontrast",
+    "samples": 1,
+    "measured": 1,
+    "skipped": 0,
+    "unmeasured": 0,
+    "violations": 1,
+    "worst": {
+      "ratio": 1.07,
+      "selector": "div.t",
+      "text": "CHỮ GẦN TRÙNG MÀU NỀN",
+      "bg": "rgb(133, 133, 133)",
+      "fg": "rgb(138, 138, 138)",
+      "source": "pixel-plate"
+    },
+    "expected": {
+      "fg": "rgb(138,138,138)",
+      "changedShare": 7.6,
+      "worst": 1.01,
+      "worstColor": "rgb(137,137,137)@15.6%",
+      "absMin": 1,
+      "clusters": 3
+    },
+    "expectedGateV2": {
+      "ok": true,
+      "ratio": 1.07,
+      "src": "pixel-plate",
+      "bg": "rgb(133, 133, 133)",
+      "thr": 3
+    }
+  },
+  {
+    "case": "h-streak",
+    "samples": 1,
+    "measured": 1,
+    "skipped": 0,
+    "unmeasured": 0,
+    "violations": 1,
+    "worst": {
+      "ratio": 1.12,
+      "selector": "div.t",
+      "text": "CHỮ TRẮNG VẮT QUA VỆT SÁNG",
+      "bg": "rgb(255, 255, 255)",
+      "fg": "rgb(242, 242, 242)",
+      "source": "paint-stack"
+    },
+    "expected": {
+      "fg": "rgb(242,242,242)",
+      "changedShare": 28.5,
+      "worst": 17.68,
+      "worstColor": "rgb(10,10,10)@99.0%",
+      "absMin": 1.12,
+      "clusters": 1
+    },
+    "expectedGateV2": {
+      "ok": true,
+      "ratio": 1.12,
+      "src": "paint-stack",
+      "bg": "rgb(255,255,255)",
+      "thr": 3
+    }
+  },
+  {
+    "case": "i-childtext",
+    "samples": 2,
+    "measured": 2,
+    "skipped": 0,
+    "unmeasured": 0,
+    "violations": 0,
+    "worst": null,
+    "expected": {
+      "fg": "rgb(255,210,63)",
+      "changedShare": 33.8,
+      "worst": 11.02,
+      "worstColor": "rgb(34,34,34)@37.0%",
+      "absMin": 10.75,
+      "clusters": 2
+    },
+    "expectedGateV2": {
+      "ok": true,
+      "ratio": 11.02,
+      "src": "pixel-plate",
+      "bg": "rgb(34, 34, 34)",
+      "thr": 3
+    }
+  },
+  {
+    "case": "i2-same-inline",
+    "samples": 2,
+    "measured": 2,
+    "skipped": 0,
+    "unmeasured": 0,
+    "violations": 0,
+    "worst": null,
+    "expected": {
+      "fg": "rgb(242,242,242)",
+      "changedShare": 18,
+      "worst": 1,
+      "worstColor": "rgb(242,242,242)@4.4%",
+      "absMin": 1,
+      "clusters": 6
+    },
+    "expectedGateV2": {
+      "ok": false,
+      "reason": "màu chữ và nền trùng nhau trong ảnh chụp (không tách được để kết luận)"
+    }
+  }
+]

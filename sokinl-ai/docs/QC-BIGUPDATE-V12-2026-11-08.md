@@ -131,3 +131,20 @@ Bảng đối chiếu 3 lượt QC. Cột cuối là bằng chứng em tự đo 
 - `scripts/review-ui.py:44` → `MOTION_HYPERFRAMES = "hyperframes@0.8.75"` đúng như Lead nói đã pin.
 
 **Theme-gate vá lỗi ghép chéo `qc.json`** (commit `8b8ce02`, 2026-11-08 14:10:01): trước đó cổng có thể ghép `mp4` của kit này với `qc.json` của kit khác trong `out/`, làm `food-recipe` được tính PASS oan. Vì vá này, con số "14 kit thiếu G3" của lần 1 và "1 kit thiếu" của lần 2 không so được với nhau bằng phép trừ đơn thuần.
+
+## 8. ĐÍNH CHÍNH 2026-11-09 — con số contrast ở báo cáo này đã SAI
+
+- Dòng "94 PASS / 104 dòng" (mục 1, mục 2) là **PASS GIẢ**: `hyperframes validate` chỉ đo 3–30 phần tử/kit
+  và bỏ qua mọi màu Chrome serialize thành `color(srgb …)` (tức toàn bộ `color-mix()/oklch()/lab()`).
+- Cổng `tools/kit-style-contrast.mjs` đã được viết lại: đọc `getComputedStyle` + đo bằng **pixel plate**
+  (61,7% số mẫu), `--lint` BLIND-TEXT 6/52 → **0/52**, 99 test (98 pass, 1 skip).
+- Số đúng, quét `2026-11-08T17:44:11Z`, đã qua **3 vòng audit độc lập** (độ tin 80–90%, phần còn lại
+  cần xác minh tay): **PASS 66 · STYLE-BROKEN 18 · ALREADY-BROKEN 5 · UNMEASURED 7 · NO-TEXT 8**,
+  **144 vi phạm** trên 6.806 mẫu đo được (139 chưa đo = 2,0%).
+- Đã sửa **44 tệp `kits/**`** (gạch chân vàng nằm trong hộp chữ, caption thiếu scrim, chip/tag dùng sai token)
+  + token `--mute/--muted` ở tầng Style ⇒ vi phạm **348 → 144**. Chi tiết:
+  `docs/evidence/caption-fix-2026-11-08/REPORT-CAPTION-FIX.md`, `docs/evidence/style-mute-2026-11-08/`.
+- **Còn nợ** (chưa sửa): 2 sửa chung (`explainer-ai-music-license-9x16` 54 ca, `kit-travel-spot` 20 ca)
+  + 56 ca theo 17 kit, bảng từng kit ở `docs/evidence/contrast-baseline-2026-11-08/REPORT-TRIAGE-V3.md`.
+- Cổng **chưa hội tụ**: một vòng vá thứ 4 đang dở đã bị dừng (bản quét dở cho `vanished 8`, không dùng).
+  Bản báo cáo lưu chính thức là bản v3 đã audit, không phải bản mới nhất theo giờ.

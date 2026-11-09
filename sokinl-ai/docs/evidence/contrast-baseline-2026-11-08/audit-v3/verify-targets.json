@@ -1,0 +1,6 @@
+[
+ {"label":"NEW-1","kit":"kit-travel-spot","style":"mono-changelog","selector":"div.scene-eyebrow","text":"NINH BÌNH · 2 NGÀY 1 ĐÊM","at":null,"gateRatio":1.17,"src":"pixel-plate"},
+ {"label":"NEW-2","kit":"kit-travel-spot","style":"mono-changelog","selector":"div.scene-title","text":"4 ĐIỂM DỪNG VỪA SỨC","at":null,"gateRatio":1.17,"src":"pixel-plate"},
+ {"label":"NEW-3","kit":"kit-documentary","style":"midnight-launch","selector":"div","text":"TÀU","at":11.805,"gateRatio":2.03,"src":"pixel-plate"},
+ {"label":"GONE-1","kit":"nha-toi-ban-dau-dau-phong","style":"midnight-launch","selector":"span.cw","text":"ăn","at":0.579,"gateRatio":1.02,"src":"(v2 đã mất)"}
+]

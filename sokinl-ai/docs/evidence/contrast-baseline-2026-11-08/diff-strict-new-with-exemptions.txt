@@ -1,0 +1,108 @@
+# kit-style-contrast diff: baseline vs báo cáo hiện tại
+
+- baseline: /Users/luongthanhvanlong/VScode/Content Creater/sokinl-ai/docs/evidence/contrast-baseline-2026-11-08/KIT-STYLE-CONTRAST.json  ·  generatedAt 2026-11-08T06:35:53.346Z
+- hiện tại: /Users/luongthanhvanlong/VScode/Content Creater/sokinl-ai/docs/KIT-STYLE-CONTRAST.json  ·  generatedAt 2026-11-08T10:14:56.761Z
+
+## 1. Đếm theo verdict (tự đếm từ kits, không tin summary)
+
+| verdict | baseline | current | Δ |
+|---|---|---|---|
+| PASS | 94 | 79 | -15 |
+| STYLE-BROKEN | 0 | 12 | +12 |
+| ALREADY-BROKEN | 0 | 3 | +3 |
+| NO-TEXT | 10 | 10 | +0 |
+| TOTAL | 104 | 104 | +0 |
+| sample (bỏ NO-TEXT) | 94 | 94 | +0 |
+
+## 2. Dòng đổi verdict (15)
+- [HỒI QUY] capcut-premiere-hay-ai-editor-cho-2 / midnight-launch / span.oc-vname: PASS → ALREADY-BROKEN (ratio 4.10 → 4.10)
+- [HỒI QUY] chom-chom-long-khanh-45k-kg / midnight-launch / div.jl-title: PASS → STYLE-BROKEN (ratio 5.46 → 5.46)
+- [HỒI QUY] chom-chom-vuon-quang-ngai-chi / midnight-launch / div.jl-title: PASS → STYLE-BROKEN (ratio 5.46 → 5.46)
+- [HỒI QUY] comic-hype-free-music-sfx-9x16 / mono-changelog / div.stamp.ok: PASS → STYLE-BROKEN (ratio 3.47 → 3.47)
+- [HỒI QUY] con-toi-noi-i-m-agree-moi / mono-changelog / #wordmark: PASS → STYLE-BROKEN (ratio 13.66 → 13.66)
+- [HỒI QUY] day-la-minh-nhot-1-dop / midnight-launch / span: PASS → STYLE-BROKEN (ratio 3.08 → 3.08)
+- [HỒI QUY] kit-documentary / mono-changelog / div.lab: PASS → ALREADY-BROKEN (ratio 3.25 → 3.25)
+- [HỒI QUY] kit-english-listening / mono-changelog / span.w: PASS → STYLE-BROKEN (ratio 5.41 → 5.41)
+- [HỒI QUY] kit-kinetic-type / midnight-launch / div.kt-ghost: PASS → STYLE-BROKEN (ratio 6.25 → 6.25)
+- [HỒI QUY] kit-kinetic-type / mono-changelog / div.kt-ghost: PASS → STYLE-BROKEN (ratio 3.82 → 3.82)
+- [HỒI QUY] option-compare-editors-9x16 / midnight-launch / span.cw: PASS → ALREADY-BROKEN (ratio 5.65 → 5.65)
+- [HỒI QUY] option-compare-editors-9x16 / mono-changelog / span.cw: PASS → STYLE-BROKEN (ratio 4.27 → 4.27)
+- [HỒI QUY] tech-brief-wifi7-9x16 / mono-changelog / small: PASS → STYLE-BROKEN (ratio 4.06 → 4.06)
+- [HỒI QUY] video-ban-kho-muc-duc-loi / midnight-launch / div.jl-title: PASS → STYLE-BROKEN (ratio 5.46 → 5.46)
+- [HỒI QUY] xin-gioi-thieu-voi-moi-nguoi-6 / midnight-launch / div.jl-title: PASS → STYLE-BROKEN (ratio 5.46 → 5.46)
+
+## 3. Dòng mất (0) / dòng mới (0)
+(không có)
+
+## 4. Kit từng BLIND-TEXT (12)
+- chom-chom-vuon-quang-ngai-chi / midnight-launch: PASS → STYLE-BROKEN · ratio 5.46 → 5.46 · entries 3 → 3 · đo chữ 18/32 mẫu, 3 vi phạm · baseline cũng đã đo được (ratio 5.46), không phải ca blind thật
+- chom-chom-vuon-quang-ngai-chi / mono-changelog: PASS → PASS · ratio 4.40 → 4.40 · entries 3 → 3 · đo chữ 18/32 mẫu, 0 vi phạm · baseline cũng đã đo được (ratio 4.40), không phải ca blind thật
+- day-la-minh-nhot-1-dop / midnight-launch: PASS → STYLE-BROKEN · ratio 3.08 → 3.08 · entries 13 → 13 · đo chữ 39/43 mẫu, 1 vi phạm · baseline cũng đã đo được (ratio 3.08), không phải ca blind thật
+- day-la-minh-nhot-1-dop / mono-changelog: PASS → PASS · ratio 4.40 → 4.40 · entries 13 → 13 · đo chữ 39/43 mẫu, 0 vi phạm · baseline cũng đã đo được (ratio 4.40), không phải ca blind thật
+- gemini-4-agron-vs-claude-fable / midnight-launch: PASS → PASS · ratio 4.89 → 4.89 · entries 30 → 30 · đo chữ 92/92 mẫu, 0 vi phạm · baseline cũng đã đo được (ratio 4.89), không phải ca blind thật
+- gemini-4-agron-vs-claude-fable / mono-changelog: PASS → PASS · ratio 3.45 → 3.45 · entries 30 → 30 · đo chữ 92/92 mẫu, 0 vi phạm · baseline cũng đã đo được (ratio 3.45), không phải ca blind thật
+- gioi-thieu-toi-la-kien-truc / midnight-launch: NO-TEXT → NO-TEXT · ratio n/a → n/a · entries 0 → 0 · đo chữ 0/0 mẫu, 0 vi phạm · vẫn không đo được nhưng verdict NO-TEXT (không phải PASS, không tính là đạt)
+- gioi-thieu-toi-la-kien-truc / mono-changelog: NO-TEXT → NO-TEXT · ratio n/a → n/a · entries 0 → 0 · đo chữ 0/0 mẫu, 0 vi phạm · vẫn không đo được nhưng verdict NO-TEXT (không phải PASS, không tính là đạt)
+- nha-toi-ban-mat-ong-rung / midnight-launch: PASS → PASS · ratio 5.46 → 5.46 · entries 29 → 29 · đo chữ 45/56 mẫu, 0 vi phạm · baseline cũng đã đo được (ratio 5.46), không phải ca blind thật
+- nha-toi-ban-mat-ong-rung / mono-changelog: PASS → PASS · ratio 4.40 → 4.40 · entries 29 → 29 · đo chữ 45/56 mẫu, 0 vi phạm · baseline cũng đã đo được (ratio 4.40), không phải ca blind thật
+- so-sanh-suc-manh-giua-gemini / midnight-launch: PASS → PASS · ratio 4.89 → 4.89 · entries 16 → 16 · đo chữ 51/51 mẫu, 0 vi phạm · baseline cũng đã đo được (ratio 4.89), không phải ca blind thật
+- so-sanh-suc-manh-giua-gemini / mono-changelog: PASS → PASS · ratio 3.45 → 3.45 · entries 16 → 16 · đo chữ 51/51 mẫu, 0 vi phạm · baseline cũng đã đo được (ratio 3.45), không phải ca blind thật
+
+## 4b. Lớp đo chữ getComputedStyle (chỉ có ở báo cáo mới)
+- 104 dòng kit · 7180 mẫu chữ · đo được 5370 · chưa đo được 1485 · bỏ qua (ẩn/chuyển cảnh) 404 · vi phạm 39 (mới 22 / có từ gốc 17)
+- dòng có chữ dưới ngưỡng (15):
+  · capcut-premiere-hay-ai-editor-cho-2 / midnight-launch · ALREADY-BROKEN: 0 vi phạm mới, 3 có từ gốc · worst 1.50 @ div.oc-chip.rgb.fill · đo 99/99, chưa đo 3
+  · chom-chom-long-khanh-45k-kg / midnight-launch · STYLE-BROKEN: 1 vi phạm mới, 0 có từ gốc · worst 2.50 @ span · đo 3/49, chưa đo 46
+  · chom-chom-vuon-quang-ngai-chi / midnight-launch · STYLE-BROKEN: 3 vi phạm mới, 0 có từ gốc · worst 1.29 @ div.no.rv · đo 18/32, chưa đo 14
+  · comic-hype-free-music-sfx-9x16 / mono-changelog · STYLE-BROKEN: 4 vi phạm mới, 2 có từ gốc · worst 1.17 @ span.w.rv · đo 78/78, chưa đo 0
+  · con-toi-noi-i-m-agree-moi / mono-changelog · STYLE-BROKEN: 1 vi phạm mới, 0 có từ gốc · worst 1.47 @ div#wordmark · đo 1/1, chưa đo 0
+  · day-la-minh-nhot-1-dop / midnight-launch · STYLE-BROKEN: 1 vi phạm mới, 0 có từ gốc · worst 1.29 @ div.no.rv · đo 39/43, chưa đo 4
+  · kit-documentary / mono-changelog · ALREADY-BROKEN: 0 vi phạm mới, 7 có từ gốc · worst 1.21 @ div · đo 20/116, chưa đo 103
+  · kit-english-listening / mono-changelog · STYLE-BROKEN: 2 vi phạm mới, 0 có từ gốc · worst 1.04 @ div.vi · đo 8/48, chưa đo 40
+  · kit-kinetic-type / midnight-launch · STYLE-BROKEN: 1 vi phạm mới, 1 có từ gốc · worst 1.31 @ div.kt-ghost · đo 16/16, chưa đo 0
+  · kit-kinetic-type / mono-changelog · STYLE-BROKEN: 2 vi phạm mới, 1 có từ gốc · worst 1.24 @ span.kt-numsuffix · đo 16/16, chưa đo 0
+  · option-compare-editors-9x16 / midnight-launch · ALREADY-BROKEN: 0 vi phạm mới, 3 có từ gốc · worst 1.50 @ div.oc-chip.rgb.fill · đo 93/93, chưa đo 5
+  · option-compare-editors-9x16 / mono-changelog · STYLE-BROKEN: 1 vi phạm mới, 0 có từ gốc · worst 2.93 @ div.oc-alert.rgb · đo 93/93, chưa đo 5
+  · tech-brief-wifi7-9x16 / mono-changelog · STYLE-BROKEN: 3 vi phạm mới, 0 có từ gốc · worst 1.76 @ em · đo 145/145, chưa đo 0
+  · video-ban-kho-muc-duc-loi / midnight-launch · STYLE-BROKEN: 1 vi phạm mới, 0 có từ gốc · worst 2.24 @ div.pt-per · đo 9/60, chưa đo 51
+  · xin-gioi-thieu-voi-moi-nguoi-6 / midnight-launch · STYLE-BROKEN: 2 vi phạm mới, 0 có từ gốc · worst 2.24 @ div.pt-per · đo 5/43, chưa đo 38
+- PASS nhưng còn mẫu chưa đo được (nền ảnh/gradient) ở 52 dòng — không phải lỗi, nhưng PASS không phủ 100%:
+  · dau-lac-nguyen-chat-duoc-khep / midnight-launch: đo 54/66 mẫu, 12 chưa đo được
+  · demo-farm-market-v2-chanh-mat-ong / midnight-launch: đo 52/84 mẫu, 32 chưa đo được
+  · demo-nha-vuon-chanh-mat-ong / midnight-launch: đo 53/81 mẫu, 28 chưa đo được
+  · kit-cinematic-explain / midnight-launch: đo 74/80 mẫu, 6 chưa đo được
+  · kit-documentary / midnight-launch: đo 20/114 mẫu, 94 chưa đo được
+  · kit-english-listening / midnight-launch: đo 8/48 mẫu, 40 chưa đo được
+  · kit-hiring / midnight-launch: đo 68/86 mẫu, 18 chưa đo được
+  · kit-kids-story / midnight-launch: đo 103/107 mẫu, 4 chưa đo được
+  · kit-learning-path / midnight-launch: đo 52/68 mẫu, 16 chưa đo được
+  · kit-math-formula / midnight-launch: đo 90/97 mẫu, 7 chưa đo được
+
+## 5. Tụt mẫu số đo (0) — nguy cơ PASS giả do bỏ sót phần tử
+(không có)
+
+## 6. Tụt ratio cùng verdict (0)
+(không có)
+
+## 7. Entry thêm (0) / mất (0)
+(không có)
+
+## 8. Miễn trừ / cảnh báo dữ liệu
+- miễn trừ: capcut-premiere-hay-ai-editor-cho-2 / midnight-launch · VERDICT-REGRESSION ← "lớp đo chữ getComputedStyle mới phát hiện vi phạm thật (audit pixel, xem evidence/REPORT-AUDIT.md)"
+- miễn trừ: chom-chom-long-khanh-45k-kg / midnight-launch · VERDICT-REGRESSION ← "lớp đo chữ getComputedStyle mới phát hiện vi phạm thật (audit pixel, xem evidence/REPORT-AUDIT.md)"
+- miễn trừ: chom-chom-vuon-quang-ngai-chi / midnight-launch · VERDICT-REGRESSION ← "lớp đo chữ getComputedStyle mới phát hiện vi phạm thật (audit pixel, xem evidence/REPORT-AUDIT.md)"
+- miễn trừ: comic-hype-free-music-sfx-9x16 / mono-changelog · VERDICT-REGRESSION ← "lớp đo chữ getComputedStyle mới phát hiện vi phạm thật (audit pixel, xem evidence/REPORT-AUDIT.md)"
+- miễn trừ: con-toi-noi-i-m-agree-moi / mono-changelog · VERDICT-REGRESSION ← "lớp đo chữ getComputedStyle mới phát hiện vi phạm thật (audit pixel, xem evidence/REPORT-AUDIT.md)"
+- miễn trừ: day-la-minh-nhot-1-dop / midnight-launch · VERDICT-REGRESSION ← "lớp đo chữ getComputedStyle mới phát hiện vi phạm thật (audit pixel, xem evidence/REPORT-AUDIT.md)"
+- miễn trừ: kit-documentary / mono-changelog · VERDICT-REGRESSION ← "lớp đo chữ getComputedStyle mới phát hiện vi phạm thật (audit pixel, xem evidence/REPORT-AUDIT.md)"
+- miễn trừ: kit-english-listening / mono-changelog · VERDICT-REGRESSION ← "lớp đo chữ getComputedStyle mới phát hiện vi phạm thật (audit pixel, xem evidence/REPORT-AUDIT.md)"
+- miễn trừ: kit-kinetic-type / midnight-launch · VERDICT-REGRESSION ← "lớp đo chữ getComputedStyle mới phát hiện vi phạm thật (audit pixel, xem evidence/REPORT-AUDIT.md)"
+- miễn trừ: kit-kinetic-type / mono-changelog · VERDICT-REGRESSION ← "lớp đo chữ getComputedStyle mới phát hiện vi phạm thật (audit pixel, xem evidence/REPORT-AUDIT.md)"
+- miễn trừ: option-compare-editors-9x16 / midnight-launch · VERDICT-REGRESSION ← "lớp đo chữ getComputedStyle mới phát hiện vi phạm thật (audit pixel, xem evidence/REPORT-AUDIT.md)"
+- miễn trừ: option-compare-editors-9x16 / mono-changelog · VERDICT-REGRESSION ← "lớp đo chữ getComputedStyle mới phát hiện vi phạm thật (audit pixel, xem evidence/REPORT-AUDIT.md)"
+- miễn trừ: tech-brief-wifi7-9x16 / mono-changelog · VERDICT-REGRESSION ← "lớp đo chữ getComputedStyle mới phát hiện vi phạm thật (audit pixel, xem evidence/REPORT-AUDIT.md)"
+- miễn trừ: video-ban-kho-muc-duc-loi / midnight-launch · VERDICT-REGRESSION ← "lớp đo chữ getComputedStyle mới phát hiện vi phạm thật (audit pixel, xem evidence/REPORT-AUDIT.md)"
+- miễn trừ: xin-gioi-thieu-voi-moi-nguoi-6 / midnight-launch · VERDICT-REGRESSION ← "lớp đo chữ getComputedStyle mới phát hiện vi phạm thật (audit pixel, xem evidence/REPORT-AUDIT.md)"
+
+## KẾT LUẬN
+SẠCH: 0 hồi quy không miễn trừ (15 mục khác biệt đã liệt kê ở trên).

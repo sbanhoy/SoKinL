@@ -44,6 +44,22 @@ else log("Style palette: không có — dùng màu mặc định của template"
 const FPS = CFG.fps || 30;
 const DURATION = CFG.duration || 32;
 
+/* ---------- khổ ra: CFG.width × CFG.height (mặc định 720×1280) ----------
+ * `template.html` vẽ trên khung thiết kế cố định 720×1280 CSS px (px tuyệt đối), nên không
+ * kéo giãn layout: chụp ở deviceScaleFactor = width/720 để Chrome vẽ lại ở mực ảnh cao hơn
+ * (canvas Maplibre + chữ rasterize ở khổ thật) → frame 1080×1920 thật, không phóng ảnh 720.
+ * Không khai width/height → DSF 1, hành vi cũ y hệt từng byte.
+ */
+const DESIGN_W = 720, DESIGN_H = 1280;
+const OUT_W = Math.round(+(CFG.width || DESIGN_W));
+const OUT_H = Math.round(+(CFG.height || DESIGN_H));
+const DSF = OUT_W / DESIGN_W;
+if (Math.abs(OUT_H - OUT_W * (DESIGN_H / DESIGN_W)) > 0.5) {
+  console.error(`khổ ra phải 9:16 — ${OUT_W}×${OUT_H} không khớp khung 720×1280`);
+  process.exit(2);
+}
+if (OUT_W !== DESIGN_W) log(`khổ ra ${OUT_W}×${OUT_H} · khung thiết kế ${DESIGN_W}×${DESIGN_H} CSS px · deviceScaleFactor ${DSF}`);
+
 /* ---------- 1. trang ---------- */
 function writePage() {
   for (const key of ["photos", "logo"]) {
@@ -104,7 +120,8 @@ function renderFrames(from, to) {
   const last = to || Math.round(FPS * DURATION);
   log("render frame", from, "→", last);
   execFileSync(process.execPath, [path.join(MAPVIDEO, "render-frames.mjs"), page, FRAMES,
-    String(FPS), String(DURATION), "720", "1280", String(from), String(last)], { stdio: "inherit" });
+    String(FPS), String(DURATION), String(DESIGN_W), String(DESIGN_H), String(from), String(last),
+    String(DSF)], { stdio: "inherit" });
 }
 
 /* ---------- 2b. lưu bản cũ trước khi ghi đè ----------

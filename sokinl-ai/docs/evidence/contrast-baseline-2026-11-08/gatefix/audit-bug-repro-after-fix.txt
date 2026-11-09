@@ -1,0 +1,5 @@
+cổng: "MẪU ĐEN TRÊN NỀN TỐI" sel=div.t bgLayers=[] behind=0 -> ok=false ratio=- nền có gradient/ảnh (không ghép được màu sau chữ)
+cổng: "chữ sáng trên nền tối thật" sel=div.ok bgLayers=[] behind=0 -> ok=false ratio=- nền có gradient/ảnh (không ghép được màu sau chữ)
+pixel: chữ tối (.t) tại (590,884) -> nền thật rgb(18, 18, 20)
+pixel: chữ sáng (.ok) tại (191,1211) -> nền thật rgb(75, 75, 76)
+Chrome serialize: {"sizeMix":{"color":"color(srgb 0.4 0.4 0.4)","fill":"color(srgb 0.4 0.4 0.4)"},"ok":{"color":"oklch(0.7 0.12 200)","fill":"oklch(0.7 0.12 200)"},"lab":{"color":"lab(50 40 30)","fill":"lab(50 40 30)"},"hwb":{"color":"rgb(26, 204, 26)","fill":"rgb(26, 204, 26)"}}

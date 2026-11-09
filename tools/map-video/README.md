@@ -46,6 +46,25 @@ Ra: `out/map-video/<id>/` → `metro-2a.mp4`, `frames/`, `qc.json`, `work/page.h
 - `route.waypoints` gọi OSRM công khai (driving/foot) — cần mạng.
 - `route.corridor` dùng tuyến dựng sẵn (không cần mạng) — dùng cho tuyến cố định như metro 2A.
 
+## Khổ ra (`width`/`height`)
+
+Mặc định **720×1280**. Thêm `"width": 1080, "height": 1920` vào project JSON để ra **1080×1920 native**.
+
+`template.html` vẽ trên khung thiết kế cố định **720×1280 CSS px** (px tuyệt đối trong CSS và trong
+`map.project()` của JS), nên engine **không kéo giãn layout** mà chụp ở `deviceScaleFactor = width/720`:
+Chrome vẽ lại ở mực ảnh cao hơn — canvas Maplibre đọc `devicePixelRatio` nên tile render đúng 1080 bề
+ngang, chữ/SVG rasterize ở khổ thật. Kết quả là PNG/frame 1080×1920 thật, **không phải phóng to ảnh 720**.
+`build.mjs` đọc lại IHDR của frame đầu và **exit 3** nếu sai khổ, nên không có chuyện im lặng ra 720.
+
+- Không khai `width`/`height` → DSF 1 → hành vi cũ **y hệt từng byte** (đã đối chiếu `cmp` 3 frame với bản render trước khi sửa: identical).
+- Ảnh hook/photo là asset ngoài: ở 1080×1920 chúng được lấy mẫu ở 1,5× khổ 720 — muốn nét tuyệt đối thì đưa ảnh nguồn ≥ 1080×1920.
+- Khổ ra phải giữ 9:16; lệch tỉ lệ thì `build.mjs` exit 2.
+
+```bash
+node tools/map-video/build.mjs --config tmp/map-video-1080/property-vanquan/project.json \
+  --out tmp/map-video-1080/property-vanquan --audio <…>/audio30.m4a
+```
+
 ## Bộ màu
 
 `presets/style-dark.js` = style OpenFreeMap "liberty" đã biến đổi offline: bỏ 25 layer nhãn, bỏ raster

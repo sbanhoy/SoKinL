@@ -1,0 +1,1337 @@
+{
+  "baselineGeneratedAt": "2026-11-08T06:35:53.346Z",
+  "currentGeneratedAt": "2026-11-08T10:14:56.761Z",
+  "counts": {
+    "baseline": {
+      "PASS": 94,
+      "STYLE-BROKEN": 0,
+      "ALREADY-BROKEN": 0,
+      "NO-DATA": 0,
+      "UNMEASURED": 0,
+      "VANISHED": 0,
+      "SURFACE-STUCK": 0,
+      "NO-TEXT": 10,
+      "total": 104,
+      "sample": 94
+    },
+    "current": {
+      "PASS": 79,
+      "STYLE-BROKEN": 12,
+      "ALREADY-BROKEN": 3,
+      "NO-DATA": 0,
+      "UNMEASURED": 0,
+      "VANISHED": 0,
+      "SURFACE-STUCK": 0,
+      "NO-TEXT": 10,
+      "total": 104,
+      "sample": 94
+    }
+  },
+  "verdictChanges": [
+    {
+      "key": "capcut-premiere-hay-ai-editor-cho-2|midnight-launch",
+      "kit": "capcut-premiere-hay-ai-editor-cho-2",
+      "styleId": "midnight-launch",
+      "selector": "span.oc-vname",
+      "from": "PASS",
+      "to": "ALREADY-BROKEN",
+      "ratioFrom": 4.1,
+      "ratioTo": 4.1,
+      "regression": true,
+      "improvement": false
+    },
+    {
+      "key": "chom-chom-long-khanh-45k-kg|midnight-launch",
+      "kit": "chom-chom-long-khanh-45k-kg",
+      "styleId": "midnight-launch",
+      "selector": "div.jl-title",
+      "from": "PASS",
+      "to": "STYLE-BROKEN",
+      "ratioFrom": 5.46,
+      "ratioTo": 5.46,
+      "regression": true,
+      "improvement": false
+    },
+    {
+      "key": "chom-chom-vuon-quang-ngai-chi|midnight-launch",
+      "kit": "chom-chom-vuon-quang-ngai-chi",
+      "styleId": "midnight-launch",
+      "selector": "div.jl-title",
+      "from": "PASS",
+      "to": "STYLE-BROKEN",
+      "ratioFrom": 5.46,
+      "ratioTo": 5.46,
+      "regression": true,
+      "improvement": false
+    },
+    {
+      "key": "comic-hype-free-music-sfx-9x16|mono-changelog",
+      "kit": "comic-hype-free-music-sfx-9x16",
+      "styleId": "mono-changelog",
+      "selector": "div.stamp.ok",
+      "from": "PASS",
+      "to": "STYLE-BROKEN",
+      "ratioFrom": 3.47,
+      "ratioTo": 3.47,
+      "regression": true,
+      "improvement": false
+    },
+    {
+      "key": "con-toi-noi-i-m-agree-moi|mono-changelog",
+      "kit": "con-toi-noi-i-m-agree-moi",
+      "styleId": "mono-changelog",
+      "selector": "#wordmark",
+      "from": "PASS",
+      "to": "STYLE-BROKEN",
+      "ratioFrom": 13.66,
+      "ratioTo": 13.66,
+      "regression": true,
+      "improvement": false
+    },
+    {
+      "key": "day-la-minh-nhot-1-dop|midnight-launch",
+      "kit": "day-la-minh-nhot-1-dop",
+      "styleId": "midnight-launch",
+      "selector": "span",
+      "from": "PASS",
+      "to": "STYLE-BROKEN",
+      "ratioFrom": 3.08,
+      "ratioTo": 3.08,
+      "regression": true,
+      "improvement": false
+    },
+    {
+      "key": "kit-documentary|mono-changelog",
+      "kit": "kit-documentary",
+      "styleId": "mono-changelog",
+      "selector": "div.lab",
+      "from": "PASS",
+      "to": "ALREADY-BROKEN",
+      "ratioFrom": 3.25,
+      "ratioTo": 3.25,
+      "regression": true,
+      "improvement": false
+    },
+    {
+      "key": "kit-english-listening|mono-changelog",
+      "kit": "kit-english-listening",
+      "styleId": "mono-changelog",
+      "selector": "span.w",
+      "from": "PASS",
+      "to": "STYLE-BROKEN",
+      "ratioFrom": 5.41,
+      "ratioTo": 5.41,
+      "regression": true,
+      "improvement": false
+    },
+    {
+      "key": "kit-kinetic-type|midnight-launch",
+      "kit": "kit-kinetic-type",
+      "styleId": "midnight-launch",
+      "selector": "div.kt-ghost",
+      "from": "PASS",
+      "to": "STYLE-BROKEN",
+      "ratioFrom": 6.25,
+      "ratioTo": 6.25,
+      "regression": true,
+      "improvement": false
+    },
+    {
+      "key": "kit-kinetic-type|mono-changelog",
+      "kit": "kit-kinetic-type",
+      "styleId": "mono-changelog",
+      "selector": "div.kt-ghost",
+      "from": "PASS",
+      "to": "STYLE-BROKEN",
+      "ratioFrom": 3.82,
+      "ratioTo": 3.82,
+      "regression": true,
+      "improvement": false
+    },
+    {
+      "key": "option-compare-editors-9x16|midnight-launch",
+      "kit": "option-compare-editors-9x16",
+      "styleId": "midnight-launch",
+      "selector": "span.cw",
+      "from": "PASS",
+      "to": "ALREADY-BROKEN",
+      "ratioFrom": 5.65,
+      "ratioTo": 5.65,
+      "regression": true,
+      "improvement": false
+    },
+    {
+      "key": "option-compare-editors-9x16|mono-changelog",
+      "kit": "option-compare-editors-9x16",
+      "styleId": "mono-changelog",
+      "selector": "span.cw",
+      "from": "PASS",
+      "to": "STYLE-BROKEN",
+      "ratioFrom": 4.27,
+      "ratioTo": 4.27,
+      "regression": true,
+      "improvement": false
+    },
+    {
+      "key": "tech-brief-wifi7-9x16|mono-changelog",
+      "kit": "tech-brief-wifi7-9x16",
+      "styleId": "mono-changelog",
+      "selector": "small",
+      "from": "PASS",
+      "to": "STYLE-BROKEN",
+      "ratioFrom": 4.06,
+      "ratioTo": 4.06,
+      "regression": true,
+      "improvement": false
+    },
+    {
+      "key": "video-ban-kho-muc-duc-loi|midnight-launch",
+      "kit": "video-ban-kho-muc-duc-loi",
+      "styleId": "midnight-launch",
+      "selector": "div.jl-title",
+      "from": "PASS",
+      "to": "STYLE-BROKEN",
+      "ratioFrom": 5.46,
+      "ratioTo": 5.46,
+      "regression": true,
+      "improvement": false
+    },
+    {
+      "key": "xin-gioi-thieu-voi-moi-nguoi-6|midnight-launch",
+      "kit": "xin-gioi-thieu-voi-moi-nguoi-6",
+      "styleId": "midnight-launch",
+      "selector": "div.jl-title",
+      "from": "PASS",
+      "to": "STYLE-BROKEN",
+      "ratioFrom": 5.46,
+      "ratioTo": 5.46,
+      "regression": true,
+      "improvement": false
+    }
+  ],
+  "newRows": [],
+  "vanishedRows": [],
+  "ratioDrops": [],
+  "measuredDrops": [],
+  "entriesAdded": [],
+  "entriesRemoved": [],
+  "blindRows": [
+    {
+      "key": "chom-chom-vuon-quang-ngai-chi|midnight-launch",
+      "kit": "chom-chom-vuon-quang-ngai-chi",
+      "styleId": "midnight-launch",
+      "oldVerdict": "PASS",
+      "newVerdict": "STYLE-BROKEN",
+      "oldEntries": {
+        "baseline": 3,
+        "styled": 3
+      },
+      "newEntries": {
+        "baseline": 3,
+        "styled": 3
+      },
+      "ratioFrom": 5.46,
+      "ratioTo": 5.46,
+      "oldSelector": "div.jl-title",
+      "newSelector": "div.jl-title",
+      "textMeasured": 18,
+      "textSamples": 32,
+      "textViolations": 3,
+      "status": "ALREADY-MEASURED"
+    },
+    {
+      "key": "chom-chom-vuon-quang-ngai-chi|mono-changelog",
+      "kit": "chom-chom-vuon-quang-ngai-chi",
+      "styleId": "mono-changelog",
+      "oldVerdict": "PASS",
+      "newVerdict": "PASS",
+      "oldEntries": {
+        "baseline": 3,
+        "styled": 3
+      },
+      "newEntries": {
+        "baseline": 3,
+        "styled": 3
+      },
+      "ratioFrom": 4.4,
+      "ratioTo": 4.4,
+      "oldSelector": "div.jl-title",
+      "newSelector": "div.jl-title",
+      "textMeasured": 18,
+      "textSamples": 32,
+      "textViolations": 0,
+      "status": "ALREADY-MEASURED"
+    },
+    {
+      "key": "day-la-minh-nhot-1-dop|midnight-launch",
+      "kit": "day-la-minh-nhot-1-dop",
+      "styleId": "midnight-launch",
+      "oldVerdict": "PASS",
+      "newVerdict": "STYLE-BROKEN",
+      "oldEntries": {
+        "baseline": 13,
+        "styled": 13
+      },
+      "newEntries": {
+        "baseline": 13,
+        "styled": 13
+      },
+      "ratioFrom": 3.08,
+      "ratioTo": 3.08,
+      "oldSelector": "span",
+      "newSelector": "span",
+      "textMeasured": 39,
+      "textSamples": 43,
+      "textViolations": 1,
+      "status": "ALREADY-MEASURED"
+    },
+    {
+      "key": "day-la-minh-nhot-1-dop|mono-changelog",
+      "kit": "day-la-minh-nhot-1-dop",
+      "styleId": "mono-changelog",
+      "oldVerdict": "PASS",
+      "newVerdict": "PASS",
+      "oldEntries": {
+        "baseline": 13,
+        "styled": 13
+      },
+      "newEntries": {
+        "baseline": 13,
+        "styled": 13
+      },
+      "ratioFrom": 4.4,
+      "ratioTo": 4.4,
+      "oldSelector": "div.jl-title",
+      "newSelector": "div.jl-title",
+      "textMeasured": 39,
+      "textSamples": 43,
+      "textViolations": 0,
+      "status": "ALREADY-MEASURED"
+    },
+    {
+      "key": "gemini-4-agron-vs-claude-fable|midnight-launch",
+      "kit": "gemini-4-agron-vs-claude-fable",
+      "styleId": "midnight-launch",
+      "oldVerdict": "PASS",
+      "newVerdict": "PASS",
+      "oldEntries": {
+        "baseline": 30,
+        "styled": 30
+      },
+      "newEntries": {
+        "baseline": 30,
+        "styled": 30
+      },
+      "ratioFrom": 4.89,
+      "ratioTo": 4.89,
+      "oldSelector": "span.seg-txt",
+      "newSelector": "span.seg-txt",
+      "textMeasured": 92,
+      "textSamples": 92,
+      "textViolations": 0,
+      "status": "ALREADY-MEASURED"
+    },
+    {
+      "key": "gemini-4-agron-vs-claude-fable|mono-changelog",
+      "kit": "gemini-4-agron-vs-claude-fable",
+      "styleId": "mono-changelog",
+      "oldVerdict": "PASS",
+      "newVerdict": "PASS",
+      "oldEntries": {
+        "baseline": 30,
+        "styled": 30
+      },
+      "newEntries": {
+        "baseline": 30,
+        "styled": 30
+      },
+      "ratioFrom": 3.45,
+      "ratioTo": 3.45,
+      "oldSelector": "#wordmark",
+      "newSelector": "#wordmark",
+      "textMeasured": 92,
+      "textSamples": 92,
+      "textViolations": 0,
+      "status": "ALREADY-MEASURED"
+    },
+    {
+      "key": "gioi-thieu-toi-la-kien-truc|midnight-launch",
+      "kit": "gioi-thieu-toi-la-kien-truc",
+      "styleId": "midnight-launch",
+      "oldVerdict": "NO-TEXT",
+      "newVerdict": "NO-TEXT",
+      "oldEntries": {
+        "baseline": 0,
+        "styled": 0
+      },
+      "newEntries": {
+        "baseline": 0,
+        "styled": 0
+      },
+      "ratioFrom": null,
+      "ratioTo": null,
+      "oldSelector": "",
+      "newSelector": "",
+      "textMeasured": 0,
+      "textSamples": 0,
+      "textViolations": 0,
+      "status": "NOT-MEASURED"
+    },
+    {
+      "key": "gioi-thieu-toi-la-kien-truc|mono-changelog",
+      "kit": "gioi-thieu-toi-la-kien-truc",
+      "styleId": "mono-changelog",
+      "oldVerdict": "NO-TEXT",
+      "newVerdict": "NO-TEXT",
+      "oldEntries": {
+        "baseline": 0,
+        "styled": 0
+      },
+      "newEntries": {
+        "baseline": 0,
+        "styled": 0
+      },
+      "ratioFrom": null,
+      "ratioTo": null,
+      "oldSelector": "",
+      "newSelector": "",
+      "textMeasured": 0,
+      "textSamples": 0,
+      "textViolations": 0,
+      "status": "NOT-MEASURED"
+    },
+    {
+      "key": "nha-toi-ban-mat-ong-rung|midnight-launch",
+      "kit": "nha-toi-ban-mat-ong-rung",
+      "styleId": "midnight-launch",
+      "oldVerdict": "PASS",
+      "newVerdict": "PASS",
+      "oldEntries": {
+        "baseline": 29,
+        "styled": 29
+      },
+      "newEntries": {
+        "baseline": 29,
+        "styled": 29
+      },
+      "ratioFrom": 5.46,
+      "ratioTo": 5.46,
+      "oldSelector": "span.cw",
+      "newSelector": "span.cw",
+      "textMeasured": 45,
+      "textSamples": 56,
+      "textViolations": 0,
+      "status": "ALREADY-MEASURED"
+    },
+    {
+      "key": "nha-toi-ban-mat-ong-rung|mono-changelog",
+      "kit": "nha-toi-ban-mat-ong-rung",
+      "styleId": "mono-changelog",
+      "oldVerdict": "PASS",
+      "newVerdict": "PASS",
+      "oldEntries": {
+        "baseline": 29,
+        "styled": 29
+      },
+      "newEntries": {
+        "baseline": 29,
+        "styled": 29
+      },
+      "ratioFrom": 4.4,
+      "ratioTo": 4.4,
+      "oldSelector": "span.cw",
+      "newSelector": "span.cw",
+      "textMeasured": 45,
+      "textSamples": 56,
+      "textViolations": 0,
+      "status": "ALREADY-MEASURED"
+    },
+    {
+      "key": "so-sanh-suc-manh-giua-gemini|midnight-launch",
+      "kit": "so-sanh-suc-manh-giua-gemini",
+      "styleId": "midnight-launch",
+      "oldVerdict": "PASS",
+      "newVerdict": "PASS",
+      "oldEntries": {
+        "baseline": 16,
+        "styled": 16
+      },
+      "newEntries": {
+        "baseline": 16,
+        "styled": 16
+      },
+      "ratioFrom": 4.89,
+      "ratioTo": 4.89,
+      "oldSelector": "span.seg-txt",
+      "newSelector": "span.seg-txt",
+      "textMeasured": 51,
+      "textSamples": 51,
+      "textViolations": 0,
+      "status": "ALREADY-MEASURED"
+    },
+    {
+      "key": "so-sanh-suc-manh-giua-gemini|mono-changelog",
+      "kit": "so-sanh-suc-manh-giua-gemini",
+      "styleId": "mono-changelog",
+      "oldVerdict": "PASS",
+      "newVerdict": "PASS",
+      "oldEntries": {
+        "baseline": 16,
+        "styled": 16
+      },
+      "newEntries": {
+        "baseline": 16,
+        "styled": 16
+      },
+      "ratioFrom": 3.45,
+      "ratioTo": 3.45,
+      "oldSelector": "#wordmark",
+      "newSelector": "#wordmark",
+      "textMeasured": 51,
+      "textSamples": 51,
+      "textViolations": 0,
+      "status": "ALREADY-MEASURED"
+    }
+  ],
+  "blindStill": [],
+  "text": {
+    "rowsWithText": 104,
+    "samples": 7180,
+    "measured": 5370,
+    "unmeasured": 1485,
+    "skipped": 404,
+    "violations": 39,
+    "introduced": 22,
+    "preexisting": 17
+  },
+  "textViolationRows": [
+    {
+      "key": "capcut-premiere-hay-ai-editor-cho-2|midnight-launch",
+      "kit": "capcut-premiere-hay-ai-editor-cho-2",
+      "styleId": "midnight-launch",
+      "verdict": "ALREADY-BROKEN",
+      "introduced": 0,
+      "preexisting": 3,
+      "measured": 99,
+      "samples": 99,
+      "unmeasured": 3,
+      "worst": 1.5,
+      "worstSelector": "div.oc-chip.rgb.fill"
+    },
+    {
+      "key": "chom-chom-long-khanh-45k-kg|midnight-launch",
+      "kit": "chom-chom-long-khanh-45k-kg",
+      "styleId": "midnight-launch",
+      "verdict": "STYLE-BROKEN",
+      "introduced": 1,
+      "preexisting": 0,
+      "measured": 3,
+      "samples": 49,
+      "unmeasured": 46,
+      "worst": 2.5,
+      "worstSelector": "span"
+    },
+    {
+      "key": "chom-chom-vuon-quang-ngai-chi|midnight-launch",
+      "kit": "chom-chom-vuon-quang-ngai-chi",
+      "styleId": "midnight-launch",
+      "verdict": "STYLE-BROKEN",
+      "introduced": 3,
+      "preexisting": 0,
+      "measured": 18,
+      "samples": 32,
+      "unmeasured": 14,
+      "worst": 1.29,
+      "worstSelector": "div.no.rv"
+    },
+    {
+      "key": "comic-hype-free-music-sfx-9x16|mono-changelog",
+      "kit": "comic-hype-free-music-sfx-9x16",
+      "styleId": "mono-changelog",
+      "verdict": "STYLE-BROKEN",
+      "introduced": 4,
+      "preexisting": 2,
+      "measured": 78,
+      "samples": 78,
+      "unmeasured": 0,
+      "worst": 1.17,
+      "worstSelector": "span.w.rv"
+    },
+    {
+      "key": "con-toi-noi-i-m-agree-moi|mono-changelog",
+      "kit": "con-toi-noi-i-m-agree-moi",
+      "styleId": "mono-changelog",
+      "verdict": "STYLE-BROKEN",
+      "introduced": 1,
+      "preexisting": 0,
+      "measured": 1,
+      "samples": 1,
+      "unmeasured": 0,
+      "worst": 1.47,
+      "worstSelector": "div#wordmark"
+    },
+    {
+      "key": "day-la-minh-nhot-1-dop|midnight-launch",
+      "kit": "day-la-minh-nhot-1-dop",
+      "styleId": "midnight-launch",
+      "verdict": "STYLE-BROKEN",
+      "introduced": 1,
+      "preexisting": 0,
+      "measured": 39,
+      "samples": 43,
+      "unmeasured": 4,
+      "worst": 1.29,
+      "worstSelector": "div.no.rv"
+    },
+    {
+      "key": "kit-documentary|mono-changelog",
+      "kit": "kit-documentary",
+      "styleId": "mono-changelog",
+      "verdict": "ALREADY-BROKEN",
+      "introduced": 0,
+      "preexisting": 7,
+      "measured": 20,
+      "samples": 116,
+      "unmeasured": 103,
+      "worst": 1.21,
+      "worstSelector": "div"
+    },
+    {
+      "key": "kit-english-listening|mono-changelog",
+      "kit": "kit-english-listening",
+      "styleId": "mono-changelog",
+      "verdict": "STYLE-BROKEN",
+      "introduced": 2,
+      "preexisting": 0,
+      "measured": 8,
+      "samples": 48,
+      "unmeasured": 40,
+      "worst": 1.04,
+      "worstSelector": "div.vi"
+    },
+    {
+      "key": "kit-kinetic-type|midnight-launch",
+      "kit": "kit-kinetic-type",
+      "styleId": "midnight-launch",
+      "verdict": "STYLE-BROKEN",
+      "introduced": 1,
+      "preexisting": 1,
+      "measured": 16,
+      "samples": 16,
+      "unmeasured": 0,
+      "worst": 1.31,
+      "worstSelector": "div.kt-ghost"
+    },
+    {
+      "key": "kit-kinetic-type|mono-changelog",
+      "kit": "kit-kinetic-type",
+      "styleId": "mono-changelog",
+      "verdict": "STYLE-BROKEN",
+      "introduced": 2,
+      "preexisting": 1,
+      "measured": 16,
+      "samples": 16,
+      "unmeasured": 0,
+      "worst": 1.24,
+      "worstSelector": "span.kt-numsuffix"
+    },
+    {
+      "key": "option-compare-editors-9x16|midnight-launch",
+      "kit": "option-compare-editors-9x16",
+      "styleId": "midnight-launch",
+      "verdict": "ALREADY-BROKEN",
+      "introduced": 0,
+      "preexisting": 3,
+      "measured": 93,
+      "samples": 93,
+      "unmeasured": 5,
+      "worst": 1.5,
+      "worstSelector": "div.oc-chip.rgb.fill"
+    },
+    {
+      "key": "option-compare-editors-9x16|mono-changelog",
+      "kit": "option-compare-editors-9x16",
+      "styleId": "mono-changelog",
+      "verdict": "STYLE-BROKEN",
+      "introduced": 1,
+      "preexisting": 0,
+      "measured": 93,
+      "samples": 93,
+      "unmeasured": 5,
+      "worst": 2.93,
+      "worstSelector": "div.oc-alert.rgb"
+    },
+    {
+      "key": "tech-brief-wifi7-9x16|mono-changelog",
+      "kit": "tech-brief-wifi7-9x16",
+      "styleId": "mono-changelog",
+      "verdict": "STYLE-BROKEN",
+      "introduced": 3,
+      "preexisting": 0,
+      "measured": 145,
+      "samples": 145,
+      "unmeasured": 0,
+      "worst": 1.76,
+      "worstSelector": "em"
+    },
+    {
+      "key": "video-ban-kho-muc-duc-loi|midnight-launch",
+      "kit": "video-ban-kho-muc-duc-loi",
+      "styleId": "midnight-launch",
+      "verdict": "STYLE-BROKEN",
+      "introduced": 1,
+      "preexisting": 0,
+      "measured": 9,
+      "samples": 60,
+      "unmeasured": 51,
+      "worst": 2.24,
+      "worstSelector": "div.pt-per"
+    },
+    {
+      "key": "xin-gioi-thieu-voi-moi-nguoi-6|midnight-launch",
+      "kit": "xin-gioi-thieu-voi-moi-nguoi-6",
+      "styleId": "midnight-launch",
+      "verdict": "STYLE-BROKEN",
+      "introduced": 2,
+      "preexisting": 0,
+      "measured": 5,
+      "samples": 43,
+      "unmeasured": 38,
+      "worst": 2.24,
+      "worstSelector": "div.pt-per"
+    }
+  ],
+  "textCoverage": [
+    {
+      "key": "dau-lac-nguyen-chat-duoc-khep|midnight-launch",
+      "kit": "dau-lac-nguyen-chat-duoc-khep",
+      "styleId": "midnight-launch",
+      "kind": "unmeasured",
+      "baselineMeasured": 54,
+      "styledMeasured": 54,
+      "measured": 54,
+      "unmeasured": 12
+    },
+    {
+      "key": "demo-farm-market-v2-chanh-mat-ong|midnight-launch",
+      "kit": "demo-farm-market-v2-chanh-mat-ong",
+      "styleId": "midnight-launch",
+      "kind": "unmeasured",
+      "baselineMeasured": 52,
+      "styledMeasured": 52,
+      "measured": 52,
+      "unmeasured": 32
+    },
+    {
+      "key": "demo-nha-vuon-chanh-mat-ong|midnight-launch",
+      "kit": "demo-nha-vuon-chanh-mat-ong",
+      "styleId": "midnight-launch",
+      "kind": "unmeasured",
+      "baselineMeasured": 53,
+      "styledMeasured": 53,
+      "measured": 53,
+      "unmeasured": 28
+    },
+    {
+      "key": "kit-cinematic-explain|midnight-launch",
+      "kit": "kit-cinematic-explain",
+      "styleId": "midnight-launch",
+      "kind": "unmeasured",
+      "baselineMeasured": 74,
+      "styledMeasured": 74,
+      "measured": 74,
+      "unmeasured": 6
+    },
+    {
+      "key": "kit-documentary|midnight-launch",
+      "kit": "kit-documentary",
+      "styleId": "midnight-launch",
+      "kind": "unmeasured",
+      "baselineMeasured": 20,
+      "styledMeasured": 20,
+      "measured": 20,
+      "unmeasured": 94
+    },
+    {
+      "key": "kit-english-listening|midnight-launch",
+      "kit": "kit-english-listening",
+      "styleId": "midnight-launch",
+      "kind": "unmeasured",
+      "baselineMeasured": 8,
+      "styledMeasured": 8,
+      "measured": 8,
+      "unmeasured": 40
+    },
+    {
+      "key": "kit-hiring|midnight-launch",
+      "kit": "kit-hiring",
+      "styleId": "midnight-launch",
+      "kind": "unmeasured",
+      "baselineMeasured": 68,
+      "styledMeasured": 68,
+      "measured": 68,
+      "unmeasured": 18
+    },
+    {
+      "key": "kit-kids-story|midnight-launch",
+      "kit": "kit-kids-story",
+      "styleId": "midnight-launch",
+      "kind": "unmeasured",
+      "baselineMeasured": 100,
+      "styledMeasured": 103,
+      "measured": 103,
+      "unmeasured": 4
+    },
+    {
+      "key": "kit-learning-path|midnight-launch",
+      "kit": "kit-learning-path",
+      "styleId": "midnight-launch",
+      "kind": "unmeasured",
+      "baselineMeasured": 52,
+      "styledMeasured": 52,
+      "measured": 52,
+      "unmeasured": 16
+    },
+    {
+      "key": "kit-math-formula|midnight-launch",
+      "kit": "kit-math-formula",
+      "styleId": "midnight-launch",
+      "kind": "unmeasured",
+      "baselineMeasured": 90,
+      "styledMeasured": 90,
+      "measured": 90,
+      "unmeasured": 7
+    },
+    {
+      "key": "kit-myth-busting|midnight-launch",
+      "kit": "kit-myth-busting",
+      "styleId": "midnight-launch",
+      "kind": "unmeasured",
+      "baselineMeasured": 52,
+      "styledMeasured": 52,
+      "measured": 52,
+      "unmeasured": 16
+    },
+    {
+      "key": "kit-news-reel|midnight-launch",
+      "kit": "kit-news-reel",
+      "styleId": "midnight-launch",
+      "kind": "unmeasured",
+      "baselineMeasured": 84,
+      "styledMeasured": 84,
+      "measured": 84,
+      "unmeasured": 9
+    },
+    {
+      "key": "kit-niche-explainer|midnight-launch",
+      "kit": "kit-niche-explainer",
+      "styleId": "midnight-launch",
+      "kind": "unmeasured",
+      "baselineMeasured": 101,
+      "styledMeasured": 101,
+      "measured": 101,
+      "unmeasured": 1
+    },
+    {
+      "key": "kit-paper-collage|midnight-launch",
+      "kit": "kit-paper-collage",
+      "styleId": "midnight-launch",
+      "kind": "unmeasured",
+      "baselineMeasured": 89,
+      "styledMeasured": 89,
+      "measured": 89,
+      "unmeasured": 7
+    },
+    {
+      "key": "kit-product-launch|midnight-launch",
+      "kit": "kit-product-launch",
+      "styleId": "midnight-launch",
+      "kind": "unmeasured",
+      "baselineMeasured": 41,
+      "styledMeasured": 41,
+      "measured": 41,
+      "unmeasured": 16
+    },
+    {
+      "key": "kit-science-paper|midnight-launch",
+      "kit": "kit-science-paper",
+      "styleId": "midnight-launch",
+      "kind": "unmeasured",
+      "baselineMeasured": 89,
+      "styledMeasured": 89,
+      "measured": 89,
+      "unmeasured": 1
+    },
+    {
+      "key": "kit-system-decode|midnight-launch",
+      "kit": "kit-system-decode",
+      "styleId": "midnight-launch",
+      "kind": "unmeasured",
+      "baselineMeasured": 0,
+      "styledMeasured": 0,
+      "measured": 0,
+      "unmeasured": 108
+    },
+    {
+      "key": "kit-whiteboard-draw|midnight-launch",
+      "kit": "kit-whiteboard-draw",
+      "styleId": "midnight-launch",
+      "kind": "unmeasured",
+      "baselineMeasured": 85,
+      "styledMeasured": 85,
+      "measured": 85,
+      "unmeasured": 5
+    },
+    {
+      "key": "kit-woodcut-film|midnight-launch",
+      "kit": "kit-woodcut-film",
+      "styleId": "midnight-launch",
+      "kind": "unmeasured",
+      "baselineMeasured": 234,
+      "styledMeasured": 234,
+      "measured": 234,
+      "unmeasured": 9
+    },
+    {
+      "key": "nha-toi-ban-dau-dau-phong|midnight-launch",
+      "kit": "nha-toi-ban-dau-dau-phong",
+      "styleId": "midnight-launch",
+      "kind": "unmeasured",
+      "baselineMeasured": 14,
+      "styledMeasured": 14,
+      "measured": 14,
+      "unmeasured": 53
+    },
+    {
+      "key": "nha-toi-ban-dua-luoi-hoang|midnight-launch",
+      "kit": "nha-toi-ban-dua-luoi-hoang",
+      "styleId": "midnight-launch",
+      "kind": "unmeasured",
+      "baselineMeasured": 28,
+      "styledMeasured": 28,
+      "measured": 28,
+      "unmeasured": 19
+    },
+    {
+      "key": "nha-toi-ban-kho-muc-duc|midnight-launch",
+      "kit": "nha-toi-ban-kho-muc-duc",
+      "styleId": "midnight-launch",
+      "kind": "unmeasured",
+      "baselineMeasured": 6,
+      "styledMeasured": 6,
+      "measured": 6,
+      "unmeasured": 43
+    },
+    {
+      "key": "nha-toi-ban-mat-ong-rung|midnight-launch",
+      "kit": "nha-toi-ban-mat-ong-rung",
+      "styleId": "midnight-launch",
+      "kind": "unmeasured",
+      "baselineMeasured": 45,
+      "styledMeasured": 45,
+      "measured": 45,
+      "unmeasured": 11
+    },
+    {
+      "key": "vua-xoai-nha-toi-moi-hai|midnight-launch",
+      "kit": "vua-xoai-nha-toi-moi-hai",
+      "styleId": "midnight-launch",
+      "kind": "unmeasured",
+      "baselineMeasured": 26,
+      "styledMeasured": 26,
+      "measured": 26,
+      "unmeasured": 19
+    },
+    {
+      "key": "capcut-premiere-hay-ai-editor-cho-2|mono-changelog",
+      "kit": "capcut-premiere-hay-ai-editor-cho-2",
+      "styleId": "mono-changelog",
+      "kind": "unmeasured",
+      "baselineMeasured": 99,
+      "styledMeasured": 99,
+      "measured": 99,
+      "unmeasured": 4
+    },
+    {
+      "key": "chom-chom-long-khanh-45k-kg|mono-changelog",
+      "kit": "chom-chom-long-khanh-45k-kg",
+      "styleId": "mono-changelog",
+      "kind": "unmeasured",
+      "baselineMeasured": 3,
+      "styledMeasured": 3,
+      "measured": 3,
+      "unmeasured": 46
+    },
+    {
+      "key": "chom-chom-vuon-quang-ngai-chi|mono-changelog",
+      "kit": "chom-chom-vuon-quang-ngai-chi",
+      "styleId": "mono-changelog",
+      "kind": "unmeasured",
+      "baselineMeasured": 18,
+      "styledMeasured": 18,
+      "measured": 18,
+      "unmeasured": 14
+    },
+    {
+      "key": "dau-lac-nguyen-chat-duoc-khep|mono-changelog",
+      "kit": "dau-lac-nguyen-chat-duoc-khep",
+      "styleId": "mono-changelog",
+      "kind": "unmeasured",
+      "baselineMeasured": 54,
+      "styledMeasured": 54,
+      "measured": 54,
+      "unmeasured": 12
+    },
+    {
+      "key": "day-la-minh-nhot-1-dop|mono-changelog",
+      "kit": "day-la-minh-nhot-1-dop",
+      "styleId": "mono-changelog",
+      "kind": "unmeasured",
+      "baselineMeasured": 39,
+      "styledMeasured": 39,
+      "measured": 39,
+      "unmeasured": 4
+    },
+    {
+      "key": "demo-farm-market-v2-chanh-mat-ong|mono-changelog",
+      "kit": "demo-farm-market-v2-chanh-mat-ong",
+      "styleId": "mono-changelog",
+      "kind": "unmeasured",
+      "baselineMeasured": 52,
+      "styledMeasured": 52,
+      "measured": 52,
+      "unmeasured": 32
+    },
+    {
+      "key": "demo-nha-vuon-chanh-mat-ong|mono-changelog",
+      "kit": "demo-nha-vuon-chanh-mat-ong",
+      "styleId": "mono-changelog",
+      "kind": "unmeasured",
+      "baselineMeasured": 53,
+      "styledMeasured": 53,
+      "measured": 53,
+      "unmeasured": 28
+    },
+    {
+      "key": "kit-cinematic-explain|mono-changelog",
+      "kit": "kit-cinematic-explain",
+      "styleId": "mono-changelog",
+      "kind": "unmeasured",
+      "baselineMeasured": 74,
+      "styledMeasured": 74,
+      "measured": 74,
+      "unmeasured": 7
+    },
+    {
+      "key": "kit-hiring|mono-changelog",
+      "kit": "kit-hiring",
+      "styleId": "mono-changelog",
+      "kind": "unmeasured",
+      "baselineMeasured": 68,
+      "styledMeasured": 68,
+      "measured": 68,
+      "unmeasured": 18
+    },
+    {
+      "key": "kit-kids-story|mono-changelog",
+      "kit": "kit-kids-story",
+      "styleId": "mono-changelog",
+      "kind": "unmeasured",
+      "baselineMeasured": 100,
+      "styledMeasured": 103,
+      "measured": 103,
+      "unmeasured": 4
+    },
+    {
+      "key": "kit-learning-path|mono-changelog",
+      "kit": "kit-learning-path",
+      "styleId": "mono-changelog",
+      "kind": "unmeasured",
+      "baselineMeasured": 52,
+      "styledMeasured": 52,
+      "measured": 52,
+      "unmeasured": 16
+    },
+    {
+      "key": "kit-math-formula|mono-changelog",
+      "kit": "kit-math-formula",
+      "styleId": "mono-changelog",
+      "kind": "unmeasured",
+      "baselineMeasured": 90,
+      "styledMeasured": 90,
+      "measured": 90,
+      "unmeasured": 7
+    },
+    {
+      "key": "kit-myth-busting|mono-changelog",
+      "kit": "kit-myth-busting",
+      "styleId": "mono-changelog",
+      "kind": "unmeasured",
+      "baselineMeasured": 52,
+      "styledMeasured": 52,
+      "measured": 52,
+      "unmeasured": 16
+    },
+    {
+      "key": "kit-news-reel|mono-changelog",
+      "kit": "kit-news-reel",
+      "styleId": "mono-changelog",
+      "kind": "unmeasured",
+      "baselineMeasured": 84,
+      "styledMeasured": 84,
+      "measured": 84,
+      "unmeasured": 9
+    },
+    {
+      "key": "kit-niche-explainer|mono-changelog",
+      "kit": "kit-niche-explainer",
+      "styleId": "mono-changelog",
+      "kind": "unmeasured",
+      "baselineMeasured": 101,
+      "styledMeasured": 101,
+      "measured": 101,
+      "unmeasured": 1
+    },
+    {
+      "key": "kit-paper-collage|mono-changelog",
+      "kit": "kit-paper-collage",
+      "styleId": "mono-changelog",
+      "kind": "unmeasured",
+      "baselineMeasured": 89,
+      "styledMeasured": 89,
+      "measured": 89,
+      "unmeasured": 7
+    },
+    {
+      "key": "kit-product-launch|mono-changelog",
+      "kit": "kit-product-launch",
+      "styleId": "mono-changelog",
+      "kind": "unmeasured",
+      "baselineMeasured": 41,
+      "styledMeasured": 41,
+      "measured": 41,
+      "unmeasured": 16
+    },
+    {
+      "key": "kit-science-paper|mono-changelog",
+      "kit": "kit-science-paper",
+      "styleId": "mono-changelog",
+      "kind": "unmeasured",
+      "baselineMeasured": 89,
+      "styledMeasured": 89,
+      "measured": 89,
+      "unmeasured": 5
+    },
+    {
+      "key": "kit-system-decode|mono-changelog",
+      "kit": "kit-system-decode",
+      "styleId": "mono-changelog",
+      "kind": "unmeasured",
+      "baselineMeasured": 0,
+      "styledMeasured": 0,
+      "measured": 0,
+      "unmeasured": 108
+    },
+    {
+      "key": "kit-whiteboard-draw|mono-changelog",
+      "kit": "kit-whiteboard-draw",
+      "styleId": "mono-changelog",
+      "kind": "unmeasured",
+      "baselineMeasured": 85,
+      "styledMeasured": 85,
+      "measured": 85,
+      "unmeasured": 5
+    },
+    {
+      "key": "kit-woodcut-film|mono-changelog",
+      "kit": "kit-woodcut-film",
+      "styleId": "mono-changelog",
+      "kind": "unmeasured",
+      "baselineMeasured": 234,
+      "styledMeasured": 234,
+      "measured": 234,
+      "unmeasured": 9
+    },
+    {
+      "key": "nha-toi-ban-dau-dau-phong|mono-changelog",
+      "kit": "nha-toi-ban-dau-dau-phong",
+      "styleId": "mono-changelog",
+      "kind": "unmeasured",
+      "baselineMeasured": 14,
+      "styledMeasured": 14,
+      "measured": 14,
+      "unmeasured": 53
+    },
+    {
+      "key": "nha-toi-ban-dua-luoi-hoang|mono-changelog",
+      "kit": "nha-toi-ban-dua-luoi-hoang",
+      "styleId": "mono-changelog",
+      "kind": "unmeasured",
+      "baselineMeasured": 28,
+      "styledMeasured": 28,
+      "measured": 28,
+      "unmeasured": 19
+    },
+    {
+      "key": "nha-toi-ban-kho-muc-duc|mono-changelog",
+      "kit": "nha-toi-ban-kho-muc-duc",
+      "styleId": "mono-changelog",
+      "kind": "unmeasured",
+      "baselineMeasured": 6,
+      "styledMeasured": 6,
+      "measured": 6,
+      "unmeasured": 43
+    },
+    {
+      "key": "nha-toi-ban-mat-ong-rung|mono-changelog",
+      "kit": "nha-toi-ban-mat-ong-rung",
+      "styleId": "mono-changelog",
+      "kind": "unmeasured",
+      "baselineMeasured": 45,
+      "styledMeasured": 45,
+      "measured": 45,
+      "unmeasured": 11
+    },
+    {
+      "key": "video-ban-kho-muc-duc-loi|mono-changelog",
+      "kit": "video-ban-kho-muc-duc-loi",
+      "styleId": "mono-changelog",
+      "kind": "unmeasured",
+      "baselineMeasured": 9,
+      "styledMeasured": 9,
+      "measured": 9,
+      "unmeasured": 51
+    },
+    {
+      "key": "vua-xoai-nha-toi-moi-hai|mono-changelog",
+      "kit": "vua-xoai-nha-toi-moi-hai",
+      "styleId": "mono-changelog",
+      "kind": "unmeasured",
+      "baselineMeasured": 26,
+      "styledMeasured": 26,
+      "measured": 26,
+      "unmeasured": 19
+    },
+    {
+      "key": "xin-gioi-thieu-voi-moi-nguoi-6|mono-changelog",
+      "kit": "xin-gioi-thieu-voi-moi-nguoi-6",
+      "styleId": "mono-changelog",
+      "kind": "unmeasured",
+      "baselineMeasured": 5,
+      "styledMeasured": 5,
+      "measured": 5,
+      "unmeasured": 38
+    }
+  ],
+  "exempted": [],
+  "invalidExemptions": [],
+  "strictFailures": [
+    {
+      "key": "capcut-premiere-hay-ai-editor-cho-2|midnight-launch",
+      "kit": "capcut-premiere-hay-ai-editor-cho-2",
+      "styleId": "midnight-launch",
+      "selector": "span.oc-vname",
+      "reason": "VERDICT-REGRESSION"
+    },
+    {
+      "key": "chom-chom-long-khanh-45k-kg|midnight-launch",
+      "kit": "chom-chom-long-khanh-45k-kg",
+      "styleId": "midnight-launch",
+      "selector": "div.jl-title",
+      "reason": "VERDICT-REGRESSION"
+    },
+    {
+      "key": "chom-chom-vuon-quang-ngai-chi|midnight-launch",
+      "kit": "chom-chom-vuon-quang-ngai-chi",
+      "styleId": "midnight-launch",
+      "selector": "div.jl-title",
+      "reason": "VERDICT-REGRESSION"
+    },
+    {
+      "key": "comic-hype-free-music-sfx-9x16|mono-changelog",
+      "kit": "comic-hype-free-music-sfx-9x16",
+      "styleId": "mono-changelog",
+      "selector": "div.stamp.ok",
+      "reason": "VERDICT-REGRESSION"
+    },
+    {
+      "key": "con-toi-noi-i-m-agree-moi|mono-changelog",
+      "kit": "con-toi-noi-i-m-agree-moi",
+      "styleId": "mono-changelog",
+      "selector": "#wordmark",
+      "reason": "VERDICT-REGRESSION"
+    },
+    {
+      "key": "day-la-minh-nhot-1-dop|midnight-launch",
+      "kit": "day-la-minh-nhot-1-dop",
+      "styleId": "midnight-launch",
+      "selector": "span",
+      "reason": "VERDICT-REGRESSION"
+    },
+    {
+      "key": "kit-documentary|mono-changelog",
+      "kit": "kit-documentary",
+      "styleId": "mono-changelog",
+      "selector": "div.lab",
+      "reason": "VERDICT-REGRESSION"
+    },
+    {
+      "key": "kit-english-listening|mono-changelog",
+      "kit": "kit-english-listening",
+      "styleId": "mono-changelog",
+      "selector": "span.w",
+      "reason": "VERDICT-REGRESSION"
+    },
+    {
+      "key": "kit-kinetic-type|midnight-launch",
+      "kit": "kit-kinetic-type",
+      "styleId": "midnight-launch",
+      "selector": "div.kt-ghost",
+      "reason": "VERDICT-REGRESSION"
+    },
+    {
+      "key": "kit-kinetic-type|mono-changelog",
+      "kit": "kit-kinetic-type",
+      "styleId": "mono-changelog",
+      "selector": "div.kt-ghost",
+      "reason": "VERDICT-REGRESSION"
+    },
+    {
+      "key": "option-compare-editors-9x16|midnight-launch",
+      "kit": "option-compare-editors-9x16",
+      "styleId": "midnight-launch",
+      "selector": "span.cw",
+      "reason": "VERDICT-REGRESSION"
+    },
+    {
+      "key": "option-compare-editors-9x16|mono-changelog",
+      "kit": "option-compare-editors-9x16",
+      "styleId": "mono-changelog",
+      "selector": "span.cw",
+      "reason": "VERDICT-REGRESSION"
+    },
+    {
+      "key": "tech-brief-wifi7-9x16|mono-changelog",
+      "kit": "tech-brief-wifi7-9x16",
+      "styleId": "mono-changelog",
+      "selector": "small",
+      "reason": "VERDICT-REGRESSION"
+    },
+    {
+      "key": "video-ban-kho-muc-duc-loi|midnight-launch",
+      "kit": "video-ban-kho-muc-duc-loi",
+      "styleId": "midnight-launch",
+      "selector": "div.jl-title",
+      "reason": "VERDICT-REGRESSION"
+    },
+    {
+      "key": "xin-gioi-thieu-voi-moi-nguoi-6|midnight-launch",
+      "kit": "xin-gioi-thieu-voi-moi-nguoi-6",
+      "styleId": "midnight-launch",
+      "selector": "div.jl-title",
+      "reason": "VERDICT-REGRESSION"
+    }
+  ],
+  "summaryMismatch": [],
+  "clean": false
+}

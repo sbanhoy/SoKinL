@@ -1,0 +1,107 @@
+generatedAt 2026-11-08T14:12:48.193Z | command node tools/kit-style-contrast.mjs --both-styles --write
+summary {"pass":45,"styleBroken":29,"alreadyBroken":16,"noData":0,"unmeasured":6,"total":104,"vanished":0,"stuck":0,"noText":8,"sample":96,"textMeasured":6758,"textUnmeasured":201,"textViolations":348,"textLowCoverage":9}
+verdicts {"ALREADY-BROKEN":16,"STYLE-BROKEN":29,"NO-TEXT":8,"PASS":45,"UNMEASURED":6} rows 104
+
+== lý do UNMEASURED (mẫu đại diện, tối đa 20/kit) ==
+  50  có lớp ảnh/video phía trên chữ
+  36  có lớp gradient phía trên chữ
+  21  chưa kết luận: phần tử đang mờ (opacity 0.822)
+  14  chưa kết luận: phần tử đang mờ (opacity 0.16)
+  14  màu chữ và nền trùng nhau trong ảnh chụp (không tách được để
+   8  chưa kết luận: phần tử đang mờ (opacity 0.4)
+   6  chưa kết luận: phần tử đang mờ (opacity 0.12)
+   6  chưa kết luận: phần tử đang mờ (opacity 0.28)
+   6  chưa kết luận: phần tử đang mờ (opacity 0.3)
+   4  chưa kết luận: phần tử đang mờ (opacity 0.319)
+   3  chưa kết luận: phần tử đang mờ (opacity 0.373)
+   3  chưa kết luận: phần tử đang mờ (opacity 0.806)
+   2  chưa kết luận: phần tử đang mờ (opacity 0.677)
+   2  chưa kết luận: phần tử đang mờ (opacity 0.805)
+   2  chưa kết luận: phần tử đang mờ (opacity 0.297)
+   2  chưa kết luận: phần tử đang mờ (opacity 0.544)
+   2  chưa kết luận: phần tử đang mờ (opacity 0.766)
+   2  chưa kết luận: phần tử đang mờ (opacity 0.338)
+   2  chưa kết luận: phần tử đang mờ (opacity 0.081)
+   1  chưa kết luận: phần tử đang mờ (opacity 0.755)
+   1  chưa kết luận: phần tử đang mờ (opacity 0.35)
+   1  chưa kết luận: phần tử đang mờ (opacity 0.161)
+   1  chưa kết luận: phần tử đang mờ (opacity 0.939)
+   1  chưa kết luận: phần tử đang mờ (opacity 0.205)
+   1  chưa kết luận: phần tử đang mờ (opacity 0.2)
+   1  chưa kết luận: phần tử đang mờ (opacity 0.762)
+   1  chưa kết luận: phần tử đang mờ (opacity 0.39)
+   1  chưa kết luận: phần tử đang mờ (opacity 0.243)
+   1  chưa kết luận: phần tử đang mờ (opacity 0.324)
+   1  chưa kết luận: phần tử đang mờ (opacity 0.023)
+   1  chưa kết luận: phần tử đang mờ (opacity 0.248)
+   1  chưa kết luận: phần tử đang mờ (opacity 0.407)
+   1  chưa kết luận: phần tử đang mờ (opacity 0.928)
+
+== vi phạm nặng nhất mỗi kit ==
+ALREADY-BROKEN capcut-premiere-hay-ai-editor-cho-2    midnight-launch    worst 1.50<3 div.oc-chip.rgb.fill "DÁN VÀO CÂU HỎI" fg rgb(242, 242, 243) bg rgb(63, 224, 176) @5.071 | đo 121/126 (96%)
+STYLE-BROKEN   chom-chom-long-khanh-45k-kg            midnight-launch    worst 1.02<3 span.cw "sâu" fg rgb(255, 91, 58) bg rgb(184, 137, 59) @1.374 | đo 45/51 (88%)
+STYLE-BROKEN   chom-chom-vuon-quang-ngai-chi          midnight-launch    worst 1.10<3 span.w.rv "chôm" fg rgb(255, 255, 255) bg rgb(243, 244, 245) @0.878 | đo 29/35 (83%)
+ALREADY-BROKEN comic-hype-free-music-sfx-9x16         midnight-launch    worst 1.00<3 span.w.rv "KHO" fg rgb(255, 210, 31) bg rgb(254, 210, 36) @9.892 | đo 103/107 (96%)
+STYLE-BROKEN   con-toi-noi-i-m-agree                  midnight-launch    worst 1.01<3 div.title-text "Lỗi 1: agree" fg rgb(242, 242, 243) bg rgb(255, 244, 198) @8.494 | đo 66/93 (71%)
+STYLE-BROKEN   day-la-minh-nhot-1-dop                 midnight-launch    worst 1.29<3 div.no.rv "01/1" fg rgb(242, 242, 243) bg rgb(255, 210, 63) @4.955 | đo 49/53 (92%)
+STYLE-BROKEN   demo-farm-market-v2-chanh-mat-ong      midnight-launch    worst 1.00<3 span "Sánh mịn · ngọt dị" fg rgb(242, 242, 243) bg rgb(251, 241, 229) @14.06 | đo 82/91 (90%)
+ALREADY-BROKEN demo-nha-vuon-chanh-mat-ong            midnight-launch    worst 2.85<3 span.w.rv.em "khô ran?" fg rgb(255, 201, 74) bg rgb(139, 119, 66) @1.875 | đo 82/89 (92%)
+STYLE-BROKEN   explainer-ai-music-license-9x16        midnight-launch    worst 1.00<3 div.ba-arrow "→" fg rgb(255, 91, 58) bg rgb(255, 91, 58) @22.584 | đo 84/125 (67%)
+ALREADY-BROKEN kit-app-teardown                       midnight-launch    worst 1.04<3 div.at-cat "Mô-đun xử lý AI fl" fg rgb(247, 247, 248) bg rgb(242, 242, 243) @1.25 | đo 54/54 (100%)
+STYLE-BROKEN   kit-beat-motion                        midnight-launch    worst 2.76<3 div.bm-text "LÀM VIDEO" fg rgb(242, 242, 243) bg rgb(255, 91, 58) @4.286 | đo 10/10 (100%)
+ALREADY-BROKEN kit-documentary                        midnight-launch    worst 2.02<3 div "TÀU" fg rgb(255, 253, 247) bg rgb(183, 180, 180) @11.805 | đo 125/129 (97%)
+ALREADY-BROKEN kit-hiring                             midnight-launch    worst 1.58<3 div.highlight "Một tin nhắn là đủ" fg rgb(255, 91, 58) bg rgb(51, 126, 99) @17.143 | đo 102/102 (100%)
+STYLE-BROKEN   kit-kids-story                         midnight-launch    worst 1.10<3 div.kids-caption-pill "Tìm Thấy Củ Cải" fg rgb(242, 242, 243) bg rgb(237, 231, 218) @19.506 | đo 93/117 (79%)
+ALREADY-BROKEN kit-kinetic-type                       midnight-launch    worst 1.03<3 span.kt-line "hỏng đúng lúc" fg rgb(13, 36, 35) bg rgb(55, 14, 39) @6.25 | đo 16/16 (100%)
+STYLE-BROKEN   kit-mascot-3d                          midnight-launch    worst 1.84<3 span.pill "Làm video từ những" fg rgb(90, 53, 32) bg rgb(12, 11, 11) @4 | đo 1/3 (33%)
+STYLE-BROKEN   nha-toi-ban-dau-dau-phong              midnight-launch    worst 1.02<3 span.cw "ăn" fg rgb(255, 91, 58) bg rgb(184, 137, 59) @0.579 | đo 68/79 (86%)
+ALREADY-BROKEN nha-toi-ban-dua-luoi-hoang             midnight-launch    worst 2.94<3 span "CHỌN LỌC" fg rgb(192, 57, 43) bg rgb(35, 34, 24) @5.163 | đo 45/50 (90%)
+STYLE-BROKEN   nha-toi-ban-kho-muc-duc                midnight-launch    worst 1.00<3 span.cw "nhé." fg rgb(250, 94, 62) bg rgb(183, 138, 63) @11.387 | đo 51/52 (98%)
+STYLE-BROKEN   nha-toi-ban-mat-ong-rung               midnight-launch    worst 2.20<3 div.jl-top "MẬT ONG RỪNG CHUẨN" fg rgb(242, 242, 243) bg rgb(165, 165, 165) @3.301 | đo 57/62 (92%)
+ALREADY-BROKEN option-compare-editors-9x16            midnight-launch    worst 1.50<3 div.oc-chip.rgb.fill "ĐIỆN THOẠI" fg rgb(242, 242, 243) bg rgb(63, 224, 176) @6.875 | đo 115/120 (96%)
+ALREADY-BROKEN tech-brief-wifi7-9x16                  midnight-launch    worst 1.19<3 div.tb-box.tb-pill.t-mint "Wi-Fi 7" fg rgb(19, 23, 27) bg rgb(23, 42, 37) @15.721 | đo 100/160 (63%)
+STYLE-BROKEN   video-ban-kho-muc-duc-loi              midnight-launch    worst 1.02<3 span.cw "mỏng" fg rgb(255, 91, 58) bg rgb(184, 137, 59) @0.694 | đo 56/63 (89%)
+STYLE-BROKEN   xin-gioi-thieu-voi-moi-nguoi-6         midnight-launch    worst 1.02<3 span.cw "đựng" fg rgb(255, 91, 58) bg rgb(184, 137, 59) @2.664 | đo 50/58 (86%)
+STYLE-BROKEN   chom-chom-long-khanh-45k-kg            mono-changelog     worst 1.73<3 span.cw "sâu" fg rgb(192, 57, 43) bg rgb(184, 137, 59) @1.374 | đo 45/51 (88%)
+ALREADY-BROKEN chom-chom-vuon-quang-ngai-chi          mono-changelog     worst 1.10<3 span.w.rv "chôm" fg rgb(255, 255, 255) bg rgb(243, 244, 245) @0.878 | đo 29/35 (83%)
+ALREADY-BROKEN comic-hype-free-music-sfx-9x16         mono-changelog     worst 1.00<3 span.w.rv "KHO" fg rgb(255, 210, 31) bg rgb(254, 210, 36) @9.892 | đo 103/107 (96%)
+STYLE-BROKEN   con-toi-noi-i-m-agree                  mono-changelog     worst 1.08<3 span.sc-tag.bad "SAI" fg rgb(192, 57, 43) bg rgb(199, 62, 62) @8.494 | đo 66/93 (71%)
+ALREADY-BROKEN dau-lac-nguyen-chat-duoc-khep          mono-changelog     worst 1.24<3 span.w.rv "lạc" fg rgb(255, 250, 240) bg rgb(227, 226, 225) @1.5 | đo 68/74 (92%)
+ALREADY-BROKEN day-la-minh-nhot-1-dop                 mono-changelog     worst 1.61<3 span.w.rv "Đây" fg rgb(255, 255, 255) bg rgb(208, 203, 200) @0.75 | đo 49/53 (92%)
+ALREADY-BROKEN demo-nha-vuon-chanh-mat-ong            mono-changelog     worst 2.86<3 span.w.rv.em "khô ran?" fg rgb(255, 201, 74) bg rgb(138, 119, 66) @1.875 | đo 82/89 (92%)
+STYLE-BROKEN   explainer-ai-music-license-9x16        mono-changelog     worst 1.00<3 div.ba-arrow "→" fg rgb(192, 57, 43) bg rgb(192, 57, 43) @22.584 | đo 84/125 (67%)
+STYLE-BROKEN   kit-animated-lecture                   mono-changelog     worst 1.46<3 span.cw "Và" fg rgb(243, 201, 160) bg rgb(249, 249, 249) @11.883 | đo 56/415 (13%)
+STYLE-BROKEN   kit-app-teardown                       mono-changelog     worst 2.31<4.5 div.at-credit "nhạc: SoKinL AI sy" fg rgb(105, 105, 105) bg rgb(168, 168, 168) @13.5 | đo 54/54 (100%)
+STYLE-BROKEN   kit-documentary                        mono-changelog     worst 2.02<3 div "TÀU" fg rgb(255, 253, 247) bg rgb(183, 180, 180) @11.805 | đo 125/129 (97%)
+STYLE-BROKEN   kit-english-listening                  mono-changelog     worst 1.04<3 div.vi "Sáng thứ bảy nào L" fg rgb(220, 233, 245) bg rgb(236, 236, 236) @11.571 | đo 54/54 (100%)
+STYLE-BROKEN   kit-kinetic-type                       mono-changelog     worst 1.00<3 div.kt-ghost "MUA RẺ" fg rgb(92, 100, 106) bg rgb(91, 100, 107) @static | đo 16/16 (100%)
+STYLE-BROKEN   kit-travel-spot                        mono-changelog     worst 1.10<4.5 div.scene-credit "Ảnh: VN.NguyenDucD" fg rgb(228, 228, 228) bg rgb(238, 238, 238) @8.596 | đo 83/98 (85%)
+STYLE-BROKEN   nha-toi-ban-dau-dau-phong              mono-changelog     worst 1.73<3 span.cw "ăn" fg rgb(192, 57, 43) bg rgb(184, 137, 59) @0.579 | đo 68/79 (86%)
+ALREADY-BROKEN nha-toi-ban-dua-luoi-hoang             mono-changelog     worst 2.94<3 span "CHỌN LỌC" fg rgb(192, 57, 43) bg rgb(35, 34, 24) @5.163 | đo 45/50 (90%)
+STYLE-BROKEN   nha-toi-ban-kho-muc-duc                mono-changelog     worst 1.70<3 span.cw "nhé." fg rgb(184, 55, 41) bg rgb(176, 131, 57) @11.387 | đo 51/52 (98%)
+STYLE-BROKEN   option-compare-editors-9x16            mono-changelog     worst 2.93<3 div.oc-alert.rgb "DỄ CHỌN NHẦM" fg rgb(255, 62, 81) bg rgb(250, 231, 233) @4.028 | đo 115/120 (96%)
+STYLE-BROKEN   tech-brief-wifi7-9x16                  mono-changelog     worst 1.73<3 small "802.11be" fg rgb(103, 103, 103) bg rgb(130, 146, 141) @static | đo 100/160 (63%)
+STYLE-BROKEN   video-ban-kho-muc-duc-loi              mono-changelog     worst 1.73<3 span.cw "mỏng" fg rgb(192, 57, 43) bg rgb(184, 137, 59) @0.694 | đo 56/63 (89%)
+STYLE-BROKEN   xin-gioi-thieu-voi-moi-nguoi-6         mono-changelog     worst 1.73<3 span.cw "đựng" fg rgb(192, 57, 43) bg rgb(184, 137, 59) @2.664 | đo 50/58 (86%)
+
+== dòng UNMEASURED ==
+kit-paper-collage | midnight-launch | độ phủ phép đo chữ chỉ 95/109 mẫu (13% chưa đo được > 5%) — không được coi là đạt | đo 95/109 phủ 0.12844036697247707
+kit-travel-spot | midnight-launch | độ phủ phép đo chữ chỉ 83/98 mẫu (15% chưa đo được > 5%) — không được coi là đạt | đo 83/98 phủ 0.15306122448979592
+gemini-4-agron-vs-claude-fable | mono-changelog | độ phủ phép đo chữ chỉ 99/115 mẫu (7% chưa đo được > 5%) — không được coi là đạt | đo 99/115 phủ 0.06956521739130435
+kit-paper-collage | mono-changelog | độ phủ phép đo chữ chỉ 95/109 mẫu (18% chưa đo được > 5%) — không được coi là đạt | đo 95/109 phủ 0.1834862385321101
+so-sanh-suc-manh-giua-gemini | mono-changelog | độ phủ phép đo chữ chỉ 45/56 mẫu (18% chưa đo được > 5%) — không được coi là đạt | đo 45/56 phủ 0.17857142857142858
+video-videoagent-kit-9x16 | mono-changelog | độ phủ phép đo chữ chỉ 108/178 mẫu (8% chưa đo được > 5%) — không được coi là đạt | đo 108/178 phủ 0.07865168539325842
+
+== 6 kit từng BLIND-TEXT ==
+STYLE-BROKEN   chom-chom-vuon-quang-ngai-chi          midnight-launch    đo 29/35 vi phạm 7 chưa đo 1
+STYLE-BROKEN   day-la-minh-nhot-1-dop                 midnight-launch    đo 49/53 vi phạm 2 chưa đo 1
+PASS           gemini-4-agron-vs-claude-fable         midnight-launch    đo 99/115 vi phạm 0 chưa đo 2
+NO-TEXT        gioi-thieu-toi-la-kien-truc            midnight-launch    đo 0/0 vi phạm 0 chưa đo 0
+STYLE-BROKEN   nha-toi-ban-mat-ong-rung               midnight-launch    đo 57/62 vi phạm 2 chưa đo 2
+PASS           so-sanh-suc-manh-giua-gemini           midnight-launch    đo 45/56 vi phạm 0 chưa đo 0
+ALREADY-BROKEN chom-chom-vuon-quang-ngai-chi          mono-changelog     đo 29/35 vi phạm 4 chưa đo 1
+ALREADY-BROKEN day-la-minh-nhot-1-dop                 mono-changelog     đo 49/53 vi phạm 1 chưa đo 1
+UNMEASURED     gemini-4-agron-vs-claude-fable         mono-changelog     đo 99/115 vi phạm 0 chưa đo 8
+NO-TEXT        gioi-thieu-toi-la-kien-truc            mono-changelog     đo 0/0 vi phạm 0 chưa đo 0
+PASS           nha-toi-ban-mat-ong-rung               mono-changelog     đo 57/62 vi phạm 0 chưa đo 3
+UNMEASURED     so-sanh-suc-manh-giua-gemini           mono-changelog     đo 45/56 vi phạm 0 chưa đo 10

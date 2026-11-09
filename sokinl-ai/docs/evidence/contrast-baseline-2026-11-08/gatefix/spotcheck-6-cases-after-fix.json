@@ -1,0 +1,192 @@
+[
+  {
+    "kit": "chom-chom-vuon-quang-ngai-chi",
+    "style": "midnight-launch",
+    "selector": "div.no.rv",
+    "text": null,
+    "at": null,
+    "gate": {
+      "ok": true,
+      "ratio": 1.29,
+      "required": 3,
+      "passes": false,
+      "bg": "rgb(255,210,63)",
+      "fg": "rgb(242, 242, 243)",
+      "bgSource": "paint-stack",
+      "bgPoints": 2,
+      "at": 4.735,
+      "opacity": 1
+    },
+    "sampleMeta": {
+      "index": 32,
+      "at": 4.735,
+      "point": {
+        "x": 890,
+        "y": 1030
+      }
+    },
+    "pixel": {
+      "bg": "rgb(255, 210, 63)",
+      "ratio": 1.29,
+      "at": 4.735
+    },
+    "bgDiff": 0,
+    "bgMatch": true
+  },
+  {
+    "kit": "comic-hype-free-music-sfx-9x16",
+    "style": "mono-changelog",
+    "selector": "span.w.rv",
+    "text": null,
+    "at": null,
+    "gate": {
+      "ok": true,
+      "ratio": 1.39,
+      "required": 3,
+      "passes": false,
+      "bg": "rgb(250,250,250)",
+      "fg": "rgb(255, 210, 31)",
+      "bgSource": "paint-stack",
+      "bgPoints": 2,
+      "at": 1.44,
+      "opacity": 1
+    },
+    "sampleMeta": {
+      "index": 117,
+      "at": 1.44,
+      "point": {
+        "x": 166,
+        "y": 1024
+      }
+    },
+    "pixel": {
+      "bg": "rgb(250, 232, 242)",
+      "ratio": 1.23,
+      "at": 1.44
+    },
+    "bgDiff": 18,
+    "bgMatch": false
+  },
+  {
+    "kit": "kit-english-listening",
+    "style": "mono-changelog",
+    "selector": "div.vi",
+    "text": null,
+    "at": null,
+    "gate": {
+      "ok": true,
+      "ratio": 1.04,
+      "required": 3,
+      "passes": false,
+      "bg": "rgb(236,236,236)",
+      "fg": "rgb(220, 233, 245)",
+      "bgSource": "paint-stack",
+      "bgPoints": 2,
+      "at": 11.571,
+      "opacity": 1
+    },
+    "sampleMeta": {
+      "index": 20,
+      "at": 11.571,
+      "point": {
+        "x": 540,
+        "y": 1070
+      }
+    },
+    "pixel": {
+      "bg": "rgb(236, 236, 236)",
+      "ratio": 1.04,
+      "at": 11.571
+    },
+    "bgDiff": 0,
+    "bgMatch": true
+  },
+  {
+    "kit": "tech-brief-wifi7-9x16",
+    "style": "mono-changelog",
+    "selector": "em",
+    "text": null,
+    "at": null,
+    "gate": {
+      "ok": false,
+      "reason": "chữ bị lớp phủ che ở mốc đo",
+      "at": null
+    },
+    "sampleMeta": {
+      "index": 9,
+      "at": null,
+      "point": {
+        "x": 255,
+        "y": 688
+      }
+    },
+    "above": [
+      "div#fade bg=rgb(0, 0, 0) img=none op=1",
+      "div.tb-box.tb-card.tb-row bg=color(srgb 0.905098 0.905098 0.905098) img=none op=1",
+      "span.tb-card.card bg=color(srgb 0.905098 0.905098 0.905098) img=none op=1",
+      "div.tb-box.tb-shot bg=rgb(0, 0, 0) img=none op=1",
+      "div.tb-box.tb-card.tb-cell bg=color(srgb 0.905098 0.905098 0.905098) img=none op=1",
+      "div.tb-box.tb-card.tb-child bg=color(srgb 0.905098 0.905098 0.905098) img=none op=1",
+      "div.tb-box.tb-card.tb-row bg=color(srgb 0.905098 0.905098 0.905098) img=none op=1"
+    ],
+    "pixel": {
+      "bg": "rgb(0, 0, 0)",
+      "ratio": 11.41,
+      "at": null
+    }
+  },
+  {
+    "kit": "con-toi-noi-i-m-agree-moi",
+    "style": "mono-changelog",
+    "selector": "div#wordmark",
+    "text": null,
+    "at": null,
+    "gate": {
+      "ok": false,
+      "reason": "chữ bị lớp phủ che ở mốc đo",
+      "at": null
+    },
+    "sampleMeta": {
+      "index": 6,
+      "at": null,
+      "point": {
+        "x": 167,
+        "y": 132
+      }
+    },
+    "above": [
+      "div#fade bg=rgb(0, 0, 0) img=none op=1"
+    ],
+    "pixel": {
+      "bg": "rgb(0, 0, 0)",
+      "ratio": 13.66,
+      "at": null
+    }
+  },
+  {
+    "kit": "kit-kinetic-type",
+    "style": "midnight-launch",
+    "selector": "div.kt-ghost",
+    "text": null,
+    "at": null,
+    "gate": {
+      "ok": false,
+      "reason": "nền có gradient/ảnh (không ghép được màu sau chữ)",
+      "at": null
+    },
+    "sampleMeta": {
+      "index": 40,
+      "at": null,
+      "point": {
+        "x": 391,
+        "y": 717
+      }
+    },
+    "above": [],
+    "pixel": {
+      "bg": "rgb(18, 28, 36)",
+      "ratio": 15.42,
+      "at": null
+    }
+  }
+]

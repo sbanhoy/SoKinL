@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css"></head><body>
+<div class="box"><canvas id="cv" width="960" height="240" style="position:absolute;inset:0;width:960px;height:240px"></canvas>
+<div class="t" style="position:relative;color:#f2f2f2;-webkit-text-fill-color:#f2f2f2">CHỮ TRẮNG TRÊN CANVAS</div></div>
+<script>
+const c=document.getElementById("cv"),x=c.getContext("2d");
+const g=x.createLinearGradient(0,0,960,0);g.addColorStop(0,"#000");g.addColorStop(0.5,"#f2f2f2");g.addColorStop(1,"#000");x.fillStyle=g;x.fillRect(0,0,960,240);
+</script>
+</body></html>

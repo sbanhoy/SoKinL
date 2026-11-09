@@ -1,0 +1,98 @@
+[
+  {
+    "kit": "chom-chom-vuon-quang-ngai-chi",
+    "style": "midnight-launch",
+    "selector": "div.no.rv",
+    "gate": {
+      "ok": true,
+      "ratio": 1.29,
+      "required": 3,
+      "passes": false,
+      "bg": "rgb(255,210,63)",
+      "fg": "rgb(242, 242, 243)",
+      "bgSource": "paint-stack",
+      "bgPixel": null,
+      "at": 4.735,
+      "coverage": 0
+    },
+    "targets": 1
+  },
+  {
+    "kit": "comic-hype-free-music-sfx-9x16",
+    "style": "mono-changelog",
+    "selector": "span.w.rv",
+    "gate": {
+      "ok": true,
+      "ratio": 1,
+      "required": 3,
+      "passes": false,
+      "bg": "rgb(102,228,255)",
+      "fg": "rgb(255, 206, 28)",
+      "bgSource": "pixel-plate",
+      "bgPixel": "rgb(102, 228, 255)",
+      "at": 4.718,
+      "coverage": null
+    },
+    "targets": 9
+  },
+  {
+    "kit": "kit-english-listening",
+    "style": "mono-changelog",
+    "selector": "div.vi",
+    "gate": {
+      "ok": true,
+      "ratio": 1.04,
+      "required": 3,
+      "passes": false,
+      "bg": "rgb(236,236,236)",
+      "fg": "rgb(220, 233, 245)",
+      "bgSource": "paint-stack",
+      "bgPixel": null,
+      "at": 11.571,
+      "coverage": 0
+    },
+    "targets": 2
+  },
+  {
+    "kit": "tech-brief-wifi7-9x16",
+    "style": "mono-changelog",
+    "selector": "em",
+    "gate": {
+      "ok": false,
+      "reason": "chữ bị lớp phủ che ở mốc đo",
+      "skipped": true,
+      "at": null
+    },
+    "targets": 3
+  },
+  {
+    "kit": "con-toi-noi-i-m-agree-moi",
+    "style": "mono-changelog",
+    "selector": "div#wordmark",
+    "gate": {
+      "ok": false,
+      "reason": "chữ bị lớp phủ che ở mốc đo",
+      "skipped": true,
+      "at": null
+    },
+    "targets": 1
+  },
+  {
+    "kit": "kit-kinetic-type",
+    "style": "midnight-launch",
+    "selector": "div.kt-ghost",
+    "gate": {
+      "ok": true,
+      "ratio": 1.2,
+      "required": 3,
+      "passes": false,
+      "bg": "rgb(21,32,42)",
+      "fg": "rgb(41, 46, 50)",
+      "bgSource": "pixel-plate",
+      "bgPixel": "rgb(21, 32, 42)",
+      "at": null,
+      "coverage": null
+    },
+    "targets": 1
+  }
+]

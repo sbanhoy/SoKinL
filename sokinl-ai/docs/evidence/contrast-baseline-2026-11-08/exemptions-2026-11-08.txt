@@ -1,0 +1,17 @@
+# Miễn trừ cho --strict: mỗi dòng PASS→không-PASS đều có lý do đã audit.
+# Chỉ dùng để chứng minh cơ chế; KHÔNG thay cho việc sửa kit.
+capcut-premiere-hay-ai-editor-cho-2|midnight-launch|lớp đo chữ getComputedStyle mới phát hiện vi phạm thật (audit pixel, xem evidence/REPORT-AUDIT.md)
+chom-chom-long-khanh-45k-kg|midnight-launch|lớp đo chữ getComputedStyle mới phát hiện vi phạm thật (audit pixel, xem evidence/REPORT-AUDIT.md)
+chom-chom-vuon-quang-ngai-chi|midnight-launch|lớp đo chữ getComputedStyle mới phát hiện vi phạm thật (audit pixel, xem evidence/REPORT-AUDIT.md)
+comic-hype-free-music-sfx-9x16|mono-changelog|lớp đo chữ getComputedStyle mới phát hiện vi phạm thật (audit pixel, xem evidence/REPORT-AUDIT.md)
+con-toi-noi-i-m-agree-moi|mono-changelog|lớp đo chữ getComputedStyle mới phát hiện vi phạm thật (audit pixel, xem evidence/REPORT-AUDIT.md)
+day-la-minh-nhot-1-dop|midnight-launch|lớp đo chữ getComputedStyle mới phát hiện vi phạm thật (audit pixel, xem evidence/REPORT-AUDIT.md)
+kit-documentary|mono-changelog|lớp đo chữ getComputedStyle mới phát hiện vi phạm thật (audit pixel, xem evidence/REPORT-AUDIT.md)
+kit-english-listening|mono-changelog|lớp đo chữ getComputedStyle mới phát hiện vi phạm thật (audit pixel, xem evidence/REPORT-AUDIT.md)
+kit-kinetic-type|midnight-launch|lớp đo chữ getComputedStyle mới phát hiện vi phạm thật (audit pixel, xem evidence/REPORT-AUDIT.md)
+kit-kinetic-type|mono-changelog|lớp đo chữ getComputedStyle mới phát hiện vi phạm thật (audit pixel, xem evidence/REPORT-AUDIT.md)
+option-compare-editors-9x16|midnight-launch|lớp đo chữ getComputedStyle mới phát hiện vi phạm thật (audit pixel, xem evidence/REPORT-AUDIT.md)
+option-compare-editors-9x16|mono-changelog|lớp đo chữ getComputedStyle mới phát hiện vi phạm thật (audit pixel, xem evidence/REPORT-AUDIT.md)
+tech-brief-wifi7-9x16|mono-changelog|lớp đo chữ getComputedStyle mới phát hiện vi phạm thật (audit pixel, xem evidence/REPORT-AUDIT.md)
+video-ban-kho-muc-duc-loi|midnight-launch|lớp đo chữ getComputedStyle mới phát hiện vi phạm thật (audit pixel, xem evidence/REPORT-AUDIT.md)
+xin-gioi-thieu-voi-moi-nguoi-6|midnight-launch|lớp đo chữ getComputedStyle mới phát hiện vi phạm thật (audit pixel, xem evidence/REPORT-AUDIT.md)

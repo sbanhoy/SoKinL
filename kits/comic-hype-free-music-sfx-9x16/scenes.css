@@ -9,8 +9,12 @@
 .cover-burst svg { position: absolute; inset: 0; }
 .cover-logo { position: absolute; left: 110px; top: 175px; width: 540px; height: auto; filter: drop-shadow(6px 6px 0 var(--ink)); }
 .cover-version { position: absolute; right: 30px; top: 96px; transform: rotate(4deg); font-size: 40px; }
-.cover-title { position: absolute; left: 34px; right: 34px; top: 600px; font: 400 118px/1.16 var(--head); text-transform: uppercase; color: var(--yellow);
-  -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; text-shadow: var(--rx) 0 0 var(--cyan), calc(var(--rx) * -1) 0 0 var(--magenta), 8px 8px 0 var(--ink); }
+/* Tiêu đề bìa: Style sáng cho tấm cover là --paper (gần trắng) nên chữ vàng chỉ 1.39:1, còn Style tối
+   thì chữ vàng trên universe vàng = 1.0:1. Tấm mờ tối cùng nền với .hl (mờ dần 26px mép trên/dưới,
+   không phải hộp đen). left/right bù đúng phần padding nên chữ KHÔNG xuống dòng lại. */
+.cover-title { position: absolute; left: 0; right: 0; top: 600px; padding: 22px 34px 10px; font: 400 118px/1.16 var(--head); text-transform: uppercase; color: var(--yellow);
+  -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; text-shadow: var(--rx) 0 0 var(--cyan), calc(var(--rx) * -1) 0 0 var(--magenta), 8px 8px 0 var(--ink);
+  background: linear-gradient(to bottom, rgba(10, 7, 20, 0) 0, rgba(10, 7, 20, 0.74) 26px, rgba(10, 7, 20, 0.74) calc(100% - 26px), rgba(10, 7, 20, 0) 100%); }
 .cover-title .w { display: inline-block; }
 .cover-sub { left: auto; right: 30px; top: auto; bottom: 34px; font-size: 40px; max-width: 760px; }
 

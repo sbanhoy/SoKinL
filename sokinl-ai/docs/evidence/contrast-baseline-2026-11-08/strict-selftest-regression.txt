@@ -1,0 +1,54 @@
+# kit-style-contrast diff: baseline vs báo cáo hiện tại
+
+- baseline: sokinl-ai/docs/evidence/contrast-baseline-2026-11-08/KIT-STYLE-CONTRAST.json  ·  generatedAt 2026-11-08T06:35:53.346Z
+- hiện tại: tmp/fake-current-regress.json  ·  generatedAt 2026-11-08T10:00:00.000Z
+
+## 1. Đếm theo verdict (tự đếm từ kits, không tin summary)
+
+| verdict | baseline | current | Δ |
+|---|---|---|---|
+| PASS | 94 | 93 | -1 |
+| UNMEASURED | 0 | 1 | +1 |
+| NO-TEXT | 10 | 10 | +0 |
+| TOTAL | 104 | 104 | +0 |
+| sample (bỏ NO-TEXT) | 94 | 94 | +0 |
+
+## 2. Dòng đổi verdict (1)
+- [HỒI QUY] capcut-premiere-hay-ai-editor-cho-2 / midnight-launch / span.oc-vname: PASS → UNMEASURED (ratio 4.10 → n/a)
+
+## 3. Dòng mất (0) / dòng mới (0)
+(không có)
+
+## 4. Kit từng BLIND-TEXT (12)
+- chom-chom-vuon-quang-ngai-chi / midnight-launch: PASS → PASS · ratio 5.46 → 5.46 · entries 3 → 3 · baseline cũng đã đo được (ratio 5.46), không phải ca blind thật
+- chom-chom-vuon-quang-ngai-chi / mono-changelog: PASS → PASS · ratio 4.40 → 4.40 · entries 3 → 3 · baseline cũng đã đo được (ratio 4.40), không phải ca blind thật
+- day-la-minh-nhot-1-dop / midnight-launch: PASS → PASS · ratio 3.08 → 3.08 · entries 13 → 13 · baseline cũng đã đo được (ratio 3.08), không phải ca blind thật
+- day-la-minh-nhot-1-dop / mono-changelog: PASS → PASS · ratio 4.40 → 4.40 · entries 13 → 13 · baseline cũng đã đo được (ratio 4.40), không phải ca blind thật
+- gemini-4-agron-vs-claude-fable / midnight-launch: PASS → PASS · ratio 4.89 → 4.89 · entries 30 → 30 · baseline cũng đã đo được (ratio 4.89), không phải ca blind thật
+- gemini-4-agron-vs-claude-fable / mono-changelog: PASS → PASS · ratio 3.45 → 3.45 · entries 30 → 30 · baseline cũng đã đo được (ratio 3.45), không phải ca blind thật
+- gioi-thieu-toi-la-kien-truc / midnight-launch: NO-TEXT → NO-TEXT · ratio n/a → n/a · entries 0 → 0 · vẫn không đo được nhưng verdict NO-TEXT (không phải PASS, không tính là đạt)
+- gioi-thieu-toi-la-kien-truc / mono-changelog: NO-TEXT → NO-TEXT · ratio n/a → n/a · entries 0 → 0 · vẫn không đo được nhưng verdict NO-TEXT (không phải PASS, không tính là đạt)
+- nha-toi-ban-mat-ong-rung / midnight-launch: PASS → PASS · ratio 5.46 → 5.46 · entries 29 → 29 · baseline cũng đã đo được (ratio 5.46), không phải ca blind thật
+- nha-toi-ban-mat-ong-rung / mono-changelog: PASS → PASS · ratio 4.40 → 4.40 · entries 29 → 29 · baseline cũng đã đo được (ratio 4.40), không phải ca blind thật
+- so-sanh-suc-manh-giua-gemini / midnight-launch: PASS → PASS · ratio 4.89 → 4.89 · entries 16 → 16 · baseline cũng đã đo được (ratio 4.89), không phải ca blind thật
+- so-sanh-suc-manh-giua-gemini / mono-changelog: PASS → PASS · ratio 3.45 → 3.45 · entries 16 → 16 · baseline cũng đã đo được (ratio 3.45), không phải ca blind thật
+
+## 5. Tụt mẫu số đo (0) — nguy cơ PASS giả do bỏ sót phần tử
+(không có)
+
+## 6. Tụt ratio cùng verdict (0)
+(không có)
+
+## 7. Entry thêm (0) / mất (0)
+(không có)
+
+## 8. Miễn trừ / cảnh báo dữ liệu
+- miễn trừ: không dùng
+- CẢNH BÁO summary current lệch dữ liệu: pass=94 nhưng đếm được 93
+- CẢNH BÁO summary current lệch dữ liệu: unmeasured=0 nhưng đếm được 1
+
+## KẾT LUẬN
+KHÔNG SẠCH: 1 hồi quy không miễn trừ:
+- VERDICT-REGRESSION: capcut-premiere-hay-ai-editor-cho-2 / midnight-launch / span.oc-vname
+
+--strict: 1 hồi quy không miễn trừ → exit 1

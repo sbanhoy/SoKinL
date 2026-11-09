@@ -31,8 +31,11 @@
 .oc-name { font: 900 76px/1 var(--display); text-transform: uppercase; text-align: center; color: var(--ink); white-space: nowrap; }
 .oc-chips { width: 100%; display: flex; flex-direction: column; gap: 22px; margin-top: 18px; }
 .oc-index { margin-top: auto; font: 900 100px/1 var(--display); color: var(--ink, #f4f2ec); opacity: 0.16; letter-spacing: 0.04em; }
+/* Chip tô bằng tone literal (--opt-1..4 / accent), nền luôn sáng. Chữ phải là mực tối CỐ ĐỊNH như
+   .oc-pill ngay dưới — dùng --ink của Style thì Style tối đảo thành chữ sáng trên mint/magenta: 1.5–2.9. */
 .oc-chip { min-height: 92px; padding: 16px 16px; display: grid; place-items: center; text-align: center; font: 800 33px/1.2 var(--body); text-transform: uppercase; border: 3px solid var(--c); border-radius: 12px; color: var(--ink, #f4f2ec); }
-.oc-chip.fill { background: var(--c); color: var(--ink, #f4f2ec); }
+/* Chỉ chip TÔ NỀN (tone literal) cần mực tối cố định; chip viền rỗng vẫn nằm trên nền trang nên giữ --ink. */
+.oc-chip.fill { background: var(--c); color: rgb(10 12 22); }
 
 /* ---------- quick pick + focus ---------- */
 .oc-rows { position: absolute; left: 80px; top: 570px; width: 820px; display: flex; flex-direction: column; gap: 30px; }

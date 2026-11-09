@@ -1,0 +1,83 @@
+{
+  "capturedAt": "2026-11-08T08:50:47.954Z",
+  "source": "node tools/kit-style-contrast.mjs --lint (bản TRƯỚC khi task-1 sửa phép đo)",
+  "lint": {
+    "literalDirtyKits": 0,
+    "kitsScanned": 52
+  },
+  "blindTextKits": 6,
+  "kits": [
+    {
+      "kit": "chom-chom-vuon-quang-ngai-chi",
+      "hits": 1,
+      "declarations": [
+        {
+          "file": "styles/fresh.css:17",
+          "prop": "color",
+          "value": "color-mix(in srgb, var(--paper, #eaf6df) 12%, var(--ink, #17301f))",
+          "selector": ".jl-top, .jl-bottom"
+        }
+      ]
+    },
+    {
+      "kit": "day-la-minh-nhot-1-dop",
+      "hits": 1,
+      "declarations": [
+        {
+          "file": "styles/fresh.css:17",
+          "prop": "color",
+          "value": "color-mix(in srgb, var(--paper, #eaf6df) 12%, var(--ink, #17301f))",
+          "selector": ".jl-top, .jl-bottom"
+        }
+      ]
+    },
+    {
+      "kit": "gemini-4-agron-vs-claude-fable",
+      "hits": 1,
+      "declarations": [
+        {
+          "file": "styles/grid-whiteboard.css:39",
+          "prop": "color",
+          "value": "color-mix(in srgb, var(--tone) 62%, #000)",
+          "selector": "body.style-grid-whiteboard .tb-chip"
+        }
+      ]
+    },
+    {
+      "kit": "gioi-thieu-toi-la-kien-truc",
+      "hits": 1,
+      "declarations": [
+        {
+          "file": "styles.css:73",
+          "prop": "color",
+          "value": "var(--mute, color-mix(in srgb, var(--paper, #EFE6D2) 47%, black))",
+          "selector": "[data-style=\"swiss-grid\"] .spec-label"
+        }
+      ]
+    },
+    {
+      "kit": "nha-toi-ban-mat-ong-rung",
+      "hits": 1,
+      "declarations": [
+        {
+          "file": "styles/kraft.css:109",
+          "prop": "color",
+          "value": "color-mix(in srgb, var(--paper, #f2e6d0) 32%, white)",
+          "selector": ".hook-line"
+        }
+      ]
+    },
+    {
+      "kit": "so-sanh-suc-manh-giua-gemini",
+      "hits": 1,
+      "declarations": [
+        {
+          "file": "styles/grid-whiteboard.css:39",
+          "prop": "color",
+          "value": "color-mix(in srgb, var(--tone) 62%, #000)",
+          "selector": "body.style-grid-whiteboard .tb-chip"
+        }
+      ]
+    }
+  ]
+}

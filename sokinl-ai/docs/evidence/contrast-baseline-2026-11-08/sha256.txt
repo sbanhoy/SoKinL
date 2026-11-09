@@ -1,0 +1,2 @@
+ba0550e73ce13e123a8cb81854c6d586794fcb1cc97c8f91ebf5c561d7d4a88e  sokinl-ai/docs/evidence/contrast-baseline-2026-11-08/KIT-STYLE-CONTRAST.json
+a848bfd1599348ecc93010274f3353ad8c93fd08eb9e7bf91a640ab3405b6b3d  sokinl-ai/docs/evidence/contrast-baseline-2026-11-08/KIT-STYLE-CONTRAST.md

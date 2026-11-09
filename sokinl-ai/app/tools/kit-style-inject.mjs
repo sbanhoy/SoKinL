@@ -26,7 +26,7 @@ import { transformCss, applyKitAliases, KIT_ALIASES } from "./kit-css-vars.mjs";
 import { listFramejamCatalog } from "./framejam-bridge.mjs";
 import { detectPaletteRoles, swapPaletteForInverted } from "./kit-style-roles.mjs";
 
-const ROOT_VARS = new Set(["--paper", "--ink", "--accent", "--surface", "--paper-rgb", "--ink-rgb", "--accent-rgb"]);
+const ROOT_VARS = new Set(["--paper", "--ink", "--accent", "--surface", "--paper-rgb", "--ink-rgb", "--accent-rgb", "--mute", "--muted"]);
 
 // Chỉ nhận tên biến ĐÚNG vai trò (so khớp chính xác hoặc tiền tố ngắn kiểu `--w-ink`).
 // Không nhận `--on-accent` / `--accent-soft` (đó là biến phái sinh, gán vào --accent sẽ sai màu chữ).
@@ -35,7 +35,24 @@ const ROLE_NAMES = {
   ink: ["ink", "fg", "text", "foreground", "copy"],
   accent: ["accent", "primary", "brand", "cta"],
   surface: ["surface", "card", "panel", "sheet"],
+  // Chữ PHỤ (muted) dùng chung: tên đang có thật trong kits — `--muted` 81 tệp, `--mute` 18 tệp,
+  // `--cap-wait` 13 tệp (chưa kit nào KHAI BÁO `--cap-wait`, chỉ tham chiếu, nên hiện không sinh alias).
+  // KHÔNG thêm `--sub`/`--dim`/`--caption`: grep `kits/**` không có khai báo nào (đừng thêm tên chết).
+  muted: ["muted", "mute", "cap-wait"],
 };
+
+/**
+ * Token chữ phụ (`--mute`/`--muted`) được TÁI SINH từ cặp ink/paper thay vì để kit giữ xám literal
+ * hoặc `rgb(var(--ink-rgb) / .62)`. Vì sao: 14 ca chữ xám rơi trên nền sáng (REPORT-TRIAGE-V3 §3b)
+ * — xám literal/alpha không đi theo Style nên khi Style đảo sáng/tối thì chữ phụ thành xám trên nền sáng.
+ * 85% ink (không phải 100%) để vẫn đọc ra "chữ phụ": đo được ~12,8:1 trên nền sáng (#fafafa) và
+ * ~15:1 trên nền tối (#0a0a0b) ở cả hai Style — trên ngưỡng 4.5 cho chữ thường rất xa. Vì sao 85 chứ
+ * không 62: các ca hỏng thật nằm trên NỀN ẢNH xám trung bình (rgb 156–173); với mô hình sRGB, để đạt
+ * 4.5 trên nền 168–173 cần chữ ≤ rgb 63 → ≥ 78% ink. 85% là mức NHỎ NHẤT phủ được 4/5 ca đó mà vẫn
+ * cách ink ~36 mức ở cả hai Style (chữ phụ vẫn nhận ra được).
+ */
+const MUTED_INK_PCT = 85;
+const MUTED_MIX = `color-mix(in srgb, var(--ink) ${MUTED_INK_PCT}%, var(--paper))`;
 const ROLE_MODIFIERS = new Set(["on", "in", "off", "no", "non", "anti", "pre"]);
 
 const SKIP_DIRS = new Set([
@@ -154,10 +171,27 @@ function ensureStyleSheet(dir, pal) {
       "  --surface: color-mix(in srgb, var(--paper) 92%, var(--ink));",
       "  --surface-2: color-mix(in srgb, var(--paper) 84%, var(--ink));",
       "  --card: var(--surface);",
+      `  --mute: ${MUTED_MIX};`,
+      "  --muted: var(--mute);",
       "}",
       "",
     ].join("\n");
     fs.writeFileSync(file, css);
+  } else if (!/(^|\n)\s*--mute\s*:/.test(css)) {
+    // Sheet đã tồn tại: thực tế `applyFramejamStyleToProject()` của framejam-bridge tự ghi
+    // framejam-style.css TRƯỚC khi gọi hàm này, nên nhánh "tạo mới" ở trên gần như không chạy.
+    // Bổ sung token chữ phụ vào sheet đã có, nếu thiếu. Chỉ THÊM, không sửa dòng nào của bridge.
+    const block = [
+      "",
+      "/* Token chữ phụ (muted) — tái sinh từ cặp ink/paper thay vì xám literal của kit (task-14) */",
+      ":root {",
+      `  --mute: ${MUTED_MIX};`,
+      "  --muted: var(--mute);",
+      "}",
+      "",
+    ].join("\n");
+    fs.appendFileSync(file, block);
+    css += block;
   }
   return { file, css };
 }
@@ -202,6 +236,8 @@ function bindInlinePalette(css) {
     if (ROOT_VARS.has(full)) return "";
     const role = roleForVar(full);
     if (!role) return whole;
+    // Tên trùng đúng tên vai trò (`--muted` → vai trò `muted`) sẽ thành var(--muted) đệ quy: bỏ qua.
+    if (role === full.slice(2)) return whole;
     return `${head}var(--${role}, ${hex})${tail}`;
   });
 }
@@ -574,8 +610,9 @@ export function injectKitStylePalette(projectDir, styleId, kitId, opts = {}) {
     notes.push(`thêm entry framejam-${styleId} vào ${themeChanged} theme.json`);
   }
 
-  // 3. Alias vai trò
+  // 3. Alias vai trò (+ token chữ phụ --mute/--muted, xem ensureStyleSheet)
   try {
+    ensureStyleSheet(dir, pal);
     const added = injectAliases(dir, pal, declared);
     if (added) {
       applied.push("alias");

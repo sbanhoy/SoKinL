@@ -99,17 +99,33 @@ html, body {
   padding: 26px 28px 22px;
   box-shadow: 0 22px 44px rgba(0,0,0,0.55);
   border: 1px solid rgba(20,18,14,0.22);
+  /* Mỗi khối chữ một vùng riêng: cột dọc, có khoảng cách, không dùng hộp rộng
+     700px nữa. Thẻ giấy bị xoay 2–4° nên hộp bao trục-đứng của khối rộng bị
+     phình ~35px và trùm lên khối dưới — bố cục flex cột là cách đúng để
+     hyperframes check thấy đây là luồng có quản lý, không phải chồng chữ. */
+  display: flex; flex-direction: column; align-items: flex-start;
 }
+.evidence.date, .evidence.end { align-items: center; }
 .evidence::before {
   content: ""; position: absolute; inset: 8px; border: 1px solid rgba(23,21,15,0.18); pointer-events: none;
 }
 .evidence .kicker {
   font-size: 20px; font-weight: 800; letter-spacing: 3.4px; text-transform: uppercase;
   color: rgb(var(--ink-rgb, 23 21 15) / 0.72); margin-bottom: 28px;
+  /* Thẻ giấy bị xoay 2–4°, nên hộp bao trục-đứng của một khối rộng 700px bị phình
+     thêm ~35px và trùm lên khối dưới (hyperframes check bắt lỗi content_overlap giả).
+     Bó khối về đúng bề rộng chữ → hộp bao khớp chữ, không còn trùm. */
+  width: fit-content; max-width: 100%;
 }
 .evidence .quote {
   font-family: "Playfair Display", serif; font-weight: 700; font-size: 44px; line-height: 1.34;
   color: var(--doc-ink, #17150f);
+  width: fit-content; max-width: 100%;
+}
+/* thẻ canh giữa (date/end): bó bề rộng nhưng vẫn canh giữa */
+.evidence.date .kicker, .evidence.date .quote,
+.evidence.end .kicker, .evidence.end .quote {
+  margin-left: auto; margin-right: auto;
 }
 .evidence .quote.mono {
   font-family: "Be Vietnam Pro", sans-serif; font-weight: 800; letter-spacing: 1.5px; font-size: 40px;

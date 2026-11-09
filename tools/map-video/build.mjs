@@ -35,6 +35,23 @@ mkdirSync(FRAMES, { recursive: true });
 
 const log = (...a) => console.log("[map-video]", ...a);
 
+/* ---------- 0a. khổ ra: CFG.width × CFG.height ----------
+ * `template.html` vẽ trên khung thiết kế cố định 720×1280 CSS px (px tuyệt đối trong CSS +
+ * trong JS `map.project()`), nên KHÔNG kéo giãn layout. Muốn video 1080×1920 thì chụp ở
+ * deviceScaleFactor = width/720: Chrome vẽ lại ở mực ảnh cao hơn (canvas Maplibre đọc
+ * devicePixelRatio, chữ/SVG rasterize ở khổ thật) → PNG/frame đúng 1080×1920, KHÔNG phải
+ * phóng to ảnh 720. Không khai `width`/`height` → 720×1280, DSF 1: hành vi cũ y hệt từng byte.
+ */
+const DESIGN_W = 720, DESIGN_H = 1280;
+const OUT_W = Math.round(+(CFG.width || DESIGN_W));
+const OUT_H = Math.round(+(CFG.height || DESIGN_H));
+const DSF = OUT_W / DESIGN_W;
+if (Math.abs(OUT_H - OUT_W * (DESIGN_H / DESIGN_W)) > 0.5) {
+  console.error(`khổ ra phải 9:16 — ${OUT_W}×${OUT_H} không khớp khung 720×1280`);
+  process.exit(2);
+}
+if (OUT_W !== DESIGN_W) log(`khổ ra ${OUT_W}×${OUT_H} · khung thiết kế ${DESIGN_W}×${DESIGN_H} CSS px · deviceScaleFactor ${DSF}`);
+
 /* ---------- 0. palette FrameJam Style (không có -> null = giữ mặc định) ---------- */
 const PAL = resolveStylePalette({ projectDir: ROOT, stylePath: arg("style") });
 if (PAL) log(`Style palette: ${PAL.styleId || "?"} · paper ${PAL.paper} · ink ${PAL.ink} · accent ${PAL.accent} (${PAL.kind})`);
@@ -123,10 +140,20 @@ function writePage(D) {
 function renderFrames(from, to) {
   const page = "file://" + path.join(WORK, "page.html");
   const a = [path.join(HERE, "render-frames.mjs"), page, FRAMES,
-    String(CFG.fps || 30), String(CFG.duration), "720", "1280",
-    String(from), String(to || (CFG.fps || 30) * CFG.duration)];
-  log("render frame", from, "→", a[a.length - 1]);
+    String(CFG.fps || 30), String(CFG.duration), String(DESIGN_W), String(DESIGN_H),
+    String(from), String(to || (CFG.fps || 30) * CFG.duration), String(DSF)];
+  log("render frame", from, "→", a[a.length - 2], `@${OUT_W}×${OUT_H}`);
   execFileSync(process.execPath, a, { stdio: "inherit" });
+  // chốt chặn: PNG đầu tiên phải đúng khổ ra, không im lặng ra 720×1280
+  const p0 = path.join(FRAMES, `f_${String(from).padStart(4, "0")}.png`);
+  if (existsSync(p0)) {
+    const b = readFileSync(p0).subarray(0, 24);
+    const w = b.readUInt32BE(16), h = b.readUInt32BE(20);
+    if (w !== OUT_W || h !== OUT_H) {
+      console.error(`frame sai khổ: PNG ${w}×${h}, cần ${OUT_W}×${OUT_H}`);
+      process.exit(3);
+    }
+  }
 }
 
 /* ---------- 4. encode ---------- */

@@ -1,0 +1,56 @@
+kit | style | selector | trước(fresh) | sau(fresh) | triage(08/11 21:20)
+capcut-premiere-hay-ai-editor-cho-2 | midnight-launch | div.oc-chip.rgb.fill | 0 | 0 | 3
+capcut-premiere-hay-ai-editor-cho-2 | midnight-launch | (tổng mọi selector) | 0 | 2 | 3
+chom-chom-long-khanh-45k-kg | midnight-launch | span.cw | 0 | 0 | 9
+chom-chom-long-khanh-45k-kg | midnight-launch | (tổng mọi selector) | 0 | 0 | 11
+chom-chom-long-khanh-45k-kg | mono-changelog | span.cw | 0 | 0 | 9
+chom-chom-long-khanh-45k-kg | mono-changelog | (tổng mọi selector) | 0 | 0 | 11
+chom-chom-vuon-quang-ngai-chi | midnight-launch | span.w.rv | 0 | 0 | 4
+chom-chom-vuon-quang-ngai-chi | midnight-launch | div.pt-num | 0 | 0 | 1
+chom-chom-vuon-quang-ngai-chi | midnight-launch | div.pt-per | 0 | 0 | 1
+chom-chom-vuon-quang-ngai-chi | midnight-launch | (tổng mọi selector) | 0 | 1 | 7
+chom-chom-vuon-quang-ngai-chi | mono-changelog | span.w.rv | 0 | 0 | 4
+chom-chom-vuon-quang-ngai-chi | mono-changelog | (tổng mọi selector) | 0 | 0 | 4
+comic-hype-free-music-sfx-9x16 | midnight-launch | span.w.rv | 0 | 0 | 6
+comic-hype-free-music-sfx-9x16 | midnight-launch | (tổng mọi selector) | 4 | 1 | 6
+comic-hype-free-music-sfx-9x16 | mono-changelog | span.w.rv | 0 | 0 | 9
+comic-hype-free-music-sfx-9x16 | mono-changelog | (tổng mọi selector) | 10 | 7 | 9
+con-toi-noi-i-m-agree | midnight-launch | div.fc-label | 0 | 0 | 1
+con-toi-noi-i-m-agree | midnight-launch | div.fc-text | 0 | 0 | 1
+con-toi-noi-i-m-agree | midnight-launch | (tổng mọi selector) | 0 | 3 | 11
+con-toi-noi-i-m-agree | mono-changelog | (tổng mọi selector) | 0 | 3 | 3
+day-la-minh-nhot-1-dop | midnight-launch | span.w.rv | 0 | 0 | 1
+day-la-minh-nhot-1-dop | midnight-launch | (tổng mọi selector) | 0 | 1 | 2
+day-la-minh-nhot-1-dop | mono-changelog | span.w.rv | 0 | 0 | 1
+day-la-minh-nhot-1-dop | mono-changelog | (tổng mọi selector) | 0 | 0 | 1
+demo-nha-vuon-chanh-mat-ong | midnight-launch | span.w.rv.em | 0 | 0 | 1
+demo-nha-vuon-chanh-mat-ong | midnight-launch | (tổng mọi selector) | 0 | 1 | 1
+demo-nha-vuon-chanh-mat-ong | mono-changelog | span.w.rv.em | 0 | 0 | 1
+demo-nha-vuon-chanh-mat-ong | mono-changelog | (tổng mọi selector) | 0 | 1 | 1
+kit-animated-lecture | mono-changelog | span.cw | 0 | 0 | 20
+kit-animated-lecture | mono-changelog | (tổng mọi selector) | 0 | 0 | 20
+kit-travel-spot | midnight-launch | (tổng mọi selector) | 0 | 4 | 0
+kit-travel-spot | mono-changelog | div.scene-credit | 0 | 0 | 5
+kit-travel-spot | mono-changelog | (tổng mọi selector) | 0 | 10 | 5
+nha-toi-ban-dau-dau-phong | midnight-launch | span.cw | 0 | 0 | 18
+nha-toi-ban-dau-dau-phong | midnight-launch | (tổng mọi selector) | 0 | 0 | 20
+nha-toi-ban-dau-dau-phong | mono-changelog | span.cw | 0 | 0 | 18
+nha-toi-ban-dau-dau-phong | mono-changelog | span.w.rv | 0 | 0 | 2
+nha-toi-ban-dau-dau-phong | mono-changelog | (tổng mọi selector) | 0 | 0 | 20
+nha-toi-ban-kho-muc-duc | midnight-launch | span.cw | 0 | 0 | 14
+nha-toi-ban-kho-muc-duc | midnight-launch | (tổng mọi selector) | 0 | 0 | 16
+nha-toi-ban-kho-muc-duc | mono-changelog | span.cw | 0 | 0 | 14
+nha-toi-ban-kho-muc-duc | mono-changelog | (tổng mọi selector) | 0 | 0 | 16
+option-compare-editors-9x16 | midnight-launch | div.oc-chip.rgb.fill | 0 | 0 | 3
+option-compare-editors-9x16 | midnight-launch | (tổng mọi selector) | 9 | 6 | 3
+option-compare-editors-9x16 | mono-changelog | (tổng mọi selector) | 1 | 1 | 1
+video-ban-kho-muc-duc-loi | midnight-launch | span.cw | 0 | 0 | 14
+video-ban-kho-muc-duc-loi | midnight-launch | div.pt-per | 0 | 0 | 1
+video-ban-kho-muc-duc-loi | midnight-launch | (tổng mọi selector) | 0 | 0 | 17
+video-ban-kho-muc-duc-loi | mono-changelog | span.cw | 0 | 0 | 14
+video-ban-kho-muc-duc-loi | mono-changelog | (tổng mọi selector) | 0 | 0 | 16
+xin-gioi-thieu-voi-moi-nguoi-6 | midnight-launch | span.cw | 0 | 0 | 8
+xin-gioi-thieu-voi-moi-nguoi-6 | midnight-launch | div.pt-per | 0 | 0 | 1
+xin-gioi-thieu-voi-moi-nguoi-6 | midnight-launch | (tổng mọi selector) | 0 | 0 | 11
+xin-gioi-thieu-voi-moi-nguoi-6 | mono-changelog | span.cw | 0 | 0 | 8
+xin-gioi-thieu-voi-moi-nguoi-6 | mono-changelog | (tổng mọi selector) | 0 | 0 | 10

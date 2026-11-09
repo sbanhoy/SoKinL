@@ -724,9 +724,11 @@ details.adv[open] summary{margin-bottom:2px}
 @media (max-width:760px){
   .head-controls{width:100%;margin-left:0;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px;scrollbar-width:none}
   .head-controls::-webkit-scrollbar{display:none}
-  .suggests{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
-  .suggests::-webkit-scrollbar{display:none}
-  .suggests button{white-space:nowrap}
+  /* Gợi ý tạo video: phải xuống dòng trong khung, KHÔNG tràn ngang.
+     Trước đây nowrap + overflow-x:auto nhưng thiếu min-width:0 nên cả hàng phình
+     rộng hơn thẻ (~860px) rồi bị cắt cụt ở mép điện thoại. */
+  .suggests{min-width:0;max-width:100%;flex-wrap:wrap;overflow-x:visible;row-gap:6px}
+  .suggests button{white-space:normal;text-align:left;max-width:100%;overflow-wrap:anywhere;line-height:1.3}
 }
 /* ================= KHỐI DỰNG 1 BẤM (trang hướng dẫn) ================= */
 .bld{display:flex;flex-direction:column;gap:10px}

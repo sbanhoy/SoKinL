@@ -1,0 +1,161 @@
+/* framejam-mobile.css — layout cửa sổ review FrameJam cho ĐIỆN THOẠI.
+   Nạp SAU CSS của bundle (xem framejam-dist/index.html) nên cùng độ ưu tiên là thắng.
+   Toàn bộ nằm trong @media (max-width: 768px) → desktop không đổi một dòng nào.
+
+   1) Một cột: video 9:16 ở trên, cột Comments/Transcript/Scenes nằm DƯỚI video
+      (hết cảnh 2 cột ngang làm video bé, hết cảnh panel overlay che video).
+   2) Ô nhập comment neo nổi trên bàn phím ảo: --fj-kb do framejam-mobile.js đặt
+      từ visualViewport; --fj-dock-h là chiều cao thật của dock. */
+
+@media (max-width: 768px) {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* ---------- 1. một cột: video trên, panel dưới ---------- */
+  .fc-review,
+  .fc-review.railed {
+    display: flex !important;
+    flex-direction: column;
+    grid-template-columns: none !important;
+    grid-template-rows: none !important;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding-bottom: calc(var(--fj-dock-h, 170px) + env(safe-area-inset-bottom, 0px) + 10px);
+  }
+
+  .fc-stage {
+    flex: 0 0 auto;
+    width: 100%;
+    min-height: 0;
+    padding: 8px;
+    overflow: visible;
+  }
+
+  .fc-stage > * {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* video 9:16 to gần hết bề ngang, chừa chỗ cho dock + header */
+  .fc-stage > .fc-player {
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100dvh - 232px);
+    margin: 0 auto;
+  }
+
+  /* cột rail 56px cũ không còn chiếm chỗ; thành nút nổi mở/đóng panel */
+  .fc-rail {
+    position: fixed;
+    right: 12px;
+    bottom: calc(var(--fj-kb, 0px) + var(--fj-dock-h, 170px) + 12px);
+    z-index: 41;
+    width: auto;
+    height: auto;
+    flex-direction: row;
+    padding: 6px;
+    border-left: 0;
+    border-radius: 999px;
+    background: var(--surface);
+    box-shadow: var(--shadow-pop);
+  }
+
+  .fc-railbtn {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+  }
+
+  /* panel đang mở (Comments/Transcript đã nằm dưới video) thì giấu nút nổi,
+     đóng panel lại mới hiện để mở lại — không che thẻ bình luận. */
+  .fc-review:has(.fc-side) .fc-rail {
+    display: none;
+  }
+
+  /* panel Comments/Transcript/Scenes: xuống dưới video, không overlay */
+  .fc-side,
+  .fc-side.overlay,
+  .fc-side.railed {
+    position: static !important;
+    inset: auto !important;
+    flex: 0 0 auto;
+    width: 100% !important;
+    max-height: none;
+    border-left: 0 !important;
+    border-top: 1px solid var(--border);
+    box-shadow: none !important;
+    animation: none !important;
+    z-index: auto !important;
+  }
+
+  .fc-side-h {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--bg);
+  }
+
+  .fc-side-body {
+    overflow: visible;
+    padding-bottom: 8px;
+  }
+
+  .fc-backdrop {
+    display: none !important;
+  }
+
+  /* ---------- 2. ô comment nổi trên bàn phím ảo ---------- */
+  .fc-stage .fc-dock,
+  .fc-side-foot .fc-dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: var(--fj-kb, 0px);
+    z-index: 40;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -8px 24px rgb(0 0 0 / 0.12);
+  }
+
+  .fc-dock .box {
+    padding: 8px;
+  }
+
+  .fc-dock .entry {
+    gap: 6px;
+  }
+
+  .fc-dock .send {
+    margin-top: 6px;
+    gap: 8px;
+  }
+
+  /* iOS phóng to trang khi focus input < 16px → đặt sàn 16px, không khoá zoom */
+  .fc-dock textarea,
+  .fc-dock input,
+  .fc-edit textarea,
+  .fc-input {
+    font-size: 16px !important;
+    line-height: 22px;
+  }
+
+  /* phản hồi chạm tức thì, không trễ 300ms */
+  .fc-btn,
+  .fc-play,
+  .fc-tab,
+  .fc-railbtn,
+  .fc-seg button,
+  .fc-tabs button,
+  .fc-mark,
+  .fc-pin,
+  .fc-note {
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}

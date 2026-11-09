@@ -327,6 +327,112 @@
     return { ok: true, mode: "downloaded", filenames: [file.name] };
   }
 
+  /**
+   * Trình duyệt có File System Access API (`showDirectoryPicker`) hay không.
+   * Safari iOS / Chrome iOS / Android Chrome: KHÔNG có → phải chuyển sang tải gói .zip.
+   */
+  function folderPickSupported() {
+    return typeof globalScope.showDirectoryPicker === "function";
+  }
+
+  /**
+   * Gắn thư mục trên máy/Cloud để tự đồng bộ `.sokinl-project.json`.
+   * Trả { ok:true, mode:"directory", folderName } hoặc { ok:false, unsupported:true, message }.
+   */
+  async function bindLocalSyncDirectory() {
+    if (!folderPickSupported()) {
+      return {
+        ok: false,
+        unsupported: true,
+        mode: "download",
+        message:
+          "Trình duyệt trên điện thoại không hỗ trợ gắn thư mục. Bấm “📥 Tải gói Project về Điện thoại” để lưu file .zip vào Files / iCloud Drive / Google Drive.",
+      };
+    }
+    try {
+      const dirHandle = await globalScope.showDirectoryPicker({ mode: "readwrite" });
+      try {
+        globalScope.localStorage.setItem("sokinlVaultFolderName", dirHandle.name);
+      } catch {
+        /* chế độ riêng tư chặn localStorage thì bỏ qua */
+      }
+      return { ok: true, mode: "directory", folderName: dirHandle.name };
+    } catch (err) {
+      if (err && err.name === "AbortError") return { ok: false, mode: "cancelled", message: "" };
+      return { ok: false, mode: "error", message: "Không gắn được thư mục: " + (err?.message || err) };
+    }
+  }
+
+  /** Project mới nhất (ưu tiên kho trên thiết bị, sau đó tới server) để đóng gói khi người dùng bấm tải. */
+  async function newestProjectId() {
+    const pick = (list, key) => {
+      if (!Array.isArray(list) || !list.length) return null;
+      const sorted = list
+        .slice()
+        .sort((a, b) => String(b.updatedAt || "").localeCompare(String(a.updatedAt || "")));
+      return sorted[0]?.[key] || null;
+    };
+    try {
+      const id = pick(await listDeviceProjects(), "projectId");
+      if (id) return id;
+    } catch {
+      /* IndexedDB chưa có gì thì thôi */
+    }
+    try {
+      const r = await fetch("/api/projects", { credentials: "same-origin" });
+      if (r.ok) {
+        const data = await r.json();
+        const all = Array.isArray(data?.projects) ? data.projects : [];
+        // bỏ project mẫu của kit, ưu tiên project người dùng vừa tạo
+        const userProjects = all.filter((p) => p && p.sample !== true);
+        const id = pick(userProjects.length ? userProjects : all, "id");
+        if (id) return id;
+      }
+    } catch {
+      /* offline: không có project để tải */
+    }
+    return null;
+  }
+
+  /**
+   * Tải gói Project (.zip) về máy / điện thoại — đường dành cho iPhone & Safari
+   * (không có showDirectoryPicker nên nút "Gắn thư mục" sẽ hẫng).
+   */
+  async function downloadProjectPackageToDevice(projectId) {
+    const id = projectId || (await newestProjectId());
+    if (!id) {
+      return {
+        ok: false,
+        reason: "no-project",
+        message:
+          "Chưa có Project nào để tải. Tạo video trước rồi bấm lại — gói .zip sẽ lưu vào Files / iCloud Drive / Google Drive.",
+      };
+    }
+    const filename = `${id}.sokinl-project.zip`;
+    const href = `/api/vault/export/${encodeURIComponent(id)}.zip`;
+    try {
+      const a = document.createElement("a");
+      a.href = href;
+      a.download = filename;
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      return { ok: true, mode: "zip", projectId: id, filename };
+    } catch (err) {
+      try {
+        globalScope.open(href, "_blank");
+        return { ok: true, mode: "zip-open", projectId: id, filename };
+      } catch (err2) {
+        return {
+          ok: false,
+          reason: "download-failed",
+          message: "Không tải được gói Project: " + (err?.message || err),
+        };
+      }
+    }
+  }
+
   function shareCapability() {
     if (typeof navigator === "undefined") return { share: false, files: false, directoryPicker: false };
     return {
@@ -349,5 +455,8 @@
     shareProjectPackage,
     shareVideoOnly,
     shareCapability,
+    folderPickSupported,
+    bindLocalSyncDirectory,
+    downloadProjectPackageToDevice,
   };
 })(typeof window !== "undefined" ? window : globalThis);

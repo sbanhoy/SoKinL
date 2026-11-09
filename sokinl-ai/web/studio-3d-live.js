@@ -2485,14 +2485,50 @@ function bindWorkspaceControls(id) {
     if (personaTabs.length) activatePersonaTab(STATE.personaMode || "casual", { clickPlaybook: false });
 
     // Nút gắn thư mục máy tính / Cloud riêng & Mở file .sokinl-project.json
+    // iPhone / Safari (và mọi trình duyệt thiếu showDirectoryPicker) không gắn được thư mục:
+    // đổi nút thành "📥 Tải gói Project về Điện thoại" để bấm không bị hẫng.
     const bindBtn = document.getElementById("wsBtnBindLocalFolder");
     if (bindBtn && window.SoKinLClientVault) {
+      const vault = window.SoKinLClientVault;
+      const canPickFolder =
+        typeof vault.folderPickSupported === "function"
+          ? vault.folderPickSupported()
+          : typeof window.showDirectoryPicker === "function";
+      if (!canPickFolder) {
+        bindBtn.textContent = "📥 Tải gói Project về Điện thoại";
+        bindBtn.title =
+          "Trình duyệt trên điện thoại không gắn được thư mục. Bấm để tải gói .zip về máy (Files / iCloud Drive / Google Drive).";
+        bindBtn.classList.remove("ghost");
+        bindBtn.classList.add("primary");
+      }
+      const downloadPackage = async () => {
+        bindBtn.disabled = true;
+        try {
+          const dl = await vault.downloadProjectPackageToDevice();
+          if (dl && dl.ok) {
+            bindBtn.textContent = "✓ Đã tải gói Project (.zip)";
+            if (typeof suToast === "function") {
+              suToast("Đã tải gói Project — mở bằng app Files / Drive để giữ lại.", "ok");
+            }
+          } else {
+            alert(dl?.message || "Chưa có Project nào để tải. Tạo video trước rồi bấm lại.");
+          }
+        } finally {
+          bindBtn.disabled = false;
+        }
+      };
       bindBtn.addEventListener("click", async () => {
-        const res = await window.SoKinLClientVault.bindLocalSyncDirectory();
-        if (res.ok) {
+        if (!canPickFolder) {
+          await downloadPackage();
+          return;
+        }
+        const res = await vault.bindLocalSyncDirectory();
+        if (res?.ok) {
           bindBtn.textContent = `✓ Đã gắn: ${res.folderName}`;
           bindBtn.classList.add("primary");
-        } else if (res.message) {
+        } else if (res?.unsupported) {
+          await downloadPackage();
+        } else if (res?.message) {
           alert(res.message);
         }
       });

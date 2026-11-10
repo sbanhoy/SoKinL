@@ -1,0 +1,558 @@
+#!/usr/bin/env node
+// run-user-shift.mjs — một ca 06h/17h do "người dùng thật" trên Chrome, thay Gemini.
+//
+// Cú pháp:
+//   node tools/youtube/user-loop/run-user-shift.mjs --shift 17h [--dry-write] [--url <studio>]
+//        [--root <workspace>] [--queue-file <path>] [--kit <id>] [--day <n>] [--timeout-min <n>]
+//
+// Dòng CUỐI stdout LUÔN là một dòng JSON tổng kết (giống tools/youtube/run-shift.mjs):
+//   { shift, ok, skipped, action, projectId, mp4Path, aspect, durationSec,
+//     headlessFallback, screenshots[], ... }
+//
+// Phần quyết định (chọn chế độ, tên file đích, đọc ffprobe, cổng chất lượng, chủ đề) tách thành
+// hàm thuần để test offline bằng `node --test`; chỉ bước UI mới thật sự mở Chrome.
+
+import fs from "node:fs";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { contractFor } from "./kit-contract.mjs";
+import { KITS } from "../../../sokinl-ai/app/kits.mjs";
+import { brainEnv, redact } from "./brain.mjs";
+import { makeEvidence, dateVN } from "./evidence.mjs";
+import { launchChrome, BrowserFlowError, BLANK_SHOT, NO_PROGRESS } from "./browser.mjs";
+import { runShift17h } from "./steps-17h.mjs";
+import { acquireLock, releaseLock, readProgress, writeProgress } from "./lock.mjs";
+import { alreadyDone, writeCandidate, pickWinner, recordFailure } from "./queue-writer.mjs";
+
+export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
+export const DEFAULT_STUDIO_URL = "http://127.0.0.1:4317";
+export const DEFAULT_QUEUE_FILE = path.join(ROOT, ".agents", "state", "daily-publish-queue.json");
+export const FFPROBE = process.env.FFPROBE || "/opt/homebrew/bin/ffprobe";
+export const MIN_SEC = 8;
+export const MAX_SEC = 90;
+
+const USAGE =
+  "Cú pháp: node tools/youtube/user-loop/run-user-shift.mjs --shift 06h|17h " +
+  "[--dry-write] [--url http://127.0.0.1:4317] [--queue-file <path>] [--kit <id>] [--day <n>] [--timeout-min 20]";
+
+/** Chế độ giao diện theo ca: 06h = "Làm nhanh đăng MXH", 17h = "Edit chuyên sâu sau Marketing". */
+export function chooseMode(shift) {
+  if (shift === "06h") return "casual";
+  if (shift === "17h") return "marketer";
+  throw new Error(`ca "${shift}" không phải ca của vòng lặp người dùng thật (chỉ 06h/17h)`);
+}
+
+/** Tên file đích của ca, đúng khuôn đang dùng trong queue. */
+export function expectedOutPath(shift, dayIndex, kitId) {
+  const nn = String(dayIndex).padStart(2, "0");
+  if (shift === "06h") return `tmp/Ngay${nn}_${kitId}_v1_6h_Basic.mp4`;
+  if (shift === "17h") return `tmp/Ngay${nn}_${kitId}_v2_17h_Pro.mp4`;
+  throw new Error(`ca "${shift}" không có tên file đích`);
+}
+
+/** Đọc tham số dòng lệnh. Sai cú pháp thì ném lỗi có chữ "Cú pháp" để CLI exit 2. */
+export function parseArgs(argv = []) {
+  const val = (name) => {
+    const i = argv.indexOf(`--${name}`);
+    return i > -1 ? argv[i + 1] : null;
+  };
+  const shift = val("shift");
+  if (shift !== "06h" && shift !== "17h") throw new Error(USAGE);
+
+  const root = val("root") ? path.resolve(val("root")) : ROOT;
+  const dayRaw = val("day");
+  const timeoutRaw = val("timeout-min");
+  const args = {
+    shift,
+    dryWrite: argv.includes("--dry-write"),
+    url: (val("url") || DEFAULT_STUDIO_URL).replace(/\/+$/, ""),
+    root,
+    queueFile: val("queue-file") ? path.resolve(val("queue-file")) : path.join(root, ".agents", "state", "daily-publish-queue.json"),
+    kit: val("kit"),
+    kitTitle: val("kit-title"),
+    day: dayRaw == null ? null : Number(dayRaw),
+    timeoutMin: timeoutRaw == null ? 20 : Number(timeoutRaw),
+    mode: chooseMode(shift),
+  };
+  if (args.day != null && (!Number.isFinite(args.day) || args.day < 0)) throw new Error(USAGE);
+  if (!Number.isFinite(args.timeoutMin) || args.timeoutMin <= 0) throw new Error(USAGE);
+  return args;
+}
+
+/**
+ * Chủ đề cho não viết kịch bản. 06h kể chuyện thật; 17h nghiêng lợi ích + CTA.
+ * Sinh từ dữ liệu kit (không ngẫu nhiên) để hai ca trong cùng ngày LUÔN khác nhau.
+ */
+export function buildTopic(shift, kit, dayIndex) {
+  const title = kit?.kitTitle || kit?.name || kit?.kitId || "kit";
+  const angle = kit?.subtitle ? ` (${String(kit.subtitle).replace(/\s+/g, " ").trim()})` : "";
+  if (shift === "06h") {
+    return `${title}: một câu chuyện thật của người làm nghề${angle}, kể bằng hình ảnh và một chi tiết đáng tin.`;
+  }
+  if (shift === "17h") {
+    return `${title}: lợi ích rõ ràng khách nhận được hôm nay${angle}, kèm một lời mời chốt đơn cụ thể ở cuối video.`;
+  }
+  throw new Error(`ca "${shift}" không có chủ đề`);
+}
+
+/** ffprobe JSON -> số đo dùng được để kiểm. */
+export function parseProbe(json) {
+  const streams = Array.isArray(json?.streams) ? json.streams : [];
+  const v = streams.find((s) => s.codec_type === "video") || {};
+  const a = streams.find((s) => s.codec_type === "audio") || null;
+  const width = Number(v.width) || 0;
+  const height = Number(v.height) || 0;
+  const durationSec = Number(json?.format?.duration ?? v.duration ?? 0) || 0;
+  return {
+    width,
+    height,
+    aspect: aspectOf(width, height),
+    durationSec: Number(durationSec.toFixed(2)),
+    hasAudio: Boolean(a),
+    videoCodec: v.codec_name || null,
+    audioCodec: a?.codec_name || null,
+  };
+}
+
+/** Tỉ lệ khung -> nhãn "9:16" / "16:9" / "<w>:<h>" (dung sai 2%). */
+export function aspectOf(width, height) {
+  if (!width || !height) return "unknown";
+  const r = width / height;
+  if (Math.abs(r - 9 / 16) <= 0.02 * (9 / 16)) return "9:16";
+  if (Math.abs(r - 16 / 9) <= 0.02 * (16 / 9)) return "16:9";
+  if (Math.abs(r - 1) <= 0.02) return "1:1";
+  return `${width}:${height}`;
+}
+
+/** Cổng chất lượng đầu ra: đúng aspect của kit, có tiếng nếu kit cần, dài 8–90 giây. */
+export function checkOutput({ probe, contract, minSec = MIN_SEC, maxSec = MAX_SEC }) {
+  const errors = [];
+  const wantAspect = contract?.aspect || "9:16";
+  if (probe.aspect !== wantAspect) {
+    errors.push(`aspect: kit cần ${wantAspect}, file đo được ${probe.aspect} (${probe.width}x${probe.height})`);
+  }
+  if (contract?.needAudio && !probe.hasAudio) {
+    errors.push("audio: kit cần tiếng nhưng file MP4 không có track audio");
+  }
+  if (!(probe.durationSec >= minSec && probe.durationSec <= maxSec)) {
+    errors.push(`duration: ${probe.durationSec}s ngoài khoảng ${minSec}–${maxSec}s`);
+  }
+  return { ok: errors.length === 0, errors };
+}
+
+/** Chạy ffprobe trên file đã tải về. */
+export function probeFile(file) {
+  const res = spawnSync(FFPROBE, ["-v", "error", "-print_format", "json", "-show_streams", "-show_format", file], {
+    encoding: "utf8",
+    maxBuffer: 20 * 1024 * 1024,
+    env: { ...process.env, PATH: `/opt/homebrew/bin:/usr/local/bin:${process.env.PATH || ""}` },
+  });
+  if (res.status !== 0) {
+    throw new Error(`ffprobe lỗi trên ${file}: ${(res.stderr || "").trim().slice(0, 300)}`);
+  }
+  return parseProbe(JSON.parse(res.stdout || "{}"));
+}
+
+/**
+ * Thu nhỏ ảnh trước khi đính vào giao diện. Vì sao: /api/quickstart giới hạn 40MB cho cả request,
+ * 4 ảnh gốc của kit farm là 31,6MB -> base64 vượt 40MB và Studio trả "Ảnh/video quá lớn cho một lần".
+ * Ảnh 1600px cạnh dài vẫn đủ nét cho khung 1080x1920.
+ */
+export function preparePhotos(files, root, { maxEdge = 1600, budgetBytes = 20 * 1024 * 1024 } = {}) {
+  const outDir = path.join(root, "tmp", "userloop-media");
+  fs.mkdirSync(outDir, { recursive: true });
+  const out = [];
+  let total = 0;
+  for (const file of files) {
+    const dest = path.join(outDir, `${path.basename(file, path.extname(file))}-${maxEdge}.jpg`);
+    if (!fs.existsSync(dest)) {
+      const res = spawnSync(
+        "ffmpeg",
+        ["-v", "error", "-y", "-i", file, "-vf", `scale='min(${maxEdge},iw)':-2`, "-q:v", "3", dest],
+        { encoding: "utf8", env: { ...process.env, PATH: `/opt/homebrew/bin:/usr/local/bin:${process.env.PATH || ""}` } },
+      );
+      if (res.status !== 0 || !fs.existsSync(dest)) continue; // ảnh hỏng: bỏ, không chặn cả ca
+    }
+    const size = fs.statSync(dest).size;
+    if (total + size > budgetBytes) break;
+    total += size;
+    out.push(dest);
+  }
+  return out;
+}
+
+/** Ảnh trong thư mục tài nguyên của kit (dùng để đính vào Project qua giao diện). */
+export function listSamplePhotos(dir, max = 4) {
+  const out = [];
+  const exts = [".jpg", ".jpeg", ".png", ".webp", ".heic"];
+  const walk = (d) => {
+    let entries = [];
+    try {
+      entries = fs.readdirSync(d, { withFileTypes: true });
+    } catch {
+      return;
+    }
+    for (const e of entries.sort((a, b) => a.name.localeCompare(b.name))) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (e.isFile() && exts.includes(path.extname(e.name).toLowerCase())) out.push(p);
+    }
+  };
+  walk(dir);
+  return out.slice(0, max);
+}
+
+function readQueueFile(file) {
+  return JSON.parse(fs.readFileSync(file, "utf8"));
+}
+
+function logLine(root, shift, summary) {
+  const file = path.join(root, ".agents", "state", "shift-runs.log");
+  const line =
+    `${new Date().toISOString()} user-shift=${shift} ok=${summary.ok} skipped=${summary.skipped || "-"} ` +
+    `action=${summary.action || "-"} kit=${summary.kitId || "-"} mp4=${summary.mp4Path || "-"}\n`;
+  try {
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.appendFileSync(file, line, "utf8");
+  } catch {}
+}
+
+/** Chạy một lượt Chrome (headed hoặc headless) và trả kết quả bước UI. */
+async function attempt({ headless, args, evidence, topic, kitId, kitInfo, photos, outPath, resumeProjectId, progress, validate, notes }) {
+  const session = await launchChrome({ root: args.root, headless });
+  try {
+    const res = await runShift17h({
+      session,
+      evidence,
+      root: args.root,
+      studioUrl: args.url,
+      topic,
+      kitId,
+      kitTitle: kitInfo.kitTitle,
+      mode: args.mode,
+      photos,
+      timeoutMin: args.timeoutMin,
+      outPath,
+      resumeProjectId,
+      progress,
+      validate,
+      notes,
+    });
+    return { res, session };
+  } finally {
+    await session.close().catch(() => {});
+  }
+}
+
+export async function main(argv = process.argv.slice(2)) {
+  const args = parseArgs(argv);
+  const shift = args.shift;
+
+  let queue;
+  try {
+    queue = readQueueFile(args.queueFile);
+  } catch (err) {
+    const summary = { shift, ok: false, skipped: null, action: "error", error: `không đọc được queue ${args.queueFile}: ${err.message}` };
+    console.log(JSON.stringify(summary));
+    return { summary, exitCode: 1 };
+  }
+
+  const today = dateVN(new Date());
+  const evidence = makeEvidence({ root: args.root, shift });
+
+  // 1. Khoá liên tiến trình: hai lần chạy cùng ca (launchd + chạy tay) không được mở Chrome cùng lúc.
+  const lock = acquireLock({ shift, root: args.root });
+  if (!lock.ok) {
+    const summary = { shift, ok: true, skipped: "locked", action: null, lock: lock.lock, screenshots: [] };
+    logLine(args.root, shift, summary);
+    console.log(evidence.summary(summary));
+    return { summary, exitCode: 0 };
+  }
+
+  try {
+    return await runLocked(args, queue, evidence, today);
+  } finally {
+    releaseLock(lock.file);
+  }
+}
+
+async function runLocked(args, queue, evidence, today) {
+  const shift = args.shift;
+  const kitId = args.kit || queue.kitId;
+  const dayIndex = args.day != null ? args.day : Number(queue.dayIndex) || 1;
+  const contract = contractFor(kitId, { root: args.root });
+  const outPath = expectedOutPath(shift, dayIndex, kitId);
+  const kitInfo = {
+    kitId,
+    // --kit chỉ là cờ để chạy thử một kit khác; tên hiển thị vẫn lấy theo queue khi trùng kit của ngày.
+    kitTitle: (kitId === queue.kitId ? queue.kitTitle : null) || args.kitTitle || KITS[kitId]?.name || kitId,
+    subtitle: "",
+  };
+  const topic = buildTopic(shift, kitInfo, dayIndex);
+  const notes = [];
+
+  const base = { shift, kitId, dayIndex, mode: args.mode, topic, outPath, dryWrite: args.dryWrite };
+
+  // 2. Đã xong hôm nay chưa? (chỉ tính bản do chính vòng lặp này ghi + hồ sơ retry đã done)
+  const prog = readProgress(args.root, shift, today);
+  const mp4Abs = path.isAbsolute(outPath) ? outPath : path.join(args.root, outPath);
+  if (alreadyDone({ queue, shift, date: today })) {
+    const summary = { ...base, ok: true, skipped: "already-done", action: "skip", reason: "queue_candidate_exists" };
+    logLine(args.root, shift, summary);
+    console.log(evidence.summary(summary));
+    return { summary, exitCode: 0 };
+  }
+  if (prog?.status === "done" && prog.mp4Path && fs.existsSync(path.join(args.root, prog.mp4Path))) {
+    const summary = {
+      ...base,
+      ok: true,
+      skipped: "already-done",
+      action: "skip",
+      reason: "progress_file_done",
+      projectId: prog.projectId || null,
+      mp4Path: prog.mp4Path,
+    };
+    logLine(args.root, shift, summary);
+    console.log(evidence.summary(summary));
+    return { summary, exitCode: 0 };
+  }
+  // 3. Retry RESUME: hồ sơ của lần chạy hỏng trong ngày -> mở lại đúng Project, không tạo project mới.
+  const resumeProjectId = prog && prog.status !== "done" ? prog.projectId || null : null;
+  if (resumeProjectId) notes.push(`resume Project ${resumeProjectId} từ hồ sơ ${today}`);
+
+  // Cổng hợp đồng kit: kit 16:9 / thiếu tài nguyên thì KHÔNG mở Chrome, không kéo giãn.
+  if (!contract.ok) {
+    const summary = {
+      ...base,
+      ok: false,
+      skipped: "kit_contract_blocked",
+      action: "blocked",
+      reason: contract.reason,
+      contract,
+      error: `kit ${kitId} không đạt hợp đồng: ${contract.reason}`,
+    };
+    try {
+      recordFailure({
+        queueFile: args.queueFile,
+        shift,
+        kitId,
+        reason: "kit_contract_blocked",
+        detail: contract.reason,
+        root: args.root,
+        dryRun: args.dryWrite,
+      });
+    } catch (err) {
+      notes.push(`không ghi được failedRenderKits: ${err.message}`);
+    }
+    writeProgress(args.root, shift, today, { projectId: resumeProjectId, status: "blocked", reason: contract.reason });
+    logLine(args.root, shift, summary);
+    console.log(evidence.summary(summary));
+    return { summary, exitCode: 0 };
+  }
+
+  // Cổng chất lượng dùng chung cho cả bản có sẵn lẫn bản vừa dựng.
+  const validate = (file) => {
+    try {
+      const probe = probeFile(file);
+      const check = checkOutput({ probe, contract });
+      return { ok: check.ok, probe, errors: check.errors };
+    } catch (err) {
+      return { ok: false, probe: null, errors: [redact(err.message)] };
+    }
+  };
+
+  // Lượt 0 resume đúng Project của hồ sơ retry (nếu có) để không đẻ project thứ hai trong ngày.
+  // Ảnh thật của kit: kit khai requiredAssets ["photos"] thì phải đính ảnh, không thì cảnh ảnh trống.
+  const rawPhotos = contract.requiredAssets.includes("photos") ? listSamplePhotos(contract.samplesDir) : [];
+  const photos = rawPhotos.length ? preparePhotos(rawPhotos, args.root) : [];
+  if (photos.length) {
+    notes.push(
+      `đính ${photos.length} ảnh (thu nhỏ ${Math.round(photos.reduce((a, p) => a + fs.statSync(p).size, 0) / 1024 / 1024)}MB) từ ${path.relative(args.root, contract.samplesDir)}`,
+    );
+  }
+
+  const progress = {};
+  if (resumeProjectId) progress.projectId = resumeProjectId;
+  let headless = false;
+  let result = null;
+  let failure = null;
+
+  for (let round = 0; round < 2; round++) {
+    try {
+      const out = await attempt({
+        headless,
+        args,
+        evidence,
+        topic,
+        kitId,
+        kitInfo,
+        photos,
+        outPath,
+        resumeProjectId: progress.projectId || resumeProjectId || null,
+        progress,
+        validate,
+        notes,
+      });
+      result = out.res;
+      break;
+    } catch (err) {
+      failure = err;
+      // Chỉ 2 dấu hiệu của "cửa sổ Chrome không vẽ được" mới đáng chạy lại headless:
+      // ảnh toàn đen, hoặc job không tiến triển. Lỗi selector/nghiệp vụ thì chạy lại cũng vô ích.
+      const fallbackable = err instanceof BrowserFlowError && [BLANK_SHOT, NO_PROGRESS].includes(err.code);
+      if (headless || !fallbackable) break;
+      // Lớp 2: cửa sổ Chrome không vẽ được -> chạy lại bằng headless, giữ nguyên Project đã tạo.
+      evidence.markHeadlessFallback();
+      notes.push(`lớp 1 hỏng (${err.code}) -> chạy lại bằng headless: ${err.message.slice(0, 160)}`);
+      headless = true;
+    }
+  }
+
+  if (!result) {
+    const summary = {
+      ...base,
+      ok: false,
+      skipped: null,
+      action: "error",
+      projectId: progress.projectId || null,
+      headlessFallback: evidence.headlessFallback,
+      error: redact(failure?.message || String(failure)),
+      errorCode: failure?.code || "ERROR",
+      notes,
+      screenshots: evidence.screenshots,
+    };
+    // Ghi hồ sơ retry cả khi hỏng: lần chạy sau phải RESUME đúng Project, không tạo project thứ hai.
+    try {
+      if (progress.projectId) {
+        writeProgress(args.root, shift, today, {
+          projectId: progress.projectId,
+          status: "failed",
+          action: "error",
+          reason: String(failure?.message || failure).slice(0, 500),
+        });
+      }
+    } catch {}
+    logLine(args.root, shift, summary);
+    console.log(evidence.summary(summary));
+    return { summary, exitCode: 1 };
+  }
+
+  // Cổng chất lượng trên file thật.
+  const finalFile = path.isAbsolute(result.mp4AbsPath) ? result.mp4AbsPath : path.join(args.root, result.mp4AbsPath);
+  let probe = result.probe || null;
+  let check = probe ? checkOutput({ probe, contract }) : { ok: false, errors: ["chưa đo được ffprobe"] };
+  if (!probe) {
+    try {
+      probe = probeFile(finalFile);
+      check = checkOutput({ probe, contract });
+    } catch (err) {
+      check = { ok: false, errors: [redact(err.message)] };
+    }
+  }
+
+  const summary = {
+    ...base,
+    ok: check.ok,
+    skipped: null,
+    action: check.ok ? result.action || "rendered" : "bad_output",
+    projectId: result.projectId || progress.projectId || null,
+    projectTitle: result.projectTitle || null,
+    mp4Path: result.mp4Path,
+    aspect: probe?.aspect || null,
+    durationSec: probe?.durationSec ?? null,
+    width: probe?.width ?? null,
+    height: probe?.height ?? null,
+    hasAudio: probe?.hasAudio ?? null,
+    needAudio: contract.needAudio,
+    downloadHref: result.downloadHref || null,
+    mp4Bytes: result.mp4Bytes ?? null,
+    headlessFallback: evidence.headlessFallback,
+    brain: Object.keys(brainEnv()).length ? "fosta" : "default",
+    notes,
+    errors: check.errors,
+    screenshots: evidence.screenshots,
+  };
+  // Ghi sổ: hồ sơ retry trong ngày + queue (queue chỉ ghi khi thật sự dựng, và không ở --dry-write).
+  const projectId = result.projectId || progress.projectId || null;
+  try {
+    writeProgress(args.root, shift, today, {
+      projectId,
+      status: check.ok ? "done" : "failed",
+      mp4Path: result.mp4Path,
+      action: summary.action,
+      reason: check.ok ? null : check.errors.join("; "),
+    });
+  } catch (err) {
+    notes.push(`không ghi được hồ sơ retry: ${err.message}`);
+  }
+
+  if (!args.dryWrite) {
+    try {
+      if (check.ok) {
+        const entry = {
+          version: shift === "17h" ? "v2_17h_Pro" : "v1_6h_Basic",
+          mode: shift === "17h" ? "marketer_marketing_conversion" : "casual_instant_social",
+          videoPath: result.mp4Path,
+          filePath: result.mp4Path,
+          aspect: probe?.aspect || contract.aspect,
+          durationSec: probe?.durationSec ?? null,
+          projectId,
+          topic,
+          status: "READY_FOR_COMPARISON",
+          source: "user-loop/chrome",
+        };
+        const wrote = writeCandidate({ queueFile: args.queueFile, shift, entry, root: args.root });
+        const pick = pickWinner({ queueFile: args.queueFile, root: args.root, kitTitle: kitInfo.kitTitle });
+        summary.queue = {
+          wroteCandidate: wrote.status,
+          backup: wrote.backup,
+          winner: pick.winner || null,
+          scores: pick.scores || null,
+          selectedWinner: pick.ok
+            ? { title: JSON.parse(fs.readFileSync(args.queueFile, "utf8")).selectedWinner?.title || null, status: "READY_FOR_20H_UPLOAD" }
+            : null,
+          pickBackup: pick.backup || null,
+        };
+      } else {
+        recordFailure({
+          queueFile: args.queueFile,
+          shift,
+          kitId,
+          reason: summary.action === "bad_output" ? "bad_output" : "studio_error",
+          detail: check.errors.join("; ") || failure?.message,
+          root: args.root,
+        });
+      }
+    } catch (err) {
+      notes.push(`không ghi được queue: ${redact(err.message)}`);
+    }
+  }
+
+  logLine(args.root, shift, summary);
+  console.log(evidence.summary(summary));
+  return { summary, exitCode: check.ok ? 0 : 1 };
+}
+
+const invokedDirectly = (() => {
+  try {
+    return process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+  } catch {
+    return false;
+  }
+})();
+
+if (invokedDirectly) {
+  try {
+    const { exitCode } = await main();
+    process.exitCode = exitCode;
+  } catch (err) {
+    if (/Cú pháp/.test(String(err?.message || ""))) {
+      console.error(String(err.message));
+      process.exitCode = 2;
+    } else {
+      console.log(JSON.stringify({ ok: false, action: "error", error: redact(String(err?.message || err)) }));
+      process.exitCode = 1;
+    }
+  }
+}

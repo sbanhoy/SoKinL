@@ -1,0 +1,190 @@
+// Test hermetic cho bộ điều phối ca (không mở Chrome, không gọi Studio).
+// Chạy: node --test tools/youtube/user-loop/run-user-shift.test.mjs
+import test from "node:test";
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import path from "node:path";
+import fs from "node:fs";
+import os from "node:os";
+import {
+  parseArgs,
+  chooseMode,
+  expectedOutPath,
+  parseProbe,
+  checkOutput,
+  buildTopic,
+  listSamplePhotos,
+} from "./run-user-shift.mjs";
+
+const SCRIPT = path.resolve("tools/youtube/user-loop/run-user-shift.mjs");
+
+test("1. parseArgs: ca 17h + --dry-write, mọi mặc định đúng", () => {
+  const a = parseArgs(["--shift", "17h", "--dry-write"]);
+  assert.equal(a.shift, "17h");
+  assert.equal(a.dryWrite, true);
+  assert.equal(a.url, "http://127.0.0.1:4317");
+  assert.equal(a.timeoutMin, 20);
+  assert.equal(a.kit, null);
+  assert.equal(a.day, null);
+  assert.match(a.queueFile, /\.agents\/state\/daily-publish-queue\.json$/);
+});
+
+test("2. parseArgs: --url/--queue-file/--kit/--day/--timeout-min ghi đè được", () => {
+  const a = parseArgs([
+    "--shift", "06h",
+    "--url", "http://127.0.0.1:9999",
+    "--queue-file", "/tmp/q.json",
+    "--kit", "farm",
+    "--day", "2",
+    "--timeout-min", "3",
+  ]);
+  assert.equal(a.shift, "06h");
+  assert.equal(a.dryWrite, false);
+  assert.equal(a.url, "http://127.0.0.1:9999");
+  assert.equal(a.queueFile, "/tmp/q.json");
+  assert.equal(a.kit, "farm");
+  assert.equal(a.day, 2);
+  assert.equal(a.timeoutMin, 3);
+});
+
+test("3. parseArgs: thiếu/sai --shift thì ném lỗi cú pháp", () => {
+  assert.throws(() => parseArgs(["--dry-write"]), /Cú pháp/);
+  assert.throws(() => parseArgs(["--shift", "20h"]), /Cú pháp/);
+  assert.throws(() => parseArgs([]), /Cú pháp/);
+});
+
+test("4. chooseMode: 17h là marketer, 06h là casual", () => {
+  assert.equal(chooseMode("17h"), "marketer");
+  assert.equal(chooseMode("06h"), "casual");
+  assert.throws(() => chooseMode("20h"), /ca/i);
+});
+
+test("5. expectedOutPath: đúng khuôn tên file đích của từng ca", () => {
+  assert.equal(expectedOutPath("17h", 2, "tech"), "tmp/Ngay02_tech_v2_17h_Pro.mp4");
+  assert.equal(expectedOutPath("17h", 2, "farm"), "tmp/Ngay02_farm_v2_17h_Pro.mp4");
+  assert.equal(expectedOutPath("06h", 2, "farm"), "tmp/Ngay02_farm_v1_6h_Basic.mp4");
+  assert.equal(expectedOutPath("06h", 12, "tech"), "tmp/Ngay12_tech_v1_6h_Basic.mp4");
+});
+
+test("6. parseProbe: bản 1080x1920 có tiếng -> aspect 9:16, duration, hasAudio", () => {
+  const probe = parseProbe({
+    streams: [
+      { codec_type: "video", codec_name: "h264", width: 1080, height: 1920 },
+      { codec_type: "audio", codec_name: "aac" },
+    ],
+    format: { duration: "35.24" },
+  });
+  assert.equal(probe.width, 1080);
+  assert.equal(probe.height, 1920);
+  assert.equal(probe.aspect, "9:16");
+  assert.equal(probe.durationSec, 35.24);
+  assert.equal(probe.hasAudio, true);
+  assert.equal(probe.videoCodec, "h264");
+  assert.equal(probe.audioCodec, "aac");
+});
+
+test("7. parseProbe: bản ngang 1920x1080 -> aspect 16:9 (để cổng bắt được)", () => {
+  const probe = parseProbe({
+    streams: [{ codec_type: "video", width: 1920, height: 1080 }],
+    format: { duration: "20" },
+  });
+  assert.equal(probe.aspect, "16:9");
+  assert.equal(probe.hasAudio, false);
+});
+
+test("8. checkOutput: dọc + có tiếng + 8–90s thì ok", () => {
+  const probe = parseProbe({
+    streams: [
+      { codec_type: "video", codec_name: "h264", width: 1080, height: 1920 },
+      { codec_type: "audio", codec_name: "aac" },
+    ],
+    format: { duration: "35" },
+  });
+  const r = checkOutput({ probe, contract: { aspect: "9:16", needAudio: true } });
+  assert.equal(r.ok, true, JSON.stringify(r));
+  assert.deepEqual(r.errors, []);
+});
+
+test("9. checkOutput: sai aspect bị chặn (không bao giờ nhận bản 16:9 cho vòng dọc)", () => {
+  const probe = parseProbe({
+    streams: [{ codec_type: "video", width: 1920, height: 1080 }, { codec_type: "audio" }],
+    format: { duration: "35" },
+  });
+  const r = checkOutput({ probe, contract: { aspect: "9:16", needAudio: true } });
+  assert.equal(r.ok, false);
+  assert.match(r.errors.join(","), /aspect/);
+});
+
+test("10. checkOutput: kit cần tiếng mà MP4 không có audio -> lỗi", () => {
+  const probe = parseProbe({
+    streams: [{ codec_type: "video", width: 1080, height: 1920 }],
+    format: { duration: "35" },
+  });
+  const r = checkOutput({ probe, contract: { aspect: "9:16", needAudio: true } });
+  assert.equal(r.ok, false);
+  assert.match(r.errors.join(","), /audio/);
+});
+
+test("11. checkOutput: kit không cần tiếng (explainer) thì thiếu audio vẫn ok", () => {
+  const probe = parseProbe({
+    streams: [{ codec_type: "video", width: 1080, height: 1920 }],
+    format: { duration: "35" },
+  });
+  const r = checkOutput({ probe, contract: { aspect: "9:16", needAudio: false } });
+  assert.equal(r.ok, true, JSON.stringify(r));
+});
+
+test("12. checkOutput: quá ngắn (<8s) hoặc quá dài (>90s) đều bị chặn", () => {
+  const short = checkOutput({
+    probe: parseProbe({ streams: [{ codec_type: "video", width: 1080, height: 1920 }, { codec_type: "audio" }], format: { duration: "4.2" } }),
+    contract: { aspect: "9:16", needAudio: true },
+  });
+  assert.equal(short.ok, false);
+  assert.match(short.errors.join(","), /duration/);
+
+  const long = checkOutput({
+    probe: parseProbe({ streams: [{ codec_type: "video", width: 1080, height: 1920 }, { codec_type: "audio" }], format: { duration: "120" } }),
+    contract: { aspect: "9:16", needAudio: true },
+  });
+  assert.equal(long.ok, false);
+  assert.match(long.errors.join(","), /duration/);
+});
+
+test("13. buildTopic: 17h khác 06h, cả hai đều có tên kit và không rỗng", () => {
+  const kit = { kitId: "farm", kitTitle: "Bán nông sản" };
+  const t6 = buildTopic("06h", kit, 2);
+  const t17 = buildTopic("17h", kit, 2);
+  assert.ok(t6.length > 10 && t17.length > 10);
+  assert.notEqual(t6, t17, "hai ca phải ra hai chủ đề khác nhau");
+  assert.match(t17, /Bán nông sản/);
+  assert.match(t6, /Bán nông sản/);
+});
+
+test("14. CLI: thiếu --shift thì exit 2 và in cú pháp", () => {
+  const res = spawnSync(process.execPath, [SCRIPT], { encoding: "utf8", timeout: 20000 });
+  assert.equal(res.status, 2);
+  assert.match(res.stderr, /Cú pháp/);
+});
+
+test("15. CLI: ca không hỗ trợ -> exit 2, không mở Chrome", () => {
+  const res = spawnSync(process.execPath, [SCRIPT, "--shift", "20h"], { encoding: "utf8", timeout: 20000 });
+  assert.equal(res.status, 2);
+  assert.match(res.stderr, /Cú pháp/);
+});
+
+test("16. listSamplePhotos: chỉ lấy ảnh, sắp theo tên, tôn trọng giới hạn", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "userloop-photos-"));
+  try {
+    for (const f of ["b.png", "a.jpg", "c.mp4", "d.txt", "sub/e.webp"]) {
+      const p = path.join(dir, f);
+      fs.mkdirSync(path.dirname(p), { recursive: true });
+      fs.writeFileSync(p, "x");
+    }
+    const got = listSamplePhotos(dir, 2).map((p) => path.basename(p));
+    assert.deepEqual(got, ["a.jpg", "b.png"]);
+    assert.equal(listSamplePhotos(dir).length, 3, "bỏ clip .mp4 và file .txt");
+    assert.deepEqual(listSamplePhotos("/tmp/khong-co-thu-muc-nay"), []);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

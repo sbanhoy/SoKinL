@@ -1,0 +1,135 @@
+#!/usr/bin/env bash
+# e2e test cho gen-anh.sh, chạy với stub server cục bộ (không gọi mạng thật).
+set -uo pipefail
+ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
+cd "$ROOT"
+SCRIPT="tools/anh-fosta/gen-anh.sh"
+STUB="tools/anh-fosta/test/stub-server.py"
+WORK="$(mktemp -d /tmp/anh-e2e.XXXXXX)"
+fail=0
+CASE_PID=""
+CASE_DIR=""
+CASE_PORT=""
+RC=0
+
+same() { # $1 tên, $2 nhận, $3 mong
+  [ "$2" = "$3" ] && return 0
+  echo "FAIL $1: mong '$3' nhận '$2'"; fail=1
+}
+
+free_port() {
+  python3 -c 'import socket;s=socket.socket();s.bind(("127.0.0.1",0));print(s.getsockname()[1]);s.close()'
+}
+
+setup() { # $1 mode, $2 out dir con
+  local mode="$1" sub="$2"
+  CASE_DIR="$WORK/$sub"
+  mkdir -p "$CASE_DIR"
+  CASE_PORT="$(free_port)"
+  python3 "$STUB" "$CASE_PORT" "$mode" >/dev/null 2>&1 &
+  CASE_PID=$!
+  local i=0
+  while [ $i -lt 60 ]; do
+    curl -s -m 1 -o /dev/null "http://127.0.0.1:$CASE_PORT/" >/dev/null 2>&1 && return 0
+    sleep 0.1; i=$((i + 1))
+  done
+  echo "FAIL stub không lên ở cổng $CASE_PORT"; fail=1; return 1
+}
+
+teardown() {
+  [ -n "$CASE_PID" ] && kill "$CASE_PID" 2>/dev/null
+  wait "$CASE_PID" 2>/dev/null
+  CASE_PID=""
+}
+
+run_anh() { # $@ = tham số thêm cho gen-anh.sh, prompt luôn -p
+  local key="${KEY_OVERRIDE:-test-key}"
+  FOSTA_BASE="http://127.0.0.1:$CASE_PORT/v1" FOSTA_KEY="$key" \
+    bash "$SCRIPT" "$@" -d "$CASE_DIR" >"$CASE_DIR/stdout.txt" 2>"$CASE_DIR/stderr.txt"
+  RC=$?
+}
+
+png_count() { find "$CASE_DIR" -name '*.png' -type f | wc -l | tr -d ' '; }
+status_of() { find "$CASE_DIR" -name '.status' -type f | head -1; }
+meta_of() { find "$CASE_DIR" -name 'meta.json' -type f | head -1; }
+png_magic() { find "$CASE_DIR" -name '*.png' -type f | head -1; }
+
+echo "== 1. ok =="
+setup ok ok1
+run_anh -p "meo cam" -q low
+same "rc" "$RC" "0"
+same "co 1 png" "$(png_count)" "1"
+same "magic PNG" "$(head -c 4 "$(png_magic)" | od -An -tx1 | tr -d ' \n')" "89504e47"
+same ".status OK" "$(head -c 2 "$(status_of)" 2>/dev/null)" "OK"
+same "meta du 8 khoa" \
+  "$(python3 -c 'import json,sys;print(len(set(json.load(open(sys.argv[1]))) & {"prompt","model","size","quality","attempts","seconds","png","created_at"}))' "$(meta_of)")" "8"
+grep -q "test-key" "$CASE_DIR/stdout.txt" "$CASE_DIR/stderr.txt" "$(find "$CASE_DIR" -name log.txt | head -1)" 2>/dev/null
+same "khong lo key" "$?" "1"
+teardown
+
+echo "== 2. chay 2 lan cung prompt: khong ghi de =="
+setup ok ok2
+run_anh -p "meo cam" -q low
+sleep 1.1
+run_anh -p "meo cam" -q low
+same "rc lan 2" "$RC" "0"
+same "co 2 png" "$(png_count)" "2"
+same "2 thu muc" "$(find "$CASE_DIR" -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ')" "2"
+teardown
+
+echo "== 3. prompt co dau nhay, xuong dong, tieng Viet =="
+setup ok ok3
+run_anh -p "con meo \"traitim\" o Ha Noi
+dong 2 co 'nhay don' va dau: à á ả ã ạ" -q low
+same "rc json hop le" "$RC" "0"
+teardown
+
+echo "== 4. co anh mau (-r) -> /images/edits multipart =="
+setup ok ok4
+printf 'fake-png' > "$WORK/ref.png"
+run_anh -p "sua anh nay" -q low -r "$WORK/ref.png"
+same "rc multipart" "$RC" "0"
+teardown
+
+echo "== 5. 429 hai lan roi ok =="
+setup 429x2-ok ok5
+run_anh -p "meo" -q low -n 4
+same "rc sau retry" "$RC" "0"
+same "attempts = 3" \
+  "$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["attempts"])' "$(meta_of)")" "3"
+grep -q "wait=1s" "$(find "$CASE_DIR" -name log.txt | head -1)"; same "doc reset after 1s" "$?" "0"
+teardown
+
+echo "== 6. 429 mai mai -> exit 3 =="
+setup always-429 ok6
+run_anh -p "meo" -q low -n 2
+same "rc 3" "$RC" "3"
+same "khong png" "$(png_count)" "0"
+same ".status FAIL 3" "$(head -c 6 "$(status_of)" 2>/dev/null)" "FAIL 3"
+teardown
+
+echo "== 7. 200 nhung b64 rong -> exit 4 =="
+setup empty-b64 ok7
+run_anh -p "meo" -q low -n 2
+same "rc 4" "$RC" "4"
+same "khong png" "$(png_count)" "0"
+teardown
+
+echo "== 8. 200 nhung base64 rac -> exit 4 =="
+setup garbage-b64 ok8
+run_anh -p "meo" -q low -n 2
+same "rc 4" "$RC" "4"
+same "khong png" "$(png_count)" "0"
+teardown
+
+echo "== 9. key sai -> exit 2 =="
+setup ok ok9
+KEY_OVERRIDE="sai-key" run_anh -p "meo" -q low -n 2
+same "rc 2" "$RC" "2"
+same "khong png" "$(png_count)" "0"
+grep -q "sai-key" "$CASE_DIR/stdout.txt" "$CASE_DIR/stderr.txt" 2>/dev/null
+same "khong lo key sai" "$?" "1"
+teardown
+
+rm -rf "$WORK"
+if [ "$fail" = 0 ]; then echo "PASS e2e"; else echo "FAILED e2e"; exit 1; fi

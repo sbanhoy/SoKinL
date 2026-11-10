@@ -14,6 +14,12 @@ QUALITY="medium"
 ATTEMPTS=6
 DRY_RUN=0
 REFS=()
+KEY=""
+SIZE=""
+LOG_FILE=""
+WORK_DIR=""
+TIMEOUT="${FOSTA_TIMEOUT:-1200}"
+TASK_START="$SECONDS"
 
 py3() { command -v python3 >/dev/null 2>&1 && python3 "$@" || /usr/bin/python3 "$@"; }
 
@@ -76,6 +82,70 @@ load_key() {
   printf '%s' "$k"
 }
 
+# ---- gọi API ----
+
+# gọi endpoint ảnh, body vào $1; đặt HTTP_CODE. Không in key ra log.
+call_api() {
+  local resp="$1"
+  if [ "${#REFS[@]}" -eq 0 ]; then
+    local body="$WORK_DIR/.body.json"
+    py3 -c 'import json,sys
+print(json.dumps({"model":sys.argv[1],"prompt":sys.argv[2],"size":sys.argv[3],"quality":sys.argv[4],"n":1}))' \
+      "$MODEL" "$PROMPT" "$SIZE" "$QUALITY" >"$body" || { HTTP_CODE="000"; return 0; }
+    HTTP_CODE="$(curl -sS -m 300 -o "$resp" -w '%{http_code}' -X POST "$FOSTA_BASE/images/generations" \
+      -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" \
+      --data-binary "@$body" 2>>"$LOG_FILE")" || HTTP_CODE="000"
+  else
+    local f r
+    f=(-sS -m 300 -o "$resp" -w '%{http_code}' -X POST "$FOSTA_BASE/images/edits"
+       -H "Authorization: Bearer $KEY"
+       -F "model=$MODEL" -F "prompt=$PROMPT" -F "size=$SIZE" -F "quality=$QUALITY")
+    for r in "${REFS[@]}"; do f+=(-F "image[]=@$r"); done
+    HTTP_CODE="$(curl "${f[@]}" 2>>"$LOG_FILE")" || HTTP_CODE="000"
+  fi
+}
+
+# json -> png; 0 nếu ra PNG hợp lệ, 4 nếu không
+save_png() {
+  local json="$1" out="$2" tmp="$WORK_DIR/.b64"
+  py3 -c 'import base64, json, sys
+try:
+    d = json.load(open(sys.argv[1]))
+except Exception:
+    sys.exit(1)
+data = (d.get("data") or [{}])
+b = (data[0] or {}).get("b64_json") or ""
+if not b:
+    sys.exit(1)
+try:
+    open(sys.argv[2], "wb").write(base64.b64decode(b))
+except Exception:
+    sys.exit(1)' "$json" "$tmp" 2>/dev/null || return 4
+  [ -s "$tmp" ] || return 4
+  head -c 4 "$tmp" | od -An -tx1 | tr -d ' \n' | grep -q '^89504e47' || { rm -f "$tmp"; return 4; }
+  mv "$tmp" "$out"
+}
+
+write_status() { # 1 dòng trạng thái cạnh ảnh
+  printf '%s\n' "$1" >"$WORK_DIR/.status"
+}
+
+write_meta() { # $1 dir, $2 attempts, $3 png
+  py3 -c 'import json, sys, datetime
+json.dump({
+    "prompt": sys.argv[2],
+    "model": sys.argv[3],
+    "size": sys.argv[4],
+    "quality": sys.argv[5],
+    "attempts": int(sys.argv[6]),
+    "seconds": int(sys.argv[7]),
+    "png": sys.argv[8],
+    "created_at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
+}, open(sys.argv[1], "w"), ensure_ascii=False, indent=2)' \
+    "$1/meta.json" "$PROMPT" "$MODEL" "$SIZE" "$QUALITY" "$2" "$((SECONDS - TASK_START))" "$3" 2>/dev/null \
+    || true
+}
+
 usage() {
   cat >&2 <<'EOF'
 Dùng: gen-anh.sh -p "<mô tả>" [-d <thư mục ra>] [-s square|portrait|landscape|WxH]
@@ -115,9 +185,68 @@ main() {
 
   local key
   key="$(load_key)" || { echo "thiếu key (FOSTA_KEY hoặc .agents/state/fosta.env)" >&2; return 2; }
-  : "$key"
-  echo "chưa nối mạng ở bước này (Task 2)" >&2
-  return 4
+  KEY="$key"
+  SIZE="$size"
+
+  local slug dir png attempt=0 start="$SECONDS" wait_s body
+  slug="$(slugify "$PROMPT")"
+  mkdir -p "$OUT_DIR" 2>/dev/null
+  dir="$(unique_dir "$OUT_DIR" "$(date +%Y%m%d-%H%M%S)-$slug")"
+  mkdir -p "$dir" || { echo "không tạo được thư mục $dir" >&2; return 1; }
+  LOG_FILE="$dir/log.txt"
+  WORK_DIR="$dir"
+  : > "$LOG_FILE"
+  png="$dir/$slug.png"
+
+  local last_err=""
+  while [ "$attempt" -lt "$ATTEMPTS" ]; do
+    attempt=$((attempt + 1))
+    call_api "$dir/.response.json"
+    echo "attempt $attempt: http=$HTTP_CODE" >>"$LOG_FILE"
+
+    if [ "$HTTP_CODE" = "200" ]; then
+      if save_png "$dir/.response.json" "$png"; then
+        write_meta "$dir" "$attempt" "$png"
+        write_status "OK $png"
+        rm -f "$dir/.response.json" "$dir/.body.json" "$dir/.b64"
+        echo "OK $png"
+        return 0
+      fi
+      rm -f "$png"
+      last_err="server trả 200 nhưng không có b64_json hoặc dữ liệu không phải PNG"
+      echo "attempt $attempt: $last_err" >>"$LOG_FILE"
+      write_status "FAIL 4 $last_err"
+      echo "FAIL 4 $last_err" >&2
+      return 4
+    fi
+
+    case "$HTTP_CODE" in
+      401|403)
+        last_err="key sai hoặc bị khoá (HTTP $HTTP_CODE)"
+        echo "attempt $attempt: $last_err" >>"$LOG_FILE"
+        write_status "FAIL 2 $last_err"
+        echo "FAIL 2 $last_err" >&2
+        return 2
+        ;;
+    esac
+
+    last_err="$(head -c 300 "$dir/.response.json" 2>/dev/null | tr -d '\n')"
+    [ -n "$last_err" ] || last_err="curl lỗi, không đọc được body"
+    echo "attempt $attempt: server từ chối, body: $last_err" >>"$LOG_FILE"
+
+    [ "$attempt" -lt "$ATTEMPTS" ] || break
+    wait_s="$(parse_reset_seconds "$last_err")"
+    echo "wait=${wait_s}s" >>"$LOG_FILE"
+    if [ $((SECONDS - start + wait_s)) -gt "$TIMEOUT" ]; then
+      last_err="vượt trần thời gian ${TIMEOUT}s khi chờ server"
+      break
+    fi
+    sleep "$((wait_s + 1))"
+  done
+
+  write_status "FAIL 3 server từ chối sau $attempt lần: $last_err"
+  echo "FAIL 3 server từ chối sau $attempt lần: $last_err" >&2
+  return 3
 }
 
 if [ "${BASH_SOURCE[0]}" = "$0" ]; then

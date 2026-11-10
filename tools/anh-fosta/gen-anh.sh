@@ -6,6 +6,7 @@ set -uo pipefail
 
 MODEL="gpt-image-2"
 DEFAULT_BASE="https://codex.fosta.app/v1"
+FOSTA_BASE="${FOSTA_BASE:-$DEFAULT_BASE}"
 # shellcheck disable=SC2034  # được main dùng, test source không cần
 PROMPT=""
 OUT_DIR="anh"

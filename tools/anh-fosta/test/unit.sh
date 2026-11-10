@@ -10,6 +10,9 @@ check() { # $1 tên, $2 nhận được, $3 mong đợi
   echo "FAIL $1: mong '$3' nhận '$2'"; fail=1
 }
 
+check "base mac dinh"        "${FOSTA_BASE:-}" "https://codex.fosta.app/v1"
+check "model co dinh"        "$MODEL" "gpt-image-2"
+
 check "map_size square"     "$(map_size square)"     "1024x1024"
 check "map_size portrait"   "$(map_size portrait)"   "1024x1536"
 check "map_size landscape"  "$(map_size landscape)"  "1536x1024"

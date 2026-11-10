@@ -88,6 +88,7 @@ load_key() {
 # gọi endpoint ảnh, body vào $1; đặt HTTP_CODE. Không in key ra log.
 call_api() {
   local resp="$1"
+  rm -f "$resp"   # body cũ của lần trước không được dùng lại khi lần này không có body
   if [ "${#REFS[@]}" -eq 0 ]; then
     local body="$WORK_DIR/.body.json"
     py3 -c 'import json,sys

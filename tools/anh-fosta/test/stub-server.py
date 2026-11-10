@@ -46,6 +46,16 @@ def make_handler(mode: str):
                                "type": "authentication_error"}},
                 )
 
+            if mode == "429-then-drop" and state["n"] == 1:
+                return self._json(429, {"error": {"message": RESET_MSG}})
+            if mode == "429-then-drop" and state["n"] > 1:
+                # giả lập mạng đứt: đóng socket, không gửi byte nào
+                self.close_connection = True
+                try:
+                    self.connection.close()
+                except Exception:
+                    pass
+                return
             if mode == "always-429":
                 return self._json(429, {"error": {"message": RESET_MSG}})
             if mode == "429x2-ok" and state["n"] < 3:

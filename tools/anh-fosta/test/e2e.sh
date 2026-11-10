@@ -131,5 +131,13 @@ grep -q "sai-key" "$CASE_DIR/stdout.txt" "$CASE_DIR/stderr.txt" 2>/dev/null
 same "khong lo key sai" "$?" "1"
 teardown
 
+echo "== 10. 429 roi mat ket noi -> bao dung loi, khong hien body cu =="
+setup 429-then-drop ok10
+run_anh -p "meo" -q low -n 2
+same "rc 3" "$RC" "3"
+same "khong png" "$(png_count)" "0"
+grep -q "reset after 1s" "$(status_of)"; same "khong lap lai body cu trong .status" "$?" "1"
+teardown
+
 rm -rf "$WORK"
 if [ "$fail" = 0 ]; then echo "PASS e2e"; else echo "FAILED e2e"; exit 1; fi

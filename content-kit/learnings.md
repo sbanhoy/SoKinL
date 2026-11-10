@@ -173,3 +173,34 @@
    đường ghi file sau khi tạo tài nguyên phải có rollback.
 7. **Router tự decode tham số path rồi.** Decode thêm lần nữa ở handler làm tên file có `%` thật bị
    từ chối oan. Trước khi thêm `decodeURIComponent`, đọc chỗ dispatch.
+8. **`~/.npm/_cacache` root-owned làm mọi `npx hyperframes` trong kit chết EPERM.** Cách chữa rẻ nhất là
+   `.npmrc` trong project với `cache=/tmp/npmcache` — npx đọc .npmrc theo cwd, không phải sửa script nào,
+   và job của studio (chạy cùng cwd project) cũng được hưởng.
+9. **Cảnh thứ 2 trở đi vô hình nếu chỉ `gsap.set(section,{autoAlpha:0})` mà quên `tl.set(...,{autoAlpha:1},start)`.**
+   `fromTo` bên trong không tự bật opacity của chính section. Triệu chứng: snapshot ra khung trống, không báo lỗi.
+10. **`hyperframes check` bắt được lỗi mà mắt người bỏ qua:** chữ `color: transparent` (viền rỗng) bị coi là
+    không vẽ, dấu trang trí đè chữ bị coi là overlap. Đánh dấu chủ ý bằng `data-layout-allow-overlap` /
+    `data-layout-allow-occlusion` thay vì tắt check.
+
+## 2026-11-05 · Biên tập nội dung có số (tầng `editorial/` v1.0)
+
+1. **Câu chạy được không có nghĩa là số đúng.** Bài 3.698 từ đọc vẫn mượt nhưng lọt 4 lỗi: giá lệch 19%
+   (42–55 tr/m² × 59–69 m² = 2,48–3,79 tỷ, bài nói "từ 2 tỷ"), bản ngắn bỏ 3 mục còn **18,8 phút** nhưng
+   khai 12 phút, khoản vay nêu 18,8 triệu mà không nói niên kim hay gốc đều (gốc đều kỳ đầu 24,4 triệu),
+   5 câu tự nhận trải nghiệm. Số học phải giao cho script: `editorial/qa_check.py`.
+2. **Placeholder là chỉ số trung thực, không phải dấu hiệu yếu.** Bài Claude có 14 placeholder và 0 câu
+   bịa trải nghiệm; bài DSH có 0 placeholder và 5 câu tự nhận. Khi brief thiếu dữ kiện, đếm placeholder
+   trước khi đếm chữ.
+3. **Cắt là bước biên tập, không phải bước rút gọn.** Bản 23 phút không rút được thành 12 phút bằng cách
+   bỏ mục; phải viết lại từ luận điểm cho đúng nền tảng. Bản dọc 60–90 giây cũng phải viết riêng.
+
+## 2026-11-10 · /ds-tao-anh (gateway codex.fosta.app)
+
+1. **Gateway bán lại thì lỗi thật là thông tin chính.** `gpt-image-2` qua fosta trả 502
+   `server_is_overloaded` rồi 429 `usage limit has been reached`, có lần treo 300s không trả byte.
+   Script phải coi "200 mà không có PNG" là thất bại, và coi `reset after Ns` là lịch chờ thật.
+2. **Stub bắt 9/10 lỗi, môi trường thật bắt 2 lỗi stub không thấy:** `FOSTA_BASE` thiếu giá trị
+   mặc định (e2e luôn set env nên che mất) và body lỗi cũ bị dùng lại khi curl timeout. Luật rút ra:
+   test phải có nhánh chạy với env *không* set, và xoá file response trước mỗi lần gọi.
+3. **Không để LLM ngồi trong vòng chờ.** 6 lần × 300s mà đẩy qua LLM là cháy token; script bash chạy
+   nền, chat chỉ đọc một dòng `.status`.

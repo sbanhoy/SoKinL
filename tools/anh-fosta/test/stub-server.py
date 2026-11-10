@@ -46,6 +46,13 @@ def make_handler(mode: str):
                                "type": "authentication_error"}},
                 )
 
+            if mode == "429-with-key":
+                token = (self.headers.get("Authorization") or "").replace("Bearer ", "")
+                return self._json(429, {"error": {"message": "Incorrect API key provided: " + token}})
+            if mode == "hang" and state["n"] >= 1:
+                import time as _t
+                _t.sleep(30)
+                return self._json(200, {"data": [{"b64_json": PNG_B64}]})
             if mode == "429-then-drop" and state["n"] == 1:
                 return self._json(429, {"error": {"message": RESET_MSG}})
             if mode == "429-then-drop" and state["n"] > 1:

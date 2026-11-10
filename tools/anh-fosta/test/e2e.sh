@@ -139,5 +139,66 @@ same "khong png" "$(png_count)" "0"
 grep -q "reset after 1s" "$(status_of)"; same "khong lap lai body cu trong .status" "$?" "1"
 teardown
 
+echo "== 11. thieu gia tri option -> exit 1, khong treo =="
+setup ok ok11
+( FOSTA_BASE="http://127.0.0.1:$CASE_PORT/v1" FOSTA_KEY=test-key bash "$SCRIPT" -p >/dev/null 2>&1 & p=$!
+  n=0; while kill -0 "$p" 2>/dev/null && [ "$n" -lt 30 ]; do sleep 0.1; n=$((n+1)); done
+  if kill -0 "$p" 2>/dev/null; then kill -9 "$p"; echo HUNG; else wait "$p"; echo "RC=$?"; fi ) >"$WORK/c11.txt" 2>&1
+same "khong treo" "$(grep -c HUNG "$WORK/c11.txt")" "0"
+same "rc 1" "$(grep -o 'RC=[0-9]*' "$WORK/c11.txt" | head -1)" "RC=1"
+teardown
+
+echo "== 12. tran thoi gian co tac dung (FOSTA_TIMEOUT=5) =="
+setup hang ok12
+t0=$SECONDS
+FOSTA_TIMEOUT=5 run_anh -p "meo" -q low -n 4
+same "rc 4 khi vuot tran" "$RC" "4"
+same "dung trong 25s" "$([ $((SECONDS - t0)) -le 25 ] && echo nhanh || echo cham)" "nhanh"
+teardown
+
+echo "== 13. prompt bat dau bang @ + co anh mau =="
+setup ok ok13
+printf 'fake-png' > "$WORK/ref2.png"
+run_anh -p "@nokeyfile con meo" -q low -r "$WORK/ref2.png"
+same "rc 0" "$RC" "0"
+teardown
+
+echo "== 14. -r khong ton tai -> exit 1 =="
+setup ok ok14
+run_anh -p "meo" -q low -r "$WORK/khong-co-file-nay.png"
+same "rc 1" "$RC" "1"
+same "khong png" "$(png_count)" "0"
+teardown
+
+echo "== 15. mac dinh 6 lan thu =="
+setup always-429 ok15
+run_anh -p "meo" -q low
+same "rc 3" "$RC" "3"
+grep -q "sau 6 lần" "$(status_of)"; same "status ghi 6 lan" "$?" "0"
+teardown
+
+echo "== 16. key doc tu file env =="
+setup ok ok16
+printf 'FOSTA_KEY=test-key\n' > "$WORK/key.env"
+env -u FOSTA_KEY FOSTA_ENV_FILE="$WORK/key.env" FOSTA_BASE="http://127.0.0.1:$CASE_PORT/v1" \
+  bash "$SCRIPT" -p "meo" -q low -d "$CASE_DIR" >"$CASE_DIR/stdout.txt" 2>"$CASE_DIR/stderr.txt"
+RC=$?
+same "rc 0 doc key tu file" "$RC" "0"
+teardown
+
+echo "== 17. FOSTA_BASE unset thi dung base mac dinh =="
+same "dry-run in base" \
+  "$(env -u FOSTA_BASE bash "$SCRIPT" -p "meo" --dry-run | grep -o 'base=[^ ]*')" \
+  "base=https://codex.fosta.app/v1"
+
+echo "== 18. body loi chua key -> phai redact =="
+setup 429-with-key ok18
+run_anh -p "meo" -q low -n 2
+same "rc 3" "$RC" "3"
+grep -q "test-key" "$CASE_DIR/stderr.txt" "$CASE_DIR/stdout.txt" "$(status_of)" "$(find "$CASE_DIR" -name log.txt | head -1)" 2>/dev/null
+same "khong lo key trong log/status" "$?" "1"
+grep -q "REDACTED" "$(status_of)"; same "co danh dau REDACTED" "$?" "0"
+teardown
+
 rm -rf "$WORK"
 if [ "$fail" = 0 ]; then echo "PASS e2e"; else echo "FAILED e2e"; exit 1; fi

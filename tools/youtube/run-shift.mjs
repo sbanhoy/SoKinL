@@ -12,8 +12,12 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { measureMotionEnergy } from "../kit-gate/qc-motion-energy.mjs";
+import { uploadArgsFor } from "./upload-args.mjs";
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
+// RUN_SHIFT_ROOT cho phép chạy trên một workspace giả (test hermetic), mặc định là gốc repo.
+const ROOT = process.env.RUN_SHIFT_ROOT
+  ? path.resolve(process.env.RUN_SHIFT_ROOT)
+  : path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const QUEUE_FILE = path.join(ROOT, ".agents/state/daily-publish-queue.json");
 const LEDGER_FILE = path.join(ROOT, ".agents/state/sokinl-intelligence-ledger.json");
 const KIT_VIDEOS_FILE = path.join(ROOT, "sokinl-ai/data/kit-videos.json");
@@ -299,15 +303,8 @@ async function runShift20h({ dryRun = false } = {}) {
   } else if (w.status === "READY_FOR_20H_UPLOAD" && uploadedToday) {
     console.log(`[20h] Video ${w.kitId} đã đăng hôm nay (${w.uploadedAt}) -> bỏ qua, không đăng trùng.`);
   } else if (w.status === "READY_FOR_20H_UPLOAD") {
-    const args = [
-      "tools/youtube/upload.mjs",
-      "--only", w.kitId,
-      "--public",
-      "--playlist", w.playlistTitle || `SoKinL AI · ${w.kitId}`,
-      "--source", w.videoPath,
-      "--json",
-    ];
-    if (dryRun) args.push("--dry-run");
+    // Tiêu đề/mô tả thật lấy từ queue (do ca 06h/17h user-loop ghi); thiếu thì upload.mjs tự đặt.
+    const args = ["tools/youtube/upload.mjs", ...uploadArgsFor(w, { dryRun })];
     const up = run("node", args);
     console.log("[20h] Upload output:", (up.stdout || "").trim());
     if (dryRun) {
@@ -335,6 +332,41 @@ async function runShift20h({ dryRun = false } = {}) {
   return { action, youtubeId: w.youtubeId || null, kitId: w.kitId || queue.kitId, metrics: (met.stdout || "").trim().slice(0, 300) };
 }
 
+/** Xoay queue sang ngày kế tiếp. Dùng chung cho ngày thành công và ngày hỏng nguồn. */
+function rotateQueue(queue, ledger, { dryRun = false, skippedDay = null } = {}) {
+  const kitOrder = ledger.kitOrder || [];
+  const nextIdx = queue.nextDay.dayIndex || queue.dayIndex + 1;
+  const afterNextIdx = nextIdx + 1;
+  const afterNextKitId = kitOrder[(afterNextIdx - 1) % kitOrder.length] || "tech";
+  const newKitId = queue.nextDay.kitId;
+  if (!dryRun) {
+    queue.previousDayWinner = queue.selectedWinner;
+    if (skippedDay) {
+      queue.skippedDays = Array.isArray(queue.skippedDays) ? queue.skippedDays : [];
+      queue.skippedDays.push(skippedDay);
+    }
+    queue.currentDate = queue.nextDay.date;
+    queue.dayIndex = nextIdx;
+    queue.kitId = queue.nextDay.kitId;
+    queue.kitTitle = queue.nextDay.kitTitle;
+    queue.status = "AWAITING_06H_BASIC";
+    queue.candidates = { candidate_6h: null, candidate_17h: null };
+    queue.selectedWinner = null;
+    queue.nextDay = {
+      date: new Date(Date.now() + 86400000).toISOString().slice(0, 10),
+      dayIndex: afterNextIdx,
+      round: queue.round || 1,
+      kitId: afterNextKitId,
+      kitTitle: afterNextKitId,
+      madeForKids: false,
+      candidate_6h: null,
+      candidate_17h: null,
+    };
+    writeJson(QUEUE_FILE, queue);
+  }
+  return { dayIndex: nextIdx, kitId: newKitId };
+}
+
 async function runShift00h({ dryRun = false } = {}) {
   const queue = readJson(QUEUE_FILE);
   const ledger = readJson(LEDGER_FILE);
@@ -345,37 +377,41 @@ async function runShift00h({ dryRun = false } = {}) {
     console.log("[00h] 0 kit lỗi render trong ngày (ALL_GREEN).");
   }
   const today = vnDate();
+  const prevDayIndex = queue.dayIndex;
+  const prevKitId = queue.kitId;
   const canRotate = !queue.currentDate || String(queue.currentDate) < today;
-  if (queue.nextDay && queue.status === "UPLOADED_PUBLIC" && canRotate) {
-    const kitOrder = ledger.kitOrder || [];
-    const nextIdx = queue.nextDay.dayIndex || queue.dayIndex + 1;
-    const afterNextIdx = nextIdx + 1;
-    const afterNextKitId = kitOrder[(afterNextIdx - 1) % kitOrder.length] || "tech";
-    if (!dryRun) {
-      queue.previousDayWinner = queue.selectedWinner;
-      queue.currentDate = queue.nextDay.date;
-      queue.dayIndex = nextIdx;
-      queue.kitId = queue.nextDay.kitId;
-      queue.kitTitle = queue.nextDay.kitTitle;
-      queue.status = "AWAITING_06H_BASIC";
-      queue.candidates = { candidate_6h: null, candidate_17h: null };
-      queue.selectedWinner = null;
-      queue.nextDay = {
-        date: new Date(Date.now() + 86400000).toISOString().slice(0, 10),
-        dayIndex: afterNextIdx,
-        round: queue.round || 1,
-        kitId: afterNextKitId,
-        kitTitle: afterNextKitId,
-        madeForKids: false,
-        candidate_6h: null,
-        candidate_17h: null,
-      };
-      writeJson(QUEUE_FILE, queue);
+  const uploaded = queue.status === "UPLOADED_PUBLIC";
+  // Chỉ hiểu "hỏng nguồn" theo đúng dấu vết của đường ffmpeg (ca 06h của run-shift). Lỗi do
+  // Gemini/Studio ghi thì KHÔNG tự xoay qua ngày, để người xử lý thay vì âm thầm mất 1 ngày.
+  const failToday = failed.find(
+    (f) =>
+      f &&
+      f.kitId === prevKitId &&
+      f.shift === "06h" &&
+      f.reason === "missing_source_render" &&
+      vnDate(new Date(f.at)) === today,
+  );
+
+  if (queue.nextDay && canRotate && (uploaded || failToday)) {
+    const res = rotateQueue(queue, ledger, {
+      dryRun,
+      skippedDay: uploaded
+        ? null
+        : {
+            date: queue.currentDate,
+            kitId: prevKitId,
+            reason: (failToday && failToday.reason) || "missing_source_render",
+            at: new Date().toISOString(),
+          },
+    });
+    if (uploaded) {
+      console.log(`[00h] Đã xoay vòng hàng đợi sang Ngày ${res.dayIndex} (${res.kitId}).`);
+      return { action: "rotate", dayIndex: res.dayIndex, kitId: res.kitId };
     }
-    console.log(`[00h] Đã xoay vòng hàng đợi sang Ngày ${nextIdx} (${queue.kitId}).`);
-    return { action: "rotate", dayIndex: nextIdx, kitId: queue.kitId };
+    console.log(`[00h] Ngày ${prevDayIndex} (${prevKitId}) hỏng nguồn -> bỏ qua, xoay sang Ngày ${res.dayIndex} (${res.kitId}).`);
+    return { action: "rotate", dayIndex: res.dayIndex, kitId: res.kitId, skippedPrevious: prevKitId, reason: "missing_source_render" };
   }
-  if (queue.nextDay && queue.status === "UPLOADED_PUBLIC" && !canRotate) {
+  if (queue.nextDay && !canRotate && uploaded) {
     console.log(`[00h] Không xoay lần 2: queue.currentDate=${queue.currentDate} đã là hôm nay (${today}).`);
     return { action: "keep", reason: "already-rotated-today", currentDate: queue.currentDate };
   }

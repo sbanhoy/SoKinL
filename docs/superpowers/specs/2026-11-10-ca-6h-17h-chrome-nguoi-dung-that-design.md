@@ -200,3 +200,15 @@ Topic 6h/17h lưu trong `candidate_6h.topic` / `candidate_17h.topic` để chứ
      `--headless=new` — vẫn là Chrome thật bấm đúng giao diện, chỉ không có cửa sổ hiện lên. Mọi lần
      rơi vào lớp 2 phải ghi rõ trong ảnh bằng chứng + dòng JSON + Telegram.
    - Nếu cả 2 lớp đều hỏng: báo Telegram "máy có thể đang ở màn hình login", không im lặng.
+
+## 13. Sai lệch phát hiện khi thi công (11/11 00:20) — đã ghi nhận
+
+1. **Không dùng ô "Tạo video →" ở trang chủ.** `/api/quickstart` không nhận kit, máy chủ đoán kit
+   (farm bị đoán thành `comic`) và build chết `unknown scene type "hook"`. Đường đúng: bấm thẻ kit
+   `button.vcard[data-open=<kit>]` → nút "🚀 Tạo Video & Đóng Gói Project Riêng" → auto-build ra MP4;
+   resume bằng `#fjBtnRevise` ở trang Project. Vẫn là "người dùng thật", chỉ khác đường vào.
+2. **Chủ đề đang quá chung.** `buildTopic()` chỉ ghép tên kit + subtitle, nên kịch bản nói "rau vừa
+   hái" trong khi ảnh của kit là mít Thái. Cần bước **ground chủ đề bằng ảnh thật của kit** (vision:
+   lấy 2–3 frame từ `out/g3-samples/<kit>/master-9x16.mp4`, nhờ model mô tả sản phẩm + 3 chi tiết,
+   cache theo kit ở `.agents/state/user-loop-kit-subject.json`) trước khi viết chủ đề.
+   Đây là điều kiện để bật lịch: video phải khớp ảnh, không chỉ đúng khuôn.

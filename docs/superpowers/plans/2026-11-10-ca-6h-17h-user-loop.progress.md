@@ -69,3 +69,10 @@ node tools/youtube/user-loop/run-user-shift.mjs --shift 17h --dry-write \
   base64 vượt giới hạn 40MB của `/api/quickstart`, Studio trả "Ảnh/video quá lớn cho một lần".
 - `page.setInputFiles` không có trong puppeteer-core 25 (API của Playwright) → dùng
   `elementHandle.uploadFile(...)`.
+
+## Chặn bật lịch (11/11 00:30)
+
+Nghiệm thu máy đạt: `tmp/Ngay02_farm_v2_17h_Pro.mp4` 1080×1920 30fps 15.10s, audio aac 48k 2ch,
+md5 `69754f0d…` khác hẳn video mẫu (21s). Nhưng **chưa bật lịch** vì nội dung chưa khớp ảnh:
+kịch bản nói "rau vừa hái" trong khi ảnh kit là mít Thái. Cần bước ground chủ đề bằng vision
+(design §13.2) rồi chạy lại 17h, đạt mới `--arm`.

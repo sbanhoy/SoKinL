@@ -1,0 +1,205 @@
+// queue-writer.mjs — ghi kết quả ca vào `.agents/state/daily-publish-queue.json` đúng một cửa.
+//
+// Vì sao phải có cửa riêng: file queue là nguồn sự thật của cả dây chuyền 4 ca (06h · 17h · 20h ·
+// 00h). Không ai được sửa tay. Mọi lần ghi ở đây đều: (1) sao lưu `tmp/queue.bak-<HHMM>.json`
+// TRƯỚC khi ghi, (2) giữ nguyên các nhánh không liên quan, (3) ghi lại đúng shape đang có.
+//
+// `alreadyDone` cố ý chỉ tính bản do CHÍNH vòng lặp người dùng thật ghi (có `builtBy: "user-loop"`).
+// Bản của Gemini hay của ca ffmpeg (không có dấu này) không được coi là "hôm nay xong rồi" —
+// nếu không, đúng ngày cần dựng lại vì Gemini làm sai sẽ bị bỏ qua.
+
+import fs from "node:fs";
+import path from "node:path";
+import { dateVN } from "./evidence.mjs";
+
+export const BUILT_BY = "user-loop";
+
+const CANDIDATE_KEY = { "06h": "candidate_6h", "17h": "candidate_17h" };
+const STATUS_AFTER = {
+  "06h": "AWAITING_17H_PRO_AND_AB_SELECTION",
+  "17h": "AWAITING_AB_SELECTION",
+};
+
+function readJson(file) {
+  return JSON.parse(fs.readFileSync(file, "utf8"));
+}
+
+function writeJson(file, data) {
+  fs.writeFileSync(file, JSON.stringify(data, null, 2) + "\n", "utf8");
+}
+
+/**
+ * Gốc workspace của một file queue: `<X>/.agents/state/queue.json` -> `<X>`.
+ * Nhờ vậy bản sao lưu luôn nằm trong `tmp/` của ĐÚNG workspace chứa queue (kể cả queue fixture).
+ */
+export function workspaceRootFor(queueFile) {
+  const stateDir = path.dirname(path.resolve(queueFile));
+  const agentsDir = path.dirname(stateDir);
+  return path.basename(agentsDir) === ".agents" ? path.dirname(agentsDir) : stateDir;
+}
+
+/** Sao lưu queue trước khi ghi: `tmp/queue.bak-<HHMM>.json` (thêm -2, -3 nếu trùng phút). */
+export function backupQueue({ queueFile, root }) {
+  const dir = path.join(root || workspaceRootFor(queueFile), "tmp");
+  fs.mkdirSync(dir, { recursive: true });
+  const hhmm = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Ho_Chi_Minh",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  })
+    .format(new Date())
+    .replace(":", "");
+  let file = path.join(dir, `queue.bak-${hhmm}.json`);
+  let n = 2;
+  while (fs.existsSync(file)) file = path.join(dir, `queue.bak-${hhmm}-${n++}.json`);
+  fs.copyFileSync(queueFile, file);
+  return file;
+}
+
+/**
+ * Bản của user-loop cho ca này trong ngày đã có chưa?
+ * @param {{ queue: any, shift: "06h"|"17h", date: string }} args
+ */
+export function alreadyDone({ queue, shift, date }) {
+  const key = CANDIDATE_KEY[shift];
+  if (!key) throw new Error(`ca "${shift}" không phải ca của vòng lặp người dùng thật`);
+  const c = queue?.candidates?.[key];
+  if (!c || typeof c !== "object") return false;
+  if (c.builtBy !== BUILT_BY) return false;
+  const day = c.builtDate || (c.builtAt ? dateVN(new Date(c.builtAt)) : null);
+  return day === date;
+}
+
+/**
+ * Ghi một ứng viên vào queue.
+ * @param {{ queueFile:string, shift:"06h"|"17h", entry:object, root?:string, dryRun?:boolean }} args
+ */
+export function writeCandidate({ queueFile, shift, entry, root, dryRun = false }) {
+  const key = CANDIDATE_KEY[shift];
+  if (!key) throw new Error(`ca "${shift}" không phải ca của vòng lặp người dùng thật`);
+  const queue = readJson(queueFile);
+  const next = JSON.parse(JSON.stringify(queue));
+  next.candidates = next.candidates || {};
+  next.candidates[key] = {
+    ...entry,
+    builtBy: entry?.builtBy || BUILT_BY,
+    builtDate: entry?.builtDate || dateVN(new Date()),
+    builtAt: entry?.builtAt || new Date().toISOString(),
+  };
+  next.status = STATUS_AFTER[shift];
+  if (dryRun) return { ok: true, dryRun: true, backup: null, status: next.status };
+  const backup = backupQueue({ queueFile, root });
+  writeJson(queueFile, next);
+  return { ok: true, dryRun: false, backup, status: next.status };
+}
+
+/**
+ * Ghi một lần hỏng vào `failedRenderKits` để ca 00h biết mà xoay ngày (shape của run-shift.mjs).
+ * @param {{ queueFile:string, shift:"06h"|"17h", kitId?:string, reason:string, detail?:string, root?:string, dryRun?:boolean }} args
+ */
+export function recordFailure({ queueFile, shift, kitId, reason, detail = null, root, dryRun = false }) {
+  const queue = readJson(queueFile);
+  const next = JSON.parse(JSON.stringify(queue));
+  next.failedRenderKits = Array.isArray(next.failedRenderKits) ? next.failedRenderKits : [];
+  const entry = {
+    kitId: kitId || next.kitId || null,
+    shift: `user-${shift}`,
+    reason: reason || "studio_error",
+    at: new Date().toISOString(),
+  };
+  if (detail) entry.detail = String(detail).slice(0, 500);
+  next.failedRenderKits.push(entry);
+  if (dryRun) return { ok: true, dryRun: true, entry, backup: null };
+  const backup = backupQueue({ queueFile, root });
+  writeJson(queueFile, next);
+  return { ok: true, dryRun: false, entry, backup };
+}
+
+/** Tiêu đề đăng kênh: "<tên kit> — <ý chính 6–10 từ> | SoKinL Studio" (không còn chữ "video mẫu"). */
+export function titleFor(candidate, kitTitle) {
+  const raw = String(candidate?.topic || candidate?.title || "").replace(/\s+/g, " ").trim();
+  const core = raw
+    .split(/[.;:!?]/)[0]
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 10)
+    .join(" ");
+  const base = core || (candidate?.version ? `Bản ${candidate.version}` : "Bản mới");
+  return `${kitTitle || "SoKinL"} — ${base} | SoKinL Studio`;
+}
+
+/** Mô tả đăng kênh: nói đúng cái đang có, không thêm số liệu không kiểm được. */
+export function descriptionFor(candidate, kitTitle) {
+  const raw = String(candidate?.topic || "").replace(/\s+/g, " ").trim();
+  const core = raw.split(/[.;:!?]/)[0] || kitTitle || "Video mới";
+  return [
+    core + ".",
+    "",
+    `Dựng bằng SoKinL Studio — bộ ${kitTitle || "SoKinL AI"} (${candidate?.version || "bản mới"}), khung dọc 9:16 cho TikTok · Reels · Shorts.`,
+    "#SoKinL",
+  ].join("\n");
+}
+
+/**
+ * Chấm rubric cho cả 2 ứng viên rồi chọn bản thắng (17h >= 06h thì 17h thắng — spec §7.3).
+ * @param {{ queueFile:string, root?:string, rubric?:Function|Record<string,number>, dryRun?:boolean, kitTitle?:string }} args
+ */
+export function pickWinner({ queueFile, root, rubric, dryRun = false, kitTitle = null }) {
+  const queue = readJson(queueFile);
+  const score = (c) => {
+    if (!c || typeof c !== "object") return null;
+    if (typeof rubric === "function") return Number(rubric(c)) || 0;
+    if (rubric && typeof rubric === "object") {
+      const hit = Object.entries(rubric).find(([k]) => c.version === k || k === c.videoPath);
+      if (hit) return Number(hit[1]) || 0;
+    }
+    return Number(c?.rubricThamMyV1_1?.diem ?? 0) || 0;
+  };
+  const c6 = queue.candidates?.candidate_6h || null;
+  const c17 = queue.candidates?.candidate_17h || null;
+  if (!c6 && !c17) return { ok: false, reason: "no_candidates", winner: null };
+
+  const s6 = score(c6);
+  const s17 = score(c17);
+  const winKey = c17 && (s17 >= (s6 ?? -1)) ? "candidate_17h" : "candidate_6h";
+  const win = winKey === "candidate_17h" ? c17 : c6;
+  const lose = winKey === "candidate_17h" ? c6 : c17;
+  const titleBase = kitTitle || queue.kitTitle || queue.kitId || "SoKinL";
+
+  const next = JSON.parse(JSON.stringify(queue));
+  const nWin = next.candidates[winKey];
+  nWin.status = "WINNER";
+  if (lose) {
+    const loseKey = winKey === "candidate_17h" ? "candidate_6h" : "candidate_17h";
+    next.candidates[loseKey] = {
+      ...next.candidates[loseKey],
+      status: "REJECTED",
+      rejectionReason: `[REJECTED - Thua A/B (${winKey === "candidate_17h" ? s6 : s17}/100 vs ${winKey === "candidate_17h" ? s17 : s6}/100)]`,
+    };
+  }
+  const winnerScore = winKey === "candidate_17h" ? s17 : s6;
+  next.selectedWinner = {
+    status: "READY_FOR_20H_UPLOAD",
+    version: win.version,
+    kitId: queue.kitId,
+    videoPath: win.videoPath,
+    filePath: win.filePath || win.videoPath,
+    durationSec: win.durationSec ?? null,
+    internalScore: Number((((winnerScore || 0) / 100) * 6).toFixed(2)),
+    rubricScore100: winnerScore,
+    madeForKids: false,
+    playlistTitle: `SoKinL AI · ${titleBase}`,
+    title: titleFor(win, titleBase),
+    description: descriptionFor(win, titleBase),
+    projectId: win.projectId || null,
+    decidedAt: new Date().toISOString(),
+  };
+  next.status = "READY_FOR_20H_UPLOAD";
+  next.updatedAt = new Date().toISOString();
+
+  if (dryRun) return { ok: true, dryRun: true, winner: winKey, scores: { candidate_6h: s6, candidate_17h: s17 }, backup: null };
+  const backup = backupQueue({ queueFile, root });
+  writeJson(queueFile, next);
+  return { ok: true, dryRun: false, winner: winKey, scores: { candidate_6h: s6, candidate_17h: s17 }, backup };
+}

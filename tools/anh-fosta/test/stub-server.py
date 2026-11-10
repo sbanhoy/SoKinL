@@ -46,6 +46,10 @@ def make_handler(mode: str):
                                "type": "authentication_error"}},
                 )
 
+            if mode == "403-entitled":
+                return self._json(403, {"error": {"message":
+                    "[codex/gpt-image-2] No account entitled to image generation "
+                    "(ChatGPT Free plans are not supported) (reset after 3s)"}})
             if mode == "429-with-key":
                 token = (self.headers.get("Authorization") or "").replace("Bearer ", "")
                 return self._json(429, {"error": {"message": "Incorrect API key provided: " + token}})

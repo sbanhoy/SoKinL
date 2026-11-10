@@ -200,5 +200,12 @@ same "khong lo key trong log/status" "$?" "1"
 grep -q "REDACTED" "$(status_of)"; same "co danh dau REDACTED" "$?" "0"
 teardown
 
+echo "== 19. 403 khong co quyen anh -> phai hien dung thong bao server =="
+setup 403-entitled ok19
+run_anh -p "meo" -q low -n 2
+same "rc 2" "$RC" "2"
+grep -q "No account entitled" "$(status_of)"; same "status co thong bao that" "$?" "0"
+teardown
+
 rm -rf "$WORK"
 if [ "$fail" = 0 ]; then echo "PASS e2e"; else echo "FAILED e2e"; exit 1; fi

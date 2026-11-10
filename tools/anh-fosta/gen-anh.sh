@@ -267,7 +267,12 @@ main() {
 
     case "$HTTP_CODE" in
       401|403)
-        last_err="key sai hoặc bị khoá (HTTP $HTTP_CODE)"
+        body="$(head -c 300 "$dir/.response.json" 2>/dev/null | tr -d '\n' | redact)"
+        if [ -n "$body" ]; then
+          last_err="HTTP $HTTP_CODE từ server: $body"
+        else
+          last_err="key sai hoặc bị khoá (HTTP $HTTP_CODE)"
+        fi
         echo "attempt $attempt: $last_err" >>"$LOG_FILE"
         write_status "FAIL 2 $last_err"
         echo "FAIL 2 $last_err" >&2

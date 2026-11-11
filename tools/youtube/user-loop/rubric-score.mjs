@@ -344,13 +344,26 @@ export async function scoreVideo({
 
   const runsOut = [];
   let lastModel = MODEL;
-  for (let i = 0; i < Math.max(1, runs); i++) {
-    const res = await callModel({ system, user, images: frames, timeoutMs: 120_000 });
-    if (!res?.ok) continue;
-    if (res.model) lastModel = res.model;
-    const obj = parseModelJson(res.text);
-    if (!validPayload(obj)) continue;
-    runsOut.push(obj);
+  const collect = async (times) => {
+    for (let i = 0; i < times; i++) {
+      const res = await callModel({ system, user, images: frames, timeoutMs: 120_000 });
+      if (!res?.ok) continue;
+      if (res.model) lastModel = res.model;
+      const obj = parseModelJson(res.text);
+      if (!validPayload(obj)) continue;
+      runsOut.push(obj);
+    }
+  };
+  await collect(Math.max(1, runs));
+
+  // Chấm thêm khi kết quả bất ổn: 3 lần là mức rẻ, nhưng nếu 3 lần lệch nhau > 2 điểm thì chấm
+  // thêm tối đa 2 lần nữa và lấy trung vị của cả 5. Chỉ trả tiền thêm cho video khó chấm.
+  const spreadOf = (list) => {
+    const ds = list.map((r) => computeDiem(r.muc));
+    return ds.length ? Number((Math.max(...ds) - Math.min(...ds)).toFixed(1)) : 0;
+  };
+  if (runsOut.length >= 2 && spreadOf(runsOut) > 2 && runsOut.length < 5) {
+    await collect(5 - runsOut.length);
   }
   if (!runsOut.length) return null;
 

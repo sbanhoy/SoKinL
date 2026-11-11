@@ -111,3 +111,36 @@ test("video ngắn: extractFrames mặc định vẫn xin đúng 12 frame", asyn
   assert.equal(typeof extractFrames, "function");
   assert.equal(extractFrames.length >= 2, true);
 });
+
+test("bất ổn (spread > 2) thì chấm thêm tới 5 lần, lấy trung vị cả 5", async () => {
+  const levels = [4, 0, 2, 1, 3]; // 5 lần, trung vị A1 = 2
+  let i = 0;
+  let calls = 0;
+  const r = await scoreVideo({
+    videoPath: "x.mp4",
+    root: "/tmp",
+    extractFrames: async () => ["a.jpg"],
+    callModel: async () => {
+      calls += 1;
+      const a1 = levels[i++ % levels.length];
+      return { ok: true, model: "m", text: JSON.stringify(replies({ ...okMuc, A1: a1 })) };
+    },
+  });
+  assert.equal(calls, 5);
+  assert.equal(r.muc.A1, 2);
+  assert.equal(r.unstable, true);
+});
+
+test("ổn định (spread <= 2) thì chỉ chấm 3 lần", async () => {
+  let calls = 0;
+  await scoreVideo({
+    videoPath: "x.mp4",
+    root: "/tmp",
+    extractFrames: async () => ["a.jpg"],
+    callModel: async () => {
+      calls += 1;
+      return { ok: true, model: "m", text: JSON.stringify(replies({ ...okMuc, A1: 3 })) };
+    },
+  });
+  assert.equal(calls, 3);
+});

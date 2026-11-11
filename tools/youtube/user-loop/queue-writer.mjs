@@ -11,6 +11,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { dateVN } from "./evidence.mjs";
+import { pushHistory } from "./topic-plan.mjs";
 
 export const BUILT_BY = "user-loop";
 
@@ -114,6 +115,21 @@ export function recordFailure({ queueFile, shift, kitId, reason, detail = null, 
   const backup = backupQueue({ queueFile, root });
   writeJson(queueFile, next);
   return { ok: true, dryRun: false, entry, backup };
+}
+
+/**
+ * Ghi lần dùng góc kể vào `topicHistory` để vòng sau không lặp lại 3 góc gần nhất của kit.
+ * Không đụng nhánh candidate/status. Nâng `schemaVersion` lên 1.4.0.
+ */
+export function recordTopicUse({ queueFile, kitId, angle, shift, date, root, dryRun = false }) {
+  const queue = readJson(queueFile);
+  const next = JSON.parse(JSON.stringify(queue));
+  next.topicHistory = pushHistory(next.topicHistory || {}, kitId, { angle, shift, date });
+  next.schemaVersion = "1.4.0";
+  if (dryRun) return { ok: true, dryRun: true, backup: null };
+  const backup = backupQueue({ queueFile, root });
+  writeJson(queueFile, next);
+  return { ok: true, dryRun: false, backup };
 }
 
 /** Tiêu đề đăng kênh: "<tên kit> — <ý chính 6–10 từ> | SoKinL Studio" (không còn chữ "video mẫu"). */

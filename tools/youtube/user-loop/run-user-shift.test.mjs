@@ -209,3 +209,27 @@ test("19. buildTopic: subject rỗng/không có sanPham thì không thêm câu g
   assert.equal(buildTopic("06h", kit, 2, {}), plain);
   assert.equal(buildTopic("06h", kit, 2, { chiTiet: ["a"] }), plain);
 });
+
+// --- Góc kể: chủ đề phải đổi giữa các vòng, giữ nguyên khung ca + phần ground ---
+test("buildTopic có angle: 2 góc khác nhau ra 2 chủ đề khác nhau, giữ ground và khung 06h", () => {
+  const kit = { kitTitle: "Giải thích công nghệ" };
+  const subject = { sanPham: "SSD NVMe", chiTiet: ["hàng đợi 64.000"] };
+  const a = buildTopic("06h", kit, 3, subject, { id: "chi-phi-that", text: "chi phí thật" });
+  const b = buildTopic("06h", kit, 3, subject, { id: "quy-trinh-3-buoc", text: "quy trình 3 bước" });
+  assert.notEqual(a, b);
+  assert.match(a, /chi phí thật/);
+  assert.match(a, /một chi tiết đáng tin/);
+  assert.match(a, /SSD NVMe/);
+});
+
+test("buildTopic 17h giữ suffix chốt đơn + góc kể", () => {
+  const s = buildTopic("17h", { kitTitle: "X" }, 1, null, { id: "a", text: "lợi ích" });
+  assert.match(s, /lời mời chốt đơn/);
+  assert.match(s, /lợi ích rõ ràng khách nhận được hôm nay: lợi ích/);
+});
+
+test("buildTopic không có angle thì giữ đúng câu cũ (tương thích)", () => {
+  const kit = { kitTitle: "Bán nông sản" };
+  assert.match(buildTopic("06h", kit, 2), /một câu chuyện thật của người làm nghề/);
+  assert.match(buildTopic("17h", kit, 2), /lợi ích rõ ràng khách nhận được hôm nay/);
+});

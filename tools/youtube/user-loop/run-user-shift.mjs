@@ -24,7 +24,8 @@ import { makeEvidence, dateVN } from "./evidence.mjs";
 import { launchChrome, BrowserFlowError, BLANK_SHOT, NO_PROGRESS } from "./browser.mjs";
 import { runShift17h } from "./steps-17h.mjs";
 import { acquireLock, releaseLock, readProgress, writeProgress } from "./lock.mjs";
-import { alreadyDone, writeCandidate, pickWinner, recordFailure } from "./queue-writer.mjs";
+import { alreadyDone, writeCandidate, pickWinner, recordFailure, recordTopicUse } from "./queue-writer.mjs";
+import { pickAngle } from "./topic-plan.mjs";
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 export const DEFAULT_STUDIO_URL = "http://127.0.0.1:4317";
@@ -95,10 +96,14 @@ export function parseArgs(argv = []) {
 /**
  * Chủ đề cho não viết kịch bản. 06h kể chuyện thật; 17h nghiêng lợi ích + CTA.
  * Sinh từ dữ liệu kit (không ngẫu nhiên) để hai ca trong cùng ngày LUÔN khác nhau.
+ *
+ * `angle` (tuỳ chọn) là góc kể do `topic-plan.mjs` chọn theo (kit, ngày, ca). Có góc thì chủ đề
+ * đổi giữa các vòng; không có thì giữ nguyên câu cũ để chỗ gọi cũ không vỡ.
  */
-export function buildTopic(shift, kit, dayIndex, subject = null) {
+export function buildTopic(shift, kit, dayIndex, subject = null, angle = null) {
   const title = kit?.kitTitle || kit?.name || kit?.kitId || "kit";
-  const angle = kit?.subtitle ? ` (${String(kit.subtitle).replace(/\s+/g, " ").trim()})` : "";
+  const subtitle = kit?.subtitle ? ` (${String(kit.subtitle).replace(/\s+/g, " ").trim()})` : "";
+  const angleText = angle && angle.text ? String(angle.text).trim() : "";
   // Câu chốt hạ: kịch bản phải nói về đúng thứ đang có trong ảnh của kit, không nói chung chung.
   const details = Array.isArray(subject?.chiTiet) ? subject.chiTiet.filter(Boolean).slice(0, 3) : [];
   const ground = subject?.sanPham
@@ -107,10 +112,12 @@ export function buildTopic(shift, kit, dayIndex, subject = null) {
       ". Mọi câu thoại và chữ trên hình phải nói về đúng sản phẩm này, không được nói về thứ khác."
     : "";
   if (shift === "06h") {
-    return `${title}: một câu chuyện thật của người làm nghề${angle}, kể bằng hình ảnh và một chi tiết đáng tin.${ground}`;
+    const core = angleText || "một câu chuyện thật của người làm nghề";
+    return `${title}: ${core}${subtitle}, kể bằng hình ảnh và một chi tiết đáng tin.${ground}`;
   }
   if (shift === "17h") {
-    return `${title}: lợi ích rõ ràng khách nhận được hôm nay${angle}, kèm một lời mời chốt đơn cụ thể ở cuối video.${ground}`;
+    const core = angleText ? `lợi ích rõ ràng khách nhận được hôm nay: ${angleText}` : "lợi ích rõ ràng khách nhận được hôm nay";
+    return `${title}: ${core}${subtitle}, kèm một lời mời chốt đơn cụ thể ở cuối video.${ground}`;
   }
   throw new Error(`ca "${shift}" không có chủ đề`);
 }
@@ -310,11 +317,14 @@ async function runLocked(args, queue, evidence, today) {
   };
   // Ground chủ đề vào ảnh thật của kit (cache theo kit). Lỗi/không có ảnh thì chạy kiểu cũ.
   const subject = await groundSubject(kitId, { kitTitle: kitInfo.kitTitle }).catch(() => null);
-  const topic = buildTopic(shift, kitInfo, dayIndex, subject);
+  // Góc kể chọn theo (kit, ngày, ca) và né 3 góc gần nhất của kit -> vòng sau không lặp chủ đề.
+  const topicHistory = queue.topicHistory && typeof queue.topicHistory === "object" ? queue.topicHistory : {};
+  const angle = pickAngle({ kitId, dayIndex, shift, history: topicHistory });
+  const topic = buildTopic(shift, kitInfo, dayIndex, subject, angle);
   const notes = [];
 
   const base = {
-    shift, kitId, dayIndex, mode: args.mode, topic, outPath, dryWrite: args.dryWrite,
+    shift, kitId, dayIndex, mode: args.mode, topic, angle: angle.id, outPath, dryWrite: args.dryWrite,
     subject: subject ? { sanPham: subject.sanPham, chiTiet: subject.chiTiet, fromCache: subject.fromCache } : null,
   };
 
@@ -532,6 +542,14 @@ async function runLocked(args, queue, evidence, today) {
         };
         const wrote = writeCandidate({ queueFile: args.queueFile, shift, entry, root: args.root });
         const pick = pickWinner({ queueFile: args.queueFile, root: args.root, kitTitle: kitInfo.kitTitle });
+        const topicUse = recordTopicUse({
+          queueFile: args.queueFile,
+          kitId,
+          angle: angle.id,
+          shift,
+          date: today,
+          root: args.root,
+        });
         summary.queue = {
           wroteCandidate: wrote.status,
           backup: wrote.backup,
@@ -541,6 +559,7 @@ async function runLocked(args, queue, evidence, today) {
             ? { title: JSON.parse(fs.readFileSync(args.queueFile, "utf8")).selectedWinner?.title || null, status: "READY_FOR_20H_UPLOAD" }
             : null,
           pickBackup: pick.backup || null,
+          topicUse: topicUse.backup || topicUse.dryRun || null,
         };
       } else {
         recordFailure({

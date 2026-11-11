@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { writeCandidate, pickWinner, alreadyDone, titleFor } from "./queue-writer.mjs";
+import { writeCandidate, pickWinner, alreadyDone, titleFor, recordTopicUse } from "./queue-writer.mjs";
 
 const TODAY = "2026-11-10";
 
@@ -206,4 +206,29 @@ test("titleFor: không có scriptTitle thì vẫn cắt từ topic như cũ", as
   const { titleFor } = await import("./queue-writer.mjs");
   const t = titleFor({ topic: "Bán nông sản: lợi ích rõ ràng" }, "Bán nông sản");
   assert.equal(t, "Bán nông sản — Bán nông sản | SoKinL Studio");
+});
+
+// --- topicHistory: ghi lần dùng góc, giữ 3/kit, nâng schema 1.4.0 ---
+test("recordTopicUse ghi topicHistory, giữ 3/kit, schema 1.4.0, có backup", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "qw-topic-"));
+  const file = path.join(dir, ".agents", "state", "queue.json");
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, JSON.stringify({ schemaVersion: "1.3.0", kitId: "tech", candidates: {} }));
+  for (const d of ["2026-11-11", "2026-11-12", "2026-11-13", "2026-11-14"]) {
+    const r = recordTopicUse({ queueFile: file, kitId: "tech", angle: `g-${d}`, shift: "06h", date: d, root: dir });
+    assert.ok(r.backup);
+  }
+  const q = JSON.parse(fs.readFileSync(file, "utf8"));
+  assert.equal(q.schemaVersion, "1.4.0");
+  assert.equal(q.topicHistory.tech.length, 3);
+  assert.deepEqual(q.topicHistory.tech.map((x) => x.angle), ["g-2026-11-12", "g-2026-11-13", "g-2026-11-14"]);
+});
+
+test("recordTopicUse dryRun không ghi file", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "qw-topic-dry-"));
+  const file = path.join(dir, "queue.json");
+  fs.writeFileSync(file, JSON.stringify({ kitId: "tech" }));
+  const before = fs.readFileSync(file, "utf8");
+  recordTopicUse({ queueFile: file, kitId: "tech", angle: "x", shift: "06h", date: "2026-11-11", root: dir, dryRun: true });
+  assert.equal(fs.readFileSync(file, "utf8"), before);
 });

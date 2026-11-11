@@ -125,6 +125,7 @@ du-an-03/
 kits/*/renders/
 kits/*/assets/
 *.app/
+!tools/desk/Mo-Brave-Agent.app/
 *.dmg/
 
 # ===== SoKinL Studio v12 (2026-11-06) =====
@@ -141,3 +142,6 @@ sokinl-ai/review/framejam-store/
 # Passcode studio — không bao giờ commit (QC-1000 TC-0891)
 .access-token
 anh/
+
+# symlink node_modules của tools/desk (trỏ sang hypit-lab/probe)
+tools/desk/node_modules

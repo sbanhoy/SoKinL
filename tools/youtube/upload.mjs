@@ -1,5 +1,8 @@
-// Upload video mẫu 41 kit lên YouTube ở chế độ unlisted.
+// Upload video mẫu các kit lên YouTube.
 // Dùng: node tools/youtube/upload.mjs --auth | --dry-run | --limit 6 | --only farm | --resume
+//       node tools/youtube/upload.mjs --only english-learning --public \
+//            --playlist "SoKinL AI · Dạy con tiếng Anh" \
+//            --source out/g3-samples/english-learning/master-9x16.mp4
 import fs from "node:fs";
 import path from "node:path";
 import http from "node:http";
@@ -12,19 +15,75 @@ const ROOT = process.cwd();
 const DATA = path.join(ROOT, "sokinl-ai/data/kit-videos.json");
 const ENV_FILE = path.join(ROOT, ".agents/state/youtube.env");
 const CRED_FILE = path.join(ROOT, ".agents/state/oauth-desktop.json");
-const SCOPE = "https://www.googleapis.com/auth/youtube";
+const SCOPE = "https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/yt-analytics.readonly";
 const OAUTH_PORT = Number(process.env.YT_OAUTH_PORT || 8901);
 const REDIRECT = `http://127.0.0.1:${OAUTH_PORT}`;
 const API = "https://www.googleapis.com/youtube/v3";
 const UPLOAD = "https://www.googleapis.com/upload/youtube/v3";
 const CHUNK = 8 * 1024 * 1024;
 
+/** Đường dẫn file nguồn: tuyệt đối thì giữ nguyên, tương đối thì tính từ gốc workspace. */
+export function resolveSource(source) {
+  const s = String(source || "");
+  return path.isAbsolute(s) ? s : path.join(ROOT, s);
+}
+
+export const PRIVACY_VALUES = ["public", "unlisted", "private"];
+export const PLAYLIST_PREFIX = "SoKinL AI · ";
+
+/** Anh Long chốt 09/11/2026: mọi kit khai madeForKids = false, kể cả kit nội dung thiếu nhi. */
+export const MADE_FOR_KIDS_DEFAULT = false;
+
 export function buildTitle(_kitId, name) {
   return `${name} — video mẫu | SoKinL Studio`;
 }
 
-export function shouldSkip(video, fileSha) {
-  return Boolean(video && video.youtubeId && video.status === "processed" && video.sha256 === fileSha);
+/** '--public' → public, '--privacy x' → x, mặc định unlisted (giữ hành vi cũ). */
+export function resolvePrivacy(opts = {}) {
+  const p = String(opts.privacy || "").toLowerCase();
+  if (PRIVACY_VALUES.includes(p)) return p;
+  return opts.public ? "public" : "unlisted";
+}
+
+/**
+ * Tên Playlist cho một kit: 'english-learning' → 'SoKinL AI · Dạy con tiếng Anh'.
+ * Nhận thẳng tên Playlist đã có tiền tố, hoặc tên tự do (bọc tiền tố), hoặc kitId.
+ */
+export function playlistNameFor(nameOrKitId, videos = {}) {
+  const key = String(nameOrKitId || "").trim();
+  if (!key) return null;
+  if (key.startsWith(PLAYLIST_PREFIX)) return key;
+  const v = videos[key];
+  if (v) {
+    const base = String(v.name || v.title || key)
+      .replace(/\s*[—–-]\s*video mẫu.*$/i, "")
+      .trim();
+    return PLAYLIST_PREFIX + (base || key);
+  }
+  return PLAYLIST_PREFIX + key;
+}
+
+/** Mô tả YouTube: chỉ thương hiệu SoKinL AI, không lộ dấu vết đi mượn. */
+export function buildDescription(video, opts = {}) {
+  if (video.description) return video.description;
+  const tag = String(video.kitId || opts.kitId || "").replace(/[^a-z0-9]+/gi, "");
+  const hashtags = ["#SoKinLAI", tag ? `#${tag}` : "", String(video.aspect) === "9:16" ? "#Shorts" : ""]
+    .filter(Boolean)
+    .join(" ");
+  return (
+    `${video.title}\n\n` +
+    `Video dọc 9:16 dựng tự động bằng SoKinL Studio: https://studio.kimminso.com\n` +
+    `${hashtags}`
+  );
+}
+
+export function shouldSkip(video, fileSha, opts = {}) {
+  const sameSha = video && video.youtubeId && video.status === "processed" && video.sha256 === fileSha;
+  if (!sameSha) return false;
+  const privacy = resolvePrivacy(opts);
+  // Bản đã đăng khác chế độ hiển thị thì còn phải cập nhật privacy → không bỏ qua.
+  if (video.privacy && video.privacy !== privacy) return false;
+  return true;
 }
 
 function readEnv() {
@@ -75,19 +134,104 @@ function reasonOf(json) {
   return errs[0]?.reason || e.status || null;
 }
 
-async function insertVideo({ id, video, token, fetchImpl, readFileImpl, log }) {
-  const file = path.join(ROOT, video.source);
+/* ------------------------------- Playlist & privacy ------------------------------- */
+
+/** Liệt kê Playlist của kênh (1 quota unit). */
+export async function listMyPlaylists({ token, fetchImpl = fetch }) {
+  const out = [];
+  let pageToken = "";
+  for (let page = 0; page < 5; page++) {
+    const url =
+      `${API}/playlists?part=snippet&mine=true&maxResults=50` +
+      (pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : "");
+    const res = await fetchImpl(url, { headers: { authorization: `Bearer ${token}` } });
+    if (!res.ok) {
+      const j = await res.json().catch(() => ({}));
+      return { ok: false, reason: reasonOf(j) || `playlists.list ${res.status}`, items: out };
+    }
+    const j = await res.json();
+    for (const it of j.items || []) out.push({ id: it.id, title: it.snippet?.title || "" });
+    pageToken = j.nextPageToken || "";
+    if (!pageToken) break;
+  }
+  return { ok: true, items: out };
+}
+
+/**
+ * Bảo đảm có Playlist đúng tên trên kênh: có rồi thì dùng lại, chưa có thì tạo mới.
+ * Trả về { ok, playlistId, created } hoặc { ok:false, reason }.
+ */
+export async function ensurePlaylist({ title, token, fetchImpl = fetch, log = () => {}, privacy = "public" }) {
+  if (!title) return { ok: false, reason: "playlist title rỗng" };
+  const list = await listMyPlaylists({ token, fetchImpl });
+  if (!list.ok) return { ok: false, reason: list.reason };
+  const found = list.items.find((p) => p.title === title);
+  if (found) return { ok: true, playlistId: found.id, created: false };
+
+  const res = await fetchImpl(`${API}/playlists?part=snippet,status`, {
+    method: "POST",
+    headers: { authorization: `Bearer ${token}`, "content-type": "application/json; charset=UTF-8" },
+    body: JSON.stringify({
+      snippet: { title, description: "Tuyển tập video SoKinL AI — https://studio.kimminso.com" },
+      status: { privacyStatus: privacy },
+    }),
+  });
+  const j = await res.json().catch(() => ({}));
+  if (!res.ok || !j.id) return { ok: false, reason: reasonOf(j) || `playlists.insert ${res.status}` };
+  log(`  ↳ tạo Playlist «${title}» → ${j.id}`);
+  return { ok: true, playlistId: j.id, created: true };
+}
+
+/** Thêm video vào Playlist, bỏ qua nếu đã có (idempotent). */
+export async function addToPlaylist({ playlistId, videoId, token, fetchImpl = fetch, log = () => {} }) {
+  if (!playlistId || !videoId) return { ok: false, reason: "thiếu playlistId/videoId" };
+  const checkUrl =
+    `${API}/playlistItems?part=id&maxResults=1&playlistId=${encodeURIComponent(playlistId)}` +
+    `&videoId=${encodeURIComponent(videoId)}`;
+  const check = await fetchImpl(checkUrl, { headers: { authorization: `Bearer ${token}` } });
+  if (check.ok) {
+    const j = await check.json().catch(() => ({}));
+    if ((j.items || []).length > 0) return { ok: true, added: false };
+  }
+  const res = await fetchImpl(`${API}/playlistItems?part=snippet`, {
+    method: "POST",
+    headers: { authorization: `Bearer ${token}`, "content-type": "application/json; charset=UTF-8" },
+    body: JSON.stringify({
+      snippet: { playlistId, resourceId: { kind: "youtube#video", videoId } },
+    }),
+  });
+  const j = await res.json().catch(() => ({}));
+  if (!res.ok) return { ok: false, reason: reasonOf(j) || `playlistItems.insert ${res.status}` };
+  log(`  ↳ thêm ${videoId} vào Playlist ${playlistId}`);
+  return { ok: true, added: true };
+}
+
+/** Đổi chế độ hiển thị của video đã có (unlisted → public / private). */
+export async function setPrivacy({ videoId, privacy, token, fetchImpl = fetch }) {
+  const res = await fetchImpl(`${API}/videos?part=status`, {
+    method: "PUT",
+    headers: { authorization: `Bearer ${token}`, "content-type": "application/json; charset=UTF-8" },
+    body: JSON.stringify({ id: videoId, status: { privacyStatus: privacy } }),
+  });
+  const j = await res.json().catch(() => ({}));
+  if (!res.ok) return { ok: false, reason: reasonOf(j) || `videos.update ${res.status}` };
+  return { ok: true, privacy: j.status?.privacyStatus || privacy };
+}
+
+async function insertVideo({ id, video, token, fetchImpl, readFileImpl, log, privacy }) {
+  const file = resolveSource(video.source);
   const body = await readFileImpl(file);
   const size = body.length;
   const meta = {
     snippet: {
       title: video.title,
-      description:
-        `${video.title}\n\nDựng tự động bằng SoKinL Studio: https://studio.kimminso.com\n` +
-        `#SoKinLAI #VideoMau #Studio`,
+      description: buildDescription(video, { kitId: id }),
       categoryId: "22",
     },
-    status: { privacyStatus: "unlisted", selfDeclaredMadeForKids: Boolean(video.madeForKids) },
+    status: {
+      privacyStatus: privacy || "unlisted",
+      selfDeclaredMadeForKids: Boolean(video.madeForKids ?? MADE_FOR_KIDS_DEFAULT),
+    },
   };
   const init = await fetchImpl(`${UPLOAD}/videos?uploadType=resumable&part=snippet,status`, {
     method: "POST",
@@ -162,27 +306,106 @@ async function pollProcessed({ videoId, token, fetchImpl, log, tries = 30, gapMs
   return "pending";
 }
 
-export async function uploadAll(opts, deps = {}) {
+export async function uploadAll(opts = {}, deps = {}) {
   const fetchImpl = deps.fetch || fetch;
   const readFileImpl = deps.readFile || ((p) => fs.promises.readFile(p));
   const log = deps.log || ((m) => console.log(m));
   const videos = deps.videos || readKitVideos(ROOT);
   const ids = (opts.only && opts.only.length ? opts.only : Object.keys(videos)).filter((id) => videos[id]);
   const limit = opts.limit && opts.limit > 0 ? opts.limit : Infinity;
-  const result = { uploaded: [], skipped: [], blocked: null, planned: [] };
+  const privacy = resolvePrivacy(opts);
+  const playlistTitle = opts.playlist ? playlistNameFor(opts.playlist, videos) : null;
+  const result = {
+    uploaded: [],
+    skipped: [],
+    failed: [],
+    blocked: null,
+    planned: [],
+    privacy,
+    playlistTitle,
+    playlistId: null,
+  };
+
+  // Ghi đè nguồn/tiêu đề/mô tả chỉ có nghĩa khi nhắm đúng 1 kit (bản giao từng ngày).
+  const single = ids.length === 1;
+  function videoFor(id) {
+    const v = { ...videos[id] };
+    if (single && opts.source) v.source = opts.source;
+    if (single && opts.title) v.title = opts.title;
+    if (single && opts.description) v.description = opts.description;
+    return v;
+  }
+
+  async function patchVideo(id, patch) {
+    if (deps.updateVideo) return deps.updateVideo(id, patch);
+    return saveVideo(id, patch);
+  }
 
   let token = null;
   if (!opts.dryRun) token = deps.getToken ? await deps.getToken() : await getAccessToken();
 
+  let playlistId = null;
+  async function ensurePlaylistOnce() {
+    if (!playlistTitle) return null;
+    if (playlistId) return playlistId;
+    const r = await ensurePlaylist({ title: playlistTitle, token, fetchImpl, log });
+    if (!r.ok) {
+      log(`FAIL playlist «${playlistTitle}» — ${r.reason}`);
+      return null;
+    }
+    playlistId = r.playlistId;
+    result.playlistId = playlistId;
+    return playlistId;
+  }
+
   for (const id of ids) {
     if (result.uploaded.length >= limit) break;
-    const video = videos[id];
+    const video = videoFor(id);
     // Đã lên kênh và xong xử lý: bỏ qua trước khi kiểm file, vì bản nguồn có thể đã được dọn.
-    if (video.youtubeId && video.status === "processed") {
-      result.skipped.push(id);
-      continue;
+    // Nhưng vẫn phải đồng bộ chế độ hiển thị (unlisted → public) và Playlist nếu còn thiếu.
+    if (video.youtubeId && video.status === "processed" && !opts.force) {
+      // Nguồn đã bị dọn (hoặc không đổi) thì coi là cùng một bản; nguồn khác sha là bản mới → đăng lại.
+      const srcFile = resolveSource(video.source);
+      let sameFile = true;
+      if (!opts.dryRun && video.sha256 && fs.existsSync(srcFile)) {
+        sameFile = (deps.sha256 ? deps.sha256(srcFile) : sha256File(srcFile)) === video.sha256;
+      }
+      if (opts.dryRun && fs.existsSync(srcFile) && video.sha256) {
+        sameFile = (deps.sha256 ? deps.sha256(srcFile) : sha256File(srcFile)) === video.sha256;
+      }
+      const needPrivacy = Boolean(video.privacy) && video.privacy !== privacy;
+      const needPlaylist = Boolean(playlistTitle) && video.playlistTitle !== playlistTitle;
+      if (sameFile && !needPrivacy && !needPlaylist) {
+        // Đã đúng mọi thứ: báo lại playlist đã ghi để log/JSON không hiện dấu "-".
+        if (!result.playlistId && video.playlistId) result.playlistId = video.playlistId;
+        result.skipped.push(id);
+        continue;
+      }
+      if (sameFile && needPrivacy) {
+        const r = await setPrivacy({ videoId: video.youtubeId, privacy, token, fetchImpl });
+        if (!r.ok) {
+          log(`FAIL privacy ${id} — ${r.reason}`);
+          result.failed.push(id);
+          continue;
+        }
+        await patchVideo(id, { privacy });
+        log(`${id} → privacy ${privacy}`);
+      }
+      if (sameFile && needPlaylist) {
+        const pid = await ensurePlaylistOnce();
+        if (pid) {
+          const r = await addToPlaylist({ playlistId: pid, videoId: video.youtubeId, token, fetchImpl, log });
+          if (r.ok) await patchVideo(id, { playlistId: pid, playlistTitle });
+          else log(`FAIL playlist item ${id} — ${r.reason}`);
+        }
+      }
+      if (sameFile) {
+        result.skipped.push(id);
+        continue;
+      }
+      // Khác file: rơi xuống dưới để đăng bản mới (bản cũ sẽ bị đẩy private sau khi đăng xong).
     }
-    const file = path.join(ROOT, video.source);
+    const file = resolveSource(video.source);
     if (!fs.existsSync(file)) {
       log(`MISS ${id} — không thấy ${video.source}`);
       continue;
@@ -190,11 +413,12 @@ export async function uploadAll(opts, deps = {}) {
     if (deps.dryRun || opts.dryRun) {
       const mb = (fs.statSync(file).size / 1e6).toFixed(1);
       result.planned.push(id);
-      log(`${id} · ${video.aspect} · ${mb}MB · ${video.title || buildTitle(id, id)}`);
+      log(`${id} · ${video.aspect} · ${mb}MB · ${video.title || buildTitle(id, id)} · ${privacy}`);
+      if (playlistTitle) log(`  ↳ Playlist: «${playlistTitle}»`);
       continue;
     }
     const sha = deps.sha256 ? deps.sha256(file) : sha256File(file);
-    if (shouldSkip(video, sha)) {
+    if (shouldSkip(video, sha, opts)) {
       result.skipped.push(id);
       continue;
     }
@@ -204,13 +428,13 @@ export async function uploadAll(opts, deps = {}) {
         videoId: video.youtubeId, token, fetchImpl, log,
         tries: opts.pollTries ?? 20, gapMs: opts.pollGapMs ?? 15000,
       });
-      if (deps.updateVideo) await deps.updateVideo(id, { status: st });
-      else saveVideo(id, { status: st });
+      await patchVideo(id, { status: st });
       log(`${id} đã có video ${video.youtubeId} → ${st}`);
       result.skipped.push(id);
       continue;
     }
-    const up = await insertVideo({ id, video, token, fetchImpl, readFileImpl, log });
+    const previousId = video.youtubeId && video.sha256 !== sha ? video.youtubeId : null;
+    const up = await insertVideo({ id, video, token, fetchImpl, readFileImpl, log, privacy });
     if (!up.ok) {
       if (up.reason === "quotaExceeded" || up.reason === "uploadLimitExceeded") {
         result.blocked = up.reason;
@@ -222,8 +446,8 @@ export async function uploadAll(opts, deps = {}) {
         break;
       }
       log(`FAIL ${id} — ${up.reason}`);
-      if (deps.updateVideo) await deps.updateVideo(id, { status: "failed" });
-      else saveVideo(id, { status: "failed" });
+      await patchVideo(id, { status: "failed" });
+      result.failed.push(id);
       continue;
     }
     const patch = {
@@ -231,9 +455,29 @@ export async function uploadAll(opts, deps = {}) {
       sha256: sha,
       uploadedAt: new Date().toISOString(),
       status: "pending",
+      privacy,
+      title: video.title,
+      source: video.source,
     };
-    if (deps.updateVideo) await deps.updateVideo(id, patch);
-    else saveVideo(id, patch);
+    // Bản cũ cùng kit (file khác) bị đẩy về private để kênh không có 2 bản trùng nội dung.
+    if (previousId && (opts.retirePrevious || privacy === "public")) {
+      const r = await setPrivacy({ videoId: previousId, privacy: "private", token, fetchImpl });
+      if (r.ok) {
+        patch.previousYoutubeId = previousId;
+        log(`  ↳ bản cũ ${previousId} → private`);
+      }
+    }
+    if (playlistTitle) {
+      const pid = await ensurePlaylistOnce();
+      if (pid) {
+        const r = await addToPlaylist({ playlistId: pid, videoId: up.videoId, token, fetchImpl, log });
+        if (r.ok) {
+          patch.playlistId = pid;
+          patch.playlistTitle = playlistTitle;
+        } else log(`FAIL playlist item ${id} — ${r.reason}`);
+      }
+    }
+    await patchVideo(id, patch);
     result.uploaded.push(id);
 
     const st = await pollProcessed({
@@ -244,9 +488,8 @@ export async function uploadAll(opts, deps = {}) {
       tries: opts.pollTries ?? 20,
       gapMs: opts.pollGapMs ?? 15000,
     });
-    if (deps.updateVideo) await deps.updateVideo(id, { status: st });
-    else saveVideo(id, { status: st });
-    log(`  ↳ ${id} status=${st}`);
+    await patchVideo(id, { status: st });
+    log(`  ↳ ${id} status=${st} · privacy=${privacy}${playlistTitle ? ` · playlist=${playlistId || "?"}` : ""}`);
   }
   return result;
 }
@@ -318,9 +561,33 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   } else {
     const only = val("--only") ? val("--only").split(",").map((s) => s.trim()).filter(Boolean) : [];
     const limit = val("--limit") ? Number(val("--limit")) : 0;
-    const r = await uploadAll({ only, limit, dryRun: has("--dry-run") });
-    if (!has("--dry-run")) {
-      console.log(`uploaded=${r.uploaded.length} skipped=${r.skipped.length} blocked=${r.blocked || "none"}`);
+    const descFile = val("--desc-file");
+    const description = descFile
+      ? fs.readFileSync(descFile, "utf8").trim()
+      : val("--description") || undefined;
+    const opts = {
+      only,
+      limit,
+      dryRun: has("--dry-run"),
+      public: has("--public"),
+      privacy: val("--privacy") || undefined,
+      playlist: val("--playlist") || undefined,
+      source: val("--source") || undefined,
+      title: val("--title") || undefined,
+      description,
+      force: has("--force"),
+      retirePrevious: has("--retire-previous"),
+    };
+    const r = await uploadAll(opts);
+    if (has("--json")) {
+      console.log(JSON.stringify({ ok: !r.blocked && r.failed.length === 0, ...r, uploaded: r.uploaded, failed: r.failed }, null, 2));
+    } else if (!opts.dryRun) {
+      console.log(
+        `uploaded=${r.uploaded.length} skipped=${r.skipped.length} failed=${r.failed.length} ` +
+          `blocked=${r.blocked || "none"} privacy=${r.privacy}` +
+          (r.playlistTitle ? ` playlist=${r.playlistId || "-"}` : ""),
+      );
     }
+    if (r.blocked || r.failed.length) process.exitCode = 1;
   }
 }

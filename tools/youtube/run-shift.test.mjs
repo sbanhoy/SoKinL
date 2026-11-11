@@ -45,3 +45,190 @@ test("3. ca không hợp lệ thì exit 2, không đụng khoá", () => {
   assert.equal(res.status, 2);
   assert.match(res.stderr, /Cú pháp/);
 });
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Test bằng workspace giả (RUN_SHIFT_ROOT): không đụng queue thật, không gọi mạng.
+// ─────────────────────────────────────────────────────────────────────────────
+const vn = (d = new Date()) =>
+  new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Ho_Chi_Minh",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(d);
+const TODAY = vn();
+const YESTERDAY = vn(new Date(Date.now() - 86400000));
+
+function makeRoot(queue) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "run-shift-root-"));
+  fs.mkdirSync(path.join(root, ".agents/state"), { recursive: true });
+  fs.writeFileSync(path.join(root, ".agents/state/daily-publish-queue.json"), JSON.stringify(queue, null, 2));
+  fs.writeFileSync(
+    path.join(root, ".agents/state/sokinl-intelligence-ledger.json"),
+    JSON.stringify({ kitOrder: ["a", "b", "farm", "tech"] }),
+  );
+  return root;
+}
+
+function runFixture(root, args) {
+  const lockDir = fs.mkdtempSync(path.join(os.tmpdir(), "run-shift-lock-"));
+  const res = spawnSync(process.execPath, [SCRIPT, ...args], {
+    encoding: "utf8",
+    timeout: 60000,
+    env: { ...process.env, RUN_SHIFT_ROOT: root, RUN_SHIFT_LOCK_DIR: lockDir },
+  });
+  const last = res.stdout.trim().split("\n").pop();
+  let summary = null;
+  try {
+    summary = JSON.parse(last);
+  } catch {
+    summary = null;
+  }
+  return { res, summary, root, lockDir };
+}
+
+function cleanup(t) {
+  fs.rmSync(t.root, { recursive: true, force: true });
+  fs.rmSync(t.lockDir, { recursive: true, force: true });
+}
+
+function queueBase(over = {}) {
+  return {
+    currentDate: YESTERDAY,
+    dayIndex: 2,
+    kitId: "farm",
+    kitTitle: "farm",
+    status: "UPLOADED_PUBLIC",
+    round: 1,
+    candidates: { candidate_6h: { status: "REJECTED" }, candidate_17h: { status: "WINNER" } },
+    selectedWinner: {
+      kitId: "farm",
+      status: "UPLOADED_PUBLIC",
+      youtubeId: "9KBSdCDFRlE",
+      uploadedAt: new Date().toISOString(),
+    },
+    nextDay: { date: TODAY, dayIndex: 3, round: 1, kitId: "tech", kitTitle: "tech", candidate_6h: null, candidate_17h: null },
+    ...over,
+  };
+}
+
+const readQueue = (root) => JSON.parse(fs.readFileSync(path.join(root, ".agents/state/daily-publish-queue.json"), "utf8"));
+
+test("4. ca 00h xoay bình thường khi hôm qua đã đăng xong (UPLOADED_PUBLIC)", () => {
+  const t = runFixture(makeRoot(queueBase()), ["--shift", "00h"]);
+  try {
+    assert.equal(t.res.status, 0, t.res.stderr);
+    assert.equal(t.summary.action, "rotate");
+    const q = readQueue(t.root);
+    assert.equal(q.currentDate, TODAY, "currentDate phải là ngày của nextDay");
+    assert.equal(q.status, "AWAITING_06H_BASIC");
+    assert.equal(q.selectedWinner, null);
+    assert.equal(q.previousDayWinner.youtubeId, "9KBSdCDFRlE");
+    assert.equal(q.skippedDays, undefined, "ngày thành công không được ghi vào skippedDays");
+  } finally {
+    cleanup(t);
+  }
+});
+
+test("5. ca 00h không xoay lần 2 trong cùng ngày", () => {
+  const t = runFixture(makeRoot(queueBase({ currentDate: TODAY })), ["--shift", "00h"]);
+  try {
+    assert.equal(t.summary.action, "keep");
+    assert.equal(t.summary.reason, "already-rotated-today");
+    assert.equal(readQueue(t.root).currentDate, TODAY);
+  } finally {
+    cleanup(t);
+  }
+});
+
+test("6. ca 00h xoay qua ngày hỏng nguồn để vòng quay không chết (missing_source_render)", () => {
+  const q0 = queueBase({
+    status: "AWAITING_06H_BASIC",
+    selectedWinner: null,
+    candidates: { candidate_6h: null, candidate_17h: null },
+    failedRenderKits: [{ kitId: "farm", shift: "06h", reason: "missing_source_render", at: new Date().toISOString() }],
+  });
+  const t = runFixture(makeRoot(q0), ["--shift", "00h"]);
+  try {
+    assert.equal(t.summary.action, "rotate", "phải xoay tiếp, không kẹt ngày hỏng");
+    assert.equal(t.summary.skippedPrevious, "farm");
+    assert.equal(t.summary.reason, "missing_source_render");
+    const q = readQueue(t.root);
+    assert.equal(q.currentDate, TODAY);
+    assert.equal(q.kitId, "tech");
+    assert.equal(q.skippedDays.length, 1);
+    assert.equal(q.skippedDays[0].kitId, "farm");
+    assert.equal(q.skippedDays[0].reason, "missing_source_render");
+  } finally {
+    cleanup(t);
+  }
+});
+
+test("7. ca 00h không tự xoay qua ngày lỗi cũ (không phải hôm nay) khi chưa đăng", () => {
+  const q0 = queueBase({
+    status: "AWAITING_17H_PRO_AND_AB_SELECTION",
+    selectedWinner: null,
+    failedRenderKits: [{ kitId: "farm", shift: "06h", reason: "missing_source_render", at: "2026-01-01T00:00:00.000Z" }],
+  });
+  const t = runFixture(makeRoot(q0), ["--shift", "00h"]);
+  try {
+    assert.equal(t.summary.action, "keep");
+    assert.equal(readQueue(t.root).status, "AWAITING_17H_PRO_AND_AB_SELECTION");
+  } finally {
+    cleanup(t);
+  }
+});
+
+test("8. ca 06h thiếu mẫu 9:16 thì ghi failedRenderKits (không lấy bừa bản 16:9)", () => {
+  const root = makeRoot(
+    queueBase({
+      status: "AWAITING_06H_BASIC",
+      kitId: "profile-intro",
+      selectedWinner: null,
+      nextDay: { date: TODAY, dayIndex: 3, round: 1, kitId: "tech", kitTitle: "tech" },
+    }),
+  );
+  // Có bản 16:9 trong thư mục kit, nhưng KHÔNG có bản dọc 9:16 -> phải coi là hỏng nguồn
+  fs.mkdirSync(path.join(root, "out/g3-samples/profile-intro"), { recursive: true });
+  fs.writeFileSync(path.join(root, "out/g3-samples/profile-intro/master-16x9.mp4"), "not-a-real-video");
+  const t = runFixture(root, ["--shift", "06h"]);
+  try {
+    assert.equal(t.res.status, 0, t.res.stderr);
+    assert.equal(t.summary.action, "failed");
+    assert.equal(t.summary.reason, "missing_source_render");
+    const q = readQueue(t.root);
+    assert.equal(q.failedRenderKits.length, 1);
+    assert.equal(q.failedRenderKits[0].kitId, "profile-intro");
+  } finally {
+    cleanup(t);
+  }
+});
+
+test("9. ca 00h KHÔNG tự xoay qua ngày khi lỗi do Gemini/Studio ghi (không phải hỏng nguồn ffmpeg)", () => {
+  const q0 = queueBase({
+    status: "AWAITING_17H_PRO_AND_AB_SELECTION",
+    selectedWinner: null,
+    failedRenderKits: [{ kitId: "farm", shift: "gemini-web", reason: "studio_render_error", at: new Date().toISOString() }],
+  });
+  const t = runFixture(makeRoot(q0), ["--shift", "00h"]);
+  try {
+    assert.equal(t.summary.action, "keep", "lỗi của người dựng khác thì để người xử lý, không bỏ ngày");
+    assert.equal(readQueue(t.root).currentDate, YESTERDAY);
+  } finally {
+    cleanup(t);
+  }
+});
+
+test("10. ca 00h vẫn xoay khi failedRenderKits do ca 06h ffmpeg ghi hôm nay", () => {
+  const q0 = queueBase({
+    status: "AWAITING_06H_BASIC",
+    selectedWinner: null,
+    failedRenderKits: [{ kitId: "farm", shift: "06h", reason: "missing_source_render", at: new Date().toISOString() }],
+  });
+  const t = runFixture(makeRoot(q0), ["--shift", "00h"]);
+  try {
+    assert.equal(t.summary.action, "rotate");
+  } finally {
+    cleanup(t);
+  }
+});

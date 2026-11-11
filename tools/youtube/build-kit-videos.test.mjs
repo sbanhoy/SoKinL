@@ -8,7 +8,9 @@ test("đọc đủ 41 kit và mọi aspect hợp lệ", () => {
   for (const [id, v] of Object.entries(d)) {
     assert.ok(["9:16", "16:9", "1:1"].includes(v.aspect), id);
     assert.equal(typeof v.youtubeId, "string", id);
-    assert.equal(v.privacy, "unlisted", id);
+    // Video trong vòng lặp kiểm thử đăng public vào Playlist của kit; phần còn lại giữ unlisted.
+    assert.ok(["public", "unlisted", "private"].includes(v.privacy), `${id}: ${v.privacy}`);
+    if (v.privacy === "public") assert.ok(v.playlistId, `${id}: public phải có playlistId`);
   }
 });
 

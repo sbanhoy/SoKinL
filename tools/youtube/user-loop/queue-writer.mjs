@@ -118,6 +118,12 @@ export function recordFailure({ queueFile, shift, kitId, reason, detail = null, 
 
 /** Tiêu đề đăng kênh: "<tên kit> — <ý chính 6–10 từ> | SoKinL Studio" (không còn chữ "video mẫu"). */
 export function titleFor(candidate, kitTitle) {
+  // Ưu tiên tiêu đề Studio viết cho kịch bản; không có mới cắt từ topic.
+  const scriptTitle = String(candidate?.scriptTitle || "").replace(/\s+/g, " ").trim();
+  if (scriptTitle) {
+    const short = scriptTitle.split(/\s+/).slice(0, 10).join(" ");
+    return `${kitTitle || "SoKinL"} — ${short} | SoKinL Studio`;
+  }
   const raw = String(candidate?.topic || candidate?.title || "").replace(/\s+/g, " ").trim();
   const core = raw
     .split(/[.;:!?]/)[0]

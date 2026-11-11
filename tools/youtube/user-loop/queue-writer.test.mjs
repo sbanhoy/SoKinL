@@ -191,3 +191,19 @@ test("9. writeCandidate từ chối ca lạ", () => {
     fs.rmSync(q.dir, { recursive: true, force: true });
   }
 });
+
+test("titleFor: ưu tiên tiêu đề Studio viết (scriptTitle), cắt tối đa 10 từ", async () => {
+  const { titleFor } = await import("./queue-writer.mjs");
+  const t = titleFor({ scriptTitle: "Mẻ Vườn Vừa Hái Sáng Nay Rất Tươi Ngon Và Đậm Vị Khó Quên", topic: "Bán nông sản: lợi ích" }, "Bán nông sản");
+  assert.ok(t.startsWith("Bán nông sản — Mẻ Vườn Vừa Hái"), t);
+  assert.ok(t.endsWith("| SoKinL Studio"), t);
+  const core = t.slice(t.indexOf("—") + 1, t.indexOf("| SoKinL Studio")).trim();
+  assert.ok(core.split(/\s+/).filter(Boolean).length <= 10, "phần ý chính không quá 10 từ: " + core);
+  assert.ok(!/Bán nông sản — Bán nông sản/.test(t), "không được lặp tên kit");
+});
+
+test("titleFor: không có scriptTitle thì vẫn cắt từ topic như cũ", async () => {
+  const { titleFor } = await import("./queue-writer.mjs");
+  const t = titleFor({ topic: "Bán nông sản: lợi ích rõ ràng" }, "Bán nông sản");
+  assert.equal(t, "Bán nông sản — Bán nông sản | SoKinL Studio");
+});

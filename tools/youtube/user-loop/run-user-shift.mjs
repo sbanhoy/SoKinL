@@ -19,6 +19,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { contractFor } from "./kit-contract.mjs";
 import { KITS } from "../../../sokinl-ai/app/kits.mjs";
 import { brainEnv, redact } from "./brain.mjs";
+import { groundSubject } from "./subject.mjs";
 import { makeEvidence, dateVN } from "./evidence.mjs";
 import { launchChrome, BrowserFlowError, BLANK_SHOT, NO_PROGRESS } from "./browser.mjs";
 import { runShift17h } from "./steps-17h.mjs";
@@ -31,6 +32,17 @@ export const DEFAULT_QUEUE_FILE = path.join(ROOT, ".agents", "state", "daily-pub
 export const FFPROBE = process.env.FFPROBE || "/opt/homebrew/bin/ffprobe";
 export const MIN_SEC = 8;
 export const MAX_SEC = 90;
+
+/** Đọc tiêu đề kịch bản Studio đã viết cho project (nếu có). */
+export function readScriptTitle(projectId, { root = ROOT } = {}) {
+  if (!projectId) return "";
+  try {
+    const j = JSON.parse(fs.readFileSync(path.join(root, projectId, "data", "script.json"), "utf8"));
+    return typeof j?.title === "string" ? j.title.trim() : "";
+  } catch {
+    return "";
+  }
+}
 
 const USAGE =
   "Cú pháp: node tools/youtube/user-loop/run-user-shift.mjs --shift 06h|17h " +
@@ -84,14 +96,21 @@ export function parseArgs(argv = []) {
  * Chủ đề cho não viết kịch bản. 06h kể chuyện thật; 17h nghiêng lợi ích + CTA.
  * Sinh từ dữ liệu kit (không ngẫu nhiên) để hai ca trong cùng ngày LUÔN khác nhau.
  */
-export function buildTopic(shift, kit, dayIndex) {
+export function buildTopic(shift, kit, dayIndex, subject = null) {
   const title = kit?.kitTitle || kit?.name || kit?.kitId || "kit";
   const angle = kit?.subtitle ? ` (${String(kit.subtitle).replace(/\s+/g, " ").trim()})` : "";
+  // Câu chốt hạ: kịch bản phải nói về đúng thứ đang có trong ảnh của kit, không nói chung chung.
+  const details = Array.isArray(subject?.chiTiet) ? subject.chiTiet.filter(Boolean).slice(0, 3) : [];
+  const ground = subject?.sanPham
+    ? ` Sản phẩm cụ thể nhìn thấy trong hình: ${subject.sanPham}` +
+      (details.length ? ` (${details.join("; ")})` : "") +
+      ". Mọi câu thoại và chữ trên hình phải nói về đúng sản phẩm này, không được nói về thứ khác."
+    : "";
   if (shift === "06h") {
-    return `${title}: một câu chuyện thật của người làm nghề${angle}, kể bằng hình ảnh và một chi tiết đáng tin.`;
+    return `${title}: một câu chuyện thật của người làm nghề${angle}, kể bằng hình ảnh và một chi tiết đáng tin.${ground}`;
   }
   if (shift === "17h") {
-    return `${title}: lợi ích rõ ràng khách nhận được hôm nay${angle}, kèm một lời mời chốt đơn cụ thể ở cuối video.`;
+    return `${title}: lợi ích rõ ràng khách nhận được hôm nay${angle}, kèm một lời mời chốt đơn cụ thể ở cuối video.${ground}`;
   }
   throw new Error(`ca "${shift}" không có chủ đề`);
 }
@@ -289,10 +308,15 @@ async function runLocked(args, queue, evidence, today) {
     kitTitle: (kitId === queue.kitId ? queue.kitTitle : null) || args.kitTitle || KITS[kitId]?.name || kitId,
     subtitle: "",
   };
-  const topic = buildTopic(shift, kitInfo, dayIndex);
+  // Ground chủ đề vào ảnh thật của kit (cache theo kit). Lỗi/không có ảnh thì chạy kiểu cũ.
+  const subject = await groundSubject(kitId, { kitTitle: kitInfo.kitTitle }).catch(() => null);
+  const topic = buildTopic(shift, kitInfo, dayIndex, subject);
   const notes = [];
 
-  const base = { shift, kitId, dayIndex, mode: args.mode, topic, outPath, dryWrite: args.dryWrite };
+  const base = {
+    shift, kitId, dayIndex, mode: args.mode, topic, outPath, dryWrite: args.dryWrite,
+    subject: subject ? { sanPham: subject.sanPham, chiTiet: subject.chiTiet, fromCache: subject.fromCache } : null,
+  };
 
   // 2. Đã xong hôm nay chưa? (chỉ tính bản do chính vòng lặp này ghi + hồ sơ retry đã done)
   const prog = readProgress(args.root, shift, today);
@@ -490,6 +514,9 @@ async function runLocked(args, queue, evidence, today) {
   if (!args.dryWrite) {
     try {
       if (check.ok) {
+        // Tiêu đề thật của video do Studio viết (script.json) — dùng cho tiêu đề đăng kênh,
+        // tránh cảnh tiêu đề lặp "Bán nông sản — Bán nông sản | SoKinL Studio".
+        const scriptTitle = readScriptTitle(projectId);
         const entry = {
           version: shift === "17h" ? "v2_17h_Pro" : "v1_6h_Basic",
           mode: shift === "17h" ? "marketer_marketing_conversion" : "casual_instant_social",
@@ -499,6 +526,7 @@ async function runLocked(args, queue, evidence, today) {
           durationSec: probe?.durationSec ?? null,
           projectId,
           topic,
+          ...(scriptTitle ? { scriptTitle } : {}),
           status: "READY_FOR_COMPARISON",
           source: "user-loop/chrome",
         };

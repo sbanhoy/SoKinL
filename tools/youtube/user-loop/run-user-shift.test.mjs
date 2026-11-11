@@ -188,3 +188,24 @@ test("16. listSamplePhotos: chỉ lấy ảnh, sắp theo tên, tôn trọng gi�
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("17. buildTopic: có subject thì chủ đề ghim đúng sản phẩm trong ảnh", () => {
+  const kit = { kitId: "farm", kitTitle: "Bán nông sản" };
+  const subject = { sanPham: "mít Thái", chiTiet: ["múi vàng", "vỏ gai", "bày mâm"] };
+  const t17 = buildTopic("17h", kit, 2, subject);
+  assert.match(t17, /mít Thái/, "phải nêu đúng sản phẩm nhìn thấy trong ảnh");
+  assert.match(t17, /múi vàng/);
+  assert.match(t17, /không được nói về thứ khác/);
+});
+
+test("18. buildTopic: không có subject thì giữ nguyên câu cũ (không phá hành vi)", () => {
+  const kit = { kitId: "farm", kitTitle: "Bán nông sản" };
+  assert.equal(buildTopic("17h", kit, 2), buildTopic("17h", kit, 2, null));
+});
+
+test("19. buildTopic: subject rỗng/không có sanPham thì không thêm câu ground", () => {
+  const kit = { kitId: "farm", kitTitle: "Bán nông sản" };
+  const plain = buildTopic("06h", kit, 2);
+  assert.equal(buildTopic("06h", kit, 2, {}), plain);
+  assert.equal(buildTopic("06h", kit, 2, { chiTiet: ["a"] }), plain);
+});

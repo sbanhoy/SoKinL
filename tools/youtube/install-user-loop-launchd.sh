@@ -8,6 +8,10 @@
 #   bash tools/youtube/install-user-loop-launchd.sh --print   # in plist, không ghi
 #   bash tools/youtube/install-user-loop-launchd.sh           # ghi plist, chưa nạp
 #   bash tools/youtube/install-user-loop-launchd.sh --arm      # ghi + nạp (bật lịch)
+#
+# Mỗi ca có 1 job chính + 1 job chạy lại (06h: 06:30/07:30 · 17h: 17:30/18:30). Job chạy lại
+# tự bỏ qua nếu hôm đó đã có video (guard already-done) và tự tiếp tục project đang dở nếu render
+# lần trước đứt giữa chừng, nên chạy lại không đẻ project rác.
 #   bash tools/youtube/install-user-loop-launchd.sh --remove   # gỡ sạch
 set -uo pipefail
 
@@ -112,7 +116,9 @@ if [ ! -f "$RUNNER" ]; then
 fi
 
 install_job "com.sokinl.user-shift-06h" "06h" "$(cal_plist dict 6:00)" "user-shift-06h"
+install_job "com.sokinl.user-shift-06h-retry" "06h" "$(cal_plist array 6:30 7:30)" "user-shift-06h-retry"
 install_job "com.sokinl.user-shift-17h" "17h" "$(cal_plist dict 17:00)" "user-shift-17h"
+install_job "com.sokinl.user-shift-17h-retry" "17h" "$(cal_plist array 17:30 18:30)" "user-shift-17h-retry"
 
 if [ "$MODE" != "--print" ]; then
   echo

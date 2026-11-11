@@ -76,3 +76,14 @@ Nghiệm thu máy đạt: `tmp/Ngay02_farm_v2_17h_Pro.mp4` 1080×1920 30fps 15.1
 md5 `69754f0d…` khác hẳn video mẫu (21s). Nhưng **chưa bật lịch** vì nội dung chưa khớp ảnh:
 kịch bản nói "rau vừa hái" trong khi ảnh kit là mít Thái. Cần bước ground chủ đề bằng vision
 (design §13.2) rồi chạy lại 17h, đạt mới `--arm`.
+
+## Nghiệm thu lần 2 (11/11 10:06) — đạt, đã bật lịch
+
+- `subject.mjs` gọi vision thật: nhận đúng "Mít Thái" + 3 chi tiết từ 2 khung hình kit farm (20s).
+- Chạy lại ca 17h: script "Mít Thái, thấy là thèm" — 5 cảnh đều nói mít (múi vàng cam, nguồn vườn,
+  chốt Zalo), khung hình khớp chữ. MP4 `tmp/Ngay02_farm_v2_17h_Pro.mp4` 1080×1920 14.8s có tiếng,
+  md5 `c31d277c…`, 4 ảnh thật của kit được đính, project `ban-nong-san-loi-ich-ro`.
+- Chạy lại lần 3 → `skipped:"already-done"`.
+- Cổng hợp đồng kit: `profile-intro` chặn `aspect_not_vertical`, `unboxing` chặn `missing_assets`.
+- Lịch: 4 job `com.sokinl.user-shift-{06h,17h}{,-retry}` đã nạp; 20:00 và 00:00 giữ nguyên.
+- Test: `tools/youtube/user-loop/*.test.mjs` 71/71.

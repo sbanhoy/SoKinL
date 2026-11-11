@@ -212,3 +212,8 @@ Topic 6h/17h lưu trong `candidate_6h.topic` / `candidate_17h.topic` để chứ
    lấy 2–3 frame từ `out/g3-samples/<kit>/master-9x16.mp4`, nhờ model mô tả sản phẩm + 3 chi tiết,
    cache theo kit ở `.agents/state/user-loop-kit-subject.json`) trước khi viết chủ đề.
    Đây là điều kiện để bật lịch: video phải khớp ảnh, không chỉ đúng khuôn.
+
+   **Đã làm (11/11 10:05):** `tools/youtube/user-loop/subject.mjs` + 9 test; gọi thật model vision
+   nhận đúng "Mít Thái" từ 2 khung hình của kit farm trong 20 giây; runner đã chèn mô tả sản phẩm
+   vào chủ đề hai ca và vào JSON tổng kết (`subject`). Thêm `readScriptTitle()` để tiêu đề đăng kênh
+   lấy theo tiêu đề Studio viết, không lặp tên kit.

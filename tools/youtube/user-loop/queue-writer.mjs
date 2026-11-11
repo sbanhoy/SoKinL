@@ -12,6 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { dateVN } from "./evidence.mjs";
 import { pushHistory } from "./topic-plan.mjs";
+import { internal60From } from "./rubric-score.mjs";
 
 export const BUILT_BY = "user-loop";
 
@@ -167,27 +168,66 @@ export function descriptionFor(candidate, kitTitle) {
  * Chấm rubric cho cả 2 ứng viên rồi chọn bản thắng (17h >= 06h thì 17h thắng — spec §7.3).
  * @param {{ queueFile:string, root?:string, rubric?:Function|Record<string,number>, dryRun?:boolean, kitTitle?:string }} args
  */
-export function pickWinner({ queueFile, root, rubric, dryRun = false, kitTitle = null }) {
+export function pickWinner({ queueFile, root, rubric, dryRun = false, kitTitle = null, baseline = null }) {
   const queue = readJson(queueFile);
+  /** Điểm rubric 100 của một candidate. Không có điểm thì null (KHÁC 0: 0 là "chấm rồi mà dở"). */
   const score = (c) => {
     if (!c || typeof c !== "object") return null;
-    if (typeof rubric === "function") return Number(rubric(c)) || 0;
+    if (typeof rubric === "function") {
+      const v = Number(rubric(c));
+      return Number.isFinite(v) ? v : null;
+    }
     if (rubric && typeof rubric === "object") {
       const hit = Object.entries(rubric).find(([k]) => c.version === k || k === c.videoPath);
       if (hit) return Number(hit[1]) || 0;
     }
-    return Number(c?.rubricThamMyV1_1?.diem ?? 0) || 0;
+    const v = Number(c?.rubricThamMyV1_1?.diem);
+    return Number.isFinite(v) ? v : null;
   };
+  const a1 = (c) => Number(c?.rubricThamMyV1_1?.muc?.A1);
+  const noiLuc = (c) => c?.rubricThamMyV1_1?.noi_luc || null;
+
   const c6 = queue.candidates?.candidate_6h || null;
   const c17 = queue.candidates?.candidate_17h || null;
   if (!c6 && !c17) return { ok: false, reason: "no_candidates", winner: null };
 
   const s6 = score(c6);
   const s17 = score(c17);
-  const winKey = c17 && (s17 >= (s6 ?? -1)) ? "candidate_17h" : "candidate_6h";
+
+  // Luật chọn (rubric đã khoá, HUONG-DAN-CHAM-AB-v1.1 §2.4):
+  //  - một bên chưa có điểm: bên có điểm thắng
+  //  - cả hai chưa có điểm: giữ 17h + đánh dấu pickFallback
+  //  - chênh < 2 điểm là HOÀ -> so A1 (trọng số 16); A1 bằng nhau thì 17h
+  //  - chênh >= 2 điểm: điểm cao thắng
+  let winKey;
+  let pickFallback = false;
+  let hoa = false;
+  if (s6 === null && s17 === null) {
+    winKey = "candidate_17h";
+    pickFallback = true;
+  } else if (s6 === null) {
+    winKey = "candidate_17h";
+  } else if (s17 === null) {
+    winKey = "candidate_6h";
+  } else if (Math.abs(s17 - s6) < 2) {
+    hoa = true;
+    const a1_6 = Number.isFinite(a1(c6)) ? a1(c6) : -1;
+    const a1_17 = Number.isFinite(a1(c17)) ? a1(c17) : -1;
+    winKey = a1_6 > a1_17 ? "candidate_6h" : "candidate_17h";
+  } else {
+    winKey = s17 > s6 ? "candidate_17h" : "candidate_6h";
+  }
+
   const win = winKey === "candidate_17h" ? c17 : c6;
   const lose = winKey === "candidate_17h" ? c6 : c17;
   const titleBase = kitTitle || queue.kitTitle || queue.kitId || "SoKinL";
+  const sWin = winKey === "candidate_17h" ? s17 : s6;
+  const sLose = winKey === "candidate_17h" ? s6 : s17;
+  const nLuc = noiLuc(win);
+  const internal = sWin !== null && nLuc ? internal60From({ noi_luc: nLuc, diem: sWin }) : null;
+  const baseDiem = baseline && queue.kitId && Number.isFinite(Number(baseline[queue.kitId]?.diem))
+    ? Number(baseline[queue.kitId].diem)
+    : null;
 
   const next = JSON.parse(JSON.stringify(queue));
   const nWin = next.candidates[winKey];
@@ -197,10 +237,11 @@ export function pickWinner({ queueFile, root, rubric, dryRun = false, kitTitle =
     next.candidates[loseKey] = {
       ...next.candidates[loseKey],
       status: "REJECTED",
-      rejectionReason: `[REJECTED - Thua A/B (${winKey === "candidate_17h" ? s6 : s17}/100 vs ${winKey === "candidate_17h" ? s17 : s6}/100)]`,
+      rejectionReason: pickFallback
+        ? "[REJECTED - chưa chấm được điểm, giữ 17h]"
+        : `[REJECTED - Thua A/B (${sLose ?? "chưa chấm"}/100 vs ${sWin ?? "chưa chấm"}/100${hoa ? ", hoà theo A1" : ""})]`,
     };
   }
-  const winnerScore = winKey === "candidate_17h" ? s17 : s6;
   next.selectedWinner = {
     status: "READY_FOR_20H_UPLOAD",
     version: win.version,
@@ -208,8 +249,14 @@ export function pickWinner({ queueFile, root, rubric, dryRun = false, kitTitle =
     videoPath: win.videoPath,
     filePath: win.filePath || win.videoPath,
     durationSec: win.durationSec ?? null,
-    internalScore: Number((((winnerScore || 0) / 100) * 6).toFixed(2)),
-    rubricScore100: winnerScore,
+    internalScore: internal,
+    rubricScore100: sWin,
+    mucA1: Number.isFinite(a1(win)) ? a1(win) : null,
+    baselineDiem: baseDiem,
+    deltaVsBaseline: baseDiem !== null && sWin !== null ? Number((sWin - baseDiem).toFixed(1)) : null,
+    unstable: Boolean(win?.rubricThamMyV1_1?.unstable),
+    pickFallback,
+    hoa,
     madeForKids: false,
     playlistTitle: `SoKinL AI · ${titleBase}`,
     title: titleFor(win, titleBase),
@@ -220,8 +267,8 @@ export function pickWinner({ queueFile, root, rubric, dryRun = false, kitTitle =
   next.status = "READY_FOR_20H_UPLOAD";
   next.updatedAt = new Date().toISOString();
 
-  if (dryRun) return { ok: true, dryRun: true, winner: winKey, scores: { candidate_6h: s6, candidate_17h: s17 }, backup: null };
+if (dryRun) return { ok: true, dryRun: true, winner: winKey, hoa, pickFallback, scores: { candidate_6h: s6, candidate_17h: s17 }, backup: null };
   const backup = backupQueue({ queueFile, root });
   writeJson(queueFile, next);
-  return { ok: true, dryRun: false, winner: winKey, scores: { candidate_6h: s6, candidate_17h: s17 }, backup };
+  return { ok: true, dryRun: false, winner: winKey, hoa, pickFallback, scores: { candidate_6h: s6, candidate_17h: s17 }, backup };
 }

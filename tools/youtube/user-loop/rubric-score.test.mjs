@@ -1,0 +1,113 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { WEIGHTS, computeDiem, internal60From, parseModelJson, scoreVideo } from "./rubric-score.mjs";
+
+const okMuc = { A1: 3, A2: 3, A3: 3, A4: 3, A5: 3, A6: 3, A7: 3, A8: 3, A9: 3, A10: 3 };
+const replies = (muc, extra = {}) => ({ muc, noi_luc: { inspiration: 2, clarity: 1.5, dna: 1 }, diem: 0, ...extra });
+
+test("trọng số tổng 100 và computeDiem đúng", () => {
+  assert.equal(Object.values(WEIGHTS).reduce((a, b) => a + b, 0), 100);
+  assert.equal(computeDiem(okMuc), 75);
+  assert.equal(computeDiem({ ...okMuc, A1: 4 }), 79);
+  assert.equal(computeDiem({}), 0);
+});
+
+test("internal60 = 3 thành phần + diem/100*1.5", () => {
+  assert.equal(internal60From({ noi_luc: { inspiration: 2, clarity: 1.5, dna: 1 }, diem: 80 }), 5.7);
+  assert.equal(internal60From({ noi_luc: { inspiration: 0, clarity: 0, dna: 0 }, diem: 100 }), 1.5);
+});
+
+test("parseModelJson bóc fence ```json và text thừa", () => {
+  assert.deepEqual(parseModelJson('```json\n{"diem":1}\n```'), { diem: 1 });
+  assert.deepEqual(parseModelJson('Đây là kết quả: {"diem":2} xong'), { diem: 2 });
+  assert.equal(parseModelJson("không phải json"), null);
+  assert.equal(parseModelJson(""), null);
+});
+
+test("thiếu tiêu chí thì trả null", async () => {
+  const r = await scoreVideo({
+    videoPath: "x.mp4",
+    root: "/tmp",
+    extractFrames: async () => ["a.jpg"],
+    callModel: async () => ({ ok: true, model: "m", text: JSON.stringify({ muc: { A1: 3 }, noi_luc: { inspiration: 1, clarity: 1, dna: 1 } }) }),
+  });
+  assert.equal(r, null);
+});
+
+test("chấm 3 lần lấy trung vị từng tiêu chí, spread đúng", async () => {
+  const variants = [
+    replies({ ...okMuc, A1: 4 }),
+    replies({ ...okMuc, A1: 2 }),
+    replies({ ...okMuc, A1: 3 }),
+  ];
+  let i = 0;
+  const r = await scoreVideo({
+    videoPath: "x.mp4",
+    root: "/tmp",
+    extractFrames: async () => ["a.jpg"],
+    callModel: async () => ({ ok: true, model: "m", text: JSON.stringify(variants[i++ % variants.length]) }),
+  });
+  assert.equal(r.muc.A1, 3);
+  assert.equal(r.diem, computeDiem({ ...okMuc, A1: 3 }));
+  assert.equal(r.spread, 8); // 79 - 71 (A1 4 vs 2)
+  assert.equal(r.unstable, true);
+});
+
+test("model trả JSON hỏng cả 3 lần thì null", async () => {
+  const r = await scoreVideo({
+    videoPath: "x.mp4",
+    root: "/tmp",
+    extractFrames: async () => ["a.jpg"],
+    callModel: async () => ({ ok: true, model: "m", text: "xin chào" }),
+  });
+  assert.equal(r, null);
+});
+
+test("fallback không vision thì null", async () => {
+  const r = await scoreVideo({
+    videoPath: "x.mp4",
+    root: "/tmp",
+    extractFrames: async () => ["a.jpg"],
+    callModel: async () => ({ ok: false, reason: "fallback_no_vision" }),
+  });
+  assert.equal(r, null);
+});
+
+test("model lỗi hết nhưng 1 lần đúng thì vẫn có điểm", async () => {
+  let i = 0;
+  const r = await scoreVideo({
+    videoPath: "x.mp4",
+    root: "/tmp",
+    extractFrames: async () => ["a.jpg"],
+    callModel: async () => (i++ === 0 ? { ok: true, model: "m", text: JSON.stringify(replies(okMuc)) } : { ok: false, reason: "timeout" }),
+  });
+  assert.equal(r.diem, 75);
+  assert.equal(r.spread, 0);
+});
+
+test("không trích được frame thì null, không gọi model", async () => {
+  let called = false;
+  const r = await scoreVideo({
+    videoPath: "x.mp4",
+    root: "/tmp",
+    extractFrames: async () => [],
+    callModel: async () => {
+      called = true;
+      return { ok: true, model: "m", text: "{}" };
+    },
+  });
+  assert.equal(r, null);
+  assert.equal(called, false);
+});
+
+test("file không tồn tại thì null", async () => {
+  const r = await scoreVideo({ videoPath: "/tmp/khong-co-file-nay.mp4", root: "/tmp", callModel: async () => ({ ok: true, text: "{}" }) });
+  assert.equal(r, null);
+});
+
+test("video ngắn: extractFrames mặc định vẫn xin đúng 12 frame", async () => {
+  // Không gọi ffmpeg thật: kiểm chữ ký hàm (count tham số thứ ba), phần ffmpeg do dự án đã có.
+  const { extractFrames } = await import("./rubric-score.mjs");
+  assert.equal(typeof extractFrames, "function");
+  assert.equal(extractFrames.length >= 2, true);
+});

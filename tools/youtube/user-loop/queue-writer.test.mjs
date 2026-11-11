@@ -232,3 +232,64 @@ test("recordTopicUse dryRun không ghi file", () => {
   recordTopicUse({ queueFile: file, kitId: "tech", angle: "x", shift: "06h", date: "2026-11-11", root: dir, dryRun: true });
   assert.equal(fs.readFileSync(file, "utf8"), before);
 });
+
+// --- Luật chọn thắng theo rubric v1.1 + điểm nội lực kết hợp ---
+const mkScore = (d, a1) => ({ diem: d, muc: { A1: a1 }, noi_luc: { inspiration: 2, clarity: 1.5, dna: 1 }, unstable: false, at: "2026-11-11T00:00:00Z" });
+function runPick({ c6, c17 }) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "qw-pick-"));
+  const file = path.join(dir, "queue.json");
+  const wrap = (s, version) =>
+    s ? { version, filePath: `tmp/${version}.mp4`, ...(s === "unscored" ? {} : { rubricThamMyV1_1: s }) } : null;
+  fs.writeFileSync(file, JSON.stringify({ kitId: "tech", kitTitle: "Giải thích công nghệ", candidates: { candidate_6h: wrap(c6, "v1_6h_Basic"), candidate_17h: wrap(c17, "v2_17h_Pro") } }));
+  const r = pickWinner({ queueFile: file, root: dir });
+  return { ...r, selectedWinner: JSON.parse(fs.readFileSync(file, "utf8")).selectedWinner };
+}
+
+test("hoà <2 điểm thì so A1; A1 cao hơn thắng", () => {
+  assert.equal(runPick({ c6: mkScore(78, 2), c17: mkScore(79, 3) }).winner, "candidate_17h");
+  assert.equal(runPick({ c6: mkScore(79, 4), c17: mkScore(78, 2) }).winner, "candidate_6h");
+});
+
+test("hoà và A1 bằng nhau thì 17h thắng, cờ hoa = true", () => {
+  const r = runPick({ c6: mkScore(78, 3), c17: mkScore(79, 3) });
+  assert.equal(r.winner, "candidate_17h");
+  assert.equal(r.hoa, true);
+});
+
+test("chênh >=2 điểm: điểm cao thắng, không xét A1", () => {
+  assert.equal(runPick({ c6: mkScore(70, 4), c17: mkScore(72.5, 0) }).winner, "candidate_17h");
+  assert.equal(runPick({ c6: mkScore(80, 0), c17: mkScore(70, 4) }).winner, "candidate_6h");
+});
+
+test("một bên chưa chấm thì bên kia thắng", () => {
+  assert.equal(runPick({ c6: "unscored", c17: mkScore(70, 2) }).winner, "candidate_17h");
+  assert.equal(runPick({ c6: mkScore(70, 2), c17: "unscored" }).winner, "candidate_6h");
+});
+
+test("không có candidate nào thì no_candidates", () => {
+  assert.equal(runPick({ c6: null, c17: null }).ok, false);
+});
+
+test("cả hai chưa chấm: giữ 17h, pickFallback true", () => {
+  const r = runPick({ c6: "unscored", c17: "unscored" });
+  assert.equal(r.winner, "candidate_17h");
+  assert.equal(r.pickFallback, true);
+});
+
+test("internalScore = noi_luc + diem/100*1.5, ghi baseline/delta khi có mốc", () => {
+  const r = runPick({ c6: mkScore(80, 3), c17: null });
+  assert.equal(r.selectedWinner.internalScore, 5.7);
+  assert.equal(r.selectedWinner.rubricScore100, 80);
+  assert.equal(r.selectedWinner.mucA1, 3);
+  assert.equal(r.selectedWinner.deltaVsBaseline, null);
+});
+
+test("có baseline: deltaVsBaseline tính đúng", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "qw-pick-base-"));
+  const file = path.join(dir, "queue.json");
+  fs.writeFileSync(file, JSON.stringify({ kitId: "tech", candidates: { candidate_6h: { version: "v1_6h_Basic", filePath: "tmp/a.mp4", rubricThamMyV1_1: mkScore(80, 3) }, candidate_17h: null } }));
+  pickWinner({ queueFile: file, root: dir, baseline: { tech: { diem: 76 } } });
+  const w = JSON.parse(fs.readFileSync(file, "utf8")).selectedWinner;
+  assert.equal(w.baselineDiem, 76);
+  assert.equal(w.deltaVsBaseline, 4);
+});

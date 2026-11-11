@@ -12,7 +12,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { scoreVideo, ROOT } from "./rubric-score.mjs";
+import { scoreVideo, probe, ROOT } from "./rubric-score.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_OUT = path.join(ROOT, "sokinl-ai/data/kit-baseline-rubric.json");
@@ -67,10 +67,18 @@ export async function buildBaseline({
   const out = {};
   const missing = [];
   const failed = [];
+  const invalid = [];
   for (const kitId of ids) {
     const sample = path.join(root, "out/g3-samples", kitId, "master-9x16.mp4");
     if (!fs.existsSync(sample)) {
       missing.push(kitId);
+      continue;
+    }
+    // Rubric v1.1 viết cho 1080x1920. Mẫu khác khung (vd stickman-meme 1080x1080) thì KHÔNG dùng
+    // làm mốc, vì chấm nó bằng thang của video dọc là so lệch hệ.
+    const dims = probe(sample);
+    if (dims && (dims.width !== 1080 || dims.height !== 1920)) {
+      invalid.push({ kitId, width: dims.width, height: dims.height });
       continue;
     }
     let score = null;
@@ -101,7 +109,7 @@ export async function buildBaseline({
     fs.writeFileSync(tmp, JSON.stringify(out, null, 2) + "\n", "utf8");
     fs.renameSync(tmp, outFile);
   }
-  return { ok: failed.length === 0, count: Object.keys(out).length, missing, failed, outFile };
+  return { ok: failed.length === 0 && invalid.length === 0, count: Object.keys(out).length, missing, failed, invalid, outFile };
 }
 
 const invokedDirectly = (() => {

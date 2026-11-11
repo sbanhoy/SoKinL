@@ -14,6 +14,7 @@ import {
   checkOutput,
   buildTopic,
   listSamplePhotos,
+  recordShiftOutcome,
 } from "./run-user-shift.mjs";
 
 const SCRIPT = path.resolve("tools/youtube/user-loop/run-user-shift.mjs");
@@ -232,4 +233,40 @@ test("buildTopic không có angle thì giữ đúng câu cũ (tương thích)", 
   const kit = { kitTitle: "Bán nông sản" };
   assert.match(buildTopic("06h", kit, 2), /một câu chuyện thật của người làm nghề/);
   assert.match(buildTopic("17h", kit, 2), /lợi ích rõ ràng khách nhận được hôm nay/);
+});
+
+
+// --- Cờ --no-score + ghi bài học (Task 7) ---
+test("parseArgs nhận --no-score, mặc định false", () => {
+  assert.equal(parseArgs(["--shift", "06h", "--no-score"]).noScore, true);
+  assert.equal(parseArgs(["--shift", "17h"]).noScore, false);
+});
+
+test("recordShiftOutcome ghi 1 bài học, thêm quyết định nội lực, chạy lại không nhân đôi", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "rso-"));
+  const stateDir = path.join(dir, ".agents", "state");
+  fs.mkdirSync(stateDir, { recursive: true });
+  const queueFile = path.join(stateDir, "daily-publish-queue.json");
+  const ledgerFile = path.join(stateDir, "sokinl-intelligence-ledger.json");
+  const score = { diem: 78, muc: { A1: 3 }, ly_do: {}, flaws: ["x"], noi_luc: { inspiration: 2, clarity: 1.5, dna: 1 }, luat_cho_luot_sau: ["luật A"], unstable: false, spread: 1, at: "2026-11-11T00:00:00Z" };
+  fs.writeFileSync(queueFile, JSON.stringify({
+    dayIndex: 3, round: 1, kitId: "tech", kitTitle: "Giải thích công nghệ", status: "AWAITING_17H_PRO_AND_AB_SELECTION",
+    candidates: { candidate_6h: { version: "v1_6h_Basic", filePath: "tmp/a.mp4", rubricThamMyV1_1: score }, candidate_17h: null },
+    selectedWinner: { version: "v1_6h_Basic" },
+  }));
+  fs.writeFileSync(ledgerFile, JSON.stringify({ dailyLessonsLearned: [], ownerDecisionsLocked: { scoringRubricLocked: true } }));
+
+  const args = { root: dir, queueFile, ledgerFile, shift: "06h", kitId: "tech", today: "2026-11-11", dayIndex: 3, round: 1, angleId: "chi-phi-that", score, baseline: { tech: { diem: 76 } } };
+  const r1 = recordShiftOutcome(args);
+  assert.equal(r1.lesson.replaced, false);
+  assert.equal(r1.owner.written, true);
+  const r2 = recordShiftOutcome(args);
+  assert.equal(r2.lesson.replaced, true);
+  assert.equal(r2.owner.written, false);
+
+  const led = JSON.parse(fs.readFileSync(ledgerFile, "utf8"));
+  assert.equal(led.dailyLessonsLearned.length, 1);
+  assert.equal(led.dailyLessonsLearned[0].topicCluster, "chi-phi-that");
+  assert.equal(led.dailyLessonsLearned[0].baselineDiem, 76);
+  assert.equal(led.ownerDecisionsLocked.scoringRubric.internalComposition.approvedBy, "anh Long");
 });

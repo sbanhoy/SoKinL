@@ -26,6 +26,9 @@ import { runShift17h } from "./steps-17h.mjs";
 import { acquireLock, releaseLock, readProgress, writeProgress } from "./lock.mjs";
 import { alreadyDone, writeCandidate, pickWinner, recordFailure, recordTopicUse } from "./queue-writer.mjs";
 import { pickAngle } from "./topic-plan.mjs";
+import { scoreVideo, internal60From } from "./rubric-score.mjs";
+import { readBaseline } from "./kit-baseline.mjs";
+import { buildLessonEntry, appendLesson, ensureOwnerDecision } from "./ledger-writer.mjs";
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 export const DEFAULT_STUDIO_URL = "http://127.0.0.1:4317";
@@ -74,10 +77,12 @@ export function parseArgs(argv = []) {
   if (shift !== "06h" && shift !== "17h") throw new Error(USAGE);
 
   const root = val("root") ? path.resolve(val("root")) : ROOT;
+  const noScore = argv.includes("--no-score");
   const dayRaw = val("day");
   const timeoutRaw = val("timeout-min");
   const args = {
     shift,
+    noScore,
     dryWrite: argv.includes("--dry-write"),
     url: (val("url") || DEFAULT_STUDIO_URL).replace(/\/+$/, ""),
     root,
@@ -301,6 +306,42 @@ export async function main(argv = process.argv.slice(2)) {
   } finally {
     releaseLock(lock.file);
   }
+}
+
+/**
+ * Ghi kết quả một ca vào sổ não: dựng bài học từ điểm của ca này + điểm candidate còn lại đang có
+ * trong queue, append vào `dailyLessonsLearned`, và bảo đảm quyết định "nội lực kết hợp" đã có mặt.
+ * Tách riêng để test được mà không cần Chrome/Studio.
+ */
+export function recordShiftOutcome({
+  root,
+  queueFile,
+  ledgerFile,
+  shift,
+  kitId,
+  today,
+  dayIndex,
+  round = 1,
+  angleId = null,
+  score = null,
+  baseline = null,
+}) {
+  const queue = JSON.parse(fs.readFileSync(queueFile, "utf8"));
+  const scores = shift === "06h" ? { candidate_6h: score } : { candidate_17h: score };
+  const entry = buildLessonEntry({
+    queue,
+    scores,
+    baselineDiem: baseline && kitId && baseline[kitId] ? Number(baseline[kitId].diem) : null,
+    unstable: Boolean(score?.unstable),
+    date: today,
+    round,
+    day: dayIndex,
+    angleId,
+    shift,
+  });
+  const lesson = appendLesson({ ledgerFile, entry, root });
+  const owner = ensureOwnerDecision({ ledgerFile, root });
+  return { entry, lesson, owner };
 }
 
 async function runLocked(args, queue, evidence, today) {
@@ -527,6 +568,30 @@ async function runLocked(args, queue, evidence, today) {
         // Tiêu đề thật của video do Studio viết (script.json) — dùng cho tiêu đề đăng kênh,
         // tránh cảnh tiêu đề lặp "Bán nông sản — Bán nông sản | SoKinL Studio".
         const scriptTitle = readScriptTitle(projectId);
+        // Chấm điểm thẩm mỹ + nội lực bằng LLM. Lỗi/timeout thì KHÔNG chặn đăng: điểm null,
+        // pickWinner rơi về luật fallback và Telegram vẫn báo một dòng.
+        let score = null;
+        if (!args.noScore) {
+          try {
+            score = await scoreVideo({ videoPath: result.mp4Path, kitId, shift, root: args.root });
+          } catch (err) {
+            notes.push(`chấm điểm lỗi: ${redact(err.message)}`);
+          }
+          if (!score) notes.push("không chấm được điểm (LLM lỗi/timeout) — vẫn đăng, A/B dùng fallback");
+        }
+        const rubric = score
+          ? {
+              diem: score.diem,
+              muc: score.muc,
+              ly_do: score.ly_do,
+              flaws: score.flaws,
+              noi_luc: score.noi_luc,
+              luat_cho_luot_sau: score.luat_cho_luot_sau,
+              unstable: score.unstable,
+              spread: score.spread,
+              at: score.at,
+            }
+          : null;
         const entry = {
           version: shift === "17h" ? "v2_17h_Pro" : "v1_6h_Basic",
           mode: shift === "17h" ? "marketer_marketing_conversion" : "casual_instant_social",
@@ -539,9 +604,13 @@ async function runLocked(args, queue, evidence, today) {
           ...(scriptTitle ? { scriptTitle } : {}),
           status: "READY_FOR_COMPARISON",
           source: "user-loop/chrome",
+          rubricThamMyV1_1: rubric,
+          internalScore6: score ? { total: internal60From(score), max: 6.0 } : null,
+          topicCluster: angle.id,
         };
         const wrote = writeCandidate({ queueFile: args.queueFile, shift, entry, root: args.root });
-        const pick = pickWinner({ queueFile: args.queueFile, root: args.root, kitTitle: kitInfo.kitTitle });
+        const baseline = readBaseline(path.join(args.root, "sokinl-ai/data/kit-baseline-rubric.json"));
+        const pick = pickWinner({ queueFile: args.queueFile, root: args.root, kitTitle: kitInfo.kitTitle, baseline });
         const topicUse = recordTopicUse({
           queueFile: args.queueFile,
           kitId,
@@ -550,6 +619,36 @@ async function runLocked(args, queue, evidence, today) {
           date: today,
           root: args.root,
         });
+        let lesson = null;
+        try {
+          const ledgerFile = path.join(args.root, ".agents", "state", "sokinl-intelligence-ledger.json");
+          if (fs.existsSync(ledgerFile)) {
+            lesson = recordShiftOutcome({
+              root: args.root,
+              queueFile: args.queueFile,
+              ledgerFile,
+              shift,
+              kitId,
+              today,
+              dayIndex,
+              round: queue.round || 1,
+              angleId: angle.id,
+              score,
+              baseline,
+            });
+          }
+        } catch (err) {
+          notes.push(`không ghi được bài học: ${redact(err.message)}`);
+        }
+        summary.rubric = rubric
+          ? {
+              diem: rubric.diem,
+              baseline: baseline && kitId && baseline[kitId] ? Number(baseline[kitId].diem) : null,
+              delta: pick.selectedWinner ? pick.selectedWinner.deltaVsBaseline ?? null : null,
+              unstable: rubric.unstable,
+            }
+          : null;
+        summary.lesson = lesson ? { written: true, replaced: lesson.lesson.replaced } : null;
         summary.queue = {
           wroteCandidate: wrote.status,
           backup: wrote.backup,

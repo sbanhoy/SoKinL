@@ -238,6 +238,60 @@ export function readLedger(file = LEDGER_FILE) {
   return JSON.parse(fs.readFileSync(file, "utf8"));
 }
 
+/** Ngày VN (YYYY-MM-DD) của một ISO timestamp. */
+function vnDay(iso) {
+  try {
+    return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh", dateStyle: "short" }).format(new Date(iso));
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Cụm chủ đề (góc kể) của một video: ưu tiên field gắn sẵn, không có thì tra bài học cùng ngày + kit.
+ * Trả null nếu không xác định được, để không bịa cụm.
+ */
+export function clusterForVideo(video, ledger, kitId = null) {
+  if (video?.topicCluster) return String(video.topicCluster);
+  const day = video?.publishedAt ? vnDay(video.publishedAt) : null;
+  if (!day) return null;
+  const lessons = Array.isArray(ledger?.dailyLessonsLearned) ? ledger.dailyLessonsLearned : [];
+  for (let i = lessons.length - 1; i >= 0; i--) {
+    const l = lessons[i];
+    if (!l || !l.topicCluster) continue;
+    if (kitId && l.kitId !== kitId) continue;
+    if (l.date === day) return String(l.topicCluster);
+  }
+  return null;
+}
+
+/** Cộng dồn số liệu theo cụm chủ đề. Chỉ tính `score` khi có >= 3 video để không bịa từ 1 mẫu. */
+function accumulateTopicClusters(ledger, videos, kitId) {
+  const list = Array.isArray(videos) ? videos.filter((v) => v && v.videoId) : [];
+  if (!list.length) return;
+  ledger.topicClusters = ledger.topicClusters || {};
+  for (const v of list) {
+    const cluster = clusterForVideo(v, ledger, kitId);
+    if (!cluster) continue;
+    const cur = ledger.topicClusters[cluster] || {
+      n: 0, viewsTotal: 0, likesTotal: 0, commentsTotal: 0, retentionTotal: 0, videoIds: [],
+    };
+    cur.n += 1;
+    cur.viewsTotal += Number(v.views || 0);
+    cur.likesTotal += Number(v.likes || 0);
+    cur.commentsTotal += Number(v.comments || 0);
+    cur.retentionTotal += Number(v.retention || v.averageViewPercentage || 0);
+    if (!cur.videoIds.includes(v.videoId)) cur.videoIds.push(v.videoId);
+    if (cur.n >= 3) {
+      const avgViews = cur.viewsTotal / cur.n;
+      cur.avgViews = Number(avgViews.toFixed(1));
+      cur.score = Number((Math.min(1, avgViews / TARGETS.viewsPerVideo) * 4).toFixed(2));
+      cur.scoredAt = new Date().toISOString();
+    }
+    ledger.topicClusters[cluster] = cur;
+  }
+}
+
 /**
  * Ghi kết quả vào ledger: mục youtubePublicPerformance + điểm theo kit, và cập nhật
  * điểm của bài học gần nhất trùng kitId (youtubePublicPerformance + total).
@@ -259,6 +313,7 @@ export function applyToLedger(ledger, payload) {
   if (kitId) ledger.youtubeByKit[kitId] = { subtotal: result.subtotal, computedAt: snap.computedAt, videoCount: result.videoCount };
   ledger.loopConfig = ledger.loopConfig || {};
   ledger.loopConfig.lastMetricsAt = snap.computedAt;
+  accumulateTopicClusters(ledger, payload.videos, kitId);
 
   const lessons = Array.isArray(ledger.dailyLessonsLearned) ? ledger.dailyLessonsLearned : [];
   let updatedLesson = null;

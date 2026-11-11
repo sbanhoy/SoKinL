@@ -7,6 +7,7 @@ import {
   normalizeVideo,
   scoreFromStats,
   applyToLedger,
+  clusterForVideo,
 } from "./metrics.mjs";
 
 test("đọc thời lượng ISO 8601 của YouTube", () => {
@@ -144,4 +145,30 @@ test("schema phiên Gemini: điểm nội lực ở abEvaluation.winner.internal
   assert.equal(updatedLesson.total10, Number((5.3 + result.subtotal).toFixed(2)));
   assert.equal(updatedLesson.v1Score, undefined, "không được tạo v1Score rác");
   assert.deepEqual(updatedLesson.aiEvolutionRuleForNextRun, ["LUẬT AI #1", "LUẬT AI #2"], "không được ghi đè luật của Gemini");
+});
+
+// --- Cụm chủ đề: cộng dồn, chỉ cho điểm khi đủ 3 video ---
+test("applyToLedger cộng dồn topicClusters, chưa cho điểm khi n<3", () => {
+  const ledger = { topicClusters: {} };
+  const payload = {
+    kitId: "tech", ids: ["v1"], computedAt: "2026-11-11T10:00:00Z",
+    result: { subtotal: 1.2, videoCount: 1 },
+    videos: [{ videoId: "v1", topicCluster: "chi-phi-that", views: 1000, likes: 10, comments: 2 }],
+  };
+  applyToLedger(ledger, payload);
+  assert.equal(ledger.topicClusters["chi-phi-that"].n, 1);
+  assert.equal(ledger.topicClusters["chi-phi-that"].score, undefined);
+  applyToLedger(ledger, payload);
+  applyToLedger(ledger, payload);
+  const c = ledger.topicClusters["chi-phi-that"];
+  assert.equal(c.n, 3);
+  assert.equal(c.avgViews, 1000);
+  assert.equal(typeof c.score, "number");
+});
+
+test("clusterForVideo tra bài học cùng ngày + kit khi video không có field", () => {
+  const ledger = { dailyLessonsLearned: [{ date: "2026-11-11", kitId: "tech", topicCluster: "be-hieu-lam" }] };
+  assert.equal(clusterForVideo({ videoId: "v1", publishedAt: "2026-11-11T12:00:00+07:00" }, ledger, "tech"), "be-hieu-lam");
+  assert.equal(clusterForVideo({ videoId: "v1", publishedAt: "2026-11-09T12:00:00+07:00" }, ledger, "tech"), null);
+  assert.equal(clusterForVideo({ videoId: "v1", topicCluster: "x" }, ledger, "tech"), "x");
 });

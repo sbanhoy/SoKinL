@@ -169,6 +169,10 @@ export function writeOwnerDecision(ledger, { approvedAt = "2026-11-11" } = {}) {
     formula: "internal60 = inspiration + clarity + dna + diem_tham_my/100*1.5",
     approvedBy: "anh Long",
     approvedAt,
+    // Ngưỡng hoà A/B: anh Long chốt 11/11/2026 GIỮ 2 điểm dù nhiễu chấm đo được 0-7,5 điểm.
+    // video bất ổn thì đánh cờ `unstable` để báo cáo, không tự nới ngưỡng.
+    abTieThreshold: 2,
+    abTieThresholdNote: "giữ 2 điểm (anh Long chốt 2026-11-11), nhiễu được ghi bằng cờ unstable",
   };
   return next;
 }

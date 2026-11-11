@@ -236,3 +236,15 @@ Ghi quyết định này vào `ownerDecisionsLocked.scoringRubric.internalCompos
 Hệ quả được chấp nhận: từ 11/11 trở đi `total10` đo được đủ 10 điểm (nội lực chấm hằng ngày + YouTube
 chấm theo chu kỳ 41 ngày). Lịch sử `total10` trước 11/11 chỉ có 2 mốc, không so trực tiếp được, khi
 báo cáo phải ghi rõ mốc ngày để không lẫn.
+
+### Ngưỡng hoà A/B: GIỮ 2 ĐIỂM (anh Long chốt 11/11/2026 12:18)
+
+Số đo thực tế: nhiễu giữa 3-5 lần chấm cùng một video là 0 đến 7,5 điểm. Ngưỡng hoà của rubric v1.1
+là chênh dưới 2 điểm (rồi so A1). Anh chốt **giữ nguyên 2 điểm**, không nới theo nhiễu, vì:
+- nới ngưỡng là đổi luật xếp hạng đã khoá, sẽ phải chấm lại lịch sử;
+- nhiễu đã được ghi minh bạch bằng cờ `unstable` (spread > 2) ở candidate, `selectedWinner` và bài học,
+  nên chỗ nào chọn thắng trong vùng nhiễu đều truy được.
+
+Hệ quả chấp nhận: những cặp chênh 2-7 điểm vẫn có thể đổi người thắng nếu chấm lại. Cách xử lý về sau
+(không làm lần này): chấm thêm lần nữa cho video `unstable` khi cần chốt, hoặc dùng trung vị của nhiều
+ngày thay vì một lần chấm.

@@ -256,6 +256,17 @@ test("hoà và A1 bằng nhau thì 17h thắng, cờ hoa = true", () => {
   assert.equal(r.hoa, true);
 });
 
+test("biên ngưỡng hoà: 1,9 điểm là hoà, đúng 2,0 điểm KHÔNG phải hoà", () => {
+  // 1,9 điểm: hoà -> xét A1 (6h A1 cao hơn nên 6h thắng dù điểm thấp hơn)
+  const hoa = runPick({ c6: mkScore(78, 4), c17: mkScore(79.9, 2) });
+  assert.equal(hoa.hoa, true);
+  assert.equal(hoa.winner, "candidate_6h");
+  // đúng 2,0: không hoà -> điểm cao thắng
+  const khongHoa = runPick({ c6: mkScore(78, 4), c17: mkScore(80, 2) });
+  assert.equal(khongHoa.hoa, false);
+  assert.equal(khongHoa.winner, "candidate_17h");
+});
+
 test("chênh >=2 điểm: điểm cao thắng, không xét A1", () => {
   assert.equal(runPick({ c6: mkScore(70, 4), c17: mkScore(72.5, 0) }).winner, "candidate_17h");
   assert.equal(runPick({ c6: mkScore(80, 0), c17: mkScore(70, 4) }).winner, "candidate_6h");

@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { writeCandidate, pickWinner, alreadyDone, titleFor, recordTopicUse } from "./queue-writer.mjs";
+import { writeCandidate, pickWinner, alreadyDone, titleFor, recordTopicUse, setDayTopic, pushTopicUse } from "./queue-writer.mjs";
 
 const TODAY = "2026-11-10";
 
@@ -231,6 +231,64 @@ test("recordTopicUse dryRun không ghi file", () => {
   const before = fs.readFileSync(file, "utf8");
   recordTopicUse({ queueFile: file, kitId: "tech", angle: "x", shift: "06h", date: "2026-11-11", root: dir, dryRun: true });
   assert.equal(fs.readFileSync(file, "utf8"), before);
+});
+
+// --- dayTopic: một chủ đề dùng cho cả 2 ca trong ngày (hàm thuần, không đụng file) ---
+const DAY_ENTRY = {
+  title: "Ba mẹ chọn sữa hạt cho con mùa lạnh",
+  demo: { sanPham: "Sữa hạt", chiTiet: ["không đường", "hộp 180ml"] },
+  beats: ["nỗi lo mùa lạnh", "cách chọn", "cách dùng"],
+  keywords: ["sữa hạt", "mùa lạnh", "cho con"],
+  index: 1,
+  generation: 2,
+};
+
+test("setDayTopic: giữ queue gốc, trả bản sao có dayTopic đủ trường, setAt theo tham số", () => {
+  const queue = { kitId: "farm", dayIndex: 2, candidates: {} };
+  const before = JSON.parse(JSON.stringify(queue));
+  const next = setDayTopic(queue, DAY_ENTRY, { at: "2026-11-12T06:00:00+07:00" });
+  assert.notEqual(next, queue);
+  assert.deepEqual(queue, before);
+  assert.equal(next.dayTopic.kitId, "farm");
+  assert.equal(next.dayTopic.index, 1);
+  assert.equal(next.dayTopic.generation, 2);
+  assert.equal(next.dayTopic.title, DAY_ENTRY.title);
+  assert.deepEqual(next.dayTopic.entry, DAY_ENTRY);
+  assert.notEqual(next.dayTopic.entry, DAY_ENTRY);
+  assert.equal(next.dayTopic.setAt, "2026-11-12T06:00:00+07:00");
+});
+
+test("pushTopicUse: append đúng một mục, gọi hai lần thì 2 mục theo thứ tự", () => {
+  const q1 = setDayTopic({ kitId: "farm" }, DAY_ENTRY, { at: "2026-11-12T06:00:00+07:00" });
+  const before = JSON.parse(JSON.stringify(q1));
+  const q2 = pushTopicUse(q1, { shift: "06h", videoPath: "tmp/a.mp4", at: "2026-11-12T06:30:00+07:00" });
+  const q3 = pushTopicUse(q2, { shift: "17h", videoPath: "tmp/b.mp4", at: "2026-11-12T17:30:00+07:00" });
+  assert.deepEqual(q1, before);
+  assert.equal(q2.dayTopic.uses.length, 1);
+  assert.deepEqual(q2.dayTopic.uses[0], {
+    shift: "06h",
+    videoPath: "tmp/a.mp4",
+    at: "2026-11-12T06:30:00+07:00",
+  });
+  assert.equal(q3.dayTopic.uses.length, 2);
+  assert.deepEqual(q3.dayTopic.uses.map((u) => u.shift), ["06h", "17h"]);
+  assert.equal(q3.dayTopic.uses[1].videoPath, "tmp/b.mp4");
+});
+
+test("pushTopicUse: thiếu videoPath/at thì ghi null, không ném", () => {
+  const q = setDayTopic({ kitId: "farm" }, DAY_ENTRY);
+  const next = pushTopicUse(q, { shift: "17h" });
+  assert.deepEqual(next.dayTopic.uses[0], { shift: "17h", videoPath: null, at: null });
+});
+
+test("pushTopicUse: queue chưa có dayTopic -> bản sao y nguyên, không có uses, không ném", () => {
+  const queue = { kitId: "tech", candidates: { candidate_6h: null } };
+  const before = JSON.parse(JSON.stringify(queue));
+  const next = pushTopicUse(queue, { shift: "06h" });
+  assert.notEqual(next, queue);
+  assert.deepEqual(queue, before);
+  assert.deepEqual(next, before);
+  assert.equal("dayTopic" in next, false);
 });
 
 // --- Luật chọn thắng theo rubric v1.1 + điểm nội lực kết hợp ---

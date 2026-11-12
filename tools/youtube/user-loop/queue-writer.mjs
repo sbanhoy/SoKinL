@@ -30,6 +30,11 @@ function writeJson(file, data) {
   fs.writeFileSync(file, JSON.stringify(data, null, 2) + "\n", "utf8");
 }
 
+/** Bản sao sâu của dữ liệu JSON; không đụng object truyền vào. */
+function cloneJson(value) {
+  return value === undefined ? undefined : JSON.parse(JSON.stringify(value));
+}
+
 /**
  * Gốc workspace của một file queue: `<X>/.agents/state/queue.json` -> `<X>`.
  * Nhờ vậy bản sao lưu luôn nằm trong `tmp/` của ĐÚNG workspace chứa queue (kể cả queue fixture).
@@ -131,6 +136,61 @@ export function recordTopicUse({ queueFile, kitId, angle, shift, date, root, dry
   const backup = backupQueue({ queueFile, root });
   writeJson(queueFile, next);
   return { ok: true, dryRun: false, backup };
+}
+
+/**
+ * Đặt chủ đề của ngày vào queue: một chủ đề dùng cho CẢ ca 06h và 17h của cùng kit
+ * để phép so A/B cùng đề bài. Hàm THUẦN: không đọc/ghi file, không sửa object vào.
+ *
+ * `entry` là topic của kho (`title`, `demo`, `beats`, `keywords`) đã gắn thêm
+ * `index` (vị trí trong kho) và `generation` (đời của kit trong kho). Cũng nhận
+ * thẳng kết quả `{ entry, index, generation }` của `pickTopic()`.
+ * `setAt` lấy từ `at` truyền vào, không có thì lấy giờ hiện tại.
+ *
+ * @param {object} queue
+ * @param {object} entry
+ * @param {{ at?: string|null }} [opts]
+ * @returns {object} bản sao queue có `dayTopic`
+ */
+export function setDayTopic(queue, entry, { at = null } = {}) {
+  const source = entry && typeof entry === "object" ? entry : {};
+  const topic = source.entry && typeof source.entry === "object" ? source.entry : source;
+  const next = cloneJson(queue && typeof queue === "object" ? queue : {});
+  next.dayTopic = {
+    kitId: source.kitId ?? next.kitId ?? null,
+    index: Number.isInteger(source.index) ? source.index : null,
+    generation: Number.isInteger(source.generation)
+      ? source.generation
+      : Number.isInteger(next.generation)
+        ? next.generation
+        : 1,
+    title: typeof topic.title === "string" ? topic.title : null,
+    entry: cloneJson(topic),
+    setAt: at ?? new Date().toISOString(),
+  };
+  return next;
+}
+
+/**
+ * Ghi thêm một lần dùng chủ đề của ngày vào `queue.dayTopic.uses` (mảng, tạo nếu chưa có).
+ * Hàm THUẦN: không đọc/ghi file, không sửa object vào. Queue chưa có `dayTopic`
+ * thì trả bản sao y nguyên, không ném.
+ *
+ * @param {object} queue
+ * @param {{ shift: string, videoPath?: string|null, at?: string|null }} use
+ * @returns {object} bản sao queue có thêm mục `uses`
+ */
+export function pushTopicUse(queue, { shift, videoPath = null, at = null } = {}) {
+  if (!queue || typeof queue !== "object") return queue;
+  const next = cloneJson(queue);
+  const day = next.dayTopic;
+  if (!day || typeof day !== "object" || Array.isArray(day)) return next;
+  const uses = Array.isArray(day.uses) ? day.uses : [];
+  next.dayTopic = {
+    ...day,
+    uses: [...uses, { shift: shift ?? null, videoPath: videoPath ?? null, at: at ?? null }],
+  };
+  return next;
 }
 
 /** Tiêu đề đăng kênh: "<tên kit> — <ý chính 6–10 từ> | SoKinL Studio" (không còn chữ "video mẫu"). */

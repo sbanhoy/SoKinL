@@ -158,12 +158,30 @@ export function ensureDayTopic(queue, { kitId, bank, shift, dayIndex } = {}) {
   if (day && typeof day === "object" && day.kitId === kitId) {
     const index = Number.isInteger(day.index) ? day.index : null;
     const topics = bank?.kits?.[kitId]?.topics;
-    const entry = index !== null && Array.isArray(topics) ? topics[index] : null;
-    if (!entry || typeof entry !== "object") {
-      // Kho hiện tại không còn mục đã ghim (bị sinh lại/đổi thứ tự): để ca chạy đường cũ.
+    const inBank = index !== null && Array.isArray(topics) ? topics[index] : null;
+    const bankEntry = inBank && typeof inBank === "object" ? inBank : null;
+    // Mục đã ghim vẫn còn trong ảnh chụp queue: dùng nó làm chốt chặn khi kho đổi.
+    const stored = day.entry && typeof day.entry === "object" ? day.entry : null;
+    const titleDrift = Boolean(
+      stored?.title && bankEntry?.title && String(stored.title) !== String(bankEntry.title),
+    );
+    if (!bankEntry || titleDrift) {
+      // Kho bị sinh lại/đổi thứ tự hoặc mất mục: giữ đúng đề của ngày bằng entry đã lưu
+      // trong queue (cùng ngày = cùng đề bài), không để ca rơi về buildTopic.
+      if (stored) {
+        return {
+          topic: topicPrompt(stored, { shift, dayIndex }),
+          entry: stored,
+          index: day.index ?? null,
+          fresh: false,
+          reused: true,
+          // Kho không còn khớp chỗ đã ghim (mất mục / mục đổi tên): caller phải ghi log.
+          mismatch: true,
+        };
+      }
       return { topic: null, entry: null, index: day.index ?? null, fresh: false };
     }
-    return { topic: topicPrompt(entry, { shift, dayIndex }), entry, index, fresh: false };
+    return { topic: topicPrompt(bankEntry, { shift, dayIndex }), entry: bankEntry, index, fresh: false };
   }
 
   const picked = pickTopic(bank, kitId);
@@ -175,6 +193,56 @@ export function ensureDayTopic(queue, { kitId, bank, shift, dayIndex } = {}) {
     fresh: true,
     exhausted: picked.exhausted,
   };
+}
+
+/**
+ * Bật cờ "kho cạn, cần sinh đời mới" cho một kit (thuần): trả bank MỚI, không sửa bank vào.
+ * Ca 00h `--next` đọc đúng cờ này để biết mà sinh thêm chủ đề.
+ *
+ * @param {object} bank
+ * @param {string} kitId
+ * @returns {object} bank mới
+ */
+export function withNeedsNextGeneration(bank, kitId) {
+  const source = bank && typeof bank === "object" ? bank : emptyBank();
+  return {
+    ...source,
+    kits: { ...(source.kits || {}), [kitId]: { ...(source.kits?.[kitId] || {}), needsNextGeneration: true } },
+  };
+}
+
+/**
+ * Ghim chủ đề của ngày vào queue (thuần): trả queue MỚI có `dayTopic`, không đọc/ghi file.
+ * Bọc `setDayTopic` để chỗ gọi không phải tự lắp shape `{ entry, index, kitId, generation }`.
+ *
+ * @param {object} queue
+ * @param {{ kitId?:string, entry?:object, index?:number|null, generation?:number|null, at?:string|null }} args
+ * @returns {object} bản sao queue có `dayTopic`
+ */
+export function pinDayTopic(queue, { kitId, entry, index, generation, at } = {}) {
+  return setDayTopic(queue, { kitId, entry, index, generation }, { at: at ?? null });
+}
+
+/**
+ * Ghi lần dùng chủ đề sau khi render xong (thuần): trả bank MỚI đã đánh dấu mục `index`
+ * là "used" và GIỮ NGUYÊN cờ `needsNextGeneration` của kit.
+ *
+ * Cờ sinh tiếp là trạng thái của kit, không của mục; `markTopicUsed` vốn đã spread bank,
+ * nhưng chỗ gọi từng truyền ảnh chụp cũ (đọc trước khi bật cờ) nên cờ bị xoá. Ở đây ghi
+ * rõ lại hợp đồng đó để một test thuần khoá được hành vi.
+ *
+ * @param {{ bank?:object, kitId:string, index:number, shift?:string, videoPath?:string|null, at?:string|null }} args
+ * @returns {object} bank mới
+ */
+export function applyPostRenderTopicUse({ bank, kitId, index, shift, videoPath, at } = {}) {
+  const source = bank && typeof bank === "object" ? bank : emptyBank();
+  const next = markTopicUsed(source, kitId, index, { at, shift, videoPath });
+  const needs = source?.kits?.[kitId]?.needsNextGeneration;
+  const kit = next.kits?.[kitId];
+  if (needs !== undefined && kit && kit.needsNextGeneration !== needs) {
+    next.kits = { ...next.kits, [kitId]: { ...kit, needsNextGeneration: needs } };
+  }
+  return next;
 }
 
 /** ffprobe JSON -> số đo dùng được để kiểm. */
@@ -452,22 +520,30 @@ async function runLocked(args, queue, evidence, today) {
     return { summary, exitCode: 0 };
   }
   // Chủ đề của ngày: ghim vào queue để ca sau dùng đúng đề bài; hết chủ đề thì xin sinh đời mới.
+  if (dayTopic.mismatch) {
+    notes.push(`chủ đề ngày lệch kho (dùng entry đã ghim trong queue): kit=${kitId} index=${dayTopic.index}`);
+    console.log(`[user-loop ${shift}] chủ đề ngày lệch kho, dùng entry đã ghim (kit=${kitId} index=${dayTopic.index})`);
+  }
+  // Cờ sinh tiếp của kit: ghi ngay khi kho cạn để ca 00h `--next` biết mà sinh đời mới.
+  let bankWithFlag = bank;
+  if (dayTopic.exhausted) {
+    bankWithFlag = withNeedsNextGeneration(bank, kitId);
+    if (!args.dryWrite) {
+      try {
+        writeBank(BANK_FILE, bankWithFlag);
+      } catch (err) {
+        notes.push(`không ghi được cờ sinh tiếp: ${redact(err.message)}`);
+        console.log(`[user-loop ${shift}] LỖI không ghi được cờ sinh tiếp: ${redact(err.message)}`);
+      }
+    }
+  }
   if (dayTopic.fresh && dayTopic.entry) {
     try {
-      queue = setDayTopic(queue, { entry: dayTopic.entry, index: dayTopic.index, kitId });
+      queue = pinDayTopic(queue, { kitId, entry: dayTopic.entry, index: dayTopic.index });
       saveQueue({ queueFile: args.queueFile, queue, root: args.root, dryRun: args.dryWrite });
     } catch (err) {
       notes.push(`không ghi được chủ đề ngày: ${redact(err.message)}`);
-    }
-  }
-  if (dayTopic.exhausted && !args.dryWrite) {
-    try {
-      writeBank(BANK_FILE, {
-        ...bank,
-        kits: { ...(bank.kits || {}), [kitId]: { ...(bank.kits?.[kitId] || {}), needsNextGeneration: true } },
-      });
-    } catch (err) {
-      notes.push(`không ghi được cờ sinh tiếp: ${redact(err.message)}`);
+      console.log(`[user-loop ${shift}] LỖI không ghi được chủ đề ngày: ${redact(err.message)}`);
     }
   }
   // 3. Retry RESUME: hồ sơ của lần chạy hỏng trong ngày -> mở lại đúng Project, không tạo project mới.
@@ -694,9 +770,34 @@ async function runLocked(args, queue, evidence, today) {
             const currentQueue = JSON.parse(fs.readFileSync(args.queueFile, "utf8"));
             const withUse = pushTopicUse(currentQueue, { shift, videoPath: result.mp4Path, at: today });
             saveQueue({ queueFile: args.queueFile, queue: withUse, root: args.root });
-            writeBank(BANK_FILE, markTopicUsed(bank, kitId, dayTopic.index, { at: today, shift, videoPath: result.mp4Path }));
+            // Đọc LẠI kho ngay trước khi ghi: cờ `needsNextGeneration` vừa bật ở trên phải còn
+            // sau lần ghi này. Dùng ảnh chụp `bank` cũ (đọc trước khi bật cờ) sẽ xoá mất cờ.
+            let latestBank = bankWithFlag;
+            try {
+              latestBank = readBank(BANK_FILE);
+            } catch (err) {
+              notes.push(`không đọc lại được kho trước khi ghi dùng chủ đề: ${redact(err.message)}`);
+              console.log(
+                `[user-loop ${shift}] CẢNH BÁO không đọc lại được kho, ghi bằng ảnh chụp trong bộ nhớ: ${redact(err.message)}`,
+              );
+            }
+            if (dayTopic.exhausted && latestBank?.kits?.[kitId]) {
+              latestBank = withNeedsNextGeneration(latestBank, kitId);
+            }
+            writeBank(
+              BANK_FILE,
+              applyPostRenderTopicUse({
+                bank: latestBank,
+                kitId,
+                index: dayTopic.index,
+                shift,
+                videoPath: result.mp4Path,
+                at: today,
+              }),
+            );
           } catch (err) {
             notes.push(`không ghi được dùng chủ đề: ${redact(err.message)}`);
+            console.log(`[user-loop ${shift}] LỖI không ghi được dùng chủ đề: ${redact(err.message)}`);
           }
         }
         const baseline = readBaseline(path.join(args.root, "sokinl-ai/data/kit-baseline-rubric.json"));
@@ -765,6 +866,8 @@ async function runLocked(args, queue, evidence, today) {
     }
   }
 
+  // Ghi chú lỗi ghi file (kho/queue) phải ra được log của ca, không im lặng nuốt.
+  if (notes.length) summary.notes = notes;
   logLine(args.root, shift, summary);
   console.log(evidence.summary(summary));
   return { summary, exitCode: check.ok ? 0 : 1 };

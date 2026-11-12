@@ -17,8 +17,12 @@ import {
   recordShiftOutcome,
   progressDoneForShift,
   ensureDayTopic,
+  pinDayTopic,
+  applyPostRenderTopicUse,
+  withNeedsNextGeneration,
 } from "./run-user-shift.mjs";
 import { saveQueue } from "./queue-writer.mjs";
+import { readBank, writeBank } from "../topic-bank/store.mjs";
 
 const SCRIPT = path.resolve("tools/youtube/user-loop/run-user-shift.mjs");
 
@@ -344,8 +348,23 @@ test("ensureDayTopic: gọi lần 2 cùng kit dùng đúng mục cũ, không b�
   assert.doesNotMatch(r.topic, /Chanh mật ong/);
 });
 
-test("ensureDayTopic: dayTopic trỏ ra ngoài kho (index lệch) -> topic null, giữ index cũ", () => {
-  const queue = { dayTopic: { kitId: "farm", index: 9, entry: { title: "Mục đã mất" } } };
+test("ensureDayTopic: dayTopic lệch kho (index ra ngoài) -> dựng lại đề từ entry đã ghim", () => {
+  const queue = {
+    dayTopic: { kitId: "farm", index: 9, title: "Mục đã mất", entry: { title: "Mục đã mất", demo: { sanPham: "Mật ong rừng" } } },
+  };
+  const r = ensureDayTopic(queue, { kitId: "farm", bank: bankFixture(), shift: "06h", dayIndex: 2 });
+  // Fix round 1: kho mất mục thì KHÔNG rơi về buildTopic, vẫn dùng đúng đề đã ghim trong queue.
+  assert.notEqual(r.topic, null);
+  assert.match(r.topic, /Mục đã mất/);
+  assert.equal(r.entry.title, "Mục đã mất");
+  assert.equal(r.index, 9);
+  assert.equal(r.fresh, false);
+  assert.equal(r.reused, true);
+  assert.equal(r.mismatch, true);
+});
+
+test("ensureDayTopic: dayTopic mất mục + không có entry đã lưu -> topic null (rơi về buildTopic)", () => {
+  const queue = { dayTopic: { kitId: "farm", index: 9 } };
   const r = ensureDayTopic(queue, { kitId: "farm", bank: bankFixture(), shift: "06h", dayIndex: 2 });
   assert.equal(r.topic, null);
   assert.equal(r.entry, null);
@@ -410,4 +429,91 @@ test("saveQueue: dryRun không ghi file, không sao lưu", () => {
   assert.equal(r.backup, null);
   assert.equal(fs.readFileSync(queueFile, "utf8"), before);
   assert.equal(fs.existsSync(path.join(dir, "tmp")), false);
+});
+
+// --- Fix round 1: seam hậu-render + ghim dayTopic (khoá đúng chỗ bug Critical 1) ---
+
+test("pinDayTopic: queue mới có dayTopic đủ kitId/index/generation, không sửa queue vào", () => {
+  const queue = { kitId: "farm", generation: 3, dayTopic: { kitId: "farm", index: 0 } };
+  const next = pinDayTopic(queue, {
+    kitId: "farm",
+    entry: { title: "Gạo ST25", demo: { sanPham: "Gạo ST25" } },
+    index: 1,
+    generation: 4,
+    at: "2026-11-12T01:00:00.000Z",
+  });
+  assert.notEqual(next, queue);
+  assert.equal(next.dayTopic.kitId, "farm");
+  assert.equal(next.dayTopic.index, 1);
+  assert.equal(next.dayTopic.generation, 4);
+  assert.equal(next.dayTopic.title, "Gạo ST25");
+  assert.equal(next.dayTopic.setAt, "2026-11-12T01:00:00.000Z");
+  assert.equal(next.dayTopic.entry.title, "Gạo ST25");
+  // queue vào giữ nguyên (hàm thuần)
+  assert.equal(queue.dayTopic.index, 0);
+  assert.equal(queue.generation, 3);
+});
+
+test("pinDayTopic: thiếu generation thì lấy generation của queue", () => {
+  const next = pinDayTopic({ kitId: "farm", generation: 3 }, { kitId: "farm", entry: { title: "X" }, index: 0 });
+  assert.equal(next.dayTopic.generation, 3);
+  assert.equal(next.dayTopic.index, 0);
+});
+
+test("applyPostRenderTopicUse: giữ needsNextGeneration + đánh dấu used/usedShifts", () => {
+  const bank = bankFixture();
+  bank.kits.farm.needsNextGeneration = true;
+  const next = applyPostRenderTopicUse({
+    bank,
+    kitId: "farm",
+    index: 1,
+    shift: "06h",
+    videoPath: "/tmp/a.mp4",
+    at: "2026-11-12",
+  });
+  assert.equal(next.kits.farm.needsNextGeneration, true);
+  assert.equal(next.kits.farm.topics[1].status, "used");
+  assert.deepEqual(next.kits.farm.topics[1].usedShifts, ["06h"]);
+  assert.deepEqual(next.kits.farm.topics[1].videoPaths, ["/tmp/a.mp4"]);
+  // bank vào không bị đánh dấu (hàm thuần)
+  assert.equal(bank.kits.farm.topics[1].status, "fresh");
+});
+
+test("applyPostRenderTopicUse: exhausted + render xong thì kho trên đĩa vẫn còn needsNextGeneration", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "bank-"));
+  const bankFile = path.join(dir, ".agents", "state", "kit-topic-bank.json");
+  // Ảnh chụp ca đọc lúc đầu (17h/06h): kho chưa có cờ.
+  writeBank(bankFile, bankFixture());
+  const staleBank = readBank(bankFile);
+
+  // Ca cạn đề -> bật cờ rồi ghi kho.
+  writeBank(bankFile, {
+    ...staleBank,
+    kits: { ...staleBank.kits, farm: { ...staleBank.kits.farm, needsNextGeneration: true } },
+  });
+
+  // Sau render: runLocked phải đọc LẠI kho rồi mới ghi lần dùng.
+  const latest = readBank(bankFile);
+  const next = applyPostRenderTopicUse({ bank: latest, kitId: "farm", index: 0, shift: "06h", videoPath: "/tmp/a.mp4", at: "2026-11-12" });
+  writeBank(bankFile, next);
+
+  const after = readBank(bankFile);
+  assert.equal(after.kits.farm.needsNextGeneration, true);
+  assert.equal(after.kits.farm.topics[0].status, "used");
+
+  // Đúng cơ chế hỏng cũ: ghi bằng ảnh chụp đọc trước khi bật cờ thì cờ biến mất.
+  const wrong = applyPostRenderTopicUse({ bank: staleBank, kitId: "farm", index: 0, shift: "06h" });
+  assert.equal(wrong.kits.farm.needsNextGeneration, undefined);
+});
+
+test("withNeedsNextGeneration + applyPostRenderTopicUse: ảnh chụp cũ vẫn giữ cờ sau lần ghi dùng chủ đề", () => {
+  const stale = bankFixture();
+  const flagged = withNeedsNextGeneration(stale, "farm");
+  assert.equal(flagged.kits.farm.needsNextGeneration, true);
+  // bank vào không bị sửa (hàm thuần)
+  assert.equal(stale.kits.farm.needsNextGeneration, undefined);
+  // Cùng một object vừa bật cờ vừa ghi lần dùng -> cờ còn nguyên, đây là hình dạng runLocked.
+  const next = applyPostRenderTopicUse({ bank: flagged, kitId: "farm", index: 0, shift: "17h", at: "2026-11-12" });
+  assert.equal(next.kits.farm.needsNextGeneration, true);
+  assert.equal(next.kits.farm.topics[0].status, "used");
 });

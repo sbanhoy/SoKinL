@@ -173,4 +173,6 @@ test("titleFor: không có dayTopic thì giữ đường cũ (tên kit + scriptT
 - Giọng: 40/41 kit có 3 vế kết khác kiểu; vế `nên biết`/`không nên bỏ qua`/`đừng` = 42/39/40. Vòng sinh đầu lệch (31/45 dồn 2 vế, 3 câu khuôn `"X với 3 cách"`) nên đã siết prompt rồi chạy lại toàn bộ (commit `6eebe33`).
 - Soi tay 8 kit + điểm yếu còn lại: `docs/research/kit-topic-bank-review.md`.
 - Ca khô 17h: `ok:true`, `skipped:"already-done"` (ca hôm nay đã chạy trước thay đổi); đường ghi `dayTopic.title` khoá bằng test `queue-writer.test.mjs` (setDayTopic + titleFor).
+- Review nhánh độc lập (subagent): PASS, 5/5 điểm rủi ro đạt. Sửa thêm commit `c41a786`: nhánh tiêu đề cũ chưa áp trần 100 ký tự (đo 117/121 -> nay 72/75/96) + 2 test nói sai điều mình đo. Test: 52/52 · 148/148.
+- Nợ đã biết, không sửa: (a) ngày chuyển đổi queue có `candidate_6h` mà chưa có `dayTopic` thì 2 ca lệch đề; (b) `dayTopic` thiếu `entry` khi queue sửa tay -> đề và tiêu đề lệch. Chi tiết + lý do trong `docs/research/kit-topic-bank-review.md`.
 - Lệch so với plan gốc, có chủ đích: trần từ 14 → 18 (mẫu của anh dài 17 từ) · `tmp/fill-topic-bank.sh` → `tmp/regen-topic-bank.sh` (pha A + pha B).

@@ -206,8 +206,43 @@ export function pushTopicUse(queue, { shift, videoPath = null, at = null } = {})
   return next;
 }
 
-/** Tiêu đề đăng kênh: "<tên kit> — <ý chính 6–10 từ> | SoKinL Studio" (không còn chữ "video mẫu"). */
-export function titleFor(candidate, kitTitle) {
+/** Hậu tố thương hiệu gắn vào mọi tiêu đề đăng kênh (16 ký tự). */
+const BRAND_SUFFIX = " | SoKinL Studio";
+
+/**
+ * Cắt chuỗi theo ranh giới từ: không cắt giữa từ, không để khoảng trắng hay dấu câu lơ lửng ở cuối.
+ * @param {string} text
+ * @param {number} max
+ * @returns {string}
+ */
+function truncateAtWord(text, max) {
+  const flat = String(text ?? "").replace(/\s+/g, " ").trim();
+  if (flat.length <= max) return flat;
+  const cut = flat.slice(0, max);
+  const lastSpace = cut.lastIndexOf(" ");
+  const head = lastSpace > 0 ? cut.slice(0, lastSpace) : cut;
+  return head.replace(/[\s,;:.!?-]+$/, "").trim();
+}
+
+/**
+ * Tiêu đề đăng kênh.
+ *
+ * Có tên chủ đề của ngày (`dayTopicTitle`) thì tiêu đề đúng là "<tên chủ đề> | SoKinL Studio",
+ * cắt phần chủ đề ở ranh giới từ để tổng không quá `maxLength` (YouTube chặn 100 ký tự).
+ * Không có thì giữ đường cũ: "<tên kit> — <ý chính 6–10 từ> | SoKinL Studio".
+ *
+ * @param {object} candidate
+ * @param {string} [kitTitle]
+ * @param {{ dayTopicTitle?: string|null, maxLength?: number }} [opts]
+ * @returns {string}
+ */
+export function titleFor(candidate, kitTitle, opts = {}) {
+  const dayTopicTitle = String(opts.dayTopicTitle ?? "").replace(/\s+/g, " ").trim();
+  if (dayTopicTitle) {
+    const maxLength = Number.isFinite(opts.maxLength) && opts.maxLength > 0 ? opts.maxLength : 100;
+    const budget = Math.max(1, maxLength - BRAND_SUFFIX.length);
+    return `${truncateAtWord(dayTopicTitle, budget)}${BRAND_SUFFIX}`;
+  }
   // Ưu tiên tiêu đề Studio viết cho kịch bản; không có mới cắt từ topic.
   const scriptTitle = String(candidate?.scriptTitle || "").replace(/\s+/g, " ").trim();
   if (scriptTitle) {
@@ -332,7 +367,7 @@ export function pickWinner({ queueFile, root, rubric, dryRun = false, kitTitle =
     hoa,
     madeForKids: false,
     playlistTitle: `SoKinL AI · ${titleBase}`,
-    title: titleFor(win, titleBase),
+    title: titleFor(win, titleBase, { dayTopicTitle: queue.dayTopic?.title ?? null }),
     description: descriptionFor(win, titleBase),
     projectId: win.projectId || null,
     decidedAt: new Date().toISOString(),

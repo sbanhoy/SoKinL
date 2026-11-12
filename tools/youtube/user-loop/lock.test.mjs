@@ -123,8 +123,17 @@ test("6. không dry-write: kit bị chặn thì ghi failedRenderKits + tạo .ba
     assert.equal(Array.isArray(after.failedRenderKits), true);
     assert.equal(after.failedRenderKits.at(-1).reason, "kit_contract_blocked");
     assert.equal(after.failedRenderKits.at(-1).shift, "user-17h");
-    const baks = fs.readdirSync(path.join(dir, "tmp")).filter((f) => /^queue\.bak-\d{4}/.test(f));
-    assert.equal(baks.length, 1, "phải sao lưu queue trước khi ghi");
+    // Số bản sao lưu phụ thuộc kho chủ đề: có kho thì ca ghim chủ đề ngày (một lần ghi) rồi mới
+    // ghi failedRenderKits (lần ghi thứ hai). Điều bắt buộc là PHẢI sao lưu trước lần ghi đầu,
+    // và bản sớm nhất phải là queue nguyên bản.
+    const baks = fs
+      .readdirSync(path.join(dir, "tmp"))
+      .filter((f) => /^queue\.bak-\d{4}/.test(f))
+      .sort();
+    assert.ok(baks.length >= 1, "phải sao lưu queue trước khi ghi");
+    const first = JSON.parse(fs.readFileSync(path.join(dir, "tmp", baks[0]), "utf8"));
+    assert.equal(first.kitId, "profile-intro");
+    assert.deepEqual(first.candidates, {});
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }

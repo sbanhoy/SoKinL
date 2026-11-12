@@ -362,3 +362,62 @@ test("có baseline: deltaVsBaseline tính đúng", () => {
   assert.equal(w.baselineDiem, 76);
   assert.equal(w.deltaVsBaseline, 4);
 });
+
+test("titleFor: ưu tiên tên chủ đề của ngày + hậu tố brand, ≤100 ký tự", () => {
+  const topic = "Stanley Quencher H2.0 cho nhân viên văn phòng cần mang nước cả ngày";
+  const t = titleFor({ scriptTitle: "Tiêu đề Studio viết" }, "Bán nông sản", { dayTopicTitle: topic });
+  assert.equal(t, `${topic} | SoKinL Studio`);
+  assert.ok(t.length <= 100);
+});
+
+test("titleFor: tên chủ đề dài bị cắt ở ranh giới từ, vẫn đúng hậu tố", () => {
+  const long =
+    "Nhân viên văn phòng Hà Nội chọn ứng dụng giao cơm trưa nhanh và rẻ cho cả tuần làm việc kéo dài";
+  const t = titleFor({}, "Kit", { dayTopicTitle: long.repeat(3) });
+  assert.ok(t.length <= 100, t);
+  assert.ok(t.endsWith(" | SoKinL Studio"), t);
+  const base = t.slice(0, t.length - " | SoKinL Studio".length);
+  assert.ok(base.length > 0, t);
+  assert.ok(!/\s$/.test(base), "không để khoảng trắng cuối");
+  assert.ok(long.startsWith(base), `phần giữ lại phải là đầu câu: ${base}`);
+  assert.ok(/\S$/.test(base), "không cắt giữa từ");
+});
+
+test("titleFor: dayTopicTitle dùng luôn, không còn tiền tố tên kit", () => {
+  const t = titleFor({}, "Bán nông sản", { dayTopicTitle: "Mẻ vườn vừa hái sáng nay" });
+  assert.ok(!t.startsWith("Bán nông sản — "), t);
+});
+
+test("titleFor: dayTopicTitle rỗng hoặc toàn khoảng trắng thì giữ đường cũ", () => {
+  const a = titleFor({ scriptTitle: "Mẻ vườn vừa hái sáng nay" }, "Bán nông sản", { dayTopicTitle: "" });
+  const b = titleFor({ scriptTitle: "Mẻ vườn vừa hái sáng nay" }, "Bán nông sản", { dayTopicTitle: "   " });
+  assert.equal(a, b);
+  assert.ok(a.startsWith("Bán nông sản — "), a);
+});
+
+test("pickWinner: tiêu đề lấy đúng chủ đề đã ghim trong queue.dayTopic", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "qw-days-"));
+  try {
+    const queueFile = path.join(dir, "queue.json");
+    const queue = {
+      kitId: "farm",
+      kitTitle: "Bán nông sản",
+      dayIndex: 3,
+      dayTopic: { kitId: "farm", index: 1, generation: 1, title: "Mẻ vườn vừa hái sáng nay cho mẹ đi chợ sớm", entry: {}, setAt: "2026-11-12T00:00:00.000Z" },
+      candidates: {
+        candidate_6h: { version: "v1", videoPath: "/tmp/a.mp4", status: "READY", scriptTitle: "Tiêu đề Studio viết" },
+        candidate_17h: { version: "v2", videoPath: "/tmp/b.mp4", status: "READY" },
+      },
+    };
+    fs.writeFileSync(queueFile, JSON.stringify(queue, null, 2) + "\n");
+
+    const res = pickWinner({ queueFile, scores: { candidate_6h: { diem: 70 }, candidate_17h: { diem: 60 } } });
+    assert.equal(res.ok, true, JSON.stringify(res));
+
+    const after = JSON.parse(fs.readFileSync(queueFile, "utf8"));
+    assert.equal(after.selectedWinner.title, "Mẻ vườn vừa hái sáng nay cho mẹ đi chợ sớm | SoKinL Studio");
+    assert.ok(after.selectedWinner.title.length <= 100);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

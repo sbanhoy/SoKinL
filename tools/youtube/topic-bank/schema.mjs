@@ -3,7 +3,9 @@
 
 export const TOPIC = Object.freeze({
   MIN_WORDS: 8,
-  MAX_WORDS: 20,
+  MAX_WORDS: 14,
+  // Trần tiêu đề YouTube: 100 ký tự, trừ hậu tố brand " | SoKinL Studio" (16) còn 84; đặt 80 cho an toàn.
+  MAX_CHARS: 80,
   BEATS: 3,
   KEYWORDS_MIN: 3,
   KEYWORDS_MAX: 5,
@@ -85,6 +87,11 @@ export function validateTopic(topic, { kitId, seenTitles = [] } = {}) {
     if (words < TOPIC.MIN_WORDS || words > TOPIC.MAX_WORDS) {
       errors.push(
         `title phải ${TOPIC.MIN_WORDS}-${TOPIC.MAX_WORDS} từ, đang có ${words} từ`,
+      );
+    }
+    if (topic.title.trim().length > TOPIC.MAX_CHARS) {
+      errors.push(
+        `title tối đa ${TOPIC.MAX_CHARS} ký tự, đang có ${topic.title.trim().length}`,
       );
     }
     if (!hasVietnamese(topic.title)) {

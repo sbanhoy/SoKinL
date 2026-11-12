@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { validateTopic, validateKitTopics, countWords, hasVietnamese } from "./schema.mjs";
+import { validateTopic, validateKitTopics, countWords, hasVietnamese, TOPIC } from "./schema.mjs";
 
 const good = () => ({
   title: "Shop thời trang ra mắt bộ sưu tập thu đông cho dân văn phòng",
@@ -44,4 +44,31 @@ test("trùng đề bài với kho hiện có là hỏng", () => {
 test("một kit phải đủ 3 chủ đề và không trùng nhau", () => {
   assert.equal(validateKitTopics([good(), good(), good()], { kitId: "comic" }).ok, false);
   assert.equal(validateKitTopics([good(), good(), good()], { kitId: "comic" }).errors.some((e) => /trùng/.test(e)), true);
+});
+
+test("title quá 80 ký tự bị chặn: biên 80 không lỗi ký tự, 81 mới lỗi", () => {
+  assert.equal(TOPIC.MAX_CHARS, 80);
+
+  // Câu 80 ký tự thật (15 từ) nên chỉ được soi ở luật ký tự, không soi luật số từ.
+  const ok80 = "Thương hiệu mỹ phẩm nội địa chọn chiến dịch TikTok chuyên nghiệp nhóm khách hàng";
+  const bad81 = "Thương hiệu mỹ phẩm nội địa chọn chiến dịch TikTok chuyên nghiệp nhóm khách nhanh";
+  assert.equal(ok80.length, 80);
+  assert.equal(bad81.length, 81);
+
+  const r80 = validateTopic({ ...good(), title: ok80 }, { kitId: "comic" });
+  assert.equal(r80.errors.some((e) => /80 ký tự/.test(e)), false, r80.errors.join("; "));
+
+  const r81 = validateTopic({ ...good(), title: bad81 }, { kitId: "comic" });
+  assert.equal(r81.ok, false);
+  assert.ok(r81.errors.some((e) => /80 ký tự/.test(e)), r81.errors.join("; "));
+});
+
+test("title quá 14 từ bị chặn", () => {
+  const title = "Shop thời trang ra mắt bộ sưu tập thu đông cho dân văn phòng thành phố lớn";
+  assert.equal(countWords(title), 17);
+  assert.ok(title.length <= 80);
+
+  const r = validateTopic({ ...good(), title }, { kitId: "comic" });
+  assert.equal(r.ok, false);
+  assert.ok(r.errors.some((e) => /8-14 từ/.test(e)), r.errors.join("; "));
 });

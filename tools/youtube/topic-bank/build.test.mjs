@@ -22,10 +22,10 @@ function makeKits(ids) {
 
 const KITS3 = makeKits(["farm", "tech", "comic"]);
 
-// Chủ đề hợp lệ theo schema.mjs: 8-20 từ, tiếng Việt có dấu, không chứa "kit".
+// Chủ đề hợp lệ theo schema.mjs: 8-14 từ, tối đa 80 ký tự, tiếng Việt có dấu, không chứa "kit".
 function topicFor(tag, n) {
   return {
-    title: `Shop hoa ${tag} bán bó cúc mùa cưới cho dân văn phòng ở quận ba sáng thứ ${n}`,
+    title: `Shop hoa ${tag} bán bó cúc cưới cho dân văn phòng quận ${n}`,
     demo: {
       sanPham: `Bó cúc mùa cưới của shop ${tag}`,
       chiTiet: ["bó hai mươi cành cúc vàng", "giá một trăm tám mươi nghìn đồng"],

@@ -136,7 +136,7 @@ test("buildBatchPrompt nêu luật tiếng Việt, cấm chữ kit, độ dài �
 
   assert.ok(/tiếng Việt có dấu/.test(p), p);
   assert.ok(/chữ "kit"/.test(p), p);
-  assert.ok(/8-20 từ/.test(p), p);
+  assert.ok(/8-14 từ/.test(p), p);
   assert.ok(/3-5 từ khoá/.test(p), p);
   assert.ok(p.includes('"kitId"'), p);
   assert.ok(p.includes('"topics"'), p);
@@ -217,4 +217,14 @@ test("parseBatchResponse bỏ kit lạ và gắn đúng kitId dù JSON đảo th
   for (const kit of BATCH) {
     assert.equal(topicsByKit[kit.id][0].demo.sanPham, `Sản phẩm ${kit.id} 1`, kit.id);
   }
+});
+
+test("buildBatchPrompt: title viết như tiêu đề YouTube, 8-14 từ, tối đa 80 ký tự", () => {
+  const p = buildBatchPrompt(BATCH);
+
+  assert.ok(/8-14 từ/.test(p), p.slice(0, 800));
+  assert.ok(/80 ký tự/.test(p), p.slice(0, 800));
+  assert.ok(/YouTube/.test(p), p.slice(0, 800));
+  assert.ok(/không hashtag/i.test(p), p.slice(0, 800));
+  assert.ok(!/8-20 từ/.test(p), "luật cũ 8-20 từ phải bị thay");
 });

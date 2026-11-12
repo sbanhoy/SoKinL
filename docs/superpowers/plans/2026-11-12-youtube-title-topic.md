@@ -29,7 +29,7 @@
 - Consumes: `buildBatchPrompt(kits)` như hiện tại.
 - Produces: prompt chứa chuỗi luật mới; không đổi chữ ký.
 
-- [ ] **Step 1: Viết test đỏ** — thêm test khẳng định prompt chứa luật mới:
+- [x] **Step 1: Viết test đỏ** — thêm test khẳng định prompt chứa luật mới:
 
 ```js
 test("buildBatchPrompt: title viết như tiêu đề YouTube, 8-14 từ, tối đa 80 ký tự", () => {
@@ -41,10 +41,10 @@ test("buildBatchPrompt: title viết như tiêu đề YouTube, 8-14 từ, tối 
 });
 ```
 
-- [ ] **Step 2: Chạy test, phải đỏ** — `node --test tools/youtube/topic-bank/prompt.test.mjs`, kỳ vọng FAIL ở test vừa thêm.
-- [ ] **Step 3: Sửa luật 3** trong `buildBatchPrompt` thành: `title` là tiêu đề đăng YouTube: 8–14 từ, tối đa 80 ký tự, nêu đối tượng + tình huống/lợi ích, có từ khoá người xem gõ để tìm; không hashtag, không ngoặc kép, không emoji, không dấu `|`, không viết hoa cả câu. Sửa mẫu JSON `"title"` thành `"<tiêu đề YouTube 8-14 từ, tối đa 80 ký tự>"`.
-- [ ] **Step 4: Chạy test, phải xanh** — `node --test tools/youtube/topic-bank/prompt.test.mjs`.
-- [ ] **Step 5: Commit** — `git add tools/youtube/topic-bank/prompt.mjs tools/youtube/topic-bank/prompt.test.mjs && git commit -m "feat(topic-bank): codex viết tên chủ đề chuẩn tiêu đề YouTube (8-14 từ, ≤80 ký tự)"`
+- [x] **Step 2: Chạy test, phải đỏ** — `node --test tools/youtube/topic-bank/prompt.test.mjs`, kỳ vọng FAIL ở test vừa thêm.
+- [x] **Step 3: Sửa luật 3** trong `buildBatchPrompt` thành: `title` là tiêu đề đăng YouTube: 8–14 từ, tối đa 80 ký tự, nêu đối tượng + tình huống/lợi ích, có từ khoá người xem gõ để tìm; không hashtag, không ngoặc kép, không emoji, không dấu `|`, không viết hoa cả câu. Sửa mẫu JSON `"title"` thành `"<tiêu đề YouTube 8-14 từ, tối đa 80 ký tự>"`.
+- [x] **Step 4: Chạy test, phải xanh** — `node --test tools/youtube/topic-bank/prompt.test.mjs`.
+- [x] **Step 5: Commit** — `git add tools/youtube/topic-bank/prompt.mjs tools/youtube/topic-bank/prompt.test.mjs && git commit -m "feat(topic-bank): codex viết tên chủ đề chuẩn tiêu đề YouTube (8-14 từ, ≤80 ký tự)"`
 
 ---
 
@@ -57,7 +57,7 @@ test("buildBatchPrompt: title viết như tiêu đề YouTube, 8-14 từ, tối 
 **Interfaces:**
 - Produces: `TOPIC = { MIN_WORDS: 8, MAX_WORDS: 14, MAX_CHARS: 80, BEATS: 3, KEYWORDS_MIN: 3, KEYWORDS_MAX: 5 }`; `validateTopic` trả lỗi `title tối đa 80 ký tự, đang có N` khi vượt.
 
-- [ ] **Step 1: Viết test đỏ** — title 81 ký tự bị chặn, title 80 ký tự qua; title 15 từ bị chặn.
+- [x] **Step 1: Viết test đỏ** — title 81 ký tự bị chặn, title 80 ký tự qua; title 15 từ bị chặn.
 
 ```js
 test("validateTopic: title quá 80 ký tự bị chặn", () => {
@@ -68,11 +68,11 @@ test("validateTopic: title quá 80 ký tự bị chặn", () => {
 });
 ```
 
-- [ ] **Step 2: Chạy test, phải đỏ** — `node --test tools/youtube/topic-bank/schema.test.mjs`.
-- [ ] **Step 3: Sửa `TOPIC`** (`MAX_WORDS: 14`, thêm `MAX_CHARS: 80`) và thêm kiểm độ dài sau kiểm số từ trong `validateTopic`.
-- [ ] **Step 4: Sửa các test cũ dùng 15–20 từ** (nếu đỏ vì `MAX_WORDS` mới) để dùng title 8–14 từ; không nới luật.
-- [ ] **Step 5: Chạy xanh** — `node --test tools/youtube/topic-bank/`.
-- [ ] **Step 6: Commit** — `git commit -m "feat(topic-bank): schema chặn title quá 14 từ hoặc quá 80 ký tự"`
+- [x] **Step 2: Chạy test, phải đỏ** — `node --test tools/youtube/topic-bank/schema.test.mjs`.
+- [x] **Step 3: Sửa `TOPIC`** (`MAX_WORDS: 14`, thêm `MAX_CHARS: 80`) và thêm kiểm độ dài sau kiểm số từ trong `validateTopic`.
+- [x] **Step 4: Sửa các test cũ dùng 15–20 từ** (nếu đỏ vì `MAX_WORDS` mới) để dùng title 8–14 từ; không nới luật.
+- [x] **Step 5: Chạy xanh** — `node --test tools/youtube/topic-bank/`.
+- [x] **Step 6: Commit** — `git commit -m "feat(topic-bank): schema chặn title quá 14 từ hoặc quá 80 ký tự"`
 
 ---
 
@@ -86,7 +86,7 @@ test("validateTopic: title quá 80 ký tự bị chặn", () => {
 - Consumes: `queue.dayTopic.title` (do `setDayTopic` ghi).
 - Produces: `titleFor(candidate, kitTitle, { dayTopicTitle = null, maxLength = 100 } = {}) -> string`; `pickWinner` truyền `queue.dayTopic?.title`.
 
-- [ ] **Step 1: Viết test đỏ**
+- [x] **Step 1: Viết test đỏ**
 
 ```js
 test("titleFor: ưu tiên tên chủ đề của ngày + hậu tố brand, ≤100 ký tự", () => {
@@ -112,11 +112,11 @@ test("titleFor: không có dayTopic thì giữ đường cũ (tên kit + scriptT
 });
 ```
 
-- [ ] **Step 2: Chạy test, phải đỏ** — `node --test tools/youtube/user-loop/queue-writer.test.mjs`.
-- [ ] **Step 3: Sửa `titleFor`**: nếu `dayTopicTitle` khác rỗng → `truncateAtWord(dayTopicTitle, maxLength - 16)` + `" | SoKinL Studio"`; ngược lại giữ nguyên nhánh cũ. Thêm helper nội bộ cắt theo khoảng trắng, bỏ từ cuối cho tới khi vừa trần, không để khoảng trắng cuối. Log cảnh báo qua `log` nếu có truyền (không bắt buộc).
-- [ ] **Step 4:** Trong `pickWinner`, đổi `title: titleFor(win, titleBase)` thành `title: titleFor(win, titleBase, { dayTopicTitle: queue.dayTopic?.title ?? null })`.
-- [ ] **Step 5: Chạy xanh** — `node --test tools/youtube/user-loop/`.
-- [ ] **Step 6: Commit** — `git commit -m "feat(user-loop): tiêu đề YouTube lấy tên chủ đề của ngày + hậu tố brand"`
+- [x] **Step 2: Chạy test, phải đỏ** — `node --test tools/youtube/user-loop/queue-writer.test.mjs`.
+- [x] **Step 3: Sửa `titleFor`**: nếu `dayTopicTitle` khác rỗng → `truncateAtWord(dayTopicTitle, maxLength - 16)` + `" | SoKinL Studio"`; ngược lại giữ nguyên nhánh cũ. Thêm helper nội bộ cắt theo khoảng trắng, bỏ từ cuối cho tới khi vừa trần, không để khoảng trắng cuối. Log cảnh báo qua `log` nếu có truyền (không bắt buộc).
+- [x] **Step 4:** Trong `pickWinner`, đổi `title: titleFor(win, titleBase)` thành `title: titleFor(win, titleBase, { dayTopicTitle: queue.dayTopic?.title ?? null })`.
+- [x] **Step 5: Chạy xanh** — `node --test tools/youtube/user-loop/`.
+- [x] **Step 6: Commit** — `git commit -m "feat(user-loop): tiêu đề YouTube lấy tên chủ đề của ngày + hậu tố brand"`
 
 ---
 
@@ -131,12 +131,12 @@ test("titleFor: không có dayTopic thì giữ đường cũ (tên kit + scriptT
 - Consumes: CLI `node tools/youtube/topic-bank/build.mjs --kit <id> --next` và `--missing --limit 1`.
 - Produces: kho 41 kit × 3 chủ đề, mọi title ≤ 80 ký tự.
 
-- [ ] **Step 1: Sinh lại 7 kit cũ** — với mỗi kit đang có trong kho: `node tools/youtube/topic-bank/build.mjs --kit <id> --next` (1 kit/lượt vì lô 6 kit hay bị gateway 502).
-- [ ] **Step 2: Chạy tiếp 34 kit còn thiếu** — `nohup bash tmp/fill-topic-bank.sh` (script gọi `--missing --limit 1`), theo dõi `/tmp/topic-bank-fill.log`.
-- [ ] **Step 3: Verify kho** — `node tmp/verify-topic-bank.mjs` phải in `kits=41/41 topics=123/123 problems=0`; kiểm thêm mọi `title.length <= 80`.
-- [ ] **Step 4: Soi 8 kit đại diện** (comic, farm, tech, property, kids-story, food-recipe, english-learning, mascot-3d): đọc 3 chủ đề mỗi kit, chấm đúng nghiệp vụ kit, không nhắc chữ "kit", tiêu đề đọc được như tiêu đề YouTube. Ghi nhận xét + danh sách phải sửa vào `docs/research/kit-topic-bank-review.md`.
-- [ ] **Step 5: Chạy ca khô** — `node tools/youtube/user-loop/run-user-shift.mjs --shift 17h --dry-run`, phải đọc kho, không ném lỗi; kiểm queue JSON có `dayTopic.title` đúng chủ đề.
-- [ ] **Step 6: Commit** — `git add docs/research/kit-topic-bank-review.md docs/superpowers/plans/2026-11-12-youtube-title-topic.md && git commit -m "docs(topic-bank): soi kho 41 kit + tiến độ plan"`
+- [x] **Step 1: Sinh lại 7 kit cũ** — với mỗi kit đang có trong kho: `node tools/youtube/topic-bank/build.mjs --kit <id> --next` (1 kit/lượt vì lô 6 kit hay bị gateway 502).
+- [x] **Step 2: Chạy tiếp 34 kit còn thiếu** — `nohup bash tmp/fill-topic-bank.sh` (script gọi `--missing --limit 1`), theo dõi `/tmp/topic-bank-fill.log`.
+- [x] **Step 3: Verify kho** — `node tmp/verify-topic-bank.mjs` phải in `kits=41/41 topics=123/123 problems=0`; kiểm thêm mọi `title.length <= 80`.
+- [x] **Step 4: Soi 8 kit đại diện** (comic, farm, tech, property, kids-story, food-recipe, english-learning, mascot-3d): đọc 3 chủ đề mỗi kit, chấm đúng nghiệp vụ kit, không nhắc chữ "kit", tiêu đề đọc được như tiêu đề YouTube. Ghi nhận xét + danh sách phải sửa vào `docs/research/kit-topic-bank-review.md`.
+- [x] **Step 5: Chạy ca khô** — `node tools/youtube/user-loop/run-user-shift.mjs --shift 17h --dry-run`, phải đọc kho, không ném lỗi; kiểm queue JSON có `dayTopic.title` đúng chủ đề.
+- [x] **Step 6: Commit** — `git add docs/research/kit-topic-bank-review.md docs/superpowers/plans/2026-11-12-youtube-title-topic.md && git commit -m "docs(topic-bank): soi kho 41 kit + tiến độ plan"`
 
 ---
 
@@ -147,8 +147,8 @@ test("titleFor: không có dayTopic thì giữ đường cũ (tên kit + scriptT
 - [x] **Step 1:** Test đỏ: prompt phải chứa 3 mẫu giọng + luật 8-18 từ + chữ "MẪU GIỌNG" + "CẤM" khuôn catalog.
 - [x] **Step 2:** Sửa luật 3 trong prompt (mở bằng chi tiết cụ thể, kết bằng vế khuyên-tò mò, cấm catalog, một dấu `!`), nới `TOPIC.MAX_WORDS` 14 → 18; sửa test cũ 8-14 → 8-18.
 - [x] **Step 3:** `node --test tools/youtube/topic-bank/` → 51/51; `node --test tools/youtube/user-loop/` → 145/145.
-- [ ] **Step 4:** Sinh lại 41 kit (`tmp/regen-topic-bank.sh`: pha A `--kit <id> --next` cho 22 kit đã có, pha B `--missing --limit 1` cho 19 kit thiếu), log `/tmp/topic-bank-regen.log`.
-- [ ] **Step 5:** Verify + soi 8 kit + ghi `docs/research/kit-topic-bank-review.md` + ca khô + commit.
+- [x] **Step 4:** Sinh lại 41 kit (`tmp/regen-topic-bank.sh`: pha A `--kit <id> --next` cho 22 kit đã có, pha B `--missing --limit 1` cho 19 kit thiếu), log `/tmp/topic-bank-regen.log`.
+- [x] **Step 5:** Verify + soi 8 kit + ghi `docs/research/kit-topic-bank-review.md` + ca khô + commit.
 
 ## Review Focus
 
@@ -163,4 +163,14 @@ test("titleFor: không có dayTopic thì giữ đường cũ (tên kit + scriptT
 - [x] Task 1: prompt tiêu đề YouTube
 - [x] Task 2: schema trần 80 ký tự / 14 từ
 - [x] Task 3: titleFor theo dayTopic
-- [ ] Task 4: sinh lại kho + soi + review (đang chạy nền)
+- [x] Task 4: sinh lại kho + soi + review
+- [x] Task 5: giọng tiêu đề theo 3 mẫu của anh Long + sinh lại toàn bộ kho
+
+## Trạng thái cuối (2026-11-12 22:41) — Task 1-5 xong
+
+- Kho: 41/41 kit × 3 chủ đề = 123 tiêu đề, không trùng, 38-69 ký tự, 10-16 từ (`node tmp/verify-topic-bank.mjs` → `problems=0`).
+- Test: `tools/youtube/topic-bank/` 52/52 · `tools/youtube/user-loop/` 145/145.
+- Giọng: 40/41 kit có 3 vế kết khác kiểu; vế `nên biết`/`không nên bỏ qua`/`đừng` = 42/39/40. Vòng sinh đầu lệch (31/45 dồn 2 vế, 3 câu khuôn `"X với 3 cách"`) nên đã siết prompt rồi chạy lại toàn bộ (commit `6eebe33`).
+- Soi tay 8 kit + điểm yếu còn lại: `docs/research/kit-topic-bank-review.md`.
+- Ca khô 17h: `ok:true`, `skipped:"already-done"` (ca hôm nay đã chạy trước thay đổi); đường ghi `dayTopic.title` khoá bằng test `queue-writer.test.mjs` (setDayTopic + titleFor).
+- Lệch so với plan gốc, có chủ đích: trần từ 14 → 18 (mẫu của anh dài 17 từ) · `tmp/fill-topic-bank.sh` → `tmp/regen-topic-bank.sh` (pha A + pha B).

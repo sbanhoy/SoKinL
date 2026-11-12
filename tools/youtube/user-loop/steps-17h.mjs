@@ -35,6 +35,8 @@ import {
   looksBlank,
 } from "./browser.mjs";
 
+import { chooseKitTrigger, describeMissingKit, KIT_LIST_TOGGLE_TEXT } from "./kit-trigger.mjs";
+
 /** Selector đã kiểm trên giao diện thật (11/11/2026). */
 export const SEL = {
   modeCasual: '.home-persona-btn[data-home-persona="casual"]',
@@ -145,13 +147,52 @@ async function openHomeAndChooseMode(ctx) {
   await shotGuarded(ctx, mode === "marketer" ? "chon-che-do-marketing" : "chon-che-do-casual");
 }
 
+/** Đọc các trigger mở kit đang có trong DOM: thẻ lưới (5 kit nổi bật) + dòng danh sách (đủ 41 kit). */
+async function readKitTriggers(page) {
+  return page.evaluate(() => {
+    const out = [];
+    document.querySelectorAll("button.vcard[data-open]").forEach((el) => {
+      out.push({ kind: "vcard", kitId: el.dataset.open });
+    });
+    document.querySelectorAll(".krow[data-open]").forEach((el) => {
+      out.push({ kind: "row", kitId: el.dataset.open });
+    });
+    return out;
+  });
+}
+
+/** Bấm nút "Danh sách" để trang chủ hiện đủ 41 kit. Trả false nếu giao diện không có nút đó. */
+async function openKitListView(page) {
+  return page.evaluate((label) => {
+    const btn = [...document.querySelectorAll("button")].find((b) => b.textContent.trim() === label);
+    if (!btn) return false;
+    btn.click();
+    return true;
+  }, KIT_LIST_TOGGLE_TEXT);
+}
+
 /** 3. Mở trang kit của ngày (kit cố định) và xác nhận đúng chế độ Marketing. */
 async function openKitStage(ctx) {
   const { page } = ctx.session;
-  await page.waitForSelector(SEL.kitCard(ctx.kitId), { timeout: 20000 }).catch(() => {
-    throw new BrowserFlowError(UI_MISSING, `trang chủ không có thẻ kit "${ctx.kitId}"`);
+  // Trang chủ có 2 chế độ xem: "Lưới" chỉ vẽ 5 thẻ button.vcard, "Danh sách" vẽ đủ 41 kit
+  // dạng article.krow. Kit của ngày có thể nằm ngoài 5 thẻ lưới (11/11: comic), nên phải
+  // thử thẻ lưới trước rồi mới chuyển sang Danh sách.
+  await page.waitForSelector("[data-open]", { timeout: 20000 }).catch(() => {});
+  let triggers = await readKitTriggers(page);
+  let trigger = chooseKitTrigger(ctx.kitId, triggers);
+  if (!trigger && (await openKitListView(page))) {
+    await sleep(800);
+    triggers = await readKitTriggers(page);
+    trigger = chooseKitTrigger(ctx.kitId, triggers);
+  }
+  must(trigger, describeMissingKit(ctx.kitId, triggers));
+  await page.waitForSelector(trigger.selector, { timeout: 15000 }).catch(() => {
+    throw new BrowserFlowError(
+      UI_MISSING,
+      `trang chủ thấy kit "${ctx.kitId}" nhưng không bấm được (${trigger.kind})`,
+    );
   });
-  await page.click(SEL.kitCard(ctx.kitId));
+  await page.click(trigger.selector);
   await waitForAny(page, [SEL.kitPrompt, SEL.kitBuild], { timeout: 30000, label: "khu dựng video của kit" });
 
   const stageTitle = (await textOf(page, "h1")) || "";

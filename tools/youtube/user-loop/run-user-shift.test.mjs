@@ -15,6 +15,7 @@ import {
   buildTopic,
   listSamplePhotos,
   recordShiftOutcome,
+  progressDoneForShift,
 } from "./run-user-shift.mjs";
 
 const SCRIPT = path.resolve("tools/youtube/user-loop/run-user-shift.mjs");
@@ -269,4 +270,15 @@ test("recordShiftOutcome ghi 1 bài học, thêm quyết định nội lực, ch
   assert.equal(led.dailyLessonsLearned[0].topicCluster, "chi-phi-that");
   assert.equal(led.dailyLessonsLearned[0].baselineDiem, 76);
   assert.equal(led.ownerDecisionsLocked.scoringRubric.internalComposition.approvedBy, "anh Long");
+});
+
+test("31. progressDoneForShift: chỉ coi là xong khi file đích đúng của ca/kit hôm nay", () => {
+  // Lỗi 11/11: ca 17h của ngày kit tech đọc hồ sơ progress ghi bởi lượt chạy tay cho farm
+  // (tmp/Ngay02_farm_v2_17h_Pro.mp4) rồi skip, nên bản 17h cho tech không được dựng.
+  const expected = "tmp/Ngay03_tech_v2_17h_Pro.mp4";
+  assert.equal(progressDoneForShift({ status: "done", mp4Path: expected }, expected), true);
+  assert.equal(progressDoneForShift({ status: "done", mp4Path: "tmp/Ngay02_farm_v2_17h_Pro.mp4" }, expected), false);
+  assert.equal(progressDoneForShift({ status: "failed", mp4Path: expected }, expected), false);
+  assert.equal(progressDoneForShift({ status: "done", mp4Path: "./tmp/Ngay03_tech_v2_17h_Pro.mp4" }, expected), true);
+  assert.equal(progressDoneForShift(null, expected), false);
 });

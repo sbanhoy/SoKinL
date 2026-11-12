@@ -67,6 +67,18 @@ export function expectedOutPath(shift, dayIndex, kitId) {
   throw new Error(`ca "${shift}" không có tên file đích`);
 }
 
+/**
+ * Hồ sơ progress có thật sự là "đã xong ca hôm nay cho đúng file đích" không.
+ *
+ * Chỉ so status="done" là chưa đủ: hồ sơ có thể do lượt chạy tay/ca kiểm cho một kit khác
+ * ghi ra (11/11: ca 17h của ngày kit tech đọc hồ sơ farm rồi skip, bản tech không được dựng).
+ * Vì vậy phải khớp cả đường dẫn file đích dự kiến của đúng ca + ngày + kit.
+ */
+export function progressDoneForShift(prog, outPath) {
+  if (!prog || prog.status !== "done" || !prog.mp4Path || !outPath) return false;
+  return path.normalize(String(prog.mp4Path)) === path.normalize(String(outPath));
+}
+
 /** Đọc tham số dòng lệnh. Sai cú pháp thì ném lỗi có chữ "Cú pháp" để CLI exit 2. */
 export function parseArgs(argv = []) {
   const val = (name) => {
@@ -378,7 +390,7 @@ async function runLocked(args, queue, evidence, today) {
     console.log(evidence.summary(summary));
     return { summary, exitCode: 0 };
   }
-  if (prog?.status === "done" && prog.mp4Path && fs.existsSync(path.join(args.root, prog.mp4Path))) {
+  if (progressDoneForShift(prog, outPath) && fs.existsSync(mp4Abs)) {
     const summary = {
       ...base,
       ok: true,

@@ -147,6 +147,21 @@ test("buildBatchPrompt nêu luật tiếng Việt, cấm chữ kit, độ dài �
   assert.ok(!/undefined/.test(p), p);
 });
 
+test("buildBatchPrompt chặn khuôn '<sản phẩm> với <số> cách' và đòi ba vế kết khác kiểu trong một kit", () => {
+  const p = buildBatchPrompt(BATCH);
+
+  // Câu hỏng phải hiện nguyên văn để model thấy cái cần tránh.
+  assert.ok(p.includes("GitHub Copilot với 3 cách viết code"), p);
+  assert.ok(/CẤM khuôn '<tên sản phẩm> với <số>/.test(p), p);
+  // Trong một kit, ba vế kết phải khác kiểu.
+  assert.ok(/Ba chủ đề của CÙNG MỘT kit phải kết bằng ba vế khác kiểu/.test(p), p);
+  assert.ok(/Không lặp cùng một vế kết trong cùng một kit/.test(p), p);
+  // Ba mẫu giọng của anh Long vẫn còn nguyên.
+  assert.ok(p.includes("3 điều hay từ cà chua bi Đà Lạt mà dân văn phòng không nên bỏ qua"), p);
+  assert.ok(p.includes("Google passkey! Mẹo nhớ mật khẩu mà bạn nên biết"), p);
+  assert.ok(p.includes("Hai điều phải thử khi dùng tai nghe chống ồn Sony"), p);
+});
+
 test("parseBatchResponse đọc được khối ```json bọc ngoài, đủ 6 kit", () => {
   const payload = responseFor(BATCH);
   const text = [

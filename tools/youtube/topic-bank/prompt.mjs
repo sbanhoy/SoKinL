@@ -86,6 +86,8 @@ export function buildBatchPrompt(kits) {
       "   - Mở bằng chi tiết cụ thể: con số ('3 điều', 'Hai điều'), tên sản phẩm, món hoặc việc cụ thể.",
       "   - Kết bằng một vế khuyên/tò mò: 'mà <ai> nên biết', 'mà <ai> không nên bỏ qua', 'phải thử khi dùng ...', 'đừng ... khi chưa ...'.",
       "   - CẤM khuôn mô tả sản phẩm '<đối tượng> + <nhu cầu> + <sản phẩm>', ví dụ câu hỏng: 'Nhân viên văn phòng mua cà chua bi Đà Lạt cho bữa trưa nhanh'.",
+      "   - CẤM khuôn '<tên sản phẩm> với <số> cách/bước/điều ...' (câu hỏng: 'GitHub Copilot với 3 cách viết code mà lập trình viên mới nên biết'). Muốn nêu tên sản phẩm thì đưa số lên đầu hoặc dùng dấu hai chấm: 'Ba cách dùng GitHub Copilot mà lập trình viên mới nên biết', 'Khoai lang mật Đà Lạt: hai cách nướng mà người tập luyện phải thử'.",
+      "   - Ba chủ đề của CÙNG MỘT kit phải kết bằng ba vế khác kiểu: một vế 'mà <ai> nên biết', một vế 'mà <ai> không nên bỏ qua' hoặc 'phải thử', một vế 'đừng ...'. Không lặp cùng một vế kết trong cùng một kit, không lặp cùng một câu mở đầu.",
       "   - Được dùng dấu '!' tối đa một lần. Không hashtag, không emoji, không ngoặc kép, không dấu |, không viết hoa cả câu.",
       "   - Không giật tít bẩn: không số liệu bịa, không hứa 'sốc', 'kinh khủng', '100%', không bịa giải thưởng.",
       "   MẪU GIỌNG (bắt chước đúng nhịp câu, KHÔNG chép nội dung):",

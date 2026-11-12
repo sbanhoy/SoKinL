@@ -215,6 +215,21 @@ const BRAND_SUFFIX = " | SoKinL Studio";
  * @param {number} max
  * @returns {string}
  */
+/**
+ * Ghép tiêu đề đường cũ "<tên kit> — <ý chính> | SoKinL Studio" rồi cắt ý chính ở ranh giới từ
+ * cho tổng không quá `maxLength` (YouTube chặn 100 ký tự). Tên kit quá dài thì bỏ tên kit.
+ * @param {string} kitTitle
+ * @param {string} core
+ * @param {number} maxLength
+ * @returns {string}
+ */
+function fitLegacyTitle(kitTitle, core, maxLength) {
+  const head = `${kitTitle || "SoKinL"} — `;
+  const budget = maxLength - head.length - BRAND_SUFFIX.length;
+  if (budget >= 1) return `${head}${truncateAtWord(core, budget)}${BRAND_SUFFIX}`;
+  return `${truncateAtWord(core, Math.max(1, maxLength - BRAND_SUFFIX.length))}${BRAND_SUFFIX}`;
+}
+
 function truncateAtWord(text, max) {
   const flat = String(text ?? "").replace(/\s+/g, " ").trim();
   if (flat.length <= max) return flat;
@@ -237,9 +252,9 @@ function truncateAtWord(text, max) {
  * @returns {string}
  */
 export function titleFor(candidate, kitTitle, opts = {}) {
+  const maxLength = Number.isFinite(opts.maxLength) && opts.maxLength > 0 ? opts.maxLength : 100;
   const dayTopicTitle = String(opts.dayTopicTitle ?? "").replace(/\s+/g, " ").trim();
   if (dayTopicTitle) {
-    const maxLength = Number.isFinite(opts.maxLength) && opts.maxLength > 0 ? opts.maxLength : 100;
     const budget = Math.max(1, maxLength - BRAND_SUFFIX.length);
     return `${truncateAtWord(dayTopicTitle, budget)}${BRAND_SUFFIX}`;
   }
@@ -247,7 +262,7 @@ export function titleFor(candidate, kitTitle, opts = {}) {
   const scriptTitle = String(candidate?.scriptTitle || "").replace(/\s+/g, " ").trim();
   if (scriptTitle) {
     const short = scriptTitle.split(/\s+/).slice(0, 10).join(" ");
-    return `${kitTitle || "SoKinL"} — ${short} | SoKinL Studio`;
+    return fitLegacyTitle(kitTitle, short, maxLength);
   }
   const raw = String(candidate?.topic || candidate?.title || "").replace(/\s+/g, " ").trim();
   const core = raw
@@ -257,7 +272,7 @@ export function titleFor(candidate, kitTitle, opts = {}) {
     .slice(0, 10)
     .join(" ");
   const base = core || (candidate?.version ? `Bản ${candidate.version}` : "Bản mới");
-  return `${kitTitle || "SoKinL"} — ${base} | SoKinL Studio`;
+  return fitLegacyTitle(kitTitle, base, maxLength);
 }
 
 /** Mô tả đăng kênh: nói đúng cái đang có, không thêm số liệu không kiểm được. */

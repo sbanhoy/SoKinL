@@ -61,3 +61,21 @@ node --test tools/youtube/topic-bank/                           # 52/52
 node --test tools/youtube/user-loop/                            # 145/145
 node tools/youtube/user-loop/run-user-shift.mjs --shift 17h --dry-run   # ok:true, topic mở bằng tên chủ đề trong kho
 ```
+
+## Review nhánh độc lập (subagent, 22:52)
+
+Kết luận PASS có ghi chú: 5/5 điểm rủi ro trong plan đạt, đo bằng cách gọi thẳng hàm chứ không đọc code
+(biên 80→qua/81→chặn; quét 84–200 ký tự 0/117 ca lỗi khi ghép tiêu đề; queue thiếu `dayTopic` vẫn ra tiêu đề cũ;
+`dayTopic.title` rỗng rơi về đường cũ; kho sinh lại giữa ngày thì tiêu đề theo chủ đề đã ghim).
+
+Phát hiện thêm và cách xử lý:
+
+| # | Lỗi | Mức | Xử lý |
+|---|---|---|---|
+| 1 | Đường tiêu đề cũ (`queue-writer.mjs`, nhánh `scriptTitle`/`topic`) không áp trần 100 ký tự, đo thật 117 và 121 ký tự → YouTube từ chối | trung bình | **Đã sửa**: thêm `fitLegacyTitle` cắt ở ranh giới từ cho cả 2 nhánh cũ; đo lại 72/75/96 ký tự; +3 test |
+| 2 | Ngày chuyển đổi: queue đã có `candidate_6h` đường cũ nhưng chưa có `dayTopic` thì ca 17h vẫn chốt chủ đề mới → 2 ca lệch đề | trung bình | **Ghi nợ, không sửa**: chỉ xảy ra với queue tạo trước ngày bật tính năng; từ mai ca 6h luôn ghim `dayTopic` trước khi 17h chạy |
+| 3 | Test `pickWinner` truyền `scores` nhưng hàm không có tham số này → test xanh mà không đo đúng thứ nó dựng | thấp | **Đã sửa**: đổi sang `rubric: {v1:70, v2:60}` + assert `winner === "candidate_6h"` |
+| 4 | Tên test "6–10 từ" nhưng assert chỉ đòi ≥3 từ | thấp | **Đã sửa**: đổi tên thành "ý chính từ topic, tối đa 10 từ" |
+| 5 | `dayTopic` thiếu `entry`: đề bài lấy mục mới cùng vị trí, tiêu đề vẫn theo `dayTopic.title` → đề và tiêu đề lệch | thấp | **Ghi nợ**: chỉ tới từ queue sửa tay, đường chạy thật luôn ghi `entry` cùng `dayTopic` |
+
+Test sau khi sửa: `tools/youtube/topic-bank/` 52/52 · `tools/youtube/user-loop/` 148/148.

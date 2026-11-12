@@ -174,7 +174,7 @@ test("7. pickWinner không có ứng viên nào -> ok:false, không ghi bừa", 
   }
 });
 
-test("8. titleFor: tiêu đề 6–10 từ, không còn chữ 'video mẫu'", () => {
+test("8. titleFor: ý chính lấy từ topic, tối đa 10 từ, không còn chữ 'video mẫu'", () => {
   const title = titleFor({ topic: "Bán nông sản: lợi ích rõ ràng khách nhận được hôm nay, kèm một lời mời chốt đơn cụ thể ở cuối video." }, "Bán nông sản");
   assert.match(title, /^Bán nông sản — /);
   assert.match(title, /\| SoKinL Studio$/);
@@ -206,6 +206,36 @@ test("titleFor: không có scriptTitle thì vẫn cắt từ topic như cũ", as
   const { titleFor } = await import("./queue-writer.mjs");
   const t = titleFor({ topic: "Bán nông sản: lợi ích rõ ràng" }, "Bán nông sản");
   assert.equal(t, "Bán nông sản — Bán nông sản | SoKinL Studio");
+});
+
+test("titleFor đường cũ: scriptTitle 20 từ vẫn không vượt 100 ký tự", async () => {
+  const { titleFor } = await import("./queue-writer.mjs");
+  const t = titleFor(
+    { scriptTitle: "Mẻ Vườn Vừa Hái Sáng Nay Rất Tươi Ngon Và Đậm Vị Khó Quên Cho Mẹ Đi Chợ Sớm Mỗi Ngày" },
+    "Bán nông sản",
+  );
+  assert.ok(t.length <= 100, `dài ${t.length}: "${t}"`);
+  assert.ok(t.endsWith(" | SoKinL Studio"), t);
+  assert.ok(!t.endsWith("  | SoKinL Studio"), t);
+  // Không cắt giữa từ: phần ý chính phải là tiền tố nguyên từ của scriptTitle.
+  const core = t.replace(/^Bán nông sản — /, "").replace(/ \| SoKinL Studio$/, "");
+  assert.ok("Mẻ Vườn Vừa Hái Sáng Nay Rất Tươi Ngon Và Đậm Vị Khó Quên Cho Mẹ Đi Chợ Sớm Mỗi Ngày".startsWith(core), core);
+  assert.ok(!/[ ,;:.!?-]$/.test(core), `dấu câu lơ lửng: "${core}"`);
+});
+
+test("titleFor đường cũ: topic 200 ký tự vẫn không vượt 100 ký tự", async () => {
+  const { titleFor } = await import("./queue-writer.mjs");
+  const topic = "Bán nông sản sạch trồng tại Đà Lạt thu hoạch sáng nay giao tận nhà cho khách ở thành phố kèm bảng giá mới nhất".repeat(2);
+  const t = titleFor({ topic }, "Bán nông sản");
+  assert.ok(t.length <= 100, `dài ${t.length}: "${t}"`);
+  assert.ok(t.endsWith(" | SoKinL Studio"), t);
+});
+
+test("titleFor đường cũ: tên kit quá dài thì bỏ tên kit, vẫn giữ hậu tố brand và trần ký tự", async () => {
+  const { titleFor } = await import("./queue-writer.mjs");
+  const t = titleFor({ scriptTitle: "Mẻ vườn vừa hái sáng nay" }, "Bộ kit bán nông sản nông trại sạch Đà Lạt cao cấp");
+  assert.ok(t.length <= 100, `dài ${t.length}: "${t}"`);
+  assert.ok(t.endsWith(" | SoKinL Studio"), t);
 });
 
 // --- topicHistory: ghi lần dùng góc, giữ 3/kit, nâng schema 1.4.0 ---
@@ -411,8 +441,10 @@ test("pickWinner: tiêu đề lấy đúng chủ đề đã ghim trong queue.day
     };
     fs.writeFileSync(queueFile, JSON.stringify(queue, null, 2) + "\n");
 
-    const res = pickWinner({ queueFile, scores: { candidate_6h: { diem: 70 }, candidate_17h: { diem: 60 } } });
+    // `rubric` là tham số pickWinner thật sự dùng; điểm 6h 70 > 17h 60 nên 6h thắng (spec §7.3).
+    const res = pickWinner({ queueFile, rubric: { v1: 70, v2: 60 } });
     assert.equal(res.ok, true, JSON.stringify(res));
+    assert.equal(res.winner, "candidate_6h", JSON.stringify(res));
 
     const after = JSON.parse(fs.readFileSync(queueFile, "utf8"));
     assert.equal(after.selectedWinner.title, "Mẻ vườn vừa hái sáng nay cho mẹ đi chợ sớm | SoKinL Studio");

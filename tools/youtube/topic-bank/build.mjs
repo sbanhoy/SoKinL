@@ -59,27 +59,44 @@ function isoNow(now) {
   return Number.isNaN(date.getTime()) ? new Date().toISOString() : date.toISOString();
 }
 
+export const USAGE =
+  "node tools/youtube/topic-bank/build.mjs --all | --missing | --kit <id> [--next] [--dry-run] [--limit N]";
+
 /**
  * Bóc tham số dòng lệnh. Không ném; lỗi dùng chung nằm trong `errors`.
+ * Cú pháp yêu cầu ĐÚNG MỘT selector (--all | --missing | --kit <id>): không có selector
+ * hoặc nhiều selector cùng lúc đều là lỗi cú pháp, không có mặc định.
  * @param {string[]} argv
  */
 export function parseArgs(argv) {
   const args = (Array.isArray(argv) ? argv : []).map((arg) => String(arg));
-  const opts = { mode: "missing", kitId: null, next: false, dryRun: false, limit: null, errors: [] };
+  const opts = { mode: null, kitId: null, next: false, dryRun: false, limit: null, errors: [] };
 
-  if (args.includes("--all")) opts.mode = "all";
-  if (args.includes("--missing")) opts.mode = "missing";
   opts.next = args.includes("--next");
   opts.dryRun = args.includes("--dry-run");
 
   const known = new Set(["--all", "--missing", "--kit", "--next", "--dry-run", "--limit"]);
 
+  const selectors = [];
+  if (args.includes("--all")) selectors.push("--all");
+  if (args.includes("--missing")) selectors.push("--missing");
+
   const kitAt = args.indexOf("--kit");
+  if (kitAt !== -1) selectors.push("--kit");
+
+  if (selectors.length === 0) {
+    opts.errors.push(`thiếu selector: cần đúng một trong --all | --missing | --kit <id>\n  ${USAGE}`);
+  } else if (selectors.length > 1) {
+    opts.errors.push(
+      `chỉ dùng một selector, nhận ${selectors.join(" + ")}\n  ${USAGE}`,
+    );
+  }
+
   if (kitAt !== -1) {
     const value = args[kitAt + 1];
     if (!value || value.startsWith("--")) {
       opts.errors.push("--kit cần một mã kit");
-    } else {
+    } else if (selectors.length === 1) {
       opts.mode = "kit";
       opts.kitId = value;
     }
@@ -100,6 +117,8 @@ export function parseArgs(argv) {
     if (arg.startsWith("--") && !known.has(arg)) opts.errors.push(`tham số lạ: ${arg}`);
   }
 
+  if (selectors.length === 1 && selectors[0] !== "--kit") opts.mode = selectors[0].slice(2);
+
   if (opts.next && opts.mode !== "kit") opts.errors.push("--next chỉ dùng cùng --kit <id>");
   return opts;
 }
@@ -111,6 +130,7 @@ export function parseArgs(argv) {
  */
 export async function runBuild({ argv = [], deps = {} } = {}) {
   const log = typeof deps.log === "function" ? deps.log : (line) => console.log(line);
+  const err = typeof deps.err === "function" ? deps.err : (line) => process.stderr.write(`${line}\n`);
   const bankFile = deps.bankFile || DEFAULT_BANK_FILE;
   const readBank = deps.readBank || defaultReadBank;
   const writeBank = deps.writeBank || defaultWriteBank;
@@ -124,10 +144,14 @@ export async function runBuild({ argv = [], deps = {} } = {}) {
     log(
       `TOPIC-BANK ok=${result.ok} kits=${result.writtenKits} topics=${result.written} errors=${result.errors.length}`,
     );
-    return { ok: result.ok, written: result.written, errors: result.errors };
+    return { ok: result.ok, written: result.written, errors: result.errors, exitCode: result.ok ? 0 : 1 };
   };
 
-  if (errors.length) return finish({ ok: false, written: 0, writtenKits: 0, errors });
+  // Lỗi cú pháp: in ra stderr, exit 2, KHÔNG đọc kho, KHÔNG gọi gateway, KHÔNG ghi.
+  if (errors.length) {
+    for (const line of errors) err(line);
+    return { ok: false, written: 0, errors, exitCode: 2 };
+  }
 
   let kits;
   try {
@@ -307,7 +331,7 @@ const isMain =
 if (isMain) {
   runBuild({ argv: process.argv.slice(2), deps: {} })
     .then((result) => {
-      process.exitCode = result.ok ? 0 : 1;
+      process.exitCode = result.exitCode ?? (result.ok ? 0 : 1);
     })
     .catch((err) => {
       process.stderr.write(`${redact(err?.message ?? err)}\n`);

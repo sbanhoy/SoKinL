@@ -75,6 +75,7 @@ function oldTopic(tag, n) {
 function makeDeps(overrides = {}) {
   const writes = [];
   const logs = [];
+  const errs = [];
   return {
     deps: {
       kits: KITS3,
@@ -83,10 +84,12 @@ function makeDeps(overrides = {}) {
       writeBank: (file, bank) => writes.push({ file, bank }),
       now,
       log: (line) => logs.push(line),
+      err: (line) => errs.push(line),
       ...overrides,
     },
     writes,
     logs,
+    errs,
   };
 }
 
@@ -251,4 +254,64 @@ test("9. --next thiếu --kit là lỗi dùng, không ghi", async () => {
   assert.equal(result.ok, false);
   assert.equal(writes.length, 0);
   assert.ok(result.errors.some((line) => line.includes("--next")));
+});
+
+test("10. không có selector: lỗi cú pháp exit 2, không đọc kho, không gọi codex, không ghi", async () => {
+  let readCalls = 0;
+  const callCodex = responder(["farm", "tech", "comic"]);
+  const { deps, writes, logs, errs } = makeDeps({
+    callCodex,
+    readBank: () => {
+      readCalls += 1;
+      return baseBank({});
+    },
+  });
+
+  const result = await runBuild({ argv: [], deps });
+
+  assert.equal(result.exitCode, 2);
+  assert.equal(result.ok, false);
+  assert.equal(result.written, 0);
+  assert.equal(readCalls, 0, "lỗi cú pháp thì không đọc kho");
+  assert.equal(callCodex.calls.length, 0, "lỗi cú pháp thì không gọi gateway");
+  assert.equal(writes.length, 0, "lỗi cú pháp thì không ghi kho");
+  assert.deepEqual(logs, [], "không in dòng tổng kết khi lỗi cú pháp");
+  assert.ok(
+    errs.some((line) => line.includes("selector")),
+    "phải in lỗi cú pháp ra stderr",
+  );
+});
+
+test("11. selector xung đột (--all + --kit, --all + --missing, --missing + --kit): lỗi cú pháp exit 2", async () => {
+  for (const argv of [
+    ["--all", "--kit", "comic"],
+    ["--all", "--missing"],
+    ["--missing", "--kit", "farm"],
+  ]) {
+    const callCodex = responder(["farm", "tech", "comic"]);
+    const { deps, writes, logs } = makeDeps({ callCodex });
+
+    const result = await runBuild({ argv, deps });
+
+    assert.equal(result.exitCode, 2, `${argv.join(" ")} phải exit 2`);
+    assert.equal(result.ok, false, `${argv.join(" ")} phải fail`);
+    assert.equal(callCodex.calls.length, 0, `${argv.join(" ")} không được gọi gateway`);
+    assert.equal(writes.length, 0, `${argv.join(" ")} không được ghi kho`);
+    assert.deepEqual(logs, [], `${argv.join(" ")} không in dòng tổng kết`);
+    assert.ok(result.errors.some((line) => line.includes("selector")), `${argv.join(" ")} phải báo xung đột selector`);
+  }
+});
+
+test("12. --missing và --all riêng lẻ vẫn chạy như cũ (exit 0)", async () => {
+  for (const argv of [["--missing"], ["--all"]]) {
+    const callCodex = responder(["farm", "tech", "comic"]);
+    const { deps, writes } = makeDeps({ callCodex });
+
+    const result = await runBuild({ argv, deps });
+
+    assert.equal(result.exitCode, 0, `${argv.join(" ")} vẫn phải chạy được`);
+    assert.equal(result.ok, true);
+    assert.equal(result.written, 9);
+    assert.equal(writes.length, 1);
+  }
 });

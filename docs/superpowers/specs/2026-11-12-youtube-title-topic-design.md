@@ -70,3 +70,20 @@ từ", nên tiêu đề thực tế 74–89 ký tự; cộng hậu tố ` | SoKi
 - Tên tham số khi truyền `dayTopic` vào `titleFor`.
 - Cách cắt an toàn (bỏ nguyên từ cuối, không cắt giữa từ, không để dấu câu lơ lửng).
 - Có log cảnh báo khi buộc phải cắt.
+
+## Cập nhật 2026-11-12 21:30 — giọng tiêu đề
+
+Anh Long chê tiêu đề đang "chán": kiểu mô tả catalog `<đối tượng> + <nhu cầu> + <sản phẩm>`
+(vd "Nhân viên văn phòng mua cà chua bi Đà Lạt cho bữa trưa nhanh"). Anh đưa 3 mẫu giọng mới:
+
+1. `3 điều hay từ cà chua bi Đà Lạt mà dân văn phòng không nên bỏ qua`
+2. `Google passkey! Mẹo nhớ mật khẩu mà bạn nên biết`
+3. `Hai điều phải thử khi dùng tai nghe chống ồn Sony`
+
+Luật mới cho `title`: mở bằng chi tiết cụ thể (con số / tên sản phẩm / món việc), kết bằng một vế
+khuyên-tò mò (`mà ... nên biết`, `mà ... không nên bỏ qua`, `phải thử khi dùng ...`, `đừng ... khi
+chưa ...`), cấm khuôn catalog, được một dấu `!`, không giật tít bẩn. Trần từ nới 14 → **18** (mẫu của
+anh dài 17 từ; ràng buộc thật vẫn là **≤ 80 ký tự** để cộng hậu tố brand vừa 100 của YouTube).
+
+Ba mẫu giọng được nhét nguyên văn vào prompt làm few-shot. Kịch bản không mất chất liệu: `topicPrompt`
+vẫn đưa sản phẩm, chi tiết, 3 nhịp, từ khoá.

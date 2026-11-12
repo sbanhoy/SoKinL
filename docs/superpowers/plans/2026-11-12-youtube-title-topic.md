@@ -140,6 +140,16 @@ test("titleFor: không có dayTopic thì giữ đường cũ (tên kit + scriptT
 
 ---
 
+### Task 5: Đổi giọng tiêu đề theo 3 mẫu của anh Long + sinh lại toàn bộ kho
+
+**Files:** Modify `tools/youtube/topic-bank/prompt.mjs`, `tools/youtube/topic-bank/schema.mjs` (+ test), tạo `tmp/regen-topic-bank.sh`.
+
+- [x] **Step 1:** Test đỏ: prompt phải chứa 3 mẫu giọng + luật 8-18 từ + chữ "MẪU GIỌNG" + "CẤM" khuôn catalog.
+- [x] **Step 2:** Sửa luật 3 trong prompt (mở bằng chi tiết cụ thể, kết bằng vế khuyên-tò mò, cấm catalog, một dấu `!`), nới `TOPIC.MAX_WORDS` 14 → 18; sửa test cũ 8-14 → 8-18.
+- [x] **Step 3:** `node --test tools/youtube/topic-bank/` → 51/51; `node --test tools/youtube/user-loop/` → 145/145.
+- [ ] **Step 4:** Sinh lại 41 kit (`tmp/regen-topic-bank.sh`: pha A `--kit <id> --next` cho 22 kit đã có, pha B `--missing --limit 1` cho 19 kit thiếu), log `/tmp/topic-bank-regen.log`.
+- [ ] **Step 5:** Verify + soi 8 kit + ghi `docs/research/kit-topic-bank-review.md` + ca khô + commit.
+
 ## Review Focus
 
 1. **Tên chủ đề 79–81 ký tự**: ranh giới trần. Biên phải chặn ở 81, cho qua ở 80.

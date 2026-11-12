@@ -63,12 +63,12 @@ test("title quá 80 ký tự bị chặn: biên 80 không lỗi ký tự, 81 m�
   assert.ok(r81.errors.some((e) => /80 ký tự/.test(e)), r81.errors.join("; "));
 });
 
-test("title quá 14 từ bị chặn", () => {
-  const title = "Shop thời trang ra mắt bộ sưu tập thu đông cho dân văn phòng thành phố lớn";
-  assert.equal(countWords(title), 17);
+test("title quá 18 từ bị chặn", () => {
+  const title = "Shop hoa bán bó cúc cưới cho dân văn phòng ở quận ba sáng thứ hai tuần này đông";
+  assert.ok(countWords(title) > 18, String(countWords(title)));
   assert.ok(title.length <= 80);
 
   const r = validateTopic({ ...good(), title }, { kitId: "comic" });
   assert.equal(r.ok, false);
-  assert.ok(r.errors.some((e) => /8-14 từ/.test(e)), r.errors.join("; "));
+  assert.ok(r.errors.some((e) => /8-18 từ/.test(e)), r.errors.join("; "));
 });

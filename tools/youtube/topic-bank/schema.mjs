@@ -3,7 +3,7 @@
 
 export const TOPIC = Object.freeze({
   MIN_WORDS: 8,
-  MAX_WORDS: 14,
+  MAX_WORDS: 18,
   // Trần tiêu đề YouTube: 100 ký tự, trừ hậu tố brand " | SoKinL Studio" (16) còn 84; đặt 80 cho an toàn.
   MAX_CHARS: 80,
   BEATS: 3,

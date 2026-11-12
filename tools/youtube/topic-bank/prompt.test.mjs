@@ -136,7 +136,7 @@ test("buildBatchPrompt nêu luật tiếng Việt, cấm chữ kit, độ dài �
 
   assert.ok(/tiếng Việt có dấu/.test(p), p);
   assert.ok(/chữ "kit"/.test(p), p);
-  assert.ok(/8-14 từ/.test(p), p);
+  assert.ok(/8-18 từ/.test(p), p);
   assert.ok(/3-5 từ khoá/.test(p), p);
   assert.ok(p.includes('"kitId"'), p);
   assert.ok(p.includes('"topics"'), p);
@@ -219,12 +219,25 @@ test("parseBatchResponse bỏ kit lạ và gắn đúng kitId dù JSON đảo th
   }
 });
 
-test("buildBatchPrompt: title viết như tiêu đề YouTube, 8-14 từ, tối đa 80 ký tự", () => {
+test("buildBatchPrompt: title viết như tiêu đề YouTube, 8-18 từ, tối đa 80 ký tự", () => {
   const p = buildBatchPrompt(BATCH);
 
-  assert.ok(/8-14 từ/.test(p), p.slice(0, 800));
-  assert.ok(/80 ký tự/.test(p), p.slice(0, 800));
-  assert.ok(/YouTube/.test(p), p.slice(0, 800));
-  assert.ok(/không hashtag/i.test(p), p.slice(0, 800));
+  assert.ok(/8-18 từ/.test(p), p.slice(0, 900));
+  assert.ok(/80 ký tự/.test(p), p.slice(0, 900));
+  assert.ok(/YouTube/.test(p), p.slice(0, 900));
+  assert.ok(/không hashtag/i.test(p), p.slice(0, 900));
   assert.ok(!/8-20 từ/.test(p), "luật cũ 8-20 từ phải bị thay");
+});
+
+test("buildBatchPrompt: có mẫu giọng tiêu đề của anh Long (mách nhau, không mô tả sản phẩm)", () => {
+  const p = buildBatchPrompt(BATCH);
+
+  // 3 mẫu giọng anh Long đưa, giữ nguyên nhịp câu.
+  assert.ok(/3 điều hay từ cà chua bi Đà Lạt mà dân văn phòng không nên bỏ qua/.test(p), p.slice(0, 900));
+  assert.ok(/Google passkey! Mẹo nhớ mật khẩu mà bạn nên biết/.test(p), p.slice(0, 900));
+  assert.ok(/Hai điều phải thử khi dùng tai nghe chống ồn Sony/.test(p), p.slice(0, 900));
+  assert.ok(/MẪU GIỌNG/.test(p), p.slice(0, 900));
+  assert.ok(/không nên bỏ qua/.test(p), p.slice(0, 900));
+  // Cấm khuôn mô tả sản phẩm kiểu cũ.
+  assert.ok(/CẤM/.test(p), p.slice(0, 900));
 });

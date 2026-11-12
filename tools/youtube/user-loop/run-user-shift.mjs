@@ -24,7 +24,9 @@ import { makeEvidence, dateVN } from "./evidence.mjs";
 import { launchChrome, BrowserFlowError, BLANK_SHOT, NO_PROGRESS } from "./browser.mjs";
 import { runShift17h } from "./steps-17h.mjs";
 import { acquireLock, releaseLock, readProgress, writeProgress } from "./lock.mjs";
-import { alreadyDone, writeCandidate, pickWinner, recordFailure, recordTopicUse } from "./queue-writer.mjs";
+import { alreadyDone, writeCandidate, pickWinner, recordFailure, recordTopicUse, setDayTopic, pushTopicUse, saveQueue } from "./queue-writer.mjs";
+import { readBank, writeBank, emptyBank } from "../topic-bank/store.mjs";
+import { pickTopic, markTopicUsed, topicPrompt } from "../topic-bank/pick.mjs";
 import { pickAngle } from "./topic-plan.mjs";
 import { scoreVideo, internal60From } from "./rubric-score.mjs";
 import { readBaseline } from "./kit-baseline.mjs";
@@ -33,6 +35,7 @@ import { buildLessonEntry, appendLesson, ensureOwnerDecision } from "./ledger-wr
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 export const DEFAULT_STUDIO_URL = "http://127.0.0.1:4317";
 export const DEFAULT_QUEUE_FILE = path.join(ROOT, ".agents", "state", "daily-publish-queue.json");
+export const BANK_FILE = path.join(ROOT, ".agents", "state", "kit-topic-bank.json");
 export const FFPROBE = process.env.FFPROBE || "/opt/homebrew/bin/ffprobe";
 export const MIN_SEC = 8;
 export const MAX_SEC = 90;
@@ -137,6 +140,41 @@ export function buildTopic(shift, kit, dayIndex, subject = null, angle = null) {
     return `${title}: ${core}${subtitle}, kèm một lời mời chốt đơn cụ thể ở cuối video.${ground}`;
   }
   throw new Error(`ca "${shift}" không có chủ đề`);
+}
+
+/**
+ * Chủ đề của NGÀY lấy từ kho chủ đề của kit (nếu có).
+ *
+ * Luật: một chủ đề dùng cho CẢ hai ca của cùng kit trong ngày (06h và 17h) để phép so A/B
+ * cùng một đề bài. Ca đầu bốc mục mới từ kho; ca sau dựng lại đúng mục đã ghim trong
+ * `queue.dayTopic`. Kho thiếu kit / mục bị lệch thì trả `topic: null` để ca rơi về `buildTopic`.
+ *
+ * @param {object} queue queue đọc từ file
+ * @param {{ kitId:string, bank:object, shift:"06h"|"17h", dayIndex:number }} args
+ * @returns {{ topic:string|null, entry:object|null, index:number|null, fresh:boolean, exhausted?:boolean }}
+ */
+export function ensureDayTopic(queue, { kitId, bank, shift, dayIndex } = {}) {
+  const day = queue?.dayTopic;
+  if (day && typeof day === "object" && day.kitId === kitId) {
+    const index = Number.isInteger(day.index) ? day.index : null;
+    const topics = bank?.kits?.[kitId]?.topics;
+    const entry = index !== null && Array.isArray(topics) ? topics[index] : null;
+    if (!entry || typeof entry !== "object") {
+      // Kho hiện tại không còn mục đã ghim (bị sinh lại/đổi thứ tự): để ca chạy đường cũ.
+      return { topic: null, entry: null, index: day.index ?? null, fresh: false };
+    }
+    return { topic: topicPrompt(entry, { shift, dayIndex }), entry, index, fresh: false };
+  }
+
+  const picked = pickTopic(bank, kitId);
+  if (!picked) return { topic: null, entry: null, index: null, fresh: false };
+  return {
+    topic: topicPrompt(picked.entry, { shift, dayIndex }),
+    entry: picked.entry,
+    index: picked.index,
+    fresh: true,
+    exhausted: picked.exhausted,
+  };
 }
 
 /** ffprobe JSON -> số đo dùng được để kiểm. */
@@ -373,8 +411,17 @@ async function runLocked(args, queue, evidence, today) {
   // Góc kể chọn theo (kit, ngày, ca) và né 3 góc gần nhất của kit -> vòng sau không lặp chủ đề.
   const topicHistory = queue.topicHistory && typeof queue.topicHistory === "object" ? queue.topicHistory : {};
   const angle = pickAngle({ kitId, dayIndex, shift, history: topicHistory });
-  const topic = buildTopic(shift, kitInfo, dayIndex, subject, angle);
   const notes = [];
+  // Kho chủ đề của kit (nếu có). Lỗi đọc/gặp file hỏng thì coi như kho rỗng -> chạy đường cũ.
+  let bank = emptyBank();
+  try {
+    bank = readBank(BANK_FILE);
+  } catch (err) {
+    notes.push(`kho chủ đề lỗi: ${redact(err.message)}`);
+  }
+  const dayTopic = ensureDayTopic(queue, { kitId, bank, shift, dayIndex });
+  // Có chủ đề của ngày thì dùng (06h và 17h cùng đề bài); không có thì giữ nguyên đường cũ.
+  const topic = dayTopic.topic || buildTopic(shift, kitInfo, dayIndex, subject, angle);
 
   const base = {
     shift, kitId, dayIndex, mode: args.mode, topic, angle: angle.id, outPath, dryWrite: args.dryWrite,
@@ -403,6 +450,25 @@ async function runLocked(args, queue, evidence, today) {
     logLine(args.root, shift, summary);
     console.log(evidence.summary(summary));
     return { summary, exitCode: 0 };
+  }
+  // Chủ đề của ngày: ghim vào queue để ca sau dùng đúng đề bài; hết chủ đề thì xin sinh đời mới.
+  if (dayTopic.fresh && dayTopic.entry) {
+    try {
+      queue = setDayTopic(queue, { entry: dayTopic.entry, index: dayTopic.index, kitId });
+      saveQueue({ queueFile: args.queueFile, queue, root: args.root, dryRun: args.dryWrite });
+    } catch (err) {
+      notes.push(`không ghi được chủ đề ngày: ${redact(err.message)}`);
+    }
+  }
+  if (dayTopic.exhausted && !args.dryWrite) {
+    try {
+      writeBank(BANK_FILE, {
+        ...bank,
+        kits: { ...(bank.kits || {}), [kitId]: { ...(bank.kits?.[kitId] || {}), needsNextGeneration: true } },
+      });
+    } catch (err) {
+      notes.push(`không ghi được cờ sinh tiếp: ${redact(err.message)}`);
+    }
   }
   // 3. Retry RESUME: hồ sơ của lần chạy hỏng trong ngày -> mở lại đúng Project, không tạo project mới.
   const resumeProjectId = prog && prog.status !== "done" ? prog.projectId || null : null;
@@ -621,6 +687,18 @@ async function runLocked(args, queue, evidence, today) {
           topicCluster: angle.id,
         };
         const wrote = writeCandidate({ queueFile: args.queueFile, shift, entry, root: args.root });
+        // Kho chủ đề: ghi lần dùng chủ đề của ngày vào queue + đánh dấu mục đã dùng trong kho.
+        // Lỗi ghi ở đây chỉ ghi log, KHÔNG đổi exit code của ca.
+        if (dayTopic.entry && Number.isInteger(dayTopic.index)) {
+          try {
+            const currentQueue = JSON.parse(fs.readFileSync(args.queueFile, "utf8"));
+            const withUse = pushTopicUse(currentQueue, { shift, videoPath: result.mp4Path, at: today });
+            saveQueue({ queueFile: args.queueFile, queue: withUse, root: args.root });
+            writeBank(BANK_FILE, markTopicUsed(bank, kitId, dayTopic.index, { at: today, shift, videoPath: result.mp4Path }));
+          } catch (err) {
+            notes.push(`không ghi được dùng chủ đề: ${redact(err.message)}`);
+          }
+        }
         const baseline = readBaseline(path.join(args.root, "sokinl-ai/data/kit-baseline-rubric.json"));
         const pick = pickWinner({ queueFile: args.queueFile, root: args.root, kitTitle: kitInfo.kitTitle, baseline });
         const topicUse = recordTopicUse({

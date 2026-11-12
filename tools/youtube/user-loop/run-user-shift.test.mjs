@@ -16,7 +16,9 @@ import {
   listSamplePhotos,
   recordShiftOutcome,
   progressDoneForShift,
+  ensureDayTopic,
 } from "./run-user-shift.mjs";
+import { saveQueue } from "./queue-writer.mjs";
 
 const SCRIPT = path.resolve("tools/youtube/user-loop/run-user-shift.mjs");
 
@@ -281,4 +283,131 @@ test("31. progressDoneForShift: chỉ coi là xong khi file đích đúng của 
   assert.equal(progressDoneForShift({ status: "failed", mp4Path: expected }, expected), false);
   assert.equal(progressDoneForShift({ status: "done", mp4Path: "./tmp/Ngay03_tech_v2_17h_Pro.mp4" }, expected), true);
   assert.equal(progressDoneForShift(null, expected), false);
+});
+
+// --- Task 5b: nối kho chủ đề vào ca (ensureDayTopic) + cửa ghi queue (saveQueue) ---
+
+function bankFixture() {
+  return {
+    schemaVersion: 1,
+    updatedAt: "2026-11-12T00:00:00.000Z",
+    kits: {
+      farm: {
+        kitId: "farm",
+        generation: 1,
+        topics: [
+          {
+            title: "Chanh mật ong",
+            demo: { sanPham: "Mật ong rừng", chiTiet: ["500ml"] },
+            beats: ["mở bằng cảnh vắt chanh", "thân: pha nước ấm", "chốt: mời thử"],
+            keywords: ["mật ong", "chanh"],
+            status: "fresh",
+          },
+          {
+            title: "Gạo ST25",
+            demo: { sanPham: "Gạo ST25", chiTiet: [] },
+            beats: ["mở bằng nồi cơm", "thân: hạt cơm", "chốt: mời mua"],
+            keywords: ["gạo"],
+            status: "fresh",
+          },
+        ],
+      },
+    },
+  };
+}
+
+test("ensureDayTopic: queue chưa có dayTopic -> bốc mục đầu, fresh true, index đúng", () => {
+  const r = ensureDayTopic(
+    { kitId: "farm", dayIndex: 2 },
+    { kitId: "farm", bank: bankFixture(), shift: "06h", dayIndex: 2 },
+  );
+  assert.equal(r.fresh, true);
+  assert.equal(r.index, 0);
+  assert.equal(r.entry.title, "Chanh mật ong");
+  assert.match(r.topic, /Chanh mật ong/);
+  assert.match(r.topic, /Mật ong rừng/);
+  assert.match(r.topic, /Ngày 2/);
+});
+
+test("ensureDayTopic: gọi lần 2 cùng kit dùng đúng mục cũ, không bốc mục mới", () => {
+  const bank = bankFixture();
+  // Ca 06h đã ghim mục index 1 (Gạo ST25); ca 17h phải dựng lại đúng mục đó,
+  // dù mục 0 (Chanh mật ong) vẫn đang "fresh".
+  const queue = {
+    dayTopic: { kitId: "farm", index: 1, title: "Gạo ST25", entry: { title: "Gạo ST25" }, setAt: "2026-11-12T01:00:00.000Z" },
+  };
+  const r = ensureDayTopic(queue, { kitId: "farm", bank, shift: "17h", dayIndex: 2 });
+  assert.equal(r.fresh, false);
+  assert.equal(r.index, 1);
+  assert.equal(r.entry.title, "Gạo ST25");
+  assert.match(r.topic, /Gạo ST25/);
+  assert.doesNotMatch(r.topic, /Chanh mật ong/);
+});
+
+test("ensureDayTopic: dayTopic trỏ ra ngoài kho (index lệch) -> topic null, giữ index cũ", () => {
+  const queue = { dayTopic: { kitId: "farm", index: 9, entry: { title: "Mục đã mất" } } };
+  const r = ensureDayTopic(queue, { kitId: "farm", bank: bankFixture(), shift: "06h", dayIndex: 2 });
+  assert.equal(r.topic, null);
+  assert.equal(r.entry, null);
+  assert.equal(r.index, 9);
+  assert.equal(r.fresh, false);
+});
+
+test("ensureDayTopic: kho thiếu kit -> topic null để ca rơi về buildTopic cũ", () => {
+  const r = ensureDayTopic({}, { kitId: "tech", bank: bankFixture(), shift: "06h", dayIndex: 1 });
+  assert.equal(r.topic, null);
+  assert.equal(r.entry, null);
+  assert.equal(r.index, null);
+  assert.equal(r.fresh, false);
+});
+
+test("ensureDayTopic: mọi chủ đề đã dùng -> exhausted true, lấy mục cũ nhất", () => {
+  const bank = bankFixture();
+  bank.kits.farm.topics[0].status = "used";
+  bank.kits.farm.topics[0].usedAt = "2026-11-01T00:00:00.000Z";
+  bank.kits.farm.topics[1].status = "used";
+  bank.kits.farm.topics[1].usedAt = "2026-11-05T00:00:00.000Z";
+
+  const r = ensureDayTopic({}, { kitId: "farm", bank, shift: "06h", dayIndex: 2 });
+  assert.equal(r.exhausted, true);
+  assert.equal(r.fresh, true);
+  assert.equal(r.index, 0);
+  assert.equal(r.entry.title, "Chanh mật ong");
+});
+
+test("saveQueue: ghi file + sao lưu như writeCandidate, không để lại file tạm", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sq-"));
+  const stateDir = path.join(dir, ".agents", "state");
+  fs.mkdirSync(stateDir, { recursive: true });
+  const queueFile = path.join(stateDir, "daily-publish-queue.json");
+  fs.writeFileSync(queueFile, JSON.stringify({ dayIndex: 1, status: "OLD" }) + "\n");
+
+  const queue = { dayIndex: 2, status: "NEW", dayTopic: { kitId: "farm", index: 0 } };
+  const r = saveQueue({ queueFile, queue, root: dir });
+  assert.equal(r.ok, true);
+  assert.equal(r.dryRun, false);
+  assert.ok(r.backup && fs.existsSync(r.backup));
+  assert.match(r.backup, /tmp\/queue\.bak-\d{4}\.json$/);
+  assert.equal(fs.existsSync(`${queueFile}.tmp`), false);
+
+  const out = JSON.parse(fs.readFileSync(queueFile, "utf8"));
+  assert.equal(out.dayIndex, 2);
+  assert.equal(out.status, "NEW");
+  assert.equal(out.dayTopic.index, 0);
+});
+
+test("saveQueue: dryRun không ghi file, không sao lưu", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sq-"));
+  const stateDir = path.join(dir, ".agents", "state");
+  fs.mkdirSync(stateDir, { recursive: true });
+  const queueFile = path.join(stateDir, "daily-publish-queue.json");
+  const before = JSON.stringify({ dayIndex: 1, status: "OLD" }) + "\n";
+  fs.writeFileSync(queueFile, before);
+
+  const r = saveQueue({ queueFile, queue: { dayIndex: 9 }, root: dir, dryRun: true });
+  assert.equal(r.ok, true);
+  assert.equal(r.dryRun, true);
+  assert.equal(r.backup, null);
+  assert.equal(fs.readFileSync(queueFile, "utf8"), before);
+  assert.equal(fs.existsSync(path.join(dir, "tmp")), false);
 });

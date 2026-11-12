@@ -102,6 +102,19 @@ export function writeCandidate({ queueFile, shift, entry, root, dryRun = false }
 }
 
 /**
+ * Ghi cả object queue xuống đĩa đúng một cửa: sao lưu trước, giữ nguyên shape gọi vào.
+ * Dùng khi cần thay nguyên khối (vd `dayTopic` do `setDayTopic` dựng) mà không đụng nhánh khác.
+ * @param {{ queueFile:string, queue:object, root?:string, dryRun?:boolean }} args
+ */
+export function saveQueue({ queueFile, queue, root, dryRun = false }) {
+  const next = cloneJson(queue);
+  if (dryRun) return { ok: true, dryRun: true, backup: null };
+  const backup = backupQueue({ queueFile, root });
+  writeJson(queueFile, next);
+  return { ok: true, dryRun: false, backup };
+}
+
+/**
  * Ghi một lần hỏng vào `failedRenderKits` để ca 00h biết mà xoay ngày (shape của run-shift.mjs).
  * @param {{ queueFile:string, shift:"06h"|"17h", kitId?:string, reason:string, detail?:string, root?:string, dryRun?:boolean }} args
  */

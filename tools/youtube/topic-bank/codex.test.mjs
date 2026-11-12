@@ -138,3 +138,110 @@ test("8. 200 nhưng nội dung rỗng thì coi là lỗi", async () => {
   const fetchImpl = async () => fakeResponse(200, chatBody("   "));
   await assert.rejects(() => callCodex(PROMPT, { fetchImpl, env: ENV }), /rỗng/);
 });
+
+test("9. 503 một lần rồi 200: chờ theo 'reset after 42s' +2s rồi thành công", async () => {
+  const sleeps = [];
+  let calls = 0;
+  const fetchImpl = async () => {
+    calls += 1;
+    if (calls === 1) {
+      return fakeResponse(503, {
+        error: {
+          message:
+            "[codex/gpt-6.1-sol] All accounts are temporarily unavailable. Please retry later (reset after 42s)",
+        },
+      });
+    }
+    return fakeResponse(200, chatBody("chủ đề sau khi chờ"));
+  };
+
+  const out = await callCodex(PROMPT, {
+    fetchImpl,
+    env: ENV,
+    timeoutMs: 5000,
+    maxTotalWaitMs: 600_000, // bỏ trần thật để test chạy nhanh mà vẫn giữ công thức chờ
+    sleepImpl: async (ms) => {
+      sleeps.push(ms);
+    },
+  });
+
+  assert.equal(out, "chủ đề sau khi chờ");
+  assert.equal(calls, 2, "503 một lần thì chỉ cần 2 lần fetch");
+  assert.equal(sleeps.length, 1, "phải chờ đúng một lần");
+  assert.ok(sleeps[0] >= 42000, `chờ phải >= 42000ms (42s + 2s), thực tế ${sleeps[0]}`);
+});
+
+test("10. 429 ba lần rồi 200: vẫn thành công sau 4 lần fetch, chờ tăng dần", async () => {
+  const sleeps = [];
+  let calls = 0;
+  const fetchImpl = async () => {
+    calls += 1;
+    if (calls <= 3) return fakeResponse(429, { error: { message: "rate limited" } });
+    return fakeResponse(200, chatBody("chủ đề sau 429"));
+  };
+
+  const out = await callCodex(PROMPT, {
+    fetchImpl,
+    env: ENV,
+    timeoutMs: 5000,
+    maxTotalWaitMs: 600_000,
+    sleepImpl: async (ms) => {
+      sleeps.push(ms);
+    },
+  });
+
+  assert.equal(out, "chủ đề sau 429");
+  assert.equal(calls, 4, "3 lần thử lại tối đa -> 4 lần fetch");
+  assert.deepEqual(sleeps, [45000, 90000, 180000], "không có mốc reset thì 45s rồi gấp đôi");
+});
+
+test("11. 429 lần thứ tư thì ném lỗi, không thử lại vô hạn", async () => {
+  const sleeps = [];
+  let calls = 0;
+  const fetchImpl = async () => {
+    calls += 1;
+    return fakeResponse(429, { error: { message: "rate limited" } });
+  };
+
+  await assert.rejects(
+    () =>
+      callCodex(PROMPT, {
+        fetchImpl,
+        env: ENV,
+        timeoutMs: 5000,
+        maxTotalWaitMs: 600_000,
+        sleepImpl: async (ms) => {
+          sleeps.push(ms);
+        },
+      }),
+    (err) => {
+      assert.match(err.message, /429/);
+      return true;
+    },
+  );
+  assert.equal(calls, 4, "1 lần gốc + 3 lần thử lại");
+  assert.equal(sleeps.length, 3);
+});
+
+test("12. 500 không phải lỗi tạm thời: ném ngay, không chờ", async () => {
+  const sleeps = [];
+  let calls = 0;
+  const fetchImpl = async () => {
+    calls += 1;
+    return fakeResponse(500, { error: "gateway chết" });
+  };
+
+  await assert.rejects(
+    () =>
+      callCodex(PROMPT, {
+        fetchImpl,
+        env: ENV,
+        sleepImpl: async (ms) => {
+          sleeps.push(ms);
+        },
+      }),
+    /500/,
+  );
+  assert.equal(calls, 1, "500 thì chỉ gọi đúng một lần");
+  assert.deepEqual(sleeps, [], "500 không được chờ");
+});

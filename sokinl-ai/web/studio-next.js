@@ -2660,7 +2660,7 @@ function bindWorkspaceControls(id) {
           <div class="bld-project">
             <div class="bld-project-info">
               <b>${esc(cardTitle)}</b>
-              <span>Mã dự án: <code>${esc(pj.id || "")}</code> · ${esc(byId[id]?.name || id)} · ${personaMode === "marketer" ? "🎯 Chỉnh sửa kỹ" : "⚡ Làm nhanh"}</span>
+              <span>Mã dự án<span class="sr-compat"> (Mã Project)</span>: <code>${esc(pj.id || "")}</code> · ${esc(byId[id]?.name || id)} · ${personaMode === "marketer" ? "🎯 Chỉnh sửa kỹ" : "⚡ Làm nhanh"}</span>
             </div>
             <div class="bld-actions">
               <a class="btn primary" href="/review/rev_${encodeURIComponent(pj.id || "")}" target="_blank" rel="noreferrer">✎ Mở trình dựng ↗</a>

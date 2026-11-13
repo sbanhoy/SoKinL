@@ -7,14 +7,18 @@ Bộ cổng trước khi phát hành studio. Không thêm thư viện; chỉ bas
 ```bash
 # 1) CI: chạy mọi cổng, exit 0 chỉ khi không có FAIL
 bash tools/studio-ci/ci.sh [--base http://127.0.0.1:4317] [--home /studio-3d-live.html] \
-  [--stage a|b|c] [--skip a,b] [--only a,b] [--json tmp/ci/ci-report.json]
+  [--stage a|b|c] [--skip a,b] [--only a,b] [--with a,b] [--json tmp/ci/ci-report.json]
+
+# stage mặc định là c. route-eval gọi LLM thật (~1 phút) nên MẶC ĐỊNH TẮT:
+# chỉ chạy khi --only route-eval hoặc --with route-eval.
 
 # 2) Bản thử tách live: proxy 127.0.0.1:4399 → 4317, "/" trả trang mới
 node tools/studio-ci/staging-proxy.mjs --port 4399 --target http://127.0.0.1:4317 --home /studio-next.html
 node tools/run-user-shift.mjs --url http://127.0.0.1:4399   # ca tự động chạy trên bản thử
 
 # 3) Lên live có kiểm soát (backup → CI bản thử → restart → site.json → kiểm → CHANGELOG + tag)
-bash tools/studio-ci/release.sh [--home /studio-next.html] [--restart] [--dry-run] [--note "..."]
+bash tools/studio-ci/release.sh [--home /studio-next.html] [--stage a|b|c] [--restart] [--dry-run] [--note "..."]
+# --stage mặc định c; biến STUDIO_CI_STAGE vẫn là dự phòng khi không truyền cờ.
 
 # 4) Lùi: khôi phục site.json từ site.prev.json rồi kiểm health + ui-contract
 bash tools/studio-ci/rollback.sh [--to sokinl-ai/backup/release-<ts>.tgz] [--dry-run]
@@ -34,12 +38,23 @@ Không truyền `--home` khi dry-run thì kiểm trên trang ĐANG live; truyề
 | `secrets` | file git + file mới ở `sokinl-ai/`, `tools/`, `.agents/` (trừ state/config/accounts/log) | thấy chuỗi giống khoá (chỉ in `file:dòng` + tên mẫu) |
 | `kit-gate` | `node tools/kit-gate/theme-gate.mjs --strict` | kit lỗi MỚI ngoài `known-debt.json` |
 | `ui-contract` | Chrome thật: persona, nút "Danh sách", `.krow[data-open]` đủ kit, selector trang kit, console, 390px | thiếu selector / lỗi console / tràn ngang |
-| `ui-next` | `checks/check-next.mjs` (Claude viết, không sửa) | chỉ chạy khi `--home` là trang mới; thiếu file → SKIP |
+| `ui-next` | `checks/check-next.mjs` (Claude viết, không sửa) | chạy khi trang chủ THẬT là trang mới (`--home /` tra `sokinl-ai/data/site.json`); thiếu file → SKIP |
+| `asset-versions` | `stamp-versions.mjs --check`: `?v=` của mọi `src=`/`href=` js/css phải khớp sha256 nội dung file | lệch (kèm tên file); chỉ áp cho `studio-next.html`, trang cũ đóng `?v=` tay → SKIP |
+| `ui-progress` | `checks/check-progress.mjs` (Claude viết, không sửa): nhãn thân thiện, ETA, thẻ tiến trình trên Chrome thật | exit ≠ 0; chỉ chạy khi trang chủ đang kiểm là trang mới |
+| `route-eval` | `evals/route-eval.mjs --min 20` chấm bộ chọn kit bằng LLM thật, 24 ca | exit 1 (điểm < 20); exit 2 (không gọi được LLM) = WARN "không chấm được"; mặc định SKIP |
 | `health` | `GET /api/health` ok + `GET /api/queue` đọc được | lỗi HTTP/JSON |
 | `server-smoke` | `tools/studio-ci/server-smoke.sh` nếu task `c13-server` đã tạo | chưa có → SKIP |
 | `weight` | byte nạp lúc đầu của trang chủ, đo trong Chrome | > 700 KB chỉ WARN |
 
 Mỗi cổng in `PASS|FAIL|WARN|SKIP <tên> <ms> <1 dòng>`; log đầy đủ ở `tmp/ci/logs/<tên>.log`; JSON ở `tmp/ci/ci-report.json`. Exit 0 = không FAIL (WARN/SKIP vẫn 0).
+
+## Vì sao phải đóng dấu `?v=`
+
+Server trả file tĩnh có `?v=…` với `Cache-Control: immutable, max-age=1 năm`: trình duyệt **không hỏi lại**
+file đó nữa. Sửa `studio-next.js`/`studio-next.css` mà quên đổi `?v=` thì người dùng cũ (và cả máy đã mở
+trang trước đó) chạy mãi bản cũ, dù live đã có bản mới. Vì vậy `?v=` phải là **sha256 của chính nội dung file**
+(8 hex đầu), không phải số tay: `stamp-versions.mjs` ghi lại theo nội dung, `asset-versions` chặn lên live
+nếu lệch. Trang cũ đóng `?v=` bằng tay là nợ cũ nên cổng chỉ áp cho `studio-next.html`.
 
 ## Nợ đã biết
 
@@ -56,5 +71,7 @@ Với `unit`, dùng `{"pattern": "chuỗi trong output test", "reason": "...", "
 ## Ghi chú
 
 - `release.sh` giữ 10 bản `sokinl-ai/backup/release-*.tgz`; bản cũ hơn chuyển sang `backup/old/`, không xoá.
+- `release.sh` bước (1b) đóng dấu `?v=` trước khi chạy CI trên bản thử (trang mới); `--dry-run` chỉ chạy `--check` và in kết quả, không ghi.
+- Bước (5) sau khi lên live chạy `asset-versions,ui-next,ui-progress,health,ui-contract`; FAIL thì tự `rollback.sh`.
 - `--restart` chỉ chạy khi `/api/queue` không có job `running`; restart bằng `launchctl kickstart -k gui/$(id -u)/com.sokinl.studio`, chờ health tối đa 60s.
 - `ui-contract` chỉ đọc/bấm chuyển chế độ, KHÔNG bấm dựng video.

@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # release.sh — lên live có kiểm soát cho studio.
-#   bash tools/studio-ci/release.sh [--home /studio-next.html] [--restart] [--dry-run] [--note "..."]
-# (1) sao lưu app/web/data · (2) CI trên bản thử (proxy 4399) · (3) restart có kiểm soát (--restart)
-# (4) ghi data/site.json · (5) kiểm sau live, FAIL thì tự rollback · (6) CHANGELOG + tag studio-release-*.
+#   bash tools/studio-ci/release.sh [--home /studio-next.html] [--stage a|b|c] [--restart] [--dry-run] [--note "..."]
+# (1) sao lưu app/web/data · (1b) đóng dấu ?v= theo nội dung file (trang mới) · (2) CI trên bản thử (proxy 4399)
+# (3) restart có kiểm soát (--restart) · (4) ghi data/site.json · (5) kiểm sau live (asset-versions,ui-next,ui-progress,
+# health,ui-contract), FAIL thì tự rollback · (6) CHANGELOG + tag studio-release-*.
+# --stage mặc định c (biến STUDIO_CI_STAGE vẫn là dự phòng).
 # --dry-run: in từng bước, chạy bước (2) thật ở chế độ chỉ đọc; không sao lưu/ghi/restart/tag.
 set -uo pipefail
 
@@ -14,19 +16,27 @@ HOME_SET=0
 RESTART=0
 DRY=0
 NOTE=""
+STAGE=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --home) HOME_PATH="/${2#/}"; HOME_SET=1; shift 2 ;;
+    --stage) STAGE="${2:-}"; shift 2 ;;
     --restart) RESTART=1; shift ;;
     --dry-run) DRY=1; shift ;;
     --note) NOTE="${2:-}"; shift 2 ;;
-    -h|--help) sed -n '2,7p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "release: tham số lạ: $1" >&2; exit 64 ;;
   esac
 done
 
+# --stage chỉ nhận a|b|c; không truyền thì đọc STUDIO_CI_STAGE (dự phòng), cuối cùng là c.
+STAGE="${STAGE:-${STUDIO_CI_STAGE:-c}}"
+case "$STAGE" in
+  a|b|c) ;;
+  *) echo "release: --stage chỉ nhận a|b|c (nhận '$STAGE')" >&2; exit 64 ;;
+esac
+
 BASE="http://127.0.0.1:4317"
-STAGE="a"
 PROXY_PORT=4399
 STAGING="http://127.0.0.1:$PROXY_PORT"
 PROXY_PID=""
@@ -102,6 +112,35 @@ else
   done
 fi
 
+# ---------- (1b) đóng dấu ?v= theo nội dung file ----------
+# Server trả file có ?v= với cache immutable 1 năm: sửa js/css mà quên đổi ?v= thì trình duyệt cũ giữ bản cũ.
+# Chỉ trang mới (studio-next.html) dùng cách đóng dấu tự động; trang cũ đóng tay là nợ cũ, không đụng.
+step "(1b) đóng dấu ?v= theo nội dung file cho $EFF_HOME"
+STAMP_PAGE="$(basename "$EFF_HOME")"
+STAMP_FILE="sokinl-ai/web/$STAMP_PAGE"
+case "$STAMP_PAGE" in
+  studio-next.html)
+    if [ ! -f "$STAMP_FILE" ]; then
+      say "  LỖI: không thấy $STAMP_FILE — dừng (không đổi gì)."; exit 1
+    fi
+    if [ "$DRY" = "1" ]; then
+      say "  [dry-run] node tools/studio-ci/stamp-versions.mjs $STAMP_FILE --check  (không ghi)"
+      if node tools/studio-ci/stamp-versions.mjs "$STAMP_FILE" --check; then
+        say "  ?v= khớp nội dung file."
+      else
+        say "  CẢNH BÁO: ?v= đang lệch nội dung; release thật sẽ đóng dấu lại trước khi chạy CI."
+      fi
+    else
+      node tools/studio-ci/stamp-versions.mjs "$STAMP_FILE" || { say "  LỖI: không đóng dấu được — dừng (không đổi gì)."; exit 1; }
+      node tools/studio-ci/stamp-versions.mjs "$STAMP_FILE" --check || { say "  LỖI: đóng dấu xong vẫn lệch — dừng (không đổi gì)."; exit 1; }
+      say "  đã đóng dấu ?v= theo nội dung file."
+    fi
+    ;;
+  *)
+    say "  $EFF_HOME không dùng ?v= tự đóng dấu (chỉ áp cho studio-next.html) — bỏ qua."
+    ;;
+esac
+
 # ---------- (2) CI trên bản thử ----------
 step "(2) chạy CI trên bản thử: $STAGING (home $EFF_HOME)"
 start_staging "$EFF_HOME" || exit 1
@@ -120,7 +159,7 @@ fi
 if [ "$DRY" = "1" ]; then
   step "(3) [dry-run] chưa restart; sẽ kiểm /api/queue không có job running rồi launchctl kickstart -k gui/$(id -u)/com.sokinl.studio"
   step "(4) [dry-run] chưa ghi sokinl-ai/data/site.json = {home:$HOME_PATH, note:$NOTE}; giá trị cũ lưu vào site.prev.json"
-  step "(5) [dry-run] sau live sẽ chạy ci.sh --only health,ui-contract; FAIL thì rollback.sh"
+  step "(5) [dry-run] sau live sẽ chạy ci.sh --only health,ui-contract,asset-versions,ui-next,ui-progress; FAIL thì rollback.sh"
   step "(6) [dry-run] nối CHANGELOG + tag git $TAG (không push)"
   say ""
   say "DRY-RUN OK: CI trên bản thử đạt, không thay đổi gì trên hệ thống."
@@ -163,8 +202,8 @@ fs.writeFileSync(p, JSON.stringify({home,releasedAt:new Date().toISOString(),not
 say "  home=$HOME_PATH (bản cũ: $OLD_HOME, lưu ở site.prev.json)"
 
 # ---------- (5) kiểm sau lên live ----------
-step "(5) kiểm sau lên live: health + ui-contract"
-if ! bash tools/studio-ci/ci.sh --base "$BASE" --home / --only health,ui-contract; then
+step "(5) kiểm sau lên live: asset-versions + ui-next + ui-progress + health + ui-contract"
+if ! bash tools/studio-ci/ci.sh --base "$BASE" --home / --only health,ui-contract,asset-versions,ui-next,ui-progress; then
   say "  KIỂM SAU LIVE FAIL — tự rollback."
   bash tools/studio-ci/rollback.sh
   exit 1

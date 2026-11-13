@@ -1,0 +1,42 @@
+{
+  "_doc": "Nợ đã biết của studio-ci. Mỗi cổng chỉ hạ mức FAIL→WARN khi mọi lỗi đều khớp một mục ở đây (id khớp chính xác, unit khớp theo pattern trong output). Lỗi mới ngoài danh sách vẫn FAIL. Thêm mục mới phải có lý do cụ thể và ngày phát hiện.",
+  "kit-gate": [
+    {
+      "id": "footage-bum",
+      "reason": "Kit có từ trước 2026-11-13, thiếu G3 (qc.json verdict fail). Nợ cũ đã biết, gate không được nới; xử lý ở task kit riêng.",
+      "since": "2026-11-13"
+    },
+    {
+      "id": "stickman-meme",
+      "reason": "Kit có từ trước 2026-11-13, thiếu G3 (qc.json verdict fail). Nợ cũ đã biết, gate không được nới; xử lý ở task kit riêng.",
+      "since": "2026-11-13"
+    }
+  ],
+  "unit": [
+    {
+      "pattern": "thông báo phải nêu đúng tên file",
+      "reason": "sokinl-ai/app/tools/test-quickstart-rollback.mjs:44 assert cũ về tên file lỗi (kit farm-market đổi thông báo). Fail có sẵn trước 2026-11-13, không thuộc phạm vi studio-ci.",
+      "since": "2026-11-13"
+    }
+  ],
+  "links": [
+    {
+      "id": "studio-scroll-demo.html:leg1.mp4",
+      "reason": "Trang demo cuộn 3D có sẵn từ trước, video mẫu chưa nằm trong repo. Không phải trang chủ, không thuộc phạm vi studio-ci.",
+      "since": "2026-11-13"
+    },
+    {
+      "id": "studio-scroll-demo.html:p1.webp",
+      "reason": "Trang demo cuộn 3D có sẵn từ trước, ảnh poster chưa nằm trong repo. Không phải trang chủ, không thuộc phạm vi studio-ci.",
+      "since": "2026-11-13"
+    }
+  ],
+  "secrets": [
+    {
+      "id": "tools/youtube/topic-bank/codex.test.mjs:sk-key",
+      "reason": "Khoá GIẢ trong unit test offline (callCodex với fetch giả), không phải bí mật thật. Có sẵn trước 2026-11-13.",
+      "since": "2026-11-13"
+    }
+  ],
+  "ui-contract": []
+}

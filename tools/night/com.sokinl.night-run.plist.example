@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  MẪU ONLY — không cài. Thêm LaunchAgent là việc R3, anh Long duyệt từng lần.
+  Muốn dùng: anh duyệt, rồi chép thành ~/Library/LaunchAgents/com.sokinl.night-run.plist
+  và chạy `launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.sokinl.night-run.plist`.
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.sokinl.night-run</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/luongthanhvanlong/VScode/Content Creater/tools/night/night-run.sh</string>
+    <string>--queue</string>
+    <string>/Users/luongthanhvanlong/VScode/Content Creater/.agents/night-queue</string>
+    <string>--max-tasks</string>
+    <string>8</string>
+    <string>--max-minutes</string>
+    <string>360</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>/Users/luongthanhvanlong/VScode/Content Creater</string>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>LANG</key>
+    <string>en_US.UTF-8</string>
+  </dict>
+
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>23</integer>
+    <key>Minute</key>
+    <integer>30</integer>
+  </dict>
+
+  <key>RunAtLoad</key>
+  <false/>
+
+  <key>StandardOutPath</key>
+  <string>/Users/luongthanhvanlong/VScode/Content Creater/.agents/logs/night-run.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/luongthanhvanlong/VScode/Content Creater/.agents/logs/night-run.err.log</string>
+</dict>
+</plist>

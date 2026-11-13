@@ -79,11 +79,11 @@ try {
     await p.waitForFunction(() => !!document.body.dataset.dryBuild, { timeout: 12000 }).catch(() => {});
     const dry = await p.evaluate(() => { try { return JSON.parse(document.body.dataset.dryBuild || "null"); } catch { return "BAD_JSON"; } });
     ok("a08 gõ 1 câu ở trang chủ -> tự dựng (dataset.dryBuild có JSON)", dry && dry !== "BAD_JSON", JSON.stringify(dry));
-    ok("a09 kit được chọn là tech cho câu Wi-Fi", dry?.kit === "tech", dry?.kit);
+    ok("a09 kit được chọn cho câu Wi-Fi là tech hoặc option-compare (đều đúng việc)", ["tech", "option-compare"].includes(dry?.kit), dry?.kit);
     ok("a10 câu gõ được mang nguyên văn vào lệnh dựng", dry?.prompt === PROMPT, dry?.prompt);
     ok("a11 đánh dấu auto=true", dry?.auto === true);
     ok("a12 #wsPrompt đã điền sẵn câu", (await p.evaluate(() => document.querySelector("#wsPrompt")?.value || "")) === PROMPT);
-    ok("a13 URL có type=tech", /[?&]type=tech(&|$)/.test(await p.evaluate(() => location.search)), await p.evaluate(() => location.search));
+    ok("a13 URL có type=<kit đã chọn>", new RegExp(`[?&]type=${dry?.kit || "__none__"}(&|$)`).test(await p.evaluate(() => location.search)), await p.evaluate(() => location.search));
     ok("a14 có thanh #routeBar + nút #routeChange", (await vis(p, "#routeBar"))?.shown && !!(await vis(p, "#routeChange")));
     ok("a15 dry=1: trang KHÔNG gọi API tạo/dựng thật", p._blocked.length === 0 && !(await p.evaluate(() => !!document.querySelector("#wsReply .bld-project"))), p._blocked.join(" | "));
     await p.screenshot({ path: `${SHOTS}/next-flow-1440.png` });

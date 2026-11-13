@@ -24,6 +24,7 @@ import {
 import { envFor, preflight } from "./preflight.mjs";
 import { validateDraft } from "./tools/draft-validate.mjs";
 import { routeRequest, routeForKit } from "./router.mjs";
+import { routeWithLlm, kitNeedsAssets } from "./route-llm.mjs";
 import { makeAccessGate } from "./access.mjs";
 import { resolveBackend, runReview, writePacket } from "./reviewer.mjs";
 import { emitHouseActivity } from "./house-activity.mjs";
@@ -1235,17 +1236,43 @@ route("POST", /^\/api\/kit-feedback\/?$/, async (req, res) => {
   return json(res, 201, { ok: true, entry: { text: entry.text, kit: entry.kit } });
 });
 
+// [c13-route-llm] LLM chọn kit có hạn giờ riêng; mặc định 6 giây, hết giờ thì rơi về bộ từ khoá.
+function routeLlmTimeoutMs() {
+  const v = Number(process.env.SOKINL_ROUTE_LLM_TIMEOUT_MS);
+  return Number.isFinite(v) && v > 0 ? v : 6000;
+}
+
 route("POST", /^\/api\/route$/, async (req, res) => {
   const body = await readJsonBody(req);
   const prompt = String(body.prompt ?? "").trim();
   // API mới { prompt, hasFiles?, aspect? } → trả phẳng { ok, kit, style, reason, ... }.
   // Client cũ gửi { request, kit? } vẫn đi đường cũ và nhận { route } như trước.
   if (prompt) {
-    const route = routeRequest(prompt, {
-      hasFiles: !!body.hasFiles,
+    const hasFiles = !!body.hasFiles;
+    const routeOpts = {
+      hasFiles,
       aspect: body.aspect ? String(body.aspect) : undefined,
-    });
-    return json(res, 200, buildRoutePayload(route));
+    };
+    // Thử LLM trước; `SOKINL_ROUTE_LLM=0` tắt hẳn, `SOKINL_SMOKE=1` không gọi mạng.
+    if (process.env.SOKINL_ROUTE_LLM !== "0" && process.env.SOKINL_SMOKE !== "1") {
+      const picked = await routeWithLlm(prompt, { hasFiles, timeoutMs: routeLlmTimeoutMs() });
+      if (picked && KITS[picked.kit]) {
+        const routed = routeForKit(picked.kit, prompt, routeOpts);
+        const payload = buildRoutePayload(routed);
+        // `routeForKit()` không chạy prefilter; lấy danh sách dự phòng từ đường từ khoá (rẻ, local).
+        const pool = routeRequest(prompt, routeOpts).prefilter?.passed || [];
+        const alternatives = [...new Set((picked.alt ? [picked.alt, ...pool] : pool).filter((id) => id !== picked.kit && KITS[id]))];
+        return json(res, 200, {
+          ...payload,
+          reason: picked.reason || payload.reason,
+          needAssets: kitNeedsAssets(picked.kit) && !hasFiles,
+          alternatives,
+          source: "llm",
+        });
+      }
+    }
+    const route = routeRequest(prompt, routeOpts);
+    return json(res, 200, { ...buildRoutePayload(route), source: "rules" });
   }
   if (body.prompt !== undefined && !prompt) return json(res, 400, { ok: false, error: "prompt rỗng" });
   const request = String(body.request || "").trim();

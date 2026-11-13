@@ -1,13 +1,17 @@
 #!/usr/bin/env node
-// review-llm.mjs — reviewer AI cho SoKinL studio, chạy 24/7 bằng model FREE (beam:free).
+// tools/review-llm.mjs — Reviewer AI cho SoKinL Studio. Một model duy nhất: deepseek/deepseek-v4.1-flash
+// (Thinking + Vision 1M token, cache rẻ trên gói GOAT Command-Code, giảm tải cho Mac mini).
 //
 //   node tools/review-llm.mjs <packet.md>          # cwd = thư mục project
 //
-// Chiến lược (theo yêu cầu: free trước, Gemini 3.8 chỉ khi cần):
-//   1. Không có ảnh  → beam:free  →  laguna-s-2.1-free  →  gemini-3.8-flash
-//   2. Có ảnh (gate B) → gemini-3.8-flash (nhìn được frame)  →  beam:free (degraded, chỉ đọc text)
+// Luật anh Long 13/11/2026: qua Command Code chỉ gọi deepseek/deepseek-v4.1-flash. Không model nào khác,
+// không đổi model qua biến môi trường. Không có chuỗi dự phòng.
+//   - max_tokens mặc định 8000, đổi bằng REVIEW_MAX_TOKENS nhưng sàn cứng 6000. Model có phần suy nghĩ
+//     (reasoning) chiếm token; mức 1200 cũ làm `content` rỗng với finish_reason=length.
+//   - Mỗi packet tối đa 3 lần gọi cùng model khi: content rỗng, lỗi mạng/quá giờ, HTTP 429, HTTP >= 500.
+//     Lỗi 4xx khác (401, 403...) thì dừng ngay, không thử lại.
 //
-// Key đọc từ .agents/state/cmdcode.env (CMD_API_KEY) — không cần export env, không cần key Google riêng.
+// Key đọc từ .agents/state/cmdcode.env (CMD_API_KEY).
 // In JSON verdict ra stdout để app/reviewer.mjs parse; log chạy ghi ra stderr.
 
 import { readFileSync, existsSync, statSync } from "node:fs";
@@ -18,6 +22,12 @@ const WORKSPACE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..
 const ENV_FILE = path.join(WORKSPACE, ".agents/state/cmdcode.env");
 const BASE = process.env.CMD_BASE_URL || "https://api.commandcode.ai/provider/v1";
 const TIMEOUT_MS = Number(process.env.REVIEW_TIMEOUT_MS || 90_000);
+// Một model duy nhất cho mọi packet (chữ lẫn ảnh) — không có đường đổi model.
+const MODEL = "deepseek/deepseek-v4.1-flash";
+// Sàn cứng 6000: dưới mức đó phần suy nghĩ ăn hết token, `content` rỗng.
+const MAX_TOKENS = Math.max(6000, Number(process.env.REVIEW_MAX_TOKENS) || 8000);
+const MAX_ATTEMPTS = 3;
+const RETRY_DELAY_MS = 2500;
 
 function log(msg) {
   process.stderr.write(`[review-llm] ${msg}\n`);
@@ -74,7 +84,7 @@ function contentFor(text, images, cwd) {
   return parts;
 }
 
-async function callModel({ model, text, images, cwd, key }) {
+async function callModel({ text, images, cwd, key }) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
   try {
@@ -82,9 +92,9 @@ async function callModel({ model, text, images, cwd, key }) {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
       body: JSON.stringify({
-        model,
+        model: MODEL,
         temperature: 0.2,
-        max_tokens: 1200,
+        max_tokens: MAX_TOKENS,
         messages: [
           { role: "system", content: SYSTEM },
           { role: "user", content: contentFor(text, images, cwd) },
@@ -93,17 +103,26 @@ async function callModel({ model, text, images, cwd, key }) {
       signal: ctrl.signal,
     });
     const raw = await res.text();
-    if (!res.ok) return { ok: false, status: res.status, error: raw.slice(0, 300) };
+    if (!res.ok) {
+      // 429 và >= 500 thì thử lại; 4xx khác (401, 403...) là lỗi cấu hình/quyền: dừng ngay.
+      const retryable = res.status === 429 || res.status >= 500;
+      return { ok: false, status: res.status, error: raw.slice(0, 300), retryable };
+    }
     let data = null;
     try {
       data = JSON.parse(raw);
     } catch {}
     const out = data?.choices?.[0]?.message?.content;
     const flat = Array.isArray(out) ? out.map((p) => p?.text || "").join("\n") : String(out || "");
-    if (!flat.trim()) return { ok: false, status: 200, error: "empty content" };
+    if (!flat.trim()) return { ok: false, status: 200, error: "empty content", retryable: true };
     return { ok: true, text: flat };
   } catch (err) {
-    return { ok: false, status: 0, error: err.name === "AbortError" ? "timeout" : String(err.message || err) };
+    return {
+      ok: false,
+      status: 0,
+      error: err.name === "AbortError" ? "timeout" : String(err.message || err),
+      retryable: true,
+    };
   } finally {
     clearTimeout(timer);
   }
@@ -129,28 +148,22 @@ async function main() {
     process.exit(2);
   }
   const images = findImages(text, cwd);
-  const free = ["reflection/beam:free", "poolside/laguna-s-2.1-free"];
-  const vision = process.env.REVIEW_VISION_MODEL || "google/gemini-3.8-flash";
-  const chain = images.length ? [vision, ...free] : [...free, vision];
 
-  log(`packet=${path.basename(packetPath)} images=${images.length} chain=${chain.join(" → ")}`);
+  log(`packet=${path.basename(packetPath)} images=${images.length} model=${MODEL}`);
 
-  for (const model of chain) {
-    for (let attempt = 1; attempt <= 2; attempt++) {
-      log(`→ ${model} (lần ${attempt})`);
-      const r = await callModel({ model, text, images: model === vision ? images : [], cwd, key });
-      if (r.ok) {
-        log(`✓ ${model}`);
-        process.stdout.write(r.text.trim() + "\n");
-        return;
-      }
-      log(`✕ ${model} [${r.status}] ${String(r.error).slice(0, 160)}`);
-      const retryable = r.status === 0 || r.status === 429 || r.status >= 500;
-      if (!retryable || attempt === 2) break;
-      await new Promise((res) => setTimeout(res, 2500));
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+    log(`→ ${MODEL} (lần ${attempt})`);
+    const r = await callModel({ text, images, cwd, key });
+    if (r.ok) {
+      log(`✓ ${MODEL}`);
+      process.stdout.write(r.text.trim() + "\n");
+      return;
     }
+    log(`✕ ${MODEL} [${r.status}] ${String(r.error).slice(0, 160)}`);
+    if (!r.retryable || attempt === MAX_ATTEMPTS) break;
+    await new Promise((res) => setTimeout(res, RETRY_DELAY_MS));
   }
-  log("tất cả model đều lỗi — không stamp gate");
+  log(`hết lượt gọi ${MODEL} — không stamp gate`);
   process.exit(1);
 }
 

@@ -6,7 +6,8 @@ Template chuẩn: `.agents/prompts/universal-deep-mechanism-voiceover.v2.json` (
 
 Điền {{TOPIC}}/{{SUBJECT_A}}/{{SUBJECT_B}}/{{CONSTRAINT}} từ input JSON, ghép prompt
 (rules + N block parse từ generation_steps + few-shot chọn theo domain + facts),
-gọi **command-code headless (model free)** — thay Ollama/Gemma4 đã gỡ ngày 2026-10-31 —
+gọi **command-code headless** với model duy nhất `deepseek/deepseek-v4.1-flash` (luật anh Long
+13/11/2026; model free cũ đã bị khoá 403, thay Ollama/Gemma4 đã gỡ ngày 2026-10-31),
 bỏ câu model chép lại, lưu raw/output/prompt, rồi QC độc lập.
 
 Ví dụ:
@@ -26,7 +27,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CC_BIN = shutil.which("command-code") or "/opt/homebrew/bin/command-code"
-CC_MODEL_DEFAULT = "reflection/beam:free"
+CC_MODEL_DEFAULT = "deepseek/deepseek-v4.1-flash"
 
 
 def load_template(path_arg: str) -> dict:
@@ -146,7 +147,7 @@ def build_prompt(tpl: dict, data: dict, only_block: int = 0, prev_tail: str = ""
 
 
 def call_llm(model: str, prompt: str, num_ctx: int = 0, temperature: float = 0.7, host: str = "") -> str:
-    """Gọi command-code headless (model free). Thay Ollama/Gemma4 đã gỡ 2026-10-31.
+    """Gọi command-code headless với `deepseek/deepseek-v4.1-flash` (model duy nhất được dùng).
 
     Prompt đi qua stdin để không vướng giới hạn độ dài argv; chạy --safe-mode,
     --no-session, không tool — chỉ lấy text trả về.
@@ -211,7 +212,7 @@ def main() -> int:
     ap.add_argument("--input", required=True, help="JSON input (topic/subject_a/subject_b/price_or_constraint + facts/domain/word_targets)")
     ap.add_argument("--template", default=".agents/prompts/universal-deep-mechanism-voiceover.v2.json")
     ap.add_argument("--out", required=True, help="thư mục lưu kết quả")
-    ap.add_argument("--model", default=CC_MODEL_DEFAULT, help="model command-code (free)")
+    ap.add_argument("--model", default=CC_MODEL_DEFAULT, help="model command-code; mặc định và khuyến nghị deepseek/deepseek-v4.1-flash")
     ap.add_argument("--num-ctx", type=int, default=16384)
     ap.add_argument("--temperature", type=float, default=0.7)
     ap.add_argument("--host", default="", help="(bỏ — ollama đã gỡ, giữ để tương thích lệnh cũ)")

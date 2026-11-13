@@ -182,11 +182,12 @@ const readJson = (p, d = null) => { try { return JSON.parse(readFileSync(p, "utf
 // Ollama/Gemma đã gỡ khỏi máy 2026-10-31 — giữ 2 hằng số này chỉ để code cũ không vỡ import.
 export const OLLAMA_URL = process.env.OLLAMA_URL || "http://127.0.0.1:9788/v1/chat/completions";
 export const GEMMA_MODEL = process.env.GEMMA_MODEL || "gemini-3.8-flash-high";
-// Chuỗi LLM cục bộ miễn phí: proxy Antigravity 9788 -> agy CLI -> command-code free.
+// Chuỗi LLM cục bộ: proxy Antigravity 9788 -> agy CLI -> command-code (DeepSeek 4.1 Flash).
 export const LOCAL_LLM_URL = process.env.LOCAL_LLM_URL || "http://127.0.0.1:9788/v1/chat/completions";
 export const LOCAL_LLM_MODEL = process.env.LOCAL_LLM_MODEL || "gemini-2.5-flash";
 export const COMMAND_CODE_BIN = process.env.COMMAND_CODE_BIN || "command-code";
-export const COMMAND_CODE_MODEL = process.env.COMMAND_CODE_MODEL || "reflection/beam:free";
+// Luật anh Long 13/11/2026: qua Command Code chỉ dùng deepseek/deepseek-v4.1-flash.
+export const COMMAND_CODE_MODEL = "deepseek/deepseek-v4.1-flash";
 export const AGY_PATH = process.env.AGY_PATH || "/Applications/Gemini.app/Contents/Helpers/agy";
 export const AGY_MODEL = process.env.AGY_MODEL || "gemini-3.8-flash-low";
 
@@ -290,7 +291,7 @@ export async function callProxyLlm(messages, { timeoutMs = 180000, model = LOCAL
   }
 }
 
-/** Tầng 3: command-code free (cloud, 0đ) — nhận prompt qua stdin. */
+/** Tầng 3: command-code cloud với deepseek/deepseek-v4.1-flash — nhận prompt qua stdin. */
 export function callCommandCodeLlm(messages, { timeoutMs = 180000, model = COMMAND_CODE_MODEL } = {}) {
   const prompt = messages.map((m) => (m.role === "system" ? `[SYSTEM]\n${m.content}` : m.content)).join("\n\n");
   return new Promise((resolve) => {
@@ -316,7 +317,7 @@ export function callCommandCodeLlm(messages, { timeoutMs = 180000, model = COMMA
 }
 
 /**
- * Chuỗi gọi LLM cục bộ: proxy 9788 -> agy CLI -> command-code free.
+ * Chuỗi gọi LLM cục bộ: proxy 9788 -> agy CLI -> command-code (deepseek/deepseek-v4.1-flash).
  * Tên `callGemmaChat` giữ lại để /refine-script và Tier 3 không phải sửa call site, nhưng
  * KHÔNG còn gọi Ollama (Gemma 4 đã gỡ 2026-10-31).
  */
@@ -1654,7 +1655,7 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
               rawContent = await callAgyLlm(systemPrompt, userPrompt);
               if (rawContent) llmEngine = "agy-llm";
             }
-            // Tier 3: chuỗi cục bộ miễn phí — proxy 9788 → agy → command-code free.
+            // Tier 3: chuỗi cục bộ — proxy 9788 → agy → command-code (deepseek/deepseek-v4.1-flash).
             if (!rawContent) {
               const messages = [
                 { role: "system", content: systemPrompt },

@@ -11,6 +11,10 @@
 // Công thức nội lực (anh Long chốt 11/11/2026):
 //   internal60 = inspiration(0-2) + clarity(0-1,5) + dna(0-1) + diem_tham_my/100*1,5
 
+// Chấm bằng một model duy nhất theo luật anh Long 13/11/2026: `deepseek/deepseek-v4.1-flash` qua
+// Command Code. Các model free cũ (`reflection/beam:free`, `poolside/laguna-*`) đã bị Command Code
+// khoá 403, nên không còn danh sách model dự phòng; lỗi thì gọi lại đúng model đó, tối đa 2 lần.
+
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
@@ -28,16 +32,11 @@ export const ENV_FILE = path.join(ROOT, ".agents/state/cmdcode.env");
 export const WEIGHTS = { A1: 16, A2: 14, A3: 13, A4: 9, A5: 9, A6: 8, A7: 6, A8: 7, A9: 10, A10: 8 };
 export const CRITERIA = Object.keys(WEIGHTS);
 
-const MODEL = process.env.RUBRIC_MODEL || "deepseek/deepseek-v4.1-flash";
+const MODEL = "deepseek/deepseek-v4.1-flash";
 const BASE = process.env.CMD_BASE_URL || "https://api.commandcode.ai/provider/v1";
-const FALLBACK_MODELS = ["reflection/beam:free"];
-const VISION_CAPABLE = new Set([
-  "deepseek/deepseek-v4.1-flash",
-  "deepseek/deepseek-v4-flash-vision-exp",
-  "google/gemini-3.8-flash",
-  "qwen/qwen3.8-omni-flash",
-  "xiaomi/mimo-v2.6-pro",
-]);
+// Không đổi model khi lỗi: chỉ thử lại cùng DeepSeek, tổng cộng tối đa 2 lần gọi.
+const MAX_ATTEMPTS = 2;
+const VISION_CAPABLE = new Set(["deepseek/deepseek-v4.1-flash"]);
 
 /** `diem = Σ(trọng số × mức / 4)`, thang 0-100, làm tròn 1 chữ số. */
 export function computeDiem(muc = {}) {
@@ -279,14 +278,14 @@ async function callOnce({ model, system, user, images, timeoutMs = 120_000 }) {
 }
 
 const defaultCallModel = async (args) => {
-  const first = await callOnce({ ...args, model: MODEL });
-  if (first.ok) return first;
-  if (first.reason === "fallback_no_vision") return first;
-  for (const model of FALLBACK_MODELS) {
-    const r = await callOnce({ ...args, model });
-    if (r.ok) return r;
+  let last = null;
+  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+    last = await callOnce({ ...args, model: MODEL });
+    if (last.ok) return last;
+    // Thiếu vision thì gọi lại cũng vô ích (cùng model), dừng ngay.
+    if (last.reason === "fallback_no_vision") return last;
   }
-  return first;
+  return last;
 };
 
 function validPayload(obj) {

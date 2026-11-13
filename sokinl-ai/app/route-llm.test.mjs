@@ -5,22 +5,38 @@ import {
   buildRoutePrompt,
   parseRouteAnswer,
   routeWithLlm,
+  defaultRouteLlm,
   clearRouteCache,
   routeCacheSize,
   kitNeedsAssets,
+  routableKitIds,
+  ROUTE_EXCLUDE,
+  ROUTE_TIMEOUT_MS,
+  ROUTE_MAX_TOKENS,
 } from "./route-llm.mjs";
 import { KITS } from "./kits.mjs";
 
 beforeEach(() => clearRouteCache());
 
-test("prompt hệ thống liệt kê đủ 41 kit + luật chọn theo việc", () => {
+test("prompt hệ thống liệt kê kit thường + luật chọn theo việc, bỏ khu thử nghiệm", () => {
   const { system, user } = buildRoutePrompt("Shop tôi có 3 mẫu túi da mới, 199k", KITS, { hasFiles: false });
-  for (const id of Object.keys(KITS)) assert.ok(system.includes(`- ${id} ·`), `thiếu kit ${id}`);
+  const ids = routableKitIds(KITS);
   assert.equal(Object.keys(KITS).length, 41);
+  assert.equal(ids.length, 39);
+  for (const id of ids) assert.ok(system.includes(`- ${id} ·`), `thiếu kit ${id}`);
+  for (const id of ROUTE_EXCLUDE) {
+    assert.ok(!system.includes(`- ${id} ·`), `không được liệt kê kit thử nghiệm ${id}`);
+    assert.ok(!new RegExp(`(^|[^a-z-])${id}([^a-z-]|$)`, "m").test(system), `prompt còn nhắc ${id}`);
+  }
+  assert.match(system, /danh sách 39 kit/);
+  assert.match(system, /DANH SÁCH 39 KIT/);
   assert.match(system, /option-compare/);
   assert.match(system, /DUY NHẤT một JSON/);
   assert.match(system, /"kit"/);
+  assert.match(system, /"confidence"/);
+  assert.match(system, /không mặc định "tech"/i);
   assert.match(user, /CHƯA đưa ảnh/);
+  assert.match(user, /1 kit trong 39 kit/);
   assert.ok(buildRoutePrompt("x", KITS, { hasFiles: true }).user.includes("ĐÃ đưa ảnh"));
 });
 
@@ -28,10 +44,15 @@ test("JSON đúng → nhận; alt khác kit", async () => {
   const seen = [];
   const callLlm = async (system, user) => {
     seen.push({ system, user });
-    return '{"kit":"option-compare","reason":"So sánh 3 công cụ dựng video","alt":"tech"}';
+    return '{"kit":"option-compare","reason":"So sánh 3 công cụ dựng video","alt":"tech","confidence":"high"}';
   };
   const r = await routeWithLlm("CapCut, Premiere hay AI editor cho người mới?", { callLlm });
-  assert.deepEqual(r, { kit: "option-compare", reason: "So sánh 3 công cụ dựng video", alt: "tech" });
+  assert.deepEqual(r, {
+    kit: "option-compare",
+    reason: "So sánh 3 công cụ dựng video",
+    alt: "tech",
+    confidence: "high",
+  });
   assert.equal(seen.length, 1);
   assert.match(seen[0].user, /CapCut/);
 });
@@ -41,11 +62,32 @@ test("văn bản lẫn JSON + khối markdown → vẫn lấy được", async (
   const r = await routeWithLlm("Nhà tôi bán mật ong rừng", { callLlm });
   assert.equal(r?.kit, "farm");
   assert.equal(r?.alt, "");
+  // Model không khai confidence → "low", không tự nhận chắc chắn.
+  assert.equal(r?.confidence, "low");
+  assert.equal(parseRouteAnswer('{"kit":"comic","confidence":"HIGH"}', Object.keys(KITS))?.confidence, "high");
+  assert.equal(parseRouteAnswer('{"kit":"comic","confidence":"cao"}', Object.keys(KITS))?.confidence, "low");
 });
 
 test("kit lạ ngoài registry → null", async () => {
   const callLlm = async () => '{"kit":"khong-co-kit-nay","reason":"bịa"}';
   assert.equal(await routeWithLlm("Giới thiệu Đà Lạt 2 ngày 1 đêm", { callLlm }), null);
+});
+
+test("kit khu Thử nghiệm: không nhận ở kit lẫn alt, routeWithLlm trả null", async () => {
+  const ids = Object.keys(KITS);
+  const q = "làm cái gì đó vui vui về con mèo nhà tôi";
+  for (const id of ROUTE_EXCLUDE) {
+    assert.equal(parseRouteAnswer(JSON.stringify({ kit: id, reason: "thu", confidence: "high" }), ids), null);
+    const r = await routeWithLlm(`${q} ${id} ${Date.now()}`, {
+      callLlm: async () => JSON.stringify({ kit: id, reason: "thu", alt: "", confidence: "high" }),
+    });
+    assert.equal(r, null);
+  }
+  for (const id of ROUTE_EXCLUDE) {
+    const ok = parseRouteAnswer(JSON.stringify({ kit: "comic", reason: "thu", alt: id, confidence: "high" }), ids);
+    assert.equal(ok?.kit, "comic");
+    assert.equal(ok?.alt, "");
+  }
 });
 
 test("JSON hỏng / trả rỗng → null", async () => {
@@ -103,6 +145,80 @@ test("parseRouteAnswer chỉ nhận id hợp lệ", () => {
   assert.equal(parseRouteAnswer('{"kit":"UNBOXING"}', ids), null); // đúng chữ hoa vẫn sai id
   assert.equal(parseRouteAnswer("không có json", ids), null);
   assert.equal(parseRouteAnswer('{"kit":"tech","alt":"tech"}', ids)?.alt, "");
+});
+
+test("hạn giờ 20 giây + max_tokens sàn 6000, không gán process.env khi nạp module", async () => {
+  assert.equal(ROUTE_TIMEOUT_MS, 20000);
+  assert.ok(ROUTE_MAX_TOKENS >= 6000);
+  // server.mjs import ROUTE_TIMEOUT_MS; module không được bơm env như đường vòng cũ.
+  delete process.env.SOKINL_ROUTE_LLM_TIMEOUT_MS;
+  const fresh = await import(`./route-llm.mjs?fresh=${Date.now()}`);
+  assert.equal(process.env.SOKINL_ROUTE_LLM_TIMEOUT_MS, undefined);
+  assert.equal(fresh.ROUTE_TIMEOUT_MS, 20000);
+  assert.deepEqual([...fresh.ROUTE_EXCLUDE].sort(), ["footage-bum", "stickman-meme"]);
+  assert.deepEqual(fresh.routableKitIds(KITS).sort(), Object.keys(KITS).filter((id) => !fresh.ROUTE_EXCLUDE.has(id)).sort());
+});
+
+test("defaultRouteLlm: content rỗng lần 1 → gọi lại lần 2, trả JSON", async () => {
+  const realFetch = globalThis.fetch;
+  const realKey = process.env.CMD_API_KEY;
+  let calls = 0;
+  process.env.CMD_API_KEY = "test-key";
+  globalThis.fetch = async () => {
+    calls += 1;
+    const body =
+      calls === 1
+        ? { choices: [{ message: { content: "", reasoning_content: "nghĩ dài" }, finish_reason: "length" }] }
+        : { choices: [{ message: { content: '{"kit":"comic","confidence":"high"}', reasoning_content: "ok" } }] };
+    return new Response(JSON.stringify(body), { status: 200, headers: { "Content-Type": "application/json" } });
+  };
+  try {
+    const out = await defaultRouteLlm("s", "u", { timeoutMs: 8000 });
+    assert.equal(out, '{"kit":"comic","confidence":"high"}');
+    assert.equal(calls, 2);
+  } finally {
+    globalThis.fetch = realFetch;
+    if (realKey === undefined) delete process.env.CMD_API_KEY;
+    else process.env.CMD_API_KEY = realKey;
+  }
+});
+
+test("defaultRouteLlm: 429 rồi 200 → thử lại; 401 → dừng ngay 1 lần", async () => {
+  const realFetch = globalThis.fetch;
+  const realKey = process.env.CMD_API_KEY;
+  process.env.CMD_API_KEY = "test-key";
+  let calls = 0;
+  globalThis.fetch = async () => {
+    calls += 1;
+    if (calls === 1) return new Response('{"error":"rate"}', { status: 429 });
+    return new Response(JSON.stringify({ choices: [{ message: { content: '{"kit":"comic"}' } }] }), {
+      status: 200,
+      headers: { "Content-Type": "application/json" },
+    });
+  };
+  try {
+    assert.equal(await defaultRouteLlm("s", "u", { timeoutMs: 8000 }), '{"kit":"comic"}');
+    assert.equal(calls, 2);
+  } finally {
+    globalThis.fetch = realFetch;
+    if (realKey === undefined) delete process.env.CMD_API_KEY;
+    else process.env.CMD_API_KEY = realKey;
+  }
+
+  let denied = 0;
+  globalThis.fetch = async () => {
+    denied += 1;
+    return new Response('{"error":"bad key"}', { status: 401 });
+  };
+  process.env.CMD_API_KEY = "test-key";
+  try {
+    assert.equal(await defaultRouteLlm("s", "u", { timeoutMs: 8000 }), null);
+    assert.equal(denied, 1);
+  } finally {
+    globalThis.fetch = realFetch;
+    if (realKey === undefined) delete process.env.CMD_API_KEY;
+    else process.env.CMD_API_KEY = realKey;
+  }
 });
 
 test("kitNeedsAssets: kit cần ảnh vs kit không cần", () => {

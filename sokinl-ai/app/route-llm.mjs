@@ -5,8 +5,9 @@
 // Người dùng gõ một câu rồi studio dựng luôn ⇒ chọn sai kit là hỏng cả video.
 //
 // Thiết kế:
-//   1. `buildRoutePrompt()` dựng prompt hệ thống từ registry `kits.mjs` (41 kit, không bịa mô tả).
-//   2. `parseRouteAnswer()` chỉ nhận JSON có `kit` nằm trong danh sách kit thật.
+//   1. `buildRoutePrompt()` dựng prompt hệ thống từ registry `kits.mjs` (bỏ khu thử nghiệm, không bịa mô tả).
+//   2. `parseRouteAnswer()` chỉ nhận JSON có `kit` nằm trong danh sách kit thật,
+//      trừ kit khu "Thử nghiệm" (`ROUTE_EXCLUDE`).
 //   3. `routeWithLlm()` gọi LLM qua hàm `callLlm` được truyền vào (test giả lập được),
 //      hết giờ/lỗi/câu trả lời sai → `null` để server rơi về đường từ khoá cũ.
 //      Cache RAM 500 mục / 24 giờ theo (prompt chuẩn hoá, hasFiles).
@@ -17,7 +18,17 @@ import { KITS } from "./kits.mjs";
 import { envFor } from "./preflight.mjs";
 
 export const ROUTE_MODEL = process.env.SOKINL_ROUTE_MODEL || "deepseek/deepseek-v4.1-flash";
-export const ROUTE_TIMEOUT_MS = 6000;
+// [c14-route-fix] 6000 ms quá ngắn cho model có phần suy nghĩ: đo thật ca "làm video về hesman"
+// mất 4,3–9,0 giây (reasoning 1055–2704 ký tự), nên máy chủ cắt giữa lúc nghĩ → null → bộ từ khoá
+// chọn `tech`. Nới mặc định 20 giây; server đặt số khác qua SOKINL_ROUTE_LLM_TIMEOUT_MS.
+export const ROUTE_TIMEOUT_MS = 20000;
+// Khớp khu "Thử nghiệm" ở `web/kit-groups.js`: footage-bum cần clip tự quay,
+// stickman-meme meme 1:1 8 giây chưa đạt G3. Bộ chọn tự động không được đưa ra
+// (prompt), không được nhận (kit/alt) hai kit này.
+export const ROUTE_EXCLUDE = new Set(["footage-bum", "stickman-meme"]);
+// Sàn cứng 6000: dưới mức đó `reasoning_content` ăn hết `max_tokens`, `content` rỗng
+// (finish_reason "length"). Mặc định 8000 cho câu mơ hồ nghĩ lâu; đổi bằng SOKINL_ROUTE_MAX_TOKENS.
+export const ROUTE_MAX_TOKENS = Math.max(6000, Number(process.env.SOKINL_ROUTE_MAX_TOKENS) || 8000);
 export const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 export const CACHE_MAX = 500;
 const CMD_BASE_DEFAULT = "https://api.commandcode.ai/provider/v1";
@@ -30,9 +41,15 @@ export function kitNeedsAssets(kitId) {
   return req.some((a) => /^(photos|clip|mascot)\b/i.test(String(a)));
 }
 
+/** Id kit mà bộ chọn tự động được phép đưa ra/nhận: bỏ khu "Thử nghiệm". */
+export function routableKitIds(kits = KITS) {
+  return Object.keys(kits || {}).filter((id) => !ROUTE_EXCLUDE.has(id));
+}
+
 function catalogue(kits) {
   const lines = [];
-  for (const kit of Object.values(kits || {})) {
+  for (const id of routableKitIds(kits)) {
+    const kit = kits[id] || {};
     const needs = kitNeedsAssets(kit.id) ? "cần ảnh/clip" : "không cần ảnh";
     lines.push(`- ${kit.id} · ${kit.name} · ${kit.subtitle || ""} · ${needs} · ${kit.outputLength || "?"}`);
   }
@@ -45,8 +62,10 @@ function catalogue(kits) {
  */
 export function buildRoutePrompt(prompt, kits = KITS, { hasFiles = false } = {}) {
   const text = String(prompt || "").trim();
+  const choices = routableKitIds(kits);
+  const count = choices.length;
   const system = `Bạn là bộ chọn kiểu video của SoKinL Studio. Người dùng gõ MỘT câu mô tả video họ muốn,
-bạn chọn ĐÚNG MỘT kit trong danh sách 41 kit dưới đây. Chọn sai kit là video dựng sai hoàn toàn.
+bạn chọn ĐÚNG MỘT kit trong danh sách ${count} kit dưới đây. Chọn sai kit là video dựng sai hoàn toàn.
 
 NGUYÊN TẮC CHỌN
 1. Chọn theo VIỆC người dùng muốn làm, không theo một từ lẻ ("AI", "app", "video", "review").
@@ -67,7 +86,7 @@ NGUYÊN TẮC CHỌN
 6. Hình ảnh và chuyển động: chữ chạy theo nhạc, câu nói truyền cảm hứng → kinetic-type (hoặc beat-motion);
    demo phần mềm, web-app, SaaS → saas-demo; website tự dựng → website-build-reel; giới thiệu bản thân,
    hồ sơ cá nhân, kiến trúc sư có website → profile-intro; linh vật thương hiệu → mascot-3d;
-   meme người que → stickman-meme; bản đồ tư duy nhiều nhánh → big-canvas; video tự quay, footage → footage-bum;
+   bản đồ tư duy nhiều nhánh → big-canvas;
    hype ra mắt, kho tài nguyên → comic; giải thích công nghệ/tin công nghệ → tech; ảnh + lời kể điện ảnh →
    cinematic-explain; cắt dán tư liệu → paper-collage.
 7. Người dùng CHƯA có ảnh/clip vẫn chọn kit đúng việc (ví dụ bán mật ong vẫn là farm): studio sẽ nhắc bổ sung ảnh.
@@ -75,24 +94,34 @@ NGUYÊN TẮC CHỌN
 8. "reason" viết tiếng Việt, tối đa 20 từ, nói vì sao chọn kit đó.
 9. "alt" là id của MỘT kit KHÁC, không cần ảnh, gần việc nhất (dự phòng khi thiếu ảnh);
    nếu kit đã chọn không cần ảnh thì "alt" là chuỗi rỗng "".
+10. Câu mơ hồ / chủ thể lạ: KHÔNG biết chủ thể là gì thì TUYỆT ĐỐI không mặc định "tech".
+   Tên truyện, nhân vật truyện tranh/phim, kỷ niệm, con người, quê hương, vật nuôi → nhóm KỂ CHUYỆN:
+   kids-story, comic, animated-lecture, paper-collage, woodcut-film, documentary, cinematic-explain,
+   travel-spot. Chỉ chọn tech khi chủ đề đúng là công nghệ / phần mềm / thiết bị / AI.
+   Ví dụ: "làm video về Doraemon" (nhân vật truyện tranh) → comic, KHÔNG phải tech;
+   "video về làng tôi" → travel-spot hoặc documentary; "kể chuyện bà tôi thời bao cấp" → documentary;
+   "con chó nhà tôi" → comic hoặc kids-story.
+11. "confidence": "high" khi câu nói rõ việc và kit chắc chắn; "low" khi câu mơ hồ, thiếu chủ thể/định dạng.
 
-DANH SÁCH 41 KIT (id · tên · dùng khi nào · ảnh · độ dài)
+DANH SÁCH ${count} KIT (id · tên · dùng khi nào · ảnh · độ dài)
 ${catalogue(kits)}
 
 ĐỊNH DẠNG TRẢ LỜI
 Chỉ trả về DUY NHẤT một JSON object trên một dòng, không markdown, không giải thích ngoài JSON:
-{"kit":"<id kit>","reason":"<≤ 20 từ tiếng Việt>","alt":"<id kit không cần ảnh hoặc rỗng>"}`;
+{"kit":"<id kit>","reason":"<≤ 20 từ tiếng Việt>","alt":"<id kit không cần ảnh hoặc rỗng>","confidence":"high"|"low"}`;
 
   const user = `Câu người dùng: "${text}"
 Người dùng ${hasFiles ? "ĐÃ" : "CHƯA"} đưa ảnh/clip.
-Chọn 1 kit trong 41 kit và trả JSON đúng định dạng.`;
+Chọn 1 kit trong ${count} kit và trả JSON đúng định dạng.`;
   return { system, user };
 }
 
-/** Lấy JSON đầu tiên trong câu trả lời; chỉ nhận khi `kit` thuộc `validIds`. */
+/** Lấy JSON đầu tiên trong câu trả lời; chỉ nhận khi `kit` thuộc `validIds` và không ở khu thử nghiệm. */
 export function parseRouteAnswer(text, validIds) {
   const raw = String(text || "");
   const valid = validIds instanceof Set ? validIds : new Set(validIds || []);
+  // Kit khu "Thử nghiệm" coi như kit lạ: không nhận ở `kit` lẫn `alt`.
+  const allowed = (id) => valid.has(id) && !ROUTE_EXCLUDE.has(id);
   const candidates = [];
   for (const m of raw.matchAll(/```(?:json)?\s*([\s\S]*?)```/gi)) candidates.push(m[1]);
   for (const m of raw.matchAll(/\{[\s\S]*?\}/g)) candidates.push(m[0]);
@@ -105,12 +134,15 @@ export function parseRouteAnswer(text, validIds) {
     }
     if (!obj || typeof obj !== "object") continue;
     const kit = String(obj.kit ?? "").trim();
-    if (!valid.has(kit)) continue;
+    if (!allowed(kit)) continue;
     const altRaw = String(obj.alt ?? "").trim();
+    // Thiếu/sai "confidence" thì coi là "low": không nhận mức chắc chắn khi model không khai.
+    const confidence = String(obj.confidence ?? "").trim().toLowerCase() === "high" ? "high" : "low";
     return {
       kit,
       reason: String(obj.reason ?? "").trim().slice(0, 240),
-      alt: valid.has(altRaw) && altRaw !== kit ? altRaw : "",
+      alt: allowed(altRaw) && altRaw !== kit ? altRaw : "",
+      confidence,
     };
   }
   return null;
@@ -146,15 +178,12 @@ export function routeLlmConfigured() {
 }
 
 /**
- * Đường gọi mặc định. Dùng cùng base/model/định dạng với app (`preflight.envFor` +
- * `deepseek/deepseek-v4.1-flash`, OpenAI-compatible, JSON mode). Không throw:
- * lỗi mạng/hết giờ/HTTP lỗi → null để rơi về bộ từ khoá.
+ * Một lần gọi model. Trả `{text, retryable}`: `retryable=false` là lỗi cấu hình/quyền (401, 403, 400…),
+ * thử lại chỉ tốn thời gian; `true` là lỗi tạm (mạng, quá giờ, 429, >= 500, content rỗng).
  */
-export async function defaultRouteLlm(system, user, { timeoutMs = ROUTE_TIMEOUT_MS } = {}) {
-  const cfg = cloudConfig();
-  if (!cfg) return null;
+async function callRouteModel(cfg, system, user, timeoutMs, maxTokens) {
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  const timer = setTimeout(() => ctrl.abort(), Math.max(1, timeoutMs));
   try {
     const res = await fetch(`${cfg.base}/chat/completions`, {
       method: "POST",
@@ -162,7 +191,7 @@ export async function defaultRouteLlm(system, user, { timeoutMs = ROUTE_TIMEOUT_
       body: JSON.stringify({
         model: cfg.model,
         temperature: 0.2,
-        max_tokens: 1600,
+        max_tokens: maxTokens,
         response_format: { type: "json_object" },
         messages: [
           { role: "system", content: system },
@@ -171,16 +200,47 @@ export async function defaultRouteLlm(system, user, { timeoutMs = ROUTE_TIMEOUT_
       }),
       signal: ctrl.signal,
     });
-    if (!res.ok) return null;
-    const data = await res.json();
+    const raw = await res.text();
+    if (!res.ok) {
+      // 429 và >= 500 là lỗi tạm; 4xx khác (401, 403, 400) là sai khoá/quyền/tham số: dừng ngay.
+      return { text: "", retryable: res.status === 429 || res.status >= 500, status: res.status };
+    }
+    let data = null;
+    try {
+      data = JSON.parse(raw);
+    } catch {}
     const out = data?.choices?.[0]?.message?.content;
     const flat = Array.isArray(out) ? out.map((p) => p?.text || "").join("\n") : String(out || "");
-    return flat.trim() || null;
-  } catch {
-    return null;
+    const text = flat.trim();
+    // Content rỗng = phần suy nghĩ ăn hết max_tokens (finish_reason "length"): thử lại là đáng.
+    return { text, retryable: !text, status: res.status };
+  } catch (err) {
+    return { text: "", retryable: true, status: 0, error: err?.name === "AbortError" ? "timeout" : String(err?.message || err) };
   } finally {
     clearTimeout(timer);
   }
+}
+
+/**
+ * Đường gọi mặc định. Dùng cùng base/model/định dạng với app (`preflight.envFor` +
+ * `deepseek/deepseek-v4.1-flash`, OpenAI-compatible, JSON mode). Không throw:
+ * lỗi mạng/hết giờ/HTTP lỗi → null để rơi về bộ từ khoá.
+ * Thử lại 1 lần (tối đa 2 lần gọi) khi content rỗng / lỗi mạng / 429 / >= 500, nhưng tổng thời gian
+ * không vượt `timeoutMs` — mỗi lần chỉ được dùng phần thời gian còn lại.
+ */
+export async function defaultRouteLlm(system, user, { timeoutMs = ROUTE_TIMEOUT_MS, maxTokens = ROUTE_MAX_TOKENS } = {}) {
+  const cfg = cloudConfig();
+  if (!cfg) return null;
+  const budget = Number.isFinite(Number(timeoutMs)) ? Math.max(1000, Number(timeoutMs)) : ROUTE_TIMEOUT_MS;
+  const deadline = Date.now() + budget;
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    const left = deadline - Date.now();
+    if (left < 1500) break;
+    const out = await callRouteModel(cfg, system, user, left, maxTokens);
+    if (out.text) return out.text;
+    if (!out.retryable) return null;
+  }
+  return null;
 }
 
 /* --------------------------------------------------------------------- cache */
@@ -235,7 +295,8 @@ function withTimeout(promise, ms) {
  * Hỏi LLM nên dùng kit nào.
  * @param {string} prompt
  * @param {{hasFiles?: boolean, callLlm?: Function, timeoutMs?: number}} opts
- * @returns {Promise<{kit: string, reason: string, alt: string}|null>} null = để server dùng bộ từ khoá
+ * @returns {Promise<{kit: string, reason: string, alt: string, confidence: "high"|"low"}|null>}
+ *   null = để server dùng bộ từ khoá (hết giờ / lỗi mạng / JSON sai / kit lạ).
  */
 export async function routeWithLlm(prompt, opts = {}) {
   const text = String(prompt ?? "").trim();
@@ -248,7 +309,7 @@ export async function routeWithLlm(prompt, opts = {}) {
   if (cached) return cached;
 
   const callLlm = typeof opts.callLlm === "function" ? opts.callLlm : defaultRouteLlm;
-  const validIds = Object.keys(KITS);
+  const validIds = routableKitIds(KITS);
   const { system, user } = buildRoutePrompt(text, KITS, { hasFiles });
   let answer = null;
   try {

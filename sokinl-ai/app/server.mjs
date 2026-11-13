@@ -24,7 +24,7 @@ import {
 import { envFor, preflight } from "./preflight.mjs";
 import { validateDraft } from "./tools/draft-validate.mjs";
 import { routeRequest, routeForKit } from "./router.mjs";
-import { routeWithLlm, kitNeedsAssets } from "./route-llm.mjs";
+import { routeWithLlm, kitNeedsAssets, ROUTE_TIMEOUT_MS } from "./route-llm.mjs";
 import { makeAccessGate } from "./access.mjs";
 import { resolveBackend, runReview, writePacket } from "./reviewer.mjs";
 import { emitHouseActivity } from "./house-activity.mjs";
@@ -1236,10 +1236,11 @@ route("POST", /^\/api\/kit-feedback\/?$/, async (req, res) => {
   return json(res, 201, { ok: true, entry: { text: entry.text, kit: entry.kit } });
 });
 
-// [c13-route-llm] LLM chọn kit có hạn giờ riêng; mặc định 6 giây, hết giờ thì rơi về bộ từ khoá.
+// [c13-route-llm] LLM chọn kit có hạn giờ riêng; mặc định ROUTE_TIMEOUT_MS (20 giây),
+// hết giờ thì rơi về bộ từ khoá. Đặt SOKINL_ROUTE_LLM_TIMEOUT_MS để đổi.
 function routeLlmTimeoutMs() {
   const v = Number(process.env.SOKINL_ROUTE_LLM_TIMEOUT_MS);
-  return Number.isFinite(v) && v > 0 ? v : 6000;
+  return Number.isFinite(v) && v > 0 ? v : ROUTE_TIMEOUT_MS;
 }
 
 route("POST", /^\/api\/route$/, async (req, res) => {

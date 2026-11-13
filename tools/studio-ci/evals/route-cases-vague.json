@@ -1,0 +1,9 @@
+[
+ {"q":"làm video về hesman","reject":["tech","saas-demo","app-teardown","system-decode","explainer"]},
+ {"q":"làm phim hoạt hình hesman","accept":["kids-story","comic","animated-lecture","paper-collage","woodcut-film","documentary"]},
+ {"q":"làm video giới thiệu Fable 5.2 mới ra mắt","accept":["tech","comic","product-launch","niche-explainer","option-compare"]},
+ {"q":"video về quê tôi","reject":["tech","saas-demo","app-teardown","system-decode","explainer","option-compare"]},
+ {"q":"kể về ông nội tôi đi bộ đội","reject":["tech","saas-demo","app-teardown","system-decode","explainer","option-compare","product-promo"]},
+ {"q":"làm cái gì đó vui vui về con mèo nhà tôi","reject":["tech","saas-demo","app-teardown","system-decode","explainer","hiring","property","review"]},
+ {"q":"abc","reject":[]}
+]

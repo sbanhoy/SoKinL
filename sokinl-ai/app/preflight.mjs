@@ -3,7 +3,7 @@
 // từ `.agents/state/cmdcode.env` vào `envFor()` để mọi tiến trình con của Studio (simple-draft,
 // refine-script, reviewer, auto-rescue) ưu tiên chạy trên Cloud DeepSeek V4.1 Flash (Thinking + Vision 1M),
 // giảm tải tối đa RAM/CPU/GPU cho Mac mini.
-import { existsSync, statSync, readFileSync } from "node:fs";
+import { existsSync, statSync, readFileSync, accessSync, mkdirSync, constants as fsConstants } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { execFile } from "node:child_process";
 import os from "node:os";
@@ -152,10 +152,49 @@ if (process.argv[1] && process.argv[1].endsWith("preflight.mjs")) {
   });
 }
 
+/**
+ * npm cache của tiến trình con PHẢI nằm trong workspace.
+ *
+ * VÌ SAO: fail-analysis nhóm 6 (2 job 05/11) — `npm` ghi vào `$HOME/.npm` có file root-owned
+ * (`~/.npm/_cacache` do lần chạy sudo cũ) nên hyperframes chết EPERM giữa lúc render. Cache nằm
+ * trong workspace thì không bao giờ đụng file root-owned ở $HOME, và vẫn tái dùng cache có sẵn
+ * (197 MB) để khỏi tải lại package. Không tạo cache mới ở $HOME.
+ */
+function usableCacheDir(candidates) {
+  for (const dir of candidates) {
+    try {
+      if (existsSync(dir)) {
+        accessSync(dir, fsConstants.W_OK);
+        return dir;
+      }
+    } catch {}
+  }
+  const fallback = candidates[candidates.length - 1];
+  try {
+    mkdirSync(fallback, { recursive: true });
+    accessSync(fallback, fsConstants.W_OK);
+    return fallback;
+  } catch {
+    return null;
+  }
+}
+
+export function npmCacheDir() {
+  const candidates = [
+    path.join(WORKSPACE_ROOT, ".cache", "npm"), // cache lớn có sẵn từ trước
+    path.join(WORKSPACE_ROOT, "tmp", "npm-cache"),
+    path.join(WORKSPACE_ROOT, ".studio", "tmp", "npm-cache"),
+  ];
+  return usableCacheDir(candidates);
+}
+
 export function envFor(kit) {
+  // /opt/homebrew/bin đứng trước PATH kế thừa: launchd của Studio không mang PATH của shell
+  // (ffprobe/ffmpeg/node nằm ở đây), thiếu nó là "spawn ffprobe ENOENT" — nhóm 6/10.
   const pathParts = [
     path.join(AGENTVID, "py", "bin"),
     "/opt/homebrew/bin",
+    "/opt/homebrew/sbin",
     "/usr/local/bin",
     process.env.PATH || "/usr/bin:/bin:/usr/sbin:/sbin",
   ];
@@ -190,6 +229,12 @@ export function envFor(kit) {
     PATH: [...new Set(pathParts)].join(":"),
     PYTHONIOENCODING: "utf-8",
   };
+  // npm luôn dùng cache trong workspace (npm đọc biến thường `npm_config_cache`, không phải NPM_CONFIG_CACHE).
+  const cacheDir = npmCacheDir();
+  if (cacheDir) {
+    env.npm_config_cache = cacheDir;
+    env.NPM_CONFIG_CACHE = cacheDir;
+  }
   if (kit?.id === "tech") env.AGENTVID_WHISPER_MODEL = env.AGENTVID_WHISPER_MODEL || "medium";
   env.HF_HUB_DISABLE_SYMLINKS_WARNING = "1";
   return env;

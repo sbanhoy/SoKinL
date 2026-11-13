@@ -9,6 +9,14 @@ import { Scheduler, classifyStep } from "./scheduler.mjs";
 import { createJournal } from "./job-journal.mjs";
 import { explainError } from "./error-map.mjs";
 import { guard, ramFreeMB } from "./resource-guard.mjs";
+import { KITS, skillDir } from "./kits.mjs";
+import {
+  hasMissingMusicSignature,
+  pickUnrescuedAlignScene,
+  rescueAlignNoWords,
+  rescueMissingMusic,
+  sceneTextFromScript,
+} from "./tools/step-rescue.mjs";
 
 const MAX_LOG_LINES = 4000;
 
@@ -17,6 +25,67 @@ const MAX_LOG_LINES = 4000;
 // BROWSERISH và các hàm acquireBrowserLock/releaseBrowserLock được giữ lại để agent render ngoài
 // studio có thể dùng file lock làm lưới an toàn cross-process.
 export const BROWSERISH = /(snapshot-scenes|hyperframes|review-ui|\brender\b)/i;
+
+/**
+ * Lỗi DỮ LIỆU tất định: chạy lại y nguyên lệnh chỉ đốt 1 lượt Chrome/thêm vài phút rồi vẫn hỏng
+ * (fail-analysis: contrast 3 lần, gate B stale 3 lần, align 3 lần trên cùng project).
+ * Các mã này KHÔNG được retry mù.
+ */
+export const DETERMINISTIC_DATA_ERROR = /unknown scene type|Invalid storyboard|storyboard "options" must|Contrast\s*✗|invalid word timing|not reviewed|changed after the review|title \d+ chars >/i;
+
+/**
+ * Retry có nghĩa: gate B đọc ảnh chụp nên lần thử lại phải CHỤP LẠI (`--capture`), không chạy
+ * y nguyên lệnh trên snapshots cũ. Lệnh đã có --capture thì giữ nguyên.
+ */
+export function freshenCommand(command) {
+  const cmd = String(command || "");
+  if (/review-ui\.py/.test(cmd) && !/--capture\b/.test(cmd)) return `${cmd} --capture`;
+  return cmd;
+}
+
+const shellQuote = (s) => `'${String(s).replace(/'/g, `'\\''`)}'`;
+
+// --- Nhóm bước: light | heavy (TASK DSH-03) ----------------------------------
+// "heavy" mở Chrome/Puppeteer (snapshot, gate B, render) nên phải đi qua browser lock và bị đếm vào
+// slot nặng. "light" chỉ gọi CLI/API ngoài (Cloud Google Flow, ffmpeg ngắn, TTS) → 0% GPU Mac mini,
+// được xếp slot nhẹ. `flow-assets` khai báo group="light" ngay từ server.mjs; ở đây chỉ đảm bảo
+// nó không bị phân nhầm sang heavy và không bao giờ chạy SAU render.
+export const LIGHT_STEP_IDS = new Set(["flow-assets"]);
+
+/**
+ * Bước TTS (voice/vo) là bước NẶNG: fail-analysis nhóm 5 ghi 3 ca SIGKILL sau 0,3–6,2 s và
+ * 1 ca load model 443 s trên máy 16 GB. Trước đây xếp "light" nên tối đa 3 TTS chạy song song.
+ * Đặt ở đây (không sửa classifyStep) vì scheduler.test.mjs đang khoá hành vi cũ của classifyStep.
+ */
+const VOICE_STEP_IDS = new Set(["voice", "vo"]);
+
+export function isVoiceStep(step) {
+  if (!step || typeof step !== "object") return false;
+  const id = String(step.id || "").toLowerCase();
+  if (VOICE_STEP_IDS.has(id)) return true;
+  return /generate-voiceover|voice-step\.mjs|vieneu/i.test(String(step.cmd || ""));
+}
+
+export function groupOf(step) {
+  if (!step || typeof step !== "object") return "light";
+  const declared = typeof step.group === "string" ? step.group.toLowerCase() : null;
+  if (declared === "light" || declared === "heavy") return declared;
+  if (LIGHT_STEP_IDS.has(String(step.id))) return "light";
+  if (isVoiceStep(step)) return "heavy";
+  return classifyStep(step);
+}
+
+// flow-assets sinh ảnh 2K + nhạc nền làm nguyên liệu; chạy sau render là vô nghĩa và đốt thời gian.
+export function assertStepOrder(steps) {
+  if (!Array.isArray(steps)) return;
+  const flowAt = steps.findIndex((s) => s && s.id === "flow-assets");
+  if (flowAt < 0) return;
+  const renderAt = steps.findIndex((s) => s && s.id === "render");
+  if (renderAt >= 0 && renderAt < flowAt) {
+    throw Object.assign(new Error("thứ tự bước sai: `flow-assets` phải đứng TRƯỚC `render`"), { status: 400 });
+  }
+}
+
 export const LOCK_PATH = path.join(process.env.TMPDIR || "/tmp", "sokinl-hyperframes.lock");
 export const LOCK_TIMEOUT_MS = 15 * 60 * 1000;
 export const LOCK_STALE_MS = 25 * 60 * 1000;
@@ -83,7 +152,10 @@ function clearStaleVoiceLock(projectDir) {
 
 export class JobRunner {
   constructor(options = {}) {
-    const baseEnv = options.env || process.env;
+    // Kits render through `npx hyperframes …`. The user's ~/.npm/_cacache has root-owned files,
+    // so npm dies with EPERM and the render step fails before frame 1 (kids-story, 2026-11-05).
+    // Keep a project-local cache so jobs never depend on $HOME being writable.
+    const baseEnv = { npm_config_cache: path.join(process.cwd(), ".npm-cache"), ...(options.env || process.env) };
     this.baseEnv = baseEnv;
     this.options = options;
 
@@ -187,16 +259,20 @@ export class JobRunner {
       id: job.id,
       projectId: job.projectId,
       action: job.action,
+      kit: job.kit || null,
       state: job.state,
       startedAt: job.startedAt,
       endedAt: job.endedAt,
       error: job.error,
       errorCode: job.errorCode || null,
+      freememMB: job.freememMB ?? null,
+      freememMBOnError: job.freememMBOnError ?? null,
       currentStep: job.currentStep,
       steps: job.steps,
       logs: logs ? (job.logs ? job.logs.slice(-logs) : []) : undefined,
       queue: job.queue || null,
       explain: job.explain || null,
+      rescued: job.rescued || [],
     };
   }
 
@@ -207,12 +283,18 @@ export class JobRunner {
     }
 
     const skipSet = new Set(Array.isArray(skipStepIds) ? skipStepIds : []);
+    assertStepOrder(steps);
 
     const job = {
       id: randomUUID(),
       projectId,
       projectDir,
       action,
+      // Đo cho đúng (nhóm 8): job phải mang kit của project để /api/eta và thống kê theo kit
+      // không rơi vào 74/142 job "unknown". meta.kit do server bơm; meta.kitId có sẵn ở quickstart.
+      kit: meta?.kit || meta?.kitId || null,
+      // Đo RAM thật lúc bắt đầu (nhóm 5): máy 16 GB, 3 ca TTS bị SIGKILL mà trước đây không có số.
+      freememMB: Math.round(ramFreeMB()),
       state: "running",
       startedAt: new Date().toISOString(),
       endedAt: null,
@@ -223,6 +305,7 @@ export class JobRunner {
         return {
           id: s.id,
           label: s.label,
+          group: groupOf(s),
           state: isSkipped ? "done" : "pending",
           skipped: isSkipped ? true : undefined,
           startedAt: null,
@@ -237,6 +320,9 @@ export class JobRunner {
       cancelled: false,
       queue: null,
       explain: null,
+      // Mỗi lần studio tự cứu một bước (align nghe 0 từ / timeline thiếu nhạc) ghi vào đây để
+      // (a) người dùng thấy trong job, (b) chặn cứu lặp cùng một (bước, cảnh).
+      rescued: [],
       lastLogAt: Date.now(),
     };
 
@@ -392,7 +478,7 @@ export class JobRunner {
           continue;
         }
 
-        const klass = classifyStep(spec);
+        const klass = groupOf(spec);
         const clientId = job.meta?.clientId || "local";
 
         let slot = null;
@@ -479,7 +565,10 @@ export class JobRunner {
               this.log(job, "err", `⚠ bước mềm "${spec.label}" lỗi, vẫn đi tiếp: ${String(stepErr.message || stepErr).slice(0, 200)}`);
               state.state = "warn";
             } else {
-              throw stepErr;
+              // Studio tự cứu 2 chữ ký lỗi dữ liệu hay gặp (align "heard no words", timeline thiếu nhạc).
+              // Không sửa script kit; cứu thất bại thì ném lỗi gốc để job failed như cũ.
+              const rescued = await this.tryStepRescue(job, spec, stepErr, ctx);
+              if (!rescued) throw stepErr;
             }
           }
 
@@ -563,6 +652,9 @@ export class JobRunner {
       // Mã lỗi máy đọc nằm ở job.errorCode; bản dịch tiếng Việt nằm ở job.explain.
       job.error = errMsg;
       job.errorCode = errCode;
+      // Số RAM lúc lỗi: cùng dấu vết với freememMB lúc bắt đầu để xác định OOM thật hay không.
+      job.freememMBOnError = Math.round(ramFreeMB());
+      if (job.meta && typeof job.meta === "object") job.meta.freememMBOnError = job.freememMBOnError;
 
       const current = job.steps.find((s) => s.state === "running");
       if (current) {
@@ -602,6 +694,71 @@ export class JobRunner {
     }
   }
 
+  /**
+   * Cứu một bước hỏng bằng chữ ký lỗi (không sửa script kit). Trả true = đã chạy lại bước thành công.
+   * Mỗi (bước, cảnh) chỉ cứu một lần; timeline chỉ chạy lại nhạc/SFX + timeline một lần/job.
+   */
+  async tryStepRescue(job, spec, err, ctx) {
+    if (!job.projectDir || job.cancelled) return false;
+    if (!Array.isArray(job.rescued)) job.rescued = [];
+    const id = String(spec.id || "").toLowerCase();
+    const text = `${err?.message || ""}\n${err?.tail || ""}`;
+    if ((id === "align" || /align-voiceover/.test(String(spec.cmd || ""))) && /the aligner heard no words/i.test(text)) {
+      return this.rescueAlignStep(job, spec, err, ctx);
+    }
+    if ((id === "timeline" || /build-timeline/.test(String(spec.cmd || ""))) && hasMissingMusicSignature(text)) {
+      return this.rescueTimelineStep(job, ctx);
+    }
+    return false;
+  }
+
+  async rescueAlignStep(job, spec, firstErr, ctx) {
+    let lastErr = firstErr;
+    // Tối đa 6 cảnh/job; mỗi cảnh đã cứu nằm trong job.rescued nên pick... sẽ bỏ qua.
+    for (let round = 0; round < 6; round++) {
+      const sceneId = pickUnrescuedAlignScene(`${lastErr?.message || ""}\n${lastErr?.tail || ""}`, job.rescued || []);
+      if (!sceneId) return false;
+      const text = sceneTextFromScript(job.projectDir, sceneId);
+      const res = await rescueAlignNoWords({ projectDir: job.projectDir, sceneId, text });
+      if (!res.ok) {
+        throw Object.assign(new Error(res.message || `cảnh ${sceneId}: không cứu được align`), { code: "rescue-failed" });
+      }
+      job.rescued.push({ step: "align", scene: sceneId, method: res.method, at: new Date().toISOString() });
+      this.log(job, "system", `✓ Máy nghe không rõ cảnh ${sceneId}, đã căn chữ theo độ dài giọng đọc (${res.words} từ)`);
+      try { this.journal?.save(job); } catch {}
+      try {
+        await ctx.cmd(spec.cmd);
+        return true;
+      } catch (e) {
+        lastErr = e;
+        if (!/the aligner heard no words/i.test(`${e?.message || ""}\n${e?.tail || ""}`)) throw e;
+      }
+    }
+    return false;
+  }
+
+  async rescueTimelineStep(job, ctx) {
+    if ((job.rescued || []).some((r) => r.step === "timeline")) return false;
+    const kit = KITS[job.meta?.kit] || null;
+    // Ưu tiên steps gốc của kit (có cả bước music bị condition lọc khỏi pipeline), fallback meta.kitSteps.
+    const res = rescueMissingMusic({ projectDir: job.projectDir, kit: kit || job.meta?.kitSteps });
+    if (!res.ok) return false;
+    const sk = kit ? shellQuote(skillDir(kit)) : "'<SKILL_DIR>'";
+    for (const step of res.steps) {
+      const cmd = String(step.cmd || "").replaceAll("<SKILL_DIR>", sk);
+      if (!cmd) continue;
+      this.log(job, "system", `↻ Thiếu nhạc/SFX — chạy lại bước "${step.label || step.id}" trước timeline`);
+      await ctx.cmd(cmd);
+      job.rescued.push({ step: "timeline", source: step.id, method: "rerun-music-step", at: new Date().toISOString() });
+      try { this.journal?.save(job); } catch {}
+    }
+    const spec = job.spec.find((s) => s.id === "timeline");
+    if (!spec?.cmd) return false;
+    this.log(job, "system", "✓ Đã tạo lại nhạc/SFX, dựng lại timeline");
+    await ctx.cmd(spec.cmd);
+    return true;
+  }
+
   runCmd(job, command) {
     const browserish = BROWSERISH.test(command);
     const attempts = browserish ? 2 : 1;
@@ -615,10 +772,17 @@ export class JobRunner {
           await this.spawnOnce(job, command);
           return;
         } catch (err) {
-          if (attempt >= attempts || job.cancelled || err.code === "timeout" || err.code === "stuck") {
+          const deterministic = DETERMINISTIC_DATA_ERROR.test(`${err.tail || ""}\n${err.message || ""}`);
+          if (attempt >= attempts || job.cancelled || err.code === "timeout" || err.code === "stuck" || deterministic) {
             if (err.tail) for (const line of err.tail.split("\n").slice(-12)) this.log(job, "err", line);
+            if (deterministic && attempt < attempts) this.log(job, "system", "↻ lỗi dữ liệu tất định (schema/contrast/review cũ) — không retry mù, sửa dữ liệu rồi chạy lại");
             throw err;
           }
+          const retryCommand = freshenCommand(command);
+          if (retryCommand !== command) {
+            this.log(job, "system", "↻ làm mới dữ liệu trước khi thử lại: gate B chụp lại frame (--capture)");
+          }
+          command = retryCommand;
           this.log(job, "system", `↻ lỗi tạm thời (${err.exitCode ?? "?"}) — thử lại sau 3s (hyperframes/Chrome hay chết ngẫu nhiên)`);
           await new Promise((r) => setTimeout(r, 3000));
         }

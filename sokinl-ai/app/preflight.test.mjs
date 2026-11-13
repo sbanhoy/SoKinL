@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-const { envFor } = await import("./preflight.mjs");
+const { envFor, npmCacheDir } = await import("./preflight.mjs");
 
 function withEnv(patch, fn) {
   const saved = {};
@@ -71,5 +71,25 @@ test("4. env đặt tay thắng mặc định (CLOUD_LLM_MODEL)", () => {
     const env = envFor({ id: "farm" });
     assert.equal(env.CLOUD_LLM_MODEL, "cx/gpt-6-astra[1m]");
     assert.equal(env.CLOUD_LLM_BASE_URL, "https://codex.fosta.app/v1");
+  });
+});
+
+test("5. npm cache của tiến trình con nằm trong workspace, không phải $HOME/.npm (nhóm 6 EPERM)", () => {
+  const env = envFor({ id: "farm" });
+  const cache = env.npm_config_cache;
+  assert.equal(typeof cache, "string");
+  assert.equal(cache, env.NPM_CONFIG_CACHE);
+  assert.ok(cache.startsWith("/Users/luongthanhvanlong/VScode/Content Creater/"), `cache ngoài workspace: ${cache}`);
+  assert.equal(cache, npmCacheDir());
+  assert.ok(!cache.includes("/.npm"), "không được trỏ lại cache root-owned ở $HOME");
+});
+
+test("6. PATH tiến trình con luôn có /opt/homebrew/bin dù launchd không mang PATH shell", () => {
+  withEnv({ PATH: undefined }, () => {
+    const env = envFor({ id: "farm" });
+    const parts = env.PATH.split(":");
+    assert.ok(parts.includes("/opt/homebrew/bin"), `PATH thiếu /opt/homebrew/bin: ${env.PATH}`);
+    // ffprobe/ffmpeg/node đều nằm ở /opt/homebrew/bin trên máy này
+    assert.ok(parts.indexOf("/opt/homebrew/bin") < parts.indexOf("/usr/bin"), "homebrew phải đứng trước PATH hệ thống");
   });
 });

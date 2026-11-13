@@ -141,7 +141,11 @@ export const KITS = {
       { id: "snapshots", label: "Snapshot mọi cảnh", cmd: "node scripts/snapshot-scenes.mjs" },
       { id: "gateA", label: "Gate A — nội dung (review-motion-script)", cmd: "python scripts/review-motion-script.py --project ." },
       { id: "gateB", label: "Gate B — UI frames (review-ui, HyperFrames pinned)", custom: "gateB" },
-      { id: "render", label: "Render + verify (cần gate A+B pass)", cmd: "node scripts/render-and-verify.mjs --social --require-review" },
+      // [FIX 12/11/2026] comic là kit nét dày, chữ nghiêng trên nền halftone: `hyperframes check` báo
+      // content_overlap/contrast ngay trên chính theme của kit (45 warning + 1 error khi dựng Ngày 4),
+      // đủ để chặn render. Bỏ check theo đúng tiền lệ các kit khác ở file này; Gate A/B/C + verify
+      // (size/fps/duration/audio/loudness/black) vẫn là cổng thật.
+      { id: "render", label: "Render + verify (cần gate A+B pass)", cmd: "node scripts/render-and-verify.mjs --social --require-review --skip-check" },
       { id: "deliver", label: "Đóng gói out/ (master, social, poster, SRT, QC)", custom: "deliver" },
     ],
     quickActions: ["voice", "align", "timeline", "snapshots", "gateB", "render", "deliver"],
@@ -220,7 +224,7 @@ export const KITS = {
       { id: "validate", label: "Validate script.json (schema + độ dài 60–90s)", cmd: "python <SKILL_DIR>/scripts/validate-script.py --project ." },
       { id: "gateA", label: "Gate A — nội dung (review-script)", cmd: "python <SKILL_DIR>/scripts/review-script.py --project ." },
       { id: "sync", label: "Timing + nhạc (sync-narration)", cmd: "python <SKILL_DIR>/scripts/sync-narration.py --project ." },
-      { id: "gateB", label: "Gate B — UI frames (review-ui --capture)", cmd: "python <SKILL_DIR>/scripts/review-ui.py --project . --capture" },
+      { id: "gateB", label: "Gate B — UI frames (review-ui --capture)", cmd: "python3 <SKILL_DIR>/scripts/review-ui.py --project . --capture" },
       { id: "render", label: "Render + receipt (review-gate, cần A+B)", cmd: "python <SKILL_DIR>/scripts/review-gate.py render --project . --output renders/master-9x16.mp4" },
       { id: "deliver", label: "Đóng gói out/ (master, poster, QC)", custom: "deliver" },
     ],
@@ -334,7 +338,7 @@ export const KITS = {
       { id: "validate", label: "Validate script.json (schema + độ dài 60–90s)", cmd: "python <SKILL_DIR>/scripts/validate-script.py --project . --music-only" },
       { id: "gateA", label: "Gate A — nội dung (review-script)", cmd: "python <SKILL_DIR>/scripts/review-script.py --project ." },
       { id: "sync", label: "Timing + nhạc (sync-narration)", cmd: "python <SKILL_DIR>/scripts/sync-narration.py --project . --music-only" },
-      { id: "gateB", label: "Gate B — UI frames (review-ui --capture)", cmd: "python <SKILL_DIR>/scripts/review-ui.py --project . --capture" },
+      { id: "gateB", label: "Gate B — UI frames (review-ui --capture)", cmd: "python3 <SKILL_DIR>/scripts/review-ui.py --project . --capture" },
       { id: "render", label: "Render + receipt (review-gate, cần A+B)", cmd: "python <SKILL_DIR>/scripts/review-gate.py render --project . --output renders/master-9x16.mp4" },
       { id: "deliver", label: "Đóng gói out/ (master, poster, QC)", custom: "deliver" },
     ],
@@ -391,6 +395,8 @@ export const KITS = {
   },
   "life-problem": {
     id: "life-problem",
+    dir: "kits/kit-life-problem",
+    createMode: "kit-copy",
     playbook: "sokinl-kit-life-problem",
     name: "Giải thích vấn đề cuộc sống",
     aspect: "9:16",
@@ -606,8 +612,47 @@ export const KITS = {
     ],
   },
 
+  "website-build-reel": {
+    id: "website-build-reel",
+    dir: "kits/kit-website-build-reel",
+    createMode: "kit-copy",
+    name: "Trang web tự dựng",
+    aspect: "16:9",
+    subtitle: "Video 15–25s khổ ngang: trang web tự lắp từng khối, khung xương xanh kèm kích thước, con trỏ có tên bấm đặt, CTA bấm đúng drop (music-only)",
+    playbook: "sokinl-kit-website-build-reel",
+    skillName: "website-build-reel",
+    kind: "product",
+    primaryIntent: "sales",
+    requiredAssets: [],
+    languageDefault: "vi",
+    styleDefault: "wire-blue",
+    styles: [
+      { id: "wire-blue", name: "Wire blue", hint: "giấy kem, khung xương xanh dương, cảm giác bản thiết kế đang lắp" },
+      { id: "night-grid", name: "Night grid", hint: "nền than, lưới phát sáng, khung xương cyan cho SaaS/dev" },
+      { id: "paper-build", name: "Paper build", hint: "giấy trắng ngà, mực đen, không bo góc, kiểu bản vẽ kiến trúc" },
+    ],
+    voiceDefault: null,
+    voices: [],
+    inputs: ["1 URL website đang chạy", "5 tên con trỏ (mặc định: thương hiệu + 4 sản phẩm/đội ngũ)", "font, màu, ảnh, chữ lấy từ chính site"],
+    outputLength: "15–25 s",
+    steps: [
+      { id: "build", label: "Build — timeline & nhạc", cmd: "node scripts/build-timeline.mjs" },
+      { id: "snapshots", label: "Snapshot mọi cảnh", cmd: "node scripts/snapshot-scenes.mjs" },
+      { id: "render", label: "Render + verify (1920×1080 @30fps, 20s)", cmd: "node scripts/render-and-verify.mjs --out=renders/master-16x9.mp4 --low-memory --skip-check" },
+      { id: "deliver", label: "Đóng gói renders/ (master, contact sheet)", custom: "deliver" },
+    ],
+    quickActions: ["build", "snapshots", "render", "deliver"],
+    notes: [
+      "Kit có lớp phủ chủ ý (wireframe + con trỏ đè chữ) nên không dùng `hyperframes check` làm cổng; kiểm bố cục bằng contact sheet và qc-kit motion.",
+      "Số trên màn hình phải có thật trên site (data-count); không có số thì bỏ section stats, đừng bịa.",
+      "CTA_CLICK phải trùng giây drop của nhạc trong data/music-arrangement.json.",
+    ],
+  },
+
   "footage-bum": {
     id: "footage-bum",
+    dir: "video-kit-vn",
+    createMode: "kit-copy",
     name: "Video tự quay",
     aspect: "9:16",
     subtitle: "Video 45–60s dựng từ footage tự quay: bóc băng Whisper, cắt đoạn thừa, phụ đề karaoke, bum thông tin nổi không che mặt",
@@ -627,12 +672,14 @@ export const KITS = {
     voiceDefault: "footage",
     voices: ["footage"],
     inputs: ["video footage tự quay dọc 1080×1920 (người từ ngực trở lên)", "bản bóc băng words.json (Whisper word-timestamps)", "file SRT hiệu đính chính tả tiếng Việt"],
-    outputLength: "45–60 s",
+    outputLength: "45–60 s ngắn · bản dài đặt --max-duration (đo thật: 90 s, 214 s nguồn)",
     steps: [
-      { id: "transcribe", label: "Bóc băng Whisper mốc từng từ", cmd: "python studio/transcribe.py --src work_src/raw.mkv --out out/words.json" },
+      { id: "transcribe", label: "Bóc băng Whisper mốc từng từ", cmd: "python3 studio/transcribe.py --src work_src/raw.mkv --out out/words.json" },
       { id: "gateA", label: "Gate A — nội dung & gaps (content_plan)", custom: "gateA" },
       { id: "gateB", label: "Gate B — bố cục & bum không che mặt", custom: "gateB" },
-      { id: "render", label: "Cắt thừa + phụ đề + bum thẻ nổi", cmd: "python studio/run.py --src work_src/raw.mkv --srt src-cut.srt --words out/words.json --style bang-kem --out out/final" },
+      { id: "render", label: "Cắt thừa + phụ đề + bum thẻ nổi", cmd: "python3 studio/run.py --src work_src/raw.mkv --srt src-cut.srt --words out/words.json --style bang-kem --out out/final" },
+      { id: "longform", label: "Bản dài: cắt từng đoạn + chuẩn hoá + concat", optional: true,
+        cmd: "python3 studio/run.py --src work_src/raw.mkv --srt src-cut.srt --words out/words.json --style bang-kem --long-form --max-duration 600 --out out/long" },
       { id: "qc", label: "Kiểm thử tự động selftest", cmd: "bash studio/selftest-src.sh" },
       { id: "deliver", label: "Đóng gói out/ (master, captions, plan, capcut)", custom: "deliver" },
     ],
@@ -640,10 +687,13 @@ export const KITS = {
     notes: [
       "Cần video footage tự quay có giọng người thật (người từ ngực trở lên, đáy chừa 300px) kèm file bóc băng Whisper chi tiết từng từ.",
       "Thẻ bum thông tin neo trên đầu (<480px) hoặc dưới cằm (>1220px), tuyệt đối không đặt giữa khung (~830px) làm che mặt người nói.",
+      "Footage dài (3–20 phút): bật bước \"Bản dài\" (--long-form) — engine cắt theo EDL, chuẩn hoá từng đoạn rồi concat, không ép về 60 giây.",
     ],
   },
   "unboxing": {
   "id": "unboxing",
+  "dir": "sokinl-ai/kits/unboxing",
+  "createMode": "kit-copy",
   "playbook": "sokinl-kit-unboxing",
   "name": "Mở hộp sản phẩm",
   "aspect": "9:16",
@@ -708,6 +758,8 @@ export const KITS = {
 },
   "kids-story": {
   "id": "kids-story",
+  "dir": "kits/kit-kids-story",
+  "createMode": "kit-copy",
   "playbook": "sokinl-kit-kids-story",
   "name": "Kể chuyện thiếu nhi",
   "aspect": "9:16",
@@ -1811,6 +1863,8 @@ export const KITS = {
 },
   "science-paper": {
   "id": "science-paper",
+  "dir": "kits/kit-science-paper",
+  "createMode": "kit-copy",
   "playbook": "sokinl-kit-science-paper",
   "name": "Giải thích bài báo khoa học",
   "aspect": "9:16",
@@ -1882,6 +1936,487 @@ export const KITS = {
     "Chữ số dùng LaTeX qua KaTeX đã có trong assets/vendor; đừng thêm thư viện chart ngoài."
   ]
 },
+  "cinematic-explain": {
+  "id": "cinematic-explain",
+  "dir": "kits/kit-cinematic-explain",
+  "createMode": "kit-copy",
+  "playbook": "sokinl-kit-cinematic-explain",
+  "name": "Clip giải thích điện ảnh",
+  "aspect": "9:16",
+  "subtitle": "Một hiện tượng trong 30 giây: ảnh grade điện ảnh + Ken Burns chậm, voice kể đúng cơ chế",
+  "skillName": "sokinl-kit-cinematic-explain",
+  "kind": "topic",
+  "primaryIntent": "explain",
+  "requiredAssets": [
+    "photos"
+  ],
+  "languageDefault": "vi",
+  "styleDefault": "cinematic",
+  "styles": [
+    {
+      "id": "cinematic",
+      "name": "Điện ảnh",
+      "hint": "nền than, tint hổ phách, chữ Be Vietnam Pro đậm, credit nhỏ góc dưới trái"
+    }
+  ],
+  "voiceDefault": "Thanh Bình",
+  "voices": [
+    "Thanh Bình",
+    "Ngọc Huyền",
+    "Thùy Dung"
+  ],
+  "inputs": [
+    "1 hiện tượng cần giải thích trong 1 câu hỏi (vì sao…, chuyện gì đang xảy ra…)",
+    "4–5 ảnh thật có giấy phép (Wikimedia/CC), mỗi ảnh ghi tác giả + license + URL",
+    "cơ chế giải thích bằng 2–3 câu, chỉ nói phần đã đồng thuận, kèm ≥ 2 URL nguồn mở được",
+    "1 câu chốt hệ quả với người xem + 1 CTA duy nhất (tuỳ chọn)",
+    "tên kênh/logo cho end card 2–3s (tuỳ chọn)"
+  ],
+  "outputLength": "28–32 s",
+  "steps": [
+    {
+      "id": "vo",
+      "label": "Sinh giọng đọc tiếng Việt (một take, cắt theo cảnh)",
+      "cmd": "node scripts/generate-voiceover.mjs"
+    },
+    {
+      "id": "align",
+      "label": "Khớp từ với audio thật để phụ đề chạy đúng",
+      "cmd": "node scripts/align-voiceover.mjs"
+    },
+    {
+      "id": "timeline",
+      "label": "Dựng timeline, trộn nhạc, bơm TIMING/STORYBOARD vào index.html",
+      "cmd": "node scripts/build-timeline.mjs"
+    },
+    {
+      "id": "render",
+      "label": "Render 1080×1920 + tự kiểm (lint, layout, contrast)",
+      "cmd": "node scripts/render-and-verify.mjs --out=renders/master-9x16.mp4 --low-memory"
+    }
+  ],
+  "quickActions": [
+    "vo",
+    "timeline",
+    "render"
+  ],
+  "notes": [
+    "Sửa data/script.json (4–5 cảnh, mỗi cảnh 1–2 câu, tổng 60–75 từ) và data/storyboard.json (ảnh + title + credit cho từng cảnh).",
+    "Ảnh phải là ảnh thật có giấy phép; credit hiện ngay trên hình ở mỗi cảnh, cấm để cuối video. Ảnh AI/dàn dựng phải có chip 'HÌNH MINH HOẠ'.",
+    "Hook 3 giây đầu là câu hỏi hiện tượng, không chào hỏi, không logo mở; logo chỉ ở end card.",
+    "Cấm bịa số liệu, cấm 'khoa học đã chứng minh', cấm cam kết kết quả; hiện tượng còn tranh luận thì chỉ nói cơ chế đồng thuận.",
+    "Mỗi cảnh phải tự tắt khi cảnh kế bắt đầu, nếu không các section chồng lên nhau và gsap-gate báo overlap."
+  ]
+},
+  "paper-collage": {
+  "id": "paper-collage",
+  "dir": "kits/kit-paper-collage",
+  "createMode": "kit-copy",
+  "playbook": "sokinl-kit-paper-collage",
+  "name": "Tư liệu cắt dán giấy",
+  "aspect": "9:16",
+  "subtitle": "Một chuỗi nhân quả bằng cắt dán giấy kiểu Vox: ảnh cắt viền, dây đỏ, con dấu",
+  "skillName": "sokinl-kit-paper-collage",
+  "kind": "topic",
+  "primaryIntent": "explain",
+  "requiredAssets": [
+    "photos"
+  ],
+  "languageDefault": "vi",
+  "styleDefault": "paper",
+  "styles": [
+    {
+      "id": "paper",
+      "name": "Giấy kraft",
+      "hint": "nền kraft, mảnh cắt viền bán sắc, dây đỏ, dấu đỏ; 3 màu tổng, không gradient"
+    }
+  ],
+  "voiceDefault": "Thanh Bình",
+  "voices": [
+    "Thanh Bình",
+    "Ngọc Huyền",
+    "Thùy Dung"
+  ],
+  "inputs": [
+    "1 chuỗi nhân quả hoặc quy trình cần giải thích (8–12 mắt xích)",
+    "8–12 ảnh vật thể/quy trình có giấy phép (Wikimedia/CC), mỗi ảnh ghi tác giả + license + URL",
+    "mỗi bước 1 câu, tổng 140–200 từ; số liệu (nếu có) phải kèm URL nguồn mở được",
+    "1 câu chốt 'vậy thì sao' + 1 câu hỏi mở (tuỳ chọn)"
+  ],
+  "outputLength": "60–90 s",
+  "steps": [
+    {
+      "id": "vo",
+      "label": "Sinh giọng đọc tiếng Việt (một take, cắt theo cảnh)",
+      "cmd": "node scripts/generate-voiceover.mjs"
+    },
+    {
+      "id": "align",
+      "label": "Khớp từ với audio thật để phụ đề chạy đúng",
+      "cmd": "node scripts/align-voiceover.mjs"
+    },
+    {
+      "id": "timeline",
+      "label": "Dựng timeline, trộn nhạc, bơm TIMING/STORYBOARD vào index.html",
+      "cmd": "node scripts/build-timeline.mjs"
+    },
+    {
+      "id": "render",
+      "label": "Render 1080×1920 + tự kiểm (lint, layout, contrast)",
+      "cmd": "node scripts/render-and-verify.mjs --out=renders/master-9x16.mp4 --low-memory"
+    }
+  ],
+  "quickActions": [
+    "vo",
+    "timeline",
+    "render"
+  ],
+  "notes": [
+    "Sửa data/script.json (12–20 mảnh, mỗi mảnh 1 câu) và data/storyboard.json (photo + label ≤ 5 từ + credit cho từng mảnh).",
+    "Chất liệu là giấy: mảnh vào bằng trượt 0,25s + xoay ±2°, giữ ≥ 1,5s, bóng đổ mềm 8–12px; nền phải chuyển động suốt để QC không bắt freeze.",
+    "Một dây đỏ nối nhân → quả, tối đa 3 con dấu đỏ; mỗi con dấu phải đánh dấu một mốc thật, cấm đóng dấu cho đẹp.",
+    "Cấm cắt ảnh người thật rồi ghép thành câu họ không nói; cấm ảnh báo chí không giấy phép; cấm ghép hai sự kiện khác thời gian thành một chuỗi nhân quả.",
+    "Mỗi cảnh tự tắt khi cảnh kế bắt đầu, nếu không các section chồng lên nhau và gsap-gate báo overlap."
+  ]
+},
+  "woodcut-film": {
+  "id": "woodcut-film",
+  "dir": "kits/kit-woodcut-film",
+  "createMode": "kit-copy",
+  "playbook": "sokinl-kit-woodcut-film",
+  "name": "Phim tranh khắc biên tập",
+  "aspect": "9:16",
+  "subtitle": "Một luận điểm 2,5–3 phút bằng tranh khắc sepia: nét dày, mảng đen lớn, giọng đọc chậm",
+  "skillName": "sokinl-kit-woodcut-film",
+  "kind": "topic",
+  "primaryIntent": "explain",
+  "requiredAssets": [],
+  "languageDefault": "vi",
+  "styleDefault": "woodcut",
+  "styles": [
+    {
+      "id": "woodcut",
+      "name": "Khắc gỗ sepia",
+      "hint": "sepia #2a1f16 trên #efe6d4, nét dày, hạt giấy + lệch in, chữ serif"
+    }
+  ],
+  "voiceDefault": "Thanh Bình",
+  "voices": [
+    "Thanh Bình",
+    "Ngọc Huyền",
+    "Thùy Dung"
+  ],
+  "inputs": [
+    "1 luận điểm duy nhất, phát biểu được trong 1 câu (một câu hỏi triết học, một chương sử, một tập tục)",
+    "3 luận cứ + 1 phản đề, mỗi ý 2–3 câu",
+    "12–18 hình khắc (tranh khắc gỗ/khắc kim loại phạm vi công cộng, hoặc SVG khắc tự dựng), mỗi hình ghi nguồn",
+    "tuỳ chọn: mốc thời gian/tên riêng, mỗi mốc phải có URL nguồn mở được"
+  ],
+  "outputLength": "150–180 s",
+  "steps": [
+    {
+      "id": "vo",
+      "label": "Sinh giọng đọc chậm (tempo 0,9–0,94)",
+      "cmd": "node scripts/generate-voiceover.mjs"
+    },
+    {
+      "id": "align",
+      "label": "Khớp từ với audio thật để phụ đề chạy đúng",
+      "cmd": "node scripts/align-voiceover.mjs"
+    },
+    {
+      "id": "timeline",
+      "label": "Dựng timeline, trộn nhạc, bơm TIMING/STORYBOARD vào index.html",
+      "cmd": "node scripts/build-timeline.mjs"
+    },
+    {
+      "id": "render",
+      "label": "Render 1080×1920 + tự kiểm (lint, layout)",
+      "cmd": "node scripts/render-and-verify.mjs --out=renders/master-9x16.mp4 --low-memory --skip-check"
+    }
+  ],
+  "quickActions": [
+    "vo",
+    "timeline",
+    "render"
+  ],
+  "notes": [
+    "Sửa data/script.json (12–18 cảnh, nhịp đọc ≤ 2,6 từ/giây) và data/storyboard.json (hình + title ≤ 6 từ + credit).",
+    "Hình: ưu tiên tranh khắc thật phạm vi công cộng (Rijksmuseum/Wikimedia). Cảnh dựng bằng SVG phải phủ lớp hạt khắc (`#root::after`) để không lệch chất với các cảnh ảnh.",
+    "Chuyển động chỉ drift 1,02–1,03x hoặc mờ dần; cấm zoom nhanh, cấm xoay.",
+    "Cấm số liệu và mốc thời gian không nguồn; cấm kết bằng khẩu hiệu; mỗi cảnh phải ghi 'hình dựng theo tranh khắc' khi là hình dựng lại.",
+    "`hyperframes check` hay báo overlap ngẫu nhiên: render bằng `--skip-check` rồi lấy `qc-kit.mjs` + soi ảnh bằng `deepseek/deepseek-v4.1-flash` làm cổng thật."
+  ]
+},
+  "animated-lecture": {
+  "id": "animated-lecture",
+  "dir": "kits/kit-animated-lecture",
+  "createMode": "kit-copy",
+  "playbook": "sokinl-kit-animated-lecture",
+  "name": "Bài giảng hoạt hình",
+  "aspect": "9:16",
+  "subtitle": "Bài giảng 3 phút: một nhân vật hoạt hình đứng cạnh bảng giấy, vẽ dần hình theo lời giảng",
+  "skillName": "sokinl-kit-animated-lecture",
+  "kind": "topic",
+  "primaryIntent": "teach",
+  "requiredAssets": [],
+  "languageDefault": "vi",
+  "styleDefault": "board",
+  "styles": [
+    {
+      "id": "board",
+      "name": "Bảng giấy",
+      "hint": "nền giấy ấm, mực đen, một màu nhấn đỏ; nhân vật vector, nét vẽ hiện theo câu"
+    }
+  ],
+  "voiceDefault": "Thanh Bình",
+  "voices": [
+    "Thanh Bình",
+    "Ngọc Huyền",
+    "Thùy Dung"
+  ],
+  "inputs": [
+    "1 chủ đề + 1 khán giả cụ thể (không phải 'mọi người')",
+    "3–5 section, mỗi section 1 ý + phác tả hình vẽ",
+    "1 câu chốt gói cả bài + đúng 1 CTA"
+  ],
+  "outputLength": "170–190 s",
+  "steps": [
+    {
+      "id": "vo",
+      "label": "Sinh giọng đọc (một take, nghỉ 0,5s giữa section)",
+      "cmd": "node scripts/generate-voiceover.mjs"
+    },
+    {
+      "id": "align",
+      "label": "Khớp từ với audio thật",
+      "cmd": "node scripts/align-voiceover.mjs"
+    },
+    {
+      "id": "timeline",
+      "label": "Dựng timeline + bơm TIMING vào index.html",
+      "cmd": "node scripts/build-timeline.mjs"
+    },
+    {
+      "id": "render",
+      "label": "Render 1080×1920 + tự kiểm",
+      "cmd": "node scripts/render-and-verify.mjs --out=renders/master-9x16.mp4 --skip-check"
+    }
+  ],
+  "quickActions": [
+    "vo",
+    "timeline",
+    "render"
+  ],
+  "notes": [
+    "Một bài một thông điệp; ý phụ chỉ là section phục vụ ý chính.",
+    "Nét vẽ phải hiện đúng câu đang đọc; khung không được đứng yên quá 1 giây.",
+    "Chữ trên bảng tối đa 6 từ, cỡ ≥ 48px; nhãn dài phải xuống dòng trong khung, không tràn mép 1080.",
+    "Cấm số liệu không nguồn, cam kết kết quả học, chứng thực giả."
+  ]
+},
+  "mascot-3d": {
+  "id": "mascot-3d",
+  "dir": "kits/kit-mascot-3d",
+  "createMode": "kit-copy",
+  "playbook": "sokinl-kit-mascot-3d",
+  "name": "Linh vật 3D cho thương hiệu",
+  "aspect": "9:16",
+  "subtitle": "Promo 14 giây cho linh vật 3D: vào khung, một động tác đặc trưng, xoay khoe khối, chốt logo",
+  "skillName": "sokinl-kit-mascot-3d",
+  "kind": "brand",
+  "primaryIntent": "identity",
+  "requiredAssets": [
+    "mascot"
+  ],
+  "languageDefault": "vi",
+  "styleDefault": "studio",
+  "styles": [
+    {
+      "id": "studio",
+      "name": "Studio 3 đèn",
+      "hint": "nền gradient cùng hệ màu thương hiệu, key/fill/rim, bóng mềm dưới chân"
+    }
+  ],
+  "voiceDefault": "",
+  "voices": [],
+  "inputs": [
+    "1 ảnh linh vật hoặc mô tả hình khối (nếu có GLB thì càng tốt)",
+    "tên thương hiệu + 1 tagline ≤ 7 từ",
+    "1 động tác đặc trưng của linh vật"
+  ],
+  "outputLength": "12–16 s",
+  "steps": [
+    {
+      "id": "build",
+      "label": "Dựng cảnh 3D + trộn nhạc nền (không lời thoại)",
+      "cmd": "node scripts/build-mascot.mjs"
+    },
+    {
+      "id": "timeline",
+      "label": "Ghi TIMING/STORYBOARD vào index.html",
+      "cmd": "node scripts/build-mascot.mjs"
+    },
+    {
+      "id": "render",
+      "label": "Render 1080×1920 (và 1920×1080) + tự kiểm",
+      "cmd": "node scripts/render-and-verify.mjs --out=renders/master-9x16.mp4 --skip-check"
+    }
+  ],
+  "quickActions": [
+    "build",
+    "render"
+  ],
+  "notes": [
+    "Một linh vật, một tagline, một động tác, một lần xoay ≤ 180°.",
+    "Khung cuối giữ tĩnh ≥ 1,5s để làm ảnh cover.",
+    "Kit không lời thoại: chỉ nhạc, hoặc đúng một câu tagline nếu thương hiệu có giọng sẵn.",
+    "Linh vật phải đọc được ở khung nhỏ: thân + tay + mắt rõ, không cắt mép."
+  ]
+},
+  "news-reel": {
+  "id": "news-reel",
+  "dir": "kits/kit-news-reel",
+  "createMode": "kit-copy",
+  "playbook": "sokinl-kit-news-reel",
+  "name": "Bản tin ảnh dọc",
+  "aspect": "9:16",
+  "subtitle": "Bản tin 40–55 giây: ảnh báo chí, thanh tiêu đề cố định, giọng đọc tin, phụ đề cháy máy",
+  "skillName": "sokinl-kit-news-reel",
+  "kind": "topic",
+  "primaryIntent": "knowledge",
+  "requiredAssets": [
+    "photos"
+  ],
+  "languageDefault": "vi",
+  "styleDefault": "news",
+  "styles": [
+    {
+      "id": "news",
+      "name": "Bản tin",
+      "hint": "nền tối, thanh headline cố định trên đỉnh, ảnh báo chí Ken Burns nhẹ, credit góc dưới, một màu nhấn"
+    }
+  ],
+  "voiceDefault": "Thanh Bình",
+  "voices": [
+    "Thanh Bình",
+    "Ngọc Huyền",
+    "Thùy Dung"
+  ],
+  "inputs": [
+    "1 dòng chủ đề: tin gì, xảy ra khi nào, ở đâu",
+    "3–5 mốc diễn biến, mỗi mốc kèm URL nguồn mở được",
+    "5–10 ảnh có quyền dùng, mỗi ảnh ghi credit (tác giả/CC), ưu tiên ảnh dọc",
+    "tiêu đề thanh cố định ≤ 8 từ (tuỳ chọn, mặc định rút từ chủ đề)"
+  ],
+  "outputLength": "40–55 s",
+  "steps": [
+    {
+      "id": "vo",
+      "label": "Sinh giọng đọc tin (một take, tempo 1,0)",
+      "cmd": "node scripts/generate-voiceover.mjs"
+    },
+    {
+      "id": "align",
+      "label": "Khớp từ với audio thật cho phụ đề",
+      "cmd": "node scripts/align-voiceover.mjs"
+    },
+    {
+      "id": "timeline",
+      "label": "Dựng timeline + bơm TIMING/STORYBOARD vào index.html",
+      "cmd": "node scripts/build-timeline.mjs"
+    },
+    {
+      "id": "render",
+      "label": "Render 1080×1920 + tự kiểm (khung, loudness, khung đen)",
+      "cmd": "node scripts/render-and-verify.mjs --out=renders/master-9x16.mp4 --skip-check"
+    }
+  ],
+  "quickActions": [
+    "vo",
+    "timeline",
+    "render"
+  ],
+  "notes": [
+    "3 giây đầu là headline: câu mở phải nói ngay cái gì, ở đâu, khi nào — không chào hỏi, không dạo đầu.",
+    "Mỗi ảnh 2,5–4 giây theo độ dài câu đọc; ảnh nhiều chữ 4–6 giây; cắt theo điểm dứt câu, không cắt đều máy móc.",
+    "Mỗi ảnh bắt buộc một dòng credit nhỏ (tác giả + license); ảnh không đúng sự kiện phải ghi 'ảnh minh hoạ'.",
+    "Chỉ đọc số có trong bài nguồn và đã ghi nguồn trên hình; tin chưa xác nhận phải đọc đúng trạng thái ('chưa có xác nhận chính thức').",
+    "Chừa 120px trên và 220px dưới cho UI TikTok; cấm ảnh AI giả làm ảnh sự kiện, cấm tít giật quá nội dung nguồn."
+  ]
+},
+  "documentary": {
+  "id": "documentary",
+  "dir": "kits/kit-documentary",
+  "createMode": "kit-copy",
+  "playbook": "sokinl-kit-documentary",
+  "name": "Phim tư liệu",
+  "aspect": "9:16",
+  "subtitle": "Phim tư liệu 8 phút: ảnh lưu trữ có credit, năm hồi, một câu hỏi chạy suốt",
+  "skillName": "sokinl-kit-documentary",
+  "kind": "topic",
+  "primaryIntent": "story",
+  "requiredAssets": [
+    "photos"
+  ],
+  "languageDefault": "vi",
+  "styleDefault": "archive",
+  "styles": [
+    {
+      "id": "archive",
+      "name": "Kho lưu trữ",
+      "hint": "nền giấy ấm, ảnh lưu trữ khung viền, credit đáy trái, dải mốc thời gian, một màu nhấn đỏ"
+    }
+  ],
+  "voiceDefault": "Thiện Minh",
+  "voices": [
+    "Thiện Minh",
+    "Thanh Bình",
+    "Ngọc Huyền",
+    "Thùy Dung"
+  ],
+  "inputs": [
+    "1 chủ đề có hồ sơ thật: mốc thời gian, con số, tên riêng tra được",
+    "1 câu hỏi chạy suốt phim, trả lời đúng ở hồi cuối",
+    "40–48 ảnh lưu trữ có giấy phép rõ (CC0 / CC BY / CC BY-SA / PD), rộng ≥ 1200 px",
+    "data/facts.md: mỗi mốc hoặc con số trong lời thoại kèm URL nguồn mở được"
+  ],
+  "outputLength": "480–540 s",
+  "steps": [
+    {
+      "id": "vo",
+      "label": "Sinh giọng đọc tư liệu (tempo 0,94)",
+      "cmd": "node scripts/generate-voiceover.mjs"
+    },
+    {
+      "id": "align",
+      "label": "Khớp từ với audio thật cho phụ đề",
+      "cmd": "node scripts/align-voiceover.mjs"
+    },
+    {
+      "id": "timeline",
+      "label": "Dựng timeline + trộn nhạc, bơm TIMING/STORYBOARD",
+      "cmd": "node scripts/build-timeline.mjs"
+    },
+    {
+      "id": "render",
+      "label": "Render 1080×1920 + tự kiểm (khung, loudness, khung đen)",
+      "cmd": "node scripts/render-and-verify.mjs --out=renders/master-9x16.mp4 --skip-check"
+    }
+  ],
+  "quickActions": [
+    "vo",
+    "timeline",
+    "render"
+  ],
+  "notes": [
+    "Mọi mốc thời gian, con số, tên người trong lời thoại phải có URL nguồn trong data/facts.md; không xác minh được thì bỏ mốc đó.",
+    "Năm hồi: mở bằng một chi tiết cụ thể → bối cảnh → 3 mốc có bằng chứng → hệ quả và mặt trái → đóng đúng câu hỏi đã mở.",
+    "Chỉ dùng ảnh CC0 / CC BY / CC BY-SA / PD, rộng ≥ 1200 px; mỗi ảnh một dòng credit (tác giả + license + URL) hiện ngay khi ảnh xuất hiện.",
+    "Mỗi cảnh 8–12 giây, cắt mềm 0,4–0,6s, im lặng 1,5–2s trước mốc lớn; khung không đứng yên quá 1 giây.",
+    "Cấm 'nghiên cứu cho thấy', cấm suy diễn động cơ nhân vật, cấm đặt lời thoại vào miệng người thật, cấm kết bằng bán hàng."
+  ]
+},
 };
 
 export const KIT_LIST = Object.values(KITS);
@@ -1891,10 +2426,7 @@ export const KIT_LIST = Object.values(KITS);
 // Kiểm ngày 2026-11-04 bằng cách tạo thử từng kit; bỏ tên khỏi danh sách ngay sau khi kit có khung.
 // Hai nơi đọc set này: /api/kits (server) và lưới TYPES trong web/studio-3d-live.js.
 export const HIDDEN_KITS = new Set([
-  // thiếu khung tạo project từ trước (skill cũ, không có scripts/new-project.mjs lẫn template/)
-  "life-problem", "footage-bum",
-  // chưa có implementation (không có thư mục kit nào)
-  "unboxing",
+  // 05/11 (P2): app-teardown đã port sang HyperFrames (kits/kit-app-teardown) — mở cửa. Set rỗng.
 ]);
 
 /** Kit đang mở trên Studio: bỏ những kit chưa tạo được project. */

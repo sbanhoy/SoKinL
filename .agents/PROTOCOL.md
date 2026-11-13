@@ -1,120 +1,95 @@
-# PROTOCOL — DSH tổng chỉ huy ↔ Gemini 4 worker
+# PROTOCOL v2 — Công ty một người: anh Long → Claude → DSH → script
 
-**Chốt ngày:** 2026-10-23 · **Lead:** DSH `lead` · **Worker:** Gemini 4 (Antigravity CLI `agy`, headless)
+**Hiệu lực:** 2026-11-13 (lệnh anh Long đêm 13/11) · **Thay cho:** PROTOCOL v1 (DSH ↔ Gemini `agy`, cầu đã chết 09/11; bản cũ ở `.agents/_archive/2026-11-13/`).
+**Một câu:** anh ra mục tiêu và giữ các quyết định không lùi được; Claude biến mục tiêu thành việc có thước đo và nghiệm thu độc lập; DSH thi công; script làm mọi thứ máy làm được.
 
-## 1. Vai trò (bất biến)
+## 1. Bốn tầng, mỗi tầng một việc
 
-| | DSH (`lead`) | Gemini 4 (`agy`) |
-|---|---|---|
-| Vai | Tổng chỉ huy | Công nhân thực thi |
-| Làm | Nhận lệnh anh; khảo sát; viết plan/task; duyệt; giao việc; verify bằng script; báo cáo | Code, render video, golive website, debug, cài đặt, xử lý file hàng loạt — mọi việc nặng token |
-| Không làm | Tự code/render/golive; đọc log/transcript dài; tự sửa artifact của worker | Tự mở rộng phạm vi; golive/xoá khi chưa duyệt; sửa file ngoài `write_scope`; sửa `AGENTS.md`/`COORDINATION.md` trừ khi task yêu cầu |
-
-Nguyên tắc: **DSH tốn ít token để ra quyết định; Gemini tốn token để làm ra artifact.**
-
-## 2. Cổng duyệt
-
-| Cổng | Việc | Ai duyệt | Bằng chứng |
+| Tầng | Ai | Làm | Không làm |
 |---|---|---|---|
-| G0 | Khảo sát/đọc/viết plan | DSH tự | plan ngắn trong chat |
-| G1 | Task thường (ghi trong workspace) | DSH | task file có `approved_by=lead` + `approved_at` |
-| G2 | Task `risk=high`: golive public, xoá dữ liệu, chi tiền, đổi domain/server live | **Anh** | task file `approved_by=<tên anh>` + timestamp ≤ 24h |
-| G3 | Task fail 2 lần / vượt ngân sách token | Anh | DSH báo + phương án |
+| Chủ | Anh Long | Ra mục tiêu, duyệt việc R3, xem báo cáo sáng | Không phải nhìn log, không phải nhắc quy trình |
+| Quản lý | Claude (PC, một bản duy nhất) | Viết spec + bộ kiểm TRƯỚC khi giao; duyệt R1–R2; đọc RESULT; soi ảnh/diff; quyết lên live; báo cáo | Không tự thi công việc khối lượng lớn; không duyệt thay anh việc R3 |
+| Thi công | DSH headless (Mac) | Đọc task, sửa mã, chạy QC, ghi RESULT | Không tự mở rộng `write_scope`; không lên live; không tự duyệt; không sửa bộ kiểm |
+| Máy | Script (`tools/**`, launchd) | Render, QC, CI, sao lưu, phát hành, báo cáo | — |
 
-DSH được tự duyệt G1 trong phạm vi: workspace, đúng `COORDINATION.md`, không đụng tầng đóng băng (5 kit, `sokinl-ai` khi đang có claim của agent khác).
+Claude gọi DSH qua SSH: `dsh headless` với task file. Mỗi lần chạy là session mới, không ký ức → mọi ngữ cảnh nằm trong file.
 
-## 3. Vòng đời task
+## 2. Bậc rủi ro và ai duyệt
 
-1. `plan` — DSH viết 5–10 dòng mục tiêu + acceptance. Việc lớn: đưa anh xem trước.
-2. `spec` — DSH tạo `.agents/tasks/<id>.md` theo template.
-3. `dispatch` — `gem-task run`; việc lâu chạy bằng background job của DSH.
-4. `execute` — worker `agy` headless; tự QC.
-5. `verify` — wrapper chạy lại `qc=` độc lập.
-6. `report` — DSH đọc `RESULT.md`, mở artifact nếu cần, báo anh bảng ngắn.
-7. `close` — fail → task fix (worker mới) tối đa 2 vòng; vẫn fail → báo anh.
+| Bậc | Ví dụ | Ai duyệt | Điều kiện |
+|---|---|---|---|
+| R0 | Đọc, đo, kiểm kê, viết báo cáo | Tự động | Chỉ ghi vào `.agents/reports/**`, `.agents/runs/**`, `tmp/**` |
+| R1 | Sửa mã/tài liệu trong workspace, lùi được, chưa lộ ra người dùng (đường dẫn riêng, cờ tắt) | Claude | Có `write_scope`, có `qc=`, có điểm lùi |
+| R2 | Đổi thứ người dùng thấy trên live nhưng lùi được bằng MỘT lệnh | Claude, **chỉ khi** anh đã có lệnh đứng cho sản phẩm đó (ghi ở `.agents/inbox/claude/LENH-*.md`) | CI xanh + bộ kiểm độc lập xanh + ảnh bằng chứng + `release.sh` (tự lùi khi kiểm sau phát hành đỏ) |
+| R3 | Đăng bài, chi tiền/credit, xoá dữ liệu, đổi bảo mật/domain/tunnel/plist, gửi tin cho người ngoài | **Chỉ anh**, từng lần | Claude chuẩn bị sẵn, anh bấm |
 
-## 4. Token discipline (bắt buộc với DSH)
+Không chắc bậc nào → lấy bậc cao hơn.
 
-**Được đọc**
-- `.agents/runs/<id>/RESULT.md` (≤ 40 dòng) — luôn đọc đầu tiên.
-- `RESULT.json` chỉ khi cần số liệu (token/QC).
-- 20–30 dòng cuối `worker.log` chỉ khi RESULT mơ hồ.
-- Output script QC ngắn (`ffprobe`, `ls`, `wc`, `diff --stat`).
-- Tối đa 1–2 ảnh/frame đại diện khi cần thẩm định thị giác.
+## 3. Vòng đời một việc
 
-**Không đọc**
-- Toàn bộ `worker.log`, transcript, source code dài, video.
-- File > 300 dòng, trừ khi task là review đọc kỹ (khi đó nêu lý do).
+1. **Mục tiêu** — anh nói (chat) hoặc Claude đề xuất trong báo cáo sáng.
+2. **Spec** — Claude viết `.agents/tasks/<id>.md` theo `task-template.md`: mục tiêu, việc phải làm, `write_scope` hẹp, `qc=` chạy được bằng máy, acceptance, ràng buộc, `timeout_min`, bậc rủi ro.
+3. **Bộ kiểm trước, mã sau** — với việc đụng giao diện/API: Claude viết bộ kiểm độc lập (ví dụ `tools/studio-ci/checks/*.mjs`) TRƯỚC khi giao. Worker không được sửa bộ kiểm. Tác giả ≠ người nghiệm thu.
+4. **Thi công** — DSH chạy task (ban ngày: Claude gọi trực tiếp; ban đêm: hàng đợi `.agents/night-queue/`, xem §6).
+5. **Kiểm độc lập** — wrapper chạy lại mọi `qc=` (`verify-task`), không tin lời worker. Kết quả ghi `QC.json`.
+6. **Nghiệm thu** — Claude đọc `RESULT.md` (≤ 40 dòng) + `QC.json`, soi 1–3 ảnh, đọc `git diff --stat` (diff đầy đủ khi là mã chạy live).
+7. **Phát hành** (nếu R2) — `tools/studio-ci/release.sh`: sao lưu → CI trên bản thử → đổi → kiểm sau phát hành → tự lùi nếu đỏ → ghi CHANGELOG + tag.
+8. **Đóng** — ghi sổ `run-ledger.csv`; fail 2 vòng thì dừng, báo anh kèm phương án (không vòng 3).
 
-**Khi giao task**
-- Task ≤ 40 dòng; acceptance đo được; `qc=` chạy được bằng máy.
-- Không nhồi lại ngữ cảnh dài vào prompt; worker tự đọc file trong workspace.
-- `effort`: `low` việc máy móc · `medium` code thường · `high` video/code phức tạp · `max` chỉ debug khó.
+## 4. Định nghĩa "xong" (áp cho mọi tầng)
 
-**Báo cáo anh (mỗi task 1 lần, ≤ 12 dòng)**
+Một việc chỉ được gọi là xong khi có đủ 5 thứ:
+1. Artifact tồn tại (file, URL, MP4).
+2. Mọi `qc=` xanh ở lần chạy lại độc lập.
+3. Bằng chứng nhìn được: ảnh `tmp/eyes/**` cho giao diện, khung hình + số đo cho video (AGENTS.md §15).
+4. `RESULT.json` hợp lệ: `status` ∈ `done|failed|blocked`, danh sách file đã ghi, kết quả từng QC.
+5. Một dòng trong CHANGELOG (nếu người dùng thấy được thay đổi).
 
-```
-✅/❌ <task> — <status>
-- Artifact: <path> (<số đo chính>)
-- QC: <pass/fail + bằng chứng 1 dòng>
-- Token: <total> (~ước tính)
-- Rủi ro: <nếu có> | Next: <1 dòng>
-```
+Thiếu một thứ → trạng thái là "chưa nghiệm thu", không phải "xong". Run không có `RESULT.json` hợp lệ bị wrapper đánh `failed`.
 
-## 5. Hợp đồng task/result
+## 5. Ba môi trường của studio
 
-- Task: header `<!-- meta ... -->` gồm `mode`, `effort`, `model`, `timeout_min`, `risk`, `approved_by`, `write_scope`, `qc`.
-- Kết quả: JSON theo `.agents/result.schema.json` do worker trả; wrapper bổ sung exit code, QC wrapper, token usage, `conversation_id`.
-- Không có artifact + QC pass ⇒ **không được báo xong** (theo `AGENTS.md` mục 5).
-
-## 6. Guardrails
-
-| Cơ chế | Cách hoạt động |
-|---|---|
-| STOP | `gem-task stop` tạo `.agents/STOP`; watchdog kill worker; run mới bị từ chối |
-| Lock | Chỉ 1 worker/lúc; lock có pid, lock chết tự dọn |
-| Timeout | `--print-timeout` của agy + watchdog cứng (`timeout_min` + 2 phút) |
-| Write scope | Task ghi rõ; worker tự kiểm; DSH verify nếu nghi ngờ |
-| Risk gate | `risk=high` cần `approved_by` thuộc whitelist user |
-| Render lock | Giữ `agentvid-kits-2026-10/.claims/render` như `COORDINATION.md` |
-| Audit | Mọi run lưu vết trong `.agents/runs/`; token log CSV |
-| Secret | Không đưa key/token vào task/prompt/log |
-
-## 6.1. Song song hoá (bắt buộc từ 2026-10-23)
-
-- `MAX_PARALLEL` trong `.agents/config.env` (mặc định 2): số worker độc lập chạy cùng lúc. Worker bản cũ đang chạy (`.locks/worker`) được tính 1 slot.
-- **Khoá write_scope:** mỗi `write_scope` được băm thành khoá (bỏ wildcard). 2 task có scope giao nhau không bao giờ chạy đồng thời; task đến sau trả exit 4 để daemon requeue.
-- **Render độc quyền:** task `resource=render` hoặc `write_scope` chứa `.claims/render` giữ render lock; render thứ 2 bị chặn (exit 4).
-- **Phụ thuộc:** `depends_on=<task>` — daemon không dispatch khi task đó còn trong queue/.running.
-- **Subagent:** `subagents=allow` cho phép worker chia việc độc lập cho tối đa 3 subagent (`invoke_subagent`); không dùng cho render/ffmpeg. Mặc định `no`.
-- **Pool tài khoản (nhiều cổng):** mỗi tài khoản Google Pro = 1 quota riêng. Chứng thư lưu ở
-  `.agents/accounts/<email>.json` (600); trước mỗi lần spawn, wrapper giữ lock keychain ngắn, nạp chứng thư
-  của account được chọn, đọc log `agy` (`applyAuthResult: email=`) xác nhận đúng email rồi mới chạy.
-  `MAX_PARALLEL=auto` → slot = số tài khoản (1 account vẫn 2 slot), chặn trên `GEM_MAX_SLOTS`.
-  Account hết quota/rate-limit/login lỗi → cooldown `ACCOUNT_COOLDOWN_MIN`, task tự retry 1 lần account khác.
-  Thêm account: `bash .agents/bin/gem-task account add`; xem: `gem-task accounts`.
-- **Điều chỉnh:** queue dài → thêm tài khoản (nhân cổng) hoặc tăng `MAX_PARALLEL`; không bao giờ song song render.
-- Task bị kill giữa chừng (restart daemon/STOP) sẽ có RESULT status failed/stopped; kiểm tra `.running`/`.done` và requeue nếu cần.
-
-## 7. Khi worker lỗi
-
-| Mã | Nghĩa | DSH làm |
+| Môi trường | Ở đâu | Dùng để |
 |---|---|---|
-| 0 | done + QC pass | verify nhanh → báo anh |
-| 1 | failed/partial/QC fail/unparsed | đọc RESULT.md, tạo task fix (kèm 20 dòng log cuối), tối đa 2 vòng |
-| 2 | blocked / risk thiếu duyệt | báo anh hoặc bổ sung duyệt |
-| 3 | auth_needed | báo anh: `gem-task account add` (thêm tài khoản) hoặc `gem-account verify <email>` (sửa account hỏng) |
-| 4 | worker bận | chờ run hiện tại hoặc xếp hàng |
-| 5 | timeout/stopped | xem log ngắn, chia nhỏ task |
+| Bản nháp | file mới/đường dẫn riêng trong `sokinl-ai/web/` (không link từ trang chủ) | DSH sửa, tự kiểm với `?dry=1`, `?demo=` |
+| Bản thử | `tools/studio-ci/staging-proxy.mjs` cổng 4399 (trang chủ = trang mới, dữ liệu = live) | CI, ca tự động chạy thử `--url http://127.0.0.1:4399 --dry-write` |
+| Live | cổng 4317, `studio.kimminso.com` | Chỉ đổi qua `release.sh`; lùi bằng `rollback.sh` |
 
-## 8. Ngoài phạm vi
+Một lệnh trước khi lên live: `bash tools/studio-ci/ci.sh`. Cổng nào đỏ thì không lên. Nợ cũ ghi trong `known-debt.json` kèm lý do — không nới cổng, không thêm ngoại lệ ngầm.
 
-- Không dùng `subagent_codex` / `subagent_claude_code` cho việc nặng (codex/claude chưa cài; vai trò nặng là Gemini).
-- Worker không giao ngược việc cho DSH.
-- Không sửa tầng đóng băng `~/.claude/skills/**`, `sokinl-ai/**` khi agent khác đang claim.
+## 6. Ca đêm
 
-## 8. Worker thứ 2 — Qoder: ĐÃ XOÁ (2026-10-27)
+- Tối: Claude xếp task vào `.agents/night-queue/` (tên file có số thứ tự), mỗi task có `timeout_min`.
+- Đêm: `tools/night/night-run.sh` chạy lần lượt, một task một lần; trần: số task, phút/task, tổng phút; có file `.agents/STOP` thì dừng; lỗi → ghi lý do, chuyển task kế, không thử lại quá 2 lần; không bao giờ làm việc R3; không gọi `gflow` ngoài cổng ngân sách.
+- Sáng: `tools/night/brief.mjs` sinh `.agents/reports/brief-<ngày>.md`: việc xong/lỗi, QC, thời gian, sức khoẻ dịch vụ, đĩa, việc chờ anh duyệt. Claude đọc, kiểm lại bằng chứng, rồi mới báo anh.
 
-Qoder/DeepSeek-Flash **hết credit, anh Long lệnh xoá**. Wrapper `.agents/bin/qoder-task` đã gỡ (chỉ còn stub báo lỗi), `.agents/QODER.md` đã archive. **Không dùng qoder dưới mọi hình thức.**
+## 7. Đo lường (để biết mình có tiến bộ không)
 
-Worker free hiện có: **Gemini** (`gem-task`, 2 account) + **command-code model free** (`command-code -p -m reflection/beam:free`, thay Gemma4/Ollama đã gỡ 2026-10-31). Luật cứng chống đốt tiền xem `AGENTS.md §0.2`.
+| Chỉ số | Nguồn | Mục tiêu đầu |
+|---|---|---|
+| Tỉ lệ job dựng video thành công | `.studio/jobs` | ≥ 90% (đo 13/11: 68%) |
+| Thời gian dựng p50 / p90 | `/api/eta` | công bố đúng trên trang |
+| Số cú bấm từ ý tưởng tới MP4 | `check-next.mjs` | 1 (trước: 4 + gõ lại) |
+| Run có RESULT hợp lệ | `run-ledger.csv` | 100% (trước: 73%) |
+| CI trước mỗi lần lên live | `tmp/ci/ci-report.json` | 100% |
+| Chi phí DSH/ngày | sổ chạy + hoá đơn Command Code | có số mỗi sáng (trước: mù từ 09/11) |
+| Điểm chất lượng video theo kit | `kit-baseline-rubric.json` + chấm lại định kỳ | kit mặc định ≥ 65 |
+
+## 8. Sự cố
+
+- Mức: **S1** live chết/không dựng được video · **S2** tính năng chính hỏng, có đường vòng · **S3** lỗi nhỏ.
+- S1: lùi trước (`rollback.sh`), tìm nguyên nhân sau. SRE daemon tự chữa cổng/lock; quá 2 lần/10 phút thì dừng và báo.
+- Sau mỗi S1/S2: 5 dòng trong `.agents/reports/incidents.md` (chuyện gì, ảnh hưởng, nguyên nhân gốc, đã sửa gì, chặn tái diễn bằng kiểm tra nào).
+- Lộ bí mật (token in ra log/chat): coi là S2 — xoay khoá, ghi sự cố, thêm mẫu vào cổng `secrets`.
+
+## 9. Bí mật và dữ liệu
+
+- Không đưa khoá/token vào task, prompt, RESULT, log, git. Chỉ nêu TÊN file chứa. Không `cat` file cấu hình có khoá (kể cả kèm lệnh che).
+- Cổng `secrets` trong CI chạy trước mọi commit phát hành và mọi lần push. GitHub: chỉ text, repo Private.
+- Không xoá: cần bỏ thì chuyển `_archive/` và ghi lại. Trước thao tác lớn: tag git + snapshot working tree + tarball.
+
+## 10. Tài liệu nào là thật
+
+- `AGENTS.md` = hiến pháp workspace (sửa cần anh duyệt). `AGENTS.local.md` = dữ kiện riêng máy + con trỏ tới file này.
+- `CLAUDE.md` (PC) = luật của Claude. `BAN_DO/` = bản đồ hệ thống, DSH cập nhật mỗi tuần.
+- Tài liệu chết nằm trong `.agents/_archive/` kèm `INDEX.md` nói vì sao chết. Không để hai tài liệu cùng mô tả một thứ.

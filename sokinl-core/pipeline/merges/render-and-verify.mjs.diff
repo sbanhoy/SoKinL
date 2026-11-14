@@ -1,0 +1,21 @@
+--- a/render-and-verify.mjs (bản chuẩn 094ae6b6)
++++ b/render-and-verify.mjs (lõi đã gộp)
+@@ -7,7 +7,7 @@
+ import { execFileSync, spawnSync } from "node:child_process";
+ import { existsSync, renameSync, rmSync } from "node:fs";
+ import { freemem } from "node:os";
+-import { join } from "node:path";
++import { join, relative } from "node:path";
+ import { providerEnv } from "./lib/load-api-keys.mjs";
+ import { interiorBlackIntervals } from "./lib/cli-validation.mjs";
+ import { loadTimeline } from "./lib/timeline-config.mjs";
+@@ -82,7 +82,8 @@
+   blackFrames: [blacks, blacks.length === 0],
+ };
+ const failed = Object.entries(checks).filter(([, [, ok]]) => !ok).map(([k]) => k);
+-writeJson(root, "data/render-report.json", { video: out, checks, failed });
++// Gộp bugfix 4181c3c5 (big-canvas): đường dẫn TƯƠNG ĐỐI trong render-report để project chép đi đâu cũng đọc được.
++writeJson(root, "data/render-report.json", { video: relative(root, out).replaceAll("\\", "/"), checks, failed });
+ for (const [k, [val, ok]] of Object.entries(checks)) console.log(`${ok ? "ok  " : "FAIL"} ${k.padEnd(12)} ${JSON.stringify(val)}`);
+ 
+ if (failed.length) {

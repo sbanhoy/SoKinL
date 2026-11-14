@@ -1,0 +1,205 @@
+{
+ "loaded": [
+  {
+   "name": "render-and-verify.mjs",
+   "kit": "farm",
+   "from": "scripts/render-and-verify.mjs",
+   "baseSha": "51779f88e6ed16bbe30f176a46e2c04ae3ba1b113b6671d1b55a1ab96765e12f",
+   "srcSha": "094ae6b6189946a4519bd895999727ca00d820a8507c653c4e37530a4cc05e36"
+  },
+  {
+   "name": "snapshot-scenes.mjs",
+   "kit": "farm",
+   "from": "scripts/snapshot-scenes.mjs",
+   "baseSha": "920e89aa9d7a5299bdd895f03838d2ee426809ef0c3d284f306a096b70cfa74a",
+   "srcSha": "a0860acc5f99d35213467ba1cfb0668ef3ebfe2a9ca09c565be6eb702caa061a"
+  },
+  {
+   "name": "build-timeline.mjs",
+   "kit": "travel-spot",
+   "from": "scripts/build-timeline.mjs",
+   "baseSha": "7cb0d1dba53c4dddfd8842f59ce043341f5130cc76b85288da05e1c48f94b8a6",
+   "srcSha": "7cb0d1dba53c4dddfd8842f59ce043341f5130cc76b85288da05e1c48f94b8a6"
+  },
+  {
+   "name": "timeline-config.mjs",
+   "kit": "kinetic-type",
+   "from": "scripts/lib/timeline-config.mjs",
+   "baseSha": "144f2ed7a601e27ce2d1bc6ed536585e651c3254ed8f19caf738abbda0c16b3c",
+   "srcSha": "f0cf0d9d4ba771e99b02f942f9925f54b063d735473180bced4d85c200531aed"
+  },
+  {
+   "name": "check-storyboard.mjs",
+   "kit": "farm",
+   "from": "scripts/lib/check-storyboard.mjs",
+   "baseSha": "be61fa4af5044347e0ee9aff3621d6582598ef23ac6d8337721b305955800d82",
+   "srcSha": "d443d223f3c7d6899f2325bfff685a3d43d9b08a6ad526b5372a8c2dfc90bbeb"
+  },
+  {
+   "name": "generate-voiceover.mjs",
+   "kit": "farm",
+   "from": "scripts/generate-voiceover.mjs",
+   "baseSha": "282fe48980631d8268ae5d6311713e58d0f369146c34f249c3e380bd9b40b147",
+   "srcSha": "64a8251d8332688bd6e9af557a11d58cfba441ecf932818a5329268fbb2b37de"
+  },
+  {
+   "name": "inject-timing.mjs",
+   "kit": "farm",
+   "from": "scripts/lib/inject-timing.mjs",
+   "baseSha": "fc80c6f3129210c0ee34c9a40cf7b6fd88e0859dc30faeaa0e3271f27e6ce4f2",
+   "srcSha": "386ce6cd57687a874910d20f24ea3a62ba8759cf9ff0ce62c5fb664cbcad77eb"
+  },
+  {
+   "name": "match-script-words.mjs",
+   "kit": "farm",
+   "from": "scripts/lib/match-script-words.mjs",
+   "baseSha": "b27972b18e2f08af7727cc6d66e45197cfe472e293da1f9b2f5aaad1f338624b",
+   "srcSha": "186c28c7088a209f14074f36705adcb26b9cc3a1edd4a442e89abdd6dfe226c7"
+  },
+  {
+   "name": "project-io.mjs",
+   "kit": "farm",
+   "from": "scripts/lib/project-io.mjs",
+   "baseSha": "3fa7d87165a32b046d352dbc4aceb95bd1174b74e0fdf2bf0514d8fc15379c52",
+   "srcSha": "4dfc9d624b8d22bbe637dcd5d0e0e717898d9c52c80c0604bb2d0206fa013442"
+  },
+  {
+   "name": "resolve-sfx-cues.mjs",
+   "kit": "farm",
+   "from": "scripts/lib/resolve-sfx-cues.mjs",
+   "baseSha": "e24e2c160fcd66ee4e6976cb6003be32b24406983de3667a24743e99609b6cd3",
+   "srcSha": "571d2fc4d0bd2f1a7eb7b1bd2d2e54285950c39bd264230b9b454da21e02acb7"
+  },
+  {
+   "name": "schedule-voice-lines.mjs",
+   "kit": "kinetic-type",
+   "from": "scripts/lib/schedule-voice-lines.mjs",
+   "baseSha": "deb03a0d4c67c953a7b250930ee7229110a372c1ffaccd6d121bb518274e013f",
+   "srcSha": "deb03a0d4c67c953a7b250930ee7229110a372c1ffaccd6d121bb518274e013f"
+  },
+  {
+   "name": "tts-engines.mjs",
+   "kit": "farm",
+   "from": "scripts/lib/tts-engines.mjs",
+   "baseSha": "4b8e86b21669b4b05f39bc3a5bbea687c27691a3da2203eb0e05065f726b88f0",
+   "srcSha": "4b8e86b21669b4b05f39bc3a5bbea687c27691a3da2203eb0e05065f726b88f0"
+  },
+  {
+   "name": "vieneu-env.mjs",
+   "kit": "farm",
+   "from": "scripts/lib/vieneu-env.mjs",
+   "baseSha": "32b38edd37d800418d9cf00e4cc979a42667355aaafa2bbe8bfa793e18085dc2",
+   "srcSha": "32b38edd37d800418d9cf00e4cc979a42667355aaafa2bbe8bfa793e18085dc2"
+  },
+  {
+   "name": "align-voiceover.mjs",
+   "kit": "farm",
+   "from": "scripts/align-voiceover.mjs",
+   "baseSha": "e6559bf83cf9a4145caaae2e76a57f75d2e833f9690eeaf0b043de0e95b0464c",
+   "srcSha": "c0d368a03481b5e27dbb94d79767eee4c4a55fafc3edbe6eaeb8a25315473014"
+  }
+ ],
+ "deps": [
+  {
+   "file": "lib/load-api-keys.mjs",
+   "kit": "farm",
+   "from": "scripts/lib/load-api-keys.mjs",
+   "sha": "31cff638ce408f739fce7a287963c036019bdbc15ea65c3c859c33615394b614"
+  },
+  {
+   "file": "lib/cli-validation.mjs",
+   "kit": "farm",
+   "from": "scripts/lib/cli-validation.mjs",
+   "sha": "0f9de9be28a36e20244a0088df09e296a3b9493759eaa993cf897bdc6114a955"
+  },
+  {
+   "file": "lib/build-captions.mjs",
+   "kit": "travel-spot",
+   "from": "scripts/lib/build-captions.mjs",
+   "sha": "444d97495329f77ed37800fbc22bb4fe3863328215653f5d2fce49751a551898"
+  },
+  {
+   "file": "lib/check-style-mix.mjs",
+   "kit": "travel-spot",
+   "from": "scripts/lib/check-style-mix.mjs",
+   "sha": "fb26653b203408f84a6e99ab62d7f3ae4a04c80b5d4d8e2978eb3321e55954ae"
+  },
+  {
+   "file": "lib/render-audio-mix.mjs",
+   "kit": "travel-spot",
+   "from": "scripts/lib/render-audio-mix.mjs",
+   "sha": "fa6af19bc5627abba42e279cf97c3e1aab3dc284f16c8cfcc8557c31ae6f93af"
+  },
+  {
+   "file": "lib/audio-probe.mjs",
+   "kit": "farm",
+   "from": "scripts/lib/audio-probe.mjs",
+   "sha": "fd3109381a1953b690c6754ad99daf7bedf1f3eb1e605dfa457f43d352789453"
+  },
+  {
+   "file": "lib/recognise-words.mjs",
+   "kit": "farm",
+   "from": "scripts/lib/recognise-words.mjs",
+   "sha": "c6d2fa8b91a3e23641c33c2ee44806f3378a7ad398bf87452011cb593745eb08"
+  },
+  {
+   "file": "lib/estimate-word-times.mjs",
+   "kit": "farm",
+   "from": "scripts/lib/estimate-word-times.mjs",
+   "sha": "8efba0f1293cd43965f92f390349c8b7bb6ac0288f7a90b00bd9dbd3b7fbc137"
+  },
+  {
+   "file": "lib/split-voice-take.mjs",
+   "kit": "farm",
+   "from": "scripts/lib/split-voice-take.mjs",
+   "sha": "f85b0cf382014d74a04e0009402fa03cae1c72b076e5162a1b40c4fe2fe6d462"
+  },
+  {
+   "file": "lib/voice-take-cache.mjs",
+   "kit": "farm",
+   "from": "scripts/lib/voice-take-cache.mjs",
+   "sha": "2597961dabe267e4ef0a86fae50d52fb3d80bbd0e9c951622d7b514efcbede07"
+  },
+  {
+   "file": "run-multix.mjs",
+   "kit": "farm",
+   "from": "scripts/lib/run-multix.mjs",
+   "sha": "dd6812e4d510d35a472823b75d6253eb37935775d6ace132c6c2fd570ae43021"
+  },
+  {
+   "file": "soniox-client.mjs",
+   "kit": "farm",
+   "from": "scripts/lib/soniox-client.mjs",
+   "sha": "1915a923f0de7b5172fa663681ba16f4980c8d2b6085d1051d09768705051e3f"
+  },
+  {
+   "file": "lib/run-multix.mjs",
+   "kit": "farm",
+   "from": "scripts/lib/run-multix.mjs",
+   "sha": "dd6812e4d510d35a472823b75d6253eb37935775d6ace132c6c2fd570ae43021"
+  },
+  {
+   "file": "lib/soniox-client.mjs",
+   "kit": "farm",
+   "from": "scripts/lib/soniox-client.mjs",
+   "sha": "1915a923f0de7b5172fa663681ba16f4980c8d2b6085d1051d09768705051e3f"
+  },
+  {
+   "file": "load-api-keys.mjs",
+   "kit": "farm",
+   "from": "scripts/lib/load-api-keys.mjs",
+   "sha": "31cff638ce408f739fce7a287963c036019bdbc15ea65c3c859c33615394b614"
+  }
+ ],
+ "shims": [
+  "lib/timeline-config.mjs",
+  "lib/check-storyboard.mjs",
+  "lib/inject-timing.mjs",
+  "lib/match-script-words.mjs",
+  "lib/project-io.mjs",
+  "lib/resolve-sfx-cues.mjs",
+  "lib/schedule-voice-lines.mjs",
+  "lib/tts-engines.mjs",
+  "lib/vieneu-env.mjs"
+ ]
+}

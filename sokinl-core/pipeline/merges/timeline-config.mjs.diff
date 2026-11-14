@@ -1,0 +1,29 @@
+--- a/timeline-config.mjs (bản chuẩn f0cf0d9d)
++++ b/timeline-config.mjs (lõi đã gộp)
+@@ -17,8 +17,11 @@
+   fadeOut: 3.5, // final fade of the whole mix, seconds
+ };
+ 
+-export function loadTimeline(root) {
+-  const cfg = { ...DEFAULTS, ...readJson(root, "data/timeline-config.json") };
++/** `override` ({ bpm, beat0, arrangement, anchors }) — gộp từ a515b08a (tech): compose-synth-music thử một tempo
++ *  ứng viên mà không ghi gì xuống đĩa (`arrangement: null` = bỏ qua data/music-arrangement.json). Mặc định {} nên
++ *  mọi lời gọi cũ giữ nguyên hành vi. */
++export function loadTimeline(root, override = {}) {
++  const cfg = { ...DEFAULTS, ...readJson(root, "data/timeline-config.json"), ...("anchors" in override ? { anchors: override.anchors } : {}) };
+   const finite = (name, value, min = 0, strict = false) => {
+     if (!Number.isFinite(value) || (strict ? value <= min : value < min))
+       throw new Error(`${name} must be a finite ${strict ? "positive" : "nonnegative"} number`);
+@@ -33,9 +36,9 @@
+     finite("outroBed", cfg.outroBed);
+     if (cfg.outroBed > cfg.duration) throw new Error("outroBed exceeds duration");
+   }
+-  const arrangement = readJsonIf(root, "data/music-arrangement.json");
+-  const bpm = arrangement?.bpm ?? cfg.bpm ?? 120;
+-  const beat0 = arrangement?.beat0 ?? cfg.beat0 ?? 0;
++  const arrangement = "arrangement" in override ? override.arrangement : readJsonIf(root, "data/music-arrangement.json");
++  const bpm = override.bpm ?? arrangement?.bpm ?? cfg.bpm ?? 120;
++  const beat0 = override.beat0 ?? arrangement?.beat0 ?? cfg.beat0 ?? 0;
+   finite("bpm", bpm, 0, true);
+   finite("beat0", beat0);
+   const beatLen = 60 / bpm;

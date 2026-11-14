@@ -75,7 +75,9 @@ for (const f of FAMS) {
   const coreLf = lf(readFileSync(path.join(SCR, f), "utf8"));
   const variant = fam.variants.find((v) => String(v.sha256).startsWith(base8));
   const kit = variant?.kits?.[0];
-  const src = kit && kitDir[kit] ? path.join(kitDir[kit], "scripts", f) : null;
+  // Đường dẫn thật của file trong kit lấy từ ma trận (nhiều họ nằm ở scripts/lib/, không phải scripts/).
+  const kitScript = kit ? (matrix.kits.find((k) => k.id === kit)?.scripts || []).find((s) => s.name === f) : null;
+  const src = kit && kitDir[kit] ? path.join(kitDir[kit], kitScript?.path || path.join("scripts", f)) : null;
   const baseLf = src && existsSync(src) ? lf(readFileSync(src, "utf8")) : null;
   const merged = Array.isArray(m.merged) ? m.merged : [];
   if (!baseLf) probs.push(`${f}: khong tim duoc ban chuan de doi chieu`);

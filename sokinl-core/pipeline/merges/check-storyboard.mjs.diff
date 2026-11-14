@@ -1,0 +1,20 @@
+--- a/check-storyboard.mjs (bản chuẩn d443d223)
++++ b/check-storyboard.mjs (lõi đã gộp)
+@@ -73,6 +73,7 @@
+   const transitions = transitionTypesForTheme(knownTypes === SCENE_TYPES ? theme : { ...theme, sceneTypes: knownTypes });
+   const farm = theme.skill_name?.includes("farm-market") || (knownTypes.includes("photo") && knownTypes.includes("illus") && knownTypes !== SCENE_TYPES);
+   const byId = new Map(scenes.map((s) => [s.id, s]));
++  let prevTransition = null; // Gộp 8fad9071 (tech): cảnh trước dùng transition gì, để bắt 2 cảnh liền nhau lặp kiểu chuyển
+   for (const spec of board.scenes || []) {
+     if (!spec || typeof spec !== "object" || typeof spec.id !== "string" || !spec.id.trim() || ["__proto__", "constructor", "prototype"].includes(spec.id)) {
+       errors.push("every storyboard scene needs a nonempty safe id");
+@@ -83,6 +84,9 @@
+     if (typeof spec.type !== "string" || !spec.type || (knownTypes.length && !knownTypes.includes(spec.type)))
+       errors.push(`${spec.id}: unknown scene type "${spec.type}"`);
+     if (spec.transition != null && !transitions.includes(spec.transition)) errors.push(`${spec.id}: unknown transition "${spec.transition}"`);
++    if (spec.transition && spec.transition !== "none" && spec.transition === prevTransition)
++      warn.push(`${spec.id}: same transition "${spec.transition}" as the scene before; vary the kind`);
++    prevTransition = spec.transition ?? null;
+     if (farm || ["photo", "illus", "howto"].includes(spec.type)) {
+       if (spec.type === "photo" && (!Array.isArray(spec.photos) || spec.photos.length < 1 || spec.photos.length > 2 || spec.photos.some((p) => !p || typeof p.src !== "string" || !p.src.trim())))
+         errors.push(`${spec.id}: photo needs 1–2 photos with src paths`);

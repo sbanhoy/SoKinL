@@ -1,0 +1,52 @@
+--- a/generate-voiceover.mjs (bản chuẩn 64a8251d)
++++ b/generate-voiceover.mjs (lõi đã gộp)
+@@ -8,8 +8,9 @@
+ //   --per-scene         old mode: one call per scene (only to patch a single scene; the patched scene may sound different)
+ //   --allow-multi-take  a script over the engine's one-call limit is read in several takes (voice may shift between
+ //                       them); without it such a script stops here so it gets shortened instead
++import { existsSync } from "node:fs";
+ import { dirname, join } from "node:path";
+-import { fileURLToPath } from "node:url";
++import { fileURLToPath, pathToFileURL } from "node:url";
+ import { cutClip, mediaSeconds, silences } from "./lib/audio-probe.mjs";
+ import { parseArgs, projectRoot, readCacheJson, readJson, spokenText, writeJson, applyPronounce } from "./lib/project-io.mjs";
+ import { recogniseWords, resolveAlignEngine } from "./lib/recognise-words.mjs";
+@@ -23,6 +24,9 @@
+ 
+ const root = projectRoot(import.meta.url);
+ const args = parseArgs();
++// Gộp a9b0aee8 (kids-story) thành HOOK CẤU HÌNH thay vì import cứng: project nào có data/intake.json (prompt
++// FrameJam) thì soạn nháp kit trước khi đọc script. Bridge nằm ngoài lõi nên chỉ nạp khi tìm thấy; thiếu thì bỏ qua.
++await applyIntakeDraft(root);
+ const script = applyPronounce(readJson(root, "data/script.json"));
+ const voice = { language: script.language, ...script.voice };
+ const ctx = { scriptsDir: dirname(fileURLToPath(import.meta.url)) };
+@@ -42,6 +46,28 @@
+   releaseLock();
+ }
+ 
++async function applyIntakeDraft(projectDir) {
++  const intake = readCacheJson(projectDir, "data/intake.json");
++  if (!intake?.prompt) return;
++  const here = dirname(fileURLToPath(import.meta.url));
++  const candidates = [
++    process.env.FRAMEJAM_BRIDGE,
++    join(here, "../../../sokinl-ai/app/tools/framejam-bridge.mjs"),
++  ].filter(Boolean);
++  const bridge = candidates.find((f) => existsSync(f));
++  if (!bridge) {
++    console.warn("intake: có data/intake.json nhưng không thấy framejam-bridge — đọc script.json hiện có");
++    return;
++  }
++  try {
++    const { adaptKitTemplateDraft } = await import(pathToFileURL(bridge).href);
++    adaptKitTemplateDraft(projectDir, intake.kit || "kids-story", intake.prompt, intake.product || null);
++    console.log("intake: đã soạn nháp kit từ data/intake.json");
++  } catch (e) {
++    console.warn(`intake: bỏ qua soạn nháp (${e.message})`);
++  }
++}
++
+ async function generateVoiceover() {
+ console.log(`voice: ${voice.engine} / ${voice.voice || "default"} (${voice.language})`);
+ 

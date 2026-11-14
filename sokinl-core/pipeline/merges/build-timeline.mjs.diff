@@ -1,0 +1,123 @@
+--- a/build-timeline.mjs (bản chuẩn 7cb0d1db)
++++ b/build-timeline.mjs (lõi đã gộp)
+@@ -2,10 +2,16 @@
+ // renders the audio mix + voice envelope, then injects TIMING and BRAND into index.html.
+ // Inputs: data/script.json, data/vo-lines.json, data/timeline-config.json, data/music-arrangement.json,
+ //         data/cues.json, data/aspect.json, brand.json, data/storyboard.json (+ data/theme.json scene types)
+-// Usage: node scripts/build-timeline.mjs [--dry] [--no-audio] [--stems]
+-//   --dry       print the schedule only (scene cuts with beat numbers, line spans)
+-//   --no-audio  keep the existing mix and envelope (captions / timing / visuals-only changes)
+-//   --stems     also write music and voice stems for scripts/measure-mix-balance.py
++// Usage: node scripts/build-timeline.mjs [--dry] [--no-audio] [--stems] [--music-only] [--lenient]
++//   --dry         print the schedule only (scene cuts with beat numbers, line spans)
++//   --no-audio    keep the existing mix and envelope (captions / timing / visuals-only changes)
++//   --stems       also write music and voice stems for scripts/measure-mix-balance.py
++//   --music-only  kit không có giọng đọc: trộn nhạc một mình tới -14 LUFS, dựng TIMING theo storyboard.at (gộp 231d/33fc)
++//   --lenient     cue SFX trỏ vào cảnh/từ đã mất thì fallback thay vì dừng build (gộp fc204fed)
++import { execFileSync, spawnSync } from "node:child_process";
++import { existsSync } from "node:fs";
++import { dirname, join } from "node:path";
++import { fileURLToPath, pathToFileURL } from "node:url";
+ import { buildCaptions } from "./lib/build-captions.mjs";
+ import { checkStyleMix } from "./lib/check-style-mix.mjs";
+ import { checkStoryboard } from "./lib/check-storyboard.mjs";
+@@ -18,7 +24,9 @@
+ 
+ const root = projectRoot(import.meta.url);
+ const args = parseArgs();
++await validateRecipeIfPresent(root);
+ const grid = loadTimeline(root);
++if (args.has("--music-only")) process.exit(musicOnlyTimeline(root, args, grid));
+ const script = readJson(root, "data/script.json");
+ const scenes = scheduleVoiceLines(script, readJson(root, "data/vo-lines.json"), grid);
+ // Scheduler có thể NỚI duration khi giọng đọc dài hơn template; phải ghi lại vào timeline-config.json,
+@@ -63,7 +71,7 @@
+ 
+ const aspect = readJsonIf(root, "data/aspect.json", {});
+ const captions = buildCaptions(scenes, aspect.captions);
+-const sfxEvents = resolveSfxCues(readJsonIf(root, "data/cues.json", []), scenes, grid);
++const sfxEvents = resolveSfxCues(readJsonIf(root, "data/cues.json", []), scenes, grid, { lenient: args.has("--lenient") });
+ const env = args.has("--no-audio")
+   ? readJson(root, "data/vo-envelope.json")
+   : renderAudioMix(root, { scenes, sfxEvents, grid, stems: args.has("--stems") });
+@@ -89,5 +97,79 @@
+   env,
+ };
+ writeJson(root, "data/timeline.json", { ...timing, env: undefined });
+-injectIntoComposition(root, { timing, brand: readJson(root, "brand.json"), storyboard, style });
++// Gộp e349085f (kids-story): 2 template page-turn/cinematic đọc art/flow-plan/template đã inject thay vì fetch lúc
++// render. Chỉ bật khi project thật sự có file flow, nên project thường giữ index.html y như trước.
++const flowFiles = { art: "data/art.json", plan: "data/flow-plan.json", template: "data/template.json" };
++const hasFlow = Object.values(flowFiles).some((f) => existsSync(join(root, f)));
++const flow = hasFlow ? { art: readJsonIf(root, flowFiles.art), plan: readJsonIf(root, flowFiles.plan), template: readJsonIf(root, flowFiles.template) } : undefined;
++injectIntoComposition(root, { timing, brand: readJson(root, "brand.json"), storyboard, style, flow });
+ console.log(`captions ${captions.length}, sfx ${sfxEvents.length}, env frames ${env.length} -> index.html`);
++
++// Gộp a98bb75f (food-recipe) thành HOOK CẤU HÌNH: chỉ kiểm công thức khi project có data/recipe.json VÀ bản
++// validate-recipe.mjs đi kèm kit; lõi không phụ thuộc file của riêng kit nào.
++async function validateRecipeIfPresent(projectDir) {
++  if (!existsSync(join(projectDir, "data/recipe.json"))) return;
++  const validator = join(dirname(fileURLToPath(import.meta.url)), "lib/validate-recipe.mjs");
++  if (!existsSync(validator)) {
++    console.warn("recipe: có data/recipe.json nhưng thiếu lib/validate-recipe.mjs — bỏ qua kiểm công thức");
++    return;
++  }
++  const { validateRecipe } = await import(pathToFileURL(validator).href);
++  validateRecipe(readJson(projectDir, "data/recipe.json"));
++}
++
++// Gộp 231d87b7 (kinetic-type) + 33fcdbcc (website-build-reel): kit không có giọng đọc dựng TIMING từ
++// storyboard.at, trộn nhạc 2 pass loudnorm tới -14 LUFS, không voice/caption/SFX.
++function musicOnlyTimeline(projectDir, cliArgs, grid) {
++  const { cfg, arrangement, beat0, beatLen, outroBeat } = grid;
++  const D = cfg.duration;
++  if (!cliArgs.has("--no-audio")) {
++    const src = join(projectDir, arrangement?.output || "assets/audio/music/bgm.flac");
++    const out = join(projectDir, "assets/audio/mix.m4a");
++    const fade = `afade=t=out:st=${(D - cfg.fadeOut).toFixed(3)}:d=${cfg.fadeOut},`;
++    const LN = "loudnorm=I=-14:TP=-1.5:LRA=11";
++    const err = spawnSync("ffmpeg", ["-hide_banner", "-nostats", "-i", src, "-af", `${fade}${LN}:print_format=json`, "-f", "null", "-"], { encoding: "utf8" }).stderr;
++    const json = /\{[\s\S]*?\}/.exec(String(err).split("[Parsed_loudnorm")[1] || "")?.[0];
++    if (!json) throw new Error("could not measure loudness of the music bed");
++    const m = JSON.parse(json);
++    const pass2 = `${fade}${LN}:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true,alimiter=limit=0.75:attack=1:release=60:level=false`;
++    execFileSync("ffmpeg", ["-hide_banner", "-nostats", "-y", "-i", src, "-af", pass2, "-t", D.toFixed(3), "-ar", "48000", "-c:a", "aac", "-b:a", "256k", out], { stdio: "inherit" });
++    console.log(`mix -> assets/audio/mix.m4a (premix ${m.input_i} LUFS -> -14), no voice`);
++  }
++  const storyboard = readJson(projectDir, "data/storyboard.json");
++  const scenes = storyboard.scenes || [];
++  let prev = -1;
++  for (const s of scenes) {
++    if (!Number.isFinite(s.at) || s.at < 0 || s.at >= D) throw new Error(`${s.id}: at=${s.at} nằm ngoài ${D}s`);
++    if (s.at <= prev) throw new Error(`${s.id}: at phải tăng dần`);
++    prev = s.at;
++  }
++  if (cliArgs.has("--dry")) {
++    for (const s of scenes) console.log(`${s.id.padEnd(12)} ${s.at.toFixed(2)}s → ${(s.at + (s.dur || 0)).toFixed(2)}s  ${s.type}`);
++    return 0;
++  }
++  const aspect = readJsonIf(projectDir, "data/aspect.json", {});
++  const timing = {
++    duration: D,
++    fps: cfg.fps,
++    language: "vi",
++    aspect: { width: aspect.width, height: aspect.height, safe: aspect.safe, captions: aspect.captions },
++    beat0: grid.beat0,
++    beatLen: round(beatLen, 6),
++    kick: cfg.kick,
++    drops: cfg.drops,
++    outroBeat,
++    scenes: Object.fromEntries(scenes.map((s, i) => [s.id, {
++      start: round(s.at),
++      end: round(scenes[i + 1] ? scenes[i + 1].at : D),
++      lines: [],
++    }])),
++    captions: [],
++    sfx: [],
++    env: [],
++  };
++  writeJson(projectDir, "data/timeline.json", timing);
++  injectIntoComposition(projectDir, { timing, brand: readJson(projectDir, "brand.json"), storyboard, style: null });
++  console.log(`beats ${Math.round((D - beat0) / beatLen)} @ ${round(60 / beatLen, 2)} bpm, scenes ${scenes.length} -> index.html (music-only)`);
++  return 0;
++}

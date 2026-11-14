@@ -1,0 +1,26 @@
+--- a/inject-timing.mjs (bản chuẩn 386ce6cd)
++++ b/inject-timing.mjs (lõi đã gộp)
+@@ -37,7 +37,7 @@
+   return html.replace(markerRe, () => `/*${name}:BEGIN*/window.${name}=null;/*${name}:END*/`);
+ }
+ 
+-export function injectIntoComposition(root, { timing, brand, storyboard, style }) {
++export function injectIntoComposition(root, { timing, brand, storyboard, style, flow }) {
+   const file = join(root, "index.html");
+   let html = readFileSync(file, "utf8");
+   html = replaceBlock(html, "TIMING", timing);
+@@ -47,6 +47,14 @@
+   // style mixer: inserted (or updated) right after BRAND when data/style.json resolved, and actively cleared
+   // when it did not (a rebuild after removing data/style.json must restore the unstyled default — see build-timeline.mjs)
+   html = style ? replaceOrInsertBlock(html, "STYLE", style) : clearBlock(html, "STYLE");
++  // Gộp ced0e855 (kids-story): 2 template page-turn/cinematic đọc thẳng art/flow-plan/template đã inject thay vì
++  // fetch lúc render. Chỉ chạy khi caller truyền `flow` (build-timeline bật khi project có các file data đó),
++  // nên project không dùng flow giữ index.html y như trước.
++  if (flow) {
++    html = flow.art ? replaceOrInsertBlock(html, "FLOW_ART", flow.art) : clearBlock(html, "FLOW_ART");
++    html = flow.plan ? replaceOrInsertBlock(html, "FLOW_PLAN", flow.plan) : clearBlock(html, "FLOW_PLAN");
++    html = flow.template ? replaceOrInsertBlock(html, "KIT_TEMPLATE_FILE", flow.template) : clearBlock(html, "KIT_TEMPLATE_FILE");
++  }
+   // HyperFrames Studio may add data-hf-id attributes, so match the id anywhere in the tag.
+   html = html.replace(/(<div\b[^>]*?\bid="root"[^>]*?data-duration=")[\d.]+"/, `$1${timing.duration}"`);
+   html = html.replace(/(<audio\b[^>]*?\bid="mix"[^>]*?data-duration=")[\d.]+"/, `$1${timing.duration}"`);

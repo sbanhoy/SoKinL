@@ -1,0 +1,12 @@
+--- a/project-io.mjs (bản chuẩn 4dfc9d62)
++++ b/project-io.mjs (lõi đã gộp)
+@@ -54,7 +54,8 @@
+ });
+ 
+ /** Spoken text of a script line: `say` (pronunciation hint) wins over the displayed `text`. */
+-export const spokenText = (line) => line.say || line.text;
++// Gộp bugfix bc4b85bf (food-recipe): line có thể là string (dữ liệu cũ/viết tay), không phải object.
++export const spokenText = (line) => (typeof line === "string" ? line : (line.say || line.text || ""));
+ 
+ const escapeRegExp = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+ 

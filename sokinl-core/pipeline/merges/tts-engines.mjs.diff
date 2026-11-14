@@ -1,0 +1,36 @@
+--- a/tts-engines.mjs (bản chuẩn 4b8e86b2)
++++ b/tts-engines.mjs (lõi đã gộp)
+@@ -4,10 +4,11 @@
+ //   elevenlabs  multix elevenlabs tts, mp3 converted to WAV                        key ELEVENLABS_API_KEY
+ //   soniox      Soniox REST tts-rt-v2, any voice speaks any language              key SONIOX_API_KEY
+ //   vieneu      local VieNeu-TTS (Vietnamese, free, CPU) via scripts/tts-vieneu-batch.py
++//   macsay      macOS `say`, offline, one English voice, rate in words/minute (gộp từ 0d5a171e — kit english-listening)
+ import { execFileSync, spawnSync } from "node:child_process";
+-import { unlinkSync, writeFileSync } from "node:fs";
++import { mkdirSync, unlinkSync, writeFileSync } from "node:fs";
+ import { tmpdir } from "node:os";
+-import { join } from "node:path";
++import { dirname, join } from "node:path";
+ import { multix, pool } from "./run-multix.mjs";
+ import { sonioxSpeak } from "./soniox-client.mjs";
+ import { vieneuPython } from "./vieneu-env.mjs";
+@@ -43,6 +44,19 @@
+     unlinkSync(list);
+     if (r.status !== 0) throw new Error("VieNeu synthesis failed (see output above)");
+   },
++  async macsay(jobs, v) {
++    // `say` ghi AIFF; toWav đổi sang WAV 48 kHz mono mà pipeline cần. Gộp 2 bugfix từ 0d5a171e:
++    // engine macsay cho kit english-listening, và mkdir vo/ trước khi ghi (kit copy bỏ vo/, say báo
++    // "Opening output file failed" — ca english-listening 05/11).
++    for (const j of jobs) {
++      const aiff = j.out.replace(/\.wav$/, ".aiff");
++      mkdirSync(dirname(aiff), { recursive: true });
++      const r = spawnSync("say", ["-v", v.voice || "Samantha", "-r", String(v.rate || 150), "-o", aiff, j.text],
++        { encoding: "utf8" });
++      if (r.status !== 0) throw new Error(`say failed for ${j.id}: ${r.stderr || r.error?.message || "unknown error"}`);
++      toWav(aiff, j.out);
++    }
++  },
+ };
+ 
+ export const ENGINE_NAMES = Object.keys(ENGINES);

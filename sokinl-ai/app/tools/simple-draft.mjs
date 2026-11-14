@@ -7,6 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chat } from "../../../tools/llm/gateway.mjs";
 import { normalizeSpokenNumbers, countWords, truncateWords } from "./spoken-vietnamese.mjs";
+import { clipWords } from "./text-clip.mjs";
 import {
   checkTextOverflow,
   validateEditorialSchema,
@@ -846,11 +847,8 @@ export function cleanOnScreenLine(text, fallback = "") {
     }
     s = words.slice(0, Math.max(1, cut)).join(" ");
   }
-  if (s.length > 38) {
-    s = s.slice(0, 37).trim();
-    const lastSpace = s.lastIndexOf(" ");
-    if (lastSpace > 12) s = s.slice(0, lastSpace).trim();
-  }
+  // Cắt cứng 37 ký tự cũ có thể rơi giữa từ ("…LÀM QUE"); clipWords bỏ nguyên từ cuối.
+  if (s.length > 38) s = clipWords(s, 38);
   return s.normalize("NFC");
 }
 
@@ -1097,7 +1095,7 @@ export function optionCompareStoryboard(ids, voiceoverLines = [], onScreenLines 
   // on-screen text của chính cảnh option, icon theo thứ tự palette opt-1..opt-4.
   const optionScenes = [];
   const options = ids.slice(1, -1).map((_, i) => ({
-    name: (ostAt(i + 1, `Cách ${i + 1}`) || "").toUpperCase().slice(0, 20).trim() || `CÁCH ${i + 1}`,
+    name: clipWords((ostAt(i + 1, `Cách ${i + 1}`) || "").toUpperCase(), 20) || `CÁCH ${i + 1}`,
     icon: ["globe", "layers", "smartphone", "search", "cpu", "shield", "clock", "zap"][i % 8],
   }));
 
@@ -1374,7 +1372,7 @@ export function extractClauses(prompt) {
 export function deterministicRegexDraft(prompt, kit, sceneCount, intent = "knowledge", plan = null) {
   const cleanPrompt = extractSubject(prompt);
   const sentences = extractClauses(prompt);
-  const fullTitle = (sentences[0] || cleanPrompt || "Video mới").slice(0, 50);
+  const fullTitle = clipWords(sentences[0] || cleanPrompt || "Video mới", 50);
   const shortTitle = (() => {
     const words = fullTitle.split(" ");
     let cut = Math.min(5, words.length);
@@ -1761,8 +1759,8 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
         if (best?.parsed && Array.isArray(best.parsed.scenes) && best.parsed.scenes.length >= 3) {
           const parsed = best.parsed;
           modelPronounce = parsed.pronounce && typeof parsed.pronounce === "object" && !Array.isArray(parsed.pronounce) ? parsed.pronounce : {};
-          title = (parsed.title || cleanText(prompt) || "Video mới").slice(0, 50);
-          shortTitle = title.slice(0, 24);
+          title = clipWords(parsed.title || cleanText(prompt) || "Video mới", 50);
+          shortTitle = clipWords(title, 24);
           editorialCore = parsed.editorial_core || null;
           hookSelection = parsed.hook_selection || null;
           if (hookSelection) {

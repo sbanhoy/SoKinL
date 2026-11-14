@@ -26,6 +26,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { explainError } from "./error-map.mjs";
+import { clipWords } from "./tools/text-clip.mjs";
 import { chat } from "../../tools/llm/gateway.mjs";
 
 const APP_DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -325,7 +326,7 @@ ${JSON.stringify(
       const fix = parsed.scenes.find((x) => x.id === s.id) || parsed.scenes[idx];
       if (!fix) return s;
       const nextVo = String(fix.voiceover || s.voiceover || "").trim();
-      const nextOst = String(fix.on_screen_text || s.on_screen_text || "").trim().slice(0, 36);
+      const nextOst = clipWords(String(fix.on_screen_text || s.on_screen_text || ""), 36);
       if (nextVo && nextVo !== s.voiceover) voiceChanged = true;
       return {
         ...s,
@@ -348,7 +349,7 @@ ${JSON.stringify(
           if (sc.type === "hook" && Array.isArray(sc.lines) && sc.lines[0]) {
             sc.lines[0].text = sMatch.on_screen_text;
           } else if (sc.type === "label" && sc.title) {
-            sc.title = sMatch.on_screen_text.slice(0, 26);
+            sc.title = clipWords(sMatch.on_screen_text, 26);
           }
         });
         writeJsonSafe(sbPath, sb);

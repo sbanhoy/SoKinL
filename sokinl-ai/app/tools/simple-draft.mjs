@@ -230,7 +230,7 @@ export function countSpokenWords(text) {
  * Cổng từ/cảnh theo ngân sách (thay checkWordRate của preflight cho đường draft hiện tại).
  * autoShorten chỉ cắt khi bản nhận cuối vẫn vượt: bỏ trọn câu phụ, không cắt nửa từ.
  */
-export function checkDraftSceneWords(scenes = [], limit = 15, { autoShorten = false } = {}) {
+export function checkDraftSceneWords(scenes = [], limit = 15, { autoShorten = false, display = false } = {}) {
   const cap = Math.max(6, Math.round(Number(limit) || 15));
   const violations = [];
   const adjustedScenes = [];
@@ -239,7 +239,7 @@ export function checkDraftSceneWords(scenes = [], limit = 15, { autoShorten = fa
     const text = sc?.voiceover || sc?.lines?.[0]?.text || sc?.text || "";
     const words = countSpokenWords(text);
     if (words > cap) violations.push({ index: i, id, words, limit: cap, text });
-    const voiceover = autoShorten && words > cap ? cleanSpokenLine(text, { maxWords: Math.max(6, cap - 2) }) : text;
+    const voiceover = autoShorten && words > cap ? cleanSpokenLine(text, { maxWords: Math.max(6, cap - 2), display }) : text;
     adjustedScenes.push({ ...sc, voiceover, wordCount: countWords(voiceover) });
   });
   return { ok: violations.length === 0, violations, adjustedScenes, limit: cap };
@@ -353,6 +353,84 @@ export function validateHookBait(text) {
 
 const readJson = (p, d = null) => { try { return JSON.parse(readFileSync(p, "utf8")); } catch { return d; } };
 
+// ── Bảng phát âm: chữ hiển thị giữ chính tả, phiên âm chỉ cho giọng đọc (14/11/2026) ──────────
+// Lỗi C (HANDOFF 14/11, ca tech "Giải thích Wi-Fi 7"): model phiên âm vào lời đọc nên phụ đề hiện
+// "oai phai 7", "chín phẩy sáu Gbps". Từ đây chữ hiển thị (voiceover / lines[].text /
+// on_screen_text) giữ ĐÚNG chính tả; cách đọc tiếng Việt chỉ nằm trong script.json "pronounce"
+// (lõi applyPronounce gắn line.say cho TTS) hoặc line.say do file này ghi khi cần đọc số.
+const PRONOUNCE_DEFAULTS_PATH = path.join(path.dirname(fileURLToPath(import.meta.url)), "pronounce-vi.json");
+let pronounceDefaultsCache = null;
+
+/** Bảng phát âm mặc định của máy (pronounce-vi.json). Đọc lười; lỗi thì coi như rỗng. */
+export function readDefaultPronounce() {
+  if (pronounceDefaultsCache) return pronounceDefaultsCache;
+  try {
+    const data = JSON.parse(readFileSync(PRONOUNCE_DEFAULTS_PATH, "utf8"));
+    pronounceDefaultsCache = data && typeof data === "object" && !Array.isArray(data)
+      ? Object.fromEntries(Object.entries(data).filter(([w, s]) => String(w).trim() && typeof s === "string" && s.trim()))
+      : {};
+  } catch {
+    pronounceDefaultsCache = {};
+  }
+  return pronounceDefaultsCache;
+}
+
+const escapeRegExp = (w) => String(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const WORD_CHAR = String.raw`\p{L}\p{N}\p{M}_`;
+const wholeWordRe = (word, flags = "giu") => new RegExp(`(?<![${WORD_CHAR}])${escapeRegExp(word)}(?![${WORD_CHAR}])`, flags);
+const countWholeWord = (word, text, flags) => (String(text || "").match(wholeWordRe(word, flags)) || []).length;
+
+/** Thuật ngữ có xuất hiện NGUYÊN TỪ trong text không (cùng luật biên với respell của lõi). */
+export function pronounceTermInText(word, text) {
+  const w = String(word || "").trim();
+  if (!w) return false;
+  // Viết tắt ngắn toàn chữ hoa (AI, CPU…) khớp đúng chữ hoa, để "ai" trong câu tiếng Việt
+  // ("ai cũng biết") không bị coi là thuật ngữ.
+  return wholeWordRe(w, /^[A-Z]{2,3}$/.test(w) ? "gu" : "giu").test(String(text || ""));
+}
+
+/**
+ * Gộp bảng phát âm: bảng mặc định (CHỈ từ có xuất hiện trong lời đọc) < `pronounce` model trả.
+ * Trả { "<từ y như trong lời đọc>": "<cách đọc tiếng Việt>" }.
+ */
+export function mergePronounce({ text = "", model = {}, defaults = readDefaultPronounce() } = {}) {
+  const out = {};
+  for (const [word, said] of Object.entries(defaults || {})) {
+    const w = String(word || "").trim();
+    const s = String(said || "").trim();
+    if (!w || !s || !pronounceTermInText(w, text)) continue;
+    // Lõi respell không phân biệt hoa/thường: nếu cùng chữ đó còn xuất hiện viết thường (từ
+    // tiếng Việt "ai", "ram"…) thì bỏ khỏi bảng để giọng đọc không đọc sai cả câu.
+    if (/^[A-Z]{2,3}$/.test(w) && countWholeWord(w, text, "giu") !== countWholeWord(w, text, "gu")) continue;
+    out[w] = s;
+  }
+  for (const [word, said] of Object.entries(model && typeof model === "object" ? model : {})) {
+    const w = String(word || "").trim();
+    const s = typeof said === "string" ? said.trim() : "";
+    if (w && s) out[w] = s;
+  }
+  return out;
+}
+
+/**
+ * Hậu kiểm tất định: đổi ngược chữ phiên âm về chính tả chuẩn trước khi ghi ("oai phai" → "Wi-Fi").
+ * Chỉ đụng giá trị có trong bảng; chấp nhận biến thể gạch nối/khoảng trắng giữa các tiếng.
+ */
+export function revertPhoneticSpelling(text, table = {}) {
+  let out = String(text || "");
+  const pairs = Object.entries(table || {})
+    .map(([word, said]) => [String(word || "").trim(), String(said || "").trim()])
+    .filter(([word, said]) => word.length >= 2 && said.length >= 3)
+    .filter(([word, said]) => word.toLowerCase() !== said.toLowerCase())
+    // Cụm dài trước để "gi-ga-bít mỗi giây" không bị cụm ngắn ăn mất.
+    .sort((a, b) => b[1].length - a[1].length);
+  for (const [word, said] of pairs) {
+    const body = said.split(/[\s-]+/).filter(Boolean).map(escapeRegExp).join(String.raw`[\s-]+`);
+    out = out.replace(new RegExp(`(?<![${WORD_CHAR}])${body}(?![${WORD_CHAR}])`, "giu"), word);
+  }
+  return out;
+}
+
 // Cổng LLM duy nhất (luật anh Long 13/11/2026): deepseek/deepseek-v4.1-flash qua
 // tools/llm/gateway.mjs. Không còn proxy 9788, agy CLI, Cloud LLM hay command-code trực tiếp.
 
@@ -428,6 +506,7 @@ Xuất DUY NHẤT một JSON hợp lệ, KHÔNG suy nghĩ, KHÔNG giải thích,
     "selection_reason": "Lý do chọn ngắn gọn"
   },
   "title": "Tiêu đề video dưới 30 ký tự",
+  "pronounce": { "Wi-Fi": "oai phai", "CapCut": "cáp cắt" },
   "scenes": [
     {
       "id": "s01",
@@ -458,7 +537,8 @@ QUY TẮC BIÊN TẬP BẮT BUỘC:
 4. TÁCH voiceover (lời đọc, 8–11 từ, văn nói) và on_screen_text (3–6 từ khoá đắt, < 40 ký tự, KHÔNG chép nguyên voiceover). ĐỘ DÀI TÍNH THEO SỐ TỪ SAU KHI ĐỌC: "65W" = 4 từ ("sáu mươi lăm oát"), "350k" = 6 từ ("ba trăm năm mươi nghìn đồng"), "0.02mm" = 6 từ. Trần cứng là 15 từ sau khi đọc, nên câu chứa 1 giá + 1 thông số chỉ được thêm 4–5 từ khác. Ví dụ ĐÚNG: "GaN 65W giá 350k, sạc gọn." (14 từ).
    Mỗi cảnh phải có on_screen_text RIÊNG, cụ thể theo đúng nội dung cảnh đó (tên nhân vật/sự kiện/con số/đối tượng). CẤM chữ chung chung: "Chi tiết", "Tổng quan", "Nội dung", "Phần N", "Giới thiệu".
 5. SỐ ĐỌC: cứ viết ĐÚNG con số gốc như đề (350k, 65W, 0.02mm, 300mm/s, 16GB); hệ thống tự đọc số hộ bạn. KHÔNG tự đổi số sang chữ (đừng viết "ba trăm năm mươi nghìn đồng", đừng viết "mười hai oát"), KHÔNG đổi đơn vị (đừng viết "oát" thay "W"), KHÔNG bịa thông số không có trong đề.
-6. CTA: ${ctaGuidance}
+6. CHỮ HIỂN THỊ GIỮ CHÍNH TẢ CHUẨN (bắt buộc): "voiceover" và "on_screen_text" viết ĐÚNG tên riêng/thuật ngữ/số y như đề — "Wi-Fi 7", "Wi-Fi 6", "AI", "CapCut", "9,6 Gbps", "320 MHz". TUYỆT ĐỐI KHÔNG phiên âm vào hai trường đó (cấm "oai phai", "ây ai", "cáp cắt", "chín phẩy sáu"). Cách đọc tiếng Việt chỉ đặt ở trường "pronounce" cấp gốc JSON: { "<thuật ngữ y như trong lời đọc>": "<cách đọc tiếng Việt>" } — chỉ cho tên riêng/viết tắt/ký hiệu dễ đọc sai; không có thì để {}.
+7. CTA: ${ctaGuidance}
 ${getKitViralPromptBlock(kit)}
 
 VÍ DỤ MẪU 1 — QUẢNG CÁO SO SÁNH (điểm 10/10, mỗi cảnh đọc dưới 15 từ):
@@ -620,6 +700,7 @@ ${budget
 - Câu ngắn, nhiều câu — không kéo dài một câu cho đủ chữ; không thêm câu đệm vô nghĩa.`
     : `- Mỗi "voiceover": 8–11 từ (TUYỆT ĐỐI không quá 11 từ; đếm trên câu viết gốc, trước khi số được đọc thành chữ).`}
 - Mỗi "on_screen_text": 3–6 từ, dưới 40 ký tự, KHÔNG trùng nguyên văn voiceover.
+- "voiceover"/"on_screen_text" giữ ĐÚNG chính tả thương hiệu, thuật ngữ, số (Wi-Fi 7, AI, CapCut, 9,6 Gbps); KHÔNG phiên âm vào đó. Cách đọc tiếng Việt để ở trường gốc "pronounce": { "<thuật ngữ y như trong lời đọc>": "<cách đọc>" }; không có thuật ngữ khó đọc thì "pronounce": {}.
 - Trả về đúng ${sceneCount} phần tử trong "scenes".`;
 }
 
@@ -657,7 +738,7 @@ const CUT_DANGLING = new Set([
 // Adverbs that add no information and can be dropped before cutting real content.
 const INTENSIFIER_WORDS = new Set(["cực", "rất", "quá", "khá", "hơi", "thực", "sự", "vô", "cùng", "lắm", "thật"]);
 
-export function cleanSpokenLine(text, { maxWords = 0 } = {}) {
+export function cleanSpokenLine(text, { maxWords = 0, display = false } = {}) {
   let s = cleanText(text);
   // Remove parenthesized or bracketed stage directions e.g. (Hình ảnh cận cảnh...)
   s = s.replace(/\([^)]*\)/g, "").replace(/\[[^\]]*\]/g, "");
@@ -728,6 +809,14 @@ export function cleanSpokenLine(text, { maxWords = 0 } = {}) {
       cut--;
     }
     s = words.slice(0, Math.max(5, cut)).join(" ");
+  }
+
+  // Chữ hiển thị: KHÔNG phiên âm số/thuật ngữ vào câu (phụ đề phải giữ "Wi-Fi 7", "9,6 Gbps").
+  // Bản đọc cho TTS nằm ở line.say (normalizeSpokenNumbers) + script.json "pronounce".
+  if (display) {
+    let shown = s.trim().replace(/[,;:]+$/, "").trim();
+    if (shown) shown = shown.charAt(0).toUpperCase() + shown.slice(1);
+    return shown;
   }
 
   // Convert numbers, currency, units, phone numbers last so the spoken form is never chopped.
@@ -1316,20 +1405,20 @@ export function deterministicRegexDraft(prompt, kit, sceneCount, intent = "knowl
   const hookSubject = shortTitle.split(" ").slice(0, 3).join(" ");
   const hook_candidates = intent === "sales"
     ? [
-        { angle: "pain_or_mistake", text: cleanSpokenLine(`Đừng mua ${hookSubject} khi chưa rõ giá.`) },
-        { angle: "result_or_stat", text: cleanSpokenLine(`Mua ${hookSubject} sai chỗ, tốn tiền.`) },
-        { angle: "curiosity_question", text: cleanSpokenLine(`${hookSubject} bán chạy hơn nhờ đâu?`) },
+        { angle: "pain_or_mistake", text: cleanSpokenLine(`Đừng mua ${hookSubject} khi chưa rõ giá.`, { display: true }) },
+        { angle: "result_or_stat", text: cleanSpokenLine(`Mua ${hookSubject} sai chỗ, tốn tiền.`, { display: true }) },
+        { angle: "curiosity_question", text: cleanSpokenLine(`${hookSubject} bán chạy hơn nhờ đâu?`, { display: true }) },
       ]
     : intent === "comparison"
       ? [
-          { angle: "pain_or_mistake", text: cleanSpokenLine(`Đừng chọn nhầm ${hookSubject}.`) },
-          { angle: "result_or_stat", text: cleanSpokenLine(`Chọn nhầm ${hookSubject} là mất tiền.`) },
-          { angle: "curiosity_question", text: cleanSpokenLine(`Loại ${hookSubject} nào đáng tiền hơn?`) },
+          { angle: "pain_or_mistake", text: cleanSpokenLine(`Đừng chọn nhầm ${hookSubject}.`, { display: true }) },
+          { angle: "result_or_stat", text: cleanSpokenLine(`Chọn nhầm ${hookSubject} là mất tiền.`, { display: true }) },
+          { angle: "curiosity_question", text: cleanSpokenLine(`Loại ${hookSubject} nào đáng tiền hơn?`, { display: true }) },
         ]
       : [
-          { angle: "pain_or_mistake", text: cleanSpokenLine(`Sai lầm phổ biến khi tìm hiểu ${hookSubject}.`) },
-          { angle: "result_or_stat", text: cleanSpokenLine(`Bản chất ${hookSubject} trong 30 giây.`) },
-          { angle: "curiosity_question", text: cleanSpokenLine(`${hookSubject} nhanh hơn nhờ đâu?`) },
+          { angle: "pain_or_mistake", text: cleanSpokenLine(`Sai lầm phổ biến khi tìm hiểu ${hookSubject}.`, { display: true }) },
+          { angle: "result_or_stat", text: cleanSpokenLine(`Bản chất ${hookSubject} trong 30 giây.`, { display: true }) },
+          { angle: "curiosity_question", text: cleanSpokenLine(`${hookSubject} nhanh hơn nhờ đâu?`, { display: true }) },
         ];
 
   const selected_hook = hook_candidates[0].text;
@@ -1362,7 +1451,7 @@ export function deterministicRegexDraft(prompt, kit, sceneCount, intent = "knowl
       }
     } else {
       const rawClause = sentences.length ? sentences[(i - 1) % sentences.length] : "Nội dung đang cập nhật.";
-      vo = cleanSpokenLine(rawClause);
+      vo = cleanSpokenLine(rawClause, { display: true });
       let keyword = shortenOnScreenText(rawClause, "Điểm nổi bật");
       if (!keyword || keyword.toLowerCase() === vo.toLowerCase()) {
         const wordsArr = vo.split(" ").filter(Boolean);
@@ -1601,6 +1690,7 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
   let shortTitle = "";
   let editorialCore = null;
   let hookSelection = null;
+  let modelPronounce = {};
   let scenes = [];
   // Sổ ghi vòng viết: số lần gọi LLM, lỗi cứng/mềm của bản được nhận — đổ vào data/quality.json để
   // Claude nghiệm thu tốc độ mà không phải đọc log dài.
@@ -1670,6 +1760,7 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
 
         if (best?.parsed && Array.isArray(best.parsed.scenes) && best.parsed.scenes.length >= 3) {
           const parsed = best.parsed;
+          modelPronounce = parsed.pronounce && typeof parsed.pronounce === "object" && !Array.isArray(parsed.pronounce) ? parsed.pronounce : {};
           title = (parsed.title || cleanText(prompt) || "Video mới").slice(0, 50);
           shortTitle = title.slice(0, 24);
           editorialCore = parsed.editorial_core || null;
@@ -1690,7 +1781,8 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
           // Map and sanitize scenes using preflight gate
           scenes = parsed.scenes.slice(0, sceneCount).map((s, idx) => {
             const rawVo = s.voiceover || s.lines?.[0]?.text || s.text || "";
-            const vo = cleanSpokenLine(rawVo, { maxWords: sceneCap });
+            // Chữ hiển thị giữ chính tả chuẩn (Wi-Fi 7, 9,6 Gbps); bản đọc cho TTS ghi ở line.say.
+            const vo = cleanSpokenLine(rawVo, { maxWords: sceneCap, display: true });
             // A price sentence spoken in words ("bốn trăm năm mươi nghìn/lít") gets chopped by the
             // 38-char on-screen limit and can misread the amount. Keep the numeric form instead.
             const priceOst = priceOnScreenText(rawVo);
@@ -1710,7 +1802,7 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
             : ["Mỗi công đoạn đều làm kỹ.", "Nguyên liệu chọn mỗi ngày.", "Dùng được cho bữa nhỏ.", "Đóng gói gọn, dễ bảo quản.", "Cần thì nhắn người bán."];
           while (scenes.length < sceneCount) {
             const idx = scenes.length;
-            const vo = cleanSpokenLine(fillers[idx % fillers.length]);
+            const vo = cleanSpokenLine(fillers[idx % fillers.length], { display: true });
             const ost = cleanOnScreenLine(vo.split(" ").slice(0, 3).join(" "), "Chi tiết");
             scenes.push({
               id: `s${String(idx + 1).padStart(2, "0")}`,
@@ -1757,9 +1849,26 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
   // Preflight Gate pass: Enforce word-rate <= 12 words and text overflow <= 38 chars
   // Cổng cuối đọc CÙNG ngân sách (sceneMaxWords); chỉ cắt khi bản nhận vẫn vượt trần 1,2× để
   // không bao giờ đẩy tổng từ xuống dưới 0,8× ngân sách.
-  const wrPass = checkDraftSceneWords(scenes, sceneMaxWords, { autoShorten: true });
+  const wrPass = checkDraftSceneWords(scenes, sceneMaxWords, { autoShorten: true, display: true });
   const toPass = checkTextOverflow(wrPass.adjustedScenes);
   scenes = toPass.sanitizedScenes;
+
+  // ── Chữ hiển thị giữ chính tả chuẩn, phiên âm chỉ dành cho giọng đọc (14/11/2026) ──────────
+  // Hậu kiểm tất định, không gọi LLM thêm: model lỡ viết phiên âm vào lời đọc/chữ màn hình thì
+  // đổi ngược về chính tả chuẩn ("oai phai" → "Wi-Fi", "ây ai" → "AI") TRƯỚC khi ghi file.
+  const revertTable = { ...readDefaultPronounce(), ...modelPronounce };
+  scenes = scenes.map((s) => {
+    const revert = (t) => (typeof t === "string" ? revertPhoneticSpelling(t, revertTable) : t);
+    return {
+      ...s,
+      voiceover: revert(s.voiceover),
+      on_screen_text: revert(s.on_screen_text),
+      lines: Array.isArray(s.lines) ? s.lines.map((l) => (l && typeof l === "object" ? { ...l, text: revert(l.text) } : l)) : s.lines,
+    };
+  });
+  title = revertPhoneticSpelling(title, revertTable);
+  // Bảng phát âm ghi vào script.json: bảng mặc định (CHỈ từ có trong lời đọc) < model trả.
+  const pronounce = mergePronounce({ text: scenes.map((s) => s.voiceover || "").join(" \n "), model: modelPronounce });
 
   const sceneVoLines = scenes.map((s) => s.voiceover || s.lines?.[0]?.text || "");
   const sceneOstLines = scenes.map((s) => s.on_screen_text || "");
@@ -1770,21 +1879,28 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
     source: "data/facts.md",
     editorial_core: editorialCore,
     hook_selection: hookSelection,
+    pronounce,
     language,
     align: "auto",
     voice,
-    scenes: scenes.map((s, i) => ({
-      id: s.id,
-      voiceover: s.voiceover,
-      on_screen_text: s.on_screen_text,
-      // V5: mỗi cảnh mang đủ dữ kiện cho engine chuyển động + bộ sinh SFX.
-      highlight_word: s.highlight_word || pickHighlightWord(s.voiceover),
-      motion_preset: s.motion_preset || assignMotionPreset(i, scenes.length, s.type),
-      sfx_cue: s.sfx_cue || (["tips", "howto"].includes(s.type) ? "tick" : "impact"),
-      visual_prop: s.visual_prop || null,
-      lines: [{ text: s.voiceover }],
-      ...(s.outro ? { outro: true } : {}),
-    })),
+    scenes: scenes.map((s, i) => {
+      const display = s.voiceover;
+      // Bản đọc cho TTS: số/đơn vị đổi sang chữ ở `say`; lõi applyPronounce sẽ respell tiếp bằng
+      // bảng "pronounce" lúc đọc (generate-voiceover). `text` giữ chính tả chuẩn cho phụ đề.
+      const said = normalizeSpokenNumbers(display);
+      return {
+        id: s.id,
+        voiceover: display,
+        on_screen_text: s.on_screen_text,
+        // V5: mỗi cảnh mang đủ dữ kiện cho engine chuyển động + bộ sinh SFX.
+        highlight_word: s.highlight_word || pickHighlightWord(display),
+        motion_preset: s.motion_preset || assignMotionPreset(i, scenes.length, s.type),
+        sfx_cue: s.sfx_cue || (["tips", "howto"].includes(s.type) ? "tick" : "impact"),
+        visual_prop: s.visual_prop || null,
+        lines: [said !== display ? { text: display, say: said } : { text: display }],
+        ...(s.outro ? { outro: true } : {}),
+      };
+    }),
   };
 
   // V5 §3.2: tempo mặc định 1.14 (3.5–4.0 từ/giây). Chỉ đổi khi project còn để mặc định 1 —

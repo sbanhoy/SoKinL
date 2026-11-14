@@ -1,0 +1,78 @@
+/* Layout "crt": scene rules of the CRT drawing (prefix oc-), the tint layers and the glitch bars. Loaded for every style: the
+   drawing falls back to it for layouts still being written, and a layout with its own prefix never collides with it.
+   Palette and screen decoration come from the style file. */
+/* ---------- tints and glitch bars ---------- */
+#board .tint { position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse at 50% 42%, color-mix(in srgb, var(--c) 17%, transparent) 0%, transparent 68%); }
+#glitch-bars { visibility: hidden; opacity: 0; pointer-events: none; }
+#glitch-bars i { position: absolute; left: -5%; top: 0; width: 110%; height: 44px; mix-blend-mode: screen; opacity: 0.8; }
+
+/* ---------- shared pieces ---------- */
+.oc-title { position: absolute; left: 80px; top: 440px; width: 820px; text-align: center; font: 900 64px/1.1 var(--display); letter-spacing: 0.1em; text-transform: uppercase; }
+.oc-tag { font: 900 46px/1 var(--display); text-transform: uppercase; color: var(--ink, #f4f2ec); border: 3px solid var(--c); border-radius: 12px; padding: 16px 20px; text-align: center; background: color-mix(in srgb, var(--c) 12%, var(--bg)); white-space: nowrap; }
+
+/* ---------- stack ---------- */
+.oc-count { position: absolute; left: 80px; top: 440px; width: 820px; display: flex; justify-content: center; align-items: baseline; gap: 22px; font: 900 96px/1 var(--display); letter-spacing: 0.06em; }
+.oc-count .nums { display: grid; } .oc-count .nums b { grid-area: 1 / 1; text-align: right; font-weight: 900; }
+.oc-lbl { position: absolute; left: 190px; width: 600px; height: 120px; margin-top: 6px; display: grid; place-items: center; font: 900 66px/1 var(--display); text-transform: uppercase; letter-spacing: 0.02em;
+  color: var(--ink, #f4f2ec); border: 3px solid var(--c); border-radius: 14px; background: color-mix(in srgb, var(--c) 14%, var(--bg)); box-shadow: 0 0 26px color-mix(in srgb, var(--c) 35%, transparent); }
+.oc-alert { position: absolute; left: 110px; top: 760px; width: 760px; padding: 18px 20px; text-align: center; font: 900 68px/1.05 var(--display); text-transform: uppercase; color: var(--bad);
+  border: 6px solid var(--bad); border-radius: 12px; background: rgba(255, 59, 79, 0.1); box-shadow: 0 0 34px rgba(255, 59, 79, 0.4); }
+
+/* ---------- accordion ---------- */
+.oc-cols { position: absolute; left: 80px; top: 440px; width: 820px; height: 984px; display: flex; gap: 16px; font-size: 19px; }
+.oc-col { position: relative; flex: none; height: 100%; border: 2px solid color-mix(in srgb, var(--c) 40%, transparent); border-radius: 16px; background: var(--surface, #11142a); overflow: hidden; }
+.oc-col.on { border: 3px solid var(--c); background: color-mix(in srgb, var(--c) 11%, var(--surface)); box-shadow: 0 0 40px color-mix(in srgb, var(--c) 32%, transparent); }
+.oc-tab { position: absolute; left: 0; right: 0; top: 18px; text-align: center; font: 700 28px/1 var(--mono); color: var(--ink, #f4f2ec); }
+.oc-vname { position: absolute; left: 50%; top: 78px; writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg); font: 900 48px/1 var(--display); text-transform: uppercase; color: var(--ink, #f4f2ec); white-space: nowrap; }
+.oc-body { position: absolute; left: 24px; right: 24px; top: 64px; bottom: 20px; display: flex; flex-direction: column; align-items: center; gap: 28px; }
+.oc-icon { width: 190px; height: 190px; flex: none; display: grid; place-items: center; border: 3px solid var(--c); border-radius: 22px; background: color-mix(in srgb, var(--c) 14%, var(--bg)); box-shadow: 0 0 26px color-mix(in srgb, var(--c) 40%, transparent); color: var(--ink, #f4f2ec); }
+.oc-icon svg { width: 116px; height: 116px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.oc-icon .draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.oc-name { font: 900 76px/1 var(--display); text-transform: uppercase; text-align: center; color: var(--ink); white-space: nowrap; }
+.oc-chips { width: 100%; display: flex; flex-direction: column; gap: 22px; margin-top: 18px; }
+.oc-index { margin-top: auto; font: 900 100px/1 var(--display); color: var(--ink, #f4f2ec); opacity: 0.16; letter-spacing: 0.04em; }
+/* Chip tô bằng tone literal (--opt-1..4 / accent), nền luôn sáng. Chữ phải là mực tối CỐ ĐỊNH như
+   .oc-pill ngay dưới — dùng --ink của Style thì Style tối đảo thành chữ sáng trên mint/magenta: 1.5–2.9. */
+.oc-chip { text-wrap: balance; min-height: 104px; padding: 18px 16px; display: grid; place-items: center; text-align: center; font: 800 40px/1.2 var(--body); text-transform: uppercase; border: 3px solid var(--c); border-radius: 12px; color: var(--ink, #f4f2ec); }
+/* Chỉ chip TÔ NỀN (tone literal) cần mực tối cố định; chip viền rỗng vẫn nằm trên nền trang nên giữ --ink. */
+.oc-chip.fill { background: var(--c); color: rgb(10 12 22); }
+
+/* ---------- quick pick + focus ---------- */
+.oc-rows { position: absolute; left: 80px; top: 530px; width: 820px; display: flex; flex-direction: column; gap: 28px; font-size: 19px; }
+.oc-row { position: relative; display: flex; align-items: center; gap: 28px; height: 200px; }
+.oc-row .oc-tag { width: 300px; flex: none; }
+.oc-ans { position: relative; flex: 1; font: 800 40px/1.15 var(--body); text-transform: uppercase; text-wrap: balance; }
+.oc-ans .dots { position: absolute; left: 0; top: 0; color: var(--mute); font: 700 40px/1 var(--mono); }
+.oc-ans .q { color: var(--ink, #f4f2ec); font: 900 88px/1 var(--display); }
+.oc-mini { position: absolute; left: 80px; top: 560px; width: 820px; display: flex; flex-direction: column; gap: 12px; transform-origin: 50% 0; }
+.oc-mini .oc-row { height: 72px; gap: 20px; }
+.oc-mini .oc-tag { width: 240px; font-size: 30px !important; padding: 10px 12px; border-width: 2px; }
+.oc-mini .oc-ans { font-size: 27px; color: var(--ink); }
+.oc-card { position: absolute; left: 80px; top: 560px; width: 820px; height: 760px; padding: 32px 38px; font-size: 19px; border: 4px solid var(--c); border-radius: 18px; transform-origin: 50% 0;
+  background: color-mix(in srgb, var(--c) 12%, var(--bg)); box-shadow: 0 0 46px color-mix(in srgb, var(--c) 40%, transparent); }
+.oc-pill { display: inline-block; padding: 8px 40px; border-radius: 12px; background: var(--c); color: rgb(10 12 22); /* chữ trên chip accent (accent Style luôn sáng): giữ mực tối của kit */ font: 900 72px/1.1 var(--display); text-transform: uppercase; }
+.oc-bul { margin-top: 30px; display: flex; flex-direction: column; gap: 24px; }
+.oc-bul div { font: 800 44px/1.15 var(--body); text-transform: uppercase; text-wrap: balance; }
+.oc-bul div::before { content: "\25B8  "; color: var(--ink, #f4f2ec); }
+.oc-kicker { position: absolute; left: 80px; top: 1340px; width: 820px; text-align: center; font: 900 60px/1.05 var(--display); text-transform: uppercase; color: var(--ink, #f4f2ec); }
+
+/* ---------- rule, teaser, outro ---------- */
+.oc-src { position: absolute; left: 80px; top: 350px; font: 700 30px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.oc-qmark { position: absolute; left: 58px; top: 440px; font: 900 150px/1 var(--display); color: var(--accent); }
+.oc-rule { position: absolute; left: 80px; top: 440px; width: 820px; height: 984px; display: flex; flex-direction: column; gap: 24px; justify-content: space-between; font-size: 19px; }
+.oc-rule div { font: 900 72px/1.08 var(--display); text-transform: uppercase; padding-left: 120px; text-wrap: balance; }
+.oc-rule div.last { color: var(--ink, #f4f2ec); }
+.oc-rule-bar { position: absolute; left: 80px; top: 330px; width: 120px; height: 6px; background: var(--accent); }
+.oc-label { position: absolute; left: 80px; top: 350px; width: 820px; text-align: center; font: 700 32px/1 var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
+.oc-frame { position: absolute; left: 80px; top: 350px; width: 820px; height: 780px; font-size: 19px; border: 4px solid var(--accent); border-radius: 14px; overflow: hidden; background: var(--bg); box-shadow: 0 0 44px color-mix(in srgb, var(--accent) 38%, transparent); }
+.oc-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.oc-term { padding: 62px 34px 20px; font: 700 34px/1.65 var(--mono); }
+.oc-term::before { content: ""; position: absolute; left: 20px; top: 18px; width: 12px; height: 12px; border-radius: 50%; background: var(--bad); box-shadow: 22px 0 0 var(--opt-4), 44px 0 0 var(--opt-1); }
+.oc-term div { white-space: nowrap; overflow: hidden; }
+.oc-term .mute { color: var(--mute); } .oc-term .ok { color: var(--accent); }
+.oc-scan { position: absolute; left: 0; right: 0; top: 0; height: 90px; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--accent) 35%, transparent) 90%, var(--accent) 100%); opacity: 0; }
+.oc-note { position: absolute; left: 80px; top: 1180px; width: 820px; text-align: center; font: 700 26px/1.2 var(--mono); color: var(--mute); }
+.oc-wordmark { position: absolute; left: 80px; top: 760px; width: 820px; text-align: center; font: 900 128px/1 var(--display); text-transform: uppercase; }
+.oc-url { position: absolute; left: 80px; top: 930px; width: 820px; text-align: center; font: 700 36px/1 var(--mono); color: var(--accent); }
+.oc-ep { position: absolute; left: 80px; top: 1010px; width: 820px; text-align: center; font: 700 28px/1.3 var(--mono); color: var(--mute); }
+

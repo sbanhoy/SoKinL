@@ -1,0 +1,37 @@
+/* tech-brief base layout (1080x1920, portrait-9x16-universal). Look tokens come from styles/<style>.css.
+   Zones (px), Engine Motion v2 overlay c17 vòng 2 (14/11/2026): wordmark y 110-160 | stage band y 320-1424 (content fills the band,
+   top to bottom) | caption line y 1432-1528 | nothing below y1600 (TikTok/Reels UI). The old layout stopped at y1180 and left
+   the bottom third empty; this overlay spends that space on content. */
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg, var(--paper, #0b1014)); }
+#root { position: relative; overflow: hidden; color: var(--ink); font-family: var(--sans); background: var(--bg); }
+.layer { position: absolute; inset: 0; }
+em { font-style: normal; color: var(--em, var(--amber)); }
+#fade { background: #000; opacity: 1; pointer-events: none; }
+
+#wordmark { position: absolute; left: 60px; top: 108px; font: 600 44px/1.1 var(--sans); letter-spacing: 0.01em; color: var(--wordmark); }
+#wordmark.has-logo { display: flex; align-items: center; gap: 16px; }
+#wordmark .wm-logo { height: 48px; width: auto; max-width: 320px; object-fit: contain; display: block; }
+
+/* ---------- caption: one line, chunk of 3-6 words, y ~ 1335, centre x 500 ---------- */
+#captions { pointer-events: none; }
+.tb-cap { position: absolute; left: 60px; width: 960px; top: 1432px; height: 96px; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+.tb-cap-box { font-weight: 800; line-height: 1.15; letter-spacing: -0.005em; }
+.cw { color: var(--cap-wait); }
+.cw[data-s="on"], .cw[data-s="done"] { color: var(--cap-now); }
+.cw.k { color: var(--cap-key); opacity: 0.62; }
+.cw.k[data-s="on"], .cw.k[data-s="done"] { opacity: 1; }
+
+/* ---------- stage band ---------- */
+.scene { position: absolute; inset: 0; }
+.tb-board { position: absolute; left: 60px; top: 320px; width: 960px; height: 1104px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
+.tb-board.has-hdr { top: 430px; height: 994px; }
+.tb-board.has-foot { height: 944px; }
+.tb-board.has-hdr.has-foot { height: 834px; }
+/* the column owns the band: items are spread top to bottom instead of huddling in the middle */
+.tb-board > .tb-col { height: 100%; }
+.tb-foot-zone { position: absolute; left: 60px; top: 1264px; width: 960px; height: 160px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 10px; }
+.tb-it { position: relative; font-size: 19px; } /* c17 v2: nền cỡ chữ của khối nội dung (16 -> 19 px) */
+#hdr { pointer-events: none; }
+.tb-hdr { position: absolute; left: 60px; top: 300px; width: 960px; text-align: center; font: 800 66px/1.15 var(--sans); letter-spacing: -0.01em; text-wrap: balance; }
+.tb-hdr small { display: block; margin-top: 2px; font: 600 34px/1.2 var(--sans); color: var(--mute); }

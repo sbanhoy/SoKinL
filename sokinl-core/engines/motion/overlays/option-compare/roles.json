@@ -1,0 +1,37 @@
+{
+  "match": [
+    "styles/layout-crt.css",
+    "theme.css"
+  ],
+  "content": [
+    ".oc-col",
+    ".oc-card",
+    ".oc-rows",
+    ".oc-rule",
+    ".oc-count",
+    ".oc-lbl",
+    ".oc-title",
+    ".oc-kicker",
+    ".oc-frame",
+    ".oc-alert",
+    ".oc-name",
+    ".oc-chip",
+    ".oc-ans",
+    ".oc-ans .q",
+    ".oc-pill",
+    ".oc-bul div",
+    ".oc-rule div"
+  ],
+  "caption": [
+    ".cap"
+  ],
+  "title": [
+    ".oc-title",
+    ".oc-qmark"
+  ],
+  "hud": [
+    "#hud",
+    "#hud .hud-name",
+    "#hud .hud-rec"
+  ]
+}

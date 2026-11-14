@@ -1,0 +1,55 @@
+{
+  "match": [
+    "tb-base.css",
+    "tb-scenes.css"
+  ],
+  "content": [
+    ".tb-it",
+    ".tb-title",
+    ".tb-sub",
+    ".tb-stack-top b",
+    ".tb-row .lbl",
+    ".tb-row .val",
+    ".tb-chead b",
+    ".tb-cell",
+    ".tb-bar .lbl",
+    ".tb-bar .num",
+    ".tb-note",
+    ".tb-chip",
+    ".tb-step .card b",
+    ".tb-pill",
+    ".tb-child b",
+    ".tb-child .sub",
+    ".tb-stat-label",
+    ".tb-stat-sub",
+    ".tb-question",
+    ".tb-cta",
+    ".tb-hdr",
+    ".tb-hdr small",
+    ".tb-stack-top .tag",
+    ".tb-stat-verdict",
+    ".tb-stat-num",
+    ".tb-src",
+    ".tb-quote p",
+    ".tb-quote b",
+    ".tb-term .ln",
+    ".tb-step .note",
+    ".tb-leaf b",
+    ".tb-leaf .sub",
+    ".tb-chead .chip",
+    ".tb-winner",
+    ".tb-seg-txt",
+    ".tb-seg-lbl"
+  ],
+  "caption": [
+    ".tb-cap"
+  ],
+  "title": [
+    ".tb-title",
+    ".tb-question",
+    ".tb-stat-word"
+  ],
+  "hud": [
+    "#wordmark"
+  ]
+}

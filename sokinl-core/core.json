@@ -1,5 +1,1 @@
-{
-  "enabledKits": [],
-  "pipeline": true,
-  "overlays": true
-}
+{"enabledKits": ["comic", "tech", "option-compare"], "pipeline": true, "overlays": true}

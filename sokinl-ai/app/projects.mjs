@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFile } from "node:child_process";
 import { KITS, KIT_LIST, HIDDEN_KITS, kitForSkill, skillDir, kitAspect, MUSIC_ONLY_KITS, ROOT_SCRIPT_KITS } from "./kits.mjs";
+import { applyCore } from "./core-apply.mjs";
 
 const APP_DIR = path.dirname(fileURLToPath(import.meta.url));
 export const STUDIO_DIR = path.resolve(APP_DIR, "..");
@@ -450,7 +451,7 @@ export function projectDetail(id) {
   };
 }
 
-export function createProject({ kitId, slug, style, language, voice }) {
+export function createProject({ kitId, slug, style, language, voice, engine }) {
   const kit = KITS[kitId];
   if (!kit) throw Object.assign(new Error(`kit "${kitId}" không có`), { status: 400 });
   // Kit chưa có khung tạo project: báo rõ đang hoàn thiện thay vì 500 "Cannot find module".
@@ -460,6 +461,17 @@ export function createProject({ kitId, slug, style, language, voice }) {
   if (existsSync(target)) throw Object.assign(new Error(`${slug} đã tồn tại`), { status: 409 });
   const styleId = style || kit.styleDefault;
   if (!kit.styles.some((s) => s.id === styleId)) throw Object.assign(new Error(`style "${styleId}" không có trong kit ${kit.id}`), { status: 400 });
+
+  // Engine Motion v2 (task c17): áp lõi + lớp phủ SAU khi project đã tạo xong. Chỉ "v1"/"v2" là cờ ép;
+  // không truyền thì core.json quyết (mặc định tắt cho mọi kit). Lỗi ở đây không được làm hỏng việc tạo project.
+  const applyEngineCore = (dir) => {
+    try {
+      return applyCore(dir, kitId, { force: engine === "v1" || engine === "v2" ? engine : undefined });
+    } catch (err) {
+      return { applied: false, reason: err?.message || String(err), scripts: [], overlays: [], engine: null };
+    }
+  };
+  const coreLog = (r) => (r?.applied ? ` · core motion-v2 (${r.scripts.length} script, ${r.overlays.length} lớp phủ)` : "");
 
   // Kit-copy kits (dựng thẳng trong workspace `kits/kit-<id>`): chính thư mục kit là project mẫu.
   // Copy bỏ renders/snapshots/out và media nặng; giữ index.html, data/, scenes/, scripts/, runtime/.
@@ -501,7 +513,8 @@ export function createProject({ kitId, slug, style, language, voice }) {
     } catch {}
     writeFileSync(path.join(target, KIT_MARKER), JSON.stringify({ kit: kit.id, aspect: kitAspect(kit) }, null, 2) + "\n");
     invalidateProjectList();
-    return Promise.resolve({ ok: true, project: projectSummary(target, slug), log: `kit copied from ${path.basename(src)} → ${slug}` });
+    const core = applyEngineCore(target);
+    return Promise.resolve({ ok: true, project: projectSummary(target, slug), log: `kit copied from ${path.basename(src)} → ${slug}${coreLog(core)}` });
   }
 
   // Template-copy kits (explainer, english-learning) ship a ready project template: copy it as-is.
@@ -515,7 +528,8 @@ export function createProject({ kitId, slug, style, language, voice }) {
     } catch {}
     writeFileSync(path.join(target, KIT_MARKER), JSON.stringify({ kit: kit.id, aspect: kitAspect(kit) }, null, 2) + "\n");
     invalidateProjectList();
-    return Promise.resolve({ ok: true, project: projectSummary(target, slug), log: `template copied → ${slug}` });
+    const core = applyEngineCore(target);
+    return Promise.resolve({ ok: true, project: projectSummary(target, slug), log: `template copied → ${slug}${coreLog(core)}` });
   }
 
   // Fallback: nếu skillDir không tồn tại (trong sandbox) nhưng có sẵn out/<kitId>/sample-project hoặc kits/kit-<kitId>, copy trực tiếp
@@ -540,7 +554,8 @@ export function createProject({ kitId, slug, style, language, voice }) {
     });
     writeFileSync(path.join(target, KIT_MARKER), JSON.stringify({ kit: kit.id, aspect: kitAspect(kit) }, null, 2) + "\n");
     invalidateProjectList();
-    return Promise.resolve({ ok: true, project: projectSummary(target, slug), log: `sample copied from ${fallbackSrc} → ${slug}` });
+    const core = applyEngineCore(target);
+    return Promise.resolve({ ok: true, project: projectSummary(target, slug), log: `sample copied from ${fallbackSrc} → ${slug}${coreLog(core)}` });
   }
 
   const args = [
@@ -556,7 +571,8 @@ export function createProject({ kitId, slug, style, language, voice }) {
       // profile-intro keeps its look in data/profile.json (its theme has no style presets for new-project).
       if (kit.id === "profile-intro") applyProfileStyle(target, styleId);
       invalidateProjectList();
-      resolve({ ok: true, project: projectSummary(target, slug), log: String(stdout).trim() });
+      const core = applyEngineCore(target);
+      resolve({ ok: true, project: projectSummary(target, slug), log: `${String(stdout).trim()}${coreLog(core)}` });
     });
   });
 }

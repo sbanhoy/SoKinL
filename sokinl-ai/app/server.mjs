@@ -1460,6 +1460,8 @@ route("POST", /^\/api\/quickstart$/, async (req, res) => {
   const prompt = String(body.prompt || "").trim();
   const files = Array.isArray(body.files) ? body.files : [];
   const driveLinks = (Array.isArray(body.driveLinks) ? body.driveLinks : []).map(String).filter((u) => /^https?:\/\//.test(u));
+  // Engine Motion v2 (task c17): chỉ nhận cờ "v1"/"v2"; giá trị khác bỏ qua để core.json quyết (mặc định tắt).
+  const engine = body.engine === "v1" || body.engine === "v2" ? body.engine : undefined;
 
   let decodedBytes = 0;
   for (const f of files) {
@@ -1562,7 +1564,7 @@ route("POST", /^\/api\/quickstart$/, async (req, res) => {
 
   let created;
   try {
-    created = await createProject({ kitId, slug, style: styleId, language: route.language || "vi", voice: voiceId });
+    created = await createProject({ kitId, slug, style: styleId, language: route.language || "vi", voice: voiceId, engine });
   } catch (err) {
     return json(res, 200, { ok: false, error: err?.message || String(err), intake });
   }

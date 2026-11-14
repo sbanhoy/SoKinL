@@ -31,13 +31,13 @@ const SCENES = [{ id: "s01", voiceover: "Xin chào các bạn", on_screen_text: 
 
 test("blocking có phần tử → fail, chuyển object thành chuỗi", async () => {
   const dir = fixture({ scenes: SCENES });
-  let seen = null;
+  const calls = [];
   const out = await reviewDraft({
     dir,
     prompt: "làm video về hesman",
     kitId: "comic",
     chat: async (args) => {
-      seen = args;
+      calls.push(args);
       return { ok: true, text: '```json\n{"blocking":[{"text":"bịa NASA"}],"minor":["nhịp chậm"]}\n```' };
     },
   });
@@ -45,10 +45,18 @@ test("blocking có phần tử → fail, chuyển object thành chuỗi", async 
   assert.deepEqual(out.blocking, ["bịa NASA"]);
   assert.deepEqual(out.minor, ["nhịp chậm"]);
   assert.ok(Number.isFinite(out.ms));
-  assert.equal(seen.caller, "content-review");
-  assert.equal(seen.json, true);
-  assert.equal(seen.timeoutMs, 90000);
-  assert.equal(seen.attempts, 2);
+  assert.equal(calls.length, 2);
+  assert.equal(calls[0].caller, "content-review");
+  assert.equal(calls[0].json, true);
+  assert.equal(calls[0].timeoutMs, 48000);
+  assert.equal(calls[0].attempts, 2);
+  assert.equal(calls[1].caller, "content-review-2");
+  assert.equal(calls[1].json, true);
+  assert.deepEqual(out.passes.map((p) => [p.name, p.verdict]), [
+    ["claims", "fail"],
+    ["phong-dai-them-that", "pass"],
+  ]);
+  for (const pass of out.passes) assert.ok(Number.isFinite(pass.ms));
 });
 
 test("không blocking → pass dù LLM tự nói verdict fail", async () => {
@@ -217,13 +225,13 @@ test("claim khớp đúng nghĩa (kể cả viết lại 'một ngày rưỡi') 
 
 test("claim ghi fact bằng chuỗi số hoặc chép nguyên văn sự thật → quy về chỉ số", async () => {
   const dir = fixture({ scenes: SCENES, facts: ["Bộ truyện dài 160 tập.", "Mỗi tập 72 trang."] });
-  let payload = "";
+  const payloads = [];
   const out = await reviewDraft({
     dir,
     prompt: "x",
     kitId: "comic",
     chat: async ({ messages }) => {
-      payload = JSON.stringify(messages);
+      payloads.push(JSON.stringify(messages));
       return {
         ok: true,
         text: JSON.stringify({
@@ -238,12 +246,35 @@ test("claim ghi fact bằng chuỗi số hoặc chép nguyên văn sự thật �
   });
   assert.equal(out.verdict, "pass");
   assert.deepEqual(out.claims.map((c) => c.fact), [1, 2]);
+  const sent1 = payloads[0];
+  const sent2 = payloads[1];
   for (const needle of ["[0] (Câu người dùng)", "[1] Bộ truyện dài 160 tập.", "Mỗi tập 72 trang.", "claims"]) {
-    assert.ok(payload.includes(needle), `thiếu: ${needle}`);
+    assert.ok(sent1.includes(needle), `lượt 1 thiếu: ${needle}`);
+  }
+  for (const needle of ["[0] (Câu người dùng)", "[1] Bộ truyện dài 160 tập.", "Mỗi tập 72 trang.", "issues"]) {
+    assert.ok(sent2.includes(needle), `lượt 2 thiếu: ${needle}`);
   }
 });
 
 test("prompt hệ thống dạy kiểm từng khẳng định và nêu ví dụ gán sai số", async () => {
+  const dir = fixture({ scenes: SCENES });
+  const systems = [];
+  await reviewDraft({
+    dir,
+    prompt: "x",
+    kitId: "comic",
+    chat: async ({ messages }) => {
+      systems.push(String(messages.find((m) => m.role === "system").content));
+      return { ok: true, text: '{"claims":[],"blocking":[],"minor":[]}' };
+    },
+  });
+  const system = systems[0];
+  for (const needle of ["TỪNG KHẲNG ĐỊNH", "cùng chủ thể, cùng đơn vị", "1,5 ngày mỗi tập", '"claims"', "DỮ LIỆU"]) {
+    assert.ok(system.includes(needle), `thiếu: ${needle}`);
+  }
+});
+
+test("prompt lượt 2 dạy đúng 2 loại lỗi phóng đại/thêm thắt kèm ví dụ 180.000", async () => {
   const dir = fixture({ scenes: SCENES });
   let system = "";
   await reviewDraft({
@@ -252,14 +283,103 @@ test("prompt hệ thống dạy kiểm từng khẳng định và nêu ví dụ 
     kitId: "comic",
     chat: async ({ messages }) => {
       system = String(messages.find((m) => m.role === "system").content);
-      return { ok: true, text: '{"claims":[],"blocking":[],"minor":[]}' };
+      return { ok: true, text: '{"claims":[],"blocking":[],"issues":[]}' };
     },
   });
-  for (const needle of ["TỪNG KHẲNG ĐỊNH", "cùng chủ thể, cùng đơn vị", "1,5 ngày mỗi tập", '"claims"', "DỮ LIỆU"]) {
+  for (const needle of ["PHÓNG ĐẠI", "THÊM THẮT", "có lúc lên đến 180.000", "180.000 bản mỗi tập", '"issues"', "một mình"]) {
     assert.ok(system.includes(needle), `thiếu: ${needle}`);
   }
 });
 
+// ---------- Đợt 2B: lượt 2 bắt phóng đại / thêm thắt ----------
+test("lượt 2 báo phóng đại + thêm thắt → fail, ghi rõ loại và nguồn", async () => {
+  const dir = fixture({ scenes: SCENES, facts: ["Con số phát hành có lúc lên đến 180.000 bản một tập."] });
+  const calls = [];
+  const out = await reviewDraft({
+    dir,
+    prompt: "làm video về hesman",
+    kitId: "comic",
+    chat: async (args) => {
+      calls.push(args.caller);
+      if (args.caller === "content-review") return { ok: true, text: '{"claims":[],"blocking":[],"minor":[]}' };
+      return {
+        ok: true,
+        text: JSON.stringify({
+          issues: [
+            { text: "180.000 bản mỗi tập", type: "phong-dai", fact: 1, why: "bỏ chữ có lúc" },
+            { text: "160 tập, một mình", type: "them-that", fact: null, why: "nguồn không nói một mình" },
+          ],
+        }),
+      };
+    },
+  });
+  assert.deepEqual(calls, ["content-review", "content-review-2"]);
+  assert.equal(out.verdict, "fail");
+  assert.equal(out.blocking.length, 2);
+  assert.ok(out.blocking[0].startsWith('phóng đại: "180.000 bản mỗi tập" (nguồn [1])'), out.blocking[0]);
+  assert.ok(out.blocking[1].startsWith('thêm thắt: "160 tập, một mình" (không có nguồn)'), out.blocking[1]);
+  assert.deepEqual(out.passes.map((p) => p.verdict), ["pass", "fail"]);
+});
+
+test("lượt 2 lỗi hạ tầng nhưng lượt 1 ổn → vẫn dùng lượt 1 (pass, không skip oan)", async () => {
+  const dir = fixture({ scenes: SCENES, facts: ["Hesman là truyện tranh Việt Nam."] });
+  const out = await reviewDraft({
+    dir,
+    prompt: "x",
+    kitId: "comic",
+    chat: async ({ caller }) => {
+      if (caller === "content-review-2") return { ok: false, text: "", error: "timeout" };
+      return { ok: true, text: '{"claims":[],"blocking":[],"minor":[]}' };
+    },
+  });
+  assert.equal(out.verdict, "pass");
+  assert.deepEqual(out.blocking, []);
+  assert.deepEqual(out.passes.map((p) => [p.name, p.verdict]), [
+    ["claims", "pass"],
+    ["phong-dai-them-that", "skip"],
+  ]);
+});
+
+test("lượt 1 lỗi hạ tầng nhưng lượt 2 bắt lỗi → fail, không bỏ sót", async () => {
+  const dir = fixture({ scenes: SCENES, facts: ["Con số phát hành có lúc lên đến 180.000 bản một tập."] });
+  const out = await reviewDraft({
+    dir,
+    prompt: "x",
+    kitId: "comic",
+    chat: async ({ caller }) => {
+      if (caller === "content-review") throw new Error("mất mạng");
+      return { ok: true, text: JSON.stringify({ issues: [{ text: "180.000 bản mỗi tập", type: "phong-dai", fact: 1, why: "bỏ có lúc" }] }) };
+    },
+  });
+  assert.equal(out.verdict, "fail");
+  assert.equal(out.blocking.length, 1);
+  assert.deepEqual(out.passes.map((p) => p.verdict), ["skip", "fail"]);
+});
+
+test("cả 2 lượt lỗi hạ tầng → skip toàn bộ", async () => {
+  const dir = fixture({ scenes: SCENES });
+  const out = await reviewDraft({
+    dir,
+    prompt: "x",
+    kitId: "comic",
+    chat: async () => ({ ok: false, text: "", error: "HTTP 500" }),
+  });
+  assert.equal(out.verdict, "skip");
+  assert.equal(out.passes.length, 2);
+  assert.ok(out.reason.includes("lượt 1") && out.reason.includes("lượt 2"), out.reason);
+});
+
+test("issue type lạ hoặc không có issues → không chặn oan", async () => {
+  const dir = fixture({ scenes: SCENES, facts: ["Bộ truyện dài 160 tập."] });
+  const out = await reviewDraft({
+    dir,
+    prompt: "x",
+    kitId: "comic",
+    chat: async () => ({ ok: true, text: '{"claims":[],"blocking":[],"issues":[]}' }),
+  });
+  assert.equal(out.verdict, "pass");
+  assert.deepEqual(out.blocking, []);
+});
 test("kịch bản rất dài bị cắt, tổng nội dung gửi đi ≤ 8000 ký tự", async () => {
   const scenes = Array.from({ length: 120 }, (_, i) => ({ id: `s${i}`, voiceover: "x".repeat(300) }));
   const dir = fixture({ scenes });

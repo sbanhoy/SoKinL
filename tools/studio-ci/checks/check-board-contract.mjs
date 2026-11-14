@@ -167,7 +167,7 @@ function checkTech(label, out, scenesIn, { expectTypes = null, minDistinct = 0 }
   rec(`${label}: outro có câu hỏi`, vis(txt(sc.at(-1)?.question)).length >= 4, txt(sc.at(-1)?.question));
   for (let i = 1; i < sc.length - 1; i++) {
     const v = scenesIn[i]?.voiceover || "";
-    rec(`${label}: ${sc[i].id} loại "${sc[i].type}" hợp lệ + đủ nội dung`, TECH_MID.includes(sc[i].type) && techContent(sc[i], v), JSON.stringify(sc[i]).slice(0, 240));
+    rec(`${label}: ${sc[i].id} loại "${sc[i].type}" hợp lệ + đủ nội dung`, TECH_MID.includes(sc[i].type) && techContent(sc[i], v), String(JSON.stringify(sc[i])).slice(0, 240));
     const leak = displayStrings(sc[i]).filter((s) => scenesIn.some((o, j) => j !== i && N(o.on_screen_text) && N(vis(s)) === N(vis(o.on_screen_text))));
     rec(`${label}: ${sc[i].id} không mượn chữ màn hình của cảnh khác`, leak.length === 0, leak.join(" | "));
     const long = displayStrings(sc[i]).filter((s) => vis(s).length > 40);
@@ -205,7 +205,7 @@ function checkOC(label, out, scenesIn, { expectN, hookNoun = null, firstWords = 
   }
   if (optScenes.length > 1) rec(`${label}: chip các option không giống hệt nhau`, new Set(chipSets).size === chipSets.length, chipSets.join(" / "));
   const st = sc[0];
-  rec(`${label}: cảnh đầu "stack", items = ${expectN}, opt 1..N`, st?.type === "stack" && Array.isArray(st.items) && st.items.length === expectN && st.items.every((it, i) => it.opt === i + 1), JSON.stringify(st).slice(0, 200));
+  rec(`${label}: cảnh đầu "stack", items = ${expectN}, opt 1..N`, st?.type === "stack" && Array.isArray(st.items) && st.items.length === expectN && st.items.every((it, i) => it.opt === i + 1), String(JSON.stringify(st)).slice(0, 200));
   if (hookNoun) rec(`${label}: stack count.unit khớp danh từ lời đọc ("${hookNoun}")`, N(vis(st?.count?.unit)) === N(hookNoun), st?.count?.unit);
   const last = sc.at(-1);
   if (last?.type === "pick") {
@@ -241,6 +241,27 @@ if (want("count")) {
   for (const [s, n, want] of cases) {
     const got = bc.fixCountWords(s, n);
     rec(`fixCountWords("${s}", ${n})`, got === want, `được "${got}", cần "${want}"`);
+  }
+}
+
+// ---------------------------------------------------------------- 2b. listedOptions: người dùng đã nêu sẵn các lựa chọn
+// Ca thật 14/11 22:00: "CapCut, Premiere hay AI editor cho người mới?" → kit ép 4 cột, LLM bịa thêm "DaVinci".
+if (want("listed")) {
+  rec("export listedOptions()", typeof bc.listedOptions === "function");
+  if (typeof bc.listedOptions === "function") {
+    const cases = [
+      ["CapCut, Premiere hay AI editor cho người mới?", ["capcut", "premiere", "ai editor"]],
+      ["Học tiếng Anh bằng app, trung tâm hay gia sư?", ["app", "trung tâm", "gia sư"]],
+      ["Nên mua iPhone, Samsung, Xiaomi hay Oppo", ["iphone", "samsung", "xiaomi", "oppo"]],
+      ["Python hay JavaScript cho người mới", ["python", "javascript"]],
+      ["Giải thích Wi-Fi 7 khác Wi-Fi 6 ở đâu", []],
+      ["Cách học tiếng Anh hiệu quả", []],
+      ["So sánh Notion, Obsidian và Google Docs để ghi chú", ["notion", "obsidian", "google docs"]],
+    ];
+    for (const [p, want] of cases) {
+      const got = (bc.listedOptions(p) || []).map((x) => N(x));
+      rec(`listedOptions("${p}")`, JSON.stringify(got) === JSON.stringify(want), `được ${JSON.stringify(got)}, cần ${JSON.stringify(want)}`);
+    }
   }
 }
 
@@ -281,9 +302,38 @@ if (want("tech")) {
   const out = bc.normalizeTechBoard({ scenes: TECH_IN, boards, title: "Wi-Fi 7 khác Wi-Fi 6 ở đâu", intent: "knowledge" });
   checkTech("tech hỏng", out, TECH_IN);
   rec("tech hỏng: không giữ số 99 không có trong lời đọc", !JSON.stringify(out?.scenes?.[3] ?? {}).includes("99"), JSON.stringify(out?.scenes?.[3]));
-  rec("tech hỏng: repairs ghi lại các chỗ đã vá (≥ 4)", Array.isArray(out?.repairs) && out.repairs.length >= 4, JSON.stringify(out?.repairs).slice(0, 200));
+  rec("tech hỏng: repairs ghi lại các chỗ đã vá (≥ 4)", Array.isArray(out?.repairs) && out.repairs.length >= 4, String(JSON.stringify(out?.repairs)).slice(0, 200));
   const none = bc.normalizeTechBoard({ scenes: TECH_IN, boards: [], title: "Wi-Fi 7 khác Wi-Fi 6 ở đâu", intent: "knowledge" });
   checkTech("tech không có board (đường dự phòng)", none, TECH_IN);
+}
+
+// ---------------------------------------------------------------- 4b. số trên màn hình đúng như lời đọc
+// Dựng thật 14/11 22:11: lời "2,4 lần" → màn hình "2lần" (thiếu dec + thiếu dấu cách); lời "9,6 Gbps" → thanh "10 Gbps".
+if (want("num")) {
+  const IN = [
+    { id: "s01", voiceover: "Wi-Fi 7 khác Wi-Fi 6 thế nào?", on_screen_text: "Wi-Fi 7 vs Wi-Fi 6" },
+    { id: "s02", voiceover: "Wi-Fi 7 nhanh hơn 2,4 lần.", on_screen_text: "Nhanh hơn" },
+    { id: "s03", voiceover: "Lý thuyết 46 Gbps so với 9,6 Gbps của Wi-Fi 6.", on_screen_text: "46 vs 9,6 Gbps" },
+    { id: "s04", voiceover: "Thêm khoảng 20% dữ liệu mỗi ký hiệu.", on_screen_text: "Thêm 20%" },
+    { id: "s05", voiceover: "Bạn dùng Wi-Fi mấy?", on_screen_text: "Bạn dùng Wi-Fi mấy?" },
+  ];
+  const boards = [
+    { type: "title", title: "Wi-Fi 7 vs Wi-Fi 6" },
+    { type: "stat", label: "Nhanh hơn", value: 2.4, suffix: "lần", at: "2,4" },
+    { type: "bars", bars: [{ label: "Wi-Fi 7", value: 46, unit: "Gbps", at: "46" }, { label: "Wi-Fi 6", value: 9.6, unit: "Gbps", at: "9,6" }] },
+    { type: "stat", label: "Dữ liệu mỗi ký hiệu", value: 20, suffix: "%", at: "20%" },
+    { type: "outro", question: "Bạn dùng Wi-Fi mấy?", cta: "Bình luận nhé" },
+  ];
+  const out = bc.normalizeTechBoard({ scenes: IN, boards, title: "Wi-Fi 7", intent: "knowledge" });
+  const sc = out?.scenes || [];
+  const st = sc[1] || {};
+  rec("số: stat 2,4 giữ 1 chữ số thập phân (dec ≥ 1)", st.type === "stat" && st.value === 2.4 && Number(st.dec) >= 1, String(JSON.stringify(st)));
+  rec("số: đơn vị chữ có dấu cách trước (\" lần\")", typeof st.suffix === "string" && /^\s\S/.test(st.suffix), String(JSON.stringify(st.suffix)));
+  const bars = sc[2]?.bars || [];
+  rec("số: thanh 9,6 có dec ≥ 1, thanh 46 dec 0 hoặc không ghi", bars.length === 2 && Number(bars[1].dec) >= 1 && !(Number(bars[0].dec) > 0), String(JSON.stringify(bars)));
+  const pct = sc[3] || {};
+  rec("số: \"%\" dính liền số, không thêm dấu cách", pct.suffix === "%" && !(Number(pct.dec) > 0), String(JSON.stringify(pct)));
+  common("số", sc, IN);
 }
 
 // ---------------------------------------------------------------- 5. option-compare: dữ liệu tốt
@@ -310,6 +360,32 @@ if (want("oc")) {
   rec("oc tốt: icon nằm trong bộ icon kit", (out?.options || []).every((o) => typeof o.icon === "string" && o.icon.length > 0));
 }
 
+// ---------------------------------------------------------------- 5b. pick: dòng "khi nào chọn" không được lặp tên lựa chọn
+// Dựng thật 14/11 22:49: cảnh CHỌN NHANH hiện "PYTHON → PYTHON", "JAVA → JAVA".
+if (want("pick")) {
+  const IN = [
+    { id: "s01", voiceover: "Ba lựa chọn: Python, JavaScript, Java.", on_screen_text: "Học ngôn ngữ nào" },
+    { id: "s02", voiceover: "Python đọc gần như tiếng Anh, mạnh về dữ liệu.", on_screen_text: "Python" },
+    { id: "s03", voiceover: "JavaScript chạy ngay trên trình duyệt, làm web nhanh.", on_screen_text: "JavaScript" },
+    { id: "s04", voiceover: "Java dùng nhiều ở hệ thống ngân hàng lớn.", on_screen_text: "Java" },
+    { id: "s05", voiceover: "Chưa rõ hướng thì chọn Python, muốn web thì JavaScript, hệ thống lớn thì Java.", on_screen_text: "Chọn nhanh" },
+  ];
+  const options = [{ name: "Python" }, { name: "JavaScript" }, { name: "Java" }];
+  const boards = [
+    { type: "stack", unit: "lựa chọn" },
+    { type: "option", chips: [{ text: "Gần tiếng Anh" }] },
+    { type: "option", chips: [{ text: "Chạy trên trình duyệt" }] },
+    { type: "option", chips: [{ text: "Ngân hàng, hệ thống lớn" }] },
+    { type: "pick", title: { text: "CHỌN NHANH" }, rows: [{ opt: 1, text: "PYTHON", at: "python" }, { opt: 2, text: "JavaScript", at: "web" }, { opt: 3, text: "Hệ thống lớn", at: "hệ" }] },
+  ];
+  const out = bc.normalizeOptionCompareBoard({ scenes: IN, boards, options, title: "Học ngôn ngữ nào", intent: "comparison" });
+  const rows = out?.scenes?.at(-1)?.rows || [];
+  const same = rows.filter((r) => fold(vis(txt(r.text))) === fold(vis(txt((out.options || [])[r.opt - 1]?.name))));
+  rec("pick: không dòng nào lặp đúng tên lựa chọn", rows.length >= 2 && same.length === 0, String(JSON.stringify(rows)));
+  rec("pick: giữ dòng LLM đã đúng (\"Hệ thống lớn\")", fold(vis(txt(rows[2]?.text))) === fold("Hệ thống lớn"), String(JSON.stringify(rows[2])));
+  common("pick", out?.scenes || [], IN);
+}
+
 // ---------------------------------------------------------------- 6. option-compare: dữ liệu hỏng (đúng lỗi ca thật 14/11)
 if (want("oc")) {
   const IN = OC_IN.map((s, i) => (i === 0 ? { ...s, voiceover: "Bốn cách dựng video cho người mới: CapCut, Premiere và AI editor." } : s));
@@ -334,8 +410,8 @@ if (process.argv.includes("--live") && !ONLY.length) {
   const runs = [
     { kit: "tech", prompt: "Giải thích Wi-Fi 7 khác Wi-Fi 6 ở đâu" },
     { kit: "tech", prompt: "Vì sao pin điện thoại bị chai sau vài năm" },
-    { kit: "option-compare", prompt: "CapCut, Premiere hay AI editor cho người mới?" },
-    { kit: "option-compare", prompt: "Học tiếng Anh bằng app, trung tâm hay gia sư?" },
+    { kit: "option-compare", prompt: "CapCut, Premiere hay AI editor cho người mới?", listed: ["capcut", "premiere", "ai"] },
+    { kit: "option-compare", prompt: "Học tiếng Anh bằng app, trung tâm hay gia sư?", listed: ["app", "trung", "gia"] },
   ];
   for (const r of runs) {
     const dir = tmpDir(`board-${r.kit}-`);
@@ -364,7 +440,8 @@ if (process.argv.includes("--live") && !ONLY.length) {
       const n = scenesIn.length - 2;
       const hook = N(scenesIn[0].voiceover);
       const noun = /lựa chọn/.test(hook) ? "lựa chọn" : /(^|\s)cách(\s|$|[,.])/.test(hook) ? "cách" : null;
-      checkOC(label, sb, scenesIn, { expectN: n, hookNoun: noun });
+      checkOC(label, sb, scenesIn, { expectN: n, hookNoun: noun, firstWords: r.listed || null });
+      if (r.listed) rec(`${label}: đúng ${r.listed.length} lựa chọn người dùng nêu, không bịa thêm`, n === r.listed.length && (sb.options || []).length === r.listed.length, (sb.options || []).map((o) => o.name).join("/"));
       const m = hook.match(/(^|\s)(hai|ba|bốn|năm|\d+)\s+(cách|lựa chọn|phương án|công cụ|ứng dụng|app|loại|kiểu|lối)/);
       const val = m ? ({ hai: 2, ba: 3, bốn: 4, năm: 5 }[m[2]] ?? Number(m[2])) : null;
       rec(`${label}: số lựa chọn trong lời hook = số cột (${n})`, val === null || val === n, `hook: "${scenesIn[0].voiceover}"`);

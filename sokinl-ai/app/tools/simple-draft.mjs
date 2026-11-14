@@ -20,6 +20,7 @@ import { detectIntent } from "../router.mjs";
 import { KITS } from "../kits.mjs";
 import { getKitViralPromptBlock } from "./viral-kits-engine.mjs";
 import { validateDraft } from "./draft-validate.mjs";
+import { boardPromptSpec, listedOptions, normalizeTechBoard, normalizeOptionCompareBoard, fixCountWords, cleanAnchors, spokenTokens } from "./board-contract.mjs";
 import { factsMarkdown } from "./research.mjs";
 
 // Tên nền tảng là tên riêng: người bán nói "nhắn Zalo", "đặt trên Shopee", "đăng TikTok" thì
@@ -687,6 +688,15 @@ VÍ DỤ MẪU VỀ VĂN PHONG (chỉ bắt chước cách viết + cách nêu s
 - Giữ đúng giá trị như đề (350k, 65W, 0.02mm…); hệ thống sẽ đọc số hộ bạn.`
     : "";
 
+  // Hợp đồng "board" (bảng hình) chỉ dạy cho 2 kit có bộ dựng bảng: tech + option-compare.
+  const boardSpec = boardPromptSpec(kit, { sceneCount });
+  const boardBlock = boardSpec ? `\n\n${boardSpec}` : "";
+  // Kit option-compare: đề bài đã nêu đúng 3–4 lựa chọn thì chốt danh sách đó, không cho LLM bịa thêm.
+  const listedNames = kit === "option-compare" ? listedOptions(prompt) : [];
+  const listedBlock = listedNames.length >= 3 && listedNames.length <= 4
+    ? `\n\nNgười dùng đã nêu đúng ${listedNames.length} lựa chọn: ${listedNames.join(", ")}. Chỉ so sánh đúng các lựa chọn này theo thứ tự đó, KHÔNG thêm lựa chọn khác; "options" dùng đúng các tên này.`
+    : "";
+
   return `Viết kịch bản video dọc ${sceneCount} cảnh cho bộ dựng "${kit}".
 
 Dàn cảnh bắt buộc:
@@ -702,7 +712,7 @@ ${budget
     : `- Mỗi "voiceover": 8–11 từ (TUYỆT ĐỐI không quá 11 từ; đếm trên câu viết gốc, trước khi số được đọc thành chữ).`}
 - Mỗi "on_screen_text": 3–6 từ, dưới 40 ký tự, KHÔNG trùng nguyên văn voiceover.
 - "voiceover"/"on_screen_text" giữ ĐÚNG chính tả thương hiệu, thuật ngữ, số (Wi-Fi 7, AI, CapCut, 9,6 Gbps); KHÔNG phiên âm vào đó. Cách đọc tiếng Việt để ở trường gốc "pronounce": { "<thuật ngữ y như trong lời đọc>": "<cách đọc>" }; không có thuật ngữ khó đọc thì "pronounce": {}.
-- Trả về đúng ${sceneCount} phần tử trong "scenes".`;
+- Trả về đúng ${sceneCount} phần tử trong "scenes".${boardBlock}${listedBlock}`;
 }
 
 /**
@@ -1032,109 +1042,28 @@ export function farmStoryboard(ids, voiceoverLines = [], onScreenLines = [], med
 }
 
 export function techStoryboard(ids, voiceoverLines = [], onScreenLines = [], title = "", intent = "knowledge") {
-  const ostAt = (i, fallback) => cleanOnScreenLine(onScreenLines[i] || fallback);
-  const n = ids.length;
-  const scenes = [];
-
-  scenes.push({
-    id: ids[0],
-    type: "title",
-    title: ostAt(0, title || "Một ý cần hiểu"),
-    sub: "Tóm tắt nhanh",
-    source: "",
-  });
-
-  for (let i = 1; i < n - 1; i++) {
-    const id = ids[i];
-    if (i === 1) {
-      scenes.push({
-        id,
-        type: "flow",
-        steps: [
-          { label: "01", text: ostAt(1, "Khởi tạo") },
-          { label: "02", text: ostAt(2, "Xử lý") },
-        ],
-      });
-    } else {
-      scenes.push({
-        id,
-        type: "segments",
-        title: "Chi tiết",
-        parts: [{ text: ostAt(i, "Đặc tính kỹ thuật") }],
-      });
-    }
-  }
-
-  if (n > 1) {
-    const lastId = ids[n - 1];
-    const ctaText = intent === "sales" ? "Nhắn tin để nhận tư vấn" : "Lưu video để xem lại";
-    scenes.push({
-      id: lastId,
-      type: "outro",
-      question: ostAt(n - 1, "Bạn thấy thế nào?"),
-      cta: ctaText,
-      credit: "SoKinL Studio",
-    });
-  }
-
-  return { scenes };
+  const scenes = (Array.isArray(ids) ? ids : []).map((id, i) => ({
+    id,
+    voiceover: voiceoverLines[i] || "",
+    on_screen_text: onScreenLines[i] || "",
+  }));
+  const norm = normalizeTechBoard({ scenes, boards: [], title, intent });
+  return { scenes: norm.scenes };
 }
 
 /**
- * Option-compare storyboard: the kit's own scene vocabulary (stack → option… → pick),
- * NOT the farm hook/label/tips cards.
+ * Option-compare storyboard: the kit's own scene vocabulary (stack -> option... -> pick),
+ * NOT the farm hook/label/tips cards. Thân hàm đi qua cùng normalizer với đường LLM.
  */
 export function optionCompareStoryboard(ids, voiceoverLines = [], onScreenLines = [], title = "", intent = "comparison") {
-  const ostAt = (i, fallback) => cleanOnScreenLine(onScreenLines[i] || fallback);
-  const n = ids.length;
-  const scenes = [];
-  if (!n) return { options: [], scenes };
-
-  // Top-level options là thứ oc-core.js đọc (board().options); thiếu nó thì renderer ném
-  // `storyboard "options" must list 3 or 4 options, got 0` — gốc ca 06h 13/11. Tên lấy từ
-  // on-screen text của chính cảnh option, icon theo thứ tự palette opt-1..opt-4.
-  const optionScenes = [];
-  const options = ids.slice(1, -1).map((_, i) => ({
-    name: clipWords((ostAt(i + 1, `Cách ${i + 1}`) || "").toUpperCase(), 20) || `CÁCH ${i + 1}`,
-    icon: ["globe", "layers", "smartphone", "search", "cpu", "shield", "clock", "zap"][i % 8],
+  const scenes = (Array.isArray(ids) ? ids : []).map((id, i) => ({
+    id,
+    voiceover: voiceoverLines[i] || "",
+    on_screen_text: onScreenLines[i] || "",
   }));
-
-  scenes.push({
-    id: ids[0],
-    type: "stack",
-    count: { unit: "CÁCH" },
-    // Mỗi item là MỘT lựa chọn: pick/outro không nằm trong dải cột của stack.
-    items: ids.slice(1, -1).map((_, i) => ({ opt: i + 1, at: `cach-${i + 1}` })),
-    alert: { text: ostAt(0, "DỄ CHỌN NHẦM"), at: "nhầm" },
-  });
-
-  for (let i = 1; i < n - 1; i++) {
-    optionScenes.push({
-      id: ids[i],
-      type: "option",
-      opt: i,
-      at: `cach-${i + 1}`,
-      chips: [
-        { text: ostAt(i, `Lựa chọn ${i + 1}`), at: "chọn" },
-        { text: "ĐÁNG THỬ", at: "thử" },
-      ],
-    });
-  }
-  scenes.push(...optionScenes);
-
-  const lastId = ids[n - 1];
-  if (intent === "knowledge") {
-    scenes.push({ id: lastId, type: "outro", line: ostAt(n - 1, title || "Chọn đúng cách") });
-  } else {
-    scenes.push({
-      id: lastId,
-      type: "pick",
-      title: { text: "CHỌN NHANH", at: "chọn" },
-      rows: ids.slice(1, -1).map((_, i) => ({ opt: i + 1, text: ostAt(i + 1, `Cách ${i + 1}`), at: "chọn" })),
-    });
-  }
-
-  return { options, scenes };
+  if (!scenes.length) return { options: [], scenes };
+  const norm = normalizeOptionCompareBoard({ scenes, boards: [], options: [], title, intent });
+  return { options: norm.options, scenes: norm.scenes };
 }
 
 /** Từ vựng loại cảnh của kit comic (theme agentvid-motion-comic-hype-9x16). */
@@ -1660,7 +1589,26 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
   const sales = (kit === "farm" || kit === "product-promo") && (intentPreview === "sales" || !!product?.channel || !!product?.price);
   // Ngân sách chữ là nguồn duy nhất cho số cảnh + tổng từ: prompt, cổng word-rate và vòng thử
   // lại đều đọc từ đây, nên kịch bản không còn ra 41 từ cho một video runtime 35.
-  const budget = draftBudget({ kit, runtime, sales });
+  const budgetBase = draftBudget({ kit, runtime, sales });
+  // Kit option-compare: người dùng đã nêu đúng 3–4 lựa chọn thì số cảnh đi theo danh sách đó
+  // (mỗi lựa chọn 1 cảnh giữa), KHÔNG để LLM bịa thêm cột. Tổng từ giữ nguyên ngân sách, chỉ
+  // chia lại số từ/cảnh theo số cảnh mới.
+  const listed = kit === "option-compare" ? listedOptions(prompt) : [];
+  const listedOverride = listed.length >= 3 && listed.length <= 4;
+  let budget = budgetBase;
+  if (listedOverride) {
+    const nextCount = listed.length + 2;
+    const avg = budgetBase.wordsTotal / nextCount;
+    const min = Math.max(8, Math.floor(avg * 0.8));
+    const max = Math.max(min, Math.min(40, Math.ceil(avg * 1.2)));
+    const sec = Math.max(1, Number(runtime) || 30);
+    budget = {
+      ...budgetBase,
+      sceneCount: nextCount,
+      wordsPerScene: [min, max],
+      secondsPerScene: Math.round((sec / nextCount) * 100) / 100,
+    };
+  }
   const sceneCount = budget.sceneCount;
   // Trần từ/cảnh: cho phép 1–2 câu ngắn cộng lại đúng ngân sách, không cắt còn 13 từ như cũ.
   const sceneCap = budget.wordsPerScene[1];
@@ -1689,6 +1637,8 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
   let editorialCore = null;
   let hookSelection = null;
   let modelPronounce = {};
+  // "options" gốc JSON của option-compare (LLM trả) — chỉ dùng cho storyboard, không ghi script.json.
+  let llmOptions = [];
   let scenes = [];
   // Sổ ghi vòng viết: số lần gọi LLM, lỗi cứng/mềm của bản được nhận — đổ vào data/quality.json để
   // Claude nghiệm thu tốc độ mà không phải đọc log dài.
@@ -1717,8 +1667,10 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
         let feedback = "";
 
         for (let attempt = 0; attempt < DRAFT_MAX_LLM_CALLS; attempt++) {
-          const userPrompt = buildDraftUserPrompt({ kit, intent, sceneCount, prompt, feedback, mandatoryTokens, plan, factsBlock, budget, story });
-          const systemPrompt = getDraftSystemPrompt(kit, intent, { shortform: !!plan, budget, story });
+          // Danh sách lựa chọn đã chốt số cảnh: bỏ dàn ý planShortform để prompt không mâu thuẫn số cảnh.
+          const promptPlan = listedOverride ? null : plan;
+          const userPrompt = buildDraftUserPrompt({ kit, intent, sceneCount, prompt, feedback, mandatoryTokens, plan: promptPlan, factsBlock, budget, story });
+          const systemPrompt = getDraftSystemPrompt(kit, intent, { shortform: !!promptPlan, budget, story });
           // Một đường duy nhất: cổng chung tools/llm/gateway.mjs (deepseek/deepseek-v4.1-flash).
           const messages = [
             { role: "system", content: systemPrompt },
@@ -1759,6 +1711,7 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
         if (best?.parsed && Array.isArray(best.parsed.scenes) && best.parsed.scenes.length >= 3) {
           const parsed = best.parsed;
           modelPronounce = parsed.pronounce && typeof parsed.pronounce === "object" && !Array.isArray(parsed.pronounce) ? parsed.pronounce : {};
+          llmOptions = Array.isArray(parsed.options) ? parsed.options : [];
           title = clipWords(parsed.title || cleanText(prompt) || "Video mới", 50);
           shortTitle = clipWords(title, 24);
           editorialCore = parsed.editorial_core || null;
@@ -1790,7 +1743,9 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
               voiceover: vo,
               on_screen_text: ost,
               lines: [{ text: vo }],
-              ...(idx === parsed.scenes.length - 1 ? { outro: kit === "tech" } : {}),
+              // "board" chỉ sống trong bộ nhớ tới bước dựng storyboard; script.json ghi trường tường minh.
+              board: s.board ?? null,
+              ...(idx === Math.min(parsed.scenes.length, sceneCount) - 1 ? { outro: kit === "tech" } : {}),
             };
           });
 
@@ -1798,7 +1753,9 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
           const fillers = kit === "tech"
             ? ["Điểm chính bạn cần nắm.", "Cách nó vận hành thực tế.", "Một ví dụ rất dễ thấy.", "Lưu ý quan trọng cần nhớ.", "Tóm lại trong một câu."]
             : ["Mỗi công đoạn đều làm kỹ.", "Nguyên liệu chọn mỗi ngày.", "Dùng được cho bữa nhỏ.", "Đóng gói gọn, dễ bảo quản.", "Cần thì nhắn người bán."];
-          while (scenes.length < sceneCount) {
+          const boardMinScenes = kit === "tech" ? 4 : kit === "option-compare" ? 5 : sceneCount;
+          const keepLlmSceneCount = (kit === "tech" || kit === "option-compare") && scenes.length >= boardMinScenes && scenes.length < sceneCount;
+          while (!keepLlmSceneCount && scenes.length < sceneCount) {
             const idx = scenes.length;
             const vo = cleanSpokenLine(fillers[idx % fillers.length], { display: true });
             const ost = cleanOnScreenLine(vo.split(" ").slice(0, 3).join(" "), "Chi tiết");
@@ -1868,6 +1825,19 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
   // Bảng phát âm ghi vào script.json: bảng mặc định (CHỈ từ có trong lời đọc) < model trả.
   const pronounce = mergePronounce({ text: scenes.map((s) => s.voiceover || "").join(" \n "), model: modelPronounce });
 
+  // option-compare: hook phải nói ĐÚNG số cột của bảng. Số cột = số cảnh giữa (sceneCount - 2),
+  // không phải con số LLM tự viết trong hook. Sửa tất định trước khi dựng script + storyboard.
+  if (kit === "option-compare" && scenes.length >= 3) {
+    const nCols = scenes.length - 2;
+    const first = scenes[0];
+    const fixHook = (t) => (typeof t === "string" ? fixCountWords(t, nCols) : t);
+    first.voiceover = fixHook(first.voiceover);
+    first.on_screen_text = fixHook(first.on_screen_text);
+    if (Array.isArray(first.lines)) {
+      first.lines = first.lines.map((l) => (l && typeof l === "object" ? { ...l, text: fixHook(l.text) } : l));
+    }
+  }
+
   const sceneVoLines = scenes.map((s) => s.voiceover || s.lines?.[0]?.text || "");
   const sceneOstLines = scenes.map((s) => s.on_screen_text || "");
 
@@ -1915,13 +1885,29 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
   } catch {}
 
   const ids = scenes.map((s) => s.id);
-  let storyboard = kit === "tech"
-    ? techStoryboard(ids, sceneVoLines, sceneOstLines, title, intent)
-    : kit === "option-compare"
-      ? optionCompareStoryboard(ids, sceneVoLines, sceneOstLines, title, intent)
-      : kit === "comic"
-        ? comicStoryboard(ids, sceneVoLines, sceneOstLines, title, ctaLine)
-        : farmStoryboard(ids, sceneVoLines, sceneOstLines, media, shortTitle, price, ctaLine, hintLine, scenes.map((x) => x.scene_type || x.type), existsSync(path.join(dir, "assets", "media", "clip.mp4")));
+  // Hợp đồng bảng hình: board LLM sống trong bộ nhớ tới đây rồi được normalizer vá/thay thế bằng
+  // dự phòng tất định. Kit khác giữ nguyên builder cũ.
+  const boardInput = scenes.map((s) => ({ id: s.id, voiceover: s.voiceover, on_screen_text: s.on_screen_text }));
+  const boardsIn = scenes.map((s) => s.board || null);
+  const warnBoardRepairs = (repairs) => {
+    if (Array.isArray(repairs) && repairs.length) {
+      console.warn(`[simple-draft] board: ${repairs.length} chỗ vá — ${repairs.slice(0, 3).join(" · ")}`);
+    }
+  };
+  let storyboard;
+  if (kit === "tech" && boardInput.length) {
+    const norm = normalizeTechBoard({ scenes: boardInput, boards: boardsIn, title, intent });
+    warnBoardRepairs(norm.repairs);
+    storyboard = norm.scenes.length ? { scenes: norm.scenes } : techStoryboard(ids, sceneVoLines, sceneOstLines, title, intent);
+  } else if (kit === "option-compare" && boardInput.length >= 3) {
+    const norm = normalizeOptionCompareBoard({ scenes: boardInput, boards: boardsIn, options: llmOptions, title, intent });
+    warnBoardRepairs(norm.repairs);
+    storyboard = norm.scenes.length ? { options: norm.options, scenes: norm.scenes } : optionCompareStoryboard(ids, sceneVoLines, sceneOstLines, title, intent);
+  } else {
+    storyboard = kit === "comic"
+      ? comicStoryboard(ids, sceneVoLines, sceneOstLines, title, ctaLine)
+      : farmStoryboard(ids, sceneVoLines, sceneOstLines, media, shortTitle, price, ctaLine, hintLine, scenes.map((x) => x.scene_type || x.type), existsSync(path.join(dir, "assets", "media", "clip.mp4")));
+  }
 
   // selected_hook ghi lại đúng câu hook đã dùng: sau các lần retry từ-giới-hạn, LLM có thể đổi
   // câu hook, và Gate A đọc metadata này để đối chiếu với s01.
@@ -1945,6 +1931,20 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
     script = draftCheck.script;
     storyboard = draftCheck.storyboard;
     console.warn("[simple-draft] đã tự sửa khuôn nháp (draft-validate)");
+  }
+
+  // draft-validate gán neo tổng hợp "cach-N" cho stack.items, trong khi hợp đồng bảng hình đòi
+  // MỌI neo "at" phải là từ có đọc trong chính cảnh đó. Renderer stack chỉ đọc items[].opt và
+  // runtime tự chia đều thời điểm khi thiếu neo, nên bỏ neo không đọc được là an toàn.
+  if (kit === "option-compare" && Array.isArray(storyboard.scenes)) {
+    const stack = storyboard.scenes.find((s) => s && s.type === "stack");
+    if (stack && storyboard.options?.length) {
+      const tokens = spokenTokens(script.scenes?.[0]?.voiceover || "");
+      storyboard = {
+        ...storyboard,
+        scenes: storyboard.scenes.map((s) => (s && s.type === "stack" ? cleanAnchors(s, tokens, [], String(s.id || "s01")) : s)),
+      };
+    }
   }
 
   writeFileSync(scriptPath, JSON.stringify(script, null, 2) + "\n");

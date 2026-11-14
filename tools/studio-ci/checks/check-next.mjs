@@ -76,7 +76,8 @@ try {
     p = await open(1440, 900, url("?dry=1"));
     await typeInto(p, "#say", PROMPT);
     await p.click("#go");
-    await p.waitForFunction(() => !!document.body.dataset.dryBuild, { timeout: 12000 }).catch(() => {});
+    // Chọn kiểu bằng LLM được phép tới 20 s (ROUTE_TIMEOUT_MS, 14/11) → chờ theo điều kiện, tối đa 25 s.
+    await p.waitForFunction(() => !!document.body.dataset.dryBuild, { timeout: 25000 }).catch(() => {});
     const dry = await p.evaluate(() => { try { return JSON.parse(document.body.dataset.dryBuild || "null"); } catch { return "BAD_JSON"; } });
     ok("a08 gõ 1 câu ở trang chủ -> tự dựng (dataset.dryBuild có JSON)", dry && dry !== "BAD_JSON", JSON.stringify(dry));
     ok("a09 kit được chọn cho câu Wi-Fi là tech hoặc option-compare (đều đúng việc)", ["tech", "option-compare"].includes(dry?.kit), dry?.kit);
@@ -96,7 +97,9 @@ try {
     p = await open(1440, 900, url("?dry=1"));
     await typeInto(p, "#say", PROMPT_ASSET);
     await p.click("#go");
-    await sleep(6000);
+    // Không ngủ cố định 6 s: chờ tới khi có quyết định (tự dựng hoặc hiện nhắc thêm ảnh), tối đa 25 s.
+    await p.waitForFunction(() => !!document.body.dataset.dryBuild || (() => { const e = document.querySelector("#needAssets"); return !!e && !e.hidden && e.offsetParent !== null; })(), { timeout: 25000 }).catch(() => {});
+    await sleep(500);
     const dry2 = await p.evaluate(() => document.body.dataset.dryBuild || "");
     const need = await vis(p, "#needAssets");
     const carried = await p.evaluate(() => document.querySelector("#wsPrompt")?.value || "");

@@ -23,8 +23,10 @@ import {
 } from "./projects.mjs";
 import { envFor, preflight } from "./preflight.mjs";
 import { validateDraft } from "./tools/draft-validate.mjs";
+import { reviewDraft } from "./tools/content-review.mjs";
 import { routeRequest, routeForKit } from "./router.mjs";
 import { routeWithLlm, kitNeedsAssets, ROUTE_TIMEOUT_MS } from "./route-llm.mjs";
+import { dedupeKey, createSubmitDedupe } from "./submit-dedupe.mjs";
 import { makeAccessGate } from "./access.mjs";
 import { resolveBackend, runReview, writePacket } from "./reviewer.mjs";
 import { emitHouseActivity } from "./house-activity.mjs";
@@ -98,6 +100,9 @@ import {
   MCP_TOOLS,
   handleMcpJsonRpc,
 } from "./mcp-server.mjs";
+
+// Sổ chặn nộp trùng của POST /api/quickstart: 120 s, tối đa 500 mục, chỉ trong RAM tiến trình.
+const quickstartDedupe = createSubmitDedupe();
 
 let editValidateMod = null;
 async function getEditValidate() {
@@ -698,6 +703,14 @@ runner.registerCustom("quickstart-media", async (ctx) => {
 // vẫn sai thì job failed ngay với thông báo đọc được, không để tới timeline/render mới chết.
 const DRAFT_VALIDATE_KITS = new Set(["farm", "tech", "option-compare", "comic", "product-promo", "life-problem", "english-learning"]);
 
+// Cờ bật/tắt độc lập: đọc lại MỖI LẦN chạy job (giống data/site.json) để đổi hành vi không cần restart.
+// File thiếu/hỏng → bật cả hai (mặc định an toàn: vẫn tìm hiểu + vẫn duyệt trước render).
+const PIPELINE_FLAGS_FILE = path.join(STUDIO_DIR, "data", "pipeline.json");
+function readPipelineFlags() {
+  const raw = readJsonSafe(PIPELINE_FLAGS_FILE, {}) || {};
+  return { research: raw.research !== false, preReview: raw.preReview !== false };
+}
+
 runner.registerCustom("validate-draft", async (ctx) => {
   const dir = ctx.projectDir;
   const detail = projectDetail(ctx.job.projectId);
@@ -757,6 +770,90 @@ runner.registerCustom("validate-draft", async (ctx) => {
   ctx.log(`✓ khuôn nháp khớp kit ${kitId} (sau 1 lần viết lại)`, "system");
 });
 
+// Duyệt nội dung TRƯỚC render: kịch bản bịa/lạc đề/sai dấu bị chặn ngay sau validate-draft,
+// không để tốn 10+ phút render rồi vẫn giao MP4 (ca hesman 13/11). LLM lỗi → skip, không chặn oan.
+runner.registerCustom("content-review", async (ctx) => {
+  const dir = ctx.projectDir;
+  const detail = projectDetail(ctx.job.projectId);
+  const kitId = detail.kit;
+  if (!DRAFT_KITS.has(kitId)) {
+    ctx.log(`bỏ qua duyệt nội dung trước dựng: kit ${kitId} không do LLM viết kịch bản`, "system");
+    return;
+  }
+  if (!readPipelineFlags().preReview) {
+    ctx.log("đã tắt duyệt nội dung trước dựng (data/pipeline.json)", "system");
+    return;
+  }
+  const intake = readJsonSafe(path.join(dir, "data", "intake.json"), {}) || {};
+  const prompt = String(intake.prompt || detail.title || "").trim();
+  const rootScript = ROOT_SCRIPT_KITS.has(kitId);
+  const scriptPath = path.join(dir, rootScript ? "script.json" : "data/script.json");
+  const storyboardPath = path.join(dir, "data", "storyboard.json");
+  const record = (attempt, review) => {
+    try {
+      mkdirSync(path.join(dir, "review"), { recursive: true });
+      writeJsonAtomic(path.join(dir, "review", "content-prereview.json"), {
+        at: new Date().toISOString(),
+        kit: kitId,
+        prompt,
+        attempt,
+        verdict: review.verdict,
+        blocking: review.blocking,
+        minor: review.minor,
+        reason: review.reason || "",
+        ms: review.ms,
+      });
+    } catch {}
+  };
+
+  let review = await reviewDraft({ dir, prompt, kitId });
+  record(1, review);
+  if (review.verdict === "pass") {
+    ctx.log(`✓ duyệt nội dung trước dựng: đạt (${review.ms} ms)`, "system");
+    return;
+  }
+  if (review.verdict === "skip") {
+    ctx.log(`⚠ duyệt nội dung trước dựng: bỏ qua (${review.reason || "LLM lỗi"}) — vẫn đi tiếp`, "warn");
+    return;
+  }
+  ctx.log(`↻ duyệt nội dung chưa đạt: ${review.blocking.join("; ")} — cho LLM viết lại 1 lần`, "warn");
+  if (DRAFT_KITS.has(kitId)) {
+    const rewritePrompt = `${prompt || detail.title || kitId} — Viết lại, sửa các lỗi: ${review.blocking.join("; ")}`;
+    const r = await execFileAsync(
+      "node",
+      [path.join(APP_DIR, "tools", "simple-draft.mjs"), "--project", dir, "--kit", kitId, "--prompt", rewritePrompt],
+      { cwd: dir, env: envFor(), timeout: 6 * 60 * 1000 },
+    );
+    if (!r.ok) {
+      ctx.log(`viết lại kịch bản lỗi: ${String(r.stderr || r.stdout || "").slice(-300)}`, "err");
+    } else {
+      const draftNow = { script: readJsonSafe(scriptPath, {}) || {}, storyboard: readJsonSafe(storyboardPath, {}) || {} };
+      const check = validateDraft(kitId, draftNow.script, draftNow.storyboard);
+      if (check.repaired) {
+        writeJsonAtomic(scriptPath, check.script);
+        if (existsSync(storyboardPath)) writeJsonAtomic(storyboardPath, check.storyboard);
+      }
+      if (!check.ok) ctx.log(`kịch bản viết lại vẫn sai khuôn kit ${kitId}: ${check.errors.join("; ")}`, "warn");
+      review = await reviewDraft({ dir, prompt, kitId });
+      record(2, review);
+    }
+  }
+  if (review.verdict === "pass") {
+    ctx.log(`✓ duyệt nội dung trước dựng: đạt sau 1 lần viết lại (${review.ms} ms)`, "system");
+    return;
+  }
+  if (review.verdict === "skip") {
+    ctx.log(`⚠ duyệt nội dung trước dựng sau khi viết lại: bỏ qua (${review.reason || "LLM lỗi"}) — vẫn đi tiếp`, "warn");
+    return;
+  }
+  throw Object.assign(
+    new Error(
+      `Kịch bản chưa đạt duyệt nội dung: ${review.blocking.join("; ") || "không đạt"}. Studio dừng trước khi dựng để không giao video sai. Hãy thêm thông tin/nguồn rồi thử lại.`,
+    ),
+    { code: "content_review_fail" },
+  );
+});
+
 runner.registerCustom("quickstart-draft", async (ctx) => {
   const dir = ctx.projectDir;
   const meta = ctx.meta || {};
@@ -771,6 +868,18 @@ runner.registerCustom("quickstart-draft", async (ctx) => {
   const personaMode = meta.personaMode === "marketer" ? "marketer" : "casual";
 
   if (DRAFT_KITS.has(kitId)) {
+    // Nối bước tìm hiểu có nguồn vào trước khi viết kịch bản: research.json + facts.md đã có sẵn,
+    // trước đây không ai gọi nên LLM viết tay không nguồn. Lỗi/hết giờ thì ghi log rồi đi tiếp.
+    if (readPipelineFlags().research) {
+      const rr = await execFileAsync(
+        "node",
+        [path.join(APP_DIR, "tools", "research.mjs"), "--project", dir, "--prompt", productLine, "--kit", kitId],
+        { cwd: dir, env: envFor(), timeout: 90 * 1000 },
+      );
+      const line = String(rr.stdout || rr.stderr || "").trim().split("\n").filter(Boolean).pop() || "";
+      if (rr.ok) ctx.log(`✓ tìm hiểu trước khi viết: ${line.slice(0, 300)}`, "system");
+      else ctx.log(`⚠ tìm hiểu lỗi (vẫn viết kịch bản tiếp): ${line.slice(0, 300)}`, "warn");
+    }
     const r = await execFileAsync(
       "node",
       [
@@ -1249,11 +1358,15 @@ route("POST", /^\/api\/route$/, async (req, res) => {
   // API mới { prompt, hasFiles?, aspect? } → trả phẳng { ok, kit, style, reason, ... }.
   // Client cũ gửi { request, kit? } vẫn đi đường cũ và nhận { route } như trước.
   if (prompt) {
+    const t0 = Date.now();
     const hasFiles = !!body.hasFiles;
     const routeOpts = {
       hasFiles,
       aspect: body.aspect ? String(body.aspect) : undefined,
     };
+    let result = null;
+    let source = "rules";
+    let confidence = null;
     // Thử LLM trước; `SOKINL_ROUTE_LLM=0` tắt hẳn, `SOKINL_SMOKE=1` không gọi mạng.
     if (process.env.SOKINL_ROUTE_LLM !== "0" && process.env.SOKINL_SMOKE !== "1") {
       const picked = await routeWithLlm(prompt, { hasFiles, timeoutMs: routeLlmTimeoutMs() });
@@ -1263,17 +1376,41 @@ route("POST", /^\/api\/route$/, async (req, res) => {
         // `routeForKit()` không chạy prefilter; lấy danh sách dự phòng từ đường từ khoá (rẻ, local).
         const pool = routeRequest(prompt, routeOpts).prefilter?.passed || [];
         const alternatives = [...new Set((picked.alt ? [picked.alt, ...pool] : pool).filter((id) => id !== picked.kit && KITS[id]))];
-        return json(res, 200, {
+        result = {
           ...payload,
           reason: picked.reason || payload.reason,
           needAssets: kitNeedsAssets(picked.kit) && !hasFiles,
           alternatives,
           source: "llm",
-        });
+        };
+        source = "llm";
+        confidence = routed.confidence ?? null;
       }
     }
-    const route = routeRequest(prompt, routeOpts);
-    return json(res, 200, { ...buildRoutePayload(route), source: "rules" });
+    if (!result) {
+      const route = routeRequest(prompt, routeOpts);
+      result = { ...buildRoutePayload(route), source: "rules" };
+      confidence = route.confidence ?? null;
+    }
+    // Sổ chọn kiểu cho trang Vận hành: ghi nối tiếp, bất đồng bộ, lỗi thì bỏ qua (không chặn phản hồi).
+    // SOKINL_SMOKE=1 KHÔNG ghi: instance thử không được đổ dòng giả vào sổ thật mà trang Vận hành đọc.
+    if (!SMOKE_MODE) {
+      try {
+        const logDir = path.join(WORKSPACE, ".studio");
+        mkdirSync(logDir, { recursive: true });
+        const line = JSON.stringify({
+          at: new Date().toISOString(),
+          clientId: req.clientId || null,
+          prompt: prompt.slice(0, 300),
+          kit: result.kit || null,
+          source,
+          confidence: confidence ?? null,
+          ms: Date.now() - t0,
+        }) + "\n";
+        createWriteStream(path.join(logDir, "route-log.jsonl"), { flags: "a" }).on("error", () => {}).end(line);
+      } catch {}
+    }
+    return json(res, 200, result);
   }
   if (body.prompt !== undefined && !prompt) return json(res, 400, { ok: false, error: "prompt rỗng" });
   const request = String(body.request || "").trim();
@@ -1369,6 +1506,19 @@ route("POST", /^\/api\/quickstart$/, async (req, res) => {
   if (!kit) throw Object.assign(new Error(`kit "${kitId}" không có`), { status: 400 });
   const styleId = body.style && kit.styles.some((s) => s.id === body.style) ? body.style : route.style && kit.styles.some((s) => s.id === route.style) ? route.style : kit.styleDefault;
   const voiceId = (kit.voices && kit.voices[route.language || "vi"]) || route.voice;
+  // Chặn nộp trùng ở MÁY CHỦ (2 tab / bấm lại sau lỗi): cùng clientId + câu + kit + style, không kèm file.
+  // Có file thì luôn cho qua (mỗi lần tải file là một ý định mới).
+  const submitKey = dedupeKey({
+    clientId: req.clientId,
+    prompt,
+    kit: kitId,
+    style: styleId,
+    hasFiles: files.length > 0 || driveLinks.length > 0,
+  });
+  if (submitKey) {
+    const first = quickstartDedupe.get(submitKey);
+    if (first) return json(res, 200, { ...first, deduped: true });
+  }
   const base = slugFromText(body.title || prompt || files[0]?.name || "video-moi");
   let slug = base;
   let n = 2;
@@ -1486,14 +1636,17 @@ route("POST", /^\/api\/quickstart$/, async (req, res) => {
     });
   }
 
-  json(res, 201, {
+  const responseBody = {
     ok: true,
     route: { ...route, kit: kitId, style: styleId, playbookId, styleId: framejamStyleId },
     project: projectDetail(id),
     job: formatJobForResponse(job),
     steps: job.steps,
     intake,
-  });
+  };
+  // Chỉ nhớ sau khi đã có job thật: lần trả 200 lỗi ở trên không được chặn lần thử lại.
+  if (submitKey) quickstartDedupe.remember(submitKey, responseBody);
+  json(res, 201, responseBody);
 });
 
 route("GET", /^\/api\/projects\/([a-z0-9-]+)\/intake$/, async (req, res, [id]) => {
@@ -1766,9 +1919,31 @@ route("POST", /^\/api\/projects\/([a-z0-9-]+)\/auto-build$/, async (req, res, [i
   // Body tuỳ chọn: {"review": false} để tắt reviewer cho lần build này.
   const body = await readJsonBody(req).catch(() => ({}));
   const dir = safeProjectDir(id);
+  // Đã có job auto-build của chính project này đang chờ/chạy → trả lại job đó, KHÔNG tạo job mới.
+  // Build + render tốn hàng phút: bấm 2 lần (2 tab, hoặc bấm lại khi màn hình tưởng treo) là 2 suất render.
+  const activeAutoBuild = (() => {
+    const seen = new Set();
+    const candidates = [];
+    const add = (j) => {
+      if (!j || !j.id || seen.has(j.id)) return;
+      seen.add(j.id);
+      candidates.push(j);
+    };
+    for (const j of runner.jobs?.values?.() || []) add(j);
+    try {
+      for (const j of getJournal().list({ limit: 100 })) add(j);
+    } catch {}
+    return candidates
+      .filter((j) => j.projectId === id && j.action === "auto-build" && (j.state === "running" || j.state === "queued"))
+      .sort((a, b) => new Date(b.startedAt || 0) - new Date(a.startedAt || 0))[0] || null;
+  })();
+  if (activeAutoBuild) {
+    return json(res, 200, { job: formatJobForResponse(activeAutoBuild), steps: activeAutoBuild.steps || [], deduped: true });
+  }
   const detail = projectDetail(id);
   const kit = KITS[detail.kit];
   if (!kit) throw Object.assign(new Error("kit không có"), { status: 400 });
+  const pipelineFlags = readPipelineFlags();
   await ensureProjectBasics(dir, detail.kit);
   const files = new Set(detail.files);
   const all = resolveKitSteps(kit, files, { voiceOn: Boolean(detail.voiceOn), dir });
@@ -1782,6 +1957,10 @@ route("POST", /^\/api\/projects\/([a-z0-9-]+)\/auto-build$/, async (req, res, [i
   };
   const steps = [
     { id: "validate-draft", label: "Kiểm khuôn nháp (schema kit, tự sửa/viết lại 1 lần)", custom: "validate-draft" },
+    // Duyệt nội dung ngay sau khi nháp đúng khuôn, TRƯỚC mọi bước dựng/render.
+    ...(pipelineFlags.preReview && body.review !== false && body.review !== "0"
+      ? [{ id: "content-review", label: "Duyệt nội dung trước khi dựng (AI)", custom: "content-review" }]
+      : []),
     ...all.filter((s) => !["render", "deliver"].includes(s.id)).map((s) => (["gateA", "gateB"].includes(s.id) ? { ...s, soft: true } : s)),
     ...(renderStep
       ? [{ ...renderStep, cmd: renderStep.cmd.replace(/\s*--require-review/g, ""), label: "Render + verify (không stamp nếu gate fail)" }]

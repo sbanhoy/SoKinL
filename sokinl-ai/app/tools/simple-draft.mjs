@@ -1,12 +1,11 @@
 // Create a broadcast-grade first draft (script.json + storyboard.json) for SoKinL Studio.
-// Uses agy CLI (Gemini.app/Antigravity) or Ollama (gemma4:e4b-it-qat) with strict editorial schema,
-// 3-angle hook selection, separate voiceover vs on-screen text, and deterministic regex fallback.
+// Một đường LLM duy nhất: cổng chung tools/llm/gateway.mjs (deepseek/deepseek-v4.1-flash),
+// editorial schema chặt, hook 3 góc, tách voiceover vs on-screen text, fallback regex tất định.
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import os from "node:os";
 import { fileURLToPath } from "node:url";
-import { spawn } from "node:child_process";
+import { chat } from "../../../tools/llm/gateway.mjs";
 import { normalizeSpokenNumbers, countWords, truncateWords } from "./spoken-vietnamese.mjs";
 import {
   checkWordRate,
@@ -21,6 +20,7 @@ import { detectIntent } from "../router.mjs";
 import { KITS } from "../kits.mjs";
 import { getKitViralPromptBlock } from "./viral-kits-engine.mjs";
 import { validateDraft } from "./draft-validate.mjs";
+import { factsMarkdown } from "./research.mjs";
 
 // Tên nền tảng là tên riêng: người bán nói "nhắn Zalo", "đặt trên Shopee", "đăng TikTok" thì
 // phải giữ nguyên. Trước đây 3 luật dưới viết lại thành "nhắn tin"/"sàn"/"video ngắn" nên câu
@@ -179,307 +179,28 @@ export function validateHookBait(text) {
 
 const readJson = (p, d = null) => { try { return JSON.parse(readFileSync(p, "utf8")); } catch { return d; } };
 
-// Ollama/Gemma đã gỡ khỏi máy 2026-10-31 — giữ 2 hằng số này chỉ để code cũ không vỡ import.
-export const OLLAMA_URL = process.env.OLLAMA_URL || "http://127.0.0.1:9788/v1/chat/completions";
-export const GEMMA_MODEL = process.env.GEMMA_MODEL || "gemini-3.8-flash-high";
-// Chuỗi LLM cục bộ: proxy Antigravity 9788 -> agy CLI -> command-code (DeepSeek 4.1 Flash).
-export const LOCAL_LLM_URL = process.env.LOCAL_LLM_URL || "http://127.0.0.1:9788/v1/chat/completions";
-export const LOCAL_LLM_MODEL = process.env.LOCAL_LLM_MODEL || "gemini-2.5-flash";
-export const COMMAND_CODE_BIN = process.env.COMMAND_CODE_BIN || "command-code";
-// Luật anh Long 13/11/2026: qua Command Code chỉ dùng deepseek/deepseek-v4.1-flash.
-export const COMMAND_CODE_MODEL = "deepseek/deepseek-v4.1-flash";
-export const AGY_PATH = process.env.AGY_PATH || "/Applications/Gemini.app/Contents/Helpers/agy";
-export const AGY_MODEL = process.env.AGY_MODEL || "gemini-3.8-flash-low";
-
-// agy quota cooldown marker. When the Antigravity account runs out of credits (HTTP 429 /
-// RESOURCE_EXHAUSTED), every later call fails in ~15s. Persisting a short cooldown keeps the
-// server (which spawns a fresh node process per draft) from wasting that time on every request.
-const AGY_COOLDOWN_FILE = path.join(os.tmpdir(), "sokinl-agy-cooldown.json");
-const AGY_COOLDOWN_MS = Number(process.env.AGY_COOLDOWN_MIN || 30) * 60 * 1000;
-
-export function agyCooldownActive() {
-  try {
-    const state = JSON.parse(readFileSync(AGY_COOLDOWN_FILE, "utf8"));
-    if (state && Number(state.until) > Date.now()) return true;
-  } catch {}
-  return false;
-}
-
-function setAgyCooldown(reason = "quota") {
-  try {
-    writeFileSync(AGY_COOLDOWN_FILE, JSON.stringify({ until: Date.now() + AGY_COOLDOWN_MS, reason, at: new Date().toISOString() }));
-  } catch {}
-}
+// Cổng LLM duy nhất (luật anh Long 13/11/2026): deepseek/deepseek-v4.1-flash qua
+// tools/llm/gateway.mjs. Không còn proxy 9788, agy CLI, Cloud LLM hay command-code trực tiếp.
 
 /**
- * Call agy CLI (Gemini.app/Antigravity). Commit 208d638 xoá nhầm hàm này nhưng callGemmaChat
- * vẫn gọi nó, nên mọi draft/refine rơi vào ReferenceError rồi fallback im lặng (2026-11-05).
- * Khôi phục nguyên bản từ c44ed0f.
- */
-export async function callAgyLlm(systemPrompt, userPrompt, { timeoutMs = 60000, model = AGY_MODEL } = {}) {
-  if (!existsSync(AGY_PATH)) return null;
-  if (agyCooldownActive()) return null;
-
-  return new Promise((resolve) => {
-    const fullPrompt = `${systemPrompt}\n\n---\n${userPrompt}`;
-    const child = spawn(AGY_PATH, [
-      "-p", fullPrompt,
-      "--output-format", "json",
-      "--dangerously-skip-permissions",
-      "--print-timeout", "0",
-      "--model", model,
-    ], { stdio: ["ignore", "pipe", "pipe"] });
-
-    let stdout = "";
-    let stderr = "";
-    const timer = setTimeout(() => {
-      try { child.kill("SIGTERM"); } catch {}
-      resolve(null);
-    }, timeoutMs);
-
-    child.stdout.on("data", (d) => { stdout += d; });
-    child.stderr.on("data", (d) => { stderr += d; });
-    child.on("error", () => { clearTimeout(timer); resolve(null); });
-    child.on("close", (code) => {
-      clearTimeout(timer);
-      const exhausted = /RESOURCE_EXHAUSTED|credits balance is too low|code 429|quota/i.test(stderr + stdout);
-      if (exhausted) {
-        setAgyCooldown("quota");
-        return resolve(null);
-      }
-      if (code !== 0) return resolve(null);
-      try {
-        const data = JSON.parse(stdout);
-        resolve(data.status === "SUCCESS" && data.response ? data.response : null);
-      } catch {
-        resolve(null);
-      }
-    });
-  });
-}
-
-/** Key của proxy 9788 (đọc từ .agents/state/gemini-provider.env, không in ra log). */
-function localLlmKey() {
-  if (process.env.ADMIN_API_KEY) return process.env.ADMIN_API_KEY;
-  for (const file of CLOUDCODE_ENV_CANDIDATES) {
-    if (!file || !existsSync(file)) continue;
-    const env = readEnvFile(file);
-    if (env.ADMIN_API_KEY) return env.ADMIN_API_KEY;
-  }
-  return "";
-}
-
-/** Tầng 1: proxy Antigravity 9788 (OpenAI-compatible, 0đ, chạy cùng máy). */
-export async function callProxyLlm(messages, { timeoutMs = 180000, model = LOCAL_LLM_MODEL } = {}) {
-  const key = localLlmKey();
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(new Error(`proxy 9788 timeout ${timeoutMs}ms`)), timeoutMs);
-  try {
-    const res = await fetch(LOCAL_LLM_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", ...(key ? { Authorization: `Bearer ${key}` } : {}) },
-      body: JSON.stringify({ model, messages, temperature: 0.7, max_tokens: 8000, response_format: { type: "json_object" }, stream: false }),
-      signal: controller.signal,
-    });
-    if (!res.ok) return null;
-    const data = await res.json();
-    return data.choices?.[0]?.message?.content || null;
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-/** Tầng 3: command-code cloud với deepseek/deepseek-v4.1-flash — nhận prompt qua stdin. */
-export function callCommandCodeLlm(messages, { timeoutMs = 180000, model = COMMAND_CODE_MODEL } = {}) {
-  const prompt = messages.map((m) => (m.role === "system" ? `[SYSTEM]\n${m.content}` : m.content)).join("\n\n");
-  return new Promise((resolve) => {
-    let child;
-    try {
-      child = spawn(COMMAND_CODE_BIN, ["-p", "-m", model], { stdio: ["pipe", "pipe", "pipe"] });
-    } catch {
-      return resolve(null);
-    }
-    let stdout = "";
-    const timer = setTimeout(() => {
-      try { child.kill("SIGTERM"); } catch {}
-      resolve(null);
-    }, timeoutMs);
-    child.on("error", () => { clearTimeout(timer); resolve(null); });
-    child.stdout.on("data", (d) => { stdout += d; });
-    child.on("close", (code) => {
-      clearTimeout(timer);
-      resolve(code === 0 ? stdout.trim() || null : null);
-    });
-    try { child.stdin.write(prompt); child.stdin.end(); } catch { resolve(null); }
-  });
-}
-
-/**
- * Chuỗi gọi LLM cục bộ: proxy 9788 -> agy CLI -> command-code (deepseek/deepseek-v4.1-flash).
- * Tên `callGemmaChat` giữ lại để /refine-script và Tier 3 không phải sửa call site, nhưng
- * KHÔNG còn gọi Ollama (Gemma 4 đã gỡ 2026-10-31).
+ * Tên `callGemmaChat` giữ lại để server.mjs / framejam-bridge.mjs / viral-kits-engine.mjs /
+ * test-pipeline-upgrade.mjs không phải sửa call site. Ruột là cổng chung, trả về chuỗi nội dung
+ * (kiểu cũ) hoặc null khi cổng lỗi.
  */
 export async function callGemmaChat(messages, opts = {}) {
-  const sys = messages.filter((m) => m.role === "system").map((m) => m.content).join("\n\n");
-  const usr = messages.filter((m) => m.role !== "system").map((m) => m.content).join("\n\n");
-  const got = await callProxyLlm(messages, opts);
-  if (got) return got;
-  if (existsSync(AGY_PATH) && !agyCooldownActive()) {
-    const viaAgy = await callAgyLlm(sys, usr, { timeoutMs: opts.timeoutMs || 90000 });
-    if (viaAgy) return viaAgy;
-  }
-  return callCommandCodeLlm(messages, opts);
-}
-
-/* ------------- Multi-tier LLM: cloud (paid / Cloud Code) → agy (free) → Ollama ------------- */
-export const CLOUD_LLM_PROVIDER = process.env.CLOUD_LLM_PROVIDER || "";
-export const CLOUD_LLM_API_KEY = process.env.CLOUD_LLM_API_KEY || "";
-export const CLOUD_LLM_MODEL = process.env.CLOUD_LLM_MODEL || "";
-export const CLOUD_LLM_BASE_URL = process.env.CLOUD_LLM_BASE_URL || "";
-
-const CLOUD_BASES = {
-  openai: "https://api.openai.com/v1",
-  openrouter: "https://openrouter.ai/api/v1",
-  anthropic: "https://api.anthropic.com/v1",
-  gemini: "https://generativelanguage.googleapis.com/v1beta",
-  google: "https://generativelanguage.googleapis.com/v1beta",
-};
-
-// The machine already runs a free Cloud Code (Gemini/Antigravity) OpenAI-compatible proxy.
-// `.agents/state/gemini-provider.env` holds PROXY_BASE_URL + ADMIN_API_KEY, so the cloud tier
-// is usable with zero extra setup; explicit CLOUD_LLM_* env still wins when provided.
-const APP_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
-const CLOUDCODE_ENV_CANDIDATES = [
-  process.env.GEMINI_PROVIDER_ENV,
-  path.join(APP_ROOT, ".agents/state/gemini-provider.env"),
-  path.join(os.homedir(), ".dsh/state/gemini-provider.env"),
-].filter(Boolean);
-
-function readEnvFile(file) {
   try {
-    const env = {};
-    for (const line of readFileSync(file, "utf8").split("\n")) {
-      const m = line.match(/^\s*([A-Za-z0-9_]+)\s*=\s*(.*?)\s*$/);
-      if (m) env[m[1]] = m[2].replace(/^["']|["']$/g, "").trim();
-    }
-    return env;
+    const res = await chat({
+      caller: opts.caller || "simple-draft",
+      messages,
+      json: opts.json ?? true,
+      maxTokens: 8000,
+      timeoutMs: opts.timeoutMs ?? 180000,
+      attempts: 2,
+    });
+    return res.ok ? res.text : null;
   } catch {
-    return {};
+    return null;
   }
-}
-
-/**
- * Resolve the cloud engine config:
- *   1. explicit CLOUD_LLM_PROVIDER / CLOUD_LLM_API_KEY / CLOUD_LLM_MODEL (paid or any provider),
- *   2. else the local Cloud Code provider discovered from `.agents/state/gemini-provider.env`
- *      (free Gemini via Antigravity → OpenAI-compatible proxy).
- * Returns null when neither exists, so callCloudLlm() is skipped and agy → Ollama still run.
- */
-export function detectCloudLlmConfig() {
-  // Escape hatch: force the local Ollama/Gemma tier (used to compare engines offline).
-  if (process.env.CLOUD_LLM_DISABLE === "1") return null;
-  const provider = String(CLOUD_LLM_PROVIDER || "").trim().toLowerCase();
-  if (provider && CLOUD_LLM_API_KEY && CLOUD_LLM_MODEL) {
-    const base = CLOUD_LLM_BASE_URL || CLOUD_BASES[provider] || "";
-    if (base) return { provider, base, key: CLOUD_LLM_API_KEY, model: CLOUD_LLM_MODEL, source: "env", fallbackModels: [] };
-  }
-  for (const file of CLOUDCODE_ENV_CANDIDATES) {
-    if (!existsSync(file)) continue;
-    const env = readEnvFile(file);
-    const base = env.PROXY_BASE_URL || env.CLOUD_LLM_BASE_URL;
-    const key = env.ADMIN_API_KEY || env.CLOUD_LLM_API_KEY;
-    if (!base || !key) continue;
-    return {
-      provider: "openai",
-      base: `${base.replace(/\/$/, "")}/v1`,
-      key,
-      model: process.env.CLOUD_LLM_MODEL || env.CLOUD_LLM_MODEL || "gemini-2.5-flash",
-      source: `cloudcode:${path.basename(file)}`,
-      // Some Antigravity model ids answer with empty content / quota errors; lite is the last resort.
-      fallbackModels: ["gemini-3.1-flash-lite"],
-    };
-  }
-  return null;
-}
-
-export function cloudLlmConfigured() {
-  return Boolean(detectCloudLlmConfig());
-}
-
-async function callCloudEndpoint(cfg, model, systemPrompt, userPrompt, timeoutMs) {
-  const provider = cfg.provider;
-  const base = cfg.base;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(new Error(`cloud LLM timeout after ${timeoutMs}ms`)), timeoutMs);
-  try {
-    let url;
-    let headers = { "Content-Type": "application/json" };
-    let body;
-    if (provider === "anthropic") {
-      url = `${base.replace(/\/$/, "")}/messages`;
-      headers = { ...headers, "x-api-key": cfg.key, "anthropic-version": "2023-06-01" };
-      body = { model, max_tokens: 2000, temperature: 0.7, system: systemPrompt, messages: [{ role: "user", content: userPrompt }] };
-    } else if (provider === "gemini" || provider === "google") {
-      url = `${base.replace(/\/$/, "")}/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(cfg.key)}`;
-      body = {
-        system_instruction: { parts: [{ text: systemPrompt }] },
-        contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-        generationConfig: { temperature: 0.7, responseMimeType: "application/json" },
-      };
-    } else {
-      // openai | openrouter | openai-compatible (Cloud Code proxy included)
-      url = `${base.replace(/\/$/, "")}/chat/completions`;
-      headers = { ...headers, Authorization: `Bearer ${cfg.key}` };
-      body = {
-        model,
-        temperature: 0.7,
-        max_tokens: 8000,
-        // The Cloud Code proxy truncates long JSON answers (~100 tokens) unless JSON mode is set.
-        response_format: { type: "json_object" },
-        messages: [
-          { role: "system", content: systemPrompt },
-          { role: "user", content: userPrompt },
-        ],
-      };
-    }
-    const res = await fetch(url, { method: "POST", headers, body: JSON.stringify(body), signal: controller.signal });
-    if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}`);
-    const data = await res.json();
-    if (provider === "anthropic") {
-      const parts = Array.isArray(data.content) ? data.content : [];
-      return parts.filter((p) => p?.type === "text").map((p) => p.text).join("") || null;
-    }
-    if (provider === "gemini" || provider === "google") {
-      const parts = data.candidates?.[0]?.content?.parts || [];
-      return parts.map((p) => p.text || "").join("") || null;
-    }
-    return data.choices?.[0]?.message?.content || null;
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-/**
- * Call a cloud LLM (OpenAI-compatible / OpenRouter / Anthropic / Google Gemini / Cloud Code).
- * Never throws: returns null when not configured or on any network/quota error, so the
- * caller falls back to the next tier (agy → local Ollama).
- */
-export async function callCloudLlm(systemPrompt, userPrompt, { timeoutMs = 120000, model } = {}) {
-  const cfg = detectCloudLlmConfig();
-  if (!cfg) return null;
-  const models = [...new Set([model || cfg.model, ...(cfg.fallbackModels || [])].filter(Boolean))];
-  for (const candidate of models) {
-    try {
-      const content = await callCloudEndpoint(cfg, candidate, systemPrompt, userPrompt, timeoutMs);
-      if (content && content.trim()) return content;
-      console.warn(`[cloud-llm] ${candidate} trả về rỗng, thử model kế tiếp`);
-    } catch (err) {
-      console.warn(`[cloud-llm] ${candidate}: ${err.message}`);
-    }
-  }
-  return null;
 }
 
 /**
@@ -560,6 +281,7 @@ QUY TẮC BIÊN TẬP BẮT BUỘC:
    Sai kiểu máy dịch: "Vật liệu sẽ bị vỡ do thiếu thông số chính xác." → Đúng kiểu người nói: "Chỉnh sai một chút là lớp in nứt, đổ cả tiếng công."
 3. SỐ LIỆU (mandatory_specs): mọi giá tiền/thông số NGƯỜI DÙNG ĐƯA phải xuất hiện trong voiceover, ít nhất 75% (bắt buộc có giá + thông số chính). TUYỆT ĐỐI KHÔNG bịa thêm con số/claim không có trong đề (không "gấp ba lần", không "230 độ C", không thêm giá khác).
 4. TÁCH voiceover (lời đọc, 8–11 từ, văn nói) và on_screen_text (3–6 từ khoá đắt, < 40 ký tự, KHÔNG chép nguyên voiceover). ĐỘ DÀI TÍNH THEO SỐ TỪ SAU KHI ĐỌC: "65W" = 4 từ ("sáu mươi lăm oát"), "350k" = 6 từ ("ba trăm năm mươi nghìn đồng"), "0.02mm" = 6 từ. Trần cứng là 15 từ sau khi đọc, nên câu chứa 1 giá + 1 thông số chỉ được thêm 4–5 từ khác. Ví dụ ĐÚNG: "GaN 65W giá 350k, sạc gọn." (14 từ).
+   Mỗi cảnh phải có on_screen_text RIÊNG, cụ thể theo đúng nội dung cảnh đó (tên nhân vật/sự kiện/con số/đối tượng). CẤM chữ chung chung: "Chi tiết", "Tổng quan", "Nội dung", "Phần N", "Giới thiệu".
 5. SỐ ĐỌC: cứ viết ĐÚNG con số gốc như đề (350k, 65W, 0.02mm, 300mm/s, 16GB); hệ thống tự đọc số hộ bạn. KHÔNG tự đổi số sang chữ (đừng viết "ba trăm năm mươi nghìn đồng", đừng viết "mười hai oát"), KHÔNG đổi đơn vị (đừng viết "oát" thay "W"), KHÔNG bịa thông số không có trong đề.
 6. CTA: ${ctaGuidance}
 ${getKitViralPromptBlock(kit)}
@@ -598,7 +320,27 @@ LUẬT HOOK 30% (video mồi) — BẮT BUỘC:
  * A bare "write N scenes from this" made small local models copy the question back
  * instead of explaining it, and skip the closing CTA.
  */
-export function buildDraftUserPrompt({ kit, intent, sceneCount, prompt, feedback = "", mandatoryTokens = [], plan = null }) {
+/**
+ * Khối sự thật có nguồn (data/research.json) để nhét vào user prompt.
+ * Có facts: chỉ được dùng facts + câu người dùng. Không fact: cấm nêu số liệu/chi tiết không chắc.
+ */
+export function buildResearchPromptBlock(research) {
+  const facts = Array.isArray(research?.facts)
+    ? research.facts.filter((f) => f && String(f.text || "").trim())
+    : [];
+  if (!facts.length) {
+    return `SỰ THẬT CÓ NGUỒN: không có. Đây là video kể chuyện/cảm xúc: TUYỆT ĐỐI KHÔNG nêu số liệu, năm, tên riêng hay chi tiết cụ thể nào ngoài câu người dùng; không suy đoán, không bịa.`;
+  }
+  const lines = facts.slice(0, 8).map((f) => `- ${String(f.text).trim()} — Nguồn: ${String(f.source?.title || f.source?.url || "nguồn đã đọc").trim()}`);
+  const unknownNote = research?.unknown
+    ? `\n- Phần chưa có trong danh sách trên là chưa chắc: viết theo lối kể chuyện/cảm xúc, KHÔNG nêu số liệu hay chi tiết không chắc.`
+    : "";
+  return `SỰ THẬT CÓ NGUỒN (chỉ được dùng những điều dưới đây hoặc điều người dùng nói; không bịa thêm):
+${lines.join("\n")}
+- Số liệu, năm, tên riêng và mọi khẳng định cụ thể CHỈ được lấy từ danh sách này hoặc từ câu người dùng.${unknownNote}`;
+}
+
+export function buildDraftUserPrompt({ kit, intent, sceneCount, prompt, feedback = "", mandatoryTokens = [], plan = null, factsBlock = "" }) {
   const outline = [];
   if (plan?.beats?.length) {
     outline.push(`LUẬT 30%: hook phải giữ được người xem chỉ quan tâm ~30% (video mồi) — đứng một mình vẫn hiểu, không đòi kiến thức nền, không hỏi lại đề bài.`);
@@ -652,7 +394,7 @@ Dàn cảnh bắt buộc:
 ${outline.join("\n")}
 
 Đề bài người dùng: ${prompt}${mandatoryRule}${dataRule}${retryRule}
-
+${factsBlock ? `\n${factsBlock}\n` : ""}
 Ràng buộc kỹ thuật khi xuất JSON:
 - Mỗi "voiceover": 8–11 từ (TUYỆT ĐỐI không quá 11 từ; đếm trên câu viết gốc, trước khi số được đọc thành chữ).
 - Mỗi "on_screen_text": 3–6 từ, dưới 40 ký tự, KHÔNG trùng nguyên văn voiceover.
@@ -1587,6 +1329,10 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
   const scriptPath = path.join(dir, "data/script.json");
   const base = readJson(scriptPath, {}) || {};
   const language = base.language || "vi";
+  // Sự thật có nguồn do tools/research.mjs ghi trước khi viết nháp: chỉ facts này (hoặc câu
+  // người dùng) mới được nêu số liệu/tên riêng; không có fact thì cấm bịa chi tiết.
+  const research = readJson(path.join(dir, "data/research.json"), null);
+  const factsBlock = research ? buildResearchPromptBlock(research) : "";
   // tempo 1.14: V5 §3.2 — đọc 3.5–4.0 từ/giây mới giữ được nhịp short-form; 1.0 nghe như đọc chậm.
   const voice = base.voice || { engine: "vieneu", voice: pickVoiceForMood(kit, prompt), tempo: 1.14 };
 
@@ -1640,31 +1386,19 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
 
         while (attempt <= maxRetries && !usedLlm) {
           try {
-            const userPrompt = buildDraftUserPrompt({ kit, intent, sceneCount, prompt, feedback: attempt === 0 ? "" : feedback, mandatoryTokens, plan });
+            const userPrompt = buildDraftUserPrompt({ kit, intent, sceneCount, prompt, feedback: attempt === 0 ? "" : feedback, mandatoryTokens, plan, factsBlock });
 
             const systemPrompt = getDraftSystemPrompt(kit, intent, { shortform: !!plan });
-            
-            // Tier 1: paid cloud model (OpenAI-compatible / OpenRouter / Anthropic / Gemini) when configured.
+
+            // Một đường duy nhất: cổng chung tools/llm/gateway.mjs (deepseek/deepseek-v4.1-flash).
             let rawContent = null;
-            if (cloudLlmConfigured()) {
-              rawContent = await callCloudLlm(systemPrompt, userPrompt, { timeoutMs });
-              if (rawContent) llmEngine = "cloud-llm";
-            }
-            // Tier 2: free local agy CLI (Gemini.app / Antigravity).
-            if (!rawContent) {
-              rawContent = await callAgyLlm(systemPrompt, userPrompt);
-              if (rawContent) llmEngine = "agy-llm";
-            }
-            // Tier 3: chuỗi cục bộ — proxy 9788 → agy → command-code (deepseek/deepseek-v4.1-flash).
-            if (!rawContent) {
-              const messages = [
-                { role: "system", content: systemPrompt },
-                { role: "user", content: userPrompt },
-              ];
-              rawContent = await callGemmaChat(messages, { timeoutMs });
-              if (rawContent) llmEngine = "local-chain (9788→agy→command-code)";
-            }
-            
+            const messages = [
+              { role: "system", content: systemPrompt },
+              { role: "user", content: userPrompt },
+            ];
+            rawContent = await callGemmaChat(messages, { caller: "simple-draft", timeoutMs });
+            if (rawContent) llmEngine = "gateway:deepseek-v4.1-flash";
+
             const parsed = parseGemmaJson(rawContent);
 
             if (parsed && Array.isArray(parsed.scenes) && parsed.scenes.length >= 3) {
@@ -1892,9 +1626,11 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
       `${JSON.stringify({ ...product, cta: ctaLine || null, price_card: price ? { price: price.price, unit: price.unit, per: price.per } : null }, null, 2)}\n`,
     );
   }
+  const researchFacts = Array.isArray(research?.facts) ? research.facts.filter((f) => f && String(f.text || "").trim()) : [];
   const facts = `# Facts — ${title || "video mới"}\n\n- Yêu cầu: ${prompt || "(chưa có mô tả)"}\n${
     product?.price ? `- Giá người bán nhập: ${product.price} ${product.currency || "đ"}/${product.per || "sản phẩm"} (nguồn: form nhập liệu)\n` : ""
-  }${product?.channel ? `- Kênh nhận đơn: ${product.channel} (nguồn: form nhập liệu)\n` : ""}- Nguồn/giá trị cần kiểm chứng: bổ sung trước khi xuất bản.\n`;
+  }${product?.channel ? `- Kênh nhận đơn: ${product.channel} (nguồn: form nhập liệu)\n` : ""}- Nguồn/giá trị cần kiểm chứng: bổ sung trước khi xuất bản.\n${
+    researchFacts.length ? `\n${factsMarkdown(research)}\n` : ""}`;
   writeFileSync(path.join(dir, "data/facts.md"), facts);
 
   try {

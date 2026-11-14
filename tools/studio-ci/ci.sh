@@ -225,6 +225,23 @@ else
   echo "SKIP server-smoke 0ms chưa có tools/studio-ci/server-smoke.sh"
 fi
 
+# Đợt 1 (14/11/2026, Claude): cổng LLM chung, chặn trùng, chọn kiểu, Vận hành, duyệt trước render,
+# trang chủ phải "tải xong" khi có video gần đây hết hạn (ca tự động 06h 14/11 hỏng vì lỗi này).
+sh_gate llm-direct "mọi lời gọi LLM qua tools/llm/gateway.mjs (chỉ DS 4.1 Flash)" \
+  "node tools/studio-ci/checks/check-llm-direct.mjs --stage c"
+sh_gate llm-gateway "cổng LLM trên máy chủ giả (0 token)" \
+  "node tools/studio-ci/checks/check-gateway.mjs"
+sh_gate route-lab "chọn kiểu: không chọn kit thử nghiệm, hạn giờ lấy từ route-llm" \
+  "node tools/studio-ci/checks/check-route-lab.mjs"
+sh_gate dedupe "chặn gửi trùng + sổ chọn kiểu" \
+  "node tools/studio-ci/checks/check-dedupe.mjs"
+sh_gate content-review "duyệt nội dung trước render (giả lập, 0 token)" \
+  "node tools/studio-ci/checks/check-content-review.mjs"
+sh_gate ops "trang Vận hành: chỉ đọc, chỉ 127.0.0.1 + Tailscale" \
+  "node tools/studio-ci/checks/check-ops.mjs"
+sh_gate recent-idle "trang chủ tải xong khi có video gần đây hết hạn (ca tự động)" \
+  "node tools/studio-ci/checks/check-recent-idle.mjs --base '$BASE'"
+
 sh_gate weight "byte nạp lúc đầu (trần 700 KB)" \
   "node tools/studio-ci/lib/weight.mjs --base '$BASE' --home '$HOME_PATH'"
 

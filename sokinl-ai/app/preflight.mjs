@@ -1,8 +1,6 @@
 // Environment preflight: everything both kits need, with concrete install hints.
-// [2026-11-06 Cloud Offload]: Tự động bơm cấu hình Command-Code (`deepseek/deepseek-v4.1-flash`)
-// từ `.agents/state/cmdcode.env` vào `envFor()` để mọi tiến trình con của Studio (simple-draft,
-// refine-script, reviewer, auto-rescue) ưu tiên chạy trên Cloud DeepSeek V4.1 Flash (Thinking + Vision 1M),
-// giảm tải tối đa RAM/CPU/GPU cho Mac mini.
+// [2026-11-14 Gateway]: LLM đi qua `tools/llm/gateway.mjs` (deepseek/deepseek-v4.1-flash), cổng tự
+// đọc `.agents/state/cmdcode.env`. envFor() KHÔNG phát biến model/địa chỉ cho tiến trình con nữa.
 import { existsSync, statSync, readFileSync, accessSync, mkdirSync, constants as fsConstants } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { execFile } from "node:child_process";
@@ -14,11 +12,18 @@ const HOME = os.homedir();
 const AGENTVID = path.join(HOME, ".agentvid");
 const WORKSPACE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const CMD_ENV_FILE = path.join(WORKSPACE_ROOT, ".agents", "state", "cmdcode.env");
-// [2026-11-10 Não mạnh hơn]: gateway codex.fosta.app có model `cx/gpt-6.1-sol` (vision + reasoning).
-// Có FOSTA_KEY thì Studio viết kịch bản bằng model đó; thiếu thì giữ nguyên Command-Code.
-const FOSTA_ENV_FILE = path.join(WORKSPACE_ROOT, ".agents", "state", "fosta.env");
-const FOSTA_BASE_URL = "https://codex.fosta.app/v1";
-const FOSTA_MODEL = "cx/gpt-6.1-sol";
+const DS_MODEL = "deepseek/deepseek-v4.1-flash";
+// Biến cấu hình LLM cũ: đã bỏ khỏi envFor (cổng chung tự đọc khoá). Xoá cả giá trị thừa hưởng
+// từ môi trường để không ai tưởng còn đường đổi model/địa chỉ.
+const LEGACY_LLM_ENV = [
+  "CLOUD_LLM_PROVIDER",
+  "CLOUD_LLM_BASE_URL",
+  "CLOUD_LLM_API_KEY",
+  "CLOUD_LLM_MODEL",
+  "CLOUD_LLM_DISABLE",
+  "COMMAND_CODE_MODEL",
+  "REVIEW_VISION_MODEL",
+];
 
 /** Đọc 1 khoá theo thứ tự: process.env trước, rồi file .env dạng KEY=value. Không log giá trị. */
 function readEnvKey(envName, file) {
@@ -36,11 +41,6 @@ function readEnvKey(envName, file) {
 function readCmdApiKey() {
   // Cho phép đổi đường dẫn file trong test (SOKINL_CMD_ENV_FILE=/khong/co).
   return readEnvKey("CMD_API_KEY", process.env.SOKINL_CMD_ENV_FILE || CMD_ENV_FILE);
-}
-
-function readFostaKey() {
-  // Cho phép đổi đường dẫn file trong test (SOKINL_FOSTA_ENV_FILE=/khong/co).
-  return readEnvKey("FOSTA_KEY", process.env.SOKINL_FOSTA_ENV_FILE || FOSTA_ENV_FILE);
 }
 
 function which(bin) {
@@ -100,17 +100,14 @@ export async function preflight() {
     "python <skill>/scripts/setup-vieneu.py --align; nếu lỗi PyAV: uv pip install av==15.1.0 --python ~/.agentvid/vieneu-env/bin/python");
 
   const cmdKey = readCmdApiKey();
-  const fostaKey = readFostaKey();
   add(
     "cloudOffload",
-    fostaKey ? `Cloud Offload (${FOSTA_MODEL})` : "Cloud Offload (deepseek/deepseek-v4.1-flash)",
-    !!(fostaKey || cmdKey),
-    fostaKey
-      ? `codex.fosta.app · ${FOSTA_MODEL} (vision + reasoning 500k, làm não viết kịch bản)`
-      : cmdKey
-        ? "Command-Code GOAT (Thinking + Vision 1M, giảm tải Mac mini)"
-        : "chưa có FOSTA_KEY / CMD_API_KEY",
-    fostaKey ? "đặt FOSTA_KEY trong .agents/state/fosta.env" : ".agents/bin/cmdcode set-key <CMD_API_KEY>"
+    `Cloud Offload (${DS_MODEL})`,
+    !!cmdKey,
+    cmdKey
+      ? "có CMD_API_KEY trong .agents/state/cmdcode.env (cổng LLM chung)"
+      : "chưa có CMD_API_KEY trong .agents/state/cmdcode.env",
+    ".agents/bin/cmdcode set-key <CMD_API_KEY>"
   );
 
   const musicCacheDir = path.join(WORKSPACE_ROOT, "assets", "music-cache");
@@ -198,37 +195,14 @@ export function envFor(kit) {
     "/usr/local/bin",
     process.env.PATH || "/usr/bin:/bin:/usr/sbin:/sbin",
   ];
-  const cmdKey = readCmdApiKey();
-  const fostaKey = readFostaKey();
-  let cloudEnv = {};
-  if (fostaKey) {
-    cloudEnv = {
-      CLOUD_LLM_PROVIDER: process.env.CLOUD_LLM_PROVIDER || "openai",
-      CLOUD_LLM_BASE_URL: process.env.CLOUD_LLM_BASE_URL || FOSTA_BASE_URL,
-      CLOUD_LLM_API_KEY: process.env.CLOUD_LLM_API_KEY || fostaKey,
-      CLOUD_LLM_MODEL: process.env.CLOUD_LLM_MODEL || FOSTA_MODEL,
-      REVIEW_VISION_MODEL: process.env.REVIEW_VISION_MODEL || process.env.CLOUD_LLM_MODEL || FOSTA_MODEL,
-    };
-    // Giữ CMD_API_KEY cho các công cụ cũ nếu máy còn key đó; không có thì thôi.
-    if (cmdKey) cloudEnv.CMD_API_KEY = cmdKey;
-  } else if (cmdKey) {
-    cloudEnv = {
-      CMD_API_KEY: cmdKey,
-      CLOUD_LLM_PROVIDER: process.env.CLOUD_LLM_PROVIDER || "openai",
-      CLOUD_LLM_BASE_URL: process.env.CLOUD_LLM_BASE_URL || "https://api.commandcode.ai/provider/v1",
-      CLOUD_LLM_API_KEY: process.env.CLOUD_LLM_API_KEY || cmdKey,
-      CLOUD_LLM_MODEL: process.env.CLOUD_LLM_MODEL || "deepseek/deepseek-v4.1-flash",
-      COMMAND_CODE_MODEL: process.env.COMMAND_CODE_MODEL || "deepseek/deepseek-v4.1-flash",
-      REVIEW_VISION_MODEL: process.env.REVIEW_VISION_MODEL || "deepseek/deepseek-v4.1-flash",
-    };
-  }
 
   const env = {
     ...process.env,
-    ...cloudEnv,
     PATH: [...new Set(pathParts)].join(":"),
     PYTHONIOENCODING: "utf-8",
   };
+  // Cổng LLM tự đọc khoá từ .agents/state/cmdcode.env; không phát/không giữ biến cấu hình cũ.
+  for (const key of LEGACY_LLM_ENV) delete env[key];
   // npm luôn dùng cache trong workspace (npm đọc biến thường `npm_config_cache`, không phải NPM_CONFIG_CACHE).
   const cacheDir = npmCacheDir();
   if (cacheDir) {

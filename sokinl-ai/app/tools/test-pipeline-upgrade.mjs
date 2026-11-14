@@ -27,7 +27,6 @@ import {
   optionCompareStoryboard,
   getDraftSystemPrompt,
   buildDraftUserPrompt,
-  detectCloudLlmConfig,
   planShortform,
   estimateDraftDuration,
   validateHookBait,
@@ -613,21 +612,14 @@ await runTest("7.10 System prompt ép 8–11 từ/cảnh (trước khi bung số
   assert.ok(/không quá 11 từ/.test(usr), "user prompt phải chốt trần 11 từ");
 });
 
-await runTest("7.11 Chuỗi LLM cục bộ: cloud → proxy 9788 → agy → command-code (Ollama đã gỡ)", () => {
-  const cfg = detectCloudLlmConfig();
-  if (cfg) {
-    assert.ok(cfg.provider && cfg.base && cfg.model, `config thiếu field: ${JSON.stringify(cfg)}`);
-    assert.ok(/^https?:\/\//.test(cfg.base), `base không hợp lệ: ${cfg.base}`);
-  }
+await runTest("7.11 Simple-draft chỉ đi qua cổng LLM chung (DS 4.1 Flash)", () => {
   const src = fs.readFileSync(new URL("./simple-draft.mjs", import.meta.url), "utf8");
-  const cloudAt = src.indexOf(`llmEngine = "cloud-llm"`);
-  const agyAt = src.indexOf(`llmEngine = "agy-llm"`);
-  // V5: tầng cuối là chuỗi cục bộ miễn phí (proxy 9788 → agy → command-code), không còn Ollama.
-  const chainAt = src.indexOf(`llmEngine = "local-chain`);
-  assert.ok(cloudAt > 0 && agyAt > cloudAt && chainAt > agyAt, `thứ tự tier sai: cloud=${cloudAt} agy=${agyAt} local-chain=${chainAt}`);
-  assert.ok(!/OLLAMA_URL,\s*$/m.test(src.split("/* ------------- Multi-tier LLM")[0]) || !/callGemmaChat[\s\S]{0,400}fetch\(OLLAMA_URL\)/.test(src), "callGemmaChat vẫn gọi Ollama (đã gỡ máy 2026-10-31)");
-  assert.ok(/callProxyLlm/.test(src) && /callCommandCodeLlm/.test(src), "thiếu tầng proxy 9788 / command-code free");
-  assert.ok(/gemini-provider\.env/.test(src), "thiếu auto-detect .agents/state/gemini-provider.env");
+  assert.ok(/tools\/llm\/gateway\.mjs/.test(src), "thiếu import cổng chung tools/llm/gateway.mjs");
+  const gone = ["callAgyLlm", "callProxyLlm", "callCloudLlm", "callCloudEndpoint", "cloudLlmConfigured", "callCommandCodeLlm"].filter((f) => new RegExp(`\\b${f}\\b`).test(src));
+  assert.deepEqual(gone, [], `còn hàm gọi model cũ: ${gone.join(", ")}`);
+  assert.ok(/llmEngine = "gateway:deepseek-v4\.1-flash"/.test(src), "engine phải là gateway:deepseek-v4.1-flash");
+  assert.ok(/callGemmaChat\(messages, \{ caller: "simple-draft"/.test(src), "draftProject phải gọi callGemmaChat với caller simple-draft");
+  assert.ok(!/gemini-provider\.env|127\.0\.0\.1:9788/.test(src), "còn địa chỉ/tệp khoá cũ");
 });
 
 // -------------------------------------------------------------

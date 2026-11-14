@@ -24,7 +24,6 @@ const MUST_CLEAN = [
 const DEBT = new Set([
   "sokinl-ai/app/tools/media-vision.mjs",
   "sokinl-ai/app/tools/qc-criteria/f-pipeline.mjs",
-  "sokinl-ai/app/tools/simple-draft.mjs",
   "tools/anh-fosta/gen-anh.sh",
   "tools/anh-fosta/test/e2e.sh",
   "tools/anh-fosta/test/unit.sh",

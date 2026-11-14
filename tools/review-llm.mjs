@@ -4,44 +4,45 @@
 //
 //   node tools/review-llm.mjs <packet.md>          # cwd = thư mục project
 //
-// Luật anh Long 13/11/2026: qua Command Code chỉ gọi deepseek/deepseek-v4.1-flash. Không model nào khác,
-// không đổi model qua biến môi trường. Không có chuỗi dự phòng.
-//   - max_tokens mặc định 8000, đổi bằng REVIEW_MAX_TOKENS nhưng sàn cứng 6000. Model có phần suy nghĩ
-//     (reasoning) chiếm token; mức 1200 cũ làm `content` rỗng với finish_reason=length.
-//   - Mỗi packet tối đa 3 lần gọi cùng model khi: content rỗng, lỗi mạng/quá giờ, HTTP 429, HTTP >= 500.
-//     Lỗi 4xx khác (401, 403...) thì dừng ngay, không thử lại.
+// Luật anh Long 13/11/2026: mọi lời gọi LLM qua cổng chung `tools/llm/gateway.mjs`, chỉ
+// `deepseek/deepseek-v4.1-flash`. Không model nào khác, không đổi model qua biến môi trường.
+// Không có chuỗi dự phòng.
+//   - max_tokens 8000 (cổng tự nâng sàn lên 6000): model có phần suy nghĩ (reasoning) chiếm token,
+//     mức 1200 cũ làm `content` rỗng với finish_reason=length.
+//   - Cổng tự thử lại cùng model tối đa 3 lần khi: content rỗng, lỗi mạng/quá giờ, HTTP 429, HTTP >= 500.
+//     Lỗi 4xx khác (401, 403...) thì dừng ngay. Deadline tổng 240 s cho mọi lần thử.
 //
-// Key đọc từ .agents/state/cmdcode.env (CMD_API_KEY).
+// Key: cổng đọc CMD_API_KEY trong .agents/state/cmdcode.env.
 // In JSON verdict ra stdout để app/reviewer.mjs parse; log chạy ghi ra stderr.
 
 import { readFileSync, existsSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { chat } from "./llm/gateway.mjs";
 
 const WORKSPACE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ENV_FILE = path.join(WORKSPACE, ".agents/state/cmdcode.env");
-const BASE = process.env.CMD_BASE_URL || "https://api.commandcode.ai/provider/v1";
-const TIMEOUT_MS = Number(process.env.REVIEW_TIMEOUT_MS || 90_000);
 // Một model duy nhất cho mọi packet (chữ lẫn ảnh) — không có đường đổi model.
 const MODEL = "deepseek/deepseek-v4.1-flash";
-// Sàn cứng 6000: dưới mức đó phần suy nghĩ ăn hết token, `content` rỗng.
-const MAX_TOKENS = Math.max(6000, Number(process.env.REVIEW_MAX_TOKENS) || 8000);
+const MAX_TOKENS = 8000;
+const TIMEOUT_MS = 240_000;
 const MAX_ATTEMPTS = 3;
-const RETRY_DELAY_MS = 2500;
 
 function log(msg) {
   process.stderr.write(`[review-llm] ${msg}\n`);
 }
 
-function readKey() {
-  if (process.env.CMD_API_KEY) return process.env.CMD_API_KEY.trim();
+/** Có khoá Command Code thì mới gọi mạng; không in giá trị khoá. */
+function hasKey() {
+  if (String(process.env.CMD_API_KEY || "").trim()) return true;
   try {
+    if (!existsSync(ENV_FILE)) return false;
     for (const line of readFileSync(ENV_FILE, "utf8").split("\n")) {
       const m = line.match(/^\s*CMD_API_KEY\s*=\s*(.+)\s*$/);
-      if (m) return m[1].trim().replace(/^["']|["']$/g, "");
+      if (m && m[1].trim()) return true;
     }
   } catch {}
-  return "";
+  return false;
 }
 
 function findImages(text, cwd) {
@@ -84,50 +85,6 @@ function contentFor(text, images, cwd) {
   return parts;
 }
 
-async function callModel({ text, images, cwd, key }) {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
-  try {
-    const res = await fetch(`${BASE}/chat/completions`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
-      body: JSON.stringify({
-        model: MODEL,
-        temperature: 0.2,
-        max_tokens: MAX_TOKENS,
-        messages: [
-          { role: "system", content: SYSTEM },
-          { role: "user", content: contentFor(text, images, cwd) },
-        ],
-      }),
-      signal: ctrl.signal,
-    });
-    const raw = await res.text();
-    if (!res.ok) {
-      // 429 và >= 500 thì thử lại; 4xx khác (401, 403...) là lỗi cấu hình/quyền: dừng ngay.
-      const retryable = res.status === 429 || res.status >= 500;
-      return { ok: false, status: res.status, error: raw.slice(0, 300), retryable };
-    }
-    let data = null;
-    try {
-      data = JSON.parse(raw);
-    } catch {}
-    const out = data?.choices?.[0]?.message?.content;
-    const flat = Array.isArray(out) ? out.map((p) => p?.text || "").join("\n") : String(out || "");
-    if (!flat.trim()) return { ok: false, status: 200, error: "empty content", retryable: true };
-    return { ok: true, text: flat };
-  } catch (err) {
-    return {
-      ok: false,
-      status: 0,
-      error: err.name === "AbortError" ? "timeout" : String(err.message || err),
-      retryable: true,
-    };
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
 async function main() {
   const packetPath = process.argv[2];
   if (!packetPath) {
@@ -142,27 +99,37 @@ async function main() {
     log(`không đọc được packet: ${err.message}`);
     process.exit(2);
   }
-  const key = readKey();
-  if (!key) {
+  if (!hasKey()) {
     log("thiếu CMD_API_KEY (.agents/state/cmdcode.env)");
     process.exit(2);
   }
   const images = findImages(text, cwd);
 
   log(`packet=${path.basename(packetPath)} images=${images.length} model=${MODEL}`);
+  log(`→ ${MODEL} (lần 1)`);
 
-  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
-    log(`→ ${MODEL} (lần ${attempt})`);
-    const r = await callModel({ text, images, cwd, key });
-    if (r.ok) {
-      log(`✓ ${MODEL}`);
-      process.stdout.write(r.text.trim() + "\n");
-      return;
-    }
-    log(`✕ ${MODEL} [${r.status}] ${String(r.error).slice(0, 160)}`);
-    if (!r.retryable || attempt === MAX_ATTEMPTS) break;
-    await new Promise((res) => setTimeout(res, RETRY_DELAY_MS));
+  let r;
+  try {
+    r = await chat({
+      caller: "review-llm",
+      messages: [
+        { role: "system", content: SYSTEM },
+        { role: "user", content: contentFor(text, images, cwd) },
+      ],
+      maxTokens: MAX_TOKENS,
+      timeoutMs: TIMEOUT_MS,
+      attempts: MAX_ATTEMPTS,
+    });
+  } catch (err) {
+    r = { ok: false, status: 0, attempts: 0, error: String(err?.message || err) };
   }
+
+  if (r.ok) {
+    log(`✓ ${MODEL} (attempts=${r.attempts})`);
+    process.stdout.write(String(r.text).trim() + "\n");
+    return;
+  }
+  log(`✕ ${MODEL} [${r.status}] ${String(r.error).slice(0, 160)} (attempts=${r.attempts})`);
   log(`hết lượt gọi ${MODEL} — không stamp gate`);
   process.exit(1);
 }

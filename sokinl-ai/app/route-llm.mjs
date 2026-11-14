@@ -11,13 +11,16 @@
 //   3. `routeWithLlm()` gọi LLM qua hàm `callLlm` được truyền vào (test giả lập được),
 //      hết giờ/lỗi/câu trả lời sai → `null` để server rơi về đường từ khoá cũ.
 //      Cache RAM 500 mục / 24 giờ theo (prompt chuẩn hoá, hasFiles).
-//   4. `defaultRouteLlm()` dùng đúng cấu hình Cloud của app (`preflight.envFor()` —
-//      khoá trong `.agents/state/cmdcode.env`) và đúng model `deepseek/deepseek-v4.1-flash`.
+//   4. `defaultRouteLlm()` gọi cổng chung `tools/llm/gateway.mjs` (một model duy nhất
+//      `deepseek/deepseek-v4.1-flash`, khoá trong `.agents/state/cmdcode.env`).
 //      KHÔNG in/ghi khoá ở bất kỳ đâu.
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { KITS } from "./kits.mjs";
-import { envFor } from "./preflight.mjs";
+import { chat } from "../../tools/llm/gateway.mjs";
 
-export const ROUTE_MODEL = process.env.SOKINL_ROUTE_MODEL || "deepseek/deepseek-v4.1-flash";
+export const ROUTE_MODEL = "deepseek/deepseek-v4.1-flash";
 // [c14-route-fix] 6000 ms quá ngắn cho model có phần suy nghĩ: đo thật ca "làm video về hesman"
 // mất 4,3–9,0 giây (reasoning 1055–2704 ký tự), nên máy chủ cắt giữa lúc nghĩ → null → bộ từ khoá
 // chọn `tech`. Nới mặc định 20 giây; server đặt số khác qua SOKINL_ROUTE_LLM_TIMEOUT_MS.
@@ -31,7 +34,7 @@ export const ROUTE_EXCLUDE = new Set(["footage-bum", "stickman-meme"]);
 export const ROUTE_MAX_TOKENS = Math.max(6000, Number(process.env.SOKINL_ROUTE_MAX_TOKENS) || 8000);
 export const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 export const CACHE_MAX = 500;
-const CMD_BASE_DEFAULT = "https://api.commandcode.ai/provider/v1";
+const CMD_ENV_FILE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", ".agents", "state", "cmdcode.env");
 
 /** Kit có cần người dùng đưa ảnh/clip/linh vật trước khi dựng không. */
 export function kitNeedsAssets(kitId) {
@@ -151,96 +154,43 @@ export function parseRouteAnswer(text, validIds) {
 /* ------------------------------------------------------------------ LLM call */
 
 /**
- * Cấu hình Cloud cho việc chọn kit: ưu tiên Command-Code (`CMD_API_KEY`, model DeepSeek V4.1 Flash),
- * thiếu thì dùng cấu hình Cloud mà `envFor()` của app đang dựng (fosta/gemini).
- * KHÔNG trả khoá ra ngoài module này.
+ * Có khoá Command Code (biến môi trường hoặc dòng `CMD_API_KEY=` trong `.agents/state/cmdcode.env`)
+ * thì bộ chọn bằng LLM bật. Không trả/ghi giá trị khoá ra ngoài module này.
  */
-function cloudConfig() {
-  let env = {};
+function gatewayConfigured() {
+  if (String(process.env.CMD_API_KEY || "").trim()) return true;
   try {
-    env = envFor({ id: "tech" });
-  } catch {}
-  const key = env.CMD_API_KEY || process.env.CMD_API_KEY || "";
-  if (key) {
-    const base = env.CMD_BASE_URL || process.env.CMD_BASE_URL || CMD_BASE_DEFAULT;
-    return { base: String(base).replace(/\/+$/, ""), key, model: ROUTE_MODEL };
+    if (!existsSync(CMD_ENV_FILE)) return false;
+    return /^\s*CMD_API_KEY\s*=\s*\S/m.test(readFileSync(CMD_ENV_FILE, "utf8"));
+  } catch {
+    return false;
   }
-  const altKey = env.CLOUD_LLM_API_KEY || process.env.CLOUD_LLM_API_KEY || "";
-  const altBase = env.CLOUD_LLM_BASE_URL || process.env.CLOUD_LLM_BASE_URL || "";
-  if (altKey && altBase) {
-    return { base: String(altBase).replace(/\/+$/, ""), key: altKey, model: env.CLOUD_LLM_MODEL || ROUTE_MODEL };
-  }
-  return null;
 }
 
 export function routeLlmConfigured() {
-  return Boolean(cloudConfig());
+  return gatewayConfigured();
 }
 
 /**
- * Một lần gọi model. Trả `{text, retryable}`: `retryable=false` là lỗi cấu hình/quyền (401, 403, 400…),
- * thử lại chỉ tốn thời gian; `true` là lỗi tạm (mạng, quá giờ, 429, >= 500, content rỗng).
- */
-async function callRouteModel(cfg, system, user, timeoutMs, maxTokens) {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), Math.max(1, timeoutMs));
-  try {
-    const res = await fetch(`${cfg.base}/chat/completions`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${cfg.key}` },
-      body: JSON.stringify({
-        model: cfg.model,
-        temperature: 0.2,
-        max_tokens: maxTokens,
-        response_format: { type: "json_object" },
-        messages: [
-          { role: "system", content: system },
-          { role: "user", content: user },
-        ],
-      }),
-      signal: ctrl.signal,
-    });
-    const raw = await res.text();
-    if (!res.ok) {
-      // 429 và >= 500 là lỗi tạm; 4xx khác (401, 403, 400) là sai khoá/quyền/tham số: dừng ngay.
-      return { text: "", retryable: res.status === 429 || res.status >= 500, status: res.status };
-    }
-    let data = null;
-    try {
-      data = JSON.parse(raw);
-    } catch {}
-    const out = data?.choices?.[0]?.message?.content;
-    const flat = Array.isArray(out) ? out.map((p) => p?.text || "").join("\n") : String(out || "");
-    const text = flat.trim();
-    // Content rỗng = phần suy nghĩ ăn hết max_tokens (finish_reason "length"): thử lại là đáng.
-    return { text, retryable: !text, status: res.status };
-  } catch (err) {
-    return { text: "", retryable: true, status: 0, error: err?.name === "AbortError" ? "timeout" : String(err?.message || err) };
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-/**
- * Đường gọi mặc định. Dùng cùng base/model/định dạng với app (`preflight.envFor` +
- * `deepseek/deepseek-v4.1-flash`, OpenAI-compatible, JSON mode). Không throw:
- * lỗi mạng/hết giờ/HTTP lỗi → null để rơi về bộ từ khoá.
- * Thử lại 1 lần (tối đa 2 lần gọi) khi content rỗng / lỗi mạng / 429 / >= 500, nhưng tổng thời gian
- * không vượt `timeoutMs` — mỗi lần chỉ được dùng phần thời gian còn lại.
+ * Đường gọi mặc định: cổng chung `tools/llm/gateway.mjs` (chỉ `deepseek/deepseek-v4.1-flash`,
+ * JSON mode). Không throw: lỗi mạng/hết giờ/HTTP lỗi → null để rơi về bộ từ khoá.
+ * Cổng tự thử lại tối đa `attempts` lần trong cùng deadline `timeoutMs` (deadline TỔNG).
  */
 export async function defaultRouteLlm(system, user, { timeoutMs = ROUTE_TIMEOUT_MS, maxTokens = ROUTE_MAX_TOKENS } = {}) {
-  const cfg = cloudConfig();
-  if (!cfg) return null;
+  if (!gatewayConfigured()) return null;
   const budget = Number.isFinite(Number(timeoutMs)) ? Math.max(1000, Number(timeoutMs)) : ROUTE_TIMEOUT_MS;
-  const deadline = Date.now() + budget;
-  for (let attempt = 0; attempt < 2; attempt += 1) {
-    const left = deadline - Date.now();
-    if (left < 1500) break;
-    const out = await callRouteModel(cfg, system, user, left, maxTokens);
-    if (out.text) return out.text;
-    if (!out.retryable) return null;
-  }
-  return null;
+  const r = await chat({
+    caller: "route-llm",
+    messages: [
+      { role: "system", content: system },
+      { role: "user", content: user },
+    ],
+    json: true,
+    maxTokens,
+    timeoutMs: budget,
+    attempts: 2,
+  });
+  return r.ok ? r.text : null;
 }
 
 /* --------------------------------------------------------------------- cache */

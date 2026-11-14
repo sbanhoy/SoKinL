@@ -47,7 +47,9 @@ function staticChecks() {
   const re = new RegExp("[\"'`]((?:" + VENDORS + ")\\/[A-Za-z0-9][A-Za-z0-9.:_-]*)[\"'`]", "g");
   for (const m of code.matchAll(re)) ids.add(m[1]);
   const others = [...ids].filter((id) => id !== ALLOWED);
-  record("tinh: ma chi nhac dung 1 model", others.length === 0 && ids.has(ALLOWED), others.length ? "model la: " + others.join(", ") : `thay: ${[...ids].join(", ") || "(khong co)"}`);
+  // Từ Đợt 1 (14/11): được phép không ghi tên model mà lấy từ cổng chung tools/llm/gateway.mjs.
+  const viaGateway = /from\s+["'][^"']*llm\/gateway\.mjs["']/.test(code);
+  record("tinh: ma chi nhac dung 1 model (hoac lay tu cong LLM chung)", others.length === 0 && (ids.has(ALLOWED) || viaGateway), others.length ? "model la: " + others.join(", ") : `thay: ${[...ids].join(", ") || "(khong co)"}${viaGateway ? " · qua gateway" : ""}`);
   const banned = code.match(/gemini|beam:free|laguna|qwen|mimo/gi) || [];
   record("tinh: khong con chu gemini/beam/laguna/qwen/mimo trong ma", banned.length === 0, banned.length ? `con ${banned.length} cho: ${[...new Set(banned.map((s) => s.toLowerCase()))].join(", ")}` : "");
 }
@@ -110,7 +112,8 @@ async function scenario(name, plan, expect) {
   const packet = path.join(tmp, "packet.md");
   writeFileSync(packet, "# Packet thu\nCanh 1: Xin chao. Loi doc: Xin chao cac ban.\n");
   const { server, seen, port } = await startStub(plan);
-  const env = { ...process.env, CMD_BASE_URL: `http://127.0.0.1:${port}/v1`, CMD_API_KEY: "stub-khong-phai-khoa-that" };
+  // Lời gọi tới máy chủ giả không được ghi vào sổ llm-usage thật (trang Vận hành đọc sổ đó).
+  const env = { ...process.env, CMD_BASE_URL: `http://127.0.0.1:${port}/v1`, CMD_API_KEY: "stub-khong-phai-khoa-that", LLM_USAGE_LOG: path.join(tmp, "llm-usage-stub.jsonl") };
   delete env.REVIEW_VISION_MODEL;
   const r = await runTool({ packet, cwd: tmp, env });
   await new Promise((res) => server.close(res));

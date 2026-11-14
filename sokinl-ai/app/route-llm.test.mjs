@@ -1,6 +1,9 @@
 // Test cho route-llm.mjs — không gọi mạng: `callLlm` luôn được giả lập.
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
+import { mkdirSync, readFileSync, existsSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   buildRoutePrompt,
   parseRouteAnswer,
@@ -15,6 +18,12 @@ import {
   ROUTE_MAX_TOKENS,
 } from "./route-llm.mjs";
 import { KITS } from "./kits.mjs";
+
+// Sổ token của cổng ghi vào run dir của task (write_scope), không đụng .agents/state thật.
+const RUN_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", ".agents", "runs", "c15-migrate-a");
+mkdirSync(RUN_DIR, { recursive: true });
+const USAGE_LOG = path.join(RUN_DIR, "llm-usage-test.jsonl");
+process.env.LLM_USAGE_LOG = USAGE_LOG;
 
 beforeEach(() => clearRouteCache());
 
@@ -219,6 +228,37 @@ test("defaultRouteLlm: 429 rồi 200 → thử lại; 401 → dừng ngay 1 lầ
     if (realKey === undefined) delete process.env.CMD_API_KEY;
     else process.env.CMD_API_KEY = realKey;
   }
+});
+
+test("defaultRouteLlm: đi qua cổng chung (DS, JSON mode, sàn 6000 token, sổ ghi caller=route-llm)", async () => {
+  const realFetch = globalThis.fetch;
+  const realKey = process.env.CMD_API_KEY;
+  process.env.CMD_API_KEY = "test-key";
+  let body = null;
+  globalThis.fetch = async (_url, init) => {
+    body = JSON.parse(String(init.body));
+    return new Response(JSON.stringify({ choices: [{ message: { content: '{"kit":"comic"}' } }] }), {
+      status: 200,
+      headers: { "Content-Type": "application/json" },
+    });
+  };
+  try {
+    assert.equal(await defaultRouteLlm("s", "u", { timeoutMs: 8000, maxTokens: 1200 }), '{"kit":"comic"}');
+  } finally {
+    globalThis.fetch = realFetch;
+    if (realKey === undefined) delete process.env.CMD_API_KEY;
+    else process.env.CMD_API_KEY = realKey;
+  }
+  assert.equal(body.model, "deepseek/deepseek-v4.1-flash");
+  assert.deepEqual(body.response_format, { type: "json_object" });
+  assert.ok(body.max_tokens >= 6000, "cổng phải nâng sàn max_tokens lên 6000");
+  assert.equal(body.messages[0].role, "system");
+  assert.ok(existsSync(USAGE_LOG));
+  const lines = readFileSync(USAGE_LOG, "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l));
+  const line = lines[lines.length - 1];
+  assert.equal(line.caller, "route-llm");
+  assert.equal(line.model, "deepseek/deepseek-v4.1-flash");
+  assert.equal(line.ok, true);
 });
 
 test("kitNeedsAssets: kit cần ảnh vs kit không cần", () => {

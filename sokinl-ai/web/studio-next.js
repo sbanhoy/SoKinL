@@ -1799,6 +1799,8 @@ async function fetchKitEta(kitId) {
       if (hasData && Number.isFinite(p50) && p50 > 5) eta.p50Sec = p50;
       if (hasData && Number.isFinite(p90) && p90 > 5) eta.p90Sec = p90;
       else if (eta.p50Sec > 0) eta.p90Sec = 3 * eta.p50Sec;
+    } else {
+      await consumeOrCancel(r);
     }
   } catch {}
   ETA_CACHE.set(kitId, eta);
@@ -2008,6 +2010,18 @@ function paintRecent() {
   checkRecentExpiry();
 }
 
+/* Trả thân phản hồi cho trình duyệt (đọc hoặc huỷ). Bỏ thân phản hồi làm Chrome giữ request
+   ở trạng thái tải, khiến networkidle2 không bao giờ đạt (lỗi ca tự động 06h ngày 14/11). */
+function consumeOrCancel(r) {
+  try {
+    if (!r) return Promise.resolve();
+    if (r.body && !r.bodyUsed) return r.body.cancel().catch(() => {});
+    return Promise.resolve();
+  } catch {
+    return Promise.resolve();
+  }
+}
+
 /* Mục "video gần đây" đã bị máy chủ dọn: hiện mờ + nhãn "đã hết hạn lưu". */
 function checkRecentExpiry() {
   document.querySelectorAll("#recentStrip .recent-item[data-project]").forEach(async (a) => {
@@ -2015,6 +2029,7 @@ function checkRecentExpiry() {
     a.dataset.expiryChecked = "1";
     try {
       const r = await fetch(`/api/projects/${encodeURIComponent(a.dataset.project)}`);
+      await r.text().catch(() => {}); // luôn tiêu thụ thân phản hồi, kể cả khi 404
       if (r.status === 404) {
         a.classList.add("is-expired");
         a.dataset.expired = "1";
@@ -2675,7 +2690,7 @@ function bindWorkspaceControls(id) {
           </div>
           <ol class="bld-steps" id="bldSteps">${bldStepsHtml(firstGroups)}</ol>
         </div>`;
-        fetch(`/api/projects/${encodeURIComponent(pj.id)}/schematic`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ syncDraft: true }) }).catch(() => {});
+        fetch(`/api/projects/${encodeURIComponent(pj.id)}/schematic`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ syncDraft: true }) }).then(consumeOrCancel).catch(() => {});
         let activeJobId = packJob && packJob.id ? packJob.id : null;
         let t0 = BUILD_T0 || Date.now();
         let buildStarted = false;
@@ -2690,7 +2705,7 @@ function bindWorkspaceControls(id) {
             if (!window.confirm("Huỷ lần dựng này? Các bước đã xong vẫn được giữ.")) return;
             btn.disabled = true;
             btn.textContent = "Đang huỷ…";
-            try { await fetch(`/api/jobs/${encodeURIComponent(activeJobId)}/cancel`, { method: "POST" }); } catch {}
+            try { const cr = await fetch(`/api/jobs/${encodeURIComponent(activeJobId)}/cancel`, { method: "POST" }); await consumeOrCancel(cr); } catch {}
             try { localStorage.removeItem("sokinlActiveJob"); } catch {}
             box.innerHTML = `<div class="bld" id="bldCard">
               <div class="bld-head" id="bldHead">Đã huỷ lần dựng này</div>
@@ -3008,6 +3023,7 @@ function bindWorkspaceControls(id) {
         window.__fjCatalogCache = _fjCatalogCache;
         return _fjCatalogCache;
       }
+      await consumeOrCancel(r);
     } catch {}
     return { styles: [], playbooks: [] };
   }
@@ -3211,7 +3227,7 @@ function bindWorkspaceControls(id) {
 
     try {
       const r = await fetch(`/api/kits/${encodeURIComponent(id)}/playbooks-styles`);
-      if (!r.ok) return;
+      if (!r.ok) { await consumeOrCancel(r); return; }
       const bundle = await r.json();
       const playbooks = Array.isArray(bundle.playbooks) ? bundle.playbooks : [];
       const styles = Array.isArray(bundle.styles) ? bundle.styles : [];
@@ -3346,6 +3362,8 @@ function bindWorkspaceControls(id) {
               await finishBuild(saved.projectId, box, Math.max(1, Math.round((Date.now() - (saved.t0 || Date.now())) / 1000)));
               return;
             }
+          } else {
+            await consumeOrCancel(r);
           }
         }
       }
@@ -4005,6 +4023,7 @@ function bindWorkspaceControls(id) {
         if (!window.confirm("Xoá bản tạm của project này trên Mac mini?\nProject đã lưu trong trình duyệt/máy bạn vẫn mở lại được.")) return;
         try {
           const r = await fetch(`/api/vault/purge/${encodeURIComponent(projectId)}`, { method: "POST" });
+          await consumeOrCancel(r);
           if (!r.ok) throw new Error(`HTTP ${r.status}`);
           suToast("🧹 Đã xoá bản tạm trên Mac mini. Dữ liệu vẫn nằm trên thiết bị của bạn.");
         } catch (err) {
@@ -4432,11 +4451,12 @@ function bindWorkspaceControls(id) {
           if (target) target.text = nextTxt;
           state.editingCommentId = null;
           if (projectId) {
-            await fetch(`/api/projects/${encodeURIComponent(projectId)}/framejam/comments/${encodeURIComponent(cid)}`, {
+            const cr = await fetch(`/api/projects/${encodeURIComponent(projectId)}/framejam/comments/${encodeURIComponent(cid)}`, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ text: nextTxt }),
-            }).catch(() => {});
+            }).catch(() => null);
+            await consumeOrCancel(cr);
           }
           renderAll();
         });
@@ -4450,11 +4470,12 @@ function bindWorkspaceControls(id) {
           sbComments = sbComments.filter((x) => x.id !== cid);
           if (state.selectedCommentId === cid) state.selectedCommentId = null;
           if (projectId) {
-            await fetch(`/api/projects/${encodeURIComponent(projectId)}/framejam/comments/${encodeURIComponent(cid)}`, {
+            const cr = await fetch(`/api/projects/${encodeURIComponent(projectId)}/framejam/comments/${encodeURIComponent(cid)}`, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ _action: "delete" }),
-            }).catch(() => {});
+            }).catch(() => null);
+            await consumeOrCancel(cr);
           }
           renderAll();
         });
@@ -4729,11 +4750,12 @@ function bindWorkspaceControls(id) {
             if (badge) badge.textContent = `🎨 Style: ${sid}`;
             if (projectId) {
               btn.textContent = "⏳ Đang áp dụng…";
-              await fetch(`/api/projects/${encodeURIComponent(projectId)}/framejam/apply`, {
+              const ar = await fetch(`/api/projects/${encodeURIComponent(projectId)}/framejam/apply`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ styleId: sid, applyFeedback: false }),
-              }).catch(() => {});
+              }).catch(() => null);
+              await consumeOrCancel(ar);
             }
             renderCatalogView();
           });
@@ -4771,11 +4793,12 @@ function bindWorkspaceControls(id) {
             const pid = btn.dataset.applyPlaybook;
             state.selectedPlaybookId = pid;
             if (projectId) {
-              await fetch(`/api/projects/${encodeURIComponent(projectId)}/framejam/apply`, {
+              const ar = await fetch(`/api/projects/${encodeURIComponent(projectId)}/framejam/apply`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ playbookId: pid, applyFeedback: false }),
-              }).catch(() => {});
+              }).catch(() => null);
+              await consumeOrCancel(ar);
             }
             renderCatalogView();
           });
@@ -5478,6 +5501,8 @@ function bindWorkspaceControls(id) {
             if (d.job && d.job.id) {
               monitorInlineRevisionJob(d.job.id, d.steps || [], d.fastRebuild);
             }
+          } else {
+            await consumeOrCancel(r);
           }
         } else {
           comments.forEach((c) => (c.status = "sent"));
@@ -5491,11 +5516,12 @@ function bindWorkspaceControls(id) {
     if (btnReopenReview) {
       btnReopenReview.addEventListener("click", async () => {
         if (projectId) {
-          await fetch(`/api/projects/${encodeURIComponent(projectId)}/framejam/reopen`, {
+          const rr = await fetch(`/api/projects/${encodeURIComponent(projectId)}/framejam/reopen`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ mode: state.mode }),
-          }).catch(() => {});
+          }).catch(() => null);
+          await consumeOrCancel(rr);
         }
         comments.forEach((c) => {
           if (c.version === activeVersionNum && c.status === "sent") c.status = "draft";
@@ -5518,6 +5544,8 @@ function bindWorkspaceControls(id) {
           if (r && r.ok) {
             const d = await r.json().catch(() => ({}));
             promptTxt = d.prompt || "";
+          } else {
+            await consumeOrCancel(r);
           }
         }
         if (!promptTxt) {
@@ -5876,7 +5904,7 @@ async function sayVideoWithKit(v, kit) {
     try { localStorage.removeItem("sokinlDraft:" + kit); } catch {}
     const ds1 = document.getElementById("wsDraftSlot"); if (ds1) ds1.innerHTML = "";
     const p = data.project || {};
-    if (p.id) fetch(`/api/projects/${encodeURIComponent(p.id)}/schematic`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ syncDraft: true }) }).catch(() => {});
+    if (p.id) fetch(`/api/projects/${encodeURIComponent(p.id)}/schematic`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ syncDraft: true }) }).then(consumeOrCancel).catch(() => {});
     box.innerHTML = `<div>✓ Đã tạo Project <b>${esc(p.slug || p.id)}</b> · kiểu <b>${esc(byId[kit]?.name || kit)}</b> — xong trong vài giây.
       ${byId[kit] && !byId[kit].okNoAsset ? "Bạn có thể bấm vào kiểu này để thêm ảnh thật và dựng ngay." : ""}
       <p class="chat-draftstatus" id="sayDraftStatus">⏳ Đang viết kịch bản v1…</p>
@@ -5921,6 +5949,8 @@ async function sayVideo() {
     if (r && r.ok) {
       const d = await r.json().catch(() => ({}));
       if (d && byId[d.kit]) kit = d.kit;
+    } else {
+      await consumeOrCancel(r);
     }
   } catch { /* router chưa có: im lặng dùng guessKitFor */ }
   if (!kit) kit = guessKitFor(v);
@@ -5969,7 +5999,7 @@ async function sayVideoMarketer() {
       return;
     }
     const p = data.project || {};
-    if (p.id) fetch(`/api/projects/${encodeURIComponent(p.id)}/schematic`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ syncDraft: true }) }).catch(() => {});
+    if (p.id) fetch(`/api/projects/${encodeURIComponent(p.id)}/schematic`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ syncDraft: true }) }).then(consumeOrCancel).catch(() => {});
     const kitId = data.route?.kit || guess;
     try { localStorage.removeItem("sokinlDraft:" + kitId); } catch {}
     const ds2 = document.getElementById("wsDraftSlot"); if (ds2) ds2.innerHTML = "";

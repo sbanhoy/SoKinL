@@ -2393,7 +2393,13 @@ function render(id, opts = {}) {
   if (go) go.addEventListener("click", sayVideo);
   const sayIn = document.getElementById("say");
   if (sayIn) {
-    sayIn.addEventListener("keydown", e => { if (e.key === "Enter") sayVideo(); });
+    sayIn.addEventListener("keydown", e => {
+      if (e.key !== "Enter") return;
+      // Bộ gõ đang ghép chữ: Enter là phím xác nhận chữ, không gửi.
+      // Chrome/Firefox báo isComposing; Safari (WebKit bug 165004) reset cờ sớm nên cần keyCode 229.
+      if (e.isComposing || e.keyCode === 229) return;
+      sayVideo();
+    });
     // Gõ lại là xoá cảnh báo "chưa có nội dung".
     // KHÔNG xoá theo sự kiện focus: hàm cảnh báo tự focus() vào ô nên listener focus sẽ
     // vừa bật vừa tắt cảnh báo trong cùng một nhịp (lỗi gặp khi test 08/11).
@@ -2813,7 +2819,13 @@ function bindWorkspaceControls(id) {
     };
     wsBuild.addEventListener("click", runBuild);
     const wsIn = document.getElementById("wsPrompt");
-    if (wsIn) wsIn.addEventListener("keydown", e => { if (e.key === "Enter") runBuild(); });
+    if (wsIn) wsIn.addEventListener("keydown", e => {
+      if (e.key !== "Enter") return;
+      // Bộ gõ đang ghép chữ: Enter là phím xác nhận chữ, không gửi.
+      // Chrome/Firefox báo isComposing; Safari (WebKit bug 165004) reset cờ sớm nên cần keyCode 229.
+      if (e.isComposing || e.keyCode === 229) return;
+      runBuild();
+    });
   }
 
   function renderInterruptedCard(box, job, projectId, onResume) {
@@ -4160,6 +4172,9 @@ function bindWorkspaceControls(id) {
             });
             popInp.addEventListener("keydown", (ev) => {
               if (ev.key === "Enter" && !ev.shiftKey) {
+                // Bộ gõ đang ghép chữ: Enter là phím xác nhận chữ, không gửi.
+                // Chrome/Firefox báo isComposing; Safari (WebKit bug 165004) reset cờ sớm nên cần keyCode 229.
+                if (ev.isComposing || ev.keyCode === 229) return;
                 ev.preventDefault();
                 if (commentInput) commentInput.value = popInp.value;
                 void addCommentNow();
@@ -5392,6 +5407,9 @@ function bindWorkspaceControls(id) {
     if (commentInput) {
       commentInput.addEventListener("keydown", (e) => {
         if (e.key === "Enter" && !e.shiftKey && !e.metaKey && !e.ctrlKey) {
+          // Bộ gõ đang ghép chữ: Enter là phím xác nhận chữ, không gửi.
+          // Chrome/Firefox báo isComposing; Safari (WebKit bug 165004) reset cờ sớm nên cần keyCode 229.
+          if (e.isComposing || e.keyCode === 229) return;
           e.preventDefault();
           void addCommentNow();
         } else if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {

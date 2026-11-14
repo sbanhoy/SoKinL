@@ -156,6 +156,110 @@ test("chữ hiển thị chỉ có trong storyboard cũng được gửi đi duy
   assert.ok(sent.includes("TIÊU ĐỀ TỪ STORYBOARD"));
 });
 
+// ---------- Đợt 2A: kiểm TỪNG khẳng định, chặn lỗi gán sai số ----------
+test("claim ok:false → fail, chuyển thành blocking và giữ claims", async () => {
+  const dir = fixture({ scenes: SCENES, facts: ["Họa sĩ mất 1,5 ngày để phân cảnh kịch bản."] });
+  const out = await reviewDraft({
+    dir,
+    prompt: "làm video về hesman",
+    kitId: "comic",
+    chat: async () => ({
+      ok: true,
+      text: JSON.stringify({
+        claims: [{ text: "1,5 ngày mỗi tập", fact: 1, ok: false, why: "nguồn nói 1,5 ngày để phân cảnh" }],
+        blocking: [],
+        minor: [],
+      }),
+    }),
+  });
+  assert.equal(out.verdict, "fail");
+  assert.equal(out.claims.length, 1);
+  assert.equal(out.claims[0].fact, 1);
+  assert.equal(out.claims[0].ok, false);
+  assert.ok(out.blocking.some((b) => b.includes("gán sai nghĩa") && b.includes("1,5 ngày mỗi tập")), JSON.stringify(out.blocking));
+});
+
+test("claim có số nhưng không nguồn (fact:null) → fail", async () => {
+  const dir = fixture({ scenes: SCENES });
+  const out = await reviewDraft({
+    dir,
+    prompt: "x",
+    kitId: "comic",
+    chat: async () => ({ ok: true, text: JSON.stringify({ claims: [{ text: "97% trẻ em Mỹ", fact: null, ok: true, why: "không có nguồn" }], blocking: [], minor: [] }) }),
+  });
+  assert.equal(out.verdict, "fail");
+  assert.equal(out.claims[0].fact, null);
+  assert.ok(out.blocking.some((b) => b.includes("không có sự thật nguồn")), JSON.stringify(out.blocking));
+});
+
+test("claim khớp đúng nghĩa (kể cả viết lại 'một ngày rưỡi') → pass, không chặn oan", async () => {
+  const dir = fixture({ scenes: SCENES, facts: ["Họa sĩ mất 1,5 ngày để phân cảnh kịch bản."] });
+  const out = await reviewDraft({
+    dir,
+    prompt: "x",
+    kitId: "comic",
+    chat: async () => ({
+      ok: true,
+      text: JSON.stringify({
+        claims: [
+          { text: "một ngày rưỡi để phân cảnh", fact: 1, ok: true, why: "cùng việc, cùng đơn vị" },
+          { text: "Hesman", fact: 0, ok: true, why: "khớp câu người dùng" },
+        ],
+        blocking: [],
+        minor: [],
+      }),
+    }),
+  });
+  assert.equal(out.verdict, "pass");
+  assert.equal(out.claims.length, 2);
+  assert.deepEqual(out.blocking, []);
+});
+
+test("claim ghi fact bằng chuỗi số hoặc chép nguyên văn sự thật → quy về chỉ số", async () => {
+  const dir = fixture({ scenes: SCENES, facts: ["Bộ truyện dài 160 tập.", "Mỗi tập 72 trang."] });
+  let payload = "";
+  const out = await reviewDraft({
+    dir,
+    prompt: "x",
+    kitId: "comic",
+    chat: async ({ messages }) => {
+      payload = JSON.stringify(messages);
+      return {
+        ok: true,
+        text: JSON.stringify({
+          claims: [
+            { text: "160 tập", fact: "1", ok: true, why: "khớp" },
+            { text: "72 trang", fact: "Mỗi tập 72 trang.", ok: true, why: "khớp" },
+          ],
+          blocking: [],
+        }),
+      };
+    },
+  });
+  assert.equal(out.verdict, "pass");
+  assert.deepEqual(out.claims.map((c) => c.fact), [1, 2]);
+  for (const needle of ["[0] (Câu người dùng)", "[1] Bộ truyện dài 160 tập.", "Mỗi tập 72 trang.", "claims"]) {
+    assert.ok(payload.includes(needle), `thiếu: ${needle}`);
+  }
+});
+
+test("prompt hệ thống dạy kiểm từng khẳng định và nêu ví dụ gán sai số", async () => {
+  const dir = fixture({ scenes: SCENES });
+  let system = "";
+  await reviewDraft({
+    dir,
+    prompt: "x",
+    kitId: "comic",
+    chat: async ({ messages }) => {
+      system = String(messages.find((m) => m.role === "system").content);
+      return { ok: true, text: '{"claims":[],"blocking":[],"minor":[]}' };
+    },
+  });
+  for (const needle of ["TỪNG KHẲNG ĐỊNH", "cùng chủ thể, cùng đơn vị", "1,5 ngày mỗi tập", '"claims"', "DỮ LIỆU"]) {
+    assert.ok(system.includes(needle), `thiếu: ${needle}`);
+  }
+});
+
 test("kịch bản rất dài bị cắt, tổng nội dung gửi đi ≤ 8000 ký tự", async () => {
   const scenes = Array.from({ length: 120 }, (_, i) => ({ id: `s${i}`, voiceover: "x".repeat(300) }));
   const dir = fixture({ scenes });

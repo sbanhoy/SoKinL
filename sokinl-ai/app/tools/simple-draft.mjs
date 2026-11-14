@@ -47,6 +47,9 @@ export function defaultDraftVoice(kit = "farm") {
 // người xem chỉ quan tâm ~30%, rồi beat map dẫn tới CTA.
 export const DRAFT_WPS = 2.6;
 export const SHORTFORM_MIN_SEC = 60;
+// VieNeu (tempo 1.14, giọng miền Nam) đọc thật ~3,4 từ/giây — đo 14/11/2026: 41 từ → 12,1 s.
+// DRAFT_WPS (2,6) là nhịp *biên tập* của short-form 60–90s, không phải tốc độ đọc thật của video ngắn.
+export const DRAFT_WPS_MEASURED = 3.4;
 
 /**
  * Spoken CTA for a sales video — built from the seller's real channel, never invented.
@@ -147,6 +150,54 @@ export function estimateDraftDuration(scenes = []) {
     return sum + countWords(normalizeSpokenNumbers(raw));
   }, 0);
   return Math.round((words / DRAFT_WPS) * 10) / 10;
+}
+
+const clampNum = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+
+/**
+ * Ngân sách chữ cho một thời lượng kit. Đo 14/11/2026: kịch bản "hesman" 4 cảnh/41 từ ra video
+ * 12,1 s dù runtime 35, vì prompt không nói tổng số từ. Hàm này là nguồn duy nhất cho số cảnh +
+ * số từ, dùng chung cho prompt, cổng word-rate và vòng thử lại.
+ *
+ * - wordsTotal = runtime × 3,4 (tốc độ đọc thật của VieNeu).
+ * - runtime < 60 s: 1 cảnh ~6 s, kẹp 4–7 cảnh; video bán hàng ≥ 5 cảnh (giữ CTA);
+ *   option-compare cần 5–6 cảnh vì palette chỉ có 3–4 cột so sánh.
+ * - runtime ≥ 60 s: giữ nguyên số cảnh của planShortform.
+ */
+export function draftBudget({ kit = "farm", runtime = 30, sales = false } = {}) {
+  const sec = Math.max(1, Number(runtime) || 30);
+  const wordsTotal = Math.round(sec * DRAFT_WPS_MEASURED);
+  const plan = planShortform(sec);
+  let sceneCount;
+  if (plan) {
+    sceneCount = plan.sceneCount;
+  } else {
+    sceneCount = clampNum(Math.round(sec / 6), 4, 7);
+    if (sales) sceneCount = Math.max(sceneCount, 5);
+    if (kit === "option-compare") sceneCount = clampNum(sceneCount, 5, 6);
+  }
+  const avg = wordsTotal / sceneCount;
+  const min = Math.max(8, Math.floor(avg * 0.8));
+  const max = Math.max(min, Math.min(40, Math.ceil(avg * 1.2)));
+  return {
+    sceneCount,
+    wordsTotal,
+    wordsPerScene: [min, max],
+    secondsPerScene: Math.round((sec / sceneCount) * 100) / 100,
+    wps: DRAFT_WPS_MEASURED,
+  };
+}
+
+/**
+ * Tổng từ lời đọc của một kịch bản có nằm trong ngân sách không (0,8×–1,25× wordsTotal).
+ * Tách riêng để kiểm được bằng test mà không cần gọi mạng.
+ */
+export function checkDraftWordTotal(scenes = [], budget = null) {
+  const words = (scenes || []).reduce((n, sc) => n + countWords(sc?.voiceover || sc?.lines?.[0]?.text || sc?.text || ""), 0);
+  if (!budget || !Number(budget.wordsTotal)) return { ok: true, words, min: 0, max: Infinity };
+  const min = Math.round(budget.wordsTotal * 0.8);
+  const max = Math.round(budget.wordsTotal * 1.25);
+  return { ok: words >= min && words <= max, words, min, max };
 }
 
 export const HOOK_BAIT_SIGNALS = [
@@ -302,8 +353,18 @@ VÍ DỤ MẪU 2 — GIẢI THÍCH KỸ THUẬT (điểm 10/10, mỗi cảnh đ�
 
   // Bơm bài học gần nhất + điểm YouTube Public của kit (nếu có sổ não) trước khi trả về.
   const withLearning = (prompt) => injectLearning(prompt, { kitId: kit });
+  // Khi có ngân sách chữ (draftBudget): trần 8–11 từ/cảnh ở trên là của short-form cũ và làm
+  // video ngắn hơn thời lượng kit. Khối này nói rõ luật mới thay thế, không xoá luật cũ.
+  const lengthRule = opts?.budget
+    ? `
 
-  if (!opts?.shortform) return withLearning(basePrompt);
+LUẬT ĐỘ DÀI THEO THỜI LƯỢNG KIT (thay cho trần 8–11 từ/cảnh ở trên):
+- Tổng lời đọc khoảng ${opts.budget.wordsTotal} từ cho ${opts.budget.sceneCount} cảnh (~${opts.budget.secondsPerScene} s/cảnh).
+- Mỗi cảnh ${opts.budget.wordsPerScene[0]}–${opts.budget.wordsPerScene[1]} từ, viết thành 1–2 CÂU NGẮN (mỗi câu ≤ 15 từ), chấm/phẩy rõ để giọng đọc ngắt nghỉ.
+- Câu ngắn, nhiều câu — KHÔNG kéo dài một câu cho đủ chữ. Không thêm câu đệm vô nghĩa.`
+    : "";
+
+  if (!opts?.shortform) return withLearning(basePrompt + lengthRule);
   return withLearning(`${basePrompt}
 
 LUẬT HOOK 30% (video mồi) — BẮT BUỘC:
@@ -312,7 +373,7 @@ LUẬT HOOK 30% (video mồi) — BẮT BUỘC:
 - Hook ≤ 12 từ; chữ màn hình hook ≤ 5 từ, đọc được khi không bật tiếng.
 - Cấu trúc 60–90s MỘT LUẬN ĐỀ duy nhất: Hook mồi (0–3s) → Luận đề → Luận điểm 1 + bằng chứng → Luận điểm 2 → Phản biện/nuance → Khung quyết định → CTA. Không nhồi nhiều luận đề.
 - Cứ 7–10s phải có re-hook (con số mới, đối lập, câu hỏi tu từ, đổi hình); không cảnh nào quá 10s.
-- Mỗi voiceover 8–12 từ; không tính thời gian chết (logo/intro/subscribe).`);
+- Mỗi voiceover 8–12 từ; không tính thời gian chết (logo/intro/subscribe).${lengthRule}`);
 }
 
 /**
@@ -340,14 +401,14 @@ ${lines.join("\n")}
 - Số liệu, năm, tên riêng và mọi khẳng định cụ thể CHỈ được lấy từ danh sách này hoặc từ câu người dùng.${unknownNote}`;
 }
 
-export function buildDraftUserPrompt({ kit, intent, sceneCount, prompt, feedback = "", mandatoryTokens = [], plan = null, factsBlock = "" }) {
+export function buildDraftUserPrompt({ kit, intent, sceneCount, prompt, feedback = "", mandatoryTokens = [], plan = null, factsBlock = "", budget = null }) {
   const outline = [];
   if (plan?.beats?.length) {
     outline.push(`LUẬT 30%: hook phải giữ được người xem chỉ quan tâm ~30% (video mồi) — đứng một mình vẫn hiểu, không đòi kiến thức nền, không hỏi lại đề bài.`);
     plan.beats.forEach((b) => {
       outline.push(`- ${b.label} — ${b.scenes} cảnh (${b.fromSec}–${b.toSec}s): ${SHORTFORM_BEAT_GUIDE[b.id] || ""}`);
     });
-    outline.push(`- Tổng cộng ${plan.sceneCount} cảnh, đọc khoảng ${plan.runtime}s (~${plan.targetWords} từ). Cảnh 1 dùng selected_hook; cảnh cuối là CTA.`);
+    outline.push(`- Tổng cộng ${plan.sceneCount} cảnh, đọc khoảng ${plan.runtime}s (~${budget?.wordsTotal ?? plan.targetWords} từ). Cảnh 1 dùng selected_hook; cảnh cuối là CTA.`);
   } else {
     outline.push(`- Cảnh 1 (hook): câu móc 3 giây, KHÔNG phải câu hỏi lặp lại đề bài.`);
     const middle = Math.max(0, sceneCount - 2);
@@ -364,6 +425,9 @@ export function buildDraftUserPrompt({ kit, intent, sceneCount, prompt, feedback
     if (sceneCount >= 2) {
       outline.push(`- Cảnh ${sceneCount} (cuối): kết luận hành động được + CTA ${intent === "sales" ? "đặt mua" : "lưu video"}.`);
     }
+    if (budget) {
+      outline.push(`- Tổng lời đọc khoảng ${budget.wordsTotal} từ cho ${sceneCount} cảnh (~${budget.secondsPerScene} s/cảnh).`);
+    }
   }
 
   const dataRule = intent === "knowledge"
@@ -376,7 +440,11 @@ VÍ DỤ MẪU VỀ VĂN PHONG (chỉ bắt chước cách viết + cách nêu s
     : "";
 
   const retryRule = feedback
-    ? `\nLƯU Ý SỬA LỖI LẦN TRƯỚC: ${feedback}.
+    ? budget
+      ? `\nLƯU Ý SỬA LỖI LẦN TRƯỚC: ${feedback}.
+- Giữ đúng ngân sách: tổng ~${budget.wordsTotal} từ, mỗi cảnh ${budget.wordsPerScene[0]}–${budget.wordsPerScene[1]} từ, chia thành câu ngắn (mỗi câu ≤ 15 từ).
+- KHÔNG rút cảnh xuống 7–9 từ: video sẽ ngắn hơn thời lượng đặt.`
+      : `\nLƯU Ý SỬA LỖI LẦN TRƯỚC: ${feedback}.
 - Rút mỗi voiceover còn 7–9 từ GỐC. Đếm theo SỐ TỪ SAU KHI ĐỌC: "65W" = 4 từ, "350k" = 6 từ, "0.02mm" = 6 từ.
 - Câu chứa cả giá và công suất chỉ được thêm tối đa 4 từ khác. Ví dụ ĐÚNG: "GaN 65W giá 350k, sạc gọn."`
     : "";
@@ -396,7 +464,11 @@ ${outline.join("\n")}
 Đề bài người dùng: ${prompt}${mandatoryRule}${dataRule}${retryRule}
 ${factsBlock ? `\n${factsBlock}\n` : ""}
 Ràng buộc kỹ thuật khi xuất JSON:
-- Mỗi "voiceover": 8–11 từ (TUYỆT ĐỐI không quá 11 từ; đếm trên câu viết gốc, trước khi số được đọc thành chữ).
+${budget
+    ? `- Tổng "voiceover" của cả video khoảng ${budget.wordsTotal} từ (chấp nhận ${Math.round(budget.wordsTotal * 0.8)}–${Math.round(budget.wordsTotal * 1.25)} từ).
+- Mỗi "voiceover": ${budget.wordsPerScene[0]}–${budget.wordsPerScene[1]} từ, viết thành 1–2 câu ngắn, mỗi câu ≤ 15 từ, có dấu chấm/phẩy để ngắt nghỉ.
+- Câu ngắn, nhiều câu — không kéo dài một câu cho đủ chữ; không thêm câu đệm vô nghĩa.`
+    : `- Mỗi "voiceover": 8–11 từ (TUYỆT ĐỐI không quá 11 từ; đếm trên câu viết gốc, trước khi số được đọc thành chữ).`}
 - Mỗi "on_screen_text": 3–6 từ, dưới 40 ký tự, KHÔNG trùng nguyên văn voiceover.
 - Trả về đúng ${sceneCount} phần tử trong "scenes".`;
 }
@@ -435,16 +507,21 @@ const CUT_DANGLING = new Set([
 // Adverbs that add no information and can be dropped before cutting real content.
 const INTENSIFIER_WORDS = new Set(["cực", "rất", "quá", "khá", "hơi", "thực", "sự", "vô", "cùng", "lắm", "thật"]);
 
-export function cleanSpokenLine(text) {
+export function cleanSpokenLine(text, { maxWords = 0 } = {}) {
   let s = cleanText(text);
   // Remove parenthesized or bracketed stage directions e.g. (Hình ảnh cận cảnh...)
   s = s.replace(/\([^)]*\)/g, "").replace(/\[[^\]]*\]/g, "");
+  // maxWords: trần từ cho CẢ cảnh theo ngân sách thời lượng (draftBudget). Không truyền thì giữ
+  // hành vi cũ (13–14 từ/cảnh) cho đường fallback và các ca đơn cảnh.
+  const sceneCap = Number(maxWords) > 0 ? Math.round(Number(maxWords)) : 0;
+  const spokenLimit = sceneCap ? sceneCap + 2 : 15;
 
   // A 2-sentence line that overflows the word budget must lose the WHOLE trailing sentence,
   // never the last word of sentence 2 ("…Lưu lại để dùng lần" [sau]). Numbers inflate when
   // spoken ("65W" → 3 words), so measure the spoken projection here, not only the raw words.
+  // Có ngân sách thì KHÔNG gộp về câu đầu: cảnh được phép 1–2 câu ngắn.
   const sentenceParts = s.split(/(?<=[.!?])\s+/).map((p) => p.trim()).filter(Boolean);
-  if (sentenceParts.length >= 2) {
+  if (!sceneCap && sentenceParts.length >= 2) {
     const spokenFull = countWords(normalizeSpokenNumbers(s));
     if (spokenFull > 14 || s.split(/\s+/).filter(Boolean).length > 14) {
       const head = sentenceParts[0].replace(/[.!?]+$/, "").trim();
@@ -457,7 +534,7 @@ export function cleanSpokenLine(text) {
   // Shorten on the RAW wording: later "65W" becomes 3 spoken words ("sáu mươi lăm oát"),
   // so measuring after normalization would cut a sentence that was already short enough.
   let rawWords = s.split(/\s+/).filter(Boolean);
-  let limit = hasSpecTokens(s) ? 14 : 13;
+  let limit = sceneCap || (hasSpecTokens(s) ? 14 : 13);
   if (rawWords.length > limit) {
     let words = rawWords;
     // 1. Prefer removing filler words over cutting content.
@@ -479,16 +556,16 @@ export function cleanSpokenLine(text) {
 
   // Numbers inflate when spoken ("65W" → 3 words, "350k" → 5), so trim the RAW line before
   // normalizing: first drop intensifiers, then keep the largest prefix whose SPOKEN form fits
-  // 15 words. This keeps a number phrase intact instead of snipping its last word later.
-  if (countWords(normalizeSpokenNumbers(s)) > 15) {
+  // the spoken limit. This keeps a number phrase intact instead of snipping its last word later.
+  if (countWords(normalizeSpokenNumbers(s)) > spokenLimit) {
     const lean = s.split(/\s+/).filter((w) => !INTENSIFIER_WORDS.has(w.toLowerCase())).join(" ");
-    if (countWords(normalizeSpokenNumbers(lean)) <= 15 && countWords(lean) >= 5) s = lean;
+    if (countWords(normalizeSpokenNumbers(lean)) <= spokenLimit && countWords(lean) >= 5) s = lean;
   }
-  if (countWords(normalizeSpokenNumbers(s)) > 15) {
+  if (countWords(normalizeSpokenNumbers(s)) > spokenLimit) {
     const words = s.split(/\s+/).filter(Boolean);
     let best = 5;
     for (let k = words.length - 1; k >= 5; k--) {
-      if (countWords(normalizeSpokenNumbers(words.slice(0, k).join(" "))) <= 15) { best = k; break; }
+      if (countWords(normalizeSpokenNumbers(words.slice(0, k).join(" "))) <= spokenLimit) { best = k; break; }
     }
     let cut = best;
     for (let k = best; k >= Math.max(5, best - 6); k--) {
@@ -1336,7 +1413,6 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
   // tempo 1.14: V5 §3.2 — đọc 3.5–4.0 từ/giây mới giữ được nhịp short-form; 1.0 nghe như đọc chậm.
   const voice = base.voice || { engine: "vieneu", voice: pickVoiceForMood(kit, prompt), tempo: 1.14 };
 
-  const userClauses = extractClauses(prompt);
   // 60–90s short-form: the beat map drives the scene count (hook mồi → … → CTA).
   // Shorter ads keep the legacy 4–5 scene causal chain.
   const plan = runtime >= SHORTFORM_MIN_SEC ? planShortform(runtime) : null;
@@ -1345,10 +1421,15 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
   // free for the offer/CTA card — 4 scenes is what silently dropped it before.
   const intentPreview = detectIntent(prompt);
   const sales = (kit === "farm" || kit === "product-promo") && (intentPreview === "sales" || !!product?.channel || !!product?.price);
-  const sceneCountBase = plan ? plan.sceneCount : Math.min(5, Math.max(sales ? 5 : 4, userClauses.length + 2));
-  // option-compare: palette opt-1..opt-4 chỉ có nghĩa với 3–4 cột, nên tối thiểu
-  // stack + 3 option + pick = 5 cảnh. Trước đây 4 cảnh (2 option) là renderer ném lỗi ngay.
-  const sceneCount = kit === "option-compare" ? Math.min(6, Math.max(5, sceneCountBase)) : sceneCountBase;
+  // Ngân sách chữ là nguồn duy nhất cho số cảnh + tổng từ: prompt, cổng word-rate và vòng thử
+  // lại đều đọc từ đây, nên kịch bản không còn ra 41 từ cho một video runtime 35.
+  const budget = draftBudget({ kit, runtime, sales });
+  const sceneCount = budget.sceneCount;
+  // Trần từ/cảnh: cho phép 1–2 câu ngắn cộng lại đúng ngân sách, không cắt còn 13 từ như cũ.
+  const sceneCap = budget.wordsPerScene[1];
+  // Cổng word-rate dùng thời lượng cảnh thật (runtime / sceneCount) và tốc độ đọc đo được,
+  // thay cho 4 s cố định vốn mâu thuẫn với ngân sách mới.
+  const rateGate = { defaultSceneDuration: budget.secondsPerScene, maxWps: DRAFT_WPS_MEASURED };
   const mandatorySpecs = extractMandatorySpecs(prompt);
   const mandatoryTokens = mandatorySpecs.map((sp) => sp.raw);
   const mediaDir = path.join(dir, "assets/media");
@@ -1386,9 +1467,9 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
 
         while (attempt <= maxRetries && !usedLlm) {
           try {
-            const userPrompt = buildDraftUserPrompt({ kit, intent, sceneCount, prompt, feedback: attempt === 0 ? "" : feedback, mandatoryTokens, plan, factsBlock });
+            const userPrompt = buildDraftUserPrompt({ kit, intent, sceneCount, prompt, feedback: attempt === 0 ? "" : feedback, mandatoryTokens, plan, factsBlock, budget });
 
-            const systemPrompt = getDraftSystemPrompt(kit, intent, { shortform: !!plan });
+            const systemPrompt = getDraftSystemPrompt(kit, intent, { shortform: !!plan, budget });
 
             // Một đường duy nhất: cổng chung tools/llm/gateway.mjs (deepseek/deepseek-v4.1-flash).
             let rawContent = null;
@@ -1405,15 +1486,18 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
               // Validate editorial schema
               const edVal = validateEditorialSchema(parsed, { prompt, mandatorySpecs });
               // Check word-rate (voiceover length is a real quality failure -> worth a retry)
-              const wrVal = checkWordRate(parsed.scenes, { defaultSceneDuration: 4.0 });
+              const wrVal = checkWordRate(parsed.scenes, rateGate);
+              // Tổng từ phải khớp ngân sách thời lượng: kịch bản quá ngắn là lỗi thật (video ra
+              // 12 s cho runtime 35), nên đưa vào feedback để vòng thử lại viết dài hơn.
+              const wcVal = checkDraftWordTotal(parsed.scenes, budget);
               // Check text overflow. This is auto-fixable by cleanOnScreenLine, so it is
               // NOT a retry trigger — retrying only burns another ~60s of local model time.
               const toVal = checkTextOverflow(parsed.scenes);
 
               // Gate A+ (V5): 5 nhịp viral, ngưỡng 8/10 — kịch bản phẳng thì retry kèm lý do.
               const viralVal = scoreViralReadiness({ scenes: parsed.scenes });
-              if (!edVal.ok || !wrVal.ok || !viralVal.ok) {
-                feedback = [...edVal.errors, ...wrVal.violations.map((v) => `Cảnh ${v.id} đọc thành ${v.words} từ (tối đa ${v.limit ?? 15} từ)`), ...viralVal.reasons.map((r) => `Điểm viral ${viralVal.score}/10 — ${r}`)].join("; ");
+              if (!edVal.ok || !wrVal.ok || !wcVal.ok || !viralVal.ok) {
+                feedback = [...edVal.errors, ...wrVal.violations.map((v) => `Cảnh ${v.id} đọc thành ${v.words} từ (tối đa ${v.limit ?? 15} từ)`), ...(wcVal.ok ? [] : [`Tổng lời đọc ${wcVal.words} từ, cần ${wcVal.min}–${wcVal.max} từ (mục tiêu ${budget.wordsTotal} từ cho ${budget.sceneCount} cảnh)`]), ...viralVal.reasons.map((r) => `Điểm viral ${viralVal.score}/10 — ${r}`)].join("; ");
                 if (attempt < maxRetries) {
                   console.warn(`[simple-draft] Retry ${attempt + 1}/${maxRetries} do: ${feedback}`);
                   attempt++;
@@ -1444,7 +1528,7 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
               // Map and sanitize scenes using preflight gate
               scenes = parsed.scenes.slice(0, sceneCount).map((s, idx) => {
                 const rawVo = s.voiceover || s.lines?.[0]?.text || s.text || "";
-                const vo = cleanSpokenLine(rawVo);
+                const vo = cleanSpokenLine(rawVo, { maxWords: sceneCap });
                 // A price sentence spoken in words ("bốn trăm năm mươi nghìn/lít") gets chopped by the
                 // 38-char on-screen limit and can misread the amount. Keep the numeric form instead.
                 const priceOst = priceOnScreenText(rawVo);
@@ -1518,7 +1602,7 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
   }
 
   // Preflight Gate pass: Enforce word-rate <= 12 words and text overflow <= 38 chars
-  const wrPass = checkWordRate(scenes, { autoShorten: true });
+  const wrPass = checkWordRate(scenes, { ...rateGate, autoShorten: true });
   const toPass = checkTextOverflow(wrPass.adjustedScenes);
   scenes = toPass.sanitizedScenes;
 

@@ -10,6 +10,7 @@ import { spawnSync } from "node:child_process";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { tmpDir } from "./_tmp.mjs";
 
 const WS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const OV = path.join(WS, "sokinl-core/engines/motion/overlays");
@@ -36,7 +37,7 @@ rec("check-overlays2 van PASS (giu moi nguong vong 2)", v2.status === 0, (v2.std
 
 for (const kit of ["tech", "option-compare", "comic"]) {
   const roles = JSON.parse(readFileSync(path.join(OV, kit, "roles.json"), "utf8"));
-  const after = mkdtempSync(path.join(os.tmpdir(), `ov3-${kit}-`));
+  const after = tmpDir(`ov3-${kit}-`);
   cpSync(path.join(WS, samples[kit]), after, { recursive: true, filter: skip });
   cpSync(path.join(OV, kit), after, { recursive: true, filter: (p) => !p.endsWith("roles.json") });
   const g = JSON.parse(spawnSync(process.execPath, [GEO, after, "--json"], { encoding: "utf8", timeout: 240000 }).stdout || "{}");

@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync, mkdirSync, mkdtempSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { tmpDir } from "./_tmp.mjs";
 
 const WS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const SD = path.join(WS, "sokinl-ai/app/tools/simple-draft.mjs");
@@ -58,7 +59,7 @@ if (process.argv.includes("--live")) {
     { kit: "tech", runtime: 45, prompt: "Giải thích Wi-Fi 7 khác Wi-Fi 6 ở đâu" },
   ];
   for (const r of runs) {
-    const dir = mkdtempSync(path.join(os.tmpdir(), `len-${r.kit}-`));
+    const dir = tmpDir(`len-${r.kit}-`);
     mkdirSync(path.join(dir, "data"));
     if (r.research) writeFileSync(path.join(dir, "data/research.json"), JSON.stringify(r.research));
     const t0 = Date.now();

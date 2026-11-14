@@ -7,6 +7,7 @@ import { writeFileSync, mkdirSync, mkdtempSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { tmpDir } from "./_tmp.mjs";
 
 const WS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const { reviewDraft } = await import(pathToFileURL(path.join(WS, "sokinl-ai/app/tools/content-review.mjs")).href);
@@ -22,7 +23,7 @@ const FACTS = [
   "Khi Hesman xuất bản, mỗi tuần ra một tập; họa sĩ Hùng Lân mất 1,5 ngày để phân cảnh kịch bản và viết trên giấy can.",
 ];
 function fixture(scenes) {
-  const dir = mkdtempSync(path.join(os.tmpdir(), "strict-"));
+  const dir = tmpDir("strict-");
   mkdirSync(path.join(dir, "data"));
   writeFileSync(path.join(dir, "data/script.json"), JSON.stringify({ title: "Hesman", scenes }));
   writeFileSync(path.join(dir, "data/research.json"), JSON.stringify({ needed: true, subject: "Dũng sĩ Hesman", sources: [{ url: URL1, title: "Wikipedia" }], facts: FACTS.map((t) => ({ text: t, source: { url: URL1, title: "Wikipedia" } })), unknown: false }));

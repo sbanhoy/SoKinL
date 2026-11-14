@@ -12,6 +12,7 @@ import { readFileSync, writeFileSync, mkdtempSync, existsSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { tmpDir } from "./_tmp.mjs";
 
 const WS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const TOOL = path.join(WS, "tools/review-llm.mjs");
@@ -108,7 +109,7 @@ function hasVerdict(out) {
 }
 
 async function scenario(name, plan, expect) {
-  const tmp = mkdtempSync(path.join(os.tmpdir(), "ds-only-"));
+  const tmp = tmpDir("ds-only-");
   const packet = path.join(tmp, "packet.md");
   writeFileSync(packet, "# Packet thu\nCanh 1: Xin chao. Loi doc: Xin chao cac ban.\n");
   const { server, seen, port } = await startStub(plan);

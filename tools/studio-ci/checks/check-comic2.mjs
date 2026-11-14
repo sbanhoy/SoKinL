@@ -10,6 +10,7 @@ import { spawnSync } from "node:child_process";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { tmpDir } from "./_tmp.mjs";
 
 const WS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const OV = path.join(WS, "sokinl-core/engines/motion/overlays");
@@ -35,7 +36,7 @@ rec("roles.json comic: logo ⊇ .cover-burst, hud ⊇ .cover-strip, content ⊇ 
 
 const samples = JSON.parse(readFileSync(path.join(OV, "SAMPLES.json"), "utf8"));
 for (const s of [samples.comic, "kits/sample-comic-hesman"]) {
-  const after = mkdtempSync(path.join(os.tmpdir(), "comic2-"));
+  const after = tmpDir("comic2-");
   cpSync(path.join(WS, s), after, { recursive: true, filter: skip });
   cpSync(path.join(OV, "comic"), after, { recursive: true, filter: (p) => !p.endsWith("roles.json") });
   const g = JSON.parse(spawnSync(process.execPath, [GEO, after, "--json"], { encoding: "utf8", timeout: 240000 }).stdout || "{}");

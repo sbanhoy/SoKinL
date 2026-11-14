@@ -8,6 +8,7 @@ import { readFileSync, mkdirSync, mkdtempSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { tmpDir } from "./_tmp.mjs";
 
 const WS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const SD = path.join(WS, "sokinl-ai/app/tools/simple-draft.mjs");
@@ -23,7 +24,7 @@ const runs = [
   { kit: "option-compare", runtime: 45, prompt: "CapCut, Premiere hay AI editor cho người mới?", must: /\bAI\b|CapCut/, key: /^(ai|capcut)$/i, say: /ây|cáp|cắp/i },
 ];
 for (const r of runs) {
-  const dir = mkdtempSync(path.join(os.tmpdir(), `ds-${r.kit}-`));
+  const dir = tmpDir(`ds-${r.kit}-`);
   mkdirSync(path.join(dir, "data"));
   const p = spawnSync(process.execPath, [SD, "--project", dir, "--kit", r.kit, "--prompt", r.prompt, "--runtime", String(r.runtime)], { encoding: "utf8", timeout: 400000, env: { ...process.env, LLM_USAGE_LOG: path.join(dir, "u.jsonl") } });
   let script = {};

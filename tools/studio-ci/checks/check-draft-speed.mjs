@@ -8,6 +8,7 @@ import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, existsSync } from 
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { tmpDir } from "./_tmp.mjs";
 
 const WS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const SD = path.join(WS, "sokinl-ai/app/tools/simple-draft.mjs");
@@ -38,7 +39,7 @@ const runs = [
   { kit: "tech", runtime: 45, prompt: "Giải thích Wi-Fi 7 khác Wi-Fi 6 ở đâu" },
 ];
 for (const r of runs) {
-  const dir = mkdtempSync(path.join(os.tmpdir(), `speed-${r.kit}-`));
+  const dir = tmpDir(`speed-${r.kit}-`);
   mkdirSync(path.join(dir, "data"));
   if (r.research) writeFileSync(path.join(dir, "data/research.json"), JSON.stringify(r.research));
   const usage = path.join(dir, "u.jsonl");

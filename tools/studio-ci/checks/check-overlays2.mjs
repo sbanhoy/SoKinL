@@ -8,6 +8,7 @@ import { spawnSync } from "node:child_process";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { tmpDir } from "./_tmp.mjs";
 
 const WS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const OV = path.join(WS, "sokinl-core/engines/motion/overlays");
@@ -40,8 +41,8 @@ async function ask(img, q) {
 
 for (const kit of ["tech", "option-compare", "comic"]) {
   const src = path.join(WS, samples[kit]);
-  const base = mkdtempSync(path.join(os.tmpdir(), `ov2-base-${kit}-`));
-  const after = mkdtempSync(path.join(os.tmpdir(), `ov2-after-${kit}-`));
+  const base = tmpDir(`ov2-base-${kit}-`);
+  const after = tmpDir(`ov2-after-${kit}-`);
   cpSync(src, base, { recursive: true, filter: skip });
   cpSync(src, after, { recursive: true, filter: skip });
   cpSync(path.join(OV, kit), after, { recursive: true, filter: (p) => !p.endsWith("roles.json") });

@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, readdirSync, exist
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { tmpDir } from "./_tmp.mjs";
 
 const WS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const OPS = path.join(WS, "tools/ops");
@@ -42,7 +43,7 @@ rec("tinh: trang khong tai script/css tu ngoai", !/<script[^>]+src=["']https?:|<
 // ---------- dữ liệu giả ----------
 const now = Date.now();
 const iso = (msAgo) => new Date(now - msAgo).toISOString();
-const root = mkdtempSync(path.join(os.tmpdir(), "ops-fixture-"));
+const root = tmpDir("ops-fixture-");
 const jd = path.join(root, ".studio/jobs");
 mkdirSync(jd, { recursive: true });
 mkdirSync(path.join(root, ".agents/state"), { recursive: true });

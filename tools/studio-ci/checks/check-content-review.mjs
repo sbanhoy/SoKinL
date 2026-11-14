@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, existsSync } from 
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { tmpDir } from "./_tmp.mjs";
 
 const WS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const CR = path.join(WS, "sokinl-ai/app/tools/content-review.mjs");
@@ -27,7 +28,7 @@ rec("tinh: LLM qua cong chung", /llm\/gateway\.mjs/.test(readFileSync(CR, "utf8"
 
 const URL1 = "https://vi.wikipedia.org/wiki/D%C5%A9ng_s%C4%A9_Hesman";
 function fixture(scenes, facts) {
-  const dir = mkdtempSync(path.join(os.tmpdir(), "cr-"));
+  const dir = tmpDir("cr-");
   mkdirSync(path.join(dir, "data"));
   writeFileSync(path.join(dir, "data/script.json"), JSON.stringify({ title: "Hesman", scenes }, null, 2));
   writeFileSync(path.join(dir, "data/storyboard.json"), JSON.stringify({ scenes: scenes.map((s) => ({ id: s.id, type: "cover" })) }));

@@ -8,6 +8,7 @@ import { writeFileSync, mkdirSync, mkdtempSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { tmpDir } from "./_tmp.mjs";
 
 const WS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const { reviewDraft } = await import(pathToFileURL(path.join(WS, "sokinl-ai/app/tools/content-review.mjs")).href);
@@ -25,7 +26,7 @@ const FACTS = [
   "Con số phát hành của Dũng sĩ Hesman có lúc lên đến 180.000 bản một tập.",
 ];
 function fixture(scenes) {
-  const dir = mkdtempSync(path.join(os.tmpdir(), "rv2-"));
+  const dir = tmpDir("rv2-");
   mkdirSync(path.join(dir, "data"));
   writeFileSync(path.join(dir, "data/script.json"), JSON.stringify({ title: "Hesman", scenes }));
   writeFileSync(path.join(dir, "data/research.json"), JSON.stringify({ needed: true, subject: "Dũng sĩ Hesman", sources: [{ url: URL1, title: "Wikipedia" }], facts: FACTS.map((t) => ({ text: t, source: { url: URL1, title: "Wikipedia" } })), unknown: false }));

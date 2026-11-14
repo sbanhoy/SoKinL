@@ -7,6 +7,7 @@ import { spawnSync } from "node:child_process";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { tmpDir } from "./_tmp.mjs";
 
 const WS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const CORE = path.join(WS, "sokinl-core");
@@ -57,14 +58,14 @@ const samples = JSON.parse(readFileSync(path.join(CORE, "engines/motion/overlays
 for (const kit of ["tech", "option-compare", "comic"]) {
   const src = path.join(WS, samples[kit]);
   // v1 ép tắt: không đổi gì
-  const t1 = mkdtempSync(path.join(os.tmpdir(), `ac-v1-${kit}-`));
+  const t1 = tmpDir(`ac-v1-${kit}-`);
   cpSync(src, t1, { recursive: true, filter: skip });
   const h1 = hashTree(t1);
   const r1 = applyCore(t1, kit, { coreRoot: CORE, force: "v1" });
   rec(`${kit}: force v1 -> khong ap, project khong doi`, r1 && r1.applied === false && hashTree(t1) === h1, JSON.stringify(r1).slice(0, 120));
 
   // v2 ép bật
-  const t2 = mkdtempSync(path.join(os.tmpdir(), `ac-v2-${kit}-`));
+  const t2 = tmpDir(`ac-v2-${kit}-`);
   cpSync(src, t2, { recursive: true, filter: skip });
   const r2 = applyCore(t2, kit, { coreRoot: CORE, force: "v2" });
   rec(`${kit}: force v2 -> ap`, r2 && r2.applied === true, JSON.stringify(r2).slice(0, 160));
@@ -114,13 +115,13 @@ for (const kit of ["tech", "option-compare", "comic"]) {
 }
 
 // theo cấu hình (không ép)
-const fakeCore = mkdtempSync(path.join(os.tmpdir(), "ac-core-"));
+const fakeCore = tmpDir("ac-core-");
 cpSync(CORE, fakeCore, { recursive: true });
 writeFileSync(path.join(fakeCore, "core.json"), JSON.stringify({ enabledKits: ["tech"], pipeline: true, overlays: true }));
-const t3 = mkdtempSync(path.join(os.tmpdir(), "ac-cfg-"));
+const t3 = tmpDir("ac-cfg-");
 cpSync(path.join(WS, samples.tech), t3, { recursive: true, filter: skip });
 const r3 = applyCore(t3, "tech", { coreRoot: fakeCore });
-const t4 = mkdtempSync(path.join(os.tmpdir(), "ac-cfg2-"));
+const t4 = tmpDir("ac-cfg2-");
 cpSync(path.join(WS, samples.comic), t4, { recursive: true, filter: skip });
 const r4 = applyCore(t4, "comic", { coreRoot: fakeCore });
 rec("theo core.json: tech (bat) -> ap, comic (tat) -> khong ap", r3?.applied === true && r4?.applied === false);

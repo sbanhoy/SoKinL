@@ -8,6 +8,7 @@ import { readFileSync, mkdtempSync, existsSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { tmpDir } from "./_tmp.mjs";
 
 const WS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const GW = path.join(WS, "tools/llm/gateway.mjs");
@@ -66,7 +67,7 @@ function stub(plan) {
   return new Promise((r) => server.listen(0, "127.0.0.1", () => r({ server, seen, port: server.address().port })));
 }
 
-const tmp = mkdtempSync(path.join(os.tmpdir(), "gw-check-"));
+const tmp = tmpDir("gw-check-");
 const usageLog = path.join(tmp, "llm-usage.jsonl");
 process.env.LLM_USAGE_LOG = usageLog;
 process.env.CMD_API_KEY = KEY;

@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, existsSync } from 
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { tmpDir } from "./_tmp.mjs";
 
 const WS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const SD = path.join(WS, "sokinl-ai/app/tools/simple-draft.mjs");
@@ -39,7 +40,7 @@ rec("van export callGemmaChat (server/framejam/viral dang dung)", typeof mod.cal
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const oldBase = process.env.CMD_BASE_URL;
   const oldKey = process.env.CMD_API_KEY;
-  const tmpLog = path.join(mkdtempSync(path.join(os.tmpdir(), "draft-gw-")), "u.jsonl");
+  const tmpLog = path.join(tmpDir("draft-gw-"), "u.jsonl");
   process.env.CMD_BASE_URL = `http://127.0.0.1:${server.address().port}/v1`;
   process.env.CMD_API_KEY = "stub";
   process.env.LLM_USAGE_LOG = tmpLog;
@@ -73,7 +74,7 @@ if (process.argv.includes("--live")) {
     unknown: false,
     ms: 1,
   };
-  const dir = mkdtempSync(path.join(os.tmpdir(), "draft-live-"));
+  const dir = tmpDir("draft-live-");
   mkdirSync(path.join(dir, "data"));
   writeFileSync(path.join(dir, "data/research.json"), JSON.stringify(research, null, 2));
   const usage = path.join(dir, "usage.jsonl");

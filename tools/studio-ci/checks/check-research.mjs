@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, existsSync } from 
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { tmpDir } from "./_tmp.mjs";
 
 const WS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const R = path.join(WS, "sokinl-ai/app/tools/research.mjs");
@@ -83,7 +84,7 @@ const fakeChat = (plan, extract, seen) => async ({ caller, messages, json }) => 
 
 // ---------- CLI ghi file ----------
 {
-  const dir = mkdtempSync(path.join(os.tmpdir(), "research-cli-"));
+  const dir = tmpDir("research-cli-");
   mkdirSync(path.join(dir, "data"));
   writeFileSync(path.join(dir, "data/facts.md"), "# Facts cũ\n- giữ nguyên dòng này\n");
   const r = spawnSync(process.execPath, [R, "--project", dir, "--prompt", "làm cái gì đó vui vui về con mèo nhà tôi", "--kit", "comic"], { encoding: "utf8", timeout: 90000 });

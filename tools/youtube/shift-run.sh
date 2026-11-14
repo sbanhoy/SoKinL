@@ -72,7 +72,7 @@ SEND=1
 if [ "$MODE" = "onchange" ]; then
   SEND=0
   case "$ACTION" in
-    ""|keep|skip|skip-upload|idle|xong) SEND=0 ;;
+    ""|keep|skip|skip-upload|idle|awaiting-approval|xong) SEND=0 ;;
     *) SEND=1 ;;
   esac
   [ "$SKIPPED" = "locked" ] && SEND=0

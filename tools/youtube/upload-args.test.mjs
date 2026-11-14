@@ -11,7 +11,7 @@ const winner = {
 test("1. không có title/description thì giữ nguyên hành vi cũ", () => {
   const args = uploadArgsFor(winner);
   assert.deepEqual(args, [
-    "--only", "farm", "--public", "--playlist", "SoKinL AI · Bán nông sản",
+    "--only", "farm", "--privacy", "unlisted", "--playlist", "SoKinL AI · Bán nông sản",
     "--source", "tmp/Ngay02_farm_v2_17h_Pro.mp4", "--json",
   ]);
   assert.ok(!args.includes("--title"));

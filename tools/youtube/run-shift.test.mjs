@@ -6,6 +6,7 @@ import { spawnSync, execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { approve } from "./publish-gate.mjs";
 
 const SCRIPT = path.resolve("tools/youtube/run-shift.mjs");
 
@@ -232,3 +233,123 @@ test("10. ca 00h vẫn xoay khi failedRenderKits do ca 06h ffmpeg ghi hôm nay",
     cleanup(t);
   }
 });
+
+// ─── Cổng duyệt + unlisted (14/11/2026): ca 20h chỉ đăng khi video đã được anh duyệt ───
+const uploadRecorder = (root) => path.join(root, "upload-called.json");
+const uploadCalled = (root) =>
+  fs.existsSync(uploadRecorder(root)) ? JSON.parse(fs.readFileSync(uploadRecorder(root), "utf8")) : null;
+
+/** Workspace giả cho ca 20h: có video thật, upload.mjs/metrics.mjs/drive.mjs GIẢ (không gọi mạng). */
+function make20hFixture(winnerOver = {}) {
+  const root = makeRoot(
+    queueBase({
+      status: "READY_FOR_20H_UPLOAD",
+      selectedWinner: {
+        kitId: "farm",
+        status: "READY_FOR_20H_UPLOAD",
+        version: "v2",
+        videoPath: "tmp/w.mp4",
+        driveFileId: "x",
+        ...winnerOver,
+      },
+      nextDay: { date: TODAY, dayIndex: 3, round: 1, kitId: "tech", kitTitle: "tech" },
+    }),
+  );
+  fs.mkdirSync(path.join(root, "tmp"), { recursive: true });
+  fs.writeFileSync(path.join(root, "tmp/w.mp4"), "VIDEO-BYTES-1");
+  fs.mkdirSync(path.join(root, "tools/youtube"), { recursive: true });
+  fs.mkdirSync(path.join(root, "tools/gdrive"), { recursive: true });
+  fs.writeFileSync(
+    path.join(root, "tools/youtube/upload.mjs"),
+    'import fs from "node:fs";\n' +
+      'fs.writeFileSync("upload-called.json", JSON.stringify(process.argv.slice(2)));\n' +
+      'console.log(JSON.stringify({ ok: true }));\n',
+  );
+  fs.writeFileSync(path.join(root, "tools/youtube/metrics.mjs"), 'console.log("{}");\n');
+  fs.writeFileSync(path.join(root, "tools/gdrive/drive.mjs"), "process.exit(1);\n");
+  return root;
+}
+
+test("11. ca 20h chưa duyệt: action=awaiting-approval, KHÔNG gọi upload.mjs, queue giữ READY", () => {
+  const root = make20hFixture();
+  const t = runFixture(root, ["--shift", "20h"]);
+  try {
+    assert.equal(t.res.status, 0, t.res.stderr);
+    assert.equal(t.summary.action, "awaiting-approval", JSON.stringify(t.summary));
+    assert.equal(t.summary.reason, "no-approval");
+    assert.equal(t.summary.videoPath, "tmp/w.mp4");
+    assert.equal(uploadCalled(root), null, "chưa duyệt thì không được gọi upload.mjs");
+    assert.match(t.res.stdout, /Chờ anh duyệt: node tools\/youtube\/publish-gate\.mjs approve --video tmp\/w\.mp4/);
+    const q = readQueue(root);
+    assert.equal(q.status, "READY_FOR_20H_UPLOAD");
+    assert.equal(q.selectedWinner.status, "READY_FOR_20H_UPLOAD");
+  } finally {
+    cleanup(t);
+  }
+});
+
+test("12. ca 20h đã duyệt đúng bản: đăng unlisted, queue=UPLOADED_UNLISTED, lần 2 không đăng lại", () => {
+  const root = make20hFixture();
+  const t = runFixture(root, ["--shift", "20h"]);
+  try {
+    const a = approve({ videoPath: "tmp/w.mp4", root, by: "anh" });
+    assert.equal(a.ok, true);
+    const r = runFixture(root, ["--shift", "20h"]);
+    assert.equal(r.res.status, 0, r.res.stderr);
+    assert.equal(r.summary.action, "uploaded", JSON.stringify(r.summary));
+    const called = uploadCalled(root);
+    assert.ok(Array.isArray(called), "đã duyệt thì phải gọi upload.mjs");
+    assert.ok(!called.includes("--public"), JSON.stringify(called));
+    assert.equal(called[called.indexOf("--privacy") + 1], "unlisted");
+    const q = readQueue(root);
+    assert.equal(q.status, "UPLOADED_UNLISTED");
+    assert.equal(q.selectedWinner.status, "UPLOADED_UNLISTED");
+    assert.equal(q.selectedWinner.youtubeUploadStatus, "UPLOADED_UNLISTED");
+
+    fs.rmSync(uploadRecorder(root));
+    const again = runFixture(root, ["--shift", "20h"]);
+    assert.equal(uploadCalled(root), null, "chạy lại sau khi đã đăng thì không đăng lần 2");
+    assert.equal(again.summary.action, "skip-upload");
+  } finally {
+    cleanup(t);
+  }
+});
+
+test("13. video bị đổi sau khi duyệt: chờ duyệt lại, không đăng", () => {
+  const root = make20hFixture();
+  const t = runFixture(root, ["--shift", "20h"]);
+  try {
+    approve({ videoPath: "tmp/w.mp4", root });
+    fs.writeFileSync(path.join(root, "tmp/w.mp4"), "VIDEO-BYTES-2-DA-DOI");
+    const r = runFixture(root, ["--shift", "20h"]);
+    assert.equal(r.summary.action, "awaiting-approval");
+    assert.equal(r.summary.reason, "no-approval");
+    assert.equal(uploadCalled(root), null);
+  } finally {
+    cleanup(t);
+  }
+});
+
+test("14. ca 00h xoay khi hôm qua đã đăng unlisted (UPLOADED_UNLISTED)", () => {
+  const q0 = queueBase({
+    status: "UPLOADED_UNLISTED",
+    selectedWinner: {
+      kitId: "farm",
+      status: "UPLOADED_UNLISTED",
+      youtubeId: "9KBSdCDFRlE",
+      uploadedAt: new Date().toISOString(),
+    },
+  });
+  const t = runFixture(makeRoot(q0), ["--shift", "00h"]);
+  try {
+    assert.equal(t.res.status, 0, t.res.stderr);
+    assert.equal(t.summary.action, "rotate", JSON.stringify(t.summary));
+    const q = readQueue(t.root);
+    assert.equal(q.currentDate, TODAY);
+    assert.equal(q.status, "AWAITING_06H_BASIC");
+    assert.equal(q.previousDayWinner.status, "UPLOADED_UNLISTED");
+  } finally {
+    cleanup(t);
+  }
+});
+

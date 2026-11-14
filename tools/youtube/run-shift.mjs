@@ -13,6 +13,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { measureMotionEnergy } from "../kit-gate/qc-motion-energy.mjs";
 import { uploadArgsFor } from "./upload-args.mjs";
+import { checkApproval } from "./publish-gate.mjs";
 
 // RUN_SHIFT_ROOT cho phép chạy trên một workspace giả (test hermetic), mặc định là gốc repo.
 const ROOT = process.env.RUN_SHIFT_ROOT
@@ -291,6 +292,7 @@ async function runShift20h({ dryRun = false } = {}) {
     return { action: "idle", reason: "no-selectedWinner" };
   }
   let action = "skip-upload";
+  let awaiting = null;
   // 1. Đồng bộ ngầm video thắng cuộc và state lên Google Drive bằng tools/gdrive/drive.mjs (không bật popup)
   if (w.videoPath && !w.driveFileId) {
     const winName = `[WINNER - READY_FOR_20H_UPLOAD] Ngay${String(queue.dayIndex).padStart(2, "0")}_Kit_${w.kitId}_${w.version}_9x16.mp4`;
@@ -298,29 +300,38 @@ async function runShift20h({ dryRun = false } = {}) {
     if (upDrive?.id) w.driveFileId = upDrive.id;
   }
   const uploadedToday = w.uploadedAt ? vnDate(new Date(w.uploadedAt)) === vnDate() : false;
-  if (w.status === "ALREADY_UPLOADED_EXCEPTION" || w.status === "UPLOADED_PUBLIC") {
+  if (w.status === "ALREADY_UPLOADED_EXCEPTION" || w.status === "UPLOADED_PUBLIC" || w.status === "UPLOADED_UNLISTED") {
     console.log(`[20h] Video ${w.kitId} đã ở trạng thái ${w.status} (youtubeId: ${w.youtubeId || "đã có"}). Chỉ kéo metrics.`);
   } else if (w.status === "READY_FOR_20H_UPLOAD" && uploadedToday) {
     console.log(`[20h] Video ${w.kitId} đã đăng hôm nay (${w.uploadedAt}) -> bỏ qua, không đăng trùng.`);
   } else if (w.status === "READY_FOR_20H_UPLOAD") {
-    // Tiêu đề/mô tả thật lấy từ queue (do ca 06h/17h user-loop ghi); thiếu thì upload.mjs tự đặt.
-    const args = ["tools/youtube/upload.mjs", ...uploadArgsFor(w, { dryRun })];
-    const up = run("node", args);
-    console.log("[20h] Upload output:", (up.stdout || "").trim());
-    if (dryRun) {
-      action = "dry-run-upload";
-    } else if (up.status === 0) {
-      action = "uploaded";
-      const kv = fs.existsSync(KIT_VIDEOS_FILE) ? readJson(KIT_VIDEOS_FILE) : {};
-      w.status = "UPLOADED_PUBLIC";
-      w.youtubeUploadStatus = "UPLOADED_PUBLIC";
-      w.youtubeId = kv[w.kitId]?.youtubeId || w.youtubeId || null;
-      w.playlistId = kv[w.kitId]?.playlistId || w.playlistId || null;
-      w.uploadedAt = new Date().toISOString();
-      queue.status = "UPLOADED_PUBLIC";
-      writeJson(QUEUE_FILE, queue);
+    // Cổng duyệt: chỉ đăng khi đúng bản video này (sha256 khớp) đã được anh duyệt.
+    const gate = checkApproval({ videoPath: w.videoPath, root: ROOT });
+    if (!gate.ok) {
+      action = "awaiting-approval";
+      console.log(`[20h] Chờ anh duyệt: node tools/youtube/publish-gate.mjs approve --video ${w.videoPath}`);
+      console.log(`[20h] Lý do chưa đăng: ${gate.reason}`);
+      awaiting = { reason: gate.reason, videoPath: w.videoPath };
     } else {
-      action = "upload-failed";
+      // Tiêu đề/mô tả thật lấy từ queue (do ca 06h/17h user-loop ghi); thiếu thì upload.mjs tự đặt.
+      const args = ["tools/youtube/upload.mjs", ...uploadArgsFor(w, { dryRun })];
+      const up = run("node", args);
+      console.log("[20h] Upload output:", (up.stdout || "").trim());
+      if (dryRun) {
+        action = "dry-run-upload";
+      } else if (up.status === 0) {
+        action = "uploaded";
+        const kv = fs.existsSync(KIT_VIDEOS_FILE) ? readJson(KIT_VIDEOS_FILE) : {};
+        w.status = "UPLOADED_UNLISTED";
+        w.youtubeUploadStatus = "UPLOADED_UNLISTED";
+        w.youtubeId = kv[w.kitId]?.youtubeId || w.youtubeId || null;
+        w.playlistId = kv[w.kitId]?.playlistId || w.playlistId || null;
+        w.uploadedAt = new Date().toISOString();
+        queue.status = "UPLOADED_UNLISTED";
+        writeJson(QUEUE_FILE, queue);
+      } else {
+        action = "upload-failed";
+      }
     }
   }
   const metArgs = ["tools/youtube/metrics.mjs", "--kit", w.kitId || queue.kitId];
@@ -329,7 +340,13 @@ async function runShift20h({ dryRun = false } = {}) {
   console.log("[20h] Metrics output:", (met.stdout || "").trim());
   syncToDriveSilent(QUEUE_FILE, DRIVE_FOLDERS.STATE_00, "daily-publish-queue.json", { dryRun });
   syncToDriveSilent(LEDGER_FILE, DRIVE_FOLDERS.STATE_00, "sokinl-intelligence-ledger.json", { dryRun });
-  return { action, youtubeId: w.youtubeId || null, kitId: w.kitId || queue.kitId, metrics: (met.stdout || "").trim().slice(0, 300) };
+  return {
+    action,
+    youtubeId: w.youtubeId || null,
+    kitId: w.kitId || queue.kitId,
+    metrics: (met.stdout || "").trim().slice(0, 300),
+    ...(awaiting ? { videoPath: awaiting.videoPath, reason: awaiting.reason } : {}),
+  };
 }
 
 /** Xoay queue sang ngày kế tiếp. Dùng chung cho ngày thành công và ngày hỏng nguồn. */
@@ -380,7 +397,7 @@ async function runShift00h({ dryRun = false } = {}) {
   const prevDayIndex = queue.dayIndex;
   const prevKitId = queue.kitId;
   const canRotate = !queue.currentDate || String(queue.currentDate) < today;
-  const uploaded = queue.status === "UPLOADED_PUBLIC";
+  const uploaded = queue.status === "UPLOADED_PUBLIC" || queue.status === "UPLOADED_UNLISTED";
   // Chỉ hiểu "hỏng nguồn" theo đúng dấu vết của đường ffmpeg (ca 06h của run-shift). Lỗi do
   // Gemini/Studio ghi thì KHÔNG tự xoay qua ngày, để người xử lý thay vì âm thầm mất 1 ngày.
   const failToday = failed.find(

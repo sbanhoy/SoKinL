@@ -7,7 +7,7 @@ export function uploadArgsFor(winner = {}, { dryRun = false } = {}) {
   const kitId = winner.kitId;
   const args = [
     "--only", kitId,
-    "--public",
+    "--privacy", "unlisted",
     "--playlist", winner.playlistTitle || `SoKinL AI · ${kitId}`,
     "--source", winner.videoPath,
     "--json",

@@ -35,7 +35,7 @@ const done = () => {
 };
 const ONLY = (process.argv.find((a) => a.startsWith("--only=")) || "").slice(7).split(",").filter(Boolean);
 // "unit" = cả 4 nhóm con của hedge.mjs: num (normNum/numbersIn/hasHedge), fact (hedgedNumbers), units (textUnits), prob (hedgeProblems)
-const UNIT_SUB = ["num", "fact", "units", "prob", "cls", "unsrc"];
+const UNIT_SUB = ["num", "fact", "units", "prob", "cls", "unsrc", "over"];
 const want = (g) => !ONLY.length || ONLY.includes(g) || (UNIT_SUB.includes(g) && ONLY.includes("unit"));
 const S = (v) => String(JSON.stringify(v)).slice(0, 300);
 const safe = (fn) => {
@@ -283,6 +283,40 @@ if (want("unsrc")) {
   }
 }
 
+if (want("over")) {
+  // dựng thật 15/11 11:30 "pin chai": nguồn "các thiết bị như smartphone, máy tính bảng hay laptop" → "mọi máy", "khắp nơi"
+  const PF = [{ text: "Chai pin là nỗi ám ảnh với người dùng các thiết bị điện tử như smartphone, máy tính bảng hay laptop." }, { text: "Pin Li-ion sạc tới 4,20V chịu khoảng 300–500 chu kỳ." }];
+  const oc = (units, facts = PF, src = "Vì sao pin điện thoại bị chai sau vài năm") => safe(() => h.overclaimProblems(facts, src, units));
+  {
+    const r = oc(["Pin chai là chuyện của mọi máy: điện thoại, máy tính bảng, laptop.", "Pin chai có mặt khắp nơi"]);
+    const v = r.v || [];
+    rec("overclaimProblems: ca thật \"mọi máy\" + \"khắp nơi\" → 2 lỗi", v.length === 2 && v.some((x) => /từ phóng rộng "mọi"/.test(x)) && v.some((x) => /từ phóng rộng "khắp nơi"/.test(x)), r.e || S(v));
+  }
+  for (const [units, name, facts, src] of [
+    [["Mọi pin Li-ion đều chai dần"], "từ có trong nguồn", [{ text: "Mọi pin Li-ion đều chai theo thời gian." }]],
+    [["Mọi pin đều chai dần"], "từ có trong câu người dùng", PF, "Có phải mọi pin đều chai?"],
+    [["Chào mọi người, lưu video nhé"], "\"mọi người\" (lời gọi khán giả)"],
+    [["Không hoàn toàn đúng đâu", "Chưa chắc chắn là pin hỏng"], "có phủ định ngay trước"],
+    [["Sạc luôn cho nhanh", "Đầu tiên, mở cài đặt pin"], "\"luôn\" một mình, \"Đầu tiên,\" (bước 1)"],
+    [["Pin chai sau khoảng 300 chu kỳ"], "không có từ phóng rộng"],
+  ]) {
+    const r = oc(units, facts || PF, src);
+    rec(`overclaimProblems không báo oan: ${name}`, Array.isArray(r.v) && r.v.length === 0, r.e || S(r.v));
+  }
+  {
+    const r = oc(["Máy nào cũng chai"]);
+    rec("overclaimProblems: \"máy nào cũng\" → báo \"nào cũng\"", (r.v || []).length === 1 && /"nào cũng"/.test(r.v[0]), r.e || S(r.v));
+    const r2 = oc(["Luôn luôn sạc đầy là hại", "Đây là cách tốt nhất"]);
+    rec("overclaimProblems: \"luôn luôn\", \"tốt nhất\" → 2 lỗi", (r2.v || []).length === 2, r2.e || S(r2.v));
+    const r3 = oc(["Mọi máy đều vậy", "mọi máy", "Pin của mọi hãng"]);
+    rec("overclaimProblems: cùng từ lặp nhiều đơn vị → 1 lỗi", (r3.v || []).length === 1, r3.e || S(r3.v));
+    const r4 = oc(["Mọi máy đều vậy"], []);
+    rec("overclaimProblems: không có fact → []", Array.isArray(r4.v) && r4.v.length === 0, r4.e || S(r4.v));
+    const r5 = oc(["mọi", "tất cả", "khắp nơi", "ai cũng", "duy nhất", "kỷ lục", "vô địch", "suốt đời"].map((w) => `Pin ${w} như vậy`));
+    rec("overclaimProblems: tối đa 6 lỗi", (r5.v || []).length === 6, r5.e || S(r5.v));
+  }
+}
+
 // ---------------------------------------------------------------- prompt / draft / cli: simple-draft.mjs
 let sd = null;
 if (want("prompt") || want("draft") || want("cap")) {
@@ -335,6 +369,15 @@ if (want("draft")) {
   rec("evaluateDraftAttempt: số có trong sourceText (thông tin sản phẩm) → không báo", !a2.e && unErr(a2).length === 0, a2.e || S(a2.v?.hard));
   rec("evaluateDraftAttempt: kịch bản đúng nguồn → không có lỗi số tự thêm", unErr(good).length === 0, S(good.v?.hard));
   rec("draftProject truyền sourceText (thông tin sản phẩm) vào evaluateDraftAttempt", /evaluateDraftAttempt\(parsed,\s*\{[^}]*\bsourceText\b/.test(src), "");
+  // từ phóng rộng (dựng thật 15/11 11:30 "mọi máy", "khắp nơi")
+  const wide = mk("lên đến", "khoảng");
+  wide.scenes[0].voiceover = "Wi-Fi 7 có mặt khắp nơi, mọi router đều nên đổi.";
+  const ovErr = (r) => (r.v?.hard || []).filter((x) => /từ phóng rộng/.test(x));
+  const w1 = ev(wide, { facts: FACTS, prompt: "Giải thích Wi-Fi 7 khác Wi-Fi 6 ở đâu" });
+  rec("evaluateDraftAttempt: từ phóng rộng tự thêm (\"khắp nơi\", \"mọi\") → lỗi cứng", ovErr(w1).length === 2, w1.e || S(w1.v?.hard));
+  rec("evaluateDraftAttempt: kịch bản đúng nguồn → không có lỗi phóng rộng", ovErr(good).length === 0, S(good.v?.hard));
+  const p2 = String(sd.buildResearchPromptBlock({ facts: FACTS }) || "");
+  rec("prompt dặn giữ \"như\" khi nguồn nêu ví dụ (không đổi thành \"mọi\"/\"khắp nơi\")", /"như"/.test(p2) && /khắp nơi/.test(p2), p2.slice(-600));
 }
 if (want("cap")) {
   rec("DRAFT_MAX_TOKENS ≥ 20000 (dựng thật 15/11: tech 80 s, suy luận ăn hết 12000 → rỗng/cụt JSON)", Number(sd.DRAFT_MAX_TOKENS) >= 20000, `DRAFT_MAX_TOKENS=${sd.DRAFT_MAX_TOKENS}`);

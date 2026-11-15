@@ -22,7 +22,7 @@ import { getKitViralPromptBlock } from "./viral-kits-engine.mjs";
 import { validateDraft } from "./draft-validate.mjs";
 import { boardPromptSpec, listedOptions, normalizeTechBoard, normalizeOptionCompareBoard, fixCountWords, cleanAnchors, spokenTokens } from "./board-contract.mjs";
 import { factsMarkdown } from "./research.mjs";
-import { hedgeProblems, textUnits, unsourcedNumbers } from "./hedge.mjs";
+import { hedgeProblems, overclaimProblems, textUnits, unsourcedNumbers } from "./hedge.mjs";
 
 // Tên nền tảng là tên riêng: người bán nói "nhắn Zalo", "đặt trên Shopee", "đăng TikTok" thì
 // phải giữ nguyên. Trước đây 3 luật dưới viết lại thành "nhắn tin"/"sàn"/"video ngắn" nên câu
@@ -312,6 +312,7 @@ export function evaluateDraftAttempt(parsed, {
     const units = textUnits({ title: parsed.title, scenes });
     for (const p of hedgeProblems(facts, units)) hard.push(p);
     for (const p of unsourcedNumbers(facts, `${prompt} ${sourceText}`, units)) hard.push(p);
+    for (const p of overclaimProblems(facts, `${prompt} ${sourceText}`, units)) hard.push(p);
   }
   return { hard, soft, scenes, limit, viral, hookWords };
 }
@@ -633,7 +634,7 @@ ${lines.join("\n")}
 - Số liệu, năm, tên riêng và mọi khẳng định cụ thể CHỈ được lấy từ danh sách này hoặc từ câu người dùng.${unknownNote}
 - GIỮ TỪ GIỚI HẠN: sự thật nào có "khoảng", "gần", "lên đến", "tối đa", "hơn", "có lúc", "một số", "có thể"… thì lời đọc, chữ trên màn hình và chữ trên bảng nhắc tới con số hay ý đó PHẢI giữ từ đó. Ví dụ nguồn "Wi-Fi 7 lên đến 46 Gbps": lời đọc "Wi-Fi 7 lên đến 46 Gbps", màn hình/bảng "Tối đa 46 Gbps" (sai: "Wi-Fi 7 chạm 46 Gbps"). Không biến con số tối đa/lý thuyết thành con số chắc chắn.
 - KHÔNG ĐỔI VIỆC: tính năng, số liệu của tên nào chỉ gán cho đúng tên đó; giữ đúng động từ của nguồn (nguồn "hỗ trợ chỉnh sửa video 4K" thì không viết "xuất video 4K").
-- KHÔNG THÊM KHẲNG ĐỊNH: không tự thêm "không cần…", "luôn", "duy nhất", "mọi", "tốt nhất", chi tiết cấu tạo hay con số mà danh sách trên không có. Lựa chọn chưa có sự thật riêng (vd "AI editor") thì chỉ nói điều người dùng đã nêu hoặc nhận định chung có rào ("thường", "tuỳ công cụ"), không mượn tính năng của tên khác.`;
+- KHÔNG THÊM KHẲNG ĐỊNH: không tự thêm "không cần…", "luôn", "duy nhất", "mọi", "tốt nhất", chi tiết cấu tạo hay con số mà danh sách trên không có. Lựa chọn chưa có sự thật riêng (vd "AI editor") thì chỉ nói điều người dùng đã nêu hoặc nhận định chung có rào ("thường", "tuỳ công cụ"), không mượn tính năng của tên khác. Nguồn nêu ví dụ ("các thiết bị như smartphone, laptop") thì giữ chữ "như", không đổi thành "mọi máy", "khắp nơi", "ai cũng".`;
 }
 
 export function buildDraftUserPrompt({ kit, intent, sceneCount, prompt, feedback = "", mandatoryTokens = [], plan = null, factsBlock = "", budget = null, story = false }) {

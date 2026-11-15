@@ -332,3 +332,62 @@ export function unsourcedNumbers(facts, sourceText, units) {
   }
   return out;
 }
+
+// ---------------------------------------------------------------- từ phóng rộng (Claude thêm 15/11, anh duyệt "Làm luôn")
+// Dựng thật 15/11 11:30 "pin chai": nguồn "các thiết bị như smartphone, máy tính bảng hay laptop" → kịch bản
+// "Pin chai là chuyện của mọi máy", "Pin chai có mặt khắp nơi" → bộ duyệt chặn (phóng đại). Bắt TẤT ĐỊNH lúc viết nháp.
+// Cố ý KHÔNG có "luôn" đứng một mình ("sạc luôn" = sạc ngay) và "đầu tiên" ("Đầu tiên, mở cài đặt" = bước 1).
+export const OVERCLAIM = [
+  "mọi", "tất cả", "khắp nơi", "ai cũng", "nào cũng", "luôn luôn", "không bao giờ", "duy nhất", "kỷ lục",
+  "tốt nhất", "nổi tiếng nhất", "nhất thế giới", "vô địch", "suốt đời", "mãi mãi", "vĩnh viễn", "hoàn toàn",
+  "chắc chắn", "bất kỳ", "một mình",
+];
+// Cụm KHÔNG tính: từ phóng rộng mà token NGAY SAU nó nằm trong danh sách ("mọi người" là lời gọi khán giả).
+export const OVERCLAIM_EXEMPT_AFTER = { "mọi": ["người"] };
+// Có từ phủ định NGAY TRƯỚC thì không tính ("không hoàn toàn", "chưa chắc chắn").
+export const NEGATORS = ["không", "chưa", "chẳng"];
+
+/**
+ * Từ phóng rộng TỰ THÊM: string[] (không trùng theo từ, tối đa 6 mục).
+ * facts: [{ text }]; sourceText: câu người dùng (+ thông tin sản phẩm); units: string[] (từ textUnits).
+ *  - fs = facts có text chuỗi khác rỗng; fs rỗng → [] (như unsourcedNumbers).
+ *  - SRC = norm(nối mọi fact.text + " " + sourceText)   (norm như trong file: lowercase NFC, dấu câu → khoảng trắng, bọc " ")
+ *  - với mỗi w trong OVERCLAIM: nếu SRC.includes(" " + w + " ") → bỏ qua (nguồn/đề đã nói thì được dùng).
+ *  - với mỗi u: toks = norm(u).trim().split(" "); wt = w.split(" ");
+ *      tìm mọi vị trí i mà toks[i..i+wt.length-1] khớp wt;
+ *      bỏ qua vị trí nếu toks[i-1] thuộc NEGATORS, hoặc toks[i+wt.length] thuộc OVERCLAIM_EXEMPT_AFTER[w];
+ *      còn vị trí nào → lỗi cho w (1 lỗi mỗi từ dù gặp nhiều lần/nhiều đơn vị).
+ * Mẫu chữ lỗi: từ phóng rộng "mọi" không có trong sự thật nguồn hay câu người dùng: viết đúng phạm vi nguồn (vd "nhiều", "các … như …")
+ */
+export function overclaimProblems(facts, sourceText, units) {
+  const fs = (Array.isArray(facts) ? facts : []).filter((f) => f && typeof f.text === "string" && f.text !== "");
+  if (!fs.length) return [];
+  const SRC = norm(fs.map((f) => f.text).join(" ") + " " + String(sourceText || ""));
+  const out = [];
+  for (const w of OVERCLAIM) {
+    if (SRC.includes(" " + w + " ")) continue;
+    const wt = w.split(" ");
+    let hit = false;
+    for (const u of Array.isArray(units) ? units : []) {
+      const toks = norm(u).trim().split(" ");
+      for (let i = 0; i <= toks.length - wt.length; i++) {
+        if (
+          wt.every((x, k) => toks[i + k] === x) &&
+          !NEGATORS.includes(toks[i - 1]) &&
+          !(OVERCLAIM_EXEMPT_AFTER[w] || []).includes(toks[i + wt.length])
+        ) {
+          hit = true;
+          break;
+        }
+      }
+      if (hit) break;
+    }
+    if (hit) {
+      out.push(
+        `từ phóng rộng "${w}" không có trong sự thật nguồn hay câu người dùng: viết đúng phạm vi nguồn (vd "nhiều", "các … như …")`
+      );
+      if (out.length >= 6) return out;
+    }
+  }
+  return out;
+}

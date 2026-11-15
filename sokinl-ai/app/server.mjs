@@ -711,6 +711,11 @@ function readPipelineFlags() {
   return { research: raw.research !== false, preReview: raw.preReview !== false };
 }
 
+function draftRuntimeArg(dir) {
+  const q = readJsonSafe(path.join(dir, "data", "quality.json"), {}) || {};
+  return String(Number(q?.runtime) || 30);
+}
+
 runner.registerCustom("validate-draft", async (ctx) => {
   const dir = ctx.projectDir;
   const detail = projectDetail(ctx.job.projectId);
@@ -750,10 +755,14 @@ runner.registerCustom("validate-draft", async (ctx) => {
       if (line) basePrompt = line.replace(/^- Yêu cầu:\s*/, "").trim() || basePrompt;
     } catch {}
     ctx.log(`↻ nháp sai khuôn, cho LLM viết lại 1 lần: ${check.errors.join("; ")}`, "warn");
-    const rewritePrompt = `${basePrompt || detail.title || kitId} — Viết lại nháp cho ĐÚNG khuôn kit ${kitId}. Lỗi cần sửa: ${check.errors.join("; ")}`;
     const r = await execFileAsync(
       "node",
-      [path.join(APP_DIR, "tools", "simple-draft.mjs"), "--project", dir, "--kit", kitId, "--prompt", rewritePrompt, "--runtime", "30"],
+      [
+        path.join(APP_DIR, "tools", "simple-draft.mjs"), "--project", dir, "--kit", kitId,
+        "--prompt", basePrompt || detail.title || kitId,
+        "--feedback", `Viết lại nháp cho ĐÚNG khuôn kit ${kitId}. Lỗi cần sửa: ${check.errors.join("; ")}`.slice(0, 1500),
+        "--runtime", draftRuntimeArg(dir),
+      ],
       { cwd: dir, env: envFor(), timeout: 6 * 60 * 1000 },
     );
     if (!r.ok) ctx.log(`viết lại nháp lỗi: ${String(r.stderr || r.stdout || "").slice(-300)}`, "err");
@@ -818,10 +827,14 @@ runner.registerCustom("content-review", async (ctx) => {
   }
   ctx.log(`↻ duyệt nội dung chưa đạt: ${review.blocking.join("; ")} — cho LLM viết lại 1 lần`, "warn");
   if (DRAFT_KITS.has(kitId)) {
-    const rewritePrompt = `${prompt || detail.title || kitId} — Viết lại, sửa các lỗi: ${review.blocking.join("; ")}`;
     const r = await execFileAsync(
       "node",
-      [path.join(APP_DIR, "tools", "simple-draft.mjs"), "--project", dir, "--kit", kitId, "--prompt", rewritePrompt],
+      [
+        path.join(APP_DIR, "tools", "simple-draft.mjs"), "--project", dir, "--kit", kitId,
+        "--prompt", prompt || detail.title || kitId,
+        "--feedback", `Bản trước bị duyệt nội dung chặn: ${review.blocking.join("; ")}`.slice(0, 1500),
+        "--runtime", draftRuntimeArg(dir),
+      ],
       { cwd: dir, env: envFor(), timeout: 6 * 60 * 1000 },
     );
     if (!r.ok) {

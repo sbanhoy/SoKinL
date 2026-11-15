@@ -66,6 +66,16 @@ function stats(f) {
   };
 }
 const show = (s) => (s ? `y${s.top}-${s.bottom} trống ${s.gap} cao ${s.extent} chữ ${s.minFont}` : "trống");
+// Đúng lệnh scripts/render-and-verify.mjs chạy trước khi render (hyperframes@0.8.75 check). Dựng thật 15/11 09:41
+// "Giải thích Wi-Fi 7": compare 2 dòng dài ("Wi-Fi 6 khoảng 9,6 Gbps") ở chế độ .tb-few tràn lên đè tiêu đề →
+// Layout "content_overlap" → render bị chặn. Trả danh sách dòng ✗ của phần Layout (rỗng = đạt).
+function hfLayoutErrors(dir) {
+  const r = spawnSync("npx", ["--yes", "hyperframes@0.8.75", "check"], { cwd: dir, encoding: "utf8", timeout: 240000, env: { ...process.env, PATH: `/opt/homebrew/bin:${process.env.PATH}` } });
+  const out = String(r.stdout || "") + String(r.stderr || "");
+  if (!/\nLayout\n/.test(out)) return [`không đọc được kết quả hyperframes check: ${out.slice(-300)}`];
+  const layout = out.split(/\nLayout\n/)[1].split(/\n(?:Motion|Contrast|Snapshots|Runtime|Lint)\n/)[0];
+  return (layout.match(/^\s*✗.*$/gm) || []).map((l) => l.trim().slice(0, 220));
+}
 
 // ---------------------------------------------------------------- (A) mẫu mỏng
 rec("có project mẫu mỏng kits/fixture-tech-sparse-9x16", existsSync(path.join(FIX, "index.html")), "dựng lại: bash tools/core/make-fixture-tech-sparse.sh");
@@ -102,6 +112,10 @@ function barClash(frames) {
   }
   return out;
 }
+{
+  const errs = hfLayoutErrors(A.dir);
+  rec("mỏng: hyperframes check (lệnh trước render) — phần Layout 0 lỗi ✗ (gồm compare 2 dòng dài s09)", errs.length === 0, errs.join(" | "));
+}
 const clashA = barClash(midA);
 rec("mỏng: nhãn thanh số và con số cách nhau ≥ 20 px", clashA.length === 0 && midA.some((f) => (f.elements || []).some((e) => e.selector === ".tb-bar .num")), clashA.join(" | ") || "không đo được .tb-bar .num");
 // ảnh lưới để soi
@@ -133,6 +147,10 @@ const clashB = barClash(midB);
 rec("đầy đặn: nhãn thanh số và con số cách nhau ≥ 20 px", clashB.length === 0, clashB.join(" | "));
 const orB = sB.flatMap((x) => (x.s?.orphans || []).map((o) => `${x.scene} "${o}"`));
 rec("đầy đặn: không dòng cuối lẻ 1 chữ", orB.length === 0, orB.join(" | "));
+{
+  const errs = hfLayoutErrors(B.dir);
+  rec("đầy đặn: hyperframes check — phần Layout 0 lỗi ✗", errs.length === 0, errs.join(" | "));
+}
 
 console.log(`check-overlays4: ${fail ? "FAIL" : "PASS"} (${fail} loi)`);
 process.exit(fail ? 1 : 0);

@@ -150,6 +150,8 @@ chữ ≥ 44); `check-overlays4: PASS (0 loi)`, `check-apply-core: PASS (0 loi)`
 
 C21-flow3 (15/11): flow 3 bước, không bước nào có `note`, không chân → thêm class `.tb-flow-few` lúc dựng, card 880 px căn giữa (s08 tâm x370 → **538**, dải 460–620); flow có `note` hoặc ≥ 4 bước và mẫu đầy đặn giữ nguyên.
 
+C22-compare-long (15/11): compare ở chế độ mỏng dùng `min-height` thay padding dọc 170 px; cột có ≥ 2 ô (header + ≥ 2 `.tb-it`) hạ chữ 54 → **46 px**, padding ngang 28 → **12 px**, ô 250 px → `s09-tips` khối compare y430–1254 (trước tràn tới y1550, đè tiêu đề), "Phụ thuộc router" 1 dòng (hết lẻ chữ); compare 1 dòng `s05` giữ ô **440 px**, chữ 54, tâm khối 819.
+
 Look (`tools/llm/look.mjs`, lưới 10 khung): *"Không có khung nào bị dồn sát đỉnh hay đáy một cách bất
 thường… Không phát hiện hiện tượng chữ bị cắt xén hay đè lên nhau."* Model còn kể tên caption đáy
 ("Router mới, tốc độ cũ…") là chữ nhỏ và vài khung còn thoáng — caption nằm ngoài phạm vi task và

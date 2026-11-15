@@ -1,0 +1,17 @@
+{
+  "needed": true,
+  "subject": "Pin điện thoại bị chai",
+  "queries": ["lithium-ion battery cycle life charge voltage temperature"],
+  "sources": [
+    { "url": "", "title": "Fixture kiểm thử check-hedge (tóm tắt số liệu thử nghiệm pin Li-ion)" }
+  ],
+  "facts": [
+    { "text": "Pin Li-ion sạc tới 4,20V mỗi cell chịu khoảng 300–500 chu kỳ sạc xả.", "source": { "url": "", "title": "Fixture kiểm thử check-hedge" } },
+    { "text": "Hạ mức sạc đầy xuống 4,10V mỗi cell, pin có thể đạt khoảng 600–1.000 chu kỳ.", "source": { "url": "", "title": "Fixture kiểm thử check-hedge" } },
+    { "text": "Sạc đầy ở mức áp thấp hơn thì dung lượng mỗi lần sạc giảm, đổi lại pin bền hơn.", "source": { "url": "", "title": "Fixture kiểm thử check-hedge" } },
+    { "text": "Pin sạc đầy để ở 25°C trong một năm còn khoảng 80% dung lượng; để ở 40°C chỉ còn khoảng 65%.", "source": { "url": "", "title": "Fixture kiểm thử check-hedge" } },
+    { "text": "Nhiệt độ cao và giữ pin ở mức sạc đầy lâu ngày làm pin chai nhanh hơn.", "source": { "url": "", "title": "Fixture kiểm thử check-hedge" } }
+  ],
+  "unknown": false,
+  "ms": 0
+}

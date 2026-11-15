@@ -11,7 +11,7 @@
     { "id": "s06-proof", "type": "stat", "label": "Nhanh hơn", "value": 2.4, "dec": 1, "suffix": " lần", "at": { "value": 1 } },
     { "id": "s07-limit", "type": "flow", "header": { "text": "Hai câu hỏi" }, "steps": [{ "label": "Vì sao nhanh hơn", "at": 0.5 }, { "label": "Khi nào nên nâng", "at": 1.5 }] },
     { "id": "s08-apply", "type": "flow", "steps": [{ "label": "Một băng nghẽn", "at": 0.5 }, { "label": "Băng kia gánh", "at": 1.2 }, { "label": "Không rơi kết nối", "at": 2 }] },
-    { "id": "s09-tips", "type": "compare", "a": { "name": "Hàng xóm" }, "b": { "name": "Bạn" }, "rows": [{ "a": "Chiếm kênh", "b": "Dùng phần còn lại", "at": 1 }] },
+    { "id": "s09-tips", "type": "compare", "header": { "text": "Con số trên giấy" }, "a": { "name": "Lý thuyết" }, "b": { "name": "Thực tế" }, "rows": [{ "a": "Wi-⁠Fi 6 khoảng 9,6 Gbps", "b": "Phụ thuộc router", "at": 0.6 }, { "a": "Wi-⁠Fi 7 khoảng 46 Gbps", "b": "Phụ thuộc thiết bị", "at": 1.4 }] },
     { "id": "s10-outro", "type": "outro", "question": "Bạn đang dùng Wi-Fi 6 hay 7?", "cta": "Lưu video để chọn đúng", "credit": "SoKinL Studio" }
   ]
 }

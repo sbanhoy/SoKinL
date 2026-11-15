@@ -22,6 +22,7 @@ import { getKitViralPromptBlock } from "./viral-kits-engine.mjs";
 import { validateDraft } from "./draft-validate.mjs";
 import { boardPromptSpec, listedOptions, normalizeTechBoard, normalizeOptionCompareBoard, fixCountWords, cleanAnchors, spokenTokens } from "./board-contract.mjs";
 import { factsMarkdown } from "./research.mjs";
+import { hedgeProblems, textUnits, unsourcedNumbers } from "./hedge.mjs";
 
 // Tên nền tảng là tên riêng: người bán nói "nhắn Zalo", "đặt trên Shopee", "đăng TikTok" thì
 // phải giữ nguyên. Trước đây 3 luật dưới viết lại thành "nhắn tin"/"sàn"/"video ngắn" nên câu
@@ -59,7 +60,8 @@ export const DRAFT_WPS_MEASURED = 3.4;
 // hook > 14 từ). Điểm viral thấp là lỗi MỀM: ghi vào data/quality.json, không gọi lại.
 export const DRAFT_MAX_LLM_CALLS = 2;
 // Phần suy nghĩ (reasoning) ăn 4–8k token; trần 8000 có lần chạm đỉnh → content rỗng.
-export const DRAFT_MAX_TOKENS = 12000;
+// Dựng thật 15/11 tech 80 s: suy luận ăn hết 12000 → nâng trần lên 20000.
+export const DRAFT_MAX_TOKENS = 20000;
 export const DRAFT_HOOK_HARD_MAX_WORDS = 14;
 
 /**
@@ -264,6 +266,8 @@ export function evaluateDraftAttempt(parsed, {
   sceneCount = 0,
   prompt = "",
   mandatorySpecs = [],
+  facts = [],
+  sourceText = "",
   hookMaxWords = DRAFT_HOOK_HARD_MAX_WORDS,
 } = {}) {
   const hard = [];
@@ -301,6 +305,13 @@ export function evaluateDraftAttempt(parsed, {
   const viral = scoreViralReadiness({ scenes });
   if (!viral.ok) {
     for (const r of viral.reasons) soft.push(`Điểm viral ${viral.score}/10 — ${r}`);
+  }
+  // Bỏ từ giới hạn khi nói con số lấy từ nguồn ("lên đến 46" viết thành "chạm 46") = lỗi CỨNG,
+  // vì bản đọc/board đã biến con số tối đa của nguồn thành con số chắc chắn.
+  if (Array.isArray(facts) && facts.length) {
+    const units = textUnits({ title: parsed.title, scenes });
+    for (const p of hedgeProblems(facts, units)) hard.push(p);
+    for (const p of unsourcedNumbers(facts, `${prompt} ${sourceText}`, units)) hard.push(p);
   }
   return { hard, soft, scenes, limit, viral, hookWords };
 }
@@ -619,7 +630,10 @@ export function buildResearchPromptBlock(research) {
     : "";
   return `SỰ THẬT CÓ NGUỒN (chỉ được dùng những điều dưới đây hoặc điều người dùng nói; không bịa thêm):
 ${lines.join("\n")}
-- Số liệu, năm, tên riêng và mọi khẳng định cụ thể CHỈ được lấy từ danh sách này hoặc từ câu người dùng.${unknownNote}`;
+- Số liệu, năm, tên riêng và mọi khẳng định cụ thể CHỈ được lấy từ danh sách này hoặc từ câu người dùng.${unknownNote}
+- GIỮ TỪ GIỚI HẠN: sự thật nào có "khoảng", "gần", "lên đến", "tối đa", "hơn", "có lúc", "một số", "có thể"… thì lời đọc, chữ trên màn hình và chữ trên bảng nhắc tới con số hay ý đó PHẢI giữ từ đó. Ví dụ nguồn "Wi-Fi 7 lên đến 46 Gbps": lời đọc "Wi-Fi 7 lên đến 46 Gbps", màn hình/bảng "Tối đa 46 Gbps" (sai: "Wi-Fi 7 chạm 46 Gbps"). Không biến con số tối đa/lý thuyết thành con số chắc chắn.
+- KHÔNG ĐỔI VIỆC: tính năng, số liệu của tên nào chỉ gán cho đúng tên đó; giữ đúng động từ của nguồn (nguồn "hỗ trợ chỉnh sửa video 4K" thì không viết "xuất video 4K").
+- KHÔNG THÊM KHẲNG ĐỊNH: không tự thêm "không cần…", "luôn", "duy nhất", "mọi", "tốt nhất", chi tiết cấu tạo hay con số mà danh sách trên không có. Lựa chọn chưa có sự thật riêng (vd "AI editor") thì chỉ nói điều người dùng đã nêu hoặc nhận định chung có rào ("thường", "tuỳ công cụ"), không mượn tính năng của tên khác.`;
 }
 
 export function buildDraftUserPrompt({ kit, intent, sceneCount, prompt, feedback = "", mandatoryTokens = [], plan = null, factsBlock = "", budget = null, story = false }) {
@@ -1564,7 +1578,7 @@ export function availableSfxIds(dir) {
   return [...ids];
 }
 
-export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 30, timeoutMs = 180000, product = null, llm = null }) {
+export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 30, timeoutMs = 180000, product = null, llm = null, reviewFeedback = "" }) {
   if (!dir) throw new Error("thiếu --project: cần đường dẫn thư mục project (ví dụ --project ./ten-project)");
   if (!existsSync(dir)) throw new Error(`thư mục project không tồn tại: ${dir} — tạo project trước rồi mới viết nháp (không tự tạo để tránh ghi nhầm chỗ)`);
   // Nhóm 12 (fail-analysis): quickstart ghi data/script.json khi project chưa có data/ → ENOENT.
@@ -1664,7 +1678,7 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
           ? async (messages) => llm(messages)
           : async (messages) => callGemmaChat(messages, { caller: "simple-draft", maxTokens: DRAFT_MAX_TOKENS, timeoutMs });
         const attempts = [];
-        let feedback = "";
+        let feedback = String(reviewFeedback || "").trim().slice(0, 1500);
 
         for (let attempt = 0; attempt < DRAFT_MAX_LLM_CALLS; attempt++) {
           // Danh sách lựa chọn đã chốt số cảnh: bỏ dàn ý planShortform để prompt không mâu thuẫn số cảnh.
@@ -1689,11 +1703,11 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
           if (rawContent) llmEngine = "gateway:deepseek-v4.1-flash";
 
           const parsed = parseGemmaJson(rawContent);
-          const checked = evaluateDraftAttempt(parsed, { budget, sceneCount, prompt, mandatorySpecs });
+          const checked = evaluateDraftAttempt(parsed, { budget, sceneCount, prompt, mandatorySpecs, facts: Array.isArray(research?.facts) ? research.facts : [], sourceText: product ? JSON.stringify(product) : "" });
           attempts.push({ parsed: checked.scenes.length ? { ...parsed, scenes: checked.scenes } : parsed, ...checked });
           // Lỗi mềm (viral thấp, hook chưa đủ mồi) KHÔNG gây viết lại: nhận bản này luôn.
           if (!checked.hard.length) break;
-          feedback = checked.hard.join("; ");
+          feedback = [String(reviewFeedback || "").trim(), checked.hard.join("; ")].filter(Boolean).join("; ").slice(0, 1500);
           if (attempt + 1 < DRAFT_MAX_LLM_CALLS) {
             console.warn(`[simple-draft] Viết lại ${attempt + 1}/${DRAFT_MAX_LLM_CALLS - 1} (chỉ lỗi cứng): ${feedback}`);
           }
@@ -1705,7 +1719,7 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
         draftMeta.soft_errors = best ? best.soft : [];
         draftMeta.viral_score = best?.viral ? { score: best.viral.score, max: best.viral.max, ok: best.viral.ok } : null;
         if (attempts.length > 1) {
-          console.warn(`[simple-draft] So 2 bản: ${attempts.map((a, i) => `bản ${i + 1} ${a.hard.length} lỗi cứng/${a.soft.length} mềm`).join(" · ")} → nhận bản ${best.index + 1}`);
+          console.warn(`[simple-draft] So 2 bản: ${attempts.map((a, i) => `bản ${i + 1} ${a.hard.length} lỗi cứng/${a.soft.length} mềm`).join(" · ")} → ${best ? `nhận bản ${best.index + 1}` : "không bản nào hợp lệ → dự phòng"}`);
         }
 
         if (best?.parsed && Array.isArray(best.parsed.scenes) && best.parsed.scenes.length >= 3) {
@@ -2039,6 +2053,7 @@ async function runCli() {
   const dir = val("--project");
   const kit = val("--kit", "farm");
   const prompt = val("--prompt", "").trim();
+  const reviewFeedback = val("--feedback", "").trim();
   const runtime = Number(val("--runtime", "30")) || 30;
   const timeoutMs = Number(val("--timeout", "180000")) || 180000;
   let product = null;
@@ -2050,7 +2065,7 @@ async function runCli() {
       console.warn("[simple-draft] --product không phải JSON hợp lệ — bỏ qua");
     }
   }
-  await draftProject({ dir, kit, prompt, runtime, timeoutMs, product });
+  await draftProject({ dir, kit, prompt, runtime, timeoutMs, product, reviewFeedback });
 }
 
 const isMain = process.argv[1] && (path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url)) || process.argv[1].endsWith("simple-draft.mjs"));

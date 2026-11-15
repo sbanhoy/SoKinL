@@ -174,10 +174,12 @@
 /* số dài (vd "1.000 lần") ở chế độ mỏng: hạ nhẹ cỡ để nhãn còn chỗ thở */
 .tb-few .tb-bar .num { font-size: 82px; }
 .tb-few .tb-bar .lbl { font-size: 70px; }
-/* compare: ô cao hơn, hai cột gom giữa */
+/* compare: ô dùng min-height thay padding dọc khổng lồ; cột 1 ô giữ khối cao ≥ 440 px như cũ */
 .tb-few .tb-compare { align-items: stretch; }
 .tb-few .tb-ccol { height: auto; justify-content: center; gap: 30px; }
-.tb-few .tb-cell { padding: 170px 28px; font-size: 54px; }
+.tb-few .tb-cell { min-height: 440px; padding: 170px 28px; font-size: 54px; }
+/* cột có ≥ 2 ô (header + ≥ 2 .tb-it): ô thấp hơn, chữ 46 px, padding ngang nhỏ để chữ dài không lẻ 1 chữ ở dòng cuối */
+.tb-few .tb-ccol:has(> .tb-it:nth-child(3)) .tb-cell { min-height: 250px; padding: 50px 12px; font-size: 46px; }
 .tb-few .tb-chead b { font-size: 70px; }
 /* flow: ô rộng gần hết bề ngang (880 px) và cao hơn */
 .tb-few .tb-step { height: 240px; }

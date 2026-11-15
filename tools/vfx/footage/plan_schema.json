@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://studio.kimminso.com/schemas/footage-plan-v1.json",
+  "title": "Footage plan v1",
+  "description": "Hop dong plan.json cho engine Footage F1. Moc thoi gian la giay tren BAN CAT (words-final.json). Render doc dung cau truc nay.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "job", "topic", "region", "brand", "assets", "words", "captions", "events"],
+  "properties": {
+    "version": {"const": 1},
+    "job": {"type": "string", "minLength": 1},
+    "topic": {"type": "string", "minLength": 1},
+    "region": {"enum": ["nam", "bac", "trung"]},
+    "brand": {"type": "string", "default": "brand/sokinl/brand.json"},
+    "assets": {"type": "string", "minLength": 1, "description": "Thu muc anh, tuong doi voi workspace"},
+    "words": {"type": "string", "minLength": 1, "description": "words-final.json cua ban cat"},
+    "captions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["style"],
+      "properties": {
+        "style": {"enum": ["karaoke", "plain", "none"]},
+        "hide_during": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/event"}
+    }
+  },
+  "$defs": {
+    "anchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["word", "t"],
+      "properties": {
+        "word": {"type": "string", "minLength": 1},
+        "t": {"type": "number", "minimum": 0}
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "url"],
+      "properties": {
+        "label": {"type": "string", "minLength": 1},
+        "url": {"type": "string", "pattern": "^https?://"}
+      }
+    },
+    "card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "big"],
+      "properties": {
+        "title": {"type": "string", "minLength": 1},
+        "big": {"type": "string", "minLength": 1},
+        "sub": {"type": "string"},
+        "footnote": {"type": "string"},
+        "image": {"type": "string", "description": "Ten tep trong assets"},
+        "highlight": {
+          "type": "array",
+          "description": "Vung khoanh tren ANH GOC (khong phai anh hien thi): [x0,y0,x1,y1] tinh bang pixel, goc toa do o goc tren-trai anh, x tang sang phai, y tang xuong duoi. Bat buoc khi card.image co mat va title/big/sub co chu so. Renderer tu doi sang khung 480x700 theo dung kieu cover (cat phu kin, khong meo).",
+          "items": {"type": "number", "minimum": 0},
+          "minItems": 4,
+          "maxItems": 4
+        }
+      },
+      "allOf": [
+        {
+          "if": {"required": ["footnote"]},
+          "then": {
+            "anyOf": [
+              {"properties": {"title": {"pattern": "\\*"}}},
+              {"properties": {"big": {"pattern": "\\*"}}},
+              {"properties": {"sub": {"pattern": "\\*"}}}
+            ]
+          }
+        }
+      ]
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "t0", "t1"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-zA-Z0-9_-]+$"},
+        "type": {
+          "enum": ["chu_sau_dau", "tuong_chu", "chu_roi", "icon_dap", "the_pip", "the_qr"]
+        },
+        "t0": {"type": "number", "minimum": 0},
+        "t1": {"type": "number", "exclusiveMinimum": 0},
+        "anchor": {"$ref": "#/$defs/anchor"},
+        "lines": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "direction": {"enum": ["down", "up"]},
+        "words": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["text", "t"],
+            "properties": {
+              "text": {"type": "string", "minLength": 1},
+              "t": {"type": "number", "minimum": 0}
+            }
+          }
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["label"],
+            "properties": {
+              "label": {"type": "string", "minLength": 1},
+              "logo": {"type": "string"}
+            }
+          }
+        },
+        "theme": {"enum": ["claude", "deepseek", "sokinl"]},
+        "card": {"$ref": "#/$defs/card"},
+        "sources": {
+          "type": "array",
+          "description": "Bat buoc khi the hoac chu to (chu_sau_dau/tuong_chu/chu_roi) co con so; label nguon that + url https. Con so nguoi noi tu trai nghiem thi de trong loi noi, khong dua len chu to.",
+          "items": {"$ref": "#/$defs/source"}
+        },
+        "url": {"type": "string", "pattern": "^https://"},
+        "title": {"type": "string", "minLength": 1},
+        "sub": {"type": "string"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"type": {"const": "chu_sau_dau"}}, "required": ["type"]},
+          "then": {"required": ["lines"]}
+        },
+        {
+          "if": {"properties": {"type": {"const": "tuong_chu"}}, "required": ["type"]},
+          "then": {"required": ["lines"]}
+        },
+        {
+          "if": {"properties": {"type": {"const": "chu_roi"}}, "required": ["type"]},
+          "then": {"required": ["words"]}
+        },
+        {
+          "if": {"properties": {"type": {"const": "icon_dap"}}, "required": ["type"]},
+          "then": {"required": ["items"]}
+        },
+        {
+          "if": {"properties": {"type": {"const": "the_pip"}}, "required": ["type"]},
+          "then": {"required": ["theme", "card"]}
+        },
+        {
+          "if": {"properties": {"type": {"const": "the_qr"}}, "required": ["type"]},
+          "then": {"required": ["url", "title"]}
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,184 @@
+{
+ "version": 1,
+ "job": "f0.v6-effects",
+ "topic": "Giảm token khi kết hợp Claude Code và DeepSeek",
+ "region": "nam",
+ "brand": "brand/sokinl/brand.json",
+ "assets": "work/2026-11-14-f0-footage/v6/assets",
+ "words": "work/2026-11-14-f0-footage/v6/words-final.json",
+ "captions": {
+  "style": "karaoke",
+  "hide_during": [
+   "chu_roi"
+  ]
+ },
+ "events": [
+  {
+   "id": "e1",
+   "type": "tuong_chu",
+   "t0": 6.75,
+   "t1": 11.9464,
+   "anchor": {
+    "word": "token.",
+    "t": 11.5714
+   },
+   "direction": "up",
+   "lines": [
+    "CÀY NGÀY",
+    "CÀY ĐÊM",
+    "TRÊN CON AI",
+    "ĐỠ TỐN TOKEN"
+   ]
+  },
+  {
+   "id": "e2",
+   "type": "icon_dap",
+   "t0": 18.125,
+   "t1": 21.9107,
+   "anchor": {
+    "word": "2",
+    "t": 18.5179
+   },
+   "items": [
+    {
+     "label": "Claude Pro",
+     "logo": "claude-icon.png"
+    },
+    {
+     "label": "GOAT · Command Code",
+     "logo": "commandcode-icon.png"
+    }
+   ]
+  },
+  {
+   "id": "e3",
+   "type": "the_pip",
+   "t0": 21.9107,
+   "t1": 25.3929,
+   "anchor": {
+    "word": "20",
+    "t": 22.8214
+   },
+   "theme": "claude",
+   "card": {
+    "title": "Claude Pro",
+    "big": "20 USD",
+    "sub": "mỗi tháng",
+    "image": "claude-pro-card.png",
+    "highlight": [
+     25,
+     263,
+     255,
+     303
+    ]
+   },
+   "sources": [
+    {
+     "label": "claude.com/pricing — thẻ Pro, $20 nếu trả theo tháng",
+     "url": "https://claude.com/pricing"
+    }
+   ]
+  },
+  {
+   "id": "e4",
+   "type": "the_pip",
+   "t0": 25.3929,
+   "t1": 38.1607,
+   "anchor": {
+    "word": "DeepSeek.",
+    "t": 28.0
+   },
+   "theme": "deepseek",
+   "card": {
+    "title": "Command Code · gói GOAT",
+    "big": "DeepSeek V4.1 Flash",
+    "sub": "Dùng gần như không giới hạn* · $0.15 vào / $0.60 ra mỗi 1M token",
+    "footnote": "*theo trải nghiệm của mình",
+    "image": "commandcode-goat-card.png",
+    "highlight": [
+     20,
+     106,
+     246,
+     190
+    ]
+   },
+   "sources": [
+    {
+     "label": "commandcode.ai/pricing — bảng Models included, DeepSeek V4.1 Flash",
+     "url": "https://commandcode.ai/pricing"
+    }
+   ]
+  },
+  {
+   "id": "e5",
+   "type": "chu_roi",
+   "t0": 42.0,
+   "t1": 46.3571,
+   "anchor": {
+    "word": "thinking,",
+    "t": 42.7679
+   },
+   "words": [
+    {
+     "text": "THINKING",
+     "t": 42.7679
+    },
+    {
+     "text": "BRAINSTORMING",
+     "t": 43.9464
+    },
+    {
+     "text": "VISION",
+     "t": 45.9286
+    }
+   ]
+  },
+  {
+   "id": "e6",
+   "type": "icon_dap",
+   "t0": 46.3571,
+   "t1": 51.9821,
+   "anchor": {
+    "word": "tay",
+    "t": 50.3036
+   },
+   "items": [
+    {
+     "label": "Claude Code: kịch bản",
+     "logo": "claude-icon.png"
+    },
+    {
+     "label": "DeepSeek: tay chân",
+     "logo": "deepseek-icon.png"
+    }
+   ]
+  },
+  {
+   "id": "e7",
+   "type": "chu_sau_dau",
+   "t0": 55.8036,
+   "t1": 57.6964,
+   "anchor": {
+    "word": "kiệm",
+    "t": 56.9464
+   },
+   "lines": [
+    "TIẾT KIỆM",
+    "RẤT NHIỀU"
+   ]
+  },
+  {
+   "id": "e8",
+   "type": "the_qr",
+   "t0": 61.2679,
+   "t1": 66.9643,
+   "anchor": {
+    "word": "Cách",
+    "t": 61.2679
+   },
+   "url": "https://studio.kimminso.com",
+   "title": "Hướng dẫn chi tiết",
+   "sub": "Theo dõi để xem thêm mẹo AI"
+  }
+ ]
+}

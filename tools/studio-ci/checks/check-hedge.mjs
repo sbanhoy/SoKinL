@@ -35,7 +35,7 @@ const done = () => {
 };
 const ONLY = (process.argv.find((a) => a.startsWith("--only=")) || "").slice(7).split(",").filter(Boolean);
 // "unit" = cả 4 nhóm con của hedge.mjs: num (normNum/numbersIn/hasHedge), fact (hedgedNumbers), units (textUnits), prob (hedgeProblems)
-const UNIT_SUB = ["num", "fact", "units", "prob", "cls", "unsrc", "over"];
+const UNIT_SUB = ["num", "fact", "units", "prob", "cls", "unsrc", "over", "scene"];
 const want = (g) => !ONLY.length || ONLY.includes(g) || (UNIT_SUB.includes(g) && ONLY.includes("unit"));
 const S = (v) => String(JSON.stringify(v)).slice(0, 300);
 const safe = (fn) => {
@@ -327,6 +327,26 @@ if (want("over")) {
     const r5 = oc(["mọi", "tất cả", "khắp nơi", "ai cũng", "duy nhất", "kỷ lục", "vô địch", "suốt đời"].map((w) => `Pin ${w} như vậy`));
     rec("overclaimProblems: tối đa 6 lỗi", (r5.v || []).length === 6, r5.e || S(r5.v));
   }
+}
+
+if (want("scene")) {
+  // bản pin cuối 15/11 12:31: "Xuống 2,7V…" không có trong nguồn, bộ duyệt bỏ sót → lượt sửa khoanh vùng phải biết cảnh nào máy bắt
+  const F2 = [{ text: "Pin lithium có thể già đi dù ít dùng." }, { text: "Sạc đúng 4,2V cho khoảng 300 - 500 chu kỳ." }];
+  const SC = [
+    { id: "s1", voiceover: "Sạc 4,2V được khoảng 300 tới 500 chu kỳ.", on_screen_text: "Khoảng 300–500 chu kỳ" },
+    { id: "s2", voiceover: "Xuống 2,7V, mạch bảo vệ cho pin ngủ.", on_screen_text: "Ngủ đông" },
+    { id: "s3", voiceover: "Mọi máy đều vậy.", on_screen_text: "" },
+    { id: 4, voiceover: "Sạc 4,2V chịu 300 chu kỳ.", on_screen_text: "" },
+  ];
+  const r = safe(() => h.sceneProblems(F2, "Vì sao pin chai", SC));
+  const v = r.v || [];
+  const by = (id) => v.find((x) => x.id === id);
+  rec("sceneProblems: đúng các cảnh có lỗi máy soát, theo thứ tự, id là chuỗi → s2, s3, 4", Array.isArray(r.v) && v.map((x) => x.id).join(",") === "s2,s3,4", r.e || S(v));
+  rec("sceneProblems: s2 báo số không nguồn \"2,7 v\"", (by("s2")?.problems || []).some((x) => /"2,7 v"/.test(x)), S(by("s2")));
+  rec("sceneProblems: s3 báo từ phóng rộng \"mọi\"", (by("s3")?.problems || []).some((x) => /từ phóng rộng "mọi"/.test(x)), S(by("s3")));
+  rec("sceneProblems: cảnh 4 báo thiếu \"khoảng\" khi nói 300", (by("4")?.problems || []).some((x) => /"khoảng"/.test(x) && /300/.test(x)), S(by("4")));
+  const r0 = safe(() => h.sceneProblems([], "x", SC));
+  rec("sceneProblems: không có fact → []", Array.isArray(r0.v) && r0.v.length === 0, r0.e || S(r0.v));
 }
 
 // ---------------------------------------------------------------- prompt / draft / cli: simple-draft.mjs

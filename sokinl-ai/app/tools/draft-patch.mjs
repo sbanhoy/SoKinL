@@ -193,12 +193,28 @@ export function buildPatchMessages({ prev, feedback = "", factsBlock = "", flagg
  *  raw = await generate(messages) (ném lỗi → null); data = parseJsonLoose(raw); data?.scenes không phải mảng → null;
  *  kết quả = mergePatch(prev, data.scenes, ids); changed rỗng → null; ngược lại trả kết quả.
  *  prev không có mảng scenes ≥ 1 cảnh → null (không gọi generate).
+ *  THÊM 15/11 (lỗi máy soát còn sót ở cảnh bộ duyệt không trích):
+ *  - extraFeedback: chuỗi lỗi máy soát (vd "MÁY SOÁT THÊM (sửa luôn):\ncảnh s4: …"); alsoFlag: id cảnh máy soát bắt.
+ *  - ids (cảnh được sửa) = flaggedSceneIds(prev.scenes, feedback) nối thêm các id trong alsoFlag chưa có (giữ thứ tự: bộ duyệt trước);
+ *    NHƯNG nếu flaggedSceneIds rỗng mà feedback (trim) khác rỗng → ids = [] (lỗi bộ duyệt không định vị được → cho sửa mọi cảnh);
+ *    flaggedSceneIds rỗng và feedback rỗng → ids = alsoFlag.
+ *  - messages = buildPatchMessages({ prev, feedback: [feedback, extraFeedback] bỏ phần rỗng nối "\n", factsBlock, flagged: ids }).
  */
-export async function patchDraft({ prev, feedback = "", factsBlock = "", generate } = {}) {
+export async function patchDraft({ prev, feedback = "", extraFeedback = "", factsBlock = "", generate, alsoFlag = [] } = {}) {
   const scenes = Array.isArray(prev?.scenes) ? prev.scenes : [];
   if (scenes.length < 1) return null;
-  const ids = flaggedSceneIds(scenes, feedback);
-  const messages = buildPatchMessages({ prev, feedback, factsBlock, flagged: ids });
+  const flagged = flaggedSceneIds(scenes, feedback);
+  const extras = (Array.isArray(alsoFlag) ? alsoFlag : []).map(String);
+  let ids;
+  if (flagged.length === 0 && String(feedback ?? "").trim() !== "") ids = [];
+  else {
+    ids = [...flagged];
+    for (const id of extras) if (!ids.includes(id)) ids.push(id);
+  }
+  const joined = [feedback, extraFeedback]
+    .filter((s) => String(s ?? "").trim() !== "")
+    .join("\n");
+  const messages = buildPatchMessages({ prev, feedback: joined, factsBlock, flagged: ids });
   let raw;
   try {
     raw = await generate(messages);

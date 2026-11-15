@@ -395,3 +395,28 @@ export function overclaimProblems(facts, sourceText, units) {
   }
   return out;
 }
+
+/**
+ * Lỗi máy soát THEO CẢNH (Claude thêm 15/11): [{ id, problems }] chỉ cho cảnh có lỗi, theo thứ tự cảnh, id = String(sc.id).
+ * Bản pin cuối 15/11 12:31 còn "Xuống 2,7V…" không nguồn mà bộ duyệt bỏ sót → lượt sửa khoanh vùng cần biết cảnh nào máy bắt.
+ *  - facts không có mục text chuỗi khác rỗng → [].
+ *  - Với mỗi cảnh sc trong (mảng scenes hoặc []): units = textUnits({ scenes: [sc] });
+ *    problems = [...hedgeProblems(facts, units), ...unsourcedNumbers(facts, sourceText, units), ...overclaimProblems(facts, sourceText, units)];
+ *    problems khác rỗng → push { id: String(sc.id), problems }.
+ */
+export function sceneProblems(facts, sourceText, scenes) {
+  const fs = (Array.isArray(facts) ? facts : []).filter((f) => f && typeof f.text === "string" && f.text !== "");
+  if (fs.length === 0) return [];
+  const out = [];
+  for (const sc of Array.isArray(scenes) ? scenes : []) {
+    if (!sc || typeof sc !== "object") continue;
+    const units = textUnits({ scenes: [sc] });
+    const problems = [
+      ...hedgeProblems(facts, units),
+      ...unsourcedNumbers(facts, sourceText, units),
+      ...overclaimProblems(facts, sourceText, units),
+    ];
+    if (problems.length > 0) out.push({ id: String(sc.id), problems });
+  }
+  return out;
+}

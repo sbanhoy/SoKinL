@@ -133,6 +133,19 @@ if (want("pm") && dp) {
     rec("patchDraft: LLM ném lỗi → null (không ném ra ngoài)", thr === null, S(thr));
     const none = await dp.patchDraft({ prev: PREV, feedback: FEEDBACK, generate: async () => '{"scenes":[{"id":"s1","voiceover":"ngoài vùng"}]}' }).catch((e) => ({ err: e.message }));
     rec("patchDraft: chỉ sửa cảnh ngoài vùng bị trích → null (để rơi về viết lại toàn bộ)", none === null, S(none));
+    // lỗi máy soát còn sót (cảnh bộ duyệt không trích) → alsoFlag + extraFeedback
+    let seen2 = null;
+    const gen2 = async (messages) => {
+      seen2 = messages;
+      return JSON.stringify({ scenes: [{ id: "s5", voiceover: "Lưu video để sạc vừa đủ nhé." }, { id: "s1", voiceover: "ĐỔI LUNG TUNG" }] });
+    };
+    const extra = 'MÁY SOÁT THÊM (sửa luôn):\ncảnh s5: con số "2,7 v" không có trong sự thật nguồn';
+    const o2 = await dp.patchDraft({ prev: PREV, feedback: FEEDBACK, extraFeedback: extra, alsoFlag: ["s5"], generate: gen2 }).catch((e) => ({ err: e.message }));
+    const u2 = String(seen2?.[1]?.content || "");
+    rec("patchDraft alsoFlag: cảnh máy soát (s5) được sửa, cảnh ngoài vùng (s1) vẫn bị bỏ", S(o2?.changed) === S(["s5"]), S(o2));
+    rec("patchDraft alsoFlag: prompt có lỗi máy soát + CẢNH CẦN SỬA: s2, s3, s4, s5", u2.includes("MÁY SOÁT THÊM") && u2.includes("CẢNH CẦN SỬA: s2, s3, s4, s5"), u2.slice(0, 400));
+    const o3 = await dp.patchDraft({ prev: PREV, feedback: "Tiêu đề cảnh chung chung", alsoFlag: ["s5"], generate: async () => '{"scenes":[{"id":"s1","voiceover":"Mở đầu cụ thể hơn"}]}' }).catch((e) => ({ err: e.message }));
+    rec("patchDraft alsoFlag: lỗi bộ duyệt không trích được câu nào → vẫn cho sửa mọi cảnh (không khoá vào cảnh máy soát)", S(o3?.changed) === S(["s1"]), S(o3));
     let called = 0;
     const empty = await dp.patchDraft({ prev: { scenes: [] }, feedback: "x", generate: async () => { called++; return "{}"; } }).catch((e) => ({ err: e.message }));
     rec("patchDraft: prev không có cảnh → null, không gọi LLM", empty === null && called === 0, S(empty));
@@ -204,6 +217,45 @@ if (want("wire")) {
   `;
   const p3 = spawnSync(process.execPath, ["--input-type=module", "-e", code2], { encoding: "utf8", timeout: 240000, cwd: dir2 });
   rec("e2e: --patch mà chưa có draft-parsed.json → viết lại toàn bộ như cũ (không gọi lượt khoanh vùng)", /^OK full/m.test(p3.stdout) && !/patch/.test(p3.stdout.split("\n").find((l) => l.startsWith("OK")) || "patch"), String(p3.stdout).slice(-200));
+  // lỗi máy soát còn sót ở cảnh bộ duyệt KHÔNG trích (bản pin cuối 15/11: "Xuống 2,7V…" không nguồn) → lượt sửa cũng sửa cảnh đó
+  {
+    const dir3 = tmpDir("dpatch-machine-");
+    mkdirSync(path.join(dir3, "data"), { recursive: true });
+    writeFileSync(path.join(dir3, "data/research.json"), JSON.stringify({ facts: [{ text: "Pin lithium có thể già đi dù ít dùng.", source: { title: "mẫu" } }, { text: "Để pin cạn lâu ngày, pin có thể mất khả năng sạc.", source: { title: "mẫu" } }] }));
+    const FULL3 = JSON.stringify({ ...PREV, scenes: PREV.scenes.map((s) => (s.id === "s4" ? { ...s, voiceover: "Xuống 2,7V, mạch bảo vệ cho pin ngủ.", on_screen_text: "Pin ngủ" } : s)) });
+    const PATCH3 = JSON.stringify({ scenes: [{ id: "s3", voiceover: "Không dùng nhiều, pin lithium vẫn có thể già đi." }, { id: "s4", voiceover: "Để cạn lâu ngày, pin có thể mất khả năng sạc." }] });
+    const log3 = path.join(dir3, "calls.json");
+    const code3 = (patch) => `
+      import { draftProject } from ${JSON.stringify(pathToFileURL(SD).href)};
+      import { writeFileSync, readFileSync, existsSync } from "node:fs";
+      const log = ${JSON.stringify(log3)};
+      const calls = existsSync(log) ? JSON.parse(readFileSync(log, "utf8")) : [];
+      const llm = async (messages) => {
+        const sys = String(messages[0]?.content || "");
+        const kind = sys.startsWith(${JSON.stringify("Bạn SỬA KHOANH VÙNG kịch bản đã có")}) ? "patch" : "full";
+        calls.push({ run: ${patch ? 2 : 1}, kind, user: String(messages[1]?.content || "").slice(0, 4000) });
+        writeFileSync(log, JSON.stringify(calls));
+        return kind === "patch" ? ${JSON.stringify(PATCH3)} : ${JSON.stringify(FULL3)};
+      };
+      try {
+        await draftProject({ dir: ${JSON.stringify(dir3)}, kit: "tech", prompt: "Vì sao pin điện thoại bị chai sau vài năm", runtime: 30, llm, ${patch ? `patch: true, reviewFeedback: ${JSON.stringify(FEEDBACK)}` : ""} });
+        console.log("OK");
+      } catch (e) { console.log("ERR " + e.message); }
+    `;
+    spawnSync(process.execPath, ["--input-type=module", "-e", code3(false)], { encoding: "utf8", timeout: 240000, cwd: dir3 });
+    const q2 = spawnSync(process.execPath, ["--input-type=module", "-e", code3(true)], { encoding: "utf8", timeout: 240000, cwd: dir3 });
+    let calls3 = [];
+    try {
+      calls3 = JSON.parse(readFileSync(log3, "utf8"));
+    } catch {}
+    const pc = calls3.find((c) => c.run === 2 && c.kind === "patch");
+    rec("e2e máy soát: lượt sửa khoanh vùng nhận \"MÁY SOÁT THÊM\" + cảnh s4 trong CẢNH CẦN SỬA", !!pc && pc.user.includes("MÁY SOÁT THÊM") && /CẢNH CẦN SỬA: [^\n]*\bs4\b/.test(pc.user), `${String(q2.stdout).slice(-150)} ${pc ? pc.user.slice(0, 300) : S(calls3.map((c) => c.kind))}`);
+    let sc3 = "";
+    try {
+      sc3 = readFileSync(path.join(dir3, "data/script.json"), "utf8");
+    } catch {}
+    rec("e2e máy soát: câu không nguồn \"2,7V\" đã được sửa (script.json có câu mới, không còn 2,7V)", sc3.includes("pin có thể mất khả năng sạc") && !sc3.includes("2,7V"), sc3.slice(0, 300));
+  }
   // server: đường viết lại sau duyệt chặn dùng --patch; nhánh "sai khuôn" vẫn viết lại toàn bộ
   const s = readFileSync(SERVER, "utf8");
   const a = s.indexOf('registerCustom("content-review"');

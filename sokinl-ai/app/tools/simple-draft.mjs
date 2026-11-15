@@ -22,7 +22,7 @@ import { getKitViralPromptBlock } from "./viral-kits-engine.mjs";
 import { validateDraft } from "./draft-validate.mjs";
 import { boardPromptSpec, listedOptions, normalizeTechBoard, normalizeOptionCompareBoard, fixCountWords, cleanAnchors, spokenTokens } from "./board-contract.mjs";
 import { factsMarkdown } from "./research.mjs";
-import { hedgeProblems, overclaimProblems, textUnits, unsourcedNumbers } from "./hedge.mjs";
+import { hedgeProblems, overclaimProblems, textUnits, unsourcedNumbers, sceneProblems } from "./hedge.mjs";
 import { patchDraft } from "./draft-patch.mjs";
 
 // Tên nền tảng là tên riêng: người bán nói "nhắn Zalo", "đặt trên Shopee", "đăng TikTok" thì
@@ -1686,7 +1686,13 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
         if (patch) {
           const prevParsed = readJson(path.join(dir, "data/draft-parsed.json"), null);
           if (prevParsed && Array.isArray(prevParsed.scenes) && prevParsed.scenes.length >= 3) {
-            const fixed = await patchDraft({ prev: prevParsed, feedback: String(reviewFeedback || ""), factsBlock, generate });
+            const machine = Array.isArray(research?.facts) && research.facts.length
+              ? sceneProblems(research.facts, `${prompt} ${product ? JSON.stringify(product) : ""}`, prevParsed.scenes)
+              : [];
+            const extraFeedback = machine.length
+              ? "MÁY SOÁT THÊM (sửa luôn):\n" + machine.map((m) => `cảnh ${m.id}: ${m.problems.join("; ")}`).join("\n")
+              : "";
+            const fixed = await patchDraft({ prev: prevParsed, feedback: String(reviewFeedback || ""), extraFeedback, alsoFlag: machine.map((m) => m.id), factsBlock, generate });
             if (fixed) {
               patchedDraft = true;
               llmEngine = "gateway:deepseek-v4.1-flash";

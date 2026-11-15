@@ -1,6 +1,6 @@
 {
  "version": "1",
- "generatedAt": "2026-11-14T08:47:23.817Z",
+ "generatedAt": "2026-11-15T08:49:23.512Z",
  "files": [
   {
    "name": "render-and-verify.mjs",
@@ -280,9 +280,11 @@
    "role": "dep",
    "path": "lib/render-audio-mix.mjs",
    "baseSha": "fa6af19bc5627abba42e279cf97c3e1aab3dc284f16c8cfcc8557c31ae6f93af",
-   "sha": "fa6af19bc5627abba42e279cf97c3e1aab3dc284f16c8cfcc8557c31ae6f93af",
-   "merged": [],
-   "mergeNotes": "Lấy đúng bản của kit nguồn; chuẩn hoá CRLF→LF.",
+   "sha": "debf718c928e7fddaec76a8f47dcb8220c41c8f5bc7a5e1f815a96ce33fded14",
+   "merged": [
+    "claude-sfx-fallback-20261115"
+   ],
+   "mergeNotes": "Thiếu file SFX (vd cue mặc định synth-pop ở kit chỉ có pop/swish/chime) thì pickSfx() chọn SFX cùng loại có sẵn, không có thì bỏ cue + cảnh báo, không dừng build (lỗi thật 15/11: english-listening, farm).",
    "from": "/Users/luongthanhvanlong/VScode/Content Creater/kits/kit-travel-spot/scripts/lib/render-audio-mix.mjs"
   },
   {

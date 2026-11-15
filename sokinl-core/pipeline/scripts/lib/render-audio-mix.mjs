@@ -2,7 +2,7 @@
 // plus a per-frame voice envelope (0..1) that drives mouths and waveforms in the composition.
 // Mix targets measured on the reference videos: music ~5 dB under speech, -14 LUFS, true peak <= -1.5 dBTP.
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { tmpdir } from "node:os";
 import { ensureDir, round } from "./project-io.mjs";
@@ -33,6 +33,21 @@ export function voiceEnvelope(smp, duration, fps) {
   const sorted = rms.filter((x) => x > 0.005).sort((a, b) => a - b);
   const ref = sorted[Math.floor(sorted.length * 0.9)] || 1;
   return rms.map((x) => round(Math.min(1, x / ref), 2));
+}
+
+// Chọn SFX dùng được: id có sẵn → id; bỏ tiền tố "synth-"/"sfx-" → tên gốc; rồi tới tên cùng loại. Không có → null.
+export function pickSfx(id, available) {
+  const have = new Set(Array.isArray(available) ? available : []);
+  if (have.has(id)) return id;
+  const base = String(id).replace(/^(synth|sfx)[-_]/, "");
+  if (have.has(base)) return base;
+  const SAME = {
+    pop: ["pop", "click", "tick"], click: ["click", "tick", "pop"], tick: ["tick", "click", "pop"],
+    whoosh: ["whoosh", "swish", "swoosh"], swish: ["swish", "whoosh", "swoosh"], swoosh: ["swoosh", "swish", "whoosh"],
+    success: ["success", "chime", "ding", "bell"], chime: ["chime", "ding", "bell", "success"], ding: ["ding", "chime", "bell"],
+  };
+  for (const c of SAME[base] || []) if (have.has(c)) return c;
+  return null;
 }
 
 export function renderAudioMix(root, { scenes, sfxEvents, grid, stems }) {
@@ -74,7 +89,14 @@ export function renderAudioMix(root, { scenes, sfxEvents, grid, stems }) {
 
   const fx = [];
   const byFile = new Map();
-  for (const e of sfxEvents) byFile.set(e.sfx, [...(byFile.get(e.sfx) || []), e]);
+  const sfxDir = join(root, "assets/audio/sfx");
+  const available = existsSync(sfxDir) ? readdirSync(sfxDir).filter((f) => f.endsWith(".mp3")).map((f) => f.slice(0, -4)) : [];
+  for (const e of sfxEvents) {
+    const id = existsSync(join(sfxDir, `${e.sfx}.mp3`)) ? e.sfx : pickSfx(e.sfx, available);
+    if (!id) { console.warn(`SFX "${e.sfx}" không có trong assets/audio/sfx — bỏ cue lúc ${e.t}s`); continue; }
+    if (id !== e.sfx) console.warn(`SFX "${e.sfx}" không có — dùng "${id}" thay`);
+    byFile.set(id, [...(byFile.get(id) || []), { ...e, sfx: id }]);
+  }
   for (const [id, evs] of byFile) {
     const file = join(root, "assets/audio/sfx", `${id}.mp3`);
     if (!existsSync(file)) throw new Error(`missing SFX ${file} — run generate-sfx-and-music sfx`);

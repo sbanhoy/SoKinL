@@ -34,6 +34,11 @@ const MERGES = {
   "tts-engines.mjs": { ids: ["0d5a171e"], notes: "Gộp engine macsay (macOS say, offline) + mkdir vo/ trước khi ghi từ 0d5a171e (english-listening); không phá engine cũ." },
 };
 
+// File phụ (role=dep) đã sửa trong lõi: khai báo ở đây thì được phép lệch bản gốc của kit.
+const DEP_MERGES = {
+  "lib/render-audio-mix.mjs": { ids: ["claude-sfx-fallback-20261115"], notes: "Thiếu file SFX (vd cue mặc định synth-pop ở kit chỉ có pop/swish/chime) thì pickSfx() chọn SFX cùng loại có sẵn, không có thì bỏ cue + cảnh báo, không dừng build (lỗi thật 15/11: english-listening, farm)." },
+};
+
 const files = [];
 for (const fam of FAMILIES) {
   const entry = audit.families.find((f) => f.name === fam);
@@ -83,7 +88,7 @@ const importReport = JSON.parse(readFileSync(path.join(CORE, "import-report.json
 for (const d of importReport.deps) {
   const coreText = readFileSync(path.join(SCR, d.file), "utf8");
   const srcText = lf(readFileSync(path.join(kitDir[d.kit], d.from), "utf8"));
-  if (sha(coreText) !== sha(srcText) && !readFileSync(path.join(SCR, d.file), "utf8").startsWith("// Shim:")) {
+  if (sha(coreText) !== sha(srcText) && !DEP_MERGES[d.file] && !readFileSync(path.join(SCR, d.file), "utf8").startsWith("// Shim:")) {
     throw new Error(`dep ${d.file}: nội dung lệch bản gốc của kit ${d.kit}`);
   }
   files.push({
@@ -92,8 +97,8 @@ for (const d of importReport.deps) {
     path: d.file,
     baseSha: sha(srcText),
     sha: sha(coreText),
-    merged: [],
-    mergeNotes: readFileSync(path.join(SCR, d.file), "utf8").startsWith("// Shim:") ? "Shim re-export, không chứa mã." : "Lấy đúng bản của kit nguồn; chuẩn hoá CRLF→LF.",
+    merged: DEP_MERGES[d.file]?.ids || [],
+    mergeNotes: DEP_MERGES[d.file]?.notes || (readFileSync(path.join(SCR, d.file), "utf8").startsWith("// Shim:") ? "Shim re-export, không chứa mã." : "Lấy đúng bản của kit nguồn; chuẩn hoá CRLF→LF."),
     from: path.join(kitDir[d.kit], d.from),
   });
 }

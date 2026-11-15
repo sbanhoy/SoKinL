@@ -48,7 +48,7 @@ test("blocking có phần tử → fail, chuyển object thành chuỗi", async 
   assert.equal(calls.length, 2);
   assert.equal(calls[0].caller, "content-review");
   assert.equal(calls[0].json, true);
-  assert.equal(calls[0].timeoutMs, 48000);
+  assert.equal(calls[0].timeoutMs, 75000);
   assert.equal(calls[0].attempts, 2);
   assert.equal(calls[1].caller, "content-review-2");
   assert.equal(calls[1].json, true);
@@ -321,7 +321,7 @@ test("lượt 2 báo phóng đại + thêm thắt → fail, ghi rõ loại và n
   assert.deepEqual(out.passes.map((p) => p.verdict), ["pass", "fail"]);
 });
 
-test("lượt 2 lỗi hạ tầng nhưng lượt 1 ổn → vẫn dùng lượt 1 (pass, không skip oan)", async () => {
+test("lượt 2 lỗi hạ tầng (kể cả thử lại), lượt 1 ổn → skip (thiếu nửa duyệt)", async () => {
   const dir = fixture({ scenes: SCENES, facts: ["Hesman là truyện tranh Việt Nam."] });
   const out = await reviewDraft({
     dir,
@@ -332,7 +332,7 @@ test("lượt 2 lỗi hạ tầng nhưng lượt 1 ổn → vẫn dùng lượt 
       return { ok: true, text: '{"claims":[],"blocking":[],"minor":[]}' };
     },
   });
-  assert.equal(out.verdict, "pass");
+  assert.equal(out.verdict, "skip");
   assert.deepEqual(out.blocking, []);
   assert.deepEqual(out.passes.map((p) => [p.name, p.verdict]), [
     ["claims", "pass"],

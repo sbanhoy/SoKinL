@@ -780,7 +780,7 @@ runner.registerCustom("validate-draft", async (ctx) => {
 });
 
 // Duyệt nội dung TRƯỚC render: kịch bản bịa/lạc đề/sai dấu bị chặn ngay sau validate-draft,
-// không để tốn 10+ phút render rồi vẫn giao MP4 (ca hesman 13/11). LLM lỗi → skip, không chặn oan.
+// không để tốn 10+ phút render rồi vẫn giao MP4 (ca hesman 13/11). LLM lỗi/hết giờ: reviewDraft tự thử lại; vẫn không duyệt được → DỪNG (content_review_unavailable, anh duyệt 15/11).
 runner.registerCustom("content-review", async (ctx) => {
   const dir = ctx.projectDir;
   const detail = projectDetail(ctx.job.projectId);
@@ -822,8 +822,13 @@ runner.registerCustom("content-review", async (ctx) => {
     return;
   }
   if (review.verdict === "skip") {
-    ctx.log(`⚠ duyệt nội dung trước dựng: bỏ qua (${review.reason || "LLM lỗi"}) — vẫn đi tiếp`, "warn");
-    return;
+    ctx.log(`✖ duyệt nội dung trước dựng không chạy được: ${review.reason || "LLM lỗi"}`, "error");
+    throw Object.assign(
+      new Error(
+        `Duyệt nội dung trước dựng không chạy được (${review.reason || "LLM lỗi"}). Studio dừng trước khi dựng để không giao video chưa duyệt. Thử lại sau ít phút.`,
+      ),
+      { code: "content_review_unavailable" },
+    );
   }
   ctx.log(`↻ duyệt nội dung chưa đạt: ${review.blocking.join("; ")} — cho LLM viết lại 1 lần`, "warn");
   if (DRAFT_KITS.has(kitId)) {
@@ -856,8 +861,13 @@ runner.registerCustom("content-review", async (ctx) => {
     return;
   }
   if (review.verdict === "skip") {
-    ctx.log(`⚠ duyệt nội dung trước dựng sau khi viết lại: bỏ qua (${review.reason || "LLM lỗi"}) — vẫn đi tiếp`, "warn");
-    return;
+    ctx.log(`✖ duyệt nội dung trước dựng sau khi viết lại không chạy được: ${review.reason || "LLM lỗi"}`, "error");
+    throw Object.assign(
+      new Error(
+        `Duyệt nội dung trước dựng không chạy được (${review.reason || "LLM lỗi"}). Studio dừng trước khi dựng để không giao video chưa duyệt. Thử lại sau ít phút.`,
+      ),
+      { code: "content_review_unavailable" },
+    );
   }
   throw Object.assign(
     new Error(

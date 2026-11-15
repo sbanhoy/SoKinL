@@ -3,8 +3,9 @@
 //   Lượt 1 "claims": kiểm TỪNG khẳng định, đối chiếu sự thật có nguồn (theo chỉ số), chặn bịa/gán sai số/lạc đề/sai dấu.
 //   Lượt 2 "phong-dai-them-that": chỉ tìm PHÓNG ĐẠI (bỏ từ giới hạn/phạm vi) và THÊM THẮT (chi tiết/từ nhấn mạnh
 //   không có trong nguồn) — hai kiểu lỗi model hay mắc khi viết hấp dẫn hơn nguồn.
-// Lượt nào lỗi hạ tầng thì skip lượt đó, vẫn dùng kết quả lượt còn lại; chỉ skip toàn bộ khi cả 2 lượt lỗi.
-// Tổng hạn giờ 2 lượt ≤ 90 s. CLI: node content-review.mjs --project <dir> [--prompt "<câu>"] [--kit <id>]
+// 2 lượt chạy SONG SONG, mỗi lượt ≤ 75 s; lượt lỗi hạ tầng thử lại 1 lần. Thiếu kết quả một lượt là "skip"
+// (hết giờ không được cho qua), chỉ "pass" khi cả 2 lượt đều có kết quả và không blocking.
+// CLI: node content-review.mjs --project <dir> [--prompt "<câu>"] [--kit <id>]
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -16,11 +17,8 @@ const MAX_FACTS = 3000;
 const MAX_SCRIPT = 4200;
 const MAX_CLAIMS = 80;
 const MAX_ISSUES = 40;
-// Ngân sách thời gian: lượt 1 tối đa 48 s, lượt 2 lấy phần còn lại (20–45 s) để tổng ≤ 90 s.
-const TOTAL_BUDGET_MS = 90000;
-const PASS1_TIMEOUT_MS = 48000;
-const PASS2_MIN_MS = 20000;
-const PASS2_MAX_MS = 45000;
+// Ngân sách thời gian: mỗi lượt tối đa 75 s, 2 lượt chạy song song.
+const PASS_TIMEOUT_MS = 75000;
 
 function parseJson(text) {
   const raw = String(text ?? "").trim().replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "");
@@ -371,83 +369,111 @@ export async function reviewDraft({ dir, prompt, kitId, chat = gatewayChat } = {
     return base;
   }
   const facts = factList(research);
-  const passes = [];
 
   // ---- Lượt 1: kiểm TỪNG khẳng định (giữ nguyên hành vi cũ) ----
-  let claims = [];
-  let minor = [];
-  let claimVerdict = "skip";
-  let claimReason = "";
-  const claimBlocking = [];
-  const t1 = Date.now();
-  try {
-    const res = await chat({
-      caller: "content-review",
-      json: true,
-      messages: buildMessages({ prompt: userPrompt, kitId, research, script, storyboard }),
-      timeoutMs: PASS1_TIMEOUT_MS,
-      attempts: 2,
-    });
-    const data = res && res.ok ? parseJson(res.text) : null;
-    if (!data) {
-      claimReason = res && res.ok ? "LLM trả không phải JSON hợp lệ" : `LLM lỗi: ${squeeze(res?.error || "không có phản hồi", 200)}`;
-    } else {
-      claims = normalizeClaims(data.claims, facts);
-      minor = toList(data.minor);
-      for (const problem of toList(data.blocking)) {
-        if (!claimBlocking.includes(problem)) claimBlocking.push(problem);
+  async function runClaims() {
+    const startedPass = Date.now();
+    const out = { verdict: "skip", blocking: [], claims: [], minor: [], reason: "", ms: 0 };
+    try {
+      const res = await chat({
+        caller: "content-review",
+        json: true,
+        messages: buildMessages({ prompt: userPrompt, kitId, research, script, storyboard }),
+        timeoutMs: PASS_TIMEOUT_MS,
+        attempts: 2,
+      });
+      const data = res && res.ok ? parseJson(res.text) : null;
+      if (!data) {
+        out.reason = res && res.ok ? "LLM trả không phải JSON hợp lệ" : `LLM lỗi: ${squeeze(res?.error || "không có phản hồi", 200)}`;
+      } else {
+        out.claims = normalizeClaims(data.claims, facts);
+        out.minor = toList(data.minor);
+        for (const problem of toList(data.blocking)) {
+          if (!out.blocking.includes(problem)) out.blocking.push(problem);
+        }
+        for (const problem of claimProblems(out.claims)) {
+          if (!out.blocking.includes(problem)) out.blocking.push(problem);
+        }
+        out.verdict = out.blocking.length ? "fail" : "pass";
       }
-      for (const problem of claimProblems(claims)) {
-        if (!claimBlocking.includes(problem)) claimBlocking.push(problem);
-      }
-      claimVerdict = claimBlocking.length ? "fail" : "pass";
+    } catch (err) {
+      out.reason = `LLM lỗi: ${squeeze(err?.message || err, 200)}`;
     }
-  } catch (err) {
-    claimReason = `LLM lỗi: ${squeeze(err?.message || err, 200)}`;
+    out.ms = Date.now() - startedPass;
+    return out;
   }
-  passes.push({ name: "claims", verdict: claimVerdict, ms: Date.now() - t1 });
 
-  // ---- Lượt 2: PHÓNG ĐẠI + THÊM THẮT, dùng phần ngân sách còn lại của tổng 90 s ----
-  const remaining = TOTAL_BUDGET_MS - (Date.now() - started);
-  const strictTimeout = Math.max(PASS2_MIN_MS, Math.min(PASS2_MAX_MS, remaining));
-  let strictVerdict = "skip";
-  let strictReason = "";
-  const strictBlocking = [];
-  const t2 = Date.now();
-  try {
-    const res = await chat({
-      caller: "content-review-2",
-      json: true,
-      messages: buildStrictMessages({ prompt: userPrompt, kitId, research, script, storyboard }),
-      timeoutMs: strictTimeout,
-      attempts: 2,
-    });
-    const data = res && res.ok ? parseJson(res.text) : null;
-    if (!data) {
-      strictReason = res && res.ok ? "LLM trả không phải JSON hợp lệ" : `LLM lỗi: ${squeeze(res?.error || "không có phản hồi", 200)}`;
-    } else {
-      for (const problem of issueProblems(normalizeIssues(data.issues, facts))) {
-        if (!strictBlocking.includes(problem)) strictBlocking.push(problem);
+  // ---- Lượt 2: PHÓNG ĐẠI + THÊM THẮT (giữ nguyên hành vi cũ) ----
+  async function runStrict() {
+    const startedPass = Date.now();
+    const out = { verdict: "skip", blocking: [], reason: "", ms: 0 };
+    try {
+      const res = await chat({
+        caller: "content-review-2",
+        json: true,
+        messages: buildStrictMessages({ prompt: userPrompt, kitId, research, script, storyboard }),
+        timeoutMs: PASS_TIMEOUT_MS,
+        attempts: 2,
+      });
+      const data = res && res.ok ? parseJson(res.text) : null;
+      if (!data) {
+        out.reason = res && res.ok ? "LLM trả không phải JSON hợp lệ" : `LLM lỗi: ${squeeze(res?.error || "không có phản hồi", 200)}`;
+      } else {
+        for (const problem of issueProblems(normalizeIssues(data.issues, facts))) {
+          if (!out.blocking.includes(problem)) out.blocking.push(problem);
+        }
+        out.verdict = out.blocking.length ? "fail" : "pass";
       }
-      strictVerdict = strictBlocking.length ? "fail" : "pass";
+    } catch (err) {
+      out.reason = `LLM lỗi: ${squeeze(err?.message || err, 200)}`;
     }
-  } catch (err) {
-    strictReason = `LLM lỗi: ${squeeze(err?.message || err, 200)}`;
+    out.ms = Date.now() - startedPass;
+    return out;
   }
-  passes.push({ name: "phong-dai-them-that", verdict: strictVerdict, ms: Date.now() - t2 });
 
-  base.claims = claims;
-  base.minor = minor;
+  // ---- Điều phối: 2 lượt song song, lượt lỗi thử lại 1 lần (2 lượt thử lại cũng song song) ----
+  let [c, s] = await Promise.all([runClaims(), runStrict()]);
+  let ct = 1;
+  let st = 1;
+  const again = [];
+  if (c.verdict === "skip") {
+    again.push(
+      runClaims().then((r) => {
+        c = r;
+        ct = 2;
+      }),
+    );
+  }
+  if (s.verdict === "skip") {
+    again.push(
+      runStrict().then((r) => {
+        s = r;
+        st = 2;
+      }),
+    );
+  }
+  await Promise.all(again);
+
+  const passes = [
+    { name: "claims", verdict: c.verdict, ms: c.ms, tries: ct },
+    { name: "phong-dai-them-that", verdict: s.verdict, ms: s.ms, tries: st },
+  ];
+  base.claims = c.claims;
+  base.minor = c.minor;
   base.passes = passes;
-  for (const problem of [...claimBlocking, ...strictBlocking]) {
+  for (const problem of [...c.blocking, ...s.blocking]) {
     if (!base.blocking.includes(problem)) base.blocking.push(problem);
   }
-  // Chỉ skip toàn bộ khi CẢ 2 lượt lỗi hạ tầng; một lượt còn kết quả thì dùng lượt đó.
-  base.verdict = base.blocking.length ? "fail" : claimVerdict === "skip" && strictVerdict === "skip" ? "skip" : "pass";
+  // Hết giờ / lỗi hạ tầng một lượt là thiếu nửa duyệt → "skip", không cho qua.
+  base.verdict = base.blocking.length ? "fail" : c.verdict === "skip" || s.verdict === "skip" ? "skip" : "pass";
   if (base.verdict === "skip") {
     base.reason =
-      [claimReason && `lượt 1: ${claimReason}`, strictReason && `lượt 2: ${strictReason}`].filter(Boolean).join("; ") ||
-      "cả 2 lượt đều không có kết quả";
+      [
+        c.verdict === "skip" && `lượt 1: ${c.reason || "LLM lỗi"} (đã thử lại)`,
+        s.verdict === "skip" && `lượt 2: ${s.reason || "LLM lỗi"} (đã thử lại)`,
+      ]
+        .filter(Boolean)
+        .join("; ") || "cả 2 lượt đều không có kết quả";
   }
   base.ms = Date.now() - started;
   return base;

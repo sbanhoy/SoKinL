@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""`icon_dap` theo plan: logo hãng đập vào 0 → 1,3 → 1 (lệch 4 khung) hoặc thẻ chữ.
+"""`icon_dap`: logo/thẻ đập vào 0 → 1,15 → 1, lệch 4 khung, không đặt lên mặt.
 
-Logo lấy trong `plan.assets` trước, thiếu thì `brand/sokinl/`; tên ngắn vẽ ô logo
-+ nhãn, nhãn dài có ":" vẽ thẻ tên vai trò. Không đặt gì trong vùng mặt.
+Không có file logo → thẻ rộng 300x160 (lib_placeholder); có logo thì giữ tile F0.
 """
 import re
 from pathlib import Path
@@ -10,7 +9,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
 
 from lib_brand import F, FPS, W, WS, clamp, ease_out, fit_size, wrap
-from lib_placeholder import card as _ph
+from lib_placeholder import card as _ph, draw_wide
 
 MAP = {"claude": "claude-icon.png", "deepseek": "deepseek-icon.png",
        "command-code": "commandcode-icon.png", "commandcode": "commandcode-icon.png",
@@ -27,14 +26,8 @@ def _file(plan, name):
     base = Path(plan["assets"])
     base = base if base.is_absolute() else WS / base
     n = MAP.get(name.lower(), name)
-    for p in (base / n, WS / "brand/sokinl" / n):
-        if p.exists():
-            return p
-    return None
-
-
-def _slug(s):
-    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-") or "item"
+    cand = [base / n, WS / "brand/sokinl" / n]
+    return next((p for p in cand if p.exists()), None)
 
 
 def _logo(plan, name):
@@ -53,8 +46,7 @@ def _tile(logo, size=186, radius=48, pad=0.20, label=""):
     if logo is None:
         return _ph(label, size)
     inner = int(size * (1 - pad * 2))
-    lg = logo.copy()
-    k = min(inner / lg.width, inner / lg.height)
+    lg, k = logo, min(inner / logo.width, inner / logo.height)
     lg = lg.resize((max(1, int(lg.width * k)), max(1, int(lg.height * k))), Image.LANCZOS)
     im.alpha_composite(lg, (int((size - lg.width) / 2), int((size - lg.height) / 2)))
     return im
@@ -93,24 +85,24 @@ def _card(logo, name, role, w=490, h=230):
     return im
 
 
-def _slam(dt, dur=0.26):
-    """0 → 1,3 → 1: vào nhanh quá đà rồi lùi, không nảy quá đà (brand motion)."""
+def _slam(dt, dur=0.30):
+    """0 → 1,15 → 1: vào nhanh quá đà rồi lùi mềm (không nhảy cụt)."""
     if dt < 0:
         return 0.0
     p = min(1.0, dt / dur)
-    if p < 0.55:
-        return ease_out(p / 0.55) * 1.3
-    return 1.3 - 0.3 * ease_out((p - 0.55) / 0.45)
+    if p < 0.60:
+        return ease_out(p / 0.60) * 1.15
+    return 1.15 - 0.15 * ease_out((p - 0.60) / 0.40)
 
 
 def _mode(items):
     return "card" if any(":" in it["label"] for it in items) else "tile"
 
 
-def _centers(n):
-    span = 0 if n == 1 else (650 if n == 2 else 780)
-    return [int(W / 2 - span / 2 + (span / (n - 1)) * k) for k in range(n)] if n > 1 \
-        else [W // 2]
+def _wide(items, plan):
+    """Không có file logo nào: thẻ rộng 300x160; nhánh có logo giữ tile F0."""
+    return _mode(items) == "tile" and all(_logo(plan, it.get("logo")) is None
+                                          for it in items)
 
 
 def _row_y(ev, ctx):
@@ -129,21 +121,33 @@ def _row_y(ev, ctx):
     return y
 
 
-def _pos(n, mode, y=337):
+def _pos(n, mode, y=337, wide=False):
+    if wide:
+        gap = 340
+        return [(int(W / 2 - gap * (n - 1) / 2 + gap * k - 150), y) for k in range(n)]
     if mode == "card":
         start = (W - (490 * n + 20 * (n - 1))) // 2
         return [(start + k * 510, 220) for k in range(n)]
-    return [(c - 93, y) for c in _centers(n)]
+    span = 0 if n == 1 else (650 if n == 2 else 780)
+    cen = [int(W / 2 - span / 2 + span / (n - 1) * k) for k in range(n)] if n > 1 \
+        else [W // 2]
+    return [(c - 93, y) for c in cen]
 
 
 def _boxes(ev, ctx):
     items, mode = ev["items"], _mode(ev["items"])
-    pos = _pos(len(items), mode, _row_y(ev, ctx))
+    wide = _wide(items, ctx["plan"])
+    pos = _pos(len(items), mode, _row_y(ev, ctx), wide)
     out = []
     for k, it in enumerate(items):
         x, y = pos[k]
-        tag = _slug(it["label"])
-        if mode == "tile":
+        tag = re.sub(r"[^a-z0-9]+", "-", it["label"].lower()).strip("-") or "item"
+        if wide:
+            out += [{"name": "the-" + tag, "x": x, "y": y, "w": 300, "h": 160,
+                     "layer": "front", "kind": "card"},
+                    {"name": "nhan-" + tag, "x": x + 116, "y": y + 34, "w": 164,
+                     "h": 92, "layer": "front", "kind": "text"}]
+        elif mode == "tile":
             out += [{"name": "the-" + tag, "x": x, "y": y, "w": 186, "h": 186,
                      "layer": "front", "kind": "image"},
                     {"name": "nhan-" + tag, "x": x - 32, "y": y + 191, "w": 250,
@@ -157,14 +161,21 @@ def _boxes(ev, ctx):
 
 def draw_icon_dap(img, t, ev, ctx):
     items, mode = ev["items"], _mode(ev["items"])
-    pos = _pos(len(items), mode, _row_y(ev, ctx))
+    wide = _wide(items, ctx["plan"])
+    pos = _pos(len(items), mode, _row_y(ev, ctx), wide)
     out = clamp((ev["t1"] - t) / 0.30)
     for k, it in enumerate(items):
-        sc = _slam(t - ev["t0"] - k * LAG)
+        dt, sc = t - ev["t0"] - k * LAG, 0.0
+        sc = _slam(dt)
         if sc <= 0.01:
             continue
-        logo = _logo(ctx["plan"], it.get("logo"))
         x, y = pos[k]
+        if wide:
+            sw = dt / 0.24
+            draw_wide(img, it["label"], x + 150, y + 80, sc, clamp(dt / 0.10) * out,
+                      sw if 0.0 <= sw <= 1.0 else None)
+            continue
+        logo = _logo(ctx["plan"], it.get("logo"))
         if mode == "tile":
             tile = _tile(logo, label=it["label"])
             r = max(2, int(tile.width * sc))

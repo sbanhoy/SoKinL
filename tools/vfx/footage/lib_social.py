@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Khối tĩnh cho nhóm e: thẻ bình luận, trang nhất báo, polaroid, mốc ngực.
+"""Khối tĩnh nhóm e: thẻ bình luận tự vẽ kiểu app cao cấp, polaroid ảnh in, mốc ngực.
 
-Mọi khối dựng một lần rồi cache; `fx_social.py` chỉ lo chuyển động. Màu và font
-lấy từ brand v1.2; persimmon #FF5C34 chỉ dùng làm điểm nhấn nhỏ (nút tim).
+Bóng 2 lớp + viền tóc lấy từ `lib_style` (kiểu 04). Màu/font brand v1.2; persimmon
+chỉ dùng cho nút tim. Không đọc nội dung sự kiện ngoài chữ/tên truyền vào.
 """
 import random
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw
 
-from lib_brand import (F, WS, clamp, fit_size, make_photo, rgba, soft_shadow,
-                       text, wrap)
+import lib_style as St
+from lib_brand import (F, WS, clamp, fit_size, make_photo, rgba, soft_shadow, text,
+                       wrap)
 from lib_layers import anchors
 
 PERSIMMON = (255, 92, 52, 255)
@@ -17,47 +18,67 @@ CREAM = (247, 240, 222, 255)
 WHITE = (255, 255, 255, 255)
 INK = rgba("ink")
 SLATE = rgba("slate")
-HAIR = (222, 228, 238, 255)
-PAD = 44
+NAVY = rgba("navy")
+PAD = St.PAD
 CACHE = {}
 
 
 def chest(ctx):
-    """Đỉnh vùng đặt thẻ: dưới cằm, suy từ mask khung hiện tại, kẹp 950–1150."""
+    """Đỉnh thẻ: cằm + 46 px, kẹp 1240–1250 (footage cúi sát, tay che cằm)."""
     a = anchors(ctx) if ctx.get("mask") else {"top": 110, "head_w": 380}
-    return int(clamp(a["top"] + 2.1 * a["head_w"], 1195, 1210))
+    return int(clamp(a["top"] + 2.1 * a["head_w"] + 46, 1240, 1250))
 
 
-def _shadowed(w, h, radius, blur=20, alpha=85, dy=12):
-    lay = Image.new("RGBA", (w + 2 * PAD, h + 2 * PAD), (0, 0, 0, 0))
-    lay.alpha_composite(soft_shadow(w, h, radius, blur, alpha, dy),
-                        (PAD - blur * 2, PAD - blur * 2))
-    return lay
-
-
-def comment(txt, name, avatar=None):
-    """Thẻ bình luận tự vẽ: avatar tròn, tên, câu nói; bóng mềm, bo 26."""
-    key = ("cm", txt, name, bool(avatar))
+def avatar(size, logo=None):
+    """Avatar tròn: viền trắng + vành tóc, ruột là silhouette hoặc logo SoKinL."""
+    key = ("av", size, bool(logo))
     if key in CACHE:
         return CACHE[key]
-    cw, pad, av, gap = 860, 22, 64, 20
-    ft = F(38, "body", 500)
-    lines = wrap(txt, ft, cw - 2 * pad - av - gap)
-    h = pad + 36 + len(lines) * 46 + pad - 8
-    lay = _shadowed(cw, h, 26)
-    d = ImageDraw.Draw(lay)
-    d.rounded_rectangle([PAD, PAD, PAD + cw - 1, PAD + h - 1], radius=26, fill=WHITE,
-                        outline=HAIR, width=1)
-    ax, ay = PAD + pad, PAD + 20
-    d.ellipse([ax, ay, ax + av, ay + av], fill=(226, 232, 240, 255))
-    if avatar is not None:
-        lay.alpha_composite(make_photo(avatar, av, av, av // 2), (ax, ay))
-    text(lay, (ax + av + gap, ay + 11), name, F(26, "body", 600), SLATE)
+    s, ring = size * 4, int(size * 4 * 0.055)
+    im = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    r = ring
+    d = ImageDraw.Draw(im)
+    d.ellipse([0, 0, s - 1, s - 1], fill=(255, 255, 255, 255), outline=(226, 232, 240, 255),
+              width=max(1, ring // 2))
+    body = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    bd = ImageDraw.Draw(body)
+    bd.ellipse([r, r, s - r, s - r], fill=(230, 235, 243, 255))
+    if logo is not None:
+        inner = int((s - 2 * r) * 0.72)
+        lg = make_photo(logo, inner, inner, inner // 2, 0.5)
+        body.alpha_composite(lg, ((s - inner) // 2, (s - inner) // 2))
+    else:
+        grey = (150, 165, 190, 255)
+        bd.ellipse([s * 0.33, s * 0.28, s * 0.67, s * 0.62], fill=grey)
+        bd.rounded_rectangle([s * 0.18, s * 0.66, s * 0.82, s * 1.18],
+                             radius=int(s * 0.20), fill=grey)
+    mask = Image.new("L", (s, s), 0)
+    ImageDraw.Draw(mask).ellipse([r, r, s - r, s - r], fill=255)
+    body.putalpha(ImageChops.multiply(body.getchannel("A"), mask))
+    im = Image.alpha_composite(im, body)
+    CACHE[key] = im.resize((size, size), Image.LANCZOS)
+    return CACHE[key]
+
+
+def comment(txt, name, avatar_img=None, when="vừa xong", w=880):
+    """Thẻ bình luận: avatar viền tròn, tên + giờ, chữ Onest 600 38 px, bo 34."""
+    key = ("cm", txt, name, bool(avatar_img), when, w)
+    if key in CACHE:
+        return CACHE[key]
+    pad, av, gap, lh = 20, 72, 18, 47
+    ft = F(38, "body", 600)
+    lines = wrap(txt, ft, w - 2 * pad - av - gap)[:3]
+    h = pad + 42 + max(1, len(lines)) * lh + 16
+    lay = St.card(w, h, 34)
+    lay.alpha_composite(avatar(av, avatar_img), (PAD + pad, PAD + pad + 2))
+    tx, ty = PAD + pad + av + gap, PAD + pad
+    text(lay, (tx, ty + 12), name, F(27, "body", 700), INK)
+    nw = F(27, "body", 700).getlength(name)
+    text(lay, (tx + nw + 12, ty + 14), "· " + when, F(24, "body", 500), SLATE)
     for k, s in enumerate(lines):
-        text(lay, (ax + av + gap, ay + 44 + k * 46), s, ft, INK)
-    out = {"lay": lay, "w": cw, "h": h}
-    CACHE[key] = out
-    return out
+        text(lay, (tx, ty + 42 + k * lh + lh // 2), s, ft, INK)
+    CACHE[key] = {"lay": lay, "w": w, "h": h}
+    return CACHE[key]
 
 
 def heart(size=30):
@@ -76,13 +97,11 @@ def heart(size=30):
 
 
 def pill(w=88, h=58):
+    """Nền tròn trắng có bóng mềm để đặt nút tim."""
     key = ("pill", w, h)
     if key in CACHE:
         return CACHE[key]
-    lay = _shadowed(w, h, h // 2, 14, 60, 8)
-    d = ImageDraw.Draw(lay)
-    d.rounded_rectangle([PAD, PAD, PAD + w - 1, PAD + h - 1], radius=h // 2,
-                        fill=WHITE, outline=HAIR, width=1)
+    lay = St.card(w, h, h // 2)
     CACHE[key] = lay
     return lay
 
@@ -165,21 +184,17 @@ def paper(ev, plan):
 
 
 def polaroid(path, label=""):
-    """Thẻ polaroid: viền trắng dày, ảnh vuông, nhãn nhỏ dưới ảnh."""
+    """Ảnh in: viền trắng dày, bóng mềm, nhãn pill mờ ở góc dưới trong ảnh."""
     key = ("pol", str(path), label)
     if key in CACHE:
         return CACHE[key]
-    pw = ph = 300
-    cw, ch = pw + 32, ph + 92
-    lay = _shadowed(cw, ch, 14, 18, 90, 12)
-    d = ImageDraw.Draw(lay)
-    d.rounded_rectangle([PAD, PAD, PAD + cw - 1, PAD + ch - 1], radius=14, fill=WHITE,
-                        outline=HAIR, width=1)
-    src = Image.open(path).convert("RGBA")
-    photo = make_photo(src, pw, ph, 6, 0.42)
+    pw, cw, ch = 240, 272, 356
+    lay = St.card(cw, ch, 16)
+    photo = make_photo(Image.open(path).convert("RGBA"), pw, pw, 10, 0.44)
     lay.alpha_composite(photo, (PAD + 16, PAD + 16))
     if label:
-        text(lay, (PAD + cw / 2, PAD + ph + 50), label, F(21, "body", 600), SLATE, "mm")
-    out = {"lay": lay, "w": cw, "h": ch}
-    CACHE[key] = out
-    return out
+        npill = St.pill(label, F(25, "body", 700), fg=WHITE, fill=(10, 18, 38, 168),
+                        hair=None, padx=18, h=42)
+        lay.alpha_composite(npill, (PAD + 26, PAD + 16 + pw + 20))
+    CACHE[key] = {"lay": lay, "w": cw, "h": ch}
+    return CACHE[key]

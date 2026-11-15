@@ -26,8 +26,12 @@ def _frac(box):
     return sum(h[41:]) / max(1, box.width * box.height)
 
 
-def schedule(load, frames):
-    """Dựng lịch watermark cho cả video từ mask; gộp đoạn liền nhau cùng vị trí."""
+def schedule(load, frames, tag=None):
+    """Dựng lịch watermark cho cả video từ mask; gộp đoạn liền nhau cùng vị trí.
+
+    `tag` = nhãn NGUỒN {t0,t1,x,...} đang chiếm góc trên trái: trong khoảng đó
+    watermark bắt buộc sang góc phải để không đè nhãn.
+    """
     n = max(1, int(frames))
     step = int(round(WIN * FPS))
     xl, xr = MARGIN, W - MARGIN - BASE_W
@@ -52,6 +56,9 @@ def schedule(load, frames):
             cur, oth = (left, right) if side == "L" else (right, left)
             if oth < cur - SWITCH:
                 side = "R" if side == "L" else "L"
+        if tag and tag.get("x", 0) < W / 2 and (k / FPS) >= tag["t0"] - 0.5 and \
+                (k / FPS) <= tag["t1"] + 0.5:
+            side = "R"
         low = min(left, right)
         if low > HIDE:
             w, alpha = BASE_W, 0.0
@@ -98,9 +105,13 @@ def draw(img, t, sch):
         return
     if i > 0 and t - seg["t0"] < FADE:
         p = clamp((t - seg["t0"]) / FADE)
-        if segs[i - 1]["alpha"] > 0.01:
-            _put(img, segs[i - 1], 1 - p)
-        _put(img, seg, p)
+        prev = segs[i - 1]
+        if abs(prev["x"] - seg["x"]) > 60:      # đổi hẳn góc: cắt, không mờ chồng 2 logo
+            _put(img, seg, p)
+        else:
+            if prev["alpha"] > 0.01:
+                _put(img, prev, 1 - p)
+            _put(img, seg, p)
     else:
         _put(img, seg, 1)
 

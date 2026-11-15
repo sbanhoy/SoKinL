@@ -1,0 +1,32 @@
+{
+ "bao_nguon": {
+  "required": [
+   "image",
+   "source",
+   "caption_vi"
+  ],
+  "big": true,
+  "fullframe": true,
+  "nontech_id": null,
+  "desc": "Kiểu 06: ảnh chụp bài báo thật thành thẻ nghiêng, pan chậm, dải highlight câu chính, chú thích vàng viền đen, nhãn NGUỒN"
+ },
+ "the_nguoi": {
+  "required": [
+   "label",
+   "title"
+  ],
+  "big": true,
+  "fullframe": true,
+  "nontech_id": 35,
+  "desc": "Kiểu 04 / #35 Thẻ video: footage thu ~72% vào thẻ bo góc trên nền xám sáng, chữ nhỏ phía trên, thanh tiến trình"
+ },
+ "the_logo": {
+  "required": [
+   "anchor"
+  ],
+  "big": true,
+  "fullframe": true,
+  "nontech_id": null,
+  "desc": "Kiểu 04: thẻ logo SoKinL nền đen kết video"
+ }
+}

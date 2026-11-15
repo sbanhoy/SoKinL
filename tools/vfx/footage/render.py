@@ -17,6 +17,7 @@ from PIL import Image
 
 import fx_captions
 import fx_registry
+import lib_frame
 import lib_audio
 import lib_watermark as wm
 import qc_sheet
@@ -49,10 +50,13 @@ def ctx_at(i, base, ev, words, mask, plan):
 def draw_watermark(img, t, events, sched):
     if any(e["type"] in HIDE_WM and e["t0"] <= t <= e["t1"] for e in events):
         return
+    if lib_frame.hide_wm(t, events):
+        return
     wm.draw(img, t, sched)
 
-def frame_at(i, base, events, words, mask, plan, caps, style, sched):
+def frame_at(i, base, events, words, mask, plan, caps, style, sched, punch=(), tag=None):
     t = i / FPS
+    base = lib_frame.apply_punch(base, t, punch)
     img = base.convert("RGBA")
     for ev in events:
         if not (ev["t0"] <= t <= ev["t1"]):
@@ -65,6 +69,7 @@ def frame_at(i, base, events, words, mask, plan, caps, style, sched):
             continue
         fn(img, t, ev, ctx_at(i, base, ev, words, mask, plan))
     draw_watermark(img, t, events, sched)
+    lib_frame.draw_tag(img, t, tag, events)
     fx_captions.draw(img, t, caps, style)
     return img.convert("RGB")
 
@@ -83,7 +88,7 @@ def decode(start_i, count, graded):
     p.wait()
 
 def encode(start_i, count, graded, words, events, plan, caps, style, dst, sched,
-           scale=None):
+           scale=None, punch=(), tag=None):
     vf = ["-vf", f"scale={scale[0]}:{scale[1]}"] if scale else []
     enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                             "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-an", *vf,
@@ -93,7 +98,7 @@ def encode(start_i, count, graded, words, events, plan, caps, style, dst, sched,
     mask = make_mask_loader(plan["_matte"])
     done = 0
     for i, frame in enumerate(decode(start_i, count, graded), start=start_i):
-        out = frame_at(i, frame, events, words, mask, plan, caps, style, sched)
+        out = frame_at(i, frame, events, words, mask, plan, caps, style, sched, punch, tag)
         enc.stdin.write(out.tobytes())
         done += 1
         if done % 150 == 0:
@@ -151,7 +156,9 @@ def main():
     grad, basev = prep / "graded.mp4", prep / "base.mp4"
     dur = float(json.load(open(prep / "manifest.json"))["duration"])
     total = int(round(dur * FPS))
-    sched = wm.schedule(make_mask_loader(prep / "matte"), total)
+    punch = lib_frame.punch_list(plan, prep)
+    tag = plan.get("source_tag")
+    sched = wm.schedule(make_mask_loader(prep / "matte"), total, tag=tag)
     if a.clip:
         ev = next((e for e in events if e["id"] == a.clip), None)
         if ev is None:
@@ -160,12 +167,13 @@ def main():
         i1 = min(int(round((ev["t1"] + 1) * FPS)), total)
         dst = out / f"clip-{a.clip}.mp4"
         n = encode(i0, i1 - i0, grad, words, events, plan, caps, style, dst, sched,
-                   (540, 960))
+                   (540, 960), punch, tag)
         qc_sheet.stills(dst, out, a.clip, 6)
         print(f"CLIP {a.clip} {n} khung -> {dst}", flush=True)
         return
     tmp = out / f"_{a.tag}-video.mp4"
-    n = encode(0, total, grad, words, events, plan, caps, style, tmp, sched)
+    n = encode(0, total, grad, words, events, plan, caps, style, tmp, sched,
+               punch=punch, tag=tag)
     final = out / f"{a.tag}.mp4"
     audio = lib_audio.master(tmp, basev, final)
     tmp.unlink(missing_ok=True)
@@ -176,6 +184,7 @@ def main():
               "fonts_used": [FONTS[k]["family"] for k in ("display", "body", "impact")],
               "normal_samples": normal_samples(events, dur),
               "watermark": wm.layout(sched),
+              **lib_frame.layout_extra(punch, tag),
               "audio": audio, "frames": n, "seconds": round(time.time() - t_start, 1),
               "events": describe(events, words, make_mask_loader(prep / "matte"), plan),
               "captions": [{"t0": c["t0"], "t1": c["t1"], "y0": c["y0"], "y1": c["y1"],

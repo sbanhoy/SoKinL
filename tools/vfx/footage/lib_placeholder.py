@@ -1,18 +1,92 @@
 #!/usr/bin/env python3
-"""Thẻ giữ chỗ cho `icon_dap` khi item không có logo: trắng bo góc, mực navy.
+"""Thẻ giữ chỗ cho `icon_dap` khi item không có logo: thẻ trắng 300x160 kiểu 04.
 
-Biểu tượng tự vẽ, trung tính: ví/thẻ cho nhãn có "wallet"/"ví", còn lại chấm tròn
-màu nhấn. Thẻ lớn (≥ 140 px) thêm chữ Onest đậm navy lấy từ đầu nhãn. Không đọc
-plan, không trỏ job; nhận đúng nhãn và cỡ thẻ.
+`wide_card` là dạng mới: icon ví vector sạch bên trái, nhãn Onest 700 hai dòng bên
+phải, bóng 2 lớp + viền tóc lấy từ `lib_style`. `card` vuông 186 px giữ cho lưới
+tile cũ (nhánh có logo của F0 không đổi). Không đọc plan, không trỏ thư mục job.
 """
 import re
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
+import lib_style as St
 from lib_brand import fit_size, rgba
+
+NAVY = rgba("navy")
+SKY = rgba("sky")
+WHITE = (255, 255, 255, 255)
+_CACHE = {}
+
+
+def _wallet(d, x, y, w, h):
+    """Ví vector: thân navy bo góc, nắp sáng, khoá sky, viền tóc mảnh."""
+    d.rounded_rectangle([x, y, x + w, y + h], radius=int(w * 0.20), fill=NAVY)
+    d.rounded_rectangle([x + w * 0.08, y + h * 0.18, x + w * 0.92, y + h * 0.32],
+                        radius=int(h * 0.08), fill=(255, 255, 255, 232))
+    d.rounded_rectangle([x + w * 0.60, y + h * 0.48, x + w * 0.94, y + h * 0.80],
+                        radius=int(h * 0.16), fill=WHITE)
+    d.ellipse([x + w * 0.76, y + h * 0.58, x + w * 0.81, y + h * 0.70], fill=SKY)
+
+
+def _rows(label, maxw, start=40, floor=34):
+    words = [w for w in re.split(r"[\s·]+", label.strip()) if w]
+    font = fit_size(max(words or [""], key=len), maxw, start, "body", 1, floor, 700)
+    rows, cur = [], ""
+    for w in words:
+        t = (cur + " " + w).strip()
+        if font.getlength(t) <= maxw or not cur:
+            cur = t
+        else:
+            rows.append(cur)
+            cur = w
+    if cur:
+        rows.append(cur)
+    return font, rows[:2]
+
+
+def wide_card(label, w=300, h=160):
+    """Thẻ trắng bo 32, icon ví trái, nhãn Onest 700 ≥ 34 px phải; trả dict."""
+    key = ("wide", label, w, h)
+    if key in _CACHE:
+        return _CACHE[key]
+    lay = St.card(w, h, 32)
+    d = ImageDraw.Draw(lay)
+    _wallet(d, St.PAD + 20, St.PAD + 44, 84, 72)
+    font, rows = _rows(label, w - 118 - 18)
+    lh = int(font.size * 1.20)
+    y0 = St.PAD + h / 2 - (len(rows) - 1) * lh / 2
+    for k, s in enumerate(rows):
+        d.text((St.PAD + 118, y0 + k * lh), s, font=font, fill=NAVY, anchor="lm")
+    _CACHE[key] = {"lay": lay, "w": w, "h": h, "font_px": font.size}
+    return _CACHE[key]
+
+
+def _ray(lay, w, h, p):
+    """Tia sáng tinh: một vệt trắng mảnh quét chéo mặt thẻ, cắt theo bo góc."""
+    over = Image.new("RGBA", lay.size, (0, 0, 0, 0))
+    x = St.PAD - 90 + (w + 180) * p
+    ImageDraw.Draw(over).polygon(
+        [(x, 0), (x + 40, 0), (x - 150, lay.height), (x - 190, lay.height)],
+        fill=(255, 255, 255, int(120 * (1 - p))))
+    mask = Image.new("L", lay.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle([St.PAD, St.PAD, St.PAD + w, St.PAD + h],
+                                           radius=32, fill=255)
+    over.putalpha(ImageChops.multiply(over.getchannel("A"), mask))
+    return Image.alpha_composite(lay, over.filter(ImageFilter.GaussianBlur(5)))
+
+
+def draw_wide(img, label, cx, cy, scale=1.0, alpha=1.0, sweep=None, blur=0.0):
+    """Dán thẻ rộng vào giữa (cx, cy); `sweep` 0..1 vẽ tia sáng lúc vừa đập."""
+    c = wide_card(label)
+    lay = c["lay"]
+    if sweep is not None and 0.0 <= sweep <= 1.0:
+        lay = _ray(lay, c["w"], c["h"], sweep)
+    St.put_card(img, lay, cx, cy, scale, 0.0, alpha, blur)
+    return c
 
 
 def card(label, size):
+    """Thẻ vuông 186 px cũ cho lưới tile có logo; giữ nguyên hình thức F0."""
     im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     d.rounded_rectangle([0, 0, size - 1, size - 1], radius=int(size * 0.24),

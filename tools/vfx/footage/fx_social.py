@@ -1,21 +1,20 @@
 #!/usr/bin/env python3
-"""Nhóm e: bình luận rơi, bình luận kêu gọi, trang nhất báo, xấp ảnh dẫn chứng.
+"""Nhóm e (SoKinL Minimal 04+06): bình luận rơi/kêu gọi, xấp ảnh dẫn chứng.
 
-Mỗi hàm `(img, t, ev, ctx) -> list[box]`. Thẻ đặt ở vùng ngực y 950–1560 (footage
-quay sát, không còn chỗ trên đầu), lấy mốc từ mask khung hiện tại. Chuyển động
-vào/ra bằng ease, có nhịp ngay 3 khung đầu.
+Thẻ ở vùng ngực y 1010–1450; vào bằng scale+blur+ease, rơi/xoè có motion blur nhẹ.
 """
 import math
 
 from PIL import Image
 
 import lib_social as S
-from lib_brand import F, FPS, H, W, WS, clamp, ease_out, paste_center
+import lib_style as St
+from lib_brand import FPS, H, W, WS, clamp, ease_out, paste_center
 from lib_layers import anchors
 
-CENTER = (540, 1170)
-FAN_R = 420
-PIVOT = 1670
+FAN_R = 410
+PIVOT = 1545
+ANG = (-36, -18, 0, 18, 36)
 
 
 def _logo():
@@ -23,16 +22,13 @@ def _logo():
     return Image.open(p).convert("RGBA") if p.exists() else None
 
 
-def _alpha(lay, a):
-    if a >= 0.995:
-        return lay
-    out = lay.copy()
-    out.putalpha(out.getchannel("A").point(lambda v: int(v * max(0.0, a))))
-    return out
-
-
-def _fade(t, t1, dur=0.26):
-    return 1.0 if t < t1 - dur else clamp((t1 - t) / dur)
+def _anim(t, t0, t1):
+    """Gộp vào (0,34 s) + ra (0,22 s) của lib_style thành (scale, blur, alpha)."""
+    sc, bl, a = St.enter(t, t0)
+    if t > t1 - 0.22:
+        s2, b2, a2 = St.exit_(t, t1)
+        return sc * s2, max(bl, b2), a * a2
+    return sc, bl, a
 
 
 def _stack(ev, ctx):
@@ -40,65 +36,63 @@ def _stack(ev, ctx):
     for txt in ev["comments"][:3]:
         c = S.comment(txt, "người xem")
         out.append((c, y))
-        y += c["h"] + 10
+        y += c["h"] - 8
     return out
+
+
+def _fall(t, start, y):
+    """Rơi 136 px (nhanh dần) rồi nảy 2 nhịp mềm; trả (top, motion_blur_px)."""
+    fall = 0.44
+    dt = t - start
+    if dt < fall:
+        u = clamp(dt / fall)
+        return y - 136 + 136 * u * u, 26.0 * u
+    bt = dt - fall
+    for s0, dur, amp in ((0.0, 0.20, 16.0), (0.20, 0.16, 6.0)):
+        if bt < s0 + dur:
+            v = (bt - s0) / dur
+            return y - amp * 4 * v * (1 - v), 0.0
+    return y, 0.0
 
 
 def draw_binh_luan_roi(img, t, ev, ctx):
     boxes = []
-    fade = _fade(t, ev["t1"])
     for k, (c, y) in enumerate(_stack(ev, ctx)):
-        start = ev["t0"] + 0.10 + k * 0.52
-        if t < start or fade <= 0.01:
+        start = ev["t0"] + 0.10 + k * 0.50
+        if t < start:
             continue
-        u = clamp((t - start) / 0.28)
-        top = y
-        if u < 1:  # rơi 70 px từ ngang cằm, không với lên vùng miệng/mặt
-            top = y - 70 + 70 * u * u
+        top, mb = _fall(t, start, y)
+        sc, bl, a = _anim(t, start, ev["t1"])
+        if a <= 0.01:
+            continue
+        lay = St.apply_ent(c["lay"], sc, bl, a)
+        if mb > 0.6:
+            lay = St.motion_blur(lay, 0, -mb, 3)
         else:
-            bt = t - start - 0.28
-            if bt < 0.24:
-                top = y - 34 * 4 * (bt / 0.24) * (1 - bt / 0.24)
-            top += 3.2 * math.sin((t - start) * 2.6 + k * 1.7)
-        a = clamp((t - start) / 0.09) * fade
-        lay = _alpha(c["lay"], a)
-        if u < 1:
-            lay = lay.rotate(-3.0 * (1 - u), resample=Image.BICUBIC, expand=True)
-        img.alpha_composite(lay, (int(540 - lay.width / 2),
-                                  int(top + c["lay"].height / 2 - lay.height / 2)))
-        boxes.append({"name": "binh-luan-%d" % (k + 1), "x": 110, "y": int(top) + S.PAD,
-                      "w": 860, "h": c["h"], "layer": "front"})
+            top += 2.6 * math.sin((t - start) * 2.4 + k * 1.6)
+        img.alpha_composite(lay, (int(W / 2 - lay.width / 2), int(top - St.PAD)))
+        boxes.append({"name": "binh-luan-%d" % (k + 1), "x": int(W / 2 - c["w"] / 2),
+                      "y": int(top), "w": c["w"], "h": c["h"], "layer": "front",
+                      "kind": "card"})
     return boxes
 
 
 def draw_binh_luan_keu_goi(img, t, ev, ctx):
     c = S.comment(ev["text"], "SoKinL Studio", _logo())
-    top = min(S.chest(ctx), 1262 - c["h"])
+    top = min(S.chest(ctx), 1246 - c["h"])
     dt = t - ev["t0"]
-    p = ease_out(clamp(dt / 0.40))
-    y = top + 54 * (1 - p) - 7 * math.sin(max(0.0, dt - 0.40) * 2.4)
-    sc = 0.88 + 0.12 * p + 0.025 * math.sin(math.pi * clamp(dt / 0.5))
-    a = clamp(dt / 0.14) * _fade(t, ev["t1"])
-    paste_center(img, _alpha(c["lay"], a), 540, y + c["lay"].height / 2, sc, 1.0)
-    beat = 1.0 + 0.07 * math.sin(dt * 7.2) * clamp(dt / 0.5)
-    px, py = 540 + c["w"] / 2 - 62, y + S.PAD + 30
-    paste_center(img, _alpha(S.pill(), a), px, py, 1.0, 1.0)
-    paste_center(img, _alpha(S.heart(), a), px, py, beat, 1.0)
-    return [{"name": "binh-luan", "x": 110, "y": int(y) + S.PAD, "w": 860,
-             "h": c["h"], "layer": "front"}]
-
-
-def _blit_rot(img, lay, cx, cy, sc, ang, a):
-    if sc <= 0.01 or a <= 0.01:
-        return
-    if abs(sc - 1.0) > 0.002:
-        lay = lay.resize((max(2, int(lay.width * sc)), max(2, int(lay.height * sc))),
-                         Image.LANCZOS)
-    if abs(ang) > 0.05:
-        lay = lay.rotate(ang, resample=Image.BICUBIC, expand=True)
-    if a < 0.995:
-        lay = _alpha(lay, a)
-    img.alpha_composite(lay, (int(cx - lay.width / 2), int(cy - lay.height / 2)))
+    sc, bl, a = _anim(t, ev["t0"], ev["t1"])
+    pop = 0.92 + 0.08 * St.ease_expo(clamp(dt / 0.34)) + 0.012 * math.sin(
+        math.pi * clamp(dt / 0.50))
+    y = top + 54 * (1 - St.ease_expo(clamp(dt / 0.40))) - 6 * math.sin(
+        max(0.0, dt - 0.40) * 2.2)
+    St.put_card(img, c["lay"], W / 2, y + c["h"] / 2, sc * pop, 0.0, a, bl)
+    beat = 1.0 + 0.09 * math.sin(dt * 6.6) * clamp(dt / 0.45)
+    px, py = W / 2 + c["w"] / 2 - 62, y + c["h"] - 54
+    St.put_card(img, S.pill(), px, py, sc, 0.0, a)
+    paste_center(img, St.apply_ent(S.heart(), 1.0, 0.0, a), px, py, sc * beat, 1.0)
+    return [{"name": "binh-luan", "x": int(W / 2 - c["w"] / 2), "y": int(y),
+             "w": c["w"], "h": c["h"], "layer": "front", "kind": "card"}]
 
 
 def draw_trang_nhat_bao(img, t, ev, ctx):
@@ -112,7 +106,7 @@ def draw_trang_nhat_bao(img, t, ev, ctx):
     ang = 720 * (1 - e) + 16 * out * out + 1.1 * e * math.sin(dt * 1.5)
     sc = (0.045 + 0.955 * e) * (1 - 0.08 * out) * (1 + 0.005 * e * math.sin(dt * 1.3))
     y = 960 - 60 * (1 - e) + 1400 * out * out + 8 * e * math.sin(dt * 1.1)
-    _blit_rot(img, page["lay"], 540, y, sc, ang,
+    St.put_card(img, page["lay"], 540, y, sc, ang,
               clamp(dt / 0.18) * clamp((ev["t1"] - t) / 0.14))
     return [{"name": "trang-bao", "x": 60, "y": 160, "w": 960, "h": 1480,
              "layer": "front"}]
@@ -123,78 +117,83 @@ def _cards(ev, plan):
     if key in S.CACHE:
         return S.CACHE[key]
     base = WS / plan["assets"]
-    imgs = ev["images"][:5]
     labels = ev.get("labels") or []
     illus = set(ev.get("illus") or [])
-    n = max(1, len(imgs) - 1)
     out = []
-    for k, name in enumerate(imgs):
+    for k, name in enumerate(ev["images"][:5]):
         p = base / name
         if not p.exists():
             continue
         lab = labels[k] if k < len(labels) and labels[k] else (
             "ảnh minh hoạ" if k in illus else "")
-        ang = -48 + 96 * k / n
-        out.append((S.polaroid(p, lab), ang))
+        out.append(S.polaroid(p, lab))
     S.CACHE[key] = out
     return out
 
 
 def _slot(ang):
     r = math.radians(ang)
-    return 540 + FAN_R * math.sin(r), PIVOT - FAN_R * math.cos(r)
+    return W / 2 + FAN_R * math.sin(r), PIVOT - FAN_R * math.cos(r)
 
 
 def draw_xap_anh(img, t, ev, ctx):
     cards = _cards(ev, ctx["plan"])
     out = clamp((t - (ev["t1"] - 0.55)) / 0.55)
     boxes = []
-    for k in sorted(range(len(cards)), key=lambda i: -abs(cards[i][1])):
-        c, ang = cards[k]
-        start = ev["t0"] + 0.10 * k
-        u = ease_out(clamp((t - start) / 0.34))
-        if u <= 0 or out >= 0.99:
+    for k in sorted(range(len(cards)), key=lambda i: -abs(ANG[i % 5])):
+        c, ang = cards[k], ANG[k % 5]
+        start = ev["t0"] + 0.05 * k
+        u = St.ease_expo(clamp((t - start) / 0.46))
+        if u <= 0.0 or out >= 0.995:
             continue
-        sx, sy = _slot(ang)
-        x, y = 540 + (sx - 540) * u, CENTER[1] + (sy - CENTER[1]) * u
-        rot, sc = ang * 0.55 * u, (0.80 + 0.20 * u) * (1 - 0.07 * abs(ang) / 48)
-        if u >= 1:
-            rot += 0.6 * math.sin(t * 2.1 + k * 1.4)
-            y += 3.0 * math.sin(t * 2.5 + k * 1.1)
-        a = clamp((t - start) / 0.10)
+        tx, ty = _slot(ang)
+        prev = St.ease_expo(clamp((t - start - 0.05) / 0.46))
+        dx = ((tx - W / 2) * (u - prev)) * 1.6
+        dy = ((ty - 1250) * (u - prev)) * 1.6
+        x, y = W / 2 + (tx - W / 2) * u, 1250 + (ty - 1250) * u
+        rot = ang * 0.62 * u
+        sc = (0.82 + 0.18 * u) * (1 - 0.26 * abs(ang) / 36)
+        if u >= 0.999:
+            rot += 0.5 * math.sin(t * 1.9 + k * 1.3)
+            y += 2.6 * math.sin(t * 2.2 + k * 1.1)
+        a = clamp((t - start) / 0.12)
         if out > 0:
-            x, y = x + (540 - x) * out, y + (1240 - y) * out
-            rot, sc, a = rot * (1 - out), sc * (1 - 0.30 * out), a * (1 - out)
-        _blit_rot(img, c["lay"], x, y, sc, rot, a)
-        sc2 = 1 - 0.07 * abs(ang) / 48
-        boxes.append({"name": "anh-%d" % (k + 1), "x": int(x - c["w"] * 0.52 * sc2),
-                      "y": int(y - c["h"] * 0.52 * sc2), "w": int(c["w"] * 1.04 * sc2),
-                      "h": int(c["h"] * 1.04 * sc2), "layer": "front", "kind": "image"})
+            x, y = x + (W / 2 - x) * out, y + (1215 - y) * out
+            rot, sc, a = rot * (1 - out), sc * (1 - 0.18 * out), a * (1 - out)
+        lay = c["lay"]
+        if abs(dx) + abs(dy) > 1.5 and out <= 0:
+            lay = St.motion_blur(lay, dx, dy, 3)
+        St.put_card(img, lay, x, y, sc, rot, a)
+        boxes.append({"name": "anh-%d" % (k + 1), "x": int(x - c["w"] * sc / 2),
+                      "y": int(y - c["h"] * sc / 2), "w": int(c["w"] * sc),
+                      "h": int(c["h"] * sc), "layer": "front", "kind": "image"})
     return boxes
 
 
 def describe(ev, ctx):
     typ = ev["type"]
     if typ == "binh_luan_roi":
-        boxes = [{"name": "binh-luan-%d" % (k + 1), "x": 110, "y": y + S.PAD,
-                  "w": 860, "h": c["h"], "layer": "front"}
+        boxes = [{"name": "binh-luan-%d" % (k + 1), "x": int(W / 2 - c["w"] / 2),
+                  "y": y, "w": c["w"], "h": c["h"], "layer": "front", "kind": "card"}
                  for k, (c, y) in enumerate(_stack(ev, ctx))]
         return {"boxes": boxes, "chest_y": S.chest(ctx)}
     if typ == "binh_luan_keu_goi":
         c = S.comment(ev["text"], "SoKinL Studio", _logo())
-        y = min(S.chest(ctx), 1262 - c["h"])
-        return {"boxes": [{"name": "binh-luan", "x": 110, "y": y + S.PAD, "w": 860,
-                           "h": c["h"], "layer": "front"}]}
+        y = min(S.chest(ctx), 1246 - c["h"])
+        return {"boxes": [{"name": "binh-luan", "x": int(W / 2 - c["w"] / 2), "y": y,
+                           "w": c["w"], "h": c["h"], "layer": "front",
+                           "kind": "card"}]}
     if typ == "trang_nhat_bao":
         page = S.paper(ev, ctx["plan"])
         return {"boxes": [{"name": "trang-bao", "x": 60, "y": 160, "w": page["w"],
                            "h": page["h"], "layer": "front"}], "rotate_deg": 720}
     cards = _cards(ev, ctx["plan"])
     boxes = []
-    for k, (c, ang) in enumerate(cards):
+    for k, c in enumerate(cards):
+        ang = ANG[k % 5]
         x, y = _slot(ang)
-        sc2 = 1 - 0.07 * abs(ang) / 48
-        boxes.append({"name": "anh-%d" % (k + 1), "x": int(x - c["w"] * 0.52 * sc2),
-                      "y": int(y - c["h"] * 0.52 * sc2), "w": int(c["w"] * 1.04 * sc2),
-                      "h": int(c["h"] * 1.04 * sc2), "layer": "front", "kind": "image"})
-    return {"boxes": boxes, "fan_deg": [-48, 48], "cards": len(cards)}
+        sc = 1 - 0.26 * abs(ang) / 36
+        boxes.append({"name": "anh-%d" % (k + 1), "x": int(x - c["w"] * sc / 2),
+                      "y": int(y - c["h"] * sc / 2), "w": int(c["w"] * sc),
+                      "h": int(c["h"] * sc), "layer": "front", "kind": "image"})
+    return {"boxes": boxes, "fan_deg": [-36, 36], "cards": len(cards)}

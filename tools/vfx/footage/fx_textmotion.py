@@ -1,196 +1,195 @@
 #!/usr/bin/env python3
-"""Nhóm C — chữ chuyển động: câu mở, chữ đóng dấu, phụ đề khổng lồ, thẻ tiêu đề.
-
-Mốc cằm/vai đo từ mask (`lib_textmotion.band`) nên footage đổi cỡ người vẫn không
-đè lên mặt; mọi lớp chữ dựng sẵn một lần rồi cache.
-"""
+"""Nhóm C — chữ chuyển động kiểu SoKinL Minimal (04 + 06): câu mở, chữ đóng dấu,
+phụ đề khổng lồ, thẻ tiêu đề. Mốc cằm/vai và chỗ trống đo từ mask khung hiện tại
+nên footage đổi cỡ người vẫn không đè mặt; lớp chữ dựng sẵn rồi cache."""
 import math
+from PIL import Image, ImageDraw, ImageFilter
 
-from PIL import ImageDraw
-from lib_brand import F, H, W, clamp, ease_in, ease_out, fit_size, paste_center, rgba
-from lib_textmotion import (SPARK, back_out, band, drop, ease_io, pill_layer, shake,
-                            stamp_layer, text_layer, title_card)
+import lib_style as S
+from lib_brand import F, H, W, clamp, rgba
+from lib_textmotion import (BLUE, INK, PAPER, PERSIMMON, SLATE, SPARK, band, ease_expo,
+                            fit_lines, fit_row, pill_layer, scene_paste, shake, spot,
+                            stamp_layer, text_box, text_layer, title_base)
 
-_c = {}
-MOVES = 5
+_C = {}
 
-# ---------------- 1. câu mở: từng chữ một kiểu, chữ khoá trong viên thuốc -------------
-def _cau_mo(ev):
+
+# 1. câu mở: một nhịp đều, chữ khoá trong viên thuốc --------------------------------
+def _mo(ev):
     key = ("mo", ev["id"])
-    if key in _c:
-        return _c[key]
-    words = [w.strip() for w in ev["words"] if str(w).strip()]
-    kk = str(ev.get("key") or words[-1]).strip().casefold()
-    size, items, gap, tot = 72, [], 0, 0
-    while size >= 46:
-        font, gap, items, tot = F(size, "display", 800), int(size * 0.30), [], 0
-        for k, wd in enumerate(words):
-            iskey = wd.casefold() == kk
-            lay = pill_layer(wd, font) if iskey else text_layer(wd, font)
-            items.append({"wd": wd, "key": iskey, "lay": drop(lay, 12, 125, 8),
-                          "w": lay.width, "h": lay.height, "dy": (-10, 8, -5)[k % 3]})
-            tot += lay.width + (gap if k else 0)
-        if tot <= 1006:
-            break
-        size -= 4
-    x = (W - tot) / 2
+    if key in _C:
+        return _C[key]
+    words = [str(w).strip() for w in ev["words"] if str(w).strip()]
+    font, gap, items, tot = fit_row(words, str(ev.get("key") or words[-1]).strip(), 880)
+    x = (W - tot) / 2.0
     for it in items:
-        it["cx"] = x + it["w"] / 2
-        x += it["w"] + gap
-    _c[key] = {"items": items, "font": font.size}
-    return _c[key]
+        it["cx"], x = x + it["w"] / 2.0, x + it["w"] + gap
+        it["lay"] = pill_layer(it["wd"], font) if it["key"] else None
+    ph = max([it["lay"].height for it in items if it["lay"]] or [0]) - 2 * S.PAD
+    cw, ch = int(tot + 96), int(ph + 16)
+    _C[key] = {"items": items, "font": font, "tot": tot, "cw": cw, "ch": ch,
+               "card": S.card(cw, ch, r=42, fill=S.PAPER)}
+    return _C[key]
+
 
 def draw_cau_mo(img, t, ev, ctx):
-    L = _cau_mo(ev)
-    chin, _sh = band(ctx)
-    cy = chin + 26 + max(it["h"] for it in L["items"]) / 2
-    out = clamp((t - (ev["t1"] - 0.34)) / 0.34)
+    L, (chin, _sh) = _mo(ev), band(ctx)
+    cy = clamp(chin + 70, 1188, 1226)
+    content = Image.new("RGBA", (L["cw"] + 2 * S.PAD, L["ch"] + 2 * S.PAD), (0, 0, 0, 0))
+    content.alpha_composite(L["card"])
+    lc = S.PAD + L["ch"] / 2.0
     for k, it in enumerate(L["items"]):
-        ts = ev["t0"] + k * 0.10
+        ts = ev["t0"] + k * 0.15
         if t < ts:
             continue
-        p = clamp((t - ts) / 0.34)
-        sc, dx, dy = 1.0, 0.0, it["dy"]
-        move = k % MOVES
-        if p < 1:
-            if move == 0:
-                dx = -320 * (1 - ease_out(p))
-            elif move == 1:
-                sc = 0.36 + 0.64 * back_out(p)
-            elif move == 2:
-                dy += -180 * (1 - p * p)
-            elif move == 3:
-                sc = 1.85 - 0.85 * ease_out(p)
-            else:
-                dy += 140 * (1 - ease_out(p))
-        a = clamp(p / 0.16)
-        if it["key"] and p >= 1:
-            sc = 1 + 0.03 * math.sin((t - ev["t0"]) * 6.5)
-        if out > 0:
-            a *= 1 - out
-            dy -= 30 * out
-            sc *= 1 - 0.04 * out
-        paste_center(img, it["lay"], it["cx"] + dx, cy + dy, sc, a)
+        lx = S.PAD + L["cw"] / 2.0 + it["cx"] - W / 2.0
+        if it["lay"] is not None:
+            e = ease_expo(clamp((t - ts) / 0.20))
+            S.paste(content, it["lay"], lx - it["lay"].width / 2.0,
+                    lc - it["lay"].height / 2.0 + 12 * (1 - e), e)
+        S.reveal_words(content, t, ts, 0.30, it["wd"], L["font"],
+                       INK if not it["key"] else (255, 255, 255, 255), lx, lc,
+                       maxw=int(L["font"].getlength(it["wd"])) + 80, maxlines=2,
+                       stagger=0.05, fit=12)
+    s1, b1, a1 = S.enter(t, ev["t0"], 0.32)
+    s2, b2, a2 = S.exit_(t, ev["t1"], 0.24)
+    sc = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    S.put_card(sc, content, W / 2.0, cy, s1 * s2, 0.0, min(a1, a2), b1 + b2)
+    scene_paste(img, sc)
 
-# ---------------- 2. chữ đóng dấu: đập xuống 5 khung, rung khung 4 khung ---------------
-def _dong_dau(ev):
+
+# 2. chữ đóng dấu: đập 5 khung ở vùng thoáng nhất ------------------------------------
+def _dau(ev):
     key = ("dau", ev["id"])
-    if key in _c:
-        return _c[key]
-    txt = str(ev["text"]).upper()
-    name = str(ev.get("color") or "persimmon")
-    col = (255, 92, 52, 255) if name == "persimmon" else rgba(name)
-    font = fit_size(txt, 520, 78, "display", 2, 44, 800)
-    core = stamp_layer(txt, font, col)
-    _c[key] = {"lay": drop(core, 16, 135, 12), "w": core.width, "h": core.height}
-    return _c[key]
+    if key in _C:
+        return _C[key]
+    txt, font = str(ev["text"]).upper(), None
+    font = fit_lines([txt], 520, 96, 52)[0]
+    _C[key] = {"lay": stamp_layer(txt, font, PERSIMMON),
+               "w": int(font.getlength(txt)) + 104, "h": sum(font.getmetrics()) + 60}
+    return _C[key]
+
 
 def draw_dong_dau(img, t, ev, ctx):
-    S = _dong_dau(ev)
+    Sd = _dau(ev)
+    cx, cy = spot(ctx, Sd["w"], Sd["h"], 1400, 1596)
     dt = t - ev["t0"]
-    p = clamp(dt / (5 / 30))
-    sc = 1 + 1.6 * (1 - ease_out(p))
-    a = clamp(dt / 0.10)
-    dy = -70 * (1 - ease_out(p))
+    p = clamp(dt / (5 / 30.0))
+    sc, a = 1 + 1.45 * (1 - S.ease_expo(p)), clamp(dt / 0.08)
     if dt > 0.30:
-        sc *= 1 + 0.012 * math.sin((dt - 0.30) * 26) * max(0.0, 1 - (dt - 0.30) / 0.5)
-    paste_center(img, S["lay"], W / 2, 1500 + dy, sc, a)
-    if 5 / 30 <= dt < 9 / 30:
-        k = (dt - 5 / 30) / (4 / 30)
-        shake(img, 9 * (1 - k) * math.cos(dt * 90), 6 * (1 - k) * math.sin(dt * 70))
+        sc *= 1 + 0.010 * clamp((dt - 0.30) / max(0.4, ev["t1"] - ev["t0"] - 0.3))
+    lay = S.apply_ent(Sd["lay"], sc, 0.0, a)
+    img.paste(lay, (int(cx - lay.width / 2),
+                    int(cy - lay.height / 2 - 84 * (1 - S.ease_expo(p)))), lay)
+    if 5 / 30.0 <= dt < 9 / 30.0:
+        k = (dt - 5 / 30.0) / (4 / 30.0)
+        shake(img, 7 * (1 - k) * math.cos(dt * 95), 5 * (1 - k) * math.sin(dt * 78))
 
-# ---------------- 3. phụ đề khổng lồ: mỗi lần 1 cụm, phồng theo nhịp -------------------
-def _phu_de(ev):
+
+# 3. phụ đề khổng lồ: viền mảnh, bóng mềm, vào bằng scale 0,94→1 + blur --------------
+def _phu(ev):
     key = ("phu", ev["id"])
-    if key in _c:
-        return _c[key]
+    if key in _C:
+        return _C[key]
     items = []
     for c in ev["chunks"]:
         txt = str(c["text"]).upper()
-        font = fit_size(txt, 928, 236, "impact", 2, 80, 800)
-        core = text_layer(txt, font, SPARK, stroke=max(3, int(font.size * 0.075)),
-                          stroke_fill=(6, 9, 20, 236), pad=12)
-        items.append({"t": float(c["t"]), "lay": drop(core, 14, 155, 14),
-                      "w": core.width, "h": core.height})
-    _c[key] = {"items": items}
-    return _c[key]
+        font, st = fit_lines([txt], 900, 224, 96)[0], None
+        st = max(2, int(font.size * 0.040))
+        sp = text_layer(txt, font, SPARK, stroke=st, pad=10, shadow=12)
+        items.append({"t": float(c["t"]), "spark": sp,
+                      "white": text_layer(txt, font, PAPER, stroke=st, pad=10, shadow=12)})
+    _C[key] = {"items": items}
+    return _C[key]
+
 
 def draw_phu_de_khong_lo(img, t, ev, ctx):
-    P = _phu_de(ev)
-    chin, _sh = band(ctx)
-    cy = clamp(chin + 200, 1240, 1360)
-    now = max([k for k, it in enumerate(P["items"]) if t >= it["t"]] or [0])
-    it = P["items"][now]
-    dt = t - it["t"]
-    sc, a = 1.0, 1.0
-    if dt < 4 / 30:
-        p = clamp(dt / (4 / 30))
-        sc = 1.20 - 0.20 * ease_out(p)
-        a = (0.35 + 0.65 * p) if not now else (0.55 + 0.45 * p)
-    else:
-        sc = 1 + 0.022 * math.sin((dt - 4 / 30) * 7.0)
-    dy = 18 * (1 - ease_out(clamp(dt / 0.14)))
-    paste_center(img, it["lay"], W / 2, cy + dy, sc, a)
+    items, (chin, _sh) = _phu(ev)["items"], band(ctx)
+    h = max(it["spark"].height for it in items)
+    cy = min(max(chin + 26, 1162) + h / 2.0, 1548 - h / 2.0)
+    now = max([k for k, it in enumerate(items) if t >= it["t"]] or [0])
+    p = clamp((t - ev["t0"]) / max(0.01, ev["t1"] - ev["t0"]))
+    sc = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    for k in (now - 1, now):
+        if k < 0:
+            continue
+        it, lay = items[k], items[k]["white" if k < now else "spark"]
+        q = clamp((t - items[now]["t"]) / 0.16) if k < now else 0.0
+        s, b, a = ((1.0 + 0.03 * q, 7.0 * q, 1.0 - q) if k < now
+                   else S.enter(t, it["t"], 0.32))
+        lay = S.apply_ent(lay, s * (1 + 0.010 * p), b, a)
+        S.paste(sc, lay, W / 2.0 - lay.width / 2.0, cy - lay.height / 2.0 + 4 * (1 - p))
+    img.alpha_composite(sc)
 
-# ---------------- 4. thẻ tiêu đề: paper trượt vào trái, ra phải -------------------------
-def _the_tieu_de(ev):
-    key = ("the", ev["id"], tuple(ev["lines"]), str(ev.get("sub") or ""))
-    if key not in _c:
-        _c[key] = title_card(ev)
-    return _c[key]
+
+# 4. thẻ tiêu đề toàn khung kiểu 04 --------------------------------------------------
+def _the(ev):
+    key, lines = ("the", ev["id"]), [str(s) for s in ev["lines"]][:2]
+    if key in _C:
+        return _C[key]
+    font, lh, cy0 = fit_lines(lines)
+    _C[key] = {"base": title_base(), "lines": lines, "font": font, "lh": lh, "cy0": cy0,
+               "top": cy0 - font.size * 0.52,
+               "bot": cy0 + (len(lines) - 1) * lh + font.size * 0.52}
+    return _C[key]
+
 
 def draw_the_tieu_de(img, t, ev, ctx):
-    T = _the_tieu_de(ev)
-    pin = clamp((t - ev["t0"]) / 0.42)
-    pout = clamp((t - (ev["t1"] - 0.38)) / 0.38)
-    x = W * ease_in(pout) if pout > 0 else -W * (1 - ease_out(pin))
-    left, right = max(0, int(x)), min(W, int(x + W))
-    if right <= left:
-        return
-    box = (left - int(x), 0, right - int(x), H)
-    img.alpha_composite(T["card"].crop(box), (left, 0))
-    tr = clamp((pin - 0.55) / 0.45)
-    hold = clamp((t - ev["t0"] - 0.42) / max(0.2, ev["t1"] - ev["t0"] - 0.8))
-    lay = T["txt"].crop(box)
-    if tr < 1:
-        lay = lay.copy()
-        lay.putalpha(lay.getchannel("A").point(lambda v: int(v * tr)))
-    img.alpha_composite(lay, (left, int(24 * (1 - ease_io(tr)) - 72 * hold)))
-    if pin >= 1:
-        ImageDraw.Draw(img).rounded_rectangle(
-            [84, 1752, 84 + int(912 * (0.04 + 0.96 * hold)), 1760], radius=4, fill=rgba("blue"))
-        shake(img, 0, 0, 1 + 0.05 * hold)
+    T, t0, t1 = _the(ev), ev["t0"], ev["t1"]
+    sc = T["base"].copy()
+    d = ImageDraw.Draw(sc)
+    e_in, e_out = (S.ease_expo(clamp((t - t0) / 0.40)),
+                   S.ease_expo(clamp((t1 - t) / 0.30)))
+    p = clamp((t - t0) / max(0.01, t1 - t0))
+    rp = S.ease_expo(clamp((t - t0 - 0.06) / 0.42))
+    top, bot = T["top"], T["bot"]
+    d.rounded_rectangle([64, top, 72, top + (bot - top) * rp], radius=4, fill=BLUE)
+    for k, s in enumerate(T["lines"]):
+        S.reveal_words(sc, t, t0 + 0.06 + k * 0.16, 0.55, s, T["font"], INK,
+                       104 + T["font"].getlength(s) / 2.0, T["cy0"] + k * T["lh"],
+                       maxw=int(T["font"].getlength(s)) + 80, maxlines=1,
+                       stagger=0.055, fit=14)
+    q = clamp((e_in - 0.45) / 0.55) * (1.0 - 0.6 * (1.0 - e_out))
+    d.rectangle([104, bot + 80, 120, bot + 96], fill=rgba("spark", int(255 * q)))
+    d.text((140, bot + 88), "SoKinL Studio", font=F(40, "body", 600),
+           fill=rgba("slate", int(255 * q)), anchor="lm")
+    scene_paste(img, sc, (1.04 - 0.04 * e_in) * (1 + 0.045 * p) * (1 + 0.03 * (1 - e_out)),
+                10.0 * (1 - e_in) + 8.0 * (1 - e_out), min(e_in, e_out))
 
-# ---------------- layout cho <tag>-layout.json ------------------------------------------
-def _b(name, x, y, w, h, kind="text"):
-    return {"name": name, "x": int(x), "y": int(y), "w": int(w), "h": int(h),
-            "layer": "front", "kind": kind}
 
+# layout cho <tag>-layout.json --------------------------------------------------------
 def describe(ev, ctx):
-    typ = ev["type"]
-    chin, _sh = band(ctx)
+    typ, (chin, _sh) = ev["type"], band(ctx)
     if typ == "cau_mo":
-        L = _cau_mo(ev)
-        cy = chin + 26 + max(it["h"] for it in L["items"]) / 2
-        return {"font_px": L["font"], "words": [it["wd"] for it in L["items"]], "boxes": [
-            _b("chu-%d" % (k + 1), it["cx"] - it["w"] / 2, cy + it["dy"] - it["h"] / 2,
-               it["w"], it["h"]) for k, it in enumerate(L["items"])]}
+        L, cy = _mo(ev), clamp(chin + 72, 1190, 1230)
+        boxes = [text_box("the", W / 2.0 - L["cw"] / 2.0, cy - L["ch"] / 2.0,
+                          L["cw"], L["ch"], "card")]
+        boxes += [text_box("chu-%d" % (k + 1), it["cx"] - it["w"] / 2.0,
+                           cy - L["font"].size * 0.62, it["w"], L["font"].size * 1.24)
+                  for k, it in enumerate(L["items"])]
+        return {"font_px": L["font"].size, "card": [L["cw"], L["ch"]],
+                "words": [it["wd"] for it in L["items"]], "boxes": boxes}
     if typ == "dong_dau":
-        S = _dong_dau(ev)
-        return {"impact_frame": 5, "shake_frames": 4, "boxes": [
-            _b("con-dau", (W - S["w"]) / 2, 1500 - S["h"] / 2, S["w"], S["h"])]}
+        Sd = _dau(ev)
+        cx, cy = spot(ctx, Sd["w"], Sd["h"], 1400, 1596)
+        c, s = math.cos(math.radians(6)), math.sin(math.radians(6))
+        rw, rh = Sd["w"] * c + Sd["h"] * s, Sd["w"] * s + Sd["h"] * c
+        return {"impact_frame": 5, "shake_frames": 4,
+                "boxes": [text_box("con-dau", cx - rw / 2.0, cy - rh / 2.0, rw, rh)]}
     if typ == "phu_de_khong_lo":
-        P = _phu_de(ev)
-        it = max(P["items"], key=lambda z: z["w"])
-        cy = clamp(chin + 200, 1240, 1360)
+        P = _phu(ev)
+        h = max(it["spark"].height for it in P["items"])
+        w = max(it["spark"].width for it in P["items"])
+        cy = min(max(chin + 26, 1162) + h / 2.0, 1548 - h / 2.0)
         return {"chunks": len(P["items"]),
-                "boxes": [_b("phu-de", (W - it["w"]) / 2, cy - it["h"] / 2, it["w"], it["h"])]}
-    T = _the_tieu_de(ev)
-    boxes = [_b("the", 0, 0, W, H, "bg")]
-    boxes += [_b("dong-%d" % (k + 1), 140, T["cy0"] + k * 186 - T["font"].size * 0.55,
-                 T["font"].getlength(s), T["font"].size * 1.1)
+                "boxes": [text_box("phu-de", W / 2.0 - w / 2.0, cy - h / 2.0, w, h)]}
+    T = _the(ev)
+    boxes = [text_box("nen", 0, 0, W, H, "bg"),
+             text_box("vach", 64, T["top"], 8, T["bot"] - T["top"])]
+    boxes += [text_box("dong-%d" % (k + 1), 104, T["cy0"] + k * T["lh"]
+                       - T["font"].size * 0.55, T["font"].getlength(s), T["font"].size * 1.1)
               for k, s in enumerate(T["lines"])]
-    return {"slide_px": W, "boxes": boxes}
+    return {"zoom_pct": 1.2, "boxes": boxes}
 
 RENDERERS = {"cau_mo": draw_cau_mo, "dong_dau": draw_dong_dau,
              "phu_de_khong_lo": draw_phu_de_khong_lo, "the_tieu_de": draw_the_tieu_de}

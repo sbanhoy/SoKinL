@@ -1,77 +1,67 @@
 #!/usr/bin/env python3
-"""Phụ trợ nhóm widget: thẻ paper, viên thuốc, nút tròn, mũi tên, dấu tick,
-con trỏ chuột vector, mốc cằm đo từ mask. Không id sự kiện, không trỏ job.
+"""Phụ trợ SoKinL Minimal cho nhóm widget: thẻ bóng 2 lớp (cache), dải y dùng
+chung cho cả 4 hiệu ứng (đo từ cằm), canh chữ, mũi tên, tick, vòng gợn, con trỏ
+vector sắc nét. Không đọc plan, không trỏ job; màu/font lấy từ lib_brand/lib_style.
 """
+import math
+
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-from lib_brand import F, H, W, clamp, rgba, wrap
+from lib_brand import H, W, clamp, fit_size, rgba, wrap
+import lib_style as S
 from lib_layers import mask_of
 
-PAD = 70
-WHITE = (255, 255, 255, 255)
-PAPER = rgba("paper")
-INK = rgba("ink")
-NAVY = rgba("navy")
-SLATE = rgba("slate")
-BLUE = rgba("blue")
-SKY = rgba("sky")
-SPARK = rgba("spark")
-HAIR = rgba("light")
-_cache = {}
+BAND_W, BAND_H = 860, 158
+BAND_X = (W - BAND_W) // 2
+INK, NAVY, SLATE = rgba("ink"), rgba("navy"), rgba("slate")
+BLUE, SKY, SPARK = rgba("blue"), rgba("sky"), rgba("spark")
+PAPER, HAIR = rgba("paper"), rgba("light")
+FIELD = (243, 246, 252, 255)
+_cards, _ptr, _chin = {}, {}, {}
 
 
 def chin(ctx):
     """y cằm đo từ mask khung hiện tại (hàng hẹp nhất giữa đầu và vai = cổ)."""
     key = ctx["i"] // 6
-    if key in _cache:
-        return _cache[key]
+    if key in _chin:
+        return _chin[key]
     m = mask_of(ctx)
     if m is None:
-        out = 1136
+        out = 1140
     else:
         a = np.asarray(m.resize((W // 8, H // 8), Image.BILINEAR))
         r = (a > 40).sum(axis=1) * 8
         lo, hi = int(H * 0.42) // 8, int(H * 0.78) // 8
         out = min(H - 260, (lo + int(np.argmin(r[lo:hi]))) * 8 + 16)
-    _cache[key] = out
+    _chin[key] = out
     return out
 
 
-def layer(w, h, radius=None, fill=PAPER, blur=24, shadow=105, dy=16):
-    """Lớp RGBA (w+2PAD)×(h+2PAD): thẻ vẽ ở (PAD, PAD), bóng mềm phía sau."""
-    lay = Image.new("RGBA", (w + 2 * PAD, h + 2 * PAD), (0, 0, 0, 0))
-    if shadow and radius is not None:
-        p = blur * 3
-        sh = Image.new("RGBA", (w + 2 * p, h + 2 * p), (0, 0, 0, 0))
-        ImageDraw.Draw(sh).rounded_rectangle([p, p + dy, p + w, p + dy + h],
-                                             radius=radius, fill=(6, 12, 34, shadow))
-        lay.alpha_composite(sh.filter(ImageFilter.GaussianBlur(blur)), (PAD - p, PAD - p))
-    if radius is not None:
-        ImageDraw.Draw(lay).rounded_rectangle([PAD, PAD, PAD + w - 1, PAD + h - 1],
-                                              radius=radius, fill=fill,
-                                              outline=HAIR, width=1)
-    return lay
+def band_top(ctx):
+    """Dải dùng chung cho cả 4 widget: ngay dưới phụ đề (y 1300–1400), trên 1600."""
+    return int(clamp(chin(ctx) + 218, 1418, 1426))
 
 
-def place(img, lay, x, y, alpha=1.0, scale=1.0):
-    """Dán lớp vào khung tại góc trên-trái (x,y); scale phóng quanh tâm lớp."""
-    if scale != 1.0:
-        ow, oh = lay.width, lay.height
-        lay = lay.resize((max(2, int(ow * scale)), max(2, int(oh * scale))), Image.LANCZOS)
-        x -= (lay.width - ow) / 2
-        y -= (lay.height - oh) / 2
-    x, y = int(round(x)), int(round(y))
-    if alpha < 1:
-        lay = lay.copy()
-        lay.putalpha(lay.getchannel("A").point(lambda v: int(v * alpha)))
-    img.alpha_composite(lay, (x, y))
+def card(w, h, r=40, fill=PAPER):
+    """Thẻ bo góc theo phong cách (bóng gần + xa, viền tóc), cache theo kích thước."""
+    key = (int(w), int(h), int(r), fill)
+    if key not in _cards:
+        _cards[key] = S.card(w, h, r, fill)
+    return _cards[key]
 
 
-def mix(a, b, p):
-    p = clamp(p)
-    return tuple(int(round(a[k] + (b[k] - a[k]) * p)) for k in range(3)) + \
-        (int(round(a[3] + (b[3] - a[3]) * p)),)
+def put(img, lay, cx, cy, scale=1.0, rot=0.0, alpha=1.0, blur=0.0):
+    S.put_card(img, lay, cx, cy, scale, rot, alpha, blur)
+
+
+def appear(t, t0, t1, drift=0.0):
+    """(scale, blur, alpha, dy) hợp nhất vào/ra của phong cách; `drift` px mỗi giây."""
+    if t < t0 or t > t1:
+        return 0.0, 10.0, 0.0, 0.0
+    s1, b1, a1 = S.enter(t, t0)
+    s2, b2, a2 = S.exit_(t, t1)
+    return s1 * s2, max(b1, b2), min(a1, a2), drift * (t - t0)
 
 
 def lines_of(txt, font, maxw, maxn=2):
@@ -82,53 +72,57 @@ def lines_of(txt, font, maxw, maxn=2):
     return out
 
 
-def arrow(d, cx, cy, size, fill=WHITE, width=7):
+def fit(txt, maxw, size, role="body", weight=600, floor=30):
+    return fit_size(txt, maxw, size, role, 2, floor, weight)
+
+
+def arrow(d, cx, cy, size, fill=(255, 255, 255, 255), width=7):
     """Mũi tên sang phải, nét tròn hai đầu."""
     s = size / 2.0
-    d.line([(cx - s, cy), (cx + s * 0.62, cy)], fill=fill, width=width)
-    d.line([(cx - s * 0.05, cy - s * 0.62), (cx + s * 0.62, cy),
-            (cx - s * 0.05, cy + s * 0.62)], fill=fill, width=width, joint="curve")
+    d.line([(cx - s, cy), (cx + s * 0.60, cy)], fill=fill, width=width)
+    d.line([(cx - s * 0.10, cy - s * 0.58), (cx + s * 0.60, cy),
+            (cx - s * 0.10, cy + s * 0.58)], fill=fill, width=width, joint="curve")
 
 
-def tick(d, x, y, s, fill=WHITE, width=8):
-    d.line([(x - s * 0.55, y), (x - s * 0.10, y + s * 0.48), (x + s * 0.62, y - s * 0.58)],
+def tick(d, x, y, s, fill=BLUE, width=8):
+    d.line([(x - s * 0.52, y), (x - s * 0.10, y + s * 0.44), (x + s * 0.60, y - s * 0.56)],
            fill=fill, width=width, joint="curve")
 
 
-def ring(img, cx, cy, r, col, alpha, width=5):
+def ring(img, cx, cy, r, col, alpha, width=4):
     if r <= 0 or alpha <= 0:
         return
-    lay = Image.new("RGBA", (int(r * 2 + 16), int(r * 2 + 16)), (0, 0, 0, 0))
-    ImageDraw.Draw(lay).ellipse([8, 8, 8 + r * 2, 8 + r * 2],
+    lay = Image.new("RGBA", (int(r * 2 + 12), int(r * 2 + 12)), (0, 0, 0, 0))
+    ImageDraw.Draw(lay).ellipse([6, 6, 6 + r * 2, 6 + r * 2],
                                 outline=col[:3] + (int(alpha),), width=width)
-    img.alpha_composite(lay, (int(cx - r - 8), int(cy - r - 8)))
+    img.alpha_composite(lay, (int(cx - r - 6), int(cy - r - 6)))
 
 
-PTS = ((0, 0), (0, 0.60), (0.145, 0.465), (0.255, 0.72), (0.375, 0.665),
-       (0.265, 0.415), (0.46, 0.415))
+PTS = ((0, 0), (0, 0.60), (0.142, 0.470), (0.250, 0.730), (0.372, 0.672),
+       (0.262, 0.418), (0.455, 0.418))
 
 
-def pointer(h=86):
-    """Con trỏ chuột trắng viền đen, cao h px, mũi nhọn ở (0,0) của lớp."""
+def pointer(h=104):
+    """Con trỏ vector trắng viền navy, bóng mềm, mũi nhọn ở (0,0) của lớp."""
     key = ("ptr", int(h))
-    if key in _cache:
-        return _cache[key]
-    ss, off = 3, 14
-    w = int(h * 0.50)
+    if key in _ptr:
+        return _ptr[key]
+    ss, off = 4, 16
+    w = int(h * 0.48)
     size = (int(w * ss + off * 2 * ss), int(h * ss + off * 2 * ss))
     pts = [(off * ss + x * w * ss, off * ss + y * h * ss) for x, y in PTS]
     lay = Image.new("RGBA", size, (0, 0, 0, 0))
     sh = Image.new("RGBA", size, (0, 0, 0, 0))
-    ImageDraw.Draw(sh).polygon([(x + 5 * ss, y + 9 * ss) for x, y in pts],
-                               fill=(4, 8, 22, 120))
-    lay.alpha_composite(sh.filter(ImageFilter.GaussianBlur(5 * ss)))
+    ImageDraw.Draw(sh).polygon([(x + 4 * ss, y + 8 * ss) for x, y in pts],
+                               fill=(8, 14, 34, 105))
+    lay.alpha_composite(sh.filter(ImageFilter.GaussianBlur(6 * ss)))
     d = ImageDraw.Draw(lay)
-    d.polygon(pts, fill=WHITE)
+    d.polygon(pts, fill=(255, 255, 255, 255))
     for k in range(len(pts)):
-        d.line([pts[k], pts[(k + 1) % len(pts)]], fill=(12, 18, 34, 255),
+        d.line([pts[k], pts[(k + 1) % len(pts)]], fill=(24, 34, 62, 255),
                width=5 * ss, joint="curve")
     lay = lay.resize((lay.width // ss, lay.height // ss), Image.LANCZOS)
-    _cache[key] = (lay, off)
+    _ptr[key] = (lay, off)
     return lay, off
 
 
@@ -139,5 +133,8 @@ def bez(p0, p1, p2, s):
             u * u * p0[1] + 2 * u * s * p1[1] + s * s * p2[1])
 
 
-def label(d, xy, s, font, fill):
-    d.text(xy, s, font=font, fill=fill, anchor="lm")
+def spring(t, t0, amp=0.018, decay=3.4, freq=9.0):
+    """Nhún nhẹ kiểu lò xo quanh 1.0 sau mốc t0."""
+    if t < t0:
+        return 1.0
+    return 1.0 + amp * math.exp(-decay * (t - t0)) * math.sin(freq * (t - t0))

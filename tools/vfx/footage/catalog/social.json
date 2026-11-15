@@ -1,0 +1,39 @@
+{
+ "binh_luan_roi": {
+  "required": [
+   "comments"
+  ],
+  "big": false,
+  "fullframe": false,
+  "nontech_id": 10,
+  "desc": "Bình luận rơi xuống: khung bình luận tự vẽ rơi, nảy, xếp chồng"
+ },
+ "binh_luan_keu_goi": {
+  "required": [
+   "text"
+  ],
+  "big": false,
+  "fullframe": false,
+  "nontech_id": 36,
+  "desc": "Bình luận kêu gọi: khung bình luận avatar logo SoKinL nảy lên"
+ },
+ "trang_nhat_bao": {
+  "required": [
+   "masthead",
+   "headline"
+  ],
+  "big": true,
+  "fullframe": true,
+  "nontech_id": 20,
+  "desc": "Trang nhất báo tự dựng xoay 720° phóng lên giữa khung"
+ },
+ "xap_anh": {
+  "required": [
+   "images"
+  ],
+  "big": false,
+  "fullframe": false,
+  "nontech_id": 7,
+  "desc": "Xấp phân cảnh (ảnh dẫn chứng): thẻ ảnh xoè quạt -30..+30° rồi gom"
+ }
+}

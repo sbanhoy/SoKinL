@@ -1,0 +1,29 @@
+{
+ "vong_quy_dao": {
+  "required": [
+   "text"
+  ],
+  "big": false,
+  "fullframe": false,
+  "nontech_id": 5,
+  "desc": "Vòng quỹ đạo: vòng chữ elip quanh đầu, nửa sau bị đầu che"
+ },
+ "song_xung_kich": {
+  "required": [
+   "anchor"
+  ],
+  "big": false,
+  "fullframe": false,
+  "nontech_id": 11,
+  "desc": "Sóng xung kích: 2 vòng sóng sau người, rung mạnh rồi dịu, phóng nhẹ"
+ },
+ "chuyen_net": {
+  "required": [
+   "anchor"
+  ],
+  "big": false,
+  "fullframe": false,
+  "nontech_id": 15,
+  "desc": "Chuyển nét: người mờ nền rõ → khung lấy nét nhảy lên mặt, người rõ nền mờ"
+ }
+}

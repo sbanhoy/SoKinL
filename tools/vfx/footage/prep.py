@@ -51,6 +51,11 @@ def write_manifest(prep, src, timings, extra=None):
         "fps": FPS,
         "timings": {k: round(v, 2) for k, v in timings.items()},
     }
+    hdr = read_json(prep / "hdr.json", {}) or {}
+    if hdr.get("hdr"):
+        man["hdr"] = {"method": hdr.get("method"), "sdr": hdr.get("sdr"),
+                      "before": hdr.get("before"), "after": hdr.get("after"),
+                      "compare": hdr.get("compare")}
     if extra:
         man.update(extra)
     (prep / "manifest.json").write_text(
@@ -68,8 +73,7 @@ def stage_done(name, prep, timings):
                    ("base.mp4", "segments.json", "words-final.json"))
     if name == "matte":
         seg = read_json(prep / "segments.json", {}) or {}
-        n = len(list((prep / "matte").glob("*.png"))) if (prep / "matte").exists() else 0
-        return n >= int(seg.get("frames", 0)) > 0
+        return prep_matte.fresh(prep, int(seg.get("frames", 0)))
     if name == "grade":
         return (prep / "graded.mp4").exists()
     return False

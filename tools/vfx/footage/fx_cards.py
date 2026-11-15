@@ -55,18 +55,18 @@ def _card(ev, plan):
     tf = fit_size(title, 560, 104, "display", 2, 44)
     rows = []
     if tf.size >= 84:
-        kicker = "BẢNG GIÁ CHÍNH THỨC"
+        kicker = card.get("kicker", "")
         rows.append((title, tf, 312))
         for k, s in enumerate(split(big, 1)):
             rows.append((s, fit_size(s, 560, 142, "display", 2, 60), 448 + k * 136))
     else:
-        kicker = title.upper()
+        kicker = card.get("kicker", title.upper())
         parts = split(big, 2)
         sizes = (104, 142) if len(parts) > 1 else (142,)
         for k, s in enumerate(parts):
             rows.append((s, fit_size(s, 560, sizes[min(k, len(sizes) - 1)],
                                      "display", 2, 60), 312 + k * 136))
-    text(lay, (64, 240), kicker, fit_size(kicker, 900, 24, "body", 1, 14), fg[:3] + (165,))
+    if kicker: text(lay, (64, 240), kicker, fit_size(kicker, 900, 24, "body", 1, 14), fg[:3] + (165,))
     for s, f, y in rows:
         text(lay, (64, y), s, f, fg)
     sub = card.get("sub") or ""

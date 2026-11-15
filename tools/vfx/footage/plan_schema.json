@@ -86,7 +86,9 @@
       "properties": {
         "id": {"type": "string", "pattern": "^[a-zA-Z0-9_-]+$"},
         "type": {
-          "enum": ["chu_sau_dau", "tuong_chu", "chu_roi", "icon_dap", "the_pip", "the_qr"]
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "description": "Loai hieu ung: phai co trong mot file tools/vfx/footage/catalog/*.json va co ham ve trong fx_registry."
         },
         "t0": {"type": "number", "minimum": 0},
         "t1": {"type": "number", "exclusiveMinimum": 0},
@@ -163,6 +165,37 @@
           "then": {"required": ["url", "title"]}
         }
       ]
+    },
+    "layout_box": {
+      "type": "object",
+      "description": "Hop trong <tag>-layout.json do describe() cua renderer tra ra. kind=\"bg\" la hop phu toan khung (nen); hop thuong de trong kind.",
+      "required": ["name", "x", "y", "w", "h"],
+      "properties": {
+        "name": {"type": "string"},
+        "x": {"type": "number"},
+        "y": {"type": "number"},
+        "w": {"type": "number"},
+        "h": {"type": "number"},
+        "layer": {"enum": ["behind", "front"]},
+        "kind": {"enum": ["text", "card", "pip", "bg"]}
+      }
+    },
+    "layout_event": {
+      "type": "object",
+      "description": "Mot su kien trong <tag>-layout.json. fullframe lay tu catalog cua loai do (true = hieu ung phu toan khung hinh); su kien khong co renderer bi bo qua nen khong co fullframe/boxes.",
+      "required": ["id", "type", "t0", "t1"],
+      "properties": {
+        "id": {"type": "string"},
+        "type": {"type": "string"},
+        "t0": {"type": "number"},
+        "t1": {"type": "number"},
+        "fullframe": {"type": "boolean"},
+        "pip": {"type": ["object", "null"]},
+        "theme": {"enum": ["claude", "deepseek", "sokinl"]},
+        "layout": {"type": "string"},
+        "skipped": {"type": "boolean"},
+        "boxes": {"type": "array", "items": {"$ref": "#/$defs/layout_box"}}
+      }
     }
   }
 }

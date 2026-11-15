@@ -92,7 +92,7 @@ def draw_tuong_chu(img, t, ev, ctx):
 # ---------------- chữ rơi: rơi tại words[].t, nảy 2 lần, đáp ở ngực ----------------
 def _drop_plan(ev, ctx):
     a = anchors(ctx)
-    chest = max(1000, min(a["shoulder"] + 96, H - 320))
+    chest = max(1080, min(a["shoulder"] + 96, H - 320))  # quay sát: đáp dưới cằm
     out = []
     for k, w in enumerate(ev["words"]):
         ts = float(w["t"])

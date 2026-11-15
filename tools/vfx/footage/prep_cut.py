@@ -7,6 +7,9 @@ import json
 import subprocess
 from pathlib import Path
 
+import prep_edits
+import prep_hdr
+
 SPEED = 1.12
 FPS = 30
 W, H = 1080, 1920
@@ -27,9 +30,11 @@ def probe_duration(path):
     return float(out.decode().strip())
 
 
-def plan(words, total, fps=FPS, speed=SPEED):
+def plan(words, total, fps=FPS, speed=SPEED, edits=()):
     """Chia words (đã sửa) thành đoạn liền mạch; trả về segments + words thuộc đoạn."""
-    kept = [w for w in words if _norm(w["w"]) not in FILLERS and w["e"] > w["s"]]
+    kept = [w for w in words
+            if _norm(w["w"]) not in FILLERS and w["e"] > w["s"]
+            and not prep_edits.inside((w["s"] + w["e"]) / 2.0, edits)]
     groups, cur = [], []
     prev_end = None
     for w in kept:
@@ -45,13 +50,20 @@ def plan(words, total, fps=FPS, speed=SPEED):
     for gi, g in enumerate(groups):
         s = max(0.0, g[0]["s"] - PAD_S)
         e = min(total, g[-1]["e"] + PAD_E)
+        se = prep_edits.trim(s, e, edits)
+        if se is None:
+            continue
+        s, e = se
         if segs and s < segs[-1]["src_end"]:
             s = segs[-1]["src_end"]
         if e - s < MIN_SEG:
             e = min(total, s + MIN_SEG)
-        if e - s <= 0.05:
+        se = prep_edits.trim(s, e, edits)
+        if se is None or se[1] - se[0] <= 0.05:
             continue
-        segs.append({"words": g, "src_start": round(s, 3), "src_end": round(e, 3)})
+        s, e = se
+        segs.append({"words": [w for w in g if s <= (w["s"] + w["e"]) / 2.0 <= e],
+                     "src_start": round(s, 3), "src_end": round(e, 3)})
     # không để đoạn trước tràn sang đoạn sau
     for i in range(len(segs) - 1):
         lim = segs[i + 1]["src_start"]
@@ -78,9 +90,14 @@ def _run(cmd):
     subprocess.run([str(c) for c in cmd], check=True, stdin=subprocess.DEVNULL)
 
 
-def encode(src, prep, info, segs, speed=SPEED, fps=FPS):
+def encode(src, prep, info, segs, speed=SPEED, fps=FPS, hdr=False):
     tmp = prep / "tmp"
     tmp.mkdir(parents=True, exist_ok=True)
+    # nguồn HDR: đóng dấu bt709 + bù tương phản. Tone map của AVFoundation ra ảnh
+    # hơi phẳng (p99-p1 ~144/255), bù nhẹ ở đây; nguồn SDR giữ y nguyên đường cũ.
+    tags = (["-color_primaries", "bt709", "-color_trc", "bt709",
+             "-colorspace", "bt709", "-color_range", "tv"] if hdr else [])
+    tune = ",eq=contrast=1.06:saturation=1.02" if hdr else ""
     vlist, alist = [], []
     for s, meta in zip(segs, info):
         i, n = meta["i"], meta["frames"]
@@ -90,11 +107,12 @@ def encode(src, prep, info, segs, speed=SPEED, fps=FPS):
         _run(["ffmpeg", "-y", "-v", "error", "-ss", "%.3f" % s["src_start"],
               "-t", "%.3f" % (s["src_end"] - s["src_start"]), "-i", src,
               "-vf", ("scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,"
-                      "setsar=1,setpts=(PTS-STARTPTS)/%s,fps=%d,"
-                      "tpad=stop_mode=clone:stop_duration=0.4") % (W, H, W, H, speed, fps),
+                      "setsar=1%s,setpts=(PTS-STARTPTS)/%s,fps=%d,"
+                      "tpad=stop_mode=clone:stop_duration=0.4")
+                     % (W, H, W, H, tune, speed, fps),
               "-frames:v", n, "-an", "-c:v", "libx264", "-crf", "16",
-              "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", fps,
-              "-video_track_timescale", "90000", vseg])
+              "-preset", "veryfast", "-pix_fmt", "yuv420p"] + tags +
+             ["-r", fps, "-video_track_timescale", "90000", vseg])
         _run(["ffmpeg", "-y", "-v", "error", "-ss", "%.3f" % s["src_start"],
               "-t", "%.3f" % (s["src_end"] - s["src_start"]), "-i", src, "-vn",
               "-af", ("atempo=%s,afade=t=in:st=0:d=0.010,"
@@ -124,15 +142,19 @@ def run(job, prep):
     if not cands:
         raise SystemExit("không thấy input/raw.*")
     words = json.load(open(prep / "words-raw.json", encoding="utf-8"))["words"]
-    total = probe_duration(cands[0])
-    info, segs = plan(words, total)
+    edits = prep_edits.load(job)
+    src_path, hdr = prep_hdr.ensure_sdr(cands[0], prep)
+    total = probe_duration(src_path)
+    info, segs = plan(words, total, edits=edits)
     if not info:
         raise SystemExit("không tạo được đoạn nào từ words-raw.json")
-    encode(cands[0], prep, info, segs)
+    encode(src_path, prep, info, segs, hdr=bool(hdr.get("hdr")))
     # mốc từ trên timeline mới
     out = []
     for meta, s in zip(info, segs):
         for w in s["words"]:
+            if prep_edits.inside((w["s"] + w["e"]) / 2.0, edits):
+                continue
             ns = meta["new_start"] + (w["s"] - s["src_start"]) / SPEED
             ne = meta["new_start"] + (w["e"] - s["src_start"]) / SPEED
             lo, hi = meta["new_start"], meta["new_start"] + meta["new_dur"]
@@ -147,6 +169,8 @@ def run(job, prep):
     json.dump({"duration": round(dur, 3), "frames": frames, "segments": info},
               open(prep / "segments.json", "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
-    print("cut: %d đoạn, %d từ, %.2fs -> %.2fs" % (len(info), len(out), total, dur))
+    print("cut: %d đoạn, %d từ, %.2fs -> %.2fs (edits %d, hdr %s)"
+          % (len(info), len(out), total, dur, len(edits), bool(hdr.get("hdr"))))
     return {"segments": len(info), "words_in": len(words), "words_out": len(out),
-            "duration": round(dur, 3), "frames": frames}
+            "duration": round(dur, 3), "frames": frames, "edits": len(edits),
+            "hdr": bool(hdr.get("hdr")), "src": str(src_path)}

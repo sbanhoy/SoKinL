@@ -9,7 +9,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter
 
-from lib_brand import F, W, WS, clamp, ease_out, fit_size, rgba, wrap
+from lib_brand import F, FPS, W, WS, clamp, ease_out, fit_size, wrap
+from lib_placeholder import card as _ph
 
 MAP = {"claude": "claude-icon.png", "deepseek": "deepseek-icon.png",
        "command-code": "commandcode-icon.png", "commandcode": "commandcode-icon.png",
@@ -17,6 +18,7 @@ MAP = {"claude": "claude-icon.png", "deepseek": "deepseek-icon.png",
 LAG = 4 / 30
 _LOGO = {}
 _ART = {}
+_ROW = {}
 
 
 def _file(plan, name):
@@ -44,16 +46,12 @@ def _logo(plan, name):
     return _LOGO[p]
 
 
-def _tile(logo, size=186, radius=48, pad=0.20):
+def _tile(logo, size=186, radius=48, pad=0.20, label=""):
     im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     d.rounded_rectangle([0, 0, size - 1, size - 1], radius=radius, fill=(255, 255, 255, 252))
     if logo is None:
-        d.rounded_rectangle([int(size * pad)] * 2 + [size - int(size * pad)] * 2,
-                            radius=radius // 2, fill=rgba("blue"))
-        d.text((size / 2, size / 2), "AI", font=F(int(size * 0.3), "display"),
-               fill=(255, 255, 255), anchor="mm")
-        return im
+        return _ph(label, size)
     inner = int(size * (1 - pad * 2))
     lg = logo.copy()
     k = min(inner / lg.width, inner / lg.height)
@@ -82,7 +80,7 @@ def _card(logo, name, role, w=490, h=230):
     im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(20)).crop((0, 0, w, h)))
     d = ImageDraw.Draw(im)
     d.rounded_rectangle([0, 0, w - 1, h - 1], radius=40, fill=(255, 255, 255, 250))
-    im.alpha_composite(_tile(logo, 96, 28, 0.18), (26, 66))
+    im.alpha_composite(_tile(logo, 96, 28, 0.18, label=name), (26, 66))
     d = ImageDraw.Draw(im)
     d.text((146, 82), name, font=fit_size(name, w - 180, 40, "display", 2, 24),
            fill=(11, 22, 56), anchor="lm")
@@ -115,16 +113,32 @@ def _centers(n):
         else [W // 2]
 
 
-def _pos(n, mode):
+def _row_y(ev, ctx):
+    """Hàng tile ở y=337; chạm đầu/người thì hạ xuống y=1000, vẫn trên phụ đề."""
+    if ev["id"] in _ROW:
+        return _ROW[ev["id"]]
+    y = 337
+    m = ctx["mask"](int(round((ev["t0"] + ev["t1"]) / 2 * FPS))) \
+        if ctx and ctx.get("mask") else None
+    if m is not None:
+        box = m.crop((110, 337, 970, 523))
+        h = box.histogram()
+        if sum(h[41:]) / max(1, box.width * box.height) > 0.15:
+            y = 1000
+    _ROW[ev["id"]] = y
+    return y
+
+
+def _pos(n, mode, y=337):
     if mode == "card":
         start = (W - (490 * n + 20 * (n - 1))) // 2
         return [(start + k * 510, 220) for k in range(n)]
-    return [(c - 93, 337) for c in _centers(n)]
+    return [(c - 93, y) for c in _centers(n)]
 
 
-def _boxes(ev):
+def _boxes(ev, ctx):
     items, mode = ev["items"], _mode(ev["items"])
-    pos = _pos(len(items), mode)
+    pos = _pos(len(items), mode, _row_y(ev, ctx))
     out = []
     for k, it in enumerate(items):
         x, y = pos[k]
@@ -132,7 +146,8 @@ def _boxes(ev):
         if mode == "tile":
             out += [{"name": "the-" + tag, "x": x, "y": y, "w": 186, "h": 186,
                      "layer": "front", "kind": "image"},
-                    {"name": "nhan-" + tag, "x": x - 32, "y": 528, "w": 250, "h": 62,
+                    {"name": "nhan-" + tag, "x": x - 32, "y": y + 191, "w": 250,
+                     "h": 62,
                      "layer": "front"}]
         else:
             out.append({"name": "the-" + tag, "x": x, "y": y, "w": 490, "h": 230,
@@ -142,7 +157,7 @@ def _boxes(ev):
 
 def draw_icon_dap(img, t, ev, ctx):
     items, mode = ev["items"], _mode(ev["items"])
-    pos = _pos(len(items), mode)
+    pos = _pos(len(items), mode, _row_y(ev, ctx))
     out = clamp((ev["t1"] - t) / 0.30)
     for k, it in enumerate(items):
         sc = _slam(t - ev["t0"] - k * LAG)
@@ -151,13 +166,13 @@ def draw_icon_dap(img, t, ev, ctx):
         logo = _logo(ctx["plan"], it.get("logo"))
         x, y = pos[k]
         if mode == "tile":
-            tile = _tile(logo)
+            tile = _tile(logo, label=it["label"])
             r = max(2, int(tile.width * sc))
             tile = tile.resize((r, r), Image.LANCZOS)
             cx = x + 93
-            img.alpha_composite(tile, (int(cx - r / 2), int(337 + 93 - r / 2)))
+            img.alpha_composite(tile, (int(cx - r / 2), int(y + 93 - r / 2)))
             lbl = _label(it["label"])
-            img.alpha_composite(lbl, (int(cx - lbl.width / 2), 528))
+            img.alpha_composite(lbl, (int(cx - lbl.width / 2), y + 191))
         else:
             a = clamp(out * 1.2)
             card = _card(logo, *((it["label"].split(":", 1) + [""])[:2]))
@@ -167,8 +182,8 @@ def draw_icon_dap(img, t, ev, ctx):
                 c = c.copy()
                 c.putalpha(c.getchannel("A").point(lambda v: int(v * a)))
             img.alpha_composite(c, (int(x + 245 - w_ / 2), int(y + 115 - h_ / 2)))
-    return _boxes(ev)
+    return _boxes(ev, ctx)
 
 
 def describe(ev, ctx):
-    return {"boxes": _boxes(ev)}
+    return {"boxes": _boxes(ev, ctx)}

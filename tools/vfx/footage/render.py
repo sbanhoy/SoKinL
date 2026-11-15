@@ -18,11 +18,11 @@ from PIL import Image
 import fx_captions
 import fx_registry
 import lib_audio
+import lib_watermark as wm
 import qc_sheet
 from lib_brand import BRAND, BRAND_PATH, FONTS, FPS, H, W, WS
 
 RENDERERS, HIDE_WM = fx_registry.RENDERERS, fx_registry.HIDE_WM
-WM_W, WM_X, WM_Y = 90, W - 64 - 90, 300
 _warned = set()
 _masks = {}
 
@@ -46,15 +46,12 @@ def ctx_at(i, base, ev, words, mask, plan):
     return {"brand": BRAND, "ev": ev, "words": words, "mask": mask,
             "graded_frame": base, "i": i, "plan": plan}
 
-def draw_watermark(img, t, events):
+def draw_watermark(img, t, events, sched):
     if any(e["type"] in HIDE_WM and e["t0"] <= t <= e["t1"] for e in events):
         return
-    ic = WM_COPY.resize((WM_W, int(WM_COPY.height * WM_W / WM_COPY.width)), Image.LANCZOS)
-    ic = ic.copy()
-    ic.putalpha(ic.getchannel("A").point(lambda v: int(v * 0.85)))
-    img.alpha_composite(ic, (WM_X, WM_Y))
+    wm.draw(img, t, sched)
 
-def frame_at(i, base, events, words, mask, plan, caps, style):
+def frame_at(i, base, events, words, mask, plan, caps, style, sched):
     t = i / FPS
     img = base.convert("RGBA")
     for ev in events:
@@ -67,7 +64,7 @@ def frame_at(i, base, events, words, mask, plan, caps, style):
                 print(f"CANH BAO: loai {ev['type']!r} chua co ham ve, bo qua", flush=True)
             continue
         fn(img, t, ev, ctx_at(i, base, ev, words, mask, plan))
-    draw_watermark(img, t, events)
+    draw_watermark(img, t, events, sched)
     fx_captions.draw(img, t, caps, style)
     return img.convert("RGB")
 
@@ -85,7 +82,8 @@ def decode(start_i, count, graded):
     p.stdout.close()
     p.wait()
 
-def encode(start_i, count, graded, words, events, plan, caps, style, dst, scale=None):
+def encode(start_i, count, graded, words, events, plan, caps, style, dst, sched,
+           scale=None):
     vf = ["-vf", f"scale={scale[0]}:{scale[1]}"] if scale else []
     enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                             "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-an", *vf,
@@ -95,7 +93,7 @@ def encode(start_i, count, graded, words, events, plan, caps, style, dst, scale=
     mask = make_mask_loader(plan["_matte"])
     done = 0
     for i, frame in enumerate(decode(start_i, count, graded), start=start_i):
-        out = frame_at(i, frame, events, words, mask, plan, caps, style)
+        out = frame_at(i, frame, events, words, mask, plan, caps, style, sched)
         enc.stdin.write(out.tobytes())
         done += 1
         if done % 150 == 0:
@@ -151,22 +149,23 @@ def main():
     caps = fx_captions.chunks(words, fx_captions._ranges(plan), fx_captions._the_ranges(plan))
     style = (plan.get("captions") or {}).get("style", "karaoke")
     grad, basev = prep / "graded.mp4", prep / "base.mp4"
+    dur = float(json.load(open(prep / "manifest.json"))["duration"])
+    total = int(round(dur * FPS))
+    sched = wm.schedule(make_mask_loader(prep / "matte"), total)
     if a.clip:
         ev = next((e for e in events if e["id"] == a.clip), None)
         if ev is None:
             sys.exit(f"khong thay su kien {a.clip}")
         i0 = max(0, int(round((ev["t0"] - 1) * FPS)))
-        i1 = min(int(round((ev["t1"] + 1) * FPS)), int(round(float(json.load(open(
-            prep / "manifest.json"))["duration"]) * FPS)))
+        i1 = min(int(round((ev["t1"] + 1) * FPS)), total)
         dst = out / f"clip-{a.clip}.mp4"
-        n = encode(i0, i1 - i0, grad, words, events, plan, caps, style, dst, (540, 960))
+        n = encode(i0, i1 - i0, grad, words, events, plan, caps, style, dst, sched,
+                   (540, 960))
         qc_sheet.stills(dst, out, a.clip, 6)
         print(f"CLIP {a.clip} {n} khung -> {dst}", flush=True)
         return
-    dur = float(json.load(open(prep / "manifest.json"))["duration"])
-    total = int(round(dur * FPS))
     tmp = out / f"_{a.tag}-video.mp4"
-    n = encode(0, total, grad, words, events, plan, caps, style, tmp)
+    n = encode(0, total, grad, words, events, plan, caps, style, tmp, sched)
     final = out / f"{a.tag}.mp4"
     audio = lib_audio.master(tmp, basev, final)
     tmp.unlink(missing_ok=True)
@@ -176,8 +175,7 @@ def main():
               "brand_fonts": {k: FONTS[k]["family"] for k in ("display", "body", "impact")},
               "fonts_used": [FONTS[k]["family"] for k in ("display", "body", "impact")],
               "normal_samples": normal_samples(events, dur),
-              "watermark": {"file": str(WS / "brand/sokinl/logo-icon.png"),
-                            "x": WM_X, "y": WM_Y, "w": WM_W},
+              "watermark": wm.layout(sched),
               "audio": audio, "frames": n, "seconds": round(time.time() - t_start, 1),
               "events": describe(events, words, make_mask_loader(prep / "matte"), plan),
               "captions": [{"t0": c["t0"], "t1": c["t1"], "y0": c["y0"], "y1": c["y1"],
@@ -187,8 +185,6 @@ def main():
     qc_sheet.build(final, out / f"{a.tag}-sheet.jpg", layout)
     print(f"RENDER DONE {n} khung {time.time() - t_start:.1f}s -> {final} {audio}",
           flush=True)
-
-WM_COPY = Image.open(WS / "brand/sokinl/logo-icon.png").convert("RGBA")
 
 if __name__ == "__main__":
     main()

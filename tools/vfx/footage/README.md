@@ -46,3 +46,24 @@ PATH đã thêm `/opt/homebrew/bin` nên chạy được qua SSH không màn hì
 - Phiên DSH bị sandbox chặn ghi `~/.dsh` thì chạy `DSH_HOME=/tmp/dsh-home-f1c make.sh …`
   (bản sao profile headless, không in khoá). Máy không sandbox thì để mặc định.
 - Mỗi lúc một render nặng toàn máy; đừng chạy song song với kit/hyperframes.
+
+## Thêm một hiệu ứng mới (1 file fx + 1 file catalog)
+
+Không sửa file chung, không đăng ký tay ở đâu. Hai file, một loại:
+
+| Bước | File | Nội dung |
+|---|---|---|
+| 1 | `catalog/<nhóm>.json` | `{"<type>": {"required": [...], "big": true|false, "fullframe": true|false, "nontech_id": <số trong bộ 36 hoặc null>, "desc": "..."}}` |
+| 2 | `fx_<nhóm>.py` | `RENDERERS = {"<type>": draw_fn}`; thêm `describe(ev, ctx)` trả `{"boxes": [...]}` nếu muốn có layout |
+
+- `fx_registry.py` tự quét mọi `fx_*.py` khi import. Module khai `RENDERERS` thì lấy
+  đúng bảng đó; module kiểu cũ chỉ có `draw_<type>` thì suy loại từ tên hàm. Trùng
+  một `type` ở hai module là lỗi cấu hình, registry in rõ hai tên module.
+- `validate_plan.py` đọc mọi `catalog/*.json`: loại không có trong danh mục, thiếu
+  trường `required`, hoặc loại `big: true` có chữ số trong trường chữ mà thiếu
+  `sources` đều là lỗi. Luật chồng nhau 0,6 s chỉ áp cho loại `big: true`.
+- `big: true` = hiệu ứng lớn đè lên khung hình: không đặt chữ lên vùng mặt, và hai
+  loại `big` không được chồng nhau quá 0,6 s.
+- Layout `<tag>-layout.json` gắn `fullframe` cho từng sự kiện theo catalog. Hộp
+  `kind: "bg"` là hộp phủ toàn khung, dành cho hiệu ứng nền (đổi nền, filter,
+  chuyển cảnh); hộp chữ/thẻ để trống `kind` hoặc `text`/`card`/`pip`.

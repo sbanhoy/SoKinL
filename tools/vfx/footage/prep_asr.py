@@ -11,6 +11,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+import prep_edits
+from prep_fixes import apply_fixes  # noqa: E402,F401
+
 HERE = Path(__file__).resolve().parent
 PUNCT = ",.!?;:\"'()[]…-–—"
 WHISPER = os.environ.get("WHISPER_BIN", "/opt/homebrew/bin/whisper")
@@ -79,43 +82,6 @@ def apply_glossary(words, glossary):
     return words, changes
 
 
-def apply_fixes(words, fixes):
-    """fixes.json: [{"src":[s0,s1],"text":"..."}] - thay lời trong khoảng giây gốc."""
-    changes = []
-    for fx in fixes or []:
-        try:
-            s0, s1 = float(fx["src"][0]), float(fx["src"][1])
-        except (KeyError, IndexError, TypeError, ValueError):
-            continue
-        text = str(fx.get("text", "")).strip()
-        if not text:
-            continue
-        idx = [i for i, w in enumerate(words)
-               if s0 <= (w["s"] + w["e"]) / 2.0 <= s1]
-        if idx:
-            a, b = idx[0], idx[-1]
-            span_s, span_e = words[a]["s"], words[b]["e"]
-            old = " ".join(words[i]["w"] for i in idx)
-            words = words[:a] + words[b + 1:]
-        else:
-            span_s, span_e = s0, s1
-            old = "<không có từ>"
-        span_s, span_e = max(0.0, span_s), max(span_s + 0.05, span_e)
-        toks = text.split()
-        step = (span_e - span_s) / max(1, len(toks))
-        new = []
-        for k, tok in enumerate(toks):
-            new.append({"w": tok, "s": round(span_s + k * step, 3),
-                        "e": round(span_s + (k + 1) * step, 3)})
-        # chèn đúng vị trí theo thời gian
-        pos = 0
-        while pos < len(words) and words[pos]["s"] < span_s:
-            pos += 1
-        words = words[:pos] + new + words[pos:]
-        changes.append("fix %.2f-%.2f %s -> %s" % (s0, s1, old, text))
-    return words, changes
-
-
 def extract_audio(src, dst):
     dst.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-vn", "-ac", "1",
@@ -161,8 +127,15 @@ def run(job, prep):
     if not cands:
         raise SystemExit("không thấy input/raw.mp4|mov|mkv trong %s" % src)
     wav = prep / "audio16k.wav"
-    extract_audio(cands[0], wav)
-    j = transcribe(wav, prep / "asr-whisper")
+    if not wav.exists() or wav.stat().st_mtime < cands[0].stat().st_mtime:
+        extract_audio(cands[0], wav)
+    cached = sorted((prep / "asr-whisper").glob("*.json"),
+                    key=lambda p: p.stat().st_mtime) if (prep / "asr-whisper").exists() else []
+    if cached and not os.environ.get("FORCE_ASR") and cached[-1].stat().st_mtime >= wav.stat().st_mtime - 1:
+        j = cached[-1]
+        print("asr: dùng lại %s (xoá file hoặc FORCE_ASR=1 để chạy lại whisper)" % j.name, flush=True)
+    else:
+        j = transcribe(wav, prep / "asr-whisper")
     doc = json.load(open(j, encoding="utf-8"))
     words = flatten(doc)
     glossary = load_glossary(HERE / "glossary.json")
@@ -171,10 +144,16 @@ def run(job, prep):
     fp = src / "fixes.json"
     if fp.exists():
         fixes = json.load(open(fp, encoding="utf-8"))
-    words, fchanges = apply_fixes(words, fixes)
+    edits = prep_edits.load(src)
+    words, fchanges = apply_fixes(words, fixes, edits)
+    words, dropped = prep_edits.drop_words(words, edits)
+    echanges = (["edit bỏ %d từ trong %d khoảng (%.2fs)"
+                 % (dropped, len(edits), sum(b - a for a, b in edits))] if dropped else [])
     json.dump({"words": words}, open(raw, "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
-    print("asr: %d từ, %d sửa glossary, %d fixes" % (len(words), len(gchanges), len(fchanges)))
-    for c in (gchanges + fchanges)[:20]:
+    print("asr: %d từ, %d sửa glossary, %d fixes, %d edits"
+          % (len(words), len(gchanges), len(fchanges), len(edits)))
+    for c in (gchanges + fchanges + echanges)[:20]:
         print("  ", c)
-    return {"words": len(words), "glossary_fixes": len(gchanges), "fixes": len(fchanges)}
+    return {"words": len(words), "glossary_fixes": len(gchanges), "fixes": len(fchanges),
+            "edits": len(edits)}

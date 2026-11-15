@@ -146,9 +146,22 @@ if (want("units")) {
     rec("textUnits: có tiêu đề, lời đọc, chữ màn hình, lines[].text (gộp khoảng trắng)", u.includes("Wi-Fi 7 khác gì") && u.includes("Wi-Fi 7 chạm 46 Gbps.") && u.includes("46 Gbps") && u.includes("Câu một có khoảng trắng"), r.e || S(u));
     rec("textUnits: không trùng, không rỗng", u.length >= 4 && u.length === new Set(u).size && !u.some((x) => !String(x).trim()), S(u));
     const bd = u.find((x) => /Tối đa/.test(x) && /46/.test(x));
-    rec("textUnits: bảng của script → 1 đơn vị \"Tối đa 46 Gbps\" (không lấy at/tone/type)", bd === "Tối đa 46 Gbps", S(u));
+    rec("textUnits: bảng của script → \"<chữ màn hình> · Tối đa 46 Gbps\" (chữ màn hình làm tiêu đề bảng; không lấy at/tone/type)", bd === "46 Gbps · Tối đa 46 Gbps", S(u));
     const sbu = u.find((x) => /Wi-Fi 6/.test(x) && /9\.6/.test(x));
     rec("textUnits: bảng storyboard → đơn vị có \"Wi-Fi 6\" + 9.6 + Gbps, không có dim/1", !!sbu && /Gbps/.test(sbu) && !/dim/.test(sbu) && !/\b1\b/.test(sbu.replace("9.6", "")), S(u));
+    rec("textUnits: mục bảng storyboard mang tiêu đề cảnh (header chuỗi) phía trước: \"Tốc độ · …\"", !!sbu && sbu.startsWith("Tốc độ · "), S(u));
+  }
+  {
+    // dựng thật 15/11 10:22 (Wi-Fi 7 lần 3): thanh số 9,6 / 46 Gbps nằm dưới tiêu đề "Thông lượng tối đa" → không được báo thiếu "tối đa";
+    // storyboard đã dựng có audioDuration/sceneDuration (3.54, 6.72…) → không phải chữ người xem thấy.
+    const sb = { scenes: [{ id: "s06", type: "bars", header: { text: "Thông lượng tối đa" }, items: [{ label: "Wi-Fi 6", num: 9.6, dec: 1, suffix: " Gbps" }, { label: "Wi-Fi 7", num: 46, suffix: " Gbps" }], audioDuration: 3.54, sceneDuration: 4.04, voiceStart: 21.5 }] };
+    const r = safe(() => h.textUnits({ scenes: [] }, sb));
+    const u = r.v || [];
+    rec("textUnits: header {text} làm tiền tố cho mục bảng (\"Thông lượng tối đa · Wi-Fi 6 9.6 Gbps\")", u.includes("Thông lượng tối đa · Wi-Fi 6 9.6 Gbps") && u.includes("Thông lượng tối đa · Wi-Fi 7 46 Gbps"), r.e || S(u));
+    rec("textUnits: không lấy audioDuration/sceneDuration/voiceStart", !u.some((x) => /3\.54|4\.04|21\.5/.test(x)), S(u));
+    rec("textUnits: header vẫn là 1 đơn vị riêng, không lặp \"X · X\"", u.includes("Thông lượng tối đa") && !u.some((x) => /Thông lượng tối đa · Thông lượng tối đa/.test(x)), S(u));
+    const p = safe(() => h.hedgeProblems([{ text: "Wi-Fi 6 có thông lượng dữ liệu tối đa 9,6 Gbps; Wi-Fi 7 có thông lượng tối đa 46 Gbps." }], u));
+    rec("hedgeProblems trên đơn vị có tiêu đề \"… tối đa\" → không báo oan 9,6/46", Array.isArray(p.v) && p.v.length === 0, p.e || S(p.v));
   }
 
 }

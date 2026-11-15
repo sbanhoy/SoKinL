@@ -34,6 +34,8 @@ export const UNIT_SKIP = new Set([
   "at", "atB", "focus", "type", "id", "tone", "tagTone", "valueTone", "icon", "src", "logo", "side",
   "transition", "accent", "word", "dim", "opt", "dec", "delay", "dur", "x", "y", "w", "h", "size", "color",
   "start", "end", "duration", "time", "t0", "t1", "index", "order", "layer", "z", "scale", "opacity", "rotate",
+  // storyboard đã dựng (build-timeline) có thời lượng từng cảnh — không phải chữ người xem thấy; header lo riêng (xem textUnits)
+  "audioDuration", "sceneDuration", "voiceStart", "voiceEnd", "startTime", "endTime", "offset", "gap", "header",
 ]);
 
 /**
@@ -179,6 +181,13 @@ export function hedgedNumbers(factText) {
  *  - bảng: scene.board của script và mọi scene của storyboard.scenes → đi đệ quy; với MỖI object thuần: nối các giá trị
  *    nguyên thuỷ (string|number) trực tiếp của nó có khoá KHÔNG thuộc UNIT_SKIP, theo thứ tự khoá, cách nhau 1 dấu cách
  *    → 1 đơn vị nếu có chữ số.  {label:"Tối đa", num:46, suffix:" Gbps", at:"chạm"} → "Tối đa 46 Gbps"
+ *  - TIÊU ĐỀ BẢNG (Claude thêm 15/11 sau dựng thật: thanh "9,6 Gbps" nằm dưới tiêu đề "Thông lượng tối đa" bị báo oan):
+ *    headerText(v) = v.header nếu là chuỗi, hoặc v.header.text nếu là chuỗi, ngược lại "".
+ *    Khi đi vào object có headerText khác rỗng: add(headerText) thành 1 đơn vị riêng, KHÔNG đi đệ quy vào khoá "header",
+ *    và mọi đơn vị con (của object đó và con cháu) có tiền tố `${tiêu đề} · `. Tiêu đề gần nhất thắng.
+ *    Bảng của cảnh script chưa có header thì lấy on_screen_text của cảnh làm tiêu đề (studio dùng nó làm header).
+ *    {header:{text:"Thông lượng tối đa"}, items:[{label:"Wi-Fi 6", num:9.6, suffix:" Gbps"}]}
+ *      → "Thông lượng tối đa", "Thông lượng tối đa · Wi-Fi 6 9.6 Gbps"
  */
 export function textUnits(script, storyboard = null) {
   const out = [];
@@ -187,19 +196,26 @@ export function textUnits(script, storyboard = null) {
     const t = s.replace(/\s+/g, " ").trim();
     if (t && !out.includes(t)) out.push(t);
   };
-  const walk = (v) => {
+  const headerText = (v) =>
+    typeof v?.header === "string" ? v.header : typeof v?.header?.text === "string" ? v.header.text : "";
+  const walk = (v, ctx = "") => {
     if (Array.isArray(v)) {
-      for (const x of v) walk(x);
+      for (const x of v) walk(x, ctx);
       return;
     }
     if (!v || typeof v !== "object") return;
+    const h = headerText(v).replace(/\s+/g, " ").trim();
+    if (h) {
+      add(h);
+      ctx = h;
+    }
     const parts = Object.entries(v)
       .filter(([k, x]) => !UNIT_SKIP.has(k) && (typeof x === "string" || typeof x === "number"))
       .map(([, x]) => String(x));
     const s = parts.join(" ");
-    if (/\d/.test(s)) add(s);
-    for (const x of Object.values(v)) {
-      if (x && typeof x === "object") walk(x);
+    if (/\d/.test(s)) add(ctx ? `${ctx} · ${s}` : s);
+    for (const [k, x] of Object.entries(v)) {
+      if (k !== "header" && x && typeof x === "object") walk(x, ctx);
     }
   };
   add(script?.title);
@@ -214,10 +230,14 @@ export function textUnits(script, storyboard = null) {
     if (Array.isArray(sc.lines)) {
       for (const l of sc.lines) add(l?.text);
     }
-    if (sc.board) walk(sc.board);
+    if (sc.board)
+      walk(
+        sc.board,
+        typeof sc.on_screen_text === "string" ? sc.on_screen_text.replace(/\s+/g, " ").trim() : "",
+      );
   }
   if (Array.isArray(storyboard?.scenes)) {
-    for (const sc of storyboard.scenes) walk(sc);
+    for (const sc of storyboard.scenes) walk(sc, "");
   }
   return out;
 }

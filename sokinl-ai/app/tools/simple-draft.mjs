@@ -23,6 +23,7 @@ import { validateDraft } from "./draft-validate.mjs";
 import { boardPromptSpec, listedOptions, normalizeTechBoard, normalizeOptionCompareBoard, fixCountWords, cleanAnchors, spokenTokens } from "./board-contract.mjs";
 import { factsMarkdown } from "./research.mjs";
 import { hedgeProblems, overclaimProblems, textUnits, unsourcedNumbers } from "./hedge.mjs";
+import { patchDraft } from "./draft-patch.mjs";
 
 // Tên nền tảng là tên riêng: người bán nói "nhắn Zalo", "đặt trên Shopee", "đăng TikTok" thì
 // phải giữ nguyên. Trước đây 3 luật dưới viết lại thành "nhắn tin"/"sàn"/"video ngắn" nên câu
@@ -1579,7 +1580,7 @@ export function availableSfxIds(dir) {
   return [...ids];
 }
 
-export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 30, timeoutMs = 180000, product = null, llm = null, reviewFeedback = "" }) {
+export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 30, timeoutMs = 180000, product = null, llm = null, reviewFeedback = "", patch = false }) {
   if (!dir) throw new Error("thiếu --project: cần đường dẫn thư mục project (ví dụ --project ./ten-project)");
   if (!existsSync(dir)) throw new Error(`thư mục project không tồn tại: ${dir} — tạo project trước rồi mới viết nháp (không tự tạo để tránh ghi nhầm chỗ)`);
   // Nhóm 12 (fail-analysis): quickstart ghi data/script.json khi project chưa có data/ → ENOENT.
@@ -1679,9 +1680,24 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
           ? async (messages) => llm(messages)
           : async (messages) => callGemmaChat(messages, { caller: "simple-draft", maxTokens: DRAFT_MAX_TOKENS, timeoutMs });
         const attempts = [];
+        let patchedDraft = false;
         let feedback = String(reviewFeedback || "").trim().slice(0, 1500);
 
-        for (let attempt = 0; attempt < DRAFT_MAX_LLM_CALLS; attempt++) {
+        if (patch) {
+          const prevParsed = readJson(path.join(dir, "data/draft-parsed.json"), null);
+          if (prevParsed && Array.isArray(prevParsed.scenes) && prevParsed.scenes.length >= 3) {
+            const fixed = await patchDraft({ prev: prevParsed, feedback: String(reviewFeedback || ""), factsBlock, generate });
+            if (fixed) {
+              patchedDraft = true;
+              llmEngine = "gateway:deepseek-v4.1-flash";
+              const checked = evaluateDraftAttempt(fixed.parsed, { budget, sceneCount, prompt, mandatorySpecs, facts: Array.isArray(research?.facts) ? research.facts : [], sourceText: product ? JSON.stringify(product) : "" });
+              attempts.push({ parsed: checked.scenes.length ? { ...fixed.parsed, scenes: checked.scenes } : fixed.parsed, ...checked });
+              console.warn(`[simple-draft] Sửa khoanh vùng (không viết lại toàn bộ): ${fixed.changed.join(", ")}`);
+            }
+          }
+        }
+
+        for (let attempt = 0; attempt < DRAFT_MAX_LLM_CALLS && !patchedDraft; attempt++) {
           // Danh sách lựa chọn đã chốt số cảnh: bỏ dàn ý planShortform để prompt không mâu thuẫn số cảnh.
           const promptPlan = listedOverride ? null : plan;
           const userPrompt = buildDraftUserPrompt({ kit, intent, sceneCount, prompt, feedback, mandatoryTokens, plan: promptPlan, factsBlock, budget, story });
@@ -1716,6 +1732,7 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
 
         draftMeta.calls = attempts.length;
         const best = pickBestDraftAttempt(attempts);
+        if (best?.parsed) { try { writeFileSync(path.join(dir, "data/draft-parsed.json"), JSON.stringify(best.parsed, null, 1)); } catch {} }
         draftMeta.hard_errors = best ? best.hard : [];
         draftMeta.soft_errors = best ? best.soft : [];
         draftMeta.viral_score = best?.viral ? { score: best.viral.score, max: best.viral.max, ok: best.viral.ok } : null;
@@ -2055,6 +2072,7 @@ async function runCli() {
   const kit = val("--kit", "farm");
   const prompt = val("--prompt", "").trim();
   const reviewFeedback = val("--feedback", "").trim();
+  const patch = args.includes("--patch");
   const runtime = Number(val("--runtime", "30")) || 30;
   const timeoutMs = Number(val("--timeout", "180000")) || 180000;
   let product = null;
@@ -2066,7 +2084,7 @@ async function runCli() {
       console.warn("[simple-draft] --product không phải JSON hợp lệ — bỏ qua");
     }
   }
-  await draftProject({ dir, kit, prompt, runtime, timeoutMs, product, reviewFeedback });
+  await draftProject({ dir, kit, prompt, runtime, timeoutMs, product, reviewFeedback, patch });
 }
 
 const isMain = process.argv[1] && (path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url)) || process.argv[1].endsWith("simple-draft.mjs"));

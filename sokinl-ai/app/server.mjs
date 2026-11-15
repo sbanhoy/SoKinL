@@ -838,6 +838,7 @@ runner.registerCustom("content-review", async (ctx) => {
         path.join(APP_DIR, "tools", "simple-draft.mjs"), "--project", dir, "--kit", kitId,
         "--prompt", prompt || detail.title || kitId,
         "--feedback", `Bản trước bị duyệt nội dung chặn: ${review.blocking.join("; ")}`.slice(0, 1500),
+        "--patch",
         "--runtime", draftRuntimeArg(dir),
       ],
       { cwd: dir, env: envFor(), timeout: 6 * 60 * 1000 },

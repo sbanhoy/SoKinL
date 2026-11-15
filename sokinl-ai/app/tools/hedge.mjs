@@ -80,6 +80,9 @@ export function numbersIn(text) {
     if (unitTok === "") {
       unitTok = (s.slice(end).match(/^\s+(\S+)/) || [])[1] || "";
     }
+    if (/^[-–—~\/]+$/.test(unitTok) || /^(tới|đến)$/.test(unitTok.toLowerCase())) {
+      unitTok = "";
+    }
     let unit = unitTok.toLowerCase().replace(/[,.;:!?)"'”]+$/, "");
     if (/^\d/.test(unit)) unit = "";
     out.push({ raw, num: normNum(raw), unit, start, end });
@@ -146,6 +149,7 @@ export function hedgedNumbers(factText) {
   const out = [];
   for (let i = 0; i < nums.length; i++) {
     const n = nums[i];
+    if (text[n.start - 1] === "(") continue;
     const before = text.slice(0, n.start);
     const sentMatches = [...before.matchAll(/[.;!?]\s/g)];
     const sent = sentMatches.length ? sentMatches[sentMatches.length - 1] : null;

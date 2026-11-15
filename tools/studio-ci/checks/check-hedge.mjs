@@ -76,6 +76,10 @@ if (want("num")) {
     ["giảm 35%.", "35:%"],
     ["Xuất MP4 rồi đăng", ""],
     ["Có lúc 180.000 bản một tập", "180000:bản"],
+    // dựng thật 15/11 12:31 (pin lần 4): nguồn "300 - 500 chu kỳ", kịch bản "300 tới 500 chu kỳ" bị báo số tự thêm
+    ["cho 300 - 500 chu kỳ", "300: 500:chu"],
+    ["được 300 tới 500 chu kỳ", "300: 500:chu"],
+    ["đạt 1.000 đến 2.000 lần", "1000: 2000:lần"],
   ]) {
     const got = nums(t);
     rec(`numbersIn("${t}") → ${exp || "(không số)"}`, got === exp, got);
@@ -122,6 +126,12 @@ if (want("fact")) {
     const r = hn("Pin sạc đầy để ở 25°C một năm còn khoảng 80% dung lượng, để ở 40°C chỉ còn khoảng 65%.");
     const got = (r.v || []).map((x) => x.num);
     rec("hedgedNumbers: \"khoảng 80%, để ở 40°C\" → 80 và 65 có giới hạn, 25 và 40 KHÔNG", got.includes("80") && got.includes("65") && !got.includes("40") && !got.includes("25"), r.e || S(r.v));
+  }
+  {
+    // dựng thật 15/11 12:31: "điện áp thấp hơn (4V)" — "hơn" là so sánh, số trong ngoặc là chú thích → không phải giới hạn của 4
+    const r = hn("Sạc với điện áp thấp hơn (4V) giúp pin đạt khoảng 1.000 - 2.000 chu kỳ.");
+    const got = (r.v || []).map((x) => x.num);
+    rec("hedgedNumbers: số ngay sau \"(\" (chú thích) không nhận giới hạn của chữ trước; 1.000 vẫn có \"khoảng\"", Array.isArray(r.v) && !got.includes("4") && got.includes("1000"), r.e || S(r.v));
   }
   {
     const r = hn("Pin có thể đạt hơn 1.000 chu kỳ.");
@@ -278,6 +288,8 @@ if (want("unsrc")) {
     rec("unsourcedNumbers: cùng số lặp → 1 lỗi", (r3.v || []).length === 1, r3.e || S(r3.v));
     const r4 = us(["sau 2 năm"], []);
     rec("unsourcedNumbers: không có fact → []", Array.isArray(r4.v) && r4.v.length === 0, r4.e || S(r4.v));
+    const r6 = us(["Sạc đầy chỉ được 300 tới 500 chu kỳ.", "Sạc tới 4V thôi, pin chịu được 1.000 tới 2.000 chu kỳ."], [{ text: "Sạc đúng 4,2V cho 300 - 500 chu kỳ; sạc 4V giúp pin đạt 1.000 - 2.000 chu kỳ." }], "");
+    rec("unsourcedNumbers: \"300 tới 500\" khớp nguồn \"300 - 500\" (ca thật 15/11 12:31) → không báo", Array.isArray(r6.v) && r6.v.length === 0, r6.e || S(r6.v));
     const r5 = us(Array.from({ length: 8 }, (_, i) => `${i + 11} km`));
     rec("unsourcedNumbers: tối đa 6 lỗi", (r5.v || []).length === 6, r5.e || S(r5.v));
   }

@@ -145,3 +145,6 @@ anh/
 
 # symlink node_modules của tools/desk (trỏ sang hypit-lab/probe)
 tools/desk/node_modules
+
+# project mẫu dựng lại bằng tools/core/make-fixture-tech-sparse.sh (check-overlays4)
+kits/fixture-tech-sparse-9x16/

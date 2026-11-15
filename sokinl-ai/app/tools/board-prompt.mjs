@@ -16,6 +16,7 @@ export function boardPromptSpec(kit, { sceneCount = 5 } = {}) {
       '- Cảnh đầu: {"type":"title","title":"…","sub":"…"}.',
       '- Cảnh cuối: {"type":"outro","question":"…","cta":"…"}.',
       '- Cảnh giữa: chọn 1 loại hợp nội dung; các cảnh giữa phải dùng ít nhất 2 loại khác nhau:',
+      '  + Cảnh giữa thêm "header":{"text":"≤ 28 ký tự"} nêu ý chính của cảnh, không trùng chữ đã có trên bảng.',
       '  + compare: so 2 thứ {"a":{"name":"…"},"b":{"name":"…"},"rows":[{"a":"…","b":"…","at":"…"}]}',
       '  + flow: 2-5 bước hoặc nguyên nhân → kết quả {"steps":[{"label":"…","at":"…"}]}',
       '  + stat: 1 con số {"label":"…","value":42,"suffix":"…","at":"…"} CHỈ khi lời đọc cảnh đó nói đúng số ấy',
@@ -24,6 +25,7 @@ export function boardPromptSpec(kit, { sceneCount = 5 } = {}) {
       '  + stack: 2-5 dòng thông số {"rows":[{"label":"…","value":"…","at":"…"}]}',
       '  + segments: chỉ dùng cho mã/định danh.',
       '- Mỗi "at" là MỘT từ có trong voiceover của chính cảnh đó, để mục hiện ra đúng lúc từ ấy được đọc.',
+      '- Bảng nên đủ 3-4 mục khi nội dung cho phép (flow 3-4 bước, stack 3-4 dòng, compare 2-3 dòng); thêm "chips":[{"text":"…","at":"…"}] hoặc "note" ở chân nếu hợp.',
       '- Chữ trên bảng ≤ 28 ký tự, cụ thể theo nội dung; cấm chữ chung chung ("Chi tiết", "Tổng quan", "Xử lý", "Phần 2"). Không bịa số.',
     ].join("\n");
   }

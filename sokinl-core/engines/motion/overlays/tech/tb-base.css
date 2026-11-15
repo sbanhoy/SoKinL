@@ -24,6 +24,13 @@ em { font-style: normal; color: var(--em, var(--amber)); }
 
 /* ---------- stage band ---------- */
 .scene { position: absolute; inset: 0; }
+/* Vòng 4 (c21): bảng MỎNG — scene có ≤ 2 mục chính và không chân mang class .tb-few (đặt trong tb-dom.js).
+   Bảng mỏng gom nội dung vào giữa băng thay vì đẩy mục đầu lên đỉnh / mục cuối xuống đáy. Bảng đầy đặn
+   không có class này nên giữ nguyên bố cục vòng 2–3. */
+.tb-board.tb-few { justify-content: center; }
+.tb-board.tb-few > .tb-col { height: auto; }
+/* bù header nằm trên băng: tâm khối nội dung ~y862, cùng tâm với cảnh không header (320-1424 -> 872) */
+.tb-board.tb-few.has-hdr { padding-bottom: 130px; }
 .tb-board { position: absolute; left: 60px; top: 320px; width: 960px; height: 1104px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
 .tb-board.has-hdr { top: 430px; height: 994px; }
 .tb-board.has-foot { height: 944px; }

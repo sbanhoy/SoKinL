@@ -336,6 +336,46 @@ if (want("num")) {
   common("số", sc, IN);
 }
 
+// ---------------------------------------------------------------- 4c. header: cảnh giữa tech có tiêu đề phụ (lớp thứ 2 của khung)
+// Khuôn kit: "a frame always carries a second and third layer: header + diagram + chips / note / source".
+// LLM thường không viết header → lấy chữ màn hình của CHÍNH cảnh đó (đã là cụm từ khoá 3–6 từ).
+if (want("header")) {
+  const IN = [
+    { id: "s01", voiceover: "Wi-Fi 7 khác Wi-Fi 6 thế nào?", on_screen_text: "Wi-Fi 7 vs Wi-Fi 6" },
+    { id: "s02", voiceover: "Wi-Fi 6 dùng kênh 160 MHz, còn Wi-Fi 7 lên 320 MHz.", on_screen_text: "Độ rộng kênh" },
+    { id: "s03", voiceover: "Tốc độ lý thuyết của Wi-Fi 7 là 46 Gbps.", on_screen_text: "Chi tiết" },
+    { id: "s04", voiceover: "Một băng nghẽn thì băng kia gánh, không rơi kết nối.", on_screen_text: "Băng kia gánh" },
+    { id: "s05", voiceover: "MLO gộp nhiều băng tần cùng lúc.", on_screen_text: "MLO là gì" },
+    { id: "s06", voiceover: "Bạn dùng Wi-Fi mấy?", on_screen_text: "Bạn dùng Wi-Fi mấy?" },
+  ];
+  const boards = [
+    { type: "title", title: "Wi-Fi 7 vs Wi-Fi 6" },
+    { type: "compare", a: { name: "Wi-Fi 6" }, b: { name: "Wi-Fi 7" }, rows: [{ a: "160 MHz", b: "320 MHz", at: "160" }] },
+    { type: "stat", label: "Tốc độ tối đa", value: 46, suffix: " Gbps", at: { value: "46" } },
+    { type: "flow", steps: [{ label: "Một băng nghẽn", at: "một" }, { label: "Băng kia gánh", at: "băng" }, { label: "Không rơi kết nối", at: "không" }] },
+    { type: "tree", header: { text: "Gộp băng tần" }, root: { text: "MLO" }, children: [{ title: "Băng 5 GHz", at: "gộp" }, { title: "Băng 6 GHz", at: "băng" }] },
+    { type: "outro", question: "Bạn dùng Wi-Fi mấy?", cta: "Bình luận nhé" },
+  ];
+  const out = bc.normalizeTechBoard({ scenes: IN, boards, title: "Wi-Fi 7", intent: "knowledge" });
+  const sc = out?.scenes || [];
+  const h = (i) => vis(txt(sc[i]?.header?.text ?? sc[i]?.header));
+  rec("header: cảnh giữa có chữ màn hình cụ thể → header = chữ màn hình", N(h(1)) === N("Độ rộng kênh"), String(JSON.stringify(sc[1]?.header)));
+  rec("header: chữ màn hình chung chung → không gắn header", !sc[2]?.header, String(JSON.stringify(sc[2]?.header)));
+  rec("header: chữ màn hình trùng 1 mục trên bảng → không gắn (khỏi lặp)", !sc[3]?.header, String(JSON.stringify(sc[3]?.header)));
+  rec("header: board đã có header → giữ header của board", N(h(4)) === N("Gộp băng tần"), String(JSON.stringify(sc[4]?.header)));
+  rec("header: cảnh đầu (title) và cảnh cuối (outro) không gắn header", !sc[0]?.header && !sc.at(-1)?.header);
+  common("header", sc, IN);
+  // Chữ trên bảng đã chèn U+2060 sau "-" ("Wi-⁠Fi 7") vẫn phải nhận ra trùng với chữ màn hình "Wi-Fi 7".
+  const IN2 = [
+    { id: "a1", voiceover: "So hai chuẩn Wi-Fi.", on_screen_text: "Hai chuẩn" },
+    { id: "a2", voiceover: "Wi-Fi 7 mở kênh 320 MHz.", on_screen_text: "Wi-Fi 7" },
+    { id: "a3", voiceover: "Bạn chọn chuẩn nào?", on_screen_text: "Bạn chọn chuẩn nào?" },
+  ];
+  const B2 = [null, { type: "compare", a: { name: "Wi-Fi 7" }, b: { name: "Wi-Fi 6" }, rows: [{ a: "320 MHz", b: "160 MHz", at: "320" }] }, null];
+  const o2 = bc.normalizeTechBoard({ scenes: IN2, boards: B2, title: "Hai chuẩn", intent: "knowledge" });
+  rec("header: chữ màn hình trùng chữ bảng có U+2060 (\"Wi-Fi 7\") → không gắn", !o2?.scenes?.[1]?.header, String(JSON.stringify(o2?.scenes?.[1]?.header)));
+}
+
 // ---------------------------------------------------------------- 5. option-compare: dữ liệu tốt
 const OC_IN = [
   { id: "s01", voiceover: "Ba lựa chọn dựng video cho người mới: CapCut, Premiere và AI editor.", on_screen_text: "Chọn công cụ dựng" },

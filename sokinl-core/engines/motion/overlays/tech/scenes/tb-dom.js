@@ -156,8 +156,37 @@
     kit.tl.to(node, { autoAlpha: 0, duration: 0.3, ease: "power1.in" }, Math.max(t0 + 0.6, end - 0.1));
   }
 
+  /**
+   * Vòng 4 (c21): a scene is SPARSE when it carries at most 2 main items and has no foot (chips / note / source).
+   * Sparse boards get the `.tb-few` mode: content gathers in the middle of the band and grows, instead of one item
+   * pinned to the top edge and the next to the bottom edge. Full boards (wifi7 sample) keep the v2-v3 layout.
+   */
+  const SPARSE_ITEMS = {
+    stack: (s) => (s.rows || []).length + (s.top ? 1 : 0),
+    bars: (s) => (s.bars || []).length + (s.chips || []).length + (s.note ? 1 : 0),
+    compare: (s) => (s.rows || []).length + (s.winner ? 1 : 0),
+    flow: (s) => (s.steps || []).length,
+    stat: (s) => [s.label, s.value != null, s.word, s.verdict, s.sub].filter(Boolean).length,
+  };
+  const isSparse = (spec) => {
+    const count = SPARSE_ITEMS[spec.type];
+    return !!count && count(spec) <= 2 && footKeys(spec).length === 0;
+  };
+  /** Vòng 4 (c21-flow3): flow 3 bước, không bước nào có `note`, không chân -> ô rộng 880 px căn giữa như flow 2 bước mỏng. */
+  const isFlowWide = (spec) => {
+    const steps = spec.steps || [];
+    return spec.type === "flow" && steps.length === 3 && steps.every((st) => !st || !st.note) && footKeys(spec).length === 0;
+  };
+
   /** register a scene renderer: header first, then the scene itself, then the generic foot zone (chips / note / source) */
-  const reg = (type, fn) => MotionKit.registerScene(type, (el, spec, ctx) => (sceneHeader(spec, ctx), fn(el, spec, ctx), foot(el, spec, ctx)));
+  const reg = (type, fn) =>
+    MotionKit.registerScene(type, (el, spec, ctx) => {
+      if (isSparse(spec)) el.classList.add("tb-few");
+      if (isFlowWide(spec)) el.classList.add("tb-flow-few");
+      sceneHeader(spec, ctx);
+      fn(el, spec, ctx);
+      foot(el, spec, ctx);
+    });
 
   window.TB = { esc, h, s, lang, pick, fmt, rich, toneCls, add, focusSet, countTo, svgLayer, link, block, boardFor, sceneHeader, reg, calc: C };
 })();

@@ -121,3 +121,38 @@ trả lời **KHÔNG**. Nửa dưới panel: *"đã có hộp chữ vàng SFX CH
   `npm_config_cache=/tmp/npmcache`. Trên máy Claude (không sandbox) không cần biến đó.
 - Comic còn một chỗ đè có sẵn từ trước, không do lớp phủ: cảnh `music` đặt `--cap-bottom` cao hơn nên caption
   (top 1321) chồng lên panel (đáy 1382). Không sửa vì ngoài phạm vi "tiêu đề/hook" của task; ghi lại để xử lý sau.
+
+## Vòng 4 (task `c21-layout`, 15/11/2026) — bảng tech MỎNG
+
+Bảng mỏng = ≤ 2 mục chính và không có chân (chips/note/source). `tb-dom.js` đặt class `.tb-few` lên
+scene lúc dựng, theo bảng đếm mục của từng loại cảnh (`SPARSE_ITEMS`). `.tb-board.tb-few` gom nội dung
+vào giữa băng + bù header 130 px để tâm khối ~y862; từng loại cảnh phóng to trong `tb-scenes.css`.
+Bảng đầy đặn (mẫu `kits/tech-brief-wifi7-9x16`: 4 row, 3 dòng compare, 4 bước flow, chips + note) không
+có `.tb-few` nên giữ nguyên vòng 2–3; bộ kiểm phần B vẫn PASS.
+
+| Cảnh mỏng (`fixture-tech-sparse-9x16`) | Trước: trống dọc / bbox / tâm / chữ | Sau |
+|---|---|---|
+| `s02-old` stack 2 dòng | trống 54, y300–792 (492), tâm 546, chữ 46 | trống **280**, y300–1198 (898), tâm **749**, chữ 54 |
+| `s04-numbers` bars 2 thanh | trống 444, y300–1424 (1124), tâm 862, chữ 64 | trống **213**, y300–1265 (965), tâm **783**, chữ 70 |
+| `s05-compare` compare 1 dòng | trống 663, y300–1424 (1124), tâm 862, chữ 46 | trống **284**, y300–1194 (894), tâm **747**, chữ 54 |
+| `s06-proof` stat nhãn + số | trống 822, y320–1424 (1104), tâm 872, chữ 60 | trống **112**, y648–1096 (448), tâm **872**, chữ 70 |
+| `s07-limit` flow 2 bước | trống 602, y300–1424 (1124), tâm 862, chữ 60 | trống **296**, y300–1182 (882), tâm **741**, chữ 66 |
+| `s09-tips` compare (không header) | trống 715, y320–1424 (1104), tâm 872, chữ 46 | trống **0**, y571–1173 (602), tâm **872**, chữ 54 |
+
+| File | Trước | Sau |
+|---|---|---|
+| `tb-base.css` | `.tb-col` cao 100% + `space-between`: mục đầu ở đỉnh, mục cuối ở đáy | `.tb-board.tb-few` `justify-content:center`, `.tb-col` `height:auto`; `.has-hdr` `padding-bottom:130px` (tâm ~y862) |
+| `tb-scenes.css` | row 170, track 170, cell padding 92/24, step 196 cao/card 560 rộng, stat gap 18/num 200 | `.tb-few`: row 260, track 200, cell padding 170/28 (chữ 54), step 240 + card 880 (chữ 68), stat gap 112 + min-height 560 (num 240) |
+| `scenes/tb-dom.js` | `reg()` dựng header → cảnh → foot, không phân biệt số mục | `reg()` thêm `.tb-few` khi `SPARSE_ITEMS[type] <= 2` và `footKeys(spec).length === 0` |
+
+Số đo: 6/6 khung mỏng đạt cả 4 ngưỡng của `check-overlays4` (trống ≤ 300, cao ≥ 440, tâm y640–1100,
+chữ ≥ 44); `check-overlays4: PASS (0 loi)`, `check-apply-core: PASS (0 loi)`.
+
+C21-flow3 (15/11): flow 3 bước, không bước nào có `note`, không chân → thêm class `.tb-flow-few` lúc dựng, card 880 px căn giữa (s08 tâm x370 → **538**, dải 460–620); flow có `note` hoặc ≥ 4 bước và mẫu đầy đặn giữ nguyên.
+
+Look (`tools/llm/look.mjs`, lưới 10 khung): *"Không có khung nào bị dồn sát đỉnh hay đáy một cách bất
+thường… Không phát hiện hiện tượng chữ bị cắt xén hay đè lên nhau."* Model còn kể tên caption đáy
+("Router mới, tốc độ cũ…") là chữ nhỏ và vài khung còn thoáng — caption nằm ngoài phạm vi task và
+`check-overlays3` đã đỏ sẵn ở mốc 15/11, ghi lại để vòng sau.
+
+C21-bars (15/11): `.tb-bar .hd` thêm `gap: 28px` (chế độ mỏng `36px`), `.lbl` `flex:0 1 auto; min-width:0; text-wrap:balance`, `.num` `flex:0 0 auto; white-space:nowrap`; số ở chế độ mỏng hạ 96 → 82 px. Nhãn–số: mỏng **76 px** (mẫu `Nhiều nhất` | `1.000 lần`, số 82 px), đầy đặn **239 px** (ngưỡng 20, trước khi sửa mẫu mỏng chỉ 1 px); `check-overlays4` + `check-apply-core` PASS.

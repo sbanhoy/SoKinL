@@ -244,6 +244,45 @@ function fixNumDisplay(board, repairs, sid) {
   return out;
 }
 
+// Khoá mang chữ hiển thị trên bảng (để so trùng với header).
+const DISPLAY_KEYS = new Set(["label", "title", "text", "name", "value", "sub", "suffix", "note", "question"]);
+
+/** Gom mọi chữ hiển thị trên bảng (bỏ header, at, id, type…). */
+function collectDisplay(node, out) {
+  if (Array.isArray(node)) {
+    for (const x of node) collectDisplay(x, out);
+    return;
+  }
+  if (!node || typeof node !== "object") return;
+  for (const [k, v] of Object.entries(node)) {
+    if (k === "header") continue;
+    if (typeof v === "string") {
+      if (DISPLAY_KEYS.has(k)) out.push(v);
+    } else {
+      collectDisplay(v, out);
+    }
+  }
+}
+
+const sameText = (s) => String(s ?? "").normalize("NFC").toLowerCase().replace(/[\u2060\u200b]/g, "").replace(/\s+/g, " ").trim();
+
+/** Cảnh giữa chưa có header → gắn chữ màn hình của chính cảnh, trừ khi trùng chữ đã có. */
+function attachHeader(board, scene, repairs, sid) {
+  if (!board || typeof board !== "object" || Array.isArray(board)) return board;
+  const cur = board.header;
+  if (cur && typeof cur === "object" && str(cur.text)) return board;
+  const screen = str(scene && scene.on_screen_text);
+  if (!screen || isGenericText(screen)) return board;
+  const text = polishText(screen, 40);
+  const key = sameText(text);
+  if (!key) return board;
+  const existing = [];
+  collectDisplay(board, existing);
+  if (existing.some((v) => sameText(v) === key)) return board;
+  repairs.push(`${sid} header → chữ màn hình`);
+  return { ...board, header: { text } };
+}
+
 /** Cảnh đầu. */
 export function techTitle(scene, board, title, repairs) {
   const s = scene || {};
@@ -320,6 +359,7 @@ export function normalizeTechBoard({ scenes = [], boards = [], title = "", inten
       }
       built = polishDisplay(built, 40);
       built = fixNumDisplay(built, repairs, sid);
+      built = attachHeader(built, scene, repairs, sid);
     }
 
     built.id = sid;

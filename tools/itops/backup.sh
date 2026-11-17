@@ -166,16 +166,26 @@ echo "Backup thành công: $TAR_FILE"
 echo "Kích thước: $FILE_SIZE | Số file: $FILE_COUNT | SHA256: $SHA_VAL"
 
 # Áp dụng chính sách retention (giữ 3 bản gần nhất — đổi RETENTION nếu ổ còn nhiều dung lượng)
+# Sửa 17/11/2026: bản cũ lập mảng bằng $(find ... | sort -r) không bọc ngoặc kép, nên đường dẫn
+# có dấu cách ("Content Creater") bị cắt đôi: không xoá được bản nào và rm -rf trỏ nhầm chỗ.
+# Giờ chỉ xét thư mục con trực tiếp của $BACKUP_ROOT có tên đúng dạng YYYY-MM-DD-HHMM
+# (bỏ qua symlink và thư mục khác như launchd-*), mỗi đường dẫn là một phần tử mảng.
 RETENTION=3
 echo "Áp dụng retention (giữ $RETENTION bản gần nhất)..."
-BACKUP_DIRS=($(find "$BACKUP_ROOT" -mindepth 1 -maxdepth 1 -type d | sort -r))
+BACKUP_DIRS=()
+for d in "$BACKUP_ROOT"/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-[0-9][0-9][0-9][0-9]; do
+  # Không có thư mục nào khớp thì bash trả nguyên mẫu, phép thử -d loại nó ra
+  [[ -d "$d" && ! -L "$d" ]] || continue
+  BACKUP_DIRS+=("$d")
+done
 TOTAL_BACKUPS=${#BACKUP_DIRS[@]}
 
+# Mẫu tên ở trên cho thứ tự tăng dần (cũ → mới): xoá các bản đứng đầu danh sách
 if [[ $TOTAL_BACKUPS -gt $RETENTION ]]; then
-  for ((i=RETENTION; i<TOTAL_BACKUPS; i++)); do
+  for ((i=0; i<TOTAL_BACKUPS-RETENTION; i++)); do
     OLD_DIR="${BACKUP_DIRS[$i]}"
     echo "Xoá bản backup cũ vượt quá retention: $OLD_DIR"
-    rm -rf "$OLD_DIR"
+    rm -rf -- "$OLD_DIR"
   done
 fi
 

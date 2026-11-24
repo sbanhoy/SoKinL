@@ -148,3 +148,8 @@ tools/desk/node_modules
 
 # project mẫu dựng lại bằng tools/core/make-fixture-tech-sparse.sh (check-overlays4)
 kits/fixture-tech-sparse-9x16/
+
+# P03 (24/11/2026): cấu hình có khoá, không đưa vào git
+.agents/config/dsh-headless-cc.yml
+.agents/config/*.bak-*
+*.bak-p03-*

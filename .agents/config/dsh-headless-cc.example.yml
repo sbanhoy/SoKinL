@@ -13,9 +13,7 @@
         api: openai-completions
         baseURL: https://api.commandcode.ai/provider/v1
         headers:
-          Authorization: "Bearer
-            user_4qF1oZqY8xhm2bhxUQ3VzMmncwK1u8dN35XiSnnNEwPwjMXwojavAeFByLU5WR\
-            8HRMWeWMLeXnKFLLpxtHHQxYMq"
+          Authorization: "Bearer <CC_API_KEY>"
         models:
           - id: "reflection/beam:free"
             name: Beam 1.0 (CC free)
@@ -32,6 +30,7 @@
             contextWindow: 1000000
             maxTokens: 16384
             reasoningEfforts: false
+            input: ["text", "image"]
           - id: "deepseek/deepseek-v4-pro"
             name: DeepSeek V4 Pro (CC)
             contextWindow: 1000000

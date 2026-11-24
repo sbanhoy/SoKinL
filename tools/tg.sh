@@ -70,7 +70,7 @@ send_file() { # $1 = path, $2 = caption — gửi âm thanh/tài liệu để ng
         fi ;;
     esac
   fi
-  resp="$(curl -s -m 180 "$API/$method" -F "chat_id=$CHAT" -F "caption=$caption" -F "$field=@$sendpath" 2>/dev/null)"
+  resp="$(curl -s -m 600 "$API/$method" -F "chat_id=$CHAT" -F "caption=$caption" -F "$field=@$sendpath" 2>/dev/null)"
   if [ "$(printf '%s' "$resp" | jq -r '.ok' 2>/dev/null)" = 'true' ]; then
     printf '%s | %s | file %s\n' "$(date '+%F %T')" "$CHAT" "$(basename "$path")" >> "$STATE/tg-sent.log"
     return 0

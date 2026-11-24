@@ -23,6 +23,7 @@ import { validateDraft } from "./draft-validate.mjs";
 import { boardPromptSpec, listedOptions, normalizeTechBoard, normalizeOptionCompareBoard, fixCountWords, cleanAnchors, spokenTokens } from "./board-contract.mjs";
 import { factsMarkdown } from "./research.mjs";
 import { hedgeProblems, overclaimProblems, textUnits, unsourcedNumbers, sceneProblems } from "./hedge.mjs";
+import { sellerFacts, salesBudget, assignFacts, buildSellerFactsBlock, salesOutline, parsePrice } from "./sell-facts.mjs";
 import { patchDraft } from "./draft-patch.mjs";
 
 // Tên nền tảng là tên riêng: người bán nói "nhắn Zalo", "đặt trên Shopee", "đăng TikTok" thì
@@ -638,7 +639,7 @@ ${lines.join("\n")}
 - KHÔNG THÊM KHẲNG ĐỊNH: không tự thêm "không cần…", "luôn", "duy nhất", "mọi", "tốt nhất", chi tiết cấu tạo hay con số mà danh sách trên không có. Lựa chọn chưa có sự thật riêng (vd "AI editor") thì chỉ nói điều người dùng đã nêu hoặc nhận định chung có rào ("thường", "tuỳ công cụ"), không mượn tính năng của tên khác. Nguồn nêu ví dụ ("các thiết bị như smartphone, laptop") thì giữ chữ "như", không đổi thành "mọi máy", "khắp nơi", "ai cũng".`;
 }
 
-export function buildDraftUserPrompt({ kit, intent, sceneCount, prompt, feedback = "", mandatoryTokens = [], plan = null, factsBlock = "", budget = null, story = false }) {
+export function buildDraftUserPrompt({ kit, intent, sceneCount, prompt, feedback = "", mandatoryTokens = [], plan = null, factsBlock = "", budget = null, story = false, sellerOutline = null }) {
   const outline = [];
   if (plan?.beats?.length) {
     outline.push(`LUẬT 30%: hook phải giữ được người xem chỉ quan tâm ~30% (video mồi) — đứng một mình vẫn hiểu, không đòi kiến thức nền, không hỏi lại đề bài.`);
@@ -657,20 +658,24 @@ export function buildDraftUserPrompt({ kit, intent, sceneCount, prompt, feedback
     if (sceneCount >= 3) outline.push(`- Cảnh ${sceneCount} (CẢM XÚC/KẾT): đọng lại một cảm xúc hoặc câu hỏi; CTA nhẹ (lưu video/theo dõi).`);
     if (budget) outline.push(`- Tổng lời đọc khoảng ${budget.wordsTotal} từ cho ${sceneCount} cảnh (~${budget.secondsPerScene} s/cảnh).`);
   } else {
-    outline.push(`- Cảnh 1 (hook): câu móc 3 giây, KHÔNG phải câu hỏi lặp lại đề bài.`);
-    const middle = Math.max(0, sceneCount - 2);
-    for (let i = 0; i < middle; i++) {
-      const idx = i + 2;
-      if (intent === "knowledge") {
-        if (i === 0) outline.push(`- Cảnh ${idx}: NGUYÊN NHÂN gốc — cơ chế/vật lý đằng sau hiện tượng.`);
-        else if (i === 1) outline.push(`- Cảnh ${idx}: SỐ LIỆU so sánh — nêu con số cụ thể (ví dụ nhiệt độ mềm/chuyển thuỷ tinh) để chứng minh.`);
-        else outline.push(`- Cảnh ${idx}: HỆ QUẢ thực tế khi chọn sai.`);
-      } else {
-        outline.push(`- Cảnh ${idx}: lợi ích/đặc điểm bán hàng cụ thể.`);
+    if (Array.isArray(sellerOutline) && sellerOutline.length) {
+      outline.push(...sellerOutline);
+    } else {
+      outline.push(`- Cảnh 1 (hook): câu móc 3 giây, KHÔNG phải câu hỏi lặp lại đề bài.`);
+      const middle = Math.max(0, sceneCount - 2);
+      for (let i = 0; i < middle; i++) {
+        const idx = i + 2;
+        if (intent === "knowledge") {
+          if (i === 0) outline.push(`- Cảnh ${idx}: NGUYÊN NHÂN gốc — cơ chế/vật lý đằng sau hiện tượng.`);
+          else if (i === 1) outline.push(`- Cảnh ${idx}: SỐ LIỆU so sánh — nêu con số cụ thể (ví dụ nhiệt độ mềm/chuyển thuỷ tinh) để chứng minh.`);
+          else outline.push(`- Cảnh ${idx}: HỆ QUẢ thực tế khi chọn sai.`);
+        } else {
+          outline.push(`- Cảnh ${idx}: lợi ích/đặc điểm bán hàng cụ thể.`);
+        }
       }
-    }
-    if (sceneCount >= 2) {
-      outline.push(`- Cảnh ${sceneCount} (cuối): kết luận hành động được + CTA ${intent === "sales" ? "đặt mua" : "lưu video"}.`);
+      if (sceneCount >= 2) {
+        outline.push(`- Cảnh ${sceneCount} (cuối): kết luận hành động được + CTA ${intent === "sales" ? "đặt mua" : "lưu video"}.`);
+      }
     }
     if (budget) {
       outline.push(`- Tổng lời đọc khoảng ${budget.wordsTotal} từ cho ${sceneCount} cảnh (~${budget.secondsPerScene} s/cảnh).`);
@@ -952,10 +957,40 @@ export function resolveSceneType(suggested, fallback, { allowed = FARM_SCENE_TYP
   return mapped && allowed.has(mapped) ? mapped : fallback;
 }
 
-export function farmStoryboard(ids, voiceoverLines = [], onScreenLines = [], media = [], shortTitle = "", price = null, cta = "", hint = "", types = [], clip = false) {
+export function farmStoryboard(ids, voiceoverLines = [], onScreenLines = [], media = [], shortTitle = "", price = null, cta = "", hint = "", types = [], clip = false, factsByScene = null) {
   const typeAt = (i, def) => resolveSceneType(types[i], def, { hasMedia: media.length > 0 });
   const ostAt = (i, fallback) => cleanOnScreenLine(onScreenLines[i] || fallback);
   const pickMedia = (i) => media.length ? media[i % media.length] : null;
+  // Tên người bán nhập là nguồn duy nhất cho chữ dự phòng; trống thì dùng "Sản phẩm".
+  // Các câu khẳng định cũ ("Chuẩn hàng nguyên chất", "Nông sản chọn lọc"...) không có
+  // nguồn nên đã bỏ (duyệt nội dung chặn đúng).
+  const name = String(shortTitle || "").trim();
+  const fallback = name || "Sản phẩm";
+  // Nhãn trên cảnh label: ≤ 26 ký tự, cắt đúng ranh giới từ (không cắt cứng 4 từ).
+  const labelTop = (() => {
+    const up = name.toUpperCase();
+    if (!up) return "SẢN PHẨM";
+    if (up.length <= 26) return up;
+    let out = "";
+    for (const w of up.split(/\s+/)) {
+      const next = out ? `${out} ${w}` : w;
+      if (next.length > 26) break;
+      out = next;
+    }
+    return out || up.slice(0, 26);
+  })();
+  // Dữ kiện người bán → thẻ: tối đa 40 ký tự, cắt đúng ranh giới từ, không thêm "…".
+  const clip40 = (text) => {
+    const s = String(text || "").trim();
+    if (s.length <= 40) return s;
+    let out = "";
+    for (const w of s.split(/\s+/)) {
+      const next = out ? `${out} ${w}` : w;
+      if (next.length > 40) break;
+      out = next;
+    }
+    return out || s.slice(0, 40);
+  };
   // Schema của kit farm (tầng đóng băng): scene "tips" vẽ cards.checklist → {label, items:[{text}]}.
   // Bản cũ ghi {head, rows} nên thẻ ra khung trắng trơn (Gate B bắt được đúng lỗi này).
   const tipsCard = (head, text) => ({ label: head || "", items: text ? [{ text }] : [] });
@@ -970,6 +1005,8 @@ export function farmStoryboard(ids, voiceoverLines = [], onScreenLines = [], med
   const priceFits = String(priceNumber).length <= 5; // 960.000 -> 7 ký tự là quá dài cho badge
 
   const scenes = [];
+  const n = Array.isArray(ids) ? ids.length : 0;
+  if (!n) return { scenes };
   // Có clip quay thật -> cảnh mở màn là clip (Real-to-Motion), câu hook nằm trong banner 20%H
   // để chữ không che mặt/sản phẩm thật (V5 §4.4).
   const hasClip = Boolean(clip);
@@ -977,54 +1014,50 @@ export function farmStoryboard(ids, voiceoverLines = [], onScreenLines = [], med
     id: ids[0],
     type: typeAt(0, "hook"),
     ...(pickMedia(0) ? { bg: pickMedia(0) } : {}),
-    ...(hasClip ? { banner: ostAt(0, "Chuẩn hàng nguyên chất") } : {}),
-    lines: [{ text: ostAt(0, "Chuẩn hàng nguyên chất") }],
+    ...(hasClip ? { banner: ostAt(0, fallback) } : {}),
+    lines: [{ text: ostAt(0, fallback) }],
     // Không gắn pill số điện thoại ở hook: kênh đặt hàng chỉ xuất hiện ở cảnh chốt đơn,
     // còn hook phải là câu mồi (nhồi SĐT ở 2 giây đầu là lạc đề — Gate A bắt).
   });
-  scenes.push({
-    id: ids[1],
-    type: typeAt(1, "label"),
-    // Nhãn trên/label chỉ lấy từ dữ liệu người bán nhập; "NGUYÊN CHẤT"/"CHỌN LỌC" là claim
-    // không có chứng cứ trong facts.md nên đã bỏ (Gate A bắt).
-    top: String(shortTitle || "").toUpperCase().split(/\s+/).slice(0, 4).join(" ") || "SẢN PHẨM",
-    title: ostAt(1, shortTitle || "Nông sản chọn lọc"),
-    bottom: "",
-  });
-  if (ids.length > 2) {
-    if (media.length) {
-      scenes.push({
-        id: ids[2],
-        type: typeAt(2, "photo"),
-        no: "01",
-        photos: [{ src: pickMedia(1), ratio: "4:5" }],
-        tag: ostAt(2, "Hôm nay"),
-        notes: "",
-      });
-    } else {
-      scenes.push({
-        id: ids[2],
-        type: typeAt(2, "tips"),
-        title: "Chất lượng",
-        card: tipsCard("Đặc tính", ostAt(2, "Nguyên liệu tươi sạch")),
-      });
-    }
-  }
-  if (ids.length > 3) {
-    const s3Title = /giá|\d+k|\d+\s*đ/i.test(onScreenLines[3] || "") ? "Giá bán" : "Cách dùng";
-    const s3Head = /giá|\d+k|\d+\s*đ/i.test(onScreenLines[3] || "") ? "Ưu đãi" : "Gọn và dễ";
+  if (n > 1) {
     scenes.push({
-      id: ids[3],
-      type: typeAt(3, "tips"),
-      title: s3Title,
-      card: tipsCard(s3Head, ostAt(3, "Bảo quản dễ dàng")),
+      id: ids[1],
+      type: typeAt(1, "label"),
+      top: labelTop,
+      title: ostAt(1, fallback),
+      bottom: "",
     });
   }
-  if (ids.length > 4) {
+  // Cảnh giữa: chỉ dựng từ dữ kiện người bán nhập, một thẻ = danh sách gạch đầu dòng.
+  for (let i = 2; i <= n - 2; i++) {
+    if (i === 2 && media.length) {
+      scenes.push({
+        id: ids[i],
+        type: typeAt(i, "photo"),
+        no: "01",
+        photos: [{ src: pickMedia(1), ratio: "4:5" }],
+        tag: ostAt(i, fallback),
+        notes: "",
+      });
+      continue;
+    }
+    const rawItems = Array.isArray(factsByScene?.[i]) ? factsByScene[i] : [];
+    const list = rawItems.map((fact) => clip40(fact)).filter(Boolean);
+    const items = list.length ? list : [ostAt(i, fallback)];
+    scenes.push({
+      id: ids[i],
+      type: typeAt(i, "tips"),
+      title: ostAt(i, fallback),
+      card: { label: "", items: items.map((text) => ({ text })) },
+    });
+  }
+  // Cảnh cuối (khi đủ 3 cảnh) là cảnh chốt: giá nếu có, không thì lời mời nhắn tin.
+  if (n >= 3) {
+    const i = n - 1;
     if (price) {
       scenes.push({
-        id: ids[4],
-        type: typeAt(4, "offer"),
+        id: ids[i],
+        type: typeAt(i, "offer"),
         ...(pickMedia(0) ? { bg: pickMedia(0) } : {}),
         // Số thật để renderer đếm lên (vi-VN); không parse được thì giữ nguyên chuỗi.
         price: Number.isFinite(priceNumber) && priceNumber > 0
@@ -1038,21 +1071,12 @@ export function farmStoryboard(ids, voiceoverLines = [], onScreenLines = [], med
       });
     } else {
       scenes.push({
-        id: ids[4],
-        type: typeAt(4, "tips"),
-        title: "Liên hệ",
-        card: tipsCard("", ostAt(4, hint || "Nhắn tin đặt hàng")),
+        id: ids[i],
+        type: typeAt(i, "tips"),
+        title: ostAt(i, "Nhắn tin đặt hàng"),
+        card: tipsCard("", hint || ostAt(i, "Nhắn tin đặt hàng")),
       });
     }
-  }
-  while (scenes.length < ids.length) {
-    const idx = scenes.length;
-    scenes.push({
-      id: ids[idx],
-      type: "tips",
-      title: "Chi tiết",
-      card: tipsCard("", ostAt(idx, "Thông tin thêm")),
-    });
   }
   return { scenes };
 }
@@ -1591,7 +1615,7 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
   // Sự thật có nguồn do tools/research.mjs ghi trước khi viết nháp: chỉ facts này (hoặc câu
   // người dùng) mới được nêu số liệu/tên riêng; không có fact thì cấm bịa chi tiết.
   const research = readJson(path.join(dir, "data/research.json"), null);
-  const factsBlock = research ? buildResearchPromptBlock(research) : "";
+  let factsBlock = research ? buildResearchPromptBlock(research) : "";
   // tempo 1.14: V5 §3.2 — đọc 3.5–4.0 từ/giây mới giữ được nhịp short-form; 1.0 nghe như đọc chậm.
   const voice = base.voice || { engine: "vieneu", voice: pickVoiceForMood(kit, prompt), tempo: 1.14 };
 
@@ -1606,6 +1630,8 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
   // Ngân sách chữ là nguồn duy nhất cho số cảnh + tổng từ: prompt, cổng word-rate và vòng thử
   // lại đều đọc từ đây, nên kịch bản không còn ra 41 từ cho một video runtime 35.
   const budgetBase = draftBudget({ kit, runtime, sales });
+  const sellFacts = sales ? sellerFacts(prompt, product) : [];
+  if (sellFacts.length) factsBlock = buildSellerFactsBlock(sellFacts) + (Array.isArray(research?.facts) && research.facts.length ? "\n\n" + buildResearchPromptBlock(research) : "");
   // Kit option-compare: người dùng đã nêu đúng 3–4 lựa chọn thì số cảnh đi theo danh sách đó
   // (mỗi lựa chọn 1 cảnh giữa), KHÔNG để LLM bịa thêm cột. Tổng từ giữ nguyên ngân sách, chỉ
   // chia lại số từ/cảnh theo số cảnh mới.
@@ -1625,6 +1651,7 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
       secondsPerScene: Math.round((sec / nextCount) * 100) / 100,
     };
   }
+  if (sellFacts.length) budget = salesBudget(sellFacts, budgetBase);
   const sceneCount = budget.sceneCount;
   // Trần từ/cảnh: cho phép 1–2 câu ngắn cộng lại đúng ngân sách, không cắt còn 13 từ như cũ.
   const sceneCap = budget.wordsPerScene[1];
@@ -1636,13 +1663,10 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
   const mediaDir = path.join(dir, "assets/media");
   const media = existsSync(mediaDir) ? readdirSync(mediaDir).filter((f) => /\.(jpe?g|png|webp)$/i.test(f)).map((f) => `assets/media/${f}`) : [];
 
-  const priceMatch = prompt.match(/(\d{1,3}(?:[.,]\d{3})+|\d{3,6})\s*(k|nghìn|ngàn|đ|vnđ|đồng)?/i);
   // The seller's typed price wins: it carries the unit ("960.000đ/kg"), which the prompt regex drops.
   const price = product?.price
     ? { price: String(product.price), unit: product.currency || "đ", per: product.per || "sản phẩm" }
-    : priceMatch
-      ? { price: priceMatch[1], unit: (priceMatch[2] || "").toLowerCase().includes("k") || priceMatch[2] === "nghìn" || priceMatch[2] === "ngàn" ? "K" : "", per: "sản phẩm" }
-      : null;
+    : parsePrice(prompt);
 
   const intent = detectIntent(prompt);
 
@@ -1705,9 +1729,9 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
 
         for (let attempt = 0; attempt < DRAFT_MAX_LLM_CALLS && !patchedDraft; attempt++) {
           // Danh sách lựa chọn đã chốt số cảnh: bỏ dàn ý planShortform để prompt không mâu thuẫn số cảnh.
-          const promptPlan = listedOverride ? null : plan;
-          const userPrompt = buildDraftUserPrompt({ kit, intent, sceneCount, prompt, feedback, mandatoryTokens, plan: promptPlan, factsBlock, budget, story });
-          const systemPrompt = getDraftSystemPrompt(kit, intent, { shortform: !!promptPlan, budget, story });
+          const promptPlan = listedOverride || sellFacts.length ? null : plan;
+          const userPrompt = buildDraftUserPrompt({ kit, intent, sceneCount, prompt, feedback, mandatoryTokens, plan: promptPlan, factsBlock, budget, story: sellFacts.length ? false : story, sellerOutline: sellFacts.length ? salesOutline(sellFacts, sceneCount) : null });
+          const systemPrompt = getDraftSystemPrompt(kit, intent, { shortform: !!promptPlan, budget, story: sellFacts.length ? false : story });
           // Một đường duy nhất: cổng chung tools/llm/gateway.mjs (deepseek/deepseek-v4.1-flash).
           const messages = [
             { role: "system", content: systemPrompt },
@@ -1944,7 +1968,7 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
   } else {
     storyboard = kit === "comic"
       ? comicStoryboard(ids, sceneVoLines, sceneOstLines, title, ctaLine)
-      : farmStoryboard(ids, sceneVoLines, sceneOstLines, media, shortTitle, price, ctaLine, hintLine, scenes.map((x) => x.scene_type || x.type), existsSync(path.join(dir, "assets", "media", "clip.mp4")));
+      : farmStoryboard(ids, sceneVoLines, sceneOstLines, media, shortTitle, price, ctaLine, hintLine, scenes.map((x) => x.scene_type || x.type), existsSync(path.join(dir, "assets", "media", "clip.mp4")), sellFacts.length ? assignFacts(sellFacts, ids.length) : null);
   }
 
   // selected_hook ghi lại đúng câu hook đã dùng: sau các lần retry từ-giới-hạn, LLM có thể đổi

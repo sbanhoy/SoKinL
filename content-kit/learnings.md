@@ -1,5 +1,13 @@
 # Learnings — content machine
 
+## Thứ bậc nguồn sự thật cho chữ và số trên màn hình
+
+1. **Người duyệt chốt cuối** (anh Long, hoặc người xem được bản gốc): chữ/số hiện trên màn hình theo lời người duyệt.
+2. **Vật thể/nguồn gốc trong hình đứng thứ hai** (trang sách, bao bì, dữ kiện người bán): đọc từ nguồn, không suy ra từ máy.
+3. **Máy (OCR, ASR, vision, đo phổ) chỉ để gợi ý và phát hiện mâu thuẫn**, không bao giờ là nguồn cuối.
+4. Máy mâu thuẫn với người duyệt → nêu bằng chứng đúng một lần, rồi **làm theo người duyệt**, không quay vòng sửa.
+5. Số liệu không có nguồn thật thì bỏ, không đoán.
+
 ## 2026-11-01 · Kit mới dựng từ repo ngoài (video-shotcraft)
 
 1. **`qc=! grep -rn "CHUOI"` không kèm path là bẫy**: nó quét cả workspace, gặp chính `task.snapshot.md`
@@ -127,11 +135,11 @@
    (tên nội bộ của kit) → sai. Nhãn `be-co-ca` là 3 từ → sai tiếp.
    **Sửa gốc**: kit `run.py` thêm `--id` (ra `<id>.mp4`) + `archive_prev()` tự chép bản cũ sang `history/`
    + `apply_fades()` (fade audio nằm trong pipeline, không làm tay nữa).
-8. **Đo phổ để chốt nguyên âm, đừng tranh luận bằng cảm giác**: cùng 1 câu, whisper nghe "a", OCR trang sách
+8. **[ĐÃ BÃI BỎ 2026-11-24 — xem "Thứ bậc nguồn sự thật" ở đầu file]** **Đo phổ để chốt nguyên âm, đừng tranh luận bằng cảm giác**: cùng 1 câu, whisper nghe "a", OCR trang sách
    đọc "đò" → mâu thuẫn. Cách chốt: cắt đúng đoạn, so **F1** và centroid phổ với mẫu đã biết trong CÙNG clip
    (/o/ = "bố" F1≈440Hz, /a/ = "cá" centroid 1480Hz). Đoạn tranh chấp F1≈1050Hz, centroid 1680Hz ⇒ **/a/** ⇒ "đá".
    Bài học: khi 2 nguồn mâu thuẫn, tạo nguồn thứ 3 đo được thay vì chọn bên nào nghe hợp lý hơn.
-9. **Đừng đổi chữ theo 1 câu nói ngắn của người duyệt nếu đo được bằng chứng ngược** — phải nêu bằng chứng
+9. **[ĐÃ BÃI BỎ 2026-11-24 — xem "Thứ bậc nguồn sự thật" ở đầu file]** **Đừng đổi chữ theo 1 câu nói ngắn của người duyệt nếu đo được bằng chứng ngược** — phải nêu bằng chứng
    và xác nhận lại, nếu không sẽ quay vòng sửa (đã mất 3 lượt render cho đúng 1 chữ).
 10. **Sub đánh vần phải là phương trình, không phải lời thoại** (quy ước anh Long 2026-11-01):
     bé đọc "đờ" → sub **Đ**, đọc "o" → **O**, đọc tên dấu → **(HUYỀN)**, ghép **Đ + O + (HUYỀN) = ĐÒ**,

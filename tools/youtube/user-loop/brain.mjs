@@ -1,18 +1,12 @@
-// brain.mjs — dựng biến môi trường "não LLM" cho Studio từ `.agents/state/fosta.env`.
+// brain.mjs — não LLM cho Studio.
 //
-// Studio đọc `CLOUD_LLM_PROVIDER/BASE_URL/API_KEY/MODEL`. Não thật là gateway FOSTA
-// (`https://codex.fosta.app/v1`, model `cx/gpt-6.1-sol`) — xem §7.5 của thiết kế.
-// Thiếu key thì trả `{}` để Studio giữ nguyên não mặc định (Command-Code).
+// Đã bỏ FOSTA 24/11/2026 (lệnh anh Long): `brainEnv()` trả `{}` để Studio dùng não mặc định,
+// mọi lời gọi LLM đi qua cổng duy nhất `tools/llm/gateway.mjs` (Command Code,
+// `deepseek/deepseek-v4.1-flash`). Không đọc `.agents/state/fosta.env` nữa.
 //
 // Luật: KHÔNG BAO GIỜ in / ghi log giá trị key. Mọi thông điệp đi ra ngoài phải qua `redact()`.
 
-import fs from "node:fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-
-export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
-export const DEFAULT_ENV_FILE = path.join(ROOT, ".agents", "state", "fosta.env");
-
+// Hằng cũ giữ lại để không vỡ import ở nơi khác; đã bỏ 24/11/2026, không dùng tới.
 export const FOSTA_BASE_URL = "https://codex.fosta.app/v1";
 export const FOSTA_MODEL = "cx/gpt-6.1-sol";
 
@@ -41,26 +35,14 @@ export function parseEnvText(text) {
 }
 
 /**
- * Não LLM cho Studio.
+ * Não LLM cho Studio. Đã bỏ FOSTA 24/11/2026: luôn trả `{}` để Studio dùng não mặc định
+ * (đi qua gateway). Giữ tham số `opts` cũ cho tương thích chỗ gọi, không đọc file nào.
  * @param {{ envFile?: string }} [opts]
- * @returns {{CLOUD_LLM_PROVIDER:string,CLOUD_LLM_BASE_URL:string,CLOUD_LLM_API_KEY:string,CLOUD_LLM_MODEL:string}|{}}
+ * @returns {{}}
  */
 export function brainEnv(opts = {}) {
-  const envFile = opts.envFile ? path.resolve(opts.envFile) : DEFAULT_ENV_FILE;
-  let text;
-  try {
-    text = fs.readFileSync(envFile, "utf8");
-  } catch {
-    return {};
-  }
-  const key = parseEnvText(text).FOSTA_KEY;
-  if (!key) return {};
-  return {
-    CLOUD_LLM_PROVIDER: "openai",
-    CLOUD_LLM_BASE_URL: FOSTA_BASE_URL,
-    CLOUD_LLM_API_KEY: key,
-    CLOUD_LLM_MODEL: FOSTA_MODEL,
-  };
+  void opts;
+  return {};
 }
 
 /** Che key khỏi mọi chuỗi sẽ in ra log / Telegram / JSON tổng kết. */

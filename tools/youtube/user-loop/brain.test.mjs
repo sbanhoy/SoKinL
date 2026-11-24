@@ -1,4 +1,4 @@
-// Test não LLM (offline): chỉ đọc file env giả, không gọi mạng, không in key.
+// Test não LLM (offline): không gọi mạng, không đọc file env thật, không in key.
 // Chạy: node --test tools/youtube/user-loop/brain.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -14,27 +14,12 @@ function envFile(lines) {
   return { dir, file };
 }
 
-test("1. có FOSTA_KEY -> trả đúng 4 khoá CLOUD_LLM_*, model và base URL của SoKinL", () => {
-  const { dir, file } = envFile(["FOSTA_KEY=abc"]);
-  try {
-    const env = brainEnv({ envFile: file });
-    assert.deepEqual(Object.keys(env).sort(), [
-      "CLOUD_LLM_API_KEY",
-      "CLOUD_LLM_BASE_URL",
-      "CLOUD_LLM_MODEL",
-      "CLOUD_LLM_PROVIDER",
-    ]);
-    assert.equal(env.CLOUD_LLM_MODEL, "cx/gpt-6.1-sol");
-    assert.equal(env.CLOUD_LLM_BASE_URL, "https://codex.fosta.app/v1");
-    assert.equal(env.CLOUD_LLM_PROVIDER, "openai");
-    assert.equal(env.CLOUD_LLM_API_KEY, "abc");
-  } finally {
-    fs.rmSync(dir, { recursive: true, force: true });
-  }
+test("1. đã bỏ FOSTA: brainEnv() không tham số trả {} (Studio dùng não mặc định qua gateway)", () => {
+  assert.deepEqual(brainEnv(), {});
 });
 
-test("2. file không có key -> {} (giữ nguyên não mặc định của Studio)", () => {
-  const { dir, file } = envFile(["SOMETHING_ELSE=1"]);
+test("2. file env còn FOSTA_KEY cũng KHÔNG được đọc: vẫn trả {}", () => {
+  const { dir, file } = envFile(["FOSTA_KEY=abc"]);
   try {
     assert.deepEqual(brainEnv({ envFile: file }), {});
   } finally {
@@ -46,7 +31,7 @@ test("3. file không tồn tại -> {}, không ném", () => {
   assert.deepEqual(brainEnv({ envFile: "/tmp/khong-co-file-fosta-userloop.env" }), {});
 });
 
-test("4. FOSTA_KEY rỗng -> {}", () => {
+test("4. file rỗng / key rỗng -> {}", () => {
   const { dir, file } = envFile(["FOSTA_KEY="]);
   try {
     assert.deepEqual(brainEnv({ envFile: file }), {});

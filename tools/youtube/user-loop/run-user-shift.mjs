@@ -18,7 +18,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { contractFor } from "./kit-contract.mjs";
 import { KITS } from "../../../sokinl-ai/app/kits.mjs";
-import { brainEnv, redact } from "./brain.mjs";
+import { redact } from "./brain.mjs";
 import { groundSubject } from "./subject.mjs";
 import { makeEvidence, dateVN } from "./evidence.mjs";
 import { launchChrome, BrowserFlowError, BLANK_SHOT, NO_PROGRESS } from "./browser.mjs";
@@ -725,7 +725,7 @@ async function runLocked(args, queue, evidence, today) {
     downloadHref: result.downloadHref || null,
     mp4Bytes: result.mp4Bytes ?? null,
     headlessFallback: evidence.headlessFallback,
-    brain: Object.keys(brainEnv()).length ? "fosta" : "default",
+    brain: "gateway",
     notes,
     errors: check.errors,
     screenshots: evidence.screenshots,

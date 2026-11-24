@@ -9,6 +9,7 @@ import {
   parseSubjectPayload,
   readSubjectCache,
   writeSubjectCache,
+  callVision,
   groundSubject,
 } from "./subject.mjs";
 
@@ -141,5 +142,44 @@ test("9. vision lỗi hoặc trả rác thì trả null, KHÔNG ghi cache", asyn
     callVisionImpl: async () => "xin chào, tôi không trả JSON",
   });
   assert.equal(junk, null);
+  assert.deepEqual(readSubjectCache(file), {});
+});
+
+test("10. callVision đi qua gateway: caller yt-subject, ảnh base64 trong content, trả text", async () => {
+  const dir = tmp();
+  const img = path.join(dir, "frame.png");
+  fs.writeFileSync(img, Buffer.from([0x89, 0x50, 0x4e, 0x47]));
+  let seen = null;
+  const text = await callVision([img], "mô tả sản phẩm", {
+    chatImpl: async (opts) => {
+      seen = opts;
+      return { ok: true, text: '{"san_pham":"mít Thái","chi_tiet":["múi vàng"]}' };
+    },
+  });
+  assert.match(text, /mít Thái/);
+  assert.equal(seen.caller, "yt-subject");
+  assert.equal(seen.messages[0].role, "user");
+  assert.equal(seen.messages[0].content[0].type, "text");
+  assert.equal(seen.messages[0].content[0].text, "mô tả sản phẩm");
+  assert.equal(seen.messages[0].content[1].type, "image_url");
+  assert.match(seen.messages[0].content[1].image_url.url, /^data:image\/png;base64,/);
+  assert.equal(fs.existsSync(img), true);
+});
+
+test("11. gateway ok=false thì callVision ném lỗi thường, groundSubject trả null", async () => {
+  const dir = tmp();
+  const img = path.join(dir, "frame.png");
+  fs.writeFileSync(img, Buffer.from([0x89, 0x50, 0x4e, 0x47]));
+  await assert.rejects(
+    () => callVision([img], "mô tả", { chatImpl: async () => ({ ok: false, status: 500, error: "HTTP 500", text: "" }) }),
+    (err) => err instanceof Error && /HTTP 500/.test(err.message),
+  );
+  const file = path.join(dir, "cache.json");
+  const r = await groundSubject("farm", {
+    cacheFile: file,
+    framesImpl: () => [img],
+    callVisionImpl: callVision,
+  });
+  assert.equal(r, null);
   assert.deepEqual(readSubjectCache(file), {});
 });

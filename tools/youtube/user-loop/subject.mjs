@@ -2,7 +2,7 @@
 //
 // Vì sao: `buildTopic()` chỉ ghép tên kit + subtitle, nên kịch bản nói "rau vừa hái" trong khi ảnh
 // của kit farm là mít Thái (đã xảy ra thật đêm 10/11). Bước này lấy 2 khung hình từ video mẫu của kit,
-// nhờ model có vision (cx/gpt-6.1-sol) mô tả sản phẩm + chi tiết cụ thể, rồi cache lại theo kit.
+// nhờ model vision của gateway (deepseek/deepseek-v4.1-flash) mô tả sản phẩm + chi tiết cụ thể, rồi cache lại theo kit.
 //
 // Luật: KHÔNG in key. Lỗi mạng không được làm chết ca — trả `null` và để chủ đề chạy kiểu cũ.
 
@@ -10,7 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { brainEnv, FOSTA_BASE_URL, FOSTA_MODEL } from "./brain.mjs";
+import { chat } from "../../llm/gateway.mjs";
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 export const DEFAULT_CACHE_FILE = path.join(ROOT, ".agents", "state", "user-loop-kit-subject.json");
@@ -98,29 +98,27 @@ function probeDuration(file, ffmpeg) {
   return Number.isFinite(n) && n > 0 ? n : 6;
 }
 
-/** Gọi model vision thật qua gateway FOSTA. Không log key. */
-export async function callVision(images, prompt, { envFile } = {}) {
-  const env = brainEnv(envFile ? { envFile } : {});
-  const key = env.CLOUD_LLM_API_KEY || "";
-  const base = env.CLOUD_LLM_BASE_URL || FOSTA_BASE_URL;
-  const model = env.CLOUD_LLM_MODEL || FOSTA_MODEL;
-  if (!key) throw new Error("chưa có FOSTA_KEY để ground chủ đề");
+/**
+ * Gọi model vision qua gateway duy nhất (tools/llm/gateway.mjs). Không gọi thẳng nhà cung cấp
+ * nào, không đọc key riêng. `chatImpl` để test tiêm bản giả, không gọi mạng.
+ */
+export async function callVision(images, prompt, { chatImpl = chat } = {}) {
   const content = [{ type: "text", text: prompt }];
   for (const img of images) {
     const b64 = fs.readFileSync(img).toString("base64");
     content.push({ type: "image_url", image_url: { url: `data:image/png;base64,${b64}` } });
   }
-  const res = await fetch(`${base}/chat/completions`, {
-    method: "POST",
-    headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
-    body: JSON.stringify({ model, messages: [{ role: "user", content }], max_tokens: 500 }),
-    signal: AbortSignal.timeout(90000),
+  const res = await chatImpl({
+    caller: "yt-subject",
+    messages: [{ role: "user", content }],
+    json: true,
+    maxTokens: 6000,
+    timeoutMs: 90000,
   });
-  if (!res.ok) throw new Error(`vision HTTP ${res.status}`);
-  const j = await res.json();
-  const text = j?.choices?.[0]?.message?.content;
-  if (typeof text !== "string") throw new Error("vision trả rỗng");
-  return text;
+  if (!res?.ok || typeof res.text !== "string" || !res.text.trim()) {
+    throw new Error(`vision ${res?.error || "trả rỗng"}`);
+  }
+  return res.text;
 }
 
 /**

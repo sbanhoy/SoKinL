@@ -17,8 +17,8 @@ Mày là thợ thi công trong một session không có người trả lời gi�
 ## Kết thúc
 
 1. Chạy **đủ** mọi dòng `qc=` trong meta, ghi lại lệnh + kết quả. QC đỏ thì sửa tối đa 2 vòng; vẫn đỏ thì `status=failed` kèm output lỗi, **không nới cổng**.
-2. Ghi `.agents/runs/<id>/RESULT.md` (≤ 40 dòng: status, đã làm gì, file đã ghi, từng QC kèm số đo, việc còn lại).
-3. Ghi `.agents/runs/<id>/RESULT.json` đúng hợp đồng `tools/night/result-check.mjs`: `status` ∈ `done|failed|blocked`, `files` là mảng, `qc` là mảng `{cmd,status}`.
+2. Ghi `.agents/runs/<id>/RESULT.md` (≤ 40 dòng: status, đã làm gì, file đã ghi, từng QC kèm số đo, mục `Lệch spec` (không lệch thì ghi `không`), việc còn lại).
+3. Ghi `.agents/runs/<id>/RESULT.json` đúng hợp đồng `tools/night/result-check.mjs`: `status` ∈ `done|failed|blocked`, `files` là mảng, `qc` là mảng `{cmd,status}`, thêm khoá `lech_spec` là mảng chuỗi (rỗng nếu không lệch).
 4. Trả lời cuối 5–10 dòng tiếng Việt + đường dẫn RESULT.md. Không nói "xong" khi thiếu bằng chứng.
 
 ## Không được

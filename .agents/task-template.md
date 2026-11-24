@@ -59,5 +59,9 @@ qc=node tools/kit-gate/qc-kit.mjs duong/dan/out/master-9x16.mp4 --kit <kit_id> -
 ## Gợi ý kỹ thuật (worker được tự do hơn)
 - Tra cứu thêm tool trong pipeline bằng: `node tools/tool-registry/registry.mjs list` hoặc `plan "<ý định>"`.
 
+## Lệch spec
+- Liệt kê mọi chỗ làm khác spec (đổi cách làm, bỏ bước, thêm file, giả định khi thiếu thông tin), mỗi chỗ một dòng kèm lý do.
+- Không lệch chỗ nào thì ghi đúng chữ `không`. Thiếu mục này, quản lý coi là chưa nghiệm thu.
+
 ## Báo cáo cần có
-- Tóm tắt; file đã ghi; QC (lệnh + kết quả); rủi ro; việc tiếp theo.
+- Tóm tắt; file đã ghi; QC (lệnh + kết quả); lệch spec; rủi ro; việc tiếp theo.

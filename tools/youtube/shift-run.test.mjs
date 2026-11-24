@@ -80,3 +80,55 @@ test("6. json ok=false thì báo lỗi kèm nguyên văn", () => {
   const { out } = runWrapper(fixture(`${json}\n`, 1), ["20h", "onchange"]);
   assert.match(out, /LỖI: uploadLimitExceeded/);
 });
+
+test("7. awaiting-approval: tin nhiều dòng đủ ngày, tiêu đề, điểm, lệnh duyệt/bỏ", () => {
+  const json =
+    '{"shift":"20h","ok":true,"action":"awaiting-approval","dayIndex":7,"kitId":"farm",' +
+    '"title":"Bán nông sản: 3 sai lầm khi chụp ảnh","score":82,"baseline":78,' +
+    '"waitingDays":1,"approvalMaxDays":2,"metricsOk":true,' +
+    '"approveCmd":"node tools/youtube/publish-gate.mjs approve --current",' +
+    '"reason":"chua-duyet"}';
+  const { out } = runWrapper(fixture(`${json}\n`), ["20h", "always"]);
+  assert.match(out, /CHỜ ANH DUYỆT · Ngày 7 · kit farm · đã chờ 1\/2 ngày/);
+  assert.match(out, /Tiêu đề: Bán nông sản: 3 sai lầm khi chụp ảnh/);
+  assert.match(out, /Điểm 82 \/ mốc 78/);
+  assert.match(out, /Duyệt: nhắn Claude "duyệt Ngày 7"/);
+  assert.match(out, /approve --current/);
+  assert.match(out, /Bỏ: node tools\/youtube\/publish-gate\.mjs skip --current/);
+  assert.doesNotMatch(out, /API YouTube lỗi/, "metricsOk=true thì không cảnh báo token");
+});
+
+test("8. awaiting-approval + metricsOk=false: thêm cảnh báo token; onchange vẫn im", () => {
+  const json =
+    '{"shift":"20h","ok":true,"action":"awaiting-approval","dayIndex":3,"kitId":"tech",' +
+    '"waitingDays":0,"approvalMaxDays":2,"metricsOk":false}';
+  const { out } = runWrapper(fixture(`${json}\n`), ["20h", "always"]);
+  assert.match(out, /đã chờ 0\/2 ngày/);
+  assert.match(out, /⚠ API YouTube lỗi — kiểm token trước khi duyệt/);
+
+  const r = runWrapper(fixture(`${json}\n`), ["20h", "onchange"]);
+  assert.doesNotMatch(r.out, /TG:/, "ca chạy lại + awaiting-approval không được gửi tin");
+});
+
+test("9. rotate do owner-skip / approval-expired: báo bỏ ngày cũ và sang ngày mới", () => {
+  const skip =
+    '{"shift":"00h","ok":true,"action":"rotate","dayIndex":8,"kitId":"farm",' +
+    '"skippedPrevious":"tech","reason":"owner-skip"}';
+  const r1 = runWrapper(fixture(`${skip}\n`), ["00h", "always"]);
+  assert.match(r1.out, /bỏ Ngày cũ/);
+  assert.match(r1.out, /owner-skip/);
+  assert.match(r1.out, /sang Ngày 8/);
+
+  const expired =
+    '{"shift":"00h","ok":true,"action":"rotate","dayIndex":9,"kitId":"product-promo",' +
+    '"skippedPrevious":"farm","reason":"approval-expired","waitingDays":3,"approvalMaxDays":2}';
+  const r2 = runWrapper(fixture(`${expired}\n`), ["00h", "always"]);
+  assert.match(r2.out, /approval-expired/);
+  assert.match(r2.out, /chờ duyệt quá hạn 2 ngày/);
+  assert.match(r2.out, /sang Ngày 9/);
+
+  const other =
+    '{"shift":"00h","ok":true,"action":"rotate","dayIndex":4,"kitId":"tech","reason":"missing_source_render"}';
+  const r3 = runWrapper(fixture(`${other}\n`), ["00h", "always"]);
+  assert.doesNotMatch(r3.out, /bỏ Ngày cũ/, "lý do khác thì giữ tin ngắn");
+});

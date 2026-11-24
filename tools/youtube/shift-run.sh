@@ -49,11 +49,40 @@ KIT="$(get kitId)"
 DAY="$(get dayIndex)"
 ERR="$(get error)"
 VID="$(get videoPath)"
+TITLE="$(get title)"
+SCORE="$(get score)"
+BASELINE="$(get baseline)"
+WAITING="$(get waitingDays)"
+MAXDAYS="$(get approvalMaxDays)"
+APPROVE_CMD="$(get approveCmd)"
+METRICS_OK="$(get metricsOk)"
+SKIPPED_PREV="$(get skippedPrevious)"
 
 if [ "$SKIPPED" = "locked" ]; then
   MSG="[ca $SHIFT] bỏ qua: tiến trình khác đang giữ khoá"
 elif [ "$OK" = "false" ]; then
   MSG="[ca $SHIFT] LỖI: ${ERR:-không rõ} — xem tmp/logs/shift-$SHIFT.log"
+elif [ "$ACTION" = "awaiting-approval" ]; then
+  # Phiếu duyệt nhiều dòng: đọc trên Telegram là quyết được, không phải mở máy.
+  MSG="[ca $SHIFT] CHỜ ANH DUYỆT · Ngày ${DAY:-?} · kit ${KIT:-?} · đã chờ ${WAITING:-0}/${MAXDAYS:-0} ngày"
+  [ -n "$TITLE" ] && MSG="$MSG
+Tiêu đề: $TITLE"
+  MSG="$MSG
+Điểm ${SCORE:-?} / mốc ${BASELINE:-?}"
+  [ "$METRICS_OK" = "false" ] && MSG="$MSG
+⚠ API YouTube lỗi — kiểm token trước khi duyệt"
+  MSG="$MSG
+Duyệt: nhắn Claude \"duyệt Ngày ${DAY:-?}\" (máy chạy: ${APPROVE_CMD:-node tools/youtube/publish-gate.mjs approve --current})
+Bỏ: node tools/youtube/publish-gate.mjs skip --current"
+elif [ "$ACTION" = "rotate" ] && { [ "$REASON" = "owner-skip" ] || [ "$REASON" = "approval-expired" ]; }; then
+  # Ca 00h bỏ ngày bị kẹt ở cổng duyệt. JSON không trả dayIndex cũ nên nêu kit cũ.
+  if [ "$REASON" = "owner-skip" ]; then
+    LYDO="anh đã bỏ"
+  else
+    LYDO="chờ duyệt quá hạn ${MAXDAYS:-?} ngày"
+  fi
+  MSG="[ca $SHIFT] bỏ Ngày cũ (kit ${SKIPPED_PREV:-?}, $LYDO · $REASON) → sang Ngày ${DAY:-?} · kit ${KIT:-?}"
+  [ -n "$WAITING" ] && MSG="$MSG · đã chờ ${WAITING}/${MAXDAYS:-?} ngày"
 else
   MSG="[ca $SHIFT] ${ACTION:-xong}"
   [ -n "$KIT" ] && MSG="$MSG · kit $KIT"

@@ -353,3 +353,153 @@ test("14. ca 00h xoay khi hôm qua đã đăng unlisted (UPLOADED_UNLISTED)", ()
   }
 });
 
+// ─── P01c (24/11/2026): ca 00h có lối ra khi anh bỏ hoặc chờ duyệt quá hạn ───
+function writeLedger(root, extra) {
+  fs.writeFileSync(
+    path.join(root, ".agents/state/sokinl-intelligence-ledger.json"),
+    JSON.stringify({ kitOrder: ["a", "b", "farm", "tech"], ...extra }),
+  );
+}
+
+/** Ngày VN cách hôm nay `n` ngày. */
+const daysAgo = (n) => vn(new Date(Date.now() - n * 86400000));
+
+function awaitingQueue(over = {}) {
+  return queueBase({
+    status: "READY_FOR_20H_UPLOAD",
+    selectedWinner: {
+      kitId: "farm",
+      status: "READY_FOR_20H_UPLOAD",
+      version: "v2",
+      videoPath: "tmp/Ngay02_farm_v2.mp4",
+      rubricScore100: 72.5,
+      baselineDiem: 61,
+    },
+    ...over,
+  });
+}
+
+test("15. ca 00h xoay khi anh đã bỏ ngày (owner-skip), giữ previousDayWinner", () => {
+  const q0 = awaitingQueue({
+    ownerDecision: { action: "skip", dayIndex: 2, kitId: "farm", at: new Date().toISOString(), by: "anh", note: "bỏ Ngày 2" },
+    previousDayWinner: { kitId: "old", status: "UPLOADED_PUBLIC" },
+  });
+  const t = runFixture(makeRoot(q0), ["--shift", "00h"]);
+  try {
+    assert.equal(t.res.status, 0, t.res.stderr);
+    assert.equal(t.summary.action, "rotate", JSON.stringify(t.summary));
+    assert.equal(t.summary.reason, "owner-skip");
+    const q = readQueue(t.root);
+    assert.equal(q.currentDate, TODAY);
+    assert.equal(q.dayIndex, 3);
+    assert.equal(q.kitId, "tech");
+    assert.equal(q.skippedDays.length, 1);
+    assert.equal(q.skippedDays[0].reason, "owner-skip");
+    assert.equal(q.skippedDays[0].videoPath, "tmp/Ngay02_farm_v2.mp4");
+    assert.equal(q.ownerDecision, undefined, "xoay xong phải xoá quyết định bỏ của ngày cũ");
+    assert.equal(q.previousDayWinner.kitId, "old", "ngày bị bỏ không được ghi đè previousDayWinner");
+  } finally {
+    cleanup(t);
+  }
+});
+
+test("16. ca 00h xoay khi chờ duyệt quá hạn (approval-expired)", () => {
+  const q0 = awaitingQueue({
+    awaitingApprovalSince: `${daysAgo(3)}T10:00:00.000Z`,
+    awaitingApprovalDayIndex: 2,
+    previousDayWinner: { kitId: "old", status: "UPLOADED_PUBLIC" },
+  });
+  const t = runFixture(makeRoot(q0), ["--shift", "00h"]);
+  try {
+    assert.equal(t.res.status, 0, t.res.stderr);
+    assert.equal(t.summary.action, "rotate", JSON.stringify(t.summary));
+    assert.equal(t.summary.reason, "approval-expired");
+    const q = readQueue(t.root);
+    assert.equal(q.currentDate, TODAY);
+    assert.equal(q.kitId, "tech");
+    assert.equal(q.skippedDays.length, 1);
+    assert.equal(q.skippedDays[0].reason, "approval-expired");
+    assert.equal(q.skippedDays[0].kitId, "farm");
+    assert.equal(q.awaitingApprovalSince, undefined);
+    assert.equal(q.awaitingApprovalDayIndex, undefined);
+    assert.equal(q.previousDayWinner.kitId, "old");
+  } finally {
+    cleanup(t);
+  }
+});
+
+test("17. ca 00h giữ nguyên khi mới chờ duyệt 1 ngày (chưa quá hạn)", () => {
+  const q0 = awaitingQueue({
+    awaitingApprovalSince: `${daysAgo(1)}T10:00:00.000Z`,
+    awaitingApprovalDayIndex: 2,
+  });
+  const t = runFixture(makeRoot(q0), ["--shift", "00h"]);
+  try {
+    assert.equal(t.summary.action, "keep", JSON.stringify(t.summary));
+    assert.equal(q0.awaitingApprovalSince, readQueue(t.root).awaitingApprovalSince);
+    assert.equal(readQueue(t.root).currentDate, YESTERDAY);
+  } finally {
+    cleanup(t);
+  }
+});
+
+test("18. approvalMaxDays=0 thì ca 00h không xoay vì quá hạn duyệt", () => {
+  const root = makeRoot(
+    awaitingQueue({
+      awaitingApprovalSince: `${daysAgo(9)}T10:00:00.000Z`,
+      awaitingApprovalDayIndex: 2,
+    }),
+  );
+  writeLedger(root, { loopConfig: { approvalMaxDays: 0 } });
+  const t = runFixture(root, ["--shift", "00h"]);
+  try {
+    assert.equal(t.summary.action, "keep", JSON.stringify(t.summary));
+    assert.equal(readQueue(root).currentDate, YESTERDAY);
+    assert.equal(readQueue(root).skippedDays, undefined);
+  } finally {
+    cleanup(t);
+  }
+});
+
+test("19. ca 20h đặt awaitingApprovalSince một lần, chạy lại không đổi", () => {
+  const root = make20hFixture({ title: "Nông sản sạch", rubricScore100: 72.5, baselineDiem: 61 });
+  const t = runFixture(root, ["--shift", "20h"]);
+  try {
+    assert.equal(t.res.status, 0, t.res.stderr);
+    assert.equal(t.summary.action, "awaiting-approval");
+    assert.equal(t.summary.dayIndex, 2);
+    assert.equal(t.summary.title, "Nông sản sạch");
+    assert.equal(t.summary.score, 72.5);
+    assert.equal(t.summary.baseline, 61);
+    assert.equal(t.summary.waitingDays, 0);
+    assert.equal(t.summary.approvalMaxDays, 2);
+    assert.equal(t.summary.approveCmd, "node tools/youtube/publish-gate.mjs approve --current");
+    const first = readQueue(root);
+    assert.ok(!Number.isNaN(Date.parse(first.awaitingApprovalSince)), "since phải là ISO parse được");
+    assert.equal(first.awaitingApprovalDayIndex, 2);
+
+    const again = runFixture(root, ["--shift", "20h"]);
+    assert.equal(again.summary.action, "awaiting-approval");
+    assert.equal(readQueue(root).awaitingApprovalSince, first.awaitingApprovalSince, "chạy lại không được đổi mốc chờ");
+  } finally {
+    cleanup(t);
+  }
+});
+
+test("20. metrics giả exit 1: in 'Metrics LỖI', metricsOk=false, che token", () => {
+  const root = make20hFixture();
+  fs.writeFileSync(
+    path.join(root, "tools/youtube/metrics.mjs"),
+    'process.stderr.write("boom sk-abcdefghijklmnop\\n"); process.exit(1);\n',
+  );
+  const t = runFixture(root, ["--shift", "20h"]);
+  try {
+    assert.equal(t.res.status, 0, t.res.stderr);
+    assert.equal(t.summary.metricsOk, false, JSON.stringify(t.summary));
+    assert.match(t.res.stdout, /\[20h\] Metrics LỖI rc=1/);
+    assert.ok(!t.res.stdout.includes("sk-abcdefghijklmnop"), "không được in token thô");
+  } finally {
+    cleanup(t);
+  }
+});
+

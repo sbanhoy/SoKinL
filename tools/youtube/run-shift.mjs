@@ -63,6 +63,43 @@ function vnDate(d = new Date()) {
   }).format(d);
 }
 
+/** Số ngày lịch VN từ mốc `since` (ISO) tới `today` (YYYY-MM-DD); mốc hỏng thì 0. */
+function vnDaysSince(since, today = vnDate()) {
+  if (!since) return 0;
+  let start;
+  try {
+    start = vnDate(new Date(since));
+  } catch {
+    return 0;
+  }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(start) || !/^\d{4}-\d{2}-\d{2}$/.test(today)) return 0;
+  const a = Date.parse(`${start}T00:00:00Z`);
+  const b = Date.parse(`${today}T00:00:00Z`);
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return 0;
+  return Math.max(0, Math.round((b - a) / 86400000));
+}
+
+/** Che chuỗi giống token/bí mật trước khi in stderr ra log. */
+function redactTokens(text) {
+  return String(text ?? "")
+    .replace(/ya29\.[A-Za-z0-9._-]+/g, "ya29.***")
+    .replace(/\bsk-[A-Za-z0-9_-]{8,}/g, "sk-***")
+    .replace(/\bAIza[0-9A-Za-z_-]{10,}/g, "AIza***")
+    .replace(/\bgh[pousr]_[A-Za-z0-9]{20,}\b/g, "***")
+    .replace(/\b[A-Fa-f0-9]{40,}\b/g, "***")
+    .replace(/((?:access_token|refresh_token|id_token|token|api[_-]?key|authorization|client_secret)["']?\s*[:=]\s*["']?)[^\s"',}]{8,}/gi, "$1***")
+    .replace(/\b[A-Za-z0-9_-]{40,}\b/g, "***");
+}
+
+/** Đọc ledger; thiếu/hỏng thì trả {} để ca chạy tiếp với mặc định. */
+function readLedgerSafe() {
+  try {
+    return readJson(LEDGER_FILE);
+  } catch {
+    return {};
+  }
+}
+
 /**
  * Khoá một ca, chống 2 nhánh (launchd + schedule DSH) cùng chạy.
  * Khoá sống (pid còn sống và tạo < 6h) thì trả {ok:false}; pid chết hoặc quá 6h coi là khoá chết, ghi đè.
@@ -312,6 +349,12 @@ async function runShift20h({ dryRun = false } = {}) {
       console.log(`[20h] Chờ anh duyệt: node tools/youtube/publish-gate.mjs approve --video ${w.videoPath}`);
       console.log(`[20h] Lý do chưa đăng: ${gate.reason}`);
       awaiting = { reason: gate.reason, videoPath: w.videoPath };
+      // Ghi mốc bắt đầu chờ duyệt MỘT lần cho ngày này; ca 00h dùng mốc đó để xoay khi quá hạn.
+      if (!queue.awaitingApprovalSince || Number(queue.awaitingApprovalDayIndex) !== Number(queue.dayIndex)) {
+        queue.awaitingApprovalSince = new Date().toISOString();
+        queue.awaitingApprovalDayIndex = queue.dayIndex;
+        if (!dryRun) writeJson(QUEUE_FILE, queue);
+      }
     } else {
       // Tiêu đề/mô tả thật lấy từ queue (do ca 06h/17h user-loop ghi); thiếu thì upload.mjs tự đặt.
       const args = ["tools/youtube/upload.mjs", ...uploadArgsFor(w, { dryRun })];
@@ -338,14 +381,40 @@ async function runShift20h({ dryRun = false } = {}) {
   if (dryRun) metArgs.push("--dry-run");
   const met = run("node", metArgs);
   console.log("[20h] Metrics output:", (met.stdout || "").trim());
+  let metricsOk = false;
+  if (met.status !== 0 || !String(met.stdout || "").trim()) {
+    const stderrLines = String(met.stderr || "")
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter(Boolean);
+    const lastLine = stderrLines.length ? stderrLines[stderrLines.length - 1] : "(không có stderr)";
+    console.log(`[20h] Metrics LỖI rc=${met.status ?? "unknown"}: ${redactTokens(lastLine).slice(0, 200)}`);
+  } else {
+    metricsOk = true;
+  }
   syncToDriveSilent(QUEUE_FILE, DRIVE_FOLDERS.STATE_00, "daily-publish-queue.json", { dryRun });
   syncToDriveSilent(LEDGER_FILE, DRIVE_FOLDERS.STATE_00, "sokinl-intelligence-ledger.json", { dryRun });
+  const ledger = readLedgerSafe();
+  const approvalMaxDays = Number(ledger.loopConfig?.approvalMaxDays ?? 2);
   return {
     action,
     youtubeId: w.youtubeId || null,
     kitId: w.kitId || queue.kitId,
     metrics: (met.stdout || "").trim().slice(0, 300),
-    ...(awaiting ? { videoPath: awaiting.videoPath, reason: awaiting.reason } : {}),
+    metricsOk,
+    ...(awaiting
+      ? {
+          dayIndex: queue.dayIndex,
+          title: w.title || queue.kitTitle || w.kitId || queue.kitId || null,
+          score: w.rubricScore100 ?? null,
+          baseline: w.baselineDiem ?? null,
+          waitingDays: vnDaysSince(queue.awaitingApprovalSince),
+          approvalMaxDays,
+          approveCmd: "node tools/youtube/publish-gate.mjs approve --current",
+          videoPath: awaiting.videoPath,
+          reason: awaiting.reason,
+        }
+      : {}),
   };
 }
 
@@ -357,11 +426,17 @@ function rotateQueue(queue, ledger, { dryRun = false, skippedDay = null } = {}) 
   const afterNextKitId = kitOrder[(afterNextIdx - 1) % kitOrder.length] || "tech";
   const newKitId = queue.nextDay.kitId;
   if (!dryRun) {
-    queue.previousDayWinner = queue.selectedWinner;
+    // Ngày bị bỏ vì anh skip / quá hạn duyệt KHÔNG phải "winner" của ngày trước, không ghi đè.
+    const keepPreviousWinner =
+      skippedDay && (skippedDay.reason === "owner-skip" || skippedDay.reason === "approval-expired");
+    if (!keepPreviousWinner) queue.previousDayWinner = queue.selectedWinner;
     if (skippedDay) {
       queue.skippedDays = Array.isArray(queue.skippedDays) ? queue.skippedDays : [];
       queue.skippedDays.push(skippedDay);
     }
+    delete queue.ownerDecision;
+    delete queue.awaitingApprovalSince;
+    delete queue.awaitingApprovalDayIndex;
     queue.currentDate = queue.nextDay.date;
     queue.dayIndex = nextIdx;
     queue.kitId = queue.nextDay.kitId;
@@ -408,22 +483,55 @@ async function runShift00h({ dryRun = false } = {}) {
       f.reason === "missing_source_render" &&
       vnDate(new Date(f.at)) === today,
   );
+  // Hai lối ra mới cho ngày bị kẹt ở cổng duyệt: anh bỏ ngày, hoặc chờ quá hạn.
+  const maxDays = Number(ledger.loopConfig?.approvalMaxDays ?? 2);
+  const ownerSkip =
+    queue.ownerDecision?.action === "skip" &&
+    Number(queue.ownerDecision?.dayIndex) === Number(queue.dayIndex);
+  const waitingDays = queue.awaitingApprovalSince ? vnDaysSince(queue.awaitingApprovalSince, today) : 0;
+  const expired =
+    queue.status === "READY_FOR_20H_UPLOAD" &&
+    maxDays > 0 &&
+    Boolean(queue.awaitingApprovalSince) &&
+    waitingDays >= maxDays;
+  const skipReason = ownerSkip ? "owner-skip" : expired ? "approval-expired" : null;
 
-  if (queue.nextDay && canRotate && (uploaded || failToday)) {
+  if (queue.nextDay && canRotate && (uploaded || skipReason || failToday)) {
     const res = rotateQueue(queue, ledger, {
       dryRun,
       skippedDay: uploaded
         ? null
-        : {
-            date: queue.currentDate,
-            kitId: prevKitId,
-            reason: (failToday && failToday.reason) || "missing_source_render",
-            at: new Date().toISOString(),
-          },
+        : skipReason
+          ? {
+              date: queue.currentDate,
+              kitId: prevKitId,
+              reason: skipReason,
+              videoPath: queue.selectedWinner?.videoPath || null,
+              at: new Date().toISOString(),
+            }
+          : {
+              date: queue.currentDate,
+              kitId: prevKitId,
+              reason: (failToday && failToday.reason) || "missing_source_render",
+              at: new Date().toISOString(),
+            },
     });
     if (uploaded) {
       console.log(`[00h] Đã xoay vòng hàng đợi sang Ngày ${res.dayIndex} (${res.kitId}).`);
       return { action: "rotate", dayIndex: res.dayIndex, kitId: res.kitId };
+    }
+    if (skipReason) {
+      const label = skipReason === "owner-skip" ? "anh đã bỏ" : `chờ duyệt quá hạn ${maxDays} ngày`;
+      console.log(`[00h] Ngày ${prevDayIndex} (${prevKitId}) ${label} (${skipReason}) -> xoay sang Ngày ${res.dayIndex} (${res.kitId}).`);
+      return {
+        action: "rotate",
+        dayIndex: res.dayIndex,
+        kitId: res.kitId,
+        skippedPrevious: prevKitId,
+        reason: skipReason,
+        waitingDays,
+        approvalMaxDays: maxDays,
+      };
     }
     console.log(`[00h] Ngày ${prevDayIndex} (${prevKitId}) hỏng nguồn -> bỏ qua, xoay sang Ngày ${res.dayIndex} (${res.kitId}).`);
     return { action: "rotate", dayIndex: res.dayIndex, kitId: res.kitId, skippedPrevious: prevKitId, reason: "missing_source_render" };

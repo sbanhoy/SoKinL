@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { writeCandidate, pickWinner, alreadyDone, titleFor, recordTopicUse, setDayTopic, pushTopicUse } from "./queue-writer.mjs";
+import { writeCandidate, pickWinner, alreadyDone, awaitingUpload, titleFor, recordTopicUse, setDayTopic, pushTopicUse } from "./queue-writer.mjs";
 
 const TODAY = "2026-11-10";
 
@@ -452,4 +452,60 @@ test("pickWinner: tiêu đề lấy đúng chủ đề đã ghim trong queue.day
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
+});
+
+// --- P01a: đóng băng khi đang chờ duyệt / anh đã bỏ ngày (hàm thuần, không đụng đĩa) ---
+
+const freezeBase = () => ({
+  dayIndex: 5,
+  kitId: "option-compare",
+  status: "READY_FOR_20H_UPLOAD",
+  selectedWinner: {
+    status: "READY_FOR_20H_UPLOAD",
+    videoPath: "tmp/Ngay05_option-compare.mp4",
+    decidedAt: "2026-11-20T23:43:00Z",
+  },
+});
+
+test("awaitingUpload: chờ duyệt từ hôm trước -> frozen awaiting_approval kèm videoPath", () => {
+  const r = awaitingUpload({ queue: freezeBase(), date: "2026-11-24" });
+  assert.deepEqual(r, { frozen: true, reason: "awaiting_approval", videoPath: "tmp/Ngay05_option-compare.mp4" });
+});
+
+test("awaitingUpload: quyết định cùng ngày thì không đóng băng, để 17h làm A/B", () => {
+  const q = freezeBase();
+  q.selectedWinner.decidedAt = "2026-11-24T01:00:00Z"; // 08:00 giờ VN cùng ngày
+  const r = awaitingUpload({ queue: q, date: "2026-11-24" });
+  assert.equal(r.frozen, false);
+  assert.equal(r.reason, null);
+});
+
+test("awaitingUpload: anh bỏ đúng ngày -> frozen owner_skip", () => {
+  const q = freezeBase();
+  q.status = "BUILDING";
+  q.ownerDecision = { action: "skip", dayIndex: 5 };
+  const r = awaitingUpload({ queue: q, date: "2026-11-24" });
+  assert.equal(r.frozen, true);
+  assert.equal(r.reason, "owner_skip");
+  assert.equal(r.videoPath, "tmp/Ngay05_option-compare.mp4");
+});
+
+test("awaitingUpload: bỏ ngày khác hoặc đã đăng thì không đóng băng", () => {
+  const other = freezeBase();
+  other.selectedWinner.decidedAt = "2026-11-24T01:00:00Z";
+  other.ownerDecision = { action: "skip", dayIndex: 4 };
+  assert.equal(awaitingUpload({ queue: other, date: "2026-11-24" }).frozen, false);
+
+  const uploaded = freezeBase();
+  uploaded.status = "UPLOADED_UNLISTED";
+  assert.equal(awaitingUpload({ queue: uploaded, date: "2026-11-24" }).frozen, false);
+});
+
+test("awaitingUpload: không có videoPath hoặc queue rỗng -> không đóng băng, không ném", () => {
+  const q = freezeBase();
+  delete q.selectedWinner.videoPath;
+  const r = awaitingUpload({ queue: q, date: "2026-11-24" });
+  assert.equal(r.frozen, false);
+  assert.equal(r.videoPath, null);
+  assert.equal(awaitingUpload({ queue: null, date: "2026-11-24" }).frozen, false);
 });

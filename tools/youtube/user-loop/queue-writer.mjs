@@ -79,6 +79,44 @@ export function alreadyDone({ queue, shift, date }) {
 }
 
 /**
+ * Ca này có bị ĐÓNG BĂNG không: đang chờ duyệt từ hôm trước, hoặc anh đã bỏ ngày này?
+ *
+ * Vì sao cần: Ngày 5 chờ duyệt mãi mà ca 06h/17h vẫn dựng lại mỗi ngày — đốt máy và token vô ích.
+ * Hàm THUẦN: không đọc/ghi file, không sửa object vào.
+ *
+ * Luật:
+ *  - `ownerDecision.action === "skip"` và `ownerDecision.dayIndex` trùng `queue.dayIndex` -> "owner_skip".
+ *  - `queue.status` và `selectedWinner.status` đều `READY_FOR_20H_UPLOAD`, có `videoPath`, và ngày
+ *    quyết định (`decidedAt`, theo giờ VN) TRƯỚC `date` -> "awaiting_approval".
+ *  - Cùng ngày thì KHÔNG đóng băng: vẫn để 17h làm A/B.
+ *  - Mọi trường hợp khác -> không đóng băng.
+ *
+ * @param {{ queue: any, date: string }} args
+ * @returns {{ frozen: boolean, reason: string|null, videoPath: string|null }}
+ */
+export function awaitingUpload({ queue, date }) {
+  const q = queue && typeof queue === "object" ? queue : {};
+  const win = q.selectedWinner && typeof q.selectedWinner === "object" ? q.selectedWinner : null;
+  const videoPath = typeof win?.videoPath === "string" && win.videoPath ? win.videoPath : null;
+
+  const owner = q.ownerDecision;
+  if (owner && typeof owner === "object" && owner.action === "skip") {
+    if (Number(owner.dayIndex) === Number(q.dayIndex)) {
+      return { frozen: true, reason: "owner_skip", videoPath };
+    }
+  }
+
+  if (q.status === "READY_FOR_20H_UPLOAD" && win?.status === "READY_FOR_20H_UPLOAD" && videoPath) {
+    const decidedAt = win.decidedAt ? new Date(win.decidedAt) : null;
+    if (decidedAt && !Number.isNaN(decidedAt.getTime()) && dateVN(decidedAt) < date) {
+      return { frozen: true, reason: "awaiting_approval", videoPath };
+    }
+  }
+
+  return { frozen: false, reason: null, videoPath };
+}
+
+/**
  * Ghi một ứng viên vào queue.
  * @param {{ queueFile:string, shift:"06h"|"17h", entry:object, root?:string, dryRun?:boolean }} args
  */

@@ -24,7 +24,7 @@ import { makeEvidence, dateVN } from "./evidence.mjs";
 import { launchChrome, BrowserFlowError, BLANK_SHOT, NO_PROGRESS } from "./browser.mjs";
 import { runShift17h } from "./steps-17h.mjs";
 import { acquireLock, releaseLock, readProgress, writeProgress } from "./lock.mjs";
-import { alreadyDone, writeCandidate, pickWinner, recordFailure, recordTopicUse, setDayTopic, pushTopicUse, saveQueue } from "./queue-writer.mjs";
+import { alreadyDone, awaitingUpload, writeCandidate, pickWinner, recordFailure, recordTopicUse, setDayTopic, pushTopicUse, saveQueue } from "./queue-writer.mjs";
 import { readBank, writeBank, emptyBank } from "../topic-bank/store.mjs";
 import { pickTopic, markTopicUsed, topicPrompt } from "../topic-bank/pick.mjs";
 import { pickAngle } from "./topic-plan.mjs";
@@ -409,6 +409,34 @@ export async function main(argv = process.argv.slice(2)) {
 
   const today = dateVN(new Date());
   const evidence = makeEvidence({ root: args.root, shift });
+
+  // 1a. Đóng băng khi đang chờ duyệt từ hôm trước hoặc anh đã bỏ ngày này:
+  //     không dựng lại, không mở Chrome. `--kit` khác kit của queue là chạy thử -> bỏ qua cổng.
+  if (!args.kit || args.kit === queue.kitId) {
+    const freeze = awaitingUpload({ queue, date: today });
+    if (freeze.frozen) {
+      const mp4Abs = freeze.videoPath
+        ? path.isAbsolute(freeze.videoPath)
+          ? freeze.videoPath
+          : path.join(args.root, freeze.videoPath)
+        : null;
+      // Anh bỏ ngày thì không cần file; chờ duyệt thì chỉ đóng băng khi bản mp4 còn thật trên đĩa.
+      if (freeze.reason === "owner_skip" || (mp4Abs && fs.existsSync(mp4Abs))) {
+        const summary = {
+          shift,
+          ok: true,
+          skipped: "awaiting-upload",
+          action: "skip",
+          reason: freeze.reason,
+          kitId: queue.kitId,
+          dayIndex: queue.dayIndex,
+        };
+        logLine(args.root, shift, summary);
+        console.log(evidence.summary(summary));
+        return { summary, exitCode: 0 };
+      }
+    }
+  }
 
   // 1. Khoá liên tiến trình: hai lần chạy cùng ca (launchd + chạy tay) không được mở Chrome cùng lúc.
   const lock = acquireLock({ shift, root: args.root });

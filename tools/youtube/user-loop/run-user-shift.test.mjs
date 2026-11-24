@@ -517,3 +517,41 @@ test("withNeedsNextGeneration + applyPostRenderTopicUse: ảnh chụp cũ vẫn 
   assert.equal(next.kits.farm.needsNextGeneration, true);
   assert.equal(next.kits.farm.topics[0].status, "used");
 });
+
+test("CLI: đang chờ duyệt từ hôm trước -> skipped=awaiting-upload, không giành khoá/mở Chrome", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "userloop-freeze-"));
+  try {
+    const queueFile = path.join(root, ".agents", "state", "daily-publish-queue.json");
+    fs.mkdirSync(path.dirname(queueFile), { recursive: true });
+    const videoPath = "tmp/Ngay05_option-compare.mp4";
+    fs.mkdirSync(path.join(root, "tmp"), { recursive: true });
+    fs.writeFileSync(path.join(root, videoPath), "mp4-gia");
+    fs.writeFileSync(queueFile, JSON.stringify({
+      dayIndex: 5,
+      kitId: "option-compare",
+      status: "READY_FOR_20H_UPLOAD",
+      selectedWinner: { status: "READY_FOR_20H_UPLOAD", videoPath, decidedAt: "2026-11-20T23:43:00Z" },
+      candidates: {},
+    }, null, 2) + "\n");
+
+    const res = spawnSync(
+      process.execPath,
+      [SCRIPT, "--shift", "06h", "--root", root, "--queue-file", queueFile],
+      { encoding: "utf8", timeout: 30000 },
+    );
+    assert.equal(res.status, 0, res.stderr);
+    const lines = res.stdout.trim().split("\n").filter(Boolean);
+    const summary = JSON.parse(lines[lines.length - 1]);
+    assert.equal(summary.skipped, "awaiting-upload");
+    assert.equal(summary.action, "skip");
+    assert.equal(summary.reason, "awaiting_approval");
+    assert.equal(summary.kitId, "option-compare");
+    assert.equal(
+      fs.existsSync(path.join(root, ".agents", "state", "locks", "user-shift-06h.lock")),
+      false,
+      "đóng băng phải thoát trước acquireLock, không mở Chrome",
+    );
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});

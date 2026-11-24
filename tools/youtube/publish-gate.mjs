@@ -11,16 +11,22 @@
 //   sha256File(absPath)
 //   approve({ videoPath, root, by = "anh", note = "" })
 //   checkApproval({ videoPath, root })  // không bao giờ throw
+//   readQueueAt(root)                    // queue của ngày, null nếu chưa có/hỏng
+//   pendingInfo({ root })                // bản đang chờ đăng, không bao giờ throw
+//   skipCurrent({ root, by, note })      // anh bỏ ngày hiện tại (P01b)
 //
 // CLI:
 //   node tools/youtube/publish-gate.mjs approve --video <p> [--by anh] [--note "..."]
 //   node tools/youtube/publish-gate.mjs status  --video <p>
+//   node tools/youtube/publish-gate.mjs pending
+//   node tools/youtube/publish-gate.mjs skip --current [--by anh] [--note "..."]
 // Gốc = $RUN_SHIFT_ROOT nếu có, không thì gốc repo (giống run-shift.mjs). In 1 dòng JSON.
 
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { saveQueue } from "./user-loop/queue-writer.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
@@ -32,6 +38,25 @@ function defaultRoot() {
 /** Nơi lưu phiếu duyệt: <root>/.agents/state/approvals/youtube. */
 export function approvalsDirFor(root) {
   return path.join(root, ".agents/state/approvals/youtube");
+}
+
+/** File queue của ngày (nguồn sự thật của cả dây chuyền 4 ca). */
+export function queueFileFor(root) {
+  return path.join(root, ".agents/state/daily-publish-queue.json");
+}
+
+/**
+ * Đọc queue của ngày. Không bao giờ throw: chưa có file, JSON hỏng hay shape lạ -> null.
+ * @returns {object|null}
+ */
+export function readQueueAt(root) {
+  try {
+    const base = path.resolve(root || defaultRoot());
+    const data = JSON.parse(fs.readFileSync(queueFileFor(base), "utf8"));
+    return data && typeof data === "object" && !Array.isArray(data) ? data : null;
+  } catch {
+    return null;
+  }
 }
 
 /** sha256 (hex) của nội dung file. */
@@ -98,15 +123,111 @@ export function checkApproval({ videoPath, root } = {}) {
   }
 }
 
+/* ------------------------------- Hàng chờ ngày ------------------------------- */
+
+function emptyPending() {
+  return {
+    pending: false,
+    dayIndex: null,
+    kitId: null,
+    title: null,
+    rubricScore100: null,
+    baselineDiem: null,
+    deltaVsBaseline: null,
+    videoPath: null,
+    sha256: null,
+    approved: false,
+    ownerDecision: null,
+  };
+}
+
+function finiteOrNull(v) {
+  return v === null || v === undefined || v === "" ? null : Number.isFinite(Number(v)) ? Number(v) : null;
+}
+
+/**
+ * Bản đang chờ ca 20h: đã có winner, chưa đăng, chưa bị anh bỏ cho đúng ngày này.
+ * Không bao giờ throw; không có queue thì trả pending=false với các trường null.
+ */
+export function pendingInfo({ root } = {}) {
+  const info = emptyPending();
+  try {
+    const base = path.resolve(root || defaultRoot());
+    const queue = readQueueAt(base);
+    if (!queue) return info;
+
+    const dayIndex = finiteOrNull(queue.dayIndex);
+    const decision = queue.ownerDecision && typeof queue.ownerDecision === "object" ? queue.ownerDecision : null;
+    const decisionDay = decision ? finiteOrNull(decision.dayIndex) : null;
+    const skippedToday = Boolean(decision && decision.action === "skip" && dayIndex !== null && decisionDay === dayIndex);
+    const status = String(queue.status ?? "");
+    const winner = queue.selectedWinner && typeof queue.selectedWinner === "object" ? queue.selectedWinner : null;
+    const videoPath = typeof winner?.videoPath === "string" && winner.videoPath ? winner.videoPath : null;
+
+    info.videoPath = videoPath;
+    info.dayIndex = dayIndex;
+    info.kitId = typeof queue.kitId === "string" ? queue.kitId : null;
+    info.title = (typeof winner?.title === "string" && winner.title) ||
+      (typeof queue.dayTopic?.title === "string" && queue.dayTopic.title) || null;
+    info.rubricScore100 = finiteOrNull(winner?.rubricScore100);
+    info.baselineDiem = finiteOrNull(winner?.baselineDiem);
+    info.deltaVsBaseline = finiteOrNull(winner?.deltaVsBaseline);
+    info.ownerDecision = decision;
+    info.pending = !status.startsWith("UPLOADED_") && !skippedToday &&
+      status === "READY_FOR_20H_UPLOAD" && Boolean(videoPath);
+
+    if (videoPath) {
+      const approval = checkApproval({ videoPath, root: base });
+      info.sha256 = approval.sha256 ?? null;
+      info.approved = approval.ok === true;
+    }
+    return info;
+  } catch {
+    return info;
+  }
+}
+
+/**
+ * Anh bỏ ngày đang chờ (P01b): ghi `ownerDecision` vào queue qua `saveQueue` (tự sao lưu
+ * tmp/queue.bak-*) để ca sau xoay sang ngày mới. Từ chối khi đã đăng.
+ * @returns {{ok: boolean, reason?: string, ownerDecision?: object, backup?: string}}
+ */
+export function skipCurrent({ root, by = "anh", note = "" } = {}) {
+  try {
+    const base = path.resolve(root || defaultRoot());
+    const queue = readQueueAt(base);
+    if (!queue) return { ok: false, reason: "no-queue" };
+    const status = String(queue.status ?? "");
+    if (status.startsWith("UPLOADED_")) return { ok: false, reason: "already-uploaded", status };
+
+    const ownerDecision = {
+      action: "skip",
+      dayIndex: finiteOrNull(queue.dayIndex),
+      kitId: typeof queue.kitId === "string" ? queue.kitId : null,
+      at: new Date().toISOString(),
+      by: String(by ?? "anh"),
+      note: String(note ?? ""),
+    };
+    const next = { ...queue, ownerDecision, updatedAt: new Date().toISOString() };
+    const saved = saveQueue({ queueFile: queueFileFor(base), queue: next, root: base });
+    return { ok: true, ownerDecision, backup: saved.backup ?? null };
+  } catch (e) {
+    return { ok: false, reason: "write-failed", error: String(e?.message ?? e) };
+  }
+}
+
 /* ------------------------------------ CLI ------------------------------------ */
 
+const USAGE = 'approve|status --video <p> [--by anh] [--note "..."], pending, skip --current [--by anh] [--note "..."]';
+
 function parseArgs(argv) {
-  const out = { cmd: null, video: null, by: "anh", note: "" };
+  const out = { cmd: null, video: null, by: "anh", note: "", current: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
-    if (a === "approve" || a === "status") out.cmd = a;
+    if (a === "approve" || a === "status" || a === "pending" || a === "skip") out.cmd = a;
     else if (a === "--video") out.video = argv[++i];
     else if (a.startsWith("--video=")) out.video = a.slice("--video=".length);
+    else if (a === "--current") out.current = true;
     else if (a === "--by") out.by = argv[++i];
     else if (a === "--note") out.note = argv[++i];
   }
@@ -115,11 +236,29 @@ function parseArgs(argv) {
 
 function main(argv) {
   const opts = parseArgs(argv);
+  const root = defaultRoot();
+  if (opts.cmd === "pending") {
+    console.log(JSON.stringify(pendingInfo({ root })));
+    process.exit(0);
+  }
+  if (opts.cmd === "skip") {
+    if (!opts.current && !opts.video) {
+      console.log(JSON.stringify({ ok: false, reason: "usage", usage: USAGE }));
+      process.exit(2);
+    }
+    // --current: bản đang chờ chính là videoPath trong queue.selectedWinner.
+    if (opts.current) {
+      const current = readQueueAt(root)?.selectedWinner?.videoPath ?? null;
+      if (current) opts.video = current;
+    }
+    const r = skipCurrent({ root, by: opts.by, note: opts.note });
+    console.log(JSON.stringify(r));
+    process.exit(r.ok ? 0 : 1);
+  }
   if (!opts.cmd || !opts.video) {
-    console.log(JSON.stringify({ ok: false, reason: "usage", usage: "approve|status --video <p> [--by anh] [--note \"...\"]" }));
+    console.log(JSON.stringify({ ok: false, reason: "usage", usage: USAGE }));
     process.exit(2);
   }
-  const root = defaultRoot();
   if (opts.cmd === "approve") {
     const r = approve({ videoPath: opts.video, root, by: opts.by, note: opts.note });
     console.log(JSON.stringify(r));

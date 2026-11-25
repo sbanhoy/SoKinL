@@ -379,6 +379,15 @@ export function pickWinner({ queueFile, root, rubric, dryRun = false, kitTitle =
     winKey = s17 > s6 ? "candidate_17h" : "candidate_6h";
   }
 
+  // Lý do thắng TRUNG THỰC: tách "chọn được bản" khỏi "chọn vì điểm cao". Chênh < 5 điểm là
+  // trong mức nhiễu của bộ chấm, không được kể như một chiến thắng theo điểm.
+  const scored = !(s6 === null && s17 === null);
+  let winReason;
+  if (s6 === null && s17 === null) winReason = "no_scores";
+  else if (s6 === null || s17 === null) winReason = "one_scored";
+  else if (Math.abs(s17 - s6) < 5) winReason = "within_noise";
+  else winReason = "score";
+
   const win = winKey === "candidate_17h" ? c17 : c6;
   const lose = winKey === "candidate_17h" ? c6 : c17;
   const titleBase = kitTitle || queue.kitTitle || queue.kitId || "SoKinL";
@@ -418,6 +427,8 @@ export function pickWinner({ queueFile, root, rubric, dryRun = false, kitTitle =
     unstable: Boolean(win?.rubricThamMyV1_1?.unstable),
     pickFallback,
     hoa,
+    scored,
+    winReason,
     madeForKids: false,
     playlistTitle: `SoKinL AI · ${titleBase}`,
     title: titleFor(win, titleBase, { dayTopicTitle: queue.dayTopic?.title ?? null }),
@@ -428,8 +439,8 @@ export function pickWinner({ queueFile, root, rubric, dryRun = false, kitTitle =
   next.status = "READY_FOR_20H_UPLOAD";
   next.updatedAt = new Date().toISOString();
 
-if (dryRun) return { ok: true, dryRun: true, winner: winKey, hoa, pickFallback, scores: { candidate_6h: s6, candidate_17h: s17 }, backup: null };
+if (dryRun) return { ok: true, dryRun: true, winner: winKey, hoa, pickFallback, scored, winReason, scores: { candidate_6h: s6, candidate_17h: s17 }, backup: null };
   const backup = backupQueue({ queueFile, root });
   writeJson(queueFile, next);
-  return { ok: true, dryRun: false, winner: winKey, hoa, pickFallback, scores: { candidate_6h: s6, candidate_17h: s17 }, backup };
+  return { ok: true, dryRun: false, winner: winKey, hoa, pickFallback, scored, winReason, scores: { candidate_6h: s6, candidate_17h: s17 }, backup };
 }

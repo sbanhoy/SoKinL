@@ -509,3 +509,53 @@ test("awaitingUpload: không có videoPath hoặc queue rỗng -> không đóng 
   assert.equal(r.videoPath, null);
   assert.equal(awaitingUpload({ queue: null, date: "2026-11-24" }).frozen, false);
 });
+
+// --- P10: lý do thắng trung thực (scored + winReason), không cần rubric ---
+
+function pickWith(s6, s17) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "qw-p10-"));
+  const queueFile = path.join(dir, "queue.json");
+  const cand = (d) => (d === null
+    ? { videoPath: "tmp/x.mp4", status: "READY" }
+    : { videoPath: "tmp/x.mp4", status: "READY", rubricThamMyV1_1: { diem: d } });
+  fs.writeFileSync(queueFile, JSON.stringify({
+    dayIndex: 6,
+    kitId: "explainer",
+    status: "AWAITING_AB_SELECTION",
+    candidates: { candidate_6h: cand(s6), candidate_17h: cand(s17) },
+  }, null, 2));
+  try {
+    const res = pickWinner({ queueFile, rubric: null });
+    const after = JSON.parse(fs.readFileSync(queueFile, "utf8"));
+    return { res, win: after.selectedWinner };
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+test("P10: cả hai chưa có điểm -> no_scores, scored false", () => {
+  const { res, win } = pickWith(null, null);
+  assert.equal(res.ok, true);
+  assert.equal(win.winReason, "no_scores");
+  assert.equal(win.scored, false);
+  assert.equal(res.winReason, "no_scores");
+  assert.equal(res.scored, false);
+});
+
+test("P10: chỉ một bản có điểm -> one_scored, scored true", () => {
+  const { win } = pickWith(null, 60);
+  assert.equal(win.winReason, "one_scored");
+  assert.equal(win.scored, true);
+});
+
+test("P10: chênh < 5 điểm -> within_noise, không kể là thắng theo điểm", () => {
+  const { win } = pickWith(60, 62);
+  assert.equal(win.winReason, "within_noise");
+  assert.equal(win.scored, true);
+});
+
+test("P10: chênh >= 5 điểm -> score", () => {
+  const { win } = pickWith(50, 70);
+  assert.equal(win.winReason, "score");
+  assert.equal(win.scored, true);
+});

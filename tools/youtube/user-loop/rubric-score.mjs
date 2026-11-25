@@ -21,19 +21,18 @@ import os from "node:os";
 import { execFileSync, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { INTERNAL_LAWS } from "../../../sokinl-ai/app/tools/intelligence-ledger.mjs";
+import { chat } from "../../llm/gateway.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const ROOT = path.resolve(HERE, "..", "..", "..");
 
 export const RUBRIC_FILE = path.join(ROOT, "bench/rubric-video-9x16/tham-my/RUBRIC-THAM-MY-v1.1.md");
-export const ENV_FILE = path.join(ROOT, ".agents/state/cmdcode.env");
 
 /** Trọng số 10 tiêu chí, tổng 100 (nguyên văn rubric v1.1). */
 export const WEIGHTS = { A1: 16, A2: 14, A3: 13, A4: 9, A5: 9, A6: 8, A7: 6, A8: 7, A9: 10, A10: 8 };
 export const CRITERIA = Object.keys(WEIGHTS);
 
 const MODEL = "deepseek/deepseek-v4.1-flash";
-const BASE = process.env.CMD_BASE_URL || "https://api.commandcode.ai/provider/v1";
 // Không đổi model khi lỗi: chỉ thử lại cùng DeepSeek, tổng cộng tối đa 2 lần gọi.
 const MAX_ATTEMPTS = 2;
 const VISION_CAPABLE = new Set(["deepseek/deepseek-v4.1-flash"]);
@@ -97,17 +96,6 @@ export function loadRubric(file = RUBRIC_FILE) {
   } catch {
     return null;
   }
-}
-
-function readKey() {
-  if (process.env.CMD_API_KEY) return process.env.CMD_API_KEY.trim();
-  try {
-    for (const line of fs.readFileSync(ENV_FILE, "utf8").split("\n")) {
-      const m = line.match(/^\s*CMD_API_KEY\s*=\s*(.+)\s*$/);
-      if (m) return m[1].trim().replace(/^["']|["']$/g, "");
-    }
-  } catch {}
-  return "";
 }
 
 /** ffprobe: thời lượng + kích thước. Hỏng thì null. */
@@ -239,42 +227,36 @@ function imagesToParts(images) {
   return parts;
 }
 
-async function callOnce({ model, system, user, images, timeoutMs = 120_000 }) {
-  const key = readKey();
-  if (!key) return { ok: false, reason: "no_api_key" };
+async function callOnce({ model, system, user, images, timeoutMs = 120_000, chatFn = chat }) {
   if (images.length && !VISION_CAPABLE.has(model)) return { ok: false, reason: "fallback_no_vision", model };
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  let res;
   try {
-    const res = await fetch(`${BASE}/chat/completions`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
-      body: JSON.stringify({
-        model,
-        temperature: 0.1,
-        max_tokens: 8000,
-        messages: [
-          { role: "system", content: system },
-          { role: "user", content: [{ type: "text", text: user }, ...imagesToParts(images)] },
-        ],
-      }),
-      signal: ctrl.signal,
+    res = await chatFn({
+      caller: "rubric-score",
+      messages: [
+        { role: "system", content: system },
+        { role: "user", content: [{ type: "text", text: user }, ...imagesToParts(images)] },
+      ],
+      maxTokens: 8000,
+      temperature: 0.1,
+      timeoutMs,
+      // Vòng ngoài `defaultCallModel` đã thử lại (tối đa 2 lần gọi), nên trong cổng chỉ 1 lần.
+      attempts: 1,
     });
-    const raw = await res.text();
-    if (!res.ok) return { ok: false, reason: `http_${res.status}`, error: raw.slice(0, 200), model };
-    let data = null;
-    try {
-      data = JSON.parse(raw);
-    } catch {}
-    const out = data?.choices?.[0]?.message?.content;
-    const text = Array.isArray(out) ? out.map((p) => p?.text || "").join("\n") : String(out || "");
-    if (!text.trim()) return { ok: false, reason: "empty_content", model };
-    return { ok: true, text, model };
   } catch (err) {
-    return { ok: false, reason: err?.name === "AbortError" ? "timeout" : String(err?.message || err), model };
-  } finally {
-    clearTimeout(timer);
+    return { ok: false, reason: String(err?.message || err), model };
   }
+  if (!res?.ok) {
+    const raw = String(res?.error || "");
+    let reason;
+    if (raw.includes("CMD_API_KEY")) reason = "no_api_key";
+    else if (raw.includes("timeout")) reason = "timeout";
+    else reason = `http_${res?.status || 0}`;
+    return { ok: false, reason, error: raw.slice(0, 200), model };
+  }
+  const text = String(res.text || "");
+  if (!text.trim()) return { ok: false, reason: "empty_content", model };
+  return { ok: true, text, model, usage: res.usage ?? null };
 }
 
 const defaultCallModel = async (args) => {
@@ -400,4 +382,4 @@ export async function scoreVideo({
   };
 }
 
-export { defaultCallModel, buildSystemPrompt, buildUserPrompt };
+export { defaultCallModel, callOnce, buildSystemPrompt, buildUserPrompt };

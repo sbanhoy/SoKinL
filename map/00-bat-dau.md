@@ -28,6 +28,7 @@ File này ngắn. Đọc hết (khoảng 2 phút), rồi chỉ mở đúng ghi c
 | **Phiên Claude Code trên Mac** (tầng 2, mở từ PC qua SSH) | [[tang-2-claude-mac]], [[mo-phien-tang-2]], [[r0-r3]], [[bi-mat]], [[vung-cam]], [[tong-quan-may]] |
 | **Subagent Claude** (do chỉ huy hoặc phiên khác sinh ra) | [[subagent]], [[r0-r3]], [[bi-mat]], [[vung-cam]], [[bao-cao-va-ban-giao]] |
 | **Claude chỉ huy** (app Claude Team trên PC) | [[chi-huy]], [[thu-tu-uu-tien]], [[day-chuyen-video]], [[lo-trinh]], [[_kiem-tra]] |
+| **Claude Pro cá nhân** (app Claude trên PC, tài khoản Pro, tới 15/12) | [[pro-ca-nhan]], [[vung-cam]], [[r0-r3]], [[bi-mat]], [[bao-cao-va-ban-giao]]. Hộp việc: `E:\AI\Claude\hop-viec\pro-ca-nhan\` |
 | **Script / launchd** (không phải agent, chỉ để tra) | [[may-launchd]], [[lich-chay]], [[dich-vu]] |
 
 Sau đó mở thêm ghi chú theo đề tài của việc (mục 4). Tối đa 4-5 ghi chú cho một việc.
@@ -37,7 +38,7 @@ Sau đó mở thêm ghi chú theo đề tài của việc (mục 4). Tối đa 4
 1. Không tự đăng bài, chi tiền/credit, xoá dữ liệu, đổi bảo mật/plist/tunnel. Đó là R3, chỉ anh duyệt. Xem [[r0-r3]].
 2. Không in, chép, ghi giá trị khoá/token/`.env`/file cấu hình có khoá vào chat, log, RESULT, git. Chỉ ghi đường dẫn. Xem [[bi-mat]].
 3. Không đọc, ghi, sao chép dữ liệu RM ngân hàng (`rm-bridge`, `rm-snapshot`, `data/company`, `labs/vay-*`). Xem [[vung-cam]].
-4. Không ghi/chạy/render trong `skills/minimal-talking-head/` tới 15/12/2026. Chỉ phiên **Pro cá nhân** đang giữ việc này được ghi (AGENTS.md §16 gọi là "Claude PC", nghĩa là Pro cá nhân, KHÔNG phải Claude Team chỉ huy). Xem [[vung-cam]], [[pro-ca-nhan]].
+4. Không ghi/chạy/render trong `skills/minimal-talking-head/` tới 15/12/2026. Chỉ phiên **Pro cá nhân** đang giữ việc này được ghi (AGENTS.md §16, chữ đã sửa ở `28901c7`: "Claude Pro cá nhân", KHÔNG phải Claude Team chỉ huy). Xem [[vung-cam]], [[pro-ca-nhan]].
 5. Không tên ngân hàng, không dữ liệu khách thật, không khuyên sản phẩm cụ thể, không lead tài chính. Xem [[ngan-hang-ymyl]].
 6. Không làm nội dung hàng loạt kiểu mẫu chung, TTS + slideshow, clip người khác, giọng AI tư vấn tài chính. Phải gắn nhãn AI. Xem [[noi-dung-nen-tang]].
 7. Không báo "xong" khi chưa có artifact + `RESULT.json` hợp lệ + mọi `qc=` xanh chạy lại độc lập. Chưa kiểm thì ghi "chưa nghiệm thu". Xem [[bao-cao-va-ban-giao]].
@@ -136,9 +137,9 @@ Cuối cùng: [[_kiem-tra]] ghi kết quả kiểm bản đồ ngày 25/11/2026 
 
 ## 6. Cách cập nhật bản đồ
 
-- **Bản gốc:** `$WS/map/` trên Mac, có git. Thư mục này và `tools/map-lint.sh` chưa tạo tới 25/11/2026; ghi chú nào nói khác là chưa xác minh.
+- **Bản gốc:** `$WS/map/` trên Mac, có git. Tạo 25/11/2026 (commit `9d6a7b4`). Bản chép chữ trên PC: `E:\AI\Claude\map\` (`tools\map-pull.ps1`), chỉ để xem.
 - **Khi hệ thống đổi** (dịch vụ, lịch, luật, đường dẫn): sửa ghi chú liên quan trong cùng ngày, đổi `cap_nhat`, commit.
-- **Kiểm trước khi commit:** chạy `bash tools/map-lint.sh` (sẽ có). Lint kiểm: frontmatter đủ 4 khoá, wikilink trỏ đúng file, mỗi ghi chú ≤120 dòng, `00-bat-dau.md` ≤150 dòng, không có chuỗi giống khoá.
+- **Kiểm trước khi commit:** chạy `python3 tools/map-lint.py map`. Lint kiểm: frontmatter đủ 4 khoá, wikilink trỏ đúng file, mỗi ghi chú ≤120 dòng, `00-bat-dau.md` ≤150 dòng, không có chuỗi giống khoá.
 - **Ai được sửa gì:**
   - Claude chỉ huy: mọi ghi chú. `luat/` cần khớp `AGENTS.md`; sửa `AGENTS.md` thì phải có anh duyệt.
   - Phiên Claude trên Mac: `he-thong/`, `du-lieu/`, `cong-cu/` khi chỉ huy giao việc.

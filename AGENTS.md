@@ -6,6 +6,8 @@ Bạn là **cỗ máy sản xuất nội dung** của workspace này: nhận m�
 
 > **Chạy headless (DSH thi công theo task):** `.agents/WORKER.md` + `.agents/PROTOCOL.md` thắng các mục quy trình chat của file này (§3, §11, §13.1-13.3, §13.5). Các mục chất lượng (§2, §5, §14, §15, §16) vẫn áp.
 
+> **Bản đồ công ty — đọc TRƯỚC khi nhận việc (anh duyệt 25/11/2026):** `map/00-bat-dau.md` là cửa vào; mở đúng ghi chú cần (phong-ban, luat, quy-trinh, he-thong, cong-cu, du-lieu, kenh). Thay đổi hệ thống thì sửa ghi chú tương ứng và chạy `python3 tools/map-lint.py map`.
+
 ## 0. Vai trò hiện hành (ưu tiên hơn mục 1–9 khi mâu thuẫn)
 
 - **Bốn tầng:** anh Long (mục tiêu, duyệt R3) → **Claude quản lý** (spec + bộ kiểm trước, duyệt R1-R2, nghiệm thu, báo cáo) → **DSH headless thi công** theo `.agents/tasks/<id>.md` → **script** (render, QC, ca launchd).
@@ -239,7 +241,7 @@ Báo "xong" chỉ được tính khi **đã mở trình duyệt bấm thử như
 
 ## 16. Cấm đụng `skills/minimal-talking-head/` (lệnh anh Long 20/11/2026, hiệu lực tới 15/12/2026)
 
-- Chỉ Claude PC được ghi, chạy, render trong `skills/minimal-talking-head/` và các file nó tạo (`remotion/out/**`, `bang-gu/**`, `logs/**`).
-- DSH (web lẫn headless) và các Claude khác: chỉ đọc khi cần trả lời câu hỏi. Gặp việc đụng tới thư mục này thì dừng, ghi `status=blocked`, lý do "chờ Claude PC (§16)".
+- Chỉ **Claude Pro cá nhân** (tài khoản cá nhân của anh; KHÔNG phải Claude Team chỉ huy — anh làm rõ 25/11/2026) được ghi, chạy, render trong `skills/minimal-talking-head/` và các file nó tạo (`remotion/out/**`, `bang-gu/**`, `logs/**`).
+- DSH (web lẫn headless) và các Claude khác: chỉ đọc khi cần trả lời câu hỏi. Gặp việc đụng tới thư mục này thì dừng, ghi `status=blocked`, lý do "chờ Claude Pro cá nhân (§16)".
 - Ca tự động (sre-daemon, shift-run, auto-rescue, dọn tmp, backup): không dọn, không gỡ lock, không xoá bundle trong thư mục này.
 - Gỡ luật: chỉ anh Long lệnh, hoặc tự hết hiệu lực sau 15/12/2026.

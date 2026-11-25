@@ -1,0 +1,69 @@
+---
+loai: du-lieu
+cap_nhat: 2026-11-25
+nguon: kế hoạch SoKinL v3 §7, ~/cleanup-2026-11-25.log, ~/claude-bridge/don-o-2511.sh, báo cáo đo ổ 24/11, df 25/11
+chu_so_huu: claude-chi-huy
+---
+
+# Ổ đĩa Mac và dọn dẹp
+
+Ổ: `/System/Volumes/Data`, 228 GiB. Mac chạy 24/7, ổ đầy là mọi ca chết cùng lúc. Xem [[sao-luu]] cho bản sao lưu.
+
+## Hiện trạng
+| Mốc | Trống | Ghi chú |
+|---|---|---|
+| 24/11 | ~12 GiB (94%) | Trước khi dọn |
+| 25/11 07:06 | 36,76 GB | Sau lô A + xoá `~/ComfyUI`. Log `~/cleanup-2026-11-25.log` |
+| 25/11 chiều | ~32 GiB (84%) | `df -h /System/Volumes/Data`. Giảm do ghi mới (render, run). Phải kiểm lại mỗi lần |
+
+Mục tiêu ≥40 GB trống. Chưa đạt. Lô B và lô C (xem dưới) chưa làm xong.
+
+## Đã dọn 25/11 (anh duyệt Đợt 0)
+- Bản trung gian `work/`: chatgpt-wallet `f1/` (giữ `input/`, `out/v4.mp4`), f0 v2–v5, `f1-rerun-f0/f1`.
+- `frames/` ở `out/map-video/metro-2a` và `out/property`.
+- Cache: `~/.npm/_cacache`, `~/.cache/{uv,chroma,whisper/*.pt}`, `~/Library/Caches/pip`, `~/tools/html-video/node_modules`.
+- `~/ComfyUI` (10,6 GB). Bản tar đối chiếu nằm ở PC `E:\luu-tru-mac\ComfyUI.tar`.
+
+## Còn chờ
+- Cache Brave, Zalo ShipIt, CamScanner ShipIt, Gemini (~3,2 GB). Script bỏ qua vì app đang mở. Anh thoát app rồi chạy lại.
+- Zalo media: chỉ dọn trong app Zalo, mục Cài đặt > Lưu trữ. Không `rm` tay. Không đụng `Database`. Dung lượng ghi trước đây ~10,6 GB: chưa xác minh; kế hoạch §7.2 đặt mục tiêu dọn khoảng 3 GB.
+- Adobe CC/Photoshop (~3,5 GB): anh gỡ bằng Adobe Uninstaller.
+- macOS 26.7.3 đã tải sẵn: cài xong thu 0–3 GB, có thể hơn (kế hoạch §7.2), máy khởi động lại. Anh bấm, em kiểm `launchctl list` và cổng 4317 sau đó.
+- `ace-step-local` (~10 GB): chờ anh xác nhận xoá. Cần lại thì tải lại ~8 GB.
+- Lô B (R2): model faster-whisper trùng, `pnpm store prune`, review framejam đã đóng, history hyperframes cũ hơn 7 ngày, brew trùng. Chưa làm.
+- Hypit WhisperX (cổng 8765), python 3.9 và 3.11 site-packages: chưa xác minh ai dùng, giữ.
+
+## Luật an toàn khi xoá (§7.1, bắt buộc)
+1. Chỉ chạy khi không có render. `pgrep` gồm ffmpeg, remotion, hyperframes, chrome-headless, Google Chrome, Brave, node render. Tránh 21:15–21:50 (giờ backup).
+2. Đường dẫn tuyệt đối, viết cứng, kiểm `[ -d ]`. Không dùng biến có thể rỗng. Không glob kiểu `find -name frames`, vì có thể trúng `skills/minimal-talking-head/skill_knowledge/frames`.
+3. Chỉ xoá khi `lsof +D <path>` rỗng.
+4. Ghi `du` trước khi xoá, `df` sau mỗi bước vào `~/cleanup-2026-11-2x.log`. `df` lệch quá 20% so với dự kiến thì dừng.
+5. Không đụng: `skills/minimal-talking-head`, dữ liệu RM, Zalo `Database`, phiên Claude/DSH đang chạy, cache Claude/DSH.
+6. Xoá là R3: anh duyệt danh sách trong chat. Ưu tiên `mv _archive` hơn `rm` với thứ không tái tạo được.
+
+## Sàn và ngưỡng
+- Sàn render = max(25 GB, 8 × dung lượng footage gốc). Bản trung gian có thể gấp 9–10 lần footage. Ví dụ job chatgpt-wallet (footage 181 s theo kế hoạch; ghi chú cũ ghi 131 s: chưa xác minh) đã tốn 7,6 GB.
+- Cảnh báo khi trống <40 GB. Dừng nhận render mới khi dưới sàn. Dưới 15 GB: job dọn khẩn chỉ xoá bản thử và cache.
+- Prep video dài nên tính chỗ trước. `matte/` và frames xoá ngay sau khi render xong.
+
+## Thời hạn giữ
+| Thứ | Giữ bao lâu |
+|---|---|
+| Footage gốc | 14 ngày sau khi bản giao được duyệt. Chỉ xoá khi đã có trên Drive và kiểm sha256 |
+| Bản trung gian | Xoá khi giao |
+| Master | 2–3 bản gần nhất trên Mac |
+| Backup nội bộ | 2 bản |
+
+## Job tự dọn (dự kiến, chưa cài)
+- launchd 03:30. Danh sách đường dẫn được phép xoá viết cứng. Tối đa 5 GB mỗi lần. Khoá `.render.lock`.
+- 3 ngày đầu chỉ dry-run. Ghi log, báo vào brief.
+- Không bao giờ tự xoá: master, footage chưa có trên Drive, RM, skills, Database.
+- Giờ 03:30 trùng giờ cũ của `backup-drive` (đang tạm dừng). Xếp lịch lại khi bật.
+
+## Script mẫu: `~/claude-bridge/don-o-2511.sh` (89 dòng)
+- Hàm `del()` chặn đường ngoài home, chặn vùng cấm (`minimal-talking-head`, `rm-bridge`, `rm-snapshot`, `data/company`, `labs/vay`), kiểm `lsof`, ghi `du`.
+- `appcache()` bỏ qua cache nếu app đang mở.
+- Claim `scope-claim.sh` trước khi xoá, release khi xong. Đặt `DSH_SESSION_ID` cùng giá trị cho cả hai.
+- Ghi log `~/cleanup-2026-11-25.log` và `.status`. Chép làm khuôn cho lần dọn sau, đừng chạy lại nguyên bản.
+
+Xem [[cau-truc-ws]] để biết mục nào xoá được.

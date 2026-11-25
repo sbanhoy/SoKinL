@@ -1,0 +1,28 @@
+---
+loai: phong-ban
+cap_nhat: 2026-11-25
+nguon: plans/claudeteam-th-suy-ngh-polished-fox.md §2, §4; journal wf_b60d7401 (mac-org); CLAUDE.md
+chu_so_huu: anh-long
+---
+# Gemini (ngoài bộ máy)
+
+## Vai
+- Tài khoản Gemini Pro TK-1, anh dùng TAY qua giao diện chính thức.
+- Việc (theo kế hoạch §2): Deep Research, xem video đối thủ. Tần suất (mỗi tuần một lần) và việc nghe thử tiếng khi anh thả file: chưa xác minh, kế hoạch không nêu. Agent không nghe được âm thanh, anh nghe bản cuối.
+- Kết quả anh dán hoặc thả file lại. Chỉ huy kiểm chéo nguồn rồi mới dùng.
+- Hệ thống phải chạy được khi không có Gemini.
+
+## Điều cấm
+- KHÔNG dùng tài khoản sở hữu kênh YouTube.
+- KHÔNG proxy, KHÔNG xoay vòng nhiều tài khoản để lách hạn mức.
+- KHÔNG tự động hoá qua CLI hay API bằng tài khoản chưa rõ điều khoản. Chưa xác minh điều khoản thì coi là cấm.
+- KHÔNG dựa vào `agy` (cầu đã chết 09/11; một tài khoản bị khoá vì vi phạm điều khoản).
+- `gem-task`, `gemini-provider`: đã chết hoặc đã gỡ. Không dùng.
+- Không đưa dữ liệu RM, khoá, token vào Gemini. Xem [[bi-mat]], [[vung-cam]].
+- Cấm đưa gu cá nhân `ds-gu-anh-long` cho worker nào (kể cả Gemini).
+
+## Không nhầm với model Gemini nào khác
+- DSH chạy model `deepseek/deepseek-v4.1-flash` ([[dsh-tho]]). Command Code có cung cấp model Gemini hay không: chưa xác minh. Nếu có, đó cũng là đường khác, không phải TK-1.
+
+## Liên quan
+- Chủ: [[anh-long]]. Trend: tầng 2 làm tay, tầng 3 DeepSeek chấm điểm (xem kế hoạch §4).

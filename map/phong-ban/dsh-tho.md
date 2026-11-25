@@ -1,0 +1,54 @@
+---
+loai: phong-ban
+cap_nhat: 2026-11-25
+nguon: E:\AI\Claude\CLAUDE.md; $WS/AGENTS.md §0, §10; $WS/.agents/CMDCODE-PROVIDER.md; .agents/MODEL-ROUTING.md
+chu_so_huu: claude-team-pc
+---
+# DSH + DeepSeek V4.1 Flash (tầng 4, thợ)
+
+## Là gì
+- DSH = DeepSeek Harness, app Electron `0.2.2-rc.1` trên Mac. Provider Command Code, model `deepseek/deepseek-v4.1-flash`.
+- Có vision (nhìn ảnh) từ 14/11. Chạy 24/7.
+- Quy tắc model của DSH: `$WS/.agents/MODEL-ROUTING.md` (ghi mọi role = deepseek-v4.1-flash). File này có thể còn chữ cũ ngày 30/10; mức cập nhật và vai trò của `.agents/config/cc-routing.json`: chưa xác minh. Thư mục `.agents/config/` chứa khoá: cấm đọc nội dung, chỉ ghi đường dẫn (xem [[bi-mat]]).
+- Điểm Intelligence thấp hơn Sonnet, nên task phải nhỏ.
+
+## Task hẹp
+- 1–3 hàm, ≤200 dòng mỗi lần.
+- `write_scope` chính xác, acceptance đo được, `qc=` chạy bằng máy.
+- Hợp việc: nháp, code nhỏ, dựng, caption, chấm trend, đọc log.
+- Không hợp: quyết định chiến lược, duyệt nội dung, việc R3.
+- Task quá rộng thì bị ngắt giữa chừng. Giao lại 1 lần, hẹp hơn, cấm tái cấu trúc.
+- Fail 2 lần: dừng, báo anh. Không vòng 3.
+- Được chạy 3–4 phiên song song nếu `write_scope` không giao nhau. Một render mỗi lúc.
+
+## Cách gọi headless
+CLI không nằm trên PATH:
+`DSH="/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh"`
+
+Gọi hỏi nhanh (prompt qua stdin, stdout = câu trả lời, stderr = reasoning):
+`cd /tmp/dsh-test && perl -e 'alarm 120; exec @ARGV' "$DSH" headless --patch "$WS/.agents/config/dsh-headless-cc.yml" - < prompt.txt > out.txt 2> err.txt`
+
+- File patch trên chứa khoá: cấm cat. Xem [[bi-mat]].
+- macOS không có `timeout`, dùng `perl alarm`.
+- Qua SSH cần `--permission-mode workspace-write --approval-policy never --add-dir <thư-mục>`.
+- Từ PC: `.\tools\dsh-ask.ps1 -Prompt "..."` (ghi "chỉ ĐỌC" nếu chỉ hỏi). Việc dài: [[giao-viec-dsh]].
+
+## Bẫy maxTokens
+- Trần `maxTokens` của headless nâng từ 16384 lên 65536 ngày 25/11 (commit `b03181e`, theo ghi chú sự cố). Trước đó DSH chết giữa chừng khi ghi file dài.
+- Kế hoạch v3 yêu cầu `max_tokens` ≥8000 khi gọi LLM.
+- DSH chết thì wrapper tự ghi RESULT `failed` (`tools/night/fallback-result.mjs`).
+- Chi tiết provider: `$WS/.agents/CMDCODE-PROVIDER.md`.
+
+## Vision
+- Đưa ảnh bằng ĐƯỜNG DẪN TUYỆT ĐỐI.
+- Khai báo `input_modalities: [text, image]` trong patch. Đừng sửa nếu không cần.
+- DSH soi ảnh sơ bộ. Chỉ huy duyệt cuối 1 ảnh lưới.
+- Bộ kiểm vision: commit `d51d336` (5/5 ảnh), chưa xác minh.
+
+## Luật cứng
+- Không tự mở rộng `write_scope`, không lên live, không tự duyệt, không sửa bộ kiểm hay `gates/`.
+- Gọi LLM trong mã đi qua `tools/llm/gateway.mjs` (sổ `.agents/state/llm-usage.jsonl`).
+- Không gọi `gflow` ngoài cổng ngân sách `.agents/budget/gflow_gate.py`.
+- Bình luận: chỉ viết nháp, `write_scope` rỗng.
+- Cấm: cào API nội bộ TikTok, đụng [[vung-cam]].
+- Luật đầy đủ cho worker: `$WS/.agents/WORKER.md`, `$WS/.agents/PROTOCOL.md`.

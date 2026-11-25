@@ -1,0 +1,60 @@
+---
+loai: he-thong
+cap_nhat: 2026-11-25
+nguon: PlistBuddy trên Mac 25/11 (StartInterval, StartCalendarInterval); .agents/state/backup.log; sre-daemon.log; BAN_DO/20_van-hanh-su-co.md; kiểm kê mac-org 24/11
+chu_so_huu: Claude PC; bật/gỡ job: anh Long (R3)
+---
+# Lịch chạy của Mac
+
+Xem thêm [[dich-vu]], [[tong-quan-may]], [[su-co-thuong-gap]]. Giờ là giờ Việt Nam. Crontab: trống (`crontab -l` báo không có).
+
+## Job đang nạp trong launchd (25/11)
+| Job | Lịch | Làm gì | Ghi chú |
+|---|---|---|---|
+| `com.sokinl.health` | mỗi 300 giây | `tools/studio-health.sh --quiet`, bắn Telegram khi có vấn đề | Chống spam: mỗi loại im 30 phút, `disk_low` im 12 giờ. State `.agents/state/health-alert.state` |
+| `com.sokinl.apfs-snapshot` | lúc nạp + mỗi 86400 giây | `tools/apfs-snapshot.sh take` | Log `/tmp/apfs-snapshot.log`, lần cuối 25/11 17:24 |
+| `com.sokinl.sre-daemon` | liên tục, vòng 60 giây | Tuần tra, tự chữa lock/cổng, dọn `/tmp`, lập backup khi cũ hơn 24 giờ | Xem phần Backup |
+| `com.sokinl.shift-20h` | 20:00 | `tools/youtube/shift-run.sh 20h always` | Chọn bản dựng, chờ duyệt, báo Telegram |
+| `com.sokinl.shift-20h-retry` | 20:30, 21:30, 22:30 | `shift-run.sh 20h onchange` | Tự đăng nếu anh duyệt kịp |
+| `com.sokinl.shift-00h` | 00:00 | `shift-run.sh 00h always` | Xoay ngày nếu anh bỏ hoặc chờ quá hạn |
+| `com.sokinl.shift-00h-retry` | 00:30, 01:30 | `shift-run.sh 00h onchange` | |
+| `com.sokinl.user-shift-06h` + `-retry` | 06:00; thử lại 06:30, 07:30 | `node tools/youtube/user-loop/run-user-shift.mjs --shift 06h` | Đóng vai khách dùng studio. Lần thoát cuối `1` (lỗi) |
+| `com.sokinl.user-shift-17h` + `-retry` | 17:00; thử lại 17:30, 18:30 | như trên, `--shift 17h` | Lần thoát cuối `1` |
+
+### Ca YouTube: đề xuất gỡ
+- Kiểm kê 24/11: kênh chỉ có 1 video public từ 12/11, thư mục `approvals/youtube` có 0 phiếu duyệt, ca 20h luôn `awaiting-approval`, ca 06h/17h vẫn đốt LLM dựng lại mỗi ngày.
+- Đề xuất: gỡ 8 job ca (20h, 00h, 06h, 17h và retry) cho tới khi chiến lược kênh mới (kế hoạch SoKinL v3, kênh bí danh Kin) chốt. Gỡ plist là R3, chờ anh duyệt. Chưa gỡ.
+- Cổng duyệt đăng: `node tools/youtube/publish-gate.mjs approve|status|pending|skip`. Chỉ Claude chạy `approve` khi anh nói rõ trong chat. DSH không được chạy.
+
+## Backup
+| Việc | Lịch | Trạng thái |
+|---|---|---|
+| Backup nội bộ `.agents/backups/` | `sre-daemon` gọi `tools/itops/backup.sh` khi bản mới nhất quá 24 giờ, thường khoảng 21:2x đến 21:3x mỗi tối (log SRE 24/11 21:33) | Chạy. Giữ `RETENTION=2` bản (~2,3 GB/bản), đã sửa 17/11 |
+| `com.sokinl.backup-drive` | 03:30 hằng ngày, `tools/backup-to-drive.sh --apply --prune 14`, đẩy tgz lên Google Drive `SoKinL-backup/` | **TẠM DỪNG từ 25/11.** Lý do: bản backup có thể kèm dữ liệu RM. Bản cuối chạy 25/11 03:30 (`studio-20261125-0330.tgz`) |
+| APFS snapshot | mỗi 24 giờ | Chạy |
+
+Bật lại backup-drive (chỉ sau khi sửa loại RM khỏi bản backup, và anh duyệt):
+```bash
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.sokinl.backup-drive.plist
+launchctl print gui/$(id -u)/com.sokinl.backup-drive | head -3   # kiểm đã nạp
+```
+Lưu ý: plist vẫn nằm trong `~/Library/LaunchAgents/`. Muốn dừng lại: `launchctl bootout gui/$(id -u)/com.sokinl.backup-drive`.
+
+## Job chưa có hoặc đã chết
+| Job | Trạng thái |
+|---|---|
+| `night-run` (ca đêm, brief sáng) | CHƯA CÀI. Chỉ có `tools/night/com.sokinl.night-run.plist.example`. Cài là R3, anh duyệt. Không có plist `night` trong LaunchAgents (đã kiểm 25/11) |
+| Job lấy trend / quét trend | Chưa có. Chưa xác minh có script nào |
+| `com.sokinl.icloud-keepalive` | Disabled, script mất |
+| `com.sokinl.agy-worker` | Disabled, cầu Gemini chết |
+| `com.sokinl.studio-flow` | Disabled |
+
+## Kiểm lịch
+```bash
+launchctl list | grep -i sokinl
+/usr/libexec/PlistBuddy -c "Print :StartCalendarInterval" ~/Library/LaunchAgents/com.sokinl.shift-20h.plist
+tail -5 "$WS/.agents/state/backup.log"
+tail -5 "$WS/.agents/logs/sre-daemon.log"
+ls "$WS/.agents/state/approvals/youtube/" | wc -l
+```
+Cột đầu của `launchctl list`: PID hoặc `-` (không chạy lúc này). Cột hai: mã thoát lần trước (`0` tốt, `1` lỗi).

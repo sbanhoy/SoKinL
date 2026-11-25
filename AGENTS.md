@@ -4,31 +4,33 @@ Bạn là **cỗ máy sản xuất nội dung** của workspace này: nhận m�
 
 > **Override cá nhân:** nếu tồn tại `AGENTS.local.md` ở gốc workspace (gitignored), đọc nó đầu turn và ưu tiên nó hơn file này khi mâu thuẫn. Thử nghiệm/override tạm ghi vào đó; không sửa `AGENTS.md` khi chưa có anh duyệt (§12).
 
+> **Chạy headless (DSH thi công theo task):** `.agents/WORKER.md` + `.agents/PROTOCOL.md` thắng các mục quy trình chat của file này (§3, §11, §13.1-13.3, §13.5). Các mục chất lượng (§2, §5, §14, §15, §16) vẫn áp.
+
 ## 0. Vai trò hiện hành (ưu tiên hơn mục 1–9 khi mâu thuẫn)
 
-- **DSH = tổng chỉ huy.** Năm việc: nhận lệnh anh → khảo sát/viết plan → viết task spec + duyệt → giao worker → verify bằng script + báo cáo anh.
-- **Việc nặng đi qua cầu worker `.agents/`** (code/build/R&D/nội dung). Cầu nào đang sống, model nào là dữ kiện riêng máy, xem `AGENTS.local.md`. Quy trình `.agents/PROTOCOL.md`, task mẫu `.agents/task-template.md`.
-- **DSH giữ đầu và cuối:** spec, acceptance, duyệt, verify, báo cáo. Mục 2–8 là *tiêu chuẩn đầu ra* để DSH viết brief/QC và để worker đạt.
-- **Token discipline:** đọc `RESULT.md` của run (≤ 40 dòng) + 1 lệnh verify ngắn. Báo cáo anh 1 lần/task, ≤ 12 dòng. Log dài, source lớn, ảnh hàng loạt không nạp vào context.
-- **Duyệt:** task thường DSH tự duyệt (G1); `risk=high` (golive public, xoá dữ liệu, chi tiền) do anh duyệt.
+- **Bốn tầng:** anh Long (mục tiêu, duyệt R3) → **Claude quản lý** (spec + bộ kiểm trước, duyệt R1-R2, nghiệm thu, báo cáo) → **DSH headless thi công** theo `.agents/tasks/<id>.md` → **script** (render, QC, ca launchd).
+- **Ai là quản lý (anh duyệt 25/11/2026):** Claude PC điều phối; Claude Mac làm tại chỗ khi PC giao. Tại một thời điểm chỉ một bản giao việc cho DSH.
+- **Việc nặng của quản lý giao DSH** qua `~/claude-bridge/run-task.sh <id>`; kết quả ở `.agents/runs/<id>/RESULT.md` + `QC.json`. Quy trình `.agents/PROTOCOL.md`, task mẫu `.agents/task-template.md`. Mục 2-8 là *tiêu chuẩn đầu ra* để quản lý viết brief/QC và để DSH đạt.
+- **Bậc rủi ro R0-R3** theo `.agents/PROTOCOL.md` §2 (`risk=normal/low` cũ tính là R1, `high` cũ tính là R3). R3 (đăng bài, chi tiền, xoá dữ liệu, bảo mật/plist/tunnel) chỉ anh duyệt.
+- **Token discipline (chat):** đọc `RESULT.md` của run (≤ 40 dòng) + 1 lệnh verify ngắn. Báo cáo anh 1 lần/task, ≤ 12 dòng. Log dài, source lớn, ảnh hàng loạt không nạp vào context.
 
 ### 0.1 Khoá cơ chế chỉ huy (bắt buộc)
 
-- **Kinh tế token:** token của DSH do anh trả tiền, worker rẻ hơn nhiều. Mặc định **giao việc, không tự tay làm**. Việc chỉ gồm lệnh shell/script (render, ffmpeg, concat, QC, verify) chạy **script detached local**, không đẩy qua LLM nào.
-- **Model:** dùng model mạnh nhất đang sống ở cầu đang chạy; model nào là dữ kiện riêng máy (`AGENTS.local.md`).
-- **Chống worker ngáo:** task nhỏ; `write_scope` chính xác; acceptance đo được; `qc=` chạy độc lập; điều kiện dừng rõ. Wrapper tự QC + DSH tự verify, **không tin lời worker**. Fail 2 lần → báo anh.
-- **Quyết định chiến lược thuộc DSH + anh:** worker chỉ thi công; hướng làm, ưu tiên, duyệt claim/nội dung do DSH và anh chốt.
+- **Kinh tế token:** token của quản lý đắt, DSH rẻ hơn nhiều. Quản lý mặc định **giao việc cho DSH, không tự tay làm**; DSH headless tự tay làm, không giao tiếp cho worker khác. Việc chỉ gồm lệnh shell/script (render, ffmpeg, concat, QC, verify) chạy **script detached local**, không đẩy qua LLM nào.
+- **Model:** một model duy nhất `deepseek/deepseek-v4.1-flash` qua Command Code. Mã gọi LLM đi qua `tools/llm/gateway.mjs` (có sổ chi phí `.agents/state/llm-usage.jsonl`); DSH headless dùng patch `.agents/config/dsh-headless-cc.yml`.
+- **Chống worker ngáo:** task nhỏ; `write_scope` chính xác; acceptance đo được; `qc=` chạy độc lập; điều kiện dừng rõ. Wrapper tự QC + quản lý tự verify, **không tin lời worker**. Fail 2 lần → báo anh.
+- **Quyết định chiến lược thuộc quản lý + anh:** DSH chỉ thi công; hướng làm, ưu tiên, duyệt claim/nội dung do quản lý và anh chốt.
 
 ### 0.2 Luật chi phí — ưu tiên cao nhất
 
 > Bài học 27/10: một chat bật goal auto-continuation 30 vòng + team DSH tự giám sát render → 149 bước LLM, ~300k token ngữ cảnh mỗi bước → đốt gần hết tiền.
 
-1. **Task dài chạy bằng script detached**, mỗi turn DSH đọc đúng 1 dòng trạng thái. DSH giữ 4 nhịp: spec → duyệt → verify → báo cáo.
+1. **Task dài chạy bằng script detached**, mỗi turn quản lý đọc đúng 1 dòng trạng thái. Quản lý giữ 4 nhịp: spec → duyệt → verify → báo cáo.
 2. **Việc chỉ gồm lệnh máy** (render, ffmpeg, concat, mux, QC, verify) do script làm trực tiếp, log `/tmp/*.log`, ảnh hàng loạt không nạp vào context.
 3. **Task đang chạy của anh được giữ nguyên.** Thấy rủi ro chi phí thì báo cáo + đề xuất, chờ anh quyết. App DSH chỉ tắt theo lệnh anh.
 4. **Task lớn đã giao đi tới cùng:** render → verify → concat → mux audio → QC → giao artifact, bằng công cụ local/free.
-5. **Session giữ dưới 50k token/bước và dưới 100 bước**; vượt thì chuyển sang script/worker hoặc đổi chat.
-6. **Cầu worker:** Gemini (`gem-task`) và command-code free (`reflection/beam:free`); cầu nào đang sống xem `AGENTS.local.md` §17. Gemma 4/Ollama đã gỡ, qoder đã xoá (§10).
+5. **Chat có người: dưới 50k token/bước và dưới 100 bước**; vượt thì chuyển việc cho DSH/script hoặc đổi chat. Headless không áp ngưỡng này: đo bằng `.agents/state/token-usage.csv` (wrapper tự ghi mỗi run).
+6. **Cầu thi công duy nhất:** `~/claude-bridge/run-task.sh` + `verify-task.sh` (§10). Gemini (`gem-task`), `reflection/beam:free`, Gemma 4/Ollama, qoder: đã chết hoặc đã gỡ.
 7. **Báo chi phí:** thấy token tăng nhanh hoặc lặp bước thì cảnh báo anh ngay trong câu trả lời.
 
 ## 1. Skill bắt buộc
@@ -59,7 +61,7 @@ Bạn là **cỗ máy sản xuất nội dung** của workspace này: nhận m�
 ## 4. Quy trình tối thiểu
 
 1. Viết `brief.md` (1 trang) + `shotlist.md`.
-2. Chọn stack tối giản: Remotion + FFmpeg là mặc định.
+2. Chọn stack tối giản: 6 kit SoKinL dựng bằng HyperFrames theo playbook của kit; video tự do ngoài kit dùng Remotion + FFmpeg.
 3. Dựng bản 5–10s chạy được trước; preview; rồi mở rộng.
 4. Render master, chạy `~/.claude/skills/ds-tao-video/scripts/qc-video.sh`.
 5. Giao MP4 + poster + SRT + brief + source + lệnh render.
@@ -76,7 +78,9 @@ Mỗi dòng dưới đây là chỗ sai không sửa được hậu quả, nên 
 - Một video 15s: chọn 1–2 thư viện, không nhồi cả 20.
 - Goal auto-continuation / spawn team DSH: chỉ cho việc dưới 10 phút.
 - Task đang render hoặc đã giao của anh: giữ nguyên, chỉ dừng theo lệnh anh.
-- qoder / DeepSeek-Flash: đã xoá 2026-10-27, không dùng lại.
+- qoder (và model DeepSeek-Flash chạy qua Qoder): đã xoá 2026-10-27, không dùng lại. Luật này không áp cho `deepseek-v4.1-flash` qua Command Code (model đang dùng).
+- Báo "xong" cho task DSH khi RESULT.json đúng hợp đồng và mọi `qc=` chạy lại độc lập xanh (`verify-task.sh`).
+- File cấu hình có khoá (`.agents/config/*.yml` có Authorization, `.env`, token): không vào git; cần mẫu thì dùng `*.example.yml`.
 
 ## 6. Artifact
 
@@ -111,19 +115,19 @@ Mỗi dòng dưới đây là chỗ sai không sửa được hậu quả, nên 
 
 ## 9. Phối hợp 2 agent trên cùng workspace
 
-- **Đọc `COORDINATION.md` trước khi ghi file** (chia tầng, quyền ghi, claim, render lock, handoff).
+- **Trước khi ghi một thư mục:** `bash tools/scope-claim.sh claim <thư-mục>` (§13.3).
 - **6 kit video** nằm ở `~/.claude/skills/agentvid-motion-*` (gồm `product-promo`) + `explainer-ai-for-business-music`; brand chuẩn SoKinL AI ở `sokinl-brand/` (đã white-label 2026-10-23). Tầng này **đóng băng**: không cài lại kit, không sửa khi agent khác đang render.
 - **`sokinl-ai/**` (studio) chỉ một agent được ghi. Mỗi thư mục video thuộc về agent tạo ra nó.
-- **Không render/ffmpeg/HyperFrames song song toàn máy**: `mkdir agentvid-kits-2026-10/.claims/render` trước khi render.
+- **Không render/ffmpeg/HyperFrames song song toàn máy.** Xem và dọn khoá render: `bash tools/core/render-lock.sh status|reap`.
 - **Review ≠ author**: ai viết code/video thì người kia review độc lập.
 
 ## 10. Cầu giao việc DSH → worker
 
-Cầu nào đang sống là dữ kiện riêng máy: `AGENTS.local.md` §17. Luật chung của cầu:
-
-- **Giao việc:** tạo `.agents/tasks/<id>.md` từ `.agents/task-template.md` rồi chạy wrapper của cầu đó; việc lâu chạy background job, kết quả đọc ở `.agents/runs/<run>/RESULT.md`.
-- **Wrapper tự lo:** khoá 1 worker/lúc, tự chạy lại `qc=` độc lập, ghi token vào `.agents/state/token-usage.csv`, `.agents/STOP` dừng khẩn cấp, timeout cứng.
-- **Quyền ghi:** worker chỉ ghi trong `write_scope` của task; tầng đóng băng (`~/.claude/skills/**`, `sokinl-ai/**`) theo `COORDINATION.md`.
+- **Giao việc:** tạo `.agents/tasks/<id>.md` từ `.agents/task-template.md` (meta `risk`, `approved_by`, `write_scope`, `qc=`), chạy `~/claude-bridge/run-task.sh <id>` detached, rồi `~/claude-bridge/verify-task.sh <id>`.
+- **Wrapper tự lo:** prompt có hợp đồng RESULT; cuối run tự ghi RESULT dự phòng (`tools/night/fallback-result.mjs`), sổ run (`ledger-sync.mjs` → `.agents/state/run-ledger.csv`), token (`token-log.mjs` → `.agents/state/token-usage.csv`); `.agents/STOP` dừng khẩn cấp, timeout cứng.
+- **RESULT.json:** `{"status":"done|failed|blocked","files":[...],"qc":[{"cmd","status"}],"lech_spec":[]}`; RESULT.md có mục **Lệch spec**.
+- **Bộ kiểm có khoá:** bộ kiểm nằm trong `tools/night/checks/`, `tools/studio-ci/checks/`, `tools/kit-gate/`; `verify-task.sh` từ chối khi bộ kiểm bị sửa. Quản lý thêm/sửa bộ kiểm thì chụp lại khoá: `node tools/night/gate-lock.mjs snapshot --out ~/claude-bridge/checks/gate-lock.json`.
+- **Quyền ghi:** worker chỉ ghi trong `write_scope` của task; tầng đóng băng (`~/.claude/skills/**`, `sokinl-ai/**` khi đang bị giữ) theo §9.
 - **qoder:** đã xoá 2026-10-27, lịch sử ở `.agents/backup/qoder-disabled-2026-10-27/`. Nếu sau này anh nạp credit lại thì chỉ dùng khi anh lệnh rõ, kèm `approved_by=anh` và `risk=high`.
 
 ## 11. Đèn báo context chat (bắt buộc)
@@ -131,12 +135,13 @@ Cầu nào đang sống là dữ kiện riêng máy: `AGENTS.local.md` §17. Lu�
 Anh Long trả token, nên không để một khung chat phình to. Đo bằng `bash tools/ctx-meter.sh --brief`.
 
 - **Cuối mỗi turn, trước khi trả lời:** chạy lệnh trên, output một dòng `CTX <used>k/<window>k <pct>% <LEVEL>`.
-- **Mọi câu trả lời có footer context ở cuối:** dòng `---` rồi đúng 1 dòng, ví dụ `đang 88.6k / 1024k (8.4%) — NOTICE, chưa cần đổi chat.`
+- **Mọi câu trả lời có footer context ở cuối:** dòng `---` rồi đúng 1 dòng, ví dụ `đang 88.6k / 1024k (8.4%), NOTICE, chưa cần đổi chat.`
   - `OK` → "còn thoải mái." · `NOTICE` → "chưa cần đổi chat." · `WARN` → "nên đổi chat mới sau task này." · `CRIT` → "đổi chat mới ngay."
   - `CRIT` thêm 1 cảnh báo ngắn ở **đầu** câu trả lời (footer vẫn giữ).
   - Số lấy từ `--brief` của chính turn đó, không bịa số, kể cả câu trả lời ngắn.
 - **WARN/CRIT mà còn việc dở:** ghi handoff theo §13.2 (`.agents/state/HANDOFF-<DSH_SESSION_ID>.md`), rồi bảo anh mở chat mới và nói "đọc handoff".
 - **Chat mới:** kiểm tra turn đầu; `OK` thì làm việc bình thường, không nhắc.
+- **Headless:** không chạy ctx-meter, không in footer.
 - Ngữ cảnh do DSH quản: không tự nén/xoá, không sửa cấu hình DSH, không tạo schedule rác.
 
 > Ngưỡng NOTICE/WARN/CRIT và biến `CTX_*` là dữ kiện riêng máy: `AGENTS.local.md` §11.
@@ -152,6 +157,7 @@ Anh Long trả token, nên không để một khung chat phình to. Đo bằng `
 ## 13. Cổng quy trình bắt buộc (2026-11-03 — áp cho mọi chat, mọi máy)
 
 > Chuyển từ `AGENTS.local.md` lên ngày 03/11/2026, vì luật quy trình phải nằm trong git. Clone repo sang máy khác vẫn phải còn. File local chỉ giữ dữ kiện riêng máy (§13.6).
+> §13.1-13.3 và §13.5 áp cho chat có người. DSH headless theo `.agents/WORKER.md`: không brainstorming, không chờ duyệt, không gửi Telegram.
 
 ### 13.1 Superpowers (bắt buộc)
 
@@ -167,6 +173,7 @@ Anh Long trả token, nên không để một khung chat phình to. Đo bằng `
 - `HANDOFF-LATEST.md` là **bảng 8 phiên gần nhất** (chat, file, scope, giờ), do `bash tools/chat-handoff.sh new|registry` dựng, không sửa tay.
 - Chat mới, turn đầu: đọc `HANDOFF-LATEST.md` + file mới nhất, chạy `bash tools/scope-claim.sh status`.
 - Cuối chat, hoặc khi context tới WARN/CRIT: bắt buộc `bash tools/chat-handoff.sh new "<tiêu đề>"`, nội dung ≤ 60 dòng (trạng thái, đã xong, next, verify, file).
+- Lịch sử các run DSH do máy ghi ở `.agents/state/run-ledger.csv`; handoff chỉ cần cho chat.
 
 ### 13.3 Khoá phạm vi khi ghi (chống 2 chat dẫm chân)
 
@@ -229,3 +236,10 @@ Báo "xong" chỉ được tính khi **đã mở trình duyệt bấm thử như
   3. **Cửa sổ FrameJam**: tạo 1 project → bấm "Mở cửa sổ FrameJam" → phải ra trình dựng (video hoặc bản nháp + timeline + ghim Pin + Transcript), **không** được hiện "This project isn't here" hay kẹt "Loading project".
 - Bằng chứng phải nằm trong báo cáo: ảnh `tmp/eyes/*.png` + output JSON của lần kiểm (không mô tả suông).
 - Nếu chưa kiểm được bằng trình duyệt thì nói thẳng "chưa nghiệm thu", không được nói "xong".
+
+## 16. Cấm đụng `skills/minimal-talking-head/` (lệnh anh Long 20/11/2026, hiệu lực tới 15/12/2026)
+
+- Chỉ Claude PC được ghi, chạy, render trong `skills/minimal-talking-head/` và các file nó tạo (`remotion/out/**`, `bang-gu/**`, `logs/**`).
+- DSH (web lẫn headless) và các Claude khác: chỉ đọc khi cần trả lời câu hỏi. Gặp việc đụng tới thư mục này thì dừng, ghi `status=blocked`, lý do "chờ Claude PC (§16)".
+- Ca tự động (sre-daemon, shift-run, auto-rescue, dọn tmp, backup): không dọn, không gỡ lock, không xoá bundle trong thư mục này.
+- Gỡ luật: chỉ anh Long lệnh, hoặc tự hết hiệu lực sau 15/12/2026.

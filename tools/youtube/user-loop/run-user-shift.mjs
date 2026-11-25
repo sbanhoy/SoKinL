@@ -24,6 +24,7 @@ import { makeEvidence, dateVN } from "./evidence.mjs";
 import { launchChrome, BrowserFlowError, BLANK_SHOT, NO_PROGRESS } from "./browser.mjs";
 import { runShift17h } from "./steps-17h.mjs";
 import { acquireLock, releaseLock, readProgress, writeProgress } from "./lock.mjs";
+import { shouldResume, isScriptError } from "./resume-policy.mjs";
 import { alreadyDone, awaitingUpload, writeCandidate, pickWinner, recordFailure, recordTopicUse, setDayTopic, pushTopicUse, saveQueue } from "./queue-writer.mjs";
 import { readBank, writeBank, emptyBank } from "../topic-bank/store.mjs";
 import { pickTopic, markTopicUsed, topicPrompt } from "../topic-bank/pick.mjs";
@@ -575,8 +576,13 @@ async function runLocked(args, queue, evidence, today) {
     }
   }
   // 3. Retry RESUME: hồ sơ của lần chạy hỏng trong ngày -> mở lại đúng Project, không tạo project mới.
-  const resumeProjectId = prog && prog.status !== "done" ? prog.projectId || null : null;
-  if (resumeProjectId) notes.push(`resume Project ${resumeProjectId} từ hồ sơ ${today}`);
+  // Trừ lỗi kịch bản/storyboard: resume chỉ lặp lại lỗi cũ, phải viết kịch bản mới.
+  const resumeProjectId = shouldResume(prog) ? prog.projectId : null;
+  if (resumeProjectId) {
+    notes.push(`resume Project ${resumeProjectId} từ hồ sơ ${today}`);
+  } else if (prog && prog.projectId && isScriptError(prog.reason)) {
+    notes.push(`bỏ resume Project ${prog.projectId}: lần trước hỏng vì kịch bản — viết kịch bản mới`);
+  }
 
   // Cổng hợp đồng kit: kit 16:9 / thiếu tài nguyên thì KHÔNG mở Chrome, không kéo giãn.
   if (!contract.ok) {

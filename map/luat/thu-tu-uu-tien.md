@@ -24,7 +24,7 @@ chu_so_huu: claude-team-pc
 - Tài liệu chết ở `.agents/_archive/` (có `INDEX.md`). Không dùng.
 
 ## Lệch cần biết
-- Tên "Claude PC" trong `AGENTS.md` được dùng cho hai bên: §0 (bên điều phối) và §16 (bên giữ `minimal-talking-head`). Theo kế hoạch v3 đó là Claude Team (chỉ huy, [[chi-huy]]) và Pro cá nhân ([[pro-ca-nhan]]). `AGENTS.md` đã sửa tên cho khớp chưa: chưa xác minh.
+- Tên "Claude PC" trong `AGENTS.md` được dùng cho hai bên: §0 (bên điều phối) và §16 (bên giữ `minimal-talking-head`). Theo kế hoạch v3 đó là Claude Team (chỉ huy, [[chi-huy]]) và Pro cá nhân ([[pro-ca-nhan]]). Đã kiểm 25/11: AGENTS.md v3 (`766f746`) §16 vẫn ghi "Chỉ Claude PC được ghi…", gốc là lệnh anh 20/11 dành cho Claude cá nhân → **§16 "Claude PC" = Pro cá nhân**. Sửa chữ trong AGENTS.md cần anh duyệt (đã đề xuất).
 - `MODEL-ROUTING.md` ghi mọi role = DeepSeek V4.1 Flash. Kế hoạch ghi tầng model Opus/Sonnet cho Claude. Hai thứ khác phạm vi: file kia chỉ nói về DSH ([[dsh-tho]]), kế hoạch nói về Claude ([[chi-huy]]).
 - Chỉ huy sau 25/11: kế hoạch v3 chốt Claude Team là chỉ huy duy nhất. `AGENTS.md` §0 nói bên điều phối ở PC, Claude trên Mac làm tại chỗ khi PC giao ([[tang-2-claude-mac]]).
 

@@ -33,7 +33,7 @@ Ghi chú này liệt kê ngắn những gì đã sửa ở lượt kiểm, và n
 - Nội dung trích từ `PROTOCOL.md`, `AGENTS.md`, `WORKER.md`, `MODEL-ROUTING.md` (nằm trên Mac, không đọc được ở lượt này), gồm bậc R2, mã hoá meta task, ngưỡng token chat.
 - Các mã commit (`b03181e`, `d51d336`, `766f746`, `f2696de`, `ce33aee`...) và số liệu đo trên Mac ngày 25/11.
 - Claude Code đã cài trên Mac hay chưa, và `CLAUDE.md` (PC) chưa được sửa theo kế hoạch §7.5.
-- Tên "Claude PC" trong AGENTS.md §16 có đúng là Pro cá nhân không.
+- ~~Tên "Claude PC" trong AGENTS.md §16 có đúng là Pro cá nhân không.~~ Đã kiểm 25/11: đúng (lệnh gốc 20/11). Thử nghiệm 25/11: agent Haiku chỉ đọc bản đồ trả lời đúng 8/8 câu nhận việc.
 - Bậc rủi ro của việc tạo file `STOP`.
 - Vị trí chính xác `data/company`.
 - Số video cũ trên kênh Robert Kin cần xử lý.

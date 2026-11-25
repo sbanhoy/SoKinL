@@ -11,7 +11,7 @@ chu_so_huu: claude-pc-pro
 - Luật khoá vùng này hiệu lực tới hết 15/12/2026. Sau đó bàn giao cho Claude Team.
 
 ## Đặt tên cho khỏi nhầm
-- `AGENTS.md` §16 ghi bên được ghi là "Claude PC". Kế hoạch v3 ghi là "Pro cá nhân". Hai tên này có phải cùng một bên: chưa xác minh (theo kế hoạch thì bên giữ minimal là Pro cá nhân).
+- `AGENTS.md` §16 ghi bên được ghi là "Claude PC". Kế hoạch v3 ghi là "Pro cá nhân". Đã kiểm 25/11: đúng là cùng một bên — lệnh gốc của anh (20/11) giao minimal cho Claude cá nhân, nên §16 "Claude PC" = **Pro cá nhân**. Claude Team chỉ huy KHÔNG được ghi vào minimal tới 15/12.
 - Trong các ghi chú khác của bản đồ này, "Claude PC" hoặc "claude-team-pc" nghĩa là Claude Team trên PC (chỉ huy, xem [[chi-huy]]), KHÔNG phải Pro cá nhân.
 
 ## Luật (AGENTS.md §16, lệnh anh 20/11)

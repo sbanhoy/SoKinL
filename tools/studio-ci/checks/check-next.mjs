@@ -188,7 +188,7 @@ try {
     const nKits = await p.evaluate(async () => { try { const j = await (await fetch("/api/kits")).json(); return (j.kits || j || []).length; } catch { return -1; } });
     const rows = await p.evaluate(() => new Set([...document.querySelectorAll(".krow[data-open]")].map((e) => e.dataset.open)).size);
     ok("c05 có nút chữ đúng 'Danh sách' và bấm được", clicked);
-    ok("c06 chế độ Danh sách có đủ dòng .krow[data-open] cho mọi kit", rows === nKits && rows >= 41, `rows=${rows} kits=${nKits}`);
+    ok("c06 chế độ Danh sách có đủ dòng .krow[data-open] cho mọi kit", rows === nKits && rows >= 35, `rows=${rows} kits=${nKits}`);
     ok("c07 có khu #labKits (Thử nghiệm)", await p.evaluate(() => !!document.querySelector("#labKits")));
     ok("c08 trang chủ không lỗi console", p._errs.length === 0, p._errs.slice(0, 2).join(" | "));
     await p.screenshot({ path: `${SHOTS}/next-home-c-1440.png` });

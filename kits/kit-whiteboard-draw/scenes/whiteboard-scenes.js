@@ -132,9 +132,11 @@
           const label = el("div", `wb-hand${item.big ? " big" : ""}${item.accent ? " accent" : ""}${item.small ? " small" : ""}`, item.text || "");
           label.style.left = `${item.x}px`;
           label.style.top = `${item.y}px`;
+          // cx: canh giữa theo hình bao (vòng tròn) để chữ dài ngắn đều nằm trong
+          if (item.cx) { label.style.left = `${item.cx}px`; gsap.set(label, { xPercent: -50 }); }
           labels.append(label);
-          gsap.set(label, { clipPath: "inset(0 100% 0 0)" });
-          tl.to(label, { clipPath: "inset(0 0% 0 0)", duration: dur, ease: "none" }, start);
+          gsap.set(label, { clipPath: "inset(-40% 100% -40% 0)" });
+          tl.to(label, { clipPath: "inset(-40% 0% -40% 0)", duration: dur, ease: "none" }, start);
           return;
         }
 
@@ -146,17 +148,22 @@
         let len = 0;
         try { len = shape.getTotalLength(); } catch { len = 0; }
         if (!len) len = Math.max(80, (item.w || 200) + (item.h || 200));
-        gsap.set(shape, { strokeDasharray: len, strokeDashoffset: len });
+        // nét chưa vẽ phải ẩn hẳn: đầu nét bo tròn vẫn hiện thành chấm khi dashoffset = len
+        gsap.set(shape, { strokeDasharray: len, strokeDashoffset: len, opacity: 0 });
+        tl.set(shape, { opacity: 1 }, start);
         tl.to(shape, { strokeDashoffset: 0, duration: dur, ease: "power1.inOut" }, start);
 
         if (item.label) {
           const box = el("div", "wb-hand", item.label);
+          // chữ dài hơn ô thì thu nhỏ (ước theo số ký tự, không đo DOM vì font có thể chưa nạp)
+          if (item.w) box.style.fontSize = `${Math.max(24, Math.min(40, Math.floor((item.w - 48) / (String(item.label).length * 0.64))))}px`;
+          const labelAt = item.labelWhen ? lineAt(scene.id, item.labelWhen[0], item.labelWhen[1] ?? 0) : start + dur * 0.45;
           const isWide = item.kind === "rect";
           box.style.left = `${item.x + (isWide ? 22 : 0)}px`;
           box.style.top = `${item.y + (item.h ? item.h / 2 - 26 : 0)}px`;
           labels.append(box);
-          gsap.set(box, { clipPath: "inset(0 100% 0 0)" });
-          tl.to(box, { clipPath: "inset(0 0% 0 0)", duration: 0.7, ease: "none" }, start + dur * 0.45);
+          gsap.set(box, { clipPath: "inset(-40% 100% -40% 0)" });
+          tl.to(box, { clipPath: "inset(-40% 0% -40% 0)", duration: 0.7, ease: "none" }, labelAt);
         }
       });
     });

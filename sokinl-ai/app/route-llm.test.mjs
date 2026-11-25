@@ -17,7 +17,7 @@ import {
   ROUTE_TIMEOUT_MS,
   ROUTE_MAX_TOKENS,
 } from "./route-llm.mjs";
-import { KITS } from "./kits.mjs";
+import { KITS, HIDDEN_KITS } from "./kits.mjs";
 
 // Sổ token của cổng ghi vào run dir của task (write_scope), không đụng .agents/state thật.
 const RUN_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", ".agents", "runs", "c15-migrate-a");
@@ -31,21 +31,23 @@ test("prompt hệ thống liệt kê kit thường + luật chọn theo việc, 
   const { system, user } = buildRoutePrompt("Shop tôi có 3 mẫu túi da mới, 199k", KITS, { hasFiles: false });
   const ids = routableKitIds(KITS);
   assert.equal(Object.keys(KITS).length, 41);
-  assert.equal(ids.length, 39);
+  const n = 39 - HIDDEN_KITS.size;
+  assert.equal(ids.length, n);
+  for (const id of HIDDEN_KITS) assert.ok(!system.includes(`- ${id} ·`), `không được liệt kê kit tạm ẩn ${id}`);
   for (const id of ids) assert.ok(system.includes(`- ${id} ·`), `thiếu kit ${id}`);
   for (const id of ROUTE_EXCLUDE) {
     assert.ok(!system.includes(`- ${id} ·`), `không được liệt kê kit thử nghiệm ${id}`);
     assert.ok(!new RegExp(`(^|[^a-z-])${id}([^a-z-]|$)`, "m").test(system), `prompt còn nhắc ${id}`);
   }
-  assert.match(system, /danh sách 39 kit/);
-  assert.match(system, /DANH SÁCH 39 KIT/);
+  assert.ok(system.includes(`danh sách ${n} kit`));
+  assert.ok(system.includes(`DANH SÁCH ${n} KIT`));
   assert.match(system, /option-compare/);
   assert.match(system, /DUY NHẤT một JSON/);
   assert.match(system, /"kit"/);
   assert.match(system, /"confidence"/);
   assert.match(system, /không mặc định "tech"/i);
   assert.match(user, /CHƯA đưa ảnh/);
-  assert.match(user, /1 kit trong 39 kit/);
+  assert.ok(user.includes(`1 kit trong ${n} kit`));
   assert.ok(buildRoutePrompt("x", KITS, { hasFiles: true }).user.includes("ĐÃ đưa ảnh"));
 });
 
@@ -165,7 +167,7 @@ test("hạn giờ 20 giây + max_tokens sàn 6000, không gán process.env khi n
   assert.equal(process.env.SOKINL_ROUTE_LLM_TIMEOUT_MS, undefined);
   assert.equal(fresh.ROUTE_TIMEOUT_MS, 20000);
   assert.deepEqual([...fresh.ROUTE_EXCLUDE].sort(), ["footage-bum", "stickman-meme"]);
-  assert.deepEqual(fresh.routableKitIds(KITS).sort(), Object.keys(KITS).filter((id) => !fresh.ROUTE_EXCLUDE.has(id)).sort());
+  assert.deepEqual(fresh.routableKitIds(KITS).sort(), Object.keys(KITS).filter((id) => !fresh.ROUTE_EXCLUDE.has(id) && !HIDDEN_KITS.has(id)).sort());
 });
 
 test("defaultRouteLlm: content rỗng lần 1 → gọi lại lần 2, trả JSON", async () => {

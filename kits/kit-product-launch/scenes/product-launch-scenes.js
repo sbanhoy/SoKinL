@@ -28,7 +28,10 @@
     tl.to(drift, { xPercent: 12, yPercent: 11, duration: T.duration, ease: "none" }, 0);
 
     // 15 giây: pip chạy theo cảnh, không dùng thanh tiến trình liền (nhịp 5 bước đọc được)
-    pips.forEach((pip) => gsap.set(pip, { scaleX: 0 }));
+    pips.forEach((pip, i) => {
+      gsap.set(pip, { scaleX: 0 });
+      if (i >= storyboard.scenes.length) pip.style.display = "none"; // cảnh được bỏ khi người bán không nêu ý
+    });
 
     storyboard.scenes.forEach((scene, index) => {
       const timing = T.scenes[scene.id];

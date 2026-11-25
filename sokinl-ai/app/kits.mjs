@@ -2426,6 +2426,9 @@ export const KIT_LIST = Object.values(KITS);
 // Kiểm ngày 2026-11-04 bằng cách tạo thử từng kit; bỏ tên khỏi danh sách ngay sau khi kit có khung.
 // Hai nơi đọc set này: /api/kits (server) và lưới TYPES trong web/studio-3d-live.js.
 export const HIDDEN_KITS = new Set([
+  // 24/11/2026 (anh Long duyệt): ảnh mẫu của kit hiện ra với MỌI đề, chưa có nguồn ảnh theo đề. Mở lại: xoá tên ở đây
+  // VÀ trong HIDDEN_KIT_IDS của web/studio-next.js.
+  "cinematic-explain", "paper-collage", "woodcut-film", "mascot-3d", "news-reel", "documentary",
   // 05/11 (P2): app-teardown đã port sang HyperFrames (kits/kit-app-teardown) — mở cửa. Set rỗng.
 ]);
 

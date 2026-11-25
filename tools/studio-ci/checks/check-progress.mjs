@@ -27,7 +27,7 @@ try {
 
   // Bước thật của mọi kit lấy từ /api/kits → kiểm ánh xạ nhãn cho TẤT CẢ kit.
   const kits = await page.evaluate(async () => { const j = await (await fetch("/api/kits")).json(); return (j.kits || j || []).map((k) => ({ id: k.id, steps: (k.steps || []).map((s) => ({ id: s.id, label: s.label })) })); });
-  ok("p02 đọc được bước của các kit từ /api/kits", kits.length >= 41 && kits.every((k) => Array.isArray(k.steps)), `kits=${kits.length}`);
+  ok("p02 đọc được bước của các kit từ /api/kits", kits.length >= 35 && kits.every((k) => Array.isArray(k.steps)), `kits=${kits.length}`);
   if (api) {
     const bad = await page.evaluate((kits, jargonSrc) => {
       const J = new RegExp(jargonSrc, "i"); const T = window.__studioNextTest; const out = [];

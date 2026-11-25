@@ -200,8 +200,15 @@ export async function research(prompt, { kitId, chat = gatewayChat, fetchImpl = 
         content: `Câu người dùng: ${String(prompt ?? "").slice(0, 500)}\n\nCác đoạn nguồn:\n${blocks}\n\nHãy rút facts có nguồn.`,
       },
     ];
-    const res = await chat({ caller: "research-facts", messages, json: true, timeoutMs: left, attempts: 2, maxTokens: 6000 });
-    const data = res && res.ok ? parseJson(res.text) : null;
+    // 24/11/2026: có trang nguồn mà rút ra rỗng ("chuyển tiền liên ngân hàng": 4 trang, 0 sự thật) → thử lại 1 lần nếu còn giờ.
+    let data = null;
+    for (let i = 0; i < 2; i++) {
+      const budget = deadline - Date.now() - 1500;
+      if (i > 0 && budget < 8000) break;
+      const res = await chat({ caller: "research-facts", messages, json: true, timeoutMs: i ? budget : left, attempts: i ? 1 : 2, maxTokens: 12000 });
+      data = res && res.ok ? parseJson(res.text) : null;
+      if (Array.isArray(data?.facts) && data.facts.length) break;
+    }
     if (!data) { base.unknown = true; base.ms = Date.now() - started; return base; }
     const facts = [], seenText = new Set();
     for (const item of Array.isArray(data.facts) ? data.facts : []) {

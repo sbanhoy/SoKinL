@@ -10,7 +10,7 @@
 //   english-learning = 2–3 common English mistakes → 60–90s vertical lesson, music-only + sticky-doodle
 // This module decides deterministically and explains WHY, so a wrong route is debuggable.
 
-import { KITS } from "./kits.mjs";
+import { KITS, HIDDEN_KITS } from "./kits.mjs";
 
 const norm = (s) =>
   String(s || "")
@@ -332,6 +332,10 @@ export function preFilterKits(requestedAspect = "9:16", hasPhotos = false) {
   const passed = [];
   const rejected = {};
   for (const [id, kit] of Object.entries(KITS)) {
+    if (HIDDEN_KITS.has(id)) {
+      rejected[id] = "Kit đang tạm ẩn";
+      continue;
+    }
     // 1. Hard filter on Aspect Ratio
     if (requestedAspect && kit.aspect !== requestedAspect) {
       rejected[id] = `Không khớp tỷ lệ khung hình ${requestedAspect} (kit yêu cầu ${kit.aspect})`;

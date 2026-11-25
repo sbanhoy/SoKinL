@@ -1,0 +1,193 @@
+{
+  "meta": {
+    "headline": "CHIA NHỎ · ĐO · SỬA",
+    "topic": "Học một kỹ năng mới: chia nhỏ, đo, rồi sửa",
+    "rule": "mỗi cảnh một ý, một hình; nét vẽ chạy theo lời đọc; nhân vật đứng cạnh bảng",
+    "note": "Hình vẽ dựng bằng SVG trong file này, không dùng ảnh tư liệu"
+  },
+  "board": { "width": 660, "height": 940, "left": 330, "top": 230 },
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "type": "lecture",
+      "section": 0,
+      "sectionLabel": "MỞ ĐẦU",
+      "title": "BỎ DỞ GIỮA ĐƯỜNG",
+      "draw": [
+        { "kind": "path", "x": 0, "y": 0, "d": "M 250 200 C 330 150, 400 220, 360 300 C 320 380, 250 380, 250 450 M 250 520 L 250 528", "when": [0, 0.4], "dur": 1.8 },
+        { "kind": "note", "x": 120, "y": 590, "text": "BỎ DỞ", "when": [1, 0.3], "dur": 0.9, "big": true, "accent": true },
+        { "kind": "circle", "x": 90, "y": 560, "w": 300, "h": 130, "when": [2, 0.4], "dur": 1.0, "accent": true },
+        { "kind": "note", "x": 430, "y": 610, "text": "VIỆC QUÁ LỚN", "when": [2, 1.0], "dur": 0.9 },
+        { "kind": "line", "x": 90, "y": 760, "w": 480, "when": [3, 0.5], "dur": 0.8 }
+      ]
+    },
+    {
+      "id": "s02-map",
+      "type": "lecture",
+      "section": 0,
+      "sectionLabel": "MỞ ĐẦU",
+      "title": "BA BƯỚC, MỘT VÒNG LẶP",
+      "draw": [
+        { "kind": "rect", "x": 50, "y": 210, "w": 430, "h": 130, "label": "CHIA NHỎ", "when": [1, 0.2], "dur": 1.2 },
+        { "kind": "rect", "x": 50, "y": 390, "w": 430, "h": 130, "label": "ĐO", "when": [1, 1.3], "dur": 1.2 },
+        { "kind": "rect", "x": 50, "y": 570, "w": 430, "h": 130, "label": "SỬA", "when": [2, 0.3], "dur": 1.2 },
+        { "kind": "arrow", "x": 265, "y": 345, "w": 0, "h": 40, "when": [3, 0.3], "dur": 0.5 },
+        { "kind": "arrow", "x": 265, "y": 525, "w": 0, "h": 40, "when": [3, 0.6], "dur": 0.5 },
+        { "kind": "brace", "x": 500, "y": 210, "w": 48, "h": 490, "when": [4, 0.2], "dur": 1.2 },
+        { "kind": "note", "x": 520, "y": 430, "text": "LẶP LẠI", "when": [4, 0.9], "dur": 0.8, "accent": true }
+      ]
+    },
+    {
+      "id": "s03-chia-nho",
+      "type": "lecture",
+      "section": 1,
+      "sectionLabel": "PHẦN 1 · CHIA NHỎ",
+      "title": "CHIA TỚI MỨC LÀM XONG",
+      "draw": [
+        { "kind": "rect", "x": 40, "y": 220, "w": 350, "h": 150, "label": "MỘT BUỔI", "when": [0, 0.5], "dur": 1.3 },
+        { "kind": "rect", "x": 40, "y": 410, "w": 350, "h": 150, "label": "MỘT VIỆC CỤ THỂ", "when": [1, 0.4], "dur": 1.3 },
+        { "kind": "note", "x": 420, "y": 250, "text": "MỤC TIÊU THÁNG", "when": [1, 1.2], "dur": 0.8 },
+        { "kind": "cross", "x": 410, "y": 235, "w": 200, "h": 85, "when": [1, 1.9], "dur": 0.7, "accent": true },
+        { "kind": "rect", "x": 40, "y": 640, "w": 560, "h": 150, "label": "BỐN HỢP ÂM · 30 PHÚT", "when": [3, 0.4], "dur": 1.4 }
+      ]
+    },
+    {
+      "id": "s04-mot-buoi",
+      "type": "lecture",
+      "section": 1,
+      "sectionLabel": "PHẦN 1 · CHIA NHỎ",
+      "title": "MỘT BUỔI, MỘT VIỆC",
+      "draw": [
+        { "kind": "rect", "x": 40, "y": 210, "w": 420, "h": 120, "label": "VIỆC 1", "when": [0, 0.4], "dur": 1.0 },
+        { "kind": "check", "x": 480, "y": 235, "w": 60, "h": 70, "when": [0, 1.1], "dur": 0.5 },
+        { "kind": "rect", "x": 40, "y": 370, "w": 420, "h": 120, "label": "VIỆC 2", "when": [1, 0.4], "dur": 1.0 },
+        { "kind": "check", "x": 480, "y": 395, "w": 60, "h": 70, "when": [2, 0.4], "dur": 0.5 },
+        { "kind": "cross", "x": 40, "y": 530, "w": 420, "h": 120, "when": [3, 0.4], "dur": 0.8, "accent": true },
+        { "kind": "note", "x": 40, "y": 720, "text": "MỘT VIỆC", "when": [4, 0.3], "dur": 0.8, "big": true },
+        { "kind": "note", "x": 330, "y": 720, "text": "MỘT KẾT QUẢ", "when": [4, 0.9], "dur": 0.8, "big": true, "accent": true }
+      ]
+    },
+    {
+      "id": "s05-cat-doi",
+      "type": "lecture",
+      "section": 1,
+      "sectionLabel": "PHẦN 1 · CHIA NHỎ",
+      "title": "CẮT ĐÔI CHO ĐẾN KHI NHẸ",
+      "draw": [
+        { "kind": "rect", "x": 40, "y": 210, "w": 560, "h": 220, "when": [0, 0.4], "dur": 1.4 },
+        { "kind": "line", "x": 320, "y": 210, "w": 0, "h": 220, "when": [0, 1.2], "dur": 0.8 },
+        { "kind": "cross", "x": 330, "y": 250, "w": 230, "h": 140, "when": [1, 0.4], "dur": 0.8, "accent": true },
+        { "kind": "arrow", "x": 170, "y": 470, "w": 0, "h": 130, "when": [2, 0.4], "dur": 0.9 },
+        { "kind": "rect", "x": 50, "y": 630, "w": 300, "h": 120, "label": "PHẦN NHỎ", "when": [2, 1.0], "dur": 1.0 },
+        { "kind": "note", "x": 40, "y": 810, "text": "DÁM LÀM NGAY", "when": [3, 0.5], "dur": 0.8, "big": true, "accent": true }
+      ]
+    },
+    {
+      "id": "s06-dau-hieu",
+      "type": "lecture",
+      "section": 2,
+      "sectionLabel": "PHẦN 2 · ĐO",
+      "title": "CHỌN MỘT DẤU HIỆU",
+      "draw": [
+        { "kind": "ruler", "x": 40, "y": 290, "w": 570, "when": [0, 0.3], "dur": 1.5 },
+        { "kind": "note", "x": 40, "y": 350, "text": "NHÌN THẤY ĐƯỢC", "when": [0, 1.2], "dur": 0.9 },
+        { "kind": "circle", "x": 320, "y": 245, "w": 110, "h": 90, "when": [2, 0.4], "dur": 0.8, "accent": true },
+        { "kind": "note", "x": 40, "y": 500, "text": "ĐẾM ĐƯỢC", "when": [1, 0.4], "dur": 0.8, "big": true },
+        { "kind": "note", "x": 40, "y": 650, "text": "MỘT DẤU HIỆU", "when": [3, 0.3], "dur": 0.9, "big": true, "accent": true },
+        { "kind": "check", "x": 470, "y": 620, "w": 80, "h": 100, "when": [3, 0.9], "dur": 0.6 }
+      ]
+    },
+    {
+      "id": "s07-ghi-lai",
+      "type": "lecture",
+      "section": 2,
+      "sectionLabel": "PHẦN 2 · ĐO",
+      "title": "GHI Ở MỘT CHỖ CỐ ĐỊNH",
+      "draw": [
+        { "kind": "grid", "x": 40, "y": 210, "w": 560, "h": 180, "cols": 7, "rows": 2, "when": [0, 0.4], "dur": 1.8 },
+        { "kind": "check", "x": 48, "y": 220, "w": 42, "h": 50, "when": [1, 0.3], "dur": 0.4 },
+        { "kind": "check", "x": 128, "y": 300, "w": 42, "h": 50, "when": [1, 0.6], "dur": 0.4 },
+        { "kind": "check", "x": 208, "y": 220, "w": 42, "h": 50, "when": [1, 0.9], "dur": 0.4 },
+        { "kind": "note", "x": 40, "y": 450, "text": "CỐ ĐỊNH", "when": [3, 0.4], "dur": 0.8, "big": true, "accent": true },
+        { "kind": "path", "x": 0, "y": 0, "d": "M 60 840 C 170 820, 220 760, 320 730 C 420 700, 500 660, 590 610", "when": [2, 0.5], "dur": 1.4 }
+      ]
+    },
+    {
+      "id": "s08-do-de-hieu",
+      "type": "lecture",
+      "section": 2,
+      "sectionLabel": "PHẦN 2 · ĐO",
+      "title": "ĐO ĐỂ HIỂU, KHÔNG TRÁCH",
+      "draw": [
+        { "kind": "line", "x": 50, "y": 470, "w": 0, "h": 330, "when": [0, 0.4], "dur": 0.9 },
+        { "kind": "line", "x": 50, "y": 800, "w": 530, "when": [0, 0.9], "dur": 0.9 },
+        { "kind": "path", "x": 0, "y": 0, "d": "M 60 760 C 130 700, 160 740, 220 690 C 280 640, 300 700, 360 600 C 420 500, 470 520, 560 400", "when": [1, 0.4], "dur": 1.8 },
+        { "kind": "circle", "x": 300, "y": 640, "w": 130, "h": 100, "when": [2, 0.4], "dur": 0.8, "accent": true },
+        { "kind": "arrow", "x": 560, "y": 400, "w": 0, "h": -70, "when": [3, 0.4], "dur": 0.7, "accent": true },
+        { "kind": "note", "x": 40, "y": 850, "text": "ĐO ĐỂ HIỂU", "when": [3, 0.8], "dur": 0.8, "big": true }
+      ]
+    },
+    {
+      "id": "s09-sua-mot-cho",
+      "type": "lecture",
+      "section": 3,
+      "sectionLabel": "PHẦN 3 · SỬA",
+      "title": "MỖI TUẦN SỬA MỘT CHỖ",
+      "draw": [
+        { "kind": "rect", "x": 40, "y": 220, "w": 140, "h": 140, "label": "T1", "when": [0, 0.3], "dur": 0.9 },
+        { "kind": "rect", "x": 185, "y": 220, "w": 140, "h": 140, "label": "T2", "when": [0, 0.7], "dur": 0.9 },
+        { "kind": "rect", "x": 330, "y": 220, "w": 140, "h": 140, "label": "T3", "when": [0, 1.1], "dur": 0.9 },
+        { "kind": "rect", "x": 475, "y": 220, "w": 140, "h": 140, "label": "T4", "when": [0, 1.5], "dur": 0.9 },
+        { "kind": "circle", "x": 28, "y": 205, "w": 165, "h": 170, "when": [1, 0.4], "dur": 0.8, "accent": true },
+        { "kind": "note", "x": 40, "y": 440, "text": "SỬA CẢ BÀI", "when": [2, 0.4], "dur": 0.8 },
+        { "kind": "cross", "x": 30, "y": 425, "w": 260, "h": 90, "when": [2, 1.0], "dur": 0.7, "accent": true },
+        { "kind": "check", "x": 480, "y": 440, "w": 80, "h": 100, "when": [3, 0.4], "dur": 0.6 },
+        { "kind": "note", "x": 40, "y": 620, "text": "MỘT CHỖ", "when": [4, 0.4], "dur": 0.8, "big": true, "accent": true }
+      ]
+    },
+    {
+      "id": "s10-cham-ma-ro",
+      "type": "lecture",
+      "section": 3,
+      "sectionLabel": "PHẦN 3 · SỬA",
+      "title": "CHẬM MÀ RÕ",
+      "draw": [
+        { "kind": "path", "x": 0, "y": 0, "d": "M 60 300 L 140 220 L 210 330 L 290 230 L 360 340 L 440 250 L 520 350", "when": [0, 0.4], "dur": 1.4 },
+        { "kind": "cross", "x": 60, "y": 260, "w": 480, "h": 120, "when": [1, 0.4], "dur": 0.9, "accent": true },
+        { "kind": "path", "x": 0, "y": 0, "d": "M 60 640 C 180 620, 260 570, 360 540 C 450 515, 520 490, 590 470", "when": [2, 0.4], "dur": 1.4 },
+        { "kind": "circle", "x": 330, "y": 500, "w": 140, "h": 90, "when": [2, 1.6], "dur": 0.8 },
+        { "kind": "note", "x": 40, "y": 730, "text": "MỘT CHỖ MỖI LẦN", "when": [3, 0.4], "dur": 0.9 },
+        { "kind": "note", "x": 40, "y": 850, "text": "CHẬM MÀ RÕ", "when": [4, 0.4], "dur": 0.9, "big": true, "accent": true }
+      ]
+    },
+    {
+      "id": "s11-recap",
+      "type": "lecture",
+      "section": 4,
+      "sectionLabel": "CHỐT BÀI",
+      "title": "CHIA NHỎ, ĐO, SỬA",
+      "draw": [
+        { "kind": "rect", "x": 40, "y": 210, "w": 470, "h": 130, "label": "CHIA NHỎ", "when": [0, 0.4], "dur": 1.1 },
+        { "kind": "rect", "x": 40, "y": 380, "w": 470, "h": 130, "label": "ĐO", "when": [1, 0.4], "dur": 1.1 },
+        { "kind": "rect", "x": 40, "y": 550, "w": 470, "h": 130, "label": "SỬA", "when": [1, 1.0], "dur": 1.1 },
+        { "kind": "check", "x": 530, "y": 220, "w": 70, "h": 90, "when": [3, 0.4], "dur": 0.6, "accent": true },
+        { "kind": "line", "x": 40, "y": 760, "w": 540, "when": [4, 0.4], "dur": 0.9 },
+        { "kind": "note", "x": 40, "y": 800, "text": "TỐT HƠN MỘT CHÚT", "when": [4, 0.8], "dur": 0.9, "accent": true }
+      ]
+    },
+    {
+      "id": "s12-cta",
+      "type": "lecture",
+      "section": 5,
+      "sectionLabel": "BẮT ĐẦU",
+      "title": "BẮT ĐẦU TUẦN NÀY",
+      "draw": [
+        { "kind": "grid", "x": 40, "y": 210, "w": 560, "h": 150, "cols": 4, "rows": 1, "when": [1, 0.4], "dur": 1.4 },
+        { "kind": "note", "x": 40, "y": 420, "text": "BỐN VIỆC NHỎ", "when": [1, 1.0], "dur": 0.9, "big": true },
+        { "kind": "arrow", "x": 200, "y": 520, "w": 0, "h": 150, "when": [2, 0.6], "dur": 0.8 },
+        { "kind": "note", "x": 40, "y": 720, "text": "TUẦN NÀY", "when": [3, 0.4], "dur": 0.9, "big": true, "accent": true },
+        { "kind": "check", "x": 460, "y": 690, "w": 100, "h": 120, "when": [4, 0.4], "dur": 0.7, "accent": true }
+      ]
+    }
+  ]
+}

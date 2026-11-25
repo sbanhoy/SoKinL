@@ -24,6 +24,7 @@ import {
 import { envFor, preflight } from "./preflight.mjs";
 import { validateDraft } from "./tools/draft-validate.mjs";
 import { reviewDraft } from "./tools/content-review.mjs";
+import { BOARD_SPECS, FILL_KITS } from "./tools/board-specs.mjs";
 import { routeRequest, routeForKit } from "./router.mjs";
 import { routeWithLlm, kitNeedsAssets, ROUTE_TIMEOUT_MS } from "./route-llm.mjs";
 import { dedupeKey, createSubmitDedupe } from "./submit-dedupe.mjs";
@@ -785,7 +786,7 @@ runner.registerCustom("content-review", async (ctx) => {
   const dir = ctx.projectDir;
   const detail = projectDetail(ctx.job.projectId);
   const kitId = detail.kit;
-  if (!DRAFT_KITS.has(kitId)) {
+  if (!DRAFT_KITS.has(kitId) && !FILL_KITS.has(kitId)) {
     ctx.log(`bỏ qua duyệt nội dung trước dựng: kit ${kitId} không do LLM viết kịch bản`, "system");
     return;
   }
@@ -831,11 +832,11 @@ runner.registerCustom("content-review", async (ctx) => {
     );
   }
   ctx.log(`↻ duyệt nội dung chưa đạt: ${review.blocking.join("; ")} — cho LLM viết lại 1 lần`, "warn");
-  if (DRAFT_KITS.has(kitId)) {
+  if (DRAFT_KITS.has(kitId) || FILL_KITS.has(kitId)) {
     const r = await execFileAsync(
       "node",
       [
-        path.join(APP_DIR, "tools", "simple-draft.mjs"), "--project", dir, "--kit", kitId,
+        path.join(APP_DIR, "tools", FILL_KITS.has(kitId) ? "board-fill.mjs" : "simple-draft.mjs"), "--project", dir, "--kit", kitId,
         "--prompt", prompt || detail.title || kitId,
         "--feedback", `Bản trước bị duyệt nội dung chặn: ${review.blocking.join("; ")}`.slice(0, 1500),
         "--patch",
@@ -846,13 +847,15 @@ runner.registerCustom("content-review", async (ctx) => {
     if (!r.ok) {
       ctx.log(`viết lại kịch bản lỗi: ${String(r.stderr || r.stdout || "").slice(-300)}`, "err");
     } else {
-      const draftNow = { script: readJsonSafe(scriptPath, {}) || {}, storyboard: readJsonSafe(storyboardPath, {}) || {} };
-      const check = validateDraft(kitId, draftNow.script, draftNow.storyboard);
-      if (check.repaired) {
-        writeJsonAtomic(scriptPath, check.script);
-        if (existsSync(storyboardPath)) writeJsonAtomic(storyboardPath, check.storyboard);
+      if (DRAFT_VALIDATE_KITS.has(kitId)) {
+        const draftNow = { script: readJsonSafe(scriptPath, {}) || {}, storyboard: readJsonSafe(storyboardPath, {}) || {} };
+        const check = validateDraft(kitId, draftNow.script, draftNow.storyboard);
+        if (check.repaired) {
+          writeJsonAtomic(scriptPath, check.script);
+          if (existsSync(storyboardPath)) writeJsonAtomic(storyboardPath, check.storyboard);
+        }
+        if (!check.ok) ctx.log(`kịch bản viết lại vẫn sai khuôn kit ${kitId}: ${check.errors.join("; ")}`, "warn");
       }
-      if (!check.ok) ctx.log(`kịch bản viết lại vẫn sai khuôn kit ${kitId}: ${check.errors.join("; ")}`, "warn");
       review = await reviewDraft({ dir, prompt, kitId });
       record(2, review);
     }
@@ -927,6 +930,25 @@ runner.registerCustom("quickstart-draft", async (ctx) => {
         prev = JSON.parse(readFileSync(qPath, "utf8"));
       } catch {}
       writeJsonAtomic(qPath, { ...prev, mode: "auto-draft", selected_kit: kitId, playbookId, styleId: framejamStyleId, personaMode, reason: route.reason, note: route.reason, ...(product ? { product } : {}) });
+    } catch {}
+    return;
+  }
+
+  if (FILL_KITS.has(kitId)) {
+    if (readPipelineFlags().research && BOARD_SPECS[kitId].mode === "knowledge") {
+      const rr = await execFileAsync(
+        "node",
+        [path.join(APP_DIR, "tools", "research.mjs"), "--project", dir, "--prompt", productLine, "--kit", kitId],
+        { cwd: dir, env: envFor(), timeout: 90 * 1000 },
+      );
+      const line = String(rr.stdout || rr.stderr || "").trim().split("\n").filter(Boolean).pop() || "";
+      if (rr.ok) ctx.log(`✓ tìm hiểu trước khi viết: ${line.slice(0, 300)}`, "system");
+      else ctx.log(`⚠ tìm hiểu lỗi (vẫn viết kịch bản tiếp): ${line.slice(0, 300)}`, "warn");
+    }
+    const filled = await adaptKitTemplateDraft(dir, kitId, productLine, product);
+    ctx.log(`✓ điền bảng hình: ${filled.slots} ô · ${filled.calls} lượt · "${filled.title}"`, "system");
+    try {
+      writeJsonAtomic(path.join(dir, "data", "quality.json"), { mode: "board-fill", selected_kit: kitId, playbookId, styleId: framejamStyleId, personaMode, reason: route.reason });
     } catch {}
     return;
   }

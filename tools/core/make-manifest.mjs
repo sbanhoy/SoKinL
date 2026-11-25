@@ -32,6 +32,7 @@ const MERGES = {
   "project-io.mjs": { ids: ["bc4b85bf"], notes: "Gộp bugfix spokenText nhận string và trả \"\" khi thiếu say/text từ bc4b85bf (food-recipe), tránh crash khi line không phải object." },
   "resolve-sfx-cues.mjs": { ids: ["fc204fed"], notes: "Gộp fallback khoan dung từ fc204fed (kids-story) thành cờ --lenient / {lenient}; mặc định vẫn throw để không giấu lỗi data." },
   "tts-engines.mjs": { ids: ["0d5a171e"], notes: "Gộp engine macsay (macOS say, offline) + mkdir vo/ trước khi ghi từ 0d5a171e (english-listening); không phá engine cũ." },
+  "align-voiceover.mjs": { ids: ["p11-no-words-20261124"], notes: "P11 (53e18f7, phiên Claude Mac 24/11): nghe 0 chữ nhưng audio có tiếng thì chia đều mốc câu + cảnh báo thay vì dừng; im lặng thật vẫn dừng (lib/no-words-policy.mjs)." },
 };
 
 // File phụ (role=dep) đã sửa trong lõi: khai báo ở đây thì được phép lệch bản gốc của kit.

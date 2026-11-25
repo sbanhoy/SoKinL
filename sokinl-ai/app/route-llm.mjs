@@ -17,7 +17,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { KITS } from "./kits.mjs";
+import { KITS, HIDDEN_KITS } from "./kits.mjs";
 import { chat } from "../../tools/llm/gateway.mjs";
 
 export const ROUTE_MODEL = "deepseek/deepseek-v4.1-flash";
@@ -46,7 +46,7 @@ export function kitNeedsAssets(kitId) {
 
 /** Id kit mà bộ chọn tự động được phép đưa ra/nhận: bỏ khu "Thử nghiệm". */
 export function routableKitIds(kits = KITS) {
-  return Object.keys(kits || {}).filter((id) => !ROUTE_EXCLUDE.has(id));
+  return Object.keys(kits || {}).filter((id) => !ROUTE_EXCLUDE.has(id) && !HIDDEN_KITS.has(id));
 }
 
 function catalogue(kits) {
@@ -104,7 +104,10 @@ NGUYÊN TẮC CHỌN
    Ví dụ: "làm video về Doraemon" (nhân vật truyện tranh) → comic, KHÔNG phải tech;
    "video về làng tôi" → travel-spot hoặc documentary; "kể chuyện bà tôi thời bao cấp" → documentary;
    "con chó nhà tôi" → comic hoặc kids-story.
-11. "confidence": "high" khi câu nói rõ việc và kit chắc chắn; "low" khi câu mơ hồ, thiếu chủ thể/định dạng.
+${HIDDEN_KITS.size ? `KIT TẠM ẨN, KHÔNG ĐƯỢC TRẢ VỀ: ${[...HIDDEN_KITS].join(", ")}. Nguyên tắc nào ở trên chỉ tới kit tạm ẩn thì chọn kit CÒN TRONG
+   DANH SÁCH gần việc nhất: tin tức, thời sự → life-problem; lịch sử, chuyện kể → animated-lecture hoặc comic;
+   giải thích điện ảnh, khoa học → niche-explainer hoặc life-problem; linh vật → comic; du lịch → travel-spot.
+` : ""}11. "confidence": "high" khi câu nói rõ việc và kit chắc chắn; "low" khi câu mơ hồ, thiếu chủ thể/định dạng.
 
 DANH SÁCH ${count} KIT (id · tên · dùng khi nào · ảnh · độ dài)
 ${catalogue(kits)}
@@ -124,7 +127,7 @@ export function parseRouteAnswer(text, validIds) {
   const raw = String(text || "");
   const valid = validIds instanceof Set ? validIds : new Set(validIds || []);
   // Kit khu "Thử nghiệm" coi như kit lạ: không nhận ở `kit` lẫn `alt`.
-  const allowed = (id) => valid.has(id) && !ROUTE_EXCLUDE.has(id);
+  const allowed = (id) => valid.has(id) && !ROUTE_EXCLUDE.has(id) && !HIDDEN_KITS.has(id);
   const candidates = [];
   for (const m of raw.matchAll(/```(?:json)?\s*([\s\S]*?)```/gi)) candidates.push(m[1]);
   for (const m of raw.matchAll(/\{[\s\S]*?\}/g)) candidates.push(m[0]);

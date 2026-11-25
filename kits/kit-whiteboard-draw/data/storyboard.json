@@ -26,10 +26,14 @@
           "h": 140,
           "label": "NGUYÊN LIỆU",
           "when": [
+            0,
+            0.5
+          ],
+          "dur": 1.4,
+          "labelWhen": [
             2,
             0.3
-          ],
-          "dur": 1.4
+          ]
         },
         {
           "kind": "rect",
@@ -39,10 +43,14 @@
           "h": 140,
           "label": "CÔNG LÀM",
           "when": [
+            0,
+            1.5
+          ],
+          "dur": 1.3,
+          "labelWhen": [
             3,
             0.2
-          ],
-          "dur": 1.3
+          ]
         },
         {
           "kind": "rect",
@@ -52,10 +60,14 @@
           "h": 140,
           "label": "CHI PHÍ CHUNG",
           "when": [
+            1,
+            0.4
+          ],
+          "dur": 1.3,
+          "labelWhen": [
             4,
             0.2
-          ],
-          "dur": 1.3
+          ]
         },
         {
           "kind": "note",
@@ -88,7 +100,7 @@
           "text": "= GIÁ VỐN",
           "when": [
             7,
-            1.0
+            1
           ],
           "dur": 0.9,
           "big": true
@@ -164,7 +176,8 @@
           ],
           "dur": 0.5,
           "big": true,
-          "accent": true
+          "accent": true,
+          "cx": 710
         },
         {
           "kind": "check",

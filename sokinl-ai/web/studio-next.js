@@ -334,7 +334,7 @@ const TYPES = [
 
 /* Kit chưa có bộ khung tạo project (thiếu scripts/new-project.mjs hoặc template/) — ẩn khỏi lưới
    cho tới khi có khung; đồng bộ với HIDDEN_KITS trong app/kits.mjs. */
-const HIDDEN_KIT_IDS = new Set([]);
+const HIDDEN_KIT_IDS = new Set(["cinematic-explain", "paper-collage", "woodcut-film", "mascot-3d", "news-reel", "documentary"]); // 24/11: ảnh mẫu lộ với mọi đề
 for (let i = TYPES.length - 1; i >= 0; i--) if (HIDDEN_KIT_IDS.has(TYPES[i].id)) TYPES.splice(i, 1);
 const byId = Object.fromEntries(TYPES.map(t => [t.id, t]));
 

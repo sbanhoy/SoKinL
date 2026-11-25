@@ -15,12 +15,12 @@
  {"q":"Giải thích định lý Pytago","accept":["math-formula","animated-lecture","whiteboard-draw"]},
  {"q":"Ra mắt app ghi chú mới của tôi, teaser 15 giây","accept":["product-launch","comic","saas-demo"]},
  {"q":"Demo phần mềm quản lý kho của công ty","accept":["saas-demo"]},
- {"q":"Tin tức: bão số 9 đổ bộ miền Trung","accept":["news-reel"]},
+ {"q":"Tin tức: bão số 9 đổ bộ miền Trung","accept":["news-reel","life-problem"]},
  {"q":"Vì sao giá vàng tăng? Giải thích cơ chế","accept":["life-problem","system-decode","niche-explainer","cinematic-explain","tech","animated-lecture"]},
  {"q":"Mở hộp iPhone 17","accept":["unboxing"]},
  {"q":"Luyện nghe tiếng Anh A2 5 câu chào hỏi","accept":["english-listening"]},
  {"q":"Câu nói truyền cảm hứng chạy theo nhạc","accept":["kinetic-type","beat-motion"]},
  {"q":"Giới thiệu bản thân tôi là kiến trúc sư, có website","accept":["profile-intro"]},
  {"q":"Quy trình xử lý đơn hàng tự động bằng AI thay vì làm tay","accept":["explainer","system-decode"]},
- {"q":"Lịch sử chiến thắng Điện Biên Phủ qua ảnh tư liệu","accept":["documentary","news-reel","paper-collage","woodcut-film"]}
+ {"q":"Lịch sử chiến thắng Điện Biên Phủ qua ảnh tư liệu","accept":["documentary","news-reel","paper-collage","woodcut-film","animated-lecture","comic"]}
 ]

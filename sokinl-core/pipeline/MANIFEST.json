@@ -1,6 +1,6 @@
 {
  "version": "1",
- "generatedAt": "2026-11-15T08:49:23.512Z",
+ "generatedAt": "2026-11-25T12:36:40.687Z",
  "files": [
   {
    "name": "render-and-verify.mjs",
@@ -224,11 +224,13 @@
    "name": "align-voiceover.mjs",
    "role": "family",
    "baseSha": "c0d368a03481b5e27dbb94d79767eee4c4a55fafc3edbe6eaeb8a25315473014",
-   "sha": "e6559bf83cf9a4145caaae2e76a57f75d2e833f9690eeaf0b043de0e95b0464c",
+   "sha": "f16d37631436900bc2509b032a094b735a73bc64bf0c4f357e0a8fe62faf96f3",
    "baseLfSha": "e6559bf83cf9a4145caaae2e76a57f75d2e833f9690eeaf0b043de0e95b0464c",
-   "lines": 48,
-   "merged": [],
-   "mergeNotes": "Giữ nguyên bản chuẩn; chỉ chuẩn hoá CRLF→LF.",
+   "lines": 54,
+   "merged": [
+    "p11-no-words-20261124"
+   ],
+   "mergeNotes": "P11 (53e18f7, phiên Claude Mac 24/11): nghe 0 chữ nhưng audio có tiếng thì chia đều mốc câu + cảnh báo thay vì dừng; im lặng thật vẫn dừng (lib/no-words-policy.mjs).",
    "from": "/Users/luongthanhvanlong/.claude/skills/agentvid-motion-farm-market-9x16",
    "basePath": "scripts/align-voiceover.mjs",
    "targets": [

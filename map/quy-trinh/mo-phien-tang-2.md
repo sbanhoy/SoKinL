@@ -14,6 +14,12 @@ Xem vai trò ở [[tang-2-claude-mac]].
 3. Model Sonnet 5.5, effort medium. Không bật fast mode, không `max`.
 4. Tên phiên: ≤24 ký tự, dùng cho `DSH_SESSION_ID` (vd `t2-don-o-2611`).
 
+## Mở từ xa (Remote Control, từ 25/11/2026)
+- Máy chủ `com.sokinl.claude-rc` chạy 24/7 trên Mac (xem [[dich-vu]]). Anh mở claude.ai/code hoặc app Claude trên điện thoại → môi trường **SoKinL Mac** (`content-creater`) → phiên mới chạy thẳng trong `$WS`, PC tắt cũng được.
+- Phiên mở từ xa = **tầng 2**, không phải chỉ huy thứ hai. Mọi lệnh hỏi anh duyệt (`--permission-mode default`). R3 vẫn chỉ làm khi anh nói rõ.
+- Luật chặn đọc RM ở `~/.claude/settings.json` (cấp user Mac, `permissions.deny`): `data/company`, `labs/vay-*`, `rm-bridge*`, `rm-snapshot*`. Rào mềm: không chặn script tự mở file.
+- Đăng nhập Claude trên Mac: gói Team (25/11). Hết hạn đăng nhập thì chạy `bash ~/claude-bridge/rc/dang-nhap.sh` qua `ssh -t` (anh gõ mật khẩu Mac + mã đăng nhập).
+
 ## Mở bài đầu phiên (turn đầu)
 Biến `$WS` do `mac-run.ps1` nạp sẵn, trong phiên Claude Code có thể chưa có (chưa xác minh). Tự đặt cho chắc:
 ```

@@ -8,11 +8,12 @@
 | Tầng | Ai | Làm | Không làm |
 |---|---|---|---|
 | Chủ | Anh Long | Ra mục tiêu, duyệt việc R3, xem báo cáo sáng | Không phải nhìn log, không phải nhắc quy trình |
-| Quản lý | Claude (PC, một bản duy nhất) | Viết spec + bộ kiểm TRƯỚC khi giao; duyệt R1–R2; đọc RESULT; soi ảnh/diff; quyết lên live; báo cáo | Không tự thi công việc khối lượng lớn; không duyệt thay anh việc R3 |
+| Quản lý | Claude PC điều phối; Claude Mac làm tại chỗ khi PC giao. Một thời điểm chỉ một bản giao việc cho DSH | Viết spec + bộ kiểm TRƯỚC khi giao; duyệt R1–R2; đọc RESULT; soi ảnh/diff; quyết lên live; báo cáo | Không tự thi công việc khối lượng lớn; không duyệt thay anh việc R3 |
 | Thi công | DSH headless (Mac) | Đọc task, sửa mã, chạy QC, ghi RESULT | Không tự mở rộng `write_scope`; không lên live; không tự duyệt; không sửa bộ kiểm |
 | Máy | Script (`tools/**`, launchd) | Render, QC, CI, sao lưu, phát hành, báo cáo | — |
 
-Claude gọi DSH qua SSH: `dsh headless` với task file. Mỗi lần chạy là session mới, không ký ức → mọi ngữ cảnh nằm trong file.
+Claude giao DSH qua `~/claude-bridge/run-task.sh <id>` (detached) rồi `verify-task.sh <id>`.
+Wrapper tự ghi RESULT dự phòng (`fallback-result.mjs`), sổ run (`ledger-sync.mjs` → `run-ledger.csv`), sổ token (`token-log.mjs` → `token-usage.csv`); `verify-task` từ chối khi bộ kiểm bị sửa (`gate-lock`). Mỗi lần chạy là session mới, không ký ức → mọi ngữ cảnh nằm trong file.
 
 ## 2. Bậc rủi ro và ai duyệt
 
@@ -23,14 +24,14 @@ Claude gọi DSH qua SSH: `dsh headless` với task file. Mỗi lần chạy là
 | R2 | Đổi thứ người dùng thấy trên live nhưng lùi được bằng MỘT lệnh | Claude, **chỉ khi** anh đã có lệnh đứng cho sản phẩm đó (ghi ở `.agents/inbox/claude/LENH-*.md`) | CI xanh + bộ kiểm độc lập xanh + ảnh bằng chứng + `release.sh` (tự lùi khi kiểm sau phát hành đỏ) |
 | R3 | Đăng bài, chi tiền/credit, xoá dữ liệu, đổi bảo mật/domain/tunnel/plist, gửi tin cho người ngoài | **Chỉ anh**, từng lần | Claude chuẩn bị sẵn, anh bấm |
 
-Không chắc bậc nào → lấy bậc cao hơn.
+Không chắc bậc nào → lấy bậc cao hơn. Meta cũ quy đổi: `risk=normal|low` = R1, `risk=high` = R3.
 
 ## 3. Vòng đời một việc
 
 1. **Mục tiêu** — anh nói (chat) hoặc Claude đề xuất trong báo cáo sáng.
 2. **Spec** — Claude viết `.agents/tasks/<id>.md` theo `task-template.md`: mục tiêu, việc phải làm, `write_scope` hẹp, `qc=` chạy được bằng máy, acceptance, ràng buộc, `timeout_min`, bậc rủi ro.
 3. **Bộ kiểm trước, mã sau** — với việc đụng giao diện/API: Claude viết bộ kiểm độc lập (ví dụ `tools/studio-ci/checks/*.mjs`) TRƯỚC khi giao. Worker không được sửa bộ kiểm. Tác giả ≠ người nghiệm thu.
-4. **Thi công** — DSH chạy task (ban ngày: Claude gọi trực tiếp; ban đêm: hàng đợi `.agents/night-queue/`, xem §6).
+4. **Thi công** — DSH chạy task (ban ngày: `run-task.sh <id>`; ban đêm: hàng đợi `.agents/night-queue/`, xem §6).
 5. **Kiểm độc lập** — wrapper chạy lại mọi `qc=` (`verify-task`), không tin lời worker. Kết quả ghi `QC.json`.
 6. **Nghiệm thu** — Claude đọc `RESULT.md` (≤ 40 dòng) + `QC.json`, soi 1–3 ảnh, đọc `git diff --stat` (diff đầy đủ khi là mã chạy live).
 7. **Phát hành** (nếu R2) — `tools/studio-ci/release.sh`: sao lưu → CI trên bản thử → đổi → kiểm sau phát hành → tự lùi nếu đỏ → ghi CHANGELOG + tag.
@@ -42,7 +43,7 @@ Một việc chỉ được gọi là xong khi có đủ 5 thứ:
 1. Artifact tồn tại (file, URL, MP4).
 2. Mọi `qc=` xanh ở lần chạy lại độc lập.
 3. Bằng chứng nhìn được: ảnh `tmp/eyes/**` cho giao diện, khung hình + số đo cho video (AGENTS.md §15).
-4. `RESULT.json` hợp lệ: `status` ∈ `done|failed|blocked`, danh sách file đã ghi, kết quả từng QC.
+4. `RESULT.json` theo `.agents/result.schema.json`: `status` ∈ `done|failed|blocked`, `files`, `qc[{cmd,status}]`, `lech_spec`.
 5. Một dòng trong CHANGELOG (nếu người dùng thấy được thay đổi).
 
 Thiếu một thứ → trạng thái là "chưa nghiệm thu", không phải "xong". Run không có `RESULT.json` hợp lệ bị wrapper đánh `failed`.
@@ -93,3 +94,5 @@ Một lệnh trước khi lên live: `bash tools/studio-ci/ci.sh`. Cổng nào �
 - `AGENTS.md` = hiến pháp workspace (sửa cần anh duyệt). `AGENTS.local.md` = dữ kiện riêng máy + con trỏ tới file này.
 - `CLAUDE.md` (PC) = luật của Claude. `BAN_DO/` = bản đồ hệ thống, DSH cập nhật mỗi tuần.
 - Tài liệu chết nằm trong `.agents/_archive/` kèm `INDEX.md` nói vì sao chết. Không để hai tài liệu cùng mô tả một thứ.
+- Khi chạy headless: `WORKER.md` > `PROTOCOL.md` > `AGENTS.md` cho phần quy trình (AGENTS.md đầu file).
+- Luật cấm đụng `skills/minimal-talking-head/` tới 15/12: `AGENTS.md` §16.

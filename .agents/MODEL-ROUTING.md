@@ -47,11 +47,15 @@ Từ 06/11/2026: **toàn bộ role trỏ `deepseek/deepseek-v4.1-flash`** (0.15/
 | `content_final` | deepseek-v4.1-flash | bản cuối |
 | `review` | deepseek-v4.1-flash | QC độc lập |
 | `summarize` | deepseek-v4.1-flash | tóm tắt file/log dài |
-| `vision` | deepseek-v4.1-flash | đọc ảnh, screenshot, OCR, thumbnail (đã test 06/11) |
-| `free` | reflection/beam:free | **giữ nguyên** đường 0đ, không đổi sang model trả tiền |
+| `vision` | deepseek-v4.1-flash | đọc ảnh, screenshot, OCR, thumbnail, Gate B frame review (đã test 06/11) |
+| `sre_diagnose` | deepseek-v4.1-flash | chẩn đoán log lỗi L1/L2, tự sửa `script.json`/`storyboard.json` khi bấm 🚑 Tự cứu trên Studio |
+| `free` | deepseek-v4.1-flash | bị Command Code chặn 403 từ 09/11; không còn đường 0đ |
 
-**Vision:** model này nhận `input: ["text","image"]`. Profile DSH khai đúng; `cc-dsh-sync` đã sửa để
-không làm rơi cờ này khi rebuild. Không cần gọi proxy Gemini trước khi soi ảnh.
+**Vision & Cloud Offload (cập nhật 06/11):**
+- Model `deepseek/deepseek-v4.1-flash` nhận `input: ["text","image"]`, có đủ Thinking + Vision + 1M context và cache-read siêu rẻ ($0.003/1M).
+- Toàn bộ tác vụ AI (viết nháp kịch bản `simple-draft.mjs`, chấm ảnh `media-vision.mjs`, duyệt Gate A/B `review-llm.mjs` & `reviewer.mjs`, chẩn đoán hệ thống `tools/itops/ask.sh`, `sre-daemon.mjs`, và cứu hộ `auto-rescue.mjs`) đều đẩy lên Cloud `deepseek/deepseek-v4.1-flash` trước để **giải phóng RAM/GPU cho Mac mini**.
+- Hình ảnh 2K, B-roll Veo và kho nhạc nền 6 mood (`assets/music-cache/`) đẩy sang **Google Flow Cloud (`4318` / `gflow`)**.
+- Phần cứng Mac mini chỉ gánh 3 việc bắt buộc chạy local: chụp frame DOM/GSAP (Puppeteer), TTS tiếng Việt (VieNeu) và ghép FFmpeg.
 
 **Luật chống đốt tiền vẫn giữ:** việc nặng/nhiều token dùng model cache-read rẻ (giờ là chính nó),
 peak T2–T6 08–11h/13–17h VN DeepSeek ×2 → việc lớn đẩy ra ngoài khung.

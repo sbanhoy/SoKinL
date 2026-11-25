@@ -1,52 +1,42 @@
 {
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "RESULT.json v2 (PROTOCOL v2)",
   "type": "object",
   "properties": {
     "status": {
       "type": "string",
-      "enum": ["done", "partial", "blocked", "failed"],
-      "description": "done = xong + artifact + QC; partial = làm được một phần; blocked = cần duyệt/thông tin; failed = lỗi"
+      "enum": ["done", "failed", "blocked"],
+      "description": "done = xong + artifact + QC; failed = lỗi; blocked = cần duyệt/thông tin"
     },
-    "summary": {
-      "type": "string",
-      "description": "Tóm tắt tiếng Việt, tối đa 600 ký tự, nêu kết quả và bằng chứng chính"
-    },
-    "files_written": {
+    "files": {
       "type": "array",
       "items": { "type": "string" },
-      "description": "Đường dẫn tương đối (từ workspace root) của các file đã tạo/sửa"
+      "description": "Đường dẫn tương đối từ workspace root của file đã tạo/sửa"
     },
     "qc": {
       "type": "array",
+      "minItems": 1,
       "items": {
         "type": "object",
         "properties": {
-          "check": { "type": "string", "description": "Lệnh hoặc tiêu chí đã kiểm" },
-          "result": { "type": "string", "enum": ["pass", "fail", "skipped"] },
+          "cmd": { "type": "string", "description": "Lệnh QC đã chạy (như trong meta qc=)" },
+          "status": { "type": "string", "description": "PASS hoặc FAIL" },
           "evidence": { "type": "string", "description": "Bằng chứng ngắn: số đo, output chính" }
         },
-        "required": ["check", "result"]
+        "required": ["cmd", "status"]
       },
-      "description": "Các kiểm tra worker tự chạy"
+      "description": "Kết quả từng lệnh QC"
     },
-    "risks": {
+    "lech_spec": {
       "type": "array",
       "items": { "type": "string" },
-      "description": "Rủi ro thật còn lại, tối đa 10 mục"
+      "description": "Chỗ làm lệch spec, tối đa 10 mục"
     },
-    "assumptions": {
-      "type": "array",
-      "items": { "type": "string" },
-      "description": "Giả định đã tự chọn, tối đa 10 mục"
-    },
-    "needs_user": {
-      "type": "array",
-      "items": { "type": "string" },
-      "description": "Việc cần con người duyệt/quyết, tối đa 5 mục"
-    },
-    "next": {
-      "type": "string",
-      "description": "Việc tiếp theo đề xuất, tối đa 300 ký tự"
-    }
+    "summary": { "type": "string", "description": "Tóm tắt tiếng Việt, tối đa 600 ký tự" },
+    "assumptions": { "type": "array", "items": { "type": "string" }, "description": "Giả định đã tự chọn" },
+    "risks": { "type": "array", "items": { "type": "string" }, "description": "Rủi ro thật còn lại" },
+    "needs_user": { "type": "array", "items": { "type": "string" }, "description": "Việc cần người duyệt/quyết" },
+    "next": { "type": "string", "description": "Việc tiếp theo đề xuất" }
   },
-  "required": ["status", "summary", "files_written", "qc", "next"]
+  "required": ["status", "files", "qc"]
 }

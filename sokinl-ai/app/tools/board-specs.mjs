@@ -58,13 +58,13 @@ export const BOARD_SPECS = {
     brief: "Đính chính MỘT lời đồn bằng 2 bằng chứng. Lời đồn nêu đúng một lần. Bằng chứng phải lấy từ SỰ THẬT CÓ NGUỒN; ô source ghi đúng tên nguồn trong danh sách.",
     roles: {
       "s01-hook": "Nói thẳng sự thật (khẳng định thuận)",
-      "s02-rumor": "rumor.text = điều nhiều người đang tin mà nguồn cho thấy SAI, 1 câu (tem SAI dán lên câu này). Đề là câu hỏi \"X có hại/tốn/… không\" thì lời đồn là vế mà nguồn bác bỏ; nguồn chỉ bác một phần thì lấy cách nói cực đoan (\"luôn\", \"chắc chắn\") của vế đó. note = vì sao sai",
+      "s02-rumor": "title = CHỦ ĐỀ của lời đồn (vd NƯỚC ĐÁ SAU ĂN), không nói phổ biến/quen thuộc/ai cũng nghe; rumor.text = điều nhiều người đang tin mà nguồn cho thấy SAI, 1 câu (tem SAI dán lên câu này). Đề là câu hỏi \"X có hại/tốn/… không\" thì lời đồn là vế mà nguồn bác bỏ; nguồn chỉ bác một phần thì lấy cách nói cực đoan (\"luôn\", \"chắc chắn\") của vế đó. note = vì sao sai",
       "s03-nhiet": "Bằng chứng 1: evidence.value = con số có nguồn viết gọn kèm đơn vị, dùng ký hiệu thay chữ rào (vd \"~36–37°C\", \"≤ 2 lần\"), hoặc 1–2 từ khoá nếu nguồn không có số; không ghép chữ dính số; unit = đơn vị (trống nếu value là chữ); claim = câu khẳng định; source = TÊN TRANG NGUỒN ngắn (vd tên báo, tên miền), không chép tiêu đề bài",
       "s04-vong": "Bằng chứng 2: như trên, khác bằng chứng 1",
       "s05-close": "Chốt lại sự thật + việc nên làm; source = các nguồn đã dùng; cta",
     },
     static: [/^s0[2345]-\w+\.kicker$/], optional: [/\.source$/, /\.unit$/],
-    okSame: [/\.cta$/, /^s02-rumor\.(title|voice\.1)$/, /\.unit$/],
+    okSame: [/\.cta$/, /^s02-rumor\.voice\.1$/, /\.unit$/],
   },
   "system-decode": {
     mode: "knowledge",
@@ -84,7 +84,7 @@ export const BOARD_SPECS = {
     brief: "Vẽ bảng 2 cảnh: MỘT thứ gồm đúng 3 phần, rồi chuyện gì xảy ra khi bỏ phần 2 và phần 3. Hình giữ nguyên: 3 ô chữ xếp dọc + ngoặc gom; cảnh 2 gạch chéo ô 2 và ô 3, mũi tên xuống vòng tròn ghi hậu quả.",
     roles: {
       "s01-ba-phan": "draw.0–2.label = tên 3 phần; draw.3.text = vài chi tiết của phần ba, cách nhau dấu chấm giữa; draw.5.text = '= <TÊN CÁI CHUNG>'. Câu đọc 3, 4, 5 nói lần lượt phần một, hai, ba",
-      "s02-thieu-mot-phan": "draw.4.text = hậu quả khi thiếu (1–2 từ, ≤ 6 ký tự). Câu đọc 2, 3 nói về phần 2 và phần 3 bị bỏ; câu 6, 7 nói hậu quả; 2 câu cuối nói cách làm đúng",
+      "s02-thieu-mot-phan": "draw.4.text = hậu quả khi thiếu (1–2 từ ngắn, có dấu cách giữa hai từ, vd LỖ, HỤT, MẤT LÃI). Câu đọc 2, 3 nói về phần 2 và phần 3 bị bỏ; câu 6, 7 nói hậu quả; 2 câu cuối nói cách làm đúng",
     },
     static: [], optional: [], okSame: [],
   },

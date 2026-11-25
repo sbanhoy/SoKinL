@@ -133,7 +133,7 @@
           label.style.left = `${item.x}px`;
           label.style.top = `${item.y}px`;
           // cx: canh giữa theo hình bao (vòng tròn) để chữ dài ngắn đều nằm trong
-          if (item.cx) { label.style.left = `${item.cx}px`; gsap.set(label, { xPercent: -50 }); }
+          if (item.cx) { label.style.left = `${item.cx}px`; label.style.fontSize = `${Math.min(62, Math.floor(270 / (String(item.text || "").length * 0.6)))}px`; gsap.set(label, { xPercent: -50 }); }
           labels.append(label);
           gsap.set(label, { clipPath: "inset(-40% 100% -40% 0)" });
           tl.to(label, { clipPath: "inset(-40% 0% -40% 0)", duration: dur, ease: "none" }, start);

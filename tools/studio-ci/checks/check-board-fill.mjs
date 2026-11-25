@@ -50,7 +50,7 @@ if (want("slots")) {
   const mb = safe(() => slotsFor("myth-busting")); const mid = Array.isArray(mb) ? mb.map((s) => s.id) : [];
   rec("slots myth-busting: rumor.text có; rumor.label, stamp không; evidence có", mid.includes("s02-rumor.rumor.text") && !mid.some((x) => /stamp|rumor\.label/.test(x)) && mid.includes("s03-nhiet.evidence.value") && mid.includes("s03-nhiet.evidence.unit"), J(mid));
   const wb = safe(() => slotsFor("whiteboard-draw")); const dl = Array.isArray(wb) ? wb.find((s) => s.id === "s02-thieu-mot-phan.draw.4.text") : null;
-  rec("slots whiteboard: chữ rời max(6, n+1), nhãn ô max(8, n+2)", dl && dl.maxChars === 6 && wb.find((s) => s.id === "s01-ba-phan.draw.0.label")?.maxChars === 13 && dl.sample === "LỖ", J(dl));
+  rec("slots whiteboard: chữ rời max(7, n+1), nhãn ô max(8, n+2)", dl && dl.maxChars === 7 && wb.find((s) => s.id === "s01-ba-phan.draw.0.label")?.maxChars === 13 && dl.sample === "LỖ", J(dl));
   const al = safe(() => slotsFor("animated-lecture"));
   rec("slots animated-lecture: ≥ 100 ô, có meta.headline", Array.isArray(al) && al.length >= 100 && al.some((s) => s.id === "meta.headline"), al?.length ?? J(al));
   const { board, script } = sample("hiring"); const before = J([board, script]); safe(() => B.slotsOf(S.BOARD_SPECS.hiring, board, script));
@@ -208,6 +208,7 @@ if (want("wire")) {  const srv = readFileSync(path.join(WS, "sokinl-ai/app/serve
   const seen = async (k) => { put(k); let all = ""; await M.reviewDraft({ dir: root, prompt: "x", kitId: k, chat: async (o) => { all += J(o.messages); return { ok: true, text: "{}" }; } }).catch(() => {}); return all; };
   const h = await seen("hiring"); rec("wire: lời nhắc duyệt có points + highlight", h.includes("Xếp kho theo lô") && h.includes("công chứng"), h.length);
   const sdm = await seen("system-decode"); rec("wire: lời nhắc duyệt có trạm (label, sub)", sdm.includes("TRUNG CHUYỂN TỈNH") && sdm.includes("hàng về kho tỉnh"));
+  rec("wire: luật lời đồn chỉ ở myth-busting", (await seen("myth-busting")).split("BỊ BÁC BỎ").length === 3 && !(await seen("hiring")).includes("BỊ BÁC BỎ"));
   const m = await seen("myth-busting"); rec("wire: lời nhắc duyệt có claim + evidence + source", m.includes("35°C") && m.includes("Battery University"));
 }
 done();

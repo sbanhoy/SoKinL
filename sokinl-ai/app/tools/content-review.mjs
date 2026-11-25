@@ -248,6 +248,10 @@ function scriptBlock(script, storyboard, max = MAX_SCRIPT, wide = false) {
   return text;
 }
 
+// Kit gỡ tin đồn nêu câu sai để bác bỏ: không đòi nguồn cho chính câu bị bác (25/11: "Lời đồn: nước đá sau ăn vô hại" bị chặn oan).
+const MYTH_RULE =
+  "KIT GỠ TIN ĐỒN: câu đứng sau nhãn LỜI ĐỒN (hoặc \"Lời đồn:\") là câu BỊ BÁC BỎ, không phải khẳng định của video: KHÔNG đòi nguồn cho câu đó và cho việc nó đang được đồn. Chỉ chặn khi phần đính chính không có nguồn, hoặc nguồn lại cho thấy câu bị bác là ĐÚNG.";
+
 function buildMessages({ prompt, kitId, research, script, storyboard }) {
   const userPrompt = squeeze(prompt, 500);
   const factsText = factsBlock(research, userPrompt);
@@ -267,6 +271,7 @@ function buildMessages({ prompt, kitId, research, script, storyboard }) {
     "Mọi vấn đề khác (nhịp, giọng, độ dài, gợi ý cải thiện) là \"minor\", KHÔNG chặn.",
     "Nếu kịch bản chỉ gồm câu hỏi/khẳng định chung, không có chi tiết cụ thể nào, và bám đúng câu người dùng thì KHÔNG phải lỗi.",
     'Chỉ trả về JSON đúng dạng: {"claims":[{"text":"...","fact":1,"ok":true,"why":"khớp sự thật [1]"}],"blocking":["mô tả lỗi ngắn bằng tiếng Việt"],"minor":["góp ý ngắn"]}. Không thêm chữ ngoài JSON.',
+    ...(kitId === "myth-busting" ? [MYTH_RULE] : []),
   ].join("\n");
   const user = [
     `Kit: ${squeeze(kitId || "(không rõ)", 60)}`,
@@ -359,6 +364,7 @@ function buildStrictMessages({ prompt, kitId, research, script, storyboard }) {
     '  - chi tiết suy ra trực tiếp bằng phép tính đơn giản từ nguồn (nguồn nói thiết kế 1992-1997, kịch bản nói "suốt năm năm") — chỉ báo khi thêm ý không có trong nguồn.',
     'Mỗi lỗi ghi: "text" = đúng câu/chữ trong kịch bản (ngắn, nguyên ý); "type" = "phong-dai" hoặc "them-that"; "fact" = số thứ tự sự thật nguồn liên quan, hoặc null nếu không có nguồn; "why" = một câu ngắn vì sao.',
     'Chỉ trả về JSON đúng dạng: {"issues":[{"text":"...","type":"phong-dai","fact":5,"why":"..."}]}. Không thêm chữ ngoài JSON.',
+    ...(kitId === "myth-busting" ? [MYTH_RULE] : []),
   ].join("\n");
   const user = [
     `Kit: ${squeeze(kitId || "(không rõ)", 60)}`,

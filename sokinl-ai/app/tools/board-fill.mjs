@@ -63,7 +63,7 @@ export function normText(s) {
  * Bỏ khỏi kết quả: slot khớp một regex của spec.static (trên id).
  * optional = có regex spec.optional khớp id; okSame = có regex spec.okSame khớp id.
  * maxChars (display): maxKey = độ dài sample lớn nhất trong các ô display CÙNG key (kể cả ô static) của kit;
- *    riêng draw (path chứa "draw"): nhãn trong ô (key label) max(8, sample.length + 2), chữ rời (key text) max(6, sample.length + 1); ô khác: min(maxKey, ceil(sample.length * 1.6) + 6). Không dưới 8.
+ *    riêng draw (path chứa "draw"): nhãn trong ô (key label) max(8, sample.length + 2), chữ rời (key text) max(7, sample.length + 1); ô khác: min(maxKey, ceil(sample.length * 1.6) + 6). Không dưới 8.
  * maxWords (voice): words(sample) + 3, không dưới 6.
  */
 export function slotsOf(spec, storyboard, script) {
@@ -191,7 +191,7 @@ export function slotsOf(spec, storyboard, script) {
     if (sl.kind !== "display") return { ...sl };
     const n = String(sl.sample).length;
     let maxChars;
-    if (Array.isArray(sl.path) && sl.path.includes("draw")) maxChars = sl.key === "text" ? Math.max(6, n + 1) : Math.max(8, n + 2);
+    if (Array.isArray(sl.path) && sl.path.includes("draw")) maxChars = sl.key === "text" ? Math.max(7, n + 1) : Math.max(8, n + 2);
     else maxChars = Math.max(8, Math.min(maxByKey.get(sl.key) ?? n, Math.ceil(n * 1.6) + 6));
     return { ...sl, maxChars };
   };

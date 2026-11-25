@@ -18,6 +18,7 @@ Xem vai trò ở [[tang-2-claude-mac]].
 - Máy chủ `com.sokinl.claude-rc` chạy 24/7 trên Mac (xem [[dich-vu]]). Anh mở claude.ai/code hoặc app Claude trên điện thoại → môi trường **SoKinL Mac** (`content-creater`) → phiên mới chạy thẳng trong `$WS`, PC tắt cũng được.
 - Phiên mở từ xa = **tầng 2**, không phải chỉ huy thứ hai. Mọi lệnh hỏi anh duyệt (`--permission-mode default`). R3 vẫn chỉ làm khi anh nói rõ.
 - Luật chặn đọc RM ở `~/.claude/settings.json` (cấp user Mac, `permissions.deny`): `data/company`, `labs/vay-*`, `rm-bridge*`, `rm-snapshot*`. Rào mềm: không chặn script tự mở file.
+- **Nghiệm thu 25/11 22:15 (ĐẠT):** anh mở phiên từ điện thoại → phiên chạy trên Mac trong `$WS` (transcript `~/.claude/projects/-Users-luongthanhvanlong-VScode-Content-Creater/57b630a5-*.jsonl`); `df` ra 29 GiB trống; `cat` file mồi `/tmp/canary-rm/data/company/canary.txt` bị chặn ("blocked by a deny rule" — luật chặn cả `cat` trong Bash); `/tmp/canary-rm/ok.txt` đọc được. Lưu ý: phiên Mac mở ra đã ~90k token ngữ cảnh (hook + skill cấp user trên Mac) → mỗi phiên từ điện thoại tốn hạn mức Team đáng kể.
 - Đăng nhập Claude trên Mac: gói Team (25/11). Hết hạn đăng nhập thì chạy `bash ~/claude-bridge/rc/dang-nhap.sh` qua `ssh -t` (anh gõ mật khẩu Mac + mã đăng nhập).
 
 ## Mở bài đầu phiên (turn đầu)

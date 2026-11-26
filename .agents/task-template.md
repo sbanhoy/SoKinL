@@ -20,6 +20,8 @@ constitution=
 approved_at=2026-11-05T10:00+07:00
 # map_note: ghi chú bản đồ phải sửa trong map/ (vd map/cong-cu/trend.md), hoặc khong-doi: <lý do> nếu không đổi hệ thống
 map_note=
+# muc_tieu_cha: ID mốc ở cột ID bảng "Mốc" trong map/kenh/lo-trinh.md (vd M1208-TAP1, M2412-NIGHT10; việc nền không gắn ngày: M-NEN). Bắt buộc, kiểm bằng tools/night/checks/check-parent-goal.mjs
+muc_tieu_cha=
 write_scope=duong/dan/**
 write_scope=path/khac/**
 qc=python3 tools/map-lint.py map

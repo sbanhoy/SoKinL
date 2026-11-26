@@ -1,7 +1,7 @@
 ---
 loai: kenh
 cap_nhat: 2026-11-26
-nguon: kế hoạch SoKinL v3 §10, §11; kiểm Mac 25/11
+nguon: kế hoạch SoKinL v3 §10, §11; kiểm Mac 25/11; plan sokinl-tu-chay P1.1 (cột ID, 26/11)
 chu_so_huu: anh-long
 ---
 
@@ -10,12 +10,21 @@ chu_so_huu: anh-long
 Nhịp: 1 video dài + 1 bản dọc mỗi tuần. Chi tiết nhịp xem [[day-chuyen-video]].
 
 ## Mốc
-| Mốc | Bộ máy | Kênh |
-|---|---|---|
-| **08/12** | Lô A+B dọn ổ xong (~40 GB trống), lô C theo duyệt. RM ra khỏi bản lên Drive. Drive mount + thử khôi phục. `long16` v0 qua bộ kiểm. Nhãn AI trong upload. Trend lên brief. Job tự dọn chạy dry-run | Đổi tên kênh + xoá video cũ (sau xác nhận). FB Page + TikTok. F0 v6 public. **Tập 1** public |
-| **24/12** | Nhận bàn giao minimal 15/12. `long16` v1. Night-run ổn ≥10 đêm. Không tuần nào cạn hạn mức. Ổ luôn ≥40 GB | 4 tập dài + 4 bản dọc |
-| **22/02/2027** (12 tập) | Auto-build hỏng <10%. 25/25 lỗi xưởng đóng hoặc chấp nhận. Diễn tập 72 giờ | Xét ngách. Mục tiêu FB 500 follower để mở Stars |
-| **24/05/2027** (24 tập) | Anh ≤4 giờ/tuần. Biết chi phí mỗi video | Mục tiêu fan funding YouTube (500 sub + 3.000 giờ) |
+| ID | Mốc | Bộ máy | Kênh |
+|---|---|---|---|
+| `M1208-TAP1` | **08/12** | — | Đổi tên kênh + xoá video cũ (sau xác nhận). FB Page + TikTok. F0 v6 public. **Tập 1** public |
+| `M1208-O40` | **08/12** | Lô A+B dọn ổ xong (~40 GB trống), lô C theo duyệt. Job tự dọn chạy dry-run | — |
+| `M1208-DRIVE` | **08/12** | RM ra khỏi bản lên Drive. Drive mount + thử khôi phục | — |
+| `M1208-NHANAI` | **08/12** | Nhãn AI trong upload | — |
+| `M1208-TREND` | **08/12** | Trend lên brief | — |
+| `M1208-LONG16` | **08/12** | `long16` v0 qua bộ kiểm | — |
+| `M2412-NIGHT10` | **24/12** | Night-run ổn ≥10 đêm (bộ não tự chạy). Không tuần nào cạn hạn mức | — |
+| `M2412-4X4` | **24/12** | Nhận bàn giao minimal 15/12. `long16` v1 | 4 tập dài + 4 bản dọc |
+| `M-NEN` | liên tục | Việc nền không gắn ngày: ổ luôn ≥40 GB, sao lưu, bảo mật, dọn dẹp, sửa lỗi xưởng | — |
+| — | **22/02/2027** (12 tập) | Auto-build hỏng <10%. 25/25 lỗi xưởng đóng hoặc chấp nhận. Diễn tập 72 giờ | Xét ngách. Mục tiêu FB 500 follower để mở Stars |
+| — | **24/05/2027** (24 tập) | Anh ≤4 giờ/tuần. Biết chi phí mỗi video | Mục tiêu fan funding YouTube (500 sub + 3.000 giờ) |
+
+Cột ID là giá trị hợp lệ cho meta `muc_tieu_cha=` của mọi task (`.agents/task-template.md`). Kiểm: `node tools/night/checks/check-parent-goal.mjs --since <YYYY-MM-DD>`. Mốc ghi `—` chưa có ID, chưa giao task vào đó.
 
 ## Hiện trạng so với mốc 08/12 (đo 25/11)
 - Ổ trống: ~32 GiB, chưa tới 40 GB.

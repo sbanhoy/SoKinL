@@ -10,9 +10,9 @@
 - [ ] P0.3 Xoá thư mục RM
 - [ ] P0.4 Sao lưu Drive + restore-test + retention
 - [ ] P0.5 Đĩa ≥40 GB
-- [ ] P0.6 Video tập 1 qua run-task bản hiện tại
+- [x] P0.6 Video tập 1 qua run-task bản hiện tại (qc upload 21/21, nhãn AI có; sản xuất tập 1 vẫn theo luồng riêng)
 - [x] P0.7 Kiểm `claude -p` dưới launchd (26/11 22:24, qc xanh)
-- [ ] P1 Não chung
+- [ ] P1 Não chung (P1.1 xong 26/11: ID mốc, muc_tieu_cha, check-parent-goal)
 - [ ] P2 Bộ não dựng + shadow
 - [ ] P3 Trực ca chạy thật, ECC cho DSH, kho nhớ
 - [ ] P4 Bộ não quyết thật, gọt luật

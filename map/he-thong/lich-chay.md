@@ -40,17 +40,17 @@ launchctl print gui/$(id -u)/com.sokinl.backup-drive | head -3   # kiểm đã n
 ```
 Lưu ý: plist vẫn nằm trong `~/Library/LaunchAgents/`. Muốn dừng lại: `launchctl bootout gui/$(id -u)/com.sokinl.backup-drive`.
 
-## Bộ não tự chạy: tick (shadow, chưa có lịch launchd)
+## Bộ não tự chạy: tick (shadow, launchd `com.sokinl.tick` 600 s, cài 27/11 00:0x, anh duyệt)
 | Việc | Lệnh | Ghi chú |
 |---|---|---|
-| Một lượt tick shadow | `node tools/brain/tick.mjs --shadow --once` | Chưa có plist; `com.sokinl.tick` 10 phút/lần sẽ cài sau (P3/P4), cài plist là R3 |
+| Một lượt tick shadow | `node tools/brain/tick.mjs --shadow --once` | `~/Library/LaunchAgents/com.sokinl.tick.plist`, RunAtLoad, log `.agents/logs/tick.{out,err}.log`; gỡ: `launchctl bootout gui/$(id -u)/com.sokinl.tick` |
 | Tick ghi gì | `NOW.md` + `.agents/state/tick-shadow.jsonl` | Mỗi lượt đúng 1 dòng JSON "lẽ ra đã làm"; shadow không chuyển hàng đợi, không gọi `run-task.sh`/`verify-task.sh`, không Telegram, không `launchctl`, không mạng/LLM |
 | S0 shadow | 3 đêm 5–7/12 | Chạy shadow trước khi bỏ `--shadow` cho việc R0–R1 (P3.1, 9/12) |
 
 ## Job chưa có hoặc đã chết
 | Job | Trạng thái |
 |---|---|
-| `night-run` (ca đêm, brief sáng) | CHƯA CÀI. Chỉ có `tools/night/com.sokinl.night-run.plist.example`. Cài là R3, anh duyệt. Không có plist `night` trong LaunchAgents (đã kiểm 25/11) |
+| `night-run` (ca đêm, brief sáng) | ĐÃ CÀI 27/11 (anh duyệt): `com.sokinl.night-run` 23:30 hằng ngày, từ mẫu `tools/night/com.sokinl.night-run.plist.example`; hàng đợi rỗng thì không làm gì |
 | Job lấy trend / quét trend | Chưa có. Chưa xác minh có script nào |
 | `com.sokinl.icloud-keepalive` | Disabled, script mất |
 | `com.sokinl.agy-worker` | Disabled, cầu Gemini chết |

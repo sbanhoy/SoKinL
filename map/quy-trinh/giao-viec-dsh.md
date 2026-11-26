@@ -1,6 +1,6 @@
 ---
 loai: quy-trinh
-cap_nhat: 2026-11-26
+cap_nhat: 2026-11-27
 nguon: $WS/.agents/PROTOCOL.md §3, §4; $WS/.agents/WORKER.md; $WS/.agents/task-template.md; $WS/AGENTS.md §0.1, §10; ~/claude-bridge/run-task.sh (đọc 26/11); CLAUDE.md
 chu_so_huu: claude-team-pc
 ---
@@ -58,5 +58,11 @@ Trên Mac (`~/claude-bridge/`):
 - Fail 1 lần: giao lại hẹp hơn hoặc +1 `effort`. Fail 2 lần: dừng, báo anh kèm phương án (PROTOCOL §3 bước 8). Không vòng 3. DSH chỉ có một model (AGENTS.md §0.1), nên không có nấc "lên model" cho DSH.
 - Cấm: goal auto-continuation và team DSH cho việc trên 10 phút (AGENTS.md §5, luật chi phí 27/10). DSH headless thì cấm hẳn (WORKER.md).
 - Đừng tin chữ "xong".
+
+## 7. Thẻ vai và NOW.md
+- 5 thẻ vai ngắn ở `.agents/roles/<vai>/CARD.md` (truc-ca, tho, chi-huy, team-nen, fable), trần 8000 byte mỗi thẻ.
+- Kiểm trần byte: `node tools/brain/card-size.mjs --max-bytes 8000`; exit 0 là qua.
+- `NOW.md` ở gốc workspace sinh bằng `node tools/brain/now.mjs` (≤ 40 dòng), file sinh lại nên không vào git.
+- Brief (`tools/night/brief.mjs`) và `NOW.md` dùng chung các section trong `tools/brain/sections.mjs`.
 
 Liên quan: [[dsh-tho]], [[r0-r3]], [[bao-cao-va-ban-giao]], [[vung-cam]].

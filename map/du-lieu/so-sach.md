@@ -1,7 +1,7 @@
 ---
 loai: du-lieu
-cap_nhat: 2026-11-25
-nguon: ls và head các file sổ trong $WS/.agents/state (25/11), kế hoạch v3 §6, AGENTS.md v3 §10
+cap_nhat: 2026-11-26
+nguon: ls và head các file sổ trong $WS/.agents/state (25/11), kế hoạch v3 §6, AGENTS.md v3 §10, sổ chi Fable dựng 26/11 (P2.0)
 chu_so_huu: claude-chi-huy
 ---
 
@@ -17,6 +17,8 @@ Một bảng việc = `run-ledger.csv` + `status.md`. Sổ nằm trên Mac, tron
 | `token-usage.csv` | Token mỗi run DSH | `tools/night/token-log.mjs` (gắn 25/11) | 242 dòng. Chết 09/11–24/11, sống lại 25/11 |
 | `sokinl-intelligence-ledger.json` | kitOrder, bài học, đo kit | Script/DSH | 41 KB, sửa 25/11 19:24 |
 | `.agents/budget/spend-log.jsonl` | Chi credit gflow (qua cổng) | `gflow_gate.py` | 2 dòng, lần cuối 12/11 |
+| `.agents/state/fable-spend.jsonl` | Chi Fable (2 quỹ `van_hanh` 15$/tháng, `du_phong` 5$/tháng) | `tools/brain/fable-budget.mjs appendSpend()` | 2 dòng ghi bù 26/11 = 1,026$ (quỹ dự phòng); reset ngày 1, lọc theo giờ VN |
+| `tools/brain/fable.json` | Cấu hình ngân sách Fable: bảng giá, trần tháng/ngày, trần leo thang, 4 mã việc | tay (có duyệt) | Bản 26/11, giá $8/$40 per MTok |
 
 ## Sổ đã chết (đừng dựa vào)
 - `cc-usage.csv` (dừng 07/11), `qoder-usage.csv` (27/10), `quota-ledger.csv` (30/10).
@@ -36,6 +38,7 @@ Một bảng việc = `run-ledger.csv` + `status.md`. Sổ nằm trên Mac, tron
 - Mục thuế trong sổ. Anh tự kiểm nghĩa vụ.
 
 ## Cách đọc nhanh
+- Ngân sách Fable còn bao nhiêu: `node tools/brain/fable-budget.mjs status` (thêm `--json` cho máy đọc). Chặn trước khi gọi: `node tools/brain/fable-budget.mjs check <usd> --quy van_hanh|du_phong --viec <mã>` (exit 0 được, 1 bị chặn, 2 tham số sai).
 - Run nào xong chưa: `tail -5 $WS/.agents/state/run-ledger.csv`.
 - Kết quả một run: `$WS/.agents/runs/<id>/RESULT.md` (≤40 dòng) và `QC.json`.
 - Máy kiểm lại: `~/claude-bridge/verify-task.sh <id>`. Không tin lời worker.

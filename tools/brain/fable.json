@@ -1,0 +1,19 @@
+{
+  "model": "claude-fable-5-2",
+  "gia": { "input": 8, "output": 40, "cache_read": 0.2, "cache_write_5m": 10, "cache_write_1h": 16 },
+  "gia_don_vi": "USD / 1 triệu token",
+  "gia_nguon": "skill claude-api (bản cache 2026-11-03, shared/models.md): Fable 5.2 $8/$40, cache read $0.20, ghi cache 5m $10, 1h $16; khớp số đo QC 26/11 (11,6k vào + 14,3k ra = 0,665$)",
+  "van_hanh": 15,
+  "du_phong": 5,
+  "nguong": 0.8,
+  "tran_ngay": 1.5,
+  "tran_leo_thang_thang": 10,
+  "viec": {
+    "duyet-dang":      { "max_tokens": 10000, "effort": "medium", "input_uoc": 12000 },
+    "ke-hoach-tuan":   { "max_tokens": 12000, "effort": "medium", "input_uoc": 18000 },
+    "leo-thang":       { "max_tokens": 5000,  "effort": "low",    "input_uoc": 6000 },
+    "kiem-toan-thang": { "max_tokens": 16000, "effort": "medium", "input_uoc": 32000 }
+  },
+  "so_chi": ".agents/state/fable-spend.jsonl",
+  "ghi_chu": "Trần tháng tính theo quỹ: van_hanh 15$, du_phong 5$. Ngưỡng 0,8 chỉ áp quỹ van_hanh (12$), quỹ du_phong không có ngưỡng mềm. Trần ngày 1,5$ cũng chỉ áp van_hanh. Ngày/tháng theo giờ VN (UTC+7) cố định. Mọi so sánh tiền làm tròn 6 chữ số thập phân; bằng trần vẫn được."
+}

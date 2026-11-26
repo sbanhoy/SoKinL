@@ -3,6 +3,7 @@
 # (Khác tools/handoff.sh: cái đó là cầu DSH ↔ agent GUI.)
 #
 #   bash tools/chat-handoff.sh new [tiêu-đề]   # tạo .agents/state/HANDOFF-<session>.md + cập nhật registry
+#                                              # new cũng nhả gậy chỉ huy của chat (tools/brain/baton.mjs, BATON_AS)
 #   bash tools/chat-handoff.sh list            # 10 handoff chat gần nhất
 #   bash tools/chat-handoff.sh latest          # in đường dẫn handoff mới nhất
 #
@@ -153,6 +154,12 @@ EOF
     # chat kết thúc thì trả hết khoá thư mục của mình
     if [ -f "$ROOT/tools/scope-claim.sh" ]; then
       STATE_DIR="$STATE" bash "$ROOT/tools/scope-claim.sh" release --all >/dev/null 2>&1 || true
+    fi
+    # nhả gậy nếu chat này đang giữ (P2.1). Lỗi/treo của baton KHÔNG được làm hỏng bàn giao.
+    BATON_MJS="${BATON_MJS:-$ROOT/tools/brain/baton.mjs}"
+    if [ -f "$BATON_MJS" ] && command -v node >/dev/null 2>&1; then
+      perl -e 'alarm shift; exec @ARGV' 10 node "$BATON_MJS" release --as "${BATON_AS:-chi-huy}" --file "$STATE/baton.json" >/dev/null 2>&1 \
+        || echo "gậy: CẢNH BÁO không nhả được (bỏ qua)" >&2
     fi
     ;;
   list)

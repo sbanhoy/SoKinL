@@ -153,3 +153,4 @@ kits/fixture-tech-sparse-9x16/
 .agents/config/dsh-headless-cc.yml
 .agents/config/*.bak-*
 *.bak-p03-*
+/NOW.md

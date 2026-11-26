@@ -1,6 +1,6 @@
 ---
 loai: quy-trinh
-cap_nhat: 2026-11-26
+cap_nhat: 2026-11-27
 nguon: $WS/AGENTS.md §0, §10, §13.2; $WS/.agents/result.schema.json; $WS/.agents/PROTOCOL.md §3, §6; $WS/.agents/WORKER.md
 chu_so_huu: claude-team-pc
 ---
@@ -32,6 +32,13 @@ Nguồn sự thật: `$WS/.agents/result.schema.json` (RESULT v2).
 - `HANDOFF-LATEST.md` là bảng 8 phiên gần nhất, máy dựng, không sửa tay.
 - Trả hết khoá `scope-claim` (`release --all`). Lệnh này chỉ trả khoá mang đúng `DSH_SESSION_ID` đang đặt: claim bằng SID nào thì bàn giao bằng SID đó (26/11 có khoá mồ côi vì lệch SID).
 - Lịch sử run DSH do máy ghi ở `.agents/state/run-ledger.csv`.
+
+## Gậy chỉ huy (P2.1)
+- Gậy là `$WS/.agents/state/baton.json` dạng `{holder, until}`: tại một thời điểm chỉ một bên giao việc cho DSH.
+- Lệnh: `node tools/brain/baton.mjs take|renew|release|status --as <tên>` (đường thoát 0 xong · 1 bị giữ · 2 tham số sai · 3 khoá bận).
+- Im 30 phút thì gậy tự nhả (hết hạn = trống); `renew` sau khi mất gậy phải `take` lại.
+- `chat-handoff.sh new` tự nhả gậy của chat (`BATON_AS`, mặc định `chi-huy`), lỗi baton chỉ cảnh báo chứ không chặn bàn giao.
+- `run-task.sh` v2 đọc gậy khi nhận việc (hiện chỉ cảnh báo; `RUNTASK_ENFORCE=1` mới chặn thật).
 
 ## Cổng bản đồ (từ 26/11, plan `docs/superpowers/plans/2026-11-26-cong-ban-do.md`)
 - `chat-handoff.sh new` CHẶN khi 8 giờ qua có file hệ thống đổi (`tools/`, `sokinl-ai/`, `kits/`, `hypit-lab/`, `.agents/config/`, PROTOCOL/WORKER/MODEL-ROUTING/task-template, `AGENTS.md`; trừ test, fixtures, `tools/night/checks`) mà `map/` không đổi gì. Máy in gợi ý ghi chú cần sửa.

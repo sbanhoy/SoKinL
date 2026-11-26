@@ -23,8 +23,12 @@ Xem thêm [[tong-quan-may]], [[dich-vu]]. Luật giao việc, RESULT, bậc rủ
 
 Từng chạy: `bridge.log` (22 KB, 25/11) ghi mỗi lần START/END của task.
 
-## Điều `run-task.sh` làm (đã đọc code)
+## Điều `run-task.sh` làm (v2 từ 26/11 23:xx, P1.3 plan `sokinl-tu-chay`)
+> **Quay lui về v1:** `cp ~/claude-bridge/run-task.v1.sh ~/claude-bridge/run-task.sh`. Test v2: `node --test tools/brain/run-task.test.mjs` (DSH giả, 8 case; v1 trượt 7/8).
+
 1. Thoát mã 3 nếu có file `$WS/.agents/STOP` (công tắc dừng khẩn). Hiện không có file này.
+1b. **Kiểm trước (v2):** task thiếu `muc_tieu_cha=` hoặc gậy `.agents/state/baton.json` còn hạn mà `holder` khác `BATON_AS` → ghi `runs/<id>/warnings.txt` + `CANH BAO` vào `bridge.log`. Hiện **chỉ cảnh báo**; `RUNTASK_ENFORCE=1` thì chặn (exit 4). Bật chặn sau khi gậy P2.1 chạy thật.
+1c. **Prompt (v2):** trỏ `.agents/WORKER.md`, thẻ `.agents/roles/tho/CARD.md` và `NOW.md` (nếu có); bỏ `LENH-ANH-LONG-2026-11-13.md`.
 2. Tạo `runs/<id>/`, xoá `exit`/`finished` cũ, ghi `started`.
 3. Nếu meta task có `subagents=yes`: cho tối đa 4 subagent trong phiên. Không thì tự làm một mình.
 4. Chạy `perl -e 'alarm shift; exec @ARGV' <timeout> "$DSH" headless --patch "$CFG" -`; `out.txt` là câu trả lời, `err.txt` là suy luận.
@@ -33,6 +37,7 @@ Từng chạy: `bridge.log` (22 KB, 25/11) ghi mỗi lần START/END của task.
    - `tools/night/fallback-result.mjs`: DSH chết hoặc ghi sai hợp đồng thì tự ghi RESULT `failed` (P07, commit `6c08289`, gắn 24/11 18:41).
    - `tools/night/ledger-sync.mjs`: dựng lại `.agents/state/run-ledger.csv` từ `.agents/runs` (P13, commit `a0c3092`).
    - `tools/night/token-log.mjs`: ghi token mỗi run vào `.agents/state/token-usage.csv` (P18, commit `74ffef5`).
+   - **v2:** `result-check.mjs` + `verify-task.sh` chạy tự động; PASS chỉ khi RESULT `status=done` và verify xanh → `runs/<id>/verify-status`, chi tiết `post.txt`. Bộ đếm `.agents/state/fail-count.json` (PASS reset 0); lần fail thứ 2 gọi `tools/brain/decisions.mjs create --loai fail2 --task <id>` (chưa có file thì chỉ ghi `FAIL2` vào log).
 
 Kết quả mỗi run: `$WS/.agents/runs/<id>/{prompt.txt, out.txt, err.txt, RESULT.md, RESULT.json, QC.json, exit, started, finished, pid}`.
 

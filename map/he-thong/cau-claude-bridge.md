@@ -1,7 +1,7 @@
 ---
 loai: he-thong
-cap_nhat: 2026-11-25
-nguon: đọc ~/claude-bridge/run-task.sh, verify-task.sh, wait-task.sh, shot.sh và ls thư mục trên Mac 25/11; CLAUDE.md (PC) mục Làm việc với DSH
+cap_nhat: 2026-11-26
+nguon: đọc ~/claude-bridge/run-task.sh, verify-task.sh, wait-task.sh, shot.sh và ls thư mục trên Mac 25/11; gate-lock.json và AGENTS.md §10 (26/11); CLAUDE.md (PC) mục Làm việc với DSH
 chu_so_huu: Claude PC
 ---
 # Cầu Claude PC sang DSH: ~/claude-bridge
@@ -39,12 +39,14 @@ Kết quả mỗi run: `$WS/.agents/runs/<id>/{prompt.txt, out.txt, err.txt, RES
 ## Cổng kiểm `verify-task.sh`
 - Trước khi chạy `qc=`, kiểm `~/claude-bridge/checks/gate-lock.json` bằng `tools/night/gate-lock.mjs verify`. Bộ kiểm bị sửa so với bản khoá hash thì FAIL ngay (P06, commit `e7120b9`). Bản khoá nằm NGOÀI workspace để DSH không sửa được.
 - Mỗi `qc=` chạy tối đa 900 giây, `< /dev/null`, exit 0 mới PASS.
-- Thêm hoặc sửa bộ kiểm trong `checks/` thì phải cập nhật `gate-lock.json` (chưa xác minh lệnh cập nhật; xem `tools/night/gate-lock.mjs`).
+- Khoá băm phủ 73 file trong `$WS`: `tools/night/checks/`, `tools/studio-ci/checks/`, `tools/kit-gate/` (AGENTS.md §10; kiểm 26/11). Các file `*.py|*.sh` trong `~/claude-bridge/checks/` KHÔNG nằm trong khoá băm.
+- Thêm hoặc sửa bộ kiểm có khoá thì chụp lại: `node tools/night/gate-lock.mjs snapshot --out ~/claude-bridge/checks/gate-lock.json` (AGENTS.md §10).
+- `run-task.sh` chỉ bật subagent khi meta ghi đúng `subagents=yes`. Template ghi `subagents=allow` thì bị bỏ qua (lệch nguồn, đã báo chỉ huy 26/11).
 
 ## Thư mục con
 | Thư mục | Nội dung |
 |---|---|
-| `checks/` | Bộ kiểm của Claude (DSH không được sửa): `check-backup-retention.sh`, `check-f1-*.py`, `check-f2-*.py`, `check-brand.py`, `check-mth-*.py`, `check-p09.sh`, `gate-lock.json`, `p17-truth.json`... |
+| `checks/` | Bộ kiểm riêng của Claude (DSH không được sửa; ngoài khoá băm, trừ chính `gate-lock.json`): `check-backup-retention.sh`, `check-f1-*.py`, `check-f2-*.py`, `check-brand.py`, `check-mth-*.py`, `check-p09.sh`, `gate-lock.json`, `p17-truth.json`... |
 | `bak/` | Bản sao lưu trước khi sửa: `backup.sh.bak-20261117-*`, `health.mjs.bak-20261124-...-truoc-p09`, `studio-health.sh.bak-...` |
 | `backup/` | Bản sao lưu cũ theo đợt (`c14`, `c15`, `c16`, tgz mã studio 13/11) |
 | `mth/` | Script và log job minimal-talking-head. Skill `minimal-talking-head` thuộc Pro cá nhân tới 15/12: không đụng |

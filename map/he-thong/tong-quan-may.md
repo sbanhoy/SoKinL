@@ -1,6 +1,6 @@
 ---
 loai: he-thong
-cap_nhat: 2026-11-25
+cap_nhat: 2026-11-26
 nguon: CLAUDE.md (PC) mục Hạ tầng; kiểm trực tiếp trên Mac 25/11 (launchctl, lsof, df, tailscale ip); BAN_DO/20_van-hanh-su-co.md; plans/claudeteam-th-suy-ngh-polished-fox.md §2
 chu_so_huu: claude-team-pc (quản lý hệ thống); duyệt R3: anh Long
 ---
@@ -34,7 +34,7 @@ ssh luongthanhvanlong@100.108.187.23 "<lệnh ngắn>"
 |---|---|
 | `$WS` = `/Users/luongthanhvanlong/VScode/Content Creater` | Workspace chính, repo git `sbanhoy/content-creater` (Private). Nhánh hiện tại `feat/ds-tao-anh` |
 | `$WS/AGENTS.md`, `$WS/.agents/PROTOCOL.md`, `$WS/.agents/result.schema.json` | Luật v3 (AGENTS.md đã áp 25/11, commit `766f746`). Nguồn sự thật cho luật, giao việc, RESULT |
-| `$WS/.agents/MODEL-ROUTING.md` | Chỉ nói về model của DSH, mức cập nhật chưa xác minh. Xem [[dsh-tho]] |
+| `$WS/.agents/MODEL-ROUTING.md` | Chỉ nói về model của DSH. Bảng role đổi 06/11 (mọi role = deepseek-v4.1-flash); còn chữ cũ (beam:free, Flow 4318, `cc-task`), đối chiếu 26/11. Xem [[dsh-tho]] |
 | `$WS/sokinl-ai/` | Studio (cổng 4317). Xem [[studio]] |
 | `$WS/sokinl-house/` | House, repo git riêng. Xem [[house]] |
 | `$WS/tools/` | Script vận hành: `itops/`, `night/`, `youtube/`, `studio-ci/`, `tg.sh`, `scope-claim.sh`, `studio-health.sh` |

@@ -1,6 +1,6 @@
 ---
 loai: du-lieu
-cap_nhat: 2026-11-25
+cap_nhat: 2026-11-26
 nguon: ls $WS (25/11), báo cáo đo ổ 24/11 (wf_da1db296), cải tổ công trường 24/11 (wf_9936725a), AGENTS.md v3
 chu_so_huu: claude-chi-huy
 ---
@@ -14,7 +14,7 @@ Luật chung: chỉ ghi vào `write_scope` của task. Ghi thư mục nào thì 
 ## Mã sống (không dời, không xoá)
 | Mục | Là gì | Ai ghi | Xoá được? |
 |---|---|---|---|
-| `AGENTS.md` | Luật v3, 245 dòng | Chỉ sửa khi anh duyệt | Không |
+| `AGENTS.md` | Luật v3, 247 dòng (26/11) | Chỉ sửa khi anh duyệt | Không |
 | `AGENTS.local.md` | Dữ kiện riêng máy, gitignored | Quản lý | Không |
 | `sokinl-ai/` | Studio, cổng 4317, studio.kimminso.com | Một agent mỗi lúc (claim) | Không. `.npm-cache` bên trong thì được |
 | `sokinl-core/` | Engine v2 (`core.json`) | Quản lý/DSH theo task | Không |

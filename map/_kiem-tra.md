@@ -1,6 +1,6 @@
 ---
 loai: kiem-tra
-cap_nhat: 2026-11-25
+cap_nhat: 2026-11-26
 nguon: đối chiếu toàn bộ ghi chú với plans/claudeteam-th-suy-ngh-polished-fox.md và E:\AI\Claude\CLAUDE.md
 chu_so_huu: claude-team-pc
 ---
@@ -30,7 +30,7 @@ Ghi chú này liệt kê ngắn những gì đã sửa ở lượt kiểm, và n
 - Vùng cấm: không lệnh nào trỏ vào RM hay `skills/minimal-talking-head` ngoài việc ghi là cấm.
 
 ## Còn chưa xác minh
-- Nội dung trích từ `PROTOCOL.md`, `AGENTS.md`, `WORKER.md`, `MODEL-ROUTING.md` (nằm trên Mac, không đọc được ở lượt này), gồm bậc R2, mã hoá meta task, ngưỡng token chat.
+- ~~Nội dung trích từ `PROTOCOL.md`, `AGENTS.md`, `WORKER.md`, `MODEL-ROUTING.md`.~~ Đã đối chiếu 26/11 (Claude Mac tầng 2). Bậc R2 khớp PROTOCOL §2. Meta task: khối `<!-- meta -->`, `khoá=giá trị`. Ngưỡng chat ở AGENTS §0.2 mục 5 (không phải §13). Đã sửa `giao-viec-dsh`, `bao-cao-va-ban-giao`, `dsh-tho`, `chi-huy`, `mo-phien-tang-2`, `cau-claude-bridge`, `kiem-chat-luong`, `tong-quan-may`, `cau-truc-ws`, `lo-trinh` (khoá băm phủ bộ kiểm trong `$WS`, không phủ `~/claude-bridge/checks/*.py`; `result-check` chạy qua `fallback-result`; DSH không có nấc lên model; `lech_spec` bắt buộc theo WORKER).
 - Các mã commit (`b03181e`, `d51d336`, `766f746`, `f2696de`, `ce33aee`...) và số liệu đo trên Mac ngày 25/11.
 - Claude Code đã cài trên Mac hay chưa, và `CLAUDE.md` (PC) chưa được sửa theo kế hoạch §7.5.
 - ~~Tên "Claude PC" trong AGENTS.md §16 có đúng là Pro cá nhân không.~~ Đã kiểm 25/11: đúng (lệnh gốc 20/11). Thử nghiệm 25/11: agent Haiku chỉ đọc bản đồ trả lời đúng 8/8 câu nhận việc.
@@ -39,3 +39,9 @@ Ghi chú này liệt kê ngắn những gì đã sửa ở lượt kiểm, và n
 - Số video cũ trên kênh Robert Kin cần xử lý.
 - Ghi chú `do-thi-code`: đồ thị không chứa đường dẫn RM, và việc kéo đồ thị về PC có hợp quyết định "không kéo dữ liệu về PC" không.
 - Drive for desktop, số dư credit gflow, trạng thái `result-check`, `trends/pull.mjs`, `long16`, nhãn AI trong `upload.mjs` (các mục này theo kiểm ngày 25/11, có thể đã đổi).
+
+## Lệch ở file nguồn (chờ chỉ huy quyết, chưa sửa)
+- `.agents/task-template.md` ghi `subagents=allow` (tối đa 3), nhưng `run-task.sh` chỉ nhận `subagents=yes` (tối đa 4). Task chép template sẽ không bật subagent.
+- `task-template.md` còn `risk=normal`, `approved_by=lead` (kiểu cũ, quy ra R1).
+- `.agents/MODEL-ROUTING.md`: tiêu đề 30/10; còn `reflection/beam:free`, Google Flow `4318`/`gflow`; §4–5 giao task qua `cc-task`, lệch AGENTS §0.2 mục 6 (cầu duy nhất `run-task.sh`).
+- `PROTOCOL.md` §10 gọi `BAN_DO/` là bản đồ hệ thống do DSH cập nhật mỗi tuần. Nay `map/` làm việc đó: hai tài liệu cùng mô tả một thứ.

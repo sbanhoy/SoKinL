@@ -1,7 +1,7 @@
 ---
 loai: quy-trinh
-cap_nhat: 2026-11-25
-nguon: $WS/AGENTS.md §0, §13.2; $WS/.agents/result.schema.json; $WS/.agents/PROTOCOL.md §3, §6
+cap_nhat: 2026-11-26
+nguon: $WS/AGENTS.md §0, §10, §13.2; $WS/.agents/result.schema.json; $WS/.agents/PROTOCOL.md §3, §6; $WS/.agents/WORKER.md
 chu_so_huu: claude-team-pc
 ---
 # Báo cáo và bàn giao
@@ -9,10 +9,11 @@ chu_so_huu: claude-team-pc
 ## RESULT (mỗi task DSH)
 Nguồn sự thật: `$WS/.agents/result.schema.json` (RESULT v2).
 - `RESULT.json` bắt buộc: `status` (`done|failed|blocked`), `files`, `qc` (≥1 phần tử `{cmd,status}`, thêm `evidence`).
-- Tùy chọn: `lech_spec` (≤10), `summary` (≤600 ký tự), `assumptions`, `risks`, `needs_user`, `next`.
-- `RESULT.md` có mục **Lệch spec**.
+- `lech_spec` (≤10 mục): schema để tùy chọn, nhưng `WORKER.md` và AGENTS.md §10 bắt DSH luôn ghi (mảng rỗng nếu không lệch).
+- Tùy chọn: `summary` (≤600 ký tự), `assumptions`, `risks`, `needs_user`, `next`.
+- `RESULT.md` (≤40 dòng) có mục **Lệch spec**; không lệch thì ghi đúng chữ `không`.
 - Vị trí: `$WS/.agents/runs/<id>/RESULT.md` + `QC.json`.
-- Hợp đồng RESULT thiếu hoặc sai: wrapper tự ghi RESULT `failed` (`tools/night/fallback-result.mjs`).
+- Hợp đồng RESULT thiếu hoặc sai: wrapper tự ghi RESULT `failed` (`tools/night/fallback-result.mjs`); bản sai đổi tên `RESULT.invalid.json`, không xoá.
 
 ## Độ dài
 - Báo cáo DSH ≤150 dòng. RESULT.md đọc ≤40 dòng.

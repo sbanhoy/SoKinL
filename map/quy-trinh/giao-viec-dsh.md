@@ -1,7 +1,7 @@
 ---
 loai: quy-trinh
-cap_nhat: 2026-11-25
-nguon: $WS/.agents/PROTOCOL.md §3, §4; $WS/.agents/task-template.md; $WS/AGENTS.md §10; CLAUDE.md
+cap_nhat: 2026-11-26
+nguon: $WS/.agents/PROTOCOL.md §3, §4; $WS/.agents/WORKER.md; $WS/.agents/task-template.md; $WS/AGENTS.md §0.1, §10; ~/claude-bridge/run-task.sh (đọc 26/11); CLAUDE.md
 chu_so_huu: claude-team-pc
 ---
 # Giao việc cho DSH
@@ -9,18 +9,20 @@ chu_so_huu: claude-team-pc
 Nguồn sự thật: `$WS/.agents/PROTOCOL.md`, `$WS/.agents/task-template.md`. Đây chỉ là tóm tắt.
 
 ## 1. Viết task file
-Đường dẫn: `$WS/.agents/tasks/<id>.md` (từ `task-template.md`). Meta:
+Đường dẫn: `$WS/.agents/tasks/<id>.md` (từ `task-template.md`). Meta nằm trong khối `<!-- meta ... -->`, mỗi dòng `khoá=giá trị`; `write_scope=` và `qc=` lặp một dòng một mục:
 - `write_scope`: hẹp, đường dẫn cụ thể.
 - `qc=`: lệnh chạy bằng máy, mỗi dòng một lệnh.
 - `timeout_min`.
-- `risk` (R0–R3; cũ normal/low = R1, high = R3), `approved_by`.
-- Kế hoạch v3 thêm: `tier`, `model`, `effort`, `video_id`. Chưa xác minh template đã có đủ.
+- `risk` (R0–R3; cũ normal/low = R1, high = R3), `approved_by`, `approved_at`. Template còn ghi kiểu cũ `risk=normal`, `approved_by=lead`.
+- Template có thêm: `mode`, `effort`, `model`, `resource` (`render` = độc quyền), `depends_on`, `subagents`, `constitution`. Chưa có `tier`, `video_id` của kế hoạch v3 (kiểm 26/11).
+- `subagents`: `run-task.sh` chỉ nhận `subagents=yes` (tối đa 4 subagent). Template ghi `allow` (tối đa 3): ghi `allow` thì wrapper bỏ qua. Dùng `yes`.
 - Mục "Lệch spec" bắt buộc.
 
 ## 2. Bộ kiểm viết TRƯỚC
 - Claude viết bộ kiểm (vd `tools/studio-ci/checks/*.mjs`, `tools/night/checks/`) trước khi DSH code.
-- DSH không sửa. Sửa bộ kiểm thì chụp khoá lại: `node tools/night/gate-lock.mjs snapshot --out ~/claude-bridge/checks/gate-lock.json` (cú pháp chưa xác minh, xem `tools/night/gate-lock.mjs`).
-- Bộ kiểm hiện nằm ở `~/claude-bridge/checks/`. Thư mục `~/claude-bridge/gates/` theo kế hoạch là dự kiến, chưa tạo.
+- DSH không sửa. Sửa bộ kiểm thì chụp khoá lại: `node tools/night/gate-lock.mjs snapshot --out ~/claude-bridge/checks/gate-lock.json` (AGENTS.md §10).
+- Bộ kiểm có khoá băm nằm trong `$WS`: `tools/night/checks/`, `tools/studio-ci/checks/`, `tools/kit-gate/` (AGENTS.md §10; khoá băm 73 file, kiểm 26/11). Bản khoá ở `~/claude-bridge/checks/gate-lock.json`.
+- `~/claude-bridge/checks/*.py|*.sh` là bộ kiểm riêng của Claude, nằm ngoài khoá băm. Thư mục `~/claude-bridge/gates/` theo kế hoạch là dự kiến, chưa tạo.
 
 ## 3. Chạy
 Từ PC:
@@ -49,12 +51,12 @@ Trên Mac (`~/claude-bridge/`):
 3. Bằng chứng nhìn được: ảnh `tmp/eyes/**` (UI), khung hình + số đo (video).
 4. `RESULT.json` hợp `result.schema.json` + (người) anh đã nghe với video.
 
-(PROTOCOL còn đòi dòng CHANGELOG nếu người dùng thấy thay đổi.) Thiếu một thứ = "chưa nghiệm thu". `result-check` gắn vào `run-task.sh`: chưa gắn (kiểm 25/11).
+(PROTOCOL còn đòi dòng CHANGELOG nếu người dùng thấy thay đổi.) Thiếu một thứ = "chưa nghiệm thu". `result-check` chạy gián tiếp: `run-task.sh` gọi `fallback-result.mjs`; RESULT.json sai khung hợp đồng thì bị đổi tên `RESULT.invalid.json` và thay bằng RESULT `failed`. Khung giữ lại lỏng hơn `result-check` (chấp nhận `qc` rỗng). Kiểm 26/11.
 
 ## 6. Nghiệm thu và đóng
 - Đọc `RESULT.md` (≤40 dòng) + `QC.json`, soi 1–3 ảnh, `git diff --stat`.
-- Fail 1 lần: +1 effort. Fail 2 lần: lên model, dừng, báo anh. Không vòng 3.
-- Cấm: goal auto-continuation và team DSH tự giám sát cho việc dài trên 10 phút (luật chi phí 27/10).
+- Fail 1 lần: giao lại hẹp hơn hoặc +1 `effort`. Fail 2 lần: dừng, báo anh kèm phương án (PROTOCOL §3 bước 8). Không vòng 3. DSH chỉ có một model (AGENTS.md §0.1), nên không có nấc "lên model" cho DSH.
+- Cấm: goal auto-continuation và team DSH cho việc trên 10 phút (AGENTS.md §5, luật chi phí 27/10). DSH headless thì cấm hẳn (WORKER.md).
 - Đừng tin chữ "xong".
 
 Liên quan: [[dsh-tho]], [[r0-r3]], [[bao-cao-va-ban-giao]], [[vung-cam]].

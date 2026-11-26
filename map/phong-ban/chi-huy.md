@@ -1,6 +1,6 @@
 ---
 loai: phong-ban
-cap_nhat: 2026-11-25
+cap_nhat: 2026-11-26
 nguon: plans/claudeteam-th-suy-ngh-polished-fox.md §2; E:\AI\Claude\CLAUDE.md; $WS/AGENTS.md §0
 chu_so_huu: claude-team-pc
 ---
@@ -16,7 +16,7 @@ Tầng 1. Chỉ huy duy nhất của công ty. Chạy trong app Claude desktop t
 - Không thi công việc khối lượng lớn. Thi công giao [[dsh-tho]].
 
 ## Quyền
-- Duyệt R0, R1, R2 (xem [[r0-r3]]). R2 chỉ khi anh có lệnh đứng ở `$WS/.agents/inbox/claude/LENH-*.md` (theo PROTOCOL §2, chưa đối chiếu lại).
+- Duyệt R0, R1, R2 (xem [[r0-r3]]). R2 chỉ khi anh có lệnh đứng ở `$WS/.agents/inbox/claude/LENH-*.md` (PROTOCOL §2, đối chiếu 26/11).
 - KHÔNG duyệt thay anh việc R3.
 - Giao song song 3–4 phiên DSH chỉ khi `write_scope` không giao nhau. Một render mỗi lúc (xem [[dsh-tho]]).
 - Kế hoạch đề xuất khoá `$WS/.agents/.locks/chi-huy` ghi phiên đang chỉ huy. Trạng thái: chưa xác minh đã tạo.

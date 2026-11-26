@@ -1,6 +1,6 @@
 ---
 loai: kenh
-cap_nhat: 2026-11-25
+cap_nhat: 2026-11-26
 nguon: kế hoạch SoKinL v3 §10, §11; kiểm Mac 25/11
 chu_so_huu: anh-long
 ---
@@ -24,7 +24,7 @@ Nhịp: 1 video dài + 1 bản dọc mỗi tuần. Chi tiết nhịp xem [[day-c
 - `tools/trends/pull.mjs`: chưa có.
 - `containsSyntheticMedia` trong `upload.mjs`: chưa có.
 - `BRAND.md`: còn v1.1.
-- AGENTS.md v3 đã áp (766f746). Result-check chưa gắn vào `run-task.sh`.
+- AGENTS.md v3 đã áp (766f746). Result-check chạy gián tiếp qua `fallback-result.mjs` trong `run-task.sh` (kiểm 26/11).
 - Kênh: chưa đổi tên. Tập 1 chưa quay. Chưa kiểm 15 kênh đối thủ.
 - G1 đầu tiên: CN 30/11 (tra 15 kênh + Trends, chọn tập 1).
 

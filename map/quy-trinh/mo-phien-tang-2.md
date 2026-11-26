@@ -1,6 +1,6 @@
 ---
 loai: quy-trinh
-cap_nhat: 2026-11-25
+cap_nhat: 2026-11-26
 nguon: plans/claudeteam-th-suy-ngh-polished-fox.md §2; $WS/AGENTS.md §13; CLAUDE.md
 chu_so_huu: claude-team-pc
 ---
@@ -47,4 +47,4 @@ ls .agents/state/HANDOFF-LATEST.md && head -40 .agents/state/HANDOFF-LATEST.md
 ## Giới hạn
 - Dùng chung hạn mức Team: mỗi video QC một lượt. Kiểm `get_usage` trước việc nặng.
 - Không bật goal auto-continuation. Nhịp: spec, duyệt, verify, báo cáo.
-- Chat có người: dưới 50k token/bước, dưới 100 bước, đo bằng `bash tools/ctx-meter.sh --brief` (ngưỡng lấy từ AGENTS §13, chưa đối chiếu lại).
+- Chat có người: dưới 50k token/bước, dưới 100 bước, đo bằng `bash tools/ctx-meter.sh --brief` (AGENTS.md §0.2 mục 5, đối chiếu 26/11). Ngưỡng đèn máy này: NOTICE 80k, WARN 150k, CRIT 250k trên 1M (`AGENTS.local.md` §11).

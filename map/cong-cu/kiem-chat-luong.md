@@ -1,17 +1,21 @@
 ---
 loai: cong-cu
-cap_nhat: 2026-11-25
-nguon: kiểm Mac 25/11 (~/claude-bridge, tools/studio-ci, tools/gsap-gate), CLAUDE.md (PC), kế hoạch v3 mục 3.6 và 6
+cap_nhat: 2026-11-26
+nguon: kiểm Mac 25/11 (~/claude-bridge, tools/studio-ci, tools/gsap-gate); gate-lock.json, fallback-result.mjs, AGENTS.md §10 (26/11); CLAUDE.md (PC), kế hoạch v3 mục 3.6 và 6
 chu_so_huu: chi-huy
 ---
 # Kiểm chất lượng (QC)
 
 Nguyên tắc: Claude viết bộ kiểm TRƯỚC, DSH không được sửa. "Xong" chỉ khi có bằng chứng thật. Luật nghiệm thu gốc: `$WS/AGENTS.md` (v3) và `$WS/.agents/PROTOCOL.md`.
 
-## Bộ kiểm của Claude (ngoài workspace)
+## Bộ kiểm có khoá băm (trong workspace)
+- `tools/night/checks/`, `tools/studio-ci/checks/`, `tools/kit-gate/` (AGENTS.md §10). Khoá băm 73 file, kiểm 26/11.
+- Bản khoá: `~/claude-bridge/checks/gate-lock.json`. Bộ kiểm lệch băm thì `verify-task.sh` báo FAIL (DSH sửa gate = `qc_failed`).
+- Sửa bộ kiểm thì chụp lại: `node tools/night/gate-lock.mjs snapshot --out ~/claude-bridge/checks/gate-lock.json`.
+
+## Bộ kiểm riêng của Claude (ngoài workspace, ngoài khoá băm)
 - Thư mục: `~/claude-bridge/checks/`.
 - Có: `check-f1-prep.py`, `check-f1-plan.py`, `check-f1-render.py`, `check-price-card.py`, `check-f0-v2.py`, `check-f0-v4.py`, `check-f2-*.py`, `check-brand.py`, `check-backup-retention.sh`, `check-p09.sh`.
-- Khoá băm: `~/claude-bridge/checks/gate-lock.json`. Bộ kiểm lệch băm thì `verify-task.sh` báo FAIL (DSH sửa gate = `qc_failed`).
 - `check-mth-sync`: hồ sơ 24/11 nói đã viết cho skill minimal, nhưng 25/11 không tìm thấy file tên đó trong `~/claude-bridge` và `$WS/tools`. Chưa xác minh. Vùng minimal: không đụng.
 - Thư mục `~/claude-bridge/gates/` mà kế hoạch v3 nhắc: CHƯA có (25/11).
 
@@ -20,7 +24,7 @@ Nguyên tắc: Claude viết bộ kiểm TRƯỚC, DSH không được sửa. "X
 bash ~/claude-bridge/verify-task.sh <task-id> [--only N]
 ```
 - Chạy lại mọi lệnh `qc=` trong meta task, không tin lời worker. Ghi `.agents/runs/<id>/QC.json`.
-- Cầu giao việc: `~/claude-bridge/run-task.sh` (đã gắn fallback-result và ledger-sync). `result-check` theo kế hoạch: chưa gắn. Xem schema RESULT v2 `$WS/.agents/result.schema.json`.
+- Cầu giao việc: `~/claude-bridge/run-task.sh` (đã gắn fallback-result, ledger-sync, token-log). `result-check` chạy gián tiếp qua `fallback-result.mjs`: RESULT sai khung thì đổi tên `RESULT.invalid.json`, thay bằng RESULT `failed` (kiểm 26/11). Xem schema RESULT v2 `$WS/.agents/result.schema.json`.
 
 ## Bộ kiểm studio
 - `$WS/tools/studio-ci/`: `ci.sh`, `release.sh`, `rollback.sh`, `checks/` (41 file `check-*.mjs`), `known-debt.json`.

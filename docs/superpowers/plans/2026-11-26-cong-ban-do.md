@@ -1,5 +1,7 @@
 # Cổng bản đồ (map/ + graphify) — Implementation Plan
 
+> Đóng: 2026-11-26 20:3x — commit 92b6334 + 35a26ed, verify 2/2 mỗi task, sre-daemon MAP_UPKEEP ok 20:28, graphify 20:29.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 > **Ở workspace này:** Task 1–2 giao DSH headless qua `~/claude-bridge/run-task.sh <id>` (AGENTS.md §0, §10). Task 0 và 3 do Claude quản lý làm.
 
@@ -103,5 +105,5 @@
 - [x] **Step 1:** `~/claude-bridge/verify-task.sh map-gate-2611` và `map-upkeep-2611` → PASS; đọc `git diff` của `chat-handoff.sh` và `sre-daemon.mjs`.
 - [x] **Step 2:** Repo thật: `time node tools/map-gate.mjs stale --out .agents/state/map-stale.md` < 20 s; xem 5 dòng đầu có hợp lý.
 - [x] **Step 3:** Sửa `map/quy-trinh/bao-cao-va-ban-giao.md` (mục cổng bản đồ + `--map-ok`) và `map/cong-cu/do-thi-code.md` (tự dựng lúc bàn giao + hằng ngày); `python3 tools/map-lint.py map` → 0 lỗi.
-- [ ] **Step 4:** Commit + push; `launchctl kickstart -k gui/$(id -u)/com.sokinl.sre-daemon`; sau ≤ 2 vòng đọc `.agents/state/sre-status.json` thấy `MAP_UPKEEP` hoặc `lastMapUpkeepAt`.
-- [ ] **Step 5:** Kết chat bằng `chat-handoff.sh new` thật: cổng bản đồ đi qua vì map đã sửa, graphify tự dựng.
+- [x] **Step 4:** Commit + push; `launchctl kickstart -k gui/$(id -u)/com.sokinl.sre-daemon`; sau ≤ 2 vòng đọc `.agents/state/sre-status.json` thấy `MAP_UPKEEP` hoặc `lastMapUpkeepAt`.
+- [x] **Step 5:** Kết chat bằng `chat-handoff.sh new` thật: cổng bản đồ đi qua vì map đã sửa, graphify tự dựng.

@@ -1,5 +1,7 @@
 # MODEL-ROUTING — giao việc đúng model trong gói GOAT ($10/mo)
 
+> **Lỗi thời một phần (đối chiếu 26/11/2026).** Mâu thuẫn thì `AGENTS.md` §0.1–0.2 thắng: DSH chỉ dùng một model `deepseek/deepseek-v4.1-flash`; `reflection/beam:free` và Google Flow `4318`/`gflow` đã chết; cầu giao việc duy nhất là `~/claude-bridge/run-task.sh` + `verify-task.sh` (đường `cc-task` ở §4–5 không còn dùng). Tóm tắt hiện hành: `map/phong-ban/dsh-tho.md`.
+
 Cập nhật 2026-10-30 (sau khi mua GOAT). Nguồn: `cmd --list-models`, trang
 `commandcode.ai/models` (cột Intelligence), giá trong `.agents/config/cc-routing.json`.
 **Một nguồn sự thật duy nhất:** `.agents/config/cc-routing.json` → sửa file đó rồi chạy

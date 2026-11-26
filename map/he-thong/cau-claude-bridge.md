@@ -41,7 +41,7 @@ Kết quả mỗi run: `$WS/.agents/runs/<id>/{prompt.txt, out.txt, err.txt, RES
 - Mỗi `qc=` chạy tối đa 900 giây, `< /dev/null`, exit 0 mới PASS.
 - Khoá băm phủ 73 file trong `$WS`: `tools/night/checks/`, `tools/studio-ci/checks/`, `tools/kit-gate/` (AGENTS.md §10; kiểm 26/11). Các file `*.py|*.sh` trong `~/claude-bridge/checks/` KHÔNG nằm trong khoá băm.
 - Thêm hoặc sửa bộ kiểm có khoá thì chụp lại: `node tools/night/gate-lock.mjs snapshot --out ~/claude-bridge/checks/gate-lock.json` (AGENTS.md §10).
-- `run-task.sh` chỉ bật subagent khi meta ghi đúng `subagents=yes`. Template ghi `subagents=allow` thì bị bỏ qua (lệch nguồn, đã báo chỉ huy 26/11).
+- `run-task.sh` chỉ bật subagent khi meta ghi đúng `subagents=yes` (tối đa 4). Template đã sửa theo (26/11); task cũ ghi `allow` thì bị bỏ qua.
 
 ## Thư mục con
 | Thư mục | Nội dung |

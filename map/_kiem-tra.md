@@ -40,8 +40,8 @@ Ghi chú này liệt kê ngắn những gì đã sửa ở lượt kiểm, và n
 - Ghi chú `do-thi-code`: đồ thị không chứa đường dẫn RM, và việc kéo đồ thị về PC có hợp quyết định "không kéo dữ liệu về PC" không.
 - Drive for desktop, số dư credit gflow, trạng thái `result-check`, `trends/pull.mjs`, `long16`, nhãn AI trong `upload.mjs` (các mục này theo kiểm ngày 25/11, có thể đã đổi).
 
-## Lệch ở file nguồn (chờ chỉ huy quyết, chưa sửa)
-- `.agents/task-template.md` ghi `subagents=allow` (tối đa 3), nhưng `run-task.sh` chỉ nhận `subagents=yes` (tối đa 4). Task chép template sẽ không bật subagent.
-- `task-template.md` còn `risk=normal`, `approved_by=lead` (kiểu cũ, quy ra R1).
-- `.agents/MODEL-ROUTING.md`: tiêu đề 30/10; còn `reflection/beam:free`, Google Flow `4318`/`gflow`; §4–5 giao task qua `cc-task`, lệch AGENTS §0.2 mục 6 (cầu duy nhất `run-task.sh`).
-- `PROTOCOL.md` §10 gọi `BAN_DO/` là bản đồ hệ thống do DSH cập nhật mỗi tuần. Nay `map/` làm việc đó: hai tài liệu cùng mô tả một thứ.
+## Lệch ở file nguồn (đã xử lý 26/11)
+- `task-template.md` `subagents=allow` → chú thích đổi sang `subagents=yes` (tối đa 4), khớp `run-task.sh`.
+- `task-template.md` `risk=normal` → `risk=R1`; giữ `approved_by=lead` (quy ước 200 task đang dùng). Kèm vá `night-run.sh`: trước chỉ chặn đúng chữ `high`, task ghi `risk=R3` sẽ bị ca đêm chạy tự động (chưa xảy ra: night-run chưa cài, chưa task nào ghi R3). Fixture `03-demo-r3.md`, `--dry-run` in CHẶN.
+- `MODEL-ROUTING.md`: gắn biển "lỗi thời một phần" đầu file, trỏ AGENTS §0.1–0.2 và [[dsh-tho]]. Thân file chưa viết lại.
+- `PROTOCOL.md` §10: bản đồ là `map/`; `~/BAN_DO/` thôi làm bản đồ, riêng `~/BAN_DO/graph/` vẫn dùng (xem [[do-thi-code]]).

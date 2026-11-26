@@ -13,9 +13,9 @@ Nguồn sự thật: `$WS/.agents/PROTOCOL.md`, `$WS/.agents/task-template.md`. 
 - `write_scope`: hẹp, đường dẫn cụ thể.
 - `qc=`: lệnh chạy bằng máy, mỗi dòng một lệnh.
 - `timeout_min`.
-- `risk` (R0–R3; cũ normal/low = R1, high = R3), `approved_by`, `approved_at`. Template còn ghi kiểu cũ `risk=normal`, `approved_by=lead`.
+- `risk` (R0–R3; cũ normal/low = R1, high = R3), `approved_by`, `approved_at`. Template mặc định `risk=R1`, `approved_by=lead` (26/11). Ca đêm `night-run.sh` chặn cả `high` lẫn `R3`.
 - Template có thêm: `mode`, `effort`, `model`, `resource` (`render` = độc quyền), `depends_on`, `subagents`, `constitution`. Chưa có `tier`, `video_id` của kế hoạch v3 (kiểm 26/11).
-- `subagents`: `run-task.sh` chỉ nhận `subagents=yes` (tối đa 4 subagent). Template ghi `allow` (tối đa 3): ghi `allow` thì wrapper bỏ qua. Dùng `yes`.
+- `subagents`: `run-task.sh` chỉ nhận `subagents=yes` (tối đa 4 subagent). Template đã sửa theo (26/11). Ghi `allow` thì wrapper bỏ qua.
 - Mục "Lệch spec" bắt buộc.
 
 ## 2. Bộ kiểm viết TRƯỚC

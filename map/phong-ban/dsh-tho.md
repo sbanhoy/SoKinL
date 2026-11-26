@@ -10,7 +10,7 @@ chu_so_huu: claude-team-pc
 - DSH = DeepSeek Harness, app Electron `0.2.2-rc.1` trên Mac. Provider Command Code, model `deepseek/deepseek-v4.1-flash`.
 - Có vision (nhìn ảnh) từ 14/11 (MODEL-ROUTING §2: model có vision, role `vision` thử 06/11). Chạy 24/7.
 - Quy tắc model của DSH: `$WS/.agents/MODEL-ROUTING.md`. Bảng role §2 đổi 06/11: mọi role = deepseek-v4.1-flash; role `free` bị Command Code chặn 403 từ 09/11. Đối chiếu 26/11.
-- File đó còn chữ cũ: tiêu đề ghi 30/10; bảng §1 còn `reflection/beam:free` (AGENTS.md §0.2 ghi đã chết); §2 còn đẩy ảnh/nhạc sang Google Flow `4318`/`gflow` (Flow 4318 đã chết, xem [[dich-vu]]); §4–5 giao task qua `.agents/bin/cc-task`, trong khi AGENTS.md §0.2 chốt cầu duy nhất là `run-task.sh`. Giao việc theo [[giao-viec-dsh]].
+- File đó còn chữ cũ: tiêu đề ghi 30/10; bảng §1 còn `reflection/beam:free` (AGENTS.md §0.2 ghi đã chết); §2 còn đẩy ảnh/nhạc sang Google Flow `4318`/`gflow` (Flow 4318 đã chết, xem [[dich-vu]]); §4–5 giao task qua `.agents/bin/cc-task`, trong khi AGENTS.md §0.2 chốt cầu duy nhất là `run-task.sh`. Giao việc theo [[giao-viec-dsh]]. Đầu file có biển "lỗi thời một phần" từ 26/11.
 - MODEL-ROUTING gọi `.agents/config/cc-routing.json` là nguồn sự thật cho tuyến model, sửa xong chạy `bash .agents/bin/cc-dsh-sync`. Thư mục `.agents/config/` chứa khoá: cấm đọc nội dung, chỉ ghi đường dẫn (xem [[bi-mat]]).
 - Điểm Intelligence thấp hơn Sonnet, nên task phải nhỏ.
 

@@ -92,7 +92,7 @@ Một lệnh trước khi lên live: `bash tools/studio-ci/ci.sh`. Cổng nào �
 ## 10. Tài liệu nào là thật
 
 - `AGENTS.md` = hiến pháp workspace (sửa cần anh duyệt). `AGENTS.local.md` = dữ kiện riêng máy + con trỏ tới file này.
-- `CLAUDE.md` (PC) = luật của Claude. `BAN_DO/` = bản đồ hệ thống, DSH cập nhật mỗi tuần.
+- `CLAUDE.md` (PC) = luật của Claude. `map/` = bản đồ công ty (cửa vào `map/00-bat-dau.md`, anh duyệt 25/11); đổi hệ thống thì sửa ghi chú tương ứng và chạy `python3 tools/map-lint.py map`. `~/BAN_DO/` cũ thôi làm bản đồ hệ thống; riêng `~/BAN_DO/graph/` (đồ thị code) vẫn dùng.
 - Tài liệu chết nằm trong `.agents/_archive/` kèm `INDEX.md` nói vì sao chết. Không để hai tài liệu cùng mô tả một thứ.
 - Khi chạy headless: `WORKER.md` > `PROTOCOL.md` > `AGENTS.md` cho phần quy trình (AGENTS.md đầu file).
 - Luật cấm đụng `skills/minimal-talking-head/` tới 15/12: `AGENTS.md` §16.

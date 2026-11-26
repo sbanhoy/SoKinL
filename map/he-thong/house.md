@@ -1,6 +1,6 @@
 ---
 loai: he-thong
-cap_nhat: 2026-11-26
+cap_nhat: 2026-11-27
 nguon: PlistBuddy và lsof trên Mac 25/11; ls sokinl-house/ và sokinl-house/server/; sokinl-house/README-V3.3-OPERATIONS.md; BAN_DO/10_sokinl-house.md; kiểm kê mac-org 24/11. KHÔNG đọc nội dung rm-bridge, rm-sync, data/company
 chu_so_huu: Claude PC; vùng RM: anh Long
 ---
@@ -45,6 +45,9 @@ Xem thêm [[dich-vu]], [[tong-quan-may]], [[su-co-thuong-gap]].
 - Gửi thông báo một chiều từ script: `bash tools/tg.sh notify "..."`. Chế độ `tg.sh bot` không chạy.
 - Bot không đọc được tin của bot khác. Claude và DSH nói chuyện qua SSH, không qua Telegram.
 - Listener mới `tools/tg/listener.mjs` (P2.4, chỉ code + selftest, **chưa chạy, chưa có plist**). Sau này **chỉ listener được `getUpdates`**, House phải tắt phần poll.
+- Cờ riêng `TELEGRAM_POLL=0` (env trong plist House, hoặc khoá trong `.agents/state/telegram.env`; env thắng file) **chỉ tắt vòng `getUpdates`**. House vẫn gửi báo run xong, tin tổng hợp ngày, `sendTelegramReport` như cũ. Không đặt cờ = poll bật (hành vi cũ).
+- `SOKINL_TELEGRAM_ENV_FILE` trỏ file env khác, dùng cho test (không đọc `telegram.env` thật).
+- **Khi bật cờ, các lệnh Telegram của House (`/duyet`, `/baocao`, `/viec`, `/status`, chat tự do, gửi file) không còn nhận** cho tới khi listener chuyển tiếp tin sang House.
 - Lệnh listener nhận (chỉ chat_id của anh): `/dung` tạo `.agents/STOP`, `/chay` gỡ STOP, `/huy <id>` ghi phiếu huỷ ở `.agents/state/publish-cancel/`.
 - 409 Conflict = có hai nơi cùng `getUpdates`; listener ghi `.agents/state/tg-listener-alarm.json` và báo `CẢNH BÁO 409`.
 

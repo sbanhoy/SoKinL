@@ -7,6 +7,8 @@
 //   node tools/gdrive/backup-client.mjs restore-test      # tải bản mới nhất → giải nén → so sha256 local
 //   node tools/gdrive/backup-client.mjs ls-archive <tên|id|latest>
 //   node tools/gdrive/backup-client.mjs rm-scan [<tên|id>] # CHỈ báo cáo, không xoá gì trên Drive
+//   node tools/gdrive/backup-client.mjs upload <file> --name <tên>   # upload resumable + kiểm lại
+//   node tools/gdrive/backup-client.mjs prune --keep-days N          # chỉ trash, mặc định tắt
 //
 // An toàn: module KHÔNG gọi API xoá của Drive. Mọi đường dẫn tính từ vị trí file, không viết cứng.
 // Nguồn token: drive.mjs (SOKINL_GDRIVE_ENV / .secrets/gdrive.env). Test tiêm client qua
@@ -21,7 +23,9 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { getToken, explainError } from "./drive.mjs";
 
 const API = "https://www.googleapis.com/drive/v3";
+const UPLOAD = "https://www.googleapis.com/upload/drive/v3";
 const FOLDER_MIME = "application/vnd.google-apps.folder";
+const META_FIELDS = "id,name,size,md5Checksum,sha256Checksum,parents,trashed,createdTime,mimeType";
 const SELF = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(SELF, "../..");
 
@@ -49,19 +53,22 @@ export function rmRootOf(entry) {
 }
 
 /**
- * Client Drive thật. Chỉ dùng GET (không có create/update/delete).
- * @param {{token?: string, fetchImpl?: Function, folderId?: string, folderName?: string}} opts
+ * Client Drive thật: đọc (list/download) + ghi có kiểm soát (ensureFolder/upload/getMeta/trash).
+ * Không có lệnh nào chia sẻ quyền. Xoá chỉ đi qua trash(), chỉ prune gọi.
+ * @param {{token?: string, fetchImpl?: Function, folderId?: string, folderName?: string, root?: string}} opts
  */
 export async function createDriveClient({
   token,
   fetchImpl = fetch,
   folderId = process.env.SOKINL_BACKUP_FOLDER_ID,
   folderName = "SoKinL-backup",
+  root = ROOT,
 } = {}) {
   if (!token) throw new Error("thiếu token Drive — chạy: node tools/gdrive/auth.mjs");
   let cachedFolderId = folderId || null;
 
   const headers = { authorization: `Bearer ${token}` };
+  const statePath = path.join(root, ".agents/state/drive-backup.json");
 
   async function call(url) {
     const res = await fetchImpl(url, { headers });
@@ -80,21 +87,174 @@ export async function createDriveClient({
     }
   }
 
-  async function folder() {
-    if (cachedFolderId) return cachedFolderId;
-    const query = `name='${folderName}' and mimeType='${FOLDER_MIME}' and trashed=false`;
+  /** State chỉ giữ định danh thư mục; không bao giờ chứa token/email. */
+  function readState() {
+    try {
+      const j = JSON.parse(fs.readFileSync(statePath, "utf8"));
+      if (j && typeof j.folder_id === "string" && j.folder_id) return j;
+    } catch {}
+    return null;
+  }
+
+  function writeState({ id, created }) {
+    try {
+      fs.mkdirSync(path.dirname(statePath), { recursive: true });
+      fs.writeFileSync(
+        statePath,
+        JSON.stringify(
+          { folder_id: id, folder_name: folderName, created: !!created, at: new Date().toISOString() },
+          null,
+          2,
+        ) + "\n",
+      );
+    } catch (e) {
+      throw new Error(`không ghi được ${statePath}: ${e.message}`);
+    }
+  }
+
+  /** GET meta 1 file; lỗi HTTP mang thêm .status để chỗ gọi phân biệt 404. */
+  async function getMeta(id) {
+    const url = `${API}/files/${encodeURIComponent(id)}?fields=${encodeURIComponent(META_FIELDS)}`;
+    const res = await fetchImpl(url, { headers });
+    if (!res.ok) {
+      const err = new Error(explainError(res.status, await res.text()));
+      err.status = res.status;
+      throw err;
+    }
+    const text = await res.text();
+    if (!text) return {};
+    try {
+      return JSON.parse(text);
+    } catch {
+      throw new Error(`Drive trả JSON hỏng: ${text.slice(0, 120)}`);
+    }
+  }
+
+  /** Tìm thư mục đúng tên, chỉ trong My Drive của chính tài khoản token. */
+  async function findFolders() {
+    const query =
+      `name='${folderName}' and mimeType='${FOLDER_MIME}' and 'root' in parents ` +
+      `and 'me' in owners and trashed=false`;
     const url =
       `${API}/files?q=${encodeURIComponent(query)}` +
       `&fields=${encodeURIComponent("files(id,name)")}&pageSize=10`;
     const j = await json(url);
-    const hit = (j.files || [])[0];
-    if (!hit || !hit.id) {
+    const hits = (j.files || []).filter((f) => f && f.id);
+    if (hits.length > 1) {
       throw new Error(
-        `không thấy thư mục "${folderName}" trên Drive của token này — tạo thư mục hoặc đặt SOKINL_BACKUP_FOLDER_ID`,
+        `trùng tên, đặt SOKINL_BACKUP_FOLDER_ID (có ${hits.length} thư mục "${folderName}")`,
       );
     }
-    cachedFolderId = hit.id;
+    return hits;
+  }
+
+  /** Lệnh đọc: env/folderId → state → tìm theo tên. Không bao giờ tạo thư mục. */
+  async function folder() {
+    if (cachedFolderId) return cachedFolderId;
+    const st = readState();
+    if (st) {
+      cachedFolderId = st.folder_id;
+      return cachedFolderId;
+    }
+    const hits = await findFolders();
+    if (hits.length !== 1) {
+      throw new Error(
+        `không thấy thư mục "${folderName}" trên Drive của token này — chạy --apply để tạo hoặc đặt SOKINL_BACKUP_FOLDER_ID`,
+      );
+    }
+    cachedFolderId = hits[0].id;
     return cachedFolderId;
+  }
+
+  /** Chỉ dùng khi ghi (--apply): dùng lại state nếu còn đúng, không thì tìm/tạo. */
+  async function ensureFolder() {
+    if (cachedFolderId) return cachedFolderId;
+    const st = readState();
+    if (st) {
+      try {
+        const m = await getMeta(st.folder_id);
+        if (m && m.mimeType === FOLDER_MIME && !m.trashed && m.id) {
+          cachedFolderId = m.id;
+          return cachedFolderId;
+        }
+      } catch (e) {
+        if (e.status !== 404) throw e;
+      }
+    }
+    const hits = await findFolders();
+    if (hits.length === 1) {
+      cachedFolderId = hits[0].id;
+      writeState({ id: cachedFolderId, created: false });
+      return cachedFolderId;
+    }
+    const j = await (async () => {
+      const res = await fetchImpl(`${API}/files?fields=${encodeURIComponent("id,name,mimeType")}`, {
+        method: "POST",
+        headers: { ...headers, "content-type": "application/json; charset=UTF-8" },
+        body: JSON.stringify({ name: folderName, mimeType: FOLDER_MIME }),
+      });
+      if (!res.ok) throw new Error(explainError(res.status, await res.text()));
+      const text = await res.text();
+      return text ? JSON.parse(text) : {};
+    })();
+    if (!j.id) throw new Error(`Drive không trả id khi tạo thư mục "${folderName}"`);
+    cachedFolderId = j.id;
+    writeState({ id: cachedFolderId, created: true });
+    return cachedFolderId;
+  }
+
+  /**
+   * Upload resumable 2 bước: khởi tạo phiên (JSON metadata) rồi PUT byte của file.
+   * Trả metadata của bản trên Drive (kèm folder_id).
+   */
+  async function upload(localPath, name) {
+    const parent = await ensureFolder();
+    const buf = await fs.promises.readFile(localPath);
+    const initUrl =
+      `${UPLOAD}/files?uploadType=resumable` +
+      `&fields=${encodeURIComponent("id,name,size,md5Checksum,sha256Checksum,parents")}`;
+    const init = await fetchImpl(initUrl, {
+      method: "POST",
+      headers: {
+        ...headers,
+        "content-type": "application/json; charset=UTF-8",
+        "x-upload-content-type": "application/gzip",
+        "x-upload-content-length": String(buf.length),
+      },
+      body: JSON.stringify({ name, parents: [parent] }),
+    });
+    if (!init.ok) throw new Error(explainError(init.status, await init.text()));
+    const location = init.headers.get("location");
+    if (!location) throw new Error("Drive không trả header location cho phiên upload");
+
+    const put = await fetchImpl(location, {
+      method: "PUT",
+      headers: { "content-type": "application/gzip", "content-length": String(buf.length) },
+      body: buf,
+    });
+    if (!put.ok) throw new Error(explainError(put.status, await put.text()));
+    const text = await put.text();
+    const j = text ? JSON.parse(text) : {};
+    if (!j.id) throw new Error("Drive không trả id sau khi upload");
+    return {
+      id: j.id,
+      name: j.name || name,
+      size: j.size == null ? buf.length : Number(j.size),
+      md5: j.md5Checksum == null ? null : String(j.md5Checksum),
+      sha256: j.sha256Checksum == null ? null : String(j.sha256Checksum),
+      folder_id: parent,
+    };
+  }
+
+  /** Đưa 1 file vào thùng rác (không xoá vĩnh viễn). Chỉ prune gọi. */
+  async function trash(id) {
+    const res = await fetchImpl(`${API}/files/${encodeURIComponent(id)}`, {
+      method: "PATCH",
+      headers: { ...headers, "content-type": "application/json; charset=UTF-8" },
+      body: JSON.stringify({ trashed: true }),
+    });
+    if (!res.ok) throw new Error(explainError(res.status, await res.text()));
+    return true;
   }
 
   async function listBackups() {
@@ -140,7 +300,7 @@ export async function createDriveClient({
     return dest;
   }
 
-  return { listBackups, download };
+  return { listBackups, download, ensureFolder, upload, getMeta, trash };
 }
 
 /** Client: dùng SOKINL_DRIVE_CLIENT (client giả/chèn) nếu có, không thì Drive thật. */
@@ -190,6 +350,103 @@ async function sha256File(file) {
   const h = crypto.createHash("sha256");
   for await (const chunk of fs.createReadStream(file)) h.update(chunk);
   return h.digest("hex");
+}
+
+function md5FileSync(file) {
+  return crypto.createHash("md5").update(fs.readFileSync(file)).digest("hex");
+}
+
+/**
+ * upload + kiểm sau upload: metadata (size/md5/sha256) rồi tải lại so sha256.
+ * Hỏng thì giữ nguyên bản trên Drive (không xoá) và trả ok:false.
+ */
+export async function runUpload({ client, file, name, root = ROOT, log = () => {} } = {}) {
+  const localPath = path.resolve(file);
+  let meta = null;
+  let tmp = null;
+  const fail = (reason) => {
+    log(
+      `UPLOAD: FAIL ${reason} (id=${meta && meta.id ? meta.id : "?"}, giữ nguyên trên Drive, không xoá)`,
+    );
+    return { ok: false, id: meta ? meta.id : null, name, reason };
+  };
+  try {
+    const localSize = fs.statSync(localPath).size;
+    const localSha = await sha256File(localPath);
+    const localMd5 = md5FileSync(localPath);
+
+    await client.ensureFolder();
+    meta = await client.upload(localPath, name);
+    const m = await client.getMeta(meta.id);
+    if (Number(m.size) !== localSize) return fail(`size Drive ${m.size} ≠ local ${localSize}`);
+    const mMd5 = m.md5Checksum == null ? "" : String(m.md5Checksum).toLowerCase();
+    if (!mMd5) return fail("Drive không trả md5Checksum để đối chiếu");
+    if (mMd5 !== localMd5) return fail(`md5 Drive ${mMd5.slice(0, 16)}… ≠ local ${localMd5.slice(0, 16)}…`);
+    if (m.sha256Checksum) {
+      const mSha = String(m.sha256Checksum).toLowerCase();
+      if (mSha !== localSha) {
+        return fail(`sha256 Drive ${mSha.slice(0, 16)}… ≠ local ${localSha.slice(0, 16)}…`);
+      }
+    }
+
+    const dir = path.join(root, "tmp/drive-upload-verify");
+    fs.mkdirSync(dir, { recursive: true });
+    tmp = path.join(dir, name);
+    await client.download(meta.id, tmp);
+    const backSha = await sha256File(tmp);
+    fs.rmSync(tmp, { force: true });
+    tmp = null;
+    if (backSha !== localSha) {
+      return fail(`bản tải lại sha256 ${backSha.slice(0, 16)}… ≠ local ${localSha.slice(0, 16)}…`);
+    }
+
+    log(
+      `UPLOAD: OK ${name} id=${meta.id} size=${localSize} sha256=${localSha.slice(0, 16)}… folder=${meta.folder_id}`,
+    );
+    return {
+      ok: true,
+      id: meta.id,
+      name: meta.name || name,
+      size: localSize,
+      sha256: localSha,
+      folder_id: meta.folder_id,
+    };
+  } catch (e) {
+    return fail(e.message || String(e));
+  } finally {
+    if (tmp) {
+      try {
+        fs.rmSync(tmp, { force: true });
+      } catch {}
+    }
+  }
+}
+
+/** prune: mặc định tắt; bật thì chỉ trash studio-*.tgz cũ, luôn giữ 3 bản mới nhất. */
+export async function runPrune({
+  client,
+  keepDays = 14,
+  env = process.env,
+  now = new Date(),
+  log = () => {},
+} = {}) {
+  if (String(env.SOKINL_DRIVE_PRUNE || "") !== "1") {
+    log("PRUNE: tắt (đặt SOKINL_DRIVE_PRUNE=1 để bật)");
+    return { ok: true, enabled: false, trashed: 0, names: [] };
+  }
+  const rows = (await client.listBackups()) || [];
+  const items = rows
+    .filter((r) => r && typeof r.name === "string" && /^studio-.+\.tgz$/.test(r.name))
+    .sort((a, b) => (Date.parse(b.createdTime) || 0) - (Date.parse(a.createdTime) || 0));
+  const cutoff = new Date(now).getTime() - Math.max(0, Number(keepDays) || 0) * 86400e3;
+  const victims = items
+    .slice(3)
+    .filter((r) => (Date.parse(r.createdTime) || 0) < cutoff);
+  for (const r of victims) await client.trash(r.id);
+  log(
+    `PRUNE: trash ${victims.length} bản cũ hơn ${keepDays} ngày (giữ 3 mới nhất, chỉ trash)`,
+  );
+  return { ok: true, enabled: true, trashed: victims.length, names: victims.map((v) => v.name) };
 }
 
 /** sha256 của "bản local" cùng tên: dòng trong index.tsv và/hoặc file trong .agents/backups/drive. */
@@ -407,6 +664,39 @@ export async function runRmScan({ root = ROOT, client, ref = null, log = () => {
 
 async function main(argv) {
   const cmd = argv[0];
+  const flag = (f) => {
+    const i = argv.indexOf(f);
+    return i >= 0 ? argv[i + 1] : null;
+  };
+
+  if (cmd === "upload") {
+    if (!argv[1]) throw new Error("dùng: upload <file> --name <tên>");
+    const name = flag("--name") || path.basename(argv[1]);
+    const client = await createDriveClient({ token: await getToken() });
+    const res = await runUpload({ client, file: argv[1], name, log: (l) => console.log(l) });
+    process.stdout.write(
+      JSON.stringify(
+        res.ok
+          ? {
+              ok: true,
+              id: res.id,
+              name: res.name,
+              size: res.size,
+              sha256: res.sha256,
+              folder_id: res.folder_id,
+            }
+          : { ok: false, id: res.id, name, error: res.reason },
+      ) + "\n",
+    );
+    return res.ok ? 0 : 1;
+  }
+  if (cmd === "prune") {
+    const keepDays = Number(flag("--keep-days") || 14);
+    const client = await createDriveClient({ token: await getToken() });
+    const res = await runPrune({ client, keepDays, log: (l) => console.log(l) });
+    return res.ok ? 0 : 1;
+  }
+
   const client = await loadClient();
 
   if (cmd === "list") {
@@ -446,7 +736,7 @@ async function main(argv) {
     return 0;
   }
   console.error(
-    "lệnh: list [--json] | latest | get <id> <ra> | restore-test | ls-archive <tên|id|latest> | rm-scan [<tên|id>]",
+    "lệnh: list [--json] | latest | get <id> <ra> | restore-test | ls-archive <tên|id|latest> | rm-scan [<tên|id>] | upload <file> --name <tên> | prune --keep-days N",
   );
   return 2;
 }

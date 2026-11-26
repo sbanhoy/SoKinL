@@ -16,6 +16,8 @@ import {
   runRestoreTest,
   runRmScan,
   runLsArchive,
+  runUpload,
+  runPrune,
 } from "./backup-client.mjs";
 
 function mktmp(tag) {
@@ -120,7 +122,7 @@ test("createDriveClient: tìm thư mục, phân trang, lọc tên, sắp created
   };
 
   try {
-    const c = await createDriveClient({ token: "TOKGIA", fetchImpl: fake });
+    const c = await createDriveClient({ token: "TOKGIA", fetchImpl: fake, root });
     const l = await c.listBackups();
     assert.deepEqual(l.map((x) => x.id), ["b", "c", "a"]);
     assert.equal(l[0].sha256, "bb");
@@ -144,7 +146,8 @@ test("createDriveClient: không thấy thư mục thì lỗi rõ ràng", async (
     if (u.includes("name='SoKinL-backup'")) return Response.json({ files: [] });
     return new Response('{"error":{"message":"khong biet"}}', { status: 404 });
   };
-  const c = await createDriveClient({ token: "T", fetchImpl: fake, folderName: "SoKinL-backup" });
+  const root = mktmp("client-none");
+  const c = await createDriveClient({ token: "T", fetchImpl: fake, folderName: "SoKinL-backup", root });
   await assert.rejects(() => c.listBackups(), /không thấy thư mục "SoKinL-backup"/);
 });
 
@@ -349,5 +352,340 @@ test("ls-archive latest: in mục sạch, ẩn tên file trong vùng RM, xoá fi
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
     fs.rmSync(fix, { recursive: true, force: true });
+  }
+});
+
+/** Drive giả trong bộ nhớ: đủ route cho ensureFolder/upload/getMeta/trash/listBackups. */
+function fakeDrive({ folders = [], files = [], corrupt = false, noSha = false } = {}) {
+  const st = {
+    n: 0,
+    folders: folders.map((f) => ({
+      parents: ["root"],
+      trashed: false,
+      mimeType: "application/vnd.google-apps.folder",
+      ...f,
+    })),
+    files: files.map((f) => ({
+      parents: ["F1"],
+      trashed: false,
+      mimeType: "application/gzip",
+      ...f,
+      body: f.body || Buffer.from(f.name || "x"),
+    })),
+    sessions: {},
+    corrupt,
+    noSha,
+  };
+  const calls = [];
+  const sha = (b) => crypto.createHash("sha256").update(b).digest("hex");
+  const md5 = (b) => crypto.createHash("md5").update(b).digest("hex");
+  const meta = (f) =>
+    f.mimeType === "application/vnd.google-apps.folder"
+      ? { id: f.id, name: f.name, mimeType: f.mimeType, parents: f.parents, trashed: !!f.trashed, createdTime: f.createdTime }
+      : {
+          id: f.id,
+          name: f.name,
+          mimeType: f.mimeType,
+          parents: f.parents,
+          trashed: !!f.trashed,
+          createdTime: f.createdTime,
+          size: String(f.body.length),
+          md5Checksum: md5(f.body),
+          ...(st.noSha ? {} : { sha256Checksum: sha(f.body) }),
+        };
+  const toBuf = async (b) => {
+    if (b == null) return Buffer.alloc(0);
+    if (typeof b === "string") return Buffer.from(b);
+    if (b instanceof ArrayBuffer) return Buffer.from(new Uint8Array(b));
+    if (ArrayBuffer.isView(b)) return Buffer.from(new Uint8Array(b.buffer, b.byteOffset, b.byteLength));
+    if (typeof b.getReader === "function") return Buffer.from(await new Response(b).arrayBuffer());
+    if (b[Symbol.asyncIterator]) {
+      const cs = [];
+      for await (const x of b) cs.push(Buffer.from(x));
+      return Buffer.concat(cs);
+    }
+    return Buffer.from(String(b));
+  };
+  const fetchImpl = async (input, opts = {}) => {
+    const url = new URL(String(input));
+    const method = String(opts.method || "GET").toUpperCase();
+    calls.push({ url, method });
+    const q = url.searchParams.get("q") || "";
+
+    if (url.hostname !== "www.googleapis.com") throw new Error(`fake: host lạ ${url.hostname}`);
+
+    if (url.pathname === "/drive/v3/files" && method === "GET") {
+      if (q.includes("mimeType=")) {
+        const nm = (q.match(/name\s*=\s*'([^']*)'/) || [])[1];
+        return Response.json({ files: st.folders.filter((f) => f.name === nm && !f.trashed).map(meta) });
+      }
+      const parent = (q.match(/'([^']+)'\s+in\s+parents/) || [])[1];
+      return Response.json({ files: st.files.filter((f) => f.parents.includes(parent) && !f.trashed).map(meta) });
+    }
+
+    if (url.pathname === "/drive/v3/files" && method === "POST") {
+      const m = JSON.parse((await toBuf(opts.body)).toString() || "{}");
+      const f = {
+        id: "F" + ++st.n,
+        name: m.name,
+        mimeType: m.mimeType,
+        parents: m.parents && m.parents.length ? m.parents : ["root"],
+        trashed: false,
+        createdTime: new Date().toISOString(),
+      };
+      st.folders.push(f);
+      return Response.json(meta(f));
+    }
+
+    if (url.pathname === "/upload/drive/v3/files" && method === "POST") {
+      const m = JSON.parse((await toBuf(opts.body)).toString() || "{}");
+      const sid = "S" + ++st.n;
+      st.sessions[sid] = { name: m.name, parents: m.parents || [] };
+      return new Response(null, {
+        status: 200,
+        headers: {
+          location: `https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&upload_id=${sid}`,
+        },
+      });
+    }
+
+    if (method === "PUT" && url.searchParams.get("upload_id")) {
+      const sess = st.sessions[url.searchParams.get("upload_id")];
+      if (!sess) return Response.json({ error: { message: "phiên lạ" } }, { status: 404 });
+      let body = await toBuf(opts.body);
+      if (st.corrupt) {
+        body = Buffer.from(body);
+        body[body.length - 1] ^= 0xff;
+      }
+      const f = {
+        id: "B" + ++st.n,
+        name: sess.name,
+        mimeType: "application/gzip",
+        parents: sess.parents,
+        trashed: false,
+        createdTime: new Date().toISOString(),
+        body,
+      };
+      st.files.push(f);
+      delete st.sessions[url.searchParams.get("upload_id")];
+      return Response.json(meta(f));
+    }
+
+    const mm = url.pathname.match(/^\/drive\/v3\/files\/([^/]+)$/);
+    if (mm) {
+      const id = decodeURIComponent(mm[1]);
+      const f =
+        st.folders.find((x) => x.id === id) || st.files.find((x) => x.id === id);
+      if (!f) return Response.json({ error: { message: "File not found" } }, { status: 404 });
+      if (method === "GET" && url.searchParams.get("alt") === "media") {
+        return new Response(f.body, { status: 200 });
+      }
+      if (method === "GET") return Response.json(meta(f));
+      if (method === "PATCH") {
+        const m = JSON.parse((await toBuf(opts.body)).toString() || "{}");
+        if (m.trashed !== true) return Response.json({ error: { message: "patch lạ" } }, { status: 400 });
+        f.trashed = true;
+        return Response.json(meta(f));
+      }
+    }
+    throw new Error(`fake: route lạ ${method} ${url.pathname}`);
+  };
+  return { fetchImpl, state: st, calls };
+}
+
+test("ensureFolder: chưa có thư mục thì tạo đúng 1 ở My Drive, ghi state không chứa token", async () => {
+  const root = mkroot("ensure-create");
+  const fd = fakeDrive();
+  try {
+    const c = await createDriveClient({ token: "TOKGIA", fetchImpl: fd.fetchImpl, root });
+    const id = await c.ensureFolder();
+    assert.equal(id, "F1");
+    assert.equal(fd.state.folders.length, 1);
+    assert.deepEqual(fd.state.folders[0].parents, ["root"]);
+    const st = readState(root, "drive-backup.json");
+    assert.equal(st.folder_id, "F1");
+    assert.equal(st.folder_name, "SoKinL-backup");
+    assert.equal(st.created, true);
+    assert.match(st.at, /^\d{4}-\d{2}-\d{2}T/);
+    assert.deepEqual(Object.keys(st).sort(), ["at", "created", "folder_id", "folder_name"]);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("ensureFolder: dùng lại id trong state, không tạo thêm", async () => {
+  const root = mkroot("ensure-state");
+  const fd = fakeDrive({ folders: [{ id: "F9", name: "SoKinL-backup" }] });
+  try {
+    fs.writeFileSync(
+      path.join(root, ".agents/state/drive-backup.json"),
+      JSON.stringify({ folder_id: "F9", folder_name: "SoKinL-backup", at: "2026-11-20T00:00:00Z" }),
+    );
+    const c = await createDriveClient({ token: "T", fetchImpl: fd.fetchImpl, root });
+    assert.equal(await c.ensureFolder(), "F9");
+    assert.equal(fd.state.folders.length, 1);
+    assert.ok(!fd.calls.some((x) => x.method === "POST"));
+    assert.equal(readState(root, "drive-backup.json").folder_id, "F9");
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("ensureFolder: state trỏ thư mục đã mất (404) hoặc JSON hỏng thì tạo lại", async () => {
+  const root = mkroot("ensure-gone");
+  const fd = fakeDrive();
+  try {
+    const p = path.join(root, ".agents/state/drive-backup.json");
+    fs.writeFileSync(p, JSON.stringify({ folder_id: "FGONE", folder_name: "SoKinL-backup" }));
+    const c = await createDriveClient({ token: "T", fetchImpl: fd.fetchImpl, root });
+    assert.equal(await c.ensureFolder(), "F1");
+    assert.equal(readState(root, "drive-backup.json").folder_id, "F1");
+
+    fs.writeFileSync(p, "{hong json");
+    const root2 = mkroot("ensure-broken");
+    const fd2 = fakeDrive();
+    try {
+      const c2 = await createDriveClient({ token: "T", fetchImpl: fd2.fetchImpl, root: root2 });
+      assert.equal(await c2.ensureFolder(), "F1");
+      assert.equal(readState(root2, "drive-backup.json").folder_id, "F1");
+    } finally {
+      fs.rmSync(root2, { recursive: true, force: true });
+    }
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("ensureFolder: hai thư mục cùng tên thì lỗi, không tạo/upload gì", async () => {
+  const root = mkroot("ensure-dup");
+  const fd = fakeDrive({
+    folders: [
+      { id: "FA", name: "SoKinL-backup" },
+      { id: "FB", name: "SoKinL-backup" },
+    ],
+  });
+  try {
+    const c = await createDriveClient({ token: "T", fetchImpl: fd.fetchImpl, root });
+    await assert.rejects(() => c.ensureFolder(), /trùng tên/);
+    assert.equal(fd.state.folders.length, 2);
+    assert.ok(!fs.existsSync(path.join(root, ".agents/state/drive-backup.json")));
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("upload: resumable 2 bước, kiểm size/md5/sha256 + tải lại, xoá file tạm", async () => {
+  const root = mkroot("upload-ok");
+  const fd = fakeDrive({ folders: [{ id: "F1", name: "SoKinL-backup" }] });
+  const file = path.join(root, "backup.tgz");
+  fs.writeFileSync(file, "NOIDUNG-" + "x".repeat(5000));
+  try {
+    const c = await createDriveClient({ token: "T", fetchImpl: fd.fetchImpl, root });
+    const res = await runUpload({ client: c, file, name: "studio-20300101-0000.tgz", root });
+    assert.equal(res.ok, true, res.reason);
+    assert.equal(res.folder_id, "F1");
+    assert.equal(fd.state.files.length, 1);
+    assert.equal(fd.state.files[0].parents[0], "F1");
+    assert.equal(fd.state.files[0].body.toString(), fs.readFileSync(file, "utf8"));
+    assert.ok(fd.calls.some((x) => x.url.searchParams.get("uploadType") === "resumable"));
+    assert.ok(fd.calls.some((x) => x.method === "GET" && x.url.searchParams.get("alt") === "media"));
+    assert.deepEqual(fs.readdirSync(path.join(root, "tmp/drive-upload-verify")), []);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("upload: Drive lưu khác byte (md5 lệch) thì FAIL, không trash/xoá gì", async () => {
+  const root = mkroot("upload-fail");
+  const fd = fakeDrive({ folders: [{ id: "F1", name: "SoKinL-backup" }], corrupt: true, noSha: true });
+  const file = path.join(root, "backup.tgz");
+  fs.writeFileSync(file, "NOIDUNG-SAI-" + "y".repeat(2000));
+  try {
+    const c = await createDriveClient({ token: "T", fetchImpl: fd.fetchImpl, root });
+    const lines = [];
+    const res = await runUpload({
+      client: c,
+      file,
+      name: "studio-20300101-0000.tgz",
+      root,
+      log: (l) => lines.push(l),
+    });
+    assert.equal(res.ok, false);
+    assert.match(res.reason, /md5/);
+    assert.match(lines.join("\n"), /UPLOAD: FAIL .*giữ nguyên trên Drive, không xoá/);
+    assert.ok(!fd.calls.some((x) => x.method === "PATCH"));
+    assert.equal(fd.state.files[0].trashed, false);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("upload: Drive không trả sha256Checksum vẫn kiểm được bằng md5 + tải lại", async () => {
+  const root = mkroot("upload-nosha");
+  const fd = fakeDrive({ folders: [{ id: "F1", name: "SoKinL-backup" }], noSha: true });
+  const file = path.join(root, "backup.tgz");
+  fs.writeFileSync(file, "NO-SHA-" + "z".repeat(1000));
+  try {
+    const c = await createDriveClient({ token: "T", fetchImpl: fd.fetchImpl, root });
+    const res = await runUpload({ client: c, file, name: "studio-20300101-0000.tgz", root });
+    assert.equal(res.ok, true, res.reason);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("prune: mặc định tắt (không gọi Drive xoá), bật thì chỉ trash studio-* cũ, giữ 3 mới nhất", async () => {
+  const root = mkroot("prune");
+  const mk = (name, ageH) => ({
+    id: "id-" + name,
+    name,
+    parents: ["F1"],
+    body: Buffer.from(name),
+    createdTime: new Date(Date.now() - ageH * 3600e3).toISOString(),
+  });
+  const fd = fakeDrive({
+    folders: [{ id: "F1", name: "SoKinL-backup" }],
+    files: [
+      mk("studio-old-240.tgz", 240),
+      mk("studio-old-264.tgz", 264),
+      mk("studio-old-288.tgz", 288),
+      mk("studio-old-312.tgz", 312),
+      mk("studio-old-336.tgz", 336),
+      mk("ghi-chu.txt", 400),
+      mk("studio-new-1.tgz", 0),
+      mk("studio-new-2.tgz", 0),
+    ],
+  });
+  try {
+    const c = await createDriveClient({ token: "T", fetchImpl: fd.fetchImpl, root });
+    const off = [];
+    const a = await runPrune({ client: c, keepDays: 1, env: {}, log: (l) => off.push(l) });
+    assert.equal(a.enabled, false);
+    assert.match(off.join("\n"), /PRUNE: tắt .*SOKINL_DRIVE_PRUNE=1/);
+    assert.ok(!fd.calls.some((x) => x.method === "PATCH"));
+
+    const on = [];
+    const b = await runPrune({
+      client: c,
+      keepDays: 1,
+      env: { SOKINL_DRIVE_PRUNE: "1" },
+      log: (l) => on.push(l),
+    });
+    assert.equal(b.enabled, true);
+    assert.equal(b.trashed, 4);
+    assert.deepEqual(b.names.sort(), [
+      "studio-old-264.tgz",
+      "studio-old-288.tgz",
+      "studio-old-312.tgz",
+      "studio-old-336.tgz",
+    ]);
+    assert.match(on.join("\n"), /PRUNE: trash 4 bản/);
+    const trashed = fd.state.files.filter((f) => f.trashed).map((f) => f.name).sort();
+    assert.deepEqual(trashed, b.names.sort());
+    assert.equal(fd.state.files.find((f) => f.name === "ghi-chu.txt").trashed, false);
+    assert.equal(fd.state.files.find((f) => f.name === "studio-old-240.tgz").trashed, false);
+    assert.equal(fd.state.files.find((f) => f.name === "studio-new-1.tgz").trashed, false);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
   }
 });

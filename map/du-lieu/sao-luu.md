@@ -1,7 +1,7 @@
 ---
 loai: du-lieu
-cap_nhat: 2026-11-26
-nguon: tools/itops/backup.sh, tools/backup-to-drive.sh, tools/itops/retention.sh, tools/gdrive/backup-client.mjs, launchctl (25/11), kế hoạch v3 §7.4–7.5
+cap_nhat: 2026-11-27
+nguon: tools/itops/backup.sh, tools/backup-to-drive.sh, tools/itops/retention.sh, tools/gdrive/backup-client.mjs, launchctl (25/11), kế hoạch v3 §7.4–7.5, task p04b-drive-api-2711
 chu_so_huu: claude-chi-huy
 ---
 
@@ -19,18 +19,22 @@ Bản sao lưu nào cũng phải loại RM khi ra khỏi máy. Xem vùng cấm �
 - Đích còn nằm cùng ổ với dữ liệu. Là điểm yếu: ổ hỏng thì mất cả hai.
 
 ## backup-to-drive (lên Google Drive)
-- `$WS/tools/backup-to-drive.sh`: tar phần nguồn (data/, brief, shotlist, brand, caption) rồi chép lên Drive. Đích mặc định là mount `~/Library/CloudStorage/GoogleDrive-*/` → `My Drive/SoKinL-backup`; đặt `SOKINL_BACKUP_DEST=<thư mục>` để chỉ đích khác (test/CI), khi đó không dò CloudStorage.
+- `$WS/tools/backup-to-drive.sh`: tar phần nguồn (data/, brief, shotlist, brand, caption) rồi đẩy lên Drive **qua Drive API** bằng token của `tools/gdrive/drive.mjs`, vào thư mục `SoKinL-backup` **của chính tài khoản token**. Tìm theo tên trong My Drive (`'root' in parents` + `'me' in owners`), chưa có thì tạo; id lưu ở `.agents/state/drive-backup.json` (`folder_id`, `folder_name`, `created`, `at`; không chứa token/email). Không còn phụ thuộc thư mục mount `~/Library/CloudStorage`.
 - **Đã loại vùng RM khỏi archive**: `rm-bridge`, `rm-snapshot`, `data/company`, `labs/vay-*`, `vay-*`, cùng các exclude khoá cũ (`*.env`, `secrets*`, `node_modules`, `*.pem`…). Bộ kiểm P0.1 vẫn xanh.
-- Bản local để đối chiếu: `.agents/backups/drive/studio-<STAMP>.tgz` + 1 dòng `.agents/backups/drive/index.tsv` (`<tên> TAB <sha256> TAB <bytes> TAB <epoch>`). Đây là bản nhỏ (~1,4 MB), không phải bản nội bộ có RM.
+- Upload resumable 2 bước, kiểm ngay sau upload: `getMeta` so size/md5/sha256, rồi tải lại (`alt=media`) so sha256. Hỏng thì in `UPLOAD: FAIL … giữ nguyên trên Drive, không xoá`, exit 1, **không** ghi bản local/index/epoch.
+- Bản local để đối chiếu: `.agents/backups/drive/studio-<STAMP>.tgz` + 1 dòng `.agents/backups/drive/index.tsv` (`<tên> TAB <sha256> TAB <bytes> TAB <epoch> TAB <drive_id>`; cột 5 chỉ có ở chế độ API). Đây là bản nhỏ (~1,4 MB), không phải bản nội bộ có RM.
+- `SOKINL_BACKUP_DEST=<thư mục>` giữ nguyên hành vi P0.4 (chép thư mục, không gọi API, index 4 cột). Cờ `--mount` cho đường mount cũ, tắt mặc định. Không có `--apply` thì chỉ in kế hoạch, không đọc token/gọi mạng.
 - `bash tools/backup-to-drive.sh --restore-test`: tải bản mới nhất trên Drive **qua Drive API** (không `ls` CloudStorage vì liệt kê có thể treo >120 giây) vào `tmp/restore-test/`, giải nén vào `tmp/restore-test/extract/`, so sha256 với bản local. Ghi `.agents/state/restore-test.json` (`ok`, `epoch`, `name`, `sha256`, `reason`) cả khi PASS lẫn FAIL; in `RESTORE-TEST: PASS|FAIL`.
-- `bash tools/itops/retention.sh [--dry-run|--apply]` (mặc định dry-run): xoá bản LOCAL cũ hơn 3 ngày **chỉ khi đủ 3 điều kiện**: Drive có bản cùng sha256 · bản đó đã trên Drive ≥24 giờ · `restore-test.json` có `ok:true` trong 7 ngày gần nhất. Không có ứng viên cũ thì không gọi Drive. Mỗi bản in `DU`/`GIU`; `--apply` ghi sổ `.agents/state/retention-ledger.tsv`.
+- `bash tools/itops/retention.sh [--dry-run|--apply]` (mặc định dry-run): xoá bản LOCAL cũ hơn 3 ngày **chỉ khi đủ 3 điều kiện**: Drive có bản cùng sha256 · bản đó đã trên Drive ≥24 giờ · `restore-test.json` có `ok:true` trong 7 ngày gần nhất. Không có ứng viên cũ thì không gọi Drive. Mỗi bản in `DU`/`GIU`; `--apply` ghi sổ `.agents/state/retention-ledger.tsv`. Đọc Drive qua cùng folder id trong state.
 - `node tools/gdrive/backup-client.mjs rm-scan [<tên|id>]`: quét archive trên Drive xem còn vùng RM; **chỉ báo cáo, không xoá gì trên Drive**. Ghi `.agents/state/drive-rm-scan.json`. `ls-archive <tên|id|latest>` in từng mục tar, mục thuộc RM chỉ in gốc + số đếm.
-- Client: `tools/gdrive/backup-client.mjs` (chỉ GET: list/download), token lấy từ `tools/gdrive/drive.mjs`; `SOKINL_GDRIVE_ENV` trỏ file token khác. Test tiêm client qua `SOKINL_DRIVE_CLIENT=<file .mjs>` hoặc `fetchImpl` giả, chặn `fetch` toàn cục.
-- **Chưa chạy với Drive thật** (26/11): chưa xác nhận token `drive.mjs` thấy thư mục `SoKinL-backup` của tài khoản đang mount (`long.luongthanhvan@…` khác tài khoản token `longkin93@…`). Các lệnh chạy thật do quản lý chạy sau khi task xanh.
-- Lưu ý: `sha256Checksum` của Drive API có thể là base64; code đang so như hex theo spec, nếu Drive trả base64 thì `--restore-test` FAIL (an toàn, không xoá gì).
+- `node tools/gdrive/backup-client.mjs upload <file> --name <tên>` / `prune --keep-days N`: prune **mặc định tắt**; chỉ chạy khi `SOKINL_DRIVE_PRUNE=1`, chỉ xét `studio-*.tgz`, luôn giữ 3 bản mới nhất theo `createdTime`, bản cũ hơn N ngày thì **trash** (không DELETE). Không đụng file tên khác.
+- Client: `tools/gdrive/backup-client.mjs` (list/download + ensureFolder/upload/getMeta/trash), token lấy từ `tools/gdrive/drive.mjs`; `SOKINL_GDRIVE_ENV` trỏ file token khác. **Không có lệnh chia sẻ quyền.** Test tiêm client qua `SOKINL_DRIVE_CLIENT=<file .mjs>` hoặc `fetchImpl` giả, chặn `fetch` toàn cục.
+- **Chưa chạy với Drive thật** (27/11): bộ kiểm P0.4b dùng Drive giả + khoá giả, chưa xác nhận tài khoản token (`longkin93@…`) và chưa tạo thư mục thật. Các lệnh chạy thật do quản lý chạy sau khi verify xanh (xem task p04b-drive-api-2711 mục "Chạy thật").
+- Bản cũ trên Drive mount (tài khoản `long.luongthanhvan@…`) **không bị đụng** và token hiện tại không đọc được thư mục đó. Nếu bản cũ còn RM: anh tự kiểm/xoá (R3a), hoặc cấp token riêng sau; worker không tự xoá.
+- Lưu ý: `sha256Checksum` của Drive API có thể là base64; code so như hex theo spec, nếu Drive trả base64 thì `--restore-test` FAIL (an toàn, không xoá gì).
 - Plist `com.sokinl.backup-drive` (03:30) **vẫn đang tạm dừng**; chỉ bật lại sau khi `--apply` + `--restore-test` + `rm-scan` xanh và anh duyệt (R3):
   `launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.sokinl.backup-drive.plist`
-- Bản cũ trên Drive có thể còn RM: dùng `backup-client.mjs rm-scan` để biết; nếu có thì sinh phiếu R3a (xoá trên Drive), worker không tự xoá.
+
 
 ## Google Drive
 - Là nơi lưu dài hạn (quyết định 12). Master + footage gốc lên Drive sau khi đăng.

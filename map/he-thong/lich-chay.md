@@ -1,6 +1,6 @@
 ---
 loai: he-thong
-cap_nhat: 2026-11-26
+cap_nhat: 2026-11-27
 nguon: PlistBuddy trên Mac 25/11 (StartInterval, StartCalendarInterval); .agents/state/backup.log; sre-daemon.log; BAN_DO/20_van-hanh-su-co.md; kiểm kê mac-org 24/11
 chu_so_huu: Claude PC; bật/gỡ job: anh Long (R3)
 ---
@@ -30,7 +30,7 @@ Xem thêm [[dich-vu]], [[tong-quan-may]], [[su-co-thuong-gap]]. Giờ là giờ 
 | Việc | Lịch | Trạng thái |
 |---|---|---|
 | Backup nội bộ `.agents/backups/` | `sre-daemon` gọi `tools/itops/backup.sh` khi bản mới nhất quá 24 giờ, thường khoảng 21:2x đến 21:3x mỗi tối (log SRE 24/11 21:33) | Chạy. Giữ `RETENTION=2` bản (~2,3 GB/bản), đã sửa 17/11 |
-| `com.sokinl.backup-drive` | 03:30 hằng ngày, `tools/backup-to-drive.sh --apply --prune 14`, đẩy tgz lên Google Drive `SoKinL-backup/` | **TẠM DỪNG từ 25/11.** Lý do: bản backup có thể kèm dữ liệu RM. Bản cuối chạy 25/11 03:30 (`studio-20261125-0330.tgz`) |
+| `com.sokinl.backup-drive` | 03:30 hằng ngày, `tools/backup-to-drive.sh --apply --prune 14`, đẩy tgz lên Google Drive `SoKinL-backup/` **qua Drive API** (thư mục của tài khoản token, id ở `.agents/state/drive-backup.json`) | **VẪN TẠM DỪNG từ 25/11.** Lý do: bản backup có thể kèm dữ liệu RM. Bản cuối chạy 25/11 03:30 (`studio-20261125-0330.tgz`), ngày đó còn dùng đường mount. Khi bật lại, `--prune 14` **không xoá gì** cho tới khi đặt `SOKINL_DRIVE_PRUNE=1` (prune mặc định tắt, chỉ trash `studio-*.tgz` cũ, giữ 3 bản mới nhất) |
 | APFS snapshot | mỗi 24 giờ | Chạy |
 
 Bật lại backup-drive (chỉ sau khi sửa loại RM khỏi bản backup, và anh duyệt):
@@ -38,7 +38,7 @@ Bật lại backup-drive (chỉ sau khi sửa loại RM khỏi bản backup, và
 launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.sokinl.backup-drive.plist
 launchctl print gui/$(id -u)/com.sokinl.backup-drive | head -3   # kiểm đã nạp
 ```
-Lưu ý: plist vẫn nằm trong `~/Library/LaunchAgents/`. Muốn dừng lại: `launchctl bootout gui/$(id -u)/com.sokinl.backup-drive`.
+Lưu ý: plist vẫn nằm trong `~/Library/LaunchAgents/`. Muốn dừng lại: `launchctl bootout gui/$(id -u)/com.sokinl.backup-drive`. Worker/DSH không tự bật/tắt plist (R3, anh Long quyết).
 
 ## Bộ não tự chạy: tick (shadow, launchd `com.sokinl.tick` 600 s, cài 27/11 00:0x, anh duyệt)
 | Việc | Lệnh | Ghi chú |

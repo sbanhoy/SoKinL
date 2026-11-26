@@ -1,6 +1,6 @@
 ---
 loai: cong-cu
-cap_nhat: 2026-11-25
+cap_nhat: 2026-11-26
 nguon: kiểm Mac 25/11 (~/BAN_DO/graph, ~/claude-bridge/graph-build.sh), E:\AI\Claude\tools\graph-pull.ps1, CLAUDE.md (PC) mục đồ thị code
 chu_so_huu: chi-huy
 ---
@@ -33,10 +33,16 @@ graphify path <A> <B> --graph E:\AI\Claude\BAN_DO\graph\graph.json
 - Ví dụ đã thử: hỏi "trang chủ chọn từ site.json thế nào" ra đúng `createHomeResolver()` trong `sokinl-ai/app/http-extras.mjs`.
 - Trên PC graphify ở `C:\Users\Long\.local\bin\graphify.exe` (phiên cũ chưa thấy PATH thì gọi đường dẫn đầy đủ).
 
+## Tự dựng lại (từ 26/11)
+- Lúc `chat-handoff.sh new`: dựng nếu `node tools/map-gate.mjs graph-due` báo `due` (có commit đụng `sokinl-ai|tools|kits|hypit-lab` sau lần dựng cuối).
+- Hằng ngày: `sre-daemon` (vòng tuần tra rảnh, mục 6e, `tools/itops/map-upkeep.mjs`) dựng theo cùng điều kiện.
+- Mốc 26/11 19:54: 4.106 file, 30.407 nút, 75.816 cạnh, 29 s. Mức mới nhất: dòng cuối `~/BAN_DO/graph/build-log.txt`.
+- Biến: `GRAPH_BUILD` (đường dẫn script), `GRAPH_LOG` (build-log), `MAP_GATE_NO_GRAPH=1` (tắt).
+
 ## Thứ tự làm việc
 1. Query đồ thị.
 2. SSH đọc đúng file/dòng (`mac-run.ps1`), không grep cả workspace.
-3. Đồ thị cũ (sau commit lớn, hoặc mỗi tuần) thì `-Build` lại.
+3. Đồ thị cũ hơn 1 ngày là bất thường (đã có dựng tự động): xem `sre-status.json` mục `MAP_UPKEEP` trước khi `-Build` tay.
 
 ## Bẫy
 - KHÔNG bật hook graphify: `graphify claude install` ghi hook PreToolUse vào `.claude/settings.json`, chặn hết Read/Grep trên PC (đã gặp 14/11). Lỡ bật thì `graphify claude uninstall`.

@@ -18,8 +18,11 @@ subagents=no
 # để trống nếu dự án chưa có; task phải ghi kết quả kiểm từng điều vào báo cáo
 constitution=
 approved_at=2026-11-05T10:00+07:00
+# map_note: ghi chú bản đồ phải sửa trong map/ (vd map/cong-cu/trend.md), hoặc khong-doi: <lý do> nếu không đổi hệ thống
+map_note=
 write_scope=duong/dan/**
 write_scope=path/khac/**
+qc=python3 tools/map-lint.py map
 qc=node tools/power-gate.mjs --check duong/dan
 qc=node tools/gsap-gate/check.mjs --path duong/dan --strict
 qc=bash tools/impeccable-agent.sh check duong/dan

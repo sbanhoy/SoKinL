@@ -34,10 +34,10 @@
 - Create: `tools/night/checks/check-map-gate-2611.sh`, `tools/night/checks/check-map-upkeep-2611.sh`
 - Create: `.agents/tasks/map-gate-2611.md`, `.agents/tasks/map-upkeep-2611.md`
 
-- [ ] **Step 1:** Viết 2 bộ kiểm hộp đen, dựng repo git tạm trong `mktemp -d`, chép `tools/map-gate.mjs`, `tools/chat-handoff.sh` (và `tools/itops/map-upkeep.mjs`) vào đó, không đụng repo thật. In `KẾT LUẬN: PASS|FAIL`.
-- [ ] **Step 2:** Chạy cả 2 trên code hiện tại → phải `FAIL` (RED, vì file chưa tồn tại).
-- [ ] **Step 3:** `node tools/night/gate-lock.mjs snapshot --out ~/claude-bridge/checks/gate-lock.json` → `OK 85`.
-- [ ] **Step 4:** Viết 2 task file (meta `write_scope`, `qc=`, `depends_on=map-gate-2611` cho task 2).
+- [x] **Step 1:** Viết 2 bộ kiểm hộp đen, dựng repo git tạm trong `mktemp -d`, chép `tools/map-gate.mjs`, `tools/chat-handoff.sh` (và `tools/itops/map-upkeep.mjs`) vào đó, không đụng repo thật. In `KẾT LUẬN: PASS|FAIL`.
+- [x] **Step 2:** Chạy cả 2 trên code hiện tại → phải `FAIL` (RED, vì file chưa tồn tại).
+- [x] **Step 3:** `node tools/night/gate-lock.mjs snapshot --out ~/claude-bridge/checks/gate-lock.json` → `OK 85`.
+- [x] **Step 4:** Viết 2 task file (meta `write_scope`, `qc=`, `depends_on=map-gate-2611` cho task 2).
 
 ### Task 1 (DSH `map-gate-2611`): `tools/map-gate.mjs` + cổng trong `chat-handoff.sh`
 
@@ -52,7 +52,7 @@
   - `node tools/map-gate.mjs stale [--out <file>] [--json]` → luôn exit 0 (2 khi không phải git). `--json`: `[{note, cap_nhat, path, date, commit}]`.
 - Produces (module): `export function classify(paths: string[]): {system: string[], map: string[]}` để test thuần.
 
-- [ ] **Step 1: Test hỏng trước** `tools/map-gate.test.mjs` (`node:test`, repo tạm `git init`, commit có `GIT_AUTHOR_DATE`/`GIT_COMMITTER_DATE` cố định):
+- [x] **Step 1: Test hỏng trước** `tools/map-gate.test.mjs` (`node:test`, repo tạm `git init`, commit có `GIT_AUTHOR_DATE`/`GIT_COMMITTER_DATE` cố định):
   - `classify`: `['tools/a.mjs','tools/a.test.mjs','tools/x/fixtures/f.json','tools/night/checks/c.sh','work/b.md','map/n.md','AGENTS.md']` → `system` = `['tools/a.mjs','AGENTS.md']`, `map` = `['map/n.md']`.
   - `check thieu map`: commit `tools/foo/a.mjs` → exit 1, stdout chứa `tools/foo/a.mjs`.
   - `check co map`: thêm commit `map/cong-cu/foo.md` → exit 0.
@@ -67,12 +67,12 @@
   - `stale out`: `--out <tmp>/s.md` ghi file có dòng đầu đúng `# Bản đồ cũ: 1 ghi chú` (đếm ghi chú khác nhau), chứa `map/x.md` và `| ghi chú |`, exit 0; không có ghi chú cũ → dòng đầu `# Bản đồ cũ: 0 ghi chú`.
   - `stale frontmatter hong`: ghi chú không có `cap_nhat` → bỏ qua, exit 0.
   - `khong phai git`: `--root` thư mục rỗng → exit 2. `khong co map`: repo git không có `map/` → `check` exit 0, `stale` in `[]`.
-- [ ] **Step 2:** `node --test tools/map-gate.test.mjs` → FAIL (chưa có module).
-- [ ] **Step 3:** Viết `tools/map-gate.mjs`. Dùng `git -c core.quotePath=false status --porcelain=v1 -z --untracked-files=all` và `git -c core.quotePath=false log --since=<ISO> --name-only --format= -z`. Trích đường dẫn: chuỗi trong backtick và dòng `nguon:`, bỏ tiền tố `$WS/`, bỏ dấu câu cuối, giữ khi `git ls-files -- <p>` khác rỗng; bỏ `.agents/(state|runs|tasks|logs)/`.
-- [ ] **Step 4:** `node --test tools/map-gate.test.mjs` → PASS.
-- [ ] **Step 5:** `chat-handoff.sh new`: đọc cờ `$3..` theo vòng lặp (`--force "<lý do>"` như cũ, thêm `--map-ok "<lý do>"`). Sau cổng plan: `node tools/map-gate.mjs check` (chỉ khi file tồn tại); exit 1 và không `--map-ok` → in output + `CHẶN: đổi hệ thống mà chưa sửa map/.` + gợi ý cú pháp, exit 1; có `--map-ok` → `- cổng bản đồ: bỏ qua có lý do — <lý do>` vào file handoff; exit 2 → in `cổng bản đồ: CẢNH BÁO ...`, đi tiếp. Rồi nếu `MAP_GATE_NO_GRAPH` khác `1`, `$GRAPH_BUILD` tồn tại và `graph-due --log "$GRAPH_LOG"` exit 0 → chạy (perl alarm 120), in 1 dòng cuối; lỗi chỉ cảnh báo. Thứ tự: cổng → graphify → ghi file handoff → registry → trả khoá.
-- [ ] **Step 6:** `write_registry`: đọc số N ở dòng đầu `# Bản đồ cũ: N ghi chú` của `.agents/state/map-stale.md`; N ≥ 1 → thêm `- Bản đồ cũ: N ghi chú (xem \`.agents/state/map-stale.md\`)` ngay dưới dòng `- Cập nhật:`.
-- [ ] **Step 7:** `bash tools/night/checks/check-map-gate-2611.sh` → `KẾT LUẬN: PASS`.
+- [x] **Step 2:** `node --test tools/map-gate.test.mjs` → FAIL (chưa có module).
+- [x] **Step 3:** Viết `tools/map-gate.mjs`. Dùng `git -c core.quotePath=false status --porcelain=v1 -z --untracked-files=all` và `git -c core.quotePath=false log --since=<ISO> --name-only --format= -z`. Trích đường dẫn: chuỗi trong backtick và dòng `nguon:`, bỏ tiền tố `$WS/`, bỏ dấu câu cuối, giữ khi `git ls-files -- <p>` khác rỗng; bỏ `.agents/(state|runs|tasks|logs)/`.
+- [x] **Step 4:** `node --test tools/map-gate.test.mjs` → PASS.
+- [x] **Step 5:** `chat-handoff.sh new`: đọc cờ `$3..` theo vòng lặp (`--force "<lý do>"` như cũ, thêm `--map-ok "<lý do>"`). Sau cổng plan: `node tools/map-gate.mjs check` (chỉ khi file tồn tại); exit 1 và không `--map-ok` → in output + `CHẶN: đổi hệ thống mà chưa sửa map/.` + gợi ý cú pháp, exit 1; có `--map-ok` → `- cổng bản đồ: bỏ qua có lý do — <lý do>` vào file handoff; exit 2 → in `cổng bản đồ: CẢNH BÁO ...`, đi tiếp. Rồi nếu `MAP_GATE_NO_GRAPH` khác `1`, `$GRAPH_BUILD` tồn tại và `graph-due --log "$GRAPH_LOG"` exit 0 → chạy (perl alarm 120), in 1 dòng cuối; lỗi chỉ cảnh báo. Thứ tự: cổng → graphify → ghi file handoff → registry → trả khoá.
+- [x] **Step 6:** `write_registry`: đọc số N ở dòng đầu `# Bản đồ cũ: N ghi chú` của `.agents/state/map-stale.md`; N ≥ 1 → thêm `- Bản đồ cũ: N ghi chú (xem \`.agents/state/map-stale.md\`)` ngay dưới dòng `- Cập nhật:`.
+- [x] **Step 7:** `bash tools/night/checks/check-map-gate-2611.sh` → `KẾT LUẬN: PASS`.
 
 ### Task 2 (DSH `map-upkeep-2611`, depends_on `map-gate-2611`): việc hằng ngày trong sre-daemon
 
@@ -85,23 +85,23 @@
 - Consumes: CLI `map-gate.mjs stale --out`, `map-gate.mjs graph-due --log` (Task 1).
 - Produces: `export function runMapUpkeep(state: object, workspaceRoot: string, opts?: {now?: number, intervalMs?: number, graphBuild?: string, graphLog?: string, spawn?: typeof spawnSync}) => {ran: boolean, actions: string[]}`. Ghi `state.lastMapUpkeepAt` (ISO) khi chạy. Không throw.
 
-- [ ] **Step 1: Test hỏng trước** `tools/itops/map-upkeep.test.mjs` (stub `spawn` ghi lại các lệnh đã gọi):
+- [x] **Step 1: Test hỏng trước** `tools/itops/map-upkeep.test.mjs` (stub `spawn` ghi lại các lệnh đã gọi):
   - `lan dau`: `state={}` → `ran:true`; đã gọi `map-gate.mjs stale --out <root>/.agents/state/map-stale.md`; `state.lastMapUpkeepAt` có giá trị.
   - `trong 24h`: `lastMapUpkeepAt` = now − 1h → `ran:false`, không gọi lệnh nào.
   - `qua 24h`: now − 25h → `ran:true`.
   - `graph due`: stub `graph-due` trả status 0 và `graphBuild` là file có thật → gọi `bash <graphBuild>`; status 1 → không gọi.
   - `graph thieu`: `graphBuild` không tồn tại → không gọi, vẫn `ran:true`, `actions` có chữ `bỏ qua graphify`.
   - `stale loi`: stub trả status 2 → không throw, `actions` có chữ `lỗi`.
-- [ ] **Step 2:** `node --test tools/itops/map-upkeep.test.mjs` → FAIL.
-- [ ] **Step 3:** Viết `map-upkeep.mjs` (gọi `node <root>/tools/map-gate.mjs stale --root <root> --out <root>/.agents/state/map-stale.md`, tạo thư mục nếu thiếu; `graph-due --root <root> --log <graphLog>`; thiếu `map-gate.mjs` hoặc root hỏng → action lỗi, không throw); trong `sre-daemon.mjs` thêm khối 6e: `const r = runMapUpkeep(state, workspaceRoot); actions.push(...r.actions); if (r.ran) recordAction(state, "MAP_UPKEEP", "ok", r.actions.join("; "));`.
-- [ ] **Step 4:** `node --test tools/itops/map-upkeep.test.mjs` → PASS; `node --check tools/itops/sre-daemon.mjs`; `bash tools/itops/test-itops.sh` không đỏ thêm so với trước.
-- [ ] **Step 5:** `.agents/task-template.md`: thêm 2 dòng meta (`map_note=` có chú thích 1 dòng, `qc=python3 tools/map-lint.py map`).
-- [ ] **Step 6:** `bash tools/night/checks/check-map-upkeep-2611.sh` → `KẾT LUẬN: PASS`.
+- [x] **Step 2:** `node --test tools/itops/map-upkeep.test.mjs` → FAIL.
+- [x] **Step 3:** Viết `map-upkeep.mjs` (gọi `node <root>/tools/map-gate.mjs stale --root <root> --out <root>/.agents/state/map-stale.md`, tạo thư mục nếu thiếu; `graph-due --root <root> --log <graphLog>`; thiếu `map-gate.mjs` hoặc root hỏng → action lỗi, không throw); trong `sre-daemon.mjs` thêm khối 6e: `const r = runMapUpkeep(state, workspaceRoot); actions.push(...r.actions); if (r.ran) recordAction(state, "MAP_UPKEEP", "ok", r.actions.join("; "));`.
+- [x] **Step 4:** `node --test tools/itops/map-upkeep.test.mjs` → PASS; `node --check tools/itops/sre-daemon.mjs`; `bash tools/itops/test-itops.sh` không đỏ thêm so với trước.
+- [x] **Step 5:** `.agents/task-template.md`: thêm 2 dòng meta (`map_note=` có chú thích 1 dòng, `qc=python3 tools/map-lint.py map`).
+- [x] **Step 6:** `bash tools/night/checks/check-map-upkeep-2611.sh` → `KẾT LUẬN: PASS`.
 
 ### Task 3 (Claude): nghiệm thu thật + ghi bản đồ
 
-- [ ] **Step 1:** `~/claude-bridge/verify-task.sh map-gate-2611` và `map-upkeep-2611` → PASS; đọc `git diff` của `chat-handoff.sh` và `sre-daemon.mjs`.
-- [ ] **Step 2:** Repo thật: `time node tools/map-gate.mjs stale --out .agents/state/map-stale.md` < 20 s; xem 5 dòng đầu có hợp lý.
-- [ ] **Step 3:** Sửa `map/quy-trinh/bao-cao-va-ban-giao.md` (mục cổng bản đồ + `--map-ok`) và `map/cong-cu/do-thi-code.md` (tự dựng lúc bàn giao + hằng ngày); `python3 tools/map-lint.py map` → 0 lỗi.
+- [x] **Step 1:** `~/claude-bridge/verify-task.sh map-gate-2611` và `map-upkeep-2611` → PASS; đọc `git diff` của `chat-handoff.sh` và `sre-daemon.mjs`.
+- [x] **Step 2:** Repo thật: `time node tools/map-gate.mjs stale --out .agents/state/map-stale.md` < 20 s; xem 5 dòng đầu có hợp lý.
+- [x] **Step 3:** Sửa `map/quy-trinh/bao-cao-va-ban-giao.md` (mục cổng bản đồ + `--map-ok`) và `map/cong-cu/do-thi-code.md` (tự dựng lúc bàn giao + hằng ngày); `python3 tools/map-lint.py map` → 0 lỗi.
 - [ ] **Step 4:** Commit + push; `launchctl kickstart -k gui/$(id -u)/com.sokinl.sre-daemon`; sau ≤ 2 vòng đọc `.agents/state/sre-status.json` thấy `MAP_UPKEEP` hoặc `lastMapUpkeepAt`.
 - [ ] **Step 5:** Kết chat bằng `chat-handoff.sh new` thật: cổng bản đồ đi qua vì map đã sửa, graphify tự dựng.

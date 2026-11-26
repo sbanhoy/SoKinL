@@ -1,6 +1,7 @@
 #!/bin/bash
 # Bộ kiểm map-gate-2611: tools/map-gate.mjs (check | graph-due | stale) + cổng bản đồ trong chat-handoff.sh.
 # Tác giả: Claude (quản lý), 26/11/2026. Worker KHÔNG được sửa file này.
+# Sửa 26/11 20:5x (quản lý): file chưa commit chỉ tính khi mtime >= since (mục 6, 7, 7b).
 # Chạy trên repo git TẠM (mktemp), không ghi gì vào repo thật. Spec: docs/superpowers/specs/2026-11-26-cong-ban-do-design.md
 set -u
 WS="$(cd "$(dirname "$0")/../../.." && pwd)"; cd "$WS" || exit 1
@@ -68,8 +69,10 @@ H chk4 >/dev/null 2>&1 && ! grep -q "cổng bản đồ" "$R/.agents/state/HANDO
   && ok "handoff-co-map-qua" || bad "handoff-co-map-qua"
 
 # 6. File chưa commit, tên tiếng Việt có khoảng trắng → tính là đổi hệ thống
+# S = mốc sau mọi commit đã có, để chỉ xét file chưa commit (tính theo mtime >= since)
+sleep 1; S="$(date -u +%Y-%m-%dT%H:%M:%SZ)"; sleep 1
 mkdir -p "$R/tools/tiếng việt"; echo x > "$R/tools/tiếng việt/b.mjs"
-js="$(MG check --json --since 2099-01-01T00:00:00Z 2>/dev/null)"
+js="$(MG check --json --since "$S" 2>/dev/null)"
 node -e 'const j=JSON.parse(process.argv[1]);process.exit(j.system.includes("tools/tiếng việt/b.mjs")?0:1)' "$js" \
   && ok "check-unicode-chua-commit" || bad "check-unicode-chua-commit"
 rm -rf "$R/tools/tiếng việt"
@@ -77,8 +80,15 @@ rm -rf "$R/tools/tiếng việt"
 # 7. Loại trừ: test, fixtures, tools/night/checks, work/ không tính
 mkdir -p "$R/tools/x/fixtures" "$R/tools/night/checks" "$R/work"
 echo 1 > "$R/tools/x/a.test.mjs"; echo 1 > "$R/tools/x/fixtures/f.json"; echo 1 > "$R/tools/night/checks/c.sh"; echo 1 > "$R/work/w.md"
-MG check --since 2099-01-01T00:00:00Z >/dev/null 2>&1 && ok "check-loai-tru" || bad "check-loai-tru"
+MG check --since "$S" >/dev/null 2>&1 && ok "check-loai-tru" || bad "check-loai-tru"
 rm -rf "$R/tools/x" "$R/tools/night" "$R/work"
+
+# 7b. File chưa commit nhưng sửa TRƯỚC cửa sổ (đồ dở cũ của chat khác) → không tính; file mới sửa → tính
+echo old > "$R/tools/do-cu.mjs"; touch -t 202601010000 "$R/tools/do-cu.mjs"
+MG check --since "$S" >/dev/null 2>&1 && ok "check-bo-qua-do-cu" || bad "check-bo-qua-do-cu"
+echo new > "$R/tools/moi.mjs"
+MG check --since "$S" >/dev/null 2>&1; [ $? -eq 1 ] && ok "check-tinh-file-moi" || bad "check-tinh-file-moi"
+rm -f "$R/tools/do-cu.mjs" "$R/tools/moi.mjs"
 
 # 8. stale: ghi chú cap_nhat 2026-11-01, tools/foo/a.mjs đổi sau đó → cũ; đường dẫn ảo/state bị bỏ
 js="$(MG stale --json 2>/dev/null)"

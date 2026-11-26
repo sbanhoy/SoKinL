@@ -30,8 +30,16 @@ Nguồn sự thật: `$WS/.agents/result.schema.json` (RESULT v2).
 - `bash tools/chat-handoff.sh new "<tiêu đề>"`, ≤60 dòng, ghi: trạng thái, đã xong, next, verify, file.
 - File: `$WS/.agents/state/HANDOFF-<DSH_SESSION_ID>.md`. Cấm tên chung `HANDOFF-chat.md`.
 - `HANDOFF-LATEST.md` là bảng 8 phiên gần nhất, máy dựng, không sửa tay.
-- Trả hết khoá `scope-claim` (`release --all`).
+- Trả hết khoá `scope-claim` (`release --all`). Lệnh này chỉ trả khoá mang đúng `DSH_SESSION_ID` đang đặt: claim bằng SID nào thì bàn giao bằng SID đó (26/11 có khoá mồ côi vì lệch SID).
 - Lịch sử run DSH do máy ghi ở `.agents/state/run-ledger.csv`.
+
+## Cổng bản đồ (từ 26/11, plan `docs/superpowers/plans/2026-11-26-cong-ban-do.md`)
+- `chat-handoff.sh new` CHẶN khi 8 giờ qua có file hệ thống đổi (`tools/`, `sokinl-ai/`, `kits/`, `hypit-lab/`, `.agents/config/`, PROTOCOL/WORKER/MODEL-ROUTING/task-template, `AGENTS.md`; trừ test, fixtures, `tools/night/checks`) mà `map/` không đổi gì. Máy in gợi ý ghi chú cần sửa.
+- Cách qua: sửa ghi chú liên quan (đổi `cap_nhat`, chạy `python3 tools/map-lint.py map`), hoặc `--map-ok "<lý do>"` khi thật sự không có gì cần ghi. Lý do được chép vào file handoff.
+- Lúc bàn giao, graphify tự dựng lại nếu code đổi sau lần dựng cuối. Lỗi graphify chỉ cảnh báo, không chặn.
+- Hằng ngày `sre-daemon` tự quét ghi chú cũ ra `.agents/state/map-stale.md`; bảng `HANDOFF-LATEST` có dòng "Bản đồ cũ: N ghi chú". Chat mới thấy dòng đó thì sửa ghi chú trước khi nhận việc mới.
+- Task DSH đổi hệ thống: quản lý ghi `map_note=<ghi chú>` trong meta và thêm ghi chú đó vào `write_scope`.
+- Kiểm tay: `node tools/map-gate.mjs check` (0 sạch, 1 thiếu map) · `node tools/map-gate.mjs stale`.
 
 ## Giao file cho anh
 - `present` trong chat (1–4 file kèm mô tả) và `bash tools/tg.sh file <path> "chú thích"`. File nằm trong workspace, không để `/tmp`.

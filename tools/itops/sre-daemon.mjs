@@ -30,6 +30,7 @@ import { execSync, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { runAllChecks } from "./health.mjs";
 import { appendAuditLog } from "./audit.mjs";
+import { runMapUpkeep } from "./map-upkeep.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -419,6 +420,12 @@ export async function runIdleDeepPatrol(state, workspaceRoot = WORKSPACE_ROOT) {
       }
     }
   }
+
+  // 6e. Bảo trì bản đồ (cổng B): mỗi 24h quét ghi chú map/ đã cũ + dựng lại graphify nếu code đổi.
+  // Không Telegram, không throw; chi tiết trong tools/itops/map-upkeep.mjs.
+  const mapUpkeep = runMapUpkeep(state, workspaceRoot);
+  if (mapUpkeep.actions.length) actions.push(...mapUpkeep.actions);
+  if (mapUpkeep.ran) recordAction(state, "MAP_UPKEEP", "ok", mapUpkeep.actions.join("; "));
 
   emitP4HouseActivity("Hoàn tất tuần tra sâu — Hệ thống 100% sẵn sàng", 100, "idle");
   return actions;

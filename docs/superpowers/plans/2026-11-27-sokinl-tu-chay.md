@@ -12,13 +12,13 @@
 - [ ] P0.5 Đĩa ≥40 GB
 - [x] P0.6 Video tập 1 qua run-task bản hiện tại (qc upload 21/21, nhãn AI có; sản xuất tập 1 vẫn theo luồng riêng)
 - [x] P0.7 Kiểm `claude -p` dưới launchd (26/11 22:24, qc xanh)
-- [ ] P1 Não chung (P1.1 xong 26/11: ID mốc, muc_tieu_cha, check-parent-goal)
+- [x] P1 Não chung (P1.1 ID mốc + check-parent-goal; P1.2 thẻ vai + NOW.md; P1.3 run-task v2 — 26/11)
 - [ ] P2 Bộ não dựng + shadow
 - [ ] P3 Trực ca chạy thật, ECC cho DSH, kho nhớ
 - [ ] P4 Bộ não quyết thật, gọt luật
 - [ ] P5 ECC 1.10 → 2.2.3
 - [x] Anh xoay khoá API (26/11 22:22; verify `/v1/models` HTTP 200, file 600, đúng dạng)
-- [ ] Anh đặt giới hạn chi 20$/tháng trong Console (máy không tự kiểm được)
+- [x] Anh đặt giới hạn chi 20$/tháng trong Console (anh xác nhận 27/11)
 
 > **v3 (26/11, anh chốt phân vai, đánh dấu ◆):**
 > - **Fable 5.2:** 15$ vận hành + 5$ dự phòng. Fable làm: duyệt đăng, kế hoạch tuần, 3 trường hợp leo thang, kiểm toán tháng.

@@ -61,6 +61,14 @@ function parseOrError(src, raw) {
 
 // Trả về {status, count, error?, items}.
 export async function loadSource(src, opts) {
+  // Nguồn tự lo (vd youtube: env/token/quota, không đi qua XML). Không ném ra ngoài.
+  if (typeof src.load === 'function') {
+    try {
+      return await src.load(opts);
+    } catch (e) {
+      return { status: 'error', count: 0, error: truncateErr(e), items: [] };
+    }
+  }
   if (opts.fixture) {
     const raw = readFixture(opts.fixture, src.file);
     if (raw === null) return { status: 'skipped', count: 0, items: [] };

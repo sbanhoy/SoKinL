@@ -3,6 +3,7 @@
 
 import { nicheHits, excludeHit, NICHE, EXCLUDE } from './keywords.mjs';
 import { parseTrendsRss, parseNewsRss, parseKworbHtml } from './parse.mjs';
+import { loadYoutube } from './youtube.mjs';
 
 const NEWS_QUERIES = ['AI ngân hàng', 'lãi suất', 'vay tiêu dùng AI'];
 
@@ -29,6 +30,12 @@ export const SOURCES = [
     parse: parseKworbHtml,
     bestEffort: true,
   },
+  {
+    // Nguồn 4: YouTube Data API v3, CHỈ ĐỌC. Tự lo env/token/quota, không dùng parse RSS.
+    id: 'youtube',
+    load: loadYoutube,
+    bestEffort: true,
+  },
 ];
 
 export function localDate(d = new Date()) {
@@ -44,7 +51,14 @@ export function validDate(s) {
 }
 
 export function parseArgs(argv) {
-  const opts = { fixture: null, out: '.agents/state/trends', date: localDate(), help: false };
+  const opts = {
+    fixture: null,
+    out: '.agents/state/trends',
+    date: localDate(),
+    ytMaxSearch: 12,
+    ytDays: 10,
+    help: false,
+  };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     const next = () => {
@@ -56,10 +70,17 @@ export function parseArgs(argv) {
     if (a === '--fixture') opts.fixture = next();
     else if (a === '--out') opts.out = next();
     else if (a === '--date') opts.date = next();
+    else if (a === '--yt-max-search') opts.ytMaxSearch = intArg(a, next());
+    else if (a === '--yt-days') opts.ytDays = intArg(a, next());
     else if (a === '--help' || a === '-h') opts.help = true;
     else throw new Error(`tham số lạ: ${a}`);
   }
   return opts;
+}
+
+function intArg(name, raw) {
+  if (!/^\d+$/.test(String(raw ?? ''))) throw new Error(`${name} cần số nguyên không âm: ${raw}`);
+  return Number.parseInt(raw, 10);
 }
 
 // Dựng items đầu ra: rank theo nguồn, gắn niche_hits + excluded.
@@ -72,12 +93,21 @@ export function buildItems(results) {
       // kworb chỉ để đối chiếu: sắp lại theo hạng trang, không tin thứ tự đọc.
       list.sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0));
     }
+    if (src.id === 'youtube') {
+      // YouTube: rank theo lượt xem giảm dần (ổn định khi bằng nhau).
+      list.sort((a, b) => (b.views ?? 0) - (a.views ?? 0));
+    }
     list.forEach((it, idx) => {
       const title = String(it.title ?? '').trim();
       if (!title) return;
       const item = { source: src.id, rank: idx + 1, title };
       if (it.url) item.url = it.url;
       if (Number.isInteger(it.traffic)) item.traffic = it.traffic;
+      if (Number.isInteger(it.views)) {
+        item.views = it.views;
+        item.traffic = it.views;
+      }
+      if (it.channel) item.channel = it.channel;
       if (it.published) item.published = it.published;
       item.niche_hits = nicheHits(title);
       const bad = excludeHit(title);
@@ -98,6 +128,7 @@ export function buildDoc({ date, mode, results }) {
     sources: results.map(({ src, res }) => {
       const s = { id: src.id, status: res.status, count: res.count };
       if (res.status === 'error' && res.error) s.error = res.error;
+      if (src.id === 'youtube' && Number.isInteger(res.quota_units)) s.quota_units = res.quota_units;
       return s;
     }),
     items: buildItems(results),

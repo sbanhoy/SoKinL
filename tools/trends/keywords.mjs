@@ -50,6 +50,22 @@ export const EXCLUDE = [
   'tử vong',
 ];
 
+// Truy vấn ngách cho nguồn YouTube Data API v3 (search.list). Tiếng Việt, ngách AI + tiền.
+export const YT_QUERIES = [
+  'AI kiếm tiền',
+  'lãi suất ngân hàng',
+  'vay tiêu dùng',
+  'thẻ tín dụng',
+  'đầu tư chứng khoán',
+  'giá vàng hôm nay',
+  'tiết kiệm online',
+  'nợ xấu CIC',
+  'thuế thu nhập cá nhân',
+  'ChatGPT tiếng Việt',
+  'bảo hiểm nhân thọ',
+  'tỷ giá đô la',
+];
+
 const MARKS = /[\u0300-\u036f]/g;
 
 // Bỏ dấu tiếng Việt, đ→d, chữ thường. Dùng cho so khớp, không dùng để hiển thị.

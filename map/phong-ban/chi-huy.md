@@ -26,6 +26,10 @@ Tầng 1. Chỉ huy duy nhất của công ty. Chạy trong app Claude desktop t
 - Lên `/effort high` khi: cổng G1, việc R3, viết bộ kiểm.
 - Cấm: đặt effort toàn cục, fast mode, mức `max`, Fable làm mặc định.
 - Nấc thang: fail 1 lần thì +1 effort. Fail 2 lần thì lên model và báo anh.
+- Fable 5.2 chỉ gọi qua `tools/llm/fable-gate.mjs` — cửa duy nhất, model ghi cứng trong file.
+- Cổng chỉ nhận 4 mã việc: `duyet-dang`, `ke-hoach-tuan`, `leo-thang`, `kiem-toan-thang`; mã khác bị chặn trước khi đụng client.
+- Trước khi gọi, cổng cộng mức chi xấu nhất qua `canSpend` (trần nằm trong sổ chi); quỹ `du_phong` cần cờ rõ.
+- `refusal`, `max_tokens`, stop lạ, JSON hỏng → chuyển anh, không tự thử lại.
 
 ## Giới hạn hạn mức
 - Tính theo 1 seat Team. Ngày thường 1–2 agent cùng lúc; trên 3 agent phải anh gật.

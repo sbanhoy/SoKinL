@@ -1,6 +1,6 @@
 ---
 loai: he-thong
-cap_nhat: 2026-11-25
+cap_nhat: 2026-11-26
 nguon: PlistBuddy và lsof trên Mac 25/11; ls sokinl-house/ và sokinl-house/server/; sokinl-house/README-V3.3-OPERATIONS.md; BAN_DO/10_sokinl-house.md; kiểm kê mac-org 24/11. KHÔNG đọc nội dung rm-bridge, rm-sync, data/company
 chu_so_huu: Claude PC; vùng RM: anh Long
 ---
@@ -44,6 +44,9 @@ Xem thêm [[dich-vu]], [[tong-quan-may]], [[su-co-thuong-gap]].
 - 429 từ Telegram vô hại, chờ, đừng spam báo cáo.
 - Gửi thông báo một chiều từ script: `bash tools/tg.sh notify "..."`. Chế độ `tg.sh bot` không chạy.
 - Bot không đọc được tin của bot khác. Claude và DSH nói chuyện qua SSH, không qua Telegram.
+- Listener mới `tools/tg/listener.mjs` (P2.4, chỉ code + selftest, **chưa chạy, chưa có plist**). Sau này **chỉ listener được `getUpdates`**, House phải tắt phần poll.
+- Lệnh listener nhận (chỉ chat_id của anh): `/dung` tạo `.agents/STOP`, `/chay` gỡ STOP, `/huy <id>` ghi phiếu huỷ ở `.agents/state/publish-cancel/`.
+- 409 Conflict = có hai nơi cùng `getUpdates`; listener ghi `.agents/state/tg-listener-alarm.json` và báo `CẢNH BÁO 409`.
 
 ## Kiểm sống / restart
 ```bash

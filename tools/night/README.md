@@ -25,7 +25,7 @@ node tools/night/brief.mjs --date 2026-11-13
 
 - Lấy `*.md` trong hàng đợi theo thứ tự tên, mỗi task chạy đúng một lần.
 - Trước mỗi task: nếu còn phiên `dsh headless` khác đang chạy (pgrep hoặc pid sống trong `.agents/runs/*/pid`), chờ tối đa 10 phút rồi vẫn chạy; `--dry-run` in rõ tình trạng này.
-- `risk=high` → không chạy, chuyển `.blocked/<tên>.md` + file lý do, chờ anh Long duyệt.
+- `risk=high` hoặc `risk=R3` → không chạy, chuyển `.blocked/<tên>.md` + file lý do, chờ anh Long duyệt.
 - Chuyển task sang `.running/`, gọi `dsh headless --patch .agents/config/dsh-headless-cc.yml`, prompt qua stdin, stdout/stderr vào `.agents/runs/<id>/`, trần `timeout_min` bằng `perl alarm`.
 - Xong: `verify-task.sh` + `result-check.mjs`; ghi 1 dòng `.agents/state/run-ledger.csv`; chuyển `.done/` hoặc `.failed/`; lỗi thì chạy task kế, không thử lại trong đêm.
 - Hết hàng đợi hoặc chạm trần thì gọi `brief.mjs`.
@@ -56,7 +56,7 @@ Gỡ chặn: `rm .agents/STOP`. Không dùng `kill` cả cây tiến trình tr�
 
 ## Fixtures
 
-`tools/night/fixtures/queue/` có 2 task mẫu: `01-demo-thuong.md` (risk=normal) và `02-demo-high.md` (risk=high). Dùng để chứng minh `--dry-run` in đúng cả nhánh chạy và nhánh chặn R3.
+`tools/night/fixtures/queue/` có 3 task mẫu: `01-demo-thuong.md` (risk=normal), `02-demo-high.md` (risk=high) và `03-demo-r3.md` (risk=R3). Dùng để chứng minh `--dry-run` in đúng cả nhánh chạy và nhánh chặn R3.
 
 ## LaunchAgent — CHỈ file mẫu
 

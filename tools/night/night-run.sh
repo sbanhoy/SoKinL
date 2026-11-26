@@ -2,7 +2,7 @@
 # tools/night/night-run.sh — hàng đợi ca đêm: chạy lần lượt task trong .agents/night-queue/.
 #   night-run.sh [--queue .agents/night-queue] [--max-tasks 8] [--max-minutes 360] [--dry-run]
 # Mỗi task chạy đúng MỘT lần: dsh headless → verify-task.sh → result-check.mjs → ghi sổ → .done/.failed.
-# risk=high không chạy, chuyển .blocked/ chờ anh duyệt. Có .agents/STOP thì dừng ngay.
+# risk=high hoặc R3 không chạy, chuyển .blocked/ chờ anh duyệt. Có .agents/STOP thì dừng ngay.
 # --dry-run: chỉ in kế hoạch, không gọi LLM, không chuyển file, không ghi sổ.
 set -u
 
@@ -52,6 +52,11 @@ cd "$ROOT" || exit 2
 # Giá trị đầu tiên của một khoá trong khối <!-- meta --> của task.
 meta_val() {
   sed -n '/<!-- meta/,/-->/p' "$1" 2>/dev/null | grep -m1 "^$2=" | cut -d= -f2- | tr -d '[:space:]'
+}
+
+# Bậc chỉ anh duyệt (PROTOCOL §2): kiểu cũ `high`, kiểu mới `R3`.
+is_r3() {
+  case "$1" in high|HIGH|R3|r3) return 0 ;; *) return 1 ;; esac
 }
 
 # Đọc một khoá từ JSON (không dùng jq).
@@ -159,9 +164,9 @@ if [ "$DRY" -eq 1 ]; then
     name="$(basename "$f")"
     risk="$(meta_val "$f" risk)"; [ -n "$risk" ] || risk=normal
     tmin="$(meta_val "$f" timeout_min)"; [ -n "$tmin" ] || tmin=45
-    if [ "$risk" = "high" ]; then
-      printf '  [%d] %s · risk=high · %s phút → CHẶN: chuyển %s/.blocked/ chờ anh duyệt\n' \
-        "$i" "$name" "$tmin" "$QUEUE"
+    if is_r3 "$risk"; then
+      printf '  [%d] %s · risk=%s · %s phút → CHẶN: chuyển %s/.blocked/ chờ anh duyệt\n' \
+        "$i" "$name" "$risk" "$tmin" "$QUEUE"
     elif [ "$tmin" -gt "$MAX_MINUTES" ] 2>/dev/null; then
       printf '  [%d] %s · risk=%s · %s phút → KHÔNG CHẠY: vượt trần tổng %s phút\n' \
         "$i" "$name" "$risk" "$tmin" "$MAX_MINUTES"
@@ -198,11 +203,11 @@ for f in ${tasks[@]+"${tasks[@]}"}; do
   tmin="$(meta_val "$f" timeout_min)"; [ -n "$tmin" ] || tmin=45
   case "$tmin" in ''|*[!0-9]*) tmin=45 ;; esac
 
-  if [ "$risk" = "high" ]; then
+  if is_r3 "$risk"; then
     mv "$f" "$QUEUE/.blocked/$name"
-    printf '{"task":"%s","at":"%s","reason":"risk=high — cần anh Long duyệt, không chạy tự động"}\n' \
-      "$id" "$(date '+%F %T')" > "$QUEUE/.blocked/$id.blocked.json"
-    echo "[$((ran+1))] $name — CHẶN risk=high, chuyển .blocked/ (cần anh duyệt)"
+    printf '{"task":"%s","at":"%s","reason":"risk=%s — cần anh Long duyệt, không chạy tự động"}\n' \
+      "$id" "$(date '+%F %T')" "$risk" > "$QUEUE/.blocked/$id.blocked.json"
+    echo "[$((ran+1))] $name — CHẶN risk=$risk, chuyển .blocked/ (cần anh duyệt)"
     continue
   fi
 

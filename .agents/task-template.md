@@ -5,13 +5,14 @@ mode=accept-edits
 effort=high
 model=
 timeout_min=45
-risk=normal
+# risk: R0|R1|R2|R3 (PROTOCOL §2). R3 = chỉ anh duyệt; ca đêm tự chặn R3/high
+risk=R1
 approved_by=lead
 # resource: normal | render (render = độc quyền 1/lúc; tự bật nếu write_scope chứa .claims/render)
 resource=normal
 # depends_on: tên task phải xong trước (vd: kit6-demo-ready); để trống nếu độc lập
 depends_on=
-# subagents: allow = cho worker chia subagent song song khi task lớn (tối đa 3); no = 1 agent
+# subagents: yes = cho worker chia subagent song song khi task lớn (tối đa 4; run-task.sh chỉ nhận đúng chữ yes); no = 1 agent
 subagents=no
 # constitution: đường dẫn hiến pháp dự án + điều nào ràng buộc task này (vd .agents/state/CONSTITUTION-sokinl.md#II,III)
 # để trống nếu dự án chưa có; task phải ghi kết quả kiểm từng điều vào báo cáo
@@ -53,7 +54,7 @@ qc=node tools/kit-gate/qc-kit.mjs duong/dan/out/master-9x16.mp4 --kit <kit_id> -
 - Brand: SoKinL AI (nếu video). 9:16 · 1080×1920 · 30fps · tiếng Việt đúng dấu.
 - Không đổi/cài lại kit; không sửa studio nếu task không yêu cầu.
 - Song song: task sẽ chạy cùng lúc với task khác nếu write_scope không giao nhau; render độc quyền.
-- Task lớn chia được ≥2 phần độc lập: đặt `subagents=allow` để worker dùng subagent CLI.
+- Task lớn chia được ≥2 phần độc lập: đặt `subagents=yes` để worker dùng subagent CLI.
 - Thời gian tối đa: `timeout_min` phút.
 
 ## Gợi ý kỹ thuật (worker được tự do hơn)

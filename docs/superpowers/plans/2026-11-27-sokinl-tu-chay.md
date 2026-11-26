@@ -11,7 +11,7 @@
 - [ ] P0.4 Sao lưu Drive + restore-test + retention
 - [ ] P0.5 Đĩa ≥40 GB
 - [ ] P0.6 Video tập 1 qua run-task bản hiện tại
-- [ ] P0.7 Kiểm `claude -p` dưới launchd
+- [x] P0.7 Kiểm `claude -p` dưới launchd (26/11 22:24, qc xanh)
 - [ ] P1 Não chung
 - [ ] P2 Bộ não dựng + shadow
 - [ ] P3 Trực ca chạy thật, ECC cho DSH, kho nhớ

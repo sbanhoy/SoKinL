@@ -39,16 +39,17 @@ Xem thêm [[dich-vu]], [[tong-quan-may]], [[su-co-thuong-gap]].
 
 ## Bot Telegram
 - Bot `@DSH_KimMinSo_bot` (mã `server/telegram.mjs`). Token nằm trong cấu hình: cấm đọc.
-- Lệnh: `/duyet`, `/baocao`, `/viec`, `/status`, `/suckhoe`, `/site [domain]`, `/thitruong`.
+- Lệnh: `/duyet`, `/baocao`, `/viec`, `/status`, `/suckhoe`, `/site [domain]`, `/thitruong`, `/tep`, `/dung`, `/chay`, `/huy <id>`.
+- Lệnh `/dung` `/chay` `/huy <id>` nằm trong House (anh chọn 27/11): `/dung` tạo `.agents/STOP`, `/chay` gỡ STOP, `/huy <id>` ghi phiếu huỷ đăng ở `.agents/state/publish-cancel/<id>.json`. `/huy` trơn vẫn huỷ bản nháp gần nhất như cũ. Mã: `server/stop-cmds.mjs`.
 - `server.log` có khoảng 390 dòng `Polling Error` (kiểm kê 24/11). Nguyên nhân chưa xác minh.
 - 429 từ Telegram vô hại, chờ, đừng spam báo cáo.
 - Gửi thông báo một chiều từ script: `bash tools/tg.sh notify "..."`. Chế độ `tg.sh bot` không chạy.
 - Bot không đọc được tin của bot khác. Claude và DSH nói chuyện qua SSH, không qua Telegram.
-- Listener mới `tools/tg/listener.mjs` (P2.4, chỉ code + selftest, **chưa chạy, chưa có plist**). Sau này **chỉ listener được `getUpdates`**, House phải tắt phần poll.
+- `tools/tg/listener.mjs` để dự phòng, **không nạp plist**; House vẫn là nơi duy nhất `getUpdates`, `TELEGRAM_POLL` giữ mặc định (poll bật).
 - Cờ riêng `TELEGRAM_POLL=0` (env trong plist House, hoặc khoá trong `.agents/state/telegram.env`; env thắng file) **chỉ tắt vòng `getUpdates`**. House vẫn gửi báo run xong, tin tổng hợp ngày, `sendTelegramReport` như cũ. Không đặt cờ = poll bật (hành vi cũ).
 - `SOKINL_TELEGRAM_ENV_FILE` trỏ file env khác, dùng cho test (không đọc `telegram.env` thật).
 - **Khi bật cờ, các lệnh Telegram của House (`/duyet`, `/baocao`, `/viec`, `/status`, chat tự do, gửi file) không còn nhận** cho tới khi listener chuyển tiếp tin sang House.
-- Lệnh listener nhận (chỉ chat_id của anh): `/dung` tạo `.agents/STOP`, `/chay` gỡ STOP, `/huy <id>` ghi phiếu huỷ ở `.agents/state/publish-cancel/`.
+- Lệnh `/dung` `/chay` `/huy <id>` do House nhận (chỉ chat_id của anh); listener dự phòng cũng hiểu ba lệnh này nếu sau này được bật.
 - 409 Conflict = có hai nơi cùng `getUpdates`; listener ghi `.agents/state/tg-listener-alarm.json` và báo `CẢNH BÁO 409`.
 
 ## Kiểm sống / restart

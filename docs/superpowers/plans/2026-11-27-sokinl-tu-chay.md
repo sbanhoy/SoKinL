@@ -7,13 +7,14 @@
 - [x] P0.0 Lưu plan, progress, spec vào repo
 - [x] P0.1 File khoá một cửa + loader không in giá trị (DSH, verify 3/3 26/11)
 - [x] P0.2 Fable QC plan (26/11: 0,665$ + 0,361$, quỹ dự phòng)
-- [ ] P0.3 Xoá thư mục RM
+- [x] P0.3 Xoá thư mục RM (local + Drive mới sạch; bản cũ ở tài khoản mount anh tự xem)
 - [x] P0.4 Sao lưu Drive + restore-test + retention (27/11: qua Drive API, restore-test PASS, plist backup-drive bật)
 - [ ] P0.5 Đĩa ≥40 GB
 - [x] P0.6 Video tập 1 qua run-task bản hiện tại (qc upload 21/21, nhãn AI có; sản xuất tập 1 vẫn theo luồng riêng)
 - [x] P0.7 Kiểm `claude -p` dưới launchd (26/11 22:24, qc xanh)
 - [x] P1 Não chung (P1.1 ID mốc + check-parent-goal; P1.2 thẻ vai + NOW.md; P1.3 run-task v2 — 26/11)
-- [ ] P2 Bộ não dựng + shadow
+- [x] P2 Bộ não dựng + shadow (P2.0–P2.6 verify PASS; tick shadow + night-run chạy launchd 27/11; listener gắn vào House theo anh chọn)
+- [ ] S0 shadow 3 đêm (5–7/12): bẫy 100%, Fable chấm 10 phiếu ≥8/10
 - [ ] P3 Trực ca chạy thật, ECC cho DSH, kho nhớ
 - [ ] P4 Bộ não quyết thật, gọt luật
 - [ ] P5 ECC 1.10 → 2.2.3

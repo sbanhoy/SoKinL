@@ -12,6 +12,8 @@ import {
   uploadAll,
   ensurePlaylist,
   addToPlaylist,
+  setPrivacy,
+  resolveSyntheticMedia,
 } from "./upload.mjs";
 
 const quiet = () => {};
@@ -38,6 +40,10 @@ function mockYoutube(overrides = {}) {
     playlists: [],
     playlistItems: [],
     privacyUpdates: [],
+    // Body đầy đủ của videos.insert (init) và videos.update part=status (PUT),
+    // để test kiểm nhãn AI mà không phá các assert cũ trên privacyUpdates.
+    insertBodies: [],
+    statusPuts: [],
     uploaded: [],
     status: "processed",
     insertCount: 0,
@@ -51,6 +57,7 @@ function mockYoutube(overrides = {}) {
       if (state.insertStatus && state.insertStatus !== 200) {
         return jsonRes({ error: { errors: [{ reason: state.insertStatusReason }] } }, false, state.insertStatus);
       }
+      if (typeof init.body === "string") state.insertBodies.push(JSON.parse(init.body));
       return {
         ok: true,
         status: 200,
@@ -91,6 +98,7 @@ function mockYoutube(overrides = {}) {
     }
     if (u.includes("/youtube/v3/videos?part=status") && method === "PUT") {
       const body = JSON.parse(init.body);
+      state.statusPuts.push(body);
       state.privacyUpdates.push({ videoId: body.id, privacy: body.status.privacyStatus });
       return jsonRes({ id: body.id, status: { privacyStatus: body.status.privacyStatus } });
     }
@@ -315,4 +323,200 @@ test("bản cũ cùng kit bị đẩy về private khi đăng bản mới public
   );
   assert.deepEqual(r.uploaded, ["english-learning"]);
   assert.deepEqual(state.privacyUpdates, [{ videoId: "vidCu", privacy: "private" }]);
+});
+
+/* ------------------------------- nhãn nội dung AI ------------------------------- */
+
+/** Chạy uploadAll với mock, video mới chưa lên kênh (đường videos.insert thật). */
+async function runUpload(opts = {}, videoExtra = {}) {
+  const { file } = fixtureRoot();
+  const mock = mockYoutube();
+  const r = await uploadAll(
+    { only: ["farm"], pollTries: 1, pollGapMs: 0, ...opts },
+    {
+      fetch: mock.fetchImpl,
+      readFile: async () => Buffer.from("x"),
+      sha256: () => "sha-moi",
+      getToken: async () => "t",
+      updateVideo: async () => {},
+      log: quiet,
+      videos: {
+        farm: {
+          youtubeId: "",
+          aspect: "9:16",
+          status: "pending",
+          source: file,
+          title: "Bán nông sản",
+          ...videoExtra,
+        },
+      },
+    },
+  );
+  return { r, ...mock };
+}
+
+test("resolveSyntheticMedia: mặc định bật, chỉ tắt khi aiLabel === false", () => {
+  assert.equal(resolveSyntheticMedia(), true);
+  assert.equal(resolveSyntheticMedia({}), true);
+  assert.equal(resolveSyntheticMedia({ aiLabel: undefined }), true);
+  assert.equal(resolveSyntheticMedia({ aiLabel: true }), true);
+  assert.equal(resolveSyntheticMedia({ aiLabel: false }), false);
+});
+
+test("mặc định: body videos.insert có containsSyntheticMedia = true", async () => {
+  const { r, state } = await runUpload();
+  assert.deepEqual(r.uploaded, ["farm"]);
+  assert.equal(r.aiLabel, true);
+  const status = state.insertBodies[0].status;
+  assert.equal(status.containsSyntheticMedia, true);
+  // Không được làm rơi hành vi cũ.
+  assert.equal(status.privacyStatus, "unlisted");
+  assert.equal(status.selfDeclaredMadeForKids, false);
+});
+
+test("aiLabel:false → body và result đều false; aiLabel:true → true", async () => {
+  const off = await runUpload({ aiLabel: false });
+  assert.equal(off.state.insertBodies[0].status.containsSyntheticMedia, false);
+  assert.equal(off.r.aiLabel, false);
+
+  const on = await runUpload({ aiLabel: true });
+  assert.equal(on.state.insertBodies[0].status.containsSyntheticMedia, true);
+  assert.equal(on.r.aiLabel, true);
+});
+
+test("đổi privacy unlisted→public: body PUT vẫn giữ nhãn AI", async () => {
+  const { fetchImpl, state } = mockYoutube();
+  const r = await uploadAll(
+    { only: ["farm"], public: true },
+    {
+      fetch: fetchImpl,
+      sha256: () => "same-sha",
+      getToken: async () => "t",
+      updateVideo: async () => {},
+      log: quiet,
+      videos: {
+        farm: {
+          youtubeId: "vidOld",
+          sha256: "same-sha",
+          status: "processed",
+          privacy: "unlisted",
+          aspect: "9:16",
+          source: "out/khong-con.mp4",
+          title: "Bán nông sản",
+        },
+      },
+    },
+  );
+  assert.equal(state.uploaded.length, 0);
+  assert.equal(state.statusPuts.length, 1);
+  assert.equal(state.statusPuts[0].status.containsSyntheticMedia, true);
+  assert.equal(state.statusPuts[0].status.privacyStatus, "public");
+  assert.equal(r.aiLabel, true);
+});
+
+test("đổi privacy với aiLabel:false thì body PUT gửi false, không tự bật lại", async () => {
+  const { fetchImpl, state } = mockYoutube();
+  await uploadAll(
+    { only: ["farm"], public: true, aiLabel: false },
+    {
+      fetch: fetchImpl,
+      sha256: () => "same-sha",
+      getToken: async () => "t",
+      updateVideo: async () => {},
+      log: quiet,
+      videos: {
+        farm: {
+          youtubeId: "vidOld",
+          sha256: "same-sha",
+          status: "processed",
+          privacy: "unlisted",
+          aspect: "9:16",
+          source: "out/khong-con.mp4",
+          title: "Bán nông sản",
+        },
+      },
+    },
+  );
+  assert.equal(state.statusPuts[0].status.containsSyntheticMedia, false);
+  assert.equal(state.statusPuts[0].status.privacyStatus, "public");
+});
+
+test("setPrivacy không truyền nhãn thì body không có khoá containsSyntheticMedia (giữ API cũ)", async () => {
+  const calls = [];
+  const fetchImpl = async (url, init = {}) => {
+    calls.push(JSON.parse(init.body));
+    return jsonRes({ id: "v1", status: { privacyStatus: "private" } });
+  };
+  const r = await setPrivacy({ videoId: "v1", privacy: "private", token: "t", fetchImpl });
+  assert.equal(r.ok, true);
+  assert.equal("containsSyntheticMedia" in calls[0].status, false);
+});
+
+test("đẩy bản cũ về private cũng mang nhãn AI của run", async () => {
+  const { file } = fixtureRoot();
+  const { fetchImpl, state } = mockYoutube();
+  await uploadAll(
+    { only: ["farm"], public: true, pollTries: 1, pollGapMs: 0 },
+    {
+      fetch: fetchImpl,
+      readFile: async () => Buffer.from("x"),
+      sha256: () => "sha-moi",
+      getToken: async () => "t",
+      updateVideo: async () => {},
+      log: quiet,
+      videos: {
+        farm: {
+          youtubeId: "vidCu",
+          sha256: "sha-cu",
+          status: "processed",
+          privacy: "unlisted",
+          aspect: "9:16",
+          source: file,
+          title: "Bán nông sản",
+        },
+      },
+    },
+  );
+  assert.deepEqual(state.privacyUpdates, [{ videoId: "vidCu", privacy: "private" }]);
+  assert.equal(state.statusPuts[0].status.containsSyntheticMedia, true);
+});
+
+test("dry-run: không gọi mạng, result.aiLabel đúng, dòng kế hoạch có trạng thái nhãn", async () => {
+  const { file } = fixtureRoot();
+  let called = 0;
+  const logs = [];
+  const r = await uploadAll(
+    { dryRun: true, only: ["farm"] },
+    {
+      fetch: async () => {
+        called++;
+      },
+      readFile: async () => Buffer.from("x"),
+      getToken: async () => "t",
+      log: (s) => logs.push(s),
+      videos: {
+        farm: { youtubeId: "", aspect: "9:16", status: "pending", source: file, title: "Bán nông sản" },
+      },
+    },
+  );
+  assert.equal(called, 0, "dry-run không được gọi mạng");
+  assert.deepEqual(r.planned, ["farm"]);
+  assert.equal(r.aiLabel, true);
+  assert.match(logs[0], /nhãn AI=bật/);
+
+  const off = await uploadAll(
+    { dryRun: true, only: ["farm"], aiLabel: false },
+    {
+      fetch: async () => {
+        throw new Error("không được gọi mạng");
+      },
+      readFile: async () => Buffer.from("x"),
+      getToken: async () => "t",
+      log: (s) => logs.push(s),
+      videos: {
+        farm: { youtubeId: "", aspect: "9:16", status: "pending", source: file, title: "Bán nông sản" },
+      },
+    },
+  );
+  assert.equal(off.aiLabel, false);
 });

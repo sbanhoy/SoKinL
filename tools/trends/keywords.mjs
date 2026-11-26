@@ -1,0 +1,96 @@
+// Danh sách từ khoá ngách + loại trừ cho kênh "Kin" (AI + tiền bạc, tiếng Việt).
+// Nguồn: map/cong-cu/trend.md (mục "Lọc đề") + .agents/tasks/trends-pull-2611.md.
+// So khớp KHÔNG phân biệt dấu / hoa-thường. Không phụ thuộc mạng.
+
+export const NICHE = [
+  'ai',
+  'trí tuệ nhân tạo',
+  'chatgpt',
+  'ngân hàng',
+  'lãi suất',
+  'vay',
+  'thẻ tín dụng',
+  'nợ xấu',
+  'cic',
+  'tiết kiệm',
+  'lương',
+  'thuế',
+  'bảo hiểm',
+  'đầu tư',
+  'tiền',
+  'chứng khoán',
+  'cổ phiếu',
+  'bất động sản',
+  'giá vàng',
+  'tỷ giá',
+  'lạm phát',
+  'startup',
+  'mô hình ngôn ngữ',
+];
+
+export const EXCLUDE = [
+  'bóng đá',
+  'bóng rổ',
+  'phim',
+  'trailer',
+  'mv',
+  'ca nhạc',
+  'nhạc',
+  'showbiz',
+  'sao việt',
+  'hoa hậu',
+  'vụ án',
+  'phạm tội',
+  'chính trị',
+  'chính phủ',
+  'bầu cử',
+  'quốc hội',
+  'esports',
+  'liên quân',
+  'tử vong',
+];
+
+const MARKS = /[\u0300-\u036f]/g;
+
+// Bỏ dấu tiếng Việt, đ→d, chữ thường. Dùng cho so khớp, không dùng để hiển thị.
+export function normalize(text) {
+  return String(text ?? '')
+    .normalize('NFD')
+    .replace(MARKS, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'D')
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function escapeRe(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+// Một từ khoá trúng khi đứng trọn từ (biên là ký tự không phải chữ/số).
+function hits(haystack, keyword) {
+  const needle = normalize(keyword);
+  if (!needle) return false;
+  const re = new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(needle)}(?![\\p{L}\\p{N}])`, 'u');
+  return re.test(haystack);
+}
+
+// Trả về danh sách từ khoá (giữ nguyên dấu gốc) trúng trong text.
+export function matchKeywords(text, list) {
+  const hay = normalize(text);
+  const found = [];
+  for (const kw of list) {
+    if (hits(hay, kw) && !found.includes(kw)) found.push(kw);
+  }
+  return found;
+}
+
+export function nicheHits(text) {
+  return matchKeywords(text, NICHE);
+}
+
+export function excludeHit(text) {
+  const found = matchKeywords(text, EXCLUDE);
+  return found.length ? found[0] : null;
+}

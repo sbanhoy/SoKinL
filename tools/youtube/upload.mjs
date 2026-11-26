@@ -3,6 +3,7 @@
 //       node tools/youtube/upload.mjs --only english-learning --public \
 //            --playlist "SoKinL AI · Dạy con tiếng Anh" \
 //            --source out/g3-samples/english-learning/master-9x16.mp4
+//       Nhãn nội dung AI: mặc định BẬT. Tắt bằng --no-ai-label, bật lại rõ ràng bằng --ai-label.
 import fs from "node:fs";
 import path from "node:path";
 import http from "node:http";
@@ -33,6 +34,14 @@ export const PLAYLIST_PREFIX = "SoKinL AI · ";
 
 /** Anh Long chốt 09/11/2026: mọi kit khai madeForKids = false, kể cả kit nội dung thiếu nhi. */
 export const MADE_FOR_KIDS_DEFAULT = false;
+
+/**
+ * Nhãn nội dung AI cho YouTube (status.containsSyntheticMedia).
+ * Mặc định BẬT: chỉ tắt khi opts.aiLabel === false (cờ --no-ai-label).
+ */
+export function resolveSyntheticMedia(opts = {}) {
+  return opts.aiLabel === false ? false : true;
+}
 
 export function buildTitle(_kitId, name) {
   return `${name} — video mẫu | SoKinL Studio`;
@@ -206,19 +215,27 @@ export async function addToPlaylist({ playlistId, videoId, token, fetchImpl = fe
   return { ok: true, added: true };
 }
 
-/** Đổi chế độ hiển thị của video đã có (unlisted → public / private). */
-export async function setPrivacy({ videoId, privacy, token, fetchImpl = fetch }) {
+/**
+ * Đổi chế độ hiển thị của video đã có (unlisted → public / private).
+ * PUT part=status thay cả khối status, nên phải gửi lại nhãn AI nếu có,
+ * kẻo đổi privacy làm rơi nhãn nội dung AI.
+ */
+export async function setPrivacy({ videoId, privacy, token, fetchImpl = fetch, containsSyntheticMedia }) {
+  const status = { privacyStatus: privacy };
+  if (containsSyntheticMedia !== undefined && containsSyntheticMedia !== null) {
+    status.containsSyntheticMedia = Boolean(containsSyntheticMedia);
+  }
   const res = await fetchImpl(`${API}/videos?part=status`, {
     method: "PUT",
     headers: { authorization: `Bearer ${token}`, "content-type": "application/json; charset=UTF-8" },
-    body: JSON.stringify({ id: videoId, status: { privacyStatus: privacy } }),
+    body: JSON.stringify({ id: videoId, status }),
   });
   const j = await res.json().catch(() => ({}));
   if (!res.ok) return { ok: false, reason: reasonOf(j) || `videos.update ${res.status}` };
   return { ok: true, privacy: j.status?.privacyStatus || privacy };
 }
 
-async function insertVideo({ id, video, token, fetchImpl, readFileImpl, log, privacy }) {
+async function insertVideo({ id, video, token, fetchImpl, readFileImpl, log, privacy, aiLabel }) {
   const file = resolveSource(video.source);
   const body = await readFileImpl(file);
   const size = body.length;
@@ -231,6 +248,7 @@ async function insertVideo({ id, video, token, fetchImpl, readFileImpl, log, pri
     status: {
       privacyStatus: privacy || "unlisted",
       selfDeclaredMadeForKids: Boolean(video.madeForKids ?? MADE_FOR_KIDS_DEFAULT),
+      containsSyntheticMedia: Boolean(aiLabel),
     },
   };
   const init = await fetchImpl(`${UPLOAD}/videos?uploadType=resumable&part=snippet,status`, {
@@ -314,6 +332,7 @@ export async function uploadAll(opts = {}, deps = {}) {
   const ids = (opts.only && opts.only.length ? opts.only : Object.keys(videos)).filter((id) => videos[id]);
   const limit = opts.limit && opts.limit > 0 ? opts.limit : Infinity;
   const privacy = resolvePrivacy(opts);
+  const aiLabel = resolveSyntheticMedia(opts);
   const playlistTitle = opts.playlist ? playlistNameFor(opts.playlist, videos) : null;
   const result = {
     uploaded: [],
@@ -322,6 +341,7 @@ export async function uploadAll(opts = {}, deps = {}) {
     blocked: null,
     planned: [],
     privacy,
+    aiLabel,
     playlistTitle,
     playlistId: null,
   };
@@ -382,7 +402,13 @@ export async function uploadAll(opts = {}, deps = {}) {
         continue;
       }
       if (sameFile && needPrivacy) {
-        const r = await setPrivacy({ videoId: video.youtubeId, privacy, token, fetchImpl });
+        const r = await setPrivacy({
+          videoId: video.youtubeId,
+          privacy,
+          token,
+          fetchImpl,
+          containsSyntheticMedia: aiLabel,
+        });
         if (!r.ok) {
           log(`FAIL privacy ${id} — ${r.reason}`);
           result.failed.push(id);
@@ -413,7 +439,10 @@ export async function uploadAll(opts = {}, deps = {}) {
     if (deps.dryRun || opts.dryRun) {
       const mb = (fs.statSync(file).size / 1e6).toFixed(1);
       result.planned.push(id);
-      log(`${id} · ${video.aspect} · ${mb}MB · ${video.title || buildTitle(id, id)} · ${privacy}`);
+      log(
+        `${id} · ${video.aspect} · ${mb}MB · ${video.title || buildTitle(id, id)} · ${privacy}` +
+          ` · nhãn AI=${aiLabel ? "bật" : "tắt"}`,
+      );
       if (playlistTitle) log(`  ↳ Playlist: «${playlistTitle}»`);
       continue;
     }
@@ -434,7 +463,7 @@ export async function uploadAll(opts = {}, deps = {}) {
       continue;
     }
     const previousId = video.youtubeId && video.sha256 !== sha ? video.youtubeId : null;
-    const up = await insertVideo({ id, video, token, fetchImpl, readFileImpl, log, privacy });
+    const up = await insertVideo({ id, video, token, fetchImpl, readFileImpl, log, privacy, aiLabel });
     if (!up.ok) {
       if (up.reason === "quotaExceeded" || up.reason === "uploadLimitExceeded") {
         result.blocked = up.reason;
@@ -461,7 +490,13 @@ export async function uploadAll(opts = {}, deps = {}) {
     };
     // Bản cũ cùng kit (file khác) bị đẩy về private để kênh không có 2 bản trùng nội dung.
     if (previousId && (opts.retirePrevious || privacy === "public")) {
-      const r = await setPrivacy({ videoId: previousId, privacy: "private", token, fetchImpl });
+      const r = await setPrivacy({
+        videoId: previousId,
+        privacy: "private",
+        token,
+        fetchImpl,
+        containsSyntheticMedia: aiLabel,
+      });
       if (r.ok) {
         patch.previousYoutubeId = previousId;
         log(`  ↳ bản cũ ${previousId} → private`);
@@ -577,6 +612,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       description,
       force: has("--force"),
       retirePrevious: has("--retire-previous"),
+      // Mặc định BẬT; chỉ tắt khi có --no-ai-label, --ai-label bật lại rõ ràng.
+      aiLabel: has("--no-ai-label") ? false : has("--ai-label") ? true : undefined,
     };
     const r = await uploadAll(opts);
     if (has("--json")) {

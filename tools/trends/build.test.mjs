@@ -26,6 +26,19 @@ test('nicheHits khớp không phân biệt dấu, không khớp giữa từ', ()
   assert.deepEqual(nicheHits('Mai Phương'), []);
 });
 
+test('nicheHits: "AI" chỉ khớp khi viết HOA đúng, không bắt đại từ "ai"', () => {
+  // Đại từ tiếng Việt: không phải chủ đề AI.
+  assert.deepEqual(nicheHits('Tôi Chỉ Muốn Học Toán, Ai Ngờ Hoa Khôi Tài Phiệt'), []);
+  assert.deepEqual(nicheHits('ai cũng nên biết điều này'), []);
+  assert.deepEqual(nicheHits('Tưởng Chàng Ngốc Không Ai Muốn Lấy'), []);
+  // Đúng tên riêng AI, kể cả đứng cạnh từ khoá khác.
+  assert.ok(nicheHits('Dùng AI tính lãi vay trong 3 phút').includes('ai'));
+  assert.ok(nicheHits('ChatGPT đọc hợp đồng vay có chuẩn không').includes('chatgpt'));
+  // Từ khoá khác vẫn không phân biệt hoa thường.
+  assert.ok(nicheHits('LÃI SUẤT tiết kiệm').includes('lãi suất'));
+  assert.ok(nicheHits('TRÍ TUỆ NHÂN TẠO trong ngân hàng').includes('trí tuệ nhân tạo'));
+});
+
 test('excludeHit trả từ khoá loại trừ đầu tiên', () => {
   assert.equal(excludeHit('kết quả bóng đá hôm nay'), 'bóng đá');
   assert.equal(excludeHit('Phim chiếu rạp'), 'phim');

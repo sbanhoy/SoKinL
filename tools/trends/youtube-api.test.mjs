@@ -42,7 +42,7 @@ test('searchUrl/videosUrl đúng tham số task, token không nằm trong URL', 
   assert.equal(p.get('type'), 'video');
   assert.equal(p.get('regionCode'), 'VN');
   assert.equal(p.get('relevanceLanguage'), 'vi');
-  assert.equal(p.get('order'), 'viewCount');
+  assert.equal(p.get('order'), 'relevance');
   assert.equal(p.get('maxResults'), '10');
   assert.equal(p.get('q'), 'AI kiếm tiền');
   assert.equal(p.get('publishedAfter'), '2026-11-16T00:00:00.000Z');

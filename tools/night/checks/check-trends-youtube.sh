@@ -83,7 +83,7 @@ t("rank-theo-views-giam",b&&b.rank===1&&a&&a.rank===2&&c&&c.rank===3);
 t("giai-ma-entity-giu-dau",a&&a.title==="AI giúp bạn quản lý tiền & lãi suất");
 t("niche-hit",a&&a.niche_hits.length>0&&!a.excluded);
 t("loai-bong-da",b&&b.excluded===true);
-t("khong-trung-ngach",c&&c.niche_hits.length===0&&c.excluded===false);
+t("khong-trung-ngach-bi-loai",c&&c.niche_hits.length===0&&c.excluded===true&&c.exclude_reason==="ngoai-ngach");
 process.exit(f)' "$J" | tee "$T/chk1"
 grep -q '^FAIL' "$T/chk1" && fail=1
 else bad "youtube-out-file"; fi

@@ -92,12 +92,25 @@ function hits(haystack, keyword) {
   return re.test(haystack);
 }
 
+// "AI" là tên riêng viết hoa: đại từ "ai" ("Ai ngờ", "không ai") không được tính.
+// Chỉ từ khoá này phân biệt hoa thường; xét trên văn bản gốc vì normalize() đã hạ chữ.
+const STRICT_UPPER = new Set(['ai']);
+
+function hitsUpper(rawText, keyword) {
+  const needle = String(keyword).toUpperCase();
+  if (!needle) return false;
+  const re = new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(needle)}(?![\\p{L}\\p{N}])`, 'u');
+  return re.test(rawText);
+}
+
 // Trả về danh sách từ khoá (giữ nguyên dấu gốc) trúng trong text.
 export function matchKeywords(text, list) {
-  const hay = normalize(text);
+  const raw = String(text ?? '');
+  const hay = normalize(raw);
   const found = [];
   for (const kw of list) {
-    if (hits(hay, kw) && !found.includes(kw)) found.push(kw);
+    const ok = STRICT_UPPER.has(normalize(kw)) ? hitsUpper(raw, kw) : hits(hay, kw);
+    if (ok && !found.includes(kw)) found.push(kw);
   }
   return found;
 }

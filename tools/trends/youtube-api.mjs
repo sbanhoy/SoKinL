@@ -51,7 +51,7 @@ export function searchUrl(q, after) {
     type: 'video',
     regionCode: 'VN',
     relevanceLanguage: 'vi',
-    order: 'viewCount',
+    order: 'relevance',
     maxResults: '10',
     q,
     publishedAfter: after,

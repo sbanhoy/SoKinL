@@ -181,6 +181,41 @@ test('buildDoc + buildItems: nguồn youtube có quota_units, rank theo views, t
   }
 });
 
+test('buildItems: video youtube không có hit ngách → excluded "ngoai-ngach", không lên top', async () => {
+  const dir = tmpDir();
+  try {
+    // Fixture mặc định có "Một ngày ở Đà Lạt": không từ khoá ngách nào.
+    copyFixtures(dir);
+    for (const f of ['google-trends.xml', 'google-news.xml']) {
+      fs.copyFileSync(path.join(FX, f), path.join(dir, f));
+    }
+    const results = [];
+    for (const src of SOURCES) {
+      results.push({ src, res: await loadSource(src, { fixture: dir, ytEnvFile: writeEnv(dir), ytMaxSearch: 2 }) });
+    }
+    const doc = buildDoc({ date: '2026-11-26', mode: 'fixture', results });
+    const off = doc.items.find((i) => i.title === 'Một ngày ở Đà Lạt');
+    assert.ok(off, 'phải có item Đà Lạt');
+    assert.equal(off.source, 'youtube');
+    assert.deepEqual(off.niche_hits, []);
+    assert.equal(off.excluded, true);
+    assert.equal(off.exclude_reason, 'ngoai-ngach');
+    // Item có hit ngách thì để nguyên.
+    const ai = doc.items.find((i) => (i.url || '').endsWith('AAAAAAAAAAA'));
+    assert.ok(ai.niche_hits.length > 0);
+    assert.equal(ai.excluded, false);
+
+    // Nguồn khác KHÔNG bị luật này: bài không trúng ngách vẫn vào items.
+    const weather = doc.items.find((i) => i.title === 'thời tiết Hà Nội');
+    assert.ok(weather, 'phải có item thời tiết');
+    assert.equal(weather.source, 'google_trends_rss');
+    assert.equal(weather.excluded, false);
+    assert.equal(weather.exclude_reason, undefined);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('parseArgs đọc --yt-max-search / --yt-days, chặn số sai', () => {
   const o = parseArgs(['--yt-max-search', '3', '--yt-days', '7']);
   assert.equal(o.ytMaxSearch, 3);

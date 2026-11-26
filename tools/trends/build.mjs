@@ -110,9 +110,13 @@ export function buildItems(results) {
       if (it.channel) item.channel = it.channel;
       if (it.published) item.published = it.published;
       item.niche_hits = nicheHits(title);
-      const bad = excludeHit(title);
-      item.excluded = Boolean(bad);
-      if (bad) item.exclude_reason = bad;
+      // YouTube hay trả về nội dung ngoài ngách (giải trí, phim) vì tìm theo độ phổ biến:
+      // không có hit ngách nào thì loại, không cho lên top.
+      const offNiche = src.id === 'youtube' && item.niche_hits.length === 0;
+      const bad = offNiche ? null : excludeHit(title);
+      item.excluded = offNiche ? true : Boolean(bad);
+      if (offNiche) item.exclude_reason = 'ngoai-ngach';
+      else if (bad) item.exclude_reason = bad;
       items.push(item);
     });
   }

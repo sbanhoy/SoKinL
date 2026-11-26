@@ -1,16 +1,27 @@
 ---
 loai: cong-cu
-cap_nhat: 2026-11-25
-nguon: hồ sơ khảo sát trend-mcp 24/11, kế hoạch v3 mục 4, kiểm Mac 25/11
+cap_nhat: 2026-11-26
+nguon: hồ sơ khảo sát trend-mcp 24/11, kế hoạch v3 mục 4, kiểm Mac 26/11 (commit 746d318, a8c7f95, 2565b90, f14427b)
 chu_so_huu: chi-huy
 ---
 # Trend
 
-**Trạng thái: CHƯA CÓ.** Kiểm 25/11: `$WS/tools/trends/` không tồn tại. Không có MCP trend nào đã cài (PC lẫn Mac). DSH chưa từng quét trend mạng xã hội (`.agents/RND.md` dòng 33: chỉ quét GitHub Trending và paper).
+**Trạng thái 26/11: CHẠY TAY ĐƯỢC, CHƯA CÓ LỊCH.** `$WS/tools/trends/` có từ 26/11 (task DSH `trends-pull-2611`). Chưa có launchd, chưa vào brief 06:30. Không MCP trend nào được cài.
 
-## Kế hoạch (đã duyệt, chưa làm)
+## Đang có (26/11)
+- Lệnh: `node tools/trends/pull.mjs [--date YYYY-MM-DD] [--out <dir>] [--fixture <dir>]` → `.agents/state/trends/<ngày>.json` (schema `trends.v1`: `sources[]` + `items[]` đã gắn ngách, rank).
+- 4 nguồn (lượt 26/11: 333 item): `google_trends_rss` 10 · `google_news_rss` 240 · `kworb_vn` 63 · `youtube` 20 (Data API qua OAuth có sẵn của `tools/youtube`, chỉ GET, ~201 đơn vị quota/lượt, trần 1500). Không API key mới.
+- Lọc ngách ở `tools/trends/keywords.mjs` (v3, `f14427b`): `tiền` là từ yếu (`WEAK`), cần thêm từ mạnh; `AI` chỉ khớp chữ hoa; EXCLUDE thêm `trọn bộ`/`tổng tài`/`xuyên không` (phim truyện). Trên 20 video thật 26/11: giữ 16 → 12, cả 12 đúng tài chính/AI.
+- Bộ kiểm có khoá: `tools/night/checks/check-trends-niche-v3.sh` + fixture đóng băng `fixtures/trends-yt-real-2026-11-26.json`. Test: `node --test tools/trends/` (16 PASS ở `build.test.mjs`).
+- Đã dùng thật: dữ liệu thô G1 30/11 ở `work/2026-11-30-g1/raw/`.
+
+## Còn thiếu so với kế hoạch
+- launchd 06:00/18:00 (plist = R3, anh duyệt) và mục trend trong brief 06:30.
+- Tầng 3 chấm điểm top 10 bằng DeepSeek.
+
+## Kế hoạch gốc (đã duyệt 24/11)
 Tầng 1, máy, 0 token:
-- DSH viết `$WS/tools/trends/pull.mjs`; launchd chạy 06:00 và 18:00.
+- DSH viết `$WS/tools/trends/pull.mjs` (XONG 26/11); launchd chạy 06:00 và 18:00 (CHƯA).
 - Ghi ra `.agents/state/trends/<ngày>.json`, `brief.mjs` kéo vào brief 06:30.
 - Nguồn:
   1. Google Trends RSS VN: `https://trends.google.com/trending/rss?geo=VN`. Không cần khoá. Đã chạy thử được 24/11.

@@ -33,6 +33,7 @@ Gọi hỏi nhanh (prompt qua stdin, stdout = câu trả lời, stderr = reasoni
 - File patch trên chứa khoá: cấm cat. Xem [[bi-mat]].
 - macOS không có `timeout`, dùng `perl alarm`.
 - Qua SSH cần `--permission-mode workspace-write --approval-policy never --add-dir <thư-mục>`.
+- Sandbox `workspace-write` KHÔNG ghi/xoá được ngoài workspace (đã gặp 26/11, task `gemini-cache-2611` ra `blocked` vì không xoá được `~/Library/...`). Việc dọn `~/Library` hay đường dẫn ngoài `$WS`: đừng giao DSH; viết script cho anh chạy hoặc Claude chạy bằng đường dẫn literal (safety check chặn `rm` với biến).
 - Từ PC: `.\tools\dsh-ask.ps1 -Prompt "..."` (ghi "chỉ ĐỌC" nếu chỉ hỏi). Việc dài: [[giao-viec-dsh]].
 
 ## Bẫy maxTokens

@@ -17,6 +17,8 @@ chu_so_huu: claude-chi-huy
 | 25/11 chiều | ~32 GiB (84%) | `df -h /System/Volumes/Data`. Giảm do ghi mới (render, run). Phải kiểm lại mỗi lần |
 | 26/11 16:40 | 21 GiB | Tụt 11 GiB trong 1 ngày (render/run). disk-clean v0 dry-run chỉ thấy 0,10 GB |
 | 26/11 16:48 | 31 GiB | Xoá `ace-step-local` 10,5 GB (anh duyệt). Cache Brave/Zalo/CamScanner/Gemini bỏ vì app đang mở. Log `~/cleanup-2026-11-26.log` |
+| 26/11 19:30 | 22 GiB | Tụt ~8 GiB trong 1h, không có render. Nghi vấn mạnh (chưa chứng minh): macOS tự tải bản cập nhật (`AutomaticDownload=1`, quét nền 19:26, thành công 19:52; có sẵn 26.7.3 ~3 GB và 27.2.1 ~11 GB; Preboot 15 GB, `/System/Volumes/Update/mnt1` đổi 18:25). Thêm snapshot TM cục bộ 17:24 giữ dữ liệu bị ghi đè |
+| 26/11 19:53 | 23 GiB | Đã đứng, không tụt tiếp. `$WS` 34 GB (kits 6,3 · skills 6,1 · .agents 5,3 · work 3,2), `~/Library/Application Support` 23 GB, `~/Library/Caches` 4,2 GB |
 
 Mục tiêu ≥40 GB trống. Chưa đạt. Lô B và lô C (xem dưới) chưa làm xong.
 
@@ -27,7 +29,9 @@ Mục tiêu ≥40 GB trống. Chưa đạt. Lô B và lô C (xem dưới) chưa 
 - `~/ComfyUI` (10,6 GB). Bản tar đối chiếu nằm ở PC `E:\luu-tru-mac\ComfyUI.tar`.
 
 ## Còn chờ
-- Cache Brave, Zalo ShipIt, CamScanner ShipIt, Gemini (~3,2 GB). Script bỏ qua vì app đang mở. Anh thoát app rồi chạy lại.
+- Cache Brave, Zalo ShipIt, CamScanner ShipIt (~3 GB): anh giữ nguyên (lệnh 26/11). Gemini ĐÃ DỌN 26/11 19:2x (Updates 171 MB + PerformanceLogs/WebKit/fsCachedData, còn 34 MB; sổ `.agents/runs/gemini-cache-2611/da-xoa*.txt`).
+- Tự tải bản cập nhật macOS (`AutomaticDownload=1`) ăn chỗ không báo trước. Tắt tự tải hay cài bản đang chờ: anh quyết (R3), máy khởi động lại khi cài.
+- Đo `du` thư mục `~/Library/Containers`: treo >10 phút (quyền TCC), đừng đo cả thư mục này; đo từng app con.
 - Zalo media: chỉ dọn trong app Zalo, mục Cài đặt > Lưu trữ. Không `rm` tay. Không đụng `Database`. Dung lượng ghi trước đây ~10,6 GB: chưa xác minh; kế hoạch §7.2 đặt mục tiêu dọn khoảng 3 GB.
 - Adobe CC/Photoshop (~3,5 GB): anh gỡ bằng Adobe Uninstaller.
 - macOS 26.7.3 đã tải sẵn: cài xong thu 0–3 GB, có thể hơn (kế hoạch §7.2), máy khởi động lại. Anh bấm, em kiểm `launchctl list` và cổng 4317 sau đó.

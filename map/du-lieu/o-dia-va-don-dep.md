@@ -60,11 +60,14 @@ Mục tiêu ≥40 GB trống. Chưa đạt. Lô B và lô C (xem dưới) chưa 
 | Master | 2–3 bản gần nhất trên Mac |
 | Backup nội bộ | 2 bản |
 
-## Job tự dọn (dự kiến, chưa cài)
-- launchd 03:30. Danh sách đường dẫn được phép xoá viết cứng. Tối đa 5 GB mỗi lần. Khoá `.render.lock`.
-- 3 ngày đầu chỉ dry-run. Ghi log, báo vào brief.
-- Không bao giờ tự xoá: master, footage chưa có trên Drive, RM, skills, Database.
-- Giờ 03:30 trùng giờ cũ của `backup-drive` (đang tạm dừng). Xếp lịch lại khi bật.
+## Job tự dọn (`tools/disk-clean/`, đã có `--apply`, plist CHƯA cài)
+- Script: `disk-clean.sh` dry-run mặc định (quét thư mục tên `tmp|.cache|render-cache`, bỏ vùng cấm và tên chứa `master`, không theo symlink); `--apply` gọi helper `apply.mjs`, helper tự kiểm lại từng dòng report trước khi xoá (không tin report).
+- **Allowlist** `tools/disk-clean/allowlist.txt`: đúng 3 mẫu `*/tmp/*`, `*/.cache/*`, `*/render-cache/*`. Mẫu glob bash so với `/<đường-tương-đối>`; file không khớp → dòng `OUTSIDE`, không bao giờ bị xoá. Vùng cấm luôn thắng allowlist.
+- **Dry-run sạch** (`CLEAN=1`): 0 đường ngoài allowlist **và** tổng không tăng quá `max(20%, 100 MiB)` so lần dry gần nhất cùng khoá (chỉ tính tăng; giảm do đã dọn là bình thường). Khoá = root + min_age + sha256 allowlist.
+- **Lịch sử**: `<thư mục report>/history.tsv` 9 cột TAB (epoch · mode dry|apply · root · min_age · allowlist_sha · count · total_bytes · outside_count · clean) và `deleted.tsv` (ISO · bytes · rel). Không có `--report` thì cả hai ở `.agents/state/disk-clean/`.
+- **Cổng `--apply`** theo thứ tự: root không thuộc vùng cấm (`/`, hệ thống, `$HOME`, `$HOME/Library`) → 3 dòng dry cùng khoá gần nhất đều sạch, lần mới nhất ≤ 24h → không có tiến trình render (`pgrep -f`, khớp thì `BUSY` + **exit 3**) → quét mới: 0 ngoài allowlist, tổng không tăng quá ngưỡng, tổng ≤ **5 GiB**. Từ chối in `REFUSED: …` + **exit 2**, không xoá gì.
+- Lịch dự kiến 03:30 (trùng giờ cũ `backup-drive` đang tạm dừng; xếp lại khi bật), chạy dry rồi `--apply`, trần 5 GiB/lần; 3 ngày đầu chỉ dry. **Plist `com.sokinl.disk-clean` CHƯA cài** (quản lý làm, R3); task P0.5 chỉ dựng script + bộ kiểm.
+- Không bao giờ tự xoá: bản master, footage chưa có trên Drive, RM, kỹ năng, Database, và mọi vùng cấm.
 
 ## Script mẫu: `~/claude-bridge/don-o-2511.sh` (89 dòng)
 - Hàm `del()` chặn đường ngoài home, chặn vùng cấm (`minimal-talking-head`, `rm-bridge`, `rm-snapshot`, `data/company`, `labs/vay`), kiểm `lsof`, ghi `du`.

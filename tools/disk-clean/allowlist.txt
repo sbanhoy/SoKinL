@@ -1,0 +1,6 @@
+# Allowlist cho disk-clean: CHỈ file nằm trong thư mục tên tmp / .cache / render-cache
+# Mẫu glob bash, so với "/<đường-tương-đối-từ-root>" ("*" khớp cả dấu /).
+# Dòng bắt đầu bằng # và dòng trống bị bỏ qua. Thêm mẫu = mở rộng vùng được xoá: chỉ quản lý sửa.
+*/.cache/*
+*/render-cache/*
+*/tmp/*

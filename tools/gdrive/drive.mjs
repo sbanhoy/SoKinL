@@ -14,7 +14,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const ENV_FILE = path.join(ROOT, ".secrets/gdrive.env");
+const ENV_FILE = process.env.SOKINL_GDRIVE_ENV || path.join(ROOT, ".secrets/gdrive.env");
 const API = "https://www.googleapis.com/drive/v3";
 const UPLOAD = "https://www.googleapis.com/upload/drive/v3";
 const FOLDER = "application/vnd.google-apps.folder";

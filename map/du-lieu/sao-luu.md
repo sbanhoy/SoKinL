@@ -1,7 +1,7 @@
 ---
 loai: du-lieu
-cap_nhat: 2026-11-25
-nguon: tools/itops/backup.sh, tools/backup-to-drive.sh, launchctl (25/11), CLAUDE.md PC, kế hoạch v3 §7.4–7.5
+cap_nhat: 2026-11-26
+nguon: tools/itops/backup.sh, tools/backup-to-drive.sh, tools/itops/retention.sh, tools/gdrive/backup-client.mjs, launchctl (25/11), kế hoạch v3 §7.4–7.5
 chu_so_huu: claude-chi-huy
 ---
 
@@ -19,13 +19,18 @@ Bản sao lưu nào cũng phải loại RM khi ra khỏi máy. Xem vùng cấm �
 - Đích còn nằm cùng ổ với dữ liệu. Là điểm yếu: ổ hỏng thì mất cả hai.
 
 ## backup-to-drive (lên Google Drive)
-- `$WS/tools/backup-to-drive.sh`, `archive-to-drive.sh`. Tìm mount `~/Library/CloudStorage/GoogleDrive-*/`, đích `My Drive/SoKinL-backup`.
-- Loại `*.mp4`, `*.mov`, `*.wav`, `node_modules`, `renders`. **Chưa có luật loại RM.**
-- Plist `com.sokinl.backup-drive` (chạy 03:30): **ĐANG TẠM DỪNG từ 25/11**. `launchctl print` báo không thấy dịch vụ.
-- Bật lại chỉ sau khi sửa loại RM và anh duyệt (R3):
+- `$WS/tools/backup-to-drive.sh`: tar phần nguồn (data/, brief, shotlist, brand, caption) rồi chép lên Drive. Đích mặc định là mount `~/Library/CloudStorage/GoogleDrive-*/` → `My Drive/SoKinL-backup`; đặt `SOKINL_BACKUP_DEST=<thư mục>` để chỉ đích khác (test/CI), khi đó không dò CloudStorage.
+- **Đã loại vùng RM khỏi archive**: `rm-bridge`, `rm-snapshot`, `data/company`, `labs/vay-*`, `vay-*`, cùng các exclude khoá cũ (`*.env`, `secrets*`, `node_modules`, `*.pem`…). Bộ kiểm P0.1 vẫn xanh.
+- Bản local để đối chiếu: `.agents/backups/drive/studio-<STAMP>.tgz` + 1 dòng `.agents/backups/drive/index.tsv` (`<tên> TAB <sha256> TAB <bytes> TAB <epoch>`). Đây là bản nhỏ (~1,4 MB), không phải bản nội bộ có RM.
+- `bash tools/backup-to-drive.sh --restore-test`: tải bản mới nhất trên Drive **qua Drive API** (không `ls` CloudStorage vì liệt kê có thể treo >120 giây) vào `tmp/restore-test/`, giải nén vào `tmp/restore-test/extract/`, so sha256 với bản local. Ghi `.agents/state/restore-test.json` (`ok`, `epoch`, `name`, `sha256`, `reason`) cả khi PASS lẫn FAIL; in `RESTORE-TEST: PASS|FAIL`.
+- `bash tools/itops/retention.sh [--dry-run|--apply]` (mặc định dry-run): xoá bản LOCAL cũ hơn 3 ngày **chỉ khi đủ 3 điều kiện**: Drive có bản cùng sha256 · bản đó đã trên Drive ≥24 giờ · `restore-test.json` có `ok:true` trong 7 ngày gần nhất. Không có ứng viên cũ thì không gọi Drive. Mỗi bản in `DU`/`GIU`; `--apply` ghi sổ `.agents/state/retention-ledger.tsv`.
+- `node tools/gdrive/backup-client.mjs rm-scan [<tên|id>]`: quét archive trên Drive xem còn vùng RM; **chỉ báo cáo, không xoá gì trên Drive**. Ghi `.agents/state/drive-rm-scan.json`. `ls-archive <tên|id|latest>` in từng mục tar, mục thuộc RM chỉ in gốc + số đếm.
+- Client: `tools/gdrive/backup-client.mjs` (chỉ GET: list/download), token lấy từ `tools/gdrive/drive.mjs`; `SOKINL_GDRIVE_ENV` trỏ file token khác. Test tiêm client qua `SOKINL_DRIVE_CLIENT=<file .mjs>` hoặc `fetchImpl` giả, chặn `fetch` toàn cục.
+- **Chưa chạy với Drive thật** (26/11): chưa xác nhận token `drive.mjs` thấy thư mục `SoKinL-backup` của tài khoản đang mount (`long.luongthanhvan@…` khác tài khoản token `longkin93@…`). Các lệnh chạy thật do quản lý chạy sau khi task xanh.
+- Lưu ý: `sha256Checksum` của Drive API có thể là base64; code đang so như hex theo spec, nếu Drive trả base64 thì `--restore-test` FAIL (an toàn, không xoá gì).
+- Plist `com.sokinl.backup-drive` (03:30) **vẫn đang tạm dừng**; chỉ bật lại sau khi `--apply` + `--restore-test` + `rm-scan` xanh và anh duyệt (R3):
   `launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.sokinl.backup-drive.plist`
-- Mục tiêu sửa: đẩy lên `SoKinL-luu-tru/<năm-tuần>/` bằng `rsync --exclude` toàn bộ vùng RM theo danh sách ở [[vung-cam]]. Kiểm `rsync --dry-run` thấy 0 đường RM.
-- Sau khi lên Drive: kiểm sha256, thử khôi phục 1 file.
+- Bản cũ trên Drive có thể còn RM: dùng `backup-client.mjs rm-scan` để biết; nếu có thì sinh phiếu R3a (xoá trên Drive), worker không tự xoá.
 
 ## Google Drive
 - Là nơi lưu dài hạn (quyết định 12). Master + footage gốc lên Drive sau khi đăng.
@@ -50,7 +55,7 @@ Bản sao lưu nào cũng phải loại RM khi ra khỏi máy. Xem vùng cấm �
 
 ## Chưa xác minh
 - Drive for desktop đã cài lại chưa.
-- Bản cũ trên Drive có RM không.
+- Bản cũ trên Drive có RM không (đã có `backup-client.mjs rm-scan`, **chưa chạy với Drive thật**).
 - Time Machine: không có (24/11).
 
 Liên quan: [[o-dia-va-don-dep]], [[so-sach]].

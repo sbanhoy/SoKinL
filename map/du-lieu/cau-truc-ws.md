@@ -60,6 +60,9 @@ Luật chung: chỉ ghi vào `write_scope` của task. Ghi thư mục nào thì 
 - `.agents/config/dsh-headless-cc.yml` và các bản `.bak-*`.
 - `.agents/budget/budget.json`.
 - Mọi `.env`, `*.env`, token, oauth. Không `cat`, không `sed`, kể cả kèm lệnh che.
+- **Một cửa từ 27/11/2026:** file khoá duy nhất `~/.config/sokinl/secrets.env` (chmod 600), đọc bằng loader `tools/lib/secrets.mjs` (Node) hoặc `tools/lib/secrets.sh` (bash). Mẫu tên biến: `.agents/secrets.env.example` (giá trị rỗng).
+- Loader không bao giờ in giá trị; chỉ in tên + độ dài. File khoá cũ vẫn đọc được tới hết 24/12/2026 rồi cắt.
+- Backup `tools/backup-to-drive.sh` đã loại `*.env`, `secrets*`, `*.bak-*`, `*.pem`, `*.key`, `*credentials*`, `*token*.json` khỏi tar.
 
 ## Vùng cấm (chỉ biết là có)
 - `sokinl-house/server/rm-bridge.mjs`, `rm-snapshot`, `labs/vay-*`.

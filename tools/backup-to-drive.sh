@@ -55,6 +55,8 @@ trap 'rm -rf "$TMP"' EXIT
 ( cd "$ROOT" && tar -czf "$TMP/backup.tgz" \
     --exclude='*.mp4' --exclude='*.mov' --exclude='*.wav' --exclude='assets/raw' \
     --exclude='node_modules' --exclude='snapshots' --exclude='renders' \
+    --exclude='*.env' --exclude='.env*' --exclude='secrets*' --exclude='*.bak-*' \
+    --exclude='*.pem' --exclude='*.key' --exclude='*credentials*' --exclude='*token*.json' \
     $(printf '%s/data %s/brief.md %s/shotlist.md %s/brand.json %s/content-kit %s/out/captions.srt %s/out/poster.jpg ' \
       "${PROJECTS[@]}" "${PROJECTS[@]}" "${PROJECTS[@]}" "${PROJECTS[@]}" "${PROJECTS[@]}" "${PROJECTS[@]}" "${PROJECTS[@]}") 2>/dev/null )
 

@@ -5,7 +5,7 @@
 
 ## Tiến độ (tick khi qc= xanh)
 - [x] P0.0 Lưu plan, progress, spec vào repo
-- [ ] P0.1 File khoá một cửa + loader không in giá trị (DSH)
+- [x] P0.1 File khoá một cửa + loader không in giá trị (DSH, verify 3/3 26/11)
 - [x] P0.2 Fable QC plan (26/11: 0,665$ + 0,361$, quỹ dự phòng)
 - [ ] P0.3 Xoá thư mục RM
 - [ ] P0.4 Sao lưu Drive + restore-test + retention

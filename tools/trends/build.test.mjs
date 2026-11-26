@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { normalize, nicheHits, excludeHit, NICHE, EXCLUDE } from './keywords.mjs';
+import { normalize, nicheHits, excludeHit, NICHE, EXCLUDE, WEAK } from './keywords.mjs';
 import { SOURCES, buildDoc, summaryLine, validDate, parseArgs, localDate } from './build.mjs';
 import { loadSource, dedupeKey, truncateErr } from './fetch.mjs';
 
@@ -43,6 +43,50 @@ test('excludeHit trả từ khoá loại trừ đầu tiên', () => {
   assert.equal(excludeHit('kết quả bóng đá hôm nay'), 'bóng đá');
   assert.equal(excludeHit('Phim chiếu rạp'), 'phim');
   assert.equal(excludeHit('lãi suất ngân hàng'), null);
+});
+
+// trends-niche-v3: "tiền" là từ yếu, đứng riêng thì không đủ là ngách.
+test('nicheHits: "tiền" đứng riêng KHÔNG tính là ngách', () => {
+  assert.ok(WEAK.includes('tiền'), 'tiền phải nằm trong WEAK');
+  assert.ok(NICHE.includes('tiền'), 'tiền vẫn phải nằm trong NICHE (bộ kiểm cũ cần)');
+  for (const t of [
+    'Thập Niên 80 Đôi Vợ Chồng Trẻ Âm Thầm Kiếm Tiền Làm Giàu',
+    'Cú lừa lịch sử: Nuôi chuột để kiếm tiền ở Hà Nội',
+    'Cô gái nghèo kiếm tiền nuôi bà',
+  ]) {
+    assert.deepEqual(nicheHits(t), [], `"tiền" đứng riêng không được tính: ${t}`);
+  }
+});
+
+test('nicheHits: có từ mạnh đi kèm "tiền" thì vẫn trả đủ danh sách', () => {
+  assert.deepEqual(nicheHits('Lãi Suất Chạm Đỉnh: Tiền Gửi Sắp Đảo Chiều, Người Vay Được Lợi?'), [
+    'lãi suất',
+    'vay',
+    'tiền',
+  ]);
+  assert.ok(nicheHits('Anthropic thử cách kiếm tiền mới từ AI').includes('ai'));
+});
+
+// trends-niche-v3: loại phim truyện review, nhưng không loại nhầm tin tài chính thật.
+test('excludeHit: loại phim truyện "trọn bộ / tổng tài / xuyên không"', () => {
+  assert.equal(
+    excludeHit('Thập Niên 70 Ai Bảo Làm Góa Phụ Là Khổ? Bà Đây Sống Sướng Như Tiên! | Full Trọn Bộ'),
+    'trọn bộ',
+  );
+  assert.equal(excludeHit('Say Rượu Đòi Cưới Tổng Tài Cô Gái Chỉ Muốn Kiếm Tiền Chữa Bệnh Cho Cha'), 'tổng tài');
+  assert.equal(excludeHit('Cô Bé Mở Cổng Xuyên Không Đến Thời Hiện Đại'), 'xuyên không');
+  // Ba từ khoá cấm thêm: sẽ loại nhầm tin tài chính thật.
+  assert.ok(!EXCLUDE.includes('thập niên'));
+  assert.ok(!EXCLUDE.includes('kiếm tiền'));
+  assert.ok(!EXCLUDE.includes('review'));
+  for (const t of [
+    'Lãi suất tiết kiệm thấp nhất thập niên',
+    'Lãi suất ngân hàng hôm nay ngày 26/11/2026',
+    'Tạo Ca Sĩ AI Kiếm Tiền Facebook & YouTube',
+    'Review thẻ tín dụng hoàn tiền tốt nhất 2026',
+  ]) {
+    assert.equal(excludeHit(t), null, `không được loại nhầm: ${t}`);
+  }
 });
 
 test('NICHE/EXCLUDE có đủ mục task yêu cầu', () => {

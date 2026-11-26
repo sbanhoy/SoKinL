@@ -28,7 +28,16 @@ export const NICHE = [
   'mô hình ngôn ngữ',
 ];
 
+// Từ khoá YẾU: đứng một mình KHÔNG đủ coi là ngách. "tiền" trúng cả phim truyện
+// ("kiếm tiền", "làm giàu"), sử Việt tạp nham; chỉ tính khi có từ mạnh đi kèm.
+export const WEAK = ['tiền'];
+
 export const EXCLUDE = [
+  // Phim truyện / review phim dài kỳ: hay trùng "tiền" nhưng không phải tin tài chính.
+  // KHÔNG thêm 'thập niên', 'kiếm tiền', 'review': loại nhầm tin thật.
+  'trọn bộ',
+  'tổng tài',
+  'xuyên không',
   'bóng đá',
   'bóng rổ',
   'phim',
@@ -115,8 +124,11 @@ export function matchKeywords(text, list) {
   return found;
 }
 
+// Từ yếu không tự mình xác nhận ngách: phải có ít nhất 1 từ mạnh đi kèm.
 export function nicheHits(text) {
-  return matchKeywords(text, NICHE);
+  const found = matchKeywords(text, NICHE);
+  const weak = new Set(WEAK.map(normalize));
+  return found.some((kw) => !weak.has(normalize(kw))) ? found : [];
 }
 
 export function excludeHit(text) {

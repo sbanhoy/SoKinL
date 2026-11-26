@@ -1,6 +1,6 @@
 ---
 loai: cong-cu
-cap_nhat: 2026-11-25
+cap_nhat: 2026-11-26
 nguon: kiểm Mac 25/11 ($WS/music-lib, ~/.agentvid, tools/vfx/footage/lib_audio.py, prep_asr.py), CLAUDE.md (PC) mục chuẩn sản xuất, kế hoạch v3 mục 3 và 7.2
 chu_so_huu: chi-huy
 ---
@@ -31,7 +31,7 @@ Tất cả chạy local, không tốn phí.
 - Lệch tiếng-hình dưới 40 ms. Giữ ngừng 120–300 ms giữa câu.
 - Anh PHẢI nghe bản cuối (Claude không nghe được âm thanh).
 
-## ace-step (CHỜ ANH XÁC NHẬN XOÁ)
+## ace-step (ĐÃ XOÁ 26/11, anh duyệt; tải lại bằng `tools/hf-fetch-ace-step.sh`)
 - Đường dẫn: `$WS/ace-step-local` (~10 GB, nằm ngoài git).
 - Là model sáng tác BÀI HÁT AI có lời. Chỉ dự án thử `work/framejam-slopcore` gọi tới.
 - Phụ đề karaoke của F1 (`fx_captions.py`) KHÔNG dùng ace-step.

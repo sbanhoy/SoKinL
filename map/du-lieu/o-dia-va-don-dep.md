@@ -1,6 +1,6 @@
 ---
 loai: du-lieu
-cap_nhat: 2026-11-25
+cap_nhat: 2026-11-26
 nguon: kế hoạch SoKinL v3 §7, ~/cleanup-2026-11-25.log, ~/claude-bridge/don-o-2511.sh, báo cáo đo ổ 24/11, df 25/11
 chu_so_huu: claude-chi-huy
 ---
@@ -15,6 +15,8 @@ chu_so_huu: claude-chi-huy
 | 24/11 | ~12 GiB (94%) | Trước khi dọn |
 | 25/11 07:06 | 36,76 GB | Sau lô A + xoá `~/ComfyUI`. Log `~/cleanup-2026-11-25.log` |
 | 25/11 chiều | ~32 GiB (84%) | `df -h /System/Volumes/Data`. Giảm do ghi mới (render, run). Phải kiểm lại mỗi lần |
+| 26/11 16:40 | 21 GiB | Tụt 11 GiB trong 1 ngày (render/run). disk-clean v0 dry-run chỉ thấy 0,10 GB |
+| 26/11 16:48 | 31 GiB | Xoá `ace-step-local` 10,5 GB (anh duyệt). Cache Brave/Zalo/CamScanner/Gemini bỏ vì app đang mở. Log `~/cleanup-2026-11-26.log` |
 
 Mục tiêu ≥40 GB trống. Chưa đạt. Lô B và lô C (xem dưới) chưa làm xong.
 
@@ -29,7 +31,7 @@ Mục tiêu ≥40 GB trống. Chưa đạt. Lô B và lô C (xem dưới) chưa 
 - Zalo media: chỉ dọn trong app Zalo, mục Cài đặt > Lưu trữ. Không `rm` tay. Không đụng `Database`. Dung lượng ghi trước đây ~10,6 GB: chưa xác minh; kế hoạch §7.2 đặt mục tiêu dọn khoảng 3 GB.
 - Adobe CC/Photoshop (~3,5 GB): anh gỡ bằng Adobe Uninstaller.
 - macOS 26.7.3 đã tải sẵn: cài xong thu 0–3 GB, có thể hơn (kế hoạch §7.2), máy khởi động lại. Anh bấm, em kiểm `launchctl list` và cổng 4317 sau đó.
-- `ace-step-local` (~10 GB): chờ anh xác nhận xoá. Cần lại thì tải lại ~8 GB.
+- `ace-step-local`: ĐÃ XOÁ 26/11 (anh duyệt). Cần lại thì `tools/hf-fetch-ace-step.sh` (~8 GB).
 - Lô B (R2): model faster-whisper trùng, `pnpm store prune`, review framejam đã đóng, history hyperframes cũ hơn 7 ngày, brew trùng. Chưa làm.
 - Hypit WhisperX (cổng 8765), python 3.9 và 3.11 site-packages: chưa xác minh ai dùng, giữ.
 

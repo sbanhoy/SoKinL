@@ -89,8 +89,16 @@ export function docIdMoc(root) {
   return ids;
 }
 
-// 5 dòng cuối sổ run (bỏ header). Thiếu file/sổ rỗng = null để mục ảnh chụp ghi "(chưa có sổ)".
-export function doc5RunCuoi(root) {
+// Dạng chuẩn của cột `finished` trong sổ run; dòng rỗng/sai dạng bị đẩy xuống cuối.
+const DANG_FINISHED = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/;
+
+// 5 run có `finished` MỚI NHẤT, giảm dần (sổ run thật không xếp theo thời gian: dòng 27/11
+// nằm giữa file, dòng 01/11 ở cuối, nên không được lấy 5 dòng cuối).
+// - Dòng `finished` rỗng/sai dạng xếp sau mọi dòng hợp lệ.
+// - Bằng `finished` (cùng giây): coi dòng nằm sau trong sổ là bản ghi mới hơn, nên được CHỌN trước;
+//   nhưng khi in vẫn theo thứ tự trong sổ để giữ nguyên định dạng/hành vi p42.
+// Thiếu file/sổ rỗng = null để mục ảnh chụp ghi "(chưa có sổ)".
+export function doc5RunMoiNhat(root) {
   let raw;
   try {
     raw = fs.readFileSync(path.join(root, ".agents/state/run-ledger.csv"), "utf8");
@@ -105,19 +113,46 @@ export function doc5RunCuoi(root) {
   if (iKet < 0) iKet = header.indexOf("result");
   if (iKet < 0) iKet = 5;
   const iNote = header.indexOf("note");
-  return dong.slice(1).slice(-5).map((l) => {
+  const iXong = header.indexOf("finished");
+  const hopLe = (s) => DANG_FINISHED.test(s);
+
+  const dongDuLieu = dong.slice(1).map((l, i) => {
     const c = l.split(",");
-    const id = (c[iId] ?? "").trim();
-    const ket = (c[iKet] ?? "").trim();
-    const note = (iNote >= 0 ? (c[iNote] ?? "") : "").trim().slice(0, CAT_NOTE);
-    return `  - ${id} · ${ket} · ${note}`.trimEnd();
+    return {
+      i,
+      finished: iXong >= 0 ? (c[iXong] ?? "").trim() : "",
+      id: (c[iId] ?? "").trim(),
+      ket: (c[iKet] ?? "").trim(),
+      note: (iNote >= 0 ? (c[iNote] ?? "") : "").trim().slice(0, CAT_NOTE),
+    };
   });
+
+  // Chọn: `finished` giảm dần, dòng hỏng xuống cuối, cùng giây thì dòng sau trong sổ trước.
+  const theoMoi = [...dongDuLieu].sort((a, b) => {
+    const aOk = hopLe(a.finished);
+    const bOk = hopLe(b.finished);
+    if (aOk !== bOk) return aOk ? -1 : 1;
+    if (aOk && a.finished !== b.finished) return a.finished < b.finished ? 1 : -1;
+    return b.i - a.i;
+  });
+
+  // In: vẫn `finished` giảm dần, nhưng cùng giây thì theo thứ tự trong sổ (giữ hành vi p42).
+  return theoMoi
+    .slice(0, 5)
+    .sort((a, b) => {
+      if (a.finished === b.finished) return a.i - b.i;
+      const aOk = hopLe(a.finished);
+      const bOk = hopLe(b.finished);
+      if (aOk !== bOk) return aOk ? -1 : 1;
+      return a.finished < b.finished ? 1 : -1;
+    })
+    .map((r) => `  - ${r.id} · ${r.ket} · ${r.note}`.trimEnd());
 }
 
 // Mục "## Ảnh chụp lúc tạo ca" — máy điền lúc `tao`, để ca khỏi tự đi khảo sát.
 export function mucAnhChup(root) {
   const moc = docIdMoc(root);
-  const runs = doc5RunCuoi(root);
+  const runs = doc5RunMoiNhat(root);
   const dong = [
     "## Ảnh chụp lúc tạo ca",
     `- Hàng đợi thật: ${demHangDoi(root)} task chờ`,

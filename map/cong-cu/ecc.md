@@ -1,7 +1,7 @@
 ---
 loai: cong-cu
 cap_nhat: 2026-11-27
-nguon: docs/research/dsh-ecc-hooks-0.2.2.md; ~/ECC (commit c05b2d6, v2.2.3) hooks/hooks.json + hooks.metadata.json; tools/dsh-ecc/*; dsh 0.2.2-rc.5 docs/subsystems/tools.md + dsh-tool-fs/README.md; check p43
+nguon: docs/research/dsh-ecc-hooks-0.2.2.md; ~/ECC (commit c05b2d6, v2.2.3) hooks/hooks.json + hooks.metadata.json; tools/dsh-ecc/*; dsh 0.2.2-rc.5 docs/subsystems/tools.md + dsh-tool-fs/README.md; check p43; check p45 + chạy thật 27/11/2026
 chu_so_huu: chi-huy
 ---
 # Cầu ECC → DSH (`tools/dsh-ecc`)
@@ -67,3 +67,28 @@ Kiểm chứng nạp patch (không mở phiên LLM):
 2. `dsh --profile headless --dump-config | grep ecc-bridge` phải rỗng.
 3. Xoá `.agents/state/dsh-ecc.jsonl` nếu không cần sổ cũ.
 Không sửa `cordis.yml` (DSH tự ghi lại `[]` mỗi lần boot).
+
+## Kho nhớ (P3.3, 27/11)
+
+Bọc CLI của `~/ECC` bằng `tools/brain/ecc.sh` (đặt `ECC_MEMORY_HARNESS=sokinl` mặc định, thiếu
+`~/ECC` thì exit 2). **Vì sao không `npm i -g`:** bản `-g` cần mạng + ghi ngoài workspace, còn
+`~/ECC` đã có sẵn commit `c05b2d6`; bọc bằng script giữ đường cập nhật một chỗ, task nào cũng gọi
+được mà không đụng `PATH` của máy.
+
+Kho nhớ nằm ở `<repo>/.ecc/memory` (đã vào `.gitignore`, chưa commit ở giai đoạn này). Đổi chỗ
+bằng `ECC_MEMORY_PROJECT_ROOT`.
+
+Lệnh nhập lại (idempotent, khử trùng bằng tag `h-<8 hex>` của sha256 văn bản chuẩn hoá):
+
+```bash
+node tools/brain/import-learnings.mjs --dry --json   # đếm trước
+node tools/brain/import-learnings.mjs --json         # lưu thật
+bash tools/brain/ecc.sh memory search "render" --limit 3
+```
+
+Nguồn: mọi `learnings.md` (bỏ `node_modules`, `.git`, `history`, `_archive`, `.ecc`), mỗi khối
+`## ` trong `.agents/evolve/LEDGER.md`, và `*.md` trong auto-memory `~/.claude/projects/…/memory`
+(trừ `MEMORY.md`). Mục giống khoá (`sk-…`, `Bearer …`, `ghp_`, `AKIA…`, `-----BEGIN`) bị bỏ, chỉ đếm.
+
+**Đã nhập 27/11/2026:** 24 file nguồn → 48 mục, 0 trùng, 0 khoá, lưu 48. Chạy lại: 48 trùng, 0 lưu mới.
+`memory doctor` PASS (48 memories, 0 invalid).

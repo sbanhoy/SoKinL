@@ -269,6 +269,53 @@ test("ảnh chụp: thiếu sổ run và thiếu thư mục phiếu thì ghi (ch
   assert.ok(text.includes("- Hàng đợi thật: 0 task chờ"), "thiếu hàng đợi = 0");
 });
 
+// ---- p44: 5 run MỚI NHẤT theo cột `finished`, không phải 5 dòng cuối file ----
+
+test("ảnh chụp: sổ xáo thứ tự thì lấy 5 run có finished mới nhất, mới nhất đứng trước", () => {
+  const root = mkroot();
+  // Cố ý xáo: run mới nhất nằm giữa, run cũ nhất nằm cuối, có dòng finished rỗng và dòng sai dạng.
+  const dong = [
+    "id,started,finished,sec,exit,result_status,qc_pass,qc_total,note",
+    "moi-3,2026-11-27 12:00:00,2026-11-27 12:30:00,1,0,done,1,1,",
+    "moi-1,2026-11-27 14:00:00,2026-11-27 14:30:00,1,0,done,1,1,",
+    "cu-a,2026-11-01 10:00:00,2026-11-01 10:30:00,1,0,done,1,1,",
+    "moi-5,2026-11-26 09:00:00,2026-11-26 09:30:00,1,0,failed,0,1,",
+    "moi-2,2026-11-27 13:00:00,2026-11-27 13:30:00,1,0,done,1,1,",
+    "hong,2026-11-27 15:00:00,,1,0,missing,,,",
+    "moi-4,2026-11-27 11:00:00,2026-11-27 11:30:00,1,0,done,1,1,",
+    "cu-b,2026-10-20 10:00:00,2026-10-20 10:30:00,1,0,done,1,1,",
+    "sai-dang,2026-11-27 16:00:00,27/11/2026 16:30,1,0,done,1,1,",
+    "cu-c,2026-10-21 10:00:00,2026-10-21 10:30:00,1,0,done,1,1,",
+  ];
+  fs.writeFileSync(path.join(root, ".agents/state/run-ledger.csv"), dong.join("\n") + "\n");
+  const r = run(root, ["tao", "--shadow", "--now", "2026-11-27T17:00:00+07:00"]);
+  assert.equal(r.code, 0);
+  const text = fs.readFileSync(path.join(root, ".agents/tasks", `${r.json.id}.md`), "utf8");
+  const sec = text.split("## Ảnh chụp lúc tạo ca")[1].split("\n## ")[0];
+  const got = sec
+    .split("\n")
+    .filter((l) => l.startsWith("  - moi-") || l.startsWith("  - cu-") || l.startsWith("  - hong") || l.startsWith("  - sai-dang"))
+    .map((l) => l.slice(4).split(" · ")[0]);
+  assert.deepEqual(got, ["moi-1", "moi-2", "moi-3", "moi-4", "moi-5"], `thứ tự sai: ${got.join(" ")}`);
+  assert.equal(got.length, 5, "đúng 5 dòng");
+  for (const x of ["cu-a", "cu-b", "cu-c", "hong", "sai-dang"]) {
+    assert.ok(!text.includes(`  - ${x} ·`), `lọt dòng ${x}`);
+  }
+});
+
+test("ảnh chụp: finished bằng nhau thì giữ nguyên thứ tự trong sổ (không đảo), vẫn đúng 5 dòng", () => {
+  const root = mkroot();
+  mkAnhChup(root, { soRun: 7 });
+  const r = run(root, ["tao", "--shadow", "--now", "2026-11-27T10:00:00+07:00"]);
+  assert.equal(r.code, 0);
+  const text = fs.readFileSync(path.join(root, ".agents/tasks", `${r.json.id}.md`), "utf8");
+  const dong = text.split("\n").filter((l) => l.startsWith("  - ledgerid-"));
+  assert.deepEqual(
+    dong.map((l) => l.slice(4, 15)),
+    ["ledgerid-03", "ledgerid-04", "ledgerid-05", "ledgerid-06", "ledgerid-07"],
+  );
+});
+
 test("task sinh ra ngắn: ≤ 90 dòng kể cả khi sổ run dài", () => {
   const root = mkroot();
   mkAnhChup(root, { soRun: 50, note: "n".repeat(300) });

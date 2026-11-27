@@ -154,3 +154,6 @@ kits/fixture-tech-sparse-9x16/
 .agents/config/*.bak-*
 *.bak-p03-*
 /NOW.md
+
+# P3.3 (27/11/2026): kho nhớ ECC — chưa vào git ở giai đoạn này
+.ecc/

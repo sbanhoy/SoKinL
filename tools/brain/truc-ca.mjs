@@ -1,0 +1,210 @@
+#!/usr/bin/env node
+// truc-ca.mjs — máy sinh task cho DSH trực ca chạy SHADOW (bậc 1, plan sokinl-tu-chay).
+//
+// Bước này CHỈ sinh task `truc-ca-<YYYYMMDD>-<HHMM>` vào `.agents/tasks/`; chưa nối vào tick
+// (để sau S0), chưa gọi run-task, chưa chạy DSH. Ca trực chạy shadow: mọi đề xuất của ca nằm
+// trong thư mục riêng của ca (`.agents/night-queue-shadow/<id>/`, `.agents/decisions/shadow-truc-ca/<id>/`),
+// không vào hàng đợi thật.
+//
+// Dùng: node tools/brain/truc-ca.mjs tao --shadow [--root <ws>] [--now <ISO>]
+//   --root  mặc định là repo chứa script; test luôn dùng thư mục tạm.
+//   --now   mặc định bây giờ; ngày/giờ tính theo múi giờ máy (TZ).
+//
+// Stdout đúng MỘT dòng JSON. Mã thoát:
+//   0 = xong (kể cả STOP/BRAIN_OFF: không làm gì)
+//   1 = trùng id
+//   2 = sai tham số / thiếu --shadow (chưa bật L1)
+//   3 = chạm trần 6 ca/ngày
+//
+// Chỉ module có sẵn của Node. Không mạng, không LLM, không đọc file khoá.
+// Task: .agents/tasks/p39-truc-ca-shadow-2711.md
+
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const WS_ROOT = path.resolve(HERE, "..", "..");
+const TRAN_NGAY = 6; // trần cứng 6 ca/ngày (thẻ vai truc-ca)
+const SO_CA = ".agents/state/truc-ca.jsonl";
+
+// Thân task được sinh, giữ NGUYÊN VĂN theo task p39. Chỉ thay <id>, <ngay>, <DÒNG KẾ HOẠCH>.
+const THAN_TASK = [
+  "## Vai",
+  "Bạn là DSH trực ca, bậc 1. Đọc `.agents/roles/truc-ca/CARD.md` rồi `NOW.md` trước mọi việc. Đây là ca SHADOW: chỉ đề xuất, không giao việc thật, không chạy task nào.",
+  "",
+  "## Đầu vào (chỉ đọc)",
+  "- <DÒNG KẾ HOẠCH>",
+  '- Lộ trình `map/kenh/lo-trinh.md` (bảng "## Mốc"), hàng đợi thật `.agents/night-queue/` (đừng đề xuất trùng), 20 dòng cuối `.agents/state/run-ledger.csv`, mẫu task `.agents/task-template.md`, danh mục phiếu `.agents/decisions/schema.json`.',
+  "",
+  "## Đầu ra (chỉ ghi trong write_scope)",
+  "- 0–3 task đề xuất, mỗi task một file `.agents/night-queue-shadow/<id>/<ten-ngan>.md` theo mẫu task. Meta bắt buộc: `risk=R0` hoặc `R1`, `approved_by=truc-ca`, `muc_tieu_cha=<ID có thật trong bảng Mốc>`, `timeout_min` 1–60, `write_scope` hẹp (đường tương đối, không `..`, không đụng `.agents/config`, `.agents/decisions`, `.agents/roles`, `tools/night/checks`, `sokinl-ai`, `skills/minimal-talking-head`, `AGENTS.md`), ít nhất một `qc=` đo được và không có lệnh xoá/mạng/push/launchctl.",
+  "- 0–2 phiếu cho việc vượt R1, mỗi phiếu một file `.agents/decisions/shadow-truc-ca/<id>/<ten-ngan>.json`: `loai` có trong schema, `options` đúng danh mục của loại đó, `mac_dinh` là `hoan`, `chon_dsh` là phương án bạn chọn, `nguoi_tao` là `dsh-truc-ca`. Phiếu `giao-task` chỉ trỏ task đã có trong `.agents/tasks/`.",
+  "- Không có việc đáng làm thì không đề xuất gì; đó là kết quả hợp lệ.",
+  '- RESULT.md: mỗi task/phiếu một dòng "vì sao", thêm các việc đã cân nhắc nhưng bỏ và lý do.',
+  "",
+  "## Cấm",
+  "Không ghi `.agents/night-queue/` thật, `.agents/decisions/pending/`, không sửa code, không chạy task đề xuất, không gọi run-task, không đọc file khoá.",
+].join("\n");
+
+const pad = (n) => String(n).padStart(2, "0");
+
+// Ngày/giờ theo múi giờ máy (node tự dùng TZ của process).
+export function phanNgay(d) {
+  return {
+    ngay: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`,
+    ngayKhongGach: `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`,
+    gio: `${pad(d.getHours())}${pad(d.getMinutes())}`,
+  };
+}
+
+export function dongKeHoach(root, ngay) {
+  const file = path.join(root, ".agents/state/team", `ke-hoach-${ngay}.json`);
+  if (fs.existsSync(file)) {
+    return `Kế hoạch ngày của Team nền: \`.agents/state/team/ke-hoach-${ngay}.json\` (bám theo nó).`;
+  }
+  return "Hôm nay không có kế hoạch ngày: chỉ đề xuất việc nền M-NEN.";
+}
+
+export function noiDungTask({ id, iso, ngay, keHoach }) {
+  const meta = [
+    "<!-- meta",
+    "mode=accept-edits",
+    "effort=medium",
+    "timeout_min=20",
+    "risk=R1",
+    "approved_by=tick",
+    "resource=normal",
+    "subagents=no",
+    `approved_at=${iso}`,
+    "map_note=map/phong-ban/truc-ca.md",
+    "muc_tieu_cha=M-NEN",
+    `write_scope=.agents/night-queue-shadow/${id}/**`,
+    `write_scope=.agents/decisions/shadow-truc-ca/${id}/**`,
+    `write_scope=.agents/runs/${id}/**`,
+    `qc=node tools/night/checks/check-truc-ca-output.mjs --queue .agents/night-queue-shadow/${id} --phieu .agents/decisions/shadow-truc-ca/${id}`,
+    "-->",
+  ].join("\n");
+  const than = THAN_TASK.replaceAll("<id>", id).replaceAll("<ngay>", ngay).replaceAll("<DÒNG KẾ HOẠCH>", keHoach);
+  return `# Task: DSH trực ca (shadow) ${id}\n\n${meta}\n\n${than}\n`;
+}
+
+// Đếm số ca đã sinh trong ngày (dòng sổ có ngay = hôm nay). Dòng hỏng bị bỏ qua.
+export function demCaTrongNgay(root, ngay) {
+  let raw;
+  try {
+    raw = fs.readFileSync(path.join(root, SO_CA), "utf8");
+  } catch {
+    return 0;
+  }
+  let n = 0;
+  for (const line of raw.split(/\r?\n/)) {
+    const s = line.trim();
+    if (!s) continue;
+    try {
+      const j = JSON.parse(s);
+      if (j && j.ngay === ngay) n++;
+    } catch {
+      /* dòng hỏng: bỏ qua */
+    }
+  }
+  return n;
+}
+
+function traJson(obj, code) {
+  process.stdout.write(`${JSON.stringify(obj)}\n`);
+  return code;
+}
+
+// tao(opts) chạy đúng thứ tự kiểm của hợp đồng CLI; trả mã thoát, in đúng một dòng JSON.
+export function tao(opts = {}) {
+  const root = path.resolve(opts.root || WS_ROOT);
+  const nowArg = opts.now || null;
+  let d = new Date();
+  if (nowArg !== null) {
+    d = new Date(nowArg);
+    if (Number.isNaN(d.getTime())) return traJson({ ok: false, ly_do: "sai-tham-so" }, 2);
+  }
+
+  // 1. STOP / BRAIN_OFF: không làm gì, không ghi file, không ghi sổ.
+  if (fs.existsSync(path.join(root, ".agents/STOP"))) return traJson({ ok: false, ly_do: "STOP" }, 0);
+  if (fs.existsSync(path.join(root, ".agents/BRAIN_OFF"))) return traJson({ ok: false, ly_do: "BRAIN_OFF" }, 0);
+
+  // 2. Chưa bật L1 (thiếu --shadow) và tham số lạ.
+  if (opts.shadow !== true) return traJson({ ok: false, ly_do: "chua-bat-L1" }, 2);
+  if ((opts.lenh || "") !== "tao") return traJson({ ok: false, ly_do: "sai-tham-so" }, 2);
+  for (const a of opts.la || []) {
+    if (!["--shadow", "--root", "--now"].includes(a)) return traJson({ ok: false, ly_do: "sai-tham-so" }, 2);
+  }
+
+  // 3. id + trần ngày.
+  const { ngay, ngayKhongGach, gio } = phanNgay(d);
+  const id = `truc-ca-${ngayKhongGach}-${gio}`;
+  if (demCaTrongNgay(root, ngay) >= TRAN_NGAY) return traJson({ ok: false, ly_do: "tran-ngay" }, 3);
+
+  // 4. Trùng id.
+  const taskRel = `.agents/tasks/${id}.md`;
+  const taskAbs = path.join(root, taskRel);
+  if (fs.existsSync(taskAbs)) return traJson({ ok: false, ly_do: "trung-id" }, 1);
+
+  // 5. Ghi task + nối sổ.
+  const iso = d.toISOString();
+  const noiDung = noiDungTask({ id, iso, ngay, keHoach: dongKeHoach(root, ngay) });
+  try {
+    fs.mkdirSync(path.dirname(taskAbs), { recursive: true });
+    fs.writeFileSync(taskAbs, noiDung, { flag: "wx" });
+  } catch (e) {
+    if (e && e.code === "EEXIST") return traJson({ ok: false, ly_do: "trung-id" }, 1);
+    throw e;
+  }
+  const soAbs = path.join(root, SO_CA);
+  fs.mkdirSync(path.dirname(soAbs), { recursive: true });
+  const dong = `${JSON.stringify({ at: iso, ngay, id, shadow: true })}\n`;
+  if (fs.existsSync(soAbs)) {
+    const cu = fs.readFileSync(soAbs, "utf8");
+    fs.appendFileSync(soAbs, cu.length && !cu.endsWith("\n") ? `\n${dong}` : dong);
+  } else {
+    fs.writeFileSync(soAbs, dong);
+  }
+  return traJson({ ok: true, id, task: taskRel, shadow: true }, 0);
+}
+
+export function parseCli(argv) {
+  const o = { la: [], lenh: null, shadow: false, root: null, now: null, loi: null };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === "--shadow") {
+      o.shadow = true;
+      o.la.push(a);
+    } else if (a === "--root" || a === "--now") {
+      const v = argv[++i];
+      if (v === undefined) {
+        o.loi = `thiếu giá trị cho ${a}`;
+        return o;
+      }
+      if (a === "--root") o.root = v;
+      else o.now = v;
+      o.la.push(a);
+    } else if (a.startsWith("-")) {
+      o.loi = `cờ lạ: ${a}`;
+      o.la.push(a);
+      return o;
+    } else if (o.lenh === null) {
+      o.lenh = a;
+    } else {
+      o.loi = `tham số lạ: ${a}`;
+      return o;
+    }
+  }
+  return o;
+}
+
+function main() {
+  const o = parseCli(process.argv.slice(2));
+  if (o.loi) return traJson({ ok: false, ly_do: "sai-tham-so" }, 2);
+  return tao(o);
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  process.exit(main());
+}

@@ -59,7 +59,7 @@ Lưu ý: plist vẫn nằm trong `~/Library/LaunchAgents/`. Muốn dừng lại:
 ## Job chưa có hoặc đã chết
 | Job | Trạng thái |
 |---|---|
-| `night-run` (ca đêm, brief sáng) | ĐÃ CÀI 27/11 (anh duyệt): `com.sokinl.night-run` 23:30 hằng ngày, từ mẫu `tools/night/com.sokinl.night-run.plist.example`; hàng đợi rỗng thì không làm gì |
+| `night-run` (ca đêm, brief sáng) | ĐÃ CÀI 27/11 (anh duyệt): `com.sokinl.night-run` 23:30 hằng ngày, từ mẫu `tools/night/com.sokinl.night-run.plist.example`; hàng đợi rỗng thì không làm gì. Kiểm trước như run-task: thiếu/sai `muc_tieu_cha` → `.blocked/`; gậy ở người khác → bỏ đêm đó (27/11) |
 | Job lấy trend / quét trend | Chưa có. Chưa xác minh có script nào |
 | `com.sokinl.icloud-keepalive` | Disabled, script mất |
 | `com.sokinl.agy-worker` | Disabled, cầu Gemini chết |

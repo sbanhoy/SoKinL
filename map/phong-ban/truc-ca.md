@@ -37,6 +37,14 @@ Người phán đoán thường ngày khi không ai mở chat. Thẻ vai `$WS/.a
 - Đọc khoá ([[bi-mat]]), đụng [[vung-cam]].
 - Có `.agents/STOP` hoặc `.agents/BRAIN_OFF`: không làm gì.
 
+## Máy sinh ca (27/11)
+- Lệnh: `node tools/brain/truc-ca.mjs tao --shadow [--root <ws>] [--now <ISO>]`. Stdout đúng một dòng JSON; exit 0 xong, 1 trùng id, 2 sai tham số/thiếu `--shadow`, 3 chạm trần.
+- Trần cứng 6 ca/ngày, đếm theo sổ append-only `.agents/state/truc-ca.jsonl` (mỗi dòng `{at, ngay, id, shadow}`).
+- Id `truc-ca-<YYYYMMDD>-<HHMM>` theo giờ máy; task ghi vào `.agents/tasks/<id>.md`, `muc_tieu_cha=M-NEN`, `approved_by=tick`.
+- Đầu ra của ca nằm trong thư mục shadow riêng: `.agents/night-queue-shadow/<id>/` (task đề xuất) + `.agents/decisions/shadow-truc-ca/<id>/` (phiếu). Không ghi hàng đợi thật.
+- Bộ kiểm đầu ra của ca: `node tools/night/checks/check-truc-ca-output.mjs --queue ... --phieu ...`; cổng của máy sinh ca: `bash tools/night/checks/check-p39-truc-ca-shadow-2711.sh`.
+- Có `.agents/STOP` hoặc `.agents/BRAIN_OFF` thì máy sinh ca không làm gì. **Chưa nối tick** (sau S0).
+
 ## Khi kẹt
 - Không có kế hoạch ngày: dùng kế hoạch hôm trước, rồi kế hoạch tuần; không có gì thì chỉ `M-NEN`.
 - Fail lần 2: phiếu `fail2`, không thử lần 3.

@@ -3,6 +3,10 @@
 #   night-run.sh [--queue .agents/night-queue] [--max-tasks 8] [--max-minutes 360] [--dry-run]
 # Mỗi task chạy đúng MỘT lần: dsh headless → verify-task.sh → result-check.mjs → ghi sổ → .done/.failed.
 # risk=high hoặc R3 không chạy, chuyển .blocked/ chờ anh duyệt. Có .agents/STOP thì dừng ngay.
+# Kiểm trước như run-task.sh (27/11): task thiếu/sai muc_tieu_cha → .blocked/ (chạy lại bộ kiểm có khoá
+#   tools/night/checks/check-parent-goal.mjs); gậy còn hạn ở tay người khác → bỏ đêm đó, không chuyển file.
+# Móc test: NIGHTRUN_DSH (đường DSH), NIGHTRUN_WAIT_LIMIT (giây chờ phiên khác, mặc định 600),
+#   NIGHTRUN_ENFORCE=0 (chỉ cảnh báo thay vì chặn).
 # --dry-run: chỉ in kế hoạch, không gọi LLM, không chuyển file, không ghi sổ.
 set -u
 
@@ -11,10 +15,13 @@ ROOT="$(cd "$SELF_DIR/../.." && pwd)"
 export PATH="/opt/homebrew/bin:$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
 export LANG="en_US.UTF-8" LC_ALL="en_US.UTF-8"
 
-DSH="/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh"
+DSH="${NIGHTRUN_DSH:-/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh}"
 CFG="$ROOT/.agents/config/dsh-headless-cc.yml"
 LEDGER="$ROOT/.agents/state/run-ledger.csv"
 STOP_FILE="$ROOT/.agents/STOP"
+BATON="$ROOT/.agents/state/baton.json"
+WAIT_LIMIT="${NIGHTRUN_WAIT_LIMIT:-600}"
+ENFORCE="${NIGHTRUN_ENFORCE:-1}"
 
 QUEUE="$ROOT/.agents/night-queue"
 MAX_TASKS=8
@@ -41,6 +48,7 @@ case "$MAX_TASKS" in ''|*[!0-9]*) echo "night-run: --max-tasks phải là số n
 case "$MAX_MINUTES" in ''|*[!0-9]*) echo "night-run: --max-minutes phải là số nguyên dương" >&2; exit 2 ;; esac
 [ "$MAX_TASKS" -ge 1 ] || { echo "night-run: --max-tasks >= 1" >&2; exit 2; }
 [ "$MAX_MINUTES" -ge 1 ] || { echo "night-run: --max-minutes >= 1" >&2; exit 2; }
+case "$WAIT_LIMIT" in ''|*[!0-9]*) echo "night-run: NIGHTRUN_WAIT_LIMIT phải là số nguyên >= 0, dùng 600" >&2; WAIT_LIMIT=600 ;; esac
 
 case "$QUEUE" in
   /*) : ;;
@@ -101,18 +109,18 @@ other_headless() {
   done
 }
 
-# Trước mỗi task: nếu có phiên headless khác thì chờ tối đa 10 phút rồi vẫn chạy.
+# Trước mỗi task: nếu có phiên headless khác thì chờ tối đa NIGHTRUN_WAIT_LIMIT giây rồi vẫn chạy.
 # Trả 1 khi thấy .agents/STOP trong lúc chờ (dừng hàng đợi).
 wait_for_other_headless() {
   waited=0
-  limit=600
+  limit="$WAIT_LIMIT"
   interval=15
   pids="$(other_headless)"
   if [ -z "${pids// /}" ]; then
     echo "night-run: không có phiên dsh headless khác — chạy task ngay."
     return 0
   fi
-  echo "night-run: thấy phiên dsh headless khác đang chạy (pid: $pids) — chờ tối đa 10 phút để tránh 2 phiên cùng sửa một vùng."
+  echo "night-run: thấy phiên dsh headless khác đang chạy (pid: $pids) — chờ tối đa ${limit}s để tránh 2 phiên cùng sửa một vùng."
   while [ "$waited" -lt "$limit" ]; do
     if [ -f "$STOP_FILE" ]; then
       echo "night-run: thấy $STOP_FILE trong lúc chờ phiên khác — dừng hàng đợi."
@@ -127,8 +135,47 @@ wait_for_other_headless() {
     fi
     echo "night-run: vẫn còn phiên khác (pid: $pids) — đã chờ ${waited}s/${limit}s."
   done
-  echo "night-run: chờ đủ 10 phút nhưng phiên khác vẫn chạy (pid: $pids) — vẫn chạy tiếp, ghi rõ trong sổ."
+  echo "night-run: chờ đủ ${limit}s nhưng phiên khác vẫn chạy (pid: $pids) — vẫn chạy tiếp, ghi rõ trong sổ."
   return 0
+}
+
+# Cửa muc_tieu_cha: dùng lại bộ kiểm có khoá, chỉ đưa đúng file task vào thư mục tạm.
+# Đường dẫn phải resolve symlink (pwd -P): bộ kiểm tự chạy main() bằng cách so process.argv[1]
+# với import.meta.url, nên /var/... (chưa resolve) sẽ khớp sai và bộ kiểm thoát 0 mà không kiểm gì.
+# Trả 0 = task hợp lệ, khác 0 = thiếu/sai muc_tieu_cha (hoặc bộ kiểm không chạy được).
+CHECK_PARENT="$(cd "$ROOT/tools/night/checks" 2>/dev/null && pwd -P)/check-parent-goal.mjs"
+LO_TRINH="$(cd "$ROOT/map/kenh" 2>/dev/null && pwd -P)/lo-trinh.md"
+
+parent_goal_ok() {
+  pg_dir="$(mktemp -d)" || return 2
+  cp "$1" "$pg_dir/" 2>/dev/null
+  node "$CHECK_PARENT" --since 2000-01-01 \
+    --dir "$pg_dir" --lo-trinh "$LO_TRINH" > "$pg_dir/out.txt" 2>&1
+  pg_rc=$?
+  [ "$pg_rc" -eq 0 ] || cat "$pg_dir/out.txt"
+  rm -rf "$pg_dir"
+  return "$pg_rc"
+}
+
+# Người đang giữ gậy còn hạn; rỗng = gậy trống (file thiếu/hỏng/hết hạn cũng là trống).
+baton_holder() {
+  [ -f "$BATON" ] || return 0
+  node -e '
+    try {
+      const b = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+      const live = b.until && Date.parse(b.until) > Date.now();
+      process.stdout.write(live ? String(b.holder || "") : "");
+    } catch {}
+  ' "$BATON" 2>/dev/null
+}
+
+# Người được chạy khi gậy còn hạn: tick, night-run, hoặc đúng $BATON_AS.
+baton_allows() {
+  holder="$1"
+  [ -n "$holder" ] || return 0
+  case "$holder" in tick|night-run) return 0 ;; esac
+  [ -n "${BATON_AS:-}" ] && [ "$holder" = "$BATON_AS" ] && return 0
+  return 1
 }
 
 now="$(date +%s)"
@@ -155,7 +202,11 @@ if [ "$DRY" -eq 1 ]; then
   if [ -z "${dry_pids// /}" ]; then
     echo "night-run: tình trạng phiên khác: không có dsh headless nào khác đang chạy — chạy thật sẽ vào việc ngay."
   else
-    echo "night-run: tình trạng phiên khác: đang có dsh headless chạy (pid: $dry_pids) — chạy thật sẽ chờ tối đa 10 phút trước mỗi task."
+    echo "night-run: tình trạng phiên khác: đang có dsh headless chạy (pid: $dry_pids) — chạy thật sẽ chờ tối đa ${WAIT_LIMIT}s trước mỗi task."
+  fi
+  dry_holder="$(baton_holder)"
+  if [ -n "$dry_holder" ] && ! baton_allows "$dry_holder"; then
+    echo "night-run: gậy đang ở '$dry_holder' — chạy thật sẽ bỏ đêm nay, không chuyển file nào."
   fi
   i=0
   for f in ${tasks[@]+"${tasks[@]}"}; do
@@ -166,6 +217,9 @@ if [ "$DRY" -eq 1 ]; then
     tmin="$(meta_val "$f" timeout_min)"; [ -n "$tmin" ] || tmin=45
     if is_r3 "$risk"; then
       printf '  [%d] %s · risk=%s · %s phút → CHẶN: chuyển %s/.blocked/ chờ anh duyệt\n' \
+        "$i" "$name" "$risk" "$tmin" "$QUEUE"
+    elif ! parent_goal_ok "$f" >/dev/null 2>&1; then
+      printf '  [%d] %s · risk=%s · %s phút → CHẶN: thiếu/sai muc_tieu_cha, chuyển %s/.blocked/\n' \
         "$i" "$name" "$risk" "$tmin" "$QUEUE"
     elif [ "$tmin" -gt "$MAX_MINUTES" ] 2>/dev/null; then
       printf '  [%d] %s · risk=%s · %s phút → KHÔNG CHẠY: vượt trần tổng %s phút\n' \
@@ -181,6 +235,20 @@ fi
 
 mkdir -p "$QUEUE/.running" "$QUEUE/.done" "$QUEUE/.failed" "$QUEUE/.blocked" || exit 2
 mkdir -p "$ROOT/.agents/runs" "$(dirname "$LEDGER")" || exit 2
+
+# Cửa gậy: một lần, ngay sau khi tạo thư mục, trước vòng chạy. Gậy ở người khác thì bỏ đêm nay.
+holder="$(baton_holder)"
+if [ -n "$holder" ] && ! baton_allows "$holder"; then
+  if [ "$ENFORCE" = "0" ]; then
+    echo "night-run: CẢNH BÁO gậy đang ở '$holder' (không phải tick/night-run/\$BATON_AS) — NIGHTRUN_ENFORCE=0 nên vẫn chạy."
+  else
+    echo "night-run: gậy đang ở '$holder' — không phải lượt của night-run, bỏ đêm nay (không chuyển file, không gọi DSH)."
+    node "$ROOT/tools/night/brief.mjs" || echo "night-run: brief.mjs lỗi (xem ở trên), không chặn hàng đợi."
+    echo "night-run: xong."
+    exit 0
+  fi
+fi
+
 [ -f "$LEDGER" ] || printf 'id,started,finished,sec,exit,result_status,qc_pass,qc_total,note\n' > "$LEDGER"
 [ -x "$DSH" ] || { echo "night-run: không thấy DSH CLI ở $DSH" >&2; exit 2; }
 
@@ -209,6 +277,18 @@ for f in ${tasks[@]+"${tasks[@]}"}; do
       "$id" "$(date '+%F %T')" "$risk" > "$QUEUE/.blocked/$id.blocked.json"
     echo "[$((ran+1))] $name — CHẶN risk=$risk, chuyển .blocked/ (cần anh duyệt)"
     continue
+  fi
+
+  if ! parent_goal_ok "$f"; then
+    if [ "$ENFORCE" = "0" ]; then
+      echo "[$((ran+1))] $name — CẢNH BÁO muc_tieu_cha thiếu/sai, NIGHTRUN_ENFORCE=0 nên vẫn chạy."
+    else
+      mv "$f" "$QUEUE/.blocked/$name"
+      printf '{"task":"%s","at":"%s","reason":"thiếu/sai muc_tieu_cha — không chạy tự động, chờ quản lý sửa task"}\n' \
+        "$id" "$(date '+%F %T')" > "$QUEUE/.blocked/$id.blocked.json"
+      echo "[$((ran+1))] $name — CHẶN muc_tieu_cha thiếu/sai, chuyển .blocked/"
+      continue
+    fi
   fi
 
   wait_for_other_headless || break

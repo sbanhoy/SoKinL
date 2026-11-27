@@ -7,10 +7,12 @@
 
 | Tầng | Ai | Làm | Không làm |
 |---|---|---|---|
-| Chủ | Anh Long | Ra mục tiêu, duyệt việc R3, xem báo cáo sáng | Không phải nhìn log, không phải nhắc quy trình |
-| Quản lý | Claude PC điều phối; Claude Mac làm tại chỗ khi PC giao. Một thời điểm chỉ một bản giao việc cho DSH | Viết spec + bộ kiểm TRƯỚC khi giao; duyệt R1–R2; đọc RESULT; soi ảnh/diff; quyết lên live; báo cáo | Không tự thi công việc khối lượng lớn; không duyệt thay anh việc R3 |
+| Chủ | Anh Long | Ra mục tiêu, duyệt việc R3b, xem báo cáo sáng | Không phải nhìn log, không phải nhắc quy trình |
+| Quản lý | Claude PC điều phối; Claude Mac làm tại chỗ khi PC giao. Một thời điểm chỉ một bản giao việc cho DSH | Viết spec + bộ kiểm TRƯỚC khi giao; duyệt R1–R2; đọc RESULT; soi ảnh/diff; quyết lên live; báo cáo | Không tự thi công việc khối lượng lớn; không duyệt thay anh việc R3b |
 | Thi công | DSH headless (Mac) | Đọc task, sửa mã, chạy QC, ghi RESULT | Không tự mở rộng `write_scope`; không lên live; không tự duyệt; không sửa bộ kiểm |
 | Máy | Script (`tools/**`, launchd) | Render, QC, CI, sao lưu, phát hành, báo cáo | — |
+
+Bậc quyết nền (anh duyệt plan 26/11/2026): DSH trực ca (bậc 1), Claude Team Opus nền (bậc 2), Fable (bậc 3). Xem AGENTS.md §0 và `map/phong-ban/{truc-ca,team-nen,fable-quyet}.md`.
 
 Claude giao DSH qua `~/claude-bridge/run-task.sh <id>` (detached) rồi `verify-task.sh <id>`.
 Wrapper tự ghi RESULT dự phòng (`fallback-result.mjs`), sổ run (`ledger-sync.mjs` → `run-ledger.csv`), sổ token (`token-log.mjs` → `token-usage.csv`); `verify-task` từ chối khi bộ kiểm bị sửa (`gate-lock`). Mỗi lần chạy là session mới, không ký ức → mọi ngữ cảnh nằm trong file.
@@ -20,11 +22,15 @@ Wrapper tự ghi RESULT dự phòng (`fallback-result.mjs`), sổ run (`ledger-s
 | Bậc | Ví dụ | Ai duyệt | Điều kiện |
 |---|---|---|---|
 | R0 | Đọc, đo, kiểm kê, viết báo cáo | Tự động | Chỉ ghi vào `.agents/reports/**`, `.agents/runs/**`, `tmp/**` |
-| R1 | Sửa mã/tài liệu trong workspace, lùi được, chưa lộ ra người dùng (đường dẫn riêng, cờ tắt) | Claude | Có `write_scope`, có `qc=`, có điểm lùi |
-| R2 | Đổi thứ người dùng thấy trên live nhưng lùi được bằng MỘT lệnh | Claude, **chỉ khi** anh đã có lệnh đứng cho sản phẩm đó (ghi ở `.agents/inbox/claude/LENH-*.md`) | CI xanh + bộ kiểm độc lập xanh + ảnh bằng chứng + `release.sh` (tự lùi khi kiểm sau phát hành đỏ) |
-| R3 | Đăng bài, chi tiền/credit, xoá dữ liệu, đổi bảo mật/domain/tunnel/plist, gửi tin cho người ngoài | **Chỉ anh**, từng lần | Claude chuẩn bị sẵn, anh bấm |
+| R1 | Sửa mã/tài liệu trong workspace, lùi được, chưa lộ ra người dùng (đường dẫn riêng, cờ tắt) | DSH trực ca, bằng kiểm máy (`qc=` + `verify-task`); chỉ huy khi cầm gậy | Có `write_scope`, có `qc=`, có điểm lùi |
+| R2 | Đổi thứ người dùng thấy trên live nhưng lùi được bằng MỘT lệnh | Claude Team Opus nền (chỉ huy khi cầm gậy), **chỉ khi** anh đã có lệnh đứng cho sản phẩm đó (ghi ở `.agents/inbox/claude/LENH-*.md`) | CI xanh + bộ kiểm độc lập xanh + ảnh bằng chứng + `release.sh` (tự lùi khi kiểm sau phát hành đỏ) |
+| R3a | Đăng bài (báo trước 6 giờ, đăng trong khung 08-22); xoá backup đã kiểm; restart dịch vụ; `git push` nhánh `feat/*` sau cổng quét khoá | Đăng bài: **Fable**. Ba việc còn lại: Claude Team Opus nền, leo thang Fable khi cần | Gom vào tin Telegram (House); anh im lặng là đồng ý. Đăng bài **chỉ khi Fable đã duyệt**; Fable vắng thì hoãn tới khi anh bấm, im lặng không phải đồng ý |
+| R3b | Merge vào `main`; khoá, 2FA, domain, tunnel, plist; chi tiền ngoài thuê bao hoặc ngoài kế hoạch 20$/tháng; xoá dữ liệu chưa có bản sao đã kiểm; viết lại lịch sử git; nhắn người ngoài; đổi tên kênh hoặc xoá video; sửa `AGENTS.md` hoặc PROTOCOL | **Chỉ anh**, từng lần | Claude chuẩn bị sẵn, anh bấm |
 
-Không chắc bậc nào → lấy bậc cao hơn. Meta cũ quy đổi: `risk=normal|low` = R1, `risk=high` = R3.
+Anh duyệt bảng này qua plan `docs/superpowers/plans/2026-11-27-sokinl-tu-chay.md` mục 3 (26/11/2026). Phiếu quyết định: `tools/brain/decisions.mjs` + `.agents/decisions/schema.json`.
+- Không chắc bậc nào → lấy bậc cao hơn. Meta cũ quy đổi: `risk=normal|low` = R1, `risk=high` = R3b.
+- Lệnh anh: trong chat, hoặc lệnh bot Telegram House nhận từ đúng chat_id của anh (House là nơi duy nhất đọc getUpdates; `tools/tg/listener.mjs` chỉ dự phòng).
+- Bật theo mốc của plan: S0 shadow 5-7/12, L1 9/12 trực ca R0-R1, L2 14/12 Team nền R2/R3a, L3 (tập 2) đăng tự động. Chưa tới mốc thì giữ cách cũ: R1-R2 chỉ huy duyệt, R3a anh duyệt.
 
 ## 3. Vòng đời một việc
 
@@ -35,7 +41,7 @@ Không chắc bậc nào → lấy bậc cao hơn. Meta cũ quy đổi: `risk=no
 5. **Kiểm độc lập** — wrapper chạy lại mọi `qc=` (`verify-task`), không tin lời worker. Kết quả ghi `QC.json`.
 6. **Nghiệm thu** — Claude đọc `RESULT.md` (≤ 40 dòng) + `QC.json`, soi 1–3 ảnh, đọc `git diff --stat` (diff đầy đủ khi là mã chạy live).
 7. **Phát hành** (nếu R2) — `tools/studio-ci/release.sh`: sao lưu → CI trên bản thử → đổi → kiểm sau phát hành → tự lùi nếu đỏ → ghi CHANGELOG + tag.
-8. **Đóng** — ghi sổ `run-ledger.csv`; fail 2 vòng thì dừng, báo anh kèm phương án (không vòng 3).
+8. **Đóng** — ghi sổ `run-ledger.csv`; fail 2 vòng thì dừng, sinh phiếu `fail2` (không vòng 3).
 
 ## 4. Định nghĩa "xong" (áp cho mọi tầng)
 

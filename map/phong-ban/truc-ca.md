@@ -1,0 +1,45 @@
+---
+loai: phong-ban
+cap_nhat: 2026-11-27
+nguon: plan docs/superpowers/plans/2026-11-27-sokinl-tu-chay.md mục 1, 3, 4 (anh duyệt 26/11); $WS/.agents/roles/truc-ca/CARD.md; .agents/decisions/schema.json; tools/brain/tick.mjs
+chu_so_huu: chi-huy
+---
+# DSH trực ca (bậc 1)
+
+Người phán đoán thường ngày khi không ai mở chat. Thẻ vai `$WS/.agents/roles/truc-ca/CARD.md` là nguồn thật cho luật chi tiết; ghi chú này chỉ tóm tắt.
+
+## Trạng thái (27/11)
+- Chưa chạy thật. Tick đang chạy shadow (`com.sokinl.tick`, 10 phút/lần), chỉ ghi việc "lẽ ra đã làm", chưa gọi trực ca.
+- S0 shadow 5-7/12. L1 9/12: bỏ `--shadow` cho việc R0-R1.
+
+## Là gì
+- Cùng DSH và cùng model với [[dsh-tho]], nhưng vai khác: giao việc và phán đoán, không thi công lớn.
+- Chạy dưới dạng task `truc-ca-<ts>` qua `run-task.sh`. Không chạy tay ngoài dây chuyền.
+- Một trong hai bên được cầm gậy (bên kia là [[chi-huy]] trong chat). Gậy: `.agents/state/baton.json`, xem [[bao-cao-va-ban-giao]].
+- Thang người quyết: tick (bậc 0) → **trực ca (bậc 1)** → [[team-nen]] (bậc 2) → [[fable-quyet]] (bậc 3) → [[anh-long]].
+
+## Khi nào tick gọi
+- Hàng đợi rỗng mà kế hoạch ngày còn việc; anh nhắn mới; có fail lần 2.
+- Trần cứng 6 lần/ngày. Chạm trần thì dừng, chờ lượt sau.
+
+## Việc
+- Chia kế hoạch ngày của [[team-nen]] thành task R0-R1, bỏ vào `.agents/night-queue/`.
+- Mỗi task có `muc_tieu_cha` là ID mốc thật trong [[lo-trinh]]. Không có kế hoạch ngày thì chỉ giao việc `M-NEN`.
+- Duyệt R1 bằng kiểm máy: `qc=` + `verify-task.sh`.
+- Việc khó, đụng tiền, đụng quyền: lập phiếu `.agents/decisions/pending/<id>.json` qua `tools/brain/decisions.mjs`. Options lấy từ `schema.json`, `mac_dinh` là `hoan`, ghi `chon_dsh` để Team nền đối chiếu.
+- Việc bậc 1 do Team nền soát: task R0-R1 hậu kiểm; task sinh từ phiếu R2 trở lên tiền kiểm.
+
+## Cấm
+- Tự quyết R2 trở lên. R3a, R3b xem [[r0-r3]].
+- Tự viết options cho phiếu. Khai risk lệch: tick tự tính risk, phiếu lệch bị loại.
+- Giao việc cho worker khác, spawn team, bật goal auto-continuation.
+- Sửa bộ kiểm, nới `qc=`, ghi ngoài `write_scope`. Ghi thư mục phải `scope-claim` trước (AGENTS.md §9).
+- Đọc khoá ([[bi-mat]]), đụng [[vung-cam]].
+- Có `.agents/STOP` hoặc `.agents/BRAIN_OFF`: không làm gì.
+
+## Khi kẹt
+- Không có kế hoạch ngày: dùng kế hoạch hôm trước, rồi kế hoạch tuần; không có gì thì chỉ `M-NEN`.
+- Fail lần 2: phiếu `fail2`, không thử lần 3.
+- Gặp R3 mà không rõ ai duyệt: hoãn, ghi phiếu, chờ.
+
+Liên quan: [[giao-viec-dsh]], [[cau-claude-bridge]], [[lich-chay]].

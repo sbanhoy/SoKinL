@@ -1,12 +1,13 @@
 ---
 loai: phong-ban
-cap_nhat: 2026-11-26
-nguon: E:\AI\Claude\CLAUDE.md; $WS/AGENTS.md §0, §10; $WS/.agents/CMDCODE-PROVIDER.md; .agents/MODEL-ROUTING.md
+cap_nhat: 2026-11-27
+nguon: E:\AI\Claude\CLAUDE.md; $WS/AGENTS.md §0, §0.1, §10; plan docs/superpowers/plans/2026-11-27-sokinl-tu-chay.md mục 3 (anh duyệt 26/11); $WS/.agents/CMDCODE-PROVIDER.md; .agents/MODEL-ROUTING.md
 chu_so_huu: claude-team-pc
 ---
 # DSH + DeepSeek V4.1 Flash (tầng 4, thợ)
 
 ## Là gì
+- DSH có hai vai: **thợ** (ghi chú này, thẻ `$WS/.agents/roles/tho/CARD.md`) và **trực ca** bậc 1 ([[truc-ca]]). Thợ nhận task từ bên cầm gậy (chỉ huy hoặc trực ca); không quyết, không duyệt.
 - DSH = DeepSeek Harness, app Electron `0.2.2-rc.1` trên Mac. Provider Command Code, model `deepseek/deepseek-v4.1-flash`.
 - Có vision (nhìn ảnh) từ 14/11 (MODEL-ROUTING §2: model có vision, role `vision` thử 06/11). Chạy 24/7.
 - Quy tắc model của DSH: `$WS/.agents/MODEL-ROUTING.md`. Bảng role §2 đổi 06/11: mọi role = deepseek-v4.1-flash; role `free` bị Command Code chặn 403 từ 09/11. Đối chiếu 26/11.
@@ -20,7 +21,7 @@ chu_so_huu: claude-team-pc
 - Hợp việc: nháp, code nhỏ, dựng, caption, chấm trend, đọc log.
 - Không hợp: quyết định chiến lược, duyệt nội dung, việc R3.
 - Task quá rộng thì bị ngắt giữa chừng. Giao lại 1 lần, hẹp hơn, cấm tái cấu trúc.
-- Fail 2 lần: dừng, báo anh. Không vòng 3.
+- Fail 2 lần: dừng; `run-task.sh` v2 sinh phiếu `fail2`, [[team-nen]] gỡ bằng task hẹp hơn. Không vòng 3.
 - Được chạy 3–4 phiên song song nếu `write_scope` không giao nhau. Một render mỗi lúc.
 
 ## Cách gọi headless
@@ -50,7 +51,7 @@ Gọi hỏi nhanh (prompt qua stdin, stdout = câu trả lời, stderr = reasoni
 
 ## Luật cứng
 - Không tự mở rộng `write_scope`, không lên live, không tự duyệt, không sửa bộ kiểm hay `gates/`.
-- Gọi LLM trong mã đi qua `tools/llm/gateway.mjs` (sổ `.agents/state/llm-usage.jsonl`).
+- Gọi LLM trong mã đi qua `tools/llm/gateway.mjs` (sổ `.agents/state/llm-usage.jsonl`). Hai ngoại lệ không phải việc của thợ: `claude -p` chỉ qua `tools/brain/team-run.sh`, Fable chỉ qua `tools/llm/fable-gate.mjs`.
 - Không gọi `gflow` ngoài cổng ngân sách `.agents/budget/gflow_gate.py`.
 - Bình luận: chỉ viết nháp, `write_scope` rỗng.
 - Cấm: cào API nội bộ TikTok, đụng [[vung-cam]].

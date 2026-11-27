@@ -95,7 +95,7 @@ test("chạm trần lượt/ngày: exit 5, không gọi claude", () => {
 
 test("BRAIN_OFF hoặc STOP: exit 6, không gọi claude", () => {
   const s = setup([res('{"chon":"hoan","tu_tin":"cao"}')]);
-  fs.writeFileSync(path.join(s.ws, ".agents/state/BRAIN_OFF"), "");
+  fs.writeFileSync(path.join(s.ws, ".agents/BRAIN_OFF"), "");
   assert.equal(run(s).rc, 6);
   const s2 = setup([res('{"chon":"hoan","tu_tin":"cao"}')]);
   fs.mkdirSync(path.join(s2.ws, ".agents"), { recursive: true });

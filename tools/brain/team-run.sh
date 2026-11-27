@@ -19,7 +19,7 @@ case "$VIEC" in
   *) echo "team-run: viec la '$VIEC'" >&2; exit 2 ;;
 esac
 [ -f "$PF" ] || { echo "team-run: thieu prompt-file" >&2; exit 2; }
-if [ -f "$WS/.agents/state/BRAIN_OFF" ] || [ -f "$WS/.agents/STOP" ]; then echo "team-run: BRAIN_OFF/STOP, khong goi" >&2; exit 6; fi
+if [ -f "$WS/.agents/BRAIN_OFF" ] || [ -f "$WS/.agents/state/BRAIN_OFF" ] || [ -f "$WS/.agents/STOP" ]; then echo "team-run: BRAIN_OFF/STOP, khong goi" >&2; exit 6; fi
 mkdir -p "$WS/.agents/state"
 today="$(date +%F)"
 used=$(grep -c "\"day\":\"$today\"" "$USAGE" 2>/dev/null); used=${used:-0}

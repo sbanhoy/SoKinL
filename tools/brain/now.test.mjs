@@ -292,3 +292,33 @@ test("card-size: thiếu CARD.md trong --require là FAIL, tham số sai exit 2"
     fs.rmSync(root, { recursive: true, force: true });
   }
 });
+
+test("hàng đợi chỉ có README.md → 0 task chờ (p42)", () => {
+  const root = mkTmp();
+  try {
+    for (const d of [".agents/state", ".agents/night-queue", "map/kenh"]) fs.mkdirSync(path.join(root, d), { recursive: true });
+    write(path.join(root, ".agents/night-queue/README.md"), "# README\n");
+    const { lines } = runNow(root);
+    assert.equal(lines[4], "Hàng đợi: 0 task chờ");
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("hàng đợi bỏ file ẩn và nháp, chỉ đếm *.md thật (p42)", () => {
+  const root = mkTmp();
+  try {
+    for (const d of [".agents/state", ".agents/night-queue", "map/kenh"]) fs.mkdirSync(path.join(root, d), { recursive: true });
+    const Q = path.join(root, ".agents/night-queue");
+    for (const f of ["README.md", "a-that.md", "b-that.md", "_nhap.md", ".an.md", "ghi-chu.txt"]) {
+      write(path.join(Q, f), "x\n");
+    }
+    // .blocked là thư mục, không phải file → không đếm.
+    fs.mkdirSync(path.join(Q, ".blocked"), { recursive: true });
+    write(path.join(Q, ".blocked/trong.md"), "x\n");
+    const { lines } = runNow(root);
+    assert.equal(lines[4], "Hàng đợi: 2 task chờ");
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});

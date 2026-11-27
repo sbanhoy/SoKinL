@@ -1,0 +1,69 @@
+---
+loai: cong-cu
+cap_nhat: 2026-11-27
+nguon: docs/research/dsh-ecc-hooks-0.2.2.md; ~/ECC (commit c05b2d6, v2.2.3) hooks/hooks.json + hooks.metadata.json; tools/dsh-ecc/*; dsh 0.2.2-rc.5 docs/subsystems/tools.md + dsh-tool-fs/README.md; check p43
+chu_so_huu: chi-huy
+---
+# Cầu ECC → DSH (`tools/dsh-ecc`)
+
+ECC v2.2.3 nằm ở `~/ECC` (commit `c05b2d6`). DSH không có cơ chế hook shell kiểu Claude Code,
+chỉ có seam Cordis, nên cầu là **plugin Cordis cục bộ** `tools/dsh-ecc/ecc-bridge.mjs` nghe
+`tools/pre-execute`. Không dùng bridge chính thức `@deepseek-ai/dsh-hooks-claude-code`: bản
+0.2.2-rc.5 **không ship** gói đó, cài nó cần mạng + `dsh plugin add` (đổi ngoài workspace).
+
+## 2 hook đã nối
+| Tool DSH | Hook ECC | Script | Chặn gì |
+|---|---|---|---|
+| `bash` | `pre:bash:dispatcher` | `scripts/hooks/pre-bash-dispatcher.js` | bỏ qua git hook (`--no-verify`, `-n`, `core.hooksPath=`) |
+| `write` / `edit` | `pre:config-protection` | `scripts/hooks/config-protection.js` | sửa config lint có sẵn (`.eslintrc.json`, …) |
+
+Env đặt cho tiến trình hook: `CLAUDE_PLUGIN_ROOT=<ECC_ROOT>`, `ECC_HOOK_PROFILE=minimal`,
+`ECC_GATEGUARD=off`, `ECC_DISABLED_HOOKS=pre:bash:auto-tmux-dev,pre:bash:gateguard-fact-force,pre:bash:commit-quality`.
+Timeout 5 s/hook. Exit 2 → `deny` (stderr cắt 300 ký tự); exit 0 → `allow`; script thiếu, exit lạ,
+timeout, lỗi spawn → **fail-open** `allow` kèm `loi` (ghi sổ, không chặn run).
+
+## 2 hook để sau, và lý do
+- `session:start` (`agent/created`): output `additionalContext` phải bơm qua inbox vì seam chạy
+  trước turn 1, và DSH **không có `transcript_path`**. Cần kho nhớ P3.3 trước.
+- `stop:session-end` (`agent/turn-stopping`): script đọc JSONL transcript để tự tóm tắt; DSH không
+  có đường đó. Ngoài ra bơm thêm token vào luật vốn đã ~20% ngân sách context.
+
+## Tên khoá đối số DSH thật (đối chiếu docs runtime)
+- `bash`: `command` (bắt buộc), `description`, `timeoutMs`, `workdir`, `run_in_background`,
+  `sandbox_permissions`, `justification` — `dsh-tool-bash/README.md` §Running a command.
+- `write`: `file_path`, `content`; `edit`: `file_path`, `old_string`, `new_string`, `replace_all?`
+  — `dsh-tool-fs/README.md:48-51` (snake_case, "to match Claude Code"), model phát `file_path` trước.
+- Vì vậy `map.mjs` nhận **cả hai** cách gọi: `command` hoặc `cmd`; `file_path` hoặc `path`
+  (đường cũ/dự phòng), và chuyển thành payload CC `{tool_name, tool_input:{…}}` cho hook ECC.
+- `apply_patch` không có `file_path` đơn → hook config-protection **mù** với nó, nên map trả `allow`
+  và không spawn; đừng tưởng nó được bảo vệ.
+
+## Sổ quyết định
+`.agents/state/dsh-ecc.jsonl` trong **cwd của tiến trình DSH** (gốc workspace khi chạy task), mỗi
+dòng `{at, tool, hook, kind, reason|loi}`, cắt 200 ký tự. Chỉ ghi khi `deny` hoặc có `loi`;
+allow sạch thì im lặng. Lỗi ghi sổ không chặn tool.
+
+## File trong `tools/dsh-ecc/`
+- `map.mjs` — ánh xạ thuần + CLI `--thu '<exec JSON>'` (in 1 dòng JSON, exit 0).
+- `ecc-bridge.mjs` — plugin Cordis (`name`/`inject`/`apply`), deny → `{kind:'deny', reason:'[ECC <hook>] …'}`.
+- `ecc.patch.yml` — khối `- insert:` trỏ `./ecc-bridge.mjs`; `name` được neo theo thư mục file patch.
+- `map.test.mjs` — `node --test`, 16 test, không cần DSH.
+- `smoke.sh` — bật thử 1 phiên headless trong repo tạm, timeout 300 s, có `--dry`.
+
+## Trạng thái: CHƯA BẬT
+Profile `~/.dsh/profiles/headless/cordis.patch.yml`, `tools/night/night-run.sh` và
+`~/claude-bridge/run-task.sh` **không** nhắc `ecc-bridge`. Bật sau khi `smoke.sh` PASS.
+Kiểm chứng nạp patch (không mở phiên LLM):
+`dsh --profile headless --dump-config --patch tools/dsh-ecc/ecc.patch.yml` → exit 0, có `ecc-bridge`.
+
+- Lưu ý khi chạy từ shell bị sandbox của DSH (workspace-write): `dsh --profile headless …` ghi lại
+  `~/.dsh/profiles/headless/cordis.yml` mỗi lần chạy (`prepareProfile`), mà `~/.dsh/**` nằm ngoài
+  workspace → `EPERM`. Muốn thử trong sandbox, chép profile sang `DSH_HOME` nháp trong run dir rồi
+  đặt `DSH_HOME=<đó>` (xem `.agents/runs/p43-dsh-ecc-bridge-2711/dsh-home/`). Chạy trên host
+  (verify-task.sh) thì không cần né.
+
+## Cách gỡ
+1. Bỏ `--patch tools/dsh-ecc/ecc.patch.yml` khỏi lệnh gọi `dsh` (run-task/night-run đều ghép qua argv).
+2. `dsh --profile headless --dump-config | grep ecc-bridge` phải rỗng.
+3. Xoá `.agents/state/dsh-ecc.jsonl` nếu không cần sổ cũ.
+Không sửa `cordis.yml` (DSH tự ghi lại `[]` mỗi lần boot).

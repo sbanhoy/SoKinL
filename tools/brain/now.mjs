@@ -111,7 +111,7 @@ function lineQueue(root) {
   try {
     count = fs
       .readdirSync(path.join(root, ".agents/night-queue"), { withFileTypes: true })
-      .filter((e) => e.isFile() && e.name.endsWith(".md")).length;
+      .filter((e) => e.isFile() && e.name.endsWith(".md") && e.name !== "README.md" && !/^[._]/.test(e.name)).length;
   } catch {
     count = 0;
   }

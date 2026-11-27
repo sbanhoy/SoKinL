@@ -54,6 +54,22 @@ function soDong(root) {
   }
 }
 
+// Dựng hàng đợi + phiếu chờ + sổ run cho ảnh chụp (p42).
+function mkAnhChup(root, { soRun = 7, note = null } = {}) {
+  const Q = path.join(root, ".agents/night-queue");
+  fs.mkdirSync(Q, { recursive: true });
+  for (const f of ["README.md", "a-that.md", "_nhap.md", ".an.md"]) fs.writeFileSync(path.join(Q, f), "x\n");
+  fs.mkdirSync(path.join(root, ".agents/decisions/pending"), { recursive: true });
+  fs.writeFileSync(path.join(root, ".agents/decisions/pending/p1.json"), "{}\n");
+  fs.writeFileSync(path.join(root, ".agents/decisions/pending/p2.json"), "{}\n");
+  const dong = ["id,started,finished,sec,exit,result_status,qc_pass,qc_total,note"];
+  for (let i = 1; i <= soRun; i++) {
+    const n = String(i).padStart(2, "0");
+    dong.push(`ledgerid-${n},2026-11-27 01:00:00,2026-11-27 01:10:00,600,0,done,3,3,${note ?? `done: rc=0`}`);
+  }
+  fs.writeFileSync(path.join(root, ".agents/state/run-ledger.csv"), dong.join("\n") + "\n");
+}
+
 test("tạo ca đầu: đúng id, đúng file, task qua bộ kiểm đầu ra", () => {
   const root = mkroot();
   const r = run(root, ["tao", "--shadow", "--now", "2026-11-27T10:00:00+07:00"]);
@@ -188,4 +204,77 @@ test("task sinh ra qua được check-truc-ca-output.mjs (ca rỗng vẫn hợp 
   );
   assert.equal(kiem.status, 0, kiem.stdout);
   assert.ok(kiem.stdout.includes("KẾT LUẬN: PASS"));
+});
+
+// ---- p42: ngân sách + ảnh chụp lúc tạo ca ----
+
+test("ngân sách: đúng thứ tự ngay sau tiêu đề, trước ## Vai", () => {
+  const root = mkroot();
+  const r = run(root, ["tao", "--shadow", "--now", "2026-11-27T10:00:00+07:00"]);
+  assert.equal(r.code, 0);
+  const text = fs.readFileSync(path.join(root, ".agents/tasks", `${r.json.id}.md`), "utf8");
+  const lines = text.split("\n");
+  for (const s of [
+    "## Ngân sách (đọc trước, bắt buộc)",
+    "- Tối đa 12 lần đọc hoặc chạy lệnh để khảo sát; quá số đó thì dừng khảo sát và viết đầu ra.",
+    "- Viết mỗi đề xuất ra file ngay khi chốt, không đợi đủ bộ rồi mới viết.",
+    "- Tới phút 12 mà chưa có đề xuất nào: ghi RESULT `done`, 0 đề xuất, kèm danh sách ứng viên đã thấy (mỗi cái 1 dòng).",
+    '- Không quét `.agents/tasks/` (hơn 400 file) và không đọc bộ kiểm: dùng ảnh chụp bên dưới. Muốn biết bộ kiểm đầu ra đòi gì thì đọc mục "Đầu ra".',
+  ]) {
+    assert.ok(lines.includes(s), `thiếu dòng ngân sách: ${s}`);
+  }
+  const iNgan = lines.indexOf("## Ngân sách (đọc trước, bắt buộc)");
+  const iAnh = lines.indexOf("## Ảnh chụp lúc tạo ca");
+  const iVai = lines.indexOf("## Vai");
+  assert.ok(iNgan > 0 && iAnh > iNgan && iVai > iAnh, `thứ tự sai: ${iNgan}/${iAnh}/${iVai}`);
+});
+
+test("ảnh chụp: hàng đợi bỏ README/ẩn/nháp, đếm phiếu, ID mốc, 5 dòng sổ cuối", () => {
+  const root = mkroot();
+  mkAnhChup(root, { soRun: 7 });
+  const r = run(root, ["tao", "--shadow", "--now", "2026-11-27T10:00:00+07:00"]);
+  assert.equal(r.code, 0);
+  const text = fs.readFileSync(path.join(root, ".agents/tasks", `${r.json.id}.md`), "utf8");
+  assert.ok(text.includes("## Ảnh chụp lúc tạo ca"));
+  assert.ok(text.includes("- Hàng đợi thật: 1 task chờ"), "chỉ a-that.md là task chờ");
+  assert.ok(text.includes("- Phiếu chờ: 2"));
+  assert.ok(text.includes("- ID mốc: M1208-TAP1"));
+  assert.ok(text.includes("M2412-NIGHT10") && text.includes("M-NEN"));
+  for (const i of ["03", "04", "05", "06", "07"]) assert.ok(text.includes(`ledgerid-${i}`), `thiếu run ${i}`);
+  for (const i of ["01", "02"]) assert.ok(!text.includes(`ledgerid-${i}`), `thừa run ${i}`);
+  const dong = text.split("\n").filter((l) => l.startsWith("  - ledgerid-"));
+  assert.equal(dong.length, 5, "đúng 5 dòng sổ");
+  assert.match(dong[0], /^ {2}- ledgerid-03 · done · done: rc=0$/);
+});
+
+test("ảnh chụp: note cắt 80 ký tự", () => {
+  const root = mkroot();
+  mkAnhChup(root, { soRun: 1, note: "x".repeat(200) });
+  const r = run(root, ["tao", "--shadow", "--now", "2026-11-27T10:00:00+07:00"]);
+  assert.equal(r.code, 0);
+  const text = fs.readFileSync(path.join(root, ".agents/tasks", `${r.json.id}.md`), "utf8");
+  const dong = text.split("\n").find((l) => l.startsWith("  - ledgerid-01"));
+  assert.ok(dong, "phải có dòng sổ");
+  assert.equal(dong.endsWith("x".repeat(80)), true, `note phải cắt còn 80: ${dong.length}`);
+  assert.ok(!dong.includes("x".repeat(81)));
+});
+
+test("ảnh chụp: thiếu sổ run và thiếu thư mục phiếu thì ghi (chưa có sổ) / 0", () => {
+  const root = mkroot();
+  const r = run(root, ["tao", "--shadow", "--now", "2026-11-27T10:00:00+07:00"]);
+  assert.equal(r.code, 0);
+  const text = fs.readFileSync(path.join(root, ".agents/tasks", `${r.json.id}.md`), "utf8");
+  assert.ok(text.includes("  - (chưa có sổ)"), "thiếu sổ phải ghi (chưa có sổ)");
+  assert.ok(text.includes("- Phiếu chờ: 0"), "thiếu thư mục pending = 0");
+  assert.ok(text.includes("- Hàng đợi thật: 0 task chờ"), "thiếu hàng đợi = 0");
+});
+
+test("task sinh ra ngắn: ≤ 90 dòng kể cả khi sổ run dài", () => {
+  const root = mkroot();
+  mkAnhChup(root, { soRun: 50, note: "n".repeat(300) });
+  const r = run(root, ["tao", "--shadow", "--now", "2026-11-27T10:00:00+07:00"]);
+  assert.equal(r.code, 0);
+  const text = fs.readFileSync(path.join(root, ".agents/tasks", `${r.json.id}.md`), "utf8");
+  const n = text.split("\n").length;
+  assert.ok(n <= 90, `task phải ≤ 90 dòng, đang ${n}`);
 });

@@ -44,6 +44,9 @@ Người phán đoán thường ngày khi không ai mở chat. Thẻ vai `$WS/.a
 - Đầu ra của ca nằm trong thư mục shadow riêng: `.agents/night-queue-shadow/<id>/` (task đề xuất) + `.agents/decisions/shadow-truc-ca/<id>/` (phiếu). Không ghi hàng đợi thật.
 - Bộ kiểm đầu ra của ca: `node tools/night/checks/check-truc-ca-output.mjs --queue ... --phieu ...`; cổng của máy sinh ca: `bash tools/night/checks/check-p39-truc-ca-shadow-2711.sh`.
 - Có `.agents/STOP` hoặc `.agents/BRAIN_OFF` thì máy sinh ca không làm gì. **Chưa nối tick** (sau S0).
+- Ngân sách trong task (p42): tối đa 12 lần đọc/chạy lệnh khảo sát, viết mỗi đề xuất ra file ngay, tới phút 12 chưa có đề xuất thì chốt `done` 0 đề xuất kèm danh sách ứng viên; không quét `.agents/tasks/`, không đọc bộ kiểm.
+- Ảnh chụp lúc tạo ca (p42): máy điền sẵn `## Ảnh chụp lúc tạo ca` gồm hàng đợi thật (bỏ `README.md`, file bắt đầu `.`/`_`), số phiếu chờ, ID mốc, 5 dòng sổ run cuối (note cắt 80 ký tự). Task sinh ra ≤ 90 dòng.
+- Bài học ca thử 27/11 (`truc-ca-20261127-1348`): khảo sát 66 bước, 5,4M token, hết giờ mà 0 đề xuất, không RESULT. Vì vậy mới có ngân sách + ảnh chụp; ca không được tự đi khảo sát lại.
 
 ## Khi kẹt
 - Không có kế hoạch ngày: dùng kế hoạch hôm trước, rồi kế hoạch tuần; không có gì thì chỉ `M-NEN`.

@@ -27,6 +27,108 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WS_ROOT = path.resolve(HERE, "..", "..");
 const TRAN_NGAY = 6; // trần cứng 6 ca/ngày (thẻ vai truc-ca)
 const SO_CA = ".agents/state/truc-ca.jsonl";
+const CAT_NOTE = 80; // ký tự tối đa của cột note trong ảnh chụp
+
+// Mục ngân sách, NGUYÊN VĂN theo task p42: đặt ngay sau dòng tiêu đề, trước `## Vai`.
+// Bài học ca thử truc-ca-20261127-1348: khảo sát 66 bước, 5,4M token, hết giờ, 0 đề xuất.
+const MUC_NGAN_SACH = [
+  "## Ngân sách (đọc trước, bắt buộc)",
+  "- Tối đa 12 lần đọc hoặc chạy lệnh để khảo sát; quá số đó thì dừng khảo sát và viết đầu ra.",
+  "- Viết mỗi đề xuất ra file ngay khi chốt, không đợi đủ bộ rồi mới viết.",
+  "- Tới phút 12 mà chưa có đề xuất nào: ghi RESULT `done`, 0 đề xuất, kèm danh sách ứng viên đã thấy (mỗi cái 1 dòng).",
+  '- Không quét `.agents/tasks/` (hơn 400 file) và không đọc bộ kiểm: dùng ảnh chụp bên dưới. Muốn biết bộ kiểm đầu ra đòi gì thì đọc mục "Đầu ra".',
+  "",
+].join("\n");
+
+// Đếm task chờ thật: *.md trực tiếp trong night-queue, bỏ README.md và tên bắt đầu bằng . hoặc _
+// (giống night-run và lineQueue của now.mjs).
+export function demHangDoi(root) {
+  try {
+    return fs
+      .readdirSync(path.join(root, ".agents/night-queue"), { withFileTypes: true })
+      .filter((e) => e.isFile() && e.name.endsWith(".md") && e.name !== "README.md" && !/^[._]/.test(e.name)).length;
+  } catch {
+    return 0;
+  }
+}
+
+// Số phiếu chờ trong .agents/decisions/pending; thiếu thư mục = 0.
+export function demPhieuCho(root) {
+  try {
+    return fs
+      .readdirSync(path.join(root, ".agents/decisions/pending"), { withFileTypes: true })
+      .filter((e) => e.isFile() && e.name.endsWith(".json")).length;
+  } catch {
+    return 0;
+  }
+}
+
+// Cột ID (giá trị trong backtick) của bảng `## Mốc`; không đọc được thì trả mảng rỗng.
+export function docIdMoc(root) {
+  let text;
+  try {
+    text = fs.readFileSync(path.join(root, "map/kenh/lo-trinh.md"), "utf8");
+  } catch {
+    return [];
+  }
+  const lines = text.split(/\r?\n/);
+  const start = lines.findIndex((l) => l.trim() === "## Mốc");
+  if (start < 0) return [];
+  const ids = [];
+  for (let i = start + 1; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (line.startsWith("## ")) break;
+    if (!line.startsWith("|")) continue;
+    const cells = line.split("|").slice(1, -1);
+    if (cells.length === 0) continue;
+    const first = String(cells[0] ?? "").replace(/`/g, "").trim();
+    if (!first || first === "ID") continue;
+    if (!/^[A-Z][A-Z0-9-]*$/.test(first)) continue;
+    ids.push(first);
+  }
+  return ids;
+}
+
+// 5 dòng cuối sổ run (bỏ header). Thiếu file/sổ rỗng = null để mục ảnh chụp ghi "(chưa có sổ)".
+export function doc5RunCuoi(root) {
+  let raw;
+  try {
+    raw = fs.readFileSync(path.join(root, ".agents/state/run-ledger.csv"), "utf8");
+  } catch {
+    return null;
+  }
+  const dong = raw.split(/\r?\n/).filter((l) => l.trim() !== "");
+  if (dong.length <= 1) return null;
+  const header = dong[0].split(",").map((s) => s.trim());
+  const iId = Math.max(0, header.indexOf("id"));
+  let iKet = header.indexOf("result_status");
+  if (iKet < 0) iKet = header.indexOf("result");
+  if (iKet < 0) iKet = 5;
+  const iNote = header.indexOf("note");
+  return dong.slice(1).slice(-5).map((l) => {
+    const c = l.split(",");
+    const id = (c[iId] ?? "").trim();
+    const ket = (c[iKet] ?? "").trim();
+    const note = (iNote >= 0 ? (c[iNote] ?? "") : "").trim().slice(0, CAT_NOTE);
+    return `  - ${id} · ${ket} · ${note}`.trimEnd();
+  });
+}
+
+// Mục "## Ảnh chụp lúc tạo ca" — máy điền lúc `tao`, để ca khỏi tự đi khảo sát.
+export function mucAnhChup(root) {
+  const moc = docIdMoc(root);
+  const runs = doc5RunCuoi(root);
+  const dong = [
+    "## Ảnh chụp lúc tạo ca",
+    `- Hàng đợi thật: ${demHangDoi(root)} task chờ`,
+    `- Phiếu chờ: ${demPhieuCho(root)}`,
+    `- ID mốc: ${moc.length ? moc.join(", ") : "(không đọc được map/kenh/lo-trinh.md)"}`,
+    "- 5 run gần nhất:",
+    ...(runs === null ? ["  - (chưa có sổ)"] : runs),
+    "",
+  ];
+  return dong.join("\n");
+}
 
 // Thân task được sinh, giữ NGUYÊN VĂN theo task p39. Chỉ thay <id>, <ngay>, <DÒNG KẾ HOẠCH>.
 const THAN_TASK = [
@@ -66,7 +168,7 @@ export function dongKeHoach(root, ngay) {
   return "Hôm nay không có kế hoạch ngày: chỉ đề xuất việc nền M-NEN.";
 }
 
-export function noiDungTask({ id, iso, ngay, keHoach }) {
+export function noiDungTask({ id, iso, ngay, keHoach, anhChup = null }) {
   const meta = [
     "<!-- meta",
     "mode=accept-edits",
@@ -86,7 +188,8 @@ export function noiDungTask({ id, iso, ngay, keHoach }) {
     "-->",
   ].join("\n");
   const than = THAN_TASK.replaceAll("<id>", id).replaceAll("<ngay>", ngay).replaceAll("<DÒNG KẾ HOẠCH>", keHoach);
-  return `# Task: DSH trực ca (shadow) ${id}\n\n${meta}\n\n${than}\n`;
+  const dau = `${MUC_NGAN_SACH}\n${anhChup || mucAnhChup(WS_ROOT)}`;
+  return `# Task: DSH trực ca (shadow) ${id}\n\n${meta}\n\n${dau}\n${than}\n`;
 }
 
 // Đếm số ca đã sinh trong ngày (dòng sổ có ngay = hôm nay). Dòng hỏng bị bỏ qua.
@@ -149,7 +252,7 @@ export function tao(opts = {}) {
 
   // 5. Ghi task + nối sổ.
   const iso = d.toISOString();
-  const noiDung = noiDungTask({ id, iso, ngay, keHoach: dongKeHoach(root, ngay) });
+  const noiDung = noiDungTask({ id, iso, ngay, keHoach: dongKeHoach(root, ngay), anhChup: mucAnhChup(root) });
   try {
     fs.mkdirSync(path.dirname(taskAbs), { recursive: true });
     fs.writeFileSync(taskAbs, noiDung, { flag: "wx" });

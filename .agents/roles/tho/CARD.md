@@ -30,12 +30,14 @@
 - `NOW.md` (đọc đầu phiên) và `.agents/tasks/<id>.md` với meta `write_scope`, `qc=`, `timeout_min`, `risk`, `approved_by`.
 - File lệnh/ngữ cảnh mà task trỏ tới, đọc đúng thứ tự task ghi.
 - `RESULT.md` của các run trước nếu task bảo đọc.
+- Kho nhớ (P3.3): đầu phiên chạy đúng 1 lần `bash tools/brain/ecc.sh memory search "<2-3 từ khoá của task>" --limit 3`; chỉ là gợi ý, task thắng khi mâu thuẫn.
 
 ## Đầu ra
 - File trong `write_scope` đúng như acceptance của task.
 - `.agents/run/p12...` không phải chỗ ghi; chỗ đúng là `.agents/runs/<id>/`.
 - `RESULT.md` có mục `Lệch spec` (không lệch thì ghi đúng chữ `không`).
 - `RESULT.json` đúng khung, không đổi tên khoá.
+- Bài học mới thật sự (lỗi đã gặp + cách sửa, kho chưa có): tối đa 1 lần `bash tools/brain/ecc.sh memory save --kind lesson --title "…" --tag run --source-harness dsh --stdin`. Không lưu khoá, đường dẫn bí mật, nội dung task.
 - Trả lời cuối 5–10 dòng tiếng Việt kèm đường dẫn `RESULT.md`.
 
 ## Khi kẹt

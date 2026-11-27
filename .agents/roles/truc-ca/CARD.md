@@ -30,6 +30,7 @@
 - Có `.agents/STOP` hoặc `.agents/BRAIN_OFF` thì không làm gì: STOP là dừng khẩn, BRAIN_OFF là tắt trực ca, Team nền và Fable.
 
 ## Đầu vào
+- Kho nhớ (P3.3): 1 lần `bash tools/brain/ecc.sh memory search "<chủ đề ca>" --limit 3` để khỏi đề xuất lại việc đã có bài học.
 - `NOW.md` (đọc đầu phiên), kế hoạch ngày của Team nền trong `.agents/night-queue/`.
 - `map/kenh/lo-trinh.md` để lấy ID mốc hợp lệ.
 - Sổ chạy `.agents/state/run-ledger.csv`, `QC.json` của các run gần nhất.

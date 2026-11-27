@@ -114,16 +114,46 @@ function layText(content) {
 }
 
 /**
+ * Công tắc Fable: `fable.json` có `enabled:false` thì tắt hẳn.
+ * Thiếu file / thiếu khoá / hỏng → coi như BẬT (hành vi cũ).
+ * @param {string} file
+ * @returns {boolean}
+ */
+function fableDangBat(file) {
+  let cfg;
+  try {
+    cfg = JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch {
+    return true;
+  }
+  if (!cfg || typeof cfg !== 'object' || Array.isArray(cfg)) return true;
+  if (!Object.hasOwn(cfg, 'enabled')) return true;
+  return cfg.enabled !== false;
+}
+
+/**
  * Gọi Fable qua cổng. KHÔNG BAO GIỜ ném lỗi.
  * @returns {Promise<{trang_thai:'ok'|'chan'|'chuyen-anh'|'loi', [k:string]:any}>}
  */
 export async function goiFable(opts = {}) {
-  const { viec, quy = 'van_hanh', duPhong = false, system = '', prompt, schema, client, budget } = opts || {};
+  const {
+    viec,
+    quy = 'van_hanh',
+    duPhong = false,
+    system = '',
+    prompt,
+    schema,
+    client,
+    budget,
+    fableJson = FABLE_JSON,
+  } = opts || {};
 
   // 1. mã việc
   if (typeof viec !== 'string' || !Object.hasOwn(VIEC, viec)) {
     return chan('viec-khong-hop-le');
   }
+  // 1b. công tắc: enabled:false → chặn trước mọi bước sổ/client
+  if (!fableDangBat(fableJson)) return chan('fable-tat');
   // 2. quỹ
   if (!QUY.includes(quy)) return chan('quy-khong-hop-le');
   if (quy === 'du_phong' && duPhong !== true) return chan('du-phong-can-co');

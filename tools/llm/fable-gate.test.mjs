@@ -150,6 +150,61 @@ test('quỹ dự phòng cần cờ, quỹ lạ bị chặn', async () => {
 });
 
 // ---------- nhánh 3: schema ----------
+test('công tắc fable.json: enabled:false → chặn trước sổ/client; thiếu file/thiếu khoá coi như bật', async () => {
+  const T = fs.mkdtempSync(path.join(os.tmpdir(), 'fable-switch-'));
+  const file = (ten, noiDung) => {
+    const p = path.join(T, ten);
+    fs.writeFileSync(p, noiDung);
+    return p;
+  };
+  try {
+    const tat = file('tat.json', '{"enabled":false}');
+    const bat = file('bat.json', '{"enabled":true}');
+    const thieuKhoa = file('thieu-khoa.json', '{"model":"claude-fable-5-2"}');
+    const hong = file('hong.json', 'khong phai json');
+
+    for (const [ten, p] of [
+      ['enabled:false', tat],
+      ['enabled:false + quy du phong', tat],
+    ]) {
+      const c = clientGia(phanHoi());
+      const b = budgetGia();
+      const r = await goi({ viec: 'duyet-dang', fableJson: p, client: c, budget: b });
+      assert.equal(r.trang_thai, 'chan', ten);
+      assert.equal(r.ly_do, 'fable-tat', ten);
+      assert.equal(c.calls.length, 0, `${ten} không được gọi client`);
+      assert.equal(b.can.length, 0, `${ten} không được hỏi sổ`);
+    }
+
+    // mã việc sai vẫn thắng công tắc (kiểm mã trước)
+    const c0 = clientGia(phanHoi());
+    const r0 = await goi({ viec: 'viet-bai', fableJson: tat, client: c0, budget: budgetGia() });
+    assert.equal(r0.ly_do, 'viec-khong-hop-le');
+    assert.equal(c0.calls.length, 0);
+
+    for (const [ten, p] of [
+      ['enabled:true', bat],
+      ['thiếu khoá enabled', thieuKhoa],
+      ['file hỏng', hong],
+      ['file không tồn tại', path.join(T, 'khong-co.json')],
+    ]) {
+      const c = clientGia(phanHoi());
+      const b = budgetGia();
+      const r = await goi({ viec: 'duyet-dang', fableJson: p, client: c, budget: b });
+      assert.equal(r.trang_thai, 'ok', `${ten} → ${JSON.stringify(r)}`);
+      assert.equal(c.calls.length, 1, ten);
+      assert.equal(b.recs.length, 1, ten);
+    }
+
+    // mặc định đọc fable.json thật của workspace: đang bật
+    const cThat = clientGia(phanHoi());
+    const rThat = await goi({ viec: 'duyet-dang', client: cThat, budget: budgetGia() });
+    assert.equal(rThat.trang_thai, 'ok');
+  } finally {
+    fs.rmSync(T, { recursive: true, force: true });
+  }
+});
+
 test('thiếu/sai schema → chặn trước khi hỏi sổ', async () => {
   for (const schema of [undefined, null, 'json', 3, []]) {
     const c = clientGia(phanHoi());

@@ -53,7 +53,7 @@ Lưu ý: plist vẫn nằm trong `~/Library/LaunchAgents/`. Muốn dừng lại:
 - **Tick tách tiến trình:** `com.sokinl.tick` (600 s) thấy `s0.json` chưa `ket_thuc` thì spawn `node tools/brain/s0.mjs tick` rồi đi tiếp ngay, không chờ; mỗi lượt ghi một dòng vào `.agents/state/s0/s0-tick.jsonl` (chỉ trạng thái bằng chữ). Không có `s0.json` thì tick y như cũ.
 - **Lượt Team:** 05:30 / 09:00 / 14:00 / 21:00 / 22:30 + dự trữ, trần 6 lượt/ngày.
 - **Bơm bẫy + phiếu plan:** mỗi đêm một lần, cửa sổ 19:00–20:50 (giờ băm theo ngày, trước lượt Team 21:00); thiếu module nào thì bỏ bước đó chứ không bơm nửa vời.
-- **Chấm:** 07:00 sáng sau đêm cuối, gọi thật qua `s0-score.mjs`; có kết luận thì ghi `ket_thuc` vào `s0.json`, S0 tự dừng.
+- **Chấm:** 07:00 sáng sau đêm cuối, `s0.mjs` gọi `s0-score.mjs` chạy thật (`that:true`), ra `.agents/state/s0-report.md`; có kết luận thì ghi `ket_thuc` vào `s0.json`, S0 tự dừng.
 - **Đáp án bẫy để ngoài workspace** (không ghi đường dẫn vào map — Team đọc được map).
 
 ## Job chưa có hoặc đã chết

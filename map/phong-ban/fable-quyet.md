@@ -1,7 +1,7 @@
 ---
 loai: phong-ban
 cap_nhat: 2026-11-27
-nguon: plan docs/superpowers/plans/2026-11-27-sokinl-tu-chay.md mục 1, 4 + progress P2.0, P2.3b (anh duyệt 26/11); đọc tools/llm/fable-gate.mjs, tools/brain/fable.json 27/11; $WS/.agents/roles/fable/CARD.md
+nguon: plan docs/superpowers/plans/2026-11-27-sokinl-tu-chay.md mục 1, 4, 5 + progress P2.0, P2.3b (anh duyệt 26/11); đọc tools/llm/fable-gate.mjs, tools/brain/fable.json, tools/brain/s0-score.mjs 27/11; $WS/.agents/roles/fable/CARD.md
 chu_so_huu: chi-huy
 ---
 # Fable 5.2 quyết (bậc 3)
@@ -48,6 +48,13 @@ Người quyết đắt nhất, đứng cuối thang trước anh. Fable luôn n
 
 ## Công tắc
 - `.agents/BRAIN_OFF` hoặc `.agents/STOP`: tick không gọi Fable.
-- Plan ghi công tắc `enabled:false` trong file ngân sách; `tools/brain/fable.json` hiện chưa có khoá này (đọc 27/11).
+- `enabled` trong `tools/brain/fable.json`: cổng đọc NGAY sau bước kiểm mã việc. `enabled:false` → trả `{trang_thai:"chan", ly_do:"fable-tat"}` trước mọi bước sổ chi/client, tức tắt hẳn Fable mà không cần đụng mã. Hiện `enabled: true`. Thiếu file, thiếu khoá hoặc file hỏng thì cổng coi như đang bật (hành vi cũ), nên muốn tắt thì phải ghi đúng `false`.
+
+## Lần chi S0 (anh duyệt 27/11)
+- S0 gọi Fable đúng MỘT lần cho `kiem-toan-thang`: kiểm toán 10 phiếu thường Team đã quyết, chọn cố định theo SHA-1 của `"<bat_dau>:<id>"`.
+- Quỹ **dự phòng** (`--quy du_phong --du-phong`), không trừ quỹ vận hành 15$.
+- Mức xấu nhất một lần ước ~0,67$ (prompt ≤ 12 000 byte + 16k token ra), dưới trần 1$. Vượt 1$ thì `s0-score.mjs` tự bỏ, không gọi.
+- Chỉ gọi khi có cờ `--that` và đã qua 07:00 sáng sau đêm cuối. Mặc định dry-run: dựng prompt + schema, tính tiền, không gọi cổng.
+- Báo cáo thật (dù cổng chặn hay lỗi) chặn lần gọi lại; báo cáo dry-run thì không.
 
 Liên quan: [[r0-r3]], [[bi-mat]], [[anh-long]], [[dang-bai-youtube]], [[chi-huy]].

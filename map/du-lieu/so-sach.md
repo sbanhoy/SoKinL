@@ -1,6 +1,6 @@
 ---
 loai: du-lieu
-cap_nhat: 2026-11-26
+cap_nhat: 2026-11-27
 nguon: ls và head các file sổ trong $WS/.agents/state (25/11), kế hoạch v3 §6, AGENTS.md v3 §10, sổ chi Fable dựng 26/11 (P2.0)
 chu_so_huu: claude-chi-huy
 ---
@@ -36,6 +36,13 @@ Một bảng việc = `run-ledger.csv` + `status.md`. Sổ nằm trên Mac, tron
 - View chi phí: % Claude đầu/cuối phiên, phút DSH, credit. Ghi `get_usage` mỗi phiên.
 - View kênh: view, sub, giờ xem, CTR, giữ chân, Stars/donate. `tools/youtube/metrics.mjs` cần thêm CTR và retention.
 - Mục thuế trong sổ. Anh tự kiểm nghĩa vụ.
+
+## Token theo nguồn (P3.5, 27/11)
+
+- Hai cột trước đây để trống giờ có số: `model` (model của phiên LLM) và `num_turns` (số bước LLM), đọc từ file phiên DSH. Trong 279 dòng hiện có, 227 dòng đã điền; 52 dòng cũ (trước 27/11) vẫn trống vì phiên đã hết hạn lưu.
+- Mỗi run có thêm `<runDir>/token-nguon.json`: `tong` (uncached/output/cache_read/total), `ngu_canh_cuoi` (`system`/`tools`/`messages`/`surface`), `uoc_tinh` token luật + token task nạp lại mỗi bước, `file_luat`. `node tools/night/token-log.mjs <runDir> --chi-nguon` bù file này cho run cũ, không đụng CSV.
+- Tổng hợp: `node tools/night/token-nguon.mjs --since 2026-11-27` (thêm `--json` cho máy). Dòng `TỔNG:` in tổng token, `luật≈…` và `task≈…` kèm phần trăm. Mẫu 27/11, 10 run p30–p39: `total=27151794, luật≈6388158 (23.5%), task≈700835 (2.6%)`.
+- Cách ước tính: `ceil(bytes/3.5)` mỗi bước × số bước. File luật = `AGENTS.md`, `AGENTS.local.md`, `.agents/WORKER.md`, `.agents/PROTOCOL.md`, `~/.dsh/AGENTS.md`; file task = `.agents/tasks/<run_id>.md`. Đây là **ước lượng trên** (coi như luật nạp nguyên văn mỗi bước), chưa tách được phần ký ức vì kho nhớ P3.3 chưa có.
 
 ## Cách đọc nhanh
 - Ngân sách Fable còn bao nhiêu: `node tools/brain/fable-budget.mjs status` (thêm `--json` cho máy đọc). Chặn trước khi gọi: `node tools/brain/fable-budget.mjs check <usd> --quy van_hanh|du_phong --viec <mã>` (exit 0 được, 1 bị chặn, 2 tham số sai).

@@ -31,6 +31,7 @@ import { fileURLToPath } from "node:url";
 import { runAllChecks } from "./health.mjs";
 import { appendAuditLog } from "./audit.mjs";
 import { runMapUpkeep } from "./map-upkeep.mjs";
+import { canhTick } from "./canh-tick.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -500,6 +501,14 @@ export async function runSreCycle(workspaceRoot = WORKSPACE_ROOT) {
   if (recheckNeeded) {
     await new Promise((r) => setTimeout(r, 2500));
     health = await runAllChecks(workspaceRoot);
+  }
+
+  // Bước 3b (p35): canh tick + House Telegram, 1 lần/sự cố. Lỗi không được làm hỏng vòng SRE.
+  try {
+    const canh = await canhTick();
+    for (const g of canh.gui) actionsTaken.push(`Canh gác ${g.nguon} ${g.loai} (gửi ${g.ok ? "ok" : "lỗi"})`);
+  } catch (err) {
+    recordAction(state, "CANH_TICK", "fail", err.message);
   }
 
   // Bước 4: Nếu Studio đang rảnh (queue = 0), lập tức đi tuần tra sâu (Idle Deep Patrol)

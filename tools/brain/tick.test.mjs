@@ -357,3 +357,131 @@ test("keHoach: STOP/BRAIN_OFF chặn mọi việc khác, kể cả cảnh báo",
     { loai: "sinh-now" },
   ]);
 });
+
+// ---------- móc S0 (p34): tách tiến trình, không chờ ----------
+
+// s0.mjs giả: ghi tham số rồi ngủ, để chứng minh tick không chờ tiến trình con.
+function mkS0Gia(base) {
+  const dir = path.join(base, "brain");
+  const out = path.join(base, "s0-calls.log");
+  ghi(
+    path.join(dir, "s0.mjs"),
+    [
+      'import fs from "node:fs";',
+      `fs.appendFileSync(${JSON.stringify(out)}, process.argv.slice(2).join(" ") + "\\n");`,
+      "await new Promise((r) => setTimeout(r, 2500));",
+      `fs.appendFileSync(${JSON.stringify(out)} + ".xong", "1\\n");`,
+    ].join("\n"),
+  );
+  return out;
+}
+
+function choFile(file, ms = 15_000) {
+  const het = Date.now() + ms;
+  while (Date.now() < het) {
+    if (fs.existsSync(file)) return true;
+    spawnSync(process.execPath, ["-e", "setTimeout(()=>{},100)"]);
+  }
+  return false;
+}
+
+test("S0: có s0.json → tách s0.mjs tick, tick đi tiếp ngay, ghi hành động s0:ok", () => {
+  const base = mkTmp();
+  try {
+    const tick = mkBrain(base);
+    const calls = mkS0Gia(base);
+    const root = mkRoot(base, { queue: ["01-tk-gia.md"], ledger: LEDGER });
+    ghi(
+      path.join(root, ".agents/state/s0.json"),
+      JSON.stringify({ bat_dau: "2026-12-05", so_dem: 3, ket_thuc: null }),
+    );
+
+    const t0 = Date.now();
+    const r = chay(tick, ["--shadow", "--once", "--root", root]);
+    const ms = Date.now() - t0;
+    assert.equal(r.status, 0, r.stderr);
+    assert.ok(ms < 2400, `tick phải đi tiếp ngay, không chờ (${ms}ms)`);
+
+    assert.ok(choFile(calls, 15_000), "s0.mjs giả phải được gọi");
+    assert.match(fs.readFileSync(calls, "utf8"), new RegExp(`^tick --root ${root}$`, "m"));
+
+    const [d] = docJsonl(root);
+    const mocs0 = d.hanh_dong.find((h) => h.loai === "s0");
+    assert.deepEqual(mocs0, { loai: "s0", spawn: "ok" });
+    // Trước sinh-now, sau các hành động khác
+    assert.equal(d.hanh_dong[d.hanh_dong.length - 1].loai, "sinh-now");
+    assert.ok(d.hanh_dong.indexOf(mocs0) === d.hanh_dong.length - 2);
+    assert.equal(d.hanh_dong[0].loai, "chay-task");
+  } finally {
+    fs.rmSync(base, { recursive: true, force: true });
+  }
+});
+
+test("S0: không có s0.json thì tick y như cũ, không gọi s0.mjs", () => {
+  const base = mkTmp();
+  try {
+    const tick = mkBrain(base);
+    const calls = mkS0Gia(base);
+    const root = mkRoot(base, { queue: ["01-tk-gia.md"], ledger: LEDGER });
+    const r = chay(tick, ["--shadow", "--once", "--root", root]);
+    assert.equal(r.status, 0, r.stderr);
+    const [d] = docJsonl(root);
+    assert.equal(d.hanh_dong.some((h) => h.loai === "s0"), false);
+    assert.deepEqual(d.hanh_dong.map((h) => h.loai), ["chay-task", "sinh-now"]);
+    assert.equal(fs.existsSync(calls), false);
+  } finally {
+    fs.rmSync(base, { recursive: true, force: true });
+  }
+});
+
+test("S0: STOP / BRAIN_OFF / ket_thuc / s0.json hỏng → không tách tiến trình", () => {
+  const base = mkTmp();
+  try {
+    const calls = mkS0Gia(base);
+    const tick = mkBrain(base);
+    const root = mkRoot(base, { queue: ["01-tk-gia.md"], ledger: LEDGER });
+    const s0f = path.join(root, ".agents/state/s0.json");
+
+    for (const noiDung of [
+      JSON.stringify({ bat_dau: "2026-12-05", so_dem: 3, ket_thuc: "2026-12-08T00:30:00.000Z" }),
+      "{ hong",
+    ]) {
+      ghi(s0f, noiDung);
+      assert.equal(chay(tick, ["--shadow", "--once", "--root", root]).status, 0);
+      const d = docJsonl(root).pop();
+      assert.equal(d.hanh_dong.some((h) => h.loai === "s0"), false);
+    }
+
+    ghi(s0f, JSON.stringify({ bat_dau: "2026-12-05", so_dem: 3, ket_thuc: null }));
+    ghi(path.join(root, ".agents/STOP"), "");
+    assert.equal(chay(tick, ["--shadow", "--once", "--root", root]).status, 0);
+    assert.equal(docJsonl(root).pop().hanh_dong.some((h) => h.loai === "s0"), false);
+    fs.rmSync(path.join(root, ".agents/STOP"));
+
+    ghi(path.join(root, ".agents/BRAIN_OFF"), "");
+    assert.equal(chay(tick, ["--shadow", "--once", "--root", root]).status, 0);
+    assert.equal(docJsonl(root).pop().hanh_dong.some((h) => h.loai === "s0"), false);
+
+    assert.equal(fs.existsSync(calls), false);
+  } finally {
+    fs.rmSync(base, { recursive: true, force: true });
+  }
+});
+
+test("S0: s0.json bật nhưng thiếu s0.mjs → ghi s0:thieu, không lỗi", () => {
+  const base = mkTmp();
+  try {
+    const tick = mkBrain(base);
+    const root = mkRoot(base, { queue: ["01-tk-gia.md"], ledger: LEDGER });
+    ghi(path.join(root, ".agents/state/s0.json"), JSON.stringify({ bat_dau: "2026-12-05", so_dem: 3 }));
+    const r = chay(tick, ["--shadow", "--once", "--root", root]);
+    assert.equal(r.status, 0, r.stderr);
+    const [d] = docJsonl(root);
+    assert.deepEqual(
+      d.hanh_dong.find((h) => h.loai === "s0"),
+      { loai: "s0", spawn: "thieu" },
+    );
+  } finally {
+    fs.rmSync(base, { recursive: true, force: true });
+  }
+});

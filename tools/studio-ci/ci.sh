@@ -231,6 +231,11 @@ sh_gate llm-direct "mọi lời gọi LLM qua tools/llm/gateway.mjs (chỉ DS 4.
   "node tools/studio-ci/checks/check-llm-direct.mjs --stage c"
 sh_gate llm-gateway "cổng LLM trên máy chủ giả (0 token)" \
   "node tools/studio-ci/checks/check-gateway.mjs"
+# Plan sokinl-tu-chay mục 3 (27/11/2026): cổng Fable + luật "gọi API Anthropic chỉ trong fable-gate.mjs".
+sh_gate fable-gate "cổng Fable: 4 mã việc, trần ngân sách (client giả, 0 token)" \
+  "node tools/studio-ci/checks/check-fable-gate.mjs"
+sh_gate anthropic-boundary "API Anthropic chỉ trong fable-gate.mjs; tên claude-fable chỉ ở allowlist" \
+  "node tools/night/checks/check-anthropic-ranh-gioi-2711.mjs"
 sh_gate route-lab "chọn kiểu: không chọn kit thử nghiệm, hạn giờ lấy từ route-llm" \
   "node tools/studio-ci/checks/check-route-lab.mjs"
 sh_gate dedupe "chặn gửi trùng + sổ chọn kiểu" \

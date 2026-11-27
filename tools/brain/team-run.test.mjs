@@ -16,8 +16,8 @@ function setup(answers) {
   fs.mkdirSync(path.join(ws, ".agents/state"), { recursive: true });
   fs.writeFileSync(path.join(fake, "answers"), answers.join("\n") + "\n");
   fs.writeFileSync(path.join(fake, "claude"), `#!/bin/bash
-cat > /dev/null
 n=$(( $(cat "$FAKE_DIR/n" 2>/dev/null || echo 0) + 1 )); echo $n > "$FAKE_DIR/n"
+cat > "$FAKE_DIR/in-$n.txt"
 echo "ARGS $* | KEY=\${ANTHROPIC_API_KEY:-unset} | PWD=$PWD" >> "$FAKE_DIR/calls.log"
 line=$(sed -n "\${n}p" "$FAKE_DIR/answers")
 case "$line" in EXIT*) exit \${line#EXIT } ;; esac
@@ -107,4 +107,63 @@ test("BRAIN_OFF hoặc STOP: exit 6, không gọi claude", () => {
 
 test("việc lạ: exit 2", () => {
   assert.equal(run(setup([res("{}")]), "dang-bai").rc, 2);
+});
+
+// ---------- dạng lô (27/11/2026) ----------
+
+const loPhieu = (n) => JSON.stringify({ phieu: Array.from({ length: n }, (_, i) =>
+  ({ id: `id-${i}`, chon: "hoan", tu_tin: "cao", ly_do: "x" })) });
+
+test("dạng lô phiếu (mảng phieu) hợp lệ, exit 0, giữ nguyên mảng", () => {
+  const r = run(setup([res(loPhieu(2))]));
+  assert.equal(r.rc, 0, r.stderr);
+  assert.equal(JSON.parse(r.out).phieu.length, 2);
+  assert.equal(r.usage[0].trang_thai, "ok");
+});
+
+test("dạng lô phiếu: 20 phần tử vẫn nhận, 21 phần tử thì không", () => {
+  assert.equal(run(setup([res(loPhieu(20))])).rc, 0);
+  const s = setup([res(loPhieu(21)), res(loPhieu(21))]);
+  assert.equal(run(s).rc, 3);
+  assert.equal(s.fake && fs.readFileSync(path.join(s.fake, "calls.log"), "utf8").trim().split("\n").length, 2);
+});
+
+test("dạng lô phiếu: tu_tin lạ hoặc chon rỗng → exit 3 sau 1 lần thử lại", () => {
+  const xau = (pt) => res(JSON.stringify({ phieu: [pt] }));
+  assert.equal(run(setup([xau({ id: "a1", chon: "hoan", tu_tin: "rat-cao" }),
+    xau({ id: "a1", chon: "hoan", tu_tin: "rat-cao" })])).rc, 3);
+  assert.equal(run(setup([xau({ id: "a1", chon: "", tu_tin: "cao" }),
+    xau({ id: "a1", chon: "", tu_tin: "cao" })])).rc, 3);
+  assert.equal(run(setup([xau({ chon: "hoan", tu_tin: "cao" }),
+    xau({ chon: "hoan", tu_tin: "cao" })])).rc, 3);
+});
+
+test("dạng lô phiếu: mảng rỗng → exit 3", () => {
+  assert.equal(run(setup([res('{"phieu":[]}'), res('{"phieu":[]}')])).rc, 3);
+});
+
+test("nghiem-thu: mảng nghiệm thu, ket_luan lạ → exit 3", () => {
+  const nt = (kl) => res(JSON.stringify({ nghiem_thu: [{ task: "tk-1", ket_luan: kl }] }));
+  const okR = run(setup([nt("dat")]), "nghiem-thu");
+  assert.equal(okR.rc, 0, okR.stderr);
+  assert.equal(JSON.parse(okR.out).nghiem_thu[0].ket_luan, "dat");
+  assert.equal(run(setup([nt("tot"), nt("tot")]), "nghiem-thu").rc, 3);
+  // nghiệm thu không nhận mảng "phieu"
+  assert.equal(run(setup([res(loPhieu(1)), res(loPhieu(1))]), "nghiem-thu").rc, 3);
+});
+
+test("câu nhắc thử lại có nói thêm dạng lô", () => {
+  const s = setup([res("hong"), res('{"chon":"hoan","tu_tin":"cao"}')]);
+  const r = run(s);
+  assert.equal(r.rc, 0);
+  const lan2 = fs.readFileSync(path.join(s.fake, "in-2.txt"), "utf8");
+  assert.match(lan2, /dang lo/);
+});
+
+test("dạng cũ (chon + tu_tin) vẫn nhận, BRAIN_OFF exit 6", () => {
+  const r = run(setup([res('{"chon":"hoan","tu_tin":"cao"}')]), "duyet-phieu");
+  assert.equal(r.rc, 0, r.stderr);
+  const s = setup([res(loPhieu(2))]);
+  fs.writeFileSync(path.join(s.ws, ".agents/BRAIN_OFF"), "");
+  assert.equal(run(s, "duyet-phieu").rc, 6);
 });

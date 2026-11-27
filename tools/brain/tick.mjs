@@ -16,10 +16,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const NOW_JS = path.join(HERE, "now.mjs");
+const S0_JS = path.join(HERE, "s0.mjs");
 const WS_ROOT = path.resolve(HERE, "..", "..");
 
 const VN_OFFSET_MS = 7 * 60 * 60 * 1000; // giờ Việt Nam cố định (UTC+7)
@@ -255,6 +256,30 @@ function sinhNow(root) {
   return res.error || res.status !== 0 ? "loi" : "ok";
 }
 
+// ---------- móc S0 (p34): tách tiến trình, không chờ ----------
+
+/**
+ * S0 đang bật (s0.json đọc được, chưa có ket_thuc) thì tách `s0.mjs tick` rồi đi tiếp ngay.
+ * team-run có thể chạy tới 30 phút nên tick KHÔNG được chờ.
+ * Trả về null khi S0 không bật (không ghi hành động), "ok"|"thieu"|"loi" khi S0 bật.
+ */
+function mocS0(root) {
+  let s0;
+  try {
+    s0 = JSON.parse(fs.readFileSync(path.join(root, ".agents/state/s0.json"), "utf8"));
+  } catch {
+    return null;
+  }
+  if (!s0 || typeof s0 !== "object" || Array.isArray(s0) || s0.ket_thuc) return null;
+  if (!fs.existsSync(S0_JS)) return "thieu";
+  try {
+    spawn(process.execPath, [S0_JS, "tick", "--root", root], { detached: true, stdio: "ignore" }).unref();
+    return "ok";
+  } catch {
+    return "loi";
+  }
+}
+
 // ---------- khoá chạy ----------
 
 function giuKhoa(lockPath) {
@@ -354,6 +379,10 @@ function main(argv) {
     const tt = docTrangThai({ root, now: new Date() });
     const hanhDong = keHoach(tt);
     const nowMd = sinhNow(root);
+    if (!tt.stop && !tt.brain_off) {
+      const moc = mocS0(root);
+      if (moc !== null) hanhDong.splice(hanhDong.length - 1, 0, { loai: "s0", spawn: moc });
+    }
 
     const dong = {
       at: new Date().toISOString(),

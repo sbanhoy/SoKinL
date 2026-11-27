@@ -3,7 +3,8 @@
 #
 #   bash tools/scope-claim.sh claim <thư-mục> ["việc đang làm"]
 #   bash tools/scope-claim.sh release <thư-mục>
-#   bash tools/scope-claim.sh release --all        # trả hết khoá của chat này
+#   bash tools/scope-claim.sh release --all        # trả khoá mang đúng SID chính của chat này
+#   bash tools/scope-claim.sh release --mine       # trả khoá của mọi danh tính chat này (SID + session-cc-*)
 #   bash tools/scope-claim.sh check <thư-mục>      # 0 = trống/của mình, 1 = chat khác đang giữ
 #   bash tools/scope-claim.sh status               # bảng các scope đang bị giữ
 #
@@ -12,9 +13,37 @@
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 STATE="${STATE_DIR:-$ROOT/.agents/state}/scopes"
-SID="${DSH_SESSION_ID:-session-$(date '+%Y%m%d-%H%M%S')}"
+# SID ổn định: DSH_SESSION_ID → session-cc-<8 ký tự đầu CLAUDE_CODE_SESSION_ID> → giờ (có cảnh báo).
+# Lý do: mỗi lệnh bash trong chat Claude Code là một shell mới; thiếu biến thì claim và release
+# rơi vào hai SID khác nhau, khoá treo tới khi quá 8h (gốc khoá mồ côi 26-27/11).
+SID_KIND="gio"
+SID_CC=""
+if [ -n "${CLAUDE_CODE_SESSION_ID:-}" ]; then
+  _cc8="${CLAUDE_CODE_SESSION_ID:0:8}"
+  if [[ "$_cc8" =~ ^[A-Za-z0-9]{8}$ ]]; then SID_CC="session-cc-$_cc8"; fi
+fi
+if [ -n "${DSH_SESSION_ID:-}" ]; then
+  SID="$DSH_SESSION_ID"; SID_KIND="dsh"
+elif [ -n "$SID_CC" ]; then
+  SID="$SID_CC"; SID_KIND="cc"
+else
+  SID="session-$(date '+%Y%m%d-%H%M%S')"
+fi
 STALE_HOURS="${SCOPE_STALE_HOURS:-8}"
 mkdir -p "$STATE"
+shopt -s dotglob   # thấy cả khoá của thư mục bắt đầu bằng dấu chấm (.agents/*)
+
+warn_sid() {
+  [ "$SID_KIND" = "gio" ] || return 0
+  echo "CẢNH BÁO: không có DSH_SESSION_ID (CLAUDE_CODE_SESSION_ID cũng không dùng được) — đang dùng SID theo giờ $SID; nên đặt DSH_SESSION_ID để claim và release khớp nhau." >&2
+}
+
+# là danh tính của chat này? (SID chính + session-cc-<8> nếu CLAUDE_CODE_SESSION_ID hợp lệ)
+is_mine() {
+  [ "$1" = "$SID" ] && return 0
+  [ -n "$SID_CC" ] && [ "$1" = "$SID_CC" ] && return 0
+  return 1
+}
 
 slug_of() {
   printf '%s' "$1" | sed -e 's|^\./||' -e 's|/$||' -e 's|/|__|g' -e 's|[^A-Za-z0-9._-]|_|g'
@@ -32,6 +61,7 @@ age_hours() {
 
 cmd_claim() {
   local scope="${1:?thiếu thư mục}" task="${2:-}" dir name own
+  warn_sid
   dir="$STATE/$(slug_of "$scope")"; name="${dir##*/}"
   if mkdir "$dir" 2>/dev/null; then
     printf 'session=%s\nsince=%s\nscope=%s\ntask=%s\n' "$SID" "$(date '+%s')" "$scope" "$task" > "$dir/owner"
@@ -57,17 +87,28 @@ cmd_claim() {
 
 cmd_release() {
   local scope="${1:-}" dir own
-  if [ "$scope" = "--all" ]; then
+  if [ "$scope" = "--all" ] || [ "$scope" = "--mine" ]; then
+    warn_sid
     local n=0
     for dir in "$STATE"/*/; do
       [ -d "$dir" ] || continue
-      [ "$(owner_of "$dir")" = "$SID" ] || continue
+      own="$(owner_of "$dir")"
+      if [ "$scope" = "--all" ]; then
+        [ "$own" = "$SID" ] || continue
+      else
+        is_mine "$own" || continue
+      fi
       rm -rf "$dir"; n=$((n + 1))
     done
-    echo "đã trả $n khoá của $SID"
+    if [ "$scope" = "--all" ]; then
+      echo "đã trả $n khoá của $SID"
+    else
+      echo "đã trả $n khoá của chat này ($SID)"
+    fi
     return 0
   fi
   [ -n "$scope" ] || { echo "thiếu thư mục"; return 2; }
+  warn_sid
   dir="$STATE/$(slug_of "$scope")"
   [ -d "$dir" ] || { echo "chưa có khoá: $scope"; return 0; }
   own="$(owner_of "$dir")"
@@ -77,6 +118,7 @@ cmd_release() {
 
 cmd_check() {
   local scope="${1:?thiếu thư mục}" dir own age
+  warn_sid
   dir="$STATE/$(slug_of "$scope")"
   [ -d "$dir" ] || { echo "trống: $scope"; return 0; }
   own="$(owner_of "$dir")"
@@ -111,5 +153,5 @@ case "${1:-}" in
   release) shift; cmd_release "$@" ;;
   check)   shift; cmd_check "$@" ;;
   status)  cmd_status ;;
-  *) echo "usage: scope-claim.sh claim <dir> [task] | release <dir> | release --all | check <dir> | status" ;;
+  *) echo "usage: scope-claim.sh claim <dir> [task] | release <dir> | release --all | release --mine | check <dir> | status" ;;
 esac

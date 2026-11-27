@@ -41,7 +41,8 @@ Trên Mac (`~/claude-bridge/`):
 - `DSH_SESSION_ID=<tên-phiên>` đặt TRƯỚC cả hai lệnh claim và release (khác SSH thì mã phiên mới).
 - Mã phiên ≤24 ký tự (bảng `status` cắt ở 26).
 - `bash tools/scope-claim.sh claim <thư-mục> "<việc>"`; thấy `BỊ GIỮ` thì dừng, báo.
-- `release <thư-mục>` hoặc `release --all`. Khoá quá 8h coi là chết.
+- `release <thư-mục>`, `release --all` (khoá đúng SID chính) hoặc `release --mine` (khoá của mọi danh tính chat này: SID chính + `session-cc-*`). Khoá quá 8h coi là chết. `chat-handoff.sh new` gọi `release --mine`.
+- SID tự lấy `session-cc-<8 ký tự đầu CLAUDE_CODE_SESSION_ID>` khi chat Claude Code quên đặt `DSH_SESSION_ID`, nên claim và release (mỗi lệnh một shell) vẫn khớp; không có cả hai mới rơi về `session-<giờ>` kèm cảnh báo stderr. Khoá của thư mục bắt đầu bằng dấu chấm (`.agents/*`) cũng hiện trong `status` và được trả.
 - Một render mỗi lúc: `mkdir agentvid-kits-2026-10/.claims/render`; xem `bash tools/core/render-lock.sh status|reap`.
 - Chỉ đọc thì không cần claim.
 

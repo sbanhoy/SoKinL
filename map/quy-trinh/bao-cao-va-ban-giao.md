@@ -30,7 +30,7 @@ Nguồn sự thật: `$WS/.agents/result.schema.json` (RESULT v2).
 - `bash tools/chat-handoff.sh new "<tiêu đề>"`, ≤60 dòng, ghi: trạng thái, đã xong, next, verify, file.
 - File: `$WS/.agents/state/HANDOFF-<DSH_SESSION_ID>.md`. Cấm tên chung `HANDOFF-chat.md`.
 - `HANDOFF-LATEST.md` là bảng 8 phiên gần nhất, máy dựng, không sửa tay.
-- Trả hết khoá `scope-claim` (`release --all`). Lệnh này chỉ trả khoá mang đúng `DSH_SESSION_ID` đang đặt: claim bằng SID nào thì bàn giao bằng SID đó (26/11 có khoá mồ côi vì lệch SID).
+- Trả hết khoá `scope-claim` (`release --mine`). Bàn giao trả khoá bằng `release --mine`, tức khoá của **mọi danh tính của chat này**, không chỉ đúng một chuỗi. Thứ tự SID: `DSH_SESSION_ID` → `session-cc-<8 ký tự đầu CLAUDE_CODE_SESSION_ID>` (chat Claude Code quên đặt biến vẫn có SID ổn định qua các shell) → `session-<giờ>` kèm cảnh báo stderr. Khoá của thư mục bắt đầu bằng dấu chấm (`.agents/*`, slug `.agents__...`) nay cũng được trả và cũng hiện trong `status` (27/11 có 15 khoá mồ côi vì hai gốc này).
 - Lịch sử run DSH do máy ghi ở `.agents/state/run-ledger.csv`.
 
 ## Gậy chỉ huy (P2.1)

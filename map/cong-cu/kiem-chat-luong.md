@@ -1,7 +1,7 @@
 ---
 loai: cong-cu
-cap_nhat: 2026-11-26
-nguon: kiểm Mac 25/11 (~/claude-bridge, tools/studio-ci, tools/gsap-gate); gate-lock.json, fallback-result.mjs, AGENTS.md §10 (26/11); CLAUDE.md (PC), kế hoạch v3 mục 3.6 và 6
+cap_nhat: 2026-11-27
+nguon: kiểm Mac 25/11 (~/claude-bridge, tools/studio-ci, tools/gsap-gate); gate-lock.json, fallback-result.mjs, AGENTS.md §10 (26/11); CLAUDE.md (PC), kế hoạch v3 mục 3.6 và 6; plan sokinl-tu-chay mục 3 "CI" (27/11, cổng fable-gate + anthropic-boundary)
 chu_so_huu: chi-huy
 ---
 # Kiểm chất lượng (QC)
@@ -34,6 +34,8 @@ node tools/studio-ci/checks/check-publish-gate.mjs        # cổng duyệt đăn
 node tools/studio-ci/checks/check-board-fill.mjs          # điền bảng hình kit K1
 node tools/studio-ci/checks/check-core.mjs                # golden lõi pipeline
 ```
+- Cổng `fable-gate`: `tools/studio-ci/checks/check-fable-gate.mjs` (4 mã việc, trần ngân sách, client giả 0 token).
+- Cổng `anthropic-boundary`: `tools/night/checks/check-anthropic-ranh-gioi-2711.mjs`. Luật: gọi API Anthropic chỉ được nằm trong `tools/llm/fable-gate.mjs`; tên model `claude-fable-<số>` chỉ được ở allowlist trong luật quét, allowlist do quản lý giữ (thợ không tự thêm).
 - Cổng GSAP: `node tools/gsap-gate/check.mjs --path <dir|file>`. Xem [[studio-kits]].
 - Check của F1 (render có `--regress-f0`): xem [[engine-footage-f1]].
 - Trạng thái ca đêm của studio-ci 25/11: 14 PASS, 1 FAIL `llm-direct` (do check của phiên khác). Chưa xác minh lại.

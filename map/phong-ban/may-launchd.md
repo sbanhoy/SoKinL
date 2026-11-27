@@ -1,6 +1,6 @@
 ---
 loai: phong-ban
-cap_nhat: 2026-11-25
+cap_nhat: 2026-11-27
 nguon: launchctl list trên Mac ngày 25/11; plans/claudeteam-th-suy-ngh-polished-fox.md §4, §5, §7
 chu_so_huu: claude-team-pc
 ---
@@ -32,6 +32,8 @@ Theo lịch (không có PID là bình thường):
 - `tools/itops/sre-daemon.mjs`. Gỡ khoá chết, xoay log, tự khởi động lại cổng 4317 (tối đa 2 lần/10 phút). Cổng 4318 (Flow) đã chết, không còn canh.
 - Rảnh thì gọi `tools/itops/backup.sh` khi bản mới nhất quá 24 giờ (~21:20). Giữ 2 bản.
 - Trạng thái: `.agents/state/sre-status.json`.
+- Canh gác `tools/itops/canh-tick.mjs` (p35, gọi ở Bước 3b mỗi vòng): tick im > 30 phút, hoặc House `polling`/`connected` hỏng liên tục > 30 phút → Telegram 1 lần/sự cố + báo hồi phục.
+- Trạng thái canh gác: `.agents/state/canh-tick.json`; thử bằng `CANH_*` + `CANH_DRY_SEND` (`node tools/itops/canh-tick.mjs --once --json`), không gửi thật.
 
 ## Cầu giao việc (`~/claude-bridge/`)
 - `run-task.sh`, `wait-task.sh`, `verify-task.sh`, `shot.sh`. Đã gắn `fallback-result` + `ledger-sync` + `token-log`. `result-check`: chưa gắn.

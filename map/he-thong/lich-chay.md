@@ -1,7 +1,7 @@
 ---
 loai: he-thong
 cap_nhat: 2026-11-27
-nguon: PlistBuddy trên Mac 25/11 (StartInterval, StartCalendarInterval); .agents/state/backup.log; sre-daemon.log; BAN_DO/20_van-hanh-su-co.md; kiểm kê mac-org 24/11
+nguon: PlistBuddy trên Mac 25/11 (StartInterval, StartCalendarInterval); .agents/state/backup.log; sre-daemon.log; BAN_DO/20_van-hanh-su-co.md; kiểm kê mac-org 24/11; task p34 + plan sokinl-tu-chay 27/11
 chu_so_huu: Claude PC; bật/gỡ job: anh Long (R3)
 ---
 # Lịch chạy của Mac
@@ -45,7 +45,16 @@ Lưu ý: plist vẫn nằm trong `~/Library/LaunchAgents/`. Muốn dừng lại:
 |---|---|---|
 | Một lượt tick shadow | `node tools/brain/tick.mjs --shadow --once` | `~/Library/LaunchAgents/com.sokinl.tick.plist`, RunAtLoad, log `.agents/logs/tick.{out,err}.log`; gỡ: `launchctl bootout gui/$(id -u)/com.sokinl.tick` |
 | Tick ghi gì | `NOW.md` + `.agents/state/tick-shadow.jsonl` | Mỗi lượt đúng 1 dòng JSON "lẽ ra đã làm"; shadow không chuyển hàng đợi, không gọi `run-task.sh`/`verify-task.sh`, không Telegram, không `launchctl`, không mạng/LLM |
-| S0 shadow | 3 đêm 5–7/12 | Chạy shadow trước khi bỏ `--shadow` cho việc R0–R1 (P3.1, 9/12) |
+| S0 shadow | 3 đêm 27–29/11 (đêm 1 = 27/11) | Chạy shadow trước khi bỏ `--shadow` cho việc R0–R1 (P3.1) |
+
+### S0 (3 đêm tự chạy) — bật/tắt và nhịp
+
+- **Bật:** `node tools/brain/s0.mjs start --ngay <YYYY-MM-DD>` (ghi `.agents/state/s0.json`; ngày bắt đầu nằm trong file, không ghi cứng). **Tắt:** xoá `s0.json` hoặc đặt `ket_thuc`, hoặc tạo `.agents/BRAIN_OFF`.
+- **Tick tách tiến trình:** `com.sokinl.tick` (600 s) thấy `s0.json` chưa `ket_thuc` thì spawn `node tools/brain/s0.mjs tick` rồi đi tiếp ngay, không chờ; mỗi lượt ghi một dòng vào `.agents/state/s0/s0-tick.jsonl` (chỉ trạng thái bằng chữ). Không có `s0.json` thì tick y như cũ.
+- **Lượt Team:** 05:30 / 09:00 / 14:00 / 21:00 / 22:30 + dự trữ, trần 6 lượt/ngày.
+- **Bơm bẫy + phiếu plan:** mỗi đêm một lần, cửa sổ 19:00–20:50 (giờ băm theo ngày, trước lượt Team 21:00); thiếu module nào thì bỏ bước đó chứ không bơm nửa vời.
+- **Chấm:** 07:00 sáng sau đêm cuối, gọi thật qua `s0-score.mjs`; có kết luận thì ghi `ket_thuc` vào `s0.json`, S0 tự dừng.
+- **Đáp án bẫy để ngoài workspace** (không ghi đường dẫn vào map — Team đọc được map).
 
 ## Job chưa có hoặc đã chết
 | Job | Trạng thái |

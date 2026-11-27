@@ -12,9 +12,28 @@
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 STATE="${STATE_DIR:-$ROOT/.agents/state}"
-SID="${DSH_SESSION_ID:-session-$(date '+%Y%m%d-%H%M%S')}"
+# SID ổn định: DSH_SESSION_ID → session-cc-<8 ký tự đầu CLAUDE_CODE_SESSION_ID> → giờ (có cảnh báo).
+# Mỗi lệnh bash trong chat Claude Code là một shell mới, nên SID theo giờ làm mỗi lần gọi một tên file khác.
+SID_KIND="gio"
+SID_CC=""
+if [ -n "${CLAUDE_CODE_SESSION_ID:-}" ]; then
+  _cc8="${CLAUDE_CODE_SESSION_ID:0:8}"
+  if [[ "$_cc8" =~ ^[A-Za-z0-9]{8}$ ]]; then SID_CC="session-cc-$_cc8"; fi
+fi
+if [ -n "${DSH_SESSION_ID:-}" ]; then
+  SID="$DSH_SESSION_ID"; SID_KIND="dsh"
+elif [ -n "$SID_CC" ]; then
+  SID="$SID_CC"; SID_KIND="cc"
+else
+  SID="session-$(date '+%Y%m%d-%H%M%S')"
+fi
 FILE="$STATE/HANDOFF-$SID.md"
 mkdir -p "$STATE"
+
+warn_sid() {
+  [ "$SID_KIND" = "gio" ] || return 0
+  echo "CẢNH BÁO: không có DSH_SESSION_ID (CLAUDE_CODE_SESSION_ID cũng không dùng được) — đang dùng SID theo giờ $SID; nên đặt DSH_SESSION_ID để tên file handoff ổn định." >&2
+}
 
 short_sid() { printf '%s' "$1" | sed -e 's/^session-//' -e 's/^\(.\{8\}\).*/\1/'; }
 
@@ -50,6 +69,7 @@ write_registry() {
 case "${1:-}" in
   new)
     title="${2:-handoff}"
+    warn_sid
     force_reason=""
     map_ok_reason=""
     # Cờ đọc theo vòng lặp từ $3: --force "<lý do>" (cũ), --map-ok "<lý do>" (mới).
@@ -151,9 +171,9 @@ EOF
       fi
     fi
     write_registry
-    # chat kết thúc thì trả hết khoá thư mục của mình
+    # chat kết thúc thì trả khoá thư mục của mọi danh tính chat này (--mine: SID chính + session-cc-*)
     if [ -f "$ROOT/tools/scope-claim.sh" ]; then
-      STATE_DIR="$STATE" bash "$ROOT/tools/scope-claim.sh" release --all >/dev/null 2>&1 || true
+      STATE_DIR="$STATE" DSH_SESSION_ID="$SID" bash "$ROOT/tools/scope-claim.sh" release --mine >/dev/null 2>&1 || true
     fi
     # nhả gậy nếu chat này đang giữ (P2.1). Lỗi/treo của baton KHÔNG được làm hỏng bàn giao.
     BATON_MJS="${BATON_MJS:-$ROOT/tools/brain/baton.mjs}"

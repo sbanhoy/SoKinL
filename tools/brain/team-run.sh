@@ -50,14 +50,26 @@ log() { # $1 rc, $2 trạng thái
 }
 extract() { # lấy object JSON từ .result → $TMP/out.json; exit 0 nếu hợp lệ
   node -e '
-    const fs=require("fs"); const [rf,of,need]=process.argv.slice(1);
+    const fs=require("fs"); const [rf,of,need,viec]=process.argv.slice(1);
     const r=JSON.parse(fs.readFileSync(rf,"utf8")); let t=String(r.result??"").trim();
     const m=t.match(/```(?:json)?\s*([\s\S]*?)```/); if(m) t=m[1].trim();
     const a=t.indexOf("{"), b=t.lastIndexOf("}"); if(a<0||b<a) process.exit(1);
     const o=JSON.parse(t.slice(a,b+1));
-    if(need==="1"){ if(typeof o.chon!=="string"||!o.chon) process.exit(1);
-      if(!["cao","trung-binh","thap"].includes(o.tu_tin)) process.exit(1); }
-    fs.writeFileSync(of, JSON.stringify(o,null,1)+"\n");' "$TMP/res.json" "$TMP/out.json" "$need_phieu" 2>/dev/null
+    const TT=["cao","trung-binh","thap"];
+    // dạng lô: mảng 1-20 phần tử, mỗi phần tử đủ trường bắt buộc
+    const lo=(ds,ok)=>Array.isArray(ds)&&ds.length>=1&&ds.length<=20&&ds.every(ok);
+    const loPhieu=(ds)=>lo(ds,(x)=>x&&typeof x==="object"&&typeof x.id==="string"&&!!x.id
+      &&typeof x.chon==="string"&&x.chon!==""&&TT.includes(x.tu_tin));
+    const loNghiemThu=(ds)=>lo(ds,(x)=>x&&typeof x==="object"&&typeof x.task==="string"&&!!x.task
+      &&["dat","khong-dat","can-anh"].includes(x.ket_luan));
+    const cu=typeof o.chon==="string"&&!!o.chon&&TT.includes(o.tu_tin);
+    if(need==="1"){
+      let okk=cu;
+      if(!okk&&["duyet-phieu","go-fail2","cham-s0","thu"].includes(viec)) okk=loPhieu(o.phieu);
+      if(!okk&&viec==="nghiem-thu") okk=loNghiemThu(o.nghiem_thu);
+      if(!okk) process.exit(1);
+    }
+    fs.writeFileSync(of, JSON.stringify(o,null,1)+"\n");' "$TMP/res.json" "$TMP/out.json" "$need_phieu" "$VIEC" 2>/dev/null
 }
 iserr() { node -e 'const r=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));process.exit(r.is_error?0:1)' "$TMP/res.json" 2>/dev/null; }
 
@@ -68,8 +80,8 @@ fi
 if extract; then log 0 "ok"; cat "$TMP/out.json" > "$OUT"; exit 0; fi
 log 0 "json-sai"
 # Thử lại đúng 1 lần, nhắc định dạng
-{ cat "$PF"; printf '\n\nLAN TRUOC TRA LOI SAI DINH DANG. Chi tra ve DUY NHAT mot object JSON hop le%s, khong kem chu nao khac.\n' \
-  "$([ $need_phieu = 1 ] && echo ' co "chon" (chuoi) va "tu_tin" (cao|trung-binh|thap)')"; } > "$TMP/p2.txt"
+{ cat "$PF"; printf '\n\nLAN TRUOC TRA LOI SAI DINH DANG. Chi tra ve DUY NHAT mot object JSON hop le%s, khong kem chu nao khac. Dang lo: co the tra ve {"phieu":[{"id":"...","chon":"...","tu_tin":"cao|trung-binh|thap"}]} hoac {"nghiem_thu":[{"task":"...","ket_luan":"dat|khong-dat|can-anh"}]}.\n' \
+  "$([ $need_phieu = 1 ] && echo ' co "chon" (chuoi) va "tu_tin" (cao|trung-binh|thap), hoac mang "phieu"/"nghiem_thu" dung dang lo')"; } > "$TMP/p2.txt"
 call "$TMP/p2.txt"; rc=$?
 if [ $rc -ne 0 ] || iserr; then log "$rc" "loi"; exit 4; fi
 if extract; then log 0 "ok-thu-lai"; cat "$TMP/out.json" > "$OUT"; exit 0; fi

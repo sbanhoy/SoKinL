@@ -4,7 +4,7 @@
 #   (pre:bash:dispatcher profile minimal → chặn bỏ qua git hook; pre:config-protection → chặn sửa config lint có sẵn).
 #   - map.mjs --thu: quyết định allow/deny đúng với script ECC thật (~/ECC), fail-open khi ECC hỏng.
 #   - ecc.patch.yml được DSH nạp (--dump-config, không mở phiên LLM).
-#   - CHƯA bật cho run thật: run-task/night-run/cordis.patch.yml của profile không đổi.
+#   - cordis.patch.yml của profile DSH không bị sửa (bật qua --patch ở runner, xem check-p46).
 # Tác giả: Claude (quản lý), 27/11/2026. Worker KHÔNG được sửa file này.
 set -u
 WS="$(cd "$(dirname "$0")/../../.." && pwd)"; cd "$WS" || exit 1
@@ -53,8 +53,7 @@ else bad "khong-thay-dsh"; fi
 # Chưa bật cho run thật
 P="$HOME/.dsh/profiles/headless/cordis.patch.yml"
 ! grep -q 'ecc-bridge' "$P" 2>/dev/null && ok "profile-chua-bat" || bad "profile-da-bi-sua"
-! grep -q 'dsh-ecc' tools/night/night-run.sh && ok "night-run-chua-bat" || bad "night-run-da-bi-sua"
-! grep -q 'dsh-ecc' "$HOME/claude-bridge/run-task.sh" 2>/dev/null && ok "run-task-chua-bat" || bad "run-task-da-bi-sua"
+# 27/11 15:1x: runner đã bật ECC có chủ đích (check-p46-ecc-bat-2711.sh); chỉ còn giữ ý profile DSH không bị sửa.
 ! grep -nE '(sk-[A-Za-z0-9]{12,}|Bearer [A-Za-z0-9._-]{12,}|Authorization)' "$D"/* >/dev/null 2>&1 && ok "khong-khoa" || bad "co-chuoi-khoa"
 
 [ "$fail" = 0 ] && echo "KẾT LUẬN: PASS" || echo "KẾT LUẬN: FAIL"

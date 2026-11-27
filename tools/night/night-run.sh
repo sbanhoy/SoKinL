@@ -17,6 +17,8 @@ export LANG="en_US.UTF-8" LC_ALL="en_US.UTF-8"
 
 DSH="${NIGHTRUN_DSH:-/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh}"
 CFG="$ROOT/.agents/config/dsh-headless-cc.yml"
+# P3.2 (27/11): 2 hook ECC (chan bo qua git hook, chan sua config lint) qua plugin Cordis tools/dsh-ecc. Go: DSH_ECC=0.
+ECC_ARGS=(); if [ "${DSH_ECC:-1}" != 0 ] && [ -f "$ROOT/tools/dsh-ecc/ecc.patch.yml" ]; then ECC_ARGS=(--patch "$ROOT/tools/dsh-ecc/ecc.patch.yml"); fi
 LEDGER="$ROOT/.agents/state/run-ledger.csv"
 STOP_FILE="$ROOT/.agents/STOP"
 BATON="$ROOT/.agents/state/baton.json"
@@ -317,7 +319,7 @@ EOF
   timeout_s=$(( tmin * 60 ))
   (
     cd "$ROOT" || exit 2
-    perl -e 'alarm shift; exec @ARGV' "$timeout_s" "$DSH" headless --patch "$CFG" - \
+    perl -e 'alarm shift; exec @ARGV' "$timeout_s" "$DSH" headless --patch "$CFG" ${ECC_ARGS[@]+"${ECC_ARGS[@]}"} - \
       < "$RUN/prompt.txt" > "$RUN/out.txt" 2> "$RUN/err.txt"
   ) &
   dsh_pid=$!

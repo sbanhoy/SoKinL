@@ -50,9 +50,12 @@ allow sạch thì im lặng. Lỗi ghi sổ không chặn tool.
 - `map.test.mjs` — `node --test`, 16 test, không cần DSH.
 - `smoke.sh` — bật thử 1 phiên headless trong repo tạm, timeout 300 s, có `--dry`.
 
-## Trạng thái: CHƯA BẬT
-Profile `~/.dsh/profiles/headless/cordis.patch.yml`, `tools/night/night-run.sh` và
-`~/claude-bridge/run-task.sh` **không** nhắc `ecc-bridge`. Bật sau khi `smoke.sh` PASS.
+## Trạng thái: ĐÃ BẬT (27/11 15:1x)
+`smoke.sh` PASS 27/11 14:49 (phiên DSH thật bị chặn commit bỏ qua git hook, repo tạm 0 commit).
+`~/claude-bridge/run-task.sh` và `tools/night/night-run.sh` ghép `--patch <ws>/tools/dsh-ecc/ecc.patch.yml`
+vào mọi lần gọi `dsh headless` (biến `ECC_ARGS`). Profile `~/.dsh/profiles/headless/cordis.patch.yml`
+vẫn **không** đổi. Gỡ nhanh: đặt `DSH_ECC=0`. Bộ kiểm: `check-p46-ecc-bat-2711.sh`.
+Theo dõi: `tail .agents/state/dsh-ecc.jsonl` (dòng `deny` = đã chặn; có `loi` = fail-open, cần xem).
 Kiểm chứng nạp patch (không mở phiên LLM):
 `dsh --profile headless --dump-config --patch tools/dsh-ecc/ecc.patch.yml` → exit 0, có `ecc-bridge`.
 

@@ -55,3 +55,9 @@ Người quyết hằng ngày khi anh không mở chat. Thẻ vai `$WS/.agents/r
 - Lệch cần sửa (đọc 27/11): `team-run.sh` kiểm `.agents/state/BRAIN_OFF`, còn tick và `NOW.md` kiểm `.agents/BRAIN_OFF`. Tới khi sửa, muốn tắt chắc thì tạo cả hai file.
 
 Liên quan: [[chi-huy]], [[r0-r3]], [[lich-chay]].
+
+## S0 (27–29/11/2026)
+
+- Team nền chạy thật trong S0 qua `tools/brain/team-tick.mjs` (tick tách tiến trình, ≤1 lượt/tick, lô ≤8 phiếu), quyết ghi `.agents/decisions/shadow/` + sổ với `shadow:true`, không thực thi.
+- Bật/tắt: `.agents/state/s0.json` (`node tools/brain/s0.mjs start|status`). Chấm: `tools/brain/s0-score.mjs`, sáng sau đêm 3.
+- `team-run.sh` không cho `--allowedTools Read`: chỉ đọc được trong WS, file ngoài WS (khoá, đáp án bẫy) bị từ chối.

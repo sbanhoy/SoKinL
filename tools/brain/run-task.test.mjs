@@ -65,6 +65,14 @@ test("RUNTASK_ENFORCE=1 + thiếu muc_tieu_cha: chặn exit 4, DSH không chạy
   assert.equal(r.ran, false);
 });
 
+test("mặc định (không đặt RUNTASK_ENFORCE) + thiếu muc_tieu_cha: chặn exit 4, ghi file exit cho wait-task", () => {
+  const ws = makeWs({ withParent: false });
+  const r = run(ws, { RUNTASK_ENFORCE: undefined });
+  assert.equal(r.rc, 4);
+  assert.equal(r.ran, false);
+  assert.equal(r.read(".agents/runs/t1/exit").trim(), "4");
+});
+
 test("gậy đang ở người khác: cảnh báo; gậy của chính mình: không cảnh báo", () => {
   const until = new Date(Date.now() + 10 * 60e3).toISOString();
   const ws = makeWs();

@@ -50,7 +50,7 @@ test("phiếu hợp lệ: exit 0, ghi out + sổ, không truyền khoá API, c�
   assert.match(r.calls, /KEY=unset/);
   assert.match(r.calls, /--setting-sources local/);
   assert.match(r.calls, /--max-turns 15/);
-  assert.match(r.calls, /--allowedTools Read,Grep,Glob/);
+  assert.doesNotMatch(r.calls, /--allowedTools/); assert.match(r.calls, /--disallowedTools Bash,Edit,Write/);
   assert.doesNotMatch(r.calls, /--bare/);
   assert.doesNotMatch(r.calls, /ZZFAKEPARENT/);
 });

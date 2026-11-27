@@ -30,10 +30,11 @@ CWD="$HOME/claude-bridge/team-cwd"; mkdir -p "$CWD"
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 need_phieu=0; case "$VIEC" in duyet-phieu|nghiem-thu|go-fail2|cham-s0|thu) need_phieu=1 ;; esac
 
+# 27/11: KHONG --allowedTools Read (cho doc moi duong dan). Mac dinh -p chi tu cho doc trong cwd + --add-dir; ngoai WS (secrets.env, dap an S0) bi tu choi — da thu that.
 call() { # $1 = prompt file → $TMP/res.json ; trả mã thoát claude
   ( cd "$CWD" && perl -e 'alarm shift; exec @ARGV' "$TMO" "$CLAUDE" -p --model opus --max-turns "$TURNS" \
       --setting-sources local --strict-mcp-config --add-dir "$WS" \
-      --allowedTools "Read,Grep,Glob" --disallowedTools "Bash,Edit,Write,NotebookEdit,WebFetch,WebSearch" \
+      --disallowedTools "Bash,Edit,Write,NotebookEdit,WebFetch,WebSearch" \
       --output-format json < "$1" > "$TMP/res.json" 2> "$TMP/err.txt" )
 }
 log() { # $1 rc, $2 trạng thái

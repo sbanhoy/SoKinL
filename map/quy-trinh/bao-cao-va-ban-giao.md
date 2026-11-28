@@ -1,7 +1,7 @@
 ---
 loai: quy-trinh
-cap_nhat: 2026-11-27
-nguon: $WS/AGENTS.md §0, §10, §13.2; $WS/.agents/result.schema.json; $WS/.agents/PROTOCOL.md §3, §6; $WS/.agents/WORKER.md
+cap_nhat: 2026-11-28
+nguon: $WS/AGENTS.md §0, §10, §13.2; $WS/.agents/result.schema.json; $WS/.agents/PROTOCOL.md §3, §6; $WS/.agents/WORKER.md; ghi chú 28/11: chuyển luật auto-archive house-review từ AGENTS.local.md trước khi dọn
 chu_so_huu: claude-team-pc
 ---
 # Báo cáo và bàn giao
@@ -19,6 +19,18 @@ Nguồn sự thật: `$WS/.agents/result.schema.json` (RESULT v2).
 - Báo cáo DSH ≤150 dòng. RESULT.md đọc ≤40 dòng.
 - Báo anh 1 lần mỗi task, ≤12 dòng.
 - Câu ngắn. Đường dẫn thật. Bằng chứng nhìn được (ảnh, số đo).
+
+## Nghiệm thu bằng trình duyệt thật (luật cứng 2026-11-09, chi tiết của `AGENTS.md` §15)
+
+Báo "xong" chỉ được tính khi **đã mở trình duyệt bấm thử như người dùng thật**. Script terminal, curl, unit test, `/health` 200 đều **không** phải bằng chứng.
+
+- Công cụ tối thiểu: `node tools/browse.mjs <url> <out.png> [--wait 3000] [--click "sel"] [--js "expr"]` (Chrome thật qua puppeteer-core trong `hypit-lab/probe/node_modules`) hoặc Chrome thật của máy. Ảnh chụp để trong `tmp/eyes/`.
+- Checklist bắt buộc cho mọi thay đổi UI `studio.kimminso.com`:
+  1. **Video mẫu**: bấm Play 4 thẻ ở trang chủ (Dạy con tiếng Anh, Bán nông sản, Giải thích công nghệ, So sánh lựa chọn) → phải có hình, có tiếng, `video.currentTime` chạy, `readyState ≥ 3`, không iframe YouTube, không "Lỗi 153".
+  2. **Danh sách Projects**: sạch, chỉ còn project thật; project rác kiểu `qc1000-*`, `fixture-*`, `probe-*`, `test<N>-*`, `verify-fix-*` phải bị xoá.
+  3. **Cửa sổ FrameJam**: tạo 1 project → bấm "Mở cửa sổ FrameJam" → phải ra trình dựng (video hoặc bản nháp + timeline + ghim Pin + Transcript), **không** được hiện "This project isn't here" hay kẹt "Loading project".
+- Bằng chứng phải nằm trong báo cáo: ảnh `tmp/eyes/*.png` + output JSON của lần kiểm (không mô tả suông).
+- Nếu chưa kiểm được bằng trình duyệt thì nói thẳng "chưa nghiệm thu", không được nói "xong".
 
 ## Chưa kiểm thì nói thẳng
 - Chưa mở trình duyệt thật, chưa chạy lại `qc=`, chưa nghe tiếng: ghi "chưa nghiệm thu". Không ghi "xong".
@@ -50,6 +62,14 @@ Nguồn sự thật: `$WS/.agents/result.schema.json` (RESULT v2).
 
 ## Giao file cho anh
 - `present` trong chat (1–4 file kèm mô tả) và `bash tools/tg.sh file <path> "chú thích"`. File nằm trong workspace, không để `/tmp`.
+
+## Bản render có phiên bản
+- Luật gốc: `AGENTS.md` §14.2 (bản đầy đủ trước 28/11: `.agents/backup/agents-chuan-7-khu-20261128/AGENTS.md.pre-trim-2811`).
+- **Trước mỗi lần render, bản đang có phải được giữ lại.** Không có ngoại lệ "chắc cũng giống".
+- Tên bản giao `<id>.vN-<nhãn>.mp4`; bản không hậu tố là bản mới nhất. Lưới an toàn `history/<id>__<timestamp>.mp4` là chốt chặn cuối, không thay cho đặt tên.
+- Báo cáo phải nói rõ bản nào là bản giao, bản nào là mốc so sánh, khác nhau ở đâu. A/B lệch cặp phiên bản thì phải nói thẳng.
+- `tools/house-review/build.mjs` tự chép bản cũ sang `<out>/history/<id>__YYYYMMDD-HHMMSS.mp4` trước khi encode. Lệnh và tham số: `tools/house-review/README.md`.
+- Engine khác (kit SoKinL, Remotion, ffmpeg tay) chưa tự archive thì `cp` tay trước khi chạy.
 
 ## Sổ và chi phí
 - Sổ chạy: `run-ledger.csv`, `token-usage.csv`, `llm-usage.jsonl`, `spend-log.jsonl`.

@@ -1,7 +1,7 @@
 ---
 loai: cong-cu
-cap_nhat: 2026-11-25
-nguon: $WS/sokinl-core/core.json, sokinl-core/README.md, kien-truc/HANDOFF.md (PC) mục 3.8, sokinl-ai/docs/GSAP-CONTRACT.md, tools/gsap-gate/README.md
+cap_nhat: 2026-11-28
+nguon: $WS/AGENTS.md §14 (bản đầy đủ trước 28/11); $WS/sokinl-core/core.json, sokinl-core/README.md, kien-truc/HANDOFF.md (PC) mục 3.8, sokinl-ai/docs/GSAP-CONTRACT.md, tools/gsap-gate/README.md
 chu_so_huu: chi-huy
 ---
 # Studio kits và Engine Motion v2
@@ -47,6 +47,27 @@ Studio = công cụ NỘI BỘ dựng video bằng kit HyperFrames (HTML + GSAP 
 - Lên live: `bash tools/studio-ci/release.sh --home /<trang>.html --note "..."`. Lùi: `bash tools/studio-ci/rollback.sh`.
 - Restart studio chỉ khi `/api/queue` không có job: `launchctl kickstart -k gui/$(id -u)/com.sokinl.studio`.
 - Commit theo đường dẫn, không `git add -A` (repo có nhiều file bẩn của phiên khác).
+
+## Cổng kit G0-G3 (chi tiết của `AGENTS.md` §14.1)
+
+- Kit mới phải qua 4 cổng, theo thứ tự: **G0 slot** trong `.agents/state/kit-roadmap.md` · **G1 research** `sokinl-ai/docs/research/KIT-<id>-*.md` có ≥ 3 nguồn URL · **G2 khác biệt** (mục "Luật tách" với kit gần nhất) · **G3 sản phẩm** (video mẫu + `qc.json`).
+- Cấm thêm kit vào `sokinl-ai/app/kits.mjs` khi chưa có slot và chưa research. Không nặn kit theo dự án đang làm.
+- Gate: `node tools/kit-gate/theme-gate.mjs --strict` (exit 1 khi thiếu). Cổng không được có ngoại lệ `legacy`: kit nợ G1 phải hiện fail, không được tính là qua.
+- Đổi UI công khai (`TYPES` trong `sokinl-ai/web/studio-3d-live.html`) phải có anh duyệt.
+
+## Gu cá nhân `ds-gu-anh-long`, khoá một cửa (chi tiết của §14.3)
+
+- Chỉ mở khi anh gõ đúng `/ds-gu-anh-long`: chữ thường, có dấu `/`, đứng riêng một từ. Gọi sai dạng thì nhắc cú pháp, không tự áp.
+- Skill bị ẩn khỏi catalog nên agent không tự nạp, không suy diễn để áp. Cấm worker (Gemini, command-code, subagent) đọc, chép, hay suy ra gu này.
+- Gu này chỉ áp cho việc riêng của anh. Bề mặt đại trà (`sokinl-ai/web/**`, kit dùng chung, template khách) dùng `DESIGN.md` + `impeccable detect` của sản phẩm.
+- Gu chỉ đổi khi anh dùng một trong các cụm `lưu gu` · `update gu` · `tiến hoá gu` · `cập nhật gu` · `update vào skill`. Không có cụm đó thì chỉ ghi `ledger.md`, không sửa `SKILL.md`.
+
+## Cầu thiết kế cho worker (impeccable, chi tiết của §14.4)
+
+- Task nào đụng `*.html`/`*.css`/UI thì acceptance phải có một dòng `qc=bash tools/impeccable-agent.sh check <scope>`; FAIL = không được merge.
+- Trước khi thiết kế: `bash tools/impeccable-agent.sh context <dir>` để nạp `PRODUCT.md`/`DESIGN.md`, và `floor` để đọc sàn chất lượng.
+- DSH không có design hook, nên agent phải tự chạy cầu; không được bỏ qua vì "đã quen tay".
+- Tick tự chèn dòng `qc=` impeccable này vào task đụng html/css (anh duyệt plan 26/11/2026).
 
 ## Liên quan
 [[kiem-chat-luong]] · [[engine-footage-f1]] · [[long16]] · [[am-thanh]]

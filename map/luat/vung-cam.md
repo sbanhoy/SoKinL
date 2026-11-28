@@ -1,7 +1,7 @@
 ---
 loai: luat
-cap_nhat: 2026-11-27
-nguon: $WS/AGENTS.md §9, §14.3, §16; plans/claudeteam-th-suy-ngh-polished-fox.md §7.1; plan docs/superpowers/plans/2026-11-27-sokinl-tu-chay.md mục 3 + progress P0.3 (anh duyệt 26/11)
+cap_nhat: 2026-11-28
+nguon: $WS/AGENTS.md §9, §14.3, §16 (bản đầy đủ trước 28/11, .agents/backup/agents-chuan-7-khu-20261128/); plans/claudeteam-th-suy-ngh-polished-fox.md §7.1; plan docs/superpowers/plans/2026-11-27-sokinl-tu-chay.md mục 3 + progress P0.3 (anh duyệt 26/11)
 chu_so_huu: anh-long
 ---
 # Vùng cấm
@@ -21,8 +21,16 @@ Gặp việc đụng vùng cấm: dừng, ghi `status=blocked`, báo.
 - Thuộc Pro cá nhân tới 15/12/2026. Xem [[pro-ca-nhan]].
 - Không dọn `skills/minimal-talking-head/skill_knowledge/frames`. Cẩn thận lệnh `find -name frames`.
 
+### 2.1 Phạm vi cấm (lệnh anh Long 20/11/2026, hiệu lực tới 15/12/2026)
+
+- Chỉ **Claude Pro cá nhân** (tài khoản cá nhân của anh, KHÔNG phải Claude Team chỉ huy; anh làm rõ 25/11/2026) được ghi, chạy, render trong `skills/minimal-talking-head/` và các file nó tạo: `remotion/out/**`, `bang-gu/**`, `logs/**`.
+- DSH (web lẫn headless) và các Claude khác: chỉ đọc khi cần trả lời câu hỏi. Gặp việc đụng thư mục này thì dừng, ghi `status=blocked`, lý do "chờ Claude Pro cá nhân (AGENTS.md §16)".
+- Ca tự động (sre-daemon, shift-run, auto-rescue, dọn tmp, backup): không dọn, không gỡ lock, không xoá bundle trong thư mục này.
+- `tick` từ chối task đụng `skills/minimal-talking-head/**` tới 15/12/2026 (anh duyệt plan 26/11/2026).
+- Gỡ luật: chỉ anh Long lệnh, hoặc tự hết hiệu lực sau 15/12/2026.
+
 ## 3. Tầng đóng băng
-- `~/.claude/skills/**`: 6 kit `agentvid-motion-*`, `sokinl-brand/`. Không cài lại, không sửa.
+- `~/.claude/skills/**`: 6 kit video `agentvid-motion-*` (gồm `product-promo`) + `explainer-ai-for-business-music`, và brand chuẩn SoKinL AI `sokinl-brand/` (white-label 2026-10-23). Không cài lại, không sửa. `$WS/sokinl-ai/**` (studio) chỉ một agent được ghi; mỗi thư mục video thuộc về agent tạo ra nó.
 - ECC không được ghi đè skill riêng của công ty (`sokinl-*`, `agentvid-*`, `ds-*` trong `~/.claude/skills`, `~/.dsh/skills`), kể cả khi cài hay nâng cấp ECC.
 - `sokinl-ai/**` (studio): chỉ một agent ghi, khi chat khác giữ claim thì cấm.
 - Bộ kiểm Claude viết (hiện ở `~/claude-bridge/checks/`, `tools/night/checks/`, `tools/studio-ci/checks/`, `tools/kit-gate/`): DSH không sửa. `verify-task.sh` từ chối khi bị sửa. Thư mục `~/claude-bridge/gates/` theo kế hoạch là dự kiến, chưa tạo (kiểm 25/11).

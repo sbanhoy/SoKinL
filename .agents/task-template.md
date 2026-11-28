@@ -2,7 +2,8 @@
 
 <!-- meta
 mode=accept-edits
-effort=high
+# depth: mô tả độ sâu bằng lời (spec 1 trang | 3 trang | full). KHÔNG dùng effort= (không ai đọc).
+depth=spec 1 trang
 model=
 timeout_min=45
 # risk: R0|R1|R2|R3 (PROTOCOL §2). R3 = chỉ anh duyệt; ca đêm tự chặn R3/high

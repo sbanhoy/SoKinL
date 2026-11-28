@@ -1,6 +1,6 @@
 ---
 loai: he-thong
-cap_nhat: 2026-11-26
+cap_nhat: 2026-11-28
 nguon: đọc ~/claude-bridge/run-task.sh, verify-task.sh, wait-task.sh, shot.sh và ls thư mục trên Mac 25/11; gate-lock.json và AGENTS.md §10 (26/11); CLAUDE.md (PC) mục Làm việc với DSH
 chu_so_huu: Claude PC
 ---
@@ -56,6 +56,13 @@ Kết quả mỗi run: `$WS/.agents/runs/<id>/{prompt.txt, out.txt, err.txt, RES
 | `backup/` | Bản sao lưu cũ theo đợt (`c14`, `c15`, `c16`, tgz mã studio 13/11) |
 | `mth/` | Script và log job minimal-talking-head. Skill `minimal-talking-head` thuộc Pro cá nhân tới 15/12: không đụng |
 | `down-v3/`, `up-v3*/`, `staging/`, `p2look-in/` | Thư mục chuyển file. `up-v3`, `up-v3b`, `staging` rỗng |
+
+## Hợp đồng RESULT và hậu kỳ (chi tiết của `AGENTS.md` §10)
+
+- **`RESULT.json`:** `{"status":"done|failed|blocked","files":[...],"qc":[{"cmd","status"}],"lech_spec":[]}`; `RESULT.md` có mục **Lệch spec**.
+- **Wrapper tự lo:** prompt có hợp đồng RESULT; cuối run tự ghi RESULT dự phòng (`tools/night/fallback-result.mjs`), sổ run (`ledger-sync.mjs` → `.agents/state/run-ledger.csv`), token (`token-log.mjs` → `.agents/state/token-usage.csv`); `.agents/STOP` dừng khẩn cấp, timeout cứng.
+- **Quyền ghi:** worker chỉ ghi trong `write_scope` của task; tầng đóng băng (`~/.claude/skills/**`, `sokinl-ai/**` khi đang bị giữ) theo [[vung-cam]].
+- **qoder:** đã xoá 2026-10-27, lịch sử ở `.agents/backup/qoder-disabled-2026-10-27/`. Nếu sau này anh nạp credit lại thì chỉ dùng khi anh lệnh rõ, kèm `approved_by=anh` và `risk=high`.
 
 ## Dự kiến, chưa có
 - `gates/`: thư mục cổng kiểm mới (dự kiến, chưa tạo, chưa xác minh).

@@ -1,7 +1,7 @@
 ---
 loai: cong-cu
-cap_nhat: 2026-11-27
-nguon: kiểm Mac 25/11 (~/claude-bridge, tools/studio-ci, tools/gsap-gate); gate-lock.json, fallback-result.mjs, AGENTS.md §10 (26/11); CLAUDE.md (PC), kế hoạch v3 mục 3.6 và 6; plan sokinl-tu-chay mục 3 "CI" (27/11, cổng fable-gate + anthropic-boundary)
+cap_nhat: 2026-11-28
+nguon: kiểm Mac 25/11 (~/claude-bridge, tools/studio-ci, tools/gsap-gate); gate-lock.json, fallback-result.mjs, AGENTS.md §10 (26/11); CLAUDE.md (PC), kế hoạch v3 mục 3.6 và 6; plan sokinl-tu-chay mục 3 "CI" (27/11, cổng fable-gate + anthropic-boundary); ghi chú 28/11: chuyển cổng kit G0-G3 + đường vòng web_search từ AGENTS.local.md trước khi dọn
 chu_so_huu: chi-huy
 ---
 # Kiểm chất lượng (QC)
@@ -54,5 +54,15 @@ node tools/studio-ci/checks/check-core.mjs                # golden lõi pipeline
 - Anh nghe hết trước khi đăng. Chưa kiểm thì ghi "chưa nghiệm thu".
 - Mỗi tuần mở lại 1 RESULT "xanh" để kiểm ngẫu nhiên.
 
+## Cổng kit G0–G3
+- Chi tiết cổng: `sokinl-ai/docs/KIT-FORMATION-RULE.md`.
+- Gate chạy: `node tools/kit-gate/theme-gate.mjs --strict` (exit 1 khi thiếu slot hoặc research).
+- Luật đầy đủ ở `AGENTS.md` §14.1. Cổng không có ngoại lệ `legacy`.
+
+## Khi `web_search` hỏng
+- Triệu chứng: thiếu `DEEPSEEK_API_KEY`, tool trả lỗi thay vì kết quả.
+- Đường vòng: `web_fetch` trên `https://html.duckduckgo.com/html/?q=<từ khoá>` để lấy danh sách kết quả, rồi `web_fetch` trang gốc.
+- Không dùng đường vòng này để thay `web_search` khi tool còn chạy.
+
 ## Liên quan
-[[engine-footage-f1]] · [[long16]] · [[studio-kits]] · [[dang-bai-youtube]]
+[[engine-footage-f1]] · [[long16]] · [[studio-kits]] · [[dang-bai-youtube]] · [[chuan-harness]]

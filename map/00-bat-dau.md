@@ -1,13 +1,12 @@
 ---
 loai: cua-vao
-cap_nhat: 2026-11-27
+cap_nhat: 2026-11-28
 nguon:
   - C:\Users\Long\.claude\plans\claudeteam-th-suy-ngh-polished-fox.md (kế hoạch SoKinL v3, duyệt 24/11)
   - E:\AI\Claude\CLAUDE.md (hạ tầng, công cụ PC)
   - $WS/AGENTS.md v3 (commit 766f746, anh duyệt 25/11), $WS/.agents/PROTOCOL.md, $WS/.agents/MODEL-ROUTING.md, $WS/.agents/result.schema.json; plan docs/superpowers/plans/2026-11-27-sokinl-tu-chay.md mục 3 (anh duyệt 26/11)
 chu_so_huu: chi-huy
 ---
-
 # 00 - Bắt đầu: đọc file này trước mọi việc
 
 File này ngắn. Đọc hết (khoảng 2 phút), rồi chỉ mở đúng ghi chú mình cần. Đừng đọc cả bản đồ.
@@ -82,6 +81,7 @@ Sau đó mở thêm ghi chú theo đề tài của việc (mục 4). Tối đa 4
 | [[giao-viec-dsh]] | Task file, `write_scope`, `qc=`, `run-task.sh`, `verify-task.sh` |
 | [[mo-phien-tang-2]] | Mở phiên Claude Code trên Mac và các lệnh `mac-run` |
 | [[bao-cao-va-ban-giao]] | RESULT v2, định nghĩa "xong", báo cáo cho anh |
+| [[chuan-harness]] · [[den-bao-context]] | Chuẩn bảy khu (ngân sách byte, phép thử) · bốn mức đèn context |
 
 ### he-thong (máy và dịch vụ)
 

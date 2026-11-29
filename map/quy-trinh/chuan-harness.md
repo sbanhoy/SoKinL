@@ -17,14 +17,13 @@ nhận thì xoá dòng ấy.
 | 0 Luật giọng | `~/.dsh/AGENTS.md` | Clone sang máy khác còn đúng? Không → không thuộc đây | ≤ 4 KB | 3,4 KB, đạt |
 | 1 Khế ước | `$WS/AGENTS.md` | Việc này làm được trên máy khác? Có → khu 1 | ≤ 19 KB | 18,9 KB, đạt |
 | 2 Dữ kiện máy | `$WS/AGENTS.local.md` | `--help` của script trả lời được? Được → bỏ khỏi đây | ≤ 11 KB | 7,7 KB, đạt |
-| 3 Bản đồ | `$WS/map/` | Có `cap_nhat` + `chu_so_huu`? Chưa → không vào | 1 ghi chú ≤ 3 KB | 50 ghi chú |
+| 3 Bản đồ | `$WS/map/` | Có `cap_nhat` + `chu_so_huu`? Chưa → không vào | 1 ghi chú ≤ 3 KB | 52 ghi chú |
 | 4 Thẻ vai | `$WS/.agents/roles/*/CARD.md` | Việc của đúng vai đang chạy? | ≤ 4 KB/thẻ | 3,2-4,0 KB, đạt |
 | 5 Task | `$WS/.agents/tasks/<id>.md` | Chỉ đúng một task này? | không đặt | `effort=` đã bỏ |
 | 6 Skill | `~/.agents/skills` | Dùng lại được dự án khác? Có → skill | HOT ≤ 25 | 31, nợ |
 | 7 Ký ức | `$WS/.ecc/memory/project/lessons/` | Còn đúng sau 1 tháng? Có → ghi | 1 fact ≤ 20 dòng | 48 bài, có chỉ mục |
 
 ## Khu 7: ký ức chạy bằng ECC
-
 Không dựng kho thứ hai. Kho đã có: `.ecc/memory/project/lessons/`, gitignored (`.gitignore:159`),
 ghi bằng `tools/brain/ecc.sh`. Hai thẻ vai `tho` và `truc-ca` đã dặn chạy
 `bash tools/brain/ecc.sh memory search "<2-3 từ khoá>" --limit 3` đầu phiên.
@@ -66,7 +65,8 @@ Script tự cảnh báo nếu một khoá không khớp dòng nào (khoá chết
 ## Ba luật trung thực, và bộ kiểm giữ chúng
 
 29/11: ngưỡng có lúc nới lên 30.500 B khi thêm hai luật mới, rồi gộp 5 luật trung thực thành MỘT dòng
-(mỗi luật vẫn nêu tên) nên về lại **29.634 B**, trả ngưỡng về 30.000. Bài học: file luật đầy thì gộp theo họ luật trước, đừng nới ngưỡng.
+(mỗi luật vẫn nêu tên) nên về lại **29.634 B**, trả ngưỡng về 30.000. Bài học: file luật đầy thì gộp theo họ luật trước, rồi tách mục lớn sang `map/`, đừng nới ngưỡng.
+29/11 bước 2: tách §13 (3.365 B) sang `cong-quy-trinh.md`, `AGENTS.md` còn 16.016 B, always-on 27.067 B.
 
 Rút từ `Misc/amp-code.md`, `Misc/docker-gordon-ai.md`, `Anthropic/claude-code/claude-code-sonnet-4.6.md`:
 

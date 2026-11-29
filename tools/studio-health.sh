@@ -6,7 +6,9 @@
 #   bash tools/studio-health.sh --json     # in JSON (cho bot/agent khác đọc)
 #
 # Ngưỡng đổi bằng env: STUDIO_QUEUE_MAX=10 STUDIO_DISK_MIN_GB=15 STUDIO_RAM_MIN_MB=1500
-# Chống spam: mỗi loại cảnh báo im 30 phút sau khi bắn, riêng backup_stale im 24h.
+# Chống spam: mỗi loại cảnh báo im 30 phút sau khi bắn, riêng backup_stale im 24h,
+# disk_low im 12h (P09 24/11: ổ < ngưỡng nhiều ngày → 34 tin/ngày); báo sớm hơn nếu
+# đĩa tụt thêm ≥ 2 GB so với lần báo trước, hoặc < 5 GB thì nhắc mỗi 60 phút.
 # State: .agents/state/health-alert.state (file phẳng KEY=epoch, không cần node để đọc/ghi).
 set -uo pipefail
 
@@ -49,7 +51,8 @@ let d="";process.stdin.on("data",c=>d+=c).on("end",()=>{
   }catch{console.log("0 0 0")}});' 2>/dev/null || echo "0 0 0")"
 queue_total=$(( ${q_heavy:-0} + ${q_light:-0} ))
 
-disk_gb=$(df -g / | awk 'NR==2{print $4}')
+disk_gb="${STUDIO_TEST_DISK_GB:-$(df -g /System/Volumes/Data 2>/dev/null | awk 'NR==2{print $4}')}"
+[ -n "$disk_gb" ] || disk_gb=$(df -g / | awk 'NR==2{print $4}')
 # RAM "dùng được" trên macOS = free + inactive + speculative (giống resource-guard.mjs)
 ram_mb=$(vm_stat | awk '
   /page size of/{ps=$8}
@@ -96,6 +99,10 @@ fi
 # State là file phẳng "KEY=epoch", đọc/ghi bằng awk. Không phụ thuộc node → launchd
 # thiếu PATH cũng không thể làm cooldown chết như sự cố 04/11.
 COOLDOWN_BACKUP_MIN="${STUDIO_BACKUP_ALERT_COOLDOWN_MIN:-1440}"
+COOLDOWN_DISK_MIN="${STUDIO_DISK_ALERT_COOLDOWN_MIN:-720}"
+COOLDOWN_DISK_CRIT_MIN="${STUDIO_DISK_CRIT_COOLDOWN_MIN:-60}"
+DISK_CRIT_GB="${STUDIO_DISK_CRIT_GB:-5}"
+DISK_DROP_GB="${STUDIO_DISK_DROP_GB:-2}"
 last_for() {
   [ -f "$STATE" ] || { echo 0; return; }
   awk -F= -v k="$1" '$1==k{print $2; f=1} END{if(!f) print 0}' "$STATE" 2>/dev/null
@@ -110,10 +117,18 @@ if [ ${#alerts[@]} -gt 0 ]; then
     key="${item%%|*}"; msg="${item#*|}"
     cd_min="$COOLDOWN_MIN"
     [ "$key" = "backup_stale" ] && cd_min="$COOLDOWN_BACKUP_MIN"
+    force=0
+    if [ "$key" = "disk_low" ]; then
+      cd_min="$COOLDOWN_DISK_MIN"
+      [ "${disk_gb:-99}" -lt "$DISK_CRIT_GB" ] 2>/dev/null && cd_min="$COOLDOWN_DISK_CRIT_MIN"
+      prev_gb=$(last_for disk_low_gb)
+      [ "${prev_gb:-0}" -gt 0 ] 2>/dev/null && [ "${disk_gb:-99}" -le $(( prev_gb - DISK_DROP_GB )) ] 2>/dev/null && force=1
+    fi
     last=$(last_for "$key")
-    if [ $(( now - ${last:-0} )) -ge $(( cd_min * 60 )) ]; then
+    if [ "$force" = 1 ] || [ $(( now - ${last:-0} )) -ge $(( cd_min * 60 )) ]; then
       bash "$ROOT/tools/tg.sh" notify "⚠️ Studio · $msg" >/dev/null 2>&1 && sent+=("$key")
       set_for "$key" "$now"
+      [ "$key" = "disk_low" ] && set_for disk_low_gb "${disk_gb:-0}"
     fi
   done
 fi

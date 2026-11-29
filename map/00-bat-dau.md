@@ -1,6 +1,6 @@
 ---
 loai: cua-vao
-cap_nhat: 2026-11-28
+cap_nhat: 2026-11-29
 nguon:
   - C:\Users\Long\.claude\plans\claudeteam-th-suy-ngh-polished-fox.md (kế hoạch SoKinL v3, duyệt 24/11)
   - E:\AI\Claude\CLAUDE.md (hạ tầng, công cụ PC)
@@ -33,7 +33,6 @@ File này ngắn. Đọc hết (khoảng 2 phút), rồi chỉ mở đúng ghi c
 Sau đó mở thêm ghi chú theo đề tài của việc (mục 4). Tối đa 4-5 ghi chú cho một việc.
 
 ## 3. Mười luật không được phạm
-
 1. Không tự làm R3. R3a (đăng bài, xoá backup đã kiểm, restart dịch vụ, push `feat/*`) chỉ qua phiếu, Fable hoặc Team nền duyệt. R3b (khoá, plist, tunnel, chi tiền ngoài kế hoạch, xoá dữ liệu chưa có bản sao đã kiểm, merge `main`) chỉ anh duyệt. Xem [[r0-r3]].
 2. Không in, chép, ghi giá trị khoá/token/`.env`/file cấu hình có khoá vào chat, log, RESULT, git. Chỉ ghi đường dẫn. Xem [[bi-mat]].
 3. Không đọc, ghi, sao chép dữ liệu RM ngân hàng (`rm-bridge`, `rm-snapshot`, `data/company`, `labs/vay-*`). RM đã xoá 26/11, không cào lại. Xem [[vung-cam]].
@@ -81,7 +80,7 @@ Sau đó mở thêm ghi chú theo đề tài của việc (mục 4). Tối đa 4
 | [[giao-viec-dsh]] | Task file, `write_scope`, `qc=`, `run-task.sh`, `verify-task.sh` |
 | [[mo-phien-tang-2]] | Mở phiên Claude Code trên Mac và các lệnh `mac-run` |
 | [[bao-cao-va-ban-giao]] | RESULT v2, định nghĩa "xong", báo cáo cho anh |
-| [[chuan-harness]] · [[den-bao-context]] | Chuẩn bảy khu (ngân sách byte, phép thử) · bốn mức đèn context |
+| [[chuan-harness]] · [[den-bao-context]] | Chuẩn bảy khu (ngân sách byte) · bốn mức đèn context · sáu cổng §13 bản đầy đủ ([[cong-quy-trinh]]) |
 
 ### he-thong (máy và dịch vụ)
 

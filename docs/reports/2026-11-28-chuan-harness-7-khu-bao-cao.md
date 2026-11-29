@@ -277,4 +277,25 @@ Nếu không có hai bộ kiểm này, việc gộp sẽ lặng lẽ làm mất 
 
 Bài học ghi vào `map/quy-trinh/chuan-harness.md`: file luật đầy thì gộp theo họ luật trước, đừng nới ngưỡng.
 
+## 16. Tách §13 sang map/, hạ trần (29/11)
+
+Bước 2 sau khi gộp: tách hẳn §13 (cổng quy trình, 3.365 B, 6 mục con) sang [cong-quy-trinh.md](map/quy-trinh/cong-quy-trinh.md), `AGENTS.md` giữ một khối tóm tắt sáu cổng + con trỏ.
+
+| Chỉ số | Trước | Sau |
+|---|---|---|
+| `AGENTS.md` | 18.583 B | **16.016 B** |
+| Always-on | 29.634 B | **27.067 B** |
+| Ngưỡng khu 1 | 18.700 | **16.500** |
+| Ngưỡng always-on | 30.000 | **28.000** |
+| Ghi chú map | 51 | 52 |
+
+Trần hạ theo thực tế, không giữ số cũ cho đẹp. Từ giờ thêm luật mà vượt 16,5 KB thì phải tách tiếp, không nới.
+
+**Test bắt hai lỗi khi tách:**
+
+1. `no-rule-lost` báo mất 6 mệnh đề vì ghi chú mới chưa nằm trong danh sách corpus của test. Đã thêm.
+2. Test heading fail: nó tìm `### 13.1`, mà bản tách đổi thành `## 13.1`. Đã sửa test cho khớp, và ghi rõ trong test là số mục không đổi (vẫn §0 tới §16).
+
+Số cuối: 34 dòng luật trong `AGENTS.md`, 27 có máy kiểm, 7 cần người, 0 không có. 5 bộ kiểm xanh, 3/3 test, gate-lock 122 file.
+
 Liên quan: [[chuan-harness]] · [[den-bao-context]] · [[bao-cao-va-ban-giao]] · [[vung-cam]].

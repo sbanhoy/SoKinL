@@ -22,7 +22,7 @@ row() { # row <tên> <cmd> <args...>
 AGY="/Applications/Gemini.app/Contents/Helpers/agy"
 DSH_BIN="/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh"
 PORTS=""
-for p in 4317 4318 4399; do
+for p in 4317 4399; do
   if lsof -nP -iTCP:"$p" -sTCP:LISTEN >/dev/null 2>&1; then PORTS="$PORTS $p:ĐANG MỞ"; else PORTS="$PORTS $p:trống"; fi
 done
 GAPS=""

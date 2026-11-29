@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Cài 3 LaunchAgent cho SoKinL AI studio: main (4317), flow (4318), tunnel "sokinl-ai".
+# Cài 3 LaunchAgent cho SoKinL AI studio: main (4317), tunnel "sokinl-ai", SRE daemon.
 #
 # Vì sao: tiến trình do DSH bash khởi động chạy TRONG sandbox (chỉ ghi được trong workspace).
 # Hệ quả: job của studio spawn `npx hyperframes snapshot` → npm không ghi được ~/.npm/_logs
@@ -17,14 +17,14 @@ LA="$HOME/Library/LaunchAgents"
 LOGD="$WS/.agents/logs"
 U="$(id -u)"
 PATH_ENV="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
-LABELS="com.sokinl.studio com.sokinl.studio-flow com.sokinl.tunnel-studio"
+LABELS="com.sokinl.studio com.sokinl.tunnel-studio com.sokinl.sre-daemon"
 
 if [ "${1:-install}" = "status" ]; then
   for L in $LABELS; do
     printf '%-28s ' "$L"
     launchctl print "gui/$U/$L" >/dev/null 2>&1 && echo "loaded" || echo "NOT loaded"
   done
-  for p in 4317 4318; do printf 'port %-5s ' "$p"; nc -z -G1 127.0.0.1 "$p" 2>/dev/null && echo UP || echo DOWN; done
+  for p in 4317; do printf 'port %-5s ' "$p"; nc -z -G1 127.0.0.1 "$p" 2>/dev/null && echo UP || echo DOWN; done
   exit 0
 fi
 
@@ -35,8 +35,8 @@ mkdir -p "$LA" "$LOGD"
 
 # 0) Dừng bản đang chạy trong sandbox để nhả cổng.
 pkill -f "sokinl-ai/app/server.mjs" 2>/dev/null
-pkill -f "sokinl-ai-flow/app/server.mjs" 2>/dev/null
 pkill -f "cloudflared tunnel run sokinl-ai" 2>/dev/null
+pkill -f "tools/itops/sre-daemon.mjs" 2>/dev/null
 sleep 1
 
 cat > "$LA/com.sokinl.studio.plist" <<PLIST
@@ -63,31 +63,6 @@ cat > "$LA/com.sokinl.studio.plist" <<PLIST
 </plist>
 PLIST
 
-cat > "$LA/com.sokinl.studio-flow.plist" <<PLIST
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-	<key>Label</key><string>com.sokinl.studio-flow</string>
-	<key>ProgramArguments</key>
-	<array><string>$NODE</string><string>sokinl-ai-flow/app/server.mjs</string></array>
-	<key>WorkingDirectory</key><string>$WS</string>
-	<key>EnvironmentVariables</key>
-	<dict>
-		<key>PATH</key><string>$PATH_ENV</string>
-		<key>PORT</key><string>4318</string>
-		<key>HOST</key><string>127.0.0.1</string>
-		<key>SOKINL_ACCESS_TOKEN</key><string>$TOK</string>
-	</dict>
-	<key>RunAtLoad</key><true/>
-	<key>KeepAlive</key><true/>
-	<key>ThrottleInterval</key><integer>10</integer>
-	<key>StandardOutPath</key><string>$LOGD/studio-flow.log</string>
-	<key>StandardErrorPath</key><string>$LOGD/studio-flow.log</string>
-</dict>
-</plist>
-PLIST
-
 cat > "$LA/com.sokinl.tunnel-studio.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -107,7 +82,30 @@ cat > "$LA/com.sokinl.tunnel-studio.plist" <<PLIST
 </plist>
 PLIST
 
-chmod 600 "$LA/com.sokinl.studio.plist" "$LA/com.sokinl.studio-flow.plist" "$LA/com.sokinl.tunnel-studio.plist"
+cat > "$LA/com.sokinl.sre-daemon.plist" <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key><string>com.sokinl.sre-daemon</string>
+	<key>ProgramArguments</key>
+	<array><string>$NODE</string><string>tools/itops/sre-daemon.mjs</string><string>--daemon</string></array>
+	<key>WorkingDirectory</key><string>$WS</string>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PATH</key><string>$PATH_ENV</string>
+		<key>COMMAND_CODE_MODEL</key><string>deepseek/deepseek-v4.1-flash</string>
+	</dict>
+	<key>RunAtLoad</key><true/>
+	<key>KeepAlive</key><true/>
+	<key>ThrottleInterval</key><integer>15</integer>
+	<key>StandardOutPath</key><string>$LOGD/sre-daemon.log</string>
+	<key>StandardErrorPath</key><string>$LOGD/sre-daemon.log</string>
+</dict>
+</plist>
+PLIST
+
+chmod 600 "$LA/com.sokinl.studio.plist" "$LA/com.sokinl.tunnel-studio.plist" "$LA/com.sokinl.sre-daemon.plist"
 
 for L in $LABELS; do
   launchctl bootout "gui/$U/$L" >/dev/null 2>&1
@@ -122,7 +120,6 @@ done
 sleep 2
 echo "=== verify ==="
 curl -s -m 5 -o /dev/null -w "local 4317 -> %{http_code}\n" http://127.0.0.1:4317/api/health
-curl -s -m 5 -o /dev/null -w "local 4318 -> %{http_code}\n" http://127.0.0.1:4318/login
 sleep 6
 curl -s -m 8 -o /dev/null -w "public studio -> %{http_code}\n" https://studio.kimminso.com/api/health
 echo "=== who owns the port (phải là launchd con, không phải bash job) ==="

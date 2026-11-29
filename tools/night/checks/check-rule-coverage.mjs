@@ -75,6 +75,7 @@ const ANH_XA = [
   ["Mâu thuẫn: luật workspace", "ctx-meter.sh", "footer context bắt buộc: ctx-meter sinh số, kiểm ở footer"],
   ["Chat mới turn đầu", "ctx-meter.sh", "headless bỏ qua ctx-meter: chính ctx-meter quyết định in hay không"],
   ["Miễn gate", "map-gate.mjs", "map-gate kiểm có ghi chú hay không"],
+  ["Đã duyệt thì không hỏi lại", "check-honesty-rules.mjs", "luật chống hỏi lại: cặp với luật chống tự bịa"],
 ];
 
 // Dòng KHÔNG THỂ kiểm bằng máy, kèm lý do. Không phải nợ: đây là việc của người duyệt.

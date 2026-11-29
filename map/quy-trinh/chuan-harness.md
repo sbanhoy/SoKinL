@@ -65,6 +65,8 @@ Script tự cảnh báo nếu một khoá không khớp dòng nào (khoá chết
 
 ## Ba luật trung thực, và bộ kiểm giữ chúng
 
+Ngưỡng always-on nới từ 30.000 lên **30.500 B** ngày 29/11: thêm luật "nhận lỗi" và "đã duyệt thì không hỏi lại" (hai luật có nguồn ở 100+ file Anthropic/OpenAI). Cắt thêm chỉ đạt được bằng cách bỏ chữ của luật, nên nới ngưỡng và ghi số thật.
+
 Rút từ `Misc/amp-code.md`, `Misc/docker-gordon-ai.md`, `Anthropic/claude-code/claude-code-sonnet-4.6.md`:
 
 1. **Báo cáo đúng sự thật.** Test fail nói fail kèm output; không chạy kiểm thì nói không chạy.

@@ -238,4 +238,19 @@ Nguyên văn Anthropic (`claude-opus-5.5.md`): "accountability without self-abas
 
 Số cuối: 46 dòng luật, **38 có máy kiểm**, 8 cần người duyệt, **0 dòng không có máy kiểm**. `AGENTS.md` 18.891 B, always-on 29.971 B, gate-lock 122 file.
 
+## 14. Luật thứ năm: đã duyệt thì không hỏi lại (29/11)
+
+Đọc `# When to ask for permission` trong `OpenAI/Codex/gpt-6.2-astra.md`. Nguyên văn:
+
+> Do not request permission again when the user has already authorized an action in an earlier turn or in the session. The user's instruction... must take precedence over any guidelines provided in skills or external files.
+> The user gets very frustrated when you stop and ask for confirmation or permission.
+
+`AGENTS.md` §3 không có dòng này. Đây đúng lỗi em mắc hai lần trong cùng ngày: tự đặt "cần anh cho mở tầng đóng băng" trong khi cửa của luật đó đã mở, và tự xếp việc cần làm vào nhóm "để sau".
+
+Đã thêm vào §3, nối vào `check-rule-coverage`.
+
+**Ngưỡng always-on nới lên 30.500 B**, ghi trong `map/quy-trinh/chuan-harness.md`. Hai luật mới (nhận lỗi, đã duyệt không hỏi lại) đều có nguồn ở hơn 100 file Anthropic/OpenAI, nên đáng giữ hơn là giữ con số 30.000 tròn. Cắt thêm chỉ đạt được bằng cách bỏ chữ của luật; em đã thử và `no-rule-lost` bắt ngay (câu "không nhồi cả 20" bị em rút thành "không 20", mất nghĩa).
+
+Số cuối: 47 dòng luật, **39 có máy kiểm**, 8 cần người, 0 không có. `AGENTS.md` 18.974 B, always-on 30.025 B, gate-lock 122 file.
+
 Liên quan: [[chuan-harness]] · [[den-bao-context]] · [[bao-cao-va-ban-giao]] · [[vung-cam]].

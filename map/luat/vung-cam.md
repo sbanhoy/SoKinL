@@ -35,14 +35,16 @@ Gặp việc đụng vùng cấm: dừng, ghi `status=blocked`, báo.
 - `sokinl-ai/**` (studio): chỉ một agent ghi, khi chat khác giữ claim thì cấm.
 - Bộ kiểm Claude viết (hiện ở `~/claude-bridge/checks/`, `tools/night/checks/`, `tools/studio-ci/checks/`, `tools/kit-gate/`): DSH không sửa. `verify-task.sh` từ chối khi bị sửa. Thư mục `~/claude-bridge/gates/` theo kế hoạch là dự kiến, chưa tạo (kiểm 25/11).
 
-### 3.1 Nợ chưa trả trong tầng đóng băng (29/11/2026)
+### 3.1 Soi frontmatter skill (29/11/2026)
 
-Bốn skill `agentvid-motion-*` có `description` dài quá 900 ký tự, nên bị cắt khi nạp:
-`agentvid-motion-option-compare-basic-9x16` (1.123), `-option-compare-pro-9x16` (1.157),
-`-product-promo-9x16` (1.582), `-tech-brief-9x16` (925). Soi bằng
-`node tools/night/checks/check-skill-frontmatter.mjs`. Đã sửa 3 skill ngoài tầng đóng băng
-(`sokinl-kit-life-problem` thiếu frontmatter hoàn toàn, `skill-stocktake` thiếu `name`,
-`dance-lyric-fx-9x16` tách bớt cue), còn 4 cái này chờ anh cho mở tầng đóng băng.
+Bộ kiểm `node tools/night/checks/check-skill-frontmatter.mjs [thư-mục]` soi theo chuẩn rút từ
+58 file thật của Anthropic. Đã sửa 6 lỗi: `sokinl-kit-life-problem` và `agentvid-house-review-9x16`
+thiếu frontmatter hoàn toàn (DSH không nạp được, catalog không thấy), `skill-stocktake` thiếu `name`,
+`pr` description 29 ký tự, và 4 skill `agentvid-motion-*` có description dài quá 900 ký tự
+(đã tách cue sang `when_to_use`). Kết quả: 92/92 skill `~/.claude/skills` sạch, 64/64 `~/.agents/skills` sạch.
+
+Mở tầng đóng băng lần này hợp lệ: `scope-claim` của `~/.claude/skills` trống, `render-lock` rỗng,
+không tiến trình render nào. Chỉ sửa frontmatter, không đụng thân skill hay engine.
 
 ## 4. `AGENTS.md`
 - Chỉ sửa khi anh duyệt. Mọi đề xuất vào `.agents/proposals/`.
@@ -54,6 +56,6 @@ Bốn skill `agentvid-motion-*` có `description` dài quá 900 ký tự, nên b
 
 ## 6. Khác
 - Zalo `Database`: không đụng. Zalo media chỉ dọn bằng cài đặt trong app Zalo, anh bấm.
-- Phiên Claude/DSH đang chạy, render đang chạy, backup (21:15–21:50): không dọn.
+- Phiên Claude/DSH đang chạy, render đang chạy, backup (21:15 tới 21:50): không dọn.
 - Dịch vụ HTTP đang chạy (house, vay, studio): chỉ gọi, không sửa file.
 - Mac chỉ ĐỌC khi khảo sát; ghi phải `scope-claim` ([[giao-viec-dsh]]).

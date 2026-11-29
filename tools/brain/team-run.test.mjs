@@ -167,3 +167,39 @@ test("dạng cũ (chon + tu_tin) vẫn nhận, BRAIN_OFF exit 6", () => {
   fs.writeFileSync(path.join(s.ws, ".agents/BRAIN_OFF"), "");
   assert.equal(run(s, "duyet-phieu").rc, 6);
 });
+
+test("lỗi phải giữ nội dung: sổ ghi ly_do, không để error=null (nợ 29/11)", () => {
+  // Bối cảnh: hai lượt nghiệm thu 28-29/11 đều rc=4/cho-quota nhưng sổ ghi is_error=true,
+  // error=null. Lần sau gặp lỗi y vậy thì không biết vì sao. Sổ phải giữ lý do.
+  //
+  // Phép thử: stderr to có nội dung, và stdout là JSON is_error kèm message quota.
+  const ws = fs.mkdtempSync(path.join(os.tmpdir(), "tr-ws-"));
+  const fake = fs.mkdtempSync(path.join(os.tmpdir(), "tr-fake-"));
+  fs.mkdirSync(path.join(ws, ".agents/state"), { recursive: true });
+  // claude giả: in JSON is_error ra stdout, in thông báo quota ra stderr, thoát 1
+  fs.writeFileSync(path.join(fake, "claude"), `#!/bin/bash
+cat > /dev/null
+echo '{"type":"result","is_error":true,"result":"Usage limit reached for 5-hour block","num_turns":1}' >&1
+echo 'Claude Code: quota reached, retry after 02:00' >&2
+exit 1
+`, { mode: 0o755 });
+  const pf = path.join(fake, "prompt.txt");
+  fs.writeFileSync(pf, "Hay quyet phieu thu.\n");
+  const out = path.join(fake, "out.json");
+  const r = spawnSync("bash", [SH, "thu", pf, out], {
+    encoding: "utf8",
+    env: { ...process.env, SOKINL_WS: ws, CLAUDE_BIN: path.join(fake, "claude"), FAKE_DIR: fake, HOME: fake },
+  });
+  assert.equal(r.status, 4);
+  const usageFile = path.join(ws, ".agents/state/team-usage.jsonl");
+  const dong = JSON.parse(fs.readFileSync(usageFile, "utf8").trim());
+  assert.equal(dong.trang_thai, "loi");
+  // Điểm mấu chốt: phải có nội dung lỗi, không được null.
+  assert.ok(
+    dong.ly_do && String(dong.ly_do).trim().length > 0,
+    `sổ phải ghi ly_do khi lỗi, đang là: ${JSON.stringify(dong.ly_do)}`
+  );
+  assert.match(String(dong.ly_do), /quota|Usage limit|limit/i, `ly_do phải giữ nội dung thật: ${dong.ly_do}`);
+  fs.rmSync(ws, { recursive: true, force: true });
+  fs.rmSync(fake, { recursive: true, force: true });
+});

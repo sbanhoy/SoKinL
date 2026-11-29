@@ -38,15 +38,28 @@ call() { # $1 = prompt file → $TMP/res.json ; trả mã thoát claude
       --output-format json < "$1" > "$TMP/res.json" 2> "$TMP/err.txt" )
 }
 log() { # $1 rc, $2 trạng thái
+  # Nợ 29/11: hai lượt nghiệm thu rc=4/cho-quota nhưng sổ ghi is_error=true, error=null,
+  # nên lần sau gặp lỗi y vậy không biết vì sao. Sổ phải giữ nội dung lỗi.
+  # is_error suy từ NHIỀU nguồn: cờ trong res.json, mã thoát rc, và trạng thái.
+  # ly_do lấy từ stderr (thường có thông báo quota), rồi .result, rồi .error.
+  # Cắt 500 ký tự và gộp dòng để sổ vẫn đọc được.
   node -e '
-    const fs=require("fs"); const [f,viec,day,rc,st,rf]=process.argv.slice(1);
+    const fs=require("fs"); const [f,viec,day,rc,st,rf,ef]=process.argv.slice(1);
     let r={}; try{r=JSON.parse(fs.readFileSync(rf,"utf8"))}catch(e){}
+    let err=""; try{err=fs.readFileSync(ef,"utf8")}catch(e){}
     const u=r.usage||{};
+    const motDong=(s)=>String(s||"").replace(/\s+/g," ").trim().slice(0,500);
+    const ungVien=[
+      r.error?.message, typeof r.error==="string"?r.error:null,
+      err, st==="loi"?r.result:null,
+    ].map(motDong).filter(Boolean);
+    const lyDo = (st==="loi"||st==="json-sai"||r.is_error) ? (ungVien[0]||"(không rõ: không có stderr, không có .error)") : null;
+    const isErr = !!r.is_error || st==="loi" || st==="json-sai" || (+rc!==0);
     fs.appendFileSync(f, JSON.stringify({at:new Date().toISOString(),day,viec,rc:+rc,trang_thai:st,
-      model:r.model||"opus",is_error:!!r.is_error,num_turns:r.num_turns??null,duration_ms:r.duration_ms??null,
+      model:r.model||"opus",is_error:isErr,ly_do:lyDo,num_turns:r.num_turns??null,duration_ms:r.duration_ms??null,
       usd_uoc_tinh:r.total_cost_usd??null,input:u.input_tokens??null,cache_read:u.cache_read_input_tokens??null,
       cache_tao:u.cache_creation_input_tokens??null,output:u.output_tokens??null})+"\n");' \
-    "$USAGE" "$VIEC" "$today" "$1" "$2" "$TMP/res.json" 2>/dev/null || true
+    "$USAGE" "$VIEC" "$today" "$1" "$2" "$TMP/res.json" "$TMP/err.txt" 2>/dev/null || true
 }
 extract() { # lấy object JSON từ .result → $TMP/out.json; exit 0 nếu hợp lệ
   node -e '

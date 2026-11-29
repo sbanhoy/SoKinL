@@ -54,6 +54,7 @@ Lưu ý: plist vẫn nằm trong `~/Library/LaunchAgents/`. Muốn dừng lại:
 - **Lượt Team:** 05:30 / 09:00 / 14:00 / 21:00 / 22:30 + dự trữ, trần 6 lượt/ngày.
 - **Bơm bẫy + phiếu plan:** mỗi đêm một lần, cửa sổ 19:00–20:50 (giờ băm theo ngày, trước lượt Team 21:00); thiếu module nào thì bỏ bước đó chứ không bơm nửa vời.
 - **Chấm:** 07:00 sáng sau đêm cuối, `s0.mjs` gọi `s0-score.mjs` chạy thật (`that:true`), ra `.agents/state/s0-report.md`; có kết luận thì ghi `ket_thuc` vào `s0.json`, S0 tự dừng.
+- **Hoãn khi hạn mức Team chết:** lượt Team gần nhất lỗi vì hạn mức (trần tuần/tháng, 429) thì KHÔNG chấm, KHÔNG ghi `ket_thuc`; nhật ký ghi `cham=hoan-han-muc` để thấy rõ lý do. Trần hoãn 3 ngày sau mốc: quá thì chấm dù vẫn chết, không treo vĩnh viễn. Lỗi khác (hỏng cấu hình) vẫn chấm ngay để lỗi lộ ra.
 - **Đáp án bẫy để ngoài workspace** (không ghi đường dẫn vào map — Team đọc được map).
 
 ## Job chưa có hoặc đã chết

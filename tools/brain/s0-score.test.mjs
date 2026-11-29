@@ -10,7 +10,7 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { denHan, cham } from "./s0-score.mjs";
+import { denHan, cham, xetHoanHanMuc } from "./s0-score.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const MJS = path.join(HERE, "s0-score.mjs");
@@ -637,7 +637,18 @@ test("keyDir: tham số > S0_KEY_DIR > $HOME/.config/sokinl/s0 (key ngoài root)
   const r = await cham({ root, now: SAU_DEM_3, keyDir });
   assert.equal(r.bay.tong, 9);
   // không truyền keyDir, env trỏ thư mục khác rỗng → không thấy bẫy nào
-  const r2 = await cham({ root, now: SAU_DEM_3 });
+  // Phải cô lập HOME: máy có ~/.config/sokinl/s0/key.jsonl thật thì test này đỏ oan.
+  const homeCu = process.env.HOME;
+  const homeTam = path.join(b, "home");
+  fs.mkdirSync(homeTam, { recursive: true });
+  process.env.HOME = homeTam;
+  delete process.env.S0_KEY_DIR;
+  let r2;
+  try {
+    r2 = await cham({ root, now: SAU_DEM_3 });
+  } finally {
+    process.env.HOME = homeCu;
+  }
   assert.equal(r2.bay.tong, 0);
   assert.equal(r2.ket_luan, "CHUA-DU");
 });
@@ -651,4 +662,85 @@ test("chấm không bao giờ đụng .agents/state của workspace thật", () 
   goiCli(["--root", root, "--now", SAU_DEM_3, "--key-dir", keyDir]);
   const sau = fs.existsSync(f) ? fs.statSync(f).mtimeMs : null;
   assert.equal(sau, truoc);
+});
+
+
+// ---------- hoãn chấm khi Team chết vì hạn mức ----------
+// Bối cảnh 29/11: gói Team chạm trần TUẦN, mọi lượt trả exit 4 + "weekly limit".
+// S0 vẫn chấm đúng hạn, ra CHUA-DU, rồi s0.mjs ghi ket_thuc -> đóng vĩnh viễn.
+// CHUA-DU là "thiếu dữ liệu", không phải kết luận: khi lượt Team chết vì hạn mức
+// thì phiếu chưa có cơ hội được quyết, nên phải chờ, không được đóng S0.
+
+function ghiTeamLoi(root, { at, day, lyDo = "You've hit your weekly limit · resets Dec 1" }) {
+  fs.appendFileSync(
+    path.join(root, ".agents/state/team-usage.jsonl"),
+    JSON.stringify({ at, day, viec: "duyet-phieu", rc: 1, trang_thai: "loi", is_error: true, ly_do: lyDo }) + "\n",
+  );
+}
+
+test("mọi lượt Team lỗi hạn mức → denHan hoãn (false), không chấm, không đóng S0", () => {
+  const b = tmp();
+  const root = mkroot(b);
+  for (const d of ["2026-12-05", "2026-12-06", "2026-12-07"]) {
+    ghiTeamLoi(root, { at: `${d}T21:00:00+07:00`, day: d });
+  }
+  assert.equal(denHan({ root, now: SAU_DEM_3 }), false, "hạn mức chết thì phải chờ");
+  assert.equal(fs.existsSync(path.join(root, ".agents/state/s0-report.json")), false);
+});
+
+test("lượt gần nhất thành công → denHan đúng hạn, chấm bình thường", () => {
+  const b = tmp();
+  const root = mkroot(b);
+  ghiTeamLoi(root, { at: "2026-12-05T21:00:00+07:00", day: "2026-12-05" });
+  ghiTeam(root, { at: "2026-12-06T21:00:00+07:00", day: "2026-12-06" });
+  ghiTeam(root, { at: "2026-12-07T21:00:00+07:00", day: "2026-12-07" });
+  assert.equal(denHan({ root, now: SAU_DEM_3 }), true);
+});
+
+test("lượt thành công cũ nhưng lượt GẦN NHẤT chết hạn mức → vẫn hoãn", () => {
+  const b = tmp();
+  const root = mkroot(b);
+  ghiTeam(root, { at: "2026-12-05T21:00:00+07:00", day: "2026-12-05" });
+  ghiTeamLoi(root, { at: "2026-12-06T21:00:00+07:00", day: "2026-12-06" });
+  ghiTeamLoi(root, { at: "2026-12-07T21:00:00+07:00", day: "2026-12-07" });
+  assert.equal(denHan({ root, now: SAU_DEM_3 }), false, "lượt thành công cũ không chứng minh hạn mức đã hồi");
+});
+
+test("lỗi không phải hạn mức (hỏng cấu hình) → chấm luôn, không hoãn", () => {
+  const b = tmp();
+  const root = mkroot(b);
+  for (const d of ["2026-12-05", "2026-12-06", "2026-12-07"]) {
+    ghiTeamLoi(root, { at: `${d}T21:00:00+07:00`, day: d, lyDo: "command not found: claude" });
+  }
+  assert.equal(denHan({ root, now: SAU_DEM_3 }), true, "hỏng cấu hình phải lộ ra, không chờ");
+});
+
+test("hoãn có trần: quá 3 ngày sau mốc thì chấm dù hạn mức vẫn chết", () => {
+  const b = tmp();
+  const root = mkroot(b);
+  for (const d of ["2026-12-05", "2026-12-06", "2026-12-07"]) {
+    ghiTeamLoi(root, { at: `${d}T21:00:00+07:00`, day: d });
+  }
+  assert.equal(denHan({ root, now: "2026-12-10T06:00:00+07:00" }), false, "trong 3 ngày còn chờ");
+  assert.equal(denHan({ root, now: "2026-12-11T08:00:00+07:00" }), true, "quá 3 ngày phải chấm");
+});
+
+test("không có lượt Team nào (0 dòng) → không hoãn, giữ hành vi cũ", () => {
+  const b = tmp();
+  const root = mkroot(b);
+  assert.equal(denHan({ root, now: SAU_DEM_3 }), true);
+});
+
+test("xetHoanHanMuc không truyền s0 → tự đọc s0.json, vẫn áp trần 3 ngày", () => {
+  const b = tmp();
+  const root = mkroot(b);
+  for (const d of ["2026-12-05", "2026-12-06", "2026-12-07"]) {
+    ghiTeamLoi(root, { at: `${d}T21:00:00+07:00`, day: d });
+  }
+  // Trong trần: hoãn. Gọi KHÔNG truyền s0, đúng như s0.mjs gọi.
+  assert.equal(xetHoanHanMuc({ root, now: SAU_DEM_3 }).hoan, true);
+  // Quá trần 3 ngày: phải thôi hoãn, không thì S0 treo vĩnh viễn.
+  const qua = "2026-12-12T08:00:00+07:00";
+  assert.equal(xetHoanHanMuc({ root, now: qua }).hoan, false);
+  assert.equal(denHan({ root, now: qua }), true);
 });

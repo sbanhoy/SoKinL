@@ -253,7 +253,19 @@ async function buocCham(root, now, s0) {
   if (!m || typeof m.denHan !== "function" || typeof m.cham !== "function") return "thieu-module";
   try {
     const den = await m.denHan({ root, now, s0 });
-    if (!den) return "chua-den-han";
+    if (!den) {
+      // Phân biệt "chưa tới hạn" với "tới hạn nhưng phải chờ hạn mức": ghi sai
+      // lý do thì không ai biết vì sao S0 chưa chấm. xetHoanHanMuc là của s0-score.
+      if (typeof m.xetHoanHanMuc === "function") {
+        try {
+          const h = m.xetHoanHanMuc({ root, now, s0 });
+          if (h && h.hoan === true) return "hoan-han-muc";
+        } catch {
+          /* không xét được thì giữ lý do cũ */
+        }
+      }
+      return "chua-den-han";
+    }
     const r = await m.cham({ root, now, keyDir: keyDir(), that: true });
     if (r && r.ket_luan !== undefined && r.ket_luan !== null) {
       ghiKetThuc(root, now);

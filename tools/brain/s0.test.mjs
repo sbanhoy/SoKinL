@@ -65,7 +65,11 @@ function mkBrain(base) {
     [
       'import fs from "node:fs";',
       "export function denHan(o) {",
+      '  if (process.env.FAKE_HOAN === "1") return false;',
       '  return new Date(o.now).getTime() >= Date.parse(process.env.FAKE_HAN);',
+      "}",
+      "export function xetHoanHanMuc() {",
+      '  return process.env.FAKE_HOAN === "1" ? { hoan: true, ly_do: "weekly limit" } : { hoan: false, ly_do: null };',
       "}",
       "export async function cham(o) {",
       '  fs.appendFileSync(process.env.FAKE_LOG, JSON.stringify({ f: "cham", that: o.that, keyDir: o.keyDir }) + "\\n");',
@@ -476,6 +480,27 @@ test("tick: tham số lạ → exit 2, không ghi gì", () => {
     const r = chay(s0, {}, ["tick", "--root", root, "--bogus"]);
     assert.equal(r.status, 2);
     assert.match(r.stderr, /tham số lạ/);
+  } finally {
+    fs.rmSync(base, { recursive: true, force: true });
+  }
+});
+
+test("tick: đến hạn nhưng hạn mức Team chết → ghi hoan-han-muc, không ghi ket_thuc", () => {
+  const base = mkTmp();
+  try {
+    const s0 = mkBrain(base);
+    const root = mkRoot(base);
+    const log = path.join(base, "log");
+    chay(s0, {}, ["start", "--root", root, "--ngay", "2026-12-05", "--now", "2026-12-05T17:00:00+07:00"]);
+    // denHan của module giả vẫn trả true, nhưng xetHoanHanMuc báo hoãn:
+    // phải thấy rõ lý do trong nhật ký, không được ghi "chua-den-han" (sai sự thật).
+    const r = chay(
+      s0,
+      { FAKE_LOG: log, FAKE_HAN: "2026-12-08T07:00:00+07:00", FAKE_HOAN: "1" },
+      ["tick", "--root", root, "--now", "2026-12-08T08:00:00+07:00"],
+    );
+    assert.equal(jout(r).cham, "hoan-han-muc");
+    assert.equal(docS0(root).ket_thuc, null);
   } finally {
     fs.rmSync(base, { recursive: true, force: true });
   }

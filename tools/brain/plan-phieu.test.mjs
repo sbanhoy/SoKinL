@@ -134,7 +134,12 @@ test("lọc tên: chỉ file ngay trong thư mục, đúng regex, bỏ *.progres
   const r = root();
   plan(r, "2026-10-01-hop-le", "# H\n- [ ] a\n", 10);
   fs.writeFileSync(path.join(r, "docs", "superpowers", "plans", "README.md"), "# README\n- [ ] a\n");
-  fs.writeFileSync(path.join(r, "docs", "superpowers", "plans", "2026-10-07-briefs.md"), "# B\n- [ ] a\n");
+  // Phải lùi mtime: hàm lọc theo "đã bỏ dở > 7 ngày" so với mốc cố định NOW.
+  // Ghi bằng đồng hồ thật thì file luôn "mới", test đỏ vĩnh viễn từ 2026-11-28.
+  const cu = new Date(Date.parse(NOW) - 10 * NGAY);
+  const briefs = path.join(r, "docs", "superpowers", "plans", "2026-10-07-briefs.md");
+  fs.writeFileSync(briefs, "# B\n- [ ] a\n");
+  fs.utimesSync(briefs, cu, cu);
   fs.writeFileSync(path.join(r, "docs", "superpowers", "plans", "briefs", "2026-10-07-g.md"), "# G\n- [ ] a\n");
   fs.mkdirSync(path.join(r, "docs", "superpowers", "plans", "2026-10-07-thu-muc"));
   fs.writeFileSync(path.join(r, "docs", "superpowers", "plans", "2026-10-07-thu-muc", "2026-10-07-trong.md"), "# T\n- [ ] a\n");

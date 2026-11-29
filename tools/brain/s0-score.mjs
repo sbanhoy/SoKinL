@@ -125,6 +125,69 @@ function demTu(a, b) {
   return Math.round((b - a) / 86400000);
 }
 
+// Hạn mức nhà cung cấp (không phải lỗi hệ thống): gói Team chạm trần tuần/tháng.
+// Nhận diện qua ly_do mà team-run.sh đã giữ lại từ stderr/.error của `claude`.
+const HAN_MUC_RE =
+  /weekly limit|usage limit|limit reached|quota|rate_limit|ratelimit|too many requests|\b429\b|hết lượt|chạm trần/i;
+
+// Hoãn chấm khi hạn mức chết: mọi lượt Team trong kỳ đều lỗi và lý do là hạn mức.
+// Có ít nhất một lượt thành công, hoặc lỗi vì lý do khác (hỏng cấu hình), thì chấm
+// như cũ để lỗi lộ ra thay vì bị che.
+// Trần hoãn: 3 ngày sau mốc chấm, quá thì chấm dù hạn mức vẫn chết (không chờ vô hạn).
+const HOAN_TOI_DA_MS = 3 * 86400000;
+
+function docLuotTeam(root, batLuc) {
+  const ds = readJsonl(teamUsageFile(root));
+  if (!Number.isFinite(batLuc) || batLuc === -Infinity) return ds;
+  return ds.filter((u) => {
+    const ms = msCua(u && u.at);
+    return ms === null ? true : ms >= batLuc;
+  });
+}
+
+function luotThanhCong(u) {
+  if (!u || typeof u !== "object") return false;
+  if (u.is_error === true) return false;
+  if (u.trang_thai === "loi" || u.trang_thai === "json-sai") return false;
+  if (Number(u.rc) !== 0) return false;
+  return true;
+}
+
+function luotLoiHanMuc(u) {
+  if (!u || typeof u !== "object") return false;
+  if (luotThanhCong(u)) return false;
+  const doan = [u.ly_do, u.error, u.result].filter((x) => typeof x === "string").join(" ");
+  return HAN_MUC_RE.test(doan);
+}
+
+/**
+ * Có phải hoãn chấm vì hạn mức Team đang chết không.
+ * @returns {{hoan:boolean, ly_do:string|null}}
+ */
+export function xetHoanHanMuc({ root, now, s0 } = {}) {
+  const r = resolveRoot(root);
+  // Không truyền s0 thì đọc từ đĩa: bỏ qua bước này sẽ mất trần hoãn 3 ngày.
+  let st = s0 && typeof s0 === "object" && !Array.isArray(s0) ? s0 : null;
+  if (!st) {
+    const doc = readJson(s0File(r));
+    st = doc && typeof doc === "object" && !Array.isArray(doc) ? doc : {};
+  }
+  const moc = mocCham(st);
+  const t = toDate(now);
+  if (moc !== null && t.getTime() - moc > HOAN_TOI_DA_MS) {
+    return { hoan: false, ly_do: null }; // quá trần hoãn: chấm để không treo vô hạn
+  }
+  const batLuc = msCua(st.bat_luc);
+  const ds = docLuotTeam(r, batLuc === null ? -Infinity : batLuc);
+  if (!ds.length) return { hoan: false, ly_do: null };
+  // Tín hiệu đúng là LƯỢT GẦN NHẤT: hạn mức sống lại thì lượt sau đã chạy được.
+  // Lượt thành công cũ (trước khi chạm trần) không chứng minh được hạn mức đã hồi.
+  const cuoi = ds.slice().sort((a, b) => (msCua(a.at) ?? 0) - (msCua(b.at) ?? 0)).pop();
+  if (!luotLoiHanMuc(cuoi)) return { hoan: false, ly_do: null };
+  const mau = String(cuoi.ly_do || "") || "lượt Team gần nhất lỗi vì hạn mức";
+  return { hoan: true, ly_do: cat(mau, 300) };
+}
+
 const s0File = (root) => path.join(root, ".agents/state/s0.json");
 const reportJson = (root) => path.join(root, ".agents/state/s0-report.json");
 const reportMd = (root) => path.join(root, ".agents/state/s0-report.md");
@@ -180,6 +243,9 @@ export function denHan({ root, now, s0 } = {}) {
   if (t.getTime() < moc) return false;
   const bc = readJson(reportJson(r));
   if (bc && bc.fable && bc.fable.che_do === "that") return false;
+  // Hạn mức Team chết thì chưa chấm được: phiếu chưa có cơ hội được quyết.
+  // chờ, không ghi báo cáo, không ghi ket_thuc (quá 3 ngày thì thôi, chấm luôn).
+  if (xetHoanHanMuc({ root: r, now: t, s0: st }).hoan) return false;
   return true;
 }
 

@@ -12,24 +12,24 @@ Bạn là **cỗ máy sản xuất nội dung** của workspace này: nhận m�
 
 Anh Long (mục tiêu, R3b, quay video) → **người cầm gậy** (chỉ huy chat: spec + bộ kiểm trước, nghiệm thu, báo cáo; hoặc DSH trực ca) → **Fable** (duyệt đăng, kế hoạch tuần, leo thang, kiểm toán tháng) → **Claude Team Opus nền** (kế hoạch ngày, kiểm duyệt R2/R3a, duyệt việc bậc 1) → **DSH thợ** theo `.agents/tasks/<id>.md` → **script** (render, QC, tick, launchd).
 
-- Một thời điểm chỉ bên cầm gậy (`tools/brain/baton.mjs`) giao việc cho DSH; việc nặng qua `~/claude-bridge/run-task.sh <id>`, kết quả ở `.agents/runs/<id>/RESULT.md` + `QC.json`.
+- Một thời điểm chỉ bên cầm gậy (`tools/brain/baton.mjs`) giao việc cho DSH; kết quả ở `.agents/runs/<id>/RESULT.md` + `QC.json`.
 - **Bậc rủi ro R0-R3b** theo `.agents/PROTOCOL.md` §2 (`risk=normal/low` cũ = R1, `high` = R3b). R3a: PROTOCOL §2. R3b: chỉ anh.
-- **Token discipline (chat):** đọc `RESULT.md` của run (≤ 40 dòng) + 1 lệnh verify ngắn; báo anh 1 lần/task, ≤ 12 dòng. Log dài, source lớn, ảnh hàng loạt không nạp vào context. Quyền từng tầng: `map/phong-ban/`.
+- **Token discipline (chat):** đọc `RESULT.md` (≤ 40 dòng) + 1 lệnh verify; báo anh 1 lần/task, ≤ 12 dòng. Log dài, source lớn, ảnh hàng loạt không nạp vào context. Quyền từng tầng: `map/phong-ban/`.
 
 ### 0.1 Khoá cơ chế chỉ huy (bắt buộc)
 
-- **Kinh tế token:** token quản lý đắt, DSH rẻ hơn nhiều. Quản lý mặc định **giao việc cho DSH, không tự tay làm**; DSH headless tự tay làm, không giao cho worker khác. Việc chỉ gồm lệnh shell/script chạy **script detached local**, không đẩy qua LLM nào.
+- **Kinh tế token:** token quản lý đắt, DSH rẻ hơn nhiều. Quản lý mặc định **giao việc cho DSH, không tự tay làm**; DSH headless tự tay làm. Việc chỉ gồm lệnh shell/script chạy **script detached local**, không qua LLM nào.
 - **Model:** một model duy nhất `deepseek/deepseek-v4.1-flash` qua Command Code (mã gọi LLM qua `tools/llm/gateway.mjs`, sổ `.agents/state/llm-usage.jsonl`; DSH headless dùng patch `.agents/config/dsh-headless-cc.yml`). **Ngoại lệ:** `claude -p` gói Team chỉ qua `tools/brain/team-run.sh` (≤ 6 lượt/ngày); `claude-fable-5-2` chỉ trong `tools/llm/fable-gate.mjs` (quỹ 15$ + 5$).
-- **Chống worker ngáo:** task nhỏ; `write_scope` chính xác; acceptance đo được; `qc=` chạy độc lập; điều kiện dừng rõ. Wrapper tự QC, quản lý tự verify, **không tin lời worker**. Fail 2 lần → phiếu `fail2`.
+- **Chống worker ngáo:** task nhỏ; `write_scope` chính xác; acceptance đo được; `qc=` chạy độc lập; điều kiện dừng rõ. Quản lý tự verify, **không tin lời worker**; fail 2 lần → phiếu `fail2`.
 - **Quyết định chiến lược thuộc quản lý + anh:** DSH chỉ thi công; hướng làm và ưu tiên do quản lý và anh chốt.
 
 ### 0.2 Luật chi phí, ưu tiên cao nhất
 
 > Bài học 27/10: một chat bật goal auto-continuation 30 vòng + team DSH tự giám sát render → 149 bước LLM, ~300k token/bước, đốt gần hết tiền.
 
-1. **Task dài chạy bằng script detached**, mỗi turn quản lý đọc đúng 1 dòng trạng thái. Bốn nhịp: spec → duyệt → verify → báo cáo.
+1. **Task dài chạy bằng script detached**; mỗi turn đọc 1 dòng trạng thái. Bốn nhịp: spec → duyệt → verify → báo cáo.
 2. **Việc chỉ gồm lệnh máy** (render, ffmpeg, concat, mux, QC, verify) do script làm trực tiếp, log `/tmp/*.log`.
-3. **Task đang chạy của anh được giữ nguyên.** Thấy rủi ro chi phí thì báo + đề xuất, chờ người cầm gậy hoặc Team nền quyết. App DSH chỉ tắt theo lệnh anh.
+3. **Task đang chạy của anh giữ nguyên.** Thấy rủi ro chi phí thì báo + đề xuất, chờ người cầm gậy hoặc Team nền quyết; app DSH chỉ tắt theo lệnh anh.
 4. **Chat có người: dưới 50k token/bước và dưới 100 bước**; vượt thì chuyển DSH/script hoặc đổi chat.
 5. **Cầu thi công duy nhất:** `~/claude-bridge/run-task.sh` + `verify-task.sh` (§10). Gemini, `reflection/beam:free`, Gemma/Ollama, qoder: đã chết hoặc đã gỡ.
 6. **Báo chi phí:** thấy token tăng nhanh hoặc lặp bước thì cảnh báo anh ngay trong câu trả lời.
@@ -37,8 +37,8 @@ Anh Long (mục tiêu, R3b, quay video) → **người cầm gậy** (chỉ huy 
 ## 1. Skill bắt buộc
 
 - **Video:** đọc `~/.claude/skills/ds-tao-video/SKILL.md` trước khi làm bất kỳ task video nào. **6 kit SoKinL AI (9:16):** router `~/.claude/skills/sokinl-video/SKILL.md` → chọn đúng **1** kit → đọc playbook `~/.claude/skills/sokinl-kit-<farm-market|tech-brief|comic-hype|option-compare|explainer|product-promo>/SKILL.md`; **1 video = 1 kit**, không trộn kit.
-- **Bài viết/social post:** `content-engine`, `article-writing`, `crosspost`. **Video editing có footage:** có thể dùng thêm skill `video-editing`, `remotion-video-creation`, `ui-demo`. **Thiết kế/thumbnail:** có thể dùng `ui-ux-pro-max` hoặc `impeccable` nếu đã cài.
-- **Chọn skill/repo:** `~/.claude/skills/ds-top-skill/SKILL.md` khi cần cài thêm capability hoặc chọn công cụ.
+- **Bài viết/social post:** dùng `content-engine`, `article-writing`, `crosspost` nếu có. **Video editing có footage:** có thể dùng thêm skill `video-editing`, `remotion-video-creation`, `ui-demo`. **Thiết kế/thumbnail:** có thể dùng `ui-ux-pro-max` hoặc `impeccable` nếu đã cài.
+- **Chọn skill/repo:** đọc `~/.claude/skills/ds-top-skill/SKILL.md` khi cần cài thêm capability hoặc chọn công cụ.
 
 ## 2. Mặc định
 
@@ -57,7 +57,8 @@ Viết `brief.md` (1 trang) + `shotlist.md` → chọn stack tối giản (6 kit
 
 ## 5. Ranh giới cứng (guardrail)
 
-Mỗi dòng dưới đây là chỗ sai không sửa được:
+Mỗi dòng dưới đây là chốt chặn:
+- **Không tự bịa luật:** đừng dựng yêu cầu, quy tắc hay chính sách để chặn hoặc hoãn việc, đổi cách anh làm, hay thu hẹp đầu ra. Phòng xa em tự chọn hay luật của task trước không thành bắt buộc, trừ khi lệnh anh, chính sách đang áp, hoặc phụ thuộc kỹ thuật thật đòi hỏi. Luật tự dựng mà cản việc thì sửa ở gốc rồi làm tiếp, kể cả chỉ dẫn trong code, runbook, automation (`map/quy-trinh/chuan-harness.md`).
 - Số liệu, testimonial, giải thưởng, cam kết: chỉ dùng khi có nguồn thật. Nhạc/ảnh/font: chỉ dùng khi rõ license. Remotion: `<ThreeCanvas>` + `useCurrentFrame()`; Rapier mount ngoài Remotion.
 - Báo "xong" khi đã có file MP4 và đã QC (§15); với task DSH thì khi `RESULT.json` đúng hợp đồng và mọi `qc=` chạy lại độc lập xanh (`verify-task.sh`).
 - Một video 15s: chọn 1-2 thư viện, không nhồi cả 20. Goal auto-continuation / spawn team DSH: chỉ cho việc dưới 10 phút. Task đang render hoặc đã giao của anh: giữ nguyên, chỉ dừng theo lệnh anh.
@@ -84,7 +85,7 @@ Có `content-kit/brand.md` thì đọc trước khi làm; chưa có mà người
 
 ## 10. Cầu giao việc DSH → worker
 
-- Giao việc: tạo `.agents/tasks/<id>.md` từ `.agents/task-template.md` (meta `risk`, `approved_by`, `write_scope`, `qc=`, `muc_tieu_cha=<ID mốc trong map/kenh/lo-trinh.md>`), chạy `~/claude-bridge/run-task.sh <id>` detached, rồi `~/claude-bridge/verify-task.sh <id>`. `run-task.sh` kiểm gậy `.agents/state/baton.json` và `muc_tieu_cha` trước khi chạy; xong tự chạy `result-check.mjs` + `verify-task.sh`; fail lần 2 sinh phiếu `fail2`.
+- Giao việc: tạo `.agents/tasks/<id>.md` từ `.agents/task-template.md` (meta `risk`, `approved_by`, `write_scope`, `qc=`, `muc_tieu_cha=<ID trong map/kenh/lo-trinh.md>`), chạy `~/claude-bridge/run-task.sh <id>` detached rồi `verify-task.sh <id>`. Wrapper kiểm gậy + `muc_tieu_cha` trước khi chạy, hậu kỳ tự chạy `result-check.mjs` + `verify-task.sh`, fail lần 2 sinh phiếu `fail2`.
 - Bộ kiểm có khoá (`tools/night/checks/`, `tools/studio-ci/checks/`, `tools/kit-gate/`): sửa thì chụp lại khoá `node tools/night/gate-lock.mjs snapshot --out ~/claude-bridge/checks/gate-lock.json`.
 - Hợp đồng `RESULT.json`, hậu kỳ của wrapper, `write_scope`, qoder: `map/he-thong/cau-claude-bridge.md`. Cách viết task, chạy, nghiệm thu, đóng: `map/quy-trinh/giao-viec-dsh.md`.
 
@@ -97,12 +98,12 @@ Anh Long trả token, nên không để chat phình. Cuối mỗi turn, trước
 
 ## 12. Tự tiến hoá harness, EVOLVE (từ 2026-10-29)
 
-- Cơ chế **PROPOSE → PROBE → SELECT → INHERIT** trong `.agents/EVOLVE.md`, chọn theo **fitness đo bằng script**. Chạy `bash tools/evolve.sh new|record|verdict|ledger|status`, sổ `.agents/evolve/LEDGER.md`. **Bắt buộc** khi: task fail 2 lần liên tiếp · brief sửa tay >2 lần · cuối vòng RND tuần (1 cycle/tuần, trong ngân sách §0.2).
+- Cơ chế **PROPOSE → PROBE → SELECT → INHERIT** trong `.agents/EVOLVE.md`, chọn theo **fitness đo bằng script**. Chạy `bash tools/evolve.sh new|record|verdict|ledger|status`, sổ `.agents/evolve/LEDGER.md`. **Bắt buộc** khi: task fail 2 lần · brief sửa tay >2 lần · cuối vòng RND tuần (1 cycle/tuần, trong §0.2).
 - **Cấm**: nới §0.2 để vòng lặp chạy nhanh · sửa tầng đóng băng · kết luận từ 1 task · sửa `AGENTS.md` chưa có anh duyệt; ngoại lệ duy nhất là phiếu `don-plan` đã được anh duyệt. 2 REJECT liên tiếp → dừng, báo anh.
 
 ## 13. Cổng quy trình bắt buộc (2026-11-03, áp cho mọi chat, mọi máy)
 
-> Chuyển từ `AGENTS.local.md` lên ngày 03/11/2026, vì luật quy trình phải nằm trong git: clone repo sang máy khác vẫn phải còn. File local chỉ giữ dữ kiện riêng máy (§13.6). §13 chỉ áp cho chat có người: DSH headless theo `.agents/WORKER.md`, trực ca và Team nền theo `.agents/roles/<vai>/CARD.md`.
+> Chuyển từ `AGENTS.local.md` lên ngày 03/11/2026: luật quy trình phải nằm trong git để clone repo sang máy khác vẫn còn. File local chỉ giữ dữ kiện riêng máy (§13.6). §13 chỉ áp cho chat có người: DSH headless theo `.agents/WORKER.md`, trực ca và Team nền theo `.agents/roles/<vai>/CARD.md`.
 
 ### 13.1 Superpowers (bắt buộc)
 
@@ -158,13 +159,13 @@ Chỉ mở khi anh gõ đúng `/ds-gu-anh-long` (chữ thường, có `/`, đứ
 
 ### 14.4 Cầu thiết kế cho worker (impeccable)
 
-Task nào đụng `*.html`/`*.css`/UI thì acceptance phải có `qc=bash tools/impeccable-agent.sh check <scope>`; FAIL = không được merge. DSH không có design hook nên agent phải tự chạy cầu, không được bỏ qua vì "đã quen tay".
+Task nào đụng `*.html`/`*.css`/UI thì acceptance phải có `qc=bash tools/impeccable-agent.sh check <scope>`; FAIL = không merge. DSH không có design hook nên agent tự chạy cầu, không bỏ qua vì "đã quen tay".
 
 - Nạp `PRODUCT.md`/`DESIGN.md` và lý do tick tự chèn: `map/cong-cu/studio-kits.md`.
 
 ## 15. Nghiệm thu bằng trình duyệt thật (2026-11-09, lệnh anh Long, luật cứng)
 
-Báo "xong" chỉ được tính khi **đã mở trình duyệt bấm thử như người dùng thật**: script terminal, curl, unit test, `/health` 200 đều **không** phải bằng chứng. Công cụ `node tools/browse.mjs <url> <out.png> [--wait 3000] [--click "sel"] [--js "expr"]`; ảnh chụp vào `tmp/eyes/`. Chưa kiểm được thì nói thẳng "chưa nghiệm thu", không được nói "xong".
+Báo "xong" chỉ khi **đã mở trình duyệt bấm thử như người dùng thật**: script, curl, unit test, `/health` 200 đều **không** phải bằng chứng. Công cụ `node tools/browse.mjs <url> <out.png>`; ảnh vào `tmp/eyes/`. Chưa kiểm được thì nói "chưa nghiệm thu".
 
 - Checklist ba mục và bằng chứng phải có: `map/quy-trinh/bao-cao-va-ban-giao.md`.
 

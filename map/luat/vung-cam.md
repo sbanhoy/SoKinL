@@ -35,6 +35,15 @@ Gặp việc đụng vùng cấm: dừng, ghi `status=blocked`, báo.
 - `sokinl-ai/**` (studio): chỉ một agent ghi, khi chat khác giữ claim thì cấm.
 - Bộ kiểm Claude viết (hiện ở `~/claude-bridge/checks/`, `tools/night/checks/`, `tools/studio-ci/checks/`, `tools/kit-gate/`): DSH không sửa. `verify-task.sh` từ chối khi bị sửa. Thư mục `~/claude-bridge/gates/` theo kế hoạch là dự kiến, chưa tạo (kiểm 25/11).
 
+### 3.1 Nợ chưa trả trong tầng đóng băng (29/11/2026)
+
+Bốn skill `agentvid-motion-*` có `description` dài quá 900 ký tự, nên bị cắt khi nạp:
+`agentvid-motion-option-compare-basic-9x16` (1.123), `-option-compare-pro-9x16` (1.157),
+`-product-promo-9x16` (1.582), `-tech-brief-9x16` (925). Soi bằng
+`node tools/night/checks/check-skill-frontmatter.mjs`. Đã sửa 3 skill ngoài tầng đóng băng
+(`sokinl-kit-life-problem` thiếu frontmatter hoàn toàn, `skill-stocktake` thiếu `name`,
+`dance-lyric-fx-9x16` tách bớt cue), còn 4 cái này chờ anh cho mở tầng đóng băng.
+
 ## 4. `AGENTS.md`
 - Chỉ sửa khi anh duyệt. Mọi đề xuất vào `.agents/proposals/`.
 - `AGENTS.local.md` (gitignored) là dữ kiện riêng máy.

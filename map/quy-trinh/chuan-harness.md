@@ -15,7 +15,7 @@ nhận thì xoá dòng ấy.
 | Khu | Nơi | Phép thử một câu | Ngân sách | Đo 28/11 |
 |---|---|---|---|---|
 | 0 Luật giọng | `~/.dsh/AGENTS.md` | Clone sang máy khác còn đúng? Không → không thuộc đây | ≤ 4 KB | 3,4 KB, đạt |
-| 1 Khế ước | `$WS/AGENTS.md` | Việc này làm được trên máy khác? Có → khu 1 | ≤ 18,5 KB | 18,5 KB, đạt |
+| 1 Khế ước | `$WS/AGENTS.md` | Việc này làm được trên máy khác? Có → khu 1 | ≤ 18,7 KB | 18,6 KB, đạt |
 | 2 Dữ kiện máy | `$WS/AGENTS.local.md` | `--help` của script trả lời được? Được → bỏ khỏi đây | ≤ 11 KB | 7,9 KB, đạt |
 | 3 Bản đồ | `$WS/map/` | Có `cap_nhat` + `chu_so_huu`? Chưa → không vào | 1 ghi chú ≤ 3 KB | 50 ghi chú |
 | 4 Thẻ vai | `$WS/.agents/roles/*/CARD.md` | Việc của đúng vai đang chạy? | ≤ 4 KB/thẻ | 3,2-4,0 KB, đạt |
@@ -32,6 +32,25 @@ ghi bằng `tools/brain/ecc.sh`. Hai thẻ vai `tho` và `truc-ca` đã dặn ch
 - Đọc: đầu phiên chat, hoặc khi cần bài học cũ, chạy `ecc.sh memory search "<từ khoá>"`.
 - Ghi: chỉ khi lỗi đã gặp + cách sửa mà kho chưa có. Một bài một lần, tối đa 1 lần mỗi run.
 - Không lưu: khoá, token, đường dẫn bí mật, nội dung task, dữ liệu RM.
+
+## Năm khu, chép từ Codex
+
+Nguồn: `gpt-6.2-astra.md` trong repo system_prompts_leaks. Mỗi khu một ranh giới, không lẫn.
+Khác bảng bảy khu ở trên (bảy khu là *nơi luật sống*, năm khu này là *luật nói về cái gì*).
+
+| Khu | Mục trong `AGENTS.md` | Câu hỏi lọc |
+|---|---|---|
+| Việc của người dùng | §2, §4, §6 | Việc này phục vụ đầu ra gì? |
+| Làm việc với anh | §3, §11, §13.4, §13.5 | Anh đọc, anh hiểu cái gì? |
+| Cách làm ra việc | §0, §0.1, §0.2, §1, §5, §9, §10, §12, §13, §14 | Máy và agent phối hợp thế nào? |
+| Hành động phá huỷ | §16, §5 (bí mật), §14.1 (gate) | Sai là không lùi được? |
+| Dùng skill | §1, §13.1 | Việc này đã có skill chưa? |
+
+Luật chống tự bịa (Codex, "Rules for getting work done", dịch sát): đừng dựng yêu cầu, quy tắc
+hay chính sách để chặn hoặc hoãn việc, đổi cách người dùng làm, hay thu hẹp đầu ra. Một phòng xa
+em tự chọn, một ví dụ em bắt chước, một luật của task trước không thành bắt buộc, trừ khi lệnh
+người dùng, chính sách đang áp, hoặc phụ thuộc kỹ thuật thật đòi hỏi. Luật tự dựng mà cản việc
+thì sửa ở gốc rồi làm tiếp. Áp cả cho chỉ dẫn để lại trong code, runbook, automation.
 
 ## Mỗi dòng cấm phải có cửa cho phép
 

@@ -199,6 +199,10 @@ function main(argv) {
       console.log(`        dấu vết (${k.tongVet}): ${k.vet.join(" | ") || "(không có)"}`);
     }
   }
+  // Bộ này là BÁO CÁO, không chặn: 0 dòng không có máy kiểm là đích, nhưng thiếu không làm đỏ CI,
+  // vì luật mới thêm thường chưa kịp có bộ kiểm. In dòng kết luận cho đồng nhất với các bộ khác.
+  console.log("");
+  console.log(`KẾT LUẬN: ${khongKiem.length === 0 ? "PASS" : "CHUA-DU"} (${khongKiem.length} dòng chưa có máy kiểm)`);
   return 0;
 }
 

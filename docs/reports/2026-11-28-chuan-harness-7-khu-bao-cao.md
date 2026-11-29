@@ -61,7 +61,11 @@ Test này đã bắt thật 6 lần trong lúc làm. Ví dụ: cắt câu "Overr
 
 **Hai: nâng trần khu 1 từ 18.000 lên 18.500 B.** Giữ đủ 92/92 mệnh đề thì sàn thực tế là 18.164 B. Muốn xuống 18.000 phải bỏ chữ của luật, nên em ghi con số mới vào bảng chuẩn (`map/quy-trinh/chuan-harness.md`) thay vì báo đạt khống.
 
-Kèm theo: **bỏ mục tiêu "≥80% dòng cấm có cửa cho phép"**. Con số 47 dòng cấm trong spec đếm mọi dòng *chứa* chữ "không" giữa một câu khẳng định. Đếm đúng định nghĩa (dòng *bắt đầu* bằng phủ định): 18 dòng, trong đó 16 là guardrail cứng mà chính spec xếp vào nhóm "giữ nguyên dạng cấm". Đo lại: 2/18 có cửa. Không phải nợ, là đúng thiết kế.
+Kèm theo: **bỏ mục tiêu "≥80% dòng cấm có cửa cho phép"**, vì con số 47 trong spec là đếm sai (đếm mọi dòng *chứa* chữ "không" giữa một câu khẳng định).
+
+**Sửa lại lần hai, 29/11 (anh chỉ ra em làm ẩu).** Lần đo đầu em ra 18 dòng, rồi xếp 16 dòng vào "guardrail cứng, không cần cửa". Số 18 đó cũng sai: regex vẫn bắt dòng khẳng định. Định nghĩa hẹp đúng (dòng bắt đầu bằng `- ` và 20 ký tự đầu chứa `CẤM|Không|KHÔNG|Đừng`) cho ra **2 dòng cấm thật**, và cả 2 đều thiếu cửa. Đã sửa cả 2, cộng 5 chỗ cấm nằm giữa câu. Nay 2/2 có cửa, test `door-coverage.mjs` giữ.
+
+Bài học: lần đầu em không kiểm định nghĩa đếm, chỉ tin con số mình vừa viết ra.
 
 ## 5. Khu 7: chỉ mục ký ức (code mới)
 

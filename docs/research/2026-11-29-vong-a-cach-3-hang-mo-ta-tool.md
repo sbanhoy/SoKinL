@@ -74,6 +74,10 @@ từ `codex_app.automation_update`:
 Mỗi tham số nói **khi nào truyền, khi nào bỏ, và vì sao chọn cái này thay cái kia**. 90%
 tham số của cả ba hãng được mô tả như vậy; chỉ 10% để trống.
 
+Dẫn chứng: `OpenAI/Codex/old/gpt-5.5.md:635`. Đo thêm mức chi tiết: chỉ **15%** mô tả tham
+số của OpenAI nêu rõ điều kiện dùng (Required/Omit/Use when), Anthropic **22%**, Google **0%**
+(Google không công bố schema JSON cho tool).
+
 Còn một mẫu của Anthropic đáng chép: tool `repl` viết hẳn ba mục
 `# What is the analysis tool?` / `# When to use` / `# When NOT to use`, rồi mới tới ví dụ
 code. Mô tả tool dài 9.501 ký tự nhưng có cấu trúc, không phải một khối văn.

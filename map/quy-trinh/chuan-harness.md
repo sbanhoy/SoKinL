@@ -15,8 +15,8 @@ nhận thì xoá dòng ấy.
 | Khu | Nơi | Phép thử một câu | Ngân sách | Đo 28/11 |
 |---|---|---|---|---|
 | 0 Luật giọng | `~/.dsh/AGENTS.md` | Clone sang máy khác còn đúng? Không → không thuộc đây | ≤ 4 KB | 3,4 KB, đạt |
-| 1 Khế ước | `$WS/AGENTS.md` | Việc này làm được trên máy khác? Có → khu 1 | ≤ 18,7 KB | 18,6 KB, đạt |
-| 2 Dữ kiện máy | `$WS/AGENTS.local.md` | `--help` của script trả lời được? Được → bỏ khỏi đây | ≤ 11 KB | 7,9 KB, đạt |
+| 1 Khế ước | `$WS/AGENTS.md` | Việc này làm được trên máy khác? Có → khu 1 | ≤ 19 KB | 18,8 KB, đạt |
+| 2 Dữ kiện máy | `$WS/AGENTS.local.md` | `--help` của script trả lời được? Được → bỏ khỏi đây | ≤ 11 KB | 7,7 KB, đạt |
 | 3 Bản đồ | `$WS/map/` | Có `cap_nhat` + `chu_so_huu`? Chưa → không vào | 1 ghi chú ≤ 3 KB | 50 ghi chú |
 | 4 Thẻ vai | `$WS/.agents/roles/*/CARD.md` | Việc của đúng vai đang chạy? | ≤ 4 KB/thẻ | 3,2-4,0 KB, đạt |
 | 5 Task | `$WS/.agents/tasks/<id>.md` | Chỉ đúng một task này? | không đặt | `effort=` đã bỏ |
@@ -51,6 +51,20 @@ hay chính sách để chặn hoặc hoãn việc, đổi cách người dùng l
 em tự chọn, một ví dụ em bắt chước, một luật của task trước không thành bắt buộc, trừ khi lệnh
 người dùng, chính sách đang áp, hoặc phụ thuộc kỹ thuật thật đòi hỏi. Luật tự dựng mà cản việc
 thì sửa ở gốc rồi làm tiếp. Áp cả cho chỉ dẫn để lại trong code, runbook, automation.
+
+## Ba luật trung thực, và bộ kiểm giữ chúng
+
+Rút từ `Misc/amp-code.md`, `Misc/docker-gordon-ai.md`, `Anthropic/claude-code/claude-code-sonnet-4.6.md`:
+
+1. **Báo cáo đúng sự thật.** Test fail nói fail kèm output; không chạy kiểm thì nói không chạy.
+   Cấm nói "mọi test xanh" khi output đỏ, cấm bỏ check hay hard-code để ép xanh, cấm gọi việc dở là xong.
+2. **Kiểm theo độ rủi ro.** Lỗi chính tả khỏi kiểm; sửa cục bộ kiểm hẹp; đụng hợp đồng chung kiểm rộng;
+   đọc và khảo sát bỏ kiểm. Chọn phép kiểm hẹp nhất vẫn đủ đổi kết luận.
+3. **Không tường thuật việc suôn sẻ.** Build hay test xanh thì đi tiếp, không "Tuyệt vời",
+   không "Bây giờ em sẽ"; chỉ nói khi lỗi hay đổi hướng.
+
+Bộ kiểm `node tools/night/checks/check-honesty-rules.mjs` (có khoá gate-lock) giữ cả ba: xoá một luật
+thì nó FAIL. Đã thử thật: xoá dòng "Không tường thuật" → FAIL (1 thiếu); khôi phục → PASS.
 
 ## Mỗi dòng cấm phải có cửa cho phép
 

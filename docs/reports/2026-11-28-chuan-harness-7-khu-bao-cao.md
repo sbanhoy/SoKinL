@@ -160,4 +160,33 @@ Bộ kiểm: `node tools/night/checks/check-skill-frontmatter.mjs [thư-mục]`,
 
 Số đo sau hai việc: `AGENTS.md` 18.636 B (trần nâng 18.700), always-on 29.976 B (trần 30.000), 92/92 luật còn, 2/2 dòng cấm có cửa.
 
+## 11. Rà từng dòng repo (29/11): ba luật mới
+
+Anh hỏi vì sao không đọc từng dòng repo. 683 nghìn dòng không nạp vào context được, nhưng quét bằng máy thì được. Quét 1.783 file `.md` theo 14 mẫu luật:
+
+| Mẫu | Số dòng khớp |
+|---|---|
+| "chỉ khi / only when / unless" | 9.770 |
+| "DO NOT / don't" | 9.191 |
+| "trừ khi / except" | 6.093 |
+| "NEVER" | 5.358 |
+| "verify / evidence" | 3.337 |
+| "invent / fabricate" | 1.623 |
+| "claim / already done" | 1.210 |
+| "ask the user / confirm" | 935 |
+
+Lọc ra ba thứ `AGENTS.md` chưa có, đã đưa vào §5:
+
+1. **Báo cáo đúng sự thật** (nguồn `Misc/amp-code.md:215,277,279`). Nguyên văn ý: đừng nói test xanh khi output đỏ, đừng bỏ check hay hard-code để tạo màu xanh giả, đừng gọi việc dở là xong.
+2. **Kiểm theo độ rủi ro** (nguồn `Misc/amp-code.md:212`, `Anthropic/claude-code/claude-code-sonnet-4.6.md:49`). Thang: chính tả khỏi kiểm · cục bộ kiểm hẹp · hợp đồng chung kiểm rộng · khảo sát bỏ kiểm. Chọn phép kiểm hẹp nhất còn đổi được kết luận.
+3. **Không tường thuật việc suôn sẻ** (nguồn `Misc/docker-gordon-ai.md:45-52`). Build xong hay test xanh thì đi tiếp, chỉ nói khi lỗi hay đổi hướng.
+
+Bản đầy đủ kèm nguồn: `map/quy-trinh/trung-thuc-va-nghiem-thu.md`.
+
+Bộ kiểm `tools/night/checks/check-honesty-rules.mjs` giữ 3 luật, có tự kiểm. Đã thử: xoá dòng "Không tường thuật" thì FAIL, khôi phục thì PASS.
+
+**Bộ kiểm cũ bắt được 2 lỗi em vừa gây ra** khi cắt file để đạt ngưỡng: `check-honesty-rules` báo mất chữ "thì" trong luật trung thực; `check-door-coverage` báo dòng `Cấm` ở §12 mất cửa. Cả hai đã sửa. Đó là toàn bộ lý do các bộ kiểm này tồn tại.
+
+Số đo cuối: `AGENTS.md` 18.816 B, `AGENTS.local.md` 7.716 B, always-on 29.940 B (trần 30.000), 92/92 luật còn, 3/3 dòng cấm có cửa, gate-lock 120 file.
+
 Liên quan: [[chuan-harness]] · [[den-bao-context]] · [[bao-cao-va-ban-giao]] · [[vung-cam]].

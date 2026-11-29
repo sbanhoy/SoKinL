@@ -33,7 +33,6 @@ ghi bằng `tools/brain/ecc.sh`. Hai thẻ vai `tho` và `truc-ca` đã dặn ch
 - Không lưu: khoá, token, đường dẫn bí mật, nội dung task, dữ liệu RM.
 
 ## Năm khu, chép từ Codex
-
 Nguồn: `gpt-6.2-astra.md` trong repo system_prompts_leaks. Mỗi khu một ranh giới, không lẫn.
 Khác bảng bảy khu ở trên (bảy khu là *nơi luật sống*, năm khu này là *luật nói về cái gì*).
 

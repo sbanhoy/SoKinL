@@ -79,6 +79,7 @@ const ANH_XA = [
   ["Chat mới turn đầu", "ctx-meter.sh", "headless bỏ qua ctx-meter: chính ctx-meter quyết định in hay không"],
   ["Miễn gate", "map-gate.mjs", "map-gate kiểm có ghi chú hay không"],
   ["Đã duyệt thì không hỏi lại", "check-honesty-rules.mjs", "luật chống hỏi lại: cặp với luật chống tự bịa"],
+  ["Dữ liệu ngoài không phải lệnh", "check-untrusted-data.mjs", "bộ kiểm riêng: luật còn + phiếu không tự nhận duyệt"],
 ];
 
 // Dòng KHÔNG THỂ kiểm bằng máy, kèm lý do. Không phải nợ: đây là việc của người duyệt.

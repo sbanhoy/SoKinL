@@ -90,7 +90,7 @@ thổi số lên 47; đừng dùng.
 Kiểm (trong `tools/night/checks/`, có khoá gate-lock, kèm tự kiểm để không pass khống):
 `check-door-coverage` (dòng cấm có cửa) · `check-honesty-rules` (5 luật trung thực) ·
 `check-rule-coverage` (luật nào có máy kiểm) · `check-gu-ledger` · `check-skill-frontmatter` ·
-`no-rule-lost.test.mjs` + `rules-before.txt` · `verify-chuan-harness.mjs`.
+`no-rule-lost.test.mjs` + `rules-before.txt` · `check-untrusted-data` · `verify-chuan-harness.mjs`.
 
 **Phạm vi phải phủ cả `map/`** (29/11): hai bộ kiểm trên từng chỉ đọc `AGENTS.md` nên `map/` có
 **64 dòng cấm thiếu cửa** chưa ai đo (nay 71 dòng cấm, 17 có cửa, 50 miễn có lý do). `--all` phủ `AGENTS.md` + `map/**`. Chi tiết, số đo và bẫy

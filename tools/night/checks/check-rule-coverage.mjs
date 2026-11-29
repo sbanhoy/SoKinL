@@ -60,30 +60,34 @@ function docBoKiem() {
 // Ánh xạ thủ công: dòng luật đã có bộ kiểm nhưng không chia sẻ dấu vết chữ với nó.
 // Mỗi mục: [số dòng trong AGENTS.md, bộ kiểm đứng sau, vì sao nối được].
 // Cập nhật tay khi thêm bộ kiểm mới; đây là tri thức không suy ra được từ văn bản.
+// Khoá theo CHUỖI trong dòng, không theo số dòng: số dòng đổi mỗi lần sửa file,
+// nên nối theo số là gãy ngay (đã xảy ra một lần). Chuỗi thì bền.
 const ANH_XA = [
-  [59, "check-honesty-rules.mjs", "luật chống tự bịa nằm trong bộ kiểm trung thực"],
-  [99, "ctx-meter.sh", "đèn context: đo bằng tools/ctx-meter.sh"],
-  [30, "token-log.mjs", "task detached: sổ log do token-log ghi"],
-  [62, "check-honesty-rules.mjs", "báo cáo đúng sự thật: luật 1 của bộ kiểm này"],
-  [63, "check-honesty-rules.mjs", "kiểm theo độ rủi ro: luật 2 của bộ kiểm này"],
-  [64, "check-honesty-rules.mjs", "không tường thuật: luật 3 của bộ kiểm này"],
-  [21, "token-log.mjs", "kinh tế token: sổ token ghi mỗi run"],
-  [31, "ctx-meter.sh", "trần 50k/bước: ctx-meter đo mỗi turn"],
-  [130, "ctx-meter.sh", "footer context: ctx-meter sinh số, kiểm ở footer mỗi turn"],
-  [114, "map-gate.mjs", "miễn gate: map-gate kiểm có ghi chú hay không"],
+  ["Không tự bịa luật", "check-honesty-rules.mjs", "luật chống tự bịa nằm trong bộ kiểm trung thực"],
+  ["Báo cáo đúng sự thật", "check-honesty-rules.mjs", "luật 1 của bộ kiểm này"],
+  ["Kiểm theo độ rủi ro", "check-honesty-rules.mjs", "luật 2 của bộ kiểm này"],
+  ["Không tường thuật việc suôn sẻ", "check-honesty-rules.mjs", "luật 3 của bộ kiểm này"],
+  ["Nhận lỗi, không tự hạ", "check-honesty-rules.mjs", "luật 4 của bộ kiểm này"],
+  ["anh muốn sửa", "check-honesty-rules.mjs", "cửa 'sửa trước, giải thích sau' cũng trong bộ kiểm này"],
+  ["Kinh tế token", "token-log.mjs", "sổ token ghi mỗi run"],
+  ["Task dài chạy bằng script detached", "token-log.mjs", "sổ log do token-log ghi"],
+  ["Chat có người", "ctx-meter.sh", "trần 50k/bước: ctx-meter đo mỗi turn"],
+  ["Mâu thuẫn: luật workspace", "ctx-meter.sh", "footer context bắt buộc: ctx-meter sinh số, kiểm ở footer"],
+  ["Chat mới turn đầu", "ctx-meter.sh", "headless bỏ qua ctx-meter: chính ctx-meter quyết định in hay không"],
+  ["Miễn gate", "map-gate.mjs", "map-gate kiểm có ghi chú hay không"],
 ];
 
 // Dòng KHÔNG THỂ kiểm bằng máy, kèm lý do. Không phải nợ: đây là việc của người duyệt.
 // Ghi ở đây để báo cáo không réo mãi bốn dòng này.
 const KHONG_THE_KIEM = [
-  [38, "chọn skill theo chuyên môn nội dung; máy không chấm được bài viết hay hay dở"],
-  [39, "chọn skill/repo là quyết định của người, cần đọc catalog"],
-  [60, "số liệu và license phải có nguồn thật; cần người đối chiếu nguồn"],
-  [112, "gọi brainstorming là quyết định quy trình; máy chỉ kiểm được có plan file hay không (xem map-gate)"],
-  [48, "phân loại Directive/Inquiry là phán đoán khi đọc tin nhắn; máy không biết ý người gửi"],
-  [49, "coi là Inquiry khi chưa chắc: phán đoán, người duyệt"],
-  [50, "hỏi tối đa 3 câu: người duyệt khi đọc câu trả lời"],
-  [66, "chọn thư viện video: quyết định kỹ thuật theo nội dung, người duyệt"],
+  ["Bài viết/social post", "chọn skill theo chuyên môn nội dung; máy không chấm được bài viết hay hay dở"],
+  ["Chọn skill/repo", "chọn skill/repo là quyết định của người, cần đọc catalog"],
+  ["Số liệu, testimonial", "số liệu và license phải có nguồn thật; cần người đối chiếu nguồn"],
+  ["skill brainstorming", "gọi brainstorming là quyết định quy trình; máy chỉ kiểm được có plan file hay không"],
+  ["Directive", "phân loại Directive/Inquiry là phán đoán khi đọc tin nhắn; máy không biết ý người gửi"],
+  ["coi là Inquiry", "coi là Inquiry khi chưa chắc: phán đoán, người duyệt"],
+  ["Hỏi tối đa 3 câu", "hỏi tối đa 3 câu: người duyệt khi đọc câu trả lời"],
+  ["Một video 15s", "chọn thư viện video: quyết định kỹ thuật theo nội dung, người duyệt"],
 ];
 
 // Dấu vết: đường dẫn có dấu / , tên file có đuôi, tên script, tên lệnh trong backtick.
@@ -129,8 +133,8 @@ function main(argv) {
 
   const ketQua = rules.map((r) => {
     const khop = r.vet.filter((v) => blob.includes(v));
-    const anhXa = ANH_XA.find(([n]) => n === r.n);
-    const nguoiDuyet = KHONG_THE_KIEM.find(([n]) => n === r.n);
+    const anhXa = ANH_XA.find(([mau]) => r.text.includes(mau));
+    const nguoiDuyet = KHONG_THE_KIEM.find(([mau]) => r.text.includes(mau));
     let trangThai;
     if (nguoiDuyet) trangThai = "nguoi-duyet";
     else if (anhXa) trangThai = "co-kiem";
@@ -177,6 +181,11 @@ function main(argv) {
     console.log(`CẢNH BÁO: ánh xạ trỏ tới bộ kiểm không tồn tại: ${thieuFile.join(", ")}`);
   } else {
     console.log(`ánh xạ: ${new Set(ANH_XA.map(([, f]) => f)).size} bộ kiểm, tất cả đều có thật`);
+  // Ánh xạ phải khớp được ít nhất một dòng, không thì nó là rác.
+  const mauChet = [...ANH_XA, ...KHONG_THE_KIEM]
+    .map(([mau]) => mau)
+    .filter((mau) => !rules.some((r) => r.text.includes(mau)));
+  if (mauChet.length) console.log(`CẢNH BÁO: ${mauChet.length} khoá không khớp dòng nào: ${mauChet.join(" | ")}`);
   }
   console.log("");
   if (nguoiDuyet.length) {

@@ -59,6 +59,16 @@ const CAN = [
     "không có thì agent kể lại mọi bước thành công, tốn token",
   ],
   [
+    "nhận lỗi không tự hạ",
+    /Nhận lỗi, không tự hạ/,
+    "không có thì agent xin lỗi tràn lan hoặc giải thích thay vì sửa (nguồn: OpenAI, Anthropic)",
+  ],
+  [
+    "sửa trước, giải thích sau",
+    /anh muốn sửa/, 
+    "không có thì agent coi lời sửa của anh là câu hỏi rồi ngồi giải thích",
+  ],
+  [
     "luật chống tự bịa",
     /Không tự bịa luật/,
     "không có thì agent tự dựng rào cản rồi khen mình cẩn thận",

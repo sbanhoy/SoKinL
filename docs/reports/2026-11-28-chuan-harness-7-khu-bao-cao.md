@@ -213,4 +213,29 @@ Bộ kiểm mới thêm: `check-gu-ledger.mjs` cho luật §14.3 (gu chỉ đổ
 
 Số cuối: 45 dòng luật, 37 có máy kiểm, 0 không có, gate-lock 122 file.
 
+## 13. Chỉ ba hãng Claude, ChatGPT, Gemini (29/11)
+
+Anh giới hạn phạm vi vào ba hãng. Quét riêng `Anthropic/` (520 file, 438.915 dòng), `OpenAI/` (437 file, 112.413 dòng), `Google/` (80 file, 13.834 dòng).
+
+**Ba kiến trúc khác nhau, không phải ba bản của một thứ.**
+
+| Hãng | Cách chia | Mục đặc trưng |
+|---|---|---|
+| Anthropic | 10 mục cố định lặp ở 58 file | `refusal_handling`, `user_wellbeing`, `evenhandedness`, `responding_to_mistakes_and_criticism`, `knowledge_cutoff` |
+| OpenAI | Khu theo việc | "Completing the user's task", "Rules for getting work done", "When to ask for permission", "Using skills" |
+| Google | Mục vận hành | "Tool Usage Rules", "Execution Steps", "Safety Guidelines", "Response Behaviors", `Guardrail` |
+
+**Phát hiện đáng giá nhất: cách xử lý khi bị chỉ trích.** Có ở 126 file Anthropic, 100 file OpenAI. `AGENTS.md` không có. Nguyên văn OpenAI (`Codex/gpt-6.2-astra.md`):
+
+> Avoid apologies and self-blame. When you make a meaningful mistake that you could have avoided, acknowledge it plainly and correct it. Don't apologize or fault yourself merely because the user asks a neutral follow-up...
+> When the user corrects or questions your approach, points out a mistake or finds an unmet requirement in your work, assume they want you to **fix the issue** and are not asking you to acknowledge or explain your omission.
+
+Nguyên văn Anthropic (`claude-opus-5.5.md`): "accountability without self-abasement, excessive apology, self-critique, or surrender".
+
+Đã thêm luật thứ tư vào §5, gộp cả hai ý: nhận lỗi thì nhận thẳng và sửa; anh chỉ ra chỗ sai thì hiểu là anh muốn sửa, không phải muốn nghe giải thích.
+
+**Bộ kiểm cũng sửa một lỗi thiết kế của chính nó.** `check-rule-coverage` ban đầu nối luật với bộ kiểm theo **số dòng**. Mỗi lần cắt file, số dòng dịch, ánh xạ trỏ sai. Đã đổi sang khoá theo **chuỗi** trong dòng luật, và thêm cảnh báo khi một khoá không khớp dòng nào (khoá chết). Lần chạy đầu sau khi đổi, nó bắt được 1 khoá chết ("Đèn báo context chat") và 2 dòng chưa nối.
+
+Số cuối: 46 dòng luật, **38 có máy kiểm**, 8 cần người duyệt, **0 dòng không có máy kiểm**. `AGENTS.md` 18.891 B, always-on 29.971 B, gate-lock 122 file.
+
 Liên quan: [[chuan-harness]] · [[den-bao-context]] · [[bao-cao-va-ban-giao]] · [[vung-cam]].

@@ -15,7 +15,7 @@ nhận thì xoá dòng ấy.
 | Khu | Nơi | Phép thử một câu | Ngân sách | Đo 28/11 |
 |---|---|---|---|---|
 | 0 Luật giọng | `~/.dsh/AGENTS.md` | Clone sang máy khác còn đúng? Không → không thuộc đây | ≤ 4 KB | 3,4 KB, đạt |
-| 1 Khế ước | `$WS/AGENTS.md` | Việc này làm được trên máy khác? Có → khu 1 | ≤ 19 KB | 18,8 KB, đạt |
+| 1 Khế ước | `$WS/AGENTS.md` | Việc này làm được trên máy khác? Có → khu 1 | ≤ 19 KB | 18,9 KB, đạt |
 | 2 Dữ kiện máy | `$WS/AGENTS.local.md` | `--help` của script trả lời được? Được → bỏ khỏi đây | ≤ 11 KB | 7,7 KB, đạt |
 | 3 Bản đồ | `$WS/map/` | Có `cap_nhat` + `chu_so_huu`? Chưa → không vào | 1 ghi chú ≤ 3 KB | 50 ghi chú |
 | 4 Thẻ vai | `$WS/.agents/roles/*/CARD.md` | Việc của đúng vai đang chạy? | ≤ 4 KB/thẻ | 3,2-4,0 KB, đạt |
@@ -55,11 +55,13 @@ thì sửa ở gốc rồi làm tiếp. Áp cả cho chỉ dẫn để lại tro
 ## Luật nào có máy kiểm đứng sau
 
 `node tools/night/checks/check-rule-coverage.mjs` trích mọi dòng luật trong `AGENTS.md`, lấy dấu vết
-(đường dẫn, tên script, tên lệnh), tìm trong 117 file bộ kiểm. Đo 29/11: **45 dòng luật, 37 có máy kiểm,
+(đường dẫn, tên script, tên lệnh), tìm trong 117 file bộ kiểm. Đo 29/11: **46 dòng luật, 38 có máy kiểm,
 0 dòng không có máy kiểm, 8 dòng cần người duyệt** (chọn skill, số liệu/license, phân loại tin nhắn).
 Script ghi rõ 8 lý do đó trong mảng `KHONG_THE_KIEM`, và tự cảnh báo nếu ánh xạ trỏ tới bộ kiểm không tồn tại.
 
-Luật không có máy kiểm thì chỉ là lời hứa. Thêm luật mới thì thêm một dòng vào `ANH_XA` hoặc `KHONG_THE_KIEM`.
+Luật không có máy kiểm thì chỉ là lời hứa. Thêm luật mới thì thêm một dòng vào `ANH_XA` hoặc
+`KHONG_THE_KIEM`, khoá theo **chuỗi** trong dòng luật, không theo số dòng: số dòng đổi mỗi lần sửa file.
+Script tự cảnh báo nếu một khoá không khớp dòng nào (khoá chết) hoặc trỏ tới bộ kiểm không tồn tại.
 
 ## Ba luật trung thực, và bộ kiểm giữ chúng
 

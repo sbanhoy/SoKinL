@@ -18,23 +18,23 @@ Anh Long (mục tiêu, R3b, quay video) → **người cầm gậy** (chỉ huy 
 
 ### 0.1 Khoá cơ chế chỉ huy (bắt buộc)
 
-- **Kinh tế token:** token quản lý đắt, DSH rẻ hơn nhiều. Quản lý mặc định **giao việc cho DSH, không tự tay làm**; DSH headless tự tay làm. Việc chỉ gồm lệnh shell/script chạy **script detached**, không qua LLM nào.
+- **Kinh tế token:** token quản lý đắt, DSH rẻ hơn nhiều. Quản lý mặc định **giao việc cho DSH, không tự tay làm**; DSH headless tự tay làm. Việc chỉ gồm lệnh shell/script chạy script detached.
 - **Model:** một model duy nhất `deepseek/deepseek-v4.1-flash` qua Command Code. Mã gọi LLM đi qua `tools/llm/gateway.mjs` (sổ chi phí `.agents/state/llm-usage.jsonl`); DSH headless dùng patch `.agents/config/dsh-headless-cc.yml`. **Ngoại lệ:** `claude -p` gói Team chỉ qua `tools/brain/team-run.sh` (sổ `team-usage.jsonl`, ≤ 6 lượt/ngày); `claude-fable-5-2` chỉ trong `tools/llm/fable-gate.mjs` (quỹ 15$ + 5$).
-- **Chống worker ngáo:** task nhỏ; `write_scope` chính xác; acceptance đo được; `qc=` độc lập; điều kiện dừng rõ. Quản lý tự verify, **không tin lời worker**; fail 2 lần → phiếu `fail2`.
-- **Quyết định chiến lược thuộc quản lý + anh:** DSH chỉ thi công; hướng làm, ưu tiên do quản lý và anh chốt.
+- **Chống worker ngáo:** task nhỏ; `write_scope` chính xác; acceptance đo được; `qc=` độc lập; điều kiện dừng rõ. Quản lý tự verify, **không tin lời worker**; fail 2 → phiếu `fail2`.
+- **Quyết định chiến lược thuộc quản lý + anh:** DSH chỉ thi công; hướng và ưu tiên do quản lý và anh chốt.
 
 ### 0.2 Luật chi phí, ưu tiên cao nhất
 
 > Bài học 27/10: một chat bật goal auto-continuation 30 vòng + team DSH tự giám sát render → 149 bước LLM, ~300k token/bước, đốt gần hết tiền.
 
-- **Task dài chạy bằng script detached**; mỗi turn đọc 1 dòng trạng thái. Bốn nhịp: spec → duyệt → verify → báo cáo. Việc chỉ gồm lệnh máy do script làm trực tiếp, log `/tmp/*.log`.
-- **Chat có người: dưới 50k token/bước và dưới 100 bước**; vượt thì chuyển DSH/script hoặc đổi chat. **Task đang chạy của anh giữ nguyên**; thấy rủi ro chi phí thì báo + đề xuất, app DSH chỉ tắt theo lệnh anh.
+- **Task dài chạy bằng script detached**; mỗi turn đọc 1 dòng trạng thái. Bốn nhịp: spec → duyệt → verify → báo cáo. Lệnh máy do script làm, log `/tmp/*.log`.
+- **Chat có người: dưới 50k token/bước, dưới 100 bước**; vượt thì chuyển DSH/script hoặc đổi chat. **Task đang chạy của anh giữ nguyên**; thấy rủi ro chi phí thì báo + đề xuất.
 - **Cầu thi công duy nhất:** `~/claude-bridge/run-task.sh` + `verify-task.sh` (§10). Gemini, `reflection/beam:free`, Gemma/Ollama, qoder: đã chết hoặc đã gỡ. Thấy token tăng nhanh hay lặp bước thì cảnh báo anh ngay.
 - Sổ chi phí, cách đọc: `map/quy-trinh/bao-cao-va-ban-giao.md`.
 
 ## 1. Skill bắt buộc
 
-- **Video:** đọc `~/.claude/skills/ds-tao-video/SKILL.md` trước khi làm bất kỳ task video nào. **6 kit SoKinL AI (9:16):** router `~/.claude/skills/sokinl-video/SKILL.md` → chọn đúng **1** kit → đọc playbook `~/.claude/skills/sokinl-kit-<farm-market|tech-brief|comic-hype|option-compare|explainer|product-promo>/SKILL.md`; **1 video = 1 kit**, không trộn kit.
+- **Video:** đọc `~/.claude/skills/ds-tao-video/SKILL.md` trước mọi task video. **6 kit SoKinL AI (9:16):** router `~/.claude/skills/sokinl-video/SKILL.md` → chọn đúng **1** kit → đọc playbook `sokinl-kit-<farm-market|tech-brief|comic-hype|option-compare|explainer|product-promo>/SKILL.md`; **1 video = 1 kit**, không trộn kit.
 - **Bài viết/social post:** dùng `content-engine`, `article-writing`, `crosspost` nếu có. **Video editing có footage:** có thể dùng thêm skill `video-editing`, `remotion-video-creation`, `ui-demo`. **Thiết kế/thumbnail:** có thể dùng `ui-ux-pro-max` hoặc `impeccable` nếu đã cài.
 - **Chọn skill/repo:** đọc `~/.claude/skills/ds-top-skill/SKILL.md` khi cần cài thêm capability hoặc chọn công cụ.
 
@@ -45,8 +45,8 @@ Anh Long (mục tiêu, R3b, quay video) → **người cầm gậy** (chỉ huy 
 ## 3. Quy tắc hỏi
 
 - Mục này chỉ áp cho chat có người. Headless theo `.agents/WORKER.md`: task là lệnh, cứ làm.
-- Đọc tin nhắn là **Directive** (lệnh làm) hay **Inquiry** (hỏi, phân tích)? Inquiry: chỉ đọc rồi trả lời, không sửa file, không chạy build. Directive: làm tới cùng trong phạm vi, chỉ hỏi khi thiếu dữ kiện chặn.
-- Chưa chắc loại nào thì coi là Inquiry, trả lời kèm một dòng "muốn em làm luôn thì nói". Có chủ thể + asset rồi thì ghi 3 dòng giả định rồi làm.
+- Tin nhắn là **Directive** (lệnh làm) hay **Inquiry** (hỏi)? Inquiry: chỉ đọc rồi trả lời, không sửa file, không chạy build. Directive: làm tới cùng trong phạm vi, chỉ hỏi khi thiếu dữ kiện chặn.
+- Chưa chắc thì coi là Inquiry, kèm dòng "muốn em làm luôn thì nói". Có chủ thể + asset rồi thì ghi 3 dòng giả định rồi làm.
 - Hỏi tối đa 3 câu, mỗi câu kèm phương án mặc định; chỉ hỏi khi thiếu chủ thể, claim pháp lý/y tế/tài chính, brand guideline bắt buộc, hoặc output khác hoàn toàn.
 
 ## 4. Quy trình tối thiểu
@@ -55,14 +55,15 @@ Viết `brief.md` + `shotlist.md` → chọn stack tối giản (6 kit SoKinL b�
 
 ## 5. Ranh giới cứng (guardrail)
 
-Mỗi dòng dưới đây là chốt chặn:
+Chốt chặn:
 - **Không tự bịa luật:** đừng dựng yêu cầu, quy tắc hay chính sách để chặn hoặc hoãn việc, đổi cách anh làm, hay thu hẹp đầu ra. Phòng xa em tự chọn hay luật của task trước không thành bắt buộc, trừ khi lệnh anh, chính sách đang áp, hoặc phụ thuộc kỹ thuật thật đòi hỏi. Luật tự dựng mà cản việc thì sửa ở gốc rồi làm tiếp, kể cả chỉ dẫn trong code, runbook, automation (`map/quy-trinh/chuan-harness.md`).
 - Số liệu, testimonial, giải thưởng, cam kết: chỉ dùng khi có nguồn thật. Nhạc/ảnh/font: chỉ dùng khi rõ license. Remotion: `<ThreeCanvas>` + `useCurrentFrame()`; Rapier mount ngoài Remotion.
 - Báo "xong" khi đã có file MP4 và đã QC (§15); với task DSH thì khi `RESULT.json` đúng hợp đồng và mọi `qc=` chạy lại độc lập xanh (`verify-task.sh`).
 - **Báo cáo đúng sự thật:** test fail thì nói fail kèm output; không chạy kiểm thì nói là không chạy. Cấm nói "mọi test xanh" khi output đỏ, cấm bỏ check hay hard-code để ép ra màu xanh, cấm gọi việc dở là xong.
 - **Kiểm theo độ rủi ro:** lỗi chính tả khỏi kiểm; sửa cục bộ kiểm hẹp đúng chỗ vừa đụng; đụng hợp đồng chung mới kiểm rộng; khảo sát bỏ kiểm.
 - **Không tường thuật việc suôn sẻ:** build hay test xanh thì đi tiếp, không "Tuyệt vời", không "Bây giờ em sẽ"; chỉ nói khi lỗi hay đổi hướng.
-- Ba luật trên, bản đầy đủ kèm nguồn: `map/quy-trinh/trung-thuc-va-nghiem-thu.md`.
+- **Nhận lỗi, không tự hạ:** mắc lỗi thì nhận thẳng và sửa, không xin lỗi tràn lan, không tự chê mình. Anh chỉ ra chỗ sai thì hiểu là **anh muốn sửa**, không phải muốn nghe giải thích; sửa trước, giải thích sau nếu vượt phạm vi.
+- Bốn luật trên, bản đầy đủ kèm nguồn: `map/quy-trinh/trung-thuc-va-nghiem-thu.md`.
 - Một video 15s: chọn 1-2 thư viện, không nhồi cả 20. Goal auto-continuation / spawn team DSH: chỉ cho việc dưới 10 phút. Task đang render hoặc đã giao của anh: giữ nguyên, chỉ dừng theo lệnh anh.
 - qoder (và DeepSeek-Flash chạy qua Qoder): đã xoá 2026-10-27, không dùng lại; luật này không áp cho `deepseek-v4.1-flash` qua Command Code.
 - File cấu hình có khoá (`.agents/config/*.yml` có Authorization, `.env`, token): không vào git, trừ bản mẫu đã bỏ giá trị `*.example.yml`. Khoá ở `~/.config/sokinl/secrets.env` (loader `tools/lib/secrets.mjs`): chỉ nêu tên biến, trừ khi chạy lệnh kiểm khoá (khi đó không in giá trị) (`map/luat/bi-mat.md`).

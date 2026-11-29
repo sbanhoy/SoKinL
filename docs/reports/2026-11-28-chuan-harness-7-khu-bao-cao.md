@@ -55,6 +55,8 @@ Test này đã bắt thật 6 lần trong lúc làm. Ví dụ: cắt câu "Overr
 
 Đây là lý do tin được con số "92/92 luật còn", không phải cảm giác.
 
+Bộ kiểm thứ hai, thêm 29/11: `tools/night/checks/check-door-coverage.mjs`. Mọi dòng cấm phải có cửa cho phép. Đo được 2 dòng cấm thật, 2/2 có cửa. Bộ kiểm có tự kiểm (thử trên một dòng cấm giả không cửa) để không bao giờ pass khống, và nằm trong khoá gate-lock (118 file).
+
 ## 4. Hai quyết định em tự chốt, anh cần biết
 
 **Một: giữ nguyên số mục `§0` tới `§16`.** Repo có 172 chỗ trỏ `AGENTS.md §N` (18 lần §10, 15 §0.2, 13 §9, 12 §15, 11 §14.2). Đổi số mục là gãy hết, phải quét sửa vài chục file. Nên chỉ rút thân, không đụng số.
@@ -109,6 +111,9 @@ bash tools/giong-check.sh AGENTS.md
 
 # 6. đo 6 chỉ số một lần
 node .superpowers/sdd/2026-11-28-chuan-harness-7-khu/verify.mjs
+
+# 7. mọi dòng cấm có cửa cho phép
+node tools/night/checks/check-door-coverage.mjs
 ```
 
 ## 8. Bản cũ để lùi

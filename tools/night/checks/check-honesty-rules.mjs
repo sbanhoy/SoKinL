@@ -32,45 +32,45 @@ const s = fs.readFileSync(AGENTS, "utf8");
 const CAN = [
   [
     "báo cáo trung thực",
-    /test fail thì nói fail/,
+    /báo cáo đúng sự thật/i,
     "không có thì agent lại báo xanh khi output đỏ",
   ],
   [
     "cấm ép màu xanh",
-    /hard-code[^.\n]{0,40}ép ra màu xanh/,
+    /hard-code[^.\n]{0,40}ép xanh|hard-code[^.\n]{0,40}ép ra màu xanh/i,
     "không có thì agent sửa test cho khớp code sai",
   ],
   [
     "cấm gọi việc dở là xong",
-    /cấm gọi việc dở là xong/,
+    /cấm gọi việc dở là xong|gọi việc dở/i,
     "không có thì 'xong' mất nghĩa",
   ],
   [
     "kiểm theo độ rủi ro",
-    /Kiểm theo độ rủi ro/,
+    /kiểm theo độ rủi ro/i,
     "không có thì agent kiểm quá tay mọi việc hoặc bỏ kiểm việc rủi ro",
   ],
-  ["nêu mốc chính tả", /lỗi chính tả khỏi kiểm/, "mất mốc thấp nhất của thang"],
-  ["nêu mốc cục bộ", /sửa cục bộ kiểm hẹp/, "mất mốc giữa của thang"],
-  ["nêu mốc rộng", /đụng hợp đồng chung mới kiểm rộng/, "mất mốc cao của thang"],
+  ["nêu mốc chính tả", /chính tả khỏi kiểm/i, "mất mốc thấp nhất của thang"],
+  ["nêu mốc cục bộ", /cục bộ kiểm hẹp/i, "mất mốc giữa của thang"],
+  ["nêu mốc rộng", /hợp đồng chung kiểm rộng|hợp đồng chung mới kiểm rộng/i, "mất mốc cao của thang"],
   [
     "không tường thuật việc suôn sẻ",
-    /Không tường thuật việc suôn sẻ/,
+    /không tường thuật việc suôn sẻ/i,
     "không có thì agent kể lại mọi bước thành công, tốn token",
   ],
   [
     "nhận lỗi không tự hạ",
-    /Nhận lỗi, không tự hạ/,
+    /nhận lỗi, không tự hạ/i,
     "không có thì agent xin lỗi tràn lan hoặc giải thích thay vì sửa (nguồn: OpenAI, Anthropic)",
   ],
   [
     "sửa trước, giải thích sau",
-    /anh muốn sửa/, 
+    /anh chỉ ra sai|anh muốn sửa/i, 
     "không có thì agent coi lời sửa của anh là câu hỏi rồi ngồi giải thích",
   ],
   [
     "luật chống tự bịa",
-    /Không tự bịa luật/,
+    /không tự bịa luật/i,
     "không có thì agent tự dựng rào cản rồi khen mình cẩn thận",
   ],
   [

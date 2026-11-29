@@ -57,14 +57,10 @@ Viết `brief.md` + `shotlist.md` → chọn stack tối giản (6 kit SoKinL b�
 ## 5. Ranh giới cứng (guardrail)
 
 Chốt chặn:
-- **Không tự bịa luật:** đừng dựng yêu cầu, quy tắc hay chính sách để chặn hoặc hoãn việc, đổi cách anh làm, hay thu hẹp đầu ra. Phòng xa em tự chọn hay luật của task trước không thành bắt buộc, trừ khi lệnh anh, chính sách đang áp, hoặc kỹ thuật thật đòi hỏi. Luật tự dựng mà cản việc thì sửa ở gốc rồi làm tiếp, kể cả chỉ dẫn trong code, runbook (`map/quy-trinh/chuan-harness.md`).
+- **Không tự bịa luật:** đừng dựng yêu cầu, quy tắc hay chính sách để chặn hoặc hoãn việc, đổi cách anh làm, hay thu hẹp đầu ra. Phòng xa em tự chọn hay luật của task trước không thành bắt buộc, trừ khi lệnh anh, chính sách đang áp, hoặc kỹ thuật thật đòi hỏi. Luật tự dựng mà cản việc thì sửa ở gốc rồi làm tiếp, kể cả chỉ dẫn trong code, runbook.
 - Số liệu, testimonial, giải thưởng, cam kết: chỉ dùng khi có nguồn thật. Nhạc/ảnh/font: chỉ dùng khi rõ license. Remotion: `<ThreeCanvas>` + `useCurrentFrame()`; Rapier ngoài Remotion.
 - Báo "xong" khi có MP4 và đã QC (§15); với task DSH thì khi `RESULT.json` đúng hợp đồng và mọi `qc=` chạy lại độc lập xanh.
-- **Báo cáo đúng sự thật:** test fail thì nói fail kèm output; không chạy kiểm thì nói là không chạy. Cấm nói "mọi test xanh" khi output đỏ, cấm bỏ check hay hard-code để ép ra màu xanh, cấm gọi việc dở là xong.
-- **Kiểm theo độ rủi ro:** lỗi chính tả khỏi kiểm; sửa cục bộ kiểm hẹp đúng chỗ vừa đụng; đụng hợp đồng chung mới kiểm rộng; khảo sát bỏ kiểm.
-- **Không tường thuật việc suôn sẻ:** build hay test xanh thì đi tiếp, không "Tuyệt vời", không "Bây giờ em sẽ"; chỉ nói khi lỗi hay đổi hướng.
-- **Nhận lỗi, không tự hạ:** mắc lỗi thì nhận và sửa, không xin lỗi tràn lan, không tự chê. Anh chỉ ra sai thì hiểu là **anh muốn sửa**, không phải nghe giải thích; sửa trước, giải thích sau nếu vượt phạm vi.
-- Bốn luật trên, bản đầy đủ kèm nguồn: `map/quy-trinh/trung-thuc-va-nghiem-thu.md`.
+- **Năm luật trung thực** (nguồn: amp-code, gordon-ai, OpenAI Codex; bản đầy đủ ở `map/quy-trinh/trung-thuc-va-nghiem-thu.md`): **báo cáo đúng sự thật** (test fail nói fail kèm output; cấm nói xanh khi đỏ, cấm bỏ check hay hard-code để ép xanh, cấm gọi việc dở là xong) · **kiểm theo độ rủi ro** (chính tả khỏi kiểm, cục bộ kiểm hẹp, hợp đồng chung kiểm rộng) · **không tường thuật việc suôn sẻ** · **nhận lỗi, không tự hạ** (anh chỉ ra sai là muốn sửa, không phải nghe giải thích) · **không tự bịa luật** (dòng đầu §5).
 - Một video 15s: chọn 1-2 thư viện, không nhồi cả 20. Goal auto-continuation / spawn team DSH: chỉ việc dưới 10 phút. Task đang render hoặc đã giao: giữ nguyên, chỉ dừng theo lệnh anh.
 - qoder (và DeepSeek-Flash chạy qua Qoder): đã xoá 2026-10-27, không dùng lại; luật này không áp cho `deepseek-v4.1-flash` qua Command Code.
 - File cấu hình có khoá (`.agents/config/*.yml` có Authorization, `.env`, token): không vào git, trừ bản mẫu đã bỏ giá trị `*.example.yml`. Khoá ở `~/.config/sokinl/secrets.env` (loader `tools/lib/secrets.mjs`): chỉ nêu tên biến, trừ lệnh kiểm khoá (`map/luat/bi-mat.md`).

@@ -55,7 +55,7 @@ thì sửa ở gốc rồi làm tiếp. Áp cả cho chỉ dẫn để lại tro
 ## Luật nào có máy kiểm đứng sau
 
 `node tools/night/checks/check-rule-coverage.mjs` trích mọi dòng luật trong `AGENTS.md`, lấy dấu vết
-(đường dẫn, tên script, tên lệnh), tìm trong 117 file bộ kiểm. Đo 29/11: **46 dòng luật, 38 có máy kiểm,
+(đường dẫn, tên script, tên lệnh), tìm trong 117 file bộ kiểm. Đo 29/11 sau khi gộp: **44 dòng luật, 36 có máy kiểm,
 0 dòng không có máy kiểm, 8 dòng cần người duyệt** (chọn skill, số liệu/license, phân loại tin nhắn).
 Script ghi rõ 8 lý do đó trong mảng `KHONG_THE_KIEM`, và tự cảnh báo nếu ánh xạ trỏ tới bộ kiểm không tồn tại.
 
@@ -65,7 +65,8 @@ Script tự cảnh báo nếu một khoá không khớp dòng nào (khoá chết
 
 ## Ba luật trung thực, và bộ kiểm giữ chúng
 
-Ngưỡng always-on nới từ 30.000 lên **30.500 B** ngày 29/11: thêm luật "nhận lỗi" và "đã duyệt thì không hỏi lại" (hai luật có nguồn ở 100+ file Anthropic/OpenAI). Cắt thêm chỉ đạt được bằng cách bỏ chữ của luật, nên nới ngưỡng và ghi số thật.
+29/11: ngưỡng có lúc nới lên 30.500 B khi thêm hai luật mới, rồi gộp 5 luật trung thực thành MỘT dòng
+(mỗi luật vẫn nêu tên) nên về lại **29.634 B**, trả ngưỡng về 30.000. Bài học: file luật đầy thì gộp theo họ luật trước, đừng nới ngưỡng.
 
 Rút từ `Misc/amp-code.md`, `Misc/docker-gordon-ai.md`, `Anthropic/claude-code/claude-code-sonnet-4.6.md`:
 

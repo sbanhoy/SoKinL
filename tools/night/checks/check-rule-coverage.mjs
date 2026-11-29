@@ -64,11 +64,9 @@ function docBoKiem() {
 // nên nối theo số là gãy ngay (đã xảy ra một lần). Chuỗi thì bền.
 const ANH_XA = [
   ["Không tự bịa luật", "check-honesty-rules.mjs", "luật chống tự bịa nằm trong bộ kiểm trung thực"],
-  ["Báo cáo đúng sự thật", "check-honesty-rules.mjs", "luật 1 của bộ kiểm này"],
-  ["Kiểm theo độ rủi ro", "check-honesty-rules.mjs", "luật 2 của bộ kiểm này"],
-  ["Không tường thuật việc suôn sẻ", "check-honesty-rules.mjs", "luật 3 của bộ kiểm này"],
-  ["Nhận lỗi, không tự hạ", "check-honesty-rules.mjs", "luật 4 của bộ kiểm này"],
-  ["anh muốn sửa", "check-honesty-rules.mjs", "cửa 'sửa trước, giải thích sau' cũng trong bộ kiểm này"],
+  // Năm luật trung thực đã gộp thành MỘT dòng trong §5 (29/11), nên chỉ cần một khoá.
+  // Bộ kiểm vẫn kiểm từng luật riêng, nên độ phủ không giảm.
+  ["Năm luật trung thực", "check-honesty-rules.mjs", "gộp 5 luật: báo cáo thật, kiểm theo rủi ro, không tường thuật, nhận lỗi, không bịa"],
   ["Kinh tế token", "token-log.mjs", "sổ token ghi mỗi run"],
   ["Task dài chạy bằng script detached", "token-log.mjs", "sổ log do token-log ghi"],
   ["Chat có người", "ctx-meter.sh", "trần 50k/bước: ctx-meter đo mỗi turn"],

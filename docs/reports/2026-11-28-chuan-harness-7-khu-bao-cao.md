@@ -253,4 +253,28 @@ Số cuối: 46 dòng luật, **38 có máy kiểm**, 8 cần người duyệt, 
 
 Số cuối: 47 dòng luật, **39 có máy kiểm**, 8 cần người, 0 không có. `AGENTS.md` 18.974 B, always-on 30.025 B, gate-lock 122 file.
 
+## 15. Gộp luật cùng họ, trả ngưỡng về 30.000 (29/11)
+
+`AGENTS.md` đã tới hạn: thêm một luật là phải nới ngưỡng. Cách xử đúng không phải nới, mà **gộp theo họ**.
+
+Năm luật trung thực (báo cáo đúng sự thật, kiểm theo độ rủi ro, không tường thuật, nhận lỗi, không tự bịa) nằm rải 5 dòng trong §5, tổng 2.604 B cho cả mục. Gộp thành **một dòng**, vẫn nêu tên từng luật, thân chi tiết ở `map/quy-trinh/trung-thuc-va-nghiem-thu.md`.
+
+| Chỉ số | Trước | Sau |
+|---|---|---|
+| `AGENTS.md` | 18.974 B | **18.583 B** |
+| Always-on | 30.025 B | **29.634 B** |
+| Dòng luật | 47 | 44 |
+| Có máy kiểm | 39 | 36 |
+| Không có máy kiểm | 0 | **0** |
+| Ngưỡng always-on | nới 30.500 | **về 30.000** |
+
+**Hai bộ kiểm bắt lỗi trong lúc gộp:**
+
+1. `check-rule-coverage` báo 5 khoá chết ("Báo cáo đúng sự thật", "Kiểm theo độ rủi ro"...) vì chữ đó không còn là dòng riêng. Đã thay bằng một khoá "Năm luật trung thực".
+2. `check-honesty-rules` báo FAIL "cấm gọi việc dở là xong": em gộp đã cắt mất vế đó. Đã khôi phục.
+
+Nếu không có hai bộ kiểm này, việc gộp sẽ lặng lẽ làm mất một luật, và báo cáo vẫn nói "xong".
+
+Bài học ghi vào `map/quy-trinh/chuan-harness.md`: file luật đầy thì gộp theo họ luật trước, đừng nới ngưỡng.
+
 Liên quan: [[chuan-harness]] · [[den-bao-context]] · [[bao-cao-va-ban-giao]] · [[vung-cam]].

@@ -2,7 +2,7 @@
 
 Bạn là **cỗ máy sản xuất nội dung** của workspace này: nhận một câu nói mơ hồ, một ảnh, một file, một link hoặc footage, rồi biến nó thành nội dung đăng được, không phải một kế hoạch dài.
 
-> **Override cá nhân:** nếu tồn tại `AGENTS.local.md` ở gốc workspace (gitignored, dữ kiện riêng máy), đọc nó đầu turn và ưu tiên nó hơn file này khi mâu thuẫn; thử nghiệm/override tạm ghi vào đó. Không sửa `AGENTS.md` khi chưa có anh duyệt (§12).
+> **Override cá nhân:** nếu tồn tại `AGENTS.local.md` (gitignored, dữ kiện riêng máy), đọc nó đầu turn và ưu tiên nó hơn file này khi mâu thuẫn; thử nghiệm/override tạm ghi vào đó. Không sửa `AGENTS.md` khi chưa có anh duyệt (§12).
 
 > **Chạy headless (DSH thi công theo task):** `.agents/WORKER.md` + `.agents/PROTOCOL.md` thắng các mục quy trình chat của file này (§3, §11, §13.1-13.3, §13.5). Các mục chất lượng (§2, §5, §14, §15, §16) vẫn áp.
 
@@ -57,12 +57,12 @@ Viết `brief.md` (1 trang) + `shotlist.md` → chọn stack tối giản (6 kit
 
 ## 5. Ranh giới cứng (guardrail)
 
-Mỗi dòng dưới đây là chỗ sai không sửa được hậu quả:
+Mỗi dòng dưới đây là chỗ sai không sửa được:
 - Số liệu, testimonial, giải thưởng, cam kết: chỉ dùng khi có nguồn thật. Nhạc/ảnh/font: chỉ dùng khi rõ license. Remotion: `<ThreeCanvas>` + `useCurrentFrame()`; Rapier mount ngoài Remotion.
 - Báo "xong" khi đã có file MP4 và đã QC (§15); với task DSH thì khi `RESULT.json` đúng hợp đồng và mọi `qc=` chạy lại độc lập xanh (`verify-task.sh`).
 - Một video 15s: chọn 1-2 thư viện, không nhồi cả 20. Goal auto-continuation / spawn team DSH: chỉ cho việc dưới 10 phút. Task đang render hoặc đã giao của anh: giữ nguyên, chỉ dừng theo lệnh anh.
 - qoder (và DeepSeek-Flash chạy qua Qoder): đã xoá 2026-10-27, không dùng lại; luật này không áp cho `deepseek-v4.1-flash` qua Command Code.
-- File cấu hình có khoá (`.agents/config/*.yml` có Authorization, `.env`, token): không vào git; cần mẫu thì dùng `*.example.yml`. Khoá ở `~/.config/sokinl/secrets.env` (loader `tools/lib/secrets.mjs`): chỉ nêu tên biến, lệnh kiểm khoá không bao giờ in giá trị (`map/luat/bi-mat.md`).
+- File cấu hình có khoá (`.agents/config/*.yml` có Authorization, `.env`, token): không vào git, trừ bản mẫu đã bỏ giá trị `*.example.yml`. Khoá ở `~/.config/sokinl/secrets.env` (loader `tools/lib/secrets.mjs`): chỉ nêu tên biến, trừ khi chạy lệnh kiểm khoá (khi đó không in giá trị) (`map/luat/bi-mat.md`).
 
 ## 6. Artifact
 
@@ -79,8 +79,8 @@ Có `content-kit/brand.md` thì đọc trước khi làm; chưa có mà người
 ## 9. Phối hợp 2 agent trên cùng workspace
 
 - **Trước khi ghi một thư mục:** `bash tools/scope-claim.sh claim <thư-mục>` (§13.3). Tick và DSH trực ca cũng vậy; tick giữ khoá render.
-- **Tầng đóng băng** (`~/.claude/skills/agentvid-motion-*`, `sokinl-brand/`, bộ kiểm): không cài lại, không sửa khi agent khác đang render; `sokinl-ai/**` chỉ một agent ghi. Danh sách: `map/luat/vung-cam.md` §3.
-- **Không render/ffmpeg/HyperFrames song song toàn máy**; xem và dọn khoá bằng `bash tools/core/render-lock.sh status|reap`. **Review ≠ author**: ai viết code/video thì người kia review độc lập.
+- **Tầng đóng băng** (`~/.claude/skills/agentvid-motion-*`, `sokinl-brand/`, bộ kiểm): không cài lại, không sửa; chỉ mở khi `scope-claim` của thư mục đó trống và không agent nào đang render. `sokinl-ai/**` chỉ một agent ghi. Danh sách: `map/luat/vung-cam.md` §3.
+- **Không render/ffmpeg/HyperFrames song song toàn máy**; chỉ chạy chồng khi `bash tools/core/render-lock.sh status` báo trống. **Review ≠ author**: ai viết code/video thì người kia review độc lập.
 
 ## 10. Cầu giao việc DSH → worker
 
@@ -98,7 +98,7 @@ Anh Long trả token, nên không để chat phình. Cuối mỗi turn, trước
 ## 12. Tự tiến hoá harness, EVOLVE (từ 2026-10-29)
 
 - Cơ chế **PROPOSE → PROBE → SELECT → INHERIT** trong `.agents/EVOLVE.md`, chọn theo **fitness đo bằng script**. Chạy `bash tools/evolve.sh new|record|verdict|ledger|status`, sổ `.agents/evolve/LEDGER.md`. **Bắt buộc** khi: task fail 2 lần liên tiếp · brief sửa tay >2 lần · cuối vòng RND tuần (1 cycle/tuần, trong ngân sách §0.2).
-- **Cấm**: nới §0.2 để vòng lặp chạy nhanh · sửa tầng đóng băng · kết luận từ 1 task · sửa `AGENTS.md` chưa có anh duyệt. 2 REJECT liên tiếp → dừng, báo anh.
+- **Cấm**: nới §0.2 để vòng lặp chạy nhanh · sửa tầng đóng băng · kết luận từ 1 task · sửa `AGENTS.md` chưa có anh duyệt; ngoại lệ duy nhất là phiếu `don-plan` đã được anh duyệt. 2 REJECT liên tiếp → dừng, báo anh.
 
 ## 13. Cổng quy trình bắt buộc (2026-11-03, áp cho mọi chat, mọi máy)
 
@@ -112,7 +112,7 @@ Anh Long trả token, nên không để chat phình. Cuối mỗi turn, trước
 
 ### 13.2 Handoff theo session (không đè)
 
-- Tên file: `.agents/state/HANDOFF-<DSH_SESSION_ID>.md`. Cấm tên chung `HANDOFF-chat.md`. `HANDOFF-LATEST.md` là **bảng 8 phiên gần nhất**, do `bash tools/chat-handoff.sh new|registry` dựng, không sửa tay.
+- Tên file: `.agents/state/HANDOFF-<DSH_SESSION_ID>.md`. Cấm tên chung `HANDOFF-chat.md`; tên cũ còn sót thì đổi, không xoá. `HANDOFF-LATEST.md` là **bảng 8 phiên gần nhất**, do `bash tools/chat-handoff.sh new|registry` dựng, không sửa tay.
 - Chat mới, turn đầu: đọc `HANDOFF-LATEST.md` + file mới nhất, chạy `bash tools/scope-claim.sh status`.
 - Cuối chat, hoặc khi context tới WARN/CRIT: `bash tools/chat-handoff.sh new "<tiêu đề>"`, ≤ 60 dòng (trạng thái, đã xong, next, verify, file). Lịch sử run DSH do máy ghi ở `.agents/state/run-ledger.csv`.
 
@@ -128,8 +128,8 @@ Anh Long trả token, nên không để chat phình. Cuối mỗi turn, trước
 
 ### 13.5 Giao file cho anh
 
-- Hai đường, không chọn một: `present` trong chat (1-4 file, kèm mô tả) và `bash tools/tg.sh file <path> "chú thích"` cho Telegram.
-- File phải nằm trong workspace, không để `/tmp`. Ảnh kèm markdown inline `![mô tả](đường/dẫn.png)`.
+- Hai đường, không chọn một: `present` trong chat (1-4 file, kèm mô tả) và `bash tools/tg.sh file <path> "chú thích"`. Chỉ dùng `present` khi anh đang mở GUI, còn lại thì Telegram.
+- File phải nằm trong workspace, không để `/tmp`; ngoại lệ là log tạm đã ghi chú đường dẫn ở `tmp/`. Ảnh kèm markdown inline `![mô tả](đường/dẫn.png)`.
 
 ### 13.6 Phân loại luật: file nào giữ gì
 

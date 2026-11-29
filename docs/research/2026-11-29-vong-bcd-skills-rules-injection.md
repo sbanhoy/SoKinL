@@ -80,7 +80,16 @@ Mình đã có ở `AGENTS.md` §5 dòng đầu. Không cần thêm.
 | Trước | Sau |
 |---|---|
 | 3/64 skill nói rõ **khi nào KHÔNG dùng** | **19/64** |
-| 2/64 skill có mục Examples | 2/64 (chưa làm, xem phần chưa xong) |
+| 2/64 skill có mục Examples | **22/64** |
+
+Mười bảy skill được thêm mục Examples theo khuôn bốn dòng, mỗi mục 2 ví dụ thật:
+`ds-tao-video`, `framejam`, `sokinl-video`, `impeccable`, `gsap-core`, `design-dna`,
+`mobile-native`, `apple-design`, `ask-sonner`, `motion-design`, `ds-top-skill`, và 6 kit
+video `agentvid-*`/`dance-lyric-fx`.
+
+Mỗi bộ ví dụ đều có **một ca từ chối**: `gsap-core` ca scroll chuyển sang `gsap-scrolltrigger`,
+`sokinl-video` ca đòi trộn hai kit, `dance-lyric-fx` ca clip nhóm nhiều người. Đó là phần
+dạy model biết ranh giới, mạnh hơn ví dụ thuận.
 
 Mười sáu skill được thêm ranh giới, mỗi cái nêu skill thay thế cụ thể:
 
@@ -122,9 +131,8 @@ Bài học: sửa description phải chạy `check-skill-frontmatter` ngay, khô
 
 ## Nói thẳng phần chưa xong
 
-**Mục Examples**: mình vẫn chỉ có 2/64. Đã biết khuôn đúng (bốn dòng User/Action/Guidance/dot)
-nhưng **chưa viết** cho skill nào. Đây là việc viết nội dung, không phải việc đo, và nó chạm
-thân skill đang dùng nên em để anh quyết làm cái nào trước.
+**Mục Examples**: 22/64. Còn 42 skill, phần lớn description ngắn dưới 380 ký tự nên ít cần
+ví dụ. Chưa viết cho nhóm đó.
 
 **Chưa đọc hết 214 skill của 3 hãng.** Đọc chọn lọc khoảng 8 file. Phần còn lại mới đo mẫu câu.
 

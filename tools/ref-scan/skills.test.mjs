@@ -84,3 +84,22 @@ test("phanTichSkill: skill không frontmatter vẫn không ném", () => {
   assert.equal(r.coFrontmatter, false);
   assert.equal(r.descLen, 0);
 });
+
+test("phanTichSkill: nhận heading Examples có số thứ tự (## 8b. Examples)", () => {
+  // Lỗi thật 29/11: viết "## 8b. Examples" cho ds-tao-video, bộ dò chỉ khớp "## Examples"
+  // nên báo không có Examples dù mục đó tồn tại.
+  const txt = [
+    "---",
+    "name: demo",
+    "description: mô tả đủ dài để không bị báo ngắn",
+    "---",
+    "# Demo",
+    "## 8b. Examples (mẫu bốn dòng)",
+    "- **User:** a",
+    "- **Action:** b",
+    "## 9. Khác",
+  ].join("\n");
+  const r = phanTichSkill(txt);
+  assert.equal(r.coExamples, true);
+  assert.equal(r.examples.kieu, "cap-user-action");
+});

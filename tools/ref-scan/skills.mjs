@@ -97,7 +97,8 @@ export function phanTichSkill(txt) {
   const desc = truongFm(fm, "description") || "";
   const ten = truongFm(fm, "name");
   const muc = lietKeMuc(than);
-  const ex = muc.find((m) => /^examples?$|^example\b/i.test(m));
+  // Heading có thể là "Examples", "## 8b. Examples", "Example usage". Chỉ cần chứa chữ đó.
+  const ex = muc.find((m) => /(^|\d[.\s]|\s)(examples?|example usage|usage examples)\b/i.test(m));
   const thanEx = ex ? thanMuc(than, ex) : null;
   return {
     coFrontmatter: !!fr,

@@ -1,8 +1,13 @@
 #!/usr/bin/env node
-// check-rule-coverage — dòng luật nào trong AGENTS.md không có bộ kiểm đứng sau.
+// check-rule-coverage: dòng luật nào trong AGENTS.md không có bộ kiểm đứng sau.
 // Tác giả: DSH (chỉ huy), 29/11/2026.
 //
 //   node tools/night/checks/check-rule-coverage.mjs [--json]
+//   node tools/night/checks/check-rule-coverage.mjs --all [--json]   # AGENTS.md + map/**
+//
+// --all (thêm 29/11): đợt tách §13 chuyển thân luật khỏi AGENTS.md sang map/. Chỉ đo
+// AGENTS.md thì báo "0 dòng không có máy kiểm" trong khi 157 dòng luật trong map/ chưa
+// từng được đo. Phạm vi hẹp làm con số 0 thành lời hứa. Test: rule-coverage-scope.test.mjs.
 //
 // Cách kiểm: trích mọi dòng luật (bullet có động từ chuẩn tắc) trong AGENTS.md, rồi lấy các
 // "dấu vết" đặc trưng của dòng đó (đường dẫn file, tên script, tên lệnh) và tìm chúng trong
@@ -107,28 +112,61 @@ function dauVet(line) {
 
 function main(argv) {
   const json = argv.includes("--json");
+  const all = argv.includes("--all");
   for (const a of argv) {
-    if (a !== "--json" && a !== "-h" && a !== "--help") {
+    if (a !== "--json" && a !== "--all" && a !== "-h" && a !== "--help") {
       console.error(`tham số lạ: ${a}`);
       return 2;
     }
   }
   if (argv.includes("-h") || argv.includes("--help")) {
-    console.log("node tools/night/checks/check-rule-coverage.mjs [--json]");
+    console.log("node tools/night/checks/check-rule-coverage.mjs [--all] [--json]");
     return 0;
   }
 
-  const lines = fs.readFileSync(AGENTS, "utf8").split("\n");
   const boKiem = docBoKiem();
   const blob = boKiem.map((b) => b.text).join("\n");
 
+  // --all: AGENTS.md cộng mọi ghi chú dưới map/. Không có --all thì giữ nguyên hành vi cũ.
+  const nguon = all ? beMatLuat() : [{ file: "AGENTS.md", lines: fs.readFileSync(AGENTS, "utf8").split("\n") }];
   const rules = [];
-  lines.forEach((l, i) => {
-    const t = l.trim();
-    if (!t.startsWith("- ")) return;
-    if (!KW.test(t)) return;
-    rules.push({ n: i + 1, text: t, vet: dauVet(t) });
-  });
+  const theoFile = [];
+  for (const { file, lines } of nguon) {
+    let dem = 0;
+    lines.forEach((l, i) => {
+      const t = l.trim();
+      if (!t.startsWith("- ")) return;
+      if (!KW.test(t)) return;
+      dem += 1;
+      rules.push({ n: i + 1, file, text: t, vet: dauVet(t) });
+    });
+    if (dem) theoFile.push({ file, dong: dem });
+  }
+
+  function beMatLuat() {
+    const out = [];
+    if (fs.existsSync(AGENTS)) {
+      out.push({ file: "AGENTS.md", lines: fs.readFileSync(AGENTS, "utf8").split("\n") });
+    }
+    const mapDir = path.join(WS, "map");
+    const walk = (dir) => {
+      let names = [];
+      try {
+        names = fs.readdirSync(dir, { withFileTypes: true });
+      } catch {
+        return;
+      }
+      for (const e of names.sort((a, b) => a.name.localeCompare(b.name))) {
+        const p = path.join(dir, e.name);
+        if (e.isDirectory()) walk(p);
+        else if (e.name.endsWith(".md")) {
+          out.push({ file: path.relative(WS, p), lines: fs.readFileSync(p, "utf8").split("\n") });
+        }
+      }
+    };
+    walk(mapDir);
+    return out;
+  }
 
   const ketQua = rules.map((r) => {
     const khop = r.vet.filter((v) => blob.includes(v));
@@ -157,12 +195,20 @@ function main(argv) {
   const nguoiDuyet = ketQua.filter((k) => k.trangThai === "nguoi-duyet");
 
   if (json) {
-    console.log(JSON.stringify({ tong: ketQua.length, coKiem, nguoiDuyet: nguoiDuyet.length, khongKiem: khongKiem.length, khongRo, ketQua }, null, 1));
+    console.log(JSON.stringify({ tong: ketQua.length, coKiem, nguoiDuyet: nguoiDuyet.length, khongKiem: khongKiem.length, khongRo, theoFile, ketQua }, null, 1));
     return 0;
   }
 
   console.log(`bộ kiểm đang có: ${boKiem.length} file`);
-  console.log(`dòng luật trong AGENTS.md: ${ketQua.length}`);
+  console.log(
+    all
+      ? `dòng luật trên toàn bộ bề mặt (AGENTS.md + map/): ${ketQua.length}`
+      : `dòng luật trong AGENTS.md: ${ketQua.length}`
+  );
+  if (all) {
+    console.log(`  phạm vi: ${theoFile.length} file`);
+    for (const f of theoFile) console.log(`    ${String(f.dong).padStart(4)} ${f.file}`);
+  }
   console.log(`  có bộ kiểm nhắc tới: ${coKiem}`);
   console.log(`  KHÔNG có bộ kiểm nào: ${khongKiem.length}`);
   console.log(`  người duyệt (máy không chấm được): ${nguoiDuyet.length}`);
@@ -206,4 +252,7 @@ function main(argv) {
   return 0;
 }
 
-process.exit(main(process.argv.slice(2)));
+// KHÔNG dùng process.exit() ở đây: với output lớn (>64KB) qua pipe, Node chưa flush xong
+// stdout là tiến trình đã chết, JSON bị cắt cụt (đã đo: 228 KB còn 62 KB). Gán exitCode
+// để Node tự đóng stdout đúng cách. Test rule-coverage-scope bắt được lỗi này.
+process.exitCode = main(process.argv.slice(2));

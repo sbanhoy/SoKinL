@@ -87,27 +87,27 @@ có 61 dòng nêu điều kiện cho phép, nhiều dòng có cả cấm lẫn c
 `CẤM|Cấm|Không|KHÔNG|Đừng`. Định nghĩa rộng (mọi dòng chứa chữ "không") đếm cả câu khẳng định,
 thổi số lên 47; đừng dùng.
 
-Kiểm (trong repo, có khoá gate-lock): `check-door-coverage` (dòng cấm có cửa) · `check-honesty-rules`
-(5 luật trung thực) · `check-rule-coverage` (luật nào có máy kiểm) · `check-gu-ledger` · `check-skill-frontmatter`
-· `no-rule-lost.test.mjs` + `rules-before.txt` · `verify-chuan-harness.mjs`. Tất cả trong `tools/night/checks/`.
-Đo 29/11: **2 dòng cấm, 2 có cửa**. Bộ kiểm có khoá gate-lock, kèm tự kiểm để không pass khống.
+Kiểm (trong `tools/night/checks/`, có khoá gate-lock, kèm tự kiểm để không pass khống):
+`check-door-coverage` (dòng cấm có cửa) · `check-honesty-rules` (5 luật trung thực) ·
+`check-rule-coverage` (luật nào có máy kiểm) · `check-gu-ledger` · `check-skill-frontmatter` ·
+`no-rule-lost.test.mjs` + `rules-before.txt` · `verify-chuan-harness.mjs`.
 
-## Ranh giới đang bị xoá, và cách chặn
+**Phạm vi phải phủ cả `map/`** (29/11): hai bộ kiểm trên từng chỉ đọc `AGENTS.md` nên `map/` có
+**64 dòng cấm thiếu cửa** chưa ai đo. `--all` phủ `AGENTS.md` + `map/**`. Chi tiết, số đo và bẫy
+`process.exit` cắt cụt stdout: báo cáo 29/11 và `check-stdout-flush.test.mjs`.
 
-- Luật quy trình mới phải vào khu 1 (git), dữ kiện riêng máy vào khu 2. Câu hỏi kiểm: clone sang máy khác còn đúng không?
-- Mục chỉ còn con trỏ ("đã lên §X") là sediment, xoá. Chuyển fact thật đi trước, rồi mới xoá.
-- Cấm viết dạng phủ định khi diễn đạt được bằng câu khẳng định. Ngoại lệ: guardrail cứng, hậu quả không sửa được, liệt kê ở dưới.
+## Ranh giới đang bị xoá, cách chặn
+- Luật quy trình mới vào khu 1 (git), dữ kiện riêng máy vào khu 2. Kiểm: clone máy khác còn đúng không?
+- Mục chỉ còn con trỏ ("đã lên §X") là sediment, xoá: chuyển fact thật đi trước. Viết câu khẳng định khi được; ngoại lệ là guardrail cứng ở dưới.
 
 ## Mười sáu guardrail cứng (giữ dạng cấm)
 
 Bí mật và khoá; CẤM ghi/chạy trong `skills/minimal-talking-head/` tới 15/12/2026 (§16); CẤM đọc dữ liệu RM ngân hàng;
-tên ngân hàng và nội dung tiền bạc; bản quyền và nhãn AI; tự làm R3; ghi ngoài `write_scope`;
-render song song toàn máy; xoá backup chưa kiểm; xoá dữ liệu chưa có bản sao đã kiểm;
-merge `main`; push `feat/*` khi chưa duyệt; gọi `gflow` ngoài `gflow_gate.py`;
-tự sửa `$WS/AGENTS.md` và bộ kiểm (`gates/`, `checks/`); đọc `ds-gu-anh-long` khi chưa gõ đúng cú pháp.
+tên ngân hàng và nội dung tiền bạc; bản quyền và nhãn AI; tự làm R3; ghi ngoài `write_scope`; render song song toàn máy;
+xoá backup chưa kiểm; xoá dữ liệu chưa có bản sao đã kiểm; merge `main`; push `feat/*` khi chưa duyệt;
+gọi `gflow` ngoài `gflow_gate.py`; tự sửa `$WS/AGENTS.md` và bộ kiểm (`gates/`, `checks/`); đọc `ds-gu-anh-long` sai cú pháp.
 
 ## Đo lại chuẩn này còn đúng
-
 ```bash
 wc -c "$WS/AGENTS.md" "$WS/AGENTS.local.md" ~/.dsh/AGENTS.md
 wc -l "$WS/.ecc/memory/project/lessons/"*.md | tail -1

@@ -1,0 +1,197 @@
+#!/usr/bin/env node
+// check-rule-coverage — dòng luật nào trong AGENTS.md không có bộ kiểm đứng sau.
+// Tác giả: DSH (chỉ huy), 29/11/2026.
+//
+//   node tools/night/checks/check-rule-coverage.mjs [--json]
+//
+// Cách kiểm: trích mọi dòng luật (bullet có động từ chuẩn tắc) trong AGENTS.md, rồi lấy các
+// "dấu vết" đặc trưng của dòng đó (đường dẫn file, tên script, tên lệnh) và tìm chúng trong
+// toàn bộ bộ kiểm. Dòng nào không có dấu vết nào xuất hiện trong bộ kiểm nào = luật không có
+// máy kiểm đứng sau, chỉ là lời hứa.
+//
+// Đây KHÔNG phải bộ kiểm chặn (không exit 1). Nó là báo cáo để biết nợ ở đâu.
+// Exit 0 luôn, trừ khi sai tham số; 2 = không thấy AGENTS.md.
+// Chỉ đọc file, không gọi mạng, không gọi LLM.
+
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const WS = path.resolve(HERE, "..", "..", "..");
+const AGENTS = path.join(WS, "AGENTS.md");
+
+if (!fs.existsSync(AGENTS)) {
+  console.error(`không thấy ${AGENTS}`);
+  process.exit(2);
+}
+
+// Động từ chuẩn tắc: có nó thì dòng đó đang ra lệnh, không phải mô tả.
+const KW =
+  /\b(đọc|dùng|chạy|ghi|sửa|xoá|duyệt|giữ|báo|kiểm|trả|cấm|Cấm|CẤM|phải|chỉ|không|Không|bắt buộc|luôn|gọi|mở|đặt|để|đưa|tạo|thêm|tra)\b/;
+
+// Ba thư mục bộ kiểm có khoá gate-lock.
+const GATE_DIRS = ["tools/night/checks", "tools/studio-ci/checks", "tools/kit-gate"];
+
+function docBoKiem() {
+  const out = [];
+  for (const d of GATE_DIRS) {
+    const dir = path.join(WS, d);
+    let names = [];
+    try {
+      names = fs.readdirSync(dir);
+    } catch {
+      continue;
+    }
+    for (const n of names) {
+      if (!/\.(mjs|sh|py)$/.test(n)) continue;
+      if (n.startsWith("_")) continue;
+      const f = path.join(dir, n);
+      try {
+        out.push({ file: `${d}/${n}`, text: fs.readFileSync(f, "utf8") });
+      } catch {
+        /* bỏ qua file không đọc được */
+      }
+    }
+  }
+  return out;
+}
+
+// Ánh xạ thủ công: dòng luật đã có bộ kiểm nhưng không chia sẻ dấu vết chữ với nó.
+// Mỗi mục: [số dòng trong AGENTS.md, bộ kiểm đứng sau, vì sao nối được].
+// Cập nhật tay khi thêm bộ kiểm mới; đây là tri thức không suy ra được từ văn bản.
+const ANH_XA = [
+  [59, "check-honesty-rules.mjs", "luật chống tự bịa nằm trong bộ kiểm trung thực"],
+  [99, "ctx-meter.sh", "đèn context: đo bằng tools/ctx-meter.sh"],
+  [30, "token-log.mjs", "task detached: sổ log do token-log ghi"],
+  [62, "check-honesty-rules.mjs", "báo cáo đúng sự thật: luật 1 của bộ kiểm này"],
+  [63, "check-honesty-rules.mjs", "kiểm theo độ rủi ro: luật 2 của bộ kiểm này"],
+  [64, "check-honesty-rules.mjs", "không tường thuật: luật 3 của bộ kiểm này"],
+  [21, "token-log.mjs", "kinh tế token: sổ token ghi mỗi run"],
+  [31, "ctx-meter.sh", "trần 50k/bước: ctx-meter đo mỗi turn"],
+  [130, "ctx-meter.sh", "footer context: ctx-meter sinh số, kiểm ở footer mỗi turn"],
+  [114, "map-gate.mjs", "miễn gate: map-gate kiểm có ghi chú hay không"],
+];
+
+// Dòng KHÔNG THỂ kiểm bằng máy, kèm lý do. Không phải nợ: đây là việc của người duyệt.
+// Ghi ở đây để báo cáo không réo mãi bốn dòng này.
+const KHONG_THE_KIEM = [
+  [38, "chọn skill theo chuyên môn nội dung; máy không chấm được bài viết hay hay dở"],
+  [39, "chọn skill/repo là quyết định của người, cần đọc catalog"],
+  [60, "số liệu và license phải có nguồn thật; cần người đối chiếu nguồn"],
+  [112, "gọi brainstorming là quyết định quy trình; máy chỉ kiểm được có plan file hay không (xem map-gate)"],
+  [48, "phân loại Directive/Inquiry là phán đoán khi đọc tin nhắn; máy không biết ý người gửi"],
+  [49, "coi là Inquiry khi chưa chắc: phán đoán, người duyệt"],
+  [50, "hỏi tối đa 3 câu: người duyệt khi đọc câu trả lời"],
+  [66, "chọn thư viện video: quyết định kỹ thuật theo nội dung, người duyệt"],
+];
+
+// Dấu vết: đường dẫn có dấu / , tên file có đuôi, tên script, tên lệnh trong backtick.
+function dauVet(line) {
+  const set = new Set();
+  // mọi thứ trong backtick
+  for (const m of line.matchAll(/`([^`]+)`/g)) {
+    const t = m[1].trim();
+    if (t.length >= 4) set.add(t);
+    // tên file/script bên trong backtick
+    for (const p of t.matchAll(/[\w./-]*[\w-]+\.(mjs|sh|py|json|md|mp4|yml)/g)) set.add(p[0]);
+    for (const p of t.matchAll(/\b(tools\/[\w./-]+)/g)) set.add(p[1]);
+  }
+  // §N không phải dấu vết kiểm được
+  for (const t of [...set]) if (/^§/.test(t) || t.length < 4) set.delete(t);
+  return [...set];
+}
+
+function main(argv) {
+  const json = argv.includes("--json");
+  for (const a of argv) {
+    if (a !== "--json" && a !== "-h" && a !== "--help") {
+      console.error(`tham số lạ: ${a}`);
+      return 2;
+    }
+  }
+  if (argv.includes("-h") || argv.includes("--help")) {
+    console.log("node tools/night/checks/check-rule-coverage.mjs [--json]");
+    return 0;
+  }
+
+  const lines = fs.readFileSync(AGENTS, "utf8").split("\n");
+  const boKiem = docBoKiem();
+  const blob = boKiem.map((b) => b.text).join("\n");
+
+  const rules = [];
+  lines.forEach((l, i) => {
+    const t = l.trim();
+    if (!t.startsWith("- ")) return;
+    if (!KW.test(t)) return;
+    rules.push({ n: i + 1, text: t, vet: dauVet(t) });
+  });
+
+  const ketQua = rules.map((r) => {
+    const khop = r.vet.filter((v) => blob.includes(v));
+    const anhXa = ANH_XA.find(([n]) => n === r.n);
+    const nguoiDuyet = KHONG_THE_KIEM.find(([n]) => n === r.n);
+    let trangThai;
+    if (nguoiDuyet) trangThai = "nguoi-duyet";
+    else if (anhXa) trangThai = "co-kiem";
+    else if (r.vet.length === 0) trangThai = "khong-ro";
+    else trangThai = khop.length > 0 ? "co-kiem" : "khong-kiem";
+    return {
+      dong: r.n,
+      trangThai,
+      khop,
+      vet: r.vet,
+      tongVet: r.vet.length,
+      boKiem: anhXa ? anhXa[1] : null,
+      lyDo: nguoiDuyet ? nguoiDuyet[1] : null,
+      text: r.text.slice(0, 100),
+    };
+  });
+
+  const coKiem = ketQua.filter((k) => k.trangThai === "co-kiem").length;
+  const khongKiem = ketQua.filter((k) => k.trangThai === "khong-kiem");
+  const khongRo = ketQua.filter((k) => k.trangThai === "khong-ro").length;
+  const nguoiDuyet = ketQua.filter((k) => k.trangThai === "nguoi-duyet");
+
+  if (json) {
+    console.log(JSON.stringify({ tong: ketQua.length, coKiem, nguoiDuyet: nguoiDuyet.length, khongKiem: khongKiem.length, khongRo, ketQua }, null, 1));
+    return 0;
+  }
+
+  console.log(`bộ kiểm đang có: ${boKiem.length} file`);
+  console.log(`dòng luật trong AGENTS.md: ${ketQua.length}`);
+  console.log(`  có bộ kiểm nhắc tới: ${coKiem}`);
+  console.log(`  KHÔNG có bộ kiểm nào: ${khongKiem.length}`);
+  console.log(`  người duyệt (máy không chấm được): ${nguoiDuyet.length}`);
+  console.log(`  không rõ (dòng không có đường dẫn/tên lệnh): ${khongRo}`);
+
+  // Bộ kiểm được nối tới phải thật sự tồn tại, không thì ánh xạ là lời hứa suông.
+  const tenFile = new Set(boKiem.map((b) => b.file.split("/").pop()));
+  // Bộ kiểm có khoá nằm trong GATE_DIRS; một số công cụ đo (token-log, ctx-meter, map-gate)
+  // nằm ngoài ba thư mục đó, nên tìm thêm vài chỗ đã biết.
+  const NOI_KHAC = ["tools/night", "tools", "tools/core", "tools/brain", "tools/lib"];
+  const coThat = (f) =>
+    tenFile.has(f) || NOI_KHAC.some((d) => fs.existsSync(path.join(WS, d, f)));
+  const thieuFile = [...new Set(ANH_XA.map(([, f]) => f))].filter((f) => !coThat(f));
+  if (thieuFile.length) {
+    console.log(`CẢNH BÁO: ánh xạ trỏ tới bộ kiểm không tồn tại: ${thieuFile.join(", ")}`);
+  } else {
+    console.log(`ánh xạ: ${new Set(ANH_XA.map(([, f]) => f)).size} bộ kiểm, tất cả đều có thật`);
+  }
+  console.log("");
+  if (nguoiDuyet.length) {
+    console.log("Dòng luật cần người duyệt (không phải nợ):");
+    for (const k of nguoiDuyet) console.log(`  L${k.dong}: ${k.lyDo}`);
+    console.log("");
+  }
+  if (khongKiem.length) {
+    console.log("Dòng luật không có máy kiểm đứng sau:");
+    for (const k of khongKiem) {
+      console.log(`  L${k.dong}: ${k.text}`);
+      console.log(`        dấu vết (${k.tongVet}): ${k.vet.join(" | ") || "(không có)"}`);
+    }
+  }
+  return 0;
+}
+
+process.exit(main(process.argv.slice(2)));

@@ -52,6 +52,15 @@ em tự chọn, một ví dụ em bắt chước, một luật của task trư�
 người dùng, chính sách đang áp, hoặc phụ thuộc kỹ thuật thật đòi hỏi. Luật tự dựng mà cản việc
 thì sửa ở gốc rồi làm tiếp. Áp cả cho chỉ dẫn để lại trong code, runbook, automation.
 
+## Luật nào có máy kiểm đứng sau
+
+`node tools/night/checks/check-rule-coverage.mjs` trích mọi dòng luật trong `AGENTS.md`, lấy dấu vết
+(đường dẫn, tên script, tên lệnh), tìm trong 117 file bộ kiểm. Đo 29/11: **45 dòng luật, 37 có máy kiểm,
+0 dòng không có máy kiểm, 8 dòng cần người duyệt** (chọn skill, số liệu/license, phân loại tin nhắn).
+Script ghi rõ 8 lý do đó trong mảng `KHONG_THE_KIEM`, và tự cảnh báo nếu ánh xạ trỏ tới bộ kiểm không tồn tại.
+
+Luật không có máy kiểm thì chỉ là lời hứa. Thêm luật mới thì thêm một dòng vào `ANH_XA` hoặc `KHONG_THE_KIEM`.
+
 ## Ba luật trung thực, và bộ kiểm giữ chúng
 
 Rút từ `Misc/amp-code.md`, `Misc/docker-gordon-ai.md`, `Anthropic/claude-code/claude-code-sonnet-4.6.md`:

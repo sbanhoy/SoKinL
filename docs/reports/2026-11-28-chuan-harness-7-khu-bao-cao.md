@@ -189,4 +189,28 @@ Bộ kiểm `tools/night/checks/check-honesty-rules.mjs` giữ 3 luật, có t�
 
 Số đo cuối: `AGENTS.md` 18.816 B, `AGENTS.local.md` 7.716 B, always-on 29.940 B (trần 30.000), 92/92 luật còn, 3/3 dòng cấm có cửa, gate-lock 120 file.
 
+## 12. Đo luật nào có máy kiểm đứng sau (29/11)
+
+Việc đáng làm hơn cả việc cắt chữ: biết luật nào **không có máy kiểm**. Luật không có máy kiểm thì chỉ là lời hứa.
+
+Công cụ: `node tools/night/checks/check-rule-coverage.mjs [--json]`. Nó trích mọi dòng luật trong `AGENTS.md`, lấy dấu vết đặc trưng (đường dẫn, tên script, tên lệnh), rồi tìm trong 117 file bộ kiểm.
+
+| Kết quả | Số dòng |
+|---|---|
+| Có bộ kiểm đứng sau | **37** |
+| Cần người duyệt (máy không chấm được) | 8 |
+| Không có máy kiểm nào | **0** |
+| Không rõ (dòng không nêu đường dẫn) | 0 |
+
+Tám dòng cần người duyệt, kèm lý do đã ghi trong script: chọn skill theo chuyên môn nội dung (L38, L39), phân loại Directive/Inquiry (L48-49), hỏi tối đa 3 câu (L50), số liệu và license phải có nguồn thật (L60), chọn thư viện video (L66), gọi brainstorming (L112).
+
+Trong lúc nối dây, script bắt hai lỗi của chính em:
+
+1. Ba dòng đã có bộ kiểm nhưng không nối được (L62-64 là ba luật của `check-honesty-rules`). Đã khai báo ánh xạ tay.
+2. Ánh xạ trỏ tới `token-log.mjs`, mà file đó ở `tools/night/` chứ không nằm trong ba thư mục bộ kiểm có khoá. Script cảnh báo "bộ kiểm không tồn tại"; đã sửa hàm tìm.
+
+Bộ kiểm mới thêm: `check-gu-ledger.mjs` cho luật §14.3 (gu chỉ đổi khi anh dùng đúng cụm, mọi lần đổi phải ghi `ledger.md`). Đã chứng minh hai chiều: PASS trên thư mục thật, FAIL khi giả lập SKILL sửa sau ledger 5 ngày. Lần chạy đầu nó báo FAIL vì ngưỡng 1 giờ quá chặt (anh sửa SKILL rồi ghi ledger trong cùng buổi, chênh 7 giờ); đổi sang so theo ngày thì đúng.
+
+Số cuối: 45 dòng luật, 37 có máy kiểm, 0 không có, gate-lock 122 file.
+
 Liên quan: [[chuan-harness]] · [[den-bao-context]] · [[bao-cao-va-ban-giao]] · [[vung-cam]].

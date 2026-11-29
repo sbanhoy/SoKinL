@@ -89,7 +89,10 @@ có 61 dòng nêu điều kiện cho phép, nhiều dòng có cả cấm lẫn c
 `CẤM|Cấm|Không|KHÔNG|Đừng`. Định nghĩa rộng (mọi dòng chứa chữ "không") đếm cả câu khẳng định,
 thổi số lên 47; đừng dùng.
 
-Kiểm: `node tools/night/checks/check-door-coverage.mjs` (exit 0 = mọi dòng cấm có cửa).
+Kiểm (đều nằm trong repo, có khoá gate-lock): `check-door-coverage.mjs` (dòng cấm có cửa) ·
+`check-honesty-rules.mjs` (5 luật trung thực) · `check-rule-coverage.mjs` (luật nào có máy kiểm) ·
+`check-gu-ledger.mjs` (gu chỉ đổi có sổ) · `check-skill-frontmatter.mjs` (skill nạp được) ·
+`no-rule-lost.test.mjs` + `rules-before.txt` (cắt file không mất luật) · `verify-chuan-harness.mjs` (6 chỉ số).
 Đo 29/11: **2 dòng cấm, 2 có cửa**. Bộ kiểm có khoá gate-lock, kèm tự kiểm để không pass khống.
 
 ## Ranh giới đang bị xoá, và cách chặn

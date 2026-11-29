@@ -121,6 +121,53 @@ ngưỡng 900. Kết quả: **skill biến mất khỏi catalog** mà không có
 
 Bài học: sửa description phải chạy `check-skill-frontmatter` ngay, không chờ cuối.
 
+## Bảng số tổng, một lệnh ra hết
+
+`node tools/ref-scan/report.mjs` (5/5 test) in toàn bộ số dưới đây, khử trùng theo nội dung
+file trước khi đếm. Hai lần chạy ra y hệt, có test khoá.
+
+```
+## File riêng (đã khử trùng)
+  Anthropic 512 · OpenAI 422 · Google 80
+
+## Mẫu câu (số file riêng khớp)
+                                        Ant  Ope  Goo
+  dữ liệu ngoài là dữ liệu, không phải lệnh  43    2    0
+  chống bịa (don't invent)                   81   98    3
+  hỏi trước khi chi tiền                    114    8    3
+  ước tính chi phí trước                      2    0    0
+  luật tiền (bất kỳ)                         82   65    3
+
+## Tools
+  Anthropic  thô 858 · riêng 203 · tham số 706 · nêu điều kiện dùng 22%
+  OpenAI     thô 253 · riêng 249 · tham số 806 · nêu điều kiện dùng 15%
+  Google     thô 217 · riêng 193 · tham số   0 · nêu điều kiện dùng 0%
+  tham số có description: 1355/1512 (90%)
+
+## SKILL.md
+  Anthropic  90 · frontmatter 87 · Examples 1 · desc trung vị 139
+  OpenAI    104 · frontmatter 104 · Examples 22 · desc trung vị 241
+  Google     23 · frontmatter 23 · Examples 1 · desc trung vị 297
+```
+
+### Một điều phải nói ngược lại kỳ vọng
+
+Em tưởng 3 hãng lớn sẽ có nhiều luật về **báo cáo trung thực** và **không tự hạ chuẩn**. Đo
+thì gần như không có: 0 file ở cả ba hãng cho hai mẫu "không tự hạ chuẩn để xong" và "không
+nói xanh khi đỏ". Mẫu "nêu rõ khi không chắc" chỉ 5 file Anthropic và 11 OpenAI.
+
+Nghĩa là mấy luật trung thực trong `AGENTS.md` §5 của mình **không chép từ 3 hãng**, mà đúng
+như báo cáo trước ghi: lấy từ `amp-code`, `docker-gordon-ai`, OpenAI Codex. Chúng đúng, nhưng
+đừng nói là "học từ 3 hãng" cho những dòng đó.
+
+Ngược lại, ba mẫu mạnh nhất đều thuộc 3 hãng và mình đã có:
+
+| Mẫu | Hãng mạnh nhất | Mình có? |
+|---|---|---|
+| Nội dung ngoài là dữ liệu | Anthropic 43 file | Có, `AGENTS.md` §5 + bộ kiểm |
+| Chống bịa | OpenAI 98 file | Có, `AGENTS.md` §5 |
+| Hỏi trước khi chi tiền | Anthropic 114 file | Có, mạnh hơn: chi tiền là R3b |
+
 ## Số cuối
 
 | Chỉ số | Giá trị |

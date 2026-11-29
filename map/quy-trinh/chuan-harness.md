@@ -80,7 +80,6 @@ Bộ kiểm `node tools/night/checks/check-honesty-rules.mjs` (có khoá gate-lo
 thì nó FAIL. Đã thử thật: xoá dòng "Không tường thuật" → FAIL (1 thiếu); khôi phục → PASS.
 
 ## Mỗi dòng cấm phải có cửa cho phép
-
 Cấm trần trụi thì agent hoặc đứng im, hoặc lách. Nguồn: prompt Claude Code (repo system_prompts_leaks)
 có 61 dòng nêu điều kiện cho phép, nhiều dòng có cả cấm lẫn cửa trong cùng câu.
 

@@ -93,7 +93,7 @@ Kiểm (trong `tools/night/checks/`, có khoá gate-lock, kèm tự kiểm để
 `no-rule-lost.test.mjs` + `rules-before.txt` · `verify-chuan-harness.mjs`.
 
 **Phạm vi phải phủ cả `map/`** (29/11): hai bộ kiểm trên từng chỉ đọc `AGENTS.md` nên `map/` có
-**64 dòng cấm thiếu cửa** chưa ai đo. `--all` phủ `AGENTS.md` + `map/**`. Chi tiết, số đo và bẫy
+**64 dòng cấm thiếu cửa** chưa ai đo (nay 71 dòng cấm, 17 có cửa, 50 miễn có lý do). `--all` phủ `AGENTS.md` + `map/**`. Chi tiết, số đo và bẫy
 `process.exit` cắt cụt stdout: báo cáo 29/11 và `check-stdout-flush.test.mjs`.
 
 ## Ranh giới đang bị xoá, cách chặn

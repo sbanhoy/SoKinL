@@ -1,6 +1,6 @@
 ---
 loai: cua-vao
-cap_nhat: 2026-11-29
+cap_nhat: 2026-12-01
 nguon:
   - C:\Users\Long\.claude\plans\claudeteam-th-suy-ngh-polished-fox.md (kế hoạch SoKinL v3, duyệt 24/11)
   - E:\AI\Claude\CLAUDE.md (hạ tầng, công cụ PC)
@@ -107,6 +107,7 @@ Sau đó mở thêm ghi chú theo đề tài của việc (mục 4). Tối đa 4
 | [[dang-bai-youtube]] | Cổng duyệt đăng YouTube, `publish-gate.mjs` |
 | [[trend]] | Nguồn trend, chấm điểm, lọc đề |
 | [[do-thi-code]] | graphify: hỏi đồ thị code trước khi SSH đọc file |
+| [[dsh-talking-head]] | Anh đang training AI: upgrade, bản nâng cao, Kallaway; cả ba về một skill |
 
 ### du-lieu (dữ liệu và ổ đĩa)
 

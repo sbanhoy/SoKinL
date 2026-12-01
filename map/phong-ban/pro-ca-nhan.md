@@ -1,6 +1,6 @@
 ---
 loai: phong-ban
-cap_nhat: 2026-11-25
+cap_nhat: 2026-12-01
 nguon: $WS/AGENTS.md §16; plans/claudeteam-th-suy-ngh-polished-fox.md (quyết định 8, 10)
 chu_so_huu: claude-pc-pro
 ---
@@ -9,6 +9,8 @@ chu_so_huu: claude-pc-pro
 ## Là gì
 - Một Claude Pro cá nhân, không phải Claude Team. Đang làm tiếp skill `minimal-talking-head` (kế hoạch, quyết định 8).
 - Luật khoá vùng này hiệu lực tới hết 15/12/2026. Sau đó bàn giao cho Claude Team.
+
+- Việc minimal nằm trong ba luồng anh đang training AI, ai giữ luồng nào xem [[dsh-talking-head]].
 
 ## Đặt tên cho khỏi nhầm
 - `AGENTS.md` §16 trước ghi "Claude PC"; anh duyệt đổi chữ thành "Claude Pro cá nhân" ở commit `28901c7` (25/11). Kế hoạch v3 gọi là "Pro cá nhân". Cùng một bên: lệnh gốc của anh (20/11) giao minimal cho Claude cá nhân. Claude Team chỉ huy KHÔNG được ghi vào minimal tới 15/12.

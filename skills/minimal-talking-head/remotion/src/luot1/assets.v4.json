@@ -1,0 +1,14 @@
+{
+  "_ghi_chu": "Khe asset P3 luot 1 — D3 chot 18/11 (work/p3/D3_chot.md). File da cat san tren PC bang work/p3/prep_assets.py (doan dung + 0,5 s du, 1080x1920 30 fps, CRF 18, grade am chung L10). startFrom = khung bat dau doan dung trong file da cat. null = vat giu cho.",
+  "A01": {"src": "luot1/assets/A01_1.mp4", "kind": "video", "startFrom": 15},
+  "A02": {"src": "luot1/assets/A02_1.mp4", "kind": "video", "startFrom": 15},
+  "A03": {"dopamine": "luot1/assets/A03/dopamine.png", "norepinephrine": "luot1/assets/A03/norepinephrine.png", "epinephrine": "luot1/assets/A03/epinephrine.png"},
+  "A05": null,
+  "A06": {"src": "luot1/assets/A06_3.mp4", "kind": "video", "startFrom": 0},
+  "A07": null,
+  "A08": null,
+  "A09": {"src": "luot1/assets/A09_2.mp4", "kind": "video", "startFrom": 15, "src2": "luot1/assets/A09_3.mp4", "startFrom2": 15},
+  "A10": {"src": "luot1/assets/A10_1.mp4", "kind": "video", "startFrom": 15},
+  "A11": {"src": "luot1/assets/A11_1.mp4", "kind": "video", "startFrom": 12},
+  "_v3": "24/11: A05, A07, A08 khong dung o v3 (dong 13, 19 goc da bo). A11 diem vao 2,0 -> 0,4 s nguon (startFrom 12): doan cu sang len mau be sau chu dan dong 27 goc (4,1:1), doan moi >= 7:1. Ban v2: assets.v2.json"
+}

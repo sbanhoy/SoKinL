@@ -1,0 +1,15 @@
+Reference folder/
+ref_raw/
+work/
+output/
+skill_knowledge/frames/
+*.mp4
+*.mov
+logs/
+remotion/tmp-p2look/
+remotion/bak/
+*.bak
+*.bak-*
+skill_knowledge/Breakdowns/
+skill_knowledge/Inspiration Guide/
+skill_knowledge/Lookbook/

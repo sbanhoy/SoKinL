@@ -1,0 +1,50 @@
+// gu-kit · export-manifest.mjs — xuất scene_manifest.json cho bộ kiểm check-mth-p3.py.
+// Chạy trong thư mục remotion/:  node src/gu/export-manifest.mjs <CompositionId> [out/scene_manifest.json]
+// Dựng 1 ảnh tĩnh ở chế độ manifest (inputProps.guManifest) và gom các dòng GU_MANIFEST_* mà cảnh / lớp chữ tự in ra.
+import {bundle} from '@remotion/bundler';
+import {renderStill, selectComposition} from '@remotion/renderer';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const [compId, outFile = 'out/scene_manifest.json'] = process.argv.slice(2);
+if (!compId) {
+  console.error('Thiếu CompositionId');
+  process.exit(2);
+}
+const inputProps = {guManifest: true};
+const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts')});
+const composition = await selectComposition({serveUrl, id: compId, inputProps});
+const scenes = new Map();
+const texts = new Map();
+const graphics = new Map(); // thêm 17/11 (P3): GU_MANIFEST_GRAPHIC → graphics[]
+const warnings = [];
+await renderStill({
+  composition, serveUrl, inputProps, frame: 0, timeoutInMilliseconds: 180000, // 17/11: cả video ~31 cảnh dựng cùng lúc
+
+  output: path.resolve('out/gu/_manifest_probe.png'),
+  onBrowserLog: (log) => {
+    const t = log.text ?? '';
+    if (t.startsWith('GU_MANIFEST_SCENE ')) {
+      const e = JSON.parse(t.slice(18));
+      scenes.set(e.id, e);
+    } else if (t.startsWith('GU_MANIFEST_TEXT ')) {
+      const e = JSON.parse(t.slice(17));
+      texts.set(e.id, e);
+    } else if (t.startsWith('GU_MANIFEST_GRAPHIC ')) {
+      const e = JSON.parse(t.slice(20));
+      graphics.set(e.id, e);
+    } else if (t.startsWith('gu-kit ')) warnings.push(t);
+  },
+});
+const manifest = {
+  version: 1,
+  generator: 'gu-kit (Rule Book 1.1)',
+  composition: {id: composition.id, width: composition.width, height: composition.height, fps: composition.fps, durationInFrames: composition.durationInFrames},
+  scenes: [...scenes.values()].sort((a, b) => a.from - b.from),
+  text_layers: [...texts.values()].sort((a, b) => a.inFrame - b.inFrame),
+  graphics: [...graphics.values()].sort((a, b) => (a.scene < b.scene ? -1 : a.scene > b.scene ? 1 : 0)),
+  warnings: [...new Set(warnings)],
+};
+fs.mkdirSync(path.dirname(path.resolve(outFile)), {recursive: true});
+fs.writeFileSync(path.resolve(outFile), JSON.stringify(manifest, null, 2));
+console.log(`manifest: ${manifest.scenes.length} cảnh, ${manifest.text_layers.length} lớp chữ, ${manifest.graphics.length} đồ hoạ, ${manifest.warnings.length} cảnh báo → ${outFile}`);

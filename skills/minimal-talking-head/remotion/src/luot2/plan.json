@@ -1,0 +1,5245 @@
+{
+ "generated_from": "work/planning_document.md (P2 lượt 2, 30/11/2026) qua work/p3/build_plan_json.py",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "total": 3086,
+ "look": {
+  "ACCENT_BRIGHT": "#EAB03E",
+  "ACCENT_DARK": "#7A4422",
+  "l12": {
+   "CREAM": "#F0E9E2",
+   "CREAM_SHADE": "#E2D8CB",
+   "GOLD_HI": "#FFF6C8",
+   "GOLD_LO": "#E6D07A"
+  }
+ },
+ "font": {
+  "body": "Be Vietnam Pro 400",
+  "accent": "Be Vietnam Pro 800",
+  "files": [
+   "be-vietnam-pro-400.ttf",
+   "be-vietnam-pro-800.ttf"
+  ]
+ },
+ "footage": {
+  "1": "luot2/preprocessed_9x16.mp4",
+  "1.1": "luot2/preprocessed_9x16_z110.mp4",
+  "1.2": "luot2/preprocessed_9x16_z120.mp4"
+ },
+ "scenes": [
+  {
+   "n": 1,
+   "row": "01",
+   "id": "s01",
+   "code": "HOOK",
+   "t0": 0,
+   "t1": 1.63,
+   "from": 0,
+   "dur": 49,
+   "speaker": "long",
+   "punch": 1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": true,
+   "kind": null,
+   "card": {
+    "name": "Kin",
+    "title": "người làm ngân hàng"
+   },
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "motif": [],
+   "freezes": [],
+   "reason": "câu hỏi mở đầu có \"tháng nào\" → HOOK, chữ lớn đặt dưới cằm vì không có chỗ trên đầu; thẻ tên đúng 1 lần ở đây (anh xác nhận 30/11)",
+   "mau": "P06-A01",
+   "blocks": [
+    {
+     "from": 0,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "tháng",
+           "f": 0,
+           "ms": 0
+          },
+          {
+           "t": "nào",
+           "f": 10,
+           "ms": 402
+          }
+         ],
+         "w100": 489.4
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "bạn",
+           "f": 19,
+           "ms": 689
+          },
+          {
+           "t": "cũng",
+           "f": 25,
+           "ms": 885
+          },
+          {
+           "t": "trả",
+           "f": 38,
+           "ms": 1320
+          }
+         ],
+         "w100": 587.1
+        }
+       ]
+      }
+     ],
+     "to": 49
+    }
+   ],
+   "spoken": [
+    {
+     "w": "tháng",
+     "f": -2
+    },
+    {
+     "w": "nào",
+     "f": 10
+    },
+    {
+     "w": "bạn",
+     "f": 19
+    },
+    {
+     "w": "cũng",
+     "f": 25
+    },
+    {
+     "w": "trả",
+     "f": 38
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "row": "02",
+   "id": "s02",
+   "code": "BODY",
+   "t0": 1.63,
+   "t1": 4.2,
+   "from": 49,
+   "dur": 77,
+   "speaker": "long",
+   "punch": 1.1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "motif": [],
+   "freezes": [],
+   "reason": "BODY: nối câu hook, 1 khối",
+   "mau": "P01-A12",
+   "blocks": [
+    {
+     "from": 49,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "thẻ",
+           "f": 49,
+           "ms": 1693
+          },
+          {
+           "t": "tín",
+           "f": 58,
+           "ms": 1990
+          },
+          {
+           "t": "dụng",
+           "f": 68,
+           "ms": 2335
+          }
+         ],
+         "w100": 545.6
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "đúng",
+           "f": 85,
+           "ms": 2897
+          },
+          {
+           "t": "hạn",
+           "f": 109,
+           "ms": 3695
+          }
+         ],
+         "w100": 445
+        }
+       ]
+      }
+     ],
+     "to": 126
+    }
+   ],
+   "spoken": [
+    {
+     "w": "thẻ",
+     "f": 49
+    },
+    {
+     "w": "tín",
+     "f": 58
+    },
+    {
+     "w": "dụng",
+     "f": 68
+    },
+    {
+     "w": "đúng",
+     "f": 85
+    },
+    {
+     "w": "hạn",
+     "f": 109
+    },
+    {
+     "w": "đúng",
+     "f": 116
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "row": "03",
+   "id": "s03",
+   "code": "BODY",
+   "t0": 4.2,
+   "t1": 5.7,
+   "from": 126,
+   "dur": 45,
+   "speaker": "long",
+   "punch": 1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "motif": [],
+   "freezes": [],
+   "reason": "BODY: bản lề câu hỏi",
+   "mau": "P03-A03",
+   "blocks": [
+    {
+     "from": 126,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "đúng",
+           "f": 116,
+           "ms": 3602
+          },
+          {
+           "t": "không,",
+           "f": 135,
+           "ms": 4560
+          }
+         ],
+         "w100": 567.8
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "nhưng",
+           "f": 144,
+           "ms": 4853
+          },
+          {
+           "t": "mà",
+           "f": 156,
+           "ms": 5275
+          }
+         ],
+         "w100": 448.4
+        }
+       ]
+      }
+     ],
+     "to": 171
+    }
+   ],
+   "spoken": [
+    {
+     "w": "không",
+     "f": 135
+    },
+    {
+     "w": "nhưng",
+     "f": 144
+    },
+    {
+     "w": "mà",
+     "f": 156
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "row": "04",
+   "id": "s04",
+   "code": "BODY",
+   "t0": 5.7,
+   "t1": 8.5,
+   "from": 171,
+   "dur": 84,
+   "speaker": "long",
+   "punch": 1.1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "motif": [],
+   "freezes": [],
+   "reason": "BODY: dẫn vào cụm nhấn ở dòng sau",
+   "mau": "P06-A07",
+   "blocks": [
+    {
+     "from": 171,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "tại",
+           "f": 176,
+           "ms": 5920
+          },
+          {
+           "t": "sao",
+           "f": 185,
+           "ms": 6235
+          },
+          {
+           "t": "bạn",
+           "f": 197,
+           "ms": 6625
+          }
+         ],
+         "w100": 514.5
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "vẫn",
+           "f": 215,
+           "ms": 7245
+          },
+          {
+           "t": "đang",
+           "f": 232,
+           "ms": 7790
+          },
+          {
+           "t": "bị",
+           "f": 240,
+           "ms": 8070
+          }
+         ],
+         "w100": 538
+        }
+       ]
+      }
+     ],
+     "to": 255
+    }
+   ],
+   "spoken": [
+    {
+     "w": "tại",
+     "f": 176
+    },
+    {
+     "w": "sao",
+     "f": 185
+    },
+    {
+     "w": "bạn",
+     "f": 197
+    },
+    {
+     "w": "vẫn",
+     "f": 215
+    },
+    {
+     "w": "đang",
+     "f": 232
+    },
+    {
+     "w": "bị",
+     "f": 240
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "row": "05",
+   "id": "s05",
+   "code": "BODY",
+   "t0": 8.5,
+   "t1": 10.97,
+   "from": 255,
+   "dur": 74,
+   "speaker": "long",
+   "punch": 1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "motif": [],
+   "freezes": [
+    [
+     10.87,
+     10.97
+    ]
+   ],
+   "reason": "BODY: cụm khoá của hook",
+   "mau": "P06-A24",
+   "blocks": [
+    {
+     "from": 255,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "nợ",
+           "f": 259,
+           "ms": 8715
+          },
+          {
+           "t": "hoài,",
+           "f": 270,
+           "ms": 9060
+          }
+         ],
+         "w100": 387.1
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "không",
+           "f": 275,
+           "ms": 9225
+          },
+          {
+           "t": "có",
+           "f": 283,
+           "ms": 9505
+          },
+          {
+           "t": "giảm?",
+           "f": 304,
+           "ms": 10185
+          }
+         ],
+         "w100": 733.7
+        }
+       ]
+      }
+     ],
+     "to": 329
+    }
+   ],
+   "spoken": [
+    {
+     "w": "nợ",
+     "f": 259
+    },
+    {
+     "w": "hoài",
+     "f": 270
+    },
+    {
+     "w": "không",
+     "f": 275
+    },
+    {
+     "w": "có",
+     "f": 283
+    },
+    {
+     "w": "giảm",
+     "f": 304
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "row": "06",
+   "id": "s06",
+   "code": "BODY",
+   "t0": 10.97,
+   "t1": 12.87,
+   "from": 329,
+   "dur": 57,
+   "speaker": "long",
+   "punch": 1.1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "motif": [],
+   "freezes": [],
+   "reason": "BODY: đặt vấn đề",
+   "mau": "P06-A28",
+   "blocks": [
+    {
+     "from": 329,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "vấn",
+           "f": 338,
+           "ms": 11345
+          },
+          {
+           "t": "đề:",
+           "f": 345,
+           "ms": 11575
+          }
+         ],
+         "w100": 337.9
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "bạn",
+           "f": 356,
+           "ms": 11920
+          },
+          {
+           "t": "vẫn",
+           "f": 363,
+           "ms": 12158
+          }
+         ],
+         "w100": 370
+        },
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "nợ",
+           "f": 370,
+           "ms": 12396
+          },
+          {
+           "t": "hoài",
+           "f": 377,
+           "ms": 12625
+          }
+         ],
+         "w100": 354
+        }
+       ]
+      }
+     ],
+     "to": 386
+    }
+   ],
+   "spoken": [
+    {
+     "w": "vấn",
+     "f": 338
+    },
+    {
+     "w": "đề",
+     "f": 345
+    },
+    {
+     "w": "mà",
+     "f": 350
+    },
+    {
+     "w": "bạn",
+     "f": 356
+    },
+    {
+     "w": "vẫn",
+     "f": 363
+    },
+    {
+     "w": "nợ",
+     "f": 370
+    },
+    {
+     "w": "hoài",
+     "f": 377
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "row": "07",
+   "id": "s07",
+   "code": "BODY",
+   "t0": 12.87,
+   "t1": 13.9,
+   "from": 386,
+   "dur": 31,
+   "speaker": "long",
+   "punch": 1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "motif": [],
+   "freezes": [],
+   "reason": "BODY: dẫn vào thẻ tin nhắn ở dòng sau",
+   "mau": "P07-A04",
+   "blocks": [
+    {
+     "from": 386,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "đó",
+           "f": 386,
+           "ms": 12872
+          },
+          {
+           "t": "là",
+           "f": 389,
+           "ms": 13030
+          },
+          {
+           "t": "bạn",
+           "f": 396,
+           "ms": 13253
+          },
+          {
+           "t": "nhìn",
+           "f": 400,
+           "ms": 13385
+          }
+         ],
+         "w100": 637.5
+        }
+       ]
+      }
+     ],
+     "to": 417
+    }
+   ],
+   "spoken": [
+    {
+     "w": "đó",
+     "f": 384
+    },
+    {
+     "w": "là",
+     "f": 389
+    },
+    {
+     "w": "bạn",
+     "f": 396
+    },
+    {
+     "w": "nhìn",
+     "f": 400
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "row": "08",
+   "id": "s08",
+   "code": "FS3",
+   "t0": 13.9,
+   "t1": 17.1,
+   "from": 417,
+   "dur": 96,
+   "speaker": "long",
+   "punch": null,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "blur",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [
+    {
+     "id": "A01",
+     "desc": "thẻ tin nhắn sao kê chung chung có chip minh hoạ, dựng bằng mã"
+    }
+   ],
+   "labels": [
+    "Dư nợ 30.000.000đ",
+    "Thanh toán tối thiểu 1.500.000đ",
+    "Hạn thanh toán ngày 15"
+   ],
+   "motif": [],
+   "freezes": [],
+   "reason": "có \"tin nhắn\" → vật nhìn thấy được → thẻ sao kê chung chung (FS3), KHÔNG tên/logo ngân hàng",
+   "mau": "P06-A17",
+   "blocks": [
+    {
+     "from": 417,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "trong",
+           "f": 424,
+           "ms": 14185
+          }
+         ],
+         "w100": 252.8
+        },
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "tin",
+           "f": 442,
+           "ms": 14812
+          },
+          {
+           "t": "nhắn",
+           "f": 449,
+           "ms": 15037
+          }
+         ],
+         "w100": 384.2
+        }
+       ]
+      }
+     ],
+     "to": 457
+    },
+    {
+     "from": 457,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "trong",
+           "f": 457,
+           "ms": 15307
+          }
+         ],
+         "w100": 252.8
+        },
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "mail",
+           "f": 484,
+           "ms": 16211
+          }
+         ],
+         "w100": 204.5
+        }
+       ]
+      }
+     ],
+     "to": 513
+    }
+   ],
+   "spoken": [
+    {
+     "w": "vô",
+     "f": 421
+    },
+    {
+     "w": "trong",
+     "f": 424
+    },
+    {
+     "w": "cái",
+     "f": 436
+    },
+    {
+     "w": "tin",
+     "f": 442
+    },
+    {
+     "w": "nhắn",
+     "f": 449
+    },
+    {
+     "w": "trong",
+     "f": 457
+    },
+    {
+     "w": "cái",
+     "f": 467
+    },
+    {
+     "w": "mail",
+     "f": 484
+    },
+    {
+     "w": "thì",
+     "f": 491
+    },
+    {
+     "w": "bạn",
+     "f": 500
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "row": "09",
+   "id": "s09",
+   "code": "BODY",
+   "t0": 17.1,
+   "t1": 20.17,
+   "from": 513,
+   "dur": 92,
+   "speaker": "long",
+   "punch": 1.1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "motif": [],
+   "freezes": [],
+   "reason": "BODY: câu nối, cho FS2 quay lại thẻ",
+   "mau": "P08-A03",
+   "blocks": [
+    {
+     "from": 513,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "bạn",
+           "f": 500,
+           "ms": 16314
+          },
+          {
+           "t": "vẫn",
+           "f": 559,
+           "ms": 18690
+          },
+          {
+           "t": "thanh",
+           "f": 564,
+           "ms": 18851
+          },
+          {
+           "t": "toán",
+           "f": 572,
+           "ms": 19126
+          }
+         ],
+         "w100": 893.5
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "đúng",
+           "f": 580,
+           "ms": 19405
+          },
+          {
+           "t": "hạn",
+           "f": 586,
+           "ms": 19598
+          }
+         ],
+         "w100": 445
+        }
+       ]
+      }
+     ],
+     "to": 605
+    }
+   ],
+   "spoken": [
+    {
+     "w": "sẽ",
+     "f": 516
+    },
+    {
+     "w": "thấy",
+     "f": 521
+    },
+    {
+     "w": "đó",
+     "f": 529
+    },
+    {
+     "w": "là",
+     "f": 534
+    },
+    {
+     "w": "bạn",
+     "f": 539
+    },
+    {
+     "w": "vẫn",
+     "f": 559
+    },
+    {
+     "w": "thanh",
+     "f": 564
+    },
+    {
+     "w": "toán",
+     "f": 572
+    },
+    {
+     "w": "đúng",
+     "f": 580
+    },
+    {
+     "w": "hạn",
+     "f": 586
+    },
+    {
+     "w": "theo",
+     "f": 592
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "row": "10",
+   "id": "s10",
+   "code": "FS3",
+   "t0": 20.17,
+   "t1": 23.27,
+   "from": 605,
+   "dur": 93,
+   "speaker": "long",
+   "punch": null,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [
+    {
+     "id": "A01",
+     "desc": "thẻ tin nhắn sao kê chung chung (dùng lại từ dòng 9)"
+    }
+   ],
+   "labels": [
+    "Dư nợ 30.000.000đ",
+    "Thanh toán tối thiểu 1.500.000đ",
+    "Hạn thanh toán ngày 15"
+   ],
+   "motif": [],
+   "freezes": [
+    [
+     22.57,
+     23.27
+    ]
+   ],
+   "reason": "có \"tối thiểu\" → từ khoá của cả video → tô vàng đúng lúc nói",
+   "mau": "P01-A05",
+   "blocks": [
+    {
+     "from": 605,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "mức",
+           "f": 634,
+           "ms": 21205
+          },
+          {
+           "t": "thanh",
+           "f": 637,
+           "ms": 21306
+          },
+          {
+           "t": "toán",
+           "f": 643,
+           "ms": 21504
+          }
+         ],
+         "w100": 724.2
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "tối",
+           "f": 658,
+           "ms": 22015
+          },
+          {
+           "t": "thiểu",
+           "f": 665,
+           "ms": 22231
+          }
+         ],
+         "w100": 394.8
+        }
+       ]
+      }
+     ],
+     "to": 698
+    }
+   ],
+   "spoken": [
+    {
+     "w": "cái",
+     "f": 609
+    },
+    {
+     "w": "mức",
+     "f": 634
+    },
+    {
+     "w": "thanh",
+     "f": 637
+    },
+    {
+     "w": "toán",
+     "f": 643
+    },
+    {
+     "w": "tối",
+     "f": 658
+    },
+    {
+     "w": "thiểu",
+     "f": 665
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "row": "11",
+   "id": "s11",
+   "code": "BODY",
+   "t0": 23.27,
+   "t1": 25.97,
+   "from": 698,
+   "dur": 81,
+   "speaker": "long",
+   "punch": 1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "motif": [],
+   "freezes": [],
+   "reason": "BODY: mở ví dụ",
+   "mau": "P08-A06",
+   "blocks": [
+    {
+     "from": 698,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "phải",
+           "f": 713,
+           "ms": 23824
+          },
+          {
+           "t": "trả",
+           "f": 720,
+           "ms": 24063
+          }
+         ],
+         "w100": 361.5
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "5",
+           "f": 731,
+           "ms": 24422
+          },
+          {
+           "t": "phần",
+           "f": 734,
+           "ms": 24541
+          },
+          {
+           "t": "trăm",
+           "f": 743,
+           "ms": 24835
+          }
+         ],
+         "w100": 582.9
+        }
+       ]
+      }
+     ],
+     "to": 779
+    }
+   ],
+   "spoken": [
+    {
+     "w": "các",
+     "f": 698
+    },
+    {
+     "w": "bạn",
+     "f": 702
+    },
+    {
+     "w": "sẽ",
+     "f": 708
+    },
+    {
+     "w": "phải",
+     "f": 713
+    },
+    {
+     "w": "trả",
+     "f": 720
+    },
+    {
+     "w": "là",
+     "f": 726
+    },
+    {
+     "w": "5",
+     "f": 731
+    },
+    {
+     "w": "phần",
+     "f": 734
+    },
+    {
+     "w": "trăm",
+     "f": 743
+    },
+    {
+     "w": "30",
+     "f": 761
+    },
+    {
+     "w": "là",
+     "f": 766
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "row": "12",
+   "id": "s12",
+   "code": "FS2",
+   "t0": 25.97,
+   "t1": 27.73,
+   "from": 779,
+   "dur": 53,
+   "speaker": "long",
+   "punch": null,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [
+    {
+     "id": "A02",
+     "desc": "thanh nợ M1 (thanh dư nợ + đoạn tách), dựng bằng mã"
+    }
+   ],
+   "labels": null,
+   "motif": [
+    "M1"
+   ],
+   "freezes": [
+    [
+     27.67,
+     27.73
+    ]
+   ],
+   "reason": "có \"1 triệu rưỡi\" → số tiền là chữ lớn nhất cảnh; M1 lần 1 (ví dụ minh hoạ của người nói)",
+   "mau": "P05-A11",
+   "blocks": [
+    {
+     "from": 779,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "5",
+           "f": 783,
+           "ms": 26159
+          },
+          {
+           "t": "phần",
+           "f": 786,
+           "ms": 26270
+          },
+          {
+           "t": "trăm",
+           "f": 793,
+           "ms": 26492
+          }
+         ],
+         "w100": 561.7
+        }
+       ]
+      }
+     ],
+     "to": 804
+    },
+    {
+     "from": 804,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "1",
+           "f": 804,
+           "ms": 26862
+          },
+          {
+           "t": "triệu",
+           "f": 807,
+           "ms": 26973
+          },
+          {
+           "t": "rưỡi",
+           "f": 815,
+           "ms": 27232
+          }
+         ],
+         "w100": 494.6
+        }
+       ]
+      }
+     ],
+     "to": 832
+    }
+   ],
+   "spoken": [
+    {
+     "w": "5",
+     "f": 783
+    },
+    {
+     "w": "phần",
+     "f": 786
+    },
+    {
+     "w": "trăm",
+     "f": 793
+    },
+    {
+     "w": "là",
+     "f": 799
+    },
+    {
+     "w": "1",
+     "f": 804
+    },
+    {
+     "w": "triệu",
+     "f": 807
+    },
+    {
+     "w": "rưỡi",
+     "f": 815
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "row": "13",
+   "id": "s13",
+   "code": "BODY",
+   "t0": 27.73,
+   "t1": 29.03,
+   "from": 832,
+   "dur": 39,
+   "speaker": "long",
+   "punch": 1.1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "motif": [],
+   "freezes": [
+    [
+     28.9,
+     29.03
+    ]
+   ],
+   "reason": "BODY: nhắc lại số vừa hiện",
+   "mau": "P10-A07",
+   "blocks": [
+    {
+     "from": 832,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "1",
+           "f": 837,
+           "ms": 27968
+          },
+          {
+           "t": "triệu",
+           "f": 840,
+           "ms": 28057
+          },
+          {
+           "t": "rưỡi",
+           "f": 855,
+           "ms": 28560
+          }
+         ],
+         "w100": 494.6
+        },
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "đó",
+           "f": 861,
+           "ms": 28753
+          }
+         ],
+         "w100": 125.4
+        }
+       ]
+      }
+     ],
+     "to": 871
+    }
+   ],
+   "spoken": [
+    {
+     "w": "1",
+     "f": 837
+    },
+    {
+     "w": "triệu",
+     "f": 840
+    },
+    {
+     "w": "rưỡi",
+     "f": 855
+    },
+    {
+     "w": "đó",
+     "f": 861
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "row": "14",
+   "id": "s14",
+   "code": "BODY",
+   "t0": 29.03,
+   "t1": 30.67,
+   "from": 871,
+   "dur": 49,
+   "speaker": "long",
+   "punch": 1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "motif": [],
+   "freezes": [],
+   "reason": "BODY: vế trừ gốc",
+   "mau": "P10-A11",
+   "blocks": [
+    {
+     "from": 871,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "vẫn",
+           "f": 875,
+           "ms": 29235
+          },
+          {
+           "t": "trừ",
+           "f": 880,
+           "ms": 29397
+          },
+          {
+           "t": "vô",
+           "f": 885,
+           "ms": 29581
+          }
+         ],
+         "w100": 460.1
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "30",
+           "f": 890,
+           "ms": 29729
+          },
+          {
+           "t": "triệu",
+           "f": 894,
+           "ms": 29876
+          }
+         ],
+         "w100": 379
+        },
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "liền",
+           "f": 902,
+           "ms": 30133
+          },
+          {
+           "t": "gốc",
+           "f": 909,
+           "ms": 30375
+          }
+         ],
+         "w100": 359.9
+        }
+       ]
+      }
+     ],
+     "to": 920
+    }
+   ],
+   "spoken": [
+    {
+     "w": "vẫn",
+     "f": 875
+    },
+    {
+     "w": "trừ",
+     "f": 880
+    },
+    {
+     "w": "vô",
+     "f": 885
+    },
+    {
+     "w": "30",
+     "f": 890
+    },
+    {
+     "w": "triệu",
+     "f": 894
+    },
+    {
+     "w": "liền",
+     "f": 902
+    },
+    {
+     "w": "gốc",
+     "f": 909
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "row": "15",
+   "id": "s15",
+   "code": "FS2",
+   "t0": 30.67,
+   "t1": 33.93,
+   "from": 920,
+   "dur": 98,
+   "speaker": "long",
+   "punch": null,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [
+    {
+     "id": "A02",
+     "desc": "thanh nợ M1 (dùng lại, co về 28 triệu 500)"
+    }
+   ],
+   "labels": null,
+   "motif": [
+    "M1"
+   ],
+   "freezes": [
+    [
+     33.77,
+     33.93
+    ]
+   ],
+   "reason": "có \"28 triệu 500\" → số tiền là chữ lớn nhất cảnh; M1 lần 2",
+   "mau": "P06-A23",
+   "blocks": [
+    {
+     "from": 920,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "đúng",
+           "f": 925,
+           "ms": 30890
+          },
+          {
+           "t": "là",
+           "f": 943,
+           "ms": 31515
+          },
+          {
+           "t": "còn",
+           "f": 949,
+           "ms": 31712
+          }
+         ],
+         "w100": 534.5
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "28",
+           "f": 955,
+           "ms": 31910
+          },
+          {
+           "t": "triệu",
+           "f": 964,
+           "ms": 32207
+          },
+          {
+           "t": "500",
+           "f": 986,
+           "ms": 32925
+          }
+         ],
+         "w100": 595.8
+        },
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "ngàn",
+           "f": 993,
+           "ms": 33175
+          }
+         ],
+         "w100": 232.2
+        }
+       ]
+      }
+     ],
+     "to": 1018
+    }
+   ],
+   "spoken": [
+    {
+     "w": "đúng",
+     "f": 925
+    },
+    {
+     "w": "là",
+     "f": 943
+    },
+    {
+     "w": "còn",
+     "f": 949
+    },
+    {
+     "w": "28",
+     "f": 955
+    },
+    {
+     "w": "triệu",
+     "f": 964
+    },
+    {
+     "w": "500",
+     "f": 986
+    },
+    {
+     "w": "ngàn",
+     "f": 993
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "row": "16",
+   "id": "s16",
+   "code": "BODY",
+   "t0": 33.93,
+   "t1": 36.3,
+   "from": 1018,
+   "dur": 71,
+   "speaker": "long",
+   "punch": 1.1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "motif": [],
+   "freezes": [
+    [
+     36.13,
+     36.3
+    ]
+   ],
+   "reason": "BODY: bản lề sang vế lãi",
+   "mau": "P11-A08",
+   "blocks": [
+    {
+     "from": 1018,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "nhưng",
+           "f": 1024,
+           "ms": 34205
+          },
+          {
+           "t": "đến",
+           "f": 1047,
+           "ms": 34965
+          },
+          {
+           "t": "ngày",
+           "f": 1057,
+           "ms": 35316
+          }
+         ],
+         "w100": 728.4
+        },
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "30",
+           "f": 1070,
+           "ms": 35738
+          }
+         ],
+         "w100": 133.5
+        }
+       ]
+      }
+     ],
+     "to": 1089
+    }
+   ],
+   "spoken": [
+    {
+     "w": "nhưng",
+     "f": 1024
+    },
+    {
+     "w": "mà",
+     "f": 1039
+    },
+    {
+     "w": "đến",
+     "f": 1047
+    },
+    {
+     "w": "ngày",
+     "f": 1057
+    },
+    {
+     "w": "30",
+     "f": 1070
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "row": "17",
+   "id": "s17",
+   "code": "BODY",
+   "t0": 36.3,
+   "t1": 38.2,
+   "from": 1089,
+   "dur": 57,
+   "speaker": "long",
+   "punch": 1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "motif": [],
+   "freezes": [],
+   "reason": "BODY: nhắc từ khoá lãi suất",
+   "mau": "P01-A12",
+   "blocks": [
+    {
+     "from": 1089,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "đã",
+           "f": 1089,
+           "ms": 36310
+          },
+          {
+           "t": "được",
+           "f": 1092,
+           "ms": 36457
+          },
+          {
+           "t": "cộng",
+           "f": 1102,
+           "ms": 36805
+          },
+          {
+           "t": "lại",
+           "f": 1106,
+           "ms": 36927
+          }
+         ],
+         "w100": 768.1
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "lãi",
+           "f": 1123,
+           "ms": 37505
+          },
+          {
+           "t": "suất",
+           "f": 1133,
+           "ms": 37850
+          }
+         ],
+         "w100": 351.2
+        },
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "vô",
+           "f": 1139,
+           "ms": 38041
+          }
+         ],
+         "w100": 116.8
+        }
+       ]
+      }
+     ],
+     "to": 1146
+    }
+   ],
+   "spoken": [
+    {
+     "w": "đã",
+     "f": 1087
+    },
+    {
+     "w": "được",
+     "f": 1092
+    },
+    {
+     "w": "cộng",
+     "f": 1102
+    },
+    {
+     "w": "lại",
+     "f": 1106
+    },
+    {
+     "w": "lãi",
+     "f": 1123
+    },
+    {
+     "w": "suất",
+     "f": 1133
+    },
+    {
+     "w": "vô",
+     "f": 1139
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "row": "18",
+   "id": "s18",
+   "code": "FS2",
+   "t0": 38.2,
+   "t1": 44.07,
+   "from": 1146,
+   "dur": 176,
+   "speaker": "long",
+   "punch": null,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [
+    {
+     "id": "A02",
+     "desc": "thanh nợ M1 (dùng lại, mọc thêm đoạn lãi)"
+    }
+   ],
+   "labels": null,
+   "motif": [
+    "M1"
+   ],
+   "freezes": [
+    [
+     38.2,
+     38.4
+    ]
+   ],
+   "reason": "có \"900 ngàn\" → số tiền lãi là chữ lớn; M1 lần 3",
+   "mau": "P03-A14",
+   "blocks": [
+    {
+     "from": 1146,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "gốc",
+           "f": 1159,
+           "ms": 38712
+          },
+          {
+           "t": "nợ",
+           "f": 1169,
+           "ms": 39045
+          }
+         ],
+         "w100": 318.3
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "28",
+           "f": 1218,
+           "ms": 40670
+          },
+          {
+           "t": "triệu",
+           "f": 1229,
+           "ms": 41045
+          },
+          {
+           "t": "500",
+           "f": 1237,
+           "ms": 41314
+          }
+         ],
+         "w100": 595.8
+        }
+       ]
+      }
+     ],
+     "to": 1244
+    },
+    {
+     "from": 1244,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "cộng",
+           "f": 1244,
+           "ms": 41520
+          }
+         ],
+         "w100": 236.1
+        },
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "900",
+           "f": 1290,
+           "ms": 43065
+          },
+          {
+           "t": "ngàn",
+           "f": 1295,
+           "ms": 43244
+          }
+         ],
+         "w100": 465.8
+        },
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "nữa",
+           "f": 1307,
+           "ms": 43630
+          }
+         ],
+         "w100": 171.6
+        }
+       ]
+      }
+     ],
+     "to": 1322
+    }
+   ],
+   "spoken": [
+    {
+     "w": "gốc",
+     "f": 1159
+    },
+    {
+     "w": "nợ",
+     "f": 1169
+    },
+    {
+     "w": "bạn",
+     "f": 1186
+    },
+    {
+     "w": "sẽ",
+     "f": 1202
+    },
+    {
+     "w": "là",
+     "f": 1208
+    },
+    {
+     "w": "28",
+     "f": 1218
+    },
+    {
+     "w": "triệu",
+     "f": 1229
+    },
+    {
+     "w": "500",
+     "f": 1237
+    },
+    {
+     "w": "cộng",
+     "f": 1244
+    },
+    {
+     "w": "với",
+     "f": 1259
+    },
+    {
+     "w": "lại",
+     "f": 1266
+    },
+    {
+     "w": "là",
+     "f": 1278
+    },
+    {
+     "w": "900",
+     "f": 1290
+    },
+    {
+     "w": "ngàn",
+     "f": 1295
+    },
+    {
+     "w": "nữa",
+     "f": 1307
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "row": "19",
+   "id": "s19",
+   "code": "BODY",
+   "t0": 44.07,
+   "t1": 47.17,
+   "from": 1322,
+   "dur": 93,
+   "speaker": "long",
+   "punch": 1.1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "motif": [],
+   "freezes": [],
+   "reason": "BODY: câu hỏi hướng vào người xem, nghỉ giữa hai cảnh số (rời mặt ≤ 6 s, K5)",
+   "mau": "P03-A03",
+   "blocks": [
+    {
+     "from": 1322,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "thì",
+           "f": 1326,
+           "ms": 44275
+          },
+          {
+           "t": "sẽ",
+           "f": 1342,
+           "ms": 44813
+          },
+          {
+           "t": "thành",
+           "f": 1376,
+           "ms": 45949
+          }
+         ],
+         "w100": 532.4
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "cái",
+           "f": 1388,
+           "ms": 46323
+          },
+          {
+           "t": "gì?",
+           "f": 1393,
+           "ms": 46495
+          }
+         ],
+         "w100": 324.1
+        }
+       ]
+      }
+     ],
+     "to": 1415
+    }
+   ],
+   "spoken": [
+    {
+     "w": "thì",
+     "f": 1326
+    },
+    {
+     "w": "nó",
+     "f": 1335
+    },
+    {
+     "w": "sẽ",
+     "f": 1342
+    },
+    {
+     "w": "hầu",
+     "f": 1363
+    },
+    {
+     "w": "là",
+     "f": 1370
+    },
+    {
+     "w": "thành",
+     "f": 1376
+    },
+    {
+     "w": "cái",
+     "f": 1388
+    },
+    {
+     "w": "gì",
+     "f": 1393
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "row": "20",
+   "id": "s20",
+   "code": "FS2",
+   "t0": 47.17,
+   "t1": 49.33,
+   "from": 1415,
+   "dur": 65,
+   "speaker": "long",
+   "punch": null,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [
+    {
+     "id": "A02",
+     "desc": "thanh nợ M1 (tổng)"
+    }
+   ],
+   "labels": null,
+   "motif": [
+    "M1"
+   ],
+   "freezes": [
+    [
+     49.23,
+     49.33
+    ]
+   ],
+   "reason": "có \"29 triệu 400 ngàn\" → số tiền là chữ lớn nhất cảnh; chốt M1",
+   "mau": "P05-A11",
+   "blocks": [
+    {
+     "from": 1415,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "29",
+           "f": 1416,
+           "ms": 47257
+          },
+          {
+           "t": "triệu",
+           "f": 1431,
+           "ms": 47755
+          },
+          {
+           "t": "400",
+           "f": 1442,
+           "ms": 48137
+          }
+         ],
+         "w100": 601.9
+        },
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "ngàn",
+           "f": 1456,
+           "ms": 48600
+          }
+         ],
+         "w100": 232.2
+        }
+       ]
+      }
+     ],
+     "to": 1480
+    }
+   ],
+   "spoken": [
+    {
+     "w": "29",
+     "f": 1416
+    },
+    {
+     "w": "triệu",
+     "f": 1431
+    },
+    {
+     "w": "400",
+     "f": 1442
+    },
+    {
+     "w": "ngàn",
+     "f": 1456
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "row": "21",
+   "id": "s21",
+   "code": "BODY",
+   "t0": 49.33,
+   "t1": 50.83,
+   "from": 1480,
+   "dur": 45,
+   "speaker": "long",
+   "punch": 1.1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "motif": [],
+   "freezes": [],
+   "reason": "BODY: đỉnh cảm xúc, tầng 1",
+   "mau": "P06-A07",
+   "blocks": [
+    {
+     "from": 1480,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "được",
+           "f": 1496,
+           "ms": 49949
+          },
+          {
+           "t": "giảm",
+           "f": 1502,
+           "ms": 50134
+          }
+         ],
+         "w100": 491.6
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "600",
+           "f": 1508,
+           "ms": 50319
+          },
+          {
+           "t": "ngàn",
+           "f": 1519,
+           "ms": 50710
+          }
+         ],
+         "w100": 465.8
+        }
+       ]
+      }
+     ],
+     "to": 1525
+    }
+   ],
+   "spoken": [
+    {
+     "w": "bạn",
+     "f": 1485
+    },
+    {
+     "w": "nó",
+     "f": 1489
+    },
+    {
+     "w": "sẽ",
+     "f": 1492
+    },
+    {
+     "w": "được",
+     "f": 1496
+    },
+    {
+     "w": "giảm",
+     "f": 1502
+    },
+    {
+     "w": "600",
+     "f": 1508
+    },
+    {
+     "w": "ngàn",
+     "f": 1519
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "row": "22",
+   "id": "s22",
+   "code": "BODY",
+   "t0": 50.83,
+   "t1": 53.07,
+   "from": 1525,
+   "dur": 67,
+   "speaker": "long",
+   "punch": 1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "motif": [],
+   "freezes": [],
+   "reason": "BODY: câu chốt ví dụ (đỉnh cảm xúc)",
+   "mau": "P06-A24",
+   "blocks": [
+    {
+     "from": 1525,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "bạn",
+           "f": 1544,
+           "ms": 51521
+          },
+          {
+           "t": "trả",
+           "f": 1548,
+           "ms": 51669
+          }
+         ],
+         "w100": 337.1
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "1",
+           "f": 1552,
+           "ms": 51815
+          },
+          {
+           "t": "triệu",
+           "f": 1555,
+           "ms": 51906
+          },
+          {
+           "t": "rưỡi",
+           "f": 1561,
+           "ms": 52113
+          }
+         ],
+         "w100": 494.6
+        }
+       ]
+      }
+     ],
+     "to": 1570
+    },
+    {
+     "from": 1570,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "đúng",
+           "f": 1570,
+           "ms": 52409
+          },
+          {
+           "t": "không?",
+           "f": 1576,
+           "ms": 52586
+          }
+         ],
+         "w100": 594.8
+        }
+       ]
+      }
+     ],
+     "to": 1592
+    }
+   ],
+   "spoken": [
+    {
+     "w": "nhưng",
+     "f": 1523
+    },
+    {
+     "w": "mà",
+     "f": 1529
+    },
+    {
+     "w": "trong",
+     "f": 1533
+    },
+    {
+     "w": "khi",
+     "f": 1539
+    },
+    {
+     "w": "bạn",
+     "f": 1544
+    },
+    {
+     "w": "trả",
+     "f": 1548
+    },
+    {
+     "w": "1",
+     "f": 1552
+    },
+    {
+     "w": "triệu",
+     "f": 1555
+    },
+    {
+     "w": "rưỡi",
+     "f": 1561
+    },
+    {
+     "w": "mà",
+     "f": 1567
+    },
+    {
+     "w": "đúng",
+     "f": 1570
+    },
+    {
+     "w": "không",
+     "f": 1576
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "row": "23",
+   "id": "s23",
+   "code": "BODY",
+   "t0": 53.07,
+   "t1": 54.8,
+   "from": 1592,
+   "dur": 52,
+   "speaker": "long",
+   "punch": 1.1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "motif": [],
+   "freezes": [],
+   "reason": "BODY: câu chốt",
+   "mau": "P06-A28",
+   "blocks": [
+    {
+     "from": 1592,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "đó",
+           "f": 1604,
+           "ms": 53520
+          },
+          {
+           "t": "là",
+           "f": 1608,
+           "ms": 53677
+          }
+         ],
+         "w100": 230.2
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "cái",
+           "f": 1614,
+           "ms": 53868
+          },
+          {
+           "t": "bẫy",
+           "f": 1626,
+           "ms": 54267
+          }
+         ],
+         "w100": 356.9
+        }
+       ]
+      }
+     ],
+     "to": 1644
+    }
+   ],
+   "spoken": [
+    {
+     "w": "đó",
+     "f": 1604
+    },
+    {
+     "w": "là",
+     "f": 1608
+    },
+    {
+     "w": "cái",
+     "f": 1614
+    },
+    {
+     "w": "bẫy",
+     "f": 1626
+    },
+    {
+     "w": "của",
+     "f": 1632
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "row": "24",
+   "id": "s24",
+   "code": "BODY",
+   "t0": 54.8,
+   "t1": 55.83,
+   "from": 1644,
+   "dur": 31,
+   "speaker": "long",
+   "punch": 1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "motif": [],
+   "freezes": [],
+   "reason": "BODY: hết câu chốt, nhịp ngắn",
+   "mau": "P07-A04",
+   "blocks": [
+    {
+     "from": 1644,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "trả",
+           "f": 1648,
+           "ms": 54992
+          }
+         ],
+         "w100": 138.3
+        },
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "hàng",
+           "f": 1652,
+           "ms": 55150
+          },
+          {
+           "t": "tháng",
+           "f": 1658,
+           "ms": 55340
+          }
+         ],
+         "w100": 548.3
+        }
+       ]
+      }
+     ],
+     "to": 1675
+    }
+   ],
+   "spoken": [
+    {
+     "w": "trả",
+     "f": 1648
+    },
+    {
+     "w": "hàng",
+     "f": 1652
+    },
+    {
+     "w": "tháng",
+     "f": 1658
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "row": "25",
+   "id": "s25",
+   "code": "BODY",
+   "t0": 55.83,
+   "t1": 56.87,
+   "from": 1675,
+   "dur": 31,
+   "speaker": "long",
+   "punch": 1.1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "motif": [],
+   "freezes": [],
+   "reason": "BODY: mở liệt kê loại thẻ",
+   "mau": "P08-A03",
+   "blocks": [
+    {
+     "from": 1675,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "thẻ",
+           "f": 1687,
+           "ms": 56285
+          }
+         ],
+         "w100": 153
+        },
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "classic",
+           "f": 1691,
+           "ms": 56450
+          }
+         ],
+         "w100": 342
+        }
+       ]
+      }
+     ],
+     "to": 1706
+    }
+   ],
+   "spoken": [
+    {
+     "w": "thẻ",
+     "f": 1687
+    },
+    {
+     "w": "classic",
+     "f": 1691
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "row": "26",
+   "id": "s26",
+   "code": "FS2",
+   "t0": 56.87,
+   "t1": 62.77,
+   "from": 1706,
+   "dur": 177,
+   "speaker": "long",
+   "punch": null,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [
+    {
+     "id": "A03",
+     "desc": "3 viên thẻ nhựa classic / gold / platinum + số lớn 28–30 %, dựng bằng mã"
+    }
+   ],
+   "labels": null,
+   "motif": [],
+   "freezes": [
+    [
+     62.57,
+     62.77
+    ]
+   ],
+   "reason": "có \"gold\" \"platinum\" → 3 loại thẻ đếm được → 3 viên thẻ, số lớn là lãi 28–30 % (anh xác nhận 30/11)",
+   "mau": "P03-A05",
+   "blocks": [
+    {
+     "from": 1706,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "hay",
+           "f": 1707,
+           "ms": 56954
+          },
+          {
+           "t": "là",
+           "f": 1718,
+           "ms": 57336
+          },
+          {
+           "t": "thẻ",
+           "f": 1732,
+           "ms": 57805
+          }
+         ],
+         "w100": 449.6
+        },
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "gold",
+           "f": 1745,
+           "ms": 58234
+          }
+         ],
+         "w100": 218
+        }
+       ]
+      }
+     ],
+     "to": 1768
+    },
+    {
+     "from": 1768,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "thẻ",
+           "f": 1768,
+           "ms": 58995
+          }
+         ],
+         "w100": 153
+        },
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "platinum",
+           "f": 1776,
+           "ms": 59265
+          }
+         ],
+         "w100": 424.2
+        }
+       ]
+      }
+     ],
+     "to": 1827
+    },
+    {
+     "from": 1827,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "28–30",
+           "f": 1827,
+           "ms": 60969
+          },
+          {
+           "t": "%",
+           "f": 1851,
+           "ms": 61768
+          }
+         ],
+         "w100": 435.2
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "mỗi",
+           "f": 1863,
+           "ms": 62167
+          },
+          {
+           "t": "năm",
+           "f": 1863,
+           "ms": 62167
+          }
+         ],
+         "w100": 394.8
+        }
+       ]
+      }
+     ],
+     "to": 1883
+    }
+   ],
+   "spoken": [
+    {
+     "w": "hay",
+     "f": 1707
+    },
+    {
+     "w": "là",
+     "f": 1718
+    },
+    {
+     "w": "thẻ",
+     "f": 1732
+    },
+    {
+     "w": "gold",
+     "f": 1745
+    },
+    {
+     "w": "hay",
+     "f": 1754
+    },
+    {
+     "w": "là",
+     "f": 1761
+    },
+    {
+     "w": "thẻ",
+     "f": 1768
+    },
+    {
+     "w": "platinum",
+     "f": 1776
+    },
+    {
+     "w": "bình",
+     "f": 1792
+    },
+    {
+     "w": "thường",
+     "f": 1802
+    },
+    {
+     "w": "là",
+     "f": 1815
+    },
+    {
+     "w": "28",
+     "f": 1827
+    },
+    {
+     "w": "29",
+     "f": 1834
+    },
+    {
+     "w": "30",
+     "f": 1843
+    },
+    {
+     "w": "phần",
+     "f": 1851
+    },
+    {
+     "w": "trăm",
+     "f": 1863
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "row": "27",
+   "id": "s27",
+   "code": "BODY",
+   "t0": 62.77,
+   "t1": 64.1,
+   "from": 1883,
+   "dur": 40,
+   "speaker": "long",
+   "punch": 1.1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "motif": [],
+   "freezes": [],
+   "reason": "BODY: nhận định ngắn",
+   "mau": "P08-A06",
+   "blocks": [
+    {
+     "from": 1883,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "nó",
+           "f": 1891,
+           "ms": 63105
+          },
+          {
+           "t": "rất",
+           "f": 1894,
+           "ms": 63186
+          },
+          {
+           "t": "là",
+           "f": 1898,
+           "ms": 63320
+          }
+         ],
+         "w100": 379.6
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "khủng",
+           "f": 1901,
+           "ms": 63428
+          },
+          {
+           "t": "khiếp",
+           "f": 1906,
+           "ms": 63616
+          }
+         ],
+         "w100": 583.7
+        }
+       ]
+      }
+     ],
+     "to": 1923
+    }
+   ],
+   "spoken": [
+    {
+     "w": "nó",
+     "f": 1891
+    },
+    {
+     "w": "rất",
+     "f": 1894
+    },
+    {
+     "w": "là",
+     "f": 1898
+    },
+    {
+     "w": "khủng",
+     "f": 1901
+    },
+    {
+     "w": "khiếp",
+     "f": 1906
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "row": "28",
+   "id": "s28",
+   "code": "BODY",
+   "t0": 64.1,
+   "t1": 66.53,
+   "from": 1923,
+   "dur": 73,
+   "speaker": "long",
+   "punch": 1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "blur2",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "motif": [],
+   "freezes": [],
+   "reason": "BODY: bước ngoặt từ vấn đề sang cách làm",
+   "mau": "P10-A07",
+   "blocks": [
+    {
+     "from": 1923,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "cách",
+           "f": 1947,
+           "ms": 64980
+          },
+          {
+           "t": "làm",
+           "f": 1955,
+           "ms": 65245
+          }
+         ],
+         "w100": 440.7
+        },
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "sao",
+           "f": 1962,
+           "ms": 65475
+          }
+         ],
+         "w100": 170.2
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "để",
+           "f": 1970,
+           "ms": 65728
+          },
+          {
+           "t": "cho",
+           "f": 1976,
+           "ms": 65922
+          },
+          {
+           "t": "bạn",
+           "f": 1983,
+           "ms": 66163
+          }
+         ],
+         "w100": 514.7
+        }
+       ]
+      }
+     ],
+     "to": 1996
+    }
+   ],
+   "spoken": [
+    {
+     "w": "cái",
+     "f": 1934
+    },
+    {
+     "w": "cách",
+     "f": 1947
+    },
+    {
+     "w": "làm",
+     "f": 1955
+    },
+    {
+     "w": "sao",
+     "f": 1962
+    },
+    {
+     "w": "để",
+     "f": 1970
+    },
+    {
+     "w": "cho",
+     "f": 1976
+    },
+    {
+     "w": "bạn",
+     "f": 1983
+    }
+   ]
+  },
+  {
+   "n": 29,
+   "row": "29",
+   "id": "s29",
+   "code": "BODY",
+   "t0": 66.53,
+   "t1": 67.8,
+   "from": 1996,
+   "dur": 38,
+   "speaker": "long",
+   "punch": 1.1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "motif": [],
+   "freezes": [],
+   "reason": "BODY: vế 1 của câu mục tiêu",
+   "mau": "P10-A11",
+   "blocks": [
+    {
+     "from": 1996,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "vừa",
+           "f": 2000,
+           "ms": 66745
+          }
+         ],
+         "w100": 171.9
+        },
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "dùng",
+           "f": 2009,
+           "ms": 67033
+          },
+          {
+           "t": "thẻ",
+           "f": 2023,
+           "ms": 67510
+          }
+         ],
+         "w100": 421.9
+        }
+       ]
+      }
+     ],
+     "to": 2034
+    }
+   ],
+   "spoken": [
+    {
+     "w": "vừa",
+     "f": 2000
+    },
+    {
+     "w": "dùng",
+     "f": 2009
+    },
+    {
+     "w": "thẻ",
+     "f": 2023
+    }
+   ]
+  },
+  {
+   "n": 30,
+   "row": "30",
+   "id": "s30",
+   "code": "BODY",
+   "t0": 67.8,
+   "t1": 69.6,
+   "from": 2034,
+   "dur": 54,
+   "speaker": "long",
+   "punch": 1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "motif": [],
+   "freezes": [],
+   "reason": "BODY: vế 2 của câu mục tiêu",
+   "mau": "P11-A08",
+   "blocks": [
+    {
+     "from": 2034,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "vừa",
+           "f": 2038,
+           "ms": 68011
+          }
+         ],
+         "w100": 171.9
+        },
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "giảm",
+           "f": 2050,
+           "ms": 68400
+          },
+          {
+           "t": "được",
+           "f": 2059,
+           "ms": 68692
+          },
+          {
+           "t": "dư",
+           "f": 2068,
+           "ms": 69008
+          },
+          {
+           "t": "nợ?",
+           "f": 2075,
+           "ms": 69219
+          }
+         ],
+         "w100": 850.5
+        }
+       ]
+      }
+     ],
+     "to": 2088
+    }
+   ],
+   "spoken": [
+    {
+     "w": "mà",
+     "f": 2034
+    },
+    {
+     "w": "vừa",
+     "f": 2038
+    },
+    {
+     "w": "giảm",
+     "f": 2050
+    },
+    {
+     "w": "được",
+     "f": 2059
+    },
+    {
+     "w": "dư",
+     "f": 2068
+    },
+    {
+     "w": "nợ",
+     "f": 2075
+    }
+   ]
+  },
+  {
+   "n": 31,
+   "row": "31",
+   "id": "s31",
+   "code": "BODY",
+   "t0": 69.6,
+   "t1": 71.07,
+   "from": 2088,
+   "dur": 44,
+   "speaker": "long",
+   "punch": 1.1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [
+    {
+     "id": "A05",
+     "desc": "thẻ nổi M2 (2 mục + dòng hoặc), dựng bằng mã"
+    }
+   ],
+   "labels": null,
+   "motif": [
+    "M2"
+   ],
+   "freezes": [],
+   "reason": "BODY: mở M2",
+   "mau": "P01-A12",
+   "blocks": [
+    {
+     "from": 2088,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "có",
+           "f": 2094,
+           "ms": 69865
+          }
+         ],
+         "w100": 120.5
+        },
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "hai",
+           "f": 2096,
+           "ms": 69945
+          },
+          {
+           "t": "cách",
+           "f": 2100,
+           "ms": 70077
+          }
+         ],
+         "w100": 413
+        }
+       ]
+      }
+     ],
+     "to": 2132
+    }
+   ],
+   "spoken": [
+    {
+     "w": "có",
+     "f": 2094
+    },
+    {
+     "w": "hai",
+     "f": 2096
+    },
+    {
+     "w": "cách",
+     "f": 2100
+    },
+    {
+     "w": "một",
+     "f": 2121
+    }
+   ]
+  },
+  {
+   "n": 32,
+   "row": "32",
+   "id": "s32",
+   "code": "BODY",
+   "t0": 71.07,
+   "t1": 72.43,
+   "from": 2132,
+   "dur": 41,
+   "speaker": "long",
+   "punch": 1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "motif": [],
+   "freezes": [],
+   "reason": "BODY: điều kiện của cách 1",
+   "mau": "P03-A03",
+   "blocks": [
+    {
+     "from": 2132,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "khi",
+           "f": 2146,
+           "ms": 71590
+          }
+         ],
+         "w100": 131.2
+        },
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "chốt",
+           "f": 2154,
+           "ms": 71875
+          },
+          {
+           "t": "sao",
+           "f": 2163,
+           "ms": 72180
+          },
+          {
+           "t": "kê",
+           "f": 2166,
+           "ms": 72274
+          }
+         ],
+         "w100": 558.9
+        }
+       ]
+      }
+     ],
+     "to": 2173
+    }
+   ],
+   "spoken": [
+    {
+     "w": "đó",
+     "f": 2137
+    },
+    {
+     "w": "là",
+     "f": 2140
+    },
+    {
+     "w": "khi",
+     "f": 2146
+    },
+    {
+     "w": "mà",
+     "f": 2150
+    },
+    {
+     "w": "chốt",
+     "f": 2154
+    },
+    {
+     "w": "sao",
+     "f": 2163
+    },
+    {
+     "w": "kê",
+     "f": 2166
+    },
+    {
+     "w": "hoặc",
+     "f": 2171
+    }
+   ]
+  },
+  {
+   "n": 33,
+   "row": "33",
+   "id": "s33",
+   "code": "BODY",
+   "t0": 72.43,
+   "t1": 74.17,
+   "from": 2173,
+   "dur": 52,
+   "speaker": "long",
+   "punch": 1.1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "motif": [],
+   "freezes": [],
+   "reason": "BODY: điều kiện (mở rộng)",
+   "mau": "P06-A07",
+   "blocks": [
+    {
+     "from": 2173,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "hoặc",
+           "f": 2173,
+           "ms": 72419
+          },
+          {
+           "t": "trước",
+           "f": 2177,
+           "ms": 72637
+          },
+          {
+           "t": "chốt",
+           "f": 2185,
+           "ms": 72885
+          },
+          {
+           "t": "sao",
+           "f": 2196,
+           "ms": 73265
+          },
+          {
+           "t": "kê",
+           "f": 2201,
+           "ms": 73423
+          }
+         ],
+         "w100": 1064.4
+        }
+       ]
+      }
+     ],
+     "to": 2225
+    }
+   ],
+   "spoken": [
+    {
+     "w": "hoặc",
+     "f": 2171
+    },
+    {
+     "w": "trước",
+     "f": 2177
+    },
+    {
+     "w": "chốt",
+     "f": 2185
+    },
+    {
+     "w": "sao",
+     "f": 2196
+    },
+    {
+     "w": "kê",
+     "f": 2201
+    },
+    {
+     "w": "cũng",
+     "f": 2205
+    },
+    {
+     "w": "được",
+     "f": 2212
+    }
+   ]
+  },
+  {
+   "n": 34,
+   "row": "34",
+   "id": "s34",
+   "code": "BODY",
+   "t0": 74.17,
+   "t1": 76.53,
+   "from": 2225,
+   "dur": 71,
+   "speaker": "long",
+   "punch": 1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [
+    {
+     "id": "A05",
+     "desc": "thẻ nổi M2 (dùng lại)"
+    }
+   ],
+   "labels": null,
+   "motif": [
+    "M2"
+   ],
+   "freezes": [
+    [
+     76.1,
+     76.53
+    ]
+   ],
+   "reason": "BODY: cách 1 nói xong",
+   "mau": "P06-A24",
+   "blocks": [
+    {
+     "from": 2225,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "quẹt",
+           "f": 2229,
+           "ms": 74359
+          },
+          {
+           "t": "xong,",
+           "f": 2235,
+           "ms": 74555
+          },
+          {
+           "t": "có",
+           "f": 2238,
+           "ms": 74659
+          },
+          {
+           "t": "tiền,",
+           "f": 2249,
+           "ms": 75020
+          }
+         ],
+         "w100": 853.7
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "trả",
+           "f": 2255,
+           "ms": 75235
+          },
+          {
+           "t": "vô",
+           "f": 2261,
+           "ms": 75428
+          },
+          {
+           "t": "liền",
+           "f": 2265,
+           "ms": 75582
+          }
+         ],
+         "w100": 477.2
+        }
+       ]
+      }
+     ],
+     "to": 2296
+    }
+   ],
+   "spoken": [
+    {
+     "w": "quẹt",
+     "f": 2229
+    },
+    {
+     "w": "xong",
+     "f": 2235
+    },
+    {
+     "w": "có",
+     "f": 2238
+    },
+    {
+     "w": "tiền",
+     "f": 2249
+    },
+    {
+     "w": "trả",
+     "f": 2255
+    },
+    {
+     "w": "vô",
+     "f": 2261
+    },
+    {
+     "w": "liền",
+     "f": 2265
+    }
+   ]
+  },
+  {
+   "n": 35,
+   "row": "35",
+   "id": "s35",
+   "code": "BODY",
+   "t0": 76.53,
+   "t1": 79.4,
+   "from": 2296,
+   "dur": 86,
+   "speaker": "long",
+   "punch": 1.1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "motif": [],
+   "freezes": [
+    [
+     78.87,
+     79.4
+    ]
+   ],
+   "reason": "BODY: câu hỏi chuyển sang cách 2",
+   "mau": "P06-A28",
+   "blocks": [
+    {
+     "from": 2296,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "không",
+           "f": 2296,
+           "ms": 76533
+          },
+          {
+           "t": "có",
+           "f": 2317,
+           "ms": 77293
+          },
+          {
+           "t": "tiền",
+           "f": 2326,
+           "ms": 77608
+          }
+         ],
+         "w100": 621.5
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "thì",
+           "f": 2338,
+           "ms": 77995
+          }
+         ],
+         "w100": 119.7
+        },
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "sao?",
+           "f": 2347,
+           "ms": 78290
+          }
+         ],
+         "w100": 238.9
+        }
+       ]
+      }
+     ],
+     "to": 2382
+    }
+   ],
+   "spoken": [
+    {
+     "w": "không",
+     "f": 2294
+    },
+    {
+     "w": "có",
+     "f": 2317
+    },
+    {
+     "w": "tiền",
+     "f": 2326
+    },
+    {
+     "w": "thì",
+     "f": 2338
+    },
+    {
+     "w": "sao",
+     "f": 2347
+    }
+   ]
+  },
+  {
+   "n": 36,
+   "row": "36",
+   "id": "s36",
+   "code": "BODY",
+   "t0": 79.4,
+   "t1": 82.03,
+   "from": 2382,
+   "dur": 79,
+   "speaker": "long",
+   "punch": 1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [
+    {
+     "id": "A05",
+     "desc": "thẻ nổi M2 (mục 2)"
+    }
+   ],
+   "labels": null,
+   "motif": [
+    "M2"
+   ],
+   "freezes": [],
+   "reason": "BODY: cách 2",
+   "mau": "P07-A04",
+   "blocks": [
+    {
+     "from": 2382,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "trả",
+           "f": 2412,
+           "ms": 80452
+          },
+          {
+           "t": "nhiều",
+           "f": 2415,
+           "ms": 80570
+          },
+          {
+           "t": "vô",
+           "f": 2426,
+           "ms": 80950
+          }
+         ],
+         "w100": 565.6
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "ví",
+           "f": 2431,
+           "ms": 81116
+          },
+          {
+           "t": "dụ",
+           "f": 2449,
+           "ms": 81700
+          },
+          {
+           "t": "như",
+           "f": 2453,
+           "ms": 81844
+          }
+         ],
+         "w100": 401.7
+        }
+       ]
+      }
+     ],
+     "to": 2461
+    }
+   ],
+   "spoken": [
+    {
+     "w": "đó",
+     "f": 2380
+    },
+    {
+     "w": "là",
+     "f": 2383
+    },
+    {
+     "w": "bạn",
+     "f": 2390
+    },
+    {
+     "w": "phải",
+     "f": 2396
+    },
+    {
+     "w": "trả",
+     "f": 2412
+    },
+    {
+     "w": "nhiều",
+     "f": 2415
+    },
+    {
+     "w": "vô",
+     "f": 2426
+    },
+    {
+     "w": "ví",
+     "f": 2431
+    },
+    {
+     "w": "dụ",
+     "f": 2449
+    },
+    {
+     "w": "như",
+     "f": 2453
+    }
+   ]
+  },
+  {
+   "n": 37,
+   "row": "37",
+   "id": "s37",
+   "code": "FS2",
+   "t0": 82.03,
+   "t1": 87.77,
+   "from": 2461,
+   "dur": 172,
+   "speaker": "long",
+   "punch": null,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [
+    {
+     "id": "A04",
+     "desc": "bảng \"5 triệu\" → 3 viên 7 / 10 / 20 triệu, dựng bằng mã"
+    }
+   ],
+   "labels": [
+    "7 triệu",
+    "10 triệu",
+    "20 triệu"
+   ],
+   "motif": [
+    "M2"
+   ],
+   "freezes": [],
+   "reason": "có \"5 triệu\" \"20 triệu\" → các số tiền liệt kê → số lớn + 3 viên so le, M2 mục 2",
+   "mau": "P05-A11",
+   "blocks": [
+    {
+     "from": 2461,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "sao",
+           "f": 2466,
+           "ms": 82274
+          },
+          {
+           "t": "kê",
+           "f": 2472,
+           "ms": 82469
+          },
+          {
+           "t": "báo",
+           "f": 2501,
+           "ms": 83447
+          }
+         ],
+         "w100": 506.3
+        },
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "5",
+           "f": 2524,
+           "ms": 84190
+          },
+          {
+           "t": "triệu",
+           "f": 2526,
+           "ms": 84270
+          }
+         ],
+         "w100": 311.4
+        }
+       ]
+      }
+     ],
+     "to": 2547
+    },
+    {
+     "from": 2547,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "trả",
+           "f": 2547,
+           "ms": 84972
+          }
+         ],
+         "w100": 138.3
+        },
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "7,",
+           "f": 2562,
+           "ms": 85480
+          },
+          {
+           "t": "10,",
+           "f": 2574,
+           "ms": 85871
+          },
+          {
+           "t": "20",
+           "f": 2590,
+           "ms": 86415
+          },
+          {
+           "t": "triệu",
+           "f": 2594,
+           "ms": 86525
+          }
+         ],
+         "w100": 649.7
+        }
+       ]
+      }
+     ],
+     "to": 2621
+    },
+    {
+     "from": 2621,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "hoặc",
+           "f": 2621,
+           "ms": 87435
+          }
+         ],
+         "w100": 237.1
+        }
+       ]
+      }
+     ],
+     "to": 2633
+    }
+   ],
+   "spoken": [
+    {
+     "w": "chốt",
+     "f": 2459
+    },
+    {
+     "w": "sao",
+     "f": 2466
+    },
+    {
+     "w": "kê",
+     "f": 2472
+    },
+    {
+     "w": "là",
+     "f": 2477
+    },
+    {
+     "w": "khoảng",
+     "f": 2481
+    },
+    {
+     "w": "tầm",
+     "f": 2491
+    },
+    {
+     "w": "nó",
+     "f": 2497
+    },
+    {
+     "w": "báo",
+     "f": 2501
+    },
+    {
+     "w": "cho",
+     "f": 2507
+    },
+    {
+     "w": "bạn",
+     "f": 2513
+    },
+    {
+     "w": "là",
+     "f": 2519
+    },
+    {
+     "w": "5",
+     "f": 2524
+    },
+    {
+     "w": "triệu",
+     "f": 2526
+    },
+    {
+     "w": "thì",
+     "f": 2535
+    },
+    {
+     "w": "bạn",
+     "f": 2541
+    },
+    {
+     "w": "trả",
+     "f": 2547
+    },
+    {
+     "w": "vô",
+     "f": 2555
+    },
+    {
+     "w": "là",
+     "f": 2558
+    },
+    {
+     "w": "7",
+     "f": 2562
+    },
+    {
+     "w": "triệu",
+     "f": 2566
+    },
+    {
+     "w": "10",
+     "f": 2574
+    },
+    {
+     "w": "triệu",
+     "f": 2585
+    },
+    {
+     "w": "20",
+     "f": 2590
+    },
+    {
+     "w": "triệu",
+     "f": 2594
+    },
+    {
+     "w": "hoặc",
+     "f": 2621
+    }
+   ]
+  },
+  {
+   "n": 38,
+   "row": "38",
+   "id": "s38",
+   "code": "BODY",
+   "t0": 87.77,
+   "t1": 89.83,
+   "from": 2633,
+   "dur": 62,
+   "speaker": "long",
+   "punch": 1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [
+    {
+     "id": "A05",
+     "desc": "thẻ nổi M2 (dòng hoặc)"
+    }
+   ],
+   "labels": null,
+   "motif": [
+    "M2"
+   ],
+   "freezes": [],
+   "reason": "BODY: cách 2b",
+   "mau": "P08-A03",
+   "blocks": [
+    {
+     "from": 2633,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "chuyển",
+           "f": 2638,
+           "ms": 87990
+          },
+          {
+           "t": "qua",
+           "f": 2646,
+           "ms": 88254
+          },
+          {
+           "t": "trả",
+           "f": 2651,
+           "ms": 88425
+          },
+          {
+           "t": "góp",
+           "f": 2657,
+           "ms": 88639
+          }
+         ],
+         "w100": 895.7
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "0",
+           "f": 2663,
+           "ms": 88831
+          },
+          {
+           "t": "phần",
+           "f": 2678,
+           "ms": 89350
+          },
+          {
+           "t": "trăm",
+           "f": 2687,
+           "ms": 89625
+          }
+         ],
+         "w100": 584.8
+        }
+       ]
+      }
+     ],
+     "to": 2695
+    }
+   ],
+   "spoken": [
+    {
+     "w": "chuyển",
+     "f": 2638
+    },
+    {
+     "w": "qua",
+     "f": 2646
+    },
+    {
+     "w": "trả",
+     "f": 2651
+    },
+    {
+     "w": "góp",
+     "f": 2657
+    },
+    {
+     "w": "0",
+     "f": 2663
+    },
+    {
+     "w": "phần",
+     "f": 2678
+    },
+    {
+     "w": "trăm",
+     "f": 2687
+    }
+   ]
+  },
+  {
+   "n": 39,
+   "row": "39",
+   "id": "s39",
+   "code": "BODY",
+   "t0": 89.83,
+   "t1": 91.27,
+   "from": 2695,
+   "dur": 43,
+   "speaker": "long",
+   "punch": 1.1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "motif": [],
+   "freezes": [
+    [
+     91.13,
+     91.27
+    ]
+   ],
+   "reason": "BODY: phí của cách 2b",
+   "mau": "P08-A06",
+   "blocks": [
+    {
+     "from": 2695,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "chịu",
+           "f": 2699,
+           "ms": 90030
+          }
+         ],
+         "w100": 191.8
+        },
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "phí",
+           "f": 2707,
+           "ms": 90311
+          },
+          {
+           "t": "trả",
+           "f": 2719,
+           "ms": 90703
+          },
+          {
+           "t": "góp",
+           "f": 2725,
+           "ms": 90900
+          }
+         ],
+         "w100": 527.8
+        }
+       ]
+      }
+     ],
+     "to": 2738
+    }
+   ],
+   "spoken": [
+    {
+     "w": "chịu",
+     "f": 2699
+    },
+    {
+     "w": "phí",
+     "f": 2707
+    },
+    {
+     "w": "trả",
+     "f": 2719
+    },
+    {
+     "w": "góp",
+     "f": 2725
+    }
+   ]
+  },
+  {
+   "n": 40,
+   "row": "40",
+   "id": "s40",
+   "code": "BODY",
+   "t0": 91.27,
+   "t1": 92.37,
+   "from": 2738,
+   "dur": 33,
+   "speaker": "long",
+   "punch": 1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "motif": [
+    "M2"
+   ],
+   "freezes": [],
+   "reason": "BODY: kết luận phí trả góp",
+   "mau": "P10-A07",
+   "blocks": [
+    {
+     "from": 2738,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "chuyển",
+           "f": 2742,
+           "ms": 91470
+          },
+          {
+           "t": "thành",
+           "f": 2749,
+           "ms": 91708
+          }
+         ],
+         "w100": 621.7
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "đi",
+           "f": 2756,
+           "ms": 91937
+          },
+          {
+           "t": "vay",
+           "f": 2760,
+           "ms": 92080
+          }
+         ],
+         "w100": 291.2
+        }
+       ]
+      }
+     ],
+     "to": 2771
+    }
+   ],
+   "spoken": [
+    {
+     "w": "chuyển",
+     "f": 2742
+    },
+    {
+     "w": "thành",
+     "f": 2749
+    },
+    {
+     "w": "đi",
+     "f": 2756
+    },
+    {
+     "w": "vay",
+     "f": 2760
+    }
+   ]
+  },
+  {
+   "n": 41,
+   "row": "41",
+   "id": "s41",
+   "code": "BODY",
+   "t0": 92.37,
+   "t1": 94.4,
+   "from": 2771,
+   "dur": 61,
+   "speaker": "long",
+   "punch": 1.1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "motif": [],
+   "freezes": [],
+   "reason": "BODY: tổng kết",
+   "mau": "P10-A11",
+   "blocks": [
+    {
+     "from": 2771,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "đó",
+           "f": 2788,
+           "ms": 93015
+          },
+          {
+           "t": "là",
+           "f": 2795,
+           "ms": 93223
+          },
+          {
+           "t": "cách",
+           "f": 2802,
+           "ms": 93455
+          }
+         ],
+         "w100": 484.4
+        }
+       ]
+      }
+     ],
+     "to": 2832
+    }
+   ],
+   "spoken": [
+    {
+     "w": "đó",
+     "f": 2788
+    },
+    {
+     "w": "là",
+     "f": 2795
+    },
+    {
+     "w": "cách",
+     "f": 2802
+    },
+    {
+     "w": "mà",
+     "f": 2820
+    }
+   ]
+  },
+  {
+   "n": 42,
+   "row": "42",
+   "id": "s42",
+   "code": "BODY",
+   "t0": 94.4,
+   "t1": 95.57,
+   "from": 2832,
+   "dur": 35,
+   "speaker": "long",
+   "punch": 1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "motif": [],
+   "freezes": [],
+   "reason": "BODY: tổng kết",
+   "mau": "P11-A08",
+   "blocks": [
+    {
+     "from": 2832,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "thoát",
+           "f": 2836,
+           "ms": 94592
+          },
+          {
+           "t": "khỏi",
+           "f": 2847,
+           "ms": 94970
+          }
+         ],
+         "w100": 495.5
+        },
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "cái",
+           "f": 2854,
+           "ms": 95210
+          }
+         ],
+         "w100": 144
+        }
+       ]
+      }
+     ],
+     "to": 2867
+    }
+   ],
+   "spoken": [
+    {
+     "w": "thoát",
+     "f": 2836
+    },
+    {
+     "w": "khỏi",
+     "f": 2847
+    },
+    {
+     "w": "cái",
+     "f": 2854
+    },
+    {
+     "w": "nợ",
+     "f": 2865
+    }
+   ]
+  },
+  {
+   "n": 43,
+   "row": "43",
+   "id": "s43",
+   "code": "BODY",
+   "t0": 95.57,
+   "t1": 97.47,
+   "from": 2867,
+   "dur": 57,
+   "speaker": "long",
+   "punch": 1.1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "motif": [],
+   "freezes": [],
+   "reason": "BODY: tổng kết",
+   "mau": "P01-A12",
+   "blocks": [
+    {
+     "from": 2867,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "nợ",
+           "f": 2867,
+           "ms": 95565
+          }
+         ],
+         "w100": 120.7
+        },
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "của",
+           "f": 2871,
+           "ms": 95781
+          },
+          {
+           "t": "thẻ",
+           "f": 2880,
+           "ms": 96052
+          },
+          {
+           "t": "tín",
+           "f": 2898,
+           "ms": 96667
+          },
+          {
+           "t": "dụng",
+           "f": 2902,
+           "ms": 96800
+          }
+         ],
+         "w100": 741.2
+        }
+       ]
+      }
+     ],
+     "to": 2924
+    }
+   ],
+   "spoken": [
+    {
+     "w": "nợ",
+     "f": 2865
+    },
+    {
+     "w": "của",
+     "f": 2871
+    },
+    {
+     "w": "thẻ",
+     "f": 2880
+    },
+    {
+     "w": "tín",
+     "f": 2898
+    },
+    {
+     "w": "dụng",
+     "f": 2902
+    }
+   ]
+  },
+  {
+   "n": 44,
+   "row": "44",
+   "id": "s44",
+   "code": "BODY",
+   "t0": 97.47,
+   "t1": 100.37,
+   "from": 2924,
+   "dur": 87,
+   "speaker": "long",
+   "punch": 1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "motif": [],
+   "freezes": [],
+   "reason": "BODY: câu kết gọi lại câu hook",
+   "mau": "P03-A03",
+   "blocks": [
+    {
+     "from": 2924,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "nếu",
+           "f": 2932,
+           "ms": 97810
+          },
+          {
+           "t": "bạn",
+           "f": 2937,
+           "ms": 97954
+          },
+          {
+           "t": "trả",
+           "f": 2942,
+           "ms": 98129
+          }
+         ],
+         "w100": 522.9
+        },
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "tối",
+           "f": 2949,
+           "ms": 98355
+          },
+          {
+           "t": "thiểu",
+           "f": 2952,
+           "ms": 98479
+          }
+         ],
+         "w100": 394.8
+        }
+       ]
+      }
+     ],
+     "to": 2960
+    },
+    {
+     "from": 2960,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "thì",
+           "f": 2960,
+           "ms": 98724
+          },
+          {
+           "t": "sẽ",
+           "f": 2985,
+           "ms": 99554
+          }
+         ],
+         "w100": 245.4
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "nợ",
+           "f": 2990,
+           "ms": 99745
+          },
+          {
+           "t": "hoài",
+           "f": 2994,
+           "ms": 99877
+          }
+         ],
+         "w100": 354
+        }
+       ]
+      }
+     ],
+     "to": 3011
+    }
+   ],
+   "spoken": [
+    {
+     "w": "nếu",
+     "f": 2932
+    },
+    {
+     "w": "bạn",
+     "f": 2937
+    },
+    {
+     "w": "trả",
+     "f": 2942
+    },
+    {
+     "w": "tối",
+     "f": 2949
+    },
+    {
+     "w": "thiểu",
+     "f": 2952
+    },
+    {
+     "w": "thì",
+     "f": 2960
+    },
+    {
+     "w": "sẽ",
+     "f": 2985
+    },
+    {
+     "w": "nợ",
+     "f": 2990
+    },
+    {
+     "w": "hoài",
+     "f": 2994
+    }
+   ]
+  },
+  {
+   "n": 45,
+   "row": "45",
+   "id": "s45",
+   "code": "TRANS",
+   "t0": 100.37,
+   "t1": 102.87,
+   "from": 3011,
+   "dur": 75,
+   "speaker": null,
+   "punch": null,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": false,
+   "kind": "cta",
+   "card": null,
+   "ghost": null,
+   "assets": [
+    {
+     "id": "A06",
+     "desc": "thẻ kết \"Theo dõi Kin / Phần sau: thấu chi\" + thanh nợ nhỏ, dựng bằng mã"
+    }
+   ],
+   "labels": null,
+   "motif": [
+    "M1"
+   ],
+   "freezes": [],
+   "reason": "thẻ kết: gọi \"Theo dõi Kin\", nối phần sau (thấu chi); nội dung anh xác nhận 30/11",
+   "mau": "P11-A03",
+   "blocks": [
+    {
+     "from": 3011,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "theo",
+           "f": 3011,
+           "ms": null
+          },
+          {
+           "t": "dõi",
+           "f": 3014,
+           "ms": null
+          }
+         ],
+         "w100": 381
+        },
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "Kin",
+           "f": 3017,
+           "ms": null
+          }
+         ],
+         "w100": 155.1
+        }
+       ]
+      }
+     ],
+     "to": 3029
+    },
+    {
+     "from": 3029,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "phần",
+           "f": 3029,
+           "ms": null
+          },
+          {
+           "t": "sau:",
+           "f": 3032,
+           "ms": null
+          }
+         ],
+         "w100": 442.3
+        },
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "thấu",
+           "f": 3035,
+           "ms": null
+          },
+          {
+           "t": "chi",
+           "f": 3038,
+           "ms": null
+          }
+         ],
+         "w100": 386.9
+        }
+       ]
+      }
+     ],
+     "to": 3086
+    }
+   ],
+   "spoken": []
+  }
+ ]
+}

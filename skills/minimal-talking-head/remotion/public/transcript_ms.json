@@ -1,0 +1,16 @@
+{
+  "note": "MAU cho buoc 0.6. Moc ms tinh tu dau A-roll (aroll.mp4 = preprocessed_9x16.mp4 tu 5200 ms). Moc muon tu tu that trong transcript_ms.json cua job 2026-11-15-skill-minimal-giam-token (src_word), tru 5200 ms. Chu hien la cau thu, khong phai loi noi.",
+  "offset_ms": 5200,
+  "words": [
+    {"id": "behind", "word": "TOKEN", "start_ms": 1140, "src_word": "token@6340"},
+    {"id": "lead", "word": "Tiết", "start_ms": 728, "src_word": "đỡ@5928"},
+    {"id": "lead", "word": "kiệm", "start_ms": 900, "src_word": "tốn@6100"},
+    {"id": "lead", "word": "được", "start_ms": 1140, "src_word": "token@6340"},
+    {"id": "lead", "word": "gần", "start_ms": 1340, "src_word": "nhất,@6540"},
+    {"id": "lead", "word": "chín", "start_ms": 1933, "src_word": "tất@7133"},
+    {"id": "lead", "word": "mươi", "start_ms": 2137, "src_word": "nhiên@7337"},
+    {"id": "lead", "word": "phần", "start_ms": 2340, "src_word": "vẫn@7540"},
+    {"id": "lead", "word": "trăm", "start_ms": 2544, "src_word": "tốn@7744"},
+    {"id": "accent", "word": "90%", "start_ms": 4405, "src_word": "90%.@9605"}
+  ]
+}

@@ -1,0 +1,3513 @@
+{
+ "generated_from": "work/planning_document.md (v5 26/11, retime_plan_v5.py) qua work/p3/build_plan_json.py",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "total": 2013,
+ "look": {
+  "ACCENT_BRIGHT": "#EAB03E",
+  "ACCENT_DARK": "#7A4422",
+  "l12": {
+   "CREAM": "#F0E9E2",
+   "CREAM_SHADE": "#E2D8CB",
+   "GOLD_HI": "#FFF6C8",
+   "GOLD_LO": "#E6D07A"
+  }
+ },
+ "footage": {
+  "1": "luot1/preprocessed_9x16.mp4",
+  "1.1": "luot1/preprocessed_9x16_z110.mp4",
+  "1.2": "luot1/preprocessed_9x16_z120.mp4"
+ },
+ "m1": {
+  "labels": [
+   "dopamine",
+   "norepinephrine",
+   "epinephrine"
+  ],
+  "boxEm600": 6.722
+ },
+ "scenes": [
+  {
+   "n": 1,
+   "row": "01",
+   "id": "s01",
+   "code": "HOOK",
+   "t0": 0.0,
+   "t1": 2.9,
+   "from": 0,
+   "dur": 87,
+   "speaker": "chris",
+   "punch": 1.0,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "cut",
+   "softZoom": true,
+   "kind": null,
+   "card": {
+    "name": "Chris Williamson",
+    "title": "podcast host"
+   },
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "reason": "câu mở đầu video, câu hỏi của người dẫn \"what's your best advice\" → HOOK viết nguyên câu hỏi; cụm khoá \"memory and focus\" là chủ đề; thẻ tên Chris ở đây vì Chris chỉ nói câu này; dòng tới hết cảnh Chris (2,90 s)",
+   "mau": "P06-A01",
+   "blocks": [
+    {
+     "from": 0,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "what's",
+           "f": 4,
+           "ms": 190
+          },
+          {
+           "t": "your",
+           "f": 13,
+           "ms": 495
+          }
+         ],
+         "w100": 469.1
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "best",
+           "f": 16,
+           "ms": 595
+          },
+          {
+           "t": "advice",
+           "f": 21,
+           "ms": 780
+          }
+         ],
+         "w100": 479.9
+        }
+       ]
+      }
+     ],
+     "to": 27
+    },
+    {
+     "from": 27,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "for",
+           "f": 27,
+           "ms": 960
+          },
+          {
+           "t": "improving",
+           "f": 32,
+           "ms": 1140
+          }
+         ],
+         "w100": 552.5
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "memory",
+           "f": 39,
+           "ms": 1360
+          },
+          {
+           "t": "&",
+           "f": 50,
+           "ms": 1720
+          },
+          {
+           "t": "focus?",
+           "f": 58,
+           "ms": 1990
+          }
+         ],
+         "w100": 756.1
+        }
+       ]
+      }
+     ],
+     "to": 87
+    }
+   ],
+   "spoken": [
+    {
+     "w": "whats",
+     "f": 4
+    },
+    {
+     "w": "your",
+     "f": 13
+    },
+    {
+     "w": "best",
+     "f": 16
+    },
+    {
+     "w": "advice",
+     "f": 21
+    },
+    {
+     "w": "for",
+     "f": 27
+    },
+    {
+     "w": "improving",
+     "f": 32
+    },
+    {
+     "w": "memory",
+     "f": 39
+    },
+    {
+     "w": "and",
+     "f": 50
+    },
+    {
+     "w": "focus",
+     "f": 58
+    }
+   ],
+   "orig": 1,
+   "part": 0,
+   "chin": 0.4667
+  },
+  {
+   "n": 2,
+   "row": "02",
+   "id": "s02",
+   "code": "SPK",
+   "t0": 2.9,
+   "t1": 5.4,
+   "from": 87,
+   "dur": 75,
+   "speaker": "huberman",
+   "punch": 1.1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "blur",
+   "softZoom": false,
+   "kind": null,
+   "card": {
+    "name": "Andrew Huberman",
+    "title": "neuroscientist"
+   },
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "reason": "đổi người nói, lần đầu Huberman nói \"brain\" → SPK (thẻ tên đúng 1 lần); câu phủ định \"not\" → nhấn vật bị phủ định \"specific thing\"",
+   "mau": "P06-A05",
+   "blocks": [
+    {
+     "from": 87,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "brain",
+           "f": 91,
+           "ms": 3105
+          },
+          {
+           "t": "fog",
+           "f": 99,
+           "ms": 3370
+          }
+         ],
+         "w100": 391.1
+        }
+       ]
+      }
+     ],
+     "to": 109
+    },
+    {
+     "from": 109,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "is",
+           "f": 109,
+           "ms": 3685
+          },
+          {
+           "t": "not",
+           "f": 113,
+           "ms": 3850
+          },
+          {
+           "t": "a",
+           "f": 119,
+           "ms": 4045
+          }
+         ],
+         "w100": 288.1
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "specific",
+           "f": 132,
+           "ms": 4465
+          },
+          {
+           "t": "thing",
+           "f": 148,
+           "ms": 5015
+          }
+         ],
+         "w100": 563.1
+        }
+       ]
+      }
+     ],
+     "to": 162
+    }
+   ],
+   "spoken": [
+    {
+     "w": "brain",
+     "f": 91
+    },
+    {
+     "w": "fog",
+     "f": 99
+    },
+    {
+     "w": "is",
+     "f": 109
+    },
+    {
+     "w": "not",
+     "f": 113
+    },
+    {
+     "w": "a",
+     "f": 119
+    },
+    {
+     "w": "specific",
+     "f": 132
+    },
+    {
+     "w": "thing",
+     "f": 148
+    }
+   ],
+   "orig": 2,
+   "part": 0,
+   "chin": 0.4549
+  },
+  {
+   "n": 3,
+   "row": "03",
+   "id": "s03",
+   "code": "BR1",
+   "t0": 5.4,
+   "t1": 7.67,
+   "from": 162,
+   "dur": 68,
+   "speaker": "huberman",
+   "punch": null,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "blur",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [
+    {
+     "id": "A01",
+     "desc": "sau lưng người trước laptop ban đêm, vệt rèm, KHÔNG lộ mặt (ngữ cảnh tiêu cực)"
+    }
+   ],
+   "labels": null,
+   "reason": "có \"inability to focus\" → trạng thái nhìn thấy được → BR1; hình mất nét khớp nghĩa đen chữ \"focus\"; khung 4 góc không bắt được nét = máy ảnh cũng không focus được (dòng 14 đáp lại bằng hình rõ nét)",
+   "mau": "P07-A14",
+   "blocks": [
+    {
+     "from": 162,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "it's",
+           "f": 174,
+           "ms": 5855
+          },
+          {
+           "t": "an",
+           "f": 178,
+           "ms": 6005
+          }
+         ],
+         "w100": 223.8
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "inability",
+           "f": 181,
+           "ms": 6087
+          },
+          {
+           "t": "to",
+           "f": 197,
+           "ms": 6637
+          },
+          {
+           "t": "focus",
+           "f": 200,
+           "ms": 6722
+          }
+         ],
+         "w100": 694.0
+        }
+       ]
+      }
+     ],
+     "to": 230
+    }
+   ],
+   "spoken": [
+    {
+     "w": "its",
+     "f": 174
+    },
+    {
+     "w": "an",
+     "f": 178
+    },
+    {
+     "w": "inability",
+     "f": 181
+    },
+    {
+     "w": "to",
+     "f": 197
+    },
+    {
+     "w": "focus",
+     "f": 200
+    }
+   ],
+   "orig": 3,
+   "part": 0,
+   "chin": null
+  },
+  {
+   "n": 4,
+   "row": "04",
+   "id": "s04",
+   "code": "BODY",
+   "t0": 7.67,
+   "t1": 11.17,
+   "from": 230,
+   "dur": 105,
+   "speaker": "huberman",
+   "punch": 1.0,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "blur",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "reason": "từ gây bất ngờ \"can focus\" (người ADHD nặng vẫn tập trung được) → BODY + gạch chân; giữ mặt người nói cho câu khẳng định",
+   "mau": "P06-A24",
+   "blocks": [
+    {
+     "from": 230,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "people",
+           "f": 230,
+           "ms": 7745
+          },
+          {
+           "t": "with",
+           "f": 233,
+           "ms": 7840
+          },
+          {
+           "t": "severe",
+           "f": 239,
+           "ms": 8020
+          }
+         ],
+         "w100": 786.9
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "clinical-grade",
+           "f": 248,
+           "ms": 8340
+          },
+          {
+           "t": "ADHD",
+           "f": 270,
+           "ms": 9060
+          }
+         ],
+         "w100": 875.9
+        }
+       ]
+      }
+     ],
+     "to": 305
+    },
+    {
+     "from": 305,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "can",
+           "f": 305,
+           "ms": 10250
+          },
+          {
+           "t": "focus",
+           "f": 314,
+           "ms": 10535
+          }
+         ],
+         "w100": 404.4
+        }
+       ]
+      }
+     ],
+     "to": 335
+    }
+   ],
+   "spoken": [
+    {
+     "w": "people",
+     "f": 230
+    },
+    {
+     "w": "with",
+     "f": 233
+    },
+    {
+     "w": "severe",
+     "f": 239
+    },
+    {
+     "w": "clinical",
+     "f": 248
+    },
+    {
+     "w": "grade",
+     "f": 257
+    },
+    {
+     "w": "adhd",
+     "f": 270
+    },
+    {
+     "w": "can",
+     "f": 305
+    },
+    {
+     "w": "focus",
+     "f": 314
+    }
+   ],
+   "orig": 4,
+   "part": 0,
+   "chin": 0.4643
+  },
+  {
+   "n": 5,
+   "row": "05",
+   "id": "s05",
+   "code": "BR1",
+   "t0": 11.17,
+   "t1": 13.67,
+   "from": 335,
+   "dur": 75,
+   "speaker": "huberman",
+   "punch": null,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "blur",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [
+    {
+     "id": "A02",
+     "desc": "tay chơi bass say mê, phòng tối ấm, KHÔNG lộ mặt"
+    }
+   ],
+   "labels": null,
+   "reason": "\"doing something they really like\" là hành động nhìn thấy được → BR1; khung + mũi tên chỉ đúng \"something\" là gì; giữ nguyên \"really\"",
+   "mau": "P09-A05",
+   "blocks": [
+    {
+     "from": 335,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "if",
+           "f": 342,
+           "ms": 11463
+          },
+          {
+           "t": "they're",
+           "f": 347,
+           "ms": 11638
+          },
+          {
+           "t": "doing",
+           "f": 351,
+           "ms": 11773
+          }
+         ],
+         "w100": 599.7
+        }
+       ]
+      }
+     ],
+     "to": 357
+    },
+    {
+     "from": 357,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "something",
+           "f": 357,
+           "ms": 11963
+          },
+          {
+           "t": "they",
+           "f": 361,
+           "ms": 12113
+          }
+         ],
+         "w100": 640.7
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "really",
+           "f": 368,
+           "ms": 12333
+          },
+          {
+           "t": "like",
+           "f": 378,
+           "ms": 12653
+          }
+         ],
+         "w100": 408.8
+        }
+       ]
+      }
+     ],
+     "to": 410
+    }
+   ],
+   "spoken": [
+    {
+     "w": "if",
+     "f": 342
+    },
+    {
+     "w": "theyre",
+     "f": 347
+    },
+    {
+     "w": "doing",
+     "f": 351
+    },
+    {
+     "w": "something",
+     "f": 357
+    },
+    {
+     "w": "they",
+     "f": 361
+    },
+    {
+     "w": "really",
+     "f": 368
+    },
+    {
+     "w": "like",
+     "f": 378
+    }
+   ],
+   "orig": 5,
+   "part": 0,
+   "chin": null
+  },
+  {
+   "n": 6,
+   "row": "06",
+   "id": "s06",
+   "code": "BODY",
+   "t0": 13.67,
+   "t1": 15.9,
+   "from": 410,
+   "dur": 67,
+   "speaker": "huberman",
+   "punch": 1.0,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "blur",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "reason": "liệt kê 3 chất \"dopamine\", \"norepinephrine\", \"epinephrine\" → 3 nhãn nổi trên BODY (\"bảng nổi\", không rời mặt)",
+   "mau": "P03-A03",
+   "blocks": [
+    {
+     "from": 410,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "dopamine",
+           "f": 410,
+           "ms": 13744
+          }
+         ],
+         "w100": 427.6
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "norepinephrine",
+           "f": 433,
+           "ms": 14485
+          }
+         ],
+         "w100": 625.6
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "epinephrine",
+           "f": 458,
+           "ms": 15335
+          }
+         ],
+         "w100": 489.3
+        }
+       ]
+      }
+     ],
+     "to": 477
+    }
+   ],
+   "spoken": [
+    {
+     "w": "the",
+     "f": 408
+    },
+    {
+     "w": "dopamine",
+     "f": 410
+    },
+    {
+     "w": "norepinephrine",
+     "f": 433
+    },
+    {
+     "w": "epinephrine",
+     "f": 458
+    }
+   ],
+   "orig": 6,
+   "part": 0,
+   "chin": 0.6927
+  },
+  {
+   "n": 7,
+   "row": "07",
+   "id": "s07",
+   "code": "FS4",
+   "t0": 15.9,
+   "t1": 20.73,
+   "from": 477,
+   "dur": 145,
+   "speaker": "huberman",
+   "punch": null,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "blur",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [
+    {
+     "id": "A03",
+     "desc": "3 mô hình bóng–que 3D dopamine / norepinephrine / epinephrine cùng một kiểu"
+    }
+   ],
+   "labels": [
+    "dopamine",
+    "norepinephrine",
+    "epinephrine"
+   ],
+   "reason": "\"threshold\" \"too high\" là cơ chế trừu tượng → FS4 bằng vật thật (đĩa mẫu + mô hình phân tử thật) + hàng chấm ngưỡng; \"there\" = 3 chất có mặt, nối liền 3 viên vừa liệt kê",
+   "mau": "P06-A03",
+   "blocks": [
+    {
+     "from": 477,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "they're",
+           "f": 515,
+           "ms": 17250
+          }
+         ],
+         "w100": 278.9
+        },
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "functional",
+           "f": 518,
+           "ms": 17348
+          }
+         ],
+         "w100": 422.9
+        }
+       ]
+      }
+     ],
+     "to": 541
+    },
+    {
+     "from": 541,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "but",
+           "f": 541,
+           "ms": 18093
+          },
+          {
+           "t": "the",
+           "f": 543,
+           "ms": 18173
+          },
+          {
+           "t": "threshold",
+           "f": 544,
+           "ms": 18213
+          }
+         ],
+         "w100": 698.6
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "to",
+           "f": 556,
+           "ms": 18613
+          },
+          {
+           "t": "access",
+           "f": 562,
+           "ms": 18793
+          },
+          {
+           "t": "them",
+           "f": 571,
+           "ms": 19093
+          }
+         ],
+         "w100": 631.1
+        }
+       ]
+      }
+     ],
+     "to": 579
+    },
+    {
+     "from": 579,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "is",
+           "f": 579,
+           "ms": 19373
+          }
+         ],
+         "w100": 56.0
+        },
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "too",
+           "f": 584,
+           "ms": 19533
+          },
+          {
+           "t": "high",
+           "f": 588,
+           "ms": 19673
+          }
+         ],
+         "w100": 344.9
+        }
+       ]
+      }
+     ],
+     "to": 622
+    }
+   ],
+   "spoken": [
+    {
+     "w": "there",
+     "f": 485
+    },
+    {
+     "w": "theyre",
+     "f": 515
+    },
+    {
+     "w": "functional",
+     "f": 518
+    },
+    {
+     "w": "but",
+     "f": 541
+    },
+    {
+     "w": "the",
+     "f": 543
+    },
+    {
+     "w": "threshold",
+     "f": 544
+    },
+    {
+     "w": "to",
+     "f": 556
+    },
+    {
+     "w": "access",
+     "f": 562
+    },
+    {
+     "w": "them",
+     "f": 571
+    },
+    {
+     "w": "is",
+     "f": 579
+    },
+    {
+     "w": "too",
+     "f": 584
+    },
+    {
+     "w": "high",
+     "f": 588
+    }
+   ],
+   "orig": 7,
+   "part": 0,
+   "chin": null
+  },
+  {
+   "n": 8,
+   "row": "08",
+   "id": "s08",
+   "code": "BODY",
+   "t0": 20.73,
+   "t1": 21.87,
+   "from": 622,
+   "dur": 34,
+   "speaker": "huberman",
+   "punch": 1.0,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "blur2",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "reason": "câu hỏi tu từ \"What does that mean?\" → BODY, chỉ chữ dẫn 1 dòng; là bước ngoặt nội dung nên nhận chuyển cảnh có hiệu ứng duy nhất của video",
+   "mau": "P10-A07",
+   "blocks": [
+    {
+     "from": 622,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "what",
+           "f": 622,
+           "ms": 20792
+          },
+          {
+           "t": "does",
+           "f": 625,
+           "ms": 20897
+          },
+          {
+           "t": "that",
+           "f": 628,
+           "ms": 20987
+          },
+          {
+           "t": "mean?",
+           "f": 632,
+           "ms": 21117
+          }
+         ],
+         "w100": 941.7
+        }
+       ]
+      }
+     ],
+     "to": 656
+    }
+   ],
+   "spoken": [
+    {
+     "w": "what",
+     "f": 622
+    },
+    {
+     "w": "does",
+     "f": 625
+    },
+    {
+     "w": "that",
+     "f": 628
+    },
+    {
+     "w": "mean",
+     "f": 632
+    }
+   ],
+   "orig": 8,
+   "part": 0,
+   "chin": 0.6741
+  },
+  {
+   "n": 9,
+   "row": "09",
+   "id": "s09",
+   "code": "BODY",
+   "t0": 21.87,
+   "t1": 22.97,
+   "from": 656,
+   "dur": 33,
+   "speaker": "huberman",
+   "punch": 1.1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "blur",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "reason": "câu dẫn ít nghĩa \"what it means is that\" → chỉ chữ dẫn, không nhấn; chữ \"people\" chuyển sang dòng 10 vì điểm cắt cùng cảnh máy nằm trước \"people\" (noi_v5 mục D)",
+   "mau": "P08-A06",
+   "blocks": [
+    {
+     "from": 656,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "what",
+           "f": 658,
+           "ms": 21987
+          },
+          {
+           "t": "it",
+           "f": 660,
+           "ms": 22067
+          },
+          {
+           "t": "means",
+           "f": 662,
+           "ms": 22137
+          }
+         ],
+         "w100": 589.3
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "is",
+           "f": 673,
+           "ms": 22487
+          },
+          {
+           "t": "that",
+           "f": 676,
+           "ms": 22587
+          }
+         ],
+         "w100": 245.7
+        }
+       ]
+      }
+     ],
+     "to": 689
+    }
+   ],
+   "spoken": [
+    {
+     "w": "what",
+     "f": 658
+    },
+    {
+     "w": "it",
+     "f": 660
+    },
+    {
+     "w": "means",
+     "f": 662
+    },
+    {
+     "w": "is",
+     "f": 673
+    },
+    {
+     "w": "that",
+     "f": 676
+    }
+   ],
+   "orig": 9,
+   "part": 0,
+   "chin": 0.4258
+  },
+  {
+   "n": 10,
+   "row": "10",
+   "id": "s10",
+   "code": "BODY",
+   "t0": 22.97,
+   "t1": 25.67,
+   "from": 689,
+   "dur": 81,
+   "speaker": "huberman",
+   "punch": 1.0,
+   "dark": false,
+   "behind": true,
+   "transitionIn": "blur",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": {
+    "t": "focus",
+    "f": 745,
+    "ms": 24888
+   },
+   "assets": [],
+   "labels": null,
+   "reason": "câu chốt luận điểm \"learn to focus\" → 1 từ đích có chiều sâu (chữ sau chủ thể, Rule Book 6.2 điểm 5), dòng dẫn đặt sát trên để mắt đọc một mạch",
+   "mau": "P01-A12",
+   "blocks": [
+    {
+     "from": 689,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "people",
+           "f": 691,
+           "ms": 23088
+          },
+          {
+           "t": "can",
+           "f": 706,
+           "ms": 23613
+          }
+         ],
+         "w100": 463.6
+        },
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "learn",
+           "f": 727,
+           "ms": 24291
+          }
+         ],
+         "w100": 219.4
+        },
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "to",
+           "f": 741,
+           "ms": 24768
+          }
+         ],
+         "w100": 84.5
+        }
+       ]
+      }
+     ],
+     "to": 770
+    }
+   ],
+   "spoken": [
+    {
+     "w": "people",
+     "f": 691
+    },
+    {
+     "w": "can",
+     "f": 706
+    },
+    {
+     "w": "learn",
+     "f": 727
+    },
+    {
+     "w": "to",
+     "f": 741
+    },
+    {
+     "w": "focus",
+     "f": 745
+    }
+   ],
+   "orig": 10,
+   "part": 1,
+   "chin": 0.4559
+  },
+  {
+   "n": 11,
+   "row": "11",
+   "id": "s11",
+   "code": "BODY",
+   "t0": 25.67,
+   "t1": 28.13,
+   "from": 770,
+   "dur": 74,
+   "speaker": "huberman",
+   "punch": 1.1,
+   "dark": false,
+   "behind": true,
+   "transitionIn": "blur",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": {
+    "t": "focus",
+    "f": 770,
+    "ms": null
+   },
+   "assets": [],
+   "labels": null,
+   "reason": "phần sau của câu chốt \"assistance\" → BODY, danh từ mang nghĩa mới là cụm nhấn; điểm cắt cùng cảnh máy trước \"and\" → đổi cỡ khung (N03)",
+   "mau": "P01-A12",
+   "blocks": [
+    {
+     "from": 770,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "and",
+           "f": 775,
+           "ms": 25895
+          },
+          {
+           "t": "they",
+           "f": 779,
+           "ms": 26020
+          },
+          {
+           "t": "can",
+           "f": 782,
+           "ms": 26135
+          },
+          {
+           "t": "get",
+           "f": 787,
+           "ms": 26295
+          }
+         ],
+         "w100": 703.2
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "assistance",
+           "f": 790,
+           "ms": 26395
+          }
+         ],
+         "w100": 442.9
+        }
+       ]
+      }
+     ],
+     "to": 818
+    },
+    {
+     "from": 818,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "in",
+           "f": 818,
+           "ms": 27340
+          },
+          {
+           "t": "doing",
+           "f": 821,
+           "ms": 27420
+          },
+          {
+           "t": "that,",
+           "f": 827,
+           "ms": 27640
+          }
+         ],
+         "w100": 526.9
+        }
+       ]
+      }
+     ],
+     "to": 844
+    }
+   ],
+   "spoken": [
+    {
+     "w": "and",
+     "f": 775
+    },
+    {
+     "w": "they",
+     "f": 779
+    },
+    {
+     "w": "can",
+     "f": 782
+    },
+    {
+     "w": "get",
+     "f": 787
+    },
+    {
+     "w": "assistance",
+     "f": 790
+    },
+    {
+     "w": "in",
+     "f": 818
+    },
+    {
+     "w": "doing",
+     "f": 821
+    },
+    {
+     "w": "that",
+     "f": 827
+    },
+    {
+     "w": "by",
+     "f": 834
+    }
+   ],
+   "orig": 10,
+   "part": 2,
+   "chin": 0.4758
+  },
+  {
+   "n": 12,
+   "row": "12",
+   "id": "s12",
+   "code": "FS4",
+   "t0": 28.13,
+   "t1": 30.63,
+   "from": 844,
+   "dur": 75,
+   "speaker": "huberman",
+   "punch": null,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "blur",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [
+    {
+     "id": "A03",
+     "desc": "dùng lại 3 mô hình phân tử"
+    }
+   ],
+   "labels": [
+    "dopamine",
+    "norepinephrine",
+    "epinephrine"
+   ],
+   "reason": "\"pushing on one of two ends or both\" là quan hệ hai đầu → FS4 nhiều nút; nhãn hai đầu theo lời gốc ngay sau \"both\" (tăng lượng chất / hạ ngưỡng, thiết kế v5 §2); mô-típ ngưỡng leo thang (khe hở hẹp dần)",
+   "mau": "P10-A13",
+   "blocks": [
+    {
+     "from": 844,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "pushing",
+           "f": 844,
+           "ms": 28200
+          },
+          {
+           "t": "on",
+           "f": 854,
+           "ms": 28540
+          }
+         ],
+         "w100": 443.2
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "1",
+           "f": 860,
+           "ms": 28740
+          },
+          {
+           "t": "of",
+           "f": 867,
+           "ms": 28960
+          }
+         ],
+         "w100": 127.9
+        },
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "2",
+           "f": 869,
+           "ms": 29040
+          },
+          {
+           "t": "ends",
+           "f": 875,
+           "ms": 29240
+          }
+         ],
+         "w100": 280.3
+        }
+       ]
+      }
+     ],
+     "to": 883
+    },
+    {
+     "from": 883,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "or",
+           "f": 883,
+           "ms": 29500
+          }
+         ],
+         "w100": 85.8
+        },
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "both",
+           "f": 892,
+           "ms": 29810
+          }
+         ],
+         "w100": 197.6
+        }
+       ]
+      }
+     ],
+     "to": 919
+    }
+   ],
+   "spoken": [
+    {
+     "w": "pushing",
+     "f": 844
+    },
+    {
+     "w": "on",
+     "f": 854
+    },
+    {
+     "w": "one",
+     "f": 860
+    },
+    {
+     "w": "of",
+     "f": 867
+    },
+    {
+     "w": "two",
+     "f": 869
+    },
+    {
+     "w": "ends",
+     "f": 875
+    },
+    {
+     "w": "or",
+     "f": 883
+    },
+    {
+     "w": "both",
+     "f": 892
+    }
+   ],
+   "orig": 11,
+   "part": 0,
+   "chin": null
+  },
+  {
+   "n": 13,
+   "row": "13",
+   "id": "s13",
+   "code": "BODY",
+   "t0": 30.63,
+   "t1": 31.7,
+   "from": 919,
+   "dur": 32,
+   "speaker": "huberman",
+   "punch": 1.2,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "blur",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "reason": "câu bản lề mở danh sách \"key steps\" → BODY, nhấn cụm mở chương; phóng 120% đánh dấu chương",
+   "mau": "P11-A08",
+   "blocks": [
+    {
+     "from": 919,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "here",
+           "f": 919,
+           "ms": 30658
+          },
+          {
+           "t": "are",
+           "f": 921,
+           "ms": 30773
+          },
+          {
+           "t": "the",
+           "f": 924,
+           "ms": 30853
+          }
+         ],
+         "w100": 506.7
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "key",
+           "f": 927,
+           "ms": 30983
+          },
+          {
+           "t": "steps",
+           "f": 932,
+           "ms": 31148
+          }
+         ],
+         "w100": 404.3
+        }
+       ]
+      }
+     ],
+     "to": 951
+    }
+   ],
+   "spoken": [
+    {
+     "w": "here",
+     "f": 918
+    },
+    {
+     "w": "are",
+     "f": 921
+    },
+    {
+     "w": "the",
+     "f": 924
+    },
+    {
+     "w": "key",
+     "f": 927
+    },
+    {
+     "w": "steps",
+     "f": 932
+    }
+   ],
+   "orig": 14,
+   "part": 0,
+   "chin": 0.4697
+  },
+  {
+   "n": 14,
+   "row": "14",
+   "id": "s14",
+   "code": "BR1",
+   "t0": 31.7,
+   "t1": 33.27,
+   "from": 951,
+   "dur": 47,
+   "speaker": "huberman",
+   "punch": null,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "blur",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [
+    {
+     "id": "A06",
+     "desc": "cận tay ghi chép dưới đèn, rõ nét đúng lúc \"focus\""
+    }
+   ],
+   "labels": null,
+   "reason": "\"focus\" là việc nhìn thấy được (tay ghi chép chăm chú) → BR1, hình rõ nét + vòng khoanh đáp lại hình mất nét dòng 03",
+   "mau": "P06-A10",
+   "blocks": [
+    {
+     "from": 951,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "you",
+           "f": 963,
+           "ms": 32170
+          },
+          {
+           "t": "need",
+           "f": 967,
+           "ms": 32313
+          },
+          {
+           "t": "to",
+           "f": 973,
+           "ms": 32513
+          }
+         ],
+         "w100": 490.2
+        },
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "focus",
+           "f": 977,
+           "ms": 32638
+          }
+         ],
+         "w100": 225.7
+        }
+       ]
+      }
+     ],
+     "to": 998
+    }
+   ],
+   "spoken": [
+    {
+     "w": "you",
+     "f": 963
+    },
+    {
+     "w": "need",
+     "f": 967
+    },
+    {
+     "w": "to",
+     "f": 973
+    },
+    {
+     "w": "focus",
+     "f": 977
+    }
+   ],
+   "orig": 15,
+   "part": 1,
+   "chin": null
+  },
+  {
+   "n": 15,
+   "row": "14b",
+   "id": "s14b",
+   "code": "BODY",
+   "t0": 33.27,
+   "t1": 34.8,
+   "from": 998,
+   "dur": 46,
+   "speaker": "huberman",
+   "punch": 1.0,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "blur",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "reason": "dòng mới v5 tách từ dòng 14: về mặt Huberman cho vế \"obviously, to learn\" vì clip 3,3 s quá dài và cần A-roll ≥ 50%; ba vế learn ← focus ← alert tăng dần 100 → 110 → 120%",
+   "mau": "P06-A07",
+   "blocks": [
+    {
+     "from": 998,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "to",
+           "f": 1021,
+           "ms": 34093
+          },
+          {
+           "t": "learn",
+           "f": 1022,
+           "ms": 34143
+          }
+         ],
+         "w100": 312.8
+        }
+       ]
+      }
+     ],
+     "to": 1044
+    }
+   ],
+   "spoken": [
+    {
+     "w": "obviously",
+     "f": 998
+    },
+    {
+     "w": "to",
+     "f": 1021
+    },
+    {
+     "w": "learn",
+     "f": 1022
+    }
+   ],
+   "orig": 15,
+   "part": 2,
+   "chin": 0.4169
+  },
+  {
+   "n": 16,
+   "row": "15",
+   "id": "s15",
+   "code": "BODY",
+   "t0": 34.8,
+   "t1": 36.5,
+   "from": 1044,
+   "dur": 51,
+   "speaker": "huberman",
+   "punch": 1.1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "blur",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "reason": "lời khuyên \"you need to be alert\" → BODY, nhấn \"alert\" (bước 2 của chuỗi focus ← alert)",
+   "mau": "P06-A07",
+   "blocks": [
+    {
+     "from": 1044,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "to",
+           "f": 1049,
+           "ms": 35037
+          },
+          {
+           "t": "focus,",
+           "f": 1052,
+           "ms": 35117
+          }
+         ],
+         "w100": 342.4
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "need",
+           "f": 1064,
+           "ms": 35547
+          },
+          {
+           "t": "to",
+           "f": 1068,
+           "ms": 35667
+          },
+          {
+           "t": "be",
+           "f": 1071,
+           "ms": 35762
+          }
+         ],
+         "w100": 450.0
+        },
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "alert",
+           "f": 1074,
+           "ms": 35872
+          }
+         ],
+         "w100": 199.3
+        }
+       ]
+      }
+     ],
+     "to": 1095
+    }
+   ],
+   "spoken": [
+    {
+     "w": "to",
+     "f": 1049
+    },
+    {
+     "w": "focus",
+     "f": 1052
+    },
+    {
+     "w": "you",
+     "f": 1062
+    },
+    {
+     "w": "need",
+     "f": 1064
+    },
+    {
+     "w": "to",
+     "f": 1068
+    },
+    {
+     "w": "be",
+     "f": 1071
+    },
+    {
+     "w": "alert",
+     "f": 1074
+    }
+   ],
+   "orig": 16,
+   "part": 0,
+   "chin": 0.4583
+  },
+  {
+   "n": 17,
+   "row": "16",
+   "id": "s16",
+   "code": "BODY",
+   "t0": 36.5,
+   "t1": 38.5,
+   "from": 1095,
+   "dur": 60,
+   "speaker": "huberman",
+   "punch": 1.2,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "blur",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "reason": "câu dẫn \"there are many things you can do\" → BODY; v5 nhấn \"many things\" (thiết kế §4): hứa nhiều cách trước khi vào cách đầu tiên",
+   "mau": "P08-A03",
+   "blocks": [
+    {
+     "from": 1095,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "to",
+           "f": 1101,
+           "ms": 36764
+          },
+          {
+           "t": "get",
+           "f": 1105,
+           "ms": 36910
+          },
+          {
+           "t": "alert,",
+           "f": 1109,
+           "ms": 37040
+          }
+         ],
+         "w100": 471.9
+        }
+       ]
+      }
+     ],
+     "to": 1124
+    },
+    {
+     "from": 1124,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "many",
+           "f": 1124,
+           "ms": 37540
+          },
+          {
+           "t": "things",
+           "f": 1127,
+           "ms": 37640
+          }
+         ],
+         "w100": 529.1
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "you",
+           "f": 1134,
+           "ms": 37860
+          },
+          {
+           "t": "can",
+           "f": 1139,
+           "ms": 38040
+          },
+          {
+           "t": "do",
+           "f": 1146,
+           "ms": 38275
+          }
+         ],
+         "w100": 456.1
+        }
+       ]
+      }
+     ],
+     "to": 1155
+    }
+   ],
+   "spoken": [
+    {
+     "w": "to",
+     "f": 1101
+    },
+    {
+     "w": "get",
+     "f": 1105
+    },
+    {
+     "w": "alert",
+     "f": 1109
+    },
+    {
+     "w": "there",
+     "f": 1121
+    },
+    {
+     "w": "are",
+     "f": 1124
+    },
+    {
+     "w": "many",
+     "f": 1124
+    },
+    {
+     "w": "things",
+     "f": 1127
+    },
+    {
+     "w": "you",
+     "f": 1134
+    },
+    {
+     "w": "can",
+     "f": 1139
+    },
+    {
+     "w": "do",
+     "f": 1146
+    }
+   ],
+   "orig": 17,
+   "part": 0,
+   "chin": 0.4463
+  },
+  {
+   "n": 18,
+   "row": "17",
+   "id": "s17",
+   "code": "BR1",
+   "t0": 38.5,
+   "t1": 40.73,
+   "from": 1155,
+   "dur": 67,
+   "speaker": "huberman",
+   "punch": null,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "blur",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [
+    {
+     "id": "A09",
+     "desc": "clip 1: người chạy máy trong phòng tập tối, quay lưng"
+    }
+   ],
+   "labels": null,
+   "reason": "\"Exercise\" là hành động nhìn thấy được → BR1; khung bám người tập gắn chữ \"better at learning\" vào người đang tập",
+   "mau": "P07-A21",
+   "blocks": [
+    {
+     "from": 1155,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "exercise",
+           "f": 1168,
+           "ms": 38995
+          },
+          {
+           "t": "makes",
+           "f": 1180,
+           "ms": 39402
+          },
+          {
+           "t": "you",
+           "f": 1198,
+           "ms": 40007
+          }
+         ],
+         "w100": 817.5
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "better",
+           "f": 1204,
+           "ms": 40187
+          },
+          {
+           "t": "at",
+           "f": 1210,
+           "ms": 40387
+          }
+         ],
+         "w100": 366.2
+        },
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "learning",
+           "f": 1215,
+           "ms": 40567
+          }
+         ],
+         "w100": 351.6
+        }
+       ]
+      }
+     ],
+     "to": 1222
+    }
+   ],
+   "spoken": [
+    {
+     "w": "exercise",
+     "f": 1168
+    },
+    {
+     "w": "makes",
+     "f": 1180
+    },
+    {
+     "w": "you",
+     "f": 1198
+    },
+    {
+     "w": "better",
+     "f": 1204
+    },
+    {
+     "w": "at",
+     "f": 1210
+    },
+    {
+     "w": "learning",
+     "f": 1215
+    }
+   ],
+   "orig": 21,
+   "part": 1,
+   "chin": null
+  },
+  {
+   "n": 19,
+   "row": "17b",
+   "id": "s17b",
+   "code": "BR1",
+   "t0": 40.73,
+   "t1": 42.63,
+   "from": 1222,
+   "dur": 57,
+   "speaker": "huberman",
+   "punch": null,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "blur",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [
+    {
+     "id": "A13",
+     "desc": "(v7 29/11) tay đặt quả tạ thứ 2 xuống thảm cạnh quả thứ 1, ngoài trời, không lộ mặt (lật ngang; tạ 2 chạm thảm lúc \"two\")"
+    }
+   ],
+   "labels": null,
+   "reason": "\"two reasons\" → 2 quả tạ = 2 vật đếm được, huy hiệu 1–2 trên tạ (v7: thay clip người chèo nhìn máy), số \"two\" viết \"2\" ở chữ dẫn, không nhấn vì clip chỉ nói lý do 1; phủ khoảng nghỉ S4 và đoạn dừng hình",
+   "mau": "P07-A21",
+   "blocks": [
+    {
+     "from": 1222,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "for",
+           "f": 1222,
+           "ms": 40807
+          },
+          {
+           "t": "2",
+           "f": 1234,
+           "ms": 41192
+          },
+          {
+           "t": "reasons",
+           "f": 1238,
+           "ms": 41317
+          }
+         ],
+         "w100": 533.8
+        }
+       ]
+      }
+     ],
+     "to": 1279
+    }
+   ],
+   "spoken": [
+    {
+     "w": "for",
+     "f": 1222
+    },
+    {
+     "w": "two",
+     "f": 1234
+    },
+    {
+     "w": "reasons",
+     "f": 1238
+    },
+    {
+     "w": "one",
+     "f": 1274
+    }
+   ],
+   "orig": 21,
+   "part": 2,
+   "chin": null
+  },
+  {
+   "n": 20,
+   "row": "18",
+   "id": "s18",
+   "code": "BODY",
+   "t0": 42.63,
+   "t1": 44.6,
+   "from": 1279,
+   "dur": 59,
+   "speaker": "huberman",
+   "punch": 1.1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "blur",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "reason": "thuật ngữ \"catecholamines\" → viên thuốc màu nhấn (BODY biến thể 2); \"One\" viết \"1.\"",
+   "mau": "P07-A04",
+   "blocks": [
+    {
+     "from": 1279,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "1.",
+           "f": 1279,
+           "ms": 42518
+          },
+          {
+           "t": "it",
+           "f": 1279,
+           "ms": 42713
+          },
+          {
+           "t": "increases",
+           "f": 1283,
+           "ms": 42833
+          }
+         ],
+         "w100": 516.0
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "the",
+           "f": 1299,
+           "ms": 43373
+          }
+         ],
+         "w100": 134.9
+        },
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "catecholamines",
+           "f": 1309,
+           "ms": 43713
+          }
+         ],
+         "w100": 675.8
+        }
+       ]
+      }
+     ],
+     "to": 1338
+    }
+   ],
+   "spoken": [
+    {
+     "w": "it",
+     "f": 1279
+    },
+    {
+     "w": "increases",
+     "f": 1283
+    },
+    {
+     "w": "the",
+     "f": 1299
+    },
+    {
+     "w": "catecholamines",
+     "f": 1309
+    }
+   ],
+   "orig": 22,
+   "part": 0,
+   "chin": 0.6887
+  },
+  {
+   "n": 21,
+   "row": "19",
+   "id": "s19",
+   "code": "FS4",
+   "t0": 44.6,
+   "t1": 47.23,
+   "from": 1338,
+   "dur": 79,
+   "speaker": "huberman",
+   "punch": null,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "blur",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [
+    {
+     "id": "A03",
+     "desc": "dùng lại 3 mô hình phân tử"
+    }
+   ],
+   "labels": [
+    "dopamine",
+    "norepinephrine",
+    "epinephrine"
+   ],
+   "reason": "liệt kê lại \"dopamine\", \"epinephrine\", \"norepinephrine\" sau \"increases\" → FS4 lặp thế giới dòng 07, từng chất phá vạch ngưỡng (khép ý \"threshold too high\")",
+   "mau": "P06-A03",
+   "blocks": [
+    {
+     "from": 1338,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "dopamine",
+           "f": 1341,
+           "ms": 44753
+          }
+         ],
+         "w100": 427.6
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "epinephrine",
+           "f": 1358,
+           "ms": 45327
+          }
+         ],
+         "w100": 489.3
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "norepinephrine",
+           "f": 1383,
+           "ms": 46163
+          }
+         ],
+         "w100": 625.6
+        }
+       ]
+      }
+     ],
+     "to": 1417
+    }
+   ],
+   "spoken": [
+    {
+     "w": "dopamine",
+     "f": 1341
+    },
+    {
+     "w": "epinephrine",
+     "f": 1358
+    },
+    {
+     "w": "and",
+     "f": 1380
+    },
+    {
+     "w": "norepinephrine",
+     "f": 1383
+    }
+   ],
+   "orig": 23,
+   "part": 0,
+   "chin": null
+  },
+  {
+   "n": 22,
+   "row": "20",
+   "id": "s20",
+   "code": "BR2",
+   "t0": 47.23,
+   "t1": 50.23,
+   "from": 1417,
+   "dur": 90,
+   "speaker": "huberman",
+   "punch": null,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "blur",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [
+    {
+     "id": "A12",
+     "desc": "người đấm bao hoặc nâng tạ ngược sáng, tông nâu ấm, không neon"
+    }
+   ],
+   "labels": null,
+   "reason": "có số \"45\" và \"75\" (minutes) của \"hard training\" → người tập nặng thật trên hình, số là chữ lớn nhất, 2 đường mảnh nối số với người (BR2); phủ điểm cắt cùng cảnh máy 49,30 s",
+   "mau": "P09-A02",
+   "blocks": [
+    {
+     "from": 1417,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "45–75",
+           "f": 1417,
+           "ms": 47298
+          }
+         ],
+         "w100": 274.8
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "minutes",
+           "f": 1450,
+           "ms": 48393
+          }
+         ],
+         "w100": 325.3
+        }
+       ]
+      }
+     ],
+     "to": 1507
+    },
+    {
+     "from": 1462,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "of",
+           "f": 1462,
+           "ms": 48793
+          }
+         ],
+         "w100": 83.3
+        },
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "hard",
+           "f": 1471,
+           "ms": 49093
+          },
+          {
+           "t": "training",
+           "f": 1483,
+           "ms": 49515
+          }
+         ],
+         "w100": 556.7
+        }
+       ]
+      }
+     ],
+     "to": 1507
+    }
+   ],
+   "spoken": [
+    {
+     "w": "45",
+     "f": 1417
+    },
+    {
+     "w": "to",
+     "f": 1436
+    },
+    {
+     "w": "75",
+     "f": 1438
+    },
+    {
+     "w": "minutes",
+     "f": 1450
+    },
+    {
+     "w": "of",
+     "f": 1462
+    },
+    {
+     "w": "hard",
+     "f": 1471
+    },
+    {
+     "w": "training",
+     "f": 1483
+    }
+   ],
+   "orig": 24,
+   "part": 0,
+   "chin": null
+  },
+  {
+   "n": 23,
+   "row": "21",
+   "id": "s21",
+   "code": "BODY",
+   "t0": 50.23,
+   "t1": 51.5,
+   "from": 1507,
+   "dur": 38,
+   "speaker": "huberman",
+   "punch": 1.0,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "blur",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "reason": "phủ định \"not taken to extreme\" → BODY, vật bị phủ định \"extreme\" là cụm nhấn; về mặt ngay sau lời để rời mặt còn 5,6 s",
+   "mau": "P08-A03",
+   "blocks": [
+    {
+     "from": 1507,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "not",
+           "f": 1515,
+           "ms": 50582
+          },
+          {
+           "t": "taken",
+           "f": 1520,
+           "ms": 50727
+          },
+          {
+           "t": "to",
+           "f": 1525,
+           "ms": 50887
+          }
+         ],
+         "w100": 497.8
+        },
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "extreme",
+           "f": 1528,
+           "ms": 51002
+          }
+         ],
+         "w100": 369.6
+        }
+       ]
+      }
+     ],
+     "to": 1545
+    }
+   ],
+   "spoken": [
+    {
+     "w": "not",
+     "f": 1515
+    },
+    {
+     "w": "taken",
+     "f": 1520
+    },
+    {
+     "w": "to",
+     "f": 1525
+    },
+    {
+     "w": "extreme",
+     "f": 1528
+    }
+   ],
+   "orig": 25,
+   "part": 0,
+   "chin": 0.6365
+  },
+  {
+   "n": 24,
+   "row": "22",
+   "id": "s22",
+   "code": "BR1",
+   "t0": 51.5,
+   "t1": 53.27,
+   "from": 1545,
+   "dur": 53,
+   "speaker": "huberman",
+   "punch": null,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "blur",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [
+    {
+     "id": "A14",
+     "desc": "(v7 29/11) chạy xong dội bình nước lạnh lên đầu giữa sân chạy, mặt cúi thấy rõ, không nhìn máy (cắt dọc 9:16 bám đầu từ 4K)"
+    }
+   ],
+   "labels": null,
+   "reason": "\"come out of that more alert\" là cảnh nhìn thấy được sau buổi tập → BR1; nước lạnh dội đầu = tỉnh táo nhìn thấy được (v7: thay clip người cúi nhìn máy); vòng chỉ đúng chỗ nước chạm; phủ điểm đổi cảnh máy 51,50 s",
+   "mau": "P07-A13",
+   "blocks": [
+    {
+     "from": 1545,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "you'll",
+           "f": 1549,
+           "ms": 51715
+          },
+          {
+           "t": "come",
+           "f": 1557,
+           "ms": 51952
+          },
+          {
+           "t": "out",
+           "f": 1560,
+           "ms": 52067
+          }
+         ],
+         "w100": 606.6
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "more",
+           "f": 1574,
+           "ms": 52547
+          }
+         ],
+         "w100": 224.4
+        },
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "alert",
+           "f": 1580,
+           "ms": 52737
+          }
+         ],
+         "w100": 199.3
+        }
+       ]
+      }
+     ],
+     "to": 1598
+    }
+   ],
+   "spoken": [
+    {
+     "w": "youre",
+     "f": 1549
+    },
+    {
+     "w": "going",
+     "f": 1551
+    },
+    {
+     "w": "to",
+     "f": 1554
+    },
+    {
+     "w": "come",
+     "f": 1557
+    },
+    {
+     "w": "out",
+     "f": 1560
+    },
+    {
+     "w": "of",
+     "f": 1564
+    },
+    {
+     "w": "that",
+     "f": 1567
+    },
+    {
+     "w": "more",
+     "f": 1574
+    },
+    {
+     "w": "alert",
+     "f": 1580
+    }
+   ],
+   "orig": 26,
+   "part": 0,
+   "chin": null
+  },
+  {
+   "n": 25,
+   "row": "23",
+   "id": "s23",
+   "code": "BR1",
+   "t0": 53.27,
+   "t1": 55.73,
+   "from": 1598,
+   "dur": 74,
+   "speaker": "huberman",
+   "punch": null,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "blur",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [
+    {
+     "id": "A11",
+     "desc": "cận da vai đẫm mồ hôi, sáng một bên, không lộ mặt"
+    }
+   ],
+   "labels": null,
+   "reason": "\"adrenaline in your body\" → cơ thể nhìn thấy được → BR1 (cụm 2 clip với dòng 22); vạch dẫn nối chất với cơ thể; viên thuốc M1 cho chất thứ 1 trong 3",
+   "mau": "P08-A11",
+   "blocks": [
+    {
+     "from": 1598,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "because:",
+           "f": 1598,
+           "ms": 53349
+          },
+          {
+           "t": "more",
+           "f": 1631,
+           "ms": 54427
+          }
+         ],
+         "w100": 614.9
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "adrenaline",
+           "f": 1636,
+           "ms": 54587
+          }
+         ],
+         "w100": 462.2
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "in",
+           "f": 1645,
+           "ms": 54887
+          },
+          {
+           "t": "your",
+           "f": 1654,
+           "ms": 55187
+          },
+          {
+           "t": "body",
+           "f": 1659,
+           "ms": 55367
+          }
+         ],
+         "w100": 507.6
+        }
+       ]
+      }
+     ],
+     "to": 1672
+    }
+   ],
+   "spoken": [
+    {
+     "w": "because",
+     "f": 1598
+    },
+    {
+     "w": "you",
+     "f": 1623
+    },
+    {
+     "w": "have",
+     "f": 1626
+    },
+    {
+     "w": "more",
+     "f": 1631
+    },
+    {
+     "w": "adrenaline",
+     "f": 1636
+    },
+    {
+     "w": "in",
+     "f": 1645
+    },
+    {
+     "w": "your",
+     "f": 1654
+    },
+    {
+     "w": "body",
+     "f": 1659
+    }
+   ],
+   "orig": 27,
+   "part": 0,
+   "chin": null
+  },
+  {
+   "n": 26,
+   "row": "24",
+   "id": "s24",
+   "code": "BODY",
+   "t0": 55.73,
+   "t1": 58.17,
+   "from": 1672,
+   "dur": 73,
+   "speaker": "huberman",
+   "punch": 1.1,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "blur",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "reason": "vế 2 của chuỗi \"more ... more ... more\" → nhãn viên thuốc trên BODY, cùng khuôn với vế 1 và 3",
+   "mau": "P10-A11",
+   "blocks": [
+    {
+     "from": 1672,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "more",
+           "f": 1682,
+           "ms": 56127
+          }
+         ],
+         "w100": 224.4
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "norepinephrine",
+           "f": 1687,
+           "ms": 56297
+          }
+         ],
+         "w100": 654.2
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "released",
+           "f": 1714,
+           "ms": 57207
+          },
+          {
+           "t": "in",
+           "f": 1720,
+           "ms": 57387
+          },
+          {
+           "t": "your",
+           "f": 1726,
+           "ms": 57607
+          },
+          {
+           "t": "brain",
+           "f": 1733,
+           "ms": 57822
+          }
+         ],
+         "w100": 883.7
+        }
+       ]
+      }
+     ],
+     "to": 1745
+    }
+   ],
+   "spoken": [
+    {
+     "w": "more",
+     "f": 1682
+    },
+    {
+     "w": "norepinephrine",
+     "f": 1687
+    },
+    {
+     "w": "being",
+     "f": 1710
+    },
+    {
+     "w": "released",
+     "f": 1714
+    },
+    {
+     "w": "in",
+     "f": 1720
+    },
+    {
+     "w": "your",
+     "f": 1726
+    },
+    {
+     "w": "brain",
+     "f": 1733
+    }
+   ],
+   "orig": 28,
+   "part": 0,
+   "chin": 0.4256
+  },
+  {
+   "n": 27,
+   "row": "25",
+   "id": "s25",
+   "code": "FS4",
+   "t0": 58.17,
+   "t1": 61.0,
+   "from": 1745,
+   "dur": 85,
+   "speaker": "huberman",
+   "punch": null,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "blur",
+   "softZoom": false,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [
+    {
+     "id": "A03",
+     "desc": "dùng lại 3 mô hình phân tử"
+    }
+   ],
+   "labels": [
+    "dopamine",
+    "norepinephrine",
+    "epinephrine"
+   ],
+   "reason": "vế 3 \"more dopamine\" là đỉnh của chuỗi \"more\" × 3 → FS4 lặp thế giới dòng 07/19, dopamine phá vạch cao nhất vì câu sau nói về dopamine",
+   "mau": "P06-A03",
+   "blocks": [
+    {
+     "from": 1745,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "more",
+           "f": 1756,
+           "ms": 58617
+          }
+         ],
+         "w100": 224.4
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "dopamine",
+           "f": 1765,
+           "ms": 58907
+          }
+         ],
+         "w100": 440.6
+        }
+       ]
+      }
+     ],
+     "to": 1830
+    }
+   ],
+   "spoken": [
+    {
+     "w": "and",
+     "f": 1754
+    },
+    {
+     "w": "more",
+     "f": 1756
+    },
+    {
+     "w": "dopamine",
+     "f": 1765
+    },
+    {
+     "w": "being",
+     "f": 1777
+    },
+    {
+     "w": "released",
+     "f": 1784
+    },
+    {
+     "w": "in",
+     "f": 1793
+    },
+    {
+     "w": "your",
+     "f": 1800
+    },
+    {
+     "w": "brain",
+     "f": 1806
+    }
+   ],
+   "orig": 29,
+   "part": 0,
+   "chin": null
+  },
+  {
+   "n": 28,
+   "row": "26",
+   "id": "s26",
+   "code": "BODY",
+   "t0": 61.0,
+   "t1": 64.6,
+   "from": 1830,
+   "dur": 108,
+   "speaker": "huberman",
+   "punch": 1.0,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "blur",
+   "softZoom": true,
+   "kind": null,
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "reason": "kết luận cuối \"critical component for learning\" → BODY khép vòng với hook: hỏi \"memory & focus?\" → đáp \"learning.\" cùng hình khối, cỡ, cách hiện",
+   "mau": "P06-A28",
+   "blocks": [
+    {
+     "from": 1830,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "dopamine",
+           "f": 1834,
+           "ms": 61185
+          },
+          {
+           "t": "is",
+           "f": 1858,
+           "ms": 62015
+          }
+         ],
+         "w100": 504.6
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "a",
+           "f": 1862,
+           "ms": 62130
+          }
+         ],
+         "w100": 55.1
+        },
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "critical",
+           "f": 1864,
+           "ms": 62200
+          },
+          {
+           "t": "component",
+           "f": 1875,
+           "ms": 62560
+          }
+         ],
+         "w100": 795.9
+        }
+       ]
+      }
+     ],
+     "to": 1885
+    },
+    {
+     "from": 1885,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "for",
+           "f": 1885,
+           "ms": 62895
+          }
+         ],
+         "w100": 116.1
+        }
+       ]
+      },
+      {
+       "segs": [
+        {
+         "role": "accent",
+         "words": [
+          {
+           "t": "learning.",
+           "f": 1897,
+           "ms": 63300
+          }
+         ],
+         "w100": 371.2
+        }
+       ]
+      }
+     ],
+     "to": 1938
+    }
+   ],
+   "spoken": [
+    {
+     "w": "and",
+     "f": 1829
+    },
+    {
+     "w": "dopamine",
+     "f": 1834
+    },
+    {
+     "w": "is",
+     "f": 1858
+    },
+    {
+     "w": "a",
+     "f": 1862
+    },
+    {
+     "w": "critical",
+     "f": 1864
+    },
+    {
+     "w": "component",
+     "f": 1875
+    },
+    {
+     "w": "for",
+     "f": 1885
+    },
+    {
+     "w": "learning",
+     "f": 1897
+    },
+    {
+     "w": "okay",
+     "f": 1927
+    }
+   ],
+   "orig": 30,
+   "part": 0,
+   "chin": 0.4174
+  },
+  {
+   "n": 29,
+   "row": "27",
+   "id": "s27",
+   "code": "TRANS",
+   "t0": 64.6,
+   "t1": 67.1,
+   "from": 1938,
+   "dur": 75,
+   "speaker": null,
+   "punch": null,
+   "dark": false,
+   "behind": false,
+   "transitionIn": "blur",
+   "softZoom": false,
+   "kind": "cta",
+   "card": null,
+   "ghost": null,
+   "assets": [],
+   "labels": null,
+   "reason": "T07 bắt buộc có thẻ kết của anh, thiết kế từ nền + font + màu nhấn của chính video; nội dung \"Follow for more\" là GIỮ CHỖ, anh đưa nội dung thật; không chép thẻ kết của kênh nguồn",
+   "mau": "P11-A03",
+   "blocks": [
+    {
+     "from": 1938,
+     "lines": [
+      {
+       "segs": [
+        {
+         "role": "lead",
+         "words": [
+          {
+           "t": "Follow",
+           "f": 1938,
+           "ms": 64315
+          },
+          {
+           "t": "for",
+           "f": 1938,
+           "ms": 64315
+          },
+          {
+           "t": "more",
+           "f": 1938,
+           "ms": 64315
+          }
+         ],
+         "w100": 643.8
+        }
+       ]
+      }
+     ],
+     "to": 2013
+    }
+   ],
+   "spoken": [],
+   "orig": 31,
+   "part": 0,
+   "chin": null
+  }
+ ]
+}

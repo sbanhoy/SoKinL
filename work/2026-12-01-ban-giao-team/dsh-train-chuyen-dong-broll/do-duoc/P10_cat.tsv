@@ -1,0 +1,69 @@
+#video	/Users/luongthanhvanlong/VScode/Content Creater/skills/minimal-talking-head/Reference folder/ref_39.mp4
+#lenh	fps=15.0 rong=180 crop=None nguong=0.035 k=3.0
+#loai	stt	t0_s	t1_s	dai_s	vao	nhan
+khoi	1	0.00	0.13	0.13	dau	aroll
+khoi	2	0.13	0.40	0.27	vao-mem	aroll
+khoi	3	0.40	2.33	1.93	chuyen-dan	aroll
+khoi	4	2.33	3.87	1.53	vao-mem	aroll
+khoi	5	3.87	4.67	0.80	cung	aroll
+khoi	6	4.67	7.27	2.60	cung	aroll
+khoi	7	7.27	10.20	2.93	vao-mem	quay-that
+khoi	8	10.20	12.80	2.60	cung	quay-that
+khoi	9	12.80	14.20	1.40	cung	quay-that
+khoi	10	14.20	16.07	1.87	mem-2-dau	quay-that
+khoi	11	16.07	17.80	1.73	cung	aroll
+khoi	12	17.80	19.80	2.00	cung	quay-that
+khoi	13	19.80	23.00	3.20	mem-2-dau	aroll
+khoi	14	23.00	23.87	0.87	cung	aroll
+khoi	15	23.87	25.60	1.73	cung	aroll
+khoi	16	25.60	31.07	5.47	cung	aroll
+khoi	17	31.07	32.00	0.93	cung	do-hoa
+#loai	t_s	cach	doi_khung	kieu	d
+su_kien	0.13	nhoe	1	vao-mem	0.041
+su_kien	0.40	dan	1	chuyen-dan	0.049
+su_kien	2.33	dinh	1	vao-mem	0.301
+su_kien	3.87	dinh	1	cung	0.174
+su_kien	4.67	dinh	1	cung	0.347
+su_kien	7.27	dinh	1	vao-mem	0.323
+su_kien	10.20	dinh	1	cung	0.241
+su_kien	12.80	dinh	1	cung	0.222
+su_kien	14.20	dinh	1	mem-2-dau	0.204
+su_kien	16.07	dinh	1	cung	0.315
+su_kien	17.20	nhoe	0	cung	0.012
+su_kien	17.80	dinh	1	cung	0.340
+su_kien	19.80	dinh	1	mem-2-dau	0.320
+su_kien	22.07	nhoe	0	cung	0.015
+su_kien	23.00	dinh	1	cung	0.230
+su_kien	23.87	dinh	1	cung	0.195
+su_kien	25.60	dinh	1	cung	0.200
+su_kien	31.07	dinh	1	cung	0.248
+tom	thoi_luong_do	32.0	s
+tom	so_diem_cat	16	điểm (đổi hình thật)
+tom	so_nhoe_tai_cho	2	lần nhoè/nháy mà hình không đổi
+tom	cat_moi_phut	30.0	điểm/phút
+tom	khoi_trung_vi	1.73	s
+tom	khoi_p10	0.59	s
+tom	khoi_p90	3.04	s
+tom	khoi_dai_nhat	5.47	s
+tom	khoi_dai_nhat_luc	25.6	s
+tom	ti_le_cat_cung	62.5	% điểm cắt
+tom	dem_cung	10	điểm
+tom	dem_vao-mem	3	điểm
+tom	dem_ra-mem	0	điểm
+tom	dem_mem-2-dau	2	điểm
+tom	dem_chuyen-dan	1	điểm
+tom	aroll_so_khoi	11	khối
+tom	aroll_tong	20.27	s
+tom	aroll_ti_le	63.3	% thời lượng
+tom	aroll_khoi_trung_vi	1.73	s
+tom	aroll_khoi_dai_nhat	5.47	s
+tom	do-hoa_so_khoi	1	khối
+tom	do-hoa_tong	0.93	s
+tom	do-hoa_ti_le	2.9	% thời lượng
+tom	do-hoa_khoi_trung_vi	0.93	s
+tom	do-hoa_khoi_dai_nhat	0.93	s
+tom	quay-that_so_khoi	5	khối
+tom	quay-that_tong	10.8	s
+tom	quay-that_ti_le	33.8	% thời lượng
+tom	quay-that_khoi_trung_vi	2.0	s
+tom	quay-that_khoi_dai_nhat	2.93	s

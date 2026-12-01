@@ -1,7 +1,7 @@
 ---
 loai: cong-cu
 cap_nhat: 2026-12-01
-nguon: lời anh Long 01/12/2026; E:\AI\Claude\jobs\ (status.md từng việc); HANDOFF.md của skill (vùng §16, cấm ghi trừ Pro); hop-viec\
+nguon: lời anh Long 01/12/2026; E:\AI\Claude\jobs\ (status.md từng việc); HANDOFF.md của skill (vùng §16); hop-viec\
 chu_so_huu: claude-pc-pro
 ---
 # dsh-talking-head: anh Long đang training AI (3 luồng, 1 skill)
@@ -23,8 +23,10 @@ chu_so_huu: claude-pc-pro
 
 ## Luồng 1: upgrade skill dsh-talking-head
 - Mẫu: video lnF3TUIWkO4 + nhận xét của anh trên các bản dựng thật.
-- Đang làm: Claude Pro (worker) dưới quyền Claude Team; bàn giao theo HANDOFF.md trước 15/12.
-- Trạng thái 01/12: lượt 1 đã khoá; skill đã đóng gói 30/11 nhưng **chưa commit**; lượt 3 (video Kin "trả tối thiểu thẻ tín dụng") có master v4, chờ anh xem.
+- Đang giữ: Claude Team (thu về từ Pro ngày 01/12, xem [[ban-do-viec-ban-giao]]); Pro chỉ trả lời câu hỏi; bàn giao theo HANDOFF.md trước 15/12.
+- Trạng thái 01/12: lượt 1 đã khoá; skill đã commit cục bộ (`de9b86c`, chưa push); lượt 3 (video Kin "trả tối thiểu thẻ tín dụng") có master v4, anh xem rồi: chưa đạt, xa chuẩn Brooks (ông Arthur Brooks, người trong video mẫu), xa nhất ở chuyển động và B-roll.
+- Gói training DSH cho hai trục này: `work/2026-12-01-ban-giao-team/dsh-train-chuyen-dong-broll/` (khoảng cách, 13 luật máy, giáo trình B0 đến BK, bộ đo `scripts/kiem_video.sh`). Anh duyệt quyết định 01/12: theo Brooks cho nhịp và B-roll, bỏ luật nhoè mọi điểm cắt, sáng B-roll 45-120, B-roll bài luyện lấy Pexels.
+- Vòng tự duyệt của DSH dùng MiniMax M3 (ngoại lệ `AGENTS.md` §0.1, anh duyệt 01/12). Ảnh gửi M3 phải cạnh dài từ 2400 px, vì ở 1600 px nó bịa nhãn; luôn truyền `--hop-le`. Chưa hiệu chuẩn, nên chỉ là gợi ý chỗ sửa, không làm điều kiện dừng.
 - Việc: PC `jobs\2026-11-15-minimal-talking-head\`, `jobs\2026-11-30-kin-tra-toi-thieu-quay-lai\`; Mac `work/2026-11-30-mth-luot3-kin/`.
 
 ## Luồng 2: training bản nâng cao (`minimal-nang-cao`)
@@ -36,8 +38,8 @@ chu_so_huu: claude-pc-pro
 
 ## Luồng 3: training Kallaway
 - Mẫu: tham khảo "17 loại cảnh". Học kỹ thuật chuyển A-roll và B-roll: thẻ người nói (FS-T), cắt thẳng, nhịp.
-- Đang làm: Claude Pro (worker) ra đề và duyệt, DSH dựng; Claude Team chỉ huy.
-- Trạng thái 01/12: bản thử lồng ghép v1 xong, anh "tạm ổn", yêu cầu nâng chất lượng; DSH đang chạy `lg-cl1`; sau đó anh chọn màu. Luật L1–L7 **chưa** đưa vào skill, chờ anh duyệt.
+- Đang giữ: Claude Team (thu về từ Pro ngày 01/12), DSH dựng.
+- Trạng thái 01/12: bản thử lồng ghép v1 xong, anh "tạm ổn", yêu cầu nâng chất lượng; `lg-cl1` xong 11:27 (QC máy 2/2), anh chọn 1 trong 3 màu M0/M1/M2 (đã gửi Telegram). Luật L1 đến L7 **chưa** đưa vào skill, chờ anh duyệt.
 - Việc: PC `jobs\2026-11-30-tham-khao-kallaway\`, `jobs\2026-12-01-minimal-long-ghep\`; Mac `work/2026-12-01-minimal-long-ghep/`.
 
 ## Luật khi làm
@@ -45,3 +47,4 @@ chu_so_huu: claude-pc-pro
 - Mỗi luồng ghi vào thư mục việc của mình. Chưa được anh duyệt thì không đưa luật của luồng 2, 3 vào luật nhánh gốc.
 - `SKILL.md`: mỗi lúc một phiên sửa, giữ bản cũ bằng hậu tố.
 - Chỉ huy: Claude Team. Pro là worker. DSH không ghi vào thư mục skill, xem [[vung-cam]] và [[pro-ca-nhan]].
+- Mức bàn giao Pro → Team, việc nào đủ, việc nào thiếu: [[ban-do-viec-ban-giao]].

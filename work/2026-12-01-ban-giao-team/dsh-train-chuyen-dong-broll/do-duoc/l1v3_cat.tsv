@@ -1,0 +1,108 @@
+#video	/Users/luongthanhvanlong/VScode/Content Creater/skills/minimal-talking-head/luot1-ban-giao/output/final_master_1080x1920.v3.mp4
+#lenh	fps=15.0 rong=180 crop=None nguong=0.035 k=3.0
+#loai	stt	t0_s	t1_s	dai_s	vao	nhan
+khoi	1	0.00	2.93	2.93	dau	aroll
+khoi	2	2.93	5.40	2.47	vao-mem	aroll
+khoi	3	5.40	7.67	2.27	vao-mem	quay-that
+khoi	4	7.67	11.20	3.53	vao-mem	aroll
+khoi	5	11.20	11.93	0.73	vao-mem	quay-that
+khoi	6	11.93	13.67	1.73	vao-mem	quay-that
+khoi	7	13.67	15.73	2.07	vao-mem	aroll
+khoi	8	15.73	15.93	0.20	cung	aroll
+khoi	9	15.93	18.40	2.47	vao-mem	do-hoa
+khoi	10	18.40	20.73	2.33	cung	do-hoa
+khoi	11	20.73	21.87	1.13	mem-2-dau	quay-that
+khoi	12	21.87	23.00	1.13	vao-mem	aroll
+khoi	13	23.00	24.67	1.67	vao-mem	aroll
+khoi	14	24.67	25.67	1.00	cung	aroll
+khoi	15	25.67	28.13	2.47	cung	aroll
+khoi	16	28.13	28.73	0.60	cung	do-hoa
+khoi	17	28.73	29.80	1.07	cung	do-hoa
+khoi	18	29.80	30.67	0.87	cung	do-hoa
+khoi	19	30.67	31.73	1.07	vao-mem	aroll
+khoi	20	31.73	33.27	1.53	cung	quay-that
+khoi	21	33.27	34.80	1.53	vao-mem	aroll
+khoi	22	34.80	36.53	1.73	vao-mem	aroll
+khoi	23	36.53	38.53	2.00	vao-mem	aroll
+khoi	24	38.53	40.73	2.20	vao-mem	quay-that
+khoi	25	40.73	42.67	1.93	vao-mem	quay-that
+khoi	26	42.67	44.60	1.93	vao-mem	aroll
+khoi	27	44.60	47.27	2.67	vao-mem	do-hoa
+khoi	28	47.27	50.27	3.00	vao-mem	do-hoa
+khoi	29	50.27	51.53	1.27	vao-mem	aroll
+khoi	30	51.53	53.27	1.73	vao-mem	quay-that
+khoi	31	53.27	55.73	2.47	vao-mem	quay-that
+khoi	32	55.73	58.20	2.47	vao-mem	aroll
+khoi	33	58.20	58.93	0.73	vao-mem	do-hoa
+khoi	34	58.93	61.00	2.07	cung	do-hoa
+khoi	35	61.00	64.60	3.60	vao-mem	aroll
+khoi	36	64.60	67.13	2.53	vao-mem	do-hoa
+#loai	t_s	cach	doi_khung	kieu	d
+su_kien	2.93	dinh	1	vao-mem	0.148
+su_kien	5.40	dinh	1	vao-mem	0.158
+su_kien	7.67	dinh	1	vao-mem	0.138
+su_kien	11.20	dinh	1	vao-mem	0.184
+su_kien	11.93	nhoe	1	vao-mem	0.042
+su_kien	13.67	dinh	1	vao-mem	0.208
+su_kien	15.73	dinh	1	cung	0.045
+su_kien	15.93	dinh	1	vao-mem	0.620
+su_kien	18.40	dinh	1	cung	0.049
+su_kien	20.73	dinh	1	mem-2-dau	0.539
+su_kien	21.87	dinh	1	vao-mem	0.180
+su_kien	23.00	dinh	1	vao-mem	0.150
+su_kien	24.67	dinh	1	cung	0.049
+su_kien	25.67	dinh	1	cung	0.039
+su_kien	28.13	dinh	1	cung	0.683
+su_kien	28.73	dinh	1	cung	0.045
+su_kien	29.80	dinh	1	cung	0.036
+su_kien	30.67	dinh	1	vao-mem	0.621
+su_kien	31.73	dinh	1	cung	0.199
+su_kien	33.27	dinh	1	vao-mem	0.156
+su_kien	34.80	dinh	1	vao-mem	0.065
+su_kien	36.53	dinh	1	vao-mem	0.074
+su_kien	38.53	dinh	1	vao-mem	0.159
+su_kien	40.73	dinh	1	vao-mem	0.118
+su_kien	42.67	dinh	1	vao-mem	0.150
+su_kien	44.60	dinh	1	vao-mem	0.560
+su_kien	47.27	dinh	1	vao-mem	0.696
+su_kien	50.27	dinh	1	vao-mem	0.158
+su_kien	51.53	dinh	1	vao-mem	0.180
+su_kien	53.27	dinh	1	vao-mem	0.113
+su_kien	55.73	dinh	1	vao-mem	0.132
+su_kien	58.20	dinh	1	vao-mem	0.631
+su_kien	58.93	dinh	1	cung	0.042
+su_kien	61.00	dinh	1	vao-mem	0.657
+su_kien	64.60	dinh	1	vao-mem	0.689
+tom	thoi_luong_do	67.13	s
+tom	so_diem_cat	35	điểm (đổi hình thật)
+tom	so_nhoe_tai_cho	0	lần nhoè/nháy mà hình không đổi
+tom	cat_moi_phut	31.3	điểm/phút
+tom	khoi_trung_vi	1.93	s
+tom	khoi_p10	0.8	s
+tom	khoi_p90	2.8	s
+tom	khoi_dai_nhat	3.6	s
+tom	khoi_dai_nhat_luc	61.0	s
+tom	ti_le_cat_cung	25.7	% điểm cắt
+tom	dem_cung	9	điểm
+tom	dem_vao-mem	25	điểm
+tom	dem_ra-mem	0	điểm
+tom	dem_mem-2-dau	1	điểm
+tom	dem_chuyen-dan	0	điểm
+tom	aroll_so_khoi	17	khối
+tom	aroll_tong	33.07	s
+tom	aroll_ti_le	49.3	% thời lượng
+tom	aroll_khoi_trung_vi	1.93	s
+tom	aroll_khoi_dai_nhat	3.6	s
+tom	do-hoa_so_khoi	10	khối
+tom	do-hoa_tong	18.33	s
+tom	do-hoa_ti_le	27.3	% thời lượng
+tom	do-hoa_khoi_trung_vi	2.2	s
+tom	do-hoa_khoi_dai_nhat	3.0	s
+tom	quay-that_so_khoi	9	khối
+tom	quay-that_tong	15.73	s
+tom	quay-that_ti_le	23.4	% thời lượng
+tom	quay-that_khoi_trung_vi	1.73	s
+tom	quay-that_khoi_dai_nhat	2.47	s
+tom	moc_chuan_so	28	mốc
+tom	do_phu	100.0	% mốc thật bắt được
+tom	do_chinh_xac	80.0	% điểm dò trùng mốc thật

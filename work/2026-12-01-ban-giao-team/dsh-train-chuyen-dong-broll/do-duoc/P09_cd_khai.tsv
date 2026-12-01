@@ -1,0 +1,157 @@
+#video	/Users/luongthanhvanlong/VScode/Content Creater/skills/minimal-talking-head/Reference folder/ref_30.mp4
+#lenh	cua_so=0.4s buoc=0.2s fps=15.0 rong=180 nguong zoom=1.0%/s lia=1.5%H/s rieng=4.0%H/s vung=3.0%
+#loai	t_s	zoom_%/s	lia_%H/s	rieng_p90_%H/s	vung_%	co_cd	dau_x_%	dau_y_%	mat_rong_%
+cs	0.40	-0.04	0.01	8.86	43.14	1	nan	nan	nan
+cs	0.60	-0.05	0.01	3.71	7.86	1	nan	nan	nan
+cs	0.80	-0.04	0.02	6.48	24.47	1	nan	nan	nan
+cs	1.00	-0.07	0.02	5.72	22.77	1	nan	nan	nan
+cs	1.20	-0.03	0.03	3.41	5.09	1	nan	nan	nan
+cs	1.40	0.00	0.01	1.31	0.00	0	nan	nan	nan
+cs	2.40	-0.49	1.98	1.88	0.00	1	nan	nan	nan
+cs	3.00	-0.11	0.03	8.44	39.75	1	nan	nan	nan
+cs	3.20	-0.08	0.03	4.28	13.08	1	nan	nan	nan
+cs	3.40	-0.06	0.04	2.86	7.42	1	nan	nan	nan
+cs	3.60	-0.05	0.03	1.85	5.28	1	nan	nan	nan
+cs	4.60	-0.04	0.01	4.59	14.03	1	nan	nan	nan
+cs	4.80	-0.12	0.03	2.58	5.28	1	nan	nan	nan
+cs	5.00	-0.28	0.11	2.60	5.53	1	nan	nan	nan
+cs	5.20	-0.20	0.05	1.76	0.94	0	nan	nan	nan
+cs	5.40	0.03	0.04	1.66	0.75	0	nan	nan	nan
+cs	5.60	-0.05	0.07	2.30	6.23	1	nan	nan	nan
+cs	5.80	-0.07	0.04	2.67	7.86	1	nan	nan	nan
+cs	6.00	-0.11	0.04	1.72	0.44	0	nan	nan	nan
+cs	6.20	0.01	0.07	1.45	0.00	0	nan	nan	nan
+cs	6.40	0.04	0.04	2.10	4.53	1	nan	nan	nan
+cs	6.60	-0.02	0.04	3.99	9.94	1	nan	nan	nan
+cs	6.80	0.02	0.06	2.02	0.88	0	nan	nan	nan
+cs	7.00	0.01	0.04	5.17	18.43	1	nan	nan	nan
+cs	7.20	-0.02	0.05	3.00	4.28	1	nan	nan	nan
+cs	7.40	0.01	0.07	3.90	8.93	1	nan	nan	nan
+cs	7.60	0.04	0.07	0.96	0.19	0	nan	nan	nan
+cs	8.60	0.02	0.02	4.67	15.22	1	nan	nan	nan
+cs	8.80	0.03	0.03	5.77	15.60	1	nan	nan	nan
+cs	9.00	-0.06	0.03	6.50	22.08	1	nan	nan	nan
+cs	10.00	-0.11	0.09	2.25	6.16	1	nan	nan	nan
+cs	10.20	0.01	0.02	7.75	18.81	1	nan	nan	nan
+cs	10.40	-0.04	0.03	8.34	22.14	1	nan	nan	nan
+cs	12.00	0.00	0.00	0.01	0.00	0	nan	nan	nan
+cs	12.60	0.00	0.00	0.00	0.00	0	nan	nan	nan
+cs	13.20	-0.03	0.01	4.67	15.09	1	nan	nan	nan
+cs	13.40	-0.07	0.02	5.03	13.46	1	nan	nan	nan
+cs	13.60	-0.07	0.04	3.65	5.79	1	nan	nan	nan
+cs	13.80	-0.08	0.04	6.66	18.81	1	nan	nan	nan
+cs	14.00	-0.09	0.03	8.96	17.04	1	nan	nan	nan
+cs	14.60	-0.06	0.03	4.47	11.19	1	nan	nan	nan
+cs	14.80	-0.01	0.02	4.41	13.27	1	nan	nan	nan
+cs	15.00	-0.03	0.02	2.17	4.91	1	nan	nan	nan
+cs	15.20	0.02	0.04	5.30	15.79	1	nan	nan	nan
+cs	15.80	-0.00	0.02	1.70	0.00	0	nan	nan	nan
+cs	16.00	-0.01	0.02	5.90	18.49	1	nan	nan	nan
+cs	16.20	-0.02	0.01	3.30	4.97	1	nan	nan	nan
+cs	16.40	-0.05	0.03	2.00	2.33	0	nan	nan	nan
+cs	16.60	-0.01	0.02	7.12	15.72	1	nan	nan	nan
+cs	17.20	-0.05	2.30	1.90	0.06	1	nan	nan	nan
+cs	17.40	-0.20	1.82	1.55	0.06	1	nan	nan	nan
+cs	17.60	-0.13	1.37	1.19	0.00	0	nan	nan	nan
+cs	17.80	-0.09	1.08	0.96	0.00	0	nan	nan	nan
+cs	18.00	-0.05	0.71	0.76	2.14	0	nan	nan	nan
+cs	18.20	-0.12	0.35	0.41	0.38	0	nan	nan	nan
+cs	18.40	-0.12	0.25	0.39	2.26	0	nan	nan	nan
+cs	18.60	-0.08	0.24	0.39	0.50	0	nan	nan	nan
+cs	18.80	-0.06	0.17	0.53	1.01	0	nan	nan	nan
+cs	19.00	-0.06	0.09	0.38	0.38	0	nan	nan	nan
+cs	19.20	-0.10	0.08	0.57	0.06	0	nan	nan	nan
+cs	20.20	-11.44	0.09	3.53	8.43	1	nan	nan	nan
+cs	20.40	-8.89	0.03	3.52	6.79	1	nan	nan	nan
+cs	20.60	-5.22	0.02	2.18	6.04	1	nan	nan	nan
+cs	20.80	-3.41	0.01	1.36	3.08	1	nan	nan	nan
+cs	21.00	-2.20	0.04	0.83	1.07	1	nan	nan	nan
+cs	21.20	-1.51	0.04	0.59	0.44	1	nan	nan	nan
+cs	21.40	-0.78	0.04	0.32	0.06	0	nan	nan	nan
+cs	21.60	-0.35	0.03	0.38	5.03	1	nan	nan	nan
+cs	21.80	-0.23	0.02	0.51	6.29	1	nan	nan	nan
+cs	22.00	-0.19	0.01	0.16	0.00	0	nan	nan	nan
+cs	22.20	-0.10	0.01	0.10	0.00	0	nan	nan	nan
+cs	22.80	-0.04	0.01	6.67	27.11	1	nan	nan	nan
+cs	23.00	-0.05	0.01	5.69	19.56	1	nan	nan	nan
+cs	23.20	-0.05	0.01	5.78	19.69	1	nan	nan	nan
+cs	23.40	-0.06	0.02	2.94	2.26	0	nan	nan	nan
+cs	23.60	-0.12	0.04	1.99	0.69	0	nan	nan	nan
+cs	23.80	-0.16	0.07	2.25	0.13	0	nan	nan	nan
+cs	24.00	-0.08	0.08	2.33	0.00	0	nan	nan	nan
+cs	24.20	-0.02	0.06	1.73	0.00	0	nan	nan	nan
+cs	25.00	-0.08	0.02	12.00	55.72	1	nan	nan	nan
+cs	25.20	-0.09	0.02	3.13	1.19	0	nan	nan	nan
+cs	25.40	-0.22	0.09	0.45	1.19	0	nan	nan	nan
+cs	26.00	0.01	0.06	4.31	11.01	1	nan	nan	nan
+cs	26.20	0.02	0.05	2.59	4.03	1	nan	nan	nan
+cs	26.40	-0.01	0.05	7.41	16.60	1	nan	nan	nan
+cs	26.60	0.01	0.07	10.06	19.50	1	nan	nan	nan
+cs	26.80	0.04	0.04	8.69	17.92	1	nan	nan	nan
+cs	27.40	-0.05	0.02	2.52	3.77	1	nan	nan	nan
+cs	27.60	0.01	0.04	6.38	27.42	1	nan	nan	nan
+cs	27.80	0.02	0.06	8.63	22.33	1	nan	nan	nan
+cs	28.00	-0.00	0.05	5.37	23.52	1	nan	nan	nan
+cs	28.20	-0.00	0.05	6.72	19.69	1	nan	nan	nan
+cs	28.40	0.05	0.13	1.94	0.13	0	nan	nan	nan
+cs	29.80	-0.18	0.00	11.80	23.71	1	nan	nan	nan
+cs	30.00	-0.73	0.09	3.52	2.58	0	nan	nan	nan
+cs	30.20	-0.35	0.02	0.81	0.00	0	nan	nan	nan
+cs	30.40	-0.18	0.02	0.14	0.00	0	nan	nan	nan
+cs	31.00	0.00	0.01	7.70	29.87	1	nan	nan	nan
+cs	31.20	0.05	0.03	6.54	18.81	1	nan	nan	nan
+cs	31.40	-0.00	0.03	4.68	12.20	1	nan	nan	nan
+cs	31.60	0.01	0.06	6.04	15.09	1	nan	nan	nan
+cs	31.80	0.07	0.06	2.53	0.88	0	nan	nan	nan
+cs	32.00	-0.05	0.07	1.53	0.44	0	nan	nan	nan
+cs	32.20	0.04	0.06	1.06	0.00	0	nan	nan	nan
+cs	32.80	0.01	0.00	4.99	11.76	1	nan	nan	nan
+cs	33.00	-0.00	0.00	6.83	15.28	1	nan	nan	nan
+cs	33.20	-0.01	0.01	4.27	15.47	1	nan	nan	nan
+cs	33.40	-0.03	0.02	1.86	5.28	1	nan	nan	nan
+cs	33.60	-0.05	0.05	0.58	0.19	0	nan	nan	nan
+cs	33.80	-0.07	0.05	0.31	0.57	0	nan	nan	nan
+cs	34.00	-0.02	0.01	0.52	5.91	1	nan	nan	nan
+cs	34.20	-0.00	0.00	1.00	7.23	1	nan	nan	nan
+cs	34.40	-0.00	0.01	0.17	1.32	0	nan	nan	nan
+cs	35.00	0.01	0.02	1.14	0.00	0	nan	nan	nan
+cs	35.20	0.10	0.05	0.86	0.00	0	nan	nan	nan
+cs	35.40	0.08	0.05	1.59	0.00	0	nan	nan	nan
+cs	35.60	0.11	0.06	0.76	0.00	0	nan	nan	nan
+cs	35.80	0.08	0.03	1.05	0.00	0	nan	nan	nan
+cs	36.00	0.05	0.01	1.10	0.00	0	nan	nan	nan
+cs	36.20	0.06	0.00	1.81	1.26	0	nan	nan	nan
+cs	36.80	0.04	0.07	3.73	9.12	1	nan	nan	nan
+cs	37.60	0.03	0.02	0.86	0.00	0	nan	nan	nan
+cs	37.80	0.07	0.02	0.85	0.00	0	nan	nan	nan
+cs	38.00	0.10	0.04	0.68	0.00	0	nan	nan	nan
+cs	38.60	0.03	0.04	3.57	8.99	1	nan	nan	nan
+cs	38.80	0.05	0.02	4.53	11.19	1	nan	nan	nan
+cs	39.00	0.02	0.02	5.98	17.17	1	nan	nan	nan
+cs	39.60	0.14	0.07	0.40	0.00	0	nan	nan	nan
+cs	39.80	0.09	0.06	0.68	0.06	0	nan	nan	nan
+#loai	t0	t1	nhan	ma	so_cs	zoom_tv	zoom_abs_tb	lia_tv	rieng_p90_tv	vung_tv	ti_le_co_chuyen_dong_%
+doan	0.00	1.80	aroll	P09-A01:HOOK	6	-0.04	0.04	0.02	4.72	15.31	83.3
+doan	1.80	2.77	broll	P09-A02:BR2	1	-0.49	0.49	1.98	1.88	0.0	100.0
+doan	2.77	3.90	broll	P09-A03:BR2	4	-0.07	0.08	0.03	3.57	10.25	100.0
+doan	3.90	7.83	aroll	P09-A04:BODY	16	-0.02	0.07	0.05	2.44	4.91	62.5
+doan	7.83	9.73	broll	P09-A05:BR1	3	0.02	0.03	0.03	5.77	15.6	100.0
+doan	9.73	10.77	aroll	P09-A06:BODY	3	-0.04	0.05	0.03	7.75	18.81	100.0
+doan	10.77	12.83	fs	P09-A07:FS3	2	0.0	0.0	0.0	0.01	0.0	0.0
+doan	12.83	15.60	aroll	P09-A08:BODY	9	-0.06	0.05	0.03	4.67	13.46	100.0
+doan	15.60	16.87	aroll	P09-A09:BODY	5	-0.01	0.02	0.02	3.3	4.97	60.0
+doan	16.87	19.57	broll	P09-A10:BR2	11	-0.09	0.1	0.35	0.57	0.38	18.2
+doan	19.57	22.57	broll	P09-A11:BR2	11	-1.51	3.12	0.03	0.59	3.08	72.7
+doan	22.57	24.60	aroll	P09-A12:BODY	8	-0.06	0.07	0.03	2.63	1.48	37.5
+doan	24.60	25.70	anh	P09-A13:IMG1	3	-0.09	0.13	0.02	3.13	1.19	33.3
+doan	25.70	28.70	aroll	P09-A14:BODY	11	0.01	0.02	0.05	6.38	17.92	90.9
+doan	28.70	30.80	fs	P09-A15:FS3	4	-0.26	0.36	0.02	2.16	1.29	25.0
+doan	30.80	32.57	aroll	P09-A16:BODY	7	0.01	0.03	0.06	4.68	12.2	57.1
+doan	32.57	34.70	fs	P09-A17:FS4	9	-0.01	0.02	0.01	1.0	5.91	66.7
+doan	34.70	37.30	aroll	P09-A18:BODY	8	0.07	0.07	0.04	1.12	0.0	12.5
+doan	37.30	40.15	aroll	P09-A19:BODY	8	0.06	0.07	0.03	0.85	0.03	37.5
+nhan	anh	{"so_cs": 3, "zoom_tv": -0.09, "zoom_abs_tb": 0.13, "lia_tv": 0.02, "rieng_p90_tv": 3.13, "vung_tv": 1.19, "ti_le_co_chuyen_dong": 33.3, "thoi_luong_s": 1.1}
+nhan	aroll	{"so_cs": 81, "zoom_tv": -0.0, "zoom_abs_tb": 0.05, "lia_tv": 0.04, "rieng_p90_tv": 3.3, "vung_tv": 6.16, "ti_le_co_chuyen_dong": 63.0, "thoi_luong_s": 23.06}
+nhan	broll	{"so_cs": 30, "zoom_tv": -0.11, "zoom_abs_tb": 1.21, "lia_tv": 0.04, "rieng_p90_tv": 1.08, "vung_tv": 1.6, "ti_le_co_chuyen_dong": 60.0, "thoi_luong_s": 9.7}
+nhan	fs	{"so_cs": 15, "zoom_tv": -0.02, "zoom_abs_tb": 0.11, "lia_tv": 0.01, "rieng_p90_tv": 0.81, "vung_tv": 2.58, "ti_le_co_chuyen_dong": 46.7, "thoi_luong_s": 6.29}
+nhan	tat-ca	{"so_cs": 129, "zoom_tv": -0.04, "zoom_abs_tb": 0.33, "lia_tv": 0.04, "rieng_p90_tv": 2.33, "vung_tv": 5.03, "ti_le_co_chuyen_dong": 59.7}

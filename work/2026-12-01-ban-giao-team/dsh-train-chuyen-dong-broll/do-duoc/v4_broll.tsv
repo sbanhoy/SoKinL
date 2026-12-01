@@ -1,0 +1,37 @@
+#video	/Users/luongthanhvanlong/VScode/Content Creater/work/2026-11-30-mth-luot3-kin/output/final_master_1080x1920.v4.mp4
+#lenh	mat_rong=0.12 nguong_phang=55.0
+#loai	t0	t1	dai_s	loai_hinh	khai	mat	phang_%	sang	bao_hoa	am
+khoi	0.00	2.87	2.87	aroll	aroll	1.00	43.3	57.5	80.2	13.3
+khoi	2.87	5.93	3.06	aroll	aroll	1.00	50.3	58.5	70.4	12.4
+khoi	5.93	10.27	4.34	aroll	aroll	1.00	44.5	56.0	75.2	11.5
+khoi	10.27	12.53	2.26	aroll	aroll	1.00	44.6	58.1	74.2	12.4
+khoi	12.53	18.07	5.54	do-hoa	fs	0.00	75.0	224.5	17.1	13.1
+khoi	18.07	21.00	2.93	aroll	broll	1.00	44.1	56.9	82.3	11.7
+khoi	21.00	22.13	1.13	aroll	aroll	1.00	47.7	58.5	79.9	14.4
+khoi	22.13	23.93	1.80	aroll	aroll	1.00	42.8	56.8	86.8	12.8
+khoi	23.93	26.40	2.47	aroll	aroll	1.00	45.3	58.7	85.7	14.8
+khoi	26.40	30.93	4.53	aroll	aroll	1.00	43.9	57.1	85.9	12.5
+khoi	30.93	32.87	1.94	aroll	aroll	1.00	47.5	58.4	75.1	13.8
+khoi	32.87	35.93	3.06	do-hoa	fs	0.00	85.8	226.2	17.7	13.4
+khoi	35.93	38.87	2.94	aroll	broll	1.00	43.2	55.7	84.3	12.1
+khoi	38.87	40.60	1.73	aroll	aroll	1.00	47.6	58.1	86.6	13.4
+khoi	40.60	43.00	2.40	aroll	aroll	1.00	40.9	60.1	84.7	13.9
+khoi	43.00	44.73	1.73	aroll	broll	0.83	43.5	55.9	88.0	13.3
+khoi	44.73	46.47	1.74	aroll	aroll	1.00	45.6	57.6	80.2	14.7
+khoi	46.47	51.60	5.13	do-hoa	fs	0.00	85.3	225.6	18.3	13.6
+khoi	51.60	53.87	2.27	aroll	aroll	1.00	45.6	55.3	77.6	11.7
+khoi	53.87	56.60	2.73	aroll	aroll	1.00	47.1	57.2	76.3	14.2
+khoi	56.60	58.80	2.20	aroll	aroll	1.00	44.2	55.5	82.4	12.2
+khoi	58.80	60.33	1.53	aroll	aroll	1.00	44.6	57.6	80.4	13.5
+khoi	60.33	68.47	8.14	aroll	broll	1.00	44.5	55.7	79.6	11.8
+khoi	68.47	71.00	2.53	aroll	aroll	1.00	45.3	58.0	75.7	13.5
+khoi	71.00	73.07	2.07	aroll	aroll	1.00	44.1	55.5	76.1	12.1
+khoi	73.07	75.60	2.53	do-hoa	trans	0.00	91.5	220.9	20.5	17.9
+tom	ti_le_aroll	78.5	% thời lượng
+tom	ti_le_quay-that	0.0	% thời lượng
+tom	ti_le_do-hoa	21.5	% thời lượng
+tom	so_clip_quay_that	0	clip
+tom	clip_moi_phut	0.0	clip/phút
+tom	aroll_lien_dai_nhat	21.47	s (người nói liền, không chèn hình khác)
+tom	khai_broll_tong	15.74	s
+tom	khai_broll_ma_la_aroll	15.74	s (khai B-roll, hình là người nói)

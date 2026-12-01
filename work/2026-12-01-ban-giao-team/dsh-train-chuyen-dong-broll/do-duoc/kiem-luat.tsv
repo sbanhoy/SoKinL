@@ -1,0 +1,168 @@
+v4	FAIL	CD1	19.80	điểm cắt/phút ≥ 28
+v4	FAIL	CD2	8.13	khối người nói dài nhất ≤ 6,0 s (luật 4,5 s, dung sai máy)
+v4	FAIL	CD3	4.10	khối thẻ đồ hoạ: trung vị ≤ 3,4 s
+v4	FAIL	CD4	4.00	% điểm cắt là cắt cứng ≥ 60
+v4	FAIL	CD5	6.00	nhoè tại chỗ (hình không đổi) ≤ 3 lần
+v4	FAIL	CD6	56.70	tâm đầu X 42-55 % (khi người nói ≥ 10 s)
+v4	FAIL	CD7	None	B-roll: % cửa sổ có chuyển động ≥ 40
+v4	FAIL	BR1	0.00	% thời lượng hình quay thật ≥ 14
+v4	FAIL	BR2	1.00	cảnh khai B-roll mà hình là người nói ≤ 60 % (bỏ qua nếu không có nhãn khai)
+v4	FAIL	BR3	0.00	clip B-roll/phút ≥ 6
+v4	FAIL	BR4	None	clip B-roll trung vị 0,4-2,0 s
+v4	PASS	BR5	0.00	cụm B-roll liền dài nhất ≤ 9 s
+v4	FAIL	BR6	21.47	người nói liền không chèn hình ≤ 14,5 s
+v4	TONG	v4	1/13 luật đạt
+l1v3	PASS	CD1	31.30	điểm cắt/phút ≥ 28
+l1v3	PASS	CD2	3.60	khối người nói dài nhất ≤ 6,0 s (luật 4,5 s, dung sai máy)
+l1v3	PASS	CD3	2.20	khối thẻ đồ hoạ: trung vị ≤ 3,4 s
+l1v3	FAIL	CD4	25.70	% điểm cắt là cắt cứng ≥ 60
+l1v3	PASS	CD5	0.00	nhoè tại chỗ (hình không đổi) ≤ 3 lần
+l1v3	PASS	CD6	43.90	tâm đầu X 42-55 % (khi người nói ≥ 10 s)
+l1v3	PASS	CD7	78.00	B-roll: % cửa sổ có chuyển động ≥ 40
+l1v3	PASS	BR1	23.50	% thời lượng hình quay thật ≥ 14
+l1v3	PASS	BR2	0.00	cảnh khai B-roll mà hình là người nói ≤ 60 % (bỏ qua nếu không có nhãn khai)
+l1v3	PASS	BR3	8.00	clip B-roll/phút ≥ 6
+l1v3	PASS	BR4	1.74	clip B-roll trung vị 0,4-2,0 s
+l1v3	PASS	BR5	4.20	cụm B-roll liền dài nhất ≤ 9 s
+l1v3	PASS	BR6	6.26	người nói liền không chèn hình ≤ 14,5 s
+l1v3	TONG	l1v3	12/13 luật đạt
+P06	PASS	CD1	28.40	điểm cắt/phút ≥ 28
+P06	PASS	CD2	3.80	khối người nói dài nhất ≤ 6,0 s (luật 4,5 s, dung sai máy)
+P06	PASS	CD3	2.20	khối thẻ đồ hoạ: trung vị ≤ 3,4 s
+P06	PASS	CD4	84.00	% điểm cắt là cắt cứng ≥ 60
+P06	PASS	CD5	0.00	nhoè tại chỗ (hình không đổi) ≤ 3 lần
+P06	PASS	CD6	51.40	tâm đầu X 42-55 % (khi người nói ≥ 10 s)
+P06	PASS	CD7	75.00	B-roll: % cửa sổ có chuyển động ≥ 40
+P06	PASS	BR1	14.80	% thời lượng hình quay thật ≥ 14
+P06	PASS	BR2	0.15	cảnh khai B-roll mà hình là người nói ≤ 60 % (bỏ qua nếu không có nhãn khai)
+P06	PASS	BR3	6.80	clip B-roll/phút ≥ 6
+P06	PASS	BR4	1.17	clip B-roll trung vị 0,4-2,0 s
+P06	PASS	BR5	3.27	cụm B-roll liền dài nhất ≤ 9 s
+P06	PASS	BR6	7.40	người nói liền không chèn hình ≤ 14,5 s
+P06	TONG	P06	13/13 luật đạt
+P07	PASS	CD1	38.40	điểm cắt/phút ≥ 28
+P07	PASS	CD2	5.60	khối người nói dài nhất ≤ 6,0 s (luật 4,5 s, dung sai máy)
+P07	PASS	CD3	3.33	khối thẻ đồ hoạ: trung vị ≤ 3,4 s
+P07	PASS	CD4	76.70	% điểm cắt là cắt cứng ≥ 60
+P07	PASS	CD5	0.00	nhoè tại chỗ (hình không đổi) ≤ 3 lần
+P07	PASS	CD6	42.10	tâm đầu X 42-55 % (khi người nói ≥ 10 s)
+P07	PASS	CD7	82.80	B-roll: % cửa sổ có chuyển động ≥ 40
+P07	PASS	BR1	24.80	% thời lượng hình quay thật ≥ 14
+P07	PASS	BR2	0.33	cảnh khai B-roll mà hình là người nói ≤ 60 % (bỏ qua nếu không có nhãn khai)
+P07	PASS	BR3	15.40	clip B-roll/phút ≥ 6
+P07	PASS	BR4	0.97	clip B-roll trung vị 0,4-2,0 s
+P07	PASS	BR5	5.34	cụm B-roll liền dài nhất ≤ 9 s
+P07	PASS	BR6	14.06	người nói liền không chèn hình ≤ 14,5 s
+P07	TONG	P07	13/13 luật đạt
+P08	PASS	CD1	56.10	điểm cắt/phút ≥ 28
+P08	PASS	CD2	3.73	khối người nói dài nhất ≤ 6,0 s (luật 4,5 s, dung sai máy)
+P08	PASS	CD3	0.53	khối thẻ đồ hoạ: trung vị ≤ 3,4 s
+P08	PASS	CD4	90.20	% điểm cắt là cắt cứng ≥ 60
+P08	PASS	CD5	0.00	nhoè tại chỗ (hình không đổi) ≤ 3 lần
+P08	PASS	CD6	53.90	tâm đầu X 42-55 % (khi người nói ≥ 10 s)
+P08	PASS	CD7	88.20	B-roll: % cửa sổ có chuyển động ≥ 40
+P08	PASS	BR1	24.90	% thời lượng hình quay thật ≥ 14
+P08	PASS	BR2	0.50	cảnh khai B-roll mà hình là người nói ≤ 60 % (bỏ qua nếu không có nhãn khai)
+P08	PASS	BR3	20.50	clip B-roll/phút ≥ 6
+P08	PASS	BR4	0.46	clip B-roll trung vị 0,4-2,0 s
+P08	PASS	BR5	2.87	cụm B-roll liền dài nhất ≤ 9 s
+P08	PASS	BR6	10.13	người nói liền không chèn hình ≤ 14,5 s
+P08	TONG	P08	13/13 luật đạt
+P09	PASS	CD1	35.90	điểm cắt/phút ≥ 28
+P09	PASS	CD2	3.93	khối người nói dài nhất ≤ 6,0 s (luật 4,5 s, dung sai máy)
+P09	PASS	CD3	2.13	khối thẻ đồ hoạ: trung vị ≤ 3,4 s
+P09	PASS	CD4	83.30	% điểm cắt là cắt cứng ≥ 60
+P09	PASS	CD5	0.00	nhoè tại chỗ (hình không đổi) ≤ 3 lần
+P09	PASS	CD6	49.00	tâm đầu X 42-55 % (khi người nói ≥ 10 s)
+P09	PASS	CD7	45.70	B-roll: % cửa sổ có chuyển động ≥ 40
+P09	PASS	BR1	33.00	% thời lượng hình quay thật ≥ 14
+P09	PASS	BR2	0.12	cảnh khai B-roll mà hình là người nói ≤ 60 % (bỏ qua nếu không có nhãn khai)
+P09	PASS	BR3	13.50	clip B-roll/phút ≥ 6
+P09	PASS	BR4	1.13	clip B-roll trung vị 0,4-2,0 s
+P09	PASS	BR5	5.73	cụm B-roll liền dài nhất ≤ 9 s
+P09	PASS	BR6	5.40	người nói liền không chèn hình ≤ 14,5 s
+P09	TONG	P09	13/13 luật đạt
+P10	PASS	CD1	30.00	điểm cắt/phút ≥ 28
+P10	PASS	CD2	5.47	khối người nói dài nhất ≤ 6,0 s (luật 4,5 s, dung sai máy)
+P10	PASS	CD3	0.93	khối thẻ đồ hoạ: trung vị ≤ 3,4 s
+P10	PASS	CD4	62.50	% điểm cắt là cắt cứng ≥ 60
+P10	PASS	CD5	2.00	nhoè tại chỗ (hình không đổi) ≤ 3 lần
+P10	PASS	CD6	45.70	tâm đầu X 42-55 % (khi người nói ≥ 10 s)
+P10	PASS	CD7	70.60	B-roll: % cửa sổ có chuyển động ≥ 40
+P10	PASS	BR1	33.80	% thời lượng hình quay thật ≥ 14
+P10	PASS	BR2	0.46	cảnh khai B-roll mà hình là người nói ≤ 60 % (bỏ qua nếu không có nhãn khai)
+P10	PASS	BR3	9.40	clip B-roll/phút ≥ 6
+P10	PASS	BR4	2.00	clip B-roll trung vị 0,4-2,0 s
+P10	PASS	BR5	8.80	cụm B-roll liền dài nhất ≤ 9 s
+P10	PASS	BR6	11.27	người nói liền không chèn hình ≤ 14,5 s
+P10	TONG	P10	13/13 luật đạt
+P11	PASS	CD1	56.50	điểm cắt/phút ≥ 28
+P11	PASS	CD2	3.67	khối người nói dài nhất ≤ 6,0 s (luật 4,5 s, dung sai máy)
+P11	PASS	CD3	0.87	khối thẻ đồ hoạ: trung vị ≤ 3,4 s
+P11	PASS	CD4	86.80	% điểm cắt là cắt cứng ≥ 60
+P11	PASS	CD5	0.00	nhoè tại chỗ (hình không đổi) ≤ 3 lần
+P11	PASS	CD6	43.80	tâm đầu X 42-55 % (khi người nói ≥ 10 s)
+P11	PASS	CD7	73.50	B-roll: % cửa sổ có chuyển động ≥ 40
+P11	PASS	BR1	40.70	% thời lượng hình quay thật ≥ 14
+P11	PASS	BR2	0.18	cảnh khai B-roll mà hình là người nói ≤ 60 % (bỏ qua nếu không có nhãn khai)
+P11	PASS	BR3	28.30	clip B-roll/phút ≥ 6
+P11	PASS	BR4	0.60	clip B-roll trung vị 0,4-2,0 s
+P11	PASS	BR5	7.46	cụm B-roll liền dài nhất ≤ 9 s
+P11	PASS	BR6	6.33	người nói liền không chèn hình ≤ 14,5 s
+P11	TONG	P11	13/13 luật đạt
+B3	PASS	CD1	45.30	điểm cắt/phút ≥ 28
+B3	PASS	CD2	3.20	khối người nói dài nhất ≤ 6,0 s (luật 4,5 s, dung sai máy)
+B3	PASS	CD3	1.47	khối thẻ đồ hoạ: trung vị ≤ 3,4 s
+B3	PASS	CD4	72.70	% điểm cắt là cắt cứng ≥ 60
+B3	PASS	CD5	3.00	nhoè tại chỗ (hình không đổi) ≤ 3 lần
+B3	PASS	CD6	42.60	tâm đầu X 42-55 % (khi người nói ≥ 10 s)
+B3	PASS	CD7	72.20	B-roll: % cửa sổ có chuyển động ≥ 40
+B3	PASS	BR1	34.40	% thời lượng hình quay thật ≥ 14
+B3	PASS	BR2	bỏ qua	cảnh khai B-roll mà hình là người nói ≤ 60 % (bỏ qua nếu không có nhãn khai)
+B3	PASS	BR3	16.50	clip B-roll/phút ≥ 6
+B3	PASS	BR4	1.17	clip B-roll trung vị 0,4-2,0 s
+B3	PASS	BR5	7.80	cụm B-roll liền dài nhất ≤ 9 s
+B3	PASS	BR6	7.66	người nói liền không chèn hình ≤ 14,5 s
+B3	TONG	B3	13/13 luật đạt
+S1	PASS	CD1	49.30	điểm cắt/phút ≥ 28
+S1	PASS	CD2	0.33	khối người nói dài nhất ≤ 6,0 s (luật 4,5 s, dung sai máy)
+S1	PASS	CD3	1.27	khối thẻ đồ hoạ: trung vị ≤ 3,4 s
+S1	PASS	CD4	78.00	% điểm cắt là cắt cứng ≥ 60
+S1	PASS	CD5	3.00	nhoè tại chỗ (hình không đổi) ≤ 3 lần
+S1	PASS	CD6	bỏ qua	tâm đầu X 42-55 % (khi người nói ≥ 10 s)
+S1	PASS	CD7	59.00	B-roll: % cửa sổ có chuyển động ≥ 40
+S1	PASS	BR1	36.90	% thời lượng hình quay thật ≥ 14
+S1	PASS	BR2	bỏ qua	cảnh khai B-roll mà hình là người nói ≤ 60 % (bỏ qua nếu không có nhãn khai)
+S1	PASS	BR3	24.40	clip B-roll/phút ≥ 6
+S1	PASS	BR4	0.80	clip B-roll trung vị 0,4-2,0 s
+S1	PASS	BR5	4.40	cụm B-roll liền dài nhất ≤ 9 s
+S1	PASS	BR6	0.34	người nói liền không chèn hình ≤ 14,5 s
+S1	TONG	S1	13/13 luật đạt
+S2	PASS	CD1	44.20	điểm cắt/phút ≥ 28
+S2	PASS	CD2	3.07	khối người nói dài nhất ≤ 6,0 s (luật 4,5 s, dung sai máy)
+S2	PASS	CD3	1.40	khối thẻ đồ hoạ: trung vị ≤ 3,4 s
+S2	PASS	CD4	64.20	% điểm cắt là cắt cứng ≥ 60
+S2	PASS	CD5	2.00	nhoè tại chỗ (hình không đổi) ≤ 3 lần
+S2	PASS	CD6	bỏ qua	tâm đầu X 42-55 % (khi người nói ≥ 10 s)
+S2	PASS	CD7	69.10	B-roll: % cửa sổ có chuyển động ≥ 40
+S2	PASS	BR1	25.80	% thời lượng hình quay thật ≥ 14
+S2	PASS	BR2	bỏ qua	cảnh khai B-roll mà hình là người nói ≤ 60 % (bỏ qua nếu không có nhãn khai)
+S2	PASS	BR3	16.90	clip B-roll/phút ≥ 6
+S2	PASS	BR4	0.86	clip B-roll trung vị 0,4-2,0 s
+S2	PASS	BR5	5.33	cụm B-roll liền dài nhất ≤ 9 s
+S2	PASS	BR6	3.07	người nói liền không chèn hình ≤ 14,5 s
+S2	TONG	S2	13/13 luật đạt
+S3	PASS	CD1	43.40	điểm cắt/phút ≥ 28
+S3	PASS	CD2	1.80	khối người nói dài nhất ≤ 6,0 s (luật 4,5 s, dung sai máy)
+S3	PASS	CD3	1.17	khối thẻ đồ hoạ: trung vị ≤ 3,4 s
+S3	PASS	CD4	62.10	% điểm cắt là cắt cứng ≥ 60
+S3	PASS	CD5	3.00	nhoè tại chỗ (hình không đổi) ≤ 3 lần
+S3	PASS	CD6	bỏ qua	tâm đầu X 42-55 % (khi người nói ≥ 10 s)
+S3	PASS	CD7	44.40	B-roll: % cửa sổ có chuyển động ≥ 40
+S3	PASS	BR1	46.90	% thời lượng hình quay thật ≥ 14
+S3	PASS	BR2	bỏ qua	cảnh khai B-roll mà hình là người nói ≤ 60 % (bỏ qua nếu không có nhãn khai)
+S3	PASS	BR3	25.00	clip B-roll/phút ≥ 6
+S3	PASS	BR4	1.00	clip B-roll trung vị 0,4-2,0 s
+S3	PASS	BR5	8.33	cụm B-roll liền dài nhất ≤ 9 s
+S3	PASS	BR6	1.80	người nói liền không chèn hình ≤ 14,5 s
+S3	TONG	S3	13/13 luật đạt

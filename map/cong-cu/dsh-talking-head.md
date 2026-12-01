@@ -1,14 +1,14 @@
 ---
 loai: cong-cu
 cap_nhat: 2026-12-01
-nguon: lời anh Long 01/12/2026; E:\AI\Claude\jobs\ (status.md từng việc); skills/minimal-talking-head/HANDOFF.md; hop-viec\
+nguon: lời anh Long 01/12/2026; E:\AI\Claude\jobs\ (status.md từng việc); HANDOFF.md của skill (vùng §16, cấm ghi trừ Pro); hop-viec\
 chu_so_huu: claude-pc-pro
 ---
 # dsh-talking-head: anh Long đang training AI (3 luồng, 1 skill)
 
 ## Hiểu đúng trước khi nhận việc
 - Anh Long đang **training AI**: dạy cho một skill bằng video mẫu, nhận xét và chấm điểm của anh. Không phải huấn luyện trọng số mô hình.
-- Ba việc dưới đây **không phải ba sản phẩm rời**. Tất cả sẽ về một skill: `dsh-talking-head` (thư mục `skills/minimal-talking-head/`).
+- Ba việc dưới đây **không phải ba sản phẩm rời**. Tất cả sẽ về một skill: `dsh-talking-head` (thư mục `skills/minimal-talking-head/`, CẤM ghi trừ bên giữ theo §16).
 - Đích: skill đủ rõ để model rẻ làm được phần máy; phần gu (chọn lời, thiết kế cảnh, soi duyệt) vẫn do model mạnh.
 - Minimal là xương sống. Học thêm là lồng ghép vào, không phải chọn một bỏ một.
 

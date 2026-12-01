@@ -9,7 +9,7 @@ Nguồn: lượt 1 (clip podcast Modern Wisdom/Huberman), v1 → v6, anh nghiệ
 
 ## B. Người nói + chuyển cảnh
 4. **Tâm đầu** ở X 0,46–0,52 khung (tác giả 9/9 cảnh), không bám mũi (quay ngang thì mũi lệch).
-5. **Vào cảnh nhoè → nét 200 ms** ở mọi điểm cắt (tác giả 18/19), chỉ lớp hình; chữ không nhoè theo.
+5. **BỎ 01/12/2026 (anh Long duyệt).** Luật cũ "vào cảnh nhoè → nét 200 ms ở mọi điểm cắt (tác giả 18/19)" sai chuẩn. Theo Rule Book T01, cắt cứng là mặc định: máy chặn nếu dưới 60 % điểm cắt là cắt cứng (CD4), chuẩn đo được 68-84 %. Nhoè chỉ khi hình có đổi, và không quá 3 lần hình không đổi (CD5); chữ không nhoè theo.
 6. **Thẻ tên:** chữ lộ ngay từ điểm cắt (vạch có sẵn) để đủ 2,5–3,5 s khi dòng ngắn.
 7. **Chữ sau đầu ("focus"):** lúc vào bị đầu che **~1/5** (17–21 %), đầu chuyển động để lộ dần trong ~0,5–0,6 s, sau đó 0 %. Matte người dựng từ footage **100 %** rồi phóng theo cỡ cảnh (matte trên bản phóng 110 % dính thanh cửa sổ).
 8. Cảnh cận: chữ dưới cằm Y 78–86 % là **lệch chấp nhận** (tác giả cũng Y 82–84 %).
@@ -21,7 +21,7 @@ Nguồn: lượt 1 (clip podcast Modern Wisdom/Huberman), v1 → v6, anh nghiệ
 12. Nhãn nằm trên vật di chuyển: bộ kiểm Q24 đo hộp ở khung cuối → báo sai; đo tay trên mọi khung (chữ trắng / viên ACCENT_DARK ≈ 7,5:1).
 
 ## D. B-roll
-13. Grade về **sáng TB 33–45, tông nâu ấm** (R ≥ G ≥ B).
+13. Grade về **sáng TB 45–120, tông nâu ấm** (R ≥ G ≥ B). Đổi 01/12/2026 (anh Long duyệt): bản cũ 33–45 làm B-roll tối hơn chuẩn đo được (71–89).
 14. Mỗi cảnh **1 đồ hoạ chỉ dẫn có nghĩa** với lời (khung bám, vòng sáng, mũi tên, gạch chân, huy hiệu đếm "1" "2"); **không lặp cùng một kiểu > 2 cảnh**; vòng/khung không vẽ ngang mặt người.
 15. Clip phải có **"chuyện"** (hành động khớp lời); tránh stock người ngồi nhìn máy. Không dùng clip gần giống asset tác giả (vd Pexels 8745115).
 16. Số vào bằng nhoè → nét như chữ khác; **không lăn số** (lộ chữ số cắt nửa).

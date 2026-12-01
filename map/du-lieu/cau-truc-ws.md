@@ -1,6 +1,6 @@
 ---
 loai: du-lieu
-cap_nhat: 2026-11-26
+cap_nhat: 2026-12-01
 nguon: ls $WS (25/11), báo cáo đo ổ 24/11 (wf_da1db296), cải tổ công trường 24/11 (wf_9936725a), AGENTS.md v3
 chu_so_huu: claude-chi-huy
 ---
@@ -23,7 +23,7 @@ Luật chung: chỉ ghi vào `write_scope` của task. Ghi thư mục nào thì 
 | `tools/` | Script: `itops/` (backup, sre-daemon), `night/`, `youtube/`, `vfx/footage/` (F1), `llm/gateway.mjs`, `studio-ci/`, `core/render-lock.sh` | DSH theo `write_scope` | Không |
 | `brand/sokinl/` | `brand.json` v1.2.0, fonts, logo. `BRAND.md` còn v1.1 | Quản lý | Không. Xem [[nhan-dien]] |
 | `music-lib/` | Nhạc synth CC0 (`moods/`, `MUSIC-LICENSE.md`, `venv`) | Script | Không |
-| `skills/minimal-talking-head/` | Thuộc Pro cá nhân tới 15/12 | Chỉ Pro cá nhân | KHÔNG đụng (AGENTS.md §16) |
+| `skills/minimal-talking-head/` | Claude Team chỉ huy, Pro là worker (tới 15/12) | Claude Team, Pro | DSH, agent khác KHÔNG ghi (AGENTS.md §16) |
 
 ## Kit, project, đầu ra
 | Mục | Là gì | Ai ghi | Xoá được? |

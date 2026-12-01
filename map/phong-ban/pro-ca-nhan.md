@@ -4,27 +4,27 @@ cap_nhat: 2026-12-01
 nguon: $WS/AGENTS.md §16; plans/claudeteam-th-suy-ngh-polished-fox.md (quyết định 8, 10)
 chu_so_huu: claude-pc-pro
 ---
-# Pro cá nhân (minimal-talking-head tới 15/12)
+# Pro cá nhân (worker của chỉ huy, tới 15/12)
 
 ## Là gì
-- Một Claude Pro cá nhân, không phải Claude Team. Đang làm tiếp skill `minimal-talking-head` (kế hoạch, quyết định 8).
-- Luật khoá vùng này hiệu lực tới hết 15/12/2026. Sau đó bàn giao cho Claude Team.
+- Một Claude Pro cá nhân. Từ 01/12/2026 (lời anh): **Team là tổng chỉ huy, toàn quyền; Pro chỉ là worker**, làm việc được giao.
+- Hạn chế ghi thư mục minimal hiệu lực tới hết 15/12/2026. Bàn giao M1-M6 vẫn giữ.
 
 - Việc minimal nằm trong ba luồng anh đang training AI, ai giữ luồng nào xem [[dsh-talking-head]].
 
 ## Đặt tên cho khỏi nhầm
-- `AGENTS.md` §16 trước ghi "Claude PC"; anh duyệt đổi chữ thành "Claude Pro cá nhân" ở commit `28901c7` (25/11). Kế hoạch v3 gọi là "Pro cá nhân". Cùng một bên: lệnh gốc của anh (20/11) giao minimal cho Claude cá nhân. Claude Team chỉ huy KHÔNG được ghi vào minimal tới 15/12.
+- Trước 01/12, §16 chỉ cho Pro cá nhân ghi (commit `28901c7`). Nay Team cũng được ghi.
 - Trong các ghi chú khác của bản đồ này, "Claude PC" hoặc "claude-team-pc" nghĩa là Claude Team trên PC (chỉ huy, xem [[chi-huy]]), KHÔNG phải Pro cá nhân.
 
 ## Luật (AGENTS.md §16, lệnh anh 20/11)
-- Chỉ Pro cá nhân được ghi, chạy, render trong `skills/minimal-talking-head/` và file nó tạo: `remotion/out/**`, `bang-gu/**`, `logs/**`.
-- DSH, Claude Team và agent khác: chỉ đọc khi cần trả lời. Gặp việc đụng vào thì dừng, ghi `status=blocked`, lý do "chờ bên giữ minimal (§16)".
+- Claude Team (toàn quyền) và Pro cá nhân (worker) được ghi, chạy, render trong `skills/minimal-talking-head/` và file nó tạo.
+- DSH và agent khác: CẤM ghi, chỉ đọc khi cần trả lời. Gặp việc đụng vào thì dừng, ghi `status=blocked`.
 - Ca tự động (sre-daemon, shift-run, auto-rescue, dọn tmp, backup): không dọn, không gỡ lock, không xoá bundle trong thư mục này.
 - Gỡ luật: chỉ anh lệnh, hoặc tự hết 15/12/2026.
 
-## Claude Team được làm gì (luật 0b)
+## Claude Team và engine F1
 - ĐƯỢC dùng engine F1 `tools/vfx/footage/` (nằm ngoài vùng cấm).
-- KHÔNG sửa F1 hay minimal tới khi bàn giao 15/12.
+- KHÔNG sửa F1 tới 15/12. Minimal thì Team được sửa từ 01/12.
 - Khoá render dùng chung: kế hoạch có khoá `pro-minimal` tự thả khi pid chết và quá TTL. Chưa xác minh đã tạo.
 - Một render mỗi lúc: `bash tools/core/render-lock.sh status`.
 

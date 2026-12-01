@@ -1,6 +1,6 @@
 ---
 loai: he-thong
-cap_nhat: 2026-11-28
+cap_nhat: 2026-12-01
 nguon: đọc ~/claude-bridge/run-task.sh, verify-task.sh, wait-task.sh, shot.sh và ls thư mục trên Mac 25/11; gate-lock.json và AGENTS.md §10 (26/11); CLAUDE.md (PC) mục Làm việc với DSH
 chu_so_huu: Claude PC
 ---
@@ -54,7 +54,7 @@ Kết quả mỗi run: `$WS/.agents/runs/<id>/{prompt.txt, out.txt, err.txt, RES
 | `checks/` | Bộ kiểm riêng của Claude (DSH không được sửa; ngoài khoá băm, trừ chính `gate-lock.json`): `check-backup-retention.sh`, `check-f1-*.py`, `check-f2-*.py`, `check-brand.py`, `check-mth-*.py`, `check-p09.sh`, `gate-lock.json`, `p17-truth.json`... |
 | `bak/` | Bản sao lưu trước khi sửa: `backup.sh.bak-20261117-*`, `health.mjs.bak-20261124-...-truoc-p09`, `studio-health.sh.bak-...` |
 | `backup/` | Bản sao lưu cũ theo đợt (`c14`, `c15`, `c16`, tgz mã studio 13/11) |
-| `mth/` | Script và log job minimal-talking-head. Skill `minimal-talking-head` thuộc Pro cá nhân tới 15/12: không đụng |
+| `mth/` | Script và log job minimal-talking-head. Skill `minimal-talking-head` tới 15/12: chỉ Claude Team và Pro được ghi, DSH không đụng |
 | `down-v3/`, `up-v3*/`, `staging/`, `p2look-in/` | Thư mục chuyển file. `up-v3`, `up-v3b`, `staging` rỗng |
 
 ## Hợp đồng RESULT và hậu kỳ (chi tiết của `AGENTS.md` §10)

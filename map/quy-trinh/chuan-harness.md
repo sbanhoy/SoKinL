@@ -1,6 +1,6 @@
 ---
 loai: quy-trinh
-cap_nhat: 2026-11-29
+cap_nhat: 2026-12-01
 nguon: $WS/AGENTS.md (§12, §13.6); $WS/AGENTS.local.md (đo 28/11 trước khi dọn); $WS/.agents/backup/agents-chuan-7-khu-20261128/; .agents/task-template.md; docs/superpowers/specs/2026-11-28-chuan-harness-7-khu-design.md; phân tích system prompt Anthropic/OpenAI/Google trong docs/research/2026-11-28-tiktok-he-thong-prompt-ai.md
 chu_so_huu: chi-huy
 ---
@@ -102,7 +102,7 @@ Kiểm (trong `tools/night/checks/`, có khoá gate-lock, kèm tự kiểm để
 
 ## Mười sáu guardrail cứng (giữ dạng cấm)
 
-Bí mật và khoá; CẤM ghi/chạy trong `skills/minimal-talking-head/` tới 15/12/2026 (§16); CẤM đọc dữ liệu RM ngân hàng;
+Bí mật và khoá; CẤM DSH ghi/chạy trong `skills/minimal-talking-head/` tới 15/12/2026 (§16); CẤM đọc dữ liệu RM ngân hàng;
 tên ngân hàng và nội dung tiền bạc; bản quyền và nhãn AI; tự làm R3; ghi ngoài `write_scope`; render song song toàn máy;
 xoá backup chưa kiểm; xoá dữ liệu chưa có bản sao đã kiểm; merge `main`; push `feat/*` khi chưa duyệt;
 gọi `gflow` ngoài `gflow_gate.py`; tự sửa `$WS/AGENTS.md` và bộ kiểm (`gates/`, `checks/`); đọc `ds-gu-anh-long` sai cú pháp.

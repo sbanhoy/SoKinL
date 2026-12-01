@@ -1,6 +1,6 @@
 ---
 loai: cong-cu
-cap_nhat: 2026-11-25
+cap_nhat: 2026-12-01
 nguon: $WS/tools/vfx/footage/README.md, README-prep.md, tools/footage.ps1 (PC), kế hoạch v3 mục 3 và luật 0b
 chu_so_huu: chi-huy
 ---
@@ -11,7 +11,7 @@ Biến footage anh tự quay thành video có hiệu ứng bằng 1 lệnh. Tr�
 ## Luật 0b (đọc trước)
 - Team chỉ DÙNG F1. KHÔNG sửa code F1 tới bàn giao 15/12/2026.
 - Cần logic khác thì chép sang module mới, xem [[long16]].
-- Vùng cấm liên quan: `skills/minimal-talking-head/` thuộc Pro cá nhân tới 15/12 (AGENTS.md §16). Không đụng.
+- Vùng cấm liên quan: `skills/minimal-talking-head/` chỉ Claude Team và Pro được ghi tới 15/12 (AGENTS.md §16). F1 không đụng.
 - Chi tiết luật chung: `$WS/AGENTS.md` (v3). Ghi chú này không chép lại luật.
 
 ## Vị trí

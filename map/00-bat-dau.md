@@ -36,7 +36,7 @@ Sau đó mở thêm ghi chú theo đề tài của việc (mục 4). Tối đa 4
 1. Không tự làm R3. R3a (đăng bài, xoá backup đã kiểm, restart dịch vụ, push `feat/*`) chỉ qua phiếu, Fable hoặc Team nền duyệt. R3b (khoá, plist, tunnel, chi tiền ngoài kế hoạch, xoá dữ liệu chưa có bản sao đã kiểm, merge `main`) chỉ anh duyệt. Xem [[r0-r3]].
 2. Không in, chép, ghi giá trị khoá/token/`.env`/file cấu hình có khoá vào chat, log, RESULT, git. Chỉ ghi đường dẫn. Xem [[bi-mat]].
 3. Không đọc, ghi, sao chép dữ liệu RM ngân hàng (`rm-bridge`, `rm-snapshot`, `data/company`, `labs/vay-*`). RM đã xoá 26/11, không cào lại. Xem [[vung-cam]].
-4. Không ghi/chạy/render trong `skills/minimal-talking-head/` tới 15/12/2026. Chỉ phiên **Pro cá nhân** đang giữ việc này được ghi (AGENTS.md §16, chữ đã sửa ở `28901c7`: "Claude Pro cá nhân", KHÔNG phải Claude Team chỉ huy). Xem [[vung-cam]], [[pro-ca-nhan]].
+4. `skills/minimal-talking-head/` tới 15/12/2026: chỉ Claude Team (toàn quyền) và Pro cá nhân (worker) được ghi, chạy, render. DSH và agent khác CẤM (AGENTS.md §16, sửa 01/12). Xem [[vung-cam]], [[pro-ca-nhan]].
 5. Không tên ngân hàng, không dữ liệu khách thật, không khuyên sản phẩm cụ thể, không lead tài chính. Xem [[ngan-hang-ymyl]].
 6. Không làm nội dung hàng loạt kiểu mẫu chung, TTS + slideshow, clip người khác, giọng AI tư vấn tài chính. Phải gắn nhãn AI. Xem [[noi-dung-nen-tang]].
 7. Không báo "xong" khi chưa có artifact + `RESULT.json` hợp lệ + mọi `qc=` xanh chạy lại độc lập. Chưa kiểm thì ghi "chưa nghiệm thu". Xem [[bao-cao-va-ban-giao]].
@@ -60,7 +60,7 @@ Sau đó mở thêm ghi chú theo đề tài của việc (mục 4). Tối đa 4
 | [[may-launchd]] | Tầng 5: launchd và script, 0 token |
 | [[anh-long]] | Chủ: mục tiêu, duyệt R3b, các cổng G1-G4 |
 | [[gemini]] | Gemini ngoài bộ máy: anh dùng tay, không dùng tài khoản sở hữu kênh |
-| [[pro-ca-nhan]] | Pro cá nhân làm tiếp minimal-talking-head tới 15/12 |
+| [[pro-ca-nhan]] | Pro cá nhân là worker, nhận việc từ chỉ huy (tới 15/12) |
 
 ### luat (không được phạm)
 

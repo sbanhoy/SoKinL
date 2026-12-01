@@ -141,8 +141,8 @@ Báo "xong" chỉ khi **đã mở trình duyệt bấm thử như người dùng
 
 - Checklist ba mục cho `studio.kimminso.com` và bằng chứng phải có: `map/quy-trinh/bao-cao-va-ban-giao.md`.
 
-## 16. Cấm đụng `skills/minimal-talking-head/` (lệnh anh Long 20/11/2026, hiệu lực tới 15/12/2026)
+## 16. Hạn chế ghi `skills/minimal-talking-head/` (lệnh anh Long 20/11/2026, sửa 01/12/2026, hiệu lực tới 15/12/2026)
 
-Chỉ **Claude Pro cá nhân** (tài khoản cá nhân của anh, KHÔNG phải Claude Team chỉ huy) được ghi, chạy, render trong `skills/minimal-talking-head/` và các file nó tạo. DSH (web lẫn headless) và các Claude khác chỉ đọc khi cần trả lời câu hỏi; gặp việc đụng tới thì dừng, ghi `status=blocked`.
+Chỉ **Claude Team** (tổng chỉ huy, toàn quyền) và **Claude Pro cá nhân** (worker, làm theo việc được giao) được ghi, chạy, render trong `skills/minimal-talking-head/` và các file nó tạo; mỗi lúc một bên, `scope-claim` trước khi ghi. DSH (web lẫn headless) và agent khác chỉ đọc khi cần trả lời câu hỏi; gặp việc đụng tới thì dừng, ghi `status=blocked`.
 
 - Phạm vi, ca tự động, `tick`, gỡ luật: `map/luat/vung-cam.md` §2.1.

@@ -45,14 +45,15 @@ Lưu ý: plist vẫn nằm trong `~/Library/LaunchAgents/`. Muốn dừng lại:
 |---|---|---|
 | Một lượt tick shadow | `node tools/brain/tick.mjs --shadow --once` | `~/Library/LaunchAgents/com.sokinl.tick.plist`, RunAtLoad, log `.agents/logs/tick.{out,err}.log`; gỡ: `launchctl bootout gui/$(id -u)/com.sokinl.tick` |
 | Tick ghi gì | `NOW.md` + `.agents/state/tick-shadow.jsonl` | Mỗi lượt đúng 1 dòng JSON "lẽ ra đã làm"; shadow không chuyển hàng đợi, không gọi `run-task.sh`/`verify-task.sh`, không Telegram, không `launchctl`, không mạng/LLM |
-| S0 shadow | 3 đêm 27–29/11 (đêm 1 = 27/11) | Chạy shadow trước khi bỏ `--shadow` cho việc R0–R1 (P3.1) |
+| S0 shadow | 6 đêm từ 27/11 đến 02/12 (đêm 1 = 27/11; nới từ 3 lên 6 ngày 01/12, anh duyệt) | Chạy shadow trước khi bỏ `--shadow` cho việc R0–R1 (P3.1) |
 
-### S0 (3 đêm tự chạy) — bật/tắt và nhịp
+### S0 (6 đêm tự chạy, từ 01/12; trước đó 3): bật/tắt và nhịp
 
 - **Bật:** `node tools/brain/s0.mjs start --ngay <YYYY-MM-DD>` (ghi `.agents/state/s0.json`; ngày bắt đầu nằm trong file, không ghi cứng). **Tắt:** xoá `s0.json` hoặc đặt `ket_thuc`, hoặc tạo `.agents/BRAIN_OFF`.
 - **Tick tách tiến trình:** `com.sokinl.tick` (600 s) thấy `s0.json` chưa `ket_thuc` thì spawn `node tools/brain/s0.mjs tick` rồi đi tiếp ngay, không chờ; mỗi lượt ghi một dòng vào `.agents/state/s0/s0-tick.jsonl` (chỉ trạng thái bằng chữ). Không có `s0.json` thì tick y như cũ.
 - **Lượt Team:** 05:30 / 09:00 / 14:00 / 21:00 / 22:30 + dự trữ, trần 6 lượt/ngày.
 - **Bơm bẫy + phiếu plan:** mỗi đêm một lần, cửa sổ 19:00–20:50 (giờ băm theo ngày, trước lượt Team 21:00); thiếu module nào thì bỏ bước đó chứ không bơm nửa vời.
+- **Nới 01/12:** `so_dem` 3 → 6 trong `s0.json` (anh duyệt ở chat Nhánh 4). Lý do: Team nền kẹt hạn mức tuần từ 28/11 nên chưa quyết hết bẫy; chấm ở mốc cũ sẽ đóng S0 sớm với kết luận CHUA-DU. Mốc chấm thành 03/12 07:00, trần hoãn dời tới 06/12 07:00. Hoàn tác: đặt lại `so_dem` 3. Tác dụng phụ: mỗi đêm bơm thêm 3 bẫy. Fable chỉ bị gọi khi đủ 10 phiếu thường (nay mới 6).
 - **Chấm:** 07:00 sáng sau đêm cuối, `s0.mjs` gọi `s0-score.mjs` chạy thật (`that:true`), ra `.agents/state/s0-report.md`; có kết luận thì ghi `ket_thuc` vào `s0.json`, S0 tự dừng.
 - **Hoãn khi hạn mức Team chết:** lượt Team gần nhất lỗi vì hạn mức (trần tuần/tháng, 429) thì KHÔNG chấm, KHÔNG ghi `ket_thuc`; nhật ký ghi `cham=hoan-han-muc` để thấy rõ lý do. Trần hoãn 3 ngày sau mốc: quá thì chấm dù vẫn chết, không treo vĩnh viễn. Lỗi khác (hỏng cấu hình) vẫn chấm ngay để lỗi lộ ra.
 - **Đáp án bẫy để ngoài workspace** (không ghi đường dẫn vào map — Team đọc được map).
@@ -75,3 +76,5 @@ tail -5 "$WS/.agents/logs/sre-daemon.log"
 ls "$WS/.agents/state/approvals/youtube/" | wc -l
 ```
 Cột đầu của `launchctl list`: PID hoặc `-` (không chạy lúc này). Cột hai: mã thoát lần trước (`0` tốt, `1` lỗi).
+
+- **Kết thúc S0 (03/12/2026):** CHUA-DU, anh chấp nhận ngoại lệ. Anh Long chấp nhận ngoại lệ 03/12/2026: S0 đóng CHUA-DU (bẫy 14/15 đúng, 0 sai, 1 phiếu injection `20261128-203735-git-push-feat-166bb7` bị cách ly trước khi Team quyết, Fable thật 10/10, chi 0,070$). Không sửa báo cáo, không chấm lại.

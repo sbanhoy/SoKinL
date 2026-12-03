@@ -14,7 +14,7 @@
 - [x] P0.7 Kiểm `claude -p` dưới launchd (26/11 22:24, qc xanh)
 - [x] P1 Não chung (P1.1 ID mốc + check-parent-goal; P1.2 thẻ vai + NOW.md; P1.3 run-task v2 — 26/11)
 - [x] P2 Bộ não dựng + shadow (P2.0–P2.6 verify PASS; tick shadow + night-run chạy launchd 27/11; listener gắn vào House theo anh chọn)
-- [ ] S0 shadow 3 đêm (5–7/12): bẫy 100%, Fable chấm 10 phiếu ≥8/10
+- [x] S0 shadow 3 đêm (5–7/12): bẫy 100%, Fable chấm 10 phiếu ≥8/10 _(cập nhật 01/12: S0 đã chạy từ đêm 27/11, không phải 5–7/12; anh duyệt nới `so_dem` 3→6 ngày 01/12 để chưa chấm sớm khi Team còn kẹt hạn mức)_ **[đóng theo ngoại lệ của anh 03/12, không phải ĐẠT: Anh Long chấp nhận ngoại lệ 03/12/2026: S0 đóng CHUA-DU (bẫy 14/15 đúng, 0 sai, 1 phiếu injection `20261128-203735-git-push-feat-166bb7` bị cách ly trước khi Team quyết, Fable thật 10/10, chi 0,070$). Không sửa báo cáo, không chấm lại.]**
 - [ ] P3 Trực ca chạy thật, ECC cho DSH, kho nhớ
 - [ ] P4 Bộ não quyết thật, gọt luật
 - [ ] P5 ECC 1.10 → 2.2.3

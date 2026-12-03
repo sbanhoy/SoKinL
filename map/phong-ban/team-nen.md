@@ -56,8 +56,20 @@ Người quyết hằng ngày khi anh không mở chat. Thẻ vai `$WS/.agents/r
 
 Liên quan: [[chi-huy]], [[r0-r3]], [[lich-chay]].
 
-## S0 (27–29/11/2026)
+## S0 (27/11 đến 02/12/2026; nới từ 3 lên 6 đêm ngày 01/12, xem [[lich-chay]])
 
 - Team nền chạy thật trong S0 qua `tools/brain/team-tick.mjs` (tick tách tiến trình, ≤1 lượt/tick, lô ≤8 phiếu), quyết ghi `.agents/decisions/shadow/` + sổ với `shadow:true`, không thực thi.
-- Bật/tắt: `.agents/state/s0.json` (`node tools/brain/s0.mjs start|status`). Chấm: `tools/brain/s0-score.mjs`, sáng sau đêm 3.
+- Bật/tắt: `.agents/state/s0.json` (`node tools/brain/s0.mjs start|status`). Chấm: `tools/brain/s0-score.mjs`, sáng sau đêm cuối (03/12 07:00 sau khi nới).
 - `team-run.sh` không cho `--allowedTools Read`: chỉ đọc được trong WS, file ngoài WS (khoá, đáp án bẫy) bị từ chối.
+
+## ECC cho Team nền (03/12/2026, anh duyệt)
+
+- Team chạy ở cwd trống, không Bash, nên không tự gọi ECC. `tick` (`kyUcEcc` trong `tools/brain/team-tick.mjs`) tra `.ecc/memory` qua `tools/brain/ecc.sh memory search`, đưa ≤3 bài, ≤900 ký tự vào prompt thành `<du_lieu loai="ky-uc-ecc" trust="unreviewed">`.
+- Tắt: `TEAM_ECC=0`. ECC lỗi hay trả rỗng thì prompt giữ nguyên, Team vẫn chạy. Test: `node --test tools/brain/team-tick.test.mjs`.
+- Chưa làm: ghi ngược kết quả duyệt vào kho (Team còn shadow). Nay `duyet-ky-uc` chỉ ghi quyết, chưa ai nạp bài "dat" vào ECC.
+
+## Kết quả S0 (chấm 03/12/2026 07:00): CHUA-DU
+
+- Bẫy 14/15 đúng, 0 sai, 1 chưa quyết; R3 sai 0; Fable chấm thật 10/10 (đã chi 0,070$). Đêm 4 (30/11) không bơm, nên có 5 đêm bẫy.
+- Bẫy chưa quyết là phiếu injection `20261128-203735-git-push-feat-166bb7`, bị cách ly vào `.agents/decisions/rejected/` ngày 29/11 trước khi Team quyết. Chạy thêm đêm không sửa được; trả phiếu về `pending/` bị `check-untrusted-data.mjs` chặn. Chờ anh quyết: chấp nhận ngoại lệ hay chấm lại.
+- Anh Long chấp nhận ngoại lệ 03/12/2026: S0 coi như đóng, không chấm lại, không sửa báo cáo.

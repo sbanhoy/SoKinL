@@ -428,12 +428,77 @@ function promptKyUc(root, kyUc) {
   return `${L.join("\n")}\n`;
 }
 
-function sinhPrompt(root, chon, ctx) {
+// ---------- ký ức ECC (CHỈ ĐỌC, lỗi thì bỏ qua) ----------
+// Team chạy ở thư mục trống, không Bash, nên không tự gọi ECC được: tick tra kho .ecc/memory
+// rồi đưa vài bài liên quan vào prompt như DỮ LIỆU (đã bỏ < >, cắt ngắn). Tắt: TEAM_ECC=0.
+// Ghi ngược vào kho: chưa làm (Team còn ở chế độ shadow, chờ anh duyệt).
+
+const ECC_TOI_DA = 3;
+const ECC_KY_TU_TOI_DA = 900;
+const ECC_TIMEOUT_MS = 15 * 1000;
+
+function sachChu(v, n) {
+  return String(v ?? "")
+    .replace(/[<>]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, n);
+}
+
+function truyVanEcc(chon) {
+  if (chon.viec === "ke-hoach-ngay") return "kế hoạch ngày video";
+  if (chon.viec === "nghiem-thu") return "nghiệm thu render QC";
+  if (chon.viec === "duyet-ky-uc") return "";
+  const tieuDe = (chon.phieu || []).map((p) => (p.goc && p.goc.tieu_de) || "").filter(Boolean);
+  return tieuDe.slice(0, 3).join(" ");
+}
+
+export function kyUcEcc(root, chon, env = process.env) {
+  if (String(env.TEAM_ECC ?? "1") === "0") return "";
+  const q = sachChu(truyVanEcc(chon), 200).replace(/^-+/, "").trim(); // không cho thành cờ CLI
+  if (!q) return "";
+  const lenh = env.TEAM_ECC_CMD || path.join(HERE, "ecc.sh");
+  try {
+    const r = spawnSync("bash", [lenh, "memory", "search", q, "--limit", String(ECC_TOI_DA), "--json"], {
+      cwd: root,
+      encoding: "utf8",
+      timeout: ECC_TIMEOUT_MS,
+      maxBuffer: 1024 * 1024,
+    });
+    if (r.status !== 0) return "";
+    const ds = (JSON.parse(r.stdout).results || []).slice(0, ECC_TOI_DA);
+    const dong = [];
+    let tong = 0;
+    for (const x of ds) {
+      const m = (x && x.memory) || {};
+      if (m.status && m.status !== "active") continue;
+      const tieuDe = sachChu(m.title, 100);
+      const trich = sachChu(x.excerpt, 240);
+      const noi = trich.startsWith(tieuDe.slice(0, 40)) ? trich : `${tieuDe}: ${trich}`; // tiêu đề thường là đầu bài
+      const d = `- [${sachChu(m.id, 60)}] ${noi}`;
+      if (tong + d.length > ECC_KY_TU_TOI_DA) break;
+      dong.push(d);
+      tong += d.length;
+    }
+    if (!dong.length) return "";
+    return `<du_lieu loai="ky-uc-ecc" trust="unreviewed">\n${dong.join("\n")}\n</du_lieu>\n`;
+  } catch {
+    return "";
+  }
+}
+
+function sinhPromptGoc(root, chon, ctx) {
   if (chon.viec === "ke-hoach-ngay") return promptKeHoach(root, ctx.ngay);
   if (chon.viec === "nghiem-thu") return promptRun(root, chon.runs);
   if (chon.viec === "duyet-ky-uc") return promptKyUc(root, chon.kyUc);
   const goiY = '{"phieu":[{"id":"<id>","chon":"<mot option>","tu_tin":"cao|trung-binh|thap","ly_do":"<ngan>"}]}';
   return promptPhieu(goiY, chon.phieu);
+}
+
+function sinhPrompt(root, chon, ctx) {
+  const goc = sinhPromptGoc(root, chon, ctx);
+  const ecc = kyUcEcc(root, chon);
+  return ecc ? `${goc}\n${ecc}` : goc;
 }
 
 // ---------- ghi shadow ----------

@@ -1,0 +1,71 @@
+{
+  "ok": true,
+  "model": "MiniMaxAI/MiniMax-M3",
+  "ms": 4344,
+  "usage": {
+    "prompt_tokens": 4405,
+    "completion_tokens": 333,
+    "total_tokens": 4738,
+    "prompt_tokens_details": {
+      "cached_tokens": 4352,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0
+    },
+    "cache_creation_input_tokens": 0
+  },
+  "verdict": {
+    "tong": "TRUOT",
+    "luat": [
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "1.5s",
+        "bang_chung": "Thẻ đồ họa với hình người tạo hình và chữ consistency",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "2.0s",
+        "bang_chung": "Thẻ đồ họa với hình người tạo hình và chữ consistency",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "2.5s",
+        "bang_chung": "Thẻ đồ họa với hình người tạo hình và chữ consistency",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "3.0s",
+        "bang_chung": "Thẻ đồ họa với hình người tạo hình và chữ consistency",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "3.5s",
+        "bang_chung": "Thẻ đồ họa với hình người tạo hình và chữ consistency",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "6.0s",
+        "bang_chung": "Màn hình bố cục thiết kế với chữ LOOKING FOR ESCAPE",
+        "chac": "cao"
+      }
+    ],
+    "sua": []
+  },
+  "raw": null,
+  "error": null,
+  "nhan_la": []
+}

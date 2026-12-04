@@ -1,0 +1,71 @@
+{
+  "ok": true,
+  "model": "MiniMaxAI/MiniMax-M3",
+  "ms": 3868,
+  "usage": {
+    "prompt_tokens": 4404,
+    "completion_tokens": 339,
+    "total_tokens": 4743,
+    "prompt_tokens_details": {
+      "cached_tokens": 128,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0
+    },
+    "cache_creation_input_tokens": 0
+  },
+  "verdict": {
+    "tong": "TRUOT",
+    "luat": [
+      {
+        "id": "khac",
+        "o": "17.0s",
+        "ket_qua": "truot",
+        "bang_chung": "Cảnh người tập trên máy tập, không thấy mặt",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "o": "17.5s",
+        "ket_qua": "truot",
+        "bang_chung": "Cảnh người tập trên máy tập, không thấy mặt",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "o": "18.0s",
+        "ket_qua": "truot",
+        "bang_chung": "Người chạy bộ trên máy, chỉ thấy lưng",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "o": "18.5s",
+        "ket_qua": "truot",
+        "bang_chung": "Người chạy bộ trên máy, chỉ thấy lưng",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "o": "19.0s",
+        "ket_qua": "truot",
+        "bang_chung": "Người tập bên cửa sổ, quay lưng, không thấy mặt",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "o": "19.5s",
+        "ket_qua": "truot",
+        "bang_chung": "Người tập bên cửa sổ, quay lưng, không thấy mặt",
+        "chac": "cao"
+      }
+    ],
+    "sua": []
+  },
+  "raw": null,
+  "error": null,
+  "nhan_la": []
+}

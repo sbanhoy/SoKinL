@@ -1,0 +1,40 @@
+{
+  "nguon": "work/2026-11-30-mth-luot3-kin/video/visual_render_1080p.v6.bare.mp4",
+  "t0": 58.0,
+  "t1": 70.0,
+  "chen": [
+    {
+      "canh": "s27",
+      "file": "work/2026-12-01-ban-giao-team/dsh-train-chuyen-dong-broll/chay/b2/clips/vd1_vi_35072497.mp4",
+      "in": 6.6,
+      "out": 8.2,
+      "tai": 4.6,
+      "den": 6.2
+    },
+    {
+      "canh": "s28",
+      "file": "work/2026-12-01-ban-giao-team/dsh-train-chuyen-dong-broll/chay/b2/clips/pexels_6266251_tien_mat.mp4",
+      "in": 1.8,
+      "out": 3.33,
+      "tai": 6.2,
+      "den": 7.73
+    },
+    {
+      "canh": "s29",
+      "file": "work/2026-12-01-ban-giao-team/dsh-train-chuyen-dong-broll/chay/b2/clips/vd3_the_6956640.mp4",
+      "in": 3.4,
+      "out": 4.67,
+      "tai": 7.73,
+      "den": 9.0
+    },
+    {
+      "canh": "s29",
+      "file": "work/2026-12-01-ban-giao-team/dsh-train-chuyen-dong-broll/chay/b2/clips/vd1_vi_35072497.mp4",
+      "in": 10.0,
+      "out": 11.47,
+      "tai": 9.0,
+      "den": 10.47
+    }
+  ],
+  "blocked": []
+}

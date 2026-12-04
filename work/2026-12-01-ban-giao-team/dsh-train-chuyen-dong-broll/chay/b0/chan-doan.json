@@ -1,0 +1,95 @@
+{
+  "v4": {
+    "luat_truot": ["CD1", "CD2", "CD3", "CD4", "CD5", "CD6", "CD7", "BR1", "BR2", "BR3", "BR4", "BR6"],
+    "bang_chung": [
+      {
+        "luat": "CD1",
+        "giay": 28.0,
+        "anh": "work/2026-12-01-ban-giao-team/dsh-train-chuyen-dong-broll/chay/b0/v4_cd1.jpg",
+        "so_do": "19,8 điểm cắt/phút (25 điểm / 75,6 s; ngưỡng ≥ 28, đích 35-50)",
+        "giai_thich": "Suốt 75,6 s chỉ có 25 điểm đổi hình thật nên hình đứng lâu giữa các câu."
+      },
+      {
+        "luat": "CD2",
+        "giay": 64.0,
+        "anh": "work/2026-12-01-ban-giao-team/dsh-train-chuyen-dong-broll/chay/b0/v4_cd2.jpg",
+        "so_do": "aroll_khoi_dai_nhat 8,13 s tại 60,33-68,47 s (ngưỡng ≤ 6,0 s)",
+        "giai_thich": "Khai B-roll nhưng vẫn là mặt người nói cùng cỡ khung, đứng yên 8,13 s."
+      },
+      {
+        "luat": "CD3",
+        "giay": 15.0,
+        "anh": "work/2026-12-01-ban-giao-team/dsh-train-chuyen-dong-broll/chay/b0/v4_cd3.jpg",
+        "so_do": "do-hoa_khoi_trung_vi 4,1 s; thẻ kem 12,53-18,07 s dài 5,53 s (ngưỡng ≤ 3,4 s)",
+        "giai_thich": "Thẻ kem giữ nguyên 5,53 s, không vật mới vào, chỉ đổi con số nhỏ bên trong."
+      },
+      {
+        "luat": "CD4",
+        "giay": 40.6,
+        "anh": "work/2026-12-01-ban-giao-team/dsh-train-chuyen-dong-broll/chay/b0/v4_cd4.jpg",
+        "so_do": "ti_le_cat_cung 4,0 % (1 cung / 25 điểm cắt; ngưỡng ≥ 60 %)",
+        "giai_thich": "24 trên 25 điểm cắt là nhoè vào, gần như không dùng cắt cứng."
+      },
+      {
+        "luat": "CD5",
+        "giay": 62.6,
+        "anh": "work/2026-12-01-ban-giao-team/dsh-train-chuyen-dong-broll/chay/b0/v4_cd5.jpg",
+        "so_do": "so_nhoe_tai_cho 6 lần (7,93 · 19,13 · 27,87 · 62,60 · 64,20 · 65,73 s; ngưỡng ≤ 3)",
+        "giai_thich": "Nhoè tại chỗ khi hình không đổi, giả một cú cắt không tồn tại."
+      },
+      {
+        "luat": "CD6",
+        "giay": 43.2,
+        "anh": "work/2026-12-01-ban-giao-team/dsh-train-chuyen-dong-broll/chay/b0/v4_cd6.jpg",
+        "so_do": "dau_x_tv 56,7 % (p10-p90 51,4-61,1 %; ngưỡng 42-55 %)",
+        "giai_thich": "Mặt người nói đặt lệch phải khung suốt video, dải dao động vượt trần."
+      },
+      {
+        "luat": "CD7",
+        "giay": 35.93,
+        "anh": "work/2026-12-01-ban-giao-team/dsh-train-chuyen-dong-broll/chay/b0/v4_cd7.jpg",
+        "so_do": "không đo được: 0 clip quay-thật, không có cửa sổ nào để tính % chuyển động (ngưỡng ≥ 40)",
+        "giai_thich": "Không có hình quay thật nào nên luật chuyển động B-roll không có mẫu để đo."
+      },
+      {
+        "luat": "BR1",
+        "giay": 6.5,
+        "anh": "work/2026-12-01-ban-giao-team/dsh-train-chuyen-dong-broll/chay/b0/v4_br1.jpg",
+        "so_do": "ti_le_quay-that 0,0 % / 75,6 s (ngưỡng ≥ 14 %, đích 20-36)",
+        "giai_thich": "Cả video không có một khung hình quay thật nào, chỉ A-roll và thẻ."
+      },
+      {
+        "luat": "BR2",
+        "giay": 20.0,
+        "anh": "work/2026-12-01-ban-giao-team/dsh-train-chuyen-dong-broll/chay/b0/v4_br2.jpg",
+        "so_do": "khai_broll_ma_la_aroll 15,74/15,74 s = 100 % (ngưỡng ≤ 60 %)",
+        "giai_thich": "Toàn bộ thời lượng khai B-roll đều là mặt người nói, không phải hình khác."
+      },
+      {
+        "luat": "BR3",
+        "giay": 44.2,
+        "anh": "work/2026-12-01-ban-giao-team/dsh-train-chuyen-dong-broll/chay/b0/v4_br3.jpg",
+        "so_do": "clip_moi_phut 0,0 · so_clip_quay_that 0 (ngưỡng ≥ 6 clip/phút)",
+        "giai_thich": "Không có clip B-roll nào được đưa vào, mật độ clip bằng không."
+      },
+      {
+        "luat": "BR4",
+        "giay": 66.5,
+        "anh": "work/2026-12-01-ban-giao-team/dsh-train-chuyen-dong-broll/chay/b0/v4_br4.jpg",
+        "so_do": "clip_trung_vi không đo được: 0 clip (cần 0,4-2,0 s)",
+        "giai_thich": "Không có clip nào nên không có trung vị; lỗi gốc là thiếu clip, không phải clip dài."
+      },
+      {
+        "luat": "BR6",
+        "giay": 70.0,
+        "anh": "work/2026-12-01-ban-giao-team/dsh-train-chuyen-dong-broll/chay/b0/v4_br6.jpg",
+        "so_do": "aroll_lien_dai_nhat 21,47 s tại 51,60-73,07 s (ngưỡng ≤ 14,5 s, đích ≤ 8 s)",
+        "giai_thich": "Hơn 21 s liền không chèn hình khác, người nói chiếm khung quá lâu."
+      }
+    ]
+  },
+  "p07": {
+    "luat_truot": [],
+    "bang_chung": []
+  }
+}

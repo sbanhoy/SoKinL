@@ -1,0 +1,14 @@
+FAIL	CD1	19.80	điểm cắt/phút ≥ 28
+FAIL	CD2	8.13	khối người nói dài nhất ≤ 6,0 s (luật 4,5 s, dung sai máy)
+FAIL	CD3	4.10	khối thẻ đồ hoạ: trung vị ≤ 3,4 s
+FAIL	CD4	4.00	% điểm cắt là cắt cứng ≥ 60
+FAIL	CD5	6.00	nhoè tại chỗ (hình không đổi) ≤ 3 lần
+FAIL	CD6	56.70	tâm đầu X 42-55 % (khi người nói ≥ 10 s)
+FAIL	CD7	None	B-roll: % cửa sổ có chuyển động ≥ 40
+FAIL	BR1	0.00	% thời lượng hình quay thật ≥ 14
+FAIL	BR2	1.00	cảnh khai B-roll mà hình là người nói ≤ 60 % (bỏ qua nếu không có nhãn khai)
+FAIL	BR3	0.00	clip B-roll/phút ≥ 6
+FAIL	BR4	None	clip B-roll trung vị 0,4-2,0 s
+PASS	BR5	0.00	cụm B-roll liền dài nhất ≤ 9 s
+FAIL	BR6	21.47	người nói liền không chèn hình ≤ 14,5 s
+TONG	v4	1/13 luật đạt

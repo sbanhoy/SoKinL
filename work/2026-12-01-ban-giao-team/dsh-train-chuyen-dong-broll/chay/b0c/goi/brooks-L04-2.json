@@ -1,0 +1,43 @@
+{
+  "ok": true,
+  "model": "MiniMaxAI/MiniMax-M3",
+  "ms": 3393,
+  "usage": {
+    "prompt_tokens": 4404,
+    "completion_tokens": 158,
+    "total_tokens": 4562,
+    "prompt_tokens_details": {
+      "cached_tokens": 4403,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0
+    },
+    "cache_creation_input_tokens": 0
+  },
+  "verdict": {
+    "tong": "TRUOT",
+    "luat": [
+      {
+        "id": "khac",
+        "o": "8.0s, 8.5s, 9.0s, 9.5s",
+        "ket_qua": "truot",
+        "bang_chung": "Cảnh các cô gái chạy ngoài trời, không thấy mặt rõ ràng",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "o": "11.0s, 11.5s, 12.0s",
+        "ket_qua": "truot",
+        "bang_chung": "Màn hình hiển thị website, chữ và nhiều ảnh nhỏ",
+        "chac": "cao"
+      }
+    ],
+    "sua": []
+  },
+  "raw": null,
+  "error": null,
+  "nhan_la": []
+}

@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "model": "MiniMaxAI/MiniMax-M3",
+  "ms": 5510,
+  "usage": {
+    "prompt_tokens": 4402,
+    "completion_tokens": 101,
+    "total_tokens": 4503,
+    "prompt_tokens_details": {
+      "cached_tokens": 128,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0
+    },
+    "cache_creation_input_tokens": 0
+  },
+  "verdict": {
+    "tong": "TRUOT",
+    "luat": [
+      {
+        "id": "khac",
+        "o": "17.0s,17.5s,18.0s,18.5s,19.0s,19.5s",
+        "ket_qua": "truot",
+        "bang_chung": "Các ô cho thấy người tập thể dục, không thấy mặt rõ ràng.",
+        "chac": "cao"
+      }
+    ],
+    "sua": []
+  },
+  "raw": null,
+  "error": null,
+  "nhan_la": []
+}

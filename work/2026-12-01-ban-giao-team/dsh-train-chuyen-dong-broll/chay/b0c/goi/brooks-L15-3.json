@@ -1,0 +1,48 @@
+{
+  "ok": false,
+  "model": "MiniMaxAI/MiniMax-M3",
+  "ms": 3226,
+  "usage": {
+    "prompt_tokens": 4404,
+    "completion_tokens": 178,
+    "total_tokens": 4582,
+    "prompt_tokens_details": {
+      "cached_tokens": 4403,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0
+    },
+    "cache_creation_input_tokens": 0
+  },
+  "verdict": {
+    "tong": "TRUOT",
+    "luat": [
+      {
+        "id": "khac",
+        "o": "9.0s,9.5s,10.0s,10.5s,11.0s",
+        "ket_qua": "truot",
+        "bang_chung": "B-roll tay cầm sản phẩm và xách thuốc, không có mặt người nói.",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "o": "11.5s,12.0s,12.5s,13.0s,13.5s",
+        "ket_qua": "truot",
+        "bang_chung": "Cảnh ngồi nói chuyện hiển thị mặt người phụ nữ rõ ràng.",
+        "chac": "cao"
+      }
+    ],
+    "sua": []
+  },
+  "raw": null,
+  "error": "M3 nêu nhãn không có trong lưới: 9.0s,9.5s,10.0s,10.5s",
+  "nhan_la": [
+    "9.0s",
+    "9.5s",
+    "10.0s",
+    "10.5s"
+  ]
+}

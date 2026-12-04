@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "model": "MiniMaxAI/MiniMax-M3",
+  "ms": 2747,
+  "usage": {
+    "prompt_tokens": 4402,
+    "completion_tokens": 96,
+    "total_tokens": 4498,
+    "prompt_tokens_details": {
+      "cached_tokens": 4352,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0
+    },
+    "cache_creation_input_tokens": 0
+  },
+  "verdict": {
+    "tong": "TRUOT",
+    "luat": [
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "46.5s,47.0s,47.5s,48.0s,48.5s,49.0s",
+        "bang_chung": "Các ô đồ họa nền trắng, không có mặt người nói.",
+        "chac": "cao"
+      }
+    ],
+    "sua": []
+  },
+  "raw": null,
+  "error": null,
+  "nhan_la": []
+}

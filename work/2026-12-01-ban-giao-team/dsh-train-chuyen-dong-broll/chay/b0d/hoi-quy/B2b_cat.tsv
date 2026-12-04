@@ -1,0 +1,49 @@
+#video	/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-ban-giao-team/dsh-train-chuyen-dong-broll/chay/b2b/preview_540.mp4
+#lenh	fps=15.0 rong=180 crop=None nguong=0.035 k=3.0
+#loai	stt	t0_s	t1_s	dai_s	vao	nhan
+khoi	1	0.00	0.80	0.80	dau	aroll
+khoi	2	0.80	2.33	1.53	vao-mem	aroll
+khoi	3	2.33	4.40	2.07	vao-mem	aroll
+khoi	4	4.40	4.60	0.20	cung	aroll
+khoi	5	4.60	5.33	0.73	cung	quay-that
+khoi	6	5.33	6.27	0.93	chuyen-dan	quay-that
+khoi	7	6.27	7.80	1.53	cung	quay-that
+khoi	8	7.80	9.13	1.33	cung	quay-that
+khoi	9	9.13	10.53	1.40	cung	quay-that
+khoi	10	10.53	12.00	1.47	cung	aroll
+#loai	t_s	cach	doi_khung	kieu	d
+su_kien	0.80	dinh	1	vao-mem	0.050
+su_kien	2.33	dinh	1	vao-mem	0.051
+su_kien	3.27	nhoe	0	vao-mem	0.011
+su_kien	4.40	nhoe	1	cung	0.012
+su_kien	4.60	dinh	1	cung	0.241
+su_kien	5.33	dan	1	chuyen-dan	0.046
+su_kien	6.27	dinh	1	cung	0.258
+su_kien	7.80	dinh	1	cung	0.300
+su_kien	9.13	dinh	1	cung	0.193
+su_kien	10.53	dinh	1	cung	0.178
+tom	thoi_luong_do	12.0	s
+tom	so_diem_cat	9	điểm (đổi hình thật)
+tom	so_nhoe_tai_cho	1	lần nhoè/nháy mà hình không đổi
+tom	cat_moi_phut	45.0	điểm/phút
+tom	khoi_trung_vi	1.37	s
+tom	khoi_p10	0.68	s
+tom	khoi_p90	1.59	s
+tom	khoi_dai_nhat	2.07	s
+tom	khoi_dai_nhat_luc	2.33	s
+tom	ti_le_cat_cung	66.7	% điểm cắt
+tom	dem_cung	6	điểm
+tom	dem_vao-mem	2	điểm
+tom	dem_ra-mem	0	điểm
+tom	dem_mem-2-dau	0	điểm
+tom	dem_chuyen-dan	1	điểm
+tom	aroll_so_khoi	5	khối
+tom	aroll_tong	6.07	s
+tom	aroll_ti_le	50.6	% thời lượng
+tom	aroll_khoi_trung_vi	1.47	s
+tom	aroll_khoi_dai_nhat	2.07	s
+tom	quay-that_so_khoi	5	khối
+tom	quay-that_tong	5.93	s
+tom	quay-that_ti_le	49.4	% thời lượng
+tom	quay-that_khoi_trung_vi	1.33	s
+tom	quay-that_khoi_dai_nhat	1.53	s

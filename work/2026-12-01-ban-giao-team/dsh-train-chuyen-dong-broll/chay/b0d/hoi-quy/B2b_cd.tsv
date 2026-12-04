@@ -1,0 +1,46 @@
+#video	/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-ban-giao-team/dsh-train-chuyen-dong-broll/chay/b2b/preview_540.mp4
+#lenh	cua_so=0.4s buoc=0.2s fps=15.0 rong=180 nguong zoom=1.0%/s lia=1.5%H/s rieng=4.0%H/s vung=3.0%
+#loai	t_s	zoom_%/s	lia_%H/s	rieng_p90_%H/s	vung_%	co_cd	dau_x_%	dau_y_%	mat_rong_%
+cs	0.20	-0.01	0.04	1.42	0.57	0	60.83	35.78	57.22
+cs	0.40	0.04	0.07	0.52	0.57	0	60.00	35.31	60.00
+cs	1.00	0.19	0.09	1.07	0.13	0	55.83	31.09	65.00
+cs	1.20	0.20	0.03	0.38	1.57	0	56.11	31.25	65.56
+cs	1.40	-0.03	0.08	0.63	0.94	0	55.83	31.41	65.00
+cs	1.60	-0.23	0.14	2.82	3.46	1	56.11	31.25	64.44
+cs	1.80	-0.05	0.09	3.80	9.25	1	55.28	31.41	66.11
+cs	2.00	0.21	0.10	5.18	16.92	1	54.72	30.47	67.22
+cs	2.60	0.07	0.05	5.43	14.28	1	60.00	36.25	61.11
+cs	2.80	0.07	0.05	5.03	12.64	1	59.44	36.88	61.11
+cs	3.00	-0.05	0.03	2.48	4.84	1	60.00	39.69	62.22
+cs	3.60	-0.06	0.03	3.14	4.84	1	59.72	38.59	62.78
+cs	3.80	0.00	0.04	2.20	0.06	0	59.44	36.88	60.00
+cs	4.00	0.05	0.02	1.29	0.31	0	60.83	36.09	60.56
+cs	4.80	0.24	1.11	9.05	25.91	1	nan	nan	nan
+cs	6.80	-0.00	0.00	9.16	22.58	1	nan	nan	nan
+cs	7.00	0.00	0.00	11.81	23.77	1	nan	nan	nan
+cs	7.20	-0.00	0.00	5.47	16.16	1	nan	nan	nan
+cs	7.40	-0.00	0.00	8.65	18.87	1	nan	nan	nan
+cs	9.40	-0.19	0.12	8.63	26.23	1	nan	nan	nan
+cs	9.60	0.31	0.20	4.97	12.01	1	nan	nan	nan
+cs	9.80	0.43	0.24	3.50	6.86	1	nan	nan	nan
+cs	10.00	0.32	0.17	7.80	25.41	1	nan	nan	nan
+cs	10.20	0.25	0.14	11.77	44.97	1	nan	nan	nan
+cs	10.80	-0.07	0.07	4.58	12.14	1	51.39	31.41	65.00
+cs	11.00	-0.29	0.11	2.68	0.82	0	52.50	31.09	66.11
+cs	11.20	-0.06	0.06	2.72	2.20	0	54.17	30.16	63.89
+cs	11.40	-0.07	0.04	5.88	20.69	1	52.50	33.28	70.56
+cs	11.60	-0.07	0.06	1.59	0.00	0	55.00	31.25	66.67
+#loai	t0	t1	nhan	ma	so_cs	zoom_tv	zoom_abs_tb	lia_tv	rieng_p90_tv	vung_tv	ti_le_co_chuyen_dong_%
+doan	0.00	0.80	aroll	khoi1:aroll	2	0.02	0.03	0.05	0.97	0.57	0.0
+doan	0.80	2.33	aroll	khoi2:aroll	6	0.08	0.15	0.09	1.94	2.52	50.0
+doan	2.33	4.40	aroll	khoi3:aroll	6	0.02	0.05	0.04	2.81	4.84	66.7
+doan	4.40	4.60	aroll	khoi4:aroll	0	-	-	-	-	-	-
+doan	4.60	5.33	quay-that	khoi5:broll	1	0.24	0.24	1.11	9.05	25.91	100.0
+doan	5.33	6.27	quay-that	khoi6:broll	0	-	-	-	-	-	-
+doan	6.27	7.80	quay-that	khoi7:broll	4	-0.0	0.0	0.0	8.9	20.72	100.0
+doan	7.80	9.13	quay-that	khoi8:broll	0	-	-	-	-	-	-
+doan	9.13	10.53	quay-that	khoi9:broll	5	0.31	0.3	0.17	7.8	25.41	100.0
+doan	10.53	12.00	aroll	khoi10:aroll	5	-0.07	0.11	0.06	2.72	2.2	40.0
+nhan	aroll	{"so_cs": 19, "zoom_tv": -0.03, "zoom_abs_tb": 0.1, "lia_tv": 0.06, "rieng_p90_tv": 2.68, "vung_tv": 2.2, "ti_le_co_chuyen_dong": 47.4, "thoi_luong_s": 6.07, "dau_x_tv": 56.1, "dau_x_p10_p90": [52.5, 60.2], "mat_rong_p10_p90": [60.0, 66.8], "ti_le_cs_thay_mat": 100.0}
+nhan	quay-that	{"so_cs": 10, "zoom_tv": 0.12, "zoom_abs_tb": 0.18, "lia_tv": 0.13, "rieng_p90_tv": 8.64, "vung_tv": 23.18, "ti_le_co_chuyen_dong": 100.0, "thoi_luong_s": 5.93}
+nhan	tat-ca	{"so_cs": 29, "zoom_tv": -0.0, "zoom_abs_tb": 0.12, "lia_tv": 0.06, "rieng_p90_tv": 3.8, "vung_tv": 9.25, "ti_le_co_chuyen_dong": 65.5}

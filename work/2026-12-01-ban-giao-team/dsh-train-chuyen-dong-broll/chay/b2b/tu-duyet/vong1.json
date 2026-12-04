@@ -1,0 +1,85 @@
+{
+  "ok": true,
+  "model": "MiniMaxAI/MiniMax-M3",
+  "ms": 13145,
+  "usage": {
+    "prompt_tokens": 3704,
+    "completion_tokens": 553,
+    "total_tokens": 4257,
+    "prompt_tokens_details": {
+      "cached_tokens": 128,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0
+    },
+    "cache_creation_input_tokens": 0
+  },
+  "verdict": {
+    "tong": "DAT",
+    "luat": [
+      {
+        "id": "CD4",
+        "ket_qua": "dat",
+        "o": "5.4s, 7.0s, 8.4s, 9.8s",
+        "bang_chung": "Mỗi ô là một hình riêng, không chồng/ghép hình",
+        "chac": "cao"
+      },
+      {
+        "id": "CD5",
+        "ket_qua": "dat",
+        "o": "5.4s, 7.0s, 8.4s, 9.8s",
+        "bang_chung": "Không ô nào có vệt nhoè hay ghost",
+        "chac": "cao"
+      },
+      {
+        "id": "CD7",
+        "ket_qua": "dat",
+        "o": "5.4s, 7.0s, 8.4s, 9.8s",
+        "bang_chung": "Tay đang mở ví, đếm tiền, lấy thẻ từ ví",
+        "chac": "cao"
+      },
+      {
+        "id": "BR1",
+        "ket_qua": "dat",
+        "o": "5.4s, 7.0s, 8.4s, 9.8s",
+        "bang_chung": "Cận tay và đồ vật thật, không phải thẻ đồ hoạ",
+        "chac": "cao"
+      },
+      {
+        "id": "BR2",
+        "ket_qua": "dat",
+        "o": "5.4s, 7.0s, 8.4s, 9.8s",
+        "bang_chung": "Không ô nào có mặt người nói",
+        "chac": "cao"
+      },
+      {
+        "id": "BR3",
+        "ket_qua": "dat",
+        "o": "5.4s, 7.0s, 8.4s, 9.8s",
+        "bang_chung": "4/4 ô đều là hình khác người nói",
+        "chac": "cao"
+      },
+      {
+        "id": "BR4",
+        "ket_qua": "dat",
+        "o": "5.4s, 7.0s, 8.4s, 9.8s",
+        "bang_chung": "Mỗi ô một hành động rõ ràng, đọc ngay",
+        "chac": "vua"
+      },
+      {
+        "id": "BR5",
+        "ket_qua": "dat",
+        "o": "5.4s, 7.0s, 8.4s, 9.8s",
+        "bang_chung": "4 ô liền nhau, khoảng 4.4s, không kéo dài quá 9s",
+        "chac": "vua"
+      }
+    ],
+    "sua": []
+  },
+  "raw": null,
+  "error": null,
+  "nhan_la": []
+}

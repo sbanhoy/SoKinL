@@ -1,0 +1,56 @@
+#video	/Users/luongthanhvanlong/VScode/Content Creater/skills/minimal-talking-head/Reference folder/ref_27.mp4
+#lenh	fps=15.0 rong=180 crop=None nguong=0.035 k=3.0
+#loai	stt	t0_s	t1_s	dai_s	vao	nhan
+khoi	1	0.00	1.27	1.27	dau	-
+khoi	2	1.27	2.73	1.47	cung	-
+khoi	3	2.73	4.73	2.00	cung	-
+khoi	4	4.73	7.27	2.53	cung	-
+khoi	5	7.27	8.93	1.67	cung	-
+khoi	6	8.93	11.00	2.07	cung	-
+khoi	7	11.00	12.73	1.73	cung	-
+khoi	8	12.73	14.73	2.00	cung	-
+khoi	9	14.73	16.07	1.33	cung	-
+khoi	10	16.07	19.40	3.33	cung	-
+khoi	11	19.40	20.27	0.87	cung	-
+khoi	12	20.27	21.47	1.20	cung	-
+khoi	13	21.47	22.20	0.73	cung	-
+khoi	14	22.20	25.00	2.80	cung	-
+khoi	15	25.00	27.33	2.33	cung	-
+khoi	16	27.33	31.73	4.40	cung	-
+khoi	17	31.73	33.13	1.40	cung	-
+khoi	18	33.13	40.80	7.67	cung	-
+khoi	19	40.80	43.40	2.60	cung	-
+#loai	t_s	cach	doi_khung	kieu	d
+su_kien	1.27	dinh	1	cung	0.055
+su_kien	2.73	dinh	1	cung	0.063
+su_kien	4.73	dinh	1	cung	0.069
+su_kien	7.27	dinh	1	cung	0.052
+su_kien	8.93	dinh	1	cung	0.101
+su_kien	11.00	dinh	1	cung	0.099
+su_kien	12.73	dinh	1	cung	0.132
+su_kien	14.73	dinh	1	cung	0.078
+su_kien	16.07	dinh	1	cung	0.105
+su_kien	19.40	dinh	1	cung	0.099
+su_kien	20.27	dinh	1	cung	0.074
+su_kien	21.47	dinh	1	cung	0.097
+su_kien	22.20	dinh	1	cung	0.047
+su_kien	25.00	dinh	1	cung	0.092
+su_kien	27.33	dinh	1	cung	0.091
+su_kien	31.73	dinh	1	cung	0.118
+su_kien	33.13	dinh	1	cung	0.127
+su_kien	40.80	dinh	1	cung	0.112
+tom	thoi_luong_do	43.4	s
+tom	so_diem_cat	18	điểm (đổi hình thật)
+tom	so_nhoe_tai_cho	0	lần nhoè/nháy mà hình không đổi
+tom	cat_moi_phut	24.9	điểm/phút
+tom	khoi_trung_vi	2.0	s
+tom	khoi_p10	1.13	s
+tom	khoi_p90	3.55	s
+tom	khoi_dai_nhat	7.67	s
+tom	khoi_dai_nhat_luc	33.13	s
+tom	ti_le_cat_cung	100.0	% điểm cắt
+tom	dem_cung	18	điểm
+tom	dem_vao-mem	0	điểm
+tom	dem_ra-mem	0	điểm
+tom	dem_mem-2-dau	0	điểm
+tom	dem_chuyen-dan	0	điểm

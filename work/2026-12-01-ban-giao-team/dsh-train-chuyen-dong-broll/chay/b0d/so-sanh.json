@@ -1,0 +1,225 @@
+{
+ "nguon_dap_an": "chay/b0c/dap-an-mat (người soi mắt, 36 lưới) — chỉ ô nguoi-noi|khac",
+ "nguon_do": "chay/b0d/o-theo-o.tsv (cùng khung, khác bộ cascade)",
+ "n_o_so_sanh": 396,
+ "n_o_mo_ho_loai": 36,
+ "n_o_khong_doc_duoc": 0,
+ "cu": {
+  "n_o": 396,
+  "khop": 325,
+  "ty_le_khop_mat": 0.8207,
+  "tp": 196,
+  "fp": 45,
+  "fn": 26,
+  "tn": 129,
+  "precision_nguoi_noi": 0.8133,
+  "recall_nguoi_noi": 0.8829
+ },
+ "moi": {
+  "n_o": 396,
+  "khop": 331,
+  "ty_le_khop_mat": 0.8359,
+  "tp": 204,
+  "fp": 47,
+  "fn": 18,
+  "tn": 127,
+  "precision_nguoi_noi": 0.8127,
+  "recall_nguoi_noi": 0.9189
+ },
+ "brooks": {
+  "cu": {
+   "n_o": 185,
+   "khop": 145,
+   "ty_le_khop_mat": 0.7838,
+   "tp": 89,
+   "fp": 19,
+   "fn": 21,
+   "tn": 56,
+   "precision_nguoi_noi": 0.8241,
+   "recall_nguoi_noi": 0.8091
+  },
+  "moi": {
+   "n_o": 185,
+   "khop": 151,
+   "ty_le_khop_mat": 0.8162,
+   "tp": 97,
+   "fp": 21,
+   "fn": 13,
+   "tn": 54,
+   "precision_nguoi_noi": 0.822,
+   "recall_nguoi_noi": 0.8818
+  }
+ },
+ "v4": {
+  "cu": {
+   "n_o": 211,
+   "khop": 180,
+   "ty_le_khop_mat": 0.8531,
+   "tp": 107,
+   "fp": 26,
+   "fn": 5,
+   "tn": 73,
+   "precision_nguoi_noi": 0.8045,
+   "recall_nguoi_noi": 0.9554
+  },
+  "moi": {
+   "n_o": 211,
+   "khop": 180,
+   "ty_le_khop_mat": 0.8531,
+   "tp": 107,
+   "fp": 26,
+   "fn": 5,
+   "tn": 73,
+   "precision_nguoi_noi": 0.8045,
+   "recall_nguoi_noi": 0.9554
+  }
+ },
+ "tach_brooks_v4": {
+  "cu": {
+   "brooks": {
+    "n_o": 185,
+    "khop": 145,
+    "ty_le_khop_mat": 0.7838,
+    "tp": 89,
+    "fp": 19,
+    "fn": 21,
+    "tn": 56,
+    "precision_nguoi_noi": 0.8241,
+    "recall_nguoi_noi": 0.8091
+   },
+   "v4": {
+    "n_o": 211,
+    "khop": 180,
+    "ty_le_khop_mat": 0.8531,
+    "tp": 107,
+    "fp": 26,
+    "fn": 5,
+    "tn": 73,
+    "precision_nguoi_noi": 0.8045,
+    "recall_nguoi_noi": 0.9554
+   },
+   "tong": {
+    "n_o": 396,
+    "khop": 325,
+    "ty_le_khop_mat": 0.8207,
+    "tp": 196,
+    "fp": 45,
+    "fn": 26,
+    "tn": 129,
+    "precision_nguoi_noi": 0.8133,
+    "recall_nguoi_noi": 0.8829
+   }
+  },
+  "moi": {
+   "brooks": {
+    "n_o": 185,
+    "khop": 151,
+    "ty_le_khop_mat": 0.8162,
+    "tp": 97,
+    "fp": 21,
+    "fn": 13,
+    "tn": 54,
+    "precision_nguoi_noi": 0.822,
+    "recall_nguoi_noi": 0.8818
+   },
+   "v4": {
+    "n_o": 211,
+    "khop": 180,
+    "ty_le_khop_mat": 0.8531,
+    "tp": 107,
+    "fp": 26,
+    "fn": 5,
+    "tn": 73,
+    "precision_nguoi_noi": 0.8045,
+    "recall_nguoi_noi": 0.9554
+   },
+   "tong": {
+    "n_o": 396,
+    "khop": 331,
+    "ty_le_khop_mat": 0.8359,
+    "tp": 204,
+    "fp": 47,
+    "fn": 18,
+    "tn": 127,
+    "precision_nguoi_noi": 0.8127,
+    "recall_nguoi_noi": 0.9189
+   }
+  }
+ },
+ "so_o_moi_bat_dung": 8,
+ "so_o_moi_sai_them": 2,
+ "o_moi_bat_dung": [
+  {
+   "luoi": "brooks-L05",
+   "o": "8.5s",
+   "dap": "nguoi-noi",
+   "cu": "khac",
+   "moi": "nguoi-noi"
+  },
+  {
+   "luoi": "brooks-L05",
+   "o": "10.0s",
+   "dap": "nguoi-noi",
+   "cu": "khac",
+   "moi": "nguoi-noi"
+  },
+  {
+   "luoi": "brooks-L15",
+   "o": "11.0s",
+   "dap": "nguoi-noi",
+   "cu": "khac",
+   "moi": "nguoi-noi"
+  },
+  {
+   "luoi": "brooks-L15",
+   "o": "13.5s",
+   "dap": "nguoi-noi",
+   "cu": "khac",
+   "moi": "nguoi-noi"
+  },
+  {
+   "luoi": "brooks-L16",
+   "o": "5.0s",
+   "dap": "nguoi-noi",
+   "cu": "khac",
+   "moi": "nguoi-noi"
+  },
+  {
+   "luoi": "brooks-L18",
+   "o": "0.5s",
+   "dap": "nguoi-noi",
+   "cu": "khac",
+   "moi": "nguoi-noi"
+  },
+  {
+   "luoi": "brooks-L21",
+   "o": "9.0s",
+   "dap": "nguoi-noi",
+   "cu": "khac",
+   "moi": "nguoi-noi"
+  },
+  {
+   "luoi": "brooks-L21",
+   "o": "9.5s",
+   "dap": "nguoi-noi",
+   "cu": "khac",
+   "moi": "nguoi-noi"
+  }
+ ],
+ "o_moi_sai_them": [
+  {
+   "luoi": "brooks-L14",
+   "o": "1.0s",
+   "dap": "khac",
+   "cu": "khac",
+   "moi": "nguoi-noi"
+  },
+  {
+   "luoi": "brooks-L14",
+   "o": "4.5s",
+   "dap": "khac",
+   "cu": "khac",
+   "moi": "nguoi-noi"
+  }
+ ]
+}

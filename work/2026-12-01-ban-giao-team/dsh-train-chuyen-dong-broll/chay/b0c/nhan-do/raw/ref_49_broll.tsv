@@ -1,0 +1,38 @@
+#video	/Users/luongthanhvanlong/VScode/Content Creater/skills/minimal-talking-head/Reference folder/ref_49.mp4
+#lenh	mat_rong=0.12 nguong_phang=55.0
+#loai	t0	t1	dai_s	loai_hinh	khai	mat	phang_%	sang	bao_hoa	am
+khoi	0.00	1.47	1.47	aroll	-	1.00	46.3	173.7	36.8	7.2
+khoi	1.47	3.67	2.20	quay-that	-	0.00	53.0	224.4	18.2	12.8
+khoi	3.67	4.20	0.53	aroll	-	1.00	46.5	178.0	30.9	3.0
+khoi	4.20	5.67	1.47	aroll	-	0.83	47.7	170.1	41.4	7.0
+khoi	5.67	8.40	2.73	quay-that	-	0.00	43.4	187.6	37.1	16.0
+khoi	8.40	9.87	1.47	quay-that	-	0.00	43.3	184.1	28.1	-1.2
+khoi	9.87	11.80	1.93	aroll	-	1.00	46.5	173.0	36.6	7.1
+khoi	11.80	12.13	0.33	quay-that	-	0.00	46.2	173.0	33.4	5.8
+khoi	12.13	13.60	1.47	quay-that	-	0.00	45.0	179.9	33.4	6.9
+khoi	13.60	14.80	1.20	quay-that	-	0.00	46.9	175.6	35.0	1.0
+khoi	14.80	16.93	2.13	quay-that	-	0.50	50.6	219.4	13.7	10.3
+khoi	16.93	18.40	1.47	aroll	-	0.83	46.8	175.3	35.3	5.7
+khoi	18.40	20.40	2.00	quay-that	-	0.00	44.0	191.9	20.4	1.2
+khoi	20.40	24.33	3.93	quay-that	-	0.00	41.8	177.2	50.6	19.6
+khoi	24.33	24.73	0.40	quay-that	-	0.00	47.2	176.6	32.4	2.1
+khoi	24.73	27.47	2.74	aroll	-	1.00	46.9	171.9	39.7	5.7
+khoi	27.47	27.53	0.06	aroll	-	1.00	46.9	172.2	39.1	5.6
+tom	ti_le_aroll	35.1	% thời lượng
+tom	ti_le_quay-that	64.9	% thời lượng
+tom	ti_le_do-hoa	0.0	% thời lượng
+tom	so_clip_quay_that	10	clip
+tom	clip_moi_phut	21.8	clip/phút
+tom	clip_trung_vi	1.73	s
+tom	clip_p10	0.39	s
+tom	clip_p90	2.85	s
+tom	clip_dau_luc	1.47	s
+tom	so_cum	4	cụm
+tom	cum_dai_nhat	6.33	s
+tom	cum_trung_vi	4.66	s
+tom	aroll_lien_dai_nhat	2.8	s (người nói liền, không chèn hình khác)
+tom	broll_sang_tv	182.0	0..255
+tom	broll_bao_hoa_tv	32.9	0..255
+tom	broll_am_tv	6.3	R−B
+tom	broll_lech_sang	17.4	độ lệch chuẩn giữa clip
+tom	broll_lech_bao_hoa	10.1	độ lệch chuẩn giữa clip

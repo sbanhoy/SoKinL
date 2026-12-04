@@ -1,0 +1,71 @@
+{
+  "ok": true,
+  "model": "MiniMaxAI/MiniMax-M3",
+  "ms": 4367,
+  "usage": {
+    "prompt_tokens": 4405,
+    "completion_tokens": 327,
+    "total_tokens": 4732,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0
+    },
+    "cache_creation_input_tokens": 0
+  },
+  "verdict": {
+    "tong": "TRUOT",
+    "luat": [
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "17.0s",
+        "bang_chung": "Cảnh tập gym, không thấy mặt người đang nói.",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "17.5s",
+        "bang_chung": "Cảnh tập gym, không thấy mặt người đang nói.",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "18.0s",
+        "bang_chung": "Người tập trên máy chạy bộ, không thấy mặt rõ.",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "18.5s",
+        "bang_chung": "Người tập trên máy chạy bộ, không thấy mặt rõ.",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "19.0s",
+        "bang_chung": "Người tập cạnh máy, không thấy mặt rõ.",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "19.5s",
+        "bang_chung": "Người tập cạnh máy, không thấy mặt rõ.",
+        "chac": "cao"
+      }
+    ],
+    "sua": []
+  },
+  "raw": null,
+  "error": null,
+  "nhan_la": []
+}

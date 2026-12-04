@@ -1,0 +1,33 @@
+#video	/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-ban-giao-team/dsh-train-chuyen-dong-broll/chay/b2b/preview_540.mp4
+#lenh	mat_rong=0.12 nguong_phang=55.0
+#loai	t0	t1	dai_s	loai_hinh	khai	mat	phang_%	sang	bao_hoa	am
+khoi	0.00	0.80	0.80	aroll	aroll	1.00	43.2	55.4	85.2	12.7
+khoi	0.80	2.33	1.53	aroll	aroll	1.00	45.2	57.3	80.1	13.4
+khoi	2.33	4.40	2.07	aroll	aroll	1.00	42.5	55.7	82.7	12.0
+khoi	4.40	4.60	0.20	aroll	aroll	1.00	43.0	55.3	75.8	11.0
+khoi	4.60	5.33	0.73	quay-that	broll	0.00	7.1	96.6	84.4	0.3
+khoi	5.33	6.27	0.94	quay-that	broll	0.00	5.7	107.0	82.2	3.0
+khoi	6.27	7.80	1.53	quay-that	broll	0.00	82.0	139.1	33.5	16.9
+khoi	7.80	9.13	1.33	quay-that	broll	0.00	19.8	84.7	87.3	28.2
+khoi	9.13	10.53	1.40	quay-that	broll	0.00	30.2	81.5	76.1	10.9
+khoi	10.53	12.00	1.47	aroll	aroll	1.00	46.4	58.0	77.3	13.6
+tom	ti_le_aroll	50.6	% thời lượng
+tom	ti_le_quay-that	49.4	% thời lượng
+tom	ti_le_do-hoa	0.0	% thời lượng
+tom	so_clip_quay_that	5	clip
+tom	clip_moi_phut	25.0	clip/phút
+tom	clip_trung_vi	1.33	s
+tom	clip_p10	0.81	s
+tom	clip_p90	1.48	s
+tom	clip_dau_luc	4.6	s
+tom	so_cum	1	cụm
+tom	cum_dai_nhat	5.93	s
+tom	cum_trung_vi	5.93	s
+tom	aroll_lien_dai_nhat	4.6	s (người nói liền, không chèn hình khác)
+tom	broll_sang_tv	96.6	0..255
+tom	broll_bao_hoa_tv	82.2	0..255
+tom	broll_am_tv	10.9	R−B
+tom	broll_lech_sang	20.7	độ lệch chuẩn giữa clip
+tom	broll_lech_bao_hoa	20.0	độ lệch chuẩn giữa clip
+tom	khai_broll_tong	5.93	s
+tom	khai_broll_ma_la_aroll	0	s (khai B-roll, hình là người nói)

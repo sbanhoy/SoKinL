@@ -1,0 +1,76 @@
+{
+  "ok": false,
+  "model": "MiniMaxAI/MiniMax-M3",
+  "ms": 5071,
+  "usage": {
+    "prompt_tokens": 4359,
+    "completion_tokens": 357,
+    "total_tokens": 4716,
+    "prompt_tokens_details": {
+      "cached_tokens": 128,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0
+    },
+    "cache_creation_input_tokens": 0
+  },
+  "verdict": {
+    "tong": "TRUOT",
+    "luat": [
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "9.0s",
+        "bang_chung": "Tay cầm lọ thực phẩm bổ sung, không có mặt người nói",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "9.5s",
+        "bang_chung": "Bàn tay đổ viên nén trước cốc nước, không có mặt",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "10.0s",
+        "bang_chung": "Bàn tay đổ viên nén trước cốc nước, không có mặt",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "10.5s",
+        "bang_chung": "Lòng bàn tay đổ các viên nén và vỏ nang, không có mặt",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "11.0s",
+        "bang_chung": "Lòng bàn tay đổ các viên nén và vỏ nang, không có mặt",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "11.5s",
+        "bang_chung": "Lòng bàn tay đổ các viên nén và vỏ nang, không có mặt",
+        "chac": "cao"
+      }
+    ],
+    "sua": []
+  },
+  "raw": null,
+  "error": "M3 nêu nhãn không có trong lưới: 9.0s,9.5s,10.0s,10.5s",
+  "nhan_la": [
+    "9.0s",
+    "9.5s",
+    "10.0s",
+    "10.5s"
+  ]
+}

@@ -1,3 +1,5 @@
+> **ĐÓNG 04/12/2026** (P3.4, anh Long duyệt dọn plan): 0 mục xong, không đổi từ 11/2026, không gắn mốc trong map/kenh/lo-trinh.md. Có thể mở lại bằng cách chuyển ra khỏi `_dong/`.
+
 # Nâng cấp chất lượng video V5 — Implementation Plan
 
 > **For agentic workers:** plan thi công cho `docs/DE-XUAT-NANG-CAP-VIDEO-2026-11-04.md`. Tick `- [x]` khi xong; tiến độ ghi ở `docs/superpowers/plans/2026-11-04-nang-cap-video-v5.progress.md`.

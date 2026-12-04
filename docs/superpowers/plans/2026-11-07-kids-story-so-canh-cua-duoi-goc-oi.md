@@ -1,3 +1,5 @@
+> **NỐI 04/12/2026** (P3.4): `muc_tieu_cha` = M-NEN (việc nền, không gắn ngày). Giữ mở, làm khi tới lượt.
+
 # "Bé Sò và Cánh Cửa Dưới Gốc Ổi" Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.

@@ -1,3 +1,5 @@
+> **ĐÓNG 04/12/2026** (P3.4): 45/46 mục xong; mục còn lại (Step 4, báo cáo anh trước 16:30 ngày 28/11) đã hết hạn, đóng không tick.
+
 # Chống nhàm nội dung + sổ não tự học — Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
@@ -623,17 +625,17 @@ git commit -m "feat(youtube): cộng dồn điểm theo cụm chủ đề"
 
 **Files:** không tạo/sửa file sản phẩm.
 
-- [ ] **Step 1: Chạy toàn bộ test**
+- [x] **Step 1: Chạy toàn bộ test**
 
 Run: `node --test tools/youtube/*.test.mjs tools/youtube/user-loop/*.test.mjs`
 Expected: PASS toàn bộ (117 test cũ + test mới), 0 fail.
 
-- [ ] **Step 2: Chạy thử ca 06h ở chế độ ghi khô, không chấm mạng**
+- [x] **Step 2: Chạy thử ca 06h ở chế độ ghi khô, không chấm mạng**
 
 Run: `node tools/youtube/user-loop/run-user-shift.mjs --shift 06h --dry-write --no-score`
 Expected: `skipped: "already-done"` hoặc `ok: true`; không có exception.
 
-- [ ] **Step 3: Xác nhận queue/ledger không hỏng**
+- [x] **Step 3: Xác nhận queue/ledger không hỏng**
 
 Run:
 ```bash

@@ -1,3 +1,5 @@
+> **ĐÓNG 04/12/2026** (P3.4, anh Long duyệt dọn plan): 0 mục xong, không đổi từ 11/2026, không gắn mốc trong map/kenh/lo-trinh.md. Có thể mở lại bằng cách chuyển ra khỏi `_dong/`.
+
 # Ca 06h/17h "người dùng thật" — Kế hoạch thi công
 
 > **For agentic workers:** REQUIRED SUB-SKILL: dùng superpowers:subagent-driven-development hoặc

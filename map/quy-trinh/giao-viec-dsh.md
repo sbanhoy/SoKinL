@@ -1,12 +1,22 @@
 ---
 loai: quy-trinh
-cap_nhat: 2026-11-27
+cap_nhat: 2026-12-04
 nguon: $WS/.agents/PROTOCOL.md §3, §4; $WS/.agents/WORKER.md; $WS/.agents/task-template.md; $WS/AGENTS.md §0.1, §10; ~/claude-bridge/run-task.sh (đọc 26/11); CLAUDE.md
 chu_so_huu: claude-team-pc
 ---
 # Giao việc cho DSH
 
 Nguồn sự thật: `$WS/.agents/PROTOCOL.md`, `$WS/.agents/task-template.md`. Đây chỉ là tóm tắt.
+
+## 0. Chia việc: Opus thẩm mỹ, DSH cơ khí (anh Long duyệt 04/12/2026)
+
+![Sơ đồ giao việc](so-do-opus-chi-huy-deepseek.png)
+
+1. **Chỉ huy (Opus):** phân tích đề, thiết kế, viết code gốc và mẫu (JSON/`QC.md`/prompt), làm luôn mọi phần cần gu (thiết kế cảnh, vẽ đồ hoạ, chuyển động).
+2. **Thực thi (DSH, DeepSeek):** việc cơ khí số lượng lớn theo mẫu: cắt, mux, render, xuất lưới, chạy bộ kiểm, nhân bản; tự sửa theo `QC.md` tới khi đạt.
+3. **Nghiệm thu (Opus):** đọc log tổng, soi mẫu ngẫu nhiên, tự sửa ca khó (thẩm mỹ, rủi ro), đóng gói, render, đẩy.
+
+Bằng chứng: bài thử lồng ghép 2 (`work/2026-12-01-minimal-long-ghep/thu2/`): DSH ra v1, v2 bị chê "B-roll cẩu thả", dù phiếu có template và skill `motion-design`; Opus dựng v3 trên cùng bảng cảnh, anh khen "đẳng cấp khác hẳn". So `qc/luoi_broll.v2.jpg` với `qc/luoi_broll.v3.jpg`.
 
 ## 1. Viết task file
 Đường dẫn: `$WS/.agents/tasks/<id>.md` (từ `task-template.md`). Meta nằm trong khối `<!-- meta ... -->`, mỗi dòng `khoá=giá trị`; `write_scope=` và `qc=` lặp một dòng một mục:

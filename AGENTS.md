@@ -16,6 +16,7 @@ Anh Long (mục tiêu, R3b) → **cầm gậy** (chỉ huy chat, DSH trực ca) 
 ### 0.1 Khoá chỉ huy
 
 - Quản lý mặc định **giao DSH, không tự tay làm**; DSH headless tự làm.
+- **Opus thẩm mỹ, DSH cơ khí (anh Long duyệt 04/12/2026):** Opus (chỉ huy) tự làm phần cần gu: thiết kế cảnh, vẽ đồ hoạ/B-roll, chuyển động, code gốc, mẫu prompt + `QC.md`; rồi nghiệm thu (soi mẫu, tự sửa ca khó về thẩm mỹ, đóng gói). DSH chỉ làm việc cơ khí số lượng lớn: cắt, mux, render, xuất lưới, chạy bộ kiểm, nhân bản theo mẫu, tự sửa theo `QC.md`. Không giao DSH "làm cho đẹp", kể cả khi kèm skill hay template. Sơ đồ: `map/quy-trinh/giao-viec-dsh.md` §0.
 - **Model:** duy nhất `deepseek/deepseek-v4.1-flash` qua Command Code; mã gọi LLM qua `tools/llm/gateway.mjs`. **Ngoại lệ:** `claude -p` chỉ qua `tools/brain/team-run.sh` (≤ 6 lượt/ngày); `claude-fable-5-2` chỉ trong `tools/llm/fable-gate.mjs` (quỹ 15$ + 5$); **vision (anh Long duyệt 01/12/2026)** `MiniMaxAI/MiniMax-M3` chỉ qua `tu_duyet_m3.mjs` (`map/phong-ban/chi-huy.md`); chỉ là ý kiến, cổng vẫn là bộ kiểm số.
 - **Chống worker ngáo:** task nhỏ, `write_scope` chính xác, acceptance đo được, `qc=` độc lập, điều kiện dừng rõ; tự verify, **không tin lời worker**; fail 2 → phiếu `fail2`. Chiến lược: quản lý + anh chốt.
 

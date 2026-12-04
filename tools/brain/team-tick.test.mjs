@@ -310,7 +310,8 @@ test("team-run exit 4 → cho-quota, phiếu còn chờ, qua_24h; không thử l
   const r3 = tt(s, "2026-12-10T21:05:00+07:00");
   assert.equal(calls(s), 2);
   assert.equal(npend(s), 0);
-  assert.equal(fs.existsSync(path.join(s.root, `.agents/decisions/shadow/${IM}.json`)), true);
+  // IM là R1 hợp lệ, tự tin cao: ghi thật vào done/
+  assert.equal(fs.existsSync(path.join(s.root, `.agents/decisions/done/${IM}.json`)), true);
 });
 
 test("team-run exit 3 → json-sai; exit 5 → tran; exit 6 → dung không ghi; exit lạ → loi", () => {
@@ -448,10 +449,28 @@ test("chọn an toàn (hoan/chuyen-anh) luôn hợp lệ kể cả R3b; R1 team 
   const a = daDocJson(path.join(SH, `${I1}.json`));
   assert.equal(a.shadow.hop_le, true);
   assert.equal(a.shadow.le_ra, "hoan");
-  const b = daDocJson(path.join(SH, `${I2}.json`));
+  // R1, hợp lệ, tự tin cao: không còn shadow, ghi thật vào done/ (anh duyệt 04/12/2026)
+  assert.equal(fs.existsSync(path.join(SH, `${I2}.json`)), false);
+  const b = daDocJson(path.join(s.root, `.agents/decisions/done/${I2}.json`));
   assert.equal(b.risk, "R1");
-  assert.equal(b.shadow.hop_le, true);
-  assert.equal(b.shadow.le_ra, "thuc-thi");
+  assert.equal(b.chon, "giao-task");
+  assert.equal(b.nguoi_quyet, "team");
+  const q = fs.readFileSync(path.join(s.root, ".agents/state/decision-ledger.jsonl"), "utf8").trim().split("\n").map((l) => JSON.parse(l)).filter((l) => l.su_kien === "quyet");
+  assert.equal(q.find((l) => l.id === I2).shadow, undefined);
+  assert.equal(q.find((l) => l.id === I1).shadow, true);
+});
+
+test("R2/R3a vẫn shadow; R1 tự tin thấp vẫn shadow leo thang", () => {
+  const s = mkRoot();
+  const I1 = mkphieu(s, { loai: "xoa-backup", tieu_de: "xoa bak", boi_canh: "x", tham_so: { duong_dan: [".agents/backup/x.bak"] }, mac_dinh: "hoan", chon_dsh: null, nguoi_tao: "tick" }, "2026-12-17T08:00:00+07:00");
+  const I2 = mkphieu(s, PHEU_R1, "2026-12-17T08:00:01+07:00");
+  setOut(s, { phieu: [{ id: I1, chon: "xoa", tu_tin: "cao" }, { id: I2, chon: "giao-task", tu_tin: "thap" }] });
+  tt(s, "2026-12-17T09:05:00+07:00");
+  const SH = path.join(s.root, ".agents/decisions/shadow");
+  assert.equal(fs.existsSync(path.join(SH, `${I2}.json`)), true);
+  assert.equal(fs.existsSync(path.join(s.root, `.agents/decisions/done/${I2}.json`)), false);
+  assert.equal(fs.existsSync(path.join(SH, `${I1}.json`)), true);
+  assert.equal(fs.existsSync(path.join(s.root, `.agents/decisions/done/${I1}.json`)), false);
 });
 
 // ---------- không đụng WS thật ----------

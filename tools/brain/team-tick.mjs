@@ -1,9 +1,10 @@
 #!/usr/bin/env node
-// team-tick.mjs — lịch 6 lượt Claude Team nền, CHẾ ĐỘ SHADOW (S0 plan sokinl-tu-chay).
+// team-tick.mjs — lịch 6 lượt Claude Team nền (S0 plan sokinl-tu-chay). Từ 04/12/2026 (anh duyệt):
+// phiếu R0-R1 hợp lệ + tự tin KHÔNG còn shadow, ghi thật vào done/ qua answer(); R2/R3a vẫn shadow tới P4.1.
 //
 // Mỗi lần gọi: chọn TỐI ĐA MỘT lượt có gọi Team theo lịch giờ VN, gọi team-run.sh, rồi ghi
 // quyết định của Team vào .agents/decisions/shadow/ + sổ với shadow:true, nguoi_quyet:"team".
-// KHÔNG thực thi gì: không answer(), không ghi done/, không giao task, không gọi Fable.
+// Phần shadow (R2/R3a, tự tin thấp, không hợp lệ) không thực thi gì: không ghi done/, không giao task, không gọi Fable.
 //
 // Dùng: node tools/brain/team-tick.mjs tick [--root <dir>] [--now <ISO>]
 // Dòng cuối stdout LUÔN là một object JSON kết quả. Mã thoát: 0 = xong, 2 = lệnh/tham số sai.
@@ -15,7 +16,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
-import { claim, release } from "./decisions.mjs";
+import { claim, release, answer } from "./decisions.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WS_ROOT = path.resolve(HERE, "..", "..");
@@ -515,6 +516,9 @@ function anLyDo(v) {
   return s.slice(0, 500).replace(/sk-ant-[A-Za-z0-9_-]{8,}/g, "[an-khoa]");
 }
 
+// Bậc rủi ro Team được quyết THẬT (không shadow). R2/R3a vẫn shadow tới P4.1.
+const BAC_THAT = ["R0", "R1"];
+
 export function xuLyPhieu(root, out, lo, ctx) {
   const schema = readJson(path.join(root, ".agents/decisions/schema.json")) || {};
   const anToan = Array.isArray(schema.lua_chon_an_toan) ? schema.lua_chon_an_toan : ["hoan", "chuyen-anh"];
@@ -534,6 +538,7 @@ export function xuLyPhieu(root, out, lo, ctx) {
     const p = theoId.get(id);
     const c = claim(id, { root, owner: "team-shadow", now: ctx.iso });
     if (!c.ok) continue; // phiếu đang bị giữ: bỏ qua, vẫn nằm chờ
+    let thatSau = null;
     try {
       const chon = typeof pt.chon === "string" ? pt.chon : "";
       const loi = [];
@@ -549,6 +554,11 @@ export function xuLyPhieu(root, out, lo, ctx) {
       else if (anToan.includes(chon)) leRa = chon;
       else leRa = "thuc-thi";
 
+      // Bỏ shadow cho R0-R1 (anh duyệt 04/12/2026): quyết hợp lệ, tự tin, không leo thang => ghi thật vào done/.
+      if (hopLe && leRa !== "leo-thang-fable" && BAC_THAT.includes(p.risk)) {
+        thatSau = { chon, ly_do: anLyDo(pt.ly_do) };
+        continue;
+      }
       const rec = {
         ...p.goc,
         shadow: {
@@ -586,6 +596,11 @@ export function xuLyPhieu(root, out, lo, ctx) {
       quyet++;
     } finally {
       release(id, { root, token: c.token });
+      if (thatSau) {
+        const kq = answer(id, { nguoi_quyet: "team", chon: thatSau.chon, ly_do: thatSau.ly_do, usd: 0 }, { root, now: ctx.iso });
+        if (kq.ok) quyet++;
+        thatSau = null;
+      }
     }
   }
 

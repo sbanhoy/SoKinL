@@ -58,7 +58,7 @@ Liên quan: [[chi-huy]], [[r0-r3]], [[lich-chay]].
 
 ## S0 (27/11 đến 02/12/2026; nới từ 3 lên 6 đêm ngày 01/12, xem [[lich-chay]])
 
-- Team nền chạy thật trong S0 qua `tools/brain/team-tick.mjs` (tick tách tiến trình, ≤1 lượt/tick, lô ≤8 phiếu), quyết ghi `.agents/decisions/shadow/` + sổ với `shadow:true`, không thực thi.
+- Team nền chạy thật trong S0 qua `tools/brain/team-tick.mjs` (tick tách tiến trình, ≤1 lượt/tick, lô ≤8 phiếu), phiếu R2/R3a, tự tin thấp hoặc không hợp lệ ghi `.agents/decisions/shadow/` + sổ `shadow:true`, không thực thi. **Từ 04/12/2026 (anh duyệt): phiếu R0-R1 hợp lệ và tự tin ghi thật vào `done/` qua `answer()` (nguoi_quyet=team).** `kyUcEcc` ghi ngược kho ECC vẫn chưa làm.
 - Bật/tắt: `.agents/state/s0.json` (`node tools/brain/s0.mjs start|status`). Chấm: `tools/brain/s0-score.mjs`, sáng sau đêm cuối (03/12 07:00 sau khi nới).
 - `team-run.sh` không cho `--allowedTools Read`: chỉ đọc được trong WS, file ngoài WS (khoá, đáp án bẫy) bị từ chối.
 

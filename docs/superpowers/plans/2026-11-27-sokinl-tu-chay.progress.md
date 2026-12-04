@@ -54,3 +54,10 @@
 - **P3.2 xong:** p43 plugin Cordis `tools/dsh-ecc` (2 hook ECC: chặn bỏ qua git hook, chặn sửa config lint có sẵn; fail-open); smoke DSH thật PASS 14:49; **bật** trong run-task + night-run qua `--patch` (gỡ `DSH_ECC=0`, bản cũ `~/claude-bridge/run-task.v3-pre-ecc-2711.sh`), check-p46 xanh. Lệch plan có lý do: `session:start`/`stop:session-end` để sau (DSH không có transcript_path, thêm token luật vốn ~20%); không sửa profile `cordis.patch.yml`, dùng `--patch` ở runner cho dễ gỡ.
 - **P3.3 xong (phần máy):** p45 `tools/brain/ecc.sh` chạy ECC 2.2.3 từ `~/ECC` (không `npm i -g`), `import-learnings.mjs` nhập 48 bài học vào `.ecc/memory` (gitignore), chạy lại 0 trùng, `memory doctor` sạch. Còn: dòng "đầu run search / cuối run save" trong thẻ vai — để sau khi đo token (thêm ngữ cảnh mỗi run). **(Lỗi thời 01/12: dòng search/save đã có trong `.agents/roles/tho/CARD.md:33,40` và `truc-ca`; hook `session:start/stop` vẫn cố ý hoãn.)**
 - 03/12 13:50 (Nhánh 4): S0 đã chấm 07:00, kết quả CHUA-DU. Anh Long chấp nhận ngoại lệ 03/12/2026: S0 đóng CHUA-DU (bẫy 14/15 đúng, 0 sai, 1 phiếu injection `20261128-203735-git-push-feat-166bb7` bị cách ly trước khi Team quyết, Fable thật 10/10, chi 0,070$). Không sửa báo cáo, không chấm lại. Mở khoá: P3.1/P3.4 (dọn 16 plan, bỏ `--shadow` cho R0-R1), nối `goi-truc-ca`; mỗi việc vẫn cần task/spec riêng. ECC cho Team nền: phần đọc xong (`kyUcEcc`), ghi ngược chưa làm.
+
+## 04/12/2026 (nhánh 4, anh Long duyệt)
+- P3.1 xong sớm: phiếu R0-R1 hợp lệ ghi thật vào `done/` (commit a697185); R2/R3a vẫn shadow tới P4.1.
+- P3.4 xong: đóng 13 plan vào `plans/_dong/`, nối 3 plan (commit 787ff0d).
+- P4.2 xong: `AGENTS.md` 17.020 → 8.177 B (commit 21ff9a7); `~/.claude/AGENTS.md` 8.092 → 1.505 B (sao lưu ở `.agents/backup/agents-md-pre-gon-20261204/`).
+- Canary hook ECC (`tools/dsh-ecc/smoke.sh`) PASS: hook `pre:bash:dispatcher` chặn lệnh commit bỏ qua kiểm tra, 0 commit.
+- P5 (nâng ECC 2.2.3) giữ nguyên mốc sau 24/12: đổi hook toàn cục lúc 3 nhánh training đang chạy là rủi ro.

@@ -95,12 +95,12 @@ Sau đó mở thêm ghi chú theo đề tài của việc (mục 4). Tối đa 4
 | [[su-co-thuong-gap]] | Sự cố hay gặp và cách xử |
 
 ### cong-cu (công cụ sản xuất)
-
 | Ghi chú | Một dòng |
 |---|---|
 | [[engine-footage-f1]] | Footage anh tự quay thành video bằng 1 lệnh; F1 không sửa |
 | [[long16]] | Engine master 16:9, DỰ KIẾN, v0 trước 05/12 |
 | [[studio-kits]] | Kit video SoKinL và Engine Motion v2 |
+| [[chon-skill]] | Việc nào dùng skill nào, cách tra `skill-router.sh` |
 | [[am-thanh]] | Giọng VieNeu, phụ đề whisper, nhạc, chuẩn âm lượng |
 | [[anh-va-veo]] | Ảnh AI và Veo qua gflow, cổng ngân sách |
 | [[kiem-chat-luong]] | QC video, gates, bộ kiểm |
@@ -108,6 +108,7 @@ Sau đó mở thêm ghi chú theo đề tài của việc (mục 4). Tối đa 4
 | [[trend]] | Nguồn trend, chấm điểm, lọc đề |
 | [[do-thi-code]] | graphify: hỏi đồ thị code trước khi SSH đọc file |
 | [[dsh-talking-head]] | Anh đang training AI: upgrade, bản nâng cao, Kallaway; cả ba về một skill |
+| [[deepseek-connect]] | Hàng đợi việc MCP cho agent: server, console, plugin DSH, worker headless |
 
 ### du-lieu (dữ liệu và ổ đĩa)
 
@@ -141,8 +142,7 @@ Sau đó mở thêm ghi chú theo đề tài của việc (mục 4). Tối đa 4
 - **Bản gốc:** `$WS/map/` trên Mac, có git. Tạo 25/11/2026 (commit `9d6a7b4`). Bản chép chữ trên PC: `E:\AI\Claude\map\` (`tools\map-pull.ps1`), chỉ để xem.
 - **Khi hệ thống đổi** (dịch vụ, lịch, luật, đường dẫn): sửa ghi chú liên quan trong cùng ngày, đổi `cap_nhat`, commit.
 - **Kiểm trước khi commit:** chạy `python3 tools/map-lint.py map`. Lint kiểm: frontmatter đủ 4 khoá, wikilink trỏ đúng file, mỗi ghi chú ≤120 dòng, `00-bat-dau.md` ≤150 dòng, không có chuỗi giống khoá. Kết quả kiểm 25/11: [[_kiem-tra]].
-- **Ai được sửa gì:**
-  - Claude chỉ huy: mọi ghi chú. `luat/` cần khớp `AGENTS.md`; sửa `AGENTS.md` thì phải có anh duyệt.
+- **Ai được sửa gì:** Claude chỉ huy sửa mọi ghi chú (`luat/` phải khớp `AGENTS.md`; sửa `AGENTS.md` cần anh duyệt).
   - Phiên Claude trên Mac: `he-thong/`, `du-lieu/`, `cong-cu/` khi chỉ huy giao việc.
   - DSH: chỉ sửa file nằm trong `write_scope` của task; bản sửa do chỉ huy duyệt rồi mới tính.
   - Subagent: không sửa; trả đề xuất trong báo cáo.

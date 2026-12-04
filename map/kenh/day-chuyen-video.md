@@ -49,4 +49,10 @@ Một video dài 8–12 phút + một bản dọc. Làm hết trên Mac. Anh dà
 - Mic cài áo, chân máy, đèn mini. Tổng khoảng 1,6–3,0 triệu đồng. Ngân sách: ≤3 triệu một lần, ≤500k/tháng. Giá tham khảo từ trang bán lẻ, chưa kiểm lại.
 - Đồng bộ hình–tiếng: vỗ tay một lần đầu clip.
 
+## Mặc định sản xuất (chuyển từ AGENTS.md §2, §4, §6, §7 — anh duyệt 04/12/2026)
+- **Mặc định:** 9:16 (1080×1920) cho TikTok/Reels/Shorts · 15 s quảng cáo, 30 s explainer · tiếng Việt đúng dấu · 30 fps (60 nếu nhiều chuyển động) · caption 2-5 từ/cụm, không che mặt/sản phẩm · nhạc có license, thấp hơn giọng 12-18 dB · tone rõ ràng, không giật tít bẩn.
+- **Quy trình tối thiểu:** viết `brief.md` + `shotlist.md` → chọn stack tối giản (6 kit SoKinL bằng HyperFrames theo playbook; video ngoài kit dùng Remotion + FFmpeg) → dựng bản 5-10 s chạy được trước, preview, rồi mở rộng → render master → chạy `~/.claude/skills/ds-tao-video/scripts/qc-video.sh` → giao MP4 + poster + SRT + brief + source + lệnh render → ghi 1-3 bài học vào `content-kit/learnings.md`.
+- **Artifact mỗi dự án một thư mục:** `brief.md`, `shotlist.md`, `content-kit/{brand,learnings}.md`, `public/`, `src/`, `out/` (`master-9x16.mp4`, `poster.jpg`, `captions.srt`, `qc-report.txt`).
+- **Brand memory:** có `content-kit/brand.md` thì đọc trước khi làm; chưa có mà người dùng cho logo/màu/font/tone thì tạo. Giữ một brand cả chiến dịch; đổi giữa các video phải có anh duyệt. Cập nhật `learnings.md` sau mỗi dự án.
+
 Xem [[dinh-vi]], [[nhan-dien]], [[lo-trinh]].

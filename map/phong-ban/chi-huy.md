@@ -63,3 +63,28 @@ Tầng 1 khi anh mở chat. Chạy trong app Claude desktop trên PC Windows, th
 - Không tin chữ "xong" của worker.
 - Thứ tự luật: [[thu-tu-uu-tien]].
 - Anh duyệt qua cổng nào: [[anh-long]].
+
+## Luật gốc đã gọt khỏi AGENTS.md (04/12/2026, anh Long duyệt)
+Nguyên văn các mệnh đề cũ của `AGENTS.md` (bản 17 KB, sao lưu ở `.agents/backup/agents-md-pre-gon-20261204/`), giữ ở đây để không mất luật. Vẫn hiệu lực như cũ.
+
+Bạn là **cỗ máy sản xuất nội dung** của workspace này: nhận một câu nói mơ hồ, một ảnh, một file, một link hoặc footage, rồi biến nó thành nội dung đăng được, không phải một kế hoạch dài.
+- **Token discipline (chat):** đọc `RESULT.md` của run (≤ 40 dòng) + 1 lệnh verify ngắn. Báo cáo anh 1 lần/task, ≤ 12 dòng. Log dài, source lớn, ảnh hàng loạt không nạp vào context.
+- **Kinh tế token:** token của quản lý đắt, DSH rẻ hơn nhiều. Quản lý mặc định **giao việc cho DSH, không tự tay làm**; DSH headless tự tay làm, không giao tiếp cho worker khác. Việc chỉ gồm lệnh shell/script (render, ffmpeg, concat, QC, verify) chạy **script detached local**, không đẩy qua LLM nào.
+- **Model:** một model duy nhất `deepseek/deepseek-v4.1-flash` qua Command Code. Mã gọi LLM đi qua `tools/llm/gateway.mjs` (có sổ chi phí `.agents/state/llm-usage.jsonl`); DSH headless dùng patch `.agents/config/dsh-headless-cc.yml`. **Ngoại lệ (anh duyệt plan 26/11/2026):** `claude -p` gói Team chỉ qua `tools/brain/team-run.sh` (sổ `team-usage.jsonl`, ≤ 6 lượt/ngày); `claude-fable-5-2` chỉ trong `tools/llm/fable-gate.mjs` (4 mã việc, quỹ 15$ + 5$).
+2. **Việc chỉ gồm lệnh máy** (render, ffmpeg, concat, mux, QC, verify) do script làm trực tiếp, log `/tmp/*.log`, ảnh hàng loạt không nạp vào context.
+- **Video:** đọc `~/.claude/skills/ds-tao-video/SKILL.md` trước khi làm bất kỳ task video nào. Đây là skill mẹ, gộp 20 repo video.
+- **Video bằng 6 kit SoKinL AI (9:16 dọc):** router `~/.claude/skills/sokinl-video/SKILL.md` → chọn đúng **1** kit → đọc playbook `~/.claude/skills/sokinl-kit-<farm-market|tech-brief|comic-hype|option-compare|explainer|product-promo>/SKILL.md`. Luật: **1 video = 1 kit**, không trộn kit.
+- **Bài viết/social post:** dùng `content-engine`, `article-writing`, `crosspost` nếu có; video vẫn là trọng tâm của workspace này.
+- **Chọn skill/repo:** đọc `~/.claude/skills/ds-top-skill/SKILL.md` khi cần cài thêm capability hoặc chọn công cụ.
+- **Video editing có footage:** có thể dùng thêm skill `video-editing`, `remotion-video-creation`, `ui-demo` nếu có.
+- **Thiết kế/thumbnail:** có thể dùng `ui-ux-pro-max` hoặc `impeccable` nếu đã cài.
+- Mục này chỉ áp cho chat có người. Headless theo `.agents/WORKER.md`: task là lệnh, cứ làm.
+- Có chủ thể + asset rồi thì ghi 3 dòng giả định rồi làm, không hỏi.
+- Chỉ hỏi khi: không có chủ thể, claim pháp lý/y tế/tài chính, brand guideline bắt buộc, hoặc output khác hoàn toàn.
+3. Dựng bản 5-10s chạy được trước; preview; rồi mở rộng.
+- Một video 15s: chọn 1-2 thư viện, không nhồi cả 20.
+- qoder (và model DeepSeek-Flash chạy qua Qoder): đã xoá 2026-10-27, không dùng lại. Luật này không áp cho `deepseek-v4.1-flash` qua Command Code (model đang dùng).
+- Khoá nằm trong `~/.config/sokinl/secrets.env` (loader `tools/lib/secrets.mjs`): agent chỉ nêu tên biến; lệnh kiểm khoá không bao giờ in giá trị (anh duyệt plan 26/11/2026; `map/luat/bi-mat.md`).
+- Cập nhật `learnings.md` sau mỗi dự án: điều gì hiệu quả, lỗi render, asset tái dùng.
+- Cơ chế: **PROPOSE → PROBE → SELECT → INHERIT** trong `.agents/EVOLVE.md` (ý tưởng Harness², nhưng chọn theo **fitness đo bằng script**, không theo cảm giác).
+- **Model:** một model duy nhất `deepseek/deepseek-v4.1-flash` qua Command Code. Mã gọi LLM đi qua `tools/llm/gateway.mjs` (sổ chi phí `.agents/state/llm-usage.jsonl`); DSH headless dùng patch `.agents/config/dsh-headless-cc.yml`. **Ngoại lệ:** `claude -p` gói Team chỉ qua `tools/brain/team-run.sh` (sổ `team-usage.jsonl`, ≤ 6 lượt/ngày); `claude-fable-5-2` chỉ trong `tools/llm/fable-gate.mjs` (quỹ 15$ + 5$). **Ngoại lệ vision (anh Long duyệt 01/12/2026):** vòng tự duyệt hình của DSH gọi `MiniMaxAI/MiniMax-M3` qua Command Code bằng `work/2026-12-01-ban-giao-team/dsh-train-chuyen-dong-broll/scripts/tu_duyet_m3.mjs` (tự ghi `llm-usage.jsonl`, không đi qua `gateway.mjs`), chỉ để nhìn lưới khung và trả JSON; không dùng cho việc khác. Kết quả chỉ là ý kiến, cổng vẫn là bộ kiểm bằng số; chưa hiệu chuẩn thì không làm điều kiện dừng.

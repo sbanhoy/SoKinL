@@ -1,0 +1,200 @@
+--- a/skills/minimal-talking-head/SKILL.md	2026-12-05 00:00:00.000000000 +0700
++++ b/skills/minimal-talking-head/SKILL.md	2026-12-05 00:00:00.000000000 +0700
+@@ -30,3 +30,3 @@
+ 
+-**Thứ tự ưu tiên:** lời anh Long > bổ sung lượt 2 > bổ sung lượt 1 > luật `CỨNG` > `MẶC ĐỊNH` > `TUỲ CHỌN`.
++**Thứ tự ưu tiên:** lời anh Long > bổ sung long-ghep (chỉ khi job khai nhánh, không thắng `CỨNG` của Rule Book.md) > bổ sung lượt 2 > bổ sung lượt 1 > luật `CỨNG` > `MẶC ĐỊNH` > `TUỲ CHỌN`; luật không gắn mức trong hai file bổ sung tính là `MẶC ĐỊNH`.
+ **Luật gốc:** bám video tác giả. Mỗi cảnh không phải `BODY` phải ghi được 1 câu lý do gắn với lời nói. Không có lý do → `BODY`.
+@@ -64,3 +64,3 @@
+ ├── SKILL.md · HANDOFF.md
+-├── skill_knowledge/  Rule Book.md + 2 file bổ sung · Lookbook/ · Inspiration Guide/ · Breakdowns/
++├── skill_knowledge/  Rule Book.md + 2 file bổ sung + bổ sung long-ghep (chỉ khi khai nhánh) · Lookbook/ · Inspiration Guide/ · Breakdowns/
+ ├── scripts/          P1–P4 (Python; Mac: `source ~/mth-env/env.sh` — venv 3.11 + model offline; PC: venv .vfx-pc; chọn bằng `MTH_VFX`; README.md)
+@@ -112,3 +112,3 @@
+    - **FS số:** số/vật vào **400–600 ms sau đầu cảnh**, KHÔNG chờ lúc lời đọc tới số (bài thử DSH 30/11: gắn số theo mốc từ → thẻ kem trống 2–3 s, hộp vàng cỡ cả số mà chỉ hiện "ngày"). Hộp nhấn nằm trọn trong thẻ, cách mép ≥ 24 px; chú thích (*) hiện cùng lúc với số và đứng yên tới hết cảnh (không nhoè theo từng từ).
+-   - **FS-T (nhánh `minimal-long-ghep`):** cắt thẳng A-roll → FS-T, không nhoè lớp hình ở nhát cắt (chiều FS-T → A-roll chờ anh chốt, tạm theo T02; bài thử 1 nhoè 200 ms ở mọi nhát, không làm mẫu); thẻ đứng yên, có sẵn từ khung đầu; footage thẻ cắt từ raw ngang cùng mốc. QA bước 5: Q14 trượt là đã biết; chạy các lệnh mục F của file bổ sung long-ghep; nhát cắt A-roll ↔ FS-T soi từng nhát (CD4 ≥ 60 % không đủ chứng minh).
++   - **FS-T (nhánh `minimal-long-ghep`):** cắt thẳng hai chiều A-roll ↔ FS-T, không nhoè lớp hình ở nhát cắt (chiều FS-T → A-roll anh duyệt qua bài thử 2 bản v3, 04/12/2026; bài thử 1 nhoè 200 ms ở mọi nhát, không làm mẫu); thẻ đứng yên, có sẵn từ khung đầu; footage thẻ cắt từ raw ngang cùng mốc. QA bước 5: Q14 trượt là đã biết; chạy các lệnh mục F của file bổ sung long-ghep; nhát cắt A-roll ↔ FS-T soi từng nhát (CD4 ≥ 60 % không đủ chứng minh).
+ 3. **Mẫu chữ (D4):** 3 khung tĩnh trên cảnh thật. Chạy `check-mth-chu.py` trên 1 khối cận + 1 khối trung: C1 nét/chữ x ≤ 0,13 · C2 bề ngang ≈ tác giả · C3 nhoè thấy ≥ 3 khung. DỪNG D4.
+--- a/skills/minimal-talking-head/skill_knowledge/Rule Book - bo sung long-ghep.md	2026-12-05 00:00:00.000000000 +0700
++++ b/skills/minimal-talking-head/skill_knowledge/Rule Book - bo sung long-ghep.md	2026-12-05 00:00:00.000000000 +0700
+@@ -2,5 +2,5 @@
+ 
+-Nguồn: bài thử 1 (lượt 2 "Trả tối thiểu thẻ tín dụng" dựng lại với 8 cảnh FS-T, bản `v2-nenmo-m1`, anh duyệt bản dựng 02/12) và số dẫn xuất từ 20 reel @kallawaymarketing, dùng nội bộ, không kèm media. Anh chốt hướng 02/12 (nguyên văn "Ok. A đồng ý"): cắt thẳng theo B5/CD4, tỉ lệ dùng đích riêng của nhánh, không nới K4, luật vào skill ở mức MẶC ĐỊNH; thẻ người nói được lấn 240 px đáy, chữ thì không. Nội dung luật trong file này anh duyệt 03/12/2026.
++Nguồn: bài thử 1 (lượt 2 "Trả tối thiểu thẻ tín dụng" dựng lại với 8 cảnh FS-T, bản `v2-nenmo-m1`, anh duyệt bản dựng 02/12) và số dẫn xuất từ 20 reel @kallawaymarketing, dùng nội bộ, không kèm media. Anh chốt hướng 02/12 (nguyên văn "Ok. A đồng ý"): cắt thẳng theo B5/CD4, tỉ lệ dùng đích riêng của nhánh, không nới K4, luật vào skill ở mức MẶC ĐỊNH; thẻ người nói được lấn 240 px đáy, chữ thì không. Nội dung luật trong file này anh duyệt 03/12/2026. Sửa lỗi nhỏ của người soát (gói 2: luật 5, 7, 11, 12, 14, 16, 19, 20, 22, mục F, thứ tự thắng) anh duyệt NGAY_DUYET.
+ 
+-**Thứ tự thắng:** chỉ áp khi job khai nhánh này (mục A). Lời anh > file này > luật `MẶC ĐỊNH` / `TUỲ CHỌN` của nhánh gốc (`Rule Book.md`, hai file bổ sung lượt 1, lượt 2). File này KHÔNG thắng luật `CỨNG` và KHÔNG đổi ngưỡng bộ kiểm nào (SKILL.md §1.9). Job không khai nhánh: bỏ qua cả file.
++**Thứ tự thắng (theo file, như SKILL.md §0):** chỉ áp khi job khai nhánh này (mục A): lời anh > file này > bổ sung lượt 2 > bổ sung lượt 1 > `Rule Book.md`. Luật không gắn mức trong hai file bổ sung tính là `MẶC ĐỊNH`, nên file này thắng chúng (ví dụ: bổ sung lượt 2 luật 11 đòi ≥ 4 cảnh B-roll 2-3 s; ở nhánh này LG-R1 thắng). File này KHÔNG thắng luật `CỨNG` của `Rule Book.md`; các luật `CỨNG` file này nhắc tới và vẫn giữ: N02, N03, N04, V01, F08, FS3. File này cũng KHÔNG đổi ngưỡng bộ kiểm nào (SKILL.md §1.9). Job không khai nhánh: bỏ qua cả file.
+ 
+@@ -17,5 +17,5 @@
+ ## B. Cảnh FS-T
+-5. **Khai trong bản kế hoạch, không tạo mã mới** (SKILL.md "Không được làm"; K2 chỉ nhận 14 mã). Mã = `FS1`-`FS4` theo nội dung đồ hoạ (số, biểu đồ → `FS2`; vật thật → `FS3`…); thẻ kết có thẻ người nói giữ `TRANS` + `CTA`. Ô Bố cục thêm từ khoá **`thẻ người nói`** (kèm `nền sáng`/`nền tối` như cũ). Ô Mẫu chỉ chứa id cùng loại với mã cảnh (K10 so loại của id với mã). Biến thể "A-roll thu nhỏ thành thẻ" P01-A13 thuộc loại FS3 (`11-FS3`, Rule Book.md mục 3.11): chỉ ghi ở ô Mẫu khi mã là `FS3`; với `FS1`, `FS2`, `FS4` thì nhắc P01-A13 ở ô Lý do hoặc Bố cục, còn ô Mẫu ghi mẫu của loại đồ hoạ. `MẶC ĐỊNH`.
++5. **Khai trong bản kế hoạch, không tạo mã mới** (SKILL.md "Không được làm"; K2 chỉ nhận 14 mã). Mã = `FS1`-`FS4` theo nội dung đồ hoạ (số, biểu đồ → `FS2`; vật thật → `FS3`…); thẻ kết có thẻ người nói giữ `TRANS` + `CTA`. Ô Bố cục thêm từ khoá **`thẻ người nói`** (kèm `nền sáng`/`nền tối` như cũ). FS không thẻ: KHÔNG viết cụm `thẻ người nói` trong ô Bố cục, kể cả dạng phủ định (bộ kiểm bỏ qua "không thẻ người nói", "không có thẻ người nói", nhưng cách chắc nhất là không viết). Ô Mẫu chỉ chứa id cùng loại với mã cảnh (K10 so loại của id với mã). Biến thể "A-roll thu nhỏ thành thẻ" P01-A13 thuộc loại FS3 (`11-FS3`, Rule Book.md mục 3.11): chỉ ghi ở ô Mẫu khi mã là `FS3`; với `FS1`, `FS2`, `FS4` thì nhắc P01-A13 ở ô Lý do hoặc Bố cục, còn ô Mẫu ghi mẫu của loại đồ hoạ. `MẶC ĐỊNH`.
+ 6. **Khi nào dùng FS-T (L1):** cảnh đồ hoạ dài hơn 3,0 s thì dùng FS-T; FS không thẻ chỉ cho cảnh ≤ 3,0 s (nhát nhấn). Mọi luật FS của nhánh gốc vẫn áp cho phần đồ hoạ: vật nói đúng nghĩa + chiều sâu (SKILL.md P2 bước 3), vật trôi tới hết cảnh (FS3 `CỨNG`; ở FS-T, Q26 đạt nhờ footage trong thẻ luôn chuyển động nên không chứng minh vật còn trôi, soi theo luật 20). Bằng chứng: Rule Book.md bảng thời lượng (FS 1,7-3,0 s) và p75 đồ hoạ không người của nguồn 3,05 s. `MẶC ĐỊNH`.
+-7. **Footage thẻ, hai cỡ khung (L2):** cắt từ raw ngang theo đúng các mảnh giữ của bản 9:16 (cùng `keep_*.json`, cùng mép), lệch tiếng so với bản 9:16 ≤ 1 khung. Khung trong thẻ rộng hơn A-roll (A-roll giữ khung sát như nhánh gốc). Footage phải phủ tới khung cuối của cảnh FS-T cuối nằm trong lúc có lời, không treo khung: số khung footage thẻ (lệnh 7) ≥ `from + dur` của cảnh đó trong `J/work/p3/plan.json` (bài thử: 3011 ≥ 2633). `MẶC ĐỊNH`. Thẻ kết CTA kéo dài 2-3 s sau hết lời (SKILL.md P2 bước 3), nằm ngoài các mảnh giữ, nên khi thẻ kết mang thẻ người nói (luật 5) thì vế "không treo khung" không làm được ở đó; cách làm chưa chốt. Bài thử treo khung cuối 2,5 s ở thẻ kết và anh đã duyệt bản đó: `TUỲ CHỌN`. Thẻ kết không mang thẻ người nói, hoặc lấy thêm raw không lời liền sau mảnh giữ cuối: chưa có bài thử. Phóng, tâm mặt, đỉnh đầu đo lại theo từng footage (bài thử: phóng 1,40; đỉnh đầu cách mép trên thẻ 7 %): `TUỲ CHỌN`.
++7. **Footage thẻ, hai cỡ khung (L2):** cắt từ raw ngang theo đúng các mảnh giữ của bản 9:16 (cùng `keep_*.json`, cùng mép), lệch tiếng so với bản 9:16 ≤ 1 khung. Khung trong thẻ rộng hơn A-roll (A-roll giữ khung sát như nhánh gốc). Không treo khung lúc còn lời: footage phủ tới khung cuối của cảnh FS-T cuối nằm trong lúc có lời, tức số khung footage thẻ (lệnh 7) ≥ `from + dur` của cảnh đó trong `J/work/p3/plan.json` (bài thử: 3011 ≥ 2633). `TUỲ CHỌN` (chưa có quan sát nguồn hay lời anh cho luật này; dữ liệu duy nhất là anh duyệt bản treo 2,5 s lúc đã hết lời, xem dưới). Thẻ kết CTA kéo dài 2-3 s sau hết lời (SKILL.md P2 bước 3), nằm ngoài các mảnh giữ, nên khi thẻ kết mang thẻ người nói (luật 5) thì vế "không treo khung" không làm được ở đó; cách làm chưa chốt. Bài thử treo khung cuối 2,5 s ở thẻ kết và anh đã duyệt bản đó: `TUỲ CHỌN`. Thẻ kết không mang thẻ người nói, hoặc lấy thêm raw không lời liền sau mảnh giữ cuối: chưa có bài thử. Phóng, tâm mặt, đỉnh đầu đo lại theo từng footage (bài thử: phóng 1,40; đỉnh đầu cách mép trên thẻ 7 %): `TUỲ CHỌN`.
+ 8. **Tách nền trong thẻ:** tách người bằng mask (bài thử: selfie segmenter của mediapipe), làm mượt mask theo thời gian, làm mềm mép, làm mờ hậu cảnh. Soi lưới: nền thẻ không còn đồ vật đọc ra được, mặt vẫn nét. `MẶC ĐỊNH`. Tham số khởi điểm SIGMA 60, FEATHER 6, EMA 0,6 (đo trên 1 footage; SIGMA 28 cho kết quả gần như nhau): `TUỲ CHỌN`.
+@@ -23,10 +23,10 @@
+ 10. **Vùng 240 px đáy (anh 02/12):** thẻ ĐƯỢC lấn (bài thử: đáy thẻ 1895 px). CHỮ thì không: V01 `CỨNG` giữ nguyên, Q04 đo đúng điều này vì chỉ đo lớp chữ. `MẶC ĐỊNH`.
+-11. **Chữ theo lời trên FS-T:** 1 từ đang nói, đặt ngay trên thẻ, đổi theo từ; mỗi từ nhoè → nét theo preset v2; tắt khi lặng dài. Không dưới 1460 px (V02), không < 26 px (F08 `CỨNG`). Cỡ 42 px, đậm 600 của bài thử chưa đo với nguồn và trái "nét 300 trên mọi nền" (bổ sung lượt 2): `TUỲ CHỌN`, đổi cỡ hay nét thì chạy lại `check-mth-chu.py`.
++11. **Chữ theo lời trên FS-T:** 1 từ đang nói, đặt ngay trên thẻ, đổi theo từ; mỗi từ nhoè → nét theo preset v2; tắt khi lặng dài. Không dưới 1460 px (V02), không < 26 px (F08 `CỨNG`). Cỡ 42 px, đậm 600 của bài thử chưa đo với nguồn và trái "nét 300 trên mọi nền" (bổ sung lượt 2): `TUỲ CHỌN`. Với chữ < 60 px, C1 của `check-mth-chu.py` không dùng được (C1 hiệu chuẩn trên chữ cận 70 px; ở 42 px chữ x chỉ ~22 px nên lệch 1 px nét đã đổi tỉ lệ ~0,045, lớn hơn khoảng cách 0,03 giữa ngưỡng 0,13 và bản anh chê 0,16; số ước tính, chưa đo): chỉ đọc C2, C3 và soi mắt.
+ 
+ ## C. Cắt và nhịp
+-12. **Cắt thẳng A-roll → FS-T (L3, anh 02/12):** không nhoè lớp hình, không mờ chồng, không quét; chữ không nhoè theo. `MẶC ĐỊNH`. **Chiều FS-T → A-roll chưa chốt:** người nói vẫn ở trong thẻ nên có thể hiểu là chưa "về mặt người nói sau cảnh minh hoạ" (khi đó cắt thẳng), nhưng T02 và CD4 cho nhoè vào khi từ cảnh minh hoạ về cận mặt. Chờ anh chốt; tới khi chốt thì theo T02 và CD4 như nhánh gốc. FS không thẻ → A-roll: theo T02 và CD4 của nhánh gốc. Bài thử 1 có nhoè 200 ms ở mọi nhát cắt: đó là ngoại lệ đã duyệt về gu, KHÔNG làm mẫu cắt.
++12. **Cắt thẳng hai chiều A-roll ↔ FS-T (L3):** không nhoè lớp hình, không mờ chồng, không quét; chữ không nhoè theo. `MẶC ĐỊNH`. Chiều A-roll → FS-T: anh chốt 02/12. Chiều FS-T → A-roll cũng cắt thẳng (người nói chưa rời màn hình): bài thử 2 (`thu2`, bản v1-v3) cắt thẳng hai chiều và anh duyệt bản v3 ngày 04/12/2026 (`thu2/work/RESULT_thu2.v3.md` dòng 4). Cổng máy: lệnh 3b (LG-L12). FS không thẻ → A-roll: theo T02 và CD4 của nhánh gốc. Bài thử 1 có nhoè 200 ms ở mọi nhát cắt: đó là ngoại lệ đã duyệt về gu, KHÔNG làm mẫu cắt.
+ 13. **Chỗ cắt:** mọi nhát cắt đổi loại cảnh (A-roll / FS-T / FS / B-roll) nằm trong một khe lời ≥ 120 ms (định nghĩa "khe thật" ở SKILL.md P1 bước 2), cho lệch ±1 khung, hoặc sau từ cuối. `MẶC ĐỊNH`. Khe ≥ 300 ms (khoảng nghỉ phẩy): `TUỲ CHỌN`.
+-14. **Tự dựng sau nhát cắt (L4):** khung đầu FS-T đã có nền kem và thẻ, nét; phần tử đồ hoạ chính (tiêu đề, vật, số) vào trong 0,3-0,6 s đầu cảnh bằng kiểu "xuất hiện" của gu-kit (không nảy, khớp luật "FS số vào 400-600 ms"). `MẶC ĐỊNH`. Phần tử sau theo chữ khoảng 1 s một lần: `TUỲ CHỌN` (bằng chứng yếu).
++14. **Tự dựng sau nhát cắt (L4):** khung đầu FS-T đã có nền kem và thẻ, nét; phần tử đồ hoạ chính (tiêu đề, vật) vào trong 0,3-0,6 s đầu cảnh, không nảy, không nhoè; FS-T có số thì số vào 0,4-0,6 s đầu cảnh, đúng SKILL.md P3 bước 2 "FS số" (400-600 ms). Tên tham số gu-kit (`S/remotion/src/gu/`): vật trong `FSObject` dùng `enter='grow'` (mọc từ tâm 0,6 → 1, không nhoè) với `enterMs` 300-600; KHÔNG dùng mặc định `enter='zoom'` (phóng 1,3 → 1 kèm nhoè 16 px từ khung 0). Số trong `FSNumber` vào ở `startFrame` (30 khung/giây: 12-18 khung = 0,4-0,6 s); `FSNumber` không có tham số kiểu vào. `MẶC ĐỊNH`. Phần tử sau theo chữ khoảng 1 s một lần: `TUỲ CHỌN` (bằng chứng yếu).
+ 15. **Ba sợi chỉ (L5):** (a) lúc có lời thì luôn có chữ, kể cả qua nhát cắt A ↔ FS-T (N04 `CỨNG` của nhánh gốc áp qua nhát cắt); (b) chuỗi FS-T giữ thẻ đứng yên (luật 9); (c) chuỗi cảnh con giữ nguyên tiêu đề. `MẶC ĐỊNH`; (b), (c) chưa có ca thử. Máy chưa đo (a) trên FS-T: lệnh 6 và Q20 đều bỏ qua cảnh FS-T, nên chữ theo lời trên FS-T và qua nhát A → FS-T soi theo luật 20.
+-16. **Nhịp bóng bàn (L6):** mỗi FS-T ≤ 6,0 s; tối đa 2 FS-T liền rồi về A-roll; các cảnh không phải A-roll liền nhau cộng lại ≤ 6,0 s (K5/Q16 đếm FS-T là "rời mặt" và không nới, nên 2 FS-T liền phải ngắn). `MẶC ĐỊNH`. Đích FS-T 3,5-6,0 s và A-roll giữa hai cảnh đồ hoạ 2,3-5,0 s: `TUỲ CHỌN`. N03 `CỨNG` (A-roll đứng yên ≤ 4,5 s) vẫn áp. BR6 của luồng 1 (người nói liền ≤ 14,5 s, gói `dsh-train-chuyen-dong-broll/02-luat-cho-dsh.md`) vẫn áp cho chuỗi A-roll thuần, số không đổi: đọc dòng `CHUOI_A` của lệnh 2, số nào > 14,5 s là trượt BR6 dù FS-T có tính là chèn hình hay không (CHUOI_A cắt chuỗi ở cả FS-T nên là số nhỏ nhất). Bài thử có chuỗi 19,27 s (cảnh 27-36): lệch đã duyệt về gu.
++16. **Nhịp bóng bàn (L6):** mỗi FS-T ≤ 6,0 s; mỗi chuỗi cảnh không phải A-roll (FS-T, FS, B-roll, TRANS, kể cả xen nhau) tối đa 2 cảnh rồi về A-roll (bằng chứng đếm mọi đoạn đồ hoạ trong chuỗi: 133/150 chuỗi của nguồn có ≤ 2 đoạn; lệnh 2 đếm ở dòng `DH_LIEN`); các cảnh không phải A-roll liền nhau cộng lại ≤ 6,0 s (K5/Q16 đếm FS-T là "rời mặt" và không nới, nên 2 FS-T liền phải ngắn). `MẶC ĐỊNH`. Đích FS-T 3,5-6,0 s và A-roll giữa hai cảnh đồ hoạ 2,3-5,0 s: `TUỲ CHỌN`. N03 `CỨNG` (A-roll đứng yên ≤ 4,5 s) vẫn áp. BR6 của luồng 1 (người nói liền ≤ 14,5 s, gói `dsh-train-chuyen-dong-broll/02-luat-cho-dsh.md`) vẫn áp cho chuỗi A-roll thuần, số không đổi: đọc dòng `CHUOI_A` của lệnh 2, số nào > 14,5 s là trượt BR6 dù FS-T có tính là chèn hình hay không (CHUOI_A cắt chuỗi ở cả FS-T nên là số nhỏ nhất). Bài thử có chuỗi 19,27 s (cảnh 27-36): lệch đã duyệt về gu.
+ 
+@@ -35,4 +35,4 @@
+ 18. **P2 tự kiểm:** chạy `check-mth-p2.py` như SKILL.md P2 bước 4. **K4 FAIL là đã biết** (bài thử: A 67,4 · B 0 · FS 30,1 %); ghi "K4: nhánh lồng ghép, thay bằng LG-R0..LG-K5" vào `status.md`. Chỉ được miễn K4 khi cả hai điều sau đúng: lệnh 1 in `LỆNH 1 ĐẠT` (bộ kiểm chạy tới dòng `TỔNG` và K4 là dòng FAIL duy nhất; bộ kiểm không chạy được thì lệnh 1 in `LỆNH 1 TRƯỢT`) và lệnh 2 ra 7/7 PASS (LG-R0 đòi có dòng khai nhánh VÀ ≥ 1 cảnh FS-T, nên khai nhánh suông, hay chỉ thêm từ khoá mà không khai nhánh, đều không qua). DỪNG D2.
+-19. **P3 QA:** chạy `check-mth-p3.py` như SKILL.md P3 bước 5. **Q14 FAIL là đã biết**, ghi vào RESULT như lệch có lý do. Q04, Q16, Q26 vẫn phải đạt (Q26 ở FS-T không chứng minh vật còn trôi, luật 6). Luật 12 chưa có cổng máy theo từng nhát: Q17 đếm `blur` là cắt cứng; `transitionIn` trong manifest là số khai, không phải số đo (bài thử khai `cut` cho 16/17 cảnh liền sau nhát đổi loại dù cả 17 nhát đều nhoè); CD4 (lệnh 5) là tỉ lệ gộp trên mọi điểm cắt, và bộ đo của nó ghi `cung` cho 7/17 nhát đổi loại có nhoè của bài thử. Vì vậy CD4 ≥ 60 % vẫn phải đạt (số không đổi) nhưng chỉ là cổng phụ; bằng chứng cho luật 12 là soi từng nhát ở luật 20. Thêm lệnh 3, 4; lệnh 6 chỉ để xem.
+-20. **Soi lưới (điều phối, bắt buộc, lệnh 8):** mỗi FS-T 5 mốc: đầu cảnh, +0,3 s, +0,6 s, giữa một từ đang nói, cuối cảnh; thêm khung đầu của cảnh liền sau mỗi FS-T. Đạt khi: thẻ có mặt từ khung đầu; khung đầu sau mỗi nhát A-roll → FS-T không nhoè cả lớp; nền thẻ mờ, mặt không bị cắt; ở mốc giữa từ có chữ theo lời, đúng dấu, nằm trên 1460 px; đồ hoạ chính đã vào trước +0,6 s; vùng đồ hoạ phía trên thẻ ở +0,6 s và ở cuối cảnh khác nhau (vật vẫn trôi, FS3). Khung đầu của A-roll sau FS-T: ghi có nhoè hay không, xét theo luật 12 khi anh chốt chiều này.
++19. **P3 QA:** chạy `check-mth-p3.py` như SKILL.md P3 bước 5. **Q14 FAIL là đã biết**, ghi vào RESULT như lệch có lý do. Mọi mục Q khác Q14 giữ như SKILL.md P3 bước 5 (Q26 ở FS-T không chứng minh vật còn trôi, luật 6). Luật 12: lệnh 3b (LG-L12) đọc `transitionIn` của plan.json hoặc manifest, mọi nhát A-roll ↔ FS-T phải khai `cut`. Đó là số khai, không phải số đo (bài thử 1 khai `cut` cho 16/17 cảnh liền sau nhát đổi loại dù cả 17 nhát đều nhoè), nên bằng chứng cuối vẫn là soi từng nhát ở luật 20. Q17 đếm `blur` là cắt cứng; CD4 (lệnh 5) là tỉ lệ gộp trên mọi điểm cắt, và bộ đo của nó ghi `cung` cho 7/17 nhát đổi loại có nhoè của bài thử: CD4 ≥ 60 % vẫn phải đạt (số không đổi) nhưng chỉ là cổng phụ. Chạy thêm lệnh 3, 3b, 4, 5; lệnh 3, 3b, 4, 5 FAIL = sửa rồi chạy lại, tối đa 3 vòng (như P3 bước 5), KHÔNG ghi thành lệch có lý do. Lệnh 6 chỉ để xem.
++20. **Soi lưới (điều phối, bắt buộc, lệnh 8):** mỗi FS-T 5 mốc: đầu cảnh, +0,3 s, +0,6 s, giữa một từ đang nói, cuối cảnh; thêm khung đầu của cảnh liền sau mỗi FS-T. Đạt khi: thẻ có mặt từ khung đầu; khung đầu sau mỗi nhát A-roll → FS-T không nhoè cả lớp; nền thẻ mờ, mặt không bị cắt; ở mốc giữa từ có chữ theo lời, đúng dấu, nằm trên 1460 px; đồ hoạ chính đã vào trước +0,6 s; vùng đồ hoạ phía trên thẻ ở +0,6 s và ở cuối cảnh khác nhau (vật vẫn trôi, FS3). Khung đầu của A-roll sau FS-T cũng không nhoè cả lớp (luật 12, hai chiều). Lệnh 8 dùng dấu CHẤM thập phân, dấu phẩy chỉ để ngăn các mốc: ví dụ cảnh FS-T bắt đầu 13,9 s, cảnh sau bắt đầu 17,07 s thì `--luc 13.90,14.20,14.50,15.40,16.90,17.07` (KHÔNG gõ `13,9,14,2`: bộ lấy khung tách thành mốc sai).
+ 
+@@ -40,3 +40,3 @@
+ 21. **Lọc màu:** chỉ lọc A-roll và footage thẻ; đồ hoạ (nền kem, FS) giữ màu token của look. `MẶC ĐỊNH` (bài thử đo bằng PSNR cảnh FS so với bản chưa lọc, 37,6 dB). Lọc không làm tăng số điểm ảnh ≥ 254 trong vùng hình A-roll so với bản chưa lọc (bài thử ghi: bản v1 chưa lọc 5-7 điểm, bản giao 0, ở 4 khung 3/30/66/95 s): `TUỲ CHỌN`, chưa có bằng chứng chạy lại được (số chép từ báo cáo, không kèm lệnh đếm). Chuỗi lọc cụ thể do anh chọn trên ảnh M0 / M1 / M2 (chuỗi M1 của bài thử chỉnh cho da và phòng đó): `TUỲ CHỌN`.
+-22. **Đo độ nét trong thẻ thì bỏ viền:** cửa sổ đo lùi vào ≥ viền + bán kính bo + 4 px (bài thử 30 px; viền và góc bo chiếm 65-78 % năng lượng Laplacian). Hình học thẻ lấy từ code, không ghi cứng. `MẶC ĐỊNH`. Ngưỡng nền ≤ 0,45 / mặt ≥ 0,75 mới hiệu chuẩn trên 8 ảnh của 1 footage: `TUỲ CHỌN`.
++22. **Đo độ nét trong thẻ thì bỏ viền:** cửa sổ đo lùi vào ≥ viền + bán kính bo + 4 px (bài thử 30 px; viền và góc bo chiếm 65-78 % năng lượng Laplacian). Hình học thẻ lấy từ code, không ghi cứng. `MẶC ĐỊNH`. Ngưỡng nền ≤ 0,45 / mặt ≥ 0,75 là TỈ SỐ, không phải phương sai Laplacian tuyệt đối: phương sai Laplacian vùng nền (và vùng mặt) của bản đã làm mờ chia cho của bản CHƯA làm mờ ở cùng khung. Vì vậy phải render thêm ảnh tĩnh chưa mờ ở cùng các mốc; cột nền và cột mặt lấy theo vị trí mặt trong footage mới, không chép cột của bài thử. Hai ngưỡng mới hiệu chuẩn trên 8 ảnh của 1 footage: `TUỲ CHỌN`.
+ 23. **Ảnh so sánh, tờ duyệt có chữ Việt:** chỉ rõ file `.ttf` (Be Vietnam Pro), kiểm bảng ký tự (cmap) trước khi vẽ, không dùng font mặc định dự phòng (bài thử: tiêu đề cột vỡ dấu). `MẶC ĐỊNH`.
+@@ -50,3 +50,3 @@
+ out=$(python3 -X utf8 "$S/checks/check-mth-p2.py" --job "$J" --sau-d2 2>&1); printf '%s\n' "$out" | grep -q '^TỔNG' && ! printf '%s\n' "$out" | grep '^FAIL' | grep -qv '^FAIL K4 ' && echo "LỆNH 1 ĐẠT" || echo "LỆNH 1 TRƯỢT"
+-# 2. P2: tỉ lệ + nhịp của nhánh (LG-R0 đọc cả dòng Nhánh:, LG-R1, LG-R2, LG-L1, LG-L6a, LG-L6b, LG-K5), phải 7/7; dòng CHUOI_A dùng cho BR6 (luật 16)
++# 2. P2: tỉ lệ + nhịp của nhánh (LG-R0 đọc cả dòng Nhánh:, LG-R1, LG-R2, LG-L1, LG-L6a, LG-L6b đếm mọi cảnh không phải A-roll, LG-K5), phải 7/7; dòng CHUOI_A dùng cho BR6 (luật 16)
+ python3 -I "$S/checks/check-mth-long-ghep.py" ti-le --planning "$J/work/planning_document.md" --cong
+@@ -54,2 +54,4 @@
+ python3 -I "$S/checks/check-mth-long-ghep.py" cat --planning "$J/work/planning_document.md" --transcript "$J/work/transcript_ms.json" --cong
++# 3b. P3: nhát A-roll ↔ FS-T (hai chiều) khai transitionIn "cut" (LG-L12, luật 12; số khai, soi khung vẫn theo luật 20)
++python3 -I "$S/checks/check-mth-long-ghep.py" cat-thang --plan "$J/work/p3/plan.json" --planning "$J/work/planning_document.md"
+ # 4. P3: không lớp chữ nào trong 240 px đáy (LG-N1, cùng điều với Q04)
+@@ -63,3 +65,3 @@
+ # 8. P3: lưới khung cho luật 20 (chỉ lấy khung, không đo; mốc giây lấy từ plan.json)
+-source ~/mth-env/env.sh; "$MTH_PY" -I "$WS/work/2026-12-01-ban-giao-team/dsh-train-chuyen-dong-broll/scripts/luoi_khung.py" --video <master.mp4> --luc <mốc 1>,<mốc 2>,... --ra "$J/qc/luoi_fst.jpg"
++source ~/mth-env/env.sh; "$MTH_PY" -I "$WS/work/2026-12-01-ban-giao-team/dsh-train-chuyen-dong-broll/scripts/luoi_khung.py" --video <master.mp4> --luc 13.90,14.20,14.50,15.40,16.90,17.07 --ra "$J/qc/luoi_fst.jpg"   # VÍ DỤ: mốc thật lấy từ plan.json, dấu chấm thập phân (luật 20)
+ ```
+@@ -79,2 +81,2 @@
+ 
+-Chưa áp đợt này: A-roll trong khung điện thoại (L7, anh để sau 08/12). Chưa chốt: chiều cắt FS-T → A-roll (luật 12); thẻ kết CTA có thẻ người nói thì phủ footage thế nào (luật 7); BR1 của luồng 1 (hình quay thật ≥ 14 %) trái LG-R1 khi chép vào skill; BR6 có tính FS-T là "chèn hình" không.
++Chưa áp đợt này: A-roll trong khung điện thoại (L7, anh để sau 08/12). Chưa chốt: thẻ kết CTA có thẻ người nói thì phủ footage thế nào (luật 7); BR1 của luồng 1 (hình quay thật ≥ 14 %) trái LG-R1 khi chép vào skill; BR6 có tính FS-T là "chèn hình" không.
+--- a/skills/minimal-talking-head/checks/check-mth-long-ghep.py	2026-12-05 00:00:00.000000000 +0700
++++ b/skills/minimal-talking-head/checks/check-mth-long-ghep.py	2026-12-05 00:00:00.000000000 +0700
+@@ -6,2 +6,4 @@
+ dựng từ bản nháp `team/do/do_long_ghep.py` (02/12/2026) + cổng LG-R0 đọc dòng `Nhánh:` (03/12/2026).
++Gói 2 (`team/goi-sua-skill-2/`, 05/12/2026): LG-L6b đếm mọi cảnh không phải A-roll trong một chuỗi;
++nhận FS-T bỏ câu phủ định ("không thẻ người nói"); thêm lệnh cat-thang (cổng LG-L12 đọc transitionIn).
+ Chỉ vào skill khi anh duyệt cả gói. Mới có 1 bài thử: mọi cổng ở mức MẶC ĐỊNH.
+@@ -16,2 +18,3 @@
+   python3 -I check-mth-long-ghep.py chu-day  --manifest <scene_manifest.json>
++  python3 -I check-mth-long-ghep.py cat-thang (--plan <plan.json> | --manifest <scene_manifest.json>) (--planning <md> | --fst ...)
+   python3 -I check-mth-long-ghep.py chu-lien --plan <plan.json> --transcript <transcript.json> (--fst ... | --planning <md>)
+@@ -21,3 +24,4 @@
+   FS-T = cảnh FS1-FS4 có thẻ người nói. Với plan.json: danh sách --fst; với planning_document.md:
+-         ô Bố cục có từ khoá "thẻ người nói". Cảnh CTA cuối có thẻ cũng tính FS-T nếu nằm trong --fst.
++         ô Bố cục có từ khoá "thẻ người nói" không bị phủ định ("không thẻ người nói", "không có thẻ
++         người nói" KHÔNG tính). Cảnh CTA cuối có thẻ cũng tính FS-T nếu nằm trong --fst.
+   FS   = FS1-FS4 không thẻ; B = BR1-BR4, IMG1, IMG2; khác = TRANS không thẻ.
+@@ -26,2 +30,5 @@
+ Với --plan (plan.json không mang dòng khai nhánh) chỉ kiểm vế FS-T.
++LG-L6b: mỗi chuỗi cảnh không phải A-roll (FS-T, FS, B-roll, TRANS) có tối đa 2 cảnh rồi về A-roll.
++cat-thang (LG-L12): mọi nhát A-roll ↔ FS-T (cả hai chiều) phải có cảnh sau mang transitionIn "cut".
++  transitionIn là số KHAI trong plan/manifest, không phải số đo trên khung; soi khung vẫn theo luật 20.
+ chu-lien KHÔNG đo cảnh FS-T (bỏ qua mọi khung của cảnh FS-T); chữ theo lời trên FS-T phải soi bằng mắt.
+@@ -40,2 +47,4 @@
+ TOKEN_FST = "the nguoi noi"
++# từ khoá FS-T bị phủ định: "không thẻ người nói", "không có thẻ người nói", "không dùng/mang thẻ người nói" (trên chuỗi đã bỏ dấu)
++PHU_DINH_FST = re.compile(r"\bkhong\s+(?:(?:co|dung|can|kem|gan|mang)\s+)?$")
+ DONG_NHANH = re.compile(r"^\s*nhanh:\s*minimal-long-ghep\s*$")  # so trên chuỗi đã bỏ dấu (bo_dau)
+@@ -57,2 +66,10 @@
+ 
++def la_fst(bo_cuc):
++    """True nếu ô Bố cục (đã bỏ dấu) có cụm "the nguoi noi" mà ít nhất một lần KHÔNG bị "khong ..." đứng ngay trước."""
++    for m in re.finditer(re.escape(TOKEN_FST), bo_cuc):
++        if not PHU_DINH_FST.search(bo_cuc[max(0, m.start() - 16):m.start()]):
++            return True
++    return False
++
++
+ def ids(s):
+@@ -101,3 +118,3 @@
+         if c in FULLS or c == "TRANS":
+-            g = "FST" if TOKEN_FST in bc else ("FS" if c in FULLS else "KHAC")
++            g = "FST" if la_fst(bc) else ("FS" if c in FULLS else "KHAC")
+         else:
+@@ -147,4 +164,5 @@
+     print("FST_DAI từng cảnh:", " / ".join("%.2f" % x for x in fst), "|", q(fst))
+-    # chuỗi liền: A liền, đồ hoạ liền (FST/FS/B/khác), số FS-T liền, rời mặt (không phải A, không phải FST)
++    # chuỗi liền: A liền, đồ hoạ liền (FST/FS/B/khác), số FS-T liền, số cảnh không phải A liền, rời mặt
+     runA, runD, maxfst, k, off, offmax = [], [], 0, 0, 0.0, 0.0
++    maxdh, kd = 0, 0
+     cur, t = None, 0.0
+@@ -159,2 +177,4 @@
+         maxfst = max(maxfst, k)
++        kd = kd + 1 if g not in ("A", None) else 0  # gói 2: đếm MỌI cảnh không phải A-roll (FS-T, FS, B, khác)
++        maxdh = max(maxdh, kd)
+         off = 0.0 if g in ("A", None) else off + (t1 - t0)
+@@ -164,2 +184,3 @@
+     print("FST_LIEN số FS-T liền nhiều nhất: %d" % maxfst)
++    print("DH_LIEN số cảnh không phải A-roll liền nhiều nhất (LG-L6b): %d" % maxdh)
+     print("ROI_A không phải A-roll liền dài nhất (cách K5/Q16 đếm): %.2f s" % offmax)
+@@ -181,3 +202,3 @@
+         ("LG-L6a", all(x <= 6.0 + 1e-6 for x in fst), "mỗi FS-T ≤ 6,0 s: dài nhất %.2f" % max(fst or [0])),
+-        ("LG-L6b", maxfst <= 2, "FS-T liền ≤ 2: %d" % maxfst),
++        ("LG-L6b", maxdh <= 2, "mỗi chuỗi không phải A-roll ≤ 2 cảnh (FS-T, FS, B, khác): %d" % maxdh),
+         ("LG-K5", offmax <= 6.0 + 1e-6, "không phải A-roll liền ≤ 6,0 s (soi trước K5/Q16): %.2f" % offmax),
+@@ -272,2 +293,39 @@
+ 
++# ---------------- cat-thang: luật 12, nhát A-roll ↔ FS-T khai cắt thẳng ----------------
++def cat_thang(a):
++    """Đọc JSON (plan.json: scenes[].n/code/transitionIn; manifest: scenes[].code/transitionIn, n = thứ tự từ 1).
++    FS-T lấy từ --planning (từ khoá ở ô Bố cục) hoặc --fst. Mỗi nhát A ↔ FS-T: cảnh SAU nhát phải có transitionIn == "cut"."""
++    src = a.plan or a.manifest
++    d = json.load(open(src, encoding="utf-8"))
++    sc = d["scenes"]
++    fst = ids(a.fst)
++    if a.planning:
++        fst |= {n for n, g, _, _ in tu_planning(a.planning)[0] if g == "FST"}
++    if not fst:
++        print("FAIL LG-L12 không có cảnh FS-T nào (thiếu --planning/--fst hoặc bản kế hoạch không khai FS-T)")
++        return 1
++
++    def nhom(i, s):
++        n = s.get("n", i + 1)
++        if n in fst:
++            return n, "FST"
++        return n, ("A" if str(s.get("code", "")).upper() in AROLL else "KHAC")
++
++    n_nhat, sai = 0, []
++    for i in range(len(sc) - 1):
++        (n0, g0), (n1, g1) = nhom(i, sc[i]), nhom(i + 1, sc[i + 1])
++        if {g0, g1} != {"A", "FST"}:
++            continue
++        n_nhat += 1
++        tr = sc[i + 1].get("transitionIn")
++        if tr != "cut":
++            sai.append("%d→%d %s→%s transitionIn=%s" % (n0, n1, g0, g1, tr))
++    for x in sai:
++        print("  nhát không khai cắt thẳng: " + x)
++    ok = n_nhat > 0 and not sai
++    print("%s LG-L12 nhát A-roll ↔ FS-T (hai chiều) khai transitionIn \"cut\": %d/%d (số khai, không phải số đo; soi khung theo luật 20)" % (
++        "PASS" if ok else "FAIL", n_nhat - len(sai), n_nhat))
++    return 0 if ok else 1
++
++
+ # ---------------- chu-day: chữ trong 240 px đáy ----------------
+@@ -347,2 +405,7 @@
+         x.add_argument("--transcript", required=True)
++t = sub.add_parser("cat-thang")
++t.add_argument("--plan")
++t.add_argument("--manifest")
++t.add_argument("--planning")
++t.add_argument("--fst", default="")
+ c = sub.add_parser("chu-day")
+@@ -357,2 +420,4 @@
+     sys.exit("cần --plan hoặc --planning")
+-sys.exit({"kallaway": kallaway, "ti-le": ti_le, "cat": cat, "chu-day": chu_day, "chu-lien": chu_lien}[a.lenh](a) or 0)
++if a.lenh == "cat-thang" and bool(a.plan) == bool(a.manifest):
++    sys.exit("cat-thang cần đúng một trong --plan, --manifest")
++sys.exit({"kallaway": kallaway, "ti-le": ti_le, "cat": cat, "chu-day": chu_day, "chu-lien": chu_lien, "cat-thang": cat_thang}[a.lenh](a) or 0)

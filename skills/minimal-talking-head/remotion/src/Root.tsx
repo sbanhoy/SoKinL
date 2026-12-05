@@ -12,6 +12,7 @@ import {Test5s} from './Test5s';
 import {TypeSpecimen} from './TypeSpecimen';
 import {Cap6ThuCompositions} from './thu/Cap6Thu';
 import {DshCap12Compositions} from './thu/DshCap12';
+import {KitDemo, KITDEMO_FRAMES} from './kitlg/KitDemo';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -31,5 +32,7 @@ export const RemotionRoot: React.FC = () => (
     {/* 30/11: thu preset chu v2 cap 6 (thu/Cap6Thu.tsx) */}
     <Cap6ThuCompositions />
     <DshCap12Compositions />
+    {/* kitlg (05/12, Opus): component tái dùng từ bài thử 2 v3 (nhánh minimal-long-ghep); demo dựng lại 6 cảnh từ kitlg/demo.v3.json */}
+    <Composition id="kitlg-demo" component={KitDemo} durationInFrames={KITDEMO_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );

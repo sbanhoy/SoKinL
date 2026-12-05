@@ -4,6 +4,8 @@
 
 Nguồn: gói sửa skill luồng 3 (thư mục việc `work/2026-12-01-minimal-long-ghep/team/goi-sua-skill/`),
 dựng từ bản nháp `team/do/do_long_ghep.py` (02/12/2026) + cổng LG-R0 đọc dòng `Nhánh:` (03/12/2026).
+Gói 2 (`team/goi-sua-skill-2/`, 05/12/2026): LG-L6b đếm mọi cảnh không phải A-roll trong một chuỗi;
+nhận FS-T bỏ câu phủ định ("không thẻ người nói"); thêm lệnh cat-thang (cổng LG-L12 đọc transitionIn).
 Chỉ vào skill khi anh duyệt cả gói. Mới có 1 bài thử: mọi cổng ở mức MẶC ĐỊNH.
 
 Chỉ đọc, không render, không ffmpeg, không mạng. In số dẫn xuất; không in chữ nguyên văn của nguồn.
@@ -14,16 +16,21 @@ Lệnh (đường dẫn có dấu cách thì quote):
   python3 -I check-mth-long-ghep.py ti-le    --planning <work/planning_document.md>
   python3 -I check-mth-long-ghep.py cat      --plan <plan.json> --transcript <transcript.json> --fst ... [--fs ...]
   python3 -I check-mth-long-ghep.py chu-day  --manifest <scene_manifest.json>
+  python3 -I check-mth-long-ghep.py cat-thang (--plan <plan.json> | --manifest <scene_manifest.json>) (--planning <md> | --fst ...)
   python3 -I check-mth-long-ghep.py chu-lien --plan <plan.json> --transcript <transcript.json> (--fst ... | --planning <md>)
 
 Quy ước nhóm cảnh:
   A    = HOOK, BODY, SPK (người nói đầy khung)
   FS-T = cảnh FS1-FS4 có thẻ người nói. Với plan.json: danh sách --fst; với planning_document.md:
-         ô Bố cục có từ khoá "thẻ người nói". Cảnh CTA cuối có thẻ cũng tính FS-T nếu nằm trong --fst.
+         ô Bố cục có từ khoá "thẻ người nói" không bị phủ định ("không thẻ người nói", "không có thẻ
+         người nói" KHÔNG tính). Cảnh CTA cuối có thẻ cũng tính FS-T nếu nằm trong --fst.
   FS   = FS1-FS4 không thẻ; B = BR1-BR4, IMG1, IMG2; khác = TRANS không thẻ.
 
 LG-R0 với --planning: phần trước bảng cảnh phải có dòng `Nhánh: minimal-long-ghep` VÀ có ≥ 1 cảnh FS-T.
 Với --plan (plan.json không mang dòng khai nhánh) chỉ kiểm vế FS-T.
+LG-L6b: mỗi chuỗi cảnh không phải A-roll (FS-T, FS, B-roll, TRANS) có tối đa 2 cảnh rồi về A-roll.
+cat-thang (LG-L12): mọi nhát A-roll ↔ FS-T (cả hai chiều) phải có cảnh sau mang transitionIn "cut".
+  transitionIn là số KHAI trong plan/manifest, không phải số đo trên khung; soi khung vẫn theo luật 20.
 chu-lien KHÔNG đo cảnh FS-T (bỏ qua mọi khung của cảnh FS-T); chữ theo lời trên FS-T phải soi bằng mắt.
 """
 import argparse
@@ -38,6 +45,8 @@ AROLL = {"HOOK", "BODY", "SPK"}
 BROLL = {"BR1", "BR2", "BR3", "BR4", "IMG1", "IMG2"}
 FULLS = {"FS1", "FS2", "FS3", "FS4"}
 TOKEN_FST = "the nguoi noi"
+# từ khoá FS-T bị phủ định: "không thẻ người nói", "không có thẻ người nói", "không dùng/mang thẻ người nói" (trên chuỗi đã bỏ dấu)
+PHU_DINH_FST = re.compile(r"\bkhong\s+(?:(?:co|dung|can|kem|gan|mang)\s+)?$")
 DONG_NHANH = re.compile(r"^\s*nhanh:\s*minimal-long-ghep\s*$")  # so trên chuỗi đã bỏ dấu (bo_dau)
 
 
@@ -53,6 +62,14 @@ def bo_dau(s):
     s = unicodedata.normalize("NFD", s or "")
     s = "".join(c for c in s if unicodedata.category(c) != "Mn")
     return s.replace("đ", "d").replace("Đ", "D").lower()
+
+
+def la_fst(bo_cuc):
+    """True nếu ô Bố cục (đã bỏ dấu) có cụm "the nguoi noi" mà ít nhất một lần KHÔNG bị "khong ..." đứng ngay trước."""
+    for m in re.finditer(re.escape(TOKEN_FST), bo_cuc):
+        if not PHU_DINH_FST.search(bo_cuc[max(0, m.start() - 16):m.start()]):
+            return True
+    return False
 
 
 def ids(s):
@@ -99,7 +116,7 @@ def tu_planning(path):
         c = r.get("ma", "").strip("` ").upper()
         bc = bo_dau(r.get("bocuc", ""))
         if c in FULLS or c == "TRANS":
-            g = "FST" if TOKEN_FST in bc else ("FS" if c in FULLS else "KHAC")
+            g = "FST" if la_fst(bc) else ("FS" if c in FULLS else "KHAC")
         else:
             g = "A" if c in AROLL else ("B" if c in BROLL else "KHAC")
         t0 = float(r["t0"].replace(",", "."))
@@ -145,8 +162,9 @@ def ti_le(a):
     print("FS_KHONG_THE (FS + B + khác) %.1f %%" % (100 * (tong["FS"] + tong["B"] + tong["KHAC"]) / T))
     fst = [t1 - t0 for _, g, t0, t1 in rows if g == "FST"]
     print("FST_DAI từng cảnh:", " / ".join("%.2f" % x for x in fst), "|", q(fst))
-    # chuỗi liền: A liền, đồ hoạ liền (FST/FS/B/khác), số FS-T liền, rời mặt (không phải A, không phải FST)
+    # chuỗi liền: A liền, đồ hoạ liền (FST/FS/B/khác), số FS-T liền, số cảnh không phải A liền, rời mặt
     runA, runD, maxfst, k, off, offmax = [], [], 0, 0, 0.0, 0.0
+    maxdh, kd = 0, 0
     cur, t = None, 0.0
     for _, g, t0, t1 in rows + [(0, None, 0, 0)]:
         loai = None if g is None else ("A" if g == "A" else "D")
@@ -157,11 +175,14 @@ def ti_le(a):
         t += t1 - t0
         k = k + 1 if g == "FST" else 0
         maxfst = max(maxfst, k)
+        kd = kd + 1 if g not in ("A", None) else 0  # gói 2: đếm MỌI cảnh không phải A-roll (FS-T, FS, B, khác)
+        maxdh = max(maxdh, kd)
         off = 0.0 if g in ("A", None) else off + (t1 - t0)
         offmax = max(offmax, off)
     print("CHUOI_A A-roll liền:", " / ".join("%.2f" % x for x in runA), "|", q(runA))
     print("CHUOI_DH đồ hoạ liền:", " / ".join("%.2f" % x for x in runD), "|", q(runD))
     print("FST_LIEN số FS-T liền nhiều nhất: %d" % maxfst)
+    print("DH_LIEN số cảnh không phải A-roll liền nhiều nhất (LG-L6b): %d" % maxdh)
     print("ROI_A không phải A-roll liền dài nhất (cách K5/Q16 đếm): %.2f s" % offmax)
     if not a.cong:
         return 0
@@ -179,7 +200,7 @@ def ti_le(a):
         ("LG-R2", 100 * tong["A"] / T >= 45, "A-roll đầy khung ≥ 45 %% (N02 gốc): %.1f" % (100 * tong["A"] / T)),
         ("LG-L1", all(x <= 3.0 + 1e-6 for x in fs), "mỗi FS không thẻ ≤ 3,0 s: dài nhất %.2f" % max(fs or [0])),
         ("LG-L6a", all(x <= 6.0 + 1e-6 for x in fst), "mỗi FS-T ≤ 6,0 s: dài nhất %.2f" % max(fst or [0])),
-        ("LG-L6b", maxfst <= 2, "FS-T liền ≤ 2: %d" % maxfst),
+        ("LG-L6b", maxdh <= 2, "mỗi chuỗi không phải A-roll ≤ 2 cảnh (FS-T, FS, B, khác): %d" % maxdh),
         ("LG-K5", offmax <= 6.0 + 1e-6, "không phải A-roll liền ≤ 6,0 s (soi trước K5/Q16): %.2f" % offmax),
     ]
     for ma, ok, s in cong:
@@ -270,6 +291,43 @@ def chu_lien(a):
             n, len(v), dau, " (ngay sau nhát cắt từ FS-T)" if (n - 1) in fst and dau == 0 else ""))
 
 
+# ---------------- cat-thang: luật 12, nhát A-roll ↔ FS-T khai cắt thẳng ----------------
+def cat_thang(a):
+    """Đọc JSON (plan.json: scenes[].n/code/transitionIn; manifest: scenes[].code/transitionIn, n = thứ tự từ 1).
+    FS-T lấy từ --planning (từ khoá ở ô Bố cục) hoặc --fst. Mỗi nhát A ↔ FS-T: cảnh SAU nhát phải có transitionIn == "cut"."""
+    src = a.plan or a.manifest
+    d = json.load(open(src, encoding="utf-8"))
+    sc = d["scenes"]
+    fst = ids(a.fst)
+    if a.planning:
+        fst |= {n for n, g, _, _ in tu_planning(a.planning)[0] if g == "FST"}
+    if not fst:
+        print("FAIL LG-L12 không có cảnh FS-T nào (thiếu --planning/--fst hoặc bản kế hoạch không khai FS-T)")
+        return 1
+
+    def nhom(i, s):
+        n = s.get("n", i + 1)
+        if n in fst:
+            return n, "FST"
+        return n, ("A" if str(s.get("code", "")).upper() in AROLL else "KHAC")
+
+    n_nhat, sai = 0, []
+    for i in range(len(sc) - 1):
+        (n0, g0), (n1, g1) = nhom(i, sc[i]), nhom(i + 1, sc[i + 1])
+        if {g0, g1} != {"A", "FST"}:
+            continue
+        n_nhat += 1
+        tr = sc[i + 1].get("transitionIn")
+        if tr != "cut":
+            sai.append("%d→%d %s→%s transitionIn=%s" % (n0, n1, g0, g1, tr))
+    for x in sai:
+        print("  nhát không khai cắt thẳng: " + x)
+    ok = n_nhat > 0 and not sai
+    print("%s LG-L12 nhát A-roll ↔ FS-T (hai chiều) khai transitionIn \"cut\": %d/%d (số khai, không phải số đo; soi khung theo luật 20)" % (
+        "PASS" if ok else "FAIL", n_nhat - len(sai), n_nhat))
+    return 0 if ok else 1
+
+
 # ---------------- chu-day: chữ trong 240 px đáy ----------------
 def chu_day(a):
     m = json.load(open(a.manifest, encoding="utf-8"))
@@ -345,6 +403,11 @@ for ten in ("ti-le", "cat"):
     x.add_argument("--cong", action="store_true", help="in PASS/FAIL theo ngưỡng nhánh, exit 1 nếu trượt")
     if ten == "cat":
         x.add_argument("--transcript", required=True)
+t = sub.add_parser("cat-thang")
+t.add_argument("--plan")
+t.add_argument("--manifest")
+t.add_argument("--planning")
+t.add_argument("--fst", default="")
 c = sub.add_parser("chu-day")
 c.add_argument("--manifest", required=True)
 x = sub.add_parser("chu-lien")
@@ -355,4 +418,6 @@ x.add_argument("--planning")
 a = ap.parse_args()
 if a.lenh in ("ti-le", "cat") and not (a.plan or a.planning):
     sys.exit("cần --plan hoặc --planning")
-sys.exit({"kallaway": kallaway, "ti-le": ti_le, "cat": cat, "chu-day": chu_day, "chu-lien": chu_lien}[a.lenh](a) or 0)
+if a.lenh == "cat-thang" and bool(a.plan) == bool(a.manifest):
+    sys.exit("cat-thang cần đúng một trong --plan, --manifest")
+sys.exit({"kallaway": kallaway, "ti-le": ti_le, "cat": cat, "chu-day": chu_day, "chu-lien": chu_lien, "cat-thang": cat_thang}[a.lenh](a) or 0)

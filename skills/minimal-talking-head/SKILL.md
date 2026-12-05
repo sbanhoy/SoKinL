@@ -22,13 +22,15 @@ Ký hiệu: `S` = Mac `$WS/skills/minimal-talking-head` · `J` = thư mục vi�
 | `S/skill_knowledge/Rule Book - bo sung luot2.md` | 25 luật sau lượt 2 + lời anh 30/11 + lần DSH thử (**preset chữ v2**, B-roll = người làm đúng việc, footage điện thoại, cắt tiếng tự động, LookProvider, V05 thắng F09). |
 | `work/2026-12-01-ban-giao-team/dsh-train-chuyen-dong-broll/` | Gói training DSH cho chuyển động + B-roll (01/12): 13 luật máy (`02-luat-cho-dsh.md`), bộ đo `scripts/kiem_video.sh`, giáo trình B0-BK, vòng tự duyệt bằng MiniMax M3 (`scripts/tu_duyet_m3.mjs`). Quyết định đã được anh duyệt; luật chưa chép vào skill. |
 | `S/skill_knowledge/Rule Book - bo sung long-ghep.md` | Chỉ khi job khai nhánh `minimal-long-ghep` (anh duyệt 03/12/2026; bộ kiểm `S/checks/check-mth-long-ghep.py`): cảnh FS-T (mã FS1-FS4 + `thẻ người nói` ở Bố cục), cắt thẳng, nhịp bóng bàn, đích tỉ lệ riêng thay K4/Q14 (K4/Q14 giữ nguyên số). Thắng `MẶC ĐỊNH` của nhánh gốc; không thắng `CỨNG`; không đổi ngưỡng bộ kiểm (§1.9). |
+| `S/skill_knowledge/kallaway/` | Kịch bản (trước khi quay, mọi nhánh): `BANG-KIEM-KICH-BAN.md` 19 mục có/không rút từ `CONG-THUC-KALLAWAY.md` (20 reel Kallaway; học công thức, không bắt chước từng li; anh duyệt 05/12/2026). Là gợi ý chấm kịch bản, không phải cổng bộ kiểm. |
+| `S/remotion/src/kitlg/README.md` | Nhánh `minimal-long-ghep`: 6 component đồ hoạ FS-T tái dùng từ bài thử 2 v3 (`calendar-ticks`, `statement-count`, `card-tap-pos`, `odometer-range`, `bar-compare`, `card-cut`), khai bằng JSON, schema báo lỗi tiếng Việt; demo `kitlg-demo`. Cảnh mới ngoài 6 loại: Opus dựng (luật Opus thẩm mỹ, DSH cơ khí). |
 | `S/skill_knowledge/Lookbook/palette_and_fonts.md` | 5 bước lấy bảng màu, cặp font, bảng cỡ chữ. |
 | `S/skill_knowledge/Inspiration Guide/`, `Breakdowns/` | Ảnh tĩnh + dải khung + ghi chú ~240 animation mẫu theo mã cảnh. Mở tối đa 3 mẫu mỗi cảnh. |
 | `S/remotion/src/gu/README.md` | gu-kit Remotion: mọi chữ qua `<GuText>`, màu qua `useLook()`, preset chữ `gu/presetChuV2.ts`. |
 | `S/scripts/README.md` | Lệnh chạy từng bước P1–P4 (`MTH_JOB`), file riêng mỗi video phải tạo. |
 | `S/HANDOFF.md` | Trạng thái, bẫy đã gặp, file nằm đâu. |
 
-**Thứ tự ưu tiên:** lời anh Long > bổ sung lượt 2 > bổ sung lượt 1 > luật `CỨNG` > `MẶC ĐỊNH` > `TUỲ CHỌN`.
+**Thứ tự ưu tiên:** lời anh Long > bổ sung long-ghep (chỉ khi job khai nhánh, không thắng `CỨNG` của Rule Book.md) > bổ sung lượt 2 > bổ sung lượt 1 > luật `CỨNG` > `MẶC ĐỊNH` > `TUỲ CHỌN`; luật không gắn mức trong hai file bổ sung tính là `MẶC ĐỊNH`.
 **Luật gốc:** bám video tác giả. Mỗi cảnh không phải `BODY` phải ghi được 1 câu lý do gắn với lời nói. Không có lý do → `BODY`.
 
 ## 1. Luật của xưởng (đứng trên mọi thông số)
@@ -62,11 +64,11 @@ Bằng chứng: lượt 2 giao 5 agent Sonnet tốn ~16–18 % hạn mức tuầ
 ```
 S/ (Mac, repo xưởng)
 ├── SKILL.md · HANDOFF.md
-├── skill_knowledge/  Rule Book.md + 2 file bổ sung · Lookbook/ · Inspiration Guide/ · Breakdowns/
+├── skill_knowledge/  Rule Book.md + 2 file bổ sung + bổ sung long-ghep (chỉ khi khai nhánh) · Lookbook/ · Inspiration Guide/ · Breakdowns/ · kallaway/ (công thức + bảng kiểm kịch bản)
 ├── scripts/          P1–P4 (Python; Mac: `source ~/mth-env/env.sh` — venv 3.11 + model offline; PC: venv .vfx-pc; chọn bằng `MTH_VFX`; README.md)
 ├── checks/           bộ kiểm check-mth-*.py, nghe-nhip.py, check-mth-chu.py
 ├── render/           mẫu script render Remotion trên Mac
-└── remotion/         src/gu (gu-kit), src/luot1, src/luot2 (video đã làm = mẫu), src/thu (dựng thử)
+└── remotion/         src/gu (gu-kit), src/luot1, src/luot2 (video đã làm = mẫu), src/thu (dựng thử), src/kitlg (component FS-T dùng lại, 05/12)
 J/ (mỗi video)
 ├── status.md · raw/raw_clip.mp4 · SOURCES.md · RESULT.md
 ├── work/  transcript_ms.json · p1/keep_*.json · p1/nhip_*.json · .tmp/ · preprocessed_9x16{,_z110,_z120}.mp4
@@ -110,7 +112,7 @@ Mỗi điểm dừng: ghi `status.md` "chờ anh", hỏi ≤ 3 câu kèm phươn
 1. **Asset (D3):** clip ≥ 1080p, license rõ, không watermark. B-roll: **nhận ra hành động trong 1 giây**, có người khi từ khoá là việc của người; cận chi tiết chỉ là cảnh chèn; không chọn clip gần giống asset tác giả. Grade nâu ấm sáng TB 45–120 (đổi 01/12/2026, anh duyệt; chuẩn đo 71–89). Mỗi B-roll 1 đồ hoạ chỉ dẫn có nghĩa, không lặp 1 kiểu > 2 cảnh.
 2. **Mã:** `S/remotion/src/<lượt>/Main.tsx` (+ file cảnh riêng), chỉ dùng gu-kit: chữ qua `<GuText>`/`SpeechStack` với tham số `PRESET_CHU_V2` (cách truyền ghi ở đầu `gu/presetChuV2.ts`); bọc cảnh trong `<LookProvider look={makeLook(...)}>` (thiếu thì màu rơi về cam, không báo lỗi); màu qua `useLook()`; font qua `setVideoFont` nếu tiếng Việt. Không mã màu rời, không chữ ngoài GuText. Cụm nhấn quá 864 px ở 96 px → tách 2 dòng. Mẫu: `src/luot1/`, `src/luot2/` (video đủ), `src/thu/Cap6Thu.tsx`, `src/thu/DshCap12.tsx` (1 khối chữ preset v2).
    - **FS số:** số/vật vào **400–600 ms sau đầu cảnh**, KHÔNG chờ lúc lời đọc tới số (bài thử DSH 30/11: gắn số theo mốc từ → thẻ kem trống 2–3 s, hộp vàng cỡ cả số mà chỉ hiện "ngày"). Hộp nhấn nằm trọn trong thẻ, cách mép ≥ 24 px; chú thích (*) hiện cùng lúc với số và đứng yên tới hết cảnh (không nhoè theo từng từ).
-   - **FS-T (nhánh `minimal-long-ghep`):** cắt thẳng A-roll → FS-T, không nhoè lớp hình ở nhát cắt (chiều FS-T → A-roll chờ anh chốt, tạm theo T02; bài thử 1 nhoè 200 ms ở mọi nhát, không làm mẫu); thẻ đứng yên, có sẵn từ khung đầu; footage thẻ cắt từ raw ngang cùng mốc. QA bước 5: Q14 trượt là đã biết; chạy các lệnh mục F của file bổ sung long-ghep; nhát cắt A-roll ↔ FS-T soi từng nhát (CD4 ≥ 60 % không đủ chứng minh).
+   - **FS-T (nhánh `minimal-long-ghep`):** cắt thẳng hai chiều A-roll ↔ FS-T, không nhoè lớp hình ở nhát cắt (chiều FS-T → A-roll anh duyệt qua bài thử 2 bản v3, 04/12/2026; bài thử 1 nhoè 200 ms ở mọi nhát, không làm mẫu); thẻ đứng yên, có sẵn từ khung đầu; footage thẻ cắt từ raw ngang cùng mốc. QA bước 5: Q14 trượt là đã biết; chạy các lệnh mục F của file bổ sung long-ghep; nhát cắt A-roll ↔ FS-T soi từng nhát (CD4 ≥ 60 % không đủ chứng minh).
 3. **Mẫu chữ (D4):** 3 khung tĩnh trên cảnh thật. Chạy `check-mth-chu.py` trên 1 khối cận + 1 khối trung: C1 nét/chữ x ≤ 0,13 · C2 bề ngang ≈ tác giả · C3 nhoè thấy ≥ 3 khung. DỪNG D4.
 4. **Render** (Mac, giữ claim + khoá): mẫu `render/p3l2_render.sh <nhãn>` (đổi `SID`, tên composition) → `.vN.mp4` + `.vN.bare.mp4` + `scene_manifest.json`, ~3,5 phút. Kéo về `J/video/`.
 5. **QA:** `check-mth-p3.py --job J --video … --bare … --src <src chép về> [--entry <lượt>/Main.tsx]` (lệch có lý do đã chấp nhận ở lượt 1–2: Q05 chữ dưới cằm khi máy thấp/cảnh cận; Q07 khi thẻ tên giữ qua điểm cắt — bộ kiểm đếm 2 lớp, mắt đếm 1 thẻ; Q14 khi không có B-roll theo thiết kế — ghi vào RESULT). **Điều phối tự soi lưới 12 khung** (hook, mỗi FS, mỗi B-roll, thẻ tên, điểm cắt nhoè vào, thẻ kết): chữ chạm cằm/mép, đúng chính tả + dấu, số khớp lời. **Mỗi FS soi 3 mốc (đầu + 0,6 s / giữa / cuối cảnh)**: không thẻ trống, chú thích bắt buộc có mặt (bộ kiểm P3 chưa bắt 2 lỗi này — 30/11). Lỗi → sửa, tối đa 3 vòng. DỪNG D5.

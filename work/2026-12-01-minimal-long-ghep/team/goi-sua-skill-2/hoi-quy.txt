@@ -1,0 +1,71 @@
+# Hồi quy gói 2, chạy 05/12/2026 07:14 bằng bash, bộ kiểm MỚI trong bản sao skill đã áp patch (/tmp/mth-thu, đã xoá sau khi chạy)
+## A. Bài thử 2 (thu2, đầu vào v3: plan.json = plan.v2.json = plan v3 theo RESULT_thu2.v3.md:7; manifest v3)
+$ qc2 ti-le --planning
+TI_LE A      69.1 % (52.20 s)
+TI_LE FST    27.6 % (20.87 s)
+TI_LE FS      0.0 % (0.00 s)
+TI_LE B       0.0 % (0.00 s)
+TI_LE KHAC    3.3 % (2.50 s)
+CO_MAT người nói có mặt (A + FS-T) 96.7 %
+FS_KHONG_THE (FS + B + khác) 3.3 %
+FST_DAI từng cảnh: 2.27 / 5.54 / 1.76 / 4.20 / 4.93 / 2.17 | n=6 trung vị 3.23 IQR 2.07-5.08
+CHUOI_A A-roll liền: 5.93 / 4.33 / 7.80 / 4.47 / 10.57 / 14.50 / 4.60 | n=7 trung vị 5.93 IQR 4.47-10.57
+CHUOI_DH đồ hoạ liền: 2.27 / 5.54 / 1.76 / 4.20 / 4.93 / 2.17 / 2.50 | n=7 trung vị 2.50 IQR 2.17-4.93
+FST_LIEN số FS-T liền nhiều nhất: 1
+DH_LIEN số cảnh không phải A-roll liền nhiều nhất (LG-L6b): 1
+ROI_A không phải A-roll liền dài nhất (cách K5/Q16 đếm): 5.54 s
+exit 0
+$ ti-le --planning --cong
+DH_LIEN số cảnh không phải A-roll liền nhiều nhất (LG-L6b): 1
+PASS LG-R0 job khai nhánh lồng ghép và có ≥ 1 cảnh FS-T (thiếu một vế thì K4 không được miễn): dòng `Nhánh: minimal-long-ghep` trước bảng cảnh: có; cảnh FS-T: 6
+PASS LG-R1 người nói có mặt (A-roll + FS-T) ≥ 90 %: 96.7
+PASS LG-R2 A-roll đầy khung ≥ 45 % (N02 gốc): 69.1
+PASS LG-L1 mỗi FS không thẻ ≤ 3,0 s: dài nhất 0.00
+PASS LG-L6a mỗi FS-T ≤ 6,0 s: dài nhất 5.54
+PASS LG-L6b mỗi chuỗi không phải A-roll ≤ 2 cảnh (FS-T, FS, B, khác): 1
+PASS LG-K5 không phải A-roll liền ≤ 6,0 s (soi trước K5/Q16): 5.54
+TONG ti-le 7/7
+exit 0
+$ qc3 cat --plan --planning --cong
+CAT_TONG 13 nhát đổi loại; ±1 khung quanh ranh giới từ: 13; trong khe thật ≥ 120 ms: 13; trong khe ≥ 300 ms: 11
+PASS LG-L3 mọi nhát cắt đổi loại cảnh nằm trong khe thật ≥ 120 ms (±1 khung) hoặc sau từ cuối: 13/13
+INFO LG-L3b nhát cắt trong khe ≥ 300 ms: 11/13 (TUỲ CHỌN, không làm cổng)
+exit 0
+$ qc4 CHUOI_A ≤ 14,5
+CHUOI_A max 14.5
+exit 0
+$ qc5 chu-day --manifest scene_manifest.v3.json
+PASS LG-N1 85 lớp chữ, đáy hộp lớn nhất 1431 px (giới hạn 1680), vượt: 0 []
+exit 0
+$ MỚI cat-thang --plan p3/plan.json --planning
+PASS LG-L12 nhát A-roll ↔ FS-T (hai chiều) khai transitionIn "cut": 12/12 (số khai, không phải số đo; soi khung theo luật 20)
+exit 0
+$ MỚI cat-thang --manifest scene_manifest.v3.json --planning
+PASS LG-L12 nhát A-roll ↔ FS-T (hai chiều) khai transitionIn "cut": 12/12 (số khai, không phải số đo; soi khung theo luật 20)
+exit 0
+## B. Bài thử 1 (lệnh chốt C của gói 1)
+$ ti-le --plan longghep_v3/plan.json --fst 8,10,15,18,20,26,37,45 --fs 12 --cong
+DH_LIEN số cảnh không phải A-roll liền nhiều nhất (LG-L6b): 1
+PASS LG-R0 job khai nhánh lồng ghép và có ≥ 1 cảnh FS-T (thiếu một vế thì K4 không được miễn): cảnh FS-T: 8 (dòng Nhánh: không kiểm với --plan)
+PASS LG-R1 người nói có mặt (A-roll + FS-T) ≥ 90 %: 98.3
+PASS LG-R2 A-roll đầy khung ≥ 45 % (N02 gốc): 67.4
+PASS LG-L1 mỗi FS không thẻ ≤ 3,0 s: dài nhất 1.77
+PASS LG-L6a mỗi FS-T ≤ 6,0 s: dài nhất 5.90
+PASS LG-L6b mỗi chuỗi không phải A-roll ≤ 2 cảnh (FS-T, FS, B, khác): 1
+PASS LG-K5 không phải A-roll liền ≤ 6,0 s (soi trước K5/Q16): 5.90
+TONG ti-le 7/7
+exit 0
+$ MỚI cat-thang bài thử 1 (đã biết: nhoè 200 ms là ngoại lệ gu đã duyệt, không làm mẫu)
+  nhát không khai cắt thẳng: 7→8 A→FST transitionIn=blur
+FAIL LG-L12 nhát A-roll ↔ FS-T (hai chiều) khai transitionIn "cut": 14/15 (số khai, không phải số đo; soi khung theo luật 20)
+exit 1
+## C. Luồng 1 (luot1-ban-giao) trong bản sao skill đã áp patch
+$ check-mth-p2.py --job luot1-ban-giao --sau-d2 --nen-sang-theo-anh
+TỔNG 14/14
+$ sha16 check-mth-p2.py / p3.py (gói 1: ce0cb08587915419 / 81b85e7b2cf9a4db)
+ce0cb08587915419
+81b85e7b2cf9a4db
+$ giong-check Rule Book bổ sung
+giong-check · /tmp/mth-thu/skills/minimal-talking-head/skill_knowledge/Rule Book - bo sung long-ghep.md · 0 lỗi, 0 cảnh báo
+$ tu-kiem.sh
+TU-KIEM 20/20

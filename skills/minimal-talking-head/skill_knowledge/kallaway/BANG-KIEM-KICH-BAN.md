@@ -25,7 +25,7 @@ Cột "Cơ sở" lấy từ `CONG-THUC-KALLAWAY.md` (n/20 reel). Mốc giây đo
 | 16 | CTA bắt đầu ở 70-93 % thời lượng và dài ≤ 20 s | mốc | 17/20; 71-93 %, dài 3,9-19,9 s |
 | 17 | CTA **nói thành lời** một hành động + lý do gắn đúng chủ đề bài | đọc lời | 16/20 "Comment <từ chủ đề>" |
 | 18 | Shotlist: mỗi câu có số hoặc vật cụ thể có hình riêng, cắt ở đầu câu; mặt đầy khung ≤ 50 % thời lượng | đọc shotlist, cộng giây | cắt ở đầu cụm lời 82 % (ngẫu nhiên 33 %); A0 ≤ 50 % ở 19/20 |
-| 19 | Bản đọc thử: ≤ 8 khoảng lặng/phút theo `scripts/lang.py` | chạy script | 18/20 reel ≤ 7,87/phút |
+| 19 | Bản đọc thử: ≤ 8 khoảng lặng/phút | `python3 S/scripts/do_lang.py <bản-đọc-thử.mp4>` (exit 0 = ĐẠT, 1 = TRƯỢT; in mốc từng khoảng lặng; cùng cách đo với `lang.py` của 20 reel) | 18/20 reel ≤ 7,87/phút |
 
 ## B. Áp vào Kin v3 ("Trả tối thiểu thẻ tín dụng", 75,57 s)
 

@@ -446,6 +446,7 @@ test("S0: STOP / BRAIN_OFF / ket_thuc / s0.json hỏng → không tách tiến t
       JSON.stringify({ bat_dau: "2026-12-05", so_dem: 3, ket_thuc: "2026-12-08T00:30:00.000Z" }),
       "{ hong",
     ]) {
+      // ket_thuc: S0 xong thì không gọi s0.mjs nữa (team-tick do móc riêng, test bên dưới).
       ghi(s0f, noiDung);
       assert.equal(chay(tick, ["--shadow", "--once", "--root", root]).status, 0);
       const d = docJsonl(root).pop();
@@ -481,6 +482,120 @@ test("S0: s0.json bật nhưng thiếu s0.mjs → ghi s0:thieu, không lỗi", (
       d.hanh_dong.find((h) => h.loai === "s0"),
       { loai: "s0", spawn: "thieu" },
     );
+  } finally {
+    fs.rmSync(base, { recursive: true, force: true });
+  }
+});
+
+// ---------- móc team-tick sau S0 (anh Long duyệt 06/12 "Nối team nền") ----------
+
+// team-tick.mjs giả: ghi tham số rồi ngủ, để chứng minh tick không chờ tiến trình con.
+function mkTeamGia(base) {
+  const dir = path.join(base, "brain");
+  const out = path.join(base, "team-calls.log");
+  ghi(
+    path.join(dir, "team-tick.mjs"),
+    [
+      'import fs from "node:fs";',
+      `fs.appendFileSync(${JSON.stringify(out)}, process.argv.slice(2).join(" ") + "\\n");`,
+      "await new Promise((r) => setTimeout(r, 2500));",
+    ].join("\n"),
+  );
+  return out;
+}
+
+const S0_XONG = JSON.stringify({ bat_dau: "2026-11-27", so_dem: 6, ket_thuc: "2026-12-03T00:00:26.290Z" });
+
+test("team-tick: S0 đã kết thúc → tách team-tick.mjs tick, không gọi s0.mjs, không chờ", () => {
+  const base = mkTmp();
+  try {
+    const tick = mkBrain(base);
+    const s0Calls = mkS0Gia(base);
+    const teamCalls = mkTeamGia(base);
+    const root = mkRoot(base, { queue: ["01-tk-gia.md"], ledger: LEDGER });
+    ghi(path.join(root, ".agents/state/s0.json"), S0_XONG);
+
+    const t0 = Date.now();
+    const r = chay(tick, ["--shadow", "--once", "--root", root]);
+    const ms = Date.now() - t0;
+    assert.equal(r.status, 0, r.stderr);
+    assert.ok(ms < 2400, `tick phải đi tiếp ngay, không chờ (${ms}ms)`);
+
+    assert.ok(choFile(teamCalls, 15_000), "team-tick.mjs giả phải được gọi");
+    assert.match(fs.readFileSync(teamCalls, "utf8"), new RegExp(`^tick --root ${root}$`, "m"));
+    assert.equal(fs.existsSync(s0Calls), false, "S0 xong thì không gọi s0.mjs");
+
+    const [d] = docJsonl(root);
+    const moc = d.hanh_dong.find((h) => h.loai === "team-tick");
+    assert.deepEqual(moc, { loai: "team-tick", spawn: "ok" });
+    assert.equal(d.hanh_dong[d.hanh_dong.length - 1].loai, "sinh-now");
+    assert.equal(d.hanh_dong.indexOf(moc), d.hanh_dong.length - 2);
+    assert.equal(d.hanh_dong.some((h) => h.loai === "s0"), false);
+  } finally {
+    fs.rmSync(base, { recursive: true, force: true });
+  }
+});
+
+test("team-tick: S0 đang chạy thì KHÔNG gọi team-tick trực tiếp (s0.mjs đã gọi, tránh gọi đôi)", () => {
+  const base = mkTmp();
+  try {
+    const tick = mkBrain(base);
+    const s0Calls = mkS0Gia(base);
+    const teamCalls = mkTeamGia(base);
+    const root = mkRoot(base, { queue: ["01-tk-gia.md"], ledger: LEDGER });
+    ghi(path.join(root, ".agents/state/s0.json"), JSON.stringify({ bat_dau: "2026-12-05", so_dem: 3, ket_thuc: null }));
+    assert.equal(chay(tick, ["--shadow", "--once", "--root", root]).status, 0);
+    assert.ok(choFile(s0Calls, 15_000));
+    const [d] = docJsonl(root);
+    assert.equal(d.hanh_dong.some((h) => h.loai === "team-tick"), false);
+    assert.equal(fs.existsSync(teamCalls), false);
+  } finally {
+    fs.rmSync(base, { recursive: true, force: true });
+  }
+});
+
+test("team-tick: STOP / BRAIN_OFF / không có s0.json / s0.json hỏng → không tách", () => {
+  const base = mkTmp();
+  try {
+    const tick = mkBrain(base);
+    const teamCalls = mkTeamGia(base);
+    const root = mkRoot(base, { queue: ["01-tk-gia.md"], ledger: LEDGER });
+    const s0f = path.join(root, ".agents/state/s0.json");
+    const coTeam = () => docJsonl(root).pop().hanh_dong.some((h) => h.loai === "team-tick");
+
+    assert.equal(chay(tick, ["--shadow", "--once", "--root", root]).status, 0);
+    assert.equal(coTeam(), false);
+
+    ghi(s0f, "{ hong");
+    assert.equal(chay(tick, ["--shadow", "--once", "--root", root]).status, 0);
+    assert.equal(coTeam(), false);
+
+    ghi(s0f, S0_XONG);
+    ghi(path.join(root, ".agents/STOP"), "");
+    assert.equal(chay(tick, ["--shadow", "--once", "--root", root]).status, 0);
+    assert.equal(coTeam(), false);
+    fs.rmSync(path.join(root, ".agents/STOP"));
+
+    ghi(path.join(root, ".agents/BRAIN_OFF"), "");
+    assert.equal(chay(tick, ["--shadow", "--once", "--root", root]).status, 0);
+    assert.equal(coTeam(), false);
+
+    assert.equal(fs.existsSync(teamCalls), false);
+  } finally {
+    fs.rmSync(base, { recursive: true, force: true });
+  }
+});
+
+test("team-tick: S0 đã kết thúc nhưng thiếu team-tick.mjs → ghi team-tick:thieu, không lỗi", () => {
+  const base = mkTmp();
+  try {
+    const tick = mkBrain(base);
+    const root = mkRoot(base, { queue: ["01-tk-gia.md"], ledger: LEDGER });
+    ghi(path.join(root, ".agents/state/s0.json"), S0_XONG);
+    const r = chay(tick, ["--shadow", "--once", "--root", root]);
+    assert.equal(r.status, 0, r.stderr);
+    const [d] = docJsonl(root);
+    assert.deepEqual(d.hanh_dong.find((h) => h.loai === "team-tick"), { loai: "team-tick", spawn: "thieu" });
   } finally {
     fs.rmSync(base, { recursive: true, force: true });
   }

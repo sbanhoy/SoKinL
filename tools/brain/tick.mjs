@@ -21,6 +21,7 @@ import { spawn, spawnSync } from "node:child_process";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const NOW_JS = path.join(HERE, "now.mjs");
 const S0_JS = path.join(HERE, "s0.mjs");
+const TEAM_TICK_JS = path.join(HERE, "team-tick.mjs");
 const WS_ROOT = path.resolve(HERE, "..", "..");
 
 const VN_OFFSET_MS = 7 * 60 * 60 * 1000; // giờ Việt Nam cố định (UTC+7)
@@ -280,6 +281,31 @@ function mocS0(root) {
   }
 }
 
+// ---------- móc team-tick sau S0 (anh Long duyệt 06/12 "Nối team nền") ----------
+
+/**
+ * S0 đã kết thúc (s0.json đọc được, có ket_thuc) thì tách `team-tick.mjs tick` để lịch 6 lượt
+ * Team nền vẫn chạy. Khi S0 còn chạy, s0.mjs tự gọi team-tick nên ở đây bỏ qua (tránh gọi đôi).
+ * Luật R0-R1 ghi thật, R2/R3a shadow nằm trong team-tick; tick không chờ tiến trình con.
+ * Trả về null khi không áp dụng, "ok"|"thieu"|"loi" khi S0 đã kết thúc.
+ */
+function mocTeamTick(root) {
+  let s0;
+  try {
+    s0 = JSON.parse(fs.readFileSync(path.join(root, ".agents/state/s0.json"), "utf8"));
+  } catch {
+    return null;
+  }
+  if (!s0 || typeof s0 !== "object" || Array.isArray(s0) || !s0.ket_thuc) return null;
+  if (!fs.existsSync(TEAM_TICK_JS)) return "thieu";
+  try {
+    spawn(process.execPath, [TEAM_TICK_JS, "tick", "--root", root], { detached: true, stdio: "ignore" }).unref();
+    return "ok";
+  } catch {
+    return "loi";
+  }
+}
+
 // ---------- khoá chạy ----------
 
 function giuKhoa(lockPath) {
@@ -382,6 +408,8 @@ function main(argv) {
     if (!tt.stop && !tt.brain_off) {
       const moc = mocS0(root);
       if (moc !== null) hanhDong.splice(hanhDong.length - 1, 0, { loai: "s0", spawn: moc });
+      const team = mocTeamTick(root);
+      if (team !== null) hanhDong.splice(hanhDong.length - 1, 0, { loai: "team-tick", spawn: team });
     }
 
     const dong = {

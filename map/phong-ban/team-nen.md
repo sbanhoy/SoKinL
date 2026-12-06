@@ -10,7 +10,7 @@ Người quyết hằng ngày khi anh không mở chat. Thẻ vai `$WS/.agents/r
 
 ## Trạng thái (27/11)
 - `tools/brain/team-run.sh` xong (P2.3a, test 8/8 với claude giả). Chạy thật 1 phiếu mẫu dưới launchd 26/11: exit 0, khoảng 18k token.
-- Chưa có lịch launchd riêng; tick shadow chưa gọi. S0 5-7/12: quyết thật nhưng không thực thi. L2 14/12: quyết R2/R3a thật.
+- Chưa có lịch launchd riêng: chạy nhờ `com.sokinl.tick` (10 phút/lần). S0 còn chạy thì tick tách `s0.mjs tick` (s0 gọi team-tick); **từ 06/12/2026 (anh duyệt "Nối team nền") S0 đã `ket_thuc` thì tick tách thẳng `team-tick.mjs tick`** (hành động `team-tick` trong `tick-shadow.jsonl`), luật R0-R1 thật, R2/R3a shadow giữ nguyên. L2 14/12: quyết R2/R3a thật.
 
 ## Là gì
 - `claude -p --model opus` trên Mac, đăng nhập gói Team (OAuth, 0$ API). Không bao giờ dùng khoá API (`--bare` bị loại vì bắt buộc khoá API).

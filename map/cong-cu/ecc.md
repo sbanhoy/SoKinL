@@ -95,3 +95,9 @@ Nguồn: mọi `learnings.md` (bỏ `node_modules`, `.git`, `history`, `_archive
 
 **Đã nhập 27/11/2026:** 24 file nguồn → 48 mục, 0 trùng, 0 khoá, lưu 48. Chạy lại: 48 trùng, 0 lưu mới.
 `memory doctor` PASS (48 memories, 0 invalid).
+
+## Claude Code: plugin ECC 2.2.3 (từ 06/12/2026)
+- Claude Code (Mac) chạy plugin `ecc@ecc` 2.2.3, scope user, hook `minimal`, `ECC_GATEGUARD=off` (env trong `~/.claude/settings.json`). Hook 1.10 gộp tay (32 lệnh) đã bỏ; `settings.json` chỉ còn hook `superpowers-session-start.sh`.
+- Bản managed 1.10 không gỡ được bằng `ecc uninstall` của 2.2.3 (giữ hết vì không xác minh nguồn); chặn `setup` chỉ do sổ `~/.claude/ecc/install-state.json`, đã cất thành `install-state.ecc110.json`.
+- 8 skill dây chuyền (`article-writing`, `brand-voice`, `content-engine`, `crosspost`, `fal-ai-media`, `remotion-video-creation`, `ui-demo`, `video-editing`) có cả bản user (tên cũ) lẫn bản plugin; sao lưu ở `.agents/backup/ecc110-skills-20261206/`.
+- Đường lui: `cp ~/.claude/settings.json.bak-ecc110 ~/.claude/settings.json` (hoặc `.bak-pre-ecc223`), `claude plugin uninstall ecc@ecc`, đổi tên lại `install-state.ecc110.json`.

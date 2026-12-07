@@ -1,0 +1,42 @@
+{
+  "max_video": 40,
+  "max_gio": 48,
+  "can_moi_nhom": 3,
+  "toi_thieu_video_moi_nhom": 2,
+  "nghi_giua_phieu_s": 180,
+  "cho_khoa_s": 300,
+  "timeout_l1_s": 10800,
+  "timeout_l2_s": 10800,
+  "video_dai_s": 120,
+  "video_ngan_s": 8,
+  "nguong_cat": 0.12,
+  "sai_so_cat_s": 0.25,
+  "nhom_ranh_chu": [
+    "minh-hoa-giua",
+    "minh-hoa-ben",
+    "duong-minh-hoa",
+    "duong-chu",
+    "bieu-do"
+  ],
+  "ba_video_trong_lien": 3,
+  "fail2_lien": 3,
+  "muc_tieu_cha": "M2412-4X4",
+  "approved_by": "anh-long-0612-vong2",
+  "approved_at": "2026-12-06T20:40+07:00",
+  "risk": "R1",
+  "nhom": [
+    "a-roll-chu",
+    "broll-chu",
+    "tranh-chu",
+    "duong-chu",
+    "duong-minh-hoa",
+    "cau-trich",
+    "chu-thuan",
+    "minh-hoa-giua",
+    "minh-hoa-ben",
+    "vat-chu",
+    "bieu-do"
+  ],
+  "opus_mau_moi": 5,
+  "tien_to_phieu": "mnc-v2-"
+}

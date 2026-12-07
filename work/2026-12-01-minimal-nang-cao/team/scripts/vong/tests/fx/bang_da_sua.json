@@ -1,0 +1,1077 @@
+[
+ {
+  "canh": 1,
+  "bat_dau": 0.0,
+  "ket_thuc": 1.5,
+  "loai": "a-roll-chu",
+  "chu_tren_man": [
+   "There's",
+   "four",
+   "career patterns,",
+   "psychologically"
+  ],
+  "loi_trong_canh": "career  patterns  psychologically.  There's",
+  "font": [
+   "sans-manh",
+   "sans-dam",
+   "sans-manh",
+   "serif-nghieng"
+  ],
+  "vi_tri_chu": [
+   [
+    33.7,
+    60.7,
+    70.1,
+    63.3
+   ],
+   [
+    14.2,
+    64.7,
+    85.9,
+    70.7
+   ]
+  ],
+  "mau_nen": "#5F504B",
+  "mau_nhan": "#3C1D20",
+  "van": "khong",
+  "chuyen_dong": "chu-hien-tung-tu — chữ hiện từng từ, từ đang nói to hơn; máy đứng yên",
+  "tu_kich_hoat": "\"career\" 0.00",
+  "ghi_chu_khong_chac": "Cảnh đầu bị cắt bởi điểm vào mau.mp4 (video gốc chạy trước 1075,83s); chữ đã hiện sẵn khi vào."
+ },
+ {
+  "canh": 2,
+  "bat_dau": 1.5,
+  "ket_thuc": 5.47,
+  "loai": "bieu-do",
+  "chu_tren_man": [
+   "there's",
+   "linears",
+   "who just kind of",
+   "go up and up",
+   "in their",
+   "careers.",
+   "TIME"
+  ],
+  "loi_trong_canh": "linears  who  just  kind  of  go  up  and  up  and  up  and  up  and  up  in  their  careers.  And  they  only",
+  "font": [
+   "sans-manh",
+   "sans-dam",
+   "sans-manh",
+   "sans-manh",
+   "sans-manh",
+   "sans-dam",
+   "sans-manh"
+  ],
+  "vi_tri_chu": [
+   [
+    56.4,
+    28.7,
+    72.0,
+    31.1
+   ],
+   [
+    49.8,
+    32.0,
+    65.5,
+    34.1
+   ]
+  ],
+  "mau_nen": "#161616",
+  "mau_nhan": "#286AB1",
+  "van": "khong",
+  "chuyen_dong": "ve-dan, may-theo-duong — đường trắng vẽ dần lên, chấm xanh ở đầu, máy lia theo",
+  "tu_kich_hoat": "\"linears\" 1.72",
+  "ghi_chu_khong_chac": "Nền đen phẳng có lưới mảnh; nhãn trục 'TIME' rất mờ ở đáy, đọc trên ảnh phóng 2x (có thể là 'TIME').",
+  "kiem": {
+   "muc_do": "sua",
+   "ly_do": "Bảng ghi duong-chu nhưng khung có đủ trục dọc + trục ngang + nhãn trục (CAREER, TIME) + lưới ngang + chấm xanh trên đường: §1 bản 2 xếp loại này là bieu-do.",
+   "de_xuat": "Đổi loai sang bieu-do; giữ nguyên chữ, font, màu."
+  }
+ },
+ {
+  "canh": 3,
+  "bat_dau": 5.47,
+  "ket_thuc": 10.6,
+  "loai": "a-roll-chu",
+  "chu_tren_man": [
+   "And they only",
+   "change",
+   "when something is",
+   "better.",
+   "There are",
+   "transitories",
+   "who kind of just",
+   "skip around",
+   "all over",
+   "the place."
+  ],
+  "loi_trong_canh": "change  when  something  is  better.  There  are  transitories  who  kind  of  just  skip  around  all  over  the  place.  I'm",
+  "font": [
+   "sans-manh",
+   "sans-manh",
+   "sans-dam",
+   "sans-manh",
+   "sans-dam",
+   "sans-manh",
+   "sans-manh",
+   "sans-dam"
+  ],
+  "vi_tri_chu": [
+   [
+    55.6,
+    55.0,
+    72.7,
+    57.2
+   ],
+   [
+    42.5,
+    56.3,
+    81.6,
+    64.0
+   ],
+   [
+    18.9,
+    56.3,
+    41.3,
+    62.4
+   ]
+  ],
+  "mau_nen": "#5C514D",
+  "mau_nhan": "#385A72",
+  "van": "khong",
+  "chuyen_dong": "chu-hien-tung-tu, dung-yen — hai câu caption nối tiếp, máy đứng yên",
+  "tu_kich_hoat": "\"change\" 5.54",
+  "ghi_chu_khong_chac": "Caption chạy từng từ, ngắt dòng theo nhịp; đây là nguyên văn hai câu, thứ tự dòng có thể lệch 1 nhịp.",
+  "kiem": {
+   "muc_do": "sua",
+   "ly_do": "Chữ trên màn đọc rõ ở 8,45-10,45 s là 'who kind of just' rồi 'skip around', không phải 'who just keep skipping' / 'around all over'. Bảng chép lệch nguyên văn.",
+   "de_xuat": "Sửa hai dòng chữ theo đúng ảnh phóng; loại cảnh giữ nguyên."
+  }
+ },
+ {
+  "canh": 4,
+  "bat_dau": 10.6,
+  "ket_thuc": 11.93,
+  "loai": "tranh-chu",
+  "chu_tren_man": [
+   "I'm going to be a",
+   "barista"
+  ],
+  "loi_trong_canh": "going  to  be  a  barista.  And  I",
+  "font": [
+   "sans-manh",
+   "sans-dam"
+  ],
+  "vi_tri_chu": [
+   [
+    17.9,
+    9.8,
+    50.2,
+    12.1
+   ],
+   [
+    17.7,
+    12.3,
+    61.3,
+    18.2
+   ]
+  ],
+  "mau_nen": "#4C4228",
+  "mau_nhan": "#35120A",
+  "van": "son, toi-mep, nhoe-mep",
+  "chuyen_dong": "nhoe-ro, phong-dan — tranh trôi nhẹ rồi nhoè dần ở cuối cảnh",
+  "tu_kich_hoat": "\"going\" 10.74",
+  "ghi_chu_khong_chac": "Tranh sơn dầu cô gái pha chế; nửa sau cảnh bị nhoè chuyển cảnh nên không đọc thêm chữ."
+ },
+ {
+  "canh": 5,
+  "bat_dau": 11.93,
+  "ket_thuc": 13.53,
+  "loai": "tranh-chu",
+  "chu_tren_man": [
+   "And I fell in love",
+   "with a girl in",
+   "San",
+   "Diego."
+  ],
+  "loi_trong_canh": "fell  in  love  with  a  girl  in  San  Diego.  There",
+  "font": [
+   "sans-manh",
+   "sans-manh",
+   "serif-nghieng",
+   "serif-nghieng"
+  ],
+  "vi_tri_chu": [
+   [
+    54.9,
+    25.1,
+    84.4,
+    27.0
+   ],
+   [
+    66.5,
+    28.2,
+    89.2,
+    30.5
+   ],
+   [
+    54.3,
+    29.0,
+    80.6,
+    36.3
+   ],
+   [
+    54.7,
+    35.4,
+    94.6,
+    42.8
+   ]
+  ],
+  "mau_nen": "#3B352E",
+  "mau_nhan": "#372218",
+  "van": "son, toi-mep",
+  "chuyen_dong": "nhoe-ro, phong-dan, truot-vao — vào bằng cú quất nhoè rồi đẩy nhẹ vào",
+  "tu_kich_hoat": "\"fell\" 12.04",
+  "ghi_chu_khong_chac": "Tranh cổ (cặp đôi hôn nhau); chữ 'San Diego.' serif nghiêng, phần đầu cảnh còn nhoè."
+ },
+ {
+  "canh": 6,
+  "bat_dau": 13.53,
+  "ket_thuc": 14.6,
+  "loai": "a-roll-chu",
+  "chu_tren_man": [
+   "there are what's called"
+  ],
+  "loi_trong_canh": "are  what's  called  expert,",
+  "font": [
+   "sans-manh"
+  ],
+  "vi_tri_chu": [
+   [
+    24.3,
+    58.8,
+    76.2,
+    60.9
+   ]
+  ],
+  "mau_nen": "#5B514D",
+  "mau_nhan": "#3D607A",
+  "van": "khong",
+  "chuyen_dong": "chu-hien-tung-tu — caption một dòng, máy đứng yên",
+  "tu_kich_hoat": "\"are\" 13.72",
+  "ghi_chu_khong_chac": "Cảnh rất ngắn (1,07s)."
+ },
+ {
+  "canh": 7,
+  "bat_dau": 14.6,
+  "ket_thuc": 16.6,
+  "loai": "duong-chu",
+  "chu_tren_man": [
+   "expert,",
+   "which is like",
+   "slow and",
+   "steady."
+  ],
+  "loi_trong_canh": "which  is  like  slow  and  steady.  My",
+  "font": [
+   "sans-dam",
+   "sans-manh",
+   "serif-nghieng",
+   "serif-nghieng"
+  ],
+  "vi_tri_chu": [
+   [
+    63.7,
+    45.9,
+    73.6,
+    48.1
+   ],
+   [
+    36.5,
+    45.9,
+    48.6,
+    48.1
+   ]
+  ],
+  "mau_nen": "#161616",
+  "mau_nhan": "000000",
+  "van": "khong",
+  "chuyen_dong": "ve-dan — đường kẻ ngang vẽ dần sang phải, chấm xanh ở đầu",
+  "tu_kich_hoat": "\"which\" 14.94",
+  "ghi_chu_khong_chac": "Không có màu nhấn ≥0,5% khung; chấm xanh ở đầu đường rất nhỏ (<0,1%) nên không được chọn.",
+  "cho_claude": true,
+  "kiem": {
+   "muc_do": "nghi-ngo",
+   "ly_do": "Có lưới ngang + chấm xanh trên đường (dấu hiệu bieu-do ở §1 bản 2) nhưng không có trục/nhãn trục như cảnh 2, và các đường kẻ nhích theo máy nên không chắc là lưới biểu đồ hay vân nền. Bảng ghi duong-chu, có thể đúng.",
+   "de_xuat": "Claude soi: nếu coi là lưới biểu đồ thì đổi sang bieu-do, còn không thì giữ duong-chu."
+  }
+ },
+ {
+  "canh": 8,
+  "bat_dau": 16.6,
+  "ket_thuc": 19.1,
+  "loai": "tranh-chu",
+  "chu_tren_man": [
+   "My dad",
+   "Same job for",
+   "42 years"
+  ],
+  "loi_trong_canh": "dad  had  the  same  job  for  42  years,  for  example.  And",
+  "font": [
+   "sans-manh",
+   "sans-dam",
+   "sans-dam"
+  ],
+  "vi_tri_chu": [
+   [
+    55.0,
+    21.2,
+    69.3,
+    23.3
+   ],
+   [
+    38.2,
+    21.5,
+    54.9,
+    25.3
+   ],
+   [
+    55.0,
+    24.0,
+    96.7,
+    28.5
+   ],
+   [
+    56.4,
+    29.9,
+    93.1,
+    34.8
+   ]
+  ],
+  "mau_nen": "#2B221E",
+  "mau_nhan": "#0969E0",
+  "van": "son, toi-mep",
+  "chuyen_dong": "ve-dan, truot-vao, phong-dan — mũi tên cong vẽ vào, chữ trượt vào, máy đẩy nhẹ",
+  "tu_kich_hoat": "\"dad\" 16.70",
+  "ghi_chu_khong_chac": "Ảnh là tranh sơn dầu (thấy nét cọ), nhưng chữ sans + ô highlight xanh chứ không serif như mô tả tranh-chu; '42 years' nằm trong ô xanh."
+ },
+ {
+  "canh": 9,
+  "bat_dau": 19.1,
+  "ket_thuc": 23.27,
+  "loai": "minh-hoa-giua",
+  "chu_tren_man": [
+   "Because it was",
+   "secure",
+   "and because it was",
+   "low stress,"
+  ],
+  "loi_trong_canh": "the  reason  is  because  it  was  secure  and  because  it  was  low  stress.  A",
+  "font": [
+   "sans-manh",
+   "sans-dam",
+   "sans-manh",
+   "sans-dam"
+  ],
+  "vi_tri_chu": [
+   [
+    54.5,
+    21.0,
+    72.2,
+    23.9
+   ],
+   [
+    28.5,
+    21.1,
+    54.3,
+    23.9
+   ],
+   [
+    59.4,
+    28.6,
+    95.5,
+    30.6
+   ],
+   [
+    61.8,
+    31.2,
+    80.7,
+    35.9
+   ],
+   [
+    61.8,
+    36.4,
+    95.7,
+    42.1
+   ]
+  ],
+  "mau_nen": "#E7E3ED",
+  "mau_nhan": "#1029BA",
+  "van": "giay",
+  "chuyen_dong": "ve-dan, chu-hien-tung-tu — hình người xanh hiện dần, chữ hiện từng cụm",
+  "tu_kich_hoat": "\"the\" 19.16",
+  "ghi_chu_khong_chac": "Nền giấy trắng có lưới chấm; hình minh hoạ màu xanh cobalt."
+ },
+ {
+  "canh": 10,
+  "bat_dau": 23.27,
+  "ket_thuc": 24.97,
+  "loai": "a-roll-chu",
+  "chu_tren_man": [
+   "who are watching",
+   "this show"
+  ],
+  "loi_trong_canh": "lot  of  people  who  are  watching  this  show  are",
+  "font": [
+   "sans-manh",
+   "sans-dam"
+  ],
+  "vi_tri_chu": [
+   [
+    19.8,
+    53.4,
+    60.8,
+    56.2
+   ],
+   [
+    19.3,
+    56.3,
+    44.4,
+    62.3
+   ],
+   [
+    45.5,
+    56.4,
+    81.8,
+    62.4
+   ]
+  ],
+  "mau_nen": "#5F514E",
+  "mau_nhan": "#613931",
+  "van": "khong",
+  "chuyen_dong": "chu-hien-tung-tu — máy đứng yên",
+  "tu_kich_hoat": "\"lot\" 23.38",
+  "ghi_chu_khong_chac": ""
+ },
+ {
+  "canh": 11,
+  "bat_dau": 24.97,
+  "ket_thuc": 27.63,
+  "loai": "minh-hoa-giua",
+  "chu_tren_man": [
+   "are",
+   "spirals",
+   "for every",
+   "7 to 12",
+   "years."
+  ],
+  "loi_trong_canh": "spirals.  For  every  seven  to  12  years,  what",
+  "font": [
+   "sans-manh",
+   "sans-dam",
+   "sans-manh",
+   "sans-dam",
+   "sans-manh"
+  ],
+  "vi_tri_chu": [
+   [
+    29.3,
+    19.9,
+    71.9,
+    27.5
+   ],
+   [
+    9.5,
+    86.5,
+    31.2,
+    89.5
+   ],
+   [
+    75.5,
+    87.1,
+    90.6,
+    89.5
+   ]
+  ],
+  "mau_nen": "#E9E6F0",
+  "mau_nhan": "#3243B5",
+  "van": "giay",
+  "chuyen_dong": "ve-dan — đường xoắn ốc xanh vẽ dần từ trong ra",
+  "tu_kich_hoat": "\"spirals.\" 25.04",
+  "ghi_chu_khong_chac": "Chữ đen trên giấy trắng có lưới chấm; xoắn ốc xanh cobalt.",
+  "kiem": {
+   "muc_do": "sua",
+   "ly_do": "Bảng ghi dòng đầu là 'who are watching this are'; trên ảnh phóng 25,00-25,10 s chỉ có chữ 'are' (phần 'who are watching this show' thuộc cảnh 10).",
+   "de_xuat": "Bỏ phần 'who are watching this' ở dòng đầu của cảnh 11."
+  }
+ },
+ {
+  "canh": 12,
+  "bat_dau": 27.63,
+  "ket_thuc": 29.3,
+  "loai": "broll-chu",
+  "chu_tren_man": [
+   "What they need is to take",
+   "their career"
+  ],
+  "loi_trong_canh": "they  need  is  to  take  their  career  down",
+  "font": [
+   "sans-manh",
+   "sans-dam"
+  ],
+  "vi_tri_chu": [
+   [
+    39.4,
+    72.9,
+    88.7,
+    75.3
+   ],
+   [
+    13.5,
+    74.1,
+    44.6,
+    80.1
+   ]
+  ],
+  "mau_nen": "#171010",
+  "mau_nhan": "#4E3F30",
+  "van": "khong",
+  "chuyen_dong": "chu-hien-tung-tu, lia-may — máy theo người đi trong hành lang",
+  "tu_kich_hoat": "\"they\" 27.70",
+  "ghi_chu_khong_chac": "B-roll tối, người đi bộ trong hành lang; caption cỡ lớn."
+ },
+ {
+  "canh": 13,
+  "bat_dau": 29.3,
+  "ket_thuc": 31.03,
+  "loai": "broll-chu",
+  "chu_tren_man": [
+   "down to the",
+   "studs",
+   "and start",
+   "again"
+  ],
+  "loi_trong_canh": "to  the  studs  and  start  again.  The",
+  "font": [
+   "sans-manh",
+   "sans-dam",
+   "sans-manh",
+   "serif-nghieng"
+  ],
+  "vi_tri_chu": [
+   [
+    32.5,
+    72.8,
+    42.0,
+    74.9
+   ],
+   [
+    31.9,
+    75.2,
+    68.2,
+    81.3
+   ]
+  ],
+  "mau_nen": "#161314",
+  "mau_nhan": "#362723",
+  "van": "khong",
+  "chuyen_dong": "chu-hien-tung-tu, dung-yen — b-roll người đeo tai nghe trong phòng tối",
+  "tu_kich_hoat": "\"to\" 29.38",
+  "ghi_chu_khong_chac": "Chữ 'again' serif nghiêng; 'studs' đọc từ tờ khung vì khung đo bắt muộn."
+ },
+ {
+  "canh": 14,
+  "bat_dau": 31.03,
+  "ket_thuc": 32.3,
+  "loai": "a-roll-chu",
+  "chu_tren_man": [
+   "The first turn is",
+   "hardest."
+  ],
+  "loi_trong_canh": "first  turn  is  hardest.  For",
+  "font": [
+   "sans-manh",
+   "sans-dam"
+  ],
+  "vi_tri_chu": [
+   [
+    23.8,
+    65.5,
+    58.7,
+    67.8
+   ],
+   [
+    23.8,
+    68.5,
+    76.9,
+    74.5
+   ]
+  ],
+  "mau_nen": "#574A48",
+  "mau_nhan": "#482926",
+  "van": "khong",
+  "chuyen_dong": "phong-dan, chu-hien-tung-tu — máy đẩy vào gần mặt",
+  "tu_kich_hoat": "\"first\" 31.10",
+  "ghi_chu_khong_chac": ""
+ },
+ {
+  "canh": 15,
+  "bat_dau": 32.3,
+  "ket_thuc": 34.8,
+  "loai": "vat-chu",
+  "chu_tren_man": [
+   "leaving the",
+   "French horn",
+   "becoming a",
+   "scientist,"
+  ],
+  "loi_trong_canh": "me,  leaving  the  French  horn  and  becoming  a  scientist,  that",
+  "font": [
+   "sans-manh",
+   "serif-nghieng",
+   "sans-manh",
+   "sans-dam"
+  ],
+  "vi_tri_chu": [
+   [
+    13.4,
+    11.9,
+    29.5,
+    13.8
+   ],
+   [
+    39.6,
+    79.4,
+    64.2,
+    82.0
+   ]
+  ],
+  "mau_nen": "#F6F3F7",
+  "mau_nhan": "#0A44F2",
+  "van": "giay",
+  "chuyen_dong": "truot-vao, chu-hien-tung-tu — hai ảnh tư liệu trượt vào so le",
+  "tu_kich_hoat": "\"me,\" 32.40",
+  "ghi_chu_khong_chac": "Hai ảnh chụp cũ trên nền giấy chấm bi; 'French horn' và 'scientist,' màu xanh, 'scientist,' bị hụt chân chữ ở mép dưới ảnh cắt."
+ },
+ {
+  "canh": 16,
+  "bat_dau": 34.8,
+  "ket_thuc": 36.13,
+  "loai": "a-roll-chu",
+  "chu_tren_man": [
+   "that was",
+   "brutal."
+  ],
+  "loi_trong_canh": "was  brutal.  Going",
+  "font": [
+   "sans-manh",
+   "serif-nghieng"
+  ],
+  "vi_tri_chu": [
+   [
+    31.8,
+    64.6,
+    52.1,
+    66.8
+   ],
+   [
+    30.9,
+    68.5,
+    68.1,
+    74.1
+   ]
+  ],
+  "mau_nen": "#533F3D",
+  "mau_nhan": "#552E2B",
+  "van": "khong",
+  "chuyen_dong": "chu-hien-tung-tu — cận mặt, máy đứng yên",
+  "tu_kich_hoat": "\"was\" 34.88",
+  "ghi_chu_khong_chac": ""
+ },
+ {
+  "canh": 17,
+  "bat_dau": 36.13,
+  "ket_thuc": 38.97,
+  "loai": "vat-chu",
+  "chu_tren_man": [
+   "Going back and getting a",
+   "PhD",
+   "when I didn't know"
+  ],
+  "loi_trong_canh": "back  and  getting  a  PhD  when  I  didn't  know  what  I  was  doing,  it",
+  "font": [
+   "sans-manh",
+   "serif-nghieng",
+   "sans-manh",
+   "serif-nghieng"
+  ],
+  "vi_tri_chu": [
+   [
+    25.7,
+    28.4,
+    41.1,
+    31.0
+   ],
+   [
+    70.7,
+    35.8,
+    82.1,
+    37.8
+   ]
+  ],
+  "mau_nen": "#F6F3F7",
+  "mau_nhan": "#355CE0",
+  "van": "giay",
+  "chuyen_dong": "chu-hien-tung-tu, truot-vao — ảnh tốt nghiệp hiện ra, chữ chạy từng từ",
+  "tu_kich_hoat": "\"back\" 36.22",
+  "ghi_chu_khong_chac": "Dòng 'a PhD' không bắt được ở khung nét; suy từ lời whisper và mẫu trình bày (chữ nhấn xanh serif nghiêng), có thể sai mặt chữ.",
+  "kiem": {
+   "muc_do": "sua",
+   "ly_do": "Bảng để '?PhD' (ô không chắc). Trên ảnh phóng 37,44-37,56 s đọc rõ là 'PhD' (chữ xanh đậm, cỡ lớn, ngay dưới ảnh tốt nghiệp) → hết ô '?'.",
+   "de_xuat": "Thay '?PhD' bằng 'PhD'."
+  }
+ },
+ {
+  "canh": 18,
+  "bat_dau": 38.97,
+  "ket_thuc": 40.53,
+  "loai": "a-roll-chu",
+  "chu_tren_man": [
+   "it was",
+   "really really",
+   "hard,"
+  ],
+  "loi_trong_canh": "was  really,  really,  really  hard.  Second  turn,",
+  "font": [
+   "sans-manh",
+   "sans-manh",
+   "sans-dam"
+  ],
+  "vi_tri_chu": [
+   [
+    29.2,
+    65.5,
+    47.4,
+    67.8
+   ]
+  ],
+  "mau_nen": "#594B49",
+  "mau_nhan": "#3D1E20",
+  "van": "khong",
+  "chuyen_dong": "chu-hien-tung-tu — cận mặt, máy đứng yên",
+  "tu_kich_hoat": "\"was\" 39.04",
+  "ghi_chu_khong_chac": "Cảnh ngắn 1,57s, chữ hiện nhanh; khung đo chỉ bắt được 'it was'."
+ },
+ {
+  "canh": 19,
+  "bat_dau": 40.53,
+  "ket_thuc": 43.0,
+  "loai": "a-roll-chu",
+  "chu_tren_man": [
+   "Second turn,",
+   "easier.",
+   "I'm on my",
+   "fourth turn",
+   "right now."
+  ],
+  "loi_trong_canh": "easier.  I'm  on  my  fourth  turn  right  now.  Who",
+  "font": [
+   "sans-manh",
+   "sans-dam",
+   "sans-manh",
+   "sans-dam",
+   "sans-manh"
+  ],
+  "vi_tri_chu": [
+   [
+    64.1,
+    55.0,
+    71.9,
+    57.1
+   ],
+   [
+    79.0,
+    55.5,
+    87.0,
+    57.7
+   ],
+   [
+    15.6,
+    56.1,
+    56.4,
+    62.3
+   ],
+   [
+    57.1,
+    56.7,
+    84.9,
+    62.3
+   ],
+   [
+    61.1,
+    62.7,
+    84.0,
+    65.4
+   ]
+  ],
+  "mau_nen": "#5D5352",
+  "mau_nhan": "#442426",
+  "van": "khong",
+  "chuyen_dong": "chu-hien-tung-tu, dung-yen — máy trung cảnh, đứng yên",
+  "tu_kich_hoat": "\"easier.\" 40.96",
+  "ghi_chu_khong_chac": ""
+ },
+ {
+  "canh": 20,
+  "bat_dau": 43.0,
+  "ket_thuc": 46.67,
+  "loai": "minh-hoa-giua",
+  "chu_tren_man": [
+   "Who knows? Maybe in",
+   "10 years,",
+   "I'll be a",
+   "circus clown",
+   "firefighter",
+   "something."
+  ],
+  "loi_trong_canh": "knows?  Maybe  in  10  years,  I'll  be  a  circus  clown  or  firefighter  or  something.  But",
+  "font": [
+   "sans-manh",
+   "sans-dam",
+   "sans-manh",
+   "sans-manh",
+   "sans-manh",
+   "sans-manh"
+  ],
+  "vi_tri_chu": [
+   [
+    54.9,
+    18.2,
+    76.7,
+    21.0
+   ],
+   [
+    38.4,
+    22.6,
+    78.6,
+    28.7
+   ],
+   [
+    55.4,
+    27.4,
+    66.1,
+    29.6
+   ],
+   [
+    3.1,
+    55.9,
+    17.5,
+    58.0
+   ],
+   [
+    27.8,
+    57.9,
+    47.2,
+    61.4
+   ],
+   [
+    56.2,
+    58.7,
+    66.8,
+    62.9
+   ],
+   [
+    31.4,
+    60.6,
+    41.5,
+    63.3
+   ],
+   [
+    55.4,
+    68.4,
+    63.7,
+    71.0
+   ]
+  ],
+  "mau_nen": "#214CEA",
+  "mau_nhan": "#1B43DB",
+  "van": "khong",
+  "chuyen_dong": "ve-dan, chu-hien-tung-tu — vòng tròn quanh ảnh, đường dẫn ra các nhãn, chấm trắng ở đầu",
+  "tu_kich_hoat": "\"knows?\" 43.08",
+  "ghi_chu_khong_chac": "Nhãn 'circus clown' và 'something.' đọc trên ảnh phóng; có thể còn nhãn thứ ba bị khuất. Nền xanh phẳng có nhiễu hạt, không phải giấy.",
+  "kiem": {
+   "muc_do": "sua",
+   "ly_do": "Bảng ghi duong-minh-hoa. §1 bản 2: chân dung xử lý một màu đặt giữa khung là minh-hoa-giua, và vòng tròn/nét cong bao quanh chủ thể là trang trí, không tính là đường dẫn.",
+   "de_xuat": "Đổi loai sang minh-hoa-giua; giữ chữ."
+  }
+ },
+ {
+  "canh": 21,
+  "bat_dau": 46.67,
+  "ket_thuc": 48.13,
+  "loai": "a-roll-chu",
+  "chu_tren_man": [
+   "But the whole",
+   "point",
+   "is that"
+  ],
+  "loi_trong_canh": "the  whole  point  is  that  that's",
+  "font": [
+   "sans-manh",
+   "sans-dam",
+   "sans-manh"
+  ],
+  "vi_tri_chu": [
+   [
+    34.0,
+    58.7,
+    67.7,
+    65.9
+   ],
+   [
+    52.1,
+    64.6,
+    66.7,
+    66.8
+   ]
+  ],
+  "mau_nen": "#2D1C18",
+  "mau_nhan": "#7A3C1D",
+  "van": "khong",
+  "chuyen_dong": "chu-hien-tung-tu — b-roll quán bar tối, máy đứng yên",
+  "tu_kich_hoat": "\"the\" 46.96",
+  "ghi_chu_khong_chac": "Khung đo chỉ bắt 'is that'; hai dòng đầu đọc từ tờ khung.",
+  "kiem": {
+   "muc_do": "sua",
+   "ly_do": "Bảng ghi broll-chu. §1 bản 2: cùng người nói mà khác bối cảnh/góc máy vẫn là a-roll-chu (ghi goc-khac); chỉ broll-chu khi chắc chắn là người/vật khác.",
+   "de_xuat": "Đổi loai sang a-roll-chu và ghi 'goc-khac' ở ghi_chu_khong_chac."
+  }
+ },
+ {
+  "canh": 22,
+  "bat_dau": 48.13,
+  "ket_thuc": 50.23,
+  "loai": "cau-trich",
+  "chu_tren_man": [
+   "“that's what it means to live an",
+   "entrepreneurial",
+   "life”"
+  ],
+  "loi_trong_canh": "what  it  means  to  live  an  entrepreneurial  life  where",
+  "font": [
+   "sans-manh",
+   "sans-dam",
+   "serif-nghieng"
+  ],
+  "vi_tri_chu": [
+   [
+    24.5,
+    41.9,
+    80.0,
+    44.3
+   ],
+   [
+    4.5,
+    41.9,
+    24.5,
+    44.2
+   ],
+   [
+    9.9,
+    45.2,
+    91.0,
+    51.5
+   ]
+  ],
+  "mau_nen": "#1A2F7B",
+  "mau_nhan": "#12205C",
+  "van": "khong",
+  "chuyen_dong": "chu-hien-tung-tu — hai dấu ngoặc kép ở đầu/cuối, chữ hiện dần",
+  "tu_kich_hoat": "\"what\" 48.40",
+  "ghi_chu_khong_chac": "Nền xanh navy phẳng có nhiễu hạt; 'life' serif nghiêng màu trắng."
+ },
+ {
+  "canh": 23,
+  "bat_dau": 50.23,
+  "ket_thuc": 54.3,
+  "loai": "duong-chu",
+  "chu_tren_man": [
+   "where you're pursuing",
+   "your calling",
+   "because you have the",
+   "agility",
+   "and the",
+   "courage"
+  ],
+  "loi_trong_canh": "you're  pursuing  your  calling  because  you  have  the  agility  and  the  courage  to",
+  "font": [
+   "sans-manh",
+   "sans-dam",
+   "sans-manh",
+   "sans-dam",
+   "sans-manh",
+   "serif-nghieng"
+  ],
+  "vi_tri_chu": [
+   [
+    18.4,
+    45.1,
+    45.0,
+    47.6
+   ]
+  ],
+  "mau_nen": "#F5F2F5",
+  "mau_nhan": "#0B67DF",
+  "van": "giay",
+  "chuyen_dong": "ve-dan, lia-may, may-theo-duong — cung xanh vẽ dần, máy lia theo cung",
+  "tu_kich_hoat": "\"you're\" 50.32",
+  "ghi_chu_khong_chac": "Nền trắng có vân dòng kẻ ngang + lưới chấm; hướng dẫn không có mã cho sans thường nên các dòng phụ ghi sans-manh."
+ },
+ {
+  "canh": 24,
+  "bat_dau": 54.3,
+  "ket_thuc": 56.7,
+  "loai": "a-roll-chu",
+  "chu_tren_man": [
+   "to",
+   "to be an",
+   "entrepreneur",
+   "in the",
+   "enterprise",
+   "in the business",
+   "of life."
+  ],
+  "loi_trong_canh": "be  an  entrepreneur  in  the  enterprise  and  the  business  of  life.",
+  "font": [
+   "sans-manh",
+   "sans-dam",
+   "sans-manh",
+   "serif-nghieng"
+  ],
+  "vi_tri_chu": [
+   [
+    33.0,
+    52.5,
+    67.5,
+    54.7
+   ],
+   [
+    33.2,
+    56.4,
+    47.6,
+    63.2
+   ]
+  ],
+  "mau_nen": "#625653",
+  "mau_nhan": "#623A32",
+  "van": "khong",
+  "chuyen_dong": "chu-hien-tung-tu — máy đứng yên, cảnh cuối video",
+  "tu_kich_hoat": "\"be\" 54.38",
+  "ghi_chu_khong_chac": "Kết thúc ở 56,70s = hết mau.mp4.",
+  "kiem": {
+   "muc_do": "sua",
+   "ly_do": "Bảng thiếu cụm 'in the' + 'enterprise' (55,45-56,00 s) và ghi 'in the business' thay cho 'enterprise'. Đọc rõ trên ảnh phóng.",
+   "de_xuat": "Bổ sung hai dòng 'in the' và 'enterprise' vào chu_tren_man của cảnh 24."
+  }
+ }
+]

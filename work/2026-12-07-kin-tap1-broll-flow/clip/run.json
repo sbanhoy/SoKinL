@@ -1,0 +1,22 @@
+{
+  "status": "ok",
+  "command": "video i2v",
+  "media_id": "8b4130dd-c646-4c67-9e33-45c6ae9e36f4",
+  "generation_status": "MEDIA_GENERATION_STATUS_SUCCESSFUL",
+  "succeeded": true,
+  "local_path": "work/2026-12-07-kin-tap1-broll-flow/clip/8b4130dd-c646-4c67-9e33-45c6ae9e36f4.mp4",
+  "failure_reasons": [],
+  "error_message": null,
+  "request": {
+    "model": "veo_3_1_fast",
+    "mode": "i2v",
+    "aspect": "portrait",
+    "duration": null,
+    "resolution": null,
+    "count": 1,
+    "seed": null
+  },
+  "route": "ui",
+  "visibility": "headed",
+  "retried": false
+}

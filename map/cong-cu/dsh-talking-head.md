@@ -1,6 +1,6 @@
 ---
 loai: cong-cu
-cap_nhat: 2026-12-01
+cap_nhat: 2026-12-07
 nguon: lời anh Long 01/12/2026; E:\AI\Claude\jobs\ (status.md từng việc); HANDOFF.md của skill (vùng §16); hop-viec\
 chu_so_huu: claude-pc-pro
 ---
@@ -26,6 +26,7 @@ chu_so_huu: claude-pc-pro
 - Đang giữ: Claude Team (thu về từ Pro ngày 01/12, xem [[ban-do-viec-ban-giao]]); Pro chỉ trả lời câu hỏi; bàn giao theo HANDOFF.md trước 15/12.
 - Trạng thái 01/12: lượt 1 đã khoá; skill đã commit cục bộ (`de9b86c`, chưa push); lượt 3 (video Kin "trả tối thiểu thẻ tín dụng") có master v4, anh xem rồi: chưa đạt, xa chuẩn Brooks (ông Arthur Brooks, người trong video mẫu), xa nhất ở chuyển động và B-roll.
 - Gói training DSH cho hai trục này: `work/2026-12-01-ban-giao-team/dsh-train-chuyen-dong-broll/` (khoảng cách, 13 luật máy, giáo trình B0 đến BK, bộ đo `scripts/kiem_video.sh`). Anh duyệt quyết định 01/12: theo Brooks cho nhịp và B-roll, bỏ luật nhoè mọi điểm cắt, sáng B-roll 45-120, B-roll bài luyện lấy Pexels.
+- Nguồn B-roll là lựa chọn theo từng cảnh (anh chốt 07/12): `claude-ve` (Claude viết mã vẽ) hoặc `gemini-flow` (Claude viết prompt, Gemini trên Flow sinh ảnh/video, project `Long-Sokinl`). Chi tiết ở `skills/minimal-talking-head/SKILL.md` P3 mục 1 và [[chi-huy]].
 - Vòng tự duyệt của DSH dùng MiniMax M3 (ngoại lệ `AGENTS.md` §0.1, anh duyệt 01/12). Ảnh gửi M3 phải cạnh dài từ 2400 px, vì ở 1600 px nó bịa nhãn; luôn truyền `--hop-le`. Chưa hiệu chuẩn, nên chỉ là gợi ý chỗ sửa, không làm điều kiện dừng.
 - Việc: PC `jobs\2026-11-15-minimal-talking-head\`, `jobs\2026-11-30-kin-tra-toi-thieu-quay-lai\`; Mac `work/2026-11-30-mth-luot3-kin/`.
 

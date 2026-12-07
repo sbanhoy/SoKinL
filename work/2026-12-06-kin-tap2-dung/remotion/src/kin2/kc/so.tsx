@@ -10,6 +10,21 @@ const Center: React.FC<{y: number; children: React.ReactNode; o?: number}> = ({y
   <div style={{position: 'absolute', left: 0, right: 0, top: y, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: o}}>{children}</div>
 );
 
+/** v6 (07/12, luật «dựng giàn trước, không chờ lời»): thanh chờ có vệt sáng quét liên tục — khung không đứng yên trong lúc lời chưa tới. */
+const Quet: React.FC<{f: number; x: number; y: number; w: number; label: string; o?: number; fill?: number}> = ({f, x, y, w, label, o = 1, fill = 1}) => {
+  const G = 160, per = 36; // v6: thanh tiến độ chưa xác định của app (khối mực phẳng), không vệt sáng
+  const gx = ((f % per) / per) * (w + G) - G;
+  return (
+    <div style={{position: 'absolute', left: x, top: y, width: w, opacity: o}}>
+      <T size={30} w={600} color={K.DIM}>{label}</T>
+      <div style={{position: 'relative', marginTop: 16, height: 44, borderRadius: 22, overflow: 'hidden', background: a(K.INK, 0.1), border: `2px solid ${a(K.INK, 0.22)}`}}>
+        <div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: `${fill * 100}%`, background: a(K.INK, 0.16)}} />
+        <div style={{position: 'absolute', top: 0, bottom: 0, left: gx, width: G, background: K.INK, borderRadius: 22}} />
+      </div>
+    </div>
+  );
+};
+
 /* A3: hạn mức = 3, 5 lần lương → cột khối lương chồng lên */
 const HanMuc: S = ({s}) => {
   const f = useCurrentFrame();
@@ -77,13 +92,22 @@ const ChuyenDan: S = ({s}) => {
   const cur = bs.reduce((m, b, i) => (f >= b ? vals[i] : m), 0);
   return (
     <Stage s={s}>
+      {/* v6: giàn 3 ô biên lai hiện ngay đầu cảnh (K1 v5: nửa trên trống 5,1 s chờ chữ «5») */}
+      {bs.map((_, i) => (
+        <div key={`g${i}`} style={{position: 'absolute', left: 170 + i * 40, top: 300 + i * 150, width: 640, height: 150, boxSizing: 'border-box',
+          borderRadius: 24, border: `3px dashed ${a(K.INK, 0.3)}`, opacity: clamp01(pop(f, i * 5) * 2), transform: `rotate(${(i - 1) * 3}deg)`,
+          padding: '30px 40px'}}>
+          <T size={26} w={600} color={K.DIM}>{`Lần chuyển ${i + 1}`}</T>
+        </div>
+      ))}
+      {cur === 0 ? <Quet f={f} x={170} y={960} w={740} label="Đang chuyển từ hạn mức thấu chi…" o={clamp01(pop(f, 12) * 2)} /> : null}
       {bs.map((b, i) => {
         const k = pop(f, b - 3);
         return (
           <div key={i} style={{position: 'absolute', left: 170 + i * 40, top: 300 + i * 150, width: 640, opacity: clamp01(k * 2), transform: `translateX(${(1 - k) * 500}px) rotate(${(i - 1) * 3}deg)`}}>
-            <div style={{padding: '30px 40px', borderRadius: 24, background: '#F1EADF', boxShadow: '0 30px 60px rgba(0,0,0,0.55)'}}>
-              <T size={26} w={600} color="#6B6258">Đã dùng hạn mức thấu chi</T>
-              <T size={72} w={900} color="#1E1915" mono>{vals[i]}.000.000 đ</T>
+            <div style={{padding: '30px 40px', borderRadius: 24, background: '#FFFFFF', border: `2px solid ${a(K.INK, 0.14)}`, boxShadow: '0 30px 60px rgba(11,38,66,0.12)'}}>
+              <T size={26} w={600} color="#5B6470">Đã dùng hạn mức thấu chi</T>
+              <T size={72} w={900} color={K.INK} mono>{vals[i]}.000.000 đ</T>
             </div>
           </div>
         );
@@ -117,9 +141,9 @@ const Rail: React.FC<{cap: number; used: number; capOld?: number; over?: number;
     <div style={{position: 'absolute', left: 0, top: 560, width: 1080, height: 300, perspective: 1300}}>
       <div style={{position: 'absolute', left: TX, top: 60, width: TW, height: 230, transform: 'rotateX(18deg)', transformStyle: 'preserve-3d'}}>
         {capOld ? <div style={{position: 'absolute', left: 0, top: 0, width: px(capOld), height: 230, borderRadius: 34, border: `4px dashed ${a(K.INK, 0.3)}`, boxSizing: 'border-box'}} /> : null}
-        <div style={{position: 'absolute', left: 0, top: 0, width: px(cap), height: 230, borderRadius: 34, background: a(K.INK, 0.16), border: `2px solid ${a(K.INK, 0.22)}`, boxSizing: 'border-box', boxShadow: `inset 0 10px 30px rgba(0,0,0,0.5)`}} />
-        <div style={{position: 'absolute', left: 0, top: 0, width: px(Math.min(used, cap)), height: 230, borderRadius: 34, background: `linear-gradient(180deg, #FFD27A, ${K.GOLD} 45%, ${K.GOLD_D})`, boxShadow: `0 0 ${60 * hot}px ${a(K.GOLD, 0.6)}`}} />
-        {over > 0 ? <div style={{position: 'absolute', left: px(cap), top: 0, width: px(over), height: 230, borderRadius: 34, background: `linear-gradient(180deg, #FF8A6E, ${K.RED} 45%, ${K.RED_D})`, boxShadow: `0 0 60px ${a(K.RED, 0.6)}`}} /> : null}
+        <div style={{position: 'absolute', left: 0, top: 0, width: px(cap), height: 230, borderRadius: 34, background: a(K.INK, 0.16), border: `2px solid ${a(K.INK, 0.22)}`, boxSizing: 'border-box', boxShadow: `inset 0 10px 30px rgba(11,38,66,0.12)`}} />
+        <div style={{position: 'absolute', left: 0, top: 0, width: px(Math.min(used, cap)), height: 230, borderRadius: 34, background: '#B9C4D2'}} />
+        {over > 0 ? <div style={{position: 'absolute', left: px(cap), top: 0, width: px(over), height: 230, borderRadius: 34, background: K.ACC, border: `3px solid ${K.INK}`, boxSizing: 'border-box'}} /> : null}
       </div>
     </div>
   );
@@ -161,14 +185,14 @@ const CuonChieu: S = ({s}) => {
   const items = ['Nợ', 'Lãi', 'Trừ hạn mức'];
   return (
     <Stage s={s} tint={K.RED}>
-      <div style={{position: 'absolute', left: 190, top: 330, width: 700, height: 700, borderRadius: 350, border: `10px solid ${a(K.RED, 0.25)}`, transform: `rotate(${rot}deg)`}}>
-        <div style={{position: 'absolute', right: -30, top: 300, width: 0, height: 0, borderLeft: '30px solid transparent', borderRight: '30px solid transparent', borderTop: `48px solid ${K.RED}`}} />
+      <div style={{position: 'absolute', left: 190, top: 330, width: 700, height: 700, borderRadius: 350, border: `6px solid ${a(K.INK, 0.18)}`, transform: `rotate(${rot}deg)`}}>
+        <div style={{position: 'absolute', right: -30, top: 300, width: 0, height: 0, borderLeft: '30px solid transparent', borderRight: '30px solid transparent', borderTop: `48px solid ${K.INK}`}} />
       </div>
       {items.map((t, i) => {
         const ang = (i / 3) * Math.PI * 2 - Math.PI / 2 + (rot * Math.PI) / 180;
         return (
           <div key={t} style={{position: 'absolute', left: 540 + Math.cos(ang) * 350 - 160, top: 680 + Math.sin(ang) * 350 - 50, width: 320, textAlign: 'center', opacity: pop(f, i * 6)}}>
-            <div style={{display: 'inline-block', padding: '18px 30px', borderRadius: 99, background: '#2A241F', border: `2px solid ${a(K.RED, 0.5)}`}}><T size={40} w={800}>{t}</T></div>
+            <div style={{display: 'inline-block', padding: '18px 30px', borderRadius: 99, background: '#FFFFFF', border: `2px solid ${K.INK}`}}><T size={40} w={800}>{t}</T></div>
           </div>
         );
       })}
@@ -206,7 +230,7 @@ const GocLai: S = ({s}) => {
   return (
     <Stage s={s} tint={K.RED}>
       <Floor x={540} y={1110} w={600} />
-      <Block x={330} y={1120} w={360} h={240} color="#8C95A3" k={pop(f, 0)} label={<div style={{padding: 30}}><T size={44} w={800} color="#14110F">Nợ gốc 10 tr</T><T size={28} w={600} color="#14110F">vẫn nguyên</T></div>} />
+      <Block x={330} y={1120} w={360} h={240} color="#8C95A3" k={pop(f, 0)} label={<div style={{padding: 30}}><T size={44} w={800} color={K.INK}>Nợ gốc 10 tr</T><T size={28} w={600} color={K.INK}>vẫn nguyên</T></div>} />
       {Array.from({length: n}, (_, i) => {
         const k = pop(f, (i + 1) * 10);
         return <div key={i} style={{position: 'absolute', left: 0, top: -(1 - k) * 260, opacity: clamp01(k * 2)}}><Block x={330} y={880 - 46 - i * 92} w={360} h={80} color={K.RED} label={<div style={{padding: '18px 30px'}}><T size={30} w={800}>+ lãi</T></div>} /></div>;
@@ -245,13 +269,13 @@ const TaiCap: S = ({s}) => {
     <Stage s={s}>
       <Floor x={540} y={1130} w={640} />
       <div style={{position: 'absolute', left: 230, top: 300, width: 620, height: 800, perspective: 1400}}>
-        <div style={{position: 'absolute', inset: 0, borderRadius: 18, background: '#F1EADF', padding: 56, boxSizing: 'border-box', transform: `rotateX(22deg) rotateZ(-4deg) translateY(${(1 - pop(f, 0)) * 200}px)`, boxShadow: '0 50px 100px rgba(0,0,0,0.6)'}}>
-          <T size={38} w={900} color="#1E1915">HẠN MỨC THẤU CHI</T>
-          {[0, 1, 2, 3, 4, 5].map((i) => <div key={i} style={{marginTop: 34, height: 14, width: `${90 - (i % 3) * 18}%`, borderRadius: 7, background: '#D6CCBE'}} />)}
+        <div style={{position: 'absolute', inset: 0, borderRadius: 18, background: '#FFFFFF', border: `2px solid ${a(K.INK, 0.14)}`, padding: 56, boxSizing: 'border-box', transform: `rotateX(22deg) rotateZ(-4deg) translateY(${(1 - pop(f, 0)) * 200}px)`, boxShadow: '0 50px 100px rgba(11,38,66,0.12)'}}>
+          <T size={38} w={800} color={K.INK}>Hạn mức thấu chi</T>
+          {[0, 1, 2, 3, 4, 5].map((i) => <div key={i} style={{marginTop: 34, height: 14, width: `${90 - (i % 3) * 18}%`, borderRadius: 7, background: a(K.INK, 0.12)}} />)}
           <div style={{display: 'flex', gap: 18, marginTop: 60}}>
-            {['Năm 1', 'Năm 2'].map((y) => <div key={y} style={{padding: '12px 24px', borderRadius: 12, background: '#2B2622'}}><T size={30} w={700}>{y}</T></div>)}
+            {['Năm 1', 'Năm 2'].map((y) => <div key={y} style={{padding: '12px 24px', borderRadius: 12, background: a(K.INK, 0.08)}}><T size={30} w={700}>{y}</T></div>)}
           </div>
-          <div style={{position: 'absolute', left: 110, top: 470, padding: '18px 36px', border: `8px solid ${K.RED}`, borderRadius: 16, opacity: st, transform: `rotate(-14deg) scale(${lerp(1.8, 1, st)})`}}>
+          <div style={{position: 'absolute', left: 110, top: 470, padding: '18px 36px', border: `8px solid ${K.INK}`, borderRadius: 16, opacity: st, transform: `rotate(-14deg) scale(${lerp(1.8, 1, st)})`}}>
             <T size={80} w={900} color={K.RED}>XÉT LẠI</T>
           </div>
         </div>
@@ -282,18 +306,22 @@ const LuongGiam: S = ({s}) => {
 const Bu20: S = ({s}) => {
   const f = useCurrentFrame();
   const b30 = beat(s, '30', 0, 0.35), b20 = beat(s, '20', 0, 0.75);
+  // v6: giàn phép trừ hiện mờ ngay đầu (K2 v5: «50» đứng một mình 4,2 s rồi mới hiện thêm); thanh hạn mức co 50 → 30 tới nhịp «30»
+  const g = (at: number) => Math.max(0.22 * clamp01(pop(f, 6) * 2), ease(f, at, at + 8));
   return (
     <Stage s={s} tint={K.RED}>
       <Center y={300}>
         <div style={{display: 'flex', gap: 30, alignItems: 'baseline'}}>
           <T size={150} w={900} mono style={{opacity: pop(f, 0)}}>50</T>
-          <T size={110} w={500} color={K.DIM} style={{opacity: ease(f, b30, b30 + 8)}}>−</T>
-          <T size={150} w={900} mono color={K.DIM} style={{opacity: ease(f, b30, b30 + 8)}}>30</T>
+          <T size={110} w={500} color={K.DIM} style={{opacity: g(b30)}}>−</T>
+          <T size={150} w={900} mono color={K.DIM} style={{opacity: g(b30)}}>30</T>
         </div>
-        <div style={{width: 760, height: 6, background: a(K.INK, 0.3), margin: '20px 0', opacity: ease(f, b20 - 8, b20)}} />
+        <div style={{width: 760, height: 6, background: a(K.INK, 0.3), margin: '20px 0', opacity: g(b20 - 8)}} />
         <T size={220} w={900} color={K.RED} mono style={{opacity: pop(f, b20), transform: `scale(${lerp(1.4, 1, pop(f, b20))})`}}>20 tr</T>
         <T size={44} w={700} color={K.INK} style={{marginTop: 20, opacity: ease(f, b20 + 6, b20 + 16)}}>tự đi kiếm để bù vào</T>
       </Center>
+      {f < b20 ? <Quet f={f} x={170} y={1020} w={740} label={f < b30 ? 'Ngân hàng xét lại hạn mức…' : 'Hạn mức còn 30 tr'}
+        fill={lerp(1, 0.6, ease(f, 0, Math.max(1, b30)))} o={clamp01(pop(f, 8) * 2) * (1 - ease(f, b20 - 10, b20))} /> : null}
     </Stage>
   );
 };
@@ -311,7 +339,7 @@ const HaiCach: S = ({s}) => {
           const k = pop(f, i ? b2 : b1);
           return (
             <div key={n} style={{display: 'flex', gap: 34, alignItems: 'center', marginTop: i ? 60 : 70, opacity: clamp01(k * 2), transform: `translateX(${(1 - k) * 80}px)`}}>
-              <div style={{width: 130, height: 130, flex: '0 0 auto', borderRadius: 32, background: K.GOLD, display: 'flex', alignItems: 'center', justifyContent: 'center'}}><T size={80} w={900} color="#1A1206">{n}</T></div>
+              <div style={{width: 130, height: 130, flex: '0 0 auto', borderRadius: 32, background: K.GOLD, display: 'flex', alignItems: 'center', justifyContent: 'center'}}><T size={80} w={900} color={K.INK}>{n}</T></div>
               <T size={54} w={800} style={{whiteSpace: 'normal', lineHeight: 1.2}}>{t}</T>
             </div>
           );

@@ -96,3 +96,12 @@ Mẫu đó là bản v3 ở `work/2026-12-06-kin-tap2-dung/work/p4/broll-mau/`. 
 - **Bước tiếp theo đề xuất (chờ chỉ huy quyết):** làm lại LaiKep **trong khung FS-T nửa trên**, mượn ngôn ngữ của ô 10.
   - Lưới phối cảnh mảnh và một đường lãi 10 → 18,1 triệu. Đoạn bứt lên ở năm 3 đổi màu nhấn; không cột 3D, không số chồng chất.
   - Phác 3 hướng, tự chấm 6 trục trước khi render. Đây là phần gu, Opus làm.
+
+## Kin 2 v7 (08/12/2026, Opus) — anh Long: «với 17 hiệu ứng đã gửi thì ứng dụng nhiều hơn»
+
+- 28 cảnh B-roll, mỗi cảnh mang ≥ 1 hiệu ứng; dùng **12/17** + 1 cảnh Flow toàn màn hình. Không hiệu ứng nào quá 2 cảnh liền.
+- Mã: `work/2026-12-06-kin-tap2-dung/remotion/src/kin2/kc/fx.tsx` (bộ bọc dùng lại được) + bảng gán `kc/index.ts` (`FX_NAME`).
+  - Bọc chung: `punch` (5 Digital Zoom, theo chữ được nói), `pullBack` (11), `doodle` + `loop/arrow/under` (14, nét mực vẽ dần), `coverWord` (16, serif Playfair sau vật), `glassWord` (17, chữ kính viền mảnh sau vật). Hai bọc sau đi qua `StageFx` trong `prims.tsx` (lớp `back` sau vật, `fg` dời vật).
+  - Cảnh mới: `NhacThe2`/`HaiBay2` (8 Headline Wall), `ThangNo2` (2 Couch Wall: tường 12 tháng), `CuonChieu2` (1 Orbit: lãi bay quanh khối nợ, lúc trước lúc sau), `XaiLo2` (4 Frame Break: phần lố xé khỏi khung hạn mức), `HaiCach2` (7 Animated Checklist).
+- Chưa dùng: 3 UI World, 9 Zoom-through, 12 Background Removal, 13 Paper Cut, 15 Vertigo (phần lớn cần tách nền người — trái luật 1).
+- Bản trước: `work/p4/kin2.v6-chot.mp4`; nguồn v6 sao ở `work/p4/src-v6/`.

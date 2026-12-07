@@ -22,9 +22,9 @@ const CXS = [195, 425, 655, 885];
 const NHAN = ['Hôm nay', 'Năm 1', 'Năm 2', 'Năm 3'];
 
 // mỗi mặt một màu phẳng: trước / cạnh / nóc
-const SILVER = {front: '#B9C1CB', side: '#7C8591', top: '#DFE5EB'};
-const RED = {front: '#EF233C', side: '#9E1528', top: '#F7566A'};
-const RED_MUTE = {front: '#6E1A25', side: '#4A1018', top: '#8A2C38'};
+const SILVER = {front: '#C7D0DC', side: '#9AA7B8', top: '#E4E9F0'}; // v6 nền sáng: nợ gốc xám mực nhạt
+const RED = {front: '#D3F402', side: '#A6C000', top: '#E6FF6B'}; // v6: nhấn xanh non (bộ 43) chỉ ở năm 3
+const RED_MUTE = {front: '#5E7088', side: '#46566C', top: '#7D8DA2'}; // v6: lãi năm 1–2 mực trầm, không mặc màu nhấn
 type Tone = typeof SILVER;
 
 const fmt = (v: number) => v.toFixed(1).replace('.', ',');

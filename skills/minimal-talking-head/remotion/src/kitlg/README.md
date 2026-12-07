@@ -30,6 +30,9 @@ Khối dùng chung (người dựng cảnh mới dùng, DSH không gọi trực 
 |---|---|
 | `CreamStage` | nền kem chuyển sắc + **máy quay đẩy 1,00 → 1,05 cả cảnh** (inOut sine, tâm (540, 700)) |
 | `SpeakerFrame` = `SpeakerCard` + `WordCaption` | khung FS-T: đồ hoạ trên, thẻ người nói 900 × 500 ở y 1395, chữ theo lời 1 từ ở y 1352 |
+
+> **07/12/2026 (anh Long, Kin 2 v5):** `WordCaption` hiện **1 từ/khung = SAI GU** (luật 11 mới của `Rule Book - bo sung long-ghep.md`: cụm 2-5 từ hiện dần, như khối chữ A-roll). Chưa sửa component; job mới dùng `SpeechStack` cỡ nhỏ thay `WordCaption`, và qua cổng `checks/check-mth-fst.py` K3.
+
 | `CardFront` | mặt TRƯỚC thẻ tín dụng 85,6 : 54 (chip, không tiếp xúc, •••• `last4`, 2 vòng mạng, không dải từ, không logo) |
 | `FloorShadow`, `Sheen`, `Txt` | bóng sàn elip, vệt sáng quét chéo, chữ nhãn có ghi manifest (GuText) |
 | `theme.ts` | màu, font, `sp` (lò xo), `tw` (tween), `OUT_EXPO`, `shadow3` (bóng 3 lớp), `fmtVND`, `ZONE`, `SPEAKER` |

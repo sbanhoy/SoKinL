@@ -37,7 +37,7 @@ export const wordAt = (f: number) => {
   return w;
 };
 
-const TheNguoiNoi: React.FC<{s: PScene}> = ({s}) => {
+export const TheNguoiNoi: React.FC<{s: PScene}> = ({s}) => {
   const look = useLook();
   const frame = useCurrentFrame();
   const abs = s.from + frame;

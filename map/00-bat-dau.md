@@ -102,7 +102,7 @@ Sau đó mở thêm ghi chú theo đề tài của việc (mục 4). Tối đa 4
 | [[studio-kits]] | Kit video SoKinL và Engine Motion v2 |
 | [[chon-skill]] | Việc nào dùng skill nào, cách tra `skill-router.sh` |
 | [[am-thanh]] | Giọng VieNeu, phụ đề whisper, nhạc, chuẩn âm lượng |
-| [[anh-va-veo]] | Ảnh AI và Veo qua gflow, cổng ngân sách |
+| [[anh-va-veo]] | Ảnh AI và Veo qua gflow (Gemini làm B-roll, project Long-Sokinl), cổng ngân sách |
 | [[kiem-chat-luong]] | QC video, gates, bộ kiểm |
 | [[dang-bai-youtube]] | Cổng duyệt đăng YouTube, `publish-gate.mjs` |
 | [[trend]] | Nguồn trend, chấm điểm, lọc đề |

@@ -40,7 +40,7 @@ chu_so_huu: claude-pc-pro
 ## Luồng 3: training Kallaway
 - Mẫu: tham khảo "17 loại cảnh". Học kỹ thuật chuyển A-roll và B-roll: thẻ người nói (FS-T), cắt thẳng, nhịp.
 - Đang giữ: Claude Team (thu về từ Pro ngày 01/12), DSH dựng.
-- Trạng thái 01/12: bản thử lồng ghép v1 xong, anh "tạm ổn", yêu cầu nâng chất lượng; `lg-cl1` xong 11:27 (QC máy 2/2), anh chọn 1 trong 3 màu M0/M1/M2 (đã gửi Telegram). Luật L1 đến L7 **chưa** đưa vào skill, chờ anh duyệt.
+- Trạng thái 03/12: **hạn xong 08/12** (mốc `M1208-KALLAWAY`). Bản lồng ghép `output/luot2_longghep.v2-nenmo-m1.mp4` anh duyệt 02/12. Anh duyệt gói luật 03/12: đã chép vào skill nhánh **`minimal-long-ghep`** (`skill_knowledge/Rule Book - bo sung long-ghep.md`, `checks/check-mth-long-ghep.py`, 6 dòng ở `SKILL.md`, bản cũ `SKILL.truoc-longghep-0312.md`); luồng 1 vẫn 14/14. Commit cục bộ `ea71eee` 03/12 (chưa push). Phần luật của mốc đã xong; còn việc ngoài mốc ở `team/ke-hoach-M1208-KALLAWAY.md`. Luật nguồn `work/2026-12-01-minimal-long-ghep/team/luat-L1-L7.v2.md`; L7 để sau 08/12; chiều cắt FS-T → A-roll chờ chốt.
 - Việc: PC `jobs\2026-11-30-tham-khao-kallaway\`, `jobs\2026-12-01-minimal-long-ghep\`; Mac `work/2026-12-01-minimal-long-ghep/`.
 
 ## Luật khi làm

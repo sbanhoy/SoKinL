@@ -1,0 +1,316 @@
+{
+ "video_id": "7710566099250728199",
+ "mau_noi": [
+  {
+   "ten": "den than",
+   "ten_hien_thi": "đen than",
+   "ten_noi": "Đen than",
+   "chu_goc": "Đen",
+   "t_noi": 0.0,
+   "t_ket": 0.32,
+   "cau": "Đen than kết hợp với xám băng, trông tối giản nhưng hơi ảnh lẽo",
+   "cach": "cum2",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "xam",
+   "ten_hien_thi": "xám",
+   "ten_noi": "xám",
+   "chu_goc": "xám",
+   "t_noi": 1.04,
+   "t_ket": 1.22,
+   "cau": "Đen than kết hợp với xám băng, trông tối giản nhưng hơi ảnh lẽo",
+   "cach": "goc",
+   "sua_chinh_ta": false
+  },
+  {
+   "ten": "do dua xe",
+   "ten_hien_thi": "đỏ đua xe",
+   "ten_noi": "đỏ đua xe",
+   "chu_goc": "đỏ",
+   "t_noi": 3.58,
+   "t_ket": 3.72,
+   "cau": "Thêm chút đỏ đua xe, ngay lập tức toàn thương hiệu trở nên đầy năng lượng",
+   "cach": "cum3",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "xanh",
+   "ten_hien_thi": "xanh",
+   "ten_noi": "Xanh",
+   "chu_goc": "Xanh",
+   "t_noi": 6.2,
+   "t_ket": 6.5,
+   "cau": "Xanh than đậm kết hợp với tím điện, vốn đã đẹp mắt",
+   "cach": "goc",
+   "sua_chinh_ta": false
+  },
+  {
+   "ten": "tim dien",
+   "ten_hien_thi": "tím điện",
+   "ten_noi": "tím điện",
+   "chu_goc": "tím",
+   "t_noi": 7.38,
+   "t_ket": 7.58,
+   "cau": "Xanh than đậm kết hợp với tím điện, vốn đã đẹp mắt",
+   "cach": "cum2",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "xanh neon",
+   "ten_hien_thi": "xanh neon",
+   "ten_noi": "xanh neon",
+   "chu_goc": "xanh",
+   "t_noi": 9.48,
+   "t_ket": 9.68,
+   "cau": "Nhưng hãy thêm một chút xanh neon, giờ đây bạn đã khó lòng bỏ qua thiết kế này",
+   "cach": "cum2",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "hong",
+   "ten_hien_thi": "hồng",
+   "ten_noi": "Hồng",
+   "chu_goc": "Hồng",
+   "t_noi": 12.04,
+   "t_ket": 12.28,
+   "cau": "Hồng mông xôi kết hợp với hồng phấn, mang lại cảm giác nhẹ nhàng và vui tươi",
+   "cach": "goc",
+   "sua_chinh_ta": false
+  },
+  {
+   "ten": "hong phan",
+   "ten_hien_thi": "hồng phấn",
+   "ten_noi": "hồng phấn",
+   "chu_goc": "hồng",
+   "t_noi": 13.08,
+   "t_ket": 13.28,
+   "cau": "Hồng mông xôi kết hợp với hồng phấn, mang lại cảm giác nhẹ nhàng và vui tươi",
+   "cach": "cum2",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "vang bo",
+   "ten_hien_thi": "vàng bơ",
+   "ten_noi": "vàng bơ",
+   "chu_goc": "vàng",
+   "t_noi": 16.04,
+   "t_ket": 16.28,
+   "cau": "Thêm một chút vàng bơ, bao bì lập tức trở nên thú hút hơn",
+   "cach": "cum2",
+   "sua_chinh_ta": true
+  }
+ ],
+ "bo": [
+  {
+   "video_id": "7710566099250728199",
+   "bo_goc": 1,
+   "thu_tu": 1,
+   "t_bat_dau": 0.25,
+   "t_ket_thuc": 6.0,
+   "so_the": 3,
+   "tap_hex": [
+    "#111217",
+    "#DFE5EB",
+    "#EF233C"
+   ],
+   "ten_mau": [
+    "đen than",
+    "xám",
+    "đỏ đua xe"
+   ],
+   "mau": [
+    {
+     "hex": "#111217",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#111317",
+     "t_hien": 0.25,
+     "hang": 0,
+     "cot": 0,
+     "khung_bang_chung": "bang-chung/7710566099250728199/bo1-o00-t00.25.png",
+     "ten_noi": "đen than",
+     "vai_tro": "nen"
+    },
+    {
+     "hex": "#DFE5EB",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#DFE5EA",
+     "t_hien": 1.25,
+     "hang": 0,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7710566099250728199/bo1-o01-t00.25.png",
+     "ten_noi": "xám",
+     "vai_tro": "chu"
+    },
+    {
+     "hex": "#EF233C",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#F0223D",
+     "t_hien": 3.25,
+     "hang": 1,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7710566099250728199/bo1-o11-t00.25.png",
+     "ten_noi": "đỏ đua xe",
+     "vai_tro": "nhan"
+    }
+   ],
+   "bang_chung": "bang-chung/7710566099250728199/bo1-t03.25.png",
+   "loi_luc_do": "Đen than kết hợp với xám băng, trông tối giản nhưng hơi ảnh lẽo",
+   "the_khong_noi": [],
+   "ten_bo": "Đen than - Xám - Đỏ đua xe",
+   "tieu_de": "Thiết kế của bạn đã ổn rồi, thêm mọit màu nhấn nữa thôi và cả thiết k...",
+   "ngay": ""
+  },
+  {
+   "video_id": "7710566099250728199",
+   "bo_goc": 2,
+   "thu_tu": 2,
+   "t_bat_dau": 6.25,
+   "t_ket_thuc": 11.75,
+   "so_the": 3,
+   "tap_hex": [
+    "#18181C",
+    "#723BFA",
+    "#B9F500"
+   ],
+   "ten_mau": [
+    "xanh than đậm",
+    "tím điện",
+    "xanh neon"
+   ],
+   "mau": [
+    {
+     "hex": "#18181C",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#18181C",
+     "t_hien": 6.25,
+     "hang": 0,
+     "cot": 0,
+     "khung_bang_chung": "bang-chung/7710566099250728199/bo2-o00-t06.25.png",
+     "ten_noi": "xanh than đậm",
+     "vai_tro": "nen"
+    },
+    {
+     "hex": "#723BFA",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#733BFC",
+     "t_hien": 7.25,
+     "hang": 0,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7710566099250728199/bo2-o01-t06.25.png",
+     "ten_noi": "tím điện",
+     "vai_tro": "chu"
+    },
+    {
+     "hex": "#B9F500",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#B9F400",
+     "t_hien": 9.25,
+     "hang": 1,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7710566099250728199/bo2-o11-t06.25.png",
+     "ten_noi": "xanh neon",
+     "vai_tro": "nhan"
+    }
+   ],
+   "bang_chung": "bang-chung/7710566099250728199/bo2-t09.25.png",
+   "loi_luc_do": "Xanh than đậm kết hợp với tím điện, vốn đã đẹp mắt",
+   "the_khong_noi": [],
+   "ten_bo": "Xanh than đậm - Tím điện - Xanh neon",
+   "tieu_de": "Thiết kế của bạn đã ổn rồi, thêm mọit màu nhấn nữa thôi và cả thiết k...",
+   "ngay": "",
+   "ten_bo_cu": "Xanh than đậm - Tím điện - Xanh neon",
+   "ghi_chu_ten": "phu de tac gia ghi 'xanh than dam' (the gan den #18181C); ban v5 cat con 'xanh'"
+  },
+  {
+   "video_id": "7710566099250728199",
+   "bo_goc": 3,
+   "thu_tu": 3,
+   "t_bat_dau": 12.25,
+   "t_ket_thuc": 18.25,
+   "so_the": 3,
+   "tap_hex": [
+    "#BC164D",
+    "#FFD0DF",
+    "#FFE164"
+   ],
+   "ten_mau": [
+    "hồng",
+    "hồng phấn",
+    "vàng bơ"
+   ],
+   "mau": [
+    {
+     "hex": "#BC164D",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#BD164E",
+     "t_hien": 12.25,
+     "hang": 0,
+     "cot": 0,
+     "khung_bang_chung": "bang-chung/7710566099250728199/bo3-o00-t12.25.png",
+     "ten_noi": "hồng",
+     "vai_tro": "nen"
+    },
+    {
+     "hex": "#FFD0DF",
+     "nguon": "ocr",
+     "do_tin_cay": 0.76,
+     "mau_pixel": "#FECFDF",
+     "t_hien": 13.25,
+     "hang": 0,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7710566099250728199/bo3-o01-t12.25.png",
+     "ten_noi": "hồng phấn",
+     "vai_tro": "chu"
+    },
+    {
+     "hex": "#FFE164",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#FEE063",
+     "t_hien": 15.75,
+     "hang": 1,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7710566099250728199/bo3-o11-t12.25.png",
+     "ten_noi": "vàng bơ",
+     "vai_tro": "nhan"
+    }
+   ],
+   "bang_chung": "bang-chung/7710566099250728199/bo3-t15.75.png",
+   "loi_luc_do": "Hồng mông xôi kết hợp với hồng phấn, mang lại cảm giác nhẹ nhàng và vui tươi",
+   "the_khong_noi": [],
+   "ten_bo": "Hồng - Hồng phấn - Vàng bơ",
+   "tieu_de": "Thiết kế của bạn đã ổn rồi, thêm mọit màu nhấn nữa thôi và cả thiết k...",
+   "ngay": ""
+  }
+ ],
+ "the_khong_noi": [],
+ "thieu_the": [],
+ "lech_hue": [
+  {
+   "ten": "xanh than đậm",
+   "ten_hien_thi": "xanh than đậm",
+   "ten_noi": "Xanh",
+   "chu_goc": "Xanh",
+   "t_noi": 6.2,
+   "t_ket": 6.5,
+   "cau": "Xanh than đậm kết hợp với tím điện, vốn đã đẹp mắt",
+   "cach": "goc",
+   "sua_chinh_ta": false,
+   "hex": "#18181C",
+   "t_hien": 6.25,
+   "bo": 2,
+   "nguon_the": "ocr",
+   "khop_hue": false,
+   "khung_bang_chung": "bang-chung/7710566099250728199/bo2-o00-t06.25.png",
+   "lech_hue": "noi 'xanh than dam' (phu de tac gia), the #18181C gan den: xanh than = den anh xanh, da soi mat, hop the"
+  }
+ ]
+}

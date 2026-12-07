@@ -1,0 +1,336 @@
+{
+ "video_id": "7708746119819398418",
+ "mau_noi": [
+  {
+   "ten": "xanh duong",
+   "ten_hien_thi": "xanh dương",
+   "ten_noi": "Xanh dương nhạt",
+   "chu_goc": "Xanh",
+   "t_noi": 0.0,
+   "t_ket": 0.28,
+   "cau": "Xanh dương nhạt kết hợp với xanh Navy, trông rất tình tế đúng không?",
+   "cach": "cum3",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "xanh navy",
+   "ten_hien_thi": "xanh navy",
+   "ten_noi": "xanh Navy",
+   "chu_goc": "xanh",
+   "t_noi": 1.02,
+   "t_ket": 1.14,
+   "cau": "Xanh dương nhạt kết hợp với xanh Navy, trông rất tình tế đúng không?",
+   "cach": "cum2",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "cam san ho",
+   "ten_hien_thi": "cam san hô",
+   "ten_noi": "cam san hô",
+   "chu_goc": "cam",
+   "t_noi": 3.24,
+   "t_ket": 3.46,
+   "cau": "Thêm một chút cam san hô, ngay lập tức thiết kế đã có rầu ấn riêng",
+   "cach": "cum3",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "xanh",
+   "ten_hien_thi": "xanh",
+   "ten_noi": "Xanh",
+   "chu_goc": "Xanh",
+   "t_noi": 5.9,
+   "t_ket": 6.08,
+   "cau": "Xanh nhạt kết hợp với đỏ burgundy, vốn đã rất đẹp mắt",
+   "cach": "goc",
+   "sua_chinh_ta": false
+  },
+  {
+   "ten": "do burgundy",
+   "ten_hien_thi": "đỏ burgundy",
+   "ten_noi": "đỏ burgundy",
+   "chu_goc": "đỏ",
+   "t_noi": 6.84,
+   "t_ket": 7.0,
+   "cau": "Xanh nhạt kết hợp với đỏ burgundy, vốn đã rất đẹp mắt",
+   "cach": "cum2",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "vang bo",
+   "ten_hien_thi": "vàng bơ",
+   "ten_noi": "vàng bơ",
+   "chu_goc": "vàng",
+   "t_noi": 9.44,
+   "t_ket": 9.68,
+   "cau": "Chỉ cần thêm một chút vàng bơ, bao bì đã trở nên nổi bật hơn hẳn",
+   "cach": "cum2",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "den than",
+   "ten_hien_thi": "đen than",
+   "ten_noi": "Đen tuyền",
+   "chu_goc": "Đen",
+   "t_noi": 11.48,
+   "t_ket": 11.7,
+   "cau": "Đen tuyền kết hợp với xanh ra trời, trông hiện đã nhưng mà hơi chầm",
+   "cach": "cum2",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "xanh da troi",
+   "ten_hien_thi": "xanh da trời",
+   "ten_noi": "xanh ra trời",
+   "chu_goc": "xanh",
+   "t_noi": 12.44,
+   "t_ket": 12.56,
+   "cau": "Đen tuyền kết hợp với xanh ra trời, trông hiện đã nhưng mà hơi chầm",
+   "cach": "nghe-sai",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "do",
+   "ten_hien_thi": "đỏ",
+   "ten_noi": "đỏ",
+   "chu_goc": "đỏ",
+   "t_noi": 14.9,
+   "t_ket": 15.06,
+   "cau": "Thêm một chút đỏ hoa anh túc, ngay lập tức thiết kế thu hút mọi ánh nhìn",
+   "cach": "goc",
+   "sua_chinh_ta": false
+  }
+ ],
+ "bo": [
+  {
+   "video_id": "7708746119819398418",
+   "bo_goc": 1,
+   "thu_tu": 1,
+   "t_bat_dau": 0.25,
+   "t_ket_thuc": 5.5,
+   "so_the": 3,
+   "tap_hex": [
+    "#002941",
+    "#B6DFED",
+    "#FD6E6E"
+   ],
+   "ten_mau": [
+    "xanh dương",
+    "xanh navy",
+    "cam san hô"
+   ],
+   "mau": [
+    {
+     "hex": "#B6DFED",
+     "nguon": "ocr",
+     "do_tin_cay": 0.55,
+     "mau_pixel": "#B5DFEC",
+     "t_hien": 0.25,
+     "hang": 0,
+     "cot": 0,
+     "khung_bang_chung": "bang-chung/7708746119819398418/bo1-o00-t00.25.png",
+     "ten_noi": "xanh dương",
+     "vai_tro": "nen"
+    },
+    {
+     "hex": "#002941",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#002841",
+     "t_hien": 1.25,
+     "hang": 0,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7708746119819398418/bo1-o01-t00.25.png",
+     "ten_noi": "xanh navy",
+     "vai_tro": "chu"
+    },
+    {
+     "hex": "#FD6E6E",
+     "nguon": "ocr",
+     "do_tin_cay": 0.55,
+     "mau_pixel": "#FD6D6F",
+     "t_hien": 3.0,
+     "hang": 1,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7708746119819398418/bo1-o11-t00.25.png",
+     "ten_noi": "cam san hô",
+     "vai_tro": "nhan"
+    }
+   ],
+   "bang_chung": "bang-chung/7708746119819398418/bo1-t03.00.png",
+   "loi_luc_do": "Xanh dương nhạt kết hợp với xanh Navy, trông rất tình tế đúng không?",
+   "the_khong_noi": [],
+   "ten_bo": "Xanh dương - Xanh navy - Cam san hô",
+   "tieu_de": "POV: Màu nhấn trong thiết kế của bạn chiếm ít diện tích nhất nhưng lạ...",
+   "ngay": ""
+  },
+  {
+   "video_id": "7708746119819398418",
+   "bo_goc": 2,
+   "thu_tu": 2,
+   "t_bat_dau": 6.0,
+   "t_ket_thuc": 11.25,
+   "so_the": 3,
+   "tap_hex": [
+    "#731328",
+    "#FDEFD6",
+    "#FEC40B"
+   ],
+   "ten_mau": [
+    "xanh nhạt",
+    "đỏ burgundy",
+    "vàng bơ"
+   ],
+   "mau": [
+    {
+     "hex": "#FDEFD6",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#FCEED6",
+     "t_hien": 6.0,
+     "hang": 0,
+     "cot": 0,
+     "khung_bang_chung": "bang-chung/7708746119819398418/bo2-o00-t06.00.png",
+     "ten_noi": "xanh nhạt",
+     "vai_tro": "nen"
+    },
+    {
+     "hex": "#731328",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#741229",
+     "t_hien": 7.0,
+     "hang": 0,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7708746119819398418/bo2-o01-t06.00.png",
+     "ten_noi": "đỏ burgundy",
+     "vai_tro": "chu"
+    },
+    {
+     "hex": "#FEC40B",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#FDC30A",
+     "t_hien": 9.25,
+     "hang": 1,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7708746119819398418/bo2-o11-t06.00.png",
+     "ten_noi": "vàng bơ",
+     "vai_tro": "nhan"
+    }
+   ],
+   "bang_chung": "bang-chung/7708746119819398418/bo2-t09.25.png",
+   "loi_luc_do": "Xanh nhạt kết hợp với đỏ burgundy, vốn đã rất đẹp mắt",
+   "the_khong_noi": [],
+   "ten_bo": "Kem nhạt - Đỏ burgundy - Vàng bơ",
+   "tieu_de": "POV: Màu nhấn trong thiết kế của bạn chiếm ít diện tích nhất nhưng lạ...",
+   "ngay": "",
+   "ten_bo_cu": "Kem nhạt - Đỏ burgundy - Vàng bơ",
+   "ghi_chu_ten": "tac gia noi va ghi phu de 'xanh nhat' nhung the #FDEFD6 la mau kem; ten bo dat theo mau the",
+   "ten_tu_dat": true
+  },
+  {
+   "video_id": "7708746119819398418",
+   "bo_goc": 3,
+   "thu_tu": 3,
+   "t_bat_dau": 11.5,
+   "t_ket_thuc": 17.25,
+   "so_the": 3,
+   "tap_hex": [
+    "#0A0302",
+    "#B6DFF6",
+    "#E20A21"
+   ],
+   "ten_mau": [
+    "đen than",
+    "xanh da trời",
+    "đỏ"
+   ],
+   "mau": [
+    {
+     "hex": "#0A0302",
+     "nguon": "ocr",
+     "do_tin_cay": 0.76,
+     "mau_pixel": "#0A0302",
+     "t_hien": 11.5,
+     "hang": 0,
+     "cot": 0,
+     "khung_bang_chung": "bang-chung/7708746119819398418/bo3-o00-t11.50.png",
+     "ten_noi": "đen than",
+     "vai_tro": "nen"
+    },
+    {
+     "hex": "#B6DFF6",
+     "nguon": "nhan_in",
+     "do_tin_cay": 1.0,
+     "mau_pixel": "#B5DEF5",
+     "t_hien": 12.75,
+     "hang": 0,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7708746119819398418/bo3-o01-t11.50.png",
+     "ten_noi": "xanh da trời",
+     "sua_tu": "#B5DEF5",
+     "vai_tro": "chu"
+    },
+    {
+     "hex": "#E20A21",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#E20920",
+     "t_hien": 14.75,
+     "hang": 1,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7708746119819398418/bo3-o11-t11.50.png",
+     "ten_noi": "đỏ",
+     "vai_tro": "nhan"
+    }
+   ],
+   "bang_chung": "bang-chung/7708746119819398418/bo3-t14.75.png",
+   "loi_luc_do": "Đen tuyền kết hợp với xanh ra trời, trông hiện đã nhưng mà hơi chầm",
+   "the_khong_noi": [],
+   "ten_bo": "Đen than - Xanh da trời - Đỏ",
+   "tieu_de": "POV: Màu nhấn trong thiết kế của bạn chiếm ít diện tích nhất nhưng lạ...",
+   "ngay": ""
+  }
+ ],
+ "the_khong_noi": [],
+ "thieu_the": [],
+ "lech_hue": [
+  {
+   "ten": "cam san ho",
+   "ten_hien_thi": "cam san hô",
+   "ten_noi": "cam san hô",
+   "chu_goc": "cam",
+   "t_noi": 3.24,
+   "t_ket": 3.46,
+   "cau": "Thêm một chút cam san hô, ngay lập tức thiết kế đã có rầu ấn riêng",
+   "cach": "cum3",
+   "sua_chinh_ta": true,
+   "hex": "#FD6E6E",
+   "t_hien": 3.0,
+   "bo": 1,
+   "nguon_the": "ocr",
+   "khop_hue": false,
+   "khung_bang_chung": "bang-chung/7708746119819398418/bo1-o11-t00.25.png",
+   "lech_hue": "noi 'cam san ho' (cam) nhung the #FD6E6E co hue 0 do"
+  },
+  {
+   "ten": "xanh",
+   "ten_hien_thi": "xanh",
+   "ten_noi": "Xanh",
+   "chu_goc": "Xanh",
+   "t_noi": 5.9,
+   "t_ket": 6.08,
+   "cau": "Xanh nhạt kết hợp với đỏ burgundy, vốn đã rất đẹp mắt",
+   "cach": "goc",
+   "sua_chinh_ta": false,
+   "hex": "#FDEFD6",
+   "t_hien": 6.0,
+   "bo": 2,
+   "nguon_the": "ocr",
+   "khop_hue": false,
+   "khung_bang_chung": "bang-chung/7708746119819398418/bo2-o00-t06.00.png",
+   "lech_hue": "noi 'xanh' (xanh) nhung the #FDEFD6 co hue 38 do"
+  }
+ ]
+}

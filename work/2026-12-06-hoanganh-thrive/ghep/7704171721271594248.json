@@ -1,0 +1,296 @@
+{
+ "video_id": "7704171721271594248",
+ "mau_noi": [
+  {
+   "ten": "den",
+   "ten_hien_thi": "đen",
+   "ten_noi": "đen",
+   "chu_goc": "đen",
+   "t_noi": 0.0,
+   "t_ket": 0.34,
+   "cau": "đen và xanh cobalt nhìn rất đẹp, nhưng thêm xanh tranh",
+   "cach": "goc",
+   "sua_chinh_ta": false
+  },
+  {
+   "ten": "xanh cobalt",
+   "ten_hien_thi": "xanh cobalt",
+   "ten_noi": "xanh cobalt",
+   "chu_goc": "xanh",
+   "t_noi": 0.52,
+   "t_ket": 0.66,
+   "cau": "đen và xanh cobalt nhìn rất đẹp, nhưng thêm xanh tranh",
+   "cach": "cum2",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "xanh",
+   "ten_hien_thi": "xanh",
+   "ten_noi": "xanh",
+   "chu_goc": "xanh",
+   "t_noi": 2.24,
+   "t_ket": 2.48,
+   "cau": "đen và xanh cobalt nhìn rất đẹp, nhưng thêm xanh tranh",
+   "cach": "goc",
+   "sua_chinh_ta": false
+  },
+  {
+   "ten": "hong",
+   "ten_hien_thi": "hồng",
+   "ten_noi": "hồng",
+   "chu_goc": "hồng",
+   "t_noi": 4.66,
+   "t_ket": 5.06,
+   "cau": "hồng và tím đi với nhau rất hợp",
+   "cach": "goc",
+   "sua_chinh_ta": false
+  },
+  {
+   "ten": "tim",
+   "ten_hien_thi": "tím",
+   "ten_noi": "tím",
+   "chu_goc": "tím",
+   "t_noi": 5.26,
+   "t_ket": 5.6,
+   "cau": "hồng và tím đi với nhau rất hợp",
+   "cach": "goc",
+   "sua_chinh_ta": false
+  },
+  {
+   "ten": "cam",
+   "ten_hien_thi": "cam",
+   "ten_noi": "cam",
+   "chu_goc": "cam",
+   "t_noi": 7.42,
+   "t_ket": 7.66,
+   "cau": "nhưng thêm màu cam, thiết kế của website sẽ trở nên cực kỳ táo bạo",
+   "cach": "goc",
+   "sua_chinh_ta": false
+  },
+  {
+   "ten": "xam",
+   "ten_hien_thi": "xám",
+   "ten_noi": "xám pha xanh",
+   "chu_goc": "xám",
+   "t_noi": 10.1,
+   "t_ket": 10.32,
+   "cau": "xám pha xanh và bê phổ với nhau rất đẹp",
+   "cach": "nghe-sai",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "kem",
+   "ten_hien_thi": "kem",
+   "ten_noi": "bê phổ",
+   "chu_goc": "bê",
+   "t_noi": 11.08,
+   "t_ket": 11.48,
+   "cau": "xám pha xanh và bê phổ với nhau rất đẹp",
+   "cach": "nghe-sai",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "do burgundy",
+   "ten_hien_thi": "đỏ burgundy",
+   "ten_noi": "đỏ burgundy",
+   "chu_goc": "đỏ",
+   "t_noi": 13.12,
+   "t_ket": 13.3,
+   "cau": "nhưng thêm đỏ burgundy, thiết kế sẽ trở nên cực kỳ sang trọng",
+   "cach": "cum2",
+   "sua_chinh_ta": true
+  }
+ ],
+ "bo": [
+  {
+   "video_id": "7704171721271594248",
+   "bo_goc": 1,
+   "thu_tu": 1,
+   "t_bat_dau": 0.25,
+   "t_ket_thuc": 4.25,
+   "so_the": 3,
+   "tap_hex": [
+    "#030407",
+    "#1558C9",
+    "#D4FF24"
+   ],
+   "ten_mau": [
+    "đen",
+    "xanh cobalt",
+    "xanh"
+   ],
+   "mau": [
+    {
+     "hex": "#030407",
+     "nguon": "nhan_in",
+     "do_tin_cay": 1.0,
+     "mau_pixel": "#030307",
+     "t_hien": 0.25,
+     "hang": 0,
+     "cot": 0,
+     "khung_bang_chung": "bang-chung/7704171721271594248/bo1-o00-t00.25.png",
+     "ten_noi": "đen",
+     "sua_tu": "#030307",
+     "vai_tro": "nen"
+    },
+    {
+     "hex": "#1558C9",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#1557CA",
+     "t_hien": 0.75,
+     "hang": 0,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7704171721271594248/bo1-o01-t00.25.png",
+     "ten_noi": "xanh cobalt",
+     "vai_tro": "chu"
+    },
+    {
+     "hex": "#D4FF24",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#D5FF24",
+     "t_hien": 2.25,
+     "hang": 1,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7704171721271594248/bo1-o11-t00.25.png",
+     "ten_noi": "xanh",
+     "vai_tro": "nhan"
+    }
+   ],
+   "bang_chung": "bang-chung/7704171721271594248/bo1-t02.25.png",
+   "loi_luc_do": "đen và xanh cobalt nhìn rất đẹp, nhưng thêm xanh tranh",
+   "the_khong_noi": [],
+   "ten_bo": "Đen - Xanh cobalt - Xanh",
+   "tieu_de": "Thiết kế website của bạn đã đẹp rồi! Nhưng chỉ cần thêm một màu nhấn ...",
+   "ngay": ""
+  },
+  {
+   "video_id": "7704171721271594248",
+   "bo_goc": 2,
+   "thu_tu": 2,
+   "t_bat_dau": 4.75,
+   "t_ket_thuc": 9.75,
+   "so_the": 3,
+   "tap_hex": [
+    "#400849",
+    "#E7B0DE",
+    "#FF5A0A"
+   ],
+   "ten_mau": [
+    "hồng",
+    "tím",
+    "cam"
+   ],
+   "mau": [
+    {
+     "hex": "#E7B0DE",
+     "nguon": "ocr",
+     "do_tin_cay": 0.76,
+     "mau_pixel": "#E8AFDE",
+     "t_hien": 4.75,
+     "hang": 0,
+     "cot": 0,
+     "khung_bang_chung": "bang-chung/7704171721271594248/bo2-o00-t04.75.png",
+     "ten_noi": "hồng",
+     "vai_tro": "nen"
+    },
+    {
+     "hex": "#400849",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#3F0749",
+     "t_hien": 5.25,
+     "hang": 0,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7704171721271594248/bo2-o01-t04.75.png",
+     "ten_noi": "tím",
+     "vai_tro": "chu"
+    },
+    {
+     "hex": "#FF5A0A",
+     "nguon": "ocr",
+     "do_tin_cay": 0.76,
+     "mau_pixel": "#FF5909",
+     "t_hien": 7.0,
+     "hang": 1,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7704171721271594248/bo2-o11-t04.75.png",
+     "ten_noi": "cam",
+     "vai_tro": "nhan"
+    }
+   ],
+   "bang_chung": "bang-chung/7704171721271594248/bo2-t07.00.png",
+   "loi_luc_do": "hồng và tím đi với nhau rất hợp",
+   "the_khong_noi": [],
+   "ten_bo": "Hồng - Tím - Cam",
+   "tieu_de": "Thiết kế website của bạn đã đẹp rồi! Nhưng chỉ cần thêm một màu nhấn ...",
+   "ngay": ""
+  },
+  {
+   "video_id": "7704171721271594248",
+   "bo_goc": 3,
+   "thu_tu": 3,
+   "t_bat_dau": 10.25,
+   "t_ket_thuc": 16.0,
+   "so_the": 3,
+   "tap_hex": [
+    "#590907",
+    "#A5A79B",
+    "#E8D2B5"
+   ],
+   "ten_mau": [
+    "xám",
+    "kem",
+    "đỏ burgundy"
+   ],
+   "mau": [
+    {
+     "hex": "#A5A79B",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#A5A69A",
+     "t_hien": 10.25,
+     "hang": 0,
+     "cot": 0,
+     "khung_bang_chung": "bang-chung/7704171721271594248/bo3-o00-t10.25.png",
+     "ten_noi": "xám",
+     "vai_tro": "nen"
+    },
+    {
+     "hex": "#E8D2B5",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#E9D2B5",
+     "t_hien": 11.0,
+     "hang": 0,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7704171721271594248/bo3-o01-t10.25.png",
+     "ten_noi": "kem",
+     "vai_tro": "chu"
+    },
+    {
+     "hex": "#590907",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#580806",
+     "t_hien": 13.0,
+     "hang": 1,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7704171721271594248/bo3-o11-t10.25.png",
+     "ten_noi": "đỏ burgundy",
+     "vai_tro": "nhan"
+    }
+   ],
+   "bang_chung": "bang-chung/7704171721271594248/bo3-t13.00.png",
+   "loi_luc_do": "xám pha xanh và bê phổ với nhau rất đẹp",
+   "the_khong_noi": [],
+   "ten_bo": "Xám - Kem - Đỏ burgundy",
+   "tieu_de": "Thiết kế website của bạn đã đẹp rồi! Nhưng chỉ cần thêm một màu nhấn ...",
+   "ngay": ""
+  }
+ ],
+ "the_khong_noi": [],
+ "thieu_the": [],
+ "lech_hue": []
+}

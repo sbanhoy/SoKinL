@@ -1,0 +1,12 @@
+1
+00:00:00,000 --> 00:00:02,300
+Thế ra khu nhà mình là Smart City
+
+2
+00:00:30,000 --> 00:00:34,500
+Bối mình đi bộ một chút, nâng cao sức khỏe
+
+3
+00:00:34,500 --> 00:00:40,000
+Trong thời gian mà người ở Hà Nội đang lắt đác
+

@@ -1,0 +1,295 @@
+{
+ "video_id": "7716147918780058881",
+ "mau_noi": [
+  {
+   "ten": "den",
+   "ten_hien_thi": "đen",
+   "ten_noi": "đen",
+   "chu_goc": "đen",
+   "t_noi": 0.3,
+   "t_ket": 0.52,
+   "cau": "Máu đen và trắng ngà trông rất tình tế đúng không?",
+   "cach": "goc",
+   "sua_chinh_ta": false
+  },
+  {
+   "ten": "trang nga",
+   "ten_hien_thi": "trắng ngà",
+   "ten_noi": "trắng ngà",
+   "chu_goc": "trắng",
+   "t_noi": 0.68,
+   "t_ket": 0.82,
+   "cau": "Máu đen và trắng ngà trông rất tình tế đúng không?",
+   "cach": "cum2",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "cam",
+   "ten_hien_thi": "cam",
+   "ten_noi": "cam",
+   "chu_goc": "cam",
+   "t_noi": 3.06,
+   "t_ket": 3.3,
+   "cau": "Nhưng hãy thêm một chút màu cam và toàn bộ upside bất ngờ trở nên thương lai hơn",
+   "cach": "goc",
+   "sua_chinh_ta": false
+  },
+  {
+   "ten": "xanh navy",
+   "ten_hien_thi": "xanh navy",
+   "ten_noi": "Xanh navy",
+   "chu_goc": "Xanh",
+   "t_noi": 5.82,
+   "t_ket": 6.1,
+   "cau": "Xanh navy và trắng sương mù",
+   "cach": "cum2",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "trang suong",
+   "ten_hien_thi": "trắng sương",
+   "ten_noi": "trắng sương",
+   "chu_goc": "trắng",
+   "t_noi": 6.72,
+   "t_ket": 6.88,
+   "cau": "Xanh navy và trắng sương mù",
+   "cach": "cum2",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "neon",
+   "ten_hien_thi": "neon",
+   "ten_noi": "màu neon",
+   "chu_goc": "màu",
+   "t_noi": 9.58,
+   "t_ket": 9.82,
+   "cau": "Một thiết kế khá là chắc ăn nhưng thêm một chút màu neon",
+   "cach": "nghe-sai",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "trang nga",
+   "ten_hien_thi": "trắng ngà",
+   "ten_noi": "Trắng ngà",
+   "chu_goc": "Trắng",
+   "t_noi": 12.78,
+   "t_ket": 12.98,
+   "cau": "Trắng ngà và đen than đơn giản nhưng hơi nhảm chán",
+   "cach": "cum2",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "den than",
+   "ten_hien_thi": "đen than",
+   "ten_noi": "đen than",
+   "chu_goc": "đen",
+   "t_noi": 13.32,
+   "t_ket": 13.52,
+   "cau": "Trắng ngà và đen than đơn giản nhưng hơi nhảm chán",
+   "cach": "cum2",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "xanh royal",
+   "ten_hien_thi": "xanh royal",
+   "ten_noi": "xanh royal",
+   "chu_goc": "xanh",
+   "t_noi": 16.24,
+   "t_ket": 16.46,
+   "cau": "Chỉ cần thêm một chút xanh royal",
+   "cach": "cum2",
+   "sua_chinh_ta": true
+  }
+ ],
+ "bo": [
+  {
+   "video_id": "7716147918780058881",
+   "bo_goc": 1,
+   "thu_tu": 1,
+   "t_bat_dau": 0.25,
+   "t_ket_thuc": 5.5,
+   "so_the": 3,
+   "tap_hex": [
+    "#010002",
+    "#D23800",
+    "#FEFCFA"
+   ],
+   "ten_mau": [
+    "đen",
+    "trắng ngà",
+    "cam"
+   ],
+   "mau": [
+    {
+     "hex": "#FEFCFA",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#FEFCFA",
+     "t_hien": 0.75,
+     "hang": 0,
+     "cot": 0,
+     "khung_bang_chung": "bang-chung/7716147918780058881/bo1-o00-t00.25.png",
+     "ten_noi": "trắng ngà",
+     "vai_tro": "chu"
+    },
+    {
+     "hex": "#010002",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#000002",
+     "t_hien": 0.25,
+     "hang": 0,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7716147918780058881/bo1-o01-t00.25.png",
+     "ten_noi": "đen",
+     "vai_tro": "nen"
+    },
+    {
+     "hex": "#D23800",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#D23801",
+     "t_hien": 3.0,
+     "hang": 1,
+     "cot": 0,
+     "khung_bang_chung": "bang-chung/7716147918780058881/bo1-o10-t00.25.png",
+     "ten_noi": "cam",
+     "vai_tro": "nhan"
+    }
+   ],
+   "bang_chung": "bang-chung/7716147918780058881/bo1-t03.00.png",
+   "loi_luc_do": "Máu đen và trắng ngà trông rất tình tế đúng không?",
+   "the_khong_noi": [],
+   "ten_bo": "Đen - Trắng ngà - Cam",
+   "tieu_de": "2 màu trong thiết kế của bạn đã rất đẹp đôi rồi, nhưng hãy thêm màu t...",
+   "ngay": ""
+  },
+  {
+   "video_id": "7716147918780058881",
+   "bo_goc": 2,
+   "thu_tu": 2,
+   "t_bat_dau": 6.0,
+   "t_ket_thuc": 12.5,
+   "so_the": 3,
+   "tap_hex": [
+    "#0B2642",
+    "#D3F402",
+    "#FDFAFF"
+   ],
+   "ten_mau": [
+    "xanh navy",
+    "trắng sương",
+    "neon"
+   ],
+   "mau": [
+    {
+     "hex": "#FDFAFF",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#FDFAFF",
+     "t_hien": 7.0,
+     "hang": 0,
+     "cot": 0,
+     "khung_bang_chung": "bang-chung/7716147918780058881/bo2-o00-t06.00.png",
+     "ten_noi": "trắng sương",
+     "vai_tro": "chu"
+    },
+    {
+     "hex": "#0B2642",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#0A2541",
+     "t_hien": 6.0,
+     "hang": 0,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7716147918780058881/bo2-o01-t06.00.png",
+     "ten_noi": "xanh navy",
+     "vai_tro": "nen"
+    },
+    {
+     "hex": "#D3F402",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#D3F402",
+     "t_hien": 9.75,
+     "hang": 1,
+     "cot": 0,
+     "khung_bang_chung": "bang-chung/7716147918780058881/bo2-o10-t06.00.png",
+     "ten_noi": "neon",
+     "vai_tro": "nhan"
+    }
+   ],
+   "bang_chung": "bang-chung/7716147918780058881/bo2-t09.75.png",
+   "loi_luc_do": "Xanh navy và trắng sương mù",
+   "the_khong_noi": [],
+   "ten_bo": "Xanh navy - Trắng sương - Neon",
+   "tieu_de": "2 màu trong thiết kế của bạn đã rất đẹp đôi rồi, nhưng hãy thêm màu t...",
+   "ngay": ""
+  },
+  {
+   "video_id": "7716147918780058881",
+   "bo_goc": 3,
+   "thu_tu": 3,
+   "t_bat_dau": 12.75,
+   "t_ket_thuc": 18.75,
+   "so_the": 3,
+   "tap_hex": [
+    "#0A070A",
+    "#154BCE",
+    "#FDFBFD"
+   ],
+   "ten_mau": [
+    "trắng ngà",
+    "đen than",
+    "xanh royal"
+   ],
+   "mau": [
+    {
+     "hex": "#0A070A",
+     "nguon": "ocr",
+     "do_tin_cay": 0.76,
+     "mau_pixel": "#0A070A",
+     "t_hien": 13.5,
+     "hang": 0,
+     "cot": 0,
+     "khung_bang_chung": "bang-chung/7716147918780058881/bo3-o00-t12.75.png",
+     "ten_noi": "đen than",
+     "vai_tro": "chu"
+    },
+    {
+     "hex": "#FDFBFD",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#FDFAFE",
+     "t_hien": 12.75,
+     "hang": 0,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7716147918780058881/bo3-o01-t12.75.png",
+     "ten_noi": "trắng ngà",
+     "vai_tro": "nen"
+    },
+    {
+     "hex": "#154BCE",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#154BCE",
+     "t_hien": 16.25,
+     "hang": 1,
+     "cot": 0,
+     "khung_bang_chung": "bang-chung/7716147918780058881/bo3-o10-t12.75.png",
+     "ten_noi": "xanh royal",
+     "vai_tro": "nhan"
+    }
+   ],
+   "bang_chung": "bang-chung/7716147918780058881/bo3-t16.25.png",
+   "loi_luc_do": "Trắng ngà và đen than đơn giản nhưng hơi nhảm chán",
+   "the_khong_noi": [],
+   "ten_bo": "Trắng ngà - Đen than - Xanh royal",
+   "tieu_de": "2 màu trong thiết kế của bạn đã rất đẹp đôi rồi, nhưng hãy thêm màu t...",
+   "ngay": ""
+  }
+ ],
+ "the_khong_noi": [],
+ "thieu_the": [],
+ "lech_hue": []
+}

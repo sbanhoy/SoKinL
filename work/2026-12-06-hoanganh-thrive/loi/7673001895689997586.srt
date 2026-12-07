@@ -1,0 +1,40 @@
+1
+00:00:00,000 --> 00:00:02,000
+5 năm làm thiết kế trong vòng 1 phút
+
+2
+00:00:02,000 --> 00:00:02,720
+bắt đầu
+
+3
+00:00:02,720 --> 00:00:05,600
+thứ 1, thiết kế đẹp không đồng nhiên với một thiết kế hiệu quả
+
+4
+00:00:05,600 --> 00:00:06,800
+một thiết kế có thể rất đẹp
+
+5
+00:00:06,800 --> 00:00:08,560
+nhưng mà nếu người xem không hiểu
+
+6
+00:00:08,560 --> 00:00:09,360
+không hành động
+
+7
+00:00:09,360 --> 00:00:10,640
+hay là không chuyển đổi
+
+8
+00:00:10,640 --> 00:00:12,880
+thì thiết kế đó vẫn chưa đạt được hiệu quả
+
+9
+00:00:12,880 --> 00:00:15,600
+thứ 2, không phải càng nhiều chi tiết thì càng chuyên nghiệp
+
+10
+00:00:15,600 --> 00:00:19,320
+sự chuyên nghiệp thật sự đến từ việc dám bỏ đi những cái không cần thiết
+

@@ -1,0 +1,24 @@
+1
+00:00:00,000 --> 00:00:03,120
+thiết kế lệ website do khách hàng dùng ai tạo ra
+
+2
+00:00:03,120 --> 00:00:06,280
+thì hôm nay mình có nhận được một yêu cầu thiết kế website khá là đặc biệt
+
+3
+00:00:06,280 --> 00:00:09,920
+đó chính là thiết kế lệ website do khách hàng dùng ai tạo ra
+
+4
+00:00:09,920 --> 00:00:13,920
+thì khách hàng của mình dùng google ai studio để tạo ra cái website này
+
+5
+00:00:13,920 --> 00:00:18,220
+nhưng mà theo lời anh ấy nói thì những người tính năng và thiết kế vẫn chưa được liên kết với nhau
+
+6
+00:00:43,920 --> 00:00:45,920
+hãy đăng ký kênh để xem những video mới nhất nhé!
+

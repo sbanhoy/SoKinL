@@ -1,0 +1,290 @@
+{
+ "video_id": "7714212812125523218",
+ "mau_noi": [
+  {
+   "ten": "xanh",
+   "ten_hien_thi": "xanh",
+   "ten_noi": "Xanh",
+   "chu_goc": "Xanh",
+   "t_noi": 0.0,
+   "t_ket": 0.42,
+   "cau": "Xanh và trắng xứ đúng chuẩn ngày đẹp trời để lái xe dạo phố",
+   "cach": "goc",
+   "sua_chinh_ta": false
+  },
+  {
+   "ten": "trang",
+   "ten_hien_thi": "trắng",
+   "ten_noi": "trắng",
+   "chu_goc": "trắng",
+   "t_noi": 0.58,
+   "t_ket": 0.76,
+   "cau": "Xanh và trắng xứ đúng chuẩn ngày đẹp trời để lái xe dạo phố",
+   "cach": "goc",
+   "sua_chinh_ta": false
+  },
+  {
+   "ten": "hong",
+   "ten_hien_thi": "hồng",
+   "ten_noi": "hồng",
+   "chu_goc": "hồng",
+   "t_noi": 3.6,
+   "t_ket": 3.74,
+   "cau": "thêm chút màu hồng xan hô và toàn bộ cảnh đẹp cho nên nối bật",
+   "cach": "goc",
+   "sua_chinh_ta": false
+  },
+  {
+   "ten": "xanh da troi",
+   "ten_hien_thi": "xanh da trời",
+   "ten_noi": "Xanh ra trời",
+   "chu_goc": "Xanh",
+   "t_noi": 5.96,
+   "t_ket": 6.24,
+   "cau": "Xanh ra trời kết hợp với xanh nước biển, mang đến cảm giác một kỳ yên bình",
+   "cach": "nghe-sai",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "xanh nuoc bien",
+   "ten_hien_thi": "xanh nước biển",
+   "ten_noi": "xanh nước biển",
+   "chu_goc": "xanh",
+   "t_noi": 7.02,
+   "t_ket": 7.1,
+   "cau": "Xanh ra trời kết hợp với xanh nước biển, mang đến cảm giác một kỳ yên bình",
+   "cach": "cum3",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "cam dao",
+   "ten_hien_thi": "cam đào",
+   "ten_noi": "cam đào",
+   "chu_goc": "cam",
+   "t_noi": 9.92,
+   "t_ket": 10.12,
+   "cau": "Nhìn thêm một chút cam đào và cảnh đẹp nhân đôi sự thút",
+   "cach": "cum2",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "xanh cobalt",
+   "ten_hien_thi": "xanh cobalt",
+   "ten_noi": "Xanh có ban",
+   "chu_goc": "Xanh",
+   "t_noi": 12.1,
+   "t_ket": 12.46,
+   "cau": "Xanh có ban và tìm mận, quan phố tĩnh lặng cảm giác thật là dễ chịu",
+   "cach": "nghe-sai",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "hong neon",
+   "ten_hien_thi": "hồng neon",
+   "ten_noi": "hồng neon",
+   "chu_goc": "hồng",
+   "t_noi": 16.02,
+   "t_ket": 16.22,
+   "cau": "Nhìn thêm một chút hồng neon và toàn cảnh cho nên cực kỳ năng lượng",
+   "cach": "cum2",
+   "sua_chinh_ta": true
+  }
+ ],
+ "bo": [
+  {
+   "video_id": "7714212812125523218",
+   "bo_goc": 1,
+   "thu_tu": 1,
+   "t_bat_dau": 0.25,
+   "t_ket_thuc": 5.5,
+   "so_the": 3,
+   "tap_hex": [
+    "#0672E1",
+    "#FB9586",
+    "#FEFEFE"
+   ],
+   "ten_mau": [
+    "xanh",
+    "trắng",
+    "hồng"
+   ],
+   "mau": [
+    {
+     "hex": "#FEFEFE",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#FEFEFE",
+     "t_hien": 0.75,
+     "hang": 0,
+     "cot": 0,
+     "khung_bang_chung": "bang-chung/7714212812125523218/bo1-o00-t00.25.png",
+     "ten_noi": "trắng",
+     "vai_tro": "chu"
+    },
+    {
+     "hex": "#0672E1",
+     "nguon": "nhan_in",
+     "do_tin_cay": 1.0,
+     "mau_pixel": "#0571E1",
+     "t_hien": 0.25,
+     "hang": 0,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7714212812125523218/bo1-o01-t00.25.png",
+     "ten_noi": "xanh",
+     "sua_tu": "#0571E1",
+     "vai_tro": "nen"
+    },
+    {
+     "hex": "#FB9586",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#FC9586",
+     "t_hien": 3.75,
+     "hang": 1,
+     "cot": 0,
+     "khung_bang_chung": "bang-chung/7714212812125523218/bo1-o10-t00.25.png",
+     "ten_noi": "hồng",
+     "vai_tro": "nhan"
+    }
+   ],
+   "bang_chung": "bang-chung/7714212812125523218/bo1-t03.75.png",
+   "loi_luc_do": "Xanh và trắng xứ đúng chuẩn ngày đẹp trời để lái xe dạo phố",
+   "the_khong_noi": [],
+   "ten_bo": "Xanh - Trắng - Hồng (2)",
+   "tieu_de": "Thiết kế website theo phong cách GTA 6 🎮 #thietke #design #thietkeweb...",
+   "ngay": ""
+  },
+  {
+   "video_id": "7714212812125523218",
+   "bo_goc": 2,
+   "thu_tu": 2,
+   "t_bat_dau": 6.0,
+   "t_ket_thuc": 11.75,
+   "so_the": 3,
+   "tap_hex": [
+    "#4774AE",
+    "#9AC9CF",
+    "#E9A982"
+   ],
+   "ten_mau": [
+    "xanh da trời",
+    "xanh nước biển",
+    "cam đào"
+   ],
+   "mau": [
+    {
+     "hex": "#4774AE",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#4774AE",
+     "t_hien": 7.0,
+     "hang": 0,
+     "cot": 0,
+     "khung_bang_chung": "bang-chung/7714212812125523218/bo2-o00-t06.00.png",
+     "ten_noi": "xanh nước biển",
+     "vai_tro": "chu"
+    },
+    {
+     "hex": "#9AC9CF",
+     "nguon": "nhan_in",
+     "do_tin_cay": 1.0,
+     "mau_pixel": "#99C8CF",
+     "t_hien": 6.0,
+     "hang": 0,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7714212812125523218/bo2-o01-t06.00.png",
+     "ten_noi": "xanh da trời",
+     "sua_tu": "#99C8CF",
+     "vai_tro": "nen"
+    },
+    {
+     "hex": "#E9A982",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#E9A880",
+     "t_hien": 9.75,
+     "hang": 1,
+     "cot": 0,
+     "khung_bang_chung": "bang-chung/7714212812125523218/bo2-o10-t06.00.png",
+     "ten_noi": "cam đào",
+     "vai_tro": "nhan"
+    }
+   ],
+   "bang_chung": "bang-chung/7714212812125523218/bo2-t09.75.png",
+   "loi_luc_do": "Xanh ra trời kết hợp với xanh nước biển, mang đến cảm giác một kỳ yên bình",
+   "the_khong_noi": [],
+   "ten_bo": "Xanh da trời - Xanh nước biển - Cam đào",
+   "tieu_de": "Thiết kế website theo phong cách GTA 6 🎮 #thietke #design #thietkeweb...",
+   "ngay": ""
+  },
+  {
+   "video_id": "7714212812125523218",
+   "bo_goc": 3,
+   "thu_tu": 3,
+   "t_bat_dau": 12.25,
+   "t_ket_thuc": 18.25,
+   "so_the": 3,
+   "tap_hex": [
+    "#013396",
+    "#301638",
+    "#F56F89"
+   ],
+   "ten_mau": [
+    "xanh cobalt",
+    "tím mận",
+    "hồng neon"
+   ],
+   "mau": [
+    {
+     "hex": "#301638",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#301637",
+     "t_hien": 13.0,
+     "hang": 0,
+     "cot": 0,
+     "khung_bang_chung": "bang-chung/7714212812125523218/bo3-o00-t12.25.png",
+     "ten_noi": "tím mận",
+     "vai_tro": "chu"
+    },
+    {
+     "hex": "#013396",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#013397",
+     "t_hien": 12.25,
+     "hang": 0,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7714212812125523218/bo3-o01-t12.25.png",
+     "ten_noi": "xanh cobalt",
+     "vai_tro": "nen"
+    },
+    {
+     "hex": "#F56F89",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#F46E88",
+     "t_hien": 16.0,
+     "hang": 1,
+     "cot": 0,
+     "khung_bang_chung": "bang-chung/7714212812125523218/bo3-o10-t12.25.png",
+     "ten_noi": "hồng neon",
+     "vai_tro": "nhan"
+    }
+   ],
+   "bang_chung": "bang-chung/7714212812125523218/bo3-t16.00.png",
+   "loi_luc_do": "Xanh có ban và tìm mận, quan phố tĩnh lặng cảm giác thật là dễ chịu",
+   "the_khong_noi": [
+    "#301638"
+   ],
+   "ten_bo": "Xanh cobalt - Tím mận - Hồng neon",
+   "tieu_de": "Thiết kế website theo phong cách GTA 6 🎮 #thietke #design #thietkeweb...",
+   "ngay": "",
+   "ten_bo_cu": "Xanh cobalt - Hồng neon",
+   "ghi_chu_ten": "whisper chep 'tim man'; tac gia noi 'tim man' (12,1 s), the #301638"
+  }
+ ],
+ "the_khong_noi": [],
+ "thieu_the": [],
+ "lech_hue": []
+}

@@ -1,0 +1,296 @@
+{
+ "video_id": "7704544618507160840",
+ "mau_noi": [
+  {
+   "ten": "xanh da troi",
+   "ten_hien_thi": "xanh da trời",
+   "ten_noi": "Xanh da trời",
+   "chu_goc": "Xanh",
+   "t_noi": 0.0,
+   "t_ket": 0.22,
+   "cau": "Xanh da trời và trắng phối hợp với nhau, rất đẹp",
+   "cach": "cum3",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "trang",
+   "ten_hien_thi": "trắng",
+   "ten_noi": "trắng",
+   "chu_goc": "trắng",
+   "t_noi": 0.78,
+   "t_ket": 1.14,
+   "cau": "Xanh da trời và trắng phối hợp với nhau, rất đẹp",
+   "cach": "goc",
+   "sua_chinh_ta": false
+  },
+  {
+   "ten": "hong",
+   "ten_hien_thi": "hồng",
+   "ten_noi": "hồng",
+   "chu_goc": "hồng",
+   "t_noi": 2.82,
+   "t_ket": 3.12,
+   "cau": "Nhưng thêm chút hồng và bạn sẽ khiến người xem phải dừng lướt qua",
+   "cach": "goc",
+   "sua_chinh_ta": false
+  },
+  {
+   "ten": "den",
+   "ten_hien_thi": "đen",
+   "ten_noi": "Đen",
+   "chu_goc": "Đen",
+   "t_noi": 5.04,
+   "t_ket": 5.42,
+   "cau": "Đen và xanh trông rất gọn gàng",
+   "cach": "goc",
+   "sua_chinh_ta": false
+  },
+  {
+   "ten": "xanh",
+   "ten_hien_thi": "xanh",
+   "ten_noi": "xanh",
+   "chu_goc": "xanh",
+   "t_noi": 5.58,
+   "t_ket": 5.9,
+   "cau": "Đen và xanh trông rất gọn gàng",
+   "cach": "goc",
+   "sua_chinh_ta": false
+  },
+  {
+   "ten": "cam",
+   "ten_hien_thi": "cam",
+   "ten_noi": "cam",
+   "chu_goc": "cam",
+   "t_noi": 7.18,
+   "t_ket": 7.48,
+   "cau": "Nhưng thêm chút cam, website sẽ trở nên lập tức tắt giá hơn",
+   "cach": "goc",
+   "sua_chinh_ta": false
+  },
+  {
+   "ten": "xanh",
+   "ten_hien_thi": "xanh",
+   "ten_noi": "Xanh",
+   "chu_goc": "Xanh",
+   "t_noi": 9.4,
+   "t_ket": 9.9,
+   "cau": "Xanh dư đậm và trắng, một sự kết hợp an toàn",
+   "cach": "goc",
+   "sua_chinh_ta": false
+  },
+  {
+   "ten": "trang",
+   "ten_hien_thi": "trắng",
+   "ten_noi": "trắng",
+   "chu_goc": "trắng",
+   "t_noi": 10.46,
+   "t_ket": 10.74,
+   "cau": "Xanh dư đậm và trắng, một sự kết hợp an toàn",
+   "cach": "goc",
+   "sua_chinh_ta": false
+  },
+  {
+   "ten": "hong",
+   "ten_hien_thi": "hồng",
+   "ten_noi": "hồng",
+   "chu_goc": "hồng",
+   "t_noi": 12.22,
+   "t_ket": 12.48,
+   "cau": "Thêm chút hồng và bạn sẽ có 1 website sẵn sàng ra mắt",
+   "cach": "goc",
+   "sua_chinh_ta": false
+  }
+ ],
+ "bo": [
+  {
+   "video_id": "7704544618507160840",
+   "bo_goc": 1,
+   "thu_tu": 1,
+   "t_bat_dau": 0.25,
+   "t_ket_thuc": 5.0,
+   "so_the": 3,
+   "tap_hex": [
+    "#0297DE",
+    "#D83995",
+    "#FFFFFF"
+   ],
+   "ten_mau": [
+    "xanh da trời",
+    "trắng",
+    "hồng"
+   ],
+   "mau": [
+    {
+     "hex": "#0297DE",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#0397DE",
+     "t_hien": 0.25,
+     "hang": 0,
+     "cot": 0,
+     "khung_bang_chung": "bang-chung/7704544618507160840/bo1-o00-t00.25.png",
+     "ten_noi": "xanh da trời",
+     "vai_tro": "nen"
+    },
+    {
+     "hex": "#FFFFFF",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#FFFFFF",
+     "t_hien": 0.75,
+     "hang": 0,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7704544618507160840/bo1-o01-t00.25.png",
+     "ten_noi": "trắng",
+     "vai_tro": "chu"
+    },
+    {
+     "hex": "#D83995",
+     "nguon": "nhan_in",
+     "do_tin_cay": 1.0,
+     "mau_pixel": "#DA3896",
+     "t_hien": 2.5,
+     "hang": 1,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7704544618507160840/bo1-o11-t00.25.png",
+     "ten_noi": "hồng",
+     "sua_tu": "#DB3995",
+     "vai_tro": "nhan"
+    }
+   ],
+   "bang_chung": "bang-chung/7704544618507160840/bo1-t02.50.png",
+   "loi_luc_do": "Xanh da trời và trắng phối hợp với nhau, rất đẹp",
+   "the_khong_noi": [],
+   "ten_bo": "Xanh da trời - Trắng - Hồng",
+   "tieu_de": "Khi thiết kế website dùng 2 màu dịu và để một màu nổi bật làm thiết k...",
+   "ngay": ""
+  },
+  {
+   "video_id": "7704544618507160840",
+   "bo_goc": 2,
+   "thu_tu": 2,
+   "t_bat_dau": 5.25,
+   "t_ket_thuc": 9.25,
+   "so_the": 3,
+   "tap_hex": [
+    "#02070A",
+    "#09318D",
+    "#FC734D"
+   ],
+   "ten_mau": [
+    "đen",
+    "xanh",
+    "cam"
+   ],
+   "mau": [
+    {
+     "hex": "#02070A",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#02060A",
+     "t_hien": 5.25,
+     "hang": 0,
+     "cot": 0,
+     "khung_bang_chung": "bang-chung/7704544618507160840/bo2-o00-t05.25.png",
+     "ten_noi": "đen",
+     "vai_tro": "nen"
+    },
+    {
+     "hex": "#09318D",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#09308E",
+     "t_hien": 5.5,
+     "hang": 0,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7704544618507160840/bo2-o01-t05.25.png",
+     "ten_noi": "xanh",
+     "vai_tro": "chu"
+    },
+    {
+     "hex": "#FC734D",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#FC714D",
+     "t_hien": 6.75,
+     "hang": 1,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7704544618507160840/bo2-o11-t05.25.png",
+     "ten_noi": "cam",
+     "vai_tro": "nhan"
+    }
+   ],
+   "bang_chung": "bang-chung/7704544618507160840/bo2-t06.75.png",
+   "loi_luc_do": "Đen và xanh trông rất gọn gàng",
+   "the_khong_noi": [],
+   "ten_bo": "Đen - Xanh - Cam",
+   "tieu_de": "Khi thiết kế website dùng 2 màu dịu và để một màu nổi bật làm thiết k...",
+   "ngay": ""
+  },
+  {
+   "video_id": "7704544618507160840",
+   "bo_goc": 3,
+   "thu_tu": 3,
+   "t_bat_dau": 9.75,
+   "t_ket_thuc": 14.0,
+   "so_the": 3,
+   "tap_hex": [
+    "#09318D",
+    "#FCFFFF",
+    "#FD91CC"
+   ],
+   "ten_mau": [
+    "xanh",
+    "trắng",
+    "hồng"
+   ],
+   "mau": [
+    {
+     "hex": "#09318D",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#09308E",
+     "t_hien": 9.75,
+     "hang": 0,
+     "cot": 0,
+     "khung_bang_chung": "bang-chung/7704544618507160840/bo3-o00-t09.75.png",
+     "ten_noi": "xanh",
+     "vai_tro": "nen"
+    },
+    {
+     "hex": "#FCFFFF",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#FCFEFE",
+     "t_hien": 10.5,
+     "hang": 0,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7704544618507160840/bo3-o01-t09.75.png",
+     "ten_noi": "trắng",
+     "vai_tro": "chu"
+    },
+    {
+     "hex": "#FD91CC",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#FD91CC",
+     "t_hien": 12.25,
+     "hang": 1,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7704544618507160840/bo3-o11-t09.75.png",
+     "ten_noi": "hồng",
+     "vai_tro": "nhan"
+    }
+   ],
+   "bang_chung": "bang-chung/7704544618507160840/bo3-t12.25.png",
+   "loi_luc_do": "Xanh dư đậm và trắng, một sự kết hợp an toàn",
+   "the_khong_noi": [],
+   "ten_bo": "Xanh - Trắng - Hồng",
+   "tieu_de": "Khi thiết kế website dùng 2 màu dịu và để một màu nổi bật làm thiết k...",
+   "ngay": ""
+  }
+ ],
+ "the_khong_noi": [],
+ "thieu_the": [],
+ "lech_hue": []
+}

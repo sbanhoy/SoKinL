@@ -1,0 +1,299 @@
+{
+ "video_id": "7705299793668574472",
+ "mau_noi": [
+  {
+   "ten": "cam",
+   "ten_hien_thi": "cam",
+   "ten_noi": "Cam",
+   "chu_goc": "Cam",
+   "t_noi": 0.0,
+   "t_ket": 0.52,
+   "cau": "Cam và xanh lá rừng trông khá đẹp",
+   "cach": "goc",
+   "sua_chinh_ta": false
+  },
+  {
+   "ten": "xanh la",
+   "ten_hien_thi": "xanh lá",
+   "ten_noi": "xanh lá rừng",
+   "chu_goc": "xanh",
+   "t_noi": 0.76,
+   "t_ket": 0.82,
+   "cau": "Cam và xanh lá rừng trông khá đẹp",
+   "cach": "cum3",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "vang tuoi",
+   "ten_hien_thi": "vàng tươi",
+   "ten_noi": "vàng tươi",
+   "chu_goc": "vàng",
+   "t_noi": 2.5,
+   "t_ket": 2.72,
+   "cau": "Thêm chút vàng tươi và bạn đã biết chính xác nên nhìn vào đầu",
+   "cach": "cum2",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "den",
+   "ten_hien_thi": "đen",
+   "ten_noi": "Đen",
+   "chu_goc": "Đen",
+   "t_noi": 4.88,
+   "t_ket": 5.38,
+   "cau": "Đen và tím hơi thiếu điểm nhấn",
+   "cach": "goc",
+   "sua_chinh_ta": false
+  },
+  {
+   "ten": "tim",
+   "ten_hien_thi": "tím",
+   "ten_noi": "tím",
+   "chu_goc": "tím",
+   "t_noi": 5.62,
+   "t_ket": 5.94,
+   "cau": "Đen và tím hơi thiếu điểm nhấn",
+   "cach": "goc",
+   "sua_chinh_ta": false
+  },
+  {
+   "ten": "xanh mint",
+   "ten_hien_thi": "xanh mint",
+   "ten_noi": "xanh bạc hà",
+   "chu_goc": "xanh",
+   "t_noi": 7.42,
+   "t_ket": 7.58,
+   "cau": "Chỉ cần một chút xanh bạc hà",
+   "cach": "cum3",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "xanh thep",
+   "ten_hien_thi": "xanh thép",
+   "ten_noi": "Xanh thép",
+   "chu_goc": "Xanh",
+   "t_noi": 10.34,
+   "t_ket": 10.58,
+   "cau": "Xanh thép và xanh navy bạn có thể dừng ở đây",
+   "cach": "cum2",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "xanh navy",
+   "ten_hien_thi": "xanh navy",
+   "ten_noi": "xanh navy",
+   "chu_goc": "xanh",
+   "t_noi": 11.04,
+   "t_ket": 11.22,
+   "cau": "Xanh thép và xanh navy bạn có thể dừng ở đây",
+   "cach": "cum2",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "hong do",
+   "ten_hien_thi": "hồng đỏ",
+   "ten_noi": "hồng đỏ",
+   "chu_goc": "hồng",
+   "t_noi": 13.9,
+   "t_ket": 14.04,
+   "cau": "Nhưng hãy thêm một chút màu hồng đỏ",
+   "cach": "cum2",
+   "sua_chinh_ta": true
+  }
+ ],
+ "bo": [
+  {
+   "video_id": "7705299793668574472",
+   "bo_goc": 1,
+   "thu_tu": 1,
+   "t_bat_dau": 0.25,
+   "t_ket_thuc": 4.75,
+   "so_the": 3,
+   "tap_hex": [
+    "#015D47",
+    "#E0F354",
+    "#FD550A"
+   ],
+   "ten_mau": [
+    "cam",
+    "xanh lá",
+    "vàng tươi"
+   ],
+   "mau": [
+    {
+     "hex": "#FD550A",
+     "nguon": "nhan_in",
+     "do_tin_cay": 1.0,
+     "mau_pixel": "#FB4D01",
+     "t_hien": 0.25,
+     "hang": 0,
+     "cot": 0,
+     "khung_bang_chung": "bang-chung/7705299793668574472/bo1-o00-t00.25.png",
+     "ten_noi": "cam",
+     "sua_tu": "#FD5504",
+     "vai_tro": "nen"
+    },
+    {
+     "hex": "#015D47",
+     "nguon": "nhan_in",
+     "do_tin_cay": 1.0,
+     "mau_pixel": "#00563E",
+     "t_hien": 0.75,
+     "hang": 0,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7705299793668574472/bo1-o01-t00.25.png",
+     "ten_noi": "xanh lá",
+     "sua_tu": "#015047",
+     "vai_tro": "chu"
+    },
+    {
+     "hex": "#E0F354",
+     "nguon": "ocr",
+     "do_tin_cay": 0.76,
+     "mau_pixel": "#E2F44C",
+     "t_hien": 2.5,
+     "hang": 1,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7705299793668574472/bo1-o11-t00.25.png",
+     "ten_noi": "vàng tươi",
+     "vai_tro": "nhan"
+    }
+   ],
+   "bang_chung": "bang-chung/7705299793668574472/bo1-t02.50.png",
+   "loi_luc_do": "Cam và xanh lá rừng trông khá đẹp",
+   "the_khong_noi": [],
+   "ten_bo": "Cam - Xanh lá - Vàng tươi",
+   "tieu_de": "Thiết kế Website của bạn đã ổn rồi, nhưng chỉ cần thêm một màu nhấn t...",
+   "ngay": ""
+  },
+  {
+   "video_id": "7705299793668574472",
+   "bo_goc": 2,
+   "thu_tu": 2,
+   "t_bat_dau": 5.25,
+   "t_ket_thuc": 10.0,
+   "so_the": 3,
+   "tap_hex": [
+    "#01010D",
+    "#6331FB",
+    "#88F9C0"
+   ],
+   "ten_mau": [
+    "đen",
+    "tím",
+    "xanh mint"
+   ],
+   "mau": [
+    {
+     "hex": "#01010D",
+     "nguon": "nhan_in",
+     "do_tin_cay": 1.0,
+     "mau_pixel": "#000002",
+     "t_hien": 5.25,
+     "hang": 0,
+     "cot": 0,
+     "khung_bang_chung": "bang-chung/7705299793668574472/bo2-o00-t05.25.png",
+     "ten_noi": "đen",
+     "sua_tu": "#000002",
+     "vai_tro": "nen"
+    },
+    {
+     "hex": "#6331FB",
+     "nguon": "ocr",
+     "do_tin_cay": 0.55,
+     "mau_pixel": "#5A22FA",
+     "t_hien": 5.75,
+     "hang": 0,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7705299793668574472/bo2-o01-t05.25.png",
+     "ten_noi": "tím",
+     "vai_tro": "chu"
+    },
+    {
+     "hex": "#88F9C0",
+     "nguon": "ocr",
+     "do_tin_cay": 0.76,
+     "mau_pixel": "#7FFABE",
+     "t_hien": 7.5,
+     "hang": 1,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7705299793668574472/bo2-o11-t05.25.png",
+     "ten_noi": "xanh mint",
+     "vai_tro": "nhan"
+    }
+   ],
+   "bang_chung": "bang-chung/7705299793668574472/bo2-t07.50.png",
+   "loi_luc_do": "Đen và tím hơi thiếu điểm nhấn",
+   "the_khong_noi": [],
+   "ten_bo": "Đen - Tím - Xanh mint",
+   "tieu_de": "Thiết kế Website của bạn đã ổn rồi, nhưng chỉ cần thêm một màu nhấn t...",
+   "ngay": ""
+  },
+  {
+   "video_id": "7705299793668574472",
+   "bo_goc": 3,
+   "thu_tu": 3,
+   "t_bat_dau": 10.5,
+   "t_ket_thuc": 16.0,
+   "so_the": 3,
+   "tap_hex": [
+    "#072D59",
+    "#DBF2FC",
+    "#FD6E88"
+   ],
+   "ten_mau": [
+    "xanh thép",
+    "xanh navy",
+    "hồng đỏ"
+   ],
+   "mau": [
+    {
+     "hex": "#DBF2FC",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#DCF4FC",
+     "t_hien": 10.5,
+     "hang": 0,
+     "cot": 0,
+     "khung_bang_chung": "bang-chung/7705299793668574472/bo3-o00-t10.50.png",
+     "ten_noi": "xanh thép",
+     "vai_tro": "nen"
+    },
+    {
+     "hex": "#072D59",
+     "nguon": "nhan_in",
+     "do_tin_cay": 1.0,
+     "mau_pixel": "#021F50",
+     "t_hien": 11.0,
+     "hang": 0,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7705299793668574472/bo3-o01-t10.50.png",
+     "ten_noi": "xanh navy",
+     "sua_tu": "#072059",
+     "vai_tro": "chu"
+    },
+    {
+     "hex": "#FD6E88",
+     "nguon": "ocr",
+     "do_tin_cay": 0.55,
+     "mau_pixel": "#FB5D7B",
+     "t_hien": 13.75,
+     "hang": 1,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7705299793668574472/bo3-o11-t10.50.png",
+     "ten_noi": "hồng đỏ",
+     "vai_tro": "nhan"
+    }
+   ],
+   "bang_chung": "bang-chung/7705299793668574472/bo3-t13.75.png",
+   "loi_luc_do": "Xanh thép và xanh navy bạn có thể dừng ở đây",
+   "the_khong_noi": [],
+   "ten_bo": "Xanh thép - Xanh navy - Hồng đỏ",
+   "tieu_de": "Thiết kế Website của bạn đã ổn rồi, nhưng chỉ cần thêm một màu nhấn t...",
+   "ngay": ""
+  }
+ ],
+ "the_khong_noi": [],
+ "thieu_the": [],
+ "lech_hue": []
+}

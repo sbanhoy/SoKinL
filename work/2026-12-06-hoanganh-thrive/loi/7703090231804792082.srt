@@ -1,0 +1,32 @@
+1
+00:00:00,000 --> 00:00:06,280
+Hôm nay mình có yêu cầu làm website để tự động hóa quy trình báo giá và xuất phai báo giá cho một sửa sản xuất bằng dính tại Hà nội
+
+2
+00:00:06,280 --> 00:00:08,040
+Nhươi là khách hàng chỉ cần vào trang web
+
+3
+00:00:08,040 --> 00:00:08,880
+Trọn sản phẩm
+
+4
+00:00:08,880 --> 00:00:11,360
+Và ghi số lượng website sẽ tự động tình giá ngay lập tức
+
+5
+00:00:11,360 --> 00:00:14,240
+Qua tình năng báo giá nhanh và khách hàng có thể xuất phai báo giá đó
+
+6
+00:00:30,000 --> 00:00:31,360
+Và đây chính là thành quả của mình
+
+7
+00:00:31,360 --> 00:00:32,360
+Sau một tuần làm việc
+
+8
+00:01:00,000 --> 00:01:05,360
+Hãy subscribe cho kênh Ghiền Mì Gõ Để không bỏ lỡ những video hấp dẫn
+

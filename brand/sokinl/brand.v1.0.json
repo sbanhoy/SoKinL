@@ -1,0 +1,106 @@
+{
+  "name": "SoKinL Studio",
+  "tagline": "Create • Automate • Inspire",
+  "version": "1.0.0",
+  "updated": "2026-11-14",
+  "colors": {
+    "blue": "#003DD8",
+    "sky": "#0295FC",
+    "violet": "#7328F8",
+    "spark": "#FC9A10",
+    "navy": "#001E8B",
+    "slate": "#6A7B90",
+    "ink": "#060D2B",
+    "paper": "#F6F9FF"
+  },
+  "gradient": ["#0295FC", "#003DD8", "#7328F8"],
+  "fonts": {
+    "display": {
+      "family": "Be Vietnam Pro",
+      "weight": 800,
+      "file": "fonts/BeVietnamPro-ExtraBold.ttf",
+      "license_file": "fonts/OFL-BeVietnamPro.txt",
+      "license": "OFL 1.1",
+      "source": "https://github.com/google/fonts/tree/main/ofl/bevietnampro"
+    },
+    "body": {
+      "family": "Be Vietnam Pro",
+      "weight": 500,
+      "file": "fonts/BeVietnamPro-Medium.ttf",
+      "license_file": "fonts/OFL-BeVietnamPro.txt",
+      "license": "OFL 1.1",
+      "source": "https://github.com/google/fonts/tree/main/ofl/bevietnampro"
+    },
+    "condensed": {
+      "family": "Anton",
+      "weight": 400,
+      "file": "fonts/Anton-Regular.ttf",
+      "license_file": "fonts/OFL-Anton.txt",
+      "license": "OFL 1.1",
+      "source": "https://github.com/google/fonts/tree/main/ofl/anton",
+      "note": "Chỉ dùng chữ in hoa tiêu đề ≥ 64 px. Đã kiểm bằng fontTools: đủ 100% dấu tiếng Việt (bộ 78 ký tự dựng sẵn) — không dùng cho thân bài vì dấu sát nhau ở cỡ nhỏ."
+    }
+  },
+  "logo": {
+    "source": "logo-goc.webp",
+    "full": "logo-full.png",
+    "icon": "logo-icon.png",
+    "icon_white": "logo-icon-white.png",
+    "safe_space": "≥ 0.5 × chiều cao chữ S quanh logo; không đặt chữ trong vùng đó",
+    "min_width_px": {"full": 480, "icon": 48}
+  },
+  "themes": {
+    "claude": {
+      "bg": "#E3DACC",
+      "fg": "#141413",
+      "accent": "#D97757",
+      "source": "https://claude.com/ (nền kem #E3DACC, mực #141413, starburst #D97757 đo từ CSS/HTML trang chính thức 14/11/2026)",
+      "contrast_fg_bg": 13.31,
+      "contrast_accent_bg": 2.25,
+      "accent_rule": "accent chỉ dùng cho chữ ≥ 40 px hoặc đồ hoạ; chữ nhỏ trên nền kem dùng fg"
+    },
+    "deepseek": {
+      "bg": "#FFFFFF",
+      "fg": "#0F0F0F",
+      "accent": "#4D6BFE",
+      "source": "https://www.deepseek.com/ (CSS chính thức: #4D6BFE, chữ #0F0F0F, nền #FFFFFF; logo cá voi #4C68FC đo từ favicon)",
+      "contrast_fg_bg": 19.17,
+      "contrast_accent_bg": 4.33,
+      "accent_rule": "accent chỉ dùng cho chữ ≥ 40 px hoặc đồ hoạ"
+    }
+  },
+  "contrast": {
+    "spark_on_ink": 8.88,
+    "white_on_ink": 19.09,
+    "navy_on_paper": 12.78,
+    "slate_on_paper": 4.11,
+    "rule": "slate chỉ cho chữ ≥ 19 px hoặc nhãn ngắn; chữ nhỏ trên nền sáng dùng navy (12.78:1)"
+  },
+  "motion": {
+    "ease_out": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "ease_in": "cubic-bezier(0.7, 0, 0.84, 0)",
+    "enter_frames": 14,
+    "exit_frames": 8,
+    "stagger_frames": 2,
+    "punch_in_max": 1.03,
+    "text_enter": "blur 12→0 px + scale 1.08→1 + y 24→0, stagger từng chữ",
+    "transition": "pixel wipe: các ô vuông xanh (motif từ logo) quét chéo 12–16 khung; KHÔNG chớp trắng",
+    "glow": "chữ nhấn = lõi trắng + quầng sky #0295FC nhiều lớp (blur 8/24/48); nhấn mạnh nhất dùng quầng spark",
+    "grade": "da ấm nhẹ; nền sau người (dùng matte) tối còn ~0.7 + blur 6 px; vignette 0.3; grain 0.05",
+    "captions": "Be Vietnam Pro 800, hiện từng chữ, chữ đang nói tô spark + scale 1.06, viền tối mảnh; y 1290–1420",
+    "safe": "không đặt chữ ở y < 170 (thanh TikTok) và x > 930 khi y > 900 (cột nút)"
+  },
+  "motif": "4 ô vuông pixel xanh của logo: dùng làm chuyển cảnh, gạch đầu dòng, hạt trang trí; KHÔNG dùng hình trang trí lạ ngoài motif này",
+  "measured": {
+    "logo": {
+      "file": "logo-goc.webp",
+      "size": "1536×1024",
+      "blue": "#003CD8",
+      "sky": "#0070FC→#0196FF",
+      "violet": "#8C48FC (điểm sáng nhất của dải)",
+      "spark": "#FC9C10",
+      "navy": "#001C80",
+      "note": "Mã token ở trên là mã chuẩn của brief (làm tròn từ phép đo); sai lệch ≤ 3/255 mỗi kênh"
+    }
+  }
+}

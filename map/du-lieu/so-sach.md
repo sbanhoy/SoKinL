@@ -1,6 +1,6 @@
 ---
 loai: du-lieu
-cap_nhat: 2026-11-27
+cap_nhat: 2026-12-08
 nguon: ls và head các file sổ trong $WS/.agents/state (25/11), kế hoạch v3 §6, AGENTS.md v3 §10, sổ chi Fable dựng 26/11 (P2.0)
 chu_so_huu: claude-chi-huy
 ---

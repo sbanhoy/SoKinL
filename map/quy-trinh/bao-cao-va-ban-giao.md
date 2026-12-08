@@ -1,6 +1,6 @@
 ---
 loai: quy-trinh
-cap_nhat: 2026-11-28
+cap_nhat: 2026-12-08
 nguon: $WS/AGENTS.md §0, §10, §13.2; $WS/.agents/result.schema.json; $WS/.agents/PROTOCOL.md §3, §6; $WS/.agents/WORKER.md; ghi chú 28/11: chuyển luật auto-archive house-review từ AGENTS.local.md trước khi dọn
 chu_so_huu: claude-team-pc
 ---

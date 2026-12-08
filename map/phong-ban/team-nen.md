@@ -1,6 +1,6 @@
 ---
 loai: phong-ban
-cap_nhat: 2026-11-27
+cap_nhat: 2026-12-08
 nguon: plan docs/superpowers/plans/2026-11-27-sokinl-tu-chay.md mục 1, 4, 5 + progress P0.7, P2.3a (anh duyệt 26/11); đọc tools/brain/team-run.sh 27/11; $WS/.agents/roles/team-nen/CARD.md
 chu_so_huu: chi-huy
 ---
@@ -31,7 +31,7 @@ Người quyết hằng ngày khi anh không mở chat. Thẻ vai `$WS/.agents/r
 |---|---|---|
 | 1 | 05:30 | Kế hoạch ngày từ `NOW.md` + mốc [[lo-trinh]] |
 | 2 | 09:00 | Phiếu + nghiệm thu |
-| 3 | 14:00 | Nghiệm thu + gỡ fail2 |
+| 3 | 14:00 | Gỡ fail2 (không có fail2 thì nghiệm thu) |
 | 4 | 21:00 | Phiếu + nghiệm thu |
 | 5 | 22:30 | Duyệt ký ức |
 | 6 | dự trữ | fail2 hoặc sự cố |
@@ -52,7 +52,7 @@ Người quyết hằng ngày khi anh không mở chat. Thẻ vai `$WS/.agents/r
 
 ## Công tắc
 - `.agents/BRAIN_OFF` tắt trực ca, Team nền và Fable; `.agents/STOP` dừng hết.
-- Lệch cần sửa (đọc 27/11): `team-run.sh` kiểm `.agents/state/BRAIN_OFF`, còn tick và `NOW.md` kiểm `.agents/BRAIN_OFF`. Tới khi sửa, muốn tắt chắc thì tạo cả hai file.
+- `team-run.sh` và `team-tick.mjs` đều kiểm cả 3 file `.agents/BRAIN_OFF`, `.agents/state/BRAIN_OFF`, `.agents/STOP` (lệch cũ đã vá, kiểm 08/12). `team-tick.mjs` chỉ đọc 1 ghi chú map: `map/kenh/lo-trinh.md` ở lượt 05:30.
 
 Liên quan: [[chi-huy]], [[r0-r3]], [[lich-chay]].
 

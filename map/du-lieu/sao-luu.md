@@ -1,6 +1,6 @@
 ---
 loai: du-lieu
-cap_nhat: 2026-11-27
+cap_nhat: 2026-12-08
 nguon: tools/itops/backup.sh, tools/backup-to-drive.sh, tools/itops/retention.sh, tools/gdrive/backup-client.mjs, launchctl (25/11), kế hoạch v3 §7.4–7.5, task p04b-drive-api-2711
 chu_so_huu: claude-chi-huy
 ---

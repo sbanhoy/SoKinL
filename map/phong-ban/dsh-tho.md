@@ -1,6 +1,6 @@
 ---
 loai: phong-ban
-cap_nhat: 2026-11-27
+cap_nhat: 2026-12-08
 nguon: E:\AI\Claude\CLAUDE.md; $WS/AGENTS.md §0, §0.1, §10; plan docs/superpowers/plans/2026-11-27-sokinl-tu-chay.md mục 3 (anh duyệt 26/11); $WS/.agents/CMDCODE-PROVIDER.md; .agents/MODEL-ROUTING.md
 chu_so_huu: claude-team-pc
 ---

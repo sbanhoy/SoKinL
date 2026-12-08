@@ -1,6 +1,6 @@
 ---
 loai: cong-cu
-cap_nhat: 2026-11-28
+cap_nhat: 2026-12-08
 nguon: kiểm Mac 25/11 (~/claude-bridge, tools/studio-ci, tools/gsap-gate); gate-lock.json, fallback-result.mjs, AGENTS.md §10 (26/11); CLAUDE.md (PC), kế hoạch v3 mục 3.6 và 6; plan sokinl-tu-chay mục 3 "CI" (27/11, cổng fable-gate + anthropic-boundary); ghi chú 28/11: chuyển cổng kit G0-G3 + đường vòng web_search từ AGENTS.local.md trước khi dọn
 chu_so_huu: chi-huy
 ---
@@ -27,7 +27,7 @@ bash ~/claude-bridge/verify-task.sh <task-id> [--only N]
 - Cầu giao việc: `~/claude-bridge/run-task.sh` (đã gắn fallback-result, ledger-sync, token-log). `result-check` chạy gián tiếp qua `fallback-result.mjs`: RESULT sai khung thì đổi tên `RESULT.invalid.json`, thay bằng RESULT `failed` (kiểm 26/11). Xem schema RESULT v2 `$WS/.agents/result.schema.json`.
 
 ## Bộ kiểm studio
-- `$WS/tools/studio-ci/`: `ci.sh`, `release.sh`, `rollback.sh`, `checks/` (41 file `check-*.mjs`), `known-debt.json`.
+- `$WS/tools/studio-ci/`: `ci.sh`, `release.sh`, `rollback.sh`, `checks/` (40 file `check-*.mjs`, thêm `_tmp.mjs` và `fixtures/`), `known-debt.json`.
 ```bash
 bash tools/studio-ci/ci.sh --base http://127.0.0.1:4317 --home /
 node tools/studio-ci/checks/check-publish-gate.mjs        # cổng duyệt đăng YouTube

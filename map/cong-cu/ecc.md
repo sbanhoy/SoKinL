@@ -1,6 +1,6 @@
 ---
 loai: cong-cu
-cap_nhat: 2026-11-27
+cap_nhat: 2026-12-08
 nguon: docs/research/dsh-ecc-hooks-0.2.2.md; ~/ECC (commit c05b2d6, v2.2.3) hooks/hooks.json + hooks.metadata.json; tools/dsh-ecc/*; dsh 0.2.2-rc.5 docs/subsystems/tools.md + dsh-tool-fs/README.md; check p43; check p45 + chạy thật 27/11/2026
 chu_so_huu: chi-huy
 ---
@@ -74,7 +74,7 @@ Không sửa `cordis.yml` (DSH tự ghi lại `[]` mỗi lần boot).
 ## Kho nhớ (P3.3, 27/11)
 
 Bọc CLI của `~/ECC` bằng `tools/brain/ecc.sh` (đặt `ECC_MEMORY_HARNESS=sokinl` mặc định, thiếu
-`~/ECC` thì exit 2). **Vì sao không `npm i -g`:** bản `-g` cần mạng + ghi ngoài workspace, còn
+`~/ECC` thì exit 2; ngoại lệ `memory index` gọi thẳng `tools/brain/ecc-index.mjs` để sinh `.ecc/memory/INDEX.md` vì ECC 2.2.3 không có lệnh đó). **Vì sao không `npm i -g`:** bản `-g` cần mạng + ghi ngoài workspace, còn
 `~/ECC` đã có sẵn commit `c05b2d6`; bọc bằng script giữ đường cập nhật một chỗ, task nào cũng gọi
 được mà không đụng `PATH` của máy.
 

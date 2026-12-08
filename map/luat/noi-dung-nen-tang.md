@@ -1,6 +1,6 @@
 ---
 loai: luat
-cap_nhat: 2026-11-25
+cap_nhat: 2026-12-08
 nguon: plans/claudeteam-th-suy-ngh-polished-fox.md §0, §1b, §8; CLAUDE.md luật an toàn 4
 chu_so_huu: anh-long
 ---
@@ -21,7 +21,7 @@ chu_so_huu: anh-long
 
 ## Nhãn AI
 - Bắt buộc gắn nhãn nội dung tổng hợp theo từng nền tảng.
-- `tools/youtube/upload.mjs` thiếu cờ `containsSyntheticMedia` (kiểm 25/11: `grep -c` = 0, chưa vá). Phải vá trước video đầu. Nghiệm thu: `grep -c containsSyntheticMedia` ≥1.
+- `tools/youtube/upload.mjs` đã gắn cờ `status.containsSyntheticMedia` (mặc định bật, tắt bằng `--no-ai-label`); `tools/youtube/upload.test.mjs` 21/21 xanh (kiểm 08/12). Còn chạy thật trên video đầu.
 - Ảnh AI gắn tem "ảnh minh hoạ". Cấm dựng giả giao diện app thật.
 - Logo sản phẩm được nhắc: được dùng bản thật theo các điều kiện ở CLAUDE.md (anh quyết 14/11), không dùng làm nhận diện kênh.
 

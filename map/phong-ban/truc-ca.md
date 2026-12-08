@@ -1,6 +1,6 @@
 ---
 loai: phong-ban
-cap_nhat: 2026-11-27
+cap_nhat: 2026-12-08
 nguon: plan docs/superpowers/plans/2026-11-27-sokinl-tu-chay.md mục 1, 3, 4 (anh duyệt 26/11); $WS/.agents/roles/truc-ca/CARD.md; .agents/decisions/schema.json; tools/brain/tick.mjs
 chu_so_huu: chi-huy
 ---
@@ -8,9 +8,9 @@ chu_so_huu: chi-huy
 
 Người phán đoán thường ngày khi không ai mở chat. Thẻ vai `$WS/.agents/roles/truc-ca/CARD.md` là nguồn thật cho luật chi tiết; ghi chú này chỉ tóm tắt.
 
-## Trạng thái (27/11)
-- Chưa chạy thật. Tick đang chạy shadow (`com.sokinl.tick`, 10 phút/lần), chỉ ghi việc "lẽ ra đã làm", chưa gọi trực ca.
-- S0 shadow 5-7/12. L1 9/12: bỏ `--shadow` cho việc R0-R1.
+## Trạng thái (08/12)
+- Trực ca chưa chạy thật: `tick.mjs` vẫn chỉ có chế độ `--shadow` (`com.sokinl.tick`, 10 phút/lần), chỉ ghi hành động shadow `goi-truc-ca`, chưa gọi trực ca.
+- Từ 06/12, khi `s0.json` có `ket_thuc`, `tick.mjs` tách tiến trình `team-tick.mjs tick` (R0-R1 thật, R2/R3a shadow). L1 9/12: dự kiến bỏ `--shadow` cho việc R0-R1.
 
 ## Là gì
 - Cùng DSH và cùng model với [[dsh-tho]], nhưng vai khác: giao việc và phán đoán, không thi công lớn.

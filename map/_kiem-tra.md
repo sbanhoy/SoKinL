@@ -1,6 +1,6 @@
 ---
 loai: kiem-tra
-cap_nhat: 2026-11-26
+cap_nhat: 2026-12-08
 nguon: đối chiếu toàn bộ ghi chú với plans/claudeteam-th-suy-ngh-polished-fox.md và E:\AI\Claude\CLAUDE.md
 chu_so_huu: claude-team-pc
 ---
@@ -27,13 +27,13 @@ Ghi chú này liệt kê ngắn những gì đã sửa ở lượt kiểm, và n
   - `may-launchd`: SRE không canh cổng 4318 (Flow đã chết). Ca đêm, brief ghi rõ là kế hoạch, chưa cài.
   - `giao-viec-dsh`, `vung-cam`: thư mục `gates/` mới là dự kiến, bộ kiểm hiện ở `checks/`.
 - Mâu thuẫn đã thống nhất: giao song song 3–4 phiên DSH nếu `write_scope` không giao nhau (`chi-huy`). Số giây footage chatgpt-wallet 181 s theo kế hoạch (`engine-footage-f1`, `day-chuyen-video`, `o-dia-va-don-dep`). Đường dẫn `tools/core/render-lock.sh` (`su-co-thuong-gap`). Vị trí `data/company` (`cau-truc-ws`, `house`, `vung-cam`). Tên "Claude PC" (`pro-ca-nhan`, `thu-tu-uu-tien`). P07 và `b03181e` (`dsh-tho`). Script `p03-sync-env.sh` dùng một lần (`su-co-thuong-gap`). Mục tiêu 72 giờ ghi là mục tiêu (`chi-huy`).
-- Vùng cấm: không lệnh nào trỏ vào RM hay `skills/minimal-talking-head` ngoài việc ghi là cấm.
+- Vùng cấm (kiểm 25/11): không lệnh nào trỏ vào RM hay `skills/minimal-talking-head` ngoài việc ghi là cấm. **Đổi từ 01/12:** AGENTS §16 cho Claude Team (toàn quyền) và Pro (theo việc giao) ghi skill, nên [[dsh-talking-head]] có lệnh trỏ vào skill (cổng D1 `checks/check-d1.sh`, bộ kiểm `checks/`), hợp lệ. DSH và Gem vẫn không ghi vào đó. RM vẫn chỉ được ghi là cấm (đối chiếu lại 08/12).
 
 ## Còn chưa xác minh
 - ~~Nội dung trích từ `PROTOCOL.md`, `AGENTS.md`, `WORKER.md`, `MODEL-ROUTING.md`.~~ Đã đối chiếu 26/11 (Claude Mac tầng 2). Bậc R2 khớp PROTOCOL §2. Meta task: khối `<!-- meta -->`, `khoá=giá trị`. Ngưỡng chat ở AGENTS §0.2 mục 5 (không phải §13). Đã sửa `giao-viec-dsh`, `bao-cao-va-ban-giao`, `dsh-tho`, `chi-huy`, `mo-phien-tang-2`, `cau-claude-bridge`, `kiem-chat-luong`, `tong-quan-may`, `cau-truc-ws`, `lo-trinh` (khoá băm phủ bộ kiểm trong `$WS`, không phủ `~/claude-bridge/checks/*.py`; `result-check` chạy qua `fallback-result`; DSH không có nấc lên model; `lech_spec` bắt buộc theo WORKER).
 - Các mã commit (`b03181e`, `d51d336`, `766f746`, `f2696de`, `ce33aee`...) và số liệu đo trên Mac ngày 25/11.
 - Claude Code đã cài trên Mac hay chưa, và `CLAUDE.md` (PC) chưa được sửa theo kế hoạch §7.5.
-- ~~Tên "Claude PC" trong AGENTS.md §16 có đúng là Pro cá nhân không.~~ Đã kiểm 25/11: đúng (lệnh gốc 20/11). Thử nghiệm 25/11: agent Haiku chỉ đọc bản đồ trả lời đúng 8/8 câu nhận việc.
+- ~~Tên "Claude PC" trong AGENTS.md §16 có đúng là Pro cá nhân không.~~ Đã kiểm 25/11: đúng (lệnh gốc 20/11). Từ 01/12 §16 ghi thẳng «Claude Team» và «Claude Pro cá nhân». Thử nghiệm 25/11: agent Haiku chỉ đọc bản đồ trả lời đúng 8/8 câu nhận việc.
 - Bậc rủi ro của việc tạo file `STOP`.
 - Vị trí chính xác `data/company`.
 - Số video cũ trên kênh Robert Kin cần xử lý.

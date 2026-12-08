@@ -1,7 +1,7 @@
 ---
 loai: du-lieu
-cap_nhat: 2026-11-26
-nguon: kế hoạch SoKinL v3 §7, ~/cleanup-2026-11-25.log, ~/claude-bridge/don-o-2511.sh, báo cáo đo ổ 24/11, df 25/11
+cap_nhat: 2026-12-08
+nguon: kế hoạch SoKinL v3 §7, ~/cleanup-2026-11-25.log, ~/claude-bridge/don-o-2511.sh, báo cáo đo ổ 24/11, df 25/11; đối chiếu 08/12: tools/disk-clean/disk-clean.sh + apply.mjs vẫn chặn vùng cấm skills/minimal-talking-head (cấm xoá)
 chu_so_huu: claude-chi-huy
 ---
 

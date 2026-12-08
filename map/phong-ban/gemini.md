@@ -19,7 +19,8 @@ chu_so_huu: anh-long
 - Phiếu đầu: GEM-01 báo cáo vault Obsidian `map/`, đích "cả hệ thống của anh đều dùng Obsidian" (xong 08/12, chỉ huy kiểm 4 phát hiện đúng).
 - Gem chạy trong Gemini.app trên Mac. Gemini CLI `gemini -p` bị Google chặn (`UNSUPPORTED_CLIENT`, 08/12), nên không giao tự động qua CLI; nhịp giao/nhận ghi ở `.agents/inbox/gem/README.md`.
 - Chỉ huy tự kiểm bằng chứng của Gem; không tin chữ "xong".
-- AGENTS.md §0.1 chưa ghi ngoại lệ này (chờ anh sửa hoặc duyệt cho chỉ huy sửa).
+- AGENTS.md §0.1 đã ghi ngoại lệ này (commit `a6c9b0b`, anh duyệt 08/12).
+- GEM-06 (08/12): chẩn đoán 12 ca DSH hỏng, chỉ đọc `.agents/runs/`, đề xuất sửa phiếu mẫu; chỉ huy kiểm và áp, sửa WORKER/bộ kiểm đi qua EVOLVE.
 
 ## Điều cấm
 - KHÔNG dùng tài khoản sở hữu kênh YouTube.

@@ -1,7 +1,7 @@
 ---
 loai: cong-cu
-cap_nhat: 2026-12-07
-nguon: lời anh Long 01/12/2026; E:\AI\Claude\jobs\ (status.md từng việc); HANDOFF.md của skill (vùng §16); hop-viec\
+cap_nhat: 2026-12-08
+nguon: lời anh Long 01/12/2026; E:\AI\Claude\jobs\ (status.md từng việc); HANDOFF.md của skill (vùng §16); hop-viec\; đối chiếu 08/12 với SKILL.md P3 bước 4, render/p3l2_render.sh, checks/check-d1.sh, skill_knowledge/17 hieu ung B-roll.md, AGENTS.md §0.1/§16
 chu_so_huu: claude-pc-pro
 ---
 # dsh-talking-head: anh Long đang training AI (3 luồng, 1 skill)
@@ -51,7 +51,7 @@ chu_so_huu: claude-pc-pro
 - Ghi rõ việc thuộc luồng 1, 2 hay 3 trong đề bài và báo cáo.
 - Mỗi luồng ghi vào thư mục việc của mình. Chưa được anh duyệt thì không đưa luật của luồng 2, 3 vào luật nhánh gốc.
 - `SKILL.md`: mỗi lúc một phiên sửa, giữ bản cũ bằng hậu tố.
-- Chỉ huy: Claude Team. Pro là worker. DSH không ghi vào thư mục skill, xem [[vung-cam]] và [[pro-ca-nhan]].
+- Chỉ huy: Claude Team. Pro là worker. DSH và Gem (Gemini worker, AGENTS §0.1) không ghi vào thư mục skill, xem [[vung-cam]], [[pro-ca-nhan]], [[gemini]].
 - Mức bàn giao Pro → Team, việc nào đủ, việc nào thiếu: [[ban-do-viec-ban-giao]].
 
 ## Hai cổng máy (anh Long duyệt 08/12/2026)

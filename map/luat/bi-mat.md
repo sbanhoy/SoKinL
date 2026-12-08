@@ -1,6 +1,6 @@
 ---
 loai: luat
-cap_nhat: 2026-11-27
+cap_nhat: 2026-12-08
 nguon: $WS/.agents/PROTOCOL.md §9; $WS/AGENTS.md §5; E:\AI\Claude\CLAUDE.md (Bài học bí mật, luật 10-11); plan docs/superpowers/plans/2026-11-27-sokinl-tu-chay.md P0.1 + mục 3 (anh duyệt 26/11); đầu file tools/lib/secrets.mjs, secrets.sh
 chu_so_huu: claude-team-pc
 ---

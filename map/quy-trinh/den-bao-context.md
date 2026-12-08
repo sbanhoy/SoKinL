@@ -1,6 +1,6 @@
 ---
 loai: quy-trinh
-cap_nhat: 2026-11-28
+cap_nhat: 2026-12-08
 nguon: $WS/AGENTS.md §11 (bản đầy đủ trước 28/11, lưu ở .agents/backup/agents-chuan-7-khu-20261128/AGENTS.md.bak); $WS/tools/ctx-meter.sh
 chu_so_huu: chi-huy
 ---

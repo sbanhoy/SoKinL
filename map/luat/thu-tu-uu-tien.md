@@ -1,6 +1,6 @@
 ---
 loai: luat
-cap_nhat: 2026-11-25
+cap_nhat: 2026-12-08
 nguon: $WS/AGENTS.md (dòng đầu, §0, §8); $WS/.agents/PROTOCOL.md §10
 chu_so_huu: claude-team-pc
 ---
@@ -24,8 +24,8 @@ chu_so_huu: claude-team-pc
 - Tài liệu chết ở `.agents/_archive/` (có `INDEX.md`). Không dùng.
 
 ## Lệch cần biết
-- Tên "Claude PC" trong `AGENTS.md` §0 = Claude Team chỉ huy ([[chi-huy]]). §16 trước ghi "Claude PC" cho bên giữ `minimal-talking-head` (gốc là lệnh anh 20/11 dành cho Claude cá nhân); anh duyệt đổi chữ 25/11, commit `28901c7`: nay §16 ghi **Claude Pro cá nhân** ([[pro-ca-nhan]]).
+- Chữ "Claude PC" cũ trong `AGENTS.md` §0 = Claude Team chỉ huy ([[chi-huy]]); §0 nay không còn chữ này. §16 trước ghi "Claude PC" cho bên giữ `minimal-talking-head` (gốc là lệnh anh 20/11 dành cho Claude cá nhân); anh duyệt đổi chữ 25/11, commit `28901c7`: nay §16 ghi **Claude Pro cá nhân** ([[pro-ca-nhan]]).
 - `MODEL-ROUTING.md` ghi mọi role = DeepSeek V4.1 Flash. Kế hoạch ghi tầng model Opus/Sonnet cho Claude. Hai thứ khác phạm vi: file kia chỉ nói về DSH ([[dsh-tho]]), kế hoạch nói về Claude ([[chi-huy]]).
-- Chỉ huy sau 25/11: kế hoạch v3 chốt Claude Team là chỉ huy duy nhất. `AGENTS.md` §0 nói bên điều phối ở PC, Claude trên Mac làm tại chỗ khi PC giao ([[tang-2-claude-mac]]).
+- Chỉ huy sau 25/11: kế hoạch v3 chốt Claude Team là chỉ huy duy nhất; `AGENTS.md` §0 nay gọi là **cầm gậy** (chỉ huy chat, DSH trực ca). Bảng `.agents/PROTOCOL.md` §1 vẫn còn chữ cũ "Claude PC điều phối; Claude Mac làm tại chỗ khi PC giao" ([[tang-2-claude-mac]]).
 
 Bảng bậc rủi ro: [[r0-r3]].

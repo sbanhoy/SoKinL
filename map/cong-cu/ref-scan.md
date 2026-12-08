@@ -1,6 +1,6 @@
 ---
 loai: cong-cu
-cap_nhat: 2026-11-29
+cap_nhat: 2026-12-08
 nguon: tools/ref-scan/*.mjs + docs/research/2026-11-29-vong-*.md
 chu_so_huu: chi-huy
 ---

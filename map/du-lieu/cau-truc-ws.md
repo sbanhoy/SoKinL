@@ -1,6 +1,6 @@
 ---
 loai: du-lieu
-cap_nhat: 2026-12-01
+cap_nhat: 2026-12-08
 nguon: ls $WS (25/11), báo cáo đo ổ 24/11 (wf_da1db296), cải tổ công trường 24/11 (wf_9936725a), AGENTS.md v3
 chu_so_huu: claude-chi-huy
 ---
@@ -14,7 +14,7 @@ Luật chung: chỉ ghi vào `write_scope` của task. Ghi thư mục nào thì 
 ## Mã sống (không dời, không xoá)
 | Mục | Là gì | Ai ghi | Xoá được? |
 |---|---|---|---|
-| `AGENTS.md` | Luật v3, 247 dòng (26/11) | Chỉ sửa khi anh duyệt | Không |
+| `AGENTS.md` | Luật v3, 103 dòng (08/12) | Chỉ sửa khi anh duyệt | Không |
 | `AGENTS.local.md` | Dữ kiện riêng máy, gitignored | Quản lý | Không |
 | `sokinl-ai/` | Studio, cổng 4317, studio.kimminso.com | Một agent mỗi lúc (claim) | Không. `.npm-cache` bên trong thì được |
 | `sokinl-core/` | Engine v2 (`core.json`) | Quản lý/DSH theo task | Không |
@@ -49,7 +49,7 @@ Luật chung: chỉ ghi vào `write_scope` của task. Ghi thư mục nào thì 
 | `budget/` | Cổng gflow: `gflow_gate.py`, `budget.json` (**chứa cấu hình tiền, cấm đọc**), `spend-log.jsonl` | Cổng | Không |
 | `backups/` | 2 bản tar ~2,3 GB. **Chứa RM** | `backup.sh` | Xem [[sao-luu]] |
 | `proposals/` | `AGENTS-md-v3.md` (đã áp), `2026-11-14-v2/` | Quản lý | Giữ |
-| `inbox/` | `claude/` (lệnh đứng), `sre/`, `tg/` | Quản lý | Không |
+| `inbox/` | `claude/` (lệnh đứng), `gem/` (phiếu cho Gem), `sre/`, `tg/` | Quản lý | Không |
 | `reports/`, `handoff/` | Báo cáo, bàn giao cũ | Quản lý | Không |
 | `_archive/` | `2026-11-13`, `2026-11-25` (luật cũ đã gộp vào AGENTS v3) | Quản lý | Chỉ thêm |
 | `.locks/` | `dsh-chat-*`, `scope/`, `slots/` | `scope-claim.sh` | Không tay. Dùng `release` |

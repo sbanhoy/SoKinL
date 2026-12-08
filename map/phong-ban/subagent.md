@@ -1,6 +1,6 @@
 ---
 loai: phong-ban
-cap_nhat: 2026-11-25
+cap_nhat: 2026-12-08
 nguon: plans/claudeteam-th-suy-ngh-polished-fox.md §2; $WS/AGENTS.md §9
 chu_so_huu: claude-team-pc
 ---

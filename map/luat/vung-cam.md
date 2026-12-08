@@ -1,6 +1,6 @@
 ---
 loai: luat
-cap_nhat: 2026-12-01
+cap_nhat: 2026-12-08
 nguon: $WS/AGENTS.md §9, §14.3, §16 (bản đầy đủ trước 28/11, .agents/backup/agents-chuan-7-khu-20261128/); plans/claudeteam-th-suy-ngh-polished-fox.md §7.1; plan docs/superpowers/plans/2026-11-27-sokinl-tu-chay.md mục 3 + progress P0.3 (anh duyệt 26/11)
 chu_so_huu: anh-long
 ---

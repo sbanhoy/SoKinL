@@ -1,6 +1,6 @@
 ---
 loai: cong-cu
-cap_nhat: 2026-11-26
+cap_nhat: 2026-12-08
 nguon: kiểm Mac 25/11 (~/BAN_DO/graph, ~/claude-bridge/graph-build.sh), E:\AI\Claude\tools\graph-pull.ps1, CLAUDE.md (PC) mục đồ thị code
 chu_so_huu: chi-huy
 ---

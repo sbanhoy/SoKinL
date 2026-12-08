@@ -1,6 +1,6 @@
 ---
 loai: quy-trinh
-cap_nhat: 2026-12-01
+cap_nhat: 2026-12-08
 nguon: $WS/AGENTS.md (§12, §13.6); $WS/AGENTS.local.md (đo 28/11 trước khi dọn); $WS/.agents/backup/agents-chuan-7-khu-20261128/; .agents/task-template.md; docs/superpowers/specs/2026-11-28-chuan-harness-7-khu-design.md; phân tích system prompt Anthropic/OpenAI/Google trong docs/research/2026-11-28-tiktok-he-thong-prompt-ai.md
 chu_so_huu: chi-huy
 ---
@@ -61,7 +61,7 @@ Luật không có máy kiểm thì chỉ là lời hứa. Thêm luật mới th�
 `KHONG_THE_KIEM`, khoá theo **chuỗi** trong dòng luật, không theo số dòng: số dòng đổi mỗi lần sửa file.
 Script tự cảnh báo nếu một khoá không khớp dòng nào (khoá chết) hoặc trỏ tới bộ kiểm không tồn tại.
 
-## Ba luật trung thực, và bộ kiểm giữ chúng
+## Luật trung thực, và bộ kiểm giữ chúng
 
 29/11: ngưỡng có lúc nới lên 30.500 B khi thêm hai luật mới, rồi gộp 5 luật trung thực thành MỘT dòng
 (mỗi luật vẫn nêu tên) nên về lại **29.634 B**, trả ngưỡng về 30.000. Bài học: file luật đầy thì gộp theo họ luật trước, rồi tách mục lớn sang `map/`, đừng nới ngưỡng.
@@ -76,7 +76,7 @@ Rút từ `Misc/amp-code.md`, `Misc/docker-gordon-ai.md`, `Anthropic/claude-code
 3. **Không tường thuật việc suôn sẻ.** Build hay test xanh thì đi tiếp, không "Tuyệt vời",
    không "Bây giờ em sẽ"; chỉ nói khi lỗi hay đổi hướng.
 
-Bộ kiểm `node tools/night/checks/check-honesty-rules.mjs` (có khoá gate-lock) giữ cả ba: xoá một luật
+Bộ kiểm `node tools/night/checks/check-honesty-rules.mjs` (có khoá gate-lock) giữ cả năm luật ở `AGENTS.md` §5 (ba luật trên, cộng nhận lỗi không tự hạ và không tự bịa luật): xoá một luật
 thì nó FAIL. Đã thử thật: xoá dòng "Không tường thuật" → FAIL (1 thiếu); khôi phục → PASS.
 
 ## Mỗi dòng cấm phải có cửa cho phép

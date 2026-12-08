@@ -1,6 +1,6 @@
 ---
 loai: cong-cu
-cap_nhat: 2026-12-04
+cap_nhat: 2026-12-08
 nguon: kiểm `bash tools/skill-router.sh --stats` và `--list` 04/12/2026 (200 skill); AGENTS.md §1, §13.1, §14; anh Long lệnh 04/12 "làm map để biết còn dùng"
 chu_so_huu: chi-huy
 ---

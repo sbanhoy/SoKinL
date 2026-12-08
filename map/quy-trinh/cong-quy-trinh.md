@@ -1,6 +1,6 @@
 ---
 loai: quy-trinh
-cap_nhat: 2026-11-29
+cap_nhat: 2026-12-08
 nguon: $WS/AGENTS.md §13 (bản đầy đủ 29/11, tách khỏi always-on cho vừa ngân sách); $WS/.agents/PROTOCOL.md; $WS/.agents/WORKER.md; $WS/.agents/roles/*/CARD.md
 chu_so_huu: chi-huy
 ---

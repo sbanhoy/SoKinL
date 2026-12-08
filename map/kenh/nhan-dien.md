@@ -1,18 +1,18 @@
 ---
 loai: kenh
-cap_nhat: 2026-11-25
-nguon: $WS/brand/sokinl/brand.json (v1.2.0), BRAND.md (v1.1), kế hoạch v3 §1, khảo sát thương hiệu 24/11
+cap_nhat: 2026-12-08
+nguon: $WS/brand/sokinl/brand.json (v1.2.1), BRAND.md (v1.2, kiểm 08/12), kế hoạch v3 §1, khảo sát thương hiệu 24/11
 chu_so_huu: claude-chi-huy
 ---
 
 # Nhận diện SoKinL v1.2
 
-Nguồn thật: `$WS/brand/sokinl/brand.json`, `"version": "1.2.0"`. Đọc file đó trước khi làm đồ hoạ.
+Nguồn thật: `$WS/brand/sokinl/brand.json`, `"version": "1.2.1"` (08/12: đồng bộ font, màu giữ nguyên v1.2.0). Đọc file đó trước khi làm đồ hoạ.
 
 ## Lệch cần sửa
-- `$WS/brand/sokinl/BRAND.md` vẫn ghi **v1.1** (đã kiểm 25/11). Có thể còn nhắc cặp font Be Vietnam Pro + Anton mà anh đã chê. Agent đọc file này sẽ dùng sai font. Sửa cho khớp v1.2 và đưa diff cho anh duyệt.
+- Đã xong 08/12 (anh duyệt): `BRAND.md` nay là v1.2, trỏ `brand.json` 1.2.1; bản cũ lưu ở `BRAND.v1.1.md`.
 - Bảng `E:\AI\Claude\tham-khao\brand-2026\sokinl-brand-board-v2.webp` còn chữ "Shinhan Blue" và "studio.kimminso.com". Không chiếu trong video.
-- File lưu: `brand.v1.0.json`, `brand.v1.1.json`. Không sửa, chỉ để đối chiếu.
+- File lưu: `brand.v1.0.json`, `brand.v1.1.json`, `brand.v1.2.0.json`, `BRAND.v1.1.md`. Không sửa, chỉ để đối chiếu.
 
 ## Màu
 | Tên | Mã | Dùng |
@@ -38,7 +38,8 @@ Nguồn thật: `$WS/brand/sokinl/brand.json`, `"version": "1.2.0"`. Đọc file
 ## Font
 - Tiêu đề, thumbnail: Bricolage Grotesque 700.
 - Phụ đề, thân chữ: Onest.
-- Chữ to, chữ sau đầu: Phudu 800.
+- Chữ to, chữ sau đầu: Phudu 800 (thay Anton).
+- Video tài chính, ngân hàng cao cấp: Libre Bodoni 600; không dùng mặc định.
 - Font nằm ở `brand/sokinl/fonts/`.
 
 ## Khung hình

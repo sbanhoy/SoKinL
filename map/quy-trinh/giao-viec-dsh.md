@@ -1,6 +1,6 @@
 ---
 loai: quy-trinh
-cap_nhat: 2026-12-04
+cap_nhat: 2026-12-08
 nguon: $WS/.agents/PROTOCOL.md §3, §4; $WS/.agents/WORKER.md; $WS/.agents/task-template.md; $WS/AGENTS.md §0.1, §10; ~/claude-bridge/run-task.sh (đọc 26/11); CLAUDE.md
 chu_so_huu: claude-team-pc
 ---

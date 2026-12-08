@@ -1,6 +1,6 @@
 ---
 loai: cong-cu
-cap_nhat: 2026-12-01
+cap_nhat: 2026-12-08
 nguon: $WS/tools/vfx/footage/README.md, README-prep.md, tools/footage.ps1 (PC), kế hoạch v3 mục 3 và luật 0b
 chu_so_huu: chi-huy
 ---

@@ -1,6 +1,6 @@
 ---
 loai: he-thong
-cap_nhat: 2026-12-01
+cap_nhat: 2026-12-08
 nguon: đọc ~/claude-bridge/run-task.sh, verify-task.sh, wait-task.sh, shot.sh và ls thư mục trên Mac 25/11; gate-lock.json và AGENTS.md §10 (26/11); CLAUDE.md (PC) mục Làm việc với DSH
 chu_so_huu: Claude PC
 ---

@@ -1,6 +1,6 @@
 ---
 loai: cong-cu
-cap_nhat: 2026-11-28
+cap_nhat: 2026-12-08
 nguon: $WS/AGENTS.md §14 (bản đầy đủ trước 28/11); $WS/sokinl-core/core.json, sokinl-core/README.md, kien-truc/HANDOFF.md (PC) mục 3.8, sokinl-ai/docs/GSAP-CONTRACT.md, tools/gsap-gate/README.md
 chu_so_huu: chi-huy
 ---

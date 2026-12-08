@@ -1,6 +1,6 @@
 ---
 loai: quy-trinh
-cap_nhat: 2026-11-26
+cap_nhat: 2026-12-08
 nguon: plans/claudeteam-th-suy-ngh-polished-fox.md §2; $WS/AGENTS.md §13; CLAUDE.md
 chu_so_huu: claude-team-pc
 ---

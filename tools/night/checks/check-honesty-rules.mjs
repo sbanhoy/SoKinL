@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 // Bộ kiểm: AGENTS.md phải giữ đủ các luật trung thực + kiểm theo rủi ro.
+// 08/12/2026 (anh Long lệnh "Sửa bộ kiểm"): AGENTS.md gọt 04/12 chỉ giữ tên luật, nên mốc thang
+// kiểm và luật "sửa trước, giải thích sau" được dò trong bản đầy đủ (cột thứ tư = "note").
 // Tác giả: DSH (chỉ huy), 29/11/2026. Worker KHÔNG được sửa file này (gate-lock).
 //
 //   node tools/night/checks/check-honesty-rules.mjs
@@ -27,12 +29,13 @@ if (!fs.existsSync(AGENTS)) {
 }
 
 const s = fs.readFileSync(AGENTS, "utf8");
+const nText = fs.existsSync(NOTE) ? fs.readFileSync(NOTE, "utf8") : "";
 
-// Mỗi mục: [tên, regex phải khớp trong AGENTS.md, vì sao không được mất]
+// Mỗi mục: [tên, regex, vì sao không được mất, nơi dò ("note" = bản đầy đủ, bỏ trống = AGENTS.md)]
 const CAN = [
   [
     "báo cáo trung thực",
-    /báo cáo đúng sự thật/i,
+    /báo (cáo )?đúng sự thật/i,
     "không có thì agent lại báo xanh khi output đỏ",
   ],
   [
@@ -50,9 +53,9 @@ const CAN = [
     /kiểm theo độ rủi ro/i,
     "không có thì agent kiểm quá tay mọi việc hoặc bỏ kiểm việc rủi ro",
   ],
-  ["nêu mốc chính tả", /chính tả khỏi kiểm/i, "mất mốc thấp nhất của thang"],
-  ["nêu mốc cục bộ", /cục bộ kiểm hẹp/i, "mất mốc giữa của thang"],
-  ["nêu mốc rộng", /hợp đồng chung kiểm rộng|hợp đồng chung mới kiểm rộng/i, "mất mốc cao của thang"],
+  ["nêu mốc chính tả", /chính tả khỏi kiểm|chính tả[^\n]*Không cần/i, "mất mốc thấp nhất của thang", "note"],
+  ["nêu mốc cục bộ", /cục bộ kiểm hẹp|cục bộ[^\n]*check hẹp/i, "mất mốc giữa của thang", "note"],
+  ["nêu mốc rộng", /hợp đồng chung kiểm rộng|hợp đồng chung mới kiểm rộng|hợp đồng chung[^\n]*Kiểm rộng/i, "mất mốc cao của thang", "note"],
   [
     "không tường thuật việc suôn sẻ",
     /không tường thuật việc suôn sẻ/i,
@@ -67,6 +70,7 @@ const CAN = [
     "sửa trước, giải thích sau",
     /anh chỉ ra sai|anh muốn sửa/i, 
     "không có thì agent coi lời sửa của anh là câu hỏi rồi ngồi giải thích",
+    "note",
   ],
   [
     "luật chống tự bịa",
@@ -81,8 +85,8 @@ const CAN = [
 ];
 
 let thieu = 0;
-for (const [ten, rx, viSao] of CAN) {
-  const ok = rx.test(s);
+for (const [ten, rx, viSao, noi] of CAN) {
+  const ok = rx.test(noi === "note" ? nText : s);
   console.log(`${ok ? "PASS" : "FAIL"} ${ten}${ok ? "" : ` — ${viSao}`}`);
   if (!ok) thieu++;
 }

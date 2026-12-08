@@ -1,7 +1,7 @@
 ---
 loai: cong-cu
 cap_nhat: 2026-11-26
-nguon: kiểm Mac 25/11 ($WS/music-lib, ~/.agentvid, tools/vfx/footage/lib_audio.py, prep_asr.py), CLAUDE.md (PC) mục chuẩn sản xuất, kế hoạch v3 mục 3 và 7.2
+nguon: kiểm Mac 25/11 ($WS/music-lib, ~/.agentvid, engine F1 cũ), CLAUDE.md (PC) mục chuẩn sản xuất, kế hoạch v3 mục 3 và 7.2
 chu_so_huu: chi-huy
 ---
 # Âm thanh: giọng, phụ đề, nhạc
@@ -14,7 +14,7 @@ Tất cả chạy local, không tốn phí.
 - Với kênh Kin: TTS KHÔNG đọc lời chính, nhất là nội dung tài chính (rủi ro inauthentic). Anh thật dẫn bằng giọng thật. TTS chỉ cho kit b-roll nếu chỉ huy cho phép.
 
 ## Nhận dạng lời (whisper)
-- Dùng trong F1: `/opt/homebrew/bin/whisper`, model `medium`, tiếng Việt, mốc từng từ + `glossary.json` (`tools/vfx/footage/prep_asr.py`). Xem [[engine-footage-f1]].
+- Whisper: `/opt/homebrew/bin/whisper`, model `medium`, tiếng Việt, mốc từng từ + `glossary.json`.
 - Model faster-whisper dùng chung: `~/.agentvid/models/whisper` (có `faster-whisper-medium` và `faster-whisper-small`). Cả thư mục `~/.agentvid` nặng ~2,8 GB, GIỮ (lô D).
 - Có model faster-whisper trùng ở nơi khác: gộp ở lô B, phải `grep download_root|HF_HOME` trước khi xoá.
 - long16 dự kiến dùng whisper để kiểm phụ đề khớp lời: [[long16]].
@@ -26,7 +26,7 @@ Tất cả chạy local, không tốn phí.
 
 ## Chuẩn âm lượng
 - Chuẩn nội bộ: −14 LUFS, true peak ≤ −1,5 dBTP.
-- Chỉnh bằng `loudnorm=I=-14:TP=...:LRA=11` (`tools/vfx/footage/lib_audio.py`, có đo lại sau khi chuẩn hoá).
+- Chỉnh bằng `loudnorm=I=-14:TP=...:LRA=11` (có đo lại sau khi chuẩn hoá).
 - Nhạc thấp hơn giọng 8–10 dB. Ngày 12/11 anh thấy mức 5,3 dB vẫn to; con số 8–10 dB là đề xuất của em (kế hoạch §3 dùng lại), chưa phải anh chốt, chỉnh tiếp theo ý anh.
 - Lệch tiếng-hình dưới 40 ms. Giữ ngừng 120–300 ms giữa câu.
 - Anh PHẢI nghe bản cuối (Claude không nghe được âm thanh).
@@ -34,8 +34,7 @@ Tất cả chạy local, không tốn phí.
 ## ace-step (ĐÃ XOÁ 26/11, anh duyệt; tải lại bằng `tools/hf-fetch-ace-step.sh`)
 - Đường dẫn: `$WS/ace-step-local` (~10 GB, nằm ngoài git).
 - Là model sáng tác BÀI HÁT AI có lời. Chỉ dự án thử `work/framejam-slopcore` gọi tới.
-- Phụ đề karaoke của F1 (`fx_captions.py`) KHÔNG dùng ace-step.
 - Kênh dùng `music-lib/`, nên đề xuất xoá (cần lại thì tải khoảng 8 GB). Xoá là R3: chỉ khi anh xác nhận, từng lệnh.
 
 ## Liên quan
-[[kiem-chat-luong]] · [[engine-footage-f1]] · [[long16]] · [[studio-kits]]
+[[kiem-chat-luong]] · [[long16]] · [[studio-kits]]

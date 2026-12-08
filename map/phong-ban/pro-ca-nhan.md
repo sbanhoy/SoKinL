@@ -22,9 +22,8 @@ chu_so_huu: claude-pc-pro
 - Ca tự động (sre-daemon, shift-run, auto-rescue, dọn tmp, backup): không dọn, không gỡ lock, không xoá bundle trong thư mục này.
 - Gỡ luật: chỉ anh lệnh, hoặc tự hết 15/12/2026.
 
-## Claude Team và engine F1
-- ĐƯỢC dùng engine F1 `tools/vfx/footage/` (nằm ngoài vùng cấm).
-- KHÔNG sửa F1 tới 15/12. Minimal thì Team được sửa từ 01/12.
+## Claude Team
+- Minimal thì Team được sửa từ 01/12.
 - Khoá render dùng chung: kế hoạch có khoá `pro-minimal` tự thả khi pid chết và quá TTL. Chưa xác minh đã tạo.
 - Một render mỗi lúc: `bash tools/core/render-lock.sh status`.
 
@@ -36,6 +35,6 @@ chu_so_huu: claude-pc-pro
 ## Mốc
 - Kế hoạch bàn giao 6 mốc M1–M6 (khung HANDOFF 01/12, nháp 08/12, chạy thử độc lập 13/12), HANDOFF 8 mục đặt ở `skills/minimal-talking-head/HANDOFF.md`: `hop-viec\pro-ca-nhan\P-20261125-02-ban-giao-minimal.md` (trên PC).
 - 15/12: nhận bàn giao minimal. Rồi `long16` v1 (trước 24/12) dùng được.
-- `long16` v0 (trước 05/12) viết riêng ở `$WS/tools/vfx/long16/`, chép logic cắt, không sửa F1.
+- `long16` v0 (trước 05/12) viết riêng ở `$WS/tools/vfx/long16/`, chép logic cắt.
 
 Vùng cấm đầy đủ: [[vung-cam]]. Chỉ huy: [[chi-huy]].

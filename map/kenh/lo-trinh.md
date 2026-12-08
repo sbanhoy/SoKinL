@@ -51,7 +51,7 @@ Cột ID là giá trị hợp lệ cho meta `muc_tieu_cha=` của mọi task (`.
 - Ngách thứ hai: đo sau 4 video, xem [[dinh-vi]].
 
 ## Ràng buộc thời gian
-- Pro cá nhân hết hạn 15/12. Skill `minimal-talking-head` bàn giao 15/12. Luật 0b: Team dùng engine F1, không sửa tới lúc đó.
+- Pro cá nhân hết hạn 15/12. Skill `minimal-talking-head` bàn giao 15/12. Engine Footage F1 đã gỡ 08/12/2026 (anh Long lệnh).
 - 1/2/2027: YPP đổi ngưỡng cho kênh nộp mới. Xem [[kiem-tien-nen-tang]].
 - Kênh còn rất nhiều việc chưa kiểm. Chưa chốt ngày public tập 1 ngoài mốc 08/12.
 

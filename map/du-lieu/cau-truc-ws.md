@@ -20,7 +20,7 @@ Luật chung: chỉ ghi vào `write_scope` của task. Ghi thư mục nào thì 
 | `sokinl-core/` | Engine v2 (`core.json`) | Quản lý/DSH theo task | Không |
 | `sokinl-house/` | HUD văn phòng, cổng 7787, repo git riêng. Có vùng RM (xem Vùng cấm) | House | Không |
 | `sokinl-brand/` | Script đồng bộ brand vào kit | Quản lý | Không |
-| `tools/` | Script: `itops/` (backup, sre-daemon), `night/`, `youtube/`, `vfx/footage/` (F1), `llm/gateway.mjs`, `studio-ci/`, `core/render-lock.sh` | DSH theo `write_scope` | Không |
+| `tools/` | Script: `itops/` (backup, sre-daemon), `night/`, `youtube/`, `llm/gateway.mjs`, `studio-ci/`, `core/render-lock.sh` | DSH theo `write_scope` | Không |
 | `brand/sokinl/` | `brand.json` v1.2.0, fonts, logo. `BRAND.md` còn v1.1 | Quản lý | Không. Xem [[nhan-dien]] |
 | `music-lib/` | Nhạc synth CC0 (`moods/`, `MUSIC-LICENSE.md`, `venv`) | Script | Không |
 | `skills/minimal-talking-head/` | Claude Team chỉ huy, Pro là worker (tới 15/12) | Claude Team, Pro | DSH, agent khác KHÔNG ghi (AGENTS.md §16) |

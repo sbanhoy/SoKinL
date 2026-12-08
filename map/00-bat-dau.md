@@ -42,7 +42,7 @@ Sau đó mở thêm ghi chú theo đề tài của việc (mục 4). Tối đa 4
 7. Không báo "xong" khi chưa có artifact + `RESULT.json` hợp lệ + mọi `qc=` xanh chạy lại độc lập. Chưa kiểm thì ghi "chưa nghiệm thu". Xem [[bao-cao-va-ban-giao]].
 8. Không ghi vào thư mục khi chưa `scope-claim`; thấy `BỊ GIỮ` thì dừng. Không chạy hai render cùng lúc. Xem [[giao-viec-dsh]].
 9. Không gọi `gflow` tiêu credit ngoài cổng ngân sách `gflow_gate.py`. Xem [[anh-va-veo]].
-10. Không sửa `AGENTS.md`, bộ kiểm (`gates/`, `checks/`) hay Engine Footage F1 khi chưa được duyệt. Team được dùng F1, không sửa F1. Xem [[engine-footage-f1]], [[thu-tu-uu-tien]].
+10. Không sửa `AGENTS.md`, bộ kiểm (`gates/`, `checks/`) khi chưa được duyệt. Xem [[thu-tu-uu-tien]].
 
 ## 4. Mục lục theo thư mục
 
@@ -97,7 +97,6 @@ Sau đó mở thêm ghi chú theo đề tài của việc (mục 4). Tối đa 4
 ### cong-cu (công cụ sản xuất)
 | Ghi chú | Một dòng |
 |---|---|
-| [[engine-footage-f1]] | Footage anh tự quay thành video bằng 1 lệnh; F1 không sửa |
 | [[long16]] | Engine master 16:9, DỰ KIẾN, v0 trước 05/12 |
 | [[studio-kits]] | Kit video SoKinL và Engine Motion v2 |
 | [[chon-skill]] · [[ref-scan]] | Việc nào dùng skill nào (`skill-router.sh`) · quét repo tham chiếu 3 hãng |

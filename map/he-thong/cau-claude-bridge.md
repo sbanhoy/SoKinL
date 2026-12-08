@@ -51,7 +51,7 @@ Kết quả mỗi run: `$WS/.agents/runs/<id>/{prompt.txt, out.txt, err.txt, RES
 ## Thư mục con
 | Thư mục | Nội dung |
 |---|---|
-| `checks/` | Bộ kiểm riêng của Claude (DSH không được sửa; ngoài khoá băm, trừ chính `gate-lock.json`): `check-backup-retention.sh`, `check-f1-*.py`, `check-f2-*.py`, `check-brand.py`, `check-mth-*.py`, `check-p09.sh`, `gate-lock.json`, `p17-truth.json`... |
+| `checks/` | Bộ kiểm riêng của Claude (DSH không được sửa; ngoài khoá băm, trừ chính `gate-lock.json`): `check-backup-retention.sh`, `check-brand.py`, `check-mth-*.py`, `check-p09.sh`, `gate-lock.json`, `p17-truth.json`... |
 | `bak/` | Bản sao lưu trước khi sửa: `backup.sh.bak-20261117-*`, `health.mjs.bak-20261124-...-truoc-p09`, `studio-health.sh.bak-...` |
 | `backup/` | Bản sao lưu cũ theo đợt (`c14`, `c15`, `c16`, tgz mã studio 13/11) |
 | `mth/` | Script và log job minimal-talking-head. Skill `minimal-talking-head` tới 15/12: chỉ Claude Team và Pro được ghi, DSH không đụng |

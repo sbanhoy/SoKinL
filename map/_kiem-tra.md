@@ -26,7 +26,7 @@ Ghi chú này liệt kê ngắn những gì đã sửa ở lượt kiểm, và n
   - `tong-quan-may`, `tang-2-claude-mac`: Claude Code trên Mac theo kế hoạch là tầng 2 qua môi trường SSH, CLAUDE.md còn ghi cũ.
   - `may-launchd`: SRE không canh cổng 4318 (Flow đã chết). Ca đêm, brief ghi rõ là kế hoạch, chưa cài.
   - `giao-viec-dsh`, `vung-cam`: thư mục `gates/` mới là dự kiến, bộ kiểm hiện ở `checks/`.
-- Mâu thuẫn đã thống nhất: giao song song 3–4 phiên DSH nếu `write_scope` không giao nhau (`chi-huy`). Số giây footage chatgpt-wallet 181 s theo kế hoạch (`engine-footage-f1`, `day-chuyen-video`, `o-dia-va-don-dep`). Đường dẫn `tools/core/render-lock.sh` (`su-co-thuong-gap`). Vị trí `data/company` (`cau-truc-ws`, `house`, `vung-cam`). Tên "Claude PC" (`pro-ca-nhan`, `thu-tu-uu-tien`). P07 và `b03181e` (`dsh-tho`). Script `p03-sync-env.sh` dùng một lần (`su-co-thuong-gap`). Mục tiêu 72 giờ ghi là mục tiêu (`chi-huy`).
+- Mâu thuẫn đã thống nhất: giao song song 3–4 phiên DSH nếu `write_scope` không giao nhau (`chi-huy`). Đường dẫn `tools/core/render-lock.sh` (`su-co-thuong-gap`). Vị trí `data/company` (`cau-truc-ws`, `house`, `vung-cam`). Tên "Claude PC" (`pro-ca-nhan`, `thu-tu-uu-tien`). P07 và `b03181e` (`dsh-tho`). Script `p03-sync-env.sh` dùng một lần (`su-co-thuong-gap`). Mục tiêu 72 giờ ghi là mục tiêu (`chi-huy`).
 - Vùng cấm (kiểm 25/11): không lệnh nào trỏ vào RM hay `skills/minimal-talking-head` ngoài việc ghi là cấm. **Đổi từ 01/12:** AGENTS §16 cho Claude Team (toàn quyền) và Pro (theo việc giao) ghi skill, nên [[dsh-talking-head]] có lệnh trỏ vào skill (cổng D1 `checks/check-d1.sh`, bộ kiểm `checks/`), hợp lệ. DSH và Gem vẫn không ghi vào đó. RM vẫn chỉ được ghi là cấm (đối chiếu lại 08/12).
 
 ## Còn chưa xác minh

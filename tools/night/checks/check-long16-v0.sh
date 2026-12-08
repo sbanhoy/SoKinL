@@ -18,14 +18,12 @@ num() { awk -v a="$1" -v b="$3" "BEGIN{exit !(a $2 b)}"; }
 [ -x "$L/make.sh" ] || [ -f "$L/make.sh" ] && ok engine-make || bad "engine-make (thiếu tools/vfx/long16/make.sh)"
 bash -n "$L/make.sh" 2>/dev/null && ok make-syntax || bad make-syntax
 
-# 2. Luật 0b: F1 sạch; §16: long16 không đụng minimal-talking-head
-[ -z "$(git status --porcelain -- tools/vfx/footage)" ] && ok f1-untouched || bad "f1-untouched (tools/vfx/footage có thay đổi)"
+# 2. §16: long16 không đụng minimal-talking-head
 # skills/minimal-talking-head vốn là '?? ' (untracked) do Pro cá nhân; chỉ chấp nhận đúng trạng thái nền đó
 mth=$(git status --porcelain -- skills/minimal-talking-head | grep -v '^?? skills/minimal-talking-head/$')
 [ -z "$mth" ] && ok mth-untouched || bad "mth-untouched ($mth)"
 if [ -d "$L" ]; then
   grep -rIl 'minimal-talking-head' "$L" >/dev/null 2>&1 && bad "long16-khong-tham-chieu-mth" || ok long16-khong-tham-chieu-mth
-  grep -rIlE 'tools/vfx/footage/.*(import|source|exec)|from +footage|import +footage' "$L" >/dev/null 2>&1 && bad "khong-import-f1" || ok khong-import-f1
 else bad "thu-muc-long16-ton-tai"; fi
 
 # 3. Khoá render

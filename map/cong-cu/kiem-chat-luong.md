@@ -15,7 +15,7 @@ Nguyên tắc: Claude viết bộ kiểm TRƯỚC, DSH không được sửa. "X
 
 ## Bộ kiểm riêng của Claude (ngoài workspace, ngoài khoá băm)
 - Thư mục: `~/claude-bridge/checks/`.
-- Có: `check-f1-prep.py`, `check-f1-plan.py`, `check-f1-render.py`, `check-price-card.py`, `check-f0-v2.py`, `check-f0-v4.py`, `check-f2-*.py`, `check-brand.py`, `check-backup-retention.sh`, `check-p09.sh`.
+- Có: `check-price-card.py`, `check-f0-v2.py`, `check-f0-v4.py`, `check-brand.py`, `check-backup-retention.sh`, `check-p09.sh`.
 - `check-mth-sync`: hồ sơ 24/11 nói đã viết cho skill minimal, nhưng 25/11 không tìm thấy file tên đó trong `~/claude-bridge` và `$WS/tools`. Chưa xác minh. Vùng minimal: không đụng.
 - Thư mục `~/claude-bridge/gates/` mà kế hoạch v3 nhắc: CHƯA có (25/11).
 
@@ -37,7 +37,6 @@ node tools/studio-ci/checks/check-core.mjs                # golden lõi pipeline
 - Cổng `fable-gate`: `tools/studio-ci/checks/check-fable-gate.mjs` (4 mã việc, trần ngân sách, client giả 0 token).
 - Cổng `anthropic-boundary`: `tools/night/checks/check-anthropic-ranh-gioi-2711.mjs`. Luật: gọi API Anthropic chỉ được nằm trong `tools/llm/fable-gate.mjs`; tên model `claude-fable-<số>` chỉ được ở allowlist trong luật quét, allowlist do quản lý giữ (thợ không tự thêm).
 - Cổng GSAP: `node tools/gsap-gate/check.mjs --path <dir|file>`. Xem [[studio-kits]].
-- Check của F1 (render có `--regress-f0`): xem [[engine-footage-f1]].
 - Trạng thái ca đêm của studio-ci 25/11: 14 PASS, 1 FAIL `llm-direct` (do check của phiên khác). Chưa xác minh lại.
 
 ## Chuẩn QC video
@@ -65,4 +64,4 @@ node tools/studio-ci/checks/check-core.mjs                # golden lõi pipeline
 - Không dùng đường vòng này để thay `web_search` khi tool còn chạy.
 
 ## Liên quan
-[[engine-footage-f1]] · [[long16]] · [[studio-kits]] · [[dang-bai-youtube]] · [[chuan-harness]]
+[[long16]] · [[studio-kits]] · [[dang-bai-youtube]] · [[chuan-harness]]

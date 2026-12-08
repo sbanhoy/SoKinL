@@ -62,7 +62,7 @@ Trong home còn nhiều file lẻ `cf-*.py`, `cf_token.txt`: chứa khoá, cấm
   - `mac-run.ps1`: chạy bash trên Mac.
   - `mac-put.ps1`: đẩy file lên Mac (tự đổi LF). `mac-pull.ps1`: kéo ảnh về `ca-dem/shots/`.
   - `dsh-ask.ps1`: hỏi nhanh DSH. `dsh-task.ps1 start|peek|stop`: giao task dài.
-  - `footage.ps1`, `footage-intake.ps1`: engine Footage F1.
+  - `footage.ps1`, `footage-intake.ps1`: của engine Footage F1 đã gỡ trên Mac 08/12/2026; bản PC còn thì dọn riêng.
   - `graph-pull.ps1`: kéo đồ thị code. `map-pull.ps1`: kéo bản đồ (chưa xác minh chi tiết).
 - Log PC: `E:\AI\Claude\logs\dsh-ask.log`, `logs\dsh-task.log`.
 - Lưu trữ từ Mac: `E:\luu-tru-mac\` (ví dụ `ComfyUI.tar`).

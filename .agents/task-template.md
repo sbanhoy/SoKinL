@@ -23,8 +23,10 @@ approved_at=2026-11-05T10:00+07:00
 map_note=
 # muc_tieu_cha: ID mốc ở cột ID bảng "Mốc" trong map/kenh/lo-trinh.md (vd M1208-TAP1, M2412-NIGHT10; việc nền không gắn ngày: M-NEN). Bắt buộc, kiểm bằng tools/night/checks/check-parent-goal.mjs
 muc_tieu_cha=
+# write_scope: đường dẫn tương đối trong $WS; cấm đường dẫn ngoài $WS (vd ~/, /tmp, ~/claude-bridge) — GEM-06
 write_scope=duong/dan/**
 write_scope=path/khac/**
+# qc=: biến đường dẫn phải bọc "..." ($WS có dấu cách: "$WS/tools/x.py"); script trong qc= phải TỒN TẠI trước khi giao (test -f) — GEM-06
 qc=python3 tools/map-lint.py map
 qc=node tools/power-gate.mjs --check duong/dan
 qc=node tools/gsap-gate/check.mjs --path duong/dan --strict
@@ -62,6 +64,8 @@ qc=node tools/kit-gate/qc-kit.mjs duong/dan/out/master-9x16.mp4 --kit <kit_id> -
 - Song song: task sẽ chạy cùng lúc với task khác nếu write_scope không giao nhau; render độc quyền.
 - Task lớn chia được ≥2 phần độc lập: đặt `subagents=yes` để worker dùng subagent CLI.
 - Thời gian tối đa: `timeout_min` phút.
+- Cỡ lô: mỗi task ≤ 5–10 video hoặc ≤ 15 ảnh/tờ khung; to hơn thì tách nhiều task (GEM-06: #7, #11 hết giờ vì quá to).
+- Tách lập kế hoạch khỏi dựng/render: task lập plan ghi file plan, task sau mới dựng + render theo plan đó.
 
 ## Gợi ý kỹ thuật (worker được tự do hơn)
 - Tra cứu thêm tool trong pipeline bằng: `node tools/tool-registry/registry.mjs list` hoặc `plan "<ý định>"`.

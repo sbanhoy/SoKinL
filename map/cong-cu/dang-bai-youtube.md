@@ -1,6 +1,6 @@
 ---
 loai: cong-cu
-cap_nhat: 2026-11-25
+cap_nhat: 2026-12-08
 nguon: kiểm Mac 25/11 ($WS/tools/youtube/*.mjs), CLAUDE.md (PC) mục cổng duyệt đăng YouTube, kế hoạch v3 mục 3.8 và 8
 chu_so_huu: chi-huy
 ---
@@ -30,11 +30,9 @@ node tools/youtube/publish-gate.mjs pending
 - Từ PC: `.\tools\mac-run.ps1 -Script 'cd "$WS"; node tools/youtube/publish-gate.mjs status --video <p>'`.
 - Bộ kiểm cổng: `node tools/studio-ci/checks/check-publish-gate.mjs`.
 
-## THIẾU: nhãn AI (phải vá trước video đầu)
-- `grep -c containsSyntheticMedia tools/youtube/upload.mjs` = **0** (kiểm 25/11).
-- YouTube bắt buộc khai nội dung tổng hợp/AI. Kế hoạch v3: DSH vá `upload.mjs` thêm `containsSyntheticMedia` (trong `status`), Claude viết bộ kiểm trước.
-- Nghiệm thu: `grep -c containsSyntheticMedia tools/youtube/upload.mjs` ≥ 1, cộng test `upload.test.mjs`. Hiện chưa nghiệm thu.
-- Hiện tại `status` chỉ có `privacyStatus` và `selfDeclaredMadeForKids`.
+## Nhãn AI (`containsSyntheticMedia`)
+- `tools/youtube/upload.mjs` đã cài `resolveSyntheticMedia()` (mặc định **bật** `true`, tắt bằng `--no-ai-label`), truyền `status.containsSyntheticMedia` ở cả `insertVideo` và `setPrivacy` để không rơi nhãn khi đổi từ `unlisted` sang `public`.
+- Test đơn vị `tools/youtube/upload.test.mjs` 21/21 xanh (kiểm 08/12); còn chạy thử thực tế trên video đầu trước khi chốt `M1208-NHANAI`.
 
 ## Số liệu kênh
 - `metrics.mjs` hiện kéo view, like, comment, thời lượng (Data API). Analytics (thời lượng xem trung bình) cần scope `yt-analytics.readonly`.

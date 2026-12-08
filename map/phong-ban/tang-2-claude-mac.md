@@ -1,6 +1,6 @@
 ---
 loai: phong-ban
-cap_nhat: 2026-11-25
+cap_nhat: 2026-12-08
 nguon: plans/claudeteam-th-suy-ngh-polished-fox.md §2, §7.5; journal wf_b60d7401 (mac-org); AGENTS.local.md
 chu_so_huu: claude-team-pc
 ---
@@ -39,5 +39,5 @@ Là "tay" của [[chi-huy]]. Không phải quản lý riêng.
 - Bắt đầu phiên xem [[mo-phien-tang-2]].
 
 ## Không có sẵn / chưa xác minh
-- Mac mini không cài Obsidian.
+- Obsidian: đã cài trên Mac mini 08/12/2026 (`brew install --cask obsidian`), vault = `$WS/map/`. Mọi agent chạy trên Mac, PC chỉ SSH vào.
 - Claude Code trên Mac: kế hoạch v3 §2 và §7.5 coi là có (chạy qua môi trường SSH). `CLAUDE.md` (PC) còn ghi "Mac không cài Claude Code", kế hoạch ghi cần sửa. Trạng thái cài đặt chính xác: chưa xác minh.

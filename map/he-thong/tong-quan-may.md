@@ -1,6 +1,6 @@
 ---
 loai: he-thong
-cap_nhat: 2026-11-26
+cap_nhat: 2026-12-08
 nguon: CLAUDE.md (PC) mục Hạ tầng; kiểm trực tiếp trên Mac 25/11 (launchctl, lsof, df, tailscale ip); BAN_DO/20_van-hanh-su-co.md; plans/claudeteam-th-suy-ngh-polished-fox.md §2
 chu_so_huu: claude-team-pc (quản lý hệ thống); duyệt R3: anh Long
 ---
@@ -54,8 +54,9 @@ Trong home còn nhiều file lẻ `cf-*.py`, `cf_token.txt`: chứa khoá, cấm
 - Command Code: `/opt/homebrew/bin/command-code`.
 - pm2, node, cloudflared, tailscaled, postgres đều ở `/opt/homebrew/`.
 
-## PC (căn cứ chỉ huy)
-- Windows 11. Thư mục làm việc `E:\AI\Claude` (cũng là vault Obsidian). Chạy Claude Code qua app Claude desktop.
+## PC (chỉ vào Mac qua SSH, từ 08/12/2026)
+- **Anh Long 08/12/2026:** mọi agent (chỉ huy, DSH, Team nền, Pro, Gem) chạy trên Mac mini; PC chỉ dùng để SSH vào Mac. Obsidian đã cài trên Mac (08/12), vault = `$WS/map/`.
+- Phần dưới là ghi chép cũ khi PC còn là căn cứ chỉ huy: Windows 11, thư mục `E:\AI\Claude` (vault Obsidian cũ), Claude Code qua app Claude desktop.
 - PC không có git. Muốn commit hay push thì làm trên Mac.
 - Công cụ `E:\AI\Claude\tools\`:
   - `mac-run.ps1`: chạy bash trên Mac.

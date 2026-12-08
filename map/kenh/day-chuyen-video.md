@@ -1,6 +1,6 @@
 ---
 loai: kenh
-cap_nhat: 2026-11-25
+cap_nhat: 2026-12-08
 nguon: kế hoạch SoKinL v3 §3, §5; khảo sát sản xuất video 24/11; kiểm Mac 25/11
 chu_so_huu: claude-chi-huy
 ---
@@ -12,7 +12,7 @@ Một video dài 8–12 phút + một bản dọc. Làm hết trên Mac. Anh dà
 ## 9 bước
 | # | Bước | Ai | Công cụ | Cổng |
 |---|---|---|---|---|
-| 1 | Đề (CN): trend + Gemini tay, Claude lọc 4 đề | DSH, Claude, anh | `tools/trends/pull.mjs` (chưa có), Gemini TK-1 | **G1** anh chọn 1 |
+| 1 | Đề (CN): trend + Gemini tay, Claude lọc 4 đề | DSH, Claude, anh | `tools/trends/pull.mjs`, Gemini TK-1 | **G1** anh chọn 1 |
 | 2 | Kịch bản: anh ghi âm 5 phút, DSH dựng dàn ý, Claude sửa góc nhìn và kiểm số có nguồn | anh, DSH, Claude | — | **G2** anh chốt (tối T3/T4) |
 | 3 | Quay (T7, 60–90 phút): ngang 4K30, tắt HDR, mic cài áo, 5 biểu cảm cho thumbnail | anh | Điện thoại | — |
 | 4 | Prep trên Mac: bóc lời, cắt, matte, grade | máy | `tools/vfx/footage/prep.py` | Kiểm sàn đĩa trước |

@@ -1,6 +1,6 @@
 ---
 loai: cua-vao
-cap_nhat: 2026-12-01
+cap_nhat: 2026-12-08
 nguon:
   - C:\Users\Long\.claude\plans\claudeteam-th-suy-ngh-polished-fox.md (kế hoạch SoKinL v3, duyệt 24/11)
   - E:\AI\Claude\CLAUDE.md (hạ tầng, công cụ PC)
@@ -80,7 +80,7 @@ Sau đó mở thêm ghi chú theo đề tài của việc (mục 4). Tối đa 4
 | [[giao-viec-dsh]] | Task file, `write_scope`, `qc=`, `run-task.sh`, `verify-task.sh` |
 | [[mo-phien-tang-2]] | Mở phiên Claude Code trên Mac và các lệnh `mac-run` |
 | [[bao-cao-va-ban-giao]] | RESULT v2, định nghĩa "xong", báo cáo cho anh |
-| [[chuan-harness]] · [[den-bao-context]] | Chuẩn bảy khu (ngân sách byte) · bốn mức đèn context · sáu cổng §13 bản đầy đủ ([[cong-quy-trinh]]) |
+| [[chuan-harness]] · [[den-bao-context]] · [[trung-thuc-va-nghiem-thu]] | Chuẩn bảy khu · đèn context · sáu cổng §13 ([[cong-quy-trinh]]) · báo cáo trung thực |
 
 ### he-thong (máy và dịch vụ)
 
@@ -100,7 +100,7 @@ Sau đó mở thêm ghi chú theo đề tài của việc (mục 4). Tối đa 4
 | [[engine-footage-f1]] | Footage anh tự quay thành video bằng 1 lệnh; F1 không sửa |
 | [[long16]] | Engine master 16:9, DỰ KIẾN, v0 trước 05/12 |
 | [[studio-kits]] | Kit video SoKinL và Engine Motion v2 |
-| [[chon-skill]] | Việc nào dùng skill nào, cách tra `skill-router.sh` |
+| [[chon-skill]] · [[ref-scan]] | Việc nào dùng skill nào (`skill-router.sh`) · quét repo tham chiếu 3 hãng |
 | [[am-thanh]] | Giọng VieNeu, phụ đề whisper, nhạc, chuẩn âm lượng |
 | [[anh-va-veo]] | Ảnh AI và Veo qua gflow (Gemini làm B-roll, project Long-Sokinl), cổng ngân sách |
 | [[kiem-chat-luong]] | QC video, gates, bộ kiểm |
@@ -139,7 +139,7 @@ Sau đó mở thêm ghi chú theo đề tài của việc (mục 4). Tối đa 4
 
 ## 6. Cách cập nhật bản đồ
 
-- **Bản gốc:** `$WS/map/` trên Mac, có git. Tạo 25/11/2026 (commit `9d6a7b4`). Bản chép chữ trên PC: `E:\AI\Claude\map\` (`tools\map-pull.ps1`), chỉ để xem.
+- **Bản gốc:** `$WS/map/` trên Mac, có git. Tạo 25/11/2026 (commit `9d6a7b4`). Mở bằng Obsidian trên Mac (cài 08/12, vault `map/`); mọi agent chạy trên Mac, PC chỉ SSH vào.
 - **Khi hệ thống đổi** (dịch vụ, lịch, luật, đường dẫn): sửa ghi chú liên quan trong cùng ngày, đổi `cap_nhat`, commit.
 - **Kiểm trước khi commit:** chạy `python3 tools/map-lint.py map`. Lint kiểm: frontmatter đủ 4 khoá, wikilink trỏ đúng file, mỗi ghi chú ≤120 dòng, `00-bat-dau.md` ≤150 dòng, không có chuỗi giống khoá. Kết quả kiểm 25/11: [[_kiem-tra]].
 - **Ai được sửa gì:** Claude chỉ huy sửa mọi ghi chú (`luat/` phải khớp `AGENTS.md`; sửa `AGENTS.md` cần anh duyệt).

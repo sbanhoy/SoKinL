@@ -1,6 +1,6 @@
 ---
 loai: kenh
-cap_nhat: 2026-11-26
+cap_nhat: 2026-12-08
 nguon: kế hoạch SoKinL v3 §10, §11; kiểm Mac 25/11; plan sokinl-tu-chay P1.1 (cột ID, 26/11)
 chu_so_huu: anh-long
 ---
@@ -29,9 +29,9 @@ Cột ID là giá trị hợp lệ cho meta `muc_tieu_cha=` của mọi task (`.
 ## Hiện trạng so với mốc 08/12 (đo 25/11)
 - Ổ trống: ~32 GiB, chưa tới 40 GB.
 - `backup-drive`: tạm dừng. Sửa loại RM: chưa làm.
-- `tools/vfx/long16/`: chưa có.
-- `tools/trends/pull.mjs`: chưa có.
-- `containsSyntheticMedia` trong `upload.mjs`: chưa có.
+- `tools/vfx/long16/`: đã có v0 (`make.sh`, `loud.py` — dựng khung ngang 1920×1080 + `loudnorm`, chưa phụ đề/b-roll/cắt lặng).
+- `tools/trends/pull.mjs`: đã có (kéo Google Trends RSS, Google News, Kworb, YouTube API → `.agents/state/trends/<ngày>.json`).
+- `containsSyntheticMedia` trong `upload.mjs`: đã có trong mã (mặc định bật), `upload.test.mjs` 21/21 xanh, chờ chạy thật trên video đầu.
 - `BRAND.md`: còn v1.1.
 - AGENTS.md v3 đã áp (766f746). Result-check chạy gián tiếp qua `fallback-result.mjs` trong `run-task.sh` (kiểm 26/11).
 - Kênh: chưa đổi tên. Tập 1 chưa quay. Chưa kiểm 15 kênh đối thủ.

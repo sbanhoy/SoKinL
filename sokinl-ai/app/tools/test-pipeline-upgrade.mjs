@@ -61,7 +61,8 @@ await runTest("1.1 Bán sản phẩm CÓ ảnh -> chọn Farm market (9:16)", ()
   const res = routeRequest("Làm video bán mật ong rừng hoa nhãn nguyên chất", { hasFiles: true });
   assert.strictEqual(res.selected_kit, "farm");
   assert.strictEqual(res.aspect, "9:16");
-  assert.ok(res.reason.includes("Bán hàng") && res.reason.includes("ảnh sản phẩm"), `Reason unexpected: ${res.reason}`);
+  // Lý do phải giải thích được: có ảnh sản phẩm + kiểu bán. Câu chữ router đổi ở bfbd671 (25/11), không ghim nguyên văn.
+  assert.ok(/Bán/.test(res.reason) && res.reason.includes("ảnh sản phẩm"), `Reason unexpected: ${res.reason}`);
 });
 
 await runTest("1.2 Bán sản phẩm KHÔNG CÓ ảnh -> khóa Farm/Product-promo, chuyển sang Comic/Tech text-motion", () => {
@@ -69,14 +70,14 @@ await runTest("1.2 Bán sản phẩm KHÔNG CÓ ảnh -> khóa Farm/Product-prom
   assert.notStrictEqual(res.selected_kit, "farm", "Kit Farm không được chọn khi không có ảnh!");
   assert.notStrictEqual(res.selected_kit, "product-promo", "Kit Product promo không được chọn khi không có ảnh!");
   assert.ok(["comic", "tech"].includes(res.selected_kit), `Cần chuyển sang kit text an toàn, nhận: ${res.selected_kit}`);
-  assert.ok(res.reason.includes("không tải lên ảnh sản phẩm"), `Reason must explain photo lock: ${res.reason}`);
+  assert.ok(/(chưa có|không tải lên) ảnh sản phẩm/i.test(res.reason), `Reason must explain photo lock: ${res.reason}`);
 });
 
 await runTest("1.3 Video kiến thức/công nghệ text-only -> chọn Tech brief", () => {
   const res = routeRequest("Giải thích vì sao kiến trúc Transformer trong AI xử lý ngôn ngữ tự nhiên tốt hơn RNN", { hasFiles: false });
   assert.strictEqual(res.selected_kit, "tech");
   assert.strictEqual(res.intent, "knowledge");
-  assert.ok(res.reason.includes("Kiến thức") || res.reason.includes("Tech brief"));
+  assert.ok(/Kiến thức|Tech brief|Giải thích công nghệ/.test(res.reason), res.reason);
 });
 
 await runTest("1.4 Video so sánh lựa chọn -> chọn Option compare", () => {
@@ -90,7 +91,7 @@ await runTest("1.5 Prompt cụt lủn / quá ngắn -> fallback an toàn Tech br
   const res = routeRequest("alo", { hasFiles: false });
   assert.strictEqual(res.selected_kit, "tech");
   assert.ok(res.confidence <= 55, "Confidence phải thấp khi prompt cụt");
-  assert.ok(res.reason.includes("quá ngắn") || res.reason.includes("mặc định an toàn"));
+  assert.ok(/quá ngắn|còn ngắn|mặc định an toàn/.test(res.reason), res.reason);
 });
 
 await runTest("1.6 Lọc cứng Aspect Ratio 16:9 với ảnh -> chọn Profile intro", () => {

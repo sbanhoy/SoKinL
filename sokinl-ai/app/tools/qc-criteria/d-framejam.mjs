@@ -132,8 +132,8 @@ const skill = [
   },
   {
     prio: "P0",
-    title: "Cầu nối khai rõ hợp đồng FrameJam v7 ở đầu tệp",
-    probe: fileHas(BRIDGE, "FrameJam v7"),
+    title: "Cầu nối khai rõ hợp đồng SoKinL AI v7 (tên cũ FrameJam) ở đầu tệp",
+    probe: fileHas(BRIDGE, "SoKinL AI v7"),
     ref: BRIDGE,
   },
   {

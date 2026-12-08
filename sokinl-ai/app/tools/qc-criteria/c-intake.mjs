@@ -148,8 +148,9 @@ export const criteria = [
   },
   {
     prio: "P0",
-    title: "studio-3d-live.js: #say rỗng thì focus và không gửi request",
-    probe: { kind: "file", path: STUDIO_JS, match: "if \\(!v\\) \\{ input\\.focus\\(\\); return; \\}", count: 1 },
+    title: "studio-3d-live.js: #say rỗng thì báo + focus và không gửi request",
+    // Từ FIX 2026-11-08: ô trống gọi showHomeInputWarning() (viền cảnh báo + inp.focus()) rồi return.
+    probe: { kind: "file", path: STUDIO_JS, match: "if \\(!v\\) \\{\\s*showHomeInputWarning\\(\\);\\s*return;\\s*\\}", count: 1 },
     ref: STUDIO_JS,
   },
   {
@@ -439,8 +440,9 @@ export const criteria = [
   // ---------------------------------------------------------------- hợp đồng chung hai bề mặt (6)
   {
     prio: "P0",
-    title: "server.mjs: đường dẫn gốc phục vụ studio-3d-live.html",
-    probe: { kind: "file", path: SERVER, match: 'if \\(rel === "/" \\|\\| rel === ""\\) rel = "/studio-3d-live\\.html"', count: 1 },
+    title: "server.mjs: đường dẫn gốc đọc trang chủ lúc chạy (env → site.json → studio-3d-live.html)",
+    // Từ 7927c83 (13/11) trang chủ đổi lúc chạy qua createHomeResolver; anh Long duyệt giữ studio-next 09/12.
+    probe: { kind: "file", path: SERVER, match: 'if \\(rel === "/" \\|\\| rel === ""\\) rel = homePageResolver\\(\\)', count: 1 },
     ref: SERVER,
   },
   {

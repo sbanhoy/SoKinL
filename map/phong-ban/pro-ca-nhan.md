@@ -30,7 +30,8 @@ chu_so_huu: claude-pc-pro
 ## Chạy ở đâu, nhận việc thế nào (từ 25/11)
 - Chạy trong app Claude trên PC, tài khoản Pro. Anh đổi tài khoản Pro ↔ Team trong cùng app, nên hai bên không chạy cùng lúc, không nhắn được cho nhau (đã kiểm 25/11: chat minimal không có trong danh sách chat của tài khoản Team).
 - Biết mình là Pro: `get_usage` → `plan: Pro`.
-- Nhận việc bằng file: hộp `E:\AI\Claude\hop-viec\pro-ca-nhan\` (luật: `hop-viec\README.md`). Đầu phiên và mỗi lần tiếp chat cũ chạy `.\tools\hop-viec.ps1 -Cho pro-ca-nhan`; hook đầu phiên in sẵn tóm tắt. Báo lại chỉ huy qua `hop-viec\chi-huy\`.
+- **Hộp việc trên Mac (từ 08/12, anh Long lệnh đấu nối):** `.agents/inbox/pro/PHIEU-PRO-*.md`, báo lại `.agents/inbox/claude/TU-PRO-*.md`, kết quả ở `work/<ngày>-pro/`; nhịp như [[gemini]] (Gem). Phiếu đầu `PHIEU-PRO-01` (xác nhận đấu nối). **Đã nối thông phía Mac (08/12 22:47):** Pro nhận PHIEU-PRO-01, ghi `work/2026-12-08-pro/BAO-CAO-PRO-01.md` và `TU-PRO-2026-12-08-01.md`, `get_usage` ra `plan: Pro`. Phiên Pro chạy lệnh trên Mac nên không thấy ổ E: và không SSH được sang PC (timeout); thấy ổ E: thì dùng hộp PC, không thấy thì ghi "không kiểm được", không coi là lỗi đấu nối. Hộp PC chưa xác minh.
+- Nhận việc bằng file (hộp cũ trên PC, vẫn dùng cho việc minimal): `E:\AI\Claude\hop-viec\pro-ca-nhan\` (luật: `hop-viec\README.md`). Đầu phiên và mỗi lần tiếp chat cũ chạy `.\tools\hop-viec.ps1 -Cho pro-ca-nhan`; hook đầu phiên in sẵn tóm tắt. Báo lại chỉ huy qua `hop-viec\chi-huy\`.
 
 ## Mốc
 - Kế hoạch bàn giao 6 mốc M1–M6 (khung HANDOFF 01/12, nháp 08/12, chạy thử độc lập 13/12), HANDOFF 8 mục đặt ở `skills/minimal-talking-head/HANDOFF.md`: `hop-viec\pro-ca-nhan\P-20261125-02-ban-giao-minimal.md` (trên PC).

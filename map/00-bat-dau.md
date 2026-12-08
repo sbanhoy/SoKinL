@@ -13,7 +13,7 @@ File này ngắn. Đọc hết (khoảng 2 phút), rồi chỉ mở đúng ghi c
 
 ## 1. Năm dòng cần nhớ
 
-1. **Công ty:** SoKinL, công ty một người của anh Long. Xưởng video AI chạy 24/7 trên Mac mini. Làm kênh YouTube bí danh "Kin" (ngách AI + tiền bạc, mặt thật), thêm FB và TikTok.
+1. **Công ty:** SoKinL, công ty một người của anh Long. Xưởng video AI chạy 24/7 trên Mac mini. Dự án tên **Kiếm tiền Social** (anh chốt 08/12/2026): làm kênh YouTube bí danh "Kin" (ngách AI + tiền bạc, mặt thật), thêm FB và TikTok.
 2. **Mục tiêu:** doanh thu từ nền tảng, không làm dịch vụ cho shop. Nhịp: 1 video dài 8-12 phút + 1 bản dọc mỗi tuần, anh chỉ tốn khoảng 4 giờ/tuần. Mốc gần: 08/12/2026 tập 1 public. Xem [[lo-trinh]].
 3. **Ai quyết:** anh Long là chủ, duyệt R3b. Anh mở chat thì Claude Team trên PC là chỉ huy. Chỉ bên cầm gậy (chỉ huy hoặc DSH trực ca) được giao việc cho DSH. Thang người quyết: tick → [[truc-ca]] → [[team-nen]] → [[fable-quyet]] → anh. Xem [[chi-huy]] và [[anh-long]].
 4. **Xưởng ở Mac:** `$WS` = `/Users/luongthanhvanlong/VScode/Content Creater`. Footage, render, sổ sách đều nằm ở Mac. PC chỉ ra lệnh và xem. Không kéo dữ liệu xưởng về PC.
@@ -27,7 +27,7 @@ File này ngắn. Đọc hết (khoảng 2 phút), rồi chỉ mở đúng ghi c
 | **Phiên Claude Code trên Mac** (tầng 2, mở từ PC qua SSH) | [[tang-2-claude-mac]], [[mo-phien-tang-2]], [[r0-r3]], [[bi-mat]], [[vung-cam]], [[tong-quan-may]] |
 | **Subagent Claude** (do chỉ huy hoặc phiên khác sinh ra) | [[subagent]], [[r0-r3]], [[bi-mat]], [[vung-cam]], [[bao-cao-va-ban-giao]] |
 | **Claude chỉ huy** (app Claude Team trên PC; bản chạy nền `team-run.sh` thì đọc [[team-nen]] trước) | [[chi-huy]], [[thu-tu-uu-tien]], [[day-chuyen-video]], [[lo-trinh]], [[_kiem-tra]] |
-| **Claude Pro cá nhân** (app Claude trên PC, tài khoản Pro, tới 15/12) | [[pro-ca-nhan]], [[vung-cam]], [[r0-r3]], [[bi-mat]], [[bao-cao-va-ban-giao]]. Hộp việc: `E:\AI\Claude\hop-viec\pro-ca-nhan\` |
+| **Claude Pro cá nhân** (app Claude trên PC, tài khoản Pro, tới 15/12) | [[pro-ca-nhan]], [[vung-cam]], [[r0-r3]], [[bi-mat]], [[bao-cao-va-ban-giao]]. Hộp việc mới (Mac): `.agents/inbox/pro/`; hộp cũ (PC, việc minimal): `E:\AI\Claude\hop-viec\pro-ca-nhan\` |
 | **Script / launchd** (không phải agent, chỉ để tra) | [[may-launchd]], [[lich-chay]], [[dich-vu]] |
 
 Sau đó mở thêm ghi chú theo đề tài của việc (mục 4). Tối đa 4-5 ghi chú cho một việc.

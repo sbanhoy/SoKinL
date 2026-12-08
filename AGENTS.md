@@ -17,14 +17,14 @@ Anh Long (mục tiêu, R3b) → **cầm gậy** (chỉ huy chat, DSH trực ca) 
 
 - Quản lý mặc định **giao DSH, không tự tay làm**; DSH headless tự làm.
 - **Opus thẩm mỹ, DSH cơ khí (anh Long duyệt 04/12/2026):** Opus (chỉ huy) tự làm phần cần gu: thiết kế cảnh, vẽ đồ hoạ/B-roll, chuyển động, code gốc, mẫu prompt + `QC.md`; rồi nghiệm thu (soi mẫu, tự sửa ca khó về thẩm mỹ, đóng gói). DSH chỉ làm việc cơ khí số lượng lớn: cắt, mux, render, xuất lưới, chạy bộ kiểm, nhân bản theo mẫu, tự sửa theo `QC.md`. Không giao DSH "làm cho đẹp", kể cả khi kèm skill hay template. Sơ đồ: `map/quy-trinh/giao-viec-dsh.md` §0.
-- **Model:** duy nhất `deepseek/deepseek-v4.1-flash` qua Command Code; mã gọi LLM qua `tools/llm/gateway.mjs`. **Ngoại lệ:** `claude -p` chỉ qua `tools/brain/team-run.sh` (≤ 6 lượt/ngày); `claude-fable-5-2` chỉ trong `tools/llm/fable-gate.mjs` (quỹ 15$ + 5$); **vision (anh Long duyệt 01/12/2026)** `MiniMaxAI/MiniMax-M3` chỉ qua `tu_duyet_m3.mjs` (`map/phong-ban/chi-huy.md`); chỉ là ý kiến, cổng vẫn là bộ kiểm số; **clip Flow/Veo (anh Long duyệt 07/12/2026)** Gemini/Veo chỉ để sinh clip qua `gflow` theo skill `ds-flow-video` (credit Flow của tài khoản anh, ảnh tĩnh duyệt trước, 1 clip hero rồi mới chạy loạt); không làm thợ chữ, không đọc gu.
+- **Model:** duy nhất `deepseek/deepseek-v4.1-flash` qua Command Code; mã gọi LLM qua `tools/llm/gateway.mjs`. **Ngoại lệ:** `claude -p` chỉ qua `tools/brain/team-run.sh` (≤ 6 lượt/ngày); `claude-fable-5-2` chỉ trong `tools/llm/fable-gate.mjs` (quỹ 15$ + 5$); **vision (anh Long duyệt 01/12/2026)** `MiniMaxAI/MiniMax-M3` chỉ qua `tu_duyet_m3.mjs` (`map/phong-ban/chi-huy.md`); chỉ là ý kiến, cổng vẫn là bộ kiểm số; **clip Flow/Veo (anh Long duyệt 07/12/2026)** Gemini/Veo chỉ để sinh clip qua `gflow` theo skill `ds-flow-video` (credit Flow của tài khoản anh, ảnh tĩnh duyệt trước, 1 clip hero rồi mới chạy loạt); không làm thợ chữ, không đọc gu; **Gem (anh Long duyệt 08/12/2026)** Gemini trong Gemini.app trên Mac làm worker R0–R1 của chỉ huy: phiếu `.agents/inbox/gem/`, báo `.agents/inbox/claude/TU-GEM-*`, chỉ huy tự kiểm bằng mã; không tự động hoá, không đọc khoá/gu (`map/phong-ban/gemini.md`).
 - **Chống worker ngáo:** task nhỏ, `write_scope` chính xác, acceptance đo được, `qc=` độc lập, điều kiện dừng rõ; tự verify, **không tin lời worker**; fail 2 → phiếu `fail2`. Chiến lược: quản lý + anh chốt.
 
 ### 0.2 Luật chi phí, ưu tiên cao nhất
 
 - Task dài: **script detached**, mỗi turn đọc 1 dòng trạng thái, log `/tmp/*.log`. Nhịp: spec → duyệt → verify → báo cáo.
 - **Chat có người: < 50k token/bước, < 100 bước**; vượt thì chuyển DSH/script hoặc đổi chat. Task đang chạy của anh giữ nguyên; thấy token tăng nhanh, lặp bước thì báo ngay.
-- Cầu thi công duy nhất: `~/claude-bridge/run-task.sh` + `verify-task.sh`; Gemini (trừ clip Flow/Veo §0.1), beam:free, Ollama, qoder đã gỡ; sổ chi phí: xem §15.
+- Cầu thi công duy nhất: `~/claude-bridge/run-task.sh` + `verify-task.sh`; Gemini (trừ clip Flow/Veo và Gem §0.1), beam:free, Ollama, qoder đã gỡ; sổ chi phí: xem §15.
 
 ## 1. Video
 - Đọc `ds-tao-video` trước; kit: router `sokinl-video` → **1 video = 1 kit**.

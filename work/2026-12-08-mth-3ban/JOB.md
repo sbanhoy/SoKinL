@@ -31,10 +31,10 @@
 | keep + nhịp | xong | Pro | `pro/work/p1/keep_pro.json` (11 mảnh), `nhip_pro.json` (10 nối) | — | có |
 | P1b cắt, −14 LUFS, khung 9:16, NGHE-LAI | **trượt 7/9** | DSH (`mth3ban-pro-p1b`, 18:02) | `pro/work/preprocessed_9x16.mp4` (94,93 s), `p1/cut_log.json`, `p1/nghe_lai.json`, `p1/ma/*.py`, `pro/NGHE-LAI.md` | `pro/qc/check_pro_p1b.py`: đỏ K3 (dài 94,93 s ngoài 40–62), K5 (5 mảnh khớp < 0,80 do whisper nghe sai tên riêng; mép đủ chữ) | mép, tiếng, khung, mã `p1/ma/` dùng lại; video phải cắt lại nếu bỏ mảnh |
 | Sửa chữ duyệt | xong (ghi ở status) | Pro | A1b = «chúng ta đã đi qua bao lâu nay.» · A4 mất «để em» ở mép vào (phụ đề bắt đầu «tạo ra…» hoặc nới mép) · C2 = «em thử làm cho nhé» | — | có |
-| P1b lần 2 | chưa | DSH (phiếu Pro viết lại) | — | `check_pro_p1b.py` (cổng K3 theo độ dài anh chọn) | — |
+| P1b lần 2 (11 mảnh, sửa mép H/A2/A4/B1/C2) | phiếu xong 09/12 tối, **chờ chỉ huy giao** | DSH (`mth3ban-pro-p1b2`) | bản cũ giữ `.v1` | `check_pro_p1b.py` v2: K3 85–100 s; K5 chữ mép `nghe_mep` + khớp toàn bài ≥ 0,80 (v1 giữ ở `check_pro_p1b.v1.py`) | — |
 | P2 token màu, bảng cảnh, FS/B-roll (17 hiệu ứng) → D2 | chưa | Pro (gu) + DSH (cơ khí) | — | — | — |
 
-**Bước kế (bản Pro):** khi anh trả lời độ dài → Pro sửa `KICH-BAN.md` + `keep_pro.json` (bỏ A1a, A1b, A4, C1 nếu anh chọn ~60 s; hoặc giữ 11 mảnh và nới cổng K3 có lý do nếu anh chọn 95 s), sửa chữ duyệt A1b/A4/C2 → viết lại phiếu P1b → chỉ huy giao DSH. Dùng lại `nguon/`, P1a, mép và mã `p1/ma/`; **không** cần DSH tách hay whisper lại nguồn.
+**Bước kế (bản Pro):** chỉ huy chạy `run-task.sh mth3ban-pro-p1b2` → Pro đọc RESULT, kiểm `qc=` → P2 (token màu, bảng cảnh, FS/B-roll) → D2.
 
 **Điểm dừng chờ anh (bản Pro):**
 - [x] Độ dài: **anh Long chọn GIỮ DÀI ~95 s** (09/12, tối). Giữ đủ 11 mảnh; cổng K3 nới theo độ dài thật, ghi lý do «anh chọn bản dài» trong `KICH-BAN.md`.

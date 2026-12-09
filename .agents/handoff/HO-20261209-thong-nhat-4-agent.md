@@ -50,3 +50,8 @@ Hiện trạng đo 09/12: `~/.claude/skills` 105 mục (link tới 5 nguồn: `.
 - Mỗi bước xong: báo anh ≤ 12 dòng. Sửa AGENTS.md ngoài §16 thì hỏi anh.
 - Đổi hệ thống → sửa `map/` + `python3 tools/map-lint.py map` (+ graphify nếu có).
 - Commit đúng file của việc mình (nhiều file M của chat khác). Cuối turn: `bash tools/ctx-meter.sh --brief`.
+
+## Còn mở sau phần C (chỉ huy chat gốc, 09/12 tối)
+- Gem chưa thử thật: phiếu Gem kế tiếp phải yêu cầu Gem tự đọc `skills/SKILLS.md` và nêu 2 skill sẽ dùng (anh duyệt «Ok»).
+- Chỗ đặt gu `~/.agents/skills/ds-gu-anh-long`: anh muốn BÀN LẠI, chưa dời.
+- Bản Pro: anh chọn giữ dài ~95 s; đã ghi `JOB.md` + `.agents/inbox/pro/PHIEU-PRO-03b-anh-chon-ban-dai.md`.

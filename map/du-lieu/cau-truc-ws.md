@@ -36,8 +36,8 @@ Luật chung: chỉ ghi vào `write_scope` của task. Ghi thư mục nào thì 
 | `.studio/` | `jobs/`, `route-log.jsonl`, `gflow-profiles/` (phiên đăng nhập) | Studio | Không |
 | `tmp/` | Gitignore. Có `chrome-userloop` (phiên đăng nhập ca YouTube) | Script | Cache thì được. `chrome-userloop` thì không |
 | `ace-step-local/` | Model nhạc AI, ~10 GB. Chỉ `work/framejam-slopcore` gọi | Không ai | Đề xuất xoá, chờ anh xác nhận |
-| Project lẻ ở gốc | `truyen-*`, `danh-gia-du-an-vinhomes-grand`, `footage-bum-danh-van-9x16`… | Không ai | Anh quyết. `danh-gia-du-an-vinhomes-grand` coi như nhạy |
-| Rác gốc | `dsh-ask-*.txt`, `loudnorm_*`, thư mục rỗng `Creater/`, `releases/` | — | Dọn được (R1), chưa làm |
+| Project lẻ ở gốc | Còn `truyen-so-canh-cua-*`, `footage-bum-danh-van-9x16`, `du-an-01` (fixture test `tools/auto-edit`) | Không ai | 09/12 anh duyệt đưa vào Thùng rác 15 thư mục chưa sửa từ 02/12 (`truyen-be-so`, `ke-*`, `chip-3nm*`, `studio-groups`, `ref`, `reelcrew-ref`, `footage-in`, `danh-gia-du-an-vinhomes-grand`…) |
+| Rác gốc | `dsh-ask-*.txt`, `loudnorm_*`, `_tmp_v2-*.json`, `Creater/`, `releases/` | — | Dọn xong 09/12. Thấy lại thì dọn (R1) |
 
 ## .agents/ (bộ máy giao việc)
 | Mục | Là gì | Ai ghi | Xoá được? |

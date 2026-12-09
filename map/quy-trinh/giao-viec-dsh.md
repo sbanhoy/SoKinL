@@ -76,4 +76,7 @@ Trên Mac (`~/claude-bridge/`):
 - `NOW.md` ở gốc workspace sinh bằng `node tools/brain/now.mjs` (≤ 40 dòng), file sinh lại nên không vào git.
 - Brief (`tools/night/brief.mjs`) và `NOW.md` dùng chung các section trong `tools/brain/sections.mjs`.
 
-Liên quan: [[dsh-tho]], [[r0-r3]], [[bao-cao-va-ban-giao]], [[vung-cam]].
+## 8. Hồ sơ việc (09/12/2026)
+Việc ≥ 2 bước có `work/<ngày>-<việc>/JOB.md` (mẫu `.agents/templates/JOB-template.md`); phiếu DSH ghi một dòng trỏ về `JOB.md`; đổi bên cầm = sửa «Đang cầm» + nhật ký. Chi tiết: [[ho-so-viec]].
+
+Liên quan: [[dsh-tho]], [[r0-r3]], [[bao-cao-va-ban-giao]], [[vung-cam]], [[ho-so-viec]].

@@ -80,6 +80,7 @@ Sau đó mở thêm ghi chú theo đề tài của việc (mục 4). Tối đa 4
 | [[giao-viec-dsh]] | Task file, `write_scope`, `qc=`, `run-task.sh`, `verify-task.sh` |
 | [[mo-phien-tang-2]] | Mở phiên Claude Code trên Mac và các lệnh `mac-run` |
 | [[bao-cao-va-ban-giao]] | RESULT v2, định nghĩa "xong", báo cáo cho anh |
+| [[ho-so-viec]] | `JOB.md` chung bốn bên: đang cầm, bảng bước, dùng lại đầu ra, cầm tiếp khi hết quota |
 | [[chuan-harness]] · [[den-bao-context]] · [[trung-thuc-va-nghiem-thu]] | Chuẩn bảy khu · đèn context · sáu cổng §13 ([[cong-quy-trinh]]) · báo cáo trung thực |
 
 ### he-thong (máy và dịch vụ)

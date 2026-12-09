@@ -9,7 +9,9 @@
 // Cổng gộp đúng một chỗ: sàn 6000 token, deadline TỔNG cho mọi lần thử, sổ ghi token
 // (không ghi khoá, không ghi nội dung tin nhắn hay câu trả lời).
 //
-// API: chat({ caller, messages, json, maxTokens, timeoutMs, temperature, attempts, model })
+// API: chat({ caller, messages, tools, json, maxTokens, timeoutMs, temperature, attempts, model })
+//   `tools` (mảng tool OpenAI) có thì gửi kèm `tool_choice:"auto"` và trả `toolCalls`.
+//   Không có thì gửi y như trước, `toolCalls` là mảng rỗng.
 // CLI: node tools/llm/gateway.mjs --caller <tên> --system "..." --user "..." [--json]
 
 import { appendFileSync, mkdirSync, readFileSync } from "node:fs";
@@ -98,9 +100,31 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, Math.max(0, ms)));
 }
 
-async function attemptOnce({ base, key, messages, json, maxTokens, temperature, signal }) {
+function normalizeToolCalls(raw) {
+  if (!Array.isArray(raw)) return [];
+  const out = [];
+  for (const call of raw) {
+    if (!call || typeof call !== "object") continue;
+    const fn = call.function && typeof call.function === "object" ? call.function : {};
+    out.push({
+      id: String(call.id || ""),
+      type: String(call.type || "function"),
+      function: {
+        name: String(fn.name || ""),
+        arguments: typeof fn.arguments === "string" ? fn.arguments : JSON.stringify(fn.arguments ?? {}),
+      },
+    });
+  }
+  return out;
+}
+
+async function attemptOnce({ base, key, messages, json, maxTokens, temperature, tools, signal }) {
   const body = { model: MODEL, temperature, max_tokens: maxTokens, messages };
   if (json) body.response_format = { type: "json_object" };
+  if (Array.isArray(tools) && tools.length) {
+    body.tools = tools;
+    body.tool_choice = "auto";
+  }
   let res;
   try {
     res = await fetch(`${base}/chat/completions`, {
@@ -133,16 +157,19 @@ async function attemptOnce({ base, key, messages, json, maxTokens, temperature, 
     data = JSON.parse(raw);
   } catch {}
   const text = messageText(data?.choices?.[0]?.message?.content);
+  const toolCalls = normalizeToolCalls(data?.choices?.[0]?.message?.tool_calls);
   const usage = extractUsage(data);
-  if (!text) {
+  // Model gọi tool thì `content` thường rỗng: có tool_calls là có kết quả, không thử lại.
+  if (!text && !toolCalls.length) {
     return { ok: false, status: res.status, empty: true, retryable: true, error: "empty content", usage };
   }
-  return { ok: true, text, status: res.status, empty: false, retryable: false, error: null, usage };
+  return { ok: true, text, toolCalls, status: res.status, empty: false, retryable: false, error: null, usage };
 }
 
 export async function chat({
   caller,
   messages,
+  tools,
   json = false,
   maxTokens = DEFAULT_MAX_TOKENS,
   timeoutMs = DEFAULT_TIMEOUT_MS,
@@ -180,6 +207,7 @@ export async function chat({
       ms: Date.now() - startedAt,
       attempts: 0,
       usage,
+      toolCalls: [],
       error: "missing CMD_API_KEY",
     };
   }
@@ -190,6 +218,7 @@ export async function chat({
   let called = false;
   let ok = false;
   let text = "";
+  let toolCalls = [];
   let empty = false;
   let error = "";
 
@@ -210,6 +239,7 @@ export async function chat({
         json,
         maxTokens: sendMaxTokens,
         temperature: sendTemperature,
+        tools,
         signal: controller.signal,
       });
     } finally {
@@ -220,6 +250,7 @@ export async function chat({
     if (result.ok) {
       ok = true;
       text = result.text;
+      toolCalls = result.toolCalls || [];
       break;
     }
     empty = Boolean(result.empty);
@@ -249,7 +280,7 @@ export async function chat({
     });
   }
 
-  return { ok, text, status, ms, attempts: tries, usage, error: ok ? null : error || null };
+  return { ok, text, toolCalls, status, ms, attempts: tries, usage, error: ok ? null : error || null };
 }
 
 function parseCliArgs(argv) {

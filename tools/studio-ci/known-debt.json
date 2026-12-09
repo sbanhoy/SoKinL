@@ -36,6 +36,31 @@
       "id": "tools/youtube/topic-bank/codex.test.mjs:sk-key",
       "reason": "Khoá GIẢ trong unit test offline (callCodex với fetch giả), không phải bí mật thật. Có sẵn trước 2026-11-13.",
       "since": "2026-11-13"
+    },
+    {
+      "id": "tools/brain/import-learnings.test.mjs:sk-key",
+      "reason": "Khoá GIẢ trong fixture test: kiểm import-learnings không chép dòng có khoá vào kho. Anh Long duyệt ghi nợ 09/12.",
+      "since": "2026-12-09"
+    },
+    {
+      "id": "tools/brain/team-run.test.mjs:sk-key",
+      "reason": "Khoá GIẢ ANTHROPIC_API_KEY trong env test: kiểm team-run không dùng khoá API. Anh Long duyệt ghi nợ 09/12.",
+      "since": "2026-12-09"
+    },
+    {
+      "id": "tools/brain/team-tick.test.mjs:sk-key",
+      "reason": "Khoá GIẢ trong ly_do phiếu test: kiểm shadow log che khoá. Anh Long duyệt ghi nợ 09/12.",
+      "since": "2026-12-09"
+    },
+    {
+      "id": "tools/night/checks/check-p30-team-tick-2711.sh:sk-key",
+      "reason": "Khoá GIẢ trong phiếu thử của bộ kiểm đêm P30 (bản shell của team-tick test). Anh Long duyệt ghi nợ 09/12.",
+      "since": "2026-12-09"
+    },
+    {
+      "id": "tools/night/checks/check-p45-ky-uc-2711.sh:sk-key",
+      "reason": "Khoá GIẢ trong learnings thử của bộ kiểm đêm P45: kiểm kho ký ức không lọt khoá. Anh Long duyệt ghi nợ 09/12.",
+      "since": "2026-12-09"
     }
   ],
   "ui-contract": []

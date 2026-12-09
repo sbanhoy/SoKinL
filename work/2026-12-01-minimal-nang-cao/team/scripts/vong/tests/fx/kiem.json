@@ -1,0 +1,388 @@
+[
+ {
+  "canh": 1,
+  "loai_bang": "a-roll-chu",
+  "loai_kiem": "a-roll-chu",
+  "dau_hieu": "người nói cầm mic, cận ngực, chữ trắng phủ nửa dưới",
+  "chu_kiem": [
+   "There's",
+   "four",
+   "career patterns,",
+   "psychologically"
+  ],
+  "cat_ok": true,
+  "muc_do": "ok",
+  "ly_do": "",
+  "de_xuat": ""
+ },
+ {
+  "canh": 2,
+  "loai_bang": "duong-chu",
+  "loai_kiem": "bieu-do",
+  "dau_hieu": "trục dọc có nhãn CAREER xoay dọc, trục ngang có nhãn TIME ở đáy, lưới ngang mờ 18 dòng cách đều ~41 px, đường trắng bậc thang + chấm xanh ở đầu",
+  "chu_kiem": [
+   "there's",
+   "linears",
+   "who just kind of",
+   "go up and up",
+   "in their",
+   "careers.",
+   "TIME"
+  ],
+  "cat_ok": true,
+  "muc_do": "sua",
+  "ly_do": "Bảng ghi duong-chu nhưng khung có đủ trục dọc + trục ngang + nhãn trục (CAREER, TIME) + lưới ngang + chấm xanh trên đường: §1 bản 2 xếp loại này là bieu-do.",
+  "de_xuat": "Đổi loai sang bieu-do; giữ nguyên chữ, font, màu."
+ },
+ {
+  "canh": 3,
+  "loai_bang": "a-roll-chu",
+  "loai_kiem": "a-roll-chu",
+  "dau_hieu": "cùng người nói, cận ngực, mic chắn một phần khung",
+  "chu_kiem": [
+   "And they only",
+   "change",
+   "when something is",
+   "better.",
+   "There are",
+   "transitories",
+   "who kind of just",
+   "skip around",
+   "all over",
+   "the place."
+  ],
+  "cat_ok": true,
+  "muc_do": "sua",
+  "ly_do": "Chữ trên màn đọc rõ ở 8,45-10,45 s là 'who kind of just' rồi 'skip around', không phải 'who just keep skipping' / 'around all over'. Bảng chép lệch nguyên văn.",
+  "de_xuat": "Sửa hai dòng chữ theo đúng ảnh phóng; loại cảnh giữ nguyên."
+ },
+ {
+  "canh": 4,
+  "loai_bang": "tranh-chu",
+  "loai_kiem": "tranh-chu",
+  "dau_hieu": "tranh sơn dầu còn màu gốc, nét cọ rõ; chữ sans đè lên",
+  "chu_kiem": [
+   "I'm going to be a",
+   "barista"
+  ],
+  "cat_ok": true,
+  "muc_do": "ok",
+  "ly_do": "",
+  "de_xuat": ""
+ },
+ {
+  "canh": 5,
+  "loai_bang": "tranh-chu",
+  "loai_kiem": "tranh-chu",
+  "dau_hieu": "tranh cổ cặp đôi, màu gốc; 'San Diego.' serif nghiêng",
+  "chu_kiem": [
+   "And I fell in love",
+   "with a girl in",
+   "San",
+   "Diego."
+  ],
+  "cat_ok": true,
+  "muc_do": "ok",
+  "ly_do": "",
+  "de_xuat": ""
+ },
+ {
+  "canh": 6,
+  "loai_bang": "a-roll-chu",
+  "loai_kiem": "a-roll-chu",
+  "dau_hieu": "người nói cận ngực, caption một dòng",
+  "chu_kiem": [
+   "there are what's called"
+  ],
+  "cat_ok": true,
+  "muc_do": "ok",
+  "ly_do": "",
+  "de_xuat": ""
+ },
+ {
+  "canh": 7,
+  "loai_bang": "duong-chu",
+  "loai_kiem": "?",
+  "dau_hieu": "nền tối gần đen, 18-19 đường kẻ ngang rất mờ cách đều ~58 px suốt khung, một đường trắng nằm ngang có chấm xanh ở đầu, KHÔNG thấy trục dọc, không thấy nhãn trục",
+  "chu_kiem": [
+   "expert,",
+   "which is like",
+   "slow and",
+   "steady."
+  ],
+  "cat_ok": true,
+  "muc_do": "nghi-ngo",
+  "ly_do": "Có lưới ngang + chấm xanh trên đường (dấu hiệu bieu-do ở §1 bản 2) nhưng không có trục/nhãn trục như cảnh 2, và các đường kẻ nhích theo máy nên không chắc là lưới biểu đồ hay vân nền. Bảng ghi duong-chu, có thể đúng.",
+  "de_xuat": "Claude soi: nếu coi là lưới biểu đồ thì đổi sang bieu-do, còn không thì giữ duong-chu."
+ },
+ {
+  "canh": 8,
+  "loai_bang": "tranh-chu",
+  "loai_kiem": "tranh-chu",
+  "dau_hieu": "tranh sơn dầu chân dung còn màu gốc; '42 years' nằm trong ô xanh",
+  "chu_kiem": [
+   "My dad",
+   "Same job for",
+   "42 years"
+  ],
+  "cat_ok": true,
+  "muc_do": "ok",
+  "ly_do": "",
+  "de_xuat": ""
+ },
+ {
+  "canh": 9,
+  "loai_bang": "minh-hoa-giua",
+  "loai_kiem": "minh-hoa-giua",
+  "dau_hieu": "hình người xử lý một màu xanh cobalt, vân cọ, giữa khung; vòng tròn là trang trí, không có đường dẫn ra nhãn",
+  "chu_kiem": [
+   "Because it was",
+   "secure",
+   "and because it was",
+   "low stress,"
+  ],
+  "cat_ok": true,
+  "muc_do": "ok",
+  "ly_do": "",
+  "de_xuat": ""
+ },
+ {
+  "canh": 10,
+  "loai_bang": "a-roll-chu",
+  "loai_kiem": "a-roll-chu",
+  "dau_hieu": "người nói cận ngực",
+  "chu_kiem": [
+   "who are watching",
+   "this show"
+  ],
+  "cat_ok": true,
+  "muc_do": "ok",
+  "ly_do": "",
+  "de_xuat": ""
+ },
+ {
+  "canh": 11,
+  "loai_bang": "minh-hoa-giua",
+  "loai_kiem": "minh-hoa-giua",
+  "dau_hieu": "xoắn ốc xanh vẽ dần trên giấy chấm bi, giữa khung",
+  "chu_kiem": [
+   "are",
+   "spirals",
+   "for every",
+   "7 to 12",
+   "years."
+  ],
+  "cat_ok": true,
+  "muc_do": "sua",
+  "ly_do": "Bảng ghi dòng đầu là 'who are watching this are'; trên ảnh phóng 25,00-25,10 s chỉ có chữ 'are' (phần 'who are watching this show' thuộc cảnh 10).",
+  "de_xuat": "Bỏ phần 'who are watching this' ở dòng đầu của cảnh 11."
+ },
+ {
+  "canh": 12,
+  "loai_bang": "broll-chu",
+  "loai_kiem": "broll-chu",
+  "dau_hieu": "người khác đi trong hành lang, không phải người nói, tối mép",
+  "chu_kiem": [
+   "What they need is to take",
+   "their career"
+  ],
+  "cat_ok": true,
+  "muc_do": "ok",
+  "ly_do": "",
+  "de_xuat": ""
+ },
+ {
+  "canh": 13,
+  "loai_bang": "broll-chu",
+  "loai_kiem": "broll-chu",
+  "dau_hieu": "người đàn ông khác (tai nghe, hình xăm) trong phòng tối",
+  "chu_kiem": [
+   "down to the",
+   "studs",
+   "and start",
+   "again"
+  ],
+  "cat_ok": true,
+  "muc_do": "ok",
+  "ly_do": "",
+  "de_xuat": ""
+ },
+ {
+  "canh": 14,
+  "loai_bang": "a-roll-chu",
+  "loai_kiem": "a-roll-chu",
+  "dau_hieu": "cùng người nói, cận mặt, máy đẩy vào",
+  "chu_kiem": [
+   "The first turn is",
+   "hardest."
+  ],
+  "cat_ok": true,
+  "muc_do": "ok",
+  "ly_do": "",
+  "de_xuat": ""
+ },
+ {
+  "canh": 15,
+  "loai_bang": "vat-chu",
+  "loai_kiem": "vat-chu",
+  "dau_hieu": "hai ảnh chụp cũ trên nền giấy chấm bi, chữ quanh ảnh",
+  "chu_kiem": [
+   "leaving the",
+   "French horn",
+   "becoming a",
+   "scientist,"
+  ],
+  "cat_ok": true,
+  "muc_do": "ok",
+  "ly_do": "",
+  "de_xuat": ""
+ },
+ {
+  "canh": 16,
+  "loai_bang": "a-roll-chu",
+  "loai_kiem": "a-roll-chu",
+  "dau_hieu": "cùng người nói, cận mặt",
+  "chu_kiem": [
+   "that was",
+   "brutal."
+  ],
+  "cat_ok": true,
+  "muc_do": "ok",
+  "ly_do": "",
+  "de_xuat": ""
+ },
+ {
+  "canh": 17,
+  "loai_bang": "vat-chu",
+  "loai_kiem": "vat-chu",
+  "dau_hieu": "ảnh tốt nghiệp trên nền giấy chấm bi",
+  "chu_kiem": [
+   "Going back and getting a",
+   "PhD",
+   "when I didn't know"
+  ],
+  "cat_ok": true,
+  "muc_do": "sua",
+  "ly_do": "Bảng để '?PhD' (ô không chắc). Trên ảnh phóng 37,44-37,56 s đọc rõ là 'PhD' (chữ xanh đậm, cỡ lớn, ngay dưới ảnh tốt nghiệp) → hết ô '?'.",
+  "de_xuat": "Thay '?PhD' bằng 'PhD'."
+ },
+ {
+  "canh": 18,
+  "loai_bang": "a-roll-chu",
+  "loai_kiem": "a-roll-chu",
+  "dau_hieu": "cùng người nói, cận mặt rất gần",
+  "chu_kiem": [
+   "it was",
+   "really really",
+   "hard,"
+  ],
+  "cat_ok": true,
+  "muc_do": "ok",
+  "ly_do": "",
+  "de_xuat": ""
+ },
+ {
+  "canh": 19,
+  "loai_bang": "a-roll-chu",
+  "loai_kiem": "a-roll-chu",
+  "dau_hieu": "cùng người nói, trung cảnh, đứng yên",
+  "chu_kiem": [
+   "Second turn,",
+   "easier.",
+   "I'm on my",
+   "fourth turn",
+   "right now."
+  ],
+  "cat_ok": true,
+  "muc_do": "ok",
+  "ly_do": "",
+  "de_xuat": ""
+ },
+ {
+  "canh": 20,
+  "loai_bang": "duong-minh-hoa",
+  "loai_kiem": "minh-hoa-giua",
+  "dau_hieu": "chân dung cùng người nói xử lý thành MỘT màu xanh dương trên nền xanh phẳng, đặt giữa/nửa dưới; vòng tròn quanh đầu là trang trí, các nhãn nối bằng đường mảnh nhưng chủ thể là ảnh một màu",
+  "chu_kiem": [
+   "Who knows? Maybe in",
+   "10 years,",
+   "I'll be a",
+   "circus clown",
+   "firefighter",
+   "something."
+  ],
+  "cat_ok": true,
+  "muc_do": "sua",
+  "ly_do": "Bảng ghi duong-minh-hoa. §1 bản 2: chân dung xử lý một màu đặt giữa khung là minh-hoa-giua, và vòng tròn/nét cong bao quanh chủ thể là trang trí, không tính là đường dẫn.",
+  "de_xuat": "Đổi loai sang minh-hoa-giua; giữ chữ."
+ },
+ {
+  "canh": 21,
+  "loai_bang": "broll-chu",
+  "loai_kiem": "a-roll-chu",
+  "dau_hieu": "ĐÚNG người nói (hói, kính, áo trắng, vẫn cầm mic) nhưng khác phòng: tường có tranh sơn dầu, góc máy nghiêng, đèn vàng",
+  "chu_kiem": [
+   "But the whole",
+   "point",
+   "is that"
+  ],
+  "cat_ok": true,
+  "muc_do": "sua",
+  "ly_do": "Bảng ghi broll-chu. §1 bản 2: cùng người nói mà khác bối cảnh/góc máy vẫn là a-roll-chu (ghi goc-khac); chỉ broll-chu khi chắc chắn là người/vật khác.",
+  "de_xuat": "Đổi loai sang a-roll-chu và ghi 'goc-khac' ở ghi_chu_khong_chac."
+ },
+ {
+  "canh": 22,
+  "loai_bang": "cau-trich",
+  "loai_kiem": "cau-trich",
+  "dau_hieu": "nền navy phẳng có nhiễu, hai dấu ngoặc kép bao chữ ở giữa, 'life' serif nghiêng",
+  "chu_kiem": [
+   "“that's what it means to live an",
+   "entrepreneurial",
+   "life”"
+  ],
+  "cat_ok": true,
+  "muc_do": "ok",
+  "ly_do": "",
+  "de_xuat": ""
+ },
+ {
+  "canh": 23,
+  "loai_bang": "duong-chu",
+  "loai_kiem": "duong-chu",
+  "dau_hieu": "nền giấy trắng có dòng kẻ + lưới chấm, cung xanh vẽ dần, máy lia theo cung",
+  "chu_kiem": [
+   "where you're",
+   "pursuing",
+   "your calling",
+   "because you",
+   "have the",
+   "agility",
+   "and the",
+   "courage"
+  ],
+  "cat_ok": true,
+  "muc_do": "ok",
+  "ly_do": "",
+  "de_xuat": ""
+ },
+ {
+  "canh": 24,
+  "loai_bang": "a-roll-chu",
+  "loai_kiem": "a-roll-chu",
+  "dau_hieu": "cùng người nói, cận ngực, cảnh cuối",
+  "chu_kiem": [
+   "to",
+   "to be an",
+   "entrepreneur",
+   "in the",
+   "enterprise",
+   "in the business",
+   "of life."
+  ],
+  "cat_ok": true,
+  "muc_do": "sua",
+  "ly_do": "Bảng thiếu cụm 'in the' + 'enterprise' (55,45-56,00 s) và ghi 'in the business' thay cho 'enterprise'. Đọc rõ trên ảnh phóng.",
+  "de_xuat": "Bổ sung hai dòng 'in the' và 'enterprise' vào chu_tren_man của cảnh 24."
+ }
+]

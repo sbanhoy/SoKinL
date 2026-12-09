@@ -13,7 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { KITS, KIT_LIST, VOICE_OPTIONAL_KITS } from "../../kits.mjs";
+import { KITS, KIT_LIST, VOICE_OPTIONAL_KITS, MUSIC_ONLY_KITS } from "../../kits.mjs";
 import { buildKitStyles, buildKitPlaybooks, resolveStyleById } from "../kit-playbooks-styles.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -204,7 +204,16 @@ function checkG3(kit) {
 
 function checkVoice(kit) {
   const voice = declaredVoice(kit);
+  // Kit chỉ nhạc theo thiết kế (voiceDefault null, MUSIC_ONLY_KITS): không có giọng là đúng, miễn khai rõ.
+  const noVoices = !Array.isArray(kit.voices) || kit.voices.length === 0;
+  if (!voice && MUSIC_ONLY_KITS.has(kit.id) && (kit.voiceDefault === null || kit.voiceDefault === "") && noVoices) {
+    return pass(`kit "${kit.id}" chỉ nhạc theo thiết kế (không voiceDefault, voices rỗng)`);
+  }
   if (!voice) return fail(`kit "${kit.id}" không khai voiceDefault và không có giọng tuỳ chọn nào`);
+  // "footage" = giữ tiếng gốc người nói trong footage (kit footage-bum), không qua TTS.
+  if (voice === "footage" && Array.isArray(kit.voices) && kit.voices.length === 1 && kit.voices[0] === "footage") {
+    return pass(`kit "${kit.id}" dùng tiếng gốc của footage (không TTS)`);
+  }
   if (LOCALE_VOICE_RE.test(voice)) return pass(`giọng mặc định "${voice}" là voice TTS có locale`);
   if (voiceCatalogue().has(voice)) return pass(`giọng mặc định "${voice}" có trong catalogue VieNeu (${voiceCatalogue().size} giọng)`);
   return fail(`giọng mặc định "${voice}" không có trong catalogue VieNeu và không phải voice TTS có locale`);

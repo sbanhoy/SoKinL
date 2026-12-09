@@ -1,15 +1,15 @@
 {
   "p0ApprovedNa": [],
   "lastRun": {
-    "at": "2026-12-08T23:47:09.417Z",
+    "at": "2026-12-09T01:08:35.555Z",
     "slow": false,
-    "commit": "e8beb19",
-    "score": 964,
-    "pass": 964,
-    "fail": 36,
+    "commit": "be127dd",
+    "score": 985,
+    "pass": 985,
+    "fail": 15,
     "na": 0,
     "naApproved": 0,
-    "p0Fail": 6,
+    "p0Fail": 7,
     "verdict": "KHÔNG ĐẠT",
     "groups": [
       {
@@ -29,8 +29,8 @@
       {
         "group": "C",
         "total": 70,
-        "pass": 67,
-        "fail": 3,
+        "pass": 70,
+        "fail": 0,
         "na": 0
       },
       {
@@ -43,8 +43,8 @@
       {
         "group": "E",
         "total": 410,
-        "pass": 397,
-        "fail": 13,
+        "pass": 409,
+        "fail": 1,
         "na": 0
       },
       {
@@ -57,15 +57,15 @@
       {
         "group": "G",
         "total": 80,
-        "pass": 71,
-        "fail": 9,
+        "pass": 75,
+        "fail": 5,
         "na": 0
       },
       {
         "group": "H",
         "total": 70,
-        "pass": 67,
-        "fail": 3,
+        "pass": 69,
+        "fail": 1,
         "na": 0
       }
     ],
@@ -92,27 +92,6 @@
         "evidence": "node: exit 1 != 0; stdoutMatch không khớp \"PASS\""
       },
       {
-        "id": "TC-0214",
-        "prio": "P1",
-        "title": "studio-3d-live.js: #wsSelectedPlaybook mặc định instant-social",
-        "ref": "sokinl-ai/web/studio-3d-live.js",
-        "evidence": "sokinl-ai/web/studio-3d-live.js: không khớp \"id=\\\"wsSelectedPlaybook\\\" value=\\\"\\\\$\\\\{esc\\\\(t\\\\.id\\\\)\\\\}--instant-social\\\"\" (0 lượt, cần 1)"
-      },
-      {
-        "id": "TC-0230",
-        "prio": "P2",
-        "title": "server.mjs: chỉ giữ driveLinks khớp http hoặc https",
-        "ref": "sokinl-ai/app/server.mjs",
-        "evidence": "sokinl-ai/app/server.mjs: không khớp \"map\\\\(String\\\\)\\\\.filter\\\\(\\\\(u\\\\) =>\" (3 lượt, cần 2)"
-      },
-      {
-        "id": "TC-0249",
-        "prio": "P1",
-        "title": "test-quickstart-rollback.mjs: intake lỗi không để project mồ côi",
-        "ref": "sokinl-ai/app/tools/test-quickstart-rollback.mjs",
-        "evidence": "sokinl-ai/app/tools/test-quickstart-rollback.mjs: exit 1, cần 0"
-      },
-      {
         "id": "TC-0308",
         "prio": "P2",
         "title": "Mọi project thật đã render MP4 đều có lịch sử version",
@@ -127,48 +106,6 @@
         "evidence": "node: exit 1 != 0; stdoutMatch không khớp \"OK\""
       },
       {
-        "id": "TC-0416",
-        "prio": "P1",
-        "title": "Kit profile-intro: giọng mặc định là voice id có thật",
-        "ref": "sokinl-ai/app/kits.mjs",
-        "evidence": "node: exit 1 != 0; stdoutMatch không khớp \"PASS\""
-      },
-      {
-        "id": "TC-0426",
-        "prio": "P1",
-        "title": "Kit english-learning: giọng mặc định là voice id có thật",
-        "ref": "sokinl-ai/app/kits.mjs",
-        "evidence": "node: exit 1 != 0; stdoutMatch không khớp \"PASS\""
-      },
-      {
-        "id": "TC-0456",
-        "prio": "P1",
-        "title": "Kit property: giọng mặc định là voice id có thật",
-        "ref": "sokinl-ai/app/kits.mjs",
-        "evidence": "node: exit 1 != 0; stdoutMatch không khớp \"PASS\""
-      },
-      {
-        "id": "TC-0476",
-        "prio": "P1",
-        "title": "Kit kinetic-type: giọng mặc định là voice id có thật",
-        "ref": "sokinl-ai/app/kits.mjs",
-        "evidence": "node: exit 1 != 0; stdoutMatch không khớp \"PASS\""
-      },
-      {
-        "id": "TC-0496",
-        "prio": "P1",
-        "title": "Kit app-teardown: giọng mặc định là voice id có thật",
-        "ref": "sokinl-ai/app/kits.mjs",
-        "evidence": "node: exit 1 != 0; stdoutMatch không khớp \"PASS\""
-      },
-      {
-        "id": "TC-0506",
-        "prio": "P1",
-        "title": "Kit website-build-reel: giọng mặc định là voice id có thật",
-        "ref": "sokinl-ai/app/kits.mjs",
-        "evidence": "node: exit 1 != 0; stdoutMatch không khớp \"PASS\""
-      },
-      {
         "id": "TC-0515",
         "prio": "P0",
         "title": "Kit footage-bum: G3 có video mẫu mp4 và qc.json cùng nhánh",
@@ -176,60 +113,18 @@
         "evidence": "node: exit 1 != 0; stdoutMatch không khớp \"PASS\""
       },
       {
-        "id": "TC-0516",
-        "prio": "P1",
-        "title": "Kit footage-bum: giọng mặc định là voice id có thật",
-        "ref": "sokinl-ai/app/kits.mjs",
-        "evidence": "node: exit 1 != 0; stdoutMatch không khớp \"PASS\""
-      },
-      {
-        "id": "TC-0526",
-        "prio": "P1",
-        "title": "Kit unboxing: giọng mặc định là voice id có thật",
-        "ref": "sokinl-ai/app/kits.mjs",
-        "evidence": "node: exit 1 != 0; stdoutMatch không khớp \"PASS\""
-      },
-      {
-        "id": "TC-0646",
-        "prio": "P1",
-        "title": "Kit beat-motion: giọng mặc định là voice id có thật",
-        "ref": "sokinl-ai/app/kits.mjs",
-        "evidence": "node: exit 1 != 0; stdoutMatch không khớp \"PASS\""
-      },
-      {
-        "id": "TC-0675",
+        "id": "TC-0834",
         "prio": "P0",
-        "title": "Kit stickman-meme: G3 có video mẫu mp4 và qc.json cùng nhánh",
-        "ref": "tools/kit-gate/theme-gate.mjs",
-        "evidence": "node: exit 1 != 0; stdoutMatch không khớp \"PASS\""
+        "title": "power-gate trên gốc workspace kết luận PASS và thoát 0",
+        "ref": "tools/power-gate.mjs",
+        "evidence": "node: exit 1 != 0; stdoutMatch không khớp \"KẾT LUẬN: PASS\""
       },
       {
-        "id": "TC-0676",
-        "prio": "P1",
-        "title": "Kit stickman-meme: giọng mặc định là voice id có thật",
-        "ref": "sokinl-ai/app/kits.mjs",
-        "evidence": "node: exit 1 != 0; stdoutMatch không khớp \"PASS\""
-      },
-      {
-        "id": "TC-0736",
-        "prio": "P1",
-        "title": "Kit mascot-3d: giọng mặc định là voice id có thật",
-        "ref": "sokinl-ai/app/kits.mjs",
-        "evidence": "node: exit 1 != 0; stdoutMatch không khớp \"PASS\""
-      },
-      {
-        "id": "TC-0765",
-        "prio": "P1",
-        "title": "envFor bơm model Cloud DeepSeek V4.1 Flash cho tiến trình con",
-        "ref": "sokinl-ai/app/preflight.mjs",
-        "evidence": "sokinl-ai/app/preflight.mjs: không khớp \"CLOUD_LLM_MODEL: process\\\\.env\\\\.CLOUD_LLM_MODEL \\\\|\\\\| \\\"deepseek/deepseek-v4\\\\.1-flash\\\"\" (0 lượt, cần \">=1\")"
-      },
-      {
-        "id": "TC-0779",
-        "prio": "P2",
-        "title": "Draft tự dò cấu hình Cloud LLM trước khi gọi máy chủ ngoài",
-        "ref": "sokinl-ai/app/tools/simple-draft.mjs",
-        "evidence": "sokinl-ai/app/tools/simple-draft.mjs: không khớp \"detectCloudLlmConfig\" (0 lượt, cần \">=1\")"
+        "id": "TC-0835",
+        "prio": "P0",
+        "title": "Báo cáo JSON của power-gate có ok true và không còn vấn đề",
+        "ref": "tools/power-gate.mjs",
+        "evidence": "node: exit 1 != 0"
       },
       {
         "id": "TC-0836",
@@ -237,13 +132,6 @@
         "title": "Số lỗi GSAP trong báo cáo power-gate khớp gsap-gate đo thật",
         "ref": "tools/power-gate.mjs",
         "evidence": "node: exit 1 != 0"
-      },
-      {
-        "id": "TC-0851",
-        "prio": "P0",
-        "title": "impeccable check sokinl-ai web kết luận PASS không lỗi a11y",
-        "ref": "tools/impeccable-agent.sh",
-        "evidence": "bash: stdoutMatch không khớp \"KẾT LUẬN: PASS\""
       },
       {
         "id": "TC-0853",
@@ -271,54 +159,19 @@
         "prio": "P1",
         "title": "báo cáo contrast còn trong hạn cache 24 giờ",
         "ref": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json",
-        "evidence": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json: generatedAt: 726.1 giờ tuổi, quá hạn 24 giờ"
+        "evidence": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json: generatedAt: 727.4 giờ tuổi, quá hạn 24 giờ"
       },
       {
         "id": "TC-0883",
         "prio": "P1",
         "title": "báo cáo pixel còn trong hạn cache 24 giờ",
         "ref": "sokinl-ai/docs/KIT-STYLE-PIXELS.json",
-        "evidence": "sokinl-ai/docs/KIT-STYLE-PIXELS.json: generatedAt: 737.6 giờ tuổi, quá hạn 24 giờ"
+        "evidence": "sokinl-ai/docs/KIT-STYLE-PIXELS.json: generatedAt: 739.0 giờ tuổi, quá hạn 24 giờ"
       },
       {
-        "id": "TC-0891",
-        "prio": "P1",
-        "title": "trang index.html có mười nhãn aria-label",
-        "ref": "sokinl-ai/web/index.html",
-        "evidence": "sokinl-ai/web/index.html: không khớp \"aria-label\" (11 lượt, cần 10)"
-      },
-      {
-        "id": "TC-0919",
-        "prio": "P2",
-        "title": "ảnh duy nhất của trang index có alt",
-        "ref": "sokinl-ai/web/index.html",
-        "evidence": "sokinl-ai/web/index.html: không khớp \"alt=\\\"\" (2 lượt, cần 1)"
-      },
-      {
-        "id": "TC-0923",
-        "prio": "P2",
-        "title": "studio css cho dải gợi ý cuộn ngang trên máy nhỏ",
-        "ref": "sokinl-ai/web/studio-3d-live.css",
-        "evidence": "sokinl-ai/web/studio-3d-live.css: không khớp \"overflow-x\" (3 lượt, cần 2)"
-      },
-      {
-        "id": "TC-0961",
-        "prio": "P1",
-        "title": "access.mjs so sánh passcode bằng timingSafeEqual",
-        "ref": "sokinl-ai/app/access.mjs",
-        "evidence": "sokinl-ai/app/access.mjs: không khớp \"timingSafeEqual\" (0 lượt, cần \">=1\")"
-      },
-      {
-        "id": "TC-0972",
-        "prio": "P1",
-        "title": "Bản backup mới nhất có manifest.txt",
-        "ref": "tools/itops/backup.sh",
-        "evidence": "/opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0"
-      },
-      {
-        "id": "TC-0973",
-        "prio": "P1",
-        "title": "Bản backup mới nhất có sha256.txt đúng định dạng",
+        "id": "TC-0970",
+        "prio": "P0",
+        "title": "Có bản backup mới nhất trong vòng 24 giờ",
         "ref": "tools/itops/backup.sh",
         "evidence": "/opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0"
       }
@@ -377,6 +230,12 @@
       "at": "2026-12-08T23:47:09.417Z",
       "score": 964,
       "p0Fail": 6,
+      "verdict": "KHÔNG ĐẠT"
+    },
+    {
+      "at": "2026-12-09T01:08:35.555Z",
+      "score": 985,
+      "p0Fail": 7,
       "verdict": "KHÔNG ĐẠT"
     }
   ]

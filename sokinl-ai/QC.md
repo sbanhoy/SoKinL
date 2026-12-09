@@ -461,7 +461,7 @@ Mẫu 10 tiêu chí của một kit (chi tiết đầy đủ nằm trong tệp n
 | TC-0840 | P0 | error-map phân loại đúng cả 18 mã và bảng mẫu không lệch | cli | `sokinl-ai/app/error-map.mjs` |
 | TC-0841 | P0 | Bộ test error-map xanh toàn bộ | test | `sokinl-ai/app/error-map.test.mjs` |
 | TC-0764 | P1 | API preflight trả ok true khi studio đang chạy | http | `sokinl-ai/app/server.mjs` |
-| TC-0765 | P1 | envFor bơm model Cloud DeepSeek V4.1 Flash cho tiến trình con | file | `sokinl-ai/app/preflight.mjs` |
+| TC-0765 | P1 | preflight ghim model DeepSeek V4.1 Flash, gỡ biến Cloud LLM cũ khỏi tiến trình con | file | `sokinl-ai/app/preflight.mjs` |
 | TC-0766 | P1 | Preflight đọc CMD_API_KEY từ tệp .agents/state/cmdcode.env | file | `sokinl-ai/app/preflight.mjs` |
 | TC-0767 | P1 | Preflight chỉ đạt khi mọi check bắt buộc ok, optional và keys được bỏ qua | file | `sokinl-ai/app/preflight.mjs` |
 | TC-0768 | P1 | Preflight có gợi ý cài ImageMagick khi thiếu magick | file | `sokinl-ai/app/preflight.mjs` |
@@ -504,7 +504,7 @@ Mẫu 10 tiêu chí của một kit (chi tiết đầy đủ nằm trong tệp n
 | TC-0847 | P1 | error-map có mã no_artifact cho trường hợp xong mà thiếu video | file | `sokinl-ai/app/error-map.mjs` |
 | TC-0769 | P2 | Preflight gợi ý warm cache HyperFrames đúng phiên bản 0.8.75 | file | `sokinl-ai/app/preflight.mjs` |
 | TC-0770 | P2 | Preflight CLI thoát mã 1 khi môi trường chưa đạt để cổng CI chặn | file | `sokinl-ai/app/preflight.mjs` |
-| TC-0779 | P2 | Draft tự dò cấu hình Cloud LLM trước khi gọi máy chủ ngoài | file | `sokinl-ai/app/tools/simple-draft.mjs` |
+| TC-0779 | P2 | Draft gọi LLM qua cổng chung tools/llm/gateway.mjs, không tự gọi máy chủ ngoài | file | `sokinl-ai/app/tools/simple-draft.mjs` |
 | TC-0780 | P2 | Draft có cờ DRAFT_LLM_DISABLE để chạy đường tất định khi test | file | `sokinl-ai/app/tools/simple-draft.mjs` |
 | TC-0798 | P2 | Journal list tôn trọng limit và xếp job mới nhất trước | cli | `sokinl-ai/app/job-journal.mjs` |
 | TC-0799 | P2 | Journal prune mặc định giữ 14 ngày | file | `sokinl-ai/app/job-journal.mjs` |
@@ -565,7 +565,7 @@ Mẫu 10 tiêu chí của một kit (chi tiết đầy đủ nằm trong tệp n
 | TC-0888 | P1 | trang index.html có meta description | file | `sokinl-ai/web/index.html` |
 | TC-0889 | P1 | trang index.html có label gắn với ô nhập | file | `sokinl-ai/web/index.html` |
 | TC-0890 | P1 | ô chọn tệp của index có role button, tabindex và nhãn | compose | `sokinl-ai/web/index.html` |
-| TC-0891 | P1 | trang index.html có mười nhãn aria-label | file | `sokinl-ai/web/index.html` |
+| TC-0891 | P1 | trang index.html có mười một nhãn aria-label (đo 09/12) | file | `sokinl-ai/web/index.html` |
 | TC-0892 | P1 | studio intake có nút build id wsBuild | file | `sokinl-ai/web/studio-3d-live.js` |
 | TC-0893 | P1 | studio js có nhãn aria-label cho nút và ô nhập | file | `sokinl-ai/web/studio-3d-live.js` |
 | TC-0894 | P1 | studio js có vùng thông báo aria-live | file | `sokinl-ai/web/studio-3d-live.js` |
@@ -593,11 +593,11 @@ Mẫu 10 tiêu chí của một kit (chi tiết đầy đủ nằm trong tệp n
 | TC-0916 | P2 | trang index có tiêu đề title không rỗng | file | `sokinl-ai/web/index.html` |
 | TC-0917 | P2 | trang studio có tiêu đề title không rỗng | file | `sokinl-ai/web/studio-3d-live.html` |
 | TC-0918 | P2 | trang index không dùng onclick nội tuyến | file | `sokinl-ai/web/index.html` |
-| TC-0919 | P2 | ảnh duy nhất của trang index có alt | file | `sokinl-ai/web/index.html` |
+| TC-0919 | P2 | mọi ảnh của trang index đều có alt | file | `sokinl-ai/web/index.html` |
 | TC-0920 | P2 | simple css có media query theo min-width | file | `sokinl-ai/web/simple.css` |
 | TC-0921 | P2 | studio css có media query theo min-width | file | `sokinl-ai/web/studio-3d-live.css` |
 | TC-0922 | P2 | simple css cho dải chip cuộn ngang trên máy nhỏ | file | `sokinl-ai/web/simple.css` |
-| TC-0923 | P2 | studio css cho dải gợi ý cuộn ngang trên máy nhỏ | file | `sokinl-ai/web/studio-3d-live.css` |
+| TC-0923 | P2 | studio css cho dải gợi ý xuống dòng trên máy nhỏ, không tràn ngang | file | `sokinl-ai/web/studio-3d-live.css` |
 | TC-0924 | P2 | thanh điều hướng của index có nhãn tiếng Việt | file | `sokinl-ai/web/index.html` |
 | TC-0925 | P2 | manifest khai báo hướng màn hình any cho thiết bị xoay | http | `sokinl-ai/web/manifest.json` |
 | TC-0926 | P2 | trang advanced.html tải được | http | `sokinl-ai/web/advanced.html` |
@@ -691,13 +691,13 @@ Khối này do máy sinh từ `sokinl-ai/data/qc-signoff.json`. Sửa tay sẽ b
 
 | Hạng mục | Giá trị |
 |---|---|
-| Thời điểm chạy | 2026-12-08T23:47:09.417Z |
+| Thời điểm chạy | 2026-12-09T01:08:35.555Z |
 | Chế độ | mặc định (dùng cache có dấu thời điểm) |
-| Git HEAD | `e8beb19` |
-| Điểm | **964 / 1000** |
-| PASS / FAIL / N/A | 964 / 36 / 0 |
+| Git HEAD | `be127dd` |
+| Điểm | **985 / 1000** |
+| PASS / FAIL / N/A | 985 / 15 / 0 |
 | N/A đã duyệt | không có |
-| P0 fail | 6 |
+| P0 fail | 7 |
 | Ngưỡng | ≥ 985 điểm và 0 P0 fail |
 | **KẾT LUẬN** | **KHÔNG ĐẠT** |
 
@@ -705,50 +705,29 @@ Khối này do máy sinh từ `sokinl-ai/data/qc-signoff.json`. Sửa tay sẽ b
 |---|---|---|---|
 | A | 90 | 0 | 0 |
 | B | 87 | 3 | 0 |
-| C | 67 | 3 | 0 |
+| C | 70 | 0 | 0 |
 | D | 98 | 2 | 0 |
-| E | 397 | 13 | 0 |
+| E | 409 | 1 | 0 |
 | F | 87 | 3 | 0 |
-| G | 71 | 9 | 0 |
-| H | 67 | 3 | 0 |
+| G | 75 | 5 | 0 |
+| H | 69 | 1 | 0 |
 
-### Tiêu chí FAIL (36)
+### Tiêu chí FAIL (15)
 
 - `TC-0137` (P1) studio_create_project đóng gói project qc1000 và trả reviewId — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
 - `TC-0176` (P1) studio_export_user_vault không rò rỉ đường dẫn tuyệt đối — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
 - `TC-0178` (P1) Lỗi open_framejam không kèm đường dẫn tuyệt đối của project — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0214` (P1) studio-3d-live.js: #wsSelectedPlaybook mặc định instant-social — bằng chứng: sokinl-ai/web/studio-3d-live.js: không khớp "id=\"wsSelectedPlaybook\" value=\"\\$\\{esc\\(t\\.id\\)\\}--instant-social\"" (0 lượt, cần 1)
-- `TC-0230` (P2) server.mjs: chỉ giữ driveLinks khớp http hoặc https — bằng chứng: sokinl-ai/app/server.mjs: không khớp "map\\(String\\)\\.filter\\(\\(u\\) =>" (3 lượt, cần 2)
-- `TC-0249` (P1) test-quickstart-rollback.mjs: intake lỗi không để project mồ côi — bằng chứng: sokinl-ai/app/tools/test-quickstart-rollback.mjs: exit 1, cần 0
 - `TC-0308` (P2) Mọi project thật đã render MP4 đều có lịch sử version — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "OK"
 - `TC-0318` (P0) Bản snapshot video nằm trong thư mục review và versions — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "OK"
-- `TC-0416` (P1) Kit profile-intro: giọng mặc định là voice id có thật — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0426` (P1) Kit english-learning: giọng mặc định là voice id có thật — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0456` (P1) Kit property: giọng mặc định là voice id có thật — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0476` (P1) Kit kinetic-type: giọng mặc định là voice id có thật — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0496` (P1) Kit app-teardown: giọng mặc định là voice id có thật — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0506` (P1) Kit website-build-reel: giọng mặc định là voice id có thật — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
 - `TC-0515` (P0) Kit footage-bum: G3 có video mẫu mp4 và qc.json cùng nhánh — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0516` (P1) Kit footage-bum: giọng mặc định là voice id có thật — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0526` (P1) Kit unboxing: giọng mặc định là voice id có thật — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0646` (P1) Kit beat-motion: giọng mặc định là voice id có thật — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0675` (P0) Kit stickman-meme: G3 có video mẫu mp4 và qc.json cùng nhánh — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0676` (P1) Kit stickman-meme: giọng mặc định là voice id có thật — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0736` (P1) Kit mascot-3d: giọng mặc định là voice id có thật — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0765` (P1) envFor bơm model Cloud DeepSeek V4.1 Flash cho tiến trình con — bằng chứng: sokinl-ai/app/preflight.mjs: không khớp "CLOUD_LLM_MODEL: process\\.env\\.CLOUD_LLM_MODEL \\\|\\\| \"deepseek/deepseek-v4\\.1-flash\"" (0 lượt, cần ">=1")
-- `TC-0779` (P2) Draft tự dò cấu hình Cloud LLM trước khi gọi máy chủ ngoài — bằng chứng: sokinl-ai/app/tools/simple-draft.mjs: không khớp "detectCloudLlmConfig" (0 lượt, cần ">=1")
+- `TC-0834` (P0) power-gate trên gốc workspace kết luận PASS và thoát 0 — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "KẾT LUẬN: PASS"
+- `TC-0835` (P0) Báo cáo JSON của power-gate có ok true và không còn vấn đề — bằng chứng: node: exit 1 != 0
 - `TC-0836` (P1) Số lỗi GSAP trong báo cáo power-gate khớp gsap-gate đo thật — bằng chứng: node: exit 1 != 0
-- `TC-0851` (P0) impeccable check sokinl-ai web kết luận PASS không lỗi a11y — bằng chứng: bash: stdoutMatch không khớp "KẾT LUẬN: PASS"
 - `TC-0853` (P0) báo cáo contrast không còn kit STYLE-BROKEN — bằng chứng: sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.styleBroken = 18 != 0
 - `TC-0854` (P0) báo cáo pixel không còn kit NO-EFFECT — bằng chứng: sokinl-ai/docs/KIT-STYLE-PIXELS.json: kits: verdict=""NO-EFFECT"" có 3, cần 0
 - `TC-0875` (P1) báo cáo contrast không có kit biến mất, surface kẹt hay kit chưa đo — bằng chứng: sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.unmeasured: 7 != 0
-- `TC-0876` (P1) báo cáo contrast còn trong hạn cache 24 giờ — bằng chứng: sokinl-ai/docs/KIT-STYLE-CONTRAST.json: generatedAt: 726.1 giờ tuổi, quá hạn 24 giờ
-- `TC-0883` (P1) báo cáo pixel còn trong hạn cache 24 giờ — bằng chứng: sokinl-ai/docs/KIT-STYLE-PIXELS.json: generatedAt: 737.6 giờ tuổi, quá hạn 24 giờ
-- `TC-0891` (P1) trang index.html có mười nhãn aria-label — bằng chứng: sokinl-ai/web/index.html: không khớp "aria-label" (11 lượt, cần 10)
-- `TC-0919` (P2) ảnh duy nhất của trang index có alt — bằng chứng: sokinl-ai/web/index.html: không khớp "alt=\"" (2 lượt, cần 1)
-- `TC-0923` (P2) studio css cho dải gợi ý cuộn ngang trên máy nhỏ — bằng chứng: sokinl-ai/web/studio-3d-live.css: không khớp "overflow-x" (3 lượt, cần 2)
-- `TC-0961` (P1) access.mjs so sánh passcode bằng timingSafeEqual — bằng chứng: sokinl-ai/app/access.mjs: không khớp "timingSafeEqual" (0 lượt, cần ">=1")
-- `TC-0972` (P1) Bản backup mới nhất có manifest.txt — bằng chứng: /opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0
-- `TC-0973` (P1) Bản backup mới nhất có sha256.txt đúng định dạng — bằng chứng: /opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0
+- `TC-0876` (P1) báo cáo contrast còn trong hạn cache 24 giờ — bằng chứng: sokinl-ai/docs/KIT-STYLE-CONTRAST.json: generatedAt: 727.4 giờ tuổi, quá hạn 24 giờ
+- `TC-0883` (P1) báo cáo pixel còn trong hạn cache 24 giờ — bằng chứng: sokinl-ai/docs/KIT-STYLE-PIXELS.json: generatedAt: 739.0 giờ tuổi, quá hạn 24 giờ
+- `TC-0970` (P0) Có bản backup mới nhất trong vòng 24 giờ — bằng chứng: /opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0
 
 <!-- QC:SIGN-OFF:END -->

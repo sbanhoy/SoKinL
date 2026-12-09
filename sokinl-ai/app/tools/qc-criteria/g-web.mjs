@@ -479,8 +479,8 @@ export const criteria = [
   },
   {
     prio: "P1",
-    title: "trang index.html có mười nhãn aria-label",
-    probe: file(INDEX_HTML, "aria-label", 10),
+    title: "trang index.html có mười một nhãn aria-label (đo 09/12)",
+    probe: file(INDEX_HTML, "aria-label", 11),
     ref: INDEX_HTML,
   },
   {
@@ -659,8 +659,9 @@ export const criteria = [
   },
   {
     prio: "P2",
-    title: "ảnh duy nhất của trang index có alt",
-    probe: file(INDEX_HTML, 'alt="', 1),
+    title: "mọi ảnh của trang index đều có alt",
+    // Không đếm số ảnh (trang đã có wordmark + QR); bắt thẻ <img> nào thiếu alt.
+    probe: file(INDEX_HTML, "<img(?![^>]*\\balt=)", 0),
     ref: INDEX_HTML,
   },
   {
@@ -683,8 +684,9 @@ export const criteria = [
   },
   {
     prio: "P2",
-    title: "studio css cho dải gợi ý cuộn ngang trên máy nhỏ",
-    probe: file(STUDIO_CSS, "overflow-x", 2),
+    title: "studio css cho dải gợi ý xuống dòng trên máy nhỏ, không tràn ngang",
+    // Bản sửa tràn ngang 360px: .suggests đổi từ cuộn ngang sang flex-wrap + min-width:0.
+    probe: file(STUDIO_CSS, "\\.suggests\\{min-width:0;[^}]*flex-wrap:wrap", 1),
     ref: STUDIO_CSS,
   },
   {

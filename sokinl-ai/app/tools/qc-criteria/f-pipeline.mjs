@@ -67,11 +67,12 @@ export const criteria = [
   },
   {
     prio: "P1",
-    title: "envFor bơm model Cloud DeepSeek V4.1 Flash cho tiến trình con",
+    title: "preflight ghim model DeepSeek V4.1 Flash, gỡ biến Cloud LLM cũ khỏi tiến trình con",
+    // Từ khi gom về tools/llm/gateway.mjs (AGENTS §0.1): envFor không bơm CLOUD_LLM_* nữa mà xoá chúng.
     probe: {
       kind: "file",
       path: "sokinl-ai/app/preflight.mjs",
-      match: 'CLOUD_LLM_MODEL: process\\.env\\.CLOUD_LLM_MODEL \\|\\| "deepseek/deepseek-v4\\.1-flash"',
+      match: 'const DS_MODEL = "deepseek/deepseek-v4\\.1-flash";[\\s\\S]*const LEGACY_LLM_ENV = \\[[^\\]]*"CLOUD_LLM_MODEL"',
     },
     ref: "sokinl-ai/app/preflight.mjs",
   },
@@ -202,8 +203,8 @@ export const criteria = [
   },
   {
     prio: "P2",
-    title: "Draft tự dò cấu hình Cloud LLM trước khi gọi máy chủ ngoài",
-    probe: { kind: "file", path: "sokinl-ai/app/tools/simple-draft.mjs", match: "detectCloudLlmConfig" },
+    title: "Draft gọi LLM qua cổng chung tools/llm/gateway.mjs, không tự gọi máy chủ ngoài",
+    probe: { kind: "file", path: "sokinl-ai/app/tools/simple-draft.mjs", match: 'import \\{ chat \\} from "\\.\\./\\.\\./\\.\\./tools/llm/gateway\\.mjs"', count: 1 },
     ref: "sokinl-ai/app/tools/simple-draft.mjs",
   },
   {

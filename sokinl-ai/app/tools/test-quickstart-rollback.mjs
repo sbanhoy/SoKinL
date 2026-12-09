@@ -36,7 +36,7 @@ try {
   const r = await fetch(`http://127.0.0.1:${port}/api/quickstart`, {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ prompt: "thử", kit: "farm-market", files: [{ name: "hỏng?.jpg", data: "eA==" }] }),
+    body: JSON.stringify({ prompt: "thử", kit: "farm", files: [{ name: "hỏng?.jpg", data: "eA==" }] }),
   });
   const body = await r.json().catch(() => ({}));
 

@@ -227,7 +227,7 @@ export const criteria = [
   {
     prio: "P1",
     title: "studio-3d-live.js: #wsSelectedPlaybook mặc định instant-social",
-    probe: { kind: "file", path: STUDIO_JS, match: 'id="wsSelectedPlaybook" value="\\$\\{esc\\(t\\.id\\)\\}--instant-social"', count: 1 },
+    probe: { kind: "file", path: STUDIO_JS, match: 'id="wsSelectedPlaybook" value="\\$\\{esc\\(t\\.id\\)\\}--pb-instant-social"', count: 1 },
     ref: STUDIO_JS,
   },
   {
@@ -325,7 +325,8 @@ export const criteria = [
   {
     prio: "P2",
     title: "server.mjs: chỉ giữ driveLinks khớp http hoặc https",
-    probe: { kind: "file", path: SERVER, match: "map\\(String\\)\\.filter\\(\\(u\\) =>", count: 2 },
+    // Chỉ đếm hai chỗ lọc driveLinks (meta + body); chỗ lọc body.urls của import-url không tính.
+    probe: { kind: "file", path: SERVER, match: "driveLinks[^\\n]*\\.map\\(String\\)\\.filter\\(\\(u\\) => /\\^https\\?", count: 2 },
     ref: SERVER,
   },
 

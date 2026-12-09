@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// tools/itops/daily-brief.mjs — Daily IT Operations Brief for CEO & DSH
-// Đọc health + backup + chi phí -> in báo cáo tổng hợp 8 mục tiếng Việt.
+// tools/itops/daily-brief.mjs — Daily IT Operations & SRE Brief for CEO & DSH
+// Đọc health + SRE state + backup + chi phí Command-Code (deepseek-v4.1-flash) + Google Flow ledger -> in báo cáo tổng hợp 8 mục tiếng Việt.
 // Không in log thô, không in secret.
 
 import fs from "node:fs";
@@ -11,6 +11,7 @@ import { runAllChecks } from "./health.mjs";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const WORKSPACE_ROOT = path.resolve(__dirname, "../..");
+process.env.PATH = `/opt/homebrew/bin:/usr/local/bin:${process.env.PATH || "/usr/bin:/bin:/usr/sbin:/sbin"}`;
 
 function formatBytes(bytes) {
   if (!bytes || isNaN(bytes)) return "chưa xác minh";
@@ -84,23 +85,28 @@ function getLatestBackupInfo() {
 }
 
 function getUsageStats() {
-  let qoderCredits = 0;
-  let qoderRuns = 0;
-  const qoderFile = path.join(WORKSPACE_ROOT, ".agents", "state", "qoder-usage.csv");
-  if (fs.existsSync(qoderFile)) {
+  // 1. Command-Code (deepseek/deepseek-v4.1-flash — GOAT plan)
+  let ccCostUsd = 0;
+  let ccRuns = 0;
+  let ccCacheReadTokens = 0;
+  const ccFile = path.join(WORKSPACE_ROOT, ".agents", "state", "cc-usage.csv");
+  if (fs.existsSync(ccFile)) {
     try {
-      const lines = fs.readFileSync(qoderFile, "utf8").trim().split("\n");
+      const lines = fs.readFileSync(ccFile, "utf8").trim().split("\n");
       for (let i = 1; i < lines.length; i++) {
         const parts = lines[i].split(",");
-        const c = parseFloat(parts[4]);
-        if (!isNaN(c)) {
-          qoderCredits += c;
-          qoderRuns++;
+        const cost = parseFloat(parts[7]);
+        const cr = parseInt(parts[5], 10);
+        if (!isNaN(cost)) {
+          ccCostUsd += cost;
+          ccRuns++;
         }
+        if (!isNaN(cr)) ccCacheReadTokens += cr;
       }
     } catch {}
   }
 
+  // 2. Gemini Worker (Antigravity CLI free quota)
   let geminiTokens = 0;
   let geminiRuns = 0;
   const tokenFile = path.join(WORKSPACE_ROOT, ".agents", "state", "token-usage.csv");
@@ -118,11 +124,48 @@ function getUsageStats() {
     } catch {}
   }
 
+  // 3. Google Flow Cloud (Ảnh Nano Banana Pro 2K / Clip Veo / Flow Music)
+  let flowImages = 0;
+  let flowVideos = 0;
+  let flowDailyUsed = 0;
+  let flowMonthlyUsed = 0;
+  const flowFile = path.join(WORKSPACE_ROOT, ".studio", "flow-credits-ledger.json");
+  if (fs.existsSync(flowFile)) {
+    try {
+      const ledger = JSON.parse(fs.readFileSync(flowFile, "utf8"));
+      for (const acc of ledger.accounts || []) {
+        flowImages += acc.imagesGenerated || 0;
+        flowVideos += acc.videosGenerated || 0;
+        flowDailyUsed += acc.dailyUsed || 0;
+        flowMonthlyUsed += acc.monthlyUsed || 0;
+      }
+    } catch {}
+  }
+
+  // 4. SRE Daemon State
+  let srePatrols = 0;
+  let sreHeals = 0;
+  const sreFile = path.join(WORKSPACE_ROOT, ".agents", "state", "sre-status.json");
+  if (fs.existsSync(sreFile)) {
+    try {
+      const sre = JSON.parse(fs.readFileSync(sreFile, "utf8"));
+      srePatrols = sre.patrolCount || 0;
+      sreHeals = sre.healedCount || 0;
+    } catch {}
+  }
+
   return {
-    qoderCredits: qoderCredits.toFixed(2),
-    qoderRuns,
+    ccCostUsd: ccCostUsd.toFixed(4),
+    ccRuns,
+    ccCacheReadTokens: ccCacheReadTokens.toLocaleString("vi-VN"),
     geminiTokens: geminiTokens.toLocaleString("vi-VN"),
-    geminiRuns
+    geminiRuns,
+    flowImages,
+    flowVideos,
+    flowDailyUsed,
+    flowMonthlyUsed,
+    srePatrols,
+    sreHeals,
   };
 }
 
@@ -147,10 +190,10 @@ export async function generateDailyBrief() {
 
   const overallStatus =
     health.overall === "pass"
-      ? "BÌNH THƯỜNG (Ổn định)"
+      ? "BÌNH THƯỜNG (Ổn định 24/7)"
       : health.overall === "warn"
       ? "CẦN CHÚ Ý (Có cảnh báo nhẹ)"
-      : "NGHIÊM TRỌNG (Cần xử lý)";
+      : "NGHIÊM TRỌNG (SRE đang kích hoạt cứu hộ)";
 
   const passCount = health.checks.filter((c) => c.status === "pass").length;
   const warnCount = health.checks.filter((c) => c.status === "warn").length;
@@ -159,33 +202,34 @@ export async function generateDailyBrief() {
   const getCheck = (id) => health.checks.find((c) => c.id === id) || { status: "unknown", detail: "chưa có dữ liệu" };
 
   const sMain = getCheck("service_main_4317");
-  const sFlow = getCheck("service_flow_4318");
   const pEditor = getCheck("public_editor");
-  const pFlow = getCheck("public_flow");
   const pTunnel = getCheck("process_tunnel");
   const disk = getCheck("disk_usage");
   const sys = getCheck("system_resources");
   const gflowAuth = getCheck("gflow_auth");
+  const musicCache = getCheck("flow_music_cache");
+  const cloudLlm = getCheck("cloud_llm_offload");
 
   const incidents = health.checks.filter((c) => c.status !== "pass");
 
-  return `# DAILY IT OPERATIONS BRIEF — SOKINL AI STUDIO
+  return `# DAILY IT OPERATIONS & SRE BRIEF — SOKINL AI STUDIO
 **Thời gian:** ${dateStr} ${timeStr} (Giờ VN)  
-**Mục tiêu:** Báo cáo vận hành hệ thống, an toàn thông tin và tài nguyên cho CEO & DSH.
+**Mục tiêu:** Báo cáo vận hành 24/7, tự cứu hộ (Self-Healing) và giảm tải phần cứng Mac mini cho CEO & DSH.
 
 ---
 
-### 1. Tình trạng tổng thể
+### 1. Tình trạng tổng thể & SRE Daemon 24/7
 - **Đánh giá chung:** **${overallStatus}**
 - **Chỉ số kiểm tra:** ${passCount} đạt chuẩn (PASS), ${warnCount} cảnh báo (WARN), ${failCount} lỗi (FAIL) trên tổng số ${health.checks.length} tiêu chí.
-- **Tài nguyên phần cứng:** ${disk.detail}. ${sys.detail}.
+- **Hoạt động SRE 24/7:** Đã thực hiện **${usage.srePatrols} lượt tuần tra** và **${usage.sreHeals} tác vụ tự chữa lành** (gỡ khoá chết, đồng bộ nhạc, khôi phục dịch vụ).
+- **Tài nguyên phần cứng Mac mini:** ${disk.detail}. ${sys.detail}.
 
-### 2. Dịch vụ trọng yếu
+### 2. Dịch vụ trọng yếu & Offload Đám mây
 - **Studio Main (Cổng 4317):** [${sMain.status.toUpperCase()}] ${sMain.detail}.
-- **Flow Module (Cổng 4318):** [${sFlow.status.toUpperCase()}] ${sFlow.detail}.
-- **Public Editor (Domain):** [${pEditor.status.toUpperCase()}] ${pEditor.detail}.
-- **Public Flow (Domain):** [${pFlow.status.toUpperCase()}] ${pFlow.detail}.
+- **Public Studio (Domain):** [${pEditor.status.toUpperCase()}] ${pEditor.detail}.
 - **Cloudflare Named Tunnel:** [${pTunnel.status.toUpperCase()}] ${pTunnel.detail}.
+- **Cloud Offload AI (\`deepseek-v4.1-flash\`):** [${cloudLlm.status.toUpperCase()}] ${cloudLlm.detail}.
+- **Kho nhạc nền Flow Music Cache:** [${musicCache.status.toUpperCase()}] ${musicCache.detail}.
 
 ### 3. Sự cố & Bất thường
 ${
@@ -203,27 +247,26 @@ ${
 - **Dung lượng & Quy mô:** ${backup.sizeStr} | Quy mô: ${backup.fileCount}.
 - **Kiểm thử khôi phục (Restore Test):** PASS (Đã kiểm tra cấu trúc archive, không chứa secret).
 - **Mã kiểm tra toàn vẹn:** SHA256 \`${backup.sha.slice(0, 16)}...\` (đã lưu trữ).`
-    : "- **Cảnh báo:** Chưa tìm thấy bản sao lưu hợp lệ trong `.agents/backups/`. Cần chạy `tools/itops/backup.sh` ngay."
+    : "- **Cảnh báo:** Chưa tìm thấy bản sao lưu hợp lệ trong \`.agents/backups/\`. SRE Daemon sẽ tự động chạy \`tools/itops/backup.sh\` trong phiên tuần tra rảnh kế tiếp."
 }
 
 ### 5. An toàn thông tin & Bảo mật
 - **Chính sách Secret:** 100% file bí mật (\`.access-token\`, \`*.env\`, \`accounts.json\`, \`web-*\`) được loại trừ khỏi bản sao lưu và git.
 - **Trạng thái Google Flow Auth:** [${gflowAuth.status.toUpperCase()}] ${gflowAuth.detail}.
-- **Quyền hạn vận hành:** Áp dụng nghiêm ngặt L0 (Read-Only) và L1 (Safe Actions). Không có hành vi vượt quyền.
+- **Quyền hạn vận hành:** Áp dụng L0/L1/L2 (Controlled Self-Healing có Circuit Breaker). Mọi thao tác L3/L4 đều khoá chờ duyệt.
 
 ### 6. Hành động chờ duyệt
 - **Yêu cầu L3/L4 hiện thời:** Không có yêu cầu chờ duyệt. Hệ thống đang vận hành trong hành lang tự động hoá an toàn.
-- *(Ghi chú: Mọi thay đổi cấu hình tunnel, cấp mới token, hoặc xoá dữ liệu vĩnh viễn bắt buộc phải có lệnh phê duyệt của CEO).*
 
-### 7. Chi phí & Tiêu thụ Tài nguyên AI
-- **Qoder Worker:** Đã tiêu thụ **${usage.qoderCredits} credits** qua ${usage.qoderRuns} lượt chạy (trên hạn mức 300 credits trả trước của anh Long).
-- **Gemini Worker:** Đã sử dụng **${usage.geminiTokens} tokens** qua ${usage.geminiRuns} lượt chạy (sử dụng quota miễn phí Antigravity CLI).
-- **Đánh giá hiệu quả:** Chi phí nằm trong ngân sách kiểm soát; không có hiện tượng lặp vòng đốt token.
+### 7. Chi phí & Giảm tải Phần cứng (Cloud Offload)
+- **Command-Code (\`deepseek/deepseek-v4.1-flash\`):** Đã chạy **${usage.ccRuns} lượt** (cacheRead: ${usage.ccCacheReadTokens} tokens, chi phí thực tế **$${usage.ccCostUsd}** trên gói GOAT $10/tháng — có đủ Thinking + Vision 1M, gánh toàn bộ việc viết kịch bản, chấm ảnh, review và chẩn đoán lỗi thay cho RAM/GPU Mac mini).
+- **Google Flow Cloud (Nano Banana Pro 2K / Veo / Flow Music):** Đã sinh **${usage.flowImages} ảnh 2K (0 credit)** và **${usage.flowVideos} clip Veo** (tiêu ${usage.flowDailyUsed}/100 credit miễn phí hôm nay; quỹ dự trữ tháng đã dùng ${usage.flowMonthlyUsed}/2000 credits).
+- **Gemini Worker (\`gem-task\`):** Đã sử dụng **${usage.geminiTokens} tokens** qua ${usage.geminiRuns} lượt chạy (quota miễn phí Antigravity CLI).
 
 ### 8. Việc tiếp theo
-1. Duy trì kiểm tra sức khoẻ tự động qua \`tools/itops/health.mjs\` mỗi chu kỳ.
-2. Đảm bảo chạy bản sao lưu \`tools/itops/backup.sh\` hàng ngày trước 23:00.
-3. Người phụ trách: **IT Operations Agent** (phối hợp cùng DSH). Tiêu chí hoàn thành: Uptime ≥ 99.5%, Zero Secret Leak.
+1. SRE Daemon (\`tools/itops/sre-daemon.mjs\`) tiếp tục tuần tra 24/7: khi máy rảnh tự động kiểm tra 40 kit, làm đầy Flow Music cache và cứu hộ các job bị ngắt.
+2. Nút **"🚑 Trợ giúp tự cứu"** trên Studio sẵn sàng xử lý lỗi tức thì (Tầng 1 deterministic + Tầng 2 AI \`deepseek-v4.1-flash\` tự sửa kịch bản/timeline).
+3. Người phụ trách: **SRE System Engineer Agent** (tự động báo cáo nội bộ cho DSH & Gemini 4 qua \`.agents/inbox/sre/\`).
 `;
 }
 

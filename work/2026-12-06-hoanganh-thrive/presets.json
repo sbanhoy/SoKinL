@@ -1,0 +1,3956 @@
+[
+ {
+  "video_id": "7703814924346068231",
+  "tieu_de": "POV: Giao diện Website của bạn trông đẹp rồi, nhưng chỉ cần một màu n...",
+  "ngay": "",
+  "ten_bo": "Đen - Xanh - Đỏ neon",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 1,
+  "t_bat_dau": 0.25,
+  "t_ket_thuc": 5.25,
+  "mau_noi": [
+   "đen",
+   "xanh",
+   "đỏ neon"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#0A0A0A",
+    "ten_mau": "đen",
+    "t_hien": 0.25,
+    "loi_luc_do": "Đen và xanh phối hợp với nhau nhìn rất đẹp",
+    "do_tin_cay": 1.0,
+    "nguon": "nhan_in",
+    "mau_pixel": "#0A0A0A",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo1-o00-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#007BA7",
+    "ten_mau": "xanh",
+    "t_hien": 0.75,
+    "loi_luc_do": "Đen và xanh phối hợp với nhau nhìn rất đẹp",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#007BA8",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo1-o01-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#FF2D95",
+    "ten_mau": "đỏ neon",
+    "t_hien": 2.75,
+    "loi_luc_do": "Đen và xanh phối hợp với nhau nhìn rất đẹp",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#FF2C95",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo1-o11-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "đen",
+   "xanh",
+   "đỏ neon"
+  ],
+  "tap_hex": [
+   "#007BA7",
+   "#0A0A0A",
+   "#FF2D95"
+  ],
+  "khung_nguon": [
+   "bo1-t02.75.png"
+  ],
+  "bang_chung": "bang-chung/7703814924346068231/bo1-t02.75.png",
+  "loi_luc_do": "Đen và xanh phối hợp với nhau nhìn rất đẹp",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 4.1,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7703814924346068231",
+  "tieu_de": "POV: Giao diện Website của bạn trông đẹp rồi, nhưng chỉ cần một màu n...",
+  "ngay": "",
+  "ten_bo": "Bạc - Tím - Vàng cúc",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 2,
+  "t_bat_dau": 5.75,
+  "t_ket_thuc": 11.25,
+  "mau_noi": [
+   "bạc",
+   "tím",
+   "vàng cúc"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#E5E4E2",
+    "ten_mau": "bạc",
+    "t_hien": 5.75,
+    "loi_luc_do": "Bạc và tím phối hợp với nhau nhìn rất ổn",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#E6E3E2",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o00-t05.75.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#3A0F34",
+    "ten_mau": "tím",
+    "t_hien": 6.0,
+    "loi_luc_do": "Bạc và tím phối hợp với nhau nhìn rất ổn",
+    "do_tin_cay": 0.76,
+    "nguon": "ocr",
+    "mau_pixel": "#3B0E34",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o01-t05.75.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#EAAA00",
+    "ten_mau": "vàng cúc",
+    "t_hien": 8.75,
+    "loi_luc_do": "Bạc và tím phối hợp với nhau nhìn rất ổn",
+    "do_tin_cay": 0.7,
+    "nguon": "ocr",
+    "mau_pixel": "#EAA900",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o11-t05.75.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "bạc",
+   "tím",
+   "vàng cúc"
+  ],
+  "tap_hex": [
+   "#3A0F34",
+   "#E5E4E2",
+   "#EAAA00"
+  ],
+  "khung_nguon": [
+   "bo2-t08.75.png"
+  ],
+  "bang_chung": "bang-chung/7703814924346068231/bo2-t08.75.png",
+  "loi_luc_do": "Bạc và tím phối hợp với nhau nhìn rất ổn",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 12.7,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7703814924346068231",
+  "tieu_de": "POV: Giao diện Website của bạn trông đẹp rồi, nhưng chỉ cần một màu n...",
+  "ngay": "",
+  "ten_bo": "Nâu - Bạc - Tím",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 3,
+  "t_bat_dau": 11.75,
+  "t_ket_thuc": 18.75,
+  "mau_noi": [
+   "nâu",
+   "bạc",
+   "tím"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#6F4E37",
+    "ten_mau": "nâu",
+    "t_hien": 11.75,
+    "loi_luc_do": "Nâu và bạc đi với nhau nhìn rất đẹp",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#704D38",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o00-t11.75.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#DDE3E8",
+    "ten_mau": "bạc",
+    "t_hien": 12.25,
+    "loi_luc_do": "Nâu và bạc đi với nhau nhìn rất đẹp",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#DCE2E8",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o01-t11.75.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#E6E0F0",
+    "ten_mau": "tím",
+    "t_hien": 14.75,
+    "loi_luc_do": "Nâu và bạc đi với nhau nhìn rất đẹp",
+    "do_tin_cay": 0.7,
+    "nguon": "ocr",
+    "mau_pixel": "#E5DFF0",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o11-t11.75.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "nâu",
+   "bạc",
+   "tím"
+  ],
+  "tap_hex": [
+   "#6F4E37",
+   "#DDE3E8",
+   "#E6E0F0"
+  ],
+  "khung_nguon": [
+   "bo3-t14.75.png"
+  ],
+  "bang_chung": "bang-chung/7703814924346068231/bo3-t14.75.png",
+  "loi_luc_do": "Nâu và bạc đi với nhau nhìn rất đẹp",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 5.8,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7704171721271594248",
+  "tieu_de": "Thiết kế website của bạn đã đẹp rồi! Nhưng chỉ cần thêm một màu nhấn ...",
+  "ngay": "",
+  "ten_bo": "Đen - Xanh cobalt - Xanh",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 1,
+  "t_bat_dau": 0.25,
+  "t_ket_thuc": 4.25,
+  "mau_noi": [
+   "đen",
+   "xanh cobalt",
+   "xanh"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#030407",
+    "ten_mau": "đen",
+    "t_hien": 0.25,
+    "loi_luc_do": "đen và xanh cobalt nhìn rất đẹp, nhưng thêm xanh tranh",
+    "do_tin_cay": 1.0,
+    "nguon": "nhan_in",
+    "mau_pixel": "#030307",
+    "sua_tu": "#030307",
+    "khung_nguon": [
+     "bo1-o00-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#1558C9",
+    "ten_mau": "xanh cobalt",
+    "t_hien": 0.75,
+    "loi_luc_do": "đen và xanh cobalt nhìn rất đẹp, nhưng thêm xanh tranh",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#1557CA",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo1-o01-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#D4FF24",
+    "ten_mau": "xanh",
+    "t_hien": 2.25,
+    "loi_luc_do": "đen và xanh cobalt nhìn rất đẹp, nhưng thêm xanh tranh",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#D5FF24",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo1-o11-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "đen",
+   "xanh cobalt",
+   "xanh"
+  ],
+  "tap_hex": [
+   "#030407",
+   "#1558C9",
+   "#D4FF24"
+  ],
+  "khung_nguon": [
+   "bo1-t02.25.png"
+  ],
+  "bang_chung": "bang-chung/7704171721271594248/bo1-t02.25.png",
+  "loi_luc_do": "đen và xanh cobalt nhìn rất đẹp, nhưng thêm xanh tranh",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 3.2,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7704171721271594248",
+  "tieu_de": "Thiết kế website của bạn đã đẹp rồi! Nhưng chỉ cần thêm một màu nhấn ...",
+  "ngay": "",
+  "ten_bo": "Hồng - Tím - Cam",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 2,
+  "t_bat_dau": 4.75,
+  "t_ket_thuc": 9.75,
+  "mau_noi": [
+   "hồng",
+   "tím",
+   "cam"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#E7B0DE",
+    "ten_mau": "hồng",
+    "t_hien": 4.75,
+    "loi_luc_do": "hồng và tím đi với nhau rất hợp",
+    "do_tin_cay": 0.76,
+    "nguon": "ocr",
+    "mau_pixel": "#E8AFDE",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o00-t04.75.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#400849",
+    "ten_mau": "tím",
+    "t_hien": 5.25,
+    "loi_luc_do": "hồng và tím đi với nhau rất hợp",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#3F0749",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o01-t04.75.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#FF5A0A",
+    "ten_mau": "cam",
+    "t_hien": 7.0,
+    "loi_luc_do": "hồng và tím đi với nhau rất hợp",
+    "do_tin_cay": 0.76,
+    "nguon": "ocr",
+    "mau_pixel": "#FF5909",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o11-t04.75.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "hồng",
+   "tím",
+   "cam"
+  ],
+  "tap_hex": [
+   "#400849",
+   "#E7B0DE",
+   "#FF5A0A"
+  ],
+  "khung_nguon": [
+   "bo2-t07.00.png"
+  ],
+  "bang_chung": "bang-chung/7704171721271594248/bo2-t07.00.png",
+  "loi_luc_do": "hồng và tím đi với nhau rất hợp",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 8.6,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7704171721271594248",
+  "tieu_de": "Thiết kế website của bạn đã đẹp rồi! Nhưng chỉ cần thêm một màu nhấn ...",
+  "ngay": "",
+  "ten_bo": "Xám - Kem - Đỏ burgundy",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 3,
+  "t_bat_dau": 10.25,
+  "t_ket_thuc": 16.0,
+  "mau_noi": [
+   "xám",
+   "kem",
+   "đỏ burgundy"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#A5A79B",
+    "ten_mau": "xám",
+    "t_hien": 10.25,
+    "loi_luc_do": "xám pha xanh và bê phổ với nhau rất đẹp",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#A5A69A",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o00-t10.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#E8D2B5",
+    "ten_mau": "kem",
+    "t_hien": 11.0,
+    "loi_luc_do": "xám pha xanh và bê phổ với nhau rất đẹp",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#E9D2B5",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o01-t10.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#590907",
+    "ten_mau": "đỏ burgundy",
+    "t_hien": 13.0,
+    "loi_luc_do": "xám pha xanh và bê phổ với nhau rất đẹp",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#580806",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o11-t10.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "xám",
+   "kem",
+   "đỏ burgundy"
+  ],
+  "tap_hex": [
+   "#590907",
+   "#A5A79B",
+   "#E8D2B5"
+  ],
+  "khung_nguon": [
+   "bo3-t13.00.png"
+  ],
+  "bang_chung": "bang-chung/7704171721271594248/bo3-t13.00.png",
+  "loi_luc_do": "xám pha xanh và bê phổ với nhau rất đẹp",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 1.7,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7704544618507160840",
+  "tieu_de": "Khi thiết kế website dùng 2 màu dịu và để một màu nổi bật làm thiết k...",
+  "ngay": "",
+  "ten_bo": "Xanh da trời - Trắng - Hồng",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 1,
+  "t_bat_dau": 0.25,
+  "t_ket_thuc": 5.0,
+  "mau_noi": [
+   "xanh da trời",
+   "trắng",
+   "hồng"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#0297DE",
+    "ten_mau": "xanh da trời",
+    "t_hien": 0.25,
+    "loi_luc_do": "Xanh da trời và trắng phối hợp với nhau, rất đẹp",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#0397DE",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo1-o00-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#FFFFFF",
+    "ten_mau": "trắng",
+    "t_hien": 0.75,
+    "loi_luc_do": "Xanh da trời và trắng phối hợp với nhau, rất đẹp",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#FFFFFF",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo1-o01-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#D83995",
+    "ten_mau": "hồng",
+    "t_hien": 2.5,
+    "loi_luc_do": "Xanh da trời và trắng phối hợp với nhau, rất đẹp",
+    "do_tin_cay": 1.0,
+    "nguon": "nhan_in",
+    "mau_pixel": "#DA3896",
+    "sua_tu": "#DB3995",
+    "khung_nguon": [
+     "bo1-o11-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "xanh da trời",
+   "trắng",
+   "hồng"
+  ],
+  "tap_hex": [
+   "#0297DE",
+   "#D83995",
+   "#FFFFFF"
+  ],
+  "khung_nguon": [
+   "bo1-t02.50.png"
+  ],
+  "bang_chung": "bang-chung/7704544618507160840/bo1-t02.50.png",
+  "loi_luc_do": "Xanh da trời và trắng phối hợp với nhau, rất đẹp",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 3.2,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7704544618507160840",
+  "tieu_de": "Khi thiết kế website dùng 2 màu dịu và để một màu nổi bật làm thiết k...",
+  "ngay": "",
+  "ten_bo": "Đen - Xanh - Cam",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 2,
+  "t_bat_dau": 5.25,
+  "t_ket_thuc": 9.25,
+  "mau_noi": [
+   "đen",
+   "xanh",
+   "cam"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#02070A",
+    "ten_mau": "đen",
+    "t_hien": 5.25,
+    "loi_luc_do": "Đen và xanh trông rất gọn gàng",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#02060A",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o00-t05.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#09318D",
+    "ten_mau": "xanh",
+    "t_hien": 5.5,
+    "loi_luc_do": "Đen và xanh trông rất gọn gàng",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#09308E",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o01-t05.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#FC734D",
+    "ten_mau": "cam",
+    "t_hien": 6.75,
+    "loi_luc_do": "Đen và xanh trông rất gọn gàng",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#FC714D",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o11-t05.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "đen",
+   "xanh",
+   "cam"
+  ],
+  "tap_hex": [
+   "#02070A",
+   "#09318D",
+   "#FC734D"
+  ],
+  "khung_nguon": [
+   "bo2-t06.75.png"
+  ],
+  "bang_chung": "bang-chung/7704544618507160840/bo2-t06.75.png",
+  "loi_luc_do": "Đen và xanh trông rất gọn gàng",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 1.8,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7704544618507160840",
+  "tieu_de": "Khi thiết kế website dùng 2 màu dịu và để một màu nổi bật làm thiết k...",
+  "ngay": "",
+  "ten_bo": "Xanh - Trắng - Hồng",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 3,
+  "t_bat_dau": 9.75,
+  "t_ket_thuc": 14.0,
+  "mau_noi": [
+   "xanh",
+   "trắng",
+   "hồng"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#09318D",
+    "ten_mau": "xanh",
+    "t_hien": 9.75,
+    "loi_luc_do": "Xanh dư đậm và trắng, một sự kết hợp an toàn",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#09308E",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o00-t09.75.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#FCFFFF",
+    "ten_mau": "trắng",
+    "t_hien": 10.5,
+    "loi_luc_do": "Xanh dư đậm và trắng, một sự kết hợp an toàn",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#FCFEFE",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o01-t09.75.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#FD91CC",
+    "ten_mau": "hồng",
+    "t_hien": 12.25,
+    "loi_luc_do": "Xanh dư đậm và trắng, một sự kết hợp an toàn",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#FD91CC",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o11-t09.75.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "xanh",
+   "trắng",
+   "hồng"
+  ],
+  "tap_hex": [
+   "#09318D",
+   "#FCFFFF",
+   "#FD91CC"
+  ],
+  "khung_nguon": [
+   "bo3-t12.25.png"
+  ],
+  "bang_chung": "bang-chung/7704544618507160840/bo3-t12.25.png",
+  "loi_luc_do": "Xanh dư đậm và trắng, một sự kết hợp an toàn",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 11.4,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7705022058945662226",
+  "tieu_de": "POV: Thiết kế website của bạn đã đẹp rồi, nhưng chỉ cần thêm một màu ...",
+  "ngay": "",
+  "ten_bo": "Đen - Xanh lá - Đỏ",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 1,
+  "t_bat_dau": 0.25,
+  "t_ket_thuc": 3.5,
+  "mau_noi": [
+   "đen",
+   "xanh lá",
+   "đỏ"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#171717",
+    "ten_mau": "đen",
+    "t_hien": 0.25,
+    "loi_luc_do": "Đen và xanh lá trông rất đẹp nhưng thêm sắc đỏ thiết kế đã trở nên đầy uy lực",
+    "do_tin_cay": 0.55,
+    "nguon": "ocr",
+    "mau_pixel": "#090909",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo1-o00-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#88F9C0",
+    "ten_mau": "xanh lá",
+    "t_hien": 0.75,
+    "loi_luc_do": "Đen và xanh lá trông rất đẹp nhưng thêm sắc đỏ thiết kế đã trở nên đầy uy lực",
+    "do_tin_cay": 0.76,
+    "nguon": "ocr",
+    "mau_pixel": "#7FFABE",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo1-o01-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#A31C1B",
+    "ten_mau": "đỏ",
+    "t_hien": 2.25,
+    "loi_luc_do": "Đen và xanh lá trông rất đẹp nhưng thêm sắc đỏ thiết kế đã trở nên đầy uy lực",
+    "do_tin_cay": 1.0,
+    "nguon": "nhan_in",
+    "mau_pixel": "#C91314",
+    "sua_tu": "#A31018",
+    "khung_nguon": [
+     "bo1-o11-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "đen",
+   "xanh lá",
+   "đỏ"
+  ],
+  "tap_hex": [
+   "#171717",
+   "#88F9C0",
+   "#A31C1B"
+  ],
+  "khung_nguon": [
+   "bo1-t02.25.png"
+  ],
+  "bang_chung": "bang-chung/7705022058945662226/bo1-t02.25.png",
+  "loi_luc_do": "Đen và xanh lá trông rất đẹp nhưng thêm sắc đỏ thiết kế đã trở nên đầy uy lực",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 14.0,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7705022058945662226",
+  "tieu_de": "POV: Thiết kế website của bạn đã đẹp rồi, nhưng chỉ cần thêm một màu ...",
+  "ngay": "",
+  "ten_bo": "Vàng - Đen - Tím",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 2,
+  "t_bat_dau": 4.0,
+  "t_ket_thuc": 7.5,
+  "mau_noi": [
+   "vàng",
+   "đen",
+   "tím"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#FFF21A",
+    "ten_mau": "vàng",
+    "t_hien": 4.0,
+    "loi_luc_do": "Vàng và đen khá đẹp nhưng thêm sắc tím thiết kế đã trở nên táo bạng",
+    "do_tin_cay": 1.0,
+    "nguon": "nhan_in",
+    "mau_pixel": "#FFF50F",
+    "sua_tu": "#FFF214",
+    "khung_nguon": [
+     "bo2-o00-t04.00.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#171717",
+    "ten_mau": "đen",
+    "t_hien": 4.5,
+    "loi_luc_do": "Vàng và đen khá đẹp nhưng thêm sắc tím thiết kế đã trở nên táo bạng",
+    "do_tin_cay": 0.55,
+    "nguon": "ocr",
+    "mau_pixel": "#090909",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o01-t04.00.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#A66BFF",
+    "ten_mau": "tím",
+    "t_hien": 6.0,
+    "loi_luc_do": "Vàng và đen khá đẹp nhưng thêm sắc tím thiết kế đã trở nên táo bạng",
+    "do_tin_cay": 1.0,
+    "nguon": "nhan_in",
+    "mau_pixel": "#9C59FC",
+    "sua_tu": "#A668FF",
+    "khung_nguon": [
+     "bo2-o11-t04.00.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "vàng",
+   "đen",
+   "tím"
+  ],
+  "tap_hex": [
+   "#171717",
+   "#A66BFF",
+   "#FFF21A"
+  ],
+  "khung_nguon": [
+   "bo2-t06.00.png"
+  ],
+  "bang_chung": "bang-chung/7705022058945662226/bo2-t06.00.png",
+  "loi_luc_do": "Vàng và đen khá đẹp nhưng thêm sắc tím thiết kế đã trở nên táo bạng",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 15.3,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7705022058945662226",
+  "tieu_de": "POV: Thiết kế website của bạn đã đẹp rồi, nhưng chỉ cần thêm một màu ...",
+  "ngay": "",
+  "ten_bo": "Nâu - Vàng - Vàng kim",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 3,
+  "t_bat_dau": 7.75,
+  "t_ket_thuc": 12.25,
+  "mau_noi": [
+   "nâu",
+   "vàng",
+   "vàng kim"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#5B4632",
+    "ten_mau": "nâu",
+    "t_hien": 7.75,
+    "loi_luc_do": "Nâu và vàng vàng kim trông rất đẹp nhưng thêm màu phách thiết kế đã trở nên cực kỳ khó tiền",
+    "do_tin_cay": 1.0,
+    "nguon": "nhan_in",
+    "mau_pixel": "#523B25",
+    "sua_tu": "#584632",
+    "khung_nguon": [
+     "bo3-o00-t07.75.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#F4D9A0",
+    "ten_mau": "vàng",
+    "t_hien": 8.5,
+    "loi_luc_do": "Nâu và vàng vàng kim trông rất đẹp nhưng thêm màu phách thiết kế đã trở nên cực kỳ khó tiền",
+    "do_tin_cay": 0.76,
+    "nguon": "ocr",
+    "mau_pixel": "#F5D999",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o01-t07.75.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#C8792C",
+    "ten_mau": "vàng kim",
+    "t_hien": 10.25,
+    "loi_luc_do": "Nâu và vàng vàng kim trông rất đẹp nhưng thêm màu phách thiết kế đã trở nên cực kỳ khó tiền",
+    "do_tin_cay": 1.0,
+    "nguon": "nhan_in",
+    "mau_pixel": "#DD7F21",
+    "sua_tu": "#CB7920",
+    "khung_nguon": [
+     "bo3-o11-t07.75.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "nâu",
+   "vàng",
+   "vàng kim"
+  ],
+  "tap_hex": [
+   "#5B4632",
+   "#C8792C",
+   "#F4D9A0"
+  ],
+  "khung_nguon": [
+   "bo3-t10.25.png"
+  ],
+  "bang_chung": "bang-chung/7705022058945662226/bo3-t10.25.png",
+  "loi_luc_do": "Nâu và vàng vàng kim trông rất đẹp nhưng thêm màu phách thiết kế đã trở nên cực kỳ khó tiền",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [
+   {
+    "ten": "vang kim",
+    "hex": "#CB7920",
+    "t_noi": 8.42,
+    "ly_do": "noi 'vang kim' (vang) nhung the #CB7920 co hue 31 do"
+   }
+  ],
+  "tuong_phan_nen_chu": 6.5,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7705299793668574472",
+  "tieu_de": "Thiết kế Website của bạn đã ổn rồi, nhưng chỉ cần thêm một màu nhấn t...",
+  "ngay": "",
+  "ten_bo": "Cam - Xanh lá - Vàng tươi",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 1,
+  "t_bat_dau": 0.25,
+  "t_ket_thuc": 4.75,
+  "mau_noi": [
+   "cam",
+   "xanh lá",
+   "vàng tươi"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#FD550A",
+    "ten_mau": "cam",
+    "t_hien": 0.25,
+    "loi_luc_do": "Cam và xanh lá rừng trông khá đẹp",
+    "do_tin_cay": 1.0,
+    "nguon": "nhan_in",
+    "mau_pixel": "#FB4D01",
+    "sua_tu": "#FD5504",
+    "khung_nguon": [
+     "bo1-o00-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#015D47",
+    "ten_mau": "xanh lá",
+    "t_hien": 0.75,
+    "loi_luc_do": "Cam và xanh lá rừng trông khá đẹp",
+    "do_tin_cay": 1.0,
+    "nguon": "nhan_in",
+    "mau_pixel": "#00563E",
+    "sua_tu": "#015047",
+    "khung_nguon": [
+     "bo1-o01-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#E0F354",
+    "ten_mau": "vàng tươi",
+    "t_hien": 2.5,
+    "loi_luc_do": "Cam và xanh lá rừng trông khá đẹp",
+    "do_tin_cay": 0.76,
+    "nguon": "ocr",
+    "mau_pixel": "#E2F44C",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo1-o11-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "cam",
+   "xanh lá",
+   "vàng tươi"
+  ],
+  "tap_hex": [
+   "#015D47",
+   "#E0F354",
+   "#FD550A"
+  ],
+  "khung_nguon": [
+   "bo1-t02.50.png"
+  ],
+  "bang_chung": "bang-chung/7705299793668574472/bo1-t02.50.png",
+  "loi_luc_do": "Cam và xanh lá rừng trông khá đẹp",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 2.4,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7705299793668574472",
+  "tieu_de": "Thiết kế Website của bạn đã ổn rồi, nhưng chỉ cần thêm một màu nhấn t...",
+  "ngay": "",
+  "ten_bo": "Đen - Tím - Xanh mint",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 2,
+  "t_bat_dau": 5.25,
+  "t_ket_thuc": 10.0,
+  "mau_noi": [
+   "đen",
+   "tím",
+   "xanh mint"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#01010D",
+    "ten_mau": "đen",
+    "t_hien": 5.25,
+    "loi_luc_do": "Đen và tím hơi thiếu điểm nhấn",
+    "do_tin_cay": 1.0,
+    "nguon": "nhan_in",
+    "mau_pixel": "#000002",
+    "sua_tu": "#000002",
+    "khung_nguon": [
+     "bo2-o00-t05.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#6331FB",
+    "ten_mau": "tím",
+    "t_hien": 5.75,
+    "loi_luc_do": "Đen và tím hơi thiếu điểm nhấn",
+    "do_tin_cay": 0.55,
+    "nguon": "ocr",
+    "mau_pixel": "#5A22FA",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o01-t05.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#88F9C0",
+    "ten_mau": "xanh mint",
+    "t_hien": 7.5,
+    "loi_luc_do": "Đen và tím hơi thiếu điểm nhấn",
+    "do_tin_cay": 0.76,
+    "nguon": "ocr",
+    "mau_pixel": "#7FFABE",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o11-t05.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "đen",
+   "tím",
+   "xanh mint"
+  ],
+  "tap_hex": [
+   "#01010D",
+   "#6331FB",
+   "#88F9C0"
+  ],
+  "khung_nguon": [
+   "bo2-t07.50.png"
+  ],
+  "bang_chung": "bang-chung/7705299793668574472/bo2-t07.50.png",
+  "loi_luc_do": "Đen và tím hơi thiếu điểm nhấn",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 3.3,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7705299793668574472",
+  "tieu_de": "Thiết kế Website của bạn đã ổn rồi, nhưng chỉ cần thêm một màu nhấn t...",
+  "ngay": "",
+  "ten_bo": "Xanh thép - Xanh navy - Hồng đỏ",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 3,
+  "t_bat_dau": 10.5,
+  "t_ket_thuc": 16.0,
+  "mau_noi": [
+   "xanh thép",
+   "xanh navy",
+   "hồng đỏ"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#DBF2FC",
+    "ten_mau": "xanh thép",
+    "t_hien": 10.5,
+    "loi_luc_do": "Xanh thép và xanh navy bạn có thể dừng ở đây",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#DCF4FC",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o00-t10.50.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#072D59",
+    "ten_mau": "xanh navy",
+    "t_hien": 11.0,
+    "loi_luc_do": "Xanh thép và xanh navy bạn có thể dừng ở đây",
+    "do_tin_cay": 1.0,
+    "nguon": "nhan_in",
+    "mau_pixel": "#021F50",
+    "sua_tu": "#072059",
+    "khung_nguon": [
+     "bo3-o01-t10.50.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#FD6E88",
+    "ten_mau": "hồng đỏ",
+    "t_hien": 13.75,
+    "loi_luc_do": "Xanh thép và xanh navy bạn có thể dừng ở đây",
+    "do_tin_cay": 0.55,
+    "nguon": "ocr",
+    "mau_pixel": "#FB5D7B",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o11-t10.50.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "xanh thép",
+   "xanh navy",
+   "hồng đỏ"
+  ],
+  "tap_hex": [
+   "#072D59",
+   "#DBF2FC",
+   "#FD6E88"
+  ],
+  "khung_nguon": [
+   "bo3-t13.75.png"
+  ],
+  "bang_chung": "bang-chung/7705299793668574472/bo3-t13.75.png",
+  "loi_luc_do": "Xanh thép và xanh navy bạn có thể dừng ở đây",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 11.9,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7705679543725608199",
+  "tieu_de": "Bình luận màu thiết kế của bạn và mình sẽ cho bạn biết màu nhấn nào p...",
+  "ngay": "",
+  "ten_bo": "Xanh da trời - Trắng mây - Đỏ hổ phách",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 1,
+  "t_bat_dau": 0.25,
+  "t_ket_thuc": 5.25,
+  "mau_noi": [
+   "xanh da trời",
+   "trắng mây",
+   "đỏ hổ phách"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#0099FF",
+    "ten_mau": "xanh da trời",
+    "t_hien": 0.25,
+    "loi_luc_do": "Xanh ra trời và trắng mây trông gọn gàng vô",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#0198FF",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo1-o00-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#FDFDFF",
+    "ten_mau": "trắng mây",
+    "t_hien": 0.75,
+    "loi_luc_do": "Xanh ra trời và trắng mây trông gọn gàng vô",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#FDFCFF",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo1-o01-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#F42902",
+    "ten_mau": "đỏ hổ phách",
+    "t_hien": 2.75,
+    "loi_luc_do": "Xanh ra trời và trắng mây trông gọn gàng vô",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#F52901",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo1-o11-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "xanh da trời",
+   "trắng mây",
+   "đỏ hổ phách"
+  ],
+  "tap_hex": [
+   "#0099FF",
+   "#F42902",
+   "#FDFDFF"
+  ],
+  "khung_nguon": [
+   "bo1-t02.75.png"
+  ],
+  "bang_chung": "bang-chung/7705679543725608199/bo1-t02.75.png",
+  "loi_luc_do": "Xanh ra trời và trắng mây trông gọn gàng vô",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 3.0,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7705679543725608199",
+  "tieu_de": "Bình luận màu thiết kế của bạn và mình sẽ cho bạn biết màu nhấn nào p...",
+  "ngay": "",
+  "ten_bo": "Cam - Trắng tuyết - Xanh acid",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 2,
+  "t_bat_dau": 5.75,
+  "t_ket_thuc": 10.25,
+  "mau_noi": [
+   "cam",
+   "trắng tuyết",
+   "xanh acid"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#F02B0B",
+    "ten_mau": "cam",
+    "t_hien": 5.75,
+    "loi_luc_do": "Đỏ cam và trắng tuyết không có gì để chê",
+    "do_tin_cay": 1.0,
+    "nguon": "mau_that",
+    "mau_pixel": "#F02B0B",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o00-t05.75.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null,
+    "ghi_chu": "tac gia in nham nhan (chep tu the khac); anh Long chot 07/12: dung MAU THAT cua the (do tren hinh), nhan in giu o truong nhan_in",
+    "nhan_in": "#E0F354"
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#FDFDFE",
+    "ten_mau": "trắng tuyết",
+    "t_hien": 6.25,
+    "loi_luc_do": "Đỏ cam và trắng tuyết không có gì để chê",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#FDFCFF",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o01-t05.75.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#C6FF01",
+    "ten_mau": "xanh acid",
+    "t_hien": 8.5,
+    "loi_luc_do": "Đỏ cam và trắng tuyết không có gì để chê",
+    "do_tin_cay": 1.0,
+    "nguon": "mau_that",
+    "mau_pixel": "#C6FF01",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o11-t05.75.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null,
+    "ghi_chu": "tac gia in nham nhan (chep tu the khac); anh Long chot 07/12: dung MAU THAT cua the (do tren hinh), nhan in giu o truong nhan_in",
+    "nhan_in": "#83FD80"
+   }
+  ],
+  "ten_mau": [
+   "cam",
+   "trắng tuyết",
+   "xanh acid"
+  ],
+  "tap_hex": [
+   "#C6FF01",
+   "#F02B0B",
+   "#FDFDFE"
+  ],
+  "khung_nguon": [
+   "bo2-t08.50.png"
+  ],
+  "bang_chung": "bang-chung/7705679543725608199/bo2-t08.50.png",
+  "loi_luc_do": "Đỏ cam và trắng tuyết không có gì để chê",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 4.1,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7705679543725608199",
+  "tieu_de": "Bình luận màu thiết kế của bạn và mình sẽ cho bạn biết màu nhấn nào p...",
+  "ngay": "",
+  "ten_bo": "Xanh xà phía - Xanh đại dương - Xanh neon",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 3,
+  "t_bat_dau": 10.75,
+  "t_ket_thuc": 16.25,
+  "mau_noi": [
+   "xanh xà phía",
+   "xanh đại dương",
+   "xanh neon"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#0042AC",
+    "ten_mau": "xanh xà phía",
+    "t_hien": 10.75,
+    "loi_luc_do": "Xanh xa phia và xanh đại dương bạn tưởng là website đã hoàn thiện rồi",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#0041AD",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o00-t10.75.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#00D3FB",
+    "ten_mau": "xanh đại dương",
+    "t_hien": 11.5,
+    "loi_luc_do": "Xanh xa phia và xanh đại dương bạn tưởng là website đã hoàn thiện rồi",
+    "do_tin_cay": 0.7,
+    "nguon": "ocr",
+    "mau_pixel": "#00D3FB",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o01-t10.75.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#83FD80",
+    "ten_mau": "xanh neon",
+    "t_hien": 14.5,
+    "loi_luc_do": "Xanh xa phia và xanh đại dương bạn tưởng là website đã hoàn thiện rồi",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#82FD7F",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o11-t10.75.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "xanh xà phía",
+   "xanh đại dương",
+   "xanh neon"
+  ],
+  "tap_hex": [
+   "#0042AC",
+   "#00D3FB",
+   "#83FD80"
+  ],
+  "khung_nguon": [
+   "bo3-t14.50.png"
+  ],
+  "bang_chung": "bang-chung/7705679543725608199/bo3-t14.50.png",
+  "loi_luc_do": "Xanh xa phia và xanh đại dương bạn tưởng là website đã hoàn thiện rồi",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 4.9,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7708746119819398418",
+  "tieu_de": "POV: Màu nhấn trong thiết kế của bạn chiếm ít diện tích nhất nhưng lạ...",
+  "ngay": "",
+  "ten_bo": "Xanh dương - Xanh navy - Cam san hô",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 1,
+  "t_bat_dau": 0.25,
+  "t_ket_thuc": 5.5,
+  "mau_noi": [
+   "xanh dương",
+   "xanh navy",
+   "cam san hô"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#B6DFED",
+    "ten_mau": "xanh dương",
+    "t_hien": 0.25,
+    "loi_luc_do": "Xanh dương nhạt kết hợp với xanh Navy, trông rất tình tế đúng không?",
+    "do_tin_cay": 0.55,
+    "nguon": "ocr",
+    "mau_pixel": "#B5DFEC",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo1-o00-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#002941",
+    "ten_mau": "xanh navy",
+    "t_hien": 1.25,
+    "loi_luc_do": "Xanh dương nhạt kết hợp với xanh Navy, trông rất tình tế đúng không?",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#002841",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo1-o01-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#FD6E6E",
+    "ten_mau": "cam san hô",
+    "t_hien": 3.0,
+    "loi_luc_do": "Xanh dương nhạt kết hợp với xanh Navy, trông rất tình tế đúng không?",
+    "do_tin_cay": 0.55,
+    "nguon": "ocr",
+    "mau_pixel": "#FD6D6F",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo1-o11-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "xanh dương",
+   "xanh navy",
+   "cam san hô"
+  ],
+  "tap_hex": [
+   "#002941",
+   "#B6DFED",
+   "#FD6E6E"
+  ],
+  "khung_nguon": [
+   "bo1-t03.00.png"
+  ],
+  "bang_chung": "bang-chung/7708746119819398418/bo1-t03.00.png",
+  "loi_luc_do": "Xanh dương nhạt kết hợp với xanh Navy, trông rất tình tế đúng không?",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [
+   {
+    "ten": "cam san ho",
+    "hex": "#FD6E6E",
+    "t_noi": 3.24,
+    "ly_do": "noi 'cam san ho' (cam) nhung the #FD6E6E co hue 0 do"
+   }
+  ],
+  "tuong_phan_nen_chu": 10.6,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7708746119819398418",
+  "tieu_de": "POV: Màu nhấn trong thiết kế của bạn chiếm ít diện tích nhất nhưng lạ...",
+  "ngay": "",
+  "ten_bo": "Kem nhạt - Đỏ burgundy - Vàng bơ",
+  "ten_tu_dat": true,
+  "ten_tu_tac_gia": false,
+  "ghi_chu_ten": "tac gia noi va ghi phu de 'xanh nhat' nhung the #FDEFD6 la mau kem; ten bo dat theo mau the",
+  "thu_tu": 2,
+  "t_bat_dau": 6.0,
+  "t_ket_thuc": 11.25,
+  "mau_noi": [
+   "xanh nhạt",
+   "đỏ burgundy",
+   "vàng bơ"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#FDEFD6",
+    "ten_mau": "xanh nhạt",
+    "t_hien": 6.0,
+    "loi_luc_do": "Xanh nhạt kết hợp với đỏ burgundy, vốn đã rất đẹp mắt",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#FCEED6",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o00-t06.00.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#731328",
+    "ten_mau": "đỏ burgundy",
+    "t_hien": 7.0,
+    "loi_luc_do": "Xanh nhạt kết hợp với đỏ burgundy, vốn đã rất đẹp mắt",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#741229",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o01-t06.00.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#FEC40B",
+    "ten_mau": "vàng bơ",
+    "t_hien": 9.25,
+    "loi_luc_do": "Xanh nhạt kết hợp với đỏ burgundy, vốn đã rất đẹp mắt",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#FDC30A",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o11-t06.00.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "xanh nhạt",
+   "đỏ burgundy",
+   "vàng bơ"
+  ],
+  "tap_hex": [
+   "#731328",
+   "#FDEFD6",
+   "#FEC40B"
+  ],
+  "khung_nguon": [
+   "bo2-t09.25.png"
+  ],
+  "bang_chung": "bang-chung/7708746119819398418/bo2-t09.25.png",
+  "loi_luc_do": "Xanh nhạt kết hợp với đỏ burgundy, vốn đã rất đẹp mắt",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [
+   {
+    "ten": "xanh",
+    "hex": "#FDEFD6",
+    "t_noi": 5.9,
+    "ly_do": "noi 'xanh' (xanh) nhung the #FDEFD6 co hue 38 do"
+   }
+  ],
+  "tuong_phan_nen_chu": 10.0,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7708746119819398418",
+  "tieu_de": "POV: Màu nhấn trong thiết kế của bạn chiếm ít diện tích nhất nhưng lạ...",
+  "ngay": "",
+  "ten_bo": "Đen than - Xanh da trời - Đỏ",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 3,
+  "t_bat_dau": 11.5,
+  "t_ket_thuc": 17.25,
+  "mau_noi": [
+   "đen than",
+   "xanh da trời",
+   "đỏ"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#0A0302",
+    "ten_mau": "đen than",
+    "t_hien": 11.5,
+    "loi_luc_do": "Đen tuyền kết hợp với xanh ra trời, trông hiện đã nhưng mà hơi chầm",
+    "do_tin_cay": 0.76,
+    "nguon": "ocr",
+    "mau_pixel": "#0A0302",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o00-t11.50.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#B6DFF6",
+    "ten_mau": "xanh da trời",
+    "t_hien": 12.75,
+    "loi_luc_do": "Đen tuyền kết hợp với xanh ra trời, trông hiện đã nhưng mà hơi chầm",
+    "do_tin_cay": 1.0,
+    "nguon": "nhan_in",
+    "mau_pixel": "#B5DEF5",
+    "sua_tu": "#B5DEF5",
+    "khung_nguon": [
+     "bo3-o01-t11.50.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#E20A21",
+    "ten_mau": "đỏ",
+    "t_hien": 14.75,
+    "loi_luc_do": "Đen tuyền kết hợp với xanh ra trời, trông hiện đã nhưng mà hơi chầm",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#E20920",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o11-t11.50.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "đen than",
+   "xanh da trời",
+   "đỏ"
+  ],
+  "tap_hex": [
+   "#0A0302",
+   "#B6DFF6",
+   "#E20A21"
+  ],
+  "khung_nguon": [
+   "bo3-t14.75.png"
+  ],
+  "bang_chung": "bang-chung/7708746119819398418/bo3-t14.75.png",
+  "loi_luc_do": "Đen tuyền kết hợp với xanh ra trời, trông hiện đã nhưng mà hơi chầm",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 14.5,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7708998828560534802",
+  "tieu_de": "Thiết kế website của bạn đã đẹp rồi! Nhưng chỉ cần thêm một màu nhấn ...",
+  "ngay": "",
+  "ten_bo": "Xanh da trời - Trắng mây - Đỏ scarlet",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 1,
+  "t_bat_dau": 0.25,
+  "t_ket_thuc": 7.5,
+  "mau_noi": [
+   "xanh da trời",
+   "trắng mây",
+   "đỏ scarlet"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#329DD2",
+    "ten_mau": "xanh da trời",
+    "t_hien": 0.25,
+    "loi_luc_do": "Xanh ra trời kết hợp với trắng mây, trông tươi mới đúng không?",
+    "do_tin_cay": 1.0,
+    "nguon": "nhan_in",
+    "mau_pixel": "#5CACD5",
+    "sua_tu": "#5CACD5",
+    "khung_nguon": [
+     "bo1-o00-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null,
+    "ghi_chu": "video chinh mau toan cuc: the xanh nhat, nhan in #329DD2"
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#F8FAFC",
+    "ten_mau": "trắng mây",
+    "t_hien": 1.0,
+    "loi_luc_do": "Xanh ra trời kết hợp với trắng mây, trông tươi mới đúng không?",
+    "do_tin_cay": 1.0,
+    "nguon": "nhan_in",
+    "mau_pixel": "#FAFCFC",
+    "sua_tu": "#FBFAFC",
+    "khung_nguon": [
+     "bo1-o01-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#EB2F33",
+    "ten_mau": "đỏ scarlet",
+    "t_hien": 3.5,
+    "loi_luc_do": "Xanh ra trời kết hợp với trắng mây, trông tươi mới đúng không?",
+    "do_tin_cay": 0.55,
+    "nguon": "ocr",
+    "mau_pixel": "#FE2215",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo1-o11-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "xanh da trời",
+   "trắng mây",
+   "đỏ scarlet"
+  ],
+  "tap_hex": [
+   "#329DD2",
+   "#EB2F33",
+   "#F8FAFC"
+  ],
+  "khung_nguon": [
+   "bo1-t03.50.png"
+  ],
+  "bang_chung": "bang-chung/7708998828560534802/bo1-t03.50.png",
+  "loi_luc_do": "Xanh ra trời kết hợp với trắng mây, trông tươi mới đúng không?",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 2.9,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7708998828560534802",
+  "tieu_de": "Thiết kế website của bạn đã đẹp rồi! Nhưng chỉ cần thêm một màu nhấn ...",
+  "ngay": "",
+  "ten_bo": "Đen - Xanh azure - Cam đỏ",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 2,
+  "t_bat_dau": 7.75,
+  "t_ket_thuc": 14.75,
+  "mau_noi": [
+   "đen",
+   "xanh azure",
+   "cam đỏ"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#080F1B",
+    "ten_mau": "đen",
+    "t_hien": 7.75,
+    "loi_luc_do": "Đen mực kết hợp với xanh azure vốn đã làm một cặp đôi màu sắc rất đẹp nhưng chỉ cần thêm một chút cam đỏ.",
+    "do_tin_cay": 0.55,
+    "nguon": "ocr",
+    "mau_pixel": "#081423",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o00-t07.75.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#329DD2",
+    "ten_mau": "xanh azure",
+    "t_hien": 8.75,
+    "loi_luc_do": "Đen mực kết hợp với xanh azure vốn đã làm một cặp đôi màu sắc rất đẹp nhưng chỉ cần thêm một chút cam đỏ.",
+    "do_tin_cay": 1.0,
+    "nguon": "nhan_in",
+    "mau_pixel": "#5CACD5",
+    "sua_tu": "#5CACD5",
+    "khung_nguon": [
+     "bo2-o01-t07.75.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null,
+    "ghi_chu": "video chinh mau toan cuc: the xanh nhat, nhan in #329DD2"
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#EB2F33",
+    "ten_mau": "cam đỏ",
+    "t_hien": 11.75,
+    "loi_luc_do": "Đen mực kết hợp với xanh azure vốn đã làm một cặp đôi màu sắc rất đẹp nhưng chỉ cần thêm một chút cam đỏ.",
+    "do_tin_cay": 0.55,
+    "nguon": "ocr",
+    "mau_pixel": "#FF3C23",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o11-t07.75.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "đen",
+   "xanh azure",
+   "cam đỏ"
+  ],
+  "tap_hex": [
+   "#080F1B",
+   "#329DD2",
+   "#EB2F33"
+  ],
+  "khung_nguon": [
+   "bo2-t11.75.png"
+  ],
+  "bang_chung": "bang-chung/7708998828560534802/bo2-t11.75.png",
+  "loi_luc_do": "Đen mực kết hợp với xanh azure vốn đã làm một cặp đôi màu sắc rất đẹp nhưng chỉ cần thêm một chút cam đỏ.",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [
+   {
+    "ten": "cam do",
+    "hex": "#EB2F33",
+    "t_noi": 11.96,
+    "ly_do": "noi 'cam do' (cam) nhung the #EB2F33 co hue 359 do"
+   }
+  ],
+  "tuong_phan_nen_chu": 6.3,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7708998828560534802",
+  "tieu_de": "Thiết kế website của bạn đã đẹp rồi! Nhưng chỉ cần thêm một màu nhấn ...",
+  "ngay": "",
+  "ten_bo": "Cam quýt - Xanh lá - Vàng chanh",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 3,
+  "t_bat_dau": 15.25,
+  "t_ket_thuc": 22.0,
+  "mau_noi": [
+   "cam quýt",
+   "xanh lá",
+   "vàng chanh"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#FD550A",
+    "ten_mau": "cam quýt",
+    "t_hien": 15.25,
+    "loi_luc_do": "Cam quýt kết hợp với xanh lá rừng tưởng trường như thích kế đã hoàn hảo nhưng chỉ cần thêm một chút màu vàng tranh.",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#FC5608",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o00-t15.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#015D47",
+    "ten_mau": "xanh lá",
+    "t_hien": 16.25,
+    "loi_luc_do": "Cam quýt kết hợp với xanh lá rừng tưởng trường như thích kế đã hoàn hảo nhưng chỉ cần thêm một chút màu vàng tranh.",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#005F47",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o01-t15.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#E0F354",
+    "ten_mau": "vàng chanh",
+    "t_hien": 19.25,
+    "loi_luc_do": "Cam quýt kết hợp với xanh lá rừng tưởng trường như thích kế đã hoàn hảo nhưng chỉ cần thêm một chút màu vàng tranh.",
+    "do_tin_cay": 1.0,
+    "nguon": "nhan_in",
+    "mau_pixel": "#DFF351",
+    "sua_tu": "#DFF351",
+    "khung_nguon": [
+     "bo3-o11-t15.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "cam quýt",
+   "xanh lá",
+   "vàng chanh"
+  ],
+  "tap_hex": [
+   "#015D47",
+   "#E0F354",
+   "#FD550A"
+  ],
+  "khung_nguon": [
+   "bo3-t19.25.png"
+  ],
+  "bang_chung": "bang-chung/7708998828560534802/bo3-t19.25.png",
+  "loi_luc_do": "Cam quýt kết hợp với xanh lá rừng tưởng trường như thích kế đã hoàn hảo nhưng chỉ cần thêm một chút màu vàng tranh.",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 2.4,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7709752080939912456",
+  "tieu_de": "Thiết kế website của bạn ổn rồi nhưng chỉ cần thêm 1 màu nhấn nữa, th...",
+  "ngay": "",
+  "ten_bo": "Xanh băng hà - Xanh navy - Vàng chanh",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 1,
+  "t_bat_dau": 0.25,
+  "t_ket_thuc": 6.5,
+  "mau_noi": [
+   "xanh băng hà",
+   "xanh navy",
+   "vàng chanh"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#62A7EA",
+    "ten_mau": "xanh băng hà",
+    "t_hien": 0.25,
+    "loi_luc_do": "Xanh băng hà kết hợp với xanh navy, tổng thể trông gọn gàng và tinh tế",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#62A7EB",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo1-o00-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#0C1B48",
+    "ten_mau": "xanh navy",
+    "t_hien": 1.25,
+    "loi_luc_do": "Xanh băng hà kết hợp với xanh navy, tổng thể trông gọn gàng và tinh tế",
+    "do_tin_cay": 0.7,
+    "nguon": "ocr",
+    "mau_pixel": "#0C1A47",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo1-o01-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#F2EA1E",
+    "ten_mau": "vàng chanh",
+    "t_hien": 4.0,
+    "loi_luc_do": "Xanh băng hà kết hợp với xanh navy, tổng thể trông gọn gàng và tinh tế",
+    "do_tin_cay": 0.76,
+    "nguon": "ocr",
+    "mau_pixel": "#F3EA1D",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo1-o11-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "xanh băng hà",
+   "xanh navy",
+   "vàng chanh"
+  ],
+  "tap_hex": [
+   "#0C1B48",
+   "#62A7EA",
+   "#F2EA1E"
+  ],
+  "khung_nguon": [
+   "bo1-t04.00.png"
+  ],
+  "bang_chung": "bang-chung/7709752080939912456/bo1-t04.00.png",
+  "loi_luc_do": "Xanh băng hà kết hợp với xanh navy, tổng thể trông gọn gàng và tinh tế",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 6.5,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7709752080939912456",
+  "tieu_de": "Thiết kế website của bạn ổn rồi nhưng chỉ cần thêm 1 màu nhấn nữa, th...",
+  "ngay": "",
+  "ten_bo": "Xanh lá - Kem - Cam",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 2,
+  "t_bat_dau": 6.75,
+  "t_ket_thuc": 13.0,
+  "mau_noi": [
+   "xanh lá",
+   "kem",
+   "cam"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#013230",
+    "ten_mau": "xanh lá",
+    "t_hien": 6.75,
+    "loi_luc_do": "Xanh lá đậm kết hợp với màu kem",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#023230",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o00-t06.75.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#F3EBDD",
+    "ten_mau": "kem",
+    "t_hien": 7.75,
+    "loi_luc_do": "Xanh lá đậm kết hợp với màu kem",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#F2EADC",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o01-t06.75.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#FF6A1F",
+    "ten_mau": "cam",
+    "t_hien": 10.0,
+    "loi_luc_do": "Xanh lá đậm kết hợp với màu kem",
+    "do_tin_cay": 0.76,
+    "nguon": "ocr",
+    "mau_pixel": "#FF6A1F",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o11-t06.75.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "xanh lá",
+   "kem",
+   "cam"
+  ],
+  "tap_hex": [
+   "#013230",
+   "#F3EBDD",
+   "#FF6A1F"
+  ],
+  "khung_nguon": [
+   "bo2-t10.00.png"
+  ],
+  "bang_chung": "bang-chung/7709752080939912456/bo2-t10.00.png",
+  "loi_luc_do": "Xanh lá đậm kết hợp với màu kem",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 11.8,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7709752080939912456",
+  "tieu_de": "Thiết kế website của bạn ổn rồi nhưng chỉ cần thêm 1 màu nhấn nữa, th...",
+  "ngay": "",
+  "ten_bo": "Kem - Đen - Hồng lan",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 3,
+  "t_bat_dau": 13.5,
+  "t_ket_thuc": 18.75,
+  "mau_noi": [
+   "kem",
+   "đen",
+   "hồng lan"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#ECE6DC",
+    "ten_mau": "kem",
+    "t_hien": 13.5,
+    "loi_luc_do": "Màu kem kết hợp đen mực trông khá là nhạt nhỏa",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#ECE6DC",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o00-t13.50.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#050505",
+    "ten_mau": "đen",
+    "t_hien": 14.25,
+    "loi_luc_do": "Màu kem kết hợp đen mực trông khá là nhạt nhỏa",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#050505",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o01-t13.50.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#E65BC4",
+    "ten_mau": "hồng lan",
+    "t_hien": 16.25,
+    "loi_luc_do": "Màu kem kết hợp đen mực trông khá là nhạt nhỏa",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#E65BC4",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o11-t13.50.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "kem",
+   "đen",
+   "hồng lan"
+  ],
+  "tap_hex": [
+   "#050505",
+   "#E65BC4",
+   "#ECE6DC"
+  ],
+  "khung_nguon": [
+   "bo3-t16.25.png"
+  ],
+  "bang_chung": "bang-chung/7709752080939912456/bo3-t16.25.png",
+  "loi_luc_do": "Màu kem kết hợp đen mực trông khá là nhạt nhỏa",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 16.4,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7710224812471258375",
+  "tieu_de": "Thiết kế của bạn đã ổn rồi nhưng chỉ cần thêm 1 màu nhấn nữa, mọi sự ...",
+  "ngay": "",
+  "ten_bo": "Xanh - Xanh lá - Vàng tennis",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 1,
+  "t_bat_dau": 0.25,
+  "t_ket_thuc": 6.5,
+  "mau_noi": [
+   "xanh",
+   "xanh lá",
+   "vàng tennis"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#0FA241",
+    "ten_mau": "xanh",
+    "t_hien": 0.25,
+    "loi_luc_do": "Xanh nhạt kết hợp với xanh lá rừng, trông rất là ấn tượng",
+    "do_tin_cay": 0.55,
+    "nguon": "ocr",
+    "mau_pixel": "#00AD51",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo1-o00-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#17411B",
+    "ten_mau": "xanh lá",
+    "t_hien": 1.0,
+    "loi_luc_do": "Xanh nhạt kết hợp với xanh lá rừng, trông rất là ấn tượng",
+    "do_tin_cay": 0.55,
+    "nguon": "ocr",
+    "mau_pixel": "#2B502A",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo1-o01-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#ECF665",
+    "ten_mau": "vàng tennis",
+    "t_hien": 2.75,
+    "loi_luc_do": "Xanh nhạt kết hợp với xanh lá rừng, trông rất là ấn tượng",
+    "do_tin_cay": 0.55,
+    "nguon": "ocr",
+    "mau_pixel": "#F0F589",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo1-o11-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "xanh",
+   "xanh lá",
+   "vàng tennis"
+  ],
+  "tap_hex": [
+   "#0FA241",
+   "#17411B",
+   "#ECF665"
+  ],
+  "khung_nguon": [
+   "bo1-t02.75.png"
+  ],
+  "bang_chung": "bang-chung/7710224812471258375/bo1-t02.75.png",
+  "loi_luc_do": "Xanh nhạt kết hợp với xanh lá rừng, trông rất là ấn tượng",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 3.5,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7710224812471258375",
+  "tieu_de": "Thiết kế của bạn đã ổn rồi nhưng chỉ cần thêm 1 màu nhấn nữa, mọi sự ...",
+  "ngay": "",
+  "ten_bo": "Xám than - Trắng - Cam",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 2,
+  "t_bat_dau": 7.0,
+  "t_ket_thuc": 12.75,
+  "mau_noi": [
+   "xám than",
+   "trắng",
+   "cam"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#121212",
+    "ten_mau": "xám than",
+    "t_hien": 7.0,
+    "loi_luc_do": "Xám than kết hợp với tràng ấm, trông mạnh mẽ và sắc nét",
+    "do_tin_cay": 0.55,
+    "nguon": "ocr",
+    "mau_pixel": "#171717",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o00-t07.00.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#FDF9EA",
+    "ten_mau": "trắng",
+    "t_hien": 7.75,
+    "loi_luc_do": "Xám than kết hợp với tràng ấm, trông mạnh mẽ và sắc nét",
+    "do_tin_cay": 0.75,
+    "nguon": "ocr",
+    "mau_pixel": "#FEFAEF",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o01-t07.00.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#FE5105",
+    "ten_mau": "cam",
+    "t_hien": 10.0,
+    "loi_luc_do": "Xám than kết hợp với tràng ấm, trông mạnh mẽ và sắc nét",
+    "do_tin_cay": 0.55,
+    "nguon": "ocr",
+    "mau_pixel": "#FF6800",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o11-t07.00.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "xám than",
+   "trắng",
+   "cam"
+  ],
+  "tap_hex": [
+   "#121212",
+   "#FDF9EA",
+   "#FE5105"
+  ],
+  "khung_nguon": [
+   "bo2-t10.00.png"
+  ],
+  "bang_chung": "bang-chung/7710224812471258375/bo2-t10.00.png",
+  "loi_luc_do": "Xám than kết hợp với tràng ấm, trông mạnh mẽ và sắc nét",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 17.8,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7710224812471258375",
+  "tieu_de": "Thiết kế của bạn đã ổn rồi nhưng chỉ cần thêm 1 màu nhấn nữa, mọi sự ...",
+  "ngay": "",
+  "ten_bo": "Đỏ vintage - Kem - Xanh",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 3,
+  "t_bat_dau": 13.25,
+  "t_ket_thuc": 19.5,
+  "mau_noi": [
+   "đỏ vintage",
+   "kem",
+   "xanh"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#B11722",
+    "ten_mau": "đỏ vintage",
+    "t_hien": 13.25,
+    "loi_luc_do": "Đỏ vintage kết hợp với kem, vốn đã mang nét vừa thời gian",
+    "do_tin_cay": 0.55,
+    "nguon": "ocr",
+    "mau_pixel": "#B23935",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o00-t13.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#F0E1CE",
+    "ten_mau": "kem",
+    "t_hien": 14.0,
+    "loi_luc_do": "Đỏ vintage kết hợp với kem, vốn đã mang nét vừa thời gian",
+    "do_tin_cay": 0.55,
+    "nguon": "ocr",
+    "mau_pixel": "#F1E7DA",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o01-t13.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#1A2841",
+    "ten_mau": "xanh",
+    "t_hien": 16.5,
+    "loi_luc_do": "Đỏ vintage kết hợp với kem, vốn đã mang nét vừa thời gian",
+    "do_tin_cay": 1.0,
+    "nguon": "nhan_in",
+    "mau_pixel": "#26354F",
+    "sua_tu": "#1A2B41",
+    "khung_nguon": [
+     "bo3-o11-t13.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "đỏ vintage",
+   "kem",
+   "xanh"
+  ],
+  "tap_hex": [
+   "#1A2841",
+   "#B11722",
+   "#F0E1CE"
+  ],
+  "khung_nguon": [
+   "bo3-t16.50.png"
+  ],
+  "bang_chung": "bang-chung/7710224812471258375/bo3-t16.50.png",
+  "loi_luc_do": "Đỏ vintage kết hợp với kem, vốn đã mang nét vừa thời gian",
+  "the_khong_noi": [],
+  "thieu_the": [
+   {
+    "ten": "do",
+    "t_noi": 17.64,
+    "khung": [
+     "qc-mat/thieu-the/7710224812471258375-do-t17.64-1.png",
+     "qc-mat/thieu-the/7710224812471258375-do-t17.64-2.png",
+     "qc-mat/thieu-the/7710224812471258375-do-t17.64-3.png"
+    ]
+   }
+  ],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 5.4,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7710566099250728199",
+  "tieu_de": "Thiết kế của bạn đã ổn rồi, thêm mọit màu nhấn nữa thôi và cả thiết k...",
+  "ngay": "",
+  "ten_bo": "Đen than - Xám - Đỏ đua xe",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 1,
+  "t_bat_dau": 0.25,
+  "t_ket_thuc": 6.0,
+  "mau_noi": [
+   "đen than",
+   "xám",
+   "đỏ đua xe"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#111217",
+    "ten_mau": "đen than",
+    "t_hien": 0.25,
+    "loi_luc_do": "Đen than kết hợp với xám băng, trông tối giản nhưng hơi ảnh lẽo",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#111317",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo1-o00-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#DFE5EB",
+    "ten_mau": "xám",
+    "t_hien": 1.25,
+    "loi_luc_do": "Đen than kết hợp với xám băng, trông tối giản nhưng hơi ảnh lẽo",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#DFE5EA",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo1-o01-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#EF233C",
+    "ten_mau": "đỏ đua xe",
+    "t_hien": 3.25,
+    "loi_luc_do": "Đen than kết hợp với xám băng, trông tối giản nhưng hơi ảnh lẽo",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#F0223D",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo1-o11-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "đen than",
+   "xám",
+   "đỏ đua xe"
+  ],
+  "tap_hex": [
+   "#111217",
+   "#DFE5EB",
+   "#EF233C"
+  ],
+  "khung_nguon": [
+   "bo1-t03.25.png"
+  ],
+  "bang_chung": "bang-chung/7710566099250728199/bo1-t03.25.png",
+  "loi_luc_do": "Đen than kết hợp với xám băng, trông tối giản nhưng hơi ảnh lẽo",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 14.7,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7710566099250728199",
+  "tieu_de": "Thiết kế của bạn đã ổn rồi, thêm mọit màu nhấn nữa thôi và cả thiết k...",
+  "ngay": "",
+  "ten_bo": "Xanh than đậm - Tím điện - Xanh neon",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": "phu de tac gia ghi 'xanh than dam' (the gan den #18181C); ban v5 cat con 'xanh'",
+  "thu_tu": 2,
+  "t_bat_dau": 6.25,
+  "t_ket_thuc": 11.75,
+  "mau_noi": [
+   "xanh than đậm",
+   "tím điện",
+   "xanh neon"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#18181C",
+    "ten_mau": "xanh than đậm",
+    "t_hien": 6.25,
+    "loi_luc_do": "Xanh than đậm kết hợp với tím điện, vốn đã đẹp mắt",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#18181C",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o00-t06.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#723BFA",
+    "ten_mau": "tím điện",
+    "t_hien": 7.25,
+    "loi_luc_do": "Xanh than đậm kết hợp với tím điện, vốn đã đẹp mắt",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#733BFC",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o01-t06.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#B9F500",
+    "ten_mau": "xanh neon",
+    "t_hien": 9.25,
+    "loi_luc_do": "Xanh than đậm kết hợp với tím điện, vốn đã đẹp mắt",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#B9F400",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o11-t06.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "xanh than đậm",
+   "tím điện",
+   "xanh neon"
+  ],
+  "tap_hex": [
+   "#18181C",
+   "#723BFA",
+   "#B9F500"
+  ],
+  "khung_nguon": [
+   "bo2-t09.25.png"
+  ],
+  "bang_chung": "bang-chung/7710566099250728199/bo2-t09.25.png",
+  "loi_luc_do": "Xanh than đậm kết hợp với tím điện, vốn đã đẹp mắt",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [
+   {
+    "ten": "xanh than đậm",
+    "hex": "#18181C",
+    "t_noi": 6.2,
+    "ly_do": "noi 'xanh than dam' (phu de tac gia), the #18181C gan den: xanh than = den anh xanh, da soi mat, hop the"
+   }
+  ],
+  "tuong_phan_nen_chu": 3.1,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7710566099250728199",
+  "tieu_de": "Thiết kế của bạn đã ổn rồi, thêm mọit màu nhấn nữa thôi và cả thiết k...",
+  "ngay": "",
+  "ten_bo": "Hồng - Hồng phấn - Vàng bơ",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 3,
+  "t_bat_dau": 12.25,
+  "t_ket_thuc": 18.25,
+  "mau_noi": [
+   "hồng",
+   "hồng phấn",
+   "vàng bơ"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#BC164D",
+    "ten_mau": "hồng",
+    "t_hien": 12.25,
+    "loi_luc_do": "Hồng mông xôi kết hợp với hồng phấn, mang lại cảm giác nhẹ nhàng và vui tươi",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#BD164E",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o00-t12.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#FFD0DF",
+    "ten_mau": "hồng phấn",
+    "t_hien": 13.25,
+    "loi_luc_do": "Hồng mông xôi kết hợp với hồng phấn, mang lại cảm giác nhẹ nhàng và vui tươi",
+    "do_tin_cay": 0.76,
+    "nguon": "ocr",
+    "mau_pixel": "#FECFDF",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o01-t12.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#FFE164",
+    "ten_mau": "vàng bơ",
+    "t_hien": 15.75,
+    "loi_luc_do": "Hồng mông xôi kết hợp với hồng phấn, mang lại cảm giác nhẹ nhàng và vui tươi",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#FEE063",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o11-t12.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "hồng",
+   "hồng phấn",
+   "vàng bơ"
+  ],
+  "tap_hex": [
+   "#BC164D",
+   "#FFD0DF",
+   "#FFE164"
+  ],
+  "khung_nguon": [
+   "bo3-t15.75.png"
+  ],
+  "bang_chung": "bang-chung/7710566099250728199/bo3-t15.75.png",
+  "loi_luc_do": "Hồng mông xôi kết hợp với hồng phấn, mang lại cảm giác nhẹ nhàng và vui tươi",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 4.6,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7711959935747280136",
+  "tieu_de": "Thiết kế Website của bạn đã ổn rồi nhưng chỉ cần thêm 1 màu nhấn nữa ...",
+  "ngay": "",
+  "ten_bo": "Xanh lá - Cam bí ngô",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 1,
+  "t_bat_dau": 0.25,
+  "t_ket_thuc": 5.75,
+  "mau_noi": [
+   "xanh lá",
+   "xanh lá",
+   "cam bí ngô"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#012B1D",
+    "ten_mau": "xanh lá",
+    "t_hien": 0.25,
+    "loi_luc_do": "Xanh lá dừng kết hợp với xanh lá nhật đới, trông khá đẹp đúng không?",
+    "do_tin_cay": 0.76,
+    "nguon": "ocr",
+    "mau_pixel": "#002A1C",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo1-o00-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#01B36C",
+    "ten_mau": "xanh lá",
+    "t_hien": 1.25,
+    "loi_luc_do": "Xanh lá dừng kết hợp với xanh lá nhật đới, trông khá đẹp đúng không?",
+    "do_tin_cay": 0.7,
+    "nguon": "ocr",
+    "mau_pixel": "#02B26D",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo1-o01-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#FF6A1F",
+    "ten_mau": "cam bí ngô",
+    "t_hien": 3.25,
+    "loi_luc_do": "Xanh lá dừng kết hợp với xanh lá nhật đới, trông khá đẹp đúng không?",
+    "do_tin_cay": 0.76,
+    "nguon": "ocr",
+    "mau_pixel": "#FF6A1F",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo1-o11-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "xanh lá",
+   "xanh lá",
+   "cam bí ngô"
+  ],
+  "tap_hex": [
+   "#012B1D",
+   "#01B36C",
+   "#FF6A1F"
+  ],
+  "khung_nguon": [
+   "bo1-t03.25.png"
+  ],
+  "bang_chung": "bang-chung/7711959935747280136/bo1-t03.25.png",
+  "loi_luc_do": "Xanh lá dừng kết hợp với xanh lá nhật đới, trông khá đẹp đúng không?",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 5.6,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7711959935747280136",
+  "tieu_de": "Thiết kế Website của bạn đã ổn rồi nhưng chỉ cần thêm 1 màu nhấn nữa ...",
+  "ngay": "",
+  "ten_bo": "Xanh ai cập - Xanh - Đỏ scarlet",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 2,
+  "t_bat_dau": 6.25,
+  "t_ket_thuc": 12.5,
+  "mau_noi": [
+   "xanh ai cập",
+   "xanh",
+   "đỏ scarlet"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#03203D",
+    "ten_mau": "xanh ai cập",
+    "t_hien": 6.25,
+    "loi_luc_do": "Xanh ái cập kết hợp với xanh đá, vốn đã là một sự kết hợp hài hỏa",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#021F3D",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o00-t06.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#639CC5",
+    "ten_mau": "xanh",
+    "t_hien": 7.25,
+    "loi_luc_do": "Xanh ái cập kết hợp với xanh đá, vốn đã là một sự kết hợp hài hỏa",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#629BC5",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o01-t06.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#EB2F33",
+    "ten_mau": "đỏ scarlet",
+    "t_hien": 10.25,
+    "loi_luc_do": "Xanh ái cập kết hợp với xanh đá, vốn đã là một sự kết hợp hài hỏa",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#EC2E33",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o11-t06.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "xanh ai cập",
+   "xanh",
+   "đỏ scarlet"
+  ],
+  "tap_hex": [
+   "#03203D",
+   "#639CC5",
+   "#EB2F33"
+  ],
+  "khung_nguon": [
+   "bo2-t10.25.png"
+  ],
+  "bang_chung": "bang-chung/7711959935747280136/bo2-t10.25.png",
+  "loi_luc_do": "Xanh ái cập kết hợp với xanh đá, vốn đã là một sự kết hợp hài hỏa",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 5.6,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7711959935747280136",
+  "tieu_de": "Thiết kế Website của bạn đã ổn rồi nhưng chỉ cần thêm 1 màu nhấn nữa ...",
+  "ngay": "",
+  "ten_bo": "Đen than - Trắng sáng - Hồng sakura",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 3,
+  "t_bat_dau": 12.75,
+  "t_ket_thuc": 19.0,
+  "mau_noi": [
+   "đen than",
+   "trắng sáng",
+   "hồng sakura"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#000002",
+    "ten_mau": "đen than",
+    "t_hien": 12.75,
+    "loi_luc_do": "Đen tuyền kết hợp với tràn sáng, trông sạch sẽ nhưng mà hơi đơn điệu",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#000002",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o00-t12.75.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#FEFEFE",
+    "ten_mau": "trắng sáng",
+    "t_hien": 14.0,
+    "loi_luc_do": "Đen tuyền kết hợp với tràn sáng, trông sạch sẽ nhưng mà hơi đơn điệu",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#FEFEFE",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o01-t12.75.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#FA0980",
+    "ten_mau": "hồng sakura",
+    "t_hien": 16.75,
+    "loi_luc_do": "Đen tuyền kết hợp với tràn sáng, trông sạch sẽ nhưng mà hơi đơn điệu",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#FB0880",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o11-t12.75.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "đen than",
+   "trắng sáng",
+   "hồng sakura"
+  ],
+  "tap_hex": [
+   "#000002",
+   "#FA0980",
+   "#FEFEFE"
+  ],
+  "khung_nguon": [
+   "bo3-t16.75.png"
+  ],
+  "bang_chung": "bang-chung/7711959935747280136/bo3-t16.75.png",
+  "loi_luc_do": "Đen tuyền kết hợp với tràn sáng, trông sạch sẽ nhưng mà hơi đơn điệu",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 20.8,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7714212812125523218",
+  "tieu_de": "Thiết kế website theo phong cách GTA 6 🎮 #thietke #design #thietkeweb...",
+  "ngay": "",
+  "ten_bo": "Xanh - Trắng - Hồng (2)",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 1,
+  "t_bat_dau": 0.25,
+  "t_ket_thuc": 5.5,
+  "mau_noi": [
+   "xanh",
+   "trắng",
+   "hồng"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#0672E1",
+    "ten_mau": "xanh",
+    "t_hien": 0.25,
+    "loi_luc_do": "Xanh và trắng xứ đúng chuẩn ngày đẹp trời để lái xe dạo phố",
+    "do_tin_cay": 1.0,
+    "nguon": "nhan_in",
+    "mau_pixel": "#0571E1",
+    "sua_tu": "#0571E1",
+    "khung_nguon": [
+     "bo1-o01-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#FEFEFE",
+    "ten_mau": "trắng",
+    "t_hien": 0.75,
+    "loi_luc_do": "Xanh và trắng xứ đúng chuẩn ngày đẹp trời để lái xe dạo phố",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#FEFEFE",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo1-o00-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#FB9586",
+    "ten_mau": "hồng",
+    "t_hien": 3.75,
+    "loi_luc_do": "Xanh và trắng xứ đúng chuẩn ngày đẹp trời để lái xe dạo phố",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#FC9586",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo1-o10-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "xanh",
+   "trắng",
+   "hồng"
+  ],
+  "tap_hex": [
+   "#0672E1",
+   "#FB9586",
+   "#FEFEFE"
+  ],
+  "khung_nguon": [
+   "bo1-t03.75.png"
+  ],
+  "bang_chung": "bang-chung/7714212812125523218/bo1-t03.75.png",
+  "loi_luc_do": "Xanh và trắng xứ đúng chuẩn ngày đẹp trời để lái xe dạo phố",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 4.6,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7714212812125523218",
+  "tieu_de": "Thiết kế website theo phong cách GTA 6 🎮 #thietke #design #thietkeweb...",
+  "ngay": "",
+  "ten_bo": "Xanh da trời - Xanh nước biển - Cam đào",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 2,
+  "t_bat_dau": 6.0,
+  "t_ket_thuc": 11.75,
+  "mau_noi": [
+   "xanh da trời",
+   "xanh nước biển",
+   "cam đào"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#9AC9CF",
+    "ten_mau": "xanh da trời",
+    "t_hien": 6.0,
+    "loi_luc_do": "Xanh ra trời kết hợp với xanh nước biển, mang đến cảm giác một kỳ yên bình",
+    "do_tin_cay": 1.0,
+    "nguon": "nhan_in",
+    "mau_pixel": "#99C8CF",
+    "sua_tu": "#99C8CF",
+    "khung_nguon": [
+     "bo2-o01-t06.00.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#4774AE",
+    "ten_mau": "xanh nước biển",
+    "t_hien": 7.0,
+    "loi_luc_do": "Xanh ra trời kết hợp với xanh nước biển, mang đến cảm giác một kỳ yên bình",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#4774AE",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o00-t06.00.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#E9A982",
+    "ten_mau": "cam đào",
+    "t_hien": 9.75,
+    "loi_luc_do": "Xanh ra trời kết hợp với xanh nước biển, mang đến cảm giác một kỳ yên bình",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#E9A880",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o10-t06.00.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "xanh da trời",
+   "xanh nước biển",
+   "cam đào"
+  ],
+  "tap_hex": [
+   "#4774AE",
+   "#9AC9CF",
+   "#E9A982"
+  ],
+  "khung_nguon": [
+   "bo2-t09.75.png"
+  ],
+  "bang_chung": "bang-chung/7714212812125523218/bo2-t09.75.png",
+  "loi_luc_do": "Xanh ra trời kết hợp với xanh nước biển, mang đến cảm giác một kỳ yên bình",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 2.7,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7714212812125523218",
+  "tieu_de": "Thiết kế website theo phong cách GTA 6 🎮 #thietke #design #thietkeweb...",
+  "ngay": "",
+  "ten_bo": "Xanh cobalt - Tím mận - Hồng neon",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": "whisper chep 'tim man'; tac gia noi 'tim man' (12,1 s), the #301638",
+  "thu_tu": 3,
+  "t_bat_dau": 12.25,
+  "t_ket_thuc": 18.25,
+  "mau_noi": [
+   "xanh cobalt",
+   "tím mận",
+   "hồng neon"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#013396",
+    "ten_mau": "xanh cobalt",
+    "t_hien": 12.25,
+    "loi_luc_do": "Xanh có ban và tìm mận, quan phố tĩnh lặng cảm giác thật là dễ chịu",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#013397",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o01-t12.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#301638",
+    "ten_mau": "tím mận",
+    "t_hien": 13.0,
+    "loi_luc_do": "Xanh có ban và tìm mận, quan phố tĩnh lặng cảm giác thật là dễ chịu",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#301637",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o00-t12.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#F56F89",
+    "ten_mau": "hồng neon",
+    "t_hien": 16.0,
+    "loi_luc_do": "Xanh có ban và tìm mận, quan phố tĩnh lặng cảm giác thật là dễ chịu",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#F46E88",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o10-t12.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "xanh cobalt",
+   "tím mận",
+   "hồng neon"
+  ],
+  "tap_hex": [
+   "#013396",
+   "#301638",
+   "#F56F89"
+  ],
+  "khung_nguon": [
+   "bo3-t16.00.png"
+  ],
+  "bang_chung": "bang-chung/7714212812125523218/bo3-t16.00.png",
+  "loi_luc_do": "Xanh có ban và tìm mận, quan phố tĩnh lặng cảm giác thật là dễ chịu",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 1.5,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7715329314958445842",
+  "tieu_de": "Đôi khi thiết kế của cách bạn chỉ cần 2 màu là đủ, không cần thêm màu...",
+  "ngay": "",
+  "ten_bo": "Đỏ burgundy - Kem",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 1,
+  "t_bat_dau": 0.25,
+  "t_ket_thuc": 5.25,
+  "mau_noi": [
+   "đỏ burgundy",
+   "kem"
+  ],
+  "so_the": 2,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#790B13",
+    "ten_mau": "đỏ burgundy",
+    "t_hien": 0.25,
+    "loi_luc_do": "đỏ burgundy và tráng kem tạo nên sự kết hợp đầy thanh lịch",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#790A14",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo1-o01-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#FFF0DC",
+    "ten_mau": "kem",
+    "t_hien": 1.25,
+    "loi_luc_do": "đỏ burgundy và tráng kem tạo nên sự kết hợp đầy thanh lịch",
+    "do_tin_cay": 0.76,
+    "nguon": "ocr",
+    "mau_pixel": "#FFF0DD",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo1-o00-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "đỏ burgundy",
+   "kem"
+  ],
+  "tap_hex": [
+   "#790B13",
+   "#FFF0DC"
+  ],
+  "khung_nguon": [
+   "bo1-t01.25.png"
+  ],
+  "bang_chung": "bang-chung/7715329314958445842/bo1-t01.25.png",
+  "loi_luc_do": "đỏ burgundy và tráng kem tạo nên sự kết hợp đầy thanh lịch",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 10.0,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7715329314958445842",
+  "tieu_de": "Đôi khi thiết kế của cách bạn chỉ cần 2 màu là đủ, không cần thêm màu...",
+  "ngay": "",
+  "ten_bo": "Vàng neon - Xanh cobalt",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 2,
+  "t_bat_dau": 5.75,
+  "t_ket_thuc": 10.75,
+  "mau_noi": [
+   "vàng neon",
+   "xanh cobalt"
+  ],
+  "so_the": 2,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#F5FF00",
+    "ten_mau": "vàng neon",
+    "t_hien": 5.75,
+    "loi_luc_do": "vàng neon và xanh cobalt phối với nhau nhìn rất nổi mật",
+    "do_tin_cay": 0.7,
+    "nguon": "ocr",
+    "mau_pixel": "#F5FE00",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o01-t05.75.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#0864E8",
+    "ten_mau": "xanh cobalt",
+    "t_hien": 6.75,
+    "loi_luc_do": "vàng neon và xanh cobalt phối với nhau nhìn rất nổi mật",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#0763E9",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o00-t05.75.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "vàng neon",
+   "xanh cobalt"
+  ],
+  "tap_hex": [
+   "#0864E8",
+   "#F5FF00"
+  ],
+  "khung_nguon": [
+   "bo2-t06.75.png"
+  ],
+  "bang_chung": "bang-chung/7715329314958445842/bo2-t06.75.png",
+  "loi_luc_do": "vàng neon và xanh cobalt phối với nhau nhìn rất nổi mật",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 4.8,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7715329314958445842",
+  "tieu_de": "Đôi khi thiết kế của cách bạn chỉ cần 2 màu là đủ, không cần thêm màu...",
+  "ngay": "",
+  "ten_bo": "Xanh pastel",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 3,
+  "t_bat_dau": 11.0,
+  "t_ket_thuc": 17.25,
+  "mau_noi": [
+   "xanh pastel",
+   "xanh pastel"
+  ],
+  "so_the": 2,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#E5E8CE",
+    "ten_mau": "xanh pastel",
+    "t_hien": 11.0,
+    "loi_luc_do": "xanh pastel và xanh pastel đậm mang đến cảm giác hài hòa và nhẹ nhàng",
+    "do_tin_cay": 0.76,
+    "nguon": "ocr",
+    "mau_pixel": "#E5E7CE",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o01-t11.00.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#789575",
+    "ten_mau": "xanh pastel",
+    "t_hien": 12.0,
+    "loi_luc_do": "xanh pastel và xanh pastel đậm mang đến cảm giác hài hòa và nhẹ nhàng",
+    "do_tin_cay": 0.76,
+    "nguon": "ocr",
+    "mau_pixel": "#799475",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o00-t11.00.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "xanh pastel",
+   "xanh pastel"
+  ],
+  "tap_hex": [
+   "#789575",
+   "#E5E8CE"
+  ],
+  "khung_nguon": [
+   "bo3-t12.00.png"
+  ],
+  "bang_chung": "bang-chung/7715329314958445842/bo3-t12.00.png",
+  "loi_luc_do": "xanh pastel và xanh pastel đậm mang đến cảm giác hài hòa và nhẹ nhàng",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 2.6,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7716147918780058881",
+  "tieu_de": "2 màu trong thiết kế của bạn đã rất đẹp đôi rồi, nhưng hãy thêm màu t...",
+  "ngay": "",
+  "ten_bo": "Đen - Trắng ngà - Cam",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 1,
+  "t_bat_dau": 0.25,
+  "t_ket_thuc": 5.5,
+  "mau_noi": [
+   "đen",
+   "trắng ngà",
+   "cam"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#010002",
+    "ten_mau": "đen",
+    "t_hien": 0.25,
+    "loi_luc_do": "Máu đen và trắng ngà trông rất tình tế đúng không?",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#000002",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo1-o01-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#FEFCFA",
+    "ten_mau": "trắng ngà",
+    "t_hien": 0.75,
+    "loi_luc_do": "Máu đen và trắng ngà trông rất tình tế đúng không?",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#FEFCFA",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo1-o00-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#D23800",
+    "ten_mau": "cam",
+    "t_hien": 3.0,
+    "loi_luc_do": "Máu đen và trắng ngà trông rất tình tế đúng không?",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#D23801",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo1-o10-t00.25.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "đen",
+   "trắng ngà",
+   "cam"
+  ],
+  "tap_hex": [
+   "#010002",
+   "#D23800",
+   "#FEFCFA"
+  ],
+  "khung_nguon": [
+   "bo1-t03.00.png"
+  ],
+  "bang_chung": "bang-chung/7716147918780058881/bo1-t03.00.png",
+  "loi_luc_do": "Máu đen và trắng ngà trông rất tình tế đúng không?",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 20.5,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7716147918780058881",
+  "tieu_de": "2 màu trong thiết kế của bạn đã rất đẹp đôi rồi, nhưng hãy thêm màu t...",
+  "ngay": "",
+  "ten_bo": "Xanh navy - Trắng sương - Neon",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 2,
+  "t_bat_dau": 6.0,
+  "t_ket_thuc": 12.5,
+  "mau_noi": [
+   "xanh navy",
+   "trắng sương",
+   "neon"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#0B2642",
+    "ten_mau": "xanh navy",
+    "t_hien": 6.0,
+    "loi_luc_do": "Xanh navy và trắng sương mù",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#0A2541",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o01-t06.00.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#FDFAFF",
+    "ten_mau": "trắng sương",
+    "t_hien": 7.0,
+    "loi_luc_do": "Xanh navy và trắng sương mù",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#FDFAFF",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o00-t06.00.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#D3F402",
+    "ten_mau": "neon",
+    "t_hien": 9.75,
+    "loi_luc_do": "Xanh navy và trắng sương mù",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#D3F402",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo2-o10-t06.00.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "xanh navy",
+   "trắng sương",
+   "neon"
+  ],
+  "tap_hex": [
+   "#0B2642",
+   "#D3F402",
+   "#FDFAFF"
+  ],
+  "khung_nguon": [
+   "bo2-t09.75.png"
+  ],
+  "bang_chung": "bang-chung/7716147918780058881/bo2-t09.75.png",
+  "loi_luc_do": "Xanh navy và trắng sương mù",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 14.8,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ },
+ {
+  "video_id": "7716147918780058881",
+  "tieu_de": "2 màu trong thiết kế của bạn đã rất đẹp đôi rồi, nhưng hãy thêm màu t...",
+  "ngay": "",
+  "ten_bo": "Trắng ngà - Đen than - Xanh royal",
+  "ten_tu_dat": false,
+  "ten_tu_tac_gia": true,
+  "ghi_chu_ten": null,
+  "thu_tu": 3,
+  "t_bat_dau": 12.75,
+  "t_ket_thuc": 18.75,
+  "mau_noi": [
+   "trắng ngà",
+   "đen than",
+   "xanh royal"
+  ],
+  "so_the": 3,
+  "mau": [
+   {
+    "vai_tro": "nen",
+    "hex": "#FDFBFD",
+    "ten_mau": "trắng ngà",
+    "t_hien": 12.75,
+    "loi_luc_do": "Trắng ngà và đen than đơn giản nhưng hơi nhảm chán",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#FDFAFE",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o01-t12.75.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "chu",
+    "hex": "#0A070A",
+    "ten_mau": "đen than",
+    "t_hien": 13.5,
+    "loi_luc_do": "Trắng ngà và đen than đơn giản nhưng hơi nhảm chán",
+    "do_tin_cay": 0.76,
+    "nguon": "ocr",
+    "mau_pixel": "#0A070A",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o00-t12.75.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   },
+   {
+    "vai_tro": "nhan",
+    "hex": "#154BCE",
+    "ten_mau": "xanh royal",
+    "t_hien": 16.25,
+    "loi_luc_do": "Trắng ngà và đen than đơn giản nhưng hơi nhảm chán",
+    "do_tin_cay": 0.9,
+    "nguon": "ocr",
+    "mau_pixel": "#154BCE",
+    "sua_tu": null,
+    "khung_nguon": [
+     "bo3-o10-t12.75.png"
+    ],
+    "khoi_phuc": false,
+    "vi_tri": null
+   }
+  ],
+  "ten_mau": [
+   "trắng ngà",
+   "đen than",
+   "xanh royal"
+  ],
+  "tap_hex": [
+   "#0A070A",
+   "#154BCE",
+   "#FDFBFD"
+  ],
+  "khung_nguon": [
+   "bo3-t16.25.png"
+  ],
+  "bang_chung": "bang-chung/7716147918780058881/bo3-t16.25.png",
+  "loi_luc_do": "Trắng ngà và đen than đơn giản nhưng hơi nhảm chán",
+  "the_khong_noi": [],
+  "thieu_the": [],
+  "lech_hue": [],
+  "tuong_phan_nen_chu": 19.5,
+  "truong_bo_sung": "v5: mau tac gia NOI tung mau dung luc the hien; the tim bang luoi + anh trung vi (the5.py)"
+ }
+]

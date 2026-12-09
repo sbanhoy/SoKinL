@@ -1,0 +1,28 @@
+1
+00:00:00,000 --> 00:00:03,380
+Đây là toàn vụng quy trình làm website từ A đến Z
+
+2
+00:00:03,380 --> 00:00:07,780
+Thì đầu tiên sau khi đã biết được những yêu cầu khách hàng của mình rồi thì mình sẽ
+
+3
+00:00:07,780 --> 00:00:09,780
+bắt đầu mô tên miền và hosting
+
+4
+00:00:09,780 --> 00:00:13,880
+Thì tên miền và hosting khi mà thiết kế website mình sẽ được miễn phí năm đầu tiên
+
+5
+00:00:13,880 --> 00:00:17,100
+Những năm sau thì các khách chỉ cần phải trả khoảng 800.000
+
+6
+00:00:17,100 --> 00:00:19,100
+Cho toàn bộ tên miền và hosting thôi
+
+7
+00:00:30,000 --> 00:00:34,120
+Và lựa chọn của mình đó chính là cốt tay kết hợp với nền tảng WordPress
+

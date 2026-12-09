@@ -1,0 +1,16 @@
+1
+00:00:00,000 --> 00:00:02,600
+Đây là cách mình đã tạo ra website này chỉ với một dòng lệnh
+
+2
+00:00:03,600 --> 00:00:05,600
+Ok, dừng lại được rồi đấy
+
+3
+00:00:05,600 --> 00:00:08,740
+Bạn sẽ không bao giờ, không bao giờ có thể
+
+4
+00:00:32,600 --> 00:00:34,600
+Thôi, nhưng có website kiểu thế cả
+

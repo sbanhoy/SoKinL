@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "durationInFrames": 2267,
+  "speaker": {"src": "card/aroll_nenmo.mp4", "faceRef": "thu2-v3", "wordsRef": "thu2-v3"},
+  "scenes": [
+    {"id": "03-lich", "type": "calendar-ticks", "start": 178, "end": 246,
+      "props": {"title": "12 tháng", "subtitle": "trả đúng hạn", "t0": 8, "step": 3}},
+    {"id": "06-saoke", "type": "statement-count", "start": 376, "end": 542,
+      "props": {"header": "SAO KÊ THẺ TÍN DỤNG", "badge": "minh hoạ", "topLabel": "Dư nợ cuối kỳ", "topValue": "30.000.000đ",
+        "hlLabel": "Thanh toán tối thiểu (5 %)", "countTo": 1500000, "unit": "đ",
+        "beats": {"reveal": 44, "highlight": 76, "countStart": 107, "countEnd": 151}}},
+    {"id": "12-quet", "type": "card-tap-pos", "start": 776, "end": 829,
+      "props": {"amount": "30.000.000đ", "hint": "chạm thẻ", "tap": 30}},
+    {"id": "15-pct", "type": "odometer-range", "start": 963, "end": 1089, "code": "FS2",
+      "props": {"lo": 20, "hi": 30, "suffix": "%", "topLabel": "lãi thẻ", "bottomLabel": "một năm",
+        "beats": {"lo": 18, "hi": 50, "label": 85}}},
+    {"id": "21-bars", "type": "bar-compare", "start": 1406, "end": 1554, "code": "FS4",
+      "props": {"pill": {"pre": "hơn", "strong": "8 năm", "post": "mới trả hết"},
+        "base": {"label": "Nợ gốc", "value": 30, "unit": " triệu"},
+        "compare": {"label": "Tiền lãi", "value": 20, "unit": " triệu", "ratio": 0.7566666666666666, "prefix": "hơn"},
+        "bracket": {"pre": "hơn", "strong": "2/3", "post": "nợ gốc"},
+        "caption": "*ví dụ: lãi 28–30 %/năm, tối thiểu 5 %, không quẹt thêm",
+        "beats": {"pill": 38, "compare": 90, "land": 116}}},
+    {"id": "29-catthe", "type": "card-cut", "start": 1989, "end": 2054, "props": {}}
+  ]
+}

@@ -1,0 +1,1944 @@
+{
+"ref_03/1": {
+"group": "1",
+"name": "ref_03_f001",
+"note": "Bố cục bố trí, họ nói Create và diễn tả rất ổn",
+"by": "claude"
+},
+"ref_03/6": {
+"group": "5",
+"name": "ref_03_f006",
+"note": "",
+"by": "claude"
+},
+"ref_03/19": {
+"group": "2",
+"name": "ref_03_f019",
+"note": "",
+"by": "claude"
+},
+"ref_03/22": {
+"group": "5",
+"name": "ref_03_f022",
+"note": "Cách chuyển động",
+"by": "claude"
+},
+"ref_04/7": {
+"group": "2",
+"name": "ref_04_f007",
+"note": "",
+"by": "claude"
+},
+"ref_04/8": {
+"group": "2",
+"name": "ref_04_f008",
+"note": "bố cục đẹp, text đẹp, cách chuyển từ ảnh này sang ảnh kia hay",
+"by": "claude"
+},
+"ref_05/4": {
+"group": "2",
+"name": "ref_05_f004",
+"note": "",
+"by": "claude"
+},
+"ref_05/22": {
+"group": "5",
+"name": "ref_05_f022",
+"note": "mô tả đẹp",
+"by": "claude"
+},
+"ref_05/32": {
+"group": "2",
+"name": "ref_05_f032",
+"note": "text đẹp",
+"by": "claude"
+},
+"ref_06/1": {
+"group": "1",
+"name": "ref_06_f001",
+"note": "",
+"by": "claude"
+},
+"ref_06/9": {
+"group": "1",
+"name": "ref_06_f009",
+"note": "",
+"by": "claude"
+},
+"ref_06/31": {
+"group": "2",
+"name": "ref_06_f031",
+"note": "chuyển cảnh đep",
+"by": "claude"
+},
+"ref_07/7": {
+"group": "5",
+"name": "ref_07_f007",
+"note": "preset đẹp",
+"by": "claude"
+},
+"ref_07/10": {
+"group": "5",
+"name": "ref_07_f010",
+"note": "",
+"by": "claude"
+},
+"ref_07/12": {
+"group": "5",
+"name": "ref_07_f012",
+"note": "",
+"by": "claude"
+},
+"ref_07/48": {
+"group": "5",
+"name": "ref_07_f048",
+"note": "",
+"by": "claude"
+},
+"ref_08/1": {
+"group": "3",
+"name": "ref_08_f001",
+"note": "",
+"by": "claude"
+},
+"ref_08/2": {
+"group": "5",
+"name": "ref_08_f002",
+"note": "",
+"by": "claude"
+},
+"ref_08/5": {
+"group": "4",
+"name": "ref_08_f005",
+"note": "text đẹp",
+"by": "claude"
+},
+"ref_08/12": {
+"group": "3",
+"name": "ref_08_f012",
+"note": "",
+"by": "claude"
+},
+"ref_08/35": {
+"group": "4",
+"name": "ref_08_f035",
+"note": "",
+"by": "claude"
+},
+"ref_09/2": {
+"group": "1",
+"name": "ref_09_f002",
+"note": "chữ chạy sau đầu đẹp",
+"by": "claude"
+},
+"ref_09/5": {
+"group": "2",
+"name": "ref_09_f005",
+"note": "bảng nổi",
+"by": "claude"
+},
+"ref_09/9": {
+"group": "3",
+"name": "ref_09_f009",
+"note": "",
+"by": "claude"
+},
+"ref_09/12": {
+"group": "5",
+"name": "ref_09_f012",
+"note": "",
+"by": "claude"
+},
+"ref_09/16": {
+"group": "2",
+"name": "ref_09_f016",
+"note": "",
+"by": "claude"
+},
+"ref_09/18": {
+"group": "2",
+"name": "ref_09_f018",
+"note": "",
+"by": "claude"
+},
+"ref_09/21": {
+"group": "2",
+"name": "ref_09_f021",
+"note": "",
+"by": "claude"
+},
+"ref_09/22": {
+"group": "2",
+"name": "ref_09_f022",
+"note": "",
+"by": "claude"
+},
+"ref_09/24": {
+"group": "2",
+"name": "ref_09_f024",
+"note": "",
+"by": "claude"
+},
+"ref_10/2": {
+"group": "2",
+"name": "ref_10_f002",
+"note": "",
+"by": "claude"
+},
+"ref_10/4": {
+"group": "2",
+"name": "ref_10_f004",
+"note": "",
+"by": "claude"
+},
+"ref_10/10": {
+"group": "2",
+"name": "ref_10_f010",
+"note": "",
+"by": "claude"
+},
+"ref_10/11": {
+"group": "5",
+"name": "ref_10_f011",
+"note": "",
+"by": "claude"
+},
+"ref_10/19": {
+"group": "5",
+"name": "ref_10_f019",
+"note": "",
+"by": "claude"
+},
+"ref_10/26": {
+"group": "2",
+"name": "ref_10_f026",
+"note": "",
+"by": "claude"
+},
+"ref_10/29": {
+"group": "5",
+"name": "ref_10_f029",
+"note": "",
+"by": "claude"
+},
+"ref_10/30": {
+"group": "4",
+"name": "ref_10_f030",
+"note": "",
+"by": "claude"
+},
+"ref_10/33": {
+"group": "2",
+"name": "ref_10_f033",
+"note": "",
+"by": "claude"
+},
+"ref_11/2": {
+"group": "1",
+"name": "ref_11_f002",
+"note": "",
+"by": "claude"
+},
+"ref_11/5": {
+"group": "5",
+"name": "ref_11_f005",
+"note": "",
+"by": "claude"
+},
+"ref_11/8": {
+"group": "1",
+"name": "ref_11_f008",
+"note": "",
+"by": "claude"
+},
+"ref_11/11": {
+"group": "5",
+"name": "ref_11_f011",
+"note": "",
+"by": "claude"
+},
+"ref_11/12": {
+"group": "2",
+"name": "ref_11_f012",
+"note": "",
+"by": "claude"
+},
+"ref_11/20": {
+"group": "3",
+"name": "ref_11_f020",
+"note": "",
+"by": "claude"
+},
+"ref_11/31": {
+"group": "5",
+"name": "ref_11_f031",
+"note": "",
+"by": "claude"
+},
+"ref_11/32": {
+"group": "5",
+"name": "ref_11_f032",
+"note": "",
+"by": "claude"
+},
+"ref_11/33": {
+"group": "5",
+"name": "ref_11_f033",
+"note": "",
+"by": "claude"
+},
+"ref_11/41": {
+"group": "5",
+"name": "ref_11_f041",
+"note": "",
+"by": "claude"
+},
+"ref_11/42": {
+"group": "5",
+"name": "ref_11_f042",
+"note": "",
+"by": "claude"
+},
+"ref_11/45": {
+"group": "2",
+"name": "ref_11_f045",
+"note": "da đẹp",
+"by": "claude"
+},
+"ref_12/5": {
+"group": "1",
+"name": "ref_12_f005",
+"note": "hiệu ứng",
+"by": "claude"
+},
+"ref_12/9": {
+"group": "2",
+"name": "ref_12_f009",
+"note": "góc quay",
+"by": "claude"
+},
+"ref_12/11": {
+"group": "3",
+"name": "ref_12_f011",
+"note": "text",
+"by": "claude"
+},
+"ref_12/18": {
+"group": "3",
+"name": "ref_12_f018",
+"note": "góc quay",
+"by": "claude"
+},
+"ref_12/21": {
+"group": "3",
+"name": "ref_12_f021",
+"note": "góc quay, hiệu ứng",
+"by": "claude"
+},
+"ref_12/23": {
+"group": "3",
+"name": "ref_12_f023",
+"note": "đúng tâm trạng",
+"by": "claude"
+},
+"ref_12/26": {
+"group": "3",
+"name": "ref_12_f026",
+"note": "phối hợp",
+"by": "claude"
+},
+"ref_12/38": {
+"group": "3",
+"name": "ref_12_f038",
+"note": "góc quay, phối hợp, preset",
+"by": "claude"
+},
+"ref_12/44": {
+"group": "2",
+"name": "ref_12_f044",
+"note": "",
+"by": "claude"
+},
+"ref_13/2": {
+"group": "1",
+"name": "ref_13_f002",
+"note": "bố cục, font, preset, màu",
+"by": "claude"
+},
+"ref_13/10": {
+"group": "2",
+"name": "ref_13_f010",
+"note": "góc quay, bố cục lựa chọn thông minh, hiệu ứng, màu",
+"by": "claude"
+},
+"ref_13/11": {
+"group": "3",
+"name": "ref_13_f011",
+"note": "",
+"by": "claude"
+},
+"ref_13/14": {
+"group": "3",
+"name": "ref_13_f014",
+"note": "",
+"by": "claude"
+},
+"ref_13/19": {
+"group": "3",
+"name": "ref_13_f019",
+"note": "",
+"by": "claude"
+},
+"ref_13/20": {
+"group": "3",
+"name": "ref_13_f020",
+"note": "",
+"by": "claude"
+},
+"ref_13/21": {
+"group": "3",
+"name": "ref_13_f021",
+"note": "",
+"by": "claude"
+},
+"ref_13/22": {
+"group": "3",
+"name": "ref_13_f022",
+"note": "",
+"by": "claude"
+},
+"ref_13/23": {
+"group": "3",
+"name": "ref_13_f023",
+"note": "",
+"by": "claude"
+},
+"ref_13/24": {
+"group": "3",
+"name": "ref_13_f024",
+"note": "",
+"by": "claude"
+},
+"ref_13/28": {
+"group": "3",
+"name": "ref_13_f028",
+"note": "",
+"by": "claude"
+},
+"ref_13/30": {
+"group": "3",
+"name": "ref_13_f030",
+"note": "",
+"by": "claude"
+},
+"ref_13/37": {
+"group": "2",
+"name": "ref_13_f037",
+"note": "",
+"by": "claude"
+},
+"ref_13/40": {
+"group": "3",
+"name": "ref_13_f040",
+"note": "",
+"by": "claude"
+},
+"ref_13/48": {
+"group": "3",
+"name": "ref_13_f048",
+"note": "",
+"by": "claude"
+},
+"ref_14/1": {
+"group": "1",
+"name": "ref_14_f001",
+"note": "",
+"by": "claude"
+},
+"ref_14/7": {
+"group": "2",
+"name": "ref_14_f007",
+"note": "",
+"by": "claude"
+},
+"ref_14/22": {
+"group": "4",
+"name": "ref_14_f022",
+"note": "",
+"by": "claude"
+},
+"ref_14/23": {
+"group": "3",
+"name": "ref_14_f023",
+"note": "",
+"by": "claude"
+},
+"ref_14/39": {
+"group": "5",
+"name": "ref_14_f039",
+"note": "",
+"by": "claude"
+},
+"ref_14/40": {
+"group": "5",
+"name": "ref_14_f040",
+"note": "",
+"by": "claude"
+},
+"ref_15/3": {
+"group": "1",
+"name": "ref_15_f003",
+"note": "",
+"by": "claude"
+},
+"ref_15/7": {
+"group": "4",
+"name": "ref_15_f007",
+"note": "",
+"by": "claude"
+},
+"ref_15/11": {
+"group": "1",
+"name": "ref_15_f011",
+"note": "",
+"by": "claude"
+},
+"ref_15/31": {
+"group": "3",
+"name": "ref_15_f031",
+"note": "",
+"by": "claude"
+},
+"ref_15/33": {
+"group": "3",
+"name": "ref_15_f033",
+"note": "",
+"by": "claude"
+},
+"ref_15/40": {
+"group": "3",
+"name": "ref_15_f040",
+"note": "",
+"by": "claude"
+},
+"ref_15/42": {
+"group": "3",
+"name": "ref_15_f042",
+"note": "",
+"by": "claude"
+},
+"ref_15/48": {
+"group": "2",
+"name": "ref_15_f048",
+"note": "",
+"by": "claude"
+},
+"ref_16/3": {
+"group": "1",
+"name": "ref_16_f003",
+"note": "",
+"by": "claude"
+},
+"ref_16/7": {
+"group": "2",
+"name": "ref_16_f007",
+"note": "",
+"by": "claude"
+},
+"ref_16/9": {
+"group": "4",
+"name": "ref_16_f009",
+"note": "",
+"by": "claude"
+},
+"ref_16/13": {
+"group": "5",
+"name": "ref_16_f013",
+"note": "",
+"by": "claude"
+},
+"ref_16/17": {
+"group": "4",
+"name": "ref_16_f017",
+"note": "",
+"by": "claude"
+},
+"ref_16/18": {
+"group": "4",
+"name": "ref_16_f018",
+"note": "",
+"by": "claude"
+},
+"ref_16/22": {
+"group": "5",
+"name": "ref_16_f022",
+"note": "",
+"by": "claude"
+},
+"ref_16/25": {
+"group": "2",
+"name": "ref_16_f025",
+"note": "",
+"by": "claude"
+},
+"ref_17/1": {
+"group": "1",
+"name": "ref_17_f001",
+"note": "",
+"by": "claude"
+},
+"ref_17/4": {
+"group": "4",
+"name": "ref_17_f004",
+"note": "",
+"by": "claude"
+},
+"ref_17/10": {
+"group": "4",
+"name": "ref_17_f010",
+"note": "text, cách nó chọn kiểu hiệu ứng giấy note thông minh đúng kiểu bàn làm việc",
+"by": "claude"
+},
+"ref_17/14": {
+"group": "4",
+"name": "ref_17_f014",
+"note": "tương phản tốt",
+"by": "claude"
+},
+"ref_17/15": {
+"group": "2",
+"name": "ref_17_f015",
+"note": "cảnh đẹp",
+"by": "claude"
+},
+"ref_17/24": {
+"group": "5",
+"name": "ref_17_f024",
+"note": "",
+"by": "claude"
+},
+"ref_17/34": {
+"group": "2",
+"name": "ref_17_f034",
+"note": "hiệu ứng chữ",
+"by": "claude"
+},
+"ref_18/2": {
+"group": "1",
+"name": "ref_18_f002",
+"note": "bố cục",
+"by": "claude"
+},
+"ref_18/6": {
+"group": "1",
+"name": "ref_18_f006",
+"note": "góc máy",
+"by": "claude"
+},
+"ref_18/10": {
+"group": "4",
+"name": "ref_18_f010",
+"note": "hiệu ứng",
+"by": "claude"
+},
+"ref_18/15": {
+"group": "4",
+"name": "ref_18_f015",
+"note": "",
+"by": "claude"
+},
+"ref_18/27": {
+"group": "4",
+"name": "ref_18_f027",
+"note": "",
+"by": "claude"
+},
+"ref_18/30": {
+"group": "5",
+"name": "ref_18_f030",
+"note": "",
+"by": "claude"
+},
+"ref_18/36": {
+"group": "4",
+"name": "ref_18_f036",
+"note": "hiệu ứng tờ tiền bay",
+"by": "claude"
+},
+"ref_19/3": {
+"group": "3",
+"name": "ref_19_f003",
+"note": "",
+"by": "claude"
+},
+"ref_19/14": {
+"group": "5",
+"name": "ref_19_f014",
+"note": "",
+"by": "claude"
+},
+"ref_19/17": {
+"group": "3",
+"name": "ref_19_f017",
+"note": "",
+"by": "claude"
+},
+"ref_19/26": {
+"group": "3",
+"name": "ref_19_f026",
+"note": "",
+"by": "claude"
+},
+"ref_19/33": {
+"group": "3",
+"name": "ref_19_f033",
+"note": "",
+"by": "claude"
+},
+"ref_20/11": {
+"group": "3",
+"name": "ref_20_f011",
+"note": "",
+"by": "claude"
+},
+"ref_21/7": {
+"group": "3",
+"name": "ref_21_f007",
+"note": "",
+"by": "claude"
+},
+"ref_21/23": {
+"group": "3",
+"name": "ref_21_f023",
+"note": "",
+"by": "claude"
+},
+"ref_21/40": {
+"group": "3",
+"name": "ref_21_f040",
+"note": "",
+"by": "claude"
+},
+"ref_26/1": {
+"group": "1",
+"name": "ref_26_f001",
+"note": "",
+"by": "claude"
+},
+"ref_26/3": {
+"group": "1",
+"name": "ref_26_f003",
+"note": "",
+"by": "claude"
+},
+"ref_26/5": {
+"group": "4",
+"name": "ref_26_f005",
+"note": "",
+"by": "claude"
+},
+"ref_26/11": {
+"group": "4",
+"name": "ref_26_f011",
+"note": "",
+"by": "claude"
+},
+"ref_26/14": {
+"group": "5",
+"name": "ref_26_f014",
+"note": "",
+"by": "claude"
+},
+"ref_26/16": {
+"group": "4",
+"name": "ref_26_f016",
+"note": "",
+"by": "claude"
+},
+"ref_26/33": {
+"group": "4",
+"name": "ref_26_f033",
+"note": "",
+"by": "claude"
+},
+"ref_26/40": {
+"group": "2",
+"name": "ref_26_f040",
+"note": "",
+"by": "claude"
+},
+"ref_27/5": {
+"group": "4",
+"name": "ref_27_f005",
+"note": "",
+"by": "claude"
+},
+"ref_27/27": {
+"group": "3",
+"name": "ref_27_f027",
+"note": "",
+"by": "claude"
+},
+"ref_28/42": {
+"group": "5",
+"name": "ref_28_f042",
+"note": "",
+"by": "claude"
+},
+"ref_29/19": {
+"group": "3",
+"name": "ref_29_f019",
+"note": "",
+"by": "claude"
+},
+"ref_30/3": {
+"group": "3",
+"name": "ref_30_f003",
+"note": "",
+"by": "claude"
+},
+"ref_30/4": {
+"group": "3",
+"name": "ref_30_f004",
+"note": "",
+"by": "claude"
+},
+"ref_30/10": {
+"group": "3",
+"name": "ref_30_f010",
+"note": "",
+"by": "claude"
+},
+"ref_30/12": {
+"group": "5",
+"name": "ref_30_f012",
+"note": "",
+"by": "claude"
+},
+"ref_30/13": {
+"group": "5",
+"name": "ref_30_f013",
+"note": "",
+"by": "claude"
+},
+"ref_30/23": {
+"group": "3",
+"name": "ref_30_f023",
+"note": "",
+"by": "claude"
+},
+"ref_30/35": {
+"group": "5",
+"name": "ref_30_f035",
+"note": "",
+"by": "claude"
+},
+"ref_31/19": {
+"group": "3",
+"name": "ref_31_f019",
+"note": "",
+"by": "claude"
+},
+"ref_32/2": {
+"group": "1",
+"name": "ref_32_f002",
+"note": "",
+"by": "claude"
+},
+"ref_32/9": {
+"group": "3",
+"name": "ref_32_f009",
+"note": "text, bố cục",
+"by": "claude"
+},
+"ref_32/44": {
+"group": "3",
+"name": "ref_32_f044",
+"note": "",
+"by": "claude"
+},
+"ref_32/51": {
+"group": "3",
+"name": "ref_32_f051",
+"note": "text, bố cục, tông màu",
+"by": "claude"
+},
+"ref_33/13": {
+"group": "5",
+"name": "ref_33_f013",
+"note": "",
+"by": "claude"
+},
+"ref_33/21": {
+"group": "4",
+"name": "ref_33_f021",
+"note": "",
+"by": "claude"
+},
+"ref_34/3": {
+"group": "1",
+"name": "ref_34_f003",
+"note": "",
+"by": "claude"
+},
+"ref_34/10": {
+"group": "2",
+"name": "ref_34_f010",
+"note": "",
+"by": "claude"
+},
+"ref_34/11": {
+"group": "2",
+"name": "ref_34_f011",
+"note": "",
+"by": "claude"
+},
+"ref_34/12": {
+"group": "2",
+"name": "ref_34_f012",
+"note": "",
+"by": "claude"
+},
+"ref_34/17": {
+"group": "3",
+"name": "ref_34_f017",
+"note": "",
+"by": "claude"
+},
+"ref_34/24": {
+"group": "5",
+"name": "ref_34_f024",
+"note": "",
+"by": "claude"
+},
+"ref_34/26": {
+"group": "5",
+"name": "ref_34_f026",
+"note": "",
+"by": "claude"
+},
+"ref_34/33": {
+"group": "2",
+"name": "ref_34_f033",
+"note": "",
+"by": "claude"
+},
+"ref_34/39": {
+"group": "3",
+"name": "ref_34_f039",
+"note": "",
+"by": "claude"
+},
+"ref_37/1": {
+"group": "1",
+"name": "ref_37_f001",
+"note": "",
+"by": "claude"
+},
+"ref_37/6": {
+"group": "4",
+"name": "ref_37_f006",
+"note": "",
+"by": "claude"
+},
+"ref_37/8": {
+"group": "4",
+"name": "ref_37_f008",
+"note": "",
+"by": "claude"
+},
+"ref_37/18": {
+"group": "5",
+"name": "ref_37_f018",
+"note": "",
+"by": "claude"
+},
+"ref_37/21": {
+"group": "5",
+"name": "ref_37_f021",
+"note": "",
+"by": "claude"
+},
+"ref_37/37": {
+"group": "5",
+"name": "ref_37_f037",
+"note": "",
+"by": "claude"
+},
+"ref_39/2": {
+"group": "4",
+"name": "ref_39_f002",
+"note": "",
+"by": "claude"
+},
+"ref_39/7": {
+"group": "3",
+"name": "ref_39_f007",
+"note": "",
+"by": "claude"
+},
+"ref_39/10": {
+"group": "2",
+"name": "ref_39_f010",
+"note": "",
+"by": "claude"
+},
+"ref_39/11": {
+"group": "3",
+"name": "ref_39_f011",
+"note": "",
+"by": "claude"
+},
+"ref_39/14": {
+"group": "4",
+"name": "ref_39_f014",
+"note": "",
+"by": "claude"
+},
+"ref_39/16": {
+"group": "2",
+"name": "ref_39_f016",
+"note": "",
+"by": "claude"
+},
+"ref_39/20": {
+"group": "5",
+"name": "ref_39_f020",
+"note": "",
+"by": "claude"
+},
+"ref_39/26": {
+"group": "4",
+"name": "ref_39_f026",
+"note": "",
+"by": "claude"
+},
+"ref_40/14": {
+"group": "4",
+"name": "ref_40_f014",
+"note": "",
+"by": "claude"
+},
+"ref_41/12": {
+"group": "2",
+"name": "ref_41_f012",
+"note": "",
+"by": "claude"
+},
+"ref_41/14": {
+"group": "3",
+"name": "ref_41_f014",
+"note": "",
+"by": "claude"
+},
+"ref_41/17": {
+"group": "2",
+"name": "ref_41_f017",
+"note": "",
+"by": "claude"
+},
+"ref_41/20": {
+"group": "3",
+"name": "ref_41_f020",
+"note": "",
+"by": "claude"
+},
+"ref_41/26": {
+"group": "5",
+"name": "ref_41_f026",
+"note": "",
+"by": "claude"
+},
+"ref_41/28": {
+"group": "2",
+"name": "ref_41_f028",
+"note": "",
+"by": "claude"
+},
+"ref_41/32": {
+"group": "2",
+"name": "ref_41_f032",
+"note": "",
+"by": "claude"
+},
+"ref_41/34": {
+"group": "2",
+"name": "ref_41_f034",
+"note": "",
+"by": "claude"
+},
+"ref_41/38": {
+"group": "2",
+"name": "ref_41_f038",
+"note": "",
+"by": "claude"
+},
+"ref_42/26": {
+"group": "4",
+"name": "ref_42_f026",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_42/35": {
+"group": "3",
+"name": "ref_42_f035",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_43/3": {
+"group": "1",
+"name": "ref_43_f003",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_43/5": {
+"group": "2",
+"name": "ref_43_f005",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_43/9": {
+"group": "5",
+"name": "ref_43_f009",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_43/10": {
+"group": "2",
+"name": "ref_43_f010",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_43/21": {
+"group": "5",
+"name": "ref_43_f021",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_43/23": {
+"group": "5",
+"name": "ref_43_f023",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_43/27": {
+"group": "2",
+"name": "ref_43_f027",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_43/33": {
+"group": "2",
+"name": "ref_43_f033",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_43/36": {
+"group": "5",
+"name": "ref_43_f036",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_43/38": {
+"group": "2",
+"name": "ref_43_f038",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_44/36": {
+"group": "5",
+"name": "ref_44_f036",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_45/3": {
+"group": "1",
+"name": "ref_45_f003",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_45/8": {
+"group": "2",
+"name": "ref_45_f008",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_45/11": {
+"group": "5",
+"name": "ref_45_f011",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_45/17": {
+"group": "2",
+"name": "ref_45_f017",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_45/21": {
+"group": "2",
+"name": "ref_45_f021",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_45/23": {
+"group": "4",
+"name": "ref_45_f023",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_45/24": {
+"group": "4",
+"name": "ref_45_f024",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_45/25": {
+"group": "5",
+"name": "ref_45_f025",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_45/28": {
+"group": "4",
+"name": "ref_45_f028",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_45/35": {
+"group": "3",
+"name": "ref_45_f035",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_45/42": {
+"group": "2",
+"name": "ref_45_f042",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_45/43": {
+"group": "5",
+"name": "ref_45_f043",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_45/48": {
+"group": "2",
+"name": "ref_45_f048",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_46/6": {
+"group": "5",
+"name": "ref_46_f006",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_46/9": {
+"group": "2",
+"name": "ref_46_f009",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_46/12": {
+"group": "5",
+"name": "ref_46_f012",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_46/13": {
+"group": "5",
+"name": "ref_46_f013",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_46/17": {
+"group": "2",
+"name": "ref_46_f017",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_47/12": {
+"group": "3",
+"name": "ref_47_f012",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_48/4": {
+"group": "5",
+"name": "ref_48_f004",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_48/7": {
+"group": "4",
+"name": "ref_48_f007",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_48/8": {
+"group": "4",
+"name": "ref_48_f008",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_48/10": {
+"group": "5",
+"name": "ref_48_f010",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_48/12": {
+"group": "2",
+"name": "ref_48_f012",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_48/16": {
+"group": "4",
+"name": "ref_48_f016",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_48/20": {
+"group": "5",
+"name": "ref_48_f020",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_48/23": {
+"group": "5",
+"name": "ref_48_f023",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_48/24": {
+"group": "5",
+"name": "ref_48_f024",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_48/28": {
+"group": "2",
+"name": "ref_48_f028",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_49/4": {
+"group": "5",
+"name": "ref_49_f004",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_49/8": {
+"group": "4",
+"name": "ref_49_f008",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_50/3": {
+"group": "4",
+"name": "ref_50_f003",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_50/27": {
+"group": "4",
+"name": "ref_50_f027",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_51/2": {
+"group": "1",
+"name": "ref_51_f002",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_51/6": {
+"group": "5",
+"name": "ref_51_f006",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_51/9": {
+"group": "2",
+"name": "ref_51_f009",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_51/12": {
+"group": "5",
+"name": "ref_51_f012",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_51/19": {
+"group": "5",
+"name": "ref_51_f019",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_51/27": {
+"group": "5",
+"name": "ref_51_f027",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_51/34": {
+"group": "2",
+"name": "ref_51_f034",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_52/2": {
+"group": "1",
+"name": "ref_52_f002",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_52/19": {
+"group": "5",
+"name": "ref_52_f019",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_53/4": {
+"group": "1",
+"name": "ref_53_f004",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_53/9": {
+"group": "3",
+"name": "ref_53_f009",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_53/11": {
+"group": "3",
+"name": "ref_53_f011",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_53/12": {
+"group": "2",
+"name": "ref_53_f012",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_53/13": {
+"group": "5",
+"name": "ref_53_f013",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_53/18": {
+"group": "3",
+"name": "ref_53_f018",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_53/19": {
+"group": "3",
+"name": "ref_53_f019",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_53/24": {
+"group": "3",
+"name": "ref_53_f024",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_53/25": {
+"group": "3",
+"name": "ref_53_f025",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_53/26": {
+"group": "3",
+"name": "ref_53_f026",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_53/31": {
+"group": "5",
+"name": "ref_53_f031",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_53/36": {
+"group": "3",
+"name": "ref_53_f036",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_53/39": {
+"group": "3",
+"name": "ref_53_f039",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_53/44": {
+"group": "2",
+"name": "ref_53_f044",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_54/3": {
+"group": "1",
+"name": "ref_54_f003",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_54/7": {
+"group": "3",
+"name": "ref_54_f007",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_54/31": {
+"group": "5",
+"name": "ref_54_f031",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_55/2": {
+"group": "1",
+"name": "ref_55_f002",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_55/5": {
+"group": "3",
+"name": "ref_55_f005",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_55/12": {
+"group": "5",
+"name": "ref_55_f012",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_55/16": {
+"group": "5",
+"name": "ref_55_f016",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_55/20": {
+"group": "2",
+"name": "ref_55_f020",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_55/23": {
+"group": "4",
+"name": "ref_55_f023",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_55/28": {
+"group": "5",
+"name": "ref_55_f028",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_55/31": {
+"group": "2",
+"name": "ref_55_f031",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_56/12": {
+"group": "5",
+"name": "ref_56_f012",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_57/2": {
+"group": "1",
+"name": "ref_57_f002",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_57/6": {
+"group": "3",
+"name": "ref_57_f006",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_57/12": {
+"group": "3",
+"name": "ref_57_f012",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_57/14": {
+"group": "1",
+"name": "ref_57_f014",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_57/18": {
+"group": "3",
+"name": "ref_57_f018",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_57/20": {
+"group": "5",
+"name": "ref_57_f020",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_57/29": {
+"group": "5",
+"name": "ref_57_f029",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_57/35": {
+"group": "3",
+"name": "ref_57_f035",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_57/37": {
+"group": "3",
+"name": "ref_57_f037",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_57/39": {
+"group": "2",
+"name": "ref_57_f039",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_58/7": {
+"group": "3",
+"name": "ref_58_f007",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_58/20": {
+"group": "5",
+"name": "ref_58_f020",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_59/3": {
+"group": "5",
+"name": "ref_59_f003",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_59/5": {
+"group": "2",
+"name": "ref_59_f005",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_59/7": {
+"group": "5",
+"name": "ref_59_f007",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_59/11": {
+"group": "1",
+"name": "ref_59_f011",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_59/13": {
+"group": "5",
+"name": "ref_59_f013",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_59/14": {
+"group": "2",
+"name": "ref_59_f014",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_59/19": {
+"group": "5",
+"name": "ref_59_f019",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_59/22": {
+"group": "2",
+"name": "ref_59_f022",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_59/28": {
+"group": "3",
+"name": "ref_59_f028",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_59/44": {
+"group": "3",
+"name": "ref_59_f044",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_59/46": {
+"group": "2",
+"name": "ref_59_f046",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_60/17": {
+"group": "5",
+"name": "ref_60_f017",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_60/44": {
+"group": "3",
+"name": "ref_60_f044",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_61/7": {
+"group": "3",
+"name": "ref_61_f007",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_61/8": {
+"group": "3",
+"name": "ref_61_f008",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_61/16": {
+"group": "3",
+"name": "ref_61_f016",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_61/40": {
+"group": "2",
+"name": "ref_61_f040",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_62/3": {
+"group": "3",
+"name": "ref_62_f003",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_62/12": {
+"group": "3",
+"name": "ref_62_f012",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_62/17": {
+"group": "5",
+"name": "ref_62_f017",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_62/29": {
+"group": "5",
+"name": "ref_62_f029",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_62/40": {
+"group": "3",
+"name": "ref_62_f040",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_63/4": {
+"group": "5",
+"name": "ref_63_f004",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_63/10": {
+"group": "2",
+"name": "ref_63_f010",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_63/14": {
+"group": "5",
+"name": "ref_63_f014",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_63/22": {
+"group": "5",
+"name": "ref_63_f022",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_63/30": {
+"group": "5",
+"name": "ref_63_f030",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_64/1": {
+"group": "1",
+"name": "ref_64_f001",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_64/15": {
+"group": "3",
+"name": "ref_64_f015",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_65/24": {
+"group": "5",
+"name": "ref_65_f024",
+"note": "",
+"by": "claude",
+"dot": 2
+},
+"ref_65/31": {
+"group": "2",
+"name": "ref_65_f031",
+"note": "",
+"by": "claude",
+"dot": 2
+}
+}

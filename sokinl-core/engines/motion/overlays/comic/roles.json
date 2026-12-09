@@ -1,0 +1,9 @@
+{
+  "match": ["scenes.css", "scenes/comic-scenes.js"],
+  "content": [".panel", ".stat", ".boom-word", ".flow-node", ".statement-line", ".cover-sub"],
+  "caption": [".cap"],
+  "title": [".cover-title .w", ".boom-word"],
+  "logo": [".cover-burst", ".cover-logo"],
+  "panel": [".cover"],
+  "hud": [".cover-strip"]
+}

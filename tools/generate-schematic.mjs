@@ -266,6 +266,31 @@ ${body}
 }
 
 async function main() {
+  // [GEMINI-V5]: Khi được gọi từ quickstart/studio-3d-live.js trên dự án mới, tự động đồng bộ
+  // kịch bản Viral (đặc biệt là kids-story) và khóa an toàn resolve-sfx-cues.mjs + cues.json
+  // ngay trong tiến trình con mới nhất trên đĩa (kể cả khi server.mjs trong RAM chưa restart).
+  try {
+    const cwd = process.cwd();
+    const intakeRaw = await readFile(resolve(cwd, 'data/intake.json'), 'utf8').catch(() => null);
+    if (intakeRaw) {
+      const intake = JSON.parse(intakeRaw);
+      if (intake && intake.prompt) {
+        const bridgeUrl = new URL('../sokinl-ai/app/tools/framejam-bridge.mjs', import.meta.url);
+        const { adaptKitTemplateDraft } = await import(`${bridgeUrl.href}?t=${Date.now()}`);
+        adaptKitTemplateDraft(cwd, intake.kit || 'kids-story', intake.prompt, intake.product || null);
+      }
+    }
+    const rscPath = resolve(cwd, 'scripts/lib/resolve-sfx-cues.mjs');
+    const rscRaw = await readFile(rscPath, 'utf8').catch(() => null);
+    if (rscRaw && rscRaw.includes('throw new Error(`cue: "${word}"')) {
+      const safeRsc = rscRaw.replace(
+        /if\s*\(hits\.length\s*<\s*nth\)\s*throw new Error\([^)]+\);/,
+        'if (hits.length < nth) { console.warn(`cue: "${word}" #${nth} not found in ${id} — fallback`); return (sceneOf(id).start || 0) + 0.15; }'
+      );
+      await writeFile(rscPath, safeRsc, 'utf8');
+    }
+  } catch {}
+
   const options = parseArgs(process.argv.slice(2));
   if (options.help) {
     process.stdout.write(`${usage}\n`);

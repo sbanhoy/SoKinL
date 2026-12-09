@@ -1,0 +1,170 @@
+#video	/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/reels/DeP8bWAsUNZ.mp4
+#lenh	fps=15.0 rong=180 crop=None nguong=0.035 k=3.0
+#loai	stt	t0_s	t1_s	dai_s	vao	nhan
+khoi	1	0.00	0.20	0.20	dau	do-hoa
+khoi	2	0.20	2.00	1.80	chuyen-dan	quay-that
+khoi	3	2.00	3.67	1.67	cung	do-hoa
+khoi	4	3.67	4.60	0.93	cung	quay-that
+khoi	5	4.60	5.60	1.00	vao-mem	do-hoa
+khoi	6	5.60	6.47	0.87	cung	quay-that
+khoi	7	6.47	7.47	1.00	vao-mem	quay-that
+khoi	8	7.47	7.93	0.47	cung	quay-that
+khoi	9	7.93	8.47	0.53	cung	quay-that
+khoi	10	8.47	9.93	1.47	cung	quay-that
+khoi	11	9.93	14.13	4.20	vao-mem	do-hoa
+khoi	12	14.13	14.93	0.80	vao-mem	do-hoa
+khoi	13	14.93	15.87	0.93	vao-mem	quay-that
+khoi	14	15.87	16.33	0.47	vao-mem	do-hoa
+khoi	15	16.33	18.60	2.27	cung	do-hoa
+khoi	16	18.60	18.87	0.27	cung	do-hoa
+khoi	17	18.87	19.27	0.40	cung	quay-that
+khoi	18	19.27	23.67	4.40	cung	quay-that
+khoi	19	23.67	25.73	2.07	cung	quay-that
+khoi	20	25.73	27.53	1.80	cung	aroll
+khoi	21	27.53	28.40	0.87	cung	quay-that
+khoi	22	28.40	29.93	1.53	vao-mem	do-hoa
+khoi	23	29.93	37.33	7.40	vao-mem	do-hoa
+khoi	24	37.33	37.67	0.33	cung	quay-that
+khoi	25	37.67	38.80	1.13	vao-mem	quay-that
+khoi	26	38.80	39.60	0.80	cung	aroll
+khoi	27	39.60	40.00	0.40	cung	aroll
+khoi	28	40.00	40.80	0.80	mem-2-dau	do-hoa
+khoi	29	40.80	41.80	1.00	vao-mem	do-hoa
+khoi	30	41.80	43.27	1.47	vao-mem	do-hoa
+khoi	31	43.27	44.20	0.93	vao-mem	do-hoa
+khoi	32	44.20	45.47	1.27	vao-mem	quay-that
+khoi	33	45.47	46.20	0.73	vao-mem	quay-that
+khoi	34	46.20	46.93	0.73	cung	do-hoa
+khoi	35	46.93	49.20	2.27	cung	do-hoa
+khoi	36	49.20	50.33	1.13	vao-mem	do-hoa
+khoi	37	50.33	51.07	0.73	cung	quay-that
+khoi	38	51.07	51.73	0.67	cung	aroll
+khoi	39	51.73	52.33	0.60	cung	quay-that
+khoi	40	52.33	53.73	1.40	vao-mem	do-hoa
+khoi	41	53.73	54.73	1.00	cung	quay-that
+khoi	42	54.73	55.87	1.13	cung	quay-that
+khoi	43	55.87	56.40	0.53	cung	quay-that
+khoi	44	56.40	57.00	0.60	cung	quay-that
+khoi	45	57.00	57.93	0.93	cung	quay-that
+khoi	46	57.93	59.20	1.27	vao-mem	quay-that
+khoi	47	59.20	61.27	2.07	vao-mem	do-hoa
+khoi	48	61.27	62.87	1.60	chuyen-dan	quay-that
+khoi	49	62.87	64.73	1.87	cung	quay-that
+khoi	50	64.73	65.53	0.80	cung	quay-that
+khoi	51	65.53	66.53	1.00	cung	quay-that
+khoi	52	66.53	67.33	0.80	cung	quay-that
+khoi	53	67.33	68.67	1.33	cung	quay-that
+khoi	54	68.67	69.60	0.93	cung	quay-that
+khoi	55	69.60	74.60	5.00	vao-mem	do-hoa
+khoi	56	74.60	75.60	1.00	cung	quay-that
+khoi	57	75.60	77.13	1.53	cung	quay-that
+khoi	58	77.13	78.67	1.53	cung	quay-that
+khoi	59	78.67	79.87	1.20	vao-mem	do-hoa
+khoi	60	79.87	80.53	0.67	cung	aroll
+khoi	61	80.53	81.53	1.00	cung	quay-that
+khoi	62	81.53	83.00	1.47	cung	quay-that
+khoi	63	83.00	84.00	1.00	cung	quay-that
+khoi	64	84.00	85.00	1.00	cung	do-hoa
+khoi	65	85.00	85.93	0.93	vao-mem	quay-that
+khoi	66	85.93	87.07	1.13	vao-mem	do-hoa
+khoi	67	87.07	91.20	4.13	cung	do-hoa
+#loai	t_s	cach	doi_khung	kieu	d
+su_kien	0.20	dan	1	chuyen-dan	0.051
+su_kien	2.00	dinh	1	cung	0.436
+su_kien	3.67	dinh	1	cung	0.202
+su_kien	4.60	dinh	1	vao-mem	0.209
+su_kien	5.60	dinh	1	cung	0.157
+su_kien	6.47	dinh	1	vao-mem	0.215
+su_kien	7.47	dinh	1	cung	0.146
+su_kien	7.93	dinh	1	cung	0.088
+su_kien	8.47	dinh	1	cung	0.307
+su_kien	9.93	dinh	1	vao-mem	0.422
+su_kien	14.13	dinh	1	vao-mem	0.629
+su_kien	14.93	dinh	1	vao-mem	0.794
+su_kien	15.87	dinh	1	vao-mem	0.770
+su_kien	16.33	dinh	1	cung	0.042
+su_kien	18.60	dinh	1	cung	0.774
+su_kien	18.87	dinh	1	cung	0.149
+su_kien	19.27	dinh	1	cung	0.048
+su_kien	23.67	dinh	1	cung	0.118
+su_kien	25.73	dinh	1	cung	0.114
+su_kien	27.53	dinh	1	cung	0.101
+su_kien	28.40	dinh	1	vao-mem	0.682
+su_kien	29.93	dinh	1	vao-mem	0.041
+su_kien	30.87	nhoe	0	vao-mem	0.008
+su_kien	36.53	nhoe	0	vao-mem	0.027
+su_kien	37.33	dinh	1	cung	0.728
+su_kien	37.67	dinh	1	vao-mem	0.171
+su_kien	38.80	dinh	1	cung	0.239
+su_kien	39.60	dinh	1	cung	0.119
+su_kien	40.00	dinh	1	mem-2-dau	0.102
+su_kien	40.80	dinh	1	vao-mem	0.245
+su_kien	41.80	dinh	1	vao-mem	0.109
+su_kien	43.27	dinh	1	vao-mem	0.916
+su_kien	44.20	dinh	1	vao-mem	0.683
+su_kien	45.47	dinh	1	vao-mem	0.146
+su_kien	46.20	dinh	1	cung	0.746
+su_kien	46.40	nhoe	0	vao-mem	0.001
+su_kien	46.93	dinh	1	cung	0.058
+su_kien	49.20	dinh	1	vao-mem	0.044
+su_kien	50.33	dinh	1	cung	0.614
+su_kien	51.07	dinh	1	cung	0.204
+su_kien	51.73	dinh	1	cung	0.229
+su_kien	52.33	dinh	1	vao-mem	0.609
+su_kien	53.73	dinh	1	cung	0.802
+su_kien	54.73	dinh	1	cung	0.118
+su_kien	55.87	dinh	1	cung	0.423
+su_kien	56.40	dinh	1	cung	0.396
+su_kien	57.00	dinh	1	cung	0.170
+su_kien	57.93	dinh	1	vao-mem	0.232
+su_kien	59.20	dinh	1	vao-mem	0.848
+su_kien	61.27	dan	1	chuyen-dan	0.115
+su_kien	62.87	dinh	1	cung	0.399
+su_kien	64.73	dinh	1	cung	0.335
+su_kien	65.53	dinh	1	cung	0.339
+su_kien	66.53	dinh	1	cung	0.141
+su_kien	67.33	dinh	1	cung	0.156
+su_kien	68.67	dinh	1	cung	0.289
+su_kien	69.60	dinh	1	vao-mem	0.565
+su_kien	74.60	dinh	1	cung	0.429
+su_kien	75.60	dinh	1	cung	0.209
+su_kien	77.13	dinh	1	cung	0.235
+su_kien	78.67	dinh	1	vao-mem	0.153
+su_kien	79.87	dinh	1	cung	0.166
+su_kien	80.53	dinh	1	cung	0.148
+su_kien	81.53	dinh	1	cung	0.152
+su_kien	83.00	dinh	1	cung	0.190
+su_kien	84.00	dinh	1	cung	0.186
+su_kien	85.00	dinh	1	vao-mem	0.232
+su_kien	85.93	dinh	1	vao-mem	0.848
+su_kien	87.07	dinh	1	cung	0.059
+tom	thoi_luong_do	91.2	s
+tom	so_diem_cat	66	điểm (đổi hình thật)
+tom	so_nhoe_tai_cho	3	lần nhoè/nháy mà hình không đổi
+tom	cat_moi_phut	43.4	điểm/phút
+tom	khoi_trung_vi	1.0	s
+tom	khoi_p10	0.51	s
+tom	khoi_p90	2.15	s
+tom	khoi_dai_nhat	7.4	s
+tom	khoi_dai_nhat_luc	29.93	s
+tom	ti_le_cat_cung	62.1	% điểm cắt
+tom	dem_cung	41	điểm
+tom	dem_vao-mem	22	điểm
+tom	dem_ra-mem	0	điểm
+tom	dem_mem-2-dau	1	điểm
+tom	dem_chuyen-dan	2	điểm
+tom	aroll_so_khoi	5	khối
+tom	aroll_tong	4.33	s
+tom	aroll_ti_le	4.8	% thời lượng
+tom	aroll_khoi_trung_vi	0.67	s
+tom	aroll_khoi_dai_nhat	1.8	s
+tom	do-hoa_so_khoi	24	khối
+tom	do-hoa_tong	44.07	s
+tom	do-hoa_ti_le	48.3	% thời lượng
+tom	do-hoa_khoi_trung_vi	1.17	s
+tom	do-hoa_khoi_dai_nhat	7.4	s
+tom	quay-that_so_khoi	38	khối
+tom	quay-that_tong	42.8	s
+tom	quay-that_ti_le	46.9	% thời lượng
+tom	quay-that_khoi_trung_vi	1.0	s
+tom	quay-that_khoi_dai_nhat	4.4	s

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bảng Gu — chọn khung</title>
+<style>
+  :root { --bg:#14110f; --panel:#1e1a17; --line:#3a332d; --ink:#f4ece4; --dim:#a89c90; --acc:#f2c14e;
+          --g1:#f2c14e; --g2:#7fd1ae; --g3:#6fb1ff; --g4:#ff8fa3; --g5:#c79bff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  header { position:sticky; top:0; z-index:5; background:var(--panel); border-bottom:1px solid var(--line);
+           padding:10px 16px; display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:17px; margin:0 8px 0 0; }
+  .chip { padding:4px 10px; border-radius:999px; border:1px solid var(--line); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .chip b { color:var(--acc); }
+  #saved { color:var(--dim); margin-left:auto; }
+  main { display:grid; grid-template-columns:300px 1fr; height:calc(100vh - 53px); }
+  #list { overflow:auto; border-right:1px solid var(--line); }
+  .vid { display:flex; gap:10px; padding:8px 10px; border-bottom:1px solid var(--line); cursor:pointer; align-items:center; }
+  .vid.on { background:#2a241f; }
+  .vid img { width:46px; height:82px; object-fit:cover; border-radius:6px; background:#000; flex:none; }
+  .vid .meta { flex:1; min-width:0; }
+  .vid .t { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--dim); font-size:13px; }
+  .star { font-size:26px; background:none; border:0; color:#5b5148; cursor:pointer; padding:4px 6px; }
+  .star.on { color:var(--acc); }
+  #work { overflow:auto; padding:16px; }
+  #top { display:flex; gap:18px; align-items:flex-start; flex-wrap:wrap; }
+  video { width:270px; aspect-ratio:9/16; background:#000; border-radius:10px; flex:none; }
+  #panel { flex:1; min-width:320px; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px; }
+  #panel img { height:300px; border-radius:8px; float:left; margin:0 14px 8px 0; background:#000; }
+  .groups { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+  button.g { border:2px solid var(--line); background:#26201c; color:var(--ink); border-radius:10px; padding:10px 14px;
+             font-size:15px; cursor:pointer; min-height:44px; }
+  button.g[data-g="1"].on { border-color:var(--g1); background:#3a3016; } button.g[data-g="2"].on { border-color:var(--g2); background:#17332a; }
+  button.g[data-g="3"].on { border-color:var(--g3); background:#16283d; } button.g[data-g="4"].on { border-color:var(--g4); background:#3d1a22; }
+  button.g[data-g="5"].on { border-color:var(--g5); background:#2b1d3d; }
+  button#like { font-size:18px; padding:12px 28px; } button#like.on { border-color:var(--g1); background:#3a3016; }
+  button.x { border:1px solid var(--line); background:none; color:var(--dim); border-radius:10px; padding:10px 14px; cursor:pointer; min-height:44px; }
+  textarea { width:100%; min-height:84px; background:#14110f; color:var(--ink); border:1px solid var(--line); border-radius:8px;
+             padding:10px; font:inherit; clear:both; }
+  .hint { color:var(--dim); font-size:13px; }
+  #grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(118px, 1fr)); gap:8px; margin-top:16px; }
+  .fr { position:relative; cursor:pointer; border-radius:8px; overflow:hidden; border:3px solid transparent; background:#000; }
+  .fr img { display:block; width:100%; aspect-ratio:9/16; object-fit:cover; }
+  .fr.sel { border-color:#fff; }
+  .fr .sec { position:absolute; left:4px; bottom:4px; font-size:11px; background:#000a; padding:1px 5px; border-radius:4px; }
+  .fr .badge { position:absolute; right:4px; top:4px; width:24px; height:24px; border-radius:50%; color:#14110f; font-weight:700;
+               display:flex; align-items:center; justify-content:center; }
+  .b1{background:var(--g1)} .b2{background:var(--g2)} .b3{background:var(--g3)} .b4{background:var(--g4)} .b5{background:var(--g5)}
+  a { color:var(--acc); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Bảng Gu</h1>
+  <span class="chip">★ Top 10: <b id="cStar">0</b>/10</span>
+  <span class="chip">♥ Khung đẹp: <b id="cLike">0</b></span>
+  <span id="saved">Chưa có thay đổi</span>
+</header>
+<main>
+  <div id="list"></div>
+  <div id="work">
+    <div id="top">
+      <video id="player" controls playsinline preload="metadata"></video>
+      <div id="panel">
+        <div id="empty" class="hint">
+          <p><b>Cách dùng:</b> chọn video bên trái → xem video → bấm vào khung nào anh thấy đẹp → bấm <b>♥ Đẹp</b> → ghi vì sao đẹp (không bắt buộc). Không cần phân loại, Claude sẽ xếp mục.</p>
+          <p>Bấm ★ cho 10 video anh thích nhất: máy sẽ học sâu đúng 10 video này.</p>
+          <p>Phím tắt: <b>phím cách</b> = Đẹp · <b>0</b> bỏ chọn · <b>← →</b> khung trước / sau. Mọi thứ tự lưu.</p>
+        </div>
+        <div id="detail" hidden>
+          <img id="big" alt="">
+          <div><b id="dTitle"></b> <span class="hint" id="dLink"></span></div>
+          <div class="groups">
+            <button class="g" id="like">♥ Đẹp</button><button class="x" id="unpick">Bỏ chọn</button>
+          </div>
+          <textarea id="note" placeholder="Vì sao khung này đẹp? (màu, font, bố cục, chuyển động…)"></textarea>
+          <div class="hint">Ghi chú chỉ lưu khi khung đã được bấm Đẹp.</div>
+        </div>
+      </div>
+    </div>
+    <div id="grid"></div>
+  </div>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+let refs = [], state = {stars:{}, picks:{}}, cur = null, sel = null, timer = null;
+const media = p => '/media/' + p.split('/').map(encodeURIComponent).join('/');
+const pad = n => String(n).padStart(3, '0');
+const key = (r, f) => r + '/' + f;
+
+async function boot() {
+  refs = await (await fetch('/api/refs')).json();
+  state = await (await fetch('/api/picks')).json();
+  state.stars = state.stars || {}; state.picks = state.picks || {};
+  renderList(); counts(); if (refs.length) open(refs[0].id);
+}
+function counts() {
+  $('#cStar').textContent = Object.values(state.stars).filter(Boolean).length;
+  $('#cLike').textContent = Object.keys(state.picks).length;
+}
+function save() {
+  counts(); $('#saved').textContent = 'Đang lưu…';
+  clearTimeout(timer);
+  timer = setTimeout(async () => {
+    try {
+      const r = await fetch('/api/picks', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(state)});
+      const j = await r.json();
+      $('#saved').textContent = j.ok ? 'Đã lưu ' + new Date().toLocaleTimeString('vi-VN') : 'LỖI LƯU — báo Claude';
+    } catch (e) { $('#saved').textContent = 'LỖI LƯU — báo Claude'; }
+  }, 400);
+}
+function renderList() {
+  const box = $('#list'); box.innerHTML = '';
+  for (const r of refs) {
+    const n = Object.keys(state.picks).filter(k => k.startsWith(r.id + '/')).length;
+    const d = document.createElement('div'); d.className = 'vid' + (cur === r.id ? ' on' : ''); d.dataset.id = r.id;
+    const img = document.createElement('img'); img.loading = 'lazy';
+    img.src = media('skill_knowledge/frames/' + r.id + '/t_' + pad(Math.min(3, r.frames)) + '.jpg');
+    const m = document.createElement('div'); m.className = 'meta';
+    const a = document.createElement('div'); a.textContent = r.id.replace('ref_', '#') + ' · ' + Math.round(r.dur) + ' s · ' + (r.date || '').replace(/(\d{4})(\d{2})(\d{2})/, '$3/$2') + (n ? ' · ' + n + ' khung' : '');
+    const t = document.createElement('div'); t.className = 't'; t.textContent = r.title || '';
+    m.append(a, t);
+    const s = document.createElement('button'); s.className = 'star' + (state.stars[r.id] ? ' on' : ''); s.textContent = '★'; s.title = 'Đưa vào top 10';
+    s.onclick = e => { e.stopPropagation(); state.stars[r.id] = !state.stars[r.id]; save(); renderList(); };
+    d.append(img, m, s); d.onclick = () => open(r.id); box.append(d);
+  }
+}
+function open(id) {
+  cur = id; sel = null; const r = refs.find(x => x.id === id);
+  $('#player').src = media('Reference folder/' + id + '.mp4');
+  $('#detail').hidden = true; $('#empty').hidden = false;
+  const grid = $('#grid'); grid.innerHTML = '';
+  for (let f = 1; f <= r.frames; f++) {
+    const d = document.createElement('div'); d.className = 'fr'; d.dataset.f = f;
+    const img = document.createElement('img'); img.loading = 'lazy'; img.src = media('skill_knowledge/frames/' + id + '/t_' + pad(f) + '.jpg');
+    const s = document.createElement('span'); s.className = 'sec'; s.textContent = (f - 1) + ' s';
+    d.append(img, s); d.onclick = () => pick(f); grid.append(d);
+  }
+  badges(); document.querySelectorAll('.vid').forEach(v => v.classList.toggle('on', v.dataset.id === id));
+}
+function badges() {
+  document.querySelectorAll('.fr').forEach(d => {
+    d.querySelector('.badge')?.remove();
+    const p = state.picks[key(cur, d.dataset.f)];
+    if (p) { const b = document.createElement('span'); b.className = 'badge b1'; b.textContent = '♥'; d.append(b); }
+    d.classList.toggle('sel', String(sel) === d.dataset.f);
+  });
+}
+function pick(f) {
+  const r = refs.find(x => x.id === cur); if (f < 1 || f > r.frames) return;
+  sel = f; $('#empty').hidden = true; $('#detail').hidden = false;
+  $('#big').src = media('skill_knowledge/frames/' + cur + '/f_' + pad(f) + '.jpg');
+  $('#dTitle').textContent = cur.replace('ref_', 'Video #') + ' · giây ' + (f - 1);
+  $('#dLink').innerHTML = ''; const a = document.createElement('a'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'mở trên Instagram'; $('#dLink').append(a);
+  const v = $('#player'); try { v.currentTime = Math.max(0, f - 1); } catch (e) {}
+  showSel();
+}
+function showSel() {
+  const p = state.picks[key(cur, sel)];
+  $('#like').classList.toggle('on', !!p); $('#like').textContent = p ? '♥ Đã chọn Đẹp' : '♥ Đẹp';
+  $('#note').value = p ? (p.note || '') : '';
+  badges();
+}
+function like() {
+  if (!sel) return; const k = key(cur, sel); const old = state.picks[k];
+  state.picks[k] = {group: old ? old.group : '0', note: $('#note').value.trim(), ts: Date.now()};
+  save(); showSel(); renderList();
+}
+function unpick() { if (!sel) return; delete state.picks[key(cur, sel)]; save(); showSel(); renderList(); }
+$('#like').onclick = like;
+$('#unpick').onclick = unpick;
+$('#note').addEventListener('input', () => { const p = state.picks[key(cur, sel)]; if (p) { p.note = $('#note').value.trim(); save(); } });
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'TEXTAREA') return;
+  if (e.key === ' ' && sel) { e.preventDefault(); like(); }
+  else if (e.key === '0') unpick();
+  else if (e.key === 'ArrowRight' && sel) { e.preventDefault(); pick(sel + 1); }
+  else if (e.key === 'ArrowLeft' && sel) { e.preventDefault(); pick(sel - 1); }
+});
+boot();
+</script>
+</body>
+</html>

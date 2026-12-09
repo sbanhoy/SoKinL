@@ -499,7 +499,7 @@ export const criteria = [
       [
         'const dir = path.join(root, ".agents/backups");',
         'if (!fs.existsSync(dir)) fail("không có thư mục .agents/backups");',
-        "const dirs = fs.readdirSync(dir, { withFileTypes: true }).filter((item) => item.isDirectory()).map((item) => ({ name: item.name, at: fs.statSync(path.join(dir, item.name)).mtimeMs })).sort((a, b) => b.at - a.at);",
+        "const dirs = fs.readdirSync(dir, { withFileTypes: true }).filter((item) => item.isDirectory() && /^\\d{4}-\\d{2}-\\d{2}-\\d{4}$/.test(item.name)).map((item) => ({ name: item.name, at: fs.statSync(path.join(dir, item.name)).mtimeMs })).sort((a, b) => b.at - a.at);",
         'if (dirs.length === 0) fail("chưa có bản backup nào");',
         "const hours = (Date.now() - dirs[0].at) / 3600000;",
         'if (hours > 24) fail(`backup mới nhất đã ${hours.toFixed(1)} giờ`);',
@@ -519,7 +519,7 @@ export const criteria = [
     probe: nodeCheck(
       [
         'const dir = path.join(root, ".agents/backups");',
-        "const dirs = fs.readdirSync(dir, { withFileTypes: true }).filter((item) => item.isDirectory()).map((item) => ({ name: item.name, at: fs.statSync(path.join(dir, item.name)).mtimeMs })).sort((a, b) => b.at - a.at);",
+        "const dirs = fs.readdirSync(dir, { withFileTypes: true }).filter((item) => item.isDirectory() && /^\\d{4}-\\d{2}-\\d{2}-\\d{4}$/.test(item.name)).map((item) => ({ name: item.name, at: fs.statSync(path.join(dir, item.name)).mtimeMs })).sort((a, b) => b.at - a.at);",
         'if (dirs.length === 0) fail("chưa có bản backup nào");',
         'if (!fs.existsSync(path.join(dir, dirs[0].name, "manifest.txt"))) fail("bản mới nhất thiếu manifest.txt");',
       ].join("\n"),
@@ -532,7 +532,7 @@ export const criteria = [
     probe: nodeCheck(
       [
         'const dir = path.join(root, ".agents/backups");',
-        "const dirs = fs.readdirSync(dir, { withFileTypes: true }).filter((item) => item.isDirectory()).map((item) => ({ name: item.name, at: fs.statSync(path.join(dir, item.name)).mtimeMs })).sort((a, b) => b.at - a.at);",
+        "const dirs = fs.readdirSync(dir, { withFileTypes: true }).filter((item) => item.isDirectory() && /^\\d{4}-\\d{2}-\\d{2}-\\d{4}$/.test(item.name)).map((item) => ({ name: item.name, at: fs.statSync(path.join(dir, item.name)).mtimeMs })).sort((a, b) => b.at - a.at);",
         'if (dirs.length === 0) fail("chưa có bản backup nào");',
         'const file = path.join(dir, dirs[0].name, "sha256.txt");',
         'if (!fs.existsSync(file)) fail("bản mới nhất thiếu sha256.txt");',

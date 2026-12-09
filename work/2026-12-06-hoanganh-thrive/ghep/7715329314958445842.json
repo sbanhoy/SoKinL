@@ -1,0 +1,220 @@
+{
+ "video_id": "7715329314958445842",
+ "mau_noi": [
+  {
+   "ten": "do burgundy",
+   "ten_hien_thi": "đỏ burgundy",
+   "ten_noi": "đỏ burgundy",
+   "chu_goc": "đỏ",
+   "t_noi": 0.0,
+   "t_ket": 0.36,
+   "cau": "đỏ burgundy và tráng kem tạo nên sự kết hợp đầy thanh lịch",
+   "cach": "cum2",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "kem",
+   "ten_hien_thi": "kem",
+   "ten_noi": "kem",
+   "chu_goc": "kem",
+   "t_noi": 1.22,
+   "t_ket": 1.54,
+   "cau": "đỏ burgundy và tráng kem tạo nên sự kết hợp đầy thanh lịch",
+   "cach": "goc",
+   "sua_chinh_ta": false
+  },
+  {
+   "ten": "vang neon",
+   "ten_hien_thi": "vàng neon",
+   "ten_noi": "vàng neon",
+   "chu_goc": "vàng",
+   "t_noi": 5.5,
+   "t_ket": 5.82,
+   "cau": "vàng neon và xanh cobalt phối với nhau nhìn rất nổi mật",
+   "cach": "cap-neon",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "xanh cobalt",
+   "ten_hien_thi": "xanh cobalt",
+   "ten_noi": "xanh cobalt",
+   "chu_goc": "xanh",
+   "t_noi": 6.4,
+   "t_ket": 6.54,
+   "cau": "vàng neon và xanh cobalt phối với nhau nhìn rất nổi mật",
+   "cach": "cum2",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "xanh pastel",
+   "ten_hien_thi": "xanh pastel",
+   "ten_noi": "xanh pastel",
+   "chu_goc": "xanh",
+   "t_noi": 11.0,
+   "t_ket": 11.18,
+   "cau": "xanh pastel và xanh pastel đậm mang đến cảm giác hài hòa và nhẹ nhàng",
+   "cach": "cum2",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "xanh pastel",
+   "ten_hien_thi": "xanh pastel",
+   "ten_noi": "xanh pastel",
+   "chu_goc": "xanh",
+   "t_noi": 12.18,
+   "t_ket": 12.4,
+   "cau": "xanh pastel và xanh pastel đậm mang đến cảm giác hài hòa và nhẹ nhàng",
+   "cach": "cum2",
+   "sua_chinh_ta": true
+  }
+ ],
+ "bo": [
+  {
+   "video_id": "7715329314958445842",
+   "bo_goc": 1,
+   "thu_tu": 1,
+   "t_bat_dau": 0.25,
+   "t_ket_thuc": 5.25,
+   "so_the": 2,
+   "tap_hex": [
+    "#790B13",
+    "#FFF0DC"
+   ],
+   "ten_mau": [
+    "đỏ burgundy",
+    "kem"
+   ],
+   "mau": [
+    {
+     "hex": "#FFF0DC",
+     "nguon": "ocr",
+     "do_tin_cay": 0.76,
+     "mau_pixel": "#FFF0DD",
+     "t_hien": 1.25,
+     "hang": 0,
+     "cot": 0,
+     "khung_bang_chung": "bang-chung/7715329314958445842/bo1-o00-t00.25.png",
+     "ten_noi": "kem",
+     "vai_tro": "chu"
+    },
+    {
+     "hex": "#790B13",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#790A14",
+     "t_hien": 0.25,
+     "hang": 0,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7715329314958445842/bo1-o01-t00.25.png",
+     "ten_noi": "đỏ burgundy",
+     "vai_tro": "nen"
+    }
+   ],
+   "bang_chung": "bang-chung/7715329314958445842/bo1-t01.25.png",
+   "loi_luc_do": "đỏ burgundy và tráng kem tạo nên sự kết hợp đầy thanh lịch",
+   "the_khong_noi": [],
+   "ten_bo": "Đỏ burgundy - Kem",
+   "tieu_de": "Đôi khi thiết kế của cách bạn chỉ cần 2 màu là đủ, không cần thêm màu...",
+   "ngay": ""
+  },
+  {
+   "video_id": "7715329314958445842",
+   "bo_goc": 2,
+   "thu_tu": 2,
+   "t_bat_dau": 5.75,
+   "t_ket_thuc": 10.75,
+   "so_the": 2,
+   "tap_hex": [
+    "#0864E8",
+    "#F5FF00"
+   ],
+   "ten_mau": [
+    "vàng neon",
+    "xanh cobalt"
+   ],
+   "mau": [
+    {
+     "hex": "#0864E8",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#0763E9",
+     "t_hien": 6.75,
+     "hang": 0,
+     "cot": 0,
+     "khung_bang_chung": "bang-chung/7715329314958445842/bo2-o00-t05.75.png",
+     "ten_noi": "xanh cobalt",
+     "vai_tro": "chu"
+    },
+    {
+     "hex": "#F5FF00",
+     "nguon": "ocr",
+     "do_tin_cay": 0.7,
+     "mau_pixel": "#F5FE00",
+     "t_hien": 5.75,
+     "hang": 0,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7715329314958445842/bo2-o01-t05.75.png",
+     "ten_noi": "vàng neon",
+     "vai_tro": "nen"
+    }
+   ],
+   "bang_chung": "bang-chung/7715329314958445842/bo2-t06.75.png",
+   "loi_luc_do": "vàng neon và xanh cobalt phối với nhau nhìn rất nổi mật",
+   "the_khong_noi": [],
+   "ten_bo": "Vàng neon - Xanh cobalt",
+   "tieu_de": "Đôi khi thiết kế của cách bạn chỉ cần 2 màu là đủ, không cần thêm màu...",
+   "ngay": ""
+  },
+  {
+   "video_id": "7715329314958445842",
+   "bo_goc": 3,
+   "thu_tu": 3,
+   "t_bat_dau": 11.0,
+   "t_ket_thuc": 17.25,
+   "so_the": 2,
+   "tap_hex": [
+    "#789575",
+    "#E5E8CE"
+   ],
+   "ten_mau": [
+    "xanh pastel",
+    "xanh pastel"
+   ],
+   "mau": [
+    {
+     "hex": "#789575",
+     "nguon": "ocr",
+     "do_tin_cay": 0.76,
+     "mau_pixel": "#799475",
+     "t_hien": 12.0,
+     "hang": 0,
+     "cot": 0,
+     "khung_bang_chung": "bang-chung/7715329314958445842/bo3-o00-t11.00.png",
+     "ten_noi": "xanh pastel",
+     "vai_tro": "chu"
+    },
+    {
+     "hex": "#E5E8CE",
+     "nguon": "ocr",
+     "do_tin_cay": 0.76,
+     "mau_pixel": "#E5E7CE",
+     "t_hien": 11.0,
+     "hang": 0,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7715329314958445842/bo3-o01-t11.00.png",
+     "ten_noi": "xanh pastel",
+     "vai_tro": "nen"
+    }
+   ],
+   "bang_chung": "bang-chung/7715329314958445842/bo3-t12.00.png",
+   "loi_luc_do": "xanh pastel và xanh pastel đậm mang đến cảm giác hài hòa và nhẹ nhàng",
+   "the_khong_noi": [],
+   "ten_bo": "Xanh pastel",
+   "tieu_de": "Đôi khi thiết kế của cách bạn chỉ cần 2 màu là đủ, không cần thêm màu...",
+   "ngay": ""
+  }
+ ],
+ "the_khong_noi": [],
+ "thieu_the": [],
+ "lech_hue": []
+}

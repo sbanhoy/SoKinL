@@ -1,15 +1,14 @@
 // Create a broadcast-grade first draft (script.json + storyboard.json) for SoKinL Studio.
-// Uses agy CLI (Gemini.app/Antigravity) or Ollama (gemma4:e4b-it-qat) with strict editorial schema,
-// 3-angle hook selection, separate voiceover vs on-screen text, and deterministic regex fallback.
+// Một đường LLM duy nhất: cổng chung tools/llm/gateway.mjs (deepseek/deepseek-v4.1-flash),
+// editorial schema chặt, hook 3 góc, tách voiceover vs on-screen text, fallback regex tất định.
 
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import os from "node:os";
 import { fileURLToPath } from "node:url";
-import { spawn } from "node:child_process";
+import { chat } from "../../../tools/llm/gateway.mjs";
 import { normalizeSpokenNumbers, countWords, truncateWords } from "./spoken-vietnamese.mjs";
+import { clipWords } from "./text-clip.mjs";
 import {
-  checkWordRate,
   checkTextOverflow,
   validateEditorialSchema,
   scoreViralReadiness,
@@ -19,6 +18,13 @@ import {
 } from "./preflight-sync-gate.mjs";
 import { detectIntent } from "../router.mjs";
 import { KITS } from "../kits.mjs";
+import { getKitViralPromptBlock } from "./viral-kits-engine.mjs";
+import { validateDraft } from "./draft-validate.mjs";
+import { boardPromptSpec, listedOptions, normalizeTechBoard, normalizeOptionCompareBoard, fixCountWords, cleanAnchors, spokenTokens } from "./board-contract.mjs";
+import { factsMarkdown } from "./research.mjs";
+import { hedgeProblems, overclaimProblems, textUnits, unsourcedNumbers, sceneProblems } from "./hedge.mjs";
+import { sellerFacts, salesBudget, assignFacts, buildSellerFactsBlock, salesOutline, parsePrice } from "./sell-facts.mjs";
+import { patchDraft } from "./draft-patch.mjs";
 
 // Tên nền tảng là tên riêng: người bán nói "nhắn Zalo", "đặt trên Shopee", "đăng TikTok" thì
 // phải giữ nguyên. Trước đây 3 luật dưới viết lại thành "nhắn tin"/"sàn"/"video ngắn" nên câu
@@ -45,6 +51,20 @@ export function defaultDraftVoice(kit = "farm") {
 // người xem chỉ quan tâm ~30%, rồi beat map dẫn tới CTA.
 export const DRAFT_WPS = 2.6;
 export const SHORTFORM_MIN_SEC = 60;
+// VieNeu (tempo 1.14, giọng miền Nam) đọc thật ~3,4 từ/giây — đo 14/11/2026: 41 từ → 12,1 s.
+// DRAFT_WPS (2,6) là nhịp *biên tập* của short-form 60–90s, không phải tốc độ đọc thật của video ngắn.
+export const DRAFT_WPS_MEASURED = 3.4;
+
+// ── Tốc độ viết kịch bản (Đợt 2A, 14/11/2026) ───────────────────────────────
+// Đo 14/11: mỗi kịch bản gọi LLM 3–4 lần (30–105 s/lần), 2 lần viết lại cuối chỉ vì điểm viral
+// 6/10 — phí ~1,5 phút mà bản cuối vẫn 6/10. Luật mới: 1 lần đầu + tối đa 1 lần viết lại, và chỉ
+// viết lại khi có lỗi CỨNG (sai khuôn kit, tổng từ ngoài 0,8–1,25× ngân sách, cảnh vượt trần,
+// hook > 14 từ). Điểm viral thấp là lỗi MỀM: ghi vào data/quality.json, không gọi lại.
+export const DRAFT_MAX_LLM_CALLS = 2;
+// Phần suy nghĩ (reasoning) ăn 4–8k token; trần 8000 có lần chạm đỉnh → content rỗng.
+// Dựng thật 15/11 tech 80 s: suy luận ăn hết 12000 → nâng trần lên 20000.
+export const DRAFT_MAX_TOKENS = 20000;
+export const DRAFT_HOOK_HARD_MAX_WORDS = 14;
 
 /**
  * Spoken CTA for a sales video — built from the seller's real channel, never invented.
@@ -147,6 +167,178 @@ export function estimateDraftDuration(scenes = []) {
   return Math.round((words / DRAFT_WPS) * 10) / 10;
 }
 
+const clampNum = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+
+/**
+ * Ngân sách chữ cho một thời lượng kit. Đo 14/11/2026: kịch bản "hesman" 4 cảnh/41 từ ra video
+ * 12,1 s dù runtime 35, vì prompt không nói tổng số từ. Hàm này là nguồn duy nhất cho số cảnh +
+ * số từ, dùng chung cho prompt, cổng word-rate và vòng thử lại.
+ *
+ * - wordsTotal = runtime × 3,4 (tốc độ đọc thật của VieNeu).
+ * - runtime < 60 s: 1 cảnh ~6 s, kẹp 4–7 cảnh; video bán hàng ≥ 5 cảnh (giữ CTA);
+ *   option-compare cần 5–6 cảnh vì palette chỉ có 3–4 cột so sánh.
+ * - runtime ≥ 60 s: giữ nguyên số cảnh của planShortform.
+ */
+export function draftBudget({ kit = "farm", runtime = 30, sales = false } = {}) {
+  const sec = Math.max(1, Number(runtime) || 30);
+  const wordsTotal = Math.round(sec * DRAFT_WPS_MEASURED);
+  const plan = planShortform(sec);
+  let sceneCount;
+  if (plan) {
+    sceneCount = plan.sceneCount;
+  } else {
+    sceneCount = clampNum(Math.round(sec / 6), 4, 7);
+    if (sales) sceneCount = Math.max(sceneCount, 5);
+    if (kit === "option-compare") sceneCount = clampNum(sceneCount, 5, 6);
+  }
+  const avg = wordsTotal / sceneCount;
+  const min = Math.max(8, Math.floor(avg * 0.8));
+  const max = Math.max(min, Math.min(40, Math.ceil(avg * 1.2)));
+  return {
+    sceneCount,
+    wordsTotal,
+    wordsPerScene: [min, max],
+    secondsPerScene: Math.round((sec / sceneCount) * 100) / 100,
+    wps: DRAFT_WPS_MEASURED,
+  };
+}
+
+/**
+ * Tổng từ lời đọc của một kịch bản có nằm trong ngân sách không (0,8×–1,25× wordsTotal).
+ * Tách riêng để kiểm được bằng test mà không cần gọi mạng.
+ */
+export function checkDraftWordTotal(scenes = [], budget = null) {
+  const words = (scenes || []).reduce((n, sc) => n + countWords(sc?.voiceover || sc?.lines?.[0]?.text || sc?.text || ""), 0);
+  if (!budget || !Number(budget.wordsTotal)) return { ok: true, words, min: 0, max: Infinity };
+  const min = Math.round(budget.wordsTotal * 0.8);
+  const max = Math.round(budget.wordsTotal * 1.25);
+  return { ok: words >= min && words <= max, words, min, max };
+}
+
+/**
+ * Trần từ/cảnh của CỔNG TỐC ĐỘ ĐỌC — một nguồn luật độ dài duy nhất: `draftBudget`.
+ * max = ceil(wordsPerScene[1] × 1.2). Trước 14/11/2026 cổng dùng số cứng ~20 từ/cảnh trong khi
+ * ngân sách cho 22–24 từ/cảnh, nên cảnh đúng ngân sách vẫn bị coi là vượt và LLM phải viết lại 2 lần.
+ */
+export function sceneWordLimit(budget) {
+  const max = Number(budget?.wordsPerScene?.[1]);
+  if (!Number.isFinite(max) || max <= 0) return 15;
+  return Math.max(6, Math.ceil(max * 1.2));
+}
+
+/** Số từ "đọc thành tiếng" (65W = 4 từ) — trần cảnh phải tính trên bản đọc, không phải bản viết. */
+export function countSpokenWords(text) {
+  const raw = String(text || "");
+  return Math.max(countWords(raw), countWords(normalizeSpokenNumbers(raw)));
+}
+
+/**
+ * Cổng từ/cảnh theo ngân sách (thay checkWordRate của preflight cho đường draft hiện tại).
+ * autoShorten chỉ cắt khi bản nhận cuối vẫn vượt: bỏ trọn câu phụ, không cắt nửa từ.
+ */
+export function checkDraftSceneWords(scenes = [], limit = 15, { autoShorten = false, display = false } = {}) {
+  const cap = Math.max(6, Math.round(Number(limit) || 15));
+  const violations = [];
+  const adjustedScenes = [];
+  (scenes || []).forEach((sc, i) => {
+    const id = sc?.id || `s${String(i + 1).padStart(2, "0")}`;
+    const text = sc?.voiceover || sc?.lines?.[0]?.text || sc?.text || "";
+    const words = countSpokenWords(text);
+    if (words > cap) violations.push({ index: i, id, words, limit: cap, text });
+    const voiceover = autoShorten && words > cap ? cleanSpokenLine(text, { maxWords: Math.max(6, cap - 2), display }) : text;
+    adjustedScenes.push({ ...sc, voiceover, wordCount: countWords(voiceover) });
+  });
+  return { ok: violations.length === 0, violations, adjustedScenes, limit: cap };
+}
+
+/** Câu hook = câu ĐẦU của cảnh 1 (đúng cách bộ kiểm check-draft-speed đo). */
+export function draftHookText(scenes = []) {
+  const first = Array.isArray(scenes) ? scenes[0] : null;
+  const text = first?.voiceover || first?.lines?.[0]?.text || first?.text || "";
+  return String(text).split(/[.!?…]+/)[0].trim();
+}
+
+/**
+ * Chấm MỘT bản LLM trả về. Tách lỗi cứng (đáng viết lại 1 lần) khỏi lỗi mềm (ghi nhận, KHÔNG
+ * viết lại). Lỗi hook/editorial là mềm vì hệ thống còn 3 ứng viên hook và data/quality.json để
+ * ghi lại; lỗi khuôn/thông số/độ dài là cứng vì không tự sửa được mà không bịa.
+ */
+export function evaluateDraftAttempt(parsed, {
+  budget = null,
+  sceneCount = 0,
+  prompt = "",
+  mandatorySpecs = [],
+  facts = [],
+  sourceText = "",
+  hookMaxWords = DRAFT_HOOK_HARD_MAX_WORDS,
+} = {}) {
+  const hard = [];
+  const soft = [];
+  const limit = sceneWordLimit(budget);
+  if (!parsed || !Array.isArray(parsed.scenes)) {
+    hard.push("LLM không trả JSON kịch bản hợp lệ (thiếu mảng scenes)");
+    return { hard, soft, scenes: [], limit, viral: null, hookWords: 0 };
+  }
+  const scenes = sceneCount > 0 ? parsed.scenes.slice(0, sceneCount) : parsed.scenes.slice();
+  if (scenes.length < 3) hard.push(`Chỉ trả ${scenes.length} cảnh, cần ít nhất 3 cảnh`);
+
+  // Lỗi khuôn: giữ phần cứng (thiếu voiceover, thiếu thông số bắt buộc, bịa số, CTA sai) — bỏ
+  // phần hook vì hook được chọn lại từ 3 ứng viên và đo riêng bên dưới.
+  const SOFT_SCHEMA = /selected_hook|hook_candidates|hook_selection|Hook "|editorial_core/i;
+  const edVal = validateEditorialSchema({ ...parsed, scenes }, { prompt, mandatorySpecs });
+  for (const e of edVal.errors || []) (SOFT_SCHEMA.test(e) ? soft : hard).push(e);
+
+  const wc = checkDraftWordTotal(scenes, budget);
+  if (!wc.ok) hard.push(`Tổng lời đọc ${wc.words} từ, cần ${wc.min}–${wc.max} từ (mục tiêu ${budget?.wordsTotal} từ cho ${budget?.sceneCount} cảnh)`);
+
+  for (const v of checkDraftSceneWords(scenes, limit).violations) {
+    hard.push(`Cảnh ${v.id} đọc thành ${v.words} từ (tối đa ${v.limit} từ = 1,2× ngân sách ${budget?.wordsPerScene?.[1] ?? "?"} từ/cảnh)`);
+  }
+
+  // Hook phải đo trên bản ĐỌC: "8GB" là 1 chữ nhưng đọc thành "tám gi-ga-bai" (2 từ), nên câu
+  // 14 chữ có thể thành 15 từ sau khi normalize — đúng cách bộ kiểm đo kịch bản cuối.
+  const hookWords = countSpokenWords(draftHookText(scenes));
+  const selectedWords = countSpokenWords(String(parsed?.hook_selection?.selected_hook || ""));
+  if (hookWords > hookMaxWords || selectedWords > hookMaxWords) {
+    hard.push(`Câu hook ${Math.max(hookWords, selectedWords)} từ (tối đa ${hookMaxWords} từ)`);
+  }
+
+  // Điểm viral là lỗi MỀM: không gây viết lại, chỉ ghi vào data/quality.json.
+  const viral = scoreViralReadiness({ scenes });
+  if (!viral.ok) {
+    for (const r of viral.reasons) soft.push(`Điểm viral ${viral.score}/10 — ${r}`);
+  }
+  // Bỏ từ giới hạn khi nói con số lấy từ nguồn ("lên đến 46" viết thành "chạm 46") = lỗi CỨNG,
+  // vì bản đọc/board đã biến con số tối đa của nguồn thành con số chắc chắn.
+  if (Array.isArray(facts) && facts.length) {
+    const units = textUnits({ title: parsed.title, scenes });
+    for (const p of hedgeProblems(facts, units)) hard.push(p);
+    for (const p of unsourcedNumbers(facts, `${prompt} ${sourceText}`, units)) hard.push(p);
+    for (const p of overclaimProblems(facts, `${prompt} ${sourceText}`, units)) hard.push(p);
+  }
+  return { hard, soft, scenes, limit, viral, hookWords };
+}
+
+/** Chọn bản tốt hơn trong 2 bản: ít lỗi cứng trước, rồi ít lỗi mềm; hoà thì giữ bản đầu. */
+export function pickBestDraftAttempt(attempts = []) {
+  let best = null;
+  attempts.forEach((a, i) => {
+    if (!a || !a.parsed) return;
+    if (!best) {
+      best = { ...a, index: i };
+      return;
+    }
+    const delta = (a.hard.length - best.hard.length) || (a.soft.length - best.soft.length);
+    if (delta < 0) best = { ...a, index: i };
+  });
+  return best;
+}
+
+/** Chủ đề kể chuyện/hoài niệm/nhân vật: dùng nhịp kể thay khung vấn đề → nguyên nhân → lợi ích. */
+export function isStoryTopic({ kit = "farm", intent = "knowledge" } = {}) {
+  return ["comic", "kids-story", "profile-intro"].includes(kit) || intent === "story";
+}
+
 export const HOOK_BAIT_SIGNALS = [
   /\d/, // con số cụ thể
   /(sai|sai lầm|mất|tốn|chậm|hỏng|nứt|bong|đứt|phí|đừng|nhầm|kém)/i, // mất mát / sai lầm
@@ -177,259 +369,107 @@ export function validateHookBait(text) {
 
 const readJson = (p, d = null) => { try { return JSON.parse(readFileSync(p, "utf8")); } catch { return d; } };
 
-// Ollama/Gemma đã gỡ khỏi máy 2026-10-31 — giữ 2 hằng số này chỉ để code cũ không vỡ import.
-export const OLLAMA_URL = process.env.OLLAMA_URL || "http://127.0.0.1:9788/v1/chat/completions";
-export const GEMMA_MODEL = process.env.GEMMA_MODEL || "gemini-3.8-flash-high";
-// Chuỗi LLM cục bộ miễn phí: proxy Antigravity 9788 -> agy CLI -> command-code free.
-export const LOCAL_LLM_URL = process.env.LOCAL_LLM_URL || "http://127.0.0.1:9788/v1/chat/completions";
-export const LOCAL_LLM_MODEL = process.env.LOCAL_LLM_MODEL || "gemini-3.8-flash-high";
-export const COMMAND_CODE_BIN = process.env.COMMAND_CODE_BIN || "command-code";
-export const COMMAND_CODE_MODEL = process.env.COMMAND_CODE_MODEL || "reflection/beam:free";
-export const AGY_PATH = process.env.AGY_PATH || "/Applications/Gemini.app/Contents/Helpers/agy";
-export const AGY_MODEL = process.env.AGY_MODEL || "gemini-3.8-flash-low";
+// ── Bảng phát âm: chữ hiển thị giữ chính tả, phiên âm chỉ cho giọng đọc (14/11/2026) ──────────
+// Lỗi C (HANDOFF 14/11, ca tech "Giải thích Wi-Fi 7"): model phiên âm vào lời đọc nên phụ đề hiện
+// "oai phai 7", "chín phẩy sáu Gbps". Từ đây chữ hiển thị (voiceover / lines[].text /
+// on_screen_text) giữ ĐÚNG chính tả; cách đọc tiếng Việt chỉ nằm trong script.json "pronounce"
+// (lõi applyPronounce gắn line.say cho TTS) hoặc line.say do file này ghi khi cần đọc số.
+const PRONOUNCE_DEFAULTS_PATH = path.join(path.dirname(fileURLToPath(import.meta.url)), "pronounce-vi.json");
+let pronounceDefaultsCache = null;
 
-// agy quota cooldown marker. When the Antigravity account runs out of credits (HTTP 429 /
-// RESOURCE_EXHAUSTED), every later call fails in ~15s. Persisting a short cooldown keeps the
-// server (which spawns a fresh node process per draft) from wasting that time on every request.
-const AGY_COOLDOWN_FILE = path.join(os.tmpdir(), "sokinl-agy-cooldown.json");
-const AGY_COOLDOWN_MS = Number(process.env.AGY_COOLDOWN_MIN || 30) * 60 * 1000;
-
-export function agyCooldownActive() {
+/** Bảng phát âm mặc định của máy (pronounce-vi.json). Đọc lười; lỗi thì coi như rỗng. */
+export function readDefaultPronounce() {
+  if (pronounceDefaultsCache) return pronounceDefaultsCache;
   try {
-    const state = JSON.parse(readFileSync(AGY_COOLDOWN_FILE, "utf8"));
-    if (state && Number(state.until) > Date.now()) return true;
-  } catch {}
-  return false;
-}
-
-function setAgyCooldown(reason = "quota") {
-  try {
-    writeFileSync(AGY_COOLDOWN_FILE, JSON.stringify({ until: Date.now() + AGY_COOLDOWN_MS, reason, at: new Date().toISOString() }));
-  } catch {}
-}
-
-/** Key của proxy 9788 (đọc từ .agents/state/gemini-provider.env, không in ra log). */
-function localLlmKey() {
-  if (process.env.ADMIN_API_KEY) return process.env.ADMIN_API_KEY;
-  for (const file of CLOUDCODE_ENV_CANDIDATES) {
-    if (!file || !existsSync(file)) continue;
-    const env = readEnvFile(file);
-    if (env.ADMIN_API_KEY) return env.ADMIN_API_KEY;
-  }
-  return "";
-}
-
-/** Tầng 1: proxy Antigravity 9788 (OpenAI-compatible, 0đ, chạy cùng máy). */
-export async function callProxyLlm(messages, { timeoutMs = 180000, model = LOCAL_LLM_MODEL } = {}) {
-  const key = localLlmKey();
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(new Error(`proxy 9788 timeout ${timeoutMs}ms`)), timeoutMs);
-  try {
-    const res = await fetch(LOCAL_LLM_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", ...(key ? { Authorization: `Bearer ${key}` } : {}) },
-      body: JSON.stringify({ model, messages, temperature: 0.7, max_tokens: 8000, response_format: { type: "json_object" }, stream: false }),
-      signal: controller.signal,
-    });
-    if (!res.ok) return null;
-    const data = await res.json();
-    return data.choices?.[0]?.message?.content || null;
+    const data = JSON.parse(readFileSync(PRONOUNCE_DEFAULTS_PATH, "utf8"));
+    pronounceDefaultsCache = data && typeof data === "object" && !Array.isArray(data)
+      ? Object.fromEntries(Object.entries(data).filter(([w, s]) => String(w).trim() && typeof s === "string" && s.trim()))
+      : {};
   } catch {
-    return null;
-  } finally {
-    clearTimeout(timer);
+    pronounceDefaultsCache = {};
   }
+  return pronounceDefaultsCache;
 }
 
-/** Tầng 3: command-code free (cloud, 0đ) — nhận prompt qua stdin. */
-export function callCommandCodeLlm(messages, { timeoutMs = 180000, model = COMMAND_CODE_MODEL } = {}) {
-  const prompt = messages.map((m) => (m.role === "system" ? `[SYSTEM]\n${m.content}` : m.content)).join("\n\n");
-  return new Promise((resolve) => {
-    let child;
-    try {
-      child = spawn(COMMAND_CODE_BIN, ["-p", "-m", model], { stdio: ["pipe", "pipe", "pipe"] });
-    } catch {
-      return resolve(null);
-    }
-    let stdout = "";
-    const timer = setTimeout(() => {
-      try { child.kill("SIGTERM"); } catch {}
-      resolve(null);
-    }, timeoutMs);
-    child.on("error", () => { clearTimeout(timer); resolve(null); });
-    child.stdout.on("data", (d) => { stdout += d; });
-    child.on("close", (code) => {
-      clearTimeout(timer);
-      resolve(code === 0 ? stdout.trim() || null : null);
-    });
-    try { child.stdin.write(prompt); child.stdin.end(); } catch { resolve(null); }
-  });
+const escapeRegExp = (w) => String(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const WORD_CHAR = String.raw`\p{L}\p{N}\p{M}_`;
+const wholeWordRe = (word, flags = "giu") => new RegExp(`(?<![${WORD_CHAR}])${escapeRegExp(word)}(?![${WORD_CHAR}])`, flags);
+const countWholeWord = (word, text, flags) => (String(text || "").match(wholeWordRe(word, flags)) || []).length;
+
+/** Thuật ngữ có xuất hiện NGUYÊN TỪ trong text không (cùng luật biên với respell của lõi). */
+export function pronounceTermInText(word, text) {
+  const w = String(word || "").trim();
+  if (!w) return false;
+  // Viết tắt ngắn toàn chữ hoa (AI, CPU…) khớp đúng chữ hoa, để "ai" trong câu tiếng Việt
+  // ("ai cũng biết") không bị coi là thuật ngữ.
+  return wholeWordRe(w, /^[A-Z]{2,3}$/.test(w) ? "gu" : "giu").test(String(text || ""));
 }
 
 /**
- * Chuỗi gọi LLM cục bộ: proxy 9788 -> agy CLI -> command-code free.
- * Tên `callGemmaChat` giữ lại để /refine-script và Tier 3 không phải sửa call site, nhưng
- * KHÔNG còn gọi Ollama (Gemma 4 đã gỡ 2026-10-31).
+ * Gộp bảng phát âm: bảng mặc định (CHỈ từ có xuất hiện trong lời đọc) < `pronounce` model trả.
+ * Trả { "<từ y như trong lời đọc>": "<cách đọc tiếng Việt>" }.
+ */
+export function mergePronounce({ text = "", model = {}, defaults = readDefaultPronounce() } = {}) {
+  const out = {};
+  for (const [word, said] of Object.entries(defaults || {})) {
+    const w = String(word || "").trim();
+    const s = String(said || "").trim();
+    if (!w || !s || !pronounceTermInText(w, text)) continue;
+    // Lõi respell không phân biệt hoa/thường: nếu cùng chữ đó còn xuất hiện viết thường (từ
+    // tiếng Việt "ai", "ram"…) thì bỏ khỏi bảng để giọng đọc không đọc sai cả câu.
+    if (/^[A-Z]{2,3}$/.test(w) && countWholeWord(w, text, "giu") !== countWholeWord(w, text, "gu")) continue;
+    out[w] = s;
+  }
+  for (const [word, said] of Object.entries(model && typeof model === "object" ? model : {})) {
+    const w = String(word || "").trim();
+    const s = typeof said === "string" ? said.trim() : "";
+    if (w && s) out[w] = s;
+  }
+  return out;
+}
+
+/**
+ * Hậu kiểm tất định: đổi ngược chữ phiên âm về chính tả chuẩn trước khi ghi ("oai phai" → "Wi-Fi").
+ * Chỉ đụng giá trị có trong bảng; chấp nhận biến thể gạch nối/khoảng trắng giữa các tiếng.
+ */
+export function revertPhoneticSpelling(text, table = {}) {
+  let out = String(text || "");
+  const pairs = Object.entries(table || {})
+    .map(([word, said]) => [String(word || "").trim(), String(said || "").trim()])
+    .filter(([word, said]) => word.length >= 2 && said.length >= 3)
+    .filter(([word, said]) => word.toLowerCase() !== said.toLowerCase())
+    // Cụm dài trước để "gi-ga-bít mỗi giây" không bị cụm ngắn ăn mất.
+    .sort((a, b) => b[1].length - a[1].length);
+  for (const [word, said] of pairs) {
+    const body = said.split(/[\s-]+/).filter(Boolean).map(escapeRegExp).join(String.raw`[\s-]+`);
+    out = out.replace(new RegExp(`(?<![${WORD_CHAR}])${body}(?![${WORD_CHAR}])`, "giu"), word);
+  }
+  return out;
+}
+
+// Cổng LLM duy nhất (luật anh Long 13/11/2026): deepseek/deepseek-v4.1-flash qua
+// tools/llm/gateway.mjs. Không còn proxy 9788, agy CLI, Cloud LLM hay command-code trực tiếp.
+
+/**
+ * Tên `callGemmaChat` giữ lại để server.mjs / framejam-bridge.mjs / viral-kits-engine.mjs /
+ * test-pipeline-upgrade.mjs không phải sửa call site. Ruột là cổng chung, trả về chuỗi nội dung
+ * (kiểu cũ) hoặc null khi cổng lỗi.
  */
 export async function callGemmaChat(messages, opts = {}) {
-  const sys = messages.filter((m) => m.role === "system").map((m) => m.content).join("\n\n");
-  const usr = messages.filter((m) => m.role !== "system").map((m) => m.content).join("\n\n");
-  const got = await callProxyLlm(messages, opts);
-  if (got) return got;
-  if (existsSync(AGY_PATH) && !agyCooldownActive()) {
-    const viaAgy = await callAgyLlm(sys, usr, { timeoutMs: opts.timeoutMs || 90000 });
-    if (viaAgy) return viaAgy;
-  }
-  return callCommandCodeLlm(messages, opts);
-}
-
-/* ------------- Multi-tier LLM: cloud (paid / Cloud Code) → agy (free) → Ollama ------------- */
-export const CLOUD_LLM_PROVIDER = process.env.CLOUD_LLM_PROVIDER || "";
-export const CLOUD_LLM_API_KEY = process.env.CLOUD_LLM_API_KEY || "";
-export const CLOUD_LLM_MODEL = process.env.CLOUD_LLM_MODEL || "";
-export const CLOUD_LLM_BASE_URL = process.env.CLOUD_LLM_BASE_URL || "";
-
-const CLOUD_BASES = {
-  openai: "https://api.openai.com/v1",
-  openrouter: "https://openrouter.ai/api/v1",
-  anthropic: "https://api.anthropic.com/v1",
-  gemini: "https://generativelanguage.googleapis.com/v1beta",
-  google: "https://generativelanguage.googleapis.com/v1beta",
-};
-
-// The machine already runs a free Cloud Code (Gemini/Antigravity) OpenAI-compatible proxy.
-// `.agents/state/gemini-provider.env` holds PROXY_BASE_URL + ADMIN_API_KEY, so the cloud tier
-// is usable with zero extra setup; explicit CLOUD_LLM_* env still wins when provided.
-const APP_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
-const CLOUDCODE_ENV_CANDIDATES = [
-  process.env.GEMINI_PROVIDER_ENV,
-  path.join(APP_ROOT, ".agents/state/gemini-provider.env"),
-  path.join(os.homedir(), ".dsh/state/gemini-provider.env"),
-].filter(Boolean);
-
-function readEnvFile(file) {
   try {
-    const env = {};
-    for (const line of readFileSync(file, "utf8").split("\n")) {
-      const m = line.match(/^\s*([A-Za-z0-9_]+)\s*=\s*(.*?)\s*$/);
-      if (m) env[m[1]] = m[2].replace(/^["']|["']$/g, "").trim();
-    }
-    return env;
+    const res = await chat({
+      caller: opts.caller || "simple-draft",
+      messages,
+      json: opts.json ?? true,
+      // Đường viết kịch bản truyền 12000 (xem DRAFT_MAX_TOKENS); caller khác giữ 8000 như cũ.
+      maxTokens: Number(opts.maxTokens) > 0 ? Number(opts.maxTokens) : 8000,
+      timeoutMs: opts.timeoutMs ?? 180000,
+      attempts: 2,
+    });
+    return res.ok ? res.text : null;
   } catch {
-    return {};
+    return null;
   }
-}
-
-/**
- * Resolve the cloud engine config:
- *   1. explicit CLOUD_LLM_PROVIDER / CLOUD_LLM_API_KEY / CLOUD_LLM_MODEL (paid or any provider),
- *   2. else the local Cloud Code provider discovered from `.agents/state/gemini-provider.env`
- *      (free Gemini via Antigravity → OpenAI-compatible proxy).
- * Returns null when neither exists, so callCloudLlm() is skipped and agy → Ollama still run.
- */
-export function detectCloudLlmConfig() {
-  // Escape hatch: force the local Ollama/Gemma tier (used to compare engines offline).
-  if (process.env.CLOUD_LLM_DISABLE === "1") return null;
-  const provider = String(CLOUD_LLM_PROVIDER || "").trim().toLowerCase();
-  if (provider && CLOUD_LLM_API_KEY && CLOUD_LLM_MODEL) {
-    const base = CLOUD_LLM_BASE_URL || CLOUD_BASES[provider] || "";
-    if (base) return { provider, base, key: CLOUD_LLM_API_KEY, model: CLOUD_LLM_MODEL, source: "env", fallbackModels: [] };
-  }
-  for (const file of CLOUDCODE_ENV_CANDIDATES) {
-    if (!existsSync(file)) continue;
-    const env = readEnvFile(file);
-    const base = env.PROXY_BASE_URL || env.CLOUD_LLM_BASE_URL;
-    const key = env.ADMIN_API_KEY || env.CLOUD_LLM_API_KEY;
-    if (!base || !key) continue;
-    return {
-      provider: "openai",
-      base: `${base.replace(/\/$/, "")}/v1`,
-      key,
-      model: process.env.CLOUD_LLM_MODEL || env.CLOUD_LLM_MODEL || "gemini-2.5-flash",
-      source: `cloudcode:${path.basename(file)}`,
-      // Some Antigravity model ids answer with empty content / quota errors; lite is the last resort.
-      fallbackModels: ["gemini-3.1-flash-lite"],
-    };
-  }
-  return null;
-}
-
-export function cloudLlmConfigured() {
-  return Boolean(detectCloudLlmConfig());
-}
-
-async function callCloudEndpoint(cfg, model, systemPrompt, userPrompt, timeoutMs) {
-  const provider = cfg.provider;
-  const base = cfg.base;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(new Error(`cloud LLM timeout after ${timeoutMs}ms`)), timeoutMs);
-  try {
-    let url;
-    let headers = { "Content-Type": "application/json" };
-    let body;
-    if (provider === "anthropic") {
-      url = `${base.replace(/\/$/, "")}/messages`;
-      headers = { ...headers, "x-api-key": cfg.key, "anthropic-version": "2023-06-01" };
-      body = { model, max_tokens: 2000, temperature: 0.7, system: systemPrompt, messages: [{ role: "user", content: userPrompt }] };
-    } else if (provider === "gemini" || provider === "google") {
-      url = `${base.replace(/\/$/, "")}/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(cfg.key)}`;
-      body = {
-        system_instruction: { parts: [{ text: systemPrompt }] },
-        contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-        generationConfig: { temperature: 0.7, responseMimeType: "application/json" },
-      };
-    } else {
-      // openai | openrouter | openai-compatible (Cloud Code proxy included)
-      url = `${base.replace(/\/$/, "")}/chat/completions`;
-      headers = { ...headers, Authorization: `Bearer ${cfg.key}` };
-      body = {
-        model,
-        temperature: 0.7,
-        max_tokens: 8000,
-        // The Cloud Code proxy truncates long JSON answers (~100 tokens) unless JSON mode is set.
-        response_format: { type: "json_object" },
-        messages: [
-          { role: "system", content: systemPrompt },
-          { role: "user", content: userPrompt },
-        ],
-      };
-    }
-    const res = await fetch(url, { method: "POST", headers, body: JSON.stringify(body), signal: controller.signal });
-    if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}`);
-    const data = await res.json();
-    if (provider === "anthropic") {
-      const parts = Array.isArray(data.content) ? data.content : [];
-      return parts.filter((p) => p?.type === "text").map((p) => p.text).join("") || null;
-    }
-    if (provider === "gemini" || provider === "google") {
-      const parts = data.candidates?.[0]?.content?.parts || [];
-      return parts.map((p) => p.text || "").join("") || null;
-    }
-    return data.choices?.[0]?.message?.content || null;
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-/**
- * Call a cloud LLM (OpenAI-compatible / OpenRouter / Anthropic / Google Gemini / Cloud Code).
- * Never throws: returns null when not configured or on any network/quota error, so the
- * caller falls back to the next tier (agy → local Ollama).
- */
-export async function callCloudLlm(systemPrompt, userPrompt, { timeoutMs = 120000, model } = {}) {
-  const cfg = detectCloudLlmConfig();
-  if (!cfg) return null;
-  const models = [...new Set([model || cfg.model, ...(cfg.fallbackModels || [])].filter(Boolean))];
-  for (const candidate of models) {
-    try {
-      const content = await callCloudEndpoint(cfg, candidate, systemPrompt, userPrompt, timeoutMs);
-      if (content && content.trim()) return content;
-      console.warn(`[cloud-llm] ${candidate} trả về rỗng, thử model kế tiếp`);
-    } catch (err) {
-      console.warn(`[cloud-llm] ${candidate}: ${err.message}`);
-    }
-  }
-  return null;
 }
 
 /**
@@ -454,6 +494,9 @@ export function parseGemmaJson(raw) {
 /**
  * System prompt for Unified Editorial & Hook generation.
  */
+// Trí tuệ học hỏi từng ngày: bơm bài học + điểm YouTube Public vào system prompt.
+import { injectLearning } from "./intelligence-ledger.mjs";
+
 export function getDraftSystemPrompt(kit = "farm", intent = "knowledge", opts = {}) {
   const ctaGuidance = intent === "sales"
     ? "Cảnh cuối gắn CTA mua hàng / đặt hàng / nhắn tin một cách tự nhiên."
@@ -479,6 +522,7 @@ Xuất DUY NHẤT một JSON hợp lệ, KHÔNG suy nghĩ, KHÔNG giải thích,
     "selection_reason": "Lý do chọn ngắn gọn"
   },
   "title": "Tiêu đề video dưới 30 ký tự",
+  "pronounce": { "Wi-Fi": "oai phai", "CapCut": "cáp cắt" },
   "scenes": [
     {
       "id": "s01",
@@ -507,8 +551,11 @@ QUY TẮC BIÊN TẬP BẮT BUỘC:
    Sai kiểu máy dịch: "Vật liệu sẽ bị vỡ do thiếu thông số chính xác." → Đúng kiểu người nói: "Chỉnh sai một chút là lớp in nứt, đổ cả tiếng công."
 3. SỐ LIỆU (mandatory_specs): mọi giá tiền/thông số NGƯỜI DÙNG ĐƯA phải xuất hiện trong voiceover, ít nhất 75% (bắt buộc có giá + thông số chính). TUYỆT ĐỐI KHÔNG bịa thêm con số/claim không có trong đề (không "gấp ba lần", không "230 độ C", không thêm giá khác).
 4. TÁCH voiceover (lời đọc, 8–11 từ, văn nói) và on_screen_text (3–6 từ khoá đắt, < 40 ký tự, KHÔNG chép nguyên voiceover). ĐỘ DÀI TÍNH THEO SỐ TỪ SAU KHI ĐỌC: "65W" = 4 từ ("sáu mươi lăm oát"), "350k" = 6 từ ("ba trăm năm mươi nghìn đồng"), "0.02mm" = 6 từ. Trần cứng là 15 từ sau khi đọc, nên câu chứa 1 giá + 1 thông số chỉ được thêm 4–5 từ khác. Ví dụ ĐÚNG: "GaN 65W giá 350k, sạc gọn." (14 từ).
+   Mỗi cảnh phải có on_screen_text RIÊNG, cụ thể theo đúng nội dung cảnh đó (tên nhân vật/sự kiện/con số/đối tượng). CẤM chữ chung chung: "Chi tiết", "Tổng quan", "Nội dung", "Phần N", "Giới thiệu".
 5. SỐ ĐỌC: cứ viết ĐÚNG con số gốc như đề (350k, 65W, 0.02mm, 300mm/s, 16GB); hệ thống tự đọc số hộ bạn. KHÔNG tự đổi số sang chữ (đừng viết "ba trăm năm mươi nghìn đồng", đừng viết "mười hai oát"), KHÔNG đổi đơn vị (đừng viết "oát" thay "W"), KHÔNG bịa thông số không có trong đề.
-6. CTA: ${ctaGuidance}
+6. CHỮ HIỂN THỊ GIỮ CHÍNH TẢ CHUẨN (bắt buộc): "voiceover" và "on_screen_text" viết ĐÚNG tên riêng/thuật ngữ/số y như đề — "Wi-Fi 7", "Wi-Fi 6", "AI", "CapCut", "9,6 Gbps", "320 MHz". TUYỆT ĐỐI KHÔNG phiên âm vào hai trường đó (cấm "oai phai", "ây ai", "cáp cắt", "chín phẩy sáu"). Cách đọc tiếng Việt chỉ đặt ở trường "pronounce" cấp gốc JSON: { "<thuật ngữ y như trong lời đọc>": "<cách đọc tiếng Việt>" } — chỉ cho tên riêng/viết tắt/ký hiệu dễ đọc sai; không có thì để {}.
+7. CTA: ${ctaGuidance}
+${getKitViralPromptBlock(kit)}
 
 VÍ DỤ MẪU 1 — QUẢNG CÁO SO SÁNH (điểm 10/10, mỗi cảnh đọc dưới 15 từ):
 Đề: so sánh sạc GaN 65W 3 cổng giá 350k với sạc thường 20W 1 cổng giá 180k khi đi công tác.
@@ -524,8 +571,36 @@ VÍ DỤ MẪU 2 — GIẢI THÍCH KỸ THUẬT (điểm 10/10, mỗi cảnh đ�
 - Cảnh 3: "Sai số 0.02mm đủ làm mối ghép không khít."
 - Cảnh 4: "Cuộn 1kg giá 280k, in êm. Lưu nhé."`;
 
-  if (!opts?.shortform) return basePrompt;
-  return `${basePrompt}
+  // Bơm bài học gần nhất + điểm YouTube Public của kit (nếu có sổ não) trước khi trả về.
+  const withLearning = (prompt) => injectLearning(prompt, { kitId: kit });
+  // Chủ đề kể chuyện/hoài niệm/nhân vật: nhịp kể thay khung "vấn đề → nguyên nhân → lợi ích".
+  // Khung bán hàng bị ép lên chủ đề này đẩy LLM bịa góc (14/11: "Cất Hesman sai chỗ…").
+  const rhythmRule = opts?.story
+    ? `
+
+NHỊP KỂ CHUYỆN (THAY khung 4–5 cảnh nhân quả ở trên — chủ đề này không bán hàng, không giải thích kỹ thuật):
+- Cảnh 1 HOOK: một chi tiết cụ thể gây tò mò (mốc thời gian, con số, tên nhân vật) — câu hook ≤ 12 từ.
+- Cảnh 2 BỐI CẢNH: ai, khi nào, ở đâu — đúng 1 chi tiết thật.
+- Cảnh giữa CHI TIẾT BẤT NGỜ: lấy từ SỰ THẬT CÓ NGUỒN; không có nguồn thì kể cảm xúc, TUYỆT ĐỐI không bịa mốc/số/tên.
+- Cảnh cuối CẢM XÚC/KẾT: đọng lại một cảm xúc hoặc câu hỏi; CTA nhẹ (lưu video / theo dõi).
+- KHÔNG ép "nguyên nhân gốc", "lợi ích", "giá tiền" lên chủ đề kể chuyện.`
+    : "";
+  // Khi có ngân sách chữ (draftBudget): trần 8–11 từ/cảnh ở trên là của short-form cũ và làm
+  // video ngắn hơn thời lượng kit. Khối này nói rõ luật mới thay thế, không xoá luật cũ.
+  const lengthRule = opts?.budget
+    ? `
+
+LUẬT ĐỘ DÀI THEO THỜI LƯỢNG KIT (thay cho trần 8–11 từ/cảnh và khung 4–5 cảnh ở trên):
+- Đúng ${opts.budget.sceneCount} cảnh, tổng lời đọc khoảng ${opts.budget.wordsTotal} từ (~${opts.budget.secondsPerScene} s/cảnh).
+- Mỗi cảnh ${opts.budget.wordsPerScene[0]}–${opts.budget.wordsPerScene[1]} từ, viết thành 1–2 CÂU NGẮN (mỗi câu ≤ 15 từ), chấm/phẩy rõ để giọng đọc ngắt nghỉ.
+- Câu hook (câu đầu cảnh 1) ≤ 12 từ, có tín hiệu mồi: con số, mất mát/sai lầm, đối lập, hoặc câu hỏi lựa chọn. Đếm cả từ đọc ra từ số: "8GB" đọc thành "tám gi-ga-bai" là 2 từ.
+- Tổng từ cả kịch bản phải nằm trong ${Math.round(opts.budget.wordsTotal * 0.8)}–${Math.round(opts.budget.wordsTotal * 1.25)} từ (đếm trên câu viết, trước khi số được đọc thành chữ).
+- Câu ngắn, nhiều câu — KHÔNG kéo dài một câu cho đủ chữ. Không thêm câu đệm vô nghĩa.`
+    : "";
+
+  if (!opts?.shortform) return withLearning(basePrompt + rhythmRule + lengthRule);
+  return withLearning(`${basePrompt}
+${rhythmRule}
 
 LUẬT HOOK 30% (video mồi) — BẮT BUỘC:
 - Người xem chỉ quan tâm ~30% vẫn phải dừng lướt. Cảnh 1 là "video mồi": hình ảnh/câu nói cụ thể (con số, mất tiền, sai lầm, đối lập, câu hỏi lựa chọn) — đứng một mình vẫn hiểu, không đòi kiến thức nền, không hỏi lại đề bài.
@@ -533,7 +608,7 @@ LUẬT HOOK 30% (video mồi) — BẮT BUỘC:
 - Hook ≤ 12 từ; chữ màn hình hook ≤ 5 từ, đọc được khi không bật tiếng.
 - Cấu trúc 60–90s MỘT LUẬN ĐỀ duy nhất: Hook mồi (0–3s) → Luận đề → Luận điểm 1 + bằng chứng → Luận điểm 2 → Phản biện/nuance → Khung quyết định → CTA. Không nhồi nhiều luận đề.
 - Cứ 7–10s phải có re-hook (con số mới, đối lập, câu hỏi tu từ, đổi hình); không cảnh nào quá 10s.
-- Mỗi voiceover 8–12 từ; không tính thời gian chết (logo/intro/subscribe).`;
+- Mỗi voiceover 8–12 từ; không tính thời gian chết (logo/intro/subscribe).${lengthRule}`);
 }
 
 /**
@@ -541,33 +616,73 @@ LUẬT HOOK 30% (video mồi) — BẮT BUỘC:
  * A bare "write N scenes from this" made small local models copy the question back
  * instead of explaining it, and skip the closing CTA.
  */
-export function buildDraftUserPrompt({ kit, intent, sceneCount, prompt, feedback = "", mandatoryTokens = [], plan = null }) {
+/**
+ * Khối sự thật có nguồn (data/research.json) để nhét vào user prompt.
+ * Có facts: chỉ được dùng facts + câu người dùng. Không fact: cấm nêu số liệu/chi tiết không chắc.
+ */
+export function buildResearchPromptBlock(research) {
+  const facts = Array.isArray(research?.facts)
+    ? research.facts.filter((f) => f && String(f.text || "").trim())
+    : [];
+  if (!facts.length) {
+    return `SỰ THẬT CÓ NGUỒN: không có. Đây là video kể chuyện/cảm xúc: TUYỆT ĐỐI KHÔNG nêu số liệu, năm, tên riêng hay chi tiết cụ thể nào ngoài câu người dùng; không suy đoán, không bịa.`;
+  }
+  const lines = facts.slice(0, 8).map((f) => `- ${String(f.text).trim()} — Nguồn: ${String(f.source?.title || f.source?.url || "nguồn đã đọc").trim()}`);
+  const unknownNote = research?.unknown
+    ? `\n- Phần chưa có trong danh sách trên là chưa chắc: viết theo lối kể chuyện/cảm xúc, KHÔNG nêu số liệu hay chi tiết không chắc.`
+    : "";
+  return `SỰ THẬT CÓ NGUỒN (chỉ được dùng những điều dưới đây hoặc điều người dùng nói; không bịa thêm):
+${lines.join("\n")}
+- Số liệu, năm, tên riêng và mọi khẳng định cụ thể CHỈ được lấy từ danh sách này hoặc từ câu người dùng.${unknownNote}
+- GIỮ TỪ GIỚI HẠN: sự thật nào có "khoảng", "gần", "lên đến", "tối đa", "hơn", "có lúc", "một số", "có thể"… thì lời đọc, chữ trên màn hình và chữ trên bảng nhắc tới con số hay ý đó PHẢI giữ từ đó. Ví dụ nguồn "Wi-Fi 7 lên đến 46 Gbps": lời đọc "Wi-Fi 7 lên đến 46 Gbps", màn hình/bảng "Tối đa 46 Gbps" (sai: "Wi-Fi 7 chạm 46 Gbps"). Không biến con số tối đa/lý thuyết thành con số chắc chắn.
+- KHÔNG ĐỔI VIỆC: tính năng, số liệu của tên nào chỉ gán cho đúng tên đó; giữ đúng động từ của nguồn (nguồn "hỗ trợ chỉnh sửa video 4K" thì không viết "xuất video 4K").
+- KHÔNG THÊM KHẲNG ĐỊNH: không tự thêm "không cần…", "luôn", "duy nhất", "mọi", "tốt nhất", chi tiết cấu tạo hay con số mà danh sách trên không có. Lựa chọn chưa có sự thật riêng (vd "AI editor") thì chỉ nói điều người dùng đã nêu hoặc nhận định chung có rào ("thường", "tuỳ công cụ"), không mượn tính năng của tên khác. Nguồn nêu ví dụ ("các thiết bị như smartphone, laptop") thì giữ chữ "như", không đổi thành "mọi máy", "khắp nơi", "ai cũng".`;
+}
+
+export function buildDraftUserPrompt({ kit, intent, sceneCount, prompt, feedback = "", mandatoryTokens = [], plan = null, factsBlock = "", budget = null, story = false, sellerOutline = null }) {
   const outline = [];
   if (plan?.beats?.length) {
     outline.push(`LUẬT 30%: hook phải giữ được người xem chỉ quan tâm ~30% (video mồi) — đứng một mình vẫn hiểu, không đòi kiến thức nền, không hỏi lại đề bài.`);
     plan.beats.forEach((b) => {
       outline.push(`- ${b.label} — ${b.scenes} cảnh (${b.fromSec}–${b.toSec}s): ${SHORTFORM_BEAT_GUIDE[b.id] || ""}`);
     });
-    outline.push(`- Tổng cộng ${plan.sceneCount} cảnh, đọc khoảng ${plan.runtime}s (~${plan.targetWords} từ). Cảnh 1 dùng selected_hook; cảnh cuối là CTA.`);
+    outline.push(`- Tổng cộng ${plan.sceneCount} cảnh, đọc khoảng ${plan.runtime}s (~${budget?.wordsTotal ?? plan.targetWords} từ). Cảnh 1 dùng selected_hook; cảnh cuối là CTA.`);
+  } else if (story) {
+    // Nhịp kể cho chủ đề kể chuyện/hoài niệm/nhân vật: hook → bối cảnh → chi tiết bất ngờ → cảm xúc.
+    outline.push(`- Cảnh 1 (HOOK): một chi tiết cụ thể gây tò mò (mốc thời gian, con số, tên nhân vật), ≤ 12 từ.`);
+    if (sceneCount >= 2) outline.push(`- Cảnh 2 (BỐI CẢNH): ai, khi nào, ở đâu — đúng 1 chi tiết thật.`);
+    const surprises = Math.max(0, sceneCount - 3);
+    for (let i = 0; i < surprises; i++) {
+      outline.push(`- Cảnh ${i + 3} (CHI TIẾT BẤT NGỜ): một chi tiết thật lấy từ SỰ THẬT CÓ NGUỒN; không có nguồn thì kể cảm xúc, KHÔNG bịa mốc/số/tên.`);
+    }
+    if (sceneCount >= 3) outline.push(`- Cảnh ${sceneCount} (CẢM XÚC/KẾT): đọng lại một cảm xúc hoặc câu hỏi; CTA nhẹ (lưu video/theo dõi).`);
+    if (budget) outline.push(`- Tổng lời đọc khoảng ${budget.wordsTotal} từ cho ${sceneCount} cảnh (~${budget.secondsPerScene} s/cảnh).`);
   } else {
-    outline.push(`- Cảnh 1 (hook): câu móc 3 giây, KHÔNG phải câu hỏi lặp lại đề bài.`);
-    const middle = Math.max(0, sceneCount - 2);
-    for (let i = 0; i < middle; i++) {
-      const idx = i + 2;
-      if (intent === "knowledge") {
-        if (i === 0) outline.push(`- Cảnh ${idx}: NGUYÊN NHÂN gốc — cơ chế/vật lý đằng sau hiện tượng.`);
-        else if (i === 1) outline.push(`- Cảnh ${idx}: SỐ LIỆU so sánh — nêu con số cụ thể (ví dụ nhiệt độ mềm/chuyển thuỷ tinh) để chứng minh.`);
-        else outline.push(`- Cảnh ${idx}: HỆ QUẢ thực tế khi chọn sai.`);
-      } else {
-        outline.push(`- Cảnh ${idx}: lợi ích/đặc điểm bán hàng cụ thể.`);
+    if (Array.isArray(sellerOutline) && sellerOutline.length) {
+      outline.push(...sellerOutline);
+    } else {
+      outline.push(`- Cảnh 1 (hook): câu móc 3 giây, KHÔNG phải câu hỏi lặp lại đề bài.`);
+      const middle = Math.max(0, sceneCount - 2);
+      for (let i = 0; i < middle; i++) {
+        const idx = i + 2;
+        if (intent === "knowledge") {
+          if (i === 0) outline.push(`- Cảnh ${idx}: NGUYÊN NHÂN gốc — cơ chế/vật lý đằng sau hiện tượng.`);
+          else if (i === 1) outline.push(`- Cảnh ${idx}: SỐ LIỆU so sánh — nêu con số cụ thể (ví dụ nhiệt độ mềm/chuyển thuỷ tinh) để chứng minh.`);
+          else outline.push(`- Cảnh ${idx}: HỆ QUẢ thực tế khi chọn sai.`);
+        } else {
+          outline.push(`- Cảnh ${idx}: lợi ích/đặc điểm bán hàng cụ thể.`);
+        }
+      }
+      if (sceneCount >= 2) {
+        outline.push(`- Cảnh ${sceneCount} (cuối): kết luận hành động được + CTA ${intent === "sales" ? "đặt mua" : "lưu video"}.`);
       }
     }
-    if (sceneCount >= 2) {
-      outline.push(`- Cảnh ${sceneCount} (cuối): kết luận hành động được + CTA ${intent === "sales" ? "đặt mua" : "lưu video"}.`);
+    if (budget) {
+      outline.push(`- Tổng lời đọc khoảng ${budget.wordsTotal} từ cho ${sceneCount} cảnh (~${budget.secondsPerScene} s/cảnh).`);
     }
   }
 
-  const dataRule = intent === "knowledge"
+  const dataRule = intent === "knowledge" && !story
     ? `\nYÊU CẦU NỘI DUNG: Đây là video kiến thức. BẮT BUỘC giải thích cơ chế và nêu ÍT NHẤT MỘT con số kỹ thuật cụ thể (nhiệt độ, thông số) trong phần thân. TUYỆT ĐỐI KHÔNG lặp lại nguyên câu hỏi của người dùng thành nội dung cảnh.
 
 VÍ DỤ MẪU VỀ VĂN PHONG (chỉ bắt chước cách viết + cách nêu số, KHÔNG chép nội dung):
@@ -577,7 +692,12 @@ VÍ DỤ MẪU VỀ VĂN PHONG (chỉ bắt chước cách viết + cách nêu s
     : "";
 
   const retryRule = feedback
-    ? `\nLƯU Ý SỬA LỖI LẦN TRƯỚC: ${feedback}.
+    ? budget
+      ? `\nLƯU Ý SỬA LỖI LẦN TRƯỚC: ${feedback}.
+- Giữ đúng ngân sách: tổng ~${budget.wordsTotal} từ, mỗi cảnh ${budget.wordsPerScene[0]}–${budget.wordsPerScene[1]} từ, chia thành câu ngắn (mỗi câu ≤ 15 từ).
+- Câu hook (câu đầu cảnh 1) ≤ 12 từ, tính cả từ đọc ra từ số.
+- KHÔNG rút cảnh xuống 7–9 từ: video sẽ ngắn hơn thời lượng đặt.`
+      : `\nLƯU Ý SỬA LỖI LẦN TRƯỚC: ${feedback}.
 - Rút mỗi voiceover còn 7–9 từ GỐC. Đếm theo SỐ TỪ SAU KHI ĐỌC: "65W" = 4 từ, "350k" = 6 từ, "0.02mm" = 6 từ.
 - Câu chứa cả giá và công suất chỉ được thêm tối đa 4 từ khác. Ví dụ ĐÚNG: "GaN 65W giá 350k, sạc gọn."`
     : "";
@@ -589,17 +709,31 @@ VÍ DỤ MẪU VỀ VĂN PHONG (chỉ bắt chước cách viết + cách nêu s
 - Giữ đúng giá trị như đề (350k, 65W, 0.02mm…); hệ thống sẽ đọc số hộ bạn.`
     : "";
 
+  // Hợp đồng "board" (bảng hình) chỉ dạy cho 2 kit có bộ dựng bảng: tech + option-compare.
+  const boardSpec = boardPromptSpec(kit, { sceneCount });
+  const boardBlock = boardSpec ? `\n\n${boardSpec}` : "";
+  // Kit option-compare: đề bài đã nêu đúng 3–4 lựa chọn thì chốt danh sách đó, không cho LLM bịa thêm.
+  const listedNames = kit === "option-compare" ? listedOptions(prompt) : [];
+  const listedBlock = listedNames.length >= 3 && listedNames.length <= 4
+    ? `\n\nNgười dùng đã nêu đúng ${listedNames.length} lựa chọn: ${listedNames.join(", ")}. Chỉ so sánh đúng các lựa chọn này theo thứ tự đó, KHÔNG thêm lựa chọn khác; "options" dùng đúng các tên này.`
+    : "";
+
   return `Viết kịch bản video dọc ${sceneCount} cảnh cho bộ dựng "${kit}".
 
 Dàn cảnh bắt buộc:
 ${outline.join("\n")}
 
 Đề bài người dùng: ${prompt}${mandatoryRule}${dataRule}${retryRule}
-
+${factsBlock ? `\n${factsBlock}\n` : ""}
 Ràng buộc kỹ thuật khi xuất JSON:
-- Mỗi "voiceover": 8–11 từ (TUYỆT ĐỐI không quá 11 từ; đếm trên câu viết gốc, trước khi số được đọc thành chữ).
+${budget
+    ? `- Tổng "voiceover" của cả video khoảng ${budget.wordsTotal} từ (chấp nhận ${Math.round(budget.wordsTotal * 0.8)}–${Math.round(budget.wordsTotal * 1.25)} từ).
+- Mỗi "voiceover": ${budget.wordsPerScene[0]}–${budget.wordsPerScene[1]} từ, viết thành 1–2 câu ngắn, mỗi câu ≤ 15 từ, có dấu chấm/phẩy để ngắt nghỉ.
+- Câu ngắn, nhiều câu — không kéo dài một câu cho đủ chữ; không thêm câu đệm vô nghĩa.`
+    : `- Mỗi "voiceover": 8–11 từ (TUYỆT ĐỐI không quá 11 từ; đếm trên câu viết gốc, trước khi số được đọc thành chữ).`}
 - Mỗi "on_screen_text": 3–6 từ, dưới 40 ký tự, KHÔNG trùng nguyên văn voiceover.
-- Trả về đúng ${sceneCount} phần tử trong "scenes".`;
+- "voiceover"/"on_screen_text" giữ ĐÚNG chính tả thương hiệu, thuật ngữ, số (Wi-Fi 7, AI, CapCut, 9,6 Gbps); KHÔNG phiên âm vào đó. Cách đọc tiếng Việt để ở trường gốc "pronounce": { "<thuật ngữ y như trong lời đọc>": "<cách đọc>" }; không có thuật ngữ khó đọc thì "pronounce": {}.
+- Trả về đúng ${sceneCount} phần tử trong "scenes".${boardBlock}${listedBlock}`;
 }
 
 /**
@@ -636,16 +770,21 @@ const CUT_DANGLING = new Set([
 // Adverbs that add no information and can be dropped before cutting real content.
 const INTENSIFIER_WORDS = new Set(["cực", "rất", "quá", "khá", "hơi", "thực", "sự", "vô", "cùng", "lắm", "thật"]);
 
-export function cleanSpokenLine(text) {
+export function cleanSpokenLine(text, { maxWords = 0, display = false } = {}) {
   let s = cleanText(text);
   // Remove parenthesized or bracketed stage directions e.g. (Hình ảnh cận cảnh...)
   s = s.replace(/\([^)]*\)/g, "").replace(/\[[^\]]*\]/g, "");
+  // maxWords: trần từ cho CẢ cảnh theo ngân sách thời lượng (draftBudget). Không truyền thì giữ
+  // hành vi cũ (13–14 từ/cảnh) cho đường fallback và các ca đơn cảnh.
+  const sceneCap = Number(maxWords) > 0 ? Math.round(Number(maxWords)) : 0;
+  const spokenLimit = sceneCap ? sceneCap + 2 : 15;
 
   // A 2-sentence line that overflows the word budget must lose the WHOLE trailing sentence,
   // never the last word of sentence 2 ("…Lưu lại để dùng lần" [sau]). Numbers inflate when
   // spoken ("65W" → 3 words), so measure the spoken projection here, not only the raw words.
+  // Có ngân sách thì KHÔNG gộp về câu đầu: cảnh được phép 1–2 câu ngắn.
   const sentenceParts = s.split(/(?<=[.!?])\s+/).map((p) => p.trim()).filter(Boolean);
-  if (sentenceParts.length >= 2) {
+  if (!sceneCap && sentenceParts.length >= 2) {
     const spokenFull = countWords(normalizeSpokenNumbers(s));
     if (spokenFull > 14 || s.split(/\s+/).filter(Boolean).length > 14) {
       const head = sentenceParts[0].replace(/[.!?]+$/, "").trim();
@@ -658,7 +797,7 @@ export function cleanSpokenLine(text) {
   // Shorten on the RAW wording: later "65W" becomes 3 spoken words ("sáu mươi lăm oát"),
   // so measuring after normalization would cut a sentence that was already short enough.
   let rawWords = s.split(/\s+/).filter(Boolean);
-  let limit = hasSpecTokens(s) ? 14 : 13;
+  let limit = sceneCap || (hasSpecTokens(s) ? 14 : 13);
   if (rawWords.length > limit) {
     let words = rawWords;
     // 1. Prefer removing filler words over cutting content.
@@ -680,16 +819,16 @@ export function cleanSpokenLine(text) {
 
   // Numbers inflate when spoken ("65W" → 3 words, "350k" → 5), so trim the RAW line before
   // normalizing: first drop intensifiers, then keep the largest prefix whose SPOKEN form fits
-  // 15 words. This keeps a number phrase intact instead of snipping its last word later.
-  if (countWords(normalizeSpokenNumbers(s)) > 15) {
+  // the spoken limit. This keeps a number phrase intact instead of snipping its last word later.
+  if (countWords(normalizeSpokenNumbers(s)) > spokenLimit) {
     const lean = s.split(/\s+/).filter((w) => !INTENSIFIER_WORDS.has(w.toLowerCase())).join(" ");
-    if (countWords(normalizeSpokenNumbers(lean)) <= 15 && countWords(lean) >= 5) s = lean;
+    if (countWords(normalizeSpokenNumbers(lean)) <= spokenLimit && countWords(lean) >= 5) s = lean;
   }
-  if (countWords(normalizeSpokenNumbers(s)) > 15) {
+  if (countWords(normalizeSpokenNumbers(s)) > spokenLimit) {
     const words = s.split(/\s+/).filter(Boolean);
     let best = 5;
     for (let k = words.length - 1; k >= 5; k--) {
-      if (countWords(normalizeSpokenNumbers(words.slice(0, k).join(" "))) <= 15) { best = k; break; }
+      if (countWords(normalizeSpokenNumbers(words.slice(0, k).join(" "))) <= spokenLimit) { best = k; break; }
     }
     let cut = best;
     for (let k = best; k >= Math.max(5, best - 6); k--) {
@@ -702,6 +841,14 @@ export function cleanSpokenLine(text) {
       cut--;
     }
     s = words.slice(0, Math.max(5, cut)).join(" ");
+  }
+
+  // Chữ hiển thị: KHÔNG phiên âm số/thuật ngữ vào câu (phụ đề phải giữ "Wi-Fi 7", "9,6 Gbps").
+  // Bản đọc cho TTS nằm ở line.say (normalizeSpokenNumbers) + script.json "pronounce".
+  if (display) {
+    let shown = s.trim().replace(/[,;:]+$/, "").trim();
+    if (shown) shown = shown.charAt(0).toUpperCase() + shown.slice(1);
+    return shown;
   }
 
   // Convert numbers, currency, units, phone numbers last so the spoken form is never chopped.
@@ -731,11 +878,8 @@ export function cleanOnScreenLine(text, fallback = "") {
     }
     s = words.slice(0, Math.max(1, cut)).join(" ");
   }
-  if (s.length > 38) {
-    s = s.slice(0, 37).trim();
-    const lastSpace = s.lastIndexOf(" ");
-    if (lastSpace > 12) s = s.slice(0, lastSpace).trim();
-  }
+  // Cắt cứng 37 ký tự cũ có thể rơi giữa từ ("…LÀM QUE"); clipWords bỏ nguyên từ cuối.
+  if (s.length > 38) s = clipWords(s, 38);
   return s.normalize("NFC");
 }
 
@@ -813,10 +957,40 @@ export function resolveSceneType(suggested, fallback, { allowed = FARM_SCENE_TYP
   return mapped && allowed.has(mapped) ? mapped : fallback;
 }
 
-export function farmStoryboard(ids, voiceoverLines = [], onScreenLines = [], media = [], shortTitle = "", price = null, cta = "", hint = "", types = [], clip = false) {
+export function farmStoryboard(ids, voiceoverLines = [], onScreenLines = [], media = [], shortTitle = "", price = null, cta = "", hint = "", types = [], clip = false, factsByScene = null) {
   const typeAt = (i, def) => resolveSceneType(types[i], def, { hasMedia: media.length > 0 });
   const ostAt = (i, fallback) => cleanOnScreenLine(onScreenLines[i] || fallback);
   const pickMedia = (i) => media.length ? media[i % media.length] : null;
+  // Tên người bán nhập là nguồn duy nhất cho chữ dự phòng; trống thì dùng "Sản phẩm".
+  // Các câu khẳng định cũ ("Chuẩn hàng nguyên chất", "Nông sản chọn lọc"...) không có
+  // nguồn nên đã bỏ (duyệt nội dung chặn đúng).
+  const name = String(shortTitle || "").trim();
+  const fallback = name || "Sản phẩm";
+  // Nhãn trên cảnh label: ≤ 26 ký tự, cắt đúng ranh giới từ (không cắt cứng 4 từ).
+  const labelTop = (() => {
+    const up = name.toUpperCase();
+    if (!up) return "SẢN PHẨM";
+    if (up.length <= 26) return up;
+    let out = "";
+    for (const w of up.split(/\s+/)) {
+      const next = out ? `${out} ${w}` : w;
+      if (next.length > 26) break;
+      out = next;
+    }
+    return out || up.slice(0, 26);
+  })();
+  // Dữ kiện người bán → thẻ: tối đa 40 ký tự, cắt đúng ranh giới từ, không thêm "…".
+  const clip40 = (text) => {
+    const s = String(text || "").trim();
+    if (s.length <= 40) return s;
+    let out = "";
+    for (const w of s.split(/\s+/)) {
+      const next = out ? `${out} ${w}` : w;
+      if (next.length > 40) break;
+      out = next;
+    }
+    return out || s.slice(0, 40);
+  };
   // Schema của kit farm (tầng đóng băng): scene "tips" vẽ cards.checklist → {label, items:[{text}]}.
   // Bản cũ ghi {head, rows} nên thẻ ra khung trắng trơn (Gate B bắt được đúng lỗi này).
   const tipsCard = (head, text) => ({ label: head || "", items: text ? [{ text }] : [] });
@@ -831,6 +1005,8 @@ export function farmStoryboard(ids, voiceoverLines = [], onScreenLines = [], med
   const priceFits = String(priceNumber).length <= 5; // 960.000 -> 7 ký tự là quá dài cho badge
 
   const scenes = [];
+  const n = Array.isArray(ids) ? ids.length : 0;
+  if (!n) return { scenes };
   // Có clip quay thật -> cảnh mở màn là clip (Real-to-Motion), câu hook nằm trong banner 20%H
   // để chữ không che mặt/sản phẩm thật (V5 §4.4).
   const hasClip = Boolean(clip);
@@ -838,54 +1014,50 @@ export function farmStoryboard(ids, voiceoverLines = [], onScreenLines = [], med
     id: ids[0],
     type: typeAt(0, "hook"),
     ...(pickMedia(0) ? { bg: pickMedia(0) } : {}),
-    ...(hasClip ? { banner: ostAt(0, "Chuẩn hàng nguyên chất") } : {}),
-    lines: [{ text: ostAt(0, "Chuẩn hàng nguyên chất") }],
+    ...(hasClip ? { banner: ostAt(0, fallback) } : {}),
+    lines: [{ text: ostAt(0, fallback) }],
     // Không gắn pill số điện thoại ở hook: kênh đặt hàng chỉ xuất hiện ở cảnh chốt đơn,
     // còn hook phải là câu mồi (nhồi SĐT ở 2 giây đầu là lạc đề — Gate A bắt).
   });
-  scenes.push({
-    id: ids[1],
-    type: typeAt(1, "label"),
-    // Nhãn trên/label chỉ lấy từ dữ liệu người bán nhập; "NGUYÊN CHẤT"/"CHỌN LỌC" là claim
-    // không có chứng cứ trong facts.md nên đã bỏ (Gate A bắt).
-    top: String(shortTitle || "").toUpperCase().split(/\s+/).slice(0, 4).join(" ") || "SẢN PHẨM",
-    title: ostAt(1, shortTitle || "Nông sản chọn lọc"),
-    bottom: "",
-  });
-  if (ids.length > 2) {
-    if (media.length) {
-      scenes.push({
-        id: ids[2],
-        type: typeAt(2, "photo"),
-        no: "01",
-        photos: [{ src: pickMedia(1), ratio: "4:5" }],
-        tag: ostAt(2, "Hôm nay"),
-        notes: "",
-      });
-    } else {
-      scenes.push({
-        id: ids[2],
-        type: typeAt(2, "tips"),
-        title: "Chất lượng",
-        card: tipsCard("Đặc tính", ostAt(2, "Nguyên liệu tươi sạch")),
-      });
-    }
-  }
-  if (ids.length > 3) {
-    const s3Title = /giá|\d+k|\d+\s*đ/i.test(onScreenLines[3] || "") ? "Giá bán" : "Cách dùng";
-    const s3Head = /giá|\d+k|\d+\s*đ/i.test(onScreenLines[3] || "") ? "Ưu đãi" : "Gọn và dễ";
+  if (n > 1) {
     scenes.push({
-      id: ids[3],
-      type: typeAt(3, "tips"),
-      title: s3Title,
-      card: tipsCard(s3Head, ostAt(3, "Bảo quản dễ dàng")),
+      id: ids[1],
+      type: typeAt(1, "label"),
+      top: labelTop,
+      title: ostAt(1, fallback),
+      bottom: "",
     });
   }
-  if (ids.length > 4) {
+  // Cảnh giữa: chỉ dựng từ dữ kiện người bán nhập, một thẻ = danh sách gạch đầu dòng.
+  for (let i = 2; i <= n - 2; i++) {
+    if (i === 2 && media.length) {
+      scenes.push({
+        id: ids[i],
+        type: typeAt(i, "photo"),
+        no: "01",
+        photos: [{ src: pickMedia(1), ratio: "4:5" }],
+        tag: ostAt(i, fallback),
+        notes: "",
+      });
+      continue;
+    }
+    const rawItems = Array.isArray(factsByScene?.[i]) ? factsByScene[i] : [];
+    const list = rawItems.map((fact) => clip40(fact)).filter(Boolean);
+    const items = list.length ? list : [ostAt(i, fallback)];
+    scenes.push({
+      id: ids[i],
+      type: typeAt(i, "tips"),
+      title: ostAt(i, fallback),
+      card: { label: "", items: items.map((text) => ({ text })) },
+    });
+  }
+  // Cảnh cuối (khi đủ 3 cảnh) là cảnh chốt: giá nếu có, không thì lời mời nhắn tin.
+  if (n >= 3) {
+    const i = n - 1;
     if (price) {
       scenes.push({
-        id: ids[4],
-        type: typeAt(4, "offer"),
+        id: ids[i],
+        type: typeAt(i, "offer"),
         ...(pickMedia(0) ? { bg: pickMedia(0) } : {}),
         // Số thật để renderer đếm lên (vi-VN); không parse được thì giữ nguyên chuỗi.
         price: Number.isFinite(priceNumber) && priceNumber > 0
@@ -899,116 +1071,173 @@ export function farmStoryboard(ids, voiceoverLines = [], onScreenLines = [], med
       });
     } else {
       scenes.push({
-        id: ids[4],
-        type: typeAt(4, "tips"),
-        title: "Liên hệ",
-        card: tipsCard("", ostAt(4, hint || "Nhắn tin đặt hàng")),
+        id: ids[i],
+        type: typeAt(i, "tips"),
+        title: ostAt(i, "Nhắn tin đặt hàng"),
+        card: tipsCard("", hint || ostAt(i, "Nhắn tin đặt hàng")),
       });
     }
-  }
-  while (scenes.length < ids.length) {
-    const idx = scenes.length;
-    scenes.push({
-      id: ids[idx],
-      type: "tips",
-      title: "Chi tiết",
-      card: tipsCard("", ostAt(idx, "Thông tin thêm")),
-    });
   }
   return { scenes };
 }
 
 export function techStoryboard(ids, voiceoverLines = [], onScreenLines = [], title = "", intent = "knowledge") {
-  const ostAt = (i, fallback) => cleanOnScreenLine(onScreenLines[i] || fallback);
-  const n = ids.length;
-  const scenes = [];
-
-  scenes.push({
-    id: ids[0],
-    type: "title",
-    title: ostAt(0, title || "Một ý cần hiểu"),
-    sub: "Tóm tắt nhanh",
-    source: "",
-  });
-
-  for (let i = 1; i < n - 1; i++) {
-    const id = ids[i];
-    if (i === 1) {
-      scenes.push({
-        id,
-        type: "flow",
-        steps: [
-          { label: "01", text: ostAt(1, "Khởi tạo") },
-          { label: "02", text: ostAt(2, "Xử lý") },
-        ],
-      });
-    } else {
-      scenes.push({
-        id,
-        type: "segments",
-        title: "Chi tiết",
-        parts: [{ text: ostAt(i, "Đặc tính kỹ thuật") }],
-      });
-    }
-  }
-
-  if (n > 1) {
-    const lastId = ids[n - 1];
-    const ctaText = intent === "sales" ? "Nhắn tin để nhận tư vấn" : "Lưu video để xem lại";
-    scenes.push({
-      id: lastId,
-      type: "outro",
-      question: ostAt(n - 1, "Bạn thấy thế nào?"),
-      cta: ctaText,
-      credit: "SoKinL Studio",
-    });
-  }
-
-  return { scenes };
+  const scenes = (Array.isArray(ids) ? ids : []).map((id, i) => ({
+    id,
+    voiceover: voiceoverLines[i] || "",
+    on_screen_text: onScreenLines[i] || "",
+  }));
+  const norm = normalizeTechBoard({ scenes, boards: [], title, intent });
+  return { scenes: norm.scenes };
 }
 
 /**
- * Option-compare storyboard: the kit's own scene vocabulary (stack → option… → pick),
- * NOT the farm hook/label/tips cards.
+ * Option-compare storyboard: the kit's own scene vocabulary (stack -> option... -> pick),
+ * NOT the farm hook/label/tips cards. Thân hàm đi qua cùng normalizer với đường LLM.
  */
 export function optionCompareStoryboard(ids, voiceoverLines = [], onScreenLines = [], title = "", intent = "comparison") {
+  const scenes = (Array.isArray(ids) ? ids : []).map((id, i) => ({
+    id,
+    voiceover: voiceoverLines[i] || "",
+    on_screen_text: onScreenLines[i] || "",
+  }));
+  if (!scenes.length) return { options: [], scenes };
+  const norm = normalizeOptionCompareBoard({ scenes, boards: [], options: [], title, intent });
+  return { options: norm.options, scenes: norm.scenes };
+}
+
+/** Từ vựng loại cảnh của kit comic (theme agentvid-motion-comic-hype-9x16). */
+export const COMIC_SCENE_TYPES = ["cover", "stats", "power", "statement", "outro"];
+
+/** Trần ký tự của từ "bùm": khung statement in 190px, quá 14 ký tự là tràn viền. */
+export const COMIC_BOOM_MAX_CHARS = 14;
+
+/** Số từ tối đa của cụm "bùm": 3 từ là hết, dài hơn thì khung không đọc kịp. */
+export const COMIC_BOOM_MAX_WORDS = 3;
+
+/**
+ * Hư từ không được đứng đầu/cuối cụm "bùm".
+ *
+ * VÌ SAO: bản cũ cắt thẳng 2 từ cuối, nên "cắt thủ công hay auto-edit" ra "HAY AUTO-EDIT",
+ * "tốc độ diệt khủng long" bị cắt giữa thành "DIỆT KHỦNG". Cụm in to phải đọc lên là một ý,
+ * không phải mảnh câu gãy.
+ */
+const COMIC_FILLER_WORDS = new Set([
+  "của", "và", "là", "thì", "với", "cho", "mà", "những", "các", "một", "rồi", "để", "khi", "như", "ở",
+  "từ", "đến", "bị", "được", "này", "đó", "kia", "ấy", "nhé", "nha", "ạ", "vậy", "thế", "cũng", "vẫn",
+  "còn", "hay", "hoặc", "đang", "sẽ", "đã", "hơn", "nữa", "chỉ", "mới", "việc", "điều", "cái", "con",
+]);
+
+/** Nhãn panel/số phát hành (#02, PANEL, SỐ 01) là trang trí, không phải nội dung để in "bùm". */
+const COMIC_BADGE_RE = /^(#\d+|#|panel|số|\d+)$/i;
+
+/**
+ * Cụm chữ in to trên khung statement: lấy cụm cuối có nghĩa, không cắt giữa cụm.
+ *
+ * Luật: bỏ dấu câu và nhãn panel ở hai đầu, bỏ hư từ ở hai đầu, rồi gom từ từ cuối lên
+ * tối đa 3 từ / 14 ký tự. Gom theo từ nên không bao giờ ra nửa từ ("DIỆT KHỦNG").
+ */
+export function comicBoomWord(text, fallback = "BÙM!") {
+  const raw = String(text || "").trim();
+  if (!raw) return fallback;
+  const words = raw
+    .toUpperCase()
+    .replace(/[“”"'`()[\]{}!?.,;:…/\\]+/g, " ")
+    .split(/\s+/)
+    .map((w) => w.replace(/^[-–]+|[-–]+$/g, ""))
+    .filter(Boolean)
+    // nhãn panel đứng giữa câu cũng không phải nội dung in to ("MÀU NỔ, PANEL RÕ" -> "MÀU NỔ RÕ")
+    .filter((w) => !/^(#\d+|#|panel|số)$/i.test(w));
+
+  const trimEnds = () => {
+    while (words.length && COMIC_BADGE_RE.test(words[0])) words.shift();
+    while (words.length && COMIC_BADGE_RE.test(words[words.length - 1])) words.pop();
+    while (words.length && COMIC_FILLER_WORDS.has(words[0].toLowerCase())) words.shift();
+    while (words.length && COMIC_FILLER_WORDS.has(words[words.length - 1].toLowerCase())) words.pop();
+  };
+  trimEnds();
+  if (!words.length) return fallback;
+
+  const phrase = [];
+  for (let i = words.length - 1; i >= 0 && phrase.length < COMIC_BOOM_MAX_WORDS; i--) {
+    const next = [words[i], ...phrase];
+    if (next.join(" ").length > COMIC_BOOM_MAX_CHARS) break;
+    phrase.unshift(words[i]);
+  }
+  while (phrase.length && COMIC_FILLER_WORDS.has(phrase[0].toLowerCase())) phrase.shift();
+  const out = phrase.join(" ").trim();
+  return out || fallback;
+}
+
+/**
+ * Tiêu đề bìa của cover: nhận đủ tiêu đề kịch bản, để renderer tự ngắt dòng theo từng từ.
+ *
+ * VÌ SAO: bản cũ cắt còn 4 từ đầu ("Kit Comic: Cắt hay auto?" → "KIT COMIC") nên bìa mất
+ * chính câu hỏi mở video. Renderer tách mỗi từ thành một span (.cover-title .w) và dải chữ
+ * rộng 34..1046px nên tự xuống dòng đúng chỗ; chỉ chặn ở 16 từ để tiêu đề bất thường không
+ * tràn khỏi vùng bìa.
+ */
+export const COMIC_COVER_MAX_WORDS = 16;
+
+export function comicCoverTitle(title, fallback = "KIT COMIC") {
+  const words = String(title || "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (!words.length) return String(fallback || "KIT COMIC").toUpperCase();
+  return words.slice(0, COMIC_COVER_MAX_WORDS).join(" ").toUpperCase();
+}
+
+/**
+ * Storyboard theo schema riêng của kit comic: cover · power (card list) · statement · outro.
+ *
+ * VÌ SAO RIÊNG: kit comic dùng bộ loại cảnh riêng (theme.json: cover, stats, power, statement,
+ * outro) và renderer đọc field riêng (cover.issue/title/subtitle, power.kicker/card, statement.text,
+ * outro.line). Trước 12/11/2026 kit comic rơi nhầm vào farmStoryboard nên storyboard ra
+ * hook/label/tips; build-timeline chết với "unknown scene type" và ca 06h không ra video.
+ */
+export function comicStoryboard(ids, voiceoverLines = [], onScreenLines = [], title = "", cta = "") {
   const ostAt = (i, fallback) => cleanOnScreenLine(onScreenLines[i] || fallback);
   const n = ids.length;
   const scenes = [];
   if (!n) return { scenes };
 
+  const coverTitle = comicCoverTitle(title, ostAt(0, "KIT COMIC"));
+
+  // 1. cover: bìa truyện với số phát hành, logo brand, title xếp tầng, hộp subtitle.
   scenes.push({
     id: ids[0],
-    type: "stack",
-    count: { unit: "CÁCH" },
-    items: ids.slice(1).map((_, i) => ({ opt: i + 1, at: `cach-${i + 1}` })),
-    alert: { text: ostAt(0, "DỄ CHỌN NHẦM"), at: "nhầm" },
+    type: "cover",
+    issue: "SỐ 01",
+    version: "SOKINL AI",
+    title: coverTitle,
+    subtitle: ostAt(0, "PANEL MỞ MÀN"),
   });
 
+  // 2. thân: mỗi cảnh một "siêu năng lực" (panel + card list); gần cuối chèn cú "BÙM" statement.
   for (let i = 1; i < n - 1; i++) {
-    scenes.push({
-      id: ids[i],
-      type: "option",
-      opt: i,
-      at: `cach-${i + 1}`,
-      chips: [
-        { text: ostAt(i, `Lựa chọn ${i + 1}`), at: "chọn" },
-        { text: "ĐÁNG THỬ", at: "thử" },
-      ],
-    });
+    const line = ostAt(i, `PANEL #${String(i).padStart(2, "0")}`);
+    if (n >= 4 && i === n - 2) {
+      scenes.push({ id: ids[i], type: "statement", text: comicBoomWord(line), sub: line });
+    } else {
+      scenes.push({
+        id: ids[i],
+        type: "power",
+        kicker: `PANEL #${String(i).padStart(2, "0")}`,
+        title: line,
+        card: { kind: "list", items: [{ text: line }] },
+      });
+    }
   }
 
-  const lastId = ids[n - 1];
-  if (intent === "knowledge") {
-    scenes.push({ id: lastId, type: "outro", line: ostAt(n - 1, title || "Chọn đúng cách") });
-  } else {
-    scenes.push({
-      id: lastId,
-      type: "pick",
-      title: { text: "CHỌN NHANH", at: "chọn" },
-      rows: ids.slice(1, -1).map((_, i) => ({ opt: i + 1, text: ostAt(i + 1, `Cách ${i + 1}`), at: "chọn" })),
-    });
-  }
+  // 3. outro: logo + câu chốt + "to be continued" của brand.
+  scenes.push({
+    id: ids[n - 1],
+    type: "outro",
+    line: ostAt(n - 1, cta || title || "HẸN GẶP LẠI"),
+    continued: "SoKinL AI",
+  });
 
   return { scenes };
 }
@@ -1112,7 +1341,7 @@ export function extractClauses(prompt) {
 export function deterministicRegexDraft(prompt, kit, sceneCount, intent = "knowledge", plan = null) {
   const cleanPrompt = extractSubject(prompt);
   const sentences = extractClauses(prompt);
-  const fullTitle = (sentences[0] || cleanPrompt || "Video mới").slice(0, 50);
+  const fullTitle = clipWords(sentences[0] || cleanPrompt || "Video mới", 50);
   const shortTitle = (() => {
     const words = fullTitle.split(" ");
     let cut = Math.min(5, words.length);
@@ -1143,20 +1372,20 @@ export function deterministicRegexDraft(prompt, kit, sceneCount, intent = "knowl
   const hookSubject = shortTitle.split(" ").slice(0, 3).join(" ");
   const hook_candidates = intent === "sales"
     ? [
-        { angle: "pain_or_mistake", text: cleanSpokenLine(`Đừng mua ${hookSubject} khi chưa rõ giá.`) },
-        { angle: "result_or_stat", text: cleanSpokenLine(`Mua ${hookSubject} sai chỗ, tốn tiền.`) },
-        { angle: "curiosity_question", text: cleanSpokenLine(`${hookSubject} bán chạy hơn nhờ đâu?`) },
+        { angle: "pain_or_mistake", text: cleanSpokenLine(`Đừng mua ${hookSubject} khi chưa rõ giá.`, { display: true }) },
+        { angle: "result_or_stat", text: cleanSpokenLine(`Mua ${hookSubject} sai chỗ, tốn tiền.`, { display: true }) },
+        { angle: "curiosity_question", text: cleanSpokenLine(`${hookSubject} bán chạy hơn nhờ đâu?`, { display: true }) },
       ]
     : intent === "comparison"
       ? [
-          { angle: "pain_or_mistake", text: cleanSpokenLine(`Đừng chọn nhầm ${hookSubject}.`) },
-          { angle: "result_or_stat", text: cleanSpokenLine(`Chọn nhầm ${hookSubject} là mất tiền.`) },
-          { angle: "curiosity_question", text: cleanSpokenLine(`Loại ${hookSubject} nào đáng tiền hơn?`) },
+          { angle: "pain_or_mistake", text: cleanSpokenLine(`Đừng chọn nhầm ${hookSubject}.`, { display: true }) },
+          { angle: "result_or_stat", text: cleanSpokenLine(`Chọn nhầm ${hookSubject} là mất tiền.`, { display: true }) },
+          { angle: "curiosity_question", text: cleanSpokenLine(`Loại ${hookSubject} nào đáng tiền hơn?`, { display: true }) },
         ]
       : [
-          { angle: "pain_or_mistake", text: cleanSpokenLine(`Sai lầm phổ biến khi tìm hiểu ${hookSubject}.`) },
-          { angle: "result_or_stat", text: cleanSpokenLine(`Bản chất ${hookSubject} trong 30 giây.`) },
-          { angle: "curiosity_question", text: cleanSpokenLine(`${hookSubject} nhanh hơn nhờ đâu?`) },
+          { angle: "pain_or_mistake", text: cleanSpokenLine(`Sai lầm phổ biến khi tìm hiểu ${hookSubject}.`, { display: true }) },
+          { angle: "result_or_stat", text: cleanSpokenLine(`Bản chất ${hookSubject} trong 30 giây.`, { display: true }) },
+          { angle: "curiosity_question", text: cleanSpokenLine(`${hookSubject} nhanh hơn nhờ đâu?`, { display: true }) },
         ];
 
   const selected_hook = hook_candidates[0].text;
@@ -1189,7 +1418,7 @@ export function deterministicRegexDraft(prompt, kit, sceneCount, intent = "knowl
       }
     } else {
       const rawClause = sentences.length ? sentences[(i - 1) % sentences.length] : "Nội dung đang cập nhật.";
-      vo = cleanSpokenLine(rawClause);
+      vo = cleanSpokenLine(rawClause, { display: true });
       let keyword = shortenOnScreenText(rawClause, "Điểm nổi bật");
       if (!keyword || keyword.toLowerCase() === vo.toLowerCase()) {
         const wordsArr = vo.split(" ").filter(Boolean);
@@ -1375,15 +1604,21 @@ export function availableSfxIds(dir) {
   return [...ids];
 }
 
-export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 30, timeoutMs = 180000, product = null }) {
-  if (!dir || !existsSync(dir)) throw new Error("need --project with valid directory");
+export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 30, timeoutMs = 180000, product = null, llm = null, reviewFeedback = "", patch = false }) {
+  if (!dir) throw new Error("thiếu --project: cần đường dẫn thư mục project (ví dụ --project ./ten-project)");
+  if (!existsSync(dir)) throw new Error(`thư mục project không tồn tại: ${dir} — tạo project trước rồi mới viết nháp (không tự tạo để tránh ghi nhầm chỗ)`);
+  // Nhóm 12 (fail-analysis): quickstart ghi data/script.json khi project chưa có data/ → ENOENT.
+  mkdirSync(path.join(dir, "data"), { recursive: true });
   const scriptPath = path.join(dir, "data/script.json");
   const base = readJson(scriptPath, {}) || {};
   const language = base.language || "vi";
+  // Sự thật có nguồn do tools/research.mjs ghi trước khi viết nháp: chỉ facts này (hoặc câu
+  // người dùng) mới được nêu số liệu/tên riêng; không có fact thì cấm bịa chi tiết.
+  const research = readJson(path.join(dir, "data/research.json"), null);
+  let factsBlock = research ? buildResearchPromptBlock(research) : "";
   // tempo 1.14: V5 §3.2 — đọc 3.5–4.0 từ/giây mới giữ được nhịp short-form; 1.0 nghe như đọc chậm.
   const voice = base.voice || { engine: "vieneu", voice: pickVoiceForMood(kit, prompt), tempo: 1.14 };
 
-  const userClauses = extractClauses(prompt);
   // 60–90s short-form: the beat map drives the scene count (hook mồi → … → CTA).
   // Shorter ads keep the legacy 4–5 scene causal chain.
   const plan = runtime >= SHORTFORM_MIN_SEC ? planShortform(runtime) : null;
@@ -1392,19 +1627,46 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
   // free for the offer/CTA card — 4 scenes is what silently dropped it before.
   const intentPreview = detectIntent(prompt);
   const sales = (kit === "farm" || kit === "product-promo") && (intentPreview === "sales" || !!product?.channel || !!product?.price);
-  const sceneCount = plan ? plan.sceneCount : Math.min(5, Math.max(sales ? 5 : 4, userClauses.length + 2));
+  // Ngân sách chữ là nguồn duy nhất cho số cảnh + tổng từ: prompt, cổng word-rate và vòng thử
+  // lại đều đọc từ đây, nên kịch bản không còn ra 41 từ cho một video runtime 35.
+  const budgetBase = draftBudget({ kit, runtime, sales });
+  const sellFacts = sales ? sellerFacts(prompt, product) : [];
+  if (sellFacts.length) factsBlock = buildSellerFactsBlock(sellFacts) + (Array.isArray(research?.facts) && research.facts.length ? "\n\n" + buildResearchPromptBlock(research) : "");
+  // Kit option-compare: người dùng đã nêu đúng 3–4 lựa chọn thì số cảnh đi theo danh sách đó
+  // (mỗi lựa chọn 1 cảnh giữa), KHÔNG để LLM bịa thêm cột. Tổng từ giữ nguyên ngân sách, chỉ
+  // chia lại số từ/cảnh theo số cảnh mới.
+  const listed = kit === "option-compare" ? listedOptions(prompt) : [];
+  const listedOverride = listed.length >= 3 && listed.length <= 4;
+  let budget = budgetBase;
+  if (listedOverride) {
+    const nextCount = listed.length + 2;
+    const avg = budgetBase.wordsTotal / nextCount;
+    const min = Math.max(8, Math.floor(avg * 0.8));
+    const max = Math.max(min, Math.min(40, Math.ceil(avg * 1.2)));
+    const sec = Math.max(1, Number(runtime) || 30);
+    budget = {
+      ...budgetBase,
+      sceneCount: nextCount,
+      wordsPerScene: [min, max],
+      secondsPerScene: Math.round((sec / nextCount) * 100) / 100,
+    };
+  }
+  if (sellFacts.length) budget = salesBudget(sellFacts, budgetBase);
+  const sceneCount = budget.sceneCount;
+  // Trần từ/cảnh: cho phép 1–2 câu ngắn cộng lại đúng ngân sách, không cắt còn 13 từ như cũ.
+  const sceneCap = budget.wordsPerScene[1];
+  // Cổng tốc độ đọc đọc CÙNG ngân sách với prompt: max = ceil(wordsPerScene[1] × 1.2), không còn
+  // số cứng ~20 từ/cảnh vốn mâu thuẫn với ngân sách 22–24 từ/cảnh và gây 2 lần viết lại.
+  const sceneMaxWords = sceneWordLimit(budget);
   const mandatorySpecs = extractMandatorySpecs(prompt);
   const mandatoryTokens = mandatorySpecs.map((sp) => sp.raw);
   const mediaDir = path.join(dir, "assets/media");
   const media = existsSync(mediaDir) ? readdirSync(mediaDir).filter((f) => /\.(jpe?g|png|webp)$/i.test(f)).map((f) => `assets/media/${f}`) : [];
 
-  const priceMatch = prompt.match(/(\d{1,3}(?:[.,]\d{3})+|\d{3,6})\s*(k|nghìn|ngàn|đ|vnđ|đồng)?/i);
   // The seller's typed price wins: it carries the unit ("960.000đ/kg"), which the prompt regex drops.
   const price = product?.price
     ? { price: String(product.price), unit: product.currency || "đ", per: product.per || "sản phẩm" }
-    : priceMatch
-      ? { price: priceMatch[1], unit: (priceMatch[2] || "").toLowerCase().includes("k") || priceMatch[2] === "nghìn" || priceMatch[2] === "ngàn" ? "K" : "", per: "sản phẩm" }
-      : null;
+    : parsePrice(prompt);
 
   const intent = detectIntent(prompt);
 
@@ -1414,9 +1676,16 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
   let shortTitle = "";
   let editorialCore = null;
   let hookSelection = null;
+  let modelPronounce = {};
+  // "options" gốc JSON của option-compare (LLM trả) — chỉ dùng cho storyboard, không ghi script.json.
+  let llmOptions = [];
   let scenes = [];
+  // Sổ ghi vòng viết: số lần gọi LLM, lỗi cứng/mềm của bản được nhận — đổ vào data/quality.json để
+  // Claude nghiệm thu tốc độ mà không phải đọc log dài.
+  const draftMeta = { calls: 0, hard_errors: [], soft_errors: [], viral_score: null, story: false };
 
-  // 1. Try agy CLI (Gemini.app) first, then Ollama, with Retry Gate (max 2 retries)
+  // 1. Cổng LLM chung (deepseek/deepseek-v4.1-flash), tối đa 2 lần gọi: 1 lần đầu + 1 lần viết
+  // lại chỉ khi có lỗi cứng. `llm` chỉ dùng cho test (LLM giả, không gọi mạng).
   // Concurrency limited to 2 active LLM calls; excess waits up to 15s then falls straight to fallback-regex.
   if (prompt && process.env.DRAFT_LLM_DISABLE !== "1") {
     const gotSlot = await acquireLlmSlot(LLM_QUEUE_TIMEOUT_MS);
@@ -1424,123 +1693,144 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
       console.warn("[simple-draft] Quá 2 lượt gọi LLM đồng thời, chờ 15s không có slot -> rơi thẳng về fallback-regex");
     } else {
       try {
-        let attempt = 0;
-        const maxRetries = 2;
-        let feedback = "";
+        // Tối đa 2 lần gọi LLM: 1 lần đầu + 1 lần viết lại CHỈ khi có lỗi cứng (sai khuôn kit, tổng
+        // từ ngoài 0,8–1,25× ngân sách, cảnh vượt trần, hook > 14 từ). Điểm viral thấp là lỗi MỀM:
+        // ghi vào data/quality.json, không đốt thêm 30–105 s để viết lại (đo 14/11: 2 lần viết lại
+        // cuối chỉ vì viral 6/10, bản cuối vẫn 6/10).
+        const story = isStoryTopic({ kit, intent });
+        draftMeta.story = story;
+        // Đường tiêm LLM giả cho test (không gọi mạng); mặc định vẫn là cổng chung.
+        const generate = typeof llm === "function"
+          ? async (messages) => llm(messages)
+          : async (messages) => callGemmaChat(messages, { caller: "simple-draft", maxTokens: DRAFT_MAX_TOKENS, timeoutMs });
+        const attempts = [];
+        let patchedDraft = false;
+        let feedback = String(reviewFeedback || "").trim().slice(0, 1500);
 
-        while (attempt <= maxRetries && !usedLlm) {
+        if (patch) {
+          const prevParsed = readJson(path.join(dir, "data/draft-parsed.json"), null);
+          if (prevParsed && Array.isArray(prevParsed.scenes) && prevParsed.scenes.length >= 3) {
+            const machine = Array.isArray(research?.facts) && research.facts.length
+              ? sceneProblems(research.facts, `${prompt} ${product ? JSON.stringify(product) : ""}`, prevParsed.scenes)
+              : [];
+            const extraFeedback = machine.length
+              ? "MÁY SOÁT THÊM (sửa luôn):\n" + machine.map((m) => `cảnh ${m.id}: ${m.problems.join("; ")}`).join("\n")
+              : "";
+            const fixed = await patchDraft({ prev: prevParsed, feedback: String(reviewFeedback || ""), extraFeedback, alsoFlag: machine.map((m) => m.id), factsBlock, generate });
+            if (fixed) {
+              patchedDraft = true;
+              llmEngine = "gateway:deepseek-v4.1-flash";
+              const checked = evaluateDraftAttempt(fixed.parsed, { budget, sceneCount, prompt, mandatorySpecs, facts: Array.isArray(research?.facts) ? research.facts : [], sourceText: product ? JSON.stringify(product) : "" });
+              attempts.push({ parsed: checked.scenes.length ? { ...fixed.parsed, scenes: checked.scenes } : fixed.parsed, ...checked });
+              console.warn(`[simple-draft] Sửa khoanh vùng (không viết lại toàn bộ): ${fixed.changed.join(", ")}`);
+            }
+          }
+        }
+
+        for (let attempt = 0; attempt < DRAFT_MAX_LLM_CALLS && !patchedDraft; attempt++) {
+          // Danh sách lựa chọn đã chốt số cảnh: bỏ dàn ý planShortform để prompt không mâu thuẫn số cảnh.
+          const promptPlan = listedOverride || sellFacts.length ? null : plan;
+          const userPrompt = buildDraftUserPrompt({ kit, intent, sceneCount, prompt, feedback, mandatoryTokens, plan: promptPlan, factsBlock, budget, story: sellFacts.length ? false : story, sellerOutline: sellFacts.length ? salesOutline(sellFacts, sceneCount) : null });
+          const systemPrompt = getDraftSystemPrompt(kit, intent, { shortform: !!promptPlan, budget, story: sellFacts.length ? false : story });
+          // Một đường duy nhất: cổng chung tools/llm/gateway.mjs (deepseek/deepseek-v4.1-flash).
+          const messages = [
+            { role: "system", content: systemPrompt },
+            { role: "user", content: userPrompt },
+          ];
+          let rawContent = null;
           try {
-            const userPrompt = buildDraftUserPrompt({ kit, intent, sceneCount, prompt, feedback: attempt === 0 ? "" : feedback, mandatoryTokens, plan });
-
-            const systemPrompt = getDraftSystemPrompt(kit, intent, { shortform: !!plan });
-            
-            // Tier 1: paid cloud model (OpenAI-compatible / OpenRouter / Anthropic / Gemini) when configured.
-            let rawContent = null;
-            if (cloudLlmConfigured()) {
-              rawContent = await callCloudLlm(systemPrompt, userPrompt, { timeoutMs });
-              if (rawContent) llmEngine = "cloud-llm";
-            }
-            // Tier 2: free local agy CLI (Gemini.app / Antigravity).
-            if (!rawContent) {
-              rawContent = await callAgyLlm(systemPrompt, userPrompt);
-              if (rawContent) llmEngine = "agy-llm";
-            }
-            // Tier 3: chuỗi cục bộ miễn phí — proxy 9788 → agy → command-code free.
-            if (!rawContent) {
-              const messages = [
-                { role: "system", content: systemPrompt },
-                { role: "user", content: userPrompt },
-              ];
-              rawContent = await callGemmaChat(messages, { timeoutMs });
-              if (rawContent) llmEngine = "local-chain (9788→agy→command-code)";
-            }
-            
-            const parsed = parseGemmaJson(rawContent);
-
-            if (parsed && Array.isArray(parsed.scenes) && parsed.scenes.length >= 3) {
-              // Validate editorial schema
-              const edVal = validateEditorialSchema(parsed, { prompt, mandatorySpecs });
-              // Check word-rate (voiceover length is a real quality failure -> worth a retry)
-              const wrVal = checkWordRate(parsed.scenes, { defaultSceneDuration: 4.0 });
-              // Check text overflow. This is auto-fixable by cleanOnScreenLine, so it is
-              // NOT a retry trigger — retrying only burns another ~60s of local model time.
-              const toVal = checkTextOverflow(parsed.scenes);
-
-              // Gate A+ (V5): 5 nhịp viral, ngưỡng 8/10 — kịch bản phẳng thì retry kèm lý do.
-              const viralVal = scoreViralReadiness({ scenes: parsed.scenes });
-              if (!edVal.ok || !wrVal.ok || !viralVal.ok) {
-                feedback = [...edVal.errors, ...wrVal.violations.map((v) => `Cảnh ${v.id} đọc thành ${v.words} từ (tối đa ${v.limit ?? 15} từ)`), ...viralVal.reasons.map((r) => `Điểm viral ${viralVal.score}/10 — ${r}`)].join("; ");
-                if (attempt < maxRetries) {
-                  console.warn(`[simple-draft] Retry ${attempt + 1}/${maxRetries} do: ${feedback}`);
-                  attempt++;
-                  continue;
-                }
-              }
-
-              title = (parsed.title || cleanText(prompt) || "Video mới").slice(0, 50);
-              shortTitle = title.slice(0, 24);
-              editorialCore = parsed.editorial_core || null;
-              hookSelection = parsed.hook_selection || null;
-              if (hookSelection) {
-                const cands = Array.isArray(hookSelection.hook_candidates) ? hookSelection.hook_candidates : [];
-                const chosen = cands.find((c) => validateHookBait(c?.text || "").ok);
-                if (chosen) {
-                  hookSelection = {
-                    ...hookSelection,
-                    selected_hook: chosen.text,
-                    selection_reason: hookSelection.selection_reason || `Chọn hook "${chosen.angle}" đạt luật 30% video mồi`,
-                  };
-                } else if (attempt < maxRetries) {
-                  feedback = "hook chưa đạt luật 30% video mồi (cần số/mất mát/đối lập/câu hỏi lựa chọn, ≤ 12 từ, không mở đầu sáo rỗng)";
-                  attempt++;
-                  continue;
-                }
-              }
-
-              // Map and sanitize scenes using preflight gate
-              scenes = parsed.scenes.slice(0, sceneCount).map((s, idx) => {
-                const rawVo = s.voiceover || s.lines?.[0]?.text || s.text || "";
-                const vo = cleanSpokenLine(rawVo);
-                // A price sentence spoken in words ("bốn trăm năm mươi nghìn/lít") gets chopped by the
-                // 38-char on-screen limit and can misread the amount. Keep the numeric form instead.
-                const priceOst = priceOnScreenText(rawVo);
-                const ost = priceOst || cleanOnScreenLine(s.on_screen_text, vo.split(" ").slice(0, 4).join(" "));
-                return {
-                  id: `s${String(idx + 1).padStart(2, "0")}`,
-                  voiceover: vo,
-                  on_screen_text: ost,
-                  lines: [{ text: vo }],
-                  ...(idx === parsed.scenes.length - 1 ? { outro: kit === "tech" } : {}),
-                };
-              });
-
-              // Pad fillers if needed
-              const fillers = kit === "tech"
-                ? ["Điểm chính bạn cần nắm.", "Cách nó vận hành thực tế.", "Một ví dụ rất dễ thấy.", "Lưu ý quan trọng cần nhớ.", "Tóm lại trong một câu."]
-                : ["Mỗi công đoạn đều làm kỹ.", "Nguyên liệu chọn mỗi ngày.", "Dùng được cho bữa nhỏ.", "Đóng gói gọn, dễ bảo quản.", "Cần thì nhắn người bán."];
-              while (scenes.length < sceneCount) {
-                const idx = scenes.length;
-                const vo = cleanSpokenLine(fillers[idx % fillers.length]);
-                const ost = cleanOnScreenLine(vo.split(" ").slice(0, 3).join(" "), "Chi tiết");
-                scenes.push({
-                  id: `s${String(idx + 1).padStart(2, "0")}`,
-                  voiceover: vo,
-                  on_screen_text: ost,
-                  lines: [{ text: vo }],
-                  ...(idx === sceneCount - 1 ? { outro: kit === "tech" } : {}),
-                });
-              }
-
-              usedLlm = true;
-              break;
-            }
+            rawContent = await generate(messages);
           } catch (err) {
             console.warn(`[simple-draft] Lỗi lượt ${attempt + 1} (${err.message})`);
-            if (err.message && err.message.includes("timeout")) {
-              break; // Fast fallback to deterministic generator on timeout
-            }
-            attempt++;
+            // timeout: rơi thẳng về fallback tất định, không đốt thêm 3 phút cho lần 2.
+            if (String(err?.message || "").includes("timeout")) break;
+            attempts.push({ parsed: null, hard: [`Lỗi gọi LLM: ${err.message}`], soft: [] });
+            continue;
           }
+          if (rawContent) llmEngine = "gateway:deepseek-v4.1-flash";
+
+          const parsed = parseGemmaJson(rawContent);
+          const checked = evaluateDraftAttempt(parsed, { budget, sceneCount, prompt, mandatorySpecs, facts: Array.isArray(research?.facts) ? research.facts : [], sourceText: product ? JSON.stringify(product) : "" });
+          attempts.push({ parsed: checked.scenes.length ? { ...parsed, scenes: checked.scenes } : parsed, ...checked });
+          // Lỗi mềm (viral thấp, hook chưa đủ mồi) KHÔNG gây viết lại: nhận bản này luôn.
+          if (!checked.hard.length) break;
+          feedback = [String(reviewFeedback || "").trim(), checked.hard.join("; ")].filter(Boolean).join("; ").slice(0, 1500);
+          if (attempt + 1 < DRAFT_MAX_LLM_CALLS) {
+            console.warn(`[simple-draft] Viết lại ${attempt + 1}/${DRAFT_MAX_LLM_CALLS - 1} (chỉ lỗi cứng): ${feedback}`);
+          }
+        }
+
+        draftMeta.calls = attempts.length;
+        const best = pickBestDraftAttempt(attempts);
+        if (best?.parsed) { try { writeFileSync(path.join(dir, "data/draft-parsed.json"), JSON.stringify(best.parsed, null, 1)); } catch {} }
+        draftMeta.hard_errors = best ? best.hard : [];
+        draftMeta.soft_errors = best ? best.soft : [];
+        draftMeta.viral_score = best?.viral ? { score: best.viral.score, max: best.viral.max, ok: best.viral.ok } : null;
+        if (attempts.length > 1) {
+          console.warn(`[simple-draft] So 2 bản: ${attempts.map((a, i) => `bản ${i + 1} ${a.hard.length} lỗi cứng/${a.soft.length} mềm`).join(" · ")} → ${best ? `nhận bản ${best.index + 1}` : "không bản nào hợp lệ → dự phòng"}`);
+        }
+
+        if (best?.parsed && Array.isArray(best.parsed.scenes) && best.parsed.scenes.length >= 3) {
+          const parsed = best.parsed;
+          modelPronounce = parsed.pronounce && typeof parsed.pronounce === "object" && !Array.isArray(parsed.pronounce) ? parsed.pronounce : {};
+          llmOptions = Array.isArray(parsed.options) ? parsed.options : [];
+          title = clipWords(parsed.title || cleanText(prompt) || "Video mới", 50);
+          shortTitle = clipWords(title, 24);
+          editorialCore = parsed.editorial_core || null;
+          hookSelection = parsed.hook_selection || null;
+          if (hookSelection) {
+            // Hook chưa đạt luật 30% là lỗi MỀM: chọn ứng viên tốt nhất trong 3, không viết lại.
+            const cands = Array.isArray(hookSelection.hook_candidates) ? hookSelection.hook_candidates : [];
+            const chosen = cands.find((c) => validateHookBait(c?.text || "").ok);
+            if (chosen) {
+              hookSelection = {
+                ...hookSelection,
+                selected_hook: chosen.text,
+                selection_reason: hookSelection.selection_reason || `Chọn hook "${chosen.angle}" đạt luật 30% video mồi`,
+              };
+            }
+          }
+
+          // Map and sanitize scenes using preflight gate
+          scenes = parsed.scenes.slice(0, sceneCount).map((s, idx) => {
+            const rawVo = s.voiceover || s.lines?.[0]?.text || s.text || "";
+            // Chữ hiển thị giữ chính tả chuẩn (Wi-Fi 7, 9,6 Gbps); bản đọc cho TTS ghi ở line.say.
+            const vo = cleanSpokenLine(rawVo, { maxWords: sceneCap, display: true });
+            // A price sentence spoken in words ("bốn trăm năm mươi nghìn/lít") gets chopped by the
+            // 38-char on-screen limit and can misread the amount. Keep the numeric form instead.
+            const priceOst = priceOnScreenText(rawVo);
+            const ost = priceOst || cleanOnScreenLine(s.on_screen_text, vo.split(" ").slice(0, 4).join(" "));
+            return {
+              id: `s${String(idx + 1).padStart(2, "0")}`,
+              voiceover: vo,
+              on_screen_text: ost,
+              lines: [{ text: vo }],
+              // "board" chỉ sống trong bộ nhớ tới bước dựng storyboard; script.json ghi trường tường minh.
+              board: s.board ?? null,
+              ...(idx === Math.min(parsed.scenes.length, sceneCount) - 1 ? { outro: kit === "tech" } : {}),
+            };
+          });
+
+          // Pad fillers if needed
+          const fillers = kit === "tech"
+            ? ["Điểm chính bạn cần nắm.", "Cách nó vận hành thực tế.", "Một ví dụ rất dễ thấy.", "Lưu ý quan trọng cần nhớ.", "Tóm lại trong một câu."]
+            : ["Mỗi công đoạn đều làm kỹ.", "Nguyên liệu chọn mỗi ngày.", "Dùng được cho bữa nhỏ.", "Đóng gói gọn, dễ bảo quản.", "Cần thì nhắn người bán."];
+          const boardMinScenes = kit === "tech" ? 4 : kit === "option-compare" ? 5 : sceneCount;
+          const keepLlmSceneCount = (kit === "tech" || kit === "option-compare") && scenes.length >= boardMinScenes && scenes.length < sceneCount;
+          while (!keepLlmSceneCount && scenes.length < sceneCount) {
+            const idx = scenes.length;
+            const vo = cleanSpokenLine(fillers[idx % fillers.length], { display: true });
+            const ost = cleanOnScreenLine(vo.split(" ").slice(0, 3).join(" "), "Chi tiết");
+            scenes.push({
+              id: `s${String(idx + 1).padStart(2, "0")}`,
+              voiceover: vo,
+              on_screen_text: ost,
+              lines: [{ text: vo }],
+              ...(idx === sceneCount - 1 ? { outro: kit === "tech" } : {}),
+            });
+          }
+
+          usedLlm = true;
         }
       } finally {
         releaseLlmSlot();
@@ -1574,34 +1864,73 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
   }
 
   // Preflight Gate pass: Enforce word-rate <= 12 words and text overflow <= 38 chars
-  const wrPass = checkWordRate(scenes, { autoShorten: true });
+  // Cổng cuối đọc CÙNG ngân sách (sceneMaxWords); chỉ cắt khi bản nhận vẫn vượt trần 1,2× để
+  // không bao giờ đẩy tổng từ xuống dưới 0,8× ngân sách.
+  const wrPass = checkDraftSceneWords(scenes, sceneMaxWords, { autoShorten: true, display: true });
   const toPass = checkTextOverflow(wrPass.adjustedScenes);
   scenes = toPass.sanitizedScenes;
+
+  // ── Chữ hiển thị giữ chính tả chuẩn, phiên âm chỉ dành cho giọng đọc (14/11/2026) ──────────
+  // Hậu kiểm tất định, không gọi LLM thêm: model lỡ viết phiên âm vào lời đọc/chữ màn hình thì
+  // đổi ngược về chính tả chuẩn ("oai phai" → "Wi-Fi", "ây ai" → "AI") TRƯỚC khi ghi file.
+  const revertTable = { ...readDefaultPronounce(), ...modelPronounce };
+  scenes = scenes.map((s) => {
+    const revert = (t) => (typeof t === "string" ? revertPhoneticSpelling(t, revertTable) : t);
+    return {
+      ...s,
+      voiceover: revert(s.voiceover),
+      on_screen_text: revert(s.on_screen_text),
+      lines: Array.isArray(s.lines) ? s.lines.map((l) => (l && typeof l === "object" ? { ...l, text: revert(l.text) } : l)) : s.lines,
+    };
+  });
+  title = revertPhoneticSpelling(title, revertTable);
+  // Bảng phát âm ghi vào script.json: bảng mặc định (CHỈ từ có trong lời đọc) < model trả.
+  const pronounce = mergePronounce({ text: scenes.map((s) => s.voiceover || "").join(" \n "), model: modelPronounce });
+
+  // option-compare: hook phải nói ĐÚNG số cột của bảng. Số cột = số cảnh giữa (sceneCount - 2),
+  // không phải con số LLM tự viết trong hook. Sửa tất định trước khi dựng script + storyboard.
+  if (kit === "option-compare" && scenes.length >= 3) {
+    const nCols = scenes.length - 2;
+    const first = scenes[0];
+    const fixHook = (t) => (typeof t === "string" ? fixCountWords(t, nCols) : t);
+    first.voiceover = fixHook(first.voiceover);
+    first.on_screen_text = fixHook(first.on_screen_text);
+    if (Array.isArray(first.lines)) {
+      first.lines = first.lines.map((l) => (l && typeof l === "object" ? { ...l, text: fixHook(l.text) } : l));
+    }
+  }
 
   const sceneVoLines = scenes.map((s) => s.voiceover || s.lines?.[0]?.text || "");
   const sceneOstLines = scenes.map((s) => s.on_screen_text || "");
 
-  const script = {
+  let script = {
     ...base,
     title: title || base.title || "Video mới",
     source: "data/facts.md",
     editorial_core: editorialCore,
     hook_selection: hookSelection,
+    pronounce,
     language,
     align: "auto",
     voice,
-    scenes: scenes.map((s, i) => ({
-      id: s.id,
-      voiceover: s.voiceover,
-      on_screen_text: s.on_screen_text,
-      // V5: mỗi cảnh mang đủ dữ kiện cho engine chuyển động + bộ sinh SFX.
-      highlight_word: s.highlight_word || pickHighlightWord(s.voiceover),
-      motion_preset: s.motion_preset || assignMotionPreset(i, scenes.length, s.type),
-      sfx_cue: s.sfx_cue || (["tips", "howto"].includes(s.type) ? "tick" : "impact"),
-      visual_prop: s.visual_prop || null,
-      lines: [{ text: s.voiceover }],
-      ...(s.outro ? { outro: true } : {}),
-    })),
+    scenes: scenes.map((s, i) => {
+      const display = s.voiceover;
+      // Bản đọc cho TTS: số/đơn vị đổi sang chữ ở `say`; lõi applyPronounce sẽ respell tiếp bằng
+      // bảng "pronounce" lúc đọc (generate-voiceover). `text` giữ chính tả chuẩn cho phụ đề.
+      const said = normalizeSpokenNumbers(display);
+      return {
+        id: s.id,
+        voiceover: display,
+        on_screen_text: s.on_screen_text,
+        // V5: mỗi cảnh mang đủ dữ kiện cho engine chuyển động + bộ sinh SFX.
+        highlight_word: s.highlight_word || pickHighlightWord(display),
+        motion_preset: s.motion_preset || assignMotionPreset(i, scenes.length, s.type),
+        sfx_cue: s.sfx_cue || (["tips", "howto"].includes(s.type) ? "tick" : "impact"),
+        visual_prop: s.visual_prop || null,
+        lines: [said !== display ? { text: display, say: said } : { text: display }],
+        ...(s.outro ? { outro: true } : {}),
+      };
+    }),
   };
 
   // V5 §3.2: tempo mặc định 1.14 (3.5–4.0 từ/giây). Chỉ đổi khi project còn để mặc định 1 —
@@ -1618,11 +1947,29 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
   } catch {}
 
   const ids = scenes.map((s) => s.id);
-  const storyboard = kit === "tech"
-    ? techStoryboard(ids, sceneVoLines, sceneOstLines, title, intent)
-    : kit === "option-compare"
-      ? optionCompareStoryboard(ids, sceneVoLines, sceneOstLines, title, intent)
-      : farmStoryboard(ids, sceneVoLines, sceneOstLines, media, shortTitle, price, ctaLine, hintLine, scenes.map((x) => x.scene_type || x.type), existsSync(path.join(dir, "assets", "media", "clip.mp4")));
+  // Hợp đồng bảng hình: board LLM sống trong bộ nhớ tới đây rồi được normalizer vá/thay thế bằng
+  // dự phòng tất định. Kit khác giữ nguyên builder cũ.
+  const boardInput = scenes.map((s) => ({ id: s.id, voiceover: s.voiceover, on_screen_text: s.on_screen_text }));
+  const boardsIn = scenes.map((s) => s.board || null);
+  const warnBoardRepairs = (repairs) => {
+    if (Array.isArray(repairs) && repairs.length) {
+      console.warn(`[simple-draft] board: ${repairs.length} chỗ vá — ${repairs.slice(0, 3).join(" · ")}`);
+    }
+  };
+  let storyboard;
+  if (kit === "tech" && boardInput.length) {
+    const norm = normalizeTechBoard({ scenes: boardInput, boards: boardsIn, title, intent });
+    warnBoardRepairs(norm.repairs);
+    storyboard = norm.scenes.length ? { scenes: norm.scenes } : techStoryboard(ids, sceneVoLines, sceneOstLines, title, intent);
+  } else if (kit === "option-compare" && boardInput.length >= 3) {
+    const norm = normalizeOptionCompareBoard({ scenes: boardInput, boards: boardsIn, options: llmOptions, title, intent });
+    warnBoardRepairs(norm.repairs);
+    storyboard = norm.scenes.length ? { options: norm.options, scenes: norm.scenes } : optionCompareStoryboard(ids, sceneVoLines, sceneOstLines, title, intent);
+  } else {
+    storyboard = kit === "comic"
+      ? comicStoryboard(ids, sceneVoLines, sceneOstLines, title, ctaLine)
+      : farmStoryboard(ids, sceneVoLines, sceneOstLines, media, shortTitle, price, ctaLine, hintLine, scenes.map((x) => x.scene_type || x.type), existsSync(path.join(dir, "assets", "media", "clip.mp4")), sellFacts.length ? assignFacts(sellFacts, ids.length) : null);
+  }
 
   // selected_hook ghi lại đúng câu hook đã dùng: sau các lần retry từ-giới-hạn, LLM có thể đổi
   // câu hook, và Gate A đọc metadata này để đối chiếu với s01.
@@ -1635,6 +1982,33 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
   }
   const viralScore = scoreViralReadiness({ scenes: script.scenes.map((sc, i) => ({ ...sc, voiceover: scenes[i]?.voiceover || sc.voiceover })) });
   script.viral_score = { score: viralScore.score, max: viralScore.max, ok: viralScore.ok, beats: viralScore.beats };
+
+  // Chặn nháp sai khuôn NGAY tại đây (fail-analysis nhóm 1/13): sửa tất định nếu được,
+  // không thì ném lỗi tiếng Việt để job dừng trước khi timeline/render chết.
+  const draftCheck = validateDraft(kit, script, storyboard);
+  if (!draftCheck.ok) {
+    throw new Error(`nháp sai khuôn kit ${kit}: ${draftCheck.errors.join("; ")}`);
+  }
+  if (draftCheck.repaired) {
+    script = draftCheck.script;
+    storyboard = draftCheck.storyboard;
+    console.warn("[simple-draft] đã tự sửa khuôn nháp (draft-validate)");
+  }
+
+  // draft-validate gán neo tổng hợp "cach-N" cho stack.items, trong khi hợp đồng bảng hình đòi
+  // MỌI neo "at" phải là từ có đọc trong chính cảnh đó. Renderer stack chỉ đọc items[].opt và
+  // runtime tự chia đều thời điểm khi thiếu neo, nên bỏ neo không đọc được là an toàn.
+  if (kit === "option-compare" && Array.isArray(storyboard.scenes)) {
+    const stack = storyboard.scenes.find((s) => s && s.type === "stack");
+    if (stack && storyboard.options?.length) {
+      const tokens = spokenTokens(script.scenes?.[0]?.voiceover || "");
+      storyboard = {
+        ...storyboard,
+        scenes: storyboard.scenes.map((s) => (s && s.type === "stack" ? cleanAnchors(s, tokens, [], String(s.id || "s01")) : s)),
+      };
+    }
+  }
+
   writeFileSync(scriptPath, JSON.stringify(script, null, 2) + "\n");
   writeFileSync(path.join(dir, "data/storyboard.json"), JSON.stringify(storyboard, null, 2) + "\n");
 
@@ -1667,9 +2041,11 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
       `${JSON.stringify({ ...product, cta: ctaLine || null, price_card: price ? { price: price.price, unit: price.unit, per: price.per } : null }, null, 2)}\n`,
     );
   }
+  const researchFacts = Array.isArray(research?.facts) ? research.facts.filter((f) => f && String(f.text || "").trim()) : [];
   const facts = `# Facts — ${title || "video mới"}\n\n- Yêu cầu: ${prompt || "(chưa có mô tả)"}\n${
     product?.price ? `- Giá người bán nhập: ${product.price} ${product.currency || "đ"}/${product.per || "sản phẩm"} (nguồn: form nhập liệu)\n` : ""
-  }${product?.channel ? `- Kênh nhận đơn: ${product.channel} (nguồn: form nhập liệu)\n` : ""}- Nguồn/giá trị cần kiểm chứng: bổ sung trước khi xuất bản.\n`;
+  }${product?.channel ? `- Kênh nhận đơn: ${product.channel} (nguồn: form nhập liệu)\n` : ""}- Nguồn/giá trị cần kiểm chứng: bổ sung trước khi xuất bản.\n${
+    researchFacts.length ? `\n${factsMarkdown(research)}\n` : ""}`;
   writeFileSync(path.join(dir, "data/facts.md"), facts);
 
   try {
@@ -1684,9 +2060,13 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
           engine: llmEngine,
           editorial_core: editorialCore,
           selected_hook: hookSelection?.selected_hook || scenes[0]?.voiceover,
-          viral_score: `${viralScore.score}/${viralScore.max} (${viralScore.ok ? "đạt Gate A+" : "dưới ngưỡng 8 — xem viral_score.beats"})`,
-          word_rate_status: "passed (<= 12 words/scene, 2.5–3 wps)",
+          viral_score: `${viralScore.score}/${viralScore.max} (${viralScore.ok ? "đạt Gate A+" : "dưới ngưỡng 8 — chỉ ghi nhận, không viết lại"})`,
+          word_rate_status: `passed (<= ${sceneMaxWords} words/scene = 1,2× ngân sách ${sceneCap}, ${budget.wps} wps)`,
           text_overflow_status: "passed (<= 7 words, < 40 chars/scene)",
+          llm_calls: draftMeta.calls,
+          story_rhythm: draftMeta.story,
+          hard_errors: draftMeta.hard_errors,
+          soft_errors: draftMeta.soft_errors,
           note: usedLlm ? `Bản nháp có giải thích khoa học từ LLM (${llmEngine}), hook 3 góc, tách voiceover vs on_screen_text.` : "Bản nháp chuẩn thương mại (fallback regex có hook 3 góc).",
         },
         null,
@@ -1695,7 +2075,7 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
     );
   } catch {}
 
-  const summary = `drafted: ${scenes.length} scenes · kit ${kit} · media ${media.length} · engine: ${llmEngine} · viral ${viralScore.score}/10 · hook: "${hookSelection?.selected_hook || scenes[0]?.voiceover}"`;
+  const summary = `drafted: ${scenes.length} scenes · kit ${kit} · media ${media.length} · engine: ${llmEngine} · viral ${viralScore.score}/10 · hook: "${hookSelection?.selected_hook || scenes[0]?.voiceover}" · llm ${draftMeta.calls} lần`;
   console.log(summary);
   return {
     ok: true,
@@ -1705,6 +2085,7 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
     editorial_core: editorialCore,
     hook_selection: hookSelection,
     viral_score: { score: viralScore.score, max: viralScore.max, ok: viralScore.ok },
+    llm_calls: draftMeta.calls,
     scenes,
     storyboard,
     summary,
@@ -1720,6 +2101,8 @@ async function runCli() {
   const dir = val("--project");
   const kit = val("--kit", "farm");
   const prompt = val("--prompt", "").trim();
+  const reviewFeedback = val("--feedback", "").trim();
+  const patch = args.includes("--patch");
   const runtime = Number(val("--runtime", "30")) || 30;
   const timeoutMs = Number(val("--timeout", "180000")) || 180000;
   let product = null;
@@ -1731,7 +2114,7 @@ async function runCli() {
       console.warn("[simple-draft] --product không phải JSON hợp lệ — bỏ qua");
     }
   }
-  await draftProject({ dir, kit, prompt, runtime, timeoutMs, product });
+  await draftProject({ dir, kit, prompt, runtime, timeoutMs, product, reviewFeedback, patch });
 }
 
 const isMain = process.argv[1] && (path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url)) || process.argv[1].endsWith("simple-draft.mjs"));

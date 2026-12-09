@@ -1,0 +1,71 @@
+{
+  "ok": true,
+  "model": "MiniMaxAI/MiniMax-M3",
+  "ms": 7043,
+  "usage": {
+    "prompt_tokens": 4357,
+    "completion_tokens": 332,
+    "total_tokens": 4689,
+    "prompt_tokens_details": {
+      "cached_tokens": 128,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0
+    },
+    "cache_creation_input_tokens": 0
+  },
+  "verdict": {
+    "tong": "TRUOT",
+    "luat": [
+      {
+        "id": "khac",
+        "o": "4.5s",
+        "ket_qua": "truot",
+        "bang_chung": "B-roll màn hình slide 'STARVING ARTIST', không có mặt người nói",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "o": "5.0s",
+        "ket_qua": "truot",
+        "bang_chung": "Slide chữ 'STARVING ARTIST IS A CONTROL MECHANISM', không mặt người nói",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "o": "5.5s",
+        "ket_qua": "truot",
+        "bang_chung": "Slide chữ 'STARVING ARTIST IS A', không mặt người nói",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "o": "6.0s",
+        "ket_qua": "truot",
+        "bang_chung": "Slide 'STARVING ARTIST IS A CONTROL MECHANISM', không mặt người nói",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "o": "6.5s",
+        "ket_qua": "truot",
+        "bang_chung": "Slide chữ xanh 'STARVING ARTIST...', không mặt người nói",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "o": "7.0s",
+        "ket_qua": "truot",
+        "bang_chung": "Slide 'STARVING ARTIST IS A CONTROL MECHANISM', không mặt người nói",
+        "chac": "cao"
+      }
+    ],
+    "sua": []
+  },
+  "raw": null,
+  "error": null,
+  "nhan_la": []
+}

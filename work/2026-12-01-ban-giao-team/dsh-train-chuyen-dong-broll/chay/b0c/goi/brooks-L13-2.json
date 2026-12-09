@@ -1,0 +1,43 @@
+{
+  "ok": true,
+  "model": "MiniMaxAI/MiniMax-M3",
+  "ms": 3358,
+  "usage": {
+    "prompt_tokens": 4404,
+    "completion_tokens": 167,
+    "total_tokens": 4571,
+    "prompt_tokens_details": {
+      "cached_tokens": 4403,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0
+    },
+    "cache_creation_input_tokens": 0
+  },
+  "verdict": {
+    "tong": "TRUOT",
+    "luat": [
+      {
+        "id": "khac",
+        "o": "1.5s,2.0s,2.5s,3.0s,3.5s,4.0s",
+        "ket_qua": "truot",
+        "bang_chung": "Màn hình phần mềm và thư viện video, không có mặt người nói",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "o": "4.5s,5.0s,5.5s,6.0s",
+        "ket_qua": "truot",
+        "bang_chung": "Màn hình phần mềm và bảng video, không có mặt người nói",
+        "chac": "cao"
+      }
+    ],
+    "sua": []
+  },
+  "raw": null,
+  "error": null,
+  "nhan_la": []
+}

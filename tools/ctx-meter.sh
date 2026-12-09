@@ -111,9 +111,49 @@ def parse_lines_from_stream(stream):
     return last_msg, context_window, session_id
 
 
+def parse_claude_code_transcript(file_path):
+    """Transcript Claude Code (~/.claude/projects/*/<sid>.jsonl): lấy usage của assistant cuối."""
+    usage = None
+    session_id = None
+    try:
+        with open(file_path, "r", encoding="utf-8", errors="ignore") as f:
+            for line in f:
+                if '"usage"' not in line or '"assistant"' not in line:
+                    continue
+                try:
+                    d = json.loads(line)
+                except Exception:
+                    continue
+                u = (d.get("message") or {}).get("usage") if d.get("type") == "assistant" else None
+                if u:
+                    usage = u
+                    session_id = d.get("sessionId") or session_id
+    except Exception:
+        return None
+    if not usage:
+        return None
+    prompt = (int(usage.get("input_tokens", 0))
+              + int(usage.get("cache_creation_input_tokens", 0))
+              + int(usage.get("cache_read_input_tokens", 0)))
+    output_tokens = int(usage.get("output_tokens", 0))
+    return {
+        "ctx": prompt + output_tokens,
+        "prompt": prompt,
+        "output": output_tokens,
+        "turn": 0,
+        "steps": 0,
+        "session": session_id or os.path.splitext(os.path.basename(file_path))[0],
+        "file": os.path.abspath(file_path),
+        "context_window": None,
+    }
+
+
 def parse_transcript(file_path):
     if not file_path or not os.path.isfile(file_path):
         return None
+
+    if os.sep + os.path.join(".claude", "projects") + os.sep in os.path.abspath(file_path):
+        return parse_claude_code_transcript(file_path)
 
     last_msg = None
     context_window = None
@@ -196,6 +236,17 @@ def find_transcript_file(cli_file=None):
     if env_file:
         p = os.path.expanduser(env_file)
         return p
+
+    # Chat Claude Code: chỉ đọc transcript của chính phiên này; không thấy thì UNKNOWN,
+    # tuyệt đối không rơi xuống ~/.dsh (sẽ lấy số của chat/DSH khác).
+    if os.environ.get("CLAUDECODE") or os.environ.get("CLAUDE_CODE_SESSION_ID"):
+        cc_sid = os.environ.get("CLAUDE_CODE_SESSION_ID", "")
+        if not cc_sid:
+            return None
+        found = glob.glob(os.path.expanduser(f"~/.claude/projects/*/{cc_sid}.jsonl"))
+        if not found:
+            return None
+        return max(found, key=os.path.getmtime)
 
     dsh_session = os.environ.get("DSH_SESSION_ID")
     if dsh_session:
@@ -388,6 +439,43 @@ def run_self_test():
         m_unknown = compute_metrics(parsed_empty, 80000, 150000, 250000)
         assert m_unknown["level"] == "UNKNOWN"
         checks_passed += 1
+
+        # Check 10-11: chat Claude Code đọc đúng phiên của chính nó, không mượn số DSH
+        fake_home = os.path.join(tmp_dir, "home")
+        cc_dir = os.path.join(fake_home, ".claude", "projects", "-proj")
+        dsh_dir = os.path.join(fake_home, ".dsh", "sessions", "x", "other")
+        os.makedirs(cc_dir)
+        os.makedirs(dsh_dir)
+        shutil.copy(fixture_file, os.path.join(dsh_dir, "session.v4.jsonl"))
+        cc_file = os.path.join(cc_dir, "cc-sid-1.jsonl")
+        with open(cc_file, "w") as f:
+            f.write('{"type":"user","sessionId":"cc-sid-1","message":{"role":"user"}}\n')
+            f.write('{"type":"assistant","sessionId":"cc-sid-1","message":{"usage":{"input_tokens":10,"cache_creation_input_tokens":1000,"cache_read_input_tokens":50000,"output_tokens":200}}}\n')
+            f.write('{"type":"assistant","sessionId":"cc-sid-1","message":{"usage":{"input_tokens":2,"cache_creation_input_tokens":2000,"cache_read_input_tokens":88000,"output_tokens":500}}}\n')
+        saved_env = {k: os.environ.get(k) for k in ("HOME", "CLAUDE_CODE_SESSION_ID", "CLAUDECODE", "DSH_SESSION_ID", "CTX_FILE")}
+        try:
+            for k in ("DSH_SESSION_ID", "CTX_FILE"):
+                os.environ.pop(k, None)
+            os.environ["HOME"] = fake_home
+            os.environ["CLAUDECODE"] = "1"
+            os.environ["CLAUDE_CODE_SESSION_ID"] = "cc-sid-1"
+            found = find_transcript_file()
+            assert found and os.path.samefile(found, cc_file), f"Check 10 failed: {found}"
+            p_cc = parse_transcript(found)
+            assert p_cc and p_cc["ctx"] == 90502 and p_cc["prompt"] == 90002 and p_cc["session"] == "cc-sid-1", f"Check 10 failed: {p_cc}"
+            checks_passed += 1
+
+            os.environ["CLAUDE_CODE_SESSION_ID"] = "cc-sid-missing"
+            assert find_transcript_file() is None, "Check 11 failed: mượn phiên DSH khác"
+            os.environ.pop("CLAUDE_CODE_SESSION_ID")
+            assert find_transcript_file() is None, "Check 11 failed: CLAUDECODE không có session id vẫn mượn DSH"
+            checks_passed += 1
+        finally:
+            for k, v in saved_env.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
 
         print(f"SELFTEST ok ({checks_passed} checks)")
         sys.exit(0)

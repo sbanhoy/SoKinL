@@ -1,0 +1,16 @@
+# ecc.patch.yml — lớp `--patch` nạp plugin cầu ECC vào DSH (P3.2 bước 2).
+#
+# Cách dùng (CHƯA bật cho run thật ở task p43):
+#   dsh --profile headless --dump-config --patch tools/dsh-ecc/ecc.patch.yml
+#   dsh headless --patch .agents/config/dsh-headless-cc.yml --patch tools/dsh-ecc/ecc.patch.yml
+#
+# `name: ./ecc-bridge.mjs` được DSH neo thành file URL theo THƯ MỤC CỦA FILE PATCH
+# (anchorInsertedPluginNames, docs/research/dsh-ecc-hooks-0.2.2.md §Khối insert),
+# nên patch chạy được bất kể cwd — chỉ cần đường dẫn tới chính file patch này.
+#
+# Gỡ: bỏ dòng `--patch tools/dsh-ecc/ecc.patch.yml` khỏi lệnh gọi dsh. Không sửa
+# `~/.dsh/profiles/headless/cordis.patch.yml` (profile chưa bật, xem check p43).
+- insert:
+    - id: dsh-ecc-bridge
+      name: ./ecc-bridge.mjs
+      config: {}

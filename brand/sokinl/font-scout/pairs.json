@@ -1,0 +1,222 @@
+[
+  {
+    "name": "Grotesk Cá Tính",
+    "display": {
+      "family": "Bricolage Grotesque",
+      "weight": 700,
+      "file": "fonts/bricolagegrotesque.ttf",
+      "license_file": "licenses/bricolagegrotesque-OFL.txt"
+    },
+    "body": {
+      "family": "Onest",
+      "weight": 400,
+      "file": "fonts/onest.ttf",
+      "license_file": "licenses/onest-OFL.txt"
+    },
+    "source_packages": [
+      "lovable",
+      "resend"
+    ],
+    "mood": "Grotesk lai không đều, có nét gãy chủ đích ở chữ hoa; thể hiện công cụ AI đang được xây dựng chứ không phải công ty đã bão hoà.",
+    "use_for": "veloper tools / AI product, hero + caption TikTok",
+    "vi_note": "Dấu mũ và dấu móc dày vừa, cần line-height ≥1.06 cho dòng tiêu đề 2 tầng dấu; dùng 700, tránh 800 vì chữ Việt bị bí."
+  },
+  {
+    "name": "Biên Tập Ấm",
+    "display": {
+      "family": "Fraunces",
+      "weight": 600,
+      "file": "fonts/fraunces.ttf",
+      "license_file": "licenses/fraunces-OFL.txt"
+    },
+    "body": {
+      "family": "Public Sans",
+      "weight": 400,
+      "file": "fonts/publicsans.ttf",
+      "license_file": "licenses/publicsans-OFL.txt"
+    },
+    "source_packages": [
+      "claude",
+      "warm-editorial"
+    ],
+    "mood": "Serif biên tập có trục WONK, đậm chất tạp chí giấy nhưng vẫn đọc được trên màn hình dọc.",
+    "use_for": "explainer tài chính, video đọc chữ, bảng tin thị trường",
+    "vi_note": "Fraunces giữ đủ Ắ Ộ Ự; ở cỡ nhỏ <20px nên tắt WONK và dùng opsz lớn để nét thanh không gãy."
+  },
+  {
+    "name": "Condensed Áp Phích",
+    "display": {
+      "family": "Big Shoulders",
+      "weight": 800,
+      "file": "fonts/bigshoulders.ttf",
+      "license_file": "licenses/bigshoulders-OFL.txt"
+    },
+    "body": {
+      "family": "Hanken Grotesk",
+      "weight": 400,
+      "file": "fonts/hankengrotesk.ttf",
+      "license_file": "licenses/hankengrotesk-OFL.txt"
+    },
+    "source_packages": [
+      "wired",
+      "spacex"
+    ],
+    "mood": "Condensed cao, hẹp, viết hoa như biển hiệu; đọc được ngay ở khung 9:16 khi người xem lướt nhanh.",
+    "use_for": "hook 2 giây đầu video dọc, số liệu khoá",
+    "vi_note": "Condensed làm dấu thanh chồng dễ đụng đỉnh chữ; cần giãn dòng 1.1 và tránh all-caps quá 6 từ."
+  },
+  {
+    "name": "Đậm Việt",
+    "display": {
+      "family": "Phudu",
+      "weight": 800,
+      "file": "fonts/phudu.ttf",
+      "license_file": "licenses/phudu-OFL.txt"
+    },
+    "body": {
+      "family": "Chivo",
+      "weight": 500,
+      "file": "fonts/chivo.ttf",
+      "license_file": "licenses/chivo-OFL.txt"
+    },
+    "source_packages": [
+      "nike",
+      "vodafone"
+    ],
+    "mood": "Display nén do Dương Trần vẽ cho tiếng Việt; nặng, thẳng, dấu đặt đúng chỗ nên đọc được ở cỡ lớn.",
+    "use_for": "kênh nội dung Việt, thumbnail chữ lớn, quote",
+    "vi_note": "Phudu đủ Ắ Ộ Ự và giữ dấu không chồng ở 800; hợp chữ in hoa 5-7 từ, không dùng cho đoạn dài."
+  },
+  {
+    "name": "Hình Học Rộng",
+    "display": {
+      "family": "Unbounded",
+      "weight": 500,
+      "file": "fonts/unbounded.ttf",
+      "license_file": "licenses/unbounded-OFL.txt"
+    },
+    "body": {
+      "family": "Geist",
+      "weight": 400,
+      "file": "fonts/geist.ttf",
+      "license_file": "licenses/geist-OFL.txt"
+    },
+    "source_packages": [
+      "vercel",
+      "binance"
+    ],
+    "mood": "Geometric rộng, chữ như khối kiến trúc; hợp sản phẩm crypto, hạ tầng, model AI.",
+    "use_for": "tech brief, so sánh lựa chọn, slide số liệu",
+    "vi_note": "Unbounded đủ dấu nhưng rất rộng: tiêu đề Việt dài sẽ tràn, giới hạn 4-5 từ mỗi dòng."
+  },
+  {
+    "name": "Tạp Chí Văn Học",
+    "display": {
+      "family": "Newsreader",
+      "weight": 500,
+      "file": "fonts/newsreader.ttf",
+      "license_file": "licenses/newsreader-OFL.txt"
+    },
+    "body": {
+      "family": "Familjen Grotesk",
+      "weight": 400,
+      "file": "fonts/familjengrotesk.ttf",
+      "license_file": "licenses/familjengrotesk-OFL.txt"
+    },
+    "source_packages": [
+      "kami",
+      "publication"
+    ],
+    "mood": "Serif tin tức có opsz, mảnh và có nhịp đọc; ghép grotesk Thụy Điển trung tính làm thân bài.",
+    "use_for": "video kể chuyện, explainer 60-90 giây, newsletter",
+    "vi_note": "Newsreader ở 500 giữ dấu thanh mảnh, hợp nền sáng; đừng dùng dưới 16px."
+  },
+  {
+    "name": "Máy Móc Nặng",
+    "display": {
+      "family": "Anybody",
+      "weight": 800,
+      "file": "fonts/anybody.ttf",
+      "license_file": "licenses/anybody-OFL.txt"
+    },
+    "body": {
+      "family": "Mona Sans",
+      "weight": 400,
+      "file": "fonts/monasans.ttf",
+      "license_file": "licenses/monasans-OFL.txt"
+    },
+    "source_packages": [
+      "elevenlabs",
+      "together-ai"
+    ],
+    "mood": "Variable width kéo dãn, khối chữ nặng và lạ; tạo cảm giác máy móc thay vì thân thiện giả tạo.",
+    "use_for": "AI agent, hạ tầng, video so sánh thông số",
+    "vi_note": "Anybody wdth 75 giữ dấu tốt hơn wdth 100 ở cùng cỡ; chỉ dùng cho tiêu đề ngắn."
+  },
+  {
+    "name": "Didone Tài Chính",
+    "display": {
+      "family": "Libre Bodoni",
+      "weight": 600,
+      "file": "fonts/librebodoni.ttf",
+      "license_file": "licenses/librebodoni-OFL.txt"
+    },
+    "body": {
+      "family": "Commissioner",
+      "weight": 400,
+      "file": "fonts/commissioner.ttf",
+      "license_file": "licenses/commissioner-OFL.txt"
+    },
+    "source_packages": [
+      "luxury",
+      "stripe"
+    ],
+    "mood": "Didone tương phản cao, sang nhưng không sến; đối lập với grotesk variable của Commissioner.",
+    "use_for": "bảng thương hiệu, video tài chính cao cấp, báo cáo",
+    "vi_note": "Nét thanh của Bodoni mảnh, dấu hỏi/dấu ngã dễ đứt ở cỡ nhỏ; chỉ dùng ≥40px."
+  },
+  {
+    "name": "Mono Kỹ Thuật",
+    "display": {
+      "family": "Sono",
+      "weight": 700,
+      "file": "fonts/sono.ttf",
+      "license_file": "licenses/sono-OFL.txt"
+    },
+    "body": {
+      "family": "Elms Sans",
+      "weight": 400,
+      "file": "fonts/elmssans.ttf",
+      "license_file": "licenses/elmssans-OFL.txt"
+    },
+    "source_packages": [
+      "huggingface",
+      "hud"
+    ],
+    "mood": "Mono mềm có trục MONO riêng, đọc như terminal nhưng không lạnh; thân bài grotesk để bù độ cứng.",
+    "use_for": "hướng dẫn code, AI/ML, thông số kỹ thuật",
+    "vi_note": "Sono 700 giữ dấu rõ ở cả Ắ Ộ Ự; để MONO=100 cho tiêu đề, MONO=0 khi cần đoạn văn dài tiếng Việt."
+  },
+  {
+    "name": "Ấm Cổ Điển",
+    "display": {
+      "family": "Petrona",
+      "weight": 700,
+      "file": "fonts/petrona.ttf",
+      "license_file": "licenses/petrona-OFL.txt"
+    },
+    "body": {
+      "family": "Wix Madefor Text",
+      "weight": 400,
+      "file": "fonts/wixmadefortext.ttf",
+      "license_file": "licenses/wixmadefortext-OFL.txt"
+    },
+    "source_packages": [
+      "editorial",
+      "modern"
+    ],
+    "mood": "Serif có nét gãy nhẹ ở chân, ấm và bình dân; ghép sans thân thiện cho nội dung đời sống.",
+    "use_for": "nội dung đời sống, tài chính cá nhân, video dạy học",
+    "vi_note": "Petrona 700 dày vừa đủ cho dấu nặng; Wix Madefor Text có đủ Ắ Ễ Ợ nhưng kerning hơi chặt với Đ."
+  }
+]

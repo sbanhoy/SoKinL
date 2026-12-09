@@ -5,7 +5,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 const ASPECTS = new Set(["9:16", "16:9", "1:1"]);
-const PRIVACY = new Set(["unlisted"]);
+const PRIVACY = new Set(["public", "unlisted", "private"]);
 const DATA_REL = "sokinl-ai/data/kit-videos.json";
 const OUT_REL = "sokinl-ai/web/kit-videos.js";
 
@@ -18,7 +18,7 @@ export function readKitVideos(root) {
     const v = raw[id];
     if (!v || typeof v !== "object") throw new Error(`kit-videos: ${id} không phải object`);
     if (!ASPECTS.has(v.aspect)) throw new Error(`kit-videos: ${id} aspect lạ "${v.aspect}"`);
-    if (!PRIVACY.has(v.privacy)) throw new Error(`kit-videos: ${id} privacy phải unlisted`);
+    if (!PRIVACY.has(v.privacy)) throw new Error(`kit-videos: ${id} privacy phải public|unlisted|private`);
     if (typeof v.youtubeId !== "string") throw new Error(`kit-videos: ${id} youtubeId phải string`);
     if (typeof v.source !== "string" || !v.source) throw new Error(`kit-videos: ${id} thiếu source`);
   }

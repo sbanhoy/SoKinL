@@ -1,0 +1,61 @@
+---
+loai: luat
+cap_nhat: 2026-12-08
+nguon: $WS/AGENTS.md §9, §14.3, §16 (bản đầy đủ trước 28/11, .agents/backup/agents-chuan-7-khu-20261128/); plans/claudeteam-th-suy-ngh-polished-fox.md §7.1; plan docs/superpowers/plans/2026-11-27-sokinl-tu-chay.md mục 3 + progress P0.3 (anh duyệt 26/11)
+chu_so_huu: anh-long
+---
+# Vùng cấm
+
+Gặp việc đụng vùng cấm: dừng, ghi `status=blocked`, báo.
+
+## 1. Dữ liệu RM ngân hàng
+- **RM đã xoá 26/11/2026, không cào lại.** Bản còn trong lịch sử git `c44ed0f` (anh chọn để nguyên) và trong Trash: cấm đọc, cấm khôi phục.
+- Đường dẫn vẫn cấm nếu xuất hiện lại: `rm-bridge`, `rm-snapshot`, `data/company`, `labs/vay-*` (trong `$WS`; `data/company` có thể nằm ở `$WS/data/company` hoặc `$WS/sokinl-house/data/company`, chưa xác minh, coi cả hai là cấm).
+- Không đọc, không đo nội dung, không sao chép, không đưa vào log hay prompt.
+- Chỉ ghi "vùng cấm". Dọn ổ chỉ đo dung lượng (không liệt kê nội dung).
+- Bản gửi lên Google Drive loại hoàn toàn RM (`rsync --exclude`).
+- Việc dính RM xử như RM. Anh cần xem: `kits/shinhan-mylife-9x16`, `writings/kich-ban-2pn-vinhomes-grand-park`, `out/{property,vinhomes,sunview-go-dua}`.
+- Phản ứng: [[ngan-hang-ymyl]], [[bi-mat]].
+
+## 2. `skills/minimal-talking-head/`
+- Từ 01/12/2026: Claude Team toàn quyền, Pro cá nhân là worker. DSH và agent khác không ghi. Xem [[pro-ca-nhan]].
+- Không dọn `skills/minimal-talking-head/skill_knowledge/frames`. Cẩn thận lệnh `find -name frames`.
+
+### 2.1 Phạm vi (lệnh anh Long 20/11/2026, sửa 01/12/2026, hiệu lực tới 15/12/2026)
+
+- Được ghi, chạy, render trong `skills/minimal-talking-head/` và file nó tạo (`remotion/out/**`, `bang-gu/**`, `logs/**`): **Claude Team** (tổng chỉ huy) và **Claude Pro cá nhân** (worker). Mỗi lúc một bên, `scope-claim` trước.
+- DSH (web lẫn headless) và agent khác: CẤM ghi, chỉ đọc khi cần trả lời. Gặp việc đụng thư mục này thì dừng, ghi `status=blocked`, lý do "§16: chỉ Claude Team hoặc Pro được ghi".
+- Ca tự động (sre-daemon, shift-run, auto-rescue, dọn tmp, backup): không dọn, không gỡ lock, không xoá bundle trong thư mục này.
+- `tick` từ chối task đụng `skills/minimal-talking-head/**` tới 15/12/2026 (anh duyệt plan 26/11/2026).
+- Gỡ luật: chỉ anh Long lệnh, hoặc tự hết hiệu lực sau 15/12/2026.
+
+## 3. Tầng đóng băng
+- `~/.claude/skills/**`: 6 kit video `agentvid-motion-*` (gồm `product-promo`) + `explainer-ai-for-business-music`, và brand chuẩn SoKinL AI `sokinl-brand/` (white-label 2026-10-23). Không cài lại, không sửa. `$WS/sokinl-ai/**` (studio) chỉ một agent được ghi; mỗi thư mục video thuộc về agent tạo ra nó.
+- ECC không được ghi đè skill riêng của công ty (`sokinl-*`, `agentvid-*`, `ds-*` trong `~/.claude/skills`, `~/.dsh/skills`), kể cả khi cài hay nâng cấp ECC.
+- `sokinl-ai/**` (studio): chỉ một agent ghi, khi chat khác giữ claim thì cấm.
+- Bộ kiểm Claude viết (hiện ở `~/claude-bridge/checks/`, `tools/night/checks/`, `tools/studio-ci/checks/`, `tools/kit-gate/`): DSH không sửa. `verify-task.sh` từ chối khi bị sửa. Thư mục `~/claude-bridge/gates/` theo kế hoạch là dự kiến, chưa tạo (kiểm 25/11).
+
+### 3.1 Soi frontmatter skill (29/11/2026)
+
+Bộ kiểm `node tools/night/checks/check-skill-frontmatter.mjs [thư-mục]` soi theo chuẩn rút từ
+58 file thật của Anthropic. Đã sửa 6 lỗi: `sokinl-kit-life-problem` và `agentvid-house-review-9x16`
+thiếu frontmatter hoàn toàn (DSH không nạp được, catalog không thấy), `skill-stocktake` thiếu `name`,
+`pr` description 29 ký tự, và 4 skill `agentvid-motion-*` có description dài quá 900 ký tự
+(đã tách cue sang `when_to_use`). Kết quả: 92/92 skill `~/.claude/skills` sạch, 64/64 `~/.agents/skills` sạch.
+
+Mở tầng đóng băng lần này hợp lệ: `scope-claim` của `~/.claude/skills` trống, `render-lock` rỗng,
+không tiến trình render nào. Chỉ sửa frontmatter, không đụng thân skill hay engine.
+
+## 4. `AGENTS.md`
+- Chỉ sửa khi anh duyệt. Mọi đề xuất vào `.agents/proposals/`.
+- `AGENTS.local.md` (gitignored) là dữ kiện riêng máy.
+
+## 5. Gu cá nhân `ds-gu-anh-long`
+- Chỉ khi anh gõ đúng `/ds-gu-anh-long`. Không gửi, chép, suy ra cho worker.
+- Không áp lên `sokinl-ai/web/**`, kit chung, template giao khách.
+
+## 6. Khác
+- Zalo `Database`: không đụng. Zalo media chỉ dọn bằng cài đặt trong app Zalo, anh bấm.
+- Phiên Claude/DSH đang chạy, render đang chạy, backup (21:15 tới 21:50): không dọn.
+- Dịch vụ HTTP đang chạy (house, vay, studio): chỉ gọi, không sửa file.
+- Mac chỉ ĐỌC khi khảo sát; ghi phải `scope-claim` ([[giao-viec-dsh]]).

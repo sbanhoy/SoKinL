@@ -10,6 +10,14 @@
 //   GET /api/mcp, catalog, get_feedback, export_vault, import_vault, open_framejam có rò rỉ
 //   đường dẫn tuyệt đối (các tiêu chí tương ứng sẽ FAIL trung thực, không phải pass giả).
 
+import { KIT_LIST, HIDDEN_KITS } from "../../kits.mjs";
+
+// Ma trận 41 kit; MCP chỉ công bố kit đang mở. 6 kit tạm ẩn từ bfbd671 (25/11, "ẩn 6 kit lộ ảnh mẫu").
+// Kỳ vọng tính từ ma trận trừ danh sách ẩn, để ẩn/mở kit không làm tiêu chí lỗi thời.
+const MATRIX_KITS = 41;
+const OPEN_KITS = KIT_LIST.filter((k) => !HIDDEN_KITS.has(k.id)).length;
+if (KIT_LIST.length !== MATRIX_KITS) throw new Error(`b-mcp: ma trận ${KIT_LIST.length} kit, hợp đồng ${MATRIX_KITS}`);
+
 const MCP_PATH = "/api/mcp";
 const CATALOG_PATH = "/api/framejam/catalog";
 const JSON_HEADERS = { "content-type": "application/json" };
@@ -249,8 +257,8 @@ export const criteria = [
       if(!r||!r.result)die("khong co result");
       if(!Array.isArray(r.result.content)||r.result.content[0].type!=="text")die("content khong phai text");
       const data=JSON.parse(r.result.content[0].text);
-      if(data.totalKits!==41)die("totalKits "+data.totalKits);
-      if(r.result.structuredContent.totalKits!==41)die("structuredContent sai");
+      if(data.totalKits!==${OPEN_KITS})die("totalKits "+data.totalKits);
+      if(r.result.structuredContent.totalKits!==${OPEN_KITS})die("structuredContent sai");
       win("stdio tools/call tra dung 2 kenh");`)),
     ref: REF.mcp,
   },
@@ -320,14 +328,14 @@ export const criteria = [
   /* ------------------------------------- nhóm B3: tools/call nhóm chỉ đọc */
   {
     prio: "P0",
-    title: "studio_list_kits trả đủ 41 kit trong ma trận",
-    probe: toolProbe("studio_list_kits", {}, { path: "result.structuredContent.totalKits", equals: 41 }),
+    title: "studio_list_kits trả đủ mọi kit đang mở (ma trận 41 trừ kit tạm ẩn)",
+    probe: toolProbe("studio_list_kits", {}, { path: "result.structuredContent.totalKits", equals: OPEN_KITS }),
     ref: REF.kits,
   },
   {
     prio: "P0",
-    title: "studio_list_kits trả mảng kits đúng 41 phần tử",
-    probe: toolProbe("studio_list_kits", {}, { path: "result.structuredContent.kits", len: 41 }),
+    title: "studio_list_kits trả mảng kits đúng số kit đang mở",
+    probe: toolProbe("studio_list_kits", {}, { path: "result.structuredContent.kits", len: OPEN_KITS }),
     ref: REF.kits,
   },
   {

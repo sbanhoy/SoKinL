@@ -1,0 +1,268 @@
+/* presets.css — biến màu đọc từ video @hoanganh_thrive (v5).
+   Sinh từ presets.json; tên biến: --hoanganh-<bộ>-<n>.
+:root {
+  --hoanganh-den-xanh-do-neon-1: #0A0A0A; /* đen */
+  --hoanganh-den-xanh-do-neon-nen: var(--hoanganh-den-xanh-do-neon-1);
+  --hoanganh-den-xanh-do-neon-2: #007BA7; /* xanh */
+  --hoanganh-den-xanh-do-neon-chu: var(--hoanganh-den-xanh-do-neon-2);
+  --hoanganh-den-xanh-do-neon-3: #FF2D95; /* đỏ neon */
+  --hoanganh-den-xanh-do-neon-nhan: var(--hoanganh-den-xanh-do-neon-3);
+  --hoanganh-bac-tim-vang-cuc-1: #E5E4E2; /* bạc */
+  --hoanganh-bac-tim-vang-cuc-nen: var(--hoanganh-bac-tim-vang-cuc-1);
+  --hoanganh-bac-tim-vang-cuc-2: #3A0F34; /* tím */
+  --hoanganh-bac-tim-vang-cuc-chu: var(--hoanganh-bac-tim-vang-cuc-2);
+  --hoanganh-bac-tim-vang-cuc-3: #EAAA00; /* vàng cúc */
+  --hoanganh-bac-tim-vang-cuc-nhan: var(--hoanganh-bac-tim-vang-cuc-3);
+  --hoanganh-nau-bac-tim-1: #6F4E37; /* nâu */
+  --hoanganh-nau-bac-tim-nen: var(--hoanganh-nau-bac-tim-1);
+  --hoanganh-nau-bac-tim-2: #DDE3E8; /* bạc */
+  --hoanganh-nau-bac-tim-chu: var(--hoanganh-nau-bac-tim-2);
+  --hoanganh-nau-bac-tim-3: #E6E0F0; /* tím */
+  --hoanganh-nau-bac-tim-nhan: var(--hoanganh-nau-bac-tim-3);
+  --hoanganh-den-xanh-cobalt-xanh-1: #030407; /* đen */
+  --hoanganh-den-xanh-cobalt-xanh-nen: var(--hoanganh-den-xanh-cobalt-xanh-1);
+  --hoanganh-den-xanh-cobalt-xanh-2: #1558C9; /* xanh cobalt */
+  --hoanganh-den-xanh-cobalt-xanh-chu: var(--hoanganh-den-xanh-cobalt-xanh-2);
+  --hoanganh-den-xanh-cobalt-xanh-3: #D4FF24; /* xanh */
+  --hoanganh-den-xanh-cobalt-xanh-nhan: var(--hoanganh-den-xanh-cobalt-xanh-3);
+  --hoanganh-hong-tim-cam-1: #E7B0DE; /* hồng */
+  --hoanganh-hong-tim-cam-nen: var(--hoanganh-hong-tim-cam-1);
+  --hoanganh-hong-tim-cam-2: #400849; /* tím */
+  --hoanganh-hong-tim-cam-chu: var(--hoanganh-hong-tim-cam-2);
+  --hoanganh-hong-tim-cam-3: #FF5A0A; /* cam */
+  --hoanganh-hong-tim-cam-nhan: var(--hoanganh-hong-tim-cam-3);
+  --hoanganh-xam-kem-do-burgundy-1: #A5A79B; /* xám */
+  --hoanganh-xam-kem-do-burgundy-nen: var(--hoanganh-xam-kem-do-burgundy-1);
+  --hoanganh-xam-kem-do-burgundy-2: #E8D2B5; /* kem */
+  --hoanganh-xam-kem-do-burgundy-chu: var(--hoanganh-xam-kem-do-burgundy-2);
+  --hoanganh-xam-kem-do-burgundy-3: #590907; /* đỏ burgundy */
+  --hoanganh-xam-kem-do-burgundy-nhan: var(--hoanganh-xam-kem-do-burgundy-3);
+  --hoanganh-xanh-da-troi-trang-hong-1: #0297DE; /* xanh da trời */
+  --hoanganh-xanh-da-troi-trang-hong-nen: var(--hoanganh-xanh-da-troi-trang-hong-1);
+  --hoanganh-xanh-da-troi-trang-hong-2: #FFFFFF; /* trắng */
+  --hoanganh-xanh-da-troi-trang-hong-chu: var(--hoanganh-xanh-da-troi-trang-hong-2);
+  --hoanganh-xanh-da-troi-trang-hong-3: #D83995; /* hồng */
+  --hoanganh-xanh-da-troi-trang-hong-nhan: var(--hoanganh-xanh-da-troi-trang-hong-3);
+  --hoanganh-den-xanh-cam-1: #02070A; /* đen */
+  --hoanganh-den-xanh-cam-nen: var(--hoanganh-den-xanh-cam-1);
+  --hoanganh-den-xanh-cam-2: #09318D; /* xanh */
+  --hoanganh-den-xanh-cam-chu: var(--hoanganh-den-xanh-cam-2);
+  --hoanganh-den-xanh-cam-3: #FC734D; /* cam */
+  --hoanganh-den-xanh-cam-nhan: var(--hoanganh-den-xanh-cam-3);
+  --hoanganh-xanh-trang-hong-1: #09318D; /* xanh */
+  --hoanganh-xanh-trang-hong-nen: var(--hoanganh-xanh-trang-hong-1);
+  --hoanganh-xanh-trang-hong-2: #FCFFFF; /* trắng */
+  --hoanganh-xanh-trang-hong-chu: var(--hoanganh-xanh-trang-hong-2);
+  --hoanganh-xanh-trang-hong-3: #FD91CC; /* hồng */
+  --hoanganh-xanh-trang-hong-nhan: var(--hoanganh-xanh-trang-hong-3);
+  --hoanganh-den-xanh-la-do-1: #171717; /* đen */
+  --hoanganh-den-xanh-la-do-nen: var(--hoanganh-den-xanh-la-do-1);
+  --hoanganh-den-xanh-la-do-2: #88F9C0; /* xanh lá */
+  --hoanganh-den-xanh-la-do-chu: var(--hoanganh-den-xanh-la-do-2);
+  --hoanganh-den-xanh-la-do-3: #A31C1B; /* đỏ */
+  --hoanganh-den-xanh-la-do-nhan: var(--hoanganh-den-xanh-la-do-3);
+  --hoanganh-vang-den-tim-1: #FFF21A; /* vàng */
+  --hoanganh-vang-den-tim-nen: var(--hoanganh-vang-den-tim-1);
+  --hoanganh-vang-den-tim-2: #171717; /* đen */
+  --hoanganh-vang-den-tim-chu: var(--hoanganh-vang-den-tim-2);
+  --hoanganh-vang-den-tim-3: #A66BFF; /* tím */
+  --hoanganh-vang-den-tim-nhan: var(--hoanganh-vang-den-tim-3);
+  --hoanganh-nau-vang-vang-kim-1: #5B4632; /* nâu */
+  --hoanganh-nau-vang-vang-kim-nen: var(--hoanganh-nau-vang-vang-kim-1);
+  --hoanganh-nau-vang-vang-kim-2: #F4D9A0; /* vàng */
+  --hoanganh-nau-vang-vang-kim-chu: var(--hoanganh-nau-vang-vang-kim-2);
+  --hoanganh-nau-vang-vang-kim-3: #C8792C; /* vàng kim */
+  --hoanganh-nau-vang-vang-kim-nhan: var(--hoanganh-nau-vang-vang-kim-3);
+  --hoanganh-cam-xanh-la-vang-tuoi-1: #FD550A; /* cam */
+  --hoanganh-cam-xanh-la-vang-tuoi-nen: var(--hoanganh-cam-xanh-la-vang-tuoi-1);
+  --hoanganh-cam-xanh-la-vang-tuoi-2: #015D47; /* xanh lá */
+  --hoanganh-cam-xanh-la-vang-tuoi-chu: var(--hoanganh-cam-xanh-la-vang-tuoi-2);
+  --hoanganh-cam-xanh-la-vang-tuoi-3: #E0F354; /* vàng tươi */
+  --hoanganh-cam-xanh-la-vang-tuoi-nhan: var(--hoanganh-cam-xanh-la-vang-tuoi-3);
+  --hoanganh-den-tim-xanh-mint-1: #01010D; /* đen */
+  --hoanganh-den-tim-xanh-mint-nen: var(--hoanganh-den-tim-xanh-mint-1);
+  --hoanganh-den-tim-xanh-mint-2: #6331FB; /* tím */
+  --hoanganh-den-tim-xanh-mint-chu: var(--hoanganh-den-tim-xanh-mint-2);
+  --hoanganh-den-tim-xanh-mint-3: #88F9C0; /* xanh mint */
+  --hoanganh-den-tim-xanh-mint-nhan: var(--hoanganh-den-tim-xanh-mint-3);
+  --hoanganh-xanh-thep-xanh-navy-hong-d-1: #DBF2FC; /* xanh thép */
+  --hoanganh-xanh-thep-xanh-navy-hong-d-nen: var(--hoanganh-xanh-thep-xanh-navy-hong-d-1);
+  --hoanganh-xanh-thep-xanh-navy-hong-d-2: #072D59; /* xanh navy */
+  --hoanganh-xanh-thep-xanh-navy-hong-d-chu: var(--hoanganh-xanh-thep-xanh-navy-hong-d-2);
+  --hoanganh-xanh-thep-xanh-navy-hong-d-3: #FD6E88; /* hồng đỏ */
+  --hoanganh-xanh-thep-xanh-navy-hong-d-nhan: var(--hoanganh-xanh-thep-xanh-navy-hong-d-3);
+  --hoanganh-xanh-da-troi-trang-may-do-1: #0099FF; /* xanh da trời */
+  --hoanganh-xanh-da-troi-trang-may-do-nen: var(--hoanganh-xanh-da-troi-trang-may-do-1);
+  --hoanganh-xanh-da-troi-trang-may-do-2: #FDFDFF; /* trắng mây */
+  --hoanganh-xanh-da-troi-trang-may-do-chu: var(--hoanganh-xanh-da-troi-trang-may-do-2);
+  --hoanganh-xanh-da-troi-trang-may-do-3: #F42902; /* đỏ hổ phách */
+  --hoanganh-xanh-da-troi-trang-may-do-nhan: var(--hoanganh-xanh-da-troi-trang-may-do-3);
+  --hoanganh-cam-trang-tuyet-xanh-acid-1: #F02B0B; /* cam — mau that; tac gia in nham nhan #E0F354 */
+  --hoanganh-cam-trang-tuyet-xanh-acid-nen: var(--hoanganh-cam-trang-tuyet-xanh-acid-1);
+  --hoanganh-cam-trang-tuyet-xanh-acid-2: #FDFDFE; /* trắng tuyết */
+  --hoanganh-cam-trang-tuyet-xanh-acid-chu: var(--hoanganh-cam-trang-tuyet-xanh-acid-2);
+  --hoanganh-cam-trang-tuyet-xanh-acid-3: #C6FF01; /* xanh acid — mau that; tac gia in nham nhan #83FD80 */
+  --hoanganh-cam-trang-tuyet-xanh-acid-nhan: var(--hoanganh-cam-trang-tuyet-xanh-acid-3);
+  --hoanganh-xanh-xa-phia-xanh-dai-duon-1: #0042AC; /* xanh xà phía */
+  --hoanganh-xanh-xa-phia-xanh-dai-duon-nen: var(--hoanganh-xanh-xa-phia-xanh-dai-duon-1);
+  --hoanganh-xanh-xa-phia-xanh-dai-duon-2: #00D3FB; /* xanh đại dương */
+  --hoanganh-xanh-xa-phia-xanh-dai-duon-chu: var(--hoanganh-xanh-xa-phia-xanh-dai-duon-2);
+  --hoanganh-xanh-xa-phia-xanh-dai-duon-3: #83FD80; /* xanh neon */
+  --hoanganh-xanh-xa-phia-xanh-dai-duon-nhan: var(--hoanganh-xanh-xa-phia-xanh-dai-duon-3);
+  --hoanganh-xanh-duong-xanh-navy-cam-s-1: #B6DFED; /* xanh dương */
+  --hoanganh-xanh-duong-xanh-navy-cam-s-nen: var(--hoanganh-xanh-duong-xanh-navy-cam-s-1);
+  --hoanganh-xanh-duong-xanh-navy-cam-s-2: #002941; /* xanh navy */
+  --hoanganh-xanh-duong-xanh-navy-cam-s-chu: var(--hoanganh-xanh-duong-xanh-navy-cam-s-2);
+  --hoanganh-xanh-duong-xanh-navy-cam-s-3: #FD6E6E; /* cam san hô */
+  --hoanganh-xanh-duong-xanh-navy-cam-s-nhan: var(--hoanganh-xanh-duong-xanh-navy-cam-s-3);
+  --hoanganh-kem-nhat-do-burgundy-vang-1: #FDEFD6; /* xanh nhạt */
+  --hoanganh-kem-nhat-do-burgundy-vang-nen: var(--hoanganh-kem-nhat-do-burgundy-vang-1);
+  --hoanganh-kem-nhat-do-burgundy-vang-2: #731328; /* đỏ burgundy */
+  --hoanganh-kem-nhat-do-burgundy-vang-chu: var(--hoanganh-kem-nhat-do-burgundy-vang-2);
+  --hoanganh-kem-nhat-do-burgundy-vang-3: #FEC40B; /* vàng bơ */
+  --hoanganh-kem-nhat-do-burgundy-vang-nhan: var(--hoanganh-kem-nhat-do-burgundy-vang-3);
+  --hoanganh-den-than-xanh-da-troi-do-1: #0A0302; /* đen than */
+  --hoanganh-den-than-xanh-da-troi-do-nen: var(--hoanganh-den-than-xanh-da-troi-do-1);
+  --hoanganh-den-than-xanh-da-troi-do-2: #B6DFF6; /* xanh da trời */
+  --hoanganh-den-than-xanh-da-troi-do-chu: var(--hoanganh-den-than-xanh-da-troi-do-2);
+  --hoanganh-den-than-xanh-da-troi-do-3: #E20A21; /* đỏ */
+  --hoanganh-den-than-xanh-da-troi-do-nhan: var(--hoanganh-den-than-xanh-da-troi-do-3);
+  --hoanganh-xanh-da-troi-trang-may-do-2-1: #329DD2; /* xanh da trời */
+  --hoanganh-xanh-da-troi-trang-may-do-2-nen: var(--hoanganh-xanh-da-troi-trang-may-do-2-1);
+  --hoanganh-xanh-da-troi-trang-may-do-2-2: #F8FAFC; /* trắng mây */
+  --hoanganh-xanh-da-troi-trang-may-do-2-chu: var(--hoanganh-xanh-da-troi-trang-may-do-2-2);
+  --hoanganh-xanh-da-troi-trang-may-do-2-3: #EB2F33; /* đỏ scarlet */
+  --hoanganh-xanh-da-troi-trang-may-do-2-nhan: var(--hoanganh-xanh-da-troi-trang-may-do-2-3);
+  --hoanganh-den-xanh-azure-cam-do-1: #080F1B; /* đen */
+  --hoanganh-den-xanh-azure-cam-do-nen: var(--hoanganh-den-xanh-azure-cam-do-1);
+  --hoanganh-den-xanh-azure-cam-do-2: #329DD2; /* xanh azure */
+  --hoanganh-den-xanh-azure-cam-do-chu: var(--hoanganh-den-xanh-azure-cam-do-2);
+  --hoanganh-den-xanh-azure-cam-do-3: #EB2F33; /* cam đỏ */
+  --hoanganh-den-xanh-azure-cam-do-nhan: var(--hoanganh-den-xanh-azure-cam-do-3);
+  --hoanganh-cam-quyt-xanh-la-vang-chan-1: #FD550A; /* cam quýt */
+  --hoanganh-cam-quyt-xanh-la-vang-chan-nen: var(--hoanganh-cam-quyt-xanh-la-vang-chan-1);
+  --hoanganh-cam-quyt-xanh-la-vang-chan-2: #015D47; /* xanh lá */
+  --hoanganh-cam-quyt-xanh-la-vang-chan-chu: var(--hoanganh-cam-quyt-xanh-la-vang-chan-2);
+  --hoanganh-cam-quyt-xanh-la-vang-chan-3: #E0F354; /* vàng chanh */
+  --hoanganh-cam-quyt-xanh-la-vang-chan-nhan: var(--hoanganh-cam-quyt-xanh-la-vang-chan-3);
+  --hoanganh-xanh-bang-ha-xanh-navy-van-1: #62A7EA; /* xanh băng hà */
+  --hoanganh-xanh-bang-ha-xanh-navy-van-nen: var(--hoanganh-xanh-bang-ha-xanh-navy-van-1);
+  --hoanganh-xanh-bang-ha-xanh-navy-van-2: #0C1B48; /* xanh navy */
+  --hoanganh-xanh-bang-ha-xanh-navy-van-chu: var(--hoanganh-xanh-bang-ha-xanh-navy-van-2);
+  --hoanganh-xanh-bang-ha-xanh-navy-van-3: #F2EA1E; /* vàng chanh */
+  --hoanganh-xanh-bang-ha-xanh-navy-van-nhan: var(--hoanganh-xanh-bang-ha-xanh-navy-van-3);
+  --hoanganh-xanh-la-kem-cam-1: #013230; /* xanh lá */
+  --hoanganh-xanh-la-kem-cam-nen: var(--hoanganh-xanh-la-kem-cam-1);
+  --hoanganh-xanh-la-kem-cam-2: #F3EBDD; /* kem */
+  --hoanganh-xanh-la-kem-cam-chu: var(--hoanganh-xanh-la-kem-cam-2);
+  --hoanganh-xanh-la-kem-cam-3: #FF6A1F; /* cam */
+  --hoanganh-xanh-la-kem-cam-nhan: var(--hoanganh-xanh-la-kem-cam-3);
+  --hoanganh-kem-den-hong-lan-1: #ECE6DC; /* kem */
+  --hoanganh-kem-den-hong-lan-nen: var(--hoanganh-kem-den-hong-lan-1);
+  --hoanganh-kem-den-hong-lan-2: #050505; /* đen */
+  --hoanganh-kem-den-hong-lan-chu: var(--hoanganh-kem-den-hong-lan-2);
+  --hoanganh-kem-den-hong-lan-3: #E65BC4; /* hồng lan */
+  --hoanganh-kem-den-hong-lan-nhan: var(--hoanganh-kem-den-hong-lan-3);
+  --hoanganh-xanh-xanh-la-vang-tennis-1: #0FA241; /* xanh */
+  --hoanganh-xanh-xanh-la-vang-tennis-nen: var(--hoanganh-xanh-xanh-la-vang-tennis-1);
+  --hoanganh-xanh-xanh-la-vang-tennis-2: #17411B; /* xanh lá */
+  --hoanganh-xanh-xanh-la-vang-tennis-chu: var(--hoanganh-xanh-xanh-la-vang-tennis-2);
+  --hoanganh-xanh-xanh-la-vang-tennis-3: #ECF665; /* vàng tennis */
+  --hoanganh-xanh-xanh-la-vang-tennis-nhan: var(--hoanganh-xanh-xanh-la-vang-tennis-3);
+  --hoanganh-xam-than-trang-cam-1: #121212; /* xám than */
+  --hoanganh-xam-than-trang-cam-nen: var(--hoanganh-xam-than-trang-cam-1);
+  --hoanganh-xam-than-trang-cam-2: #FDF9EA; /* trắng */
+  --hoanganh-xam-than-trang-cam-chu: var(--hoanganh-xam-than-trang-cam-2);
+  --hoanganh-xam-than-trang-cam-3: #FE5105; /* cam */
+  --hoanganh-xam-than-trang-cam-nhan: var(--hoanganh-xam-than-trang-cam-3);
+  --hoanganh-do-vintage-kem-xanh-1: #B11722; /* đỏ vintage */
+  --hoanganh-do-vintage-kem-xanh-nen: var(--hoanganh-do-vintage-kem-xanh-1);
+  --hoanganh-do-vintage-kem-xanh-2: #F0E1CE; /* kem */
+  --hoanganh-do-vintage-kem-xanh-chu: var(--hoanganh-do-vintage-kem-xanh-2);
+  --hoanganh-do-vintage-kem-xanh-3: #1A2841; /* xanh */
+  --hoanganh-do-vintage-kem-xanh-nhan: var(--hoanganh-do-vintage-kem-xanh-3);
+  --hoanganh-den-than-xam-do-dua-xe-1: #111217; /* đen than */
+  --hoanganh-den-than-xam-do-dua-xe-nen: var(--hoanganh-den-than-xam-do-dua-xe-1);
+  --hoanganh-den-than-xam-do-dua-xe-2: #DFE5EB; /* xám */
+  --hoanganh-den-than-xam-do-dua-xe-chu: var(--hoanganh-den-than-xam-do-dua-xe-2);
+  --hoanganh-den-than-xam-do-dua-xe-3: #EF233C; /* đỏ đua xe */
+  --hoanganh-den-than-xam-do-dua-xe-nhan: var(--hoanganh-den-than-xam-do-dua-xe-3);
+  --hoanganh-xanh-than-dam-tim-dien-xan-1: #18181C; /* xanh than đậm */
+  --hoanganh-xanh-than-dam-tim-dien-xan-nen: var(--hoanganh-xanh-than-dam-tim-dien-xan-1);
+  --hoanganh-xanh-than-dam-tim-dien-xan-2: #723BFA; /* tím điện */
+  --hoanganh-xanh-than-dam-tim-dien-xan-chu: var(--hoanganh-xanh-than-dam-tim-dien-xan-2);
+  --hoanganh-xanh-than-dam-tim-dien-xan-3: #B9F500; /* xanh neon */
+  --hoanganh-xanh-than-dam-tim-dien-xan-nhan: var(--hoanganh-xanh-than-dam-tim-dien-xan-3);
+  --hoanganh-hong-hong-phan-vang-bo-1: #BC164D; /* hồng */
+  --hoanganh-hong-hong-phan-vang-bo-nen: var(--hoanganh-hong-hong-phan-vang-bo-1);
+  --hoanganh-hong-hong-phan-vang-bo-2: #FFD0DF; /* hồng phấn */
+  --hoanganh-hong-hong-phan-vang-bo-chu: var(--hoanganh-hong-hong-phan-vang-bo-2);
+  --hoanganh-hong-hong-phan-vang-bo-3: #FFE164; /* vàng bơ */
+  --hoanganh-hong-hong-phan-vang-bo-nhan: var(--hoanganh-hong-hong-phan-vang-bo-3);
+  --hoanganh-xanh-la-cam-bi-ngo-1: #012B1D; /* xanh lá */
+  --hoanganh-xanh-la-cam-bi-ngo-nen: var(--hoanganh-xanh-la-cam-bi-ngo-1);
+  --hoanganh-xanh-la-cam-bi-ngo-2: #01B36C; /* xanh lá */
+  --hoanganh-xanh-la-cam-bi-ngo-chu: var(--hoanganh-xanh-la-cam-bi-ngo-2);
+  --hoanganh-xanh-la-cam-bi-ngo-3: #FF6A1F; /* cam bí ngô */
+  --hoanganh-xanh-la-cam-bi-ngo-nhan: var(--hoanganh-xanh-la-cam-bi-ngo-3);
+  --hoanganh-xanh-ai-cap-xanh-do-scarle-1: #03203D; /* xanh ai cập */
+  --hoanganh-xanh-ai-cap-xanh-do-scarle-nen: var(--hoanganh-xanh-ai-cap-xanh-do-scarle-1);
+  --hoanganh-xanh-ai-cap-xanh-do-scarle-2: #639CC5; /* xanh */
+  --hoanganh-xanh-ai-cap-xanh-do-scarle-chu: var(--hoanganh-xanh-ai-cap-xanh-do-scarle-2);
+  --hoanganh-xanh-ai-cap-xanh-do-scarle-3: #EB2F33; /* đỏ scarlet */
+  --hoanganh-xanh-ai-cap-xanh-do-scarle-nhan: var(--hoanganh-xanh-ai-cap-xanh-do-scarle-3);
+  --hoanganh-den-than-trang-sang-hong-s-1: #000002; /* đen than */
+  --hoanganh-den-than-trang-sang-hong-s-nen: var(--hoanganh-den-than-trang-sang-hong-s-1);
+  --hoanganh-den-than-trang-sang-hong-s-2: #FEFEFE; /* trắng sáng */
+  --hoanganh-den-than-trang-sang-hong-s-chu: var(--hoanganh-den-than-trang-sang-hong-s-2);
+  --hoanganh-den-than-trang-sang-hong-s-3: #FA0980; /* hồng sakura */
+  --hoanganh-den-than-trang-sang-hong-s-nhan: var(--hoanganh-den-than-trang-sang-hong-s-3);
+  --hoanganh-xanh-trang-hong-2-1: #0672E1; /* xanh */
+  --hoanganh-xanh-trang-hong-2-nen: var(--hoanganh-xanh-trang-hong-2-1);
+  --hoanganh-xanh-trang-hong-2-2: #FEFEFE; /* trắng */
+  --hoanganh-xanh-trang-hong-2-chu: var(--hoanganh-xanh-trang-hong-2-2);
+  --hoanganh-xanh-trang-hong-2-3: #FB9586; /* hồng */
+  --hoanganh-xanh-trang-hong-2-nhan: var(--hoanganh-xanh-trang-hong-2-3);
+  --hoanganh-xanh-da-troi-xanh-nuoc-bie-1: #9AC9CF; /* xanh da trời */
+  --hoanganh-xanh-da-troi-xanh-nuoc-bie-nen: var(--hoanganh-xanh-da-troi-xanh-nuoc-bie-1);
+  --hoanganh-xanh-da-troi-xanh-nuoc-bie-2: #4774AE; /* xanh nước biển */
+  --hoanganh-xanh-da-troi-xanh-nuoc-bie-chu: var(--hoanganh-xanh-da-troi-xanh-nuoc-bie-2);
+  --hoanganh-xanh-da-troi-xanh-nuoc-bie-3: #E9A982; /* cam đào */
+  --hoanganh-xanh-da-troi-xanh-nuoc-bie-nhan: var(--hoanganh-xanh-da-troi-xanh-nuoc-bie-3);
+  --hoanganh-xanh-cobalt-tim-man-hong-n-1: #013396; /* xanh cobalt */
+  --hoanganh-xanh-cobalt-tim-man-hong-n-nen: var(--hoanganh-xanh-cobalt-tim-man-hong-n-1);
+  --hoanganh-xanh-cobalt-tim-man-hong-n-2: #301638; /* tím mận */
+  --hoanganh-xanh-cobalt-tim-man-hong-n-chu: var(--hoanganh-xanh-cobalt-tim-man-hong-n-2);
+  --hoanganh-xanh-cobalt-tim-man-hong-n-3: #F56F89; /* hồng neon */
+  --hoanganh-xanh-cobalt-tim-man-hong-n-nhan: var(--hoanganh-xanh-cobalt-tim-man-hong-n-3);
+  --hoanganh-do-burgundy-kem-1: #790B13; /* đỏ burgundy */
+  --hoanganh-do-burgundy-kem-nen: var(--hoanganh-do-burgundy-kem-1);
+  --hoanganh-do-burgundy-kem-2: #FFF0DC; /* kem */
+  --hoanganh-do-burgundy-kem-chu: var(--hoanganh-do-burgundy-kem-2);
+  --hoanganh-vang-neon-xanh-cobalt-1: #F5FF00; /* vàng neon */
+  --hoanganh-vang-neon-xanh-cobalt-nen: var(--hoanganh-vang-neon-xanh-cobalt-1);
+  --hoanganh-vang-neon-xanh-cobalt-2: #0864E8; /* xanh cobalt */
+  --hoanganh-vang-neon-xanh-cobalt-chu: var(--hoanganh-vang-neon-xanh-cobalt-2);
+  --hoanganh-xanh-pastel-1: #E5E8CE; /* xanh pastel */
+  --hoanganh-xanh-pastel-nen: var(--hoanganh-xanh-pastel-1);
+  --hoanganh-xanh-pastel-2: #789575; /* xanh pastel */
+  --hoanganh-xanh-pastel-chu: var(--hoanganh-xanh-pastel-2);
+  --hoanganh-den-trang-nga-cam-1: #010002; /* đen */
+  --hoanganh-den-trang-nga-cam-nen: var(--hoanganh-den-trang-nga-cam-1);
+  --hoanganh-den-trang-nga-cam-2: #FEFCFA; /* trắng ngà */
+  --hoanganh-den-trang-nga-cam-chu: var(--hoanganh-den-trang-nga-cam-2);
+  --hoanganh-den-trang-nga-cam-3: #D23800; /* cam */
+  --hoanganh-den-trang-nga-cam-nhan: var(--hoanganh-den-trang-nga-cam-3);
+  --hoanganh-xanh-navy-trang-suong-neon-1: #0B2642; /* xanh navy */
+  --hoanganh-xanh-navy-trang-suong-neon-nen: var(--hoanganh-xanh-navy-trang-suong-neon-1);
+  --hoanganh-xanh-navy-trang-suong-neon-2: #FDFAFF; /* trắng sương */
+  --hoanganh-xanh-navy-trang-suong-neon-chu: var(--hoanganh-xanh-navy-trang-suong-neon-2);
+  --hoanganh-xanh-navy-trang-suong-neon-3: #D3F402; /* neon */
+  --hoanganh-xanh-navy-trang-suong-neon-nhan: var(--hoanganh-xanh-navy-trang-suong-neon-3);
+  --hoanganh-trang-nga-den-than-xanh-ro-1: #FDFBFD; /* trắng ngà */
+  --hoanganh-trang-nga-den-than-xanh-ro-nen: var(--hoanganh-trang-nga-den-than-xanh-ro-1);
+  --hoanganh-trang-nga-den-than-xanh-ro-2: #0A070A; /* đen than */
+  --hoanganh-trang-nga-den-than-xanh-ro-chu: var(--hoanganh-trang-nga-den-than-xanh-ro-2);
+  --hoanganh-trang-nga-den-than-xanh-ro-3: #154BCE; /* xanh royal */
+  --hoanganh-trang-nga-den-than-xanh-ro-nhan: var(--hoanganh-trang-nga-den-than-xanh-ro-3);
+}

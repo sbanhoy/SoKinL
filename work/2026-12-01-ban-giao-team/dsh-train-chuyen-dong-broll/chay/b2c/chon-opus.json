@@ -1,0 +1,35 @@
+{
+  "s27": {
+    "clip": "clips/pexels_11099870_vi_rong_2.mp4",
+    "in": 14.4,
+    "out": 16.0,
+    "y_cua_cau": "Trường hợp hai: kỳ này người vay không trả đủ số nợ, vì trong túi không còn đủ tiền.",
+    "vi_sao_dung": "Ví da nâu được hai tay banh toang, lòng ví trống trơn chiếm giữa khung, tay không che; đọc ra 'không đủ tiền' trong chưa tới 1 giây. Đoạn 9,8-11,4 của B2b bị bàn tay che lòng ví nên kém rõ hơn.",
+    "du_phong": {"clip": "clips/pexels_11099870_vi_rong_2.mp4", "in": 9.8, "out": 11.4, "ghi_chu": "đoạn B2b đã dùng, anh đã thấy 'tạm ổn'"}
+  },
+  "s28": {
+    "clip": "clips/pexels_6693623_tien_roi_tay.mp4",
+    "in": 3.6,
+    "out": 5.13,
+    "y_cua_cau": "Thì trả nhiều nhất có thể: dồn một khoản tiền lớn đưa đi trả nợ.",
+    "vi_sao_dung": "Một xấp tiền dày rời tay người đưa sang tay người nhận trên nền trơn: vừa có hành động 'trả', vừa có độ dày 'nhiều'. Không phải cảnh đếm tiền như B2.",
+    "du_phong": {"clip": "clips/pexels_7816374_tra_tien_mat.mp4", "in": 4.3, "out": 5.83, "ghi_chu": "chỉ một tờ 100 đô, yếu ý 'nhiều nhất'; cuối đoạn có giấy trắng lấp khung"}
+  },
+  "s29a": {
+    "clip": "clips/pexels_11272053_cat_the_vao_vi.mp4",
+    "in": 12.5,
+    "out": 13.87,
+    "y_cua_cau": "Và ngưng quẹt thẻ tín dụng: cất thẻ đi, không dùng nữa.",
+    "vi_sao_dung": "Mở đầu thấy thẻ vàng đang nhô trên ví, rồi bị ấn hẳn xuống ngăn và ví gập lại. Dời in từ 12,2 lên 12,5 để vào cảnh là thẻ đã nhô cao sẵn, chỉ còn chiều 'cất vào', không lộ nhịp thẻ đi lên (dễ đọc thành rút thẻ ra).",
+    "du_phong": {"clip": "clips/pexels_11272053_cat_the_vao_vi.mp4", "in": 12.2, "out": 13.57, "ghi_chu": "đoạn B2b gốc"}
+  },
+  "s29b": {
+    "clip": "clips/pexels_6651455_cat_the.mp4",
+    "in": 9.2,
+    "out": 10.57,
+    "y_cua_cau": "Cho tới khi hết nợ: giữ việc ngưng dùng thẻ suốt đến lúc trả xong.",
+    "vi_sao_dung": "Tay hạ tấm thẻ đỏ nằm xuống xấp thẻ rồi dừng lại: nối tiếp s29a thành chuỗi 'cất thẻ, đặt thẻ xuống'. Dời in lên 9,2 để nhịp đặt thẻ xuống rơi vào giữa-cuối đoạn, bớt phần thẻ còn giơ trên không. Không có ứng viên nào nói chữ 'hết nợ' (ví dụ dư nợ về 0); clip này chỉ giữ ý 'ngưng'.",
+    "du_phong": {"clip": "clips/pexels_6651455_cat_the.mp4", "in": 8.9, "out": 10.27, "ghi_chu": "đoạn B2b gốc; nếu muốn nói đúng 'hết nợ' cần tìm clip: tay gạch/xé hoá đơn nợ, hoặc màn hình app ngân hàng số dư nợ về 0, hoặc cắt đôi thẻ bằng kéo"}
+  },
+  "ghi_chu_gu": "1) s29b chỉ đạt ý 'ngưng', chưa có hình cho 'hết nợ'; nếu anh muốn đủ ý, nên tìm clip cắt đôi thẻ bằng kéo (nói cả 'ngưng quẹt' lẫn 'dứt nợ') thay cho s29b. 2) s28 là tiền đô Mỹ và tay người da màu, s29a cũng vậy: hợp nghĩa nhưng lệch bối cảnh người xem Việt; soi lại có vướng không. 3) In mới của s27 (14,4), s29a (12,5), s29b (9,2) chọn từ lưới khung đã có, chưa xem chuyển động liền mạch; anh soi lại preview sau khi DSH ghép, nhất là s29b: nhịp tay buông thẻ có lọt khung không (lưới chỉ phủ tới ~11,3 s)."
+}

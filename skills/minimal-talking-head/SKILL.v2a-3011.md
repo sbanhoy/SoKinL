@@ -1,0 +1,132 @@
+---
+name: minimal-short-form-editing
+description: Minimal Short-Form Editing Skill của xưởng anh Long. Nhận clip talking-head NGANG (podcast hoặc anh tự quay bằng điện thoại, tiếng Anh hoặc tiếng Việt), dựng thành video dọc 9:16 (1080×1920) bám sát video tác giả "premium minimal" — ít mà chất, mỗi hiệu ứng có lý do gắn với lời nói. Có 6 điểm dừng chờ anh Long quyết. Dùng khi anh nói "dựng footage", "làm video minimal", "dựng clip này theo Gu", hoặc đưa một clip talking-head kèm chủ đề.
+---
+
+# Minimal Short-Form Editing Skill (Gu anh Long) — bản 2 (30/11/2026)
+
+Bản 2 gộp 2 lượt chạy thật: lượt 1 (podcast Huberman, anh nghiệm thu 26/11, chấm 19/20, bám sát 97 %) và lượt 2 (clip anh tự quay tiếng Việt, bản thử anh duyệt 30/11, 13/15, 88 %), cùng nhận xét 12 cặp của anh 30/11. Bản 1: `SKILL.v1-truoc-3011.md`.
+Ký hiệu: `S` = Mac `$WS/skills/minimal-talking-head` · `J` = thư mục việc của video (PC `E:\AI\Claude\jobs\<ngày>-<tên>\<lượt>`).
+
+## 0. Đọc trước khi làm (theo thứ tự; file sau thắng file trước khi mâu thuẫn)
+| File | Dùng để |
+|---|---|
+| `S/skill_knowledge/Rule Book.md` | Bộ luật gốc. Mục 3 (từng loại cảnh) + 5.2 (bảng quyết định câu nói → cảnh) khi viết kế hoạch; mục 8 (checklist Q01–Q34) khi QA. File lớn: chỉ mở mục cần. |
+| `S/skill_knowledge/Rule Book - bo sung luot1.md` | 24 luật sau lượt 1 (nền theo từng clip tác giả, kem/vàng, hơi thở, nhạc 18 dB, B-roll…). |
+| `S/skill_knowledge/Rule Book - bo sung luot2.md` | 20 luật sau lượt 2 + lời anh 30/11 (**preset chữ v2**, B-roll = người làm đúng việc, footage điện thoại, cắt tiếng tự động). |
+| `S/skill_knowledge/Lookbook/palette_and_fonts.md` | 5 bước lấy bảng màu, cặp font, bảng cỡ chữ. |
+| `S/skill_knowledge/Inspiration Guide/`, `Breakdowns/` | Ảnh tĩnh + dải khung + ghi chú ~240 animation mẫu theo mã cảnh. Mở tối đa 3 mẫu mỗi cảnh. |
+| `S/remotion/src/gu/README.md` | gu-kit Remotion: mọi chữ qua `<GuText>`, màu qua `useLook()`, preset chữ `gu/presetChuV2.ts`. |
+| `S/scripts/README.md` | Lệnh chạy từng bước P1–P4 (`MTH_JOB`), file riêng mỗi video phải tạo. |
+| `S/HANDOFF.md` | Trạng thái, bẫy đã gặp, file nằm đâu. |
+
+**Thứ tự ưu tiên:** lời anh Long > bổ sung lượt 2 > bổ sung lượt 1 > luật `CỨNG` > `MẶC ĐỊNH` > `TUỲ CHỌN`.
+**Luật gốc:** bám video tác giả. Mỗi cảnh không phải `BODY` phải ghi được 1 câu lý do gắn với lời nói. Không có lý do → `BODY`.
+
+## 1. Luật của xưởng (đứng trên mọi thông số)
+1. **Không tự đăng, không gửi ai.** Sản phẩm cuối là MP4 + báo cáo; anh xem, nghe, rồi tự đăng.
+2. **Tiếng (anh nghe và duyệt 26/11):** không tăng tốc giọng; **giữ hơi thở** trong khoảng nghỉ; **nhạc ~18 dB dưới giọng, đều**; SFX nghe được trên loa điện thoại.
+3. **Một miền ngôn ngữ mỗi video**; chữ trên màn hình theo đúng từ anh nói.
+4. **Asset chỉ lấy nguồn license rõ**; mỗi asset 1 dòng `J/SOURCES.md` (file · URL · license · tác giả · ngày). Content ID nhạc phải kiểm trước khi đăng.
+5. Logo/ảnh chụp thật của sản phẩm đang nói tới: được dùng (nguyên bản, ghi ngày chụp). **Không dựng giả giao diện app/ngân hàng thật.** Số trên hình phải là số anh nói (ghi "ví dụ minh hoạ" khi là ví dụ).
+6. Không chép nhận diện kênh nguồn (tên kênh, thẻ "Comment…", thẻ kết, logo).
+7. **Mac:** claim `skills/minimal-talking-head` trước khi ghi (`DSH_SESSION_ID` ≤ 24 ký tự, cùng mã cho claim + release); **một render mỗi lúc** (khoá `/tmp/mth-render.lock`); render có phiên bản `<tên>.vN.mp4`, giữ bản cũ.
+8. **Không xoá file** (bản cũ giữ bằng hậu tố). Không tiêu credit trả phí khi chưa duyệt. Lỗi → dừng, ghi log, báo; không thử lại quá 2 lần.
+9. **Không sửa ngưỡng bộ kiểm để cho qua.** Bộ kiểm làm ngược ý anh thì sửa bộ kiểm có lý do + ca thử ngược, ghi vào status.
+10. **Chỉ báo "xong" khi có bằng chứng:** MP4 + kết quả bộ kiểm + lưới khung **đã được điều phối soi bằng mắt**. Chưa kiểm thì ghi "chưa nghiệm thu".
+
+## 2. Ai làm bước nào (đo ở lượt 1–2)
+| Bước | Việc | Model tối thiểu | Ai soi |
+|---|---|---|---|
+| Chọn lời | đọc bản chép lời dài, chọn đoạn giữ (`keep_*.json`), ghép ý | **mạnh** (Opus/Fable) | anh duyệt kịch bản gọn |
+| P1 máy | `p1b → p1c → p1d_auto ↔ p1i → p1e → p1f`, nghe-nhịp | Sonnet / DSH (chạy lệnh theo README) | điều phối đọc số + soi lưới khung |
+| D1 look + preset | màu, font, preset chữ | mạnh đề xuất | **anh chọn** |
+| P2 bảng cảnh | 1 dòng / cảnh theo Rule Book 5.2 | Sonnet, đề hẹp | điều phối soát số, anh D2 |
+| P3 mã Remotion | cảnh theo `plan.json` + gu-kit | Sonnet, đề hẹp | **điều phối soi lưới (bắt buộc)** |
+| P4 tiếng | `p4a → p4_sfx → p4c → p4d` | Sonnet / DSH | **anh nghe** |
+| P5 chấm | 12 cặp, % bám sát | Sonnet **khác người dựng** | anh chấm cuối |
+| Render, ffmpeg, bộ kiểm | script | không cần model | — |
+Bằng chứng: lượt 2 giao 5 agent Sonnet tốn ~16–18 % hạn mức tuần Pro (lượt 1 toàn Opus ~40 %). Model rẻ **tối ưu theo bộ kiểm** (lượt 2: phóng khung cắt đỉnh đầu, rút khe nghỉ còn 0,09 s mà máy vẫn xanh) → bước soi lưới không giao được. Haiku chưa giao được (bước nào cũng đọc mã dài hoặc nhìn ảnh). DSH (DeepSeek Flash): đang thử từ 30/11.
+
+## 3. Cây thư mục
+```
+S/ (Mac, repo xưởng)
+├── SKILL.md · HANDOFF.md
+├── skill_knowledge/  Rule Book.md + 2 file bổ sung · Lookbook/ · Inspiration Guide/ · Breakdowns/
+├── scripts/          P1–P4 (Python, chạy trên PC venv .vfx-pc; README.md)
+├── checks/           bộ kiểm check-mth-*.py, nghe-nhip.py, check-mth-chu.py
+├── render/           mẫu script render Remotion trên Mac
+└── remotion/         src/gu (gu-kit), src/luot1, src/luot2 (video đã làm = mẫu), src/thu (dựng thử)
+J/ (mỗi video)
+├── status.md · raw/raw_clip.mp4 · SOURCES.md · RESULT.md
+├── work/  transcript_ms.json · p1/keep_*.json · p1/nhip_*.json · .tmp/ · preprocessed_9x16{,_z110,_z120}.mp4
+│          look.md · planning_document.md · p3/plan.json · remotion/scene_manifest.json · audio/ · sfx_cues.json
+├── video/visual_render_1080p.vN{,.bare}.mp4 · output/final_master_1080x1920.vN.mp4 · qc/ · logs/
+```
+Mac **chưa chạy được bộ kiểm Python** (thiếu av, cv2, mediapipe…): chạy trên PC, hoặc dựng venv riêng `S/.venv-check` (HANDOFF §2).
+
+## 4. Sáu điểm dừng chờ anh Long
+| # | Ở pha | Anh quyết gì | Em đưa anh |
+|---|---|---|---|
+| D1 | P2 đầu | màu (4 token + màu phụ), font, preset chữ | 2–3 khung mẫu trên khung thật + bảng mẫu chữ đủ dấu |
+| D2 | P2 cuối | duyệt từng ô cảnh | `planning_document.md` |
+| D3 | P3 đầu | danh sách asset | bảng: ảnh nhỏ · cảnh · nguồn · license |
+| D4 | P3 đầu | mẫu chữ trên 3 cảnh thật | 3 khung tĩnh (hook, 1 BODY, 1 toàn màn hình) |
+| D5 | P3 cuối | khoá hình | bản hình + lưới khung + kết quả bộ kiểm + bảng lệch có lý do |
+| D6 | P4 | nhạc + tiếng | bản xem nhanh 720p + số đo; anh nghe |
+Mỗi điểm dừng: ghi `status.md` "chờ anh", hỏi ≤ 3 câu kèm phương án mặc định, rồi DỪNG. Anh nói "làm nhanh" hoặc giao toàn quyền thì gộp D3 + D4 vào D2 (D1, D5, D6 vẫn cần anh).
+
+---
+## P1 — Tiếng + cắt + khung 9:16
+1. **Chép lời:** `p2a_asr_vi.py` (whisper large-v3) → `p2b_asr_prompt.py` (có prompt từ vựng: tên riêng, số). Soát tay tên riêng, số, thuật ngữ.
+2. **Chọn lời** (model mạnh): bản quay dài → danh sách đoạn giữ `work/p1/keep_<lượt>.json` (mẫu: lượt 2, 25 đoạn) + chữ đã soát. Đích 35–60 s (tiếng Việt, ví dụ dài: tới ~100 s nếu anh đồng ý). Bỏ ý nào → anh duyệt.
+3. **Máy:** `p1b_silence.py` → `p1c_face.py` → **`p1d_auto.py`** (cắt theo đảo tiếng; khoảng nghỉ 0,30 / 0,52 / 0,70 s; giữ hơi thở) ↔ vòng chỉnh `p1i_n6.py` (`gap_adjust.json`; **không chạy p1d_auto một mình**) → `p1e_preprocess.py` (khung cao trọn, bản 100/110/120 %) → `p1f_map_vi.py` (mốc từ theo bản cắt).
+4. **Khung:** tâm đầu X 0,46–0,52; không phóng cắt đỉnh đầu; cảnh cận chữ nằm dưới cằm (Y 78–86 % là lệch chấp nhận). Cửa sổ/nền sáng hơn da mặt → hạ sáng (`dimwin.py`).
+5. **Kiểm:** `check-mth-p1.py --job J` (footage máy thấp: `--cam-info "<lý do>" --mat-info "<lý do>"`), `nghe-nhip.py --job J --luat work/p1/nhip_<lượt>.json`, `check-mth-sync.py` (đọc `start_time` hai luồng — bẫy lệch 2,53 s lượt 1). Điều phối soi lưới khung 2 hình/giây + nghe số khoảng nghỉ.
+**Xong khi:** `preprocessed_9x16.mp4` + `transcript_ms.json` + bộ kiểm + lưới đã soi. Ghi `status.md`.
+
+## P2 — Look + bản kế hoạch (D1, D2)
+1. **Look (D1):** đo cảnh toàn màn hình của CHÍNH video tác giả tương ứng rồi theo (lượt 1–2: **nền kem sáng + cụm nhấn vàng chuyển sắc**, không phải nền tối mặc định). 4 token + màu phụ L12 ghi `work/look.md`. Font: tiếng Anh Urbanist; **tiếng Việt Be Vietnam Pro** (Urbanist thiếu 70 ký tự Việt). **Preset chữ v2** (`PRESET_CHU_V2`): dẫn nét 300, cận 70 px, trung 52 px, mỗi từ nhoè 14 px → 0 trong 220 ms. DỪNG D1.
+2. **Bản kế hoạch:** chia câu thành dòng (0,5–4 s), mỗi dòng 1 ô: mã cảnh · chữ nguyên văn (cụm nhấn `**…**`, ngắt dòng ` / ` theo tác giả, không để 1 chữ cái đứng lẻ) · bố cục · chuyển động · asset · lý do · id mẫu · ô duyệt. Mẫu sinh bảng: `scripts/make_p2_table.py` (sửa `rows_<lượt>.py` + `head_<lượt>.md` cho video mới).
+3. **Chọn cảnh:** thuật ngữ mới → toàn màn hình; số → FS số; từ khoá là trạng thái/hành động của người → B-roll **người thật làm đúng việc đó**; còn lại `BODY`. 1–2 mô-típ lặp ≥ 3 lần; cảnh cuối khép vòng với hook; thẻ kết CTA của anh 2–3 s.
+4. **Tự kiểm** (`check-mth-p2.py --job J --sau-d2`): tỉ lệ A-roll 50–62 / B-roll+ảnh 20–36 / toàn màn hình 12–22 %, khối ≤ 6 từ (≤ 7 tiếng Việt), ≤ 1 cụm nhấn ≤ 3 từ, ≤ 2 chuyển cảnh hiệu ứng, ≤ 2 chữ sau chủ thể, mọi số có nguồn. DỪNG D2.
+5. `scripts/build_plan_json.py --job J` → `work/p3/plan.json` (đo bề ngang chữ bằng font thật) → chép sang Mac `S/remotion/src/<lượt>/plan.json`.
+
+## P3 — Dựng hình (D3, D4, D5)
+1. **Asset (D3):** clip ≥ 1080p, license rõ, không watermark. B-roll: **nhận ra hành động trong 1 giây**, có người khi từ khoá là việc của người; cận chi tiết chỉ là cảnh chèn; không chọn clip gần giống asset tác giả. Grade nâu ấm sáng TB 33–45. Mỗi B-roll 1 đồ hoạ chỉ dẫn có nghĩa, không lặp 1 kiểu > 2 cảnh.
+2. **Mã:** `S/remotion/src/<lượt>/Main.tsx` (+ file cảnh riêng), chỉ dùng gu-kit: chữ qua `<GuText>`/`SpeechStack` với tham số `PRESET_CHU_V2`; màu qua `useLook()`; font qua `setVideoFont` nếu tiếng Việt. Không mã màu rời, không chữ ngoài GuText. Mẫu đầy đủ: `src/luot1/`, `src/luot2/`.
+3. **Mẫu chữ (D4):** 3 khung tĩnh trên cảnh thật. Chạy `check-mth-chu.py` trên 1 khối cận + 1 khối trung: C1 nét/chữ x ≤ 0,13 · C2 bề ngang ≈ tác giả · C3 nhoè thấy ≥ 3 khung. DỪNG D4.
+4. **Render** (Mac, giữ claim + khoá): mẫu `render/p3l2_render.sh <nhãn>` (đổi `SID`, tên composition) → `.vN.mp4` + `.vN.bare.mp4` + `scene_manifest.json`, ~3,5 phút. Kéo về `J/video/`.
+5. **QA:** `check-mth-p3.py --job J --video … --bare … --src <src chép về> [--entry <lượt>/Main.tsx]` (lệch có lý do đã chấp nhận ở lượt 1–2: Q05 chữ dưới cằm khi máy thấp/cảnh cận; Q07 khi thẻ tên giữ qua điểm cắt — bộ kiểm đếm 2 lớp, mắt đếm 1 thẻ; Q14 khi không có B-roll theo thiết kế — ghi vào RESULT). **Điều phối tự soi lưới 12 khung** (hook, mỗi FS, mỗi B-roll, thẻ tên, điểm cắt nhoè vào, thẻ kết): chữ chạm cằm/mép, đúng chính tả + dấu, số khớp lời. Lỗi → sửa, tối đa 3 vòng. DỪNG D5.
+
+## P4 — Tiếng (D6)
+1. `p4a_voice.py` (giọng −14 LUFS; giữ hơi thở) → `p4_sfx.py` (SFX tự tổng hợp, có thân 200–4000 Hz) → `p4c_cues.py` (**bảng cue theo mã cảnh — sửa cho video mới**; mỗi sự kiện hình ≤ 1 SFX, 15–18 cú / 60 s) → `p4d_master.py --music <nhạc> --locked video/visual_render_1080p.vN.mp4 --out vM --rel 18`.
+2. Kiểm: `check-mth-p4.py --job J --master … --locked … --nhac 18 --sfx-nghe` · `check-mth-sync.py --job J --main <master> --manifest work/remotion/scene_manifest.json`.
+3. Bản xem nhanh 720p + bản chỉ giọng cho anh nghe. Em không nghe được: chỉ đưa số (LUFS, chênh, đỉnh). **Xong khi anh nghe và nói ổn.** Sửa sau khi đã duyệt tiếng: không đổi mốc thời gian.
+
+## P5 — Chấm + học lại
+1. Agent chấm **khác người dựng**, không đọc báo cáo người dựng. Tầng 2 (Q23, Q27, Q30–Q34 + 10 dấu hiệu "AI lỏ"), tầng 3: 12 cặp tác giả ↔ mình cùng loại cảnh, chấm 1–5: màu + font · chữ A-roll · B-roll · toàn màn hình (đạt ≥ 17/20, mỗi mục ≥ 4). % bám sát = mục đạt ÷ 34.
+2. Chấm bằng AI ngoài: ảnh **không ghi bên nào là mình**, hỏi "giống tác giả tới đâu", không hỏi "đẹp không".
+3. Thu **nguyên văn** lời anh; mỗi đề xuất sửa luật 1 dòng `luật · sửa thành · bằng chứng`; anh duyệt mới ghi vào file bổ sung Rule Book.
+4. `check-mth-p5.py --job J`; cập nhật `status.md`, `RESULT.md` (bản giao, % bám sát, lệch + lý do, lời anh, thời gian, hạn mức đã tốn).
+
+---
+## Bảng tra nhanh
+| Hạng mục | Giá trị |
+|---|---|
+| Khung | 1080×1920, 30 khung/giây; tiếng Anh 35–60 s, tiếng Việt có ví dụ tới ~100 s (anh đồng ý) |
+| Tỉ lệ | A-roll 50–62 % (≥ 45) · B-roll+ảnh 20–36 % · toàn màn hình 12–22 % |
+| Chữ (preset v2) | dẫn nét 300 · cận 70 px · dẫn trung 52 px · nhấn 96–120 px · hook 120–150 px · nhỏ nhất 26 px · font Urbanist (Anh) / Be Vietnam Pro (Việt) |
+| Chữ hiện | từng từ nhoè 14 → 0 px tuyến tính 220 ms + rõ outQuad 150 ms · sớm 2 khung so với tiếng · không hiệu ứng ra |
+| Vị trí | tâm đầu X 0,46–0,52 · chữ lời nói Y 44–66 % (cận: dưới cằm Y 78–86 %) · vùng an toàn 90 px trái/phải, 180 px trên, đáy ≤ 1680 px |
+| Cắt | khoảng nghỉ phẩy 0,30 · câu 0,52 · chuyển ý 0,70 s · giữ hơi thở · vào cảnh nhoè → nét 200 ms |
+| Màu | 4 token + màu phụ khai ở look.md · vàng ≤ 5 % khung · nền kem sáng TB 212–216, hạt ±1–2 |
+| Tiếng | giọng −14 LUFS · nhạc ~18 dB dưới giọng, đều · SFX đỉnh −9…−19 dBFS theo bảng Rule Book · AAC 48 kHz |
+
+## Không được làm
+- Bỏ qua D1, D5, D6; tự điền rồi coi như anh đã duyệt.
+- Thêm cảnh/hiệu ứng ngoài bản kế hoạch đã duyệt; tự nghĩ mã cảnh mới.
+- Chữ nảy, chữ trượt từ ngoài khung, glitch, viền chữ, hộp phụ đề karaoke, chuyển cảnh template 3D, quả cầu trang trí vô nghĩa, icon vẽ thay vật thật, **lăn số**.
+- Sửa ngưỡng bộ kiểm cho qua; phóng khung cắt đầu hoặc rút khe nghỉ để qua bộ kiểm; chạy `p1d_auto.py` một mình.
+- Sửa `skill_knowledge/` khi đang dựng một video (chỉ ở P5, sau khi anh duyệt); sửa mã `src/luot1`, `src/luot2` (bản đã giao).
+- Tự đăng, tự gửi, xoá file.

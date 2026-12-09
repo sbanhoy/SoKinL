@@ -1,0 +1,350 @@
+#video	/Users/luongthanhvanlong/VScode/Content Creater/work/2026-11-30-mth-luot3-kin/output/final_master_1080x1920.v4.mp4
+#lenh	cua_so=0.4s buoc=0.2s fps=15.0 rong=180 nguong zoom=1.0%/s lia=1.5%H/s rieng=4.0%H/s vung=3.0%
+#loai	t_s	zoom_%/s	lia_%H/s	rieng_p90_%H/s	vung_%	co_cd	dau_x_%	dau_y_%	mat_rong_%
+cs	0.20	0.05	0.05	4.44	13.27	1	nan	nan	nan
+cs	0.40	0.07	0.04	5.70	15.66	1	nan	nan	nan
+cs	0.60	0.04	0.04	3.05	5.16	1	nan	nan	nan
+cs	0.80	0.05	0.03	2.15	0.63	0	nan	nan	nan
+cs	1.00	0.09	0.06	2.34	0.25	0	nan	nan	nan
+cs	1.20	-0.04	0.02	1.34	0.00	0	nan	nan	nan
+cs	1.80	0.00	0.05	4.32	10.94	1	nan	nan	nan
+cs	2.00	0.04	0.05	2.77	2.39	0	nan	nan	nan
+cs	2.20	0.06	0.06	1.60	0.19	0	nan	nan	nan
+cs	2.40	0.08	0.04	1.36	0.38	0	nan	nan	nan
+cs	2.60	0.11	0.03	1.14	0.25	0	nan	nan	nan
+cs	3.20	-0.04	0.11	3.20	7.30	1	nan	nan	nan
+cs	3.40	0.24	0.21	1.62	0.44	0	nan	nan	nan
+cs	3.60	-0.08	0.11	2.65	3.58	1	nan	nan	nan
+cs	3.80	0.03	0.09	2.33	0.38	0	nan	nan	nan
+cs	4.00	-0.07	0.10	1.63	0.25	0	nan	nan	nan
+cs	4.20	-0.05	0.10	0.67	0.00	0	nan	nan	nan
+cs	4.40	0.03	0.09	0.83	0.00	0	nan	nan	nan
+cs	4.60	0.06	0.08	3.13	6.60	1	nan	nan	nan
+cs	4.80	0.14	0.09	2.63	1.64	0	nan	nan	nan
+cs	5.00	0.09	0.07	1.81	0.00	0	nan	nan	nan
+cs	5.60	0.04	0.07	1.82	1.57	0	nan	nan	nan
+cs	6.20	0.08	0.05	2.14	0.63	0	nan	nan	nan
+cs	6.40	-0.01	0.03	4.40	14.28	1	nan	nan	nan
+cs	6.60	-0.00	0.01	5.87	20.44	1	nan	nan	nan
+cs	6.80	-0.02	0.02	5.12	13.96	1	nan	nan	nan
+cs	7.00	0.00	0.02	4.52	13.71	1	nan	nan	nan
+cs	7.20	0.00	0.04	5.76	18.55	1	nan	nan	nan
+cs	7.40	0.13	0.02	1.89	4.65	1	nan	nan	nan
+cs	7.60	0.05	0.04	2.14	3.65	1	nan	nan	nan
+cs	8.20	0.03	0.03	1.33	0.31	0	nan	nan	nan
+cs	8.40	-0.00	0.04	1.97	1.82	0	nan	nan	nan
+cs	8.60	-0.00	0.05	1.20	0.19	0	nan	nan	nan
+cs	8.80	0.03	0.04	4.28	10.82	1	nan	nan	nan
+cs	9.00	0.01	0.01	2.61	2.39	0	nan	nan	nan
+cs	9.20	0.03	0.05	6.92	17.61	1	nan	nan	nan
+cs	9.40	-0.03	0.00	2.99	6.54	1	nan	nan	nan
+cs	9.60	-0.02	0.04	2.58	0.06	0	nan	nan	nan
+cs	9.80	-0.08	0.06	1.20	0.82	0	nan	nan	nan
+cs	10.00	-0.07	0.03	0.81	0.00	0	nan	nan	nan
+cs	10.60	0.09	0.09	4.66	13.84	1	nan	nan	nan
+cs	10.80	0.16	0.19	1.03	2.08	0	nan	nan	nan
+cs	11.00	-0.15	0.11	2.41	0.19	0	nan	nan	nan
+cs	11.20	-0.12	0.10	2.69	4.15	1	nan	nan	nan
+cs	11.40	0.06	0.08	2.06	1.95	0	nan	nan	nan
+cs	11.60	0.21	0.09	2.52	0.38	0	nan	nan	nan
+cs	11.80	0.10	0.11	1.81	5.79	1	nan	nan	nan
+cs	12.00	-0.03	0.05	1.35	3.90	1	nan	nan	nan
+cs	12.20	-0.10	0.07	0.86	0.00	0	nan	nan	nan
+cs	12.80	0.01	0.01	0.02	0.00	0	nan	nan	nan
+cs	13.00	0.01	0.00	3.55	9.43	1	nan	nan	nan
+cs	13.20	0.01	0.01	5.77	13.58	1	nan	nan	nan
+cs	13.40	0.00	0.00	0.82	6.73	1	nan	nan	nan
+cs	13.60	0.05	0.03	0.17	3.08	1	nan	nan	nan
+cs	13.80	0.04	0.02	0.14	2.08	0	nan	nan	nan
+cs	14.00	0.01	0.02	0.15	3.96	1	nan	nan	nan
+cs	14.20	0.02	0.02	0.17	4.53	1	nan	nan	nan
+cs	14.40	0.04	0.02	0.16	1.26	0	nan	nan	nan
+cs	14.60	0.05	0.02	0.14	0.63	0	nan	nan	nan
+cs	14.80	0.02	0.02	0.12	0.50	0	nan	nan	nan
+cs	15.00	0.03	0.03	0.25	1.57	0	nan	nan	nan
+cs	15.20	0.03	0.03	0.29	2.01	0	nan	nan	nan
+cs	15.40	0.03	0.02	0.13	2.39	0	nan	nan	nan
+cs	15.60	0.02	0.01	0.12	1.76	0	nan	nan	nan
+cs	15.80	0.02	0.01	0.12	1.70	0	nan	nan	nan
+cs	16.00	0.03	0.02	0.14	1.07	0	nan	nan	nan
+cs	16.20	0.03	0.02	0.14	2.45	0	nan	nan	nan
+cs	16.40	0.02	0.02	0.12	2.26	0	nan	nan	nan
+cs	16.60	0.03	0.02	0.13	1.89	0	nan	nan	nan
+cs	16.80	0.03	0.03	0.20	6.54	1	nan	nan	nan
+cs	17.00	0.03	0.03	0.19	5.66	1	nan	nan	nan
+cs	17.20	0.03	0.01	0.14	1.82	0	nan	nan	nan
+cs	17.40	0.03	0.02	0.14	1.57	0	nan	nan	nan
+cs	17.60	0.03	0.02	0.15	1.45	0	nan	nan	nan
+cs	17.80	0.05	0.01	0.14	1.19	0	nan	nan	nan
+cs	18.40	0.06	0.01	2.72	3.71	1	nan	nan	nan
+cs	18.60	0.01	0.03	2.67	1.13	0	nan	nan	nan
+cs	18.80	-0.12	0.09	0.61	0.00	0	nan	nan	nan
+cs	19.40	0.09	0.03	1.95	2.14	0	nan	nan	nan
+cs	19.60	-0.04	0.02	2.48	2.83	0	nan	nan	nan
+cs	19.80	0.03	0.04	3.53	6.67	1	nan	nan	nan
+cs	20.00	0.13	0.05	0.84	0.06	0	nan	nan	nan
+cs	20.20	-0.07	0.04	0.43	0.19	0	nan	nan	nan
+cs	20.40	0.11	0.04	1.33	0.50	0	nan	nan	nan
+cs	20.60	0.13	0.06	0.97	0.25	0	nan	nan	nan
+cs	21.20	-0.03	0.04	4.73	14.53	1	nan	nan	nan
+cs	21.40	-0.10	0.07	5.48	13.65	1	nan	nan	nan
+cs	21.60	-0.07	0.06	2.97	4.91	1	nan	nan	nan
+cs	21.80	0.09	0.03	3.22	6.60	1	nan	nan	nan
+cs	22.40	0.10	0.01	3.51	8.55	1	nan	nan	nan
+cs	22.60	0.07	0.02	1.53	1.07	0	nan	nan	nan
+cs	22.80	-0.00	0.02	1.70	4.53	1	nan	nan	nan
+cs	23.00	-0.04	0.03	4.64	13.96	1	nan	nan	nan
+cs	23.20	0.02	0.02	3.73	9.06	1	nan	nan	nan
+cs	23.40	0.06	0.03	0.67	1.57	0	nan	nan	nan
+cs	23.60	-0.10	0.05	0.72	0.00	0	nan	nan	nan
+cs	24.40	-0.10	0.06	2.82	4.78	1	nan	nan	nan
+cs	24.60	-0.09	0.06	2.65	1.32	0	nan	nan	nan
+cs	24.80	-0.11	0.12	1.37	1.01	0	nan	nan	nan
+cs	25.00	-0.06	0.03	0.82	0.00	0	nan	nan	nan
+cs	25.20	-0.01	0.07	0.39	0.00	0	nan	nan	nan
+cs	25.40	0.11	0.08	0.40	0.25	0	nan	nan	nan
+cs	25.60	0.14	0.04	0.28	0.00	0	nan	nan	nan
+cs	25.80	0.07	0.03	0.23	0.00	0	nan	nan	nan
+cs	26.00	0.04	0.01	0.46	0.57	0	nan	nan	nan
+cs	26.60	0.10	0.03	1.55	0.00	0	nan	nan	nan
+cs	26.80	0.06	0.05	1.58	0.00	0	nan	nan	nan
+cs	27.00	-0.16	0.04	0.84	0.00	0	nan	nan	nan
+cs	27.20	-0.03	0.02	4.42	11.19	1	nan	nan	nan
+cs	27.40	0.07	0.02	5.38	12.33	1	nan	nan	nan
+cs	27.60	0.03	0.02	2.41	6.04	1	nan	nan	nan
+cs	28.20	0.01	0.05	1.51	0.88	0	nan	nan	nan
+cs	28.40	0.10	0.03	1.97	0.94	0	nan	nan	nan
+cs	28.60	0.04	0.04	0.90	0.00	0	nan	nan	nan
+cs	28.80	0.01	0.05	1.83	1.01	0	nan	nan	nan
+cs	29.00	-0.05	0.03	2.24	0.00	0	nan	nan	nan
+cs	29.20	-0.02	0.04	1.59	0.69	0	nan	nan	nan
+cs	29.40	-0.03	0.02	0.89	0.69	0	nan	nan	nan
+cs	29.60	0.04	0.03	0.72	0.00	0	nan	nan	nan
+cs	29.80	0.04	0.03	2.85	6.29	1	nan	nan	nan
+cs	30.00	0.01	0.02	2.34	3.58	1	nan	nan	nan
+cs	30.20	0.03	0.03	4.14	10.31	1	nan	nan	nan
+cs	30.40	0.07	0.03	1.22	0.00	0	nan	nan	nan
+cs	30.60	-0.03	0.03	1.17	0.00	0	nan	nan	nan
+cs	31.20	-0.09	0.07	6.94	20.57	1	nan	nan	nan
+cs	31.40	-0.24	0.10	3.10	5.60	1	nan	nan	nan
+cs	31.60	-0.27	0.08	5.66	14.91	1	nan	nan	nan
+cs	31.80	-0.02	0.05	2.50	2.08	0	nan	nan	nan
+cs	32.00	0.04	0.10	0.84	0.00	0	nan	nan	nan
+cs	32.20	0.15	0.03	0.93	5.66	1	nan	nan	nan
+cs	32.40	0.09	0.12	2.42	5.47	1	nan	nan	nan
+cs	32.60	-0.10	0.08	3.18	3.21	1	nan	nan	nan
+cs	33.20	0.03	0.01	0.16	0.00	0	nan	nan	nan
+cs	33.40	0.02	0.02	0.12	0.00	0	nan	nan	nan
+cs	33.60	0.02	0.02	0.12	0.00	0	nan	nan	nan
+cs	33.80	0.02	0.02	0.13	0.00	0	nan	nan	nan
+cs	34.00	0.02	0.01	0.13	0.00	0	nan	nan	nan
+cs	34.20	0.01	0.02	0.12	0.00	0	nan	nan	nan
+cs	34.40	0.02	0.02	0.12	0.00	0	nan	nan	nan
+cs	34.60	0.02	0.02	0.13	0.00	0	nan	nan	nan
+cs	34.80	0.02	0.02	0.15	0.00	0	nan	nan	nan
+cs	35.00	0.02	0.02	0.16	0.00	0	nan	nan	nan
+cs	35.20	0.02	0.02	0.13	0.00	0	nan	nan	nan
+cs	35.40	0.02	0.02	0.11	0.00	0	nan	nan	nan
+cs	35.60	0.02	0.02	0.13	0.00	0	nan	nan	nan
+cs	36.20	-0.01	0.06	0.87	0.00	0	nan	nan	nan
+cs	36.40	-0.09	0.05	0.76	0.00	0	nan	nan	nan
+cs	36.60	-0.11	0.05	0.61	0.00	0	nan	nan	nan
+cs	36.80	-0.13	0.07	0.32	0.00	0	nan	nan	nan
+cs	37.00	0.08	0.00	1.15	0.00	0	nan	nan	nan
+cs	37.20	-0.01	0.06	1.57	0.25	0	nan	nan	nan
+cs	37.40	-0.07	0.04	1.51	0.00	0	nan	nan	nan
+cs	37.60	-0.04	0.03	0.55	0.00	0	nan	nan	nan
+cs	37.80	-0.03	0.05	0.92	0.00	0	nan	nan	nan
+cs	38.00	-0.03	0.02	1.17	0.00	0	nan	nan	nan
+cs	38.20	0.12	0.05	0.57	0.25	0	nan	nan	nan
+cs	38.40	0.03	0.06	1.67	1.57	0	nan	nan	nan
+cs	38.60	-0.05	0.04	2.92	5.97	1	nan	nan	nan
+cs	39.20	0.14	0.09	1.62	1.45	0	nan	nan	nan
+cs	39.40	-0.12	0.06	1.49	0.00	0	nan	nan	nan
+cs	39.60	-0.19	0.11	1.66	0.00	0	nan	nan	nan
+cs	39.80	-0.09	0.07	1.48	0.00	0	nan	nan	nan
+cs	40.00	-0.12	0.06	2.59	3.46	1	nan	nan	nan
+cs	40.20	-0.09	0.09	2.34	0.69	0	nan	nan	nan
+cs	40.80	0.04	0.02	5.76	16.67	1	nan	nan	nan
+cs	41.00	-0.05	0.03	2.52	3.52	1	nan	nan	nan
+cs	41.20	-0.05	0.02	3.42	7.61	1	nan	nan	nan
+cs	41.40	0.02	0.03	3.40	7.30	1	nan	nan	nan
+cs	41.60	0.04	0.05	2.83	0.44	0	nan	nan	nan
+cs	41.80	0.10	0.05	1.79	0.88	0	nan	nan	nan
+cs	42.00	0.01	0.03	6.54	19.50	1	nan	nan	nan
+cs	42.20	0.00	0.02	3.38	6.73	1	nan	nan	nan
+cs	42.40	0.03	0.00	6.67	14.03	1	nan	nan	nan
+cs	42.60	0.05	0.01	4.24	10.57	1	nan	nan	nan
+cs	43.20	0.04	0.00	3.78	8.49	1	nan	nan	nan
+cs	43.40	0.00	0.02	3.99	9.81	1	nan	nan	nan
+cs	43.60	-0.04	0.04	3.72	6.86	1	nan	nan	nan
+cs	43.80	-0.03	0.09	0.62	0.06	0	nan	nan	nan
+cs	44.00	0.04	0.06	5.39	13.84	1	nan	nan	nan
+cs	44.20	-0.02	0.01	5.26	18.43	1	nan	nan	nan
+cs	44.40	-0.00	0.01	5.22	12.89	1	nan	nan	nan
+cs	45.00	-0.12	0.08	6.49	19.43	1	nan	nan	nan
+cs	45.20	-0.13	0.06	3.14	5.41	1	nan	nan	nan
+cs	45.40	-0.01	0.07	2.06	1.82	0	nan	nan	nan
+cs	45.60	0.09	0.04	1.19	0.13	0	nan	nan	nan
+cs	45.80	-0.06	0.08	1.61	0.94	0	nan	nan	nan
+cs	46.00	-0.11	0.09	5.01	13.27	1	nan	nan	nan
+cs	46.20	-0.10	0.06	4.11	10.31	1	nan	nan	nan
+cs	46.80	0.04	0.01	0.13	1.82	0	nan	nan	nan
+cs	47.00	0.03	0.01	0.23	6.92	1	nan	nan	nan
+cs	47.20	0.03	0.01	0.25	8.43	1	nan	nan	nan
+cs	47.40	0.03	0.01	0.14	2.58	0	nan	nan	nan
+cs	47.60	0.03	0.01	0.13	1.70	0	nan	nan	nan
+cs	47.80	0.04	0.01	0.14	0.31	0	nan	nan	nan
+cs	48.00	0.06	0.03	0.25	3.77	1	nan	nan	nan
+cs	48.20	0.04	0.02	0.17	1.01	0	nan	nan	nan
+cs	48.40	0.05	0.01	0.16	0.13	0	nan	nan	nan
+cs	48.60	0.05	0.01	0.16	0.19	0	nan	nan	nan
+cs	48.80	0.04	0.02	0.14	0.69	0	nan	nan	nan
+cs	49.00	0.04	0.01	0.15	0.19	0	nan	nan	nan
+cs	49.20	0.04	0.01	0.16	1.07	0	nan	nan	nan
+cs	49.40	0.03	0.01	0.12	0.06	0	nan	nan	nan
+cs	49.60	0.04	0.01	0.14	0.06	0	nan	nan	nan
+cs	49.80	0.03	0.01	0.38	6.29	1	nan	nan	nan
+cs	50.00	0.02	0.01	3.78	9.94	1	nan	nan	nan
+cs	50.20	0.03	0.02	0.36	4.47	1	nan	nan	nan
+cs	50.40	0.03	0.02	1.46	7.23	1	nan	nan	nan
+cs	50.60	0.03	0.02	0.35	4.78	1	nan	nan	nan
+cs	50.80	0.05	0.02	0.26	3.14	1	nan	nan	nan
+cs	51.00	0.05	0.02	0.22	0.63	0	nan	nan	nan
+cs	51.20	0.04	0.02	0.15	0.00	0	nan	nan	nan
+cs	51.80	0.05	0.00	2.04	0.38	0	nan	nan	nan
+cs	52.00	0.05	0.02	2.81	3.08	1	nan	nan	nan
+cs	52.20	-0.00	0.03	2.27	0.44	0	nan	nan	nan
+cs	52.40	-0.02	0.03	3.64	8.68	1	nan	nan	nan
+cs	52.60	-0.00	0.01	6.90	20.63	1	nan	nan	nan
+cs	52.80	0.07	0.05	6.03	16.42	1	nan	nan	nan
+cs	53.00	0.01	0.01	1.84	0.06	0	nan	nan	nan
+cs	53.20	-0.10	0.05	3.45	5.85	1	nan	nan	nan
+cs	53.40	0.04	0.05	3.44	8.55	1	nan	nan	nan
+cs	53.60	0.05	0.04	1.97	1.57	0	nan	nan	nan
+cs	54.20	-0.05	0.06	2.41	0.00	0	nan	nan	nan
+cs	54.40	-0.20	0.12	3.63	4.53	1	nan	nan	nan
+cs	54.60	-0.19	0.10	4.33	12.83	1	nan	nan	nan
+cs	54.80	0.07	0.03	2.59	2.39	0	nan	nan	nan
+cs	55.00	0.00	0.04	1.26	0.13	0	nan	nan	nan
+cs	55.20	-0.04	0.05	2.52	0.00	0	nan	nan	nan
+cs	55.40	0.05	0.04	1.19	0.19	0	nan	nan	nan
+cs	55.60	0.04	0.12	1.09	0.00	0	nan	nan	nan
+cs	55.80	0.07	0.06	3.78	8.93	1	nan	nan	nan
+cs	56.00	0.14	0.03	6.20	16.16	1	nan	nan	nan
+cs	56.20	0.32	0.17	4.94	14.47	1	nan	nan	nan
+cs	56.80	-0.02	0.01	3.26	7.36	1	nan	nan	nan
+cs	57.00	-0.09	0.03	2.65	5.60	1	nan	nan	nan
+cs	57.20	0.03	0.01	2.36	5.03	1	nan	nan	nan
+cs	57.40	0.04	0.02	1.09	0.06	0	nan	nan	nan
+cs	57.60	0.04	0.03	1.01	0.00	0	nan	nan	nan
+cs	57.80	-0.03	0.03	1.22	3.40	1	nan	nan	nan
+cs	58.00	-0.08	0.05	2.30	2.89	0	nan	nan	nan
+cs	58.20	-0.01	0.05	1.59	0.57	0	nan	nan	nan
+cs	58.40	0.05	0.09	0.54	0.00	0	nan	nan	nan
+cs	59.00	0.21	0.10	1.03	0.06	0	nan	nan	nan
+cs	59.20	0.20	0.04	0.42	1.57	0	nan	nan	nan
+cs	59.40	-0.04	0.08	0.66	1.07	0	nan	nan	nan
+cs	59.60	-0.30	0.16	3.20	5.09	1	nan	nan	nan
+cs	59.80	-0.04	0.10	4.76	13.84	1	nan	nan	nan
+cs	60.00	0.06	0.07	5.20	17.11	1	nan	nan	nan
+cs	60.60	0.08	0.04	6.11	16.92	1	nan	nan	nan
+cs	60.80	0.09	0.05	5.05	12.89	1	nan	nan	nan
+cs	61.00	0.07	0.05	2.44	4.47	1	nan	nan	nan
+cs	61.20	-0.03	0.05	2.89	5.22	1	nan	nan	nan
+cs	61.40	-0.02	0.04	3.43	8.24	1	nan	nan	nan
+cs	61.60	-0.06	0.03	3.62	7.80	1	nan	nan	nan
+cs	61.80	-0.00	0.04	2.79	5.35	1	nan	nan	nan
+cs	62.00	0.07	0.03	1.31	0.31	0	nan	nan	nan
+cs	62.20	-0.03	0.05	0.89	0.00	0	nan	nan	nan
+cs	62.80	0.02	0.04	1.60	0.06	0	nan	nan	nan
+cs	63.00	-0.05	0.03	1.66	2.08	0	nan	nan	nan
+cs	63.20	-0.05	0.04	1.49	1.57	0	nan	nan	nan
+cs	63.40	0.01	0.07	0.67	0.19	0	nan	nan	nan
+cs	63.60	-0.01	0.02	2.45	0.00	0	nan	nan	nan
+cs	63.80	0.03	0.02	3.51	7.23	1	nan	nan	nan
+cs	64.40	-0.00	0.02	4.29	11.26	1	nan	nan	nan
+cs	64.60	-0.01	0.05	3.40	8.30	1	nan	nan	nan
+cs	64.80	0.06	0.03	4.66	12.33	1	nan	nan	nan
+cs	65.00	0.04	0.03	6.09	15.22	1	nan	nan	nan
+cs	65.20	-0.01	0.03	3.23	4.59	1	nan	nan	nan
+cs	65.40	0.01	0.03	2.95	5.72	1	nan	nan	nan
+cs	66.00	-0.01	0.01	2.34	0.94	0	nan	nan	nan
+cs	66.20	-0.02	0.05	0.63	0.00	0	nan	nan	nan
+cs	66.40	0.03	0.04	3.21	6.73	1	nan	nan	nan
+cs	66.60	0.03	0.01	2.12	0.13	0	nan	nan	nan
+cs	66.80	-0.03	0.01	5.13	14.15	1	nan	nan	nan
+cs	67.00	-0.06	0.02	2.69	3.84	1	nan	nan	nan
+cs	67.20	-0.01	0.03	4.13	10.31	1	nan	nan	nan
+cs	67.40	0.01	0.02	4.70	11.38	1	nan	nan	nan
+cs	67.60	-0.03	0.05	4.64	12.45	1	nan	nan	nan
+cs	67.80	-0.02	0.07	5.52	12.77	1	nan	nan	nan
+cs	68.00	0.08	0.06	3.44	8.11	1	nan	nan	nan
+cs	68.20	0.10	0.07	0.78	0.00	0	nan	nan	nan
+cs	68.80	-0.06	0.06	4.57	11.95	1	nan	nan	nan
+cs	69.00	-0.25	0.09	2.75	1.07	0	nan	nan	nan
+cs	69.20	-0.06	0.05	2.81	2.39	0	nan	nan	nan
+cs	69.40	-0.03	0.05	5.90	20.50	1	nan	nan	nan
+cs	69.60	-0.09	0.06	1.59	0.00	0	nan	nan	nan
+cs	69.80	-0.34	0.11	3.33	0.25	0	nan	nan	nan
+cs	70.00	-0.20	0.01	1.93	0.00	0	nan	nan	nan
+cs	70.20	-0.10	0.07	0.58	0.00	0	nan	nan	nan
+cs	70.40	0.10	0.08	1.00	2.01	0	nan	nan	nan
+cs	70.60	0.10	0.14	1.48	2.52	0	nan	nan	nan
+cs	71.20	0.08	0.02	1.67	0.44	0	nan	nan	nan
+cs	71.40	-0.02	0.03	1.73	0.00	0	nan	nan	nan
+cs	71.60	-0.14	0.01	1.86	0.00	0	nan	nan	nan
+cs	71.80	-0.03	0.04	2.46	0.38	0	nan	nan	nan
+cs	72.00	-0.00	0.03	2.65	1.01	0	nan	nan	nan
+cs	72.20	-0.06	0.06	1.52	0.00	0	nan	nan	nan
+cs	72.40	0.09	0.02	2.31	2.89	0	nan	nan	nan
+cs	72.60	0.07	0.03	1.74	0.82	0	nan	nan	nan
+cs	72.80	0.05	0.06	0.89	1.32	0	nan	nan	nan
+cs	73.40	-0.00	0.01	0.05	2.96	0	nan	nan	nan
+cs	73.60	0.01	0.00	0.12	1.64	0	nan	nan	nan
+cs	73.80	0.00	0.00	0.17	2.96	0	nan	nan	nan
+cs	74.00	0.01	0.01	0.14	1.64	0	nan	nan	nan
+cs	74.20	-0.00	0.00	0.09	0.82	0	nan	nan	nan
+cs	74.40	-0.01	0.00	0.09	0.82	0	nan	nan	nan
+cs	74.60	-0.01	0.01	0.10	1.13	0	nan	nan	nan
+cs	74.80	-0.00	0.01	0.11	1.13	0	nan	nan	nan
+cs	75.00	-0.00	0.00	0.11	1.38	0	nan	nan	nan
+cs	75.20	0.00	0.01	0.16	1.38	0	nan	nan	nan
+#loai	t0	t1	nhan	ma	so_cs	zoom_tv	zoom_abs_tb	lia_tv	rieng_p90_tv	vung_tv	ti_le_co_chuyen_dong_%
+doan	0.00	2.87	aroll	s01:HOOK	11	0.05	0.06	0.04	2.34	0.63	36.4
+doan	2.87	5.93	aroll	s02:BODY	11	0.03	0.08	0.09	1.82	0.44	27.3
+doan	5.93	7.93	broll	s03:BR1	8	0.0	0.04	0.03	4.46	13.84	87.5
+doan	7.93	10.27	aroll	s04:BODY	10	-0.0	0.03	0.04	2.28	1.32	30.0
+doan	10.27	12.53	aroll	s05:BODY	9	0.06	0.12	0.09	2.06	2.08	44.4
+doan	12.53	18.07	fs	s06:FS3	26	0.03	0.03	0.02	0.14	1.95	30.8
+doan	18.07	19.13	aroll	s07:BODY	3	0.01	0.07	0.03	2.67	1.13	33.3
+doan	19.13	21.00	broll	s08:BR1	7	0.09	0.09	0.04	1.33	0.5	14.3
+doan	21.00	22.10	aroll	s09:BODY	4	-0.05	0.07	0.05	3.98	10.13	100.0
+doan	22.10	23.90	aroll	s10:BODY	7	0.02	0.06	0.02	1.7	4.53	57.1
+doan	23.90	26.40	aroll	s11:BODY	9	-0.01	0.08	0.06	0.46	0.25	11.1
+doan	26.40	27.87	broll	s12:BR1	6	0.05	0.08	0.02	2.0	3.02	50.0
+doan	27.87	30.90	aroll	s13:BODY	13	0.01	0.04	0.03	1.59	0.69	23.1
+doan	30.90	32.87	aroll	s14:BODY	8	-0.06	0.13	0.08	2.8	5.53	75.0
+doan	32.87	35.93	fs	s15:FS2	13	0.02	0.02	0.02	0.13	0.0	0.0
+doan	35.93	38.87	broll	s16:BR1	13	-0.03	0.06	0.05	0.92	0.0	7.7
+doan	38.87	40.60	aroll	s17:BODY	6	-0.1	0.13	0.08	1.64	0.35	16.7
+doan	40.60	43.00	aroll	s18:BODY	10	0.02	0.04	0.02	3.41	7.45	80.0
+doan	43.00	44.73	broll	s19:BR1	7	-0.0	0.02	0.02	3.99	9.81	85.7
+doan	44.73	46.47	aroll	s20:BODY	7	-0.1	0.09	0.07	3.14	5.41	57.1
+doan	46.47	51.60	fs	s21:FS4	23	0.04	0.04	0.01	0.16	1.7	39.1
+doan	51.60	53.87	aroll	s22:BODY	10	0.03	0.04	0.03	3.12	4.47	60.0
+doan	53.87	56.60	aroll	s23:BODY	11	0.04	0.11	0.06	2.59	2.39	45.5
+doan	56.60	58.80	aroll	s24:BODY	9	-0.01	0.04	0.03	1.59	2.89	44.4
+doan	58.80	60.30	aroll	s25:BODY	6	0.01	0.14	0.09	2.11	3.33	50.0
+doan	60.30	62.60	aroll	s26:BODY	9	-0.0	0.05	0.04	2.89	5.35	77.8
+doan	62.60	64.20	broll	s27:BR1	6	-0.0	0.03	0.04	1.63	0.88	16.7
+doan	64.20	65.73	broll	s28:BR1	6	0.0	0.02	0.03	3.85	9.78	100.0
+doan	65.73	68.47	broll	s29:BR1	12	-0.01	0.04	0.04	3.32	7.42	66.7
+doan	68.47	71.00	aroll	s30:BODY	10	-0.07	0.13	0.07	2.34	1.54	20.0
+doan	71.00	73.07	aroll	s31:BODY	9	-0.0	0.06	0.03	1.74	0.44	0.0
+doan	73.07	75.57	trans	s32:TRANS	10	-0.0	0.0	0.01	0.11	1.38	0.0
+nhan	aroll	{"so_cs": 172, "zoom_tv": 0.01, "zoom_abs_tb": 0.07, "lia_tv": 0.05, "rieng_p90_tv": 2.34, "vung_tv": 1.73, "ti_le_co_chuyen_dong": 42.4, "thoi_luong_s": 43.47}
+nhan	broll	{"so_cs": 65, "zoom_tv": -0.0, "zoom_abs_tb": 0.05, "lia_tv": 0.04, "rieng_p90_tv": 2.41, "vung_tv": 3.65, "ti_le_co_chuyen_dong": 50.8, "thoi_luong_s": 15.87}
+nhan	fs	{"so_cs": 62, "zoom_tv": 0.03, "zoom_abs_tb": 0.03, "lia_tv": 0.02, "rieng_p90_tv": 0.15, "vung_tv": 1.51, "ti_le_co_chuyen_dong": 27.4, "thoi_luong_s": 13.73}
+nhan	trans	{"so_cs": 10, "zoom_tv": -0.0, "zoom_abs_tb": 0.0, "lia_tv": 0.01, "rieng_p90_tv": 0.11, "vung_tv": 1.38, "ti_le_co_chuyen_dong": 0.0, "thoi_luong_s": 2.5}
+nhan	tat-ca	{"so_cs": 309, "zoom_tv": 0.02, "zoom_abs_tb": 0.06, "lia_tv": 0.03, "rieng_p90_tv": 1.67, "vung_tv": 1.64, "ti_le_co_chuyen_dong": 39.8}

@@ -1,0 +1,44 @@
+#video	/Users/luongthanhvanlong/VScode/Content Creater/skills/minimal-talking-head/Reference folder/ref_18.mp4
+#lenh	mat_rong=0.12 nguong_phang=55.0
+#loai	t0	t1	dai_s	loai_hinh	khai	mat	phang_%	sang	bao_hoa	am
+khoi	0.00	1.67	1.67	aroll	-	1.00	42.1	179.4	41.8	19.0
+khoi	1.67	2.93	1.26	quay-that	-	0.00	54.9	193.8	15.0	7.4
+khoi	2.93	3.93	1.00	do-hoa	-	0.00	62.0	205.9	13.7	9.3
+khoi	3.93	6.33	2.40	quay-that	-	0.00	43.9	175.6	39.8	17.5
+khoi	6.33	7.73	1.40	aroll	-	1.00	42.4	187.4	43.8	24.0
+khoi	7.73	10.40	2.67	aroll	-	0.67	43.4	179.7	33.3	12.8
+khoi	10.40	12.27	1.87	aroll	-	1.00	47.2	172.3	40.4	15.6
+khoi	12.27	15.00	2.73	aroll	-	1.00	45.5	190.5	23.4	12.2
+khoi	15.00	19.27	4.27	aroll	-	1.00	47.0	172.2	40.9	15.9
+khoi	19.27	20.60	1.33	quay-that	-	0.00	45.6	161.2	39.7	9.3
+khoi	20.60	24.33	3.73	aroll	-	1.00	47.3	171.2	42.2	15.6
+khoi	24.33	26.73	2.40	quay-that	-	0.17	41.2	189.8	24.5	2.7
+khoi	26.73	28.00	1.27	aroll	-	1.00	47.6	170.7	40.8	15.2
+khoi	28.00	30.20	2.20	quay-that	-	0.00	52.7	196.7	12.7	5.4
+khoi	30.20	32.20	2.00	aroll	-	1.00	48.6	171.5	40.7	15.4
+khoi	32.20	33.67	1.47	quay-that	-	0.00	43.5	182.4	41.9	20.8
+khoi	33.67	35.67	2.00	aroll	-	0.83	49.0	173.3	28.9	4.6
+khoi	35.67	36.40	0.73	aroll	-	1.00	43.8	181.4	43.7	21.7
+khoi	36.40	37.00	0.60	aroll	-	1.00	46.1	170.3	41.4	15.5
+khoi	37.00	39.73	2.73	aroll	-	1.00	43.4	185.7	41.2	21.3
+khoi	39.73	41.60	1.87	aroll	-	1.00	46.0	172.0	42.1	15.3
+khoi	41.60	42.20	0.60	aroll	-	1.00	43.9	185.3	42.6	21.5
+khoi	42.20	43.87	1.67	quay-that	-	0.00	69.3	146.6	4.2	1.7
+tom	ti_le_aroll	68.7	% thời lượng
+tom	ti_le_quay-that	29.0	% thời lượng
+tom	ti_le_do-hoa	2.3	% thời lượng
+tom	so_clip_quay_that	7	clip
+tom	clip_moi_phut	9.6	clip/phút
+tom	clip_trung_vi	1.67	s
+tom	clip_p10	1.3	s
+tom	clip_p90	2.4	s
+tom	clip_dau_luc	1.67	s
+tom	so_cum	7	cụm
+tom	cum_dai_nhat	2.4	s
+tom	cum_trung_vi	1.67	s
+tom	aroll_lien_dai_nhat	12.94	s (người nói liền, không chèn hình khác)
+tom	broll_sang_tv	182.4	0..255
+tom	broll_bao_hoa_tv	24.5	0..255
+tom	broll_am_tv	7.4	R−B
+tom	broll_lech_sang	17.0	độ lệch chuẩn giữa clip
+tom	broll_lech_bao_hoa	14.2	độ lệch chuẩn giữa clip

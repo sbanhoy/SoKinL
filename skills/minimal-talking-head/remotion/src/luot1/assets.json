@@ -1,0 +1,20 @@
+{
+  "_ghi_chu": "Khe asset P3 luot 1 — D3 chot 18/11 (work/p3/D3_chot.md). File da cat san tren PC bang work/p3/prep_assets.py (doan dung + 0,5 s du, 1080x1920 30 fps, CRF 18, grade am chung L10). startFrom = khung bat dau doan dung trong file da cat. null = vat giu cho.",
+  "A01": {"src": "luot1/assets/A01_1.mp4", "kind": "video", "startFrom": 4},
+  "A02": {"src": "luot1/assets/A02_1.mp4", "kind": "video", "startFrom": 0},
+  "A03": {"dopamine": "luot1/assets/A03/dopamine.png", "norepinephrine": "luot1/assets/A03/norepinephrine.png", "epinephrine": "luot1/assets/A03/epinephrine.png"},
+  "A05": null,
+  "A06": {"src": "luot1/assets/A06_3.mp4", "kind": "video", "startFrom": 0},
+  "A07": null,
+  "A08": null,
+  "A09": {"src": "luot1/assets/A09_4.mp4", "kind": "video", "startFrom": 10, "src2": "luot1/assets/A09_3.mp4", "startFrom2": 15},
+  "A10": {"src": "luot1/assets/A10_1.mp4", "kind": "video", "startFrom": 15},
+  "A11": {"src": "luot1/assets/A11_1.mp4", "kind": "video", "startFrom": 12},
+  "A12": {"src": "luot1/assets/A12_1.mp4", "kind": "video", "startFrom": 15},
+  "A13": {"src": "luot1/assets/A13_2.mp4", "kind": "video", "startFrom": 22},
+  "A14": {"src": "luot1/assets/A14_2.mp4", "kind": "video", "startFrom": 15},
+  "_v8": "29/11 (agent v8): 25 -> 30 fps bang NOI SUY CHUYEN DONG (ffmpeg minterpolate mci/aobmc/bidir) thay lap khung: A09_4 (= A09_2: nguon A09_2_pexels.mp4 3,5 s + 2,75 s, scale lanczos, grade L10 nhu prep_assets; 81 khung), A13_2 (= A13_1: 5,78-8,68 s, lat ngang; 86 khung), A14_2 (= A14_1: 17,30-20,07 s, cat doc bam dau; 81 khung). Cung startFrom. Khung gan trung trong doan dung: A09_2 11 -> A09_4 0, A13_1 9 -> A13_2 0, A14_2 0. A09_2, A13_1, A14_1 giu nguyen. Ban v7: ~/claude-bridge/bak/v7-src/assets.json.v7.bak (PC v8src/luot1/assets.json.v7). Cat: cau-mac/mth/v8_cut.sh",
+  "_v7": "29/11 (agent v7): dong 17b doi A09 src2 (A09_3, nguoi cheo) -> A13_1 = Pexels 8456975 (Mikhail Nilov) tay dat qua ta thu 2 canh qua 1; nguon 5,78-8,68 s, lat ngang, 25 -> 30 fps; startFrom 22 (ta 2 cham tham ~khung 13 = luc noi 'two'). Dong 22 doi A10_1 -> A14_1 = Pexels 8533108 (KoolShooters) doi nuoc len dau sau khi chay; nguon 17,30-20,07 s, cat doc 1215x2160 bam dau (3840x2160) -> 1080x1920, 25 -> 30 fps; startFrom 15. Ca hai CHUA grade (grade o Broll5.tsx). A09 src2 + A10 giu (khong canh nao dung nua). Ban v6: ~/claude-bridge/bak/v6-src/assets.json.v6.bak (PC v7src/luot1/assets.json.v6). Nguon: work/p3/SOURCES_v7.md",
+  "_v5": "26/11 (H2b): canh v5 dai hon v4 -> A01 startFrom 15 -> 4 (s03 can 68 khung, file 76), A09 startFrom 15 -> 10 (s17 can 67 khung, file 78). A02 startFrom 15 -> 0 (s05: goc tren phai toi suot canh, chu dat o do). A12_1 moi: Pexels 7187515 (RDNE Stock project), nguon 16,5-22,0 s, chua grade (grade o Broll5.tsx). Ban v4: assets.v4.json. Nguon: work/p3/SOURCES_v5.md",
+  "_v3": "24/11: A05, A07, A08 khong dung o v3 (dong 13, 19 goc da bo). A11 diem vao 2,0 -> 0,4 s nguon (startFrom 12): doan cu sang len mau be sau chu dan dong 27 goc (4,1:1), doan moi >= 7:1. Ban v2: assets.v2.json"
+}

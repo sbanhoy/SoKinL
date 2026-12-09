@@ -1,0 +1,32 @@
+1
+00:00:00,000 --> 00:00:02,900
+Công cụ này có thể khiến bất kỳ ai cũng có thể tạo ra website
+
+2
+00:00:02,900 --> 00:00:04,740
+Và đó, chính là E-Bementor
+
+3
+00:00:04,740 --> 00:00:08,780
+Một plugin ở trong WordPress có thể giúp bạn kéo thả để tạo ra website
+
+4
+00:00:08,780 --> 00:00:11,940
+Nó cứ giống như là chúng ta đang dùng Canva để tạo ra cái website này vậy
+
+5
+00:00:11,940 --> 00:00:14,080
+Việc của chúng ta cần làm chỉ là kéo
+
+6
+00:00:14,080 --> 00:00:16,220
+Và thả những thành phần vào trong trang
+
+7
+00:00:16,220 --> 00:00:18,740
+Rồi chỉnh sửa nó theo ý mà chúng ta muốn
+
+8
+00:00:46,220 --> 00:00:50,880
+Công cụ này các bạn nên tham gia group ở bò mà mình sẽ để link ở trong bio của mình
+

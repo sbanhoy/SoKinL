@@ -1,0 +1,38 @@
+{
+  "ok": false,
+  "model": "MiniMaxAI/MiniMax-M3",
+  "ms": 2988,
+  "usage": {
+    "prompt_tokens": 4404,
+    "completion_tokens": 118,
+    "total_tokens": 4522,
+    "prompt_tokens_details": {
+      "cached_tokens": 128,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0
+    },
+    "cache_creation_input_tokens": 0
+  },
+  "verdict": {
+    "tong": "TRUOT",
+    "luat": [
+      {
+        "id": "khac",
+        "o": "10.5s, 11.0s, 11.5s, 12.0s, 12.5s, 13.0s, 13.5s",
+        "ket_qua": "truot",
+        "bang_chung": "Cận tay đang đổ thuốc vào lòng bàn tay, không thấy mặt người nói.",
+        "chac": "cao"
+      }
+    ],
+    "sua": []
+  },
+  "raw": null,
+  "error": "M3 nêu nhãn không có trong lưới: 10.5s",
+  "nhan_la": [
+    "10.5s"
+  ]
+}

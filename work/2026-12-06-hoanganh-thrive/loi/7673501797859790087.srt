@@ -1,0 +1,40 @@
+1
+00:00:00,000 --> 00:00:02,000
+Một năm năm năm thiết kế website trong vòng 1 phút
+
+2
+00:00:02,000 --> 00:00:04,000
+, bắt đầu tiên không có thiết kế web,
+
+3
+00:00:04,000 --> 00:00:06,000
+kếp website giới thiệu sản phẩm phẩm và dịch vụ
+
+4
+00:00:06,000 --> 00:00:08,000
+thì cần ấn tượng và thẩm mỹ
+
+5
+00:00:08,000 --> 00:00:10,000
+web bán hàng cần đơn giản
+
+6
+00:00:10,000 --> 00:00:12,000
+tinh gọn
+
+7
+00:00:12,000 --> 00:00:14,000
+landing page phải đi thẳng vào vấn đề
+
+8
+00:00:14,000 --> 00:00:16,000
+khả năng đọc là quan trọng nhất
+
+9
+00:00:16,000 --> 00:00:18,000
+website có khả năng chuyển thông tin kêu gọi hành động
+
+10
+00:00:18,000 --> 00:00:20,000
+lươn là
+

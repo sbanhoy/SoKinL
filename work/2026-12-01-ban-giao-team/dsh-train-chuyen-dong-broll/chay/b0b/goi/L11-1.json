@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "model": "MiniMaxAI/MiniMax-M3",
+  "ms": 3254,
+  "usage": {
+    "prompt_tokens": 4402,
+    "completion_tokens": 92,
+    "total_tokens": 4494,
+    "prompt_tokens_details": {
+      "cached_tokens": 1152,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0
+    },
+    "cache_creation_input_tokens": 0
+  },
+  "verdict": {
+    "tong": "TRUOT",
+    "luat": [
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "49.5s,50.0s,50.5s,51.0s,51.5s",
+        "bang_chung": "Các ô hiển thị slide infographic chữ và thanh, không có mặt người nói.",
+        "chac": "cao"
+      }
+    ],
+    "sua": []
+  },
+  "raw": null,
+  "error": null,
+  "nhan_la": []
+}

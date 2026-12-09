@@ -1,0 +1,351 @@
+{
+  "name": "SoKinL Studio",
+  "tagline": "Create • Automate • Inspire",
+  "tagline_vi": "Sáng tạo không giới hạn",
+  "tagline_en": "Better Ideas. A Brighter Tomorrow.",
+  "version": "1.2.0",
+  "updated": "2026-11-14",
+  "source_board": "ref/sokinl-brand-board-v2.webp",
+  "colors": {
+    "blue": "#0046FF",
+    "sky": "#00B4FF",
+    "violet": "#7A2BFF",
+    "spark": "#FFA800",
+    "navy": "#1F2B5B",
+    "slate": "#64748B",
+    "light": "#E2E8F0",
+    "ink": "#0B1638",
+    "ink_deep": "#060D2B",
+    "paper": "#F8FAFC"
+  },
+  "color_names": {
+    "blue": {
+      "name": "SoKinL Blue",
+      "vi": "Xanh SoKinL",
+      "role": "Màu chính: khối nền, chữ nhấn, viền, CTA",
+      "mood": "Tin cậy · Chuyên nghiệp"
+    },
+    "sky": {
+      "name": "Innovative Blue",
+      "vi": "Xanh đổi mới",
+      "role": "Quầng sáng, đầu gradient, đồ hoạ phụ",
+      "mood": "Sáng tạo · Năng lượng"
+    },
+    "violet": {
+      "name": "Inspire Purple",
+      "vi": "Tím truyền cảm hứng",
+      "role": "Cuối gradient, điểm kết chuyển cảnh",
+      "mood": "Tăng trưởng · Tầm nhìn"
+    },
+    "spark": {
+      "name": "Action Orange",
+      "vi": "Cam hành động",
+      "role": "Điểm nhấn duy nhất: chữ đang nói, CTA, khoanh",
+      "mood": "Năng động · Tích cực"
+    },
+    "navy": {
+      "name": "Deep Navy",
+      "vi": "Xanh navy sâu",
+      "role": "Chữ trên nền sáng, nền tối",
+      "mood": "Ổn định · Đáng tin"
+    },
+    "slate": {
+      "name": "Slate Gray",
+      "vi": "Xám đá",
+      "role": "Chữ phụ chỉ khi ≥ 19 px",
+      "mood": "Trung tính · Lùi lại"
+    },
+    "light": {
+      "name": "Light Gray",
+      "vi": "Xám sáng",
+      "role": "Đường kẻ, nền ô, viền thẻ",
+      "mood": "Sạch · Thoáng"
+    },
+    "paper": {
+      "name": "Background Paper",
+      "vi": "Nền giấy",
+      "role": "Nền sáng của trang và thẻ",
+      "mood": "Sạch · Dễ đọc"
+    },
+    "ink": {
+      "name": "Ink Navy",
+      "vi": "Mực navy",
+      "role": "Nền tối chuẩn, khung video (kéo tối từ navy)",
+      "mood": "Điện ảnh · Sâu"
+    },
+    "ink_deep": {
+      "name": "Deep Ink",
+      "vi": "Mực sâu",
+      "role": "Nền footage tối nhất, chân gradient",
+      "mood": "Điện ảnh · Tương phản cao"
+    }
+  },
+  "gradient": [
+    "#0046FF",
+    "#7A2BFF"
+  ],
+  "gradient_wide": [
+    "#00B4FF",
+    "#0046FF",
+    "#7A2BFF"
+  ],
+  "gradient_rule": "Gradient chính 135°: #0046FF → #7A2BFF. Bản rộng (sky → blue → violet) chỉ cho banner/hero, không dùng sau phụ đề.",
+  "fonts": {
+    "display": {
+      "family": "Bricolage Grotesque",
+      "weight": 700,
+      "file": "fonts/bricolagegrotesque.ttf",
+      "license_file": "fonts/bricolagegrotesque-OFL.txt",
+      "license": "OFL 1.1",
+      "variable": true,
+      "use": "tiêu đề, thẻ giá, thẻ CTA"
+    },
+    "body": {
+      "family": "Onest",
+      "weight": 500,
+      "file": "fonts/onest.ttf",
+      "license_file": "fonts/onest-OFL.txt",
+      "license": "OFL 1.1",
+      "variable": true,
+      "use": "phụ đề (600–700), chữ thường, chú thích"
+    },
+    "impact": {
+      "family": "Phudu",
+      "weight": 800,
+      "file": "fonts/phudu.ttf",
+      "license_file": "fonts/phudu-OFL.txt",
+      "license": "OFL 1.1",
+      "variable": true,
+      "use": "chữ to in hoa, chữ sau đầu, tường chữ (thay Anton)"
+    },
+    "finance_serif": {
+      "family": "Libre Bodoni",
+      "weight": 600,
+      "file": "fonts/librebodoni.ttf",
+      "license_file": "fonts/librebodoni-OFL.txt",
+      "license": "OFL 1.1",
+      "variable": true,
+      "use": "dành cho video tài chính/ngân hàng cao cấp, không dùng mặc định"
+    }
+  },
+  "logo": {
+    "source": "logo-goc.webp",
+    "full": "logo-full.png",
+    "icon": "logo-icon.png",
+    "icon_white": "logo-icon-white.png",
+    "safe_space": "≥ 0.5 × chiều cao chữ S quanh logo; không đặt chữ trong vùng đó",
+    "min_width_px": {
+      "full": 480,
+      "icon": 48
+    }
+  },
+  "themes": {
+    "claude": {
+      "bg": "#E3DACC",
+      "fg": "#141413",
+      "accent": "#D97757",
+      "source": "https://claude.com/ (nền kem #E3DACC, mực #141413, starburst #D97757 đo từ CSS/HTML trang chính thức 14/11/2026)",
+      "contrast_fg_bg": 13.31,
+      "contrast_accent_bg": 2.25,
+      "accent_rule": "accent chỉ dùng cho chữ ≥ 40 px hoặc đồ hoạ; chữ nhỏ trên nền kem dùng fg"
+    },
+    "deepseek": {
+      "bg": "#FFFFFF",
+      "fg": "#0F0F0F",
+      "accent": "#4D6BFE",
+      "source": "https://www.deepseek.com/ (CSS chính thức: #4D6BFE, chữ #0F0F0F, nền #FFFFFF; logo cá voi #4C68FC đo từ favicon)",
+      "contrast_fg_bg": 19.17,
+      "contrast_accent_bg": 4.33,
+      "accent_rule": "accent chỉ dùng cho chữ ≥ 40 px hoặc đồ hoạ"
+    }
+  },
+  "palettes2026": {
+    "jade": {
+      "name": "Jade",
+      "vi": "Ngọc bích",
+      "base": "#AEB8A0",
+      "card": "#C9D1BC",
+      "text": "#1F2A18",
+      "tag": "#DDE3D2",
+      "tag_text": "#1F2A18",
+      "contrast_text_base": 7.25,
+      "contrast_text_card": 9.5,
+      "mood": "Tài chính cá nhân, tiết kiệm, nội dung bình tĩnh — nói về tiền và thói quen dài hạn.",
+      "source": "ref/pinterest-2026-jade.jpg"
+    },
+    "cool_blue": {
+      "name": "Cool Blue",
+      "vi": "Xanh băng",
+      "base": "#D7EFFF",
+      "card": "#EFF9FF",
+      "text": "#0B2F45",
+      "tag": "#FFFFFF",
+      "tag_text": "#0B2F45",
+      "contrast_text_base": 11.73,
+      "contrast_text_card": 13.05,
+      "mood": "Công nghệ, AI, công cụ sạch sẽ — thẻ mở đầu và thẻ số liệu cần tin cậy.",
+      "source": "ref/pinterest-2026-cool-blue.jpg"
+    },
+    "persimmon": {
+      "name": "Persimmon",
+      "vi": "Hồng cam",
+      "base": "#FF5C34",
+      "card": "#FF8464",
+      "text": "#2B0B00",
+      "tag": "#FFE3DA",
+      "tag_text": "#2B0B00",
+      "contrast_text_base": 5.94,
+      "contrast_text_card": 7.59,
+      "mood": "Khuyến mãi, CTA mạnh, thẻ giá — dùng cho cảnh cần chặn ngón tay.",
+      "source": "ref/pinterest-2026-persimmon.jpg"
+    },
+    "wasabi": {
+      "name": "Wasabi",
+      "vi": "Xanh mù tạt",
+      "base": "#E9F056",
+      "card": "#F3F8A0",
+      "text": "#20260A",
+      "tag": "#FBFDD8",
+      "tag_text": "#20260A",
+      "contrast_text_base": 12.7,
+      "contrast_text_card": 13.96,
+      "mood": "Mẹo nhanh, năng lượng, nội dung ngắn 15 giây — nhịp nhanh, vui.",
+      "source": "ref/pinterest-2026-wasabi.jpg"
+    },
+    "plum_noir": {
+      "name": "Plum Noir",
+      "vi": "Mận tối",
+      "base": "#351E28",
+      "card": "#4C2C3A",
+      "text": "#F7E9EC",
+      "tag": "#F3E4E8",
+      "tag_text": "#351E28",
+      "contrast_text_base": 13.03,
+      "contrast_text_card": 10.31,
+      "mood": "Cao cấp, kể chuyện, chân dung — nền tối để ảnh và chữ sáng nổi.",
+      "source": "ref/pinterest-2026-plum-noir.jpg"
+    }
+  },
+  "palette2026_rule": "MỘT tông cho cả cảnh. Không trộn 2 tông trong cùng khung. Chữ dùng đúng token text/tag_text của tông đó; không đặt trắng trên base sáng.",
+  "layouts": {
+    "editorial_card": {
+      "name": "Editorial card — thẻ tạp chí",
+      "canvas": {
+        "w": 1080,
+        "h": 1920
+      },
+      "background": "Một màu base phủ kín 100%, không gradient, không texture. Chỉ đổi tông giữa các cảnh, không đổi trong cảnh.",
+      "margin_px": 64,
+      "headline": {
+        "font": "Be Vietnam Pro 800",
+        "style": "có thể nghiêng nhẹ -2° đến -4° cho từ nhấn; chữ thường, không in hoa toàn bộ",
+        "size_px": {
+          "min": 96,
+          "max": 168
+        },
+        "line_height": 0.94,
+        "letter_spacing": "-0.03em",
+        "color": "text",
+        "align": "trái, x = 64",
+        "block": "tối đa 2 dòng, chiếm 28–36% chiều cao khung, đặt ở 1/4 trên",
+        "sample": "Claude Pro\n20 USD/tháng"
+      },
+      "media": {
+        "radius_pct_short_side": 6,
+        "radius_px_1080": 65,
+        "size": "rộng 880–952 px, cao 540–700 px",
+        "position": "lệch phải hoặc lệch trái so với tiêu đề, không căn giữa",
+        "crop": "ảnh/video phủ kín khung bo góc, không viền, không đổ bóng"
+      },
+      "pills": {
+        "count": "2–3",
+        "height_px": 88,
+        "radius_px": 44,
+        "padding_x_px": 42,
+        "font": "Be Vietnam Pro 800, 34–38 px",
+        "fill": "tag",
+        "color": "tag_text",
+        "placement": "nổi mép ảnh 20–28 px, chồng lên ảnh, so le trái/phải; nội dung là số liệu ngắn (≤ 22 ký tự)",
+        "sample": [
+          "+12 giờ/tuần",
+          "20 USD",
+          "1 lệnh"
+        ]
+      },
+      "info_card": {
+        "fill": "card",
+        "radius_px": 28,
+        "padding_px": 40,
+        "content": "1 dòng nhãn nhỏ + 1 dòng số liệu lớn + dòng mã nhỏ ở đáy thẻ (≥ 20 px)",
+        "position": "cách đáy 64–96 px, rộng bằng khối nội dung",
+        "color": "text"
+      },
+      "whitespace": "≥ 35% diện tích khung là khoảng trống; không nhồi quá 1 tiêu đề + 1 ảnh + 2–3 nhãn + 1 thẻ thông tin",
+      "safe_area": "chừa y < 170 (thanh TikTok) và cột phải x > 930 khi y > 900",
+      "use_for": [
+        "thẻ giá",
+        "thẻ số liệu",
+        "thẻ mở đầu"
+      ],
+      "use_note": "Dùng cho cảnh mở đầu, cảnh chốt giá và cảnh số liệu. Không dùng cho cảnh có người nói toàn khung (dùng layout footage).",
+      "sample": {
+        "title": "Claude Pro · 20 USD/tháng",
+        "palette": "cool_blue",
+        "pills": [
+          "20 USD/tháng",
+          "1 lệnh",
+          "tiết kiệm 12 giờ"
+        ]
+      }
+    }
+  },
+  "contrast": {
+    "white_on_blue": 6.33,
+    "spark_on_ink": 9.15,
+    "white_on_ink": 17.71,
+    "white_on_ink_deep": 19.09,
+    "navy_on_paper": 12.91,
+    "slate_on_paper": 4.55,
+    "light_on_ink": 14.36,
+    "rule": "Chữ nhỏ (< 19 px) trên nền sáng dùng navy; slate chỉ từ 19 px (4.55:1). Spark trên blue chỉ 3.27:1 nên chỉ dùng cho đồ hoạ hoặc chữ ≥ 40 px, không đặt cạnh nhau làm chữ nhỏ."
+  },
+  "motion": {
+    "ease_out": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "ease_in": "cubic-bezier(0.7, 0, 0.84, 0)",
+    "enter_frames": 14,
+    "exit_frames": 8,
+    "stagger_frames": 2,
+    "punch_in_max": 1.03,
+    "text_enter": "blur 12→0 px + scale 1.08→1 + y 24→0, stagger từng chữ",
+    "transition": "pixel wipe: các ô vuông xanh (motif từ logo) quét chéo 12–16 khung; KHÔNG chớp trắng",
+    "glow": "chữ nhấn = lõi trắng + quầng sky #00B4FF nhiều lớp (blur 8/24/48); nhấn mạnh nhất dùng quầng spark",
+    "grade": "da ấm nhẹ; nền sau người (dùng matte) tối còn ~0.7 + blur 6 px; vignette 0.3; grain 0.05",
+    "captions": "Be Vietnam Pro 800, hiện từng chữ, chữ đang nói tô spark + scale 1.06, viền tối mảnh; y 1290–1420",
+    "safe": "không đặt chữ ở y < 170 (thanh TikTok) và x > 930 khi y > 900 (cột nút)",
+    "palette_switch": "đổi tông 2026 chỉ ở ranh giới cảnh, bằng pixel wipe; không cross-fade hai nền màu"
+  },
+  "motif": "4 ô vuông pixel xanh của logo: dùng làm chuyển cảnh, gạch đầu dòng, hạt trang trí; KHÔNG dùng hình trang trí lạ ngoài motif này",
+  "measured": {
+    "logo": {
+      "file": "logo-goc.webp",
+      "size": "1536×1024",
+      "note": "Mã token màu lấy đúng theo bảng thương hiệu v2 anh Long gửi (ref/sokinl-brand-board-v2.webp), không làm tròn lại."
+    },
+    "palettes2026": {
+      "note": "base lấy đúng mã in trên 5 ảnh Pinterest 2026; card/text/tag do SoKinL chọn, đã đo tương phản bằng công thức WCAG."
+    }
+  },
+  "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-11-14",
+      "change": "Màu theo bảng thương hiệu v2 (blue #0046FF, sky #00B4FF, violet #7A2BFF, spark #FFA800, navy #1F2B5B, slate #64748B, light #E2E8F0, paper #F8FAFC); ink chọn từ navy kéo tối (#0B1638); đặt tên màu theo SoKinL; thêm 2 tagline; thêm palettes2026 (5 tông); thêm layouts.editorial_card."
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-11-14",
+      "change": "Bản đầu: logo PNG, màu đo từ logo, font, motion, theme claude/deepseek, vùng an toàn."
+    }
+  ],
+  "fonts_note": "Font biến thiên: đặt độ đậm bằng trục wght (PIL: font.set_variation_by_axes([w])). Anh chốt 14/11/2026 cặp 01 + 04 từ font-scout (open-design). Bỏ Be Vietnam Pro / Anton vì anh chê trông như AI."
+}

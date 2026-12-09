@@ -1,0 +1,85 @@
+{
+  "ok": true,
+  "model": "MiniMaxAI/MiniMax-M3",
+  "ms": 7142,
+  "usage": {
+    "prompt_tokens": 3749,
+    "completion_tokens": 577,
+    "total_tokens": 4326,
+    "prompt_tokens_details": {
+      "cached_tokens": 159,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0
+    },
+    "cache_creation_input_tokens": 0
+  },
+  "verdict": {
+    "tong": "DAT",
+    "luat": [
+      {
+        "id": "CD4",
+        "ket_qua": "dat",
+        "o": "5.4s, 7.0s, 8.4s, 9.8s",
+        "bang_chung": "Các ô đều là hình dứt khoát, không thấy chồng hình.",
+        "chac": "cao"
+      },
+      {
+        "id": "CD5",
+        "ket_qua": "dat",
+        "o": "5.4s, 7.0s, 8.4s, 9.8s",
+        "bang_chung": "Không ô nào có dấu hiệu nhoè hoặc ghost.",
+        "chac": "cao"
+      },
+      {
+        "id": "CD7",
+        "ket_qua": "dat",
+        "o": "5.4s, 7.0s, 8.4s, 9.8s",
+        "bang_chung": "Tay đang mở ví, đếm tiền, lấy thẻ và cắt thẻ.",
+        "chac": "cao"
+      },
+      {
+        "id": "BR1",
+        "ket_qua": "dat",
+        "o": "5.4s, 7.0s, 8.4s, 9.8s",
+        "bang_chung": "Các ô đều quay cận tay, tiền, ví và thẻ thực tế.",
+        "chac": "cao"
+      },
+      {
+        "id": "BR2",
+        "ket_qua": "dat",
+        "o": "5.4s, 7.0s, 8.4s, 9.8s",
+        "bang_chung": "Không ô nào hiển thị mặt người nói.",
+        "chac": "cao"
+      },
+      {
+        "id": "BR3",
+        "ket_qua": "dat",
+        "o": "5.4s, 7.0s, 8.4s, 9.8s",
+        "bang_chung": "Cả bốn ô đều là hình khác người nói.",
+        "chac": "cao"
+      },
+      {
+        "id": "BR4",
+        "ket_qua": "dat",
+        "o": "5.4s, 7.0s, 8.4s, 9.8s",
+        "bang_chung": "Mỗi ô hiển thị một hành động rõ ràng, đọc được ngay.",
+        "chac": "cao"
+      },
+      {
+        "id": "BR5",
+        "ket_qua": "dat",
+        "o": "5.4s, 7.0s, 8.4s, 9.8s",
+        "bang_chung": "Bốn ô liền nhau trong đoạn ngắn, không vượt 9 giây.",
+        "chac": "cao"
+      }
+    ],
+    "sua": []
+  },
+  "raw": null,
+  "error": null,
+  "nhan_la": []
+}

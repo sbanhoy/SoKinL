@@ -22,18 +22,37 @@ import {
   writeRawFile,
 } from "./projects.mjs";
 import { envFor, preflight } from "./preflight.mjs";
+import { validateDraft } from "./tools/draft-validate.mjs";
+import { reviewDraft } from "./tools/content-review.mjs";
+import { BOARD_SPECS, FILL_KITS } from "./tools/board-specs.mjs";
 import { routeRequest, routeForKit } from "./router.mjs";
+import { routeWithLlm, kitNeedsAssets, ROUTE_TIMEOUT_MS } from "./route-llm.mjs";
+import { dedupeKey, createSubmitDedupe } from "./submit-dedupe.mjs";
 import { makeAccessGate } from "./access.mjs";
 import { resolveBackend, runReview, writePacket } from "./reviewer.mjs";
 import { emitHouseActivity } from "./house-activity.mjs";
 import { addKitFeedback, readKitFeedback } from "./kit-feedback.mjs";
 import { diskFreeMB, ramFreeMB } from "./resource-guard.mjs";
 import { createJournal } from "./job-journal.mjs";
+import { resolveAudioSource, audioSourceBgmPath, ensureKitMusic } from "./tools/audio-sources.mjs";
 import { explainError } from "./error-map.mjs";
 import { buildRescueZip } from "./rescue.mjs";
 import { createRateLimiter, clientIp } from "./rate-limit.mjs";
+import {
+  createHomeResolver,
+  chooseEncoding,
+  compressBuffer,
+  compressJsonBody,
+  CompressionCache,
+  wantsHtmlPage,
+  pickSampleMaster,
+  sampleMasters,
+  isValidSampleFile,
+  buildRoutePayload,
+  computeEta,
+} from "./http-extras.mjs";
 import { injectFrameZero, pickPosterTime } from "./tools/poster.mjs";
-// [GEMINI-V5 — làm thay DSH + Tích hợp FrameJam]: Cầu nối Storyboard/Video/Catalog/Timestamped Feedback/Version Studio với FrameJam (port 2400)
+// [GEMINI-V5 — làm thay DSH + Tích hợp SoKinL AI]: Cầu nối Storyboard/Video/Catalog/Timestamped Feedback/Version Studio với SoKinL AI (port 2400)
 import {
   listFramejamCatalog,
   openVideoInFramejam,
@@ -83,6 +102,9 @@ import {
   handleMcpJsonRpc,
 } from "./mcp-server.mjs";
 
+// Sổ chặn nộp trùng của POST /api/quickstart: 120 s, tối đa 500 mục, chỉ trong RAM tiến trình.
+const quickstartDedupe = createSubmitDedupe();
+
 let editValidateMod = null;
 async function getEditValidate() {
   if (!editValidateMod) {
@@ -108,6 +130,14 @@ function cleanSpokenLine(text) {
 const APP_DIR = path.dirname(fileURLToPath(import.meta.url));
 const STUDIO_DIR = path.resolve(APP_DIR, "..");
 const WEB_DIR = path.join(STUDIO_DIR, "web");
+// Trang chủ "/" đọc lúc chạy: SOKINL_HOME_PAGE → data/site.json → studio-3d-live.html.
+const homePageResolver = createHomeResolver({
+  webDir: WEB_DIR,
+  siteFile: path.join(STUDIO_DIR, "data", "site.json"),
+  envPage: process.env.SOKINL_HOME_PAGE || "",
+  deps: { existsSync, readFileSync, statSync, join: path.join },
+});
+const compressionCache = new CompressionCache({ maxBytes: 30 * 1024 * 1024 });
 const PORT = Number(process.env.PORT || 4317);
 const HOST = process.env.HOST || "127.0.0.1";
 const REQUIRE_AUTH = process.env.SOKINL_REQUIRE_AUTH === "1";
@@ -130,7 +160,13 @@ const UPLOAD_MAX_BYTES = UPLOAD_MAX_MB * 1024 * 1024;
 const QUICKSTART_MAX_MB = Number(process.env.SOKINL_QUICKSTART_MAX_MB || 40);
 const QUICKSTART_MAX_BYTES = QUICKSTART_MAX_MB * 1024 * 1024;
 
-const runner = new JobRunner({ env: envFor() });
+// SOKINL_SMOKE=1: instance thử cổng tạm KHÔNG được "khôi phục" job của bản live.
+// Journal.recover() đổi job running→interrupted và SIGKILL process group — chạy instance thứ hai
+// mà không chặn thì sẽ giết job đang render của cổng 4317. Bản live không có cờ này nên giữ nguyên.
+const SMOKE_MODE = process.env.SOKINL_SMOKE === "1";
+const smokeJournal = SMOKE_MODE ? createJournal({ dir: path.resolve(WORKSPACE, ".studio", "jobs") }) : null;
+if (smokeJournal) smokeJournal.recover = () => [];
+const runner = new JobRunner({ env: envFor(), ...(smokeJournal ? { journal: smokeJournal } : {}) });
 
 const shq = (s) => `'${String(s).replace(/'/g, `'\\''`)}'`;
 
@@ -224,6 +260,13 @@ async function aiReviewForJob(ctx) {  const dir = ctx.projectDir;
   }
   const rootScript = ROOT_SCRIPT_KITS.has(kit.id);
   const gates = Array.isArray(ctx.meta?.gates) && ctx.meta.gates.length ? ctx.meta.gates : ["A", "B"];
+  // Gate C soi MP4 thật: chưa render thì báo NGAY, đừng chạy A/B rồi mới chết ở C (nhóm 11).
+  if (gates.includes("C") && !findRenderedMp4(dir)) {
+    throw Object.assign(
+      new Error("chưa render — không tìm thấy video đầu ra trong renders/ hay out/; bấm Render trước rồi review gate C"),
+      { code: "not-rendered" },
+    );
+  }
   const gateFailures = [];
   for (const gate of gates) {
     ctx.log(`\n▶ AI review gate ${gate}`);
@@ -273,9 +316,8 @@ async function aiReviewForJob(ctx) {  const dir = ctx.projectDir;
         ctx.log(`gate B report: ${times.split(",").length} frames`);
       }
     } else if (gate === "C") {
-      const d = projectDetail(ctx.job.projectId);
-      const mp4 = d.renderFiles.find((f) => f.name.endsWith(".mp4") && !f.name.includes("-social"));
-      if (!mp4) throw new Error("chưa có MP4 để review gate C — render trước");
+      const mp4 = findRenderedMp4(dir);
+      if (!mp4) throw Object.assign(new Error("chưa render — không tìm thấy video đầu ra trong renders/ hay out/; render trước rồi review lại"), { code: "not-rendered" });
     }
     if (rootScript) {
       ctx.log(`${kit.id}: report do script của kit tạo; bỏ packet + AI stamp tự động (schema khác). Reviewer stamp tay bằng form.`, "system");
@@ -313,9 +355,9 @@ async function aiReviewForJob(ctx) {  const dir = ctx.projectDir;
     const kind = backend.kind === "gemini" ? "model" : "subagent";
     let cmd = `python3 scripts/review-gate.py stamp --project . --gate ${gate} --reviewer ${shq(`ai-reviewer/${backend.kind}`)} --reviewer-kind ${kind} --author lead --verdict pass --notes ${shq(v.notes.slice(0, 950))}`;
     if (gate === "C") {
-      const detail = projectDetail(ctx.job.projectId);
-      const mp4 = detail.renderFiles.find((f) => f.name.endsWith(".mp4") && !f.name.includes("-social"));
-      cmd += ` --artifact renders/${path.basename(mp4.name)}`;
+      const mp4 = findRenderedMp4(dir);
+      if (!mp4) throw Object.assign(new Error("chưa render — không tìm thấy video đầu ra trong renders/ hay out/"), { code: "not-rendered" });
+      cmd += ` --artifact ${path.relative(dir, mp4).split(path.sep).join("/")}`;
     }
     await ctx.cmd(cmd);
     ctx.log(`✓ gate ${gate} stamped pass — reviewer ai-reviewer/${backend.kind} (${kind})`);
@@ -342,8 +384,15 @@ const MIME = {
 };
 
 function json(res, status, data, extraHeaders = {}) {
-  const body = JSON.stringify(data);
-  res.writeHead(status, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...extraHeaders });
+  // JSON API > 1 KB: nén br/gzip khi client nhận; giữ Vary để cache không trộn bản nén/không nén.
+  const { body, encoding } = compressJsonBody(JSON.stringify(data), res.sokinlAcceptEncoding || "");
+  const headers = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
+  if (encoding) {
+    headers["Content-Encoding"] = encoding;
+    headers["Vary"] = "Accept-Encoding";
+    headers["Content-Length"] = String(body.length);
+  }
+  res.writeHead(status, { ...headers, ...extraHeaders });
   res.end(body);
 }
 
@@ -458,10 +507,10 @@ runner.registerCustom("gateB", async (ctx) => {
   await ctx.cmd(`npx --yes hyperframes@0.8.75 snapshot --at "${times.join(",")}" --no-end`);
   await ctx.cmd(`python3 scripts/review-ui.py --project .`);
   ctx.log(`✓ gate B report: review/ui-review.json (${times.length} frames @ ${times.join(", ")}s)`, "system");
-  // [GEMINI-V5 — Tích hợp FrameJam]: Tự động đẩy bộ ảnh snapshot + kịch bản từng cảnh sang FrameJam Storyboard Review
+  // [GEMINI-V5 — Tích hợp SoKinL AI]: Tự động đẩy bộ ảnh snapshot + kịch bản từng cảnh sang SoKinL Storyboard Review
   try {
     const fj = openStoryboardInFramejam(dir);
-    if (fj.ok) ctx.log(`✓ FrameJam Storyboard (${fj.panelCount} panels): ${fj.url} · Public: ${fj.publicUrl}`, "system");
+    if (fj.ok) ctx.log(`✓ SoKinL Storyboard (${fj.panelCount} panels): ${fj.url} · Public: ${fj.publicUrl}`, "system");
   } catch {}
 });
 
@@ -615,10 +664,10 @@ runner.registerCustom("deliver", async (ctx) => {
   ].join("\n");
   writeFileSync(path.join(outDir, "qc-report.txt"), report);
   ctx.log(`✓ out/${musicOnly ? "qc-report.txt" : "captions.srt + qc-report.txt"}`, "system");
-  // [GEMINI-V5 — Tích hợp FrameJam]: Tự động đăng ký phiên bản video + phụ đề .srt vào FrameJam để duyệt theo mốc giây
+  // [GEMINI-V5 — Tích hợp SoKinL AI]: Tự động đăng ký phiên bản video + phụ đề .srt vào SoKinL AI để duyệt theo mốc giây
   try {
     const fj = openVideoInFramejam(dir, { label: `Render ${new Date().toLocaleTimeString("vi-VN")}` });
-    if (fj.ok) ctx.log(`✓ FrameJam Video Review (v${fj.versionCount}): ${fj.url} · Public: ${fj.publicUrl}`, "system");
+    if (fj.ok) ctx.log(`✓ SoKinL Video Review (v${fj.versionCount}): ${fj.url} · Public: ${fj.publicUrl}`, "system");
   } catch {}
 });
 
@@ -650,6 +699,188 @@ runner.registerCustom("quickstart-media", async (ctx) => {
   }
 });
 
+// Chặn nháp sai khuôn TRƯỚC bước dựng đầu tiên (fail-analysis nhóm 1/13, ca 06h 13/11):
+// tự sửa tất định; không sửa được thì cho LLM viết lại nháp ĐÚNG 1 lần kèm danh sách lỗi;
+// vẫn sai thì job failed ngay với thông báo đọc được, không để tới timeline/render mới chết.
+const DRAFT_VALIDATE_KITS = new Set(["farm", "tech", "option-compare", "comic", "product-promo", "life-problem", "english-learning"]);
+
+// Cờ bật/tắt độc lập: đọc lại MỖI LẦN chạy job (giống data/site.json) để đổi hành vi không cần restart.
+// File thiếu/hỏng → bật cả hai (mặc định an toàn: vẫn tìm hiểu + vẫn duyệt trước render).
+const PIPELINE_FLAGS_FILE = path.join(STUDIO_DIR, "data", "pipeline.json");
+function readPipelineFlags() {
+  const raw = readJsonSafe(PIPELINE_FLAGS_FILE, {}) || {};
+  return { research: raw.research !== false, preReview: raw.preReview !== false };
+}
+
+function draftRuntimeArg(dir) {
+  const q = readJsonSafe(path.join(dir, "data", "quality.json"), {}) || {};
+  return String(Number(q?.runtime) || 30);
+}
+
+runner.registerCustom("validate-draft", async (ctx) => {
+  const dir = ctx.projectDir;
+  const detail = projectDetail(ctx.job.projectId);
+  const kitId = detail.kit;
+  if (!DRAFT_VALIDATE_KITS.has(kitId)) {
+    ctx.log(`bỏ qua kiểm khuôn nháp: kit ${kitId} dùng schema riêng`, "system");
+    return;
+  }
+  const rootScript = ROOT_SCRIPT_KITS.has(kitId);
+  const scriptPath = path.join(dir, rootScript ? "script.json" : "data/script.json");
+  const storyboardPath = path.join(dir, "data/storyboard.json");
+  if (!existsSync(scriptPath)) {
+    ctx.log(`chưa có ${path.relative(dir, scriptPath)} — kit tự sinh ở bước sau, bỏ qua kiểm khuôn`, "system");
+    return;
+  }
+  const readDraft = () => ({ script: readJsonSafe(scriptPath, {}) || {}, storyboard: readJsonSafe(storyboardPath, {}) || {} });
+  const persist = (check) => {
+    if (!check.repaired) return false;
+    writeJsonAtomic(scriptPath, check.script);
+    if (existsSync(storyboardPath)) writeJsonAtomic(storyboardPath, check.storyboard);
+    return true;
+  };
+
+  let draftNow = readDraft();
+  let check = validateDraft(kitId, draftNow.script, draftNow.storyboard);
+  if (persist(check)) ctx.log(`✓ tự sửa khuôn nháp kit ${kitId} (cắt/đệm/đổi loại cảnh theo từ vựng kit)`, "system");
+  if (check.ok) {
+    ctx.log(`✓ khuôn nháp khớp kit ${kitId}`, "system");
+    return;
+  }
+
+  if (DRAFT_KITS.has(kitId)) {
+    let basePrompt = detail.title || "";
+    try {
+      const facts = readFileSync(path.join(dir, "data", "facts.md"), "utf8");
+      const line = facts.split("\n").find((l) => l.startsWith("- Yêu cầu:"));
+      if (line) basePrompt = line.replace(/^- Yêu cầu:\s*/, "").trim() || basePrompt;
+    } catch {}
+    ctx.log(`↻ nháp sai khuôn, cho LLM viết lại 1 lần: ${check.errors.join("; ")}`, "warn");
+    const r = await execFileAsync(
+      "node",
+      [
+        path.join(APP_DIR, "tools", "simple-draft.mjs"), "--project", dir, "--kit", kitId,
+        "--prompt", basePrompt || detail.title || kitId,
+        "--feedback", `Viết lại nháp cho ĐÚNG khuôn kit ${kitId}. Lỗi cần sửa: ${check.errors.join("; ")}`.slice(0, 1500),
+        "--runtime", draftRuntimeArg(dir),
+      ],
+      { cwd: dir, env: envFor(), timeout: 6 * 60 * 1000 },
+    );
+    if (!r.ok) ctx.log(`viết lại nháp lỗi: ${String(r.stderr || r.stdout || "").slice(-300)}`, "err");
+    draftNow = readDraft();
+    check = validateDraft(kitId, draftNow.script, draftNow.storyboard);
+    if (persist(check)) ctx.log(`✓ tự sửa khuôn nháp sau khi viết lại (${kitId})`, "system");
+  }
+  if (!check.ok) {
+    throw Object.assign(
+      new Error(`nháp sai khuôn kit ${kitId}: ${check.errors.join("; ")} — sửa data/storyboard.json rồi chạy lại`),
+      { code: "invalid_draft" },
+    );
+  }
+  ctx.log(`✓ khuôn nháp khớp kit ${kitId} (sau 1 lần viết lại)`, "system");
+});
+
+// Duyệt nội dung TRƯỚC render: kịch bản bịa/lạc đề/sai dấu bị chặn ngay sau validate-draft,
+// không để tốn 10+ phút render rồi vẫn giao MP4 (ca hesman 13/11). LLM lỗi/hết giờ: reviewDraft tự thử lại; vẫn không duyệt được → DỪNG (content_review_unavailable, anh duyệt 15/11).
+runner.registerCustom("content-review", async (ctx) => {
+  const dir = ctx.projectDir;
+  const detail = projectDetail(ctx.job.projectId);
+  const kitId = detail.kit;
+  if (!DRAFT_KITS.has(kitId) && !FILL_KITS.has(kitId)) {
+    ctx.log(`bỏ qua duyệt nội dung trước dựng: kit ${kitId} không do LLM viết kịch bản`, "system");
+    return;
+  }
+  if (!readPipelineFlags().preReview) {
+    ctx.log("đã tắt duyệt nội dung trước dựng (data/pipeline.json)", "system");
+    return;
+  }
+  const intake = readJsonSafe(path.join(dir, "data", "intake.json"), {}) || {};
+  const prompt = String(intake.prompt || detail.title || "").trim();
+  const rootScript = ROOT_SCRIPT_KITS.has(kitId);
+  const scriptPath = path.join(dir, rootScript ? "script.json" : "data/script.json");
+  const storyboardPath = path.join(dir, "data", "storyboard.json");
+  const record = (attempt, review) => {
+    try {
+      mkdirSync(path.join(dir, "review"), { recursive: true });
+      writeJsonAtomic(path.join(dir, "review", "content-prereview.json"), {
+        at: new Date().toISOString(),
+        kit: kitId,
+        prompt,
+        attempt,
+        verdict: review.verdict,
+        blocking: review.blocking,
+        minor: review.minor,
+        reason: review.reason || "",
+        ms: review.ms,
+      });
+    } catch {}
+  };
+
+  let review = await reviewDraft({ dir, prompt, kitId });
+  record(1, review);
+  if (review.verdict === "pass") {
+    ctx.log(`✓ duyệt nội dung trước dựng: đạt (${review.ms} ms)`, "system");
+    return;
+  }
+  if (review.verdict === "skip") {
+    ctx.log(`✖ duyệt nội dung trước dựng không chạy được: ${review.reason || "LLM lỗi"}`, "error");
+    throw Object.assign(
+      new Error(
+        `Duyệt nội dung trước dựng không chạy được (${review.reason || "LLM lỗi"}). Studio dừng trước khi dựng để không giao video chưa duyệt. Thử lại sau ít phút.`,
+      ),
+      { code: "content_review_unavailable" },
+    );
+  }
+  ctx.log(`↻ duyệt nội dung chưa đạt: ${review.blocking.join("; ")} — cho LLM viết lại 1 lần`, "warn");
+  if (DRAFT_KITS.has(kitId) || FILL_KITS.has(kitId)) {
+    const r = await execFileAsync(
+      "node",
+      [
+        path.join(APP_DIR, "tools", FILL_KITS.has(kitId) ? "board-fill.mjs" : "simple-draft.mjs"), "--project", dir, "--kit", kitId,
+        "--prompt", prompt || detail.title || kitId,
+        "--feedback", `Bản trước bị duyệt nội dung chặn: ${review.blocking.join("; ")}`.slice(0, 1500),
+        "--patch",
+        "--runtime", draftRuntimeArg(dir),
+      ],
+      { cwd: dir, env: envFor(), timeout: 6 * 60 * 1000 },
+    );
+    if (!r.ok) {
+      ctx.log(`viết lại kịch bản lỗi: ${String(r.stderr || r.stdout || "").slice(-300)}`, "err");
+    } else {
+      if (DRAFT_VALIDATE_KITS.has(kitId)) {
+        const draftNow = { script: readJsonSafe(scriptPath, {}) || {}, storyboard: readJsonSafe(storyboardPath, {}) || {} };
+        const check = validateDraft(kitId, draftNow.script, draftNow.storyboard);
+        if (check.repaired) {
+          writeJsonAtomic(scriptPath, check.script);
+          if (existsSync(storyboardPath)) writeJsonAtomic(storyboardPath, check.storyboard);
+        }
+        if (!check.ok) ctx.log(`kịch bản viết lại vẫn sai khuôn kit ${kitId}: ${check.errors.join("; ")}`, "warn");
+      }
+      review = await reviewDraft({ dir, prompt, kitId });
+      record(2, review);
+    }
+  }
+  if (review.verdict === "pass") {
+    ctx.log(`✓ duyệt nội dung trước dựng: đạt sau 1 lần viết lại (${review.ms} ms)`, "system");
+    return;
+  }
+  if (review.verdict === "skip") {
+    ctx.log(`✖ duyệt nội dung trước dựng sau khi viết lại không chạy được: ${review.reason || "LLM lỗi"}`, "error");
+    throw Object.assign(
+      new Error(
+        `Duyệt nội dung trước dựng không chạy được (${review.reason || "LLM lỗi"}). Studio dừng trước khi dựng để không giao video chưa duyệt. Thử lại sau ít phút.`,
+      ),
+      { code: "content_review_unavailable" },
+    );
+  }
+  throw Object.assign(
+    new Error(
+      `Kịch bản chưa đạt duyệt nội dung: ${review.blocking.join("; ") || "không đạt"}. Studio dừng trước khi dựng để không giao video sai. Hãy thêm thông tin/nguồn rồi thử lại.`,
+    ),
+    { code: "content_review_fail" },
+  );
+});
+
 runner.registerCustom("quickstart-draft", async (ctx) => {
   const dir = ctx.projectDir;
   const meta = ctx.meta || {};
@@ -664,6 +895,18 @@ runner.registerCustom("quickstart-draft", async (ctx) => {
   const personaMode = meta.personaMode === "marketer" ? "marketer" : "casual";
 
   if (DRAFT_KITS.has(kitId)) {
+    // Nối bước tìm hiểu có nguồn vào trước khi viết kịch bản: research.json + facts.md đã có sẵn,
+    // trước đây không ai gọi nên LLM viết tay không nguồn. Lỗi/hết giờ thì ghi log rồi đi tiếp.
+    if (readPipelineFlags().research) {
+      const rr = await execFileAsync(
+        "node",
+        [path.join(APP_DIR, "tools", "research.mjs"), "--project", dir, "--prompt", productLine, "--kit", kitId],
+        { cwd: dir, env: envFor(), timeout: 90 * 1000 },
+      );
+      const line = String(rr.stdout || rr.stderr || "").trim().split("\n").filter(Boolean).pop() || "";
+      if (rr.ok) ctx.log(`✓ tìm hiểu trước khi viết: ${line.slice(0, 300)}`, "system");
+      else ctx.log(`⚠ tìm hiểu lỗi (vẫn viết kịch bản tiếp): ${line.slice(0, 300)}`, "warn");
+    }
     const r = await execFileAsync(
       "node",
       [
@@ -691,6 +934,25 @@ runner.registerCustom("quickstart-draft", async (ctx) => {
     return;
   }
 
+  if (FILL_KITS.has(kitId)) {
+    if (readPipelineFlags().research && BOARD_SPECS[kitId].mode === "knowledge") {
+      const rr = await execFileAsync(
+        "node",
+        [path.join(APP_DIR, "tools", "research.mjs"), "--project", dir, "--prompt", productLine, "--kit", kitId],
+        { cwd: dir, env: envFor(), timeout: 90 * 1000 },
+      );
+      const line = String(rr.stdout || rr.stderr || "").trim().split("\n").filter(Boolean).pop() || "";
+      if (rr.ok) ctx.log(`✓ tìm hiểu trước khi viết: ${line.slice(0, 300)}`, "system");
+      else ctx.log(`⚠ tìm hiểu lỗi (vẫn viết kịch bản tiếp): ${line.slice(0, 300)}`, "warn");
+    }
+    const filled = await adaptKitTemplateDraft(dir, kitId, productLine, product);
+    ctx.log(`✓ điền bảng hình: ${filled.slots} ô · ${filled.calls} lượt · "${filled.title}"`, "system");
+    try {
+      writeJsonAtomic(path.join(dir, "data", "quality.json"), { mode: "board-fill", selected_kit: kitId, playbookId, styleId: framejamStyleId, personaMode, reason: route.reason });
+    } catch {}
+    return;
+  }
+
   // [GEMINI-V5 — làm thay DSH]: Chuyển đổi nội dung mô tả của người dùng vào đúng schema của 10+ kit chuyên biệt
   // (hiring, learning-path, myth-busting, travel-spot, english-listening, niche-explainer, whiteboard-draw...)
   // để khi bấm Dựng video trên 16 kit không bị lệch dữ liệu hoặc crash build-timeline.
@@ -714,8 +976,30 @@ runner.registerCustom("quickstart-style", async (ctx) => {
   const meta = ctx.meta || {};
   const kitId = String(meta.kitId || "");
   await ensureProjectBasics(dir, kitId);
+  // Nhóm 12: meta.framejamStyleId/playbookId có thể undefined/rỗng (project import, client cũ).
+  // applyFramejamStyleToProject nhận chuỗi rỗng rồi path.join(undefined) → TypeError khó hiểu.
+  // Kiểm ở đây, báo rõ bằng tiếng Việt và rơi về style mặc định của catalog.
+  const pickId = (v) => (typeof v === "string" && v.trim() ? v.trim() : null);
+  let styleId = pickId(meta.framejamStyleId);
+  let playbookId = pickId(meta.playbookId);
+  if (meta.framejamStyleId != null && !styleId) {
+    ctx.log(`style id không hợp lệ (${JSON.stringify(meta.framejamStyleId)}) — dùng style mặc định của catalog`, "warn");
+  }
+  let catalog = { styles: [], playbooks: [] };
   try {
-    applyFramejamStyleToProject(dir, { styleId: meta.framejamStyleId, playbookId: meta.playbookId, kitId });
+    catalog = listFramejamCatalog();
+  } catch {}
+  if (styleId && Array.isArray(catalog.styles) && catalog.styles.length && !catalog.styles.some((s) => s.id === styleId)) {
+    ctx.log(`style "${styleId}" không có trong catalog — dùng style mặc định`, "warn");
+    styleId = null;
+  }
+  if (playbookId && Array.isArray(catalog.playbooks) && catalog.playbooks.length && !catalog.playbooks.some((p) => p.id === playbookId)) {
+    ctx.log(`playbook "${playbookId}" không có trong catalog — bỏ qua, lấy style theo kit`, "warn");
+    playbookId = null;
+  }
+  if (!styleId && !playbookId) ctx.log("không có style/playbook chỉ định — áp style mặc định (styles[0])", "system");
+  try {
+    applyFramejamStyleToProject(dir, { styleId, playbookId, kitId });
   } catch (err) {
     ctx.log(`áp Playbook/Style: ${err?.message || err}`, "system");
   }
@@ -736,8 +1020,35 @@ function readdirSafe(dir) {
   }
 }
 
+function readJsonSafe(p, fallback = null) {
+  try {
+    return JSON.parse(readFileSync(p, "utf8"));
+  } catch {
+    return fallback;
+  }
+}
 
-const GDOWN = path.join(os.homedir(), ".agentvid", "py", "bin", "gdown");
+/**
+ * MP4 thành phẩm có thể nằm ở renders/*.mp4 (kit motion) hoặc out/*.mp4 (kit review ghi
+ * out/review.mp4). Deliver đã quét cả hai từ 05/11; aiReview/gate C thì chưa — nhóm 11 fail-analysis.
+ */
+function findRenderedMp4(dir) {
+  const cands = [];
+  for (const sub of ["renders", "out"]) {
+    for (const name of readdirSafe(path.join(dir, sub))) {
+      if (!name.endsWith(".mp4") || name.includes("-social")) continue;
+      const p = path.join(dir, sub, name);
+      try {
+        cands.push({ p, mtime: statSync(p).mtimeMs });
+      } catch {}
+    }
+  }
+  cands.sort((a, b) => b.mtime - a.mtime);
+  return cands[0]?.p || null;
+}
+
+
+const GDOWN = path.join(os.homedir(), ".SoKinL AI", "py", "bin", "gdown");
 
 function slugFromText(text) {
   const base = String(text || "")
@@ -927,23 +1238,41 @@ async function ensureProjectBasics(dir, kit) {
   }
   if (kit === "comic") {
     // No music ships in the comic template: pull the deterministic CC0 set (music 110 BPM + 9 SFX).
-    const base = path.join(WORKSPACE, "agentvid-kits-2026-10", "audio-cc0");
-    const src = [path.join(base, "assets"), base].find((r) => existsSync(path.join(r, "music", "bgm-raw.mp3")));
+    // [FIX 12/11/2026] bộ "SoKinL AI-kits-2026-10/audio-cc0" đã bị dọn khỏi máy; không có nhạc thì
+    // bước Music bị điều kiện bỏ qua và build-timeline chết "missing music … bgm.flac". Nguồn dự
+    // phòng nằm trong studio: sokinl-ai/templates/audio (bgm-raw.mp3 + sfx/).
+    const src = resolveAudioSource({ workspace: WORKSPACE, studioDir: STUDIO_DIR });
+    const bgm = src ? audioSourceBgmPath(src) : null;
     const musicDir = path.join(dir, "assets", "audio", "music");
     const sfxDir = path.join(dir, "assets", "audio", "sfx");
-    if (src && !existsSync(path.join(musicDir, "bgm-raw.mp3"))) {
+    if (bgm && !existsSync(path.join(musicDir, "bgm-raw.mp3"))) {
       mkdirSync(musicDir, { recursive: true });
-      copyFileSync(path.join(src, "music", "bgm-raw.mp3"), path.join(musicDir, "bgm-raw.mp3"));
-      const lic = path.join(src, "README.md");
-      if (existsSync(lic)) copyFileSync(lic, path.join(dir, "MUSIC-LICENSE.md"));
+      copyFileSync(bgm, path.join(musicDir, "bgm-raw.mp3"));
+      const lic = ["README.md", "MUSIC-LICENSE.md"].map((f) => path.join(src, f)).find((p) => existsSync(p));
+      if (lic) copyFileSync(lic, path.join(dir, "MUSIC-LICENSE.md"));
     }
-    if (src && existsSync(path.join(src, "sfx")) && !existsSync(sfxDir)) {
+    if (bgm && existsSync(path.join(src, "sfx")) && !existsSync(sfxDir)) {
       mkdirSync(sfxDir, { recursive: true });
       for (const f of readdirSync(path.join(src, "sfx"))) copyFileSync(path.join(src, "sfx", f), path.join(sfxDir, f));
     }
     return;
   }
-  if (kit !== "farm") return;
+  if (kit !== "farm") {
+    // [FIX 12/11/2026] Kit không kèm bgm-raw.mp3 (vd option-compare chỉ có bgm-default-a.mp3) thì
+    // bước Music bị điều kiện bỏ qua và build-timeline chết "missing music … bgm.flac". Bù bed từ
+    // template của chính kit, không có thì lấy bộ dùng chung của studio.
+    const shared = resolveAudioSource({ workspace: WORKSPACE, studioDir: STUDIO_DIR });
+    // skillDir() nhận KIT OBJECT (đọc kit.skillName), không nhận id string — truyền id thì path.join
+    // ném "The path argument must be of type string. Received undefined" (bắt được khi kiểm 12/11).
+    const kitDef = KITS[kit];
+    const kitMusicDir = kitDef ? path.join(skillDir(kitDef), "template", "assets", "audio", "music") : null;
+    ensureKitMusic({
+      projectDir: dir,
+      kitMusicDir,
+      sharedSourceDirs: [shared, path.join(STUDIO_DIR, "templates", "audio")].filter(Boolean),
+    });
+    return;
+  }
   const audioTpl = path.join(STUDIO_DIR, "templates", "audio");
   const musicDir = path.join(dir, "assets", "audio", "music");
   const sfxDir = path.join(dir, "assets", "audio", "sfx");
@@ -1062,8 +1391,74 @@ route("POST", /^\/api\/kit-feedback\/?$/, async (req, res) => {
   return json(res, 201, { ok: true, entry: { text: entry.text, kit: entry.kit } });
 });
 
+// [c13-route-llm] LLM chọn kit có hạn giờ riêng; mặc định ROUTE_TIMEOUT_MS (20 giây),
+// hết giờ thì rơi về bộ từ khoá. Đặt SOKINL_ROUTE_LLM_TIMEOUT_MS để đổi.
+function routeLlmTimeoutMs() {
+  const v = Number(process.env.SOKINL_ROUTE_LLM_TIMEOUT_MS);
+  return Number.isFinite(v) && v > 0 ? v : ROUTE_TIMEOUT_MS;
+}
+
 route("POST", /^\/api\/route$/, async (req, res) => {
   const body = await readJsonBody(req);
+  const prompt = String(body.prompt ?? "").trim();
+  // API mới { prompt, hasFiles?, aspect? } → trả phẳng { ok, kit, style, reason, ... }.
+  // Client cũ gửi { request, kit? } vẫn đi đường cũ và nhận { route } như trước.
+  if (prompt) {
+    const t0 = Date.now();
+    const hasFiles = !!body.hasFiles;
+    const routeOpts = {
+      hasFiles,
+      aspect: body.aspect ? String(body.aspect) : undefined,
+    };
+    let result = null;
+    let source = "rules";
+    let confidence = null;
+    // Thử LLM trước; `SOKINL_ROUTE_LLM=0` tắt hẳn, `SOKINL_SMOKE=1` không gọi mạng.
+    if (process.env.SOKINL_ROUTE_LLM !== "0" && process.env.SOKINL_SMOKE !== "1") {
+      const picked = await routeWithLlm(prompt, { hasFiles, timeoutMs: routeLlmTimeoutMs() });
+      if (picked && KITS[picked.kit]) {
+        const routed = routeForKit(picked.kit, prompt, routeOpts);
+        const payload = buildRoutePayload(routed);
+        // `routeForKit()` không chạy prefilter; lấy danh sách dự phòng từ đường từ khoá (rẻ, local).
+        const pool = routeRequest(prompt, routeOpts).prefilter?.passed || [];
+        const alternatives = [...new Set((picked.alt ? [picked.alt, ...pool] : pool).filter((id) => id !== picked.kit && KITS[id]))];
+        result = {
+          ...payload,
+          reason: picked.reason || payload.reason,
+          needAssets: kitNeedsAssets(picked.kit) && !hasFiles,
+          alternatives,
+          source: "llm",
+        };
+        source = "llm";
+        confidence = routed.confidence ?? null;
+      }
+    }
+    if (!result) {
+      const route = routeRequest(prompt, routeOpts);
+      result = { ...buildRoutePayload(route), source: "rules" };
+      confidence = route.confidence ?? null;
+    }
+    // Sổ chọn kiểu cho trang Vận hành: ghi nối tiếp, bất đồng bộ, lỗi thì bỏ qua (không chặn phản hồi).
+    // SOKINL_SMOKE=1 KHÔNG ghi: instance thử không được đổ dòng giả vào sổ thật mà trang Vận hành đọc.
+    if (!SMOKE_MODE) {
+      try {
+        const logDir = path.join(WORKSPACE, ".studio");
+        mkdirSync(logDir, { recursive: true });
+        const line = JSON.stringify({
+          at: new Date().toISOString(),
+          clientId: req.clientId || null,
+          prompt: prompt.slice(0, 300),
+          kit: result.kit || null,
+          source,
+          confidence: confidence ?? null,
+          ms: Date.now() - t0,
+        }) + "\n";
+        createWriteStream(path.join(logDir, "route-log.jsonl"), { flags: "a" }).on("error", () => {}).end(line);
+      } catch {}
+    }
+    return json(res, 200, result);
+  }
+  if (body.prompt !== undefined && !prompt) return json(res, 400, { ok: false, error: "prompt rỗng" });
   const request = String(body.request || "").trim();
   const pickedKit = body.kit && KITS[String(body.kit)] ? String(body.kit) : null;
   if (!request && !pickedKit) throw Object.assign(new Error("cần nội dung yêu cầu"), { status: 400 });
@@ -1111,6 +1506,8 @@ route("POST", /^\/api\/quickstart$/, async (req, res) => {
   const prompt = String(body.prompt || "").trim();
   const files = Array.isArray(body.files) ? body.files : [];
   const driveLinks = (Array.isArray(body.driveLinks) ? body.driveLinks : []).map(String).filter((u) => /^https?:\/\//.test(u));
+  // Engine Motion v2 (task c17): chỉ nhận cờ "v1"/"v2"; giá trị khác bỏ qua để core.json quyết (mặc định tắt).
+  const engine = body.engine === "v1" || body.engine === "v2" ? body.engine : undefined;
 
   let decodedBytes = 0;
   for (const f of files) {
@@ -1157,6 +1554,19 @@ route("POST", /^\/api\/quickstart$/, async (req, res) => {
   if (!kit) throw Object.assign(new Error(`kit "${kitId}" không có`), { status: 400 });
   const styleId = body.style && kit.styles.some((s) => s.id === body.style) ? body.style : route.style && kit.styles.some((s) => s.id === route.style) ? route.style : kit.styleDefault;
   const voiceId = (kit.voices && kit.voices[route.language || "vi"]) || route.voice;
+  // Chặn nộp trùng ở MÁY CHỦ (2 tab / bấm lại sau lỗi): cùng clientId + câu + kit + style, không kèm file.
+  // Có file thì luôn cho qua (mỗi lần tải file là một ý định mới).
+  const submitKey = dedupeKey({
+    clientId: req.clientId,
+    prompt,
+    kit: kitId,
+    style: styleId,
+    hasFiles: files.length > 0 || driveLinks.length > 0,
+  });
+  if (submitKey) {
+    const first = quickstartDedupe.get(submitKey);
+    if (first) return json(res, 200, { ...first, deduped: true });
+  }
   const base = slugFromText(body.title || prompt || files[0]?.name || "video-moi");
   let slug = base;
   let n = 2;
@@ -1200,7 +1610,7 @@ route("POST", /^\/api\/quickstart$/, async (req, res) => {
 
   let created;
   try {
-    created = await createProject({ kitId, slug, style: styleId, language: route.language || "vi", voice: voiceId });
+    created = await createProject({ kitId, slug, style: styleId, language: route.language || "vi", voice: voiceId, engine });
   } catch (err) {
     return json(res, 200, { ok: false, error: err?.message || String(err), intake });
   }
@@ -1240,7 +1650,7 @@ route("POST", /^\/api\/quickstart$/, async (req, res) => {
   if (driveLinks.length) packSteps.push({ id: "quickstart-drive", label: "Tải ảnh/clip từ link Drive", custom: "quickstart-drive" });
   if (files.length || driveLinks.length) packSteps.push({ id: "quickstart-media", label: "Đọc ảnh/clip & chuẩn hoá media", custom: "quickstart-media" });
   packSteps.push({ id: "quickstart-draft", label: "Viết kịch bản v1 (AI)", custom: "quickstart-draft" });
-  packSteps.push({ id: "quickstart-style", label: "Áp Playbook & Style FrameJam", custom: "quickstart-style" });
+  packSteps.push({ id: "quickstart-style", label: "Áp Playbook & Style SoKinL AI", custom: "quickstart-style" });
 
   let job = null;
   try {
@@ -1274,14 +1684,17 @@ route("POST", /^\/api\/quickstart$/, async (req, res) => {
     });
   }
 
-  json(res, 201, {
+  const responseBody = {
     ok: true,
     route: { ...route, kit: kitId, style: styleId, playbookId, styleId: framejamStyleId },
     project: projectDetail(id),
     job: formatJobForResponse(job),
     steps: job.steps,
     intake,
-  });
+  };
+  // Chỉ nhớ sau khi đã có job thật: lần trả 200 lỗi ở trên không được chặn lần thử lại.
+  if (submitKey) quickstartDedupe.remember(submitKey, responseBody);
+  json(res, 201, responseBody);
 });
 
 route("GET", /^\/api\/projects\/([a-z0-9-]+)\/intake$/, async (req, res, [id]) => {
@@ -1496,6 +1909,14 @@ route("POST", /^\/api\/projects\/([a-z0-9-]+)\/run$/, async (req, res, [id]) => 
   const files = new Set(detail.files);
   const all = resolveKitSteps(kit, files, { voiceOn: Boolean(detail.voiceOn), dir });
   const action = body.action || "pipeline";
+  // Nhóm 15: action "snapshots" chạy trước timeline → ENOENT data/timeline.json, tốn 1 job.
+  // Chặn ở cửa vào, trả 400 kèm gợi ý, KHÔNG tạo job.
+  if (action === "snapshots" && !existsSync(path.join(dir, "data", "timeline.json"))) {
+    throw Object.assign(
+      new Error("chưa có data/timeline.json — chạy bước Timeline trước rồi mới chụp snapshot (action snapshots)"),
+      { status: 400 },
+    );
+  }
   if (action === "pipeline") {
     if (body.forceVoice) invalidateVoice(dir);
     await ensureProjectBasics(dir, detail.kit);
@@ -1538,7 +1959,7 @@ route("POST", /^\/api\/projects\/([a-z0-9-]+)\/run$/, async (req, res, [id]) => 
     steps = all.filter((s) => s.id === action);
     if (!steps.length) throw Object.assign(new Error(`action "${action}" không có trong kit ${kit.id}`), { status: 400 });
   }
-  meta = { ...(meta || {}), clientId: req.clientId };
+  meta = { ...(meta || {}), clientId: req.clientId, kit: detail.kit };
   const job = runner.create({ projectId: id, projectDir: dir, action, steps, meta });
   json(res, 201, { job: formatJobForResponse(job), steps: job.steps });
 });
@@ -1546,21 +1967,48 @@ route("POST", /^\/api\/projects\/([a-z0-9-]+)\/auto-build$/, async (req, res, [i
   // Body tuỳ chọn: {"review": false} để tắt reviewer cho lần build này.
   const body = await readJsonBody(req).catch(() => ({}));
   const dir = safeProjectDir(id);
+  // Đã có job auto-build của chính project này đang chờ/chạy → trả lại job đó, KHÔNG tạo job mới.
+  // Build + render tốn hàng phút: bấm 2 lần (2 tab, hoặc bấm lại khi màn hình tưởng treo) là 2 suất render.
+  const activeAutoBuild = (() => {
+    const seen = new Set();
+    const candidates = [];
+    const add = (j) => {
+      if (!j || !j.id || seen.has(j.id)) return;
+      seen.add(j.id);
+      candidates.push(j);
+    };
+    for (const j of runner.jobs?.values?.() || []) add(j);
+    try {
+      for (const j of getJournal().list({ limit: 100 })) add(j);
+    } catch {}
+    return candidates
+      .filter((j) => j.projectId === id && j.action === "auto-build" && (j.state === "running" || j.state === "queued"))
+      .sort((a, b) => new Date(b.startedAt || 0) - new Date(a.startedAt || 0))[0] || null;
+  })();
+  if (activeAutoBuild) {
+    return json(res, 200, { job: formatJobForResponse(activeAutoBuild), steps: activeAutoBuild.steps || [], deduped: true });
+  }
   const detail = projectDetail(id);
   const kit = KITS[detail.kit];
   if (!kit) throw Object.assign(new Error("kit không có"), { status: 400 });
+  const pipelineFlags = readPipelineFlags();
   await ensureProjectBasics(dir, detail.kit);
   const files = new Set(detail.files);
   const all = resolveKitSteps(kit, files, { voiceOn: Boolean(detail.voiceOn), dir });
   const renderStep = all.find((s) => s.id === "render");
   // [GEMINI-V5 — làm thay DSH]: Đảm bảo mọi kit (kể cả 10 kit mới trong kits/ không khai báo deliver trong kit.steps)
-  // đều luôn chạy bước deliver ở cuối để đóng gói out/master-*.mp4, poster.jpg và tạo version v1..vN trong FrameJam.
+  // đều luôn chạy bước deliver ở cuối để đóng gói out/master-*.mp4, poster.jpg và tạo version v1..vN trong SoKinL Review.
   const deliverStep = all.find((s) => s.id === "deliver") || {
     id: "deliver",
-    label: "Đóng gói out/ (master, poster, SRT, FrameJam version)",
+    label: "Đóng gói out/ (master, poster, SRT, SoKinL AI version)",
     custom: "deliver",
   };
   const steps = [
+    { id: "validate-draft", label: "Kiểm khuôn nháp (schema kit, tự sửa/viết lại 1 lần)", custom: "validate-draft" },
+    // Duyệt nội dung ngay sau khi nháp đúng khuôn, TRƯỚC mọi bước dựng/render.
+    ...(pipelineFlags.preReview && body.review !== false && body.review !== "0"
+      ? [{ id: "content-review", label: "Duyệt nội dung trước khi dựng (AI)", custom: "content-review" }]
+      : []),
     ...all.filter((s) => !["render", "deliver"].includes(s.id)).map((s) => (["gateA", "gateB"].includes(s.id) ? { ...s, soft: true } : s)),
     ...(renderStep
       ? [{ ...renderStep, cmd: renderStep.cmd.replace(/\s*--require-review/g, ""), label: "Render + verify (không stamp nếu gate fail)" }]
@@ -1570,7 +2018,7 @@ route("POST", /^\/api\/projects\/([a-z0-9-]+)\/auto-build$/, async (req, res, [i
     ...(body.review === false || body.review === "0" ? [] : [{ id: "aiReview", label: "AI reviewer (gate A + B) — duyệt thật", custom: "aiReview", soft: true }]),
     deliverStep,
   ];
-  const job = runner.create({ projectId: id, projectDir: dir, action: "auto-build", steps, meta: { clientId: req.clientId } });
+  const job = runner.create({ projectId: id, projectDir: dir, action: "auto-build", steps, meta: { clientId: req.clientId, kit: detail.kit, kitSteps: all } });
   json(res, 201, { job: formatJobForResponse(job), steps: job.steps });
 });
 route("GET", /^\/api\/projects\/([a-z0-9-]+)\/plan$/, async (req, res, [id]) => {
@@ -1889,9 +2337,9 @@ route("POST", /^\/api\/projects\/([a-z0-9-]+)\/stamp$/, async (req, res, [id]) =
   const args = [gateScript, "stamp", "--project", ".", "--gate", gate, "--reviewer", reviewer, "--reviewer-kind", kind, "--author", "lead", "--verdict", verdict];
   if (body.notes) args.push("--notes", String(body.notes));
   if (gate === "C") {
-    const artifact = detail.renderFiles.find((f) => f.name.includes(".mp4") && !f.name.includes("-social"))?.name;
-    if (!artifact) throw Object.assign(new Error("chưa có MP4 để stamp gate C — render trước"), { status: 400 });
-    args.push("--artifact", `renders/${path.basename(artifact)}`);
+    const mp4 = findRenderedMp4(dir);
+    if (!mp4) throw Object.assign(new Error("chưa render — không tìm thấy video đầu ra trong renders/ hay out/; bấm Render trước"), { status: 400 });
+    args.push("--artifact", path.relative(dir, mp4).split(path.sep).join("/"));
   }
   const r = await execFileAsync("python3", args, { cwd: dir, env: envFor() });
   if (!r.ok) throw Object.assign(new Error(`stamp lỗi: ${r.stdout || r.stderr}`), { status: 500 });
@@ -1983,7 +2431,7 @@ route("POST", /^\/api\/projects\/([a-z0-9-]+)\/export-capcut$/, async (req, res,
 
   // If no audio or video found yet, create a baseline track from a media image or dummy audio
   if (!mp4Candidates.length && !voCandidates.length && !bgmCandidates.length && !srtCandidates.length) {
-    const sampleAudio = path.join(WORKSPACE, "agentvid-kits-2026-10", "audio-cc0", "music", "bgm-raw.mp3");
+    const sampleAudio = path.join(WORKSPACE, "SoKinL AI-kits-2026-10", "audio-cc0", "music", "bgm-raw.mp3");
     if (existsSync(sampleAudio)) args.push("--bgm", sampleAudio);
   }
 
@@ -2295,8 +2743,8 @@ route("PUT", /^\/api\/projects\/([a-z0-9-]+)\/scene-shotcard$/, async (req, res,
   json(res, 200, { ok: true, sceneIndex: sceneIdx, shotcard: shotcardId });
 });
 
-/* ------------------------------------------------- [GEMINI-V5] Full Cloned FrameJam Engine & Routes */
-// 1. Lấy danh sách 30 Visual Styles + 18 Playbooks từ kho FrameJam
+/* ------------------------------------------------- [GEMINI-V5] Full Cloned SoKinL Engine & Routes */
+// 1. Lấy danh sách 30 Visual Styles + 18 Playbooks từ kho SoKinL
 route("GET", /^\/api\/framejam\/catalog$/, async (_req, res) => {
   json(res, 200, listFramejamCatalog());
 });
@@ -2308,26 +2756,62 @@ route("GET", /^\/api\/catalog$/, async (_req, res) => {
    Video mẫu đã render nằm trong out/g3-samples/<kit>/master-9x16.mp4. Phát trực tiếp bằng
    thẻ <video> (HTTP Range) nên bấm Play là chạy ngay, không phụ thuộc mạng/YouTube. */
 const SAMPLE_ROOT = path.join(WORKSPACE, "out", "g3-samples");
+// Mẫu kit nằm ngoài out/g3-samples (vd unboxing render tại sokinl-ai/kits/unboxing/out).
+const EXTRA_SAMPLE_DIRS = new Map([["unboxing", path.join(WORKSPACE, "sokinl-ai", "kits", "unboxing", "out")]]);
 let _sampleCache = { at: 0, data: {} };
+
+function sampleDirFor(kit) {
+  return EXTRA_SAMPLE_DIRS.get(kit) || path.join(SAMPLE_ROOT, kit);
+}
+
+function buildSampleEntry(kit, dir) {
+  let files = [];
+  try {
+    files = readdirSync(dir);
+  } catch {
+    return null;
+  }
+  const masters = sampleMasters(files);
+  if (!masters.length) return null;
+  const primary = pickSampleMaster(files);
+  const mp4Path = path.join(dir, primary.filename);
+  let st;
+  try {
+    st = statSync(mp4Path);
+  } catch {
+    return null;
+  }
+  if (!st.size) return null;
+  const ver = Math.floor(st.mtimeMs / 1000);
+  const jpg = path.join(dir, "poster.jpg");
+  return {
+    kit,
+    entry: {
+      // Dạng cũ: 1 URL mp4 + ratio. Bản mới thêm masters[] cho đa tỉ lệ (16:9, 1:1).
+      mp4: `/media/samples/${kit}.mp4?v=${ver}`,
+      poster: existsSync(jpg) ? `/media/samples/${kit}.jpg?v=${Math.floor(statSync(jpg).mtimeMs / 1000)}` : null,
+      bytes: st.size,
+      ratio: primary.ratio,
+      masters: masters.map((m) => ({
+        ratio: m.ratio,
+        mp4: `/media/samples/${kit}/${m.filename}?v=${Math.floor(statSync(path.join(dir, m.filename)).mtimeMs / 1000)}`,
+      })),
+    },
+  };
+}
+
 function scanKitSamples(force = false) {
   const now = Date.now();
   if (!force && now - _sampleCache.at < 15000) return _sampleCache.data;
   const found = {};
   try {
     for (const kit of readdirSync(SAMPLE_ROOT)) {
-      const dir = path.join(SAMPLE_ROOT, kit);
-      const mp4 = path.join(dir, "master-9x16.mp4");
-      const jpg = path.join(dir, "poster.jpg");
-      if (!existsSync(mp4)) continue;
-      const st = statSync(mp4);
-      if (!st.size) continue;
-      const ver = Math.floor(st.mtimeMs / 1000);
-      found[kit] = {
-        mp4: `/media/samples/${kit}.mp4?v=${ver}`,
-        poster: existsSync(jpg) ? `/media/samples/${kit}.jpg?v=${Math.floor(statSync(jpg).mtimeMs / 1000)}` : null,
-        bytes: st.size,
-        ratio: "9:16",
-      };
+      const built = buildSampleEntry(kit, path.join(SAMPLE_ROOT, kit));
+      if (built) found[kit] = built.entry;
+    }
+    for (const [kit, dir] of EXTRA_SAMPLE_DIRS) {
+      const built = buildSampleEntry(kit, dir);
+      if (built) found[kit] = built.entry;
     }
   } catch {}
   _sampleCache = { at: now, data: found };
@@ -2339,8 +2823,14 @@ route("GET", /^\/kit-samples\.js$/, async (_req, res) => {
   res.end(`window.KIT_SAMPLES = ${JSON.stringify(scanKitSamples())};`);
 });
 route("GET", /^\/api\/kit-samples$/, async (_req, res) => json(res, 200, scanKitSamples(true)));
-route("GET", /^\/media\/samples\/([a-z0-9-]+)\.(mp4|jpg)$/, async (req, res, [kit, ext]) => {
-  const file = path.join(SAMPLE_ROOT, kit, ext === "mp4" ? "master-9x16.mp4" : "poster.jpg");
+// File mẫu đa tỉ lệ: /media/samples/<kit>/<master-9x16|master-16x9|master-1x1>.mp4 và poster.jpg.
+route("GET", /^\/media\/samples\/([a-z0-9-]+)\/([a-z0-9.-]+\.(?:mp4|jpg))$/, async (req, res, [kit, filename]) => {
+  if (!isValidSampleFile(filename)) {
+    res.writeHead(404, { "Content-Type": "text/plain" });
+    res.end("no sample");
+    return;
+  }
+  const file = path.join(sampleDirFor(kit), filename);
   if (!existsSync(file)) {
     res.writeHead(404, { "Content-Type": "text/plain" });
     res.end("no sample");
@@ -2349,6 +2839,73 @@ route("GET", /^\/media\/samples\/([a-z0-9-]+)\.(mp4|jpg)$/, async (req, res, [ki
   res.setHeader("Cache-Control", "public, max-age=1800");
   streamFileWithRange(req, res, file);
 });
+route("GET", /^\/media\/samples\/([a-z0-9-]+)\.(mp4|jpg)$/, async (req, res, [kit, ext]) => {
+  const dir = sampleDirFor(kit);
+  let file = null;
+  if (ext === "jpg") {
+    file = path.join(dir, "poster.jpg");
+  } else {
+    // Dạng URL cũ /media/samples/<kit>.mp4: chọn master đại diện (9:16 trước, rồi 16:9, 1:1).
+    try {
+      const primary = pickSampleMaster(readdirSync(dir));
+      if (primary) file = path.join(dir, primary.filename);
+    } catch {}
+  }
+  if (!file || !existsSync(file)) {
+    res.writeHead(404, { "Content-Type": "text/plain" });
+    res.end("no sample");
+    return;
+  }
+  res.setHeader("Cache-Control", "public, max-age=1800");
+  streamFileWithRange(req, res, file);
+});
+// ETA dựng video từ lịch sử job thành công 14 ngày (.studio/jobs/*.json), cache 10 phút.
+let _etaSamplesCache = { at: 0, samples: null };
+const _projectKitCache = new Map();
+function projectKitOf(projectId) {
+  if (!projectId) return null;
+  if (_projectKitCache.has(projectId)) return _projectKitCache.get(projectId);
+  let kit = null;
+  for (const dir of [path.join(WORKSPACE, projectId), path.join(WORKSPACE, "kits", projectId)]) {
+    try {
+      const marker = JSON.parse(readFileSync(path.join(dir, "sokinl-kit.json"), "utf8"));
+      if (marker?.kit) {
+        kit = String(marker.kit);
+        break;
+      }
+    } catch {}
+  }
+  _projectKitCache.set(projectId, kit);
+  return kit;
+}
+function collectJobSamples() {
+  const now = Date.now();
+  if (_etaSamplesCache.samples && now - _etaSamplesCache.at < 10 * 60 * 1000) return _etaSamplesCache.samples;
+  const samples = [];
+  try {
+    for (const entry of readdirSync(journalDir)) {
+      if (entry.startsWith(".") || !entry.endsWith(".json")) continue;
+      try {
+        const job = JSON.parse(readFileSync(path.join(journalDir, entry), "utf8"));
+        if (job?.state !== "done" || !job.startedAt || !job.endedAt) continue;
+        const start = Date.parse(job.startedAt);
+        const end = Date.parse(job.endedAt);
+        if (!Number.isFinite(start) || !Number.isFinite(end)) continue;
+        const durationSec = (end - start) / 1000;
+        if (!(durationSec > 0) || durationSec > 4 * 3600) continue;
+        const kit = job.kit || job.meta?.kit || projectKitOf(job.projectId);
+        samples.push({ kit: kit ? String(kit) : null, durationSec, endedMs: end });
+      } catch {}
+    }
+  } catch {}
+  _etaSamplesCache = { at: now, samples };
+  return samples;
+}
+route("GET", /^\/api\/eta$/, async (req, res) => {
+  const u = new URL(req.url, "http://local");
+  const kit = String(u.searchParams.get("kit") || "").trim();
+  json(res, 200, computeEta(collectJobSamples(), { kit, nowMs: Date.now() }));
+});
 route("GET", /^\/api\/skill-status$/, async (_req, res) => {
   json(res, 200, { installed: true, version: 7, upToDate: true });
 });
@@ -2356,7 +2913,7 @@ route("GET", /^\/api\/update$/, async (_req, res) => {
   json(res, 200, { current: "0.7.0", latest: "0.7.0", updateAvailable: false });
 });
 
-// 2. Native FrameJam Presets (30 Styles) & Playbooks (18 Playbooks) routes
+// 2. Native SoKinL Presets (30 Styles) & Playbooks (18 Playbooks) routes
 route("GET", /^\/api\/presets$/, async (req, res) => {
   const u = new URL(req.url, "http://local");
   const mood = u.searchParams.get("mood") || "";
@@ -2404,7 +2961,7 @@ function resolveTargetDirOrId(id) {
   if (!raw) return id;
   if (raw.startsWith("rev_")) {
     // Alias tiện dụng: /review/rev_<projectId> — nếu phần sau rev_ đúng là projectId trong workspace
-    // thì mở cửa sổ FrameJam theo chính project đó thay vì báo "This project isn't here".
+    // thì mở trình dựng SoKinL AI theo chính project đó thay vì báo "This project isn't here".
     const suffix = raw.slice(4);
     if (/^[a-z0-9][a-z0-9-]{0,80}$/.test(suffix)) {
       try {
@@ -2474,12 +3031,12 @@ async function triggerFramejamRevisionJob(projectDir, body = {}, clientId = null
     projectDir,
     action: fastRebuild ? "fast-revise" : "revise-build",
     steps,
-    meta: { clientId, note: body.note || body.message || "Finish review — Tự động dựng Version mới" },
+    meta: { clientId, kit: detail.kit, note: body.note || body.message || "Finish review — Tự động dựng Version mới" },
   });
   return { applied, fastRebuild, job: formatJobForResponse(job), steps: job.steps, projectId: projId };
 }
 
-// 3. Native FrameJam Reviews API (/api/reviews & /api/projects/:id/framejam/*)
+// 3. Native SoKinL Reviews API (/api/reviews & /api/projects/:id/framejam/*)
 // Danh sách review cho người dùng: bỏ review của phòng thử nghiệm (qc1000/fixture/probe)
 // và review mồ côi (project đã bị dọn) để danh sách Projects sạch, không lộ rác nội bộ.
 const TEST_ARTIFACT_RE = /\b(qc-?1000|fixture|probe|leak|smoke-?test)\b/i;
@@ -2506,7 +3063,7 @@ route("GET", /^\/api\/reviews\/([^/]+)$/, async (req, res, [id]) => {
   const target = resolveTargetDirOrId(id);
   let rev = getFramejamReviewDetail(target, WORKSPACE, mode);
   // Review rỗng (project mới, chưa render) làm SPA kẹt ở "Loading project".
-  // Tạo ngay một bản nháp 6s để cửa sổ FrameJam mở được, chỉnh/ghim/comment được.
+  // Tạo ngay một bản nháp 6s để trình dựng SoKinL AI mở được, chỉnh/ghim/comment được.
   if (rev && !(rev.versions || []).length) {
     try {
       const dir = typeof target === "string" && existsSync(target) && statSync(target).isDirectory() ? target : null;
@@ -2547,7 +3104,7 @@ route("GET", /^\/api\/reviews\/([^/]+)\/poster$/, async (req, res, [id]) => {
   res.writeHead(404);
   res.end("No poster");
 });
-// Giữ phiên tạm khi tab FrameJam còn mở: đẩy hạn ephemeral của project về sau (TTL trượt)
+// Giữ phiên tạm khi tab SoKinL AI còn mở: đẩy hạn ephemeral của project về sau (TTL trượt)
 route("POST", /^\/api\/reviews\/([^/]+)\/keepalive$/, async (_req, res, [id]) => {
   const target = resolveTargetDirOrId(id);
   let projectId = null;
@@ -2629,7 +3186,7 @@ route("DELETE", /^\/api\/projects\/([a-z0-9-]+)\/framejam\/comments\/([^/]+)$/, 
   json(res, 200, { ...del, versions: getProjectVersionsPayload(dir) });
 });
 
-// Submit ("Finish review") & Reopen ("Edit comments") — Tự động áp dụng nhận xét & kích hoạt dựng Version mới chuẩn FrameJam!
+// Submit ("Finish review") & Reopen ("Edit comments") — Tự động áp dụng nhận xét & kích hoạt dựng Version mới chuẩn SoKinL AI!
 route("POST", /^\/api\/reviews\/([^/]+)\/submit$/, async (req, res, [id]) => {
   const body = await readJsonBody(req).catch(() => ({}));
   const target = resolveTargetDirOrId(id);
@@ -2675,7 +3232,7 @@ route("POST", /^\/api\/projects\/([a-z0-9-]+)\/framejam\/reopen$/, async (req, r
   json(res, 200, { ...resReopen, versions: getProjectVersionsPayload(dir) });
 });
 
-// Xuất Markdown Prompt chuẩn FrameJam ("Copy comments as text")
+// Xuất Markdown Prompt chuẩn SoKinL AI ("Copy comments as text")
 route("GET", /^\/api\/reviews\/([^/]+)\/prompt$/, async (req, res, [id]) => {
   const u = new URL(req.url, "http://local");
   const version = Number(u.searchParams.get("version")) || undefined;
@@ -2757,7 +3314,7 @@ route("GET", /^\/api\/picks\/active$/, async (_req, res) => {
   json(res, 200, { pick: null });
 });
 
-// Mở project trong FrameJam (mode: "video" | "storyboard") — nay trả về cả link nội bộ trên chính Kit Studio (/review/:id)
+// Mở project trong SoKinL Review (mode: "video" | "storyboard") — nay trả về cả link nội bộ trên chính Kit Studio (/review/:id)
 route("POST", /^\/api\/projects\/([a-z0-9-]+)\/framejam\/open$/, async (req, res, [id]) => {
   const dir = safeProjectDir(id);
   const body = await readJsonBody(req);
@@ -2773,13 +3330,13 @@ route("POST", /^\/api\/projects\/([a-z0-9-]+)\/framejam\/open$/, async (req, res
   });
 });
 
-// Đọc phản hồi theo mốc thời gian (Timestamped / Pinned Feedback) từ FrameJam
+// Đọc phản hồi theo mốc thời gian (Timestamped / Pinned Feedback) từ SoKinL Review
 route("GET", /^\/api\/projects\/([a-z0-9-]+)\/framejam\/feedback$/, async (_req, res, [id]) => {
   const dir = safeProjectDir(id);
   json(res, 200, pullAndApplyFramejamFeedback(dir, { applyToScript: false }));
 });
 
-// Áp dụng trực tiếp phản hồi từ FrameJam hoặc Style/Playbook vào kịch bản & brand.json của project
+// Áp dụng trực tiếp phản hồi từ SoKinL Review hoặc Style/Playbook vào kịch bản & brand.json của project
 route("POST", /^\/api\/projects\/([a-z0-9-]+)\/framejam\/apply$/, async (req, res, [id]) => {
   const dir = safeProjectDir(id);
   const body = await readJsonBody(req);
@@ -2799,7 +3356,7 @@ route("GET", /^\/api\/projects\/([a-z0-9-]+)\/versions$/, async (_req, res, [id]
   json(res, 200, getProjectVersionsPayload(dir));
 });
 
-// Sửa trực tiếp từng cảnh / áp dụng toàn bộ comments FrameJam (Pin, Range, Transcript, Storyboard, WholeVideo, Style) và xuất Version mới (v2, v3...)
+// Sửa trực tiếp từng cảnh / áp dụng toàn bộ comments SoKinL AI (Pin, Range, Transcript, Storyboard, WholeVideo, Style) và xuất Version mới (v2, v3...)
 route("POST", /^\/api\/projects\/([a-z0-9-]+)\/versions\/revise$/, async (req, res, [id]) => {
   const dir = safeProjectDir(id);
   const body = await readJsonBody(req);
@@ -2846,14 +3403,14 @@ route("POST", /^\/api\/projects\/([a-z0-9-]+)\/versions\/revise$/, async (req, r
     projectDir: dir,
     action: fastRebuild ? "fast-revise" : "revise-build",
     steps,
-    meta: { clientId: req.clientId, note: body.note || "Sửa theo version FrameJam" },
+    meta: { clientId: req.clientId, kit: detail.kit, note: body.note || "Sửa theo version SoKinL AI" },
   });
   json(res, 201, { ok: true, ...applied, fastRebuild, job: formatJobForResponse(job), steps: job.steps });
 });
 
-// Phục vụ trực tiếp SPA gốc của FrameJam tại /review/:id, /pick/:id, /styles, /playbooks ngay trên cổng của Kit Studio
+// Phục vụ trực tiếp SPA gốc của SoKinL AI tại /review/:id, /pick/:id, /styles, /playbooks ngay trên cổng của Kit Studio
 route("GET", /^\/(?:review\/[^/]+|pick\/[^/]+|styles|playbooks)$/, async (req, res) => {
-  const fjIndex = path.join(WEB_DIR, "framejam-dist", "index.html");
+  const fjIndex = path.join(WEB_DIR, "sokinl-dist", "index.html");
   streamFileWithRange(req, res, fjIndex);
 });
 
@@ -2955,15 +3512,43 @@ route("POST", /^\/(?:api\/)?mcp$/, async (req, res) => {
   json(res, 200, rpcRes || { jsonrpc: "2.0", result: {} });
 });
 
-// Tự động quét & giải phóng các Project tạm thời đã hết hạn trên Mac mini mỗi 5 phút
-setInterval(() => {
-  try {
-    sweepExpiredEphemeralProjects(WORKSPACE);
-  } catch {}
-}, 5 * 60 * 1000).unref();
+// Tự động quét & giải phóng các Project tạm thời đã hết hạn trên Mac mini mỗi 5 phút.
+// SMOKE_MODE: instance thử không được xoá project tạm của bản live đang chạy.
+if (!SMOKE_MODE) {
+  setInterval(() => {
+    try {
+      sweepExpiredEphemeralProjects(WORKSPACE);
+    } catch {}
+  }, 5 * 60 * 1000).unref();
+}
 
 /* ---------------------------------------------------------------- server */
+function sendNotFound(req, res) {
+  // Request điều hướng trang (Accept text/html, không /api/) → trang 404 có giao diện.
+  const pageFile = path.join(WEB_DIR, "404.html");
+  if (wantsHtmlPage(req) && existsSync(pageFile)) {
+    const enc = chooseEncoding(req.headers["accept-encoding"], ".html");
+    const raw = readFileSync(pageFile);
+    const body = enc ? compressBuffer(raw, enc) : raw;
+    const headers = {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "no-store",
+      "Content-Length": String(body.length),
+    };
+    if (enc) {
+      headers["Content-Encoding"] = enc;
+      headers["Vary"] = "Accept-Encoding";
+    }
+    res.writeHead(404, headers);
+    res.end(req.method === "HEAD" ? undefined : body);
+    return;
+  }
+  res.writeHead(404, { "Content-Type": "text/plain" });
+  res.end("not found");
+}
+
 const server = http.createServer(async (req, res) => {
+  res.sokinlAcceptEncoding = req.headers["accept-encoding"] || "";
   // Baseline security headers (áp cho mọi response, kể cả /login và 404)
   res.setHeader("Strict-Transport-Security", "max-age=15552000; includeSubDomains");
   res.setHeader("X-Frame-Options", "SAMEORIGIN");
@@ -3068,12 +3653,11 @@ const server = http.createServer(async (req, res) => {
     }
     // static
     let rel = decodeURIComponent(url.pathname);
-    // Trang chủ = màn chọn kiểu 2 dạng (Dải 3D / Danh sách); studio cũ vẫn ở /index.html
-    if (rel === "/" || rel === "") rel = "/studio-3d-live.html";
+    // Trang chủ đổi được lúc chạy (data/site.json), mặc định vẫn màn chọn kiểu cũ.
+    if (rel === "/" || rel === "") rel = homePageResolver();
     const file = path.join(WEB_DIR, path.normalize(rel).replace(/^[/\\]+/, ""));
     if (!file.startsWith(WEB_DIR + path.sep) || !existsSync(file)) {
-      res.writeHead(404, { "Content-Type": "text/plain" });
-      res.end("not found");
+      sendNotFound(req, res);
       return;
     }
     // Cache: HTML luôn no-store (sửa là thấy ngay); CSS/JS/icon có ?v=<hash> thì cache vĩnh viễn.
@@ -3081,14 +3665,36 @@ const server = http.createServer(async (req, res) => {
     const extStatic = path.extname(file).toLowerCase();
     const versioned = url.searchParams.has("v");
     const immutable = versioned && [".css", ".js", ".png", ".svg", ".webp", ".woff2"].includes(extStatic);
-    res.writeHead(200, {
+    const baseHeaders = {
       "Content-Type": MIME[extStatic] || "application/octet-stream",
       "Cache-Control": immutable ? "public, max-age=31536000, immutable" : "no-store",
-    });
+    };
     if (req.method === "HEAD") {
+      res.writeHead(200, baseHeaders);
       res.end();
       return;
     }
+    // File tĩnh dạng chữ: nén br (ưu tiên) / gzip, cache RAM theo path+mtime+encoding (trần 30 MB).
+    // Không nén response Range (video/audio) — trình duyệt cần byte offset thật.
+    const enc = req.headers.range ? null : chooseEncoding(req.headers["accept-encoding"], extStatic);
+    if (enc) {
+      const st = statSync(file);
+      const cacheKey = CompressionCache.key(file, st.mtimeMs, enc);
+      let buf = compressionCache.get(cacheKey);
+      if (!buf) {
+        buf = compressBuffer(readFileSync(file), enc);
+        compressionCache.set(cacheKey, buf);
+      }
+      res.writeHead(200, {
+        ...baseHeaders,
+        "Content-Encoding": enc,
+        Vary: "Accept-Encoding",
+        "Content-Length": String(buf.length),
+      });
+      res.end(buf);
+      return;
+    }
+    res.writeHead(200, baseHeaders);
     createReadStream(file).pipe(res);
   } catch (err) {
     if (err?.code === "queue_full" || err?.code === "client_busy") {

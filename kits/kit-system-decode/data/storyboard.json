@@ -9,7 +9,7 @@
     { "n": "01", "label": "NHẬN ĐƠN", "sub": "xác nhận thanh toán", "scene": "s02-tram1" },
     { "n": "02", "label": "KHO", "sub": "tìm món, đóng gói", "scene": "s03-tram2" },
     { "n": "03", "label": "TRUNG CHUYỂN TỈNH", "sub": "hàng về kho tỉnh", "scene": "s04-tram34" },
-    { "n": "04", "label": "GOM TUYẾN", "sub": "chờ đủ chuyến", "scene": "s04-tram34", "bottleneck": true },
+    { "n": "04", "label": "GOM TUYẾN", "sub": "chờ đủ chuyến", "scene": "s04-tram34", "bottleneck": true, "badge": "KẸT" },
     { "n": "05", "label": "GIAO CHẶNG CUỐI", "sub": "đi từng điểm", "scene": "s05-tram5" }
   ],
   "scenes": [

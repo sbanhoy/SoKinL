@@ -1,0 +1,71 @@
+{
+  "ok": true,
+  "model": "MiniMaxAI/MiniMax-M3",
+  "ms": 3192,
+  "usage": {
+    "prompt_tokens": 4404,
+    "completion_tokens": 383,
+    "total_tokens": 4787,
+    "prompt_tokens_details": {
+      "cached_tokens": 4403,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0
+    },
+    "cache_creation_input_tokens": 0
+  },
+  "verdict": {
+    "tong": "TRUOT",
+    "luat": [
+      {
+        "id": "khac",
+        "o": "33.0s",
+        "ket_qua": "truot",
+        "bang_chung": "Thẻ đồ hoạ hiển thị dòng chữ 20-30%, không có mặt người nói.",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "o": "33.5s",
+        "ket_qua": "truot",
+        "bang_chung": "Thẻ đồ hoạ hiển thị dòng chữ 20-30%, không có mặt người nói.",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "o": "34.0s",
+        "ket_qua": "truot",
+        "bang_chung": "Thẻ đồ hoạ hiển thị dòng chữ 20-30%, không có mặt người nói.",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "o": "34.5s",
+        "ket_qua": "truot",
+        "bang_chung": "Thẻ đồ hoạ hiển thị dòng chữ 20-30%, không có mặt người nói.",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "o": "35.0s",
+        "ket_qua": "truot",
+        "bang_chung": "Thẻ đồ hoạ hiển thị dòng chữ 20-30%, không có mặt người nói.",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "o": "35.5s",
+        "ket_qua": "truot",
+        "bang_chung": "Thẻ đồ hoạ hiển thị dòng chữ 20-30%, không có mặt người nói.",
+        "chac": "cao"
+      }
+    ],
+    "sua": []
+  },
+  "raw": null,
+  "error": null,
+  "nhan_la": []
+}

@@ -1,0 +1,94 @@
+{
+  "ok": true,
+  "model": "MiniMaxAI/MiniMax-M3",
+  "ms": 6305,
+  "usage": {
+    "prompt_tokens": 2192,
+    "completion_tokens": 1084,
+    "total_tokens": 3276,
+    "prompt_tokens_details": {
+      "cached_tokens": 128,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0
+    },
+    "cache_creation_input_tokens": 0
+  },
+  "verdict": {
+    "tong": "DAT",
+    "luat": [
+      {
+        "id": "CD4",
+        "ket_qua": "dat",
+        "o": "4.6s broll,5.4s broll,5.8s broll,6.2s broll,7.0s broll,7.7s broll,8.4s broll,9.0s broll,9.7s broll",
+        "bang_chung": "Các mốc nối đều hiện cắt cứng, không nhoè.",
+        "chac": "cao"
+      },
+      {
+        "id": "CD5",
+        "ket_qua": "dat",
+        "o": "4.6s broll,5.4s broll,5.8s broll,6.2s broll,7.0s broll,7.7s broll,8.4s broll,9.0s broll,9.7s broll",
+        "bang_chung": "Không thấy nhoè tại chỗ ở các mốc nối.",
+        "chac": "cao"
+      },
+      {
+        "id": "CD7",
+        "ket_qua": "dat",
+        "o": "4.6s broll,5.4s broll,5.8s broll,6.2s broll,7.0s broll,7.7s broll,8.4s broll,9.0s broll,9.7s broll",
+        "bang_chung": "B-roll thể hiện tay cầm, đếm tiền, cầm thẻ và sử dụng điện thoại.",
+        "chac": "cao"
+      },
+      {
+        "id": "BR1",
+        "ket_qua": "dat",
+        "o": "4.6s broll,5.4s broll,5.8s broll,6.2s broll,7.0s broll,7.7s broll,8.4s broll,9.0s broll,9.7s broll",
+        "bang_chung": "Có nhiều đoạn quay thật xen A-roll trong video 12 giây.",
+        "chac": "cao"
+      },
+      {
+        "id": "BR2",
+        "ket_qua": "dat",
+        "o": "4.6s broll,5.4s broll,5.8s broll,6.2s broll,7.0s broll,7.7s broll,8.4s broll,9.0s broll,9.7s broll",
+        "bang_chung": "Các ô broll đều không có mặt người nói.",
+        "chac": "cao"
+      },
+      {
+        "id": "BR3",
+        "ket_qua": "dat",
+        "o": "4.6s broll,5.4s broll,5.8s broll,6.2s broll,7.0s broll,7.7s broll,8.4s broll,9.0s broll,9.7s broll",
+        "bang_chung": "Có ít nhất chín clip B-roll riêng, vượt ngưỡng sáu clip mỗi phút.",
+        "chac": "cao"
+      },
+      {
+        "id": "BR4",
+        "ket_qua": "dat",
+        "o": "4.6s broll,5.4s broll,5.8s broll,6.2s broll,7.0s broll,7.7s broll,8.4s broll,9.0s broll,9.7s broll",
+        "bang_chung": "Các clip B-roll được cắt ngắn, mỗi đoạn đọc trong một nhịp.",
+        "chac": "vua"
+      },
+      {
+        "id": "BR5",
+        "ket_qua": "dat",
+        "o": "4.6s broll,5.4s broll,5.8s broll,6.2s broll,7.0s broll,7.7s broll,8.4s broll,9.0s broll,9.7s broll",
+        "bang_chung": "Cụm B-roll liền không kéo dài quá chín giây.",
+        "chac": "vua"
+      },
+      {
+        "id": "PROC",
+        "ket_qua": "khong_ro",
+        "o": "4.6s broll,5.4s broll,5.8s broll,6.2s broll,7.0s broll,7.7s broll,8.4s broll,9.0s broll,9.7s broll",
+        "bang_chung": "Ảnh xem hành động, nhưng không thể kiểm tra từng dòng SOURCES.md.",
+        "chac": "thap"
+      }
+    ],
+    "sua": [
+      "Không thấy cần sửa từ lưới hình này; cần kiểm tra SOURCES.md riêng để xác nhận quy trình."
+    ]
+  },
+  "raw": null,
+  "error": null,
+  "nhan_la": []
+}

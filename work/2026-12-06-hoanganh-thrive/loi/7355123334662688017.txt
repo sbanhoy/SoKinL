@@ -1,0 +1,22 @@
+Cách giáo ra website như này
+mà bạn không cần biết code
+bạn chỉ phải chéo và thả
+trong Book Press và Elementor
+Trong Elementor
+ta v...
+và bây giờ hình ảnh của chúng ta được đặt ở giữa khu hình
+mình sẽ nhấn chuột phải
+và chọn đục đục thét
+để nhân đôi 3 lần khu hình
+để có 3 khu hình giống nhau
+ở khu hình thứ 2 mình sẽ thay đổi
+cốc 2 lên
+và vào lại phần background overlay
+để thay đổi lại nền để phù hợp
+với cốc 2 lên tại
+làm điều tương tự với phần vùng chơi thứ 3
+Như màu này mình sẽ để lại ở phần comment
+ở trong video này nha
+video đến đây cũng khá là dài rồi đấy
+mình sẽ để lại phần ứng cho video tiếp theo
+các bạn ...

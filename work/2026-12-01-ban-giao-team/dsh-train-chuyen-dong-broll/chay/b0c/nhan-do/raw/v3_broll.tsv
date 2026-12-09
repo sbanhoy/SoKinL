@@ -1,0 +1,35 @@
+#video	/Users/luongthanhvanlong/VScode/Content Creater/work/2026-11-30-mth-luot3-kin/output/final_master_1080x1920.v3.mp4
+#lenh	mat_rong=0.12 nguong_phang=55.0
+#loai	t0	t1	dai_s	loai_hinh	khai	mat	phang_%	sang	bao_hoa	am
+khoi	0.00	2.87	2.87	aroll	-	1.00	61.2	39.9	78.4	13.8
+khoi	2.87	5.93	3.06	aroll	-	1.00	61.5	42.7	71.4	12.9
+khoi	5.93	10.27	4.34	aroll	-	1.00	63.2	38.3	72.1	12.1
+khoi	10.27	12.53	2.26	aroll	-	1.00	57.0	42.8	74.9	12.6
+khoi	12.53	18.07	5.54	do-hoa	-	0.00	75.0	224.5	17.1	13.1
+khoi	18.07	21.00	2.93	aroll	-	1.00	60.9	39.7	78.9	13.0
+khoi	21.00	22.13	1.13	aroll	-	1.00	60.2	42.6	79.7	15.1
+khoi	22.13	23.93	1.80	aroll	-	1.00	58.4	40.1	84.0	14.5
+khoi	23.93	26.40	2.47	aroll	-	1.00	57.8	43.1	86.0	15.4
+khoi	26.40	30.93	4.53	aroll	-	1.00	61.9	39.6	82.4	13.4
+khoi	30.93	32.87	1.94	aroll	-	1.00	60.5	42.5	75.5	14.0
+khoi	32.87	35.93	3.06	do-hoa	-	0.00	85.8	226.2	17.7	13.4
+khoi	35.93	38.87	2.94	aroll	-	1.00	62.0	38.4	80.6	12.7
+khoi	38.87	40.60	1.73	aroll	-	1.00	58.8	43.9	86.3	14.2
+khoi	40.60	43.00	2.40	aroll	-	1.00	56.9	43.8	81.1	15.1
+khoi	43.00	44.73	1.73	aroll	-	1.00	61.0	38.9	84.6	14.3
+khoi	44.73	46.47	1.74	aroll	-	1.00	58.5	42.8	79.1	15.2
+khoi	46.47	51.60	5.13	do-hoa	-	0.00	85.3	225.6	18.3	13.6
+khoi	51.60	53.87	2.27	aroll	-	1.00	63.5	37.8	74.4	12.0
+khoi	53.87	56.60	2.73	aroll	-	1.00	60.1	41.8	76.9	14.0
+khoi	56.60	58.80	2.20	aroll	-	1.00	62.2	38.3	78.9	12.5
+khoi	58.80	60.33	1.53	aroll	-	1.00	58.0	42.5	80.4	13.7
+khoi	60.33	68.47	8.14	aroll	-	1.00	62.5	38.2	76.4	12.2
+khoi	68.47	71.00	2.53	aroll	-	1.00	57.7	42.5	76.5	13.4
+khoi	71.00	73.07	2.07	aroll	-	1.00	61.8	37.9	73.2	12.4
+khoi	73.07	75.60	2.53	do-hoa	-	0.00	91.5	220.9	20.5	17.9
+tom	ti_le_aroll	78.5	% thời lượng
+tom	ti_le_quay-that	0.0	% thời lượng
+tom	ti_le_do-hoa	21.5	% thời lượng
+tom	so_clip_quay_that	0	clip
+tom	clip_moi_phut	0.0	clip/phút
+tom	aroll_lien_dai_nhat	21.47	s (người nói liền, không chèn hình khác)

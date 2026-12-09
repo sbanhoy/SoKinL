@@ -1,0 +1,43 @@
+{
+  "ok": true,
+  "model": "MiniMaxAI/MiniMax-M3",
+  "ms": 4734,
+  "usage": {
+    "prompt_tokens": 4404,
+    "completion_tokens": 183,
+    "total_tokens": 4587,
+    "prompt_tokens_details": {
+      "cached_tokens": 1152,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0
+    },
+    "cache_creation_input_tokens": 0
+  },
+  "verdict": {
+    "tong": "TRUOT",
+    "luat": [
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "0.0s,0.5s,1.0s,1.5s,2.0s,2.5s,3.0s",
+        "bang_chung": "Các ô hiển thị thẻ FedEx, biểu đồ cổ phiếu hoặc chữ nền đen, không có mặt người.",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "5.0s",
+        "bang_chung": "Có người đàn ông đi bộ nhìn sang bên, không thấy rõ mặt đang nói.",
+        "chac": "vua"
+      }
+    ],
+    "sua": []
+  },
+  "raw": null,
+  "error": null,
+  "nhan_la": []
+}

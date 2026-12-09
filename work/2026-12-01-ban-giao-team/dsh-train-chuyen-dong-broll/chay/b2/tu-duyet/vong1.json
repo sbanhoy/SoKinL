@@ -1,0 +1,91 @@
+{
+  "ok": true,
+  "model": "MiniMaxAI/MiniMax-M3",
+  "ms": 8541,
+  "usage": {
+    "prompt_tokens": 2265,
+    "completion_tokens": 1005,
+    "total_tokens": 3270,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0
+    },
+    "cache_creation_input_tokens": 0
+  },
+  "verdict": {
+    "tong": "DAT",
+    "luat": [
+      {
+        "id": "CD4",
+        "ket_qua": "dat",
+        "o": "2.5s,4.3s,5.0s,5.8s,6.2s,6.9s,7.6s,8.4s,9.0s,9.7s,10.4s,11.5s",
+        "bang_chung": "Các mốc chuyển A-roll/B-roll đều hiện rõ nét, không có nhoè nối.",
+        "chac": "cao"
+      },
+      {
+        "id": "CD5",
+        "ket_qua": "dat",
+        "o": "5.0s,5.8s,6.2s,6.9s,7.6s,8.4s,9.0s,9.7s,10.4s",
+        "bang_chung": "Mọi cảnh B-roll đều khác hình trước; không thấy nhoè tại chỗ.",
+        "chac": "cao"
+      },
+      {
+        "id": "CD7",
+        "ket_qua": "dat",
+        "o": "5.0s,5.8s,6.2s,6.9s,7.6s,8.4s,9.0s,9.7s,10.4s",
+        "bang_chung": "Các cảnh quay thật đều có tay cầm, đếm tiền, giao dịch hoặc xử lý ví.",
+        "chac": "cao"
+      },
+      {
+        "id": "BR1",
+        "ket_qua": "dat",
+        "o": "5.0s,5.8s,6.2s,6.9s,7.6s,8.4s,9.0s,9.7s,10.4s",
+        "bang_chung": "B-roll chiếm khoảng 5,5 giây trên 12 giây, vượt ngưỡng 14%.",
+        "chac": "cao"
+      },
+      {
+        "id": "BR2",
+        "ket_qua": "dat",
+        "o": "5.0s,5.8s,6.2s,6.9s,7.6s,8.4s,9.0s,9.7s,10.4s",
+        "bang_chung": "Các cảnh B-roll không hiện mặt người nói.",
+        "chac": "cao"
+      },
+      {
+        "id": "BR3",
+        "ket_qua": "dat",
+        "o": "5.0s,5.8s,6.2s,6.9s,7.6s,8.4s,9.0s,9.7s,10.4s",
+        "bang_chung": "Có ít nhất chín clip B-roll riêng, đạt ngưỡng tối thiểu sáu clip/phút.",
+        "chac": "cao"
+      },
+      {
+        "id": "BR4",
+        "ket_qua": "dat",
+        "o": "5.0s,5.8s,6.2s,6.9s,7.6s,8.4s,9.0s,9.7s,10.4s",
+        "bang_chung": "Các clip B-roll ngắn, hiện nhãn khoảng 0,8 đến 1,6 giây.",
+        "chac": "cao"
+      },
+      {
+        "id": "BR5",
+        "ket_qua": "dat",
+        "o": "5.0s,5.8s,6.2s,6.9s,7.6s,8.4s,9.0s,9.7s,10.4s",
+        "bang_chung": "Cụm B-roll liền khoảng 5,5 giây, không vượt giới hạn 9 giây.",
+        "chac": "cao"
+      }
+    ],
+    "sua": [
+      "Ghi nhãn đầy đủ thời lượng từng clip trong SOURCES.md theo thứ tự xuất hiện.",
+      "Bổ sung mô tả hành động nhận ra ngay từ giây đầu cho mỗi clip B-roll.",
+      "Xác nhận cửa sổ 0,4 giây đầu mỗi clip có chuyển động thực tế.",
+      "Kiểm tra độ dài chính xác của clip trung vị và cụm B-roll liền.",
+      "Xác nhận mỗi clip có đúng một dòng nguồn trong SOURCES.md."
+    ]
+  },
+  "raw": null,
+  "error": null,
+  "nhan_la": []
+}

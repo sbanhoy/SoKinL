@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "model": "MiniMaxAI/MiniMax-M3",
+  "ms": 5239,
+  "usage": {
+    "prompt_tokens": 4404,
+    "completion_tokens": 267,
+    "total_tokens": 4671,
+    "prompt_tokens_details": {
+      "cached_tokens": 4352,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0
+    },
+    "cache_creation_input_tokens": 0
+  },
+  "verdict": {
+    "tong": "TRUOT",
+    "luat": [
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "0.0s,0.5s,1.0s,1.5s,2.0s,2.5s,3.0s",
+        "bang_chung": "Các ô hiển thị bìa FedEx, biểu đồ chứng khoán hoặc nền đen, không có mặt người nói.",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "3.5s,4.0s,4.5s",
+        "bang_chung": "Các ô hiển thị ảnh Fred Smith, không thấy miệng hay dấu hiệu đang nói.",
+        "chac": "vua"
+      },
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "5.0s,5.5s",
+        "bang_chung": "Các ô hiển thị người đàn ông đứng hoặc cúi mặt; không thấy rõ miệng đang nói.",
+        "chac": "vua"
+      }
+    ],
+    "sua": []
+  },
+  "raw": null,
+  "error": null,
+  "nhan_la": []
+}

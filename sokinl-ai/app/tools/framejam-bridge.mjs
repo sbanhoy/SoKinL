@@ -27,6 +27,8 @@ import { buildViralKitDraft, buildViralKidsStoryDraft as engineKidsDraft, KIT_VI
 import { listAllStudioAndFramejamCatalog, resolvePlaybookById, resolveStyleById } from "./kit-playbooks-styles.mjs";
 import { injectKitStylePalette } from "./kit-style-inject.mjs";
 import { detectPaletteRoles, swapPaletteForInverted } from "./kit-style-roles.mjs";
+import { FILL_KITS } from "./board-specs.mjs";
+import { fillProject } from "./board-fill.mjs";
 
 const FRAMEJAM_LOCAL_URL = process.env.FRAMEJAM_URL || "http://localhost:2400";
 const FRAMEJAM_PUBLIC_URL = process.env.FRAMEJAM_PUBLIC_URL || "https://framejam.kimminso.com";
@@ -1167,6 +1169,11 @@ export async function adaptKitTemplateDraft(projectDir, kitId, prompt = "", prod
   const dir = path.resolve(projectDir);
   const cleanPrompt = String(prompt || "").trim();
   if (!cleanPrompt) return { ok: false, reason: "empty-prompt" };
+  if (FILL_KITS.has(kitId)) {
+    const r = await fillProject({ dir, kit: kitId, prompt: cleanPrompt, product });
+    syncStoryboardToIndexHtml(dir);
+    return r;
+  }
 
   if (kitId === "kids-story") {
     return await buildViralKidsStoryDraft(dir, cleanPrompt);

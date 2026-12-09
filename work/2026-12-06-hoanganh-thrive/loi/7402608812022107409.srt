@@ -1,0 +1,32 @@
+1
+00:00:00,000 --> 00:00:02,480
+Cách trang web như này trang vào 1 phút
+
+2
+00:00:02,480 --> 00:00:06,080
+Bắt đầu tiên mình sẽ lên Google và đăng nhập vào WordPress của mình trước
+
+3
+00:00:06,080 --> 00:00:09,040
+Tiếp theo mình sẽ ấn vào trang và mình sẽ ấn vào thêm mới
+
+4
+00:00:09,040 --> 00:00:11,760
+Mình sẽ đặt tên trang này là 1 phút và chúng ta sẽ ấn đăng
+
+5
+00:00:11,760 --> 00:00:14,560
+Ấn vắt sửa vmn sò và vào bờ tượng mẫu
+
+6
+00:00:14,560 --> 00:00:16,400
+và ấn vào icon tả lên
+
+7
+00:00:30,000 --> 00:00:32,000
+Trước này mình sẽ tả cái anh của mình lên
+
+8
+00:00:32,000 --> 00:00:34,400
+Chứ mình sẽ thay thế bằng tên mình
+

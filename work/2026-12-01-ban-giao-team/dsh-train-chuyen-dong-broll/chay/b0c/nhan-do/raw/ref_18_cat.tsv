@@ -1,0 +1,64 @@
+#video	/Users/luongthanhvanlong/VScode/Content Creater/skills/minimal-talking-head/Reference folder/ref_18.mp4
+#lenh	fps=15.0 rong=180 crop=None nguong=0.035 k=3.0
+#loai	stt	t0_s	t1_s	dai_s	vao	nhan
+khoi	1	0.00	1.67	1.67	dau	-
+khoi	2	1.67	2.93	1.27	cung	-
+khoi	3	2.93	3.93	1.00	cung	-
+khoi	4	3.93	6.33	2.40	cung	-
+khoi	5	6.33	7.73	1.40	cung	-
+khoi	6	7.73	10.40	2.67	cung	-
+khoi	7	10.40	12.27	1.87	chuyen-dan	-
+khoi	8	12.27	15.00	2.73	cung	-
+khoi	9	15.00	19.27	4.27	cung	-
+khoi	10	19.27	20.60	1.33	cung	-
+khoi	11	20.60	24.33	3.73	cung	-
+khoi	12	24.33	26.73	2.40	cung	-
+khoi	13	26.73	28.00	1.27	cung	-
+khoi	14	28.00	30.20	2.20	cung	-
+khoi	15	30.20	32.20	2.00	cung	-
+khoi	16	32.20	33.67	1.47	cung	-
+khoi	17	33.67	35.67	2.00	cung	-
+khoi	18	35.67	36.40	0.73	cung	-
+khoi	19	36.40	37.00	0.60	cung	-
+khoi	20	37.00	39.73	2.73	cung	-
+khoi	21	39.73	41.60	1.87	cung	-
+khoi	22	41.60	42.20	0.60	cung	-
+khoi	23	42.20	43.87	1.67	cung	-
+#loai	t_s	cach	doi_khung	kieu	d
+su_kien	1.67	dinh	1	cung	0.111
+su_kien	2.93	dinh	1	cung	0.060
+su_kien	3.93	dinh	1	cung	0.124
+su_kien	6.33	dinh	1	cung	0.078
+su_kien	7.73	dinh	1	cung	0.086
+su_kien	10.40	dan	1	chuyen-dan	0.056
+su_kien	12.27	dinh	1	cung	0.094
+su_kien	15.00	dinh	1	cung	0.091
+su_kien	19.27	dinh	1	cung	0.072
+su_kien	20.60	dinh	1	cung	0.071
+su_kien	24.33	dinh	1	cung	0.109
+su_kien	26.73	dinh	1	cung	0.111
+su_kien	28.00	dinh	1	cung	0.129
+su_kien	30.20	dinh	1	cung	0.097
+su_kien	32.20	dinh	1	cung	0.066
+su_kien	33.67	dinh	1	cung	0.074
+su_kien	35.67	dinh	1	cung	0.055
+su_kien	36.40	dinh	1	cung	0.085
+su_kien	37.00	dinh	1	cung	0.086
+su_kien	39.73	dinh	1	cung	0.080
+su_kien	41.60	dinh	1	cung	0.076
+su_kien	42.20	dinh	1	cung	0.160
+tom	thoi_luong_do	43.87	s
+tom	so_diem_cat	22	điểm (đổi hình thật)
+tom	so_nhoe_tai_cho	0	lần nhoè/nháy mà hình không đổi
+tom	cat_moi_phut	30.1	điểm/phút
+tom	khoi_trung_vi	1.87	s
+tom	khoi_p10	0.79	s
+tom	khoi_p90	2.73	s
+tom	khoi_dai_nhat	4.27	s
+tom	khoi_dai_nhat_luc	15.0	s
+tom	ti_le_cat_cung	95.5	% điểm cắt
+tom	dem_cung	21	điểm
+tom	dem_vao-mem	0	điểm
+tom	dem_ra-mem	0	điểm
+tom	dem_mem-2-dau	0	điểm
+tom	dem_chuyen-dan	1	điểm

@@ -1,0 +1,87 @@
+# DIFF b0d — bản chép trong chay/b0d/scripts-moi/ so với scripts/ gốc (chỉ đọc, không sửa gốc)
+# Chỉ thêm profileface hai phía (lật ảnh) + hàm co_mat(); scaleFactor 1,1 · minNeighbors 5 (nhan.py) / 4 (do_broll.py) · minSize 12 % bề ngang: giữ nguyên.
+# Không có giới hạn TRÊN về cỡ mặt trong bản gốc nên không bỏ gì (đề xuất nói 'bỏ giới hạn trên' là nhầm).
+
+## nhan.py
+--- scripts/nhan.py	2026-12-01 13:18:41
++++ chay/b0d/scripts-moi/nhan.py	2026-12-04 19:18:18
+@@ -67,5 +67,24 @@
+ 
+-def tu_mat(video, cat_tsv, mat_rong):
++def casc_mat():
++    """B0d: frontal (cũ) + profileface cho cả hai phía (ảnh gốc = mặt quay phải, ảnh lật = quay trái).
++    Giữ nguyên scaleFactor/minNeighbors/minSize của bản cũ; không có minSize trên nên không bỏ gì."""
+     import cv2
+-    casc = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
++    goc = cv2.data.haarcascades
++    return [(cv2.CascadeClassifier(goc + "haarcascade_frontalface_default.xml"), False),
++            (cv2.CascadeClassifier(goc + "haarcascade_profileface.xml"), True)]
++
++
++def co_mat(g, casc_list, mat_rong, min_neighbors=5):
++    import cv2
++    m = int(g.shape[1] * mat_rong)
++    for c, lat in casc_list:
++        for img in ((g, cv2.flip(g, 1)) if lat else (g,)):
++            fc = c.detectMultiScale(img, scaleFactor=1.1, minNeighbors=min_neighbors, minSize=(m, m))
++            if len(fc):
++                return True
++    return False
++
++
++def tu_mat(video, cat_tsv, mat_rong):
++    casc_list = casc_mat()
+     rows = []
+@@ -81,5 +100,3 @@
+                 continue
+-            faces = casc.detectMultiScale(g, scaleFactor=1.1, minNeighbors=5,
+-                                          minSize=(int(g.shape[1] * mat_rong), int(g.shape[1] * mat_rong)))
+-            if len(faces):
++            if co_mat(g, casc_list, mat_rong, 5):
+                 co += 1
+
+## do_broll.py
+--- scripts/do_broll.py	2026-12-01 13:30:30
++++ chay/b0d/scripts-moi/do_broll.py	2026-12-04 19:22:18
+@@ -76,8 +76,24 @@
+ 
++def casc_mat():
++    """B0d: frontal (cũ) + profileface hai phía bằng lật ảnh. Cùng scaleFactor/minNeighbors/minSize."""
++    goc = cv2.data.haarcascades
++    return [(cv2.CascadeClassifier(goc + "haarcascade_frontalface_default.xml"), False),
++            (cv2.CascadeClassifier(goc + "haarcascade_profileface.xml"), True)]
++
++
++def co_mat(g, casc_list, mat_rong, min_neighbors):
++    m = int(g.shape[1] * mat_rong)
++    for c, lat in casc_list:
++        for img in ((g, cv2.flip(g, 1)) if lat else (g,)):
++            fc = c.detectMultiScale(img, 1.1, min_neighbors, minSize=(m, m))
++            if len(fc):
++                return True
++    return False
++
++
+ def do_khoi(fr, casc, mat_rong):
+     gray = [cv2.cvtColor(f, cv2.COLOR_RGB2GRAY) for f in fr]
+-    co_mat = 0
++    co_mat_n = 0
+     for g in gray:
+-        fc = casc.detectMultiScale(g, 1.1, 4, minSize=(int(g.shape[1] * mat_rong),) * 2)
+-        co_mat += 1 if len(fc) else 0
++        co_mat_n += 1 if co_mat(g, casc, mat_rong, 4) else 0
+     g0 = np.stack(gray).astype(np.float32)
+@@ -88,3 +104,3 @@
+     hsv = np.stack([cv2.cvtColor(f, cv2.COLOR_RGB2HSV) for f in fr]).astype(np.float32)
+-    return {"mat": co_mat / len(fr), "phang": phang, "sang": float(rgb.mean()),
++    return {"mat": co_mat_n / len(fr), "phang": phang, "sang": float(rgb.mean()),
+             "bao_hoa": float(hsv[..., 1].mean()), "am": float((rgb[..., 0] - rgb[..., 2]).mean())}
+@@ -104,3 +120,7 @@
+     F, ts = doc_mau(a.video)
+-    casc = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
++    casc = casc_mat()
++    for c, _ in casc:
++        if c.empty():
++            print("LỖI: không nạp được cascade", file=sys.stderr)
++            sys.exit(2)
+     rows = doc_nhan(a.nhan) if a.nhan else []

@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "model": "MiniMaxAI/MiniMax-M3",
+  "ms": 7078,
+  "usage": {
+    "prompt_tokens": 4402,
+    "completion_tokens": 16,
+    "total_tokens": 4418,
+    "prompt_tokens_details": {
+      "cached_tokens": 4352,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0
+    },
+    "cache_creation_input_tokens": 0
+  },
+  "verdict": {
+    "tong": "DAT",
+    "luat": [],
+    "sua": []
+  },
+  "raw": null,
+  "error": null,
+  "nhan_la": []
+}

@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "model": "MiniMaxAI/MiniMax-M3",
+  "ms": 3174,
+  "usage": {
+    "prompt_tokens": 4359,
+    "completion_tokens": 109,
+    "total_tokens": 4468,
+    "prompt_tokens_details": {
+      "cached_tokens": 4352,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0
+    },
+    "cache_creation_input_tokens": 0
+  },
+  "verdict": {
+    "tong": "TRUOT",
+    "luat": [
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "15.5s,16.0s,16.5s,17.0s,17.5s,18.0s",
+        "bang_chung": "Thẻ đồ hoạ 'SAO KẾ TẾ TÍN DỤNG', nền trơn, không có mặt người",
+        "chac": "cao"
+      }
+    ],
+    "sua": []
+  },
+  "raw": null,
+  "error": null,
+  "nhan_la": []
+}

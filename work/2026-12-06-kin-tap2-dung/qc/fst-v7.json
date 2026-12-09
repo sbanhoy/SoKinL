@@ -1,0 +1,40 @@
+{
+ "K1_khung_trong": [],
+ "K2_dung_cho": [
+  {
+   "canh": 32,
+   "tu": "2:18.10",
+   "dung_s": 3.2,
+   "doi_permille": 116.4,
+   "da_soi_chap_nhan": "giấy hạn mức có tiêu đề"
+  },
+  {
+   "canh": 41,
+   "tu": "3:01.20",
+   "dung_s": 3.7,
+   "doi_permille": 32.0,
+   "da_soi_chap_nhan": "danh sách có tiêu đề"
+  },
+  {
+   "canh": 41,
+   "tu": "3:06.40",
+   "dung_s": 5.9,
+   "doi_permille": 18.5,
+   "da_soi_chap_nhan": "danh sách có tiêu đề"
+  }
+ ],
+ "K3_phu_de": {
+  "khung_co_chu": 1416,
+  "ti_le_hep": 0.0,
+  "be_ngang_trung_vi_px": 960
+ },
+ "K4_phu_cam": {
+  "mau": 47,
+  "qua_nguong": 0,
+  "alpha_trung_vi": -0.015,
+  "cam_y_pct_trung_vi": 72.5,
+  "vi_du": []
+ },
+ "ket_qua": "ĐẠT",
+ "loi": {}
+}

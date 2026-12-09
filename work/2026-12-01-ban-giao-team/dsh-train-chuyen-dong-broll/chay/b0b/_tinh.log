@@ -1,0 +1,17 @@
+/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-ban-giao-team/dsh-train-chuyen-dong-broll/chay/b0b/hieu-chuan.json
+độ nhạy (bỏ 13 ô nghi key sai): brooks=0.8051 v4=1.0 tong=0.9122
+brooks	n_luoi=6	so_goi=12	đúng=0.6806	bia=0.0	P_khac=0.75	R_khac=0.5417
+v4	n_luoi=6	so_goi=12	đúng=1.0	bia=0.0	P_khac=1.0	R_khac=1.0
+tong	n_luoi=12	so_goi=24	đúng=0.8403	bia=0.0	P_khac=None	R_khac=None
+  L01	brooks	đáp-án khac=6	l1:12/12 | l2:12/12
+  L02	brooks	đáp-án khac=6	l1:12/12 | l2:12/12
+  L03	brooks	đáp-án khac=6	l1:6/12 | l2:6/12
+  L04	brooks	đáp-án khac=6	l1:11/12 | l2:11/12
+  L05	brooks	đáp-án khac=6	l1:0/12 | l2:4/12
+  L06	brooks	đáp-án khac=6	l1:6/12 | l2:6/12
+  L07	v4	đáp-án khac=6	l1:12/12 | l2:12/12
+  L08	v4	đáp-án khac=5	l1:12/12 | l2:12/12
+  L09	v4	đáp-án khac=6	l1:12/12 | l2:12/12
+  L10	v4	đáp-án khac=6	l1:12/12 | l2:12/12
+  L11	v4	đáp-án khac=5	l1:12/12 | l2:12/12
+  L12	v4	đáp-án khac=5	l1:12/12 | l2:12/12

@@ -6,23 +6,40 @@ import crypto from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const SELF_PATH = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(SELF_PATH);
 
 const WORKSPACE_ROOT = path.resolve(__dirname, '../..');
 const DSH_BIN = process.env.DSH_BIN || '/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh';
-const CONFIG_FILE = path.join(WORKSPACE_ROOT, '.agents/config/dsh-headless-account.yml');
-const STATE_FILE = path.join(WORKSPACE_ROOT, '.agents/state/dsh-chat-sessions.json');
-const LOCKS_DIR = path.join(WORKSPACE_ROOT, '.agents/.locks');
+const CONFIG_FILE = path.join(WORKSPACE_ROOT, '.agents/config/dsh-headless-cc.yml');
+const STATE_DIR = path.resolve(process.env.DSH_CHAT_STATE_DIR || path.join(WORKSPACE_ROOT, '.agents/state'));
+const STATE_FILE = path.join(STATE_DIR, 'dsh-chat-sessions.json');
+const JOBS_DIR = path.join(STATE_DIR, 'dsh-chat-jobs');
+const TG_CMD = process.env.DSH_CHAT_TG_CMD || path.join(WORKSPACE_ROOT, 'tools/tg.sh');
+const LOCKS_DIR = path.join(STATE_DIR, '.locks');
 
 const KEY_REGEX = /^[A-Za-z0-9:_-]+$/;
 const LOCK_TIMEOUT_MS = 100000;
-// Phải nhỏ hơn timeout phía house (150s) để bridge kịp dọn child + reset session
-// trước khi house kill bridge, tránh DSH mồ côi tiếp tục chạy dở turn.
-const DSH_TIMEOUT_MS = 120000;
 const SELF_CHECK_TIMEOUT_MS = 60000;
+// House chờ bridge tối đa 150s; ask chỉ chờ nhanh chừng này rồi trả lời "đang làm",
+// phần còn lại do tiến trình nền gửi Telegram khi xong.
+const QUICK_MS = positiveInt(process.env.DSH_CHAT_QUICK_MS, 100000);
+// Trần cứng của một việc: quá 30 phút mới giết DSH và xoá session.
+const JOB_TIMEOUT_MS = 30 * 60 * 1000;
+// Job không còn tiến trình sống / quá 35 phút thì coi là chết, cho việc mới thay.
+const STALE_JOB_MS = 35 * 60 * 1000;
+// Chờ ask kịp "giành" kết quả trước khi tiến trình nền gửi Telegram.
+const DELIVERY_GRACE_MS = 1200;
+const POLL_MS = 100;
+const TG_TIMEOUT_MS = 120000;
+const TG_MAX_CHARS = 3500;
 
 let activeChild = null;
+
+function positiveInt(value, fallback) {
+  const n = parseInt(value, 10);
+  return Number.isFinite(n) && n >= 0 ? n : fallback;
+}
 
 function ensureDir(dir) {
   if (!fs.existsSync(dir)) {
@@ -138,13 +155,9 @@ function runDshChild(args, message, timeoutMs) {
   });
 }
 
-function dropSession(key) {
-  const sessions = loadSessions();
-  if (!Object.prototype.hasOwnProperty.call(sessions, key)) return false;
-  delete sessions[key];
-  saveSessions(sessions);
-  return true;
-}
+// ---------------------------------------------------------------------------
+// Session state
+// ---------------------------------------------------------------------------
 
 function loadSessions() {
   try {
@@ -168,64 +181,243 @@ function saveSessions(sessions) {
   }
 }
 
-async function acquireLock(key) {
-  ensureDir(LOCKS_DIR);
+function dropSession(key) {
+  const sessions = loadSessions();
+  if (!Object.prototype.hasOwnProperty.call(sessions, key)) return false;
+  delete sessions[key];
+  saveSessions(sessions);
+  return true;
+}
+
+// ---------------------------------------------------------------------------
+// Job files (một file JSON / việc, ghi tạm rồi rename)
+// ---------------------------------------------------------------------------
+
+function jobFile(jobId) {
+  return path.join(JOBS_DIR, `${jobId}.json`);
+}
+
+function claimFile(jobId) {
+  return path.join(JOBS_DIR, `${jobId}.claimed`);
+}
+
+function writeJob(job) {
+  ensureDir(JOBS_DIR);
+  const file = jobFile(job.id);
+  const tmp = `${file}.tmp.${process.pid}.${Date.now()}`;
+  fs.writeFileSync(tmp, JSON.stringify(job, null, 2) + '\n', { mode: 0o600 });
+  fs.renameSync(tmp, file);
+}
+
+function readJob(jobId) {
+  try {
+    const data = JSON.parse(fs.readFileSync(jobFile(jobId), 'utf8'));
+    return data && typeof data === 'object' ? data : null;
+  } catch {
+    return null;
+  }
+}
+
+function updateJob(jobId, patch) {
+  const job = readJob(jobId);
+  if (!job) return null;
+  const next = { ...job, ...patch };
+  try {
+    writeJob(next);
+  } catch {
+    // ignore: file job chỉ để phối hợp, không được làm chết tiến trình
+  }
+  return next;
+}
+
+function tryClaim(jobId) {
+  try {
+    const fd = fs.openSync(claimFile(jobId), 'wx', 0o600);
+    fs.closeSync(fd);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function isClaimed(jobId) {
+  return fs.existsSync(claimFile(jobId));
+}
+
+function sleep(ms) {
+  return new Promise((r) => setTimeout(r, ms));
+}
+
+function isPidAlive(pid) {
+  if (!pid || pid <= 0) return false;
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// Việc còn sống của key: chưa xong, chưa quá 35 phút, tiến trình nền còn thở.
+function findActiveJob(key) {
+  ensureDir(JOBS_DIR);
+  let best = null;
+  let entries = [];
+  try {
+    entries = fs.readdirSync(JOBS_DIR);
+  } catch {
+    return null;
+  }
+  const now = Date.now();
+  for (const name of entries) {
+    if (!name.endsWith('.json')) continue;
+    let job = null;
+    try {
+      job = JSON.parse(fs.readFileSync(path.join(JOBS_DIR, name), 'utf8'));
+    } catch {
+      continue;
+    }
+    if (!job || job.key !== key) continue;
+    if (job.status !== 'running') continue;
+    const age = now - (job.createdAt || 0);
+    if (age > STALE_JOB_MS) continue;
+    // pid được runner ghi ngay sau khi spawn; cho 5s ân hạn trước khi coi là chết.
+    if (job.pid && age > 5000 && !isPidAlive(job.pid)) continue;
+    if (!best || (job.createdAt || 0) > (best.createdAt || 0)) best = job;
+  }
+  return best;
+}
+
+// ---------------------------------------------------------------------------
+// Locks
+// ---------------------------------------------------------------------------
+
+function lockPaths(key) {
   const hash = crypto.createHash('sha256').update(key).digest('hex').slice(0, 16);
   const lockDir = path.join(LOCKS_DIR, `dsh-chat-${hash}`);
-  const pidFile = path.join(lockDir, 'pid');
-  const startTime = Date.now();
+  return { lockDir, pidFile: path.join(lockDir, 'pid') };
+}
 
-  while (Date.now() - startTime < LOCK_TIMEOUT_MS) {
-    try {
-      fs.mkdirSync(lockDir);
-      fs.writeFileSync(pidFile, String(process.pid), { mode: 0o600 });
-      return {
-        lockDir,
-        pidFile,
-        release: () => {
-          try {
-            if (fs.existsSync(pidFile)) {
-              const pid = parseInt(fs.readFileSync(pidFile, 'utf8').trim(), 10);
-              if (pid === process.pid) {
-                fs.rmSync(lockDir, { recursive: true, force: true });
-              }
-            }
-          } catch {
-            // ignore
-          }
-        },
-      };
-    } catch (err) {
-      if (err.code === 'EEXIST') {
-        let isAlive = false;
-        try {
-          if (fs.existsSync(pidFile)) {
-            const pid = parseInt(fs.readFileSync(pidFile, 'utf8').trim(), 10);
-            if (pid && pid > 0) {
-              process.kill(pid, 0);
-              isAlive = true;
-            }
-          }
-        } catch {
-          isAlive = false;
-        }
-
-        if (!isAlive) {
-          try {
+function makeLock(key) {
+  const { lockDir, pidFile } = lockPaths(key);
+  ensureDir(LOCKS_DIR);
+  fs.mkdirSync(lockDir);
+  fs.writeFileSync(pidFile, String(process.pid), { mode: 0o600 });
+  return {
+    lockDir,
+    pidFile,
+    release: () => {
+      try {
+        if (fs.existsSync(pidFile)) {
+          const pid = parseInt(fs.readFileSync(pidFile, 'utf8').trim(), 10);
+          if (pid === process.pid) {
             fs.rmSync(lockDir, { recursive: true, force: true });
-            continue;
-          } catch {
-            // retry next tick
           }
         }
-        await new Promise((r) => setTimeout(r, 200));
-      } else {
-        throw err;
+      } catch {
+        // ignore
       }
-    }
-  }
+    },
+  };
+}
 
+function isLockHeld(key) {
+  const { lockDir, pidFile } = lockPaths(key);
+  if (!fs.existsSync(lockDir)) return false;
+  try {
+    const pid = parseInt(fs.readFileSync(pidFile, 'utf8').trim(), 10);
+    if (pid && pid > 0) {
+      process.kill(pid, 0);
+      return true;
+    }
+  } catch {
+    return false;
+  }
+  return false;
+}
+
+function clearDeadLock(key) {
+  const { lockDir } = lockPaths(key);
+  try {
+    fs.rmSync(lockDir, { recursive: true, force: true });
+  } catch {
+    // ignore
+  }
+}
+
+// Non-blocking cho ask: có việc đang chạy thì trả busy ngay, không treo House.
+function tryAcquireLock(key) {
+  try {
+    return makeLock(key);
+  } catch (err) {
+    if (err.code !== 'EEXIST') throw err;
+  }
+  if (isLockHeld(key)) return null;
+  clearDeadLock(key);
+  try {
+    return makeLock(key);
+  } catch {
+    return null;
+  }
+}
+
+async function acquireLock(key) {
+  const startTime = Date.now();
+  while (Date.now() - startTime < LOCK_TIMEOUT_MS) {
+    const lock = tryAcquireLock(key);
+    if (lock) return lock;
+    await sleep(200);
+  }
   throw new Error(`Timeout ${LOCK_TIMEOUT_MS}ms khi chờ khoá dsh-chat cho key: ${key}`);
+}
+
+// ---------------------------------------------------------------------------
+// Tiến trình nền + gửi Telegram
+// ---------------------------------------------------------------------------
+
+function spawnRunner(key, jobId) {
+  const child = spawn(process.execPath, [SELF_PATH, '_run', key, jobId], {
+    cwd: WORKSPACE_ROOT,
+    detached: true,
+    stdio: 'ignore',
+    env: { ...process.env },
+  });
+  child.unref();
+  return child;
+}
+
+function sendTelegram(text) {
+  const body = sanitizeLog(String(text || '')).trim().slice(0, TG_MAX_CHARS);
+  if (!body) return Promise.resolve(false);
+  return new Promise((resolve) => {
+    let child;
+    try {
+      child = spawn(TG_CMD, ['notify', body], {
+        cwd: WORKSPACE_ROOT,
+        stdio: 'ignore',
+        env: { ...process.env },
+      });
+    } catch {
+      resolve(false);
+      return;
+    }
+    const timer = setTimeout(() => {
+      try {
+        child.kill('SIGKILL');
+      } catch {
+        // ignore
+      }
+      resolve(false);
+    }, TG_TIMEOUT_MS);
+    child.on('error', () => {
+      clearTimeout(timer);
+      resolve(false);
+    });
+    child.on('close', (code) => {
+      clearTimeout(timer);
+      resolve(code === 0);
+    });
+  });
 }
 
 async function readStdin() {
@@ -242,6 +434,23 @@ async function readStdin() {
   });
 }
 
+const BUSY_REPLY =
+  'Em vẫn đang làm việc trước của anh, xong em báo qua Telegram rồi anh nhắn lại tin này nhé.';
+const SLOW_ACK = '⏳ Việc này hơi lâu, em vẫn đang làm — xong em báo anh qua Telegram.';
+
+function reportFailure(job) {
+  const detail = sanitizeLog(job && job.error ? job.error : 'không rõ lỗi');
+  const tail = detail.split('\n').map((l) => l.trim()).filter(Boolean).slice(-5);
+  process.stderr.write(`Lỗi: DSH không trả về final text\n`);
+  for (const line of tail) {
+    process.stderr.write(`${line}\n`);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// ask: tạo job, chạy DSH ở tiến trình nền, chờ nhanh rồi ack
+// ---------------------------------------------------------------------------
+
 async function handleAsk(key, messageArg) {
   let message = messageArg;
   if (!message || typeof message !== 'string' || !message.trim()) {
@@ -254,12 +463,20 @@ async function handleAsk(key, messageArg) {
     process.exit(1);
   }
 
+  ensureDir(STATE_DIR);
+  ensureDir(JOBS_DIR);
+
   let lock = null;
   try {
-    lock = await acquireLock(key);
+    lock = tryAcquireLock(key);
   } catch (err) {
     process.stderr.write(`Lỗi khoá: ${err.message}\n`);
     process.exit(1);
+  }
+
+  if (!lock) {
+    process.stdout.write(`${BUSY_REPLY}\n`);
+    process.exit(0);
   }
 
   const cleanupLock = () => {
@@ -269,16 +486,99 @@ async function handleAsk(key, messageArg) {
     }
   };
 
-  const onSignal = (signal) => {
-    killChildTree(activeChild, 'SIGKILL');
+  // Chỉ dọn khoá; tiến trình DSH nền phải sống tiếp khi ask thoát.
+  process.once('SIGINT', () => {
     cleanupLock();
-    process.exit(signal === 'SIGINT' ? 130 : 143);
-  };
+    process.exit(130);
+  });
+  process.once('SIGTERM', () => {
+    cleanupLock();
+    process.exit(143);
+  });
 
-  process.once('SIGINT', () => onSignal('SIGINT'));
-  process.once('SIGTERM', () => onSignal('SIGTERM'));
+  let exitCode = 0;
+  try {
+    const running = findActiveJob(key);
+    if (running) {
+      process.stdout.write(`${BUSY_REPLY}\n`);
+      cleanupLock();
+      process.exit(0);
+    }
 
-  let exitCode = 1;
+    const jobId = `${Date.now().toString(36)}-${crypto.randomBytes(4).toString('hex')}`;
+    writeJob({
+      id: jobId,
+      key,
+      status: 'running',
+      createdAt: Date.now(),
+      startedAt: null,
+      finishedAt: null,
+      pid: null,
+      sid: null,
+      message,
+      answer: null,
+      error: null,
+      delivered: null,
+    });
+
+    spawnRunner(key, jobId);
+
+    const deadline = Date.now() + QUICK_MS;
+    let job = null;
+    while (Date.now() < deadline) {
+      job = readJob(jobId);
+      if (job && (job.status === 'done' || job.status === 'failed')) break;
+      job = null;
+      await sleep(POLL_MS);
+    }
+
+    if (job && (job.status === 'done' || job.status === 'failed')) {
+      // Đúng một bên giao kết quả: ai mở được cờ 'wx' trước thì giao.
+      if (tryClaim(jobId)) {
+        updateJob(jobId, { delivered: 'stdout' });
+        if (job.status === 'done') {
+          process.stdout.write(`${job.answer}\n`);
+          exitCode = 0;
+        } else {
+          reportFailure(job);
+          exitCode = 1;
+        }
+      } else {
+        // Tiến trình nền đã thắng cờ: nó gửi Telegram, ở đây chỉ nhắc.
+        process.stdout.write(`${SLOW_ACK}\n`);
+        exitCode = 0;
+      }
+    } else {
+      process.stdout.write(`${SLOW_ACK}\n`);
+      exitCode = 0;
+    }
+  } catch (err) {
+    process.stderr.write(`Lỗi thực thi DSH: ${sanitizeLog(err && err.message ? err.message : String(err))}\n`);
+    exitCode = 1;
+  } finally {
+    // process.exit() bên trong try sẽ bỏ qua finally => không được exit trong try.
+    cleanupLock();
+  }
+  process.exit(exitCode);
+}
+
+// ---------------------------------------------------------------------------
+// _run: tiến trình nền, chạy DSH tới khi xong rồi giao kết quả
+// ---------------------------------------------------------------------------
+
+async function handleRun(key, jobId) {
+  const initial = readJob(jobId);
+  if (!initial || initial.key !== key) {
+    process.stderr.write(`[dsh-chat] Job không hợp lệ: ${jobId}\n`);
+    process.exit(1);
+  }
+
+  updateJob(jobId, { pid: process.pid, startedAt: Date.now() });
+
+  let status = 'failed';
+  let answer = null;
+  let error = '';
+
   try {
     const sessions = loadSessions();
     const existingSid = sessions[key] || null;
@@ -289,7 +589,7 @@ async function handleAsk(key, messageArg) {
     }
     args.push('--json', '-');
 
-    const result = await runDshChild(args, message, DSH_TIMEOUT_MS);
+    const result = await runDshChild(args, String(initial.message || ''), JOB_TIMEOUT_MS);
     const { sid: capturedSid, text: finalText } = extractFinalText(result.stdout);
 
     if (capturedSid) {
@@ -299,37 +599,56 @@ async function handleAsk(key, messageArg) {
     }
 
     if (finalText !== null) {
-      process.stdout.write(finalText + '\n');
-      exitCode = 0;
+      status = 'done';
+      answer = finalText;
     } else {
-      // Không có final text -> in 5 dòng output cuối ra stderr
       const allOutput = (result.stdout + '\n' + result.stderr).split('\n');
       const nonEmpties = allOutput.map((l) => l.trim()).filter(Boolean);
-      const last5 = nonEmpties.slice(-5);
-      process.stderr.write(`Lỗi: DSH không trả về final text (exit=${result.code}):\n`);
-      for (const l of last5) {
-        process.stderr.write(`${sanitizeLog(l)}\n`);
-      }
-      exitCode = 1;
+      error = `DSH không trả về final text (exit=${result.code}):\n${nonEmpties.slice(-5).join('\n')}`;
     }
   } catch (err) {
     if (err && err.timedOut) {
       // Session bị kill giữa turn sẽ "dở dang": lần resume sau DSH tiếp tục
       // làm việc cũ thay vì trả lời tin mới => xoá mapping để tin sau vào phiên mới.
+      // Chỉ chạm trần cứng 30 phút mới đi vào nhánh này.
       const dropped = dropSession(key);
-      process.stderr.write(
-        `Lỗi: ${err.message}. ${dropped ? `Đã reset session cho key ${key}; tin nhắn sau sẽ bắt đầu phiên mới.` : 'Không có session để reset.'}\n`,
-      );
+      error = `${err.message}. ${dropped ? `Đã reset session cho key ${key}; tin nhắn sau sẽ bắt đầu phiên mới.` : 'Không có session để reset.'}`;
     } else {
-      process.stderr.write(`Lỗi thực thi DSH: ${sanitizeLog(err && err.message ? err.message : String(err))}\n`);
+      error = `Lỗi thực thi DSH: ${sanitizeLog(err && err.message ? err.message : String(err))}`;
     }
-    exitCode = 1;
-  } finally {
-    // process.exit() bên trong try sẽ bỏ qua finally => không được exit trong try.
-    cleanupLock();
   }
-  process.exit(exitCode);
+
+  // Ghi kết quả (tạm rồi rename) để ask đọc được.
+  updateJob(jobId, {
+    status,
+    answer: status === 'done' ? answer : null,
+    error: status === 'done' ? null : error,
+    sid: loadSessions()[key] || null,
+    finishedAt: Date.now(),
+  });
+
+  // Nhường ask một nhịp để nó giành cờ; hết nhịp mà chưa ai giành thì gửi Telegram.
+  const graceDeadline = Date.now() + DELIVERY_GRACE_MS;
+  while (Date.now() < graceDeadline) {
+    if (isClaimed(jobId)) break;
+    await sleep(50);
+  }
+
+  if (!isClaimed(jobId) && tryClaim(jobId)) {
+    const payload =
+      status === 'done'
+        ? String(answer || '')
+        : `❌ Việc của anh chạy lỗi: ${sanitizeLog(error || 'không rõ lỗi')}`;
+    await sendTelegram(payload);
+    updateJob(jobId, { delivered: 'telegram' });
+  }
+
+  process.exit(status === 'done' ? 0 : 1);
 }
+
+// ---------------------------------------------------------------------------
+// self-check / reset / sid
+// ---------------------------------------------------------------------------
 
 async function handleSelfCheck() {
   const started = Date.now();
@@ -407,6 +726,17 @@ async function main() {
 
   if (action === '--self-check' || action === 'self-check') {
     await handleSelfCheck();
+    return;
+  }
+
+  if (action === '_run') {
+    const key = process.argv[3];
+    const jobId = process.argv[4];
+    if (!key || !jobId || !KEY_REGEX.test(key)) {
+      process.stderr.write('Lỗi: _run cần <key> <jobId> hợp lệ\n');
+      process.exit(1);
+    }
+    await handleRun(key, jobId);
     return;
   }
 

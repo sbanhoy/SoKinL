@@ -22,7 +22,7 @@
 | A | Retention & Vault (Zero Mac mini) | 90 | 48 | 30 | 12 |
 | B | MCP & Integration | 90 | 45 | 33 | 12 |
 | C | Cổng Bước 1 (intake) | 70 | 38 | 24 | 8 |
-| D | Cửa sổ FrameJam | 100 | 52 | 36 | 12 |
+| D | trình dựng SoKinL AI | 100 | 52 | 36 | 12 |
 | E | Ma trận kit | 410 | 205 | 164 | 41 |
 | F | Pipeline & Render | 90 | 30 | 42 | 18 |
 | G | Web / UI / A11y | 80 | 16 | 44 | 20 |
@@ -140,8 +140,8 @@
 | TC-0105 | P0 | STDIO initialize trả protocolVersion 2024-11-05 | cli | `sokinl-ai/app/mcp-server.mjs` |
 | TC-0106 | P0 | STDIO tools/call trả cả content text và structuredContent | cli | `sokinl-ai/app/mcp-server.mjs` |
 | TC-0107 | P0 | STDIO không rò rỉ đường dẫn tuyệt đối trong câu trả lời | cli | `sokinl-ai/app/mcp-server.mjs` |
-| TC-0113 | P0 | studio_list_kits trả đủ 41 kit trong ma trận | http | `sokinl-ai/app/kits.mjs` |
-| TC-0114 | P0 | studio_list_kits trả mảng kits đúng 41 phần tử | http | `sokinl-ai/app/kits.mjs` |
+| TC-0113 | P0 | studio_list_kits trả đủ mọi kit đang mở (ma trận 41 trừ kit tạm ẩn) | http | `sokinl-ai/app/kits.mjs` |
+| TC-0114 | P0 | studio_list_kits trả mảng kits đúng số kit đang mở | http | `sokinl-ai/app/kits.mjs` |
 | TC-0115 | P0 | studio_list_kits gắn playbook và style riêng cho kit farm | cli | `sokinl-ai/app/kits.mjs` |
 | TC-0116 | P0 | studio_list_kits công bố chính sách lưu trữ zero macmini | cli | `sokinl-ai/app/tools/ephemeral-vault.mjs` |
 | TC-0118 | P0 | studio_ideate trả đúng 3 thẻ ý tưởng | http | `sokinl-ai/app/mcp-server.mjs` |
@@ -239,7 +239,7 @@
 | TC-0199 | P0 | studio-3d-live.html: nạp studio-3d-live.js có version cache | file | `sokinl-ai/web/studio-3d-live.html` |
 | TC-0200 | P0 | studio-3d-live.js: ô một câu #say với nút #go cho intake nhanh | file | `sokinl-ai/web/studio-3d-live.js` |
 | TC-0201 | P0 | studio-3d-live.js: nút #go gắn hàm sayVideo | file | `sokinl-ai/web/studio-3d-live.js` |
-| TC-0202 | P0 | studio-3d-live.js: #say rỗng thì focus và không gửi request | file | `sokinl-ai/web/studio-3d-live.js` |
+| TC-0202 | P0 | studio-3d-live.js: #say rỗng thì báo + focus và không gửi request | file | `sokinl-ai/web/studio-3d-live.js` |
 | TC-0203 | P0 | studio-3d-live.js: nút #wsBuild trong trang dựng | file | `sokinl-ai/web/studio-3d-live.js` |
 | TC-0204 | P0 | studio-3d-live.js: guard lúc bấm #wsBuild khi chưa có ý tưởng | file | `sokinl-ai/web/studio-3d-live.js` |
 | TC-0205 | P0 | studio-3d-live.js: cảnh báo bước 1 bắt buộc hiện trong #wsReply | file | `sokinl-ai/web/studio-3d-live.js` |
@@ -262,7 +262,7 @@
 | TC-0238 | P0 | server.mjs: POST /api/ideate kit farm trả đúng 3 thẻ | http | `sokinl-ai/app/server.mjs` |
 | TC-0239 | P0 | server.mjs: POST /api/ideate kit tech trả đúng 3 thẻ | http | `sokinl-ai/app/server.mjs` |
 | TC-0240 | P0 | server.mjs: POST /api/ideate không truyền kit vẫn trả 3 thẻ | http | `sokinl-ai/app/server.mjs` |
-| TC-0245 | P0 | server.mjs: đường dẫn gốc phục vụ studio-3d-live.html | file | `sokinl-ai/app/server.mjs` |
+| TC-0245 | P0 | server.mjs: đường dẫn gốc đọc trang chủ lúc chạy (env → site.json → studio-3d-live.html) | file | `sokinl-ai/app/server.mjs` |
 | TC-0192 | P1 | simple.js: chặn tổng dung lượng vượt 150 MB | file | `sokinl-ai/web/simple.js` |
 | TC-0193 | P1 | simple.js: chặn liên kết Drive thứ sáu | file | `sokinl-ai/web/simple.js` |
 | TC-0194 | P1 | index.html: ghi rõ tối đa 5 liên kết Drive mỗi lần | file | `sokinl-ai/web/index.html` |
@@ -296,12 +296,12 @@
 | TC-0244 | P2 | server.mjs: GET /api/kits/farm/playbooks-styles trả 3 thẻ | http | `sokinl-ai/app/server.mjs` |
 | TC-0250 | P2 | server.mjs: route /api/ideate khai báo POST | file | `sokinl-ai/app/server.mjs` |
 
-### Nhóm D — Cửa sổ FrameJam (100 tiêu chí)
+### Nhóm D — trình dựng SoKinL AI (100 tiêu chí)
 
 | Mã | Mức | Nội dung | Kiểu | Tham chiếu |
 |---|---|---|---|---|
 | TC-0251 | P0 | Bộ catalog đóng gói khai đúng phiên bản hợp đồng 7.0.0-cloned | file | `sokinl-ai/app/tools/framejam-catalog-bundle.json` |
-| TC-0252 | P0 | Cầu nối khai rõ hợp đồng FrameJam v7 ở đầu tệp | file | `sokinl-ai/app/tools/framejam-bridge.mjs` |
+| TC-0252 | P0 | Cầu nối khai rõ hợp đồng SoKinL AI v7 (tên cũ FrameJam) ở đầu tệp | file | `sokinl-ai/app/tools/framejam-bridge.mjs` |
 | TC-0253 | P0 | Cầu nối ghi đủ 5 năng lực cốt lõi của FrameJam v7 | file | `sokinl-ai/app/tools/framejam-bridge.mjs` |
 | TC-0254 | P0 | Cầu nối nạp catalog từ bundle trong repo trước khi đọc đĩa | file | `sokinl-ai/app/tools/framejam-bridge.mjs` |
 | TC-0255 | P0 | URL cục bộ của FrameJam mặc định trỏ cổng 2400 | file | `sokinl-ai/app/tools/framejam-bridge.mjs` |
@@ -461,7 +461,7 @@ Mẫu 10 tiêu chí của một kit (chi tiết đầy đủ nằm trong tệp n
 | TC-0840 | P0 | error-map phân loại đúng cả 18 mã và bảng mẫu không lệch | cli | `sokinl-ai/app/error-map.mjs` |
 | TC-0841 | P0 | Bộ test error-map xanh toàn bộ | test | `sokinl-ai/app/error-map.test.mjs` |
 | TC-0764 | P1 | API preflight trả ok true khi studio đang chạy | http | `sokinl-ai/app/server.mjs` |
-| TC-0765 | P1 | envFor bơm model Cloud DeepSeek V4.1 Flash cho tiến trình con | file | `sokinl-ai/app/preflight.mjs` |
+| TC-0765 | P1 | preflight ghim model DeepSeek V4.1 Flash, gỡ biến Cloud LLM cũ khỏi tiến trình con | file | `sokinl-ai/app/preflight.mjs` |
 | TC-0766 | P1 | Preflight đọc CMD_API_KEY từ tệp .agents/state/cmdcode.env | file | `sokinl-ai/app/preflight.mjs` |
 | TC-0767 | P1 | Preflight chỉ đạt khi mọi check bắt buộc ok, optional và keys được bỏ qua | file | `sokinl-ai/app/preflight.mjs` |
 | TC-0768 | P1 | Preflight có gợi ý cài ImageMagick khi thiếu magick | file | `sokinl-ai/app/preflight.mjs` |
@@ -504,7 +504,7 @@ Mẫu 10 tiêu chí của một kit (chi tiết đầy đủ nằm trong tệp n
 | TC-0847 | P1 | error-map có mã no_artifact cho trường hợp xong mà thiếu video | file | `sokinl-ai/app/error-map.mjs` |
 | TC-0769 | P2 | Preflight gợi ý warm cache HyperFrames đúng phiên bản 0.8.75 | file | `sokinl-ai/app/preflight.mjs` |
 | TC-0770 | P2 | Preflight CLI thoát mã 1 khi môi trường chưa đạt để cổng CI chặn | file | `sokinl-ai/app/preflight.mjs` |
-| TC-0779 | P2 | Draft tự dò cấu hình Cloud LLM trước khi gọi máy chủ ngoài | file | `sokinl-ai/app/tools/simple-draft.mjs` |
+| TC-0779 | P2 | Draft gọi LLM qua cổng chung tools/llm/gateway.mjs, không tự gọi máy chủ ngoài | file | `sokinl-ai/app/tools/simple-draft.mjs` |
 | TC-0780 | P2 | Draft có cờ DRAFT_LLM_DISABLE để chạy đường tất định khi test | file | `sokinl-ai/app/tools/simple-draft.mjs` |
 | TC-0798 | P2 | Journal list tôn trọng limit và xếp job mới nhất trước | cli | `sokinl-ai/app/job-journal.mjs` |
 | TC-0799 | P2 | Journal prune mặc định giữ 14 ngày | file | `sokinl-ai/app/job-journal.mjs` |
@@ -541,15 +541,15 @@ Mẫu 10 tiêu chí của một kit (chi tiết đầy đủ nằm trong tệp n
 | TC-0864 | P0 | studio-3d-live.js của studio tải được | http | `sokinl-ai/web/studio-3d-live.js` |
 | TC-0865 | P0 | studio-3d-live.css của studio tải được | http | `sokinl-ai/web/studio-3d-live.css` |
 | TC-0866 | P0 | PRODUCT.md có schema impeccable để nạp ngữ cảnh thiết kế | file | `sokinl-ai/PRODUCT.md` |
-| TC-0867 | P1 | báo cáo contrast ghi nhận 79 kit PASS | node | `sokinl-ai/docs/KIT-STYLE-CONTRAST.json` |
-| TC-0868 | P1 | báo cáo contrast ghi nhận 12 kit STYLE-BROKEN | node | `sokinl-ai/docs/KIT-STYLE-CONTRAST.json` |
-| TC-0869 | P1 | báo cáo contrast ghi nhận 3 kit vốn đã hỏng trước khi áp style | node | `sokinl-ai/docs/KIT-STYLE-CONTRAST.json` |
-| TC-0870 | P1 | báo cáo contrast ghi nhận 39 vi phạm tương phản chữ | node | `sokinl-ai/docs/KIT-STYLE-CONTRAST.json` |
+| TC-0867 | P1 | báo cáo contrast ghi số kit PASS khớp số dòng verdict PASS | node | `sokinl-ai/docs/KIT-STYLE-CONTRAST.json` |
+| TC-0868 | P1 | báo cáo contrast ghi số kit STYLE-BROKEN khớp số dòng cùng verdict | node | `sokinl-ai/docs/KIT-STYLE-CONTRAST.json` |
+| TC-0869 | P1 | báo cáo contrast ghi số kit hỏng sẵn khớp số dòng ALREADY-BROKEN | node | `sokinl-ai/docs/KIT-STYLE-CONTRAST.json` |
+| TC-0870 | P1 | báo cáo contrast cộng đúng tổng vi phạm chữ từ từng dòng đo | node | `sokinl-ai/docs/KIT-STYLE-CONTRAST.json` |
 | TC-0871 | P1 | báo cáo contrast phủ 104 dòng đo của hai style | node | `sokinl-ai/docs/KIT-STYLE-CONTRAST.json` |
 | TC-0872 | P1 | báo cáo contrast đo đúng 52 kit khác nhau trên hai style | node | `sokinl-ai/docs/KIT-STYLE-CONTRAST.json` |
 | TC-0873 | P1 | báo cáo contrast dùng ngưỡng WCAG 4.5 và 3 | node | `sokinl-ai/docs/KIT-STYLE-CONTRAST.json` |
 | TC-0874 | P1 | báo cáo contrast đo trên cặp style midnight-launch và mono-changelog | node | `sokinl-ai/docs/KIT-STYLE-CONTRAST.json` |
-| TC-0875 | P1 | báo cáo contrast không có kit biến mất hay surface kẹt | node | `sokinl-ai/docs/KIT-STYLE-CONTRAST.json` |
+| TC-0875 | P1 | báo cáo contrast không có kit biến mất, surface kẹt hay kit chưa đo | node | `sokinl-ai/docs/KIT-STYLE-CONTRAST.json` |
 | TC-0876 | P1 | báo cáo contrast còn trong hạn cache 24 giờ | node | `sokinl-ai/docs/KIT-STYLE-CONTRAST.json` |
 | TC-0877 | P1 | báo cáo pixel phủ đủ 52 kit | node | `sokinl-ai/docs/KIT-STYLE-PIXELS.json` |
 | TC-0878 | P1 | báo cáo pixel ghi nhận 49 kit PASS | node | `sokinl-ai/docs/KIT-STYLE-PIXELS.json` |
@@ -565,7 +565,7 @@ Mẫu 10 tiêu chí của một kit (chi tiết đầy đủ nằm trong tệp n
 | TC-0888 | P1 | trang index.html có meta description | file | `sokinl-ai/web/index.html` |
 | TC-0889 | P1 | trang index.html có label gắn với ô nhập | file | `sokinl-ai/web/index.html` |
 | TC-0890 | P1 | ô chọn tệp của index có role button, tabindex và nhãn | compose | `sokinl-ai/web/index.html` |
-| TC-0891 | P1 | trang index.html có mười nhãn aria-label | file | `sokinl-ai/web/index.html` |
+| TC-0891 | P1 | trang index.html có mười một nhãn aria-label (đo 09/12) | file | `sokinl-ai/web/index.html` |
 | TC-0892 | P1 | studio intake có nút build id wsBuild | file | `sokinl-ai/web/studio-3d-live.js` |
 | TC-0893 | P1 | studio js có nhãn aria-label cho nút và ô nhập | file | `sokinl-ai/web/studio-3d-live.js` |
 | TC-0894 | P1 | studio js có vùng thông báo aria-live | file | `sokinl-ai/web/studio-3d-live.js` |
@@ -593,11 +593,11 @@ Mẫu 10 tiêu chí của một kit (chi tiết đầy đủ nằm trong tệp n
 | TC-0916 | P2 | trang index có tiêu đề title không rỗng | file | `sokinl-ai/web/index.html` |
 | TC-0917 | P2 | trang studio có tiêu đề title không rỗng | file | `sokinl-ai/web/studio-3d-live.html` |
 | TC-0918 | P2 | trang index không dùng onclick nội tuyến | file | `sokinl-ai/web/index.html` |
-| TC-0919 | P2 | ảnh duy nhất của trang index có alt | file | `sokinl-ai/web/index.html` |
+| TC-0919 | P2 | mọi ảnh của trang index đều có alt | file | `sokinl-ai/web/index.html` |
 | TC-0920 | P2 | simple css có media query theo min-width | file | `sokinl-ai/web/simple.css` |
 | TC-0921 | P2 | studio css có media query theo min-width | file | `sokinl-ai/web/studio-3d-live.css` |
 | TC-0922 | P2 | simple css cho dải chip cuộn ngang trên máy nhỏ | file | `sokinl-ai/web/simple.css` |
-| TC-0923 | P2 | studio css cho dải gợi ý cuộn ngang trên máy nhỏ | file | `sokinl-ai/web/studio-3d-live.css` |
+| TC-0923 | P2 | studio css cho dải gợi ý xuống dòng trên máy nhỏ, không tràn ngang | file | `sokinl-ai/web/studio-3d-live.css` |
 | TC-0924 | P2 | thanh điều hướng của index có nhãn tiếng Việt | file | `sokinl-ai/web/index.html` |
 | TC-0925 | P2 | manifest khai báo hướng màn hình any cho thiết bị xoay | http | `sokinl-ai/web/manifest.json` |
 | TC-0926 | P2 | trang advanced.html tải được | http | `sokinl-ai/web/advanced.html` |
@@ -691,86 +691,43 @@ Khối này do máy sinh từ `sokinl-ai/data/qc-signoff.json`. Sửa tay sẽ b
 
 | Hạng mục | Giá trị |
 |---|---|
-| Thời điểm chạy | 2026-11-08T15:42:48.498Z |
+| Thời điểm chạy | 2026-12-09T01:08:35.555Z |
 | Chế độ | mặc định (dùng cache có dấu thời điểm) |
-| Git HEAD | `183a1d7` |
-| Điểm | **942 / 1000** |
-| PASS / FAIL / N/A | 942 / 58 / 0 |
+| Git HEAD | `be127dd` |
+| Điểm | **985 / 1000** |
+| PASS / FAIL / N/A | 985 / 15 / 0 |
 | N/A đã duyệt | không có |
-| P0 fail | 28 |
+| P0 fail | 7 |
 | Ngưỡng | ≥ 985 điểm và 0 P0 fail |
 | **KẾT LUẬN** | **KHÔNG ĐẠT** |
 
 | Nhóm | PASS | FAIL | N/A |
 |---|---|---|---|
 | A | 90 | 0 | 0 |
-| B | 82 | 8 | 0 |
-| C | 69 | 1 | 0 |
+| B | 87 | 3 | 0 |
+| C | 70 | 0 | 0 |
 | D | 98 | 2 | 0 |
-| E | 373 | 37 | 0 |
-| F | 89 | 1 | 0 |
-| G | 73 | 7 | 0 |
-| H | 68 | 2 | 0 |
+| E | 409 | 1 | 0 |
+| F | 87 | 3 | 0 |
+| G | 75 | 5 | 0 |
+| H | 69 | 1 | 0 |
 
-### Tiêu chí FAIL (58)
+### Tiêu chí FAIL (15)
 
-- `TC-0102` (P2) GET /api/mcp không rò rỉ đường dẫn tuyệt đối của máy chủ — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
 - `TC-0137` (P1) studio_create_project đóng gói project qc1000 và trả reviewId — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0171` (P2) Request thiếu method trả đúng mã -32600 theo chuẩn JSON-RPC — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0175` (P1) studio_get_feedback không rò rỉ đường dẫn tuyệt đối — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
 - `TC-0176` (P1) studio_export_user_vault không rò rỉ đường dẫn tuyệt đối — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0177` (P1) studio_import_user_vault không trả đường dẫn thư mục máy chủ — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
 - `TC-0178` (P1) Lỗi open_framejam không kèm đường dẫn tuyệt đối của project — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0179` (P1) Catalog FrameJam không rò rỉ thư mục catalog tuyệt đối — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0249` (P1) test-quickstart-rollback.mjs: intake lỗi không để project mồ côi — bằng chứng: sokinl-ai/app/tools/test-quickstart-rollback.mjs: exit 1, cần 0
-- `TC-0268` (P2) Transcript nhận word timings JSON theo hợp đồng skill v7 — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "OK"
 - `TC-0308` (P2) Mọi project thật đã render MP4 đều có lịch sử version — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "OK"
-- `TC-0385` (P0) Kit option-compare: G3 có video mẫu mp4 và qc.json cùng nhánh — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0395` (P0) Kit explainer: G3 có video mẫu mp4 và qc.json cùng nhánh — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0416` (P1) Kit profile-intro: giọng mặc định là voice id có thật — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0426` (P1) Kit english-learning: giọng mặc định là voice id có thật — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0435` (P0) Kit big-canvas: G3 có video mẫu mp4 và qc.json cùng nhánh — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0456` (P1) Kit property: giọng mặc định là voice id có thật — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0475` (P0) Kit kinetic-type: G3 có video mẫu mp4 và qc.json cùng nhánh — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0476` (P1) Kit kinetic-type: giọng mặc định là voice id có thật — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0495` (P0) Kit app-teardown: G3 có video mẫu mp4 và qc.json cùng nhánh — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0496` (P1) Kit app-teardown: giọng mặc định là voice id có thật — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0506` (P1) Kit website-build-reel: giọng mặc định là voice id có thật — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
+- `TC-0318` (P0) Bản snapshot video nằm trong thư mục review và versions — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "OK"
 - `TC-0515` (P0) Kit footage-bum: G3 có video mẫu mp4 và qc.json cùng nhánh — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0516` (P1) Kit footage-bum: giọng mặc định là voice id có thật — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0526` (P1) Kit unboxing: giọng mặc định là voice id có thật — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0535` (P0) Kit kids-story: G3 có video mẫu mp4 và qc.json cùng nhánh — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0565` (P0) Kit travel-spot: G3 có video mẫu mp4 và qc.json cùng nhánh — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0575` (P0) Kit hiring: G3 có video mẫu mp4 và qc.json cùng nhánh — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0585` (P0) Kit learning-path: G3 có video mẫu mp4 và qc.json cùng nhánh — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0595` (P0) Kit myth-busting: G3 có video mẫu mp4 và qc.json cùng nhánh — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0605` (P0) Kit product-launch: G3 có video mẫu mp4 và qc.json cùng nhánh — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0615` (P0) Kit english-listening: G3 có video mẫu mp4 và qc.json cùng nhánh — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0625` (P0) Kit system-decode: G3 có video mẫu mp4 và qc.json cùng nhánh — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0635` (P0) Kit whiteboard-draw: G3 có video mẫu mp4 và qc.json cùng nhánh — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0645` (P0) Kit beat-motion: G3 có video mẫu mp4 và qc.json cùng nhánh — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0646` (P1) Kit beat-motion: giọng mặc định là voice id có thật — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0655` (P0) Kit math-formula: G3 có video mẫu mp4 và qc.json cùng nhánh — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0665` (P0) Kit niche-explainer: G3 có video mẫu mp4 và qc.json cùng nhánh — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0675` (P0) Kit stickman-meme: G3 có video mẫu mp4 và qc.json cùng nhánh — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0676` (P1) Kit stickman-meme: giọng mặc định là voice id có thật — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0695` (P0) Kit cinematic-explain: G3 có video mẫu mp4 và qc.json cùng nhánh — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0705` (P0) Kit paper-collage: G3 có video mẫu mp4 và qc.json cùng nhánh — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0715` (P0) Kit woodcut-film: G3 có video mẫu mp4 và qc.json cùng nhánh — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0725` (P0) Kit animated-lecture: G3 có video mẫu mp4 và qc.json cùng nhánh — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0735` (P0) Kit mascot-3d: G3 có video mẫu mp4 và qc.json cùng nhánh — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0736` (P1) Kit mascot-3d: giọng mặc định là voice id có thật — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0745` (P0) Kit news-reel: G3 có video mẫu mp4 và qc.json cùng nhánh — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0755` (P0) Kit documentary: G3 có video mẫu mp4 và qc.json cùng nhánh — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
+- `TC-0834` (P0) power-gate trên gốc workspace kết luận PASS và thoát 0 — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "KẾT LUẬN: PASS"
+- `TC-0835` (P0) Báo cáo JSON của power-gate có ok true và không còn vấn đề — bằng chứng: node: exit 1 != 0
 - `TC-0836` (P1) Số lỗi GSAP trong báo cáo power-gate khớp gsap-gate đo thật — bằng chứng: node: exit 1 != 0
-- `TC-0853` (P0) báo cáo contrast không còn kit STYLE-BROKEN — bằng chứng: sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.styleBroken = 29 != 0
+- `TC-0853` (P0) báo cáo contrast không còn kit STYLE-BROKEN — bằng chứng: sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.styleBroken = 18 != 0
 - `TC-0854` (P0) báo cáo pixel không còn kit NO-EFFECT — bằng chứng: sokinl-ai/docs/KIT-STYLE-PIXELS.json: kits: verdict=""NO-EFFECT"" có 3, cần 0
-- `TC-0867` (P1) báo cáo contrast ghi nhận 79 kit PASS — bằng chứng: sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.pass = 45 != 79
-- `TC-0868` (P1) báo cáo contrast ghi nhận 12 kit STYLE-BROKEN — bằng chứng: sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.styleBroken = 29 != 12
-- `TC-0869` (P1) báo cáo contrast ghi nhận 3 kit vốn đã hỏng trước khi áp style — bằng chứng: sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.alreadyBroken = 16 != 3
-- `TC-0870` (P1) báo cáo contrast ghi nhận 39 vi phạm tương phản chữ — bằng chứng: sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.textViolations = 348 != 39
-- `TC-0875` (P1) báo cáo contrast không có kit biến mất hay surface kẹt — bằng chứng: sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.unmeasured: 6 != 0
-- `TC-0936` (P2) /health không lộ đường dẫn tuyệt đối của máy chủ — bằng chứng: /opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0
-- `TC-0961` (P1) access.mjs so sánh passcode bằng timingSafeEqual — bằng chứng: sokinl-ai/app/access.mjs: không khớp "timingSafeEqual" (0 lượt, cần ">=1")
+- `TC-0875` (P1) báo cáo contrast không có kit biến mất, surface kẹt hay kit chưa đo — bằng chứng: sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.unmeasured: 7 != 0
+- `TC-0876` (P1) báo cáo contrast còn trong hạn cache 24 giờ — bằng chứng: sokinl-ai/docs/KIT-STYLE-CONTRAST.json: generatedAt: 727.4 giờ tuổi, quá hạn 24 giờ
+- `TC-0883` (P1) báo cáo pixel còn trong hạn cache 24 giờ — bằng chứng: sokinl-ai/docs/KIT-STYLE-PIXELS.json: generatedAt: 739.0 giờ tuổi, quá hạn 24 giờ
+- `TC-0970` (P0) Có bản backup mới nhất trong vòng 24 giờ — bằng chứng: /opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0
 
 <!-- QC:SIGN-OFF:END -->

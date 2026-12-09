@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "model": "MiniMaxAI/MiniMax-M3",
+  "ms": 2740,
+  "usage": {
+    "prompt_tokens": 4332,
+    "completion_tokens": 75,
+    "total_tokens": 4407,
+    "prompt_tokens_details": {
+      "cached_tokens": 4224,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0
+    },
+    "cache_creation_input_tokens": 0
+  },
+  "verdict": {
+    "tong": "TRUOT",
+    "luat": [
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "3.5s",
+        "bang_chung": "Ảnh đồ họa với dòng chữ FOLLOW THE SIGNAL, không có mặt người nói",
+        "chac": "cao"
+      }
+    ],
+    "sua": []
+  },
+  "raw": null,
+  "error": null,
+  "nhan_la": []
+}

@@ -1,0 +1,27 @@
+#!/bin/bash
+# Executable của Mo-Brave-Agent.app — chạy khi anh double-click app trong Finder.
+# Không cần Terminal, nên không vướng lỗi "not allowed to open documents in Terminal".
+set -u
+
+HERE="$(cd "$(dirname "$0")" && pwd)"          # .../Mo-Brave-Agent.app/Contents/MacOS
+DESK="$(cd "$HERE/../../.." && pwd)"           # tools/desk
+ROOT="$(cd "$DESK/../.." && pwd)"              # gốc workspace
+LOG="$ROOT/tmp/desk/launch-app.log"
+
+mkdir -p "$ROOT/tmp/desk/out"
+exec >>"$LOG" 2>&1
+echo
+echo "=== $(date '+%F %T') mở bằng Mo-Brave-Agent.app ==="
+
+export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+export DESK_PORT="${DESK_PORT:-9223}"
+
+bash "$DESK/launch.sh"
+
+if curl -s --max-time 2 "http://127.0.0.1:$DESK_PORT/json/version" >/dev/null 2>&1; then
+  /opt/homebrew/bin/node "$DESK/prepare-login.mjs" || echo "prepare-login lỗi, xem log này"
+else
+  echo "Brave không lên cổng $DESK_PORT. Xem $ROOT/tmp/desk/brave.log"
+fi
+
+exit 0

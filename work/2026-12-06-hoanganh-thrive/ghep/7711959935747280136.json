@@ -1,0 +1,295 @@
+{
+ "video_id": "7711959935747280136",
+ "mau_noi": [
+  {
+   "ten": "xanh la",
+   "ten_hien_thi": "xanh lá",
+   "ten_noi": "Xanh lá",
+   "chu_goc": "Xanh",
+   "t_noi": 0.0,
+   "t_ket": 0.38,
+   "cau": "Xanh lá dừng kết hợp với xanh lá nhật đới, trông khá đẹp đúng không?",
+   "cach": "cum2",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "xanh la",
+   "ten_hien_thi": "xanh lá",
+   "ten_noi": "xanh lá nhật",
+   "chu_goc": "xanh",
+   "t_noi": 1.2,
+   "t_ket": 1.34,
+   "cau": "Xanh lá dừng kết hợp với xanh lá nhật đới, trông khá đẹp đúng không?",
+   "cach": "cum3",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "cam bi ngo",
+   "ten_hien_thi": "cam bí ngô",
+   "ten_noi": "cam bí ngô",
+   "chu_goc": "cam",
+   "t_noi": 3.44,
+   "t_ket": 3.66,
+   "cau": "Thêm một chút cam bí ngô, lập tức toàn bộ website trở nên sống động hơn",
+   "cach": "cum3",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "xanh ai cap",
+   "ten_hien_thi": "xanh ai cập",
+   "ten_noi": "Xanh ái cập",
+   "chu_goc": "Xanh",
+   "t_noi": 5.96,
+   "t_ket": 6.4,
+   "cau": "Xanh ái cập kết hợp với xanh đá, vốn đã là một sự kết hợp hài hỏa",
+   "cach": "cum3",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "xanh",
+   "ten_hien_thi": "xanh",
+   "ten_noi": "xanh",
+   "chu_goc": "xanh",
+   "t_noi": 7.2,
+   "t_ket": 7.38,
+   "cau": "Xanh ái cập kết hợp với xanh đá, vốn đã là một sự kết hợp hài hỏa",
+   "cach": "goc",
+   "sua_chinh_ta": false
+  },
+  {
+   "ten": "do scarlet",
+   "ten_hien_thi": "đỏ scarlet",
+   "ten_noi": "đỏ scarlet",
+   "chu_goc": "đỏ",
+   "t_noi": 10.2,
+   "t_ket": 10.38,
+   "cau": "nhưng chỉ cần thêm một chút đỏ scarlet và ngay lập tức bạn biết nên tập trung vào đâu",
+   "cach": "cum2",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "den than",
+   "ten_hien_thi": "đen than",
+   "ten_noi": "Đen tuyền",
+   "chu_goc": "Đen",
+   "t_noi": 12.74,
+   "t_ket": 13.08,
+   "cau": "Đen tuyền kết hợp với tràn sáng, trông sạch sẽ nhưng mà hơi đơn điệu",
+   "cach": "cum2",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "trang sang",
+   "ten_hien_thi": "trắng sáng",
+   "ten_noi": "tràn sáng",
+   "chu_goc": "tràn",
+   "t_noi": 13.86,
+   "t_ket": 14.0,
+   "cau": "Đen tuyền kết hợp với tràn sáng, trông sạch sẽ nhưng mà hơi đơn điệu",
+   "cach": "nghe-sai",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "hong sakura",
+   "ten_hien_thi": "hồng sakura",
+   "ten_noi": "hồng sakura",
+   "chu_goc": "hồng",
+   "t_noi": 16.8,
+   "t_ket": 17.02,
+   "cau": "Chỉ cần thêm một chút hồng sakura, website bỗng trở nên nổi bật hơn hẳn",
+   "cach": "cum2",
+   "sua_chinh_ta": true
+  }
+ ],
+ "bo": [
+  {
+   "video_id": "7711959935747280136",
+   "bo_goc": 1,
+   "thu_tu": 1,
+   "t_bat_dau": 0.25,
+   "t_ket_thuc": 5.75,
+   "so_the": 3,
+   "tap_hex": [
+    "#012B1D",
+    "#01B36C",
+    "#FF6A1F"
+   ],
+   "ten_mau": [
+    "xanh lá",
+    "xanh lá",
+    "cam bí ngô"
+   ],
+   "mau": [
+    {
+     "hex": "#012B1D",
+     "nguon": "ocr",
+     "do_tin_cay": 0.76,
+     "mau_pixel": "#002A1C",
+     "t_hien": 0.25,
+     "hang": 0,
+     "cot": 0,
+     "khung_bang_chung": "bang-chung/7711959935747280136/bo1-o00-t00.25.png",
+     "ten_noi": "xanh lá",
+     "vai_tro": "nen"
+    },
+    {
+     "hex": "#01B36C",
+     "nguon": "ocr",
+     "do_tin_cay": 0.7,
+     "mau_pixel": "#02B26D",
+     "t_hien": 1.25,
+     "hang": 0,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7711959935747280136/bo1-o01-t00.25.png",
+     "ten_noi": "xanh lá",
+     "vai_tro": "chu"
+    },
+    {
+     "hex": "#FF6A1F",
+     "nguon": "ocr",
+     "do_tin_cay": 0.76,
+     "mau_pixel": "#FF6A1F",
+     "t_hien": 3.25,
+     "hang": 1,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7711959935747280136/bo1-o11-t00.25.png",
+     "ten_noi": "cam bí ngô",
+     "vai_tro": "nhan"
+    }
+   ],
+   "bang_chung": "bang-chung/7711959935747280136/bo1-t03.25.png",
+   "loi_luc_do": "Xanh lá dừng kết hợp với xanh lá nhật đới, trông khá đẹp đúng không?",
+   "the_khong_noi": [],
+   "ten_bo": "Xanh lá - Cam bí ngô",
+   "tieu_de": "Thiết kế Website của bạn đã ổn rồi nhưng chỉ cần thêm 1 màu nhấn nữa ...",
+   "ngay": ""
+  },
+  {
+   "video_id": "7711959935747280136",
+   "bo_goc": 2,
+   "thu_tu": 2,
+   "t_bat_dau": 6.25,
+   "t_ket_thuc": 12.5,
+   "so_the": 3,
+   "tap_hex": [
+    "#03203D",
+    "#639CC5",
+    "#EB2F33"
+   ],
+   "ten_mau": [
+    "xanh ai cập",
+    "xanh",
+    "đỏ scarlet"
+   ],
+   "mau": [
+    {
+     "hex": "#03203D",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#021F3D",
+     "t_hien": 6.25,
+     "hang": 0,
+     "cot": 0,
+     "khung_bang_chung": "bang-chung/7711959935747280136/bo2-o00-t06.25.png",
+     "ten_noi": "xanh ai cập",
+     "vai_tro": "nen"
+    },
+    {
+     "hex": "#639CC5",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#629BC5",
+     "t_hien": 7.25,
+     "hang": 0,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7711959935747280136/bo2-o01-t06.25.png",
+     "ten_noi": "xanh",
+     "vai_tro": "chu"
+    },
+    {
+     "hex": "#EB2F33",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#EC2E33",
+     "t_hien": 10.25,
+     "hang": 1,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7711959935747280136/bo2-o11-t06.25.png",
+     "ten_noi": "đỏ scarlet",
+     "vai_tro": "nhan"
+    }
+   ],
+   "bang_chung": "bang-chung/7711959935747280136/bo2-t10.25.png",
+   "loi_luc_do": "Xanh ái cập kết hợp với xanh đá, vốn đã là một sự kết hợp hài hỏa",
+   "the_khong_noi": [],
+   "ten_bo": "Xanh ai cập - Xanh - Đỏ scarlet",
+   "tieu_de": "Thiết kế Website của bạn đã ổn rồi nhưng chỉ cần thêm 1 màu nhấn nữa ...",
+   "ngay": ""
+  },
+  {
+   "video_id": "7711959935747280136",
+   "bo_goc": 3,
+   "thu_tu": 3,
+   "t_bat_dau": 12.75,
+   "t_ket_thuc": 19.0,
+   "so_the": 3,
+   "tap_hex": [
+    "#000002",
+    "#FA0980",
+    "#FEFEFE"
+   ],
+   "ten_mau": [
+    "đen than",
+    "trắng sáng",
+    "hồng sakura"
+   ],
+   "mau": [
+    {
+     "hex": "#000002",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#000002",
+     "t_hien": 12.75,
+     "hang": 0,
+     "cot": 0,
+     "khung_bang_chung": "bang-chung/7711959935747280136/bo3-o00-t12.75.png",
+     "ten_noi": "đen than",
+     "vai_tro": "nen"
+    },
+    {
+     "hex": "#FEFEFE",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#FEFEFE",
+     "t_hien": 14.0,
+     "hang": 0,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7711959935747280136/bo3-o01-t12.75.png",
+     "ten_noi": "trắng sáng",
+     "vai_tro": "chu"
+    },
+    {
+     "hex": "#FA0980",
+     "nguon": "ocr",
+     "do_tin_cay": 0.9,
+     "mau_pixel": "#FB0880",
+     "t_hien": 16.75,
+     "hang": 1,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7711959935747280136/bo3-o11-t12.75.png",
+     "ten_noi": "hồng sakura",
+     "vai_tro": "nhan"
+    }
+   ],
+   "bang_chung": "bang-chung/7711959935747280136/bo3-t16.75.png",
+   "loi_luc_do": "Đen tuyền kết hợp với tràn sáng, trông sạch sẽ nhưng mà hơi đơn điệu",
+   "the_khong_noi": [],
+   "ten_bo": "Đen than - Trắng sáng - Hồng sakura",
+   "tieu_de": "Thiết kế Website của bạn đã ổn rồi nhưng chỉ cần thêm 1 màu nhấn nữa ...",
+   "ngay": ""
+  }
+ ],
+ "the_khong_noi": [],
+ "thieu_the": [],
+ "lech_hue": []
+}

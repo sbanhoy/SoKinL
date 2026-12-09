@@ -1,0 +1,11 @@
+{
+  "kind": "youtube#videoListResponse",
+  "etag": "fixture-videos-1",
+  "pageInfo": { "totalResults": 4, "resultsPerPage": 4 },
+  "items": [
+    { "kind": "youtube#video", "id": "AAAAAAAAAAA", "statistics": { "viewCount": "120345", "likeCount": "900" } },
+    { "kind": "youtube#video", "id": "BBBBBBBBBBB", "statistics": { "viewCount": "950000" } },
+    { "kind": "youtube#video", "id": "CCCCCCCCCCC", "statistics": { "likeCount": "3" } },
+    { "kind": "youtube#video", "id": "DDDDDDDDDDD", "statistics": { "viewCount": "43000" } }
+  ]
+}

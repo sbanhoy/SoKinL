@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "model": "MiniMaxAI/MiniMax-M3",
+  "ms": 3247,
+  "usage": {
+    "prompt_tokens": 4404,
+    "completion_tokens": 116,
+    "total_tokens": 4520,
+    "prompt_tokens_details": {
+      "cached_tokens": 128,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0
+    },
+    "cache_creation_input_tokens": 0
+  },
+  "verdict": {
+    "tong": "TRUOT",
+    "luat": [
+      {
+        "id": "khac",
+        "o": "47.5s,48.0s,48.5s,49.0s,49.5s,50.0s,50.5s,51.0s,51.5s",
+        "ket_qua": "truot",
+        "bang_chung": "Các ô chỉ hiển thị thẻ đồ họa, chữ và thanh tiến độ",
+        "chac": "cao"
+      }
+    ],
+    "sua": []
+  },
+  "raw": null,
+  "error": null,
+  "nhan_la": []
+}

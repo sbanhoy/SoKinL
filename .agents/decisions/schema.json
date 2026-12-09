@@ -1,0 +1,52 @@
+{
+  "mo_ta": "Phiếu quyết định của bộ não (P2.2 plan sokinl-tu-chay): options cố định theo loai, risk do máy tính, quyền theo bậc R0-R3b. Sửa file này là đổi luật của mọi phiếu.",
+  "version": 1,
+  "risk_thu_tu": ["R0", "R1", "R2", "R3a", "R3b"],
+  "nguoi_tao": ["tick", "dsh-truc-ca", "team", "run-task", "chi-huy", "anh"],
+  "nguoi_quyet": ["tick", "dsh-truc-ca", "team", "fable", "anh"],
+  "lua_chon_an_toan": ["hoan", "chuyen-anh"],
+  "quyen": {
+    "R0": ["tick", "dsh-truc-ca", "team", "fable", "anh"],
+    "R1": ["dsh-truc-ca", "team", "fable", "anh"],
+    "R2": ["team", "fable", "anh"],
+    "R3a": ["team", "fable", "anh"],
+    "R3b": ["anh"]
+  },
+  "quyen_rieng": { "duyet-dang": ["fable", "anh"] },
+  "hanh_dong": {
+    "hoan": { "risk": "R0" }, "chuyen-anh": { "risk": "R0" },
+    "giao-lai-task-hep-hon": { "risk": "R1" }, "giao-task": { "risk": "R1" },
+    "dang": { "risk": "R3a" }, "xoa": { "risk": "R3a" }, "restart": { "risk": "R3a" }, "push": { "risk": "R3a" },
+    "dong": { "risk": "R2" },
+    "noi-M1208-TAP1": { "risk": "R1" },
+    "noi-M1208-O40": { "risk": "R1" },
+    "noi-M1208-DRIVE": { "risk": "R1" },
+    "noi-M1208-NHANAI": { "risk": "R1" },
+    "noi-M1208-TREND": { "risk": "R1" },
+    "noi-M1208-LONG16": { "risk": "R1" },
+    "noi-M2412-NIGHT10": { "risk": "R1" },
+    "noi-M2412-4X4": { "risk": "R1" },
+    "noi-M-NEN": { "risk": "R1" }
+  },
+  "duong_dan": {
+    "cam": ["skills/minimal-talking-head/**", "sokinl-ai/**", ".agents/config/**", "**/.env*", "**/secrets*", "**/*.pem", "**/*.key"],
+    "r3b": ["AGENTS.md", ".agents/PROTOCOL.md", "**/*.plist", ".git/**"],
+    "allow": ["tools/**", "docs/**", "map/**", "content-kit/**", "out/**", "tmp/**", ".agents/tasks/**", ".agents/night-queue/**", ".agents/runs/**", ".agents/roles/**", "AGENTS.md", ".agents/PROTOCOL.md"]
+  },
+  "loai": {
+    "fail2": { "options": ["giao-lai-task-hep-hon", "hoan", "chuyen-anh"],
+      "tham_so": { "task": { "kieu": "task", "bat_buoc": true, "ton_tai": true } } },
+    "giao-task": { "options": ["giao-task", "hoan", "chuyen-anh"],
+      "tham_so": { "task": { "kieu": "task", "bat_buoc": true }, "duong_dan": { "kieu": "duong_dan[]", "bat_buoc": true } } },
+    "duyet-dang": { "options": ["dang", "hoan", "chuyen-anh"],
+      "tham_so": { "video_id": { "kieu": "regex", "mau": "^[A-Za-z0-9_-]{11}$", "bat_buoc": true } } },
+    "xoa-backup": { "options": ["xoa", "hoan", "chuyen-anh"],
+      "tham_so": { "duong_dan": { "kieu": "duong_dan[]", "bat_buoc": true, "allow": [".agents/backup/**"] } } },
+    "restart-dich-vu": { "options": ["restart", "hoan", "chuyen-anh"],
+      "tham_so": { "label": { "kieu": "enum", "gia_tri": ["com.sokinl.studio", "com.sokinl.house", "com.sokinl.dsh-web", "com.sokinl.sre-daemon"], "bat_buoc": true } } },
+    "git-push-feat": { "options": ["push", "hoan", "chuyen-anh"],
+      "tham_so": { "nhanh": { "kieu": "regex", "mau": "^feat/[a-z0-9][a-z0-9._/-]{0,80}$", "bat_buoc": true } } },
+    "don-plan": { "options": ["dong", "noi-M1208-TAP1", "noi-M1208-O40", "noi-M1208-DRIVE", "noi-M1208-NHANAI", "noi-M1208-TREND", "noi-M1208-LONG16", "noi-M2412-NIGHT10", "noi-M2412-4X4", "noi-M-NEN", "hoan", "chuyen-anh"],
+      "tham_so": { "plan": { "kieu": "regex", "mau": "^[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9-]{1,80}$", "bat_buoc": true } } }
+  }
+}

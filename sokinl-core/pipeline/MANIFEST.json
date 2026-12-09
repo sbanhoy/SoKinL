@@ -1,0 +1,393 @@
+{
+ "version": "1",
+ "generatedAt": "2026-11-25T12:36:40.687Z",
+ "files": [
+  {
+   "name": "render-and-verify.mjs",
+   "role": "family",
+   "baseSha": "094ae6b6189946a4519bd895999727ca00d820a8507c653c4e37530a4cc05e36",
+   "sha": "8e21c0912e5bfac075a01739ce367d17f9f88bae5d66ffeecded9771d9e32b2e",
+   "baseLfSha": "51779f88e6ed16bbe30f176a46e2c04ae3ba1b113b6671d1b55a1ab96765e12f",
+   "lines": 104,
+   "merged": [
+    "4181c3c5"
+   ],
+   "mergeNotes": "Gộp bugfix đường dẫn tương đối trong data/render-report.json từ 4181c3c5 (big-canvas): project chép sang máy khác vẫn đọc được. Không lấy aca1ec60 (engine Remotion khác hợp đồng).",
+   "from": "/Users/luongthanhvanlong/.claude/skills/agentvid-motion-farm-market-9x16",
+   "basePath": "scripts/render-and-verify.mjs",
+   "targets": [
+    "scripts/render-and-verify.mjs"
+   ]
+  },
+  {
+   "name": "snapshot-scenes.mjs",
+   "role": "family",
+   "baseSha": "a0860acc5f99d35213467ba1cfb0668ef3ebfe2a9ca09c565be6eb702caa061a",
+   "sha": "920e89aa9d7a5299bdd895f03838d2ee426809ef0c3d284f306a096b70cfa74a",
+   "baseLfSha": "920e89aa9d7a5299bdd895f03838d2ee426809ef0c3d284f306a096b70cfa74a",
+   "lines": 29,
+   "merged": [],
+   "mergeNotes": "Giữ nguyên bản chuẩn; chỉ chuẩn hoá CRLF→LF.",
+   "from": "/Users/luongthanhvanlong/.claude/skills/agentvid-motion-farm-market-9x16",
+   "basePath": "scripts/snapshot-scenes.mjs",
+   "targets": [
+    "scripts/snapshot-scenes.mjs"
+   ]
+  },
+  {
+   "name": "build-timeline.mjs",
+   "role": "family",
+   "baseSha": "7cb0d1dba53c4dddfd8842f59ce043341f5130cc76b85288da05e1c48f94b8a6",
+   "sha": "2704d49865231ae1f4aa99bf0f870b4a5e6f291379d9c8990b58cbe5bcaf6091",
+   "baseLfSha": "7cb0d1dba53c4dddfd8842f59ce043341f5130cc76b85288da05e1c48f94b8a6",
+   "lines": 175,
+   "merged": [
+    "231d87b7",
+    "33fcdbcc",
+    "a98bb75f",
+    "e349085f"
+   ],
+   "mergeNotes": "Gốc 7cb0d1db (có khối ghi duration). Thêm mode --music-only từ 231d87b7+33fcdbcc (encode kèm -t D), hook validateRecipe có điều kiện từ a98bb75f (chỉ khi project có data/recipe.json + lib/validate-recipe.mjs), và inject flow art/plan/template từ e349085f (chỉ khi project có file flow). Cờ --lenient chuyển xuống resolve-sfx-cues.",
+   "from": "/Users/luongthanhvanlong/VScode/Content Creater/kits/kit-travel-spot",
+   "basePath": "scripts/build-timeline.mjs",
+   "targets": [
+    "scripts/build-timeline.mjs"
+   ]
+  },
+  {
+   "name": "timeline-config.mjs",
+   "role": "family",
+   "baseSha": "f0cf0d9d4ba771e99b02f942f9925f54b063d735473180bced4d85c200531aed",
+   "sha": "f3c8a3aae670ffeb370765ae9ee9326bd3419739298b07a952abad53ed00f0c2",
+   "baseLfSha": "144f2ed7a601e27ce2d1bc6ed536585e651c3254ed8f19caf738abbda0c16b3c",
+   "lines": 98,
+   "merged": [
+    "a515b08a",
+    "09540fd7"
+   ],
+   "mergeNotes": "Gốc f0cf0d9d (đã có V5 soft anchor + kẹp beat 05/11). Thêm tham số override {bpm,beat0,arrangement,anchors} từ a515b08a (tech) và 09540fd7 (food-recipe); không lấy 2 bản đó vì chúng thiếu V5 fix.",
+   "from": "/Users/luongthanhvanlong/VScode/Content Creater/kits/kit-kinetic-type",
+   "basePath": "scripts/lib/timeline-config.mjs",
+   "targets": [
+    "scripts/lib/timeline-config.mjs"
+   ]
+  },
+  {
+   "name": "check-storyboard.mjs",
+   "role": "family",
+   "baseSha": "d443d223f3c7d6899f2325bfff685a3d43d9b08a6ad526b5372a8c2dfc90bbeb",
+   "sha": "b86be0201c85ab8af7fc122ca821b5fc72a351c5fb8fe0d0fc9f73c363d95978",
+   "baseLfSha": "be61fa4af5044347e0ee9aff3621d6582598ef23ac6d8337721b305955800d82",
+   "lines": 142,
+   "merged": [
+    "8fad9071",
+    "113e5a18"
+   ],
+   "mergeNotes": "Gộp cảnh báo transition lặp (2 cảnh liền nhau cùng transition khác none) từ 8fad9071 (tech) — 113e5a18 cùng nội dung, khác CRLF.",
+   "from": "/Users/luongthanhvanlong/.claude/skills/agentvid-motion-farm-market-9x16",
+   "basePath": "scripts/lib/check-storyboard.mjs",
+   "targets": [
+    "scripts/lib/check-storyboard.mjs"
+   ]
+  },
+  {
+   "name": "generate-voiceover.mjs",
+   "role": "family",
+   "baseSha": "64a8251d8332688bd6e9af557a11d58cfba441ecf932818a5329268fbb2b37de",
+   "sha": "09af08080082dde461135c7a661ee824449c05c78150506b22390580eda00b15",
+   "baseLfSha": "282fe48980631d8268ae5d6311713e58d0f369146c34f249c3e380bd9b40b147",
+   "lines": 153,
+   "merged": [
+    "a9b0aee8"
+   ],
+   "mergeNotes": "Gộp hook intake/framejam từ a9b0aee8 (kids-story) thành hook cấu hình: chỉ chạy khi có data/intake.json, bridge nằm ngoài lõi nên tìm mới nạp, thiếu thì bỏ qua và đọc script.json.",
+   "from": "/Users/luongthanhvanlong/.claude/skills/agentvid-motion-farm-market-9x16",
+   "basePath": "scripts/generate-voiceover.mjs",
+   "targets": [
+    "scripts/generate-voiceover.mjs"
+   ]
+  },
+  {
+   "name": "inject-timing.mjs",
+   "role": "family",
+   "baseSha": "386ce6cd57687a874910d20f24ea3a62ba8759cf9ff0ce62c5fb664cbcad77eb",
+   "sha": "68868ec0ec815bbfb5fa9ce968820f51235ba43b0381e7d03208cbd887773a57",
+   "baseLfSha": "fc80c6f3129210c0ee34c9a40cf7b6fd88e0859dc30faeaa0e3271f27e6ce4f2",
+   "lines": 62,
+   "merged": [
+    "ced0e855"
+   ],
+   "mergeNotes": "Gộp inject FLOW_ART/FLOW_PLAN/KIT_TEMPLATE_FILE từ ced0e855 (kids-story) thành tham số tuỳ chọn flow; không truyền flow thì index.html không đổi.",
+   "from": "/Users/luongthanhvanlong/.claude/skills/agentvid-motion-farm-market-9x16",
+   "basePath": "scripts/lib/inject-timing.mjs",
+   "targets": [
+    "scripts/lib/inject-timing.mjs"
+   ]
+  },
+  {
+   "name": "match-script-words.mjs",
+   "role": "family",
+   "baseSha": "186c28c7088a209f14074f36705adcb26b9cc3a1edd4a442e89abdd6dfe226c7",
+   "sha": "b27972b18e2f08af7727cc6d66e45197cfe472e293da1f9b2f5aaad1f338624b",
+   "baseLfSha": "b27972b18e2f08af7727cc6d66e45197cfe472e293da1f9b2f5aaad1f338624b",
+   "lines": 173,
+   "merged": [],
+   "mergeNotes": "Giữ nguyên bản chuẩn; chỉ chuẩn hoá CRLF→LF.",
+   "from": "/Users/luongthanhvanlong/.claude/skills/agentvid-motion-farm-market-9x16",
+   "basePath": "scripts/lib/match-script-words.mjs",
+   "targets": [
+    "scripts/lib/match-script-words.mjs"
+   ]
+  },
+  {
+   "name": "project-io.mjs",
+   "role": "family",
+   "baseSha": "4dfc9d624b8d22bbe637dcd5d0e0e717898d9c52c80c0604bb2d0206fa013442",
+   "sha": "3cf2016dd5ea72f5725d538ac60c04e97e14e5ce7ecdfb22559631be7e197084",
+   "baseLfSha": "3fa7d87165a32b046d352dbc4aceb95bd1174b74e0fdf2bf0514d8fc15379c52",
+   "lines": 119,
+   "merged": [
+    "bc4b85bf"
+   ],
+   "mergeNotes": "Gộp bugfix spokenText nhận string và trả \"\" khi thiếu say/text từ bc4b85bf (food-recipe), tránh crash khi line không phải object.",
+   "from": "/Users/luongthanhvanlong/.claude/skills/agentvid-motion-farm-market-9x16",
+   "basePath": "scripts/lib/project-io.mjs",
+   "targets": [
+    "scripts/lib/project-io.mjs"
+   ]
+  },
+  {
+   "name": "resolve-sfx-cues.mjs",
+   "role": "family",
+   "baseSha": "571d2fc4d0bd2f1a7eb7b1bd2d2e54285950c39bd264230b9b454da21e02acb7",
+   "sha": "a59184da300a84102963d8584973e40e62d70131f230dbad28f11b74138b53ec",
+   "baseLfSha": "e24e2c160fcd66ee4e6976cb6003be32b24406983de3667a24743e99609b6cd3",
+   "lines": 48,
+   "merged": [
+    "fc204fed"
+   ],
+   "mergeNotes": "Gộp fallback khoan dung từ fc204fed (kids-story) thành cờ --lenient / {lenient}; mặc định vẫn throw để không giấu lỗi data.",
+   "from": "/Users/luongthanhvanlong/.claude/skills/agentvid-motion-farm-market-9x16",
+   "basePath": "scripts/lib/resolve-sfx-cues.mjs",
+   "targets": [
+    "scripts/lib/resolve-sfx-cues.mjs"
+   ]
+  },
+  {
+   "name": "schedule-voice-lines.mjs",
+   "role": "family",
+   "baseSha": "deb03a0d4c67c953a7b250930ee7229110a372c1ffaccd6d121bb518274e013f",
+   "sha": "deb03a0d4c67c953a7b250930ee7229110a372c1ffaccd6d121bb518274e013f",
+   "baseLfSha": "deb03a0d4c67c953a7b250930ee7229110a372c1ffaccd6d121bb518274e013f",
+   "lines": 93,
+   "merged": [],
+   "mergeNotes": "Giữ nguyên bản chuẩn; chỉ chuẩn hoá CRLF→LF.",
+   "from": "/Users/luongthanhvanlong/VScode/Content Creater/kits/kit-kinetic-type",
+   "basePath": "scripts/lib/schedule-voice-lines.mjs",
+   "targets": [
+    "scripts/lib/schedule-voice-lines.mjs"
+   ]
+  },
+  {
+   "name": "tts-engines.mjs",
+   "role": "family",
+   "baseSha": "4b8e86b21669b4b05f39bc3a5bbea687c27691a3da2203eb0e05065f726b88f0",
+   "sha": "e52baf56cbb471577d5b9526ea2fc6fdc8df9da4c3ae0c5b3b7a09ef269b4a55",
+   "baseLfSha": "4b8e86b21669b4b05f39bc3a5bbea687c27691a3da2203eb0e05065f726b88f0",
+   "lines": 68,
+   "merged": [
+    "0d5a171e"
+   ],
+   "mergeNotes": "Gộp engine macsay (macOS say, offline) + mkdir vo/ trước khi ghi từ 0d5a171e (english-listening); không phá engine cũ.",
+   "from": "/Users/luongthanhvanlong/.claude/skills/agentvid-motion-farm-market-9x16",
+   "basePath": "scripts/lib/tts-engines.mjs",
+   "targets": [
+    "scripts/lib/tts-engines.mjs"
+   ]
+  },
+  {
+   "name": "vieneu-env.mjs",
+   "role": "family",
+   "baseSha": "32b38edd37d800418d9cf00e4cc979a42667355aaafa2bbe8bfa793e18085dc2",
+   "sha": "32b38edd37d800418d9cf00e4cc979a42667355aaafa2bbe8bfa793e18085dc2",
+   "baseLfSha": "32b38edd37d800418d9cf00e4cc979a42667355aaafa2bbe8bfa793e18085dc2",
+   "lines": 14,
+   "merged": [],
+   "mergeNotes": "Giữ nguyên bản chuẩn; chỉ chuẩn hoá CRLF→LF.",
+   "from": "/Users/luongthanhvanlong/.claude/skills/agentvid-motion-farm-market-9x16",
+   "basePath": "scripts/lib/vieneu-env.mjs",
+   "targets": [
+    "scripts/lib/vieneu-env.mjs"
+   ]
+  },
+  {
+   "name": "align-voiceover.mjs",
+   "role": "family",
+   "baseSha": "c0d368a03481b5e27dbb94d79767eee4c4a55fafc3edbe6eaeb8a25315473014",
+   "sha": "f16d37631436900bc2509b032a094b735a73bc64bf0c4f357e0a8fe62faf96f3",
+   "baseLfSha": "e6559bf83cf9a4145caaae2e76a57f75d2e833f9690eeaf0b043de0e95b0464c",
+   "lines": 54,
+   "merged": [
+    "p11-no-words-20261124"
+   ],
+   "mergeNotes": "P11 (53e18f7, phiên Claude Mac 24/11): nghe 0 chữ nhưng audio có tiếng thì chia đều mốc câu + cảnh báo thay vì dừng; im lặng thật vẫn dừng (lib/no-words-policy.mjs).",
+   "from": "/Users/luongthanhvanlong/.claude/skills/agentvid-motion-farm-market-9x16",
+   "basePath": "scripts/align-voiceover.mjs",
+   "targets": [
+    "scripts/align-voiceover.mjs"
+   ]
+  },
+  {
+   "name": "load-api-keys.mjs",
+   "role": "dep",
+   "path": "lib/load-api-keys.mjs",
+   "baseSha": "31cff638ce408f739fce7a287963c036019bdbc15ea65c3c859c33615394b614",
+   "sha": "31cff638ce408f739fce7a287963c036019bdbc15ea65c3c859c33615394b614",
+   "merged": [],
+   "mergeNotes": "Lấy đúng bản của kit nguồn; chuẩn hoá CRLF→LF.",
+   "from": "/Users/luongthanhvanlong/.claude/skills/agentvid-motion-farm-market-9x16/scripts/lib/load-api-keys.mjs"
+  },
+  {
+   "name": "cli-validation.mjs",
+   "role": "dep",
+   "path": "lib/cli-validation.mjs",
+   "baseSha": "0f9de9be28a36e20244a0088df09e296a3b9493759eaa993cf897bdc6114a955",
+   "sha": "0f9de9be28a36e20244a0088df09e296a3b9493759eaa993cf897bdc6114a955",
+   "merged": [],
+   "mergeNotes": "Lấy đúng bản của kit nguồn; chuẩn hoá CRLF→LF.",
+   "from": "/Users/luongthanhvanlong/.claude/skills/agentvid-motion-farm-market-9x16/scripts/lib/cli-validation.mjs"
+  },
+  {
+   "name": "build-captions.mjs",
+   "role": "dep",
+   "path": "lib/build-captions.mjs",
+   "baseSha": "444d97495329f77ed37800fbc22bb4fe3863328215653f5d2fce49751a551898",
+   "sha": "444d97495329f77ed37800fbc22bb4fe3863328215653f5d2fce49751a551898",
+   "merged": [],
+   "mergeNotes": "Lấy đúng bản của kit nguồn; chuẩn hoá CRLF→LF.",
+   "from": "/Users/luongthanhvanlong/VScode/Content Creater/kits/kit-travel-spot/scripts/lib/build-captions.mjs"
+  },
+  {
+   "name": "check-style-mix.mjs",
+   "role": "dep",
+   "path": "lib/check-style-mix.mjs",
+   "baseSha": "fb26653b203408f84a6e99ab62d7f3ae4a04c80b5d4d8e2978eb3321e55954ae",
+   "sha": "fb26653b203408f84a6e99ab62d7f3ae4a04c80b5d4d8e2978eb3321e55954ae",
+   "merged": [],
+   "mergeNotes": "Lấy đúng bản của kit nguồn; chuẩn hoá CRLF→LF.",
+   "from": "/Users/luongthanhvanlong/VScode/Content Creater/kits/kit-travel-spot/scripts/lib/check-style-mix.mjs"
+  },
+  {
+   "name": "render-audio-mix.mjs",
+   "role": "dep",
+   "path": "lib/render-audio-mix.mjs",
+   "baseSha": "fa6af19bc5627abba42e279cf97c3e1aab3dc284f16c8cfcc8557c31ae6f93af",
+   "sha": "debf718c928e7fddaec76a8f47dcb8220c41c8f5bc7a5e1f815a96ce33fded14",
+   "merged": [
+    "claude-sfx-fallback-20261115"
+   ],
+   "mergeNotes": "Thiếu file SFX (vd cue mặc định synth-pop ở kit chỉ có pop/swish/chime) thì pickSfx() chọn SFX cùng loại có sẵn, không có thì bỏ cue + cảnh báo, không dừng build (lỗi thật 15/11: english-listening, farm).",
+   "from": "/Users/luongthanhvanlong/VScode/Content Creater/kits/kit-travel-spot/scripts/lib/render-audio-mix.mjs"
+  },
+  {
+   "name": "audio-probe.mjs",
+   "role": "dep",
+   "path": "lib/audio-probe.mjs",
+   "baseSha": "fd3109381a1953b690c6754ad99daf7bedf1f3eb1e605dfa457f43d352789453",
+   "sha": "fd3109381a1953b690c6754ad99daf7bedf1f3eb1e605dfa457f43d352789453",
+   "merged": [],
+   "mergeNotes": "Lấy đúng bản của kit nguồn; chuẩn hoá CRLF→LF.",
+   "from": "/Users/luongthanhvanlong/.claude/skills/agentvid-motion-farm-market-9x16/scripts/lib/audio-probe.mjs"
+  },
+  {
+   "name": "recognise-words.mjs",
+   "role": "dep",
+   "path": "lib/recognise-words.mjs",
+   "baseSha": "c6d2fa8b91a3e23641c33c2ee44806f3378a7ad398bf87452011cb593745eb08",
+   "sha": "c6d2fa8b91a3e23641c33c2ee44806f3378a7ad398bf87452011cb593745eb08",
+   "merged": [],
+   "mergeNotes": "Lấy đúng bản của kit nguồn; chuẩn hoá CRLF→LF.",
+   "from": "/Users/luongthanhvanlong/.claude/skills/agentvid-motion-farm-market-9x16/scripts/lib/recognise-words.mjs"
+  },
+  {
+   "name": "estimate-word-times.mjs",
+   "role": "dep",
+   "path": "lib/estimate-word-times.mjs",
+   "baseSha": "8efba0f1293cd43965f92f390349c8b7bb6ac0288f7a90b00bd9dbd3b7fbc137",
+   "sha": "8efba0f1293cd43965f92f390349c8b7bb6ac0288f7a90b00bd9dbd3b7fbc137",
+   "merged": [],
+   "mergeNotes": "Lấy đúng bản của kit nguồn; chuẩn hoá CRLF→LF.",
+   "from": "/Users/luongthanhvanlong/.claude/skills/agentvid-motion-farm-market-9x16/scripts/lib/estimate-word-times.mjs"
+  },
+  {
+   "name": "split-voice-take.mjs",
+   "role": "dep",
+   "path": "lib/split-voice-take.mjs",
+   "baseSha": "f85b0cf382014d74a04e0009402fa03cae1c72b076e5162a1b40c4fe2fe6d462",
+   "sha": "f85b0cf382014d74a04e0009402fa03cae1c72b076e5162a1b40c4fe2fe6d462",
+   "merged": [],
+   "mergeNotes": "Lấy đúng bản của kit nguồn; chuẩn hoá CRLF→LF.",
+   "from": "/Users/luongthanhvanlong/.claude/skills/agentvid-motion-farm-market-9x16/scripts/lib/split-voice-take.mjs"
+  },
+  {
+   "name": "voice-take-cache.mjs",
+   "role": "dep",
+   "path": "lib/voice-take-cache.mjs",
+   "baseSha": "2597961dabe267e4ef0a86fae50d52fb3d80bbd0e9c951622d7b514efcbede07",
+   "sha": "2597961dabe267e4ef0a86fae50d52fb3d80bbd0e9c951622d7b514efcbede07",
+   "merged": [],
+   "mergeNotes": "Lấy đúng bản của kit nguồn; chuẩn hoá CRLF→LF.",
+   "from": "/Users/luongthanhvanlong/.claude/skills/agentvid-motion-farm-market-9x16/scripts/lib/voice-take-cache.mjs"
+  },
+  {
+   "name": "run-multix.mjs",
+   "role": "dep",
+   "path": "run-multix.mjs",
+   "baseSha": "dd6812e4d510d35a472823b75d6253eb37935775d6ace132c6c2fd570ae43021",
+   "sha": "2eacff5f2444088622c93741dc75f910b361f90f51994893497cb8ef8fe08ad4",
+   "merged": [],
+   "mergeNotes": "Shim re-export, không chứa mã.",
+   "from": "/Users/luongthanhvanlong/.claude/skills/agentvid-motion-farm-market-9x16/scripts/lib/run-multix.mjs"
+  },
+  {
+   "name": "soniox-client.mjs",
+   "role": "dep",
+   "path": "soniox-client.mjs",
+   "baseSha": "1915a923f0de7b5172fa663681ba16f4980c8d2b6085d1051d09768705051e3f",
+   "sha": "99003bc5d8b67f751a0edc476ef3be296765045a07d63cdfce84183a515bd46b",
+   "merged": [],
+   "mergeNotes": "Shim re-export, không chứa mã.",
+   "from": "/Users/luongthanhvanlong/.claude/skills/agentvid-motion-farm-market-9x16/scripts/lib/soniox-client.mjs"
+  },
+  {
+   "name": "run-multix.mjs",
+   "role": "dep",
+   "path": "lib/run-multix.mjs",
+   "baseSha": "dd6812e4d510d35a472823b75d6253eb37935775d6ace132c6c2fd570ae43021",
+   "sha": "dd6812e4d510d35a472823b75d6253eb37935775d6ace132c6c2fd570ae43021",
+   "merged": [],
+   "mergeNotes": "Lấy đúng bản của kit nguồn; chuẩn hoá CRLF→LF.",
+   "from": "/Users/luongthanhvanlong/.claude/skills/agentvid-motion-farm-market-9x16/scripts/lib/run-multix.mjs"
+  },
+  {
+   "name": "soniox-client.mjs",
+   "role": "dep",
+   "path": "lib/soniox-client.mjs",
+   "baseSha": "1915a923f0de7b5172fa663681ba16f4980c8d2b6085d1051d09768705051e3f",
+   "sha": "1915a923f0de7b5172fa663681ba16f4980c8d2b6085d1051d09768705051e3f",
+   "merged": [],
+   "mergeNotes": "Lấy đúng bản của kit nguồn; chuẩn hoá CRLF→LF.",
+   "from": "/Users/luongthanhvanlong/.claude/skills/agentvid-motion-farm-market-9x16/scripts/lib/soniox-client.mjs"
+  },
+  {
+   "name": "load-api-keys.mjs",
+   "role": "dep",
+   "path": "load-api-keys.mjs",
+   "baseSha": "31cff638ce408f739fce7a287963c036019bdbc15ea65c3c859c33615394b614",
+   "sha": "8a5f2f87e467328c7315e60e70fd8006793ea5606b4589e474c5e3368825879c",
+   "merged": [],
+   "mergeNotes": "Shim re-export, không chứa mã.",
+   "from": "/Users/luongthanhvanlong/.claude/skills/agentvid-motion-farm-market-9x16/scripts/lib/load-api-keys.mjs"
+  }
+ ]
+}

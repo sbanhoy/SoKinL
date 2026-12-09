@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "model": "MiniMaxAI/MiniMax-M3",
+  "ms": 4178,
+  "usage": {
+    "prompt_tokens": 4359,
+    "completion_tokens": 184,
+    "total_tokens": 4543,
+    "prompt_tokens_details": {
+      "cached_tokens": 4352,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0
+    },
+    "cache_creation_input_tokens": 0
+  },
+  "verdict": {
+    "tong": "TRUOT",
+    "luat": [
+      {
+        "id": "khac",
+        "o": "17.5s",
+        "ket_qua": "truot",
+        "bang_chung": "màn hình tối, nữ cầm micro ngẩng lên, không thấy mặt rõ",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "o": "18.0s",
+        "ket_qua": "truot",
+        "bang_chung": "hình mờ người, chữ NOW WHEN YOU WAKE UP, không có mặt nói",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "o": "18.5s",
+        "ket_qua": "truot",
+        "bang_chung": "màn hình tối chữ WAKE UP, bóng người không rõ mặt",
+        "chac": "vua"
+      }
+    ],
+    "sua": []
+  },
+  "raw": null,
+  "error": null,
+  "nhan_la": []
+}

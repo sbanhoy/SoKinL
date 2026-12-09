@@ -1,0 +1,319 @@
+{
+ "video_id": "7705022058945662226",
+ "mau_noi": [
+  {
+   "ten": "den",
+   "ten_hien_thi": "đen",
+   "ten_noi": "Đen",
+   "chu_goc": "Đen",
+   "t_noi": 0.0,
+   "t_ket": 0.4,
+   "cau": "Đen và xanh lá trông rất đẹp nhưng thêm sắc đỏ thiết kế đã trở nên đầy uy lực",
+   "cach": "goc",
+   "sua_chinh_ta": false
+  },
+  {
+   "ten": "xanh la",
+   "ten_hien_thi": "xanh lá",
+   "ten_noi": "xanh lá",
+   "chu_goc": "xanh",
+   "t_noi": 0.56,
+   "t_ket": 0.74,
+   "cau": "Đen và xanh lá trông rất đẹp nhưng thêm sắc đỏ thiết kế đã trở nên đầy uy lực",
+   "cach": "cum2",
+   "sua_chinh_ta": true
+  },
+  {
+   "ten": "do",
+   "ten_hien_thi": "đỏ",
+   "ten_noi": "đỏ",
+   "chu_goc": "đỏ",
+   "t_noi": 2.24,
+   "t_ket": 2.58,
+   "cau": "Đen và xanh lá trông rất đẹp nhưng thêm sắc đỏ thiết kế đã trở nên đầy uy lực",
+   "cach": "goc",
+   "sua_chinh_ta": false
+  },
+  {
+   "ten": "vang",
+   "ten_hien_thi": "vàng",
+   "ten_noi": "Vàng",
+   "chu_goc": "Vàng",
+   "t_noi": 3.98,
+   "t_ket": 4.32,
+   "cau": "Vàng và đen khá đẹp nhưng thêm sắc tím thiết kế đã trở nên táo bạng",
+   "cach": "goc",
+   "sua_chinh_ta": false
+  },
+  {
+   "ten": "den",
+   "ten_hien_thi": "đen",
+   "ten_noi": "đen",
+   "chu_goc": "đen",
+   "t_noi": 4.52,
+   "t_ket": 4.9,
+   "cau": "Vàng và đen khá đẹp nhưng thêm sắc tím thiết kế đã trở nên táo bạng",
+   "cach": "goc",
+   "sua_chinh_ta": false
+  },
+  {
+   "ten": "tim",
+   "ten_hien_thi": "tím",
+   "ten_noi": "tím",
+   "chu_goc": "tím",
+   "t_noi": 6.08,
+   "t_ket": 6.38,
+   "cau": "Vàng và đen khá đẹp nhưng thêm sắc tím thiết kế đã trở nên táo bạng",
+   "cach": "goc",
+   "sua_chinh_ta": false
+  },
+  {
+   "ten": "nau",
+   "ten_hien_thi": "nâu",
+   "ten_noi": "Nâu",
+   "chu_goc": "Nâu",
+   "t_noi": 7.82,
+   "t_ket": 8.06,
+   "cau": "Nâu và vàng vàng kim trông rất đẹp nhưng thêm màu phách thiết kế đã trở nên cực kỳ khó tiền",
+   "cach": "goc",
+   "sua_chinh_ta": false
+  },
+  {
+   "ten": "vang",
+   "ten_hien_thi": "vàng",
+   "ten_noi": "vàng",
+   "chu_goc": "vàng",
+   "t_noi": 8.24,
+   "t_ket": 8.42,
+   "cau": "Nâu và vàng vàng kim trông rất đẹp nhưng thêm màu phách thiết kế đã trở nên cực kỳ khó tiền",
+   "cach": "goc",
+   "sua_chinh_ta": false
+  },
+  {
+   "ten": "vang kim",
+   "ten_hien_thi": "vàng kim",
+   "ten_noi": "vàng kim",
+   "chu_goc": "vàng",
+   "t_noi": 8.42,
+   "t_ket": 8.58,
+   "cau": "Nâu và vàng vàng kim trông rất đẹp nhưng thêm màu phách thiết kế đã trở nên cực kỳ khó tiền",
+   "cach": "cum2",
+   "sua_chinh_ta": true
+  }
+ ],
+ "bo": [
+  {
+   "video_id": "7705022058945662226",
+   "bo_goc": 1,
+   "thu_tu": 1,
+   "t_bat_dau": 0.25,
+   "t_ket_thuc": 3.5,
+   "so_the": 3,
+   "tap_hex": [
+    "#171717",
+    "#88F9C0",
+    "#A31C1B"
+   ],
+   "ten_mau": [
+    "đen",
+    "xanh lá",
+    "đỏ"
+   ],
+   "mau": [
+    {
+     "hex": "#171717",
+     "nguon": "ocr",
+     "do_tin_cay": 0.55,
+     "mau_pixel": "#090909",
+     "t_hien": 0.25,
+     "hang": 0,
+     "cot": 0,
+     "khung_bang_chung": "bang-chung/7705022058945662226/bo1-o00-t00.25.png",
+     "ten_noi": "đen",
+     "vai_tro": "nen"
+    },
+    {
+     "hex": "#88F9C0",
+     "nguon": "ocr",
+     "do_tin_cay": 0.76,
+     "mau_pixel": "#7FFABE",
+     "t_hien": 0.75,
+     "hang": 0,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7705022058945662226/bo1-o01-t00.25.png",
+     "ten_noi": "xanh lá",
+     "vai_tro": "chu"
+    },
+    {
+     "hex": "#A31C1B",
+     "nguon": "nhan_in",
+     "do_tin_cay": 1.0,
+     "mau_pixel": "#C91314",
+     "t_hien": 2.25,
+     "hang": 1,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7705022058945662226/bo1-o11-t00.25.png",
+     "ten_noi": "đỏ",
+     "sua_tu": "#A31018",
+     "vai_tro": "nhan"
+    }
+   ],
+   "bang_chung": "bang-chung/7705022058945662226/bo1-t02.25.png",
+   "loi_luc_do": "Đen và xanh lá trông rất đẹp nhưng thêm sắc đỏ thiết kế đã trở nên đầy uy lực",
+   "the_khong_noi": [],
+   "ten_bo": "Đen - Xanh lá - Đỏ",
+   "tieu_de": "POV: Thiết kế website của bạn đã đẹp rồi, nhưng chỉ cần thêm một màu ...",
+   "ngay": ""
+  },
+  {
+   "video_id": "7705022058945662226",
+   "bo_goc": 2,
+   "thu_tu": 2,
+   "t_bat_dau": 4.0,
+   "t_ket_thuc": 7.5,
+   "so_the": 3,
+   "tap_hex": [
+    "#171717",
+    "#A66BFF",
+    "#FFF21A"
+   ],
+   "ten_mau": [
+    "vàng",
+    "đen",
+    "tím"
+   ],
+   "mau": [
+    {
+     "hex": "#FFF21A",
+     "nguon": "nhan_in",
+     "do_tin_cay": 1.0,
+     "mau_pixel": "#FFF50F",
+     "t_hien": 4.0,
+     "hang": 0,
+     "cot": 0,
+     "khung_bang_chung": "bang-chung/7705022058945662226/bo2-o00-t04.00.png",
+     "ten_noi": "vàng",
+     "sua_tu": "#FFF214",
+     "vai_tro": "nen"
+    },
+    {
+     "hex": "#171717",
+     "nguon": "ocr",
+     "do_tin_cay": 0.55,
+     "mau_pixel": "#090909",
+     "t_hien": 4.5,
+     "hang": 0,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7705022058945662226/bo2-o01-t04.00.png",
+     "ten_noi": "đen",
+     "vai_tro": "chu"
+    },
+    {
+     "hex": "#A66BFF",
+     "nguon": "nhan_in",
+     "do_tin_cay": 1.0,
+     "mau_pixel": "#9C59FC",
+     "t_hien": 6.0,
+     "hang": 1,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7705022058945662226/bo2-o11-t04.00.png",
+     "ten_noi": "tím",
+     "sua_tu": "#A668FF",
+     "vai_tro": "nhan"
+    }
+   ],
+   "bang_chung": "bang-chung/7705022058945662226/bo2-t06.00.png",
+   "loi_luc_do": "Vàng và đen khá đẹp nhưng thêm sắc tím thiết kế đã trở nên táo bạng",
+   "the_khong_noi": [],
+   "ten_bo": "Vàng - Đen - Tím",
+   "tieu_de": "POV: Thiết kế website của bạn đã đẹp rồi, nhưng chỉ cần thêm một màu ...",
+   "ngay": ""
+  },
+  {
+   "video_id": "7705022058945662226",
+   "bo_goc": 3,
+   "thu_tu": 3,
+   "t_bat_dau": 7.75,
+   "t_ket_thuc": 12.25,
+   "so_the": 3,
+   "tap_hex": [
+    "#5B4632",
+    "#C8792C",
+    "#F4D9A0"
+   ],
+   "ten_mau": [
+    "nâu",
+    "vàng",
+    "vàng kim"
+   ],
+   "mau": [
+    {
+     "hex": "#5B4632",
+     "nguon": "nhan_in",
+     "do_tin_cay": 1.0,
+     "mau_pixel": "#523B25",
+     "t_hien": 7.75,
+     "hang": 0,
+     "cot": 0,
+     "khung_bang_chung": "bang-chung/7705022058945662226/bo3-o00-t07.75.png",
+     "ten_noi": "nâu",
+     "sua_tu": "#584632",
+     "vai_tro": "nen"
+    },
+    {
+     "hex": "#F4D9A0",
+     "nguon": "ocr",
+     "do_tin_cay": 0.76,
+     "mau_pixel": "#F5D999",
+     "t_hien": 8.5,
+     "hang": 0,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7705022058945662226/bo3-o01-t07.75.png",
+     "ten_noi": "vàng",
+     "vai_tro": "chu"
+    },
+    {
+     "hex": "#C8792C",
+     "nguon": "nhan_in",
+     "do_tin_cay": 1.0,
+     "mau_pixel": "#DD7F21",
+     "t_hien": 10.25,
+     "hang": 1,
+     "cot": 1,
+     "khung_bang_chung": "bang-chung/7705022058945662226/bo3-o11-t07.75.png",
+     "ten_noi": "vàng kim",
+     "sua_tu": "#CB7920",
+     "vai_tro": "nhan"
+    }
+   ],
+   "bang_chung": "bang-chung/7705022058945662226/bo3-t10.25.png",
+   "loi_luc_do": "Nâu và vàng vàng kim trông rất đẹp nhưng thêm màu phách thiết kế đã trở nên cực kỳ khó tiền",
+   "the_khong_noi": [],
+   "ten_bo": "Nâu - Vàng - Vàng kim",
+   "tieu_de": "POV: Thiết kế website của bạn đã đẹp rồi, nhưng chỉ cần thêm một màu ...",
+   "ngay": ""
+  }
+ ],
+ "the_khong_noi": [],
+ "thieu_the": [],
+ "lech_hue": [
+  {
+   "ten": "vang kim",
+   "ten_hien_thi": "vàng kim",
+   "ten_noi": "vàng kim",
+   "chu_goc": "vàng",
+   "t_noi": 8.42,
+   "t_ket": 8.58,
+   "cau": "Nâu và vàng vàng kim trông rất đẹp nhưng thêm màu phách thiết kế đã trở nên cực kỳ khó tiền",
+   "cach": "cum2",
+   "sua_chinh_ta": true,
+   "hex": "#CB7920",
+   "t_hien": 10.25,
+   "bo": 3,
+   "nguon_the": "ocr",
+   "khop_hue": false,
+   "khung_bang_chung": "bang-chung/7705022058945662226/bo3-o11-t07.75.png",
+   "lech_hue": "noi 'vang kim' (vang) nhung the #CB7920 co hue 31 do"
+  }
+ ]
+}

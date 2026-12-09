@@ -1,0 +1,31 @@
+{
+  "version": "1",
+  "note": "5 project có sẵn trong workspace, đủ data/ + audio giọng/align, thuộc 3 kit. Không có project tech / farm / comic / kids-story nào khác có đủ dữ liệu để chạy offline: rà 14/11/2026 chỉ 9 thư mục có data/script.json + data/vo-lines.json + scripts/, và chúng thuộc big-canvas, option-compare, kids-story. Vì vậy bộ golden phủ 3 kit đó; tech/farm/comic sẽ bổ sung ở task nối lõi khi có project.",
+  "projects": [
+    {
+      "dir": "option-compare-music-sources-9x16",
+      "kit": "option-compare",
+      "expected": "Khớp: project dùng đúng bản chuẩn build-timeline/check-storyboard/timeline-config của họ option-compare, lõi chỉ thêm tham số override + cảnh báo transition (không đổi số), nên data/timeline.json phải y nguyên."
+    },
+    {
+      "dir": "big-canvas-sample-9x16",
+      "kit": "big-canvas",
+      "expected": "Khớp: big-canvas là nguồn bugfix đường dẫn tương đối trong render-report, nhưng bước golden không chạy render nên chỉ so timeline/caption; phần đó không đổi."
+    },
+    {
+      "dir": "con-toi-me-ngu-ngon-kien",
+      "kit": "kids-story",
+      "expected": "Khớp: kids-story là nguồn 3 bugfix (flow-inject, intake hook, --lenient). Cả 3 đều là hook có điều kiện, project này có data/art.json + flow-plan.json nên chỉ index.html đổi, timeline/caption y nguyên."
+    },
+    {
+      "dir": "ke-su-tich-banh-chung-banh",
+      "kit": "kids-story",
+      "expected": "Khớp: cùng kit kids-story; cảnh báo transition lặp ở s07-moral xuất hiện ở CẢ hai bên vì bản project đã có cảnh báo đó (biến thể 113e5a18), lõi gộp nguyên văn."
+    },
+    {
+      "dir": "verify-fix-1105",
+      "kit": "kids-story",
+      "expected": "Khớp: project kiểm hồi quy 05/11; lõi giữ nguyên kết quả lịch và caption, duration không bị nới thêm nên timeline-config.json không bị ghi lại."
+    }
+  ]
+}

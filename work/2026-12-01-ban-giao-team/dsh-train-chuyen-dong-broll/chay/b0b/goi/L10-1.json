@@ -1,0 +1,71 @@
+{
+  "ok": true,
+  "model": "MiniMaxAI/MiniMax-M3",
+  "ms": 4725,
+  "usage": {
+    "prompt_tokens": 4402,
+    "completion_tokens": 344,
+    "total_tokens": 4746,
+    "prompt_tokens_details": {
+      "cached_tokens": 128,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0
+    },
+    "cache_creation_input_tokens": 0
+  },
+  "verdict": {
+    "tong": "TRUOT",
+    "luat": [
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "46.5s",
+        "bang_chung": "Nền trắng với chữ số, không thấy mặt người",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "47.0s",
+        "bang_chung": "Nền trắng với chữ và thanh đồ thị, không có mặt người",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "47.5s",
+        "bang_chung": "Nền trắng với chữ và thanh đồ thị, không có mặt người",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "48.0s",
+        "bang_chung": "Nền trắng với chữ và thanh đồ thị, không có mặt người",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "48.5s",
+        "bang_chung": "Nền trắng với chữ và thanh đồ thị, không có mặt người",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "49.0s",
+        "bang_chung": "Nền trắng với chữ và thanh đồ thị, không có mặt người",
+        "chac": "cao"
+      }
+    ],
+    "sua": []
+  },
+  "raw": null,
+  "error": null,
+  "nhan_la": []
+}

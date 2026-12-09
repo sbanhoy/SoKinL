@@ -1,0 +1,1 @@
+{"model": "veo_3_1_fast", "retires_on": "2026-12-07", "past": true, "event": "model.retiring", "correlation_id": "8e5b7811-3250-4549-8f5e-d17ac34c1064", "cli_command": "video i2v", "cli_version": "0.115.0", "level": "warning", "timestamp": "2026-12-07T07:09:35.610732Z"}

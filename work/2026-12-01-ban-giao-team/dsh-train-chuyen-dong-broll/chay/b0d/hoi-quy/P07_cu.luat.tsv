@@ -1,0 +1,14 @@
+PASS	CD1	38.40	điểm cắt/phút ≥ 28
+PASS	CD2	5.60	khối người nói dài nhất ≤ 6,0 s (luật 4,5 s, dung sai máy)
+PASS	CD3	3.33	khối thẻ đồ hoạ: trung vị ≤ 3,4 s
+PASS	CD4	76.70	% điểm cắt là cắt cứng ≥ 60
+PASS	CD5	0.00	nhoè tại chỗ (hình không đổi) ≤ 3 lần
+PASS	CD6	42.10	tâm đầu X 42-55 % (khi người nói ≥ 10 s)
+PASS	CD7	82.80	B-roll: % cửa sổ có chuyển động ≥ 40
+PASS	BR1	24.80	% thời lượng hình quay thật ≥ 14
+PASS	BR2	0.33	cảnh khai B-roll mà hình là người nói ≤ 60 % (bỏ qua nếu không có nhãn khai)
+PASS	BR3	15.40	clip B-roll/phút ≥ 6
+PASS	BR4	0.97	clip B-roll trung vị 0,4-2,0 s
+PASS	BR5	5.34	cụm B-roll liền dài nhất ≤ 9 s
+PASS	BR6	14.06	người nói liền không chèn hình ≤ 14,5 s
+TONG	P07	13/13 luật đạt

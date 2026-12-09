@@ -1,0 +1,71 @@
+{
+  "ok": true,
+  "model": "MiniMaxAI/MiniMax-M3",
+  "ms": 3566,
+  "usage": {
+    "prompt_tokens": 4404,
+    "completion_tokens": 315,
+    "total_tokens": 4719,
+    "prompt_tokens_details": {
+      "cached_tokens": 4403,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0
+    },
+    "cache_creation_input_tokens": 0
+  },
+  "verdict": {
+    "tong": "TRUOT",
+    "luat": [
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "11.0s",
+        "bang_chung": "Ảnh minh họa nam giới ngồi trước màn hình",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "11.5s",
+        "bang_chung": "Ảnh minh họa nam giới trước màn hình",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "12.0s",
+        "bang_chung": "Ảnh minh họa nam giới quay lưng trong văn phòng",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "12.5s",
+        "bang_chung": "Ảnh minh họa nam giới ngồi sau màn hình",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "13.0s",
+        "bang_chung": "Ảnh minh họa nam giới trong văn phòng",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "15.5s",
+        "bang_chung": "Đồ họa người phụ nữ ngồi dùng máy tính",
+        "chac": "cao"
+      }
+    ],
+    "sua": []
+  },
+  "raw": null,
+  "error": null,
+  "nhan_la": []
+}

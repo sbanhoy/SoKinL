@@ -1,0 +1,71 @@
+{
+  "ok": true,
+  "model": "MiniMaxAI/MiniMax-M3",
+  "ms": 5060,
+  "usage": {
+    "prompt_tokens": 4359,
+    "completion_tokens": 334,
+    "total_tokens": 4693,
+    "prompt_tokens_details": {
+      "cached_tokens": 1152,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0
+    },
+    "cache_creation_input_tokens": 0
+  },
+  "verdict": {
+    "tong": "TRUOT",
+    "luat": [
+      {
+        "id": "khac",
+        "o": "15.5s",
+        "ket_qua": "truot",
+        "bang_chung": "thẻ đồ hoạ 'sao kê tổng dung', không có mặt người",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "o": "16.0s",
+        "ket_qua": "truot",
+        "bang_chung": "thẻ số liệu 30.000.000đ, không có mặt người",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "o": "16.5s",
+        "ket_qua": "truot",
+        "bang_chung": "thẻ đồ hoạ con số, nền trơn, không có mặt",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "o": "17.0s",
+        "ket_qua": "truot",
+        "bang_chung": "chữ '1 triệu' và thẻ số liệu, không có người",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "o": "17.5s",
+        "ket_qua": "truot",
+        "bang_chung": "chữ '1 triệu' trên nền đồ hoạ, không có mặt",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "o": "18.0s",
+        "ket_qua": "truot",
+        "bang_chung": "chữ '1 triệu rưới' và thẻ số, không có mặt",
+        "chac": "cao"
+      }
+    ],
+    "sua": []
+  },
+  "raw": null,
+  "error": null,
+  "nhan_la": []
+}

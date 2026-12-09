@@ -299,7 +299,7 @@ a=d.get("aspect")
 if a: print(a)
 else:
     w=int(d.get("width") or 1080); h=int(d.get("height") or 1920)
-    print("9:16" if h>=w else "16:9")' "$proj/data/aspect.json" 2>/dev/null || echo "9:16")
+    print("1:1" if h==w else ("9:16" if h>w else "16:9"))' "$proj/data/aspect.json" 2>/dev/null || echo "9:16")
   fi
 
   src=$(kit_source_mp4 "$proj")

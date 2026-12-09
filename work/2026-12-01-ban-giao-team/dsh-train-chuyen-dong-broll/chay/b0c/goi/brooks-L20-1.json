@@ -1,0 +1,71 @@
+{
+  "ok": true,
+  "model": "MiniMaxAI/MiniMax-M3",
+  "ms": 4195,
+  "usage": {
+    "prompt_tokens": 4404,
+    "completion_tokens": 323,
+    "total_tokens": 4727,
+    "prompt_tokens_details": {
+      "cached_tokens": 128,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0
+    },
+    "cache_creation_input_tokens": 0
+  },
+  "verdict": {
+    "tong": "TRUOT",
+    "luat": [
+      {
+        "id": "khac",
+        "o": "11.0s",
+        "ket_qua": "truot",
+        "bang_chung": "Ảnh nhúng người đàn ông ngồi trước máy tính",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "o": "11.5s",
+        "ket_qua": "truot",
+        "bang_chung": "Ảnh nhúng người đàn ông ngồi sau màn hình",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "o": "12.0s",
+        "ket_qua": "truot",
+        "bang_chung": "Ảnh nhúng người đàn ông quay lưng trong văn phòng",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "o": "12.5s",
+        "ket_qua": "truot",
+        "bang_chung": "Ảnh nhúng người đàn ông ngồi trong văn phòng",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "o": "13.0s",
+        "ket_qua": "truot",
+        "bang_chung": "Ảnh nhúng người đàn ông ngồi tại máy tính",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "o": "15.5s",
+        "ket_qua": "truot",
+        "bang_chung": "Sơ đồ hành tinh với người phụ nữ dùng laptop",
+        "chac": "cao"
+      }
+    ],
+    "sua": []
+  },
+  "raw": null,
+  "error": null,
+  "nhan_la": []
+}

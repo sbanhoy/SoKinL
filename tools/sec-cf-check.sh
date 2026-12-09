@@ -8,7 +8,7 @@ set -uo pipefail
 JSON=0
 [ "${1:-}" = "--json" ] && JSON=1
 
-HOSTS=(dsh.kimminso.com house.kimminso.com flow.kimminso.com studio.kimminso.com)
+HOSTS=(dsh.kimminso.com house.kimminso.com studio.kimminso.com)
 CF_CFG_DIR="$HOME/.cloudflared"
 WARN=0
 OUT=()
@@ -83,7 +83,7 @@ if [ -d "$CF_CFG_DIR" ]; then
 fi
 
 # 4. Origin chỉ bind loopback?
-for p in 3080 7787 4317 4318; do
+for p in 3080 7787 4317; do
   line=$(lsof -nP -iTCP:"$p" -sTCP:LISTEN 2>/dev/null | awk 'NR==2')
   [ -z "$line" ] && { note "INFO  cổng $p không có tiến trình"; continue; }
   addr=$(awk '{print $9}' <<<"$line")

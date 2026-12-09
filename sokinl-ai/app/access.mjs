@@ -1,5 +1,13 @@
 // One shared passcode for going live (Cloudflare tunnel / LAN). Local dev without SOKINL_ACCESS_TOKEN stays open.
-import { createHash } from "node:crypto";
+import { createHash, timingSafeEqual } from "node:crypto";
+
+// So khớp passcode/cookie/token không lộ thời gian (TC-0961): băm cả hai về cùng độ dài rồi timingSafeEqual.
+export function safeEqual(a, b) {
+  if (typeof a !== "string" || typeof b !== "string" || !b) return false;
+  const ha = createHash("sha256").update(a).digest();
+  const hb = createHash("sha256").update(b).digest();
+  return timingSafeEqual(ha, hb);
+}
 
 const loginHtml = (brand, error = "") => `<!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
@@ -87,7 +95,7 @@ export function makeAccessGate({ token, brand, cookieName = "sokinl" }) {
         let body = "";
         for await (const chunk of req) body += chunk;
         const submitted = new URLSearchParams(body).get("token") || "";
-        if (submitted === token) {
+        if (safeEqual(submitted, token)) {
           res.writeHead(302, {
             Location: "/",
             "Set-Cookie": `${cookieName}=${token}; ${cookieAttr}`,
@@ -104,9 +112,9 @@ export function makeAccessGate({ token, brand, cookieName = "sokinl" }) {
       return true;
     }
 
-    if (cookies[cookieName] === token) return false;
+    if (safeEqual(cookies[cookieName], token)) return false;
 
-    if (url.searchParams.get("token") === token) {
+    if (safeEqual(url.searchParams.get("token"), token)) {
       const clean = new URL(url);
       clean.searchParams.delete("token");
       const target = (clean.pathname === "/login" ? "/" : clean.pathname) + (clean.search || "");

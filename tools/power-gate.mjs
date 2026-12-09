@@ -19,6 +19,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import os from "node:os";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
@@ -73,16 +74,29 @@ function checkProject(targetDir, strict = false) {
   let gsapErrors = 0;
   let gsapWarns = 0;
   if (hasGsap) {
-    const gRun = spawnSync(process.execPath, [path.join(ROOT, "tools/gsap-gate/check.mjs"), "--path", abs, "--json"], {
-      cwd: ROOT,
-      encoding: "utf8",
-    });
+    // gsap-gate gọi process.exit sớm: qua pipe chỉ xả được ~64 KB đầu của JSON (đo 09/12: 64 KB / 680 KB)
+    // → parse hỏng → trước đây lặng lẽ tính 0 lỗi. Ghi ra file tạm để nhận đủ JSON.
+    const dumpDir = fs.mkdtempSync(path.join(os.tmpdir(), "power-gate-"));
+    const dump = path.join(dumpDir, "gsap.json");
+    const fd = fs.openSync(dump, "w");
+    let gRun; // giữ để chẩn đoán stderr khi cần
     try {
-      const gJson = JSON.parse(gRun.stdout || "{}");
+      gRun = spawnSync(process.execPath, [path.join(ROOT, "tools/gsap-gate/check.mjs"), "--path", abs, "--json"], {
+        cwd: ROOT,
+        stdio: ["ignore", fd, "pipe"],
+      });
+    } finally {
+      fs.closeSync(fd);
+    }
+    try {
+      const gJson = JSON.parse(fs.readFileSync(dump, "utf8"));
       gsapErrors = Number(gJson.summary?.errors ?? gJson.summary?.error ?? gJson.errors ?? 0);
-      gsapWarns = Number(gJson.summary?.warnings ?? gJson.summary?.warn ?? gJson.warnings ?? 0);
+      gsapWarns = Number(gJson.summary?.warns ?? gJson.summary?.warnings ?? gJson.summary?.warn ?? gJson.warnings ?? 0);
     } catch {
-      gsapErrors = gRun.status !== 0 ? 1 : 0;
+      // Không đọc được kết quả thì không được coi là sạch.
+      gsapErrors = 1;
+    } finally {
+      fs.rmSync(dumpDir, { recursive: true, force: true });
     }
   }
 

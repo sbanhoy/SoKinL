@@ -1,0 +1,18 @@
+{
+  "needed": true,
+  "subject": "Wi-Fi 7 khác Wi-Fi 6",
+  "queries": ["Wi-Fi 7 vs Wi-Fi 6"],
+  "sources": [
+    { "url": "", "title": "Fixture kiểm thử check-hedge (tóm tắt thông số chuẩn IEEE 802.11ax/802.11be)" }
+  ],
+  "facts": [
+    { "text": "Wi-Fi 7 là tên thương mại của chuẩn IEEE 802.11be, thế hệ kế tiếp Wi-Fi 6/6E (802.11ax).", "source": { "url": "", "title": "Fixture kiểm thử check-hedge" } },
+    { "text": "Tốc độ lý thuyết tối đa của Wi-Fi 6 khoảng 9,6 Gbps, còn Wi-Fi 7 lên đến 46 Gbps.", "source": { "url": "", "title": "Fixture kiểm thử check-hedge" } },
+    { "text": "Độ rộng kênh tối đa của Wi-Fi 6 là 160 MHz, của Wi-Fi 7 là 320 MHz.", "source": { "url": "", "title": "Fixture kiểm thử check-hedge" } },
+    { "text": "Wi-Fi 7 dùng điều chế 4096-QAM, Wi-Fi 6 dùng 1024-QAM.", "source": { "url": "", "title": "Fixture kiểm thử check-hedge" } },
+    { "text": "Wi-Fi 7 có Multi-Link Operation (MLO): thiết bị có thể kết nối đồng thời trên nhiều băng tần.", "source": { "url": "", "title": "Fixture kiểm thử check-hedge" } },
+    { "text": "Tốc độ thực tế thấp hơn nhiều so với tốc độ lý thuyết và phụ thuộc thiết bị, khoảng cách, vật cản.", "source": { "url": "", "title": "Fixture kiểm thử check-hedge" } }
+  ],
+  "unknown": false,
+  "ms": 0
+}

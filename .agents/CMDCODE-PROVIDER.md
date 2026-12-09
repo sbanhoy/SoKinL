@@ -49,7 +49,7 @@ DSH (plugin llm-pi-ai)
 
 - 2 route ghi trong `~/.dsh/profiles/desktop/cordis.patch.yml` **và** `~/.dsh/profiles/web/cordis.patch.yml`.
 - Model khai báo: deepseek-v4.1-flash, deepseek-v4-flash, glm-5.3-flash, Kimi-K3, MiniMax-M3, gemini-3.8-flash, Qwen3.8-Flash, beam:free, laguna-s-2.1-free, glyph-cluster:free + (claude) sonnet-5-5, haiku-5-5.
-- `maxTokens: 16384` (conservative; provider chưa công bố output cap — tăng nếu test thấy OK).
+- `maxTokens: 65536` (nâng 25/11/2026, P07: Command Code nhận max_tokens 65536 và 131072 khi thử; trước là 16384 làm DSH chết giữa chừng).
 - Danh sách 94 model live: `curl -s https://api.commandcode.ai/provider/v1/models` (public, không cần key) hoặc `cmdcode models <filter>`.
 
 ## 3. Cài (1 lần, sau khi mua plan + lấy key)

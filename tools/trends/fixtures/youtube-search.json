@@ -1,0 +1,48 @@
+{
+  "kind": "youtube#searchListResponse",
+  "etag": "fixture-search-1",
+  "regionCode": "VN",
+  "pageInfo": { "totalResults": 4, "resultsPerPage": 10 },
+  "items": [
+    {
+      "kind": "youtube#searchResult",
+      "id": { "kind": "youtube#video", "videoId": "AAAAAAAAAAA" },
+      "snippet": {
+        "publishedAt": "2026-11-20T10:00:00Z",
+        "channelId": "UC111",
+        "channelTitle": "Kênh Tiền Thông Minh",
+        "title": "AI giúp bạn quản lý tiền &amp; lãi suất"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "id": { "kind": "youtube#video", "videoId": "BBBBBBBBBBB" },
+      "snippet": {
+        "publishedAt": "2026-11-22T08:30:00Z",
+        "channelId": "UC222",
+        "channelTitle": "Bóng Đá TV",
+        "title": "Highlight bóng đá đêm qua"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "id": { "kind": "youtube#video", "videoId": "CCCCCCCCCCC" },
+      "snippet": {
+        "publishedAt": "2026-11-24T12:00:00Z",
+        "channelId": "UC333",
+        "channelTitle": "Vlog Hằng Ngày",
+        "title": "Một ngày ở Đà Lạt"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "id": { "kind": "youtube#video", "videoId": "DDDDDDDDDDD" },
+      "snippet": {
+        "publishedAt": "2026-11-25T09:15:00Z",
+        "channelId": "UC444",
+        "channelTitle": "Tài Chính Cá Nhân",
+        "title": "Vay tiêu dùng: đọc kỹ lãi suất trước khi ký"
+      }
+    }
+  ]
+}

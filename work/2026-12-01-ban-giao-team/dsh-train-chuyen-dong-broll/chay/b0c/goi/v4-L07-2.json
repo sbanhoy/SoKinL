@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "model": "MiniMaxAI/MiniMax-M3",
+  "ms": 5176,
+  "usage": {
+    "prompt_tokens": 4359,
+    "completion_tokens": 124,
+    "total_tokens": 4483,
+    "prompt_tokens_details": {
+      "cached_tokens": 4352,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0
+    },
+    "cache_creation_input_tokens": 0
+  },
+  "verdict": {
+    "tong": "TRUOT",
+    "luat": [
+      {
+        "id": "khac",
+        "o": "13.0s, 13.5s, 14.0s, 14.5s, 15.0s, 15.5s",
+        "ket_qua": "truot",
+        "bang_chung": "Nền bo, thẻ đồ hoạ 'SAO KẾ THẺ TÍN DỤNG', chữ số 30.000.000đ; không có mặt người",
+        "chac": "cao"
+      }
+    ],
+    "sua": []
+  },
+  "raw": null,
+  "error": null,
+  "nhan_la": []
+}

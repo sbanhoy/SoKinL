@@ -1,0 +1,17 @@
+{
+  "topic": "Wi-Fi 7 vs Wi-Fi 6 (fixture bảng mỏng như LLM viết — Claude 15/11/2026)",
+  "accent": "orange",
+  "keywords": ["Wi-Fi 7", "Wi-Fi 6", "320 MHz", "2,4 lần"],
+  "scenes": [
+    { "id": "s01-hook", "type": "title", "title": "Wi-Fi 7 vs Wi-Fi 6", "sub": "Router mới, tốc độ cũ" },
+    { "id": "s02-old", "type": "stack", "header": { "text": "Lý thuyết vs thực tế" }, "rows": [{ "label": "Trên giấy", "value": "Lý thuyết", "at": 0.6 }, { "label": "Thực tế", "value": "Độ trễ", "at": 1.6 }] },
+    { "id": "s03-secret", "type": "tree", "root": { "text": "MLO" }, "children": [{ "title": "Băng thứ nhất", "sub": "Nối cùng lúc", "at": 0.8 }, { "title": "Băng thứ hai", "sub": "Gánh phụ", "at": 1.8 }] },
+    { "id": "s04-numbers", "type": "bars", "header": { "text": "Chu kỳ ở 4,1V" }, "bars": [{ "label": "Ít nhất", "value": 600, "unit": "lần", "at": 0.8 }, { "label": "Nhiều nhất", "value": 1000, "unit": "lần", "at": 1.8 }] },
+    { "id": "s05-compare", "type": "compare", "header": { "text": "Độ rộng kênh" }, "a": { "name": "Wi-Fi 7" }, "b": { "name": "Wi-Fi 6" }, "rows": [{ "a": "320 MHz", "b": "160 MHz", "at": 1 }] },
+    { "id": "s06-proof", "type": "stat", "label": "Nhanh hơn", "value": 2.4, "dec": 1, "suffix": " lần", "at": { "value": 1 } },
+    { "id": "s07-limit", "type": "flow", "header": { "text": "Hai câu hỏi" }, "steps": [{ "label": "Vì sao nhanh hơn", "at": 0.5 }, { "label": "Khi nào nên nâng", "at": 1.5 }] },
+    { "id": "s08-apply", "type": "flow", "steps": [{ "label": "Một băng nghẽn", "at": 0.5 }, { "label": "Băng kia gánh", "at": 1.2 }, { "label": "Không rơi kết nối", "at": 2 }] },
+    { "id": "s09-tips", "type": "compare", "header": { "text": "Con số trên giấy" }, "a": { "name": "Lý thuyết" }, "b": { "name": "Thực tế" }, "rows": [{ "a": "Wi-⁠Fi 6 khoảng 9,6 Gbps", "b": "Phụ thuộc router", "at": 0.6 }, { "a": "Wi-⁠Fi 7 khoảng 46 Gbps", "b": "Phụ thuộc thiết bị", "at": 1.4 }] },
+    { "id": "s10-outro", "type": "outro", "question": "Bạn đang dùng Wi-Fi 6 hay 7?", "cta": "Lưu video để chọn đúng", "credit": "SoKinL Studio" }
+  ]
+}

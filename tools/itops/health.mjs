@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// tools/itops/health.mjs — Comprehensive IT Operations Health Check
-// Read-only inspection of SoKinL AI Studio, Flow App, Tunnel, and System Health.
+// tools/itops/health.mjs — Comprehensive IT Operations & Cloud Offload Health Check
+// Read-only inspection of SoKinL AI Studio (4317), Tunnel,
+// Command-Code (deepseek/deepseek-v4.1-flash), Google Flow Music Cache, and Mac mini Hardware.
 // Always exits with code 0 (report only).
 
 import fs from "node:fs";
@@ -12,6 +13,7 @@ import { fileURLToPath } from "node:url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const WORKSPACE_ROOT = path.resolve(__dirname, "../..");
+process.env.PATH = `/opt/homebrew/bin:/usr/local/bin:${process.env.PATH || "/usr/bin:/bin:/usr/sbin:/sbin"}`;
 
 export async function checkService4317() {
   try {
@@ -25,39 +27,19 @@ export async function checkService4317() {
   }
 }
 
-export async function checkService4318() {
-  try {
-    const res = await fetch("http://127.0.0.1:4318/login", { signal: AbortSignal.timeout(4000) });
-    if (res.status === 200 || res.status === 302) {
-      return { id: "service_flow_4318", label: "Flow App Port 4318", status: "pass", detail: `HTTP ${res.status} OK` };
-    }
-    return { id: "service_flow_4318", label: "Flow App Port 4318", status: "warn", detail: `Phản hồi HTTP ${res.status}` };
-  } catch (err) {
-    return { id: "service_flow_4318", label: "Flow App Port 4318", status: "fail", detail: `Không phản hồi: ${err.message}` };
-  }
-}
-
 export async function checkPublicEditor() {
   try {
-    const res = await fetch("https://editor.kimminso.com/login", { signal: AbortSignal.timeout(6000) });
+    const res = await fetch("https://studio.kimminso.com/api/health", { signal: AbortSignal.timeout(6000) });
     if (res.status === 200 || res.status === 302) {
-      return { id: "public_editor", label: "Public Editor Domain", status: "pass", detail: `https://editor.kimminso.com/login -> HTTP ${res.status}` };
+      return { id: "public_editor", label: "Public Studio Domain", status: "pass", detail: `https://studio.kimminso.com -> HTTP ${res.status}` };
     }
-    return { id: "public_editor", label: "Public Editor Domain", status: "warn", detail: `HTTP ${res.status}` };
-  } catch (err) {
-    return { id: "public_editor", label: "Public Editor Domain", status: "fail", detail: `Không kết nối được: ${err.message}` };
-  }
-}
-
-export async function checkPublicFlow() {
-  try {
-    const res = await fetch("https://flow.kimminso.com/login", { signal: AbortSignal.timeout(6000) });
-    if (res.status === 200 || res.status === 302) {
-      return { id: "public_flow", label: "Public Flow Domain", status: "pass", detail: `https://flow.kimminso.com/login -> HTTP ${res.status}` };
+    const resFallback = await fetch("https://editor.kimminso.com/login", { signal: AbortSignal.timeout(6000) });
+    if (resFallback.status === 200 || resFallback.status === 302 || resFallback.status === 301) {
+      return { id: "public_editor", label: "Public Studio Domain", status: "pass", detail: `https://editor.kimminso.com -> HTTP ${resFallback.status}` };
     }
-    return { id: "public_flow", label: "Public Flow Domain", status: "warn", detail: `HTTP ${res.status}` };
+    return { id: "public_editor", label: "Public Studio Domain", status: "warn", detail: `HTTP ${res.status}` };
   } catch (err) {
-    return { id: "public_flow", label: "Public Flow Domain", status: "fail", detail: `Không kết nối được: ${err.message}` };
+    return { id: "public_editor", label: "Public Studio Domain", status: "fail", detail: `Không kết nối được: ${err.message}` };
   }
 }
 
@@ -75,24 +57,31 @@ export async function checkProcessTunnel() {
 }
 
 export async function checkDiskUsage() {
-  try {
-    const stdout = execSync("df -k /", { encoding: "utf8", timeout: 3000 });
-    const lines = stdout.trim().split("\n");
-    if (lines.length >= 2) {
-      const parts = lines[1].trim().split(/\s+/);
-      const pctStr = parts[4] || "";
-      const pct = parseInt(pctStr.replace("%", ""), 10);
-      if (!isNaN(pct)) {
-        let status = "pass";
-        if (pct >= 92) status = "fail";
-        else if (pct >= 85) status = "warn";
-        return { id: "disk_usage", label: "Dung lượng ổ đĩa SSD", status, detail: `Đang dùng ${pct}% (<85% pass, 85-92% warn, ≥92% fail)` };
-      }
-    }
-    return { id: "disk_usage", label: "Dung lượng ổ đĩa SSD", status: "warn", detail: "Không đọc được % dung lượng đĩa" };
-  } catch (err) {
-    return { id: "disk_usage", label: "Dung lượng ổ đĩa SSD", status: "fail", detail: err.message };
+  // P09 (24/11/2026): trên macOS, "/" là volume hệ thống chỉ đọc (~15 GB) nên % của nó
+  // luôn thấp (61%) trong khi volume dữ liệu đã 95%. Đo volume Data theo GB trống.
+  // APFS dùng chung container: bavail = chỗ trống thật cho mọi volume.
+  const label = "Dung lượng ổ đĩa SSD";
+  const FAIL_GB = Number(process.env.SRE_DISK_FAIL_GB || 10);
+  const WARN_GB = Number(process.env.SRE_DISK_WARN_GB || 25);
+  const candidates = ["/System/Volumes/Data", process.env.WS || "", os.homedir(), "/"].filter(Boolean);
+  for (const target of candidates) {
+    try {
+      const st = fs.statfsSync(target);
+      const freeGB = (st.bavail * st.bsize) / 1024 ** 3;
+      const totalGB = (st.blocks * st.bsize) / 1024 ** 3;
+      if (!(totalGB > 0)) continue;
+      const pct = Math.round((1 - st.bavail / st.blocks) * 100);
+      let status = "pass";
+      if (freeGB < FAIL_GB) status = "fail";
+      else if (freeGB < WARN_GB) status = "warn";
+      return {
+        id: "disk_usage", label, status,
+        detail: `Còn trống ${freeGB.toFixed(1)} GB / ${totalGB.toFixed(0)} GB (đã dùng ${pct}%, ${target}) — ≥${WARN_GB} GB pass, ${FAIL_GB}–${WARN_GB} GB warn, <${FAIL_GB} GB fail`,
+        freeGB: Number(freeGB.toFixed(1)),
+      };
+    } catch {}
   }
+  return { id: "disk_usage", label, status: "warn", detail: "Không đọc được dung lượng đĩa" };
 }
 
 export async function checkSystemResources() {
@@ -134,11 +123,12 @@ export async function checkSystemResources() {
   }
 }
 
-export async function checkLogSizes() {
+export async function checkLogSizes(workspaceRoot = WORKSPACE_ROOT) {
   const logPaths = [
     "/tmp/sokinl-main.log",
-    "/tmp/sokinl-flow.log",
-    "/tmp/tunnel-named.log"
+    "/tmp/tunnel-named.log",
+    path.join(workspaceRoot, ".agents/logs/studio.log"),
+    path.join(workspaceRoot, ".agents/logs/tunnel-studio.log"),
   ];
   let maxBytes = 0;
   const summaries = [];
@@ -149,13 +139,10 @@ export async function checkLogSizes() {
         const mb = (st.size / (1024 * 1024)).toFixed(2);
         summaries.push(`${path.basename(lp)}: ${mb}MB`);
         if (st.size > maxBytes) maxBytes = st.size;
-      } else {
-        summaries.push(`${path.basename(lp)}: (chưa có)`);
       }
-    } catch {
-      summaries.push(`${path.basename(lp)}: (lỗi đọc)`);
-    }
+    } catch {}
   }
+  if (!summaries.length) summaries.push("(chưa có file log)");
   let status = "pass";
   if (maxBytes > 200 * 1024 * 1024) status = "fail";
   else if (maxBytes > 50 * 1024 * 1024) status = "warn";
@@ -163,7 +150,7 @@ export async function checkLogSizes() {
     id: "log_sizes",
     label: "Kích thước log file",
     status,
-    detail: summaries.join(" | ")
+    detail: summaries.slice(0, 4).join(" | ")
   };
 }
 
@@ -227,38 +214,108 @@ export async function checkGitDirty(workspaceRoot = WORKSPACE_ROOT) {
   }
 }
 
-export async function checkGflowAuth() {
-  const cookiePath = path.join(
+export async function checkGflowAuth(workspaceRoot = WORKSPACE_ROOT) {
+  // Kiểm tra cả gflow multi-account trong workspace (.studio/gflow-profiles/acc-*) lẫn profile mặc định
+  const acc1Cookie = path.join(workspaceRoot, ".studio/gflow-profiles/acc-1/profile_acc-1/Default/Cookies");
+  const acc2Cookie = path.join(workspaceRoot, ".studio/gflow-profiles/acc-2/profile_acc-2/Default/Cookies");
+  const defaultCookie = path.join(
     os.homedir(),
     "Library/Application Support/gflow-cli/profile_default/Default/Cookies"
   );
   try {
-    if (!fs.existsSync(cookiePath)) {
+    const activeProfiles = [];
+    for (const [label, p] of [["acc-1", acc1Cookie], ["acc-2", acc2Cookie], ["default", defaultCookie]]) {
+      if (fs.existsSync(p) && fs.statSync(p).size >= 100) {
+        activeProfiles.push(label);
+      }
+    }
+    if (activeProfiles.length === 0) {
       return { id: "gflow_auth", label: "Trạng thái xác thực Flow", status: "warn", detail: "Flow chưa đăng nhập (không thấy file cookie)" };
     }
-    const st = fs.statSync(cookiePath);
-    if (st.size < 100) {
-      return { id: "gflow_auth", label: "Trạng thái xác thực Flow", status: "warn", detail: "Flow chưa đăng nhập (file cookie rỗng)" };
-    }
-    return { id: "gflow_auth", label: "Trạng thái xác thực Flow", status: "pass", detail: `Cookie profile hiện diện (${(st.size / 1024).toFixed(1)} KB)` };
+    return {
+      id: "gflow_auth",
+      label: "Trạng thái xác thực Flow",
+      status: "pass",
+      detail: `Đã kết nối (${activeProfiles.join(", ")})`
+    };
   } catch (err) {
     return { id: "gflow_auth", label: "Trạng thái xác thực Flow", status: "warn", detail: `Lỗi đọc auth: ${err.message}` };
+  }
+}
+
+export async function checkFlowMusicCache(workspaceRoot = WORKSPACE_ROOT) {
+  const cacheDir = path.join(workspaceRoot, "assets", "music-cache");
+  try {
+    if (!fs.existsSync(cacheDir)) {
+      return {
+        id: "flow_music_cache",
+        label: "Kho nhạc Flow Music Cache",
+        status: "warn",
+        detail: "Chưa có thư mục assets/music-cache (chạy node tools/seed-flow-music-cache.mjs)"
+      };
+    }
+    const wavs = fs.readdirSync(cacheDir).filter((f) => f.endsWith(".wav"));
+    if (wavs.length < 30) {
+      return {
+        id: "flow_music_cache",
+        label: "Kho nhạc Flow Music Cache",
+        status: "warn",
+        detail: `Mới có ${wavs.length} file .wav (cần ≥35 stem cho 40 kit)`
+      };
+    }
+    return {
+      id: "flow_music_cache",
+      label: "Kho nhạc Flow Music Cache",
+      status: "pass",
+      detail: `Sẵn sàng ${wavs.length} stem .wav (0% CPU/GPU Mac mini khi dựng)`
+    };
+  } catch (err) {
+    return { id: "flow_music_cache", label: "Kho nhạc Flow Music Cache", status: "warn", detail: err.message };
+  }
+}
+
+export async function checkCommandCodeOffload(workspaceRoot = WORKSPACE_ROOT) {
+  const routingFile = path.join(workspaceRoot, ".agents", "config", "cc-routing.json");
+  const keyFile = path.join(workspaceRoot, ".agents", "state", "cmdcode.env");
+  try {
+    const hasKey = Boolean(process.env.CMD_API_KEY) || (fs.existsSync(keyFile) && fs.statSync(keyFile).size > 10);
+    let defaultModel = "unknown";
+    if (fs.existsSync(routingFile)) {
+      const routing = JSON.parse(fs.readFileSync(routingFile, "utf8"));
+      defaultModel = routing.default || "unknown";
+    }
+    if (!hasKey) {
+      return {
+        id: "cloud_llm_offload",
+        label: "Cloud Offload (DeepSeek V4.1)",
+        status: "warn",
+        detail: `Model: ${defaultModel} (thiếu CMD_API_KEY trong .agents/state/cmdcode.env)`
+      };
+    }
+    return {
+      id: "cloud_llm_offload",
+      label: "Cloud Offload (DeepSeek V4.1)",
+      status: "pass",
+      detail: `Model: ${defaultModel} (Thinking + Vision 1M, giảm tải Mac mini)`
+    };
+  } catch (err) {
+    return { id: "cloud_llm_offload", label: "Cloud Offload (DeepSeek V4.1)", status: "warn", detail: err.message };
   }
 }
 
 export async function runAllChecks(workspaceRoot = WORKSPACE_ROOT) {
   const results = await Promise.all([
     checkService4317(),
-    checkService4318(),
     checkPublicEditor(),
-    checkPublicFlow(),
     checkProcessTunnel(),
     checkDiskUsage(),
     checkSystemResources(),
-    checkLogSizes(),
+    checkLogSizes(workspaceRoot),
     checkBackupFreshness(workspaceRoot),
     checkGitDirty(workspaceRoot),
-    checkGflowAuth()
+    checkGflowAuth(workspaceRoot),
+    checkFlowMusicCache(workspaceRoot),
+    checkCommandCodeOffload(workspaceRoot),
   ]);
 
   let overall = "pass";
@@ -276,7 +333,7 @@ export async function runAllChecks(workspaceRoot = WORKSPACE_ROOT) {
 }
 
 function formatTable(checks) {
-  const colWidths = { id: 20, label: 26, status: 8, detail: 54 };
+  const colWidths = { id: 22, label: 28, status: 8, detail: 54 };
   const pad = (str, len) => {
     const s = String(str || "");
     return s.length > len ? s.slice(0, len - 3) + "..." : s.padEnd(len, " ");
@@ -300,7 +357,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(__filename
     if (isJson) {
       console.log(JSON.stringify(report, null, 2));
     } else {
-      console.log(`\n=== SO KIN L AI — HỆ THỐNG GIÁM SÁT IT OPERATIONS ===`);
+      console.log(`\n=== SO KIN L AI — HỆ THỐNG GIÁM SÁT IT OPERATIONS & CLOUD OFFLOAD ===`);
       console.log(`Thời gian: ${report.generated_at}`);
       console.log(formatTable(report.checks));
       console.log(`\n=> TÌNH TRẠNG TỔNG THỂ: ${report.overall.toUpperCase()} (${report.checks.length} tiêu chí đã kiểm tra)\n`);

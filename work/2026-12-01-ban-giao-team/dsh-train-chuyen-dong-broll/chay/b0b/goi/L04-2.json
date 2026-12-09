@@ -1,0 +1,43 @@
+{
+  "ok": true,
+  "model": "MiniMaxAI/MiniMax-M3",
+  "ms": 2566,
+  "usage": {
+    "prompt_tokens": 4330,
+    "completion_tokens": 163,
+    "total_tokens": 4493,
+    "prompt_tokens_details": {
+      "cached_tokens": 4224,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0
+    },
+    "cache_creation_input_tokens": 0
+  },
+  "verdict": {
+    "tong": "TRUOT",
+    "luat": [
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "8.0s,8.5s,9.0s,9.5s",
+        "bang_chung": "B-roll ngoài trời, người bị quay lưng hoặc chạy, không thấy mặt nói.",
+        "chac": "cao"
+      },
+      {
+        "id": "khac",
+        "ket_qua": "truot",
+        "o": "11.0s,11.5s,12.0s",
+        "bang_chung": "Màn hình montage gồm giao diện, chữ và nhiều ảnh nhỏ.",
+        "chac": "cao"
+      }
+    ],
+    "sua": []
+  },
+  "raw": null,
+  "error": null,
+  "nhan_la": []
+}

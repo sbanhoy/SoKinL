@@ -1,0 +1,28 @@
+1
+00:00:00,000 --> 00:00:02,760
+WordPress là gì mà tại sao nhiều người cốt đớ ghét nó như?
+
+2
+00:00:02,760 --> 00:00:09,040
+Để nó gọi lại thì WordPress là một cái nền tảm giúp các bạn tạo ra những website của riêng mình và đăng tảm nó lên internet
+
+3
+00:00:09,040 --> 00:00:12,000
+Hãy còn gọi là Content Management System
+
+4
+00:00:12,000 --> 00:00:14,360
+hoặc các bạn có thể gọi tắc là CMS
+
+5
+00:00:14,360 --> 00:00:17,760
+Và điều tốt vơi nhất đó chứa là nền tảm là một nền tảm miễn phí
+
+6
+00:00:30,000 --> 00:00:34,560
+Vì nó trở thành chữ màu cũng nhờ các không gian khác nhau như thường cấu thành lên website của bạn
+
+7
+00:01:00,000 --> 00:01:03,200
+Và tất cả thông tin đang có ở trên mô đó
+

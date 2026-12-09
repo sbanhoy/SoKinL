@@ -92,7 +92,7 @@
     tl.to(broken.row, { borderColor: WARN, duration: 0.4, ease: "none" }, tBroken);
     tl.to(broken.num, { backgroundColor: WARN, color: "#2a0605", duration: 0.4, ease: "none" }, tBroken);
     tl.to(broken.dot, { backgroundColor: WARN, borderColor: WARN, duration: 0.4, ease: "none" }, tBroken);
-    const badge = el("div", "sd-badge", "KẸT");
+    const badge = el("div", "sd-badge", (storyboard.stations.find((x) => x.n === "04") || {}).badge || "KẸT");
     broken.row.append(badge);
     gsap.set(badge, { autoAlpha: 0, scale: 0.6 });
     tl.to(badge, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, tBroken + 0.15);

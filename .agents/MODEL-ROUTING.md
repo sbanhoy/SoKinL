@@ -1,84 +1,68 @@
-# MODEL-ROUTING — giao việc đúng model trong gói GOAT ($10/mo)
+# MODEL-ROUTING — một model, một cầu giao việc
 
-Cập nhật 2026-10-30 (sau khi mua GOAT). Nguồn: `cmd --list-models`, trang
-`commandcode.ai/models` (cột Intelligence), giá trong `.agents/config/cc-routing.json`.
-**Một nguồn sự thật duy nhất:** `.agents/config/cc-routing.json` → sửa file đó rồi chạy
-`bash .agents/bin/cc-dsh-sync` (đẩy model vào DSH) — không sửa tay profile DSH.
+> Đối chiếu 26/11/2026. Mâu thuẫn thì `AGENTS.md` §0.1–0.2 thắng file này.
+> Tóm tắt hiện hành về DSH thợ: `map/phong-ban/dsh-tho.md`.
 
-## 1. Model nào mạnh cái gì (chỉ model có trong GOAT)
+## 1. Hiện hành
 
-| Model | Điểm | Ctx | Giá in/out ($/1M) | Cache read | Mạnh nhất ở |
-|---|---|---|---|---|---|
-| `claude-sonnet-5-5` | **56.0** | 1M | 2.00 / 10.00 | 0.10 | tổng hợp tốt nhất: plan, debug khó, review cuối |
-| `meta/muse-spark-1.3` | 48.1 | 1M | 1.25 / 4.25 | 0.15 | reasoning đa phương thức, agent dài hơi; reviewer #2 |
-| `xai/grok-4.7` | 46.4 | 500K | 2.00 / 6.00 | 0.20 | phản biện độc lập, đọc tài liệu dài |
-| `xiaomi/mimo-v2.6-pro` | 46.3 | 1M | 0.43 / 0.87 | **0.0036** | code/agentic đa phương thức, **rẻ nhất trong nhóm mạnh** |
-| `stepfun/Step-5-Preview` | 43.7 | 1M | 1.00 / 2.70 | 0.05 | MoE 600B agentic coding |
-| `claude-haiku-5-5` | 43.4 | 1M | **0.10 / 0.50** | 0.01 | viết tiếng Việt, task ngôn ngữ; closed rẻ nhất |
-| `minimax/minimax-m3.1-flash` | 42.7 | 1M | 0.15 / 0.60 | 0.015 | code đa phương thức, chỉnh "độ nghĩ" |
-| `z-ai/glm-5.3-flash` | 41.8 | 1M | 0.15 / 0.50 | 0.03 | code nhanh, rẻ |
-| `inclusionai/ling-3.1-flash` | 41.1 | 262K | 0.30 / 0.90 | 0.06 | tool-use, suy luận ngắn |
-| `google/gemini-3.8-flash` | 40.9 | 1M | 1.50 / 7.50 | 0.15 | **vision** (ảnh, screenshot, thumbnail), tiếng Việt |
-| `deepseek/deepseek-v4.1-flash` | 39.5 | 1M | 0.15 / 0.60 | **0.003** | ctx 1M, cache rẻ nhất → **model nền của DSH**, tóm tắt/audit dài |
-| `deepseek/deepseek-v4-pro` | 36.0 | 1M | 0.66 / 1.98 | 0.022 | suy luận dài, thay thế khi Flash hụt |
-| `nvidia/nemotron-3.5-super-vl` | 26.5 | 262K | 0.20 / 0.50 | 0.04 | đọc tài liệu scan/OCR bằng ảnh |
-| `moonshotai/Kimi-K3.1-Pro` | chưa chấm | 1M | 2.00 / 10.00 | 0.20 | coding agentic frontier, 1M |
-| `z-ai/glm-5.3-flashx` | chưa chấm | 1M | 0.37 / 1.25 | 0.075 | sửa nhanh, throughput cao |
-| `qwen/qwen3.8-omni-flash` | chưa chấm | 1M | 0.15 / 0.47 | 0.016 | omni-modal (ảnh/audio), rẻ |
-| `reflection/beam:free` | thử nghiệm 31/10 | 1M | **0 / 0** | 0 | 0 credit — việc nhẹ, thử nghiệm, khi cần 0đ. **Probe 31/10: 2/2 task PASS** (format caption ≤60 ký tự + JSON; code `median()` có edge case), 11–12s/task, $0. Copy hơi lặp từ; chưa test task nhiều file. |
+- Một model duy nhất: `deepseek/deepseek-v4.1-flash` qua Command Code. Không model khác, không chuỗi dự phòng.
+- Mã gọi LLM đi qua `tools/llm/gateway.mjs`; cổng ghi sổ `.agents/state/llm-usage.jsonl` (token, không ghi khoá, không ghi nội dung tin nhắn).
+- DSH headless chạy patch `.agents/config/dsh-headless-cc.yml`.
+- Cầu giao việc duy nhất: `~/claude-bridge/run-task.sh <id>` (detached), rồi `~/claude-bridge/verify-task.sh <id>` kiểm lại độc lập.
+- Việc chỉ gồm lệnh máy (render, ffmpeg, nối file, QC, verify) chạy script detached local, không đẩy qua LLM nào.
 
-Điểm = thang Intelligence của Command Code (1 số, không tách "code vs viết"); phần "mạnh nhất ở"
-lấy từ mô tả chính thức của model trong `cmd --list-models`.
+## 2. Vì sao model này
 
-## 2. Bảng giao việc (role → model) — đổi 2026-11-06 theo lệnh anh Long
+Số lấy từ `.agents/config/cc-routing.json`, không suy diễn thêm.
 
-Từ 06/11/2026: **toàn bộ role trỏ `deepseek/deepseek-v4.1-flash`** (0.15/0.60, cache 0.003, ctx 1M,
-**có vision**). Lý do: một model cho mọi việc, cache rẻ nhất, bớt chia tuyến. Đánh đổi đã biết:
-điểm Intelligence 39.5 thấp hơn sonnet 56 / mimo 46, nên task code khó có thể hụt so với trước.
+| Thuộc tính | Giá trị |
+|---|---|
+| Điểm Intelligence | 39.5 |
+| Context | 1.000.000 token |
+| Giá in / out ($/1M) | 0.15 / 0.60 |
+| Cache read ($/1M) | 0.003 |
+| Giá giờ cao điểm in/out/cache | 0.30 / 1.20 / 0.006 |
+| Đầu vào | text + image (có vision) |
+
+Cache read rẻ nhất trong bảng model, nên hợp việc đọc file dài, log dài, tóm tắt, audit.
+Đánh đổi đã biết: điểm 39.5 thấp hơn các model đắt, nên task phải nhỏ và `qc=` phải đo được.
+
+## 3. Bảng vai trò (role → model)
+
+Mọi role trong `cc-routing.json` trỏ cùng một model. Sửa tuyến thì sửa file đó, không sửa tay profile DSH.
 
 | role | Model | Dùng cho |
 |---|---|---|
 | `plan` | deepseek-v4.1-flash | bóc spec, kiến trúc, plan |
 | `code` | deepseek-v4.1-flash | viết/sửa code, build |
-| `code_hard` | deepseek-v4.1-flash | code khó (trước là Kimi K3.1 Pro) |
-| `code_fast` | deepseek-v4.1-flash | sửa nhỏ, script 1 phát |
-| `debug` | deepseek-v4.1-flash | lỗi khó, log dài |
+| `code_hard` | deepseek-v4.1-flash | code khó, nhiều bước |
+| `code_fast` | deepseek-v4.1-flash | sửa nhỏ, script một phát |
+| `debug` | deepseek-v4.1-flash | lỗi khó, đọc log dài |
 | `content` | deepseek-v4.1-flash | nháp tiếng Việt |
 | `content_final` | deepseek-v4.1-flash | bản cuối |
 | `review` | deepseek-v4.1-flash | QC độc lập |
 | `summarize` | deepseek-v4.1-flash | tóm tắt file/log dài |
-| `vision` | deepseek-v4.1-flash | đọc ảnh, screenshot, OCR, thumbnail (đã test 06/11) |
-| `free` | reflection/beam:free | **giữ nguyên** đường 0đ, không đổi sang model trả tiền |
+| `vision` | deepseek-v4.1-flash | đọc ảnh, screenshot, OCR, soi frame |
+| `free` | deepseek-v4.1-flash | không còn đường 0đ, chạy chung model nền |
 
-**Vision:** model này nhận `input: ["text","image"]`. Profile DSH khai đúng; `cc-dsh-sync` đã sửa để
-không làm rơi cờ này khi rebuild. Không cần gọi proxy Gemini trước khi soi ảnh.
+## 4. Ngân sách
 
-**Luật chống đốt tiền vẫn giữ:** việc nặng/nhiều token dùng model cache-read rẻ (giờ là chính nó),
-peak T2–T6 08–11h/13–17h VN DeepSeek ×2 → việc lớn đẩy ra ngoài khung.
+- Gói GOAT $10/tháng, trần credit tới $100.
+- Cap trong `cc-routing.json`: 5 giờ ≤ $20, tuần ≤ $50.
+- Đo tiền thật bằng sổ `.agents/state/llm-usage.jsonl`; thấy chi phí leo nhanh thì báo quản lý, không tự đổi model.
 
-## 3. Ngân sách GOAT $10 (up to $100 credit)
+## 5. Đã chết / không dùng (đối chiếu 26/11/2026)
 
-- Cap: **5h ≤ $20**, **tuần ≤ $50**, **tháng ≤ $100**. Đo tiền thật: `bash .agents/bin/cc-task cost`.
-- Mốc cảnh báo: ngày > $5 hoặc tuần > $30 → cắt model đắt, đổi sang `code_fast`/`summarize`.
-- Top-up khi hết: credit mua thêm không hết hạn, giá at-cost (không markup).
+- `.agents/bin/cc-task` — đã chết: không còn là cầu giao việc, thay bằng `run-task.sh`.
+- `reflection/beam:free` — đã chết: Command Code chặn 403 từ 09/11, không còn đường 0đ.
+- Gemini `gem-task` — đã gỡ 09/11 (403 ToS).
+- Gemma / Ollama (worker local) — đã gỡ 31/10, máy không còn worker local.
+- Google Flow `4318` / `gflow` — đã chết; chỉ gọi khi task cho phép rõ và qua cổng ngân sách.
+- qoder — đã xoá 27/10, không dùng lại.
 
-## 4. DSH dùng Command Code làm mặc định
+## 6. Nguồn sự thật cấu hình
 
-- Default hiện tại: **`commandcode / deepseek/deepseek-v4.1-flash`** (cả profile desktop + web).
-- Đổi default: `bash .agents/bin/cmdcode on <model-id>`; trả về DeepSeek cũ: `.agents/bin/cmdcode off`.
-- Sau khi đổi profile: **mở lại DSH** (hoặc chat mới) để model picker nạp lại.
-- Agent `cmd` CLI (đã cài 1.88.2, đăng nhập `longkin939fex`) dùng cho worker: `.agents/bin/cc-task`.
-
-## 5. Lệnh thường dùng
-
-```bash
-.agents/bin/cc-task models                      # bảng model + điểm + giá + role
-.agents/bin/cc-task status                      # run gần nhất + tiền hôm nay
-.agents/bin/cc-task cost                        # tiền theo ngày
-.agents/bin/cc-task run .agents/tasks/<id>.md   # giao task (route theo role=/model=)
-.agents/bin/cc-task run <task> --role code_fast # ép role
-bash .agents/bin/cc-dsh-sync                    # đẩy model mới vào DSH + set default
-```
-
-Kết quả 1 run: `.agents/runs/<task>__<ts>/RESULT.md` (≤ 40 dòng) + `meta.json` (token, cost, qc).
-DSH **chỉ đọc RESULT.md + `cc-task status`**, không đọc log CLI.
+- `.agents/config/cc-routing.json`: model, role, giá, cap, danh sách model DSH.
+- Sửa xong chạy `bash .agents/bin/cc-dsh-sync` để đẩy model vào profile DSH.
+- Thư mục `.agents/config/` chứa khoá: chỉ ghi đường dẫn, không đọc/in nội dung, không chép vào log hay RESULT.
+- Kết quả một run: `.agents/runs/<id>/RESULT.md` (≤ 40 dòng) + `RESULT.json` theo `.agents/result.schema.json`.

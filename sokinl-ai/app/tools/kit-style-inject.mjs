@@ -52,7 +52,10 @@ const ROLE_NAMES = {
  * cách ink ~36 mức ở cả hai Style (chữ phụ vẫn nhận ra được).
  */
 const MUTED_INK_PCT = 85;
-const MUTED_MIX = `color-mix(in srgb, var(--ink) ${MUTED_INK_PCT}%, var(--paper))`;
+// Kit quy ước ngược (--ink = nền, --paper = chữ; palette đã hoán đổi): chữ phụ phải trộn từ --paper, nếu không sẽ trùng màu nền
+// (25/11: ghi chú của hiring/product-launch/learning-path/myth-busting chìm hẳn vào nền).
+const mutedMix = (inverted) =>
+  `color-mix(in srgb, var(--${inverted ? "paper" : "ink"}) ${MUTED_INK_PCT}%, var(--${inverted ? "ink" : "paper"}))`;
 const ROLE_MODIFIERS = new Set(["on", "in", "off", "no", "non", "anti", "pre"]);
 
 const SKIP_DIRS = new Set([
@@ -171,7 +174,7 @@ function ensureStyleSheet(dir, pal) {
       "  --surface: color-mix(in srgb, var(--paper) 92%, var(--ink));",
       "  --surface-2: color-mix(in srgb, var(--paper) 84%, var(--ink));",
       "  --card: var(--surface);",
-      `  --mute: ${MUTED_MIX};`,
+      `  --mute: ${mutedMix(pal?.inverted === true)};`,
       "  --muted: var(--mute);",
       "}",
       "",
@@ -185,7 +188,7 @@ function ensureStyleSheet(dir, pal) {
       "",
       "/* Token chữ phụ (muted) — tái sinh từ cặp ink/paper thay vì xám literal của kit (task-14) */",
       ":root {",
-      `  --mute: ${MUTED_MIX};`,
+      `  --mute: ${mutedMix(pal?.inverted === true)};`,
       "  --muted: var(--mute);",
       "}",
       "",
@@ -565,9 +568,10 @@ export function injectKitStylePalette(projectDir, styleId, kitId, opts = {}) {
   const basePal = resolvePalette(styleId, opts.palette);
   let pal = basePal;
   let swapped = false;
+  pal = { ...basePal, inverted: roles.inverted };
   if (opts.rolesSwapped !== true) {
     const resolved = swapPaletteForInverted(basePal, roles);
-    pal = { paper: resolved.paper, ink: resolved.ink, accent: resolved.accent };
+    pal = { paper: resolved.paper, ink: resolved.ink, accent: resolved.accent, inverted: roles.inverted };
     swapped = resolved.swapped;
   }
 

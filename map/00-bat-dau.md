@@ -70,7 +70,7 @@ Sau đó mở thêm ghi chú theo đề tài của việc (mục 4). Tối đa 4
 | [[bi-mat]] | Khoá một cửa `~/.config/sokinl/secrets.env`, file cấm đọc, việc làm khi lộ |
 | [[ngan-hang-ymyl]] | Luật ngân hàng và nội dung tiền bạc |
 | [[noi-dung-nen-tang]] | Inauthentic, nhãn AI, bản quyền, luật từng nền tảng |
-| [[vung-cam]] | Thư mục và dữ liệu cấm đụng |
+| [[vung-cam]] · [[goc-repo]] | Thư mục và dữ liệu cấm đụng · gốc repo chỉ có mục trong `tools/root-allow.txt` (`root-lint.sh`) |
 | [[thu-tu-uu-tien]] | Luật mâu thuẫn thì theo thứ tự nào |
 
 ### quy-trinh (làm việc thế nào)
@@ -100,7 +100,7 @@ Sau đó mở thêm ghi chú theo đề tài của việc (mục 4). Tối đa 4
 |---|---|
 | [[long16]] | Engine master 16:9, DỰ KIẾN, v0 trước 05/12 |
 | [[studio-kits]] | Kit video SoKinL và Engine Motion v2 |
-| [[chon-skill]] · [[ref-scan]] | Việc nào dùng skill nào (`skill-router.sh`) · quét repo tham chiếu 3 hãng |
+| [[chon-skill]] · [[kho-skill]] · [[ref-scan]] | Việc nào dùng skill nào (`skill-router.sh`) · kho chung `skills/` + `skill-sync.sh` (4 bên cùng thấy) · quét repo tham chiếu 3 hãng |
 | [[am-thanh]] | Giọng VieNeu, phụ đề whisper, nhạc, chuẩn âm lượng |
 | [[anh-va-veo]] | Ảnh AI và Veo qua gflow (Gemini làm B-roll, project Long-Sokinl), cổng ngân sách |
 | [[kiem-chat-luong]] | QC video, gates, bộ kiểm |

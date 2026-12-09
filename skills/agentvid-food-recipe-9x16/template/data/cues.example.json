@@ -1,0 +1,56 @@
+[
+  {
+    "sfx": "synth-pop",
+    "scene": "s01-hero",
+    "word": "trứng",
+    "vol": 0.22
+  },
+  {
+    "sfx": "synth-whoosh",
+    "scene": "s02-meta",
+    "at": 0,
+    "vol": 0.2
+  },
+  {
+    "sfx": "synth-pop",
+    "scene": "s02-meta",
+    "word": "bước",
+    "vol": 0.22
+  },
+  {
+    "sfx": "synth-pop",
+    "scene": "s03-step1",
+    "word": "một",
+    "vol": 0.22
+  },
+  {
+    "sfx": "synth-tick",
+    "scene": "s03-step1",
+    "word": "trứng",
+    "vol": 0.2
+  },
+  {
+    "sfx": "synth-pop",
+    "scene": "s04-step2",
+    "word": "hai",
+    "vol": 0.22
+  },
+  {
+    "sfx": "synth-pop",
+    "scene": "s05-step3",
+    "word": "ba",
+    "vol": 0.22
+  },
+  {
+    "sfx": "synth-whoosh",
+    "scene": "s06-finale",
+    "at": 0,
+    "vol": 0.2
+  },
+  {
+    "sfx": "synth-success",
+    "scene": "s07-cta",
+    "word": "lưu",
+    "vol": 0.24
+  }
+]

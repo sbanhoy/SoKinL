@@ -1,0 +1,71 @@
+{
+  "_about": "Words that cost reach on TikTok / Facebook Reels, from plans/reports/research-261022-1500-tiktok-suppression-policy-report.md section 7. Platform policy is by behaviour, not by word: this table is community experience, a cheap risk cut, never a promise. level: error = fails gate A when the word sits in the opening line, the cover or a title, or the first caption line, and warns elsewhere; warn = always a warning. A theme adds or removes entries in theme.json contentSafety {add, remove}; a project allows a word on purpose in script.json contentSafety.allow [{term, why}].",
+  "groups": {
+    "violence": "violence / death words (also as a metaphor)",
+    "body": "body and weight words",
+    "get-rich": "income promises, get-rich-quick, MLM wording",
+    "scam": "scam / cheating / hack wording",
+    "bait": "pressure and bait calls to action",
+    "claim": "health and result claims",
+    "contact": "off-platform contact, platform names",
+    "gambling": "gambling wording"
+  },
+  "terms": [
+    {"group": "violence", "pattern": "chết hàng", "level": "error", "say": "tồn kho lâu / hàng nằm kho / bán chậm"},
+    {"group": "violence", "pattern": "(?:shop|kênh|trang|page|cửa hàng) chết", "level": "error", "say": "shop im ắp / kênh chững lại"},
+    {"group": "violence", "pattern": "chết(?! hàng)", "level": "error", "say": "bỏ đi / ngừng / khựng lại (kể cả nghĩa bóng)"},
+    {"group": "violence", "pattern": "giết", "level": "error", "say": "hạ mạnh / vượt lên (giết giá = hạ giá mạnh)"},
+    {"group": "violence", "pattern": "đâm(?! ra\\b)", "level": "error", "say": "đơn dồn về / tăng vọt (đâm đơn = đơn tăng vọt)"},
+    {"group": "violence", "pattern": "bom hàng|bom đơn", "level": "error", "say": "khách không nhận hàng / đơn bị hoàn"},
+    {"group": "violence", "pattern": "nổ đơn", "level": "error", "say": "ra nhiều đơn / đơn về nhiều"},
+    {"group": "violence", "pattern": "tử huyệt", "level": "error", "say": "điểm yếu lớn nhất"},
+    {"group": "violence", "pattern": "đánh sập|đại chiến giá|đánh nhau về giá", "level": "error", "say": "cú sốc / cạnh tranh về giá"},
+    {"group": "violence", "pattern": "tự sát", "level": "error", "say": "tự làm khó mình"},
+    {"group": "violence", "pattern": "máu me|đẫm máu|chiến trường", "level": "error", "say": "sân chơi cạnh tranh / cạnh tranh gắt"},
+    {"group": "violence", "pattern": "tuyên chiến|sống còn|sinh tử", "level": "warn", "say": "đối đầu / quan trọng nhất"},
+    {"group": "violence", "pattern": "\\b(?:kill|killing|suicide)\\b", "level": "error", "say": "stop / end / fail"},
+
+    {"group": "body", "pattern": "béo(?! bở)", "level": "error", "say": "bỏ chủ đề ngoại hình"},
+    {"group": "body", "pattern": "béo bở", "level": "error", "say": "có lợi nhuận tốt / mảng nhiều cơ hội"},
+    {"group": "body", "pattern": "mập|gầy|lùn|ốm yếu", "level": "error", "say": "bỏ chủ đề ngoại hình"},
+    {"group": "body", "pattern": "giảm cân|đốt mỡ|detox", "level": "error", "say": "tránh chủ đề (quảng bá bị cấm); thời trang: dáng gọn / mặc tôn dáng"},
+    {"group": "body", "pattern": "xấu xí|già nua", "level": "error", "say": "chưa hợp / chưa phù hợp"},
+    {"group": "body", "pattern": "\\b(?:fat|obese|skinny)\\b", "level": "error", "say": "drop the body remark"},
+
+    {"group": "get-rich", "pattern": "làm giàu nhanh|giàu nhanh|làm giàu", "level": "error", "say": "xây shop bền vững từng bước"},
+    {"group": "get-rich", "pattern": "\\bx\\s?[2-9]\\b(?!\\s?(?:g|gb|mb))|nhân đôi vốn|gấp đôi vốn", "level": "error", "say": "tăng doanh thu nếu làm đúng (không hứa con số)"},
+    {"group": "get-rich", "pattern": "không cần vốn|ra tiền ngay|thu nhập thụ động|thu nhập khủng|tiền tỷ|lãi khủng", "level": "error", "say": "vốn ban đầu thấp (nói chi phí thật) / doanh thu đều theo tháng"},
+    {"group": "get-rich", "pattern": "đa cấp|\\bmlm\\b|kim tự tháp|bùng nổ doanh số|thần tốc", "level": "error", "say": "tăng doanh số dần theo kế hoạch"},
+    {"group": "get-rich", "pattern": "lợi nhuận 100\\s?%|lãi 100\\s?%", "level": "error", "say": "lợi nhuận [số thật] trên [điều kiện]"},
+    {"group": "get-rich", "pattern": "kiếm tiền", "level": "warn", "say": "tạo doanh thu / bán được hàng"},
+    {"group": "get-rich", "pattern": "lỗ chổng vó", "level": "warn", "say": "lỗ nặng / lỗ lớn"},
+    {"group": "get-rich", "pattern": "vay tiền|lãi suất", "level": "warn", "say": "chi phí vốn / nguồn vốn xoay vòng"},
+    {"group": "get-rich", "pattern": "\\bget rich\\b|\\bpassive income\\b|\\bmake money fast\\b", "level": "error", "say": "build the shop step by step"},
+
+    {"group": "scam", "pattern": "hack like|buff view|buff like|mua tương tác", "level": "error", "say": "(không nói: vi phạm tương tác giả)"},
+    {"group": "scam", "pattern": "\\bhack\\b|hack doanh số|hack thuật toán", "level": "error", "say": "mẹo / cách làm tối ưu"},
+    {"group": "scam", "pattern": "lừa đảo|lừa gạt", "level": "error", "say": "gian lận / chiêu trò gây hiểu lầm (khi cảnh báo, ghi lý do vào allow)"},
+    {"group": "scam", "pattern": "lách luật", "level": "warn", "say": "tối ưu trong quy định"},
+    {"group": "scam", "pattern": "ăn chặn|mánh khoé|mánh khóe|thủ thuật gian", "level": "warn", "say": "giữ phần chênh lệch / cách làm, kinh nghiệm"},
+    {"group": "scam", "pattern": "sự thật gây sốc|bí mật bị che giấu|tuyệt chiêu bí mật", "level": "warn", "say": "điều đáng biết / cách làm ít người để ý"},
+    {"group": "scam", "pattern": "hàng fake|hàng nhái|xài chùa", "level": "warn", "say": "hàng không chính hãng / dùng miễn phí hợp lệ"},
+
+    {"group": "bait", "pattern": "nhanh tay|cháy hàng|sắp hết hàng", "level": "warn", "say": "còn số lượng có hạn (nếu đúng sự thật, kèm lý do)"},
+    {"group": "bait", "pattern": "giảm giá sốc", "level": "warn", "say": "giá ưu đãi (kèm thời hạn thật)"},
+    {"group": "bait", "pattern": "click link nhận quà|nhận quà miễn phí|miễn phí cho tất cả|quay số trúng", "level": "warn", "say": "xem mô tả hồ sơ / tặng kèm [nói rõ điều kiện]"},
+    {"group": "bait", "pattern": "mua ngay", "level": "warn", "say": "xem thêm / chọn sản phẩm"},
+
+    {"group": "claim", "pattern": "trị dứt điểm|khỏi ngay|chữa khỏi|chữa ung thư|trắng da", "level": "warn", "say": "hỗ trợ cải thiện / giúp giảm"},
+    {"group": "claim", "pattern": "hiệu quả ngay lần đầu|chắc chắn hiệu quả", "level": "warn", "say": "thấy thay đổi sau vài lần"},
+    {"group": "claim", "pattern": "tốt nhất thị trường|số 1 thị trường", "level": "warn", "say": "được nhiều người chọn"},
+    {"group": "claim", "pattern": "vĩnh viễn", "level": "warn", "say": "lâu dài / bền"},
+
+    {"group": "contact", "pattern": "inbox mình|link bio|link ở bio|kết bạn zalo", "level": "warn", "say": "xem hồ sơ / bình luận ghim"},
+    {"group": "contact", "pattern": "\\b(?:sđt|số điện thoại)\\b", "level": "warn", "say": "thông tin liên hệ ở trang cá nhân"},
+    {"group": "contact", "pattern": "\\bzalo\\b", "level": "warn", "say": "kênh nhắn tin ở hồ sơ"},
+    {"group": "contact", "pattern": "\\b(?:shopee|lazada|tiki)\\b", "level": "warn", "say": "sàn thương mại điện tử / các sàn lớn (kênh dạy sàn cụ thể: ghi lý do vào allow)"},
+
+    {"group": "gambling", "pattern": "đánh bạc|cờ bạc|ma tuý|ma túy", "level": "error", "say": "bỏ"},
+    {"group": "gambling", "pattern": "all-in|đánh cược|canh bạc", "level": "warn", "say": "đặt vốn có tính toán / quyết định lớn"}
+  ]
+}

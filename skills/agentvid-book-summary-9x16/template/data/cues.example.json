@@ -1,0 +1,56 @@
+[
+  {
+    "sfx": "synth-whoosh",
+    "scene": "s01-hook",
+    "at": 0,
+    "vol": 0.2
+  },
+  {
+    "sfx": "synth-pop",
+    "scene": "s02-stakes",
+    "word": "kiệt",
+    "vol": 0.22
+  },
+  {
+    "sfx": "synth-whoosh",
+    "scene": "s03-idea1",
+    "at": 0,
+    "vol": 0.2
+  },
+  {
+    "sfx": "synth-pop",
+    "scene": "s03-idea1",
+    "word": "một",
+    "vol": 0.22
+  },
+  {
+    "sfx": "synth-whoosh",
+    "scene": "s04-idea2",
+    "at": 0,
+    "vol": 0.2
+  },
+  {
+    "sfx": "synth-pop",
+    "scene": "s04-idea2",
+    "word": "hai",
+    "vol": 0.22
+  },
+  {
+    "sfx": "synth-whoosh",
+    "scene": "s05-idea3",
+    "at": 0,
+    "vol": 0.2
+  },
+  {
+    "sfx": "synth-pop",
+    "scene": "s05-idea3",
+    "word": "ba",
+    "vol": 0.22
+  },
+  {
+    "sfx": "synth-success",
+    "scene": "s06-action",
+    "word": "lưu",
+    "vol": 0.24
+  }
+]

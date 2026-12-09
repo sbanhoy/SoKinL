@@ -1,0 +1,54 @@
+{
+  "title": "20s product ad",
+  "runtime": 20,
+  "aspect": "9:16",
+  "model": "veo-fast",
+  "project_name": "client-20s-v1",
+  "product": {
+    "name": "the product",
+    "reference": "assets/product.png",
+    "must_match": "same shape, proportions, colour, label, typography; no invented variants or text"
+  },
+  "style": "premium commercial cinematography, warm amber practicals, 35mm lens, shallow depth of field, controlled highlights, subtle grain",
+  "audio": "clean room tone, product SFX, no music (music added in post)",
+  "negative": "no on-screen text, no captions, no watermark, no logo distortion, no extra fingers, no deformed hands, no morphing, no flicker, no jump cuts, no duplicate product, no invented label",
+  "scenes": [
+    {
+      "id": "01-hook",
+      "duration": 8,
+      "mode": "i2v",
+      "initial_frame": "assets/product.png",
+      "shot": "macro close-up",
+      "subject": "the product",
+      "action": "is opened slowly, a thick ribbon of product pours into a glass",
+      "location": "a dark walnut kitchen counter at dawn",
+      "composition": "low angle, product fills the left third, shallow depth of field, warm rim light",
+      "audio": "the click of the lid, a slow viscous pour, quiet room tone",
+      "dialogue": ""
+    },
+    {
+      "id": "02-use",
+      "duration": 8,
+      "shot": "medium close-up",
+      "subject": "a pair of hands",
+      "action": "stirs the product into a glass of iced coffee, ice clinks",
+      "location": "the same counter, soft morning window light",
+      "composition": "eye-level, hands and glass centered, 50mm, shallow depth of field",
+      "audio": "ice clink, spoon against glass, gentle pour",
+      "dialogue": ""
+    },
+    {
+      "id": "03-cta",
+      "duration": 4,
+      "mode": "i2v",
+      "initial_frame": "assets/product.png",
+      "shot": "packshot",
+      "subject": "the product",
+      "action": "sits still on a cream pedestal as light sweeps across the label",
+      "location": "a clean cream studio set",
+      "composition": "centered, eye-level, 85mm, controlled highlights, generous negative space for the CTA",
+      "audio": "clean room tone, one soft product click",
+      "dialogue": ""
+    }
+  ]
+}

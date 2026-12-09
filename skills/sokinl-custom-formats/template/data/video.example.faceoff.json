@@ -1,0 +1,264 @@
+{
+  "format": "faceoff",
+  "slug": "faceoff-5g-vs-6g",
+  "meta": {
+    "title": "5G vs 6G",
+    "sub": "KHÁC NHAU Ở ĐÂU?",
+    "hookQuestion": "CHỌN CÁI NÀO?"
+  },
+  "brand": {
+    "name": "SoKinL AI",
+    "url": "https://editor.kimminso.com"
+  },
+  "ticker": [
+    "TRẠNG THÁI",
+    "·",
+    "TỐC ĐỘ",
+    "·",
+    "ỨNG DỤNG",
+    "·",
+    "NGUỒN: ITU · 3GPP"
+  ],
+  "sources": [
+    {
+      "label": "ITU-R M.2410",
+      "url": "https://www.itu.int/rec/R-REC-M.2410/en"
+    },
+    {
+      "label": "ITU-R M.2160",
+      "url": "https://www.itu.int/rec/R-REC-M.2160/en"
+    },
+    {
+      "label": "ITU-R IMT-2020",
+      "url": "https://www.itu.int/en/ITU-R/study-groups/rsg5/rwp5d/imt-2020/Pages/default.aspx"
+    },
+    {
+      "label": "ITU-R IMT-2030",
+      "url": "https://www.itu.int/en/ITU-R/study-groups/rsg5/rwp5d/imt-2030/Pages/default.aspx"
+    },
+    {
+      "label": "3GPP Rel-21 timeline",
+      "url": "https://www.3gpp.org/news-events/3gpp-news/rel21-timeline"
+    }
+  ],
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Hải Đăng"
+  },
+  "highlights": [
+    "5G",
+    "6G",
+    "20 Gbps",
+    "12/2028",
+    "IMT-2030",
+    "IMT-2020",
+    "ISAC",
+    "AIAC",
+    "AI",
+    "3GPP",
+    "ITU"
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "pad": 0.5666666666666667
+    },
+    {
+      "id": "five",
+      "pad": 0.6
+    },
+    {
+      "id": "six",
+      "pad": 0.7
+    },
+    {
+      "id": "criteria",
+      "pad": 1.0
+    },
+    {
+      "id": "insight",
+      "pad": 1.3
+    },
+    {
+      "id": "cta",
+      "pad": 1.5
+    }
+  ],
+  "lines": [
+    {
+      "id": "face-hook",
+      "text": "5G và 6G khác nhau ở đâu? Có cần chờ 6G không?",
+      "scene": "hook",
+      "offset": 0.3333333333333333
+    },
+    {
+      "id": "face-5g",
+      "text": "5G là thế hệ mạng đang được triển khai và dùng ngay trên điện thoại hiện có.",
+      "scene": "five",
+      "offset": 0.4
+    },
+    {
+      "id": "face-6g",
+      "text": "6G, tên chính thức là IMT-2030, là thế hệ kế tiếp đang được ITU định nghĩa.",
+      "scene": "six",
+      "offset": 0.4
+    },
+    {
+      "id": "face-crit-intro",
+      "text": "Ba tiêu chí đáng so.",
+      "scene": "criteria",
+      "offset": 0.2
+    },
+    {
+      "id": "face-crit-1",
+      "text": "Một, trạng thái: 5G đang dùng, 6G còn đang chuẩn hoá.",
+      "scene": "criteria"
+    },
+    {
+      "id": "face-crit-2",
+      "text": "Hai, tốc độ đỉnh: 5G đạt 20 gigabit mỗi giây theo yêu cầu IMT-2020. 6G chưa có con số chốt.",
+      "scene": "criteria"
+    },
+    {
+      "id": "face-crit-3",
+      "text": "Ba, ứng dụng: 5G có ba nhóm quen thuộc; 6G thêm những nhóm mới như AI và cảm biến tích hợp.",
+      "scene": "criteria"
+    },
+    {
+      "id": "face-insight",
+      "text": "Vậy 6G chưa phải để chọn hôm nay. Là để chuẩn bị.",
+      "scene": "insight",
+      "offset": 0.4
+    },
+    {
+      "id": "face-cta",
+      "text": "Lưu lại khi cần quyết định.",
+      "scene": "cta",
+      "offset": 0.5
+    }
+  ],
+  "content": {
+    "faceoff": {
+      "hook": {
+        "caption": "KHÁC NHAU Ở ĐÂU?",
+        "questionLines": [
+          "CHỌN CÁI",
+          "NÀO?"
+        ],
+        "plates": [
+          {
+            "name": "5G",
+            "tag": "A · HÔM NAY",
+            "color": "mint"
+          },
+          {
+            "name": "6G",
+            "tag": "B · THẾ HỆ KẾ",
+            "color": "amber"
+          }
+        ]
+      },
+      "definitions": [
+        {
+          "side": "a",
+          "name": "5G",
+          "color": "mint",
+          "label": "A · HÔM NAY",
+          "body": "Thế hệ mạng đang được triển khai thương mại, dùng ngay trên điện thoại hiện có.",
+          "chips": [
+            "ĐANG DÙNG",
+            "KHÔNG CẦN CHỜ"
+          ],
+          "source": "ITU-R IMT-2020",
+          "lineId": "face-5g"
+        },
+        {
+          "side": "b",
+          "name": "6G",
+          "color": "amber",
+          "label": "B · THẾ HỆ KẾ",
+          "body": "Tên chính thức là IMT-2030: thế hệ kế tiếp đang được ITU định nghĩa và chuẩn hoá.",
+          "chips": [
+            "IMT-2030",
+            "ĐANG CHUẨN HOÁ"
+          ],
+          "source": "ITU-R M.2160",
+          "lineId": "face-6g"
+        }
+      ],
+      "criteria": {
+        "title": "SO 3 TIÊU CHÍ",
+        "titleAccent": "3 TIÊU CHÍ",
+        "source": "NGUỒN: ITU-R M.2410 · M.2160 · 3GPP REL-21",
+        "rows": [
+          {
+            "label": "01 · TRẠNG THÁI",
+            "note": "HIỆN TẠI",
+            "a": {
+              "value": "ĐANG DÙNG",
+              "level": 10
+            },
+            "b": {
+              "value": "ĐANG CHUẨN HOÁ",
+              "level": 4
+            }
+          },
+          {
+            "label": "02 · TỐC ĐỘ ĐỈNH",
+            "note": "YÊU CẦU",
+            "a": {
+              "value": "20 Gbps*",
+              "level": 6
+            },
+            "b": {
+              "value": "CHƯA CHỐT",
+              "level": 0,
+              "dashed": true
+            }
+          },
+          {
+            "label": "03 · ỨNG DỤNG",
+            "note": "DANH MỤC",
+            "a": {
+              "value": "3 NHÓM",
+              "level": 4
+            },
+            "b": {
+              "value": "6 NHÓM MỚI",
+              "level": 8
+            }
+          }
+        ],
+        "footnote": "*20 Gbps là yêu cầu IMT-2020 (downlink), không phải tốc độ thực tế. 6G: ITU đang hoàn thiện yêu cầu kỹ thuật (TPR 02/2026)."
+      },
+      "insight": {
+        "lines": [
+          "6G CHƯA PHẢI ĐỂ CHỌN.",
+          "LÀ ĐỂ CHUẨN BỊ."
+        ],
+        "timeline": [
+          {
+            "t": "12/2026",
+            "l": "ITU chốt yêu cầu kỹ thuật"
+          },
+          {
+            "t": "12/2028",
+            "l": "3GPP freeze chuẩn 6G"
+          },
+          {
+            "t": "2029",
+            "l": "ITU nhận hồ sơ công nghệ"
+          }
+        ],
+        "source": "Nguồn: ITU-R M.2410 · M.2160 · 3GPP Rel-21"
+      },
+      "cta": {
+        "lines": [
+          "LƯU LẠI",
+          "KHI CẦN QUYẾT ĐỊNH."
+        ],
+        "source": "Nguồn: ITU-R M.2410 · M.2160 · 3GPP Rel-21\nĐọc ngày 23/10/2026"
+      }
+    }
+  }
+}

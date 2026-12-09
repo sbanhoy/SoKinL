@@ -1,0 +1,60 @@
+{
+  "title": "5 kit SoKinL AI lên studio",
+  "source": "agentvid-kits-2026-10/KIT-STATUS.md (mục 1, 8, 9, 10) + COORDINATION.md log 2026-10-23",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Thanh Bình",
+    "tempo": 1
+  },
+  "align": "auto",
+  "scenes": [
+    {
+      "id": "s01-cover",
+      "lines": [
+        { "text": "Ê! SoKinL AI mở studio năm kit." },
+        { "text": "Video dọc dựng ngay trên máy của bạn." }
+      ]
+    },
+    {
+      "id": "s02-workflows",
+      "lines": [
+        { "text": "Siêu năng lực một: năm kit riêng." },
+        { "text": "Nông sản, công nghệ, comic, so sánh, explainer." }
+      ]
+    },
+    {
+      "id": "s03-gate",
+      "lines": [
+        { "text": "Siêu năng lực hai: chọn kit, mỗi video một kit." },
+        { "text": "Không trộn look. Không trộn nhạc." }
+      ]
+    },
+    {
+      "id": "s04-qc",
+      "lines": [{ "text": "Hết trộn kit! Chọn một kit thôi." }]
+    },
+    {
+      "id": "s05-chat",
+      "lines": [
+        { "text": "Siêu năng lực ba: cổng kiểm soát." },
+        { "text": "Trợ lý dựng, reviewer độc lập chấm." }
+      ]
+    },
+    {
+      "id": "s06-keys",
+      "lines": [
+        { "text": "Siêu năng lực bốn: một lệnh render." },
+        { "text": "Master, social, poster, phụ đề, QC." }
+      ]
+    },
+    {
+      "id": "s07-outro",
+      "outro": true,
+      "lines": [
+        { "text": "SoKinL AI." },
+        { "text": "Năm kit, một studio." }
+      ]
+    }
+  ],
+  "language": "vi"
+}

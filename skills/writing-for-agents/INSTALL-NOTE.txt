@@ -1,0 +1,2 @@
+Nguồn: https://github.com/mattpocock/skills (MIT) — commit 4ae2317, cài 2026-11-09
+Bản gốc giữ nguyên nội dung, không sửa. Ghi chú cài đặt: AGENTS.local.md §18.

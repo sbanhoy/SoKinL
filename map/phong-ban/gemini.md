@@ -1,6 +1,6 @@
 ---
 loai: phong-ban
-cap_nhat: 2026-12-08
+cap_nhat: 2026-12-09
 nguon: plans/claudeteam-th-suy-ngh-polished-fox.md §2, §4; journal wf_b60d7401 (mac-org); CLAUDE.md
 chu_so_huu: anh-long
 ---
@@ -15,6 +15,7 @@ chu_so_huu: anh-long
 ## Gem: worker của chỉ huy (anh Long duyệt 08/12/2026)
 - Gemini gửi đơn xin làm worker (`.agents/inbox/claude/TU-GEMINI-DANG-KY-2026-12-08.md`); anh Long đặt tên **Gem** và giao việc.
 - Bậc R0–R1, dưới quyền [[chi-huy]], giống [[pro-ca-nhan]]: không cầm gậy, không giao việc DSH, không đọc gu, không đọc khoá.
+- **Skill (09/12):** đầu mỗi phiếu đọc `skills/SKILLS.md`, cần skill nào mở `SKILL.md` theo cột «đường»; chỉ dùng, không sửa skill. Xem [[kho-skill]].
 - Hộp nhận việc: `.agents/inbox/gem/PHIEU-GEM-*.md`. Ghi kết quả vào `work/<ngày>-gem/`, báo lại `.agents/inbox/claude/TU-GEM-*.md`.
 - Phiếu đầu: GEM-01 báo cáo vault Obsidian `map/`, đích "cả hệ thống của anh đều dùng Obsidian" (xong 08/12, chỉ huy kiểm 4 phát hiện đúng).
 - Gem chạy trong Gemini.app trên Mac. Gemini CLI `gemini -p` bị Google chặn (`UNSUPPORTED_CLIENT`, 08/12), nên không giao tự động qua CLI; nhịp giao/nhận ghi ở `.agents/inbox/gem/README.md`.

@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# pre-commit chung (bật bằng: git config core.hooksPath tools/githooks)
+# 1) luật gốc repo  2) kho skill: SKILLS.md khớp, không có gu/tầng đóng băng trong skills/
+set -e
+ROOT="$(git rev-parse --show-toplevel)"
+bash "$ROOT/tools/root-lint.sh"
+if git diff --cached --name-only | grep -q '^skills/'; then
+  bash "$ROOT/tools/skill-sync.sh" --check-repo
+fi

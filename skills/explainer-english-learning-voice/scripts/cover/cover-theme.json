@@ -1,0 +1,19 @@
+{
+  "style": "A",
+  "aspect": "9x16",
+  "palette": {
+    "bg": "#fffbe6",
+    "ink": "#1d3557",
+    "accent": "#c73e3e",
+    "accent2": "#ffd93d",
+    "surface": "#ffffff",
+    "bad": "#c73e3e"
+  },
+  "mascots": {
+    "cheer": "template/assets/mascot-cheer.png",
+    "pointing": "template/assets/mascot-pointing.png",
+    "talking": "template/assets/mascot-talking.png",
+    "thinking": "template/assets/mascot-thinking.png"
+  },
+  "defaultMascot": "talking"
+}

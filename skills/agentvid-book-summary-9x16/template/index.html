@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!--
+  agentvid-book-summary composition: tóm tắt sách 90 giây (1080x1920, 9:16).
+  Đúng 4 nhịp: hook (câu trích <=25 từ) -> stakes (nỗi đau) -> payoff (3 ý) -> action (hành động 24h + CTA lưu).
+  Look giấy sách, Be Vietnam Pro + serif, safe top 300 / bottom 300, caption 2-5 từ.
+-->
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width={{WIDTH}}, height={{HEIGHT}}">
+    <title>Book Summary 90s</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="styles/{{STYLE}}.css">
+    <link rel="stylesheet" href="tb-base.css">
+    <link rel="stylesheet" href="tb-scenes.css">
+    <link rel="stylesheet" href="bs-scenes.css">
+  </head>
+  <body class="style-{{STYLE}}">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="60" data-width="{{WIDTH}}" data-height="{{HEIGHT}}" data-style="{{STYLE}}" style="width: {{WIDTH}}px; height: {{HEIGHT}}px">
+      <div id="stage-bg" class="layer"><div id="glow" data-layout-allow-overflow></div></div>
+      <div id="stage" class="layer"></div>
+      <div id="mascot" class="layer"></div>
+      <div id="hdr" class="layer"></div>
+      <div id="wordmark" data-brand="name">Sách 90 Giây</div>
+      <div id="captions" class="layer"></div>
+      <div id="fade" class="layer"></div>
+      <audio id="mix" src="assets/audio/mix.m4a" data-start="0" data-duration="60" data-track-index="10" data-volume="1"></audio>
+    </div>
+
+    <script>/*TIMING:BEGIN*/window.TIMING=null;/*TIMING:END*/</script>
+    <script>/*BRAND:BEGIN*/window.BRAND=null;/*BRAND:END*/</script>
+    <script>/*STORYBOARD:BEGIN*/window.STORYBOARD=null;/*STORYBOARD:END*/</script>
+    <script src="runtime/motion-runtime.js"></script>
+    <script src="runtime/brand-signature.js"></script>
+    <script src="runtime/scene-registry.js"></script>
+    <script src="scenes/tb-calc.js"></script>
+    <script src="scenes/tb-dom.js"></script>
+    <script src="scenes/tb-brand-logo.js"></script>
+    <script src="scenes/tb-captions.js"></script>
+    <script src="scenes/tb-scene-title-stat-outro.js"></script>
+    <script src="scenes/tb-scene-tree-stack.js"></script>
+    <script src="scenes/tb-scene-compare-bars.js"></script>
+    <script src="scenes/tb-scene-flow-code.js"></script>
+    <script src="scenes/tb-scene-media.js"></script>
+    <script src="scenes/tb-scene-segments.js"></script>
+    <script src="scenes/tb-mascot.js"></script>
+    <script src="scenes/bs-scenes.js"></script>
+    <script src="scenes/tb-main.js"></script>
+    <script>
+      (() => {
+        document.documentElement.lang = window.TIMING.language || "vi";
+        const kit = MotionKit.create(window.TIMING);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = kit.tl;
+        TB.build(kit);
+      })();
+    </script>
+  </body>
+</html>

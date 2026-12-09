@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dancer chèn chữ</title>
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0f;--panel:#17171b;--ink:#f3f1ea;--mute:#9a978e;--gold:#e8c04a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Be Vietnam Pro',sans-serif;min-height:100vh}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:28px;max-width:1240px;margin:0 auto;padding:24px 16px}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}}
+h1{font-size:22px;font-weight:800;margin-bottom:4px}
+.sub{color:var(--mute);font-size:14px;margin-bottom:18px;line-height:1.5}
+.scenes{display:flex;flex-direction:column;gap:10px}
+.sc{background:var(--panel);border:1px solid #2a2a30;border-radius:12px;padding:14px 16px;cursor:pointer;text-align:left;color:inherit;font:inherit}
+.sc:hover{border-color:#4a4a55}.sc.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.sc .n{font-family:Anton;color:var(--gold);font-size:15px;letter-spacing:.04em}
+.sc .t{font-weight:700;font-size:16px;margin:2px 0 6px}
+.sc .d{font-size:13.5px;color:var(--mute);line-height:1.55}.sc .d b{color:#d7c8ff}
+.ctrl{display:flex;gap:8px;margin:14px 0 0;flex-wrap:wrap;align-items:center}
+.btn{background:#25252b;border:1px solid #3a3a42;color:var(--ink);border-radius:8px;padding:8px 14px;font:600 14px 'Be Vietnam Pro';cursor:pointer}
+#scrub{flex:1;min-width:160px}
+.clock{font:600 13px ui-monospace,monospace;color:var(--mute);margin-top:10px}
+.taps{font-size:13px;color:var(--mute);margin-top:14px;line-height:1.6}.taps kbd{background:#25252b;border:1px solid #3a3a42;border-radius:4px;padding:0 6px;color:var(--ink)}
+#taplist{font:600 13px ui-monospace,monospace;color:var(--gold);margin-top:6px;word-break:break-word}
+.phone{position:sticky;top:20px;width:100%;max-width:440px;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 20px 60px #0008}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden;background:#000}
+#cam,#inner{position:absolute;inset:0}
+#stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.safe{position:absolute;left:5.46%;right:12.96%;top:11.98%;bottom:24.01%;border:2px dashed #ff2d2d88;display:none;z-index:99}
+body.safe-on .safe{display:block}
+.e{position:absolute;opacity:0}
+.door{top:0;width:540px;height:1920px;background:repeating-linear-gradient(90deg,#0002 0 5px,#0000 5px 25px),linear-gradient(160deg,#7a4a22,#4b2a10 60%,#3a200b);border:18px solid #2a1606;box-shadow:inset 0 0 0 32px #5c3514,inset 0 0 0 39px #2a1606}
+.door:before{content:"";position:absolute;inset:107px 72px;border:10px solid #2a1606;background:repeating-linear-gradient(45deg,#0000 0 32px,#2a160655 32px 39px),repeating-linear-gradient(-45deg,#0000 0 32px,#2a160655 32px 39px)}
+.door:after{content:"";position:absolute;top:930px;width:32px;height:107px;border-radius:16px;background:#e8c04a}
+.dl{left:0;transform-origin:0 50%}.dl:after{right:32px}
+.dr{left:540px;transform-origin:100% 50%}.dr:after{left:32px}
+.spark{width:107px;height:107px;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);filter:drop-shadow(0 0 18px #fff)}
+.smoke{width:465px;height:465px;border-radius:50%;background:radial-gradient(circle,#ffffffcc,#ffffff00 70%);filter:blur(14px)}
+body.shot .wrap{display:block;padding:0}body.shot .wrap>div:first-child{display:none}body.shot .phone{max-width:540px;width:540px;border-radius:0}
+body.render{overflow:hidden}body.render .wrap{display:block;padding:0;max-width:none}body.render .wrap>div:first-child{display:none}body.render .phone{position:fixed;left:0;top:0;width:1080px;max-width:none;border-radius:0;box-shadow:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <h1 id="ttl">Dancer chèn chữ · xem trước</h1>
+    <p class="sub" id="sub">Bấm một cảnh để phát lặp có nhạc. Kéo thanh để tua. Chữ và hình bật đúng giây của lời bài.</p>
+    <div class="scenes" id="list"></div>
+    <div class="ctrl">
+      <button class="btn" id="all">▶ Phát cả bài</button>
+      <button class="btn" id="pause">⏯</button>
+      <button class="btn" onclick="document.body.classList.toggle('safe-on')">Vùng an toàn</button>
+      <input type="range" id="scrub" min="0" step="0.01" value="0">
+    </div>
+    <div class="clock" id="clock">t = 0.00 s</div>
+    <div class="taps"><b>Chấm giờ:</b> đang phát nhạc, bấm phím <kbd>T</kbd> đúng lúc nghe chữ → giờ hiện ở đây (đã trừ 0,1 s phản xạ). <button class="btn" id="tapcopy">Copy</button> <button class="btn" id="tapclear">Xoá</button><div id="taplist"></div></div>
+  </div>
+  <div class="phone" id="phone"><div id="stage"></div><div class="safe"></div></div>
+</div>
+<audio id="song" preload="auto"></audio>
+<script src="data/auto.js"></script>
+<script src="data/heads.js" onerror="window.HEADS=[]"></script>
+<script src="engine/props.js"></script>
+<script src="data/cues.js"></script>
+<script>if(window.CFG){if(CFG.title)document.getElementById('ttl').textContent=CFG.title;if(CFG.sub)document.getElementById('sub').textContent=CFG.sub}</script>
+<script src="engine/engine.js"></script>
+</body>
+</html>

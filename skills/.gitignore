@@ -1,0 +1,6 @@
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+# font thương mại (Microsoft), không đưa lên git; bản chạy nằm sẵn trên Mac
+*Tahoma*.ttf

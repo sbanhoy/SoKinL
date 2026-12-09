@@ -1,0 +1,11 @@
+{
+  "duration": 33,
+  "fps": 30,
+  "tempo": 1,
+  "kick": [[29, 60]],
+  "drops": [29],
+  "anchors": { "s04-qc": { "scene": { "beat": 28 } } },
+  "outroBed": null,
+  "musicDb": -2,
+  "fadeOut": 2.0
+}

@@ -1,0 +1,48 @@
+/* Theme "explainer-english-learning": sticky-note doodle — warm notebook paper, navy ink, coral for mistakes, sunny yellow notes,
+   green parrot mascot. Pangolin (hand-written titles), Nunito (body), Noto Sans (IPA symbols). */
+@font-face { font-family: "Pangolin"; src: url("assets/fonts/pangolin-400.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "Nunito"; src: url("assets/fonts/nunito-400.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "Nunito"; src: url("assets/fonts/nunito-700.ttf") format("truetype"); font-weight: 700; }
+@font-face { font-family: "Nunito"; src: url("assets/fonts/nunito-800.ttf") format("truetype"); font-weight: 800; }
+@font-face { font-family: "Noto Sans"; src: url("assets/fonts/noto-sans-400.ttf") format("truetype"); font-weight: 400; }
+:root {
+  --ink: #1d3557; --paper: #fffbe6; --accent: #c73e3e; --on-accent: #ffffff; --ok: #2f7d4f; --bad: #c73e3e; --hl: #ffd93d;
+  --muted: #4f5d73; --muted-2: #5b6578;
+  --surface: #ffffff; --surface-2: #ffffff; --surface-3: #ffffff;
+  --note-bg: #ffe9e3; --badge-bg: #ffd93d; --chip-bg: #ffffff; --pill-bg: rgba(255,255,255,0.96); --shadow: rgba(29,53,87,0.12);
+  --font-body: "Nunito", "Segoe UI", sans-serif; --font-display: "Pangolin", "Comic Sans MS", cursive; --font-mono: "Nunito", "Segoe UI", sans-serif;
+  --font-ipa: "Noto Sans";
+  --grain-opacity: 0.05; --art-blend: normal; --trail: #1d3557;
+}
+#root { font-weight: 700; }
+/* Notebook paper: faint blue rules + a red margin line. */
+#paper { background:
+  linear-gradient(90deg, transparent 118px, rgba(199,62,62,0.35) 118px, rgba(199,62,62,0.35) 121px, transparent 121px),
+  repeating-linear-gradient(180deg, transparent 0 58px, rgba(29,53,87,0.09) 58px 60px), #fffbe6; }
+.big { font-family: var(--font-display); }
+.prompt { font-family: var(--font-body); font-weight: 800; font-size: 36px; border-width: 3px; border-radius: 12px; }
+/* Title = yellow sticky note, slightly tilted, with a strip of tape. */
+.title-box { width: 860px; height: 210px; margin-top: 24px; transform: rotate(-1.5deg); }
+.title-box::before { content: ""; position: absolute; inset: 0; background: var(--hl); box-shadow: 6px 10px 0 var(--shadow); border-radius: 2px 2px 26px 2px; }
+.title-box::after { content: ""; position: absolute; left: 50%; top: -22px; width: 190px; height: 44px; margin-left: -95px; background: rgba(255,255,255,0.7);
+  border: 2px solid rgba(29,53,87,0.15); transform: rotate(3deg); }
+.title-text { z-index: 1; left: 50px; right: 50px; font-size: 64px; color: var(--ink); }
+.outro-title .title-text { font-size: 52px; }
+.badge { z-index: 2; left: 34px; top: -34px; width: 104px; height: 104px; border: 4px solid var(--ink); background: #fff; color: var(--accent);
+  font-family: var(--font-display); font-size: 38px; transform: rotate(-8deg); }
+.card { border-width: 4px; border-radius: 18px; box-shadow: 8px 8px 0 var(--shadow); }
+.note { border-width: 3px; border-radius: 14px; }
+.note-before { background: var(--note-bg); border-color: var(--bad); }
+.note-before .note-text { text-decoration: line-through; text-decoration-color: rgba(199,62,62,0.6); text-decoration-thickness: 3px; }
+.note-after { background: #eaf6ee; border-color: var(--ok); }
+.note-before .note-label { color: var(--bad); }
+.note-after .note-label { color: var(--ok); }
+.note-label { font-weight: 800; font-size: 26px; }
+.note-text { font-family: var(--font-display); font-size: 40px; font-weight: 400; }
+.intro-sub, .big-sub { font-family: var(--font-display); }
+.cap-pill { border-width: 3px; border-radius: 16px; font-weight: 800; }
+.credit { font-size: 26px; }
+/* Language lessons: bigger dialogue and flashcard text. */
+.ch-msg { font-size: 36px; }
+.ch-who { font-size: 22px; }
+.fc-row.two .fc-text { font-size: 58px; }

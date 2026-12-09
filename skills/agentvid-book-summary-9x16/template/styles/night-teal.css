@@ -1,0 +1,19 @@
+/* night-teal: the look of the tech-brief theme. Tokens measured from the reference (dark #0b1014 stage, soft teal glow,
+   mint wordmark, glass cards with tone borders, amber keywords). A style = this one file: tb-base.css / tb-scenes.css only read the tokens. */
+:root {
+  --bg: #0b1014; --glow: rgba(38, 74, 64, 0.95); --glow-mid: rgba(31, 60, 52, 0.55);
+  --mint: #6ee6b6; --blue: #5aa0f2; --amber: #f2b520; --red: #ff5a5a; --orange: #f38020;
+  --accent: var(--orange);
+  --ink: #f0f0f0; --mute: #8a9599; --mute-dim: rgba(138, 149, 153, 0.7);
+  --card: rgba(255, 255, 255, 0.04); --card-line: rgba(255, 255, 255, 0.12); --line-alpha: 0.7;
+  --card-glow: inset 0 0 36px rgba(0, 0, 0, 0.45);
+  --sans: "Be Vietnam Pro", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace;
+  --wordmark: var(--mint);
+  --on-tone: #0b1014; --rail: rgba(255, 255, 255, 0.28); --track: rgba(255, 255, 255, 0.12); --row-line: rgba(255, 255, 255, 0.18); --term-ink: var(--ink);
+  --cap-wait: var(--mute-dim); --cap-now: #ffffff; --cap-key: var(--amber);
+}
+#stage-bg { background: var(--bg); }
+#glow {
+  position: absolute; left: -160px; top: 40px; width: 1400px; height: 1400px;
+  background: radial-gradient(closest-side, var(--glow) 0%, var(--glow-mid) 45%, rgba(31, 53, 45, 0.16) 75%, rgba(31, 53, 45, 0) 100%);
+}

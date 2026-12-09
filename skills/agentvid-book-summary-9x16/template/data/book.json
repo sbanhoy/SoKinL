@@ -1,0 +1,37 @@
+{
+  "title": "Trầm Tưởng",
+  "author": "Marcus Aurelius",
+  "year": 180,
+  "quote": {
+    "text": "Mỗi sớm mai thức dậy, hãy tự nhủ: hôm nay ta sẽ gặp kẻ tọc mạch, kẻ vô ơn và dối trá.",
+    "chapter": "Quyển II, Đoạn 1"
+  },
+  "stakes": "Bạn có cảm thấy kiệt sức và bực bội vì những lời phán xét hay thái độ tiêu cực của người khác?",
+  "ideas": [
+    {
+      "concept": "Kiểm soát tâm trí: Ta không thể ngăn người khác cư xử tệ, nhưng luôn có quyền chọn cách bản thân phản ứng.",
+      "example": "Khi đồng nghiệp chỉ trích vô cớ, sự tức giận không làm vấn đề tốt hơn mà chỉ hủy hoại sự bình an của bạn.",
+      "action": "Hít sâu ba giây, tách bản thân khỏi cảm xúc tiêu cực và chỉ tập trung vào việc bạn kiểm soát được."
+    },
+    {
+      "concept": "Sống trọn hiện tại: Quá khứ đã qua và tương lai chưa tới, chỉ có khoảnh khắc này thuộc về bạn.",
+      "example": "Dành cả buổi tối lo âu về áp lực tuần sau sẽ đánh mất hoàn toàn thời gian quý giá bên gia đình hôm nay.",
+      "action": "Viết ra đúng một việc quan trọng nhất cần giải quyết ngay bây giờ và dốc toàn lực hoàn thành nó."
+    },
+    {
+      "concept": "Chấp nhận vô thường: Danh tiếng, lời khen hay tiếng chê rồi cũng sẽ tan biến theo dòng chảy thời gian.",
+      "example": "Những đế chế hùng mạnh hay vinh quang rực rỡ nghìn năm trước giờ đây chỉ còn là vài dòng trong sách sử.",
+      "action": "Làm điều đúng đắn vì phẩm giá của chính bạn, không tìm kiếm sự công nhận hay tán dương từ bên ngoài."
+    }
+  ],
+  "doThis": "Tối nay trước khi ngủ, hãy viết ra một điều bực mình và gạch bỏ nó khỏi tâm trí. Lưu video này để nhắc nhở bản thân mỗi sáng nhé!",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Hải Đăng",
+    "tempo": 1.12
+  },
+  "music": {
+    "tempo": 96,
+    "key": "Am"
+  }
+}

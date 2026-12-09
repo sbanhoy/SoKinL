@@ -1,0 +1,2 @@
+Nguồn: https://github.com/mattpocock/skills (MIT) — commit 4ae2317, cài 2026-11-09
+Summary/Evidence dựa trên skill show-me của Dex Horthy (Humanlayer), xem CREDITS.md.

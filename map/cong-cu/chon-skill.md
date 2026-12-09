@@ -1,12 +1,14 @@
 ---
 loai: cong-cu
-cap_nhat: 2026-12-08
+cap_nhat: 2026-12-09
 nguon: kiểm `bash tools/skill-router.sh --stats` và `--list` 04/12/2026 (200 skill); AGENTS.md §1, §13.1, §14; anh Long lệnh 04/12 "làm map để biết còn dùng"
 chu_so_huu: chi-huy
 ---
 # Chọn skill: việc nào dùng skill nào
 
 Agent chọn skill theo mô tả trong danh sách nạp đầu phiên, nên dễ bỏ sót khi có hơn 180 skill. Cách chống bỏ sót: **tra bảng này trước, rồi tra bộ định tuyến** nếu bảng chưa đủ.
+
+**Kho:** skill của xưởng nằm ở `skills/` (một nguồn, 4 bên cùng thấy, danh sách `skills/SKILLS.md`): [[kho-skill]].
 
 ## Tra máy (luôn chạy được)
 - `bash tools/skill-router.sh "<ý định>" [N]`: top N skill khớp ý định, có điểm và bậc (HOT/PLAYBOOK/LIBRARY/ARCHIVE).

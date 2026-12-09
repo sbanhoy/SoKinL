@@ -1,0 +1,81 @@
+{
+  "language": "vi",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Hải Đăng",
+    "tempo": 1.12
+  },
+  "align": "auto",
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "lines": [
+        {
+          "text": "Mỗi sớm mai thức dậy, hãy tự nhủ: hôm nay ta sẽ gặp kẻ tọc mạch, kẻ vô ơn và dối trá."
+        }
+      ]
+    },
+    {
+      "id": "s02-stakes",
+      "lines": [
+        {
+          "text": "Bạn có hay cảm thấy kiệt sức và bực bội vì những lời phán xét hay thái độ tiêu cực của người khác?"
+        }
+      ]
+    },
+    {
+      "id": "s03-idea1",
+      "lines": [
+        {
+          "text": "Ý một, kiểm soát tâm trí: Ta không thể ngăn người khác cư xử tệ, nhưng luôn có quyền chọn cách phản ứng."
+        },
+        {
+          "text": "Khi người khác chỉ trích vô cớ, tức giận chỉ làm hủy hoại sự bình an của chính bạn."
+        },
+        {
+          "text": "Hít sâu ba giây, tách cảm xúc tiêu cực và chỉ tập trung vào điều bạn kiểm soát được."
+        }
+      ]
+    },
+    {
+      "id": "s04-idea2",
+      "lines": [
+        {
+          "text": "Ý hai, sống trọn hiện tại: Quá khứ đã qua và tương lai chưa tới, chỉ có khoảnh khắc này thuộc về bạn."
+        },
+        {
+          "text": "Lo lắng về áp lực tuần sau chỉ làm đánh mất thời gian quý giá bên gia đình hôm nay."
+        },
+        {
+          "text": "Viết ra đúng một việc quan trọng nhất cần giải quyết ngay bây giờ và hoàn thành nó."
+        }
+      ]
+    },
+    {
+      "id": "s05-idea3",
+      "lines": [
+        {
+          "text": "Ý ba, chấp nhận vô thường: Danh tiếng, lời khen hay tiếng chê rồi cũng sẽ tan biến theo thời gian."
+        },
+        {
+          "text": "Những đế chế hùng mạnh nghìn năm trước giờ đây chỉ còn lại vài dòng trong sách sử."
+        },
+        {
+          "text": "Làm điều đúng đắn vì phẩm giá của bạn, không tìm kiếm sự công nhận từ bên ngoài."
+        }
+      ]
+    },
+    {
+      "id": "s06-action",
+      "lines": [
+        {
+          "text": "Tối nay trước khi ngủ, hãy viết ra một điều bực mình và gạch bỏ nó khỏi tâm trí."
+        },
+        {
+          "text": "Lưu lại video này để tự nhắc nhở bản thân mỗi sáng nhé."
+        }
+      ],
+      "outro": true
+    }
+  ]
+}

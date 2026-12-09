@@ -1,0 +1,18 @@
+{
+  "name": "Bếp 30 Giây",
+  "slug": "bep-30-giay",
+  "signature": "Bếp 30 Giây",
+  "signatureAt": 1,
+  "tagline": "Món ngon 3 bước mỗi ngày",
+  "hudLabel": "BẾP 30 GIÂY",
+  "outroLine": "Lưu lại nấu ngay nhé!",
+  "url": "tiktok.com/@bep30giay",
+  "logo": "assets/brand/logo-dark-bg.png",
+  "logoOnLight": "assets/brand/logo-light-bg.png",
+  "logoMark": "assets/brand/logo-mark.png",
+  "colors": {
+    "primary": "#d93829",
+    "secondary": "#f59e0b",
+    "accent": "#d93829"
+  }
+}

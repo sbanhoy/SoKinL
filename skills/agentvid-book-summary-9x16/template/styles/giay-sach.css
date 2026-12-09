@@ -1,0 +1,50 @@
+/* giay-sach: look "giấy sách" cho kit book-summary.
+ * Nền giấy ấm (#F7F4EC), chữ ink đậm (#1B1A17), accent mực xanh navy (#1B365D / #1D4ED8),
+ * thẻ trắng ngọc mềm mại, font Be Vietnam Pro + serif cho câu trích. */
+:root {
+  --bg: #F7F4EC;
+  --bg-warm: #EFE9DC;
+  --glow: rgba(27, 54, 93, 0.08);
+  --glow-mid: rgba(29, 78, 216, 0.04);
+  --ink: #1B1A17;
+  --ink-soft: #383630;
+  --mute: #6E6A61;
+  --mute-dim: rgba(110, 106, 97, 0.7);
+  --navy: #1B365D;
+  --blue: #1D4ED8;
+  --accent: #1B365D;
+  --accent2: #1D4ED8;
+  --card: rgba(255, 255, 255, 0.95);
+  --card-line: rgba(27, 26, 23, 0.08);
+  --card-shadow: 0 16px 36px rgba(27, 26, 23, 0.06), 0 2px 8px rgba(27, 26, 23, 0.03);
+  --sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --serif: "Lora", "Merriweather", "Georgia", serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --wordmark: var(--navy);
+  --on-tone: #ffffff;
+  --cap-wait: #59554e;
+  --cap-now: #1B1A17;
+  --cap-key: var(--blue);
+}
+
+#stage-bg {
+  background: var(--bg);
+  background-image: radial-gradient(rgba(27, 26, 23, 0.04) 1.5px, transparent 1.5px);
+  background-size: 32px 32px;
+}
+
+#glow {
+  position: absolute;
+  left: -160px;
+  top: 80px;
+  width: 1400px;
+  height: 1400px;
+  background: radial-gradient(closest-side, var(--glow) 0%, var(--glow-mid) 40%, rgba(247, 244, 236, 0) 75%);
+}
+
+#wordmark {
+  color: var(--wordmark);
+  font-family: var(--sans);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}

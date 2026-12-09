@@ -30,6 +30,10 @@ const CHO_PHEP = [
   [".agents/budget/fable.json", "B", "cấu hình ngân sách Fable (đường dẫn trong plan)"],
   ["tools/brain/fable-budget.test.mjs", "B", "test sổ chi Fable"],
   ["AGENTS.md", "AB", "luật"],
+  // Bản sao lưu / bản nháp / phiếu sửa AGENTS.md: chép nguyên câu luật model, chỉ là văn bản (chỉ huy thêm 09/12, anh Long duyệt sửa CI).
+  [".agents/backup/**/AGENTS.md*", "B", "bản sao lưu AGENTS.md (văn bản luật cũ)"],
+  ["work/2026-12-01-ecc-team-nen/AGENTS.draft.md", "B", "bản nháp AGENTS.md"],
+  ["work/2026-12-08-gem/SUA-GEM-05.md", "B", "phiếu Gem đề xuất sửa câu luật model trong AGENTS.md"],
   ["map/**", "AB", "bản đồ công ty"],
   ["docs/**", "AB", "tài liệu, plan"],
   ["**/*.example*", "AB", "mẫu cấu hình"],

@@ -18,13 +18,14 @@ Gặp việc đụng vùng cấm: dừng, ghi `status=blocked`, báo.
 - Phản ứng: [[ngan-hang-ymyl]], [[bi-mat]].
 
 ## 2. `skills/minimal-talking-head/`
-- Từ 01/12/2026: Claude Team toàn quyền, Pro cá nhân là worker. DSH và agent khác không ghi. Xem [[pro-ca-nhan]].
+- Từ 09/12/2026: chỉ Claude Team sửa skill; Pro, Gem, DSH được dùng skill, đầu ra ghi vào `work/`. Xem [[pro-ca-nhan]].
 - Không dọn `skills/minimal-talking-head/skill_knowledge/frames`. Cẩn thận lệnh `find -name frames`.
 
-### 2.1 Phạm vi (lệnh anh Long 20/11/2026, sửa 01/12/2026, hiệu lực tới 15/12/2026)
+### 2.1 Phạm vi (lệnh anh Long 20/11/2026, sửa 01/12 và 09/12/2026, hiệu lực tới 15/12/2026)
 
-- Được ghi, chạy, render trong `skills/minimal-talking-head/` và file nó tạo (`remotion/out/**`, `bang-gu/**`, `logs/**`): **Claude Team** (tổng chỉ huy) và **Claude Pro cá nhân** (worker). Mỗi lúc một bên, `scope-claim` trước.
-- DSH (web lẫn headless) và agent khác: CẤM ghi, chỉ đọc khi cần trả lời. Gặp việc đụng thư mục này thì dừng, ghi `status=blocked`, lý do "§16: chỉ Claude Team hoặc Pro được ghi".
+- **Sửa skill** (`SKILL.md`, script, `checks/`, `skill_knowledge/`, `HANDOFF.md`): chỉ **Claude Team**, `scope-claim` trước. Bên khác cần sửa thì đề xuất cho Team.
+- **Dùng skill** (đọc, chạy script, render): Pro, Gem, DSH khi đang cầm việc. Đầu ra ghi vào `work/<ngày>-<việc>/`, không ghi vào thư mục skill. Anh Long chốt 09/12: Gem làm tiếp video không phải sửa skill.
+- Hàng đang dựng cũ còn nằm trong thư mục skill (`remotion/`, `output/`, `luot1-ban-giao/`, `logs/`): Team chuyển dần sang `work/`; tới lúc đó bên cầm việc chỉ ghi vào thư mục `work/` của việc.
 - Ca tự động (sre-daemon, shift-run, auto-rescue, dọn tmp, backup): không dọn, không gỡ lock, không xoá bundle trong thư mục này.
 - `tick` từ chối task đụng `skills/minimal-talking-head/**` tới 15/12/2026 (anh duyệt plan 26/11/2026).
 - Gỡ luật: chỉ anh Long lệnh, hoặc tự hết hiệu lực sau 15/12/2026.

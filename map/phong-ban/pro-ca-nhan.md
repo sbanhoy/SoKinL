@@ -17,7 +17,7 @@ chu_so_huu: claude-pc-pro
 - Trong các ghi chú khác của bản đồ này, "Claude PC" hoặc "claude-team-pc" nghĩa là Claude Team trên PC (chỉ huy, xem [[chi-huy]]), KHÔNG phải Pro cá nhân.
 
 ## Luật (AGENTS.md §16, lệnh anh 20/11)
-- Claude Team (toàn quyền) và Pro cá nhân (worker) được ghi, chạy, render trong `skills/minimal-talking-head/` và file nó tạo.
+- Từ 09/12: chỉ Claude Team sửa skill minimal; Pro (cũng như Gem, DSH) dùng skill, đầu ra ghi vào `work/<ngày>-<việc>/`.
 - DSH và agent khác: CẤM ghi, chỉ đọc khi cần trả lời. Gặp việc đụng vào thì dừng, ghi `status=blocked`.
 - Ca tự động (sre-daemon, shift-run, auto-rescue, dọn tmp, backup): không dọn, không gỡ lock, không xoá bundle trong thư mục này.
 - Gỡ luật: chỉ anh lệnh, hoặc tự hết 15/12/2026.

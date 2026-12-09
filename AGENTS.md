@@ -98,6 +98,6 @@ Task đụng HTML/CSS/UI: acceptance có `qc=bash tools/impeccable-agent.sh chec
 
 "Xong" chỉ khi **đã mở trình duyệt bấm thử như người dùng** (`node tools/browse.mjs`, ảnh `tmp/eyes/`); script, curl, unit test, `/health` **không** là bằng chứng. Chưa kiểm thì nói "chưa nghiệm thu". Checklist: `map/quy-trinh/bao-cao-va-ban-giao.md`.
 
-## 16. `skills/minimal-talking-head/` (lệnh anh Long 20/11/2026, sửa 01/12/2026, tới 15/12/2026)
+## 16. `skills/minimal-talking-head/` (lệnh anh Long 20/11/2026, sửa 01/12 và 09/12/2026, tới 15/12/2026)
 
-Chỉ **Claude Team** (toàn quyền) và **Claude Pro cá nhân** (theo việc giao) được ghi, chạy, render ở đó và file nó tạo; mỗi lúc một bên, `scope-claim` trước. DSH, agent khác chỉ đọc khi cần trả lời; đụng tới thì dừng, `status=blocked`. `map/luat/vung-cam.md` §2.1.
+Chỉ **Claude Team** được **sửa skill**: `SKILL.md`, script, `checks/`, `skill_knowledge/`, `HANDOFF.md`; `scope-claim` trước. Pro, Gem, DSH được **dùng** skill (đọc, chạy script) khi đang cầm việc; đầu ra ghi vào `work/<ngày>-<việc>/`, không ghi vào thư mục skill. `map/luat/vung-cam.md` §2.1.

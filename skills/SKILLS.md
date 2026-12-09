@@ -3,7 +3,7 @@
 Nguồn duy nhất: `skills/<thư-mục>/SKILL.md` trong repo. Claude (chỉ huy, Team, Pro) và DSH (command-code) thấy qua link;
 **Gem: đầu mỗi phiếu đọc bảng này, cần skill nào thì mở `SKILL.md` theo cột «đường»** (đọc, làm theo; không sửa skill).
 Cài skill mới: thả thư mục vào `skills/` rồi chạy `bash tools/skill-sync.sh`. Luật: `map/cong-cu/kho-skill.md`.
-Không có trong kho (cố ý): gu `ds-gu-anh-long` (§14.3, chỉ anh mở), tầng đóng băng `agentvid-motion-*` (§9).
+Không có trong kho (cố ý): tầng đóng băng `agentvid-motion-*` (§9).
 
 Tổng: 79 skill.
 

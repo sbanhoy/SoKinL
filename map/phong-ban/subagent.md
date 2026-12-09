@@ -30,7 +30,6 @@ Tầng 3. Claude con do [[chi-huy]] hoặc [[tang-2-claude-mac]] sinh ra.
 - Chỉ ĐỌC trừ khi task nói rõ `write_scope`.
 - Không in nội dung file có khoá. Chỉ ghi đường dẫn. Xem [[bi-mat]].
 - Không đọc vùng cấm. Xem [[vung-cam]].
-- Không đọc, chép, suy ra gu `ds-gu-anh-long` (chỉ khi anh gõ đúng `/ds-gu-anh-long`).
 - Không có ký ức giữa các lần: mọi ngữ cảnh nằm trong file task.
 - Trả về kết quả ngắn, có bằng chứng. Chưa kiểm thì ghi "chưa nghiệm thu".
 - Review khác author: ai viết thì bên kia review.

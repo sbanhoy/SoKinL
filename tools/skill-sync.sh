@@ -8,7 +8,7 @@
 #   ~/.agents/skills/<name>        CHỈ khi đã có bản trùng tên ở đó: thay bản sao cũ bằng link (khử hai nguồn)
 # Sinh: skills/SKILLS.md (tên · mô tả 1 dòng · ai dùng · đường) cho Gem đọc đầu phiếu.
 # Không bao giờ xoá: cái bị thay được CHUYỂN vào ~/.agents/skill-archive/skill-sync-<ts>/<đích>/<name>.
-# Cấm vào kho: gu `ds-gu-anh-long` (AGENTS §14.3), tầng đóng băng `agentvid-motion-*`, `sokinl-brand*` (§9).
+# Cấm vào kho: tầng đóng băng `agentvid-motion-*`, `sokinl-brand*` (§9).
 #
 # Dùng:
 #   bash tools/skill-sync.sh                 # đồng bộ (idempotent) + sinh SKILLS.md
@@ -33,17 +33,7 @@ T_AGENTS = os.path.join(HOME, ".agents/skills")
 ARCHIVE = os.path.join(HOME, ".agents/skill-archive", "skill-sync-" + time.strftime("%Y%m%d-%H%M%S"))
 SKILLS_MD = os.path.join(KHO, "SKILLS.md")
 AI_DUNG = os.path.join(KHO, ".ai-dung.tsv")
-GU = "ds-gu-anh-long"
 DENY_PREFIX = ("agentvid-motion-", "sokinl-brand")
-GU_STUB = f"""---
-name: {GU}
-description: "KHOÁ. Gu riêng của anh Long, worker (DSH, Gem, subagent) KHÔNG được đọc, chép hay suy ra (AGENTS.md §14.3). Không dùng skill này."
----
-# {GU}: khoá
-
-Bản này do `tools/skill-sync.sh` đặt để che bản gu ở `~/.agents/skills/` (command-code ưu tiên `~/.commandcode/skills/`).
-Worker gặp việc cần gu: dừng, ghi vào báo cáo «cần chỉ huy/anh Long duyệt gu».
-"""
 
 dry = "--dry" in args
 mode = "sync"
@@ -53,7 +43,7 @@ for m in ("--check", "--check-repo", "--import", "--prune-broken"):
 errors, notes = [], []
 
 def denied(name):
-    return name == GU or name.startswith(DENY_PREFIX)
+    return name.startswith(DENY_PREFIX)
 
 def frontmatter(path):
     try:
@@ -114,7 +104,7 @@ def render_md(skills):
         "Nguồn duy nhất: `skills/<thư-mục>/SKILL.md` trong repo. Claude (chỉ huy, Team, Pro) và DSH (command-code) thấy qua link;",
         "**Gem: đầu mỗi phiếu đọc bảng này, cần skill nào thì mở `SKILL.md` theo cột «đường»** (đọc, làm theo; không sửa skill).",
         "Cài skill mới: thả thư mục vào `skills/` rồi chạy `bash tools/skill-sync.sh`. Luật: `map/cong-cu/kho-skill.md`.",
-        "Không có trong kho (cố ý): gu `ds-gu-anh-long` (§14.3, chỉ anh mở), tầng đóng băng `agentvid-motion-*` (§9).",
+        "Không có trong kho (cố ý): tầng đóng băng `agentvid-motion-*` (§9).",
         "",
         f"Tổng: {len(skills)} skill.",
         "",
@@ -163,26 +153,6 @@ def ensure_link(target, label, name, src, only_if_exists=False):
     print(f"  {label}: {name} ({st} -> link)")
     return 1
 
-def gu_guard():
-    if not os.path.exists(os.path.join(T_AGENTS, GU)):
-        return
-    stub_dir = os.path.join(T_CC, GU)
-    stub = os.path.join(stub_dir, "SKILL.md")
-    ok = os.path.isfile(stub) and not os.path.islink(stub_dir) and "KHOÁ" in open(stub, encoding="utf-8").read()
-    if ok:
-        return
-    if mode.startswith("check"):
-        errors.append(f"gu lọt sang DSH: ~/.agents/skills/{GU} chưa bị che ở ~/.commandcode/skills")
-        return
-    if os.path.lexists(stub_dir):
-        archive(stub_dir, "commandcode")
-    if dry:
-        print(f"  [dry] đặt bản khoá {stub}")
-        return
-    os.makedirs(stub_dir, exist_ok=True)
-    open(stub, "w", encoding="utf-8").write(GU_STUB)
-    print(f"  commandcode: {GU} (đặt bản KHOÁ che gu)")
-
 def broken_links():
     out = []
     for label, t in (("claude", T_CLAUDE), ("commandcode", T_CC), ("agents", T_AGENTS)):
@@ -197,7 +167,7 @@ def check_repo(skills):
     names = {}
     for s in skills:
         if denied(s["name"]) or denied(s["dir"]):
-            errors.append(f"skills/{s['dir']}: bị cấm vào kho chung (gu/đóng băng)")
+            errors.append(f"skills/{s['dir']}: bị cấm vào kho chung (đóng băng)")
         if s["name"] in names:
             errors.append(f"trùng name `{s['name']}`: skills/{names[s['name']]} và skills/{s['dir']}")
         names[s["name"]] = s["dir"]
@@ -224,7 +194,7 @@ def do_import(items):
             continue
         name = frontmatter(sk).get("name") or os.path.basename(src)
         if denied(name) or denied(os.path.basename(src)):
-            errors.append(f"import {it}: cấm (gu/đóng băng)")
+            errors.append(f"import {it}: cấm (đóng băng)")
             continue
         dst = os.path.join(KHO, name)
         if os.path.exists(dst):
@@ -263,7 +233,6 @@ if mode != "check-repo":
             changed += ensure_link(T_CLAUDE, "claude", s["name"], s["path"])
             changed += ensure_link(T_CC, "commandcode", s["name"], s["path"])
             changed += ensure_link(T_AGENTS, "agents", s["name"], s["path"], only_if_exists=True)
-        gu_guard()
         for label, p in broken_links():
             notes.append(f"link hỏng {p} (chạy --prune-broken để chuyển vào archive)")
         if mode == "sync":
@@ -279,5 +248,5 @@ if errors:
         print("  -", e)
     sys.exit(1)
 if mode.startswith("check"):
-    print(f"XANH: {len(skills)} skill" + ("" if mode == "check-repo" else ", link 3 đích đúng, gu đã che"))
+    print(f"XANH: {len(skills)} skill" + ("" if mode == "check-repo" else ", link 3 đích đúng"))
 PY

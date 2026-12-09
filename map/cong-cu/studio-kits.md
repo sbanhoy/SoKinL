@@ -55,12 +55,10 @@ Studio = công cụ NỘI BỘ dựng video bằng kit HyperFrames (HTML + GSAP 
 - Gate: `node tools/kit-gate/theme-gate.mjs --strict` (exit 1 khi thiếu). Cổng không được có ngoại lệ `legacy`: kit nợ G1 phải hiện fail, không được tính là qua.
 - Đổi UI công khai (`TYPES` trong `sokinl-ai/web/studio-3d-live.html`) phải có anh duyệt.
 
-## Gu cá nhân `ds-gu-anh-long`, khoá một cửa (chi tiết của §14.3)
+## Gu và bề mặt đại trà (§14.3)
 
-- Chỉ mở khi anh gõ đúng `/ds-gu-anh-long`: chữ thường, có dấu `/`, đứng riêng một từ. Gọi sai dạng thì nhắc cú pháp, không tự áp.
-- Skill bị ẩn khỏi catalog nên agent không tự nạp, không suy diễn để áp. Cấm worker (Gemini, command-code, subagent) đọc, chép, hay suy ra gu này.
-- Gu này chỉ áp cho việc riêng của anh. Bề mặt đại trà (`sokinl-ai/web/**`, kit dùng chung, template khách) dùng `DESIGN.md` + `impeccable detect` của sản phẩm.
-- Gu chỉ đổi khi anh dùng một trong các cụm `lưu gu` · `update gu` · `tiến hoá gu` · `cập nhật gu` · `update vào skill`. Không có cụm đó thì chỉ ghi `ledger.md`, không sửa `SKILL.md`.
+- Skill gu `ds-gu-anh-long` đã bỏ (anh Long 09/12/2026). Nhận xét thẩm mỹ của anh nằm trong skill từng loại video.
+- Bề mặt đại trà (`sokinl-ai/web/**`, kit dùng chung, template khách) dùng `DESIGN.md` + `impeccable detect` của sản phẩm.
 
 ## Cầu thiết kế cho worker (impeccable, chi tiết của §14.4)
 

@@ -25,11 +25,10 @@ Tên link = `name:` trong frontmatter (vd. `skills/minimal-talking-head/` → `d
 ## Cài, gỡ, kiểm
 - **Cài:** thả thư mục vào `skills/` (hoặc `bash tools/skill-sync.sh --import <đường>`), chạy `bash tools/skill-sync.sh`; cần ghi «ai dùng» khác «cả 4» thì thêm 1 dòng `skills/.ai-dung.tsv`. Commit cả `skills/SKILLS.md`.
 - **Gỡ:** chuyển thư mục khỏi `skills/` (vào `_archive/`), chạy `bash tools/skill-sync.sh --prune-broken`.
-- **Kiểm:** `bash tools/skill-sync.sh --check` (link 3 đích + SKILLS.md + gu đã che); pre-commit tự chạy `--check-repo` khi commit đụng `skills/`.
+- **Kiểm:** `bash tools/skill-sync.sh --check` (link 3 đích + SKILLS.md); pre-commit tự chạy `--check-repo` khi commit đụng `skills/`.
 - Không bao giờ xoá: bản bị thay chuyển vào `~/.agents/skill-archive/skill-sync-<giờ>/`.
 
 ## Ngoài kho (cố ý)
-- `ds-gu-anh-long`: gu riêng, chỉ anh mở (§14.3). Script đặt bản KHOÁ ở `~/.commandcode/skills/ds-gu-anh-long` để che bản gu nằm ở `~/.agents/skills` (09/12 đo thấy DSH liệt kê được gu: đã che).
 - `agentvid-motion-*`, `sokinl-brand`: tầng đóng băng (§9), giữ nguyên ở `~/.claude/skills`.
 - `impeccable`: skill hãng có file chạy nhị phân, là máy của bộ kiểm §14.4; giữ ở `~/.agents/skills/impeccable`.
 - `tools/skill-tiers.py` (HOT/LIBRARY) vẫn chạy được: nó chỉ chuyển link, kho không đổi.

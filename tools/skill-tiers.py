@@ -105,8 +105,6 @@ def scan():
             t = open(f, encoding='utf-8', errors='ignore').read()
             m = re.search(r'^name:\s*(.+)$', t, re.M)
             name = (m.group(1) if m else d).strip().strip(chr(34)).strip(chr(39))
-            if name == 'ds-gu-anh-long':
-                continue
             out.setdefault(name, []).append((rk, p, os.path.islink(p)))
     return out
 

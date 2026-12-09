@@ -37,7 +37,7 @@ Agent chọn skill theo mô tả trong danh sách nạp đầu phiên, nên dễ
 | Review code | `requesting-code-review`, `receiving-code-review`; nhiều nhánh: `dispatching-parallel-agents`, `using-git-worktrees`, `finishing-a-development-branch` |
 | Bảo mật | `security-audit` |
 | Cài/chọn thêm skill | `ds-top-skill`, `find-skills`; dọn: `skill-stocktake`; viết skill mới: `writing-skills`, `writing-for-agents` |
-| Gu cá nhân anh Long | chỉ khi anh gõ `/ds-gu-anh-long` (§14.3), không tự áp |
+| Nhận xét thẩm mỹ của anh | nằm trong skill loại video (talking-head: `skills/minimal-talking-head/`); skill gu đã bỏ 09/12 (§14.3) |
 
 ## Quy tắc dùng
 1. Việc có trong bảng thì gọi skill đó, không đoán theo tên.

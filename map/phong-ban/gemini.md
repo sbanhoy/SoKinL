@@ -30,7 +30,6 @@ chu_so_huu: anh-long
 - KHÔNG dựa vào `agy` (cầu đã chết 09/11; một tài khoản bị khoá vì vi phạm điều khoản).
 - `gem-task`, `gemini-provider`: đã chết hoặc đã gỡ. Không dùng.
 - Không đưa dữ liệu RM, khoá, token vào Gemini. Xem [[bi-mat]], [[vung-cam]].
-- Cấm đưa gu cá nhân `ds-gu-anh-long` cho worker nào (kể cả Gemini).
 
 ## Không nhầm với model Gemini nào khác
 - DSH chạy model `deepseek/deepseek-v4.1-flash` ([[dsh-tho]]). Command Code có cung cấp model Gemini hay không: chưa xác minh. Nếu có, đó cũng là đường khác, không phải TK-1.

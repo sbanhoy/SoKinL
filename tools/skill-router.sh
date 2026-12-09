@@ -73,9 +73,6 @@ for kind, root in ROOTS:
         t = open(f, encoding='utf-8', errors='ignore').read()
         m = re.search(r'^name:\s*(.+)$', t, re.M)
         name = (m.group(1) if m else os.path.basename(os.path.dirname(f))).strip().strip('"\'')
-        # Ẩn skill cá nhân khoá 1 cửa theo AGENTS.md §14.3
-        if name == 'ds-gu-anh-long':
-            continue
         m = re.search(r'^description:\s*(.+?)(?=\n[a-z-]+:|\n---)', t, re.S | re.M)
         desc = re.sub(r'\s+', ' ', m.group(1)).strip() if m else ''
         k_eff = 'pb' if re.match(r'^(agentvid-motion-|sokinl-kit-|explainer-)', name) else kind
@@ -93,8 +90,6 @@ if len(SK) <= 2 and os.path.isfile(tsv_path):
         parts = line.rstrip('\n').split('\t')
         if len(parts) >= 4:
             tier, name, paths, note = parts[0], parts[1], parts[2], parts[3]
-            if name == 'ds-gu-anh-long':
-                continue
             first_path = paths.split(';')[0]
             k_eff = {'HOT': 'hot', 'PLAYBOOK': 'pb', 'LIBRARY': 'lib', 'ARCHIVE': 'arc'}.get(tier, 'hot')
             if name not in SK:

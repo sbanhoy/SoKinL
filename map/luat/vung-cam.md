@@ -51,9 +51,8 @@ không tiến trình render nào. Chỉ sửa frontmatter, không đụng thân 
 - Chỉ sửa khi anh duyệt. Mọi đề xuất vào `.agents/proposals/`.
 - `AGENTS.local.md` (gitignored) là dữ kiện riêng máy.
 
-## 5. Gu cá nhân `ds-gu-anh-long`
-- Chỉ khi anh gõ đúng `/ds-gu-anh-long`. Không gửi, chép, suy ra cho worker.
-- Không áp lên `sokinl-ai/web/**`, kit chung, template giao khách.
+## 5. Gu (bỏ 09/12/2026)
+- Skill gu `ds-gu-anh-long` đã bỏ; nhận xét thẩm mỹ nằm trong skill loại video. Bề mặt `sokinl-ai/web/**`, kit chung, template giao khách theo `DESIGN.md` sản phẩm.
 
 ## 6. Khác
 - Zalo `Database`: không đụng. Zalo media chỉ dọn bằng cài đặt trong app Zalo, anh bấm.

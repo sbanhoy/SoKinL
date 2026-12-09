@@ -88,8 +88,8 @@ Cấm thêm kit vào `sokinl-ai/app/kits.mjs` khi chưa slot + research; `theme-
 ### 14.2 Phiên bản
 Giữ bản cũ trước render; tên `<id>.vN-<nhãn>.mp4`; báo bản giao, bản mốc, khác ở đâu.
 
-### 14.3 Gu `ds-gu-anh-long`, khoá một cửa
-Chỉ mở khi anh gõ đúng `/ds-gu-anh-long` (chữ thường, đứng riêng); sai dạng thì nhắc cú pháp, không tự nạp, không suy diễn. **Cấm** worker (Gemini, command-code, subagent) đọc, chép, suy ra gu. Gu chỉ đổi khi anh nói `lưu gu` · `update gu` · `tiến hoá gu` · `cập nhật gu` · `update vào skill`; không thì chỉ ghi `ledger.md`.
+### 14.3 Nhận xét thẩm mỹ (anh Long bỏ skill gu 09/12/2026)
+Không còn skill gu chung `ds-gu-anh-long`. Nhận xét thẩm mỹ của anh ghi thẳng vào skill của loại video tương ứng (vd talking-head: `skills/minimal-talking-head/`), mỗi luật có phép thử đo được.
 
 ### 14.4 Cầu thiết kế
 Task đụng HTML/CSS/UI: acceptance có `qc=bash tools/impeccable-agent.sh check <scope>`; FAIL = không merge.

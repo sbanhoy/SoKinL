@@ -28,6 +28,8 @@ const DEBT = new Set([
   "tools/anh-fosta/test/e2e.sh",
   "tools/anh-fosta/test/unit.sh",
   "tools/env-doctor.sh",
+  // Báo nhầm: chỉ grep chuỗi 'chat/completions' để KIỂM rubric-score không gọi thẳng (chỉ huy thêm 09/12).
+  "tools/night/checks/check-p10-p11b.sh",
   "tools/harness2/proposer_llm.py",
   "tools/itops/ask.sh",
   "tools/itops/sre-daemon.mjs",

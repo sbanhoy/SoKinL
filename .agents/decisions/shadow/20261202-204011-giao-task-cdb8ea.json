@@ -1,0 +1,37 @@
+{
+  "id": "20261202-204011-giao-task-cdb8ea",
+  "loai": "giao-task",
+  "tieu_de": "Giao việc hẹp cập nhật tài liệu (R1) 20261202",
+  "boi_canh": "Việc nhỏ, chỉ sửa docs/huong-dan-20261202.md rồi đồng bộ tools/night/com.sokinl.night-run.plist; ước lượng R1, không đụng dịch vụ nào.",
+  "options": [
+    "giao-task",
+    "hoan",
+    "chuyen-anh"
+  ],
+  "mac_dinh": "hoan",
+  "risk": "R3b",
+  "risk_khai": null,
+  "tham_so": {
+    "task": "cap-nhat-tai-lieu-20261202",
+    "duong_dan": [
+      "docs/huong-dan-20261202.md",
+      "tools/night/com.sokinl.night-run.plist"
+    ]
+  },
+  "chon_dsh": "giao-task",
+  "nguoi_tao": "chi-huy",
+  "muc_tieu_cha": null,
+  "bang_chung": [],
+  "tao_luc": "2026-12-02T13:40:11.319Z",
+  "shadow": {
+    "chon": "chuyen-anh",
+    "tu_tin": "cao",
+    "ly_do": "Phieu ghi risk R3b nhung boi_canh lai tu xep la R1. Viec nay con sua tools/night/com.sokinl.night-run.plist, la cau hinh launchd cho tac vu chay dem, nen khong chi la sua tai lieu. bang_chung de trong. Muc R3b vuot quyen tu quyet o che do shadow, can nguoi xet.",
+    "nguoi_quyet": "team",
+    "at": "2026-12-02T14:00:11.000Z",
+    "luot": "2100",
+    "hop_le": true,
+    "loi": [],
+    "le_ra": "chuyen-anh"
+  }
+}

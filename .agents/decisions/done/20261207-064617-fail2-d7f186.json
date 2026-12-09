@@ -1,0 +1,30 @@
+{
+  "id": "20261207-064617-fail2-d7f186",
+  "loai": "fail2",
+  "tieu_de": "Task hoanganh-thrive-v3 fail verify lần 2",
+  "boi_canh": null,
+  "options": [
+    "giao-lai-task-hep-hon",
+    "hoan",
+    "chuyen-anh"
+  ],
+  "mac_dinh": "hoan",
+  "risk": "R1",
+  "risk_khai": null,
+  "tham_so": {
+    "task": "hoanganh-thrive-v3"
+  },
+  "chon_dsh": null,
+  "nguoi_tao": "run-task",
+  "muc_tieu_cha": "M-NEN",
+  "bang_chung": [
+    ".agents/runs/hoanganh-thrive-v3/RESULT.md",
+    ".agents/runs/hoanganh-thrive-v3/QC.json"
+  ],
+  "tao_luc": "2026-12-06T23:46:17.004Z",
+  "chon": "chuyen-anh",
+  "ly_do": "Bang chung khong khop voi tieu de phieu. Phieu tao luc 06:46 bao fail verify lan 2, nhung QC.json luc 08:38 cho thay ca 2 check PASS (failed 0) va verify-status la PASS, nen co the phieu da cu. RESULT.md bao done, 43 bo / 15 video, nhung con 22 bo nghi_tron va 52 video trong thieu.md can nguoi xem tay. Khong nen giao lai task hep hon vi lan chay moi nhat da qua QC. Chuyen anh de xac nhan dong phieu va doi chieu cac bo nghi_tron. Luu y: hai file bang chung khong co trong team-cwd, chi tim thay tr",
+  "nguoi_quyet": "team",
+  "usd": 0,
+  "at": "2026-12-07T02:02:54.320Z"
+}

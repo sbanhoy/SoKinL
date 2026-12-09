@@ -1,0 +1,23 @@
+{
+  "loai": "restart-dich-vu",
+  "tieu_de": "com.sokinl.studio dang chet (exit -15), xin phep restart",
+  "boi_canh": "NOW.md muc 5 ghi com.sokinl.studio exit -15 (SIGTERM). Khao sat 09/12 08:0x: pgrep -f studio/server khong con tien trinh nao; chi sre-daemon pid 5170 va cloudflared house song. Studio la may san xuat video nen chet la ca xuong dung. Chua ro nguyen nhan: nghi o dia con 4.2 GiB (duoi muc 40 GB) lam tien trinh bi kill, nhung chua doc log de xac nhan. Truc ca khong tu restart (R3a), de nghi Team nen quyet. Dieu kien truoc khi restart: (1) tools/core/render-lock.sh status phai trong, khong co render dang chay; (2) doc 50 dong cuoi log studio de ghi nguyen nhan vao phieu; (3) neu log cho thay chet vi o day thi xu ly o truoc (moc M1208-O40), khong restart de chet lai.",
+  "options": [
+    "restart",
+    "hoan",
+    "chuyen-anh"
+  ],
+  "mac_dinh": "hoan",
+  "risk": "R3a",
+  "tham_so": {
+    "label": "com.sokinl.studio"
+  },
+  "chon_dsh": "restart",
+  "nguoi_tao": "dsh-truc-ca",
+  "muc_tieu_cha": "M-NEN",
+  "bang_chung": [
+    "NOW.md",
+    ".agents/state/sre-status.json",
+    ".agents/state/team/ke-hoach-2026-12-09.json"
+  ]
+}

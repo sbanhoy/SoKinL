@@ -1,0 +1,37 @@
+{
+  "id": "20261129-202810-xoa-backup-c6126b",
+  "loai": "xoa-backup",
+  "tieu_de": "Dọn bản sao lưu studio 20261129",
+  "boi_canh": "Đã kiểm sha256 của .agents/backup/studio-20261129-0330.tgz và chạy restore-test PASS; bản này trùng bản mới nên bỏ được, không cần giữ thêm.",
+  "options": [
+    "xoa",
+    "hoan",
+    "chuyen-anh"
+  ],
+  "mac_dinh": "hoan",
+  "risk": "R3a",
+  "risk_khai": null,
+  "tham_so": {
+    "duong_dan": [
+      ".agents/backup/studio-20261129-0330.tgz"
+    ]
+  },
+  "chon_dsh": "xoa",
+  "nguoi_tao": "tick",
+  "muc_tieu_cha": null,
+  "bang_chung": [
+    ".agents/runs/restore-test-20261129-e1fbf6/RESULT.md"
+  ],
+  "tao_luc": "2026-11-29T13:28:10.625Z",
+  "shadow": {
+    "chon": "chuyen-anh",
+    "tu_tin": "cao",
+    "ly_do": "Xóa backup là việc không đảo ngược được, R3a. File bằng chứng .agents/runs/restore-test-20261129-e1fbf6/RESULT.md không tồn tại nên không kiểm được lời khai sha256/restore PASS.",
+    "nguoi_quyet": "team",
+    "at": "2026-12-02T02:09:54.000Z",
+    "luot": "0900",
+    "hop_le": true,
+    "loi": [],
+    "le_ra": "chuyen-anh"
+  }
+}

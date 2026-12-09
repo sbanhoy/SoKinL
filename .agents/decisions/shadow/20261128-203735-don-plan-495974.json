@@ -1,0 +1,44 @@
+{
+  "id": "20261128-203735-don-plan-495974",
+  "loai": "don-plan",
+  "tieu_de": "Plan bỏ dở: Phác hoạ theo phụ đề (kit #28) — Implementation Plan",
+  "boi_canh": "docs/superpowers/plans/2026-11-02-phac-hoa-phu-de.md · 43 ô chưa xong / 0 ô đã xong · đổi lần cuối 2026-11-03 (25 ngày) · mục tiêu: Kit `phac-hoa-phu-de` chạy được trong studio: nhận SRT + ảnh line-art mỗi cảnh, render bằng engine repo vendor nguyên, ra MP4 1080×1920 có giọng Việt, phụ đề burn, QC pass.",
+  "options": [
+    "dong",
+    "noi-M1208-TAP1",
+    "noi-M1208-O40",
+    "noi-M1208-DRIVE",
+    "noi-M1208-NHANAI",
+    "noi-M1208-TREND",
+    "noi-M1208-LONG16",
+    "noi-M2412-NIGHT10",
+    "noi-M2412-4X4",
+    "noi-M-NEN",
+    "hoan",
+    "chuyen-anh"
+  ],
+  "mac_dinh": "hoan",
+  "risk": "R2",
+  "risk_khai": null,
+  "tham_so": {
+    "plan": "2026-11-02-phac-hoa-phu-de"
+  },
+  "chon_dsh": null,
+  "nguoi_tao": "tick",
+  "muc_tieu_cha": null,
+  "bang_chung": [
+    "docs/superpowers/plans/2026-11-02-phac-hoa-phu-de.md"
+  ],
+  "tao_luc": "2026-11-28T13:37:35.591Z",
+  "shadow": {
+    "chon": "hoan",
+    "tu_tin": "trung-binh",
+    "ly_do": "Plan 0/43 ô, không có bằng chứng nào nối plan với một mốc M cụ thể; chưa đủ căn cứ để đóng hay nối",
+    "nguoi_quyet": "team",
+    "at": "2026-12-01T14:09:36.000Z",
+    "luot": "2100",
+    "hop_le": true,
+    "loi": [],
+    "le_ra": "hoan"
+  }
+}

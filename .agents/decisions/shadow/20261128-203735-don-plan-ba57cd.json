@@ -1,0 +1,45 @@
+{
+  "id": "20261128-203735-don-plan-ba57cd",
+  "loai": "don-plan",
+  "tieu_de": "Plan bỏ dở: Todo sync đa thiết bị — Implementation Plan",
+  "boi_canh": "docs/superpowers/plans/2026-11-02-react-todo-sync.md · 55 ô chưa xong / 0 ô đã xong · đổi lần cuối 2026-11-03 (25 ngày) · mục tiêu: Biến app todo local trong `react-todo/` thành app PWA dùng được trên Mac + iPhone, dữ liệu đồng bộ qua Cloudflare Worker + D1, chạy offline và không mất task.",
+  "options": [
+    "dong",
+    "noi-M1208-TAP1",
+    "noi-M1208-O40",
+    "noi-M1208-DRIVE",
+    "noi-M1208-NHANAI",
+    "noi-M1208-TREND",
+    "noi-M1208-LONG16",
+    "noi-M2412-NIGHT10",
+    "noi-M2412-4X4",
+    "noi-M-NEN",
+    "hoan",
+    "chuyen-anh"
+  ],
+  "mac_dinh": "hoan",
+  "risk": "R2",
+  "risk_khai": null,
+  "tham_so": {
+    "plan": "2026-11-02-react-todo-sync"
+  },
+  "chon_dsh": null,
+  "nguoi_tao": "tick",
+  "muc_tieu_cha": null,
+  "bang_chung": [
+    "docs/superpowers/plans/2026-11-02-react-todo-sync.md",
+    "docs/superpowers/plans/2026-11-02-react-todo-sync.progress.md"
+  ],
+  "tao_luc": "2026-11-28T13:37:35.591Z",
+  "shadow": {
+    "chon": "hoan",
+    "tu_tin": "trung-binh",
+    "ly_do": "Dự án todo sync tách khỏi các mốc video; không đủ bằng chứng để đóng hay nối",
+    "nguoi_quyet": "team",
+    "at": "2026-12-01T14:09:36.000Z",
+    "luot": "2100",
+    "hop_le": true,
+    "loi": [],
+    "le_ra": "hoan"
+  }
+}

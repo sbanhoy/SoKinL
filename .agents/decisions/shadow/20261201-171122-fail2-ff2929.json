@@ -1,0 +1,36 @@
+{
+  "id": "20261201-171122-fail2-ff2929",
+  "loai": "fail2",
+  "tieu_de": "Task lg-cl2a fail verify lần 2",
+  "boi_canh": null,
+  "options": [
+    "giao-lai-task-hep-hon",
+    "hoan",
+    "chuyen-anh"
+  ],
+  "mac_dinh": "hoan",
+  "risk": "R1",
+  "risk_khai": null,
+  "tham_so": {
+    "task": "lg-cl2a"
+  },
+  "chon_dsh": null,
+  "nguoi_tao": "run-task",
+  "muc_tieu_cha": "M2412-4X4",
+  "bang_chung": [
+    ".agents/runs/lg-cl2a/RESULT.md",
+    ".agents/runs/lg-cl2a/QC.json"
+  ],
+  "tao_luc": "2026-12-01T10:11:22.797Z",
+  "shadow": {
+    "chon": "chuyen-anh",
+    "tu_tin": "trung-binh",
+    "ly_do": "RESULT.md ghi QC2 nen-mo FAIL 7/8 nhưng QC.json ghi 5/5 PASS, hai nguồn mâu thuẫn. RESULT đo được khoảng feather để đạt cả hai ngưỡng là rỗng, cần hiệu chuẩn cửa sổ nen-mo (Opus/anh soi). Giao lại task hẹp hơn không giải được.",
+    "nguoi_quyet": "team",
+    "at": "2026-12-02T02:09:54.000Z",
+    "luot": "0900",
+    "hop_le": true,
+    "loi": [],
+    "le_ra": "chuyen-anh"
+  }
+}

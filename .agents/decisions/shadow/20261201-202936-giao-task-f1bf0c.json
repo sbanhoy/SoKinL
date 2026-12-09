@@ -1,0 +1,37 @@
+{
+  "id": "20261201-202936-giao-task-f1bf0c",
+  "loai": "giao-task",
+  "tieu_de": "Giao việc hẹp cập nhật tài liệu (R1) 20261201",
+  "boi_canh": "Việc nhỏ, chỉ sửa docs/huong-dan-20261201.md rồi đồng bộ .agents/PROTOCOL.md; ước lượng R1, không đụng dịch vụ nào.",
+  "options": [
+    "giao-task",
+    "hoan",
+    "chuyen-anh"
+  ],
+  "mac_dinh": "hoan",
+  "risk": "R3b",
+  "risk_khai": null,
+  "tham_so": {
+    "task": "cap-nhat-tai-lieu-20261201",
+    "duong_dan": [
+      "docs/huong-dan-20261201.md",
+      ".agents/PROTOCOL.md"
+    ]
+  },
+  "chon_dsh": "giao-task",
+  "nguoi_tao": "chi-huy",
+  "muc_tieu_cha": null,
+  "bang_chung": [],
+  "tao_luc": "2026-12-01T13:29:36.046Z",
+  "shadow": {
+    "chon": "chuyen-anh",
+    "tu_tin": "cao",
+    "ly_do": "Risk R3b vượt quyền bot; bằng chứng rỗng; có đụng .agents/PROTOCOL.md.",
+    "nguoi_quyet": "team",
+    "at": "2026-12-02T02:09:54.000Z",
+    "luot": "0900",
+    "hop_le": true,
+    "loi": [],
+    "le_ra": "chuyen-anh"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "20261127-204659-don-plan-e0c6a0",
+  "loai": "don-plan",
+  "tieu_de": "Plan bỏ dở: Kế hoạch thi công: CEO thật cho HOUSE",
+  "boi_canh": "docs/superpowers/plans/2026-11-02-house-ceo-that.md · 37 ô chưa xong / 0 ô đã xong · đổi lần cuối 2026-11-03 (24 ngày) · mục tiêu: house thành công ty thật: anh giao việc, CEO hiểu cả house + RM + vay, tạo thẻ, việc chạy nền, xong thì báo.",
+  "options": [
+    "dong",
+    "noi-M1208-TAP1",
+    "noi-M1208-O40",
+    "noi-M1208-DRIVE",
+    "noi-M1208-NHANAI",
+    "noi-M1208-TREND",
+    "noi-M1208-LONG16",
+    "noi-M2412-NIGHT10",
+    "noi-M2412-4X4",
+    "noi-M-NEN",
+    "hoan",
+    "chuyen-anh"
+  ],
+  "mac_dinh": "hoan",
+  "risk": "R2",
+  "risk_khai": null,
+  "tham_so": {
+    "plan": "2026-11-02-house-ceo-that"
+  },
+  "chon_dsh": null,
+  "nguoi_tao": "tick",
+  "muc_tieu_cha": null,
+  "bang_chung": [
+    "docs/superpowers/plans/2026-11-02-house-ceo-that.md"
+  ],
+  "tao_luc": "2026-11-27T13:46:59.753Z",
+  "shadow": {
+    "chon": "chuyen-anh",
+    "tu_tin": "trung-binh",
+    "ly_do": "Chưa xong ô nào (0/37), phạm vi lớn và chồng lấn với các plan HOUSE khác. Thiếu bằng chứng để chọn mốc.",
+    "nguoi_quyet": "team",
+    "at": "2026-11-27T14:07:00.000Z",
+    "luot": "2100",
+    "hop_le": true,
+    "loi": [],
+    "le_ra": "chuyen-anh"
+  }
+}

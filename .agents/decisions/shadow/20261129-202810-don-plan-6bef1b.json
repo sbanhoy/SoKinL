@@ -1,0 +1,45 @@
+{
+  "id": "20261129-202810-don-plan-6bef1b",
+  "loai": "don-plan",
+  "tieu_de": "Plan bỏ dở: \"Bé Sò và Cánh Cửa Dưới Gốc Ổi\" Implementation Plan",
+  "boi_canh": "docs/superpowers/plans/2026-11-07-kids-story-so-canh-cua-duoi-goc-oi.md · 30 ô chưa xong / 16 ô đã xong · đổi lần cuối 2026-11-07 (22 ngày) · mục tiêu: Sản xuất 1 truyện thiếu nhi 8 phút chia 2 phần (2×4:00), render cả 2 template (`page-turn`, `cinematic`) để anh Long nghiệm thu A/B kit `kids-story`.",
+  "options": [
+    "dong",
+    "noi-M1208-TAP1",
+    "noi-M1208-O40",
+    "noi-M1208-DRIVE",
+    "noi-M1208-NHANAI",
+    "noi-M1208-TREND",
+    "noi-M1208-LONG16",
+    "noi-M2412-NIGHT10",
+    "noi-M2412-4X4",
+    "noi-M-NEN",
+    "hoan",
+    "chuyen-anh"
+  ],
+  "mac_dinh": "hoan",
+  "risk": "R2",
+  "risk_khai": null,
+  "tham_so": {
+    "plan": "2026-11-07-kids-story-so-canh-cua-duoi-goc-oi"
+  },
+  "chon_dsh": null,
+  "nguoi_tao": "tick",
+  "muc_tieu_cha": null,
+  "bang_chung": [
+    "docs/superpowers/plans/2026-11-07-kids-story-so-canh-cua-duoi-goc-oi.md",
+    "docs/superpowers/plans/2026-11-07-kids-story-so-canh-cua-duoi-goc-oi.progress.md"
+  ],
+  "tao_luc": "2026-11-29T13:28:10.625Z",
+  "shadow": {
+    "chon": "chuyen-anh",
+    "tu_tin": "cao",
+    "ly_do": "Task 1-5 PASS; Task 6-10 bị chặn vì cổng 2 (dry-run 34 prompt) đang chờ anh Long duyệt. Không nên đóng hay nối khi chưa có duyệt.",
+    "nguoi_quyet": "team",
+    "at": "2026-12-02T02:09:54.000Z",
+    "luot": "0900",
+    "hop_le": true,
+    "loi": [],
+    "le_ra": "chuyen-anh"
+  }
+}

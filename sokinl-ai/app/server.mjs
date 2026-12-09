@@ -27,7 +27,7 @@ import { reviewDraft } from "./tools/content-review.mjs";
 import { BOARD_SPECS, FILL_KITS } from "./tools/board-specs.mjs";
 import { routeRequest, routeForKit } from "./router.mjs";
 import { routeWithLlm, kitNeedsAssets, ROUTE_TIMEOUT_MS } from "./route-llm.mjs";
-import { dedupeKey, createSubmitDedupe } from "./submit-dedupe.mjs";
+import { dedupeKey, createSubmitDedupe, stripSchedulePrefix } from "./submit-dedupe.mjs";
 import { makeAccessGate } from "./access.mjs";
 import { resolveBackend, runReview, writePacket } from "./reviewer.mjs";
 import { emitHouseActivity } from "./house-activity.mjs";
@@ -702,7 +702,7 @@ runner.registerCustom("quickstart-media", async (ctx) => {
 // Chặn nháp sai khuôn TRƯỚC bước dựng đầu tiên (fail-analysis nhóm 1/13, ca 06h 13/11):
 // tự sửa tất định; không sửa được thì cho LLM viết lại nháp ĐÚNG 1 lần kèm danh sách lỗi;
 // vẫn sai thì job failed ngay với thông báo đọc được, không để tới timeline/render mới chết.
-const DRAFT_VALIDATE_KITS = new Set(["farm", "tech", "option-compare", "comic", "product-promo", "life-problem", "english-learning"]);
+const DRAFT_VALIDATE_KITS = new Set(["farm", "tech", "option-compare", "comic", "product-promo", "life-problem", "english-learning", "explainer"]);
 
 // Cờ bật/tắt độc lập: đọc lại MỖI LẦN chạy job (giống data/site.json) để đổi hành vi không cần restart.
 // File thiếu/hỏng → bật cả hai (mặc định an toàn: vẫn tìm hiểu + vẫn duyệt trước render).
@@ -1503,7 +1503,8 @@ route("POST", /^\/api\/quickstart$/, async (req, res) => {
     }
     throw err;
   }
-  const prompt = String(body.prompt || "").trim();
+  const rawPrompt = String(body.prompt || "").trim();
+  const { dayIndex: promptDayIndex, prompt } = stripSchedulePrefix(rawPrompt);
   const files = Array.isArray(body.files) ? body.files : [];
   const driveLinks = (Array.isArray(body.driveLinks) ? body.driveLinks : []).map(String).filter((u) => /^https?:\/\//.test(u));
   // Engine Motion v2 (task c17): chỉ nhận cờ "v1"/"v2"; giá trị khác bỏ qua để core.json quyết (mặc định tắt).
@@ -1567,7 +1568,8 @@ route("POST", /^\/api\/quickstart$/, async (req, res) => {
     const first = quickstartDedupe.get(submitKey);
     if (first) return json(res, 200, { ...first, deduped: true });
   }
-  const base = slugFromText(body.title || prompt || files[0]?.name || "video-moi");
+  const cleanTitle = stripSchedulePrefix(body.title || "").prompt;
+  const base = slugFromText(cleanTitle || prompt || files[0]?.name || "video-moi");
   let slug = base;
   let n = 2;
   while (existsSync(path.join(WORKSPACE, slug))) slug = `${base}-${n++}`;
@@ -1605,6 +1607,7 @@ route("POST", /^\/api\/quickstart$/, async (req, res) => {
     })),
     clientId: req.clientId,
     ephemeral: true,
+    ...(promptDayIndex != null ? { dayIndex: promptDayIndex } : Number.isInteger(body.dayIndex) ? { dayIndex: body.dayIndex } : {}),
     createdAt: new Date().toISOString(),
   };
 

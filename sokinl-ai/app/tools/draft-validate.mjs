@@ -31,7 +31,7 @@ export const OPTION_COMPARE_TYPES = ["stack", "option", "pick", "focus", "rule",
  * explainer-english-learning-voice kiểm; log ca 11-08 06:57 ghi "title 32 chars > 20", nên dùng 20
  * (chặt hơn trần 26 hiện tại của skill, cắt thêm 6 ký tự không làm hỏng câu).
  */
-export const KIT_TITLE_MAX = { "english-learning": 20 };
+export const KIT_TITLE_MAX = { "english-learning": 20, explainer: 22 };
 
 /** Kit có storyboard dạng {scenes:[...]} — chỉ các kit này mới kiểm cấu trúc cảnh. */
 export const STORYBOARD_KITS = new Set(["farm", "tech", "option-compare", "comic", "product-promo", "life-problem"]);
@@ -59,6 +59,31 @@ export function trimAtWord(text, max) {
   const space = head.lastIndexOf(" ");
   const cut = space > 0 ? head.slice(0, space) : t.slice(0, limit);
   return cut.replace(/[\s,;:.!?…/\\-]+$/g, "").trim();
+}
+
+const CONNECTOR_END_RE = /(?:^|\s)(?:thay|và|hay|hoặc|nhưng|mà|cho|để|với|của|bằng|từ|tại|khi|nếu|vì|do|nên|thì|là|các|những|một|mỗi|từng)$/i;
+const CONNECTOR_NUM_END_RE = /(?:^|\s)(?:thay|và|hay|hoặc|nhưng|mà|cho|để|với|của|bằng|từ|tại|khi|nếu|vì|do|nên|thì|là|các|những|một|mỗi|từng)\s+\d+(?:[.,]\d+)?$/i;
+
+export function hasDanglingTitleEnd(text) {
+  const t = norm(text);
+  return !!t && (CONNECTOR_NUM_END_RE.test(t) || CONNECTOR_END_RE.test(t));
+}
+
+/** Cắt tiêu đề tại ranh giới cụm từ trọn nghĩa ≤ max ký tự (chỉ lùi khi phải cắt > max). */
+export function trimTitleSemantically(text, max) {
+  const t = norm(text);
+  const limit = Math.max(1, Number(max) || 0);
+  if (!t) return "";
+  if (t.length <= limit) return t;
+  let cur = trimAtWord(t, limit);
+  while (cur && hasDanglingTitleEnd(cur)) {
+    cur = cur
+      .replace(CONNECTOR_NUM_END_RE, "")
+      .replace(CONNECTOR_END_RE, "")
+      .replace(/[\s,;:.!?…/\\-]+$/g, "")
+      .trim();
+  }
+  return cur;
 }
 
 /** Tên lựa chọn in trên cột kit: viết hoa, gọn ≤ 20 ký tự, cắt theo từ. */
@@ -250,6 +275,114 @@ function checkScenesShape(storyboard, res) {
   });
 }
 
+function stripSampleLabel(text) {
+  return String(text ?? "")
+    .replace(/\s*\(\s*ví\s*dụ\s*\)/gi, "")
+    .replace(/(?:^|\s)ví\s*dụ(?:\s+minh\s*hoạ)?(?=\s|[:.,;!?\-–—)]|$)[:\s,-]*/gi, " ")
+    .replace(/^[:\s,-]+|[:\s,-]+$/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** Mục checklist thay stat: before/after, không có thì tách câu lời thoại; mỗi mục ≤ 40 ký tự, tối đa 3. */
+function checklistItemsFromScene(sc) {
+  const direct = [sc.before, sc.after].map(norm).filter(Boolean);
+  if (direct.length) return direct.map((t) => trimAtWord(t, 40) || t.slice(0, 40));
+  const lines = Array.isArray(sc.lines) ? sc.lines.map((ln) => (isObj(ln) ? ln.text : ln)) : [];
+  const text = [...lines, sc.voiceover, sc.on_screen_text, sc.text].map(norm).filter(Boolean).join(". ");
+  const parts = text.split(/[.!?;…]+/).map(norm).filter(Boolean).map((t) => trimAtWord(t, 40) || t.slice(0, 40));
+  const items = [...new Set(parts)].slice(0, 3);
+  return items.length ? items : [norm(sc.title) || "Điểm chính"];
+}
+
+export function sanitizeExplainerScript(script) {
+  if (!isObj(script)) return false;
+  let changed = false;
+
+  if (typeof script.subtitle === "string") {
+    const next = stripSampleLabel(script.subtitle);
+    if (next !== script.subtitle) {
+      script.subtitle = next;
+      changed = true;
+    }
+  }
+  if (isObj(script.outro) && typeof script.outro.credit === "string") {
+    const next = /ví\s*dụ/i.test(script.outro.credit) ? "" : stripSampleLabel(script.outro.credit);
+    if (next !== script.outro.credit) {
+      script.outro.credit = next;
+      changed = true;
+    }
+  }
+
+  const scenes = Array.isArray(script.scenes) ? script.scenes : [];
+  const groundedTexts = [script.title, script.subtitle];
+  for (const sc of scenes) {
+    if (!isObj(sc)) continue;
+    groundedTexts.push(sc.title, sc.voiceover, sc.text, sc.on_screen_text, sc.before, sc.after);
+    if (Array.isArray(sc.lines)) {
+      for (const ln of sc.lines) {
+        groundedTexts.push(isObj(ln) ? ln.text : ln);
+      }
+    }
+  }
+
+  const grounded = new Set();
+  for (const raw of groundedTexts) {
+    if (typeof raw !== "string" && typeof raw !== "number") continue;
+    const matches = String(raw).match(/\d+(?:[.,]\d+)?/g);
+    if (!matches) continue;
+    for (const m of matches) {
+      const n = Number(m.replace(",", "."));
+      if (Number.isFinite(n)) grounded.add(n);
+    }
+  }
+
+  for (const sc of scenes) {
+    if (!isObj(sc) || !isObj(sc.widget)) continue;
+    if (typeof sc.widget.heading === "string") {
+      const next = stripSampleLabel(sc.widget.heading);
+      if (next !== sc.widget.heading) {
+        sc.widget.heading = next;
+        changed = true;
+      }
+    }
+    if (typeof sc.widget.summary === "string") {
+      const next = stripSampleLabel(sc.widget.summary);
+      if (next !== sc.widget.summary) {
+        sc.widget.summary = next;
+        changed = true;
+      }
+    }
+    if (sc.widget.kind === "stat" && Array.isArray(sc.widget.items)) {
+      const kept = sc.widget.items.filter((item) => {
+        if (!isObj(item)) return false;
+        const val = Number(item.value);
+        if (!Number.isFinite(val) || !grounded.has(val)) return false;
+        if (item.to != null) {
+          const toVal = Number(item.to);
+          if (!Number.isFinite(toVal) || !grounded.has(toVal)) return false;
+        }
+        return true;
+      });
+      if (kept.length === 0) {
+        // Renderer explainer (tầng đóng băng) ném lỗi khi cảnh thiếu widget, nên luôn thay bằng checklist có chữ.
+        // Heading cũ của stat ("Số liệu...") không hợp checklist, nên lấy tên cảnh.
+        sc.widget = {
+          kind: "checklist",
+          heading: norm(sc.title) || "Điểm chính",
+          items: checklistItemsFromScene(sc),
+        };
+        changed = true;
+      } else if (kept.length !== sc.widget.items.length) {
+        sc.widget.items = kept;
+        changed = true;
+      }
+    }
+  }
+
+  return changed;
+}
+
 export function validateDraft(kitId, script, storyboard) {
   const kit = norm(kitId) || "farm";
   const out = {
@@ -267,14 +400,18 @@ export function validateDraft(kitId, script, storyboard) {
     if (!src) {
       out.errors.push(`${kit}: thiếu "title" trong script.json`);
     } else if (src.length > titleMax) {
-      const cut = trimAtWord(src, titleMax);
-      if (!cut) out.errors.push(`${kit}: "title" ${src.length} ký tự, không cắt được về ≤ ${titleMax}`);
-      else {
+      const cut = trimTitleSemantically(src, titleMax);
+      if (!cut) out.errors.push(`${kit}: "title" "${src}" (${src.length} ký tự) không cắt được về ≤ ${titleMax} ký tự mà vẫn trọn nghĩa — viết lại tiêu đề ngắn`);
+      else if (cut !== src) {
         if (norm(out.script.title)) out.script.title = cut;
         if (norm(out.storyboard.title)) out.storyboard.title = cut;
         out.repaired = true;
       }
     }
+  }
+
+  if (kit === "explainer" && sanitizeExplainerScript(out.script)) {
+    out.repaired = true;
   }
 
   if (!STORYBOARD_KITS.has(kit)) {

@@ -95,8 +95,7 @@ export function topicPrompt(entry, { shift, dayIndex } = {}) {
   const keywords = Array.isArray(entry?.keywords) ? entry.keywords.filter(Boolean) : [];
 
   const parts = [];
-  if (Number.isInteger(dayIndex) && dayIndex > 0) parts.push(`Ngày ${dayIndex}:`);
-  parts.push(`Chủ đề: ${title}.`);
+  if (title) parts.push(`${title}.`);
   parts.push(`Sản phẩm/dịch vụ cụ thể: ${sanPham}${chiTiet.length ? ` (${chiTiet.join(", ")})` : ""}.`);
   if (beats.length) {
     const list = beats.map((beat, i) => `(${i + 1}) ${beat}`).join(" ");

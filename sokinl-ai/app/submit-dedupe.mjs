@@ -14,6 +14,22 @@ export function normalizePrompt(s) {
 }
 
 /**
+ * Tách tiền tố lịch trình ("Ngày N: Chủ đề: ...") khỏi prompt/tiêu đề.
+ */
+export function stripSchedulePrefix(raw) {
+  const norm = String(raw ?? "").trim();
+  const dayMatch = norm.match(/^Ngày\s*(\d+)\s*:/i);
+  const dayIndex = dayMatch ? Number.parseInt(dayMatch[1], 10) : null;
+  let prompt = norm;
+  while (true) {
+    const next = prompt.replace(/^(?:Ngày\s*\d+\s*:\s*|Chủ\s*đề\s*:\s*)+/i, "").trim();
+    if (next === prompt) break;
+    prompt = next;
+  }
+  return { dayIndex, prompt };
+}
+
+/**
  * Khoá chống nộp trùng. Trả null (không chặn) khi thiếu clientId, khi có file,
  * hoặc khi câu rỗng sau chuẩn hoá. Ngược lại trả sha256 của `clientId|kit|style|câu`.
  */

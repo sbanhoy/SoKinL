@@ -1,0 +1,23 @@
+{
+  "id": "rev_617c33af4a",
+  "title": "Hesman: 160 tập, một họa sĩ",
+  "projectKey": "title:hesman: 160 tập, một họa sĩ",
+  "createdAt": "2026-11-14T09:43:47.123Z",
+  "updatedAt": "2026-11-14T09:43:47.123Z",
+  "versions": [
+    {
+      "number": 1,
+      "videoPath": "/Users/luongthanhvanlong/VScode/Content Creater/lam-video-ve-hesman/out/master-9x16.mp4",
+      "videoSnapshot": "v1.mp4",
+      "note": "Render 16:43:47",
+      "createdAt": "2026-11-14T09:43:47.123Z",
+      "transcript": {
+        "file": "v1-transcript.json",
+        "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/lam-video-ve-hesman/out/captions.srt",
+        "words": 116
+      }
+    }
+  ],
+  "comments": [],
+  "batches": []
+}

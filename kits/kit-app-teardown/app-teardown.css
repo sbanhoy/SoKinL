@@ -7,7 +7,7 @@
   --paper: #09090d;
   --ink: #f8fafc;
   --bg: var(--paper);
-  --surface: color-mix(in srgb, var(--paper) 91%, var(--ink));
+  --surface: var(--paper);
   --accent: #38bdf8;
   --accent2: #a78bfa;
   --mute: rgb(var(--ink-rgb, 248 250 252) / 0.62);
@@ -170,8 +170,8 @@ html, body { margin: 0; background: var(--bg); }
 .at-tilt { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-style: preserve-3d; }
 .at-layer {
   position: absolute; left: 50%; top: 780px; transform-style: preserve-3d;
-  background: color-mix(in srgb, var(--surface) 82%, var(--accent) 18%);
-  border: 1px solid color-mix(in srgb, var(--accent) 48%, var(--line));
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--plate-shadow), 0 -2px 0 color-mix(in srgb, var(--accent) 62%, transparent) inset;
   overflow: hidden;

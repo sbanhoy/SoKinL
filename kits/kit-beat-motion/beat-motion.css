@@ -28,12 +28,12 @@ html, body { margin: 0; background: var(--ink, #0b0b0b); }
   background: linear-gradient(180deg, rgb(var(--accent-rgb, 232 64 42) / 0), rgb(var(--accent-rgb, 232 64 42) / 0.10), rgb(var(--accent-rgb, 232 64 42) / 0));
 }
 
-#bm-stage { position: absolute; inset: 0; }
+#bm-stage { position: absolute; inset: 0; z-index: 2; }
 
 .bm-cue { position: absolute; inset: 0; }
 .bm-kicker {
   position: absolute; left: 64px; top: 148px;
-  font: 700 26px/1 var(--display); letter-spacing: 0.3em; color: rgb(var(--paper-rgb, 242 242 238) / 0.55);
+  font: 700 26px/1 var(--display); letter-spacing: 0.3em; color: rgb(var(--paper-rgb, 242 242 238) / 0.80);
 }
 .bm-text {
   position: absolute; left: 58px; right: 60px; top: 620px;
@@ -49,7 +49,7 @@ html, body { margin: 0; background: var(--ink, #0b0b0b); }
 }
 .bm-credit {
   position: absolute; left: 64px; bottom: 300px;
-  font: 600 24px/1.3 var(--display); letter-spacing: 0.16em; color: rgb(var(--paper-rgb, 242 242 238) / 0.6);
+  font: 600 24px/1.3 var(--display); letter-spacing: 0.16em; color: rgb(var(--paper-rgb, 242 242 238) / 0.80);
 }
 .bm-mark {
   position: absolute; width: 26px; height: 26px; border: 3px solid var(--paper); opacity: 0.65;

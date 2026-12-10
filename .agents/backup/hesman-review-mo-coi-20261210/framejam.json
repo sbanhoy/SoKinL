@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "videoReviewId": "rev_617c33af4a",
+  "versionCount": 1,
+  "latestVideoVersion": 1,
+  "url": "http://localhost:2400/review/rev_617c33af4a",
+  "localUrl": "http://localhost:2400/review/rev_617c33af4a",
+  "publicUrl": "https://framejam.kimminso.com/review/rev_617c33af4a",
+  "videoPath": "out/versions/v1.mp4",
+  "transcriptPath": "/Users/luongthanhvanlong/VScode/Content Creater/lam-video-ve-hesman/out/captions.srt",
+  "updatedAt": "2026-11-14T09:43:47.123Z"
+}

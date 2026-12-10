@@ -4,9 +4,9 @@
   --bg: #0b1014; --glow: rgba(38, 74, 64, 0.95); --glow-mid: rgba(31, 60, 52, 0.55);
   --mint: #6ee6b6; --blue: #5aa0f2; --amber: #f2b520; --red: #ff5a5a; --orange: #f38020;
   --accent: var(--orange);
-  --ink: #f0f0f0; --mute: rgb(var(--ink-rgb, 240 240 240) / 0.62); --mute-dim: rgb(var(--ink-rgb, 240 240 240) / 0.7);
+  --ink: #f0f0f0; --mute: rgb(var(--ink-rgb, 240 240 240) / 0.78); --mute-dim: rgb(var(--ink-rgb, 240 240 240) / 0.85);
   --card: rgba(255, 255, 255, 0.04); --card-line: rgba(255, 255, 255, 0.12); --line-alpha: 0.7;
-  --card-glow: inset 0 0 36px rgba(0, 0, 0, 0.45);
+  --card-glow: 0 0 36px rgba(0, 0, 0, 0.45);
   --sans: "Be Vietnam Pro", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace;
   --wordmark: var(--ink, #6ee6b6);
   /* chữ trên chip tone (mint/amber luôn sáng ở mọi Style): giữ mực tối, chỉ đổi cách viết để lint không coi là token literal */

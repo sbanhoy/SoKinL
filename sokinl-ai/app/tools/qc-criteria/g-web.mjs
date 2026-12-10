@@ -314,20 +314,20 @@ export const criteria = [
   },
   {
     prio: "P1",
-    title: "báo cáo contrast phủ 104 dòng đo của hai style",
+    title: "báo cáo contrast phủ 108 dòng đo của hai style",
     probe: reportContrast({
       mode: "all",
       expects: [
-        { field: "summary.total", mode: "equals", value: 104 },
-        { field: "kits", mode: "length", value: 104 },
+        { field: "summary.total", mode: "equals", value: 108 },
+        { field: "kits", mode: "length", value: 108 },
       ],
     }),
     ref: CONTRAST,
   },
   {
     prio: "P1",
-    title: "báo cáo contrast đo đúng 52 kit khác nhau trên hai style",
-    probe: reportContrast({ field: "kits", mode: "unique", prop: "kit", count: 52 }),
+    title: "báo cáo contrast đo đúng 54 kit khác nhau trên hai style",
+    probe: reportContrast({ field: "kits", mode: "unique", prop: "kit", count: 54 }),
     ref: CONTRAST,
   },
   {
@@ -378,38 +378,38 @@ export const criteria = [
   // ===== Trạng thái báo cáo pixel đo hôm nay (P1) =====
   {
     prio: "P1",
-    title: "báo cáo pixel phủ đủ 52 kit",
+    title: "báo cáo pixel phủ đủ 54 kit",
     probe: reportPixels({
       mode: "all",
       expects: [
-        { field: "summary.total", mode: "equals", value: 52 },
-        { field: "kits", mode: "length", value: 52 },
+        { field: "summary.total", mode: "equals", value: 54 },
+        { field: "kits", mode: "length", value: 54 },
       ],
     }),
     ref: PIXELS,
   },
   {
     prio: "P1",
-    title: "báo cáo pixel ghi nhận 49 kit PASS",
-    probe: reportPixels({ field: "summary.byVerdict.PASS", mode: "equals", value: 49 }),
+    title: "báo cáo pixel ghi nhận 54 kit PASS",
+    probe: reportPixels({ field: "summary.byVerdict.PASS", mode: "equals", value: 54 }),
     ref: PIXELS,
   },
   {
     prio: "P1",
-    title: "báo cáo pixel ghi nhận 3 kit NO-EFFECT",
-    probe: reportPixels({ field: "summary.byVerdict.NO-EFFECT", mode: "equals", value: 3 }),
+    title: "báo cáo pixel ghi nhận 0 kit NO-EFFECT",
+    probe: reportPixels({ field: "summary.byVerdict.NO-EFFECT", mode: "equals", value: 0 }),
     ref: PIXELS,
   },
   {
     prio: "P1",
     title: "báo cáo pixel khớp số kit PASS thật trong danh sách",
-    probe: reportPixels({ field: "kits", mode: "count", prop: "verdict", value: "PASS", count: 49 }),
+    probe: reportPixels({ field: "kits", mode: "count", prop: "verdict", value: "PASS", count: 54 }),
     ref: PIXELS,
   },
   {
     prio: "P1",
-    title: "báo cáo pixel đo 52 kit không trùng tên",
-    probe: reportPixels({ field: "kits", mode: "unique", prop: "kit", count: 52 }),
+    title: "báo cáo pixel đo 54 kit không trùng tên",
+    probe: reportPixels({ field: "kits", mode: "unique", prop: "kit", count: 54 }),
     ref: PIXELS,
   },
   {

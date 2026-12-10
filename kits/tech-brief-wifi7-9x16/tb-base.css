@@ -12,12 +12,12 @@ em { font-style: normal; color: var(--em, var(--amber)); }
 #wordmark .wm-logo { height: 48px; width: auto; max-width: 320px; object-fit: contain; display: block; }
 
 /* ---------- caption: one line, chunk of 3-6 words, y ~ 1335, centre x 500 ---------- */
-#captions { pointer-events: none; }
+#captions { }
 .tb-cap { position: absolute; left: 60px; width: 960px; top: 1298px; height: 76px; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
 .tb-cap-box { font-weight: 800; line-height: 1.15; letter-spacing: -0.005em; }
 .cw { color: var(--cap-wait); }
 .cw[data-s="on"], .cw[data-s="done"] { color: var(--cap-now); }
-.cw.k { color: var(--cap-key); opacity: 0.62; }
+.cw.k { color: var(--cap-key); opacity: 0.85; }
 .cw.k[data-s="on"], .cw.k[data-s="done"] { opacity: 1; }
 
 /* ---------- stage band ---------- */
@@ -28,6 +28,6 @@ em { font-style: normal; color: var(--em, var(--amber)); }
 .tb-board.has-hdr.has-foot { height: 660px; }
 .tb-foot-zone { position: absolute; left: 60px; top: 1090px; width: 960px; height: 190px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
 .tb-it { position: relative; }
-#hdr { pointer-events: none; }
+#hdr { }
 .tb-hdr { position: absolute; left: 60px; top: 318px; width: 960px; text-align: center; font: 800 66px/1.15 var(--sans); letter-spacing: -0.01em; }
 .tb-hdr small { display: block; margin-top: 6px; font: 600 34px/1.2 var(--sans); color: var(--mute); }

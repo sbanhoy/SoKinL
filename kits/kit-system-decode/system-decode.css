@@ -58,7 +58,7 @@ html, body { margin: 0; background: var(--bg1); }
    Giữ nguyên sắc độ cũ: accent 7% + ink 93% = rgb(222 236 255). Dùng literal vì nền kit cố định tối,
    còn --ink của Style đảo sang tối ở Style sáng ⇒ nếu bám --ink thì chữ tối trên nền tối. */
 .sd-row .label { font: 800 34px/1.1 var(--display); letter-spacing: 0.005em; color: rgb(222 236 255); }
-.sd-row .sub { margin-top: 3px; font: 600 24px/1.2 var(--display); color: var(--muted); }
+.sd-row .sub { margin-top: 3px; font: 600 24px/1.2 var(--display); color: rgb(222 236 255 / 0.82); }
 .sd-row .dot {
   flex: none; width: 20px; height: 20px; border-radius: 50%;
   border: 3px solid rgba(140, 180, 220, 0.45); background: transparent;

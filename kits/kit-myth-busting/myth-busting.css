@@ -4,7 +4,7 @@
 
 :root {
   --ink: #0a0c10;
-  --ink-2: color-mix(in srgb, var(--ink, #0a0c10) 94%, var(--paper, #eef2f7));
+  --ink-2: rgb(var(--ink-rgb, 10 12 16) / 0.94);
   --paper: #eef2f7;
   --truth: #4ade9b;
   --wrong: #ff5d5d;
@@ -60,7 +60,7 @@ html, body {
 .layout-hook .scene-title { font-size: 88px; }
 .layout-close .scene-title { font-size: 78px; color: var(--accent, #4ade9b); }
 
-.scene-note { margin-top: 24px; color: var(--muted); font-size: 34px; font-weight: 600; line-height: 1.32; }
+.scene-note { margin-top: 24px; color: rgb(var(--ink-rgb, 10 12 16) / 0.75); font-size: 34px; font-weight: 600; line-height: 1.32; }
 
 /* thẻ lời đồn: nhỏ hơn sự thật, có tem SAI nghiêng */
 .rumor {

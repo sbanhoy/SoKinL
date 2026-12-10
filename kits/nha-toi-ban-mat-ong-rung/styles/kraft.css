@@ -14,7 +14,7 @@
   --leaf: #2e5a38;
   --tag: #e9cd9e;
   --surface: rgb(var(--paper-rgb, 255 250 240));
-  --surface-soft: rgba(255, 250, 240, 0.95);
+  --surface-soft: rgb(var(--paper-rgb, 255 250 240) / 0.95);
   --line: rgba(34, 28, 20, 0.24);
   --line-strong: rgba(34, 28, 20, 0.5);
   --shadow-s: 0 8px 20px rgba(28, 20, 10, 0.14);
@@ -106,7 +106,7 @@ em { font-style: normal; color: inherit; }
 .hook-line {
   font: 800 104px/1.06 var(--display);
   letter-spacing: -0.022em;
-  color: color-mix(in srgb, var(--paper, #f2e6d0) 32%, white);
+  color: var(--on-photo, #fffaf0);
   text-shadow: 0 3px 10px rgba(0, 0, 0, 0.55), 0 14px 44px rgba(0, 0, 0, 0.4);
 }
 .hook-line .w { display: inline-block; }
@@ -138,7 +138,7 @@ em { font-style: normal; color: inherit; }
   top: 540px;
   padding: 52px 44px 54px;
   text-align: center;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--paper, #f2e6d0) 30%, white) 0%, color-mix(in srgb, var(--paper, #f2e6d0) 65%, white) 100%);
+  background: var(--surface, rgb(var(--paper-rgb, 255 250 240)));
   border: 1.5px solid var(--line-strong);
   border-radius: 26px;
   box-shadow: var(--shadow-l);
@@ -450,7 +450,7 @@ em { font-style: normal; color: inherit; }
   top: 968px;
   width: 726px;
   padding: 30px 38px 34px;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--paper, #f2e6d0) 25%, white) 0%, color-mix(in srgb, var(--paper, #f2e6d0) 57%, white) 100%);
+  background: var(--surface, rgb(var(--paper-rgb, 255 250 240)));
   border: 1px solid rgb(var(--ink-rgb, 34 28 20) / 0.4);
   border-radius: 16px;
   box-shadow: 0 26px 64px rgba(10, 6, 2, 0.38);

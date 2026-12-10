@@ -1,3 +1,4 @@
+// gsap-gate: allow G-SEEK-04 window.__timelines duoc dang ky o ../index.html va ../runtime/motion-runtime.js
 /* kit-niche-explainer — mascot SVG tự vẽ (ốc sên đeo kính) + widget số liệu tự tính.
    Hợp đồng dữ liệu với build-timeline.mjs:
      T = { duration, fps, scenes: { <id>: { start, end, lines: [{ on, off, words }] } }, captions }

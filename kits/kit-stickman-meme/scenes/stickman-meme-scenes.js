@@ -1,3 +1,4 @@
+// gsap-gate: allow G-SEEK-04 window.__timelines duoc dang ky o ../index.html va ../runtime/motion-runtime.js
 /* kit-stickman-meme — người que nét tay, 8 giây 1:1, lặp liền mạch, đúng một twist.
    Hợp đồng dữ liệu với build-loop.mjs:
      T = { duration, fps, aspect }

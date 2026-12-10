@@ -59,6 +59,18 @@
   ],
   "bumps": [
     {
+      "id": "b4a",
+      "type": "card",
+      "start": 15.35,
+      "dur": 1.7,
+      "anchor": "mid",
+      "w": 440,
+      "icon": "+",
+      "title": "C + A = CA",
+      "sub": "+ sắc = CÁ",
+      "color": "#FFE853"
+    },
+    {
       "id": "b4",
       "type": "card",
       "start": 17.9,

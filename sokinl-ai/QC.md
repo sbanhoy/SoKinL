@@ -320,14 +320,14 @@
 | TC-0281 | P0 | Trình phát version của FrameJam trả 206 khi xin Range | cli | `sokinl-ai/app/tools/framejam-bridge.mjs` |
 | TC-0282 | P0 | Transcript của version trên FrameJam trả words | cli | `sokinl-ai/app/tools/framejam-bridge.mjs` |
 | TC-0283 | P0 | Gói JS của ứng dụng FrameJam tải được | cli | `sokinl-ai/app/tools/framejam-bridge.mjs` |
-| TC-0291 | P0 | Project fixture có mảng versions trong data/versions.json | cli | `danh-gia-du-an-vinhomes-grand/data/versions.json` |
-| TC-0292 | P0 | Số version bắt đầu từ 1 và tăng liên tục | cli | `danh-gia-du-an-vinhomes-grand/data/versions.json` |
-| TC-0293 | P0 | videoPath đúng dạng out/versions/vN.mp4 | cli | `danh-gia-du-an-vinhomes-grand/data/versions.json` |
-| TC-0294 | P0 | Mỗi videoPath của fixture bốn version tồn tại trên đĩa | cli | `danh-gia-du-an-vinhomes-grand/data/versions.json` |
-| TC-0295 | P0 | Số entry versions khớp số tệp vN.mp4 trong out/versions | cli | `danh-gia-du-an-vinhomes-grand/data/versions.json` |
-| TC-0296 | P0 | Nhãn version bằng chữ v cộng số version | cli | `danh-gia-du-an-vinhomes-grand/data/versions.json` |
-| TC-0297 | P0 | createdAt của version đúng định dạng ISO 8601 | cli | `danh-gia-du-an-vinhomes-grand/data/versions.json` |
-| TC-0298 | P0 | wordCount của version là số không âm | cli | `danh-gia-du-an-vinhomes-grand/data/versions.json` |
+| TC-0291 | P0 | Project fixture có mảng versions trong data/versions.json | cli | `truyen-so-canh-cua-duoi-goc-oi-p2/data/versions.json` |
+| TC-0292 | P0 | Số version bắt đầu từ 1 và tăng liên tục | cli | `truyen-so-canh-cua-duoi-goc-oi-p2/data/versions.json` |
+| TC-0293 | P0 | videoPath đúng dạng out/versions/vN.mp4 | cli | `truyen-so-canh-cua-duoi-goc-oi-p2/data/versions.json` |
+| TC-0294 | P0 | Mỗi videoPath của fixture version tồn tại trên đĩa | cli | `truyen-so-canh-cua-duoi-goc-oi-p2/data/versions.json` |
+| TC-0295 | P0 | Số entry versions khớp số tệp vN.mp4 trong out/versions | cli | `truyen-so-canh-cua-duoi-goc-oi-p2/data/versions.json` |
+| TC-0296 | P0 | Nhãn version bằng chữ v cộng số version | cli | `truyen-so-canh-cua-duoi-goc-oi-p2/data/versions.json` |
+| TC-0297 | P0 | createdAt của version đúng định dạng ISO 8601 | cli | `truyen-so-canh-cua-duoi-goc-oi-p2/data/versions.json` |
+| TC-0298 | P0 | wordCount của version là số không âm | cli | `truyen-so-canh-cua-duoi-goc-oi-p2/data/versions.json` |
 | TC-0300 | P0 | Route GET /api/projects/:id/versions trả lịch sử version của project | http | `sokinl-ai/app/server.mjs` |
 | TC-0301 | P0 | Route video của version 1 trả đúng bytes MP4 | cli | `sokinl-ai/app/server.mjs` |
 | TC-0302 | P0 | Route transcript của version 1 trả words cho cửa sổ review | cli | `sokinl-ai/app/server.mjs` |
@@ -366,11 +366,11 @@
 | TC-0286 | P1 | Trang review theo mã trên FrameJam trả vỏ ứng dụng | cli | `sokinl-ai/app/tools/framejam-bridge.mjs` |
 | TC-0287 | P1 | Video version của FrameJam trả content type video | cli | `sokinl-ai/app/tools/framejam-bridge.mjs` |
 | TC-0288 | P1 | FrameJam phục vụ favicon của ứng dụng | cli | `sokinl-ai/app/tools/framejam-bridge.mjs` |
-| TC-0299 | P1 | data/versions.json có mảng comments để đồng bộ feedback | file | `danh-gia-du-an-vinhomes-grand/data/versions.json` |
+| TC-0299 | P1 | data/versions.json có mảng comments để đồng bộ feedback | file | `truyen-so-canh-cua-duoi-goc-oi-p2/data/versions.json` |
 | TC-0303 | P1 | Route transcription của version 1 trả trạng thái đã xong | http | `sokinl-ai/app/server.mjs` |
 | TC-0304 | P1 | Route POST download của version 1 phản hồi thành công | http | `sokinl-ai/app/server.mjs` |
 | TC-0305 | P1 | Route POST transcription của version 1 phản hồi thành công | http | `sokinl-ai/app/server.mjs` |
-| TC-0307 | P1 | Mọi project thật có out/versions đều có data/versions.json | cli | `danh-gia-du-an-vinhomes-grand/data/versions.json` |
+| TC-0307 | P1 | Mọi project thật có out/versions đều có data/versions.json | cli | `truyen-so-canh-cua-duoi-goc-oi-p2/data/versions.json` |
 | TC-0309 | P1 | Không nhân đôi version 1 khi project đã có kho review | file | `sokinl-ai/app/tools/framejam-bridge.mjs` |
 | TC-0312 | P1 | getProjectVersionsPayload tự khởi tạo khi project thiếu lịch sử | file | `sokinl-ai/app/tools/framejam-bridge.mjs` |
 | TC-0313 | P1 | Ghi versions.json cập nhật comments và batches từ review | file | `sokinl-ai/app/tools/framejam-bridge.mjs` |
@@ -394,8 +394,8 @@
 | TC-0276 | P2 | Cho phép đổi URL FrameJam bằng biến môi trường FRAMEJAM_URL | file | `sokinl-ai/app/tools/framejam-bridge.mjs` |
 | TC-0289 | P2 | Mã review không tồn tại trả 404 JSON trên FrameJam | cli | `sokinl-ai/app/tools/framejam-bridge.mjs` |
 | TC-0290 | P2 | FrameJam thấy đủ review trong kho của máy | cli | `sokinl-ai/app/tools/framejam-bridge.mjs` |
-| TC-0306 | P2 | Không còn tệp tạm trong các thư mục out/versions toàn workspace | cli | `danh-gia-du-an-vinhomes-grand/data/versions.json` |
-| TC-0308 | P2 | Mọi project thật đã render MP4 đều có lịch sử version | cli | `danh-gia-du-an-vinhomes-grand/data/versions.json` |
+| TC-0306 | P2 | Không còn tệp tạm trong các thư mục out/versions toàn workspace | cli | `truyen-so-canh-cua-duoi-goc-oi-p2/data/versions.json` |
+| TC-0308 | P2 | Mọi project thật đã render MP4 đều có lịch sử version | cli | `truyen-so-canh-cua-duoi-goc-oi-p2/data/versions.json` |
 | TC-0310 | P2 | Tìm MP4 của project bỏ qua bản social và hook | file | `sokinl-ai/app/tools/framejam-bridge.mjs` |
 | TC-0327 | P2 | createdAt của review trong kho đúng định dạng ISO 8601 | cli | `kits/demo-farm-market-v2-chanh-mat-ong/review/framejam-store/rev_3a3216aee9.json` |
 | TC-0349 | P2 | Route panels trả 404 khi review video không có panel | http | `sokinl-ai/app/server.mjs` |
@@ -545,17 +545,17 @@ Mẫu 10 tiêu chí của một kit (chi tiết đầy đủ nằm trong tệp n
 | TC-0868 | P1 | báo cáo contrast ghi số kit STYLE-BROKEN khớp số dòng cùng verdict | node | `sokinl-ai/docs/KIT-STYLE-CONTRAST.json` |
 | TC-0869 | P1 | báo cáo contrast ghi số kit hỏng sẵn khớp số dòng ALREADY-BROKEN | node | `sokinl-ai/docs/KIT-STYLE-CONTRAST.json` |
 | TC-0870 | P1 | báo cáo contrast cộng đúng tổng vi phạm chữ từ từng dòng đo | node | `sokinl-ai/docs/KIT-STYLE-CONTRAST.json` |
-| TC-0871 | P1 | báo cáo contrast phủ 104 dòng đo của hai style | node | `sokinl-ai/docs/KIT-STYLE-CONTRAST.json` |
-| TC-0872 | P1 | báo cáo contrast đo đúng 52 kit khác nhau trên hai style | node | `sokinl-ai/docs/KIT-STYLE-CONTRAST.json` |
+| TC-0871 | P1 | báo cáo contrast phủ 108 dòng đo của hai style | node | `sokinl-ai/docs/KIT-STYLE-CONTRAST.json` |
+| TC-0872 | P1 | báo cáo contrast đo đúng 54 kit khác nhau trên hai style | node | `sokinl-ai/docs/KIT-STYLE-CONTRAST.json` |
 | TC-0873 | P1 | báo cáo contrast dùng ngưỡng WCAG 4.5 và 3 | node | `sokinl-ai/docs/KIT-STYLE-CONTRAST.json` |
 | TC-0874 | P1 | báo cáo contrast đo trên cặp style midnight-launch và mono-changelog | node | `sokinl-ai/docs/KIT-STYLE-CONTRAST.json` |
 | TC-0875 | P1 | báo cáo contrast không có kit biến mất, surface kẹt hay kit chưa đo | node | `sokinl-ai/docs/KIT-STYLE-CONTRAST.json` |
 | TC-0876 | P1 | báo cáo contrast còn trong hạn cache 24 giờ | node | `sokinl-ai/docs/KIT-STYLE-CONTRAST.json` |
-| TC-0877 | P1 | báo cáo pixel phủ đủ 52 kit | node | `sokinl-ai/docs/KIT-STYLE-PIXELS.json` |
-| TC-0878 | P1 | báo cáo pixel ghi nhận 49 kit PASS | node | `sokinl-ai/docs/KIT-STYLE-PIXELS.json` |
+| TC-0877 | P1 | báo cáo pixel phủ đủ 54 kit | node | `sokinl-ai/docs/KIT-STYLE-PIXELS.json` |
+| TC-0878 | P1 | báo cáo pixel ghi nhận 54 kit PASS | node | `sokinl-ai/docs/KIT-STYLE-PIXELS.json` |
 | TC-0879 | P1 | báo cáo pixel ghi nhận 3 kit NO-EFFECT | node | `sokinl-ai/docs/KIT-STYLE-PIXELS.json` |
 | TC-0880 | P1 | báo cáo pixel khớp số kit PASS thật trong danh sách | node | `sokinl-ai/docs/KIT-STYLE-PIXELS.json` |
-| TC-0881 | P1 | báo cáo pixel đo 52 kit không trùng tên | node | `sokinl-ai/docs/KIT-STYLE-PIXELS.json` |
+| TC-0881 | P1 | báo cáo pixel đo 54 kit không trùng tên | node | `sokinl-ai/docs/KIT-STYLE-PIXELS.json` |
 | TC-0882 | P1 | mỗi kit trong báo cáo pixel có lý do kết luận | node | `sokinl-ai/docs/KIT-STYLE-PIXELS.json` |
 | TC-0883 | P1 | báo cáo pixel còn trong hạn cache 24 giờ | node | `sokinl-ai/docs/KIT-STYLE-PIXELS.json` |
 | TC-0884 | P1 | detector impeccable in ra số findings để chấm | cli | `tools/impeccable-agent.sh` |
@@ -691,13 +691,13 @@ Khối này do máy sinh từ `sokinl-ai/data/qc-signoff.json`. Sửa tay sẽ b
 
 | Hạng mục | Giá trị |
 |---|---|
-| Thời điểm chạy | 2026-12-09T01:08:35.555Z |
+| Thời điểm chạy | 2026-12-10T08:38:51.524Z |
 | Chế độ | mặc định (dùng cache có dấu thời điểm) |
-| Git HEAD | `be127dd` |
-| Điểm | **985 / 1000** |
-| PASS / FAIL / N/A | 985 / 15 / 0 |
+| Git HEAD | `bf17240` |
+| Điểm | **992 / 1000** |
+| PASS / FAIL / N/A | 992 / 8 / 0 |
 | N/A đã duyệt | không có |
-| P0 fail | 7 |
+| P0 fail | 2 |
 | Ngưỡng | ≥ 985 điểm và 0 P0 fail |
 | **KẾT LUẬN** | **KHÔNG ĐẠT** |
 
@@ -706,28 +706,21 @@ Khối này do máy sinh từ `sokinl-ai/data/qc-signoff.json`. Sửa tay sẽ b
 | A | 90 | 0 | 0 |
 | B | 87 | 3 | 0 |
 | C | 70 | 0 | 0 |
-| D | 98 | 2 | 0 |
-| E | 409 | 1 | 0 |
-| F | 87 | 3 | 0 |
-| G | 75 | 5 | 0 |
+| D | 99 | 1 | 0 |
+| E | 410 | 0 | 0 |
+| F | 90 | 0 | 0 |
+| G | 77 | 3 | 0 |
 | H | 69 | 1 | 0 |
 
-### Tiêu chí FAIL (15)
+### Tiêu chí FAIL (8)
 
 - `TC-0137` (P1) studio_create_project đóng gói project qc1000 và trả reviewId — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
 - `TC-0176` (P1) studio_export_user_vault không rò rỉ đường dẫn tuyệt đối — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
 - `TC-0178` (P1) Lỗi open_framejam không kèm đường dẫn tuyệt đối của project — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
 - `TC-0308` (P2) Mọi project thật đã render MP4 đều có lịch sử version — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "OK"
-- `TC-0318` (P0) Bản snapshot video nằm trong thư mục review và versions — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "OK"
-- `TC-0515` (P0) Kit footage-bum: G3 có video mẫu mp4 và qc.json cùng nhánh — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
-- `TC-0834` (P0) power-gate trên gốc workspace kết luận PASS và thoát 0 — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "KẾT LUẬN: PASS"
-- `TC-0835` (P0) Báo cáo JSON của power-gate có ok true và không còn vấn đề — bằng chứng: node: exit 1 != 0
-- `TC-0836` (P1) Số lỗi GSAP trong báo cáo power-gate khớp gsap-gate đo thật — bằng chứng: node: exit 1 != 0
-- `TC-0853` (P0) báo cáo contrast không còn kit STYLE-BROKEN — bằng chứng: sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.styleBroken = 18 != 0
-- `TC-0854` (P0) báo cáo pixel không còn kit NO-EFFECT — bằng chứng: sokinl-ai/docs/KIT-STYLE-PIXELS.json: kits: verdict=""NO-EFFECT"" có 3, cần 0
-- `TC-0875` (P1) báo cáo contrast không có kit biến mất, surface kẹt hay kit chưa đo — bằng chứng: sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.unmeasured: 7 != 0
-- `TC-0876` (P1) báo cáo contrast còn trong hạn cache 24 giờ — bằng chứng: sokinl-ai/docs/KIT-STYLE-CONTRAST.json: generatedAt: 727.4 giờ tuổi, quá hạn 24 giờ
-- `TC-0883` (P1) báo cáo pixel còn trong hạn cache 24 giờ — bằng chứng: sokinl-ai/docs/KIT-STYLE-PIXELS.json: generatedAt: 739.0 giờ tuổi, quá hạn 24 giờ
+- `TC-0853` (P0) báo cáo contrast không còn kit STYLE-BROKEN — bằng chứng: sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.styleBroken = 16 != 0
+- `TC-0875` (P1) báo cáo contrast không có kit biến mất, surface kẹt hay kit chưa đo — bằng chứng: sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.vanished: 2 != 0; summary.unmeasured: 11 != 0
+- `TC-0879` (P1) báo cáo pixel ghi nhận 3 kit NO-EFFECT — bằng chứng: sokinl-ai/docs/KIT-STYLE-PIXELS.json: summary.byVerdict.NO-EFFECT = 0 != 3
 - `TC-0970` (P0) Có bản backup mới nhất trong vòng 24 giờ — bằng chứng: /opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0
 
 <!-- QC:SIGN-OFF:END -->

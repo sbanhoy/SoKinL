@@ -1,3 +1,4 @@
+// gsap-gate: allow G-SEEK-04 window.__timelines duoc dang ky o ../index.html va ../runtime/motion-runtime.js
 /* kit-math-formula — công thức KaTeX hiện từng ký hiệu, khoanh theo bbox thật, hình mọc quanh ký hiệu.
    Hợp đồng dữ liệu với build-timeline.mjs:
      T = { duration, fps, scenes: { <id>: { start, end, lines: [{ on, off, words }] } }, captions: [...] }

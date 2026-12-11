@@ -1,5 +1,7 @@
 # PHIEU-GEM-22: P0 cuối của QC-1000 — 16 kit STYLE-BROKEN do 2 style
 
+> **SỬA 4 (chỉ huy, 11/12 12:46) — CÒN ĐÚNG 1 CẶP, QC-1000 990/1000, P0 duy nhất TC-0853.** Đo toàn bộ 10:13–12:40 (`/tmp/qc1000-contrast4.log`, báo cáo `sokinl-ai/docs/KIT-STYLE-CONTRAST.json`): styleBroken = 1 — `con-toi-noi-i-m-agree`/mono-changelog. Lớp đo chữ ghi 6 vi phạm MỚI do Style: `div.note-label` "Hay nói" fg rgb(202,201,201) / bg rgb(227,227,226) = **1.29 (cần 3)**. Đo `--only` (contrast-22-v6) ra 0 vi phạm → mẫu rơi lúc khác (nghi đang fade, hoặc token muted của mono quá nhạt). Sửa cho bền: `.note-label` ở mono-changelog dùng màu chữ đủ tương phản trên nền `--paper` (≥ 3 kể cả khung giữa chuyển cảnh, hoặc không fade màu chữ xuống quá nhạt) — sửa ở CSS kit `con-toi-noi-i-m-agree`, không đổi token chung (SỬA 3 đã dạy: token chung kéo hỏng kit khác). Đo `--only con-toi-noi-i-m-agree` 2 lần + 1 lần đo toàn bộ qua `.req`.
+
 > **SỬA 3 (chỉ huy, 11/12 07:08) — CHƯA ĐẠT, có cặp hỏng MỚI.** Lượt đo toàn bộ của chỉ huy (`/tmp/qc1000-contrast3.log`, 94/108 lúc 07:07) cho thấy 4 kit cũ đã sạch (kinetic-type, con-toi, tech-brief-wifi7; hesman chỉ còn ALREADY-BROKEN) nhưng **4 cặp STYLE-BROKEN mới** ở kit trước đây PASS — nghi do sửa token style toàn cục (`framejam-catalog-bundle.json`):
 > - `kit-cinematic-explain`/midnight-launch: ratio 3.32 @ `div`
 > - `kit-cinematic-explain`/mono-changelog: ratio 2.86 @ `span.cw` (8 vi phạm sau Style)

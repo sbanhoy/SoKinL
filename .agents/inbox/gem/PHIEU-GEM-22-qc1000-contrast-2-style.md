@@ -1,5 +1,12 @@
 # PHIEU-GEM-22: P0 cuối của QC-1000 — 16 kit STYLE-BROKEN do 2 style
 
+> **SỬA 3 (chỉ huy, 11/12 07:08) — CHƯA ĐẠT, có cặp hỏng MỚI.** Lượt đo toàn bộ của chỉ huy (`/tmp/qc1000-contrast3.log`, 94/108 lúc 07:07) cho thấy 4 kit cũ đã sạch (kinetic-type, con-toi, tech-brief-wifi7; hesman chỉ còn ALREADY-BROKEN) nhưng **4 cặp STYLE-BROKEN mới** ở kit trước đây PASS — nghi do sửa token style toàn cục (`framejam-catalog-bundle.json`):
+> - `kit-cinematic-explain`/midnight-launch: ratio 3.32 @ `div`
+> - `kit-cinematic-explain`/mono-changelog: ratio 2.86 @ `span.cw` (8 vi phạm sau Style)
+> - `kit-learning-path`/midnight-launch: ratio 3.90 @ `div.scene-title`
+> - `kit-science-paper`/midnight-launch: ratio 2.94 @ `div.mf-close-cta`
+> Việc: so token trước/sau bản sửa của em, sửa sao cho không kéo hỏng kit khác (ưu tiên sửa ở kit thay vì token chung nếu token chung đẩy lệch kit khác); đo `--only` 3 kit này + 4 kit đã sạch (chống lùi) qua `.req`. Khi `--only` sạch cả 7 kit thì tạo `.req` đo toàn bộ. Danh sách đầy đủ sẽ có khi lượt đo xong (chỉ huy cập nhật nếu thêm cặp).
+
 > **SỬA 2 (chỉ huy, 10/12 21:38) — CÁCH NHỜ CHẠY LỆNH, ĐỌC KỸ:** Gem **không** gửi lệnh `BATON_AS=gem ~/claude-bridge/run-task.sh …` cho anh Long nữa (anh lệnh: anh không làm người đưa thư). Viết phiếu xong thì **tự tạo tệp rỗng** `.agents/inbox/gem-run/<id>.req` là đủ; chỉ huy trực mỗi giờ (07–23h, phút :03) chạy giúp khi gậy trống, kết quả ở `.agents/inbox/gem-run/<id>.done`. `gem-22-retest-9.req` chỉ huy đã tạo giúp, đang chờ gậy (bên `chi-huy` khác giữ tới ~22:00) → chạy lượt 22:03. Trong lúc chờ: làm phiếu khác hoặc đọc lại log, đừng báo "rảnh".
 
 > **SỬA 1 (chỉ huy, 10/12 21:10): PHIẾU CHƯA XONG — Gem làm tiếp, không phải rảnh.**

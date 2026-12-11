@@ -1,12 +1,12 @@
 {
   "p0ApprovedNa": [],
   "lastRun": {
-    "at": "2026-12-10T08:38:51.524Z",
+    "at": "2026-12-11T00:36:16.153Z",
     "slow": false,
-    "commit": "bf17240",
-    "score": 992,
-    "pass": 992,
-    "fail": 8,
+    "commit": "bad61ab",
+    "score": 990,
+    "pass": 990,
+    "fail": 10,
     "na": 0,
     "naApproved": 0,
     "p0Fail": 2,
@@ -15,8 +15,8 @@
       {
         "group": "A",
         "total": 90,
-        "pass": 90,
-        "fail": 0,
+        "pass": 89,
+        "fail": 1,
         "na": 0
       },
       {
@@ -57,19 +57,26 @@
       {
         "group": "G",
         "total": 80,
-        "pass": 77,
-        "fail": 3,
+        "pass": 78,
+        "fail": 2,
         "na": 0
       },
       {
         "group": "H",
         "total": 70,
-        "pass": 69,
-        "fail": 1,
+        "pass": 67,
+        "fail": 3,
         "na": 0
       }
     ],
     "failIds": [
+      {
+        "id": "TC-0084",
+        "prio": "P2",
+        "title": "route GET /api/vault/export gửi đúng gói zip và không để lại gói tạm trong /tmp sau khi response xong",
+        "ref": "sokinl-ai/app/tools/ephemeral-vault.mjs",
+        "evidence": "route export gửi xong vẫn còn qc1000-export-route.sokinl-project.zip (0 KB) trên /tmp của Mac mini"
+      },
       {
         "id": "TC-0137",
         "prio": "P1",
@@ -103,27 +110,34 @@
         "prio": "P0",
         "title": "báo cáo contrast không còn kit STYLE-BROKEN",
         "ref": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json",
-        "evidence": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.styleBroken = 16 != 0"
+        "evidence": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.styleBroken = 4 != 0"
       },
       {
         "id": "TC-0875",
         "prio": "P1",
         "title": "báo cáo contrast không có kit biến mất, surface kẹt hay kit chưa đo",
         "ref": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json",
-        "evidence": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.vanished: 2 != 0; summary.unmeasured: 11 != 0"
+        "evidence": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.vanished: 1 != 0; summary.noData: 1 != 0; summary.unmeasured: 5 != 0"
       },
       {
-        "id": "TC-0879",
-        "prio": "P1",
-        "title": "báo cáo pixel ghi nhận 3 kit NO-EFFECT",
-        "ref": "sokinl-ai/docs/KIT-STYLE-PIXELS.json",
-        "evidence": "sokinl-ai/docs/KIT-STYLE-PIXELS.json: summary.byVerdict.NO-EFFECT = 0 != 3"
-      },
-      {
-        "id": "TC-0970",
+        "id": "TC-0938",
         "prio": "P0",
-        "title": "Có bản backup mới nhất trong vòng 24 giờ",
-        "ref": "tools/itops/backup.sh",
+        "title": "Tunnel cloudflared tên sokinl-ai đang chạy",
+        "ref": "sokinl-ai/LIVE-URLS.txt",
+        "evidence": "/opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0"
+      },
+      {
+        "id": "TC-0985",
+        "prio": "P1",
+        "title": "Trạng thái SRE được cập nhật trong 30 phút",
+        "ref": "tools/itops/health.mjs",
+        "evidence": "/opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0"
+      },
+      {
+        "id": "TC-0986",
+        "prio": "P1",
+        "title": "LaunchAgent sre-daemon đã được nạp",
+        "ref": "tools/itops/health.mjs",
         "evidence": "/opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0"
       }
     ]
@@ -192,6 +206,12 @@
     {
       "at": "2026-12-10T08:38:51.524Z",
       "score": 992,
+      "p0Fail": 2,
+      "verdict": "KHÔNG ĐẠT"
+    },
+    {
+      "at": "2026-12-11T00:36:16.153Z",
+      "score": 990,
       "p0Fail": 2,
       "verdict": "KHÔNG ĐẠT"
     }

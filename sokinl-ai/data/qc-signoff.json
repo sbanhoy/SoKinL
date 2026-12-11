@@ -1,9 +1,9 @@
 {
   "p0ApprovedNa": [],
   "lastRun": {
-    "at": "2026-12-11T05:40:06.540Z",
+    "at": "2026-12-11T10:21:14.375Z",
     "slow": false,
-    "commit": "7d4c2dd",
+    "commit": "5849519",
     "score": 990,
     "pass": 990,
     "fail": 10,
@@ -15,8 +15,8 @@
       {
         "group": "A",
         "total": 90,
-        "pass": 88,
-        "fail": 2,
+        "pass": 89,
+        "fail": 1,
         "na": 0
       },
       {
@@ -57,8 +57,8 @@
       {
         "group": "G",
         "total": 80,
-        "pass": 78,
-        "fail": 2,
+        "pass": 77,
+        "fail": 3,
         "na": 0
       },
       {
@@ -76,13 +76,6 @@
         "title": "thư mục /tmp của máy chủ không còn gói zip qc1000 sót lại quá 10 phút từ lần xuất vault trước",
         "ref": "sokinl-ai/app/tools/ephemeral-vault.mjs",
         "evidence": "/tmp còn 1 gói zip qc1000 bị bỏ quên: qc1000-unit-export.sokinl-project.zip"
-      },
-      {
-        "id": "TC-0084",
-        "prio": "P2",
-        "title": "route GET /api/vault/export gửi đúng gói zip và không để lại gói tạm trong /tmp sau khi response xong",
-        "ref": "sokinl-ai/app/tools/ephemeral-vault.mjs",
-        "evidence": "route export gửi xong vẫn còn qc1000-export-route.sokinl-project.zip (0 KB) trên /tmp của Mac mini"
       },
       {
         "id": "TC-0137",
@@ -117,14 +110,21 @@
         "prio": "P0",
         "title": "báo cáo contrast không còn kit STYLE-BROKEN",
         "ref": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json",
-        "evidence": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.styleBroken = 1 != 0"
+        "evidence": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.styleBroken = 2 != 0"
       },
       {
         "id": "TC-0875",
         "prio": "P1",
         "title": "báo cáo contrast không có kit biến mất, surface kẹt hay kit chưa đo",
         "ref": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json",
-        "evidence": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.vanished: 1 != 0; summary.noData: 4 != 0; summary.unmeasured: 4 != 0"
+        "evidence": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.vanished: 1 != 0; summary.unmeasured: 4 != 0"
+      },
+      {
+        "id": "TC-0883",
+        "prio": "P1",
+        "title": "báo cáo pixel còn trong hạn cache 24 giờ",
+        "ref": "sokinl-ai/docs/KIT-STYLE-PIXELS.json",
+        "evidence": "sokinl-ai/docs/KIT-STYLE-PIXELS.json: generatedAt: 26.0 giờ tuổi, quá hạn 24 giờ"
       },
       {
         "id": "TC-0985",
@@ -217,6 +217,18 @@
     },
     {
       "at": "2026-12-11T05:40:06.540Z",
+      "score": 990,
+      "p0Fail": 1,
+      "verdict": "KHÔNG ĐẠT"
+    },
+    {
+      "at": "2026-12-11T08:14:34.488Z",
+      "score": 991,
+      "p0Fail": 1,
+      "verdict": "KHÔNG ĐẠT"
+    },
+    {
+      "at": "2026-12-11T10:21:14.375Z",
       "score": 990,
       "p0Fail": 1,
       "verdict": "KHÔNG ĐẠT"

@@ -1,6 +1,6 @@
 ---
 loai: phong-ban
-cap_nhat: 2026-12-09
+cap_nhat: 2026-12-12
 nguon: plans/claudeteam-th-suy-ngh-polished-fox.md §2, §4; journal wf_b60d7401 (mac-org); CLAUDE.md
 chu_so_huu: anh-long
 ---
@@ -26,6 +26,7 @@ chu_so_huu: anh-long
 - AGENTS.md §0.1 đã ghi ngoại lệ này (commit `a6c9b0b`, anh duyệt 08/12).
 - GEM-06 (08/12): chẩn đoán 12 ca DSH hỏng, chỉ đọc `.agents/runs/`, đề xuất sửa phiếu mẫu; chỉ huy kiểm và áp, sửa WORKER/bộ kiểm đi qua EVOLVE.
 - Lô studio GEM-07 → GEM-12 (anh Long duyệt 08/12: giao Gem phát triển [[studio]], giao nhiều hơn): bản đồ + sổ nợ, phân loại 68 file chưa commit, chẩn đoán job lỗi (36/60 ngày 03–08/12), viết test, viết bản vá. Gem chỉ ghi trong `work/2026-12-08-gem/`; không ghi `sokinl-ai/` (một agent ghi, [[vung-cam]] §3). Chỉ huy áp vá, chạy CI, nghiệm thu trình duyệt; lên live là R2. Nghiệm thu 08/12 (`.agents/inbox/gem/NGHIEM-THU-GEM-07-10.md`): GEM-08 đạt; GEM-07, 09, 10 trả lại một phần vì dẫn sai số dòng (dòng có thật nhưng không chứa điều Gem viết) và đoán test xanh mà không chạy. Gem **chạy được lệnh shell** (tự khai ở GEM-07, chỉ huy đối chiếu khớp), nên từ đây phải tự soi `sed -n` mọi `file:dòng` và tự chạy test trong `tmp/gem-*/` trước khi báo xong. Thêm GEM-12: tìm cái gì chạy lặp 2 project hỏng (36/60 job lỗi đều thuộc 2 project, không phải studio hỏng rộng).
+- **Thẩm định video (anh Long duyệt 12/12/2026):** Gem soi bản dựng theo [[gem-tham-dinh-video]]; test mù GEM-24 bắt 3/4 lỗi đã biết + 3 lỗi mới có thật. Anh thả video từ Telegram vào chat để Gem nghe được tiếng.
 
 ## Điều cấm
 - KHÔNG dùng tài khoản sở hữu kênh YouTube.

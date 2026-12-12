@@ -1,18 +1,18 @@
 #!/usr/bin/env node
-// framejam-bridge.mjs — Cầu nối 2 chiều giữa SoKinL Studio (studio.kimminso.com) và FrameJam (localhost:2400 / framejam.kimminso.com).
+// framejam-bridge.mjs — Cầu nối 2 chiều giữa SoKinL Studio (studio.kimminso.com) và SoKinL AI (localhost:2400 / framejam.kimminso.com).
 //
 // [GEMINI-V5 — làm thay DSH & tích hợp mới theo lệnh anh Long]:
-// Ứng dụng 5 năng lực cốt lõi của FrameJam v7 trực tiếp vào dây chuyền sản xuất video và giao diện Studio:
+// Ứng dụng 5 năng lực cốt lõi của SoKinL AI v7 trực tiếp vào dây chuyền sản xuất video và giao diện Studio:
 //   1. Storyboard Review trước khi Render (Gate B Interactive): đẩy `snapshots/*.png` + lời thoại/nhịp
-//      từng cảnh từ `data/script.json` sang FrameJam (`panelsDir` + `panels[]`) để người dùng chấm ghim
+//      từng cảnh từ `data/script.json` sang SoKinL Review (`panelsDir` + `panels[]`) để người dùng chấm ghim
 //      sửa bố cục trước khi tốn thời gian render MP4.
 //   2. Video Version Review kèm Phụ đề từng chữ (Gate C Interactive): ngay khi bước `deliver` xuất xong
 //      `out/master-9x16.mp4` + `out/captions.srt`, tự lưu bản lịch sử `out/versions/v{N}.mp4` và đẩy bản mới
-//      (`v1 -> v2 -> v3`) kèm `transcriptPath` vào FrameJam.
+//      (`v1 -> v2 -> v3`) kèm `transcriptPath` vào SoKinL AI.
 //   3. Đọc & Áp dụng Feedback theo Mốc Giây / Tọa độ Ghim (`pullAndApplyFramejamFeedback` & `applySceneEditsAndPin`):
 //      ánh xạ comment ở giây `t` (hoặc tọa độ ghim `x, y`) về đúng cảnh `s0X` trong `data/timeline.json`,
 //      cập nhật `script.json`, `storyboard.json`, `media.json` và bơm lại `window.STORYBOARD` vào `index.html`.
-//   4. Kho 30 Style + 18 Playbook của FrameJam (`listFramejamCatalog` & `applyFramejamStyleToProject`).
+//   4. Kho 30 Style + 18 Playbook của SoKinL AI (`listFramejamCatalog` & `applyFramejamStyleToProject`).
 //   5. Bộ chuyển đổi kịch bản thông minh cho 10+ kit mới (`adaptKitTemplateDraft`): giúp mọi kit ngoài 6 kit cơ bản
 //      (`hiring`, `learning-path`, `myth-busting`, `travel-spot`, `english-listening`, `niche-explainer`...) tự cập nhật
 //      nội dung theo mô tả của người dùng mà không bao giờ làm gãy schema riêng của kit.
@@ -90,7 +90,7 @@ const writeJsonAtomic = (p, obj) => {
   fs.renameSync(tmp, p);
 };
 
-/** Đọc 30 Styles và 18 Playbooks từ catalog của FrameJam trên máy (kèm fallback an toàn trong sandbox). */
+/** Đọc 30 Styles và 18 Playbooks từ catalog của SoKinL AI trên máy (kèm fallback an toàn trong sandbox). */
 export function listFramejamCatalog() {
   const styles = [];
   const playbooks = [];
@@ -197,7 +197,7 @@ export function listFramejamCatalog() {
   return { ok: true, styles: styles.map(publicItem), playbooks: playbooks.map(publicItem) };
 }
 
-/** Chuyển file `.srt`, `timeline.json` hoặc word-timings JSON thành cấu trúc transcript FrameJam (`{ words, paragraphs }`). */
+/** Chuyển file `.srt`, `timeline.json` hoặc word-timings JSON thành cấu trúc transcript SoKinL AI (`{ words, paragraphs }`). */
 export function buildFramejamTranscript(srtPath, timelinePath) {
   const words = [];
   // QC-1000 TC-0268: hợp đồng skill v7 gửi thẳng word timings dạng JSON — `{words:[{t,s,e}]}`
@@ -261,7 +261,7 @@ export function buildFramejamTranscript(srtPath, timelinePath) {
 const STUDIO_WEB_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "web");
 
 /**
- * Project vừa tạo, chưa render: sinh "bản nháp" 6 giây để cửa sổ FrameJam có cái mở ngay
+ * Project vừa tạo, chưa render: sinh "bản nháp" 6 giây để trình dựng SoKinL AI có cái mở ngay
  * (timeline, ghim Pin, comment chạy được) thay vì báo "This project isn't here".
  * Khung hình lấy từ ảnh mẫu của kit hoặc poster của chính project; có bản nháp rồi thì dùng lại.
  */
@@ -324,7 +324,7 @@ function findProjectMp4(dir, explicitPath = null) {
 }
 
 /**
- * Mở hoặc thêm version mới cho Video trong FrameJam Store VÀ lưu bản sao `out/versions/v{N}.mp4`
+ * Mở hoặc thêm version mới cho Video trong SoKinL Review Store VÀ lưu bản sao `out/versions/v{N}.mp4`
  * ngay trong thư mục dự án để trình phát Version của Studio phát trực tiếp mọi bản lịch sử (`v1`, `v2`, `v3`...).
  */
 export function openVideoInFramejam(projectDir, opts = {}) {
@@ -336,12 +336,14 @@ export function openVideoInFramejam(projectDir, opts = {}) {
   let videoPath = findProjectMp4(dir, opts.videoPath);
   let draftMode = false;
   // Chưa render thì mở bằng bản nháp 6s để người dùng vào chỉnh ngay, không chặn bằng lỗi.
-  if (!videoPath) {
+  // QC-1000 TC-0178: MCP `studio_open_framejam` truyền allowDraft:false — project chưa có bản
+  // dựng thật thì phải báo lỗi có kiểm soát (không bịa bản nháp rồi trả thành công).
+  if (!videoPath && opts.allowDraft !== false) {
     videoPath = ensureDraftVideo(dir);
     draftMode = Boolean(videoPath);
   }
   // QC-1000 TC-0178: thông điệp lỗi trả ra MCP/HTTP không được kèm đường dẫn tuyệt đối của Mac mini.
-  if (!videoPath) throw new Error(`Không tìm thấy file MP4 để đưa vào FrameJam trong «${path.basename(dir)}»`);
+  if (!videoPath) throw new Error(`Không tìm thấy file MP4 để đưa vào SoKinL AI trong «${path.basename(dir)}»`);
 
   const srtPath = [path.join(dir, "out", "captions.srt"), path.join(dir, "captions.srt")].find((p) => fs.existsSync(p)) || null;
   const timelinePath = path.join(dir, "data", "timeline.json");
@@ -355,7 +357,7 @@ export function openVideoInFramejam(projectDir, opts = {}) {
   const localVersionsJsonPath = path.join(dir, "data", "versions.json");
   const localVersionsData = readJsonSafe(localVersionsJsonPath, { versions: [], comments: [] }) || { versions: [], comments: [] };
   const prevLocalVer = localVersionsData.versions?.at(-1);
-  // Bấm "Mở cửa sổ FrameJam" nhiều lần không được sinh thêm v2, v3… cho cùng một bản dựng.
+  // Bấm "Mở trình dựng SoKinL AI" nhiều lần không được sinh thêm v2, v3… cho cùng một bản dựng.
   let srcStat = null;
   try { srcStat = fs.statSync(videoPath); } catch {}
   const sameSource = Boolean(
@@ -474,7 +476,7 @@ export function openVideoInFramejam(projectDir, opts = {}) {
 }
 
 /**
- * Mở hoặc cập nhật Storyboard Review trong FrameJam từ thư mục `snapshots/` + `data/script.json`.
+ * Mở hoặc cập nhật Storyboard Review trong SoKinL Review từ thư mục `snapshots/` + `data/script.json`.
  */
 export function openStoryboardInFramejam(projectDir, opts = {}) {
   const dir = path.resolve(projectDir);
@@ -581,7 +583,7 @@ export function openStoryboardInFramejam(projectDir, opts = {}) {
 /**
  * [GEMINI-V5]: Trả về toàn bộ lịch sử Version (`v1`, `v2`, `v3`...), biến thể Hook A/B/C,
  * danh sách cảnh kèm mốc thời gian (`start`, `end`, `on_screen_text`, `voiceover`, `transition`, `snapshot`),
- * và danh sách ghim nhận xét (`comments`) để nhúng thẳng trình sửa theo version kiểu FrameJam vào Studio UI.
+ * và danh sách ghim nhận xét (`comments`) để nhúng thẳng trình sửa theo version kiểu SoKinL AI vào Studio UI.
  */
 function sanitizeStaleFarmTemplate(dir) {
   try {
@@ -720,7 +722,7 @@ export function getProjectVersionsPayload(projectDir) {
     };
   });
 
-  // Gộp comments từ FrameJam store và data/versions.json
+  // Gộp comments từ SoKinL Review store và data/versions.json
   const fjFeedback = pullAndApplyFramejamFeedback(dir, { applyToScript: false, autoApply: false });
   const mergedComments = [
     ...(localVersionsData.comments || []),
@@ -778,7 +780,7 @@ export function syncStoryboardToIndexHtml(projectDir) {
 
 /**
  * [GEMINI-V5]: Áp dụng danh sách chỉnh sửa cảnh (`sceneEdits`) + ghim tọa độ trên khung hình (`pin`)
- * từ trình sửa Version trong Studio, đồng bộ 2 chiều với FrameJam Store.
+ * từ trình sửa Version trong Studio, đồng bộ 2 chiều với SoKinL AI Store.
  */
 export function applySceneEditsAndPin(projectDir, payload = {}) {
   const dir = path.resolve(projectDir);
@@ -858,7 +860,7 @@ export function applySceneEditsAndPin(projectDir, payload = {}) {
     localVersionsData.comments = [...(localVersionsData.comments || []), commentObj];
     writeJsonAtomic(localVersionsJsonPath, localVersionsData);
 
-    // Đồng bộ ghim này sang cả FrameJam store
+    // Đồng bộ ghim này sang cả SoKinL AI store
     const fjMeta = readJsonSafe(path.join(dir, "data", "framejam.json"), {}) || {};
     if (fjMeta.videoReviewId) {
       for (const rdir of resolveReviewDirs(dir)) {
@@ -887,7 +889,7 @@ export function applySceneEditsAndPin(projectDir, payload = {}) {
     }
   }
 
-  // Đồng thời thực thi mọi comment đã ghim trên FrameJam Review (Pin, Range, Transcript, Storyboard, WholeVideo)
+  // Đồng thời thực thi mọi comment đã ghim trên SoKinL Review (Pin, Range, Transcript, Storyboard, WholeVideo)
   try {
     const fjApplied = applyAllFramejamCommentsToProject(dir, {
       comments: payload.comments,
@@ -1267,7 +1269,7 @@ export async function adaptKitTemplateDraft(projectDir, kitId, prompt = "", prod
 }
 
 /**
- * Đọc toàn bộ nhận xét (comments) từ FrameJam cho project này, ánh xạ mốc giây `time` hoặc `panel`
+ * Đọc toàn bộ nhận xét (comments) từ SoKinL Review cho project này, ánh xạ mốc giây `time` hoặc `panel`
  * về đúng cảnh `s0X` trong `data/timeline.json` & `data/script.json`, và tự động áp dụng sửa đổi!
  */
 export function pullAndApplyFramejamFeedback(projectDir, opts = {}) {
@@ -1288,7 +1290,7 @@ export function pullAndApplyFramejamFeedback(projectDir, opts = {}) {
   }
 
   if (!foundReview) {
-    return { ok: true, status: "empty", comments: [], directives: [], appliedCount: 0, message: "Chưa có project FrameJam hoặc chưa có comment nào." };
+    return { ok: true, status: "empty", comments: [], directives: [], appliedCount: 0, message: "Chưa có project SoKinL AI hoặc chưa có comment nào." };
   }
 
   const timeline = readJsonSafe(path.join(dir, "data", "timeline.json"), {}) || {};
@@ -1547,7 +1549,7 @@ export function collectRoleSources(dir) {
   return out;
 }
 
-/** Áp dụng bảng màu (`palette`) và nhịp (`pacing`) từ một Style/Playbook của FrameJam vào project Studio. */
+/** Áp dụng bảng màu (`palette`) và nhịp (`pacing`) từ một Style/Playbook của SoKinL AI vào project Studio. */
 export function applyFramejamStyleToProject(projectDir, styleOrOpts) {
   const dir = path.resolve(projectDir);
   const styleId = typeof styleOrOpts === "string" ? styleOrOpts : styleOrOpts?.styleId;
@@ -1559,7 +1561,7 @@ export function applyFramejamStyleToProject(projectDir, styleOrOpts) {
     : null;
   const effectiveStyleId = styleId || pickedPlaybook?.featuredStyles?.[0];
   const picked = (effectiveStyleId && (styles.find((s) => s.id === effectiveStyleId) || resolveStyleById(effectiveStyleId, kitId))) || styles[0];
-  if (!picked) throw new Error(`Style "${effectiveStyleId}" không có trong FrameJam catalog`);
+  if (!picked) throw new Error(`Style "${effectiveStyleId}" không có trong SoKinL Review catalog`);
 
   const pal = picked.palette || {};
   const paper = pal.paper || pal.background || pal.bg || "#fcf9f2";
@@ -1586,7 +1588,7 @@ export function applyFramejamStyleToProject(projectDir, styleOrOpts) {
   const paletteAliases = [...collectPaletteAliases(dir).entries()];
 
   const cssOverride = [
-    `/* [GEMINI-V5] FrameJam style override: ${picked.name} (${picked.id}) */`,
+    `/* [GEMINI-V5] SoKinL Style override: ${picked.name} (${picked.id}) */`,
     `/* --paper / --ink / --accent là 3 biến gốc; --*-rgb dùng cho rgb(var(--x-rgb) / alpha) trong Kit CSS */`,
     `/* vai trò màu: bg=${roles.bgVar || "?"} fg=${roles.fgVar || "?"} inverted=${roles.inverted ? "yes" : "no"} swapped=${swappedPal.swapped ? "yes" : "no"} */`,
     `:root {`,
@@ -1656,7 +1658,7 @@ export function applyFramejamStyleToProject(projectDir, styleOrOpts) {
 
 /* ============================================================================
  * [FRAMEJAM 1:1 CLONE ENGINE FOR KIT STUDIO]
- * Bê nguyên 100% chức năng gốc của FrameJam (Store, Multi-Pin, Range Timeline,
+ * Bê nguyên 100% chức năng gốc của SoKinL AI (Store, Multi-Pin, Range Timeline,
  * Transcript Word-Select, Storyboard Board/Panel, Batch Submit/Reopen, Prompt,
  * Thumbnail Extractor, Presets/Playbooks/Picks API) vào thẳng SoKinL Kit Studio.
  * ============================================================================ */
@@ -1673,7 +1675,7 @@ export function hasFfmpegAvailable() {
   return _ffmpegChecked;
 }
 
-/** Trích xuất 1 khung hình JPEG tại mốc giây `time` từ video (chuẩn `extractFrame` của FrameJam gốc). */
+/** Trích xuất 1 khung hình JPEG tại mốc giây `time` từ video (chuẩn `extractFrame` của SoKinL AI bản đầy đủ). */
 export function extractFrameThumbnail(videoFile, time = 0) {
   if (!hasFfmpegAvailable() || !videoFile || !fs.existsSync(videoFile)) return Promise.resolve(null);
   return new Promise((resolve) => {
@@ -1827,7 +1829,7 @@ export function resolveFramejamReviewContext(idOrDir, workspaceRoot = null, mode
             }))
           : (() => {
               // Chỉ khai báo v1 khi bản dựng THẬT SỰ tồn tại; project chưa render thì để trống version
-              // thay vì trỏ vào file không có (FrameJam sẽ hiện "video couldn't be loaded").
+              // thay vì trỏ vào file không có (SoKinL AI sẽ hiện "video couldn't be loaded").
               const v1 = path.join(dir, "out", "master-9x16.mp4");
               return fs.existsSync(v1) ? [{ number: 1, videoPath: v1, note: "Bản dựng v1 (Gốc)", createdAt: nowIso }] : [];
             })(),
@@ -1866,7 +1868,7 @@ export function resolveFramejamReviewContext(idOrDir, workspaceRoot = null, mode
       searchDirs.unshift(sDir);
       projectByStore.set(sDir, pDir);
     }
-    // Nếu project có data/framejam.json khớp revId nhưng chưa có file trong framejam-store, khởi tạo luôn
+    // Nếu project có data/framejam.json khớp revId nhưng chưa có file trong SoKinL Review-store, khởi tạo luôn
     const fjMeta = readJsonSafe(path.join(pDir, "data", "framejam.json"), null);
     if (fjMeta && (fjMeta.videoReviewId === rawId || fjMeta.storyboardReviewId === rawId)) {
       return resolveFramejamReviewContext(pDir, workspaceRoot, fjMeta.storyboardReviewId === rawId ? "storyboard" : "video");
@@ -1924,7 +1926,7 @@ export function saveFramejamReviewContext(ctx, review) {
   return review;
 }
 
-/** Lấy danh sách tất cả reviews theo chuẩn GET /api/reviews của FrameJam */
+/** Lấy danh sách tất cả reviews theo chuẩn GET /api/reviews của SoKinL AI */
 export function listAllFramejamReviews(workspaceRoot = null) {
   const seen = new Map();
   const dirs = [...resolveReviewDirs()];
@@ -1964,7 +1966,7 @@ export function listAllFramejamReviews(workspaceRoot = null) {
     });
 }
 
-/** Lấy chi tiết 1 review theo chuẩn GET /api/reviews/:id của FrameJam (kèm transcript & scenes cho Studio) */
+/** Lấy chi tiết 1 review theo chuẩn GET /api/reviews/:id của SoKinL AI (kèm transcript & scenes cho Studio) */
 export function getFramejamReviewDetail(idOrDir, workspaceRoot = null, mode = "video") {
   const ctx = resolveFramejamReviewContext(idOrDir, workspaceRoot, mode);
   if (!ctx || !ctx.review) return null;
@@ -2352,7 +2354,7 @@ export function reopenFramejamReview(idOrDir, body = {}, workspaceRoot = null) {
   };
 }
 
-/** Tạo Markdown Feedback Prompt chuẩn 1:1 hàm `feedbackPrompt()` của FrameJam (GET /api/reviews/:id/prompt) */
+/** Tạo Markdown Feedback Prompt chuẩn 1:1 hàm `feedbackPrompt()` của SoKinL AI (GET /api/reviews/:id/prompt) */
 export function generateFramejamFeedbackPrompt(idOrDir, opts = {}, workspaceRoot = null) {
   const mode = opts.mode === "storyboard" ? "storyboard" : "video";
   const ctx = resolveFramejamReviewContext(idOrDir, workspaceRoot, mode);
@@ -2432,7 +2434,7 @@ export function generateFramejamFeedbackPrompt(idOrDir, opts = {}, workspaceRoot
 
 /**
  * [BỘ MÁY THỰC THI CHỈNH SỬA ĐA COMMENT CỦA FRAMEJAM TRONG KIT STUDIO]
- * Chuyển hóa TOÀN BỘ các comment của FrameJam (Pin trên khung hình, Kéo vùng thời gian Range trên Filmstrip,
+ * Chuyển hóa TOÀN BỘ các comment của SoKinL AI (Pin trên khung hình, Kéo vùng thời gian Range trên Filmstrip,
  * Quét chọn từ trên Transcript, Ghim trên Storyboard Panel, Ghi chú toàn video Whole Video, hoặc chọn Style/Playbook)
  * thành thay đổi thực tế trên `data/script.json`, `data/storyboard.json`, `data/media.json`, `framejam-style.css` và `index.html`.
  */
@@ -2464,7 +2466,7 @@ export function applyAllFramejamCommentsToProject(projectDir, opts = {}) {
   const updatedScenes = new Set();
   const appliedCommentIds = [];
 
-  // 1. Nếu có chọn Style hoặc Playbook từ FrameJam Picker
+  // 1. Nếu có chọn Style hoặc Playbook từ SoKinL Review Picker
   if (opts.styleId || opts.playbookId) {
     try {
       applyFramejamStyleToProject(dir, { styleId: opts.styleId, playbookId: opts.playbookId });
@@ -2654,7 +2656,7 @@ if (isMain) {
   try {
     if (cmd === "catalog") {
       const cat = listFramejamCatalog();
-      console.log(`FrameJam Catalog: ${cat.styles.length} styles · ${cat.playbooks.length} playbooks`);
+      console.log(`SoKinL AI Catalog: ${cat.styles.length} styles · ${cat.playbooks.length} playbooks`);
     } else if (cmd === "video") {
       console.log(JSON.stringify(openVideoInFramejam(projectDir, { note: arg || undefined }), null, 2));
     } else if (cmd === "storyboard") {

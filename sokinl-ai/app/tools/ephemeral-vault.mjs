@@ -12,9 +12,9 @@
  *      - IndexedDB (`SoKinLClientVault`) trên máy tính / laptop / điện thoại của người dùng
  *      - Thư mục ổ cứng máy người dùng (qua File System Access API `showDirectoryPicker`)
  *      - File `.sokinl.zip` tải trực tiếp về máy hoặc đẩy lên Google Drive / iCloud / S3 riêng.
- *   3. Khi người dùng muốn mở lại Project để chỉnh sửa trên cửa sổ FrameJam mà Mac mini đã dọn
+ *   3. Khi người dùng muốn mở lại Project để chỉnh sửa trên trình dựng SoKinL AI mà Mac mini đã dọn
  *      bộ nhớ tạm, trình duyệt/MCP chỉ cần gửi gói `importProjectBundle` lên để Mac mini
- *      khôi phục (re-hydrate) tức thì vào vùng nhớ tạm, mở cửa sổ FrameJam và tự xóa sau TTL!
+ *      khôi phục (re-hydrate) tức thì vào vùng nhớ tạm, mở trình dựng SoKinL AI và tự xóa sau TTL!
  */
 
 import fs from "node:fs";
@@ -89,7 +89,7 @@ export function registerEphemeralProject(projectId, projectDir, ttlMs = DEFAULT_
 }
 
 /**
- * Gia hạn thời gian sống tạm thời khi người dùng đang mở cửa sổ FrameJam edit dở
+ * Gia hạn thời gian sống tạm thời khi người dùng đang mở trình dựng SoKinL AI edit dở
  */
 export function touchEphemeralProject(projectId, ttlMs = DEFAULT_EPHEMERAL_TTL_MS) {
   const entry = ephemeralRegistry.get(projectId);
@@ -148,6 +148,50 @@ export function sweepExpiredEphemeralProjects(workspaceDir) {
 }
 
 /**
+ * QC-1000 TC-0176: gói xuất về máy khách không được mang đường dẫn tuyệt đối của Mac mini.
+ * Store SoKinL AI ghi `videoPath`/`panelsDir` tuyệt đối để server tự dùng; khi rời máy chủ
+ * phải đổi thành đường dẫn tương đối trong project.
+ */
+function stripServerPaths(value, projectDir, workspaceDir) {
+  if (typeof value === "string") {
+    // Ưu tiên base dài (projectDir nằm trong workspaceDir) để đường dẫn trong project
+    // đổi thành tương đối theo project, không phải theo workspace.
+    const bases = [projectDir, workspaceDir]
+      .filter((base) => typeof base === "string" && base)
+      .sort((a, b) => b.length - a.length);
+    let out = value;
+    for (const base of bases) {
+      const posixBase = `${base}/`;
+      const winBase = `${base}\\`;
+      if (out === base) {
+        out = ".";
+        continue;
+      }
+      if (out.startsWith(posixBase) || out.startsWith(winBase)) {
+        out = path.relative(base, out).split(path.sep).join("/");
+        continue;
+      }
+      // TC-0176: đường dẫn tuyệt đối có thể bị nhúng trong chuỗi khác
+      // (vd projectKey "panels:/Users/.../snapshots"); cắt tiền tố máy chủ để thành tương đối.
+      if (out.includes(posixBase)) out = out.split(posixBase).join("");
+      if (out.includes(winBase)) out = out.split(winBase).join("");
+    }
+    // Chốt chặn cuối: không để sót đường dẫn tuyệt đối nào ngoài cây project/workspace.
+    return out.replace(
+      /\/(?:Users|home|private|Applications|Volumes|opt|srv)\/[^\s"']*/g,
+      "[đường dẫn máy chủ]"
+    );
+  }
+  if (Array.isArray(value)) return value.map((v) => stripServerPaths(v, projectDir, workspaceDir));
+  if (value && typeof value === "object") {
+    const out = {};
+    for (const [k, v] of Object.entries(value)) out[k] = stripServerPaths(v, projectDir, workspaceDir);
+    return out;
+  }
+  return value;
+}
+
+/**
  * Đóng gói toàn bộ dữ liệu cốt lõi của Project thành JSON Manifest gọn nhẹ
  * để lưu trực tiếp vào IndexedDB trên máy tính / điện thoại của người dùng
  * hoặc đồng bộ lên Cloud cá nhân (Google Drive / iCloud / S3).
@@ -184,7 +228,7 @@ export function buildClientVaultSnapshot(projectId, workspaceDir) {
   const comments = readJsonSafe("review/comments.json") || [];
   const subSrt = readTextSafe("work/sub.srt") || "";
 
-  // Thu thập dữ liệu FrameJam Store của project này
+  // Thu thập dữ liệu SoKinL AI Store của project này
   const fjDir = path.join(projectDir, "review/framejam-store");
   const framejamStore = {};
   if (fs.existsSync(fjDir)) {
@@ -224,11 +268,11 @@ export function buildClientVaultSnapshot(projectId, workspaceDir) {
     playbookId: intake.playbookId || plan.playbookId || "",
     styleId: intake.styleId || plan.styleId || "",
     personaMode: intake.personaMode || "both",
-    intake,
-    plan,
+    intake: stripServerPaths(intake, projectDir, workspaceDir),
+    plan: stripServerPaths(plan, projectDir, workspaceDir),
     subSrt,
-    comments,
-    framejamStore,
+    comments: stripServerPaths(comments, projectDir, workspaceDir),
+    framejamStore: stripServerPaths(framejamStore, projectDir, workspaceDir),
     mediaUrls: {
       videoUrl: hasFinalVideo ? `/projects/${safeId}/out/video.mp4` : (versions[versions.length - 1]?.url || null),
       posterUrl: hasPoster ? `/projects/${safeId}/out/poster.jpg` : null,
@@ -239,7 +283,7 @@ export function buildClientVaultSnapshot(projectId, workspaceDir) {
 }
 
 /**
- * Tạo gói nén `.sokinl.zip` hoàn chỉnh (chứa cả video, poster, phụ đề, kịch bản & dữ liệu FrameJam)
+ * Tạo gói nén `.sokinl.zip` hoàn chỉnh (chứa cả video, poster, phụ đề, kịch bản & dữ liệu SoKinL AI)
  * để người dùng tải 1 file duy nhất về máy tính / điện thoại / Google Drive / iCloud cá nhân.
  */
 // Một nguồn duy nhất cho đường dẫn gói zip xuất khẩu /tmp (QC-1000 TC-0078).
@@ -287,7 +331,7 @@ export function createPortableProjectZip(projectId, workspaceDir) {
 
 /**
  * Khôi phục (Re-hydrate) một Project từ dữ liệu trên máy người dùng (Client Vault JSON)
- * lên vùng nhớ tạm của Mac mini khi người dùng muốn mở lại cửa sổ FrameJam hoặc render v2/v3!
+ * lên vùng nhớ tạm của Mac mini khi người dùng muốn mở lại trình dựng SoKinL AI hoặc render v2/v3!
  */
 export function restoreProjectFromClientSnapshot(snapshot, workspaceDir) {
   if (!snapshot || typeof snapshot !== "object") {
@@ -324,10 +368,10 @@ export function restoreProjectFromClientSnapshot(snapshot, workspaceDir) {
   }
 
   registerEphemeralProject(safeId, projectDir);
+  // QC-1000 TC-0177: đường dẫn tuyệt đối của Mac mini không được rời khỏi máy chủ.
   return {
     ok: true,
     projectId: safeId,
-    projectDir,
     restoredAt: new Date().toISOString()
   };
 }

@@ -691,38 +691,36 @@ Khối này do máy sinh từ `sokinl-ai/data/qc-signoff.json`. Sửa tay sẽ b
 
 | Hạng mục | Giá trị |
 |---|---|
-| Thời điểm chạy | 2026-12-12T06:29:37.022Z |
+| Thời điểm chạy | 2026-12-12T14:34:27.153Z |
 | Chế độ | mặc định (dùng cache có dấu thời điểm) |
-| Git HEAD | `d04667e` |
-| Điểm | **989 / 1000** |
-| PASS / FAIL / N/A | 989 / 11 / 0 |
+| Git HEAD | `9fe9f07` |
+| Điểm | **991 / 1000** |
+| PASS / FAIL / N/A | 991 / 9 / 0 |
 | N/A đã duyệt | không có |
-| P0 fail | 1 |
+| P0 fail | 0 |
 | Ngưỡng | ≥ 985 điểm và 0 P0 fail |
-| **KẾT LUẬN** | **KHÔNG ĐẠT** |
+| **KẾT LUẬN** | **ĐẠT** |
 
 | Nhóm | PASS | FAIL | N/A |
 |---|---|---|---|
-| A | 88 | 2 | 0 |
+| A | 89 | 1 | 0 |
 | B | 87 | 3 | 0 |
 | C | 70 | 0 | 0 |
 | D | 99 | 1 | 0 |
 | E | 410 | 0 | 0 |
 | F | 90 | 0 | 0 |
-| G | 77 | 3 | 0 |
+| G | 78 | 2 | 0 |
 | H | 68 | 2 | 0 |
 
-### Tiêu chí FAIL (11)
+### Tiêu chí FAIL (9)
 
 - `TC-0083` (P1) thư mục /tmp của máy chủ không còn gói zip qc1000 sót lại quá 10 phút từ lần xuất vault trước — bằng chứng: /tmp còn 1 gói zip qc1000 bị bỏ quên: qc1000-unit-export.sokinl-project.zip
-- `TC-0084` (P2) route GET /api/vault/export gửi đúng gói zip và không để lại gói tạm trong /tmp sau khi response xong — bằng chứng: route export gửi xong vẫn còn qc1000-export-route.sokinl-project.zip (4 KB) trên /tmp của Mac mini
 - `TC-0137` (P1) studio_create_project đóng gói project qc1000 và trả reviewId — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
 - `TC-0176` (P1) studio_export_user_vault không rò rỉ đường dẫn tuyệt đối — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
 - `TC-0178` (P1) Lỗi open_framejam không kèm đường dẫn tuyệt đối của project — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "PASS"
 - `TC-0308` (P2) Mọi project thật đã render MP4 đều có lịch sử version — bằng chứng: node: exit 1 != 0; stdoutMatch không khớp "OK"
-- `TC-0853` (P0) báo cáo contrast không còn kit STYLE-BROKEN — bằng chứng: sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.styleBroken = 2 != 0
 - `TC-0875` (P1) báo cáo contrast không có kit biến mất, surface kẹt hay kit chưa đo — bằng chứng: sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.vanished: 1 != 0; summary.unmeasured: 4 != 0
-- `TC-0883` (P1) báo cáo pixel còn trong hạn cache 24 giờ — bằng chứng: sokinl-ai/docs/KIT-STYLE-PIXELS.json: generatedAt: 46.2 giờ tuổi, quá hạn 24 giờ
+- `TC-0883` (P1) báo cáo pixel còn trong hạn cache 24 giờ — bằng chứng: sokinl-ai/docs/KIT-STYLE-PIXELS.json: generatedAt: 54.3 giờ tuổi, quá hạn 24 giờ
 - `TC-0985` (P1) Trạng thái SRE được cập nhật trong 30 phút — bằng chứng: /opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0
 - `TC-0986` (P1) LaunchAgent sre-daemon đã được nạp — bằng chứng: /opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0
 

@@ -1,12 +1,12 @@
-@font-face { font-family: "Mali"; src: url("assets/fonts/mali-600.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: block; }
-@font-face { font-family: "Mali"; src: url("assets/fonts/mali-700.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: block; }
-@font-face { font-family: "Be Vietnam Pro"; src: url("assets/fonts/be-vietnam-pro-400.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: block; }
-@font-face { font-family: "Be Vietnam Pro"; src: url("assets/fonts/be-vietnam-pro-600.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: block; }
-@font-face { font-family: "Be Vietnam Pro"; src: url("assets/fonts/be-vietnam-pro-700.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: block; }
-@font-face { font-family: "Be Vietnam Pro"; src: url("assets/fonts/be-vietnam-pro-800.ttf") format("truetype"); font-weight: 800; font-style: normal; font-display: block; }
-@font-face { font-family: "Playfair Display"; src: url("assets/fonts/playfair-display-600.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: block; }
-@font-face { font-family: "Playfair Display"; src: url("assets/fonts/playfair-display-700.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: block; }
-@font-face { font-family: "Playfair Display"; src: url("assets/fonts/playfair-display-600i.ttf") format("truetype"); font-weight: 600; font-style: italic; font-display: block; }
-@font-face { font-family: "Baloo 2"; src: url("assets/fonts/baloo-2-600.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: block; }
-@font-face { font-family: "Baloo 2"; src: url("assets/fonts/baloo-2-700.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: block; }
-@font-face { font-family: "Baloo 2"; src: url("assets/fonts/baloo-2-800.ttf") format("truetype"); font-weight: 800; font-style: normal; font-display: block; }
+@font-face { font-family: "Mali"; src: url("assets/fonts/mali-600.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Mali"; src: url("assets/fonts/mali-700.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Be Vietnam Pro"; src: url("assets/fonts/be-vietnam-pro-400.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Be Vietnam Pro"; src: url("assets/fonts/be-vietnam-pro-600.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Be Vietnam Pro"; src: url("assets/fonts/be-vietnam-pro-700.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Be Vietnam Pro"; src: url("assets/fonts/be-vietnam-pro-800.ttf") format("truetype"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url("assets/fonts/playfair-display-600.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url("assets/fonts/playfair-display-700.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url("assets/fonts/playfair-display-600i.ttf") format("truetype"); font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: "Baloo 2"; src: url("assets/fonts/baloo-2-600.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Baloo 2"; src: url("assets/fonts/baloo-2-700.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Baloo 2"; src: url("assets/fonts/baloo-2-800.ttf") format("truetype"); font-weight: 800; font-style: normal; font-display: swap; }

@@ -1,5 +1,10 @@
 # PHIEU-GEM-22: P0 cuối của QC-1000 — 16 kit STYLE-BROKEN do 2 style
 
+> **SỬA 6 (chỉ huy, 12/12 14:05) — SỬA 5 CHƯA TRÚNG CHỖ.** Lượt đo toàn bộ 12:01–13:29: 989/1000, TC-0853 vẫn đúng 2 cặp cũ, cùng phần tử:
+> - `kit-niche-explainer`/mono-changelog: **`div.ne-note`** "Không phải vì yếu." fg rgb(250,250,250) / bg rgb(250,249,249) = 1.01. Bản sửa của em đổi `.unit`, `.sub`, `.nm`… sang `--ne-ink` nhưng **không đụng `.ne-note`** → chưa gỡ. (Đổi hàng loạt chữ phụ sang ink còn làm mất phân cấp — chỉ huy sẽ soi; ưu tiên trả `.unit/.sub/.nm` về `--ne-dim` nếu chúng không bị đo bắt.)
+> - `con-toi-noi-i-m-agree`/midnight-launch: **`div.note-text`** "Let's discuss about it." fg = bg = rgb(10,10,11) = 1.0 — chưa thấy file nào của kit này đổi sau SỬA 5.
+> Cả hai là **chữ cùng màu nền ở khung chuyển cảnh**: tìm keyframe/transition của `.ne-note` và `.note-text` (và thẻ nền cha), bảo đảm chữ không bao giờ trùng màu nền (vd nền thẻ xuất hiện trước/cùng lúc với chữ, hoặc chữ dùng màu tương phản với nền style ngay từ khung đầu). Tự kiểm bằng `grep -n "ne-note\|note-text" <css/js của kit>` và dán dòng đã sửa vào báo cáo. Đo `--only` qua `.req`, rồi báo "xin đo toàn bộ".
+
 > **SỬA 5 (chỉ huy, 11/12 23:10) — anh Long chọn (b): Gem sửa CSS từng kit bị bắt.** Lượt đo toàn bộ 16:01–17:21 (`/tmp/qc1000-contrast5.log`): 990/1000, TC-0853 còn 2 cặp, mỗi cặp 1 mẫu chữ (ghi chú đang hiện dần):
 > - `con-toi-noi-i-m-agree`/midnight-launch: `div.note-text` "Đọc nhấn âm đầu: A-gree" fg rgb(84,29,18) / bg rgb(31,31,32) = 1.22.
 > - `kit-niche-explainer`/mono-changelog: `div.ne-note` "Không phải vì yếu." fg rgb(250,250,250) / bg rgb(250,249,249) = 1.01 (chữ trắng trên nền trắng).

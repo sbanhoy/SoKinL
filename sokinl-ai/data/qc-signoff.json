@@ -1,12 +1,12 @@
 {
   "p0ApprovedNa": [],
   "lastRun": {
-    "at": "2026-12-11T10:21:14.375Z",
+    "at": "2026-12-12T06:29:37.022Z",
     "slow": false,
-    "commit": "5849519",
-    "score": 990,
-    "pass": 990,
-    "fail": 10,
+    "commit": "d04667e",
+    "score": 989,
+    "pass": 989,
+    "fail": 11,
     "na": 0,
     "naApproved": 0,
     "p0Fail": 1,
@@ -15,8 +15,8 @@
       {
         "group": "A",
         "total": 90,
-        "pass": 89,
-        "fail": 1,
+        "pass": 88,
+        "fail": 2,
         "na": 0
       },
       {
@@ -78,6 +78,13 @@
         "evidence": "/tmp còn 1 gói zip qc1000 bị bỏ quên: qc1000-unit-export.sokinl-project.zip"
       },
       {
+        "id": "TC-0084",
+        "prio": "P2",
+        "title": "route GET /api/vault/export gửi đúng gói zip và không để lại gói tạm trong /tmp sau khi response xong",
+        "ref": "sokinl-ai/app/tools/ephemeral-vault.mjs",
+        "evidence": "route export gửi xong vẫn còn qc1000-export-route.sokinl-project.zip (4 KB) trên /tmp của Mac mini"
+      },
+      {
         "id": "TC-0137",
         "prio": "P1",
         "title": "studio_create_project đóng gói project qc1000 và trả reviewId",
@@ -124,7 +131,7 @@
         "prio": "P1",
         "title": "báo cáo pixel còn trong hạn cache 24 giờ",
         "ref": "sokinl-ai/docs/KIT-STYLE-PIXELS.json",
-        "evidence": "sokinl-ai/docs/KIT-STYLE-PIXELS.json: generatedAt: 26.0 giờ tuổi, quá hạn 24 giờ"
+        "evidence": "sokinl-ai/docs/KIT-STYLE-PIXELS.json: generatedAt: 46.2 giờ tuổi, quá hạn 24 giờ"
       },
       {
         "id": "TC-0985",
@@ -230,6 +237,12 @@
     {
       "at": "2026-12-11T10:21:14.375Z",
       "score": 990,
+      "p0Fail": 1,
+      "verdict": "KHÔNG ĐẠT"
+    },
+    {
+      "at": "2026-12-12T06:29:37.022Z",
+      "score": 989,
       "p0Fail": 1,
       "verdict": "KHÔNG ĐẠT"
     }

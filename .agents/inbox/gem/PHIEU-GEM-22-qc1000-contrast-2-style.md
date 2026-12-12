@@ -1,3 +1,5 @@
+> **ĐÃ ĐÓNG (12/12 19:20): chuyển sang PHIEU-GEM-23-hai-phan-tu-contrast.md. Không làm tiếp phiếu này.**
+
 # PHIEU-GEM-22: P0 cuối của QC-1000 — 16 kit STYLE-BROKEN do 2 style
 
 > **SỬA 6 (chỉ huy, 12/12 14:05) — SỬA 5 CHƯA TRÚNG CHỖ.** Lượt đo toàn bộ 12:01–13:29: 989/1000, TC-0853 vẫn đúng 2 cặp cũ, cùng phần tử:

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T08:18:59.026Z",
+  "generatedAt": "2026-12-13T00:33:57.773Z",
   "styleId": "midnight-launch",
   "command": "node tools/kit-style-pixels.mjs --all --style midnight-launch",
   "kits": [
@@ -68,11 +68,11 @@
       ],
       "afterLums": [
         0.109,
-        0.065,
-        0.295
+        0.062,
+        0.293
       ],
-      "delta": -0.352,
-      "reason": "Style tối đi đúng hướng: trước 0.508 → sau 0.156, delta -0.352, 2/3 mốc đổi ≥0.10 (+0 / -0.823 / -0.233)",
+      "delta": -0.354,
+      "reason": "Style tối đi đúng hướng: trước 0.508 → sau 0.155, delta -0.354, 2/3 mốc đổi ≥0.10 (+0 / -0.826 / -0.235)",
       "roles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -122,12 +122,12 @@
         0.453
       ],
       "afterLums": [
-        0.263,
+        0.259,
         0.316,
         0.312
       ],
-      "delta": -0.255,
-      "reason": "Style tối đi đúng hướng: trước 0.552 → sau 0.297, delta -0.255, 3/3 mốc đổi ≥0.10 (-0.484 / -0.141 / -0.141)",
+      "delta": -0.257,
+      "reason": "Style tối đi đúng hướng: trước 0.552 → sau 0.296, delta -0.257, 3/3 mốc đổi ≥0.10 (-0.488 / -0.141 / -0.141)",
       "roles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -283,12 +283,12 @@
         0.935
       ],
       "afterLums": [
-        0.172,
-        0.052,
-        0.09
+        0.171,
+        0.054,
+        0.089
       ],
       "delta": -0.815,
-      "reason": "Style tối đi đúng hướng: trước 0.92 → sau 0.105, delta -0.815, 3/3 mốc đổi ≥0.10 (-0.712 / -0.889 / -0.845)",
+      "reason": "Style tối đi đúng hướng: trước 0.92 → sau 0.105, delta -0.815, 3/3 mốc đổi ≥0.10 (-0.713 / -0.887 / -0.846)",
       "roles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -296,12 +296,14 @@
       },
       "styleRoles": {
         "bgVar": null,
-        "fgVar": null,
+        "fgVar": "ink",
         "inverted": false,
         "swapped": false,
         "votes": {
           "bg": {},
-          "fg": {}
+          "fg": {
+            "ink": 7
+          }
         }
       },
       "swapped": false,
@@ -386,12 +388,12 @@
         0.807
       ],
       "afterLums": [
-        0.106,
-        0.086,
-        0.079
+        0.102,
+        0.079,
+        0.072
       ],
-      "delta": -0.608,
-      "reason": "Style tối đi đúng hướng: trước 0.698 → sau 0.09, delta -0.608, 3/3 mốc đổi ≥0.10 (-0.377 / -0.718 / -0.728)",
+      "delta": -0.614,
+      "reason": "Style tối đi đúng hướng: trước 0.698 → sau 0.084, delta -0.614, 3/3 mốc đổi ≥0.10 (-0.381 / -0.725 / -0.735)",
       "roles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -407,7 +409,7 @@
             "paper": 2
           },
           "fg": {
-            "ink": 9
+            "ink": 10
           }
         }
       },
@@ -440,12 +442,12 @@
         0.899
       ],
       "afterLums": [
-        0.262,
-        0.379,
-        0.379
+        0.26,
+        0.375,
+        0.375
       ],
-      "delta": -0.504,
-      "reason": "Style tối đi đúng hướng: trước 0.844 → sau 0.34, delta -0.504, 3/3 mốc đổi ≥0.10 (-0.473 / -0.52 / -0.52)",
+      "delta": -0.508,
+      "reason": "Style tối đi đúng hướng: trước 0.844 → sau 0.337, delta -0.508, 3/3 mốc đổi ≥0.10 (-0.475 / -0.524 / -0.524)",
       "roles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -489,17 +491,17 @@
       "styleId": "midnight-launch",
       "verdict": "PASS",
       "beforeLums": [
-        0.239,
-        0.484,
-        0.294
+        0.242,
+        0.483,
+        0.289
       ],
       "afterLums": [
-        0.232,
-        0.461,
+        0.218,
+        0.431,
         0.198
       ],
-      "delta": -0.042,
-      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.339 → sau 0.297, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=paper fg=ink, inject=css+theme",
+      "delta": -0.056,
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.338 → sau 0.282, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=paper fg=ink, inject=css+theme",
       "roles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -602,12 +604,12 @@
         0.822
       ],
       "afterLums": [
-        0.332,
-        0.332,
-        0.332
+        0.329,
+        0.329,
+        0.329
       ],
-      "delta": -0.49,
-      "reason": "Style tối đi đúng hướng: trước 0.822 → sau 0.332, delta -0.49, 3/3 mốc đổi ≥0.10 (-0.49 / -0.49 / -0.49)",
+      "delta": -0.493,
+      "reason": "Style tối đi đúng hướng: trước 0.822 → sau 0.329, delta -0.493, 3/3 mốc đổi ≥0.10 (-0.493 / -0.493 / -0.493)",
       "roles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -817,12 +819,12 @@
         0.822
       ],
       "afterLums": [
-        0.332,
-        0.332,
-        0.332
+        0.329,
+        0.329,
+        0.329
       ],
-      "delta": -0.49,
-      "reason": "Style tối đi đúng hướng: trước 0.822 → sau 0.332, delta -0.49, 3/3 mốc đổi ≥0.10 (-0.49 / -0.49 / -0.49)",
+      "delta": -0.493,
+      "reason": "Style tối đi đúng hướng: trước 0.822 → sau 0.329, delta -0.493, 3/3 mốc đổi ≥0.10 (-0.493 / -0.493 / -0.493)",
       "roles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -866,12 +868,12 @@
         0.892
       ],
       "afterLums": [
-        0.112,
-        0.119,
-        0.115
+        0.111,
+        0.118,
+        0.114
       ],
-      "delta": -0.767,
-      "reason": "Style tối đi đúng hướng: trước 0.882 → sau 0.115, delta -0.767, 3/3 mốc đổi ≥0.10 (-0.771 / -0.753 / -0.777)",
+      "delta": -0.768,
+      "reason": "Style tối đi đúng hướng: trước 0.882 → sau 0.114, delta -0.768, 3/3 mốc đổi ≥0.10 (-0.772 / -0.754 / -0.778)",
       "roles": {
         "bgVar": null,
         "fgVar": null,
@@ -968,15 +970,15 @@
       "beforeLums": [
         0.086,
         0.081,
-        0.088
-      ],
-      "afterLums": [
-        0.086,
-        0.081,
         0.089
       ],
-      "delta": 0,
-      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.085 → sau 0.085, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=ink fg=paper (bridge đã hoán đổi palette), inject=css+theme",
+      "afterLums": [
+        0.084,
+        0.078,
+        0.086
+      ],
+      "delta": -0.003,
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.085 → sau 0.083, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=ink fg=paper (bridge đã hoán đổi palette), inject=css+theme",
       "roles": {
         "bgVar": "ink",
         "fgVar": "paper",
@@ -1021,17 +1023,17 @@
       "styleId": "midnight-launch",
       "verdict": "PASS",
       "beforeLums": [
-        0.309,
-        0.215,
-        0.213
-      ],
-      "afterLums": [
-        0.308,
+        0.304,
         0.214,
         0.211
       ],
+      "afterLums": [
+        0.304,
+        0.213,
+        0.21
+      ],
       "delta": -0.001,
-      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.246 → sau 0.244, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=? fg=?, inject=css+theme",
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.243 → sau 0.242, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=? fg=?, inject=css+theme",
       "roles": {
         "bgVar": null,
         "fgVar": null,
@@ -1183,10 +1185,10 @@
       ],
       "afterLums": [
         0.109,
-        0.089,
-        0.097
+        0.088,
+        0.096
       ],
-      "delta": -0.013,
+      "delta": -0.014,
       "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.111 → sau 0.098, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=ink fg=paper (bridge đã hoán đổi palette), inject=css+theme",
       "roles": {
         "bgVar": null,
@@ -1285,17 +1287,17 @@
       "styleId": "midnight-launch",
       "verdict": "PASS",
       "beforeLums": [
-        0.082,
-        0.033,
-        0.02
+        0.088,
+        0.034,
+        0.021
       ],
       "afterLums": [
-        0.123,
-        0.08,
-        0.063
+        0.118,
+        0.074,
+        0.06
       ],
-      "delta": 0.044,
-      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.045 → sau 0.089, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=? fg=ink, inject=css+theme",
+      "delta": 0.036,
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.048 → sau 0.084, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=? fg=ink, inject=css+theme",
       "roles": {
         "bgVar": null,
         "fgVar": "ink",
@@ -1312,7 +1314,7 @@
             "ink": 3
           },
           "fg": {
-            "ink": 4
+            "ink": 5
           }
         }
       },
@@ -1341,16 +1343,16 @@
       "verdict": "PASS",
       "beforeLums": [
         0.119,
-        0.119,
-        0.118
+        0.121,
+        0.121
       ],
       "afterLums": [
-        0.106,
-        0.103,
-        0.103
+        0.105,
+        0.108,
+        0.109
       ],
-      "delta": -0.015,
-      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.119 → sau 0.104, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=ink fg=paper (bridge đã hoán đổi palette), inject=css+theme",
+      "delta": -0.013,
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.12 → sau 0.107, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=ink fg=paper (bridge đã hoán đổi palette), inject=css+theme",
       "roles": {
         "bgVar": null,
         "fgVar": "ink",
@@ -1366,7 +1368,7 @@
             "ink": 3
           },
           "fg": {
-            "paper": 7
+            "paper": 8
           }
         }
       },
@@ -1503,12 +1505,12 @@
         0.109
       ],
       "afterLums": [
-        0.102,
-        0.099,
-        0.098
+        0.101,
+        0.095,
+        0.095
       ],
-      "delta": -0.01,
-      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.109 → sau 0.1, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=ink fg=paper (bridge đã hoán đổi palette), inject=css+theme",
+      "delta": -0.012,
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.109 → sau 0.097, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=ink fg=paper (bridge đã hoán đổi palette), inject=css+theme",
       "roles": {
         "bgVar": "ink",
         "fgVar": "paper",
@@ -1557,12 +1559,12 @@
         0.431
       ],
       "afterLums": [
-        0.431,
-        0.201,
-        0.428
+        0.43,
+        0.199,
+        0.427
       ],
-      "delta": -0.003,
-      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.356 → sau 0.353, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=? fg=?, inject=css+theme",
+      "delta": -0.004,
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.356 → sau 0.352, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=? fg=?, inject=css+theme",
       "roles": {
         "bgVar": null,
         "fgVar": null,
@@ -1607,12 +1609,12 @@
         0.904
       ],
       "afterLums": [
-        0.084,
+        0.085,
         0.101,
         0.104
       ],
       "delta": -0.813,
-      "reason": "Style tối đi đúng hướng: trước 0.91 → sau 0.096, delta -0.813, 3/3 mốc đổi ≥0.10 (-0.827 / -0.813 / -0.8)",
+      "reason": "Style tối đi đúng hướng: trước 0.91 → sau 0.097, delta -0.813, 3/3 mốc đổi ≥0.10 (-0.826 / -0.813 / -0.8)",
       "roles": {
         "bgVar": null,
         "fgVar": null,
@@ -1710,11 +1712,11 @@
       ],
       "afterLums": [
         0.103,
-        0.105,
-        0.103
+        0.102,
+        0.1
       ],
-      "delta": 0.01,
-      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.093 → sau 0.104, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=ink fg=paper (bridge đã hoán đổi palette), inject=css+theme",
+      "delta": 0.008,
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.093 → sau 0.102, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=ink fg=paper (bridge đã hoán đổi palette), inject=css+theme",
       "roles": {
         "bgVar": "ink",
         "fgVar": "paper",
@@ -1760,7 +1762,7 @@
       "beforeLums": [
         0.08,
         0.083,
-        0.091
+        0.09
       ],
       "afterLums": [
         0.069,
@@ -1768,7 +1770,7 @@
         0.08
       ],
       "delta": -0.011,
-      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.085 → sau 0.074, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=? fg=?, inject=css+theme",
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.084 → sau 0.074, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=? fg=?, inject=css+theme",
       "roles": {
         "bgVar": null,
         "fgVar": null,
@@ -1863,12 +1865,12 @@
         0.136
       ],
       "afterLums": [
-        0.125,
-        0.122,
-        0.124
+        0.112,
+        0.111,
+        0.112
       ],
-      "delta": -0.012,
-      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.136 → sau 0.124, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=? fg=ink, inject=css+theme",
+      "delta": -0.024,
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.136 → sau 0.112, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=? fg=ink, inject=css+theme",
       "roles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -1915,12 +1917,12 @@
         0.179
       ],
       "afterLums": [
-        0.229,
+        0.226,
         0.159,
-        0.174
+        0.172
       ],
-      "delta": -0.005,
-      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.193 → sau 0.187, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=ink fg=paper (bridge đã hoán đổi palette), inject=css+theme",
+      "delta": -0.007,
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.193 → sau 0.186, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=ink fg=paper (bridge đã hoán đổi palette), inject=css+theme",
       "roles": {
         "bgVar": null,
         "fgVar": "ink",
@@ -1969,12 +1971,12 @@
         0.471
       ],
       "afterLums": [
-        0.086,
+        0.085,
         0.144,
         0.151
       ],
-      "delta": -0.493,
-      "reason": "Style tối đi đúng hướng: trước 0.62 → sau 0.127, delta -0.493, 3/3 mốc đổi ≥0.10 (-0.793 / -0.367 / -0.32)",
+      "delta": -0.494,
+      "reason": "Style tối đi đúng hướng: trước 0.62 → sau 0.127, delta -0.494, 3/3 mốc đổi ≥0.10 (-0.794 / -0.367 / -0.32)",
       "roles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -2023,12 +2025,12 @@
         0.91
       ],
       "afterLums": [
-        0.065,
-        0.084,
-        0.092
+        0.064,
+        0.083,
+        0.091
       ],
-      "delta": -0.84,
-      "reason": "Style tối đi đúng hướng: trước 0.921 → sau 0.08, delta -0.84, 3/3 mốc đổi ≥0.10 (-0.869 / -0.834 / -0.818)",
+      "delta": -0.841,
+      "reason": "Style tối đi đúng hướng: trước 0.921 → sau 0.079, delta -0.841, 3/3 mốc đổi ≥0.10 (-0.87 / -0.835 / -0.819)",
       "roles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -2184,12 +2186,12 @@
         0.357
       ],
       "afterLums": [
-        0.098,
-        0.133,
-        0.358
+        0.093,
+        0.117,
+        0.347
       ],
-      "delta": -0.363,
-      "reason": "Style tối đi đúng hướng: trước 0.559 → sau 0.196, delta -0.363, 2/3 mốc đổi ≥0.10 (-0.615 / -0.474 / +0.001)",
+      "delta": -0.373,
+      "reason": "Style tối đi đúng hướng: trước 0.559 → sau 0.186, delta -0.373, 2/3 mốc đổi ≥0.10 (-0.62 / -0.49 / -0.01)",
       "roles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -2239,12 +2241,12 @@
         0.491
       ],
       "afterLums": [
-        0.139,
-        0.128,
-        0.33
+        0.136,
+        0.122,
+        0.327
       ],
-      "delta": -0.341,
-      "reason": "Style tối đi đúng hướng: trước 0.54 → sau 0.199, delta -0.341, 3/3 mốc đổi ≥0.10 (-0.186 / -0.677 / -0.161)",
+      "delta": -0.345,
+      "reason": "Style tối đi đúng hướng: trước 0.54 → sau 0.195, delta -0.345, 3/3 mốc đổi ≥0.10 (-0.189 / -0.683 / -0.164)",
       "roles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -2294,11 +2296,11 @@
       ],
       "afterLums": [
         0.11,
-        0.079,
-        0.301
+        0.076,
+        0.3
       ],
-      "delta": -0.343,
-      "reason": "Style tối đi đúng hướng: trước 0.506 → sau 0.163, delta -0.343, 2/3 mốc đổi ≥0.10 (+0 / -0.804 / -0.225)",
+      "delta": -0.344,
+      "reason": "Style tối đi đúng hướng: trước 0.506 → sau 0.162, delta -0.344, 2/3 mốc đổi ≥0.10 (+0 / -0.807 / -0.226)",
       "roles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -2349,11 +2351,11 @@
       ],
       "afterLums": [
         0.124,
-        0.199,
-        0.385
+        0.194,
+        0.383
       ],
-      "delta": -0.291,
-      "reason": "Style tối đi đúng hướng: trước 0.527 → sau 0.236, delta -0.291, 3/3 mốc đổi ≥0.10 (-0.126 / -0.637 / -0.111)",
+      "delta": -0.294,
+      "reason": "Style tối đi đúng hướng: trước 0.527 → sau 0.234, delta -0.294, 3/3 mốc đổi ≥0.10 (-0.126 / -0.642 / -0.113)",
       "roles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -2405,7 +2407,7 @@
       "afterLums": [
         0.094,
         0.149,
-        0.115
+        0.114
       ],
       "delta": -0.012,
       "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.131 → sau 0.119, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=paper fg=ink, inject=css+theme",
@@ -2452,25 +2454,25 @@
       "styleId": "midnight-launch",
       "verdict": "PASS",
       "beforeLums": [
-        0.318,
-        0.36,
-        0.458
+        0.621,
+        0.77,
+        0.587
       ],
       "afterLums": [
-        0.283,
-        0.324,
-        0.441
+        0.268,
+        0.262,
+        0.382
       ],
-      "delta": -0.029,
-      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.379 → sau 0.349, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=paper fg=ink, inject=css+theme",
+      "delta": -0.355,
+      "reason": "Style tối đi đúng hướng: trước 0.659 → sau 0.304, delta -0.355, 3/3 mốc đổi ≥0.10 (-0.353 / -0.508 / -0.205)",
       "roles": {
         "bgVar": "paper",
-        "fgVar": "ink",
+        "fgVar": null,
         "inverted": false
       },
       "styleRoles": {
         "bgVar": "paper",
-        "fgVar": "ink",
+        "fgVar": null,
         "inverted": false,
         "swapped": false,
         "votes": {
@@ -2479,7 +2481,7 @@
             "ink": 2
           },
           "fg": {
-            "ink": 10,
+            "ink": 8,
             "paper": 8
           }
         }
@@ -2563,16 +2565,16 @@
       "verdict": "PASS",
       "beforeLums": [
         0.116,
-        0.115,
+        0.116,
         0.11
       ],
       "afterLums": [
-        0.1,
-        0.1,
-        0.092
+        0.101,
+        0.101,
+        0.093
       ],
       "delta": -0.016,
-      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.114 → sau 0.097, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=paper fg=ink, inject=css+theme",
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.114 → sau 0.098, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=paper fg=ink, inject=css+theme",
       "roles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -2675,12 +2677,12 @@
         0.364
       ],
       "afterLums": [
-        0.128,
-        0.075,
-        0.348
+        0.126,
+        0.072,
+        0.339
       ],
-      "delta": -0.338,
-      "reason": "Style tối đi đúng hướng: trước 0.522 → sau 0.184, delta -0.338, 2/3 mốc đổi ≥0.10 (-0.2 / -0.799 / -0.016)",
+      "delta": -0.343,
+      "reason": "Style tối đi đúng hướng: trước 0.522 → sau 0.179, delta -0.343, 2/3 mốc đổi ≥0.10 (-0.202 / -0.802 / -0.025)",
       "roles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -2784,12 +2786,12 @@
         0.491
       ],
       "afterLums": [
-        0.139,
-        0.128,
-        0.33
+        0.136,
+        0.122,
+        0.327
       ],
-      "delta": -0.341,
-      "reason": "Style tối đi đúng hướng: trước 0.54 → sau 0.199, delta -0.341, 3/3 mốc đổi ≥0.10 (-0.186 / -0.677 / -0.161)",
+      "delta": -0.345,
+      "reason": "Style tối đi đúng hướng: trước 0.54 → sau 0.195, delta -0.345, 3/3 mốc đổi ≥0.10 (-0.189 / -0.683 / -0.164)",
       "roles": {
         "bgVar": "paper",
         "fgVar": "ink",
@@ -2838,12 +2840,12 @@
         0.889
       ],
       "afterLums": [
-        0.093,
-        0.064,
-        0.064
+        0.089,
+        0.061,
+        0.061
       ],
-      "delta": -0.754,
-      "reason": "Style tối đi đúng hướng: trước 0.827 → sau 0.074, delta -0.754, 3/3 mốc đổi ≥0.10 (-0.611 / -0.825 / -0.825)",
+      "delta": -0.757,
+      "reason": "Style tối đi đúng hướng: trước 0.827 → sau 0.07, delta -0.757, 3/3 mốc đổi ≥0.10 (-0.615 / -0.828 / -0.828)",
       "roles": {
         "bgVar": "paper",
         "fgVar": "ink",

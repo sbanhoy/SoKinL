@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T14:34:26.931Z",
+  "generatedAt": "2026-12-13T05:15:10.138Z",
   "command": "node tools/kit-style-contrast.mjs --both-styles --jobs 3",
   "styles": {
     "dark": "midnight-launch",
@@ -17,21 +17,21 @@
   "allowVanish": false,
   "allowSurfaceStuck": false,
   "summary": {
-    "pass": 66,
+    "pass": 73,
     "styleBroken": 0,
-    "alreadyBroken": 27,
+    "alreadyBroken": 25,
     "noData": 0,
-    "unmeasured": 4,
+    "unmeasured": 0,
     "total": 108,
-    "vanished": 1,
+    "vanished": 0,
     "stuck": 0,
     "noText": 10,
     "sample": 98,
-    "textMeasured": 7124,
-    "textUnmeasured": 141,
-    "textViolations": 72,
-    "textLowCoverage": 8,
-    "pixelPlateUsed": 4368
+    "textMeasured": 7106,
+    "textUnmeasured": 127,
+    "textViolations": 68,
+    "textLowCoverage": 4,
+    "pixelPlateUsed": 4350
   },
   "kits": [
     {
@@ -2991,13 +2991,13 @@
         "baseline": 0,
         "styled": 0,
         "entriesBaseline": 20,
-        "entriesStyled": 19,
+        "entriesStyled": 20,
         "stuck": 0,
         "textMeasured": 69,
         "textUnmeasured": 0,
         "textViolations": 1,
         "textCoverageMiss": 0,
-        "vanished": 1,
+        "vanished": 0,
         "textIntroduced": 0,
         "textPreexisting": 1
       },
@@ -3014,18 +3014,7 @@
       "introduced": [],
       "preexisting": [],
       "styledViolations": [],
-      "vanished": [
-        {
-          "time": 3.75,
-          "selector": "div.jl-top",
-          "text": "NHÀ VƯỜN",
-          "ratio": 11.64,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(58,48,38)",
-          "bg": "rgb(251,243,223)"
-        }
-      ],
+      "vanished": [],
       "appeared": [],
       "captionWarnings": [
         {
@@ -3111,7 +3100,7 @@
                 "w": 132,
                 "h": 141
               },
-              "bgPixelShare": 0.037,
+              "bgPixelShare": 0.036,
               "pixelClusters": [
                 {
                   "r": 248,
@@ -3135,7 +3124,7 @@
                   "r": 189,
                   "g": 171,
                   "b": 139,
-                  "share": 0.037
+                  "share": 0.036
                 },
                 {
                   "r": 207,
@@ -3171,7 +3160,7 @@
               "w": 132,
               "h": 141
             },
-            "bgPixelShare": 0.037,
+            "bgPixelShare": 0.036,
             "pixelClusters": [
               {
                 "r": 248,
@@ -3195,7 +3184,7 @@
                 "r": 189,
                 "g": 171,
                 "b": 139,
-                "share": 0.037
+                "share": 0.036
               },
               {
                 "r": 207,
@@ -3417,7 +3406,7 @@
             "paper": 2
           },
           "fg": {
-            "ink": 9
+            "ink": 10
           }
         }
       },
@@ -6707,7 +6696,7 @@
     {
       "kit": "kit-documentary",
       "styleId": "midnight-launch",
-      "verdict": "ALREADY-BROKEN",
+      "verdict": "PASS",
       "counts": {
         "baseline": 0,
         "styled": 0,
@@ -6716,11 +6705,11 @@
         "stuck": 0,
         "textMeasured": 125,
         "textUnmeasured": 0,
-        "textViolations": 2,
+        "textViolations": 0,
         "textCoverageMiss": 0,
         "vanished": 0,
         "textIntroduced": 0,
-        "textPreexisting": 2
+        "textPreexisting": 0
       },
       "worst": {
         "time": 48,
@@ -6761,404 +6750,12 @@
           "coverageMiss": 0,
           "unmeasuredTotal": 0,
           "unmeasured": [],
-          "violationsTotal": 3,
+          "violationsTotal": 0,
           "bgSources": {
             "pixel-plate": 125
           },
-          "violations": [
-            {
-              "selector": "div",
-              "index": 24,
-              "text": "TÀU",
-              "ratio": 2.02,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(255, 253, 247)",
-              "bg": "rgb(183, 180, 180)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 11,
-              "bgPixel": "rgb(183, 180, 180)",
-              "fgPixel": "rgb(255, 253, 247)",
-              "fgPixelShare": 0.424,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 5,
-                "y": 8,
-                "w": 109,
-                "h": 64
-              },
-              "bgPixelShare": 0.04,
-              "pixelClusters": [
-                {
-                  "r": 169,
-                  "g": 166,
-                  "b": 167,
-                  "share": 0.167
-                },
-                {
-                  "r": 154,
-                  "g": 150,
-                  "b": 151,
-                  "share": 0.144
-                },
-                {
-                  "r": 138,
-                  "g": 134,
-                  "b": 135,
-                  "share": 0.124
-                },
-                {
-                  "r": 122,
-                  "g": 118,
-                  "b": 119,
-                  "share": 0.093
-                },
-                {
-                  "r": 106,
-                  "g": 102,
-                  "b": 103,
-                  "share": 0.064
-                },
-                {
-                  "r": 183,
-                  "g": 180,
-                  "b": 180,
-                  "share": 0.04
-                },
-                {
-                  "r": 90,
-                  "g": 86,
-                  "b": 87,
-                  "share": 0.033
-                },
-                {
-                  "r": 146,
-                  "g": 141,
-                  "b": 140,
-                  "share": 0.029
-                },
-                {
-                  "r": 161,
-                  "g": 157,
-                  "b": 157,
-                  "share": 0.027
-                },
-                {
-                  "r": 130,
-                  "g": 124,
-                  "b": 124,
-                  "share": 0.025
-                },
-                {
-                  "r": 114,
-                  "g": 108,
-                  "b": 107,
-                  "share": 0.025
-                }
-              ],
-              "opacity": 1,
-              "at": 11.805
-            },
-            {
-              "selector": "div",
-              "index": 40,
-              "text": "BÊN",
-              "ratio": 2.92,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(255, 253, 247)",
-              "bg": "rgb(149, 150, 148)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 11,
-              "bgPixel": "rgb(149, 150, 148)",
-              "fgPixel": "rgb(255, 253, 247)",
-              "fgPixelShare": 0.557,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 4,
-                "y": 8,
-                "w": 113,
-                "h": 60
-              },
-              "bgPixelShare": 0.026,
-              "pixelClusters": [
-                {
-                  "r": 7,
-                  "g": 7,
-                  "b": 5,
-                  "share": 0.316
-                },
-                {
-                  "r": 135,
-                  "g": 136,
-                  "b": 133,
-                  "share": 0.142
-                },
-                {
-                  "r": 39,
-                  "g": 51,
-                  "b": 59,
-                  "share": 0.074
-                },
-                {
-                  "r": 122,
-                  "g": 123,
-                  "b": 122,
-                  "share": 0.055
-                },
-                {
-                  "r": 58,
-                  "g": 57,
-                  "b": 53,
-                  "share": 0.041
-                },
-                {
-                  "r": 70,
-                  "g": 68,
-                  "b": 60,
-                  "share": 0.04
-                },
-                {
-                  "r": 74,
-                  "g": 74,
-                  "b": 69,
-                  "share": 0.035
-                },
-                {
-                  "r": 23,
-                  "g": 24,
-                  "b": 22,
-                  "share": 0.03
-                },
-                {
-                  "r": 149,
-                  "g": 150,
-                  "b": 148,
-                  "share": 0.026
-                },
-                {
-                  "r": 130,
-                  "g": 130,
-                  "b": 125,
-                  "share": 0.024
-                },
-                {
-                  "r": 40,
-                  "g": 40,
-                  "b": 37,
-                  "share": 0.021
-                }
-              ],
-              "opacity": 1,
-              "at": 21.67
-            },
-            {
-              "selector": "div",
-              "index": 41,
-              "text": "LAN",
-              "ratio": 1.01,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(21, 19, 17)",
-              "bg": "rgb(23, 20, 10)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 12,
-              "bgPixel": "rgb(23, 20, 10)",
-              "fgPixel": "rgb(21, 19, 17)",
-              "fgPixelShare": 0.282,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 1,
-                "y": 0,
-                "w": 121,
-                "h": 72
-              },
-              "bgPixelShare": 0.054,
-              "pixelClusters": [
-                {
-                  "r": 9,
-                  "g": 7,
-                  "b": 2,
-                  "share": 0.302
-                },
-                {
-                  "r": 72,
-                  "g": 69,
-                  "b": 55,
-                  "share": 0.101
-                },
-                {
-                  "r": 138,
-                  "g": 137,
-                  "b": 133,
-                  "share": 0.062
-                },
-                {
-                  "r": 23,
-                  "g": 20,
-                  "b": 10,
-                  "share": 0.054
-                },
-                {
-                  "r": 88,
-                  "g": 85,
-                  "b": 71,
-                  "share": 0.042
-                },
-                {
-                  "r": 56,
-                  "g": 54,
-                  "b": 42,
-                  "share": 0.039
-                },
-                {
-                  "r": 39,
-                  "g": 36,
-                  "b": 25,
-                  "share": 0.037
-                },
-                {
-                  "r": 148,
-                  "g": 147,
-                  "b": 140,
-                  "share": 0.037
-                },
-                {
-                  "r": 17,
-                  "g": 13,
-                  "b": 6,
-                  "share": 0.035
-                },
-                {
-                  "r": 27,
-                  "g": 25,
-                  "b": 19,
-                  "share": 0.022
-                },
-                {
-                  "r": 103,
-                  "g": 100,
-                  "b": 89,
-                  "share": 0.022
-                },
-                {
-                  "r": 153,
-                  "g": 152,
-                  "b": 147,
-                  "share": 0.021
-                }
-              ],
-              "opacity": 1,
-              "at": 21.67
-            }
-          ],
-          "worst": {
-            "selector": "div",
-            "index": 41,
-            "text": "LAN",
-            "ratio": 1.01,
-            "large": true,
-            "threshold": 3,
-            "paint": "-webkit-text-fill-color",
-            "fontPx": null,
-            "fg": "rgb(21, 19, 17)",
-            "bg": "rgb(23, 20, 10)",
-            "bgSource": "pixel-plate",
-            "bgPoints": 12,
-            "bgPixel": "rgb(23, 20, 10)",
-            "fgPixel": "rgb(21, 19, 17)",
-            "fgPixelShare": 0.282,
-            "fgCompositedByOverlay": false,
-            "inkBBox": {
-              "x": 1,
-              "y": 0,
-              "w": 121,
-              "h": 72
-            },
-            "bgPixelShare": 0.054,
-            "pixelClusters": [
-              {
-                "r": 9,
-                "g": 7,
-                "b": 2,
-                "share": 0.302
-              },
-              {
-                "r": 72,
-                "g": 69,
-                "b": 55,
-                "share": 0.101
-              },
-              {
-                "r": 138,
-                "g": 137,
-                "b": 133,
-                "share": 0.062
-              },
-              {
-                "r": 23,
-                "g": 20,
-                "b": 10,
-                "share": 0.054
-              },
-              {
-                "r": 88,
-                "g": 85,
-                "b": 71,
-                "share": 0.042
-              },
-              {
-                "r": 56,
-                "g": 54,
-                "b": 42,
-                "share": 0.039
-              },
-              {
-                "r": 39,
-                "g": 36,
-                "b": 25,
-                "share": 0.037
-              },
-              {
-                "r": 148,
-                "g": 147,
-                "b": 140,
-                "share": 0.037
-              },
-              {
-                "r": 17,
-                "g": 13,
-                "b": 6,
-                "share": 0.035
-              },
-              {
-                "r": 27,
-                "g": 25,
-                "b": 19,
-                "share": 0.022
-              },
-              {
-                "r": 103,
-                "g": 100,
-                "b": 89,
-                "share": 0.022
-              },
-              {
-                "r": 153,
-                "g": 152,
-                "b": 147,
-                "share": 0.021
-              }
-            ],
-            "opacity": 1,
-            "at": 21.67
-          }
+          "violations": [],
+          "worst": null
         },
         "styled": {
           "samples": 129,
@@ -7167,509 +6764,15 @@
           "coverageMiss": 0,
           "unmeasuredTotal": 0,
           "unmeasured": [],
-          "violationsTotal": 2,
+          "violationsTotal": 0,
           "bgSources": {
             "pixel-plate": 125
           },
-          "violations": [
-            {
-              "selector": "div",
-              "index": 24,
-              "text": "TÀU",
-              "ratio": 2.02,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(255, 253, 247)",
-              "bg": "rgb(183, 180, 180)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 11,
-              "bgPixel": "rgb(183, 180, 180)",
-              "fgPixel": "rgb(255, 253, 247)",
-              "fgPixelShare": 0.424,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 5,
-                "y": 8,
-                "w": 109,
-                "h": 64
-              },
-              "bgPixelShare": 0.04,
-              "pixelClusters": [
-                {
-                  "r": 169,
-                  "g": 166,
-                  "b": 167,
-                  "share": 0.167
-                },
-                {
-                  "r": 154,
-                  "g": 150,
-                  "b": 151,
-                  "share": 0.144
-                },
-                {
-                  "r": 138,
-                  "g": 134,
-                  "b": 135,
-                  "share": 0.124
-                },
-                {
-                  "r": 122,
-                  "g": 118,
-                  "b": 119,
-                  "share": 0.093
-                },
-                {
-                  "r": 106,
-                  "g": 102,
-                  "b": 103,
-                  "share": 0.064
-                },
-                {
-                  "r": 183,
-                  "g": 180,
-                  "b": 180,
-                  "share": 0.04
-                },
-                {
-                  "r": 90,
-                  "g": 86,
-                  "b": 87,
-                  "share": 0.033
-                },
-                {
-                  "r": 146,
-                  "g": 141,
-                  "b": 140,
-                  "share": 0.029
-                },
-                {
-                  "r": 161,
-                  "g": 157,
-                  "b": 157,
-                  "share": 0.027
-                },
-                {
-                  "r": 130,
-                  "g": 124,
-                  "b": 124,
-                  "share": 0.025
-                },
-                {
-                  "r": 114,
-                  "g": 108,
-                  "b": 107,
-                  "share": 0.025
-                }
-              ],
-              "opacity": 1,
-              "at": 11.805
-            },
-            {
-              "selector": "div",
-              "index": 41,
-              "text": "LAN",
-              "ratio": 1.01,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(21, 19, 17)",
-              "bg": "rgb(23, 20, 11)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 12,
-              "bgPixel": "rgb(23, 20, 11)",
-              "fgPixel": "rgb(21, 19, 17)",
-              "fgPixelShare": 0.279,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 1,
-                "y": 0,
-                "w": 121,
-                "h": 72
-              },
-              "bgPixelShare": 0.055,
-              "pixelClusters": [
-                {
-                  "r": 9,
-                  "g": 7,
-                  "b": 2,
-                  "share": 0.312
-                },
-                {
-                  "r": 72,
-                  "g": 69,
-                  "b": 55,
-                  "share": 0.097
-                },
-                {
-                  "r": 138,
-                  "g": 137,
-                  "b": 133,
-                  "share": 0.057
-                },
-                {
-                  "r": 23,
-                  "g": 20,
-                  "b": 11,
-                  "share": 0.055
-                },
-                {
-                  "r": 149,
-                  "g": 147,
-                  "b": 140,
-                  "share": 0.043
-                },
-                {
-                  "r": 57,
-                  "g": 54,
-                  "b": 42,
-                  "share": 0.041
-                },
-                {
-                  "r": 88,
-                  "g": 85,
-                  "b": 71,
-                  "share": 0.04
-                },
-                {
-                  "r": 39,
-                  "g": 36,
-                  "b": 25,
-                  "share": 0.036
-                },
-                {
-                  "r": 17,
-                  "g": 13,
-                  "b": 6,
-                  "share": 0.034
-                },
-                {
-                  "r": 153,
-                  "g": 153,
-                  "b": 147,
-                  "share": 0.027
-                },
-                {
-                  "r": 27,
-                  "g": 26,
-                  "b": 19,
-                  "share": 0.021
-                },
-                {
-                  "r": 103,
-                  "g": 100,
-                  "b": 89,
-                  "share": 0.02
-                }
-              ],
-              "opacity": 1,
-              "at": 21.67
-            }
-          ],
-          "worst": {
-            "selector": "div",
-            "index": 41,
-            "text": "LAN",
-            "ratio": 1.01,
-            "large": true,
-            "threshold": 3,
-            "paint": "-webkit-text-fill-color",
-            "fontPx": null,
-            "fg": "rgb(21, 19, 17)",
-            "bg": "rgb(23, 20, 11)",
-            "bgSource": "pixel-plate",
-            "bgPoints": 12,
-            "bgPixel": "rgb(23, 20, 11)",
-            "fgPixel": "rgb(21, 19, 17)",
-            "fgPixelShare": 0.279,
-            "fgCompositedByOverlay": false,
-            "inkBBox": {
-              "x": 1,
-              "y": 0,
-              "w": 121,
-              "h": 72
-            },
-            "bgPixelShare": 0.055,
-            "pixelClusters": [
-              {
-                "r": 9,
-                "g": 7,
-                "b": 2,
-                "share": 0.312
-              },
-              {
-                "r": 72,
-                "g": 69,
-                "b": 55,
-                "share": 0.097
-              },
-              {
-                "r": 138,
-                "g": 137,
-                "b": 133,
-                "share": 0.057
-              },
-              {
-                "r": 23,
-                "g": 20,
-                "b": 11,
-                "share": 0.055
-              },
-              {
-                "r": 149,
-                "g": 147,
-                "b": 140,
-                "share": 0.043
-              },
-              {
-                "r": 57,
-                "g": 54,
-                "b": 42,
-                "share": 0.041
-              },
-              {
-                "r": 88,
-                "g": 85,
-                "b": 71,
-                "share": 0.04
-              },
-              {
-                "r": 39,
-                "g": 36,
-                "b": 25,
-                "share": 0.036
-              },
-              {
-                "r": 17,
-                "g": 13,
-                "b": 6,
-                "share": 0.034
-              },
-              {
-                "r": 153,
-                "g": 153,
-                "b": 147,
-                "share": 0.027
-              },
-              {
-                "r": 27,
-                "g": 26,
-                "b": 19,
-                "share": 0.021
-              },
-              {
-                "r": 103,
-                "g": 100,
-                "b": 89,
-                "share": 0.02
-              }
-            ],
-            "opacity": 1,
-            "at": 21.67
-          }
+          "violations": [],
+          "worst": null
         },
         "introduced": [],
-        "preexisting": [
-          {
-            "selector": "div",
-            "index": 24,
-            "text": "TÀU",
-            "ratio": 2.02,
-            "large": true,
-            "threshold": 3,
-            "paint": "-webkit-text-fill-color",
-            "fontPx": null,
-            "fg": "rgb(255, 253, 247)",
-            "bg": "rgb(183, 180, 180)",
-            "bgSource": "pixel-plate",
-            "bgPoints": 11,
-            "bgPixel": "rgb(183, 180, 180)",
-            "fgPixel": "rgb(255, 253, 247)",
-            "fgPixelShare": 0.424,
-            "fgCompositedByOverlay": false,
-            "inkBBox": {
-              "x": 5,
-              "y": 8,
-              "w": 109,
-              "h": 64
-            },
-            "bgPixelShare": 0.04,
-            "pixelClusters": [
-              {
-                "r": 169,
-                "g": 166,
-                "b": 167,
-                "share": 0.167
-              },
-              {
-                "r": 154,
-                "g": 150,
-                "b": 151,
-                "share": 0.144
-              },
-              {
-                "r": 138,
-                "g": 134,
-                "b": 135,
-                "share": 0.124
-              },
-              {
-                "r": 122,
-                "g": 118,
-                "b": 119,
-                "share": 0.093
-              },
-              {
-                "r": 106,
-                "g": 102,
-                "b": 103,
-                "share": 0.064
-              },
-              {
-                "r": 183,
-                "g": 180,
-                "b": 180,
-                "share": 0.04
-              },
-              {
-                "r": 90,
-                "g": 86,
-                "b": 87,
-                "share": 0.033
-              },
-              {
-                "r": 146,
-                "g": 141,
-                "b": 140,
-                "share": 0.029
-              },
-              {
-                "r": 161,
-                "g": 157,
-                "b": 157,
-                "share": 0.027
-              },
-              {
-                "r": 130,
-                "g": 124,
-                "b": 124,
-                "share": 0.025
-              },
-              {
-                "r": 114,
-                "g": 108,
-                "b": 107,
-                "share": 0.025
-              }
-            ],
-            "opacity": 1,
-            "at": 11.805
-          },
-          {
-            "selector": "div",
-            "index": 41,
-            "text": "LAN",
-            "ratio": 1.01,
-            "large": true,
-            "threshold": 3,
-            "paint": "-webkit-text-fill-color",
-            "fontPx": null,
-            "fg": "rgb(21, 19, 17)",
-            "bg": "rgb(23, 20, 11)",
-            "bgSource": "pixel-plate",
-            "bgPoints": 12,
-            "bgPixel": "rgb(23, 20, 11)",
-            "fgPixel": "rgb(21, 19, 17)",
-            "fgPixelShare": 0.279,
-            "fgCompositedByOverlay": false,
-            "inkBBox": {
-              "x": 1,
-              "y": 0,
-              "w": 121,
-              "h": 72
-            },
-            "bgPixelShare": 0.055,
-            "pixelClusters": [
-              {
-                "r": 9,
-                "g": 7,
-                "b": 2,
-                "share": 0.312
-              },
-              {
-                "r": 72,
-                "g": 69,
-                "b": 55,
-                "share": 0.097
-              },
-              {
-                "r": 138,
-                "g": 137,
-                "b": 133,
-                "share": 0.057
-              },
-              {
-                "r": 23,
-                "g": 20,
-                "b": 11,
-                "share": 0.055
-              },
-              {
-                "r": 149,
-                "g": 147,
-                "b": 140,
-                "share": 0.043
-              },
-              {
-                "r": 57,
-                "g": 54,
-                "b": 42,
-                "share": 0.041
-              },
-              {
-                "r": 88,
-                "g": 85,
-                "b": 71,
-                "share": 0.04
-              },
-              {
-                "r": 39,
-                "g": 36,
-                "b": 25,
-                "share": 0.036
-              },
-              {
-                "r": 17,
-                "g": 13,
-                "b": 6,
-                "share": 0.034
-              },
-              {
-                "r": 153,
-                "g": 153,
-                "b": 147,
-                "share": 0.027
-              },
-              {
-                "r": 27,
-                "g": 26,
-                "b": 19,
-                "share": 0.021
-              },
-              {
-                "r": 103,
-                "g": 100,
-                "b": 89,
-                "share": 0.02
-              }
-            ],
-            "opacity": 1,
-            "at": 21.67
-          }
-        ],
+        "preexisting": [],
         "collapsed": false,
         "coverageMiss": 0,
         "coverageBlocked": false
@@ -9691,107 +8794,13 @@
           "coverageMiss": 0,
           "unmeasuredTotal": 0,
           "unmeasured": [],
-          "violationsTotal": 1,
+          "violationsTotal": 0,
           "bgSources": {
             "pixel-plate": 113,
             "paint-stack": 15
           },
-          "violations": [
-            {
-              "selector": "div.ne-note",
-              "index": 9,
-              "text": "Không phải vì yếu.",
-              "ratio": 1,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(246, 239, 230)",
-              "bg": "rgb(246, 239, 229)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 3,
-              "bgPixel": "rgb(246, 239, 229)",
-              "fgPixel": "rgb(246, 239, 230)",
-              "fgPixelShare": 0.569,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 5,
-                "y": 0,
-                "w": 910,
-                "h": 42
-              },
-              "bgPixelShare": 0.412,
-              "pixelClusters": [
-                {
-                  "r": 246,
-                  "g": 239,
-                  "b": 229,
-                  "share": 0.412
-                },
-                {
-                  "r": 248,
-                  "g": 227,
-                  "b": 205,
-                  "share": 0.318
-                },
-                {
-                  "r": 247,
-                  "g": 231,
-                  "b": 214,
-                  "share": 0.25
-                }
-              ],
-              "opacity": 1,
-              "at": 1.431
-            }
-          ],
-          "worst": {
-            "selector": "div.ne-note",
-            "index": 9,
-            "text": "Không phải vì yếu.",
-            "ratio": 1,
-            "large": true,
-            "threshold": 3,
-            "paint": "-webkit-text-fill-color",
-            "fontPx": null,
-            "fg": "rgb(246, 239, 230)",
-            "bg": "rgb(246, 239, 229)",
-            "bgSource": "pixel-plate",
-            "bgPoints": 3,
-            "bgPixel": "rgb(246, 239, 229)",
-            "fgPixel": "rgb(246, 239, 230)",
-            "fgPixelShare": 0.569,
-            "fgCompositedByOverlay": false,
-            "inkBBox": {
-              "x": 5,
-              "y": 0,
-              "w": 910,
-              "h": 42
-            },
-            "bgPixelShare": 0.412,
-            "pixelClusters": [
-              {
-                "r": 246,
-                "g": 239,
-                "b": 229,
-                "share": 0.412
-              },
-              {
-                "r": 248,
-                "g": 227,
-                "b": 205,
-                "share": 0.318
-              },
-              {
-                "r": 247,
-                "g": 231,
-                "b": 214,
-                "share": 0.25
-              }
-            ],
-            "opacity": 1,
-            "at": 1.431
-          }
+          "violations": [],
+          "worst": null
         },
         "styled": {
           "samples": 128,
@@ -11738,19 +10747,19 @@
                 "w": 323,
                 "h": 29
               },
-              "bgPixelShare": 0.395,
+              "bgPixelShare": 0.393,
               "pixelClusters": [
                 {
                   "r": 18,
                   "g": 36,
                   "b": 49,
-                  "share": 0.395
+                  "share": 0.393
                 },
                 {
                   "r": 13,
                   "g": 29,
                   "b": 41,
-                  "share": 0.224
+                  "share": 0.226
                 },
                 {
                   "r": 15,
@@ -11762,7 +10771,7 @@
                   "r": 16,
                   "g": 34,
                   "b": 46,
-                  "share": 0.157
+                  "share": 0.156
                 },
                 {
                   "r": 15,
@@ -11803,19 +10812,19 @@
                   "r": 13,
                   "g": 29,
                   "b": 39,
-                  "share": 0.322
+                  "share": 0.321
                 },
                 {
                   "r": 14,
                   "g": 33,
                   "b": 43,
-                  "share": 0.309
+                  "share": 0.311
                 },
                 {
                   "r": 16,
                   "g": 34,
                   "b": 46,
-                  "share": 0.25
+                  "share": 0.248
                 },
                 {
                   "r": 17,
@@ -11918,33 +10927,33 @@
               "bgPoints": 5,
               "bgPixel": "rgb(34, 21, 17)",
               "fgPixel": "rgb(52, 41, 39)",
-              "fgPixelShare": 0.658,
+              "fgPixelShare": 0.75,
               "fgCompositedByOverlay": false,
               "inkBBox": {
-                "x": 2,
-                "y": 7,
-                "w": 147,
-                "h": 21
+                "x": 3,
+                "y": 6,
+                "w": 146,
+                "h": 22
               },
-              "bgPixelShare": 0.474,
+              "bgPixelShare": 0.473,
               "pixelClusters": [
                 {
                   "r": 34,
                   "g": 21,
                   "b": 17,
-                  "share": 0.474
+                  "share": 0.473
                 },
                 {
                   "r": 29,
                   "g": 21,
                   "b": 18,
-                  "share": 0.218
+                  "share": 0.219
                 },
                 {
                   "r": 30,
                   "g": 17,
                   "b": 14,
-                  "share": 0.121
+                  "share": 0.12
                 },
                 {
                   "r": 33,
@@ -12479,18 +11488,17 @@
     {
       "kit": "nha-toi-ban-dau-dau-phong",
       "styleId": "midnight-launch",
-      "verdict": "UNMEASURED",
-      "reason": "độ phủ phép đo chữ chỉ 68/79 mẫu (5% chưa đo được > 5%) — không được coi là đạt",
+      "verdict": "PASS",
       "counts": {
         "baseline": 0,
         "styled": 0,
         "entriesBaseline": 46,
         "entriesStyled": 46,
         "stuck": 0,
-        "textMeasured": 68,
-        "textUnmeasured": 4,
+        "textMeasured": 65,
+        "textUnmeasured": 0,
         "textViolations": 0,
-        "textCoverageMiss": 0.051,
+        "textCoverageMiss": 0,
         "vanished": 0,
         "textIntroduced": 0,
         "textPreexisting": 0
@@ -12529,165 +11537,14 @@
       "text": {
         "baseline": {
           "samples": 79,
-          "measured": 68,
-          "skipped": 11,
-          "coverageMiss": 0.05063291139240506,
-          "unmeasuredTotal": 4,
-          "unmeasured": [
-            {
-              "selector": "span.cw",
-              "index": 120,
-              "text": "đồng",
-              "ratio": 2.87,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(175, 128, 119)",
-              "bg": "rgb(244, 235, 217)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 1,
-              "bgPixel": "rgb(244, 235, 217)",
-              "fgPixel": "rgb(175, 128, 119)",
-              "fgPixelShare": 0.472,
-              "fgCompositedByOverlay": true,
-              "inkBBox": {
-                "x": 3,
-                "y": 6,
-                "w": 110,
-                "h": 47
-              },
-              "bgPixelShare": 0.982,
-              "pixelClusters": [
-                {
-                  "r": 244,
-                  "g": 235,
-                  "b": 217,
-                  "share": 0.982
-                }
-              ],
-              "opacity": 0.766,
-              "at": 11.25,
-              "reason": "chưa kết luận: phần tử đang mờ (opacity 0.766)"
-            },
-            {
-              "selector": "span.cw",
-              "index": 128,
-              "text": "đình",
-              "ratio": 1.59,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(196, 188, 171)",
-              "bg": "rgb(244, 235, 216)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 1,
-              "bgPixel": "rgb(244, 235, 216)",
-              "fgPixel": "rgb(196, 188, 171)",
-              "fgPixelShare": 1,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 3,
-                "y": 9,
-                "w": 92,
-                "h": 34
-              },
-              "bgPixelShare": 1,
-              "pixelClusters": [
-                {
-                  "r": 244,
-                  "g": 235,
-                  "b": 216,
-                  "share": 1
-                }
-              ],
-              "opacity": 0.338,
-              "at": 11.25,
-              "reason": "chưa kết luận: phần tử đang mờ (opacity 0.338)"
-            },
-            {
-              "selector": "span.cw",
-              "index": 129,
-              "text": "sạch.",
-              "ratio": 1.59,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(196, 188, 171)",
-              "bg": "rgb(244, 235, 216)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 1,
-              "bgPixel": "rgb(244, 235, 216)",
-              "fgPixel": "rgb(196, 188, 171)",
-              "fgPixelShare": 1,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 3,
-                "y": 12,
-                "w": 110,
-                "h": 38
-              },
-              "bgPixelShare": 1,
-              "pixelClusters": [
-                {
-                  "r": 244,
-                  "g": 235,
-                  "b": 216,
-                  "share": 1
-                }
-              ],
-              "opacity": 0.338,
-              "at": 11.25,
-              "reason": "chưa kết luận: phần tử đang mờ (opacity 0.338)"
-            },
-            {
-              "selector": "span.cw",
-              "index": 137,
-              "text": "chất",
-              "ratio": 2.5,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(131, 94, 85)",
-              "bg": "rgb(180, 171, 155)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 2,
-              "bgPixel": "rgb(180, 171, 155)",
-              "fgPixel": "rgb(131, 94, 85)",
-              "fgPixelShare": 0.993,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 21,
-                "y": 4,
-                "w": 76,
-                "h": 38
-              },
-              "bgPixelShare": 0.774,
-              "pixelClusters": [
-                {
-                  "r": 180,
-                  "g": 171,
-                  "b": 155,
-                  "share": 0.774
-                },
-                {
-                  "r": 228,
-                  "g": 220,
-                  "b": 202,
-                  "share": 0.209
-                }
-              ],
-              "opacity": 0.373,
-              "at": 14.45,
-              "reason": "chưa kết luận: phần tử đang mờ (opacity 0.373)"
-            }
-          ],
+          "measured": 65,
+          "skipped": 14,
+          "coverageMiss": 0,
+          "unmeasuredTotal": 0,
+          "unmeasured": [],
           "violationsTotal": 0,
           "bgSources": {
-            "pixel-plate": 59,
+            "pixel-plate": 56,
             "paint-stack": 9
           },
           "violations": [],
@@ -12695,165 +11552,14 @@
         },
         "styled": {
           "samples": 79,
-          "measured": 68,
-          "skipped": 11,
-          "coverageMiss": 0.05063291139240506,
-          "unmeasuredTotal": 4,
-          "unmeasured": [
-            {
-              "selector": "span.cw",
-              "index": 120,
-              "text": "đồng",
-              "ratio": 1.97,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(122, 37, 21)",
-              "bg": "rgb(11, 11, 11)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 1,
-              "bgPixel": "rgb(11, 11, 11)",
-              "fgPixel": "rgb(122, 37, 21)",
-              "fgPixelShare": 0.464,
-              "fgCompositedByOverlay": true,
-              "inkBBox": {
-                "x": 2,
-                "y": 6,
-                "w": 111,
-                "h": 47
-              },
-              "bgPixelShare": 0.982,
-              "pixelClusters": [
-                {
-                  "r": 11,
-                  "g": 11,
-                  "b": 11,
-                  "share": 0.982
-                }
-              ],
-              "opacity": 0.766,
-              "at": 11.25,
-              "reason": "chưa kết luận: phần tử đang mờ (opacity 0.766)"
-            },
-            {
-              "selector": "span.cw",
-              "index": 128,
-              "text": "đình",
-              "ratio": 2,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(68, 67, 68)",
-              "bg": "rgb(11, 11, 12)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 1,
-              "bgPixel": "rgb(11, 11, 12)",
-              "fgPixel": "rgb(68, 67, 68)",
-              "fgPixelShare": 0.999,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 2,
-                "y": 9,
-                "w": 93,
-                "h": 34
-              },
-              "bgPixelShare": 1,
-              "pixelClusters": [
-                {
-                  "r": 11,
-                  "g": 11,
-                  "b": 12,
-                  "share": 1
-                }
-              ],
-              "opacity": 0.338,
-              "at": 11.25,
-              "reason": "chưa kết luận: phần tử đang mờ (opacity 0.338)"
-            },
-            {
-              "selector": "span.cw",
-              "index": 129,
-              "text": "sạch.",
-              "ratio": 2,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(68, 67, 68)",
-              "bg": "rgb(11, 11, 12)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 1,
-              "bgPixel": "rgb(11, 11, 12)",
-              "fgPixel": "rgb(68, 67, 68)",
-              "fgPixelShare": 1,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 3,
-                "y": 11,
-                "w": 110,
-                "h": 39
-              },
-              "bgPixelShare": 1,
-              "pixelClusters": [
-                {
-                  "r": 11,
-                  "g": 11,
-                  "b": 12,
-                  "share": 1
-                }
-              ],
-              "opacity": 0.338,
-              "at": 11.25,
-              "reason": "chưa kết luận: phần tử đang mờ (opacity 0.338)"
-            },
-            {
-              "selector": "span.cw",
-              "index": 137,
-              "text": "chất",
-              "ratio": 1.58,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(97, 32, 18)",
-              "bg": "rgb(18, 14, 10)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 2,
-              "bgPixel": "rgb(18, 14, 10)",
-              "fgPixel": "rgb(97, 32, 18)",
-              "fgPixelShare": 0.999,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 21,
-                "y": 4,
-                "w": 76,
-                "h": 38
-              },
-              "bgPixelShare": 0.774,
-              "pixelClusters": [
-                {
-                  "r": 18,
-                  "g": 14,
-                  "b": 10,
-                  "share": 0.774
-                },
-                {
-                  "r": 12,
-                  "g": 11,
-                  "b": 11,
-                  "share": 0.209
-                }
-              ],
-              "opacity": 0.373,
-              "at": 14.45,
-              "reason": "chưa kết luận: phần tử đang mờ (opacity 0.373)"
-            }
-          ],
+          "measured": 65,
+          "skipped": 14,
+          "coverageMiss": 0,
+          "unmeasuredTotal": 0,
+          "unmeasured": [],
           "violationsTotal": 0,
           "bgSources": {
-            "pixel-plate": 59,
+            "pixel-plate": 56,
             "paint-stack": 9
           },
           "violations": [],
@@ -12862,8 +11568,8 @@
         "introduced": [],
         "preexisting": [],
         "collapsed": false,
-        "coverageMiss": 0.051,
-        "coverageBlocked": true
+        "coverageMiss": 0,
+        "coverageBlocked": false
       },
       "styleRoles": {
         "bgVar": "paper",
@@ -15166,18 +13872,17 @@
     {
       "kit": "so-sanh-suc-manh-giua-gemini",
       "styleId": "midnight-launch",
-      "verdict": "UNMEASURED",
-      "reason": "độ phủ phép đo chữ chỉ 40/56 mẫu (5% chưa đo được > 5%) — không được coi là đạt",
+      "verdict": "PASS",
       "counts": {
         "baseline": 0,
         "styled": 0,
         "entriesBaseline": 16,
         "entriesStyled": 16,
         "stuck": 0,
-        "textMeasured": 40,
-        "textUnmeasured": 3,
+        "textMeasured": 34,
+        "textUnmeasured": 0,
         "textViolations": 0,
-        "textCoverageMiss": 0.054,
+        "textCoverageMiss": 0,
         "vanished": 0,
         "textIntroduced": 0,
         "textPreexisting": 0
@@ -15237,178 +13942,46 @@
       "text": {
         "baseline": {
           "samples": 56,
-          "measured": 40,
-          "skipped": 16,
-          "coverageMiss": 0.10714285714285714,
-          "unmeasuredTotal": 6,
+          "measured": 34,
+          "skipped": 22,
+          "coverageMiss": 0.03571428571428571,
+          "unmeasuredTotal": 2,
           "unmeasured": [
             {
-              "selector": "div.tb-box.tb-sub",
-              "index": 10,
-              "text": "Tóm tắt nhanh",
-              "ratio": 2.13,
+              "selector": "div.tb-box.tb-seg-title",
+              "index": 62,
+              "text": "Chi tiết",
+              "ratio": 1.07,
               "large": true,
               "threshold": 3,
               "paint": "-webkit-text-fill-color",
               "fontPx": null,
-              "fg": "rgb(145, 150, 156)",
-              "bg": "rgb(217, 218, 220)",
+              "fg": "rgb(250, 250, 250)",
+              "bg": "rgb(242, 242, 242)",
               "bgSource": "pixel-plate",
               "bgPoints": 2,
-              "bgPixel": "rgb(217, 218, 220)",
-              "fgPixel": "rgb(145, 150, 156)",
-              "fgPixelShare": 0.964,
+              "bgPixel": "rgb(242, 242, 242)",
+              "fgPixel": "rgb(250, 250, 250)",
+              "fgPixelShare": 1,
               "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 7,
-                "y": 7,
-                "w": 288,
-                "h": 35
-              },
-              "bgPixelShare": 0.074,
+              "bgPixelShare": 0.933,
               "pixelClusters": [
                 {
                   "r": 242,
                   "g": 242,
                   "b": 242,
-                  "share": 0.925
-                },
-                {
-                  "r": 217,
-                  "g": 218,
-                  "b": 220,
-                  "share": 0.074
-                }
-              ],
-              "opacity": 0.762,
-              "at": 1.616,
-              "reason": "chưa kết luận: phần tử đang mờ (opacity 0.762)"
-            },
-            {
-              "selector": "b",
-              "index": 22,
-              "text": "Bước 2",
-              "ratio": 2,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(162, 166, 171)",
-              "bg": "rgb(232, 232, 234)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 2,
-              "bgPixel": "rgb(232, 232, 234)",
-              "fgPixel": "rgb(162, 166, 171)",
-              "fgPixelShare": 0.894,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 3,
-                "y": 11,
-                "w": 149,
-                "h": 33
-              },
-              "bgPixelShare": 0.071,
-              "pixelClusters": [
-                {
-                  "r": 247,
-                  "g": 247,
-                  "b": 247,
-                  "share": 0.928
-                },
-                {
-                  "r": 232,
-                  "g": 232,
-                  "b": 234,
-                  "share": 0.071
-                }
-              ],
-              "opacity": 0.39,
-              "at": 3.75,
-              "reason": "chưa kết luận: phần tử đang mờ (opacity 0.39)"
-            },
-            {
-              "selector": "span.seg-txt",
-              "index": 37,
-              "text": "Một ví dụ dễ thấy.",
-              "ratio": 1.09,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(238, 201, 201)",
-              "bg": "rgb(217, 219, 220)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 2,
-              "bgPixel": "rgb(217, 219, 220)",
-              "fgPixel": "rgb(238, 201, 201)",
-              "fgPixelShare": 0.981,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 2,
-                "y": 2,
-                "w": 250,
-                "h": 26
-              },
-              "bgPixelShare": 0.096,
-              "pixelClusters": [
-                {
-                  "r": 242,
-                  "g": 242,
-                  "b": 242,
-                  "share": 0.901
+                  "share": 0.933
                 },
                 {
                   "r": 217,
                   "g": 219,
                   "b": 220,
-                  "share": 0.096
+                  "share": 0.066
                 }
               ],
-              "opacity": 0.243,
-              "at": 5.938,
-              "reason": "chưa kết luận: phần tử đang mờ (opacity 0.243)"
-            },
-            {
-              "selector": "div.tb-box.tb-question",
-              "index": 52,
-              "text": "Bạn đã thử chưa?",
-              "ratio": 1.51,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(176, 179, 183)",
-              "bg": "rgb(217, 219, 220)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 2,
-              "bgPixel": "rgb(217, 219, 220)",
-              "fgPixel": "rgb(176, 179, 183)",
-              "fgPixelShare": 0.922,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 8,
-                "y": 15,
-                "w": 723,
-                "h": 66
-              },
-              "bgPixelShare": 0.075,
-              "pixelClusters": [
-                {
-                  "r": 242,
-                  "g": 242,
-                  "b": 242,
-                  "share": 0.924
-                },
-                {
-                  "r": 217,
-                  "g": 219,
-                  "b": 220,
-                  "share": 0.075
-                }
-              ],
-              "opacity": 0.324,
-              "at": 7.5,
-              "reason": "chưa kết luận: phần tử đang mờ (opacity 0.324)"
+              "opacity": 0.023,
+              "at": 10.296,
+              "reason": "chưa kết luận: phần tử đang mờ (opacity 0.023)"
             },
             {
               "selector": "span.seg-txt",
@@ -15445,53 +14018,11 @@
               "opacity": 0.023,
               "at": 10.296,
               "reason": "chưa kết luận: phần tử đang mờ (opacity 0.023)"
-            },
-            {
-              "selector": "div#wordmark",
-              "index": 90,
-              "text": "AgentVid",
-              "ratio": 2.07,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(68, 170, 117)",
-              "bg": "rgb(217, 218, 220)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 2,
-              "bgPixel": "rgb(217, 218, 220)",
-              "fgPixel": "rgb(68, 170, 117)",
-              "fgPixelShare": 0.934,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 5,
-                "y": 7,
-                "w": 207,
-                "h": 40
-              },
-              "bgPixelShare": 0.037,
-              "pixelClusters": [
-                {
-                  "r": 242,
-                  "g": 242,
-                  "b": 242,
-                  "share": 0.963
-                },
-                {
-                  "r": 217,
-                  "g": 218,
-                  "b": 220,
-                  "share": 0.037
-                }
-              ],
-              "opacity": 0.822,
-              "at": 0.459,
-              "reason": "chưa kết luận: phần tử đang mờ (opacity 0.822)"
             }
           ],
           "violationsTotal": 10,
           "bgSources": {
-            "pixel-plate": 40
+            "pixel-plate": 34
           },
           "violations": [
             {
@@ -15949,141 +14480,14 @@
         },
         "styled": {
           "samples": 56,
-          "measured": 40,
-          "skipped": 16,
-          "coverageMiss": 0.05357142857142857,
-          "unmeasuredTotal": 3,
-          "unmeasured": [
-            {
-              "selector": "b",
-              "index": 22,
-              "text": "Bước 2",
-              "ratio": 2.7,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(101, 101, 102)",
-              "bg": "rgb(35, 35, 36)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 2,
-              "bgPixel": "rgb(35, 35, 36)",
-              "fgPixel": "rgb(101, 101, 102)",
-              "fgPixelShare": 0.894,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 2,
-                "y": 11,
-                "w": 150,
-                "h": 33
-              },
-              "bgPixelShare": 0.071,
-              "pixelClusters": [
-                {
-                  "r": 17,
-                  "g": 17,
-                  "b": 19,
-                  "share": 0.928
-                },
-                {
-                  "r": 35,
-                  "g": 35,
-                  "b": 36,
-                  "share": 0.071
-                }
-              ],
-              "opacity": 0.39,
-              "at": 3.75,
-              "reason": "chưa kết luận: phần tử đang mờ (opacity 0.39)"
-            },
-            {
-              "selector": "span.seg-txt",
-              "index": 37,
-              "text": "Một ví dụ dễ thấy.",
-              "ratio": 1.02,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(62, 25, 26)",
-              "bg": "rgb(38, 38, 39)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 2,
-              "bgPixel": "rgb(38, 38, 39)",
-              "fgPixel": "rgb(62, 25, 26)",
-              "fgPixelShare": 0.977,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 2,
-                "y": 2,
-                "w": 250,
-                "h": 26
-              },
-              "bgPixelShare": 0.096,
-              "pixelClusters": [
-                {
-                  "r": 10,
-                  "g": 10,
-                  "b": 11,
-                  "share": 0.901
-                },
-                {
-                  "r": 38,
-                  "g": 38,
-                  "b": 39,
-                  "share": 0.096
-                }
-              ],
-              "opacity": 0.243,
-              "at": 5.938,
-              "reason": "chưa kết luận: phần tử đang mờ (opacity 0.243)"
-            },
-            {
-              "selector": "div.tb-box.tb-question",
-              "index": 52,
-              "text": "Bạn đã thử chưa?",
-              "ratio": 2.03,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(85, 85, 86)",
-              "bg": "rgb(38, 38, 39)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 2,
-              "bgPixel": "rgb(38, 38, 39)",
-              "fgPixel": "rgb(85, 85, 86)",
-              "fgPixelShare": 0.921,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 8,
-                "y": 15,
-                "w": 723,
-                "h": 66
-              },
-              "bgPixelShare": 0.075,
-              "pixelClusters": [
-                {
-                  "r": 10,
-                  "g": 10,
-                  "b": 11,
-                  "share": 0.924
-                },
-                {
-                  "r": 38,
-                  "g": 38,
-                  "b": 39,
-                  "share": 0.075
-                }
-              ],
-              "opacity": 0.324,
-              "at": 7.5,
-              "reason": "chưa kết luận: phần tử đang mờ (opacity 0.324)"
-            }
-          ],
+          "measured": 34,
+          "skipped": 22,
+          "coverageMiss": 0,
+          "unmeasuredTotal": 0,
+          "unmeasured": [],
           "violationsTotal": 0,
           "bgSources": {
-            "pixel-plate": 40
+            "pixel-plate": 34
           },
           "violations": [],
           "worst": null
@@ -16091,8 +14495,8 @@
         "introduced": [],
         "preexisting": [],
         "collapsed": false,
-        "coverageMiss": 0.054,
-        "coverageBlocked": true
+        "coverageMiss": 0,
+        "coverageBlocked": false
       },
       "styleRoles": {
         "bgVar": "paper",
@@ -16340,18 +14744,18 @@
                 "w": 165,
                 "h": 42
               },
-              "bgPixelShare": 0.674,
+              "bgPixelShare": 0.675,
               "pixelClusters": [
                 {
                   "r": 21,
                   "g": 37,
                   "b": 35,
-                  "share": 0.674
+                  "share": 0.675
                 },
                 {
                   "r": 17,
                   "g": 29,
-                  "b": 29,
+                  "b": 30,
                   "share": 0.292
                 },
                 {
@@ -19293,7 +17697,7 @@
                   "r": 255,
                   "g": 246,
                   "b": 229,
-                  "share": 0.933
+                  "share": 0.932
                 },
                 {
                   "r": 245,
@@ -19305,7 +17709,7 @@
                   "r": 251,
                   "g": 241,
                   "b": 222,
-                  "share": 0.024
+                  "share": 0.027
                 }
               ],
               "overlayCoverage": 0,
@@ -21910,19 +20314,18 @@
     {
       "kit": "dau-lac-nguyen-chat-duoc-khep",
       "styleId": "mono-changelog",
-      "verdict": "VANISHED",
-      "reason": "đo bị mù cấp phần tử: 1/20 phần tử đo được ở lần gốc BIẾN MẤT sau khi áp Style (thường do color-mix() bị hyperframes bỏ qua)",
+      "verdict": "PASS",
       "counts": {
         "baseline": 0,
         "styled": 0,
         "entriesBaseline": 20,
-        "entriesStyled": 19,
+        "entriesStyled": 20,
         "stuck": 0,
         "textMeasured": 69,
         "textUnmeasured": 0,
         "textViolations": 0,
         "textCoverageMiss": 0,
-        "vanished": 1,
+        "vanished": 0,
         "textIntroduced": 0,
         "textPreexisting": 0
       },
@@ -21939,18 +20342,7 @@
       "introduced": [],
       "preexisting": [],
       "styledViolations": [],
-      "vanished": [
-        {
-          "time": 3.75,
-          "selector": "div.jl-top",
-          "text": "NHÀ VƯỜN",
-          "ratio": 11.64,
-          "wcagAA": true,
-          "large": true,
-          "fg": "rgb(58,48,38)",
-          "bg": "rgb(251,243,223)"
-        }
-      ],
+      "vanished": [],
       "appeared": [],
       "captionWarnings": [
         {
@@ -22164,7 +20556,7 @@
             "paper": 2
           },
           "fg": {
-            "ink": 9
+            "ink": 10
           }
         }
       },
@@ -22678,7 +21070,7 @@
                   "r": 182,
                   "g": 139,
                   "b": 5,
-                  "share": 0.095
+                  "share": 0.097
                 },
                 {
                   "r": 230,
@@ -22695,13 +21087,13 @@
                 {
                   "r": 171,
                   "g": 133,
-                  "b": 5,
-                  "share": 0.068
+                  "b": 4,
+                  "share": 0.069
                 },
                 {
                   "r": 153,
                   "g": 118,
-                  "b": 6,
+                  "b": 5,
                   "share": 0.055
                 },
                 {
@@ -22714,24 +21106,24 @@
                   "r": 227,
                   "g": 172,
                   "b": 4,
-                  "share": 0.035
+                  "share": 0.037
                 },
                 {
                   "r": 164,
                   "g": 124,
                   "b": 4,
-                  "share": 0.035
+                  "share": 0.034
                 },
                 {
                   "r": 244,
                   "g": 186,
-                  "b": 4,
+                  "b": 3,
                   "share": 0.031
                 },
                 {
                   "r": 205,
                   "g": 162,
-                  "b": 5,
+                  "b": 4,
                   "share": 0.028
                 },
                 {
@@ -22867,7 +21259,7 @@
                 "r": 182,
                 "g": 139,
                 "b": 5,
-                "share": 0.095
+                "share": 0.097
               },
               {
                 "r": 230,
@@ -22884,13 +21276,13 @@
               {
                 "r": 171,
                 "g": 133,
-                "b": 5,
-                "share": 0.068
+                "b": 4,
+                "share": 0.069
               },
               {
                 "r": 153,
                 "g": 118,
-                "b": 6,
+                "b": 5,
                 "share": 0.055
               },
               {
@@ -22903,24 +21295,24 @@
                 "r": 227,
                 "g": 172,
                 "b": 4,
-                "share": 0.035
+                "share": 0.037
               },
               {
                 "r": 164,
                 "g": 124,
                 "b": 4,
-                "share": 0.035
+                "share": 0.034
               },
               {
                 "r": 244,
                 "g": 186,
-                "b": 4,
+                "b": 3,
                 "share": 0.031
               },
               {
                 "r": 205,
                 "g": 162,
-                "b": 5,
+                "b": 4,
                 "share": 0.028
               },
               {
@@ -23145,7 +21537,7 @@
           "unmeasured": [
             {
               "selector": "div.title-text",
-              "index": 230,
+              "index": 226,
               "text": "Hiểu nôm na",
               "ratio": 1.36,
               "large": true,
@@ -23205,7 +21597,7 @@
             },
             {
               "selector": "div.badge",
-              "index": 231,
+              "index": 227,
               "text": "6/7",
               "ratio": 1.42,
               "large": true,
@@ -23338,19 +21730,19 @@
                 "w": 48,
                 "h": 25
               },
-              "bgPixelShare": 0.642,
+              "bgPixelShare": 0.643,
               "pixelClusters": [
                 {
                   "r": 238,
                   "g": 234,
                   "b": 222,
-                  "share": 0.642
+                  "share": 0.643
                 },
                 {
                   "r": 241,
                   "g": 236,
                   "b": 225,
-                  "share": 0.225
+                  "share": 0.227
                 },
                 {
                   "r": 241,
@@ -23362,7 +21754,7 @@
                   "r": 239,
                   "g": 235,
                   "b": 224,
-                  "share": 0.049
+                  "share": 0.046
                 }
               ],
               "opacity": 0.297,
@@ -25837,7 +24229,7 @@
     {
       "kit": "kit-documentary",
       "styleId": "mono-changelog",
-      "verdict": "ALREADY-BROKEN",
+      "verdict": "PASS",
       "counts": {
         "baseline": 0,
         "styled": 0,
@@ -25846,11 +24238,11 @@
         "stuck": 0,
         "textMeasured": 125,
         "textUnmeasured": 0,
-        "textViolations": 2,
+        "textViolations": 0,
         "textCoverageMiss": 0,
         "vanished": 0,
         "textIntroduced": 0,
-        "textPreexisting": 2
+        "textPreexisting": 0
       },
       "worst": {
         "time": 144,
@@ -25891,398 +24283,12 @@
           "coverageMiss": 0,
           "unmeasuredTotal": 0,
           "unmeasured": [],
-          "violationsTotal": 3,
+          "violationsTotal": 0,
           "bgSources": {
             "pixel-plate": 125
           },
-          "violations": [
-            {
-              "selector": "div",
-              "index": 24,
-              "text": "TÀU",
-              "ratio": 2.02,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(255, 253, 247)",
-              "bg": "rgb(183, 180, 180)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 11,
-              "bgPixel": "rgb(183, 180, 180)",
-              "fgPixel": "rgb(255, 253, 247)",
-              "fgPixelShare": 0.424,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 5,
-                "y": 8,
-                "w": 109,
-                "h": 64
-              },
-              "bgPixelShare": 0.04,
-              "pixelClusters": [
-                {
-                  "r": 169,
-                  "g": 166,
-                  "b": 167,
-                  "share": 0.167
-                },
-                {
-                  "r": 154,
-                  "g": 150,
-                  "b": 151,
-                  "share": 0.144
-                },
-                {
-                  "r": 138,
-                  "g": 134,
-                  "b": 135,
-                  "share": 0.124
-                },
-                {
-                  "r": 122,
-                  "g": 118,
-                  "b": 119,
-                  "share": 0.093
-                },
-                {
-                  "r": 106,
-                  "g": 102,
-                  "b": 103,
-                  "share": 0.064
-                },
-                {
-                  "r": 183,
-                  "g": 180,
-                  "b": 180,
-                  "share": 0.04
-                },
-                {
-                  "r": 90,
-                  "g": 86,
-                  "b": 87,
-                  "share": 0.033
-                },
-                {
-                  "r": 146,
-                  "g": 141,
-                  "b": 140,
-                  "share": 0.029
-                },
-                {
-                  "r": 161,
-                  "g": 157,
-                  "b": 157,
-                  "share": 0.027
-                },
-                {
-                  "r": 130,
-                  "g": 124,
-                  "b": 124,
-                  "share": 0.025
-                },
-                {
-                  "r": 114,
-                  "g": 108,
-                  "b": 107,
-                  "share": 0.025
-                }
-              ],
-              "opacity": 1,
-              "at": 11.805
-            },
-            {
-              "selector": "div",
-              "index": 40,
-              "text": "BÊN",
-              "ratio": 2.92,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(255, 253, 247)",
-              "bg": "rgb(149, 150, 148)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 11,
-              "bgPixel": "rgb(149, 150, 148)",
-              "fgPixel": "rgb(255, 253, 247)",
-              "fgPixelShare": 0.557,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 4,
-                "y": 8,
-                "w": 113,
-                "h": 60
-              },
-              "bgPixelShare": 0.026,
-              "pixelClusters": [
-                {
-                  "r": 7,
-                  "g": 7,
-                  "b": 5,
-                  "share": 0.316
-                },
-                {
-                  "r": 135,
-                  "g": 136,
-                  "b": 133,
-                  "share": 0.142
-                },
-                {
-                  "r": 39,
-                  "g": 51,
-                  "b": 59,
-                  "share": 0.074
-                },
-                {
-                  "r": 122,
-                  "g": 123,
-                  "b": 122,
-                  "share": 0.055
-                },
-                {
-                  "r": 58,
-                  "g": 57,
-                  "b": 53,
-                  "share": 0.041
-                },
-                {
-                  "r": 70,
-                  "g": 68,
-                  "b": 60,
-                  "share": 0.04
-                },
-                {
-                  "r": 74,
-                  "g": 74,
-                  "b": 69,
-                  "share": 0.035
-                },
-                {
-                  "r": 23,
-                  "g": 24,
-                  "b": 22,
-                  "share": 0.03
-                },
-                {
-                  "r": 149,
-                  "g": 150,
-                  "b": 148,
-                  "share": 0.026
-                },
-                {
-                  "r": 130,
-                  "g": 130,
-                  "b": 125,
-                  "share": 0.024
-                },
-                {
-                  "r": 40,
-                  "g": 40,
-                  "b": 37,
-                  "share": 0.021
-                }
-              ],
-              "opacity": 1,
-              "at": 21.67
-            },
-            {
-              "selector": "div",
-              "index": 41,
-              "text": "LAN",
-              "ratio": 2.84,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(255, 253, 247)",
-              "bg": "rgb(153, 152, 147)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 12,
-              "bgPixel": "rgb(153, 152, 147)",
-              "fgPixel": "rgb(255, 253, 247)",
-              "fgPixelShare": 0.746,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 4,
-                "y": 17,
-                "w": 116,
-                "h": 48
-              },
-              "bgPixelShare": 0.021,
-              "pixelClusters": [
-                {
-                  "r": 9,
-                  "g": 7,
-                  "b": 2,
-                  "share": 0.302
-                },
-                {
-                  "r": 72,
-                  "g": 69,
-                  "b": 55,
-                  "share": 0.101
-                },
-                {
-                  "r": 138,
-                  "g": 137,
-                  "b": 133,
-                  "share": 0.062
-                },
-                {
-                  "r": 23,
-                  "g": 20,
-                  "b": 10,
-                  "share": 0.054
-                },
-                {
-                  "r": 88,
-                  "g": 85,
-                  "b": 71,
-                  "share": 0.042
-                },
-                {
-                  "r": 56,
-                  "g": 54,
-                  "b": 42,
-                  "share": 0.039
-                },
-                {
-                  "r": 39,
-                  "g": 36,
-                  "b": 25,
-                  "share": 0.037
-                },
-                {
-                  "r": 148,
-                  "g": 147,
-                  "b": 140,
-                  "share": 0.037
-                },
-                {
-                  "r": 17,
-                  "g": 13,
-                  "b": 6,
-                  "share": 0.035
-                },
-                {
-                  "r": 27,
-                  "g": 25,
-                  "b": 19,
-                  "share": 0.022
-                },
-                {
-                  "r": 103,
-                  "g": 100,
-                  "b": 89,
-                  "share": 0.022
-                },
-                {
-                  "r": 153,
-                  "g": 152,
-                  "b": 147,
-                  "share": 0.021
-                }
-              ],
-              "opacity": 1,
-              "at": 21.67
-            }
-          ],
-          "worst": {
-            "selector": "div",
-            "index": 24,
-            "text": "TÀU",
-            "ratio": 2.02,
-            "large": true,
-            "threshold": 3,
-            "paint": "-webkit-text-fill-color",
-            "fontPx": null,
-            "fg": "rgb(255, 253, 247)",
-            "bg": "rgb(183, 180, 180)",
-            "bgSource": "pixel-plate",
-            "bgPoints": 11,
-            "bgPixel": "rgb(183, 180, 180)",
-            "fgPixel": "rgb(255, 253, 247)",
-            "fgPixelShare": 0.424,
-            "fgCompositedByOverlay": false,
-            "inkBBox": {
-              "x": 5,
-              "y": 8,
-              "w": 109,
-              "h": 64
-            },
-            "bgPixelShare": 0.04,
-            "pixelClusters": [
-              {
-                "r": 169,
-                "g": 166,
-                "b": 167,
-                "share": 0.167
-              },
-              {
-                "r": 154,
-                "g": 150,
-                "b": 151,
-                "share": 0.144
-              },
-              {
-                "r": 138,
-                "g": 134,
-                "b": 135,
-                "share": 0.124
-              },
-              {
-                "r": 122,
-                "g": 118,
-                "b": 119,
-                "share": 0.093
-              },
-              {
-                "r": 106,
-                "g": 102,
-                "b": 103,
-                "share": 0.064
-              },
-              {
-                "r": 183,
-                "g": 180,
-                "b": 180,
-                "share": 0.04
-              },
-              {
-                "r": 90,
-                "g": 86,
-                "b": 87,
-                "share": 0.033
-              },
-              {
-                "r": 146,
-                "g": 141,
-                "b": 140,
-                "share": 0.029
-              },
-              {
-                "r": 161,
-                "g": 157,
-                "b": 157,
-                "share": 0.027
-              },
-              {
-                "r": 130,
-                "g": 124,
-                "b": 124,
-                "share": 0.025
-              },
-              {
-                "r": 114,
-                "g": 108,
-                "b": 107,
-                "share": 0.025
-              }
-            ],
-            "opacity": 1,
-            "at": 11.805
-          }
+          "violations": [],
+          "worst": null
         },
         "styled": {
           "samples": 129,
@@ -26291,509 +24297,15 @@
           "coverageMiss": 0,
           "unmeasuredTotal": 0,
           "unmeasured": [],
-          "violationsTotal": 2,
+          "violationsTotal": 0,
           "bgSources": {
             "pixel-plate": 125
           },
-          "violations": [
-            {
-              "selector": "div",
-              "index": 24,
-              "text": "TÀU",
-              "ratio": 2.03,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(255, 253, 247)",
-              "bg": "rgb(182, 180, 180)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 11,
-              "bgPixel": "rgb(182, 180, 180)",
-              "fgPixel": "rgb(255, 253, 247)",
-              "fgPixelShare": 0.371,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 5,
-                "y": 9,
-                "w": 109,
-                "h": 63
-              },
-              "bgPixelShare": 0.03,
-              "pixelClusters": [
-                {
-                  "r": 169,
-                  "g": 166,
-                  "b": 167,
-                  "share": 0.16
-                },
-                {
-                  "r": 154,
-                  "g": 150,
-                  "b": 151,
-                  "share": 0.15
-                },
-                {
-                  "r": 138,
-                  "g": 134,
-                  "b": 136,
-                  "share": 0.141
-                },
-                {
-                  "r": 122,
-                  "g": 118,
-                  "b": 119,
-                  "share": 0.095
-                },
-                {
-                  "r": 106,
-                  "g": 102,
-                  "b": 103,
-                  "share": 0.068
-                },
-                {
-                  "r": 90,
-                  "g": 86,
-                  "b": 88,
-                  "share": 0.033
-                },
-                {
-                  "r": 182,
-                  "g": 180,
-                  "b": 180,
-                  "share": 0.03
-                },
-                {
-                  "r": 161,
-                  "g": 157,
-                  "b": 157,
-                  "share": 0.027
-                },
-                {
-                  "r": 145,
-                  "g": 141,
-                  "b": 140,
-                  "share": 0.026
-                },
-                {
-                  "r": 130,
-                  "g": 124,
-                  "b": 124,
-                  "share": 0.024
-                },
-                {
-                  "r": 115,
-                  "g": 107,
-                  "b": 107,
-                  "share": 0.024
-                }
-              ],
-              "opacity": 1,
-              "at": 11.805
-            },
-            {
-              "selector": "div",
-              "index": 41,
-              "text": "LAN",
-              "ratio": 1.01,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(21, 19, 17)",
-              "bg": "rgb(23, 20, 10)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 12,
-              "bgPixel": "rgb(23, 20, 10)",
-              "fgPixel": "rgb(21, 19, 17)",
-              "fgPixelShare": 0.282,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 1,
-                "y": 0,
-                "w": 121,
-                "h": 72
-              },
-              "bgPixelShare": 0.054,
-              "pixelClusters": [
-                {
-                  "r": 9,
-                  "g": 7,
-                  "b": 2,
-                  "share": 0.302
-                },
-                {
-                  "r": 72,
-                  "g": 69,
-                  "b": 55,
-                  "share": 0.101
-                },
-                {
-                  "r": 138,
-                  "g": 137,
-                  "b": 133,
-                  "share": 0.062
-                },
-                {
-                  "r": 23,
-                  "g": 20,
-                  "b": 10,
-                  "share": 0.054
-                },
-                {
-                  "r": 88,
-                  "g": 85,
-                  "b": 71,
-                  "share": 0.042
-                },
-                {
-                  "r": 56,
-                  "g": 54,
-                  "b": 42,
-                  "share": 0.039
-                },
-                {
-                  "r": 39,
-                  "g": 36,
-                  "b": 25,
-                  "share": 0.037
-                },
-                {
-                  "r": 148,
-                  "g": 147,
-                  "b": 140,
-                  "share": 0.037
-                },
-                {
-                  "r": 17,
-                  "g": 13,
-                  "b": 6,
-                  "share": 0.035
-                },
-                {
-                  "r": 27,
-                  "g": 25,
-                  "b": 19,
-                  "share": 0.022
-                },
-                {
-                  "r": 103,
-                  "g": 100,
-                  "b": 89,
-                  "share": 0.022
-                },
-                {
-                  "r": 153,
-                  "g": 152,
-                  "b": 147,
-                  "share": 0.021
-                }
-              ],
-              "opacity": 1,
-              "at": 21.67
-            }
-          ],
-          "worst": {
-            "selector": "div",
-            "index": 41,
-            "text": "LAN",
-            "ratio": 1.01,
-            "large": true,
-            "threshold": 3,
-            "paint": "-webkit-text-fill-color",
-            "fontPx": null,
-            "fg": "rgb(21, 19, 17)",
-            "bg": "rgb(23, 20, 10)",
-            "bgSource": "pixel-plate",
-            "bgPoints": 12,
-            "bgPixel": "rgb(23, 20, 10)",
-            "fgPixel": "rgb(21, 19, 17)",
-            "fgPixelShare": 0.282,
-            "fgCompositedByOverlay": false,
-            "inkBBox": {
-              "x": 1,
-              "y": 0,
-              "w": 121,
-              "h": 72
-            },
-            "bgPixelShare": 0.054,
-            "pixelClusters": [
-              {
-                "r": 9,
-                "g": 7,
-                "b": 2,
-                "share": 0.302
-              },
-              {
-                "r": 72,
-                "g": 69,
-                "b": 55,
-                "share": 0.101
-              },
-              {
-                "r": 138,
-                "g": 137,
-                "b": 133,
-                "share": 0.062
-              },
-              {
-                "r": 23,
-                "g": 20,
-                "b": 10,
-                "share": 0.054
-              },
-              {
-                "r": 88,
-                "g": 85,
-                "b": 71,
-                "share": 0.042
-              },
-              {
-                "r": 56,
-                "g": 54,
-                "b": 42,
-                "share": 0.039
-              },
-              {
-                "r": 39,
-                "g": 36,
-                "b": 25,
-                "share": 0.037
-              },
-              {
-                "r": 148,
-                "g": 147,
-                "b": 140,
-                "share": 0.037
-              },
-              {
-                "r": 17,
-                "g": 13,
-                "b": 6,
-                "share": 0.035
-              },
-              {
-                "r": 27,
-                "g": 25,
-                "b": 19,
-                "share": 0.022
-              },
-              {
-                "r": 103,
-                "g": 100,
-                "b": 89,
-                "share": 0.022
-              },
-              {
-                "r": 153,
-                "g": 152,
-                "b": 147,
-                "share": 0.021
-              }
-            ],
-            "opacity": 1,
-            "at": 21.67
-          }
+          "violations": [],
+          "worst": null
         },
         "introduced": [],
-        "preexisting": [
-          {
-            "selector": "div",
-            "index": 24,
-            "text": "TÀU",
-            "ratio": 2.03,
-            "large": true,
-            "threshold": 3,
-            "paint": "-webkit-text-fill-color",
-            "fontPx": null,
-            "fg": "rgb(255, 253, 247)",
-            "bg": "rgb(182, 180, 180)",
-            "bgSource": "pixel-plate",
-            "bgPoints": 11,
-            "bgPixel": "rgb(182, 180, 180)",
-            "fgPixel": "rgb(255, 253, 247)",
-            "fgPixelShare": 0.371,
-            "fgCompositedByOverlay": false,
-            "inkBBox": {
-              "x": 5,
-              "y": 9,
-              "w": 109,
-              "h": 63
-            },
-            "bgPixelShare": 0.03,
-            "pixelClusters": [
-              {
-                "r": 169,
-                "g": 166,
-                "b": 167,
-                "share": 0.16
-              },
-              {
-                "r": 154,
-                "g": 150,
-                "b": 151,
-                "share": 0.15
-              },
-              {
-                "r": 138,
-                "g": 134,
-                "b": 136,
-                "share": 0.141
-              },
-              {
-                "r": 122,
-                "g": 118,
-                "b": 119,
-                "share": 0.095
-              },
-              {
-                "r": 106,
-                "g": 102,
-                "b": 103,
-                "share": 0.068
-              },
-              {
-                "r": 90,
-                "g": 86,
-                "b": 88,
-                "share": 0.033
-              },
-              {
-                "r": 182,
-                "g": 180,
-                "b": 180,
-                "share": 0.03
-              },
-              {
-                "r": 161,
-                "g": 157,
-                "b": 157,
-                "share": 0.027
-              },
-              {
-                "r": 145,
-                "g": 141,
-                "b": 140,
-                "share": 0.026
-              },
-              {
-                "r": 130,
-                "g": 124,
-                "b": 124,
-                "share": 0.024
-              },
-              {
-                "r": 115,
-                "g": 107,
-                "b": 107,
-                "share": 0.024
-              }
-            ],
-            "opacity": 1,
-            "at": 11.805
-          },
-          {
-            "selector": "div",
-            "index": 41,
-            "text": "LAN",
-            "ratio": 1.01,
-            "large": true,
-            "threshold": 3,
-            "paint": "-webkit-text-fill-color",
-            "fontPx": null,
-            "fg": "rgb(21, 19, 17)",
-            "bg": "rgb(23, 20, 10)",
-            "bgSource": "pixel-plate",
-            "bgPoints": 12,
-            "bgPixel": "rgb(23, 20, 10)",
-            "fgPixel": "rgb(21, 19, 17)",
-            "fgPixelShare": 0.282,
-            "fgCompositedByOverlay": false,
-            "inkBBox": {
-              "x": 1,
-              "y": 0,
-              "w": 121,
-              "h": 72
-            },
-            "bgPixelShare": 0.054,
-            "pixelClusters": [
-              {
-                "r": 9,
-                "g": 7,
-                "b": 2,
-                "share": 0.302
-              },
-              {
-                "r": 72,
-                "g": 69,
-                "b": 55,
-                "share": 0.101
-              },
-              {
-                "r": 138,
-                "g": 137,
-                "b": 133,
-                "share": 0.062
-              },
-              {
-                "r": 23,
-                "g": 20,
-                "b": 10,
-                "share": 0.054
-              },
-              {
-                "r": 88,
-                "g": 85,
-                "b": 71,
-                "share": 0.042
-              },
-              {
-                "r": 56,
-                "g": 54,
-                "b": 42,
-                "share": 0.039
-              },
-              {
-                "r": 39,
-                "g": 36,
-                "b": 25,
-                "share": 0.037
-              },
-              {
-                "r": 148,
-                "g": 147,
-                "b": 140,
-                "share": 0.037
-              },
-              {
-                "r": 17,
-                "g": 13,
-                "b": 6,
-                "share": 0.035
-              },
-              {
-                "r": 27,
-                "g": 25,
-                "b": 19,
-                "share": 0.022
-              },
-              {
-                "r": 103,
-                "g": 100,
-                "b": 89,
-                "share": 0.022
-              },
-              {
-                "r": 153,
-                "g": 152,
-                "b": 147,
-                "share": 0.021
-              }
-            ],
-            "opacity": 1,
-            "at": 21.67
-          }
-        ],
+        "preexisting": [],
         "collapsed": false,
         "coverageMiss": 0,
         "coverageBlocked": false
@@ -28412,13 +25924,13 @@
               "fgPixel": "rgb(251, 251, 251)",
               "fgPixelShare": 1,
               "fgCompositedByOverlay": false,
-              "bgPixelShare": 0.584,
+              "bgPixelShare": 0.585,
               "pixelClusters": [
                 {
                   "r": 247,
                   "g": 250,
                   "b": 249,
-                  "share": 0.584
+                  "share": 0.585
                 },
                 {
                   "r": 235,
@@ -28544,13 +26056,13 @@
             "fgPixel": "rgb(251, 251, 251)",
             "fgPixelShare": 1,
             "fgCompositedByOverlay": false,
-            "bgPixelShare": 0.584,
+            "bgPixelShare": 0.585,
             "pixelClusters": [
               {
                 "r": 247,
                 "g": 250,
                 "b": 249,
-                "share": 0.584
+                "share": 0.585
               },
               {
                 "r": 235,
@@ -29372,10 +26884,10 @@
               "fgPixelShare": 0.995,
               "fgCompositedByOverlay": true,
               "inkBBox": {
-                "x": 22,
-                "y": 29,
-                "w": 92,
-                "h": 81
+                "x": 26,
+                "y": 31,
+                "w": 88,
+                "h": 67
               },
               "bgPixelShare": 0.041,
               "pixelClusters": [
@@ -29426,10 +26938,10 @@
             "fgPixelShare": 0.995,
             "fgCompositedByOverlay": true,
             "inkBBox": {
-              "x": 22,
-              "y": 29,
-              "w": 92,
-              "h": 81
+              "x": 26,
+              "y": 31,
+              "w": 88,
+              "h": 67
             },
             "bgPixelShare": 0.041,
             "pixelClusters": [
@@ -30690,25 +28202,25 @@
                 "w": 323,
                 "h": 29
               },
-              "bgPixelShare": 0.394,
+              "bgPixelShare": 0.395,
               "pixelClusters": [
                 {
                   "r": 18,
                   "g": 36,
                   "b": 49,
-                  "share": 0.394
+                  "share": 0.395
                 },
                 {
                   "r": 13,
                   "g": 29,
                   "b": 41,
-                  "share": 0.226
+                  "share": 0.224
                 },
                 {
                   "r": 15,
                   "g": 33,
                   "b": 44,
-                  "share": 0.184
+                  "share": 0.186
                 },
                 {
                   "r": 16,
@@ -30811,7 +28323,7 @@
               "bgPoints": 3,
               "bgPixel": "rgb(26, 35, 39)",
               "fgPixel": "rgb(46, 51, 53)",
-              "fgPixelShare": 0.376,
+              "fgPixelShare": 0.377,
               "fgCompositedByOverlay": false,
               "inkBBox": {
                 "x": 4,
@@ -30825,7 +28337,7 @@
                   "r": 20,
                   "g": 27,
                   "b": 28,
-                  "share": 0.927
+                  "share": 0.925
                 },
                 {
                   "r": 26,
@@ -30835,9 +28347,9 @@
                 },
                 {
                   "r": 15,
-                  "g": 21,
+                  "g": 20,
                   "b": 22,
-                  "share": 0.028
+                  "share": 0.027
                 }
               ],
               "opacity": 0.14,
@@ -30858,13 +28370,13 @@
               "bgPoints": 2,
               "bgPixel": "rgb(19, 26, 27)",
               "fgPixel": "rgb(41, 45, 47)",
-              "fgPixelShare": 0.4,
+              "fgPixelShare": 0.381,
               "fgCompositedByOverlay": false,
               "inkBBox": {
                 "x": 2,
-                "y": 8,
+                "y": 6,
                 "w": 147,
-                "h": 20
+                "h": 22
               },
               "bgPixelShare": 0.919,
               "pixelClusters": [
@@ -31401,18 +28913,17 @@
     {
       "kit": "nha-toi-ban-dau-dau-phong",
       "styleId": "mono-changelog",
-      "verdict": "UNMEASURED",
-      "reason": "độ phủ phép đo chữ chỉ 68/79 mẫu (5% chưa đo được > 5%) — không được coi là đạt",
+      "verdict": "PASS",
       "counts": {
         "baseline": 0,
         "styled": 0,
         "entriesBaseline": 46,
         "entriesStyled": 46,
         "stuck": 0,
-        "textMeasured": 68,
-        "textUnmeasured": 4,
+        "textMeasured": 65,
+        "textUnmeasured": 0,
         "textViolations": 0,
-        "textCoverageMiss": 0.051,
+        "textCoverageMiss": 0,
         "vanished": 0,
         "textIntroduced": 0,
         "textPreexisting": 0
@@ -31482,165 +28993,14 @@
       "text": {
         "baseline": {
           "samples": 79,
-          "measured": 68,
-          "skipped": 11,
-          "coverageMiss": 0.05063291139240506,
-          "unmeasuredTotal": 4,
-          "unmeasured": [
-            {
-              "selector": "span.cw",
-              "index": 120,
-              "text": "đồng",
-              "ratio": 2.87,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(175, 128, 119)",
-              "bg": "rgb(244, 235, 217)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 1,
-              "bgPixel": "rgb(244, 235, 217)",
-              "fgPixel": "rgb(175, 128, 119)",
-              "fgPixelShare": 0.472,
-              "fgCompositedByOverlay": true,
-              "inkBBox": {
-                "x": 3,
-                "y": 6,
-                "w": 110,
-                "h": 47
-              },
-              "bgPixelShare": 0.982,
-              "pixelClusters": [
-                {
-                  "r": 244,
-                  "g": 235,
-                  "b": 217,
-                  "share": 0.982
-                }
-              ],
-              "opacity": 0.766,
-              "at": 11.25,
-              "reason": "chưa kết luận: phần tử đang mờ (opacity 0.766)"
-            },
-            {
-              "selector": "span.cw",
-              "index": 128,
-              "text": "đình",
-              "ratio": 1.59,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(196, 188, 171)",
-              "bg": "rgb(244, 235, 216)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 1,
-              "bgPixel": "rgb(244, 235, 216)",
-              "fgPixel": "rgb(196, 188, 171)",
-              "fgPixelShare": 1,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 3,
-                "y": 9,
-                "w": 92,
-                "h": 34
-              },
-              "bgPixelShare": 1,
-              "pixelClusters": [
-                {
-                  "r": 244,
-                  "g": 235,
-                  "b": 216,
-                  "share": 1
-                }
-              ],
-              "opacity": 0.338,
-              "at": 11.25,
-              "reason": "chưa kết luận: phần tử đang mờ (opacity 0.338)"
-            },
-            {
-              "selector": "span.cw",
-              "index": 129,
-              "text": "sạch.",
-              "ratio": 1.59,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(196, 188, 171)",
-              "bg": "rgb(244, 235, 216)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 1,
-              "bgPixel": "rgb(244, 235, 216)",
-              "fgPixel": "rgb(196, 188, 171)",
-              "fgPixelShare": 1,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 3,
-                "y": 12,
-                "w": 110,
-                "h": 38
-              },
-              "bgPixelShare": 1,
-              "pixelClusters": [
-                {
-                  "r": 244,
-                  "g": 235,
-                  "b": 216,
-                  "share": 1
-                }
-              ],
-              "opacity": 0.338,
-              "at": 11.25,
-              "reason": "chưa kết luận: phần tử đang mờ (opacity 0.338)"
-            },
-            {
-              "selector": "span.cw",
-              "index": 137,
-              "text": "chất",
-              "ratio": 2.5,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(131, 94, 85)",
-              "bg": "rgb(180, 171, 155)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 2,
-              "bgPixel": "rgb(180, 171, 155)",
-              "fgPixel": "rgb(131, 94, 85)",
-              "fgPixelShare": 0.993,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 21,
-                "y": 4,
-                "w": 76,
-                "h": 38
-              },
-              "bgPixelShare": 0.774,
-              "pixelClusters": [
-                {
-                  "r": 180,
-                  "g": 171,
-                  "b": 155,
-                  "share": 0.774
-                },
-                {
-                  "r": 228,
-                  "g": 220,
-                  "b": 202,
-                  "share": 0.209
-                }
-              ],
-              "opacity": 0.373,
-              "at": 14.45,
-              "reason": "chưa kết luận: phần tử đang mờ (opacity 0.373)"
-            }
-          ],
+          "measured": 65,
+          "skipped": 14,
+          "coverageMiss": 0,
+          "unmeasuredTotal": 0,
+          "unmeasured": [],
           "violationsTotal": 0,
           "bgSources": {
-            "pixel-plate": 59,
+            "pixel-plate": 56,
             "paint-stack": 9
           },
           "violations": [],
@@ -31648,165 +29008,14 @@
         },
         "styled": {
           "samples": 79,
-          "measured": 68,
-          "skipped": 11,
-          "coverageMiss": 0.05063291139240506,
-          "unmeasuredTotal": 4,
-          "unmeasured": [
-            {
-              "selector": "span.cw",
-              "index": 120,
-              "text": "đồng",
-              "ratio": 1.97,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(180, 180, 180)",
-              "bg": "rgb(249, 249, 249)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 1,
-              "bgPixel": "rgb(249, 249, 249)",
-              "fgPixel": "rgb(180, 180, 180)",
-              "fgPixelShare": 0.466,
-              "fgCompositedByOverlay": true,
-              "inkBBox": {
-                "x": 3,
-                "y": 7,
-                "w": 110,
-                "h": 46
-              },
-              "bgPixelShare": 0.982,
-              "pixelClusters": [
-                {
-                  "r": 249,
-                  "g": 249,
-                  "b": 249,
-                  "share": 0.982
-                }
-              ],
-              "opacity": 0.766,
-              "at": 11.25,
-              "reason": "chưa kết luận: phần tử đang mờ (opacity 0.766)"
-            },
-            {
-              "selector": "span.cw",
-              "index": 128,
-              "text": "đình",
-              "ratio": 1.75,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(191, 191, 191)",
-              "bg": "rgb(249, 249, 249)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 1,
-              "bgPixel": "rgb(249, 249, 249)",
-              "fgPixel": "rgb(191, 191, 191)",
-              "fgPixelShare": 1,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 3,
-                "y": 9,
-                "w": 92,
-                "h": 34
-              },
-              "bgPixelShare": 1,
-              "pixelClusters": [
-                {
-                  "r": 249,
-                  "g": 249,
-                  "b": 249,
-                  "share": 1
-                }
-              ],
-              "opacity": 0.338,
-              "at": 11.25,
-              "reason": "chưa kết luận: phần tử đang mờ (opacity 0.338)"
-            },
-            {
-              "selector": "span.cw",
-              "index": 129,
-              "text": "sạch.",
-              "ratio": 1.75,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(191, 191, 191)",
-              "bg": "rgb(249, 249, 249)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 1,
-              "bgPixel": "rgb(249, 249, 249)",
-              "fgPixel": "rgb(191, 191, 191)",
-              "fgPixelShare": 1,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 3,
-                "y": 11,
-                "w": 110,
-                "h": 39
-              },
-              "bgPixelShare": 1,
-              "pixelClusters": [
-                {
-                  "r": 249,
-                  "g": 249,
-                  "b": 249,
-                  "share": 1
-                }
-              ],
-              "opacity": 0.338,
-              "at": 11.25,
-              "reason": "chưa kết luận: phần tử đang mờ (opacity 0.338)"
-            },
-            {
-              "selector": "span.cw",
-              "index": 137,
-              "text": "chất",
-              "ratio": 1.84,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(134, 132, 130)",
-              "bg": "rgb(184, 182, 179)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 2,
-              "bgPixel": "rgb(184, 182, 179)",
-              "fgPixel": "rgb(134, 132, 130)",
-              "fgPixelShare": 0.91,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 21,
-                "y": 4,
-                "w": 76,
-                "h": 38
-              },
-              "bgPixelShare": 0.774,
-              "pixelClusters": [
-                {
-                  "r": 184,
-                  "g": 182,
-                  "b": 179,
-                  "share": 0.774
-                },
-                {
-                  "r": 233,
-                  "g": 233,
-                  "b": 232,
-                  "share": 0.209
-                }
-              ],
-              "opacity": 0.373,
-              "at": 14.45,
-              "reason": "chưa kết luận: phần tử đang mờ (opacity 0.373)"
-            }
-          ],
+          "measured": 65,
+          "skipped": 14,
+          "coverageMiss": 0,
+          "unmeasuredTotal": 0,
+          "unmeasured": [],
           "violationsTotal": 0,
           "bgSources": {
-            "pixel-plate": 59,
+            "pixel-plate": 56,
             "paint-stack": 9
           },
           "violations": [],
@@ -31815,8 +29024,8 @@
         "introduced": [],
         "preexisting": [],
         "collapsed": false,
-        "coverageMiss": 0.051,
-        "coverageBlocked": true
+        "coverageMiss": 0,
+        "coverageBlocked": false
       },
       "styleRoles": {
         "bgVar": "paper",
@@ -32650,16 +29859,16 @@
               "selector": "span.cw",
               "index": 78,
               "text": "quánh,",
-              "ratio": 1.08,
+              "ratio": 1.07,
               "large": true,
               "threshold": 3,
               "paint": "-webkit-text-fill-color",
               "fontPx": null,
               "fg": "rgb(94, 94, 93)",
-              "bg": "rgb(91, 89, 83)",
+              "bg": "rgb(91, 90, 83)",
               "bgSource": "pixel-plate",
               "bgPoints": 2,
-              "bgPixel": "rgb(91, 89, 83)",
+              "bgPixel": "rgb(91, 90, 83)",
               "fgPixel": "rgb(94, 94, 93)",
               "fgPixelShare": 0.608,
               "fgCompositedByOverlay": true,
@@ -32679,7 +29888,7 @@
                 },
                 {
                   "r": 91,
-                  "g": 89,
+                  "g": 90,
                   "b": 83,
                   "share": 0.056
                 }
@@ -34295,18 +31504,17 @@
     {
       "kit": "so-sanh-suc-manh-giua-gemini",
       "styleId": "mono-changelog",
-      "verdict": "UNMEASURED",
-      "reason": "độ phủ phép đo chữ chỉ 40/56 mẫu (9% chưa đo được > 5%) — không được coi là đạt",
+      "verdict": "PASS",
       "counts": {
         "baseline": 0,
         "styled": 0,
         "entriesBaseline": 16,
         "entriesStyled": 16,
         "stuck": 0,
-        "textMeasured": 40,
-        "textUnmeasured": 5,
+        "textMeasured": 34,
+        "textUnmeasured": 2,
         "textViolations": 0,
-        "textCoverageMiss": 0.089,
+        "textCoverageMiss": 0.036,
         "vanished": 0,
         "textIntroduced": 0,
         "textPreexisting": 0
@@ -34386,178 +31594,46 @@
       "text": {
         "baseline": {
           "samples": 56,
-          "measured": 40,
-          "skipped": 16,
-          "coverageMiss": 0.10714285714285714,
-          "unmeasuredTotal": 6,
+          "measured": 34,
+          "skipped": 22,
+          "coverageMiss": 0.03571428571428571,
+          "unmeasuredTotal": 2,
           "unmeasured": [
             {
-              "selector": "div.tb-box.tb-sub",
-              "index": 10,
-              "text": "Tóm tắt nhanh",
-              "ratio": 2.13,
+              "selector": "div.tb-box.tb-seg-title",
+              "index": 62,
+              "text": "Chi tiết",
+              "ratio": 1.07,
               "large": true,
               "threshold": 3,
               "paint": "-webkit-text-fill-color",
               "fontPx": null,
-              "fg": "rgb(145, 150, 156)",
-              "bg": "rgb(217, 218, 220)",
+              "fg": "rgb(250, 250, 250)",
+              "bg": "rgb(242, 242, 242)",
               "bgSource": "pixel-plate",
               "bgPoints": 2,
-              "bgPixel": "rgb(217, 218, 220)",
-              "fgPixel": "rgb(145, 150, 156)",
-              "fgPixelShare": 0.964,
+              "bgPixel": "rgb(242, 242, 242)",
+              "fgPixel": "rgb(250, 250, 250)",
+              "fgPixelShare": 1,
               "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 7,
-                "y": 7,
-                "w": 288,
-                "h": 35
-              },
-              "bgPixelShare": 0.074,
+              "bgPixelShare": 0.933,
               "pixelClusters": [
                 {
                   "r": 242,
                   "g": 242,
                   "b": 242,
-                  "share": 0.925
-                },
-                {
-                  "r": 217,
-                  "g": 218,
-                  "b": 220,
-                  "share": 0.074
-                }
-              ],
-              "opacity": 0.762,
-              "at": 1.616,
-              "reason": "chưa kết luận: phần tử đang mờ (opacity 0.762)"
-            },
-            {
-              "selector": "b",
-              "index": 22,
-              "text": "Bước 2",
-              "ratio": 2,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(162, 166, 171)",
-              "bg": "rgb(232, 232, 234)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 2,
-              "bgPixel": "rgb(232, 232, 234)",
-              "fgPixel": "rgb(162, 166, 171)",
-              "fgPixelShare": 0.894,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 3,
-                "y": 11,
-                "w": 149,
-                "h": 33
-              },
-              "bgPixelShare": 0.071,
-              "pixelClusters": [
-                {
-                  "r": 247,
-                  "g": 247,
-                  "b": 247,
-                  "share": 0.928
-                },
-                {
-                  "r": 232,
-                  "g": 232,
-                  "b": 234,
-                  "share": 0.071
-                }
-              ],
-              "opacity": 0.39,
-              "at": 3.75,
-              "reason": "chưa kết luận: phần tử đang mờ (opacity 0.39)"
-            },
-            {
-              "selector": "span.seg-txt",
-              "index": 37,
-              "text": "Một ví dụ dễ thấy.",
-              "ratio": 1.09,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(238, 201, 201)",
-              "bg": "rgb(217, 219, 220)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 2,
-              "bgPixel": "rgb(217, 219, 220)",
-              "fgPixel": "rgb(238, 201, 201)",
-              "fgPixelShare": 0.981,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 2,
-                "y": 2,
-                "w": 250,
-                "h": 26
-              },
-              "bgPixelShare": 0.096,
-              "pixelClusters": [
-                {
-                  "r": 242,
-                  "g": 242,
-                  "b": 242,
-                  "share": 0.901
+                  "share": 0.933
                 },
                 {
                   "r": 217,
                   "g": 219,
                   "b": 220,
-                  "share": 0.096
+                  "share": 0.066
                 }
               ],
-              "opacity": 0.243,
-              "at": 5.938,
-              "reason": "chưa kết luận: phần tử đang mờ (opacity 0.243)"
-            },
-            {
-              "selector": "div.tb-box.tb-question",
-              "index": 52,
-              "text": "Bạn đã thử chưa?",
-              "ratio": 1.51,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(176, 179, 183)",
-              "bg": "rgb(217, 219, 220)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 2,
-              "bgPixel": "rgb(217, 219, 220)",
-              "fgPixel": "rgb(176, 179, 183)",
-              "fgPixelShare": 0.922,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 8,
-                "y": 15,
-                "w": 723,
-                "h": 66
-              },
-              "bgPixelShare": 0.075,
-              "pixelClusters": [
-                {
-                  "r": 242,
-                  "g": 242,
-                  "b": 242,
-                  "share": 0.924
-                },
-                {
-                  "r": 217,
-                  "g": 219,
-                  "b": 220,
-                  "share": 0.075
-                }
-              ],
-              "opacity": 0.324,
-              "at": 7.5,
-              "reason": "chưa kết luận: phần tử đang mờ (opacity 0.324)"
+              "opacity": 0.023,
+              "at": 10.296,
+              "reason": "chưa kết luận: phần tử đang mờ (opacity 0.023)"
             },
             {
               "selector": "span.seg-txt",
@@ -34594,53 +31670,11 @@
               "opacity": 0.023,
               "at": 10.296,
               "reason": "chưa kết luận: phần tử đang mờ (opacity 0.023)"
-            },
-            {
-              "selector": "div#wordmark",
-              "index": 90,
-              "text": "AgentVid",
-              "ratio": 2.07,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(68, 170, 117)",
-              "bg": "rgb(217, 218, 220)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 2,
-              "bgPixel": "rgb(217, 218, 220)",
-              "fgPixel": "rgb(68, 170, 117)",
-              "fgPixelShare": 0.934,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 5,
-                "y": 7,
-                "w": 207,
-                "h": 40
-              },
-              "bgPixelShare": 0.037,
-              "pixelClusters": [
-                {
-                  "r": 242,
-                  "g": 242,
-                  "b": 242,
-                  "share": 0.963
-                },
-                {
-                  "r": 217,
-                  "g": 218,
-                  "b": 220,
-                  "share": 0.037
-                }
-              ],
-              "opacity": 0.822,
-              "at": 0.459,
-              "reason": "chưa kết luận: phần tử đang mờ (opacity 0.822)"
             }
           ],
           "violationsTotal": 10,
           "bgSources": {
-            "pixel-plate": 40
+            "pixel-plate": 34
           },
           "violations": [
             {
@@ -35098,136 +32132,46 @@
         },
         "styled": {
           "samples": 56,
-          "measured": 40,
-          "skipped": 16,
-          "coverageMiss": 0.08928571428571429,
-          "unmeasuredTotal": 5,
+          "measured": 34,
+          "skipped": 22,
+          "coverageMiss": 0.03571428571428571,
+          "unmeasuredTotal": 2,
           "unmeasured": [
             {
-              "selector": "b",
-              "index": 22,
-              "text": "Bước 2",
-              "ratio": 2.07,
+              "selector": "div.tb-box.tb-seg-title",
+              "index": 62,
+              "text": "Chi tiết",
+              "ratio": 1.01,
               "large": true,
               "threshold": 3,
               "paint": "-webkit-text-fill-color",
               "fontPx": null,
-              "fg": "rgb(157, 157, 157)",
-              "bg": "rgb(225, 225, 225)",
+              "fg": "rgb(249, 249, 249)",
+              "bg": "rgb(250, 250, 250)",
               "bgSource": "pixel-plate",
               "bgPoints": 2,
-              "bgPixel": "rgb(225, 225, 225)",
-              "fgPixel": "rgb(157, 157, 157)",
-              "fgPixelShare": 0.894,
+              "bgPixel": "rgb(250, 250, 250)",
+              "fgPixel": "rgb(249, 249, 249)",
+              "fgPixelShare": 1,
               "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 3,
-                "y": 11,
-                "w": 149,
-                "h": 33
-              },
-              "bgPixelShare": 0.071,
-              "pixelClusters": [
-                {
-                  "r": 243,
-                  "g": 243,
-                  "b": 243,
-                  "share": 0.928
-                },
-                {
-                  "r": 225,
-                  "g": 225,
-                  "b": 225,
-                  "share": 0.071
-                }
-              ],
-              "opacity": 0.39,
-              "at": 3.75,
-              "reason": "chưa kết luận: phần tử đang mờ (opacity 0.39)"
-            },
-            {
-              "selector": "span.seg-txt",
-              "index": 37,
-              "text": "Một ví dụ dễ thấy.",
-              "ratio": 1.05,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(244, 207, 207)",
-              "bg": "rgb(221, 221, 221)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 2,
-              "bgPixel": "rgb(221, 221, 221)",
-              "fgPixel": "rgb(244, 207, 207)",
-              "fgPixelShare": 0.972,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 2,
-                "y": 2,
-                "w": 250,
-                "h": 26
-              },
-              "bgPixelShare": 0.096,
+              "bgPixelShare": 0.933,
               "pixelClusters": [
                 {
                   "r": 250,
                   "g": 250,
                   "b": 250,
-                  "share": 0.901
+                  "share": 0.933
                 },
                 {
                   "r": 221,
                   "g": 221,
                   "b": 221,
-                  "share": 0.096
+                  "share": 0.066
                 }
               ],
-              "opacity": 0.243,
-              "at": 5.938,
-              "reason": "chưa kết luận: phần tử đang mờ (opacity 0.243)"
-            },
-            {
-              "selector": "div.tb-box.tb-question",
-              "index": 52,
-              "text": "Bạn đã thử chưa?",
-              "ratio": 1.67,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(172, 172, 172)",
-              "bg": "rgb(221, 221, 221)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 2,
-              "bgPixel": "rgb(221, 221, 221)",
-              "fgPixel": "rgb(172, 172, 172)",
-              "fgPixelShare": 0.921,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 8,
-                "y": 15,
-                "w": 723,
-                "h": 66
-              },
-              "bgPixelShare": 0.075,
-              "pixelClusters": [
-                {
-                  "r": 250,
-                  "g": 250,
-                  "b": 250,
-                  "share": 0.924
-                },
-                {
-                  "r": 221,
-                  "g": 221,
-                  "b": 221,
-                  "share": 0.075
-                }
-              ],
-              "opacity": 0.324,
-              "at": 7.5,
-              "reason": "chưa kết luận: phần tử đang mờ (opacity 0.324)"
+              "opacity": 0.023,
+              "at": 10.296,
+              "reason": "chưa kết luận: phần tử đang mờ (opacity 0.023)"
             },
             {
               "selector": "span.seg-txt",
@@ -35264,53 +32208,11 @@
               "opacity": 0.023,
               "at": 10.296,
               "reason": "chưa kết luận: phần tử đang mờ (opacity 0.023)"
-            },
-            {
-              "selector": "div#wordmark",
-              "index": 90,
-              "text": "AgentVid",
-              "ratio": 2.11,
-              "large": true,
-              "threshold": 3,
-              "paint": "-webkit-text-fill-color",
-              "fontPx": null,
-              "fg": "rgb(69, 171, 118)",
-              "bg": "rgb(221, 221, 221)",
-              "bgSource": "pixel-plate",
-              "bgPoints": 2,
-              "bgPixel": "rgb(221, 221, 221)",
-              "fgPixel": "rgb(69, 171, 118)",
-              "fgPixelShare": 0.934,
-              "fgCompositedByOverlay": false,
-              "inkBBox": {
-                "x": 5,
-                "y": 7,
-                "w": 207,
-                "h": 40
-              },
-              "bgPixelShare": 0.037,
-              "pixelClusters": [
-                {
-                  "r": 250,
-                  "g": 250,
-                  "b": 250,
-                  "share": 0.963
-                },
-                {
-                  "r": 221,
-                  "g": 221,
-                  "b": 221,
-                  "share": 0.037
-                }
-              ],
-              "opacity": 0.822,
-              "at": 0.459,
-              "reason": "chưa kết luận: phần tử đang mờ (opacity 0.822)"
             }
           ],
           "violationsTotal": 0,
           "bgSources": {
-            "pixel-plate": 40
+            "pixel-plate": 34
           },
           "violations": [],
           "worst": null
@@ -35318,8 +32220,8 @@
         "introduced": [],
         "preexisting": [],
         "collapsed": false,
-        "coverageMiss": 0.089,
-        "coverageBlocked": true
+        "coverageMiss": 0.036,
+        "coverageBlocked": false
       },
       "styleRoles": {
         "bgVar": "paper",

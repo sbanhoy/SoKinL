@@ -1,12 +1,12 @@
 {
   "p0ApprovedNa": [],
   "lastRun": {
-    "at": "2026-12-12T14:34:27.153Z",
+    "at": "2026-12-13T05:15:10.362Z",
     "slow": false,
-    "commit": "9fe9f07",
-    "score": 991,
-    "pass": 991,
-    "fail": 9,
+    "commit": "c7cdf6c",
+    "score": 1000,
+    "pass": 1000,
+    "fail": 0,
     "na": 0,
     "naApproved": 0,
     "p0Fail": 0,
@@ -15,15 +15,15 @@
       {
         "group": "A",
         "total": 90,
-        "pass": 89,
-        "fail": 1,
+        "pass": 90,
+        "fail": 0,
         "na": 0
       },
       {
         "group": "B",
         "total": 90,
-        "pass": 87,
-        "fail": 3,
+        "pass": 90,
+        "fail": 0,
         "na": 0
       },
       {
@@ -36,8 +36,8 @@
       {
         "group": "D",
         "total": 100,
-        "pass": 99,
-        "fail": 1,
+        "pass": 100,
+        "fail": 0,
         "na": 0
       },
       {
@@ -57,83 +57,19 @@
       {
         "group": "G",
         "total": 80,
-        "pass": 78,
-        "fail": 2,
+        "pass": 80,
+        "fail": 0,
         "na": 0
       },
       {
         "group": "H",
         "total": 70,
-        "pass": 68,
-        "fail": 2,
+        "pass": 70,
+        "fail": 0,
         "na": 0
       }
     ],
-    "failIds": [
-      {
-        "id": "TC-0083",
-        "prio": "P1",
-        "title": "thư mục /tmp của máy chủ không còn gói zip qc1000 sót lại quá 10 phút từ lần xuất vault trước",
-        "ref": "sokinl-ai/app/tools/ephemeral-vault.mjs",
-        "evidence": "/tmp còn 1 gói zip qc1000 bị bỏ quên: qc1000-unit-export.sokinl-project.zip"
-      },
-      {
-        "id": "TC-0137",
-        "prio": "P1",
-        "title": "studio_create_project đóng gói project qc1000 và trả reviewId",
-        "ref": "sokinl-ai/app/mcp-server.mjs",
-        "evidence": "node: exit 1 != 0; stdoutMatch không khớp \"PASS\""
-      },
-      {
-        "id": "TC-0176",
-        "prio": "P1",
-        "title": "studio_export_user_vault không rò rỉ đường dẫn tuyệt đối",
-        "ref": "sokinl-ai/app/tools/ephemeral-vault.mjs",
-        "evidence": "node: exit 1 != 0; stdoutMatch không khớp \"PASS\""
-      },
-      {
-        "id": "TC-0178",
-        "prio": "P1",
-        "title": "Lỗi open_framejam không kèm đường dẫn tuyệt đối của project",
-        "ref": "sokinl-ai/app/tools/framejam-bridge.mjs",
-        "evidence": "node: exit 1 != 0; stdoutMatch không khớp \"PASS\""
-      },
-      {
-        "id": "TC-0308",
-        "prio": "P2",
-        "title": "Mọi project thật đã render MP4 đều có lịch sử version",
-        "ref": "truyen-so-canh-cua-duoi-goc-oi-p2/data/versions.json",
-        "evidence": "node: exit 1 != 0; stdoutMatch không khớp \"OK\""
-      },
-      {
-        "id": "TC-0875",
-        "prio": "P1",
-        "title": "báo cáo contrast không có kit biến mất, surface kẹt hay kit chưa đo",
-        "ref": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json",
-        "evidence": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.vanished: 1 != 0; summary.unmeasured: 4 != 0"
-      },
-      {
-        "id": "TC-0883",
-        "prio": "P1",
-        "title": "báo cáo pixel còn trong hạn cache 24 giờ",
-        "ref": "sokinl-ai/docs/KIT-STYLE-PIXELS.json",
-        "evidence": "sokinl-ai/docs/KIT-STYLE-PIXELS.json: generatedAt: 54.3 giờ tuổi, quá hạn 24 giờ"
-      },
-      {
-        "id": "TC-0985",
-        "prio": "P1",
-        "title": "Trạng thái SRE được cập nhật trong 30 phút",
-        "ref": "tools/itops/health.mjs",
-        "evidence": "/opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0"
-      },
-      {
-        "id": "TC-0986",
-        "prio": "P1",
-        "title": "LaunchAgent sre-daemon đã được nạp",
-        "ref": "tools/itops/health.mjs",
-        "evidence": "/opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0"
-      }
-    ]
+    "failIds": []
   },
   "history": [
     {
@@ -235,6 +171,18 @@
     {
       "at": "2026-12-12T14:34:27.153Z",
       "score": 991,
+      "p0Fail": 0,
+      "verdict": "ĐẠT"
+    },
+    {
+      "at": "2026-12-13T02:22:35.924Z",
+      "score": 998,
+      "p0Fail": 1,
+      "verdict": "KHÔNG ĐẠT"
+    },
+    {
+      "at": "2026-12-13T05:15:10.362Z",
+      "score": 1000,
       "p0Fail": 0,
       "verdict": "ĐẠT"
     }

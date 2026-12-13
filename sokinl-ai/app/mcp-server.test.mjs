@@ -66,8 +66,14 @@ test("TC-0176: export_user_vault không lộ đường dẫn tuyệt đối nhú
   );
 
   const res = await executeStudioMcpTool("studio_export_user_vault", { projectId });
-  const raw = JSON.stringify(res);
-  assert.equal(ABS.test(raw), false, `gói xuất lộ đường dẫn: ${String(raw.match(ABS))}`);
-  assert.equal(res.snapshot.framejamStore["rev_unit.json"].projectKey, "panels:snapshots");
-  assert.equal(res.snapshot.framejamStore["rev_unit.json"].versions[0].panelsDir, "snapshots");
+  try {
+    const raw = JSON.stringify(res);
+    assert.equal(ABS.test(raw), false, `gói xuất lộ đường dẫn: ${String(raw.match(ABS))}`);
+    assert.equal(res.snapshot.framejamStore["rev_unit.json"].projectKey, "panels:snapshots");
+    assert.equal(res.snapshot.framejamStore["rev_unit.json"].versions[0].panelsDir, "snapshots");
+  } finally {
+    if (res?.zipFilename) {
+      fs.rmSync(path.join("/tmp", res.zipFilename), { force: true });
+    }
+  }
 });

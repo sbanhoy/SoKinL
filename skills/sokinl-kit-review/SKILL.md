@@ -1,11 +1,11 @@
 ---
 name: sokinl-kit-review
-description: "Playbook làm video review bất động sản 25–40 s bằng kit review (engine tools/house-review và template agentvid-house-review-9x16): phong cách báo chí editorial-paper, hook giá mồi, bản đồ neon tuyến thật OSRM, số liệu quy mô, tiện ích, giá và tỷ suất thuê, gate A/B/C và đóng gói out/. Dùng cho review chung cư, nhà phố bán hoặc cho thuê."
+description: "Playbook làm video review bất động sản 25–40 s bằng kit review (engine tools/house-review và template sokinl-house-review-9x16): phong cách báo chí editorial-paper, hook giá mồi, bản đồ neon tuyến thật OSRM, số liệu quy mô, tiện ích, giá và tỷ suất thuê, gate A/B/C và đóng gói out/. Dùng cho review chung cư, nhà phố bán hoặc cho thuê."
 metadata:
   version: 1.0.0
   kitId: review
   engine: tools/house-review
-  template: agentvid-house-review-9x16
+  template: sokinl-house-review-9x16
   brandDefault: "SoKinL AI"
   output: "720x1280 @30fps · 25–40 s · music only"
   tags: review, real-estate, house, editorial, osrm, photon, 9x16
@@ -13,7 +13,7 @@ metadata:
 
 # Review nhà — Báo chí phân tích BĐS 9:16 (`review`)
 
-> 1 video = 1 dự án/căn nhà = 1 kit. Engine nằm trong repo: `<WORKSPACE>/tools/house-review/` kết hợp template `$HOME/.claude/skills/agentvid-house-review-9x16/template/`.
+> 1 video = 1 dự án/căn nhà = 1 kit. Engine nằm trong repo: `<WORKSPACE>/tools/house-review/` kết hợp template `$HOME/.claude/skills/sokinl-house-review-9x16/template/`.
 
 ## 1. Khi nào dùng — và khi nào KHÔNG
 - **Dùng khi:** Cần review, đánh giá chi tiết một dự án căn hộ, nhà phố cụ thể ("Có đáng mua không?", phân tích ưu/nhược điểm vị trí và giá); có toạ độ dự án, danh sách tiện ích ngoại khu, thông số quy mô, giá bán tham khảo và giá thuê; phong cách báo chí editorial.

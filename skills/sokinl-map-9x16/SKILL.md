@@ -1,9 +1,9 @@
 ---
-name: agentvid-map-9x16
+name: sokinl-map-9x16
 description: Video bản đồ tuyến 9:16 (look dark-neon) từ danh sách ga/điểm dừng — bản đồ tối không nhãn, tuyến neon vẽ dần, nhãn ga, HUD GA/KM/PHÚT, hook ảnh AI có disclosure, chuẩn −14 LUFS.
 ---
 
-# agentvid-map-9x16 — kit bản đồ tuyến
+# sokinl-map-9x16 — kit bản đồ tuyến
 
 Kit dựng video bản đồ dọc 9:16 (720×1280, 30fps) từ **danh sách ga/điểm dừng**.
 Engine thật nằm ở `tools/map-video/` của workspace (không nằm trong skill này).

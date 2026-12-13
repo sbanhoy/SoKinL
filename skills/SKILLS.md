@@ -9,11 +9,6 @@ Tổng: 79 skill.
 
 | skill | mô tả (1 dòng) | ai dùng | đường |
 |---|---|---|---|
-| `agentvid-book-summary-9x16` | SoKinL AI motion skill: turn ONE book into a 60–90 s vertical (1080x1920) book summary video in 4 phases: hook (quote ≤ 25 words) -> stakes -> payoff… | cả 4 | `skills/agentvid-book-summary-9x16/SKILL.md` |
-| `agentvid-food-recipe-9x16` | SoKinL AI motion skill: turn ONE dish into a 18–45 s vertical (1080x1920) recipe video in 3 steps with exact quantities and timings. 7 scenes: hero -… | cả 4 | `skills/agentvid-food-recipe-9x16/SKILL.md` |
-| `agentvid-house-review-9x16` | Kit video 9:16 dài 30-40 giây review một dự án hoặc căn nhà cụ thể: hook, bản đồ neon tuyến thật kèm km/phút, số liệu, tiện ích, giá và tỷ suất. Bố c… | cả 4 | `skills/agentvid-house-review-9x16/SKILL.md` |
-| `agentvid-kids-story-9x16` | SoKinL AI motion skill: turn ONE children's fable or folk tale into a 60–180 s vertical (1080x1920) storybook video in 7 scenes: hook-character (0–3s… | cả 4 | `skills/agentvid-kids-story-9x16/SKILL.md` |
-| `agentvid-map-9x16` | Video bản đồ tuyến 9:16 (look dark-neon) từ danh sách ga/điểm dừng — bản đồ tối không nhãn, tuyến neon vẽ dần, nhãn ga, HUD GA/KM/PHÚT, hook ảnh AI c… | cả 4 | `skills/agentvid-map-9x16/SKILL.md` |
 | `apple-design` | Apple's approach to interface design and fluid, physical motion, translated for the web. Use when building or reviewing gesture-driven UI, spring ani… | cả 4 | `skills/apple-design/SKILL.md` |
 | `article-writing` | Write articles, guides, blog posts, tutorials, newsletter issues, and other long-form content in a distinctive voice derived from supplied examples o… | cả 4 | `skills/article-writing/SKILL.md` |
 | `ask-sonner` | Guide to Sonner, the React toast library — install and wire up the Toaster, pick the right toast() call, promise and loading toasts, updating, dismis… | cả 4 | `skills/ask-sonner/SKILL.md` |
@@ -58,7 +53,11 @@ Tổng: 79 skill.
 | `requesting-code-review` | Use when completing tasks, implementing major features, or before merging to verify work meets requirements | cả 4 | `skills/requesting-code-review/SKILL.md` |
 | `security-audit` | Security guidance and vulnerability review for codebases, APIs, services, CLI tools, libraries, and daemons. Use for security questions, focused revi… | cả 4 | `skills/security-audit/SKILL.md` |
 | `skill-stocktake` | Use when auditing Claude skills and commands for quality. Supports Quick Scan (changed skills only) and Full Stocktake modes with sequential subagent… | cả 4 | `skills/skill-stocktake/SKILL.md` |
+| `sokinl-book-summary-9x16` | SoKinL AI motion skill: turn ONE book into a 60–90 s vertical (1080x1920) book summary video in 4 phases: hook (quote ≤ 25 words) -> stakes -> payoff… | cả 4 | `skills/sokinl-book-summary-9x16/SKILL.md` |
 | `sokinl-custom-formats` | Router 2 custom format 9:16 của SoKinL AI (face-off, myth-vs-fact): chọn format, template, playbook và gate QC. Dùng khi cần video so sánh 2 bên hoặc… | cả 4 | `skills/sokinl-custom-formats/SKILL.md` |
+| `sokinl-food-recipe-9x16` | SoKinL AI motion skill: turn ONE dish into a 18–45 s vertical (1080x1920) recipe video in 3 steps with exact quantities and timings. 7 scenes: hero -… | cả 4 | `skills/sokinl-food-recipe-9x16/SKILL.md` |
+| `sokinl-house-review-9x16` | Kit video 9:16 dài 30-40 giây review một dự án hoặc căn nhà cụ thể: hook, bản đồ neon tuyến thật kèm km/phút, số liệu, tiện ích, giá và tỷ suất. Bố c… | cả 4 | `skills/sokinl-house-review-9x16/SKILL.md` |
+| `sokinl-kids-story-9x16` | SoKinL AI motion skill: turn ONE children's fable or folk tale into a 60–180 s vertical (1080x1920) storybook video in 7 scenes: hook-character (0–3s… | cả 4 | `skills/sokinl-kids-story-9x16/SKILL.md` |
 | `sokinl-kit-app-teardown` | Playbook làm video bung máy thiết bị / sản phẩm công nghệ 20–30 s bằng kit app-teardown (engine agentvid-motion-app-teardown-9x16): video 9:16 dọc, 1… | cả 4 | `skills/sokinl-kit-app-teardown/SKILL.md` |
 | `sokinl-kit-big-canvas` | Playbook cho kit Big Canvas Mind Map (90–180 s) dùng engine agentvid-motion-big-canvas-mindmap-9x16. Một video = một chủ đề, một bản đồ tư duy lớn, v… | cả 4 | `skills/sokinl-kit-big-canvas/SKILL.md` |
 | `sokinl-kit-comic-hype` | Playbook làm video comic hype 20–60 s bằng kit comic-halftone (engine agentvid-motion-comic-hype-9x16): cover → stats → POWER #01..#0x → statement rơ… | cả 4 | `skills/sokinl-kit-comic-hype/SKILL.md` |
@@ -72,9 +71,10 @@ Tổng: 79 skill.
 | `sokinl-kit-product-promo` | Playbook làm video quảng cáo sản phẩm 15–25 s bằng kit product-promo (engine agentvid-motion-product-promo-9x16): một shop + 1–6 sản phẩm vật lý, mus… | cả 4 | `skills/sokinl-kit-product-promo/SKILL.md` |
 | `sokinl-kit-profile-intro` | Playbook làm video showreel giới thiệu cá nhân 30–45 s khổ ngang 16:9 bằng kit profile-intro (engine agentvid-motion-profile-intro-16x9): trích xuất… | cả 4 | `skills/sokinl-kit-profile-intro/SKILL.md` |
 | `sokinl-kit-property` | Playbook làm video vị trí bất động sản 20–40 s bằng kit property (engine tools/map-video và template agentvid-property-9x16): ảnh dự án kết hợp bản đ… | cả 4 | `skills/sokinl-kit-property/SKILL.md` |
-| `sokinl-kit-review` | Playbook làm video review bất động sản 25–40 s bằng kit review (engine tools/house-review và template agentvid-house-review-9x16): phong cách báo chí… | cả 4 | `skills/sokinl-kit-review/SKILL.md` |
+| `sokinl-kit-review` | Playbook làm video review bất động sản 25–40 s bằng kit review (engine tools/house-review và template sokinl-house-review-9x16): phong cách báo chí e… | cả 4 | `skills/sokinl-kit-review/SKILL.md` |
 | `sokinl-kit-saas-demo` | Playbook sản xuất video demo sản phẩm SaaS & ứng dụng web thực tế 20–40s bằng kit saas-demo (engine agentvid-motion-saas-demo-9x16): xuất đồng thời 9… | cả 4 | `skills/sokinl-kit-saas-demo/SKILL.md` |
 | `sokinl-kit-tech-brief` | Playbook làm video tech brief 60–240 s bằng kit tech-brief (engine agentvid-motion-tech-brief-9x16): 1 tin/chủ đề công nghệ trên bảng vẽ dần, facts +… | cả 4 | `skills/sokinl-kit-tech-brief/SKILL.md` |
+| `sokinl-map-9x16` | Video bản đồ tuyến 9:16 (look dark-neon) từ danh sách ga/điểm dừng — bản đồ tối không nhãn, tuyến neon vẽ dần, nhãn ga, HUD GA/KM/PHÚT, hook ảnh AI c… | cả 4 | `skills/sokinl-map-9x16/SKILL.md` |
 | `sokinl-video` | Router dây chuyền video SoKinL AI: 10 kit độc lập — farm-market, tech-brief, comic-hype, option-compare, explainer, product-promo, profile-intro (16:… | cả 4 | `skills/sokinl-video/SKILL.md` |
 | `subagent-driven-development` | Use when executing implementation plans with independent tasks in the current session | cả 4 | `skills/subagent-driven-development/SKILL.md` |
 | `systematic-debugging` | Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes | cả 4 | `skills/systematic-debugging/SKILL.md` |

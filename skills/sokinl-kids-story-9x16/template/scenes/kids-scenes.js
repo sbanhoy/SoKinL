@@ -1,4 +1,4 @@
-/* kids-scenes.js: Renderers cho 7 cảnh chuẩn của kit agentvid-kids-story-9x16:
+/* kids-scenes.js: Renderers cho 7 cảnh chuẩn của kit sokinl-kids-story-9x16:
  * 1. hook-character: 0-3 s, giới thiệu nhân vật bằng 1 câu + hình khối hình học + mắt chấm
  * 2. problem: đặt vấn đề mùa đông lạnh giá
  * 3. beat-1: thỏ tìm được 2 củ cải, reo câu lặp refrain (lần 1)

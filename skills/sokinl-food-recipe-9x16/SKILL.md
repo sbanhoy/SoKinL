@@ -1,5 +1,5 @@
 ---
-name: agentvid-food-recipe-9x16
+name: sokinl-food-recipe-9x16
 description: "SoKinL AI motion skill: turn ONE dish into a 18–45 s vertical (1080x1920) recipe video in 3 steps with exact quantities and timings. 7 scenes: hero -> meta -> step1 -> step2 -> step3 -> finale -> cta. Look 'bếp sáng' (warm cream, dark ink, chili red accent, Be Vietnam Pro font), safe top 300 / bottom 300, chunked captions 2–5 words."
 user-invocable: true
 metadata:
@@ -82,7 +82,7 @@ Pipeline tự động chặn và ném lỗi (`throw Error`) nếu vi phạm bấ
 ## Lệnh Chạy Pipeline
 ```bash
 # 1. Khởi tạo dự án mới từ skill
-node ~/.claude/skills/agentvid-food-recipe-9x16/scripts/new-project.mjs <project-dir> [--recipe=path/to/recipe.json]
+node ~/.claude/skills/sokinl-food-recipe-9x16/scripts/new-project.mjs <project-dir> [--recipe=path/to/recipe.json]
 
 # 2. Tạo giọng đọc AI (VieNeu local miễn phí)
 node scripts/generate-voiceover.mjs

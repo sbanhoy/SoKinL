@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# agentvid-icons.sh — Iconify → asset icon nền trong suốt cho project video SoKinL AI / AgentVid
+# sokinl-icons.sh — Iconify → asset icon nền trong suốt cho project video SoKinL AI / AgentVid
 #
 # Iconify (icon-sets.iconify.design) là kho tổng hợp 200k+ icon; MỖI ICON SET GIỮ LICENSE RIÊNG,
 # nên script luôn ghi LICENSE-MANIFEST.txt (set + SPDX + tác giả + link) mỗi lần tải.
 #
-#   bash tools/agentvid-icons.sh search "study" --limit 8
-#   bash tools/agentvid-icons.sh license simple-icons tabler logos
-#   bash tools/agentvid-icons.sh get simple-icons:duolingo tabler:device-mobile \
+#   bash tools/sokinl-icons.sh search "study" --limit 8
+#   bash tools/sokinl-icons.sh license simple-icons tabler logos
+#   bash tools/sokinl-icons.sh get simple-icons:duolingo tabler:device-mobile \
 #        --out option-compare-music-sources-9x16/assets/icons --color '#FFD166' --height 512 --png
 #
 # Cần: curl, jq. --png cần rsvg-convert (brew install librsvg) hoặc ImageMagick.
@@ -34,7 +34,7 @@ api_get() { # $1 = path + query → stdout JSON
 
 usage() {
   cat <<'EOF'
-agentvid-icons.sh — tải icon vector nền trong suốt từ Iconify vào project
+sokinl-icons.sh — tải icon vector nền trong suốt từ Iconify vào project
 
   search  <từ khoá> [--limit N]
       Tìm icon, in ra dạng prefix:name (dán thẳng vào lệnh get).
@@ -50,7 +50,7 @@ agentvid-icons.sh — tải icon vector nền trong suốt từ Iconify vào pro
         --png          xuất thêm PNG nền trong suốt (cần rsvg-convert hoặc ImageMagick)
 
 Ví dụ dùng thật trong kit "Which One" (So sánh ứng dụng học tập):
-  bash tools/agentvid-icons.sh get simple-icons:duolingo simple-icons:khanacademy \
+  bash tools/sokinl-icons.sh get simple-icons:duolingo simple-icons:khanacademy \
       --out option-compare-music-sources-9x16/assets/icons --color '#FFD166' --png
 EOF
 }

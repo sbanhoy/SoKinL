@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gate A (content review) cho kit Review nhà — agentvid-house-review-9x16.
+"""Gate A (content review) cho kit Review nhà — sokinl-house-review-9x16.
 
   python3 review-script.py --project <project> [--strict]
 
@@ -188,7 +188,7 @@ def main():
     out.mkdir(exist_ok=True)
     report = {
         "gate": "A",
-        "kit": "agentvid-house-review-9x16",
+        "kit": "sokinl-house-review-9x16",
         "ok": ok,
         "checkedAt": datetime.now().isoformat(timespec="seconds"),
         "errors": errors,

@@ -1,5 +1,5 @@
 ---
-name: agentvid-kids-story-9x16
+name: sokinl-kids-story-9x16
 description: "SoKinL AI motion skill: turn ONE children's fable or folk tale into a 60–180 s vertical (1080x1920) storybook video in 7 scenes: hook-character (0–3s) -> problem -> 3 beats -> refrain (>=2x verbatim) -> moral (1 sentence <=20 words) + credit. Look 'storybook-pastel' (warm cream paper #FFFDF5, soft pastel shapes, rounded typography, geometric characters with dot eyes), safe top 300 / bottom 300, on-screen captions <=6 words."
 user-invocable: true
 metadata:
@@ -97,7 +97,7 @@ Pipeline tự động chặn và ném lỗi (`throw Error`) nếu phát hiện b
 ## Lệnh Chạy Pipeline
 ```bash
 # 1. Khởi tạo dự án mới từ skill
-node ~/.claude/skills/agentvid-kids-story-9x16/scripts/new-project.mjs <project-dir> [--story=path/to/story.json]
+node ~/.claude/skills/sokinl-kids-story-9x16/scripts/new-project.mjs <project-dir> [--story=path/to/story.json]
 
 # 2. Tạo giọng đọc kể chuyện AI (VieNeu local Ngọc Linh/Thanh Bình, tempo 0.98)
 node scripts/generate-voiceover.mjs

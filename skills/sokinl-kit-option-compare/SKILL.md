@@ -58,8 +58,8 @@ Tool của workspace: `ROOT="/Users/luongthanhvanlong/Documents/VScode/Content C
 # pack sẵn cho "Which One" ứng dụng học tập (9 app, trắng, nền trong suốt 512px, license CC0)
 mkdir -p assets/icons && cp "$ROOT/video-lib/icons/which-one/"simple-icons-*.png assets/icons/
 # app khác: tìm rồi tải theo màu brand
-bash "$ROOT/tools/agentvid-icons.sh" search "<tên app>" --limit 8
-bash "$ROOT/tools/agentvid-icons.sh" get simple-icons:<slug> \
+bash "$ROOT/tools/sokinl-icons.sh" search "<tên app>" --limit 8
+bash "$ROOT/tools/sokinl-icons.sh" get simple-icons:<slug> \
   --out assets/icons --color '#ffffff' --height 512 --png
 ```
 

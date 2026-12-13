@@ -63,7 +63,7 @@ Sơ đồ/công thức chưa có widget sẵn → vẽ tay bằng **Excalidraw**
   để sửa lại mà không vẽ lại.
 - Chỉ dùng cho `prop`/flow riêng — **không** thay widget chuẩn của kit (vẫn phải ≥5 widget khác nhau).
 - Cần icon rời cho nhãn: `ROOT="/Users/luongthanhvanlong/Documents/VScode/Content Creater"` →
-  `bash "$ROOT/tools/agentvid-icons.sh" get tabler:<tên> --out assets/icons --color '#1e1e1e' --png`
+  `bash "$ROOT/tools/sokinl-icons.sh" get tabler:<tên> --out assets/icons --color '#1e1e1e' --png`
   (tool tự ghi `LICENSE-MANIFEST.txt`, giữ lại + credit trong `out/README.md`).
 - Kit này **music-only, không có phụ đề** → **không** áp `srt-qc.py`; cần bản có phụ đề/giọng đọc thì dùng `tech-brief`.
 

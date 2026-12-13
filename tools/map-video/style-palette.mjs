@@ -1,7 +1,7 @@
 /**
  * style-palette.mjs — lớp token palette dùng chung cho 2 engine render trong workspace:
  *   · tools/map-video/build.mjs     (kit `property`, skill agentvid-property-9x16)
- *   · tools/house-review/build.mjs  (kit `review`,   skill agentvid-house-review-9x16)
+ *   · tools/house-review/build.mjs  (kit `review`,   skill sokinl-house-review-9x16)
  *
  * Vì sao có tệp này (HM#1 — "Biến màu toàn kit"): 2 kit trên là kit cuối chưa đọc palette
  * FrameJam Style. Đổi Style trong FrameJam thì catalog đổi, nhưng video render ra vẫn màu cũ,

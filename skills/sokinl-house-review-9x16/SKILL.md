@@ -1,5 +1,5 @@
 ---
-name: agentvid-house-review-9x16
+name: sokinl-house-review-9x16
 description: >-
   Kit video 9:16 dài 30-40 giây review một dự án hoặc căn nhà cụ thể: hook, bản đồ neon tuyến thật
   kèm km/phút, số liệu, tiện ích, giá và tỷ suất. Bố cục báo chí (giấy kem, số lớn), đoạn bản đồ
@@ -8,7 +8,7 @@ when_to_use: >-
   Dùng khi cần review chung cư hoặc nhà phố để bán, trả lời "có đáng mua không", hoặc so sánh
   giá với vị trí và pháp lý.
 ---
-# agentvid-house-review-9x16 — Kit "Review nhà" (9:16, 30–40s)
+# sokinl-house-review-9x16 — Kit "Review nhà" (9:16, 30–40s)
 
 Video review **một dự án/căn nhà cụ thể**: hook → **bản đồ neon tuyến thật (km/phút)** → số liệu →
 tiện ích → giá + tỷ suất. Bố cục báo chí (giấy kem, số lớn), đoạn bản đồ dùng style tối của map-video

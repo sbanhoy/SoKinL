@@ -39,7 +39,7 @@ Gặp việc đụng vùng cấm: dừng, ghi `status=blocked`, báo.
 ### 3.1 Soi frontmatter skill (29/11/2026)
 
 Bộ kiểm `node tools/night/checks/check-skill-frontmatter.mjs [thư-mục]` soi theo chuẩn rút từ
-58 file thật của Anthropic. Đã sửa 6 lỗi: `sokinl-kit-life-problem` và `agentvid-house-review-9x16`
+58 file thật của Anthropic. Đã sửa 6 lỗi: `sokinl-kit-life-problem` và `sokinl-house-review-9x16`
 thiếu frontmatter hoàn toàn (DSH không nạp được, catalog không thấy), `skill-stocktake` thiếu `name`,
 `pr` description 29 ký tự, và 4 skill `agentvid-motion-*` có description dài quá 900 ký tự
 (đã tách cue sang `when_to_use`). Kết quả: 92/92 skill `~/.claude/skills` sạch, 64/64 `~/.agents/skills` sạch.

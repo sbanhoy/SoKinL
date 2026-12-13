@@ -53,7 +53,7 @@ agentvid-motion-big-canvas-mindmap-9x16 agentvid-motion-comic-hype-9x16 agentvid
 agentvid-motion-option-compare-basic-9x16 agentvid-motion-option-compare-pro-9x16
 agentvid-motion-product-promo-9x16 agentvid-motion-profile-intro-16x9 agentvid-motion-tech-brief-9x16
 agentvid-motion-kinetic-type-9x16 agentvid-motion-saas-demo-9x16
-agentvid-property-9x16 agentvid-house-review-9x16
+agentvid-property-9x16 sokinl-house-review-9x16
 explainer-ai-for-business-music explainer-english-learning-voice
 sokinl-kit-farm-market sokinl-kit-tech-brief sokinl-kit-comic-hype sokinl-kit-option-compare
 sokinl-kit-explainer sokinl-kit-product-promo sokinl-kit-big-canvas sokinl-kit-life-problem

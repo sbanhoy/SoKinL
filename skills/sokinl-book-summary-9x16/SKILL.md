@@ -1,5 +1,5 @@
 ---
-name: agentvid-book-summary-9x16
+name: sokinl-book-summary-9x16
 description: "SoKinL AI motion skill: turn ONE book into a 60–90 s vertical (1080x1920) book summary video in 4 phases: hook (quote ≤ 25 words) -> stakes -> payoff (3 ideas) -> action (24h habit + CTA save). Look 'giấy sách' (warm paper #F7F4EC, dark ink #1B1A17, navy ink accent #1B365D, Be Vietnam Pro + serif font for quote), safe top 300 / bottom 300, chunked captions 2–5 words."
 user-invocable: true
 metadata:
@@ -89,7 +89,7 @@ Pipeline tự động chặn và ném lỗi (`throw Error`) nếu vi phạm bấ
 ## Lệnh Chạy Pipeline
 ```bash
 # 1. Khởi tạo dự án mới từ skill
-node ~/.claude/skills/agentvid-book-summary-9x16/scripts/new-project.mjs <project-dir> [--book=path/to/book.json]
+node ~/.claude/skills/sokinl-book-summary-9x16/scripts/new-project.mjs <project-dir> [--book=path/to/book.json]
 
 # 2. Tạo giọng đọc AI (VieNeu local miễn phí)
 node scripts/generate-voiceover.mjs

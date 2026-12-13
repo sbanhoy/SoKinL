@@ -18,7 +18,7 @@ Nguồn: `sokinl-ai/app/kits.mjs` (16 kit) + kiểm tra file thật trên đĩa.
 | `big-canvas` | ✓ | ✓ agentvid-motion-big-canvas-mindmap-9x16 | 9 | 1 | ✓ | — | — | 90–180 s | 9:16 |
 | `life-problem` | ✓ | ✓ sokinl-kit-life-problem | 6 | 3 | ✓ | ✓ | — | 40–70 s | 9:16 |
 | `property` | ✓ | ✓ agentvid-property-9x16 | 3 | 1 | ✓ | ✓ | ✓ | 20–40 s | 9:16 |
-| `review` | ✓ | ✓ agentvid-house-review-9x16 | 3 | 1 | ✓ | ✓ | ✓ | 25–40 s | 9:16 |
+| `review` | ✓ | ✓ sokinl-house-review-9x16 | 3 | 1 | ✓ | ✓ | ✓ | 25–40 s | 9:16 |
 | `kinetic-type` | ✓ | ✓ agentvid-motion-kinetic-type-9x16 | 6 | 3 | ✓ | ✓ | ✓ | 10–25 s | 9:16 |
 | `saas-demo` | ✓ | ✓ agentvid-motion-saas-demo-9x16 | 6 | 3 | ✓ | ✓ | ✓ | 20–40 s | 9:16 |
 | `app-teardown` | ✓ | ✓ agentvid-motion-app-teardown-9x16 | 6 | 3 | ✓ | ✓ | ✓ | 13–32 s | 9:16 |

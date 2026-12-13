@@ -3,7 +3,7 @@
 export PATH=/opt/homebrew/bin:$PATH
 WS="/Users/luongthanhvanlong/VScode/Content Creater"; cd "$WS" || exit 2
 TAG=$1; KIT=$2; FILL=$3; L=/tmp/ab/$TAG.log; : > $L; D=/tmp/vis/$TAG; rm -rf $D; mkdir -p $D /tmp/claude-pull/ab
-C="$WS/agentvid-kits-2026-10/.claims/render"; ME="$C/claude-vis-$TAG.lock"
+C="$WS/.claims/render"; ME="$C/claude-vis-$TAG.lock"
 busy(){ for f in "$C"/*.lock; do [ -f "$f" ] || continue; [ "$f" = "$ME" ] && continue; p=$(cut -d' ' -f1 "$f"); [ -n "$p" ] && kill -0 "$p" 2>/dev/null && return 0; done; return 1; }
 for i in $(seq 1 360); do busy || break; sleep 10; done; echo "$$ $(date +%s) claude fill-render $TAG" > "$ME"; trap 'rm -f "$ME"' EXIT
 rsync -a --exclude renders --exclude snapshots --exclude out kits/kit-$KIT/ $D/

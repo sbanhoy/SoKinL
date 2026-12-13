@@ -66,7 +66,7 @@ node ~/.claude/skills/sokinl-custom-formats/scripts/verify.mjs .
 node ~/.claude/skills/sokinl-custom-formats/scripts/make-srt.mjs .
 bash ~/.claude/skills/sokinl-custom-formats/scripts/finish.sh .
 ```
-- `finish.sh` **tự claim/release render lock** (`agentvid-kits-2026-10/.claims/render`); nếu bạn đã giữ lock thủ công thì chạy `RENDER_LOCK_HELD=1 bash finish.sh .`. Không render song song.
+- `finish.sh` **tự claim/release render lock** (`.claims/render`); nếu bạn đã giữ lock thủ công thì chạy `RENDER_LOCK_HELD=1 bash finish.sh .`. Không render song song.
 - `finish.sh` render → loudnorm −14 LUFS → SRT → poster → QC; mục tiêu **QC 10/10 PASS**.
 - Không render full video song song với agent khác.
 

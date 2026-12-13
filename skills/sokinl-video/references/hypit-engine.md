@@ -89,7 +89,7 @@ số liệu lệch giữa tiêu đề và thanh tiến trình, cảnh cảnh bá
    hoặc caption từ SRT chia theo ký tự (chấp nhận xấp xỉ, ghi rõ trong report).
 6. Màu có thể **tối hơn source ~40%** nếu sai color range — luôn so 1 frame biết trước màu sau khi render.
 7. Build local ~28 fps; video 3 phút ≈ 3 phút rasterize — vẫn phải giữ render lock
-   `agentvid-kits-2026-10/.claims/render`.
+   `.claims/render`.
 
 ## 7. Thư viện component (12)
 

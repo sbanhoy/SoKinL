@@ -97,5 +97,5 @@ Bước tiếp theo:
   node "${path.join(skill, 'scripts', 'verify.mjs')}" .
   bash "${path.join(skill, 'scripts', 'finish.sh')}" .
 `);
-console.log('! Trước khi render: giữ render lock — mkdir "<workspace>/agentvid-kits-2026-10/.claims/render" (xong: rmdir).');
+console.log('! Trước khi render: giữ render lock — mkdir "<workspace>/.claims/render" (xong: rmdir).');
 console.log('! Không sửa src/ui.jsx, src/fonts.js, src/data.js hay layout constant trong src/FaceOff.jsx / src/MythFact.jsx.');

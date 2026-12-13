@@ -33,10 +33,8 @@ content-kit
 data
 demo
 docs
-du-an-01
 editorial
 hypit-lab
-kit-life-problem-9x16
 kits
 labs
 map
@@ -51,10 +49,10 @@ sokinl-ai
 sokinl-brand
 sokinl-core
 sokinl-house
+tests
 tmp
 TOOL.md
 tools
-truyen-so-canh-cua-duoi-goc-oi-p2
 vendor
 video-kit-vn
 video-lib

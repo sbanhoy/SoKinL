@@ -105,7 +105,7 @@ Một look duy nhất: **bản đồ đêm + tuyến vẽ dần + banner tiêu �
 ## 6. Chạy kit (3 lệnh)
 
 ```bash
-cd kit-life-problem-9x16
+cd kits/kit-life-problem-9x16
 
 # 1. Dựng timeline + giọng đọc 1 take + caption
 node engine/build.mjs --script data/sample-metro.json
@@ -151,7 +151,7 @@ Không render khi A/B chưa pass. Không stamp gate hộ người khác.
 ## 9. Cấu trúc
 
 ```
-kit-life-problem-9x16/
+kits/kit-life-problem-9x16/
 ├── SKILL.md                 ← file này
 ├── theme.json               ← màu/font/banner variant/độ dài
 ├── data/sample-metro.json   ← script mẫu (sửa file này cho dự án mới)

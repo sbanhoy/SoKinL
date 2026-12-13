@@ -6,7 +6,7 @@
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd) || exit 2
 WS=$(cd "$HERE/../.." && pwd) || exit 2
-DEF_DIR="$WS/agentvid-kits-2026-10/.claims/render"
+DEF_DIR="$WS/.claims/render"
 DEF_ARCHIVE="$WS/_archive/claims-render"
 MAX_AGE=28800
 

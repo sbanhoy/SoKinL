@@ -3,7 +3,7 @@
 # Log: /tmp/ab/<nhan-goc>-queue.log ; mỗi bản: /tmp/ab/<nhan-goc>-v1.log, -v2.log
 export PATH=/opt/homebrew/bin:$PATH
 WS="/Users/luongthanhvanlong/VScode/Content Creater"
-C="$WS/agentvid-kits-2026-10/.claims/render"; ME="$C/claude-ab.lock"
+C="$WS/.claims/render"; ME="$C/claude-ab.lock"
 TAG="$1"; KIT="$2"; Q="$3"; mkdir -p /tmp/ab; QL=/tmp/ab/$TAG-queue.log
 log(){ echo "$(date +%T) $*" >> $QL; }
 busy(){

@@ -56,7 +56,7 @@ node "$SKILL/scripts/verify.mjs" .              # exit 0 = PASS (schema, ids, ti
 bash "$SKILL/scripts/finish.sh" .               # build-timeline → render → loudnorm −14 → SRT → poster → QC
 ```
 
-`finish.sh` **tự giữ render lock** `agentvid-kits-2026-10/.claims/render` khi tìm thấy thư mục
+`finish.sh` **tự giữ render lock** `.claims/render` khi tìm thấy thư mục
 `.claims` cạnh project (project trong workspace); xong tự trả lock. Chạy ngoài workspace thì không cần lock.
 Nếu lock đang bận, script chờ tối đa `RENDER_LOCK_WAIT_SECONDS` (mặc định 1800s) rồi báo lỗi — **không tự xoá
 lock của người khác**. Nếu bạn đã tự giữ lock theo `COORDINATION.md` thì chạy `RENDER_LOCK_HELD=1 bash finish.sh .`
@@ -65,7 +65,7 @@ lock của người khác**. Nếu bạn đã tự giữ lock theo `COORDINATION
 `finish.sh` nhận thư mục project (mặc định `$PWD`); có thể chạy `SKIP_RENDER=1 bash finish.sh .`
 để bỏ bước render (dùng `out/master-raw.mp4` có sẵn — tiện retry hậu kỳ).
 
-Chỉ render full video khi đã giữ `agentvid-kits-2026-10/.claims/render`; xong trả lock.
+Chỉ render full video khi đã giữ `.claims/render`; xong trả lock.
 QC mục tiêu: **10/10 PASS** (`out/qc/qc-report.txt`).
 
 ## Schema `data/video.json` (tóm tắt)

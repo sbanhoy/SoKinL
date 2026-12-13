@@ -1,4 +1,4 @@
-# kit-life-problem-9x16 — Kit giải thích vấn đề cuộc sống
+# kits/kit-life-problem-9x16 — Kit giải thích vấn đề cuộc sống
 
 Video 9:16, 40–70 s: bóc cơ chế một vấn đề đời sống bằng bản đồ đêm vẽ lại + một con số gây bất ngờ + một câu chốt dùng lại được.
 

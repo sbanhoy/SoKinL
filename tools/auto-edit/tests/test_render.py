@@ -9,7 +9,7 @@ from probe import probe
 from render import build_filtergraph, render_lock, render_long
 
 ROOT = Path(__file__).resolve().parents[3]
-SRC = ROOT / "du-an-01/Quay/A002.mp4"
+SRC = ROOT / "tests/fixtures/du-an-01/Quay/A002.mp4"
 
 
 def make_edl(path=SRC, keep=None):
@@ -46,7 +46,7 @@ class FiltergraphTest(unittest.TestCase):
 
 class LockTest(unittest.TestCase):
     def test_lock_is_taken_and_released_even_on_error(self):
-        claim = Path("agentvid-kits-2026-10/.claims/render")
+        claim = Path(".claims/render")
         with self.assertRaises(RuntimeError):
             with render_lock(timeout=5):
                 self.assertTrue(claim.exists())

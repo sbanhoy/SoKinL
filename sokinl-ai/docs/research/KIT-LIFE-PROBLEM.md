@@ -1,7 +1,7 @@
 # Research — Kit `life-problem` (Giải thích vấn đề cuộc sống, 9:16)
 
 Ngày làm: 2026-11-01. Người làm: DSH. Trạng thái: G1 xong, G2 xong, G3 chờ render mẫu.
-Kit đích: `kit-life-problem-9x16/` (engine Chrome+ffmpeg, không phụ thuộc kit khác).
+Kit đích: `kits/kit-life-problem-9x16/` (engine Chrome+ffmpeg, không phụ thuộc kit khác).
 
 ---
 

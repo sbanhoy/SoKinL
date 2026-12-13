@@ -7,7 +7,7 @@ export PATH=/opt/homebrew/bin:$PATH
 WS="/Users/luongthanhvanlong/VScode/Content Creater"; cd "$WS" || exit 2
 KIT="$1"; SRC="$2"; L=/tmp/ab/rab-$KIT.log; mkdir -p /tmp/ab /tmp/claude-pull/ab; : > "$L"
 log(){ echo "$(date +%T) $*" >> "$L"; }
-C="$WS/agentvid-kits-2026-10/.claims/render"; ME="$C/claude-rab-$KIT.lock"
+C="$WS/.claims/render"; ME="$C/claude-rab-$KIT.lock"
 busy(){ for f in "$C"/*.lock; do [ -f "$f" ] || continue; [ "$f" = "$ME" ] && continue; p=$(cut -d' ' -f1 "$f"); [ -n "$p" ] && kill -0 "$p" 2>/dev/null && return 0; done; pgrep -f 'make.sh .* render' >/dev/null && return 0; return 1; }
 for i in $(seq 1 360); do busy || break; sleep 10; done
 echo "$$ $(date +%s) claude render-ab $KIT" > "$ME"

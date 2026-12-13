@@ -13,7 +13,7 @@ from pathlib import Path
 from probe import probe as probe_media
 
 ROOT = Path(__file__).resolve().parents[2]
-CLAIM = ROOT / "agentvid-kits-2026-10/.claims/render"
+CLAIM = ROOT / ".claims/render"
 FADE = 0.0667
 BATCH = 60
 TARGET = "loudnorm=I=-14:TP=-1:LRA=11"

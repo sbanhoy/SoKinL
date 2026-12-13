@@ -29,7 +29,7 @@ const SB_RID = "rev_32f3844227";
 const V4_RID = "rev_9b8a09cee2";
 // Fixture lịch sử version. Vinhomes (4 version) bị xoá có chủ đích 09/12 để trống ổ (anh Long xác nhận);
 // chuyển sang project thật còn trên đĩa. Các tiêu chí đều tổng quát theo mảng versions, không ghim số 4.
-const V4_PROJ = "truyen-so-canh-cua-duoi-goc-oi-p2";
+const V4_PROJ = "projects/truyen-so-canh-cua-duoi-goc-oi-p2";
 const V4 = V4_PROJ + "/data/versions.json";
 const KIT_ID = "demo-farm-market-v2-chanh-mat-ong";
 const KIT = "kits/" + KIT_ID;

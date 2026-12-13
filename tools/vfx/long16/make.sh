@@ -18,7 +18,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 WS="$(cd "$HERE/../../.." && pwd)"
 PY=/usr/bin/python3
 HELPER="$HERE/loud.py"
-CLAIM="$WS/agentvid-kits-2026-10/.claims/render"
+CLAIM="$WS/.claims/render"
 STALE=28800                 # khoa khong ai giu qua 8 gio thi tiep quan (nhu render-lock.sh:11)
 MIN_FREE_KB=$((10 * 1024 * 1024))   # 10 GB (spec)
 W=1920 H=1080 FPS=30

@@ -67,8 +67,8 @@ mkdir -p out/qc
 # ---------------------------------------------------------------- render lock
 CLAIMS_DIR=""
 for base in "$PROJECT_DIR" "$PROJECT_DIR/.."; do
-  if [[ -d "$base/agentvid-kits-2026-10/.claims" ]]; then
-    CLAIMS_DIR="$base/agentvid-kits-2026-10/.claims"
+  if [[ -d "$base/.claims" ]]; then
+    CLAIMS_DIR="$base/.claims"
     break
   fi
 done

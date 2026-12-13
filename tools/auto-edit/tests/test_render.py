@@ -44,6 +44,7 @@ class FiltergraphTest(unittest.TestCase):
         self.assertIn("acrossfade", graph)
 
 
+@unittest.skipUnless(SRC.exists(), "thiếu fixture {}".format(SRC.name))
 class LockTest(unittest.TestCase):
     def test_lock_is_taken_and_released_even_on_error(self):
         claim = Path(".claims/render")
@@ -54,6 +55,7 @@ class LockTest(unittest.TestCase):
         self.assertFalse(claim.exists())
 
 
+@unittest.skipUnless(SRC.exists(), "thiếu fixture {}".format(SRC.name))
 class RenderTest(unittest.TestCase):
     def test_renders_three_segments_to_one_six_second_file(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -66,6 +68,7 @@ class RenderTest(unittest.TestCase):
             self.assertEqual((info.width, info.height), (1080, 1920))
 
 
+@unittest.skipUnless(SRC.exists(), "thiếu fixture {}".format(SRC.name))
 class BatchTest(unittest.TestCase):
     def test_many_segments_render_through_the_concat_path(self):
         import render as render_module
@@ -82,6 +85,7 @@ class BatchTest(unittest.TestCase):
             self.assertAlmostEqual(probe(out).duration, 6.0, delta=0.2)
 
 
+@unittest.skipUnless(SRC.exists(), "thiếu fixture {}".format(SRC.name))
 class FractionalFpsTest(unittest.TestCase):
     def test_fractional_fps_is_written_exactly(self):
         edl = make_edl()

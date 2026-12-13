@@ -34,6 +34,7 @@ def make_edl(keep=None, cuts=None):
     }
 
 
+@unittest.skipUnless(SRC.exists(), "thiếu fixture {}".format(SRC.name))
 class QcTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -73,6 +74,7 @@ class QcTest(unittest.TestCase):
         self.assertIn("loudness_out_of_range", result["problems"])
 
 
+@unittest.skipUnless(SRC.exists(), "thiếu fixture {}".format(SRC.name))
 class FpsTest(unittest.TestCase):
     def test_fps_mismatch_is_reported(self):
         edl = make_edl()
@@ -81,6 +83,7 @@ class FpsTest(unittest.TestCase):
         self.assertIn("fps_mismatch", result["problems"])
 
 
+@unittest.skipUnless(SRC.exists(), "thiếu fixture {}".format(SRC.name))
 class ToleranceTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

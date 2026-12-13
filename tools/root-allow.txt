@@ -25,12 +25,9 @@ _archive
 AGENTS.local.md
 AGENTS.md
 agentvid-kits-2026-10
-anh
 assets
 bench
-big-canvas-sample-9x16
 brand
-co-thon-nu-viet-nam-ban-2
 concepts
 content-kit
 data
@@ -38,7 +35,6 @@ demo
 docs
 du-an-01
 editorial
-footage-bum-danh-van-9x16
 hypit-lab
 kit-life-problem-9x16
 kits
@@ -46,7 +42,6 @@ labs
 map
 music-lib
 NOW.md
-option-compare-music-sources-9x16
 out
 projects
 qc-lead
@@ -59,7 +54,6 @@ sokinl-house
 tmp
 TOOL.md
 tools
-truyen-so-canh-cua-duoi-goc-oi-p1
 truyen-so-canh-cua-duoi-goc-oi-p2
 vendor
 video-kit-vn

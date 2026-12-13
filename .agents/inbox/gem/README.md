@@ -19,3 +19,6 @@ Gem KHÔNG nhắn anh Long để nhờ chạy lệnh nữa — **không gửi ch
 3. Chỉ huy (Claude) kiểm `.req` theo lịch mỗi giờ (07–23h), chạy bằng `node tools/gem-relay/relay.mjs` (cầm gậy `gem`, `run-task.sh`, nhả gậy). Kết quả: `.agents/inbox/gem-run/gem-<việc>.done` (JSON: verify, exit, đường dẫn RESULT.md) hoặc `.rejected` (lý do). Trong lúc chờ, làm việc khác không phụ thuộc.
 4. Đọc `.done` → đọc `.agents/runs/<id>/RESULT.md` → làm tiếp. Không tự kết luận từ số đo trong sandbox.
 5. Mỗi phiếu xong vẫn báo 1 dòng `.agents/inbox/claude/TU-GEM-<ngày>-<số>.md`; chỉ huy tự kiểm lại.
+
+## Phiếu nối tiếp (chỉ huy nhận 13/12/2026)
+Dòng báo `TU-GEM-*.md` khi giao `.diff` hoặc tài nguyên trung gian phải kèm 1–2 dòng **lệnh áp + lệnh kiểm** chạy được ngay (vd `git apply va27/x.diff && node tools/...`), để chỉ huy hoặc lượt trực nhặt chạy nối tiếp. Tài nguyên đã nghiệm thu: copy vào `assets/reusable/` và thêm dòng vào `assets/INDEX.md`.

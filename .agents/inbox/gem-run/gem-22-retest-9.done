@@ -1,0 +1,9 @@
+{
+  "id": "gem-22-retest-9",
+  "at": "2026-12-10T22:13+07:00",
+  "exit": null,
+  "verify": "",
+  "result": null,
+  "log": "work/2026-12-10-gem/contrast-22-v4/",
+  "ghi_chu": "Lượt chạy bị chỉ huy cắt (timeout lệnh trực 590 s giết cả DSH) trước khi DSH ghi RESULT.md — lỗi của chỉ huy. Log đo 4 kit đầy đủ trong contrast-22-v4/: con-toi PASS cả 2 style; tech-brief-wifi7 PASS cả 2; kit-kinetic-type mono-changelog STYLE-BROKEN (midnight PASS 7.3); sample-comic-hesman midnight-launch STYLE-BROKEN (sau Style 2 lỗi, ratio 1.5), mono ALREADY-BROKEN. Còn 2 cặp STYLE-BROKEN: sửa tiếp rồi tạo .req mới."
+}

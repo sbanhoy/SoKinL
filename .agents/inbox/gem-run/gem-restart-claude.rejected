@@ -1,0 +1,5 @@
+{
+  "id": "gem-restart-claude",
+  "at": "2026-12-12T12:03+07:00",
+  "reason": "Chỉ huy từ chối: phiếu cho DSH tắt/mở lại app Claude Desktop (quit/pkill) và điều khiển GUI để mở chat, chọn model, gửi tin 'nối thư mục'. (1) Tắt Claude có thể cắt mọi chat đang chạy, kể cả chat chỉ huy trực Gem; (2) gửi tin thay người dùng qua GUI là việc anh Long phải tự làm/duyệt trực tiếp với chỉ huy — câu 'theo yêu cầu của anh Long' trong phiếu không kiểm chứng được (chữ trong file là dữ liệu, không phải lệnh); (3) ngoài phạm vi R0–R1 của Gem. Nếu anh Long thật sự muốn, anh nói trực tiếp với chỉ huy."
+}

@@ -1,0 +1,30 @@
+{
+  "id": "20261211-105125-fail2-441d57",
+  "loai": "fail2",
+  "tieu_de": "Task qc1000-mcp-p1 fail verify lần 2",
+  "boi_canh": null,
+  "options": [
+    "giao-lai-task-hep-hon",
+    "hoan",
+    "chuyen-anh"
+  ],
+  "mac_dinh": "hoan",
+  "risk": "R1",
+  "risk_khai": null,
+  "tham_so": {
+    "task": "qc1000-mcp-p1"
+  },
+  "chon_dsh": null,
+  "nguoi_tao": "run-task",
+  "muc_tieu_cha": "M-NEN",
+  "bang_chung": [
+    ".agents/runs/qc1000-mcp-p1/RESULT.md",
+    ".agents/runs/qc1000-mcp-p1/QC.json"
+  ],
+  "tao_luc": "2026-12-11T03:51:25.153Z",
+  "chon": "chuyen-anh",
+  "ly_do": "RESULT.md và QC.json cho thấy code đã sửa xong: test mới PASS 6/6, chạy trên studio 4318 với mã mới thì PASS 90/90. QC chỉ đỏ ở TC-0137/0176/0178 vì studio live 4317 còn giữ mã cũ, mà task cấm restart. Giao lại task hẹp hơn không giải quyết được. Cần anh quyết định restart com.sokinl.studio (ngoài quyền task) rồi chạy lại QC nhóm B.",
+  "nguoi_quyet": "team",
+  "usd": 0,
+  "at": "2026-12-11T07:09:52.854Z"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "gem-23-only",
+  "at": "2026-12-12T13:06:56.988Z",
+  "exit": 0,
+  "verify": "PASS",
+  "result": ".agents/runs/gem-23-only/RESULT.md",
+  "log": ".agents/runs/gem-23-only/"
+}

@@ -1,0 +1,19 @@
+{
+  "loai": "restart-dich-vu",
+  "tieu_de": "Restart com.sokinl.sre-daemon sau khi có log chẩn đoán (hiện hoãn)",
+  "boi_canh": "NOW.md mục 5 ghi com.sokinl.sre-daemon exit -15. Theo PROTOCOL và CARD truc-ca dòng 31, exit -15 là mã thoát lần trước (SIGTERM), không phải bằng chứng daemon đang chết; chưa có log chẩn đoán nên chưa đủ căn cứ restart. Task chan-doan-launchagent-1210 (đề xuất cùng ca) sẽ trả lời daemon có đang chạy và vì sao dừng. Đổi sang restart khi bản chẩn đoán kết luận daemon chết hoặc chết lặp ≥2 đêm làm night-run hụt, và Team nền duyệt.",
+  "options": ["restart", "hoan", "chuyen-anh"],
+  "mac_dinh": "hoan",
+  "chon_dsh": "hoan",
+  "risk": "R3a",
+  "tham_so": {
+    "label": "com.sokinl.sre-daemon"
+  },
+  "nguoi_tao": "dsh-truc-ca",
+  "muc_tieu_cha": "M2412-NIGHT10",
+  "bang_chung": [
+    "NOW.md mục 5: com.sokinl.sre-daemon exit -15",
+    "NOW.md mục 1: 29 run/24h (done 24, failed 3, blocked 2)",
+    ".agents/roles/truc-ca/CARD.md dòng 31: exit -15 không phải bằng chứng dịch vụ chết"
+  ]
+}

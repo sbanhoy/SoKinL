@@ -1,0 +1,9 @@
+{
+  "id": "gem-22-retest-13",
+  "at": "2026-12-11T17:03+07:00",
+  "exit": null,
+  "verify": "",
+  "result": null,
+  "log": "/tmp/qc1000-contrast5.log",
+  "ghi_chu": "Không chạy: trùng lượt đo toàn bộ chỉ huy đang chạy từ 16:01 (/tmp/qc1000-chot-5.sh: contrast --both-styles --jobs 3 rồi qc-runner --signoff), 81/108 lúc 17:01; chạy song song sẽ ghi đè cùng báo cáo. Lưu ý: lượt này con-toi-noi-i-m-agree bị xếp STYLE-BROKEN ở MIDNIGHT-LAUNCH (ratio 4.24 @ div.or-head), lần trước ở MONO — cặp đổi qua lại giữa các lượt đo song song trong khi --only luôn sạch ⇒ nghi bộ đo bắt chữ lúc đang chuyển cảnh/fade. Chờ chỉ huy báo kết quả lượt 16:01 (~18:30)."
+}

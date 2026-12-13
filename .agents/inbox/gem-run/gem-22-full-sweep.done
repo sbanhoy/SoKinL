@@ -1,0 +1,9 @@
+{
+  "id": "gem-22-full-sweep",
+  "at": "2026-12-11T07:02+07:00",
+  "exit": null,
+  "verify": "",
+  "result": null,
+  "log": "/tmp/qc1000-contrast3.log",
+  "ghi_chu": "Không chạy bản thứ hai: chỉ huy đang chạy đúng lệnh này từ 04:45 (script /tmp/qc1000-chot-cuoi.sh, 92/108 cặp lúc 07:01; xong sẽ ghi sokinl-ai/docs/KIT-STYLE-CONTRAST.{json,md} rồi qc-runner --signoff). Đọc log /tmp/qc1000-contrast3.log. Đến 07:01 đã thấy 4 cặp STYLE-BROKEN MỚI ngoài nhóm cũ: kit-cinematic-explain (midnight-launch + mono-changelog), kit-learning-path/midnight-launch, kit-science-paper/midnight-launch — nghi do bản sửa token style toàn cục (framejam-catalog-bundle.json) kéo hỏng kit khác. Xem lại sửa đổi của em cho 2 style này."
+}

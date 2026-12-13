@@ -1,0 +1,8 @@
+{
+  "id": "gem-22-retest-12",
+  "at": "2026-12-11T08:17:18.331Z",
+  "exit": 0,
+  "verify": "FAIL",
+  "result": ".agents/runs/gem-22-retest-12/RESULT.md",
+  "log": ".agents/runs/gem-22-retest-12/"
+}

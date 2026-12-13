@@ -287,7 +287,11 @@
     {
       "id": "minimax/minimax-m3.1-flash",
       "name": "MiniMax M3.1 Flash (CC)",
-      "ctx": 1000000
+      "ctx": 1000000,
+      "input": [
+        "text",
+        "image"
+      ]
     },
     {
       "id": "meta/muse-spark-1.3",

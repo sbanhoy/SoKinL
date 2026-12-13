@@ -1,0 +1,1 @@
+Đã dọn 5 thư mục lẻ ở gốc vào _archive/ và cập nhật tools/root-allow.txt (theo lệnh anh Long); giữ 4 thư mục bị code/QC-1000 trỏ cứng; báo cáo tại work/2026-12-13-gem/BAO-CAO-DON-GOC-1312.md (root-lint còn báo sokinl-project-manifest.json có sẵn từ trước).

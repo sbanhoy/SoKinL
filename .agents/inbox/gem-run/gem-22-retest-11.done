@@ -1,0 +1,9 @@
+{
+  "id": "gem-22-retest-11",
+  "at": "2026-12-11T10:20+07:00",
+  "exit": 0,
+  "verify": "do-truc-tiep",
+  "result": null,
+  "log": "work/2026-12-10-gem/contrast-22-v6/",
+  "ghi_chu": "DSH chưa mở hạn mức (10:35) nên chỉ huy chạy thẳng 7 lệnh đo (không cần LLM). Kết quả: 0 STYLE-BROKEN trong 14 cặp — science-paper, learning-path, cinematic-explain, con-toi, tech-brief-wifi7, kinetic-type PASS cả 2 style; sample-comic-hesman ALREADY-BROKEN cả 2 (không tính TC-0853). Chỉ huy đang chạy đo toàn bộ + qc-runner --signoff."
+}

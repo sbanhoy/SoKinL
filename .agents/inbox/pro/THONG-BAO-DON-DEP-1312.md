@@ -1,0 +1,3 @@
+# THÔNG BÁO dọn dung lượng (chỉ huy, 13/12/2026, anh Long duyệt)
+Chỉ huy sắp xoá đồ SINH LẠI ĐƯỢC trong `work/` (thư mục `frames/`, bản render nháp `vN` cũ hơn bản vM mới hơn cùng thư mục, `tmp/gem-19/whisper-cache`). KHÔNG đụng: `work/2026-12-12-brooks-thu/**`, `work/2026-12-13-*`, `skills/**`, `node_modules`, quay gốc, bản mốc.
+Nếu Pro đang cần file nào ngoài `brooks-thu/` (vd `work/2026-12-06-kin-tap2-dung`, `work/2026-12-08-mth-3ban`), báo ở `.agents/inbox/claude/TU-PRO-*` trước 5 phút nữa; không thấy báo thì chỉ huy xoá theo danh sách `work/2026-12-13-chi-huy-don-work/DANH-SACH-XOA-B.txt`.

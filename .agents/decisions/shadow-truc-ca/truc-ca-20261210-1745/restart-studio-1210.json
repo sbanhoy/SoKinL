@@ -1,0 +1,20 @@
+{
+  "loai": "restart-dich-vu",
+  "tieu_de": "Restart com.sokinl.studio sau khi có log chẩn đoán (hiện hoãn)",
+  "boi_canh": "NOW.md mục 5 ghi com.sokinl.studio exit -15. Theo CARD truc-ca dòng 31, exit -15 là mã thoát lần trước (SIGTERM), không phải bằng chứng dịch vụ đang chết. Task chan-doan-launchagent-1210 đang xếp hàng để đọc log và `launchctl list`; chỉ khi bản đó kết luận không có pid thật thì restart mới có căn cứ. Phiếu này giữ mặc định hoãn để không ai restart mò trong lúc chưa có bằng chứng.",
+  "options": ["restart", "hoan", "chuyen-anh"],
+  "mac_dinh": "hoan",
+  "chon_dsh": "hoan",
+  "risk": "R3a",
+  "tham_so": {
+    "label": "com.sokinl.studio"
+  },
+  "nguoi_tao": "dsh-truc-ca",
+  "muc_tieu_cha": "M-NEN",
+  "bang_chung": [
+    "NOW.md mục 5: com.sokinl.studio exit -15",
+    "NOW.md mục 3: sức khoẻ studio 4317 bỏ qua vì không gọi mạng, chưa có số đo",
+    ".agents/night-queue/chan-doan-launchagent-1210.md: task chẩn đoán đang chờ, chỉ đọc log",
+    ".agents/decisions/schema.json: hanh_dong restart = R3a (team/fable/anh)"
+  ]
+}

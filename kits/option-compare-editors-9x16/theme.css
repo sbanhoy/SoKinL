@@ -3,7 +3,7 @@
    live in styles/layout-crt.css. 1080x1920, universal safe box: text x 80-900, y 360-1620. Zones: HUD y 372-415, stage y 440-1400,
    captions y 1440-1620. */
 :root {
-  --bg: #0a0c16; --ink: #f4f2ec; --accent: #3fe0b0; --accent2: #4d8dff; --surface: color-mix(in srgb, var(--paper, #0a0c16) 94%, var(--ink, #f4f2ec)); --mute: #878ca3; --bad: #ff3b4f;
+  --bg: #0a0c16; --ink: #f4f2ec; --accent: #3fe0b0; --accent2: #4d8dff; --surface: color-mix(in srgb, var(--paper, #0a0c16) 94%, var(--ink, #f4f2ec)); --mute: #878ca3; --bad: #de2b3e;
   --opt-1: #3fe0b0; --opt-2: #4d8dff; --opt-3: #f45cff; --opt-4: #ff8a3d;
   --display: "Archivo", "Be Vietnam Pro", sans-serif; --body: "Be Vietnam Pro", sans-serif; --mono: "JetBrains Mono", monospace;
   --brand-primary: #3fe0b0; --brand-secondary: #4d8dff; --brand-accent: #ff3b4f;

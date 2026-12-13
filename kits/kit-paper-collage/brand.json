@@ -1,0 +1,14 @@
+{
+  "name": "SoKinL AI",
+  "slug": "paper-collage",
+  "signature": "SoKinL AI",
+  "signatureAt": 1,
+  "tagline": "Làm video từ những gì bạn có.",
+  "hudLabel": "SOKINL AI",
+  "outroLine": "",
+  "url": "editor.kimminso.com",
+  "logo": "assets/brand/logo-dark-bg.png",
+  "logoOnLight": "assets/brand/logo-light-bg.png",
+  "logoMark": "assets/brand/logo-mark.png",
+  "colors": { "primary": "#c0392b", "secondary": "#f5e6c8", "accent": "#1a1a1a" }
+}

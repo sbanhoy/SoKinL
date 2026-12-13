@@ -1,0 +1,28 @@
+{
+  "versions": [
+    {
+      "number": 1,
+      "label": "v1",
+      "note": "Bản dựng v1 (Gốc)",
+      "videoPath": "out/master-9x16.mp4",
+      "createdAt": "2026-10-29T11:31:37.746Z",
+      "wordCount": 0,
+      "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/nha-toi-ban-dua-luoi-hoang/out/master-9x16.mp4",
+      "sourceSize": 4128206,
+      "sourceMtimeMs": 1793273497746.1545
+    },
+    {
+      "number": 2,
+      "label": "v2",
+      "note": "Bản dựng v2",
+      "videoPath": "out/master-9x16-social.mp4",
+      "createdAt": "2026-10-29T11:31:37.748Z",
+      "wordCount": 0,
+      "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/nha-toi-ban-dua-luoi-hoang/out/master-9x16-social.mp4",
+      "sourceSize": 2244882,
+      "sourceMtimeMs": 1793273497747.973
+    }
+  ],
+  "comments": [],
+  "batches": []
+}

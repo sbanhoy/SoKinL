@@ -1,0 +1,466 @@
+{
+  "template": "page-turn",
+  "scenes": [
+    {
+      "id": "p2-s01-intro",
+      "type": "beat-3",
+      "duration": 14,
+      "on_screen_text": "PHẦN 2",
+      "pages": [
+        {
+          "fromWord": 0,
+          "toWord": 25,
+          "text": "Hôm qua, Sò tìm thấy hạt mưa trên cành cao. Sáng nay, Sò quay lại, mang bình nước nhỏ và ba người bạn: Ếch, Chim Non,"
+        },
+        {
+          "fromWord": 26,
+          "toWord": 49,
+          "text": "Thỏ Con. Cánh cửa gỗ dưới gốc ổi mở ra, kêu cọt kẹt. Khu vườn đón Sò bằng mùi đất khô và tiếng gió."
+        },
+        {
+          "fromWord": 50,
+          "toWord": 56,
+          "text": "Hôm nay Sò sẽ không bỏ cuộc."
+        }
+      ],
+      "art": {
+        "prompt": "Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper texture, gentle lighting. No text, no letters, no words, no watermark. The little boy stepping through the tiny wooden door into the dry magical garden in the morning, holding a small water bottle, soft morning light, cracked earth.",
+        "file": "assets/illustrations/p2-s01-intro.png",
+        "ref": "assets/illustrations/character.png"
+      }
+    },
+    {
+      "id": "p2-s02-sang",
+      "type": "beat-3",
+      "duration": 14,
+      "on_screen_text": "Sương Trên Ngọn Cỏ",
+      "pages": [
+        {
+          "fromWord": 0,
+          "toWord": 19,
+          "text": "Sương còn đọng trên ngọn cỏ, ướt cả ống chân. Sò chạy ra gốc ổi, tay xách bình nước nhỏ,"
+        },
+        {
+          "fromWord": 20,
+          "toWord": 45,
+          "text": "trong bình còn ít nước dành cho Chim Non. Cánh cửa gỗ đã mở sẵn, như có ai vừa đẩy. Sò hít một hơi thật sâu,"
+        },
+        {
+          "fromWord": 46,
+          "toWord": 59,
+          "text": "bước qua. Bên kia, cuối con đường đất, ba cái bóng nhỏ đang chờ."
+        }
+      ],
+      "art": {
+        "prompt": "Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper texture, gentle lighting. No text, no letters, no words, no watermark. Morning dew on grass blades, the boy running toward the old guava tree carrying a small water bottle, golden sunrise behind him.",
+        "file": "assets/illustrations/p2-s02-sang.png",
+        "ref": "assets/illustrations/character.png"
+      }
+    },
+    {
+      "id": "p2-s03-tap",
+      "type": "beat-3",
+      "duration": 15,
+      "on_screen_text": "Ba Người Bạn Chờ Sẵn",
+      "pages": [
+        {
+          "fromWord": 0,
+          "toWord": 20,
+          "text": "Ếch ngồi trên hòn sỏi, da vẫn khô nhưng mắt đã sáng. Chim Non đậu trên cành thấp, cánh phập phồng."
+        },
+        {
+          "fromWord": 21,
+          "toWord": 46,
+          "text": "Thỏ Con đứng bên bụi gai, tai vểnh lên. Ếch nói: Hôm nay chúng ta đi cùng con. Thỏ Con gõ chân xuống đất: Đi thôi!"
+        },
+        {
+          "fromWord": 47,
+          "toWord": 56,
+          "text": "Sò thấy lòng ấm hẳn, bàn tay không còn run."
+        }
+      ],
+      "art": {
+        "prompt": "Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper texture, gentle lighting. No text, no letters, no words, no watermark. The boy greeted by three friends: an old grey-green frog on a pebble, a tiny brown-yellow fledgling on a low branch, a small cream-white rabbit with drooping ears beside a thorn bush.",
+        "file": "assets/illustrations/p2-s03-tap.png",
+        "ref": "assets/illustrations/character.png"
+      }
+    },
+    {
+      "id": "p2-s04-ban",
+      "type": "beat-3",
+      "duration": 15,
+      "on_screen_text": "Kế Hoạch Trên Đất",
+      "pages": [
+        {
+          "fromWord": 0,
+          "toWord": 21,
+          "text": "Bốn cái đầu cúi xuống, vẽ kế hoạch trên nền đất. Thỏ Con vạch đường ngoằn ngoèo: Đây là lối ta đào."
+        },
+        {
+          "fromWord": 22,
+          "toWord": 44,
+          "text": "Chim Non vẽ vòng tròn có cánh: Con sẽ gọi gió. Ếch vẽ ba dấu chân: Ta đi trước, thử chỗ gai thưa."
+        },
+        {
+          "fromWord": 45,
+          "toWord": 59,
+          "text": "Còn Sò thì sao? Sò nhìn lên cành cao. Sò sẽ chạm vào kén sương."
+        }
+      ],
+      "art": {
+        "prompt": "Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper texture, gentle lighting. No text, no letters, no words, no watermark. Four friends with heads bowed over a plan drawn in the dirt with a stick: a winding tunnel line, a wing circle, three frog footprints.",
+        "file": "assets/illustrations/p2-s04-ban.png",
+        "ref": "assets/illustrations/character.png"
+      }
+    },
+    {
+      "id": "p2-s05-chim",
+      "type": "beat-3",
+      "duration": 15,
+      "on_screen_text": "Chim Non Gọi Gió",
+      "pages": [
+        {
+          "fromWord": 0,
+          "toWord": 19,
+          "text": "Chim Non bay vút, đậu trên ngọn cây khô, rướn cổ hót một tiếng dài. Tiếng hót trong và cao,"
+        },
+        {
+          "fromWord": 20,
+          "toWord": 44,
+          "text": "như sợi chỉ bạc kéo qua bầu trời. Gió nghe thấy, ùa tới. Ngọn cỏ rạp xuống, cành khô rung lên rồi hạ thấp dần,"
+        },
+        {
+          "fromWord": 45,
+          "toWord": 57,
+          "text": "cho tới khi cành ổi chỉ còn cao hơn đầu Sò một chút."
+        }
+      ],
+      "art": {
+        "prompt": "Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper texture, gentle lighting. No text, no letters, no words, no watermark. The fledgling perched on the top of a dry tree singing loudly, wind bending the tall grass, the high branch slowly lowering toward the boy.",
+        "file": "assets/illustrations/p2-s05-chim.png",
+        "ref": "assets/illustrations/character.png"
+      }
+    },
+    {
+      "id": "p2-s06-tho",
+      "type": "beat-3",
+      "duration": 15,
+      "on_screen_text": "Thỏ Con Đào Hang",
+      "pages": [
+        {
+          "fromWord": 0,
+          "toWord": 25,
+          "text": "Thỏ Con lao vào bụi gai. Hai chân trước cào đất lia lịa, hai chân sau đạp mạnh, đất văng ra sau thành từng đám nâu."
+        },
+        {
+          "fromWord": 26,
+          "toWord": 51,
+          "text": "Thỏ đào nhanh đến mức Sò chỉ thấy một vệt trắng ngà chạy qua chạy lại. Một lúc sau, Thỏ thò đầu ra, lông dính đất:"
+        },
+        {
+          "fromWord": 52,
+          "toWord": 59,
+          "text": "Xong rồi! Lối này con bò qua được."
+        }
+      ],
+      "art": {
+        "prompt": "Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper texture, gentle lighting. No text, no letters, no words, no watermark. The small rabbit digging wildly under the thorn bush, soil flying in brown clumps, a low tunnel opening, the boy watching.",
+        "file": "assets/illustrations/p2-s06-tho.png",
+        "ref": "assets/illustrations/character.png"
+      }
+    },
+    {
+      "id": "p2-s07-ech",
+      "type": "beat-3",
+      "duration": 15,
+      "on_screen_text": "Ếch Thử Lối Trước",
+      "pages": [
+        {
+          "fromWord": 0,
+          "toWord": 24,
+          "text": "Ếch nhảy lên trước, ba bước rồi dừng. Nó nghiêng đầu nhìn bụi gai, nhảy thêm hai bước, quay lại: Chỗ này gai thưa nhất."
+        },
+        {
+          "fromWord": 25,
+          "toWord": 48,
+          "text": "Nhưng trên đầu vẫn còn gai nhọn, con phải cúi thật thấp. Ếch nhảy sang bên, nhường lối. Sò nhìn vào trong. Tối om,"
+        },
+        {
+          "fromWord": 49,
+          "toWord": 52,
+          "text": "chỉ có tiếng gió."
+        }
+      ],
+      "art": {
+        "prompt": "Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper texture, gentle lighting. No text, no letters, no words, no watermark. The old frog hopping three steps ahead into the dark tunnel entrance under the thorns, looking back at the boy.",
+        "file": "assets/illustrations/p2-s07-ech.png",
+        "ref": "assets/illustrations/character.png"
+      }
+    },
+    {
+      "id": "p2-s08-run",
+      "type": "beat-3",
+      "duration": 15,
+      "on_screen_text": "Tay Sò Vẫn Run",
+      "pages": [
+        {
+          "fromWord": 0,
+          "toWord": 20,
+          "text": "Sò đứng im. Hai bàn tay Sò run, run thật, không giấu được. Sò nhớ hôm qua, nhớ cành cây rung,"
+        },
+        {
+          "fromWord": 21,
+          "toWord": 42,
+          "text": "nhớ bóng tối tràn ra từ trong vườn. Sò nhớ mình đã tụt xuống, đã bỏ về. Chim Non đậu xuống vai."
+        },
+        {
+          "fromWord": 43,
+          "toWord": 60,
+          "text": "Thỏ Con đứng bên chân. Ếch ngồi trước mặt. Không ai giục. Cả bốn im lặng, đợi Sò."
+        }
+      ],
+      "art": {
+        "prompt": "Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper texture, gentle lighting. No text, no letters, no words, no watermark. The boy standing before the small dark tunnel, both hands trembling, the three friends close around him, nobody rushing him.",
+        "file": "assets/illustrations/p2-s08-run.png",
+        "ref": "assets/illustrations/character.png"
+      }
+    },
+    {
+      "id": "p2-s09-ditiep",
+      "type": "beat-3",
+      "duration": 15,
+      "on_screen_text": "Sò Bước Vào Gai",
+      "pages": [
+        {
+          "fromWord": 0,
+          "toWord": 22,
+          "text": "Sò nhắm mắt, hít vào một hơi thật chậm. Rồi Sò nói, giọng run nhưng rõ: Con sợ. Nhưng con vẫn đi. Ếch,"
+        },
+        {
+          "fromWord": 23,
+          "toWord": 47,
+          "text": "Chim Non và Thỏ Con cùng hô: Đi tiếp nhé, Sò ơi! Sò cúi thật thấp, bò vào lối nhỏ. Gai cào vào vai, rát."
+        },
+        {
+          "fromWord": 48,
+          "toWord": 58,
+          "text": "Sò vẫn bò, bò mãi, cho tới khi thấy ánh sáng."
+        }
+      ],
+      "art": {
+        "prompt": "Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper texture, gentle lighting. No text, no letters, no words, no watermark. The boy crouching low and crawling into the narrow thorn tunnel, thorns catching his shoulder, eyes closed, determined.",
+        "file": "assets/illustrations/p2-s09-ditiep.png",
+        "ref": "assets/illustrations/character.png"
+      }
+    },
+    {
+      "id": "p2-s10-cham",
+      "type": "beat-3",
+      "duration": 15,
+      "on_screen_text": "Chạm Vào Kén Sương",
+      "pages": [
+        {
+          "fromWord": 0,
+          "toWord": 25,
+          "text": "Ánh sáng ấy là kén sương, lơ lửng ngay trên đầu Sò. Sò đứng dậy chậm rãi, đưa tay lên. Đầu ngón tay chạm vào kén."
+        },
+        {
+          "fromWord": 26,
+          "toWord": 51,
+          "text": "Kén ấm như hơi thở. Một rung động nhỏ chạy qua, rồi một đường sáng hiện trên vỏ kén, mảnh như sợi tơ. Sò nín thở."
+        },
+        {
+          "fromWord": 52,
+          "toWord": 57,
+          "text": "Bên trong, hạt mưa khẽ nhích."
+        }
+      ],
+      "art": {
+        "prompt": "Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper texture, gentle lighting. No text, no letters, no words, no watermark. The boy standing under the glowing cocoon, reaching up with one fingertip touching it, warm light on his face.",
+        "file": "assets/illustrations/p2-s10-cham.png",
+        "ref": "assets/illustrations/character.png"
+      }
+    },
+    {
+      "id": "p2-s11-nut",
+      "type": "beat-3",
+      "duration": 16,
+      "on_screen_text": "Kén Sương Nứt",
+      "pages": [
+        {
+          "fromWord": 0,
+          "toWord": 25,
+          "text": "Kén sương nứt. Đường nứt chạy dài rồi tách làm hai. Ánh sáng bung ra trắng xoá, tràn qua kẽ tay Sò, tràn xuống đất khô."
+        },
+        {
+          "fromWord": 26,
+          "toWord": 46,
+          "text": "Hạt mưa rơi khỏi kén, lơ lửng một nhịp, rồi rơi xuống như giọt pha lê. Sò đưa hai tay đỡ."
+        },
+        {
+          "fromWord": 47,
+          "toWord": 57,
+          "text": "Hạt mưa nằm gọn trong lòng bàn tay, ấm và sáng."
+        }
+      ],
+      "art": {
+        "prompt": "Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper texture, gentle lighting. No text, no letters, no words, no watermark. The translucent cocoon splitting open in a burst of white light above the boy's open hands, a tiny crystal seed of rain falling.",
+        "file": "assets/illustrations/p2-s11-nut.png",
+        "ref": "assets/illustrations/character.png"
+      },
+      "template": "cinematic",
+      "motion": {
+        "camera": "up"
+      },
+      "impressive": true
+    },
+    {
+      "id": "p2-s12-mua",
+      "type": "beat-3",
+      "duration": 16,
+      "on_screen_text": "Mưa Trút Xuống Vườn",
+      "pages": [
+        {
+          "fromWord": 0,
+          "toWord": 25,
+          "text": "Hạt mưa rung lên trong tay Sò, rồi tan ra thành làn hơi nước mỏng bay lên cao. Trên trời, một đám mây xám hiện ra,"
+        },
+        {
+          "fromWord": 26,
+          "toWord": 48,
+          "text": "rồi một giọt mưa rơi xuống mũi Sò. Rồi hai giọt, mười giọt, rồi mưa trút xuống khu vườn. Đất nứt khép lại."
+        },
+        {
+          "fromWord": 49,
+          "toWord": 61,
+          "text": "Bùn bắn lên ống chân Sò. Sò ngửa mặt lên trời, cười to."
+        }
+      ],
+      "art": {
+        "prompt": "Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper texture, gentle lighting. No text, no letters, no words, no watermark. Rain pouring down on the dry magical garden, cracked soil closing, mud splashing the boy's ankles, his face lifted to the sky laughing.",
+        "file": "assets/illustrations/p2-s12-mua.png",
+        "ref": "assets/illustrations/character.png"
+      },
+      "template": "cinematic",
+      "motion": {
+        "camera": "up"
+      }
+    },
+    {
+      "id": "p2-s13-no",
+      "type": "beat-3",
+      "duration": 15,
+      "on_screen_text": "Muôn Hoa Bừng Nở",
+      "pages": [
+        {
+          "fromWord": 0,
+          "toWord": 25,
+          "text": "Mưa vừa tạnh, khu vườn đã khác hẳn. Lá non bật ra từ cành khô. Hoa mọc lên theo từng bước chân Sò, tím, vàng, hồng,"
+        },
+        {
+          "fromWord": 26,
+          "toWord": 46,
+          "text": "trắng. Cô Tiên Mây đứng giữa vườn, áo choàng ướt, ba sợi mây bay lên lượn quanh đầu Sò. Cô cười,"
+        },
+        {
+          "fromWord": 47,
+          "toWord": 58,
+          "text": "và nụ cười ấy làm cả khu vườn sáng thêm một bậc."
+        }
+      ],
+      "art": {
+        "prompt": "Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper texture, gentle lighting. No text, no letters, no words, no watermark. The garden blooming after rain: new leaves, flowers in purple yellow pink and white opening along the boy's footsteps, the cloud fairy laughing with three little clouds circling, the frog the fledgling and the rabbit dancing.",
+        "file": "assets/illustrations/p2-s13-no.png",
+        "ref": "assets/illustrations/character.png"
+      },
+      "template": "cinematic",
+      "motion": {
+        "camera": "up"
+      }
+    },
+    {
+      "id": "p2-s14-tang",
+      "type": "beat-3",
+      "duration": 15,
+      "on_screen_text": "Hạt Sương Của Con",
+      "pages": [
+        {
+          "fromWord": 0,
+          "toWord": 25,
+          "text": "Cô Tiên Mây cúi xuống, đặt vào lòng bàn tay Sò một hạt sương nhỏ còn ấm: Hạt này là của con. Khi nào con sợ,"
+        },
+        {
+          "fromWord": 26,
+          "toWord": 48,
+          "text": "con hãy nhìn nó. Sò nắm tay lại, thấy ấm. Ếch, Chim Non và Thỏ Con đứng quanh, cùng cười. Thỏ Con nói:"
+        },
+        {
+          "fromWord": 49,
+          "toWord": 55,
+          "text": "Mai ta lại đào lối mới nhé!"
+        }
+      ],
+      "art": {
+        "prompt": "Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper texture, gentle lighting. No text, no letters, no words, no watermark. The cloud fairy placing a small warm dew drop into the boy's palm, the three friends around smiling.",
+        "file": "assets/illustrations/p2-s14-tang.png",
+        "ref": "assets/illustrations/character.png"
+      }
+    },
+    {
+      "id": "p2-s15-nha",
+      "type": "beat-3",
+      "duration": 15,
+      "on_screen_text": "Con Đi Đâu Thế?",
+      "pages": [
+        {
+          "fromWord": 0,
+          "toWord": 24,
+          "text": "Cánh cửa gỗ khép lại. Sò đứng dưới gốc ổi, áo còn ướt, tóc còn dính nước mưa. Mẹ ngồi trên bậc thềm, ngẩng lên:"
+        },
+        {
+          "fromWord": 25,
+          "toWord": 50,
+          "text": "Con đi đâu mà ướt hết thế? Sò chạy lại, ngồi xuống cạnh mẹ, mở bàn tay. Hạt sương óng ánh dưới nắng sớm. Sò nói,"
+        },
+        {
+          "fromWord": 51,
+          "toWord": 61,
+          "text": "giọng chắc nịch: Con đi tìm mưa cho một khu vườn."
+        }
+      ],
+      "art": {
+        "prompt": "Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper texture, gentle lighting. No text, no letters, no words, no watermark. The boy back under the guava tree in wet clothes, his mother sitting on the doorstep, the boy opening his palm to show a glowing dew drop.",
+        "file": "assets/illustrations/p2-s15-nha.png",
+        "ref": "assets/illustrations/character.png"
+      }
+    },
+    {
+      "id": "p2-s16-moral",
+      "type": "beat-3",
+      "duration": 15,
+      "on_screen_text": "Sợ Mà Vẫn Bước Tiếp",
+      "pages": [
+        {
+          "fromWord": 0,
+          "toWord": 25,
+          "text": "Mẹ không hỏi thêm. Mẹ chỉ ôm Sò vào lòng: Con giỏi lắm. Sò tựa đầu vào vai mẹ, mắt nhắm lại. Trong lòng bàn tay,"
+        },
+        {
+          "fromWord": 26,
+          "toWord": 47,
+          "text": "hạt sương vẫn ấm. Sò nghĩ: sợ mà vẫn bước tiếp, vậy mới là dũng cảm. Từ cánh cửa dưới gốc ổi,"
+        },
+        {
+          "fromWord": 48,
+          "toWord": 58,
+          "text": "ba tiếng nói nhỏ vọng ra: Đi tiếp nhé, Sò ơi!"
+        }
+      ],
+      "art": {
+        "prompt": "Flat 2D children's storybook illustration, thick clean outlines, soft pastel palette, warm cream paper texture, gentle lighting. No text, no letters, no words, no watermark. The boy hugged by his mother on the doorstep, the old guava tree green again with one small ripe guava, warm morning light.",
+        "file": "assets/illustrations/p2-s16-moral.png",
+        "ref": "assets/illustrations/character.png"
+      }
+    }
+  ]
+}

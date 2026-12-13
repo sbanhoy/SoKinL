@@ -1,0 +1,9 @@
+{
+  "name": "landscape-16x9-universal",
+  "width": 1920,
+  "height": 1080,
+  "safe": { "top": 110, "right": 180, "bottom": 120, "left": 180 },
+  "captions": { "maxWords": 7, "maxChars": 46, "bottom": 120, "width": 1200, "fontSize": 44 },
+  "signature": { "right": 180, "bottom": 90 },
+  "notes": "Khung ngang 16:9 cho YouTube, landing page, LinkedIn. Sticky nav cao 96px nên mọi heading phải nằm dưới y 150."
+}

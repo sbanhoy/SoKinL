@@ -1,0 +1,16 @@
+{
+  "versions": [
+    {
+      "number": 1,
+      "label": "v1",
+      "note": "Bản nháp — project chưa render",
+      "videoPath": "out/versions/v1.mp4",
+      "createdAt": "2026-11-09T02:05:28.148Z",
+      "wordCount": 0,
+      "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/con-toi-noi-i-m-agree/out/draft-9x16.mp4",
+      "sourceSize": 16545,
+      "sourceMtimeMs": 1794189928142.8997
+    }
+  ],
+  "comments": []
+}

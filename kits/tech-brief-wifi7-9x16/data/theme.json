@@ -3,7 +3,7 @@
   "title": "Tech brief: one AI / dev news item or tool explained on a live board (dark teal stage, 9:16)",
   "aspect": "portrait-9x16-universal",
   "defaultLanguage": "vi",
-  "defaultStyle": "night-teal",
+  "defaultStyle": "framejam-[object Object]",
   "styleTokens": {
     "--bg": "palette.bg",
     "--ink": "palette.ink",
@@ -27,6 +27,22 @@
       "title": "Grid whiteboard",
       "for": "giải thích kỹ thuật kiểu bảng trắng kẻ ô: thẻ trắng viền mực, biểu đồ phẳng, tuỳ chọn mascot góc và không phụ đề",
       "music": "calm lo-fi synth bed (synth, no key), no hard drop"
+    },
+    "framejam-[object Object]": {
+      "name": "SoKinL AI [object Object]",
+      "paper": "#fcf9f2",
+      "ink": "#14100a",
+      "accent": "#c0392b",
+      "bg": "#fcf9f2",
+      "text": "#14100a",
+      "surface": "#e9e6df",
+      "surfaceSubtle": "#d7d4cd",
+      "border": "#c9c6bf",
+      "textMuted": "#6c6962",
+      "badge": "#c0392b",
+      "accentGlow": "rgba(192, 57, 43, 0.28)",
+      "grid": "rgba(20, 16, 10, 0.05)",
+      "shadow": "rgba(0, 0, 0, 0.4)"
     }
   },
   "brand": {
@@ -42,7 +58,7 @@
       "engine": "gemini",
       "voice": "Puck",
       "model": "gemini-3.8-flash-tts",
-      "tempo": 1.0
+      "tempo": 1
     }
   },
   "fonts": [

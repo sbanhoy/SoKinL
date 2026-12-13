@@ -1,0 +1,17 @@
+{
+  "versions": [
+    {
+      "number": 1,
+      "label": "v1",
+      "note": "Bản dựng v1 (Gốc)",
+      "videoPath": "out/versions/v1.mp4",
+      "createdAt": "2026-11-09T08:32:10.843Z",
+      "wordCount": 284,
+      "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/truyen-so-canh-cua-duoi-goc-oi-p2/renders/master-9x16.mp4",
+      "sourceSize": 14814729,
+      "sourceMtimeMs": 1794020056820.6965
+    }
+  ],
+  "comments": [],
+  "batches": []
+}

@@ -1,0 +1,23 @@
+{
+  "name": "portrait-9x16",
+  "width": 1080,
+  "height": 1920,
+  "safe": {
+    "top": 120,
+    "right": 100,
+    "bottom": 220,
+    "left": 60
+  },
+  "captions": {
+    "maxWords": 3,
+    "maxChars": 26,
+    "bottom": 360,
+    "width": 860,
+    "fontSize": 48
+  },
+  "signature": {
+    "right": 100,
+    "bottom": 250
+  },
+  "notes": "Animated lecture: board starts at y=230, character left of the board, captions inside #nr-captions."
+}

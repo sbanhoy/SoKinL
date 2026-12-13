@@ -1,0 +1,4444 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 3,
+    "warningCount": 30,
+    "infoCount": 19,
+    "findings": [
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 1.8,
+        "selector": "div.cover-title > span:nth-of-type(4)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 135.72,
+          "top": 981.14,
+          "right": 369.09,
+          "bottom": 1198.04,
+          "width": 233.37,
+          "height": 216.89
+        },
+        "containerSelector": "div.cover-sub.kick",
+        "text": "MỘT",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.67,
+        "lifetime": {
+          "start": 0,
+          "end": 32.4
+        },
+        "dataAttributes": {
+          "data-layout-allow-overlap": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 135.72,
+          "y": 981.14,
+          "width": 233.37,
+          "height": 216.89
+        },
+        "firstSeen": 1.8,
+        "lastSeen": 5.4,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          1.8,
+          5.4
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 1.8,
+        "selector": "div.cover-title > span:nth-of-type(5)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 396.36,
+          "top": 974.89,
+          "right": 607.72,
+          "bottom": 1191.21,
+          "width": 211.36,
+          "height": 216.32
+        },
+        "containerSelector": "div.cover-sub.kick",
+        "text": "HỌA",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.67,
+        "lifetime": {
+          "start": 0,
+          "end": 32.4
+        },
+        "dataAttributes": {
+          "data-layout-allow-overlap": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 396.36,
+          "y": 974.89,
+          "width": 211.36,
+          "height": 216.32
+        },
+        "firstSeen": 1.8,
+        "lastSeen": 5.4,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          1.8,
+          5.4
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 1.8,
+        "selector": "div.cover-title > span:nth-of-type(6)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 635,
+          "top": 971.51,
+          "right": 736.82,
+          "bottom": 1184.96,
+          "width": 101.82,
+          "height": 213.45
+        },
+        "containerSelector": "div.cover-sub.kick",
+        "text": "SĨ",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.67,
+        "lifetime": {
+          "start": 0,
+          "end": 32.4
+        },
+        "dataAttributes": {
+          "data-layout-allow-overlap": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 635,
+          "y": 971.51,
+          "width": 101.82,
+          "height": 213.45
+        },
+        "firstSeen": 1.8,
+        "lastSeen": 5.4,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          1.8,
+          5.4
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 1.8,
+        "selector": "#skyline > svg:nth-of-type(1) > polygon:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -20,
+          "top": 1426.86,
+          "right": 50,
+          "bottom": 1920,
+          "width": 70,
+          "height": 493.14
+        },
+        "containerSelector": "#skyline > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 1100,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 820
+        },
+        "overflow": {
+          "left": 20
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -20,
+          "y": 1426.86,
+          "width": 70,
+          "height": 493.14
+        },
+        "firstSeen": 1.8,
+        "lastSeen": 30.6,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          1.8,
+          5.4,
+          23.4,
+          27,
+          30.6
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 1.8,
+        "selector": "#skyline > svg:nth-of-type(1) > rect:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -4,
+          "top": 1604.86,
+          "right": 8,
+          "bottom": 1622.86,
+          "width": 12,
+          "height": 18
+        },
+        "containerSelector": "#skyline > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 1100,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 820
+        },
+        "overflow": {
+          "left": 4
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -4,
+          "y": 1604.86,
+          "width": 12,
+          "height": 18
+        },
+        "firstSeen": 1.8,
+        "lastSeen": 30.6,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          1.8,
+          5.4,
+          23.4,
+          27,
+          30.6
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 1.8,
+        "selector": "#skyline > svg:nth-of-type(1) > polygon:nth-of-type(10)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1028.24,
+          "top": 1782.98,
+          "right": 1115.54,
+          "bottom": 1920,
+          "width": 87.3,
+          "height": 137.02
+        },
+        "containerSelector": "#skyline > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 1100,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 820
+        },
+        "overflow": {
+          "right": 35.54
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1028.24,
+          "y": 1782.98,
+          "width": 87.3,
+          "height": 137.02
+        },
+        "firstSeen": 1.8,
+        "lastSeen": 30.6,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          1.8,
+          5.4,
+          23.4,
+          27,
+          30.6
+        ]
+      },
+      {
+        "selector": "div.cover-strip > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 107.31,
+          "y": 350.7,
+          "width": 380.74,
+          "height": 56.92
+        },
+        "time": 1.8,
+        "rect": {
+          "left": 107.31,
+          "top": 350.7,
+          "right": 488.05,
+          "bottom": 407.62,
+          "width": 380.74,
+          "height": 56.92
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "SOKINL STUDIO COMICS",
+        "message": "<span> \"SOKINL STUDIO COMICS\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.8,
+        "lastSeen": 5.4,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          1.8,
+          5.4
+        ]
+      },
+      {
+        "selector": "div.cover-strip > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 811.93,
+          "y": 339.7,
+          "width": 96.34,
+          "height": 49.47
+        },
+        "time": 1.8,
+        "rect": {
+          "left": 811.93,
+          "top": 339.7,
+          "right": 908.27,
+          "bottom": 389.17,
+          "width": 96.34,
+          "height": 49.47
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "SỐ 01",
+        "message": "<span> \"SỐ 01\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.8,
+        "lastSeen": 5.4,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          1.8,
+          5.4
+        ]
+      },
+      {
+        "selector": "div.cover-version.tag",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 153.54,
+          "y": 1282.15,
+          "width": 138.51,
+          "height": 44.58
+        },
+        "time": 1.8,
+        "rect": {
+          "left": 153.54,
+          "top": 1282.15,
+          "right": 292.05,
+          "bottom": 1326.73,
+          "width": 138.51,
+          "height": 44.58
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "SOKINL AI",
+        "message": "<div> \"SOKINL AI\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.8,
+        "lastSeen": 5.4,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          1.8,
+          5.4
+        ]
+      },
+      {
+        "selector": "#captions > div:nth-of-type(1) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 169.86,
+          "y": 1399.56,
+          "width": 670.28,
+          "height": 66
+        },
+        "time": 1.8,
+        "rect": {
+          "left": 169.86,
+          "top": 1399.56,
+          "right": 840.14,
+          "bottom": 1465.56,
+          "width": 670.28,
+          "height": 66
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Năm 1992, một họa sĩ bắt",
+        "message": "<div> \"Năm 1992, một họa sĩ bắt\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.8,
+        "lastSeen": 1.8,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.8
+        ]
+      },
+      {
+        "selector": "div.sig-txt",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 67.78,
+          "y": 206.57,
+          "width": 363.12,
+          "height": 93.72
+        },
+        "time": 1.8,
+        "rect": {
+          "left": 67.78,
+          "top": 206.57,
+          "right": 430.9,
+          "bottom": 300.29,
+          "width": 363.12,
+          "height": 93.72
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "SoKinL Studio",
+        "message": "<div> \"SoKinL Studio\" is outside the safe area: TikTok (left and top edges), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.8,
+        "lastSeen": 30.6,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          1.8,
+          5.4,
+          9,
+          12.6,
+          16.2,
+          19.8,
+          23.4,
+          27,
+          30.6
+        ]
+      },
+      {
+        "selector": "#captions > div:nth-of-type(3) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 133.8,
+          "y": 1336.13,
+          "width": 742.39,
+          "height": 129.43
+        },
+        "time": 5.4,
+        "rect": {
+          "left": 133.8,
+          "top": 1336.13,
+          "right": 876.19,
+          "bottom": 1465.56,
+          "width": 742.39,
+          "height": 129.43
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Ông làm một mình, suốt năm năm.",
+        "message": "<div> \"Ông làm một mình, suốt năm năm.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 5.4,
+        "lastSeen": 5.4,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.4
+        ]
+      },
+      {
+        "selector": "#sc-s02 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 92.92,
+          "y": 323.37,
+          "width": 180.4,
+          "height": 58.25
+        },
+        "time": 9,
+        "rect": {
+          "left": 92.92,
+          "top": 323.37,
+          "right": 273.32,
+          "bottom": 381.62,
+          "width": 180.4,
+          "height": 58.25
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "PANEL #01",
+        "message": "<div> \"PANEL #01\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 9,
+        "lastSeen": 9,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9
+        ]
+      },
+      {
+        "selector": "#sc-s02 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 66,
+          "y": 396,
+          "width": 854.56,
+          "height": 303.39
+        },
+        "time": 9,
+        "rect": {
+          "left": 66,
+          "top": 396,
+          "right": 920.56,
+          "bottom": 699.39,
+          "width": 854.56,
+          "height": 303.39
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Họa sĩ Nguyễn Hùng Lân",
+        "message": "<div> \"Họa sĩ Nguyễn Hùng Lân\" is outside the safe area: TikTok (left edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 9,
+        "lastSeen": 9,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9
+        ]
+      },
+      {
+        "selector": "#sc-s02 > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 224.77,
+          "y": 946.32,
+          "width": 601.42,
+          "height": 152.45
+        },
+        "time": 9,
+        "rect": {
+          "left": 224.77,
+          "top": 946.32,
+          "right": 826.19,
+          "bottom": 1098.77,
+          "width": 601.42,
+          "height": 152.45
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Họa sĩ Nguyễn Hùng Lân",
+        "message": "<span> \"Họa sĩ Nguyễn Hùng Lân\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 9,
+        "lastSeen": 9,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9
+        ]
+      },
+      {
+        "selector": "div.strip",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 697.8,
+          "y": 204.28,
+          "width": 171.84,
+          "height": 64.01
+        },
+        "time": 9,
+        "rect": {
+          "left": 697.8,
+          "top": 204.28,
+          "right": 869.64,
+          "bottom": 268.29,
+          "width": 171.84,
+          "height": 64.01
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "SOKINL STUDIO COMICS",
+        "message": "<div> \"SOKINL STUDIO COMICS\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 9,
+        "lastSeen": 19.8,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          9,
+          12.6,
+          16.2,
+          19.8
+        ]
+      },
+      {
+        "selector": "div.count",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 695.15,
+          "y": 262.98,
+          "width": 128.02,
+          "height": 96.68
+        },
+        "time": 9,
+        "rect": {
+          "left": 695.15,
+          "top": 262.98,
+          "right": 823.17,
+          "bottom": 359.66,
+          "width": 128.02,
+          "height": 96.68
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "No. 1 / 03",
+        "message": "<div> \"No. 1 / 03\" is outside the safe area: Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 9,
+        "lastSeen": 19.8,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          9,
+          12.6,
+          16.2,
+          19.8
+        ]
+      },
+      {
+        "selector": "#captions > div:nth-of-type(7) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 283.98,
+          "y": 1399.56,
+          "width": 442.02,
+          "height": 66
+        },
+        "time": 9,
+        "rect": {
+          "left": 283.98,
+          "top": 1399.56,
+          "right": 726,
+          "bottom": 1465.56,
+          "width": 442.02,
+          "height": 66
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "từ 1992 tới 1997.",
+        "message": "<div> \"từ 1992 tới 1997.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 9,
+        "lastSeen": 9,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9
+        ]
+      },
+      {
+        "selector": "#sc-s03 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 92.92,
+          "y": 323.19,
+          "width": 187.14,
+          "height": 58.61
+        },
+        "time": 12.6,
+        "rect": {
+          "left": 92.92,
+          "top": 323.19,
+          "right": 280.06,
+          "bottom": 381.8,
+          "width": 187.14,
+          "height": 58.61
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "PANEL #02",
+        "message": "<div> \"PANEL #02\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.6,
+        "lastSeen": 16.2,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          12.6,
+          16.2
+        ]
+      },
+      {
+        "selector": "#sc-s03 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 61.29,
+          "y": 398.25,
+          "width": 804.68,
+          "height": 299.73
+        },
+        "time": 12.6,
+        "rect": {
+          "left": 61.29,
+          "top": 398.25,
+          "right": 865.97,
+          "bottom": 697.98,
+          "width": 804.68,
+          "height": 299.73
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "4 tập Voltron, rồi tự",
+        "message": "<div> \"4 tập Voltron, rồi tự\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.6,
+        "lastSeen": 16.2,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          12.6,
+          16.2
+        ]
+      },
+      {
+        "selector": "#sc-s03 > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 227.48,
+          "y": 946.98,
+          "width": 595.11,
+          "height": 151.25
+        },
+        "time": 12.6,
+        "rect": {
+          "left": 227.48,
+          "top": 946.98,
+          "right": 822.59,
+          "bottom": 1098.23,
+          "width": 595.11,
+          "height": 151.25
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "4 tập Voltron, rồi tự viết",
+        "message": "<span> \"4 tập Voltron, rồi tự viết\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.6,
+        "lastSeen": 16.2,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          12.6,
+          16.2
+        ]
+      },
+      {
+        "selector": "#captions > div:nth-of-type(8) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 334.7,
+          "y": 1399.56,
+          "width": 340.6,
+          "height": 66
+        },
+        "time": 12.6,
+        "rect": {
+          "left": 334.7,
+          "top": 1399.56,
+          "right": 675.3,
+          "bottom": 1465.56,
+          "width": 340.6,
+          "height": 66
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Bốn tập đầu,",
+        "message": "<div> \"Bốn tập đầu,\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.6,
+        "lastSeen": 12.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.6
+        ]
+      },
+      {
+        "selector": "#captions > div:nth-of-type(11) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 135.59,
+          "y": 1399.56,
+          "width": 738.82,
+          "height": 66
+        },
+        "time": 16.2,
+        "rect": {
+          "left": 135.59,
+          "top": 1399.56,
+          "right": 874.41,
+          "bottom": 1465.56,
+          "width": 738.82,
+          "height": 66
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ông tự viết theo mạch riêng.",
+        "message": "<div> \"ông tự viết theo mạch riêng.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 16.2,
+        "lastSeen": 16.2,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          16.2
+        ]
+      },
+      {
+        "selector": "#sc-s04 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 92.92,
+          "y": 323.21,
+          "width": 186.74,
+          "height": 58.58
+        },
+        "time": 19.8,
+        "rect": {
+          "left": 92.92,
+          "top": 323.21,
+          "right": 279.66,
+          "bottom": 381.79,
+          "width": 186.74,
+          "height": 58.58
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "PANEL #03",
+        "message": "<div> \"PANEL #03\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 19.8,
+        "lastSeen": 19.8,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          19.8
+        ]
+      },
+      {
+        "selector": "#sc-s04 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 66,
+          "y": 396,
+          "width": 895.36,
+          "height": 169
+        },
+        "time": 19.8,
+        "rect": {
+          "left": 66,
+          "top": 396,
+          "right": 961.36,
+          "bottom": 565,
+          "width": 895.36,
+          "height": 169
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "180.000 bản mỗi tập",
+        "message": "<div> \"180.000 bản mỗi tập\" is outside the safe area: TikTok (left and right edges), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 19.8,
+        "lastSeen": 19.8,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          19.8
+        ]
+      },
+      {
+        "selector": "#sc-s04 > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 225.34,
+          "y": 974.49,
+          "width": 636.11,
+          "height": 87.06
+        },
+        "time": 19.8,
+        "rect": {
+          "left": 225.34,
+          "top": 974.49,
+          "right": 861.45,
+          "bottom": 1061.55,
+          "width": 636.11,
+          "height": 87.06
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "180.000 bản mỗi tập",
+        "message": "<span> \"180.000 bản mỗi tập\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 19.8,
+        "lastSeen": 19.8,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          19.8
+        ]
+      },
+      {
+        "selector": "#captions > div:nth-of-type(13) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 315.03,
+          "y": 1399.56,
+          "width": 379.92,
+          "height": 66
+        },
+        "time": 19.8,
+        "rect": {
+          "left": 315.03,
+          "top": 1399.56,
+          "right": 694.95,
+          "bottom": 1465.56,
+          "width": 379.92,
+          "height": 66
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "cả bộ 160 tập.",
+        "message": "<div> \"cả bộ 160 tập.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 19.8,
+        "lastSeen": 19.8,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          19.8
+        ]
+      },
+      {
+        "selector": "div.boom-word.rv",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 148.98,
+          "y": 711.6,
+          "width": 781.96,
+          "height": 207.8
+        },
+        "time": 23.4,
+        "rect": {
+          "left": 148.98,
+          "top": 711.6,
+          "right": 930.94,
+          "bottom": 919.4,
+          "width": 781.96,
+          "height": 207.8
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "MAN → HESMAN",
+        "message": "<div> \"MAN → HESMAN\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.4,
+        "lastSeen": 27,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          23.4,
+          27
+        ]
+      },
+      {
+        "selector": "div.boom-sub.kick",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 144.71,
+          "y": 1253.82,
+          "width": 336.44,
+          "height": 59.16
+        },
+        "time": 23.4,
+        "rect": {
+          "left": 144.71,
+          "top": 1253.82,
+          "right": 481.15,
+          "bottom": 1312.98,
+          "width": 336.44,
+          "height": 59.16
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "He is man → Hesman",
+        "message": "<div> \"He is man → Hesman\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.4,
+        "lastSeen": 27,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          23.4,
+          27
+        ]
+      },
+      {
+        "selector": "#captions > div:nth-of-type(16) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 182.78,
+          "y": 1399.56,
+          "width": 644.42,
+          "height": 66
+        },
+        "time": 23.4,
+        "rect": {
+          "left": 182.78,
+          "top": 1399.56,
+          "right": 827.2,
+          "bottom": 1465.56,
+          "width": 644.42,
+          "height": 66
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Hesman là robot ghép từ",
+        "message": "<div> \"Hesman là robot ghép từ\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.4,
+        "lastSeen": 23.4,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.4
+        ]
+      },
+      {
+        "selector": "#captions > div:nth-of-type(19) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 123.92,
+          "y": 1399.56,
+          "width": 762.16,
+          "height": 66
+        },
+        "time": 27,
+        "rect": {
+          "left": 123.92,
+          "top": 1399.56,
+          "right": 886.08,
+          "bottom": 1465.56,
+          "width": 762.16,
+          "height": 66
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "này, ông mường tượng từ câu",
+        "message": "<div> \"này, ông mường tượng từ câu\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 27,
+        "lastSeen": 27,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          27
+        ]
+      },
+      {
+        "selector": "div.outro-line.rv",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 170.8,
+          "y": 660.28,
+          "width": 668.4,
+          "height": 203.01
+        },
+        "time": 30.6,
+        "rect": {
+          "left": 170.8,
+          "top": 660.28,
+          "right": 839.2,
+          "bottom": 863.29,
+          "width": 668.4,
+          "height": 203.01
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Kỷ lục 16 năm",
+        "message": "<div> \"Kỷ lục 16 năm\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 30.6,
+        "lastSeen": 30.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          30.6
+        ]
+      },
+      {
+        "selector": "#captions > div:nth-of-type(23) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 218.02,
+          "y": 1399.56,
+          "width": 573.95,
+          "height": 66
+        },
+        "time": 30.6,
+        "rect": {
+          "left": 218.02,
+          "top": 1399.56,
+          "right": 791.97,
+          "bottom": 1465.56,
+          "width": 573.95,
+          "height": 66
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Bạn còn nhớ tập nào?",
+        "message": "<div> \"Bạn còn nhớ tập nào?\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 30.6,
+        "lastSeen": 30.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          30.6
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 18.644,
+        "selector": "#captions > div:nth-of-type(12) > div:nth-of-type(1) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 330.08,
+          "top": 1399.56,
+          "right": 422.7,
+          "bottom": 1465.56,
+          "width": 92.62,
+          "height": 66
+        },
+        "containerSelector": "#captions > div:nth-of-type(13) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "text": "tập",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "done"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 330.08,
+          "y": 1399.56,
+          "width": 92.62,
+          "height": 66
+        },
+        "firstSeen": 18.644,
+        "lastSeen": 18.644,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          18.644
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 18.644,
+        "selector": "#captions > div:nth-of-type(12) > div:nth-of-type(1) > span:nth-of-type(3)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 434.67,
+          "top": 1399.56,
+          "right": 534.63,
+          "bottom": 1465.56,
+          "width": 99.96,
+          "height": 66
+        },
+        "containerSelector": "#captions > div:nth-of-type(13) > div:nth-of-type(1) > span:nth-of-type(2)",
+        "text": "dày",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "done"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 434.67,
+          "y": 1399.56,
+          "width": 99.96,
+          "height": 66
+        },
+        "firstSeen": 18.644,
+        "lastSeen": 18.644,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          18.644
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 18.644,
+        "selector": "#captions > div:nth-of-type(12) > div:nth-of-type(1) > span:nth-of-type(4)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 546.59,
+          "top": 1399.56,
+          "right": 612.33,
+          "bottom": 1465.56,
+          "width": 65.74,
+          "height": 66
+        },
+        "containerSelector": "#captions > div:nth-of-type(13) > div:nth-of-type(1) > span:nth-of-type(3)",
+        "text": "72",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "done"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 546.59,
+          "y": 1399.56,
+          "width": 65.74,
+          "height": 66
+        },
+        "firstSeen": 18.644,
+        "lastSeen": 18.644,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          18.644
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 18.644,
+        "selector": "#captions > div:nth-of-type(12) > div:nth-of-type(1) > span:nth-of-type(5)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 624.3,
+          "top": 1399.56,
+          "right": 788.52,
+          "bottom": 1465.56,
+          "width": 164.22,
+          "height": 66
+        },
+        "containerSelector": "#captions > div:nth-of-type(13) > div:nth-of-type(1) > span:nth-of-type(4)",
+        "text": "trang,",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "done"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 624.3,
+          "y": 1399.56,
+          "width": 164.22,
+          "height": 66
+        },
+        "firstSeen": 18.644,
+        "lastSeen": 18.644,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          18.644
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 20.635,
+        "selector": "#captions > div:nth-of-type(14) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 342.72,
+          "top": 1399.56,
+          "right": 417.66,
+          "bottom": 1465.56,
+          "width": 74.94,
+          "height": 66
+        },
+        "containerSelector": "#captions > div:nth-of-type(15) > div:nth-of-type(1) > span:nth-of-type(3)",
+        "text": "Có",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "done"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 342.72,
+          "y": 1399.56,
+          "width": 74.94,
+          "height": 66
+        },
+        "firstSeen": 20.635,
+        "lastSeen": 20.635,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          20.635
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 20.635,
+        "selector": "#captions > div:nth-of-type(14) > div:nth-of-type(1) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 429.63,
+          "top": 1399.56,
+          "right": 522.25,
+          "bottom": 1465.56,
+          "width": 92.62,
+          "height": 66
+        },
+        "containerSelector": "#captions > div:nth-of-type(15) > div:nth-of-type(1) > span:nth-of-type(3)",
+        "text": "tập",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "done"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 429.63,
+          "y": 1399.56,
+          "width": 92.62,
+          "height": 66
+        },
+        "firstSeen": 20.635,
+        "lastSeen": 20.635,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          20.635
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 20.635,
+        "selector": "#captions > div:nth-of-type(14) > div:nth-of-type(1) > span:nth-of-type(3)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 534.22,
+          "top": 1399.56,
+          "right": 581.7,
+          "bottom": 1465.56,
+          "width": 47.48,
+          "height": 66
+        },
+        "containerSelector": "#captions > div:nth-of-type(15) > div:nth-of-type(1) > span:nth-of-type(4)",
+        "text": "in",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "done"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 534.22,
+          "y": 1399.56,
+          "width": 47.48,
+          "height": 66
+        },
+        "firstSeen": 20.635,
+        "lastSeen": 20.635,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          20.635
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 20.635,
+        "selector": "#captions > div:nth-of-type(14) > div:nth-of-type(1) > span:nth-of-type(4)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 593.67,
+          "top": 1399.56,
+          "right": 667.27,
+          "bottom": 1465.56,
+          "width": 73.6,
+          "height": 66
+        },
+        "containerSelector": "#captions > div:nth-of-type(15) > div:nth-of-type(1) > span:nth-of-type(5)",
+        "text": "tới",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "on"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 593.67,
+          "y": 1399.56,
+          "width": 73.6,
+          "height": 66
+        },
+        "firstSeen": 20.635,
+        "lastSeen": 20.635,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          20.635
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 23.893,
+        "selector": "#captions > div:nth-of-type(16) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 182.78,
+          "top": 1399.56,
+          "right": 394.17,
+          "bottom": 1465.56,
+          "width": 211.39,
+          "height": 66
+        },
+        "containerSelector": "#captions > div:nth-of-type(17) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "text": "Hesman",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "done"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 182.78,
+          "y": 1399.56,
+          "width": 211.39,
+          "height": 66
+        },
+        "firstSeen": 23.893,
+        "lastSeen": 23.893,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.893
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 23.893,
+        "selector": "#captions > div:nth-of-type(16) > div:nth-of-type(1) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 406.14,
+          "top": 1399.56,
+          "right": 455.97,
+          "bottom": 1465.56,
+          "width": 49.83,
+          "height": 66
+        },
+        "containerSelector": "#captions > div:nth-of-type(17) > div:nth-of-type(1) > span:nth-of-type(2)",
+        "text": "là",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "done"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 406.14,
+          "y": 1399.56,
+          "width": 49.83,
+          "height": 66
+        },
+        "firstSeen": 23.893,
+        "lastSeen": 23.893,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.893
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 23.893,
+        "selector": "#captions > div:nth-of-type(16) > div:nth-of-type(1) > span:nth-of-type(3)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 467.94,
+          "top": 1399.56,
+          "right": 615.73,
+          "bottom": 1465.56,
+          "width": 147.79,
+          "height": 66
+        },
+        "containerSelector": "#captions > div:nth-of-type(17) > div:nth-of-type(1) > span:nth-of-type(3)",
+        "text": "robot",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "done"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 467.94,
+          "y": 1399.56,
+          "width": 147.79,
+          "height": 66
+        },
+        "firstSeen": 23.893,
+        "lastSeen": 23.893,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.893
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 23.893,
+        "selector": "#captions > div:nth-of-type(16) > div:nth-of-type(1) > span:nth-of-type(4)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 627.7,
+          "top": 1399.56,
+          "right": 760.83,
+          "bottom": 1465.56,
+          "width": 133.13,
+          "height": 66
+        },
+        "containerSelector": "#captions > div:nth-of-type(17) > div:nth-of-type(1) > span:nth-of-type(4)",
+        "text": "ghép",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "done"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 627.7,
+          "y": 1399.56,
+          "width": 133.13,
+          "height": 66
+        },
+        "firstSeen": 23.893,
+        "lastSeen": 23.893,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.893
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 27.332,
+        "selector": "#captions > div:nth-of-type(19) > div:nth-of-type(1) > span:nth-of-type(3)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 362.8,
+          "top": 1399.56,
+          "right": 541.78,
+          "bottom": 1465.56,
+          "width": 178.98,
+          "height": 66
+        },
+        "containerSelector": "#captions > div:nth-of-type(20) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "text": "mường",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "done"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 362.8,
+          "y": 1399.56,
+          "width": 178.98,
+          "height": 66
+        },
+        "firstSeen": 27.332,
+        "lastSeen": 27.332,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          27.332
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 27.332,
+        "selector": "#captions > div:nth-of-type(19) > div:nth-of-type(1) > span:nth-of-type(4)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 553.75,
+          "top": 1399.56,
+          "right": 709.03,
+          "bottom": 1465.56,
+          "width": 155.28,
+          "height": 66
+        },
+        "containerSelector": "#captions > div:nth-of-type(20) > div:nth-of-type(1) > span:nth-of-type(3)",
+        "text": "tượng",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "done"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 553.75,
+          "y": 1399.56,
+          "width": 155.28,
+          "height": 66
+        },
+        "firstSeen": 27.332,
+        "lastSeen": 27.332,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          27.332
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 30.409,
+        "selector": "#captions > div:nth-of-type(22) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 229.55,
+          "top": 1399.56,
+          "right": 339.59,
+          "bottom": 1465.56,
+          "width": 110.04,
+          "height": 66
+        },
+        "containerSelector": "#captions > div:nth-of-type(23) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "text": "Việt",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "done"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 229.55,
+          "y": 1399.56,
+          "width": 110.04,
+          "height": 66
+        },
+        "firstSeen": 30.409,
+        "lastSeen": 30.409,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          30.409
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 30.409,
+        "selector": "#captions > div:nth-of-type(22) > div:nth-of-type(1) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 351.56,
+          "top": 1399.56,
+          "right": 471.69,
+          "bottom": 1465.56,
+          "width": 120.13,
+          "height": 66
+        },
+        "containerSelector": "#captions > div:nth-of-type(23) > div:nth-of-type(1) > span:nth-of-type(2)",
+        "text": "Nam",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "done"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 351.56,
+          "y": 1399.56,
+          "width": 120.13,
+          "height": 66
+        },
+        "firstSeen": 30.409,
+        "lastSeen": 30.409,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          30.409
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 30.409,
+        "selector": "#captions > div:nth-of-type(22) > div:nth-of-type(1) > span:nth-of-type(3)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 483.66,
+          "top": 1399.56,
+          "right": 565.61,
+          "bottom": 1465.56,
+          "width": 81.95,
+          "height": 66
+        },
+        "containerSelector": "#captions > div:nth-of-type(23) > div:nth-of-type(1) > span:nth-of-type(3)",
+        "text": "giữ",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "done"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 483.66,
+          "y": 1399.56,
+          "width": 81.95,
+          "height": 66
+        },
+        "firstSeen": 30.409,
+        "lastSeen": 30.409,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          30.409
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 30.409,
+        "selector": "#captions > div:nth-of-type(22) > div:nth-of-type(1) > span:nth-of-type(4)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 577.58,
+          "top": 1399.56,
+          "right": 637.48,
+          "bottom": 1465.56,
+          "width": 59.9,
+          "height": 66
+        },
+        "containerSelector": "#captions > div:nth-of-type(23) > div:nth-of-type(1) > span:nth-of-type(4)",
+        "text": "16",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "done"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 577.58,
+          "y": 1399.56,
+          "width": 59.9,
+          "height": 66
+        },
+        "firstSeen": 30.409,
+        "lastSeen": 30.409,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          30.409
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 30.409,
+        "selector": "#captions > div:nth-of-type(22) > div:nth-of-type(1) > span:nth-of-type(5)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 649.45,
+          "top": 1399.56,
+          "right": 780.45,
+          "bottom": 1465.56,
+          "width": 131,
+          "height": 66
+        },
+        "containerSelector": "#captions > div:nth-of-type(23) > div:nth-of-type(1) > span:nth-of-type(5)",
+        "text": "năm.",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "done"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 649.45,
+          "y": 1399.56,
+          "width": 131,
+          "height": 66
+        },
+        "firstSeen": 30.409,
+        "lastSeen": 30.409,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          30.409
+        ]
+      }
+    ],
+    "duration": 32.4,
+    "samples": [
+      1.8,
+      5.4,
+      9,
+      12.6,
+      16.2,
+      19.8,
+      23.4,
+      27,
+      30.6
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 52,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 44,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.43:1; WCAG AA requires 3:1.",
+        "text": "SOKINL AI",
+        "fg": "rgb(255,210,31)",
+        "bg": "rgb(255,253,249)",
+        "ratio": 1.43,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(175,144,21)",
+        "large": true,
+        "selector": "div > div:nth-of-type(2) > div > div > section:nth-of-type(1) > div > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 139.44276428222656,
+          "y": 1277.781494140625,
+          "width": 166.63182067871094,
+          "height": 50.3160400390625
+        },
+        "time": 1.8,
+        "times": [
+          1.8
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.98:1; WCAG AA requires 3:1.",
+        "text": "MỘT",
+        "fg": "rgb(255,253,249)",
+        "bg": "rgb(104,206,43)",
+        "ratio": 1.98,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(99,98,97)",
+        "large": true,
+        "selector": "div > div:nth-of-type(2) > div > div > section:nth-of-type(1) > div > div:nth-of-type(4) > span:nth-of-type(4)",
+        "dataAttributes": {
+          "data-layout-allow-overlap": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 136.11184692382812,
+          "y": 996.1382446289062,
+          "width": 232.60797119140625,
+          "height": 187.90399169921875
+        },
+        "time": 1.8,
+        "times": [
+          1.8
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.47:1; WCAG AA requires 3:1.",
+        "text": "HỌA",
+        "fg": "rgb(255,253,249)",
+        "bg": "rgb(255,206,37)",
+        "ratio": 1.47,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(120,119,117)",
+        "large": true,
+        "selector": "div > div:nth-of-type(2) > div > div > section:nth-of-type(1) > div > div:nth-of-type(4) > span:nth-of-type(5)",
+        "dataAttributes": {
+          "data-layout-allow-overlap": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 396.75689697265625,
+          "y": 989.8893432617188,
+          "width": 210.599853515625,
+          "height": 187.32757568359375
+        },
+        "time": 1.8,
+        "times": [
+          1.8
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.46:1; WCAG AA requires 3:1.",
+        "text": "SĨ",
+        "fg": "rgb(255,253,249)",
+        "bg": "rgb(255,206,39)",
+        "ratio": 1.46,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(120,119,117)",
+        "large": true,
+        "selector": "div > div:nth-of-type(2) > div > div > section:nth-of-type(1) > div > div:nth-of-type(4) > span:nth-of-type(6)",
+        "dataAttributes": {
+          "data-layout-allow-overlap": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 635.393798828125,
+          "y": 986.5088500976562,
+          "width": 101.059326171875,
+          "height": 184.45916748046875
+        },
+        "time": 1.8,
+        "times": [
+          1.8
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.43:1; WCAG AA requires 3:1.",
+        "text": "160 tập, một mình",
+        "fg": "rgb(255,253,249)",
+        "bg": "rgb(255,210,31)",
+        "ratio": 1.43,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(122,121,119)",
+        "large": true,
+        "selector": "div > div:nth-of-type(2) > div > div > section:nth-of-type(1) > div > div:nth-of-type(5)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 136.048095703125,
+          "y": 1020.0311889648438,
+          "width": 781.5787963867188,
+          "height": 162.16485595703125
+        },
+        "time": 1.8,
+        "times": [
+          1.8
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.47:1; WCAG AA requires 3:1.",
+        "text": "Năm",
+        "fg": "rgb(255,253,249)",
+        "bg": "rgb(252,207,31)",
+        "ratio": 1.47,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(120,119,117)",
+        "large": true,
+        "selector": "div > div:nth-of-type(8) > div:nth-of-type(1) > div > span:nth-of-type(1)",
+        "dataAttributes": {
+          "data-s": "done"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 169.859375,
+          "y": 1399.5625,
+          "width": 120.328125,
+          "height": 66
+        },
+        "time": 1.8,
+        "times": [
+          1.8
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.47:1; WCAG AA requires 3:1.",
+        "text": "1992,",
+        "fg": "rgb(255,253,249)",
+        "bg": "rgb(251,207,31)",
+        "ratio": 1.47,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(119,118,116)",
+        "large": true,
+        "selector": "div > div:nth-of-type(8) > div:nth-of-type(1) > div > span:nth-of-type(2)",
+        "dataAttributes": {
+          "data-s": "done"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 302.15625,
+          "y": 1399.5625,
+          "width": 150.1875,
+          "height": 66
+        },
+        "time": 1.8,
+        "times": [
+          1.8
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.47:1; WCAG AA requires 3:1.",
+        "text": "một",
+        "fg": "rgb(255,253,249)",
+        "bg": "rgb(251,207,31)",
+        "ratio": 1.47,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(119,118,116)",
+        "large": true,
+        "selector": "div > div:nth-of-type(8) > div:nth-of-type(1) > div > span:nth-of-type(3)",
+        "dataAttributes": {
+          "data-s": "done"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 464.3125,
+          "y": 1399.5625,
+          "width": 102.96875,
+          "height": 66
+        },
+        "time": 1.8,
+        "times": [
+          1.8
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.47:1; WCAG AA requires 3:1.",
+        "text": "họa",
+        "fg": "rgb(255,253,249)",
+        "bg": "rgb(251,207,31)",
+        "ratio": 1.47,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(119,118,116)",
+        "large": true,
+        "selector": "div > div:nth-of-type(8) > div:nth-of-type(1) > div > span:nth-of-type(4)",
+        "dataAttributes": {
+          "data-s": "done"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 579.25,
+          "y": 1399.5625,
+          "width": 100.21875,
+          "height": 66
+        },
+        "time": 1.8,
+        "times": [
+          1.8
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.22:1; WCAG AA requires 3:1.",
+        "text": "bắt",
+        "fg": "rgb(254,232,151)",
+        "bg": "rgb(252,207,31)",
+        "ratio": 1.22,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(129,118,77)",
+        "large": true,
+        "selector": "div > div:nth-of-type(8) > div:nth-of-type(1) > div > span:nth-of-type(6)",
+        "dataAttributes": {
+          "data-s": "wait"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 747.984375,
+          "y": 1399.5625,
+          "width": 92.15625,
+          "height": 66
+        },
+        "time": 1.8,
+        "times": [
+          1.8
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.43:1; WCAG AA requires 3:1.",
+        "text": "PANEL #01",
+        "fg": "rgb(255,253,249)",
+        "bg": "rgb(255,210,31)",
+        "ratio": 1.43,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(122,121,119)",
+        "large": true,
+        "selector": "div > div:nth-of-type(2) > div > div > section:nth-of-type(2) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 68.42771911621094,
+          "y": 312.1287841796875,
+          "width": 229.22267150878906,
+          "height": 77.742431640625
+        },
+        "time": 9,
+        "times": [
+          9
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.39:1; WCAG AA requires 3:1.",
+        "text": "Họa",
+        "fg": "rgb(255,253,249)",
+        "bg": "rgb(235,207,250)",
+        "ratio": 1.39,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(123,122,120)",
+        "large": true,
+        "selector": "div > div:nth-of-type(2) > div > div > section:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 66,
+          "y": 414,
+          "width": 164.71875,
+          "height": 134.390625
+        },
+        "time": 9,
+        "times": [
+          9
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.73:1; WCAG AA requires 3:1.",
+        "text": "sĩ",
+        "fg": "rgb(255,253,249)",
+        "bg": "rgb(78,211,243)",
+        "ratio": 1.73,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(108,107,105)",
+        "large": true,
+        "selector": "div > div:nth-of-type(2) > div > div > section:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 256.96875,
+          "y": 414,
+          "width": 77.0625,
+          "height": 134.390625
+        },
+        "time": 9,
+        "times": [
+          9
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.23:1; WCAG AA requires 3:1.",
+        "text": "Nguyễn",
+        "fg": "rgb(255,253,249)",
+        "bg": "rgb(255,220,241)",
+        "ratio": 1.23,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(132,131,129)",
+        "large": true,
+        "selector": "div > div:nth-of-type(2) > div > div > section:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 360.28125,
+          "y": 414,
+          "width": 315,
+          "height": 134.390625
+        },
+        "time": 9,
+        "times": [
+          9
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.3:1; WCAG AA requires 3:1.",
+        "text": "Hùng",
+        "fg": "rgb(255,253,249)",
+        "bg": "rgb(245,215,248)",
+        "ratio": 1.3,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(128,127,125)",
+        "large": true,
+        "selector": "div > div:nth-of-type(2) > div > div > section:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 701.53125,
+          "y": 414,
+          "width": 219.03125,
+          "height": 134.390625
+        },
+        "time": 9,
+        "times": [
+          9
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.4:1; WCAG AA requires 3:1.",
+        "text": "Lân",
+        "fg": "rgb(255,253,249)",
+        "bg": "rgb(234,207,250)",
+        "ratio": 1.4,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(123,122,120)",
+        "large": true,
+        "selector": "div > div:nth-of-type(2) > div > div > section:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(5)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 66,
+          "y": 548.390625,
+          "width": 154.65625,
+          "height": 134.390625
+        },
+        "time": 9,
+        "times": [
+          9
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.75:1; WCAG AA requires 3:1.",
+        "text": "✓",
+        "fg": "rgb(255,253,249)",
+        "bg": "rgb(25,211,255)",
+        "ratio": 1.75,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(107,106,104)",
+        "large": true,
+        "selector": "div > div:nth-of-type(2) > div > div > section:nth-of-type(2) > div:nth-of-type(3) > div > div > i",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 113.18972778320312,
+          "y": 984.1416015625,
+          "width": 89.65492248535156,
+          "height": 89.6549072265625
+        },
+        "time": 9,
+        "times": [
+          9
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.43:1; WCAG AA requires 3:1.",
+        "text": "từ",
+        "fg": "rgb(255,253,249)",
+        "bg": "rgb(255,210,31)",
+        "ratio": 1.43,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(122,121,119)",
+        "large": true,
+        "selector": "div > div:nth-of-type(8) > div:nth-of-type(7) > div > span:nth-of-type(1)",
+        "dataAttributes": {
+          "data-s": "done"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 283.984375,
+          "y": 1399.5625,
+          "width": 54.40625,
+          "height": 66
+        },
+        "time": 9,
+        "times": [
+          9
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.21:1; WCAG AA requires 3:1.",
+        "text": "tới",
+        "fg": "rgb(255,234,151)",
+        "bg": "rgb(255,210,31)",
+        "ratio": 1.21,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(132,121,78)",
+        "large": true,
+        "selector": "div > div:nth-of-type(8) > div:nth-of-type(7) > div > span:nth-of-type(3)",
+        "dataAttributes": {
+          "data-s": "wait"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 493.734375,
+          "y": 1399.5625,
+          "width": 73.59375,
+          "height": 66
+        },
+        "time": 9,
+        "times": [
+          9
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.21:1; WCAG AA requires 3:1.",
+        "text": "1997.",
+        "fg": "rgb(255,234,151)",
+        "bg": "rgb(255,210,31)",
+        "ratio": 1.21,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(132,121,78)",
+        "large": true,
+        "selector": "div > div:nth-of-type(8) > div:nth-of-type(7) > div > span:nth-of-type(4)",
+        "dataAttributes": {
+          "data-s": "wait"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 579.296875,
+          "y": 1399.5625,
+          "width": 146.703125,
+          "height": 66
+        },
+        "time": 9,
+        "times": [
+          9
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.43:1; WCAG AA requires 3:1.",
+        "text": "PANEL #02",
+        "fg": "rgb(255,253,249)",
+        "bg": "rgb(255,210,31)",
+        "ratio": 1.43,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(122,121,119)",
+        "large": true,
+        "selector": "div > div:nth-of-type(2) > div > div > section:nth-of-type(3) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 68.4323501586914,
+          "y": 311.9521179199219,
+          "width": 235.96343994140625,
+          "height": 78.09576416015625
+        },
+        "time": 16.2,
+        "times": [
+          16.2
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.56:1; WCAG AA requires 3:1.",
+        "text": "4",
+        "fg": "rgb(255,253,249)",
+        "bg": "rgb(208,135,211)",
+        "ratio": 2.56,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(83,82,81)",
+        "large": true,
+        "selector": "div > div:nth-of-type(2) > div > div > section:nth-of-type(3) > div:nth-of-type(2) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 66,
+          "y": 414,
+          "width": 55.34375,
+          "height": 134.390625
+        },
+        "time": 16.2,
+        "times": [
+          16.2
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.46:1; WCAG AA requires 3:1.",
+        "text": "tập",
+        "fg": "rgb(255,253,249)",
+        "bg": "rgb(216,207,248)",
+        "ratio": 1.46,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(120,119,117)",
+        "large": true,
+        "selector": "div > div:nth-of-type(2) > div > div > section:nth-of-type(3) > div:nth-of-type(2) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 147.59375,
+          "y": 414,
+          "width": 150.125,
+          "height": 134.390625
+        },
+        "time": 16.2,
+        "times": [
+          16.2
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.34:1; WCAG AA requires 3:1.",
+        "text": "Voltron,",
+        "fg": "rgb(255,253,249)",
+        "bg": "rgb(252,207,248)",
+        "ratio": 1.34,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(126,125,123)",
+        "large": true,
+        "selector": "div > div:nth-of-type(2) > div > div > section:nth-of-type(3) > div:nth-of-type(2) > span:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 323.96875,
+          "y": 414,
+          "width": 382.4375,
+          "height": 134.390625
+        },
+        "time": 16.2,
+        "times": [
+          16.2
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.49:1; WCAG AA requires 3:1.",
+        "text": "rồi",
+        "fg": "rgb(255,253,249)",
+        "bg": "rgb(205,207,250)",
+        "ratio": 1.49,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(119,118,116)",
+        "large": true,
+        "selector": "div > div:nth-of-type(2) > div > div > section:nth-of-type(3) > div:nth-of-type(2) > span:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 732.65625,
+          "y": 414,
+          "width": 133.21875,
+          "height": 134.390625
+        },
+        "time": 16.2,
+        "times": [
+          16.2
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.42:1; WCAG AA requires 3:1.",
+        "text": "tự",
+        "fg": "rgb(255,253,249)",
+        "bg": "rgb(227,207,248)",
+        "ratio": 1.42,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(122,121,119)",
+        "large": true,
+        "selector": "div > div:nth-of-type(2) > div > div > section:nth-of-type(3) > div:nth-of-type(2) > span:nth-of-type(5)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 66,
+          "y": 548.390625,
+          "width": 103.53125,
+          "height": 134.390625
+        },
+        "time": 16.2,
+        "times": [
+          16.2
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.34:1; WCAG AA requires 3:1.",
+        "text": "viết",
+        "fg": "rgb(255,253,249)",
+        "bg": "rgb(253,207,248)",
+        "ratio": 1.34,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(126,125,123)",
+        "large": true,
+        "selector": "div > div:nth-of-type(2) > div > div > section:nth-of-type(3) > div:nth-of-type(2) > span:nth-of-type(6)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 195.78125,
+          "y": 548.390625,
+          "width": 168.328125,
+          "height": 134.390625
+        },
+        "time": 16.2,
+        "times": [
+          16.2
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.75:1; WCAG AA requires 3:1.",
+        "text": "✓",
+        "fg": "rgb(255,253,249)",
+        "bg": "rgb(25,211,255)",
+        "ratio": 1.75,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(107,106,104)",
+        "large": true,
+        "selector": "div > div:nth-of-type(2) > div > div > section:nth-of-type(3) > div:nth-of-type(3) > div > div > i",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 113.18972778320312,
+          "y": 984.1416015625,
+          "width": 89.65492248535156,
+          "height": 89.6549072265625
+        },
+        "time": 16.2,
+        "times": [
+          16.2
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.43:1; WCAG AA requires 3:1.",
+        "text": "ông",
+        "fg": "rgb(255,253,249)",
+        "bg": "rgb(255,210,31)",
+        "ratio": 1.43,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(122,121,119)",
+        "large": true,
+        "selector": "div > div:nth-of-type(8) > div:nth-of-type(11) > div > span:nth-of-type(1)",
+        "dataAttributes": {
+          "data-s": "done"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 135.59375,
+          "y": 1399.5625,
+          "width": 99.640625,
+          "height": 66
+        },
+        "time": 16.2,
+        "times": [
+          16.2
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.43:1; WCAG AA requires 3:1.",
+        "text": "tự",
+        "fg": "rgb(255,253,249)",
+        "bg": "rgb(255,210,31)",
+        "ratio": 1.43,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(122,121,119)",
+        "large": true,
+        "selector": "div > div:nth-of-type(8) > div:nth-of-type(11) > div > span:nth-of-type(2)",
+        "dataAttributes": {
+          "data-s": "done"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 247.203125,
+          "y": 1399.5625,
+          "width": 54.40625,
+          "height": 66
+        },
+        "time": 16.2,
+        "times": [
+          16.2
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.43:1; WCAG AA requires 3:1.",
+        "text": "viết",
+        "fg": "rgb(255,253,249)",
+        "bg": "rgb(255,210,31)",
+        "ratio": 1.43,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(122,121,119)",
+        "large": true,
+        "selector": "div > div:nth-of-type(8) > div:nth-of-type(11) > div > span:nth-of-type(3)",
+        "dataAttributes": {
+          "data-s": "done"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 313.578125,
+          "y": 1399.5625,
+          "width": 101.828125,
+          "height": 66
+        },
+        "time": 16.2,
+        "times": [
+          16.2
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.43:1; WCAG AA requires 3:1.",
+        "text": "theo",
+        "fg": "rgb(255,253,249)",
+        "bg": "rgb(255,210,31)",
+        "ratio": 1.43,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(122,121,119)",
+        "large": true,
+        "selector": "div > div:nth-of-type(8) > div:nth-of-type(11) > div > span:nth-of-type(4)",
+        "dataAttributes": {
+          "data-s": "done"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 427.375,
+          "y": 1399.5625,
+          "width": 121.265625,
+          "height": 66
+        },
+        "time": 16.2,
+        "times": [
+          16.2
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.43:1; WCAG AA requires 3:1.",
+        "text": "mạch",
+        "fg": "rgb(255,253,249)",
+        "bg": "rgb(255,210,31)",
+        "ratio": 1.43,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(122,121,119)",
+        "large": true,
+        "selector": "div > div:nth-of-type(8) > div:nth-of-type(11) > div > span:nth-of-type(5)",
+        "dataAttributes": {
+          "data-s": "done"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 560.609375,
+          "y": 1399.5625,
+          "width": 146.4375,
+          "height": 66
+        },
+        "time": 16.2,
+        "times": [
+          16.2
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.31:1; WCAG AA requires 3:1.",
+        "text": "MAN → HESMAN",
+        "fg": "rgb(255,46,154)",
+        "bg": "rgb(255,206,34)",
+        "ratio": 2.31,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(220,40,133)",
+        "large": true,
+        "selector": "div > div:nth-of-type(2) > div > div > section:nth-of-type(5) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 55.2115592956543,
+          "y": 698.4540405273438,
+          "width": 969.576904296875,
+          "height": 234.8887939453125
+        },
+        "time": 23.4,
+        "times": [
+          23.4
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.43:1; WCAG AA requires 3:1.",
+        "text": "He is man → Hesman",
+        "fg": "rgb(255,253,249)",
+        "bg": "rgb(255,210,31)",
+        "ratio": 1.43,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(122,121,119)",
+        "large": true,
+        "selector": "div > div:nth-of-type(2) > div > div > section:nth-of-type(5) > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 121.98761749267578,
+          "y": 1243.4559326171875,
+          "width": 382.0091552734375,
+          "height": 77.088134765625
+        },
+        "time": 23.4,
+        "times": [
+          23.4
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.43:1; WCAG AA requires 3:1.",
+        "text": "Hesman",
+        "fg": "rgb(255,253,249)",
+        "bg": "rgb(255,210,31)",
+        "ratio": 1.43,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(122,121,119)",
+        "large": true,
+        "selector": "div > div:nth-of-type(8) > div:nth-of-type(16) > div > span:nth-of-type(1)",
+        "dataAttributes": {
+          "data-s": "done"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 182.78125,
+          "y": 1399.5625,
+          "width": 211.390625,
+          "height": 66
+        },
+        "time": 23.4,
+        "times": [
+          23.4
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.43:1; WCAG AA requires 3:1.",
+        "text": "là",
+        "fg": "rgb(255,253,249)",
+        "bg": "rgb(255,210,31)",
+        "ratio": 1.43,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(122,121,119)",
+        "large": true,
+        "selector": "div > div:nth-of-type(8) > div:nth-of-type(16) > div > span:nth-of-type(2)",
+        "dataAttributes": {
+          "data-s": "done"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 406.140625,
+          "y": 1399.5625,
+          "width": 49.828125,
+          "height": 66
+        },
+        "time": 23.4,
+        "times": [
+          23.4
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.21:1; WCAG AA requires 3:1.",
+        "text": "ghép",
+        "fg": "rgb(255,234,151)",
+        "bg": "rgb(255,210,31)",
+        "ratio": 1.21,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(132,121,78)",
+        "large": true,
+        "selector": "div > div:nth-of-type(8) > div:nth-of-type(16) > div > span:nth-of-type(4)",
+        "dataAttributes": {
+          "data-s": "wait"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 627.703125,
+          "y": 1399.5625,
+          "width": 133.125,
+          "height": 66
+        },
+        "time": 23.4,
+        "times": [
+          23.4
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.21:1; WCAG AA requires 3:1.",
+        "text": "từ",
+        "fg": "rgb(255,234,151)",
+        "bg": "rgb(255,210,31)",
+        "ratio": 1.21,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(132,121,78)",
+        "large": true,
+        "selector": "div > div:nth-of-type(8) > div:nth-of-type(16) > div > span:nth-of-type(5)",
+        "dataAttributes": {
+          "data-s": "wait"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 772.796875,
+          "y": 1399.5625,
+          "width": 54.40625,
+          "height": 66
+        },
+        "time": 23.4,
+        "times": [
+          23.4
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.42:1; WCAG AA requires 3:1.",
+        "text": "SoKinL AI",
+        "fg": "rgb(26,21,40)",
+        "bg": "rgb(59,40,102)",
+        "ratio": 1.42,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(126,123,134)",
+        "large": true,
+        "selector": "div > div:nth-of-type(2) > div > div > section:nth-of-type(6) > div > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 393.71875,
+          "y": 893.78125,
+          "width": 222.546875,
+          "height": 60
+        },
+        "time": 30.6,
+        "times": [
+          30.6
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.43:1; WCAG AA requires 3:1.",
+        "text": "Bạn",
+        "fg": "rgb(255,253,249)",
+        "bg": "rgb(255,210,31)",
+        "ratio": 1.43,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(122,121,119)",
+        "large": true,
+        "selector": "div > div:nth-of-type(8) > div:nth-of-type(23) > div > span:nth-of-type(1)",
+        "dataAttributes": {
+          "data-s": "done"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 218.015625,
+          "y": 1399.5625,
+          "width": 103.953125,
+          "height": 66
+        },
+        "time": 30.6,
+        "times": [
+          30.6
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.21:1; WCAG AA requires 3:1.",
+        "text": "nhớ",
+        "fg": "rgb(255,234,151)",
+        "bg": "rgb(255,210,31)",
+        "ratio": 1.21,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(132,121,78)",
+        "large": true,
+        "selector": "div > div:nth-of-type(8) > div:nth-of-type(23) > div > span:nth-of-type(3)",
+        "dataAttributes": {
+          "data-s": "wait"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 443.984375,
+          "y": 1399.5625,
+          "width": 97.5625,
+          "height": 66
+        },
+        "time": 30.6,
+        "times": [
+          30.6
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.21:1; WCAG AA requires 3:1.",
+        "text": "tập",
+        "fg": "rgb(255,234,151)",
+        "bg": "rgb(255,210,31)",
+        "ratio": 1.21,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(132,121,78)",
+        "large": true,
+        "selector": "div > div:nth-of-type(8) > div:nth-of-type(23) > div > span:nth-of-type(4)",
+        "dataAttributes": {
+          "data-s": "wait"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 553.515625,
+          "y": 1399.5625,
+          "width": 92.625,
+          "height": 66
+        },
+        "time": 30.6,
+        "times": [
+          30.6
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.21:1; WCAG AA requires 3:1.",
+        "text": "nào?",
+        "fg": "rgb(255,234,151)",
+        "bg": "rgb(255,210,31)",
+        "ratio": 1.21,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(132,121,78)",
+        "large": true,
+        "selector": "div > div:nth-of-type(8) > div:nth-of-type(23) > div > span:nth-of-type(5)",
+        "dataAttributes": {
+          "data-s": "wait"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 658.109375,
+          "y": 1399.5625,
+          "width": 133.859375,
+          "height": 66
+        },
+        "time": 30.6,
+        "times": [
+          30.6
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      1.8,
+      9,
+      16.2,
+      23.4,
+      30.6
+    ],
+    "checked": 65,
+    "passed": 21
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 16,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Ông là Nguyễn Hùng Lân.\" (5 words) is on screen 1.40 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Ông là Nguyễn Hùng Lân.",
+        "selector": "#captions > div:nth-of-type(4) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 176.5,
+          "y": 1405.75,
+          "width": 656.98,
+          "height": 66
+        },
+        "time": 5.6,
+        "words": 5,
+        "seconds": 1.401,
+        "floorSeconds": 1.5,
+        "measured": [
+          {
+            "time": 5.234,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.358,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.483,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.608,
+            "opacity": 0.61,
+            "heightPx": 66
+          },
+          {
+            "time": 5.732,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 5.857,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 5.982,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 6.605,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 6.729,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 6.854,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 6.978,
+            "opacity": 0.59,
+            "heightPx": 66
+          },
+          {
+            "time": 7.103,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.228,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.352,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Truyện do Nhà xuất bản Mỹ\" (6 words) is on screen 0.87 s (±0.01 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Truyện do Nhà xuất bản Mỹ",
+        "selector": "#captions > div:nth-of-type(5) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 147.23,
+          "y": 1406,
+          "width": 715.52,
+          "height": 66
+        },
+        "time": 6.97,
+        "words": 6,
+        "seconds": 0.865,
+        "floorSeconds": 1.725,
+        "measured": [
+          {
+            "time": 6.605,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.729,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.854,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.978,
+            "opacity": 0.6,
+            "heightPx": 66
+          },
+          {
+            "time": 7.103,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 7.228,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 7.352,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 7.477,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 7.602,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 7.726,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 7.851,
+            "opacity": 0.29,
+            "heightPx": 66
+          },
+          {
+            "time": 7.975,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.1,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"thuật Hà Nội in,\" (4 words) is on screen 0.93 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "thuật Hà Nội in,",
+        "selector": "#captions > div:nth-of-type(6) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 301.31,
+          "y": 1402.4,
+          "width": 407.35999999999996,
+          "height": 66
+        },
+        "time": 7.835,
+        "words": 4,
+        "seconds": 0.935,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 7.477,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.602,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.726,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.851,
+            "opacity": 0.82,
+            "heightPx": 66
+          },
+          {
+            "time": 7.975,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 8.1,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 8.225,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 8.349,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 8.474,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 8.598,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 8.723,
+            "opacity": 0.9,
+            "heightPx": 66
+          },
+          {
+            "time": 8.848,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.972,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.097,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"ông phóng tác từ phim Voltron.\" (6 words) is on screen 1.63 s (±0.01 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "ông phóng tác từ phim Voltron.",
+        "selector": "#captions > div:nth-of-type(9) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 97.75,
+          "y": 1399.6,
+          "width": 814.48,
+          "height": 66
+        },
+        "time": 13.139,
+        "words": 6,
+        "seconds": 1.628,
+        "floorSeconds": 1.725,
+        "measured": [
+          {
+            "time": 12.835,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.96,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.085,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.209,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 13.334,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 13.458,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 13.583,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 14.331,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 14.455,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 14.58,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 14.705,
+            "opacity": 0.85,
+            "heightPx": 66
+          },
+          {
+            "time": 14.829,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 14.954,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 15.078,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Từ tập năm,\" (3 words) is on screen 0.77 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Từ tập năm,",
+        "selector": "#captions > div:nth-of-type(10) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 348.66,
+          "y": 1399.77,
+          "width": 312.67,
+          "height": 66
+        },
+        "time": 14.736,
+        "words": 3,
+        "seconds": 0.771,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 14.455,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 14.58,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 14.705,
+            "opacity": 0.14,
+            "heightPx": 66
+          },
+          {
+            "time": 14.829,
+            "opacity": 0.99,
+            "heightPx": 66
+          },
+          {
+            "time": 14.954,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 15.078,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 15.203,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 15.328,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 15.452,
+            "opacity": 0.87,
+            "heightPx": 66
+          },
+          {
+            "time": 15.577,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 15.702,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 15.826,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"ông tự viết theo mạch riêng.\" (6 words) is on screen 1.37 s (±0.01 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "ông tự viết theo mạch riêng.",
+        "selector": "#captions > div:nth-of-type(11) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 135.59,
+          "y": 1399.56,
+          "width": 738.8199999999999,
+          "height": 66
+        },
+        "time": 15.468,
+        "words": 6,
+        "seconds": 1.371,
+        "floorSeconds": 1.725,
+        "measured": [
+          {
+            "time": 15.203,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 15.328,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 15.452,
+            "opacity": 0.07,
+            "heightPx": 66
+          },
+          {
+            "time": 15.577,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 15.702,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 15.826,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 15.951,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 16.449,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 16.574,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 16.698,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 16.823,
+            "opacity": 0.77,
+            "heightPx": 66
+          },
+          {
+            "time": 16.948,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.072,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.197,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Có tập in tới\" (4 words) is on screen 0.60 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Có tập in tới",
+        "selector": "#captions > div:nth-of-type(14) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 342.72,
+          "y": 1399.82,
+          "width": 324.54999999999995,
+          "height": 66
+        },
+        "time": 20.102,
+        "words": 4,
+        "seconds": 0.6,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 19.814,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.938,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 20.063,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 20.188,
+            "opacity": 0.98,
+            "heightPx": 66
+          },
+          {
+            "time": 20.312,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 20.437,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 20.562,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 20.686,
+            "opacity": 0.51,
+            "heightPx": 66
+          },
+          {
+            "time": 20.811,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 20.935,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 21.06,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"một trăm tám mươi nghìn bản.\" (6 words) is on screen 1.46 s (±0.01 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "một trăm tám mươi nghìn bản.",
+        "selector": "#captions > div:nth-of-type(15) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 110.27,
+          "y": 1404.78,
+          "width": 789.45,
+          "height": 66
+        },
+        "time": 20.671,
+        "words": 6,
+        "seconds": 1.465,
+        "floorSeconds": 1.725,
+        "measured": [
+          {
+            "time": 20.312,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 20.437,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 20.562,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 20.686,
+            "opacity": 0.67,
+            "heightPx": 66
+          },
+          {
+            "time": 20.811,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 20.935,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 21.06,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 21.683,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 21.808,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 21.932,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 22.057,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 22.182,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 22.306,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 22.431,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Hesman là robot ghép từ\" (5 words) is on screen 1.30 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Hesman là robot ghép từ",
+        "selector": "#captions > div:nth-of-type(16) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 182.78,
+          "y": 1399.82,
+          "width": 644.42,
+          "height": 66
+        },
+        "time": 22.602,
+        "words": 5,
+        "seconds": 1.301,
+        "floorSeconds": 1.5,
+        "measured": [
+          {
+            "time": 22.306,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 22.431,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 22.555,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 22.68,
+            "opacity": 0.98,
+            "heightPx": 66
+          },
+          {
+            "time": 22.805,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 22.929,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 23.054,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 23.428,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 23.552,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 23.677,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 23.802,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 23.926,
+            "opacity": 0.33,
+            "heightPx": 66
+          },
+          {
+            "time": 24.051,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 24.175,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"năm con mãnh sư,\" (4 words) is on screen 1.04 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "năm con mãnh sư,",
+        "selector": "#captions > div:nth-of-type(17) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 270.06,
+          "y": 1402.78,
+          "width": 469.87999999999994,
+          "height": 66
+        },
+        "time": 23.903,
+        "words": 4,
+        "seconds": 1.036,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 23.552,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 23.677,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 23.802,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 23.926,
+            "opacity": 0.8,
+            "heightPx": 66
+          },
+          {
+            "time": 24.051,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 24.175,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 24.3,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 24.549,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 24.674,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 24.798,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 24.923,
+            "opacity": 0.72,
+            "heightPx": 66
+          },
+          {
+            "time": 25.048,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 25.172,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 25.297,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"vung gươm ánh sáng. Tên\" (5 words) is on screen 1.07 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "vung gươm ánh sáng. Tên",
+        "selector": "#captions > div:nth-of-type(18) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 172.7,
+          "y": 1399.56,
+          "width": 664.5799999999999,
+          "height": 66
+        },
+        "time": 24.939,
+        "words": 5,
+        "seconds": 1.067,
+        "floorSeconds": 1.5,
+        "measured": [
+          {
+            "time": 24.674,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 24.798,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 24.923,
+            "opacity": 0.42,
+            "heightPx": 66
+          },
+          {
+            "time": 25.048,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 25.172,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 25.297,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 25.422,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 25.546,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 25.671,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 25.795,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 25.92,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 26.045,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 26.169,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 26.294,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"này, ông mường tượng từ câu\" (6 words) is on screen 1.30 s (±0.01 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "này, ông mường tượng từ câu",
+        "selector": "#captions > div:nth-of-type(19) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 123.92,
+          "y": 1400.52,
+          "width": 762.1600000000001,
+          "height": 66
+        },
+        "time": 26.006,
+        "words": 6,
+        "seconds": 1.301,
+        "floorSeconds": 1.725,
+        "measured": [
+          {
+            "time": 25.671,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 25.795,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 25.92,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 26.045,
+            "opacity": 0.94,
+            "heightPx": 66
+          },
+          {
+            "time": 26.169,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 26.294,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 26.418,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 26.917,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 27.042,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 27.166,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 27.291,
+            "opacity": 0.74,
+            "heightPx": 66
+          },
+          {
+            "time": 27.415,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.54,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.665,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"He is man.\" (3 words) is on screen 0.66 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "He is man.",
+        "selector": "#captions > div:nth-of-type(20) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 370.22,
+          "y": 1399.56,
+          "width": 269.54999999999995,
+          "height": 66
+        },
+        "time": 27.307,
+        "words": 3,
+        "seconds": 0.662,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 27.042,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.166,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.291,
+            "opacity": 0.38,
+            "heightPx": 66
+          },
+          {
+            "time": 27.415,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 27.54,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 27.665,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 27.789,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 27.914,
+            "opacity": 0.97,
+            "heightPx": 66
+          },
+          {
+            "time": 28.038,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.163,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.288,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Kỷ lục truyện dài tập nhất\" (6 words) is on screen 0.90 s (±0.01 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Kỷ lục truyện dài tập nhất",
+        "selector": "#captions > div:nth-of-type(21) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 167.81,
+          "y": 1401.14,
+          "width": 674.3599999999999,
+          "height": 66
+        },
+        "time": 28.007,
+        "words": 6,
+        "seconds": 0.896,
+        "floorSeconds": 1.725,
+        "measured": [
+          {
+            "time": 27.665,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.789,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.914,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.038,
+            "opacity": 0.9,
+            "heightPx": 66
+          },
+          {
+            "time": 28.163,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 28.288,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 28.412,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 28.537,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 28.662,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 28.786,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 28.911,
+            "opacity": 0.23,
+            "heightPx": 66
+          },
+          {
+            "time": 29.035,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 29.16,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Bạn còn nhớ tập nào?\" (5 words) is on screen 0.63 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Bạn còn nhớ tập nào?",
+        "selector": "#captions > div:nth-of-type(23) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 218.02,
+          "y": 1405.75,
+          "width": 573.95,
+          "height": 66
+        },
+        "time": 30.406,
+        "words": 5,
+        "seconds": 0.631,
+        "floorSeconds": 1.5,
+        "measured": [
+          {
+            "time": 30.032,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 30.157,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 30.282,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 30.406,
+            "opacity": 0.61,
+            "heightPx": 66
+          },
+          {
+            "time": 30.531,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 30.655,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 30.78,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 30.905,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 31.029,
+            "opacity": 0.72,
+            "heightPx": 66
+          },
+          {
+            "time": 31.154,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 31.278,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 31.403,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"Lưu lại nhé.\" (3 words) is on screen 1.37 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "Lưu lại nhé.",
+        "selector": "#captions > div:nth-of-type(24) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 353.73,
+          "y": 1399.56,
+          "width": 302.52,
+          "height": 66
+        },
+        "time": 31.037,
+        "words": 3,
+        "seconds": 1.367,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 30.78,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 30.905,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 31.029,
+            "opacity": 0.43,
+            "heightPx": 66
+          },
+          {
+            "time": 31.154,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 31.278,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 31.403,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 31.528,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 31.902,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 32.026,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 32.151,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 32.275,
+            "opacity": 1,
+            "heightPx": 66
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 260
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

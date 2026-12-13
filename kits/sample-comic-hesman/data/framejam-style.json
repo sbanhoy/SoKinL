@@ -1,0 +1,103 @@
+{
+  "style": {
+    "id": "comic--style-comic-halftone",
+    "shortId": "comic-halftone",
+    "kitId": "comic",
+    "kitName": "Comic hype",
+    "name": "Comic halftone",
+    "title": "Comic halftone (Comic hype)",
+    "tagline": "mực dày, chấm halftone, cyan/magenta lệch bản in",
+    "description": "mực dày, chấm halftone, cyan/magenta lệch bản in",
+    "format": "9:16",
+    "pacing": "medium",
+    "mood": [
+      "launch",
+      "comic-halftone",
+      "natural"
+    ],
+    "personaFit": "both",
+    "palette": {
+      "bg": "#1A1528",
+      "surface": "#27203A",
+      "ink": "#FFFDF9",
+      "muted": "#C4B5FD",
+      "accent": "#F59E0B",
+      "accent2": "#EC4899"
+    },
+    "fonts": {
+      "display": "Baloo 2, Quicksand, sans-serif",
+      "body": "Nunito, Be Vietnam Pro, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+    "transitions": [
+      "flipMorph",
+      "lift",
+      "sweep"
+    ],
+    "rhythm": {
+      "bpm": 92,
+      "cutEverySec": 2.5,
+      "captionStyle": "karaoke-bouncy-kids"
+    },
+    "guide": "# Ngôn Ngữ Thị Giác: Comic halftone — Kit Comic hype\n- **Mô tả**: mực dày, chấm halftone, cyan/magenta lệch bản in\n- **Bảng màu chủ đạo**: Nền `#1A1528`, Bề mặt `#27203A`, Điểm nhấn `#F59E0B` & `#EC4899`, Chữ `#FFFDF9`.\n- **Typography**: Tiêu đề dùng `Baloo 2, Quicksand, sans-serif`, phụ đề dùng `Nunito, Be Vietnam Pro, sans-serif` với độ tương phản cao trên di động.\n- **Nhịp cắt cảnh (Pacing)**: Trung bình 2.5s/cảnh, hiệu ứng chuyển cảnh `flipMorph, lift, sweep`.\n- **Quy tắc Vàng của Kit**: Giữ an toàn vùng chữ (safe-zone) cho 9:16, luôn làm nổi bật từ khóa lợi ích bằng màu `#F59E0B`."
+  },
+  "playbook": {
+    "id": "comic--pb-instant-social",
+    "shortId": "instant-social",
+    "kitId": "comic",
+    "kitName": "Comic hype",
+    "name": "⚡ Playbook 1: Làm Nhanh Đăng MXH (Comic hype)",
+    "title": "Làm Nhanh Đăng MXH — Comic hype",
+    "tagline": "Dành cho người muốn có ngay ý tưởng & video bắt mắt đăng TikTok/Reels/Shorts không cần suy nghĩ",
+    "description": "Giáo trình dựng nhanh bộ Kit Comic hype: gợi ý sẵn câu mở đầu, tự động chia cảnh, lồng giọng đọc và đóng gói Project riêng trong 1 lần bấm.",
+    "persona": "casual",
+    "personaLabel": "🎉 Làm chơi chơi / Đăng MXH nhanh",
+    "format": "9:16",
+    "durationRange": "20–60 s",
+    "bring": [
+      "description",
+      "release notes / changelog",
+      "screenshots"
+    ],
+    "get": "Video v1 hoàn chỉnh (9:16, 20–60 s) có sẵn giọng đọc, phụ đề, nhạc nền — tải ngay MP4 hoặc mở trình dựng SoKinL AI để chỉnh thêm.",
+    "featuredStyles": [
+      "comic--style-comic-halftone",
+      "comic--style-viral-social-pop",
+      "comic--style-marketing-conversion-pro"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "name": "Hook 3 giây đầu",
+        "durationSec": 3.5,
+        "goal": "Chạm đúng sự tò mò hoặc nhu cầu thực tế về Comic hype ngay trong 2 giây đầu."
+      },
+      {
+        "step": 2,
+        "name": "Điểm nhấn trực quan",
+        "durationSec": 5,
+        "goal": "Trình bày sinh động điểm hấp dẫn nhất của Comic hype bằng hình ảnh/chữ động rõ nét."
+      },
+      {
+        "step": 3,
+        "name": "Chi tiết thực tế",
+        "durationSec": 5.5,
+        "goal": "Cung cấp thông tin/số liệu ngắn gọn, dễ hiểu ngay cả khi người xem tắt tiếng."
+      },
+      {
+        "step": 4,
+        "name": "Câu chốt & Tương tác",
+        "durationSec": 4,
+        "goal": "Khép lại ấn tượng, gợi mở bình luận hoặc lưu video."
+      }
+    ],
+    "qualityBar": [
+      "Câu mở đầu (Hook) không quá 12 từ, đánh thẳng vào thị giác và sự tò mò.",
+      "Mỗi cảnh kéo dài 3–5 giây, chữ phụ đề tự động tô màu từ khóa quan trọng.",
+      "Đóng gói thành Project riêng lưu ngay trên trình duyệt/máy cá nhân của bạn."
+    ],
+    "skillMarkdown": "# PLAYBOOK: Làm Nhanh Đăng MXH (Comic hype)\n## Mục tiêu\nGiúp người dùng không phải suy nghĩ bắt đầu từ đâu: chỉ cần chọn 1 ý tưởng gợi ý hoặc nhập 1 lần thông tin là Studio đóng gói thành Project riêng và xuất ngay video v1.\n## Quy trình 4 nhịp\n1. **Hook (0–3.5s)**: Chạm đúng sự tò mò hoặc nhu cầu thực tế về Comic hype ngay trong 2 giây đầu.\n2. **Điểm nhấn (3.5–8.5s)**: Hình ảnh chủ đạo + tiêu đề ngắn ≤ 6 từ.\n3. **Chi tiết (8.5–14s)**: Minh chứng cụ thể, nhịp dựng gọn gàng.\n4. **Kết thúc (14–18s)**: Câu chốt dễ nhớ, kêu gọi tương tác tự nhiên."
+  },
+  "appliedAt": "2026-11-14T09:36:12.022Z"
+}

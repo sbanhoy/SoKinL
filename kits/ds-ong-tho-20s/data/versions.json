@@ -1,0 +1,17 @@
+{
+  "versions": [
+    {
+      "number": 1,
+      "label": "v1",
+      "note": "Bản dựng v1 (Gốc)",
+      "videoPath": "out/ong-tho-20s.mp4",
+      "createdAt": "2026-10-21T05:15:27.104Z",
+      "wordCount": 0,
+      "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/ds-ong-tho-20s/out/ong-tho-20s.mp4",
+      "sourceSize": 7713562,
+      "sourceMtimeMs": 1792559727103.5837
+    }
+  ],
+  "comments": [],
+  "batches": []
+}

@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "topic": "Apollo 11: con người đặt chân lên Mặt Trăng",
+    "source": "https://en.wikipedia.org/wiki/Apollo_11",
+    "headline": "APOLLO 11: CON NGƯỜI ĐẶT CHÂN LÊN MẶT TRĂNG"
+  },
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "type": "photo",
+      "photos": [{ "src": "assets/images/news/01-launch.jpg" }],
+      "credit": "Ảnh: NASA (public domain, Wikimedia Commons)",
+      "title": "PHÓNG 16/7/1969"
+    },
+    {
+      "id": "s02-crew",
+      "type": "photo",
+      "photos": [{ "src": "assets/images/news/02-crew.jpg" }],
+      "credit": "Ảnh: NASA (public domain, Wikimedia Commons)",
+      "title": "PHI HÀNH ĐOÀN"
+    },
+    {
+      "id": "s03-descent",
+      "type": "photo",
+      "photos": [{ "src": "assets/images/news/03-eagle.jpg" }],
+      "credit": "Ảnh: NASA (public domain, Wikimedia Commons)",
+      "title": "EAGLE HẠ CÁNH"
+    },
+    {
+      "id": "s04-moonwalk",
+      "type": "photo",
+      "photos": [{ "src": "assets/images/news/04-moonwalk.jpg" }],
+      "credit": "Ảnh: NASA (public domain, Wikimedia Commons)",
+      "title": "BƯỚC ĐI LỊCH SỬ"
+    },
+    {
+      "id": "s05-science",
+      "type": "photo",
+      "photos": [{ "src": "assets/images/news/05-science.jpg" }],
+      "credit": "Ảnh: NASA (public domain, Wikimedia Commons)",
+      "title": "THÍ NGHIỆM TRÊN MẶT TRĂNG"
+    },
+    {
+      "id": "s06-return",
+      "type": "photo",
+      "photos": [{ "src": "assets/images/news/06-splashdown.jpg" }],
+      "credit": "Ảnh: NASA (public domain, Wikimedia Commons)",
+      "title": "TRỞ VỀ TRÁI ĐẤT"
+    },
+    {
+      "id": "s07-outro",
+      "type": "photo",
+      "photos": [{ "src": "assets/images/news/01-launch.jpg" }],
+      "credit": "Ảnh: NASA (public domain, Wikimedia Commons)",
+      "title": "THÀNH CÔNG"
+    }
+  ]
+}

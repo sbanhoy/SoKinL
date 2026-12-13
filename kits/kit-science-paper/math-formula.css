@@ -216,9 +216,9 @@ html, body {
   margin-top: 42px;
   padding: 18px 30px;
   border-radius: 16px;
-  background: rgba(94, 227, 194, 0.14);
-  border: 2px solid rgba(94, 227, 194, 0.55);
-  color: var(--mf-accent);
+  background: var(--mf-panel);
+  border: 2px solid var(--mf-accent);
+  color: var(--mf-ink);
   font-weight: 800;
   font-size: 32px;
   letter-spacing: 2px;

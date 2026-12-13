@@ -1,0 +1,28 @@
+{
+  "versions": [
+    {
+      "number": 1,
+      "label": "v1",
+      "note": "Bản dựng v1 (Gốc)",
+      "videoPath": "out/ong-tho-real-v3.mp4",
+      "createdAt": "2026-10-21T05:12:29.089Z",
+      "wordCount": 0,
+      "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/ong-tho-ad/out/ong-tho-real-v3.mp4",
+      "sourceSize": 5243036,
+      "sourceMtimeMs": 1792559549088.5125
+    },
+    {
+      "number": 2,
+      "label": "v2",
+      "note": "Bản dựng v2",
+      "videoPath": "out/ong-tho-15s.mp4",
+      "createdAt": "2026-10-21T07:49:36.799Z",
+      "wordCount": 0,
+      "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/ong-tho-ad/out/ong-tho-15s.mp4",
+      "sourceSize": 5589828,
+      "sourceMtimeMs": 1792568976798.649
+    }
+  ],
+  "comments": [],
+  "batches": []
+}

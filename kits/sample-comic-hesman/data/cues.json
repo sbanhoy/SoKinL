@@ -1,0 +1,85 @@
+[
+  {
+    "scene": "s01",
+    "at": 0.08,
+    "sfx": "pop",
+    "vol": 0.5
+  },
+  {
+    "scene": "s01",
+    "word": "1992",
+    "offset": -0.02,
+    "sfx": "stamp",
+    "vol": 0.55
+  },
+  {
+    "scene": "s02",
+    "at": 0,
+    "offset": -0.06,
+    "sfx": "page",
+    "vol": 0.45
+  },
+  {
+    "scene": "s02",
+    "word": "1992",
+    "offset": -0.02,
+    "sfx": "stamp",
+    "vol": 0.55
+  },
+  {
+    "scene": "s03",
+    "at": 0,
+    "offset": -0.06,
+    "sfx": "page",
+    "vol": 0.45
+  },
+  {
+    "scene": "s03",
+    "word": "voltron",
+    "offset": -0.02,
+    "sfx": "stamp",
+    "vol": 0.55
+  },
+  {
+    "scene": "s04",
+    "at": 0,
+    "offset": -0.06,
+    "sfx": "page",
+    "vol": 0.45
+  },
+  {
+    "scene": "s04",
+    "word": "72",
+    "offset": -0.02,
+    "sfx": "stamp",
+    "vol": 0.55
+  },
+  {
+    "scene": "s05",
+    "at": 0,
+    "offset": -0.06,
+    "sfx": "page",
+    "vol": 0.45
+  },
+  {
+    "scene": "s05",
+    "word": "hesman",
+    "offset": -0.02,
+    "sfx": "stamp",
+    "vol": 0.55
+  },
+  {
+    "scene": "s06",
+    "at": 0,
+    "offset": -0.06,
+    "sfx": "page",
+    "vol": 0.45
+  },
+  {
+    "scene": "s06",
+    "word": "16",
+    "offset": -0.02,
+    "sfx": "stamp",
+    "vol": 0.55
+  }
+]

@@ -1,0 +1,141 @@
+{
+  "skill_name": "agentvid-motion-comic-hype-9x16",
+  "title": "Comic hype (9:16)",
+  "aspect": "portrait-9x16",
+  "aspects": [
+    "square-1x1"
+  ],
+  "defaultLanguage": "en",
+  "voiceProfile": "comic-hype",
+  "voices": {
+    "en": {
+      "engine": "gemini",
+      "voice": "Fenrir",
+      "model": "gemini-3.8-flash-tts",
+      "tempo": 1.08
+    },
+    "vi": {
+      "engine": "vieneu",
+      "voice": "Thanh Bình",
+      "tempo": 1
+    }
+  },
+  "sceneTypes": [
+    "cover",
+    "stats",
+    "power",
+    "statement",
+    "outro"
+  ],
+  "cardKinds": [
+    "list",
+    "flow",
+    "chat",
+    "terminal",
+    "stamp"
+  ],
+  "fonts": [
+    {
+      "family": "Anton",
+      "weights": [
+        400
+      ]
+    },
+    {
+      "family": "Bangers",
+      "weights": [
+        400
+      ]
+    },
+    {
+      "family": "Be Vietnam Pro",
+      "weights": [
+        700,
+        800
+      ]
+    },
+    {
+      "family": "JetBrains Mono",
+      "weights": [
+        700
+      ]
+    },
+    {
+      "family": "Permanent Marker",
+      "weights": [
+        400
+      ],
+      "latinOnly": true
+    }
+  ],
+  "styleTokens": {
+    "--ink": "palette.bg",
+    "--paper": "palette.ink",
+    "--magenta": "palette.accent",
+    "--cyan": "palette.accent2",
+    "--red": "palette.bad",
+    "--green": "palette.ok",
+    "--head": "fonts.display",
+    "--pop": "fonts.accent",
+    "--body": "fonts.body",
+    "--mono": "fonts.mono"
+  },
+  "defaultStyle": "framejam-[object Object]",
+  "review": {
+    "brandBlocklist": [
+      "Facebook",
+      "TikTok",
+      "Zalo",
+      "Shopee",
+      "Lazada"
+    ],
+    "risks": [
+      {
+        "pattern": "(?<!\\w)(?:số 1|số một|tốt nhất|rẻ nhất|nhanh nhất|đầu tiên trên thế giới|best|cheapest|fastest|number one)(?!\\w)",
+        "note": "a superlative: show the source or soften"
+      },
+      {
+        "pattern": "(?<!\\w)(?:giảm \\d+ ?%|miễn phí|free|bảo đảm|đảm bảo|guarantee|money-back|hoàn tiền)(?!\\w)",
+        "note": "an offer or guarantee: it must match the real terms and the date"
+      }
+    ],
+    "checklist": [
+      "Hype lines are playful, not claims: no result, price or ranking is promised.",
+      "No real person, character or brand is shown."
+    ]
+  },
+  "styles": {
+    "framejam-comic--style-comic-halftone": {
+      "name": "SoKinL AI comic--style-comic-halftone",
+      "paper": "#1A1528",
+      "ink": "#FFFDF9",
+      "accent": "#F59E0B",
+      "bg": "#1A1528",
+      "text": "#FFFDF9",
+      "surface": "#2c2839",
+      "surfaceSubtle": "#3f3a49",
+      "border": "#4c4856",
+      "textMuted": "#a8a5aa",
+      "badge": "#F59E0B",
+      "accentGlow": "rgba(245, 158, 11, 0.28)",
+      "grid": "rgba(255, 253, 249, 0.05)",
+      "shadow": "rgba(0, 0, 0, 0.4)"
+    },
+    "framejam-[object Object]": {
+      "name": "SoKinL AI [object Object]",
+      "paper": "#fcf9f2",
+      "ink": "#14100a",
+      "accent": "#c0392b",
+      "bg": "#fcf9f2",
+      "text": "#14100a",
+      "surface": "#e9e6df",
+      "surfaceSubtle": "#d7d4cd",
+      "border": "#c9c6bf",
+      "textMuted": "#6c6962",
+      "badge": "#c0392b",
+      "accentGlow": "rgba(192, 57, 43, 0.28)",
+      "grid": "rgba(20, 16, 10, 0.05)",
+      "shadow": "rgba(0, 0, 0, 0.4)"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "bpm": 104,
+    "style": "wire-blue",
+    "note": "Trang mẫu SoKinL AI: 4 section lắp từ trên xuống, 5 con trỏ, CTA bấm đúng drop 18,46s. Số lấy từ chính trang (40 kit / 10 kit dọc / 26 tool)."
+  },
+  "scenes": [
+    {
+      "id": "wbr-hero",
+      "type": "wbr-hero",
+      "at": 0,
+      "dur": 3.8,
+      "kicker": "01 / 04",
+      "name": "SoKinL AI",
+      "role": "Xưởng video ngắn",
+      "headline": "Từ một câu nói, ra video đăng được",
+      "highlight": "video đăng được",
+      "body": "40 kiểu video, 10 kit dọc, chạy trên máy.",
+      "button": "Làm video đầu tiên"
+    },
+    {
+      "id": "wbr-cards",
+      "type": "wbr-cards",
+      "at": 3.8,
+      "dur": 4.2,
+      "kicker": "02 / 04",
+      "heading": "Ba tầng đang chạy",
+      "cards": [
+        { "tag": "Kiểu video", "title": "40 kiểu video", "note": "Từ bán nông sản tới giải thích khoa học" },
+        { "tag": "Kit dọc", "title": "10 kit SoKinL", "note": "9:16, render bằng HTML + GSAP" },
+        { "tag": "Tool", "title": "26 tool nội bộ", "note": "Kiểm khung, QC, render, đóng gói" }
+      ]
+    },
+    {
+      "id": "wbr-stats",
+      "type": "wbr-stats",
+      "at": 8.0,
+      "dur": 5.0,
+      "kicker": "03 / 04",
+      "heading": "Con số đang có",
+      "numbers": [
+        { "value": 40, "suffix": "", "label": "kiểu video trong lộ trình" },
+        { "value": 10, "suffix": "", "label": "kit dọc SoKinL AI" },
+        { "value": 26, "suffix": "", "label": "tool trong kho nội bộ" },
+        { "value": 1080, "suffix": "p", "label": "chuẩn dọc mỗi kit" }
+      ]
+    },
+    {
+      "id": "wbr-cta",
+      "type": "wbr-cta",
+      "at": 13.0,
+      "dur": 7.0,
+      "kicker": "04 / 04",
+      "heading": "Chọn kit, đưa nội dung, nhận MP4",
+      "button": "Bắt đầu",
+      "footer": "SoKinL AI · video ngắn tự động hoá"
+    }
+  ]
+}

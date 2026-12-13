@@ -1,0 +1,17 @@
+{
+  "versions": [
+    {
+      "number": 1,
+      "label": "v1",
+      "note": "Bản dựng v1 (Gốc)",
+      "videoPath": "out/proof-10s-9x16.mp4",
+      "createdAt": "2026-10-23T04:11:34.128Z",
+      "wordCount": 0,
+      "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/custom-faceoff-proof-10s/out/proof-10s-9x16.mp4",
+      "sourceSize": 1766225,
+      "sourceMtimeMs": 1792728694128.4778
+    }
+  ],
+  "comments": [],
+  "batches": []
+}

@@ -1,0 +1,47 @@
+{
+  "title": "Vì sao hoàng hôn lại đỏ?",
+  "source": "data/facts.md",
+  "language": "vi",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Thanh Bình",
+    "tempo": 1.0
+  },
+  "align": "estimate",
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "lines": [
+        { "text": "Vì sao hoàng hôn lại đỏ rực?" },
+        { "text": "Ánh sáng đi qua lớp khí dày hơn." }
+      ]
+    },
+    {
+      "id": "s02-mechanism",
+      "lines": [
+        { "text": "Bước sóng xanh và tím bị tán xạ mạnh." },
+        { "text": "Chúng văng ra mọi hướng, không tới mắt ta." }
+      ]
+    },
+    {
+      "id": "s03-result",
+      "lines": [
+        { "text": "Ánh sáng đỏ và cam ít bị tán xạ." },
+        { "text": "Vậy nên bầu trời chiều ngả sang đỏ cam." }
+      ]
+    },
+    {
+      "id": "s04-chot",
+      "lines": [
+        { "text": "Đó là tán xạ Rayleigh, cơ chế đã đồng thuận." }
+      ]
+    },
+    {
+      "id": "s05-outro",
+      "lines": [
+        { "text": "Nếu thấy hữu ích, lưu lại và chia sẻ." },
+        { "text": "Theo dõi để xem thêm giải thích điện ảnh." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "topic": "Vì sao hoàng hôn lại đỏ?",
+    "source": "data/facts.md",
+    "headline": "VÌ SAO HOÀNG HÔN LẠI ĐỎ?"
+  },
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "type": "photo",
+      "photo": "assets/images/cinematic/01-red-sunset.jpg",
+      "photos": [{ "src": "assets/images/cinematic/01-red-sunset.jpg" }],
+      "credit": "Ảnh: Fir0002 (CC BY-SA 3.0, Wikimedia Commons)",
+      "focus": "center",
+      "title": "HOÀNG HÔN ĐỎ RỰC"
+    },
+    {
+      "id": "s02-mechanism",
+      "type": "photo",
+      "photo": "assets/images/cinematic/02-sunset-sky-water.jpg",
+      "photos": [{ "src": "assets/images/cinematic/02-sunset-sky-water.jpg" }],
+      "credit": "Ảnh: Wikimedia Commons (CC0)",
+      "focus": "center",
+      "title": "ÁNH SÁNG ĐI XA HƠN"
+    },
+    {
+      "id": "s03-result",
+      "type": "photo",
+      "photo": "assets/images/cinematic/03-sunset-sky-silhouette.jpg",
+      "photos": [{ "src": "assets/images/cinematic/03-sunset-sky-silhouette.jpg" }],
+      "credit": "Ảnh: Wikimedia Commons (CC0)",
+      "focus": "center",
+      "title": "ĐỎ VÀ CAM Ở LẠI"
+    },
+    {
+      "id": "s04-chot",
+      "type": "photo",
+      "photo": "assets/images/cinematic/04-red-sky-sunset-trees.jpg",
+      "photos": [{ "src": "assets/images/cinematic/04-red-sky-sunset-trees.jpg" }],
+      "credit": "Ảnh: Nenad Stojkovic (CC BY 2.0, Wikimedia Commons)",
+      "focus": "center",
+      "title": "TÁN XẠ RAYLEIGH"
+    },
+    {
+      "id": "s05-outro",
+      "type": "photo",
+      "photo": "assets/images/cinematic/05-orange-sky-margate.jpg",
+      "photos": [{ "src": "assets/images/cinematic/05-orange-sky-margate.jpg" }],
+      "credit": "Ảnh: Funk Dooby (CC BY-SA 2.0, Wikimedia Commons)",
+      "focus": "center",
+      "title": "CHIA SẺ NẾU HỮU ÍCH"
+    }
+  ]
+}

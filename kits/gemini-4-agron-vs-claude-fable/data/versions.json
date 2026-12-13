@@ -1,0 +1,28 @@
+{
+  "versions": [
+    {
+      "number": 1,
+      "label": "v1",
+      "note": "Bản dựng v1 (Gốc)",
+      "videoPath": "out/master-9x16-social.mp4",
+      "createdAt": "2026-10-22T13:49:25.935Z",
+      "wordCount": 0,
+      "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/gemini-4-agron-vs-claude-fable/out/master-9x16-social.mp4",
+      "sourceSize": 4193743,
+      "sourceMtimeMs": 1792676965935.1914
+    },
+    {
+      "number": 2,
+      "label": "v2",
+      "note": "Bản dựng v2",
+      "videoPath": "out/master-9x16.mp4",
+      "createdAt": "2026-10-22T13:55:49.202Z",
+      "wordCount": 0,
+      "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/gemini-4-agron-vs-claude-fable/out/master-9x16.mp4",
+      "sourceSize": 6108329,
+      "sourceMtimeMs": 1792677349202.0603
+    }
+  ],
+  "comments": [],
+  "batches": []
+}

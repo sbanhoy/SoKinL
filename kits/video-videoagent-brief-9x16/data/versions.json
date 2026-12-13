@@ -1,0 +1,17 @@
+{
+  "versions": [
+    {
+      "number": 1,
+      "label": "v1",
+      "note": "Bản dựng v1 (Gốc)",
+      "videoPath": "out/master-9x16.mp4",
+      "createdAt": "2026-10-31T09:30:18.607Z",
+      "wordCount": 0,
+      "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/video-videoagent-brief-9x16/out/master-9x16.mp4",
+      "sourceSize": 5995470,
+      "sourceMtimeMs": 1793439018607.311
+    }
+  ],
+  "comments": [],
+  "batches": []
+}

@@ -1,0 +1,159 @@
+{
+  "meta": {
+    "topic": "Lửa — thứ đầu tiên dạy con người biết chờ",
+    "source": "data/facts.md",
+    "headline": "LỬA, VÀ CÁI CHỜ"
+  },
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "type": "photo",
+      "photos": [
+        {
+          "src": "assets/images/woodcut/01-haard-interieur.jpg"
+        }
+      ],
+      "w": 1097,
+      "h": 672,
+      "credit": "Rijksmuseum, CC0 (RP-P-BI-4618)",
+      "title": "LỬA VÀ ĐÊM"
+    },
+    {
+      "id": "s02-boi-canh",
+      "type": "photo",
+      "w": 900,
+      "h": 1100,
+      "credit": "Rijksmuseum, CC0 (RP-P, vrouw bij vuur)",
+      "title": "QUANH MỘT ĐỐM LỬA",
+      "photo": "assets/images/woodcut/q-vrouw-vuur.jpg"
+    },
+    {
+      "id": "s03-nau",
+      "type": "photo",
+      "photos": [
+        {
+          "src": "assets/images/woodcut/03-bep-nau.jpg"
+        }
+      ],
+      "w": 748,
+      "h": 778,
+      "credit": "Johannes Fischauer, 1505 · phạm vi công cộng",
+      "title": "NẤU"
+    },
+    {
+      "id": "s04-nau-2",
+      "type": "photo",
+      "w": 900,
+      "h": 1100,
+      "credit": "Bảo tàng Anh, 1581 · phạm vi công cộng",
+      "title": "ĐỢI THAN BỚT NÓNG",
+      "photo": "assets/images/woodcut/11-lo-ren.jpg"
+    },
+    {
+      "id": "s05-suoi",
+      "type": "photo",
+      "photos": [
+        {
+          "src": "assets/images/woodcut/05-thang-gieng.jpg"
+        }
+      ],
+      "w": 1266,
+      "h": 578,
+      "credit": "Rijksmuseum, CC0 (RP-P-OB-208.000)",
+      "title": "NƠI LẠNH"
+    },
+    {
+      "id": "s06-suoi-2",
+      "type": "photo",
+      "photos": [
+        {
+          "src": "assets/images/woodcut/06-thang-hai.jpg"
+        }
+      ],
+      "w": 1250,
+      "h": 580,
+      "credit": "Rijksmuseum, CC0 (RP-P-OB-208.001)",
+      "title": "KHOẢNG ẤM"
+    },
+    {
+      "id": "s07-sang",
+      "type": "photo",
+      "w": 900,
+      "h": 1100,
+      "credit": "Rijksmuseum, CC0 (aanbidding, olielamp)",
+      "title": "KÉO DÀI NGÀY",
+      "photo": "assets/images/woodcut/q-olielamp.jpg"
+    },
+    {
+      "id": "s08-sang-2",
+      "type": "photo",
+      "w": 900,
+      "h": 1100,
+      "credit": "Rijksmuseum, CC0 (dame bij kaarslicht)",
+      "title": "VIỆC DƯỚI ĐÈN",
+      "photo": "assets/images/woodcut/q-dame-kaars.jpg"
+    },
+    {
+      "id": "s09-phan-de",
+      "type": "photo",
+      "w": 900,
+      "h": 620,
+      "credit": "Rijksmuseum, CC0 (Ignis, vuur)",
+      "title": "MỘT BÓ ĐUỐC",
+      "photo": "assets/images/woodcut/q-ignis.jpg"
+    },
+    {
+      "id": "s10-phan-de-2",
+      "type": "photo",
+      "w": 900,
+      "h": 620,
+      "credit": "Rijksmuseum, CC0 (brand Zeemagazijn 1791)",
+      "title": "MỘT BÊN LÀ CHÁY",
+      "photo": "assets/images/woodcut/q-brand.jpg"
+    },
+    {
+      "id": "s11-giu-lua",
+      "type": "photo",
+      "photos": [
+        {
+          "src": "assets/images/woodcut/11-lo-ren.jpg"
+        }
+      ],
+      "w": 921,
+      "h": 1358,
+      "credit": "Bảo tàng Anh, 1581 · phạm vi công cộng",
+      "title": "LÒ RÈN"
+    },
+    {
+      "id": "s12-cho",
+      "type": "photo",
+      "w": 900,
+      "h": 1100,
+      "credit": "Rijksmuseum, CC0 (RP-P-BI-4618)",
+      "title": "GIỮ LỬA",
+      "photo": "assets/images/woodcut/01-haard-interieur.jpg"
+    },
+    {
+      "id": "s13-chot",
+      "type": "photo",
+      "w": 900,
+      "h": 1100,
+      "credit": "Rijksmuseum, CC0 (RP-P-OB-208.001)",
+      "title": "Ở LẠI",
+      "photo": "assets/images/woodcut/06-thang-hai.jpg"
+    },
+    {
+      "id": "s14-credit",
+      "type": "photo",
+      "photos": [
+        {
+          "src": "assets/images/woodcut/01-haard-interieur.jpg"
+        }
+      ],
+      "w": 1097,
+      "h": 672,
+      "credit": "Nguồn: Rijksmuseum, Bảo tàng Anh · CC0 / PD",
+      "title": "NGUỒN HÌNH"
+    }
+  ]
+}

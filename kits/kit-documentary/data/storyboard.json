@@ -1,0 +1,962 @@
+{
+ "meta": {
+  "topic": "Cầu Long Biên: cây cầu sống lâu hơn nước Việt Nam hiện đại",
+  "headline": "CẦU LONG BIÊN",
+  "question": "Vì sao một cây cầu xây để chở tàu lại thành chỗ người ta đi bộ, bán rau, chụp ảnh?",
+  "source": "data/facts.md",
+  "acts": [
+   {
+    "n": 1,
+    "label": "MỞ",
+    "from": "CHI TIẾT"
+   },
+   {
+    "n": 2,
+    "label": "BỐI CẢNH",
+    "from": "CÂU HỎI"
+   },
+   {
+    "n": 3,
+    "label": "BA MỐC",
+    "from": "BẰNG CHỨNG"
+   },
+   {
+    "n": 4,
+    "label": "HỆ QUẢ",
+    "from": "MẶT TRÁI"
+   },
+   {
+    "n": 5,
+    "label": "ĐÓNG",
+    "from": "TRẢ LỜI"
+   }
+  ],
+  "photos": 46,
+  "generatedFrom": [
+   "data/scenes.json",
+   "data/image-sources.json",
+   "data/image-manifest.json"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s01-gi-dam-thep",
+   "type": "photo",
+   "act": 1,
+   "photos": [
+    {
+     "src": "assets/images/documentary/01-gi-dam-thep.jpg"
+    }
+   ],
+   "credit": "Ảnh: calflier001 · CC BY-SA 2.0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "VẾT GỈ ĐÃ DÀY",
+   "stamp": "HÀ NỘI · 2012",
+   "year": "2012",
+   "place": "Hà Nội"
+  },
+  {
+   "id": "s02-tau-hai-phong",
+   "type": "photo",
+   "act": 1,
+   "photos": [
+    {
+     "src": "assets/images/documentary/02-tau-hai-phong.jpg"
+    }
+   ],
+   "credit": "Ảnh: David McKelvey · CC BY 2.0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "TÀU VẪN CHẠY GIỮA CẦU",
+   "stamp": "HÀ NỘI · 2012",
+   "year": "2012",
+   "place": "Hà Nội"
+  },
+  {
+   "id": "s03-loi-di-bo",
+   "type": "photo",
+   "act": 1,
+   "photos": [
+    {
+     "src": "assets/images/documentary/03-loi-di-bo.jpg"
+    }
+   ],
+   "credit": "Ảnh: Michael Coghlan · CC BY-SA 2.0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "LỐI HẸP BÊN LAN CAN",
+   "stamp": "HÀ NỘI · 2015",
+   "year": "2015",
+   "place": "Hà Nội"
+  },
+  {
+   "id": "s04-sap-rau-tren-cau",
+   "type": "photo",
+   "act": 1,
+   "photos": [
+    {
+     "src": "assets/images/documentary/04-sap-rau-tren-cau.jpg"
+    }
+   ],
+   "credit": "Ảnh: David McKelvey · CC BY 2.0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "RAU BÁN TRÊN LỀ CẦU",
+   "stamp": "HÀ NỘI · 2012",
+   "year": "2012",
+   "place": "Hà Nội",
+   "paper": {
+    "kind": "question",
+    "kicker": "CÂU HỎI CHẠY SUỐT PHIM",
+    "text": "Vì sao cầu chở tàu thành chợ?",
+    "foot": "trả lời ở hồi 5"
+   }
+  },
+  {
+   "id": "s05-toan-canh-song-hong",
+   "type": "photo",
+   "act": 2,
+   "photos": [
+    {
+     "src": "assets/images/documentary/05-toan-canh-song-hong.jpg"
+    }
+   ],
+   "credit": "Ảnh: Velvet · CC BY-SA 4.0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "2.290 MÉT QUA SÔNG HỒNG",
+   "stamp": "HÀ NỘI · 2019",
+   "year": "2019",
+   "place": "Hà Nội",
+   "figure": {
+    "kind": "ruler",
+    "items": [
+     [
+      "chiều dài",
+      "2.290 m"
+     ],
+     [
+      "cầu dẫn",
+      "896 m"
+     ],
+     [
+      "nhịp",
+      "19"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s06-nhin-tu-bai-giua",
+   "type": "photo",
+   "act": 2,
+   "photos": [
+    {
+     "src": "assets/images/documentary/06-nhin-tu-bai-giua.jpg"
+    }
+   ],
+   "credit": "Ảnh: Kelisi · CC BY-SA 3.0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "MƯỜI CHÍN NHỊP THÉP",
+   "stamp": "BÃI GIỮA · 2008",
+   "year": "2008",
+   "place": "Hà Nội"
+  },
+  {
+   "id": "s07-song-hong",
+   "type": "photo",
+   "act": 2,
+   "photos": [
+    {
+     "src": "assets/images/documentary/07-song-hong.jpg"
+    }
+   ],
+   "credit": "Ảnh: Ziegler175 · CC BY-SA 3.0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "SÔNG ĐỔI DÒNG MỖI MÙA",
+   "stamp": "SÔNG HỒNG · 2000",
+   "year": "2000",
+   "place": "Hà Nội"
+  },
+  {
+   "id": "s08-bai-giua-chuoi",
+   "type": "photo",
+   "act": 2,
+   "photos": [
+    {
+     "src": "assets/images/documentary/08-bai-giua-chuoi.jpg"
+    }
+   ],
+   "credit": "Ảnh: Velvet · CC BY-SA 4.0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "BÃI GIỮA DƯỚI CHÂN CẦU",
+   "stamp": "BÃI GIỮA · 2019",
+   "year": "2019",
+   "place": "Hà Nội"
+  },
+  {
+   "id": "s09-ruong-duoi-cau",
+   "type": "photo",
+   "act": 2,
+   "photos": [
+    {
+     "src": "assets/images/documentary/09-ruong-duoi-cau.jpg"
+    }
+   ],
+   "credit": "Ảnh: cloud.shepherd · CC BY 2.0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "VƯỜN DƯỚI GẦM CẦU",
+   "stamp": "BÃI GIỮA · 2016",
+   "year": "2016",
+   "place": "Hà Nội"
+  },
+  {
+   "id": "s10-cau-thoi-phap",
+   "type": "photo",
+   "act": 2,
+   "photos": [
+    {
+     "src": "assets/images/documentary/10-cau-thoi-phap.jpg"
+    }
+   ],
+   "credit": "Ảnh: Không rõ tác giả · Public domain · Wikimedia Commons",
+   "focus": "center",
+   "title": "TÊN CŨ: PONT DOUMER",
+   "stamp": "HÀ NỘI · ĐẦU THẾ KỶ 20",
+   "year": "đầu thế kỷ 20",
+   "place": "Hà Nội"
+  },
+  {
+   "id": "s11-bien-thi-cong",
+   "type": "photo",
+   "act": 2,
+   "photos": [
+    {
+     "src": "assets/images/documentary/11-bien-thi-cong.jpg"
+    }
+   ],
+   "credit": "Ảnh: joxeankoret · CC BY-SA 2.0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "BIỂN GHI 1899 – 1902",
+   "stamp": "ĐẦU CẦU · 2007",
+   "year": "2007",
+   "place": "Hà Nội",
+   "paper": {
+    "kind": "clip",
+    "kicker": "BIỂN KIM LOẠI",
+    "text": "1899 – 1902 · Daydé & Pillé · Paris",
+    "foot": "Ảnh: biển thi công còn nguyên trên cầu"
+   }
+  },
+  {
+   "id": "s12-khoang-trong-hiem",
+   "type": "photo",
+   "act": 2,
+   "photos": [
+    {
+     "src": "assets/images/documentary/12-khoang-trong-hiem.jpg"
+    }
+   ],
+   "credit": "Ảnh: calflier001 · CC BY-SA 2.0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "RỘNG 13,5 MÉT",
+   "stamp": "HÀ NỘI · 2012",
+   "year": "2012",
+   "place": "Hà Nội",
+   "figure": {
+    "kind": "ruler",
+    "items": [
+     [
+      "đi bộ",
+      "0,4 m"
+     ],
+     [
+      "làn xe",
+      "2,6 m"
+     ],
+     [
+      "đường sắt",
+      "giữa"
+     ],
+     [
+      "làn xe",
+      "2,6 m"
+     ],
+     [
+      "đi bộ",
+      "0,4 m"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s13-dap-xe-qua-cau",
+   "type": "photo",
+   "act": 2,
+   "photos": [
+    {
+     "src": "assets/images/documentary/13-dap-xe-qua-cau.jpg"
+    }
+   ],
+   "credit": "Ảnh: David McKelvey · CC BY 2.0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "BAN ĐẦU CHỈ CÓ TÀU",
+   "stamp": "HÀ NỘI · 2012",
+   "year": "2012",
+   "place": "Hà Nội"
+  },
+  {
+   "id": "s14-ha-noi-xua",
+   "type": "photo",
+   "act": 3,
+   "photos": [
+    {
+     "src": "assets/images/documentary/14-ha-noi-xua.jpg"
+    }
+   ],
+   "credit": "Ảnh: Không rõ tác giả · CC BY 4.0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "1897: DUYỆT DỰ ÁN",
+   "stamp": "HÀ NỘI · ĐẦU THẾ KỶ 20",
+   "year": "đầu thế kỷ 20",
+   "place": "Hà Nội",
+   "milestone": "1897"
+  },
+  {
+   "id": "s15-ben-cau-doumer",
+   "type": "photo",
+   "act": 3,
+   "photos": [
+    {
+     "src": "assets/images/documentary/15-ben-cau-doumer.jpg"
+    }
+   ],
+   "credit": "Ảnh: J. G. Mulder (1869-1922) · Public domain · Wikimedia Commons",
+   "focus": "center",
+   "title": "1898: KHỞI CÔNG",
+   "stamp": "BẾN CẦU DOUMER · 1906–1912",
+   "year": "1906–1912",
+   "place": "Hà Nội",
+   "milestone": "1898",
+   "paper": {
+    "kind": "date",
+    "kicker": "MỐC THỜI GIAN",
+    "text": "12-9-1898",
+    "foot": "khởi công · xong sau 3 năm 9 tháng"
+   }
+  },
+  {
+   "id": "s16-thuyen-tam-ban",
+   "type": "photo",
+   "act": 3,
+   "photos": [
+    {
+     "src": "assets/images/documentary/16-thuyen-tam-ban.jpg"
+    }
+   ],
+   "credit": "Ảnh: Busy Léon · CC0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "HƠN 3.000 CÔNG NHÂN",
+   "stamp": "SÔNG HỒNG · 1915",
+   "year": "1915",
+   "place": "Hà Nội",
+   "milestone": "1898",
+   "figure": {
+    "kind": "ruler",
+    "items": [
+     [
+      "công nhân Việt",
+      "3.000+"
+     ],
+     [
+      "kỹ sư Pháp",
+      "~40"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s17-muoi-chin-nhip",
+   "type": "photo",
+   "act": 3,
+   "photos": [
+    {
+     "src": "assets/images/documentary/17-muoi-chin-nhip.jpg"
+    }
+   ],
+   "credit": "Ảnh: Không rõ tác giả · Public domain · Wikimedia Commons",
+   "focus": "center",
+   "title": "5.600 TẤN THÉP",
+   "stamp": "SÔNG HỒNG · ĐẦU THẾ KỶ 20",
+   "year": "đầu thế kỷ 20",
+   "place": "Hà Nội",
+   "milestone": "1898",
+   "figure": {
+    "kind": "ruler",
+    "items": [
+     [
+      "thép cán",
+      "5.600 t"
+     ],
+     [
+      "đá",
+      "30.000 m³"
+     ],
+     [
+      "gang",
+      "137 t"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s18-tru-cau",
+   "type": "photo",
+   "act": 3,
+   "photos": [
+    {
+     "src": "assets/images/documentary/18-tru-cau.jpg"
+    }
+   ],
+   "credit": "Ảnh: Phunghung · CC BY 3.0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "20 TRỤ ĐÁ",
+   "stamp": "HÀ NỘI · 2009",
+   "year": "2009",
+   "place": "Hà Nội",
+   "milestone": "1898"
+  },
+  {
+   "id": "s19-dam-thep",
+   "type": "photo",
+   "act": 3,
+   "photos": [
+    {
+     "src": "assets/images/documentary/19-dam-thep.jpg"
+    }
+   ],
+   "credit": "Ảnh: Phunghung · CC BY 3.0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "KIỂU DẦM TOLBIAC",
+   "stamp": "HÀ NỘI · 2009",
+   "year": "2009",
+   "place": "Hà Nội",
+   "milestone": "1898"
+  },
+  {
+   "id": "s20-linh-phap",
+   "type": "photo",
+   "act": 3,
+   "photos": [
+    {
+     "src": "assets/images/documentary/20-linh-phap.jpg"
+    }
+   ],
+   "credit": "Ảnh: Không rõ tác giả · Public domain · Wikimedia Commons",
+   "focus": "center",
+   "title": "TUYẾN TIẾP TẾ",
+   "stamp": "VIỆT NAM · THẾ KỶ 20",
+   "year": "thế kỷ 20",
+   "place": "Việt Nam",
+   "milestone": "1898"
+  },
+  {
+   "id": "s21-tranh-tuong-01",
+   "type": "photo",
+   "act": 3,
+   "photos": [
+    {
+     "src": "assets/images/documentary/21-tranh-tuong-01.jpg"
+    }
+   ],
+   "credit": "Ảnh: Ridiculopathy · CC0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "26-10-1967",
+   "stamp": "HÀ NỘI · 2025",
+   "year": "2025",
+   "place": "Hà Nội",
+   "milestone": "1967",
+   "paper": {
+    "kind": "date",
+    "kicker": "TRANH TƯỜNG GHI NGÀY",
+    "text": "26-10-1967",
+    "foot": "năm đầu cầu bị ném bom"
+   }
+  },
+  {
+   "id": "s22-tranh-tuong-04",
+   "type": "photo",
+   "act": 3,
+   "photos": [
+    {
+     "src": "assets/images/documentary/22-tranh-tuong-04.jpg"
+    }
+   ],
+   "credit": "Ảnh: Ridiculopathy · CC0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "11-8-1967: NHỊP GIỮA ĐỨT",
+   "stamp": "HÀ NỘI · 2025",
+   "year": "2025",
+   "place": "Hà Nội",
+   "milestone": "1967"
+  },
+  {
+   "id": "s23-cau-bi-danh-sap",
+   "type": "photo",
+   "act": 3,
+   "photos": [
+    {
+     "src": "assets/images/documentary/23-cau-bi-danh-sap.jpg"
+    }
+   ],
+   "credit": "Ảnh: USAF · Public domain · Wikimedia Commons",
+   "focus": "center",
+   "title": "ẢNH TRINH SÁT 1972",
+   "stamp": "HÀ NỘI · 1972",
+   "year": "1972",
+   "place": "Hà Nội",
+   "milestone": "1967",
+   "paper": {
+    "kind": "source",
+    "kicker": "TƯ LIỆU",
+    "text": "Không quân Mỹ · 1972",
+    "foot": "ảnh trinh sát, phạm vi công cộng"
+   }
+  },
+  {
+   "id": "s24-anh-khong-quan",
+   "type": "photo",
+   "act": 3,
+   "photos": [
+    {
+     "src": "assets/images/documentary/24-anh-khong-quan.jpg"
+    }
+   ],
+   "credit": "Ảnh: AJC Lavelle · Public domain · Wikimedia Commons",
+   "focus": "center",
+   "title": "1972: BA LẦN ĐÁNH",
+   "stamp": "HÀ NỘI · 1972",
+   "year": "1972",
+   "place": "Hà Nội",
+   "milestone": "1967",
+   "figure": {
+    "kind": "ruler",
+    "items": [
+     [
+      "10-5",
+      "Linebacker"
+     ],
+     [
+      "13-5",
+      "bom laser"
+     ],
+     [
+      "9-8",
+      "sửa rồi đánh"
+     ],
+     [
+      "11-9",
+      "lần cuối"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s25-tranh-tuong-05",
+   "type": "photo",
+   "act": 3,
+   "photos": [
+    {
+     "src": "assets/images/documentary/25-tranh-tuong-05.jpg"
+    }
+   ],
+   "credit": "Ảnh: Ridiculopathy · CC0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "KÝ ỨC TRÊN TƯỜNG PHỐ",
+   "stamp": "HÀ NỘI · 2025",
+   "year": "2025",
+   "place": "Hà Nội",
+   "milestone": "1967"
+  },
+  {
+   "id": "s26-nhip-sua-lai",
+   "type": "photo",
+   "act": 3,
+   "photos": [
+    {
+     "src": "assets/images/documentary/26-nhip-sua-lai.jpg"
+    }
+   ],
+   "credit": "Ảnh: Bùi Thế Tâm · CC BY-SA 3.0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "THẬP NIÊN 1970: XÂY LẠI",
+   "stamp": "HÀ NỘI · 2010",
+   "year": "2010",
+   "place": "Hà Nội",
+   "milestone": "1970s"
+  },
+  {
+   "id": "s27-dam-gi",
+   "type": "photo",
+   "act": 3,
+   "photos": [
+    {
+     "src": "assets/images/documentary/27-dam-gi.jpg"
+    }
+   ],
+   "credit": "Ảnh: calflier001 · CC BY-SA 2.0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "CHỈ MỘT NỬA NGUYÊN BẢN",
+   "stamp": "HÀ NỘI · 2012",
+   "year": "2012",
+   "place": "Hà Nội",
+   "milestone": "1970s",
+   "figure": {
+    "kind": "bar",
+    "items": [
+     [
+      "nguyên bản",
+      50
+     ],
+     [
+      "xây lại",
+      50
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s28-duong-sat",
+   "type": "photo",
+   "act": 3,
+   "photos": [
+    {
+     "src": "assets/images/documentary/28-duong-sat.jpg"
+    }
+   ],
+   "credit": "Ảnh: calflier001 · CC BY-SA 2.0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "MỘT RAY GIỮA CẦU",
+   "stamp": "HÀ NỘI · 2012",
+   "year": "2012",
+   "place": "Hà Nội",
+   "milestone": "1970s"
+  },
+  {
+   "id": "s29-nhin-sang-chuong-duong",
+   "type": "photo",
+   "act": 3,
+   "photos": [
+    {
+     "src": "assets/images/documentary/29-nhin-sang-chuong-duong.jpg"
+    }
+   ],
+   "credit": "Ảnh: Bùi Thế Tâm · CC BY-SA 3.0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "CẦU MỚI MỌC LÊN",
+   "stamp": "HÀ NỘI · 2010",
+   "year": "2010",
+   "place": "Hà Nội",
+   "milestone": "nay",
+   "figure": {
+    "kind": "ruler",
+    "items": [
+     [
+      "xe tải, ô tô",
+      "cầu mới"
+     ],
+     [
+      "tàu, xe máy",
+      "Long Biên"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s30-song-hong-cau-chuong-duong",
+   "type": "photo",
+   "act": 3,
+   "photos": [
+    {
+     "src": "assets/images/documentary/30-song-hong-cau-chuong-duong.jpg"
+    }
+   ],
+   "credit": "Ảnh: Minhquangdo · CC BY-SA 4.0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "CHỈ CÒN XE MÁY, ĐI BỘ",
+   "stamp": "SÔNG HỒNG · 2016",
+   "year": "2016",
+   "place": "Hà Nội",
+   "milestone": "nay"
+  },
+  {
+   "id": "s31-tau-tren-cau",
+   "type": "photo",
+   "act": 3,
+   "photos": [
+    {
+     "src": "assets/images/documentary/31-tau-tren-cau.jpg"
+    }
+   ],
+   "credit": "Ảnh: Minhquangdo · CC BY 4.0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "CHỖ TRỐNG KHÔNG BỎ PHÍ",
+   "stamp": "HÀ NỘI · 2016",
+   "year": "2016",
+   "place": "Hà Nội",
+   "milestone": "nay"
+  },
+  {
+   "id": "s32-tau-chay-qua-cau",
+   "type": "photo",
+   "act": 3,
+   "photos": [
+    {
+     "src": "assets/images/documentary/32-tau-chay-qua-cau.jpg"
+    }
+   ],
+   "credit": "Ảnh: David McKelvey · CC BY 2.0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "SẠP HÀNG TRÊN LỀ",
+   "stamp": "HÀ NỘI · 2012",
+   "year": "2012",
+   "place": "Hà Nội",
+   "milestone": "nay"
+  },
+  {
+   "id": "s33-di-qua-cau",
+   "type": "photo",
+   "act": 3,
+   "photos": [
+    {
+     "src": "assets/images/documentary/33-di-qua-cau.jpg"
+    }
+   ],
+   "credit": "Ảnh: David McKelvey · CC BY 2.0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "NGẮM HOÀNG HÔN",
+   "stamp": "HÀ NỘI · 2012",
+   "year": "2012",
+   "place": "Hà Nội",
+   "milestone": "nay"
+  },
+  {
+   "id": "s34-cuoi-cau",
+   "type": "photo",
+   "act": 3,
+   "photos": [
+    {
+     "src": "assets/images/documentary/34-cuoi-cau.jpg"
+    }
+   ],
+   "credit": "Ảnh: David McKelvey · CC BY 2.0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "1999: VẪN ĐỨNG NGUYÊN",
+   "stamp": "HÀ NỘI · 2012",
+   "year": "2012",
+   "place": "Hà Nội",
+   "milestone": "nay"
+  },
+  {
+   "id": "s35-cau-nam-1999",
+   "type": "photo",
+   "act": 3,
+   "photos": [
+    {
+     "src": "assets/images/documentary/35-cau-nam-1999.jpg"
+    }
+   ],
+   "credit": "Ảnh: Rc1959 · CC BY 4.0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "HƠN HAI MƯƠI NĂM SAU",
+   "stamp": "HÀ NỘI · 1999",
+   "year": "1999",
+   "place": "Hà Nội",
+   "milestone": "nay"
+  },
+  {
+   "id": "s36-bao-ve-chan-loi",
+   "type": "photo",
+   "act": 4,
+   "photos": [
+    {
+     "src": "assets/images/documentary/36-bao-ve-chan-loi.jpg"
+    }
+   ],
+   "credit": "Ảnh: Amenoc · CC0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "BẢO VỆ CHẶN LỐI",
+   "stamp": "HÀ NỘI · 2017",
+   "year": "2017",
+   "place": "Hà Nội"
+  },
+  {
+   "id": "s37-gi-nang",
+   "type": "photo",
+   "act": 4,
+   "photos": [
+    {
+     "src": "assets/images/documentary/37-gi-nang.jpg"
+    }
+   ],
+   "credit": "Ảnh: calflier001 · CC BY-SA 2.0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "GỈ VÀO ĐINH TÁN",
+   "stamp": "HÀ NỘI · 2012",
+   "year": "2012",
+   "place": "Hà Nội"
+  },
+  {
+   "id": "s38-xe-qua-tai",
+   "type": "photo",
+   "act": 4,
+   "photos": [
+    {
+     "src": "assets/images/documentary/38-xe-qua-tai.jpg"
+    }
+   ],
+   "credit": "Ảnh: calflier001 · CC BY-SA 2.0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "XE NẶNG VẪN QUA",
+   "stamp": "HÀ NỘI · 2012",
+   "year": "2012",
+   "place": "Hà Nội"
+  },
+  {
+   "id": "s39-duoi-cau",
+   "type": "photo",
+   "act": 4,
+   "photos": [
+    {
+     "src": "assets/images/documentary/39-duoi-cau.jpg"
+    }
+   ],
+   "credit": "Ảnh: Amenoc · CC0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "DƯỚI GẦM CẦU",
+   "stamp": "HÀ NỘI · 2017",
+   "year": "2017",
+   "place": "Hà Nội"
+  },
+  {
+   "id": "s40-ben-phuc-xa",
+   "type": "photo",
+   "act": 4,
+   "photos": [
+    {
+     "src": "assets/images/documentary/40-ben-phuc-xa.jpg"
+    }
+   ],
+   "credit": "Ảnh: Tuabiht Rellahcs · CC BY 2.0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "BẾN PHÚC XÁ",
+   "stamp": "HÀ NỘI · 2009",
+   "year": "2009",
+   "place": "Hà Nội"
+  },
+  {
+   "id": "s41-chi-tiet-duoi-cau",
+   "type": "photo",
+   "act": 4,
+   "photos": [
+    {
+     "src": "assets/images/documentary/41-chi-tiet-duoi-cau.jpg"
+    }
+   ],
+   "credit": "Ảnh: Amenoc · CC0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "SỐNG BẰNG NGHỀ SÔNG",
+   "stamp": "HÀ NỘI · 2017",
+   "year": "2017",
+   "place": "Hà Nội"
+  },
+  {
+   "id": "s42-cau-ban-dem",
+   "type": "photo",
+   "act": 4,
+   "photos": [
+    {
+     "src": "assets/images/documentary/42-cau-ban-dem.jpg"
+    }
+   ],
+   "credit": "Ảnh: Miyako Fujimiya · CC0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "CẦU VẪN SÁNG",
+   "stamp": "HÀ NỘI · 2025",
+   "year": "2025",
+   "place": "Hà Nội"
+  },
+  {
+   "id": "s43-pho-tran-nhat-duat",
+   "type": "photo",
+   "act": 4,
+   "photos": [
+    {
+     "src": "assets/images/documentary/43-pho-tran-nhat-duat.jpg"
+    }
+   ],
+   "credit": "Ảnh: Jakub Hałun · CC BY 4.0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "PHỐ TRẦN NHẬT DUẬT",
+   "stamp": "HÀ NỘI · 2024",
+   "year": "2024",
+   "place": "Hà Nội"
+  },
+  {
+   "id": "s44-nhip-cau-doc",
+   "type": "photo",
+   "act": 5,
+   "photos": [
+    {
+     "src": "assets/images/documentary/44-nhip-cau-doc.jpg"
+    }
+   ],
+   "credit": "Ảnh: calflier001 · CC BY-SA 2.0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "CÂU HỎI ĐƯỢC TRẢ LỜI",
+   "stamp": "HÀ NỘI · 2012",
+   "year": "2012",
+   "place": "Hà Nội",
+   "paper": {
+    "kind": "answer",
+    "kicker": "TRẢ LỜI",
+    "text": "Xây cho tàu. Xe đi cầu mới. Lề cầu còn lại cho người.",
+    "foot": "câu hỏi ở phút thứ nhất"
+   }
+  },
+  {
+   "id": "s45-hoang-hon-song-hong",
+   "type": "photo",
+   "act": 5,
+   "photos": [
+    {
+     "src": "assets/images/documentary/45-hoang-hon-song-hong.jpg"
+    }
+   ],
+   "credit": "Ảnh: Rungbachduong · CC BY-SA 3.0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "MỘT GÁNH RAU, MỘT TẤM ẢNH",
+   "stamp": "SÔNG HỒNG · 2006",
+   "year": "2006",
+   "place": "Hà Nội"
+  },
+  {
+   "id": "s46-toan-canh-ket",
+   "type": "photo",
+   "act": 5,
+   "photos": [
+    {
+     "src": "assets/images/documentary/46-toan-canh-ket.jpg"
+    }
+   ],
+   "credit": "Ảnh: Sketyl none · CC BY 2.0 · Wikimedia Commons",
+   "focus": "center",
+   "title": "SỐNG LÂU HƠN NƯỚC HIỆN ĐẠI",
+   "stamp": "HÀ NỘI · 2019",
+   "year": "2019",
+   "place": "Hà Nội",
+   "paper": {
+    "kind": "end",
+    "kicker": "CẦU LONG BIÊN",
+    "text": "1899 – 1902 · 2026",
+    "foot": "ảnh: Wikimedia Commons, xem credits"
+   }
+  }
+ ]
+}

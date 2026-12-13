@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "videoReviewId": "rev_7b60c9c91b",
+  "versionCount": 1,
+  "latestVideoVersion": 1,
+  "url": "http://localhost:2400/review/rev_7b60c9c91b",
+  "localUrl": "http://localhost:2400/review/rev_7b60c9c91b",
+  "publicUrl": "https://framejam.kimminso.com/review/rev_7b60c9c91b",
+  "videoPath": "out/versions/v1.mp4",
+  "transcriptPath": null,
+  "updatedAt": "2026-11-05T16:06:49.939Z"
+}

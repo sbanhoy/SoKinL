@@ -1,0 +1,34 @@
+{
+ "video": "/Users/luongthanhvanlong/VScode/Content Creater/kits/kit-cinematic-explain/renders/cinematic-explain.mp4",
+ "checks": {
+  "size": [
+   "1080x1920",
+   true
+  ],
+  "fps": [
+   "30/1",
+   true
+  ],
+  "duration": [
+   30,
+   true
+  ],
+  "audio": [
+   "48000 Hz 2 ch",
+   true
+  ],
+  "loudness": [
+   -14.4,
+   true
+  ],
+  "truePeak": [
+   -2.4,
+   true
+  ],
+  "blackFrames": [
+   [],
+   true
+  ]
+ },
+ "failed": []
+}

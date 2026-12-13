@@ -1,0 +1,727 @@
+{
+  "title": "Cầu Long Biên: cây cầu sống lâu hơn nước Việt Nam hiện đại",
+  "source": "data/facts.md",
+  "language": "vi",
+  "question": "Vì sao một cây cầu xây để chở tàu lại thành chỗ người ta đi bộ, bán rau, chụp ảnh?",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Thiện Minh",
+    "tempo": 0.94,
+    "style": "storytelling"
+  },
+  "align": "local",
+  "scenes": [
+    {
+      "id": "s01-gi-dam-thep",
+      "act": 1,
+      "lines": [
+        {
+          "text": "Dưới chân dầm, lớp gỉ đã dày hơn sơn."
+        },
+        {
+          "text": "Mỗi mùa mưa, gỉ chảy thành vệt nâu."
+        },
+        {
+          "text": "Cây cầu đứng đây đã hơn một thế kỷ."
+        }
+      ]
+    },
+    {
+      "id": "s02-tau-hai-phong",
+      "act": 1,
+      "lines": [
+        {
+          "text": "Một đoàn tàu vừa qua, cả cầu rung khẽ."
+        },
+        {
+          "text": "Đường ray nằm giữa, hai bên là lối hẹp."
+        },
+        {
+          "text": "Tiếng bánh sắt nghe như tiếng thở dài."
+        }
+      ]
+    },
+    {
+      "id": "s03-loi-di-bo",
+      "act": 1,
+      "lines": [
+        {
+          "text": "Người đi bộ men mép ngoài, sát lan can sắt."
+        },
+        {
+          "text": "Xe đạp, xe máy, hàng gánh chen một lối."
+        },
+        {
+          "text": "Không có vỉa hè, chỉ có lan can."
+        }
+      ]
+    },
+    {
+      "id": "s04-sap-rau-tren-cau",
+      "act": 1,
+      "lines": [
+        {
+          "text": "Rau bày bán trên lề cầu, từ sáng sớm."
+        },
+        {
+          "text": "Vì sao cầu chở tàu lại thành chỗ họp chợ?"
+        },
+        {
+          "text": "Câu hỏi ấy đi theo ta suốt phim."
+        }
+      ]
+    },
+    {
+      "id": "s05-toan-canh-song-hong",
+      "act": 2,
+      "lines": [
+        {
+          "text": "Cầu Long Biên bắc qua sông Hồng, nối hai bờ."
+        },
+        {
+          "text": "Cầu dài hai nghìn hai trăm chín mươi mét."
+        },
+        {
+          "text": "Mười chín nhịp thép trên hai mươi trụ đá."
+        }
+      ]
+    },
+    {
+      "id": "s06-nhin-tu-bai-giua",
+      "act": 2,
+      "lines": [
+        {
+          "text": "Từ bãi giữa, cầu hiện ra như một dải thép."
+        },
+        {
+          "text": "Dải thép nối bờ Hồng Hà với bờ Bồ Đề."
+        },
+        {
+          "text": "Mỗi trụ cao hơn bốn mươi mét."
+        }
+      ]
+    },
+    {
+      "id": "s07-song-hong",
+      "act": 2,
+      "lines": [
+        {
+          "text": "Sông Hồng đổi dòng mỗi mùa, mang phù sa đỏ."
+        },
+        {
+          "text": "Mùa lũ, nước dâng, cầu vẫn đứng trên trụ đá."
+        },
+        {
+          "text": "Bến đò Ngọc Lâm cũ nằm dưới chân cầu."
+        }
+      ]
+    },
+    {
+      "id": "s08-bai-giua-chuoi",
+      "act": 2,
+      "lines": [
+        {
+          "text": "Giữa sông có bãi đất nổi, gọi là bãi giữa."
+        },
+        {
+          "text": "Chuối, ngô, rau muống mọc dưới gầm cầu."
+        },
+        {
+          "text": "Đất phù sa do sông bồi qua nhiều mùa."
+        }
+      ]
+    },
+    {
+      "id": "s09-ruong-duoi-cau",
+      "act": 2,
+      "lines": [
+        {
+          "text": "Ruộng nhỏ nằm sát chân trụ, có người làm thật."
+        },
+        {
+          "text": "Một cây cầu công nghiệp, dưới chân là vườn."
+        },
+        {
+          "text": "Cách nhau chưa tới mười mét, hai thế giới."
+        }
+      ]
+    },
+    {
+      "id": "s10-cau-thoi-phap",
+      "act": 2,
+      "lines": [
+        {
+          "text": "Đầu thế kỷ hai mươi, cầu tên Pont Doumer."
+        },
+        {
+          "text": "Tên ấy lấy từ Paul Doumer, toàn quyền Đông Dương."
+        },
+        {
+          "text": "Sau đó ông trở thành tổng thống Pháp."
+        }
+      ]
+    },
+    {
+      "id": "s11-bien-thi-cong",
+      "act": 2,
+      "lines": [
+        {
+          "text": "Trên đầu cầu còn một tấm biển kim loại."
+        },
+        {
+          "text": "Biển ghi một tám chín chín, một chín không hai."
+        },
+        {
+          "text": "Và tên nhà thầu: Daydé và Pillé."
+        }
+      ]
+    },
+    {
+      "id": "s12-khoang-trong-hiem",
+      "act": 2,
+      "lines": [
+        {
+          "text": "Cầu rộng mười ba phẩy năm mét, chia ba phần."
+        },
+        {
+          "text": "Đường sắt ở giữa, mỗi bên một làn xe."
+        },
+        {
+          "text": "Lối đi bộ chỉ rộng bốn mươi phân."
+        }
+      ]
+    },
+    {
+      "id": "s13-dap-xe-qua-cau",
+      "act": 2,
+      "lines": [
+        {
+          "text": "Ban đầu cầu chỉ dành cho tàu và người đi bộ."
+        },
+        {
+          "text": "Xe thô sơ qua được, ô tô thì chưa."
+        },
+        {
+          "text": "Ô tô vẫn phải qua đò Ngọc Lâm."
+        }
+      ]
+    },
+    {
+      "id": "s14-ha-noi-xua",
+      "act": 3,
+      "milestone": "1898 khởi công",
+      "lines": [
+        {
+          "text": "Năm một tám chín bảy, Toàn quyền duyệt dự án."
+        },
+        {
+          "text": "Sáu nhà thầu Pháp dự thầu, mỗi nhà hai phương án."
+        },
+        {
+          "text": "Hội đồng chọn dự án B của Daydé và Pillé."
+        }
+      ]
+    },
+    {
+      "id": "s15-ben-cau-doumer",
+      "act": 3,
+      "milestone": "1898 khởi công",
+      "lines": [
+        {
+          "text": "Ngày mười hai tháng chín năm một tám chín tám."
+        },
+        {
+          "text": "Lễ khởi công, kế hoạch dự trù là năm năm."
+        },
+        {
+          "text": "Nhưng họ làm xong trong ba năm chín tháng."
+        }
+      ]
+    },
+    {
+      "id": "s16-thuyen-tam-ban",
+      "act": 3,
+      "milestone": "1898 khởi công",
+      "lines": [
+        {
+          "text": "Hơn ba nghìn công nhân Việt dựng cây cầu này."
+        },
+        {
+          "text": "Khoảng bốn mươi kỹ sư và đốc công người Pháp."
+        },
+        {
+          "text": "Vật liệu nặng chở bằng thuyền trên sông."
+        }
+      ]
+    },
+    {
+      "id": "s17-muoi-chin-nhip",
+      "act": 3,
+      "milestone": "1898 khởi công",
+      "lines": [
+        {
+          "text": "Họ dùng năm nghìn sáu trăm tấn thép cán."
+        },
+        {
+          "text": "Ba mươi nghìn mét khối đá, cùng gang và chì."
+        },
+        {
+          "text": "Tổng chi hơn sáu triệu franc thời ấy."
+        }
+      ]
+    },
+    {
+      "id": "s18-tru-cau",
+      "act": 3,
+      "milestone": "1898 khởi công",
+      "lines": [
+        {
+          "text": "Mười chín nhịp thép đặt trên hai mươi trụ."
+        },
+        {
+          "text": "Trụ đá cao hơn bốn mươi mét cả móng."
+        },
+        {
+          "text": "Hai đầu cầu có đường dẫn xây bằng đá."
+        }
+      ]
+    },
+    {
+      "id": "s19-dam-thep",
+      "act": 3,
+      "milestone": "1898 khởi công",
+      "lines": [
+        {
+          "text": "Kiểu dầm cầu giống cầu Tolbiac ở Paris."
+        },
+        {
+          "text": "Cùng một trường phái thép thời đó, khác nhịp."
+        },
+        {
+          "text": "Ít người nhắc tên nhà thầu, thép họ còn đó."
+        }
+      ]
+    },
+    {
+      "id": "s20-linh-phap",
+      "act": 3,
+      "milestone": "1898 khởi công",
+      "lines": [
+        {
+          "text": "Với chính quyền thuộc địa, cầu là đường tiếp tế."
+        },
+        {
+          "text": "Nó nối Hà Nội với hải cảng Hải Phòng."
+        },
+        {
+          "text": "Ai giữ cầu, người đó giữ tuyến ấy."
+        }
+      ]
+    },
+    {
+      "id": "s21-tranh-tuong-01",
+      "act": 3,
+      "milestone": "1967 bị ném bom",
+      "lines": [
+        {
+          "text": "Sáu mươi năm sau, cầu nằm trên tuyến huyết mạch."
+        },
+        {
+          "text": "Tranh tường Hà Nội ghi ngày hai sáu tháng mười."
+        },
+        {
+          "text": "Năm một chín sáu bảy, cầu bị ném bom lần đầu."
+        }
+      ]
+    },
+    {
+      "id": "s22-tranh-tuong-04",
+      "act": 3,
+      "milestone": "1967 bị ném bom",
+      "lines": [
+        {
+          "text": "Ngày mười một tháng tám, nhịp giữa bị đánh sập."
+        },
+        {
+          "text": "Hai mươi máy bay F-105 của không quân Mỹ."
+        },
+        {
+          "text": "Cầu đứt làm đôi, đường sắt tắc."
+        }
+      ]
+    },
+    {
+      "id": "s23-cau-bi-danh-sap",
+      "act": 3,
+      "milestone": "1967 bị ném bom",
+      "lines": [
+        {
+          "text": "Ảnh trinh sát năm một chín bảy hai cho thấy nhịp đứt."
+        },
+        {
+          "text": "Thép rơi xuống sông, mặt cầu hở hẳn."
+        },
+        {
+          "text": "Bom dẫn đường laser đánh đúng giữa cầu."
+        }
+      ]
+    },
+    {
+      "id": "s24-anh-khong-quan",
+      "act": 3,
+      "milestone": "1967 bị ném bom",
+      "lines": [
+        {
+          "text": "Tháng năm một chín bảy hai, nhiều nhịp bị phá."
+        },
+        {
+          "text": "Tháng tám, cầu vừa sửa xong lại bị đánh."
+        },
+        {
+          "text": "Tháng chín, đúng lúc sửa gần xong, lại bị đánh."
+        }
+      ]
+    },
+    {
+      "id": "s25-tranh-tuong-05",
+      "act": 3,
+      "milestone": "1967 bị ném bom",
+      "lines": [
+        {
+          "text": "Những ngày ấy được ghi lại trên tường phố."
+        },
+        {
+          "text": "Bức tranh giữ cây cầu ở phía sau khung hình."
+        },
+        {
+          "text": "Ký ức công cộng giữ cầu theo cách riêng."
+        }
+      ]
+    },
+    {
+      "id": "s26-nhip-sua-lai",
+      "act": 3,
+      "milestone": "1970s xây lại",
+      "lines": [
+        {
+          "text": "Những nhịp cầu ấy được Việt Nam xây lại."
+        },
+        {
+          "text": "Thép mới, mối hàn mới, khác bản gốc."
+        },
+        {
+          "text": "Phần lớn nhịp nay ra đời từ thập niên bảy mươi."
+        }
+      ]
+    },
+    {
+      "id": "s27-dam-gi",
+      "act": 3,
+      "milestone": "1970s xây lại",
+      "lines": [
+        {
+          "text": "Chỉ một nửa cây cầu còn hình dạng ban đầu."
+        },
+        {
+          "text": "Nửa còn lại là dấu vết những lần sửa."
+        },
+        {
+          "text": "Nhìn kỹ, thấy hai cây cầu trong một."
+        }
+      ]
+    },
+    {
+      "id": "s28-duong-sat",
+      "act": 3,
+      "milestone": "1970s xây lại",
+      "lines": [
+        {
+          "text": "Đường sắt vẫn chạy giữa cầu như thiết kế xưa."
+        },
+        {
+          "text": "Tàu Hà Nội đi Hải Phòng vẫn qua đây."
+        },
+        {
+          "text": "Đó là lý do cầu vẫn phải chạy."
+        }
+      ]
+    },
+    {
+      "id": "s29-nhin-sang-chuong-duong",
+      "act": 3,
+      "milestone": "cầu mới",
+      "lines": [
+        {
+          "text": "Rồi những cây cầu khác mọc lên."
+        },
+        {
+          "text": "Chương Dương, Thăng Long, Thanh Trì, Vĩnh Tuy, Nhật Tân."
+        },
+        {
+          "text": "Xe tải, ô tô chuyển hết sang những cầu ấy."
+        }
+      ]
+    },
+    {
+      "id": "s30-song-hong-cau-chuong-duong",
+      "act": 3,
+      "milestone": "cầu mới",
+      "lines": [
+        {
+          "text": "Cầu Long Biên chỉ còn tàu, xe máy, người đi bộ."
+        },
+        {
+          "text": "Xe tải, ô tô con chuyển hướng hết."
+        },
+        {
+          "text": "Thế là cầu trống ra."
+        }
+      ]
+    },
+    {
+      "id": "s31-tau-tren-cau",
+      "act": 3,
+      "milestone": "cầu mới",
+      "lines": [
+        {
+          "text": "Cây cầu chở tàu bỗng có nhiều chỗ trống."
+        },
+        {
+          "text": "Lối hẹp hai bên thành chỗ dừng chân."
+        },
+        {
+          "text": "Buổi sáng, người đi chợ men lan can."
+        }
+      ]
+    },
+    {
+      "id": "s32-tau-chay-qua-cau",
+      "act": 3,
+      "milestone": "cầu mới",
+      "lines": [
+        {
+          "text": "Người bán hàng rong dựng sạp trên lề cầu."
+        },
+        {
+          "text": "Lề cầu đủ rộng cho một gánh hàng nhỏ."
+        },
+        {
+          "text": "Khách dừng lại chụp ảnh rồi đi tiếp."
+        }
+      ]
+    },
+    {
+      "id": "s33-di-qua-cau",
+      "act": 3,
+      "milestone": "cầu mới",
+      "lines": [
+        {
+          "text": "Cây cầu thành điểm ngắm hoàng hôn của Hà Nội."
+        },
+        {
+          "text": "Buổi chiều, mặt sông đỏ dần dưới chân."
+        },
+        {
+          "text": "Đó là thứ cầu mới không cho được."
+        }
+      ]
+    },
+    {
+      "id": "s34-cuoi-cau",
+      "act": 3,
+      "milestone": "cầu mới",
+      "lines": [
+        {
+          "text": "Năm một chín chín chín, cầu vẫn đứng nguyên."
+        },
+        {
+          "text": "Gần một trăm năm kể từ ngày thông xe."
+        },
+        {
+          "text": "Nó sống lâu hơn nhiều thứ khác ở Hà Nội."
+        }
+      ]
+    },
+    {
+      "id": "s35-cau-nam-1999",
+      "act": 3,
+      "milestone": "cầu mới",
+      "lines": [
+        {
+          "text": "Hơn hai mươi năm sau, vẫn những nhịp thép ấy."
+        },
+        {
+          "text": "Nhưng cây cầu năm ấy đã già."
+        },
+        {
+          "text": "Người đi vẫn đi, chỉ là chậm hơn."
+        }
+      ]
+    },
+    {
+      "id": "s36-bao-ve-chan-loi",
+      "act": 4,
+      "lines": [
+        {
+          "text": "Có lúc bảo vệ phải chặn lối lên cầu."
+        },
+        {
+          "text": "An toàn là lý do được nêu."
+        },
+        {
+          "text": "Một cây cầu vừa là đường, vừa là chợ."
+        }
+      ]
+    },
+    {
+      "id": "s37-gi-nang",
+      "act": 4,
+      "lines": [
+        {
+          "text": "Gỉ ăn vào dầm, đinh tán và lan can."
+        },
+        {
+          "text": "Mỗi lần sửa là một lần vá thêm."
+        },
+        {
+          "text": "Cầu vẫn gánh thêm, dù tuổi đã cao."
+        }
+      ]
+    },
+    {
+      "id": "s38-xe-qua-tai",
+      "act": 4,
+      "lines": [
+        {
+          "text": "Xe chở nặng vẫn qua, dù cầu quá tuổi."
+        },
+        {
+          "text": "Các dự án trùng tu vì thế được nhắc nhiều lần."
+        },
+        {
+          "text": "Có dự án trùng tu với vốn vay của Pháp."
+        }
+      ]
+    },
+    {
+      "id": "s39-duoi-cau",
+      "act": 4,
+      "lines": [
+        {
+          "text": "Dưới gầm cầu, một thành phố khác sống ven sông."
+        },
+        {
+          "text": "Có gia đình ở trên thuyền, dưới chân cầu."
+        },
+        {
+          "text": "Họ đến từ nhiều vùng quê."
+        }
+      ]
+    },
+    {
+      "id": "s40-ben-phuc-xa",
+      "act": 4,
+      "lines": [
+        {
+          "text": "Bến Phúc Xá nằm dưới nhịp cầu đầu tiên."
+        },
+        {
+          "text": "Thuyền neo thành dãy, chợ cá họp sớm."
+        },
+        {
+          "text": "Mái cầu che mưa cho họ."
+        }
+      ]
+    },
+    {
+      "id": "s41-chi-tiet-duoi-cau",
+      "act": 4,
+      "lines": [
+        {
+          "text": "Người ta sống bằng nghề sông, nghề chợ."
+        },
+        {
+          "text": "Cầu ở trên, cuộc sống ở dưới, cùng một chỗ."
+        },
+        {
+          "text": "Không ai thiết kế chuyện đó."
+        }
+      ]
+    },
+    {
+      "id": "s42-cau-ban-dem",
+      "act": 4,
+      "lines": [
+        {
+          "text": "Ban đêm, đèn đường hắt xuống mặt sông."
+        },
+        {
+          "text": "Cầu vẫn sáng, vẫn có người qua lại."
+        },
+        {
+          "text": "Một cây cầu hơn trăm tuổi vẫn làm việc."
+        }
+      ]
+    },
+    {
+      "id": "s43-pho-tran-nhat-duat",
+      "act": 4,
+      "lines": [
+        {
+          "text": "Phố Trần Nhật Duật chạy sát chân cầu."
+        },
+        {
+          "text": "Hằng ngày, dòng xe vẫn chảy dưới chân."
+        },
+        {
+          "text": "Cầu không còn là cửa ngõ, mà là hàng xóm."
+        }
+      ]
+    },
+    {
+      "id": "s44-nhip-cau-doc",
+      "act": 5,
+      "lines": [
+        {
+          "text": "Vậy vì sao cầu thành chỗ bán rau, chụp ảnh?"
+        },
+        {
+          "text": "Vì nó xây cho tàu, rồi bị bỏ lại sau."
+        },
+        {
+          "text": "Chỗ trống ấy thành nơi người ta chậm lại."
+        }
+      ]
+    },
+    {
+      "id": "s45-hoang-hon-song-hong",
+      "act": 5,
+      "lines": [
+        {
+          "text": "Khi xe dồn sang cầu mới, lề cầu trống ra."
+        },
+        {
+          "text": "Người ta lấp chỗ trống bằng việc rất đời."
+        },
+        {
+          "text": "Một gánh rau, một tấm ảnh."
+        }
+      ]
+    },
+    {
+      "id": "s46-toan-canh-ket",
+      "act": 5,
+      "lines": [
+        {
+          "text": "Cầu Long Biên sống lâu hơn nước Việt Nam hiện đại."
+        },
+        {
+          "text": "Hơn một trăm hai mươi năm, nó vẫn đứng đó."
+        },
+        {
+          "text": "Và vẫn đang chờ một lần sửa thật."
+        }
+      ]
+    }
+  ]
+}

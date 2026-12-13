@@ -22,23 +22,23 @@
 .big { font-family: var(--font-display); }
 .prompt { font-family: var(--font-body); font-weight: 800; font-size: 36px; border-width: 3px; border-radius: 12px; }
 /* Title = yellow sticky note, slightly tilted, with a strip of tape. */
-.title-box { width: 860px; height: 210px; margin-top: 24px; transform: rotate(-1.5deg); }
+.title-box { width: 860px; height: 210px; margin-top: 24px; }
 .title-box::before { content: ""; position: absolute; inset: 0; background: var(--hl); box-shadow: 6px 10px 0 var(--shadow); border-radius: 2px 2px 26px 2px; }
 .title-box::after { content: ""; position: absolute; left: 50%; top: -22px; width: 190px; height: 44px; margin-left: -95px; background: rgba(255,255,255,0.7);
   border: 2px solid rgb(var(--ink-rgb, 29 53 87) / 0.15); transform: rotate(3deg); }
-.title-text { z-index: 1; left: 50px; right: 50px; font-size: 64px; color: var(--ink); }
+.title-text { z-index: 1; left: 50px; right: 50px; font-size: 64px; color: rgb(22 43 71); }
 .outro-title .title-text { font-size: 52px; }
-.badge { z-index: 2; left: 34px; top: -34px; width: 104px; height: 104px; border: 4px solid var(--ink); background: var(--surface, #fff); color: var(--accent);
+.badge { z-index: 2; left: 34px; top: -34px; width: 104px; height: 104px; border: 4px solid var(--ink); background: var(--surface, #fff); color: var(--ink);
   font-family: var(--font-display); font-size: 38px; transform: rotate(-8deg); }
 .card { border-width: 4px; border-radius: 18px; box-shadow: 8px 8px 0 var(--shadow); }
-.note { border-width: 3px; border-radius: 14px; }
+.note { border-width: 3px; border-radius: 14px; color: var(--ink); }
 .note-before { background: var(--note-bg); border-color: var(--bad); }
-.note-before .note-text { text-decoration: line-through; text-decoration-color: rgb(var(--accent-rgb, 199 62 62) / 0.6); text-decoration-thickness: 3px; }
-.note-after { background: color-mix(in srgb, var(--ink, #1d3557) 7%, white); border-color: var(--ok); }
-.note-before .note-label { color: var(--bad); }
-.note-after .note-label { color: var(--ok); }
-.note-label { font-weight: 800; font-size: 26px; }
-.note-text { font-family: var(--font-display); font-size: 40px; font-weight: 400; }
+.note-before .note-text { color: var(--ink); text-decoration: line-through; text-decoration-color: var(--ink); text-decoration-thickness: 3px; }
+.note-after { background: var(--surface, #ffffff); border-color: var(--ok); }
+.note-before .note-label { color: var(--ink); }
+.note-after .note-label { color: var(--ink); }
+.note-label { font-weight: 800; font-size: 26px; color: var(--ink); }
+.note-text { font-family: var(--font-display); font-size: 40px; font-weight: 400; color: var(--ink); }
 .intro-sub, .big-sub { font-family: var(--font-display); }
 .cap-pill { border-width: 3px; border-radius: 16px; font-weight: 800; }
 .credit { font-size: 26px; }

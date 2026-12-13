@@ -1,0 +1,54 @@
+{
+ "duration": 20,
+ "fps": 30,
+ "language": "vi",
+ "aspect": {
+  "width": 1920,
+  "height": 1080,
+  "safe": {
+   "top": 110,
+   "right": 180,
+   "bottom": 120,
+   "left": 180
+  },
+  "captions": {
+   "maxWords": 7,
+   "maxChars": 46,
+   "bottom": 120,
+   "width": 1200,
+   "fontSize": 44
+  }
+ },
+ "beat0": 0,
+ "beatLen": 0.576923,
+ "kick": [],
+ "drops": [
+  18.46
+ ],
+ "outroBeat": 32,
+ "scenes": {
+  "wbr-hero": {
+   "start": 0,
+   "end": 3.8,
+   "lines": []
+  },
+  "wbr-cards": {
+   "start": 3.8,
+   "end": 8,
+   "lines": []
+  },
+  "wbr-stats": {
+   "start": 8,
+   "end": 13,
+   "lines": []
+  },
+  "wbr-cta": {
+   "start": 13,
+   "end": 20,
+   "lines": []
+  }
+ },
+ "captions": [],
+ "sfx": [],
+ "env": []
+}

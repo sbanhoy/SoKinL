@@ -1,0 +1,250 @@
+{
+  "title": "Học một kỹ năng mới: chia nhỏ, đo, rồi sửa",
+  "source": "data/facts.md",
+  "language": "vi",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Thanh Bình",
+    "tempo": 0.96
+  },
+  "align": "local",
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "section": 0,
+      "lines": [
+        {
+          "text": "Bạn muốn học một kỹ năng mới, nhưng cứ bỏ dở giữa đường?"
+        },
+        {
+          "text": "Không phải vì bạn lười."
+        },
+        {
+          "text": "Thường là vì việc đầu tiên quá lớn."
+        },
+        {
+          "text": "Và bạn không có cách nào để biết mình đang tiến bộ."
+        }
+      ]
+    },
+    {
+      "id": "s02-map",
+      "section": 0,
+      "lines": [
+        {
+          "text": "Có một cách đơn giản hơn."
+        },
+        {
+          "text": "Chia nhỏ việc, đo một dấu hiệu, rồi sửa từng chút."
+        },
+        {
+          "text": "Ba bước, lặp lại mỗi tuần."
+        },
+        {
+          "text": "Nghe chậm, nhưng lại bền."
+        },
+        {
+          "text": "Mình đi từng bước một, bắt đầu ngay."
+        }
+      ]
+    },
+    {
+      "id": "s03-chia-nho",
+      "section": 1,
+      "lines": [
+        {
+          "text": "Bước một: chia việc tới mức làm xong trong một buổi."
+        },
+        {
+          "text": "Không phải mục tiêu tháng, mà là một việc cụ thể."
+        },
+        {
+          "text": "Ví dụ: không viết học guitar."
+        },
+        {
+          "text": "Mà là: tập bốn hợp âm, trong ba mươi phút."
+        }
+      ]
+    },
+    {
+      "id": "s04-mot-buoi",
+      "section": 1,
+      "lines": [
+        {
+          "text": "Việc nhỏ thì dễ bắt đầu, và dễ thấy mình xong."
+        },
+        {
+          "text": "Mỗi buổi chỉ cần một việc rõ ràng."
+        },
+        {
+          "text": "Xong rồi mới sang việc kế."
+        },
+        {
+          "text": "Đừng mở ba việc cùng lúc."
+        },
+        {
+          "text": "Một việc, một buổi, một kết quả nhìn thấy."
+        }
+      ]
+    },
+    {
+      "id": "s05-cat-doi",
+      "section": 1,
+      "lines": [
+        {
+          "text": "Nếu một việc vẫn quá lớn, hãy cắt đôi."
+        },
+        {
+          "text": "Cắt nữa, cho tới khi bạn thấy nhẹ."
+        },
+        {
+          "text": "Một việc tốt là việc bạn dám làm ngay."
+        },
+        {
+          "text": "Không cần động lực lớn, chỉ cần bắt đầu."
+        }
+      ]
+    },
+    {
+      "id": "s06-dau-hieu",
+      "section": 2,
+      "lines": [
+        {
+          "text": "Bước hai: chọn một dấu hiệu bạn nhìn thấy được."
+        },
+        {
+          "text": "Không phải cảm giác, mà là thứ đếm được."
+        },
+        {
+          "text": "Ví dụ: số câu viết xong, số lần chơi đúng nhịp."
+        },
+        {
+          "text": "Một dấu hiệu thôi, đừng đo cả chục thứ."
+        }
+      ]
+    },
+    {
+      "id": "s07-ghi-lai",
+      "section": 2,
+      "lines": [
+        {
+          "text": "Ghi dấu hiệu đó vào một chỗ cố định."
+        },
+        {
+          "text": "Cuối buổi, nhìn lại và đánh dấu."
+        },
+        {
+          "text": "Đường đi sẽ hiện ra sau vài tuần."
+        },
+        {
+          "text": "Bạn không cần đo cho đẹp, chỉ cần đo đều."
+        },
+        {
+          "text": "Đều quan trọng hơn hoàn hảo."
+        }
+      ]
+    },
+    {
+      "id": "s08-do-de-hieu",
+      "section": 2,
+      "lines": [
+        {
+          "text": "Dấu hiệu giúp bạn thấy tiến bộ khi cảm giác nói ngược lại."
+        },
+        {
+          "text": "Có ngày bạn thấy dở, nhưng con số vẫn tăng."
+        },
+        {
+          "text": "Đó là lúc dấu hiệu giữ bạn lại."
+        },
+        {
+          "text": "Đo để hiểu, không phải để tự trách."
+        }
+      ]
+    },
+    {
+      "id": "s09-sua-mot-cho",
+      "section": 3,
+      "lines": [
+        {
+          "text": "Bước ba: mỗi tuần sửa đúng một chỗ."
+        },
+        {
+          "text": "Nhìn dấu hiệu, tìm chỗ yếu nhất."
+        },
+        {
+          "text": "Chỉ một chỗ, không sửa cả bài."
+        },
+        {
+          "text": "Sửa xong, làm lại và so sánh."
+        },
+        {
+          "text": "Một chỗ mỗi tuần, bốn tuần là bốn chỗ."
+        }
+      ]
+    },
+    {
+      "id": "s10-cham-ma-ro",
+      "section": 3,
+      "lines": [
+        {
+          "text": "Sửa nhỏ thì dễ thấy kết quả."
+        },
+        {
+          "text": "Sửa nhiều thứ cùng lúc thì không biết cái nào hiệu quả."
+        },
+        {
+          "text": "Kiên nhẫn với một chỗ, rồi mới sang chỗ khác."
+        },
+        {
+          "text": "Đó là cách tiến bộ mà không rối."
+        },
+        {
+          "text": "Chậm mà rõ, hơn nhanh mà mơ hồ."
+        }
+      ]
+    },
+    {
+      "id": "s11-recap",
+      "section": 4,
+      "lines": [
+        {
+          "text": "Vậy là: chia nhỏ, đo, rồi sửa."
+        },
+        {
+          "text": "Ba bước, lặp lại đều đặn."
+        },
+        {
+          "text": "Không cần hoàn hảo ngay từ đầu."
+        },
+        {
+          "text": "Chỉ cần mỗi tuần tốt hơn một chút."
+        },
+        {
+          "text": "Đó là cách một kỹ năng ở lại với bạn."
+        }
+      ]
+    },
+    {
+      "id": "s12-cta",
+      "section": 5,
+      "lines": [
+        {
+          "text": "Chọn một kỹ năng bạn muốn học."
+        },
+        {
+          "text": "Chia nó thành bốn việc nhỏ."
+        },
+        {
+          "text": "Đo một dấu hiệu, sửa một chỗ mỗi tuần."
+        },
+        {
+          "text": "Bắt đầu ngay tuần này."
+        },
+        {
+          "text": "Lưu lại để làm theo."
+        }
+      ]
+    }
+  ]
+}

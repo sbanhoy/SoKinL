@@ -1,0 +1,69 @@
+{
+  "title": "Apollo 11: con người đặt chân lên Mặt Trăng",
+  "source": "data/facts.md",
+  "language": "vi",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Thanh Bình",
+    "tempo": 1.0
+  },
+  "align": "estimate",
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "lines": [
+        { "text": "Ngày 16 tháng 7 năm 1969, Apollo 11 rời bệ phóng." },
+        { "text": "Ba phi hành gia bắt đầu hành trình lên Mặt Trăng." },
+        { "text": "Đây là tin nóng nhất của thế kỷ hai mươi." }
+      ]
+    },
+    {
+      "id": "s02-crew",
+      "lines": [
+        { "text": "Phi hành đoàn gồm Armstrong, Aldrin và Collins." },
+        { "text": "Họ mang theo niềm hy vọng của cả nhân loại." },
+        { "text": "Nhiệm vụ kéo dài tám ngày trên quỹ đạo." }
+      ]
+    },
+    {
+      "id": "s03-descent",
+      "lines": [
+        { "text": "Ngày 20 tháng 7, Eagle bắt đầu hạ cánh." },
+        { "text": "Armstrong điều khiển thủ công trong những giây cuối." },
+        { "text": "Eagle chạm bề mặt với nhiên liệu còn rất ít." }
+      ]
+    },
+    {
+      "id": "s04-moonwalk",
+      "lines": [
+        { "text": "Armstrong bước xuống và nói câu nổi tiếng." },
+        { "text": "Aldrin theo sau vài phút sau đó." },
+        { "text": "Hai người ở trên Mặt Trăng hai mươi hai giờ." }
+      ]
+    },
+    {
+      "id": "s05-science",
+      "lines": [
+        { "text": "Họ thu thập mẫu đá và cắm cờ Mỹ." },
+        { "text": "Các thí nghiệm gửi dữ liệu về Trái Đất." },
+        { "text": "Mặt Trăng không còn là điều bí ẩn." }
+      ]
+    },
+    {
+      "id": "s06-return",
+      "lines": [
+        { "text": "Eagle cất cánh và ghép nối với Columbia." },
+        { "text": "Ba người trở về an toàn ngày 24 tháng 7." },
+        { "text": "Họ được cách ly trước khi gặp gia đình." }
+      ]
+    },
+    {
+      "id": "s07-outro",
+      "lines": [
+        { "text": "Apollo 11 kết thúc với thành công lớn." },
+        { "text": "Con người đã đặt chân lên Mặt Trăng." },
+        { "text": "Đó là bước tiến của cả nhân loại." }
+      ]
+    }
+  ]
+}

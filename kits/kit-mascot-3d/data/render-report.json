@@ -1,0 +1,34 @@
+{
+ "video": "/Users/luongthanhvanlong/VScode/Content Creater/kits/kit-mascot-3d/renders/mascot-3d.mp4",
+ "checks": {
+  "size": [
+   "1080x1920",
+   true
+  ],
+  "fps": [
+   "30/1",
+   true
+  ],
+  "duration": [
+   14,
+   true
+  ],
+  "audio": [
+   "48000 Hz 2 ch",
+   true
+  ],
+  "loudness": [
+   -14,
+   true
+  ],
+  "truePeak": [
+   -5.6,
+   true
+  ],
+  "blackFrames": [
+   [],
+   true
+  ]
+ },
+ "failed": []
+}

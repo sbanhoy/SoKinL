@@ -1,0 +1,16 @@
+/* SoKinL Style override (kit-style-inject) */
+:root {
+  --paper: #fcf9f2;
+  --bg: #fcf9f2;
+  --paper-rgb: 252 249 242;
+  --ink: #14100a;
+  --text: #14100a;
+  --ink-rgb: 20 16 10;
+  --accent: #c0392b;
+  --accent-rgb: 192 57 43;
+  --surface: color-mix(in srgb, var(--paper) 92%, var(--ink));
+  --surface-2: color-mix(in srgb, var(--paper) 84%, var(--ink));
+  --card: var(--surface);
+  --mute: rgb(55 51 45);
+  --muted: var(--mute);
+}

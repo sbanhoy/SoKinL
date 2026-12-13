@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "topic": "Cầu Long Biên: cây cầu sống lâu hơn nước Việt Nam hiện đại",
+    "headline": "CẦU LONG BIÊN",
+    "question": "Vì sao một cây cầu xây để chở tàu lại thành chỗ người ta đi bộ, bán rau, chụp ảnh?",
+    "source": "data/facts.md",
+    "acts": [
+      { "n": 1, "label": "MỞ", "from": "CHI TIẾT" },
+      { "n": 2, "label": "BỐI CẢNH", "from": "CÂU HỎI" },
+      { "n": 3, "label": "BA MỐC", "from": "BẰNG CHỨNG" },
+      { "n": 4, "label": "HỆ QUẢ", "from": "MẶT TRÁI" },
+      { "n": 5, "label": "ĐÓNG", "from": "TRẢ LỜI" }
+    ]
+  },
+  "scenes": [
+    { "id": "s01-gi-dam-thep", "title": "VẾT GỈ ĐÃ DÀY", "stamp": "HÀ NỘI · 2012", "focus": "center" },
+    { "id": "s02-tau-hai-phong", "title": "TÀU VẪN CHẠY GIỮA CẦU", "stamp": "HÀ NỘI · 2012", "focus": "center" },
+    { "id": "s03-loi-di-bo", "title": "LỐI HẸP BÊN LAN CAN", "stamp": "HÀ NỘI · 2015", "focus": "center" },
+    {
+      "id": "s04-sap-rau-tren-cau", "title": "RAU BÁN TRÊN LỀ CẦU", "stamp": "HÀ NỘI · 2012", "focus": "center",
+      "paper": { "kind": "question", "kicker": "CÂU HỎI CHẠY SUỐT PHIM", "text": "Vì sao cầu chở tàu thành chợ?", "foot": "trả lời ở hồi 5" }
+    },
+    {
+      "id": "s05-toan-canh-song-hong", "title": "2.290 MÉT QUA SÔNG HỒNG", "stamp": "HÀ NỘI · 2019", "focus": "center",
+      "figure": { "kind": "ruler", "items": [["chiều dài", "2.290 m"], ["cầu dẫn", "896 m"], ["nhịp", "19"]] }
+    },
+    { "id": "s06-nhin-tu-bai-giua", "title": "MƯỜI CHÍN NHỊP THÉP", "stamp": "BÃI GIỮA · 2008", "focus": "center" },
+    { "id": "s07-song-hong", "title": "SÔNG ĐỔI DÒNG MỖI MÙA", "stamp": "SÔNG HỒNG · 2000", "focus": "center" },
+    { "id": "s08-bai-giua-chuoi", "title": "BÃI GIỮA DƯỚI CHÂN CẦU", "stamp": "BÃI GIỮA · 2019", "focus": "center" },
+    { "id": "s09-ruong-duoi-cau", "title": "VƯỜN DƯỚI GẦM CẦU", "stamp": "BÃI GIỮA · 2016", "focus": "center" },
+    { "id": "s10-cau-thoi-phap", "title": "TÊN CŨ: PONT DOUMER", "stamp": "HÀ NỘI · ĐẦU THẾ KỶ 20", "focus": "center" },
+    {
+      "id": "s11-bien-thi-cong", "title": "BIỂN GHI 1899 – 1902", "stamp": "ĐẦU CẦU · 2007", "focus": "center",
+      "paper": { "kind": "clip", "kicker": "BIỂN KIM LOẠI", "text": "1899 – 1902 · Daydé & Pillé · Paris", "foot": "Ảnh: biển thi công còn nguyên trên cầu" }
+    },
+    {
+      "id": "s12-khoang-trong-hiem", "title": "RỘNG 13,5 MÉT", "stamp": "HÀ NỘI · 2012", "focus": "center",
+      "figure": { "kind": "ruler", "items": [["đi bộ", "0,4 m"], ["làn xe", "2,6 m"], ["đường sắt", "giữa"], ["làn xe", "2,6 m"], ["đi bộ", "0,4 m"]] }
+    },
+    { "id": "s13-dap-xe-qua-cau", "title": "BAN ĐẦU CHỈ CÓ TÀU", "stamp": "HÀ NỘI · 2012", "focus": "center" },
+    {
+      "id": "s14-ha-noi-xua", "title": "1897: DUYỆT DỰ ÁN", "stamp": "HÀ NỘI · ĐẦU THẾ KỶ 20", "focus": "center", "milestone": "1897"
+    },
+    {
+      "id": "s15-ben-cau-doumer", "title": "1898: KHỞI CÔNG", "stamp": "BẾN CẦU DOUMER · 1906–1912", "focus": "center", "milestone": "1898",
+      "paper": { "kind": "date", "kicker": "MỐC THỜI GIAN", "text": "12-9-1898", "foot": "khởi công · xong sau 3 năm 9 tháng" }
+    },
+    {
+      "id": "s16-thuyen-tam-ban", "title": "HƠN 3.000 CÔNG NHÂN", "stamp": "SÔNG HỒNG · 1915", "focus": "center", "milestone": "1898",
+      "figure": { "kind": "ruler", "items": [["công nhân Việt", "3.000+"], ["kỹ sư Pháp", "~40"]] }
+    },
+    {
+      "id": "s17-muoi-chin-nhip", "title": "5.600 TẤN THÉP", "stamp": "SÔNG HỒNG · ĐẦU THẾ KỶ 20", "focus": "center", "milestone": "1898",
+      "figure": { "kind": "ruler", "items": [["thép cán", "5.600 t"], ["đá", "30.000 m³"], ["gang", "137 t"]] }
+    },
+    { "id": "s18-tru-cau", "title": "20 TRỤ ĐÁ", "stamp": "HÀ NỘI · 2009", "focus": "center", "milestone": "1898" },
+    { "id": "s19-dam-thep", "title": "KIỂU DẦM TOLBIAC", "stamp": "HÀ NỘI · 2009", "focus": "center", "milestone": "1898" },
+    { "id": "s20-linh-phap", "title": "TUYẾN TIẾP TẾ", "stamp": "VIỆT NAM · THẾ KỶ 20", "focus": "center", "milestone": "1898" },
+    {
+      "id": "s21-tranh-tuong-01", "title": "26-10-1967", "stamp": "HÀ NỘI · 2025", "focus": "center", "milestone": "1967",
+      "paper": { "kind": "date", "kicker": "TRANH TƯỜNG GHI NGÀY", "text": "26-10-1967", "foot": "năm đầu cầu bị ném bom" }
+    },
+    { "id": "s22-tranh-tuong-04", "title": "11-8-1967: NHỊP GIỮA ĐỨT", "stamp": "HÀ NỘI · 2025", "focus": "center", "milestone": "1967" },
+    {
+      "id": "s23-cau-bi-danh-sap", "title": "ẢNH TRINH SÁT 1972", "stamp": "HÀ NỘI · 1972", "focus": "center", "milestone": "1967",
+      "paper": { "kind": "source", "kicker": "TƯ LIỆU", "text": "Không quân Mỹ · 1972", "foot": "ảnh trinh sát, phạm vi công cộng" }
+    },
+    {
+      "id": "s24-anh-khong-quan", "title": "1972: BA LẦN ĐÁNH", "stamp": "HÀ NỘI · 1972", "focus": "center", "milestone": "1967",
+      "figure": { "kind": "ruler", "items": [["10-5", "Linebacker"], ["13-5", "bom laser"], ["9-8", "sửa rồi đánh"], ["11-9", "lần cuối"]] }
+    },
+    { "id": "s25-tranh-tuong-05", "title": "KÝ ỨC TRÊN TƯỜNG PHỐ", "stamp": "HÀ NỘI · 2025", "focus": "center", "milestone": "1967" },
+    { "id": "s26-nhip-sua-lai", "title": "THẬP NIÊN 1970: XÂY LẠI", "stamp": "HÀ NỘI · 2010", "focus": "center", "milestone": "1970s" },
+    {
+      "id": "s27-dam-gi", "title": "CHỈ MỘT NỬA NGUYÊN BẢN", "stamp": "HÀ NỘI · 2012", "focus": "center", "milestone": "1970s",
+      "figure": { "kind": "bar", "items": [["nguyên bản", 50], ["xây lại", 50]] }
+    },
+    { "id": "s28-duong-sat", "title": "MỘT RAY GIỮA CẦU", "stamp": "HÀ NỘI · 2012", "focus": "center", "milestone": "1970s" },
+    {
+      "id": "s29-nhin-sang-chuong-duong", "title": "CẦU MỚI MỌC LÊN", "stamp": "HÀ NỘI · 2010", "focus": "center", "milestone": "nay",
+      "figure": { "kind": "ruler", "items": [["xe tải, ô tô", "cầu mới"], ["tàu, xe máy", "Long Biên"]] }
+    },
+    { "id": "s30-song-hong-cau-chuong-duong", "title": "CHỈ CÒN XE MÁY, ĐI BỘ", "stamp": "SÔNG HỒNG · 2016", "focus": "center", "milestone": "nay" },
+    { "id": "s31-tau-tren-cau", "title": "CHỖ TRỐNG KHÔNG BỎ PHÍ", "stamp": "HÀ NỘI · 2016", "focus": "center", "milestone": "nay" },
+    { "id": "s32-tau-chay-qua-cau", "title": "SẠP HÀNG TRÊN LỀ", "stamp": "HÀ NỘI · 2012", "focus": "center", "milestone": "nay" },
+    { "id": "s33-di-qua-cau", "title": "NGẮM HOÀNG HÔN", "stamp": "HÀ NỘI · 2012", "focus": "center", "milestone": "nay" },
+    { "id": "s34-cuoi-cau", "title": "1999: VẪN ĐỨNG NGUYÊN", "stamp": "HÀ NỘI · 2012", "focus": "center", "milestone": "nay" },
+    { "id": "s35-cau-nam-1999", "title": "HƠN HAI MƯƠI NĂM SAU", "stamp": "HÀ NỘI · 1999", "focus": "center", "milestone": "nay" },
+    { "id": "s36-bao-ve-chan-loi", "title": "BẢO VỆ CHẶN LỐI", "stamp": "HÀ NỘI · 2017", "focus": "center" },
+    { "id": "s37-gi-nang", "title": "GỈ VÀO ĐINH TÁN", "stamp": "HÀ NỘI · 2012", "focus": "center" },
+    { "id": "s38-xe-qua-tai", "title": "XE NẶNG VẪN QUA", "stamp": "HÀ NỘI · 2012", "focus": "center" },
+    { "id": "s39-duoi-cau", "title": "DƯỚI GẦM CẦU", "stamp": "HÀ NỘI · 2017", "focus": "center" },
+    { "id": "s40-ben-phuc-xa", "title": "BẾN PHÚC XÁ", "stamp": "HÀ NỘI · 2009", "focus": "center" },
+    { "id": "s41-chi-tiet-duoi-cau", "title": "SỐNG BẰNG NGHỀ SÔNG", "stamp": "HÀ NỘI · 2017", "focus": "center" },
+    { "id": "s42-cau-ban-dem", "title": "CẦU VẪN SÁNG", "stamp": "HÀ NỘI · 2025", "focus": "center" },
+    { "id": "s43-pho-tran-nhat-duat", "title": "PHỐ TRẦN NHẬT DUẬT", "stamp": "HÀ NỘI · 2024", "focus": "center" },
+    {
+      "id": "s44-nhip-cau-doc", "title": "CÂU HỎI ĐƯỢC TRẢ LỜI", "stamp": "HÀ NỘI · 2012", "focus": "center",
+      "paper": { "kind": "answer", "kicker": "TRẢ LỜI", "text": "Xây cho tàu. Xe đi cầu mới. Lề cầu còn lại cho người.", "foot": "câu hỏi ở phút thứ nhất" }
+    },
+    { "id": "s45-hoang-hon-song-hong", "title": "MỘT GÁNH RAU, MỘT TẤM ẢNH", "stamp": "SÔNG HỒNG · 2006", "focus": "center" },
+    {
+      "id": "s46-toan-canh-ket", "title": "SỐNG LÂU HƠN NƯỚC HIỆN ĐẠI", "stamp": "HÀ NỘI · 2019", "focus": "center",
+      "paper": { "kind": "end", "kicker": "CẦU LONG BIÊN", "text": "1899 – 1902 · 2026", "foot": "ảnh: Wikimedia Commons, xem credits" }
+    }
+  ]
+}

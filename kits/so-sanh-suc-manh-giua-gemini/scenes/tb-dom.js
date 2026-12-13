@@ -37,7 +37,8 @@
     const box = h("div", `tb-box ${cls}`, html, wrap);
     const t0 = ctx.at(spec.at, ctx.seq(o.i ?? 0, o.n ?? 1));
     tl.set(wrap, { autoAlpha: 0 }, 0);
-    tl.fromTo(wrap, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: o.fade ?? 0.45, ease: "power2.out", immediateRender: false }, t0);
+    tl.set(wrap, { autoAlpha: 1 }, t0);
+    tl.fromTo(wrap, { y: 14 }, { y: 0, duration: o.fade ?? 0.45, ease: "power2.out", immediateRender: false }, t0);
     let now = 1;
     for (const d of [].concat(spec.dim ?? [])) {
       tl.fromTo(box, { opacity: now }, { opacity: 0.28, duration: 0.3, ease: "power1.out", immediateRender: false }, Math.max(t0 + 0.3, ctx.at(d)));
@@ -146,7 +147,8 @@
     const node = h("div", `tb-hdr ${toneCls(spec.header.tone, "ink")}`, `${rich(spec.header.text)}${spec.header.sub ? `<small>${esc(pick(spec.header.sub))}</small>` : ""}`, kit.$("#hdr"));
     const t0 = ctx.at(spec.header.at, ctx.start + 0.15);
     kit.tl.set(node, { autoAlpha: 0 }, 0);
-    kit.tl.fromTo(node, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power2.out", immediateRender: false }, t0);
+    kit.tl.set(node, { autoAlpha: 1 }, t0);
+    kit.tl.fromTo(node, { y: 14 }, { y: 0, duration: 0.45, ease: "power2.out", immediateRender: false }, t0);
     kit.tl.to(node, { autoAlpha: 0, duration: 0.3, ease: "power1.in" }, Math.max(t0 + 0.6, end - 0.1));
   }
 

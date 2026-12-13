@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Hạt Nhỏ — Rang nhỏ, thơm lâu. (9:16)</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="assets/vendor/three/three.min.js"></script>
+    <link rel="stylesheet" href="fonts.css" />
+    <link rel="stylesheet" href="mascot-3d.css" />
+    <style>#endcard{padding-bottom:10vh}</style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="14"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <div id="bg-glow"></div>
+      <div id="stage"></div>
+      <div id="vignette"></div>
+      <div id="endcard">
+        <div class="card" id="brand">
+          <span class="mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="100%" height="100%" role="img">
+              <ellipse cx="20" cy="20" rx="10" ry="16.5" fill="#7c4a25" transform="rotate(-18 20 20)" />
+              <path
+                d="M15.6 6.2 C 21.4 14, 18.6 26, 24.4 33.8"
+                stroke="#f0e2cc"
+                stroke-width="2.1"
+                fill="none"
+                stroke-linecap="round"
+                transform="rotate(-18 20 20)"
+              />
+            </svg>
+          </span>
+          <span class="txt">
+            <span class="name" id="brand-name">Hạt Nhỏ</span>
+            <span id="tagline">Rang nhỏ, thơm lâu.</span>
+          </span>
+        </div>
+      </div>
+      <audio
+        id="mix"
+        src="assets/audio/mix.m4a"
+        data-start="0"
+        data-duration="14"
+        data-track-index="10"
+        data-volume="1"
+      ></audio>
+    </div>
+    <script>/*TIMING:BEGIN*/window.TIMING={"duration":14,"fps":30,"language":"vi","aspect":{"width":1080,"height":1920,"safe":{"top":120,"right":100,"bottom":220,"left":60},"captions":{"maxWords":5,"maxChars":30,"bottom":360,"width":920,"fontSize":48}},"beat0":0,"beatLen":0.652174,"scenes":{"s01-hook":{"id":"s01-hook","start":null,"end":null,"outro":false,"lines":[]},"s02-mechanism":{"id":"s02-mechanism","start":null,"end":null,"outro":false,"lines":[]},"s03-result":{"id":"s03-result","start":null,"end":null,"outro":false,"lines":[]},"s04-chot":{"id":"s04-chot","start":null,"end":null,"outro":false,"lines":[]},"s05-outro":{"id":"s05-outro","start":null,"end":null,"outro":false,"lines":[]}},"captions":[],"sfx":[],"env":[]};/*TIMING:END*/</script>
+    <script>/*BRAND:BEGIN*/window.BRAND={"name":"SoKinL AI","slug":"cinematic-explain","signature":"SoKinL AI","signatureAt":1,"tagline":"Làm video từ những gì bạn có.","hudLabel":"SOKINL AI","outroLine":"","url":"editor.kimminso.com","logo":"assets/brand/logo-dark-bg.png","logoOnLight":"assets/brand/logo-light-bg.png","logoMark":"assets/brand/logo-mark.png","colors":{"primary":"#e8a87c","secondary":"#0b0d10","accent":"#ffd166"}};/*BRAND:END*/</script>
+    <script>/*STORYBOARD:BEGIN*/window.STORYBOARD={"meta":{"topic":"Vì sao hoàng hôn lại đỏ?","source":"data/facts.md","headline":"VÌ SAO HOÀNG HÔN LẠI ĐỎ?"},"scenes":[{"id":"s01-hook","type":"photo","photo":"assets/images/cinematic/01-red-sunset.jpg","photos":[{"src":"assets/images/cinematic/01-red-sunset.jpg"}],"credit":"Ảnh: Fir0002 (CC BY-SA 3.0, Wikimedia Commons)","focus":"center","title":"HOÀNG HÔN ĐỎ RỰC"},{"id":"s02-mechanism","type":"photo","photo":"assets/images/cinematic/02-sunset-sky-water.jpg","photos":[{"src":"assets/images/cinematic/02-sunset-sky-water.jpg"}],"credit":"Ảnh: Wikimedia Commons (CC0)","focus":"center","title":"ÁNH SÁNG ĐI XA HƠN"},{"id":"s03-result","type":"photo","photo":"assets/images/cinematic/03-sunset-sky-silhouette.jpg","photos":[{"src":"assets/images/cinematic/03-sunset-sky-silhouette.jpg"}],"credit":"Ảnh: Wikimedia Commons (CC0)","focus":"center","title":"ĐỎ VÀ CAM Ở LẠI"},{"id":"s04-chot","type":"photo","photo":"assets/images/cinematic/04-red-sky-sunset-trees.jpg","photos":[{"src":"assets/images/cinematic/04-red-sky-sunset-trees.jpg"}],"credit":"Ảnh: Nenad Stojkovic (CC BY 2.0, Wikimedia Commons)","focus":"center","title":"TÁN XẠ RAYLEIGH"},{"id":"s05-outro","type":"photo","photo":"assets/images/cinematic/05-orange-sky-margate.jpg","photos":[{"src":"assets/images/cinematic/05-orange-sky-margate.jpg"}],"credit":"Ảnh: Funk Dooby (CC BY-SA 2.0, Wikimedia Commons)","focus":"center","title":"CHIA SẺ NẾU HỮU ÍCH"}]};/*STORYBOARD:END*/</script>
+    <script src="scenes/mascot-3d-scenes.js"></script>
+    <script>
+      (() => {
+        document.documentElement.lang = (window.TIMING && window.TIMING.language) || "vi";
+        const tl = window.MascotScenes.build(window.TIMING, window.STORYBOARD, window.BRAND);
+        window.__timelines = window.__timelines || {};
+        window.__timelines.main = tl;
+        window.renderAt = window.renderAt || (async (t) => { tl.time(t, false); });
+      })();
+    </script>
+  </body>
+</html>

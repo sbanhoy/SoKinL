@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "topic": "Chai nhựa của bạn đi đâu sau khi bỏ vào thùng?",
+    "source": "data/facts.md",
+    "headline": "CHAI NHỰA ĐI ĐÂU?"
+  },
+  "scenes": [
+    { "id": "s01-hook", "type": "photo", "kind": "photo", "photo": "assets/images/collage/01-bin.jpg", "photos": [{ "src": "assets/images/collage/01-bin.jpg" }], "credit": "Ảnh: Samgreet1 (CC BY-SA 4.0, Wikimedia Commons)", "focus": "center", "title": "CHAI VÀO THÙNG" },
+    { "id": "s02-gom", "type": "photo", "kind": "paper", "photo": "assets/images/collage/02-bottles.jpg", "photos": [{ "src": "assets/images/collage/02-bottles.jpg" }], "credit": "Ảnh: Radulf del Maresme (CC BY-SA 4.0, Wikimedia Commons)", "focus": "center", "title": "THU GOM" },
+    { "id": "s03-bam", "type": "photo", "kind": "arrow", "photo": "assets/images/collage/03-bales.jpg", "photos": [{ "src": "assets/images/collage/03-bales.jpg" }], "credit": "Ảnh: Grendelkhan (CC BY-SA 4.0, Wikimedia Commons)", "focus": "center", "title": "BÀI CHAI PET" },
+    { "id": "s04-nau", "type": "photo", "kind": "stamp", "photo": "assets/images/collage/04-mrf.jpg", "photos": [{ "src": "assets/images/collage/04-mrf.jpg" }], "credit": "Ảnh: Michal Maňas (CC BY 3.0, Wikimedia Commons)", "focus": "center", "title": "TRẠM XỬ LÝ" },
+    { "id": "s05-soi", "type": "photo", "kind": "paper", "photo": "assets/images/collage/05-sorting.png", "photos": [{ "src": "assets/images/collage/05-sorting.png" }], "credit": "Ảnh: Lubongo, Cesar, Paschalis Alexandridis (CC BY 4.0, Wikimedia Commons)", "focus": "center", "title": "PHÂN LOẠI" },
+    { "id": "s06-sanpham", "type": "photo", "kind": "arrow", "photo": "assets/images/collage/06-machine.jpg", "photos": [{ "src": "assets/images/collage/06-machine.jpg" }], "credit": "Ảnh: Acediscovery (CC BY 4.0, Wikimedia Commons)", "focus": "center", "title": "BĂM THÀNH MẢNH" },
+    { "id": "s07-gioihan", "type": "photo", "kind": "paper", "photo": "assets/images/collage/07-flakes.jpg", "photos": [{ "src": "assets/images/collage/07-flakes.jpg" }], "credit": "Ảnh: TOP PLASTIC (CC BY-SA 4.0, Wikimedia Commons)", "focus": "center", "title": "MẢNH FLAKES" },
+    { "id": "s08-chatluong", "type": "photo", "kind": "stamp", "photo": "assets/images/collage/08-granules.jpg", "photos": [{ "src": "assets/images/collage/08-granules.jpg" }], "credit": "Ảnh: Rohini (CC BY-SA 3.0, Wikimedia Commons)", "focus": "center", "title": "RỬA VÀ SẤY" },
+    { "id": "s09-thucte", "type": "photo", "kind": "string", "photo": "assets/images/collage/09-pellets.jpg", "photos": [{ "src": "assets/images/collage/09-pellets.jpg" }], "credit": "Ảnh: SuSanA Secretariat (CC BY 2.0, Wikimedia Commons)", "focus": "center", "title": "HẠT TÁI SINH" },
+    { "id": "s10-giam", "type": "photo", "kind": "photo", "photo": "assets/images/collage/10-wateringcan.jpg", "photos": [{ "src": "assets/images/collage/10-wateringcan.jpg" }], "credit": "Ảnh: Donald Trung (CC BY-SA 4.0, Wikimedia Commons)", "focus": "center", "title": "SẢN PHẨM MỚI" },
+    { "id": "s11-lohung", "type": "photo", "kind": "paper", "photo": "assets/images/collage/01-bin.jpg", "photos": [{ "src": "assets/images/collage/01-bin.jpg" }], "credit": "Ảnh: Samgreet1 (CC BY-SA 4.0, Wikimedia Commons)", "focus": "center", "title": "KHÔNG PHẢI TẤT CẢ" },
+    { "id": "s12-homnay", "type": "photo", "kind": "stamp", "photo": "assets/images/collage/02-bottles.jpg", "photos": [{ "src": "assets/images/collage/02-bottles.jpg" }], "credit": "Ảnh: Radulf del Maresme (CC BY-SA 4.0, Wikimedia Commons)", "focus": "center", "title": "PHÂN LOẠI ĐÚNG" },
+    { "id": "s13-dungthung", "type": "photo", "kind": "arrow", "photo": "assets/images/collage/03-bales.jpg", "photos": [{ "src": "assets/images/collage/03-bales.jpg" }], "credit": "Ảnh: Grendelkhan (CC BY-SA 4.0, Wikimedia Commons)", "focus": "center", "title": "TÁI CHẾ GIẢM CHẤT" },
+    { "id": "s14-ket", "type": "photo", "kind": "photo", "photo": "assets/images/collage/10-wateringcan.jpg", "photos": [{ "src": "assets/images/collage/10-wateringcan.jpg" }], "credit": "Ảnh: Donald Trung (CC BY-SA 4.0, Wikimedia Commons)", "focus": "center", "title": "MỘT HÀNH TRÌNH" }
+  ]
+}

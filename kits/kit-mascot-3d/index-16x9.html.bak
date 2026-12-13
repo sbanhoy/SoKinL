@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Hạt Nhỏ — Rang nhỏ, thơm lâu.</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="assets/vendor/three/three.min.js"></script>
+    <link rel="stylesheet" href="fonts.css" />
+    <link rel="stylesheet" href="mascot-3d.css" />
+    <style>#endcard{padding-bottom:14vh}</style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="14"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+    >
+      <div id="bg-glow"></div>
+      <div id="stage"></div>
+      <div id="vignette"></div>
+      <div id="endcard">
+        <div class="card" id="brand">
+          <span class="mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="100%" height="100%" role="img">
+              <ellipse cx="20" cy="20" rx="10" ry="16.5" fill="#7c4a25" transform="rotate(-18 20 20)" />
+              <path
+                d="M15.6 6.2 C 21.4 14, 18.6 26, 24.4 33.8"
+                stroke="#f0e2cc"
+                stroke-width="2.1"
+                fill="none"
+                stroke-linecap="round"
+                transform="rotate(-18 20 20)"
+              />
+            </svg>
+          </span>
+          <span class="txt">
+            <span class="name" id="brand-name">Hạt Nhỏ</span>
+            <span id="tagline">Rang nhỏ, thơm lâu.</span>
+          </span>
+        </div>
+      </div>
+      <audio
+        id="mix"
+        src="assets/audio/mix.m4a"
+        data-start="0"
+        data-duration="14"
+        data-track-index="10"
+        data-volume="1"
+      ></audio>
+    </div>
+    <script>/*TIMING:BEGIN*/window.TIMING={"duration":14,"fps":30,"language":"vi","aspect":{"width":1080,"height":1920,"safe":{"top":140,"right":90,"bottom":220,"left":90},"captions":{"maxWords":7,"maxChars":40,"bottom":300,"width":900,"fontSize":56}},"beat0":0,"beatLen":0.652174,"scenes":{"s1-enter":{"id":"s1-enter","start":0,"end":2,"outro":false,"lines":[]},"s2-action":{"id":"s2-action","start":2,"end":8,"outro":false,"lines":[]},"s3-turn":{"id":"s3-turn","start":8,"end":12,"outro":false,"lines":[]},"s4-logo":{"id":"s4-logo","start":12,"end":14,"outro":false,"lines":[]}},"captions":[],"sfx":[],"env":[]};/*TIMING:END*/</script>
+    <script>/*BRAND:BEGIN*/window.BRAND={"name":"Hạt Nhỏ","slug":"mascot-3d","signature":"Hạt Nhỏ","signatureAt":12,"tagline":"Rang nhỏ, thơm lâu.","hudLabel":"HẠT NHỎ","outroLine":"","url":"","colors":{"primary":"#7c4a25","secondary":"#4a2c1a","accent":"#e8b06a","cream":"#f0e2cc"}};/*BRAND:END*/</script>
+    <script>/*STORYBOARD:BEGIN*/window.STORYBOARD={"meta":{"topic":"Promo linh vật 3D cho quán rang xay Hạt Nhỏ","name":"Hạt Nhỏ","tagline":"Rang nhỏ, thơm lâu.","headline":"HẠT NHỎ","credit":"Linh vật dựng bằng three.js, không dùng model ngoài"},"scenes":[{"id":"s1-enter","type":"mascot","start":0,"end":2,"action":"vào khung","note":"Hạt cà phê có tay rơi vào giữa khung, ease out-back, chưa có chữ."},{"id":"s2-action","type":"mascot","start":2,"end":8,"action":"nảy + vẫy tay","note":"Động tác đặc trưng: nảy nhẹ, squash không quá 10%, tay vẫy, mắt chớp."},{"id":"s3-turn","type":"mascot","start":8,"end":12,"action":"xoay 180 độ","note":"Xoay tối đa 180 độ rồi trả về mặt trước, khoe khối."},{"id":"s4-logo","type":"mascot","start":12,"end":14,"action":"lùi giữa + logo","note":"Linh vật lùi về giữa, logo + tagline hiện bằng DOM, giữ tĩnh 1,5 giây."}]};/*STORYBOARD:END*/</script>
+    <script src="scenes/mascot-3d-scenes.js"></script>
+    <script>
+      (() => {
+        document.documentElement.lang = (window.TIMING && window.TIMING.language) || "vi";
+        const tl = window.MascotScenes.build(window.TIMING, window.STORYBOARD, window.BRAND);
+        window.__timelines = window.__timelines || {};
+        window.__timelines.main = tl;
+        window.renderAt = window.renderAt || (async (t) => { tl.time(t, false); });
+      })();
+    </script>
+  </body>
+</html>

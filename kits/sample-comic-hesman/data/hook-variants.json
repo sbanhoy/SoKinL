@@ -1,0 +1,18 @@
+{
+  "selected": "A",
+  "selected_text": "Năm 1992, một họa sĩ bắt đầu vẽ 160 tập truyện. Ông làm một mình, suốt năm năm.",
+  "candidates": [
+    {
+      "angle": "pain_or_mistake",
+      "text": "Bạn đang tìm truyện tranh Việt mà quên mất Hesman."
+    },
+    {
+      "angle": "result_or_stat",
+      "text": "Năm 1992, một người vẽ 160 tập truyện tranh."
+    },
+    {
+      "angle": "curiosity_question",
+      "text": "Bộ truyện nào bán 180.000 bản một tập?"
+    }
+  ]
+}

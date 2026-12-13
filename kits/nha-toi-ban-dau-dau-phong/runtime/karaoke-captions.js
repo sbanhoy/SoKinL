@@ -27,8 +27,9 @@
       cap.append(box);
       host.append(cap);
       tl.set(cap, { autoAlpha: 0 }, 0);
-      tl.fromTo(cap, { autoAlpha: 0, y: enterY }, { autoAlpha: 1, y: 0, duration: 0.14, ease: "power2.out", immediateRender: false }, c.start);
-      tl.to(cap, { autoAlpha: 0, duration: 0.12, ease: "power1.in" }, Math.max(c.start + 0.3, c.end - 0.12));
+      tl.set(cap, { autoAlpha: 1 }, c.start);
+      tl.fromTo(cap, { y: enterY }, { y: 0, duration: 0.14, ease: "power2.out", immediateRender: false }, c.start);
+      tl.set(cap, { autoAlpha: 0 }, Math.max(c.start + 0.3, c.end));
       c.words.forEach(([, s], j) => {
         const next = j < c.words.length - 1 ? c.words[j + 1][1] : Math.max(s + 0.35, c.end - 0.4);
         tl.set(spans[j], { attr: { "data-s": "on" } }, s);

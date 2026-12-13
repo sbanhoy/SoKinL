@@ -1,0 +1,108 @@
+{
+  "images": [
+    {
+      "id": "character-sheet",
+      "file": "assets/illustrations/character.jpg",
+      "account": "longkin93@gmail.com",
+      "dryRun": false
+    },
+    {
+      "id": "img-p2-s01-intro",
+      "file": "assets/illustrations/p2-s01-intro.jpg",
+      "account": "longkin93@gmail.com",
+      "dryRun": false
+    },
+    {
+      "id": "img-p2-s02-sang",
+      "file": "assets/illustrations/p2-s02-sang.jpg",
+      "account": "longkin93@gmail.com",
+      "dryRun": false
+    },
+    {
+      "id": "img-p2-s03-tap",
+      "file": "assets/illustrations/p2-s03-tap.jpg",
+      "account": "longkin93@gmail.com",
+      "dryRun": false
+    },
+    {
+      "id": "img-p2-s04-ban",
+      "file": "assets/illustrations/p2-s04-ban.jpg",
+      "account": "longkin93@gmail.com",
+      "dryRun": false
+    },
+    {
+      "id": "img-p2-s05-chim",
+      "file": "assets/illustrations/p2-s05-chim.jpg",
+      "account": "longkin93@gmail.com",
+      "dryRun": false
+    },
+    {
+      "id": "img-p2-s06-tho",
+      "file": "assets/illustrations/p2-s06-tho.jpg",
+      "account": "longkin93@gmail.com",
+      "dryRun": false
+    },
+    {
+      "id": "img-p2-s07-ech",
+      "file": "assets/illustrations/p2-s07-ech.jpg",
+      "account": "longkin93@gmail.com",
+      "dryRun": false
+    },
+    {
+      "id": "img-p2-s08-run",
+      "file": "assets/illustrations/p2-s08-run.jpg",
+      "account": "longkin93@gmail.com",
+      "dryRun": false
+    },
+    {
+      "id": "img-p2-s09-ditiep",
+      "file": "assets/illustrations/p2-s09-ditiep.jpg",
+      "account": "longkin93@gmail.com",
+      "dryRun": false
+    },
+    {
+      "id": "img-p2-s10-cham",
+      "file": "assets/illustrations/p2-s10-cham.jpg",
+      "account": "longkin93@gmail.com",
+      "dryRun": false
+    },
+    {
+      "id": "img-p2-s11-nut",
+      "file": "assets/illustrations/p2-s11-nut.jpg",
+      "account": "longkin93@gmail.com",
+      "dryRun": false
+    },
+    {
+      "id": "img-p2-s12-mua",
+      "file": "assets/illustrations/p2-s12-mua.jpg",
+      "account": "longkin93@gmail.com",
+      "dryRun": false
+    },
+    {
+      "id": "img-p2-s13-no",
+      "file": "assets/illustrations/p2-s13-no.jpg",
+      "account": "longkin93@gmail.com",
+      "dryRun": false
+    },
+    {
+      "id": "img-p2-s14-tang",
+      "file": "assets/illustrations/p2-s14-tang.jpg",
+      "account": "longkin93@gmail.com",
+      "dryRun": false
+    },
+    {
+      "id": "img-p2-s15-nha",
+      "file": "assets/illustrations/p2-s15-nha.jpg",
+      "account": "longkin93@gmail.com",
+      "dryRun": false
+    },
+    {
+      "id": "img-p2-s16-moral",
+      "file": "assets/illustrations/p2-s16-moral.jpg",
+      "account": "longkin93@gmail.com",
+      "dryRun": false
+    }
+  ],
+  "videos": [],
+  "music": null
+}

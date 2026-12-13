@@ -1,0 +1,13 @@
+{
+  "versions": [
+    {
+      "number": 1,
+      "label": "v1",
+      "note": "Bản dựng v1 (Gốc)",
+      "videoPath": "out/versions/v1.mp4",
+      "createdAt": "2026-11-06T09:19:36.771Z",
+      "wordCount": 0
+    }
+  ],
+  "comments": []
+}

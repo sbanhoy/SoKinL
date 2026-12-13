@@ -1,0 +1,17 @@
+{
+  "versions": [
+    {
+      "number": 1,
+      "label": "v1",
+      "note": "Bản dựng v1 (Gốc)",
+      "videoPath": "out/master-9x16-social.mp4",
+      "createdAt": "2026-10-22T04:12:27.106Z",
+      "wordCount": 0,
+      "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/demo-nha-vuon-chanh-mat-ong/out/master-9x16-social.mp4",
+      "sourceSize": 18252192,
+      "sourceMtimeMs": 1792642347106.2156
+    }
+  ],
+  "comments": [],
+  "batches": []
+}

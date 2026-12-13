@@ -1,0 +1,9 @@
+{
+  "name": "landscape-16x9",
+  "width": 1920,
+  "height": 1080,
+  "safe": { "top": 80, "right": 120, "bottom": 110, "left": 120 },
+  "captions": { "maxWords": 7, "maxChars": 40, "bottom": 140, "width": 1200, "fontSize": 46 },
+  "signature": { "right": 120, "bottom": 110 },
+  "notes": "Cùng scene, xuất ngang cho website/YouTube."
+}

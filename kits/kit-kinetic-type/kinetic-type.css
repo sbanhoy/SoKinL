@@ -18,8 +18,7 @@
 }
 
 /* ---------- style 1: neon signal ---------- */
-#root[data-style="neon-signal"] {
-  --accent: #00ffcc; --accent2: #ff007f; --mute: rgb(var(--ink-rgb, 161 161 170) / 0.85);
+:where(#root[data-style="neon-signal"]) {
   --track: -0.05em; --weight: 800;
   --glow: 0 0 42px rgba(0, 255, 204, 0.5);
 }
@@ -54,7 +53,7 @@ html, body { margin: 0; background: var(--bg); }
 #kt-bg { position: absolute; inset: 0; z-index: 0; }
 #root[data-style="neon-signal"] #kt-bg {
   background:
-    radial-gradient(circle at 50% 38%, #14202a 0%, var(--paper, #09090b) 58%, color-mix(in srgb, var(--ink, #ffffff) 2%, black) 100%),
+    radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--paper, #09090b) 90%, var(--accent, #00ffcc)) 0%, var(--paper, #09090b) 58%, color-mix(in srgb, var(--ink, #ffffff) 2%, black) 100%),
     linear-gradient(180deg, rgb(var(--accent-rgb, 0 255 204) / 0.04), transparent 45%);
 }
 #root[data-style="ink-editorial"] #kt-bg {
@@ -108,8 +107,8 @@ html, body { margin: 0; background: var(--bg); }
 }
 .kt-credit {
   position: absolute; left: 80px; bottom: 250px;
-  font-family: var(--mono); font-weight: 500; font-size: 22px; letter-spacing: 0.14em;
-  color: var(--mute);
+  font-family: var(--mono); font-weight: 700; font-size: 24px; letter-spacing: 0.14em;
+  color: var(--ink);
 }
 
 /* chữ chính: mỗi dòng một khối, cắt bằng mask để chữ "trồi lên" */
@@ -144,13 +143,13 @@ html, body { margin: 0; background: var(--bg); }
   /* fill mờ nhưng vẫn có màu thật: chữ viền trong suốt hoàn toàn bị check coi là chữ không vẽ.
      Dùng rgb(var(--*-rgb) / a) thay color-mix(): color-mix bị Chrome serialize thành color(srgb …)
      nên hyperframes bỏ qua ⇒ màu chữ "đo mù". */
-  color: rgb(var(--ink-rgb, 255 255 255) / 0.12);
-  -webkit-text-fill-color: rgb(var(--ink-rgb, 255 255 255) / 0.12);
+  color: rgb(var(--ink-rgb, 255 255 255) / 0.72);
+  -webkit-text-fill-color: rgb(var(--ink-rgb, 255 255 255) / 0.72);
   /* Viền phải cố định màu sáng, không bám accent/ink: audit tương phản đo trên PIXEL thật và lấy
      max(fill, stroke). Nền của chữ ghost là art tối cố định của kit (#14202a) + chữ headline phía
      trên, nên khi Style đổi accent sang tông tối (midnight-launch #ff5c3b) hoặc ink sang tối
      (mono-changelog) thì viền accent mờ 45% tụt còn ~1.7, dưới ngưỡng 3.0 cho chữ lớn. */
-  -webkit-text-stroke: 2px rgb(255 255 255 / 0.6);
+  -webkit-text-stroke: 2px rgb(255 255 255 / 0.85);
   white-space: pre-line;
 }
 #root[data-style="ink-editorial"] #sc-kt-hook .kt-ghost { display: none; }
@@ -162,7 +161,7 @@ html, body { margin: 0; background: var(--bg); }
 #sc-kt-quote .kt-quote-mark {
   position: absolute; left: 62px; top: 560px; font-size: 260px; line-height: 1;
   /* giữ đúng alpha 0.4 cũ của accent (dấu ngoặc kép mờ, không bị audit lấy mốc thời gian) */
-  color: rgb(var(--accent-rgb, 0 255 204) / 0.4); font-family: var(--mono);
+  color: var(--accent); font-family: var(--mono);
 }
 
 /* ---------- number ---------- */

@@ -1,0 +1,34 @@
+{
+  "title": "Kit animated-lecture — bài giảng hoạt hình có nhân vật",
+  "defaultLanguage": "vi",
+  "voiceProfile": "animated-lecture",
+  "voices": { "vi": { "engine": "vieneu", "voice": "Thanh Bình", "tempo": 0.96 } },
+  "sceneTypes": ["lecture"],
+  "fonts": [
+    { "family": "Mali", "weights": [600, 700] },
+    { "family": "Be Vietnam Pro", "weights": [400, 600, 700, 800] }
+  ],
+  "review": {
+    "required": false,
+    "brandBlocklist": [],
+    "risks": [],
+    "checklist": [
+      "Nhân vật có mặt trong ≥ 80% cảnh, cử động theo lời: nháy mắt, gật, chỉ tay, bước khi đổi section.",
+      "Nét vẽ hiện theo đúng nhịp từng câu; khung hình không đứng yên quá 1 giây.",
+      "Chữ viết tay và phụ đề đọc được trên điện thoại; chừa 120px trên và 220px dưới."
+    ]
+  },
+  "base": "hyperframes-animated-lecture",
+  "skill_name": "sokinl-kit-animated-lecture",
+  "aspect": "portrait-9x16",
+  "defaultStyle": "giay-am",
+  "styles": {
+    "giay-am": {
+      "title": "Giấy ấm, mực than, một màu nhấn đỏ",
+      "for": "bài giảng 3 phút có nhân vật đứng cạnh bảng",
+      "music": "ambient 75 BPM dưới giọng"
+    }
+  },
+  "brand": { "name": "SoKinL AI", "colors": { "primary": "#d4543c", "secondary": "#1b1b1f", "accent": "#f3efe6" } },
+  "transitionTypes": ["cut", "fade"]
+}

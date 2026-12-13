@@ -1,0 +1,293 @@
+/* woodcut.css — phim tranh khắc sepia: nét đậm, mảng đen lớn, giấy có hạt, lệch in 0,5px.
+   Chỉ 2 cỡ chữ (--wc-display / --wc-body), không gradient màu, mọi chuyển động do GSAP timeline điều khiển. */
+
+:root {
+  --wc-ink: var(--ink, #2a1f16);
+  --wc-paper: var(--paper, #efe6d4);
+  /* Bộ ba rgb để suy tông phụ bằng alpha. Style FrameJam tự cấp --paper-rgb / --ink-rgb
+     (xem đầu framejam-style.css), nên tông phụ đi theo palette khi Style đổi --paper/--ink.
+     KHÔNG dùng color-mix(): Chrome serialize thành `color(srgb ...)` và hyperframes bỏ qua màu đó,
+     cổng tương phản sẽ báo "0 lỗi" giả vì phần tử biến mất khỏi danh sách đo (đo được: 36 -> 8 phần tử).
+     Alpha giữ đúng giá trị gốc, không theo số trong tên: ink-45 = 0.66. */
+  --wc-ink-rgb: var(--ink-rgb, 42 31 22);
+  --wc-paper-rgb: var(--paper-rgb, 239 230 212);
+  --wc-ink-70: rgb(var(--wc-ink-rgb) / 70%);
+  --wc-ink-45: rgb(var(--wc-ink-rgb) / 66%);
+  --wc-ink-18: rgb(var(--wc-ink-rgb) / 18%);
+  --wc-paper-60: rgb(var(--wc-paper-rgb) / 60%);
+  /* 42% -> 48%: ở 42% chữ chưa đọc tới tụt còn 2.81 trên dải caption đảo cực (dưới ngưỡng WCAG 3.0),
+     nâng lên 48% đạt ≥3.0 ở cả nền sáng và nền tối mà vẫn giữ được ý "chưa đọc tới". */
+  --wc-paper-42: rgb(var(--wc-paper-rgb) / 48%);
+  --wc-display: 80px;
+  --wc-body: 42px;
+  --wc-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='260' height='260' filter='url(%23g)' opacity='0.5'/></svg>");
+  --wc-fiber: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.012 0.03' numOctaves='2' seed='7' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='600' height='600' filter='url(%23f)' opacity='0.35'/></svg>");
+  /* hai pattern hatch: nét đen tuyền, dùng làm mask; màu nét do background-color: var(--wc-ink) tô
+     (SVG trong data URI không nhận var(), nên tách màu ra khỏi pattern). */
+  --wc-hatch: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14'><path d='M0 14 L14 0' stroke='%23000' stroke-width='1.1'/></svg>");
+  --wc-hatch-2: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='19' height='19'><path d='M0 0 L19 19' stroke='%23000' stroke-width='0.9'/></svg>");
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: var(--wc-paper);
+  color: var(--wc-ink);
+  font-family: "Playfair Display", Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background-color: var(--wc-paper);
+  background-image: var(--wc-fiber), var(--wc-grain);
+  background-size: 600px 600px, 260px 260px;
+  background-blend-mode: multiply, multiply;
+}
+
+/* ---------- khung trang ---------- */
+#wc-margin {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+#wc-margin::before {
+  content: "";
+  position: absolute;
+  left: 40px;
+  top: 150px;
+  width: 8px;
+  height: 1420px;
+  background: var(--wc-ink);
+  opacity: 0.9;
+}
+#wc-margin::after {
+  content: "";
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  top: 132px;
+  height: 3px;
+  background: var(--wc-ink);
+  opacity: 0.85;
+}
+
+#wc-progress {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1080px;
+  height: 6px;
+  background: var(--wc-ink-18);
+  z-index: 30;
+}
+#wc-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--wc-ink);
+  transform: scaleX(0);
+  transform-origin: 0% 50%;
+}
+
+/* ---------- sân khấu ---------- */
+#wc-stage { position: absolute; inset: 0; z-index: 5; }
+
+.wc-scene { position: absolute; inset: 0; }
+
+.wc-plate {
+  position: absolute;
+  left: 72px;
+  top: 210px;
+  width: 936px;
+  background: var(--wc-paper);
+  border: 4px solid var(--wc-ink);
+  box-shadow: 3px 3px 0 var(--wc-paper), 4px 4px 0 var(--wc-ink), 10px 12px 0 var(--wc-ink-18);
+  overflow: hidden;
+}
+.wc-plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.85) brightness(1.03) url(#wc-rough) blur(0.25px);
+  mix-blend-mode: multiply;
+  opacity: 0.94;
+}
+.wc-plate .wc-hatch-layer {
+  position: absolute;
+  inset: 0;
+  /* hai lớp hatch lệch góc + tan dần ở giữa: mực không phẳng đều như pattern fill.
+     Nét hatch tô bằng var(--wc-ink) qua mask để đi theo palette khi Style đổi cực màu. */
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(120% 110% at 50% 40%, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.85) 78%);
+  mask-image: radial-gradient(120% 110% at 50% 40%, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.85) 78%);
+  pointer-events: none;
+}
+.wc-plate .wc-hatch-layer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--wc-ink);
+  -webkit-mask-image: var(--wc-hatch), var(--wc-hatch-2);
+  -webkit-mask-size: 14px 14px, 19px 19px;
+  mask-image: var(--wc-hatch), var(--wc-hatch-2);
+  mask-size: 14px 14px, 19px 19px;
+}
+.wc-plate .wc-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 22px color-mix(in srgb, var(--wc-ink) 22%, transparent), inset 0 0 120px 40px color-mix(in srgb, var(--wc-ink) 35%, transparent);
+}
+.wc-plate svg.wc-rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 18px;
+  pointer-events: none;
+}
+
+.wc-title {
+  position: absolute;
+  left: 72px;
+  width: 936px;
+  top: 1264px;
+  font-size: var(--wc-display);
+  line-height: 1.06;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--wc-ink);
+  text-shadow: 0.5px 0.5px 0 var(--wc-ink-18);
+}
+.wc-title em { font-style: italic; text-transform: none; }
+
+.wc-under {
+  position: absolute;
+  left: 72px;
+  top: 1504px;
+  width: 420px;
+  height: 10px;
+}
+.wc-under path { stroke: var(--wc-ink); stroke-width: 6; fill: none; }
+
+.wc-credit {
+  position: absolute;
+  left: 96px;
+  right: 96px;
+  top: 1500px;
+  font-size: 26px;
+  line-height: 1.14;
+  color: var(--wc-ink-70);
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+}
+
+/* ---------- dải phụ đề dưới ---------- */
+/* Dải này là TẤM NỀN của khung chứ không phải mảng mực: nền đọc vai trò --surface (Style tối suy nó
+   từ biến đang giữ vai trò GIẤY) nên dải đi cùng chiều sáng/tối với trang. Trước đây nền là
+   var(--wc-ink) = var(--ink); khi áp Style tối, --ink đảo thành màu CHỮ sáng => cả dải 1080×268 thành
+   khối gần trắng giữa video tối (SURFACE-STUCK, audit v12 mục c). Không áp Style thì --surface chưa
+   tồn tại, fallback #2a1f16 đúng mực gốc => hiển thị không đổi. */
+#wc-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 268px;
+  background: var(--surface, #2a1f16);
+  /* Chữ trên dải đảo vai trò CÙNG LÚC với nền (mực <-> giấy), nếu không thì Style tối cho chữ tối
+     trên nền mực sáng / no-style cho chữ sáng trên nền mực tối đều sai một chiều. Đọc --ink để chữ
+     luôn là màu CHỮ của Style; no-style: --ink/--ink-rgb chưa có => giấy gốc #efe6d4 / 239 230 212.
+     Override cả 3 tông suy ra từ --wc-paper-rgb vì chúng đã được giải (resolve) tại :root. */
+  --wc-paper: var(--ink, #efe6d4);
+  --wc-paper-rgb: var(--ink-rgb, 239 230 212);
+  --wc-paper-60: rgb(var(--ink-rgb, 239 230 212) / 60%);
+  --wc-paper-42: rgb(var(--ink-rgb, 239 230 212) / 48%);
+  z-index: 20;
+}
+#wc-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--wc-grain);
+  background-size: 260px 260px;
+  opacity: 0.22;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+#wc-captions {
+  position: absolute;
+  left: 72px;
+  right: 72px;
+  top: 34px;
+  bottom: 24px;
+}
+.cap { position: absolute; left: 0; right: 0; top: 0; }
+.cap-box {
+  font-size: var(--wc-body);
+  line-height: 1.24;
+  letter-spacing: 0.2px;
+  color: var(--wc-paper);
+  font-family: "Be Vietnam Pro", sans-serif;
+  max-width: 936px;
+}
+.cw { color: var(--wc-paper-60); }
+.cw[data-s="on"] { color: var(--wc-paper); }
+.cw[data-s="done"] { color: var(--wc-paper); }
+
+#wc-brand {
+  position: absolute;
+  right: 72px;
+  top: 84px;
+  font-size: var(--wc-body);
+  letter-spacing: 3px;
+  color: var(--wc-ink-45);
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-weight: 600;
+  z-index: 22;
+}
+
+/* Màn mờ chuyển cảnh phủ toàn khung: phải mờ về màu TRANG (--paper), không phải mực. Bản cũ dùng
+   var(--wc-ink) nên ở Style tối nó mờ sang gần trắng (SURFACE-STUCK); no-style: --paper chưa có =>
+   fallback #2a1f16 giữ đúng mực gốc. */
+#fade {
+  position: absolute;
+  inset: 0;
+  background: var(--paper, #2a1f16);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+
+/* ---------- lớp hạt khắc phủ toàn khung: ép mọi cảnh về chất tranh khắc ---------- */
+#root::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  /* hạt khắc: nền mực + grain nhân, chỉ hiện theo nét hatch (mask) để màu đi theo --wc-ink */
+  background-color: var(--wc-ink);
+  background-image: var(--wc-grain);
+  background-size: 260px 260px;
+  background-blend-mode: multiply;
+  -webkit-mask-image: var(--wc-hatch);
+  -webkit-mask-size: 14px 14px;
+  mask-image: var(--wc-hatch);
+  mask-size: 14px 14px;
+  mix-blend-mode: multiply;
+  opacity: 0.14;
+}

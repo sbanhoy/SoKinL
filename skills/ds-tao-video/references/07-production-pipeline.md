@@ -23,10 +23,10 @@ Mục đích: quy trình 17 khâu của ReelCrew (bản bán ~3 triệu) đượ
 | 1 | Lấy nguồn từ web | 3–5 nguồn/claim, ghi link + ngày, tách facts/suy luận | agent + `references/06-product-first-ads.md` | `research.md` (mỗi dòng có nguồn) |
 | 2 | Giọng đọc tiếng Việt | TTS theo clause, chuẩn hoá −16 LUFS | `scripts/tts-vi.sh` | `out/vo.wav` + `vo.meta.json` |
 | 3 | Chép lời, mốc từng chữ | Caption 2–5 từ/cụm khớp giọng | `scripts/captions.py` (tự chạy trong tts-vi) | `out/captions.srt` + `vo.words.json` |
-| 4 | Nhạc nền | Bed 90–120 BPM, license rõ, duck dưới VO 12–18 dB | **thư viện có sẵn**: `video-lib/audio/assets/music/`, `agentvid-kits-2026-10/audio-cc0/music/` | `out/music.wav`, ghi `assets.md` |
-| 5 | Tiếng động | 3–6 SFX: whoosh/click/cut/pop, đặt đúng điểm cắt | **thư viện có sẵn**: `video-lib/audio/assets/sfx/`, `agentvid-kits-2026-10/audio-cc0/sfx/`; thiếu thì FFmpeg synth | `out/sfx/`, `assets.md` |
+| 4 | Nhạc nền | Bed 90–120 BPM, license rõ, duck dưới VO 12–18 dB | **thư viện có sẵn**: `video-lib/audio/assets/music/` | `out/music.wav`, ghi `assets.md` |
+| 5 | Tiếng động | 3–6 SFX: whoosh/click/cut/pop, đặt đúng điểm cắt | **thư viện có sẵn**: `video-lib/audio/assets/sfx/`; thiếu thì FFmpeg synth | `out/sfx/`, `assets.md` |
 | 6 | Tạo ảnh minh hoạ | Ảnh AI cho cảnh khái niệm (không dùng cho sản phẩm thật) | `gflow image t2i` (free credit) hoặc `fal-ai-media` (trả phí) | `public/images/`, ghi model + prompt |
-| 7 | Ảnh tư liệu có giấy phép | Pexels/Unsplash/Pixabay/ảnh của mình; icon thì dùng `agentvid-kits-2026-10/icon-packs/` (Simple Icons CC0) hoặc Iconify | tải tay + ghi license | `public/images/`, `assets.md` |
+| 7 | Ảnh tư liệu có giấy phép | Pexels/Unsplash/Pixabay/ảnh của mình; icon thì dùng `video-lib/icons/which-one/` (Simple Icons CC0) hoặc Iconify | tải tay + ghi license | `public/images/`, `assets.md` |
 | 8 | Bản đồ thật | Bản đồ có nguồn (OSM tile), route vẽ bằng SVG/Remotion | screenshot/OSM tile + parent SVG trong Remotion | `public/maps/`, ghi attribution |
 | 9 | Tách người khỏi video | Tách chủ thể để làm lớp parallax | `rembg` (`pipx install rembg`) hoặc chroma key; không có thì crop + gradient | `public/cutout/*.png` |
 | 10 | Hiệu ứng chuyển động | Transition ≤3 loại, 0.2–0.4s; motion từ `useCurrentFrame()` | Remotion | `src/scenes/` |
@@ -47,10 +47,10 @@ python3 ~/.claude/skills/ds-tao-video/scripts/assets-lib.py
 | Loại | Chỗ nằm | Có gì | License |
 |---|---|---|---|
 | Nhạc nền | `video-lib/audio/assets/music/` | 4 track: piano-study, lofi-focus, kids-happy, profile-intro | Pixabay Free (ghi trong `video-lib/audio/README.md`) |
-| Nhạc nền | `agentvid-kits-2026-10/audio-cc0/music/` | bed 110 BPM 65s (tự synth, tái tạo được bằng `make-music.py`) | CC0 1.0 |
+| Nhạc nền | `video-lib/audio/assets/music/` | bed 110 BPM 65s (tự synth, tái tạo được bằng `make-music.py`) | CC0 1.0 |
 | SFX | `video-lib/audio/assets/sfx/` | correct-ting, wrong-buzz, pop-flashcard, page-flip, chalk-writing, school-bell | Mixkit/Pixabay/CC0 |
-| SFX comic | `agentvid-kits-2026-10/audio-cc0/sfx/` | boom, punch, page, glitch, swing, shimmer, pop, scratch, stamp | CC0 1.0 |
-| Icon | `agentvid-kits-2026-10/icon-packs/which-one/` | 9 SVG + 10 PNG (duolingo, khanacademy, quizlet, coursera, udemy, youtube, notion, canva, googleclassroom…) | Simple Icons CC0-1.0 (có `LICENSE-MANIFEST.txt`) |
+| SFX comic | `video-lib/audio/assets/sfx/` | boom, punch, page, glitch, swing, shimmer, pop, scratch, stamp | CC0 1.0 |
+| Icon | `video-lib/icons/which-one/` | 9 SVG + 10 PNG (duolingo, khanacademy, quizlet, coursera, udemy, youtube, notion, canva, googleclassroom…) | Simple Icons CC0-1.0 (có `LICENSE-MANIFEST.txt`) |
 | Icon kho | [icon-sets.iconify.design](https://icon-sets.iconify.design) | 200k+ icon, mỗi bộ 1 license — tải thì ghi manifest | tuỳ bộ (mdi Apache-2.0, tabler MIT, simple-icons CC0) |
 | Logo/brand | `sokinl-brand/assets/` | logo-dark-bg, logo-light-bg, logo-mark, watermark | brand nhà |
 | **Nhạc tự đẻ** | `video-lib/audio/assets/forge-music/` | 6 bed 45–70s, −18 LUFS, synth numpy (lofi/tech/cinematic/comic/corporate/boom-bap) | **CC0-1.0**, deterministic |

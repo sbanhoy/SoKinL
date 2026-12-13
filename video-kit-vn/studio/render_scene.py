@@ -44,7 +44,7 @@ DEFAULT_FPS = 30
 
 def acquire_render_claim(workspace_root: Path) -> Path | None:
     """Giữ render lock để tránh đụng độ tài nguyên render song song."""
-    claim_dir = workspace_root / "agentvid-kits-2026-10/.claims/render"
+    claim_dir = workspace_root / ".claims/render"
     try:
         claim_dir.mkdir(parents=True, exist_ok=False)
         return claim_dir

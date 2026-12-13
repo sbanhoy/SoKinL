@@ -80,5 +80,5 @@ python3 video-kit-vn/demo/render.py
 
 1. **Khác biệt đường dẫn SFX giữa root và subdir:** Đã đồng bộ SFX cả ở `assets/sfx/` và `sfx/` để trang HTML ở mọi cấp thư mục đều nạp được.
 2. **Device Scale Factor trong Playwright:** Cần ép `--force-device-scale-factor=1` để ảnh chụp không bị nhân đôi kích thước trên màn hình Retina Mac.
-3. **Giữ render claim lock:** Luôn `mkdir agentvid-kits-2026-10/.claims/render` trước khi render và `rmdir` trong khối `finally` để tránh xung đột tài nguyên.
+3. **Giữ render claim lock:** Luôn `mkdir .claims/render` trước khi render và `rmdir` trong khối `finally` để tránh xung đột tài nguyên.
 4. **Kiểm soát dung lượng bộ kit:** Tự động xoá toàn bộ frame ảnh JPEG tạm sau khi FFmpeg ghép MP4 xong, giữ dung lượng thư mục < 120MB.

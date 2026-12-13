@@ -24,7 +24,6 @@ _archive
 .venv-vfx
 AGENTS.local.md
 AGENTS.md
-agentvid-kits-2026-10
 assets
 bench
 brand

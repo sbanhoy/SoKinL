@@ -36,12 +36,10 @@ LICENSE_HINTS = [
 AUDIO_DIRS = [
     ("video-lib/audio/assets/music", "music"),
     ("video-lib/audio/assets/sfx", "sfx"),
-    ("agentvid-kits-2026-10/audio-cc0/music", "music"),
-    ("agentvid-kits-2026-10/audio-cc0/sfx", "sfx"),
     ("video-lib/audio/assets/forge-music", "music"),
     ("video-lib/audio/assets/forge-sfx", "sfx"),
 ]
-ICON_DIRS = ["agentvid-kits-2026-10/icon-packs", "video-lib/icons/library"]
+ICON_DIRS = ["video-lib/icons"]
 VIDEO_DIRS = [("video-lib/broll/motion", "b-roll motion (local)"),
               ("video-lib/broll/clips", "b-roll Flow")]
 
@@ -59,7 +57,7 @@ def license_for(folder, root):
     """Quét README/license gần thư mục để gắn nhãn ngắn."""
     for cand in [folder / "catalog.json", folder / "MUSIC-LICENSE.md", folder / "NOTICE.md", folder / "README.md",
                  folder.parent / "README.md", folder.parent / "MUSIC-LICENSE.md",
-                 root / "video-lib/audio/README.md", root / "agentvid-kits-2026-10/SOKINL-AUDIO-RESOURCES.md"]:
+                 root / "video-lib/audio/README.md"]:
         if cand.exists():
             txt = cand.read_text(errors="replace")[:4000].lower()
             if "pixabay" in txt and "mixkit" in txt:

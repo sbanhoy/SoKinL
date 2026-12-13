@@ -56,7 +56,7 @@ Tool của workspace: `ROOT="/Users/luongthanhvanlong/Documents/VScode/Content C
 
 ```bash
 # pack sẵn cho "Which One" ứng dụng học tập (9 app, trắng, nền trong suốt 512px, license CC0)
-mkdir -p assets/icons && cp "$ROOT/agentvid-kits-2026-10/icon-packs/which-one/"simple-icons-*.png assets/icons/
+mkdir -p assets/icons && cp "$ROOT/video-lib/icons/which-one/"simple-icons-*.png assets/icons/
 # app khác: tìm rồi tải theo màu brand
 bash "$ROOT/tools/agentvid-icons.sh" search "<tên app>" --limit 8
 bash "$ROOT/tools/agentvid-icons.sh" get simple-icons:<slug> \

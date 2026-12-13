@@ -1,5 +1,0 @@
-[
-  { "sfx": "whoosh", "scene": "s01-cover", "at": 0.1, "vol": 0.4 },
-  { "sfx": "impact", "beat": 12, "vol": 0.55 },
-  { "sfx": "click", "scene": "s02-agent", "at": 1.2, "vol": 0.35 }
-]

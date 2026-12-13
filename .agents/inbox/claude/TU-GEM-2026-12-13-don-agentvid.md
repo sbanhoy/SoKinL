@@ -1,0 +1,1 @@
+ĐÃ DỌN agentvid-kits-2026-10 → _archive/agentvid-kits-2026-10 (theo lệnh anh Long): đã chép audio CC0 + icon which-one sang video-lib/, cập nhật skills/ds-tao-video, sokinl-kit-option-compare, video-kit-vn, gsap-gate và tools/root-allow.txt; root-lint (55 mục), skill-sync (79 skill), gate-lock (9/9) đều XANH, chờ chỉ huy commit.

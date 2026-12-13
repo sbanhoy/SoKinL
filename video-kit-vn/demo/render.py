@@ -6,7 +6,7 @@ CHROME = "/Users/luongthanhvanlong/Library/Caches/ms-playwright/chromium_headles
 DEMO_DIR = os.path.dirname(os.path.abspath(__file__))
 KIT_DIR = os.path.dirname(DEMO_DIR)
 WORKSPACE = os.path.dirname(KIT_DIR)
-CLAIM_DIR = os.path.join(WORKSPACE, "agentvid-kits-2026-10/.claims/render")
+CLAIM_DIR = os.path.join(WORKSPACE, ".claims/render")
 MUSIC_PATH = os.path.join(WORKSPACE, "music-lib/moods/tech-hype.mp3")
 
 def free_port():

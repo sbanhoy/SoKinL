@@ -1,10 +1,10 @@
 ---
 name: sokinl-kit-profile-intro
-description: "Playbook làm video showreel giới thiệu cá nhân 30–45 s khổ ngang 16:9 bằng kit profile-intro (engine agentvid-motion-profile-intro-16x9): trích xuất website chính chủ, nhịp drop tên trên beat nhạc, chặng đường sự nghiệp, stat slams, tường 60 ảnh, triết lý, gate A/B/C và đóng gói out/. Dùng cho founder, chuyên gia, diễn giả, tác giả."
+description: "Playbook làm video showreel giới thiệu cá nhân 30–45 s khổ ngang 16:9 bằng kit profile-intro (engine sokinl-motion-profile-intro-16x9): trích xuất website chính chủ, nhịp drop tên trên beat nhạc, chặng đường sự nghiệp, stat slams, tường 60 ảnh, triết lý, gate A/B/C và đóng gói out/. Dùng cho founder, chuyên gia, diễn giả, tác giả."
 metadata:
   version: 1.1.0
   kitId: profile-intro
-  engine: agentvid-motion-profile-intro-16x9
+  engine: sokinl-motion-profile-intro-16x9
   brandDefault: "SoKinL AI"
   output: "1920x1080 @30fps · 30–45 s · music only"
   tags: profile-intro, showreel, personal-brand, founder, speaker, 16x9
@@ -12,7 +12,7 @@ metadata:
 
 # Profile Intro — Showreel cá nhân 16:9 (`profile-intro`)
 
-> 1 video = 1 nhân vật = 1 website chính chủ. Engine nằm tại: `$HOME/.claude/skills/agentvid-motion-profile-intro-16x9/`.
+> 1 video = 1 nhân vật = 1 website chính chủ. Engine nằm tại: `$HOME/.claude/skills/sokinl-motion-profile-intro-16x9/`.
 
 ## 1. Khi nào dùng — và khi nào KHÔNG
 - **Dùng khi:** Cần làm video showreel giới thiệu một cá nhân (founder, chuyên gia, diễn giả, tác giả) khổ ngang 16:9 (1920×1080) từ website chính chủ của họ; chỉ dùng nhạc nền (music-only), không voice, không SRT; có ảnh chân dung và số liệu sự nghiệp minh bạch.
@@ -31,9 +31,9 @@ metadata:
 - Nhịp: hook cô đọng 1 câu → tên bùng nổ đúng drop nhạc → mốc sự nghiệp → stat slams → huy hiệu sự kiện → tường 60 ảnh (wall pull-back) → quỹ đạo hệ sinh thái → triết lý.
 
 ## 4. Pipeline
-Chạy từ thư mục dự án (sử dụng engine `agentvid-motion-profile-intro-16x9`):
+Chạy từ thư mục dự án (sử dụng engine `sokinl-motion-profile-intro-16x9`):
 ```bash
-node $HOME/.claude/skills/agentvid-motion-profile-intro-16x9/scripts/new-project.mjs projects/motion/<slug>
+node $HOME/.claude/skills/sokinl-motion-profile-intro-16x9/scripts/new-project.mjs projects/motion/<slug>
 node scripts/extract-profile.mjs <url>
 node scripts/review-profile.mjs
 node scripts/build-profile.mjs

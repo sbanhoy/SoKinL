@@ -71,7 +71,7 @@ export function respell(text, table) {
 }
 
 /**
- * The machine-wide pronunciation dictionary: ~/.agentvid/pronounce.json (or $AGENTVID_HOME), { "ACME": "ác mi" }.
+ * The machine-wide pronunciation dictionary: ~/.sokinl/pronounce.json (or $AGENTVID_HOME), { "ACME": "ác mi" }.
  * It lives outside any skill, so words you teach the voice once (a brand, an acronym) apply to every motion project on
  * this computer and are never packaged or sold with a skill. {} when missing or unreadable.
  */

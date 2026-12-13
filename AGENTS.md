@@ -61,7 +61,7 @@ Như §6.
 ## 9. Phối hợp
 
 - Trước khi ghi: `bash tools/scope-claim.sh claim <thư-mục>`; `BỊ GIỮ` thì dừng.
-- **Tầng đóng băng** (`agentvid-motion-*`, `sokinl-brand/`, bộ kiểm): không cài lại, không sửa; chỉ mở khi scope trống, không ai render. `sokinl-ai/**` một agent ghi (`map/luat/vung-cam.md` §3).
+- **Tầng đóng băng** (`sokinl-motion-*`, `sokinl-brand/`, bộ kiểm): không cài lại, không sửa; chỉ mở khi scope trống, không ai render. `sokinl-ai/**` một agent ghi (`map/luat/vung-cam.md` §3).
 - Không render song song; chồng chỉ khi `tools/core/render-lock.sh status` trống. **Review ≠ author.**
 - **Tái dùng trước khi sinh mới (anh duyệt 13/12/2026):** đọc `assets/INDEX.md`; tài nguyên đã nghiệm thu thì copy vào `assets/reusable/` và ghi 1 dòng vào bảng.
 

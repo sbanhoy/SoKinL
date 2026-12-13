@@ -5,7 +5,7 @@
                                             # without any API key
   python scripts/setup-vieneu.py --check    # exit 0 when ready, 1 when not
 
-Makes <AGENTVID_HOME or ~/.agentvid>/vieneu-env (Python 3.12 via `uv`) and installs `vieneu`.
+Makes <AGENTVID_HOME or ~/.sokinl>/vieneu-env (Python 3.12 via `uv`) and installs `vieneu`.
 First run: ~2-5 min, ~1.1 GB (the model downloads on the test read). CPU only, no API key.
 The AgentVid explainer skills share the same env, so it may already exist.
 onnxruntime is pinned below 1.23: newer builds broke fresh installs (VieNeu/Kokoro fail to load).
@@ -17,7 +17,7 @@ import subprocess
 import sys
 import re
 
-HOME = pathlib.Path(os.environ.get("AGENTVID_HOME", pathlib.Path.home() / ".agentvid"))
+HOME = pathlib.Path(os.environ.get("AGENTVID_HOME", pathlib.Path.home() / ".sokinl"))
 ENV = HOME / "vieneu-env"
 PY = ENV / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
 ONNX_PIN = "onnxruntime<1.23"

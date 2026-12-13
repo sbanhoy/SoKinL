@@ -29,7 +29,7 @@ Tên link = `name:` trong frontmatter (vd. `skills/minimal-talking-head/` → `d
 - Không bao giờ xoá: bản bị thay chuyển vào `~/.agents/skill-archive/skill-sync-<giờ>/`.
 
 ## Ngoài kho (cố ý)
-- `agentvid-motion-*`, `sokinl-brand`: tầng đóng băng (§9), giữ nguyên ở `~/.claude/skills`.
+- `sokinl-motion-*`, `sokinl-brand`: tầng đóng băng (§9), giữ nguyên ở `~/.claude/skills`.
 - `impeccable`: skill hãng có file chạy nhị phân, là máy của bộ kiểm §14.4; giữ ở `~/.agents/skills/impeccable`.
 - `tools/skill-tiers.py` (HOT/LIBRARY) vẫn chạy được: nó chỉ chuyển link, kho không đổi.
 

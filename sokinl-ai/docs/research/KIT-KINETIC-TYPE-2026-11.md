@@ -49,7 +49,7 @@ Bằng chứng DSH tự đo (không lấy lời worker), nguồn `~/.claude/skil
 
 | Điểm khác | Trạng thái kiểm | Ghi chú |
 |---|---|---|
-| 6 động tác chữ `lead-word-zoom-assemble` · `flying-words` · `type-assembly-moves` · `countdown-arc-scatter` · `marker-underline-title` · `word-relay-geometry` | ✓ **có thật, duy nhất** — grep trong `agentvid-motion-tech-brief-9x16` = 0 hit, không kit nào khác có | Đây là **năng lực mới thật**: thư viện động tác chữ |
+| 6 động tác chữ `lead-word-zoom-assemble` · `flying-words` · `type-assembly-moves` · `countdown-arc-scatter` · `marker-underline-title` · `word-relay-geometry` | ✓ **có thật, duy nhất** — grep trong `sokinl-motion-tech-brief-9x16` = 0 hit, không kit nào khác có | Đây là **năng lực mới thật**: thư viện động tác chữ |
 | Engine sync beat grid + SFX hit | ✗ **KHÔNG mới** — `tech-brief` đã có `scripts/fit-beat-grid.py`, `compose-synth-music.mjs`, `build-timeline.mjs`, `cues.json` SFX | Bỏ claim này khỏi Luật tách |
 | Music-only, không voice | ✗ **KHÔNG mới** — `tech-brief` đã có `theme.json narration:"none"` + test `scripts/tests/music-only-mode.test.mjs` | Bỏ claim này |
 | Bộ script | ✗ **giống 100%** (`comm` diff = rỗng) | Khác biệt nằm ở `template/scenes` + `template/motion` + `theme.json`, không ở engine |
@@ -59,7 +59,7 @@ Bằng chứng DSH tự đo (không lấy lời worker), nguồn `~/.claude/skil
 - Cần **chữ là nhân vật chính** với 6 động tác trên, 10–25s, 0 ảnh, 0 sơ đồ → `kinetic-type`.
 - Không dùng `kinetic-type` cho nội dung cần dựng sơ đồ logic — nó không có scene diagram.
 
-**Chặn trước G3 (phải chốt):** tồn tại **2 engine cùng slot 23** — `agentvid-motion-kinetic-type-9x16`
+**Chặn trước G3 (phải chốt):** tồn tại **2 engine cùng slot 23** — `sokinl-motion-kinetic-type-9x16`
 (Remotion, 22 card shotcraft, style ink-editorial/neon-signal/kinetic-brutal, music-only) và
-`agentvid-motion-tech-type-9x16` (HyperFrames kế thừa tech-brief, style night-teal/grid-whiteboard/paper-type).
+`sokinl-motion-tech-type-9x16` (HyperFrames kế thừa tech-brief, style night-teal/grid-whiteboard/paper-type).
 Doc này đang tả style của bản **kinetic-type-9x16**, còn handoff ghi engine `tech-type-9x16`. Chọn 1 trước khi render mẫu, engine còn lại đóng băng/archive.

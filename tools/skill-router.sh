@@ -75,7 +75,7 @@ for kind, root in ROOTS:
         name = (m.group(1) if m else os.path.basename(os.path.dirname(f))).strip().strip('"\'')
         m = re.search(r'^description:\s*(.+?)(?=\n[a-z-]+:|\n---)', t, re.S | re.M)
         desc = re.sub(r'\s+', ' ', m.group(1)).strip() if m else ''
-        k_eff = 'pb' if re.match(r'^(agentvid-motion-|sokinl-kit-|explainer-)', name) else kind
+        k_eff = 'pb' if re.match(r'^(sokinl-motion-|sokinl-kit-|explainer-)', name) else kind
         cur = SK.get(name)
         rank = {'hot': 0, 'pb': 1, 'lib': 2, 'arc': 3}
         if cur is None or rank[k_eff] < rank[cur[2]] or (rank[k_eff] == rank[cur[2]] and len(desc) > len(cur[1])):

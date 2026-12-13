@@ -8,12 +8,12 @@
 
 6 engine kit có nguồn gốc từ **AgentVid** (đã mua/tải bản quyền sử dụng, white-label brand SoKinL AI ngày 2026-10-23):
 
-- `agentvid-motion-farm-market-9x16` v1.3.0
-- `agentvid-motion-tech-brief-9x16` v1.0.1
-- `agentvid-motion-comic-hype-9x16` v1.3.0
-- `agentvid-motion-option-compare-basic-9x16` v1.1.0
+- `sokinl-motion-farm-market-9x16` v1.3.0
+- `sokinl-motion-tech-brief-9x16` v1.0.1
+- `sokinl-motion-comic-hype-9x16` v1.3.0
+- `sokinl-motion-option-compare-basic-9x16` v1.1.0
 - `explainer-ai-for-business-music` v1.1.0
-- `agentvid-motion-product-promo-9x16` v1.1.0 (thêm 2026-10-23)
+- `sokinl-motion-product-promo-9x16` v1.1.0 (thêm 2026-10-23)
 
 Theo license gốc (xem `explainer-ai-for-business-music/LICENSE.txt` và `*/licenses/`):
 

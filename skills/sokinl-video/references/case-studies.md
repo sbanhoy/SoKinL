@@ -11,7 +11,7 @@
 | | Video A — Comic hype | Video B — Explainer | Video C — Option compare |
 |---|---|---|---|
 | Project | `comic-hype-free-music-sfx-9x16/` | `explainer-ai-music-license-9x16/` | `option-compare-music-sources-9x16/` |
-| Kit | `agentvid-motion-comic-hype-9x16` | `explainer-ai-for-business-music` | `agentvid-motion-option-compare-basic-9x16` |
+| Kit | `sokinl-motion-comic-hype-9x16` | `explainer-ai-for-business-music` | `sokinl-motion-option-compare-basic-9x16` |
 | Chủ đề | 9 kho nhạc & SFX miễn phí | AI agent thay bạn tìm nhạc + kiểm license | Pixabay/Mixkit/YT Audio/Freesound — chọn kho nào |
 | Thời lượng | 41.500 s | 82.300 s | 50.200 s |
 | Spec | 1080×1920 30fps H.264/AAC 48k stereo | như trái | như trái |

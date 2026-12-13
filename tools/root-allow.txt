@@ -40,7 +40,6 @@ map
 music-lib
 NOW.md
 out
-projects
 qc-lead
 scripts
 skills

@@ -5,8 +5,8 @@ Mỗi giọng: một câu nhãn do VieNeu "Hải Đăng" đọc ("Mai Anh, cho t
 của chính giọng đó. Thứ tự: các giọng ĐANG ĐƯỢC GÁN cho loại video trước, phần còn lại sau.
 
 Dùng (phải chạy bằng python của venv VieNeu):
-  ~/.agentvid/vieneu-env/bin/python tools/voice-reel.py            # -> out/voice-samples/nghe-thu-25-giong.mp3
-  ~/.agentvid/vieneu-env/bin/python tools/voice-reel.py --out /tmp/x.mp3
+  ~/.sokinl/vieneu-env/bin/python tools/voice-reel.py            # -> out/voice-samples/nghe-thu-25-giong.mp3
+  ~/.sokinl/vieneu-env/bin/python tools/voice-reel.py --out /tmp/x.mp3
 """
 import json
 import subprocess
@@ -17,7 +17,7 @@ from pathlib import Path
 WS = Path(__file__).resolve().parent.parent
 SAMPLES = WS / "out" / "voice-samples"
 VOICE_MAP = Path.home() / ".claude/skills/ds-tao-video/scripts/voice-map.json"
-CATALOG = Path.home() / ".claude/skills/agentvid-motion-tech-brief-9x16/scripts/lib/vieneu-voices.json"
+CATALOG = Path.home() / ".claude/skills/sokinl-motion-tech-brief-9x16/scripts/lib/vieneu-voices.json"
 LABEL_VOICE = "Hải Đăng"
 SR = 48000
 GAP = 0.45

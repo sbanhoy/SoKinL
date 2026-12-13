@@ -69,7 +69,7 @@ Hai kit này chưa đọc lớp token Style (`--paper` / `--ink` / `--accent`) n
 
 | kit | loại | lý do | ngày | ai quyết |
 |---|---|---|---|---|
-| `property` (`~/.claude/skills/agentvid-property-9x16`) | HM#1 thiếu | Template JSON-driven (`template/project.json` + ảnh), **không có** tệp theme/token; renderer `tools/map-video` không đọc theme nên đổi Style không đổi màu | 2026-11-08 | chờ anh Long cho lệnh |
+| `property` (`~/.claude/skills/sokinl-property-9x16`) | HM#1 thiếu | Template JSON-driven (`template/project.json` + ảnh), **không có** tệp theme/token; renderer `tools/map-video` không đọc theme nên đổi Style không đổi màu | 2026-11-08 | chờ anh Long cho lệnh |
 | `review` (`~/.claude/skills/sokinl-house-review-9x16`) | HM#1 thiếu | Template JSON-driven (`template/project.json`, `map.json`, `map-spokes.json`, `sokinl-kit.json` = `{"kit":"review"}`), **không có** tệp theme/token; renderer `tools/house-review/build.mjs` không có tham chiếu `theme` | 2026-11-08 | chờ anh Long cho lệnh |
 
 Cả hai nằm trong **tầng đóng băng** `~/.claude/skills/**`, theo `AGENTS.md` §9 thì không được sửa khi chưa có lệnh của anh Long.
@@ -78,7 +78,7 @@ Cả hai nằm trong **tầng đóng băng** `~/.claude/skills/**`, theo `AGENTS
 Task ghi "có `data/theme.json` nhưng renderer chưa đọc". Kiểm tra thực tế ngày 2026-11-08: **không có** `theme.json` trong hai thư mục đó; chúng chỉ có `template/` và `assets/`. Vì vậy nợ thật lớn hơn một bước: phải **tạo** lớp token trước rồi mới nối renderer.
 
 **Điều kiện để gỡ ngoại lệ**
-1. Anh Long cho lệnh động vào tầng đóng băng `~/.claude/skills/agentvid-property-9x16` và `sokinl-house-review-9x16`.
+1. Anh Long cho lệnh động vào tầng đóng băng `~/.claude/skills/sokinl-property-9x16` và `sokinl-house-review-9x16`.
 2. Thêm `theme.json` (hoặc `data/theme.json`) khai `paper` / `ink` / `accent` + bản `*-rgb` cho từng kit.
 3. Sửa `tools/map-video` và `tools/house-review/build.mjs` đọc token đó thay vì màu cứng; giữ mặc định cũ khi thiếu theme để không vỡ video đã giao.
 4. Chạy lại HM#1 và cập nhật `docs/KIT-CSS-VARS-REPORT.json` (bản 07/11 bị audit ghi là rác: `root` trỏ sai, `tokens.values is not a function`).

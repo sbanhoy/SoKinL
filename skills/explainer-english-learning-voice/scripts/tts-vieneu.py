@@ -7,8 +7,8 @@ Same output as tts-elevenlabs.py, so sync-narration.py works unchanged:
   python tts-vieneu.py --text "Xin chào" --out test.mp3            # smoke test
   python tts-vieneu.py --list-voices
 
-Needs setup-voice.py once (makes ~/.agentvid/vieneu-env); this script re-runs itself with that env's Python.
-Voice: --voice, else ~/.agentvid/voice.json "voice", else the theme preset (theme.json "voice.vi"), else Thanh Bình.
+Needs setup-voice.py once (makes ~/.sokinl/vieneu-env); this script re-runs itself with that env's Python.
+Voice: --voice, else ~/.sokinl/voice.json "voice", else the theme preset (theme.json "voice.vi"), else Thanh Bình.
 {English} pieces inside a vo: read by Kokoro (theme "voice.en": {"engine": "kokoro", "voice": "am_michael"}),
 otherwise by the Vietnamese voice. Re-runs only re-voice sections whose text (or voice) changed.
 VieNeu returns no word timings, so they are estimated: text is cut at punctuation, the pauses found by ffmpeg

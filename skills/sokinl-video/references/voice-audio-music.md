@@ -2,13 +2,13 @@
 
 ## 1. Voice (VieNeu local, free)
 
-- Engine: `vieneu`, env `~/.agentvid/vieneu-env/bin/python` (setup một lần: `python <SKILL>/scripts/setup-vieneu.py [--align]`).
+- Engine: `vieneu`, env `~/.sokinl/vieneu-env/bin/python` (setup một lần: `python <SKILL>/scripts/setup-vieneu.py [--align]`).
 - Preset theo vùng (`node <SKILL>/scripts/new-project.mjs --list-voices`):
   - Bắc: Thanh Bình, Hải Đăng, Thiện Minh, Thiền Tâm Đức, Minh Đức / nữ: Ngọc Huyền, Trúc Ly, Mai Anh, Ngọc Linh, Đoan Trang.
   - Trung: Quang Sơn / Ngọc Trân.
   - Nam: Thái Sơn, Minh Triết, Đức Trí, Adam / Thùy Dung, Thục Đoan, Mỹ Duyên, Kim Thanh.
 - Chọn giọng theo format: comic hype → nam năng lượng (`Thanh Bình`); option-compare/tech → `Hải Đăng`; farm → nữ ấm (`Ngọc Huyền`); explainer → không voice.
-- `~/.agentvid/voice.json` có thể set default; flag `--voice`/`--region` trong `new-project.mjs` thắng file.
+- `~/.sokinl/voice.json` có thể set default; flag `--voice`/`--region` trong `new-project.mjs` thắng file.
 - **Một take cho cả script.** Không voice từng scene/không chạy song song. Script dài quá giới hạn 1 call của engine → rút; `--allow-multi-take` chỉ khi user yêu cầu bản dài.
 - Ước lượng độ dài: tiếng Việt ~2.7–3.2 từ/s (VieNeu ~4.5 âm tiết/s ở estimate của explainer). Comic video 40–45 s ≈ 120–140 từ; option-compare ≤190 âm tiết cho video ≤52 s; explainer 70–90 s theo ngân sách text trên màn hình.
 
@@ -37,8 +37,8 @@ Nguyên tắc license: chỉ dùng nhạc/SFX có license rõ ràng; ghi `MUSIC-
 
 ```bash
 cd "<project>"
-$HOME/.agentvid/py/bin/python3 ~/.claude/skills/sokinl-video/scripts/make-cc0-music.py --only music
-$HOME/.agentvid/py/bin/python3 ~/.claude/skills/sokinl-video/scripts/make-cc0-music.py --only sfx
+$HOME/.sokinl/py/bin/python3 ~/.claude/skills/sokinl-video/scripts/make-cc0-music.py --only music
+$HOME/.sokinl/py/bin/python3 ~/.claude/skills/sokinl-video/scripts/make-cc0-music.py --only sfx
 # hoặc copy output đã có sẵn từ một project trước
 ```
 

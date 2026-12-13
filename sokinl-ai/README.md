@@ -58,10 +58,10 @@ Yêu cầu môi trường (app có tab **Môi trường** tự kiểm tra + gợ
 
 - Node 20+, FFmpeg + ffprobe, ImageMagick 7 (`magick`)
 - `npx --yes hyperframes@0.8.75` (lần đầu tự tải Chromium)
-- Python pipeline: `~/.agentvid/py` có numpy/scipy/pillow
-- Voice local: `~/.agentvid/vieneu-env` (`python <skill>/scripts/setup-vieneu.py --align`)
+- Python pipeline: `~/.sokinl/py` có numpy/scipy/pillow
+- Voice local: `~/.sokinl/vieneu-env` (`python <skill>/scripts/setup-vieneu.py --align`)
 - Hai skill trong `~/.claude/skills/`:
-  `agentvid-motion-farm-market-9x16`, `agentvid-motion-tech-brief-9x16`
+  `sokinl-motion-farm-market-9x16`, `sokinl-motion-tech-brief-9x16`
 - API key **không bắt buộc**: VieNeu + synth music CC0 chạy 100% local; có `SONIOX_API_KEY` thì align chuẩn hơn.
 
 ## Tính năng

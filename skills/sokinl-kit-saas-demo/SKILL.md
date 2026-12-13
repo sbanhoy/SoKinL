@@ -1,11 +1,11 @@
 ---
 name: sokinl-kit-saas-demo
-description: "Playbook sản xuất video demo sản phẩm SaaS & ứng dụng web thực tế 20–40s bằng kit saas-demo (engine agentvid-motion-saas-demo-9x16): xuất đồng thời 9:16 dọc (TikTok/Reels) và 16:9 ngang (YouTube/Landing), 1080x1920 & 1920x1080 @30fps; 3 style ink-press / studio-dark / signal-light; pipeline chụp trang thực tế scripts/capture-pages.mjs có kiểm soát quyền và che PII; kế thừa 10 shot cards từ video-shotcraft; kiểm tra review gate A/B/C, render proof 2 tỉ lệ và đóng gói out/. Dùng cho các ứng dụng web, startup SaaS, dashboard quản trị, công cụ indie hacker và app launch."
+description: "Playbook sản xuất video demo sản phẩm SaaS & ứng dụng web thực tế 20–40s bằng kit saas-demo (engine sokinl-motion-saas-demo-9x16): xuất đồng thời 9:16 dọc (TikTok/Reels) và 16:9 ngang (YouTube/Landing), 1080x1920 & 1920x1080 @30fps; 3 style ink-press / studio-dark / signal-light; pipeline chụp trang thực tế scripts/capture-pages.mjs có kiểm soát quyền và che PII; kế thừa 10 shot cards từ video-shotcraft; kiểm tra review gate A/B/C, render proof 2 tỉ lệ và đóng gói out/. Dùng cho các ứng dụng web, startup SaaS, dashboard quản trị, công cụ indie hacker và app launch."
 metadata:
   version: 1.0.0
   created: 2026-11-01
   kitId: saas-demo
-  engine: agentvid-motion-saas-demo-9x16
+  engine: sokinl-motion-saas-demo-9x16
   brandDefault: "SoKinL AI"
   output: "1080x1920 hoặc 1920x1080 @30fps · 20–40 s"
   tags: saas-demo, web-app, landing, product-demo, 9x16, 16x9, remotion, shotcraft
@@ -14,7 +14,7 @@ metadata:
 # SaaS Demo — Video Giới Thiệu Web & Ứng Dụng SaaS (9:16 & 16:9)
 
 > 1 video = 1 web-app = 1 style = 1 kit.
-> `SK="$HOME/.claude/skills/agentvid-motion-saas-demo-9x16"`.
+> `SK="$HOME/.claude/skills/sokinl-motion-saas-demo-9x16"`.
 > Khác với `app-teardown` (bung linh kiện phần cứng) và `product-promo` (lookbook bán lẻ vật lý), kit **`saas-demo`** là kit duy nhất chuyên biệt để **trình diễn luồng sử dụng, tính năng thực tế và giá trị nghiệp vụ của phần mềm web/app** từ chính giao diện người dùng thật.
 
 ---

@@ -13,4 +13,4 @@
 - Nếu thêm nhạc: đặt file vào `assets/audio/`, khai trong `data/<id>.json` (`"music": {"file": "...", "gainDb": -22}`), và ghi vào file này: tên track · tác giả · license · URL · ngày tải. Chỉ dùng CC0/CC-BY có ghi công hoặc nhạc đã mua.
 
 ## Giọng đọc
-- VieNeu-TTS chạy local (`~/.agentvid/vieneu-env`), giọng "Thiện Minh" — dùng nội bộ, không tái phân phối model.
+- VieNeu-TTS chạy local (`~/.sokinl/vieneu-env`), giọng "Thiện Minh" — dùng nội bộ, không tái phân phối model.

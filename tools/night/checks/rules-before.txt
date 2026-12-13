@@ -47,7 +47,7 @@ Mỗi dòng dưới đây là chỗ sai không sửa được hậu quả, nên 
 - Cập nhật `learnings.md` sau mỗi dự án: điều gì hiệu quả, lỗi render, asset tái dùng.
 1. Đúng ý người dùng.
 - **Trước khi ghi một thư mục:** `bash tools/scope-claim.sh claim <thư-mục>` (§13.3). Tick và DSH trực ca cũng vậy; tick giữ khoá render (anh duyệt plan 26/11/2026).
-- **6 kit video** nằm ở `~/.claude/skills/agentvid-motion-*` (gồm `product-promo`) + `explainer-ai-for-business-music`; brand chuẩn SoKinL AI ở `sokinl-brand/` (đã white-label 2026-10-23). Tầng này **đóng băng**: không cài lại kit, không sửa khi agent khác đang render.
+- **6 kit video** nằm ở `~/.claude/skills/sokinl-motion-*` (gồm `product-promo`) + `explainer-ai-for-business-music`; brand chuẩn SoKinL AI ở `sokinl-brand/` (đã white-label 2026-10-23). Tầng này **đóng băng**: không cài lại kit, không sửa khi agent khác đang render.
 - **`sokinl-ai/**` (studio) chỉ một agent được ghi. Mỗi thư mục video thuộc về agent tạo ra nó.
 - **Không render/ffmpeg/HyperFrames song song toàn máy.** Xem và dọn khoá render: `bash tools/core/render-lock.sh status|reap`.
 - **Giao việc:** tạo `.agents/tasks/<id>.md` từ `.agents/task-template.md` (meta `risk`, `approved_by`, `write_scope`, `qc=`, `muc_tieu_cha=<ID mốc trong map/kenh/lo-trinh.md>`), chạy `~/claude-bridge/run-task.sh <id>` detached, rồi `~/claude-bridge/verify-task.sh <id>`.

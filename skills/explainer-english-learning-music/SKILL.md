@@ -28,7 +28,7 @@ in `script.json`; scripts do the rest.
 
 ## Requirements
 Node 18+ (`npx hyperframes`), ffmpeg, Python 3.10+ (standard library only). No voice, no API key needed. Optional:
-`KEY4U_API_KEY` in `~/.agentvid/keys.env` (one `KEY=VALUE` per line, never commit or print it) for new art or Suno music.
+`KEY4U_API_KEY` in `~/.sokinl/keys.env` (one `KEY=VALUE` per line, never commit or print it) for new art or Suno music.
 This is the music-only edition; the `-voice` edition adds a free local narrator and karaoke captions.
 
 ## Hard rules

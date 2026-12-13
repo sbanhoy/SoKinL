@@ -1,4 +1,4 @@
-// Which voice a new project starts with: the theme's voice for the language < the user's ~/.agentvid/voice.json
+// Which voice a new project starts with: the theme's voice for the language < the user's ~/.sokinl/voice.json
 // (shared with the explainer skills) < new-project flags --engine= --voice= --region=bac|trung|nam.
 // voice.json: {"engine": "vieneu", "voice": "Thùy Dung"} (applies to Vietnamese, the explainer format) or per language
 // {"vi": {"engine": "vieneu", "voice": "Thùy Dung"}, "en": {"engine": "gemini", "voice": "Puck"}}.
@@ -10,7 +10,7 @@ const defined = (o) => Object.fromEntries(Object.entries(o || {}).filter(([, v])
 export const PROJECT_VOICE_ENGINES = ["gemini", "elevenlabs", "soniox", "vieneu"];
 export const VIENEU_REGIONS = ["bac", "trung", "nam"];
 
-/** ~/.agentvid/voice.json (or $AGENTVID_HOME), {} when missing or unreadable. */
+/** ~/.sokinl/voice.json (or $AGENTVID_HOME), {} when missing or unreadable. */
 export function readVoicePrefs() {
   const file = join(agentvidHome(), "voice.json");
   try {
@@ -35,7 +35,7 @@ export function resolveProjectVoice({ themeVoice, prefs = {}, language, flags = 
   const flat = language === "vi" && themeVoice.engine === "vieneu" ? { voice: prefs.voice } : {};
   const pref = defined(prefs[language] ?? flat);
   const want = { ...pref, ...defined({ engine: flags.engine, voice: flags.voice }) };
-  const from = flags.engine || flags.voice ? "flags" : Object.keys(pref).length ? "~/.agentvid/voice.json" : "theme";
+  const from = flags.engine || flags.voice ? "flags" : Object.keys(pref).length ? "~/.sokinl/voice.json" : "theme";
   // another engine: the theme's model / style / tempo belong to its own engine, start from that engine's defaults
   let voice = want.engine && want.engine !== themeVoice.engine ? { engine: want.engine, tempo: 1.0, ...want } : { ...themeVoice, ...want };
   if (!PROJECT_VOICE_ENGINES.includes(voice.engine))

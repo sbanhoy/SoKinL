@@ -47,7 +47,7 @@
 
 | Điểm khác | Trạng thái kiểm (nguồn `~/.claude/skills/`) |
 |---|---|
-| `scripts/capture-pages.mjs` — Playwright mở **URL ngoài** (`page.goto(targetUrl)`) | ✓ duy nhất toàn bộ kit: grep `goto(` trong `agentvid-motion-*/scripts/*.mjs` chỉ hit file này. `tech-brief` chỉ có `lib/headless-browser.mjs` để chụp **stage của chính nó**, không ra Internet. |
+| `scripts/capture-pages.mjs` — Playwright mở **URL ngoài** (`page.goto(targetUrl)`) | ✓ duy nhất toàn bộ kit: grep `goto(` trong `sokinl-motion-*/scripts/*.mjs` chỉ hit file này. `tech-brief` chỉ có `lib/headless-browser.mjs` để chụp **stage của chính nó**, không ra Internet. |
 | Chặn quyền trước khi chụp: `permission ∈ {owner, public-demo, licensed}`, sai → `[SECURITY ERROR]` exit | ✓ có thật, dòng 101–125 |
 | Xuất 2 tỷ lệ (9:16 + 16:9) từ cùng bộ capture | ✓ có `aspect.json` + `aspect-wide.json` |
 | So với `product-promo` (#07) | ✓ khác: UI phẳng/CSS depth ≠ packshot tách nền sản phẩm vật lý |

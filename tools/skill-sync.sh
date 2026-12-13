@@ -8,7 +8,7 @@
 #   ~/.agents/skills/<name>        CHỈ khi đã có bản trùng tên ở đó: thay bản sao cũ bằng link (khử hai nguồn)
 # Sinh: skills/SKILLS.md (tên · mô tả 1 dòng · ai dùng · đường) cho Gem đọc đầu phiếu.
 # Không bao giờ xoá: cái bị thay được CHUYỂN vào ~/.agents/skill-archive/skill-sync-<ts>/<đích>/<name>.
-# Cấm vào kho: tầng đóng băng `agentvid-motion-*`, `sokinl-brand*` (§9).
+# Cấm vào kho: tầng đóng băng `sokinl-motion-*`, `sokinl-brand*` (§9).
 #
 # Dùng:
 #   bash tools/skill-sync.sh                 # đồng bộ (idempotent) + sinh SKILLS.md
@@ -33,7 +33,7 @@ T_AGENTS = os.path.join(HOME, ".agents/skills")
 ARCHIVE = os.path.join(HOME, ".agents/skill-archive", "skill-sync-" + time.strftime("%Y%m%d-%H%M%S"))
 SKILLS_MD = os.path.join(KHO, "SKILLS.md")
 AI_DUNG = os.path.join(KHO, ".ai-dung.tsv")
-DENY_PREFIX = ("agentvid-motion-", "sokinl-brand")
+DENY_PREFIX = ("sokinl-motion-", "sokinl-brand")
 
 dry = "--dry" in args
 mode = "sync"
@@ -104,7 +104,7 @@ def render_md(skills):
         "Nguồn duy nhất: `skills/<thư-mục>/SKILL.md` trong repo. Claude (chỉ huy, Team, Pro) và DSH (command-code) thấy qua link;",
         "**Gem: đầu mỗi phiếu đọc bảng này, cần skill nào thì mở `SKILL.md` theo cột «đường»** (đọc, làm theo; không sửa skill).",
         "Cài skill mới: thả thư mục vào `skills/` rồi chạy `bash tools/skill-sync.sh`. Luật: `map/cong-cu/kho-skill.md`.",
-        "Không có trong kho (cố ý): tầng đóng băng `agentvid-motion-*` (§9).",
+        "Không có trong kho (cố ý): tầng đóng băng `sokinl-motion-*` (§9).",
         "",
         f"Tổng: {len(skills)} skill.",
         "",

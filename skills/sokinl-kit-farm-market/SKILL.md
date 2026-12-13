@@ -1,10 +1,10 @@
 ---
 name: sokinl-kit-farm-market
-description: "Playbook làm video bán nông sản/đặc sản 25–45 s bằng kit farm-market (engine agentvid-motion-farm-market-9x16): ingest ảnh/clip điện thoại của người bán, brief + facts, script/storyboard, voice VieNeu 1 take, nhạc có license, gate A/B/C, render + đóng gói out/. Dùng khi cần 'video bán nông sản', 'video đặc sản nhà vườn', 'làm video từ ảnh và clip quay điện thoại', 'video quà biếu', 'video OCOP'."
+description: "Playbook làm video bán nông sản/đặc sản 25–45 s bằng kit farm-market (engine sokinl-motion-farm-market-9x16): ingest ảnh/clip điện thoại của người bán, brief + facts, script/storyboard, voice VieNeu 1 take, nhạc có license, gate A/B/C, render + đóng gói out/. Dùng khi cần 'video bán nông sản', 'video đặc sản nhà vườn', 'làm video từ ảnh và clip quay điện thoại', 'video quà biếu', 'video OCOP'."
 metadata:
   version: 1.0.0
   kitId: farm
-  engine: agentvid-motion-farm-market-9x16
+  engine: sokinl-motion-farm-market-9x16
   brandDefault: "SoKinL AI"
   output: "1080x1920 @30fps · 25–45 s"
   tags: farm, nong-san, dac-san, seller, 9x16, vieNeu
@@ -13,7 +13,7 @@ metadata:
 # Farm market — bán 1 sản phẩm từ chất liệu thật của người bán
 
 > 1 video = 1 sản phẩm = 1 kit. Router + luật chung: `~/.claude/skills/sokinl-video/SKILL.md`.
-> `SK="$HOME/.claude/skills/agentvid-motion-farm-market-9x16"` · `SKV="$HOME/.claude/skills/sokinl-video"`.
+> `SK="$HOME/.claude/skills/sokinl-motion-farm-market-9x16"` · `SKV="$HOME/.claude/skills/sokinl-video"`.
 
 ## Đường Hypit (engine 2 — tuỳ chọn, không thay engine gốc)
 
@@ -34,11 +34,11 @@ cần transition mượt thì giữ engine gốc. Đọc trước: `~/.claude/sk
 ## 2. Engine & môi trường
 
 ```bash
-SK="$HOME/.claude/skills/agentvid-motion-farm-market-9x16"
+SK="$HOME/.claude/skills/sokinl-motion-farm-market-9x16"
 node "$SK/scripts/new-project.mjs" --list-voices            # danh sách giọng VieNeu
 node -v && ffmpeg -version | head -1 && magick -version | head -1
 npx --yes hyperframes@0.8.75 --version                       # pin 0.8.75
-$HOME/.agentvid/py/bin/python3 -c "import numpy, scipy, PIL; print('ok')"
+$HOME/.sokinl/py/bin/python3 -c "import numpy, scipy, PIL; print('ok')"
 ```
 
 ## 3. Look & giới hạn

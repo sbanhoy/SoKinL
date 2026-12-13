@@ -1,10 +1,10 @@
 ---
 name: sokinl-kit-comic-hype
-description: "Playbook làm video comic hype 20–60 s bằng kit comic-halftone (engine agentvid-motion-comic-hype-9x16): cover → stats → POWER #01..#0x → statement rơi đúng drop → outro; voice VieNeu 1 take; nhạc CC0 110 BPM + 9 SFX tự soạn; gate A/B/C; render + đóng gói. Dùng khi cần 'comic hype', 'video ra mắt sản phẩm/tính năng', 'kho tài nguyên', 'video 9:16 năng lượng cao', 'reels launch'."
+description: "Playbook làm video comic hype 20–60 s bằng kit comic-halftone (engine sokinl-motion-comic-hype-9x16): cover → stats → POWER #01..#0x → statement rơi đúng drop → outro; voice VieNeu 1 take; nhạc CC0 110 BPM + 9 SFX tự soạn; gate A/B/C; render + đóng gói. Dùng khi cần 'comic hype', 'video ra mắt sản phẩm/tính năng', 'kho tài nguyên', 'video 9:16 năng lượng cao', 'reels launch'."
 metadata:
   version: 1.0.0
   kitId: comic
-  engine: agentvid-motion-comic-hype-9x16
+  engine: sokinl-motion-comic-hype-9x16
   brandDefault: "SoKinL AI"
   output: "1080x1920 @30fps · 20–60 s"
   tags: comic, hype, launch, 9x16, halftone, cc0-audio
@@ -13,7 +13,7 @@ metadata:
 # Comic hype — hype 1 thông điệp bằng ngôn ngữ truyện tranh
 
 > 1 video = 1 thông điệp = 1 kit. Router + luật chung: `~/.claude/skills/sokinl-video/SKILL.md`.
-> `SK="$HOME/.claude/skills/agentvid-motion-comic-hype-9x16"` · `SKV="$HOME/.claude/skills/sokinl-video"`.
+> `SK="$HOME/.claude/skills/sokinl-motion-comic-hype-9x16"` · `SKV="$HOME/.claude/skills/sokinl-video"`.
 
 ## Đường Hypit (engine 2 — tuỳ chọn, không thay engine gốc)
 
@@ -46,10 +46,10 @@ python3 tools/beat-sync/beatcut.py assets/audio/music/bgm-raw.mp3 --fps 30 --min
 ## 2. Engine & môi trường
 
 ```bash
-SK="$HOME/.claude/skills/agentvid-motion-comic-hype-9x16"
+SK="$HOME/.claude/skills/sokinl-motion-comic-hype-9x16"
 node "$SK/scripts/new-project.mjs" --list-voices
 npx --yes hyperframes@0.8.75 --version
-$HOME/.agentvid/py/bin/python3 -c "import numpy, scipy, PIL; print('ok')"
+$HOME/.sokinl/py/bin/python3 -c "import numpy, scipy, PIL; print('ok')"
 ```
 
 ## 3. Look & giới hạn
@@ -74,8 +74,8 @@ node scripts/align-voiceover.mjs                   # mỗi scene ≥85%
 # 3. NHẠC: kit KHÔNG kèm audio. Hai đường:
 #   (a) không key → tự soạn CC0 110 BPM + 9 SFX (khuyến nghị, deterministic):
 cd assets/audio
-$HOME/.agentvid/py/bin/python3 "$SKV/scripts/make-cc0-music.py" --only music
-$HOME/.agentvid/py/bin/python3 "$SKV/scripts/make-cc0-music.py" --only sfx
+$HOME/.sokinl/py/bin/python3 "$SKV/scripts/make-cc0-music.py" --only music
+$HOME/.sokinl/py/bin/python3 "$SKV/scripts/make-cc0-music.py" --only sfx
 cd ../..
 #   (b) có GEMINI/ELEVENLABS/multix → node scripts/generate-sfx-and-music.mjs all
 #   (c) track có license → đặt assets/audio/music/bgm-raw.mp3 + MUSIC-LICENSE.md

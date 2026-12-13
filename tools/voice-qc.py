@@ -19,7 +19,7 @@ import numpy as np
 
 WS = Path(__file__).resolve().parent.parent
 SAMPLES = WS / "out" / "voice-samples"
-CATALOG = Path.home() / ".claude/skills/agentvid-motion-tech-brief-9x16/scripts/lib/vieneu-voices.json"
+CATALOG = Path.home() / ".claude/skills/sokinl-motion-tech-brief-9x16/scripts/lib/vieneu-voices.json"
 VOICE_MAP = Path.home() / ".claude/skills/ds-tao-video/scripts/voice-map.json"
 SR = 16000
 # cả 25 mẫu đọc CÙNG một câu (đã kiểm bằng whisper) -> độ dài/thời gian nói là tốc độ đọc so sánh được

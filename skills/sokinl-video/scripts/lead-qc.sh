@@ -93,10 +93,10 @@ qc_gates() {
     [ -d "$p" ] || continue
     echo "-- $(basename "$p")"
     if [ -f "$p/scripts/review-gate.py" ]; then
-      ( cd "$p" && export PATH="$HOME/.agentvid/py/bin:$PATH" && python3 scripts/review-gate.py status --project . 2>&1 | tail -3 )
+      ( cd "$p" && export PATH="$HOME/.sokinl/py/bin:$PATH" && python3 scripts/review-gate.py status --project . 2>&1 | tail -3 )
     elif [ -f "$p/script.json" ] && { [ -f "$p/theme.js" ] || [ -f "$p/data/theme.json" ]; }; then
       # explainer project: template không có scripts/ → dùng script trong skill dir
-      ( export PATH="$HOME/.agentvid/py/bin:$PATH" && python3 "$HOME/.claude/skills/explainer-ai-for-business-music/scripts/review-gate.py" status --project "$p" 2>&1 | tail -3 )
+      ( export PATH="$HOME/.sokinl/py/bin:$PATH" && python3 "$HOME/.claude/skills/explainer-ai-for-business-music/scripts/review-gate.py" status --project "$p" 2>&1 | tail -3 )
     else
       echo "  (chưa có gate script — bỏ qua)"
     fi

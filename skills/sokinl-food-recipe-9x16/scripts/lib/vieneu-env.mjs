@@ -4,7 +4,7 @@ import { existsSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
-export const agentvidHome = () => process.env.AGENTVID_HOME || join(homedir(), ".agentvid");
+export const agentvidHome = () => process.env.AGENTVID_HOME || join(homedir(), ".sokinl");
 
 export function vieneuPython() {
   const env = join(agentvidHome(), "vieneu-env");

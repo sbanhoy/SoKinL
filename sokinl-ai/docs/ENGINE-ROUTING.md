@@ -18,7 +18,7 @@ Lý do anh nêu (đúng với trải nghiệm thật): Remotion mượt ở cả
 
 Bằng chứng cấu hình trong repo:
 
-1. **Khung hình trung gian là JPEG** — `agentvid-motion-kinetic-type-9x16/template/remotion.config.ts`
+1. **Khung hình trung gian là JPEG** — `sokinl-motion-kinetic-type-9x16/template/remotion.config.ts`
    đặt `Config.setVideoImageFormat('jpeg')`. JPEG 4:2:0 làm **mép chữ màu** (cam trên kem, xanh trên teal)
    bị nhoè/viền bẩn, và nền phẳng bị ringing — đúng những cảnh "chữ to, ít chuyển động" là thấy rõ nhất.
    HyperFrames render bằng `hyperframes render -q high` (`scripts/render-and-verify.mjs`).

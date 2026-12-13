@@ -116,7 +116,7 @@ Cả 4 thông số bị bỏ; model thay bằng câu chung ("lực căng ổn đ
 
 ## 3. Bài toán 3 — Audio-First Sync thật (TTS + syncAudioDurations)
 
-Nguồn: kết quả Bài 1 (option-compare, 4 cảnh). Project scaffold thật từ skill `agentvid-motion-option-compare-basic-9x16`, TTS thật bằng VieNeu (`--per-scene`).
+Nguồn: kết quả Bài 1 (option-compare, 4 cảnh). Project scaffold thật từ skill `sokinl-motion-option-compare-basic-9x16`, TTS thật bằng VieNeu (`--per-scene`).
 
 | scene_id | số từ | file `.wav` | thời lượng `.wav` (s) | `audioDuration` | `sceneDuration` | `duration` storyboard sau sync |
 |---|---|---|---|---|---|---|

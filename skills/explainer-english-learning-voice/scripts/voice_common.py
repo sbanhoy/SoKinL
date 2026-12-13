@@ -1,6 +1,6 @@
 """Shared helpers for the narration scripts (Python stdlib only, importable from any Python).
 
-- Where local voice files live: ~/.agentvid (override with AGENTVID_HOME)
+- Where local voice files live: ~/.sokinl (override with AGENTVID_HOME)
     vieneu-env/        Python 3.12 env with VieNeu-TTS (+ kokoro-onnx for English), made by setup-voice.py
     models/kokoro/     Kokoro English model files (only for skills whose theme reads English lines)
     voice.json         the user's own choice: {"engine": "vieneu", "voice": "Thanh Bình"} (optional keys)
@@ -16,7 +16,7 @@ import re
 import subprocess
 import sys
 
-HOME = pathlib.Path(os.environ.get("AGENTVID_HOME") or pathlib.Path.home() / ".agentvid")
+HOME = pathlib.Path(os.environ.get("AGENTVID_HOME") or pathlib.Path.home() / ".sokinl")
 VIENEU_ENV = HOME / "vieneu-env"
 VOICE_JSON = HOME / "voice.json"
 KOKORO_DIR = HOME / "models" / "kokoro"
@@ -61,7 +61,7 @@ def voice_preset(project=None):
 
 def estimate_engine(engine=None, project=None):
     """Engine to estimate narration length with. A theme whose narrator is a paid ElevenLabs voice tells the agent to
-    run tts.py --engine elevenlabs, so without an explicit engine the estimate follows the theme, not ~/.agentvid/voice.json."""
+    run tts.py --engine elevenlabs, so without an explicit engine the estimate follows the theme, not ~/.sokinl/voice.json."""
     if engine:
         return engine
     preset = voice_preset(project).get("engine")
@@ -69,7 +69,7 @@ def estimate_engine(engine=None, project=None):
 
 
 def voice_settings(engine=None, project=None):
-    """Skill theme preset <- <project>/voice.json (written by use-theme.py) <- ~/.agentvid/voice.json <- explicit engine.
+    """Skill theme preset <- <project>/voice.json (written by use-theme.py) <- ~/.sokinl/voice.json <- explicit engine.
     Returns {engine, vi, en{engine, voice}, wps}."""
     s = json.loads(json.dumps(DEFAULT_VOICE))
     preset = voice_preset(project)
@@ -93,7 +93,7 @@ def voice_settings(engine=None, project=None):
 
 
 def load_key(name):
-    """API key from the env var, else ~/.agentvid/keys.env, $VIDEO_SKILL_KEYS_FILE, or the older key files. Never printed."""
+    """API key from the env var, else ~/.sokinl/keys.env, $VIDEO_SKILL_KEYS_FILE, or the older key files. Never printed."""
     if os.environ.get(name):
         return os.environ[name]
     candidates = [HOME / "keys.env", os.environ.get("VIDEO_SKILL_KEYS_FILE"),

@@ -23,9 +23,9 @@ SFX (sfx/*.mp3): scratch 0.7, punch 0.6, boom 1.8, page 0.6, glitch 1.0,
 swing 0.8, shimmer 1.4, pop 0.5, stamp 0.5 seconds.
 
 Usage (from this directory):
-    $HOME/.agentvid/py/bin/python3 make-music.py              # music + all 9 SFX
-    $HOME/.agentvid/py/bin/python3 make-music.py --only music
-    $HOME/.agentvid/py/bin/python3 make-music.py --only sfx
+    $HOME/.sokinl/py/bin/python3 make-music.py              # music + all 9 SFX
+    $HOME/.sokinl/py/bin/python3 make-music.py --only music
+    $HOME/.sokinl/py/bin/python3 make-music.py --only sfx
 
 Outputs are written to music/ and sfx/ (32-bit float intermediates in .build/).
 Every random draw comes from a seeded numpy Generator, so repeated runs are

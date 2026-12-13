@@ -7,7 +7,7 @@ ZIP="${1:-}"
 NAME="${2:-}"
 if [ -z "$ZIP" ] || [ ! -f "$ZIP" ]; then
   echo "usage: bash install-kit.sh <kit.zip> [skill-name]" >&2
-  echo "ví dụ: bash install-kit.sh ~/Downloads/agentvid-motion-xxx.zip" >&2
+  echo "ví dụ: bash install-kit.sh ~/Downloads/sokinl-motion-xxx.zip" >&2
   exit 1
 fi
 

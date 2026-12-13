@@ -11,7 +11,7 @@ Two modes:
 Pronunciation: Vietnamese narration is respelled before it is sent (voice_common.spoken: acronyms and brand names from the theme's and
 the project's "pronounce" tables, e.g. COD -> "xi ô đi"); the captions and timings.json keep the written word, once.
 Optional paid engine (the default is the free local voice, tts-vieneu.py). Run it through tts.py --engine elevenlabs.
-Key: ELEVENLABS_API_KEY env var, else ~/.agentvid/keys.env, $VIDEO_SKILL_KEYS_FILE, ~/.claude/image-api-keys.env,
+Key: ELEVENLABS_API_KEY env var, else ~/.sokinl/keys.env, $VIDEO_SKILL_KEYS_FILE, ~/.claude/image-api-keys.env,
 ~/.codex/video-keys.env (KEY=VALUE lines). Never printed.
 Voice: --voice or ELEVENLABS_VOICE_ID (a voice id from your own ElevenLabs "My Voices"; a library voice must be added
 to your account first). Bilingual lines: English wrapped in braces inside a vo, e.g. "Hãy nói: {I agree with you.}", is

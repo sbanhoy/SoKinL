@@ -25,15 +25,15 @@ Skill này **chỉ route + giữ tài nguyên dùng chung**. Quy trình chi ti�
 
 | Kit | Playbook | Engine (kit gốc, path) | Dài | Voice | Audio |
 |---|---|---|---|---|---|
-| Farm market | `sokinl-kit-farm-market` | `~/.claude/skills/agentvid-motion-farm-market-9x16` | 25–45 s | VieNeu VI (Ngọc Huyền) | nhạc có license |
-| Tech brief | `sokinl-kit-tech-brief` | `~/.claude/skills/agentvid-motion-tech-brief-9x16` | 60–240 s | VieNeu VI (Hải Đăng) | synth bed CC0 |
-| Comic hype | `sokinl-kit-comic-hype` | `~/.claude/skills/agentvid-motion-comic-hype-9x16` | 20–60 s | VieNeu VI (Thanh Bình) | CC0 110 BPM + 9 SFX |
-| Option compare | `sokinl-kit-option-compare` | `~/.claude/skills/agentvid-motion-option-compare-basic-9x16` | 40–56 s | VieNeu VI (Hải Đăng) | bed 116 BPM bundled |
+| Farm market | `sokinl-kit-farm-market` | `~/.claude/skills/sokinl-motion-farm-market-9x16` | 25–45 s | VieNeu VI (Ngọc Huyền) | nhạc có license |
+| Tech brief | `sokinl-kit-tech-brief` | `~/.claude/skills/sokinl-motion-tech-brief-9x16` | 60–240 s | VieNeu VI (Hải Đăng) | synth bed CC0 |
+| Comic hype | `sokinl-kit-comic-hype` | `~/.claude/skills/sokinl-motion-comic-hype-9x16` | 20–60 s | VieNeu VI (Thanh Bình) | CC0 110 BPM + 9 SFX |
+| Option compare | `sokinl-kit-option-compare` | `~/.claude/skills/sokinl-motion-option-compare-basic-9x16` | 40–56 s | VieNeu VI (Hải Đăng) | bed 116 BPM bundled |
 | Explainer AI | `sokinl-kit-explainer` | `~/.claude/skills/explainer-ai-for-business-music` | 60–90 s | **không voice** | bed bundled |
-| Product promo | `sokinl-kit-product-promo` | `~/.claude/skills/agentvid-motion-product-promo-9x16` | 15–25 s | **không voice** | bed bundled music-only |
-| Profile intro (16:9) | *chưa tách — đọc `SKILL.md` của kit* | `~/.claude/skills/agentvid-motion-profile-intro-16x9` | 30–45 s (+15 s teaser dọc) | **không voice** | bed bundled music-only |
+| Product promo | `sokinl-kit-product-promo` | `~/.claude/skills/sokinl-motion-product-promo-9x16` | 15–25 s | **không voice** | bed bundled music-only |
+| Profile intro (16:9) | *chưa tách — đọc `SKILL.md` của kit* | `~/.claude/skills/sokinl-motion-profile-intro-16x9` | 30–45 s (+15 s teaser dọc) | **không voice** | bed bundled music-only |
 | English learning (9:16) | *chưa tách — đọc `SKILL.md` của kit* | `~/.claude/skills/explainer-english-learning-voice` | 60–90 s | **không voice** | bed bundled music-only |
-| Big canvas mind map | `sokinl-kit-big-canvas` | `~/.claude/skills/agentvid-motion-big-canvas-mindmap-9x16` | 90–180 s | VieNeu VI (Hải Đăng) | lo-fi bed xếp theo beat grid |
+| Big canvas mind map | `sokinl-kit-big-canvas` | `~/.claude/skills/sokinl-motion-big-canvas-mindmap-9x16` | 90–180 s | VieNeu VI (Hải Đăng) | lo-fi bed xếp theo beat grid |
 | Life problem (giải thích vấn đề cuộc sống) | `sokinl-kit-life-problem` | `~/.claude/skills/sokinl-kit-life-problem` | 40–70 s | VieNeu VI (Thiện Minh) | không nhạc mặc định |
 
 ## 2. Intent → kit (không xoay kit)

@@ -3,7 +3,7 @@
 Nguồn duy nhất: `skills/<thư-mục>/SKILL.md` trong repo. Claude (chỉ huy, Team, Pro) và DSH (command-code) thấy qua link;
 **Gem: đầu mỗi phiếu đọc bảng này, cần skill nào thì mở `SKILL.md` theo cột «đường»** (đọc, làm theo; không sửa skill).
 Cài skill mới: thả thư mục vào `skills/` rồi chạy `bash tools/skill-sync.sh`. Luật: `map/cong-cu/kho-skill.md`.
-Không có trong kho (cố ý): tầng đóng băng `agentvid-motion-*` (§9).
+Không có trong kho (cố ý): tầng đóng băng `sokinl-motion-*` (§9).
 
 Tổng: 79 skill.
 
@@ -58,22 +58,22 @@ Tổng: 79 skill.
 | `sokinl-food-recipe-9x16` | SoKinL AI motion skill: turn ONE dish into a 18–45 s vertical (1080x1920) recipe video in 3 steps with exact quantities and timings. 7 scenes: hero -… | cả 4 | `skills/sokinl-food-recipe-9x16/SKILL.md` |
 | `sokinl-house-review-9x16` | Kit video 9:16 dài 30-40 giây review một dự án hoặc căn nhà cụ thể: hook, bản đồ neon tuyến thật kèm km/phút, số liệu, tiện ích, giá và tỷ suất. Bố c… | cả 4 | `skills/sokinl-house-review-9x16/SKILL.md` |
 | `sokinl-kids-story-9x16` | SoKinL AI motion skill: turn ONE children's fable or folk tale into a 60–180 s vertical (1080x1920) storybook video in 7 scenes: hook-character (0–3s… | cả 4 | `skills/sokinl-kids-story-9x16/SKILL.md` |
-| `sokinl-kit-app-teardown` | Playbook làm video bung máy thiết bị / sản phẩm công nghệ 20–30 s bằng kit app-teardown (engine agentvid-motion-app-teardown-9x16): video 9:16 dọc, 1… | cả 4 | `skills/sokinl-kit-app-teardown/SKILL.md` |
-| `sokinl-kit-big-canvas` | Playbook cho kit Big Canvas Mind Map (90–180 s) dùng engine agentvid-motion-big-canvas-mindmap-9x16. Một video = một chủ đề, một bản đồ tư duy lớn, v… | cả 4 | `skills/sokinl-kit-big-canvas/SKILL.md` |
-| `sokinl-kit-comic-hype` | Playbook làm video comic hype 20–60 s bằng kit comic-halftone (engine agentvid-motion-comic-hype-9x16): cover → stats → POWER #01..#0x → statement rơ… | cả 4 | `skills/sokinl-kit-comic-hype/SKILL.md` |
+| `sokinl-kit-app-teardown` | Playbook làm video bung máy thiết bị / sản phẩm công nghệ 20–30 s bằng kit app-teardown (engine sokinl-motion-app-teardown-9x16): video 9:16 dọc, 108… | cả 4 | `skills/sokinl-kit-app-teardown/SKILL.md` |
+| `sokinl-kit-big-canvas` | Playbook cho kit Big Canvas Mind Map (90–180 s) dùng engine sokinl-motion-big-canvas-mindmap-9x16. Một video = một chủ đề, một bản đồ tư duy lớn, voi… | cả 4 | `skills/sokinl-kit-big-canvas/SKILL.md` |
+| `sokinl-kit-comic-hype` | Playbook làm video comic hype 20–60 s bằng kit comic-halftone (engine sokinl-motion-comic-hype-9x16): cover → stats → POWER #01..#0x → statement rơi… | cả 4 | `skills/sokinl-kit-comic-hype/SKILL.md` |
 | `sokinl-kit-english-learning` | Playbook làm video dạy tiếng Anh 60–90 s bằng kit english-learning (engine explainer-english-learning-voice): 2–3 lỗi sai phổ biến người Việt hay gặp… | cả 4 | `skills/sokinl-kit-english-learning/SKILL.md` |
 | `sokinl-kit-explainer` | Playbook làm video explainer AI 60–90 s (music-only, không voice/caption) bằng kit explainer (engine explainer-ai-for-business-music): quy trình tay… | cả 4 | `skills/sokinl-kit-explainer/SKILL.md` |
-| `sokinl-kit-farm-market` | Playbook làm video bán nông sản/đặc sản 25–45 s bằng kit farm-market (engine agentvid-motion-farm-market-9x16): ingest ảnh/clip điện thoại của người… | cả 4 | `skills/sokinl-kit-farm-market/SKILL.md` |
+| `sokinl-kit-farm-market` | Playbook làm video bán nông sản/đặc sản 25–45 s bằng kit farm-market (engine sokinl-motion-farm-market-9x16): ingest ảnh/clip điện thoại của người bá… | cả 4 | `skills/sokinl-kit-farm-market/SKILL.md` |
 | `sokinl-kit-footage-bum` | Playbook làm video 9:16 từ footage tự quay 45–60 s bằng kit footage-bum (engine video-kit-vn/studio): bóc băng whisper word_timestamps, cắt bỏ đoạn t… | cả 4 | `skills/sokinl-kit-footage-bum/SKILL.md` |
-| `sokinl-kit-kinetic-type` | Playbook làm video chữ động 10–25 s bằng kit kinetic-type (engine agentvid-motion-tech-type-9x16): video 9:16 dọc, 1080x1920 @30fps, music-only — khô… | cả 4 | `skills/sokinl-kit-kinetic-type/SKILL.md` |
+| `sokinl-kit-kinetic-type` | Playbook làm video chữ động 10–25 s bằng kit kinetic-type (engine sokinl-motion-tech-type-9x16): video 9:16 dọc, 1080x1920 @30fps, music-only — không… | cả 4 | `skills/sokinl-kit-kinetic-type/SKILL.md` |
 | `sokinl-kit-life-problem` | Kit video 9:16 dài 40-70 giây giải thích một vấn đề ai cũng gặp nhưng ít ai hiểu cơ chế (hạ tầng, quy hoạch, tiền, phí, giấy tờ, dịch vụ công) bằng b… | cả 4 | `skills/sokinl-kit-life-problem/SKILL.md` |
-| `sokinl-kit-option-compare` | Playbook làm video option compare 40–56 s bằng kit option-compare Basic (engine agentvid-motion-option-compare-basic-9x16): 3–4 lựa chọn dễ lẫn → địn… | cả 4 | `skills/sokinl-kit-option-compare/SKILL.md` |
-| `sokinl-kit-product-promo` | Playbook làm video quảng cáo sản phẩm 15–25 s bằng kit product-promo (engine agentvid-motion-product-promo-9x16): một shop + 1–6 sản phẩm vật lý, mus… | cả 4 | `skills/sokinl-kit-product-promo/SKILL.md` |
-| `sokinl-kit-profile-intro` | Playbook làm video showreel giới thiệu cá nhân 30–45 s khổ ngang 16:9 bằng kit profile-intro (engine agentvid-motion-profile-intro-16x9): trích xuất… | cả 4 | `skills/sokinl-kit-profile-intro/SKILL.md` |
-| `sokinl-kit-property` | Playbook làm video vị trí bất động sản 20–40 s bằng kit property (engine tools/map-video và template agentvid-property-9x16): ảnh dự án kết hợp bản đ… | cả 4 | `skills/sokinl-kit-property/SKILL.md` |
+| `sokinl-kit-option-compare` | Playbook làm video option compare 40–56 s bằng kit option-compare Basic (engine sokinl-motion-option-compare-basic-9x16): 3–4 lựa chọn dễ lẫn → định… | cả 4 | `skills/sokinl-kit-option-compare/SKILL.md` |
+| `sokinl-kit-product-promo` | Playbook làm video quảng cáo sản phẩm 15–25 s bằng kit product-promo (engine sokinl-motion-product-promo-9x16): một shop + 1–6 sản phẩm vật lý, music… | cả 4 | `skills/sokinl-kit-product-promo/SKILL.md` |
+| `sokinl-kit-profile-intro` | Playbook làm video showreel giới thiệu cá nhân 30–45 s khổ ngang 16:9 bằng kit profile-intro (engine sokinl-motion-profile-intro-16x9): trích xuất we… | cả 4 | `skills/sokinl-kit-profile-intro/SKILL.md` |
+| `sokinl-kit-property` | Playbook làm video vị trí bất động sản 20–40 s bằng kit property (engine tools/map-video và template sokinl-property-9x16): ảnh dự án kết hợp bản đồ… | cả 4 | `skills/sokinl-kit-property/SKILL.md` |
 | `sokinl-kit-review` | Playbook làm video review bất động sản 25–40 s bằng kit review (engine tools/house-review và template sokinl-house-review-9x16): phong cách báo chí e… | cả 4 | `skills/sokinl-kit-review/SKILL.md` |
-| `sokinl-kit-saas-demo` | Playbook sản xuất video demo sản phẩm SaaS & ứng dụng web thực tế 20–40s bằng kit saas-demo (engine agentvid-motion-saas-demo-9x16): xuất đồng thời 9… | cả 4 | `skills/sokinl-kit-saas-demo/SKILL.md` |
-| `sokinl-kit-tech-brief` | Playbook làm video tech brief 60–240 s bằng kit tech-brief (engine agentvid-motion-tech-brief-9x16): 1 tin/chủ đề công nghệ trên bảng vẽ dần, facts +… | cả 4 | `skills/sokinl-kit-tech-brief/SKILL.md` |
+| `sokinl-kit-saas-demo` | Playbook sản xuất video demo sản phẩm SaaS & ứng dụng web thực tế 20–40s bằng kit saas-demo (engine sokinl-motion-saas-demo-9x16): xuất đồng thời 9:1… | cả 4 | `skills/sokinl-kit-saas-demo/SKILL.md` |
+| `sokinl-kit-tech-brief` | Playbook làm video tech brief 60–240 s bằng kit tech-brief (engine sokinl-motion-tech-brief-9x16): 1 tin/chủ đề công nghệ trên bảng vẽ dần, facts + n… | cả 4 | `skills/sokinl-kit-tech-brief/SKILL.md` |
 | `sokinl-map-9x16` | Video bản đồ tuyến 9:16 (look dark-neon) từ danh sách ga/điểm dừng — bản đồ tối không nhãn, tuyến neon vẽ dần, nhãn ga, HUD GA/KM/PHÚT, hook ảnh AI c… | cả 4 | `skills/sokinl-map-9x16/SKILL.md` |
 | `sokinl-video` | Router dây chuyền video SoKinL AI: 10 kit độc lập — farm-market, tech-brief, comic-hype, option-compare, explainer, product-promo, profile-intro (16:… | cả 4 | `skills/sokinl-video/SKILL.md` |
 | `subagent-driven-development` | Use when executing implementation plans with independent tasks in the current session | cả 4 | `skills/subagent-driven-development/SKILL.md` |

@@ -44,7 +44,7 @@ function localWords(file, language, text) {
 Template explainer không copy scripts. Gọi script từ skill dir + `--project`:
 ```bash
 SK="$HOME/.claude/skills/explainer-ai-for-business-music"
-export PATH="$HOME/.agentvid/py/bin:$PATH"      # review-ui cần Pillow
+export PATH="$HOME/.sokinl/py/bin:$PATH"      # review-ui cần Pillow
 python3 "$SK/scripts/validate-script.py" --project "<proj>" --target 70-85
 python3 "$SK/scripts/sync-narration.py" --project "<proj>"
 python3 "$SK/scripts/review-script.py" --project "<proj>"
@@ -98,5 +98,5 @@ Kit music-only loudnorm bed về I≈−17, render không thêm gain. **Quyết 
 | `text_occluded` / `content_overlap` khi check | chỉ chấp nhận entrance có `data-layout-allow-overlap`; còn lại là lỗi layout → rút chữ/đổi vị trí |
 | `npx` treo do mạng | kiểm tra cache `~/.npm/_npx`; chạy lại; pin version thay vì latest |
 | Tiếng Việt qua heredoc bị lỗi dấu | ghi text qua file bằng editor/write tool, không nhồi tiếng Việt vào `bash -c`/heredoc |
-| Python thiếu Pillow/numpy | dùng `$HOME/.agentvid/py/bin/python3`, không dùng python3 hệ thống |
+| Python thiếu Pillow/numpy | dùng `$HOME/.sokinl/py/bin/python3`, không dùng python3 hệ thống |
 | Stamp bị từ chối vì report cũ/stale | re-run gate script sau lần sửa cuối, rồi stamp lại |

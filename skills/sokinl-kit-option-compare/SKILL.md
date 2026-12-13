@@ -1,10 +1,10 @@
 ---
 name: sokinl-kit-option-compare
-description: "Playbook làm video option compare 40–56 s bằng kit option-compare Basic (engine agentvid-motion-option-compare-basic-9x16): 3–4 lựa chọn dễ lẫn → định nghĩa + giới hạn → bảng pick → focus option cuối 'chỉ khi…' → rule of thumb; voice VieNeu 1 take; bed 116 BPM bundled; gate A/B/C; render + đóng gói. Dùng khi cần 'video so sánh 4 thứ dễ nhầm', 'chọn cái nào', 'X vs Y vs Z', 'nên dùng công cụ nào'."
+description: "Playbook làm video option compare 40–56 s bằng kit option-compare Basic (engine sokinl-motion-option-compare-basic-9x16): 3–4 lựa chọn dễ lẫn → định nghĩa + giới hạn → bảng pick → focus option cuối 'chỉ khi…' → rule of thumb; voice VieNeu 1 take; bed 116 BPM bundled; gate A/B/C; render + đóng gói. Dùng khi cần 'video so sánh 4 thứ dễ nhầm', 'chọn cái nào', 'X vs Y vs Z', 'nên dùng công cụ nào'."
 metadata:
   version: 1.1.0
   kitId: option-compare
-  engine: agentvid-motion-option-compare-basic-9x16
+  engine: sokinl-motion-option-compare-basic-9x16
   brandDefault: "SoKinL AI"
   output: "1080x1920 @30fps · 40–56 s"
   tags: option-compare, so-sanh, chon-cai-nao, 9x16, crt
@@ -13,7 +13,7 @@ metadata:
 # Option compare — 3–4 lựa chọn dễ lẫn, chốt "chọn cái nào"
 
 > 1 video = 1 trục so sánh = 1 kit. Router + luật chung: `~/.claude/skills/sokinl-video/SKILL.md`.
-> `SK="$HOME/.claude/skills/agentvid-motion-option-compare-basic-9x16"` · `SKV="$HOME/.claude/skills/sokinl-video"`.
+> `SK="$HOME/.claude/skills/sokinl-motion-option-compare-basic-9x16"` · `SKV="$HOME/.claude/skills/sokinl-video"`.
 
 ## Đường Hypit (engine 2 — tuỳ chọn, không thay engine gốc)
 
@@ -34,10 +34,10 @@ cần transition mượt thì giữ engine gốc. Đọc trước: `~/.claude/sk
 ## 2. Engine & môi trường
 
 ```bash
-SK="$HOME/.claude/skills/agentvid-motion-option-compare-basic-9x16"
+SK="$HOME/.claude/skills/sokinl-motion-option-compare-basic-9x16"
 node "$SK/scripts/new-project.mjs" --list-voices
 node -v && ffmpeg -version | head -1
-$HOME/.agentvid/py/bin/python3 -c "import numpy, scipy, PIL; print('ok')"
+$HOME/.sokinl/py/bin/python3 -c "import numpy, scipy, PIL; print('ok')"
 ```
 
 ## 3. Look & giới hạn

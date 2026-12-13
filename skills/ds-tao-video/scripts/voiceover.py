@@ -9,7 +9,7 @@ Chiến lược (đây là lý do caption khớp giọng, không phải đặt g
   4. ghép wav + tạo SRT 2-5 từ/cụm bằng cùng logic với captions.py
 
 Engine (chốt 2026-10-31: **VieNeu là mặc định, 100% offline**):
-  vieneu — VieNeu-TTS local, chạy trong venv dùng chung ~/.agentvid/vieneu-env
+  vieneu — VieNeu-TTS local, chạy trong venv dùng chung ~/.sokinl/vieneu-env
            (48 kHz, miễn phí, không cần mạng). Đây là engine chuẩn của studio.
   edge   — edge-tts (cũ, cần mạng, hay 403). Chỉ dùng khi chỉ định rõ --engine edge.
   gtts   — Google Translate TTS (cũ, cần mạng).
@@ -130,7 +130,7 @@ ENGINES = {"say": synth_say, "gtts": synth_gtts, "edge": synth_edge}
 
 # --- VieNeu (engine chuẩn của studio) -------------------------------------
 # Chạy trong venv dùng chung của các kit AgentVid: $AGENTVID_HOME/vieneu-env
-# (mặc định ~/.agentvid). Nạp model một lần cho cả batch, không nạp mỗi clause.
+# (mặc định ~/.sokinl). Nạp model một lần cho cả batch, không nạp mỗi clause.
 VIENEU_SCRIPT = r'''
 import json, sys
 cfg = json.loads(sys.argv[1])
@@ -175,7 +175,7 @@ print(json.dumps({"voice": chosen, "count": len(texts)}))
 
 
 def vieneu_python():
-    home = Path(os.environ.get("AGENTVID_HOME") or (Path.home() / ".agentvid"))
+    home = Path(os.environ.get("AGENTVID_HOME") or (Path.home() / ".sokinl"))
     for rel in ("vieneu-env/bin/python", "vieneu-env/bin/python3"):
         p = home / rel
         if p.exists():
@@ -206,7 +206,7 @@ def build_vieneu(clauses, tmp, voice, timeout=900):
     py = vieneu_python()
     if py is None:
         raise RuntimeError(
-            "chưa cài VieNeu (thiếu ~/.agentvid/vieneu-env) — chạy: python3 scripts/setup-vieneu.py")
+            "chưa cài VieNeu (thiếu ~/.sokinl/vieneu-env) — chạy: python3 scripts/setup-vieneu.py")
     cfg = json.dumps({"dir": str(tmp), "texts": clauses, "voice": voice or ""})
     r = run([str(py), "-c", VIENEU_SCRIPT, cfg], timeout=timeout)
     if r.returncode != 0:

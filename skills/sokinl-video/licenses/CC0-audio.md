@@ -8,9 +8,9 @@ File: `scripts/make-cc0-music.py` (numpy/scipy, deterministic).
   - `sfx/`: 9 file — scratch 0.7, punch 0.6, boom 1.8, page 0.6, glitch 1.0, swing 0.8, shimmer 1.4, pop 0.5, stamp 0.5 (giây).
 - Cách chạy:
   ```bash
-  $HOME/.agentvid/py/bin/python3 make-cc0-music.py            # music + all sfx
-  $HOME/.agentvid/py/bin/python3 make-cc0-music.py --only music
-  $HOME/.agentvid/py/bin/python3 make-cc0-music.py --only sfx
+  $HOME/.sokinl/py/bin/python3 make-cc0-music.py            # music + all sfx
+  $HOME/.sokinl/py/bin/python3 make-cc0-music.py --only music
+  $HOME/.sokinl/py/bin/python3 make-cc0-music.py --only sfx
   ```
 - Tác giả (chủ dự án) phát hành phần audio tạo bởi script này theo **CC0 1.0 Universal** — dùng cá nhân/thương mại, không cần attribution, được sửa. Không bán lại file âm thanh như sản phẩm độc lập.
 - Nếu dùng trong video: thêm dòng license vào `README.md`/`MUSIC-LICENSE.md` của project (audio tự soạn, CC0, không sample/AI service).

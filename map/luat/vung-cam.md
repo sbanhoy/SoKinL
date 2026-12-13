@@ -31,7 +31,7 @@ Gặp việc đụng vùng cấm: dừng, ghi `status=blocked`, báo.
 - Gỡ luật: chỉ anh Long lệnh, hoặc tự hết hiệu lực sau 15/12/2026.
 
 ## 3. Tầng đóng băng
-- `~/.claude/skills/**`: 6 kit video `agentvid-motion-*` (gồm `product-promo`) + `explainer-ai-for-business-music`, và brand chuẩn SoKinL AI `sokinl-brand/` (white-label 2026-10-23). Không cài lại, không sửa. `$WS/sokinl-ai/**` (studio) chỉ một agent được ghi; mỗi thư mục video thuộc về agent tạo ra nó.
+- `~/.claude/skills/**`: 6 kit video `sokinl-motion-*` (gồm `product-promo`) + `explainer-ai-for-business-music`, và brand chuẩn SoKinL AI `sokinl-brand/` (white-label 2026-10-23). Không cài lại, không sửa. `$WS/sokinl-ai/**` (studio) chỉ một agent được ghi; mỗi thư mục video thuộc về agent tạo ra nó.
 - ECC không được ghi đè skill riêng của công ty (`sokinl-*`, `agentvid-*`, `ds-*` trong `~/.claude/skills`, `~/.dsh/skills`), kể cả khi cài hay nâng cấp ECC.
 - `sokinl-ai/**` (studio): chỉ một agent ghi, khi chat khác giữ claim thì cấm.
 - Bộ kiểm Claude viết (hiện ở `~/claude-bridge/checks/`, `tools/night/checks/`, `tools/studio-ci/checks/`, `tools/kit-gate/`): DSH không sửa. `verify-task.sh` từ chối khi bị sửa. Thư mục `~/claude-bridge/gates/` theo kế hoạch là dự kiến, chưa tạo (kiểm 25/11).
@@ -41,7 +41,7 @@ Gặp việc đụng vùng cấm: dừng, ghi `status=blocked`, báo.
 Bộ kiểm `node tools/night/checks/check-skill-frontmatter.mjs [thư-mục]` soi theo chuẩn rút từ
 58 file thật của Anthropic. Đã sửa 6 lỗi: `sokinl-kit-life-problem` và `sokinl-house-review-9x16`
 thiếu frontmatter hoàn toàn (DSH không nạp được, catalog không thấy), `skill-stocktake` thiếu `name`,
-`pr` description 29 ký tự, và 4 skill `agentvid-motion-*` có description dài quá 900 ký tự
+`pr` description 29 ký tự, và 4 skill `sokinl-motion-*` có description dài quá 900 ký tự
 (đã tách cue sang `when_to_use`). Kết quả: 92/92 skill `~/.claude/skills` sạch, 64/64 `~/.agents/skills` sạch.
 
 Mở tầng đóng băng lần này hợp lệ: `scope-claim` của `~/.claude/skills` trống, `render-lock` rỗng,

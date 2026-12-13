@@ -15,7 +15,7 @@
 # (tech-brief, explainer, documentary, farm-market, comic-hype, ...).
 #
 # Engine (chốt 2026-10-31: **VieNeu là mặc định**, engine đã dùng ghi vào meta.json):
-#   vieneu = VieNeu-TTS local trong ~/.agentvid/vieneu-env (48 kHz, offline, free)  ← MẶC ĐỊNH
+#   vieneu = VieNeu-TTS local trong ~/.sokinl/vieneu-env (48 kHz, offline, free)  ← MẶC ĐỊNH
 #   edge   = edge-tts neural VN (cũ, cần mạng, hay 403)      — chỉ khi --engine edge
 #   gtts   = Google Translate TTS (cũ, cần mạng)             — chỉ khi --engine gtts
 #   say    = macOS Linh (cũ, giọng máy, offline)             — chỉ khi --engine say

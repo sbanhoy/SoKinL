@@ -2,7 +2,7 @@
 
   python tts.py --project <project> [--engine vieneu|elevenlabs] [--voice ...] [--force]
 
-Engine: --engine, else ~/.agentvid/voice.json "engine", else the theme preset (theme.json "voice.engine"), else vieneu
+Engine: --engine, else ~/.sokinl/voice.json "engine", else the theme preset (theme.json "voice.engine"), else vieneu
 (local and free). Every other argument goes to tts-<engine>.py unchanged. Both engines write the same
 assets/audio/vo-NN.mp3 + timings.json, so the next step is always sync-narration.py.
 """

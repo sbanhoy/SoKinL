@@ -99,7 +99,7 @@ Một custom format = 5 thành phần:
 
 ## 10. Bổ sung kit #6 (2026-10-23 chiều)
 
-- Thêm kit thứ 6: **`product-promo`** (engine `agentvid-motion-product-promo-9x16` v1.1.0) — quảng cáo **1–6 sản phẩm vật lý của MỘT shop**, **music-only** (không voice, không caption), 15–25 s, 5 look (`night-block` / `pastel-band` / `soft-luxe` / `pop-sticker` / `editorial-mono`). Playbook: `~/.claude/skills/sokinl-kit-product-promo/SKILL.md`; router 5 → 6 kit.
+- Thêm kit thứ 6: **`product-promo`** (engine `sokinl-motion-product-promo-9x16` v1.1.0) — quảng cáo **1–6 sản phẩm vật lý của MỘT shop**, **music-only** (không voice, không caption), 15–25 s, 5 look (`night-block` / `pastel-band` / `soft-luxe` / `pop-sticker` / `editorial-mono`). Playbook: `~/.claude/skills/sokinl-kit-product-promo/SKILL.md`; router 5 → 6 kit.
 - Phân biệt với kit đã có: `farm-market` = 1 sản phẩm + câu chuyện người bán từ ảnh/clip điện thoại; `product-promo` = nhiều sản phẩm của 1 shop, không lời thoại, cấu trúc card theo beat.
 - Các nhận định "5 kit" trong mục 7–8 là ảnh chụp lịch sử lúc 10:30–11:45 ngày 2026-10-23, giữ nguyên; các quy tắc nghiệp vụ (không luân phiên kit, không ép kit sai nghiệp vụ) áp dụng cho **6 kit**.
 - Đã kiểm chứng template: timeline 1253f/713f khớp 100%; still RMSE ~0.009; `finish.sh` render full myth → QC 10/10. Pack: `~/.claude/skills/sokinl-custom-formats/`, zip `sokinl-custom-formats-skillpack.zip`.

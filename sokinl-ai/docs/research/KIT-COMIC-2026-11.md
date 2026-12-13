@@ -1,7 +1,7 @@
 # Research — Kit `comic` (Comic hype — Video ra mắt phong cách truyện tranh halftone, 9:16)
 
 Ngày làm: 2026-11-03. Người làm: Gemini Worker (theo spec DSH F6). Trạng thái: G1 xong, G2 xong, G3 chờ render mẫu.
-Kit đích: `agentvid-motion-comic-hype-9x16` (engine HTML/CSS + Remotion/HyperFrames + Chrome + ffmpeg, khổ dọc 9:16).
+Kit đích: `sokinl-motion-comic-hype-9x16` (engine HTML/CSS + Remotion/HyperFrames + Chrome + ffmpeg, khổ dọc 9:16).
 
 ---
 
@@ -64,7 +64,7 @@ Cấu trúc kịch bản chuẩn cho video 20–60 giây (lý tưởng 40–45 g
 
 ## 5. Quyết định triển khai
 
-- **Engine:** `agentvid-motion-comic-hype-9x16` (HTML/CSS + Remotion/HyperFrames + Chrome + ffmpeg), vận hành độc lập.
+- **Engine:** `sokinl-motion-comic-hype-9x16` (HTML/CSS + Remotion/HyperFrames + Chrome + ffmpeg), vận hành độc lập.
 - **Visual/Style:** Duy nhất 1 look khoá chuẩn `comic-halftone` (mực đen dày, chấm halftone, cyan/magenta misregistration, motion on twos).
 - **Giọng đọc:** VieNeu một take, mặc định `Thanh Bình` (nam miền Bắc, giọng đọc dứt khoát, hào sảng, tràn đầy năng lượng) hoặc các giọng VieNeu phù hợp.
 - **Nhạc & âm thanh:** Bộ âm thanh CC0 hoàn chỉnh gồm nhạc beat trap/hip-hop 110 BPM tự tạo (`make-cc0-music.py`) và 9 hiệu ứng âm thanh comic SFX (punch, whoosh, impact, slam); DROP rơi chính xác tại bar 17 (34.909 s); mix nhạc thấp hơn voice 4–6 dB.

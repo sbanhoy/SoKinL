@@ -45,9 +45,9 @@ for (const [i, line] of lines.entries()) {
   if (!line?.id || !line?.text || !String(line.text).trim()) die(`data/video.json: lines[${i}] thiếu id hoặc text`);
 }
 
-const TTS_PYTHON = expandHome(process.env.VIENEU_PYTHON || '~/.agentvid/vieneu-env/bin/python');
+const TTS_PYTHON = expandHome(process.env.VIENEU_PYTHON || '~/.sokinl/vieneu-env/bin/python');
 const TTS_SCRIPT = expandHome(
-  process.env.VIENEU_TTS_SCRIPT || '~/.claude/skills/agentvid-motion-option-compare-basic-9x16/scripts/tts-vieneu-batch.py',
+  process.env.VIENEU_TTS_SCRIPT || '~/.claude/skills/sokinl-motion-option-compare-basic-9x16/scripts/tts-vieneu-batch.py',
 );
 
 // 1) jobs JSON — the one contract with tts-vieneu-batch.py: [{text, out}]

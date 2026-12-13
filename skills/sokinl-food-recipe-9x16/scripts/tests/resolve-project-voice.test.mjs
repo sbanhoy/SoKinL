@@ -1,4 +1,4 @@
-// Unit tests for the starting voice of a new project (theme < ~/.agentvid/voice.json < flags).
+// Unit tests for the starting voice of a new project (theme < ~/.sokinl/voice.json < flags).
 // Run: node --test scripts/tests/resolve-project-voice.test.mjs
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -16,7 +16,7 @@ test("no prefs: the theme voice", () => {
 test("explainer voice.json renames the VieNeu preset, its engine key is ignored", () => {
   const { voice, from } = resolveProjectVoice({ themeVoice: vi, language: "vi", catalog, prefs: { engine: "vieneu", voice: "Thùy Dung" } });
   assert.equal(voice.voice, "Thùy Dung");
-  assert.equal(from, "~/.agentvid/voice.json");
+  assert.equal(from, "~/.sokinl/voice.json");
   // an English project and a Gemini-voiced theme are left alone by the flat format
   assert.equal(resolveProjectVoice({ themeVoice: en, language: "en", catalog, prefs: { voice: "Thùy Dung" } }).voice.voice, "Fenrir");
 });

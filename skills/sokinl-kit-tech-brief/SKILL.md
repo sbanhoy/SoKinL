@@ -1,10 +1,10 @@
 ---
 name: sokinl-kit-tech-brief
-description: "Playbook làm video tech brief 60–240 s bằng kit tech-brief (engine agentvid-motion-tech-brief-9x16): 1 tin/chủ đề công nghệ trên bảng vẽ dần, facts + nguồn bắt buộc, ảnh chụp trang công khai, voice VieNeu 1 take, nhạc synth CC0, gate A/B/C, render + đóng gói. Dùng khi cần 'video tin công nghệ', 'giải thích tool X', 'vì sao A nhanh hơn B', 'tech brief 9:16'."
+description: "Playbook làm video tech brief 60–240 s bằng kit tech-brief (engine sokinl-motion-tech-brief-9x16): 1 tin/chủ đề công nghệ trên bảng vẽ dần, facts + nguồn bắt buộc, ảnh chụp trang công khai, voice VieNeu 1 take, nhạc synth CC0, gate A/B/C, render + đóng gói. Dùng khi cần 'video tin công nghệ', 'giải thích tool X', 'vì sao A nhanh hơn B', 'tech brief 9:16'."
 metadata:
   version: 1.0.0
   kitId: tech
-  engine: agentvid-motion-tech-brief-9x16
+  engine: sokinl-motion-tech-brief-9x16
   brandDefault: "SoKinL AI"
   output: "1080x1920 @30fps · 60–240 s"
   tags: tech, ai, news, explainer, 9x16, vieNeu
@@ -13,7 +13,7 @@ metadata:
 # Tech brief — 1 tin/chủ đề trên bảng vẽ dần
 
 > 1 video = 1 chủ đề = 1 kit. Router + luật chung: `~/.claude/skills/sokinl-video/SKILL.md`.
-> `SK="$HOME/.claude/skills/agentvid-motion-tech-brief-9x16"` · `SKV="$HOME/.claude/skills/sokinl-video"`.
+> `SK="$HOME/.claude/skills/sokinl-motion-tech-brief-9x16"` · `SKV="$HOME/.claude/skills/sokinl-video"`.
 
 ## Đường Hypit (engine 2 — tuỳ chọn, không thay engine gốc)
 
@@ -46,11 +46,11 @@ python3 tools/beat-sync/beatcut.py assets/audio/music/bgm-raw.mp3 --fps 30 --min
 ## 2. Engine & môi trường
 
 ```bash
-SK="$HOME/.claude/skills/agentvid-motion-tech-brief-9x16"
+SK="$HOME/.claude/skills/sokinl-motion-tech-brief-9x16"
 node "$SK/scripts/new-project.mjs" --list-voices
 node -v && ffmpeg -version | head -1
 npx --yes hyperframes@0.8.75 --version
-$HOME/.agentvid/py/bin/python3 -c "import numpy, scipy, PIL; print('ok')"
+$HOME/.sokinl/py/bin/python3 -c "import numpy, scipy, PIL; print('ok')"
 # align dài/khó: export AGENTVID_WHISPER_MODEL=medium (kit tech tự set trong studio)
 ```
 

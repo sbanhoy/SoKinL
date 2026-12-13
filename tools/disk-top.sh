@@ -19,7 +19,7 @@ du -sh "$ROOT"/*/ 2>/dev/null | sort -h | tail -8 | while IFS=$'\t' read -r size
 done
 
 printf '\nThư mục nặng ngoài workspace:\n'
-for d in "$HOME/.agentvid" "$HOME/.dsh" "$HOME/Library/Caches" "$HOME/Movies" "$HOME/Downloads" /Applications; do
+for d in "$HOME/.sokinl" "$HOME/.dsh" "$HOME/Library/Caches" "$HOME/Movies" "$HOME/Downloads" /Applications; do
   [ -e "$d" ] || continue
   printf '  %-52s %s\n' "$d" "$(du -sh "$d" 2>/dev/null | cut -f1)"
 done

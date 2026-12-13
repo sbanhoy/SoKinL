@@ -1,11 +1,11 @@
 ---
 name: sokinl-kit-app-teardown
-description: "Playbook làm video bung máy thiết bị / sản phẩm công nghệ 20–30 s bằng kit app-teardown (engine agentvid-motion-app-teardown-9x16): video 9:16 dọc, 1080x1920 @30fps, music-only — không voice; bán cảm giác kỹ thuật – cao cấp của MỘT thiết bị (bung lớp Z-axis, macro quét chi tiết, HUD đo thông số, đóng gói logo); 3 style lab-steel / studio-warm / neon-teardown; tự động tách nền packshot qua scripts/cutout-packshot.mjs (rembg/PIL/ffmpeg); kiểm tra gate A/B/C, render proof và đóng gói out/. Dùng cho smartphone, linh kiện máy tính, bàn phím cơ, đồ gear, tai nghe, chip bán dẫn."
+description: "Playbook làm video bung máy thiết bị / sản phẩm công nghệ 20–30 s bằng kit app-teardown (engine sokinl-motion-app-teardown-9x16): video 9:16 dọc, 1080x1920 @30fps, music-only — không voice; bán cảm giác kỹ thuật – cao cấp của MỘT thiết bị (bung lớp Z-axis, macro quét chi tiết, HUD đo thông số, đóng gói logo); 3 style lab-steel / studio-warm / neon-teardown; tự động tách nền packshot qua scripts/cutout-packshot.mjs (rembg/PIL/ffmpeg); kiểm tra gate A/B/C, render proof và đóng gói out/. Dùng cho smartphone, linh kiện máy tính, bàn phím cơ, đồ gear, tai nghe, chip bán dẫn."
 metadata:
   version: 0.2.0
   created: 2026-11-01
   kitId: app-teardown
-  engine: agentvid-motion-app-teardown-9x16
+  engine: sokinl-motion-app-teardown-9x16
   brandDefault: "SoKinL AI"
   output: "1080x1920 @30fps · 20–30 s · music only"
   tags: app-teardown, hardware, teardown, exploded-view, tech, 9x16, music-only, reels, tiktok
@@ -14,7 +14,7 @@ metadata:
 # App Teardown — Bung Máy Thiết Bị 9:16 (Music-Only)
 
 > 1 video = 1 thiết bị = 1 style = 1 kit.
-> `SK="$HOME/.claude/skills/agentvid-motion-app-teardown-9x16"`.
+> `SK="$HOME/.claude/skills/sokinl-motion-app-teardown-9x16"`.
 > Khác với `product-promo` (bán 1–6 sản phẩm theo lookbook), kit này bán **cảm giác kỹ thuật cao cấp, cơ khí chính xác và vi kiến trúc bên trong** của DUY NHẤT MỘT thiết bị.
 
 ---

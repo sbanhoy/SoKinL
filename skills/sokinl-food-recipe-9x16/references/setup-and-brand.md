@@ -11,7 +11,7 @@
 | Word timings without any key | `python scripts/setup-vieneu.py --align` (adds faster-whisper + its model, ~500 MB) |
 
 ## Keys
-Read at run time from the environment, then `~/.agentvid/keys.env`, then `~/.claude/ai-api-keys.env`
+Read at run time from the environment, then `~/.sokinl/keys.env`, then `~/.claude/ai-api-keys.env`
 (`NAME=value` lines). Never copy keys into the project, plans or reports, and never print them.
 
 | Key | Used for |
@@ -37,7 +37,7 @@ theme voice's gender, `--voice="Thùy Dung"` picks by name):
 | Trung (Central) | Quang Sơn | Ngọc Trân |
 | Nam (Southern) | Thái Sơn, Minh Triết, Đức Trí, Adam | Thùy Dung, Thục Đoan, Mỹ Duyên, Kim Thanh |
 
-Your default for every project: `~/.agentvid/voice.json` (shared with the explainer skills). `{"voice": "Thùy Dung"}`
+Your default for every project: `~/.sokinl/voice.json` (shared with the explainer skills). `{"voice": "Thùy Dung"}`
 renames the Vietnamese VieNeu voice; per language: `{"vi": {"engine": "vieneu", "voice": "Thùy Dung"},
 "en": {"engine": "gemini", "voice": "Puck"}}`. `new-project` flags win over the file; it prints which one decided.
 

@@ -1106,7 +1106,7 @@ export function optionCompareStoryboard(ids, voiceoverLines = [], onScreenLines 
   return { options: norm.options, scenes: norm.scenes };
 }
 
-/** Từ vựng loại cảnh của kit comic (theme agentvid-motion-comic-hype-9x16). */
+/** Từ vựng loại cảnh của kit comic (theme sokinl-motion-comic-hype-9x16). */
 export const COMIC_SCENE_TYPES = ["cover", "stats", "power", "statement", "outro"];
 
 /** Trần ký tự của từ "bùm": khung statement in 190px, quá 14 ký tự là tràn viền. */

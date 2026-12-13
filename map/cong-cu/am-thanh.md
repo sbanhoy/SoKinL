@@ -1,7 +1,7 @@
 ---
 loai: cong-cu
 cap_nhat: 2026-11-26
-nguon: kiểm Mac 25/11 ($WS/music-lib, ~/.agentvid, engine F1 cũ), CLAUDE.md (PC) mục chuẩn sản xuất, kế hoạch v3 mục 3 và 7.2
+nguon: kiểm Mac 25/11 ($WS/music-lib, ~/.sokinl, engine F1 cũ), CLAUDE.md (PC) mục chuẩn sản xuất, kế hoạch v3 mục 3 và 7.2
 chu_so_huu: chi-huy
 ---
 # Âm thanh: giọng, phụ đề, nhạc
@@ -9,13 +9,13 @@ chu_so_huu: chi-huy
 Tất cả chạy local, không tốn phí.
 
 ## Giọng đọc TTS (VieNeu)
-- Môi trường: `~/.agentvid/vieneu-env` (gói python `vieneu`). Mẫu thử: `~/.agentvid/vieneu-test.wav`.
+- Môi trường: `~/.sokinl/vieneu-env` (gói python `vieneu`). Mẫu thử: `~/.sokinl/vieneu-test.wav`.
 - Mỗi video chỉ MỘT miền (vd miền Nam `--region=nam`). Câu ngắn, ngắt nghỉ nhiều.
 - Với kênh Kin: TTS KHÔNG đọc lời chính, nhất là nội dung tài chính (rủi ro inauthentic). Anh thật dẫn bằng giọng thật. TTS chỉ cho kit b-roll nếu chỉ huy cho phép.
 
 ## Nhận dạng lời (whisper)
 - Whisper: `/opt/homebrew/bin/whisper`, model `medium`, tiếng Việt, mốc từng từ + `glossary.json`.
-- Model faster-whisper dùng chung: `~/.agentvid/models/whisper` (có `faster-whisper-medium` và `faster-whisper-small`). Cả thư mục `~/.agentvid` nặng ~2,8 GB, GIỮ (lô D).
+- Model faster-whisper dùng chung: `~/.sokinl/models/whisper` (có `faster-whisper-medium` và `faster-whisper-small`). Cả thư mục `~/.sokinl` nặng ~2,8 GB, GIỮ (lô D).
 - Có model faster-whisper trùng ở nơi khác: gộp ở lô B, phải `grep download_root|HF_HOME` trước khi xoá.
 - long16 dự kiến dùng whisper để kiểm phụ đề khớp lời: [[long16]].
 

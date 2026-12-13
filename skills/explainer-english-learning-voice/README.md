@@ -31,11 +31,11 @@ Giải nén, được thư mục `explainer-english-learning-voice/`.
 Cài giọng đọc cho skill explainer-english-learning-voice giúp tôi
 ```
 Agent sẽ chạy `python scripts/setup-voice.py`: cài `uv` nếu máy chưa có (nó đưa bạn một lệnh để chạy), tạo môi trường
-Python riêng ở `~/.agentvid/vieneu-env`, tải mô hình giọng (~600 MB) rồi đọc thử một câu. Tự làm bằng tay cũng được:
+Python riêng ở `~/.sokinl/vieneu-env`, tải mô hình giọng (~600 MB) rồi đọc thử một câu. Tự làm bằng tay cũng được:
 ```
 python <đường-dẫn-skill>/scripts/setup-voice.py
 ```
-Máy yếu: đọc giọng mất khoảng 1–2 phút cho mỗi phút video. Mọi thứ nằm trong `~/.agentvid/`; xoá thư mục đó là gỡ sạch.
+Máy yếu: đọc giọng mất khoảng 1–2 phút cho mỗi phút video. Mọi thứ nằm trong `~/.sokinl/`; xoá thư mục đó là gỡ sạch.
 
 ## 3. Làm video đầu tiên
 Mở Claude Code / Codex trong một thư mục trống rồi gõ:
@@ -50,7 +50,7 @@ Muốn chạy thử ngay không cần viết gì: `template/script.json` đã c�
 ## 4. Đổi giọng, dùng nhạc riêng, làm bản không lời
 - **Giọng khác:** skill có sẵn một giọng hợp phong cách. Xem danh sách 25 giọng (nam/nữ, Bắc/Trung/Nam): bảo agent
   "liệt kê giọng đọc" (`tts-vieneu.py --list-voices`), rồi "dùng giọng Ngọc Huyền cho video này" hoặc "cho mọi video".
-- **ElevenLabs (trả phí, tuỳ chọn):** lưu key vào `~/.agentvid/keys.env` (ngoài mọi dự án, không chia sẻ file này):
+- **ElevenLabs (trả phí, tuỳ chọn):** lưu key vào `~/.sokinl/keys.env` (ngoài mọi dự án, không chia sẻ file này):
   ```
   ELEVENLABS_API_KEY=...
   ```

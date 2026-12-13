@@ -1,11 +1,11 @@
 ---
 name: sokinl-kit-property
-description: "Playbook làm video vị trí bất động sản 20–40 s bằng kit property (engine tools/map-video và template agentvid-property-9x16): ảnh dự án kết hợp bản đồ tối dark neon, vẽ tuyến neon thật tới các tiện ích kèm số phút/km OSRM, nhạc nền −14 LUFS, gate A/B/C và đóng gói out/. Dùng cho video vị trí dự án căn hộ, đất nền, kết nối giao thông."
+description: "Playbook làm video vị trí bất động sản 20–40 s bằng kit property (engine tools/map-video và template sokinl-property-9x16): ảnh dự án kết hợp bản đồ tối dark neon, vẽ tuyến neon thật tới các tiện ích kèm số phút/km OSRM, nhạc nền −14 LUFS, gate A/B/C và đóng gói out/. Dùng cho video vị trí dự án căn hộ, đất nền, kết nối giao thông."
 metadata:
   version: 1.0.0
   kitId: property
   engine: tools/map-video
-  template: agentvid-property-9x16
+  template: sokinl-property-9x16
   brandDefault: "SoKinL AI"
   output: "720x1280 @30fps · 20–40 s · music only"
   tags: property, real-estate, map, dark-neon, osrm, 9x16
@@ -13,7 +13,7 @@ metadata:
 
 # Vị trí BĐS — Bản đồ tiện ích 9:16 (`property`)
 
-> 1 video = 1 dự án = 1 kit. Engine nằm trong repo: `<WORKSPACE>/tools/map-video/` kết hợp template `$HOME/.claude/skills/agentvid-property-9x16/template/`.
+> 1 video = 1 dự án = 1 kit. Engine nằm trong repo: `<WORKSPACE>/tools/map-video/` kết hợp template `$HOME/.claude/skills/sokinl-property-9x16/template/`.
 
 ## 1. Khi nào dùng — và khi nào KHÔNG
 - **Dùng khi:** Cần làm video giới thiệu vị trí địa lý, mạng lưới kết nối giao thông của một dự án bất động sản; có 2–4 ảnh dự án/phối cảnh (ảnh AI phải có nhãn disclosure); có toạ độ điểm xuất phát và các tiện ích trọng điểm (ga metro, trường học, bệnh viện, chợ).

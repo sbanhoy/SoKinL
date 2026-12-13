@@ -1,11 +1,11 @@
 ---
 name: sokinl-kit-kinetic-type
-description: "Playbook làm video chữ động 10–25 s bằng kit kinetic-type (engine agentvid-motion-tech-type-9x16): video 9:16 dọc, 1080x1920 @30fps, music-only — không voice, không người dẫn; chữ là nhân vật chính (1 hook word, 1 câu quote/insight, 1–3 số liệu, 1 câu chốt payoff, 1 outro SoKinL AI); 3 style thiết kế night-teal / grid-whiteboard / paper-type; động tác chuyển động từ thư viện shot card shotcraft (lead-word-zoom-assemble, flying-words, type-assembly-moves, countdown-arc-scatter, marker-underline-title, word-relay-geometry); nhận input tối thiểu 1 câu chốt + 3 ý hoặc số liệu, sinh data/storyboard.json, kiểm tra gate A/B/C, render proof và đóng gói out/. Dùng khi cần 'video chữ động', 'kinetic typography', 'quote video ngắn 9:16', 'video số liệu không cần voice', 'ad tuyên ngôn phong cách chữ'."
+description: "Playbook làm video chữ động 10–25 s bằng kit kinetic-type (engine sokinl-motion-tech-type-9x16): video 9:16 dọc, 1080x1920 @30fps, music-only — không voice, không người dẫn; chữ là nhân vật chính (1 hook word, 1 câu quote/insight, 1–3 số liệu, 1 câu chốt payoff, 1 outro SoKinL AI); 3 style thiết kế night-teal / grid-whiteboard / paper-type; động tác chuyển động từ thư viện shot card shotcraft (lead-word-zoom-assemble, flying-words, type-assembly-moves, countdown-arc-scatter, marker-underline-title, word-relay-geometry); nhận input tối thiểu 1 câu chốt + 3 ý hoặc số liệu, sinh data/storyboard.json, kiểm tra gate A/B/C, render proof và đóng gói out/. Dùng khi cần 'video chữ động', 'kinetic typography', 'quote video ngắn 9:16', 'video số liệu không cần voice', 'ad tuyên ngôn phong cách chữ'."
 metadata:
   version: 1.0.0
   created: 2026-11-01
   kitId: kinetic-type
-  engine: agentvid-motion-tech-type-9x16
+  engine: sokinl-motion-tech-type-9x16
   brandDefault: "SoKinL AI"
   output: "1080x1920 @30fps · 10–25 s · music only"
   tags: kinetic-type, typography, 9x16, music-only, quotes, numbers, reels, tiktok
@@ -14,12 +14,12 @@ metadata:
 # Kinetic Type — Chữ Động 9:16 (Music-Only)
 
 > 1 video = 1 chủ đề = 1 style = 1 kit. Router + luật chung: `~/.claude/skills/sokinl-video/SKILL.md`.
-> `SK="$HOME/.claude/skills/agentvid-motion-tech-type-9x16"`.
+> `SK="$HOME/.claude/skills/sokinl-motion-tech-type-9x16"`.
 > 
 > **Lưu ý chuyển giao engine (v0.4.0):**
-> 1. Engine cũ (`agentvid-motion-kinetic-type-9x16`, v0.1–v0.3) chính thức hạ xuống "tham chiếu — không dùng để sản xuất".
+> 1. Engine cũ (`sokinl-motion-kinetic-type-9x16`, v0.1–v0.3) chính thức hạ xuống "tham chiếu — không dùng để sản xuất".
 > 2. Lý do: các vòng tự dựng look độc lập từ trang trắng kẹt ở 5,5/10 điểm thị giác và thiếu tính nhất quán.
-> 3. Kit kinetic-type chuyển sang kế thừa 100% hệ thị giác, runtime ổn định và script pipeline của `agentvid-motion-tech-brief-9x16` kết hợp motion cards shotcraft để giữ vững sàn chất lượng.
+> 3. Kit kinetic-type chuyển sang kế thừa 100% hệ thị giác, runtime ổn định và script pipeline của `sokinl-motion-tech-brief-9x16` kết hợp motion cards shotcraft để giữ vững sàn chất lượng.
 
 ## 1. Khi nào dùng / Khi nào không dùng
 

@@ -36,7 +36,7 @@ Muốn chạy thử ngay không cần viết gì: `template/script.json` đã c�
 ## 4. Nhạc nền
 - Mặc định: một bản lo-fi nhẹ đi kèm skill, tự dùng.
 - **Nhạc của bạn:** "dùng nhạc nền D:/nhac/bai-cua-toi.mp3" (bên trong là `sync-narration.py --bgm <file>`).
-- **Nhạc mới bằng Suno** (cần key Key4u trong `~/.agentvid/keys.env`): "tạo nhạc nền lo-fi vui tươi cho video này".
+- **Nhạc mới bằng Suno** (cần key Key4u trong `~/.sokinl/keys.env`): "tạo nhạc nền lo-fi vui tươi cho video này".
 
 ## 5. Lỗi hay gặp
 | Hiện tượng | Cách xử lý |

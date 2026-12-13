@@ -1,10 +1,10 @@
 ---
 name: sokinl-kit-big-canvas
-description: "Playbook cho kit Big Canvas Mind Map (90–180 s) dùng engine agentvid-motion-big-canvas-mindmap-9x16. Một video = một chủ đề, một bản đồ tư duy lớn, voice Viet (VieNeu) và nhạc lo‑fi."
+description: "Playbook cho kit Big Canvas Mind Map (90–180 s) dùng engine sokinl-motion-big-canvas-mindmap-9x16. Một video = một chủ đề, một bản đồ tư duy lớn, voice Viet (VieNeu) và nhạc lo‑fi."
 metadata:
   version: "1.0.0"
   kitId: big-canvas
-  engine: agentvid-motion-big-canvas-mindmap-9x16
+  engine: sokinl-motion-big-canvas-mindmap-9x16
   brandDefault: "SoKinL AI"
   output: "1080x1920 @30fps · 90–180 s"
 ---
@@ -40,7 +40,7 @@ python3 tools/beat-sync/beatcut.py assets/audio/music/bgm-raw.mp3 --fps 30 --min
 - Yêu cầu **các facts** có nguồn, hình ảnh công khai.
 
 ## 2. Engine & style
-- Engine: `~/.claude/skills/agentvid-motion-big-canvas-mindmap-9x16`
+- Engine: `~/.claude/skills/sokinl-motion-big-canvas-mindmap-9x16`
 - Style mặc định: `night-teal` (có thể thay bằng `grid-whiteboard`).
 
 ## 3. Quy trình (theo kit)
@@ -68,5 +68,5 @@ python3 tools/beat-sync/beatcut.py assets/audio/music/bgm-raw.mp3 --fps 30 --min
 - [ ] `out/` có MP4, poster, captions, qc‑report.
 
 ## 5. Tham khảo
-- Engine docs: `~/.claude/skills/agentvid-motion-big-canvas-mindmap-9x16/SKILL.md`
+- Engine docs: `~/.claude/skills/sokinl-motion-big-canvas-mindmap-9x16/SKILL.md`
 - Common rules: `~/.claude/skills/sokinl-video/SKILL.md`

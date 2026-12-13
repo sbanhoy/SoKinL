@@ -30,7 +30,7 @@ in `script.json`; scripts do the rest.
 Node 18+ (`npx hyperframes`), ffmpeg, Python 3.10+. **Voice is free and local**: VieNeu-TTS (Vietnamese) and Kokoro
 (English, when supported by the theme) run on the CPU with no API key, installed once per computer by `setup-voice.py`
 (step 0). Optional keys (never commit or print them), one `KEY=VALUE`
-per line in `~/.agentvid/keys.env`: `KEY4U_API_KEY` for new art or Suno music, `ELEVENLABS_API_KEY` only if the user wants
+per line in `~/.sokinl/keys.env`: `KEY4U_API_KEY` for new art or Suno music, `ELEVENLABS_API_KEY` only if the user wants
 ElevenLabs instead of the local voice.
 Write the narration for `script.json.audience` (one concrete outsider); the rules are in `references/writing-voice.md`.
 
@@ -83,7 +83,7 @@ Vietnamese and Kokoro for English; captions follow the narration words. For mixe
 wrap English spans in `{braces}`. Existing scripts without `language` remain Vietnamese.
 **Voice.** This skill's Vietnamese narrator is **Thiện Minh** (VieNeu-TTS preset). List others: `python <SKILL_DIR>/scripts/tts-vieneu.py --list-voices`.
 One video: `tts.py --project <project> --voice "Hải Đăng"`; every video: `setup-voice.py --voice "Hải Đăng"`.
-Paid alternative: `ELEVENLABS_API_KEY=...` in `~/.agentvid/keys.env`, then `tts.py --project <project> --engine elevenlabs --voice <voice id>`
+Paid alternative: `ELEVENLABS_API_KEY=...` in `~/.sokinl/keys.env`, then `tts.py --project <project> --engine elevenlabs --voice <voice id>`
 (a voice id from the user's own ElevenLabs "My Voices").
 **Music only** (no voice, no captions): skip step 3 and run `sync-narration.py --project <project> --music-only`; each scene then
 lasts long enough to read its screen text (7–11 s). Running sync without the flag brings the voice back.

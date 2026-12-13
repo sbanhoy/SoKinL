@@ -1,11 +1,11 @@
 ---
 name: sokinl-kit-product-promo
-description: "Playbook làm video quảng cáo sản phẩm 15–25 s bằng kit product-promo (engine agentvid-motion-product-promo-9x16): một shop + 1–6 sản phẩm vật lý, music-only — không voice, không caption; 5 look night-block / pastel-band / soft-luxe / pop-sticker / editorial-mono; nhận URL sản phẩm (Sapo/Haravan/Shopify) hoặc ảnh + giá, tải ảnh và cắt nền packshot, điền data/product.json, duyệt trang review-product (owner gate), build-promo, qa-promo-video, gate A/B/C, render + đóng gói out/. Dùng khi cần 'video quảng cáo sản phẩm', 'product promo cho shop online', 'ad 9:16 music-only', 'video giới thiệu 1–6 sản phẩm từ link sản phẩm'."
+description: "Playbook làm video quảng cáo sản phẩm 15–25 s bằng kit product-promo (engine sokinl-motion-product-promo-9x16): một shop + 1–6 sản phẩm vật lý, music-only — không voice, không caption; 5 look night-block / pastel-band / soft-luxe / pop-sticker / editorial-mono; nhận URL sản phẩm (Sapo/Haravan/Shopify) hoặc ảnh + giá, tải ảnh và cắt nền packshot, điền data/product.json, duyệt trang review-product (owner gate), build-promo, qa-promo-video, gate A/B/C, render + đóng gói out/. Dùng khi cần 'video quảng cáo sản phẩm', 'product promo cho shop online', 'ad 9:16 music-only', 'video giới thiệu 1–6 sản phẩm từ link sản phẩm'."
 metadata:
   version: 1.0.0
   created: 2026-10-23
   kitId: product-promo
-  engine: agentvid-motion-product-promo-9x16
+  engine: sokinl-motion-product-promo-9x16
   brandDefault: "SoKinL AI"
   output: "1080x1920 @30fps · 15–25 s · music only"
   tags: product-promo, shop, ecommerce, 9x16, music-only, lookbook, owner-gate
@@ -14,7 +14,7 @@ metadata:
 # Product promo — 1 shop, 1–6 sản phẩm, music-only 9:16
 
 > 1 video = 1 shop = 1 look = 1 kit. Router + luật chung: `~/.claude/skills/sokinl-video/SKILL.md`.
-> `SK="$HOME/.claude/skills/agentvid-motion-product-promo-9x16"` · `SKV="$HOME/.claude/skills/sokinl-video"`.
+> `SK="$HOME/.claude/skills/sokinl-motion-product-promo-9x16"` · `SKV="$HOME/.claude/skills/sokinl-video"`.
 
 ## Đường Hypit (engine 2 — tuỳ chọn, không thay engine gốc)
 
@@ -36,15 +36,15 @@ cần transition mượt thì giữ engine gốc. Đọc trước: `~/.claude/sk
 ## 2. Engine & môi trường
 
 ```bash
-SK="$HOME/.claude/skills/agentvid-motion-product-promo-9x16"
-export PATH="$HOME/.agentvid/py/bin:$PATH"    # 'python'/'python3' = venv có numpy/scipy/Pillow (extract-products gọi lệnh `python`)
+SK="$HOME/.claude/skills/sokinl-motion-product-promo-9x16"
+export PATH="$HOME/.sokinl/py/bin:$PATH"    # 'python'/'python3' = venv có numpy/scipy/Pillow (extract-products gọi lệnh `python`)
 node -v && ffmpeg -version | head -1 && magick -version | head -1
 npx --yes hyperframes@0.8.75 --version       # pin 0.8.75; cắt nền packshot = hyperframes remove-background (local, không API key)
 python3 -c "import numpy, scipy, PIL; print('ok')"
 ```
 
 - Kit là **music-only** (`theme.json` `"narration": "none"`): `new-project` **không** tạo `data/script.json`, không có bước voice/align/mix-balance; timing do `build-promo` tự tính theo nhạc.
-- Trên máy này lệnh `python` hệ thống **không có** (và python3 hệ thống thiếu Pillow/scipy) → luôn `export PATH="$HOME/.agentvid/py/bin:$PATH"` trước khi chạy extract/gate, nếu không `extract-products` sẽ fail ở bước classify/cutout.
+- Trên máy này lệnh `python` hệ thống **không có** (và python3 hệ thống thiếu Pillow/scipy) → luôn `export PATH="$HOME/.sokinl/py/bin:$PATH"` trước khi chạy extract/gate, nếu không `extract-products` sẽ fail ở bước classify/cutout.
 - Setup lần đầu, key, brand: `$SK/references/setup-and-brand.md`. Ở đây **không cần key** nếu dùng nhạc bundled.
 
 ## 3. Look & giới hạn

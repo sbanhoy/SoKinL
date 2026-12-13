@@ -35,7 +35,7 @@ cần transition mượt thì giữ engine gốc. Đọc trước: `~/.claude/sk
 
 ```bash
 SK="$HOME/.claude/skills/explainer-ai-for-business-music"
-export PATH="$HOME/.agentvid/py/bin:$PATH"          # review-ui cần Pillow
+export PATH="$HOME/.sokinl/py/bin:$PATH"          # review-ui cần Pillow
 node -v && ffmpeg -version | head -1
 npx --yes hyperframes@0.8.75 --version
 python3 "$SK/scripts/validate-script.py" --help | head

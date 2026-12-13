@@ -1,7 +1,7 @@
 # Research — Kit `product-promo` (Product promo — Quảng cáo 1–6 sản phẩm shop online, 9:16)
 
 Ngày làm: 2026-11-03. Người làm: Gemini Worker (theo spec DSH F6). Trạng thái: G1 xong, G2 xong, G3 chờ render mẫu.
-Kit đích: `agentvid-motion-product-promo-9x16` (engine HTML/CSS + Remotion/HyperFrames + Chrome + ffmpeg + ImageMagick, khổ dọc 9:16).
+Kit đích: `sokinl-motion-product-promo-9x16` (engine HTML/CSS + Remotion/HyperFrames + Chrome + ffmpeg + ImageMagick, khổ dọc 9:16).
 
 ---
 
@@ -79,7 +79,7 @@ Cấu trúc kịch bản chuẩn cho video 15–25 giây quảng cáo 1–6 sả
 
 ## 5. Quyết định triển khai
 
-- **Engine:** `agentvid-motion-product-promo-9x16` (HTML/CSS + Remotion/HyperFrames + Chrome + ffmpeg + ImageMagick), vận hành độc lập.
+- **Engine:** `sokinl-motion-product-promo-9x16` (HTML/CSS + Remotion/HyperFrames + Chrome + ffmpeg + ImageMagick), vận hành độc lập.
 - **Visual/Style:** 5 phong cách linh hoạt lựa chọn theo ngành hàng (`night-block` mặc định, `pastel-band`, `soft-luxe`, `pop-sticker`, `editorial-mono`); màu nhấn `accent` lấy trực tiếp từ màu sắc nhận diện trên logo của shop.
 - **Giọng đọc:** **Không sử dụng giọng đọc** (`voiceDefault: null`, music-only, không tạo kịch bản voiceover hay file phụ đề SRT).
 - **Nhạc & âm thanh:** Nhạc nền thương mại sôi động, nhịp điệu dứt khoát (lựa chọn từ các track bundled có sẵn như drive, cinematic, minimal hoặc track CC0 có phân tích nhịp beat grid); nhịp chuyển cảnh bắt chính xác theo từng bar nhạc; âm thanh hiệu ứng SFX gắn theo từng điểm nhấn sản phẩm.

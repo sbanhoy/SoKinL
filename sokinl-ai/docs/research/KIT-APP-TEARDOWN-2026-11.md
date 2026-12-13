@@ -46,7 +46,7 @@
 **Kết luận: CHƯA QUA G2 — tạm giữ slot 25 ở trạng thái prototype, cấm merge `kits.mjs`.**
 Lý do: năng lực khai trong Luật tách **chưa được cài** trong engine.
 
-| Điểm khác khai báo | Trạng thái kiểm (nguồn `~/.claude/skills/agentvid-motion-app-teardown-9x16/`) |
+| Điểm khác khai báo | Trạng thái kiểm (nguồn `~/.claude/skills/sokinl-motion-app-teardown-9x16/`) |
 |---|---|
 | `scripts/cutout-packshot.mjs` tách nền packshot | ✓ có thật, duy nhất (không kit nào khác có file này) |
 | "Engine bung máy CSS 3D axonometric 3–5 lớp trục Z + camera macro + HUD FUI" | ✗ **không có mã**: grep `translateZ|rotateX|rotateY|matrix3d|explode` trong toàn kit = **0 hit**; `template/src` chỉ có `Root.tsx`, `index.ts`, `theme.ts` (scaffold Remotion rỗng) |

@@ -20,7 +20,7 @@
 /** Icon Lucide có thật trong template option-compare (morph-icons.js) — dùng cho storyboard.options[].icon. */
 export const OPTION_ICONS = ["globe", "layers", "smartphone", "search", "cpu", "shield", "clock", "zap", "package", "book-open"];
 
-/** Từ vựng cảnh của kit comic (agentvid-motion-comic-hype-9x16/template/scenes). */
+/** Từ vựng cảnh của kit comic (sokinl-motion-comic-hype-9x16/template/scenes). */
 export const COMIC_TYPES = ["cover", "stats", "power", "statement", "outro"];
 
 /** Từ vựng cảnh của kit option-compare (oc-core.js + layout-*.js). */

@@ -13,7 +13,7 @@ import os
 import pathlib
 import time
 
-HOME = pathlib.Path(os.environ.get("AGENTVID_HOME", pathlib.Path.home() / ".agentvid"))
+HOME = pathlib.Path(os.environ.get("AGENTVID_HOME", pathlib.Path.home() / ".sokinl"))
 
 
 def main():

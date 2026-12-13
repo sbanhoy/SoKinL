@@ -1,7 +1,7 @@
 // Which voice a new project starts with: the theme's voice for the language
 //   < a video-type profile (theme.json "voiceProfile", or new-project --profile=), read from
 //     ds-tao-video/scripts/voice-map.json — one Vietnamese voice per kind of video (tech-brief, comic-hype, ...)
-//   < the user's ~/.agentvid/voice.json (shared with the explainer skills)
+//   < the user's ~/.sokinl/voice.json (shared with the explainer skills)
 //   < new-project flags --engine= --voice= --region=bac|trung|nam.
 // voice.json: {"engine": "vieneu", "voice": "Thùy Dung"} (applies to Vietnamese, the explainer format) or per language
 // {"vi": {"engine": "vieneu", "voice": "Thùy Dung"}, "en": {"engine": "gemini", "voice": "Puck"}}.
@@ -16,7 +16,7 @@ export const VIENEU_REGIONS = ["bac", "trung", "nam"];
 // the video-type -> voice table lives once, next to the Vietnamese TTS pipeline ($STUDIO_VOICE_MAP overrides it)
 export const VOICE_MAP_PATH = process.env.STUDIO_VOICE_MAP || join(homedir(), ".claude", "skills", "ds-tao-video", "scripts", "voice-map.json");
 
-/** ~/.agentvid/voice.json (or $AGENTVID_HOME), {} when missing or unreadable. */
+/** ~/.sokinl/voice.json (or $AGENTVID_HOME), {} when missing or unreadable. */
 export function readVoicePrefs() {
   const file = join(agentvidHome(), "voice.json");
   try {
@@ -77,9 +77,9 @@ export function resolveProjectVoice({ themeVoice, prefs = {}, language, flags = 
   const want = { ...profiled, ...over };
   let from = "theme";
   if (flags.engine || flags.voice) from = "flags";
-  else if (pref.voice) from = "~/.agentvid/voice.json";
+  else if (pref.voice) from = "~/.sokinl/voice.json";
   else if (profiled.voice) from = `profile=${profile}`;
-  else if (Object.keys(pref).length) from = "~/.agentvid/voice.json";
+  else if (Object.keys(pref).length) from = "~/.sokinl/voice.json";
   // another engine: the theme's model / style / tempo belong to its own engine, start from that engine's defaults
   let voice = want.engine && want.engine !== themeVoice.engine ? { engine: want.engine, tempo: 1.0, ...want } : { ...themeVoice, ...want };
   if (!PROJECT_VOICE_ENGINES.includes(voice.engine))

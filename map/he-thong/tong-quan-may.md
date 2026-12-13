@@ -41,7 +41,7 @@ ssh luongthanhvanlong@100.108.187.23 "<lệnh ngắn>"
 | `$WS/.agents/` | Task, run, state, log, config. `config/`, `state/*.env`, `budget/budget.json` chứa khoá: cấm đọc |
 | `~/claude-bridge/` | Cầu Claude PC sang DSH. Xem [[cau-claude-bridge]] |
 | `~/BAN_DO/` | Bản đồ cũ trên Mac, kèm `graph/` nặng khoảng 200 MB |
-| `~/.agentvid/` | `models/`, `py/`, `vieneu-env/` (TTS VieNeu local) |
+| `~/.sokinl/` | `models/`, `py/`, `vieneu-env/` (TTS VieNeu local) |
 | `~/.cloudflared/` | Config tunnel (`config.yml`, `house.yml`, `framejam.yml`) và credentials: cấm đọc |
 | `~/Library/LaunchAgents/` | Plist `com.sokinl.*`. Xem [[dich-vu]] |
 | `~/.local/bin/gflow` | CLI Google Flow (cài bằng uv) |

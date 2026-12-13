@@ -40,7 +40,7 @@ if [ "$changed" = 0 ]; then
   echo "Không có gì lệch: $n file đã khớp bản trước patch."
 elif [ "$APPLY" = 1 ]; then
   echo "ĐÃ rollback $changed/$n file. Kiểm tra lại:"
-  echo "  node ~/.claude/skills/agentvid-motion-farm-market-9x16/scripts/new-project.mjs --list-voices | head -3"
+  echo "  node ~/.claude/skills/sokinl-motion-farm-market-9x16/scripts/new-project.mjs --list-voices | head -3"
   echo "  (farm-market scaffold giờ trả lại giọng Ngọc Huyền — đúng như trước 2026-11-01)"
 else
   echo "$changed/$n file lệch bản trước patch — chạy lại với --apply để khôi phục."

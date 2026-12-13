@@ -9,7 +9,7 @@ Review + stamp gate A/B/C cho project `<abs project>` (builder `<builder-name>`,
 1. Đọc `data/facts.md`, `brief.md`, report gate A/B, và mở lại nguồn fact/license được cite (URL + ngày đọc).
 2. **Tự chạy lại** gate script (không tin report builder):
    - motion: `python3 scripts/review-motion-script.py --project .` ; `rm -rf snapshots && python3 scripts/review-ui.py --project . --capture`
-   - explainer: `python3 "<SKILL>/scripts/review-script.py" --project "<proj>"` ; `python3 "<SKILL>/scripts/review-ui.py" --project "<proj>" --capture` (đặt `PATH=$HOME/.agentvid/py/bin:$PATH`).
+   - explainer: `python3 "<SKILL>/scripts/review-script.py" --project "<proj>"` ; `python3 "<SKILL>/scripts/review-ui.py" --project "<proj>" --capture` (đặt `PATH=$HOME/.sokinl/py/bin:$PATH`).
 3. Mở **contact sheet + frame full-size** bằng `read_image`, kiểm: text trong safe box, không tràn/đè, dấu tiếng Việt, số khớp lời, màu option đúng index, caption không che chữ.
 4. Trả lời từng mục checklist trong report; mọi warning phải được trả trong `--notes` (đã sửa gì / vì sao ổn / nguồn nào đã mở).
 

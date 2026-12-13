@@ -79,7 +79,7 @@ hoặc bật AI reviewer.
 ## Hosting thật (nếu muốn khỏi phụ thuộc Mac)
 
 Backend cần runtime nặng (FFmpeg, Python+numpy/scipy, ImageMagick, Chromium cho HyperFrames, VieNeu-TTS ~1GB).
-VPS thuê ngoài cần: 4 vCPU/8GB RAM trở lên + cài lại stack + copy `~/.agentvid`, `~/.claude/skills`; TTS CPU sẽ chậm hơn Mac.
+VPS thuê ngoài cần: 4 vCPU/8GB RAM trở lên + cài lại stack + copy `~/.sokinl`, `~/.claude/skills`; TTS CPU sẽ chậm hơn Mac.
 Cách gọn nhất: giữ Mac làm render farm, chỉ cần thêm **Cloudflare Named Tunnel + domain** (URL cố định, không đổi sau restart),
 hoặc dùng Tailscale/ZeroTier nếu chỉ cho người thân.
 

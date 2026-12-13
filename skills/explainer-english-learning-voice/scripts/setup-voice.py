@@ -2,13 +2,13 @@
 
   python setup-voice.py                 # install (skips what is already there), then a 2-second test read
   python setup-voice.py --check         # only report: exit 0 = ready, 1 = not ready
-  python setup-voice.py --voice "Hải Đăng"   # also make this voice your default for every skill (~/.agentvid/voice.json)
+  python setup-voice.py --voice "Hải Đăng"   # also make this voice your default for every skill (~/.sokinl/voice.json)
 
 What it does (first run ~2–5 min, ~1.2 GB disk, no GPU and no API key needed):
   1. needs `uv` (a Python installer); if missing it prints the one-line command to install it
-  2. makes ~/.agentvid/vieneu-env (Python 3.12) and installs `vieneu` (+ `kokoro-onnx` for English lines)
+  2. makes ~/.sokinl/vieneu-env (Python 3.12) and installs `vieneu` (+ `kokoro-onnx` for English lines)
   3. downloads the voice model on the test read (VieNeu v3 Turbo ~580 MB; Kokoro int8 ~120 MB)
-  4. writes ~/.agentvid/voice.json {"engine": "vieneu"} so tts.py uses the local voice
+  4. writes ~/.sokinl/voice.json {"engine": "vieneu"} so tts.py uses the local voice
 Set AGENTVID_HOME to put everything somewhere else.
 """
 import argparse

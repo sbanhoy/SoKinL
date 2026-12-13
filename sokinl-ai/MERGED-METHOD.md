@@ -1,7 +1,7 @@
 # MERGED METHOD — một cách làm chung cho cả hai bộ video
 
 Tài liệu này là bản gộp cách làm của 5 kit SoKinL AI độc lập đã cài
-(`agentvid-motion-farm-market-9x16` + `agentvid-motion-tech-brief-9x16`) thành **một pipeline 12 bước**.
+(`sokinl-motion-farm-market-9x16` + `sokinl-motion-tech-brief-9x16`) thành **một pipeline 12 bước**.
 App `sokinl-ai` chính là bộ chạy của pipeline này.
 
 ## 1. Hai kit khác nhau ở đâu, giống nhau ở đâu

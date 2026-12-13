@@ -6,13 +6,17 @@ import {renderStill, selectComposition} from '@remotion/renderer';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const [compId, outFile = 'out/scene_manifest.json'] = process.argv.slice(2);
+// 09/12: dau ra + public nam trong job (source render/job_env.sh truoc -> JO, JP); khong ghi vao thu muc skill.
+if (!process.env.JO || !process.env.JP) { console.error('Thieu JO/JP: chay "source ../render/job_env.sh" voi JOB_DIR=work/<ngay>-<viec>'); process.exit(2); }
+const OUT = process.env.JO;
+const publicDir = process.env.JP;
+const [compId, outFile = path.join(OUT, 'scene_manifest.json')] = process.argv.slice(2);
 if (!compId) {
   console.error('Thiếu CompositionId');
   process.exit(2);
 }
 const inputProps = {guManifest: true};
-const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts')});
+const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts'), publicDir});
 const composition = await selectComposition({serveUrl, id: compId, inputProps});
 const scenes = new Map();
 const texts = new Map();
@@ -21,7 +25,7 @@ const warnings = [];
 await renderStill({
   composition, serveUrl, inputProps, frame: 0, timeoutInMilliseconds: 180000, // 17/11: cả video ~31 cảnh dựng cùng lúc
 
-  output: path.resolve('out/gu/_manifest_probe.png'),
+  output: (fs.mkdirSync(path.join(OUT, 'gu'), {recursive: true}), path.join(OUT, 'gu', '_manifest_probe.png')),
   onBrowserLog: (log) => {
     const t = log.text ?? '';
     if (t.startsWith('GU_MANIFEST_SCENE ')) {

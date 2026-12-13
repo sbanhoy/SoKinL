@@ -1,13 +1,13 @@
 ---
 loai: kenh
-cap_nhat: 2026-11-25
+cap_nhat: 2026-12-10
 nguon: khảo sát nền tảng 24/11 (support.google.com/youtube, blog.youtube 10/8/2026, vnreview 14/5/2026, dynamoi 19/11/2026…); kế hoạch v3
 chu_so_huu: claude-chi-huy
 ---
 
 # Kiếm tiền theo nền tảng (Việt Nam)
 
-Số đo ngày 24/11/2026. Trang trợ giúp thường không ghi ngày. Chỗ nào chưa có nguồn chính thức thì ghi **chưa xác minh**.
+Số đo ngày 24/11/2026, **kiểm lại 10/12/2026** (support.google.com/youtube/answer/13429240 + 72851, blog.youtube «youtube-partner-program-updates-2027», dynamoi.com/data/youtube-adsense-rpm/vn): ngưỡng YPP, fan funding, mốc 1/2/2027 khớp; fan funding cần thêm xác minh 2 bước; đạt ngưỡng phải tự nộp đơn. Trang trợ giúp thường không ghi ngày. Chỗ nào chưa có nguồn chính thức thì ghi **chưa xác minh**.
 
 ## Kết luận
 - Tiền từ view ở VN rất thấp. Doanh thu nên đến từ fan funding và affiliate ngoài ngành tài chính (năm đầu không nhận affiliate hay tài trợ ngành tài chính, xem [[ngan-hang-ymyl]]). Quảng cáo chỉ là phụ.
@@ -21,7 +21,7 @@ Số đo ngày 24/11/2026. Trang trợ giúp thường không ghi ngày. Chỗ n
 | Chia doanh thu Shorts từ 1/2/2027 | Duy trì 10 triệu view Shorts/90 ngày, kể cả kênh cũ | Thấp hơn vẫn ở YPP, vẫn có tiền video dài |
 | **Fan funding** (Membership, Super Chat, Super Thanks, Shopping) | 500 sub + 3 video công khai/90 ngày + 3.000 giờ/12 tháng, hoặc 3 triệu view Shorts/90 ngày | VN nằm trong danh sách. Ngưỡng không đổi năm 2027 |
 | Quỹ Premium Lite | Từ 2027 | Chia 55% video dài, 45% Shorts |
-- RPM video dài VN khoảng **0,16 USD/1.000 view** (CPM ~1,13 USD). Nguồn dynamoi.com (cập nhật 19/11/2026), chỉ tính kênh kết nối Dynamoi, là ước tính. Một triệu view ≈ 160 USD ≈ 4 triệu đồng.
+- RPM VN khoảng **0,176 USD/1.000 view** (11/2025–10/2026, dao động tháng 0,018–0,178 USD; số 24/11 là 0,16). Nguồn dynamoi.com (kiểm 10/12/2026), chỉ tính kênh kết nối Dynamoi, gộp mọi định dạng, là ước tính. Một triệu view ≈ 160 USD ≈ 4 triệu đồng.
 - RPM Shorts cho VN: không có số.
 
 ## Facebook
@@ -61,4 +61,4 @@ Số đo ngày 24/11/2026. Trang trợ giúp thường không ghi ngày. Chỗ n
 - Xác thực SĐT VN, bật 2FA passkey. Tài khoản OAuth upload tách khỏi tài khoản sở hữu kênh.
 - Không mua sub hay view, không VPN, không đổi vùng để vào chương trình.
 
-Xem [[lo-trinh]], [[dinh-vi]].
+Xem [[lo-trinh]], [[dinh-vi]], [[ke-hoach-kiem-tien-youtube]].

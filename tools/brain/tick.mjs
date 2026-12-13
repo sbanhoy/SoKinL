@@ -18,6 +18,14 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawn, spawnSync } from "node:child_process";
 
+// P3 L1: nạp mềm — thiếu/hỏng module thì tick vẫn chạy shadow như cũ.
+let bucTrucCaL1 = null;
+try {
+  ({ buoc: bucTrucCaL1 } = await import("./truc-ca-l1.mjs"));
+} catch {
+  bucTrucCaL1 = null;
+}
+
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const NOW_JS = path.join(HERE, "now.mjs");
 const S0_JS = path.join(HERE, "s0.mjs");
@@ -410,6 +418,16 @@ function main(argv) {
       if (moc !== null) hanhDong.splice(hanhDong.length - 1, 0, { loai: "s0", spawn: moc });
       const team = mocTeamTick(root);
       if (team !== null) hanhDong.splice(hanhDong.length - 1, 0, { loai: "team-tick", spawn: team });
+      // P3 L1 (09/12): trực ca chạy thật khi có công tắc .agents/state/TRUC_CA_L1.
+      if (bucTrucCaL1) try {
+        const l1 = bucTrucCaL1(root, {
+          goiTrucCa: hanhDong.some((h) => h.loai === "goi-truc-ca") && tt.hang_doi.running === 0,
+          gayHolder: tt.baton && tt.baton.con_han ? String(tt.baton.holder || "") : "",
+        });
+        if (l1 !== null) hanhDong.splice(hanhDong.length - 1, 0, { loai: "truc-ca-l1", ...l1 });
+      } catch (e) {
+        hanhDong.splice(hanhDong.length - 1, 0, { loai: "truc-ca-l1", pha: "loi", loi: String(e.message).slice(0, 200) });
+      }
     }
 
     const dong = {

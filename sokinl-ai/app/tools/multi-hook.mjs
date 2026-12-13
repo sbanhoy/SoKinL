@@ -29,6 +29,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { openVideoInFramejam } from "./framejam-bridge.mjs";
 
 const HYPERFRAMES = "hyperframes@0.8.75";
 const LABELS = ["A", "B", "C"];
@@ -197,3 +198,11 @@ fs.rmSync(body, { force: true });
 for (const c of clips) if (c.clip) fs.rmSync(c.clip, { force: true });
 fs.writeFileSync(path.join(outDir, "multi-hook.json"), JSON.stringify(manifest, null, 2) + "\n");
 console.log(`→ ${path.relative(process.cwd(), path.join(outDir, "multi-hook.json"))} (${manifest.variants.length} biến thể)`);
+if (!has("dry-run") && !has("no-render") && clips.some((c) => c.clip)) {
+  try {
+    const firstOut = path.join(outDir, `master-hook${clips[0].label}.mp4`);
+    openVideoInFramejam(projectDir, { videoPath: fs.existsSync(firstOut) ? firstOut : master, label: "Multi-hook A/B/C" });
+  } catch (err) {
+    console.warn(`[multi-hook] không cập nhật được data/versions.json: ${err.message}`);
+  }
+}

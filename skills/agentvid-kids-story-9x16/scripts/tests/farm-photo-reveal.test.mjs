@@ -36,7 +36,6 @@ try {
     tl.seek(time, false); return {time,first:Number(getComputedStyle(imgs[0]).opacity),second:Number(getComputedStyle(imgs[1]).opacity)};
   });
   document.getElementById('result').textContent=JSON.stringify({initial,samples});
-  gsap.ticker.sleep();
 } catch (e) { document.getElementById('result').textContent=JSON.stringify({error:String(e)}); }
 </script>`;
     const file = join(dir, "test.html");

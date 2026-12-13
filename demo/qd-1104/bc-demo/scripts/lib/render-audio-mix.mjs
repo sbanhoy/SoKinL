@@ -50,6 +50,29 @@ export function renderAudioMix(root, { scenes, sfxEvents, grid, stems }) {
     g.push(`[1:a]${FMT},volume=${musicGain(outroFile)}dB,afade=t=in:d=2.5,adelay=delays=${Math.round(cfg.outroBed * 1000)}:all=1[bed]`);
     g.push("[main][bed]amix=inputs=2:normalize=0:dropout_transition=0[mus]");
   } else g.push("[main]anull[mus]");
+  // Nhường dải 2.5kHz cho giọng đọc (nơi phụ âm sống) nhưng KHÔNG đụng dưới 150Hz để trống/bass
+  // còn lực đập; sidechain 2.2 thay 3.0 để nhạc "thở" theo câu nói thay vì bị bóp phẳng.
+  g.push("[mus]equalizer=f=2500:t=q:w=1.4:g=-3.5[musEq]");
+  // Beat Stop (V5 §3.4): ngắt bặt nhạc 0.4s NGAY TRƯỚC cảnh lật vấn đề/báo giá, để câu chốt rơi
+  // vào khoảng lặng. Mặc định bám cảnh cuối (offer/climax); tắt bằng cfg.beatStop = false.
+  {
+    const bs = cfg.beatStop === false ? null : (cfg.beatStop || { scene: "last", lead: 0.4, dur: 0.4 });
+    let at = null;
+    if (bs) {
+      const dur = Number(bs.dur ?? 0.4);
+      if (bs.at != null) at = Number(bs.at);
+      else {
+        const target = bs.scene && bs.scene !== "last" ? scenes.find((x) => x.id === bs.scene) : scenes[scenes.length - 1];
+        if (target) at = Math.max(0.2, target.start - Number(bs.lead ?? 0.4));
+      }
+      if (at != null) {
+        g.push(`[musEq]volume=enable='between(t,${at.toFixed(2)},${(at + dur).toFixed(2)})':volume=0[musStop]`);
+        console.log(`beat stop: nhạc tắt ${dur}s tại ${at.toFixed(2)}s`);
+      }
+    }
+    if (at == null) g.push("[musEq]anull[musStop]");
+  }
+
 
   const vo = [];
   for (const s of scenes) {
@@ -65,12 +88,16 @@ export function renderAudioMix(root, { scenes, sfxEvents, grid, stems }) {
       vo.push(`[vl${idx}_${i}]`);
     });
   }
-  g.push(`${vo.join("")}amix=inputs=${vo.length}:normalize=0:dropout_transition=0,asplit=${stems ? 4 : 3}[vobus][voside][voenv]${stems ? "[vostem]" : ""}`);
+  // Chuỗi xử lý giọng chuẩn loa điện thoại (V5 §3.2): cắt rumble dưới 85Hz, bỏ ù 220Hz, đẩy rõ
+  // phụ âm ở 3.2kHz, hạ "xì" 6.8kHz, rồi nén nhẹ 2.5:1 để câu nào cũng nổi trên nhạc nền.
+  const VOICE_CHAIN = "highpass=f=85,equalizer=f=220:t=q:w=1.2:g=-2.0,equalizer=f=3200:t=q:w=1.0:g=2.8," +
+    "equalizer=f=6800:t=q:w=2.0:g=-2.0,acompressor=threshold=-18dB:ratio=2.5:attack=8:release=120:makeup=2dB";
+  g.push(`${vo.join("")}amix=inputs=${vo.length}:normalize=0:dropout_transition=0,${VOICE_CHAIN},asplit=${stems ? 4 : 3}[vobus][voside][voenv]${stems ? "[vostem]" : ""}`);
   // sidechaincompress stops output when its key input ends, so the voice key is padded to the full length;
   // without it the music vanishes after the last spoken line (measured: music gone from ~5 s on).
   g.push(`[voside]apad=whole_dur=${D}[vokey]`);
-  const duck = "sidechaincompress=threshold=0.03:ratio=3:attack=15:release=350:makeup=1";
-  g.push(stems ? `[mus][vokey]${duck},asplit=2[musd][musstem]` : `[mus][vokey]${duck}[musd]`);
+  const duck = "sidechaincompress=threshold=0.03:ratio=2.2:attack=15:release=350:makeup=1";
+  g.push(stems ? `[musStop][vokey]${duck},asplit=2[musd][musstem]` : `[musStop][vokey]${duck}[musd]`);
 
   const fx = [];
   const byFile = new Map();

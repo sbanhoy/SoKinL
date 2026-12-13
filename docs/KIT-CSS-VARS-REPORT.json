@@ -1,0 +1,4050 @@
+{
+  "generatedAt": "2026-11-08T05:50:03.722Z",
+  "root": "/Users/luongthanhvanlong/VScode/Content Creater/kits",
+  "write": false,
+  "totals": {
+    "files": 298,
+    "changed": 0,
+    "hex": 0,
+    "rgb": 0,
+    "shades": 0,
+    "blend": 0,
+    "surface": 0,
+    "alias": 0,
+    "nested": 0,
+    "maxDrift": 0
+  },
+  "files": [
+    {
+      "file": "kits/xin-gioi-thieu-voi-moi-nguoi-6/farm.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/xin-gioi-thieu-voi-moi-nguoi-6/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/xin-gioi-thieu-voi-moi-nguoi-6/layout.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/xin-gioi-thieu-voi-moi-nguoi-6/scenes.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/xin-gioi-thieu-voi-moi-nguoi-6/theme.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/xin-gioi-thieu-voi-moi-nguoi-6/styles/fresh.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/xin-gioi-thieu-voi-moi-nguoi-6/styles/gift.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/xin-gioi-thieu-voi-moi-nguoi-6/styles/kraft.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/vua-xoai-nha-toi-moi-hai/farm.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/vua-xoai-nha-toi-moi-hai/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/vua-xoai-nha-toi-moi-hai/layout.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/vua-xoai-nha-toi-moi-hai/scenes.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/vua-xoai-nha-toi-moi-hai/theme.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/vua-xoai-nha-toi-moi-hai/styles/fresh.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/vua-xoai-nha-toi-moi-hai/styles/gift.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/vua-xoai-nha-toi-moi-hai/styles/kraft.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/video-videoagent-kit-9x16/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/video-videoagent-kit-9x16/framejam-style.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/video-videoagent-kit-9x16/tb-base.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/video-videoagent-kit-9x16/tb-cover.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/video-videoagent-kit-9x16/tb-scenes.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/video-videoagent-kit-9x16/styles/grid-whiteboard.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/video-videoagent-kit-9x16/styles/night-teal.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/video-ban-kho-muc-duc-loi/farm.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/video-ban-kho-muc-duc-loi/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/video-ban-kho-muc-duc-loi/layout.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/video-ban-kho-muc-duc-loi/scenes.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/video-ban-kho-muc-duc-loi/theme.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/video-ban-kho-muc-duc-loi/styles/fresh.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/video-ban-kho-muc-duc-loi/styles/gift.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/video-ban-kho-muc-duc-loi/styles/kraft.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/test6-product-promo-9x16/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/tech-brief-wifi7-9x16/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/tech-brief-wifi7-9x16/tb-base.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/tech-brief-wifi7-9x16/tb-cover.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/tech-brief-wifi7-9x16/tb-scenes.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/tech-brief-wifi7-9x16/styles/grid-whiteboard.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/tech-brief-wifi7-9x16/styles/night-teal.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/so-sanh-suc-manh-giua-gemini/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/so-sanh-suc-manh-giua-gemini/tb-base.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/so-sanh-suc-manh-giua-gemini/tb-cover.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/so-sanh-suc-manh-giua-gemini/tb-scenes.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/so-sanh-suc-manh-giua-gemini/styles/grid-whiteboard.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink"
+      ]
+    },
+    {
+      "file": "kits/so-sanh-suc-manh-giua-gemini/styles/night-teal.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/option-compare-editors-9x16/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/option-compare-editors-9x16/theme.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/option-compare-editors-9x16/styles/crt-signal-hud.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/option-compare-editors-9x16/styles/layout-crt.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink"
+      ]
+    },
+    {
+      "file": "kits/nha-toi-ban-mat-ong-rung/farm.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/nha-toi-ban-mat-ong-rung/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/nha-toi-ban-mat-ong-rung/layout.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/nha-toi-ban-mat-ong-rung/scenes.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/nha-toi-ban-mat-ong-rung/theme.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/nha-toi-ban-mat-ong-rung/styles/fresh.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/nha-toi-ban-mat-ong-rung/styles/gift.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/nha-toi-ban-mat-ong-rung/styles/kraft.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/nha-toi-ban-kho-muc-duc/farm.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/nha-toi-ban-kho-muc-duc/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/nha-toi-ban-kho-muc-duc/layout.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/nha-toi-ban-kho-muc-duc/scenes.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/nha-toi-ban-kho-muc-duc/theme.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/nha-toi-ban-kho-muc-duc/styles/fresh.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/nha-toi-ban-kho-muc-duc/styles/gift.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/nha-toi-ban-kho-muc-duc/styles/kraft.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/nha-toi-ban-dua-luoi-hoang/farm.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/nha-toi-ban-dua-luoi-hoang/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/nha-toi-ban-dua-luoi-hoang/layout.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/nha-toi-ban-dua-luoi-hoang/scenes.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/nha-toi-ban-dua-luoi-hoang/theme.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/nha-toi-ban-dua-luoi-hoang/styles/fresh.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/nha-toi-ban-dua-luoi-hoang/styles/gift.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/nha-toi-ban-dua-luoi-hoang/styles/kraft.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/nha-toi-ban-dau-dau-phong/farm.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/nha-toi-ban-dau-dau-phong/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/nha-toi-ban-dau-dau-phong/layout.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/nha-toi-ban-dau-dau-phong/scenes.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/nha-toi-ban-dau-dau-phong/theme.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/nha-toi-ban-dau-dau-phong/styles/fresh.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/nha-toi-ban-dau-dau-phong/styles/gift.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/nha-toi-ban-dau-dau-phong/styles/kraft.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/moi-ve-5-mau-ao-he/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-woodcut-film/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-woodcut-film/woodcut.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-woodcut-film/assets/vendor/katex/katex.min.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-whiteboard-draw/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-whiteboard-draw/whiteboard.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-website-build-reel/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-website-build-reel/website-build-reel.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-website-build-reel/assets/vendor/katex/katex.min.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-travel-spot/farm.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-travel-spot/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-travel-spot/layout.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-travel-spot/scenes.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-travel-spot/theme.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-travel-spot/travel.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-travel-spot/styles/fresh.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-travel-spot/styles/gift.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-travel-spot/styles/kraft.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-system-decode/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-system-decode/layout.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-system-decode/scenes.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-system-decode/system-decode.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink"
+      ]
+    },
+    {
+      "file": "kits/kit-system-decode/theme.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-stickman-meme/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-stickman-meme/stickman-meme.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-science-paper/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-science-paper/math-formula.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-science-paper/assets/vendor/katex/katex.min.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-samples-1103/tech/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-samples-1103/tech/tb-base.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-samples-1103/tech/tb-cover.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-samples-1103/tech/tb-scenes.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-samples-1103/tech/styles/grid-whiteboard.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-samples-1103/tech/styles/night-teal.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-samples-1103/profile-intro/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-samples-1103/profile-intro/styles-fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-samples-1103/profile-intro/styles.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-samples-1103/profile-intro/styles/swiss-grid/motion.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-samples-1103/profile-intro/styles/sage-ink-press/motion.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-samples-1103/product-promo/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-samples-1103/option-compare/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-samples-1103/option-compare/theme.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-samples-1103/option-compare/styles/crt-signal-hud.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-samples-1103/option-compare/styles/layout-crt.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-samples-1103/farm/farm.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-samples-1103/farm/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-samples-1103/farm/layout.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-samples-1103/farm/scenes.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-samples-1103/farm/theme.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-samples-1103/farm/styles/fresh.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-samples-1103/farm/styles/gift.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-samples-1103/farm/styles/kraft.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-samples-1103/explainer/palette.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-samples-1103/explainer/theme.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-samples-1103/explainer/palettes/light.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-samples-1103/english-learning/template/palette.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-samples-1103/english-learning/template/theme.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-samples-1103/english-learning/template/palettes/light.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-samples-1103/comic/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-samples-1103/comic/scenes.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-samples-1103/comic/theme.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-samples-1103/big-canvas/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-samples-1103/big-canvas/theme.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-product-launch/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-product-launch/product-launch.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-paper-collage/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-paper-collage/paper-collage.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-paper-collage/assets/vendor/katex/katex.min.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-niche-explainer/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-niche-explainer/niche-explainer.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-news-reel/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-news-reel/news-reel.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-news-reel/assets/vendor/katex/katex.min.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-myth-busting/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-myth-busting/myth-busting.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-math-formula/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-math-formula/math-formula.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-math-formula/assets/vendor/katex/katex.min.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-mascot-3d/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-mascot-3d/mascot-3d.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-mascot-3d/assets/vendor/katex/katex.min.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-life-problem/engine/styles.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-learning-path/farm.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-learning-path/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-learning-path/layout.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-learning-path/learning-path.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-learning-path/scenes.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-learning-path/theme.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-learning-path/styles/fresh.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-learning-path/styles/gift.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-learning-path/styles/kraft.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-kinetic-type/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-kinetic-type/kinetic-type.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-kids-story/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-kids-story/kids-scenes.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-kids-story/tb-base.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-kids-story/tb-cover.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-kids-story/tb-scenes.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-kids-story/styles/cinematic.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-kids-story/styles/grid-whiteboard.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-kids-story/styles/night-teal.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-kids-story/styles/page-turn.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-kids-story/styles/storybook-pastel.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink"
+      ]
+    },
+    {
+      "file": "kits/kit-hiring/farm.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-hiring/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-hiring/hiring.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-hiring/layout.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-hiring/scenes.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-hiring/theme.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-hiring/styles/fresh.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-hiring/styles/gift.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-hiring/styles/kraft.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-english-listening/english-listening.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-english-listening/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-documentary/documentary.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-documentary/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-documentary/assets/vendor/katex/katex.min.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-cinematic-explain/cinematic.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-cinematic-explain/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-cinematic-explain/assets/vendor/katex/katex.min.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-beat-motion/beat-motion.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-beat-motion/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-app-teardown/app-teardown.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/kit-app-teardown/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-animated-lecture/animated-lecture.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-animated-lecture/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/kit-animated-lecture/assets/vendor/katex/katex.min.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/hay-giai-thich-du-an-doanh/palette.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/hay-giai-thich-du-an-doanh/theme.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/hay-giai-thich-du-an-doanh/palettes/light.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/gioi-thieu-toi-la-kien-truc/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/gioi-thieu-toi-la-kien-truc/styles-fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/gioi-thieu-toi-la-kien-truc/styles.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/gioi-thieu-toi-la-kien-truc/styles/swiss-grid/motion.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/gioi-thieu-toi-la-kien-truc/styles/sage-ink-press/motion.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/gemini-4-agron-vs-claude-fable/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/gemini-4-agron-vs-claude-fable/tb-base.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/gemini-4-agron-vs-claude-fable/tb-cover.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/gemini-4-agron-vs-claude-fable/tb-scenes.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/gemini-4-agron-vs-claude-fable/styles/grid-whiteboard.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink"
+      ]
+    },
+    {
+      "file": "kits/gemini-4-agron-vs-claude-fable/styles/night-teal.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/farm-market-v2/styles/v2.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/explainer-ai-music-license-9x16/palette.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/explainer-ai-music-license-9x16/theme.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/explainer-ai-music-license-9x16/palettes/light.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/demo-nha-vuon-chanh-mat-ong/farm.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/demo-nha-vuon-chanh-mat-ong/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/demo-nha-vuon-chanh-mat-ong/layout.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/demo-nha-vuon-chanh-mat-ong/scenes.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/demo-nha-vuon-chanh-mat-ong/theme.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/demo-nha-vuon-chanh-mat-ong/styles/fresh.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/demo-nha-vuon-chanh-mat-ong/styles/gift.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/demo-nha-vuon-chanh-mat-ong/styles/kraft.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/demo-farm-market-v2-chanh-mat-ong/farm.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/demo-farm-market-v2-chanh-mat-ong/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/demo-farm-market-v2-chanh-mat-ong/layout.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/demo-farm-market-v2-chanh-mat-ong/scenes.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/demo-farm-market-v2-chanh-mat-ong/theme.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/demo-farm-market-v2-chanh-mat-ong/styles/fresh.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/demo-farm-market-v2-chanh-mat-ong/styles/gift.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/demo-farm-market-v2-chanh-mat-ong/styles/kraft.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/demo-farm-market-v2-chanh-mat-ong/styles/v2.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/demo-farm-market-v2-chanh-mat-ong/scenes/v2.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/day-la-minh-nhot-1-dop/farm.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/day-la-minh-nhot-1-dop/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/day-la-minh-nhot-1-dop/layout.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/day-la-minh-nhot-1-dop/scenes.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/day-la-minh-nhot-1-dop/theme.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/day-la-minh-nhot-1-dop/styles/fresh.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/day-la-minh-nhot-1-dop/styles/gift.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/day-la-minh-nhot-1-dop/styles/kraft.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/dau-lac-nguyen-chat-duoc-khep/farm.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/dau-lac-nguyen-chat-duoc-khep/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/dau-lac-nguyen-chat-duoc-khep/layout.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/dau-lac-nguyen-chat-duoc-khep/scenes.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/dau-lac-nguyen-chat-duoc-khep/theme.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/dau-lac-nguyen-chat-duoc-khep/styles/fresh.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/dau-lac-nguyen-chat-duoc-khep/styles/gift.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/dau-lac-nguyen-chat-duoc-khep/styles/kraft.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/con-toi-noi-i-m-agree-moi/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/con-toi-noi-i-m-agree-moi/tb-base.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/con-toi-noi-i-m-agree-moi/tb-cover.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/con-toi-noi-i-m-agree-moi/tb-scenes.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/con-toi-noi-i-m-agree-moi/styles/grid-whiteboard.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/con-toi-noi-i-m-agree-moi/styles/night-teal.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/con-toi-noi-i-m-agree/palette.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/con-toi-noi-i-m-agree/theme.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/con-toi-noi-i-m-agree/palettes/light.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/con-noi-i-very-like/palette.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/con-noi-i-very-like/theme.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/con-noi-i-very-like/palettes/light.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/comic-hype-free-music-sfx-9x16/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/comic-hype-free-music-sfx-9x16/scenes.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/comic-hype-free-music-sfx-9x16/theme.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/chom-chom-vuon-quang-ngai-chi/farm.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/chom-chom-vuon-quang-ngai-chi/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/chom-chom-vuon-quang-ngai-chi/layout.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/chom-chom-vuon-quang-ngai-chi/scenes.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/chom-chom-vuon-quang-ngai-chi/theme.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/chom-chom-vuon-quang-ngai-chi/styles/fresh.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/chom-chom-vuon-quang-ngai-chi/styles/gift.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/chom-chom-vuon-quang-ngai-chi/styles/kraft.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/chom-chom-long-khanh-45k-kg/farm.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/chom-chom-long-khanh-45k-kg/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/chom-chom-long-khanh-45k-kg/layout.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/chom-chom-long-khanh-45k-kg/scenes.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/chom-chom-long-khanh-45k-kg/theme.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/chom-chom-long-khanh-45k-kg/styles/fresh.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/chom-chom-long-khanh-45k-kg/styles/gift.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/chom-chom-long-khanh-45k-kg/styles/kraft.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/capcut-premiere-hay-ai-editor-cho-2/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/capcut-premiere-hay-ai-editor-cho-2/theme.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "accent",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "file": "kits/capcut-premiere-hay-ai-editor-cho-2/styles/crt-signal-hud.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/capcut-premiere-hay-ai-editor-cho-2/styles/layout-crt.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": [
+        "ink"
+      ]
+    },
+    {
+      "file": "kits/ai-edit-suite-9x16/assets/fonts/fonts.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/ai-edit-suite-9x16/assets/fonts/remote.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/ai-edit-suite-9x16/assets/fonts/script-remote.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    },
+    {
+      "file": "kits/ai-edit-suite-9x16/assets/fonts/script.css",
+      "hex": 0,
+      "rgb": 0,
+      "shades": 0,
+      "blend": 0,
+      "surface": 0,
+      "alias": 0,
+      "nested": 0,
+      "maxDrift": 0,
+      "channels": []
+    }
+  ]
+}

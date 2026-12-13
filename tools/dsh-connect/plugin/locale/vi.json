@@ -1,0 +1,14 @@
+{
+  "meta": {
+    "title": "DeepSeek Connect",
+    "description": "Nhận việc trong hàng đợi DeepSeek Connect, báo tiến trình và nộp kết quả ngay trong phiên DSH."
+  },
+  "tools": {
+    "claim": "Nhận việc kế tiếp của agent này và giữ quyền chạy trong một khoảng thời gian.",
+    "progress": "Ghi một dòng tiến trình vào nhật ký việc đang làm.",
+    "submit": "Nộp câu trả lời cuối cùng kèm file kết quả cho việc đang làm.",
+    "fail": "Đóng việc đang làm với trạng thái thất bại và lý do cụ thể.",
+    "status": "Đọc một việc: trạng thái, thời hạn giữ, kết quả và file.",
+    "identity": "Cho biết phiên này đang là agent nào và đứng ở đâu."
+  }
+}

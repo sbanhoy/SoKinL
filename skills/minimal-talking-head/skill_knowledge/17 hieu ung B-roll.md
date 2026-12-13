@@ -58,7 +58,7 @@ Mẫu đó là bản v3 ở `work/2026-12-06-kin-tap2-dung/work/p4/broll-mau/`. 
 
 1. **Giữ cấu trúc minimal + Kallaway.** B-roll là khung riêng (FS / FS-T); hiệu ứng sống trong khung đó. Không đưa đồ hoạ ra sau lưng người ở A-roll, không tách nền người để chèn đồ hoạ.
 2. **Mỗi đoạn FS-T, FS và B-roll vẽ bằng mã phải mang ít nhất 1 trong 17 hiệu ứng.** Ghi tên hiệu ứng vào cột `hieu_ung` của shotlist.
-   - Không lặp một hiệu ứng quá 2 cảnh liền nhau; một video nên có 3–5 hiệu ứng khác nhau.
+   - Không lặp một hiệu ứng quá 2 cảnh liền nhau. **Dùng rộng, không dùng tối thiểu** (anh 08/12): mốc Kin 2 v7 là 12/17 hiệu ứng trên 28 cảnh; bản chỉ 2–3 hiệu ứng là chưa đạt. (Bản trước ghi «3–5 hiệu ứng», em tự đặt, đã bỏ.)
 3. **Luật sàn chống AI**, rút từ hallmark và chỉnh cho video 9:16:
    - Không bóng, không quầng, không chuyển sắc, không vệt sáng quét trên vạch dữ liệu. Đường dữ liệu mảnh 2–4 px, điểm tròn chỉ ở mốc được nói ra.
    - **Miễn trừ theo mắt anh (07/12):** khối 3D được dùng khi hiệu ứng cần (Chart Grow), nhưng mỗi mặt một màu phẳng. Ánh sáng **môi trường** (vũng sáng trên sàn, quầng nền sau vật) được dùng để nhấn điểm chính, với điều kiện không nằm trên vạch, không lên chữ, bật một lần.

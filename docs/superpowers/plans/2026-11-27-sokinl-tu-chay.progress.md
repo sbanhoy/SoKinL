@@ -61,3 +61,6 @@
 - P4.2 xong: `AGENTS.md` 17.020 → 8.177 B (commit 21ff9a7); `~/.claude/AGENTS.md` 8.092 → 1.505 B (sao lưu ở `.agents/backup/agents-md-pre-gon-20261204/`).
 - Canary hook ECC (`tools/dsh-ecc/smoke.sh`) PASS: hook `pre:bash:dispatcher` chặn lệnh commit bỏ qua kiểm tra, 0 commit.
 - P5 (nâng ECC 2.2.3) giữ nguyên mốc sau 24/12: đổi hook toàn cục lúc 3 nhánh training đang chạy là rủi ro.
+
+## 09/12/2026
+- P3 trực ca chạy thật: `tools/brain/truc-ca-l1.mjs` (+8 test) nối vào tick qua nạp mềm; công tắc `.agents/state/TRUC_CA_L1`. Ca xong → verify-task độc lập → máy chép task R0–R1 vào night-queue, phiếu vào decisions/pending. brain 263/263. Bật công tắc sau khi DSH dọn ổ nhóm B xong.

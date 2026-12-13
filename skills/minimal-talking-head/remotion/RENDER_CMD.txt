@@ -1,3 +1,2 @@
-# CHUA CHAY. Cho anh Long tra loi ve khoa agentvid-kits-2026-10/.claims/render (dau cu tu 5/11).
-# Khi duoc phep: giu khoa render dung quy trinh xuong, roi chay DUNG 1 lenh duoi tren Mac:
-cd "/Users/luongthanhvanlong/VScode/Content Creater/skills/minimal-talking-head/remotion" && export PATH=/opt/homebrew/bin:$PATH && perl -e 'alarm 900; exec @ARGV' npx remotion render src/index.ts Test5s out/test-5s.mp4 --codec=h264 --crf=18 < /dev/null > logs/render.log 2>&1; echo "exit=$?" >> logs/render.log
+Render thu 5 s (09/12: dau ra vao job, khong vao skill):
+cd "/Users/luongthanhvanlong/VScode/Content Creater/skills/minimal-talking-head/remotion" && export PATH=/opt/homebrew/bin:$PATH && export JOB_DIR=work/<ngay>-<viec> && . ../render/job_env.sh && perl -e 'alarm 900; exec @ARGV' npx remotion render src/index.ts Test5s "$JO/test-5s.mp4" --codec=h264 --crf=18 --public-dir="$JP" < /dev/null > "$JL/render.log" 2>&1; echo "exit=$?" >> "$JL/render.log"

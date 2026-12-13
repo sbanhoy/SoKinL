@@ -1,0 +1,8 @@
+- insert:
+    - id: dsh-connect
+      name: '@local/dsh-connect'
+      config:
+        url: http://127.0.0.1:8788
+        token: ''
+        waitSeconds: 20
+        leaseSeconds: 900

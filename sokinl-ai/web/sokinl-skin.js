@@ -1,8 +1,11 @@
-/* framejam-skin.js — dọn giao diện FrameJam gốc cho người dùng cuối của SoKinL Studio.
+/* sokinl-skin.js — dọn giao diện review cho người dùng cuối của SoKinL Studio.
    1) Ẩn badge "Your agent is waiting" và thanh "Agent listening…" (làm ở CSS).
    2) Xoá các khối hướng dẫn dành cho lập trình viên: lệnh `npx -y framejam install …`,
       "Needs Node 22+ and ffmpeg", "Paste this into …", danh sách Cursor / Claude Code / Codex.
-   3) Giữ phiên làm việc tạm: tab còn mở thì project chưa bị dọn theo TTL (keepalive 60s). */
+   3) Khử dấu vết thương hiệu đi mượn: mọi chữ "FrameJam" / "AgentVid" còn sót trong bundle
+      của trình review được thay bằng "SoKinL AI" ngay khi render (chỉ đụng text node,
+      không đụng input / code / script / thuộc tính để không phá chức năng).
+   4) Giữ phiên làm việc tạm: tab còn mở thì project chưa bị dọn theo TTL (keepalive 60s). */
 (function () {
   "use strict";
 
@@ -63,6 +66,74 @@
     });
   }
 
+  // 3. Khử dấu vết thương hiệu đi mượn trong mọi text node đang hiển thị.
+  //    Thứ tự cụm dài trước, tổng quát sau. Không đụng `code/pre/script/style/textarea/input`
+  //    để giữ nguyên lệnh cài đặt và dữ liệu người dùng nhập.
+  var BRAND_RULES = [
+    [/cửa sổ FrameJam/gi, "trình dựng SoKinL AI"],
+    [/FrameJam Studio v7/gi, "SoKinL Studio Review v7"],
+    [/FrameJam Studio/gi, "SoKinL Studio Review"],
+    [/Chuẩn FrameJam/gi, "chuẩn SoKinL AI"],
+    [/FrameJam-compatible/gi, "SoKinL AI-compatible"],
+    [/FrameJam Review/gi, "SoKinL Review"],
+    [/FrameJam Engine/gi, "SoKinL Engine"],
+    [/FrameJam Gốc/gi, "SoKinL AI bản đầy đủ"],
+    [/(^|[^\w/])FrameJam(?![\w-])/g, "$1SoKinL AI"],
+    [/\bAgentVid\b/gi, "SoKinL AI"],
+  ];
+  var SKIP_TAGS = /^(CODE|PRE|SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION)$/;
+
+  function scrubText(node) {
+    var parent = node.parentNode;
+    if (!parent || (parent.nodeType === 1 && SKIP_TAGS.test(parent.tagName))) return;
+    var t = node.nodeValue;
+    if (!t || !/FrameJam|AgentVid|agentvid/i.test(t)) return;
+    var next = t;
+    for (var i = 0; i < BRAND_RULES.length; i++) next = next.replace(BRAND_RULES[i][0], BRAND_RULES[i][1]);
+    if (next !== t) node.nodeValue = next;
+  }
+
+  function scrubBrand() {
+    // a) Tiêu đề tab trình duyệt
+    try {
+      if (/FrameJam|AgentVid/i.test(document.title)) {
+        document.title = document.title.replace(/FrameJam/gi, "SoKinL AI").replace(/AgentVid/gi, "SoKinL AI");
+      }
+    } catch (e) {}
+    // b) Khung nhúng cùng tên miền (chế độ "bản đầy đủ" mở SPA trong iframe)
+    try {
+      Array.prototype.forEach.call(document.querySelectorAll("iframe"), function (fr) {
+        var doc = null;
+        try {
+          doc = fr.contentDocument;
+        } catch (e) {
+          return; // khác tên miền: bỏ qua
+        }
+        if (doc && doc.body) scrubTree(doc.body);
+      });
+    } catch (e) {}
+    // c) Trang hiện tại
+    if (document.body) scrubTree(document.body);
+  }
+
+  function scrubTree(root) {
+    if (!root || !document.createTreeWalker) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+    var n;
+    while ((n = walker.nextNode())) scrubText(n);
+    // Nhãn nằm trong thuộc tính người dùng nhìn thấy (title / aria-label / placeholder / alt)
+    var attrs = ["title", "aria-label", "placeholder", "alt"];
+    Array.prototype.forEach.call(root.querySelectorAll("[title],[aria-label],[placeholder],[alt]"), function (el) {
+      for (var i = 0; i < attrs.length; i++) {
+        var v = el.getAttribute(attrs[i]);
+        if (!v || !/FrameJam|AgentVid/i.test(v)) continue;
+        var next = v;
+        for (var j = 0; j < BRAND_RULES.length; j++) next = next.replace(BRAND_RULES[j][0], BRAND_RULES[j][1]);
+        if (next !== v) el.setAttribute(attrs[i], next);
+      }
+    });
+  }
+
   var pending = 0;
   function schedule() {
     if (pending) return;
@@ -70,6 +141,9 @@
       pending = 0;
       try {
         cleanup();
+      } catch (e) {}
+      try {
+        scrubBrand();
       } catch (e) {}
     }, 120);
   }
@@ -79,6 +153,14 @@
     try {
       new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
     } catch (e) {}
+    // SPA đổi route có thể ghi lại document.title: canh nhẹ mỗi 2s (chỉ đọc chuỗi, không quét DOM).
+    setInterval(function () {
+      try {
+        if (/FrameJam|AgentVid/i.test(document.title)) {
+          document.title = document.title.replace(/FrameJam/gi, "SoKinL AI").replace(/AgentVid/gi, "SoKinL AI");
+        }
+      } catch (e) {}
+    }, 2000);
   }
 
   if (document.readyState === "loading") {

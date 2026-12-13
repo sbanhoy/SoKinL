@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * kit-style-inject.mjs — phủ màu FrameJam Style lên BẢN COPY project của một Kit.
+ * kit-style-inject.mjs — phủ màu SoKinL Style lên BẢN COPY project của một Kit.
  *
  * Vì sao cần: 35/41 kit đọc trực tiếp `var(--paper/--ink/--accent)`, nhưng 6 kit còn lại
  * giữ màu ở dạng khác (hex cứng trong CSS/`<style>` inline, `theme.json`, hoặc bảng màu
@@ -14,7 +14,7 @@
  *                   `{paper, ink, accent}` và trỏ `default`/`defaultStyle` vào entry đó.
  *   3. `alias`    — phát alias đúng vai trò vào `framejam-style.css`
  *                   (`--fg→--ink`, `--bg→--paper`, `--panel→--surface`, `--primary→--accent`).
- *   4. `renderer` — bảng màu nằm trong code: chèn theme FrameJam vào dict `themes = {...}`
+ *   4. `renderer` — bảng màu nằm trong code: chèn theme SoKinL AI vào dict `themes = {...}`
  *                   của Python, hoặc entry `'framejam-<styleId>'` vào `STYLES` của TypeScript.
  *
  * Không có nguồn nào -> trả `applied: ["none"]`, KHÔNG ném lỗi (35 kit đang chạy được
@@ -54,8 +54,12 @@ const ROLE_NAMES = {
 const MUTED_INK_PCT = 85;
 // Kit quy ước ngược (--ink = nền, --paper = chữ; palette đã hoán đổi): chữ phụ phải trộn từ --paper, nếu không sẽ trùng màu nền
 // (25/11: ghi chú của hiring/product-launch/learning-path/myth-busting chìm hẳn vào nền).
-const mutedMix = (inverted) =>
-  `color-mix(in srgb, var(--${inverted ? "paper" : "ink"}) ${MUTED_INK_PCT}%, var(--${inverted ? "ink" : "paper"}))`;
+const mutedMix = (pal) => {
+  const inverted = pal?.inverted === true;
+  const a = inverted ? pal.paper : pal.ink;
+  const b = inverted ? pal.ink : pal.paper;
+  return `rgb(${channels(mixHex(a, b, MUTED_INK_PCT))})`;
+};
 const ROLE_MODIFIERS = new Set(["on", "in", "off", "no", "non", "anti", "pre"]);
 
 const SKIP_DIRS = new Set([
@@ -161,7 +165,7 @@ function ensureStyleSheet(dir, pal) {
   } catch {}
   if (!css.trim()) {
     css = [
-      "/* FrameJam style override (kit-style-inject) */",
+      "/* SoKinL Style override (kit-style-inject) */",
       ":root {",
       `  --paper: ${pal.paper};`,
       `  --bg: ${pal.paper};`,
@@ -174,7 +178,7 @@ function ensureStyleSheet(dir, pal) {
       "  --surface: color-mix(in srgb, var(--paper) 92%, var(--ink));",
       "  --surface-2: color-mix(in srgb, var(--paper) 84%, var(--ink));",
       "  --card: var(--surface);",
-      `  --mute: ${mutedMix(pal?.inverted === true)};`,
+      `  --mute: ${mutedMix(pal)};`,
       "  --muted: var(--mute);",
       "}",
       "",
@@ -188,7 +192,7 @@ function ensureStyleSheet(dir, pal) {
       "",
       "/* Token chữ phụ (muted) — tái sinh từ cặp ink/paper thay vì xám literal của kit (task-14) */",
       ":root {",
-      `  --mute: ${mutedMix(pal?.inverted === true)};`,
+      `  --mute: ${mutedMix(pal)};`,
       "  --muted: var(--mute);",
       "}",
       "",
@@ -307,7 +311,7 @@ function framejamThemeEntry(styleId, pal) {
   const surface = mixHex(pal.paper, pal.ink, 92);
   const surface2 = mixHex(pal.paper, pal.ink, 84);
   return {
-    name: `FrameJam ${styleId}`,
+    name: `SoKinL AI ${styleId}`,
     paper: pal.paper,
     ink: pal.ink,
     accent: pal.accent,
@@ -474,7 +478,7 @@ function injectTsStyles(dir, styleId, pal) {
     const surface = mixHex(pal.paper, pal.ink, 92);
     const entry = [
       `  '${key}': {`,
-      `    name: 'FrameJam ${styleId}',`,
+      `    name: 'SoKinL AI ${styleId}',`,
       `    bg: '${pal.paper}',`,
       `    surface: '${surface}',`,
       `    surfaceSubtle: '${mixHex(pal.paper, pal.ink, 84)}',`,
@@ -494,7 +498,7 @@ function injectTsStyles(dir, styleId, pal) {
       if (union.includes(`'${key}'`)) return m;
       return `export type ThemeStyle = ${union.trim()} | '${key}';`;
     });
-    // Các scene rơi về STYLES['studio-dark'] khi không truyền style -> trỏ về style FrameJam.
+    // Các scene rơi về STYLES['studio-dark'] khi không truyền style -> trỏ về style SoKinL AI.
     next = next.replace(/STYLES\['[^']+'\]\s*\|\|\s*STYLES\['[^']+'\]/g, `STYLES['${key}'] || STYLES['${key}']`);
     fs.writeFileSync(file, next);
     return { file, key, changed: true };
@@ -533,7 +537,7 @@ function injectDataStylePointer(dir, styleId) {
 }
 
 /**
- * Áp palette của một FrameJam Style lên bản copy project.
+ * Áp palette của một SoKinL Style lên bản copy project.
  * @returns {{ok: boolean, applied: string[], notes: string[]}}
  */
 export function injectKitStylePalette(projectDir, styleId, kitId, opts = {}) {
@@ -597,7 +601,7 @@ export function injectKitStylePalette(projectDir, styleId, kitId, opts = {}) {
     notes.push(`đổi màu ${cssChanged} tệp CSS/<style> sang var(--paper/--ink/--accent)`);
   } else if (usesFramejamVars([...cssFiles, ...htmlFiles])) {
     applied.push("css");
-    notes.push("CSS đã đọc biến FrameJam từ trước");
+    notes.push("CSS đã đọc biến SoKinL AI từ trước");
   }
 
   // 2. theme.json

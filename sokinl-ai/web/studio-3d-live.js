@@ -922,7 +922,7 @@ const GUIDE = {
     steps: [
       { t: "Nhập chủ đề và các ý giảng giải", d: "Chọn một chủ đề gợi ý hoặc gõ nội dung bài giảng vào ô mô tả." },
       { t: "Bấm Dựng video", d: "Hệ thống tạo nhân vật hoạt hình đứng cạnh bảng giấy và vẽ dần sơ đồ minh hoạ khớp với lời giảng." },
-      { t: "Xem và chỉnh chữ trên bảng", d: "Dùng khung FrameJam bên dưới để chỉnh lại nhãn chữ trên bảng (tối đa 6 từ mỗi ý) hoặc lời đọc từng cảnh." },
+      { t: "Xem và chỉnh chữ trên bảng", d: "Dùng khung SoKinL AI bên dưới để chỉnh lại nhãn chữ trên bảng (tối đa 6 từ mỗi ý) hoặc lời đọc từng cảnh." },
       { t: "Tải bài giảng MP4", d: "Tải file MP4 hoàn chỉnh kèm phụ đề để đăng kênh học tập hoặc gửi cho học viên." }
     ],
     tip: "Mỗi bài giảng chỉ nên xoay quanh 1 thông điệp cốt lõi; chữ trên bảng càng ngắn gọn thì người học càng dễ theo dõi nét vẽ.",
@@ -938,7 +938,7 @@ const GUIDE = {
       { t: "Mô tả linh vật và thông điệp", d: "Gõ tên linh vật, tính cách và câu chào thương hiệu vào ô mô tả." },
       { t: "Đính kèm hình linh vật (nếu có)", d: "Tải ảnh linh vật vào khung Ảnh/clip hoặc chạy thử ngay với mẫu dựng sẵn." },
       { t: "Bấm Dựng video", d: "Hệ thống dựng clip 14 giây: linh vật bước vào khung, tạo dáng đặc trưng, xoay khối 3D và chốt logo." },
-      { t: "Xem lại và tải MP4", d: "Kiểm tra nhịp chuyển cảnh trên FrameJam Studio rồi tải file MP4 về làm đoạn mở đầu kênh." }
+      { t: "Xem lại và tải MP4", d: "Kiểm tra nhịp chuyển cảnh trên SoKinL Studio Review rồi tải file MP4 về làm đoạn mở đầu kênh." }
     ],
     tip: "Video giới thiệu linh vật hiệu quả nhất khi ngắn gọn (12–15 giây) và có một động tác chào đặc trưng lặp lại ở nhiều video.",
     start: "Nhập tên linh vật cùng khẩu hiệu thương hiệu rồi bấm Dựng video."
@@ -968,7 +968,7 @@ const STATE = {
   stageMode: "grid", // "grid" | "list"
   filter: "all",     // "all" | "sell" | "edu" | "story"
   // [FIX 2026-11-08] Hai nhóm người dùng chọn ngay ở Trang chủ (trước đây chỉ có trong từng Kit):
-  // casual = làm nhanh đăng MXH · marketer = đóng gói Project để chỉnh sâu trong FrameJam.
+  // casual = làm nhanh đăng MXH · marketer = đóng gói Project để chỉnh sâu trong SoKinL Review.
   // Nhớ lựa chọn giữa các lần mở, và mang theo khi vào Kit / khi tạo Project.
   personaMode: (() => {
     try { return localStorage.getItem("sokinlPersonaMode") === "marketer" ? "marketer" : "casual"; } catch { return "casual"; }
@@ -1209,7 +1209,7 @@ function viewHome() {
           <b>⚡ Làm nhanh đăng MXH</b><span>Chọn ý tưởng → có ngay video v1</span>
         </button>
         <button type="button" class="home-persona-btn${persona === "marketer" ? " on" : ""}" data-home-persona="marketer" aria-pressed="${persona === "marketer"}">
-          <b>🎯 Edit chuyên sâu Marketing</b><span>Đóng gói Project → chỉnh sâu trong FrameJam</span>
+          <b>🎯 Edit chuyên sâu Marketing</b><span>Đóng gói Project → chỉnh sâu trong SoKinL Review</span>
         </button>
       </div>
       <div class="chatbar">
@@ -1515,7 +1515,7 @@ function viewTypeWorkspace(t) {
               ⚡ <b>Làm nhanh đăng MXH</b> <span>(Chọn ý tưởng → Có ngay video v1)</span>
             </button>
             <button type="button" class="su-persona-tab" data-persona-mode="marketer" aria-selected="false">
-              🎯 <b>Edit chuyên sâu Marketing</b> <span>(Đóng gói Project → Mở cửa sổ FrameJam chỉnh sửa sâu)</span>
+              🎯 <b>Edit chuyên sâu Marketing</b> <span>(Đóng gói Project → Mở trình dựng SoKinL AI chỉnh sửa sâu)</span>
             </button>
           </div>
         </div>
@@ -1542,7 +1542,7 @@ function viewTypeWorkspace(t) {
           <div class="su-st-col">
             <div class="ap-label-row">
               <span class="ap-label">🎨 Kit Visual Style (Bảng màu, Font &amp; Chuyển cảnh)</span>
-              <span class="ap-hint" id="wsStyleCountHint">Chuẩn FrameJam</span>
+              <span class="ap-hint" id="wsStyleCountHint">chuẩn SoKinL AI</span>
             </div>
             <div class="su-card-list" id="wsKitStylesList"></div>
             <input type="hidden" id="wsSelectedKitStyle" value="" />
@@ -1578,7 +1578,7 @@ function viewTypeWorkspace(t) {
 
       <div class="ap-cta-row">
         <button id="wsBuild" class="ap-btn ap-btn-primary ap-btn-lg" type="button">🚀 Tạo Video &amp; Đóng Gói Project Riêng</button>
-        <span class="ap-cta-note">Tạo bản v1 trong 1–3 phút · đóng gói thành Project chuẩn FrameJam lưu về máy bạn</span>
+        <span class="ap-cta-note">Tạo bản v1 trong 1–3 phút · đóng gói thành Project chuẩn SoKinL AI lưu về máy bạn</span>
       </div>
       <p class="gd-start${warn}">${g.start}</p>
       <div class="reply" id="wsReply"></div>
@@ -1958,7 +1958,7 @@ function bindWorkspaceControls(id) {
         box.className = "reply show";
         box.innerHTML = `<div class="bld" style="border-color:#f59e0b;background:rgba(245,158,11,0.08)">
           <div class="bld-head" style="color:#d97706">👆 Bước 1 bắt buộc: Hãy nhập ý tưởng hoặc bấm chọn 1 Thẻ Ý Tưởng Tức Thì ở trên trước khi Tạo Video!</div>
-          <div style="font-size:12.5px;color:var(--ink2);margin-top:4px">Giống 100% quy trình của FrameJam: bạn chỉ cần nhập vài từ hoặc bấm vào 1 thẻ gợi ý có sẵn ở trên, Studio sẽ đóng gói thành Project riêng cho bạn để tạo video v1 và mở cửa sổ FrameJam chỉnh sửa.</div>
+          <div style="font-size:12.5px;color:var(--ink2);margin-top:4px">Giống 100% quy trình của SoKinL AI: bạn chỉ cần nhập vài từ hoặc bấm vào 1 thẻ gợi ý có sẵn ở trên, Studio sẽ đóng gói thành Project riêng cho bạn để tạo video v1 và mở trình dựng SoKinL AI chỉnh sửa.</div>
         </div>`;
         if (inp) {
           inp.focus();
@@ -2018,7 +2018,7 @@ function bindWorkspaceControls(id) {
         if (draftSlot) draftSlot.innerHTML = "";
         const pj = data.project || {};
         // [FIX 2026-11-08 · P0] Server trả Project trong ~1s; kịch bản v1 là job nền.
-        // Mở sẵn Project + cửa sổ FrameJam ngay, tiến độ dựng v1 chạy bên dưới (không giữ HTTP).
+        // Mở sẵn Project + trình dựng SoKinL AI ngay, tiến độ dựng v1 chạy bên dưới (không giữ HTTP).
         const packJob = data.job || null;
         const packSteps = (Array.isArray(data.steps) && data.steps.length) ? data.steps : ((packJob && packJob.steps) || []);
         const packSecs = Math.max(1, Math.round((Date.now() - packT0) / 1000));
@@ -2030,7 +2030,7 @@ function bindWorkspaceControls(id) {
               <span>Mã Project: <code>${esc(pj.id || "")}</code> · ${esc(byId[id]?.name || id)} · ${personaMode === "marketer" ? "🎯 Edit chuyên sâu Marketing" : "⚡ Làm nhanh đăng MXH"}</span>
             </div>
             <div class="bld-actions">
-              <a class="btn primary" href="/review/rev_${encodeURIComponent(pj.id || "")}" target="_blank" rel="noreferrer">🎬 Mở cửa sổ FrameJam ↗</a>
+              <a class="btn primary" href="/review/rev_${encodeURIComponent(pj.id || "")}" target="_blank" rel="noreferrer">🎬 Mở trình dựng SoKinL AI ↗</a>
               <a class="btn" href="/api/vault/export/${encodeURIComponent(pj.id || "")}.zip" download>📦 Tải gói Project (.zip)</a>
             </div>
           </div>
@@ -2340,7 +2340,7 @@ function bindWorkspaceControls(id) {
     }
   }
 
-  // Bộ nhớ đệm 12 ảnh Filmstrip & Catalog FrameJam dùng chung cho toàn bộ 40 Kit
+  // Bộ nhớ đệm 12 ảnh Filmstrip & Catalog SoKinL AI dùng chung cho toàn bộ 40 Kit
   const _fjFilmstripCache = window.__fjFilmstripCache || (window.__fjFilmstripCache = new Map());
   let _fjCatalogCache = window.__fjCatalogCache || null;
 
@@ -2366,7 +2366,7 @@ function bindWorkspaceControls(id) {
       : `${m}:${String(Math.floor(rest)).padStart(2, "0")}`;
   }
 
-  // Vẽ chấm ghim neon #d4ff3a chuẩn hàm Ng() của FrameJam gốc lên Canvas và xuất JPEG dataURL
+  // Vẽ chấm ghim neon #d4ff3a chuẩn hàm Ng() của SoKinL AI bản đầy đủ lên Canvas và xuất JPEG dataURL
   function captureMediaWithPin(mediaEl, pinPos) {
     if (!mediaEl) return undefined;
     try {
@@ -2395,7 +2395,7 @@ function bindWorkspaceControls(id) {
     }
   }
 
-  // Trích xuất 12 khung hình Filmstrip chuẩn hàm fg() của FrameJam gốc
+  // Trích xuất 12 khung hình Filmstrip chuẩn hàm fg() của SoKinL AI bản đầy đủ
   function extract12FilmstripFrames(videoUrl, count, onReady) {
     if (!videoUrl) return;
     if (_fjFilmstripCache.has(videoUrl)) {
@@ -2647,9 +2647,9 @@ function bindWorkspaceControls(id) {
     } catch {}
   })();
 
-  // [BIG UPDATE v12] Tuân thủ nghiêm ngặt quy trình 2 bước của FrameJam:
+  // [BIG UPDATE v12] Tuân thủ nghiêm ngặt quy trình 2 bước của SoKinL AI:
   // - Bước 1: Người dùng vào Kit phải nhập thông tin / chọn ý tưởng + Playbook + Style rồi bấm "Tạo Video & Đóng Gói Project" ít nhất 1 lần.
-  // - KHÔNG tự động nạp sẵn project mẫu của server làm mở cửa sổ FrameJam trước khi người dùng tạo video.
+  // - KHÔNG tự động nạp sẵn project mẫu của server làm mở trình dựng SoKinL AI trước khi người dùng tạo video.
   // - Chỉ khôi phục khi có Job đang dựng dở, hoặc hiển thị danh sách Project đã lưu trên chính thiết bị của người dùng (Client Vault) để họ bấm mở lại nếu muốn.
   (async function restoreSessionIfNeeded() {
     const box = document.getElementById("wsReply");
@@ -2690,7 +2690,7 @@ function bindWorkspaceControls(id) {
           box.innerHTML = `<div class="su-vault-saved-box">
             <div class="su-vault-saved-head">
               <b>📁 Project của bạn đã lưu trên thiết bị này (${vaultList.length})</b>
-              <span>Bấm để mở lại cửa sổ FrameJam chỉnh sửa tiếp hoặc tải file .json về máy</span>
+              <span>Bấm để mở lại trình dựng SoKinL AI chỉnh sửa tiếp hoặc tải file .json về máy</span>
             </div>
             <div class="su-vault-saved-list">
               ${vaultList.slice(0, 6).map((vp) => `
@@ -2700,7 +2700,7 @@ function bindWorkspaceControls(id) {
                     <span>Cập nhật: ${new Date(vp.savedAt || Date.now()).toLocaleString("vi-VN")}</span>
                   </div>
                   <div style="display:flex;gap:6px;flex-wrap:wrap">
-                    <button type="button" class="fc-btn sm primary" data-open-vault-proj="${esc(vp.projectId)}">🎬 Mở cửa sổ FrameJam &amp; Chỉnh sửa</button>
+                    <button type="button" class="fc-btn sm primary" data-open-vault-proj="${esc(vp.projectId)}">🎬 Mở trình dựng SoKinL AI &amp; Chỉnh sửa</button>
                     <button type="button" class="fc-btn sm ghost" data-dl-vault-proj="${esc(vp.projectId)}">💾 Tải .json</button>
                   </div>
                 </div>
@@ -2729,7 +2729,7 @@ function bindWorkspaceControls(id) {
 
   // ============================================================================
   // [FRAMEJAM v7 1:1 CLONE IN KIT STUDIO]
-  // Bê nguyên toàn bộ giao diện & chức năng chỉnh sửa của FrameJam vào từng Kit:
+  // Bê nguyên toàn bộ giao diện & chức năng chỉnh sửa của SoKinL AI vào từng Kit:
   // - Multi-Pin trên khung hình + Tự chụp Canvas Thumbnail có vẽ chấm ghim #d4ff3a
   // - Filmstrip 12 khung hình + Kéo chọn khoảng thời gian (Range) + Thay đổi biên
   // - Dải chữ đồng bộ trên Timeline (Timed Word Strip) + Phóng to/thu nhỏ Timeline
@@ -2842,7 +2842,7 @@ function bindWorkspaceControls(id) {
       }));
     })();
 
-    // State của trình chỉnh sửa FrameJam v7 Clone
+    // State của trình chỉnh sửa SoKinL AI v7 Clone
     const state = {
       mode: "video", // "video" | "storyboard" | "catalog" | "embed"
       sbView: "board", // "board" | "panel"
@@ -2924,10 +2924,10 @@ function bindWorkspaceControls(id) {
         </div>
         <div class="su-pb-col-pro">
           <div class="su-pb-tag pro">🎯 DÀNH CHO NGƯỜI CẦN EDIT CHUYÊN SÂU ĐỂ MARKETING</div>
-          <h4>2. Tự do chỉnh sửa bằng bộ công cụ FrameJam</h4>
-          <p>Muốn sửa câu chữ, chấm ghim toạ độ (Pin), khoanh vùng đoạn giây (Range), đổi Playbook/Style và xuất bản <b>v2, v3</b>? Hãy mở cửa sổ FrameJam riêng cho Project này!</p>
+          <h4>2. Tự do chỉnh sửa bằng bộ công cụ SoKinL AI</h4>
+          <p>Muốn sửa câu chữ, chấm ghim toạ độ (Pin), khoanh vùng đoạn giây (Range), đổi Playbook/Style và xuất bản <b>v2, v3</b>? Hãy mở trình dựng SoKinL AI riêng cho Project này!</p>
           <div class="su-pb-actions">
-            <button type="button" class="fc-btn sm primary" id="fcBtnOpenFramejamWindow" style="background:#d4ff3a;color:#0c0c0d;font-weight:700">🎬 Mở Cửa Sổ FrameJam Cho Project Này ↗</button>
+            <button type="button" class="fc-btn sm primary" id="fcBtnOpenFramejamWindow" style="background:#d4ff3a;color:#0c0c0d;font-weight:700">🎬 Mở Trình Dựng SoKinL AI Cho Project Này ↗</button>
             <button type="button" class="fc-btn sm" id="fcBtnFocusInlineEditor">✎ Chỉnh sửa ngay bên dưới</button>
           </div>
         </div>
@@ -2936,7 +2936,7 @@ function bindWorkspaceControls(id) {
       <!-- 1. TOP HEADER BAR -->
       <div class="fc-rhead">
         <div class="fc-rhead-left">
-          <span class="fc-brand-badge"><span class="dot"></span>FrameJam Studio v7</span>
+          <span class="fc-brand-badge"><span class="dot"></span>SoKinL Studio Review v7</span>
           <div class="fc-title-wrap">
             <div class="fc-title">${esc(detail.title || kitMeta.name || projectId || id)}</div>
             <div class="fc-subline" id="fcSubline">${esc(headStatusText)} · ${storyboardPanels.length} cảnh · ${transcript.words.length} từ</div>
@@ -2944,14 +2944,14 @@ function bindWorkspaceControls(id) {
           ${projectOptionsHtml}
         </div>
         <div class="fc-rhead-right">
-          <div class="fc-seg" role="group" aria-label="Chế độ FrameJam">
-            <button type="button" data-fc-mode="video" aria-pressed="true" title="Trình duyệt & ghim Video chuẩn FrameJam">🎬 Video Review</button>
+          <div class="fc-seg" role="group" aria-label="Chế độ SoKinL AI">
+            <button type="button" data-fc-mode="video" aria-pressed="true" title="Trình duyệt & ghim Video chuẩn SoKinL AI">🎬 Video Review</button>
             <button type="button" data-fc-mode="storyboard" aria-pressed="false" title="Duyệt Storyboard dạng Lưới (Board) & Từng cảnh (Panel) (Phím B)">🖼 Storyboard (${storyboardPanels.length})</button>
-            <button type="button" data-fc-mode="catalog" aria-pressed="false" title="Kho 30 Visual Styles & 18 Playbooks của FrameJam">🎨 Styles &amp; Playbooks (${(catalog.styles || []).length}+${(catalog.playbooks || []).length})</button>
-            <button type="button" data-fc-mode="embed" aria-pressed="false" title="Mở giao diện FrameJam React gốc ngay trong khung">⚡ FrameJam Gốc</button>
+            <button type="button" data-fc-mode="catalog" aria-pressed="false" title="Kho 30 Visual Styles & 18 Playbooks của SoKinL AI">🎨 Styles &amp; Playbooks (${(catalog.styles || []).length}+${(catalog.playbooks || []).length})</button>
+            <button type="button" data-fc-mode="embed" aria-pressed="false" title="Mở giao diện SoKinL Review ngay trong khung">⚡ SoKinL AI bản đầy đủ</button>
           </div>
-          <button type="button" class="fc-btn sm" id="fcBtnCopyPrompt" title="Sao chép toàn bộ nhận xét thành Markdown Prompt chuẩn FrameJam (⌘C)">📋 Copy Prompt</button>
-          <button type="button" class="fc-btn sm ghost" id="fcBtnShortcuts" title="Bảng phím tắt FrameJam (?)">⌨️ <span class="fc-kbd">?</span></button>
+          <button type="button" class="fc-btn sm" id="fcBtnCopyPrompt" title="Sao chép toàn bộ nhận xét thành Markdown Prompt chuẩn SoKinL AI (⌘C)">📋 Copy Prompt</button>
+          <button type="button" class="fc-btn sm ghost" id="fcBtnShortcuts" title="Bảng phím tắt SoKinL AI (?)">⌨️ <span class="fc-kbd">?</span></button>
           <button type="button" class="fc-btn sm ghost" id="fcBtnToggleSide" title="Đóng/mở cột bên phải (⌘B)">◫ Cột bên</button>
         </div>
       </div>
@@ -3091,7 +3091,7 @@ function bindWorkspaceControls(id) {
           <!-- 3D. ORIGINAL FRAMEJAM REACT SPA EMBED VIEW -->
           <div id="fcViewEmbed" style="display:none;flex-direction:column;gap:8px">
             <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:var(--fc-surface);border-radius:8px;border:1px solid var(--fc-border)">
-              <span style="font-size:12px;color:var(--fc-text-2)">⚡ Giao diện <b>FrameJam React SPA gốc</b> chạy trực tiếp trên dữ liệu dự án này (/review/${esc(reviewId)})</span>
+              <span style="font-size:12px;color:var(--fc-text-2)">⚡ Giao diện <b>SoKinL Review</b> chạy trực tiếp trên dữ liệu dự án này (/review/${esc(reviewId)})</span>
               <a class="fc-btn sm" href="/review/${esc(reviewId)}" target="_blank" rel="noopener">Mở toàn trang ↗</a>
             </div>
             <iframe id="fcEmbedIframe" src="about:blank" style="width:100%;height:560px;border:1px solid var(--fc-border);border-radius:12px;background:#0c0c0d"></iframe>
@@ -3120,7 +3120,7 @@ function bindWorkspaceControls(id) {
             <div class="send">
               <span class="fc-agent" id="fcAgentStatus">
                 <span class="dot"></span>
-                <span id="fcAgentStatusText">FrameJam Engine sẵn sàng · Mọi ghim, khoảng thời gian &amp; chỉnh sửa cảnh đều đồng bộ trực tiếp</span>
+                <span id="fcAgentStatusText">SoKinL Engine sẵn sàng · Mọi ghim, khoảng thời gian &amp; chỉnh sửa cảnh đều đồng bộ trực tiếp</span>
               </span>
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
                 <button type="button" class="fc-btn sm" id="fcBtnFinishReview" data-testid="send-to-agent" title="Chốt danh sách nhận xét của phiên bản này (⌘↩)">
@@ -3129,7 +3129,7 @@ function bindWorkspaceControls(id) {
                 <button type="button" class="fc-btn sm ghost" id="fcBtnReopenReview" style="display:none" title="Mở khoá để sửa lại các nhận xét đã chốt">
                   ↺ Edit comments (Reopen)
                 </button>
-                <button type="button" class="fc-btn sm primary" id="fcBtnReviseBuild" title="Áp dụng toàn bộ nhận xét FrameJam + chỉnh sửa cảnh và dựng phiên bản mới">
+                <button type="button" class="fc-btn sm primary" id="fcBtnReviseBuild" title="Áp dụng toàn bộ nhận xét SoKinL AI + chỉnh sửa cảnh và dựng phiên bản mới">
                   ✨ Tạo bản v${nextVerNum} (Giữ bản cũ)
                 </button>
               </div>
@@ -3227,7 +3227,7 @@ function bindWorkspaceControls(id) {
     // [DSH v12.1] Nối các nút của Banner "Đóng gói Project & Phân luồng 2 nhóm người dùng".
     // Bản v12 chỉ có markup, chưa gắn handler -> bấm không có tác dụng. Khối này nối lại toàn bộ:
     // Casual: tải MP4 / chia sẻ 1 chạm (Web Share API) / lưu .json / tải .zip / xoá bản tạm trên Mac mini.
-    // Marketer: mở cửa sổ FrameJam riêng /review/<reviewId> để ghim & xuất v2, v3.
+    // Marketer: mở trình dựng SoKinL AI riêng /review/<reviewId> để ghim & xuất v2, v3.
     const suToast = (msg, kind = "ok") => {
       try {
         let el = document.getElementById("suToastHost");
@@ -3617,7 +3617,7 @@ function bindWorkspaceControls(id) {
       if (!list.length) {
         tabCommentsEl.innerHTML = `<div style="padding:14px 8px;color:var(--fc-text-2);font-size:12.5px;display:flex;flex-direction:column;gap:8px">
           <div style="font-weight:700;color:var(--fc-text)">Chưa có nhận xét nào trên bản dựng này</div>
-          <div>Bạn có thể chỉnh sửa trực tiếp bằng 4 cách chuẩn FrameJam:</div>
+          <div>Bạn có thể chỉnh sửa trực tiếp bằng 4 cách chuẩn SoKinL AI:</div>
           <div style="background:var(--fc-surface-2);padding:8px 10px;border-radius:8px;display:flex;flex-direction:column;gap:6px;font-size:12px">
             <div>📍 <b>Bấm lên khung hình Video / Panel</b> để ghim vị trí cần sửa hoặc đặt tâm Zoom</div>
             <div>↔ <b>Kéo ngang trên Filmstrip</b> để khoanh vùng một đoạn thời gian (Range)</div>
@@ -4245,7 +4245,7 @@ function bindWorkspaceControls(id) {
       });
     }
 
-    // Kéo trên Filmstrip chuẩn 3 vùng của FrameJam gốc:
+    // Kéo trên Filmstrip chuẩn 3 vùng của SoKinL AI bản đầy đủ:
     // (1) Kéo mới để chọn khoảng giây (Range) hoặc bấm đơn để tua Playhead
     // (2) Kéo 2 cạnh trái/phải của Range (.fc-range-handle) để co giãn khoảng giây (ew-resize)
     // (3) Kéo thân Range (.fc-range) để trượt cả khoảng giây dọc theo Filmstrip (grab/grabbing)
@@ -4661,7 +4661,7 @@ function bindWorkspaceControls(id) {
       });
     }
 
-    // Hàm theo dõi tiến trình dựng bản mới ngay bên trong FrameJam Dock (không xoá trình phát hiện tại, tự chuyển sang v{N+1} khi xong)
+    // Hàm theo dõi tiến trình dựng bản mới ngay bên trong SoKinL Review Dock (không xoá trình phát hiện tại, tự chuyển sang v{N+1} khi xong)
     const monitorInlineRevisionJob = (revJobId, stepsList, fastRebuild) => {
       const revT0 = Date.now();
       try {
@@ -4720,7 +4720,7 @@ function bindWorkspaceControls(id) {
       setTimeout(pollInline, 1200);
     };
 
-    // Nút Finish review (⌘↩): Chốt danh sách nhận xét thành Batch VÀ tự động kích hoạt Agent dựng bản v{N+1} chuẩn FrameJam gốc!
+    // Nút Finish review (⌘↩): Chốt danh sách nhận xét thành Batch VÀ tự động kích hoạt Agent dựng bản v{N+1} chuẩn SoKinL AI gốc!
     if (btnFinishReview) {
       btnFinishReview.addEventListener("click", async () => {
         if (commentInput && commentInput.value.trim()) {
@@ -4791,7 +4791,7 @@ function bindWorkspaceControls(id) {
       });
     }
 
-    // Nút Copy Prompt (Sao chép Markdown Prompt chuẩn FrameJam)
+    // Nút Copy Prompt (Sao chép Markdown Prompt chuẩn SoKinL AI)
     const btnCopyPrompt = box.querySelector("#fcBtnCopyPrompt");
     if (btnCopyPrompt) {
       btnCopyPrompt.addEventListener("click", async () => {
@@ -4820,7 +4820,7 @@ function bindWorkspaceControls(id) {
       });
     }
 
-    // Bảng phím tắt FrameJam (?)
+    // Bảng phím tắt SoKinL AI (?)
     const btnShortcuts = box.querySelector("#fcBtnShortcuts");
     const openShortcutsModal = () => {
       const existing = document.getElementById("fcShortcutsModal");
@@ -4833,7 +4833,7 @@ function bindWorkspaceControls(id) {
       modal.className = "fc-modal-backdrop";
       modal.innerHTML = `<div class="fc-modal">
         <div style="display:flex;justify-content:space-between;align-items:center">
-          <b style="font-size:15px;color:var(--fc-primary)">⌨️ Phím tắt FrameJam Studio v7</b>
+          <b style="font-size:15px;color:var(--fc-primary)">⌨️ Phím tắt SoKinL Studio Review v7</b>
           <button type="button" class="fc-btn ghost sm" id="fcCloseShortcuts">Đóng (Esc)</button>
         </div>
         <div class="fc-shortcut-list">
@@ -4856,7 +4856,7 @@ function bindWorkspaceControls(id) {
     };
     if (btnShortcuts) btnShortcuts.addEventListener("click", openShortcutsModal);
 
-    // Nút ✨ Tạo bản v{N+1} (Áp dụng toàn bộ nhận xét FrameJam + chỉnh sửa cảnh & dựng bản mới)
+    // Nút ✨ Tạo bản v{N+1} (Áp dụng toàn bộ nhận xét SoKinL AI + chỉnh sửa cảnh & dựng bản mới)
     if (btnReviseBuild) {
       btnReviseBuild.addEventListener("click", async () => {
         if (commentInput && commentInput.value.trim()) {
@@ -4880,7 +4880,7 @@ function bindWorkspaceControls(id) {
         const activeList = getActiveComments();
         const latestNote = activeList.length
           ? `v${nextVerNum}: ${activeList.map((c) => c.text).join(" · ").slice(0, 90)}`
-          : `v${nextVerNum}: Chỉnh sửa trực tiếp trên FrameJam Studio`;
+          : `v${nextVerNum}: Chỉnh sửa trực tiếp trên SoKinL Studio Review`;
 
         btnReviseBuild.disabled = true;
         btnReviseBuild.textContent = `⏳ Đang tạo bản v${nextVerNum}…`;
@@ -4957,7 +4957,7 @@ function bindWorkspaceControls(id) {
       });
     }
 
-    // Lắng nghe phím tắt toàn cục chuẩn FrameJam (Space/K, S, F, C, W, B, ←/→, ,/., ?)
+    // Lắng nghe phím tắt toàn cục chuẩn SoKinL AI (Space/K, S, F, C, W, B, ←/→, ,/., ?)
     if (window.__fjKeyHandler) window.removeEventListener("keydown", window.__fjKeyHandler);
     window.__fjKeyHandler = (e) => {
       if (!document.body.contains(shell)) return;
@@ -5162,7 +5162,7 @@ async function sayVideoWithKit(v, kit) {
       <p class="chat-draftstatus" id="sayDraftStatus">⏳ Đang viết kịch bản v1…</p>
       <div style="margin-top:7px;display:flex;flex-wrap:wrap;gap:7px">
         <button class="btn primary" data-jump="${esc(kit)}">Mở trang dựng kiểu này →</button>
-        <a class="btn" href="/review/rev_${encodeURIComponent(p.id)}" target="_blank" rel="noreferrer">🎬 Mở cửa sổ FrameJam ↗</a>
+        <a class="btn" href="/review/rev_${encodeURIComponent(p.id)}" target="_blank" rel="noreferrer">🎬 Mở trình dựng SoKinL AI ↗</a>
       </div></div>`;
     bindJump(box);
     waitQuickstartDraft(data.job?.id, box.querySelector("#sayDraftStatus"));
@@ -5224,7 +5224,7 @@ async function sayVideo() {
       <p class="chat-draftstatus" id="sayDraftStatus">⏳ Đang viết kịch bản v1…</p>
       <div style="margin-top:7px;display:flex;flex-wrap:wrap;gap:7px">
         <button class="btn primary" data-jump="${esc(kitId)}">Mở kiểu ${esc(kitName)} để dựng →</button>
-        <a class="btn" href="/review/rev_${encodeURIComponent(p.id)}" target="_blank" rel="noreferrer">🎬 Mở cửa sổ FrameJam ↗</a>
+        <a class="btn" href="/review/rev_${encodeURIComponent(p.id)}" target="_blank" rel="noreferrer">🎬 Mở trình dựng SoKinL AI ↗</a>
         ${altKit ? `<button class="btn" data-alt="${esc(altKit)}">Đổi sang kiểu ${esc(byId[altKit].name)}${altNeed ? " (cần ảnh)" : ""}</button>` : ""}
       </div>
       ${data.route?.reason ? `<div style="margin-top:7px;font-size:11.5px;color:var(--muted)">Gợi ý từ hệ thống: ${esc(data.route.reason)}</div>` : ""}</div>`;
@@ -5245,8 +5245,8 @@ if (["list","grid"].includes(q.get("mode"))) STATE.stageMode = q.get("mode");
 render(q.get("type"));
 
 /* ============================================================================
-   MỞ CỬA SỔ FRAMEJAM — đăng ký review trước rồi mới mở (tránh "This project isn't here")
-   Giữ phiên tạm (ephemeral TTL) khi tab FrameJam còn mở.
+   MỞ trình dựng SoKinL AI — đăng ký review trước rồi mới mở (tránh "This project isn't here")
+   Giữ phiên tạm (ephemeral TTL) khi tab SoKinL AI còn mở.
    ============================================================================ */
 function openFramejamWindow(projectId, mode) {
   const fallback = `/review/rev_${encodeURIComponent(projectId)}`;

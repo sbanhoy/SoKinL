@@ -12,6 +12,8 @@
 #   --mount                       → đường mount cũ ~/Library/CloudStorage (tắt mặc định)
 # Bản gửi lên Drive KHÔNG chứa vùng RM (rm-bridge, rm-snapshot, data/company, labs/vay-*).
 set -uo pipefail
+# launchd chạy với PATH tối thiểu (/usr/bin:/bin) nên không thấy node của Homebrew — tự thêm vào PATH.
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 SELF="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 ROOT="$(cd "$SELF/.." && pwd -P)"
 APPLY=0

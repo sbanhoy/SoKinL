@@ -1,0 +1,192 @@
+s01 HOOK 0–288 (288 khung) punch=1.0 trans=cut CARD Kin
+  khối 1 [0–197]
+    l:Thấu@2 chi@122 | a:nguy@129 hiểm@167 hơn@176 | l:thẻ@182
+  khối 2 [197–288]
+    l:tín@197 dụng,@201 hơn@210
+    l:là@235 bạn@243 nghĩ@247 đó,@252
+s02 FS3 288–411 (123 khung) punch=None trans=cut
+  khối 1 [288–411]
+    l:tại@288 vì@303 thấu@310 chi@343 không@350 ai@362 nhắc@377 bạn@384 hết,@389
+s03 FS3 411–469 (58 khung) punch=None trans=cut
+  khối 1 [411–469]
+    l:thẻ@411 tín@419 dụng@423 còn@429 nhắc@435 hàng@443 tháng.@447
+s04 FS3 469–653 (184 khung) punch=None trans=cut
+  khối 1 [469–653]
+    l:Mới@469 ra@486 trường,@492 ngân@503 hàng@523 bắt@529 bạn@585 mở@588 tài@594 khoản@600 nhận@604 lương@605 hàng@614 tháng@616 cố@644 định,@647
+s05 FS3 653–707 (54 khung) punch=None trans=cut
+  khối 1 [653–707]
+    l:rồi@653 thoả@680 điều@681 kiện@681 sau@684 3@701 tháng,@706
+s06 BODY 707–782 (75 khung) punch=1.2 trans=cut
+  khối 1 [707–782]
+    l:thường@707 hay@736 | a:cấp@741 thêm@752
+    l:cho@761 bạn@764 khoản@770
+s07 FS3 782–981 (199 khung) punch=None trans=cut
+  khối 1 [782–981]
+    l:hạn@783 mức@837 thấu@846 chi@860 3,@866 5@897 lần@914 lương@921 gì@925 đó,@935 tuỳ@943 ngân@956 hàng@964 á.@970
+s08 BODY 981–1128 (147 khung) punch=1.0 trans=cut
+  khối 1 [981–1036]
+    l:Mức@982 lương@1012 hàng@1019
+    l:tháng@1029 của@1031 bạn@1032
+  khối 2 [1036–1100]
+    a:cố@1036 định,@1041 | l:và@1048
+    l:ngân@1083 hàng@1091 cấp@1093
+  khối 3 [1100–1128]
+    l:thêm@1100 cho@1106
+    l:bạn@1107 mức@1113 như@1125
+s09 FS3 1128–1191 (63 khung) punch=None trans=cut
+  khối 1 [1128–1191]
+    l:vậy,@1128 không@1134 tính@1161 lãi@1170 suất,@1178 không@1183 gì@1184 hết,@1185
+s10 FS3 1191–1276 (85 khung) punch=None trans=cut
+  khối 1 [1191–1276]
+    l:có@1192 sẵn@1239 trên@1248 app@1250 thôi.@1256
+s11 FS3 1276–1394 (118 khung) punch=None trans=cut
+  khối 1 [1276–1394]
+    l:Rồi@1276 một@1319 ngày,@1320 lương@1332 bạn@1370 xài@1378 hết@1383 rồi@1387
+s12 FS3 1394–1435 (41 khung) punch=None trans=cut
+  khối 1 [1394–1435]
+    l:mà@1394 chưa@1410 tới@1416 ngày@1420 lương,@1425
+s13 BODY 1435–1584 (149 khung) punch=1.0 trans=cut
+  khối 1 [1435–1497]
+    l:mà@1436 bạn@1454 lại@1460
+    l:cần@1464 một@1470 cái@1491
+  khối 2 [1497–1555]
+    l:khoản@1497 để@1508
+    l:chi@1524 tiêu,@1532
+  khối 3 [1555–1584]
+    l:cái@1555 gì@1579
+    l:đó@1583 | a:gấp,@1583
+s14 FS3 1584–1809 (225 khung) punch=None trans=cut
+  khối 1 [1584–1809]
+    l:thì@1584 mở@1660 lên@1665 app,@1671 bạn@1675 bấm@1676 vô,@1706 và@1718 bạn@1729 thấy@1736 tài@1743 khoản@1784 hết@1785 tiền@1787 rồi,@1793 nhưng@1796 mà@1797 vẫn@1798 chuyển@1799 được.@1804
+s15 BODY 1809–1889 (80 khung) punch=1.2 trans=cut
+  khối 1 [1809–1889]
+    l:Ui,@1810 | a:hay@1866 quá!@1871
+s16 FS3 1889–2150 (261 khung) punch=None trans=cut
+  khối 1 [1889–2150]
+    l:Cứ@1890 thế@1892 bạn@1896 chuyển@2003 khoảng@2018 5,@2063 7,@2102 rồi@2117 tới@2132 10@2135 triệu.@2142
+s17 FS3 2150–2339 (189 khung) punch=None trans=cut
+  khối 1 [2150–2339]
+    l:Chuyển@2150 xong@2153 thì@2159 có@2177 báo@2182 bạn@2191 đã@2209 sử@2221 dụng@2227 mức@2234 thấu@2272 chi@2278 là@2282 bao@2288 nhiêu@2293 đó,@2297 ví@2312 dụ@2321 10@2327 triệu.@2329
+s18 FS3 2339–2416 (77 khung) punch=None trans=cut
+  khối 1 [2339–2416]
+    l:Không@2339 ai@2378 nhắc,@2385 không@2393 ai@2396 đòi.@2403
+s19 BODY 2416–2587 (171 khung) punch=1.0 trans=cut
+  khối 1 [2416–2450]
+    l:Bạn@2417 cứ@2418
+    l:tưởng@2423 luôn,@2446
+  khối 2 [2450–2540]
+    l:cái@2450 này@2468 giống@2493
+    l:như@2498 là@2501 tiền@2527
+  khối 3 [2540–2587]
+    l:của@2540 mình@2542 vậy@2548
+    l:đó,@2551 | a:nó@2570 ngon.@2572
+s20 FS3 2587–2787 (200 khung) punch=None trans=cut
+  khối 1 [2587–2787]
+    l:Thế@2587 là@2588 tháng@2593 nào@2606 qua@2614 tháng@2621 đó,@2633 bạn@2639 cứ@2660 tiếp@2662 tục@2668 để@2680 khoản@2715 nợ@2722 10@2732 triệu@2742 đó,@2753 bạn@2758 không@2770 trả.@2773
+s21 FS3 2787–2872 (85 khung) punch=None trans=cut
+  khối 1 [2787–2872]
+    l:Tiền@2787 lãi@2794 nó@2808 cứ@2837 cộng@2840 dồn@2848 vô.@2853
+s22 BODY 2872–2992 (120 khung) punch=1.0 trans=cut
+  khối 1 [2872–2971]
+    l:Thấu@2873 chi@2923 thì@2927
+    l:nó@2932 cũng@2949 bắt@2955
+  khối 2 [2971–2992]
+    l:bạn@2971 | a:đóng@2977 lãi,@2984
+s23 FS3 2992–3091 (99 khung) punch=None trans=cut
+  khối 1 [2992–3091]
+    l:nhưng@2992 mà@3002 nếu@3004 bạn@3006 không@3011 đóng@3016 lãi@3022 thì@3027 nó@3029 tự@3032 trừ@3049 tiếp@3058 vào@3063 hạn@3072 mức@3082 thấu@3086 chi.@3087
+s24 FS3 3091–3216 (125 khung) punch=None trans=cut
+  khối 1 [3091–3216]
+    l:Cộng@3091 dồn@3152 với@3170 nó,@3172 cuốn@3173 chiếu@3176 cộng@3183 dồn@3188 với@3195 nó@3199 suốt.@3205
+s25 BODY 3216–3291 (75 khung) punch=1.0 trans=cut
+  khối 1 [3216–3291]
+    l:Thế@3216 là@3219 cứ@3235
+    a:nợ@3249 hoài,@3256 | l:nợ@3264 hoài.@3281
+s26 FS3 3291–3543 (252 khung) punch=None trans=cut
+  khối 1 [3291–3543]
+    l:Cho@3291 nên@3303 là@3315 10@3320 triệu@3338 mà@3388 20@3400 phần@3418 trăm,@3430 thì@3439 3@3444 năm@3456 sau@3463 là@3471 bạn@3475 đã@3479 mất@3483 đi@3489 khoảng@3496 8@3505 triệu@3508 tiền@3518 lãi.@3522
+s27 FS3 3543–3726 (183 khung) punch=None trans=cut
+  khối 1 [3543–3726]
+    l:Mà@3543 cái@3545 nguy@3575 hiểm@3604 của@3613 nó@3615 là@3621 lãi@3627 thì@3663 còn@3665 phải@3666 trả,@3668 mà@3682 nợ@3683 gốc@3693 cứ@3701 nợ@3702 hoài,@3708
+s28 BODY 3726–3796 (70 khung) punch=1.1 trans=cut
+  khối 1 [3726–3796]
+    l:cứ@3727 tưởng@3753 là@3762
+    a:tiền@3764 của@3772 mình@3774 | l:đó.@3783
+s29 FS3 3796–3889 (93 khung) punch=None trans=cut
+  khối 1 [3796–3889]
+    l:Các@3796 bạn@3817 dính@3852 vô@3857 hai@3862 cái@3864 bẫy@3867 vậy@3872 đó,@3874 các@3875 bạn@3878 nợ@3883 hoài.@3884
+s30 FS3 3889–4124 (235 khung) punch=None trans=cut
+  khối 1 [3889–4124]
+    l:Và@3889 cái@3951 bẫy@3963 đó@3975 là@3978 bị@4013 tưởng@4014 tượng,@4048 bị@4062 ảo@4067 tưởng@4078 đó@4083 là@4091 tiền@4095 của@4104 mình.@4106
+s31 BODY 4124–4218 (94 khung) punch=1.0 trans=cut
+  khối 1 [4124–4162]
+    l:Thì@4125 từ@4126 | a:cái@4128 bẫy@4136
+    l:đó@4139 xảy@4144
+  khối 2 [4162–4218]
+    l:ra@4162 những@4166
+    l:thứ@4180 như@4186 là@4213
+s32 FS3 4218–4416 (198 khung) punch=None trans=cut
+  khối 1 [4218–4416]
+    l:khi@4218 mà@4226 tái@4234 cấp@4286 hạn@4298 mức@4300 thấu@4311 chi@4317 mỗi@4324 1@4325 năm@4353 hoặc@4364 là@4376 2@4377 năm@4382 gì@4391 đó,@4395
+s33 FS3 4416–4497 (81 khung) punch=None trans=cut
+  khối 1 [4416–4497]
+    l:khi@4416 mà@4420 tài@4423 chính@4429 của@4432 bạn@4436 bị@4441 ảnh@4445 hưởng@4454 bởi@4462 mức@4481 lương,@4484
+s34 BODY 4497–4672 (175 khung) punch=1.2 trans=cut
+  khối 1 [4497–4576]
+    l:hay@4497 là@4522 bởi@4531
+    l:yếu@4549 tố@4570 bên@4573
+  khối 2 [4576–4652]
+    l:ngoài,@4576 yếu@4591 tố@4624
+    a:tiêu@4630 cực@4637 | l:của@4645
+  khối 3 [4652–4672]
+    l:ngân@4652 hàng,@4665
+s35 FS3 4672–4806 (134 khung) punch=None trans=cut
+  khối 1 [4672–4806]
+    l:là@4672 ngân@4675 hàng@4681 đang@4685 giảm@4690 cấp@4706 hạn@4707 mức@4726 thấu@4743 chi@4749 cho@4751 từng@4756 khách@4765 hàng@4768 lại,@4771
+s36 BODY 4806–4846 (40 khung) punch=1.2 trans=cut
+  khối 1 [4806–4846]
+    l:thì@4807 bạn@4808
+    l:sẽ@4812 | a:bị@4817 hụt.@4830
+s37 FS3 4846–4950 (104 khung) punch=None trans=cut
+  khối 1 [4846–4950]
+    l:Nó@4846 bắt@4847 bạn@4851 phải@4854 thanh@4858 toán@4863 cái@4870 phần@4904 bạn@4914 xài@4922 lố@4931 đó.@4934
+s38 FS3 4950–5210 (260 khung) punch=None trans=cut
+  khối 1 [4950–5210]
+    l:Đang@4950 cấp@4999 50@5007 mà@5015 nó@5020 bắt@5030 bạn@5054 phải@5057 giảm@5060 xuống@5076 30,@5079 bạn@5095 đã@5100 xài@5103 hết@5108 50@5112 rồi,@5117 thì@5129 bạn@5151 có@5157 đi@5161 kiếm@5165 20@5173 bỏ@5177 vô.@5190
+s39 BODY 5210–5335 (125 khung) punch=1.2 trans=cut
+  khối 1 [5210–5335]
+    l:Rất@5210 là@5212
+    a:serious@5219 | l:luôn.@5283
+s40 BODY 5335–5534 (199 khung) punch=1.0 trans=cut
+  khối 1 [5335–5441]
+    l:Cho@5336 nên@5337 là@5345
+    l:mình@5429 nghĩ@5433 là@5438
+  khối 2 [5441–5482]
+    l:sẽ@5441 có@5448 | a:2@5454 cách@5457
+    l:để@5466 mà@5473
+  khối 3 [5482–5534]
+    l:bạn@5482 giảm@5503 cái@5516
+    l:dư@5520 nợ@5525 đó.@5531
+s41 FS3 5534–5890 (356 khung) punch=None trans=cut
+  khối 1 [5534–5890]
+    l:Một@5534 là@5536 thắt@5584 chặt@5597 chi@5602 tiêu@5615 lại@5616 để@5630 trả@5653 cái@5658 thấu@5665 chi.@5681 Hai@5692 là@5729 bạn@5739 đừng@5791 xài@5858 lố@5869 nữa,@5879
+s42 FS3 5890–5999 (109 khung) punch=None trans=cut
+  khối 1 [5890–5999]
+    l:để@5890 giảm@5894 càng@5930 sớm@5941 càng@5950 tốt@5954 cái@5967 dư@5970 nợ@5973 thấu@5974 chi.@5982
+s43 BODY 5999–6140 (141 khung) punch=1.0 trans=cut
+  khối 1 [5999–6071]
+    l:Và@6000 cái@6001 | a:quan@6034 trọng@6056
+    l:đó@6067 là@6068
+  khối 2 [6071–6118]
+    l:bạn@6071 phải@6075 biết@6079
+    l:là@6085 tiền@6090 thấu@6111
+  khối 3 [6118–6140]
+    l:chi@6118 đó@6125
+s44 FS3 6140–6201 (61 khung) punch=None trans=cut
+  khối 1 [6140–6201]
+    l:là@6140 tiền@6158 của@6169 ngân@6175 hàng@6181 cho@6186 bạn@6190 vay,@6197
+s45 BODY 6201–6248 (47 khung) punch=1.0 trans=cut
+  khối 1 [6201–6248]
+    l:chứ@6202 không@6215 phải@6218
+    a:tiền@6224 của@6231 bạn.@6232
+

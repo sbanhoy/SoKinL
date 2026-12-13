@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Mẫu LaunchAgent cho worker DSH headless. CHƯA cài, nạp plist là R3b, chỉ anh duyệt.
+
+  Token KHÔNG nằm trong plist: đọc từ ~/.config/sokinl/secrets.env qua loader
+  (tools/lib/secrets.mjs) hoặc một file 0600 riêng. Điền __TOKEN_FILE__.
+
+    sed "s#__HOME__#$HOME#g; s#__TOKEN_FILE__#$HOME/.config/dsh-connect.token#g" \
+      tools/dsh-connect/launchd/com.sokinl.dsh-connect-worker.plist.template \
+      > ~/Library/LaunchAgents/com.sokinl.dsh-connect-worker.plist
+    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.sokinl.dsh-connect-worker.plist
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.sokinl.dsh-connect-worker</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>-lc</string>
+    <string>DSC_TOKEN="$(cat __TOKEN_FILE__)" exec /opt/homebrew/bin/node "__HOME__/VScode/Content Creater/tools/dsh-connect/worker/connect-worker.mjs" --timeout 1800</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>__HOME__/VScode/Content Creater</string>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <dict>
+    <key>SuccessfulExit</key>
+    <false/>
+  </dict>
+  <key>ThrottleInterval</key>
+  <integer>30</integer>
+  <key>StandardOutPath</key>
+  <string>__HOME__/Library/Logs/dsh-connect-worker.log</string>
+  <key>StandardErrorPath</key>
+  <string>__HOME__/Library/Logs/dsh-connect-worker.err.log</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+  </dict>
+</dict>
+</plist>

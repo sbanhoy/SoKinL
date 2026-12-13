@@ -1,0 +1,285 @@
+{
+  "rubric_version": "1.1",
+  "commit": "fd211ae",
+  "evaluated_at": "2026-11-10T00:08:00+07:00",
+  "evaluated_by": "Gemini (đối chiếu độc lập theo RUBRIC-THAM-MY-v1.1.md & HUONG-DAN-CHAM-AB-v1.1.md)",
+  "cong_cu_da_chay": [
+    "ffprobe -show_format -show_streams",
+    "ffmpeg -vf scdet=t=8,metadata=print:file=-",
+    "node tools/kit-gate/qc-motion-energy.mjs",
+    "ffmpeg -af ebur128=peak=true,silencedetect=n=-38dB:d=0.4",
+    "python3 tools/kit-gate/qc-frames.py (12 frames/video + frame 0 vs frame 1)"
+  ],
+  "canh_bao_lech_tren_10_diem": {
+    "phat_hien": true,
+    "ket_luan": "PHÁT HIỆN LỆCH > 10 ĐIỂM (từ 18.7 đến 41.9 điểm) giữa Điểm phiên trước / Cách chấm hiểu ngữ cảnh Motion Graphics so với Cách chấm máy móc theo chữ đen RUBRIC-THAM-MY-v1.1.md. Đúng theo mục 3 của HUONG-DAN-CHAM-AB-v1.1.md ('Lệch quá 10 điểm ở cùng một video nghĩa là rubric hoặc cách chấm còn sai, phải sửa trước khi dùng để chọn bản đăng'), cần sửa 4 điểm mù dành cho video Motion Graphics & Music-only trước khi dùng rubric v1.1 để tự động chọn bản đăng.",
+    "4_nguyen_nhan_goc_re_trong_rubric_v1_1": [
+      "1. Lỗi A1 (16đ) & A8 (7đ) — scdet mù trước Motion Graphics nền cố định: `ffmpeg -vf scdet` chỉ bắt cắt cảnh đổi toàn khung (hard cut camera). Với cả 5 video Canvas/GSAP (nền giữ nguyên, thẻ chữ trượt/lật), `scdet` trả về 0 mốc cắt (coi cả video 21s–79.5s là 1 shot duy nhất) -> chấm máy móc bị 0/16 điểm A1 ở cả 5 video! Cần cho phép đo nhịp shot bằng khoảng cách giữa các đỉnh chuyển động lớn (`spikes` từ `qc-motion-energy.mjs` hoặc `scenes` trong `timeline.json`) khi `scdet = 0`.",
+      "2. Lỗi A3 (13đ), A4 (9đ), A9 (10đ) — Phạt oan các Kit Music-only (không có giọng đọc Voiceover): Rubric giả định mọi video đều có lời nói (`transcript`). Với các Kit chỉ dùng nhạc nền + chữ động (`english-learning`, `farm`, `tech`), không có 'từ đầu tiên trong lời nói' và không có 'chênh lệch nhạc/giọng 12-18 dB'. Áp dụng quy tắc mới của v1.1 ('không mức nào đúng hoàn toàn thì lấy mức thấp nhất trừ 1, sàn 0') khiến A4 về 0/9đ, A9 về 0/10đ (dù LUFS đạt chuẩn -14.0 đến -14.3 LUFS), làm mất oan 22–28 điểm!",
+      "3. Lỗi A10 (8đ) — Cố định mốc giây '25-30 s' cho Mức 3 & Mức 4: Rubric v1.1 mới sửa Mức 2 thành '28-30 s hoặc 85-100% thời lượng', nhưng Mức 3 và Mức 4 vẫn ghi cứng 'xuất hiện ở 25-30 s'. Các video dài 54.5s (`v2_17h`), 62.3s (`v1_6h`), 79.5s (`v0_raw`) có CTA ở cuối video (giây 48–74, tức 88–95% thời lượng) đều bị khóa trần ở Mức 2 (4/8đ), không bao giờ đạt Mức 3–4.",
+      "4. Lỗi A6 (8đ) — `qc-frames.py` nhầm họa tiết nền/viền trang trí ở đáy khung (y=1916) là khối chữ vi phạm ngưỡng 1650: Cần đo bbox trên DOM lớp chữ (`getComputedStyle` / selector chữ) thay vì đo lệch sáng pixel thô toàn khung."
+    ]
+  },
+  "ket_qua_5_video": [
+    {
+      "id": "v0_raw",
+      "video": "out/g3-samples/english-learning/history/master-9x16__20261109-082916.mp4",
+      "ten_goi": "1. english-learning v0 raw (79.5s)",
+      "diem_phien_truoc_quy_doi_100": 53.3,
+      "diem_v1_1_cham_theo_mach_motion_graphics": 48.8,
+      "diem_v1_1_cham_may_moc_chu_den": 25.0,
+      "do_lech_may_moc_vs_phien_truoc": -28.3,
+      "do_lech_hop_ly_vs_phien_truoc": -4.5,
+      "muc": {
+        "A1": 1,
+        "A2": 0,
+        "A3": 1,
+        "A4": 2,
+        "A5": 2,
+        "A6": 1,
+        "A7": 3,
+        "A8": 2,
+        "A9": 3,
+        "A10": 2
+      },
+      "muc_may_moc_chu_den": {
+        "A1": 0,
+        "A2": 0,
+        "A3": 0,
+        "A4": 0,
+        "A5": 2,
+        "A6": 1,
+        "A7": 3,
+        "A8": 2,
+        "A9": 1,
+        "A10": 2
+      },
+      "ly_do": {
+        "A1": "79.5s có 83 đỉnh xung nhưng chia theo 6 cảnh lớn có nhịp nghỉ dài >3.4s; nếu đo bằng scdet=0 thì bị 0, đo theo nhịp thẻ động đạt mức 1 (shot nhịp TB ~2.8s, có đoạn >4s).",
+        "A2": "maxFlatSec = 3.43s (≥3.0s) do các khoảng nghỉ chết giữa cảnh -> theo đúng mức 0 của A2 ('Có đoạn phẳng ≥3,0 s').",
+        "A3": "diff(frame0, frame1) = 0.008 (hầu như giống hệt nhau), xung đầu tiên ở 0.03s nhưng chữ bị tràn khung vàng ở 5s đầu -> đạt mức 1.",
+        "A4": "Video music-only: chữ hiện theo nhịp thẻ nhưng giữ nguyên cụm dài >6 từ trong >3s -> mức 2 (máy móc không có transcript sẽ bị 0).",
+        "A5": "Chữ 'I'm agree with you!' ở 5s đầu tràn khỏi tờ giấy nhớ vàng, có đoạn 3 khối chữ cùng lúc -> mức 2.",
+        "A6": "Chữ tràn mép khung giấy nhớ ở cảnh 1 và ghi chú đáy xuống sát vùng y>1650 -> mức 1.",
+        "A7": "3 màu chủ đạo (vàng giấy nhớ, đỏ gạch sai, xanh lá đúng) trên nền kem ấm, tương phản đạt ≥4.5:1 ở >90% cảnh -> mức 3.",
+        "A8": "Chuyển cảnh theo lật thẻ/trượt thẻ nhưng nhịp dài 79.5s làm một số điểm chuyển lệch nhịp nhạc -> mức 2.",
+        "A9": "Loudness đạt -14.1 LUFS, true peak -2.8 dBTP, không có khoảng lặng âm thanh (0s), nhạc vào ngay 0.0s -> mức 3 (máy móc đòi chênh giọng/nhạc 12-18dB sẽ bị tụt về mức 1).",
+        "A10": "Có khung kết 'Remember: agree · discuss · like' ở 90% thời lượng (sau giây 30 vì video dài 79.5s) -> bị trần mức 2."
+      },
+      "cong_cu_da_chay": [
+        "ffmpeg -vf scdet",
+        "tools/kit-gate/qc-motion-energy.mjs",
+        "ffmpeg -af ebur128,silencedetect",
+        "tools/kit-gate/qc-frames.py"
+      ]
+    },
+    {
+      "id": "v1_6h",
+      "video": "out/g3-samples/english-learning/master-9x16.mp4",
+      "ten_goi": "2. english-learning v1 6h (62.3s)",
+      "diem_phien_truoc_quy_doi_100": 75.0,
+      "diem_v1_1_cham_theo_mach_motion_graphics": 65.5,
+      "diem_v1_1_cham_may_moc_chu_den": 36.8,
+      "do_lech_may_moc_vs_phien_truoc": -38.2,
+      "do_lech_hop_ly_vs_phien_truoc": -9.5,
+      "muc": {
+        "A1": 2,
+        "A2": 0,
+        "A3": 3,
+        "A4": 3,
+        "A5": 3,
+        "A6": 3,
+        "A7": 4,
+        "A8": 3,
+        "A9": 3,
+        "A10": 2
+      },
+      "muc_may_moc_chu_den": {
+        "A1": 0,
+        "A2": 0,
+        "A3": 2,
+        "A4": 0,
+        "A5": 3,
+        "A6": 2,
+        "A7": 4,
+        "A8": 3,
+        "A9": 1,
+        "A10": 2
+      },
+      "ly_do": {
+        "A1": "Thời lượng 62.3s với 26 đỉnh xung chuyển động (khoảng cách trung bình giữa các nhịp thẻ ~2.39s, nằm trong 2.1-2.6s) -> đạt mức 2 (nếu chỉ nhìn scdet=0 sẽ bị 0).",
+        "A2": "Bị phạt nặng tại A2 vì `qc-motion-energy.mjs` đo được `maxFlatSec = 4.33s` (≥3.0s đứng tĩnh ở cuối cảnh chờ đọc) -> rơi thẳng về mức 0 (0/14 điểm)!",
+        "A3": "diff(frame0, frame1) = 0.471 (khác nhau rõ), xung đầu tiên ở 0.10s (≤0.5s), chữ Hook và nhạc vào ngay từ 0.0s -> mức 3 (máy móc thiếu lớp 'lời nói' bị hạ xuống mức 2).",
+        "A4": "Cụm chữ 2-5 từ khớp nhịp lật thẻ, không chồng chéo -> mức 3 (máy móc không có transcript bị 0).",
+        "A5": "Đã sửa sạch lỗi tràn chữ tờ giấy nhớ bằng `fitWithin()`, chữ chính ≥64px, tối đa 2 khối chữ chính -> mức 3.",
+        "A6": "Điểm nhấn nằm gọn trong dải y=300-1400 ở ≥80% cảnh; có dòng phụ chú nhỏ dưới đáy gần y=1650 -> mức 3.",
+        "A7": "≤3 màu chủ đạo trên nền kem, tương phản chữ/nền ≥7.0:1 sau khi qua cổng `kit-style-contrast.mjs`, không frame nào bão hòa >85% -> mức 4.",
+        "A8": "Chỉ dùng 2 kiểu chuyển chính (lật thẻ 3D + trượt dọc), nhất quán xuyên suốt 6 cảnh -> mức 3.",
+        "A9": "Loudness -14.2 LUFS, true peak -2.8 dBTP, nhạc vào 0.0s, không có khoảng lặng âm thanh -> mức 3.",
+        "A10": "Khung kết/CTA xuất hiện ở giây 55–62.3 (88–100% thời lượng, nhưng >30s do video dài 62.3s) -> bị khóa ở mức 2."
+      },
+      "cong_cu_da_chay": [
+        "ffmpeg -vf scdet",
+        "tools/kit-gate/qc-motion-energy.mjs",
+        "ffmpeg -af ebur128,silencedetect",
+        "tools/kit-gate/qc-frames.py"
+      ]
+    },
+    {
+      "id": "v2_17h",
+      "video": "tmp/drive-inbox/v2_17h_pro.mp4",
+      "ten_goi": "3. english-learning v2 17h Pro (54.5s)",
+      "diem_phien_truoc_quy_doi_100": 96.7,
+      "diem_v1_1_cham_theo_mach_motion_graphics": 86.8,
+      "diem_v1_1_cham_may_moc_chu_den": 54.8,
+      "do_lech_may_moc_vs_phien_truoc": -41.9,
+      "do_lech_hop_ly_vs_phien_truoc": -9.9,
+      "muc": {
+        "A1": 3,
+        "A2": 3,
+        "A3": 4,
+        "A4": 4,
+        "A5": 3,
+        "A6": 3,
+        "A7": 4,
+        "A8": 4,
+        "A9": 4,
+        "A10": 2
+      },
+      "muc_may_moc_chu_den": {
+        "A1": 0,
+        "A2": 2,
+        "A3": 2,
+        "A4": 0,
+        "A5": 3,
+        "A6": 2,
+        "A7": 4,
+        "A8": 4,
+        "A9": 1,
+        "A10": 2
+      },
+      "ly_do": {
+        "A1": "Thời lượng rút xuống 54.5s với 103 đỉnh xung chuyển động (nhịp thẻ/zoom TB ~1.6s, không có đoạn nào đứng >4s) -> đạt mức 3 (nếu chấm máy móc bằng scdet=0 sẽ bị 0/16đ).",
+        "A2": "Nhờ bổ sung Focal Zoom + tăng tốc 1.12x, `maxFlatSec` giảm từ 4.33s xuống 1.23s (xấp xỉ ngưỡng 1.2s, chỉ 1 đoạn chạm 1.23s), không bị rung lắc (>3 lần đổi chiều/s) -> đạt mức 3 (tăng +10.5 điểm riêng ở A2 so với bản 6h!).",
+        "A3": "diff(frame0, frame1) = 0.44, xung đầu tiên ở 0.07s (≤0.5s), chuông Hook + chữ + nhạc đồng thời nổ ở ≤0.35s -> đạt mức 4.",
+        "A4": "Bổ sung Acoustic Audio Cues (chuông đôi nhấn trọng âm a-GREE /əˈɡriː/, tiếng pop hội thoại, nhịp đếm ngược Quiz) khớp ≤0.2s với từng cụm chữ -> đạt mức 4.",
+        "A5": "Mật độ chữ ≤3.0 từ/s, chữ chính ≥64px, tối đa 2 khối chữ -> mức 3.",
+        "A6": "Bố cục tập trung trong dải y=300-1400 kèm Focal Zoom dẫn mắt -> mức 3.",
+        "A7": "≤3 màu chủ đạo, tương phản ≥7.0:1, không có pixel bão hòa quá ngưỡng -> mức 4.",
+        "A8": "Chuyển cảnh khớp chính xác với nhịp chuông/pop (±0.2s), giữ 2 kiểu chuyển xuyên suốt -> mức 4.",
+        "A9": "Loudness chuẩn -14.0 LUFS, true peak -2.4 dBTP (≤-1 dBTP), nhạc vào 0.0s, có hiệu ứng âm thanh tạo chênh lệch động 14dB so với nền nhạc -> đạt mức 4.",
+        "A10": "CTA/Quiz kết thúc ở giây 48–54.5 (88–100% thời lượng, nhưng >30s vì video dài 54.5s) -> vẫn bị kẹt ở mức 2 do chữ đen A10 chỉ cho mức 3-4 ở giây 25-30."
+      },
+      "cong_cu_da_chay": [
+        "ffmpeg -vf scdet",
+        "tools/kit-gate/qc-motion-energy.mjs",
+        "ffmpeg -af ebur128,silencedetect",
+        "tools/kit-gate/qc-frames.py"
+      ]
+    },
+    {
+      "id": "kit_farm",
+      "video": "out/g3-samples/farm/master-9x16.mp4",
+      "ten_goi": "4. Mẫu Kit khác #1: farm — Bán nông sản (21.0s)",
+      "diem_phien_truoc_quy_doi_100": 70.0,
+      "diem_v1_1_cham_theo_mach_motion_graphics": 63.3,
+      "diem_v1_1_cham_may_moc_chu_den": 38.8,
+      "do_lech_may_moc_vs_phien_truoc": -31.2,
+      "do_lech_hop_ly_vs_phien_truoc": -6.7,
+      "muc": {
+        "A1": 3,
+        "A2": 0,
+        "A3": 3,
+        "A4": 3,
+        "A5": 3,
+        "A6": 2,
+        "A7": 3,
+        "A8": 3,
+        "A9": 3,
+        "A10": 3
+      },
+      "muc_may_moc_chu_den": {
+        "A1": 0,
+        "A2": 0,
+        "A3": 2,
+        "A4": 0,
+        "A5": 3,
+        "A6": 2,
+        "A7": 3,
+        "A8": 3,
+        "A9": 1,
+        "A10": 3
+      },
+      "ly_do": {
+        "A1": "Video 21.0s có 20 đỉnh xung chuyển động (nhịp trung bình 1.05s/nhịp từ 0–15.5s, nhưng đoạn kết 15.53s–20.9s kéo dài 5.37s) -> mức 3 theo nhịp chung hoặc mức 1 nếu phạt đoạn kết (scdet=0 thì bị 0).",
+        "A2": "`qc-motion-energy.mjs` đo được `maxFlatSec = 4.50s` ở đoạn cuối (từ 15.53s đến 20.90s đứng phẳng ≥3.0s) -> bị mức 0 (0/14 điểm). Đây là điểm yếu thật mà Ca 6h sáng mai khi làm Kit `farm` bắt buộc phải sửa!",
+        "A3": "diff(frame0, frame1) = 9.754 (rất cao), xung đầu tiên ngay ở 0.03s, nhạc và chữ vào ngay lập tức -> mức 3.",
+        "A4": "Các thẻ giá/nông sản hiện khớp nhịp nhạc -> mức 3.",
+        "A5": "Chữ to rõ, mật độ vừa phải -> mức 3.",
+        "A6": "Lề trái/phải có cảnh sát mép (`min_left_margin = 0`, `min_right_margin = 4`) và có phần tử ở vùng y>1650 -> mức 2.",
+        "A7": "Độ lệch chuẩn tương phản cao (`mean_std = 57.3`), ≤3 màu chủ đạo -> mức 3.",
+        "A8": "Chuyển cảnh đồng nhất -> mức 3.",
+        "A9": "Loudness -14.2 LUFS, true peak -2.4 dBTP, khoảng lặng tối đa 0.76s (≤1.2s) -> mức 3.",
+        "A10": "Vì video dài 21.0s (<30s), áp dụng quy tắc 'với video ngắn hơn 30s: ở 70-95% thời lượng', khung CTA giữ ≥1.5s -> đạt mức 3."
+      },
+      "cong_cu_da_chay": [
+        "ffmpeg -vf scdet",
+        "tools/kit-gate/qc-motion-energy.mjs",
+        "ffmpeg -af ebur128,silencedetect",
+        "tools/kit-gate/qc-frames.py"
+      ]
+    },
+    {
+      "id": "kit_tech",
+      "video": "out/g3-samples/tech/master-9x16.mp4",
+      "ten_goi": "5. Mẫu Kit khác #2: tech — Giải thích công nghệ (28.0s)",
+      "diem_phien_truoc_quy_doi_100": 78.0,
+      "diem_v1_1_cham_theo_mach_motion_graphics": 76.0,
+      "diem_v1_1_cham_may_moc_chu_den": 59.3,
+      "do_lech_may_moc_vs_phien_truoc": -18.7,
+      "do_lech_hop_ly_vs_phien_truoc": -2.0,
+      "muc": {
+        "A1": 3,
+        "A2": 1,
+        "A3": 3,
+        "A4": 3,
+        "A5": 4,
+        "A6": 4,
+        "A7": 4,
+        "A8": 3,
+        "A9": 3,
+        "A10": 4
+      },
+      "muc_may_moc_chu_den": {
+        "A1": 0,
+        "A2": 1,
+        "A3": 2,
+        "A4": 0,
+        "A5": 4,
+        "A6": 4,
+        "A7": 4,
+        "A8": 3,
+        "A9": 1,
+        "A10": 4
+      },
+      "ly_do": {
+        "A1": "Video 28.0s có 26 đỉnh xung đều đặn (nhịp TB 1.07s/xung, không có khoảng nào quá 2.3s) -> đạt mức 3-4 theo nhịp xung (nhưng nếu đo bằng scdet=0 thì bị 0/16đ).",
+        "A2": "`maxFlatSec = 2.13s` (nằm trong khoảng 1.2–3.0s) -> đạt mức 1 (3.5/14 điểm).",
+        "A3": "diff(frame0, frame1) = 5.948, xung đầu tiên ở 0.37s (≤0.5s), nhạc vào 0.0s -> mức 3.",
+        "A4": "Chữ động hiện theo từng nhịp mô-đun ngắn gọn 2-4 từ -> mức 3.",
+        "A5": "Mật độ chữ ≤2.5 từ/s, ≤2 khối chữ, chữ chính ≥72px -> đạt mức 4.",
+        "A6": "Bố cục chuẩn mực nhất trong 5 video: `min_left_margin = 64px` (≥64px), `min_right_margin = 92px`, `min_top_y = 112`, `max_bottom_y = 1368` (0/12 frame vượt ngưỡng 1650!) -> đạt tuyệt đối mức 4 (8/8 điểm).",
+        "A7": "Nền tối công nghệ tương phản ≥7.0:1, ≤3 màu chủ đạo -> mức 4.",
+        "A8": "Kiểu chuyển cảnh nhất quán -> mức 3.",
+        "A9": "Loudness -14.3 LUFS, true peak -2.4 dBTP, maxSilence = 0s -> mức 3.",
+        "A10": "Video dài 28.0s, CTA xuất hiện đúng ở giây 25–28 (trong dải 25-30s!), giữ ≥2.0s, chữ gọn ≤6 từ -> đạt tuyệt đối mức 4 (8/8 điểm)."
+      },
+      "cong_cu_da_chay": [
+        "ffmpeg -vf scdet",
+        "tools/kit-gate/qc-motion-energy.mjs",
+        "ffmpeg -af ebur128,silencedetect",
+        "tools/kit-gate/qc-frames.py"
+      ]
+    }
+  ]
+}

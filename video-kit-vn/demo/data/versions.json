@@ -1,0 +1,17 @@
+{
+  "versions": [
+    {
+      "number": 1,
+      "label": "v1",
+      "note": "Bản dựng v1 (Gốc)",
+      "videoPath": "out/kit-demo-9x16.mp4",
+      "createdAt": "2026-11-01T06:26:27.088Z",
+      "wordCount": 0,
+      "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/video-kit-vn/demo/out/kit-demo-9x16.mp4",
+      "sourceSize": 986659,
+      "sourceMtimeMs": 1793514387087.785
+    }
+  ],
+  "comments": [],
+  "batches": []
+}

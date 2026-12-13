@@ -3,7 +3,7 @@
 // Trước đây `server.mjs` cắt poster cứng ở giây 6.8 nên rất hay trúng lúc chuyển cảnh mờ hoặc chữ
 // chưa vào hết. Ảnh bìa quyết định CTR từ trang cá nhân, mà lại là frame tệ nhất của video.
 //
-// Ở đây: lấy mốc 0.85s của cảnh Hook (hoặc cảnh Climax), thử thêm 0.6s và 1.15s quanh đó, đo
+// Ở đây: lấy mốc lúc chữ đã đứng yên của cảnh Hook (hoặc cảnh Climax), thử 3 mốc quanh đó, đo
 // tương phản từng frame (YSTD + 0.15·YAVG bằng signalstats) và chọn frame nét nhất. Sau đó đính
 // chính frame đó làm Frame 0 của bản social, vì TikTok/Reels lấy frame đầu làm bìa.
 import path from "node:path";
@@ -42,7 +42,30 @@ export async function frameContrast(file, t) {
 }
 
 /**
- * Chọn mốc poster: 0.85s cảnh Hook hoặc cảnh Climax, lấy frame tương phản cao nhất.
+ * Mốc giây trong cảnh để cắt poster: lấy lúc chữ đã đứng yên, không phải 0.85s.
+ *
+ * VÌ SAO ĐỔI (12/11/2026, anh Long): cảnh mở màn cho chữ bay vào và slam từ 0.35s tới ~2.1s
+ * (comic: title stagger 1.1s + subtitle slam 1.8s + 0.35s). Cắt ở 0.85s là trúng lúc chữ còn
+ * đang rơi hoặc chưa vào hết, nên poster toàn khung nửa chữ. Giờ neo vào 60% độ dài cảnh,
+ * không sớm hơn 1.5s và không sát mép cảnh, rồi thử 3 mốc quanh đó và chọn frame nét nhất.
+ *
+ * @param {number} dur độ dài cảnh (giây)
+ * @returns {number[]} mốc giây tương đối trong cảnh, đã lọc theo biên cảnh
+ */
+export const POSTER_SETTLE_MIN_SEC = 1.5;
+
+export function posterCandidateOffsets(dur) {
+  const d = Number(dur);
+  if (!Number.isFinite(d) || d <= 0.5) return [];
+  const base = Math.min(Math.max(POSTER_SETTLE_MIN_SEC, d * 0.6), d - 0.35);
+  const offsets = [base - 0.3, base, base + 0.3]
+    .map((t) => Number(t.toFixed(2)))
+    .filter((t) => t > 0.15 && t < d - 0.15);
+  return offsets.length ? offsets : [Number((d * 0.6).toFixed(2))];
+}
+
+/**
+ * Chọn mốc poster: cảnh Hook hoặc cảnh Climax, tại lúc chữ đã đứng yên, lấy frame tương phản cao nhất.
  * @returns {Promise<{t:number, scene:string, std:number, avg:number, score:number}>}
  */
 export async function pickPosterTime(dir, masterPath) {
@@ -52,12 +75,18 @@ export async function pickPosterTime(dir, masterPath) {
   const cands = [];
   for (const sc of [hook, climax]) {
     if (!sc) continue;
-    for (const off of [0.85, 0.6, 1.15]) {
+    const dur = Number(sc.end) - Number(sc.start);
+    for (const off of posterCandidateOffsets(dur)) {
       const t = Number(sc.start) + off;
       if (t > Number(sc.start) + 0.05 && t < Number(sc.end)) cands.push({ t: Number(t.toFixed(2)), scene: String(sc.id) });
     }
   }
-  if (!cands.length) cands.push({ t: 0.85, scene: "đầu video" });
+  if (!cands.length) {
+    const sc = scenes[0];
+    const dur = sc ? Number(sc.end) - Number(sc.start) : 0;
+    const off = posterCandidateOffsets(dur)[0] ?? 0.85;
+    cands.push({ t: Number(((sc ? Number(sc.start) : 0) + off).toFixed(2)), scene: sc ? String(sc.id) : "đầu video" });
+  }
   let best = { ...cands[0], std: 0, avg: 0, score: -1 };
   for (const c of cands) {
     const st = await frameContrast(masterPath, c.t);

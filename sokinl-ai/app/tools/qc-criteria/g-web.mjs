@@ -141,6 +141,44 @@ export async function checkReport(spec = {}) {
       };
     }
 
+    // Chế độ tự nhất quán: KHÔNG ghim số đo của một lần chạy (số đó đổi mỗi lần báo cáo đo lại),
+    // mà bắt phần tóm tắt phải khớp với chính các dòng chi tiết trong cùng file.
+    // Nhờ vậy tiêu chí còn đúng sau khi vá cổng đo hoặc sau khi sửa kit, không sinh FAIL giả.
+    if (spec.mode === "countMatches") {
+      const rows = pick(data, spec.arrayField);
+      if (!Array.isArray(rows)) {
+        return { ok: false, evidence: clip(`${file}: ${spec.arrayField} không phải mảng`) };
+      }
+      const got = rows.filter((row) => pick(row, spec.prop) === spec.value).length;
+      const declared = pick(data, spec.field);
+      const ok = declared === got;
+      return {
+        ok,
+        evidence: clip(
+          ok
+            ? `${file}: ${spec.field}=${show(declared)} khớp ${got} dòng ${spec.arrayField}[].${spec.prop}=${show(spec.value)}`
+            : `${file}: ${spec.field}=${show(declared)} != ${got} dòng ${spec.arrayField}[].${spec.prop}=${show(spec.value)}`,
+        ),
+      };
+    }
+    if (spec.mode === "sumMatches") {
+      const rows = pick(data, spec.arrayField);
+      if (!Array.isArray(rows)) {
+        return { ok: false, evidence: clip(`${file}: ${spec.arrayField} không phải mảng`) };
+      }
+      const sum = rows.reduce((total, row) => total + (Number(pick(row, spec.prop)) || 0), 0);
+      const declared = Number(pick(data, spec.field));
+      const ok = Number.isFinite(declared) && declared === sum;
+      return {
+        ok,
+        evidence: clip(
+          ok
+            ? `${file}: ${spec.field}=${declared} bằng tổng ${sum} của ${rows.length} dòng ${spec.arrayField}[].${spec.prop}`
+            : `${file}: ${spec.field}=${Number.isFinite(declared) ? declared : "n/a"} != tổng ${sum} của ${rows.length} dòng ${spec.arrayField}[].${spec.prop}`,
+        ),
+      };
+    }
+
     const field = String(spec.field ?? "");
     const value = pick(data, field);
     if (value === undefined) {
@@ -287,29 +325,32 @@ export const criteria = [
     ref: PRODUCT,
   },
 
-  // ===== Trạng thái báo cáo contrast đo hôm nay (P1) =====
+  // ===== Báo cáo contrast tự nhất quán (P1) =====
+  // Không ghim số của một lần đo: cổng đo được vá (2026-11-08, REPORT-GATE-FIX-V3) làm số đổi
+  // hợp lệ, còn kit sửa xong thì số phải đổi theo. Ghim số là tự tạo FAIL giả và xung đột với
+  // chính cổng P0 "0 kit STYLE-BROKEN" ở trên. Ở đây bắt phần tóm tắt khớp các dòng chi tiết.
   {
     prio: "P1",
-    title: "báo cáo contrast ghi nhận 79 kit PASS",
-    probe: reportContrast({ field: "summary.pass", mode: "equals", value: 79 }),
+    title: "báo cáo contrast ghi số kit PASS khớp số dòng verdict PASS",
+    probe: reportContrast({ field: "summary.pass", mode: "countMatches", arrayField: "kits", prop: "verdict", value: "PASS" }),
     ref: CONTRAST,
   },
   {
     prio: "P1",
-    title: "báo cáo contrast ghi nhận 12 kit STYLE-BROKEN",
-    probe: reportContrast({ field: "summary.styleBroken", mode: "equals", value: 12 }),
+    title: "báo cáo contrast ghi số kit STYLE-BROKEN khớp số dòng cùng verdict",
+    probe: reportContrast({ field: "summary.styleBroken", mode: "countMatches", arrayField: "kits", prop: "verdict", value: "STYLE-BROKEN" }),
     ref: CONTRAST,
   },
   {
     prio: "P1",
-    title: "báo cáo contrast ghi nhận 3 kit vốn đã hỏng trước khi áp style",
-    probe: reportContrast({ field: "summary.alreadyBroken", mode: "equals", value: 3 }),
+    title: "báo cáo contrast ghi số kit hỏng sẵn khớp số dòng ALREADY-BROKEN",
+    probe: reportContrast({ field: "summary.alreadyBroken", mode: "countMatches", arrayField: "kits", prop: "verdict", value: "ALREADY-BROKEN" }),
     ref: CONTRAST,
   },
   {
     prio: "P1",
-    title: "báo cáo contrast ghi nhận 39 vi phạm tương phản chữ",
-    probe: reportContrast({ field: "summary.textViolations", mode: "equals", value: 39 }),
+    title: "báo cáo contrast cộng đúng tổng vi phạm chữ từ từng dòng đo",
+    probe: reportContrast({ field: "summary.textViolations", mode: "sumMatches", arrayField: "kits", prop: "counts.textViolations" }),
     ref: CONTRAST,
   },
   {
@@ -356,7 +397,7 @@ export const criteria = [
   },
   {
     prio: "P1",
-    title: "báo cáo contrast không có kit biến mất hay surface kẹt",
+    title: "báo cáo contrast không có kit biến mất, surface kẹt hay kit chưa đo",
     probe: reportContrast({
       mode: "all",
       expects: [

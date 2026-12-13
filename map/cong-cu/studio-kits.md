@@ -69,3 +69,5 @@ Studio = công cụ NỘI BỘ dựng video bằng kit HyperFrames (HTML + GSAP 
 
 ## Liên quan
 [[kiem-chat-luong]] · [[long16]] · [[am-thanh]]
+
+Khâu viết kịch bản (3 đường, bẫy, lệnh thử): [[viet-kich-ban-studio]].

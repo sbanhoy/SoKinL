@@ -6,6 +6,9 @@
 (function () {
   const K = window.ExplainerKit;
   const { tl, h, clock, fadeUp, wipe } = K;
+  // Tầng chuyển động 3 cấp (V5 §2) — dùng chung với kit farm qua scenes/motion-tiers.js.
+  const MT = window.MotionTiers || null;
+  const KT = { tl }; // MotionTiers chỉ cần timeline paused
   const T = Object.assign({ titleImage: null, poses: { intro: "map", outro: "cheer" }, captionHighlight: "#a24d15",
     intro: "terminal", transition: "rise", caption: "pill", outro: "plank" }, K.theme);
   const S = window.SCRIPT;
@@ -49,12 +52,16 @@
     K.show(root, s.start);
     const title = h("div", "scene-title", root);
     titleBox(title, sc.title, `${i + 1}/${S.scenes.length}`);
-    tl.fromTo(title, K.layout.enabled ? { opacity: 0, y: 20, rotation: 0 } : { opacity: 0, y: -60, rotation: -3 },
-      { opacity: 1, y: 0, rotation: 0, duration: 0.55, ease: K.layout.enabled ? "power2.out" : "back.out(1.6)" }, s.start);
+    if (MT) MT.enterCard(KT, title, s.start, { y: K.layout.enabled ? 28 : 44, rx: 10, d: 0.55 });
+    else {
+      tl.fromTo(title, K.layout.enabled ? { opacity: 0, y: 20, rotation: 0 } : { opacity: 0, y: -60, rotation: -3 },
+        { opacity: 1, y: 0, rotation: 0, duration: 0.55, ease: K.layout.enabled ? "power2.out" : "back.out(1.6)" }, s.start);
+    }
 
     const card = h("div", "card", root);
     // Safe-zone themes bring the card in just before its first content (widgets start at 0.8) so it never sits empty.
-    tl.fromTo(card, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power2.out" }, at(K.layout.enabled ? 0.7 : 0.45));
+    if (MT) MT.enterCard(KT, card, at(K.layout.enabled ? 0.7 : 0.45), { y: 56, rx: 12, d: 0.62 });
+    else tl.fromTo(card, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power2.out" }, at(K.layout.enabled ? 0.7 : 0.45));
     const w = sc.widget || {};
     if (sc.prop) {
       const prop = h("img", `prop prop-${w.kind}`, card);
@@ -69,17 +76,24 @@
     const before = h("div", "note note-before", notes);
     h("div", "note-label", before, S.labels.before);
     h("div", "note-text", before, sc.before);
-    wipe(before, at(4.2));
+    if (MT) MT.enterText(KT, before.querySelector(".note-label"), at(4.2), { d: 0.4, stagger: 0.03 });
+    else wipe(before, at(4.2));
     const after = h("div", "note note-after", notes);
     h("div", "note-label accent", after, S.labels.after);
     h("div", "note-text", after, sc.after);
     if (K.layout.enabled) notes.dataset.field = "before/after";
     K.layout.fitLater(() => K.layout.fitFlow(notes, [...notes.querySelectorAll(".note-text")], notes.clientHeight, 28));
-    wipe(after, at(5.2));
+    if (MT) MT.enterText(KT, after.querySelector(".note-label"), at(5.2), { d: 0.4, stagger: 0.03 });
+    else wipe(after, at(5.2));
     const m = h("img", "mascot scene-mascot", root);
     m.src = `assets/mascot-${sc.pose}.png`;
     tl.fromTo(m, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, at(4.9));
     transition(root, s);
+    // Luật 1.2 Giây + camera punch ở cảnh cao trào: chèn sau khi cảnh dựng xong.
+    if (MT) {
+      MT.rhythm(KT, root, s.start, s.end, { target: ".card, .note-stack, .scene-title" });
+      if (s.climax || i === S.scenes.length - 1) MT.punchBeats(KT, s.start, s.end, (window.PLAN?.fps ? 1 : 0.5) * 0.5);
+    }
   });
 
   // ---------- outro ----------

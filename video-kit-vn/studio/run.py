@@ -328,6 +328,8 @@ Ví dụ sử dụng:
     parser.add_argument("--effects", default=None,
                         help='Bật lớp hiệu ứng: "auto" (tự dò mốc số liệu trong words.json) hoặc file JSON [{"kind","at","dur"}]')
     parser.add_argument("--max-effects", type=int, default=2, help="Trần số hiệu ứng mỗi clip khi dùng --effects auto (mặc định 2)")
+    parser.add_argument("--max-duration", type=float, default=58.0,
+                        help="Độ dài bản cắt (giây). Mặc định 58s cho video ngắn; bản dài đặt 600–1800.")
     parser.add_argument("--long-form", action="store_true",
                         help="Video dài: cắt từng đoạn + chuẩn hoá + concat bằng tools/vfx/pipeline.py thay vì compose một lượt")
     parser.add_argument("--fx-dir", default="out/vfx-anim", help="Thư mục chứa 6 clip hiệu ứng e1..e6.mp4 (mặc định: out/vfx-anim)")
@@ -477,7 +479,7 @@ Ví dụ sử dụng:
         audio_path=vo_wav,
         offline=args.offline,
         ai=args.ai,
-        max_duration=58.0,
+        max_duration=float(args.max_duration),
         lufs_target=-14.0
     )
     edl_out_path.write_text(json.dumps(edl_data, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -567,11 +569,24 @@ Ví dụ sử dụng:
 
     if args.long_form:
         print("\n[4/6] Video dài: cắt từng đoạn + chuẩn hoá + concat (tools/vfx/pipeline.py)...")
+        seg_file = out_dir / "plan.segments.json"
         if not seg_plan:
-            print("  [LỖI] --long-form cần --effects để có plan.segments.json", file=sys.stderr)
+            # Không có mốc số liệu thì vẫn phải ra bản dài: cắt theo EDL, mỗi đoạn nói là một part.
+            edl_segs = edl_data.get("segments") if isinstance(edl_data, dict) else None
+            if edl_segs:
+                seg_plan = [
+                    {"id": f"t{s.get('i', i) + 1}", "type": "talk",
+                     "start": float(s.get("src_start", 0) or 0),
+                     "dur": float(s.get("dur", 0) or 0), "src": "raw", "kind": None}
+                    for i, s in enumerate(edl_segs) if float(s.get("dur", 0) or 0) > 0
+                ]
+                seg_file.write_text(json.dumps(seg_plan, ensure_ascii=False, indent=2), encoding="utf-8")
+                print(f"  ✓ Không có mốc hiệu ứng — cắt theo EDL thành {len(seg_plan)} đoạn nói.")
+        if not seg_plan:
+            print("  [LỖI] --long-form cần --effects (có mốc số liệu) hoặc EDL có đoạn nói", file=sys.stderr)
             return 4
         cmd = [sys.executable, str(VFX_DIR / "pipeline.py"),
-               "--segments", str(out_dir / "plan.segments.json"),
+               "--segments", str(seg_file),
                "--src", str(raw_video), "--fx-dir", str(Path(args.fx_dir)),
                "--out", str(master_mp4), "--work", str(out_dir / "work_parts")]
         r = subprocess.run(cmd, text=True)

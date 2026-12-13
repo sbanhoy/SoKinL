@@ -2,7 +2,7 @@
 /**
  * kit-style-roles.mjs — nhận vai trò màu (paper = nền, ink = chữ) của một Kit.
  *
- * Vì sao cần: Style FrameJam gán `--paper` = nền, `--ink` = chữ. Nhưng có kit viết
+ * Vì sao cần: Style SoKinL AI gán `--paper` = nền, `--ink` = chữ. Nhưng có kit viết
  * ngược quy ước (`background: var(--ink)` + `color: var(--paper)`, vd myth-busting),
  * nên áp Style tối vào là nền sáng chữ sáng, không đọc được.
  *

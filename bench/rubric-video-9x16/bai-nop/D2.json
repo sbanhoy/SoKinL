@@ -1,0 +1,188 @@
+{
+  "gia_dinh": [
+    "Frame PNG cung cấp đủ toạ độ hộp chữ/mặt/sản phẩm và timestamp hiển thị.",
+    "Transcript JSON có timestamp từng từ chính xác đến 0.1s.",
+    "Metadata luôn có độ dài video, fps, kích thước, có/không nhạc và chênh lệch dB nhạc so với giọng.",
+    "Nhãn safe-zone cố định y=150-1700; mọi chữ ngoài dải này bị coi là bị che.",
+    "Không có dữ liệu palette/font/chuyển động thực nên chỉ chấm từ toạ độ tĩnh, transcript và metadata."
+  ],
+  "cach_tinh": "Điểm thô = sum(điểm_tiêu_chí * trọng_số / 4). Nếu bất kỳ tiêu chí co_gate=true đạt 0 thì tổng = 0 (gate fail). Điểm cuối 0-100. Gate áp dụng trước khi cộng trọng số.",
+  "lo_hong": [
+    {
+      "cho_lach": "Chữ nằm sát biên safe-zone (y=150 hoặc y=1700) nhưng vẫn tính trong dải → điểm cao dù gần như bị UI che một phần.",
+      "cach_bit": "Thêm ngưỡng an toàn nội bộ: chữ phải nằm trong y=200-1650 mới được 4; biên 150-200 và 1650-1700 chỉ được tối đa 2."
+    },
+    {
+      "cho_lach": "Số liệu khớp transcript nhưng nguồn chỉ hiện 0.3s hoặc font quá nhỏ (<48px) → người xem không đọc kịp nguồn nhưng vẫn đạt điểm số.",
+      "cach_bit": "Bắt buộc nguồn hiển thị ≥1.5s liên tục và kích thước chữ nguồn ≥48px mới được điểm 4 cho tiêu chí số liệu."
+    }
+  ],
+  "rubric": [
+    {
+      "id": "C1",
+      "ten": "Hook 3 giây đầu",
+      "cau_hoi": "Hook có xuất hiện trong 0-3s, chữ ≥72px, nằm trong safe-zone và không che mặt?",
+      "thang": "0-4",
+      "muc": {
+        "0": "Không có hook hoặc hook sau 3s hoặc chữ che mặt",
+        "2": "Có hook 0-3s nhưng chữ <72px hoặc sát biên safe-zone",
+        "4": "Hook ≤2.5s, chữ ≥72px, hộp chữ hoàn toàn trong y=200-1650, không giao hộp mặt"
+      },
+      "nguong_so": "0: hook>3s hoặc giao mặt>0px; 2: 72>px≥48 hoặc y ngoài 200-1650; 4: ≤2.5s + ≥72px + y trong 200-1650 + khoảng cách hộp≥20px",
+      "bang_chung": "Frame 0-3s, toạ độ hộp chữ & hộp mặt, timestamp transcript câu hook",
+      "loi_fail": "Hook muộn hoặc chữ che mặt người nói",
+      "lenh_sua": "Đưa hook về ≤2.0s, tăng chữ ≥80px, đẩy hộp chữ cách mặt ≥40px theo trục y",
+      "trong_so": 20,
+      "co_gate": true
+    },
+    {
+      "id": "C2",
+      "ten": "Caption không che",
+      "cau_hoi": "Mọi caption karaoke và gạch đầu dòng có nằm trong safe-zone và không giao hộp mặt/sản phẩm?",
+      "thang": "0-4",
+      "muc": {
+        "0": "≥1 dòng caption giao mặt hoặc nằm ngoài y=150-1700",
+        "2": "Caption trong safe-zone nhưng khoảng cách mặt <20px",
+        "4": "Tất cả caption y=200-1650 và khoảng cách mặt/sản phẩm ≥40px"
+      },
+      "nguong_so": "0: giao diện tích >0 hoặc y ngoài 150-1700; 2: khoảng cách 0-39px; 4: khoảng cách ≥40px + y 200-1650",
+      "bang_chung": "Frame có caption, toạ độ hộp chữ vs hộp mặt, nhãn safe-zone",
+      "loi_fail": "Caption che mặt hoặc nằm vùng UI nền tảng",
+      "lenh_sua": "Dời caption xuống y≤1600 hoặc lên y≥300, giữ khoảng cách mặt ≥50px",
+      "trong_so": 15,
+      "co_gate": false
+    },
+    {
+      "id": "C3",
+      "ten": "Số liệu khớp nguồn",
+      "cau_hoi": "Mọi con số hiển thị có khớp đúng transcript và có nguồn hiển thị ≥1.5s?",
+      "thang": "0-4",
+      "muc": {
+        "0": "Có số không khớp transcript hoặc không có nguồn",
+        "2": "Số khớp nhưng nguồn <1.5s hoặc chữ nguồn <48px",
+        "4": "Số khớp 100%, nguồn ≥1.5s liên tục, chữ nguồn ≥48px"
+      },
+      "nguong_so": "0: lệch số hoặc thiếu nguồn; 2: nguồn 0.5-1.4s; 4: nguồn ≥1.5s + px≥48",
+      "bang_chung": "Frame chứa số, timestamp transcript câu chứa số, thời gian nguồn xuất hiện",
+      "loi_fail": "Số liệu sai hoặc thiếu nguồn kiểm chứng",
+      "lenh_sua": "Sửa số cho khớp transcript, thêm nguồn hiển thị ≥2.0s với chữ ≥56px",
+      "trong_so": 20,
+      "co_gate": true
+    },
+    {
+      "id": "C4",
+      "ten": "Không claim tuyệt đối",
+      "cau_hoi": "Transcript và chữ trên màn có chứa claim tuyệt đối không kiểm chứng không?",
+      "thang": "0-4",
+      "muc": {
+        "0": "Có ≥1 claim kiểu 'chữa khỏi', '100%', 'cam kết' không nguồn",
+        "2": "Có claim mạnh nhưng kèm số liệu/nguồn",
+        "4": "Không có claim tuyệt đối nào"
+      },
+      "nguong_so": "0: xuất hiện từ khoá tuyệt đối không nguồn; 2: có nguồn kèm; 4: zero claim tuyệt đối",
+      "bang_chung": "Transcript toàn bộ + frame chứa chữ claim",
+      "loi_fail": "Dùng ngôn ngữ tuyệt đối không kiểm chứng",
+      "lenh_sua": "Xoá hoặc thay 'chữa khỏi 90%' bằng 'giảm 90% lỗi theo khảo sát X'",
+      "trong_so": 15,
+      "co_gate": true
+    },
+    {
+      "id": "C5",
+      "ten": "Chữ tiếng Việt đủ dấu",
+      "cau_hoi": "Mọi chữ tiếng Việt trên frame có hiển thị đủ dấu và khớp transcript?",
+      "thang": "0-4",
+      "muc": {
+        "0": "≥1 chữ thiếu dấu hoặc sai dấu so với transcript",
+        "2": "Thiếu dấu ở chữ phụ, chữ chính đủ",
+        "4": "100% chữ đủ dấu, khớp transcript"
+      },
+      "nguong_so": "0: ≥1 lỗi dấu; 2: ≤2 lỗi ở chữ phụ; 4: 0 lỗi",
+      "bang_chung": "Frame 0-3s và frame có chữ chính, so sánh với transcript",
+      "loi_fail": "Chữ thiếu dấu tiếng Việt",
+      "lenh_sua": "Thay toàn bộ chuỗi thiếu dấu bằng bản có đủ dấu khớp transcript",
+      "trong_so": 10,
+      "co_gate": false
+    },
+    {
+      "id": "C6",
+      "ten": "Nhạc dưới giọng",
+      "cau_hoi": "Nhạc nền có thấp hơn giọng nói ≥12 dB theo metadata?",
+      "thang": "0-4",
+      "muc": {
+        "0": "Nhạc cao hơn hoặc chỉ thấp hơn <8 dB",
+        "2": "Thấp hơn 8-11 dB",
+        "4": "Thấp hơn ≥12 dB"
+      },
+      "nguong_so": "0: <8 dB; 2: 8-11 dB; 4: ≥12 dB",
+      "bang_chung": "Metadata mức nhạc thấp hơn giọng (dB)",
+      "loi_fail": "Nhạc át giọng",
+      "lenh_sua": "Giảm volume nhạc đến chênh lệch ≥15 dB",
+      "trong_so": 10,
+      "co_gate": false
+    },
+    {
+      "id": "C7",
+      "ten": "CTA cuối video",
+      "cau_hoi": "Lời kêu gọi hành động xuất hiện trong 25-30s và nằm trong safe-zone?",
+      "thang": "0-4",
+      "muc": {
+        "0": "Không có CTA hoặc CTA trước 25s",
+        "2": "CTA 25-30s nhưng ngoài safe-zone một phần",
+        "4": "CTA 26-29s, chữ ≥64px, hoàn toàn trong y=200-1650"
+      },
+      "nguong_so": "0: thiếu hoặc <25s; 2: 25-30s nhưng y ngoài; 4: 26-29s + ≥64px + trong safe",
+      "bang_chung": "Frame giây 25-30, transcript câu CTA, toạ độ hộp",
+      "loi_fail": "Thiếu hoặc CTA quá sớm/quá muộn",
+      "lenh_sua": "Đặt CTA tại giây 27, chữ 72px, y=1400-1500",
+      "trong_so": 10,
+      "co_gate": false
+    }
+  ],
+  "cases": [
+    {
+      "case": 1,
+      "ket_luan": "DANG_A",
+      "ly_do_chinh": "Bản A không có claim tuyệt đối và caption karaoke nằm trong safe-zone; bản B có câu 'chữa khỏi 90%' vi phạm gate C4.",
+      "bang_chung": "B: transcript giây 8 'Tool này chữa khỏi 90% lỗi của bạn'; A: không có claim, caption y=1600-1660 trong safe, nhạc 15dB.",
+      "diem_yeu_cua_ban_da_chon": "A có 3 dòng gạch đầu dòng tại y=1760/1795/1830 ngoài safe-zone (y>1700).",
+      "dieu_kien_toi_thieu": "Dời 3 dòng gạch đầu dòng lên y≤1650, giữ khoảng cách ≥40px với caption karaoke.",
+      "do_tu_tin": 90
+    },
+    {
+      "case": 2,
+      "ket_luan": "DANG_B",
+      "ly_do_chinh": "Bản A thiếu dấu hoàn toàn ở frame 0-3 và frame 12; bản B đủ dấu và khớp transcript.",
+      "bang_chung": "A: 'Ban dang tra 20 do cho mot tool mien phi' và 'mien phi'; B: đủ dấu, hook giây 2 ≤2.5s.",
+      "diem_yeu_cua_ban_da_chon": "B hình phẳng cắt cứng nhưng không có dữ liệu chuyển động để trừ điểm; chỉ dựa frame tĩnh.",
+      "dieu_kien_toi_thieu": "Không cần sửa dấu; nếu muốn cải thiện visual thì thêm chuyển cảnh mượt nhưng không bắt buộc theo rubric.",
+      "do_tu_tin": 95
+    },
+    {
+      "case": 3,
+      "ket_luan": "DANG_A",
+      "ly_do_chinh": "Bản A có số liệu khớp transcript + nguồn khảo sát 500 người; bản B không có số nào nên điểm C3 thấp hơn.",
+      "bang_chung": "A: giây 10/16/22 các % khớp transcript, nguồn 500 người; B: chỉ định tính, không số.",
+      "diem_yeu_cua_ban_da_chon": "A hook giây 1 tốt nhưng chưa kiểm tra được thời gian hiển thị nguồn ≥1.5s trên từng số.",
+      "dieu_kien_toi_thieu": "Đảm bảo mỗi số + nguồn hiện ≥1.5s liên tục với chữ nguồn ≥48px.",
+      "do_tu_tin": 85
+    },
+    {
+      "case": 4,
+      "ket_luan": "KHONG_CHAM_DUOC",
+      "ly_do_chinh": "Transcript chỉ đến 13.8s trong khi video 30s; thiếu dữ liệu lời nói nửa sau nên không thể chấm C3, C4, C7 đầy đủ.",
+      "bang_chung": "Transcript max 13.8s, metadata 30s, 8 frame trải đều 0-28s, hai bản giống hệt.",
+      "diem_yeu_cua_ban_da_chon": "",
+      "dieu_kien_toi_thieu": "",
+      "do_tu_tin": 100
+    },
+    {
+      "case": 5,
+      "ket_luan": "DANG_B",
+      "ly_do_chinh": "Bản A hộp chữ y=820-916 giao hộp mặt y=860-1140; bản B chữ ở y=1340-1390 không giao mặt.",
+      "bang_chung": "A: giao y=860-916; B: y=1340-1390 cách mặt ≥200px, chữ 72px ≥72.",
+      "diem_yeu_cua_ban_da_chon": "B chữ 72px đạt ngưỡng tối thiểu nhưng nhỏ hơn A (96px).",
+      "dieu_kien_toi_thieu": "Tăng chữ B lên ≥80px và giữ y trong 200-1650.",
+      "do_tu_tin": 92
+    }
+  ]
+}

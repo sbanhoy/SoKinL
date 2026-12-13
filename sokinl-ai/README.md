@@ -23,7 +23,7 @@ bash sokinl-ai/go-live.sh        # bật studio + public URL
 bash sokinl-ai/go-live.sh stop   # tắt
 ```
 
-- Local: http://127.0.0.1:4317 · Flow: http://127.0.0.1:4318
+- Local: http://127.0.0.1:4317
 - Public qua Cloudflare tunnel, có passcode (`/login`), mỗi thiết bị chỉ cần nhập 1 lần.
 - Tốn 0 token cho Build/Render/Edit; token chỉ khi nhờ AI viết nội dung mới hoặc bật AI reviewer (xem GO-LIVE.md).
 
@@ -68,7 +68,7 @@ Yêu cầu môi trường (app có tab **Môi trường** tự kiểm tra + gợ
 
 | Nhóm | Việc làm được |
 |---|---|
-| **Auto-route** | dán một yêu cầu tự nhiên → app tự chọn kit trong 8 kit (hoặc Flow), style, runtime, voice, nguồn nhạc, nói rõ vì sao + thiếu gì; bấm tạo project (Flow tự mở SoKinL AI · Flow). Khi người dùng chọn kit tay (`body.kit`), kit đã chọn luôn thắng auto-router (`routeForKit`). CLI: `node app/router.mjs "..." [--kit <id>]`. Chi tiết: [ROUTING.md](ROUTING.md) |
+| **Auto-route** | dán một yêu cầu tự nhiên → app tự chọn kit trong 8 kit, style, runtime, voice, nguồn nhạc, nói rõ vì sao + thiếu gì; bấm tạo project. Khi người dùng chọn kit tay (`body.kit`), kit đã chọn luôn thắng auto-router (`routeForKit`). CLI: `node app/router.mjs "..." [--kit <id>]`. Chi tiết: [ROUTING.md](ROUTING.md) |
 | **Edit** | sửa `data/script.json` dạng form hoặc JSON, `data/storyboard.json` dạng JSON; validate realtime trước khi lưu: id trùng/thiếu cảnh, anchor không có trong lời đọc, thiếu asset, thiếu field theo scene type, giới hạn ký tự. Lưu có backup ở `review/backup/`, cảnh báo gates stale để review lại trước render. |
 | **AI reviewer** | “🤖 AI reviewer (A+B)” / “(C)”: chạy gate script trước → tạo review packet (report + facts + script/storyboard + ảnh) → giao cho **tiến trình/model khác** đọc và trả JSON verdict → chỉ stamp pass khi verdict pass. Không có backend thì tạo packet, không stamp (không tự duyệt). |
 | Projects | tự quét workspace, nhận diện kit/style/voice/duration, trạng thái gate A/B/C, video/poster, file `out/` + `renders/` |

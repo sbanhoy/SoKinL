@@ -1,11 +1,13 @@
 ---
 loai: kenh
-cap_nhat: 2026-12-08
+cap_nhat: 2026-12-10
 nguon: kế hoạch SoKinL v3 §10, §11; kiểm Mac 25/11; plan sokinl-tu-chay P1.1 (cột ID, 26/11)
 chu_so_huu: anh-long
 ---
 
 # Lộ trình và ngưỡng đổi hướng
+
+Dự án: **Kiếm tiền Social** (anh chốt 08/12/2026), kênh bí danh "Kin". Tên kênh chưa đổi, xem mốc `M1208-TAP1`.
 
 Nhịp: 1 video dài + 1 bản dọc mỗi tuần. Chi tiết nhịp xem [[day-chuyen-video]].
 
@@ -18,6 +20,7 @@ Nhịp: 1 video dài + 1 bản dọc mỗi tuần. Chi tiết nhịp xem [[day-c
 | `M1208-NHANAI` | **08/12** | Nhãn AI trong upload | — |
 | `M1208-TREND` | **08/12** | Trend lên brief | — |
 | `M1208-LONG16` | **08/12** | `long16` v0 qua bộ kiểm | — |
+| `M1208-KALLAWAY` | **08/12** | Luồng 3 (training Kallaway) xong: bản lồng ghép anh duyệt, luật L1–L7 anh duyệt và vào skill `minimal-talking-head`, gộp luồng 3 vào skill có anh duyệt. Anh chốt 02/12 | — |
 | `M2412-NIGHT10` | **24/12** | Night-run ổn ≥10 đêm (bộ não tự chạy). Không tuần nào cạn hạn mức | — |
 | `M2412-4X4` | **24/12** | Nhận bàn giao minimal 15/12. `long16` v1 | 4 tập dài + 4 bản dọc |
 | `M-NEN` | liên tục | Việc nền không gắn ngày: ổ luôn ≥40 GB, sao lưu, bảo mật, dọn dẹp, sửa lỗi xưởng | — |
@@ -25,6 +28,9 @@ Nhịp: 1 video dài + 1 bản dọc mỗi tuần. Chi tiết nhịp xem [[day-c
 | — | **24/05/2027** (24 tập) | Anh ≤4 giờ/tuần. Biết chi phí mỗi video | Mục tiêu fan funding YouTube (500 sub + 3.000 giờ) |
 
 Cột ID là giá trị hợp lệ cho meta `muc_tieu_cha=` của mọi task (`.agents/task-template.md`). Kiểm: `node tools/night/checks/check-parent-goal.mjs --since <YYYY-MM-DD>`. Mốc ghi `—` chưa có ID, chưa giao task vào đó.
+
+## Hiện trạng đo 10/12
+- `M1208-TAP1` **chưa đạt**: kênh `@sbanhoy` (tên hiển thị SoKinL) có 3 sub, 4 video công khai đều là video mẫu kit, chưa có tập 1. Tập 1 chưa quay; ngày public theo ngày anh chốt. Kế hoạch: [[ke-hoach-kiem-tien-youtube]]; hồ sơ tập 1: `work/2026-12-10-kin1/JOB.md`.
 
 ## Hiện trạng so với mốc 08/12 (đo 25/11)
 - Ổ trống: ~32 GiB, chưa tới 40 GB.

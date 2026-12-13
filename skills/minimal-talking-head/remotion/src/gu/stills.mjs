@@ -11,9 +11,13 @@ if (!jobs.length) {
   console.error('Thiếu tham số, vd: Gallery-SpeechBlock:8,mid');
   process.exit(2);
 }
-fs.mkdirSync(path.resolve('out/gu'), {recursive: true});
+// 09/12: dau ra + public nam trong job (source render/job_env.sh truoc -> JO, JP); khong ghi vao thu muc skill.
+if (!process.env.JO || !process.env.JP) { console.error('Thieu JO/JP: chay "source ../render/job_env.sh" voi JOB_DIR=work/<ngay>-<viec>'); process.exit(2); }
+const OUT = process.env.JO;
+const publicDir = process.env.JP;
+fs.mkdirSync(path.join(OUT, 'gu'), {recursive: true});
 const t0 = Date.now();
-const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts')});
+const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts'), publicDir});
 console.log(`bundle ${((Date.now() - t0) / 1000).toFixed(1)} s`);
 let fail = 0;
 for (const job of jobs) {
@@ -25,7 +29,7 @@ for (const job of jobs) {
       const t = Date.now();
       const logs = [];
       await renderStill({
-        composition, serveUrl, frame, output: path.resolve(`out/gu/${id}-f${frame}.png`),
+        composition, serveUrl, frame, output: path.join(OUT, 'gu', `${id}-f${frame}.png`),
         onBrowserLog: (l) => {
           if ((l.text ?? '').startsWith('gu-kit ') || l.type === 'error') logs.push(l.text);
         },

@@ -1,0 +1,35 @@
+--- a/align-voiceover.mjs (bản chuẩn c0d368a0)
++++ b/align-voiceover.mjs (lõi đã gộp)
+@@ -5,8 +5,9 @@
+ // Usage: node scripts/align-voiceover.mjs [--force]   (--force re-recognises every scene clip on its own)
+ import { existsSync } from "node:fs";
+ import { join } from "node:path";
+-import { mediaSeconds } from "./lib/audio-probe.mjs";
++import { mediaSeconds, silences } from "./lib/audio-probe.mjs";
+ import { matchScene } from "./lib/match-script-words.mjs";
++import { noWordsAction } from "./lib/no-words-policy.mjs";
+ import { parseArgs, projectRoot, readJson, spokenText, writeJson, applyPronounce } from "./lib/project-io.mjs";
+ import { recogniseWords, resolveAlignEngine } from "./lib/recognise-words.mjs";
+ import { pool } from "./lib/run-multix.mjs";
+@@ -34,14 +35,19 @@
+   for (const s of script.scenes) {
+     const wav = join(root, "assets/audio/vo", `${s.id}.wav`);
+     const { words } = readJson(root, `data/align/${s.id}.json`);
+-    if (!words.length) throw new Error(`${s.id}: the aligner heard no words — check the audio file`);
++    const noWords = !words.length;
++    if (noWords) {
++      if (noWordsAction(mediaSeconds(wav), silences(wav)) === "fail")
++        throw new Error(`${s.id}: the aligner heard no words — audio gần như im lặng, check the audio file`);
++      console.warn(`${s.id}: heard no words but the audio has sound — line times are split evenly`);
++    }
+     const { lines, matched } = matchScene(s, words, mediaSeconds(wav));
+     const cachedEngine = readJson(root, `data/align/${s.id}.json`).engine;
+     if (matched < 0.85)
+       console.warn(`${s.id}: only ${Math.round(matched * 100)}% of script words were heard` + (cachedEngine === "local"
+         ? " — the local recogniser misspells some Vietnamese words; unheard words get times between their neighbours, so re-voice only if the audio itself is wrong"
+         : ` — re-voice it or fix "say"`));
+-    result[s.id] = { matched, lines };
++    result[s.id] = noWords ? { matched, lines, estimated: true } : { matched, lines };
+     console.log(`${s.id.padEnd(20)} ${lines.map((l) => `${l.start.toFixed(2)}-${l.end.toFixed(2)}`).join(" | ")}  (${Math.round(matched * 100)}%)`);
+   }
+   writeJson(root, "data/vo-lines.json", result);

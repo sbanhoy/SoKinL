@@ -27,7 +27,7 @@ Từng chạy: `bridge.log` (22 KB, 25/11) ghi mỗi lần START/END của task.
 > **Quay lui về v1:** `cp ~/claude-bridge/run-task.v1.sh ~/claude-bridge/run-task.sh`. Test v2: `node --test tools/brain/run-task.test.mjs` (DSH giả, 8 case; v1 trượt 7/8).
 
 1. Thoát mã 3 nếu có file `$WS/.agents/STOP` (công tắc dừng khẩn). Hiện không có file này.
-1b. **Kiểm trước (v2):** task thiếu `muc_tieu_cha=` hoặc gậy `.agents/state/baton.json` còn hạn mà `holder` khác `BATON_AS` → ghi `runs/<id>/warnings.txt` + `CANH BAO` vào `bridge.log`. Hiện **chỉ cảnh báo**; `RUNTASK_ENFORCE=1` thì chặn (exit 4). Bật chặn sau khi gậy P2.1 chạy thật.
+1b. **Kiểm trước (v2):** task thiếu `muc_tieu_cha=` hoặc gậy `.agents/state/baton.json` còn hạn mà `holder` khác `BATON_AS` → ghi `runs/<id>/warnings.txt` + `CANH BAO` vào `bridge.log`. Từ 27/11 **mặc định CHẶN** (exit 4); `RUNTASK_ENFORCE=0` mới chỉ cảnh báo. Gọi kèm `BATON_AS=<tên>`.
 1c. **Prompt (v2):** trỏ `.agents/WORKER.md`, thẻ `.agents/roles/tho/CARD.md` và `NOW.md` (nếu có); bỏ `LENH-ANH-LONG-2026-11-13.md`.
 2. Tạo `runs/<id>/`, xoá `exit`/`finished` cũ, ghi `started`.
 3. Nếu meta task có `subagents=yes`: cho tối đa 4 subagent trong phiên. Không thì tự làm một mình.

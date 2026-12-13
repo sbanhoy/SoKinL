@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import transcript from '../public/transcript_ms.json';
+import transcript from './thu/data/transcript_ms.json';
 import {FONT_ACCENT, FONT_BODY, WARM_BLACK_RGB, WARM_WHITE} from './tokens';
 
 type W = {id: string; word: string; start_ms: number};

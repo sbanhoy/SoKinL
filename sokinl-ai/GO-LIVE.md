@@ -8,12 +8,11 @@ Studio chạy **trên máy Mac này**, mở public qua Cloudflare Tunnel để d
 | | Link |
 |---|---|
 | **Main Studio** | https://studio.kimminso.com (editor.kimminso.com tự động chuyển hướng 301) |
-| **Flow module** | https://flow.kimminso.com |
-| Local | http://127.0.0.1:4317 · http://127.0.0.1:4318 |
+| Local | http://127.0.0.1:4317 |
 
 Link **không đổi** sau khi restart. Hạ tầng: Cloudflare Named Tunnel **`sokinl-ai`**
 (`3ee8c7df-0cea-4891-8f21-335fab86bfc6`), config ở `~/.cloudflared/config.yml`, DNS CNAME
-`editor/flow/studio.kimminso.com` → tunnel. Account Cloudflare đã authorize trên máy này
+`editor/studio.kimminso.com` → tunnel. Account Cloudflare đã authorize trên máy này
 (`~/.cloudflared/cert.pem`); nếu chuyển sang máy khác phải `cloudflared tunnel login` lại.
 
 ## Bật / tắt
@@ -89,7 +88,7 @@ hoặc dùng Tailscale/ZeroTier nếu chỉ cho người thân.
 ## Trạng thái GO-LIVE 5 kit — 2026-10-23 11:28
 
 Studio `studio.kimminso.com` đang chạy **8 kit độc lập**: `farm`, `tech`, `comic`, `option-compare`, `explainer`, `product-promo`, `profile-intro`, `english-learning`
-(registry 5 entry; landing/wizard hiện 5 kit + Flow; brand mặc định SoKinL AI).
+(registry 5 entry; landing/wizard hiện 5 kit; brand mặc định SoKinL AI).
 
 ### Parity "cơ chế kit ↔ web" đã chốt
 

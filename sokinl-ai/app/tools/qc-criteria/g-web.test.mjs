@@ -5,6 +5,8 @@ import assert from "node:assert/strict";
 import path from "node:path";
 import { existsSync } from "node:fs";
 
+import { readFileSync } from "node:fs";
+
 import { criteria, checkReport, REPO_ROOT } from "./g-web.mjs";
 import { PROBE_KINDS, createProbeContext, runProbe } from "../qc-probes.mjs";
 
@@ -14,6 +16,16 @@ const BROWSER_MODULE = "sokinl-ai/app/tools/qc-browser-probe.mjs";
 
 const browserCriteria = () =>
   criteria.filter((c) => c.probe?.kind === "node" && c.probe?.module === BROWSER_MODULE);
+
+// Số của báo cáo phải đọc từ chính file báo cáo, không ghim: ghim số là sinh FAIL giả mỗi lần
+// cổng đo được vá hoặc kit được sửa (xem REPORT-GATE-FIX-V3.md).
+const checkReportJson = () => {
+  const file = "sokinl-ai/docs/KIT-STYLE-CONTRAST.json";
+  const data = JSON.parse(readFileSync(path.resolve(REPO_ROOT, file), "utf8"));
+  const tally = {};
+  for (const row of data.kits) tally[row.verdict] = (tally[row.verdict] || 0) + 1;
+  return { data, tally };
+};
 
 const findContrastGate = () =>
   criteria.find(
@@ -138,40 +150,54 @@ test("có đúng một cổng contrast và một cổng pixel, đều là P0 và
   assert.equal(pixelGate.prio, "P0");
 
   const ctx = createProbeContext({ workspace: REPO_ROOT, tmpDir: "tmp/qc-1000-test", timeoutMs: 20000 });
+  const { tally } = checkReportJson();
   const a = await runProbe({ id: "TC-G-CONTRAST-GATE", probe: contrastGate.probe }, ctx);
-  assert.equal(a.ok, false, "cổng contrast phải ĐỎ vì cây làm việc có 12 kit STYLE-BROKEN");
-  assert.match(a.evidence, /STYLE|styleBroken|12/i);
+  assert.equal(a.ok, false, `cổng contrast phải ĐỎ khi báo cáo còn ${tally["STYLE-BROKEN"] || 0} kit STYLE-BROKEN`);
+  assert.match(a.evidence, /STYLE|styleBroken/i);
 
   const b = await runProbe({ id: "TC-G-PIXEL-GATE", probe: pixelGate.probe }, ctx);
   assert.equal(b.ok, false, "cổng pixel phải ĐỎ vì có 3 kit NO-EFFECT");
   assert.match(b.evidence, /NO-EFFECT|3/i);
 });
 
-test("các tiêu chí ghi trạng thái đo hôm nay thì xanh (không làm mềm số liệu)", async () => {
+test("các tiêu chí tự nhất quán của báo cáo contrast phải xanh", async () => {
   const ctx = createProbeContext({ workspace: REPO_ROOT, tmpDir: "tmp/qc-1000-test", timeoutMs: 20000 });
-  const snapshot = criteria.filter(
-    (c) => c.probe?.fn === "checkReport" && c.probe.args[0].file === "sokinl-ai/docs/KIT-STYLE-CONTRAST.json" && c.probe.args[0].mode === "equals",
+  const consistency = criteria.filter(
+    (c) => c.probe?.fn === "checkReport" && c.probe.args[0].file === "sokinl-ai/docs/KIT-STYLE-CONTRAST.json" &&
+      ["countMatches", "sumMatches"].includes(c.probe.args[0].mode),
   );
-  const passState = snapshot.find((c) => c.probe.args[0].field === "summary.pass" && c.probe.args[0].value === 79);
-  assert.ok(passState, "phải có tiêu chí ghi nhận pass = 79 của cây làm việc");
-  const r = await runProbe({ id: "TC-G-CONTRAST-STATE", probe: passState.probe }, ctx);
-  assert.equal(r.ok, true, `tiêu chí trạng thái phải xanh: ${r.evidence}`);
+  assert.equal(consistency.length, 4, `cần đúng 4 tiêu chí tự nhất quán, đang có ${consistency.length}`);
+  for (const c of consistency) {
+    const r = await runProbe({ id: `TC-G-CONSISTENCY-${c.probe.args[0].mode}`, probe: c.probe }, ctx);
+    assert.equal(r.ok, true, `phần tóm tắt phải khớp dòng chi tiết: ${r.evidence}`);
+  }
 });
 
-test("checkReport đo đúng các chế độ equals, count, unique, every, ageHours", async () => {
+test("checkReport đo đúng các chế độ equals, count, unique, every, ageHours, countMatches, sumMatches", async () => {
   const contrast = "sokinl-ai/docs/KIT-STYLE-CONTRAST.json";
   const pixels = "sokinl-ai/docs/KIT-STYLE-PIXELS.json";
 
-  const eq = await checkReport({ file: contrast, field: "summary.pass", mode: "equals", value: 79 });
+  const { data: contrastData, tally } = checkReportJson();
+  const passCount = Number(contrastData.summary.pass);
+  const brokenCount = Number(tally["STYLE-BROKEN"] || 0);
+
+  const eq = await checkReport({ file: contrast, field: "summary.pass", mode: "equals", value: passCount });
   assert.equal(eq.ok, true, eq.evidence);
-  assert.match(eq.evidence, /79/);
 
   const bad = await checkReport({ file: contrast, field: "summary.styleBroken", mode: "equals", value: 0 });
-  assert.equal(bad.ok, false);
-  assert.match(bad.evidence, /12/);
+  assert.equal(bad.ok, brokenCount === 0, `styleBroken thật là ${contrastData.summary.styleBroken}`);
 
-  const counted = await checkReport({ file: contrast, field: "kits", mode: "count", prop: "verdict", value: "STYLE-BROKEN", count: 12 });
+  const counted = await checkReport({ file: contrast, field: "kits", mode: "count", prop: "verdict", value: "STYLE-BROKEN", count: brokenCount });
   assert.equal(counted.ok, true, counted.evidence);
+
+  const countedMatch = await checkReport({ file: contrast, field: "summary.styleBroken", mode: "countMatches", arrayField: "kits", prop: "verdict", value: "STYLE-BROKEN" });
+  assert.equal(countedMatch.ok, true, countedMatch.evidence);
+
+  const sumMatch = await checkReport({ file: contrast, field: "summary.textViolations", mode: "sumMatches", arrayField: "kits", prop: "counts.textViolations" });
+  assert.equal(sumMatch.ok, true, sumMatch.evidence);
+
+  const sumWrong = await checkReport({ file: contrast, field: "summary.total", mode: "sumMatches", arrayField: "kits", prop: "counts.textViolations" });
+  assert.equal(sumWrong.ok, false);
 
   const unique = await checkReport({ file: pixels, field: "kits", mode: "unique", prop: "kit", count: 52 });
   assert.equal(unique.ok, true, unique.evidence);

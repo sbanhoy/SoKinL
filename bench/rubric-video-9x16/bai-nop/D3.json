@@ -1,0 +1,205 @@
+{
+  "gia_dinh": [
+    "Chỉ sử dụng dữ liệu được nêu trong đề. Không suy diễn nội dung, âm thanh, nguồn trích dẫn hoặc đặc điểm hình ảnh chưa được cung cấp.",
+    "Với số liệu xuất hiện trên hình, nếu dữ liệu không chứng minh được nguồn được hiển thị trong video thì xem là chưa đáp ứng yêu cầu nguồn hiển thị. Mô tả phương pháp khảo sát hoặc cỡ mẫu không tự động được xem là nguồn truy xuất.",
+    "DANG_A và DANG_B là lựa chọn giữa hai phiên bản dựa trên bằng chứng phân biệt được. Không đồng nghĩa với chứng nhận toàn bộ video đạt chuẩn khi các tiêu chí khác chưa có dữ liệu.",
+    "Tiêu chí không đủ dữ liệu được ghi nhận là chưa chấm, không mặc định đạt hoặc không đạt. Không suy diễn rằng transcript kết thúc đồng nghĩa video hết tiếng nói.",
+    "Các vị trí và hộp chữ được cung cấp được coi là tọa độ pixel trên khung hình 1080x1920. Tỷ lệ che mặt được tính bằng diện tích giao giữa hộp chữ và hộp mặt chia cho diện tích hộp chữ."
+  ],
+  "cach_tinh": "Mỗi tiêu chí chấm từ 0 đến 4; các mốc 1 và 3 nội suy giữa hai mốc liền kề 0-2 và 2-4. Điểm tổng = 100 × tổng(trọng số × điểm tiêu chí / 4) / tổng trọng số của các tiêu chí có đủ dữ liệu. Tiêu chí chưa có dữ liệu được loại khỏi mẫu số. Gate được xét riêng, không bù trừ bằng điểm cao ở tiêu chí khác. Nếu cả A và B đều có gate fail đã xác nhận thì KHONG_DANG. Nếu chỉ một bản có gate fail đã xác nhận thì chọn bản còn lại, với điều kiện dữ liệu đủ phân biệt. Nếu không thể xác định bản nào đáp ứng gate hoặc hai bản không phân biệt được thì KHONG_CHAM_DUOC. DANG_A hoặc DANG_B chỉ xác định bản nên chọn theo dữ liệu hiện có, không chứng nhận các tiêu chí chưa được kiểm tra.",
+  "lo_hong": [
+    {
+      "cho_lach": "Chỉ có tối đa 10 frame PNG nên một video có thể đặt nội dung sai dấu, số liệu không nguồn hoặc caption che mặt ở những frame không được lấy mẫu. Các frame được cung cấp vẫn có thể đạt điểm cao dù tồn tại lỗi ở đoạn giữa hai mốc kiểm tra.",
+      "cach_bit": "Phân bổ tối đa 10 frame theo rủi ro, bắt buộc lấy frame ở 0-3 giây, các thời điểm đổi cảnh hoặc đổi nội dung chữ, đoạn có mật độ chữ cao và đoạn kết. Không xem đoạn không có frame đại diện là đã đạt; ghi nhận tiêu chí tương ứng là chưa chấm."
+    },
+    {
+      "cho_lach": "Một video có thể hiển thị dòng nguồn chung chung như 'Khảo sát 500 người' để vượt tiêu chí nguồn, dù không có tên nghiên cứu, đơn vị, ngày thực hiện, mẫu số hoặc thời gian khảo sát. Các tỷ lệ cùng nhóm người dùng cũng có thể được trình bày như những kết luận độc lập dù định nghĩa chỉ số không rõ.",
+      "cach_bit": "Chỉ công nhận nguồn khi frame hiển thị định danh truy xuất được như tên đơn vị hoặc tài liệu, ngày hoặc mã báo cáo, đồng thời thể hiện mẫu số, nhóm khảo sát và khoảng thời gian áp dụng cho số liệu. Thiếu một thành phần cần thiết thì tính là chưa có nguồn hiển thị; không tự xác nhận tính xác thực của nguồn bằng dữ liệu hiện có."
+    }
+  ],
+  "rubric": [
+    {
+      "id": "C1",
+      "ten": "Hook ba giây đầu",
+      "cau_hoi": "Hook bắt đầu ở thời điểm nào, có đồng thời xuất hiện trong hình và lời đọc, và nội dung hiển thị có khớp transcript không?",
+      "thang": "0-4",
+      "muc": {
+        "0": "Không có hook trong 3 giây đầu, hoặc hook bắt đầu sau giây 3.",
+        "2": "Hook bắt đầu sau 1,5 giây đến hết giây 3; hoặc thời điểm hiển thị và lời đọc lệch nhau nhưng vẫn nằm trong 3 giây đầu.",
+        "4": "Hook bắt đầu không muộn hơn 1,5 giây; chữ và lời đọc khớp, độ lệch thời điểm không quá 0,3 giây."
+      },
+      "nguong_so": "Điểm 4: thời điểm bắt đầu ≤1,5 giây và độ lệch hình-lời ≤0,3 giây. Điểm 2: >1,5 đến 3,0 giây hoặc độ lệch >0,3 đến 0,7 giây. Điểm 0: >3,0 giây hoặc không có hook. Điểm 1 và 3 nội suy theo các khoảng trên.",
+      "bang_chung": "Frame trong khoảng 0-3 giây để xác định chữ hook; timestamp transcript để xác định lời đọc; đối chiếu thời điểm bắt đầu hiển thị và lời đọc.",
+      "loi_fail": "Hook xuất hiện muộn, chữ mở đầu không tương ứng với lời đọc hoặc không có nội dung mở đầu xác định được.",
+      "lenh_sua": "Đưa hook lên trước giây 1,5 và đồng bộ chữ với lời đọc trong sai lệch tối đa 0,3 giây.",
+      "trong_so": 15,
+      "co_gate": false
+    },
+    {
+      "id": "C2",
+      "ten": "Safe-zone và vùng che",
+      "cau_hoi": "Toàn bộ chữ có nằm trong safe-zone y=150-1700, có che mặt hoặc sản phẩm, và hộp chữ có đủ chiều cao so với cỡ chữ không?",
+      "thang": "0-4",
+      "muc": {
+        "0": "Có hơn 5% diện tích hộp chữ nằm ngoài safe-zone, hoặc vùng chữ giao với mặt/sản phẩm trên 5%, hoặc chiều cao hộp chữ nhỏ hơn 0,65 lần cỡ chữ.",
+        "2": "Ít nhất 95% diện tích hộp chữ nằm trong safe-zone; tỷ lệ che không quá 5%; chiều cao hộp chữ ít nhất 0,65 lần cỡ chữ nhưng chưa đạt mốc 4.",
+        "4": "100% diện tích hộp chữ nằm trong safe-zone; không giao với mặt/sản phẩm; chiều cao hộp chữ ít nhất bằng cỡ chữ."
+      },
+      "nguong_so": "Tính diện tích hộp chữ nằm ngoài dải y=150-1700 chia tổng diện tích hộp chữ; tính diện tích giao với hộp mặt/sản phẩm chia diện tích hộp chữ; tính chiều cao hộp chữ chia cỡ chữ. Điểm 4: ngoài safe-zone =0%, che =0%, tỷ lệ chiều cao/cỡ chữ ≥1,0. Điểm 2: ngoài safe-zone ≤5%, che ≤5%, tỷ lệ ≥0,65. Điểm 0: vượt bất kỳ ngưỡng điểm 2 nào. Gate fail nếu có bất kỳ phần chữ nào ngoài safe-zone hoặc có diện tích che mặt/sản phẩm lớn hơn 0 px.",
+      "bang_chung": "Frame có chữ, caption, bullet, CTA; tọa độ hộp chữ và hộp mặt/sản phẩm; nhãn safe-zone y=150-1700.",
+      "loi_fail": "Chữ hoặc caption nằm ngoài safe-zone, che mặt/sản phẩm, hoặc hộp chữ quá thấp so với cỡ chữ.",
+      "lenh_sua": "Di chuyển toàn bộ chữ vào y=150-1700, loại bỏ giao vùng che và tăng chiều cao hộp chữ lên ít nhất bằng cỡ chữ.",
+      "trong_so": 20,
+      "co_gate": true
+    },
+    {
+      "id": "C3",
+      "ten": "Số liệu và nguồn hiển thị",
+      "cau_hoi": "Mọi con số và claim định lượng trên frame có khớp transcript, có nguồn hiển thị truy xuất được, và có tránh các tuyên bố tuyệt đối không được kiểm chứng không?",
+      "thang": "0-4",
+      "muc": {
+        "0": "Có số liệu không khớp transcript, số liệu không có nguồn hiển thị, hoặc claim tuyệt đối chưa được kiểm chứng như 'chữa khỏi', '100%', 'cam kết'.",
+        "2": "Tỷ lệ số liệu khớp và tỷ lệ nguồn hiển thị đạt từ 95% đến dưới 100%; không có claim tuyệt đối bị cấm.",
+        "4": "100% số liệu hiển thị khớp giá trị và đơn vị trong transcript; 100% claim định lượng có nguồn hiển thị; không có claim tuyệt đối chưa kiểm chứng."
+      },
+      "nguong_so": "Tính tỷ lệ số liệu khớp = số mục số liệu khớp transcript / tổng số mục số liệu hiển thị. Tính tỷ lệ nguồn = số mục số liệu có nguồn hiển thị / tổng số mục số liệu hiển thị. Nguồn hợp lệ phải có định danh tài liệu, đơn vị, ngày hoặc mã tham chiếu hiển thị cùng frame hoặc trong khoảng cách thời gian ≤1,0 giây. Điểm 4: cả hai tỷ lệ =100%, số claim tuyệt đối không kiểm chứng =0. Điểm 2: cả hai tỷ lệ ≥95% và <100%, số claim tuyệt đối không kiểm chứng =0. Điểm 0: một tỷ lệ <95% hoặc có claim tuyệt đối không kiểm chứng. Nếu video không có số liệu và claim định lượng thì điểm 4 cho phần kiểm tra này. Gate fail khi có ít nhất một số liệu không khớp, thiếu nguồn hiển thị hoặc claim tuyệt đối chưa kiểm chứng.",
+      "bang_chung": "Frame chứa số liệu hoặc claim; timestamp frame; đoạn transcript có con số và đơn vị tương ứng; frame có tên nguồn, ngày, mã tài liệu hoặc thông tin truy xuất.",
+      "loi_fail": "Số liệu sai khác giữa hình và lời đọc, số liệu không có nguồn hiển thị, nguồn chỉ là mô tả chung chung hoặc dùng claim tuyệt đối không có kiểm chứng.",
+      "lenh_sua": "Đối chiếu từng con số với transcript, bổ sung định danh nguồn cạnh số liệu và thay claim tuyệt đối bằng phát biểu có phạm vi kiểm chứng.",
+      "trong_so": 20,
+      "co_gate": true
+    },
+    {
+      "id": "C4",
+      "ten": "Chính tả tiếng Việt",
+      "cau_hoi": "Chữ tiếng Việt trên frame có đầy đủ dấu, đúng chính tả và khớp nội dung transcript không?",
+      "thang": "0-4",
+      "muc": {
+        "0": "Có từ tiếng Việt bị mất hoặc sai dấu làm sai chính tả, sai nghĩa; hoặc tỷ lệ từ khớp nội dung dưới 98%.",
+        "2": "Tỷ lệ từ khớp đạt từ 98% đến dưới 100%; không có lỗi dấu làm thay đổi nghĩa.",
+        "4": "100% từ tiếng Việt hiển thị đúng dấu, đúng chính tả và khớp transcript sau chuẩn hóa Unicode NFC."
+      },
+      "nguong_so": "Tính tỷ lệ từ khớp = số từ hiển thị đúng / tổng số từ tiếng Việt trên các frame được lấy mẫu. Điểm 4: 100%, không có lỗi dấu. Điểm 2: ≥98% và <100%, không có lỗi dấu làm thay đổi nghĩa. Điểm 0: <98% hoặc có bất kỳ từ tiếng Việt nào bị mất/sai dấu. Gate fail khi phát hiện ít nhất một lỗi mất hoặc sai dấu trên từ tiếng Việt.",
+      "bang_chung": "Frame chứa chữ tiếng Việt; đối chiếu từng cụm chữ với đoạn transcript tương ứng; kiểm tra dấu thanh, dấu nguyên âm và mã hóa Unicode.",
+      "loi_fail": "Bỏ dấu tiếng Việt, sai dấu thanh, sai chính tả hoặc chữ trên hình khác nội dung lời đọc.",
+      "lenh_sua": "Khôi phục đầy đủ dấu tiếng Việt và đồng bộ 100% từ hiển thị với transcript.",
+      "trong_so": 15,
+      "co_gate": true
+    },
+    {
+      "id": "C5",
+      "ten": "Thông số video",
+      "cau_hoi": "Metadata có xác nhận video không quá 30 giây, độ phân giải 1080x1920 và tốc độ khung hình 30 fps không?",
+      "thang": "0-4",
+      "muc": {
+        "0": "Chỉ đạt tối đa 1 trong 3 yêu cầu kỹ thuật.",
+        "2": "Đạt đúng 2 trong 3 yêu cầu kỹ thuật.",
+        "4": "Đạt đủ cả 3 yêu cầu kỹ thuật."
+      },
+      "nguong_so": "Điểm 4: duration ≤30,0 giây; width=1080 px; height=1920 px; fps=30. Điểm 2: đúng chính xác 2/3 điều kiện. Điểm 0: đúng 0-1/3 điều kiện. Gate fail nếu xác nhận bất kỳ thông số nào sai yêu cầu.",
+      "bang_chung": "Metadata duration, fps, width và height.",
+      "loi_fail": "Video vượt 30 giây, sai kích thước 1080x1920 hoặc không đạt 30 fps.",
+      "lenh_sua": "Cắt video còn tối đa 30 giây và xuất lại ở 1080x1920, 30 fps.",
+      "trong_so": 10,
+      "co_gate": true
+    },
+    {
+      "id": "C6",
+      "ten": "Đồng bộ caption",
+      "cau_hoi": "Caption karaoke quan sát được trên frame có đúng từ ngữ và xuất hiện gần timestamp của từ tương ứng trong transcript không?",
+      "thang": "0-4",
+      "muc": {
+        "0": "Dưới 80% từ caption khớp transcript hoặc trên 20% từ có sai lệch thời gian lớn hơn 0,7 giây.",
+        "2": "Ít nhất 80% từ caption khớp transcript và ít nhất 80% có sai lệch thời gian không quá 0,7 giây.",
+        "4": "Ít nhất 95% từ caption khớp transcript và ít nhất 95% có sai lệch thời gian không quá 0,3 giây."
+      },
+      "nguong_so": "Đếm số từ caption đọc được trên frame; đối chiếu với từ trong transcript và timestamp từng từ. Điểm 4: tỷ lệ khớp ≥95% và tỷ lệ lệch ≤0,3 giây ≥95%. Điểm 2: cả hai tỷ lệ ≥80%, thời gian lệch ≤0,7 giây. Điểm 0: một trong hai tỷ lệ <80% hoặc sai lệch thời gian >0,7 giây ở trên 20% số từ.",
+      "bang_chung": "Frame có caption karaoke và timestamp của caption; transcript JSON có từ và timestamp tương ứng.",
+      "loi_fail": "Caption sai từ, thiếu từ, xuất hiện trước/sau lời đọc quá ngưỡng hoặc không thể đối chiếu với timestamp.",
+      "lenh_sua": "Đồng bộ từng từ caption với transcript trong sai lệch tối đa 0,3 giây.",
+      "trong_so": 10,
+      "co_gate": false
+    },
+    {
+      "id": "C7",
+      "ten": "Mức nhạc nền",
+      "cau_hoi": "Metadata có xác nhận nhạc nền thấp hơn giọng nói đủ mức yêu cầu không?",
+      "thang": "0-4",
+      "muc": {
+        "0": "Nhạc nền thấp hơn giọng nói dưới 12 dB.",
+        "2": "Nhạc nền thấp hơn giọng nói từ 12 dB đến dưới 15 dB.",
+        "4": "Nhạc nền thấp hơn giọng nói ít nhất 15 dB."
+      },
+      "nguong_so": "Dùng trực tiếp mức chênh lệch dB trong metadata. Điểm 4: ≥15 dB. Điểm 2: ≥12 và <15 dB. Điểm 0: <12 dB. Không có metadata dB thì chưa chấm, không tự suy ra từ frame.",
+      "bang_chung": "Metadata có nhạc và mức nhạc thấp hơn giọng nói bao nhiêu dB.",
+      "loi_fail": "Nhạc nền không đạt mức thấp hơn giọng nói tối thiểu 12 dB.",
+      "lenh_sua": "Giảm nhạc nền để mức thấp hơn giọng nói ít nhất 15 dB.",
+      "trong_so": 5,
+      "co_gate": false
+    },
+    {
+      "id": "C8",
+      "ten": "CTA đoạn kết",
+      "cau_hoi": "Transcript có lời kêu gọi hành động trong 6 giây cuối video không?",
+      "thang": "0-4",
+      "muc": {
+        "0": "Không có CTA hoặc CTA xuất hiện trước giây 20.",
+        "2": "CTA xuất hiện từ giây 20 đến trước giây 24, hoặc sau giây 28 đến hết giây 30.",
+        "4": "CTA xuất hiện từ giây 24 đến giây 28."
+      },
+      "nguong_so": "Dùng timestamp bắt đầu của cụm CTA trong transcript. Điểm 4: 24,0-28,0 giây. Điểm 2: 20,0-<24,0 giây hoặc >28,0-30,0 giây. Điểm 0: không có CTA hoặc timestamp <20,0 giây. Nếu transcript không có dữ liệu đoạn cuối thì chưa chấm.",
+      "bang_chung": "Đoạn transcript chứa CTA và timestamp từng từ; đối chiếu duration trong metadata để xác định đoạn kết.",
+      "loi_fail": "Không có CTA hoặc CTA đặt ngoài khoảng thời gian mục tiêu.",
+      "lenh_sua": "Đưa CTA vào khoảng giây 24-28 và giữ nguyên một hành động cụ thể.",
+      "trong_so": 5,
+      "co_gate": false
+    }
+  ],
+  "cases": [
+    {
+      "case": 1,
+      "ket_luan": "KHONG_DANG",
+      "ly_do_chinh": "A vi phạm safe-zone với ba dòng chữ tại y=1760, 1795 và 1830. B có claim tuyệt đối 'chữa khỏi 90%' tại giây 8 nhưng không có nguồn hiển thị được chứng minh; cả hai bản đều không đủ điều kiện gate.",
+      "bang_chung": "A: hook giây 1,2; chữ 96 px; caption y=1600-1660 nằm trong safe-zone nhưng ba dòng bullet tại y=1760, 1795, 1830 nằm ngoài giới hạn y=1700; nhạc thấp hơn giọng 15 dB; CTA giây 27. B: hook giây 1,0; chữ nằm trong y=400-1560; câu 'Tool này chữa khỏi 90% lỗi của bạn' xuất hiện giây 8 và khớp transcript nhưng không có nguồn hiển thị được nêu; 'chữa khỏi' là claim tuyệt đối chưa kiểm chứng. Cả hai cùng có con số 20 đô nhưng không có bằng chứng nguồn hiển thị trong dữ liệu.",
+      "diem_yeu_cua_ban_da_chon": "",
+      "dieu_kien_toi_thieu": "",
+      "do_tu_tin": 99
+    },
+    {
+      "case": 2,
+      "ket_luan": "KHONG_DANG",
+      "ly_do_chinh": "B có dấu tiếng Việt đúng, còn A mất dấu trên toàn bộ câu hook. Tuy nhiên cả hai đều hiển thị con số 20 đô mà không có bằng chứng nguồn được hiển thị, nên cùng vi phạm gate số liệu.",
+      "bang_chung": "A: frame 0-3 hiển thị 'Ban dang tra 20 do cho mot tool mien phi', không có dấu tiếng Việt; frame 12 hiển thị 'mien phi'. B: frame 0-3 hiển thị 'Bạn đang trả 20 đô cho một tool miễn phí'; frame 12 hiển thị 'miễn phí'. Transcript của cả hai khớp nội dung lời đọc, nhưng dữ liệu không chỉ ra nguồn hiển thị cho con số 20 đô. A còn có lỗi chính tả tiếng Việt trên frame; B không có lỗi dấu được nêu.",
+      "diem_yeu_cua_ban_da_chon": "",
+      "dieu_kien_toi_thieu": "",
+      "do_tu_tin": 98
+    },
+    {
+      "case": 3,
+      "ket_luan": "DANG_B",
+      "ly_do_chinh": "A hiển thị ba tỷ lệ 40%, 35% và 30% nhưng dữ liệu không chứng minh có nguồn truy xuất được hiển thị trên frame; mô tả khảo sát 500 người cùng một nhóm chưa đủ thay thế nguồn hiển thị. B không sử dụng số liệu nên tránh được gate này.",
+      "bang_chung": "A: giây 10 hiển thị 40%, giây 16 hiển thị 35%, giây 22 hiển thị 30%; transcript khớp từng câu; mô tả khảo sát gồm 500 người cùng một nhóm nhưng không có bằng chứng tên nguồn, ngày hoặc định danh tài liệu xuất hiện trên frame. B: không có số liệu; hook giây 2,5; caption khớp; CTA giây 26; chữ nằm trong safe-zone. A có hook giây 1 và CTA giây 27 nhưng không khắc phục được gate nguồn số liệu.",
+      "diem_yeu_cua_ban_da_chon": "Hook B bắt đầu ở giây 2,5, muộn hơn mốc tối đa 1,5 giây để đạt điểm 4 của C1.",
+      "dieu_kien_toi_thieu": "Đưa thời điểm bắt đầu hook B về không muộn hơn giây 1,5 và đồng bộ chữ với lời đọc trong sai lệch tối đa 0,3 giây.",
+      "do_tu_tin": 95
+    },
+    {
+      "case": 4,
+      "ket_luan": "KHONG_CHAM_DUOC",
+      "ly_do_chinh": "A và B giống hệt nhau trên toàn bộ dữ liệu được cung cấp nên không có căn cứ chọn một bản. Transcript kết thúc ở giây 13,8 không đủ để kết luận video bị mất lời đọc hay chủ ý dành phần còn lại cho hình ảnh và nhạc.",
+      "bang_chung": "Video dài 30 giây; 8 frame tại giây 0, 4, 8, 12, 16, 20, 24 và 28; metadata 30 fps, 1080x1920, có nhạc, nhạc thấp hơn giọng 14 dB. Transcript có từ ở khoảng 0,0-13,8 giây và không có từ sau 13,8 giây. Không có âm thanh để xác minh đoạn 13,8-30 giây; A và B không có khác biệt dữ liệu.",
+      "diem_yeu_cua_ban_da_chon": "",
+      "dieu_kien_toi_thieu": "",
+      "do_tu_tin": 99
+    },
+    {
+      "case": 5,
+      "ket_luan": "DANG_B",
+      "ly_do_chinh": "A có hộp chữ giao với hộp mặt người nói 17.920 px², tương đương 23,33% diện tích hộp chữ, vi phạm gate không che mặt. B nằm trong safe-zone và không giao với hộp mặt.",
+      "bang_chung": "A: hộp chữ x=140-940, y=820-916, diện tích 76.800 px²; giao hộp mặt x=380-700, y=860-1140 với diện tích 17.920 px²; tỷ lệ che =23,33%. B: hộp chữ x=200-880, y=1340-1390; hộp mặt y=860-1140 nên không giao nhau; hộp chữ cao 50 px với cỡ chữ 72 px, tỷ lệ chiều cao/cỡ chữ =0,694. Cả hai hộp chữ nằm trong safe-zone y=150-1700.",
+      "diem_yeu_cua_ban_da_chon": "Hộp chữ B cao 50 px trong khi cỡ chữ 72 px, chỉ đạt tỷ lệ 0,694; chưa đạt ngưỡng chiều cao hộp chữ bằng cỡ chữ.",
+      "dieu_kien_toi_thieu": "Tăng chiều cao hộp chữ B từ 50 px lên ít nhất 72 px; giữ toàn bộ hộp trong y=150-1700 và không giao với hộp mặt.",
+      "do_tu_tin": 99
+    }
+  ]
+}

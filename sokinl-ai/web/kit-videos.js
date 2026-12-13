@@ -1,24 +1,24 @@
 window.KIT_VIDEOS = {
   "animated-lecture": {
-    "youtubeId": "",
+    "youtubeId": "JlOBIw6z1xU",
     "aspect": "9:16",
     "durationSec": 180,
     "title": "Bài giảng hoạt hình — video mẫu | SoKinL Studio",
-    "status": "failed"
+    "status": "processed"
   },
   "app-teardown": {
-    "youtubeId": "",
+    "youtubeId": "AQXGwlkB02Y",
     "aspect": "9:16",
     "durationSec": 15,
     "title": "Bung máy — video mẫu | SoKinL Studio",
-    "status": "failed"
+    "status": "processed"
   },
   "beat-motion": {
-    "youtubeId": "",
+    "youtubeId": "1rRHBt1dkO0",
     "aspect": "9:16",
     "durationSec": 30,
     "title": "Motion theo nhịp nhạc — video mẫu | SoKinL Studio",
-    "status": "failed"
+    "status": "processed"
   },
   "big-canvas": {
     "youtubeId": "fEV7Rczz8fs",
@@ -28,18 +28,18 @@ window.KIT_VIDEOS = {
     "status": "processed"
   },
   "book-summary": {
-    "youtubeId": "",
+    "youtubeId": "4X0XxL-CKa8",
     "aspect": "9:16",
     "durationSec": 72,
     "title": "Tóm tắt sách 90 giây — video mẫu | SoKinL Studio",
-    "status": "failed"
+    "status": "processed"
   },
   "cinematic-explain": {
-    "youtubeId": "",
+    "youtubeId": "SkFNolDWZkU",
     "aspect": "9:16",
     "durationSec": 30,
     "title": "Clip giải thích điện ảnh — video mẫu | SoKinL Studio",
-    "status": "failed"
+    "status": "processed"
   },
   "comic": {
     "youtubeId": "yYkmFIR9_4A",
@@ -49,11 +49,11 @@ window.KIT_VIDEOS = {
     "status": "processed"
   },
   "documentary": {
-    "youtubeId": "",
+    "youtubeId": "OAJsDZyLOxA",
     "aspect": "9:16",
     "durationSec": 479.8,
     "title": "Phim tư liệu — video mẫu | SoKinL Studio",
-    "status": "failed"
+    "status": "processed"
   },
   "english-learning": {
     "youtubeId": "9bOpODJ_vms",
@@ -63,11 +63,11 @@ window.KIT_VIDEOS = {
     "status": "processed"
   },
   "english-listening": {
-    "youtubeId": "",
+    "youtubeId": "7Ca9gIRLD60",
     "aspect": "9:16",
     "durationSec": 40.4,
     "title": "Luyện nghe tiếng Anh — video mẫu | SoKinL Studio",
-    "status": "failed"
+    "status": "processed"
   },
   "explainer": {
     "youtubeId": "1iREvm0-J4o",
@@ -84,46 +84,46 @@ window.KIT_VIDEOS = {
     "status": "processed"
   },
   "food-recipe": {
-    "youtubeId": "",
+    "youtubeId": "UzDeh2pLzxk",
     "aspect": "9:16",
     "durationSec": 25,
     "title": "Món ăn 30 giây — video mẫu | SoKinL Studio",
-    "status": "failed"
+    "status": "processed"
   },
   "footage-bum": {
-    "youtubeId": "",
+    "youtubeId": "xdNfbGuZWFU",
     "aspect": "9:16",
     "durationSec": 90,
     "title": "Video tự quay — video mẫu | SoKinL Studio",
-    "status": "failed"
+    "status": "processed"
   },
   "hiring": {
-    "youtubeId": "",
+    "youtubeId": "lz3SJTbVvZc",
     "aspect": "9:16",
     "durationSec": 22.6,
     "title": "Tuyển dụng — video mẫu | SoKinL Studio",
-    "status": "failed"
+    "status": "processed"
   },
   "kids-story": {
-    "youtubeId": "",
+    "youtubeId": "L7l4TyonBW0",
     "aspect": "9:16",
     "durationSec": 82,
     "title": "Kể chuyện thiếu nhi — video mẫu | SoKinL Studio",
-    "status": "failed"
+    "status": "processed"
   },
   "kinetic-type": {
-    "youtubeId": "",
+    "youtubeId": "SZvb2LhgsEY",
     "aspect": "9:16",
     "durationSec": 15,
     "title": "Chữ động theo nhạc — video mẫu | SoKinL Studio",
-    "status": "failed"
+    "status": "processed"
   },
   "learning-path": {
-    "youtubeId": "",
+    "youtubeId": "-XEJOstB9gA",
     "aspect": "9:16",
     "durationSec": 20.6,
     "title": "Lộ trình học — video mẫu | SoKinL Studio",
-    "status": "failed"
+    "status": "processed"
   },
   "life-problem": {
     "youtubeId": "GRBaBiYj-rA",
@@ -133,39 +133,39 @@ window.KIT_VIDEOS = {
     "status": "processed"
   },
   "mascot-3d": {
-    "youtubeId": "",
+    "youtubeId": "ZjZULOvlUmc",
     "aspect": "9:16",
     "durationSec": 14,
     "title": "Linh vật 3D thương hiệu — video mẫu | SoKinL Studio",
-    "status": "failed"
+    "status": "processed"
   },
   "math-formula": {
-    "youtubeId": "",
+    "youtubeId": "RMp1LQtUeX0",
     "aspect": "9:16",
     "durationSec": 54,
     "title": "Giải thích công thức toán — video mẫu | SoKinL Studio",
-    "status": "failed"
+    "status": "processed"
   },
   "myth-busting": {
-    "youtubeId": "",
+    "youtubeId": "DUzwLtfeQGg",
     "aspect": "9:16",
     "durationSec": 21.4,
     "title": "Gỡ hiểu lầm — video mẫu | SoKinL Studio",
-    "status": "failed"
+    "status": "processed"
   },
   "news-reel": {
-    "youtubeId": "",
+    "youtubeId": "4ADaZ3-w_Yg",
     "aspect": "9:16",
     "durationSec": 55,
     "title": "Bản tin ảnh dọc — video mẫu | SoKinL Studio",
-    "status": "failed"
+    "status": "processed"
   },
   "niche-explainer": {
-    "youtubeId": "",
+    "youtubeId": "8hGfB9JMfcw",
     "aspect": "9:16",
     "durationSec": 56.6,
     "title": "Giải thích ngắn theo ngách — video mẫu | SoKinL Studio",
-    "status": "failed"
+    "status": "processed"
   },
   "option-compare": {
     "youtubeId": "Ibhg7gdZtqg",
@@ -175,18 +175,18 @@ window.KIT_VIDEOS = {
     "status": "processed"
   },
   "paper-collage": {
-    "youtubeId": "",
+    "youtubeId": "PqAlcl26viI",
     "aspect": "9:16",
     "durationSec": 62,
     "title": "Tư liệu cắt dán giấy — video mẫu | SoKinL Studio",
-    "status": "failed"
+    "status": "processed"
   },
   "product-launch": {
-    "youtubeId": "",
+    "youtubeId": "H011FrwA4qI",
     "aspect": "9:16",
     "durationSec": 12.4,
     "title": "Ra mắt sản phẩm — video mẫu | SoKinL Studio",
-    "status": "failed"
+    "status": "processed"
   },
   "product-promo": {
     "youtubeId": "aAfI22SMf-4",
@@ -203,46 +203,46 @@ window.KIT_VIDEOS = {
     "status": "processed"
   },
   "property": {
-    "youtubeId": "",
+    "youtubeId": "j_bsU8NeSBQ",
     "aspect": "9:16",
     "durationSec": 25,
     "title": "Vị trí BĐS — video mẫu | SoKinL Studio",
-    "status": "failed"
+    "status": "processed"
   },
   "review": {
-    "youtubeId": "",
+    "youtubeId": "2j0cYmXtmxs",
     "aspect": "9:16",
     "durationSec": 32.5,
     "title": "Review nhà — video mẫu | SoKinL Studio",
-    "status": "failed"
+    "status": "processed"
   },
   "saas-demo": {
-    "youtubeId": "",
+    "youtubeId": "v7fNMTEbtF0",
     "aspect": "9:16",
     "durationSec": 12,
     "title": "Chạy thử phần mềm — video mẫu | SoKinL Studio",
-    "status": "failed"
+    "status": "processed"
   },
   "science-paper": {
-    "youtubeId": "",
+    "youtubeId": "umRnR3dNXsU",
     "aspect": "9:16",
     "durationSec": 200,
     "title": "Giải thích bài báo khoa học — video mẫu | SoKinL Studio",
-    "status": "failed"
+    "status": "processed"
   },
   "stickman-meme": {
-    "youtubeId": "",
+    "youtubeId": "pbhmTaDbkMY",
     "aspect": "1:1",
     "durationSec": 8,
     "title": "Meme động người que — video mẫu | SoKinL Studio",
-    "status": "failed"
+    "status": "processed"
   },
   "system-decode": {
-    "youtubeId": "",
+    "youtubeId": "eeW21TyYB8s",
     "aspect": "9:16",
     "durationSec": 57.7,
     "title": "Giải mã hệ thống — video mẫu | SoKinL Studio",
-    "status": "failed"
+    "status": "processed"
   },
   "tech": {
     "youtubeId": "XcladzJ2CqI",
@@ -252,39 +252,39 @@ window.KIT_VIDEOS = {
     "status": "processed"
   },
   "travel-spot": {
-    "youtubeId": "",
+    "youtubeId": "sy0p0yw_Vks",
     "aspect": "9:16",
     "durationSec": 43.6,
     "title": "Điểm đến du lịch — video mẫu | SoKinL Studio",
-    "status": "failed"
+    "status": "processed"
   },
   "unboxing": {
-    "youtubeId": "",
+    "youtubeId": "dH7dSuuRusM",
     "aspect": "9:16",
     "durationSec": 25,
     "title": "Mở hộp sản phẩm — video mẫu | SoKinL Studio",
-    "status": "failed"
+    "status": "processed"
   },
   "website-build-reel": {
-    "youtubeId": "",
+    "youtubeId": "XsI2y8e_he0",
     "aspect": "16:9",
     "durationSec": 20,
     "title": "Trang web tự dựng — video mẫu | SoKinL Studio",
-    "status": "failed"
+    "status": "processed"
   },
   "whiteboard-draw": {
-    "youtubeId": "",
+    "youtubeId": "du7p-6VMlRU",
     "aspect": "9:16",
     "durationSec": 49.4,
     "title": "Vẽ tay bảng trắng — video mẫu | SoKinL Studio",
-    "status": "failed"
+    "status": "processed"
   },
   "woodcut-film": {
-    "youtubeId": "",
+    "youtubeId": "zm_14h0Otes",
     "aspect": "9:16",
     "durationSec": 165,
     "title": "Phim tranh khắc biên tập — video mẫu | SoKinL Studio",
-    "status": "failed"
+    "status": "processed"
   }
 };
 window.KIT_GIF_IDS = ["animated-lecture","app-teardown","beat-motion","big-canvas","book-summary","cinematic-explain","comic","documentary","english-learning","english-listening","explainer","farm","food-recipe","footage-bum","hiring","kids-story","kinetic-type","learning-path","life-problem","mascot-3d","math-formula","myth-busting","news-reel","niche-explainer","option-compare","paper-collage","product-launch","product-promo","profile-intro","property","review","saas-demo","science-paper","stickman-meme","system-decode","tech","travel-spot","unboxing","website-build-reel","whiteboard-draw","woodcut-film"];

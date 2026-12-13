@@ -1,0 +1,8 @@
+{
+ "topic": "shift:Ngay05_option-compare",
+ "a": "tmp/Ngay05_option-compare_v2_17h_Pro.mp4",
+ "b": "tmp/Ngay05_option-compare_v1_6h_Basic.mp4",
+ "da": 32,
+ "db": 36.8,
+ "ssim": 0.917
+}

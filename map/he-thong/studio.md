@@ -70,3 +70,5 @@ SRE daemon cũng tự kickstart cổng 4317 khi chết (circuit breaker tối đ
 - Tỉ lệ job lỗi cao (khảo sát 24/11: 25% trong 60 job gần nhất). Nguyên nhân chưa chốt.
 - Studio chưa tách dữ liệu giữa người dùng. Không dùng nhận ảnh của khách trả tiền.
 - Log: `$WS/.agents/logs/studio.log`.
+
+Khâu viết kịch bản: [[viet-kich-ban-studio]].

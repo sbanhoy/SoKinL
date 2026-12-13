@@ -23,7 +23,22 @@ import sys
 import time
 from typing import Any
 
-CHROME_BIN = "/Users/luongthanhvanlong/Library/Caches/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+def _resolve_chrome() -> str:
+    """Đường Chrome để chụp khung: ưu tiên CHROME_BIN, rồi headless-shell của playwright, rồi Chrome hệ thống.
+    Máy nào chưa cài chromium của playwright vẫn render được bằng Chrome có sẵn."""
+    cands = [
+        os.environ.get("CHROME_BIN", ""),
+        "/Users/luongthanhvanlong/Library/Caches/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "/Applications/Chromium.app/Contents/MacOS/Chromium",
+    ]
+    for c in cands:
+        if c and os.path.exists(c):
+            return c
+    return cands[1]
+
+
+CHROME_BIN = _resolve_chrome()
 DEFAULT_FPS = 30
 
 

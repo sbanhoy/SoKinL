@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T00:33:57.773Z",
+  "generatedAt": "2026-12-14T02:46:06.730Z",
   "styleId": "midnight-launch",
   "command": "node tools/kit-style-pixels.mjs --all --style midnight-launch",
   "kits": [
@@ -1073,17 +1073,17 @@
       "styleId": "midnight-launch",
       "verdict": "PASS",
       "beforeLums": [
-        0.206,
-        0.135,
-        0.321
+        0.186,
+        0.124,
+        0.268
       ],
       "afterLums": [
-        0.183,
-        0.118,
-        0.297
+        0.163,
+        0.106,
+        0.245
       ],
       "delta": -0.021,
-      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.221 → sau 0.199, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=? fg=ink, inject=css+theme",
+      "reason": "kit vốn đã tối sẵn và Style tối áp đúng cực (trước 0.193 → sau 0.171, cùng phía mốc 0.446), không lật; bằng chứng Style chạm pixel: roles bg=? fg=ink, inject=css+theme",
       "roles": {
         "bgVar": null,
         "fgVar": "ink",

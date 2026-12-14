@@ -193,7 +193,7 @@ async function xuLyNguon(ten, trang, state, ctx) {
 
   const text = tinSuCo(ten, trang, Math.floor(hongMs / PHUT), ctx);
   const ok = await thuGui(ctx.notify, text);
-  ctx.gui.push({ nguon: ten, loai: "su-co", text, ok });
+  if (ok || thuLuc === null) ctx.gui.push({ nguon: ten, loai: "su-co", text, ok });
   rec.thu_luc = ctx.nowMs;
   if (ok) rec.da_bao = true; // gửi hỏng thì chưa tính là đã báo
 }

@@ -357,6 +357,34 @@ function nhaKhoa(lockPath, fd) {
   }
 }
 
+// ---------- xoay vòng log ----------
+
+const SHADOW_MAX_BYTES = 5 * 1024 * 1024;
+
+// Log phình quá ngưỡng thì đổi tên thành <file>.1 (ghi đè bản .1 cũ); lượt ghi kế tiếp tự tạo
+// file mới. Lỗi xoay bị nuốt hết: xoay không được phép làm tick thất bại.
+// Trả true nếu đã xoay, false nếu chưa tới ngưỡng / file chưa có / xoay lỗi.
+export function rotateIfBig(file, maxBytes = SHADOW_MAX_BYTES) {
+  const dich = `${file}.1`;
+  try {
+    const st = fs.statSync(file);
+    if (!st.isFile() || st.size <= maxBytes) return false;
+  } catch {
+    return false; // chưa có file: appendFileSync tự tạo, không cần xoay
+  }
+  try {
+    fs.renameSync(file, dich); // POSIX: rename ghi đè .1 cũ, không để lại bản rác
+  } catch {
+    try {
+      fs.unlinkSync(dich);
+      fs.renameSync(file, dich);
+    } catch {
+      return false; // không xoay được: vẫn ghi tiếp vào file cũ, tick không chết
+    }
+  }
+  return true;
+}
+
 // ---------- CLI ----------
 
 function usage() {
@@ -446,7 +474,9 @@ function main(argv) {
     };
     if (tt.brain_off) dong.brain_off = true;
 
-    fs.appendFileSync(path.join(root, ".agents/state/tick-shadow.jsonl"), JSON.stringify(dong) + "\n", "utf8");
+    const shadowFile = path.join(root, ".agents/state/tick-shadow.jsonl");
+    rotateIfBig(shadowFile);
+    fs.appendFileSync(shadowFile, JSON.stringify(dong) + "\n", "utf8");
     const loai = hanhDong.map((h) => h.loai).join(",");
     console.log(`tick(shadow): ${nowMd} · ${loai}`);
     return 0;

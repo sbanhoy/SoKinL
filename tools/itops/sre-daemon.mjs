@@ -43,6 +43,7 @@ export const SRE_DSH_BRIEF = path.join(SRE_INBOX_DIR, "sre-to-dsh.md");
 export const CIRCUIT_WINDOW_MS = 10 * 60 * 1000; // 10 phút
 export const CIRCUIT_MAX_RESTARTS = 2;
 export const LOG_ROTATE_BYTES = 50 * 1024 * 1024; // 50 MB
+export const BOOT_GRACE_SEC = 90; // Chờ dịch vụ launchd tự lên sau khi Mac boot, tránh kickstart oan
 
 function loadSreState() {
   try {
@@ -486,13 +487,14 @@ export async function runSreCycle(workspaceRoot = WORKSPACE_ROOT) {
   // Bước 3: Nếu dịch vụ cốt lõi bị fail, kích hoạt L2 Self-Healing
   const checkMap = Object.fromEntries((health.checks || []).map((c) => [c.id, c]));
   let recheckNeeded = false;
+  const pastBootGrace = os.uptime() >= BOOT_GRACE_SEC;
 
-  if (checkMap.service_main_4317?.status === "fail") {
+  if (pastBootGrace && checkMap.service_main_4317?.status === "fail") {
     const r = healDownService(state, "studio_4317", "com.sokinl.studio");
     actionsTaken.push(r.message);
     if (r.healed) recheckNeeded = true;
   }
-  if (checkMap.process_tunnel?.status === "fail") {
+  if (pastBootGrace && checkMap.process_tunnel?.status === "fail") {
     const r = healDownService(state, "tunnel_studio", "com.sokinl.tunnel-studio");
     actionsTaken.push(r.message);
     if (r.healed) recheckNeeded = true;
@@ -509,6 +511,14 @@ export async function runSreCycle(workspaceRoot = WORKSPACE_ROOT) {
     for (const g of canh.gui) actionsTaken.push(`Canh gác ${g.nguon} ${g.loai} (gửi ${g.ok ? "ok" : "lỗi"})`);
   } catch (err) {
     recordAction(state, "CANH_TICK", "fail", err.message);
+  }
+
+  // Bước 3c (Phiếu 30): gộp com.sokinl.health — chạy studio-health.sh --quiet mỗi 5 vòng (~5 phút)
+  if (state.patrolCount % 5 === 1) {
+    const healthScript = path.join(workspaceRoot, "tools", "studio-health.sh");
+    if (fs.existsSync(healthScript)) {
+      spawnSync("bash", [healthScript, "--quiet"], { cwd: workspaceRoot, timeout: 15000, stdio: "ignore" });
+    }
   }
 
   // Bước 4: Nếu Studio đang rảnh (queue = 0), lập tức đi tuần tra sâu (Idle Deep Patrol)

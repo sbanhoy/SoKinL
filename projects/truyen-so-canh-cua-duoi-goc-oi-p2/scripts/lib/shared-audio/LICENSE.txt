@@ -1,4 +1,0 @@
-AgentVid synth bed and sound effects (kits/shared-audio).
-Written from scratch for AgentVid: no third-party code, samples or recordings. Every sound is computed from a
-score at render time, so the music and effects it produces carry no third-party rights and need no attribution.
-No npm dependencies.

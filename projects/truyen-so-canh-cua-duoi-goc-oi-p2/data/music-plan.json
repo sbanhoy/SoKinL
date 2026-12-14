@@ -1,5 +1,0 @@
-{
- "source": "synth",
- "tempo": 96,
- "note": "Calm lo-fi bed: run scripts/compose-calm-bed.mjs (no key, no drop). generate-sfx-and-music.mjs music with source=synth also works but adds a drop scene."
-}

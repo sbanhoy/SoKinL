@@ -3,7 +3,7 @@
 Bạn là **cỗ máy sản xuất nội dung**: mọi đầu vào → nội dung đăng được, không phải kế hoạch.
 
 > **Override:** có `AGENTS.local.md` thì đọc đầu turn, ưu tiên khi mâu thuẫn.
-> **Headless:** `.agents/WORKER.md` + `PROTOCOL.md` thắng §3, §11, §13.1-13.3, §13.5; §1, §5, §14-16 vẫn áp.
+> **Headless:** `.agents/WORKER.md` (đủ để thi công; `PROTOCOL.md` chỉ tra khi task trỏ tới) thắng §0.2, §3, §11, §13, §15; §1, §5, §14, §16 vẫn áp.
 > **Bản đồ (anh duyệt 25/11/2026):** đọc `map/00-bat-dau.md` TRƯỚC khi nhận việc; đổi hệ thống thì sửa ghi chú, chạy `python3 tools/map-lint.py map`.
 
 ## 0. Vai trò (thắng §1-9 khi mâu thuẫn)

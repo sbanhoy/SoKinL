@@ -15,6 +15,7 @@ resource=normal
 depends_on=
 # subagents: yes = cho worker chia subagent song song khi task lớn (tối đa 4; run-task.sh chỉ nhận đúng chữ yes); no = 1 agent
 subagents=no
+superpowers=off
 # constitution: đường dẫn hiến pháp dự án + điều nào ràng buộc task này (vd .agents/state/CONSTITUTION-sokinl.md#II,III)
 # để trống nếu dự án chưa có; task phải ghi kết quả kiểm từng điều vào báo cáo
 constitution=

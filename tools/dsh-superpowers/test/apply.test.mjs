@@ -101,3 +101,22 @@ test('a missing skill file logs a warning and does not throw', async () => {
     await rm(dir, { recursive: true, force: true })
   }
 })
+
+test('DSH_SUPERPOWERS=0 skips injection (phieu co khi, anh Long duyet 14/12)', async () => {
+  const { dir, path } = await fixture()
+  const prev = process.env.DSH_SUPERPOWERS
+  try {
+    process.env.DSH_SUPERPOWERS = '0'
+    const injected = []
+    const root = { id: 'root-1', inject: async (payload) => injected.push(payload) }
+    const { ctx, fire, logs } = fakeContext([root])
+    apply(ctx, { skillPath: path })
+    await fire({ agent: root, source: 'startup' })
+    assert.equal(injected.length, 0)
+    assert.ok(logs.some(([level, m]) => level === 'info' && m.includes('DSH_SUPERPOWERS=0')))
+  } finally {
+    if (prev === undefined) delete process.env.DSH_SUPERPOWERS
+    else process.env.DSH_SUPERPOWERS = prev
+    await rm(dir, { recursive: true, force: true })
+  }
+})

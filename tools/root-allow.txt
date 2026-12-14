@@ -2,6 +2,7 @@
 # Mỗi dòng một tên chính xác (không glob). Thêm mục mới ở gốc = thêm dòng ở đây CÙNG commit, kèm lý do.
 # Hàng đang dựng vào work/<ngày>-<việc>/, nháp vào tmp/, đồ cũ vào _archive/ — không tạo thư mục mới ở gốc.
 # Chụp nền 09/12/2026 (sau dọn 14a6ab9):
+# Cập nhật 14/12/2026 (task goc-tool-md-root-allow-1214): bỏ 8 tên không còn ở gốc (.tmp-beam, .tmp-beam2, .tmp-beam3, concepts, content-kit, editorial, qc-lead, writings) và TOOL.md (đã chuyển _archive/docs/). Còn 41 tên.
 _archive
 .agents
 .cache
@@ -17,9 +18,6 @@ _archive
 .secrets
 .studio
 .superpowers
-.tmp-beam
-.tmp-beam2
-.tmp-beam3
 .venv-mlx
 .venv-vfx
 AGENTS.local.md
@@ -27,18 +25,14 @@ AGENTS.md
 assets
 bench
 brand
-concepts
-content-kit
 data
 docs
-editorial
 kits
 labs
 map
 music-lib
 NOW.md
 out
-qc-lead
 skills
 sokinl-ai
 sokinl-brand
@@ -46,9 +40,7 @@ sokinl-core
 sokinl-house
 tests
 tmp
-TOOL.md
 tools
 video-kit-vn
 video-lib
 work
-writings

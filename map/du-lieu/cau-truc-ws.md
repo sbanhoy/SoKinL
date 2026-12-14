@@ -1,7 +1,7 @@
 ---
 loai: du-lieu
-cap_nhat: 2026-12-08
-nguon: ls $WS (25/11), báo cáo đo ổ 24/11 (wf_da1db296), cải tổ công trường 24/11 (wf_9936725a), AGENTS.md v3
+cap_nhat: 2026-12-14
+nguon: ls $WS (25/11), báo cáo đo ổ 24/11 (wf_da1db296), cải tổ công trường 24/11 (wf_9936725a), AGENTS.md v3, cuốn chiếu lưu trữ .agents 14/12
 chu_so_huu: claude-chi-huy
 ---
 
@@ -44,14 +44,14 @@ Luật chung: chỉ ghi vào `write_scope` của task. Ghi thư mục nào thì 
 |---|---|---|---|
 | `tasks/` (411 file) | Bảng việc: `<id>.md` | Quản lý | Chuyển archive, không `rm` |
 | `runs/<id>/` (317) | `RESULT.md`, `RESULT.json`, `QC.json`, `out.txt` | `run-task.sh` | Không (ledger trỏ vào) |
-| `state/` (223 mục) | Sổ, log, ~124 `HANDOFF-*`. **Có file khoá**, xem dưới | Script | Handoff cũ → archive, chưa làm |
+| `state/` (223 mục) | Sổ, log, ~124 `HANDOFF-*`. **Có file khoá**, xem dưới | Script | Handoff cũ → archive (đã chuyển 14/12: 137 file trước 01/12) |
 | `config/` | `cc-routing.json`, `dsh-headless-cc.yml`… **Chứa khoá, cấm đọc** | Anh/quản lý | Không |
 | `budget/` | Cổng gflow: `gflow_gate.py`, `budget.json` (**chứa cấu hình tiền, cấm đọc**), `spend-log.jsonl` | Cổng | Không |
 | `backups/` | 2 bản tar ~2,3 GB. **Chứa RM** | `backup.sh` | Xem [[sao-luu]] |
 | `proposals/` | `AGENTS-md-v3.md` (đã áp), `2026-11-14-v2/` | Quản lý | Giữ |
 | `inbox/` | `claude/` (lệnh đứng), `gem/` (phiếu cho Gem), `sre/`, `tg/` | Quản lý | Không |
 | `reports/`, `handoff/` | Báo cáo, bàn giao cũ | Quản lý | Không |
-| `_archive/` | `2026-11-13`, `2026-11-25` (luật cũ đã gộp vào AGENTS v3) | Quản lý | Chỉ thêm |
+| `_archive/` | `2026-11-13`, `2026-11-25` (luật cũ đã gộp vào AGENTS v3); từ 14/12 thêm `state-handoff/` (137 HANDOFF cũ), `inbox-claude/` (37 `TU-*` cũ), `qoder/` (qoder đã gỡ 27/10) | Quản lý | Chỉ thêm, không xoá |
 | `.locks/` | `dsh-chat-*`, `scope/`, `slots/` | `scope-claim.sh` | Không tay. Dùng `release` |
 | `STOP` (file) | Tạo ra thì `run-task.sh` dừng khẩn cấp | Anh/`/dung-het` | Xoá để chạy lại |
 

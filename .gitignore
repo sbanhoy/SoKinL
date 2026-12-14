@@ -158,10 +158,6 @@ kits/fixture-tech-sparse-9x16/
 # P3.3 (27/11/2026): kho nhớ ECC — chưa vào git ở giai đoạn này
 .ecc/
 
-tools/dsh-connect/duty.json
-tools/dsh-connect/.secrets/
-tools/dsh-connect/data/
-
 # Dọn rác 09/12/2026 (anh Long duyệt): work/ là job, không vào git (map/du-lieu/cau-truc-ws.md)
 work/
 .remotion/

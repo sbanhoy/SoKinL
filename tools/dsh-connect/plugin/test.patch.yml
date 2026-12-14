@@ -1,9 +1,0 @@
-# Lớp patch CHỈ để kiểm plugin dsh-connect trong một phiên headless cô lập.
-- insert:
-    - id: dsh-connect
-      name: ./index.js
-      config:
-        url: http://127.0.0.1:8788
-        token: ''
-        waitSeconds: 5
-        leaseSeconds: 300

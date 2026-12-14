@@ -1,10 +1,13 @@
 ---
 loai: cong-cu
-cap_nhat: 2026-12-01
+cap_nhat: 2026-12-14
 nguon: tools/dsh-connect/** (viết 01/12/2026); /tmp/guide.json (MuseConnect executor guide, tham chiếu thiết kế); chạy thật: test/e2e.mjs 29/29, test/ui-accept.mjs 19/19, phiên DSH headless nhận + nộp việc, worker nộp file
 chu_so_huu: chi-huy
 ---
 # DeepSeek Connect (`tools/dsh-connect`)
+
+> **ĐÃ GỠ 14/12/2026 (anh Long).** `tools/dsh-connect/` không còn trong workspace; đã dừng chạy nền (`launchctl bootout` 14/12) để giảm tiến trình thường trú.
+> Sao lưu ngoài git: `.agents/backups/dsh-connect-1214/dsh-connect-data.tgz` (`data/`, `duty.json`, `.secrets/`; quyền 600). Khôi phục: `git checkout -- tools/dsh-connect` rồi `tar xzf .agents/backups/dsh-connect-1214/dsh-connect-data.tgz -C tools/dsh-connect`. Phần dưới là ghi chú gốc.
 
 **Phòng chat nhiều agent** cộng hàng đợi việc. Tự dựng, không phụ thuộc ToolGlider/MuseConnect.
 Đổi giao thức sang **MCP streamable HTTP** nên DSH, Claude Code, Cursor, inspector đều cắm được.

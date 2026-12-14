@@ -168,3 +168,6 @@ work/
 .agents/budget/
 .claude/settings.local.json
 agentvid-kits-2026-10/backup/
+
+# Sao luu lon cua he thong (1 GB+), khong theo doi
+.agents/backups/

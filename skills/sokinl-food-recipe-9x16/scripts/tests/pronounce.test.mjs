@@ -8,12 +8,12 @@ import test, { after } from "node:test";
 import { matchScene } from "../lib/match-script-words.mjs";
 import { applyPronounce, respell, spokenText } from "../lib/project-io.mjs";
 
-const realHome = process.env.AGENTVID_HOME;
-const fakeHome = mkdtempSync(join(tmpdir(), "agentvid-home-"));
-process.env.AGENTVID_HOME = fakeHome; // never read the real machine dictionary
+const realHome = process.env.SOKINL_HOME;
+const fakeHome = mkdtempSync(join(tmpdir(), "sokinl-home-"));
+process.env.SOKINL_HOME = fakeHome; // never read the real machine dictionary
 after(() => {
-  if (realHome === undefined) delete process.env.AGENTVID_HOME;
-  else process.env.AGENTVID_HOME = realHome;
+  if (realHome === undefined) delete process.env.SOKINL_HOME;
+  else process.env.SOKINL_HOME = realHome;
   rmSync(fakeHome, { recursive: true, force: true });
 });
 const table = { ACME: "ac mi" };
@@ -58,7 +58,7 @@ test("captions keep ACME and timings follow the 3 spoken words", () => {
 });
 
 test("the machine dictionary applies, script pronounce wins over it, a broken file is ignored", () => {
-  const home = process.env.AGENTVID_HOME;
+  const home = process.env.SOKINL_HOME;
   writeFileSync(join(home, "pronounce.json"), JSON.stringify({ ACME: "local", ZED: "zét" }));
   const line = (script) => applyPronounce(script).scenes[0].lines[0];
   const base = { scenes: [{ id: "s", lines: [{ text: "ACME và ZED" }] }] };
@@ -70,7 +70,7 @@ test("the machine dictionary applies, script pronounce wins over it, a broken fi
 });
 
 test("a machine dictionary that is not a plain object of strings is ignored or filtered", () => {
-  const home = process.env.AGENTVID_HOME;
+  const home = process.env.SOKINL_HOME;
   const base = { scenes: [{ id: "s", lines: [{ text: "ACME 0 ZED" }] }] };
   for (const bad of ["null", '["foo"]', '"foo"', "42"]) {
     writeFileSync(join(home, "pronounce.json"), bad);

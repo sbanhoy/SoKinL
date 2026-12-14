@@ -5,7 +5,7 @@ Run with the shared local-voice Python (called by lib/recognise-words.mjs):
 Writes [{"t": word, "s": start, "e": end}] in seconds. The script text as prompt biases spelling towards the script
 (the matcher maps heard words back onto the script anyway, so a few misheard words only cost interpolation).
 Install once: python scripts/setup-vieneu.py --align  (faster-whisper + the "small" model, ~500 MB, cached in
-<AGENTVID_HOME>/models/whisper).
+<SOKINL_HOME>/models/whisper).
 """
 import argparse
 import json
@@ -13,7 +13,7 @@ import os
 import pathlib
 import time
 
-HOME = pathlib.Path(os.environ.get("AGENTVID_HOME", pathlib.Path.home() / ".sokinl"))
+HOME = pathlib.Path(os.environ.get("SOKINL_HOME", pathlib.Path.home() / ".sokinl"))
 
 
 def main():
@@ -21,7 +21,7 @@ def main():
     ap.add_argument("clip")
     ap.add_argument("--language", default="vi")
     ap.add_argument("--out", required=True)
-    ap.add_argument("--model", default=os.environ.get("AGENTVID_WHISPER_MODEL", "small"))
+    ap.add_argument("--model", default=os.environ.get("SOKINL_WHISPER_MODEL", "small"))
     ap.add_argument("--prompt-file")
     a = ap.parse_args()
 

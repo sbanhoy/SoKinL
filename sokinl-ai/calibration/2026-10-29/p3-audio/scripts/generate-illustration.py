@@ -7,7 +7,7 @@ Never use it to fake a photo of the customer's own product, farm or people.
 
 The prompt = subject + style + a fixed "isolated on pure white, no text" ending. The white area connected to the
 image border becomes transparent (inner whites such as glass highlights stay), then the result is cropped to its
-content and scaled to fit 900 px. Key: KEY4U_API_KEY (env, $AGENTVID_KEYS_FILE, ~/.sokinl/keys.env,
+content and scaled to fit 900 px. Key: KEY4U_API_KEY (env, $SOKINL_KEYS_FILE, ~/.sokinl/keys.env,
 ~/.claude/ai-api-keys.env, ~/.claude/image-api-keys.env); KEY4U_BASE_URL optional. Needs numpy + scipy + Pillow.
 """
 import argparse
@@ -24,7 +24,7 @@ import numpy as np
 from PIL import Image, ImageFilter
 from scipy import ndimage
 
-KEY_FILES = [os.environ.get("AGENTVID_KEYS_FILE"), pathlib.Path.home() / ".sokinl" / "keys.env",
+KEY_FILES = [os.environ.get("SOKINL_KEYS_FILE"), pathlib.Path.home() / ".sokinl" / "keys.env",
              pathlib.Path.home() / ".claude" / "ai-api-keys.env", pathlib.Path.home() / ".claude" / "image-api-keys.env"]
 STYLE = ("hand-drawn ink line illustration with a soft warm watercolor wash, rustic countryside kitchen feel, "
          "low saturation")

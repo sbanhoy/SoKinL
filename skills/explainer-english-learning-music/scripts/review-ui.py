@@ -10,7 +10,7 @@ of its window, no caption-word check). Shared by both kits; lives in kits/review
 
 lint, check and snapshot of a MOTION project run through the hyperframes version pinned below (the motion render scripts pin the same
 one: a newer release drew EMPTY frames when the first scene is a `ui` scene). An explainer project keeps the installed release: the
-pinned one fails `check` on the explainer template (page error on its layout style tag). AGENTVID_HYPERFRAMES=hyperframes@<version>
+pinned one fails `check` on the explainer template (page error on its layout style tag). SOKINL_HYPERFRAMES=hyperframes@<version>
 overrides either.
 lint and check always run (--no-hyperframes skips them, and then a pass stamp is refused). --capture also takes
 `snapshot --at <the times sync-narration.py printed>`, after deleting the old snapshots/ frames and the old review/ui-review.* (a run
@@ -98,9 +98,9 @@ def run(args, cwd):
 
 
 def hyperframes_ref(proj):
-    """Package spec to run: $AGENTVID_HYPERFRAMES, else the motion pin for a motion project (no script.json at its root), else None
+    """Package spec to run: $SOKINL_HYPERFRAMES, else the motion pin for a motion project (no script.json at its root), else None
     (the installed `hyperframes` of an explainer project)."""
-    return os.environ.get("AGENTVID_HYPERFRAMES") or (None if (pathlib.Path(proj) / "script.json").is_file() else MOTION_HYPERFRAMES)
+    return os.environ.get("SOKINL_HYPERFRAMES") or (None if (pathlib.Path(proj) / "script.json").is_file() else MOTION_HYPERFRAMES)
 
 
 def tool_failure(label, out, limit=1500):

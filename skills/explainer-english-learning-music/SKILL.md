@@ -39,7 +39,7 @@ This is the music-only edition; the `-voice` edition adds a free local narrator 
 4. Never edit `<SKILL_DIR>/template`; copy it. On Windows pass Vietnamese only through files written with your file tool (Git Bash heredocs with Vietnamese break), run scripts with `python`.
 
 ## Workflow (~6–8 min incl. render)
-**Fit check first.** Compare the request with this skill's `metadata.fit` (story, aspect, length, inputs). If it misses on 2 or more of: goal, audience, aspect, length, source material, story shape, say so in one line and use `agentvid-video-router` (when installed) instead of forcing the template.
+**Fit check first.** Compare the request with this skill's `metadata.fit` (story, aspect, length, inputs). If it misses on 2 or more of: goal, audience, aspect, length, source material, story shape, say so in one line and use `sokinl-video-router` (when installed) instead of forcing the template.
 
 ```bash
 cp -r <SKILL_DIR>/template <project>                                    # 1. project (e.g. projects/explainer/<slug>)

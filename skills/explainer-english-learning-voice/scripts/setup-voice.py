@@ -9,7 +9,7 @@ What it does (first run ~2–5 min, ~1.2 GB disk, no GPU and no API key needed):
   2. makes ~/.sokinl/vieneu-env (Python 3.12) and installs `vieneu` (+ `kokoro-onnx` for English lines)
   3. downloads the voice model on the test read (VieNeu v3 Turbo ~580 MB; Kokoro int8 ~120 MB)
   4. writes ~/.sokinl/voice.json {"engine": "vieneu"} so tts.py uses the local voice
-Set AGENTVID_HOME to put everything somewhere else.
+Set SOKINL_HOME to put everything somewhere else.
 """
 import argparse
 import json

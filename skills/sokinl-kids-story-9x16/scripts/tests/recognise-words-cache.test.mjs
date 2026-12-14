@@ -5,7 +5,7 @@ import { join } from "node:path";
 import test from "node:test";
 import { recogniseWords } from "../lib/recognise-words.mjs";
 
-const temp = () => mkdtempSync(join(tmpdir(), "agentvid-align-cache-"));
+const temp = () => mkdtempSync(join(tmpdir(), "sokinl-align-cache-"));
 
 test("ElevenLabs alignment never passes a pre-existing canonical cache to multix", async () => {
   const cache = join(temp(), "scene.json");

@@ -129,7 +129,7 @@ def synth_edge(text, out_dir, idx, voice, rate):
 ENGINES = {"say": synth_say, "gtts": synth_gtts, "edge": synth_edge}
 
 # --- VieNeu (engine chuẩn của studio) -------------------------------------
-# Chạy trong venv dùng chung của các kit AgentVid: $AGENTVID_HOME/vieneu-env
+# Chạy trong venv dùng chung của các kit AgentVid: $SOKINL_HOME/vieneu-env
 # (mặc định ~/.sokinl). Nạp model một lần cho cả batch, không nạp mỗi clause.
 VIENEU_SCRIPT = r'''
 import json, sys
@@ -175,7 +175,7 @@ print(json.dumps({"voice": chosen, "count": len(texts)}))
 
 
 def vieneu_python():
-    home = Path(os.environ.get("AGENTVID_HOME") or (Path.home() / ".sokinl"))
+    home = Path(os.environ.get("SOKINL_HOME") or (Path.home() / ".sokinl"))
     for rel in ("vieneu-env/bin/python", "vieneu-env/bin/python3"):
         p = home / rel
         if p.exists():

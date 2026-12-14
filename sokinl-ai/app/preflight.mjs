@@ -209,7 +209,7 @@ export function envFor(kit) {
     env.npm_config_cache = cacheDir;
     env.NPM_CONFIG_CACHE = cacheDir;
   }
-  if (kit?.id === "tech") env.AGENTVID_WHISPER_MODEL = env.AGENTVID_WHISPER_MODEL || "medium";
+  if (kit?.id === "tech") env.SOKINL_WHISPER_MODEL = env.SOKINL_WHISPER_MODEL || "medium";
   env.HF_HUB_DISABLE_SYMLINKS_WARNING = "1";
   return env;
 }

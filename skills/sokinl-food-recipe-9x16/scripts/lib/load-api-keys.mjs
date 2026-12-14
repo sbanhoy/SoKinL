@@ -1,12 +1,12 @@
 // Reads provider keys from local env files into a plain object for child processes and fetch calls.
 // Keys never get printed or copied into the project. Lookup order (first hit per key wins):
-//   process.env  >  $AGENTVID_KEYS_FILE  >  ~/.sokinl/keys.env  >  ~/.claude/ai-api-keys.env
+//   process.env  >  $SOKINL_KEYS_FILE  >  ~/.sokinl/keys.env  >  ~/.claude/ai-api-keys.env
 import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
 const KEY_FILES = [
-  process.env.AGENTVID_KEYS_FILE,
+  process.env.SOKINL_KEYS_FILE,
   join(homedir(), ".sokinl", "keys.env"),
   join(homedir(), ".claude", "ai-api-keys.env"),
 ].filter(Boolean);

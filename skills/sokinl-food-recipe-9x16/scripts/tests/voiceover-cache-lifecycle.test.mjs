@@ -8,7 +8,7 @@ import {
   synthesisCacheMatches, synthesisKey, synthesizeFresh, synthesizeWithRetries, validateVoiceScenes, withProjectLock,
 } from "../lib/voice-take-cache.mjs";
 
-const temp = () => mkdtempSync(join(tmpdir(), "agentvid-voice-cache-"));
+const temp = () => mkdtempSync(join(tmpdir(), "sokinl-voice-cache-"));
 
 test("failed synthesis cannot accept or replace a pre-existing canonical take", async () => {
   const out = join(temp(), "take.wav");

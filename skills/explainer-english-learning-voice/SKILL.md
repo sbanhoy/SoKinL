@@ -45,7 +45,7 @@ Write the narration for `script.json.audience` (one concrete outsider); the rule
 4. Never edit `<SKILL_DIR>/template`; copy it. On Windows pass Vietnamese only through files written with your file tool (Git Bash heredocs with Vietnamese break), run scripts with `python`.
 
 ## Workflow (~8–10 min incl. render for 75s)
-**Fit check first.** Compare the request with this skill's `metadata.fit` (story, aspect, length, inputs). If it misses on 2 or more of: goal, audience, aspect, length, source material, story shape, say so in one line and use `agentvid-video-router` (when installed) instead of forcing the template.
+**Fit check first.** Compare the request with this skill's `metadata.fit` (story, aspect, length, inputs). If it misses on 2 or more of: goal, audience, aspect, length, source material, story shape, say so in one line and use `sokinl-video-router` (when installed) instead of forcing the template.
 
 **0. First time on this computer only** — install the local voice (~2–5 min, ~1.2 GB download, no key):
 ```bash

@@ -28,8 +28,8 @@ Frame auto `--end` cuối timeline (vd 48.735 s) có thể làm gate báo "unexp
 **Fix 1 — patch project-local `scripts/lib/recognise-words.mjs`** (take dài không prompt, scene clip vẫn prompt):
 ```js
 function localWords(file, language, text) {
-  const tmp = join(tmpdir(), `agentvid-asr-${process.pid}-${Date.now()}`);
-  const withPrompt = process.env.AGENTVID_ASR_PROMPT !== "0";
+  const tmp = join(tmpdir(), `sokinl-asr-${process.pid}-${Date.now()}`);
+  const withPrompt = process.env.SOKINL_ASR_PROMPT !== "0";
   if (withPrompt) writeFileSync(`${tmp}.txt`, text);
   const args = [join(SCRIPTS, "transcribe-words-local.py"), file, "--language", language, "--out", `${tmp}.json`];
   if (withPrompt) args.push("--prompt-file", `${tmp}.txt`);

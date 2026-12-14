@@ -51,7 +51,7 @@ node "$SK/scripts/new-project.mjs" --list-voices
 node -v && ffmpeg -version | head -1
 npx --yes hyperframes@0.8.75 --version
 $HOME/.sokinl/py/bin/python3 -c "import numpy, scipy, PIL; print('ok')"
-# align dài/khó: export AGENTVID_WHISPER_MODEL=medium (kit tech tự set trong studio)
+# align dài/khó: export SOKINL_WHISPER_MODEL=medium (kit tech tự set trong studio)
 ```
 
 ## 3. Look & giới hạn
@@ -109,7 +109,7 @@ Như playbook farm: master copy nguyên byte, social, poster (cover hoặc frame
 
 - `content_overlap` / `text_occluded` khi text dài trên bảng: rút chữ, đổi scene type, không dùng layer che chữ (chỉ cho phép layer có `data-layout-allow-overlap` khi entrance).
 - Ảnh chụp: **chỉ trang công khai**, không login/bot-check; credit "Nguồn: site, ngày".
-- Video dài (120–240 s): chia scene 1 ý/cảnh, tránh nhồi; align có thể cần `AGENTVID_WHISPER_MODEL=medium`.
+- Video dài (120–240 s): chia scene 1 ý/cảnh, tránh nhồi; align có thể cần `SOKINL_WHISPER_MODEL=medium`.
 - Lỗi chung: `$SKV/references/troubleshooting.md`.
 
 ## 7. Checklist trước khi giao

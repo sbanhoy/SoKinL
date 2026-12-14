@@ -8,7 +8,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { agentvidHome } from "./vieneu-env.mjs";
+import { sokinlHome } from "./vieneu-env.mjs";
 
 const defined = (o) => Object.fromEntries(Object.entries(o || {}).filter(([, v]) => v != null && v !== ""));
 export const PROJECT_VOICE_ENGINES = ["gemini", "elevenlabs", "soniox", "vieneu"];
@@ -16,9 +16,9 @@ export const VIENEU_REGIONS = ["bac", "trung", "nam"];
 // the video-type -> voice table lives once, next to the Vietnamese TTS pipeline ($STUDIO_VOICE_MAP overrides it)
 export const VOICE_MAP_PATH = process.env.STUDIO_VOICE_MAP || join(homedir(), ".claude", "skills", "ds-tao-video", "scripts", "voice-map.json");
 
-/** ~/.sokinl/voice.json (or $AGENTVID_HOME), {} when missing or unreadable. */
+/** ~/.sokinl/voice.json (or $SOKINL_HOME), {} when missing or unreadable. */
 export function readVoicePrefs() {
-  const file = join(agentvidHome(), "voice.json");
+  const file = join(sokinlHome(), "voice.json");
   try {
     return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
   } catch {

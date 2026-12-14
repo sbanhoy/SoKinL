@@ -30,10 +30,8 @@ brand
 concepts
 content-kit
 data
-demo
 docs
 editorial
-hypit-lab
 kits
 labs
 map
@@ -41,7 +39,6 @@ music-lib
 NOW.md
 out
 qc-lead
-scripts
 skills
 sokinl-ai
 sokinl-brand
@@ -51,7 +48,6 @@ tests
 tmp
 TOOL.md
 tools
-vendor
 video-kit-vn
 video-lib
 work

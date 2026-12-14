@@ -1,6 +1,6 @@
 """Shared helpers for the narration scripts (Python stdlib only, importable from any Python).
 
-- Where local voice files live: ~/.sokinl (override with AGENTVID_HOME)
+- Where local voice files live: ~/.sokinl (override with SOKINL_HOME)
     vieneu-env/        Python 3.12 env with VieNeu-TTS (+ kokoro-onnx for English), made by setup-voice.py
     models/kokoro/     Kokoro English model files (only for skills whose theme reads English lines)
     voice.json         the user's own choice: {"engine": "vieneu", "voice": "Thanh Bình"} (optional keys)
@@ -16,7 +16,7 @@ import re
 import subprocess
 import sys
 
-HOME = pathlib.Path(os.environ.get("AGENTVID_HOME") or pathlib.Path.home() / ".sokinl")
+HOME = pathlib.Path(os.environ.get("SOKINL_HOME") or pathlib.Path.home() / ".sokinl")
 VIENEU_ENV = HOME / "vieneu-env"
 VOICE_JSON = HOME / "voice.json"
 KOKORO_DIR = HOME / "models" / "kokoro"

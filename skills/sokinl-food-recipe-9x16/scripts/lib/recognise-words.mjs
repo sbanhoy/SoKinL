@@ -45,7 +45,7 @@ export function resolveAlignEngine(requested) {
 }
 
 function localWords(file, language, text) {
-  const tmp = join(tmpdir(), `agentvid-asr-${process.pid}-${Date.now()}`);
+  const tmp = join(tmpdir(), `sokinl-asr-${process.pid}-${Date.now()}`);
   writeFileSync(`${tmp}.txt`, text);
   try {
     const r = spawnSync(vieneuPython(), [join(SCRIPTS, "transcribe-words-local.py"), file, "--language", language,

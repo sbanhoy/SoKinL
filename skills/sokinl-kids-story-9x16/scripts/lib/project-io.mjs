@@ -4,7 +4,7 @@ import { randomUUID } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { agentvidHome } from "./vieneu-env.mjs";
+import { sokinlHome } from "./vieneu-env.mjs";
 
 /** Project root of the calling script: <project>/scripts/<name>.mjs -> <project>. */
 export const projectRoot = (metaUrl) => resolve(dirname(fileURLToPath(metaUrl)), "..");
@@ -71,12 +71,12 @@ export function respell(text, table) {
 }
 
 /**
- * The machine-wide pronunciation dictionary: ~/.sokinl/pronounce.json (or $AGENTVID_HOME), { "ACME": "ác mi" }.
+ * The machine-wide pronunciation dictionary: ~/.sokinl/pronounce.json (or $SOKINL_HOME), { "ACME": "ác mi" }.
  * It lives outside any skill, so words you teach the voice once (a brand, an acronym) apply to every motion project on
  * this computer and are never packaged or sold with a skill. {} when missing or unreadable.
  */
 export function readLocalPronounce() {
-  const file = join(agentvidHome(), "pronounce.json");
+  const file = join(sokinlHome(), "pronounce.json");
   if (!existsSync(file)) return {};
   let data;
   try {

@@ -26,7 +26,7 @@ function multixEntry() {
  * `output`: file that must exist (and be non-empty) afterwards. multix drops extra copies into
  * ./multix-output, so it runs in a temp dir to keep the project clean.
  */
-export function multix(args, { output, cwd = join(tmpdir(), "agentvid-multix") } = {}) {
+export function multix(args, { output, cwd = join(tmpdir(), "sokinl-multix") } = {}) {
   mkdirSync(cwd, { recursive: true });
   if (output) mkdirSync(dirname(output), { recursive: true });
   return new Promise((ok, fail) => {

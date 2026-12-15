@@ -44,7 +44,7 @@ chu_so_huu: claude-team-pc
 - CLI `command-code` còn đăng nhập riêng (`command-code login`).
 
 ## GitHub
-- Repo `sbanhoy/content-creater` Private, chỉ text.
+- Repo `sbanhoy/SoKinL` Private, chỉ text.
 - KHÔNG đẩy video, `.env`, token, file config có key.
 - Trước MỖI lần push: kiểm danh sách file + quét chuỗi giống khoá. Push bằng remote `origin-ssh`.
 - Push nhánh `feat/*` sau cổng quét khoá là R3a; push hoặc merge `main` là R3b, anh duyệt. Xem [[r0-r3]].

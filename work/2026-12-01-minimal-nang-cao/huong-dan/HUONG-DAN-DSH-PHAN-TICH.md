@@ -1,6 +1,6 @@
 # Hướng dẫn DSH phân tích video mẫu — nhánh "minimal nâng cao"
 
-**Bản 3.5.1, 15/12/2026:** thêm luật ảnh chụp trang tài liệu → `chu-thuan` (anh Long duyệt, từ bài thử yt_l8ekgnw4_E0). **Bản 3.5:** ví dụ thẻ chương cho `minh-hoa-ben`; footage trong thẻ = `vat-chu` + `the-phim`; chuỗi nhanh gán nhãn từng mảnh theo chất liệu; đối chiếu sổ cũ theo thời gian. Lịch sử bản: `KET-QUA-3.2..3.5.md`; bản cũ `.v3.4.md` … `.v2.md`.
+**Bản 3.5.2, 15/12/2026:** phép thử đếm cho câu 2 cổng phong cách (anh Long duyệt; bài thử udFt DSH chấm câu 2 đạt sai). **Bản 3.5.1:** thêm luật ảnh chụp trang tài liệu → `chu-thuan` (anh Long duyệt, từ bài thử yt_l8ekgnw4_E0). **Bản 3.5:** ví dụ thẻ chương cho `minh-hoa-ben`; footage trong thẻ = `vat-chu` + `the-phim`; chuỗi nhanh gán nhãn từng mảnh theo chất liệu; đối chiếu sổ cũ theo thời gian. Lịch sử bản: `KET-QUA-3.2..3.5.md`; bản cũ `.v3.4.md` … `.v2.md`.
 
 Người viết: Claude Opus (điều phối). Người dùng: DSH (DeepSeek Flash). Người duyệt cuối: anh Long.
 
@@ -15,6 +15,7 @@ Người viết: Claude Opus (điều phối). Người dùng: DSH (DeepSeek Fla
 Sổ chỉ nhận video đúng phong cách **minimal một người nói**. Soi 1 lưới 12 khung đều cả video (khung i ở giây `(i+0,5)·độ_dài/12`; video > 60 s thì làm 2 lưới, 24 khung), trả lời 4 câu:
 1. Có **đúng một giọng nói chính** (độc thoại: người cầm mic/nói vào máy, **hoặc chỉ có giọng kể không lộ mặt** trên nền b-roll + đồ hoạ — vẫn tính đạt)? Hai người trở lên đối đáp, bàn phỏng vấn, mic podcast treo cần, khách mời nói xen → **không**.
 2. Cảnh đồ hoạ (nếu có) dùng **nền phẳng hoặc vân giấy** (trắng, đen, xanh dương), **một màu nhấn**, hình minh hoạ vân thô? Nền gradient phát sáng, neon, 3D bóng bẩy, nhiều màu rực → **không**. **Được phép** (vẫn đạt): quầng gradient xanh mềm làm nền; một ô chữ một màu sau từ khoá.
+   **Phép thử câu 2 (đếm, không cảm):** chỉ xét lớp **đồ hoạ dựng thêm** (chữ, hình, nền, biểu đồ), không xét footage quay thật. Đếm số cảnh có ít nhất 1 dấu hiệu: (a) **quầng sáng** trắng/màu toả quanh hình hay chữ trên nền tối (đèn rọi, cột biểu đồ phát sáng mép nhoè); (b) **kim loại phản chiếu** (chrome: vệt trắng gắt cạnh dải xám đậm trên cùng một vật); (c) **khối 3D** có bóng đổ/phối cảnh nghiêng (sao, chữ nổi, hộp xoay); (d) **neon**: viền/màn hình tím-hồng-xanh phát sáng trên nền tối. **≥ 2 cảnh** có dấu hiệu → `cau2=false`. **1 cảnh** → `phan_van` + hỏi M3 với tờ khung cảnh đó. Chớp chuyển cảnh light-leak < 0,3 s và quầng gradient xanh mềm làm nền (được phép ở trên) **không tính**. Ghi cảnh + dấu hiệu vào `ly_do`.
 3. Chữ phủ là **sans hoặc serif (nghiêng/đậm) gọn**, ít chữ, không hộp phụ đề karaoke nhiều màu? **Chữ viết tay / doodle bảng trắng** → không. **Sân khấu + slide thuyết trình** (nhiều dòng đều cỡ, gạch đầu dòng) → không. Nền kem có chữ viết tay không tính là "trắng giấy".
 4. Có ít nhất **2 cảnh không phải người nói** (b-roll, tranh, đường kẻ, minh hoạ, chữ…)?
 Ghi `phong_cach.json` = `{ "dat": true/false, "cau1".."cau4": true/false, "ly_do": "...", "khung": [mốc giây đã soi] }`.

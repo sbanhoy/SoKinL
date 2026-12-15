@@ -37,7 +37,7 @@ Ký hiệu: `S` = Mac `$WS/skills/minimal-talking-head` · `J` = thư mục vi�
 
 ## 1. Luật của xưởng (đứng trên mọi thông số)
 1. **Không tự đăng, không gửi ai.** Sản phẩm cuối là MP4 + báo cáo; anh xem, nghe, rồi tự đăng.
-2. **Tiếng (anh nghe và duyệt 26/11):** không tăng tốc giọng; **giữ hơi thở** trong khoảng nghỉ; **nhạc ~18 dB dưới giọng, đều**; SFX nghe được trên loa điện thoại.
+2. **Tiếng (anh nghe và duyệt 26/11):** không tăng tốc giọng; **giữ hơi thở** trong khoảng nghỉ; **nhạc ~18 dB dưới giọng, đều**; SFX nghe được trên loa điện thoại; **SFX theo nghĩa từng cảnh, không bộ mặc định: luật L6 ở `skill_knowledge/nhan-xet-tham-my-anh-long.md`** (anh 15/12).
 3. **Một miền ngôn ngữ mỗi video**; chữ trên màn hình theo đúng từ anh nói.
 4. **Asset chỉ lấy nguồn license rõ**; mỗi asset 1 dòng `J/SOURCES.md` (file · URL · license · tác giả · ngày). Content ID nhạc phải kiểm trước khi đăng.
 5. Logo/ảnh chụp thật của sản phẩm đang nói tới: được dùng (nguyên bản, ghi ngày chụp). **Không dựng giả giao diện app/ngân hàng thật.** Số trên hình phải là số anh nói (ghi "ví dụ minh hoạ" khi là ví dụ).

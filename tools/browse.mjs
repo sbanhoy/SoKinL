@@ -3,7 +3,7 @@
 //   node tools/browse.mjs <url> <out.png> [--w 1440] [--h 900] [--wait 3000] [--click "sel||sel2"] [--full] [--js "expr"]
 import fs from "node:fs";
 import path from "node:path";
-import puppeteer from "../hypit-lab/probe/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js";
+import puppeteer from "./browse-deps/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js";
 
 const [url, outArg] = process.argv.slice(2);
 const arg = (name, dflt = null) => {

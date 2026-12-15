@@ -50,3 +50,12 @@ Anh 07/12 (preset @hoanganh_thrive): «lấy đúng mã màu tác giả công b�
 - Nhãn rõ ràng in nhầm (chép từ thẻ khác, thẻ cùng khung vẫn khớp) thì dùng màu thật, ghi trường `nhan_in` (mã tác giả in) kèm ảnh kiểm chứng, và báo anh.
 - Vai màu của tác giả: A = nền, B = chữ, C = nhấn; gắn theo thứ tự tác giả nói, không theo vị trí thẻ.
 - **Phép thử:** chạy `work/2026-12-06-hoanganh-thrive/tools/kiem-nhan-in.py` (hoặc bản tương đương) và đối chiếu bảng đọc mắt. Số mã lệch nhãn phải bằng 0, trừ các dòng có `nhan_in` kèm ảnh kiểm chứng.
+
+## L6. Tiếng/SFX theo nghĩa từng cảnh, không dùng bộ mặc định (anh Long 15/12/2026)
+Anh duyệt âm thanh dựng thử Brooks v6-sfx nhưng nhận xét: «vẫn lựa chọn theo lối mòn an toàn». Gốc: bộ 8 SFX chung của `p4_sfx.py` + luật «mỗi điểm cắt 1 cú» là thứ model tự với tới (cùng loại lỗi L1 và L5; nguyên tắc chống mặc định lấy từ repo hallmark `github.com/nutlope/hallmark`: gọi tên cái mặc định, rồi chọn khác có lý do).
+- **Reel tác giả đã có nhạc** thì chỉ thêm SFX, không thêm nhạc nền (anh 15/12: «có nhạc nền rồi»). Kiểm bằng nền tiếng ở khoảng nghỉ trước khi sinh nhạc.
+- **Mỗi cue** trong `sfx_cues.json` có 3 trường: `cho` (mốc), `y_nghia` (cảnh/câu nói nào gọi tiếng này), `khac_mac_dinh` (một câu: cue mặc định của `p4_sfx` sẽ là gì, và vì sao cue này khác). Ưu tiên tiếng của vật trong cảnh hơn tiếng chung (whoosh, tick); cú ở điểm cắt phải gắn với nghĩa lời, cắt không mang nghĩa thì không cần cú.
+- **Khoảng lặng có chủ ý:** ít nhất 1 chỗ cắt SFX ở câu đỉnh (câu người xem phải nghe lời, không nghe hiệu ứng), ghi vào `khac_mac_dinh`.
+- Người duyệt tiếng khác người thiết kế cue (như L1).
+- **Phép thử (đo được):** (1) ≥ 50 % số cue có `khac_mac_dinh` không rỗng và khác chữ «mặc định»; (2) ≥ 1 khoảng lặng có chủ ý ≥ 0,3 s ở câu đỉnh, có trong cue; (3) không có 2 cue liền kề dùng cùng 1 mẫu tiếng; (4) bộ kiểm tiếng sẵn có (đỉnh thật ≤ −1,5 dBTP, −14 LUFS, cú nổi so với nền) vẫn đạt.
+- **Mức tin:** mới có 1 video (Brooks v6, `work/2026-12-12-brooks-thu/`, đề xuất của Pro PHIEU-PRO-07). Chưa chạy lần hai; ngưỡng 50 % là đề xuất của Pro, chưa hiệu chuẩn.

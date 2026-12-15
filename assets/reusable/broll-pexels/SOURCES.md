@@ -1,0 +1,5 @@
+- `public/b1-couple.mp4` · https://www.pexels.com/video/sad-husband-and-wife-sitting-apart-after-argument-5698823/ · Pexels License (free, không cần ghi công) · Alex Green · 2026-12-14
+- `public/b2-alone.mp4` · https://www.pexels.com/video/man-afraid-of-being-alone-8458662/ · Pexels License (free, không cần ghi công) · MART PRODUCTION · 2026-12-14
+- `public/mri.jpg` · https://commons.wikimedia.org/wiki/File:MRI_Brain_T1_Sag_(4).jpg · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0) · 511KeV (Wikimedia Commons) · 2026-12-14
+- `public/b3-eyeroll.mp4` · https://www.pexels.com/video/a-woman-rolling-her-eyes-8724215/ · Pexels License (free, không cần ghi công) · Tima Miroshnichenko · 2026-12-15
+- `public/b4-hatred.mp4` · https://www.pexels.com/video/man-and-woman-having-an-argument-7640672/ · Pexels License (free, không cần ghi công) · Yan Krukau · 2026-12-15

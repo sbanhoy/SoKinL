@@ -26,22 +26,57 @@ inner = {}
 for g in plan["gaps"]:
     if g["kind"] == "trong":
         inner.setdefault(g["piece"], []).append(g["len"])
+def tim_khe(i):
+    """Khe ngay sau tu i: (key, old, ranh_manh). Khop t1 cua tu voi o_e gan nhat cua dao (p1f bam khung 10 ms -> dung sai 15 ms)."""
+    st, p = [c for c in cum if c[0] <= i][-1]
+    sp_ = p["speech"]
+    t1 = words[i]["t1"] / 1000.0
+    t0n = words[i + 1]["t0"] / 1000.0 if i + 1 < len(words) else 1e9
+    # dao chua duoi tu i (p1f bam duoi tu vao khung co tieng cuoi -> t1 co the som hon o_e toi vai tram ms);
+    # tu i phai la tu CUOI cua dao: tu sau bat dau tu o_e tro di
+    c_ = [q for q in range(len(sp_)) if sp_[q][2] - 0.02 <= t1 <= sp_[q][3] + 0.015 and t0n >= sp_[q][3] - 0.015]
+    if not c_:
+        return None
+    j = c_[-1]
+    if j == len(sp_) - 1:                      # tu cuoi manh: khe ranh manh "A>B"
+        ip = plan["pieces"].index(p)
+        if ip + 1 >= len(plan["pieces"]):
+            return None
+        key = "%s>%s" % (p["id"], plan["pieces"][ip + 1]["id"])
+        return key, [g["len"] for g in plan["gaps"] if g["piece"] == key][0], True
+    return "%s:%d" % (p["id"], j), inner[p["id"]][j], False
+
+
+# N6: ngap ngung giua ve > 430 ms -> rut (khong bao gio noi)
 for g in giua:
     if g["nghi"] <= 430:
         continue
     i = g["i"]
-    st, p = [c for c in cum if c[0] <= i][-1]
-    for j, (ss, se, os_, oe) in enumerate(p["speech"][:-1]):
-        if abs(words[i]["t1"] / 1000.0 - oe) < 0.003:
-            key = "%s:%d" % (p["id"], j)
-            old = inner[p["id"]][j]
-            # 30/11: san 0,25 s (Rule Book bo sung luot 2, luat 13; DSH chi ra, cu 0,10) — nhung KHONG BAO GIO noi khe da ngan hon san
-            # (luot 3: khe 0,17 bi noi len 0,25 > khoang lang that cua nguon -> p1d chong doan, p1e "khung nguon khong tien dan")
-            adj[key] = min(old, max(0.25, round(old - (g["nghi"] - 400) / 1000.0, 3)))
-            print("N6", words[i]["w"], g["nghi"], key, old, "->", adj[key])
-            break
-    else:
+    k_ = tim_khe(i)
+    if not k_:
         print("N6 khong anh xa duoc", words[i]["w"], g["nghi"])
+        continue
+    key, old, _ = k_
+    # 30/11: san 0,25 s; KHONG BAO GIO noi khe da ngan hon san (luot 3: noi khe trong manh -> p1e "khung nguon khong tien dan")
+    adj[key] = min(old, max(0.25, round(old - (g["nghi"] - 400) / 1000.0, 3)))
+    print("N6", words[i]["w"], g["nghi"], key, old, "->", adj[key])
+# N1/N2: cho khai trong luat nhip (ranh manh) truot dai -> dua ve giua dai. Chi khe RANH MANH duoc noi (p1d dung khe tu duoi/dau tieng + lang co san);
+# khe trong manh chi duoc rut.
+for r in R:
+    if r.get("ok", True):
+        continue
+    i = r["i"]
+    k_ = tim_khe(i)
+    if not k_:
+        print("N1/N2 khong anh xa duoc", r.get("id"), words[i]["w"], r["nghi"])
+        continue
+    key, old, ranh = k_
+    mid = (r["ms"][0] + r["ms"][1]) / 2.0
+    new = round(max(0.05, old + (mid - r["nghi"]) / 1000.0), 3)
+    if not ranh:
+        new = min(old, new)
+    adj[key] = new
+    print("N1/N2", r.get("id"), words[i]["w"], round(r["nghi"]), key, old, "->", new)
 for k, v in (("W9>C1", 0.30), ("W1>W2", 0.40), ("EX7:5", 0.15)):
     if "--manual" in sys.argv:
         adj[k] = v

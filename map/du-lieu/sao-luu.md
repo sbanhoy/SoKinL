@@ -44,7 +44,7 @@ Bản sao lưu nào cũng phải loại RM khi ra khỏi máy. Xem vùng cấm �
 - Giám sát mount: Drive rơi thì báo đỏ (chưa làm).
 
 ## Git
-- Repo: `$WS`, nhánh `feat/ds-tao-anh`. Remote `origin` (https, không đẩy được qua SSH) và `origin-ssh` (`git@github.com:sbanhoy/content-creater.git`, Private).
+- Repo: `$WS`, nhánh `main` (từ 15/12/2026, bỏ `feat/ds-tao-anh`). Remote `origin` (https, không đẩy được qua SSH) và `origin-ssh` (`git@github.com:sbanhoy/content-creater.git`, Private).
 - Tag `pre-reorg-20261125` → `52569ee`. Tag **chưa đẩy** (`git ls-remote --tags origin-ssh` không thấy).
 - Đã đẩy 25/11: nhánh tới `f2696de` (33 commit, quét khoá sạch). HEAD hiện `ce33aee` (25/11 20:38). Phần mới hơn `f2696de` chưa xác minh đã đẩy.
 - Lệnh đẩy:

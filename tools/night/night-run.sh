@@ -59,6 +59,11 @@ esac
 [ -d "$QUEUE" ] || { echo "night-run: không có thư mục hàng đợi $QUEUE" >&2; exit 2; }
 cd "$ROOT" || exit 2
 
+# Tinh gọn 2.3 (anh Long duyệt 15/12/2026): đếm rác 1 dòng mỗi tối, chỉ với hàng đợi thật (bộ kiểm dùng fixture thì bỏ qua).
+if [ "$DRY" = 0 ] && [ "$QUEUE" = "$ROOT/.agents/night-queue" ] && [ -f "$ROOT/tools/rac/dem_rac.py" ]; then
+  python3 "$ROOT/tools/rac/dem_rac.py" --root "$ROOT" --tg || true
+fi
+
 # Giá trị đầu tiên của một khoá trong khối <!-- meta --> của task.
 meta_val() {
   sed -n '/<!-- meta/,/-->/p' "$1" 2>/dev/null | grep -m1 "^$2=" | cut -d= -f2- | tr -d '[:space:]'

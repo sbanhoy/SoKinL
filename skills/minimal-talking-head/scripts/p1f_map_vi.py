@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """PHASE 1.1b (luot 2) - work/transcript_ms.json + work/cut_log.json.
 Chu = text tung piece (tach khoang trang, giu dau cau dinh chu). Moc nguon: gioi (difflib) voi tu whisper trong cutplan["pieces"][].tokens
 (p1d_auto.py da lam). Doi moc nguon -> moc ra qua cutplan; tu o dau/cuoi moi dao tieng bam dung moc dao (hinh va khoang nghi);
@@ -27,6 +27,33 @@ def env_db(y):
     return 10 * np.log10(np.maximum((cs[i + WIN] - cs[i]) / WIN, 1e-12))
 
 
+
+def onset_thr(y, e):
+    """Nguong tieng vao = min(nen p5 + 20, muc giong - 12) dB, TRUNG cach do cua N7 (checks/nghe-nhip.py, 30/11).
+    15/12 (v6): p1f dung p5+20 con N7 dung min(...) -> «hien» @25,37 s lech 170 ms. Muc giong = trung vi env o khung VAD >= 0,5."""
+    floor = float(np.percentile(e, 5))
+    thr = floor + 20.0
+    try:
+        from faster_whisper.vad import get_vad_model
+        x = y.astype(np.float32)
+        x = x * min(8.0, 0.7 / (np.max(np.abs(x)) + 1e-9))
+        x = np.pad(x, (0, (512 - len(x) % 512) % 512))
+        vad = get_vad_model()
+        try:
+            p = vad(x)
+        except Exception:
+            p = vad(x.reshape(1, -1))
+        p = np.asarray(p, dtype=np.float64).reshape(-1)
+        k = np.clip(((np.arange(len(e)) * HOP / SR16 + 0.010) * SR16 / 512).astype(int), 0, len(p) - 1)
+        sp = e[p[k] >= 0.5]
+        if len(sp):
+            speech = float(np.percentile(sp, 50))
+            log("tieng vao: nen %.1f, giong %.1f, nguong min(%.1f, %.1f) dB" % (floor, speech, thr, speech - 12.0))
+            thr = min(thr, speech - 12.0)
+    except Exception as ex:
+        log("CANH BAO: khong chay duoc VAD (%s), nguong tieng vao = nen + 20 dB" % ex)
+    return thr
+
 def main():
     plan = jload(TMP / "cutplan.json")
     segs_all = plan["segments"]
@@ -40,6 +67,17 @@ def main():
         s = c[-1] if first else c[0]
         return s["out_s"] + float(np.clip(ts, s["src_s"], s["src_e"])) - s["src_s"]
 
+    # tieng ra (doc truoc de chia chu theo khung CO TIENG that trong dao)
+    wav = WORK / "preprocessed_9x16.mp4"
+    y = pcm16(wav) if wav.exists() else np.zeros(0)
+    if len(y) < SR16 * 10 or abs(len(y) / SR16 - plan["out_duration"]) > 0.5:      # mp4 chua dung xong -> dung wav (chi de thu)
+        log("CANH BAO: dung dialogue_out.wav thay cho mp4 (chi de thu)")
+        y = pcm16(TMP / "dialogue_out.wav")
+    # khung 10 ms co tieng: nguong tuong doi max(p15+8, p90-22) dB (mot dao p1d chua nhieu cum am tiet xen lang 100-300 ms)
+    F10 = SR16 // 100
+    nf = len(y) // F10
+    db10 = 10 * np.log10(np.maximum((y[:nf * F10].reshape(nf, F10) ** 2).mean(1), 1e-12)) if nf else np.zeros(0)
+    v10 = db10 > max(np.percentile(db10, 15) + 8, np.percentile(db10, 90) - 22) if nf else np.zeros(0, bool)
     words = []
     for pc in plan["pieces"]:
         tk = pc["tokens"]
@@ -72,19 +110,21 @@ def main():
                 continue
             wts = np.array([len(tk[i]["w"].rstrip(".,?!;:")) + 2.0 for i in idx])
             cum = os_ + (oe - os_) * np.concatenate([[0.0], np.cumsum(wts)]) / wts.sum()
-            for q, i in enumerate(idx):
-                res[i] = (float(cum[q]), float(cum[q + 1]))
+            vf = [f for f in range(int(os_ * 100), min(nf, int(np.ceil(oe * 100)))) if v10[f]]
+            if len(vf) >= 3 * len(idx):          # du khung co tieng: chia THOI GIAN CO TIENG theo ti le ky tu, bo khoang lang giua cum
+                c = np.concatenate([[0.0], np.cumsum(wts)]) / wts.sum() * len(vf)
+                for q, i in enumerate(idx):
+                    a_ = min(int(round(c[q])), len(vf) - 1); b_ = max(a_ + 1, int(round(c[q + 1])))
+                    res[i] = (vf[a_] / 100.0, vf[min(b_, len(vf)) - 1] / 100.0 + 0.01)
+            else:                                # dao qua it tieng: giu cach chia cu
+                for q, i in enumerate(idx):
+                    res[i] = (float(cum[q]), float(cum[q + 1]))
         for i, t_ in enumerate(tk):
             a, b = res[i]
             words.append({"w": t_["w"], "t0": a, "t1": b, "spk": "long", "piece": pc["id"]})
     # ---- t0 = luc tieng vao that sau khoang lang >= 120 ms (do tren file tieng ra) ----
-    wav = WORK / "preprocessed_9x16.mp4"
-    y = pcm16(wav) if wav.exists() else np.zeros(0)
-    if len(y) < SR16 * 10 or abs(len(y) / SR16 - plan["out_duration"]) > 0.5:      # mp4 chua dung xong -> dung wav (chi de thu)
-        log("CANH BAO: dung dialogue_out.wav thay cho mp4 (chi de thu)")
-        y = pcm16(TMP / "dialogue_out.wav")
     e = env_db(y)
-    thr = float(np.percentile(e, 5)) + 20.0
+    thr = onset_thr(y, e)
     m = e < thr
     k, adj = 0, []
     while k < len(m):
@@ -100,8 +140,10 @@ def main():
                     if abs(words[wi]["t0"] - on) <= 0.35:
                         adj.append((words[wi]["w"], round(words[wi]["t0"] - on, 3), round(on, 3)))
                         words[wi]["t0"] = on
-                        if wi > 0 and words[wi - 1]["t1"] > on:
-                            words[wi - 1]["t1"] = max(words[wi - 1]["t0"] + 0.02, on)
+                        # 15/12: chu truoc ket thuc o DAU khoang lang (khong om khoang lang vao duoi chu: N1 do cua so theo t1)
+                        sil = k * HOP / SR16 + 0.010
+                        if wi > 0 and words[wi - 1]["t1"] > sil:
+                            words[wi - 1]["t1"] = max(words[wi - 1]["t0"] + 0.02, min(sil, on))
                         if words[wi]["t1"] <= on:
                             words[wi]["t1"] = on + 0.04
             k = j + 1

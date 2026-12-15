@@ -7,7 +7,7 @@ chu_so_huu: claude-chi-huy
 
 # Cấu trúc $WS (Mac)
 
-`$WS` = `/Users/luongthanhvanlong/VScode/Content Creater`. Git nhánh `feat/ds-tao-anh`. Gốc có ~88 mục. Đọc [[00-bat-dau]] trước.
+`$WS` = `/Users/luongthanhvanlong/VScode/Content Creater`. Git nhánh `main` (từ 15/12/2026). Gốc có ~88 mục. Đọc [[00-bat-dau]] trước.
 
 Luật chung: chỉ ghi vào `write_scope` của task. Ghi thư mục nào thì `bash tools/scope-claim.sh claim <thư-mục> "<việc>"` trước. Luật nằm ở `$WS/AGENTS.md` (v3), không chép lại ở đây.
 

@@ -14,6 +14,8 @@ PROMPT = ("Thẻ tín dụng, sao kê, chốt sao kê, dư nợ, thanh toán t�
 _PF = L / "work" / "p1" / "asr_prompt.txt"
 if _PF.exists():
     PROMPT = _PF.read_text(encoding="utf-8").strip()
+else:   # 15/12: khong roi ve tu vung the tin dung cua video cu (vid1214 da chay nham)
+    sys.exit("THIEU %s: ghi ten rieng/so/thuat ngu cua video nay (1 dong, khong chep ca cau)" % _PF)
 
 
 def main():

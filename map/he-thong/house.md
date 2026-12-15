@@ -1,6 +1,6 @@
 ---
 loai: he-thong
-cap_nhat: 2026-11-27
+cap_nhat: 2026-12-15
 nguon: PlistBuddy và lsof trên Mac 25/11; ls sokinl-house/ và sokinl-house/server/; sokinl-house/README-V3.3-OPERATIONS.md; BAN_DO/10_sokinl-house.md; kiểm kê mac-org 24/11. KHÔNG đọc nội dung rm-bridge, rm-sync, data/company
 chu_so_huu: Claude PC; vùng RM: anh Long
 ---
@@ -39,7 +39,8 @@ Xem thêm [[dich-vu]], [[tong-quan-may]], [[su-co-thuong-gap]].
 
 ## Bot Telegram
 - Bot `@DSH_KimMinSo_bot` (mã `server/telegram.mjs`). Token nằm trong cấu hình: cấm đọc.
-- Lệnh: `/duyet`, `/baocao`, `/viec`, `/status`, `/suckhoe`, `/site [domain]`, `/thitruong`, `/tep`, `/dung`, `/chay`, `/huy <id>`.
+- Lệnh: `/duyet`, `/baocao`, `/viec`, `/status`, `/suckhoe`, `/site [domain]`, `/thitruong`, `/tep`, `/dung`, `/chay`, `/huy <id>`, `/pro <việc>`, `/gem <việc>`.
+- `/pro` `/gem` (kế hoạch 1a, anh duyệt 15/12/2026): chỉ chat của anh; ghi phiếu NHÁP `.agents/inbox/tg-nhap/NHAP-{PRO,GEM}-<ngày>-<giờ UTC>-<4 ký tự>.md` (lời anh rào trong khối code, tối đa 3000 ký tự, `trang_thai: cho-chi-huy-soat`); chỉ huy soát rồi mới viết `PHIEU-PRO-*`/`PHIEU-GEM-*` thật. Mã `server/stop-cmds.mjs`, test `test/telegram-nhap-cmds.test.mjs`; listener dự phòng hiểu cùng lệnh.
 - Lệnh `/dung` `/chay` `/huy <id>` nằm trong House (anh chọn 27/11): `/dung` tạo `.agents/STOP`, `/chay` gỡ STOP, `/huy <id>` ghi phiếu huỷ đăng ở `.agents/state/publish-cancel/<id>.json`. `/huy` trơn vẫn huỷ bản nháp gần nhất như cũ. Mã: `server/stop-cmds.mjs`.
 - `server.log` có khoảng 390 dòng `Polling Error` (kiểm kê 24/11). Nguyên nhân chưa xác minh.
 - 429 từ Telegram vô hại, chờ, đừng spam báo cáo.

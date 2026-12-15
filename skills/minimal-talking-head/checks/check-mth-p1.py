@@ -138,8 +138,13 @@ def env_db(x, sr, win_ms=20.0, hop_ms=5.0):
     return 10 * np.log10(np.maximum(ms, 1e-12)), hop / sr
 
 
+NUMVI = {"0": "không", "1": "một", "2": "hai", "3": "ba", "4": "bốn", "5": "năm", "6": "sáu",
+         "7": "bảy", "8": "tám", "9": "chín", "10": "mười"}   # cung mot tu, hai cach viet (15/12)
+
+
 def norm(w):
-    return re.sub(r"[^\w%]", "", str(w).lower())
+    w = re.sub(r"[^\w%]", "", str(w).lower())
+    return NUMVI.get(w, w)
 
 
 # ---------------- T1 ----------------
@@ -252,7 +257,10 @@ else:
             pass
         y16 = read_pcm(MAIN, 16000).astype("float32")
         model = WhisperModel(a.asr_model, device="cpu", compute_type="int8")
-        segs, _ = model.transcribe(y16, language=lang, beam_size=5, vad_filter=False)
+        pf = os.path.join(WORK, "p1", "asr_prompt.txt")   # CHI ten rieng/thuat ngu cua kich ban, khong chep ca cau (15/12)
+        vp = open(pf, encoding="utf-8").read().strip() if os.path.exists(pf) else None
+        print("INFO T5 tu vung ASR: %s" % (vp or "khong"))
+        segs, _ = model.transcribe(y16, language=lang, beam_size=5, vad_filter=False, initial_prompt=vp)
         hyp = [norm(t) for s in segs for t in s.text.split() if norm(t)]
         ref = [norm(w["w"]) for w in words if norm(w["w"])]
         sm = difflib.SequenceMatcher(a=ref, b=hyp, autojunk=False)

@@ -32,7 +32,7 @@ ssh luongthanhvanlong@100.108.187.23 "<lệnh ngắn>"
 ## Thư mục gốc trên Mac
 | Biến / đường dẫn | Là gì |
 |---|---|
-| `$WS` = `/Users/luongthanhvanlong/VScode/Content Creater` | Workspace chính, repo git `sbanhoy/content-creater` (Private). Nhánh hiện tại `feat/ds-tao-anh` |
+| `$WS` = `/Users/luongthanhvanlong/VScode/Content Creater` | Workspace chính, repo git `sbanhoy/content-creater` (Private). Nhánh hiện tại `main` (từ 15/12/2026) |
 | `$WS/AGENTS.md`, `$WS/.agents/PROTOCOL.md`, `$WS/.agents/result.schema.json` | Luật v3 (AGENTS.md đã áp 25/11, commit `766f746`). Nguồn sự thật cho luật, giao việc, RESULT |
 | `$WS/.agents/MODEL-ROUTING.md` | Chỉ nói về model của DSH. Bảng role đổi 06/11 (mọi role = deepseek-v4.1-flash); còn chữ cũ (beam:free, Flow 4318, `cc-task`), đối chiếu 26/11. Xem [[dsh-tho]] |
 | `$WS/sokinl-ai/` | Studio (cổng 4317). Xem [[studio]] |

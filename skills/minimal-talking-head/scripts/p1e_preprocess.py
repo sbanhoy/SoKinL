@@ -78,6 +78,8 @@ def main():
     NS = len(F)
     assert NS == len(PTS), "so khung face (%d) != so PTS (%d)" % (NS, len(PTS))
     S0 = H / sh                                   # phong toi thieu (lap day chieu cao): 1,7778
+    if W / S0 >= sw - 1:                          # nguon da 9:16 (doc): cat rong = ca be ngang nguon, khong pan duoc (15/12, vid1214 T6 H1 63,7%)
+        S0 *= float(os.environ.get("P1E_S_MIN_PAN", "1.10"))   # chua cho pan ngang; 1,10 -> |x-540|<=30 o 99,3% (do vid1214)
 
     def arr(key, j=None):
         return np.array([(f[key][j] if j is not None else f[key]) if key in f else np.nan for f in F], float)

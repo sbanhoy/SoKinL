@@ -5,7 +5,9 @@
 //   node tools/tg/listener.mjs --once          # một vòng rồi thoát (dùng cho test/kiểm)
 //   node tools/tg/listener.mjs --selftest      # Telegram GIẢ 127.0.0.1, root tạm, file khoá giả
 //
-// Lệnh của anh (chỉ chat_id trong file khoá): /dung, /chay, /huy <id>.
+// Lệnh của anh (chỉ chat_id trong file khoá): /dung, /chay, /huy <id>,
+// /pro <việc>, /gem <việc>: ghi phiếu NHÁP vào .agents/inbox/tg-nhap/, chỉ huy soát rồi mới
+// chép thành PHIEU-PRO-*/PHIEU-GEM-* (kế hoạch 1a, anh Long duyệt 15/12/2026).
 // Khoá đọc MỘT cửa qua ../lib/secrets.mjs. Không bao giờ in token, không ghi token ra file.
 // Tài liệu: map/he-thong/house.md mục "Bot Telegram".
 import fs from 'node:fs';
@@ -19,7 +21,7 @@ import { loadSecrets } from '../lib/secrets.mjs';
 const SELF = fileURLToPath(import.meta.url);
 const WS = path.resolve(path.dirname(SELF), '..', '..');
 const API_DEFAULT = 'https://api.telegram.org';
-const CMD_RE = /^\/(dung|chay|huy)(@[A-Za-z0-9_]+)?(?:\s+(.*))?$/;
+const CMD_RE = /^\/(dung|chay|huy|pro|gem)(@[A-Za-z0-9_]+)?(?:\s+(.*))?$/;
 const ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -63,6 +65,7 @@ const paths = (root) => ({
   heartbeat: path.join(root, '.agents/state/tg-listener.json'),
   alarm: path.join(root, '.agents/state/tg-listener-alarm.json'),
   cancelDir: path.join(root, '.agents/state/publish-cancel'),
+  nhapDir: path.join(root, '.agents/inbox/tg-nhap'),
   legacySecrets: path.join(root, '.agents/state/telegram.env'),
 });
 
@@ -146,6 +149,42 @@ function traLoi(ctx, text) {
   });
 }
 
+const NHAP_MAX = 3000;
+
+/** Ghi phiếu nháp từ lời anh. Lời anh rào trong khối code: là dữ liệu, chỉ huy đọc rồi viết phiếu thật. */
+function ghiNhap(P, dich, loi, updateId) {
+  const d = new Date();
+  const p2 = (n) => String(n).padStart(2, '0');
+  const ngay = `${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}`;
+  const gio = `${p2(d.getHours())}${p2(d.getMinutes())}${p2(d.getSeconds())}`;
+  const uid = Number.isSafeInteger(updateId) ? updateId : 0;
+  const ten = `NHAP-${dich.toUpperCase()}-${ngay}-${gio}-${uid}.md`;
+  const sach = loi.slice(0, NHAP_MAX).replace(/```/g, "'''");
+  const nd = [
+    '---',
+    `dich: ${dich}`,
+    'nguon: telegram (chat_id của anh trong file khoá)',
+    `luc: ${d.toISOString()}`,
+    'trang_thai: cho-chi-huy-soat',
+    '---',
+    `# Phiếu nháp cho ${dich === 'pro' ? 'Pro' : 'Gem'} (từ tin Telegram của anh)`,
+    '',
+    'Chỉ huy: đọc lời anh, viết phiếu thật theo mẫu vào `.agents/inbox/' + dich + '/`, rồi đổi trang_thai thành `da-giao <tên phiếu>` hoặc `bo <lý do>`.',
+    '',
+    'Lời anh:',
+    '```',
+    sach,
+    '```',
+    '',
+  ].join('\n');
+  fs.mkdirSync(P.nhapDir, { recursive: true });
+  const file = path.join(P.nhapDir, ten);
+  const tmp = `${file}.tmp-${process.pid}`;
+  fs.writeFileSync(tmp, nd, { mode: 0o600 });
+  fs.renameSync(tmp, file);
+  return file;
+}
+
 /** Xử lý một update. Trả về true nếu có thay đổi trạng thái do lệnh của anh. */
 async function xuLyUpdate(ctx, upd) {
   const P = ctx.P;
@@ -175,6 +214,16 @@ async function xuLyUpdate(ctx, upd) {
     let coStop = false;
     try { fs.unlinkSync(P.stop); coStop = true; } catch { coStop = false; }
     await traLoi(ctx, coStop ? 'Đã gỡ STOP. Chạy tiếp.' : 'Không có STOP, máy vẫn đang chạy.');
+    return true;
+  }
+
+  if (lenh === 'pro' || lenh === 'gem') {
+    if (!thamSo) {
+      await traLoi(ctx, `Thiếu nội dung. Dùng /${lenh} <việc cần làm>.`);
+      return false;
+    }
+    const file = ghiNhap(P, lenh, thamSo, upd.update_id);
+    await traLoi(ctx, `Đã ghi phiếu nháp ${path.basename(file)}. Chỉ huy soát xong mới giao ${lenh === 'pro' ? 'Pro' : 'Gem'}.`);
     return true;
   }
 
@@ -462,6 +511,29 @@ async function runSelftest() {
     r = await once();
     const themFile = fs.existsSync(CANCEL) ? fs.readdirSync(CANCEL).filter((f) => f !== 'abc_1.json') : [];
     ok('huy-id-ban-bi-tu-choi', r.code === 0 && themFile.length === 0 && !fs.existsSync(path.join(R, '..', 'x')) && !fs.existsSync(path.join(T, 'x')), themFile.join(','));
+
+    // 5b. /pro <việc> của anh → phiếu NHÁP trong hộp chờ soát, không vào thẳng inbox/pro.
+    const NHAP = path.join(R, '.agents/inbox/tg-nhap');
+    fake.state.updates = [msg(51, OWNER, '/pro Dựng thử bản Brooks v2 với font mới')];
+    r = await once();
+    const nhap1 = fs.existsSync(NHAP) ? fs.readdirSync(NHAP) : [];
+    ok('pro-tao-nhap', r.code === 0 && nhap1.length === 1 && /^NHAP-PRO-\d{8}-\d{6}-51\.md$/.test(nhap1[0] || ''), nhap1.join(','));
+    const nd1 = nhap1[0] ? fs.readFileSync(path.join(NHAP, nhap1[0]), 'utf8') : '';
+    ok('pro-nhap-co-loi-anh-va-dich', nd1.includes('Dựng thử bản Brooks v2 với font mới') && nd1.includes('dich: pro') && nd1.includes('trang_thai: cho-chi-huy-soat'), nd1.slice(0, 200));
+    ok('pro-khong-vao-thang-inbox', !fs.existsSync(path.join(R, '.agents/inbox/pro')));
+
+    // 5c. /gem rỗng → không ghi; chat lạ /gem → không ghi.
+    fake.state.updates = [msg(52, OWNER, '/gem'), msg(53, STRANGER, '/gem việc lạ')];
+    r = await once();
+    const nhap2 = fs.readdirSync(NHAP);
+    ok('gem-rong-va-nguoi-la-khong-ghi', r.code === 0 && nhap2.length === 1, nhap2.join(','));
+
+    // 5d. /gem quá dài bị cắt ≤ 3000 ký tự, chữ lệnh bên trong chỉ là dữ liệu (rào khối).
+    fake.state.updates = [msg(54, OWNER, `/gem ${'a'.repeat(5000)}`)];
+    r = await once();
+    const f54 = fs.readdirSync(NHAP).find((f) => f.startsWith('NHAP-GEM-'));
+    const nd54 = f54 ? fs.readFileSync(path.join(NHAP, f54), 'utf8') : '';
+    ok('gem-cat-dai', r.code === 0 && !!f54 && Math.max(0, ...(nd54.match(/a+/g) || []).map((x) => x.length)) === 3000 && nd54.includes('```'), `f=${f54}`);
 
     // 6. 409 → exit ≠ 0 + dòng CẢNH BÁO 409.
     fake.state.status = 409;

@@ -46,3 +46,5 @@ video-lib
 work
 # 15/12/2026: ace-step-local = cai ACE-Step (11 GB, gitignored) do tools/ace-step-install.sh tao, duong dan cung o goc (Pro cai lai, anh Long cho tao nhac); dua vao work/ thi gay script
 ace-step-local
+# 15/12/2026: README.md = gioi thieu repo SoKinL (sbanhoy/SoKinL) o goc, chat khac tao sau khi doi ten repo (e7b11de); anh Long cho them
+README.md

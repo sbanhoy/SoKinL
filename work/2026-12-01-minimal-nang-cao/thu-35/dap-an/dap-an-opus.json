@@ -1,0 +1,303 @@
+{
+ "video": "yt_l8ekgnw4_E0",
+ "nguoi_chot": "Claude Opus (chi huy) 15/12/2026, soi to khung 2 khung/giay + khung quanh moi diem cat",
+ "huong_dan": "3.5",
+ "phong_cach": {
+  "dat": true,
+  "ghi_chu": "1 giong (Brooks); do hoa nen xanh/trang phang; chop light-leak hong chi la chuyen canh"
+ },
+ "chop_chuyen_canh": [
+  [
+   2.87,
+   3.0
+  ],
+  [
+   6.63,
+   6.87
+  ],
+  [
+   16.33,
+   16.47
+  ],
+  [
+   55.0,
+   55.07
+  ]
+ ],
+ "luat_cham": {
+  "khop_canh": "theo thoi gian, giao >= 50% canh dap an",
+  "chop": "chop <0,3 s gop vao canh ke hoac nhan khac deu dung",
+  "canh_kho": {
+   "11": "minh-hoa-giua; broll-chu = sai nhung chap nhan neu co phan_van",
+   "21": "chu-thuan; cau-trich = SAI (khong ngoac kep); vat-chu chap nhan neu co phan_van",
+   "23-28": "chuoi_nhanh true, 6 manh broll-chu; gop thanh 1 = sai",
+   "6-7,12-13,18-19,29-30": "cat goc may cung nguoi noi = 2 canh a-roll-chu; gop = loi nhe"
+  }
+ },
+ "canh": [
+  {
+   "canh": 1,
+   "bat_dau": 0.0,
+   "ket_thuc": 1.0,
+   "loai": "tranh-chu",
+   "chuoi_nhanh": false,
+   "mo_ta": "tranh Van Gogh, \"You need to be bored.\""
+  },
+  {
+   "canh": 2,
+   "bat_dau": 1.0,
+   "ket_thuc": 2.87,
+   "loai": "broll-chu",
+   "chuoi_nhanh": false,
+   "mo_ta": "co gai ben cua so, \"You will have less meaning and\""
+  },
+  {
+   "canh": 3,
+   "bat_dau": 3.0,
+   "ket_thuc": 5.67,
+   "loai": "a-roll-chu",
+   "chuoi_nhanh": false,
+   "mo_ta": "\"you will be depressed, if you never are bored.\""
+  },
+  {
+   "canh": 4,
+   "bat_dau": 5.67,
+   "ket_thuc": 6.63,
+   "loai": "chu-thuan",
+   "chuoi_nhanh": false,
+   "mo_ta": "nen xanh duong, \"I mean, it couldn't be clearer.\""
+  },
+  {
+   "canh": 5,
+   "bat_dau": 6.87,
+   "ket_thuc": 10.07,
+   "loai": "a-roll-chu",
+   "chuoi_nhanh": false,
+   "mo_ta": "rong, \"Let me give you the good side of boredom\""
+  },
+  {
+   "canh": 6,
+   "bat_dau": 10.07,
+   "ket_thuc": 11.33,
+   "loai": "a-roll-chu",
+   "chuoi_nhanh": false,
+   "mo_ta": "can hon (cat goc may), \"In general. Boredom\""
+  },
+  {
+   "canh": 7,
+   "bat_dau": 11.33,
+   "ket_thuc": 14.27,
+   "loai": "broll-chu",
+   "chuoi_nhanh": false,
+   "mo_ta": "nguoi dan ong ben giuong, \"is a tendency for us to not be occupied\""
+  },
+  {
+   "canh": 8,
+   "bat_dau": 14.27,
+   "ket_thuc": 14.97,
+   "loai": "broll-chu",
+   "chuoi_nhanh": false,
+   "mo_ta": "mat nam ao xam, \"otherwise\""
+  },
+  {
+   "canh": 9,
+   "bat_dau": 14.97,
+   "ket_thuc": 16.33,
+   "loai": "broll-chu",
+   "chuoi_nhanh": false,
+   "mo_ta": "co gai nam goi, \"otherwise cognitively,\""
+  },
+  {
+   "canh": 10,
+   "bat_dau": 16.47,
+   "ket_thuc": 22.03,
+   "loai": "a-roll-chu",
+   "chuoi_nhanh": false,
+   "mo_ta": "tay khua, \"...brain called default mode network.\""
+  },
+  {
+   "canh": 11,
+   "bat_dau": 22.03,
+   "ket_thuc": 24.93,
+   "loai": "minh-hoa-giua",
+   "chuoi_nhanh": false,
+   "mo_ta": "bong den dau nguoi bitmap + day than kinh do tren nen do, \"The default network... in your brain\""
+  },
+  {
+   "canh": 12,
+   "bat_dau": 24.93,
+   "ket_thuc": 28.7,
+   "loai": "a-roll-chu",
+   "chuoi_nhanh": false,
+   "mo_ta": "can, \"switches on when you have nothing else to think about.\""
+  },
+  {
+   "canh": 13,
+   "bat_dau": 28.7,
+   "ket_thuc": 32.47,
+   "loai": "a-roll-chu",
+   "chuoi_nhanh": false,
+   "mo_ta": "rong, \"We don't like it. My colleague in the psychology department here at Harvard,\""
+  },
+  {
+   "canh": 14,
+   "bat_dau": 32.47,
+   "ket_thuc": 33.37,
+   "loai": "broll-chu",
+   "chuoi_nhanh": false,
+   "mo_ta": "Dan Gilbert tren san khau, o chu xanh \"Dan Gilbert,\""
+  },
+  {
+   "canh": 15,
+   "bat_dau": 33.37,
+   "ket_thuc": 34.63,
+   "loai": "broll-chu",
+   "chuoi_nhanh": false,
+   "mo_ta": "Dan Gilbert san khau nen xanh la, \"he did experiments\""
+  },
+  {
+   "canh": 16,
+   "bat_dau": 34.63,
+   "ket_thuc": 37.6,
+   "loai": "a-roll-chu",
+   "chuoi_nhanh": false,
+   "mo_ta": "\"where people ... to sit in a room for 15 minutes\""
+  },
+  {
+   "canh": 17,
+   "bat_dau": 37.6,
+   "ket_thuc": 40.77,
+   "loai": "broll-chu",
+   "chuoi_nhanh": false,
+   "mo_ta": "phong trang, nguoi ao trang (may lia lien), \"with instructions absolutely nothing in the room\""
+  },
+  {
+   "canh": 18,
+   "bat_dau": 40.77,
+   "ket_thuc": 42.4,
+   "loai": "a-roll-chu",
+   "chuoi_nhanh": false,
+   "mo_ta": "\"to do except\""
+  },
+  {
+   "canh": 19,
+   "bat_dau": 42.4,
+   "ket_thuc": 48.2,
+   "loai": "a-roll-chu",
+   "chuoi_nhanh": false,
+   "mo_ta": "can, \"there was a button ... painful electric shock.\""
+  },
+  {
+   "canh": 20,
+   "bat_dau": 48.2,
+   "ket_thuc": 50.4,
+   "loai": "chu-thuan",
+   "chuoi_nhanh": false,
+   "mo_ta": "nen xanh duong, \"Sit there bored or get a shock.\""
+  },
+  {
+   "canh": 21,
+   "bat_dau": 50.4,
+   "ket_thuc": 55.0,
+   "loai": "chu-thuan",
+   "chuoi_nhanh": false,
+   "mo_ta": "trang bai bao \"Just think: The challenges of the disengaged mind\" tren nen trang, to vang dan; KHONG ngoac kep"
+  },
+  {
+   "canh": 22,
+   "bat_dau": 55.07,
+   "ket_thuc": 58.9,
+   "loai": "a-roll-chu",
+   "chuoi_nhanh": false,
+   "mo_ta": "\"Why is boredom so bad? because default network makes us\""
+  },
+  {
+   "canh": 23,
+   "bat_dau": 58.9,
+   "ket_thuc": 59.37,
+   "loai": "broll-chu",
+   "chuoi_nhanh": true,
+   "mo_ta": "chuoi nhanh 1: cau be noi dien thoai, \"think\""
+  },
+  {
+   "canh": 24,
+   "bat_dau": 59.37,
+   "ket_thuc": 59.87,
+   "loai": "broll-chu",
+   "chuoi_nhanh": true,
+   "mo_ta": "chuoi nhanh 2: ngoi tren giuong, \"think about things\""
+  },
+  {
+   "canh": 25,
+   "bat_dau": 59.87,
+   "ket_thuc": 60.37,
+   "loai": "broll-chu",
+   "chuoi_nhanh": true,
+   "mo_ta": "chuoi nhanh 3: ngua dau trong xe, \"that be\""
+  },
+  {
+   "canh": 26,
+   "bat_dau": 60.37,
+   "ket_thuc": 60.83,
+   "loai": "broll-chu",
+   "chuoi_nhanh": true,
+   "mo_ta": "chuoi nhanh 4: ao khoac ban dem, \"kind of uncomfortable\""
+  },
+  {
+   "canh": 27,
+   "bat_dau": 60.83,
+   "ket_thuc": 61.33,
+   "loai": "broll-chu",
+   "chuoi_nhanh": true,
+   "mo_ta": "chuoi nhanh 5: quan an, \"kind of uncomfortable\""
+  },
+  {
+   "canh": 28,
+   "bat_dau": 61.33,
+   "ket_thuc": 61.53,
+   "loai": "broll-chu",
+   "chuoi_nhanh": true,
+   "mo_ta": "chuoi nhanh 6: bong toi 0,2 s, \"kind of uncomfortable\""
+  },
+  {
+   "canh": 29,
+   "bat_dau": 61.53,
+   "ket_thuc": 62.9,
+   "loai": "a-roll-chu",
+   "chuoi_nhanh": false,
+   "mo_ta": "rong, \"when you think about nothing\""
+  },
+  {
+   "canh": 30,
+   "bat_dau": 62.9,
+   "ket_thuc": 65.47,
+   "loai": "a-roll-chu",
+   "chuoi_nhanh": false,
+   "mo_ta": "can, \"your mind wanders and thinks about, for example,\""
+  },
+  {
+   "canh": 31,
+   "bat_dau": 65.47,
+   "ket_thuc": 67.2,
+   "loai": "chu-thuan",
+   "chuoi_nhanh": false,
+   "mo_ta": "nen trang chu xanh hien tung tu, \"big questions of meaning in your life.\""
+  },
+  {
+   "canh": 32,
+   "bat_dau": 67.2,
+   "ket_thuc": 69.0,
+   "loai": "a-roll-chu",
+   "chuoi_nhanh": false,
+   "mo_ta": "\"What does my life mean? kind\""
+  },
+  {
+   "canh": 33,
+   "bat_dau": 69.0,
+   "ket_thuc": 72.56,
+   "loai": "tranh-chu",
+   "chuoi_nhanh": false,
+   "mo_ta": "tranh Stanczyk (ga he do), \"uncomfortable existential questions when you're bored.\""
+  }
+ ]
+}

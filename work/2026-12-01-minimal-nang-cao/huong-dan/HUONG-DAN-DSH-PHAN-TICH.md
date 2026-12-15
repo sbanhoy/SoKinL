@@ -1,6 +1,6 @@
 # Hướng dẫn DSH phân tích video mẫu — nhánh "minimal nâng cao"
 
-**Bản 3.5, 15/12/2026:** ví dụ thẻ chương cho `minh-hoa-ben`; footage trong thẻ = `vat-chu` + `the-phim`; chuỗi nhanh gán nhãn từng mảnh theo chất liệu; đối chiếu sổ cũ theo thời gian. Lịch sử bản: `KET-QUA-3.2..3.5.md`; bản cũ `.v3.4.md` … `.v2.md`.
+**Bản 3.5.1, 15/12/2026:** thêm luật ảnh chụp trang tài liệu → `chu-thuan` (anh Long duyệt, từ bài thử yt_l8ekgnw4_E0). **Bản 3.5:** ví dụ thẻ chương cho `minh-hoa-ben`; footage trong thẻ = `vat-chu` + `the-phim`; chuỗi nhanh gán nhãn từng mảnh theo chất liệu; đối chiếu sổ cũ theo thời gian. Lịch sử bản: `KET-QUA-3.2..3.5.md`; bản cũ `.v3.4.md` … `.v2.md`.
 
 Người viết: Claude Opus (điều phối). Người dùng: DSH (DeepSeek Flash). Người duyệt cuối: anh Long.
 
@@ -51,6 +51,7 @@ Một cảnh đổi loại giữa chừng (vd người nói rồi chuyển biể
 - Người **khác** đang **nói vào mic/miệng khớp lời** (khách mời) → không phải `broll-chu`; video kiểu này thường trượt cổng §0.5. Nếu lọt qua, ghi `a-roll-chu` + `nguoi-khac-noi` ở `ghi_chu_khong_chac`.
 - **Không chẻ vụn cảnh:** một chuyển động liền (máy lia, phóng dần, vẽ dần, chữ hiện từng từ) trên **cùng hình nền** là MỘT cảnh dù máy dò nhiều điểm cắt. Chỉ tách khi **hình chính đổi** (đổi tranh, đổi ảnh, đổi loại). Cảnh < 0,6 s **đứng một mình** mà hình giống cảnh kề = điểm cắt giả → gộp vào cảnh trước hoặc sau. Ghi các điểm đã gộp.
 - **Chuỗi dựng nhanh ≠ điểm cắt giả:** **≥ 3 cảnh < 0,6 s liền nhau**, mỗi cảnh hình chính **khác hẳn** cảnh kề (ảnh/tranh/vật khác, so khung giữa của từng cảnh) → giữ từng cảnh, ghi `chuoi_nhanh: true` cho mỗi cảnh trong chuỗi. Riêng chuỗi tráo ảnh rất nhanh (~0,2 s/ảnh) rồi **dừng hẳn** trên một ảnh cùng một cụm chữ → 1 cảnh, ghi `trao-anh` ở `chuyen_dong`. Mảnh trong chuỗi gán nhãn **từng mảnh theo chất liệu**, không theo mảnh nổi bật; tượng/cổ vật **chụp ảnh** không phải `tranh-chu` (tranh-chu = tranh vẽ/sơn/khắc, thường đứng yên 0,8-1,7 s).
+- **Ảnh chụp trang tài liệu** (bài báo khoa học, trang sách, văn bản: tiêu đề, tác giả, đoạn tóm tắt, có thể tô vàng) đặt trên nền trơn cùng màu, **không thấy mép thẻ** → `chu-thuan` (không phải `khac`, không phải `cau-trich` nếu không có ngoặc kép). Trang có **mép rõ/bóng đổ/nền riêng** khác nền khung → `vat-chu`. Không có hình, người hay đường kẻ thì tài liệu vẫn là chữ.
 - Cảnh cuối không được dính khung của cảnh sau: khung cuối tờ khung phải cùng hình với khung đầu.
 - Vẫn chồng lấn thì chọn theo thứ tự: `bieu-do` > `cta-web` > `cau-trich` > `chu-thuan` > `tranh-chu` > `minh-hoa-giua` > `minh-hoa-ben` > `vat-chu` > `duong-minh-hoa` > `duong-chu` > `broll-chu` > `a-roll-nghe` > `a-roll-chu`, và ghi loại thứ hai vào `ghi_chu_khong_chac`.
 

@@ -94,7 +94,8 @@ class TestChonVideo(unittest.TestCase):
         self.assertEqual(cfg["max_video"], 40)
         self.assertEqual(cfg["video_dai_s"], 120)
         self.assertEqual(cfg["risk"], "R1")
-        self.assertEqual(len(cfg["nhom"]), 11)
+        self.assertEqual(len(cfg["nhom"]), 13)
+        self.assertEqual(cfg["nhom"][-2:], ["cta-web", "a-roll-nghe"])
 
 
 if __name__ == "__main__":

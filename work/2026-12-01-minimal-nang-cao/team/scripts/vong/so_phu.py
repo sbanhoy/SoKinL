@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""Sổ phủ (Task 3): đếm cảnh đạt theo 10 nhóm, không tin lời DSH tự khai.
+"""Sổ phủ (Task 3): đếm cảnh đạt theo 13 nhóm, không tin lời DSH tự khai.
 
 Chỉ thư viện chuẩn. Hàm thuần: không sửa đầu vào, luôn trả object mới.
 
 Khuôn sổ:
   {"nhom": {<mã>: [{"video", "canh", "bat_dau", "ket_thuc", "to_khung"}...]}}
 
-`so_rong()` / `nap()` bảo đảm mọi mã trong 10 mã mặc định đều có khoá.
+`so_rong()` / `nap()` bảo đảm mọi mã trong 13 mã mặc định đều có khoá.
 """
 import copy
 import json
 import os
 import tempfile
 
-# 11 nhóm (06/12 thêm chu-thuan, anh Long duyệt), đúng mã và đúng thứ tự (xem ke-hoach-vong-tu-hoc.md, Global Constraints).
+# 13 nhóm (06/12 thêm chu-thuan; 10/12 thêm cta-web, a-roll-nghe; anh Long duyệt), đúng mã và đúng thứ tự (xem ke-hoach-vong-tu-hoc.md, Global Constraints).
 NHOM_MAC_DINH = (
     "a-roll-chu",
     "broll-chu",
@@ -26,6 +26,8 @@ NHOM_MAC_DINH = (
     "minh-hoa-ben",
     "vat-chu",
     "bieu-do",
+    "cta-web",
+    "a-roll-nghe",
 )
 
 CAN_MOI_NHOM = 3
@@ -36,7 +38,7 @@ KHOA_DONG = ("video", "canh", "bat_dau", "ket_thuc", "to_khung")
 
 
 def _ds_nhom(nhom=None):
-    """Danh sách mã nhóm: truyền vào (list) hoặc 10 mã mặc định."""
+    """Danh sách mã nhóm: truyền vào (list) hoặc 13 mã mặc định."""
     if not nhom:
         return list(NHOM_MAC_DINH)
     return [str(ma) for ma in nhom]
@@ -69,7 +71,7 @@ def _dong(video_id, c):
 
 
 def _chuan_hoa(so):
-    """Bản sao sâu của sổ, đủ khoá cho 10 mã mặc định (giữ mã lạ đã có)."""
+    """Bản sao sâu của sổ, đủ khoá cho 13 mã mặc định (giữ mã lạ đã có)."""
     goc = so if isinstance(so, dict) else {}
     ra = dict(goc)
     nhom_cu = goc.get("nhom") if isinstance(goc.get("nhom"), dict) else {}
@@ -86,7 +88,7 @@ def _chuan_hoa(so):
 def cong(so, video_id, canh_dat):
     """Cộng cảnh đạt của một video vào sổ. Trả sổ mới, không sửa đầu vào.
 
-    Chỉ nhận cảnh `dat is True` và `loai` thuộc 10 mã; bỏ trùng `(video_id, canh)`.
+    Chỉ nhận cảnh `dat is True` và `loai` thuộc 13 mã; bỏ trùng `(video_id, canh)`.
     """
     ra = _chuan_hoa(so)
     hop_le = set(NHOM_MAC_DINH) | set(ra["nhom"])
@@ -140,7 +142,7 @@ def nhom_thieu(so, cfg):
 
 
 def du_dich(so, cfg):
-    """Đủ 10 nhóm theo ngưỡng của cfg hay chưa."""
+    """Đủ 13 nhóm theo ngưỡng của cfg hay chưa."""
     return not nhom_thieu(so, cfg)
 
 

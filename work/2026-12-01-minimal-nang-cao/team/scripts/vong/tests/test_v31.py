@@ -99,7 +99,7 @@ class TestV31(unittest.TestCase):
     def test_nhom_co_chu_thuan(self):
         self.assertIn("chu-thuan", so_phu.NHOM_MAC_DINH)
         self.assertIn("chu-thuan", self.cfg["nhom"])
-        self.assertEqual(len(so_phu.so_rong()["nhom"]), 11)
+        self.assertEqual(len(so_phu.so_rong()["nhom"]), 13)
 
 
 if __name__ == "__main__":

@@ -141,6 +141,23 @@ class TestCuaKiem(unittest.TestCase):
             else:
                 self.assertIn("cat-gia", ket2[5]["ly_do_truot"])
 
+    def test_nhom_moi_khong_bi_loai_chua_ro(self):
+        """cta-web, a-roll-nghe (13 nhóm) không bị loai-chua-ro; mã lạ vẫn bị (cổng không nới)."""
+        with tempfile.TemporaryDirectory() as tmp:
+            l1, l2 = dung_thu_muc(tmp)
+            sua = doc_fx("bang_da_sua.json")
+            gan = {3: "cta-web", 7: "a-roll-nghe", 5: "ma-la-khong-co"}
+            for x in sua:
+                if x["canh"] in gan:
+                    x["loai"] = gan[x["canh"]]
+            with open(os.path.join(l2, "bang_da_sua.json"), "w", encoding="utf-8") as f:
+                json.dump(sua, f, ensure_ascii=False)
+            cfg = cua_kiem.nap_cau_hinh(os.path.join(S, "cau_hinh.json"))
+            ket = {c["canh"]: c for c in cua_kiem.kiem_video(l1, l2, "x.mp4", cfg, diem_do_that())}
+            self.assertNotIn("loai-chua-ro", ket[3]["ly_do_truot"])
+            self.assertNotIn("loai-chua-ro", ket[7]["ly_do_truot"])
+            self.assertIn("loai-chua-ro", ket[5]["ly_do_truot"])
+
 
 if __name__ == "__main__":
     unittest.main()

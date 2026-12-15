@@ -34,7 +34,7 @@ class TestSoPhu(unittest.TestCase):
     def test_cong_khong_trung(self):
         """Cộng cùng video hai lần -> số cảnh không đổi."""
         so = so_phu.so_rong()
-        self.assertEqual(len(so["nhom"]), 11)
+        self.assertEqual(len(so["nhom"]), 13)
         for ma in NHOM:
             self.assertEqual(so["nhom"][ma], [])
 
@@ -71,7 +71,7 @@ class TestSoPhu(unittest.TestCase):
         self.assertNotIn("bieu-do", so_phu.nhom_thieu(so, CFG))
 
     def test_du_dich(self):
-        """Đủ 10 x 3 cảnh, mỗi nhóm từ >= 2 video -> True."""
+        """Đủ 13 x 3 cảnh, mỗi nhóm từ >= 2 video -> True."""
         so = so_phu.so_rong()
         for i, ma in enumerate(NHOM):
             # Mỗi nhóm 3 cảnh từ 2 video (số cảnh chỉ cần khác nhau trong cùng video).

@@ -1,0 +1,44 @@
+{
+  "id": "20261128-203735-don-plan-72f2a0",
+  "loai": "don-plan",
+  "tieu_de": "Plan bỏ dở: 3 việc cụm 6 hiệu ứng — kế hoạch thi công",
+  "boi_canh": "docs/superpowers/plans/2026-11-03-fix-e4-plan-step-auto-effects.md · 15 ô chưa xong / 0 ô đã xong · đổi lần cuối 2026-11-03 (25 ngày) · mục tiêu: Gate overlay hết báo sai, kit footage-bum có bước `plan` hiệu ứng, `words.json` tự chọn cửa sổ hiệu ứng.",
+  "options": [
+    "dong",
+    "noi-M1208-TAP1",
+    "noi-M1208-O40",
+    "noi-M1208-DRIVE",
+    "noi-M1208-NHANAI",
+    "noi-M1208-TREND",
+    "noi-M1208-LONG16",
+    "noi-M2412-NIGHT10",
+    "noi-M2412-4X4",
+    "noi-M-NEN",
+    "hoan",
+    "chuyen-anh"
+  ],
+  "mac_dinh": "hoan",
+  "risk": "R2",
+  "risk_khai": null,
+  "tham_so": {
+    "plan": "2026-11-03-fix-e4-plan-step-auto-effects"
+  },
+  "chon_dsh": null,
+  "nguoi_tao": "tick",
+  "muc_tieu_cha": null,
+  "bang_chung": [
+    "docs/superpowers/plans/2026-11-03-fix-e4-plan-step-auto-effects.md"
+  ],
+  "tao_luc": "2026-11-28T13:37:35.591Z",
+  "shadow": {
+    "chon": "hoan",
+    "tu_tin": "trung-binh",
+    "ly_do": "0/15 ô, plan không nhắc mã mốc M1208/M2412/M-NEN; thiếu bằng chứng để chọn nối hay đóng",
+    "nguoi_quyet": "team",
+    "at": "2026-12-01T14:09:36.000Z",
+    "luot": "2100",
+    "hop_le": true,
+    "loi": [],
+    "le_ra": "hoan"
+  }
+}

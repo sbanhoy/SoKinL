@@ -1,4 +1,4 @@
-/* framejam-mobile.js — phần JS tối thiểu cho cửa sổ review FrameJam trên điện thoại.
+/* sokinl-mobile.js — phần JS tối thiểu cho cửa sổ review SoKinL AI trên điện thoại.
    1) --fj-kb: chiều cao bàn phím ảo (từ visualViewport) → CSS neo ô comment lên trên bàn phím.
    2) --fj-dock-h: chiều cao thật của ô comment → CSS chừa đúng chỗ ở cuối trang.
    3) Trên mobile, tự mở panel một lần để Comments/Transcript nằm ngay dưới video.

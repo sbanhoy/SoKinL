@@ -18,3 +18,15 @@
 - trang chủ: /studio-next.html → /studio-next.html
 - diff (app + web so với studio-release-20261114-2237):  52 files changed, 4206 insertions(+), 2234 deletions(-)
 - backup: sokinl-ai/backup/release-20261124-174735.tgz
+
+## 20261209-174653 — studio-release-20261209-1746
+- note: qc1000: access.mjs timingSafeEqual + CI xanh
+- trang chủ: /studio-next.html → /studio-next.html
+- diff (app + web so với studio-release-20261124-1747):  56 files changed, 2878 insertions(+), 2034 deletions(-)
+- backup: sokinl-ai/backup/release-20261209-174653.tgz
+
+## 20261212-221352 — studio-release-20261212-2213
+- note: qc1000: 3 loi MCP (create_project, export_vault, open_framejam)
+- trang chủ: /studio-next.html → /studio-next.html
+- diff (app + web so với studio-release-20261209-1746):  42 files changed, 4878 insertions(+), 2000 deletions(-)
+- backup: sokinl-ai/backup/release-20261212-221352.tgz

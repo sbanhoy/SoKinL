@@ -1,0 +1,5 @@
+attempt 1: http=502 (max-time 300s)
+attempt 1: server từ chối, body: {"error":{"message":"[codex/gpt-image-2] OpenAI image service is overloaded (server_is_overloaded), please retry in a moment. (reset after 1m 22s)"}}
+wait=30s
+attempt 2: http=403 (max-time 300s)
+attempt 2: key sai hoặc bị khoá (HTTP 403)

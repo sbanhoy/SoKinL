@@ -1,0 +1,39 @@
+/* paper-collage.css — tư liệu cắt dán giấy, 3 màu: giấy kraft, mực, dấu đỏ */
+:root {
+  --pc-paper: var(--paper, #e8d9b5);
+  --pc-ink: var(--ink, #1a1a1a);
+  --pc-stamp: var(--accent, #c0392b);
+  --pc-shadow: 0 10px 12px rgba(0,0,0,0.22);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--pc-paper); }
+#root { position: relative; width: 1080px; height: 1920px; background: var(--pc-paper); font-family: "Be Vietnam Pro", sans-serif; color: var(--pc-ink); }
+#nr-bg { position: absolute; inset: 0; background: var(--pc-paper); }
+#nr-headline-bar { position: absolute; top: 120px; left: 60px; right: 60px; z-index: 20; }
+#nr-headline { display: block; font-size: 52px; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; color: var(--pc-ink); text-shadow: 2px 2px 0 rgba(255,255,255,0.4); }
+#nr-stage { position: absolute; top: 260px; left: 60px; right: 60px; bottom: 360px; z-index: 10; }
+#nr-brand { position: absolute; bottom: 120px; right: 100px; font-size: 28px; font-weight: 700; color: var(--pc-ink); opacity: 0.6; }
+#nr-progress { position: absolute; bottom: 90px; left: 60px; right: 60px; height: 6px; background: rgba(0,0,0,0.15); z-index: 30; }
+#nr-progress-fill { height: 100%; width: 0%; background: var(--pc-stamp); }
+#nr-captions { position: absolute; bottom: 360px; left: 60px; right: 60px; z-index: 40; text-align: center; }
+.cap { position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; }
+.cap-box { display: inline-block; background: var(--pc-paper); padding: 12px 20px; box-shadow: var(--pc-shadow); border: 2px solid var(--pc-ink); font-size: 48px; line-height: 1.2; max-width: 920px; }
+.cw { color: var(--pc-ink); opacity: 0.45; }
+.cw[data-s="on"] { color: var(--pc-stamp); opacity: 1; font-weight: 800; }
+.cw[data-s="done"] { color: var(--pc-ink); opacity: 1; }
+#fade { position: absolute; inset: 0; background: var(--pc-paper); z-index: 100; pointer-events: none; }
+
+.pc-piece { position: absolute; background: var(--pc-paper); box-shadow: var(--pc-shadow); padding: 12px; }
+.pc-photo { position: absolute; z-index: 4; overflow: hidden; background: var(--surface, #fff); box-shadow: var(--pc-shadow); border: 3px solid var(--pc-ink); }
+.pc-photo img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(0.45) contrast(1.15); }
+.pc-label { position: absolute; z-index: 8; font-size: 34px; font-weight: 800; text-transform: uppercase; color: var(--pc-ink); background: var(--pc-paper); padding: 6px 12px; box-shadow: var(--pc-shadow); border: 2px solid var(--pc-ink); max-width: 420px; line-height: 1.1; }
+/* credit: một dòng cố định cho cả 14 cảnh, cắt bằng ellipsis thay vì xuống dòng */
+.pc-credit { z-index: 7; font-size: 24px; font-weight: 600; text-transform: none; letter-spacing: 0.2px; max-width: 960px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 5px 12px; }
+/* cạnh xé của giấy cắt vào chữ ở hộp rộng 960px (mất chữ "Ả" đầu dòng) — credit phải nguyên vẹn */
+.pc-credit { clip-path: none; }
+/* số cảnh chìm, nằm sau ảnh */
+.pc-num { position: absolute; z-index: 1; left: 0; top: -24px; font-size: 150px; line-height: 1; font-weight: 900; letter-spacing: -4px; color: var(--pc-ink); pointer-events: none; }
+.pc-stamp { position: absolute; z-index: 20; font-size: 30px; font-weight: 900; text-transform: uppercase; color: var(--ink); border: 4px solid var(--pc-stamp); padding: 8px 14px; transform: rotate(-8deg); background: var(--pc-paper, #e8d9b5); }
+.pc-arrow { position: absolute; color: var(--pc-stamp); font-size: 44px; font-weight: 900; }
+.pc-string svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 15; }
+.pc-piece, .pc-photo, .pc-label { clip-path: polygon(2% 0%, 98% 2%, 100% 96%, 4% 100%); }

@@ -13,3 +13,9 @@ remotion/bak/
 skill_knowledge/Breakdowns/
 skill_knowledge/Inspiration Guide/
 skill_knowledge/Lookbook/
+# 09/12/2026: skill chi giu cach lam; dau ra render/footage/log nam trong work/<ngay>-<viec>/ (render/job_env.sh)
+remotion/out/
+remotion/logs/
+remotion/public/*
+!remotion/public/fonts/
+luot1-ban-giao/

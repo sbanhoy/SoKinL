@@ -1,0 +1,17 @@
+{
+  "versions": [
+    {
+      "number": 1,
+      "label": "v1",
+      "note": "Bản dựng v1 (Gốc)",
+      "videoPath": "out/master-9x16-social.mp4",
+      "createdAt": "2026-10-23T08:40:40.494Z",
+      "wordCount": 0,
+      "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/test6-product-promo-9x16/out/master-9x16-social.mp4",
+      "sourceSize": 7869263,
+      "sourceMtimeMs": 1792744840493.6514
+    }
+  ],
+  "comments": [],
+  "batches": []
+}

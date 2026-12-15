@@ -27,7 +27,9 @@ const STUDIO = "http://127.0.0.1:4317";
 const RID = "rev_3a3216aee9";
 const SB_RID = "rev_32f3844227";
 const V4_RID = "rev_9b8a09cee2";
-const V4_PROJ = "danh-gia-du-an-vinhomes-grand";
+// Fixture lịch sử version. Vinhomes (4 version) bị xoá có chủ đích 09/12 để trống ổ (anh Long xác nhận);
+// chuyển sang project thật còn trên đĩa. Các tiêu chí đều tổng quát theo mảng versions, không ghim số 4.
+const V4_PROJ = "kits/demo-farm-market-v2-chanh-mat-ong";
 const V4 = V4_PROJ + "/data/versions.json";
 const KIT_ID = "demo-farm-market-v2-chanh-mat-ong";
 const KIT = "kits/" + KIT_ID;
@@ -108,9 +110,9 @@ const STORE_WALK =
   "try{revs.push({dir:s,file:f,data:JSON.parse(fs.readFileSync(path.join(s,f),\"utf8\"))})}catch{}}}" +
   'if(!revs.length){console.error("khong co review store nao");process.exit(1)}';
 
-// Đọc data/versions.json của fixture bốn version.
+// Đọc data/versions.json của fixture version.
 const V4_READ =
-  'const proj=path.join(R,"danh-gia-du-an-vinhomes-grand");' +
+  'const proj=path.join(R,"'+V4_PROJ+'");' +
   'const data=JSON.parse(fs.readFileSync(path.join(proj,"data","versions.json"),"utf8"));' +
   "const vs=data.versions||[];" +
   'if(!Array.isArray(data.versions)||!vs.length){console.error("khong co mang versions");process.exit(1)}';
@@ -494,7 +496,7 @@ const versions = [
   },
   {
     prio: "P0",
-    title: "Mỗi videoPath của fixture bốn version tồn tại trên đĩa",
+    title: "Mỗi videoPath của fixture version tồn tại trên đĩa",
     probe: nodeSync(
       V4_READ +
         "const outDir=path.join(proj,\"out\",\"versions\");" +

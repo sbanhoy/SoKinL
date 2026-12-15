@@ -47,7 +47,7 @@ Mỗi dòng dưới đây là chỗ sai không sửa được hậu quả, nên 
 - Cập nhật `learnings.md` sau mỗi dự án: điều gì hiệu quả, lỗi render, asset tái dùng.
 1. Đúng ý người dùng.
 - **Trước khi ghi một thư mục:** `bash tools/scope-claim.sh claim <thư-mục>` (§13.3). Tick và DSH trực ca cũng vậy; tick giữ khoá render (anh duyệt plan 26/11/2026).
-- **6 kit video** nằm ở `~/.claude/skills/agentvid-motion-*` (gồm `product-promo`) + `explainer-ai-for-business-music`; brand chuẩn SoKinL AI ở `sokinl-brand/` (đã white-label 2026-10-23). Tầng này **đóng băng**: không cài lại kit, không sửa khi agent khác đang render.
+- **6 kit video** nằm ở `~/.claude/skills/sokinl-motion-*` (gồm `product-promo`) + `explainer-ai-for-business-music`; brand chuẩn SoKinL AI ở `sokinl-brand/` (đã white-label 2026-10-23). Tầng này **đóng băng**: không cài lại kit, không sửa khi agent khác đang render.
 - **`sokinl-ai/**` (studio) chỉ một agent được ghi. Mỗi thư mục video thuộc về agent tạo ra nó.
 - **Không render/ffmpeg/HyperFrames song song toàn máy.** Xem và dọn khoá render: `bash tools/core/render-lock.sh status|reap`.
 - **Giao việc:** tạo `.agents/tasks/<id>.md` từ `.agents/task-template.md` (meta `risk`, `approved_by`, `write_scope`, `qc=`, `muc_tieu_cha=<ID mốc trong map/kenh/lo-trinh.md>`), chạy `~/claude-bridge/run-task.sh <id>` detached, rồi `~/claude-bridge/verify-task.sh <id>`.
@@ -96,10 +96,6 @@ Anh Long trả token, nên không để một khung chat phình to. Đo bằng `
 - Trước mỗi lần render, bản đang có phải được giữ lại. Không có ngoại lệ "chắc cũng giống".
 - Tên bản giao: `<id>.vN-<nhãn>.mp4`; bản không hậu tố là bản mới nhất. Lưới an toàn `history/<id>__<timestamp>.mp4` là chốt chặn cuối, không thay cho đặt tên.
 - Báo cáo anh phải nói rõ: bản nào là bản giao, bản nào là mốc so sánh, khác nhau ở đâu. A/B lệch cặp phiên bản thì phải nói thẳng.
-- Chỉ mở khi anh gõ đúng `/ds-gu-anh-long`: chữ thường, có dấu `/`, đứng riêng một từ. Gọi sai dạng thì nhắc cú pháp, không tự áp.
-- Skill bị ẩn khỏi catalog nên agent không tự nạp, không suy diễn để áp. Cấm worker (Gemini, command-code, subagent) đọc, chép, hay suy ra gu này.
-- Gu này chỉ áp cho việc riêng của anh. Bề mặt đại trà (`sokinl-ai/web/**`, kit dùng chung, template khách) dùng `DESIGN.md` + `impeccable detect` của sản phẩm.
-- Gu chỉ đổi khi anh dùng một trong các cụm `lưu gu` · `update gu` · `tiến hoá gu` · `cập nhật gu` · `update vào skill`. Không có cụm đó thì chỉ ghi `ledger.md`, không sửa `SKILL.md`.
 - Task nào đụng `*.html`/`*.css`/UI thì acceptance phải có một dòng `qc=bash tools/impeccable-agent.sh check <scope>`; FAIL = không được merge.
 - Trước khi thiết kế: `bash tools/impeccable-agent.sh context <dir>` để nạp `PRODUCT.md`/`DESIGN.md`, và `floor` để đọc sàn chất lượng.
 - DSH không có design hook, nên agent phải tự chạy cầu; không được bỏ qua vì "đã quen tay".

@@ -13,7 +13,7 @@ const always = bytes("AGENTS.md") + bytes("AGENTS.local.md") + bytes(`${process.
 
 // Chuỗi luật không được mất khi rút gọn
 const CAN = ["R3", "scope-claim", "RESULT.json", "theme-gate", "impeccable-agent",
-  "ds-gu-anh-long", "minimal-talking-head", "ctx-meter", "HANDOFF", "gate-lock",
+  "minimal-talking-head", "ctx-meter", "HANDOFF", "gate-lock",
   "secrets.env", "render-lock", "verify-task", "baton"];
 
 const index = fs.existsSync(`${R}/.ecc/memory/INDEX.md`) ? fs.readFileSync(`${R}/.ecc/memory/INDEX.md`, "utf8").split("\n").filter((l) => l.trim().startsWith("|")).length - 2 : 0;

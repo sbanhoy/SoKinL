@@ -1,0 +1,9 @@
+{
+  "name": "portrait-9x16-universal",
+  "width": 1080,
+  "height": 1920,
+  "safe": { "top": 300, "right": 120, "bottom": 300, "left": 80 },
+  "captions": { "maxWords": 5, "maxChars": 32, "bottom": 300, "width": 860, "fontSize": 52 },
+  "signature": { "right": 160, "bottom": 310 },
+  "notes": "Food recipe 9:16 layout. Safe top 300, bottom 300. Captions 2-5 words chunked."
+}

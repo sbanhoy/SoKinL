@@ -1,0 +1,48 @@
+# Danh sách mục được phép ở GỐC repo (luật gốc, anh Long duyệt 09/12/2026, map/luat/goc-repo.md).
+# Mỗi dòng một tên chính xác (không glob). Thêm mục mới ở gốc = thêm dòng ở đây CÙNG commit, kèm lý do.
+# Hàng đang dựng vào work/<ngày>-<việc>/, nháp vào tmp/, đồ cũ vào _archive/ — không tạo thư mục mới ở gốc.
+# Chụp nền 09/12/2026 (sau dọn 14a6ab9):
+# Cập nhật 14/12/2026 (task goc-tool-md-root-allow-1214): bỏ 8 tên không còn ở gốc (.tmp-beam, .tmp-beam2, .tmp-beam3, concepts, content-kit, editorial, qc-lead, writings) và TOOL.md (đã chuyển _archive/docs/). Còn 41 tên.
+_archive
+.agents
+.cache
+.claims
+.claude
+.commandcode
+.DS_Store
+.ecc
+.env
+.gitignore
+.impeccable
+.remotion
+.secrets
+.studio
+.superpowers
+.venv-mlx
+.venv-vfx
+AGENTS.local.md
+AGENTS.md
+assets
+bench
+brand
+data
+docs
+kits
+labs
+map
+music-lib
+NOW.md
+out
+skills
+sokinl-ai
+sokinl-brand
+sokinl-core
+sokinl-house
+tests
+tmp
+tools
+video-kit-vn
+video-lib
+work
+# 15/12/2026: ace-step-local = cai ACE-Step (11 GB, gitignored) do tools/ace-step-install.sh tao, duong dan cung o goc (Pro cai lai, anh Long cho tao nhac); dua vao work/ thi gay script
+ace-step-local

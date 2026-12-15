@@ -91,8 +91,12 @@ header{
   border-bottom:1px solid color-mix(in srgb,var(--line) 65%,transparent);
   backdrop-filter:blur(10px);
 }
-.wordmark{font-family:var(--font-display);font-size:18px;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.wordmark{font-family:var(--font-display);font-size:18px;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
 .wordmark span{color:var(--muted);font-weight:400}
+/* logo ảnh: khai sẵn width/height trong HTML nên không nhảy layout khi tải */
+.wordmark-link{display:inline-flex;align-items:center;padding:8px 2px;margin:-8px 0;border-radius:8px;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.wordmark-img{height:26px;width:auto;display:block;color:var(--ink2);font-size:13px;font-weight:600}
+.wordmark-link:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
 .tag-3d{
   font-family:"SF Mono",ui-monospace,monospace;font-size:11px;font-weight:700;letter-spacing:.08em;
   text-transform:uppercase;padding:3px 8px;border-radius:999px;
@@ -526,6 +530,7 @@ details.adv[open] summary{margin-bottom:2px}
 
 @media (max-width:960px){
   header{padding:10px 16px}
+  .wordmark-img{height:22px}
   .wrap{padding:10px 16px 20px}
   main{justify-content:flex-start}
   h1.ask{font-size:24px}
@@ -906,3 +911,71 @@ button,[role="button"],.rail-nav,.rail-dots button{user-select:none;-webkit-user
 .fj-scene-field input,.fj-scene-field select{width:100%;padding:6px 9px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:12.5px}
 .fj-revise-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--line)}
 .fj-revise-hint{font-size:11.5px;color:var(--muted)}
+
+/* ============================================================================
+   [FIX 2026-11-08] TRANG CHỦ · 2 nhóm người dùng + cảnh báo ô nhập + card Project
+   ============================================================================ */
+.home-persona{
+  display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+  width:100%;align-self:stretch;
+  margin:14px 0 4px;
+}
+.home-persona-lbl{
+  flex:1 1 100%;text-align:center;margin:0 0 2px;
+  font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--muted);font-weight:700;
+}
+.home-persona-btn{
+  display:flex;flex-direction:column;gap:2px;align-items:flex-start;
+  flex:1 1 240px;min-width:0;max-width:520px;
+  padding:10px 14px;border-radius:12px;
+  border:1.5px solid var(--line);background:var(--surface);color:var(--ink2);
+  font:inherit;text-align:left;cursor:pointer;
+  transition:border-color .18s ease,background .18s ease,color .18s ease,box-shadow .18s ease,transform .2s var(--ease-spring);
+}
+.home-persona-btn b{font-size:13px;color:var(--ink);display:block;line-height:1.25}
+.home-persona-btn span{font-size:11.5px;color:var(--muted);line-height:1.3}
+.home-persona-btn:hover{border-color:var(--accent2);transform:translateY(-1px)}
+.home-persona-btn.on{
+  border-color:var(--accent2);
+  background:color-mix(in srgb,var(--accent) 22%,var(--surface));
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent2) 12%,transparent);
+}
+.home-persona-btn.on b{color:var(--ink)}
+@media (max-width:700px){
+  .home-persona{gap:6px}
+  .home-persona-btn{flex:1 1 100%}
+}
+
+/* Ô nhập Trang chủ: bấm "Tạo video" khi ô rỗng → viền cảnh báo + dòng nhắc */
+.chat .chatbar.needs-input{
+  border-color:#d9534f!important;
+  box-shadow:0 0 0 4px rgba(217,83,79,.16),0 10px 28px rgba(60,45,25,.14)!important;
+}
+/* Giao diện Apple-home vẽ viền trên chính <input> (dạng pill) chứ không phải khung ngoài,
+   nên phải tô cả hai lớp thì viền cảnh báo mới thật sự nhìn thấy. */
+.chat .chatbar.needs-input input{
+  border-color:#d9534f!important;
+  box-shadow:0 0 0 4px rgba(217,83,79,.18)!important;
+}
+.chat .chatbar.needs-input .mic{color:#d9534f}
+.chat-hint{
+  display:none;margin:7px 2px 0;font-size:12.5px;line-height:1.45;
+  color:#b3261e!important;font-weight:600;
+}
+.chat-hint.show{display:block}
+.chat-draftstatus{
+  margin:7px 0 0;font-size:12.5px;line-height:1.45;color:var(--ink2);opacity:.9;
+}
+
+/* Card "Project đã tạo" trong trang Kit: mở FrameJam ngay, không chờ render xong */
+.bld-project{
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;
+  padding:10px 12px;border-radius:10px;
+  border:1px solid var(--line);background:var(--surface2);
+}
+.bld-project-info{display:flex;flex-direction:column;gap:3px;min-width:0}
+.bld-project-info b{font-size:13.5px;line-height:1.3}
+.bld-project-info span{font-size:11.8px;color:var(--muted);word-break:break-word}
+.bld-project-info code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px}
+@media (max-width:700px){.bld-project{flex-direction:column;align-items:flex-start}}

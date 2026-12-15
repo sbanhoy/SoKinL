@@ -72,6 +72,6 @@
     const boxes = rows.map((r, i) =>
       add(list, `tb-card tb-row ${toneCls(r.tone, "mute")}`, `<span class="lbl">${rich(r.label)}</span><span class="val ${toneCls(r.valueTone || r.tone, "ink")}">${esc(pick(r.value ?? ""))}</span>`, r, ctx, { i: i + (top ? 1 : 0), n }).box);
     const events = (spec.highlight ? [].concat(spec.highlight) : []).map((f) => ({ i: f.row ?? -1, at: f.at }));
-    if (events.length) focusSet(ctx, boxes, events, { dim: 0.4 });
+    if (events.length) focusSet(ctx, boxes, events, { dim: 0.78 });
   });
 })();

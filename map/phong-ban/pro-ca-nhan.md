@@ -17,7 +17,7 @@ chu_so_huu: claude-pc-pro
 - Trong các ghi chú khác của bản đồ này, "Claude PC" hoặc "claude-team-pc" nghĩa là Claude Team trên PC (chỉ huy, xem [[chi-huy]]), KHÔNG phải Pro cá nhân.
 
 ## Luật (AGENTS.md §16, lệnh anh 20/11)
-- Claude Team (toàn quyền) và Pro cá nhân (worker) được ghi, chạy, render trong `skills/minimal-talking-head/` và file nó tạo.
+- Từ 09/12: chỉ Claude Team sửa skill minimal; Pro (cũng như Gem, DSH) dùng skill, đầu ra ghi vào `work/<ngày>-<việc>/`.
 - DSH và agent khác: CẤM ghi, chỉ đọc khi cần trả lời. Gặp việc đụng vào thì dừng, ghi `status=blocked`.
 - Ca tự động (sre-daemon, shift-run, auto-rescue, dọn tmp, backup): không dọn, không gỡ lock, không xoá bundle trong thư mục này.
 - Gỡ luật: chỉ anh lệnh, hoặc tự hết 15/12/2026.
@@ -28,7 +28,7 @@ chu_so_huu: claude-pc-pro
 - Một render mỗi lúc: `bash tools/core/render-lock.sh status`.
 
 ## Chạy ở đâu, nhận việc thế nào (từ 25/11)
-- Chạy trong app Claude trên PC, tài khoản Pro. Anh đổi tài khoản Pro ↔ Team trong cùng app, nên hai bên không chạy cùng lúc, không nhắn được cho nhau (đã kiểm 25/11: chat minimal không có trong danh sách chat của tài khoản Team).
+- Chạy trong app Claude, tài khoản Pro; từ 10/12 anh Long: Pro chạy trên Mac luôn (không còn riêng PC). Anh đổi tài khoản Pro ↔ Team trong cùng app, nên hai bên không chạy cùng lúc, không nhắn được cho nhau (đã kiểm 25/11: chat minimal không có trong danh sách chat của tài khoản Team).
 - Biết mình là Pro: `get_usage` → `plan: Pro`.
 - **Hộp việc trên Mac (từ 08/12, anh Long lệnh đấu nối):** `.agents/inbox/pro/PHIEU-PRO-*.md`, báo lại `.agents/inbox/claude/TU-PRO-*.md`, kết quả ở `work/<ngày>-pro/`; nhịp như [[gemini]] (Gem). Phiếu đầu `PHIEU-PRO-01` (xác nhận đấu nối). **Đã nối thông phía Mac (08/12 22:47):** Pro nhận PHIEU-PRO-01, ghi `work/2026-12-08-pro/BAO-CAO-PRO-01.md` và `TU-PRO-2026-12-08-01.md`, `get_usage` ra `plan: Pro`. Phiên Pro chạy lệnh trên Mac nên không thấy ổ E: và không SSH được sang PC (timeout); thấy ổ E: thì dùng hộp PC, không thấy thì ghi "không kiểm được", không coi là lỗi đấu nối. Hộp PC chưa xác minh.
 - Nhận việc bằng file (hộp cũ trên PC, vẫn dùng cho việc minimal): `E:\AI\Claude\hop-viec\pro-ca-nhan\` (luật: `hop-viec\README.md`). Đầu phiên và mỗi lần tiếp chat cũ chạy `.\tools\hop-viec.ps1 -Cho pro-ca-nhan`; hook đầu phiên in sẵn tóm tắt. Báo lại chỉ huy qua `hop-viec\chi-huy\`.

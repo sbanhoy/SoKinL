@@ -12,7 +12,7 @@ from render import render_long
 from transcribe import Word
 
 ROOT = Path(__file__).resolve().parents[3]
-SRC = ROOT / "du-an-01/Quay/A002.mp4"
+SRC = ROOT / "tests/fixtures/du-an-01/Quay/A002.mp4"
 
 WORDS = [Word("xin", 0.5, 0.9, 0.9), Word("chào", 0.9, 1.4, 0.9)]
 
@@ -34,6 +34,7 @@ def make_edl(keep=None, cuts=None):
     }
 
 
+@unittest.skipUnless(SRC.exists(), "thiếu fixture {}".format(SRC.name))
 class QcTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -73,14 +74,16 @@ class QcTest(unittest.TestCase):
         self.assertIn("loudness_out_of_range", result["problems"])
 
 
+@unittest.skipUnless(SRC.exists(), "thiếu fixture {}".format(SRC.name))
 class FpsTest(unittest.TestCase):
     def test_fps_mismatch_is_reported(self):
         edl = make_edl()
         edl["fps"] = 30.0
-        result = qc(Path("du-an-01/Quay/A002.mp4").resolve(), edl, WORDS)
+        result = qc(Path("tests/fixtures/du-an-01/Quay/A002.mp4").resolve(), edl, WORDS)
         self.assertIn("fps_mismatch", result["problems"])
 
 
+@unittest.skipUnless(SRC.exists(), "thiếu fixture {}".format(SRC.name))
 class ToleranceTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

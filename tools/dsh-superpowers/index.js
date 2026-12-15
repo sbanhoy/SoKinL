@@ -149,6 +149,13 @@ export function apply(ctx, config = {}) {
   return ctx.on('agent/created', async ({ agent, source }) => {
     if (!sources.includes(source)) return
 
+    // run-task.sh đặt DSH_SUPERPOWERS=0 cho phiếu cơ khí (anh Long duyệt 14/12,
+    // báo cáo Gem toi-uu-load-token-agent mục 4.3); phiếu thiết kế/lập kế hoạch vẫn nạp.
+    if (process.env.DSH_SUPERPOWERS === '0') {
+      log(ctx, 'info', `bootstrap skipped for ${agent.id}: DSH_SUPERPOWERS=0`)
+      return
+    }
+
     // A fresh subagent never needs the full bootstrap: the skill itself tells
     // subagents to ignore it, and the parent already has the instructions.
     // Only inject for registry roots unless explicitly configured otherwise.

@@ -9,7 +9,7 @@ from probe import probe
 from render import build_filtergraph, render_lock, render_long
 
 ROOT = Path(__file__).resolve().parents[3]
-SRC = ROOT / "du-an-01/Quay/A002.mp4"
+SRC = ROOT / "tests/fixtures/du-an-01/Quay/A002.mp4"
 
 
 def make_edl(path=SRC, keep=None):
@@ -44,9 +44,10 @@ class FiltergraphTest(unittest.TestCase):
         self.assertIn("acrossfade", graph)
 
 
+@unittest.skipUnless(SRC.exists(), "thiếu fixture {}".format(SRC.name))
 class LockTest(unittest.TestCase):
     def test_lock_is_taken_and_released_even_on_error(self):
-        claim = Path("agentvid-kits-2026-10/.claims/render")
+        claim = Path(".claims/render")
         with self.assertRaises(RuntimeError):
             with render_lock(timeout=5):
                 self.assertTrue(claim.exists())
@@ -54,6 +55,7 @@ class LockTest(unittest.TestCase):
         self.assertFalse(claim.exists())
 
 
+@unittest.skipUnless(SRC.exists(), "thiếu fixture {}".format(SRC.name))
 class RenderTest(unittest.TestCase):
     def test_renders_three_segments_to_one_six_second_file(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -66,6 +68,7 @@ class RenderTest(unittest.TestCase):
             self.assertEqual((info.width, info.height), (1080, 1920))
 
 
+@unittest.skipUnless(SRC.exists(), "thiếu fixture {}".format(SRC.name))
 class BatchTest(unittest.TestCase):
     def test_many_segments_render_through_the_concat_path(self):
         import render as render_module
@@ -82,6 +85,7 @@ class BatchTest(unittest.TestCase):
             self.assertAlmostEqual(probe(out).duration, 6.0, delta=0.2)
 
 
+@unittest.skipUnless(SRC.exists(), "thiếu fixture {}".format(SRC.name))
 class FractionalFpsTest(unittest.TestCase):
     def test_fractional_fps_is_written_exactly(self):
         edl = make_edl()

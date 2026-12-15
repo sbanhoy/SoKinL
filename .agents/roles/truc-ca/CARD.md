@@ -28,6 +28,7 @@
 - Không giao việc cho worker khác, không bật goal auto-continuation, không spawn team.
 - Không đọc file khoá, không in giá trị khoá ra log hay phiếu.
 - Có `.agents/STOP` hoặc `.agents/BRAIN_OFF` thì không làm gì: STOP là dừng khẩn, BRAIN_OFF là tắt trực ca, Team nền và Fable.
+- Khẳng định dịch vụ chết chỉ khi `launchctl list` (ví dụ `launchctl list | grep <nhãn>`) không có pid; `exit -15` là mã thoát lần trước, không phải bằng chứng dịch vụ đang chết.
 
 ## Đầu vào
 - Kho nhớ (P3.3): 1 lần `bash tools/brain/ecc.sh memory search "<chủ đề ca>" --limit 3` để khỏi đề xuất lại việc đã có bài học.

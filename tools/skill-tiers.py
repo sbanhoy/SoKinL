@@ -49,11 +49,11 @@ ds-top-skill skill-stocktake
 
 # Tầng PLAYBOOK: các kit video chuyên biệt (nằm ở STORE, đọc trực tiếp khi trúng kit)
 PLAYBOOK = set("""
-agentvid-motion-big-canvas-mindmap-9x16 agentvid-motion-comic-hype-9x16 agentvid-motion-farm-market-9x16
-agentvid-motion-option-compare-basic-9x16 agentvid-motion-option-compare-pro-9x16
-agentvid-motion-product-promo-9x16 agentvid-motion-profile-intro-16x9 agentvid-motion-tech-brief-9x16
-agentvid-motion-kinetic-type-9x16 agentvid-motion-saas-demo-9x16
-agentvid-property-9x16 agentvid-house-review-9x16
+sokinl-motion-big-canvas-mindmap-9x16 sokinl-motion-comic-hype-9x16 sokinl-motion-farm-market-9x16
+sokinl-motion-option-compare-basic-9x16 sokinl-motion-option-compare-pro-9x16
+sokinl-motion-product-promo-9x16 sokinl-motion-profile-intro-16x9 sokinl-motion-tech-brief-9x16
+sokinl-motion-kinetic-type-9x16 sokinl-motion-saas-demo-9x16
+sokinl-property-9x16 sokinl-house-review-9x16
 explainer-ai-for-business-music explainer-english-learning-voice
 sokinl-kit-farm-market sokinl-kit-tech-brief sokinl-kit-comic-hype sokinl-kit-option-compare
 sokinl-kit-explainer sokinl-kit-product-promo sokinl-kit-big-canvas sokinl-kit-life-problem
@@ -105,8 +105,6 @@ def scan():
             t = open(f, encoding='utf-8', errors='ignore').read()
             m = re.search(r'^name:\s*(.+)$', t, re.M)
             name = (m.group(1) if m else d).strip().strip(chr(34)).strip(chr(39))
-            if name == 'ds-gu-anh-long':
-                continue
             out.setdefault(name, []).append((rk, p, os.path.islink(p)))
     return out
 

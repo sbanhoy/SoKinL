@@ -1,0 +1,18 @@
+{
+  "name": "SoKinL AI",
+  "slug": "website-build-reel",
+  "signature": "SoKinL AI",
+  "signatureAt": 1,
+  "tagline": "Trang web tự dựng lên.",
+  "hudLabel": "SOKINL AI",
+  "outroLine": "Từ một câu nói, ra video đăng được.",
+  "url": "sokinl.ai",
+  "logo": "assets/brand/logo-dark-bg.png",
+  "logoOnLight": "assets/brand/logo-light-bg.png",
+  "logoMark": "assets/brand/logo-mark.png",
+  "colors": {
+    "primary": "#2f6bff",
+    "secondary": "#f5edd8",
+    "accent": "#b5372a"
+  }
+}

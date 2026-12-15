@@ -1,7 +1,7 @@
 # Research — Kit `option-compare` (Option compare — So sánh 3–4 lựa chọn dễ nhầm, 9:16)
 
 Ngày làm: 2026-11-03. Người làm: Gemini Worker (theo spec DSH F6). Trạng thái: G1 xong, G2 xong, G3 chờ render mẫu.
-Kit đích: `agentvid-motion-option-compare-basic-9x16` (engine HTML/CSS + Remotion/HyperFrames + Chrome + ffmpeg, khổ dọc 9:16).
+Kit đích: `sokinl-motion-option-compare-basic-9x16` (engine HTML/CSS + Remotion/HyperFrames + Chrome + ffmpeg, khổ dọc 9:16).
 
 ---
 
@@ -71,7 +71,7 @@ Cấu trúc kịch bản chuẩn cho video 40–56 giây so sánh 3–4 lựa ch
 
 ## 5. Quyết định triển khai
 
-- **Engine:** `agentvid-motion-option-compare-basic-9x16` (HTML/CSS + Remotion/HyperFrames + Chrome + ffmpeg), vận hành độc lập.
+- **Engine:** `sokinl-motion-option-compare-basic-9x16` (HTML/CSS + Remotion/HyperFrames + Chrome + ffmpeg), vận hành độc lập.
 - **Visual/Style:** Màn hình CRT tín hiệu `crt-signal-hud` (màu sắc của từng option do engine gán tự động theo chỉ số index 0..3, tuyệt đối không can thiệp màu cứng trong dữ liệu).
 - **Giọng đọc:** VieNeu một take, mặc định `Hải Đăng` (nam miền Bắc, giọng đọc dứt khoát, trung tính, phù hợp phong cách tư vấn khách quan) hoặc `Thanh Bình` / `Thiện Minh`.
 - **Nhạc & âm thanh:** Nhạc nền bundled 116 BPM (tự động sao chép thành `assets/audio/music/bgm-raw.mp3`), đi kèm bộ âm thanh hiệu ứng SFX có sẵn (glitch khi chuyển cảnh, stamp khi chốt bảng, tick khi hiện từng option); không cần API key tạo nhạc bên ngoài.

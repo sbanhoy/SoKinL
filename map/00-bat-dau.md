@@ -1,6 +1,6 @@
 ---
 loai: cua-vao
-cap_nhat: 2026-12-08
+cap_nhat: 2026-12-14
 nguon:
   - C:\Users\Long\.claude\plans\claudeteam-th-suy-ngh-polished-fox.md (kế hoạch SoKinL v3, duyệt 24/11)
   - E:\AI\Claude\CLAUDE.md (hạ tầng, công cụ PC)
@@ -11,13 +11,12 @@ chu_so_huu: chi-huy
 
 File này ngắn. Đọc hết (khoảng 2 phút), rồi chỉ mở đúng ghi chú mình cần. Đừng đọc cả bản đồ.
 
-## 1. Năm dòng cần nhớ
+## 1. Bốn dòng cần nhớ
 
-1. **Công ty:** SoKinL, công ty một người của anh Long. Xưởng video AI chạy 24/7 trên Mac mini. Dự án tên **Kiếm tiền Social** (anh chốt 08/12/2026): làm kênh YouTube bí danh "Kin" (ngách AI + tiền bạc, mặt thật), thêm FB và TikTok.
-2. **Mục tiêu:** doanh thu từ nền tảng, không làm dịch vụ cho shop. Nhịp: 1 video dài 8-12 phút + 1 bản dọc mỗi tuần, anh chỉ tốn khoảng 4 giờ/tuần. Mốc gần: 08/12/2026 tập 1 public. Xem [[lo-trinh]].
-3. **Ai quyết:** anh Long là chủ, duyệt R3b. Anh mở chat thì Claude Team trên PC là chỉ huy. Chỉ bên cầm gậy (chỉ huy hoặc DSH trực ca) được giao việc cho DSH. Thang người quyết: tick → [[truc-ca]] → [[team-nen]] → [[fable-quyet]] → anh. Xem [[chi-huy]] và [[anh-long]].
-4. **Xưởng ở Mac:** `$WS` = `/Users/luongthanhvanlong/VScode/Content Creater`. Footage, render, sổ sách đều nằm ở Mac. PC chỉ ra lệnh và xem. Không kéo dữ liệu xưởng về PC.
-5. **Em phải làm trước khi bắt tay:** (a) xác định mình là ai (bảng mục 2); (b) đọc đúng các ghi chú ở bảng đó; (c) nhìn `cap_nhat` của ghi chú, cũ hơn 30 ngày thì coi là nghi vấn; (d) không chắc thì dừng (mục 5).
+1. **SoKinL**, công ty một người của anh Long; dự án **Kiếm tiền Social**: kênh YouTube "Kin" (AI + tiền bạc) + FB, TikTok. Đích: doanh thu nền tảng. [[lo-trinh]]
+2. **Ai quyết:** anh Long (R3b) → chỉ huy cầm gậy → [[truc-ca]] → [[team-nen]] → [[fable-quyet]]. [[chi-huy]], [[anh-long]]
+3. **Xưởng ở Mac:** `$WS` = `/Users/luongthanhvanlong/VScode/Content Creater`; PC chỉ ra lệnh, không kéo dữ liệu về PC.
+4. **Trước khi làm:** biết mình là ai (mục 2), đọc đúng ghi chú, `cap_nhat` > 30 ngày là nghi vấn, không chắc thì dừng (mục 5).
 
 ## 2. Em là ai? Đọc ghi chú nào?
 
@@ -33,16 +32,16 @@ File này ngắn. Đọc hết (khoảng 2 phút), rồi chỉ mở đúng ghi c
 Sau đó mở thêm ghi chú theo đề tài của việc (mục 4). Tối đa 4-5 ghi chú cho một việc.
 
 ## 3. Mười luật không được phạm
-1. Không tự làm R3. R3a (đăng bài, xoá backup đã kiểm, restart dịch vụ, push `feat/*`) chỉ qua phiếu, Fable hoặc Team nền duyệt. R3b (khoá, plist, tunnel, chi tiền ngoài kế hoạch, xoá dữ liệu chưa có bản sao đã kiểm, merge `main`) chỉ anh duyệt. Xem [[r0-r3]].
-2. Không in, chép, ghi giá trị khoá/token/`.env`/file cấu hình có khoá vào chat, log, RESULT, git. Chỉ ghi đường dẫn. Xem [[bi-mat]].
-3. Không đọc, ghi, sao chép dữ liệu RM ngân hàng (`rm-bridge`, `rm-snapshot`, `data/company`, `labs/vay-*`). RM đã xoá 26/11, không cào lại. Xem [[vung-cam]].
-4. `skills/minimal-talking-head/` tới 15/12/2026: chỉ Claude Team (toàn quyền) và Pro cá nhân (worker) được ghi, chạy, render. DSH và agent khác CẤM (AGENTS.md §16, sửa 01/12). Xem [[vung-cam]], [[pro-ca-nhan]].
-5. Không tên ngân hàng, không dữ liệu khách thật, không khuyên sản phẩm cụ thể, không lead tài chính. Xem [[ngan-hang-ymyl]].
-6. Không làm nội dung hàng loạt kiểu mẫu chung, TTS + slideshow, clip người khác, giọng AI tư vấn tài chính. Phải gắn nhãn AI. Xem [[noi-dung-nen-tang]].
-7. Không báo "xong" khi chưa có artifact + `RESULT.json` hợp lệ + mọi `qc=` xanh chạy lại độc lập. Chưa kiểm thì ghi "chưa nghiệm thu". Xem [[bao-cao-va-ban-giao]].
-8. Không ghi vào thư mục khi chưa `scope-claim`; thấy `BỊ GIỮ` thì dừng. Không chạy hai render cùng lúc. Xem [[giao-viec-dsh]].
-9. Không gọi `gflow` tiêu credit ngoài cổng ngân sách `gflow_gate.py`. Xem [[anh-va-veo]].
-10. Không sửa `AGENTS.md`, bộ kiểm (`gates/`, `checks/`) khi chưa được duyệt. Xem [[thu-tu-uu-tien]].
+1. Không tự làm R3a/R3b. [[r0-r3]]
+2. Không in, chép giá trị khoá/token/`.env`; chỉ ghi đường dẫn. [[bi-mat]]
+3. Không đụng dữ liệu RM ngân hàng (`rm-bridge`, `rm-snapshot`, `data/company`, `labs/vay-*`). [[vung-cam]]
+4. `skills/minimal-talking-head/`: chỉ Claude Team sửa; bên khác chỉ dùng, ghi ra `work/` (AGENTS.md §16). [[vung-cam]]
+5. Không tên ngân hàng, dữ liệu khách thật, khuyên sản phẩm cụ thể, lead tài chính. [[ngan-hang-ymyl]]
+6. Không nội dung hàng loạt, TTS + slideshow, clip người khác; gắn nhãn AI. [[noi-dung-nen-tang]]
+7. Không báo "xong" khi thiếu artifact + `RESULT.json` + `qc=` chạy lại xanh. [[bao-cao-va-ban-giao]]
+8. `scope-claim` trước khi ghi; không render song song. [[giao-viec-dsh]]
+9. `gflow` chỉ qua `gflow_gate.py`. [[anh-va-veo]]
+10. Không sửa `AGENTS.md`, bộ kiểm khi chưa duyệt. [[thu-tu-uu-tien]]
 
 ## 4. Mục lục theo thư mục
 
@@ -70,7 +69,7 @@ Sau đó mở thêm ghi chú theo đề tài của việc (mục 4). Tối đa 4
 | [[bi-mat]] | Khoá một cửa `~/.config/sokinl/secrets.env`, file cấm đọc, việc làm khi lộ |
 | [[ngan-hang-ymyl]] | Luật ngân hàng và nội dung tiền bạc |
 | [[noi-dung-nen-tang]] | Inauthentic, nhãn AI, bản quyền, luật từng nền tảng |
-| [[vung-cam]] | Thư mục và dữ liệu cấm đụng |
+| [[vung-cam]] · [[goc-repo]] | Thư mục và dữ liệu cấm đụng · gốc repo chỉ có mục trong `tools/root-allow.txt` (`root-lint.sh`) |
 | [[thu-tu-uu-tien]] | Luật mâu thuẫn thì theo thứ tự nào |
 
 ### quy-trinh (làm việc thế nào)
@@ -80,6 +79,8 @@ Sau đó mở thêm ghi chú theo đề tài của việc (mục 4). Tối đa 4
 | [[giao-viec-dsh]] | Task file, `write_scope`, `qc=`, `run-task.sh`, `verify-task.sh` |
 | [[mo-phien-tang-2]] | Mở phiên Claude Code trên Mac và các lệnh `mac-run` |
 | [[bao-cao-va-ban-giao]] | RESULT v2, định nghĩa "xong", báo cáo cho anh |
+| [[gem-tham-dinh-video]] | Gem soi bản dựng: phiếu mẫu, anh thả video từ Telegram, chỉ huy cắt khung xác nhận |
+| [[ho-so-viec]] | `JOB.md` chung bốn bên: đang cầm, bảng bước, dùng lại đầu ra, cầm tiếp khi hết quota |
 | [[chuan-harness]] · [[den-bao-context]] · [[trung-thuc-va-nghiem-thu]] | Chuẩn bảy khu · đèn context · sáu cổng §13 ([[cong-quy-trinh]]) · báo cáo trung thực |
 
 ### he-thong (máy và dịch vụ)
@@ -99,7 +100,7 @@ Sau đó mở thêm ghi chú theo đề tài của việc (mục 4). Tối đa 4
 |---|---|
 | [[long16]] | Engine master 16:9, DỰ KIẾN, v0 trước 05/12 |
 | [[studio-kits]] | Kit video SoKinL và Engine Motion v2 |
-| [[chon-skill]] · [[ref-scan]] | Việc nào dùng skill nào (`skill-router.sh`) · quét repo tham chiếu 3 hãng |
+| [[chon-skill]] · [[kho-skill]] · [[ref-scan]] | Việc nào dùng skill nào (`skill-router.sh`) · kho chung `skills/` + `skill-sync.sh` (4 bên cùng thấy) · quét repo tham chiếu 3 hãng |
 | [[am-thanh]] | Giọng VieNeu, phụ đề whisper, nhạc, chuẩn âm lượng |
 | [[anh-va-veo]] | Ảnh AI và Veo qua gflow (Gemini làm B-roll, project Long-Sokinl), cổng ngân sách |
 | [[kiem-chat-luong]] | QC video, gates, bộ kiểm |

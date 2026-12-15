@@ -1,9 +1,0 @@
-tunnel: adc72f0e-274f-4cf8-bcb7-adf71f59c2e3
-credentials-file: /Users/luongthanhvanlong/Documents/VScode/Content Creater/cc-chat/.tunnel/creds.json
-
-ingress:
-  - hostname: chat.kimminso.com
-    service: http://127.0.0.1:3099
-  - service: http_status:404
-
-loglevel: info

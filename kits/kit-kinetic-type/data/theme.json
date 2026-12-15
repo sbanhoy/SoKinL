@@ -3,15 +3,43 @@
   "defaultLanguage": "vi",
   "voices": {},
   "narration": "none",
-  "sceneTypes": ["kt-hook", "kt-quote", "kt-number", "kt-payoff", "kt-outro"],
-  "fonts": [
-    { "family": "Be Vietnam Pro", "weights": [400, 600, 700, 800] },
-    { "family": "JetBrains Mono", "weights": [500, 700] }
+  "sceneTypes": [
+    "kt-hook",
+    "kt-quote",
+    "kt-number",
+    "kt-payoff",
+    "kt-outro"
   ],
-  "render": { "blackPictureThreshold": 0.995 },
+  "fonts": [
+    {
+      "family": "Be Vietnam Pro",
+      "weights": [
+        400,
+        600,
+        700,
+        800
+      ]
+    },
+    {
+      "family": "JetBrains Mono",
+      "weights": [
+        500,
+        700
+      ]
+    }
+  ],
+  "render": {
+    "blackPictureThreshold": 0.995
+  },
   "review": {
     "required": false,
-    "brandBlocklist": ["Facebook", "TikTok", "Zalo", "Shopee", "Lazada"],
+    "brandBlocklist": [
+      "Facebook",
+      "TikTok",
+      "Zalo",
+      "Shopee",
+      "Lazada"
+    ],
     "risks": [],
     "checklist": [
       "Chữ trên màn hình luôn nằm trong safe box 9:16 (data/aspect.json).",
@@ -23,24 +51,72 @@
   "base": "hyperframes-kinetic-type",
   "skill_name": "sokinl-kit-kinetic-type",
   "aspect": "portrait-9x16-universal",
-  "defaultStyle": "neon-signal",
+  "defaultStyle": "framejam-[object Object]",
   "styles": {
     "neon-signal": {
       "name": "Neon signal",
       "for": "nền tối, chữ neon, glitch nhẹ, nhịp cắt theo phách mạnh",
-      "palette": { "bg": "#09090b", "ink": "#f4f4f5", "surface": "#18181b", "accent": "#00ffcc", "accent2": "#ff007f", "mute": "#a1a1aa" }
+      "palette": {
+        "bg": "#09090b",
+        "ink": "#f4f4f5",
+        "surface": "#18181b",
+        "accent": "#00ffcc",
+        "accent2": "#ff007f",
+        "mute": "#a1a1aa"
+      }
     },
     "ink-editorial": {
       "name": "Mực biên tập",
       "for": "giấy ngà, mực đen, gạch chân marker, câu quote sâu sắc",
-      "palette": { "bg": "#f7f4ed", "ink": "#18181b", "surface": "#ebe7dc", "accent": "#ea580c", "accent2": "#f59e0b", "mute": "#71717a" }
+      "palette": {
+        "bg": "#f7f4ed",
+        "ink": "#18181b",
+        "surface": "#ebe7dc",
+        "accent": "#ea580c",
+        "accent2": "#f59e0b",
+        "mute": "#71717a"
+      }
     },
     "kinetic-brutal": {
       "name": "Brutal",
       "for": "chữ khối lớn, tương phản mạnh, không bo góc, tuyên ngôn năng lượng cao",
-      "palette": { "bg": "#000000", "ink": "#ffffff", "surface": "#27272a", "accent": "#ff3b30", "accent2": "#ffcc00", "mute": "#8e8e93" }
+      "palette": {
+        "bg": "#000000",
+        "ink": "#ffffff",
+        "surface": "#27272a",
+        "accent": "#ff3b30",
+        "accent2": "#ffcc00",
+        "mute": "#8e8e93"
+      }
+    },
+    "framejam-[object Object]": {
+      "name": "SoKinL AI [object Object]",
+      "paper": "#fcf9f2",
+      "ink": "#14100a",
+      "accent": "#c0392b",
+      "bg": "#fcf9f2",
+      "text": "#14100a",
+      "surface": "#e9e6df",
+      "surfaceSubtle": "#d7d4cd",
+      "border": "#c9c6bf",
+      "textMuted": "#6c6962",
+      "badge": "#c0392b",
+      "accentGlow": "rgba(192, 57, 43, 0.28)",
+      "grid": "rgba(20, 16, 10, 0.05)",
+      "shadow": "rgba(0, 0, 0, 0.4)"
     }
   },
-  "brand": { "name": "SoKinL AI", "colors": { "primary": "#00ffcc", "secondary": "#09090b", "accent": "#ff007f" } },
-  "transitionTypes": ["cut", "flash", "slide"]
+  "brand": {
+    "name": "SoKinL AI",
+    "colors": {
+      "primary": "#00ffcc",
+      "secondary": "#09090b",
+      "accent": "#ff007f"
+    }
+  },
+  "transitionTypes": [
+    "cut",
+    "flash",
+    "slide"
+  ]
 }

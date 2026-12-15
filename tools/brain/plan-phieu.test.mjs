@@ -23,6 +23,13 @@ function root() {
   fs.mkdirSync(path.join(d, "docs", "superpowers", "plans", "briefs"), { recursive: true });
   fs.copyFileSync(SCHEMA, path.join(d, ".agents", "decisions", "schema.json"));
   fs.copyFileSync(LO_TRINH, path.join(d, "map", "kenh", "lo-trinh.md"));
+  // Fixture phải tự chứa: options của schema đồng bộ theo bảng mốc của lo-trinh vừa copy.
+  // Không đồng bộ thì test đỏ mỗi lần map/kenh/lo-trinh.md thật có mốc mới nhanh hơn schema
+  // đã commit (đúng luật bảo vệ "schema lệch lộ trình", xem test ngay dưới).
+  const sf = path.join(d, ".agents", "decisions", "schema.json");
+  const s = JSON.parse(fs.readFileSync(sf, "utf8"));
+  s.loai["don-plan"].options = ["dong", ...docMoc(d).map((i) => `noi-${i}`), "hoan", "chuyen-anh"];
+  fs.writeFileSync(sf, JSON.stringify(s, null, 2));
   return d;
 }
 

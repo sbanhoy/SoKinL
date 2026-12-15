@@ -1,0 +1,221 @@
+{
+  "title": "Lửa — thứ đầu tiên dạy con người biết chờ",
+  "source": "data/facts.md",
+  "language": "vi",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Thanh Bình",
+    "tempo": 1.0
+  },
+  "align": "estimate",
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "lines": [
+        {
+          "text": "Điều gì đã dạy con người biết chờ?"
+        },
+        {
+          "text": "Không phải một lời dạy. Mà là lửa."
+        },
+        {
+          "text": "Lửa có trước chữ viết, trước mùa màng, trước cả mái nhà."
+        }
+      ]
+    },
+    {
+      "id": "s02-boi-canh",
+      "lines": [
+        {
+          "text": "Một đốm lửa bắt được từ sét đã đổi buổi tối."
+        },
+        {
+          "text": "Đêm thôi là khoảng trống phải ngủ cho qua."
+        },
+        {
+          "text": "Quanh lửa, người ta ngồi lại lâu hơn mức cần thiết."
+        }
+      ]
+    },
+    {
+      "id": "s03-nau",
+      "lines": [
+        {
+          "text": "Luận cứ thứ nhất: lửa nấu chín thức ăn."
+        },
+        {
+          "text": "Thức ăn chín mềm hơn, dễ tiêu hơn, và để được lâu hơn."
+        },
+        {
+          "text": "Để được lâu nghĩa là có thể dành phần cho ngày mai."
+        }
+      ]
+    },
+    {
+      "id": "s04-nau-2",
+      "lines": [
+        {
+          "text": "Nhưng nấu là một việc phải đứng đợi."
+        },
+        {
+          "text": "Đợi nước sôi, đợi thịt mềm, đợi than bớt nóng."
+        },
+        {
+          "text": "Người nấu học cách nhìn lửa mà đoán thời gian."
+        },
+        {
+          "text": "Lửa to quá thì cháy, nhỏ quá thì nguội."
+        }
+      ]
+    },
+    {
+      "id": "s05-suoi",
+      "lines": [
+        {
+          "text": "Luận cứ thứ hai: lửa sưởi."
+        },
+        {
+          "text": "Có lửa, con người sống được ở nơi lạnh hơn."
+        },
+        {
+          "text": "Mùa đông thôi là mùa phải bỏ đi."
+        }
+      ]
+    },
+    {
+      "id": "s06-suoi-2",
+      "lines": [
+        {
+          "text": "Sưởi là chia nhau một khoảng ấm."
+        },
+        {
+          "text": "Muốn ấm, người ta phải ngồi gần nhau."
+        },
+        {
+          "text": "Ngồi gần nhau lâu, người ta bắt đầu nói chuyện."
+        },
+        {
+          "text": "Khoảng ấm ấy về sau thành bàn, thành nhà."
+        }
+      ]
+    },
+    {
+      "id": "s07-sang",
+      "lines": [
+        {
+          "text": "Luận cứ thứ ba: lửa kéo dài ngày."
+        },
+        {
+          "text": "Ngọn đèn đủ sáng để vá, đan, hay mài lưỡi đá."
+        },
+        {
+          "text": "Ban đêm từ chỗ để ngủ thành chỗ để làm."
+        },
+        {
+          "text": "Ngày dài ra, việc cũng dài ra."
+        }
+      ]
+    },
+    {
+      "id": "s08-sang-2",
+      "lines": [
+        {
+          "text": "Việc làm thêm cần người còn thức."
+        },
+        {
+          "text": "Thức là cách tiêu thời gian mà vẫn sinh ra thứ gì."
+        },
+        {
+          "text": "Ánh sáng nhỏ đổi luôn giờ giấc của cả nhà."
+        }
+      ]
+    },
+    {
+      "id": "s09-phan-de",
+      "lines": [
+        {
+          "text": "Nhưng lửa không chỉ là tiến bộ."
+        },
+        {
+          "text": "Cùng một bó đuốc có thể sưởi, cũng có thể đốt."
+        },
+        {
+          "text": "Người giữ được lửa cũng là người biết cách làm đau."
+        }
+      ]
+    },
+    {
+      "id": "s10-phan-de-2",
+      "lines": [
+        {
+          "text": "Nỗi sợ lửa nằm trong cách ta gọi tên nó."
+        },
+        {
+          "text": "Một bên là bếp. Một bên là cháy."
+        },
+        {
+          "text": "Không có lửa nào chỉ là lửa."
+        },
+        {
+          "text": "Một đám cháy đủ xoá một làng trong một đêm."
+        }
+      ]
+    },
+    {
+      "id": "s11-giu-lua",
+      "lines": [
+        {
+          "text": "Vậy cái chờ dạy được gì?"
+        },
+        {
+          "text": "Muốn có lửa sáng mai, tối nay phải vùi than."
+        },
+        {
+          "text": "Vùi than là một lời hẹn với chính mình."
+        }
+      ]
+    },
+    {
+      "id": "s12-cho",
+      "lines": [
+        {
+          "text": "Chờ không phải là ngồi yên."
+        },
+        {
+          "text": "Chờ là giữ cho việc đang dở không bị tắt."
+        },
+        {
+          "text": "Giữ lửa, giữ nước, giữ mẻ bánh, giữ người bên cạnh."
+        },
+        {
+          "text": "Kiên nhẫn là tên gọi khác của việc ở lại."
+        }
+      ]
+    },
+    {
+      "id": "s13-chot",
+      "lines": [
+        {
+          "text": "Lửa không dạy con người kiên nhẫn bằng lời."
+        },
+        {
+          "text": "Nó bắt con người ở lại bên thứ mình không điều khiển được."
+        },
+        {
+          "text": "Và cái ở lại đó, lâu dần thành cách sống."
+        }
+      ]
+    },
+    {
+      "id": "s14-credit",
+      "lines": [
+        {
+          "text": "Hình trong phim là tranh khắc, dựng lại theo bản in cũ."
+        },
+        {
+          "text": "Nguồn và giấy phép ghi ở phần credit."
+        }
+      ]
+    }
+  ]
+}

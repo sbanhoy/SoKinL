@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "videoReviewId": "rev_38bd0ee9c3",
+  "versionCount": 1,
+  "latestVideoVersion": 1,
+  "url": "http://localhost:2400/review/rev_045da58234",
+  "localUrl": "http://localhost:2400/review/rev_38bd0ee9c3",
+  "publicUrl": "https://framejam.kimminso.com/review/rev_045da58234",
+  "videoPath": "out/versions/v1.mp4",
+  "transcriptPath": null,
+  "updatedAt": "2026-11-06T15:12:03.673Z",
+  "storyboardReviewId": "rev_045da58234",
+  "latestStoryboardVersion": 1,
+  "storyboardLocalUrl": "http://localhost:2400/review/rev_045da58234",
+  "storyboardPublicUrl": "https://framejam.kimminso.com/review/rev_045da58234",
+  "panelCount": 6
+}

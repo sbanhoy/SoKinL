@@ -427,7 +427,12 @@ test("S0: không có s0.json thì tick y như cũ, không gọi s0.mjs", () => {
     assert.equal(r.status, 0, r.stderr);
     const [d] = docJsonl(root);
     assert.equal(d.hanh_dong.some((h) => h.loai === "s0"), false);
-    assert.deepEqual(d.hanh_dong.map((h) => h.loai), ["chay-task", "sinh-now"]);
+    // canh-bao-dia phụ thuộc dung lượng đĩa thật của máy chạy test (ngưỡng 40 GB), không liên
+    // quan S0; luật đĩa đã có test riêng qua keHoach(tt({dia_gb})). Bỏ ra để test không đỏ theo máy.
+    assert.deepEqual(
+      d.hanh_dong.map((h) => h.loai).filter((x) => x !== "canh-bao-dia"),
+      ["chay-task", "sinh-now"],
+    );
     assert.equal(fs.existsSync(calls), false);
   } finally {
     fs.rmSync(base, { recursive: true, force: true });

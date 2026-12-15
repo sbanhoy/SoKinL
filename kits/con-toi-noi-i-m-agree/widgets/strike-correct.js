@@ -5,7 +5,7 @@
 (function () {
   const { tl, h, fadeUp, type, css, register } = window.ExplainerKit;
   css(`
-    .sc-tag { display: inline-block; padding: 2px 14px; border-radius: 6px; font-weight: 800; font-size: 24px; letter-spacing: 0.08em; color: var(--on-accent); }
+    .sc-tag { display: inline-block; padding: 2px 14px; border-radius: 6px; font-weight: 800; font-size: 24px; letter-spacing: 0.08em; color: #fff; }
     .sc-tag.bad { background: var(--bad); }
     .sc-tag.ok { background: var(--ok); }
     .sc-block { margin-top: 12px; }

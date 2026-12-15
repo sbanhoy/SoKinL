@@ -1,0 +1,14 @@
+{
+  "prompt": "làm video về hesman",
+  "product": null,
+  "kit": "comic",
+  "style": "comic-halftone",
+  "styleId": "comic--style-comic-halftone",
+  "playbookId": "comic--pb-instant-social",
+  "personaMode": "casual",
+  "length": 35,
+  "files": [],
+  "clientId": "ab-test-comic-v2",
+  "ephemeral": true,
+  "createdAt": "2026-11-14T09:35:10.988Z"
+}

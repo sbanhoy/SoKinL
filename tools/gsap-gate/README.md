@@ -41,7 +41,7 @@ Lộ trình nâng từ "cảnh báo" lên "chặn": `sokinl-ai/docs/GSAP-GATE-RO
 - Chỉ soi file **gọi API GSAP** (`gsap.timeline(`, `gsap.to(`, `gsap.fromTo(`…). Nhờ vậy bỏ qua script build Node,
   bundle minify, file scene phụ (`window.CP`) — những thứ trước đây báo sai hàng nghìn dòng.
 - Bỏ qua: `node_modules`, thư mục ẩn (`.agents`, `.tmp*`), `writings`, `backup`, `examples`, `fixtures`,
-  `staging`, `agentvid-kits-2026-10`, `calibration`, `*.min.js`, `*.bak*`, và chính `tools/gsap-gate`.
+  `staging`, `calibration`, `*.min.js`, `*.bak*`, và chính `tools/gsap-gate`.
 - Engine **không dùng GSAP** (tự viết `renderAt`, như `tools/house-review`) không bị soi — vẫn phải tự giữ luật S1–S3.
 - `--path` trỏ thẳng vào 1 file thì file đó luôn được soi, kể cả nằm trong thư mục bị bỏ qua.
 

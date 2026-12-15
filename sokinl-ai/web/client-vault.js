@@ -10,7 +10,7 @@
  *    máy tính / laptop / điện thoại của người dùng (kèm kịch bản, storyboard, comments, cài đặt Playbook/Style).
  * 2. Hỗ trợ đồng bộ trực tiếp ra Thư mục trên ổ cứng máy tính (qua File System Access API `window.showDirectoryPicker`).
  * 3. Hỗ trợ xuất 1-click gói `.sokinl-project.zip` hoặc `.sokinl.json` để lưu vào Google Drive / iCloud / OneDrive / Điện thoại.
- * 4. Hỗ trợ Nhập (Import) lại gói Project từ máy tính/điện thoại/Cloud bất cứ lúc nào để mở lại cửa sổ FrameJam chỉnh sửa tiếp!
+ * 4. Hỗ trợ Nhập (Import) lại gói Project từ máy tính/điện thoại/Cloud bất cứ lúc nào để mở lại trình dựng SoKinL AI chỉnh sửa tiếp!
  * 5. Sau khi đã đóng gói & lưu về thiết bị của người dùng, tự động gửi lệnh giải phóng bộ nhớ tạm trên Mac mini (`/api/vault/purge/:id`).
  * 6. [v12.1] Web Share API (`navigator.share({ files })`): trên iPhone/Android bấm 1 chạm là gửi thẳng
  *    MP4 + `.sokinl-project.json` + `.sokinl-project.zip` vào Google Drive / iCloud Drive / Zalo / AirDrop.
@@ -149,7 +149,7 @@
 
   /**
    * Khôi phục (Re-hydrate) Project từ thiết bị của người dùng lên vùng đệm tạm của Studio
-   * để mở cửa sổ FrameJam chỉnh sửa khi Mac mini đã tự xoá bản tạm!
+   * để mở trình dựng SoKinL AI chỉnh sửa khi Mac mini đã tự xoá bản tạm!
    */
   async function ensureProjectHydratedForFrameJam(projectId) {
     if (!projectId) return false;

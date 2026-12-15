@@ -1,12 +1,12 @@
 {
-  "name": "SoKinL AI",
+  "name": "SoKinL Studio",
   "slug": "sokinl-ai",
-  "signature": "SoKinL AI",
-  "signatureAt": 1.0,
-  "tagline": "Làm video từ những gì bạn có.",
-  "hudLabel": "SOKINL AI",
+  "signature": "SoKinL Studio",
+  "signatureAt": 1,
+  "tagline": "Create · Automate · Inspire",
+  "hudLabel": "SOKINL STUDIO",
   "outroLine": "",
-  "url": "editor.kimminso.com",
+  "url": "studio.kimminso.com",
   "logo": "assets/brand/logo-dark-bg.png",
   "colors": {
     "primary": "#52d6a4",

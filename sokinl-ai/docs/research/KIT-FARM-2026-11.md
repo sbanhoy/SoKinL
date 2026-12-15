@@ -1,7 +1,7 @@
 # Research — Kit `farm` (Farm market — Bán nông sản & đặc sản, 9:16)
 
 Ngày làm: 2026-11-03. Người làm: Gemini Worker (theo spec DSH F6). Trạng thái: G1 xong, G2 xong, G3 chờ render mẫu.
-Kit đích: `agentvid-motion-farm-market-9x16` (engine HTML/CSS + Remotion/HyperFrames + Chrome + ffmpeg, khổ dọc 9:16).
+Kit đích: `sokinl-motion-farm-market-9x16` (engine HTML/CSS + Remotion/HyperFrames + Chrome + ffmpeg, khổ dọc 9:16).
 
 ---
 
@@ -67,7 +67,7 @@ Cấu trúc kịch bản chuẩn cho video 25–45 giây bán 1 sản phẩm nô
 
 ## 5. Quyết định triển khai
 
-- **Engine:** `agentvid-motion-farm-market-9x16` (HTML/CSS + Remotion/HyperFrames + Chrome + ffmpeg), chạy độc lập không phụ thuộc kit khác.
+- **Engine:** `sokinl-motion-farm-market-9x16` (HTML/CSS + Remotion/HyperFrames + Chrome + ffmpeg), chạy độc lập không phụ thuộc kit khác.
 - **Visual/Style:** Mặc định `kraft` (v2 phong cách sạp chợ quê, giấy ấm #f4ede2, hairline, tem cao su); tuỳ chọn `gift` (quà biếu đặc sản cao cấp, serif + gold) hoặc `fresh` (tươi sạch chung cư, sticker mint).
 - **Giọng đọc:** VieNeu một take toàn bài, mặc định `Ngọc Huyền` (nữ miền Bắc dịu dàng, tin cậy) hoặc chuyển đổi linh hoạt theo vùng miền đặc sản (`Thanh Bình`, `Thiện Minh`, `Trúc Ly`).
 - **Nhạc & âm thanh:** Track nhạc acoustic/dân dã mộc mạc có license rõ ràng ghi trong `MUSIC-LICENSE.md`, xếp bed theo beat grid; âm lượng nhạc nhỏ hơn voice 4–6 dB; không dùng âm thanh AI trôi nổi.

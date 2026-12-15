@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Cover</title>
+<!--
+  Ảnh bìa có tham số: make_cover.py mở file này với ?data=<json>. Không gọi mạng; font nằm cạnh (fonts/).
+  data = { style:'A'|'B'|'C', aspect:'9x16'|'16x9', palette:{bg,ink,accent,accent2,surface,bad},
+           title, sub, big, bigLabel, bigKind:'number'|'button', example, tag, tagNum, brand:{name,logo}, mascot (URL) }
+  Vùng an toàn 9:16: chữ chính trong 1080x1200 giữa (TikTok cắt 3:4), góc dưới trái bị số lượt xem che -> logo nằm trên y 1500.
+-->
+<style>
+@font-face{font-family:BVP;font-weight:600;src:url(fonts/be-vietnam-pro-600.ttf)}
+@font-face{font-family:BVP;font-weight:700;src:url(fonts/be-vietnam-pro-700.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow:hidden;background:#000}
+#c{position:relative;overflow:hidden;font-family:BVP,sans-serif;color:var(--ink);background:var(--bgfill)}
+.P{width:1080px;height:1920px}
+.L{width:1920px;height:1080px}
+.tag{position:absolute;display:flex;gap:14px;align-items:center;font-weight:700;font-size:40px;line-height:1}
+.tag .s{background:var(--ink);color:var(--bg);padding:16px 26px;border-radius:12px}
+.tag .n{background:var(--hl);color:var(--on-hl);padding:16px 24px;border-radius:12px}
+.logo{position:absolute;display:flex;align-items:center;gap:16px;font-weight:700;font-size:42px;line-height:1}
+.logo img{width:76px;height:76px;border-radius:50%;object-fit:cover}
+.t{position:absolute;font-weight:700;letter-spacing:-.01em}
+.t .ln{display:block;white-space:nowrap}
+.hl{position:relative;display:inline-block;z-index:0;color:var(--on-hl)}
+.hl::before{content:"";position:absolute;left:-10px;right:-10px;top:14%;bottom:0;background:var(--hl);z-index:-1;transform:rotate(-1.2deg);border-radius:6px}
+.sub{position:absolute;font-weight:600;font-size:52px;line-height:1.25;text-wrap:balance}
+img.m{position:absolute;filter:drop-shadow(0 14px 16px rgba(0,0,0,.28))}
+.card{position:absolute;background:var(--surface);color:var(--on-surface);border-radius:12px;box-shadow:0 18px 34px rgba(0,0,0,.28);padding:40px 50px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.card::before{content:"";position:absolute;left:60px;top:-22px;width:210px;height:46px;background:var(--hl);opacity:.85;transform:rotate(-3deg)}
+.big{font-weight:700;line-height:1;white-space:nowrap;display:inline-block;letter-spacing:-.03em;color:var(--bigc)}
+.big.btn{background:var(--accent);color:var(--on-accent);padding:44px 120px;border-radius:26px;letter-spacing:0;box-shadow:0 10px 0 rgba(0,0,0,.25)}
+.biglab{text-wrap:balance;font-size:46px;font-weight:600;margin-top:34px;line-height:1.25;max-width:880px}
+.ex{position:absolute;right:30px;top:24px;background:var(--hl);color:var(--on-hl);font-weight:700;font-size:30px;letter-spacing:.08em;padding:8px 18px;border-radius:999px}
+/* 9:16 */
+.P .tag{left:60px;top:370px}
+.P .logo{left:60px;top:1500px}
+.P.A .t,.P.C .t{left:60px;top:470px;width:960px}
+.P.B .t{left:60px;top:1170px;width:960px}
+.P.B .card{left:60px;right:60px;top:500px;height:620px}
+.P img.m{right:40px;top:1110px}
+/* 16:9 */
+.L .tag{left:100px;top:90px}
+.L .logo{left:100px;top:930px}
+.L.A .t,.L.C .t{left:100px;top:200px;width:1060px}
+.L.B .t{left:960px;top:260px;width:860px}
+.L.B .card{left:100px;top:170px;width:780px;height:700px}
+.L img.m{right:80px;bottom:80px}
+</style></head>
+<body><div id="c"></div>
+<script>
+const CFG={
+ P:{W:1080,H:1920,startFs:{A:150,B:124,C:160},minFs:110,lh:1.05,titleW:960,titleH:{A:640,B:330,C:640},mascotH:440,subGap:34,bigMin:120,bigStart:300},
+ L:{W:1920,H:1080,startFs:{A:140,B:120,C:150},minFs:100,lh:1.05,titleW:1060,titleH:{A:560,B:560,C:560},mascotH:680,subGap:30,bigMin:110,bigStart:260}
+};
+const q=new URLSearchParams(location.search), D=JSON.parse(q.get('data')||'{}');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const hex=h=>{h=h.replace('#','');if(h.length===3)h=h.split('').map(x=>x+x).join('');return[0,2,4].map(i=>parseInt(h.substr(i,2),16))};
+const rgb=a=>'#'+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+const lum=h=>{const[r,g,b]=hex(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b};
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const mix=(a,b,t)=>rgb(hex(a).map((v,i)=>v+(hex(b)[i]-v)*t));
+const onC=h=>cr(h,'#17130e')>=cr(h,'#fffdf6')?'#17130e':'#fffdf6';
+// chữ trên nền: giữ màu mong muốn nếu đủ tương phản, không thì đen/trắng
+const legible=(want,bg,min=4.5)=>cr(want,bg)>=min?want:onC(bg);
+
+function colors(style,p){
+ const P=Object.assign({bg:'#f4ead2',ink:'#2a2118',accent:'#0b544b',accent2:'#f2c14e',surface:'#fffdf6',bad:'#b8322a'},p||{});
+ let bg=P.bg,ink=P.ink;
+ if(style==='C'){ // nền đậm chữ sáng: lấy màu tối nhất trong bảng màu làm nền
+  const c=[P.accent,P.ink,P.bg].sort((a,b)=>lum(a)-lum(b));
+  bg=c[0]; if(lum(bg)>.35)bg=mix(bg,'#000000',.55);
+  const l=[P.bg,P.surface,P.ink].sort((a,b)=>lum(b)-lum(a));
+  ink=l[0];
+ }
+ const hlc=[P.accent2,P.accent,ink].find(x=>cr(x,bg)>=2.2)||ink;
+ const v={bg,ink:legible(ink,bg,4.5),hl:hlc,accent:P.accent,surface:P.surface,bad:P.bad};
+ v.onhl=onC(v.hl); v.onsurface=legible(P.ink,P.surface,4.5); v.onaccent=onC(v.accent);
+ v.bgfill=`radial-gradient(ellipse at 50% 38%,${mix(bg,'#ffffff',.10)} 0%,${bg} 62%,${mix(bg,'#000000',.12)} 100%)`;
+ return v;
+}
+let probe;
+function wd(s){probe=probe||document.body.appendChild(document.createElement('span'));
+ probe.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font:700 100px BVP;letter-spacing:-.01em';
+ probe.textContent=s;return probe.getBoundingClientRect().width}
+// "chữ thường [[nhấn]] chữ|dòng hai" -> các dòng; '|' = ngắt tay, không có '|' = tự cân dòng
+function parseTitle(t){
+ const manual=t.includes('|');
+ const rows=t.split('|').map(r=>{const out=[];let hl=false;
+  r.split(/(\[\[|\]\])/).forEach(p=>{if(p==='[[')hl=true;else if(p===']]')hl=false;else p.split(/\s+/).filter(Boolean).forEach(w=>out.push({w,hl}))});return out});
+ return{manual,rows};
+}
+function partitions(words,n){ // mọi cách chia n dòng liên tiếp
+ if(n===1)return[[words]];const out=[];
+ for(let i=1;i<=words.length-n+1;i++)partitions(words.slice(i),n-1).forEach(r=>out.push([words.slice(0,i)].concat(r)));return out}
+const lineText=l=>l.map(x=>x.w).join(' ');
+function layoutTitle(t,maxW,maxH,start,min,lh){
+ const {manual,rows}=parseTitle(t); const all=[].concat(...rows);
+ const W=maxW-24; // chừa chỗ cho nền nhấn
+ const fsFor=ls=>Math.min(start,W/Math.max(...ls.map(l=>wd(lineText(l))))*100);
+ let cands=[];
+ if(manual)cands=[rows];
+ else for(let n=1;n<=4&&n<=all.length;n++)partitions(all,n).forEach(o=>{
+  const widow=o.length>1&&o[o.length-1].length<2&&all.length>3; if(!widow)cands.push(o)});
+ // không để dòng nào chỉ có một chữ (đầu, giữa hay cuối) khi tiêu đề từ 4 chữ trở lên
+ if(!manual&&all.length>=4){const two=cands.filter(o=>o.every(l=>l.length>=2));if(two.length)cands=two}
+ let best=null;
+ cands.forEach(o=>{const fs=Math.floor(fsFor(o)/2)*2, h=o.length*fs*lh, ok=fs>=min&&h<=maxH&&(o.length<=3||manual);
+  const ws=o.map(l=>wd(lineText(l))), spread=(Math.max(...ws)-Math.min(...ws))/100*fs/10;
+  const score=(ok?1e6:0)+fs*10-o.length*3-spread;
+  if(!best||score>best.score)best={o,fs,ok,score}});
+ return best;
+}
+function lineHtml(l){let h='',i=0;
+ while(i<l.length){const f=l[i].hl;let j=i,s=[];while(j<l.length&&l[j].hl===f)s.push(l[j++].w);
+  h+=(h?' ':'')+(f?'<span class="hl">'+esc(s.join(' '))+'</span>':esc(s.join(' ')));i=j}
+ return h}
+function build(){
+ const asp=D.aspect==='16x9'?'L':'P', cfg=CFG[asp], style=D.style||'A', c=document.getElementById('c');
+ const titleW=asp==='L'&&style==='B'?860:cfg.titleW;
+ const col=colors(style,D.palette), root=document.documentElement.style;
+ [['--bg',col.bg],['--ink',col.ink],['--hl',col.hl],['--on-hl',col.onhl],['--accent',col.accent],['--on-accent',col.onaccent],
+  ['--surface',col.surface],['--on-surface',col.onsurface],['--bgfill',col.bgfill]].forEach(([k,v])=>root.setProperty(k,v));
+ document.documentElement.style.width=cfg.W+'px';document.body.style.cssText='width:'+cfg.W+'px;height:'+cfg.H+'px';
+ c.className=asp+' '+style;
+ let h='';
+ if(D.tag)h+=`<div class="tag"><span class="s">${esc(D.tag)}</span>${D.tagNum?`<span class="n">${esc(D.tagNum)}</span>`:''}</div>`;
+ h+='<div class="t"></div>';
+ if(style!=='B'&&D.sub)h+=`<div class="sub">${esc(D.sub)}</div>`;
+ if(style==='B')h+=`<div class="card"><div class="big ${D.bigKind==='button'?'btn':''}">${esc(D.big||'')}</div>${D.bigLabel?`<div class="biglab">${esc(D.bigLabel)}</div>`:''}${D.example?`<div class="ex">${esc(D.exampleLabel||'VÍ DỤ')}</div>`:''}</div>`;
+ if(D.mascot&&(style!=='B'||asp==='L'))h+=`<img class="m" src="${D.mascot}">`;
+ if(D.brand&&(D.brand.name||D.brand.logo))h+=`<div class="logo">${D.brand.logo?`<img src="${D.brand.logo}">`:''}${D.brand.name?`<b>${esc(D.brand.name)}</b>`:''}</div>`;
+ c.innerHTML=h;
+ const t=c.querySelector('.t'), res=layoutTitle(D.title||'',titleW,cfg.titleH[style],cfg.startFs[style],cfg.minFs,cfg.lh);
+ t.style.fontSize=res.fs+'px';t.style.lineHeight=cfg.lh;
+ t.innerHTML=res.o.map(l=>'<span class="ln">'+lineHtml(l)+'</span>').join('');
+ const info={style,aspect:asp,titleOk:res.ok};
+ if(style==='B'){
+  const big=c.querySelector('.big'),card=c.querySelector('.card');
+  const neg=/^[−-]/.test(String(D.big||''));
+  big.style.setProperty('--bigc',D.bigKind==='button'?'#fff':(neg?(D.palette&&D.palette.bad)||'#b8322a':legible(col.accent,col.surface,3)));
+  let fs=cfg.bigStart;big.style.fontSize=fs+'px';const cw=card.clientWidth-(D.bigKind==='button'?60:100);
+  while(big.getBoundingClientRect().width>cw&&fs>cfg.bigMin){fs-=6;big.style.fontSize=fs+'px'}
+  info.bigFs=fs;info.bigFits=big.getBoundingClientRect().width<=cw;
+  if(asp==='L')t.style.top=Math.max(170,(cfg.H-t.offsetHeight)/2-30)+'px';
+ }else{
+  const sub=c.querySelector('.sub');
+  if(sub){sub.style.left=getComputedStyle(t).left;sub.style.width=getComputedStyle(t).width;
+   sub.style.top=(t.offsetTop+t.offsetHeight+cfg.subGap)+'px';
+   if(asp==='L')sub.style.fontSize='46px';
+   info.subLines=Math.round(sub.getBoundingClientRect().height/(parseFloat(getComputedStyle(sub).fontSize)*1.25));
+   info.subBottom=sub.offsetTop+sub.offsetHeight}
+ }
+ const m=c.querySelector('img.m');
+ if(m&&m.naturalHeight){const sc=cfg.mascotH/m.naturalHeight;m.style.height=cfg.mascotH+'px';m.style.width=Math.round(m.naturalWidth*sc)+'px'}
+ return info;
+}
+function metrics(info){
+ const t=document.querySelector('.t'),ls=[...t.querySelectorAll('.ln')],o=Object.assign({},info);
+ o.lines=ls.length;o.fs=parseFloat(t.style.fontSize);
+ o.lastWords=ls.length?ls[ls.length-1].textContent.trim().split(/\s+/).length:0;
+ o.titleBottom=t.offsetTop+t.offsetHeight;
+ const W=parseFloat(document.body.style.width);let over=false;
+ document.querySelectorAll('#c *').forEach(e=>{if(e.closest('.card::before'))return;const r=e.getBoundingClientRect();if(r.width&&e.tagName!=='IMG'&&(r.right>W-40||r.left<40)&&!e.classList.contains('hl'))over=true});
+ o.overflow=over;
+ if(info.aspect==='P'){const bot=Math.max(o.titleBottom,o.subBottom||0);o.safeZoneOk=t.offsetTop>=360&&(info.style==='B'||bot<=1560)}
+ const m=document.querySelector('img.m'),rect=e=>e.getBoundingClientRect();
+ o.mascotOverlap=!!(m&&[...document.querySelectorAll('.ln,.sub')].some(e=>{const a=rect(e),b=rect(m);return e.textContent.trim()&&a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top}));
+ return o}
+const loadImg=u=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=u});
+Promise.all(['700 100px BVP','600 50px BVP'].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready)
+ .then(()=>Promise.all([D.mascot,D.brand&&D.brand.logo].filter(Boolean).map(loadImg)))
+ .then(async()=>{const info=build();await document.fonts.ready;window.__m=metrics(info);document.body.dataset.ready='1'});
+</script></body></html>

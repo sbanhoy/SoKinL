@@ -14,7 +14,7 @@
 
 /* product label as a big white sticker + a lemon sticker */
 .jar-label { background: var(--surface, #fff); border: 0; border-radius: 60px; box-shadow: 0 0 0 16px var(--lime), 0 30px 60px rgba(0, 0, 0, 0.3); }
-.jl-top, .jl-bottom { font: 700 56px/1.45 var(--display); color: color-mix(in srgb, var(--paper, #eaf6df) 12%, var(--ink, #17301f)); }
+.jl-top, .jl-bottom { font: 700 56px/1.45 var(--display); color: var(--ink); }
 .jl-title { font: 800 110px/1.4 var(--display); color: var(--accent); margin: 20px 0; } /* Baloo runs tall: room between lines */
 .stamp { width: 260px; height: 260px; border: 10px solid #fff; background: var(--lemon); color: var(--ink); box-shadow: 0 16px 30px rgb(var(--ink-rgb, 23 48 31) / 0.3); }
 .stamp span { font: 800 44px/1.1 var(--display); letter-spacing: 0; }

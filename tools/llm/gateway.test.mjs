@@ -206,3 +206,71 @@ test("sổ ghi đúng 1 dòng, đủ trường, không lộ khoá/nội dung", a
     await teardown(server);
   }
 });
+
+const TOOLS = [
+  {
+    type: "function",
+    function: {
+      name: "read_file",
+      description: "đọc một file",
+      parameters: { type: "object", properties: { path: { type: "string" } }, required: ["path"] },
+    },
+  },
+];
+
+function toolReply() {
+  return {
+    status: 200,
+    body: {
+      choices: [
+        {
+          finish_reason: "tool_calls",
+          message: {
+            content: null,
+            tool_calls: [
+              { id: "call_1", type: "function", function: { name: "read_file", arguments: '{"path":"AGENTS.md"}' } },
+            ],
+          },
+        },
+      ],
+      usage: { prompt_tokens: 5, completion_tokens: 6 },
+    },
+  };
+}
+
+test("có tools thì gửi tools + tool_choice auto, trả toolCalls", async () => {
+  setup();
+  const { server, seen, base } = await stub([toolReply()]);
+  process.env.CMD_BASE_URL = base;
+  try {
+    const r = await chat({ caller: "test-tools", messages: [{ role: "user", content: "đọc file" }], tools: TOOLS });
+    assert.equal(r.ok, true);
+    assert.equal(r.text, "");
+    assert.equal(seen.length, 1);
+    assert.deepEqual(seen[0].body.tools, TOOLS);
+    assert.equal(seen[0].body.tool_choice, "auto");
+    assert.equal(r.toolCalls.length, 1);
+    assert.equal(r.toolCalls[0].id, "call_1");
+    assert.equal(r.toolCalls[0].function.name, "read_file");
+    assert.equal(r.toolCalls[0].function.arguments, '{"path":"AGENTS.md"}');
+  } finally {
+    await teardown(server);
+  }
+});
+
+test("không tools thì không gửi tools/tool_choice, toolCalls rỗng", async () => {
+  setup();
+  const { server, seen, base } = await stub([reply()]);
+  process.env.CMD_BASE_URL = base;
+  try {
+    const r = await chat({ caller: "test-khong-tools", messages: [{ role: "user", content: "chào" }] });
+    assert.equal(r.ok, true);
+    assert.equal(r.text, '{"x":1}');
+    assert.equal(seen.length, 1);
+    assert.equal("tools" in seen[0].body, false);
+    assert.equal("tool_choice" in seen[0].body, false);
+    assert.deepEqual(r.toolCalls, []);
+  } finally {
+    await teardown(server);
+  }
+});

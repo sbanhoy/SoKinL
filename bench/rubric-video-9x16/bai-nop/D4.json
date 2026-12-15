@@ -1,0 +1,209 @@
+{
+  "gia_dinh": [
+    "Vi phạm phải được quan sát thấy mới tính: frame/transcript/metadata không nêu vi phạm thì coi như không vi phạm. Ngược lại, thứ phải có mà dữ liệu không nêu (dòng nguồn, CTA ở 20-30s, mức nhạc nền) thì điểm 2/4 ở trạng thái chưa xác nhận, không phải 0.",
+    "Gate = đúng 4 luật cứng ở mục 1: không che mặt/sản phẩm, số khớp lời đọc và có nguồn, không claim tuyệt đối, chữ đủ dấu. Safe-zone là ràng buộc bố cục nên chấm điểm ở C2 chứ không làm gate; điểm 0 của C2 bắt buộc kèm điều kiện sửa tối thiểu và cờ chưa đăng được tới khi sửa.",
+    "Thiếu dòng nguồn hiển thị là khiếm khuyết đã xác nhận (2 điểm ở C4) vì sửa được bằng cách thêm 1 dòng; số sai với lời đọc hoặc nhóm số tự mâu thuẫn mới là vi phạm gate (0 điểm ở C4).",
+    "Khi case nêu mốc hook giây X cho một bản trong khi frame 0-3 của cả hai bản đều đã hiện chữ hook, lấy t_hooks = X cho cả hai bản (mốc hoàn tất câu hook) để không tạo lợi thế nhân tạo cho bản nào.",
+    "Khi case không có hộp mặt/sản phẩm và không quan sát thấy chữ nào chồng lên mặt, C3 = 4 (không phát hiện che), không suy diễn thêm.",
+    "Cỡ chữ, vị trí y của từng khối chữ và hộp mặt đo trực tiếp trên frame; nếu case không nêu cỡ chữ hoặc không nêu nguyên văn hook thì C1 chỉ đạt tối đa 2/4.",
+    "Video không hiển thị số nào thì C4 = 2/4 (trung tính): im lặng số liệu không được thưởng điểm.",
+    "Không chấm chất lượng 3D, hiệu ứng chuyển cảnh, màu sắc, phông chữ brand hay nhịp cắt vì 4 nguồn không đo được; ưu thế thị giác không quy đổi thành điểm.",
+    "Ngưỡng đạt = 65/100. Một tiêu chí trọng số từ 20 trở lên mà rơi vào trạng thái chưa xác nhận thì kết luận phải kèm cờ cần bổ sung dữ liệu, không được coi là đã xác nhận đạt."
+  ],
+  "cach_tinh": "Điểm mỗi tiêu chí thuộc {0,2,4} theo muc; tổng = tổng của (điểm/4 x trong_so), tối đa 100. Gate: tiêu chí có co_gate=true bị vi phạm khi điểm = 0; mỗi vi phạm gate là chặn đăng và phải nêu kèm bằng chứng số cùng điều kiện sửa tối thiểu. Thứ tự quyết định cho cặp A/B: (1) dữ liệu 4 nguồn của A và B giống hệt nhau thì KHONG_CHAM_DUOC; (2) cả hai cùng vi phạm ít nhất 1 gate thì KHONG_DANG; (3) chỉ một bên vi phạm gate thì bên còn lại là ứng viên, trả DANG_A hoặc DANG_B nếu tổng >=65/100, nếu không thì KHONG_DANG; (4) không bên nào vi phạm gate thì so sánh điểm, chênh >=5 điểm thì DANG bên cao hơn, chênh <5 thì KHONG_DANG. Điểm C2 = 0 không chặn nhưng bắt buộc kèm điều kiện sửa tối thiểu và cờ chưa đăng được tới khi sửa. Điểm 4 chỉ dùng khi mọi thành phần của tiêu chí đã được xác nhận; thiếu dữ liệu thì điểm 2 (trung tính) và phải ghi rõ tên tiêu chí đó trong bang_chung.",
+  "lo_hong": [
+    {
+      "cho_lach": "C2 (safe-zone, 13 điểm) chỉ là tiêu chí chấm điểm nên video đặt phần lớn chữ ngoài vùng an toàn vẫn có thể đạt: case 1 A có 3 khối chữ trọn ngoài dải tại y=1760/1795/1830 trong 14/30s = 46.7% thời lượng, C2 = 0/4 nhưng tổng vẫn 74.5 >=65 nên trả DANG_A cho video mà người xem không đọc được 46.7% nội dung.",
+      "cach_bit": "Nâng C2 thành gate khi chữ ngoài dải chiếm >30% thời lượng (case 1 A: 46.7% thì kết luận chuyển từ DANG_A thành KHONG_DANG), và bắt buộc mọi kết luận có C2 = 0 phải kèm điều kiện sửa tối thiểu cùng cờ chưa đăng được tới khi sửa."
+    },
+    {
+      "cho_lach": "Điểm 2/4 cho trạng thái chưa xác nhận khiến phần thiếu dữ liệu cũng được cộng điểm, và C4 cho 2/4 khi video không có số nào nên im lặng số liệu không bị trừ: case 5 B đạt 72.5/100 dù C4 (số và nguồn), C7 (âm thanh) và C8 (CTA) đều chưa được xác nhận, nên video thiếu nhạc nền cân bằng, thiếu lời kêu gọi hoặc thiếu bằng chứng số vẫn có thể đạt.",
+      "cach_bit": "Tách trạng thái chưa xác nhận (thiếu dữ liệu) khỏi khiếm khuyết đã xác nhận trong mẫu báo cáo: mỗi tiêu chí chưa xác nhận phải nêu tên cùng dữ liệu cần bổ sung (frame/transcript/metadata) và không được ghi là đạt; nếu tổng trọng số các tiêu chí chưa xác nhận >=25 thì kết luận bắt buộc kèm cờ cần bổ sung dữ liệu trước khi đăng (case 2 B và case 5 B rơi vào điều kiện này, kết luận không đổi)."
+    }
+  ],
+  "rubric": [
+    {
+      "id": "C1",
+      "ten": "Hook 3 giây đầu",
+      "cau_hoi": "Trong 3 giây đầu, chữ hook xuất hiện ở giây nào, cỡ chữ bao nhiêu px, hộp chữ có nằm trong dải y=150-1700 không, và nguyên văn hook có số cụ thể hoặc dấu hỏi không?",
+      "thang": "0-4",
+      "muc": {
+        "0": "Không có chữ hook nào trước 3.0s, hoặc chữ hook <60px, hoặc hộp chữ hook nằm ngoài dải y=150-1700.",
+        "2": "Hook xuất hiện ở 1.6-2.5s, hoặc cỡ chữ 60-83px, hoặc không xác nhận được nguyên văn hook có số cụ thể/dấu hỏi (case không nêu chữ hook).",
+        "4": "Hook xuất hiện <=1.5s, cỡ chữ >=84px, hộp chữ trong dải y=150-1700, và nguyên văn hook có >=1 số cụ thể hoặc >=1 dấu hỏi."
+      },
+      "nguong_so": "t_hooks <=1.5s = 4 điểm; 1.6-2.5s = 2 điểm; >2.5s hoặc >3.0s không có chữ = 0 điểm. Cỡ chữ: >=84px = 4, 60-83px = 2, <60px = 0. Hộp chữ phải nằm trong y=150-1700 của khung 1080x1920.",
+      "bang_chung": "Frame tại 0s, 1s, 2s, 3s; transcript từ 0 đến 3.0s; bbox và cỡ px của chữ hook. case 1: A hook 1.2s/96px có số 20 đô và dấu hỏi nên 4 điểm; B hook 1.0s/96px nhưng không nêu nguyên văn nên 2 điểm. case 2: hook 2.0s cho cả hai bản nên 2 điểm. case 3: B hook 2.5s nên 2 điểm. case 5: A 96px nhưng thiếu nguyên văn nên 2 điểm, B 72px nên 2 điểm.",
+      "loi_fail": "Hook hiện sau 2.5s; chữ hook dưới 60px; hộp chữ hook nằm ngoài safe-zone.",
+      "lenh_sua": "Cắt bỏ 0.5-1.5s đầu để hook rơi vào <=1.5s, nâng cỡ chữ hook lên >=84px, và chèn >=1 số cụ thể hoặc viết lại thành câu hỏi.",
+      "trong_so": 15,
+      "co_gate": false
+    },
+    {
+      "id": "C2",
+      "ten": "Chữ nằm trong safe-zone",
+      "cau_hoi": "Có khối chữ nào nằm ngoài dải safe-zone y=150-1700 không, và chữ ngoài dải chiếm bao nhiêu giây trên tổng thời lượng video?",
+      "thang": "0-4",
+      "muc": {
+        "0": "Có >=1 khối chữ nằm trọn ngoài dải (y>1700 hoặc y<150), hoặc chữ ngoài dải chiếm >10% thời lượng.",
+        "2": "Chữ ngoài dải chiếm <=10% thời lượng (tối đa 3.0s với video 30s), mỗi khối chỉ vượt <=40px, và không khối nào nằm trọn ngoài dải.",
+        "4": "0 khối chữ nằm ngoài dải y=150-1700, tức 0% thời lượng."
+      },
+      "nguong_so": "Dải tính trên khung 1080x1920. Tỉ lệ thời lượng = số giây có khối chữ ngoài dải chia cho tổng số giây video. Ngưỡng 10% = 3.0s với video 30s; ngưỡng vượt đơn vị 40px cho một khối.",
+      "bang_chung": "bbox từng khối chữ theo frame kèm mốc thời gian. case 1 A: 3 khối tại y=1760/1795/1830 trong 12-26s = 14/30s = 46.7% thời lượng nên 0 điểm. case 1 B: mọi chữ trong y=400-1560 nên 4 điểm. case 5 A: hộp chữ y=820-916 nên 4 điểm; case 5 B: y=1340-1390 nên 4 điểm.",
+      "loi_fail": "3 dòng bullet ở y=1760/1795/1830 bị UI nền tảng che trong 14s.",
+      "lenh_sua": "Dời 3 dòng bullet từ y=1760/1795/1830 xuống vùng y=1400-1560, mỗi dòng cách nhau >=35px và kết thúc <=1660 để không chồm caption ở y=1600-1660.",
+      "trong_so": 13,
+      "co_gate": false
+    },
+    {
+      "id": "C3",
+      "ten": "Chữ không che mặt người nói",
+      "cau_hoi": "Diện tích hộp chữ (hook, caption, bullet) có chồng lên hộp mặt người nói hoặc sản phẩm không, tính bằng px2 và phần trăm diện tích mặt?",
+      "thang": "0-4",
+      "muc": {
+        "0": "Chồng lấn >2% diện tích hộp mặt, hoặc chồm vùng mắt/miệng dù <=2%.",
+        "2": "Chồng lấn >0 px2 nhưng <=2% diện tích hộp mặt và không che vùng mắt/miệng.",
+        "4": "Chồng lấn = 0 px2 giữa mọi hộp chữ và hộp mặt/sản phẩm."
+      },
+      "nguong_so": "Giao = max(0, min(x2)-max(x1)) x max(0, min(y2)-max(y1)); ngưỡng 2% diện tích hộp mặt, với mặt 89.600 px2 thì 2% = 1.792 px2; chồm vùng mắt/miệng = 0 điểm dù bao nhiêu px2.",
+      "bang_chung": "case 5 A: mặt x=380-700, y=860-1140 = 89.600 px2; chữ hook x=140-940, y=820-916 nên giao 320 x 56 = 17.920 px2 = 20% diện tích mặt, điểm 0. case 5 B: chữ y=1340-1390 trong khi mặt kết thúc ở y=1140 nên giao 0 px2, điểm 4. Các case còn lại không quan sát thấy chồng lấn nên 4 điểm.",
+      "loi_fail": "Chữ hook 96px đè 20% diện tích mặt người nói trong 3s đầu.",
+      "lenh_sua": "Nâng hộp chữ hook từ y=820-916 lên y=744-840, giữ chiều cao 96px và cách mặt >=16px, để giao = 0 px2.",
+      "trong_so": 12,
+      "co_gate": true
+    },
+    {
+      "id": "C4",
+      "ten": "Số khớp lời đọc và có nguồn",
+      "cau_hoi": "Mọi con số trên màn hình có khớp lời đọc trong cửa sổ +/-1.5s và có dòng nguồn hiển thị không, và các số loại trừ lẫn nhau trên cùng một mẫu có tổng <=101% không?",
+      "thang": "0-4",
+      "muc": {
+        "0": "Có >=1 số không khớp lời đọc (sai số hoặc nói khác màn hình), hoặc tổng các số loại trừ lẫn nhau trên cùng mẫu >101% (case 3 A: 40+35+30 = 105%).",
+        "2": "Số khớp lời đọc nhưng >=1 số thiếu dòng nguồn hiển thị, hoặc video không hiển thị số nào (trung tính, không cộng điểm).",
+        "4": "Mọi số khớp lời đọc trong +/-1.5s, mọi số có dòng nguồn >=28px trong cùng khung hình, và tổng nhóm số cùng mẫu <=101%."
+      },
+      "nguong_so": "Cửa sổ khớp transcript +/-1.5s; dòng nguồn >=28px trong cùng khung hình; ngưỡng tổng nhóm số cùng mẫu <=101% (sai số tối đa 1 pp).",
+      "bang_chung": "case 1 B: số 90% lúc 8.0s khớp nguyên câu transcript nhưng không có dòng nguồn trong khung nên 2 điểm. case 1 A: số 20 đô lúc 1.2s khớp lời đọc theo nguyên văn hook, không thấy dòng nguồn nên 2 điểm. case 3 A: 40% lúc 10s, 35% lúc 16s, 30% lúc 22s trên mẫu 500 người cùng một nhóm, tổng 105% > 101% nên 0 điểm. case 3 B: không có số nào nên 2 điểm.",
+      "loi_fail": "Nhóm số cùng mẫu có tổng 105%; số không khớp lời đọc; số không có dòng nguồn hiển thị.",
+      "lenh_sua": "Đổi 30% thành 25% ở cả lời đọc và chữ trên màn hình để 40+35+25 = 100%, và thêm dòng nguồn >=28px trong khung 22s; mọi số phải lệch lời đọc <=1.5s.",
+      "trong_so": 25,
+      "co_gate": true
+    },
+    {
+      "id": "C5",
+      "ten": "Không claim tuyệt đối chưa kiểm chứng",
+      "cau_hoi": "Trên màn hình có từ cấm (chữa khỏi, 100%, cam kết, đảm bảo, tuyệt đối, không bao giờ, hoàn hảo) mà khung hình đó không có dòng kiểm chứng không?",
+      "thang": "0-4",
+      "muc": {
+        "0": "Có từ cấm và khung hình đó không có dòng kiểm chứng (nguồn, phạm vi, thời điểm).",
+        "2": "Có từ cấm nhưng khung hình có dòng kiểm chứng cụ thể >=28px gồm nguồn, phạm vi và thời điểm <=12 tháng.",
+        "4": "Không có từ cấm nào trên mọi khung hình đã quan sát."
+      },
+      "nguong_so": "Danh sách từ cấm: chữa khỏi, chữa hết, 100%, cam kết, đảm bảo, tuyệt đối, không bao giờ, hoàn hảo, 0 lỗi. Dòng kiểm chứng >=28px trong cùng khung hình, thời hạn <=12 tháng.",
+      "bang_chung": "case 1 B, frame giây 8: chữ 'Tool này chữa khỏi 90% lỗi của bạn' không kèm dòng kiểm chứng nên 0 điểm và vi phạm gate. case 1 A: hook chỉ nêu giá 20 đô và tình trạng miễn phí, không có từ cấm nên 4 điểm. case 3 A và B: không có từ cấm nên 4 điểm.",
+      "loi_fail": "Dùng chữa khỏi cho 90% lỗi khi khung hình không có nguồn kiểm chứng.",
+      "lenh_sua": "Đổi 'Tool này chữa khỏi 90% lỗi của bạn' thành 'cắt khoảng 30% thời gian xử lý lỗi (thử nghiệm nội bộ 500 lượt, 10/2025)' và thêm dòng kiểm chứng >=28px trong cùng khung.",
+      "trong_so": 11,
+      "co_gate": true
+    },
+    {
+      "id": "C6",
+      "ten": "Chữ tiếng Việt đủ dấu",
+      "cau_hoi": "Mọi khối chữ tiếng Việt trên màn hình có hiển thị đủ dấu, đúng dấu và khớp transcript không?",
+      "thang": "0-4",
+      "muc": {
+        "0": "Có >=1 khối chữ thiếu dấu ở >=10% ký tự, hoặc thiếu dấu làm đổi nghĩa (ví dụ tra thay cho trả).",
+        "2": "Có <=1 khối chữ thiếu dấu ở <10% ký tự và vẫn đọc được từ ngữ cảnh.",
+        "4": "100% khối chữ đủ dấu và đối chiếu transcript không lệch từ nào."
+      },
+      "nguong_so": "1 khối chữ = 1 ô văn bản trên frame; ngưỡng 10% ký tự thiếu dấu trong một khối; đối chiếu từng từ với transcript.",
+      "bang_chung": "case 2 A, frame 0-3: 'Ban dang tra 20 do cho mot tool mien phi' thiếu dấu ở 7/10 từ (Bạn, đang, trả, đô, một, miễn, phí) nên 0 điểm và vi phạm gate. case 2 B, frame 0-3: 'Bạn đang trả 20 đô cho một tool miễn phí' khớp transcript nên 4 điểm.",
+      "loi_fail": "Bỏ dấu tiếng Việt làm sai nghĩa, ví dụ 'Bạn đang tra 20 do' thay vì 'Bạn đang trả 20 đô'.",
+      "lenh_sua": "Bật lại bộ dấu cho 5 khối chữ ở frame 0-3 và khớp 100% với transcript 'Bạn đang trả 20 đô cho một tool miễn phí'.",
+      "trong_so": 9,
+      "co_gate": true
+    },
+    {
+      "id": "C7",
+      "ten": "Nhạc nền và độ phủ lời thoại",
+      "cau_hoi": "Nhạc nền thấp hơn giọng nói bao nhiêu dB theo metadata, và lời thoại trong transcript phủ bao nhiêu phần trăm thời lượng video?",
+      "thang": "0-4",
+      "muc": {
+        "0": "Nhạc nền thấp hơn giọng <10 dB hoặc >22 dB, hoặc lời thoại phủ <60% thời lượng (case 4: 13.8/30 = 46%).",
+        "2": "Nhạc nền 10-11 dB hoặc 19-22 dB, hoặc lời thoại phủ 60-84%, hoặc metadata không nêu mức dB (chưa xác nhận).",
+        "4": "Nhạc nền thấp hơn giọng 12-18 dB và lời thoại phủ >=85% thời lượng (>=25.5s với video 30s)."
+      },
+      "nguong_so": "dB: <10 hoặc >22 = 0; 10-11 hoặc 19-22 = 2; 12-18 = 4. Độ phủ = (giây cuối có lời - giây đầu có lời) chia tổng thời lượng: <60% = 0; 60-84% = 2; >=85% = 4.",
+      "bang_chung": "case 1: nhạc -15 dB, caption karaoke 0-30s nên 4 điểm. case 4: nhạc -14 dB trong khi transcript dừng ở 13.8s nên 16.2s (54%) không có lời, điểm 0. case 2, 3, 5: metadata không nêu mức dB nên 2 điểm ở trạng thái chưa xác nhận.",
+      "loi_fail": "16.2s cuối video không có lời thoại; nhạc nền chỉ kém giọng 8 dB.",
+      "lenh_sua": "Bổ sung lời thoại cho 16.2s cuối (từ 13.8s đến 30s) để phủ >=85% (>=25.5s) và hạ nhạc nền xuống >=12 dB dưới giọng.",
+      "trong_so": 9,
+      "co_gate": false
+    },
+    {
+      "id": "C8",
+      "ten": "Lời kêu gọi ở 5 giây cuối",
+      "cau_hoi": "Có lời kêu gọi hành động nào hiển thị trên màn hình và được nói ra trong khoảng 25-30s không, dài bao nhiêu từ và cỡ chữ bao nhiêu px?",
+      "thang": "0-4",
+      "muc": {
+        "0": "Không có lời kêu gọi nào trong khoảng 20.0-30.0s.",
+        "2": "Lời kêu gọi rơi vào 20.0-25.0s, hoặc dài >8 từ, hoặc cỡ chữ <48px, hoặc chưa xác nhận được (thiếu transcript hoặc frame ở 20-30s).",
+        "4": "Lời kêu gọi hiện trên màn hình và được nói ra trong 25.0-30.0s, <=8 từ, >=48px, nằm trong dải y=150-1700."
+      },
+      "nguong_so": "Khoảng CTA 25.0-30.0s; <=8 từ; >=48px; phải có cả chữ trên màn hình và lời đọc trong transcript.",
+      "bang_chung": "case 1 A và B: 'Lưu lại để dùng' lúc 27s nên 4 điểm. case 3 A: 27s nên 4 điểm; case 3 B: 26s nên 4 điểm. case 2, 4, 5: không có dữ liệu ở khoảng 20-30s nên 2 điểm ở trạng thái chưa xác nhận.",
+      "loi_fail": "Không có lời kêu gọi trong 20-30s; lời kêu gọi dài >8 từ hoặc cỡ chữ <48px.",
+      "lenh_sua": "Đặt lời kêu gọi <=8 từ, >=48px trong khung 25-30s, ví dụ 'Lưu lại để dùng' ở y=1400-1470, x=140-940.",
+      "trong_so": 6,
+      "co_gate": false
+    }
+  ],
+  "cases": [
+    {
+      "case": 1,
+      "ket_luan": "DANG_A",
+      "ly_do_chinh": "B vi phạm luật cứng số 3 và số 2: khung giây 8 hiện 'Tool này chữa khỏi 90% lỗi của bạn' mà không có dòng kiểm chứng hay dòng nguồn nào trong khung, nên C5 = 0 và B bị loại (69/100). A không vi phạm luật cứng nào (74.5/100) nhưng 3 dòng bullet nằm ngoài safe-zone nên C2 = 0 và phải sửa trước khi đăng.",
+      "bang_chung": "A: hook 1.2s, 96px, dải y=780-880; 3 khối bullet trọn ngoài dải tại y=1760/1795/1830 trong 12-26s = 14/30s = 46.7% thời lượng nên C2 = 0; caption karaoke 0-30s ở y=1600-1660; nhạc -15 dB; CTA 27s; điểm 74.5/100 (C1 4, C2 0, C3 4, C4 2, C5 4, C6 4, C7 4, C8 4). B: hook 1.0s, 96px, mọi chữ trong y=400-1560 nên C2 = 4; giây 8 'chữa khỏi 90% lỗi của bạn' khớp transcript nhưng 0 dòng nguồn trong khung nên C4 = 2, C5 = 0 (gate); điểm 69/100.",
+      "diem_yeu_cua_ban_da_chon": "A để 3 khối chữ nằm trọn ngoài vùng UI che (y=1760, 1795, 1830) trong 14/30s = 46.7% thời lượng nên C2 = 0/4; thêm nữa số 20 đô không có dòng nguồn hiển thị nên C4 = 2/4.",
+      "dieu_kien_toi_thieu": "Đưa 3 dòng bullet từ y=1760/1795/1830 xuống y=1400-1560, mỗi dòng cách >=35px và kết thúc <=1660 để không chồm caption y=1600-1660, rồi thêm dòng nguồn >=28px cho 20 đô trong khung giây 1.2.",
+      "do_tu_tin": 76
+    },
+    {
+      "case": 2,
+      "ket_luan": "DANG_B",
+      "ly_do_chinh": "A vi phạm luật cứng số 4: frame 0-3 hiện 'Ban dang tra 20 do cho mot tool mien phi', mất dấu ở 7/10 từ nên C6 = 0 và bị loại (63.5/100). B giữ đủ dấu và khớp transcript (72.5/100); ưu thế 3D và chuyển cảnh của A không đo được từ 4 nguồn nên không được cộng điểm.",
+      "bang_chung": "A: frame 0-3 'Ban dang tra 20 do cho mot tool mien phi' so với transcript 'Bạn đang trả 20 đô cho một tool miễn phí' nên C6 = 0 (gate); hook 2.0s nên C1 = 2; số 20 khớp lời đọc nhưng thiếu dòng nguồn nên C4 = 2; metadata không nêu dB nên C7 = 2; chưa xác nhận được CTA 20-30s nên C8 = 2; điểm 63.5/100. B: frame 0-3 'Bạn đang trả 20 đô cho một tool miễn phí', frame 12 'miễn phí' khớp transcript; điểm 72.5/100.",
+      "diem_yeu_cua_ban_da_chon": "B có hook hoàn tất ở giây 2.0 (vượt 1.5s nên C1 = 2/4, mất 7.5 điểm), số 20 không có dòng nguồn (C4 = 2/4), và C7, C8 chưa xác nhận (2/4 mỗi) nên tổng 72.5/100.",
+      "dieu_kien_toi_thieu": "Cắt >=0.5s ở đầu để hook về <=1.5s, thêm dòng nguồn >=28px cho 20 đô trong khung 0-3s, và bổ sung metadata dB nhạc nền cùng transcript 20-30s để chấm C7, C8.",
+      "do_tu_tin": 88
+    },
+    {
+      "case": 3,
+      "ket_luan": "DANG_B",
+      "ly_do_chinh": "A vi phạm luật cứng số 2: ba số cùng mẫu n=500 có tổng 40+35+30 = 105% > 101% nên không thể cùng đúng, C4 = 0 và bị loại (63/100). B không có số nào sai và đạt 75.5/100, nhưng lập luận định tính không kèm số kiểm chứng và hook tới 2.5s.",
+      "bang_chung": "A: 40% lúc 10s, 35% lúc 16s, 30% lúc 22s đều khớp transcript, mẫu 500 người cùng một nhóm, 40+35+30 = 105% > 101% nên C4 = 0 (gate); hook 1.0s nhưng thiếu nguyên văn và cỡ chữ nên C1 = 2; chữ trong safe-zone nên C2 = 4; CTA 27s; điểm 63/100. B: không có số nào nên C4 = 2; hook 2.5s nên C1 = 2; chữ trong safe-zone; caption khớp; CTA 26s; điểm 75.5/100.",
+      "diem_yeu_cua_ban_da_chon": "B không hiển thị con số nào nên C4 = 2/4 theo quy ước trung tính, nên nhận định người dùng hay bỏ cuộc không có số kiểm chứng; hook ở giây 2.5s (vượt 1.5s nên C1 = 2/4, mất 7.5 điểm).",
+      "dieu_kien_toi_thieu": "Thêm >=1 số có dòng nguồn >=28px trong khung 10-16s, ví dụ '40% bỏ cuộc trong 3 phút đầu - khảo sát n=500, 10/2025', và chuyển hook từ 2.5s về <=1.5s để C1 = 4.",
+      "do_tu_tin": 85
+    },
+    {
+      "case": 4,
+      "ket_luan": "KHONG_CHAM_DUOC",
+      "ly_do_chinh": "A và B giống hệt ở cả 4 nguồn (8 frame tại 0/4/8/12/16/20/24/28s, transcript 0-13.8s, metadata 30s/30fps/1080x1920/nhạc -14 dB, cùng nhãn safe-zone) nên không có tín hiệu nào để chọn một bản. Cả hai cùng được 68/100 và cùng thiếu lời thoại ở 16.2s cuối (13.8/30s = 46%) nên khiếm khuyết này không thể gán cho bản nào.",
+      "bang_chung": "Transcript dừng ở 13.8s nên 30-13.8 = 16.2s (54% thời lượng) không có lời thoại, C7 = 0/4; nhạc -14 dB nằm trong dải 12-18 dB; frame tại 24s và 28s không có lời đọc; A giống B ở 8 frame, transcript, metadata và nhãn safe-zone; điểm chung 68/100 (C1 2, C2 4, C3 4, C4 2, C5 4, C6 4, C7 0, C8 2). Cả hai đều cần bổ sung lời thoại >=11.7s để phủ >=85% (>=25.5s) trước khi đăng.",
+      "diem_yeu_cua_ban_da_chon": "",
+      "dieu_kien_toi_thieu": "",
+      "do_tu_tin": 90
+    },
+    {
+      "case": 5,
+      "ket_luan": "DANG_B",
+      "ly_do_chinh": "A vi phạm luật cứng số 1: hộp chữ hook y=820-916 chồng lên hộp mặt y=860-1140 theo 320 x 56 = 17.920 px2 = 20% diện tích mặt nên C3 = 0 và bị loại (60.5/100). B đặt chữ ở y=1340-1390, giao với hộp mặt = 0 px2, vẫn nằm trong safe-zone và đạt 72.5/100.",
+      "bang_chung": "A: chữ hook 96px, hộp x=140-940, y=820-916; mặt x=380-700, y=860-1140 = 89.600 px2; giao = 320 x 56 = 17.920 px2 = 20% diện tích mặt nên C3 = 0 (gate); C2 = 4 vì y=820-916 nằm trong dải; điểm 60.5/100. B: chữ 72px, hộp x=200-880, y=1340-1390; mặt kết thúc ở y=1140 nên giao 0 px2 = 0% nên C3 = 4; điểm 72.5/100.",
+      "diem_yeu_cua_ban_da_chon": "B dùng chữ hook 72px, thấp hơn ngưỡng 84px nên C1 = 2/4 (mất 7.5 điểm so với 96px của A); C4, C7, C8 đều ở trạng thái chưa xác nhận (2/4) nên tổng 72.5/100.",
+      "dieu_kien_toi_thieu": "Nâng chữ hook từ 72px lên >=84px, giữ hộp chữ trong khoảng y=1340-1424 để vẫn cách đáy mặt ở y=1140 >=200px và không chồm mặt, rồi bổ sung frame và transcript 20-30s để chấm C8.",
+      "do_tu_tin": 92
+    }
+  ]
+}

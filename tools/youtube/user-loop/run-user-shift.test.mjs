@@ -20,9 +20,11 @@ import {
   pinDayTopic,
   applyPostRenderTopicUse,
   withNeedsNextGeneration,
+  readShiftHistory,
 } from "./run-user-shift.mjs";
 import { saveQueue } from "./queue-writer.mjs";
 import { readBank, writeBank } from "../topic-bank/store.mjs";
+import { dateVN } from "./evidence.mjs";
 
 const SCRIPT = path.resolve("tools/youtube/user-loop/run-user-shift.mjs");
 
@@ -330,7 +332,8 @@ test("ensureDayTopic: queue chưa có dayTopic -> bốc mục đầu, fresh true
   assert.equal(r.entry.title, "Chanh mật ong");
   assert.match(r.topic, /Chanh mật ong/);
   assert.match(r.topic, /Mật ong rừng/);
-  assert.match(r.topic, /Ngày 2/);
+  // GEM-15 (2945502, đã nghiệm thu): đề bài bỏ tiền tố "Ngày N:" vì làm vỡ intake Studio.
+  assert.doesNotMatch(r.topic, /^Ngày \d+:/);
 });
 
 test("ensureDayTopic: gọi lần 2 cùng kit dùng đúng mục cũ, không bốc mục mới", () => {
@@ -550,6 +553,86 @@ test("CLI: đang chờ duyệt từ hôm trước -> skipped=awaiting-upload, kh
       fs.existsSync(path.join(root, ".agents", "state", "locks", "user-shift-06h.lock")),
       false,
       "đóng băng phải thoát trước acquireLock, không mở Chrome",
+    );
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+// ── Vá 08/12: kẹt Ngày 6 — cùng Project fail ≥ 2 ca liên tiếp thì dừng, không mở Chrome ──
+// Chuỗi lỗi thật: tmp/logs/user-shift-17h.log 2026-12-07 (`le: 36 chars > 22`) và
+// 2026-12-08 (`bước "cho-render": dựng video hỏng trên giao diện`, errorCode JOB_FAILED).
+const REAL_CHARS_FAIL =
+  'bước "resume-project": job dựng dot failed: le: 36 chars > 22  "11 phút chờ: điều người mua nên biết"\n  x estimated 91 s vs target 60-90 s: remove a scene or shorten/lengthen screen text\n2 problem(s): fix script.json and run this again';
+
+function writeProgressFixture(root, date, shift, data) {
+  const file = path.join(root, "tmp", `user-loop-${shift}-${date}.json`);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, JSON.stringify({ shift, date, at: `${date}T11:00:00.000Z`, ...data }, null, 2) + "\n");
+}
+
+test("readShiftHistory: chỉ đọc hồ sơ user-loop, bỏ file hỏng và bản ghi không có projectId", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "userloop-hist-"));
+  try {
+    writeProgressFixture(root, "2026-12-07", "17h", { projectId: "p-1", status: "failed", reason: REAL_CHARS_FAIL });
+    writeProgressFixture(root, "2026-12-08", "06h", { projectId: "p-1", status: "failed", reason: "x" });
+    writeProgressFixture(root, "2026-12-08", "17h", { status: "failed" }); // không có projectId -> bỏ
+    fs.writeFileSync(path.join(root, "tmp", "user-loop-17h-2026-12-09.json"), "{hỏng");
+    fs.writeFileSync(path.join(root, "tmp", "user-loop-x.json"), "{}");
+
+    const hist = readShiftHistory(root);
+    assert.equal(hist.length, 2);
+    assert.deepEqual(hist.map((r) => `${r.date} ${r.shift}`).sort(), ["2026-12-07 17h", "2026-12-08 06h"]);
+    assert.equal(hist.every((r) => r.projectId === "p-1"), true);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("CLI: cùng Project fail ≥ 2 ca liên tiếp -> blocked-repeat, exit 0, không giành khoá/mở Chrome", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "userloop-repeat-"));
+  try {
+    const queueFile = path.join(root, ".agents", "state", "daily-publish-queue.json");
+    fs.mkdirSync(path.dirname(queueFile), { recursive: true });
+    fs.writeFileSync(queueFile, JSON.stringify({
+      dayIndex: 6,
+      kitId: "explainer",
+      status: "AWAITING_06H_BASIC",
+      candidates: {},
+    }, null, 2) + "\n");
+
+    // Lỗi KHÔNG phải kịch bản (timeout): chính sách cũ vẫn resume, nên đây mới là ca cần lưới chặn.
+    // Hồ sơ ca HÔM NAY bắt buộc phải có `projectId` thì mới có đường resume để chặn
+    // (resume-policy: không có hồ sơ hôm nay thì ca tự dựng Project mới, không chặn).
+    // Ngày ghi động để test không phụ thuộc ngày chạy; hôm qua + hôm nay = đúng 2 ca liền.
+    const today = dateVN(new Date());
+    const yesterday = dateVN(new Date(Date.now() - 24 * 60 * 60 * 1000));
+    writeProgressFixture(root, yesterday, "17h", {
+      projectId: "ngay-6-chu-de-11-phut-2", status: "failed", reason: "browser: timeout 30000ms",
+    });
+    writeProgressFixture(root, today, "17h", {
+      projectId: "ngay-6-chu-de-11-phut-2", status: "failed", reason: "browser: timeout 30000ms",
+    });
+
+    // --no-browser: lưới an toàn của chính test. Nếu cổng chặn hết hiệu lực thì CLI thoát ngay
+    // (action="plan-only") và assert đỏ trong ~0,3 s, thay vì mở Chrome thật rồi treo tới 600 s.
+    const res = spawnSync(
+      process.execPath,
+      [SCRIPT, "--shift", "17h", "--root", root, "--queue-file", queueFile, "--no-browser"],
+      { encoding: "utf8", timeout: 30000 },
+    );
+    assert.equal(res.status, 0, res.stderr);
+    const lines = res.stdout.trim().split("\n").filter(Boolean);
+    const summary = JSON.parse(lines[lines.length - 1]);
+    assert.equal(summary.action, "blocked-repeat");
+    assert.equal(summary.skipped, "blocked-repeat");
+    assert.equal(summary.consecutiveFailures, 2);
+    assert.equal(summary.projectId, "ngay-6-chu-de-11-phut-2");
+    assert.match(String(summary.reason), /fail 2 ca liên tiếp/);
+    assert.equal(
+      fs.existsSync(path.join(root, ".agents", "state", "locks", "user-shift-17h.lock")),
+      false,
+      "blocked-repeat phải thoát trước acquireLock, không mở Chrome, không gọi dựng",
     );
   } finally {
     fs.rmSync(root, { recursive: true, force: true });

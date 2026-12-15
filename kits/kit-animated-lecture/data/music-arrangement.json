@@ -1,0 +1,9 @@
+{
+  "source": "assets/audio/music/bgm-raw.mp3",
+  "output": "assets/audio/music/bgm.flac",
+  "bpm": 75,
+  "beat0": 0,
+  "crossfade": 0.02,
+  "fadeOut": { "beat": 220, "seconds": 2 },
+  "segments": [{ "to": [0, 190], "from": 0, "role": "loop of explainer-ambient (CC0)" }]
+}

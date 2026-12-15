@@ -5,6 +5,7 @@ import { existsSync, readFileSync, writeFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { countWords, truncateWords, cleanText, normalizeSpokenNumbers } from "./spoken-vietnamese.mjs";
+import { clampArrangementBeats } from "./timing-fixes.mjs";
 
 /**
  * Natural speaking rate for Vietnamese voiceover:
@@ -691,6 +692,9 @@ export function syncAudioDurations(projectDir, options = {}) {
       if (requiredDuration !== currentDuration) {
         tc.duration = requiredDuration;
         updatedTimeline = true;
+        // The kit's music arrangement carries its own beat grid; shrink it with the timeline or
+        // build-timeline dies on "anchor time … exceeds duration".
+        clampArrangementBeats(dir, requiredDuration);
       }
 
       // Ensure anchors don't clip voice clips

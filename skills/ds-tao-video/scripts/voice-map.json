@@ -1,0 +1,80 @@
+{
+  "_note": "Phân loại giọng VieNeu theo loại video. Căn cứ: giới · vùng · phong cách (metadata của SDK), CHƯA nghe từng giọng — nghe mẫu ở out/voice-samples/ rồi sửa file này.",
+  "_updated": "2026-11-01",
+  "default": "Hải Đăng",
+  "profiles": {
+    "tech-brief": {
+      "voice": "Mai Anh",
+      "why": "nữ Bắc, phong cách tin tức — giọng bản tin công nghệ, không lên gân"
+    },
+    "explainer": {
+      "voice": "Hải Đăng",
+      "why": "nam Bắc, tự nhiên — giải thích kiến thức, nghe như người nói chuyện"
+    },
+    "niche-explainer": {
+      "voice": "Hải Đăng",
+      "why": "cùng lý do explainer; video ngắn nên cần giọng dễ nghe ngay từ giây đầu"
+    },
+    "documentary": {
+      "voice": "Thiện Minh",
+      "why": "nam Bắc, kể chuyện — hợp phim tư liệu dài, giữ được sự chú ý"
+    },
+    "big-canvas": {
+      "voice": "Thiện Minh",
+      "why": "90–180s liên tục: giọng kể chuyện chịu được thời lượng dài"
+    },
+    "farm-market": {
+      "voice": "Thùy Dung",
+      "why": "nữ Nam, tin tức — chợ nông sản miền Nam, gần gũi mà vẫn rõ"
+    },
+    "product-promo": {
+      "voice": "Trúc Ly",
+      "why": "nữ Bắc, tự nhiên — quảng cáo sản phẩm, tươi nhưng không chèo kéo"
+    },
+    "option-compare": {
+      "voice": "Minh Đức",
+      "why": "nam Bắc, tin tức — so sánh hai lựa chọn cần giọng trung tính, không thiên vị"
+    },
+    "profile-intro": {
+      "voice": "Ngọc Huyền",
+      "why": "nữ Bắc, tự nhiên — giới thiệu bản thân, ấm và không trang trọng quá"
+    },
+    "comic-hype": {
+      "voice": "Adam bựa",
+      "why": "nam, hài — truyện tranh hype, đang hot trên mạng; chỉ dùng cho nội dung vui"
+    },
+    "meme": {
+      "voice": "Adam bựa",
+      "why": "cùng lý do comic-hype — meme/người que lặp vòng"
+    },
+    "mascot-3d": {
+      "voice": "Trúc Ly",
+      "why": "nữ Bắc, tự nhiên — nhân vật mascot thân thiện; đổi sang Adam bựa nếu mascot tính cách quậy"
+    },
+    "whiteboard": {
+      "voice": "Ngọc Huyền",
+      "why": "nữ Bắc — bảng trắng vẽ tay, giọng nhẹ như đang giảng bài"
+    },
+    "property": {
+      "voice": "Quang Sơn",
+      "why": "nam Trung — video vị trí BĐS; giọng miền Trung tạo cảm giác địa phương thật"
+    },
+    "english-learning": {
+      "voice": "Mỹ Duyên",
+      "why": "nữ Nam, đọc truyện — phần tiếng Việt của video luyện nghe, chậm và rõ"
+    },
+    "news-vertical": {
+      "voice": "Minh Đức",
+      "why": "nam Bắc, tin tức — bản tin dọc, cần dứt khoát"
+    },
+    "talking-head": {
+      "voice": "(giữ giọng người nói)",
+      "why": "footage có tiếng người thật — không TTS phần lời nói, chỉ TTS phần dẫn"
+    }
+  },
+  "_cautions": {
+    "Thanh Bình": "metadata ghi nam nhưng đo ra nữ (F0 ~185 Hz, mode 225) — đừng dùng cho vai nam; không gán cho profile nào.",
+    "Hải Đăng": "đỉnh mẫu −0,2 dBFS (sát trần) và đọc nhanh nhất nhóm (~24 ký tự/giây) — hợp explainer, không hợp video cần chậm/rõ.",
+    "Adam bựa": "F0 ~162 Hz, nam cao, sắc hài — chỉ dùng cho nội dung vui (comic-hype/meme)."
+  }
+}

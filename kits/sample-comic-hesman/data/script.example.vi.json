@@ -1,0 +1,15 @@
+{
+  "title": "SoKinL Studio giới thiệu (comic)",
+  "source": "agentvid-v3/README.md, docs/agentvid-agent-explained-for-nontechnical-audience-vi.md",
+  "voice": {},
+  "align": "auto",
+  "scenes": [
+    { "id": "s01-cover", "lines": [{ "text": "Ê! SoKinL Studio ra mắt số đầu tiên." }, { "text": "Đội dựng video AI ngay trên máy tính của bạn." }] },
+    { "id": "s02-workflows", "lines": [{ "text": "Siêu năng lực một: ba quy trình." }, { "text": "Dọn video. Dài thành ngắn. Lồng tiếng, phụ đề." }] },
+    { "id": "s03-gate", "lines": [{ "text": "Siêu năng lực hai: cổng kiểm soát." }, { "text": "Trợ lý đề xuất, SoKinL Studio kiểm tra, công cụ thực hiện." }] },
+    { "id": "s04-qc", "lines": [{ "text": "Chưa kiểm tra, chưa xuất!" }] },
+    { "id": "s05-chat", "lines": [{ "text": "Siêu năng lực ba: cứ nói." }, { "text": "Cắt khoảng lặng? Xong!" }] },
+    { "id": "s06-keys", "lines": [{ "text": "Siêu năng lực bốn: khoá của bạn, tệp của bạn." }, { "text": "Mở lại máy, việc vẫn chạy tiếp." }] },
+    { "id": "s07-outro", "outro": true, "lines": [{ "text": "SoKinL Studio." }, { "text": "Sắp ra mắt." }] }
+  ]
+}

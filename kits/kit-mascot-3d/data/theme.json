@@ -1,0 +1,16 @@
+{
+  "title": "Kit cinematic-explain — clip giải thích điện ảnh",
+  "defaultLanguage": "vi",
+  "voiceProfile": "cinematic-explain",
+  "voices": { "vi": { "engine": "vieneu", "voice": "Thanh Bình", "tempo": 1.0 } },
+  "sceneTypes": ["photo"],
+  "fonts": [{ "family": "Be Vietnam Pro", "weights": [400, 600, 700, 800] }],
+  "review": { "required": false, "brandBlocklist": [], "risks": [], "checklist": [] },
+  "base": "hyperframes-cinematic-explain",
+  "skill_name": "sokinl-kit-cinematic-explain",
+  "aspect": "portrait-9x16",
+  "defaultStyle": "cinematic",
+  "styles": { "cinematic": { "title": "Cinematic", "for": "clip giải thích điện ảnh", "music": "nhạc cinematic nền" } },
+  "brand": { "name": "SoKinL AI", "colors": { "primary": "#e8a87c", "secondary": "#0b0d10", "accent": "#ffd166" } },
+  "transitionTypes": ["fade", "cut"]
+}

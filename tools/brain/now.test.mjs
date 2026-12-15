@@ -322,3 +322,29 @@ test("hàng đợi bỏ file ẩn và nháp, chỉ đếm *.md thật (p42)", ()
     fs.rmSync(root, { recursive: true, force: true });
   }
 });
+
+test("có .agents/state/tai-nguyen-mo.md thì NOW.md in mục 8, tối đa 5 dòng", () => {
+  const root = mkTmp();
+  try {
+    makeWorkspace(root, {});
+    const items = Array.from({ length: 8 }, (_, i) => `- tài nguyên ${i} → nhận: Pro`).join("\n");
+    write(path.join(root, ".agents/state/tai-nguyen-mo.md"), `# ghi chú\n${items}\n`);
+    const { lines } = runNow(root);
+    const i = lines.indexOf("## 8. Tài nguyên mở (đã xong, chưa dùng hết)");
+    assert.ok(i >= 0, "thiếu mục 8");
+    assert.equal(lines.filter((l) => l.startsWith("- tài nguyên")).length, 5);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("không có tai-nguyen-mo.md thì không in mục 8", () => {
+  const root = mkTmp();
+  try {
+    makeWorkspace(root, {});
+    const { lines } = runNow(root);
+    assert.ok(!lines.some((l) => l.startsWith("## 8.")));
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});

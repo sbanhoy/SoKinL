@@ -16,7 +16,7 @@
 .oc-lbl { position: absolute; left: 190px; width: 600px; height: 108px; display: grid; place-items: center; font: 900 66px/1 var(--display); text-transform: uppercase; letter-spacing: 0.02em;
   color: var(--ink, #f4f2ec); border: 3px solid var(--c); border-radius: 14px; background: color-mix(in srgb, var(--c) 14%, var(--bg)); box-shadow: 0 0 26px color-mix(in srgb, var(--c) 35%, transparent); }
 .oc-alert { position: absolute; left: 130px; top: 800px; width: 720px; padding: 18px 20px; text-align: center; font: 900 58px/1.05 var(--display); text-transform: uppercase; color: var(--bad);
-  border: 6px solid var(--bad); border-radius: 12px; background: rgba(255, 59, 79, 0.1); box-shadow: 0 0 34px rgba(255, 59, 79, 0.4); }
+  border: 6px solid var(--bad); border-radius: 12px; background: rgb(var(--paper-rgb, 10 12 22) / 0.92); box-shadow: 0 0 34px rgba(255, 59, 79, 0.4); }
 
 /* ---------- accordion ---------- */
 .oc-cols { position: absolute; left: 80px; top: 450px; width: 820px; height: 880px; display: flex; gap: 14px; }

@@ -19,7 +19,10 @@ const arg = (name, fallback) => {
 const storyboard = JSON.parse(fs.readFileSync(path.join(HERE, "data/storyboard.json"), "utf8"));
 const product = JSON.parse(fs.readFileSync(path.join(HERE, "data/product.json"), "utf8"));
 const imgDir = path.resolve(HERE, arg("img-dir", "img"));
-const music = path.resolve(HERE, arg("music", "../../../music-lib/moods/farm-acoustic.mp3"));
+// Nhạc nền: mặc định dùng bản CC0 đóng gói trong kit (audio/bgm-cc0.mp3, tự sinh 100%, xem
+// audio/MUSIC-LICENSE.md) để máy nào cũng render được; --music để trỏ track khác.
+const bundledMusic = path.join(HERE, "audio", "bgm-cc0.mp3");
+const music = path.resolve(HERE, arg("music", bundledMusic));
 const outFile = path.resolve(HERE, arg("out", "out/master-9x16.mp4"));
 const W = 1080, H = 1920, FPS = 30, ZOOM = 1.16;
 
@@ -120,4 +123,21 @@ args.push(
 
 console.log(`render ${beats.length} nhịp · ${storyboard.durationSec}s · ${W}x${H}@${FPS} → ${path.relative(HERE, outFile)}`);
 run("ffmpeg", ["-hide_banner", "-loglevel", "error", ...args], "render");
+
+// ---- phase 4: loudnorm hai lượt. Một lượt (loudnorm trong filter_complex) đo sai 1,5–2 dB
+// trên nhạc nền tự sinh — QC bắt loudness -12,1 LUFS thay vì -14. Lượt 1 đo, lượt 2 áp số đo.
+function normalizeLoudness(file) {
+  const probe = spawnSync("ffmpeg", ["-hide_banner", "-nostats", "-i", file, "-map", "0:a:0",
+    "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], { encoding: "utf8" });
+  const json = (probe.stderr || "").match(/\{[\s\S]*?"input_i"[\s\S]*?\}/);
+  if (!json) { console.warn("loudnorm: không đọc được số đo, giữ nguyên audio"); return; }
+  let m; try { m = JSON.parse(json[0]); } catch { return; }
+  const tmpOut = file.replace(/\.mp4$/, ".loud.mp4");
+  const r = spawnSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-i", file, "-map", "0:v:0", "-map", "0:a:0",
+    "-af", `loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`,
+    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", tmpOut], { encoding: "utf8" });
+  if (r.status === 0 && fs.existsSync(tmpOut)) { fs.renameSync(tmpOut, file); console.log(`loudnorm: ${m.input_i} → -14 LUFS (TP ${m.input_tp} → -1,5)`); }
+  else { console.warn("loudnorm lượt 2 lỗi, giữ audio gốc: " + (r.stderr || "").split("\n").slice(-3).join(" ")); }
+}
+normalizeLoudness(outFile);
 console.log("xong: " + outFile);

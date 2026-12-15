@@ -101,7 +101,7 @@ function listWorkspaceDirs() {
   }
 }
 
-function removeQcProjects({ dryRun = false } = {}) {
+async function removeQcProjects({ dryRun = false } = {}) {
   const { toRemove } = cleanupQcProjects(listWorkspaceDirs());
   const removed = [];
   for (const name of toRemove) {
@@ -121,19 +121,36 @@ function removeQcProjects({ dryRun = false } = {}) {
   // Xoá thư mục là chưa đủ: sổ ephemeral.json vẫn giữ id qc1000-* trỏ tới thư mục đã mất.
   // Dùng chính hàm của sản phẩm để ghi sổ, KHÔNG tự JSON.stringify đè (đã gây một lần
   // "Unexpected end of JSON input" khi tranh ghi với server).
-  if (!dryRun && removed.length) {
-    vaultModulePromise
-      .then((mod) => {
-        if (typeof mod?.purgeProjectFromServerDisk !== "function") return;
-        for (const name of removed) {
+  if (!dryRun) {
+    try {
+      const mod = await vaultModulePromise;
+      if (typeof mod?.purgeProjectFromServerDisk === "function") {
+        const toPurge = new Set(removed);
+        try {
+          const stateFile = path.join(REPO_ROOT, "sokinl-ai", "data", "ephemeral.json");
+          if (fs.existsSync(stateFile)) {
+            const raw = JSON.parse(fs.readFileSync(stateFile, "utf8"));
+            for (const p of raw?.projects || []) {
+              const pid = String(p?.projectId || "");
+              if (pid.startsWith("qc1000-") && p?.projectDir && !fs.existsSync(p.projectDir)) {
+                toPurge.add(pid);
+              }
+            }
+          }
+        } catch {
+          /* bỏ qua nếu sổ đang bận */
+        }
+        for (const name of toPurge) {
           try {
             mod.purgeProjectFromServerDisk(name, REPO_ROOT);
           } catch {
             /* sổ đang bận ghi thì bỏ qua, không chặn kết quả chấm */
           }
         }
-      })
-      .catch(() => {});
+      }
+    } catch {
+      /* bỏ qua */
+    }
   }
   return removed;
 }
@@ -259,7 +276,7 @@ export async function run({ argv = [], cwd = process.cwd() } = {}) {
 
   // Dọn rác qc1000-* TRƯỚC khi chấm: rác của lần chạy trước sẽ làm tiêu chí
   // "gốc workspace sạch qc1000-" của nhóm A đỏ oan (bẫy thật 2026-11-08).
-  const preflightRemoved = removeQcProjects();
+  const preflightRemoved = await removeQcProjects();
   if (preflightRemoved.length && !opts.quiet) {
     console.log(`Dọn rác qc1000-* trước khi chấm: ${preflightRemoved.length} thư mục`);
   }
@@ -391,7 +408,7 @@ export async function run({ argv = [], cwd = process.cwd() } = {}) {
     console.log(`Đã ghi biên bản §IV vào ${path.relative(REPO_ROOT, outPath)}`);
   }
 
-  const removed = removeQcProjects();
+  const removed = await removeQcProjects();
   if (removed.length) console.log(`Đã dọn project rác: ${removed.join(", ")}`);
 
   return { exitCode: decideExit(score, { infraDown }), report };

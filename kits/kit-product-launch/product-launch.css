@@ -3,7 +3,7 @@
 
 :root {
   --ink: #0b0704;
-  --ink-2: color-mix(in srgb, var(--ink, #0b0704) 95%, var(--paper, #fff6ec));
+  --ink-2: rgb(var(--ink-rgb, 10 12 16) / 0.94);
   --paper: #fff6ec;
   --fire: #ff7a1a;
   --cream: #ffd9a8;
@@ -57,7 +57,7 @@ html, body {
 .layout-hook .scene-title { font-size: 94px; }
 .layout-cta .scene-title { color: var(--accent, #ff7a1a); }
 
-.scene-note { margin-top: 24px; color: var(--muted); font-size: 34px; font-weight: 600; line-height: 1.3; }
+.scene-note { margin-top: 24px; color: rgb(var(--ink-rgb, 10 12 16) / 0.75); font-size: 34px; font-weight: 600; line-height: 1.3; }
 
 .badge {
   align-self: flex-start; margin-top: 34px;

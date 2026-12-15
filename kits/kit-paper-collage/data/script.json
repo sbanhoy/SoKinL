@@ -1,0 +1,69 @@
+{
+  "title": "Chai nhựa của bạn đi đâu sau khi bỏ vào thùng?",
+  "source": "data/facts.md",
+  "language": "vi",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Thanh Bình",
+    "tempo": 1.0
+  },
+  "align": "estimate",
+  "scenes": [
+    { "id": "s01-hook", "lines": [
+      { "text": "Chai nhựa của bạn đi đâu sau khi bỏ vào thùng?" },
+      { "text": "Hành trình bắt đầu từ thùng phân loại." }
+    ]},
+    { "id": "s02-gom", "lines": [
+      { "text": "Chai được thu gom về trạm xử lý." },
+      { "text": "Nhân viên tách chai khỏi rác khác." }
+    ]},
+    { "id": "s03-bam", "lines": [
+      { "text": "Chai được băm thành mảnh nhỏ gọi là flakes." },
+      { "text": "Mảnh chai được rửa sạch." }
+    ]},
+    { "id": "s04-nau", "lines": [
+      { "text": "Mảnh được nấu chảy thành hạt nhựa." },
+      { "text": "Hạt này gọi là hạt tái sinh." }
+    ]},
+    { "id": "s05-soi", "lines": [
+      { "text": "Từ hạt, làm sợi hoặc hạt mới." },
+      { "text": "Sợi dùng dệt vải." }
+    ]},
+    { "id": "s06-sanpham", "lines": [
+      { "text": "Vải tái sinh thành áo hoặc túi." },
+      { "text": "Hạt dùng làm chai mới." }
+    ]},
+    { "id": "s07-gioihan", "lines": [
+      { "text": "Nhưng không phải chai nào cũng tái chế được." },
+      { "text": "Nắp và nhãn xử lý riêng." }
+    ]},
+    { "id": "s08-chatluong", "lines": [
+      { "text": "Nếu lẫn rác khác, chất lượng giảm." },
+      { "text": "Vì vậy phân loại đúng rất quan trọng." }
+    ]},
+    { "id": "s09-thucte", "lines": [
+      { "text": "Tái chế không làm rác biến mất hoàn toàn." },
+      { "text": "Nó chỉ kéo dài vòng đời." }
+    ]},
+    { "id": "s10-giam", "lines": [
+      { "text": "Giảm dùng chai mới vẫn quan trọng hơn." },
+      { "text": "Mang chai reusable khi ra ngoài." }
+    ]},
+    { "id": "s11-lohung", "lines": [
+      { "text": "Hệ thống thu gom còn nhiều lỗ hổng." },
+      { "text": "Không nơi nào tái chế tuyệt đối." }
+    ]},
+    { "id": "s12-homnay", "lines": [
+      { "text": "Bạn có thể làm gì hôm nay?" },
+      { "text": "Rửa sạch chai trước khi bỏ thùng." }
+    ]},
+    { "id": "s13-dungthung", "lines": [
+      { "text": "Bỏ đúng thùng theo nhãn." },
+      { "text": "Giúp tái chế hiệu quả hơn." }
+    ]},
+    { "id": "s14-ket", "lines": [
+      { "text": "Một chai nhỏ, một hành trình dài." },
+      { "text": "Chia sẻ nếu hữu ích." }
+    ]}
+  ]
+}

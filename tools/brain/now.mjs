@@ -122,6 +122,21 @@ function lineBrainOff(root) {
   return fs.existsSync(path.join(root, ".agents/BRAIN_OFF")) ? "BRAIN_OFF: có" : "BRAIN_OFF: không";
 }
 
+function sectionOpenAssets(root, maxItems = 5) {
+  let raw = "";
+  try {
+    raw = fs.readFileSync(path.join(root, ".agents/state/tai-nguyen-mo.md"), "utf8");
+  } catch {
+    return [];
+  }
+  const items = raw
+    .split("\n")
+    .map((l) => l.trim())
+    .filter((l) => l.startsWith("- "))
+    .slice(0, maxItems);
+  return items.length ? ["## 8. Tài nguyên mở (đã xong, chưa dùng hết)", ...items] : [];
+}
+
 async function buildNow({ root, now, net }) {
   const body = [];
   body.push(`# NOW ${localDate(now)} ${fmtTime(now)}`);
@@ -138,6 +153,7 @@ async function buildNow({ root, now, net }) {
   body.push(...sectionLaunchAgents({ root, now, maxItems: 3 }));
   body.push(...(await sectionHealth({ root, now, net })));
   body.push(...sectionCi({ root, now, maxItems: 2 }));
+  body.push(...sectionOpenAssets(root, 5));
 
   if (body.length > MAX_LINES) {
     const cut = body.slice(0, MAX_LINES - 1);

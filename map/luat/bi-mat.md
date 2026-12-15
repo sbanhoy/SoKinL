@@ -36,6 +36,13 @@ chu_so_huu: claude-team-pc
 - Quyết định của anh về P03 (giữ nguyên cách khoá, không nạp lại khoá vào git): chưa xác minh trong nguồn đã đọc. Cứ coi "không nạp khoá vào git" là luật chung.
 - Xoay khoá thật là R3b. Chỉ anh bấm.
 
+## Khoá Command Code nằm ở hai nơi
+- Một: cấu hình DSH (`.agents/config/dsh-headless-cc.yml` và 2 profile DSH).
+- Hai: cổng LLM chung `.agents/state/cmdcode.env` (studio, duyệt nội dung, ca YouTube).
+- Xoay khoá phải làm cả hai nơi. 24/11 chỉ xoay nơi một, nên cổng chung báo 401 từ 22:24 ngày 24/11 tới tối 25/11.
+- Script đồng bộ, không in khoá: `~/claude-bridge/p03-sync-env.sh [--dry]`. Chưa nằm trong `tools/secrets/`; nên đưa vào đó và nối vào `tools/secrets/p03-rotate-cc-key.sh` (cần anh duyệt, xoay khoá là R3b).
+- CLI `command-code` còn đăng nhập riêng (`command-code login`).
+
 ## GitHub
 - Repo `sbanhoy/content-creater` Private, chỉ text.
 - KHÔNG đẩy video, `.env`, token, file config có key.

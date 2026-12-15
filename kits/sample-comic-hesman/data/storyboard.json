@@ -1,0 +1,84 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "cover",
+      "issue": "SỐ 01",
+      "version": "SOKINL AI",
+      "title": "HESMAN: 160 TẬP, MỘT HỌA SĨ",
+      "subtitle": "160 tập, một mình",
+      "audioDuration": 6.24,
+      "sceneDuration": 6.74,
+      "duration": 6.74
+    },
+    {
+      "id": "s02",
+      "type": "power",
+      "kicker": "PANEL #01",
+      "title": "Họa sĩ Nguyễn Hùng Lân",
+      "card": {
+        "kind": "list",
+        "items": [
+          {
+            "text": "Họa sĩ Nguyễn Hùng Lân"
+          }
+        ]
+      },
+      "audioDuration": 7.16,
+      "sceneDuration": 7.66,
+      "duration": 7.66
+    },
+    {
+      "id": "s03",
+      "type": "power",
+      "kicker": "PANEL #02",
+      "title": "4 tập Voltron, rồi tự viết",
+      "card": {
+        "kind": "list",
+        "items": [
+          {
+            "text": "4 tập Voltron, rồi tự viết"
+          }
+        ]
+      },
+      "audioDuration": 5.61,
+      "sceneDuration": 6.11,
+      "duration": 6.11
+    },
+    {
+      "id": "s04",
+      "type": "power",
+      "kicker": "PANEL #03",
+      "title": "180.000 bản mỗi tập",
+      "card": {
+        "kind": "list",
+        "items": [
+          {
+            "text": "180.000 bản mỗi tập"
+          }
+        ]
+      },
+      "audioDuration": 5.99,
+      "sceneDuration": 6.49,
+      "duration": 6.49
+    },
+    {
+      "id": "s05",
+      "type": "statement",
+      "text": "MAN → HESMAN",
+      "sub": "He is man → Hesman",
+      "audioDuration": 6.67,
+      "sceneDuration": 7.17,
+      "duration": 7.17
+    },
+    {
+      "id": "s06",
+      "type": "outro",
+      "line": "Kỷ lục 16 năm",
+      "continued": "SoKinL AI",
+      "audioDuration": 4.7,
+      "sceneDuration": 5.2,
+      "duration": 5.2
+    }
+  ]
+}

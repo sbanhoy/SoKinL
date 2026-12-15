@@ -22,19 +22,19 @@ SoKinL AI cung cấp **ý tưởng**, không chỉ cung cấp công cụ. CapCut
 
 ## Operating Context
 
-- Studio chạy **trên Mac này**, mở public qua Cloudflare Named Tunnel: `studio.kimminso.com`, `flow.kimminso.com`, local `127.0.0.1:4317` (Flow `4318`).
+- Studio chạy **trên Mac này**, mở public qua Cloudflare Named Tunnel: `studio.kimminso.com`, local `127.0.0.1:4317`.
 - Người dùng vào bằng trình duyệt điện thoại/laptop, không cần đăng nhập. Route `/login` còn trong code nhưng không còn chặn.
-- `flow.kimminso.com` từng bị chặn thêm một lớp Cloudflare Access; đã xoá app đó 2026-11-02 để mở công khai. `dsh.kimminso.com` và `house.kimminso.com` vẫn còn Access, không đụng.
+- `flow.kimminso.com` (app SoKinL Flow) đã khai tử 06–07/11/2026, không còn trang riêng. `dsh.kimminso.com` và `house.kimminso.com` vẫn còn Access, không đụng.
 - Luồng chính trong app: **Nguyên liệu → Nội dung → Dựng phim → Xuất bản**, có "Bản nâng cao" cho người biết kit/gate/segment.
 - **Donate**: khối cuối trang, một câu "Mời mình ly cà phê" + **QR ZaloPay ME** của Lương Thanh Văn Long (ảnh: `web/media/donate-qr.jpg`). Đã dựng 2026-11-02 trên trang live (`studio-3d-live.html`) và trang `index.html`.
 - **Ngưỡng thuê VPS**: chỉ thuê VPS mạnh khi tiền donate đạt **5 lần tiền thuê VPS tháng** (VPS mạnh ước ~5 triệu/tháng, tức ngưỡng ~25 triệu/tháng tiền donate). Trước ngưỡng đó vẫn chạy trên Mac.
-- Có **Auto-route**: dán một câu yêu cầu, hệ thống chọn Farm/Tech/Flow + style + runtime + voice (`app/router.mjs`, `ROUTING.md`).
+- Có **Auto-route**: dán một câu yêu cầu, hệ thống chọn kit (Farm/Tech/Comic…) + style + runtime + voice (`app/router.mjs`, `ROUTING.md`).
 - Dựng video chạy pipeline local bằng ffmpeg/Node, có gate A (nội dung) và gate B (khung hình) chặn trước khi render (`app/kits.mjs`).
 - Chưa có kế hoạch kỹ thuật cho việc dời VPS (storage, tunnel, ffmpeg/Docker trên Linux).
 
 ## Capabilities and Constraints
 
-Đã có: 8 kit dọc (farm market, tech brief, comic hype, option compare, explainer, product promo, profile intro, english lesson), quickstart nhận tệp + link Drive, sửa lời thoại/tiêu đề/giọng, chạy pipeline, xem A/B, xuất video + phụ đề + poster + QC, Auto-route, module Flow riêng.
+Đã có: 8 kit dọc (farm market, tech brief, comic hype, option compare, explainer, product promo, profile intro, english lesson), quickstart nhận tệp + link Drive, sửa lời thoại/tiêu đề/giọng, chạy pipeline, xem A/B, xuất video + phụ đề + poster + QC, Auto-route.
 
 Ràng buộc cứng (đã chốt, future work không được phá):
 
@@ -48,7 +48,7 @@ Chưa quyết: cách dựng OTP Zalo (ZNS tính phí mỗi tin, đụng ràng bu
 
 ## Brand Commitments
 
-Tên **SoKinL AI**, thương hiệu con **SoKinL Flow**. Giọng tiếng Việt, thân mật, nói việc thật, không giật tít. Bảng màu giấy–mực (`web/simple.css` tokens), chữ serif, không gradient/neon/emoji.
+Tên **SoKinL AI**. Giọng tiếng Việt, thân mật, nói việc thật, không giật tít. Bảng màu giấy–mực (`web/simple.css` tokens), chữ serif, không gradient/neon/emoji.
 
 ## Evidence on Hand
 

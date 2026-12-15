@@ -103,7 +103,7 @@ if [[ "$DRY_RUN" -eq 1 ]]; then
   echo ""
   echo "Các bước sẽ thực thi:"
   echo "  1. Sinh project Hypit: node hypit-lab/lib/bin/generate.mjs ..."
-  echo "  2. Bắt render lock tại: agentvid-kits-2026-10/.claims/render"
+  echo "  2. Bắt render lock tại: .claims/render"
   echo "  3. Build video: hypit build author.svrun --project $PROJECT --runtime hypit.runtime.json --follow"
   echo "  4. Trích xuất video: hypit get <buildId> --output final.video --to <raw.mp4>"
   echo "  5. Mã hoá chuẩn phát sóng: ffmpeg -c:v libx264 -b:v 6.5M -c:a aac -b:a 192k -> $OUT"
@@ -113,7 +113,7 @@ fi
 
 # --- Chạy thật ---
 # 1. Bắt render lock
-LOCK_DIR="$ROOT_DIR/agentvid-kits-2026-10/.claims/render"
+LOCK_DIR="$ROOT_DIR/.claims/render"
 mkdir -p "$LOCK_DIR"
 trap 'rm -rf "$LOCK_DIR"' EXIT
 

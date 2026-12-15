@@ -3,6 +3,19 @@
 Bản nháp 29/11/2026 (Claude cá nhân, gói Pro; đủ 8 mục theo `hop-viec\pro-ca-nhan\P-20261125-02`). Nơi đặt: Mac `$WS/skills/minimal-talking-head/HANDOFF.md`; bản nguồn PC `E:\AI\Claude\cau-mac\mth\HANDOFF-minimal.md`.
 Ký hiệu: `L` = PC `E:\AI\Claude\jobs\2026-11-15-minimal-talking-head\luot1` · `S` = Mac `$WS/skills/minimal-talking-head` · `C` = PC `E:\AI\Claude\cau-mac\checks`. Nhật ký đầy đủ (giờ thật, mọi quyết định): PC `jobs\2026-11-15-minimal-talking-head\status.md`.
 
+## 000. Cập nhật 09/12/2026 tối — bỏ skill gu, nhận xét thẩm mỹ vào skill này (Claude Team, lệnh anh Long 09/12)
+- Anh: «A quyết định là bỏ gu, còn 10 nhận xét thẩm mỹ mới đó là của skill minimal.» `ds-gu-anh-long` đã gỡ (AGENTS.md §14.3 đổi thành «Nhận xét thẩm mỹ»).
+- Thêm `skill_knowledge/nhan-xet-tham-my-anh-long.md`: đối chiếu 10 nhận xét 06–08/12, 5 đã có (#2, #3, #6, #8, #10, kèm dòng), 5 thêm mới L1–L5 có phép thử (#1 B-roll viết riêng, #4 văn nói đủ chủ vị, #5 nhạc ACE-Step, #7 chuẩn Arthur Brooks, #9 mã màu theo nhãn in). `SKILL.md` bảng tài liệu có dòng trỏ.
+- Nhận xét thẩm mỹ mới về talking-head: ghi thẳng vào file này, kèm phép thử.
+
+## 00. Cập nhật 09/12/2026 — tách skill (cách làm) khỏi hàng đang dựng (Claude Team, anh Long duyệt 09/12)
+- Skill 8,7 → 1,7 GB. **Giữ:** `SKILL.md`, `HANDOFF.md`, `scripts/`, `checks/`, `render/`, `skill_knowledge/`, `ref_raw/`, `Reference folder/`, `bang-gu/`, `picker/`, `remotion/{src,p3,prep,node_modules,package*.json,tsconfig.json}`, `remotion/public/fonts/` (tài sản skill).
+- **Chuyển ra** `work/2026-12-01-minimal-long-ghep/tu-skill/` (7,1 GB, không rõ job gốc): `remotion-out/` (cũ `remotion/out`), `remotion-public/` (footage luot1/luot2/thu/gu/card, aroll.mp4, person.webm), `luot1-ban-giao/` (phần nặng), `logs-skill/`, `logs-remotion/`, `remotion-bak/` (776 MB), `remotion-tmp-p2look/`.
+- **Bản cũ chữ** (`SKILL.truoc-*`, `SKILL.v*`, `HANDOFF.truoc-*`, `HANDOFF.v*`, `*.bak`, `Root.tsx.bak-truoc-gu-kit`, chữ đã theo dõi của `luot1-ban-giao/`) → `_lich-su/` (giữ git).
+- **Render nhận job:** `render/job_env.sh` (source; cần `JOB_DIR` hoặc `MTH_JOB`) đặt `JP=$JOB/remotion/public` (chép fonts từ skill), `JO=$JOB/remotion/out`, `JL=$JOB/remotion/logs`; từ chối JOB_DIR nằm trong skill. Đã sửa: `render/p3l2_render.sh` (out/log/`--public-dir` vào job), `remotion/stills.sh`, `remotion/p3/run.sh`, `remotion/RENDER_CMD.txt`, `src/gu/stills.mjs` + `export-manifest.mjs` (bắt buộc JO/JP, `bundle({publicDir})`). `Test5s` đọc `src/thu/data/transcript_ms.json` (chuyển từ public). `.gitignore` chặn `remotion/{out,logs,public/*}` trừ fonts.
+- Footage job đặt ở `$JOB/remotion/public/<MTH_LUOT>/…` (đường `staticFile` không đổi).
+- **Nghiệm thu** (phiếu DSH `mth-tach-skill-still-0912`, chỉ huy tự chạy lại qc): `TypeSpecimen` ra `work/2026-12-09-tach-skill-thu/remotion/out/gu/TypeSpecimen-f0.png`; `find skills/minimal-talking-head -newer moc` (bỏ `node_modules`) = rỗng. Chỉ còn cache webpack trong `remotion/node_modules/.cache` (cache build, không phải hàng).
+
 ## 0. Cập nhật 30/11/2026 — đọc trước; mục 1–8 bên dưới là bản 29/11, chỗ nào cũ hơn thì mục này thắng
 - **Lượt 1:** bản khoá mới nhất xem `status.md` (dòng `viec_tiep`). Anh nhận xét 12 cặp bằng lời 30/11 (nét chữ tác giả thanh + to hơn, chữ mờ → rõ, B-roll cặp 8 "người ngồi tập trung vào laptop") → số đo + 7 luật: `L\qc\p5_v5\nhan_xet_anh_3011.md`.
 - **Lượt 2 ĐÃ LÀM** (clip anh tự quay, tiếng Việt): bản thử anh duyệt 30/11 — hình `luot2\video\visual_render_1080p.v6.mp4`, master `luot2\output\final_master_1080x1920.v2.mp4`; chấm tầng 3 13/15, bám sát 30/34; báo cáo đóng gói `luot2\BAO_CAO_DONG_GOI.md`.

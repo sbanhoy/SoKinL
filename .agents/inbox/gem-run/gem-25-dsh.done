@@ -1,0 +1,8 @@
+{
+  "id": "gem-25-dsh",
+  "at": "2026-12-13T00:34:55.987Z",
+  "exit": 0,
+  "verify": "PASS",
+  "result": ".agents/runs/gem-25-dsh/RESULT.md",
+  "log": ".agents/runs/gem-25-dsh/"
+}

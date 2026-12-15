@@ -1,0 +1,177 @@
+{
+  "duration": 480,
+  "fps": 30,
+  "tempo": 0.94,
+  "voLead": 0.05,
+  "cutAfter": 0.3,
+  "kick": [],
+  "drops": [],
+  "anchors": {
+    "s01-gi-dam-thep": {
+      "scene": 0
+    },
+    "s02-tau-hai-phong": {
+      "scene": 9.715
+    },
+    "s03-loi-di-bo": {
+      "scene": 19.802
+    },
+    "s04-sap-rau-tren-cau": {
+      "scene": 30.378
+    },
+    "s05-toan-canh-song-hong": {
+      "scene": 40.848
+    },
+    "s06-nhin-tu-bai-giua": {
+      "scene": 50.977
+    },
+    "s07-song-hong": {
+      "scene": 60.915
+    },
+    "s08-bai-giua-chuoi": {
+      "scene": 71.688
+    },
+    "s09-ruong-duoi-cau": {
+      "scene": 82.286
+    },
+    "s10-cau-thoi-phap": {
+      "scene": 92.905
+    },
+    "s11-bien-thi-cong": {
+      "scene": 103.907
+    },
+    "s12-khoang-trong-hiem": {
+      "scene": 114.27
+    },
+    "s13-dap-xe-qua-cau": {
+      "scene": 124.601
+    },
+    "s14-ha-noi-xua": {
+      "scene": 134.645,
+      "lines": [
+        136.345,
+        null,
+        null
+      ]
+    },
+    "s15-ben-cau-doumer": {
+      "scene": 147.145,
+      "lines": [
+        148.845,
+        null,
+        null
+      ]
+    },
+    "s16-thuyen-tam-ban": {
+      "scene": 159.467
+    },
+    "s17-muoi-chin-nhip": {
+      "scene": 169.98
+    },
+    "s18-tru-cau": {
+      "scene": 180.067
+    },
+    "s19-dam-thep": {
+      "scene": 189.749
+    },
+    "s20-linh-phap": {
+      "scene": 200.516
+    },
+    "s21-tranh-tuong-01": {
+      "scene": 210.986,
+      "lines": [
+        212.686,
+        null,
+        null
+      ]
+    },
+    "s22-tranh-tuong-04": {
+      "scene": 223.486
+    },
+    "s23-cau-bi-danh-sap": {
+      "scene": 234.424
+    },
+    "s24-anh-khong-quan": {
+      "scene": 245.24
+    },
+    "s25-tranh-tuong-05": {
+      "scene": 256.007
+    },
+    "s26-nhip-sua-lai": {
+      "scene": 266.52,
+      "lines": [
+        268.22,
+        null,
+        null
+      ]
+    },
+    "s27-dam-gi": {
+      "scene": 278.392
+    },
+    "s28-duong-sat": {
+      "scene": 288.29
+    },
+    "s29-nhin-sang-chuong-duong": {
+      "scene": 298.632,
+      "lines": [
+        300.332,
+        null,
+        null
+      ]
+    },
+    "s30-song-hong-cau-chuong-duong": {
+      "scene": 310.972
+    },
+    "s31-tau-tren-cau": {
+      "scene": 320.272
+    },
+    "s32-tau-chay-qua-cau": {
+      "scene": 330.211
+    },
+    "s33-di-qua-cau": {
+      "scene": 339.965
+    },
+    "s34-cuoi-cau": {
+      "scene": 349.626
+    },
+    "s35-cau-nam-1999": {
+      "scene": 359.926
+    },
+    "s36-bao-ve-chan-loi": {
+      "scene": 369.779
+    },
+    "s37-gi-nang": {
+      "scene": 379.312
+    },
+    "s38-xe-qua-tai": {
+      "scene": 389.399
+    },
+    "s39-duoi-cau": {
+      "scene": 400.295
+    },
+    "s40-ben-phuc-xa": {
+      "scene": 410.212
+    },
+    "s41-chi-tiet-duoi-cau": {
+      "scene": 419.426
+    },
+    "s42-cau-ban-dem": {
+      "scene": 428.832
+    },
+    "s43-pho-tran-nhat-duat": {
+      "scene": 438.792
+    },
+    "s44-nhip-cau-doc": {
+      "scene": 448.803
+    },
+    "s45-hoang-hon-song-hong": {
+      "scene": 459.826
+    },
+    "s46-toan-canh-ket": {
+      "scene": 469.743
+    }
+  },
+  "outroBed": null,
+  "musicDb": -14.5,
+  "fadeOut": 3
+}

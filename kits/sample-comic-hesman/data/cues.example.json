@@ -1,0 +1,10 @@
+[
+  { "sfx": "scratch", "abs": 0.05, "vol": 0.45 },
+  { "sfx": "punch", "scene": "s01-cover", "at": 0.35, "vol": 0.5 },
+  { "sfx": "page", "scene": "s02-workflows", "at": 0, "vol": 0.45 },
+  { "sfx": "glitch", "scene": "s03-gate", "at": 0, "vol": 0.45 },
+  { "sfx": "boom", "scene": "s04-qc", "at": 0, "vol": 0.6 },
+  { "sfx": "swing", "scene": "s05-chat", "at": 0, "vol": 0.45 },
+  { "sfx": "page", "scene": "s06-keys", "at": 0, "vol": 0.45 },
+  { "sfx": "shimmer", "scene": "s07-outro", "at": 0.8, "vol": 0.3 }
+]

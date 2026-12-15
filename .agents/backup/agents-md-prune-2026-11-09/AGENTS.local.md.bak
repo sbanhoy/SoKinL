@@ -1,0 +1,244 @@
+# AGENTS.local.md — override cá nhân (gitignored, KHÔNG commit)
+
+Tầng override cá nhân của workspace này. File này được gitignore (pattern toàn cục `*.local.md`).
+**DSH tự nạp file này** (đã xác nhận thực tế) — và `AGENTS.md` có dòng trỏ ở đầu: ưu tiên nó hơn `AGENTS.md` khi mâu thuẫn.
+
+## Cách dùng
+
+- Ghi override tạm thời / thử nghiệm vào đây thay vì sửa `AGENTS.md` (đã commit, cấm sửa khi chưa có anh duyệt — §12).
+- Xoá nội dung khi thử xong để về trạng thái chuẩn.
+- Không ghi bí mật / API key vào đây (dùng `.env` đã gitignore).
+
+## Override hiện hành
+
+> **Từ 03/11/2026:** luật quy trình (Superpowers, handoff, khoá scope, giọng, giao file) đã chuyển lên **`AGENTS.md §13`** để vào git.
+> File này chỉ giữ thứ đúng riêng máy: đường dẫn, ngưỡng, skill đã cài, endpoint local, thử nghiệm tạm.
+
+### 0. Chỉ làm trong workspace `Content Creater` (2026-11-03, lệnh anh Long)
+
+- Từ giờ anh chỉ mở chat ở workspace này, nên **mọi việc đọc/ghi/chạy mặc định nằm trong
+  `/Users/luongthanhvanlong/VScode/Content Creater`**. Không mở, không sửa, không `cd` sang project khác
+  trong `~/VScode/*` hay `~/Developer/*` khi anh chưa lệnh rõ trong chat.
+- **Ngoại lệ đã có luật riêng, vẫn được làm khi đúng việc:** `~/.agents/skills` + `~/.claude/skills` (cài/mirror skill),
+  `~/.dsh/AGENTS.md` (luật giọng), `~/.dsh-browser/` (radar phát hành), `tmp/` và `/tmp` (file tạm),
+  các domain đang chạy (house, vay, studio, RM) khi chỉ **gọi** qua HTTP chứ không sửa file.
+- Cần sửa file ngoài workspace: **báo anh, xin lệnh trước**, rồi vẫn `scope-claim` trên đường dẫn tuyệt đối.
+- Lý do: một chat một workspace thì `HANDOFF-LATEST` và `scope-claim` mới đọc đúng, không dẫm chân chat khác.
+- Gỡ luật này: xoá mục 0 (chỉ anh lệnh).
+
+### 1. Handoff + khoá scope — lên `AGENTS.md §13.2` và `§13.3` (03/11/2026)
+
+- Quy tắc đầy đủ ở `AGENTS.md`. Đây chỉ còn lệnh nhanh cho máy này:
+  `bash tools/chat-handoff.sh new "<tiêu đề>" | list | latest | registry`
+  · `bash tools/scope-claim.sh status | claim <dir> "<việc>" | release <dir> | release --all`.
+- Lệnh cũ `HANDOFF-chat.md` đã bỏ; file handoff luôn là `HANDOFF-<DSH_SESSION_ID>.md`.
+- `tools/handoff.sh` là cầu DSH ↔ agent GUI, khác mục đích, đừng lẫn.
+
+### 2. Model chính CÓ MẮT (vision) — sửa lại 2026-11-06, lệnh anh Long
+
+- **`deepseek-v4.1-flash` KHÔNG còn text-only.** Đã test 06/11/2026 00:10 hai đường: gọi CC
+  endpoint với `image_url` (ảnh gradient xanh-đen 320×569, nó mô tả đúng) và `read_image` trong
+  chat này (thấy đúng ảnh). Profile `~/.dsh/profiles/web/cordis.patch.yml` khai
+  `input: ["text", "image"]` cho model này.
+- **Vì sao trước đây ghi sai:** `cc-dsh-sync` rebuild block models mà không phát `input`, nên mỗi
+  lần sync là rơi mất vision. Đã sửa: script đọc `input` từ `.agents/config/cc-routing.json` và
+  phát ra YAML. Đừng chạy bản sync cũ.
+- **Mặc định khi cần soi ảnh:** dùng chính model chính (`read_image`), không phải gọi proxy trước.
+  Proxy Antigravity `http://127.0.0.1:9788/v1` (`gemini-3.8-flash-high`, key ở
+  `.agents/state/gemini-provider.env`, không in key) chỉ còn là **dự phòng 0đ** khi cần OCR nặng
+  hoặc model chính trả rỗng.
+- Ảnh gửi đi ≤ 2000px/chiều, JPEG q≈6; cắt 1–3 frame bằng ffmpeg trước, đừng gửi cả clip.
+- **Routing 06/11:** toàn bộ role trong `.agents/config/cc-routing.json` trỏ
+  `deepseek/deepseek-v4.1-flash` (default + plan/code/debug/content/review/vision/summarize).
+  Ngoại lệ có chủ ý: role `free` giữ `reflection/beam:free` để còn đường 0đ. Muốn về như cũ:
+  `git checkout .agents/config/cc-routing.json`.
+
+### 3. Gemma 4 / Ollama ĐÃ GỠ — worker nhẹ = command-code (2026-10-31, cập nhật 2026-11-06)
+
+- Máy đã gỡ: `gemma4:e4b-it-qat`, ollama, `~/.ollama`, `~/.hermes` (hermes agent), `~/.codex`, `~/.qoder`,
+  openclaw, npm cache, docker data. **Không còn worker local nào** → đừng gọi `ollama run ...` nữa
+  (lệnh sẽ fail). `AGENTS.md §0` vẫn ghi Gemma local; override này thay thế phần đó.
+- **Worker Cloud Offload chủ lực (từ 06/11/2026):** `deepseek/deepseek-v4.1-flash` qua Command-Code API (có đủ Thinking + Vision 1M, cache $0.003/1M, gần như vô hạn token trên gói GOAT) + fallback 0đ `reflection/beam:free`.
+- Đã chuyển code: `tools/voice-gen.py` (`call_llm`), `tools/itops/ask.sh`, `tools/review-llm.mjs`, `sokinl-ai/app/preflight.mjs`, `sokinl-ai/app/reviewer.mjs`, `sokinl-house/server/local-llm.mjs` (health check id `llm`), `tools/env-doctor.sh`.
+- **Không** dùng `timeout` trần trên macOS (không có); `ask.sh` đã có fallback.
+
+### 4. Giao file cho anh — lên `AGENTS.md §13.5` (03/11/2026)
+
+- Luật đầy đủ ở `AGENTS.md`: `present` trong chat + Telegram, file nằm trong workspace.
+- Lệnh Telegram trên máy này: `bash tools/tg.sh file <path> "chú thích"`.
+- Web GUI để mở file card: `https://dsh.kimminso.com/`.
+
+### 5. Cổng kit G0–G3 — lên `AGENTS.md §14.1` (03/11/2026)
+
+- Luật đầy đủ ở `AGENTS.md`: G0 slot, G1 research ≥3 nguồn, G2 luật tách, G3 video mẫu + `qc.json`; cổng không có ngoại lệ legacy.
+- Máy này: chi tiết cổng ở `sokinl-ai/docs/KIT-FORMATION-RULE.md`; gate chạy `node tools/kit-gate/theme-gate.mjs --strict`.
+- `web_search` hỏng (thiếu `DEEPSEEK_API_KEY`) thì `web_fetch` trên `https://html.duckduckgo.com/html/?q=...` rồi fetch trang gốc.
+
+### 6. Bộ skill gu thẩm mỹ — repo emilkowalski/skills (sync 2026-11-01, commit a81dbca)
+
+- Nguồn: `https://github.com/emilkowalski/skills` (16 skill). Cài vào **`~/.agents/skills`** (DSH nạp) + mirror `~/.claude/skills`.
+- **Đã cài 14/16**: animate, animation-performance, animation-vocabulary, apple-design, ask-sonner,
+  break-ui, emil-design-eng, find-animation-opportunities, improve-animations, mobile-native, pick-ui-library,
+  prototype, remove-animations, review-animations.
+- **Không cài 2 cái** (cài khi cần, 1 lệnh `cp -R`): `write-swift` (workspace không có Swift) ·
+  `animate-expo` (không có app React Native/Expo).
+- Routing (dùng đúng skill, đừng tự chế lại từ đầu):
+  · ý đồ chưa rõ → `animate` · soi/chấm code motion → `review-animations` · audit cả codebase → `improve-animations`
+  · tìm chỗ NÊN animate → `find-animation-opportunities` · cắt bớt animation → `remove-animations`
+  · rớt frame → `animation-performance` · gọi tên hiệu ứng → `animation-vocabulary`
+  · gesture/spring/sheet/material Apple → `apple-design` · tiêu chuẩn tổng thể UI → `emil-design-eng`
+  · web app trên điện thoại (hover dính, 100vh, zoom input, safe area) → `mobile-native`
+  · dữ liệu xấu nhất/long text/vỡ layout → `break-ui` · chọn lib thay vì tự viết → `pick-ui-library`
+  · dựng 2–3 phương án UI để chọn → `prototype` · toast → `ask-sonner`.
+- **Lệch có chủ ý**: upstream gắn `disable-model-invocation` cho `prototype`, `pick-ui-library`, `review-animations`;
+  DSH **ẩn khỏi catalog + tool `skill`** nếu còn cờ (chỉ anh gọi được bằng `/tên`) → đã **gỡ cờ ở `prototype` + `pick-ui-library`** (nội dung giữ nguyên) để em tự nạp được;
+  `review-animations` bản local vốn không có cờ. Muốn "chỉ gọi khi anh nói" thì gắn lại cờ đó.
+- Cập nhật: `cd /tmp && rm -rf emil-skills && git clone --depth 1 https://github.com/emilkowalski/skills.git emil-skills`
+  rồi `cp -R emil-skills/skills/<tên> ~/.agents/skills/` (+ `~/.claude/skills/`). Đừng sửa nội dung skill gốc; ghi khác biệt vào đây.
+
+### 7. Motion Design Skill + Design DNA (cài 2026-11-01)
+
+- **"Motion Design Skill" là của LottieFiles, KHÔNG phải zanwei**: `LottieFiles/motion-design-skill` (MIT, 2,6k★).
+  Đã cài `~/.agents/skills/motion-design` (+ mirror `~/.claude/skills/motion-design`): SKILL.md + `director/`
+  (choreography, emotion-mapping, disney-principles, motion-personality…) + `patterns/` + `reference/`
+  (timing-easing-tables, property-selection, quality-checklist). Dùng khi cần chốt *nhịp/cảm xúc/easing* trước khi code.
+- **zanwei chỉ có 1 skill: `design-dna`** (MIT, 2,0k★) — tách design DNA từ ảnh/screenshot/URL thành JSON 3 tầng
+  (tokens · style · effects WebGL/3D/particles/shader) rồi sinh UI/video theo JSON đó. Đã cài
+  `~/.agents/skills/design-dna` (+ mirror), `scripts/` đã `npm i sharp` → đo màu deterministic:
+  `node scripts/measure-colors.mjs ref.png`; selftest `node --test scripts/test/` = 9/9 pass.
+- **GSAP**: 8 skill `gsap-*` trước đây chỉ nằm ở `~/.claude/skills` (DSH KHÔNG nạp → em không gọi được).
+  Đã mirror sang `~/.agents/skills` 2026-11-01, giờ đã vào catalog.
+- **three.js**: đã cài `threejs-webgl` (anh Long chọn phương án b, 2026-11-01) —
+  nguồn `freshtechbro/claudedesignskills` (MIT, 1,2k★), `~/.agents/skills/threejs-webgl` + mirror `~/.claude/skills`.
+  Gồm SKILL.md (581 dòng) + `references/api_reference|materials_guide|optimization_checklist` +
+  `assets/starter_scene` (three 0.160 qua importmap CDN) + `scripts/setup_scene.py` (sinh boilerplate:
+  `--renderer basic|webgpu --fov --camera X Y Z --lighting basic|shadows|physical`).
+- Vẫn giữ luật cũ trong `ds-tao-video`/`remotion-video-creation` khi render bằng Remotion: R3F trong Remotion
+  dùng `<ThreeCanvas>` + `useCurrentFrame()`, **cấm `useFrame()`** (chạy realtime → nhấp nháy khi render).
+
+### 8. Bản render có phiên bản — lên `AGENTS.md §14.2` (03/11/2026)
+
+- Luật đầy đủ ở `AGENTS.md`: archive bản cũ trước khi render, tên `<id>.vN-<nhãn>.mp4`, báo rõ bản giao và bản so.
+- Máy này: `tools/house-review/build.mjs` tự chép bản cũ sang `<out>/history/<id>__YYYYMMDD-HHMMSS.mp4` trước khi encode.
+- Engine khác (`tools/map-video`, kit SoKinL, Remotion, ffmpeg tay) chưa tự archive thì `cp` tay trước khi chạy.
+
+### 9. Gu `ds-gu-anh-long` — lên `AGENTS.md §14.3` (03/11/2026)
+
+- Luật đầy đủ ở `AGENTS.md`: chỉ mở bằng `/ds-gu-anh-long` đúng cú pháp, không áp lên studio/kit chung/template khách, worker không được đọc hay suy diễn.
+- Máy này: skill ở `~/.agents/skills/ds-gu-anh-long/` (+ mirror `~/.claude/skills`), gồm `references/bang-chung.md`, `references/thumbnail-cong-thuc.md`, `ledger.md`.
+- Cập nhật gu: chỉ khi anh dùng cụm `lưu gu` / `update gu` / `tiến hoá gu` / `cập nhật gu` / `update vào skill`; quy trình ở `SKILL.md` §10.
+
+### 10. Superpowers — lên `AGENTS.md §13.1`, đây chỉ còn phần cài đặt (03/11/2026)
+
+- Luật gate (brainstorm trước khi build, design doc, plan, verify) ở `AGENTS.md §13.1`.
+- Bản cài trên máy này: **15 skill** `obra/superpowers` v7.0.1 ở `~/.agents/skills` + mirror `~/.claude/skills`:
+  brainstorming, writing-plans, executing-plans, subagent-driven-development, dispatching-parallel-agents,
+  test-driven-development, systematic-debugging, verification-before-completion, requesting-code-review,
+  receiving-code-review, using-git-worktrees, finishing-a-development-branch, writing-skills,
+  diagnosing-superpowers, using-superpowers.
+- **Bootstrap:** plugin Host `@local/dsh-superpowers` (nguồn `tools/dsh-superpowers`) đọc `using-superpowers/SKILL.md`
+  và bơm vào `agent/created` (`startup`/`resume`/`clear`/`compact`). Plugin lỗi thì gọi skill đó trước khi trả lời.
+- Gỡ: `plugin_manager remove_bundle @local/dsh-superpowers`, xoá 15 thư mục ở 2 nơi, xoá mục này.
+
+### 11. Luật giọng + chọn format trả lời (2026-11-02, lệnh anh Long)
+
+- Luật sống ở **`~/.dsh/AGENTS.md`** (global, DSH tự nạp cho mọi workspace — đã xác nhận nạp trong prompt).
+  **Không** chép toàn văn xuống đây để khỏi lệch bản; mục này chỉ là con trỏ.
+- Nội dung: (1) giọng — xưng em/gọi anh, cấm khuôn mở/kết AI, cấm từ đệm, cấm em-dash, cấm rào đón;
+  (2) chọn format theo việc — gạch đầu dòng cho liệt kê/bước, bảng cho đối chiếu ≥2 cột, đoạn văn cho
+  giải thích/kể, heading cho bài ≥3 phần, code block cho kỹ thuật/JSON; ngưỡng: bullet ≥3 mục, bảng ≥2 dòng,
+  heading ≥3 phần; (3) tự soát 3 câu trước khi gửi.
+- Mâu thuẫn: luật workspace (`AGENTS.md` §2 mặc định, §11 footer context) **thắng** luật global.
+  Footer context vẫn bắt buộc, không được bỏ vì "cho gọn".
+- Kiểm bằng script: `bash tools/giong-check.sh <file>` hoặc `... -` cho stdin.
+  0 = sạch · 1 = có lỗi · 2 = sai cách dùng; `--rules` in danh sách cấm, `--soft` không bao giờ fail.
+- Sửa: chỉ sửa `~/.dsh/AGENTS.md`. Gỡ: `mv ~/.dsh/AGENTS.md ~/.dsh/AGENTS.md.off`.
+
+### 12. Impeccable — "con mắt nghệ thuật" (cài 2026-11-02)
+
+- Nguồn `https://github.com/pbakaus/impeccable` (Apache 2.0, skill v4.8.0 / engine 0.1.18).
+- Đã cài: `~/.agents/skills/impeccable` (DSH nạp) + symlink `~/.claude/skills/impeccable`. Engine binary
+  darwin-arm64 nằm ngay `scripts/bin/darwin-arm64/impeccable` nên **không cần mạng, không cần Node** lúc chạy.
+- **Không dùng `npx impeccable install`** trên máy này: `~/.npm/_cacache` có file root-owned + sandbox DSH chặn
+  ghi `$HOME` → EPERM. Thay bằng `bash tools/impeccable-install.sh` (clone → verify checksum → copy → symlink);
+  `--check` chỉ in bản đang cài. Chạy script này ở Terminal thường, đừng chạy trong sandbox workspace-write.
+- Dùng: `/impeccable` trong chat (24 lệnh: `critique`, `polish`, `bolder`, `quieter`, `audit`, `harden`,
+  `typeset`, `layout`, `animate`, `live`, `init`, `document`, `extract`…). Model cũng tự nạp khi task là
+  thiết kế/sửa UI.
+- Quét slop không cần LLM: `~/.agents/skills/impeccable/scripts/impeccable detect <path|url>` (`--json`,
+  `--list-rules`, `--github`). Exit 2 = có vi phạm, 1 = không quét được. 251 rule.
+- `PRODUCT.md` (do `init` sinh) + `DESIGN.md` (`document`) là ngữ cảnh dự án. `sokinl-ai/PRODUCT.md` đã có
+  (init 2026-11-02); `DESIGN.md` **chưa có** ở đâu cả. Thiếu vẫn dùng được, nhưng `critique`/`bolder` chuẩn hơn
+  nhiều khi có. Chạy `impeccable context` với cwd = thư mục dự án (vd `sokinl-ai/`) để nạp đúng PRODUCT.md.
+- **Không đụng `ds-gu-anh-long`**: installer/update của impeccable không sửa thư mục đó (đã kiểm). Gu riêng
+  vẫn chỉ mở bằng `/ds-gu-anh-long` (mục 9); impeccable là chuẩn đại trà, không phải gu cá nhân.
+
+### 13. Cầu thiết kế cho worker — lên `AGENTS.md §14.4` (03/11/2026)
+
+- Luật đầy đủ ở `AGENTS.md`: task đụng UI phải có `qc=bash tools/impeccable-agent.sh check <scope>`, FAIL thì không merge.
+- Máy này: cầu `/Users/luongthanhvanlong/.agents/skills/impeccable-agent.sh`; engine darwin-arm64 nằm trong skill, chạy offline, 0đ.
+- Ba lệnh: `context <dir>`, `floor`, `check <path|url>`.
+
+### 14. Cưỡng chế vận dụng Power Stack — chống DSH "làm chay / đòi gỡ vũ khí" (2026-11-05)
+
+- **Sự thật kỹ thuật bắt buộc nhớ:** Engine video của Studio (`sokinl-ai`, HyperFrames, các kit `agentvid-*`) chạy **HTML/DOM + GSAP 3.14 (`SplitText`, `DrawSVGPlugin`, `Flip`, `MotionPathPlugin`) + Three.js/WebGL** rồi chụp từng frame qua Puppeteer (`window.__timelines.main` / `window.renderAt(t)`). Vì vậy **MỌI skill Web/Motion/GSAP/Emil/3D đều là vũ khí trực tiếp của pipeline video**, tuyệt đối không được đề xuất gỡ vì tưởng nhầm "video chỉ chạy ffmpeg".
+- **Bắt buộc chạy định tuyến trước khi viết spec hoặc thi công:**
+  1. `bash tools/skill-router.sh --for-task <task.md|thư_mục_dự_án|ý_định>` → lấy **POWER BUNDLE** (danh sách `SKILL.md` bắt buộc đọc + tool + gate).
+  2. `node tools/tool-registry/registry.mjs plan "<ý định>"` → lấy chuỗi tool chuẩn trong `tools/` (hiện đã mở rộng lên 26 tools, 15 nhóm intent).
+- **Tự động hoá trong cầu Worker (`.agents/bin/gem-task` & `.agents/WORKER.md`):**
+  - `gem-task` đã tự động gọi `bash tools/skill-router.sh --for-task` trong `build_prompt()` để bơm trực tiếp đường dẫn các `SKILL.md` (`motion-design`, `gsap-*`, `threejs-webgl`, `design-dna`, `impeccable`, `emil-*`, `quy-luat-content-viet`, `ds-viet-writing`) vào prompt của mọi Gemini Worker.
+  - Mọi task video/UI/kit trong `.agents/tasks/*.md` bắt buộc có dòng kiểm tra: `qc=node tools/power-gate.mjs --check <thư_mục_dự_án>`.
+- **Quản lý tầng Skill (`tools/skill-tiers.py`):**
+  - **HOT (39 skill chủ lực):** Giữ toàn bộ trục Video (`ds-tao-video`, `ds-flow-video`, `sokinl-video`), Motion & GSAP (`motion-design`, `gsap-core`, `gsap-timeline`, `gsap-plugins`, `gsap-utils`, `gsap-performance`), 3D & DNA (`threejs-webgl`, `design-dna`), Thẩm mỹ & UI (`impeccable`, 13 skill `emil-*`), Kịch bản Việt (`quy-luat-content-viet`, `ds-viet-writing`), và cổng quy trình `superpowers` cốt lõi.
+  - **LIBRARY (19 skill ngữ cảnh hẹp):** Các skill chỉ dùng khi mở dự án React/Web cuộn (`gsap-react`, `gsap-frameworks`, `gsap-scrolltrigger`, `ask-sonner`), viết blog dài (`article-writing`, `content-engine`, `brand-voice`, `crosspost`), hoặc làm việc nhiều nhánh (`using-git-worktrees`, `requesting-code-review`…) được xếp tầng `LIBRARY` để tiết kiệm token catalog nhưng sẵn sàng kéo về bằng `python3 tools/skill-tiers.py --restore <name>`.
+
+## 15. Skill dance-lyric-fx-9x16 (cài 2026-11-06)
+
+- **Nguồn:** `~/Downloads/dance-lyric-fx-9x16.zip` (AgentVid/ReelCrew). Cài 2 nơi:
+  `~/.agents/skills/dance-lyric-fx-9x16` + `~/.claude/skills/dance-lyric-fx-9x16`.
+- **Đã vá 1 lỗi gốc:** `scripts/dfx.py` kiểm `'-nostdin'` như tên lệnh → `setup` luôn báo thiếu.
+  Đã bỏ ở cả 2 bản; chi tiết trong `README-CAI.md` của skill.
+- **Môi trường lite trong workspace:** `DFX_HOME="$PWD/tmp/dfx-home"` (không dùng `~/.cache`),
+  setup bằng `python3.12 .../scripts/dfx.py setup`; không có Reelcrew nên luôn chạy lite.
+- **Kiểm:** `python3.12 ~/.agents/skills/dance-lyric-fx-9x16/scripts/dfx.py --help` exit 0.
+- Skill mới chỉ vào catalog DSH sau khi khởi động lại app.
+
+### 16. Chuyên gia Quản trị Hệ thống SRE 24/7 & Giảm tải Phần cứng Mac mini (2026-11-06, lệnh anh Long)
+
+- **Chiến lược Giảm tải Phần cứng (Cloud Offload):**
+  1. **Command-Code (`deepseek/deepseek-v4.1-flash` — gói GOAT):** Có đủ Thinking + Vision 1M token, chi phí cache siêu rẻ ($0.003/1M), gần như vô hạn token. `sokinl-ai/app/preflight.mjs` (`envFor()`) tự động bơm `CMD_API_KEY` và trỏ `CLOUD_LLM_*` / `COMMAND_CODE_MODEL` / `REVIEW_VISION_MODEL` vào `deepseek/deepseek-v4.1-flash` để gánh toàn bộ: viết kịch bản (`simple-draft`), gọt thoại (`refine-script`), duyệt Gate A/B cả chữ lẫn ảnh frame (`tools/review-llm.mjs`), tư vấn IT (`tools/itops/ask.sh`) và cứu hộ dự án lỗi (`sokinl-ai/app/auto-rescue.mjs`).
+  2. **Google Flow App (`4318` + `gflow` CLI + `assets/music-cache/`):** Sinh ảnh 2K (Nano Banana Pro — 0 credit), clip Veo cao trào (ưu tiên 100 credit miễn phí/ngày từ 2 acc Pro) và kho nhạc nền 12 mood / 40 kit (`tools/seed-flow-music-cache.mjs` — 0% CPU khi dựng).
+  3. **Mac mini chỉ làm việc bắt buộc:** Chụp frame DOM/SVG/GSAP (Puppeteer), thu giọng VieNeu TTS và ghép MP4 (FFmpeg).
+- **Chuyên gia SRE 24/7 (`tools/itops/sre-daemon.mjs` + LaunchAgent `com.sokinl.sre-daemon`):**
+  - Không ngủ, không nghỉ: canh gác mỗi 60s (0đ token ở vòng kiểm tra cơ bản), tự gỡ khoá chết (`hyperframes.lock`, `.generate-voiceover.lock`), xoay vòng log > 50MB, tự `kickstart` lại cổng 4317/4318/Tunnel khi sập (L2 Controlled Self-Healing kèm Circuit Breaker ≤ 2 lần/10 phút).
+  - **Cứ rảnh (`queue = 0`) là đi tuần tra sâu (Idle Deep Patrol):** tự kiểm tra và lấp đầy kho nhạc `assets/music-cache/`, dọn file tạm `/tmp` > 2h, tiền xử lý các job bị `interrupted`/`failed`, và tự chạy backup khi > 24h.
+  - **Trao đổi nội bộ tự do giữa các AI:** Tự ghi trạng thái vào `.agents/state/sre-status.json` và biên bản bàn giao vào `.agents/inbox/sre/sre-to-dsh.md` cho DSH & Gemini 4 đọc mà không cần anh nhúng tay.
+- **Nút "🚑 Trợ giúp tự cứu" trên Studio (`POST /api/projects/:id/auto-rescue`):**
+  - Chạy Tầng 1 (sửa lock, đồng bộ audio/timeline, bù nhạc nền từ `assets/music-cache/`) + Tầng 2 (`deepseek/deepseek-v4.1-flash` đọc log lỗi/review report và tự sửa `script.json`/`storyboard.json` có `.bak`) rồi tự `resume` lại bước lỗi ngay trên giao diện.
+
+### 17. Cầu Gemini ĐÃ CHẾT từ 09/11/2026 (Google khoá cả 2 tài khoản) — cầu còn lại
+
+- `gem-task` gọi `/Applications/Gemini.app/Contents/Helpers/agy` trả **403 PERMISSION_DENIED "This service has been disabled in this account for violation of Terms of Service"** với **cả 2 tài khoản** (`long.luongthanhvan@gmail.com`, `longkin93@gmail.com`). Không phải lỗi sandbox, không phải lỗi token: xác thực thành công rồi mới bị chặn ở bước gọi model. Đừng thử lại `gem-task` rồi tưởng lỗi cấu hình; đừng nạp thêm account cũ.
+- **Cầu còn sống (test 09/11/2026 10:55):**
+  - `command-code -p -m reflection/beam:free "…"` → còn trả lời (0đ, model nhẹ: phân loại/summary/sửa nhỏ).
+  - `command-code -p -m deepseek/deepseek-v4.1-flash "…"` → còn trả lời (gói GOAT, $0.15/1M vào · $0.003/1M cacheRead; trùng model DSH đang chạy nên **không tiết kiệm token** so với DSH tự làm).
+- **Vì vậy:** việc nặng không còn "worker free" thật. Ưu tiên (1) script detached cho mọi việc máy làm được (render/ffmpeg/QC/verify), (2) `beam:free` cho việc nhẹ, (3) DSH tự làm phần còn lại. Ghi rõ trong báo cáo khi đã phải tự làm vì cầu chết.
+- `kw`: nếu sau này Google mở lại, sửa mục này thành "đã sống lại" kèm ngày test.
+
+### 18. Skill cách viết tài liệu cho agent + PR body (cài 2026-11-09, `mattpocock/skills`)
+
+- **Nguồn:** `https://github.com/mattpocock/skills` (MIT, 319k★, commit `4ae2317`). Chỉ lấy **2 skill**, KHÔNG cài plugin/`npx skills add` (repo tự dặn chọn 1 đường cài; cài cả 2 là mỗi skill có 2 bản).
+- **Đã cài** vào `~/.agents/skills` + mirror `~/.claude/skills`:
+  - `writing-for-agents` (+ `SKILL-MECHANICS.md`) — cách viết skill / `AGENTS.md` / doc cho agent đọc: context pointer, context load vs cognitive load, thang thông tin 3 tầng, progressive disclosure, completion criteria, leading word, negation trap, pruning/no-op.
+  - `pr` (+ `CREDITS.md`) — khuôn PR body: Summary bằng hình nhỏ nhất (pseudocode/call tree/component tree/file tree/mermaid/diff), Evidence before-after, Merge Danger (one-way/two-way door + blast radius). Phần Summary lấy từ skill `show-me` của Dex Horthy.
+- **Không lấy** `grill-me`/`grilling` (trùng `brainstorming` — đang là cổng bắt buộc §13.1), `tdd`/`diagnosing-bugs`/`code-review` (trùng superpowers), `to-spec`/`to-tickets`/`implement`/`wayfinder` (cần issue tracker + `setup-matt-pocock-skills`), `handoff` (đã có `tools/chat-handoff.sh`).
+- **Không sửa nội dung gốc**; giữ `INSTALL-NOTE.txt` ghi commit nguồn. Cập nhật: xoá 2 thư mục rồi `cp -R` lại từ bản clone mới.
+- Gỡ: `rm -rf ~/.agents/skills/{writing-for-agents,pr} ~/.claude/skills/{writing-for-agents,pr}`.
+- Phân biệt với `writing-skills` (superpowers): `writing-skills` = quy trình tạo/test skill; `writing-for-agents` = tay nghề viết câu chữ/cấu trúc của tài liệu.
+
+<!--
+Mẫu override khi cần:
+- model=<tên> cho task meta (khi anh đồng ý dùng model khác)
+- CTX_WARN=... / CTX_CRIT=... — đổi ngưỡng đèn context (§11) cho máy này
+- Tạm ngừng 1 cầu worker (Gemini/Gemma) khi đang bảo trì
+-->

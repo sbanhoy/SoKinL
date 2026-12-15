@@ -1,16 +1,16 @@
 {
   "p0ApprovedNa": [],
   "lastRun": {
-    "at": "2026-12-09T01:08:35.555Z",
+    "at": "2026-12-13T05:15:10.362Z",
     "slow": false,
-    "commit": "be127dd",
-    "score": 985,
-    "pass": 985,
-    "fail": 15,
+    "commit": "c7cdf6c",
+    "score": 1000,
+    "pass": 1000,
+    "fail": 0,
     "na": 0,
     "naApproved": 0,
-    "p0Fail": 7,
-    "verdict": "KHÔNG ĐẠT",
+    "p0Fail": 0,
+    "verdict": "ĐẠT",
     "groups": [
       {
         "group": "A",
@@ -22,8 +22,8 @@
       {
         "group": "B",
         "total": 90,
-        "pass": 87,
-        "fail": 3,
+        "pass": 90,
+        "fail": 0,
         "na": 0
       },
       {
@@ -36,146 +36,40 @@
       {
         "group": "D",
         "total": 100,
-        "pass": 98,
-        "fail": 2,
+        "pass": 100,
+        "fail": 0,
         "na": 0
       },
       {
         "group": "E",
         "total": 410,
-        "pass": 409,
-        "fail": 1,
+        "pass": 410,
+        "fail": 0,
         "na": 0
       },
       {
         "group": "F",
         "total": 90,
-        "pass": 87,
-        "fail": 3,
+        "pass": 90,
+        "fail": 0,
         "na": 0
       },
       {
         "group": "G",
         "total": 80,
-        "pass": 75,
-        "fail": 5,
+        "pass": 80,
+        "fail": 0,
         "na": 0
       },
       {
         "group": "H",
         "total": 70,
-        "pass": 69,
-        "fail": 1,
+        "pass": 70,
+        "fail": 0,
         "na": 0
       }
     ],
-    "failIds": [
-      {
-        "id": "TC-0137",
-        "prio": "P1",
-        "title": "studio_create_project đóng gói project qc1000 và trả reviewId",
-        "ref": "sokinl-ai/app/mcp-server.mjs",
-        "evidence": "node: exit 1 != 0; stdoutMatch không khớp \"PASS\""
-      },
-      {
-        "id": "TC-0176",
-        "prio": "P1",
-        "title": "studio_export_user_vault không rò rỉ đường dẫn tuyệt đối",
-        "ref": "sokinl-ai/app/tools/ephemeral-vault.mjs",
-        "evidence": "node: exit 1 != 0; stdoutMatch không khớp \"PASS\""
-      },
-      {
-        "id": "TC-0178",
-        "prio": "P1",
-        "title": "Lỗi open_framejam không kèm đường dẫn tuyệt đối của project",
-        "ref": "sokinl-ai/app/tools/framejam-bridge.mjs",
-        "evidence": "node: exit 1 != 0; stdoutMatch không khớp \"PASS\""
-      },
-      {
-        "id": "TC-0308",
-        "prio": "P2",
-        "title": "Mọi project thật đã render MP4 đều có lịch sử version",
-        "ref": "danh-gia-du-an-vinhomes-grand/data/versions.json",
-        "evidence": "node: exit 1 != 0; stdoutMatch không khớp \"OK\""
-      },
-      {
-        "id": "TC-0318",
-        "prio": "P0",
-        "title": "Bản snapshot video nằm trong thư mục review và versions",
-        "ref": "kits/demo-farm-market-v2-chanh-mat-ong/review/framejam-store/rev_3a3216aee9.json",
-        "evidence": "node: exit 1 != 0; stdoutMatch không khớp \"OK\""
-      },
-      {
-        "id": "TC-0515",
-        "prio": "P0",
-        "title": "Kit footage-bum: G3 có video mẫu mp4 và qc.json cùng nhánh",
-        "ref": "tools/kit-gate/theme-gate.mjs",
-        "evidence": "node: exit 1 != 0; stdoutMatch không khớp \"PASS\""
-      },
-      {
-        "id": "TC-0834",
-        "prio": "P0",
-        "title": "power-gate trên gốc workspace kết luận PASS và thoát 0",
-        "ref": "tools/power-gate.mjs",
-        "evidence": "node: exit 1 != 0; stdoutMatch không khớp \"KẾT LUẬN: PASS\""
-      },
-      {
-        "id": "TC-0835",
-        "prio": "P0",
-        "title": "Báo cáo JSON của power-gate có ok true và không còn vấn đề",
-        "ref": "tools/power-gate.mjs",
-        "evidence": "node: exit 1 != 0"
-      },
-      {
-        "id": "TC-0836",
-        "prio": "P1",
-        "title": "Số lỗi GSAP trong báo cáo power-gate khớp gsap-gate đo thật",
-        "ref": "tools/power-gate.mjs",
-        "evidence": "node: exit 1 != 0"
-      },
-      {
-        "id": "TC-0853",
-        "prio": "P0",
-        "title": "báo cáo contrast không còn kit STYLE-BROKEN",
-        "ref": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json",
-        "evidence": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.styleBroken = 18 != 0"
-      },
-      {
-        "id": "TC-0854",
-        "prio": "P0",
-        "title": "báo cáo pixel không còn kit NO-EFFECT",
-        "ref": "sokinl-ai/docs/KIT-STYLE-PIXELS.json",
-        "evidence": "sokinl-ai/docs/KIT-STYLE-PIXELS.json: kits: verdict=\"\"NO-EFFECT\"\" có 3, cần 0"
-      },
-      {
-        "id": "TC-0875",
-        "prio": "P1",
-        "title": "báo cáo contrast không có kit biến mất, surface kẹt hay kit chưa đo",
-        "ref": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json",
-        "evidence": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json: summary.unmeasured: 7 != 0"
-      },
-      {
-        "id": "TC-0876",
-        "prio": "P1",
-        "title": "báo cáo contrast còn trong hạn cache 24 giờ",
-        "ref": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json",
-        "evidence": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json: generatedAt: 727.4 giờ tuổi, quá hạn 24 giờ"
-      },
-      {
-        "id": "TC-0883",
-        "prio": "P1",
-        "title": "báo cáo pixel còn trong hạn cache 24 giờ",
-        "ref": "sokinl-ai/docs/KIT-STYLE-PIXELS.json",
-        "evidence": "sokinl-ai/docs/KIT-STYLE-PIXELS.json: generatedAt: 739.0 giờ tuổi, quá hạn 24 giờ"
-      },
-      {
-        "id": "TC-0970",
-        "prio": "P0",
-        "title": "Có bản backup mới nhất trong vòng 24 giờ",
-        "ref": "tools/itops/backup.sh",
-        "evidence": "/opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0"
-      }
-    ]
+    "failIds": []
   },
   "history": [
     {
@@ -237,6 +131,60 @@
       "score": 985,
       "p0Fail": 7,
       "verdict": "KHÔNG ĐẠT"
+    },
+    {
+      "at": "2026-12-10T08:38:51.524Z",
+      "score": 992,
+      "p0Fail": 2,
+      "verdict": "KHÔNG ĐẠT"
+    },
+    {
+      "at": "2026-12-11T00:36:16.153Z",
+      "score": 990,
+      "p0Fail": 2,
+      "verdict": "KHÔNG ĐẠT"
+    },
+    {
+      "at": "2026-12-11T05:40:06.540Z",
+      "score": 990,
+      "p0Fail": 1,
+      "verdict": "KHÔNG ĐẠT"
+    },
+    {
+      "at": "2026-12-11T08:14:34.488Z",
+      "score": 991,
+      "p0Fail": 1,
+      "verdict": "KHÔNG ĐẠT"
+    },
+    {
+      "at": "2026-12-11T10:21:14.375Z",
+      "score": 990,
+      "p0Fail": 1,
+      "verdict": "KHÔNG ĐẠT"
+    },
+    {
+      "at": "2026-12-12T06:29:37.022Z",
+      "score": 989,
+      "p0Fail": 1,
+      "verdict": "KHÔNG ĐẠT"
+    },
+    {
+      "at": "2026-12-12T14:34:27.153Z",
+      "score": 991,
+      "p0Fail": 0,
+      "verdict": "ĐẠT"
+    },
+    {
+      "at": "2026-12-13T02:22:35.924Z",
+      "score": 998,
+      "p0Fail": 1,
+      "verdict": "KHÔNG ĐẠT"
+    },
+    {
+      "at": "2026-12-13T05:15:10.362Z",
+      "score": 1000,
+      "p0Fail": 0,
+      "verdict": "ĐẠT"
     }
   ]
 }

@@ -17,6 +17,7 @@ import { execFileSync } from "node:child_process";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { trichNhan } from "./nhan_m3.mjs";
 
 export const MODEL = "MiniMaxAI/MiniMax-M3";
 const WORKSPACE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "..");
@@ -123,7 +124,7 @@ async function main() {
         if (a.hopLe) {
           const valid = new Set(a.hopLe.split(",").map((s) => s.trim()).filter(Boolean));
           const cited = new Set();
-          for (const x of rec.verdict.luat || []) for (const m of String(x.o || "").matchAll(/\d+(?:\.\d)?s/g)) cited.add(m[0]);
+          for (const x of rec.verdict.luat || []) for (const n of trichNhan(String(x.o || ""))) cited.add(n);
           rec.nhan_la = [...cited].filter((n) => !valid.has(n));
           if (rec.nhan_la.length) { rec.ok = false; rec.error = `M3 nêu nhãn không có trong lưới: ${rec.nhan_la.slice(0, 6).join(",")}`; }
         }

@@ -1,0 +1,45 @@
+{
+  "id": "20261129-202810-don-plan-4c0eb0",
+  "loai": "don-plan",
+  "tieu_de": "Plan bỏ dở: Ca 06h/17h \"người dùng thật\" — Kế hoạch thi công",
+  "boi_canh": "docs/superpowers/plans/2026-11-10-ca-6h-17h-user-loop.md · 36 ô chưa xong / 0 ô đã xong · đổi lần cuối 2026-11-11 (18 ngày) · mục tiêu: 06:00 và 17:00 hằng ngày, Chrome thật mở Studio và bấm đúng giao diện để dựng video mới của",
+  "options": [
+    "dong",
+    "noi-M1208-TAP1",
+    "noi-M1208-O40",
+    "noi-M1208-DRIVE",
+    "noi-M1208-NHANAI",
+    "noi-M1208-TREND",
+    "noi-M1208-LONG16",
+    "noi-M2412-NIGHT10",
+    "noi-M2412-4X4",
+    "noi-M-NEN",
+    "hoan",
+    "chuyen-anh"
+  ],
+  "mac_dinh": "hoan",
+  "risk": "R2",
+  "risk_khai": null,
+  "tham_so": {
+    "plan": "2026-11-10-ca-6h-17h-user-loop"
+  },
+  "chon_dsh": null,
+  "nguoi_tao": "tick",
+  "muc_tieu_cha": null,
+  "bang_chung": [
+    "docs/superpowers/plans/2026-11-10-ca-6h-17h-user-loop.md",
+    "docs/superpowers/plans/2026-11-10-ca-6h-17h-user-loop.progress.md"
+  ],
+  "tao_luc": "2026-11-29T13:28:10.625Z",
+  "shadow": {
+    "chon": "chuyen-anh",
+    "tu_tin": "trung-binh",
+    "ly_do": "Progress ghi Task 1-6 đã xong, có commit (khác với '0 ô đã xong'); Task 7-10 thuộc DSH, ghi 'ngoài phạm vi được giao'. Không có bằng chứng để biết nên nối vào mốc M nào, nên chuyển anh quyết định.",
+    "nguoi_quyet": "team",
+    "at": "2026-12-02T02:09:54.000Z",
+    "luot": "0900",
+    "hop_le": true,
+    "loi": [],
+    "le_ra": "chuyen-anh"
+  }
+}

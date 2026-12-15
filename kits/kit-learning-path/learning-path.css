@@ -52,7 +52,7 @@ html, body {
   font-size: 86px; line-height: 1.02; font-weight: 800; letter-spacing: -2px;
 }
 .layout-hook .scene-title { font-size: 92px; }
-.layout-close .scene-title { color: var(--accent, #ffd166); }
+.layout-close .scene-title { color: var(--paper, #eceff3); }
 
 .scene-note { margin-top: 26px; color: var(--muted); font-size: 36px; font-weight: 600; line-height: 1.3; }
 

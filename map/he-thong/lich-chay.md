@@ -14,6 +14,7 @@ Xem thêm [[dich-vu]], [[tong-quan-may]], [[su-co-thuong-gap]]. Giờ là giờ 
 | `com.sokinl.health` | mỗi 300 giây | `tools/studio-health.sh --quiet`, bắn Telegram khi có vấn đề | Chống spam: mỗi loại im 30 phút, `disk_low` im 12 giờ. State `.agents/state/health-alert.state` |
 | `com.sokinl.apfs-snapshot` | lúc nạp + mỗi 86400 giây | `tools/apfs-snapshot.sh take` | Log `/tmp/apfs-snapshot.log`, lần cuối 25/11 17:24 |
 | `com.sokinl.sre-daemon` | liên tục, vòng 60 giây | Tuần tra, tự chữa lock/cổng, dọn `/tmp`, lập backup khi cũ hơn 24 giờ | Xem phần Backup |
+| `com.sokinl.itops-backup` | 05:00 hằng ngày | `bash tools/itops/backup.sh` → `.agents/backups/<ngày-giờ>/` (tar + manifest + sha256), giữ 2 bản | Anh Long đặt 10/12/2026 sau khi 09–10/12 không có bản mới (QC-1000 TC-0970). Log `.agents/state/itops-backup.log`. Mỗi bản ~2,3 GB |
 | `com.sokinl.shift-20h` | 20:00 | `tools/youtube/shift-run.sh 20h always` | Chọn bản dựng, chờ duyệt, báo Telegram |
 | `com.sokinl.shift-20h-retry` | 20:30, 21:30, 22:30 | `shift-run.sh 20h onchange` | Tự đăng nếu anh duyệt kịp |
 | `com.sokinl.shift-00h` | 00:00 | `shift-run.sh 00h always` | Xoay ngày nếu anh bỏ hoặc chờ quá hạn |

@@ -12,7 +12,7 @@ import { countWords } from "../../app/tools/spoken-vietnamese.mjs";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const srcDir = path.join(here, "bench", process.argv[2] || "d1");
 const target = path.join(here, process.argv[3] || "p3-audio-v2");
-const skill = path.join(os.homedir(), ".claude/skills/agentvid-motion-option-compare-basic-9x16");
+const skill = path.join(os.homedir(), ".claude/skills/sokinl-motion-option-compare-basic-9x16");
 
 if (!existsSync(path.join(srcDir, "data/script.json"))) {
   console.error(`missing ${srcDir}/data/script.json — run run-benchmark.mjs first`);

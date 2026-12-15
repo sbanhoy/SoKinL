@@ -1,7 +1,7 @@
 # Research — Kit `big-canvas` (Big canvas mind map — Bản đồ tư duy lớn 90–180s, 9:16)
 
 Ngày làm: 2026-11-03. Người làm: Gemini Worker (theo spec DSH F6). Trạng thái: G1 xong, G2 xong, G3 chờ render mẫu.
-Kit đích: `agentvid-motion-big-canvas-mindmap-9x16` (engine HTML/CSS + Remotion/HyperFrames + Chrome + ffmpeg, khổ dọc 9:16 1080×1920).
+Kit đích: `sokinl-motion-big-canvas-mindmap-9x16` (engine HTML/CSS + Remotion/HyperFrames + Chrome + ffmpeg, khổ dọc 9:16 1080×1920).
 
 ---
 
@@ -89,7 +89,7 @@ Cấu trúc kịch bản chuẩn cho video 90–180 giây vẽ một bản đồ
 
 ## 5. Quyết định triển khai
 
-- **Engine:** `agentvid-motion-big-canvas-mindmap-9x16` (HTML/CSS + Remotion/HyperFrames + Chrome + ffmpeg), hỗ trợ tuỳ chọn engine thứ hai Hypit cho các bản sửa nhanh.
+- **Engine:** `sokinl-motion-big-canvas-mindmap-9x16` (HTML/CSS + Remotion/HyperFrames + Chrome + ffmpeg), hỗ trợ tuỳ chọn engine thứ hai Hypit cho các bản sửa nhanh.
 - **Visual/Style:** Mặc định `sketch-mindmap-canvas` (nền giấy ngà ấm, bút mực vẽ tay, mỗi nhánh một màu); hỗ trợ `night-teal` (bảng tối hiện đại) và `grid-whiteboard` (bảng trắng kẻ ô vuông).
 - **Giọng đọc:** VieNeu một take, mặc định `Hải Đăng` (nam miền Bắc, giọng đọc rành mạch, uy tín) hoặc `Thiện Minh` / `Thanh Bình`.
 - **Nhạc & âm thanh:** Nhạc nền lo-fi thư giãn CC0; tự động định phách bằng `beatcut.py` đạt chỉ số `on_beat_ratio ≥ 0.8`; cân bằng âm lượng thấp hơn giọng đọc 4–6 dB, chuẩn hóa tổng thể −14 LUFS (True Peak ≤ −1.0 dBTP).

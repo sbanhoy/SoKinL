@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gate B (UI review) cho kit Review nhà — agentvid-house-review-9x16.
+"""Gate B (UI review) cho kit Review nhà — sokinl-house-review-9x16.
 
   python3 review-ui.py --project <project> [--capture]
 
@@ -128,7 +128,7 @@ def main():
     ok = not errors
     report = {
         "gate": "B",
-        "kit": "agentvid-house-review-9x16",
+        "kit": "sokinl-house-review-9x16",
         "ok": ok,
         "checkedAt": datetime.now().isoformat(timespec="seconds"),
         "captured": bool(args.capture),

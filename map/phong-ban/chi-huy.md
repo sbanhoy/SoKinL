@@ -1,6 +1,6 @@
 ---
 loai: phong-ban
-cap_nhat: 2026-12-08
+cap_nhat: 2026-12-10
 nguon: plans/claudeteam-th-suy-ngh-polished-fox.md §2; E:\AI\Claude\CLAUDE.md; $WS/AGENTS.md §0; plan docs/superpowers/plans/2026-11-27-sokinl-tu-chay.md mục 1, 3, 4 (anh duyệt 26/11); $WS/.agents/roles/chi-huy/CARD.md
 chu_so_huu: claude-team-pc
 ---
@@ -32,7 +32,7 @@ Tầng 1 khi anh mở chat. Chạy trong app Claude desktop trên PC Windows, th
 - Gậy `$WS/.agents/state/baton.json` `{holder, until}`: tại một thời điểm chỉ một bên giao việc cho DSH, chỉ huy hoặc [[truc-ca]].
 - Bắt đầu giao việc: `node tools/brain/baton.mjs take --as chi-huy`; còn làm thì `renew`; im 30 phút gậy tự nhả; `chat-handoff.sh new` tự nhả.
 - Gậy bên kia giữ: không tranh, chờ hoặc báo anh. Run đang chạy khi gậy đổi chủ thì chạy nốt; việc mới bị chặn.
-- `run-task.sh` v2 hiện chỉ cảnh báo khi lệch gậy; `RUNTASK_ENFORCE=1` mới chặn. Chi tiết [[cau-claude-bridge]].
+- `run-task.sh` **mặc định CHẶN** (từ 27/11) khi thiếu `muc_tieu_cha=` hoặc gậy đang ở bên khác: gọi bằng `BATON_AS=<tên mình> nohup ~/claude-bridge/run-task.sh <id> <giây> >/tmp/<id>.log 2>&1 &` (không chạy foreground, bị giết sau ~30 phút). `RUNTASK_ENFORCE=0` mới chỉ cảnh báo. Chi tiết [[cau-claude-bridge]].
 
 ## Thang người quyết
 | Bậc | Ai | Việc | Trần |

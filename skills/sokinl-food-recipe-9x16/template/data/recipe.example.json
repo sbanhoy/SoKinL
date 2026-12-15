@@ -1,0 +1,39 @@
+{
+  "dish": "Trứng chiên cà chua",
+  "photos": [
+    "assets/media/dish-hero.jpg",
+    "assets/media/dish-finale.jpg"
+  ],
+  "servings": 2,
+  "minutes": 10,
+  "steps": [
+    {
+      "n": 1,
+      "text": "Đánh tan 3 quả trứng với nửa thìa muối",
+      "quantity": "3 quả trứng · 1/2 thìa muối",
+      "time": "1 phút"
+    },
+    {
+      "n": 2,
+      "text": "Xào múi cau 2 quả cà chua mềm nhuyễn",
+      "quantity": "2 quả cà chua · 1 thìa dầu",
+      "time": "3 phút"
+    },
+    {
+      "n": 3,
+      "text": "Đổ trứng vào đảo nhẹ tay cho chín tới",
+      "quantity": "Đảo nhẹ tay trên chảo",
+      "time": "2 phút"
+    }
+  ],
+  "tip": "Rắc thêm chút hành lá và tiêu đen",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Hải Đăng",
+    "tempo": 1.12
+  },
+  "music": {
+    "tempo": 96,
+    "key": "Am"
+  }
+}

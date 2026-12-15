@@ -1,0 +1,138 @@
+{
+  "title": "3 lỗi hay gặp",
+  "subtitle": "agree · discuss · like",
+  "audience": {
+    "who": "nhân viên văn phòng 28 tuổi, thỉnh thoảng họp online với đối tác nước ngoài, học tiếng Anh từ hồi đi học",
+    "knows": "nói được câu đơn giản, hiểu người khác; chưa biết mình đang lặp vài lỗi quen",
+    "wants": "nói đúng những câu hay dùng khi họp, không bị ngập ngừng",
+    "worry": "sợ nói sai bị cười, sợ phải học lại ngữ pháp từ đầu"
+  },
+  "intro": {
+    "prompt": "I'm agree with you!",
+    "line1": "Nghe quen không?",
+    "line2a": "Câu này",
+    "line2b": "sai ngữ pháp đó!"
+  },
+  "labels": {
+    "before": "Hay nói",
+    "after": "Nói đúng"
+  },
+  "scenes": [
+    {
+      "title": "Lỗi 1: agree",
+      "pose": "talking",
+      "widget": {
+        "kind": "strike-correct",
+        "wrong": "I'm agree with you.",
+        "right": "I agree with you.",
+        "highlight": "I agree",
+        "note": "agree là động từ, không cần am, is, are"
+      },
+      "before": "I'm agree with you.",
+      "after": "I agree with you."
+    },
+    {
+      "title": "Đọc cho chuẩn",
+      "pose": "pointing",
+      "widget": {
+        "kind": "ipa",
+        "gloss": "agree = đồng ý",
+        "word": [
+          {
+            "s": "a"
+          },
+          {
+            "s": "gree",
+            "stress": true
+          }
+        ],
+        "ipa": "/əˈɡriː/",
+        "tip": "Nhấn âm thứ hai: a-GREE"
+      },
+      "before": "Đọc nhấn âm đầu: A-gree",
+      "after": "Nhấn âm sau: a-GREE"
+    },
+    {
+      "title": "Lỗi 2: discuss",
+      "pose": "thinking",
+      "widget": {
+        "kind": "strike-correct",
+        "wrong": "Let's discuss about it.",
+        "right": "Let's discuss it.",
+        "highlight": "discuss it",
+        "note": "discuss đi thẳng với tân ngữ, bỏ about"
+      },
+      "before": "Let's discuss about it.",
+      "after": "Let's discuss it."
+    },
+    {
+      "title": "Lỗi 3: very like",
+      "pose": "talking",
+      "widget": {
+        "kind": "flashcard",
+        "heading": "\"Rất thích\" nói sao?",
+        "cards": [
+          {
+            "front": "Tôi rất thích nó",
+            "back": "I really like it"
+          },
+          {
+            "front": "Thích nhiều lắm",
+            "back": "I like it a lot"
+          }
+        ]
+      },
+      "before": "I very like it.",
+      "after": "I really like it."
+    },
+    {
+      "title": "Dùng thử nào",
+      "prop": "bubble",
+      "pose": "cheer",
+      "widget": {
+        "kind": "chat",
+        "heading": "Hội thoại mẫu",
+        "them": "Anna",
+        "me": "Minh",
+        "messages": [
+          {
+            "from": "them",
+            "text": "Let's discuss the new plan."
+          },
+          {
+            "from": "me",
+            "text": "Sure. I agree with you."
+          },
+          {
+            "from": "them",
+            "text": "I really like your idea!"
+          }
+        ]
+      },
+      "before": "Học từ lẻ, không dùng trong câu",
+      "after": "Dùng ngay trong hội thoại"
+    },
+    {
+      "title": "Kiểm tra nhanh",
+      "pose": "thinking",
+      "widget": {
+        "kind": "quiz",
+        "question": "Câu nào đúng?",
+        "options": [
+          "I very like music.",
+          "I really like music.",
+          "I'm like music."
+        ],
+        "answer": 1
+      },
+      "before": "Học xong là quên",
+      "after": "Tự kiểm tra ngay"
+    }
+  ],
+  "outro": {
+    "line1": "Nói đúng từ đầu,",
+    "line2": "khỏi sửa về sau.",
+    "line3": "agree · discuss · like",
+    "credit": "Đối chiếu Cambridge Dictionary · tham khảo"
+  }
+}

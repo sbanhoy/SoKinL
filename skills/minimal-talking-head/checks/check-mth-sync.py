@@ -59,13 +59,14 @@ def starts(path):
         return sv, sa, float(v.average_rate)
 
 
-def runs_of(frames, min_len=24):
-    """Cac doan hinh lien: src tang 0/1 moi khung ra (30 fps <- 23,976), tach o cho nhay va o khung dung (>= 4 khung dung yen)."""
+def runs_of(frames, min_len=24, sfps=30.0):
+    """Cac doan hinh lien: src tang 0..mx moi khung ra (mx = round(sfps/30): 1 cho 23,976/30 fps, 2 cho 60 fps), tach o cho nhay va o khung dung (>= 4 khung dung yen)."""
+    mx = max(1, int(round(sfps / 30.0)))
     src = [int(f["src"]) for f in frames]
     n = len(src)
     out, s = [], 0
     for k in range(1, n + 1):
-        brk = k == n or (src[k] - src[k - 1]) not in (0, 1)
+        brk = k == n or not (0 <= src[k] - src[k - 1] <= mx)
         if brk:
             out.append((s, k))
             s = k
@@ -163,7 +164,7 @@ def run_checks(job, main=None, face=None, cutlog=None, raw=None, mouth=True, emi
     SR = 8000
     ym, yr = pcm(main, SR), pcm(raw, SR)
     msv, msa, mfps = starts(main)
-    fin, src = runs_of(frames)
+    fin, src = runs_of(frames, sfps=sfps)
     nfft = 1
     while nfft < len(yr) + SR * 8:
         nfft *= 2

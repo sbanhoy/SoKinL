@@ -23,9 +23,13 @@
     const accent = window.STORYBOARD?.accent;
     if (accent) document.documentElement.style.setProperty("--accent", accent);
     tl.fromTo("#glow", { x: -40, y: -26 }, { x: 40, y: 26, duration: T.duration, ease: "none", immediateRender: false }, 0);
-    tl.fromTo("#wordmark", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, ease: "power1.out", immediateRender: false }, 0.1);
+    tl.set("#wordmark", { autoAlpha: 0 }, 0);
+    tl.set("#wordmark", { autoAlpha: 1 }, 0.1);
 
-    const rise = (el, t) => tl.fromTo(el, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, t);
+    const rise = (el, t) => {
+      tl.set(el, { autoAlpha: 1 }, t);
+      tl.fromTo(el, { y: 14 }, { y: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, t);
+    };
     MotionKit.buildStoryboard(kit, {
       host: "#stage",
       transitions: {

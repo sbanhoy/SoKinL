@@ -1,0 +1,24 @@
+/* [GEMINI-V5] SoKinL Style override: Comic halftone (comic--style-comic-halftone) */
+/* --paper / --ink / --accent là 3 biến gốc; --*-rgb dùng cho rgb(var(--x-rgb) / alpha) trong Kit CSS */
+/* vai trò màu: bg=paper fg=ink inverted=no swapped=no */
+:root {
+  --paper: #1A1528;
+  --bg: var(--paper);
+  --paper-rgb: 26 21 40;
+  --ink: #FFFDF9;
+  --text: var(--ink);
+  --ink-rgb: 255 253 249;
+  --accent: #F59E0B;
+  --accent-rgb: 245 158 11;
+  --surface: color-mix(in srgb, var(--paper) 92%, var(--ink));
+  --surface-2: color-mix(in srgb, var(--paper) 84%, var(--ink));
+  --card: var(--surface);
+  --brand-primary: var(--accent);
+  --brand-accent: var(--accent);
+}
+
+/* Token chữ phụ (muted) — tái sinh từ cặp ink/paper thay vì xám literal của kit (task-14) */
+:root {
+  --mute: color-mix(in srgb, var(--ink) 85%, var(--paper));
+  --muted: var(--mute);
+}

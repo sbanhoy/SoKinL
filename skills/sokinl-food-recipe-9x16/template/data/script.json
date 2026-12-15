@@ -1,0 +1,54 @@
+{
+  "language": "vi",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Hải Đăng",
+    "tempo": 1.12
+  },
+  "align": "auto",
+  "scenes": [
+    {
+      "id": "s01-hero",
+      "lines": [
+        { "text": "Trứng chiên cà chua ba bước, ăn là mê ngay." }
+      ]
+    },
+    {
+      "id": "s02-meta",
+      "lines": [
+        { "text": "Chỉ ba bước, mười phút cho hai người ăn." }
+      ]
+    },
+    {
+      "id": "s03-step1",
+      "lines": [
+        { "text": "Bước một, đánh tan ba quả trứng với nửa thìa muối." }
+      ]
+    },
+    {
+      "id": "s04-step2",
+      "lines": [
+        { "text": "Bước hai, xào hai quả cà chua cho mềm nhuyễn." }
+      ]
+    },
+    {
+      "id": "s05-step3",
+      "lines": [
+        { "text": "Bước ba, đổ trứng đảo nhẹ tay chín tới." }
+      ]
+    },
+    {
+      "id": "s06-finale",
+      "lines": [
+        { "text": "Món này nhớ ăn nóng với cơm trắng mới ngon." }
+      ]
+    },
+    {
+      "id": "s07-cta",
+      "lines": [
+        { "text": "Lưu lại để nấu ngay tối nay nhé." }
+      ],
+      "outro": true
+    }
+  ]
+}

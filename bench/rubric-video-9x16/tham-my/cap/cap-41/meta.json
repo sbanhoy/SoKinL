@@ -1,0 +1,8 @@
+{
+ "topic": "tmp/verify-comic-1211",
+ "a": "tmp/verify-comic-1211/renders/sokinl-ai-social.mp4",
+ "b": "tmp/verify-comic-1211/renders/sokinl-ai.mp4",
+ "da": 15.7,
+ "db": 15.7,
+ "ssim": 0.918
+}

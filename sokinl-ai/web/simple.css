@@ -113,7 +113,9 @@ p { margin: 0; }
   justify-content: space-between;
   gap: 32px;
 }
-.wordmark { font-family: var(--serif); font-size: 23px; letter-spacing: 0.01em; text-decoration: none; }
+.wordmark { font-family: var(--serif); font-size: 23px; letter-spacing: 0.01em; text-decoration: none; display: inline-flex; align-items: center; }
+.wordmark-img { height: 26px; width: auto; display: block; }
+@media (max-width: 760px) { .wordmark-img { height: 22px; } }
 .wordmark span {
   color: var(--muted);
   font-family: var(--sans);

@@ -76,11 +76,11 @@ if (!todo.length) {
   console.log(`[dry-run] sẽ đọc ${todo.length}/${jobs.length} câu bằng ${voice}:`);
   for (const j of todo) console.log(`  ${j.id}: ${j.text.slice(0, 70)}`);
 } else {
-  // Tìm VieNeu: venv của ~/.agentvid trước, sau đó python3 hệ thống.
-  const venv = path.join(os.homedir(), ".agentvid", "vieneu-env", "bin", "python");
+  // Tìm VieNeu: venv của ~/.sokinl trước, sau đó python3 hệ thống.
+  const venv = path.join(os.homedir(), ".sokinl", "vieneu-env", "bin", "python");
   const py = fs.existsSync(venv) ? venv : "python3";
   const runners = [
-    path.join(os.homedir(), ".claude", "skills", "agentvid-motion-farm-market-9x16", "scripts", "tts-vieneu-batch.py"),
+    path.join(os.homedir(), ".claude", "skills", "sokinl-motion-farm-market-9x16", "scripts", "tts-vieneu-batch.py"),
     path.join(os.homedir(), ".claude", "skills", "ds-tao-video", "scripts", "tts-vieneu-batch.py"),
   ];
   const runner = runners.find((p) => fs.existsSync(p));

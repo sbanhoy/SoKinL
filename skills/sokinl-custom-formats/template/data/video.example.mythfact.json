@@ -1,0 +1,150 @@
+{
+  "format": "mythfact",
+  "slug": "mythfact-6g",
+  "meta": {
+    "title": "6G: Hiểu lầm vs Sự thật",
+    "sub": "MYTH VS FACT",
+    "hookQuestion": "HIỂU ĐÚNG TRƯỚC KHI CHỜ 6G"
+  },
+  "brand": {
+    "name": "SoKinL AI",
+    "url": "https://editor.kimminso.com"
+  },
+  "ticker": [
+    "MYTH vs FACT",
+    "·",
+    "5G VS 6G",
+    "·",
+    "NGUỒN: ITU · 3GPP"
+  ],
+  "sources": [
+    {
+      "label": "ITU-R M.2410",
+      "url": "https://www.itu.int/rec/R-REC-M.2410/en"
+    },
+    {
+      "label": "ITU-R M.2160",
+      "url": "https://www.itu.int/rec/R-REC-M.2160/en"
+    },
+    {
+      "label": "ITU-R IMT-2030",
+      "url": "https://www.itu.int/en/ITU-R/study-groups/rsg5/rwp5d/imt-2030/Pages/default.aspx"
+    },
+    {
+      "label": "3GPP Rel-21 timeline",
+      "url": "https://www.3gpp.org/news-events/3gpp-news/rel21-timeline"
+    }
+  ],
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Hải Đăng"
+  },
+  "highlights": [
+    "5G",
+    "6G",
+    "20 Gbps",
+    "12/2028",
+    "IMT-2030",
+    "IMT-2020",
+    "ISAC",
+    "AIAC",
+    "AI",
+    "3GPP",
+    "ITU"
+  ],
+  "scenes": [
+    {
+      "id": "myth1",
+      "pad": 0.9333333333333333
+    },
+    {
+      "id": "fact1",
+      "pad": 0.7333333333333333
+    },
+    {
+      "id": "myth2",
+      "pad": 0.9333333333333333
+    },
+    {
+      "id": "fact2",
+      "pad": 0.8333333333333333
+    },
+    {
+      "id": "cta",
+      "pad": 1.6
+    }
+  ],
+  "lines": [
+    {
+      "id": "myth-1",
+      "text": "Hiểu lầm: 6G sẽ thay 5G ngay khi ra mắt.",
+      "scene": "myth1",
+      "offset": 0.26666666666666666
+    },
+    {
+      "id": "myth-fact-1",
+      "text": "Sự thật: 3GPP dự kiến chốt chuẩn kỹ thuật 6G vào tháng 12 năm 2028.",
+      "scene": "fact1",
+      "offset": 0.26666666666666666
+    },
+    {
+      "id": "myth-2",
+      "text": "Hiểu lầm: 6G chỉ là 5G nhanh hơn.",
+      "scene": "myth2",
+      "offset": 0.26666666666666666
+    },
+    {
+      "id": "myth-fact-2",
+      "text": "Sự thật: IMT-2030 có sáu nhóm ứng dụng mới, gồm AI và cảm biến tích hợp.",
+      "scene": "fact2",
+      "offset": 0.26666666666666666
+    },
+    {
+      "id": "myth-cta",
+      "text": "Hiểu đúng trước khi chờ 6G.",
+      "scene": "cta",
+      "offset": 0.4
+    }
+  ],
+  "content": {
+    "mythfact": {
+      "pairs": [
+        {
+          "n": 1,
+          "myth": "6G sẽ thay 5G ngay khi ra mắt.",
+          "fact": "3GPP dự kiến chốt chuẩn kỹ thuật 6G vào tháng 12 năm 2028.",
+          "factType": "date",
+          "date": "12/2028",
+          "dateLabel": "STAGE-3 FREEZE\nTHEO 3GPP REL-21",
+          "sourceLine": "NGUỒN: ITU · 3GPP (đọc 23/10/2026)",
+          "mythLineId": "myth-1",
+          "factLineId": "myth-fact-1"
+        },
+        {
+          "n": 2,
+          "myth": "6G chỉ là 5G nhanh hơn.",
+          "fact": "IMT-2030 có sáu nhóm ứng dụng mới, gồm AI và cảm biến tích hợp.",
+          "factType": "chips",
+          "chips": [
+            "IC",
+            "HRLLC",
+            "MC",
+            "UC",
+            "AIAC",
+            "ISAC"
+          ],
+          "sourceLine": "NGUỒN: ITU · 3GPP (đọc 23/10/2026)",
+          "mythLineId": "myth-2",
+          "factLineId": "myth-fact-2"
+        }
+      ],
+      "cta": {
+        "lines": [
+          "HIỂU ĐÚNG",
+          "TRƯỚC KHI CHỜ 6G."
+        ],
+        "source": "Nguồn: ITU-R M.2160 · 3GPP Rel-21 · M.2410\nĐọc ngày 23/10/2026"
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{ "name": "browse-deps", "private": true, "description": "Phụ thuộc cho tools/browse.mjs (nghiệm thu trình duyệt thật, AGENTS §15)", "dependencies": { "puppeteer-core": "25.1.0" } }

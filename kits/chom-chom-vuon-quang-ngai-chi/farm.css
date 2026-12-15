@@ -31,12 +31,12 @@
 .hook-line .w { display: inline-block; }
 .hook-line .em { color: var(--hook-em); }
 .kraft-pill { margin-top: 26px; padding: 18px 34px; background: var(--kraft); border: 4px solid var(--ink); border-radius: 14px; transform: rotate(-2deg);
-  font: 700 54px/1.1 var(--display); color: var(--ink); text-shadow: none; box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.35); }
+  font: 700 54px/1.1 var(--display); color: #1f1912; text-shadow: none; box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.35); }
 
 /* product label + stamp */
 .jar-label { position: absolute; left: 90px; width: 800px; top: 560px; padding: 54px 40px 60px; text-align: center; background: var(--surface);
   border: 5px solid var(--ink); border-radius: 36px; box-shadow: 0 0 0 14px var(--kraft), 0 0 0 18px var(--ink), 14px 20px 0 18px rgba(0, 0, 0, 0.3); }
-.jl-top, .jl-bottom { font: 700 60px/1.3 var(--display); color: var(--muted); }
+.jl-top, .jl-bottom { font: 700 60px/1.3 var(--display); color: #3a3026; }
 .jl-title { font: 700 112px/1.25 var(--display); color: var(--accent); margin: 14px 0; }
 .stamp { position: absolute; left: 600px; top: 1030px; width: 300px; height: 300px; border-radius: 50%; display: grid; place-items: center; text-align: center;
   border: 10px double var(--bad); color: var(--bad); background: rgba(255, 245, 230, 0.9); }

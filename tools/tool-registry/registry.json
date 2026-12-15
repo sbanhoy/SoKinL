@@ -760,7 +760,7 @@
    "accept": "file SVG tồn tại"
   },
   {
-   "name": "agentvid-icons",
+   "name": "sokinl-icons",
    "description": "Tải nhanh bộ icon SVG từ Iconify phục vụ minh hoạ trong các scene video.",
    "lane": "asset",
    "cost": 0,
@@ -784,7 +784,7 @@
    "run": {
     "cmd": [
      "bash",
-     "tools/agentvid-icons.sh",
+     "tools/sokinl-icons.sh",
      "{icons}",
      "{out_dir}"
     ]

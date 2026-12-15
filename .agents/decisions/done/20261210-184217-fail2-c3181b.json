@@ -1,0 +1,30 @@
+{
+  "id": "20261210-184217-fail2-c3181b",
+  "loai": "fail2",
+  "tieu_de": "Task gem-21-pixels-contrast fail verify lần 2",
+  "boi_canh": null,
+  "options": [
+    "giao-lai-task-hep-hon",
+    "hoan",
+    "chuyen-anh"
+  ],
+  "mac_dinh": "hoan",
+  "risk": "R1",
+  "risk_khai": null,
+  "tham_so": {
+    "task": "gem-21-pixels-contrast"
+  },
+  "chon_dsh": null,
+  "nguoi_tao": "run-task",
+  "muc_tieu_cha": "M-NEN",
+  "bang_chung": [
+    ".agents/runs/gem-21-pixels-contrast/RESULT.md",
+    ".agents/runs/gem-21-pixels-contrast/QC.json"
+  ],
+  "tao_luc": "2026-12-10T11:42:17.430Z",
+  "chon": "giao-lai-task-hep-hon",
+  "ly_do": "RESULT.md: ban va cua Gem khong an, con 9 STYLE-BROKEN, 5 UNMEASURED, 1 VANISHED. Moi luot do day du 108 cap mat ~57 phut. Nen giao task hep hon: chi va 9 dong do roi chi do lai cac kit lien quan, xem rieng 5 UNMEASURED co the la bao dong gia. Luu y: QC.json ghi PASS vi chi chay theme-gate, con cong contrast thi exit 1.",
+  "nguoi_quyet": "team",
+  "usd": 0,
+  "at": "2026-12-10T14:05:11.600Z"
+}

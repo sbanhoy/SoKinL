@@ -6,7 +6,7 @@
 set -uo pipefail
 KIT="${1:?kit id: saas-demo | app-teardown}"
 ROOT="/Users/luongthanhvanlong/VScode/Content Creater"
-ENG="$HOME/.claude/skills/agentvid-motion-${KIT}-9x16"
+ENG="$HOME/.claude/skills/sokinl-motion-${KIT}-9x16"
 OUT="$ROOT/out/${KIT}"
 LOG_TAG="[kit-demo ${KIT}]"
 
@@ -67,7 +67,7 @@ qc = {
  "video": {"duration_s": round(dur,3), "size_mb": round(size,1), "codec": v["codec_name"],
            "width": v["width"], "height": v["height"], "fps": str(fps)},
  "audio": {"lufs": lufs, "true_peak_dbtp": tp, "target_lufs": -14.0, "target_tp": -1.5} if a else None,
- "engine": f"agentvid-motion-{kit}-9x16",
+ "engine": f"sokinl-motion-{kit}-9x16",
  "render": "scripts/render-and-verify.mjs (Remotion template)",
 }
 open(dest,"w").write(json.dumps(qc, ensure_ascii=False, indent=1))

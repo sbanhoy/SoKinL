@@ -1,0 +1,303 @@
+{
+  "asOf": "2026-11-29",
+  "note": "Sổ bằng chứng. Mỗi mục là một con số dùng trong báo cáo, kèm URL đọc được ngày 29/11/2026. type=D dữ liệu công khai đo được; type=G giả định của mô hình (không phải dữ liệu thị trường).",
+  "items": [
+    {
+      "id": "S1",
+      "type": "D",
+      "topic": "Giá nhóm Data Operations (Fiverr)",
+      "claim": "34 gig data entry có đánh giá tốt, giá khởi điểm trung vị 20 USD, nửa giữa đúng 20 USD, giao trong 1 ngày (khảo sát 29/09/2026).",
+      "value": {
+        "medianUsd": 20,
+        "p25": 20,
+        "p75": 20,
+        "gigs": 34,
+        "deliveryDays": 1
+      },
+      "url": "https://gigbuyerguide.com/hire/data-entry/",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "S2",
+      "type": "D",
+      "topic": "Giá nhóm Data Operations (Upwork, 30 ngày)",
+      "claim": "Data Entry & Transcription: trung vị 9 USD/giờ, P10 5, P90 23; dự án giá cố định trung vị 20 USD (P10 6, P90 208); 1.188 tin tuyển trong 30 ngày.",
+      "value": {
+        "hourMedian": 9,
+        "p10": 5,
+        "p90": 23,
+        "fixedMedian": 20,
+        "fixedP10": 6,
+        "fixedP90": 208,
+        "jobs30d": 1188
+      },
+      "url": "https://upalerts.app/tools/rate-calculator/admin-support/data-entry-and-transcription-services",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "S3",
+      "type": "D",
+      "topic": "Giá nhóm QA (Upwork, 30 ngày)",
+      "claim": "QA Testing: trung vị 15 USD/giờ, P10 8, P90 28; dự án giá cố định trung vị 30 USD (P10 7, P90 250); 879 tin tuyển trong 30 ngày, 91% khách đã xác minh thanh toán; 70,3% dự án cố định nằm dưới 100 USD.",
+      "value": {
+        "hourMedian": 15,
+        "p10": 8,
+        "p90": 28,
+        "fixedMedian": 30,
+        "fixedP10": 7,
+        "fixedP90": 250,
+        "jobs30d": 879,
+        "verifiedShare": 0.91
+      },
+      "url": "https://upalerts.app/tools/rate-calculator/web-mobile-and-software-dev/qa-testing",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "S4",
+      "type": "D",
+      "topic": "Giá nhóm BI / nghiên cứu thị trường (Upwork, 30 ngày)",
+      "claim": "Market Research & Product Reviews: trung vị 15 USD/giờ, P10 6, P90 35; dự án giá cố định trung vị 60 USD (P10 10, P90 400); 1.508 tin tuyển trong 30 ngày.",
+      "value": {
+        "hourMedian": 15,
+        "p10": 6,
+        "p90": 35,
+        "fixedMedian": 60,
+        "fixedP10": 10,
+        "fixedP90": 400,
+        "jobs30d": 1508
+      },
+      "url": "https://upalerts.app/tools/rate-calculator/admin-support/market-research-and-product-reviews",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "S5",
+      "type": "D",
+      "topic": "Cách đóng gói QA đang bán trên thị trường",
+      "claim": "DayQA công bố bảng giá QA audit cố định: Mini 79 USD (24-48 giờ, tối đa 2 khu vực), QA Day 199 USD (4-5 khu vực, có ảnh chụp và video), Senior 299 USD (7-8 khu vực, tập trung checkout/login/onboarding). Giá theo gói, không theo giờ.",
+      "value": {
+        "tiers": [
+          79,
+          199,
+          299
+        ],
+        "deliveryDays": [
+          2,
+          2,
+          7
+        ],
+        "areas": [
+          2,
+          5,
+          8
+        ]
+      },
+      "url": "https://dayqa.io/pricing",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "S6",
+      "type": "D",
+      "topic": "Đóng gói QA dạng tuần",
+      "claim": "Một seller mới trên Contra chào gói QA audit + bug report 199 USD/tuần để lấy review đầu tiên.",
+      "value": {
+        "usdPerWeek": 199
+      },
+      "url": "https://contra.com/community/6BAEFglL-intro-offer-full-qa-audit-and",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "S7",
+      "type": "D",
+      "topic": "Phí sàn Fiverr",
+      "claim": "Fiverr thu phí người bán cố định 20% trên mọi đơn, không bậc, không giảm theo sản lượng; người mua trả thêm 5,5% và 3,50 USD với đơn dưới 200 USD.",
+      "value": {
+        "sellerFee": 0.2,
+        "buyerFee": 0.055,
+        "smallOrderFeeUsd": 3.5,
+        "smallOrderThreshold": 200
+      },
+      "url": "https://freelancercalculator.com/fiverr-fee-calculator/",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "S8",
+      "type": "D",
+      "topic": "Phí sàn Upwork",
+      "claim": "Upwork không còn mức 10% cố định: phí dịch vụ của freelancer hiện 0-15% mỗi hợp đồng, hiển thị trước khi gửi proposal và khoá theo hợp đồng.",
+      "value": {
+        "feeMin": 0,
+        "feeMax": 0.15,
+        "assumed": 0.1
+      },
+      "url": "https://www.skydo.com/blog/upwork-fees-freelancers",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "S9",
+      "type": "D",
+      "topic": "Giá Connect của Upwork",
+      "claim": "Mỗi Connect giá 0,15 USD; số Connect cần cho một proposal thay đổi theo độ cạnh tranh của tin (4-8 với việc nhỏ, 6-12 với việc vừa), nên mô hình dùng 10.",
+      "value": {
+        "usdPerConnect": 0.15,
+        "assumedPerProposal": 10
+      },
+      "url": "https://www.skydo.com/blog/upwork-fees-freelancers",
+      "retrieved": "2026-11-29",
+      "note": "Trang gốc upwork.com/tools/connects-calculator trả 403 với trình duyệt tự động ở máy này (chặn bot), nên dẫn nguồn thứ cấp đọc được thay thế; con số 0,15 USD khớp ở cả hai."
+    },
+    {
+      "id": "S10",
+      "type": "D",
+      "topic": "Tỉ lệ trả lời email lạnh",
+      "claim": "Belkins đo trên 7,5 triệu email: tỉ lệ trả lời tính trên tổng email đã gửi (không phải trên số mở) trung bình khoảng 0,45%/tháng; cao nhất tháng 2 là 0,54%, thấp nhất tháng 12 là 0,35%.",
+      "value": {
+        "replyRate": 0.0045,
+        "peak": 0.0054,
+        "trough": 0.0035
+      },
+      "url": "https://belkins.io/b2b-outreach",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "S11",
+      "type": "D",
+      "topic": "Ngưỡng thuế hộ kinh doanh",
+      "claim": "Nghị định 141/2026/NĐ-CP nâng ngưỡng doanh thu không phải chịu thuế GTGT và không phải nộp thuế TNCN của hộ kinh doanh, cá nhân kinh doanh từ 500 triệu lên 1 tỉ đồng/năm.",
+      "value": {
+        "thresholdVnd": 1000000000
+      },
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-so-141-2026-nd-cp-nang-nguong-doanh-thu-khong-phai-chiu-thue-len-1-ty-dong-119260504154326455.htm",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "S12",
+      "type": "D",
+      "topic": "Thuế suất dịch vụ của hộ kinh doanh",
+      "claim": "Hộ kinh doanh nhóm dịch vụ nộp 5% GTGT + 2% TNCN trên doanh thu khi vượt ngưỡng miễn thuế.",
+      "value": {
+        "vat": 0.05,
+        "pit": 0.02
+      },
+      "url": "https://dulieuphapluat.vn/cong-cu/so-tay-ke-toan/thue-ho-kinh-doanh/ty-le-thue-gtgt-tncn-theo-nganh-nghe.html",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "S13",
+      "type": "D",
+      "topic": "Tỉ giá",
+      "claim": "Tỉ giá trung tâm Ngân hàng Nhà nước ngày 29/11/2026 là 25.687 VND/USD.",
+      "value": {
+        "vndPerUsd": 25687
+      },
+      "url": "https://vietbao.vn/index%2ephp/ty-gia-usd-hom-nay-2911-ty-gia-trung-tam-o-muc-25687-dongusd-617460.html",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "S14",
+      "type": "D",
+      "topic": "Giá QA theo giờ của nhà cung cấp chuyên nghiệp",
+      "claim": "Testlio trả tester 10-35 USD/giờ và tính khách theo gói nền tảng + quỹ tiêu dùng; các nhà cung cấp QA quản lý bán theo giờ ở mức cao hơn nhiều so với sàn tự do.",
+      "value": {
+        "testerHourMin": 10,
+        "testerHourMax": 35
+      },
+      "url": "https://paidtaskers.app/platforms/testlio/",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "S15",
+      "type": "G",
+      "topic": "Giá gói của SoKinL",
+      "claim": "Ba bậc 45 / 85 / 160 USD, retainer 100 USD/tháng. Neo trên dải giá đo được: QA cố định trung vị 30, P90 250 (S3); audit đóng gói của đối thủ 79-299 (S5).",
+      "value": {
+        "basic": 45,
+        "standard": 85,
+        "premium": 160,
+        "retainer": 100
+      }
+    },
+    {
+      "id": "S16",
+      "type": "G",
+      "topic": "Cơ cấu gói bán ra",
+      "claim": "Thận trọng 55/45/0, cơ sở 20/55/25, tích cực 10/50/40 (basic/standard/premium).",
+      "value": {
+        "cons": [
+          0.55,
+          0.45,
+          0
+        ],
+        "base": [
+          0.2,
+          0.55,
+          0.25
+        ],
+        "aggr": [
+          0.1,
+          0.5,
+          0.4
+        ]
+      }
+    },
+    {
+      "id": "S17",
+      "type": "G",
+      "topic": "Công suất bán hàng mỗi tháng",
+      "claim": "Sàn 40-60 proposal, tiếp cận trực tiếp 60-160 lead, nội dung kéo về 5-16 lead ấm, 1-3 đối tác mới (theo kịch bản). Tỉ lệ thắng sàn 4-5,5%, chốt từ đối tác 35-45%.",
+      "value": {
+        "marketWin": [
+          0.04,
+          0.05,
+          0.055
+        ],
+        "partnerClose": [
+          0.35,
+          0.4,
+          0.45
+        ]
+      }
+    },
+    {
+      "id": "S18",
+      "type": "G",
+      "topic": "Giờ công",
+      "claim": "Basic 1,5h; standard 2,8h; premium 5,0h; retainer 2,5h/tháng; hành chính 4h/tháng; dựng lần đầu 14h. Năng lực 8/14/20 giờ mỗi tuần theo kịch bản.",
+      "value": {
+        "basic": 1.5,
+        "standard": 2.8,
+        "premium": 5.0,
+        "retainer": 2.5,
+        "admin": 4.0,
+        "setup": 14.0,
+        "hoursPerWeek": [
+          8,
+          14,
+          20
+        ]
+      }
+    },
+    {
+      "id": "S19",
+      "type": "G",
+      "topic": "Rời bỏ khách (churn)",
+      "claim": "25%/tháng, chọn mức bi quan có chủ đích để mô hình không tự khen mình.",
+      "value": {
+        "churn": 0.25
+      }
+    },
+    {
+      "id": "S20",
+      "type": "G",
+      "topic": "Tỉ lệ trả lời khi tiếp cận trực tiếp",
+      "claim": "Dùng 0,45%/email đã gửi theo Belkins (S10) chứ không dùng mức 1,5-2,5% ban đầu; chốt 20-30% trên số trả lời.",
+      "value": {
+        "reply": 0.0045,
+        "close": [
+          0.2,
+          0.25,
+          0.3
+        ]
+      }
+    }
+  ]
+}

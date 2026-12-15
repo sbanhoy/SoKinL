@@ -1,0 +1,27 @@
+{
+  "id": "sokinl-studio-strategy",
+  "title": "SoKinL Studio · Chiến lược 500 USD/tháng",
+  "kind": "report",
+  "format": "print-a4",
+  "note": "Báo cáo tư vấn in A4, không phải video/motion. power-gate --check đòi GSAP/MotionTiers/Three.js vì gate đó dành cho kit video; phần motion không áp dụng cho file này. Các cổng áp dụng thật: model invariants, evidence gate, impeccable check, browser đọc thử.",
+  "source": {
+    "numbers": "model.mjs",
+    "evidence": "evidence/sources.json",
+    "build": "src/build.mjs",
+    "charts": "src/charts.mjs",
+    "style": "src/report.css",
+    "render": "src/shots.mjs"
+  },
+  "output": {
+    "html": "out/report.html",
+    "pdf": "out/SoKinL-500usd-strategy.pdf",
+    "pages": "out/pages/"
+  },
+  "gates": {
+    "model": "node model.mjs",
+    "build": "node src/build.mjs",
+    "render": "node src/shots.mjs",
+    "design": "bash tools/impeccable-agent.sh check projects/sokinl-studio-strategy"
+  },
+  "asOf": "2026-11-29"
+}

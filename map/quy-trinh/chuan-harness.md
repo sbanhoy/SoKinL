@@ -89,7 +89,7 @@ thổi số lên 47; đừng dùng.
 
 Kiểm (trong `tools/night/checks/`, có khoá gate-lock, kèm tự kiểm để không pass khống):
 `check-door-coverage` (dòng cấm có cửa) · `check-honesty-rules` (5 luật trung thực) ·
-`check-rule-coverage` (luật nào có máy kiểm) · `check-gu-ledger` · `check-skill-frontmatter` ·
+`check-rule-coverage` (luật nào có máy kiểm) · `check-skill-frontmatter` ·
 `no-rule-lost.test.mjs` + `rules-before.txt` · `check-untrusted-data` · `verify-chuan-harness.mjs`.
 
 **Phạm vi phải phủ cả `map/`** (29/11): hai bộ kiểm trên từng chỉ đọc `AGENTS.md` nên `map/` có
@@ -105,7 +105,7 @@ Kiểm (trong `tools/night/checks/`, có khoá gate-lock, kèm tự kiểm để
 Bí mật và khoá; CẤM DSH ghi/chạy trong `skills/minimal-talking-head/` tới 15/12/2026 (§16); CẤM đọc dữ liệu RM ngân hàng;
 tên ngân hàng và nội dung tiền bạc; bản quyền và nhãn AI; tự làm R3; ghi ngoài `write_scope`; render song song toàn máy;
 xoá backup chưa kiểm; xoá dữ liệu chưa có bản sao đã kiểm; merge `main`; push `feat/*` khi chưa duyệt;
-gọi `gflow` ngoài `gflow_gate.py`; tự sửa `$WS/AGENTS.md` và bộ kiểm (`gates/`, `checks/`); đọc `ds-gu-anh-long` sai cú pháp.
+gọi `gflow` ngoài `gflow_gate.py`; tự sửa `$WS/AGENTS.md` và bộ kiểm (`gates/`, `checks/`).
 
 ## Đo lại chuẩn này còn đúng
 ```bash

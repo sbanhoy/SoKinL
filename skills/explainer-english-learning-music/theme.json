@@ -1,0 +1,193 @@
+{
+  "slug": "explainer-english-learning",
+  "skill_name": "explainer-english-learning-music",
+  "variants": {
+    "music": "$1",
+    "voice": "$2"
+  },
+  "title": "Tiếng Anh dùng chuẩn — sticky note doodle, vẹt",
+  "lang": "vi",
+  "widgets": [
+    "strike-correct",
+    "flashcard",
+    "ipa",
+    "chat",
+    "quiz",
+    "checklist"
+  ],
+  "extra_scripts": [
+    "review-script.py",
+    "review-ui.py",
+    "review-gate.py"
+  ],
+  "fonts": [
+    {
+      "family": "Pangolin",
+      "weights": [
+        400
+      ]
+    },
+    {
+      "family": "Nunito",
+      "weights": [
+        400,
+        700,
+        800
+      ]
+    },
+    {
+      "family": "Noto Sans",
+      "weights": [
+        400
+      ]
+    }
+  ],
+  "runtime": {
+    "titleImage": null,
+    "poses": {
+      "intro": "talking",
+      "outro": "cheer"
+    },
+    "captionHighlight": "#d94848",
+    "intro": "sticky",
+    "transition": "peel",
+    "caption": "marker",
+    "outro": "remember",
+    "outroHeader": "Remember:",
+    "layout": "notes"
+  },
+  "defaultStyle": "sticky-doodle",
+  "styleTokens": {
+    "--paper": "palette.bg",
+    "--ink": "palette.ink",
+    "--accent": "palette.accent",
+    "--hl": "palette.accent2",
+    "--surface": "palette.surface",
+    "--muted": "palette.mute",
+    "--on-accent": "palette.onAccent",
+    "--ok": "palette.ok",
+    "--bad": "palette.bad",
+    "--font-body": "fonts.body",
+    "--font-display": "fonts.display",
+    "--font-ipa": "fonts.accent"
+  },
+  "art": {
+    "prompt_style": "Playful hand-drawn marker doodle illustration, bold wobbly black outlines, bright flat fills of sunny yellow, coral red and navy, classroom notebook vibe, on a plain pure white background, isolated drawings.",
+    "mascot": "a small original round green parrot character with a tiny navy graduation cap and a big yellow beak",
+    "poses": {
+      "talking": "talking with its beak open and one wing raised like a teacher",
+      "thinking": "thinking with one wing on its chin, a small question mark above",
+      "pointing": "pointing to the side with one wing",
+      "cheer": "jumping happily with both wings raised"
+    },
+    "props": {
+      "sticky": "a yellow sticky note with a folded corner",
+      "notebook": "an open notebook with a pencil",
+      "bubble": "two overlapping blank speech bubbles",
+      "headphones": "a pair of headphones",
+      "dictionary": "a thick closed dictionary book",
+      "chalkboard": "a small blank chalkboard on an easel"
+    }
+  },
+  "sales": {
+    "title": "Tiếng Anh dùng chuẩn",
+    "tagline": "Video sửa lỗi tiếng Anh người Việt hay mắc: câu sai gạch đi, câu đúng hiện ra, có phát âm chuẩn.",
+    "bullets": [
+      "Sticky note và chú vẹt, thẻ lật, phiên âm IPA có chấm nhảy trọng âm, quiz 3 lựa chọn",
+      "Thầy đọc tiếng Việt, câu tiếng Anh do giọng bản xứ đọc (tự ghép)",
+      "Hợp cho giáo viên, trung tâm, kênh học tiếng Anh"
+    ],
+    "example": "Làm video 3 lỗi tiếng Anh hay gặp: I'm agree, discuss about, very like"
+  },
+  "limits": {
+    "title": 20,
+    "subtitle": 28,
+    "intro.prompt": 30,
+    "intro.line2a": 14,
+    "intro.line2b": 20,
+    "outro.line2": 20,
+    "outro.line3": 24,
+    "outro.credit": 50,
+    "scene.title": 20,
+    "scene.before": 32,
+    "scene.after": 32,
+    "w.strike-correct.wrong": 26,
+    "w.strike-correct.right": 26,
+    "w.strike-correct.note": 44,
+    "w.ipa.gloss": 24,
+    "w.ipa.tip": 36,
+    "w.flashcard.front": 20,
+    "w.flashcard.back": 20,
+    "w.chat.text": 34,
+    "w.quiz.question": 36,
+    "w.quiz.options": 24,
+    "w.checklist.items": 30
+  },
+  "doc": {
+    "target": [
+      60,
+      75
+    ],
+    "scenes": 6,
+    "step2": "write <project>/script.json (schema below) — the sample in the copy is a full example"
+  },
+  "audienceHints": [
+    "người đi làm hay họp với khách nước ngoài",
+    "sinh viên chuẩn bị đi phỏng vấn thực tập",
+    "người mới học lại tiếng Anh sau nhiều năm",
+    "phụ huynh muốn nói chuyện với con bằng tiếng Anh"
+  ],
+  "glossary": {
+    "động từ": "từ chỉ hành động",
+    "tân ngữ": [
+      "thứ được bàn tới",
+      "từ đứng sau động từ"
+    ],
+    "trọng âm": "âm đọc mạnh hơn trong từ",
+    "âm tiết": "một nhịp đọc",
+    "phiên âm IPA": "cách ghi cách đọc",
+    "ngữ pháp": "cách ghép câu"
+  },
+  "examples": [
+    "họp online với đối tác nước ngoài",
+    "viết email cho khách ở nước ngoài",
+    "trả lời phỏng vấn bằng tiếng Anh",
+    "nói chuyện với đồng nghiệp người nước ngoài",
+    "xem phim và muốn nói theo"
+  ],
+  "review": {
+    "visualWidgets": [
+      "flashcard",
+      "ipa",
+      "strike-correct",
+      "chat"
+    ],
+    "minVisualScenes": 2,
+    "creditPattern": "cambridge|oxford",
+    "brandBlocklist": [
+      "Zalo",
+      "Facebook",
+      "TikTok",
+      "YouTube",
+      "Google",
+      "Microsoft",
+      "Shopee"
+    ],
+    "risks": [
+      {
+        "pattern": "(?<!\\w)(?:người bản xứ (?:luôn|không bao giờ|chỉ)|ai cũng nói|chỉ có một cách)(?!\\w)",
+        "note": "a claim about how natives speak: confirm it in a dictionary or corpus, or soften"
+      }
+    ],
+    "checklist": [
+      "Every correction and IPA was checked in a real dictionary (stress mark ˈ) and the dictionary is named in the credit.",
+      "English on screen is spelled exactly and ends with its punctuation; in the narration every English word is in braces.",
+      "No rule is taught that was not verified."
+    ],
+    "creditWords": [
+      "tham khảo",
+      "cambridge",
+      "oxford"
+    ]
+  }
+}

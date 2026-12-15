@@ -9,7 +9,7 @@ chu_so_huu: chi-huy
 Người phán đoán thường ngày khi không ai mở chat. Thẻ vai `$WS/.agents/roles/truc-ca/CARD.md` là nguồn thật cho luật chi tiết; ghi chú này chỉ tóm tắt.
 
 ## Trạng thái (08/12)
-- Trực ca chưa chạy thật: `tick.mjs` vẫn chỉ có chế độ `--shadow` (`com.sokinl.tick`, 10 phút/lần), chỉ ghi hành động shadow `goi-truc-ca`, chưa gọi trực ca.
+- **L1 (09/12, P3):** `tick.mjs` gọi `tools/brain/truc-ca-l1.mjs` mỗi lượt, chỉ khi có công tắc `.agents/state/TRUC_CA_L1` (xoá file = về shadow). Hàng đợi rỗng, không task chạy, gậy trống/ở tick, cách ca trước ≥180 phút → sinh ca + `run-task.sh <id> 2700` (BATON_AS=tick). Ca xong → máy chạy lại `verify-task.sh`; xanh thì chép task R0–R1 vào `.agents/night-queue/`, phiếu vào `.agents/decisions/pending/` (không ghi đè); đỏ hoặc quá 90 phút thì bỏ. Sổ `.agents/state/truc-ca-l1.jsonl`. DSH vẫn chỉ ghi thư mục shadow của ca.
 - Từ 06/12, khi `s0.json` có `ket_thuc`, `tick.mjs` tách tiến trình `team-tick.mjs tick` (R0-R1 thật, R2/R3a shadow). L1 9/12: dự kiến bỏ `--shadow` cho việc R0-R1.
 
 ## Là gì

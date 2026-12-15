@@ -15,7 +15,7 @@ WORDS = [Word("xin", 0.5, 0.9, 0.9), Word("chào", 2.0, 2.4, 0.9)]
 SENTENCES = [Sentence("xin chào", 0.5, 2.4, [0, 1])]
 
 
-def info(path="du-an-01/Quay/A002.mp4", duration=10.0):
+def info(path="tests/fixtures/du-an-01/Quay/A002.mp4", duration=10.0):
     return MediaInfo(path=Path(path), duration=duration, fps=60.0,
                      width=1080, height=1920, audio_rate=16000, audio_channels=1)
 

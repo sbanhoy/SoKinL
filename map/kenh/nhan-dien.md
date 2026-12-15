@@ -70,7 +70,6 @@ Nguồn thật: `$WS/brand/sokinl/brand.json`, `"version": "1.2.1"` (08/12: đ�
 - Tiêu đề giọng mách nhau, tối đa 100 ký tự.
 - Nội dung học dùng nền sáng kiểu giấy và mực, một màu nhấn.
 - Dễ hiểu, dễ nhìn, dễ nhớ. Không bịa số.
-- Gu cá nhân `ds-gu-anh-long` chỉ mở khi anh gõ `/ds-gu-anh-long` (AGENTS.md §14.3). Không chép sang worker.
 
 ## Logo của sản phẩm khác
 - Được dùng logo thật và ảnh chụp thật của sản phẩm đang nói tới. Logo nguyên bản, không chế, không làm như được tài trợ, ghi ngày chụp giá. Cấm dựng giả giao diện app thật.

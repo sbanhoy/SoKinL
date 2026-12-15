@@ -98,7 +98,7 @@ const KIT_PLACEHOLDER = {
   "english-learning": "Ví dụ: Video 75 giây sửa 3 lỗi hay gặp (I agree thay vì I'm agree); kèm phiên âm IPA chuẩn từ điển Cambridge, không lồng tiếng.",
   "big-canvas": "Ví dụ: Video 120 giây giải thích hệ sinh thái sản phẩm bằng một sơ đồ lớn: 7 nhánh, mỗi nhánh một câu chốt, cuối cùng kéo lùi thấy toàn bộ bản đồ.",
 };
-const KIT_LABEL = { farm: "Farm market", tech: "Tech brief", comic: "Comic hype", "option-compare": "Option compare", explainer: "Explainer AI", "product-promo": "Product promo", "profile-intro": "Profile intro", "english-learning": "English lesson", "big-canvas": "Big canvas mind map", flow: "SoKinL Flow (AI footage)" };
+const KIT_LABEL = { farm: "Farm market", tech: "Tech brief", comic: "Comic hype", "option-compare": "Option compare", explainer: "Explainer AI", "product-promo": "Product promo", "profile-intro": "Profile intro", "english-learning": "English lesson", "big-canvas": "Big canvas mind map" };
 let selectedKit = null;
 let selectedStyle = null;
 
@@ -112,14 +112,6 @@ function syncKitChoice() {
     styleRow.hidden = true;
     note.hidden = true;
     btn.textContent = "Tạo bản nháp";
-    return;
-  }
-  if (selectedKit === "flow") {
-    styleRow.hidden = true;
-    note.hidden = false;
-    note.style.display = "block";
-    note.innerHTML = "Loại này dùng xưởng SoKinL Flow riêng để tạo cảnh bằng AI (giữ đồng nhất nhân vật và góc máy). <a href='https://flow.kimminso.com' target='_blank' rel='noreferrer'>Mở SoKinL Flow</a>";
-    btn.textContent = "Mở xưởng Flow";
     return;
   }
   note.hidden = true;
@@ -286,7 +278,6 @@ $("#start-form").addEventListener("submit", async (e) => {
     $("#kit-note").textContent = "Chọn bộ dựng ở bước 01 trước — mỗi kit có quy chuẩn kịch bản riêng.";
     return;
   }
-  if (selectedKit === "flow") { window.open("https://flow.kimminso.com", "_blank", "noreferrer"); return; }
   if (!prompt && !state.files.length && !state.drives.length) {
     note.hidden = false;
     note.textContent = "Bạn hãy tải lên ít nhất một ảnh hoặc clip, hoặc viết vài dòng tóm tắt nội dung.";
@@ -315,7 +306,7 @@ $("#start-form").addEventListener("submit", async (e) => {
     });
     if (!res.ok) {
       note.hidden = false;
-      note.innerHTML = `${esc(res.message || "Không tạo được dự án mới.")} <a href="${esc(res.url || "https://flow.kimminso.com")}" target="_blank" rel="noreferrer">Mở xưởng Flow</a>`;
+      note.innerHTML = esc(res.message || "Không tạo được dự án mới.");
       state.busy = false;
       btn.disabled = false;
       btn.textContent = "Tạo bản nháp";
@@ -444,7 +435,7 @@ async function phaseMedia() {
       <button class="btn btn-primary" id="to-content" type="button">Tiếp tục: Biên tập kịch bản</button>
     </div>
     <div id="media-action-note" class="validation-note" style="margin-top:10px"></div>
-    <p class="hint" style="margin-top:12px">Cần tạo cảnh mới bằng hình ảnh AI? Hãy chuyển sang xưởng Flow ở menu trên cùng.</p>`;
+`;
 
   const schBtn = $("#gen-schematic-btn");
   if (schBtn) {

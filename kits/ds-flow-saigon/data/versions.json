@@ -1,0 +1,39 @@
+{
+  "versions": [
+    {
+      "number": 1,
+      "label": "v1",
+      "note": "Bản dựng v1 (Gốc)",
+      "videoPath": "out/saigon-6am.mp4",
+      "createdAt": "2026-10-21T07:46:13.348Z",
+      "wordCount": 0,
+      "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/ds-flow-saigon/out/saigon-6am.mp4",
+      "sourceSize": 12382280,
+      "sourceMtimeMs": 1792568773347.9976
+    },
+    {
+      "number": 2,
+      "label": "v2",
+      "note": "Bản dựng v2",
+      "videoPath": "out/test-boy-buffalo-vo.mp4",
+      "createdAt": "2026-10-21T09:45:39.169Z",
+      "wordCount": 0,
+      "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/ds-flow-saigon/out/test-boy-buffalo-vo.mp4",
+      "sourceSize": 25706293,
+      "sourceMtimeMs": 1792575939169.237
+    },
+    {
+      "number": 3,
+      "label": "v3",
+      "note": "Bản dựng v3",
+      "videoPath": "out/test-boy-buffalo-story.mp4",
+      "createdAt": "2026-10-21T10:04:06.220Z",
+      "wordCount": 0,
+      "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/ds-flow-saigon/out/test-boy-buffalo-story.mp4",
+      "sourceSize": 0,
+      "sourceMtimeMs": 1792577046219.682
+    }
+  ],
+  "comments": [],
+  "batches": []
+}

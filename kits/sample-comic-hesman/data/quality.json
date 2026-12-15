@@ -1,0 +1,28 @@
+{
+  "mode": "auto-draft",
+  "format": "short",
+  "runtime": 35,
+  "selected_kit": "comic",
+  "engine": "gateway:deepseek-v4.1-flash",
+  "editorial_core": {
+    "target_audience": "Bạn Khánh, 24 tuổi, mê truyện tranh Việt và đang theo dõi kênh để chờ màn ra mắt bộ kit truyện tranh mới — bạn ghét video giới thiệu nhàm chán, lướt qua trong 2 giây.",
+    "pain_or_curiosity": "Bạn tò mò: bộ truyện tranh Việt nào từng bán 180.000 bản một tập mà giờ ít người nhắc? Và vì sao nó làm được điều đó khi chỉ có một họa sĩ?",
+    "core_message": "Một người vẽ một mình vẫn tạo ra bộ truyện tranh dài nhất Việt Nam suốt 16 năm — đó là lý do bộ kit truyện tranh này đáng để bạn chờ."
+  },
+  "selected_hook": "Bạn đang tìm truyện tranh Việt mà quên mất Hesman.",
+  "viral_score": "7/10 (dưới ngưỡng 8 — chỉ ghi nhận, không viết lại)",
+  "word_rate_status": "passed (<= 29 words/scene = 1,2× ngân sách 24, 3.4 wps)",
+  "text_overflow_status": "passed (<= 7 words, < 40 chars/scene)",
+  "llm_calls": 1,
+  "story_rhythm": true,
+  "hard_errors": [],
+  "soft_errors": [
+    "Điểm viral 7/10 — Hook mồi: 18 từ (> 12), người xem lướt trước khi hết câu",
+    "Điểm viral 7/10 — Lợi ích: chưa nói rõ người xem được gì"
+  ],
+  "note": "Chọn kit thủ công: Comic hype",
+  "playbookId": "comic--pb-instant-social",
+  "styleId": "comic--style-comic-halftone",
+  "personaMode": "casual",
+  "reason": "Chọn kit thủ công: Comic hype"
+}

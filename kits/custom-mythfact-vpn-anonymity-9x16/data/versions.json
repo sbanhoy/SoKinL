@@ -1,0 +1,28 @@
+{
+  "versions": [
+    {
+      "number": 1,
+      "label": "v1",
+      "note": "Bản dựng v1 (Gốc)",
+      "videoPath": "out/master-9x16.mp4",
+      "createdAt": "2026-10-23T05:37:05.531Z",
+      "wordCount": 0,
+      "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/custom-mythfact-vpn-anonymity-9x16/out/master-9x16.mp4",
+      "sourceSize": 6625752,
+      "sourceMtimeMs": 1792733825530.8408
+    },
+    {
+      "number": 2,
+      "label": "v2",
+      "note": "Bản dựng v2",
+      "videoPath": "out/proof-10s.mp4",
+      "createdAt": "2026-10-23T05:38:27.957Z",
+      "wordCount": 0,
+      "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/custom-mythfact-vpn-anonymity-9x16/out/proof-10s.mp4",
+      "sourceSize": 2046007,
+      "sourceMtimeMs": 1792733907957.1733
+    }
+  ],
+  "comments": [],
+  "batches": []
+}

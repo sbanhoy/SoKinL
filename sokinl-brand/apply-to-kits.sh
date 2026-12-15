@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# ⚠ LEGACY từ 2026-11-09: bản này chỉ áp 5 kit và dùng wordmark mint cũ.
+# Dùng `bash sokinl-brand/brand-sync.sh` (tự quét mọi kit, giữ colors, có backup + --check).
 # Áp brand SoKinL AI vào 5 kit trong ~/.claude/skills (có backup trước khi sửa).
 # usage:
 #   bash apply-to-kits.sh            # backup + áp

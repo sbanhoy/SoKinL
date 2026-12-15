@@ -1,0 +1,1 @@
+Anh Long và Gem đề xuất gói cải tổ cấu trúc (dọn work/tmp, gỡ 4 hardcode gốc, dọn nợ git), lập kho tài nguyên dùng lại assets/reusable/ + INDEX.md và chốt phân cấp 3 tầng (1. Team -> 2. Pro/Gem -> 3. DSH); chi tiết tại work/2026-12-13-gem/DE-XUAT-CAI-TO-CAU-TRUC-VA-TAI-SU-DUNG-AI.md.

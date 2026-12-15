@@ -40,8 +40,8 @@
     tl.fromTo(wrap, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: o.fade ?? 0.45, ease: "power2.out", immediateRender: false }, t0);
     let now = 1;
     for (const d of [].concat(spec.dim ?? [])) {
-      tl.fromTo(box, { opacity: now }, { opacity: 0.28, duration: 0.3, ease: "power1.out", immediateRender: false }, Math.max(t0 + 0.3, ctx.at(d)));
-      now = 0.28;
+      tl.fromTo(box, { opacity: now }, { opacity: 0.78, duration: 0.3, ease: "power1.out", immediateRender: false }, Math.max(t0 + 0.3, ctx.at(d)));
+      now = 0.78;
     }
     return { wrap, box, t0 };
   }
@@ -50,7 +50,7 @@
    * Focus over a list of boxes: events [{ i, at }] (i = index to light, -1 = clear). At each event the lit box goes to
    * opacity 1 with data-focus="1" (CSS draws the outline) and the others to `dim`; start values are explicit, so seeking is exact.
    */
-  function focusSet(ctx, boxes, events, { dim = 0.28 } = {}) {
+  function focusSet(ctx, boxes, events, { dim = 0.78 } = {}) {
     const { tl } = ctx.kit;
     const cur = boxes.map(() => 1);
     const list = events.map((e) => ({ i: e.i, t: ctx.at(e.at) })).sort((a, b) => a.t - b.t);

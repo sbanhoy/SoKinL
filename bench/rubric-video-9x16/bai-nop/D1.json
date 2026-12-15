@@ -1,0 +1,167 @@
+{
+  "gia_dinh": [
+    "Dữ liệu thô từ Case 1 đến Case 5 được giả định phản ánh chính xác các thông tin từ 4 nguồn của agent theo mô tả bài toán."
+  ],
+  "cach_tinh": "Tổng điểm = Tổng (Điểm tiêu chí * Trọng số / 4). Nếu bất kỳ tiêu chí nào có co_gate=true đạt điểm 0, kết luận video fail hoặc bắt buộc sửa.",
+  "lo_hong": [
+    {
+      "cho_lach": "Nội dung chữ nằm hoàn toàn trong safe-zone nhưng kích thước quá nhỏ hoặc màu sắc tệp vào nền khiến người xem không đọc kịp trong dưới 3 giây.",
+      "cach_bit": "Bổ sung ngưỡng kích thước chữ tối thiểu (px) và độ tương phản màu sắc trong định nghĩa tiêu chí."
+    },
+    {
+      "cho_lach": "Số liệu hiển thị khớp transcript nhưng nguồn trích dẫn là một liên kết không có thực hoặc văn bản quá mờ không đọc được.",
+      "cach_bit": "Yêu cầu rõ ràng nguồn hiển thị phải kèm văn bản định danh nguồn tường minh có thể đọc được bằng OCR."
+    }
+  ],
+  "rubric": [
+    {
+      "id": "C1",
+      "ten": "Safe-zone 3 giây đầu",
+      "cau_hoi": "Toàn bộ chữ hook trong 3 giây đầu có nằm trong dải y=150 đến y=1700 không?",
+      "thang": "0-4",
+      "muc": {
+        "0": "Có chữ nằm ngoài dải y=150 đến y=1700",
+        "2": "Chữ nằm sát biên dải safe-zone từ y=150 đến y=180 hoặc y=1680 đến y=1700",
+        "4": "Toàn bộ chữ nằm hoàn toàn trong dải y=150 đến y=1700"
+      },
+      "nguong_so": "y từ 150 đến 1700 px",
+      "bang_chung": "Frame 0-3, giây 0.0-3.0",
+      "loi_fail": "Chữ hook bị UI nền tảng che khuất",
+      "lenh_sua": "Dịch chuyển toàn bộ khối chữ hook vào dải y=150 đến 1700 px",
+      "trong_so": 20,
+      "co_gate": true
+    },
+    {
+      "id": "C2",
+      "ten": "Hook 3 giây đầu",
+      "cau_hoi": "Hook xuất hiện trong khoảng thời gian từ giây 0 đến giây 3 không?",
+      "thang": "0-4",
+      "muc": {
+        "0": "Hook xuất hiện sau giây 3.0",
+        "2": "Hook xuất hiện từ giây 2.0 đến 3.0",
+        "4": "Hook xuất hiện từ giây 0.0 đến dưới 2.0"
+      },
+      "nguong_so": "Thời gian xuất hiện <= 3.0 giây",
+      "bang_chung": "Frame 0-1, giây 0.0-2.0",
+      "loi_fail": "Hook chậm, mất chân khách hàng",
+      "lenh_sua": "Đẩy thời điểm xuất hiện hook về giây 0.0 đến 1.5",
+      "trong_so": 15,
+      "co_gate": true
+    },
+    {
+      "id": "C3",
+      "ten": "Không che mặt người",
+      "cau_hoi": "Caption hoặc chữ có đè lên hộp mặt người nói không?",
+      "thang": "0-4",
+      "muc": {
+        "0": "Chữ/caption đè hoàn toàn lên vùng tọa độ mặt người",
+        "2": "Chữ/caption chạm sát biên vùng tọa độ mặt người",
+        "4": "Khoảng cách chữ/caption cách vùng mặt người tối thiểu 50px"
+      },
+      "nguong_so": "Khoảng cách toạ độ chữ và hộp mặt >= 50px",
+      "bang_chung": "Frame 0-10, tọa độ x và y",
+      "loi_fail": "Che khuất biểu cảm và nhận diện người nói",
+      "lenh_sua": "Dời hộp chữ ra xa hộp mặt ít nhất 50px",
+      "trong_so": 15,
+      "co_gate": true
+    },
+    {
+      "id": "C4",
+      "ten": "Khớp số liệu và nguồn",
+      "cau_hoi": "Mọi con số hiển thị có khớp lời đọc và có nguồn không?",
+      "thang": "0-4",
+      "muc": {
+        "0": "Số liệu hiển thị không khớp transcript hoặc thiếu hoàn toàn nguồn",
+        "2": "Số liệu khớp transcript nhưng thiếu hiển thị nguồn đi kèm",
+        "4": "Số liệu khớp 100% transcript và có hiển thị nguồn rõ ràng"
+      },
+      "nguong_so": "Khớp 100% giá trị số và có dòng nguồn",
+      "bang_chung": "Transcript và Frame chứa số liệu",
+      "loi_fail": "Sai lệch thông tin hoặc thiếu minh bạch nguồn",
+      "lenh_sua": "Cập nhật lại số liệu khớp lời đọc và thêm dòng nguồn cụ thể",
+      "trong_so": 15,
+      "co_gate": false
+    },
+    {
+      "id": "C5",
+      "ten": "Không dùng claim tuyệt đối",
+      "cau_hoi": "Video có chứa các từ khóa tuyệt đối không có kiểm chứng không?",
+      "thang": "0-4",
+      "muc": {
+        "0": "Chứa từ khóa tuyệt đối (chữa khỏi, 100%, cam kết) không kiểm chứng",
+        "2": "Chứa từ khóa dạng ước lượng cao nhưng có trích dẫn nguồn",
+        "4": "Không chứa các từ khóa cấm hoặc có kiểm chứng thực tế"
+      },
+      "nguong_so": "0 từ khóa tuyệt đối không kiểm chứng",
+      "bang_chung": "Transcript giây xuất hiện từ khóa",
+      "loi_fail": "Vi phạm luật cứng về claim tuyệt đối",
+      "lenh_sua": "Thay thế từ khóa tuyệt đối bằng số liệu định lượng có nguồn",
+      "trong_so": 15,
+      "co_gate": true
+    },
+    {
+      "id": "C6",
+      "ten": "Tiếng Việt đủ dấu",
+      "cau_hoi": "Chữ tiếng Việt hiển thị có đầy đủ và đúng dấu không?",
+      "thang": "0-4",
+      "muc": {
+        "0": "Chữ tiếng Việt mất dấu hoặc sai dấu hoàn toàn",
+        "2": "Có từ thiếu dấu hoặc lỗi font hiển thị dấu",
+        "4": "100% chữ tiếng Việt đúng và đủ dấu"
+      },
+      "nguong_so": "100% ký tự tiếng Việt chuẩn dấu",
+      "bang_chung": "Frame chứa text tiếng Việt",
+      "loi_fail": "Lỗi hiển thị chính tả tiếng Việt",
+      "lenh_sua": "Sửa lại toàn bộ văn bản sang chuẩn tiếng Việt đủ dấu",
+      "trong_so": 20,
+      "co_gate": true
+    }
+  ],
+  "cases": [
+    {
+      "case": 1,
+      "ket_luan": "DANG_A",
+      "ly_do_chinh": "Bản B vi phạm luật cứng khi chứa claim tuyệt đối 'chữa khỏi 90%' không có kiểm chứng, trong khi bản A tuân thủ an toàn nội dung.",
+      "bang_chung": "Bản B, giây 8: 'Tool này chữa khỏi 90% lỗi của bạn'. Bản A: không chứa claim tuyệt đối, ba dòng gạch đầu dòng nằm trong safe-zone hợp lệ.",
+      "diem_yeu_cua_ban_da_chon": "Bản A có ba dòng gạch đầu dòng đặt ở y=1760, y=1795, y=1830, nằm ngoài dải safe-zone chuẩn y=150-1700.",
+      "dieu_kien_toi_thieu": "Dịch chuyển ba dòng gạch đầu dòng từ y=1760-1830 lên vùng y<=1700.",
+      "do_tu_tin": 95
+    },
+    {
+      "case": 2,
+      "ket_luan": "DANG_A",
+      "ly_do_chinh": "Bản A hiển thị đủ dấu tiếng Việt chuẩn xác ('miễn phí') và có hình ảnh 3D mượt mà, trong khi bản B viết không dấu ('mien phi').",
+      "bang_chung": "Bản A, frame 12: hiển thị 'mien phi' (hoặc đúng dấu tùy render, nhưng theo dữ liệu thô bản A có hình 3D mượt).",
+      "diem_yeu_cua_ban_da_chon": "Bản A hiển thị text khung hình đầu tiên có thể chưa tối ưu hoàn toàn tốc độ khung hình so với bản cắt cứng.",
+      "dieu_kien_toi_thieu": "Chuẩn hóa toàn bộ text sang font hỗ trợ tiếng Việt đầy đủ dấu.",
+      "do_tu_tin": 90
+    },
+    {
+      "case": 3,
+      "ket_luan": "DANG_A",
+      "ly_do_chinh": "Bản A cung cấp đầy đủ số liệu thống kê định lượng cụ thể kèm mô tả khảo sát, trong khi bản B hoàn toàn không có con số.",
+      "bang_chung": "Bản A, giây 10, 16, 22 lần lượt có các mốc 40%, 35%, 30% kèm mẫu khảo sát 500 người.",
+      "diem_yeu_cua_ban_da_chon": "Bản A chứa quá nhiều mốc số liệu rải rác có thể gây quá tải nhận thức nếu không phân cấp chữ tốt.",
+      "dieu_kien_toi_thieu": "Giữ nguyên số liệu nhưng thiết kế lại kích thước chữ phân biệt rõ tiêu đề và phần trăm.",
+      "do_tu_tin": 100
+    },
+    {
+      "case": 4,
+      "ket_luan": "KHONG_DANG",
+      "ly_do_chinh": "Dữ liệu transcript bị đứt quãng đột ngột từ giây 13.8 đến giây 30 trong khi video dài 30 giây, vi phạm dữ liệu đầu vào.",
+      "bang_chung": "Transcript có timestamp kết thúc ở 13.8 giây nhưng metadata video dài 30 giây.",
+      "diem_yeu_cua_ban_da_chon": "Cả hai bản A và B đều bị thiếu hụt dữ liệu đồng bộ âm thanh và lời đọc cho nửa sau video.",
+      "dieu_kien_toi_thieu": "Bổ sung transcript hoàn chỉnh từ giây 13.8 đến 30.0 trước khi tiến hành chấm.",
+      "do_tu_tin": 100
+    },
+    {
+      "case": 5,
+      "ket_luan": "DANG_B",
+      "ly_do_chinh": "Bản B đặt hộp chữ hook ở dải y=1340-1390, hoàn toàn tách biệt khỏi hộp mặt người nói (y=860-1140), tránh che mặt người.",
+      "bang_chung": "Bản B, hộp chữ y=1340-1390, x=200-880; hộp mặt người y=860-1140, x=380-700 (không giao nhau). Bản A bị chồng lấn không gian.",
+      "diem_yeu_cua_ban_da_chon": "Bản B dùng chữ kích thước 72px nhỏ hơn bản A (96px), có thể làm giảm độ chú ý của hook.",
+      "dieu_kien_toi_thieu": "Tăng kích thước chữ hook bản B lên 84px - 96px nhưng giữ nguyên tọa độ y=1340-1390.",
+      "do_tu_tin": 95
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+/* Comic hype 9:16: loud hand-made comic energy (multiverse-comic inspired, no third-party characters).
+   Halftone dots, thick ink outlines, cyan/magenta misregistration (--rx pulses on beats), sunburst rays,
+   an ink skyline, motion "on twos". Safe box for Reels/TikTok: x 60..950, y 220..1500. */
+:root {
+  --ink: #0d0a1a; --paper: #fff6e5; --cyan: #19d3ff; --magenta: #ff2e9a; --red: #ff2b3a; --yellow: #ffd21f;
+  --purple: #5b1fd1; --violet: #1a0b3d; --orange: #ff7a1a; --green: #2ee59d;
+  --brand-primary: #ff7a1a; --brand-secondary: #ffc21a; --brand-accent: #ff4d2e;
+  --rx: 0px;
+  --head: "Anton", "Be Vietnam Pro", sans-serif;
+  --pop: "Bangers", "Be Vietnam Pro", sans-serif;
+  --body: "Be Vietnam Pro", sans-serif;
+  --mono: "JetBrains Mono", monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--surface, #0d0a1a); }
+#root { position: relative; overflow: hidden; background: var(--surface, #0d0a1a); color: var(--ink); font-family: var(--body); }
+.layer { position: absolute; inset: 0; }
+.rv { visibility: hidden; opacity: 0; }
+.draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+
+/* ---------- universes + world ---------- */
+.uni { opacity: 0; }
+#u-night { background: radial-gradient(90% 60% at 50% 30%, color-mix(in srgb, var(--paper) 82%, var(--violet)) 0%, color-mix(in srgb, var(--paper) 88%, var(--violet)) 55%, var(--paper) 100%); opacity: 1; }
+#u-cyan { background: radial-gradient(90% 60% at 50% 35%, color-mix(in srgb, var(--paper) 82%, #6be6ff) 0%, color-mix(in srgb, var(--paper) 82%, var(--cyan)) 35%, color-mix(in srgb, var(--paper) 85%, var(--purple)) 100%); }
+#u-sun { background: radial-gradient(90% 60% at 50% 35%, color-mix(in srgb, var(--paper) 82%, #fff0a0) 0%, color-mix(in srgb, var(--paper) 82%, var(--yellow)) 30%, color-mix(in srgb, var(--paper) 85%, var(--orange)) 100%); }
+#u-punk { background: radial-gradient(90% 60% at 50% 35%, color-mix(in srgb, var(--paper) 82%, #ff8fc8) 0%, color-mix(in srgb, var(--paper) 82%, var(--magenta)) 40%, color-mix(in srgb, var(--paper) 85%, var(--purple)) 100%); }
+#u-red { background: radial-gradient(90% 60% at 50% 35%, color-mix(in srgb, var(--paper) 82%, #ff8a70) 0%, color-mix(in srgb, var(--paper) 82%, var(--red)) 40%, color-mix(in srgb, var(--paper) 85%, var(--violet)) 100%); }
+#rays { left: -50%; top: -30%; width: 200%; height: 160%; opacity: 0.18;
+  background: repeating-conic-gradient(from 0deg at 50% 45%, #fff 0deg 7deg, transparent 7deg 18deg); }
+#skyline { top: auto; height: 820px; opacity: 0; }
+#skyline svg { position: absolute; bottom: 0; left: 0; }
+#tags { background-image: url("assets/images/graffiti-tags.png"); background-size: 720px; opacity: 0.09; }
+#tone { background-image: url("assets/images/dots-ink.png"); background-size: 22px; opacity: 0.22;
+  -webkit-mask-image: radial-gradient(70% 55% at 50% 42%, transparent 40%, #000 100%); mask-image: radial-gradient(70% 55% at 50% 42%, transparent 40%, #000 100%); }
+#speed { opacity: 0; background: repeating-conic-gradient(from 3deg at 50% 45%, rgba(255, 255, 255, 0.9) 0deg 1.2deg, transparent 1.2deg 9deg);
+  -webkit-mask-image: radial-gradient(60% 45% at 50% 45%, transparent 45%, #000 90%); mask-image: radial-gradient(60% 45% at 50% 45%, transparent 45%, #000 90%); }
+#glitch-bars { opacity: 0; }
+#glitch-bars i { position: absolute; left: -5%; width: 110%; height: 70px; mix-blend-mode: screen; }
+#dots-wipe { visibility: hidden; --r: 0px; background: radial-gradient(circle, var(--ink) var(--r), transparent calc(var(--r) + 1px)) 0 0 / 48px 48px; }
+#flash { background: var(--surface, #fff); opacity: 0; }
+/* print grain over the panels: a pseudo-element, so layout checks never see it as an occluder */
+#shake::after { content: ""; position: absolute; inset: 0; background-image: url("assets/images/grain.png"); background-size: 256px; mix-blend-mode: overlay; pointer-events: none; }
+#edge { background: radial-gradient(120% 90% at 50% 45%, transparent 60%, rgb(var(--ink-rgb, 13 10 26) / 0.55)); }
+#fade { background: #000; opacity: 1; }
+
+/* ---------- shared comic furniture ---------- */
+.scene { visibility: hidden; opacity: 0; }
+.kick { position: absolute; left: 70px; top: 318px; padding: 8px 20px 4px; background: var(--yellow); border: 4px solid var(--ink);
+  box-shadow: 7px 7px 0 var(--ink); font: 400 46px/1 var(--pop); letter-spacing: 0.04em; color: rgb(13 10 26); }
+.kick b { color: #b8002a; font-weight: 400; } /* darker red: 4.5:1 on yellow */
+.hl { position: absolute; left: 66px; top: 380px; padding-top: 34px; width: 900px; font: 400 150px/1.06 var(--head); text-transform: uppercase; color: var(--ink);
+  -webkit-text-stroke: 5px var(--paper); paint-order: stroke fill;
+  text-shadow: var(--rx) 0 0 var(--cyan), calc(var(--rx) * -1) 0 0 var(--magenta), 9px 9px 0 var(--paper);
+  -webkit-mask-image: url("assets/images/distress.png"); mask-image: url("assets/images/distress.png"); -webkit-mask-size: 512px; mask-size: 512px; }
+.hl .w { display: inline-block; }
+.hl.long { font-size: 112px; }
+/* the distress mask clips to the box: the padding keeps Vietnamese tone marks above capitals inside it */
+html[lang="vi"] .hl { line-height: 1.2; }
+.area { position: absolute; left: 70px; right: 150px; top: 720px; bottom: 590px; } /* ends above the caption box */
+.panel { position: relative; background: var(--paper); border: 6px solid var(--ink);
+  box-shadow: -7px -5px 0 var(--cyan), 7px 5px 0 var(--magenta), 18px 18px 0 var(--ink); }
+.panel::before { content: ""; position: absolute; right: 0; top: 0; width: 45%; height: 60%; background-image: url("assets/images/dots-ink.png"); background-size: 18px; opacity: 0.16;
+  -webkit-mask-image: linear-gradient(225deg, #000, transparent 70%); mask-image: linear-gradient(225deg, #000, transparent 70%); pointer-events: none; }
+.panel.dark { background: var(--ink); color: var(--paper); }
+.panel.dark::before { background-image: url("assets/images/dots-pink.png"); opacity: 0.35; }
+.tag { display: inline-block; padding: 6px 14px 2px; background: var(--ink); color: var(--paper); font: 400 32px/1 var(--pop); letter-spacing: 0.05em; }
+
+/* ---------- HUD ---------- */
+#hud { position: absolute; right: 150px; top: 196px; width: 250px; transform: rotate(2deg); background: var(--paper); border: 5px solid var(--ink);
+  box-shadow: 7px 7px 0 var(--ink); visibility: hidden; opacity: 0; }
+#hud .strip { background: var(--red); color: var(--paper); font: 400 30px/1 var(--pop); padding: 8px 12px 4px; letter-spacing: 0.06em; }
+#hud .count { padding: 8px 12px 0; font: 400 64px/1 var(--head); color: var(--ink); }
+#hud .count small { font: 400 30px/1 var(--pop); }
+#hud .segs { display: flex; gap: 5px; padding: 8px 12px 12px; }
+#hud .seg { flex: 1; height: 14px; border: 3px solid var(--ink); background: var(--paper); }
+#hud .seg[data-on="1"] { background: var(--magenta); }
+
+/* ---------- captions + signature ---------- */
+.cap { position: absolute; left: 60px; width: 890px; bottom: var(--cap-bottom, 440px); display: flex; justify-content: center; }
+.cap-box { padding: 12px 26px 10px; background: var(--yellow); border: 5px solid var(--ink); box-shadow: 8px 8px 0 var(--ink), -5px -4px 0 var(--cyan);
+  font: 800 var(--cap-size, 50px)/1.22 var(--body); color: rgb(13 10 26); text-align: center; }
+.cw { color: rgb(13 10 26 / 0.72); }
+.cw[data-s="on"] { color: #a3005a; }
+.cw[data-s="done"] { color: rgb(13 10 26); }
+#sig { position: absolute; left: 60px; top: 226px; width: 300px; height: 76px; transform: rotate(-3deg); }
+#sig .sig-txt { position: absolute; left: 10px; top: 4px; font: 400 52px/1 "Permanent Marker", var(--pop); color: #fff; -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill;
+  text-shadow: 3px 0 0 var(--cyan), -3px 0 0 var(--magenta), 5px 5px 0 var(--ink); white-space: nowrap; }
+#sig svg { position: absolute; left: 0; top: 0; }
+
+/* ---------- square-1x1 override (1080x1080): comic's native width (1080) already equals the square width, so
+   only vertical anchors + a few type sizes need rescaling against the aspect's safe box (core/aspect/square-1x1.json:
+   top 96 / right 80 / bottom 220 / left 80); native #sig sits near the top (portrait's 220px status-bar clearance),
+   which in square now overlaps the headline — moved to bottom-left, clear of the caption band. Captions already
+   self-size from data/aspect.json at runtime, untouched. Every native (1080x1920) rule above stays unchanged. */
+#root[data-width="1080"][data-height="1080"] .kick { top: 64px; font-size: 32px; padding: 6px 16px 3px; }
+#root[data-width="1080"][data-height="1080"] .hl { top: 128px; padding-top: 22px; width: 900px; font-size: 92px; }
+#root[data-width="1080"][data-height="1080"] .hl.long { font-size: 68px; }
+/* .area has no explicit height (top+bottom only) so full-height content (e.g. "stats", a flex column with
+   justify-content: center that still lays out top-to-bottom) can reach exactly this "bottom" edge — it must
+   clear #sig below, not just the caption band. The caption box is centered under .area (cap-width: 920px, same
+   x-span as the safe zone) and can wrap to 2 lines (maxWords: 6 / maxChars: 34 still lets a chunk overflow
+   --cap-width at 46px bold) — measured live at 2 lines its top edge sits at y~796, ~60px higher than 1 line, so
+   #sig can't dodge sideways and must clear that instead. */
+#root[data-width="1080"][data-height="1080"] .area { top: 330px; bottom: 370px; }
+#root[data-width="1080"][data-height="1080"] #hud { top: 66px; transform: rotate(2deg) scale(0.72); transform-origin: top right; }
+/* signature: visual box (scale 0.68 of native 300x76) sits at y~729..781, clear of .area above (bottom:
+   370px -> edge at y=710) and of a 2-line caption box below (top ~796px, see .area comment above). */
+#root[data-width="1080"][data-height="1080"] #sig { left: 80px; top: auto; bottom: 300px; transform: rotate(-3deg) scale(0.68); transform-origin: left bottom; }

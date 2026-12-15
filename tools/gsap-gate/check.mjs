@@ -46,7 +46,7 @@ const IGNORED_DIR_NAMES = new Set([
   "snapshots",
   "patches",
   "staging",
-  "agentvid-kits-2026-10",
+  "_archive",
   "calibration",
   "examples",
   "fixtures",

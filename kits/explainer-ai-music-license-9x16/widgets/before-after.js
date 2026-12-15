@@ -17,7 +17,7 @@
     .ba-total { flex: none; margin-top: 20px; font-family: var(--font-display); font-size: 56px; line-height: 1; color: var(--bad); }
     .ba-col.right .ba-total { color: var(--ok); }
     .ba-arrow { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: var(--accent);
-      color: var(--on-accent); display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 700; }
+      color: var(--paper, #fff); display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 700; }
   `);
   register("before-after", (card, sc, at) => {
     const w = sc.widget;

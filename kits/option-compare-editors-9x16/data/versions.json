@@ -1,0 +1,28 @@
+{
+  "versions": [
+    {
+      "number": 1,
+      "label": "v1",
+      "note": "Bản dựng v1 (Gốc)",
+      "videoPath": "out/master-9x16.mp4",
+      "createdAt": "2026-10-23T02:29:27.662Z",
+      "wordCount": 0,
+      "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/option-compare-editors-9x16/out/master-9x16.mp4",
+      "sourceSize": 10622235,
+      "sourceMtimeMs": 1792722567662.4058
+    },
+    {
+      "number": 2,
+      "label": "v2",
+      "note": "Bản dựng v2",
+      "videoPath": "out/master-9x16-social.mp4",
+      "createdAt": "2026-10-23T02:29:37.768Z",
+      "wordCount": 0,
+      "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/option-compare-editors-9x16/out/master-9x16-social.mp4",
+      "sourceSize": 8081152,
+      "sourceMtimeMs": 1792722577767.807
+    }
+  ],
+  "comments": [],
+  "batches": []
+}

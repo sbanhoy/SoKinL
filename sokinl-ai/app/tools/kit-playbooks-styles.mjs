@@ -1,15 +1,15 @@
 /**
- * SOKINL STUDIO — KIT-SPECIFIC PLAYBOOKS & STYLES ENGINE (FrameJam 100% Schema Compatible)
+ * SOKINL STUDIO — KIT-SPECIFIC PLAYBOOKS & STYLES ENGINE (SoKinL AI 100% Schema Compatible)
  * ----------------------------------------------------------------------------------------
  * Xây dựng hệ thống Playbook (Giáo trình kịch bản & nhịp dựng) và Style (Ngôn ngữ thị giác)
  * ĐẶC THÙ CHO TỪNG KIT trong bộ Kits của SoKinL Studio, đồng thời tương thích 100%
  * với chuẩn `playbook.json` (SKILL.md, bring, get, steps, qualityBar, featuredStyles)
- * và `style.json` (palette, fonts, easing, transitions, rhythm, guide) của FrameJam MCP!
+ * và `style.json` (palette, fonts, easing, transitions, rhythm, guide) của SoKinL MCP!
  *
  * Hỗ trợ 2 nhóm người dùng rõ rệt:
  * 1. "casual" (Làm chơi chơi đăng MXH): Ý tưởng có sẵn 1-click, gợi ý thông minh, ra ngay video v1.
  * 2. "marketer" (Edit chuyên sâu để chạy Ads / Marketing): Cấu trúc Hook - Proof - Payoff - CTA chặt chẽ,
- *    đóng gói thành Project FrameJam riêng để ghim điểm (Pin), quét đoạn (Range), sửa chữ (Transcript) & nâng version v2, v3.
+ *    đóng gói thành Project SoKinL AI riêng để ghim điểm (Pin), quét đoạn (Range), sửa chữ (Transcript) & nâng version v2, v3.
  */
 
 import fs from "node:fs";
@@ -116,7 +116,7 @@ const KIT_IDEATION_DNA = {
 };
 
 /**
- * Bảng màu & nhịp điệu chuẩn cho từng nhóm thẩm mỹ của Kit (FrameJam Style Schema)
+ * Bảng màu & nhịp điệu chuẩn cho từng nhóm thẩm mỹ của Kit (SoKinL Style Schema)
  */
 const VISUAL_STYLE_PRESETS = {
   warm_organic: {
@@ -185,7 +185,7 @@ function pickVisualPresetForKit(kit) {
 }
 
 /**
- * Xây dựng danh sách Styles riêng cho từng Kit (Kết hợp Kit Native Styles + FrameJam Style Tokens)
+ * Xây dựng danh sách Styles riêng cho từng Kit (Kết hợp Kit Native Styles + SoKinL Style Tokens)
  */
 export function buildKitStyles(kitId) {
   const kit = getKitSafe(kitId);
@@ -254,9 +254,9 @@ export function buildKitStyles(kitId) {
 }
 
 /**
- * Xây dựng 3 Playbook chuyên biệt cho từng Kit (Chuẩn FrameJam Playbook Schema):
+ * Xây dựng 3 Playbook chuyên biệt cho từng Kit (chuẩn SoKinL AI Playbook Schema):
  * 1. Playbook "Làm Nhanh Đăng MXH (Instant Social)": Cho người dùng phổ thông — chọn ý tưởng 1 chạm, ra ngay video v1.
- * 2. Playbook "Marketing & Chuyển Đổi Cao (Conversion Pro)": Cho Marketer — cấu trúc Hook-Proof-Payoff-CTA chặt chẽ để mở cửa sổ FrameJam chỉnh sửa sâu.
+ * 2. Playbook "Marketing & Chuyển Đổi Cao (Conversion Pro)": Cho Marketer — cấu trúc Hook-Proof-Payoff-CTA chặt chẽ để mở trình dựng SoKinL AI chỉnh sửa sâu.
  * 3. Playbook "Kể Chuyện & Xây Kênh Uy Tín (Story & Authority)": Kể câu chuyện hậu trường/chuyên môn tạo niềm tin dài hạn.
  */
 export function buildKitPlaybooks(kitId) {
@@ -287,7 +287,7 @@ export function buildKitPlaybooks(kitId) {
         "1 câu mô tả ngắn hoặc chọn ngay 1 gợi ý có sẵn trong Kit",
         "Ảnh/clip thực tế (nếu có) hoặc để Studio tự tạo bố cục"
       ],
-      get: `Video v1 hoàn chỉnh (${aspect}, ${kit.outputLength || "30s"}) có sẵn giọng đọc, phụ đề, nhạc nền — tải ngay MP4 hoặc mở cửa sổ FrameJam để chỉnh thêm.`,
+      get: `Video v1 hoàn chỉnh (${aspect}, ${kit.outputLength || "30s"}) có sẵn giọng đọc, phụ đề, nhạc nền — tải ngay MP4 hoặc mở trình dựng SoKinL AI để chỉnh thêm.`,
       featuredStyles: defaultStyleIds,
       steps: [
         { step: 1, name: "Hook 3 giây đầu", durationSec: 3.5, goal: hook1 },
@@ -318,17 +318,17 @@ export function buildKitPlaybooks(kitId) {
       kitName: kit.name,
       name: `🎯 Playbook 2: Marketing & Chốt Đơn Pro (${kit.name})`,
       title: `Marketing & Chuyển Đổi Cao — ${kit.name}`,
-      tagline: "Dành cho Marketer / Chủ shop cần kịch bản chuyển đổi cao & mở cửa sổ FrameJam tinh chỉnh từng khung hình",
-      description: `Giáo trình chuẩn Performance Marketing cho Kit ${kit.name}: tối ưu tỷ lệ giữ chân 3 giây đầu (Thumbstop Ratio), làm nổi bật bằng chứng thực tế (Proof) và mở cửa sổ FrameJam riêng để ghim sửa từng cảnh.`,
+      tagline: "Dành cho Marketer / Chủ shop cần kịch bản chuyển đổi cao & mở trình dựng SoKinL AI tinh chỉnh từng khung hình",
+      description: `Giáo trình chuẩn Performance Marketing cho Kit ${kit.name}: tối ưu tỷ lệ giữ chân 3 giây đầu (Thumbstop Ratio), làm nổi bật bằng chứng thực tế (Proof) và mở trình dựng SoKinL AI riêng để ghim sửa từng cảnh.`,
       persona: "marketer",
-      personaLabel: "💼 Marketing / Edit chuyên sâu trên FrameJam",
+      personaLabel: "💼 Marketing / Edit chuyên sâu trên SoKinL Review",
       format: aspect,
       durationRange: kit.outputLength || "25–45s",
       bring: [
         "Tên sản phẩm/chủ đề, điểm mạnh độc quyền (USP), mức giá/ưu đãi và kênh nhận đơn (Zalo/Web/Hotline)",
         "Ảnh chụp/video thực tế sản phẩm hoặc số liệu kiểm chứng"
       ],
-      get: `1 Project chuẩn FrameJam (gồm Video v1 + Storyboard + Transcript từng từ) kèm cửa sổ FrameJam Editor riêng để ghim toạ độ (Pin), chọn vùng giây (Range), sửa câu chữ và xuất bản v2, v3.`,
+      get: `1 Project chuẩn SoKinL AI (gồm Video v1 + Storyboard + Transcript từng từ) kèm trình dựng SoKinL AI Editor riêng để ghim toạ độ (Pin), chọn vùng giây (Range), sửa câu chữ và xuất bản v2, v3.`,
       featuredStyles: defaultStyleIds,
       steps: [
         { step: 1, name: "Thumbstop Hook (Nỗi đau / Sự thật)", durationSec: 3.0, goal: `[HOOK CHUYỂN ĐỔI] ${hook2}` },
@@ -339,13 +339,13 @@ export function buildKitPlaybooks(kitId) {
       ],
       qualityBar: [
         "Mỗi lời khẳng định chất lượng đều đi kèm hình ảnh hoặc số liệu cụ thể trên khung hình.",
-        "Hỗ trợ mở cửa sổ FrameJam riêng của Project để Marketer ghim sửa tọa độ (x, y), cắt khoảng giây và đổi câu thoại.",
+        "Hỗ trợ mở trình dựng SoKinL AI riêng của Project để Marketer ghim sửa tọa độ (x, y), cắt khoảng giây và đổi câu thoại.",
         "Tự động xuất gói dự liệu (.sokinl.zip / IndexedDB) về máy cá nhân hoặc Cloud riêng của đội ngũ Marketing."
       ],
       skillMarkdown: [
         `# PLAYBOOK: Marketing & Chốt Đơn Pro (${kit.name})`,
         `## Mục tiêu`,
-        `Thiết kế cho người làm Marketing cần biên tập video thực sự tốt: sau khi Studio tạo bản v1 từ thông tin đầu vào, mở ngay cửa sổ FrameJam của Project đó để tinh chỉnh từng khung hình, từng chữ và từng nhịp cắt.`,
+        `Thiết kế cho người làm Marketing cần biên tập video thực sự tốt: sau khi Studio tạo bản v1 từ thông tin đầu vào, mở ngay trình dựng SoKinL AI của Project đó để tinh chỉnh từng khung hình, từng chữ và từng nhịp cắt.`,
         `## Cấu trúc 5 cảnh chuyển đổi`,
         `1. **Cảnh 1 - Hook**: ${hook2}`,
         `2. **Cảnh 2 - Cơ chế**: Giải pháp trực diện, ngắn gọn.`,
@@ -468,7 +468,7 @@ export function getKitPlaybooksAndStylesBundle(kitId, customTopic = "") {
     outputLength: kit.outputLength || "30s",
     mandatoryIntakeGate: {
       requiredAtLeastOnce: true,
-      description: "Bước 1 bắt buộc cho mọi người dùng & mọi Kit: Nhập nội dung/ý tưởng, chọn Playbook & Style của Kit, thêm ảnh/clip (nếu có) rồi bấm Tạo Video để đóng gói thành 1 Project riêng giống 100% FrameJam.",
+      description: "Bước 1 bắt buộc cho mọi người dùng & mọi Kit: Nhập nội dung/ý tưởng, chọn Playbook & Style của Kit, thêm ảnh/clip (nếu có) rồi bấm Tạo Video để đóng gói thành 1 Project riêng giống 100% SoKinL AI.",
       fields: [
         { key: "prompt", label: "Nội dung / Ý tưởng video muốn làm", required: true },
         { key: "playbookId", label: "Playbook của Kit", required: true, default: playbooks[0]?.id },
@@ -483,7 +483,7 @@ export function getKitPlaybooksAndStylesBundle(kitId, customTopic = "") {
 }
 
 /**
- * Tổng hợp toàn bộ Playbooks & Styles của TẤT CẢ các Kit kết hợp với kho FrameJam gốc
+ * Tổng hợp toàn bộ Playbooks & Styles của TẤT CẢ các Kit kết hợp với kho SoKinL AI bản đầy đủ
  */
 export function listAllStudioAndFramejamCatalog(kitId = "") {
   const baseBundle = loadFramejamBundle();

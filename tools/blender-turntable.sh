@@ -4,7 +4,7 @@
 # ==============================================================================
 # Trích xuất và tích hợp từ studio-groups/3d/dsh-blender-plugin
 # Tự động kết xuất video xoay 360 độ (1080x1920 @ 30fps) cho mô hình 3D (.glb/.obj/.fbx)
-# Đảm bảo cơ chế khóa render an toàn: agentvid-kits-2026-10/.claims/render
+# Đảm bảo cơ chế khóa render an toàn: .claims/render
 # ==============================================================================
 
 set -euo pipefail
@@ -12,7 +12,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 WORKSPACE_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 PY_GENERATOR="$WORKSPACE_ROOT/video-lib/blender/turntable_generator.py"
-CLAIMS_DIR="$WORKSPACE_ROOT/agentvid-kits-2026-10/.claims"
+CLAIMS_DIR="$WORKSPACE_ROOT/.claims"
 LOCK_DIR="$CLAIMS_DIR/render"
 
 # Default configuration

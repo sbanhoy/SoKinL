@@ -1,0 +1,346 @@
+{
+  "generatedAt": "2026-11-06T09:20:39.494Z",
+  "seconds": 48,
+  "sampleRate": 44100,
+  "source": "local-synth",
+  "moods": [
+    {
+      "id": "kinetic-type",
+      "bpm": 120,
+      "file": "assets/music-cache/mood-kinetic-type-stem.wav",
+      "prompt": "instrumental background bed, 120 BPM — punchy minimal percussive bass beat, 120 BPM, crisp transient clicks, no vocals, modern editorial",
+      "kits": [
+        "kinetic-type"
+      ]
+    },
+    {
+      "id": "beat-motion",
+      "bpm": 128,
+      "file": "assets/music-cache/mood-beat-motion-stem.wav",
+      "prompt": "instrumental background bed, 128 BPM — energetic electronic breakbeat and warm synth bass, 128 BPM, tight drum groove, instrumental only",
+      "kits": [
+        "beat-motion",
+        "comic"
+      ]
+    },
+    {
+      "id": "math-formula",
+      "bpm": 96,
+      "file": "assets/music-cache/mood-math-formula-stem.wav",
+      "prompt": "instrumental background bed, 96 BPM — 3Blue1Brown style warm ambient piano and soft marimba pulse, 96 BPM, curious and meditative, no vocals",
+      "kits": [
+        "math-formula",
+        "science-paper",
+        "book-summary",
+        "english-listening"
+      ]
+    },
+    {
+      "id": "system-decode",
+      "bpm": 100,
+      "file": "assets/music-cache/mood-system-decode-stem.wav",
+      "prompt": "instrumental background bed, 100 BPM — dark investigative synth pulse, subtle ticking clock percussion, 100 BPM, tension building, instrumental",
+      "kits": [
+        "system-decode",
+        "niche-explainer"
+      ]
+    },
+    {
+      "id": "big-canvas",
+      "bpm": 92,
+      "file": "assets/music-cache/mood-big-canvas-stem.wav",
+      "prompt": "instrumental background bed, 92 BPM — expansive cinematic ambient pad with gentle acoustic guitar harmonics, 92 BPM, thoughtful, no vocals",
+      "kits": [
+        "big-canvas",
+        "cinematic-explain",
+        "documentary",
+        "myth-busting"
+      ]
+    },
+    {
+      "id": "option-compare",
+      "bpm": 95,
+      "file": "assets/music-cache/mood-option-compare-stem.wav",
+      "prompt": "instrumental background bed, 95 BPM — clean modern lo-fi hip hop instrumental, warm Rhodes chords, 95 BPM, objective and calm",
+      "kits": [
+        "option-compare",
+        "learning-path",
+        "unboxing",
+        "footage-bum"
+      ]
+    },
+    {
+      "id": "saas-demo",
+      "bpm": 112,
+      "file": "assets/music-cache/mood-saas-demo-stem.wav",
+      "prompt": "instrumental background bed, 112 BPM — upbeat Silicon Valley product launch indie electronic, 112 BPM, clean pluck synth, no vocals",
+      "kits": [
+        "saas-demo",
+        "product-launch",
+        "tech",
+        "news-reel"
+      ]
+    },
+    {
+      "id": "app-teardown",
+      "bpm": 98,
+      "file": "assets/music-cache/mood-app-teardown-stem.wav",
+      "prompt": "instrumental background bed, 98 BPM — clever detective jazz-hop instrumental, upright bass and Rhodes, 98 BPM, analytical mood",
+      "kits": [
+        "app-teardown",
+        "review"
+      ]
+    },
+    {
+      "id": "english-learning",
+      "bpm": 102,
+      "file": "assets/music-cache/mood-english-learning-stem.wav",
+      "prompt": "instrumental background bed, 102 BPM — light cheerful acoustic ukulele and soft shaker, 102 BPM, friendly classroom vibe, low volume bed",
+      "kits": [
+        "english-learning",
+        "whiteboard-draw",
+        "life-problem"
+      ]
+    },
+    {
+      "id": "kids-story",
+      "bpm": 88,
+      "file": "assets/music-cache/mood-kids-story-stem.wav",
+      "prompt": "instrumental background bed, 88 BPM — gentle whimsical children's music box, warm acoustic guitar and celesta, 88 BPM, bedtime story lullaby",
+      "kits": [
+        "kids-story",
+        "mascot-3d",
+        "stickman-meme",
+        "paper-collage",
+        "woodcut-film"
+      ]
+    },
+    {
+      "id": "explainer",
+      "bpm": 102,
+      "file": "assets/music-cache/mood-explainer-stem.wav",
+      "prompt": "instrumental background bed, 102 BPM — Vox-style editorial marimba and upright bass groove, 102 BPM, smart and engaging",
+      "kits": [
+        "explainer",
+        "animated-lecture",
+        "profile-intro",
+        "hiring"
+      ]
+    },
+    {
+      "id": "farm",
+      "bpm": 90,
+      "file": "assets/music-cache/mood-farm-stem.wav",
+      "prompt": "instrumental background bed, 90 BPM — warm Vietnamese countryside acoustic guitar and gentle bamboo flute aura, 90 BPM, honest and fresh",
+      "kits": [
+        "farm",
+        "food-recipe",
+        "product-promo",
+        "property",
+        "travel-spot"
+      ]
+    }
+  ],
+  "kits": {
+    "kinetic-type": {
+      "mood": "kinetic-type",
+      "file": "assets/music-cache/kinetic-type-stem.wav",
+      "prompt": "instrumental background bed, 120 BPM — punchy minimal percussive bass beat, 120 BPM, crisp transient clicks, no vocals, modern editorial"
+    },
+    "beat-motion": {
+      "mood": "beat-motion",
+      "file": "assets/music-cache/beat-motion-stem.wav",
+      "prompt": "instrumental background bed, 128 BPM — energetic electronic breakbeat and warm synth bass, 128 BPM, tight drum groove, instrumental only"
+    },
+    "comic": {
+      "mood": "beat-motion",
+      "file": "assets/music-cache/comic-stem.wav",
+      "prompt": "instrumental background bed, 128 BPM — energetic electronic breakbeat and warm synth bass, 128 BPM, tight drum groove, instrumental only"
+    },
+    "math-formula": {
+      "mood": "math-formula",
+      "file": "assets/music-cache/math-formula-stem.wav",
+      "prompt": "instrumental background bed, 96 BPM — 3Blue1Brown style warm ambient piano and soft marimba pulse, 96 BPM, curious and meditative, no vocals"
+    },
+    "science-paper": {
+      "mood": "math-formula",
+      "file": "assets/music-cache/science-paper-stem.wav",
+      "prompt": "instrumental background bed, 96 BPM — 3Blue1Brown style warm ambient piano and soft marimba pulse, 96 BPM, curious and meditative, no vocals"
+    },
+    "book-summary": {
+      "mood": "math-formula",
+      "file": "assets/music-cache/book-summary-stem.wav",
+      "prompt": "instrumental background bed, 96 BPM — 3Blue1Brown style warm ambient piano and soft marimba pulse, 96 BPM, curious and meditative, no vocals"
+    },
+    "english-listening": {
+      "mood": "math-formula",
+      "file": "assets/music-cache/english-listening-stem.wav",
+      "prompt": "instrumental background bed, 96 BPM — 3Blue1Brown style warm ambient piano and soft marimba pulse, 96 BPM, curious and meditative, no vocals"
+    },
+    "system-decode": {
+      "mood": "system-decode",
+      "file": "assets/music-cache/system-decode-stem.wav",
+      "prompt": "instrumental background bed, 100 BPM — dark investigative synth pulse, subtle ticking clock percussion, 100 BPM, tension building, instrumental"
+    },
+    "niche-explainer": {
+      "mood": "system-decode",
+      "file": "assets/music-cache/niche-explainer-stem.wav",
+      "prompt": "instrumental background bed, 100 BPM — dark investigative synth pulse, subtle ticking clock percussion, 100 BPM, tension building, instrumental"
+    },
+    "big-canvas": {
+      "mood": "big-canvas",
+      "file": "assets/music-cache/big-canvas-stem.wav",
+      "prompt": "instrumental background bed, 92 BPM — expansive cinematic ambient pad with gentle acoustic guitar harmonics, 92 BPM, thoughtful, no vocals"
+    },
+    "cinematic-explain": {
+      "mood": "big-canvas",
+      "file": "assets/music-cache/cinematic-explain-stem.wav",
+      "prompt": "instrumental background bed, 92 BPM — expansive cinematic ambient pad with gentle acoustic guitar harmonics, 92 BPM, thoughtful, no vocals"
+    },
+    "documentary": {
+      "mood": "big-canvas",
+      "file": "assets/music-cache/documentary-stem.wav",
+      "prompt": "instrumental background bed, 92 BPM — expansive cinematic ambient pad with gentle acoustic guitar harmonics, 92 BPM, thoughtful, no vocals"
+    },
+    "myth-busting": {
+      "mood": "big-canvas",
+      "file": "assets/music-cache/myth-busting-stem.wav",
+      "prompt": "instrumental background bed, 92 BPM — expansive cinematic ambient pad with gentle acoustic guitar harmonics, 92 BPM, thoughtful, no vocals"
+    },
+    "option-compare": {
+      "mood": "option-compare",
+      "file": "assets/music-cache/option-compare-stem.wav",
+      "prompt": "instrumental background bed, 95 BPM — clean modern lo-fi hip hop instrumental, warm Rhodes chords, 95 BPM, objective and calm"
+    },
+    "learning-path": {
+      "mood": "option-compare",
+      "file": "assets/music-cache/learning-path-stem.wav",
+      "prompt": "instrumental background bed, 95 BPM — clean modern lo-fi hip hop instrumental, warm Rhodes chords, 95 BPM, objective and calm"
+    },
+    "unboxing": {
+      "mood": "option-compare",
+      "file": "assets/music-cache/unboxing-stem.wav",
+      "prompt": "instrumental background bed, 95 BPM — clean modern lo-fi hip hop instrumental, warm Rhodes chords, 95 BPM, objective and calm"
+    },
+    "footage-bum": {
+      "mood": "option-compare",
+      "file": "assets/music-cache/footage-bum-stem.wav",
+      "prompt": "instrumental background bed, 95 BPM — clean modern lo-fi hip hop instrumental, warm Rhodes chords, 95 BPM, objective and calm"
+    },
+    "saas-demo": {
+      "mood": "saas-demo",
+      "file": "assets/music-cache/saas-demo-stem.wav",
+      "prompt": "instrumental background bed, 112 BPM — upbeat Silicon Valley product launch indie electronic, 112 BPM, clean pluck synth, no vocals"
+    },
+    "product-launch": {
+      "mood": "saas-demo",
+      "file": "assets/music-cache/product-launch-stem.wav",
+      "prompt": "instrumental background bed, 112 BPM — upbeat Silicon Valley product launch indie electronic, 112 BPM, clean pluck synth, no vocals"
+    },
+    "tech": {
+      "mood": "saas-demo",
+      "file": "assets/music-cache/tech-stem.wav",
+      "prompt": "instrumental background bed, 112 BPM — upbeat Silicon Valley product launch indie electronic, 112 BPM, clean pluck synth, no vocals"
+    },
+    "news-reel": {
+      "mood": "saas-demo",
+      "file": "assets/music-cache/news-reel-stem.wav",
+      "prompt": "instrumental background bed, 112 BPM — upbeat Silicon Valley product launch indie electronic, 112 BPM, clean pluck synth, no vocals"
+    },
+    "app-teardown": {
+      "mood": "app-teardown",
+      "file": "assets/music-cache/app-teardown-stem.wav",
+      "prompt": "instrumental background bed, 98 BPM — clever detective jazz-hop instrumental, upright bass and Rhodes, 98 BPM, analytical mood"
+    },
+    "review": {
+      "mood": "app-teardown",
+      "file": "assets/music-cache/review-stem.wav",
+      "prompt": "instrumental background bed, 98 BPM — clever detective jazz-hop instrumental, upright bass and Rhodes, 98 BPM, analytical mood"
+    },
+    "english-learning": {
+      "mood": "english-learning",
+      "file": "assets/music-cache/english-learning-stem.wav",
+      "prompt": "instrumental background bed, 102 BPM — light cheerful acoustic ukulele and soft shaker, 102 BPM, friendly classroom vibe, low volume bed"
+    },
+    "whiteboard-draw": {
+      "mood": "english-learning",
+      "file": "assets/music-cache/whiteboard-draw-stem.wav",
+      "prompt": "instrumental background bed, 102 BPM — light cheerful acoustic ukulele and soft shaker, 102 BPM, friendly classroom vibe, low volume bed"
+    },
+    "life-problem": {
+      "mood": "english-learning",
+      "file": "assets/music-cache/life-problem-stem.wav",
+      "prompt": "instrumental background bed, 102 BPM — light cheerful acoustic ukulele and soft shaker, 102 BPM, friendly classroom vibe, low volume bed"
+    },
+    "kids-story": {
+      "mood": "kids-story",
+      "file": "assets/music-cache/kids-story-stem.wav",
+      "prompt": "instrumental background bed, 88 BPM — gentle whimsical children's music box, warm acoustic guitar and celesta, 88 BPM, bedtime story lullaby"
+    },
+    "mascot-3d": {
+      "mood": "kids-story",
+      "file": "assets/music-cache/mascot-3d-stem.wav",
+      "prompt": "instrumental background bed, 88 BPM — gentle whimsical children's music box, warm acoustic guitar and celesta, 88 BPM, bedtime story lullaby"
+    },
+    "stickman-meme": {
+      "mood": "kids-story",
+      "file": "assets/music-cache/stickman-meme-stem.wav",
+      "prompt": "instrumental background bed, 88 BPM — gentle whimsical children's music box, warm acoustic guitar and celesta, 88 BPM, bedtime story lullaby"
+    },
+    "paper-collage": {
+      "mood": "kids-story",
+      "file": "assets/music-cache/paper-collage-stem.wav",
+      "prompt": "instrumental background bed, 88 BPM — gentle whimsical children's music box, warm acoustic guitar and celesta, 88 BPM, bedtime story lullaby"
+    },
+    "woodcut-film": {
+      "mood": "kids-story",
+      "file": "assets/music-cache/woodcut-film-stem.wav",
+      "prompt": "instrumental background bed, 88 BPM — gentle whimsical children's music box, warm acoustic guitar and celesta, 88 BPM, bedtime story lullaby"
+    },
+    "explainer": {
+      "mood": "explainer",
+      "file": "assets/music-cache/explainer-stem.wav",
+      "prompt": "instrumental background bed, 102 BPM — Vox-style editorial marimba and upright bass groove, 102 BPM, smart and engaging"
+    },
+    "animated-lecture": {
+      "mood": "explainer",
+      "file": "assets/music-cache/animated-lecture-stem.wav",
+      "prompt": "instrumental background bed, 102 BPM — Vox-style editorial marimba and upright bass groove, 102 BPM, smart and engaging"
+    },
+    "profile-intro": {
+      "mood": "explainer",
+      "file": "assets/music-cache/profile-intro-stem.wav",
+      "prompt": "instrumental background bed, 102 BPM — Vox-style editorial marimba and upright bass groove, 102 BPM, smart and engaging"
+    },
+    "hiring": {
+      "mood": "explainer",
+      "file": "assets/music-cache/hiring-stem.wav",
+      "prompt": "instrumental background bed, 102 BPM — Vox-style editorial marimba and upright bass groove, 102 BPM, smart and engaging"
+    },
+    "farm": {
+      "mood": "farm",
+      "file": "assets/music-cache/farm-stem.wav",
+      "prompt": "instrumental background bed, 90 BPM — warm Vietnamese countryside acoustic guitar and gentle bamboo flute aura, 90 BPM, honest and fresh"
+    },
+    "food-recipe": {
+      "mood": "farm",
+      "file": "assets/music-cache/food-recipe-stem.wav",
+      "prompt": "instrumental background bed, 90 BPM — warm Vietnamese countryside acoustic guitar and gentle bamboo flute aura, 90 BPM, honest and fresh"
+    },
+    "product-promo": {
+      "mood": "farm",
+      "file": "assets/music-cache/product-promo-stem.wav",
+      "prompt": "instrumental background bed, 90 BPM — warm Vietnamese countryside acoustic guitar and gentle bamboo flute aura, 90 BPM, honest and fresh"
+    },
+    "property": {
+      "mood": "farm",
+      "file": "assets/music-cache/property-stem.wav",
+      "prompt": "instrumental background bed, 90 BPM — warm Vietnamese countryside acoustic guitar and gentle bamboo flute aura, 90 BPM, honest and fresh"
+    },
+    "travel-spot": {
+      "mood": "farm",
+      "file": "assets/music-cache/travel-spot-stem.wav",
+      "prompt": "instrumental background bed, 90 BPM — warm Vietnamese countryside acoustic guitar and gentle bamboo flute aura, 90 BPM, honest and fresh"
+    }
+  }
+}

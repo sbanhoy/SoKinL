@@ -1,0 +1,44 @@
+{
+  "id": "20261127-204659-don-plan-49cb43",
+  "loai": "don-plan",
+  "tieu_de": "Plan bỏ dở: Bảng việc HOUSE → chạy worker AI ngay khi giao — Implementation Plan",
+  "boi_canh": "docs/superpowers/plans/2026-11-02-house-board-ai-dispatch.md · 20 ô chưa xong / 0 ô đã xong · đổi lần cuối 2026-11-03 (24 ngày) · mục tiêu: Giao việc cho persona `ai:*` trong `/viec` là worker Command Code chạy nền ngay, trạng thái việc và Telegram phản ánh đúng kết quả, có trần chi phí.",
+  "options": [
+    "dong",
+    "noi-M1208-TAP1",
+    "noi-M1208-O40",
+    "noi-M1208-DRIVE",
+    "noi-M1208-NHANAI",
+    "noi-M1208-TREND",
+    "noi-M1208-LONG16",
+    "noi-M2412-NIGHT10",
+    "noi-M2412-4X4",
+    "noi-M-NEN",
+    "hoan",
+    "chuyen-anh"
+  ],
+  "mac_dinh": "hoan",
+  "risk": "R2",
+  "risk_khai": null,
+  "tham_so": {
+    "plan": "2026-11-02-house-board-ai-dispatch"
+  },
+  "chon_dsh": null,
+  "nguoi_tao": "tick",
+  "muc_tieu_cha": null,
+  "bang_chung": [
+    "docs/superpowers/plans/2026-11-02-house-board-ai-dispatch.md"
+  ],
+  "tao_luc": "2026-11-27T13:46:59.753Z",
+  "shadow": {
+    "chon": "chuyen-anh",
+    "tu_tin": "trung-binh",
+    "ly_do": "Chưa xong ô nào (0/20). Plan này phụ thuộc vào plan house-task-board cũng đang bỏ dở. Không có bằng chứng liên kết mốc, nên cần anh Long quyết.",
+    "nguoi_quyet": "team",
+    "at": "2026-11-27T14:07:00.000Z",
+    "luot": "2100",
+    "hop_le": true,
+    "loi": [],
+    "le_ra": "chuyen-anh"
+  }
+}

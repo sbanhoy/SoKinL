@@ -34,6 +34,24 @@ const NOTES = [
   "map/quy-trinh/trung-thuc-va-nghiem-thu.md",
 ];
 
+// Luật anh Long ĐÃ ĐỔI có chủ đích: không còn khớp chữ bản cũ vì nội dung mới thay hẳn nội dung cũ.
+// Mỗi mục bắt buộc: tiền tố luật cũ (khớp đúng 1 dòng rules-before.txt), ngày + câu/lệnh của anh,
+// và các chuỗi của luật MỚI phải còn trong AGENTS.md ∪ map/ (luật mới mà mất cũng là mất luật).
+// Không hạ ngưỡng chung 90%; chỉ miễn đúng dòng có quyết định, và chỉ khi luật thay thế còn đó.
+const DA_THAY = [
+  {
+    cu: "- Chỉ **Claude Pro cá nhân** (tài khoản cá nhân của anh; KHÔNG phải Claude Team chỉ huy",
+    ngay: "09/12/2026",
+    nguon: "anh Long: «Vậy luật 16 phải sửa là chỉ claude team mới sửa» (sửa §16 lần 01/12 và 09/12; map/luat/vung-cam.md §2.1)",
+    moi: [
+      "Chỉ **Claude Team** được **sửa skill**",
+      "**Sửa skill** (`SKILL.md`, script, `checks/`, `skill_knowledge/`, `HANDOFF.md`): chỉ **Claude Team**",
+      "Pro, Gem, DSH",
+      "`work/<ngày>-<việc>/`",
+    ],
+  },
+];
+
 function corpus() {
   const parts = [fs.readFileSync(path.join(R, "AGENTS.md"), "utf8")];
   for (const n of NOTES) {
@@ -54,7 +72,13 @@ test("mọi mệnh đề luật của bản đầy đủ còn dấu vết trong 
   assert.ok(rules.length >= 80, `phải có ≥80 mệnh đề để kiểm, đang ${rules.length}`);
 
   const lost = [];
+  for (const t of DA_THAY) {
+    const n = rules.filter((r) => r.startsWith(t.cu)).length;
+    assert.equal(n, 1, `DA_THAY "${t.cu.slice(0, 40)}…" phải khớp đúng 1 luật cũ, đang ${n}`);
+    assert.ok(t.ngay && t.nguon, "DA_THAY thiếu ngày hoặc nguồn quyết định của anh");
+  }
   for (const rule of rules) {
+    if (DA_THAY.some((t) => rule.startsWith(t.cu))) continue;
     const want = [...tokens(rule)];
     if (want.length === 0) continue;
     const hit = want.filter((w) => hay.has(w)).length;
@@ -62,6 +86,13 @@ test("mọi mệnh đề luật của bản đầy đủ còn dấu vết trong 
     if (pct < 0.9) lost.push({ rule: rule.slice(0, 110), pct: +(pct * 100).toFixed(0) });
   }
   assert.deepEqual(lost, [], `luật bị mất (${lost.length}):\n${lost.map((l) => `  ${l.pct}% ${l.rule}`).join("\n")}`);
+});
+
+test("luật đã thay có chủ đích: luật mới vẫn còn nguyên trong AGENTS.md ∪ map/", () => {
+  const hay = corpus();
+  for (const t of DA_THAY) {
+    for (const m of t.moi) assert.ok(hay.includes(m), `luật thay thế (${t.ngay}) mất chuỗi: ${m}`);
+  }
 });
 
 test("AGENTS.md giữ đủ 17 heading mục, không đổi số mục", () => {

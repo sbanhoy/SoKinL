@@ -157,3 +157,13 @@ kits/fixture-tech-sparse-9x16/
 
 # P3.3 (27/11/2026): kho nhớ ECC — chưa vào git ở giai đoạn này
 .ecc/
+
+# Dọn rác 09/12/2026 (anh Long duyệt): work/ là job, không vào git (map/du-lieu/cau-truc-ws.md)
+work/
+.remotion/
+.agents/budget/
+.claude/settings.local.json
+agentvid-kits-2026-10/backup/
+
+# Sao luu lon cua he thong (1 GB+), khong theo doi
+.agents/backups/

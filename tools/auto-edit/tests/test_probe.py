@@ -8,9 +8,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from probe import extract_audio, probe
 
 ROOT = Path(__file__).resolve().parents[3]
-SRC = ROOT / "du-an-01/Quay/A002.mp4"
+SRC = ROOT / "tests/fixtures/du-an-01/Quay/A002.mp4"
 
 
+@unittest.skipUnless(SRC.exists(), "thiếu fixture {}".format(SRC.name))
 class ProbeTest(unittest.TestCase):
     def test_probe_reads_real_footage(self):
         info = probe(SRC)

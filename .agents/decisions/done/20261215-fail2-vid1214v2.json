@@ -1,0 +1,32 @@
+{
+ "loai": "fail2",
+ "tieu_de": "vid1214-p1-cat fail lan 2 (v2): dao kenh mau do-xanh, A7 roi «co khi», T5 92,1%",
+ "boi_canh": "Lan 1 vid1214-p1-cat FAIL (roi C5, A3/A4, rotation). Lan 2 vid1214-p1-cat-v2 (R1, M1208-TAP1) chi huy chay lai verify-task.sh doc lap: 3/4 PASS, QC1 check-mth-p1 8/9, T5 199/216=92,1% < 95% (large-v3). DSH bao trung thuc phan T5. Chi huy tu kiem them bang faster-whisper large-v3: nguon 40,3-43,5 s nghe «va DSH la co khi», ban cat out 20,0-22,9 s chi nghe «Va de thac la...» => A7 mat «co khi» (cut_log giu 42,30-42,93 va 43,06-43,16, «khi» bat dau 43,14 nguon). NGHE-LAI.md cua DSH ghi A7 khop 40% nhung de cot mep roi chu «-», khong gan co. Them 2 diem dang ngo: (1) DSH chinh t0/t1 11 tu trong transcript_ms.json de E2 dat (chinh du lieu cho xanh cong, chua ro hop le); (2) tu them on dinh ngang zoom 1,2 vao raw (crop 900x1600 phong len), lech spec. A3/A4/C5 da sua dung: nghe du «Pro la tho VIP», «cung duoc». Khong vong 3 cung do rong. LOI NANG NHAT (chi huy soi luoi + so khung nguon 45 s / ban cat 25 s): ban cat DAO KENH DO <-> XANH DUONG (tui do thanh xanh, da tim) — nguon dung mau; nghi tu buoc on dinh raw_clip.stab.mp4 (stab_raw.py) DSH tu them, raw moi cung mat the mau bt709. Bo kiem p1 khong co phep thu mau.",
+ "options": [
+  "giao-lai-task-hep-hon",
+  "chi-huy-tu-sua-mep-A7",
+  "hoan",
+  "chuyen-anh"
+ ],
+ "mac_dinh": "hoan",
+ "risk": "R1",
+ "tham_so": {
+  "task": "vid1214-p1-cat-v2"
+ },
+ "de_xuat_chi_huy": "Task hep hon: (1) bo buoc on dinh tu them, dung lai raw xoay thuong raw_clip.plain.mp4 (giu the bt709); T6 --tam-dau khong dat thi bao, khong tu che; (2) sua mep ra A7 giu tron «co khi» toi ~43,45 nguon; (3) de p1f sinh lai transcript_ms.json, khong chinh tay; (4) acceptance them phep thu mau: so trung binh R,G,B 5 khung ban cat voi khung nguon tuong ung, lech moi kenh <= 8/255. T5: anh quyet nguong (phan lon la ASR chuan hoa).",
+ "nguoi_tao": "chi-huy",
+ "muc_tieu_cha": "M1208-TAP1",
+ "bang_chung": [
+  ".agents/runs/vid1214-p1-cat-v2/RESULT.md",
+  "/tmp/verify-p1v2.log",
+  "work/2026-12-14-vid-kiem-tien/qc/NGHE-LAI.md",
+  "work/2026-12-14-vid-kiem-tien/work/cut_log.json",
+  ".agents/tasks/vid1214-p1-cat-v2.md",
+  ".agents/runs/vid1214-p1-cat-v2/stab_raw.py"
+ ],
+ "id": "20261215-fail2-vid1214v2",
+ "chon": "giao-lai-task-hep-hon",
+ "ly_do": "anh Long chon a 15/12; task hep .agents/tasks/vid1214-p1-cat-v3.md (bo stab, sua mep A7, cam chinh transcript tay, them qc so-mau-cat.py); T5 min 95% anh chot",
+ "nguoi_quyet": "anh-long",
+ "at": "2026-12-15T09:09"
+}

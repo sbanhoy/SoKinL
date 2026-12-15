@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "videoReviewId": "rev_3a3216aee9",
+  "versionCount": 1,
+  "latestVideoVersion": 1,
+  "url": "http://localhost:2400/review/rev_32f3844227",
+  "localUrl": "http://localhost:2400/review/rev_3a3216aee9",
+  "publicUrl": "https://framejam.kimminso.com/review/rev_32f3844227",
+  "videoPath": "out/versions/v1.mp4",
+  "transcriptPath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/demo-farm-market-v2-chanh-mat-ong/out/captions.srt",
+  "updatedAt": "2026-11-06T13:21:02.929Z",
+  "storyboardReviewId": "rev_32f3844227",
+  "latestStoryboardVersion": 1,
+  "storyboardLocalUrl": "http://localhost:2400/review/rev_32f3844227",
+  "storyboardPublicUrl": "https://framejam.kimminso.com/review/rev_32f3844227",
+  "panelCount": 10
+}

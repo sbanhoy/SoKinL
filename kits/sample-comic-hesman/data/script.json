@@ -1,0 +1,155 @@
+{
+  "title": "Hesman: 160 tập, một họa sĩ",
+  "source": "data/facts.md",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Thanh Bình",
+    "tempo": 1
+  },
+  "align": "auto",
+  "scenes": [
+    {
+      "id": "s01",
+      "voiceover": "Năm 1992, một họa sĩ bắt đầu vẽ 160 tập truyện. Ông làm một mình, suốt năm năm.",
+      "on_screen_text": "160 tập, một mình",
+      "highlight_word": "1992",
+      "motion_preset": "slam-overshoot",
+      "sfx_cue": "impact",
+      "visual_prop": null,
+      "lines": [
+        {
+          "text": "Năm 1992, một họa sĩ bắt đầu vẽ 160 tập truyện. Ông làm một mình, suốt năm năm."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "voiceover": "Ông là Nguyễn Hùng Lân. Truyện do Nhà xuất bản Mỹ thuật Hà Nội in, từ 1992 tới 1997.",
+      "on_screen_text": "Họa sĩ Nguyễn Hùng Lân",
+      "highlight_word": "1992",
+      "motion_preset": "tilt-clip",
+      "sfx_cue": "impact",
+      "visual_prop": null,
+      "lines": [
+        {
+          "text": "Ông là Nguyễn Hùng Lân. Truyện do Nhà xuất bản Mỹ thuật Hà Nội in, từ 1992 tới 1997."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "voiceover": "Bốn tập đầu, ông phóng tác từ phim Voltron. Từ tập năm, ông tự viết theo mạch riêng.",
+      "on_screen_text": "4 tập Voltron, rồi tự viết",
+      "highlight_word": "voltron",
+      "motion_preset": "mask-reveal",
+      "sfx_cue": "impact",
+      "visual_prop": null,
+      "lines": [
+        {
+          "text": "Bốn tập đầu, ông phóng tác từ phim Voltron. Từ tập năm, ông tự viết theo mạch riêng."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "voiceover": "Mỗi tập dày 72 trang, cả bộ 160 tập. Có tập in tới một trăm tám mươi nghìn bản.",
+      "on_screen_text": "180.000 bản mỗi tập",
+      "highlight_word": "72",
+      "motion_preset": "tilt-clip",
+      "sfx_cue": "impact",
+      "visual_prop": null,
+      "lines": [
+        {
+          "text": "Mỗi tập dày 72 trang, cả bộ 160 tập. Có tập in tới một trăm tám mươi nghìn bản."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "voiceover": "Hesman là robot ghép từ năm con mãnh sư, vung gươm ánh sáng. Tên này, ông mường tượng từ câu He is man.",
+      "on_screen_text": "He is man → Hesman",
+      "highlight_word": "hesman",
+      "motion_preset": "mask-reveal",
+      "sfx_cue": "impact",
+      "visual_prop": null,
+      "lines": [
+        {
+          "text": "Hesman là robot ghép từ năm con mãnh sư, vung gươm ánh sáng. Tên này, ông mường tượng từ câu He is man."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "voiceover": "Kỷ lục truyện dài tập nhất Việt Nam giữ 16 năm. Bạn còn nhớ tập nào? Lưu lại nhé.",
+      "on_screen_text": "Kỷ lục 16 năm",
+      "highlight_word": "16",
+      "motion_preset": "slam-overshoot",
+      "sfx_cue": "impact",
+      "visual_prop": null,
+      "lines": [
+        {
+          "text": "Kỷ lục truyện dài tập nhất Việt Nam giữ 16 năm. Bạn còn nhớ tập nào? Lưu lại nhé."
+        }
+      ]
+    }
+  ],
+  "language": "vi",
+  "editorial_core": {
+    "target_audience": "Bạn Khánh, 24 tuổi, mê truyện tranh Việt và đang theo dõi kênh để chờ màn ra mắt bộ kit truyện tranh mới — bạn ghét video giới thiệu nhàm chán, lướt qua trong 2 giây.",
+    "pain_or_curiosity": "Bạn tò mò: bộ truyện tranh Việt nào từng bán 180.000 bản một tập mà giờ ít người nhắc? Và vì sao nó làm được điều đó khi chỉ có một họa sĩ?",
+    "core_message": "Một người vẽ một mình vẫn tạo ra bộ truyện tranh dài nhất Việt Nam suốt 16 năm — đó là lý do bộ kit truyện tranh này đáng để bạn chờ."
+  },
+  "hook_selection": {
+    "hook_candidates": [
+      {
+        "angle": "pain_or_mistake",
+        "text": "Bạn đang tìm truyện tranh Việt mà quên mất Hesman."
+      },
+      {
+        "angle": "result_or_stat",
+        "text": "Năm 1992, một người vẽ 160 tập truyện tranh."
+      },
+      {
+        "angle": "curiosity_question",
+        "text": "Bộ truyện nào bán 180.000 bản một tập?"
+      }
+    ],
+    "selected_hook": "Năm 1992, một họa sĩ bắt đầu vẽ 160 tập truyện. Ông làm một mình, suốt năm năm.",
+    "selection_reason": "Mốc thời gian + con số 160 tập + chi tiết 'một người' tạo đối lập gây tò mò ngay giây đầu, không sáo rỗng.",
+    "selected_angle": "pain_or_mistake"
+  },
+  "viral_score": {
+    "score": 7,
+    "max": 10,
+    "ok": false,
+    "beats": {
+      "hook": {
+        "label": "Hook mồi",
+        "points": 0,
+        "max": 2,
+        "why": "18 từ (> 12), người xem lướt trước khi hết câu"
+      },
+      "why": {
+        "label": "Nguyên nhân",
+        "points": 2,
+        "max": 2
+      },
+      "proof": {
+        "label": "Bằng chứng",
+        "points": 2,
+        "max": 2
+      },
+      "payoff": {
+        "label": "Lợi ích",
+        "points": 1,
+        "max": 2,
+        "why": "chưa nói rõ người xem được gì"
+      },
+      "cta": {
+        "label": "Chốt hành động",
+        "points": 2,
+        "max": 2
+      }
+    }
+  }
+}

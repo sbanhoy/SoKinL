@@ -20,7 +20,7 @@ Chạy test: `python3 -m unittest discover -s tools/auto-edit/tests -v`
 Phụ thuộc: Python 3.9 stdlib, `ffmpeg`/`ffprobe`, `whisper` CLI (model `medium`). Không cài thêm gì.
 
 Lưu ý:
-- Render giữ `agentvid-kits-2026-10/.claims/render` (1 render/lúc toàn máy).
+- Render giữ `.claims/render` (1 render/lúc toàn máy).
 - `qc` fail khi: thời lượng lệch > 0.05s, fps lệch, mốc cắt nằm trong một từ, đoạn giữ < 1.19s,
   loudness ngoài [-16,-12] LUFS hoặc true peak > -0.5 dB.
 - P1 chưa có short, judge LLM, caption, reframe. Xem spec `docs/superpowers/specs/2026-11-02-auto-edit-long-cut-design.md`.

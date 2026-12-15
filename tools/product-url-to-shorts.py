@@ -58,37 +58,37 @@ SOKINL_BRAND = {
 SUPPORTED_KITS = {
     "product-promo": {
         "name": "SoKinL Product Promo 9:16",
-        "kit_id": "agentvid-motion-product-promo-9x16",
+        "kit_id": "sokinl-motion-product-promo-9x16",
         "default_style": "pastel-band",
         "tone": "Năng động, cuốn hút, chốt sale nhanh",
     },
     "farm-market": {
         "name": "SoKinL Farm Market 9:16",
-        "kit_id": "agentvid-motion-farm-market-9x16",
+        "kit_id": "sokinl-motion-farm-market-9x16",
         "default_style": "kraft",
         "tone": "Mộc mạc, thủ công, chân thành, vị ngon tự nhiên",
     },
     "tech-brief": {
         "name": "SoKinL Tech Brief 9:16",
-        "kit_id": "agentvid-motion-tech-brief-9x16",
+        "kit_id": "sokinl-motion-tech-brief-9x16",
         "default_style": "cyber-clean",
         "tone": "Hiện đại, thông số chuẩn, góc nhìn chuyên gia",
     },
     "comic-hype": {
         "name": "SoKinL Comic Hype 9:16",
-        "kit_id": "agentvid-motion-comic-hype-9x16",
+        "kit_id": "sokinl-motion-comic-hype-9x16",
         "default_style": "pop-manga",
         "tone": "Hài hước, giật gân, hiệu ứng nổ năng lượng",
     },
     "option-compare": {
         "name": "SoKinL Option Compare 9:16",
-        "kit_id": "agentvid-motion-option-compare-9x16",
+        "kit_id": "sokinl-motion-option-compare-9x16",
         "default_style": "split-versus",
         "tone": "So sánh trực diện, khách quan, nêu bật ưu thế",
     },
     "explainer": {
         "name": "SoKinL Explainer 9:16",
-        "kit_id": "agentvid-motion-explainer-9x16",
+        "kit_id": "sokinl-motion-explainer-9x16",
         "default_style": "minimal-clean",
         "tone": "Giải thích trực quan, dễ hiểu từng bước",
     },

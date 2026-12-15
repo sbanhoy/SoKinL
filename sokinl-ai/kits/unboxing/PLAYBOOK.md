@@ -1,7 +1,7 @@
 # Playbook `unboxing` — Mở hộp sản phẩm (9:16, 20–30 giây)
 
 > 1 video = 1 sản phẩm = 1 kit. Song song với research `sokinl-ai/docs/research/KIT-UNBOXING.md` (G1).
-> Engine dùng lại: khung ảnh + chuyển động của `agentvid-motion-product-promo-9x16`, thêm thoại qua TTS Việt.
+> Engine dùng lại: khung ảnh + chuyển động của `sokinl-motion-product-promo-9x16`, thêm thoại qua TTS Việt.
 
 ## 1. Khi nào dùng, khi nào không
 

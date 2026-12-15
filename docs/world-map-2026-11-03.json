@@ -33,7 +33,7 @@
       "id": "T1",
       "name": "Studio SoKinL",
       "state": "LIVE",
-      "hosts": ["https://studio.kimminso.com", "https://flow.kimminso.com"],
+      "hosts": ["https://studio.kimminso.com"],
       "evidence": "V: both return 200",
       "done": ["golive studio+flow", "passcode removed", "13 kit GIF preview", "kit feedback API", "donate QR", "impeccable 139->7 source issues", "16/16 G0+G1", "unboxing sample v1 + qc.json"],
       "open": ["23 empty slots by 15/11", "unboxing calibration 2/5", "no DESIGN.md", "CTA flow undecided"],

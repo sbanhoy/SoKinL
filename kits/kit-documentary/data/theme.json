@@ -1,0 +1,63 @@
+{
+  "title": "Kit documentary — phim tư liệu dọc 8 phút",
+  "defaultLanguage": "vi",
+  "voiceProfile": "documentary",
+  "voices": {
+    "vi": {
+      "engine": "vieneu",
+      "voice": "Thiện Minh",
+      "tempo": 0.94
+    }
+  },
+  "sceneTypes": [
+    "photo",
+    "year",
+    "stats",
+    "statement",
+    "hook",
+    "outro"
+  ],
+  "fonts": [
+    {
+      "family": "Be Vietnam Pro",
+      "weights": [
+        400,
+        600,
+        700,
+        800
+      ]
+    }
+  ],
+  "review": {
+    "required": false,
+    "brandBlocklist": [],
+    "risks": [],
+    "checklist": []
+  },
+  "base": "hyperframes-documentary",
+  "skill_name": "sokinl-kit-documentary",
+  "aspect": "portrait-9x16",
+  "defaultStyle": "documentary",
+  "styles": {
+    "documentary": {
+      "title": "Documentary",
+      "for": "phim tư liệu dọc 8–10 phút",
+      "music": "ambient 75 BPM, −20 đến −24 dB dưới giọng"
+    }
+  },
+  "brand": {
+    "name": "SoKinL AI",
+    "colors": {
+      "primary": "#e8a87c",
+      "secondary": "#0b0d10",
+      "accent": "#ffd166"
+    }
+  },
+  "transitionTypes": [
+    "fade",
+    "none"
+  ],
+  "render": {
+    "blackPictureThreshold": 0.98
+  }
+}

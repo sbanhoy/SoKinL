@@ -1,0 +1,16 @@
+{
+  "name": "sokinl-custom-format-video",
+  "private": true,
+  "version": "1.0.0",
+  "description": "SoKinL AI custom format (style 03B) — data-driven Face-off / Myth vs Fact 9:16 template",
+  "scripts": {
+    "studio": "remotion studio src/index.jsx"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.538",
+    "@remotion/fonts": "^4.0.538",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.538"
+  }
+}

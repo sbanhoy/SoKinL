@@ -1,0 +1,12 @@
+{
+  "source": "assets/audio/music/bgm-raw.mp3",
+  "output": "assets/audio/music/bgm.flac",
+  "bpm": 110.0,
+  "beat0": 0.0,
+  "crossfade": 0.025,
+  "fadeOut": { "beat": 60, "seconds": 1.6 },
+  "segments": [
+    { "to": [0, 29], "from": 0, "role": "intro+build: source bars 1-8 — cover, power #01, #02" },
+    { "to": [29, 60], "from": 64, "role": "drop: source bar 17+ — statement hits the drop at beat 29, then power #03/#04/outro" }
+  ]
+}

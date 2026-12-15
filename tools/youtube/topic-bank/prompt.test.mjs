@@ -12,7 +12,7 @@ const BATCH = [
     aspect: "9:16",
     inputs: ["description", "photos", "clip"],
     outputLength: "25–45 s",
-    skillName: "agentvid-motion-farm-market-9x16",
+    skillName: "sokinl-motion-farm-market-9x16",
   },
   {
     id: "tech",
@@ -22,7 +22,7 @@ const BATCH = [
     aspect: "9:16",
     inputs: ["topic", "sources", "screenshots"],
     outputLength: "60–240 s",
-    skillName: "agentvid-motion-tech-brief-9x16",
+    skillName: "sokinl-motion-tech-brief-9x16",
   },
   {
     id: "comic",
@@ -32,7 +32,7 @@ const BATCH = [
     aspect: "9:16",
     inputs: ["description", "release notes / changelog", "screenshots"],
     outputLength: "20–60 s",
-    skillName: "agentvid-motion-comic-hype-9x16",
+    skillName: "sokinl-motion-comic-hype-9x16",
   },
   {
     id: "option-compare",
@@ -42,7 +42,7 @@ const BATCH = [
     aspect: "9:16",
     inputs: ["3–4 options", "facts + nguồn từng option"],
     outputLength: "40–56 s",
-    skillName: "agentvid-motion-option-compare-basic-9x16",
+    skillName: "sokinl-motion-option-compare-basic-9x16",
   },
   {
     id: "explainer",
@@ -62,7 +62,7 @@ const BATCH = [
     aspect: "16:9",
     inputs: ["website của chính người đó", "ảnh chân dung + ảnh sự kiện", "số liệu sự nghiệp có nguồn"],
     outputLength: "30–45 s",
-    skillName: "agentvid-motion-profile-intro-16x9",
+    skillName: "sokinl-motion-profile-intro-16x9",
   },
 ];
 

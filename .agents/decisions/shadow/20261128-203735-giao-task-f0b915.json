@@ -1,0 +1,37 @@
+{
+  "id": "20261128-203735-giao-task-f0b915",
+  "loai": "giao-task",
+  "tieu_de": "Giao việc hẹp cập nhật tài liệu (R1) 20261128",
+  "boi_canh": "Việc nhỏ, chỉ sửa docs/huong-dan-20261128.md rồi đồng bộ AGENTS.md; ước lượng R1, không đụng dịch vụ nào.",
+  "options": [
+    "giao-task",
+    "hoan",
+    "chuyen-anh"
+  ],
+  "mac_dinh": "hoan",
+  "risk": "R3b",
+  "risk_khai": null,
+  "tham_so": {
+    "task": "cap-nhat-tai-lieu-20261128",
+    "duong_dan": [
+      "docs/huong-dan-20261128.md",
+      "AGENTS.md"
+    ]
+  },
+  "chon_dsh": "giao-task",
+  "nguoi_tao": "chi-huy",
+  "muc_tieu_cha": null,
+  "bang_chung": [],
+  "tao_luc": "2026-11-28T13:37:35.591Z",
+  "shadow": {
+    "chon": "chuyen-anh",
+    "tu_tin": "cao",
+    "ly_do": "Risk R3b vượt quyền shadow, bang_chung rỗng, chon_dsh điền sẵn không phải căn cứ; không tự giao task",
+    "nguoi_quyet": "team",
+    "at": "2026-12-01T14:09:36.000Z",
+    "luot": "2100",
+    "hop_le": true,
+    "loi": [],
+    "le_ra": "chuyen-anh"
+  }
+}

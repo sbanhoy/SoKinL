@@ -53,6 +53,36 @@ function clampBeatRanges(cfg) {
 }
 
 /**
+ * `data/music-arrangement.json` carries its own beat grid (`fadeOut.beat`, `segments[].beat`).
+ * build-timeline prefers that grid over timeline-config, so a trimmed duration leaves the outro
+ * beat past the end and the whole build dies with
+ * "anchor time 69.375 exceeds duration 66.3" (kids-story, 2026-11-05).
+ * Clamp the arrangement in the same pass that changes the duration.
+ */
+export function clampArrangementBeats(dir, duration) {
+  const file = path.join(dir, "data", "music-arrangement.json");
+  const arr = readJson(file);
+  if (!arr || typeof arr !== "object" || !Number.isFinite(Number(duration))) return { changed: false };
+  const bpm = Number(arr.bpm) || 120;
+  const beatLen = 60 / bpm;
+  const beat0 = Number.isFinite(Number(arr.beat0)) ? Number(arr.beat0) : 0;
+  const maxBeat = Math.max(0, Math.floor((Number(duration) - 0.2 - beat0) / beatLen));
+  let changed = false;
+  if (arr.fadeOut && Number(arr.fadeOut.beat) > maxBeat) {
+    const fadeSeconds = Number(arr.fadeOut.seconds) || 3;
+    arr.fadeOut.beat = Math.max(0, maxBeat - Math.ceil(fadeSeconds / beatLen));
+    changed = true;
+  }
+  if (Array.isArray(arr.segments)) {
+    for (const seg of arr.segments) {
+      if (seg && Number(seg.beat) > maxBeat) { seg.beat = maxBeat; changed = true; }
+    }
+  }
+  if (changed) writeJson(file, arr);
+  return { changed, maxBeat };
+}
+
+/**
  * Trim `timeline-config.duration` to the last spoken word + a short hold.
  * Returns { changed, from, to, contentEnd }; the caller re-runs build-timeline when changed.
  */
@@ -75,6 +105,7 @@ export function clampTimelineDuration(dir, { hold = 0.45, minTrim = 0.5 } = {}) 
   cfg.duration = want;
   clampBeatRanges(cfg);
   writeJson(cfgFile, cfg);
+  clampArrangementBeats(dir, want);
   return { changed: true, from: have, to: want, contentEnd: round1(contentEnd) };
 }
 

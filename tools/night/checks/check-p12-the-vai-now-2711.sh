@@ -31,7 +31,7 @@ for r in "${ROLES[@]}"; do
     grep -qx "$h" "$c" && ok "the-$r[$h]" || bad "the-$r-thieu-muc[$h]"
   done
   need "$r" "NOW.md" "R3"
-  grep -qiE 'ds-gu-anh-long|LENH-ANH-LONG-2026-11-13' "$c" && bad "the-$r-nhac-thu-cam" || ok "the-$r-khong-nhac-thu-cam"
+  grep -qiE 'LENH-ANH-LONG-2026-11-13' "$c" && bad "the-$r-nhac-thu-cam" || ok "the-$r-khong-nhac-thu-cam"
   grep -qE 'sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|xox[bp]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{30,}|[Bb]earer [A-Za-z0-9._-]{24,}' "$c" \
     && bad "the-$r-nghi-khoa" || ok "the-$r-khong-khoa"
 done

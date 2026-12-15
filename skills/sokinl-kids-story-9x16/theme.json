@@ -1,0 +1,94 @@
+{
+  "skill_name": "sokinl-kids-story-9x16",
+  "title": "Kids story: Kể chuyện thiếu nhi 60-180 s (9:16, 7 cảnh, look storybook-pastel, câu lặp refrain + moral)",
+  "aspect": "portrait-9x16-universal",
+  "defaultLanguage": "vi",
+  "defaultStyle": "storybook-pastel",
+  "styleTokens": {
+    "--bg": "palette.bg",
+    "--ink": "palette.ink",
+    "--accent": "palette.accent",
+    "--accent2": "palette.accent2",
+    "--mute": "palette.mute",
+    "--card": "palette.card",
+    "--card-line": "palette.cardLine",
+    "--sans": "fonts.body"
+  },
+  "styles": {
+    "storybook-pastel": {
+      "title": "Storybook Pastel",
+      "for": "kể chuyện thiếu nhi 60-180 s, nền giấy kem ấm #FFFDF5, khối màu phẳng mềm pastel, typography tròn, góc bo lớn, nhân vật hình học + mắt chấm",
+      "music": "gentle acoustic storybook lullaby bed, slow tempo, no harsh SFX"
+    }
+  },
+  "brand": {
+    "name": "Vườn Cổ Tích"
+  },
+  "voices": {
+    "vi": {
+      "engine": "vieneu",
+      "voice": "Ngọc Linh",
+      "tempo": 0.98
+    },
+    "en": {
+      "engine": "gemini",
+      "voice": "Puck",
+      "model": "gemini-3.8-flash-tts",
+      "tempo": 0.95
+    }
+  },
+  "fonts": [
+    {
+      "family": "Be Vietnam Pro",
+      "weights": [
+        400,
+        600,
+        700,
+        800
+      ]
+    }
+  ],
+  "sceneTypes": [
+    "hook-character",
+    "problem",
+    "beat-1",
+    "beat-2",
+    "beat-3",
+    "refrain",
+    "moral",
+    "credit"
+  ],
+  "review": {
+    "brandBlocklist": [
+      "Disney",
+      "Pixar",
+      "Peppa Pig",
+      "Marvel",
+      "TikTok",
+      "Shopee",
+      "Lazada"
+    ],
+    "risks": [
+      {
+        "pattern": "(thông minh hơn|tăng IQ|chữa biếng ăn|chuyên gia khuyên dùng|% trẻ em)",
+        "note": "claim cấm Gate A trong video thiếu nhi"
+      },
+      {
+        "pattern": "(mua ngay|đặt hàng|link bio|sản phẩm|giảm giá|khuyến mãi)",
+        "note": "cấm CTA bán hàng trong video thiếu nhi"
+      }
+    ],
+    "checklist": [
+      "Có nguồn gốc và giấy phép bản kể rõ ràng trong source (public domain / tự viết).",
+      "Refrain (câu lặp) xuất hiện ít nhất 2 lần đúng nguyên văn.",
+      "Moral ở cảnh cuối đúng 1 câu ≤ 20 từ, không bán hàng.",
+      "Caption on-screen mỗi cảnh tối đa 6 từ.",
+      "Không dùng nhân vật thương hiệu bản quyền (Disney, Peppa...), không dùng ảnh trẻ em thật."
+    ]
+  },
+  "transitionTypes": [
+    "none",
+    "rise",
+    "fade"
+  ]
+}

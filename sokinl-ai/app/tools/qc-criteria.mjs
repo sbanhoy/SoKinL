@@ -32,7 +32,7 @@ export const GROUP_NAMES = {
   A: "Retention & Vault (Zero Mac mini)",
   B: "MCP & Integration",
   C: "Cổng Bước 1 (intake)",
-  D: "Cửa sổ FrameJam",
+  D: "trình dựng SoKinL AI",
   E: "Ma trận kit",
   F: "Pipeline & Render",
   G: "Web / UI / A11y",

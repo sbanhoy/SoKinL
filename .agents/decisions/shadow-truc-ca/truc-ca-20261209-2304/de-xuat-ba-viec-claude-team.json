@@ -1,0 +1,32 @@
+{
+  "loai": "don-plan",
+  "tieu_de": "De xuat 2026-12-01-ba-viec-claude-team cho anh duyet: chuyen anh quyet",
+  "boi_canh": "NOW.md muc 7 ghi 2 de xuat dang cho anh: 2026-12-01-ba-viec-claude-team.md va AGENTS-md-v3.md. Ca shadow 23:04 khong thay phieu nao trong .agents/decisions/pending/ cho hai de xuat nay; phieu pending duy nhat la mth3ban-dsh-cap1-fail2.json (fail2, da co nguoi tao). De xuat ba-viec-claude-team dong vao ba viec cua Claude Team, trong do co viec cham AGENTS.md (R3b, chi anh quyet) nen truc ca khong duoc tu dong hay tu noi vao lo trinh. Chon phuong an an toan: chuyen anh, mac dinh hoan. Risk khai R2 vi may tinh risk theo toan bo danh muc options cua loai don-plan (co dong = R2), khong theo options duoc chon.",
+  "options": [
+    "dong",
+    "noi-M1208-TAP1",
+    "noi-M1208-O40",
+    "noi-M1208-DRIVE",
+    "noi-M1208-NHANAI",
+    "noi-M1208-TREND",
+    "noi-M1208-LONG16",
+    "noi-M2412-NIGHT10",
+    "noi-M2412-4X4",
+    "noi-M-NEN",
+    "hoan",
+    "chuyen-anh"
+  ],
+  "mac_dinh": "hoan",
+  "risk": "R2",
+  "tham_so": {
+    "plan": "2026-12-01-ba-viec-claude-team"
+  },
+  "chon_dsh": "chuyen-anh",
+  "nguoi_tao": "dsh-truc-ca",
+  "muc_tieu_cha": "M-NEN",
+  "bang_chung": [
+    "NOW.md",
+    ".agents/state/team/ke-hoach-2026-12-09.json",
+    ".agents/decisions/pending/mth3ban-dsh-cap1-fail2.json"
+  ]
+}

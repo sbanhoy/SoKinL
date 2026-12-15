@@ -1,7 +1,7 @@
 # Research — Kit `profile-intro` (Profile intro — Showreel giới thiệu hồ sơ cá nhân, 16:9)
 
 Ngày làm: 2026-11-03. Người làm: Gemini Worker (theo spec DSH F6). Trạng thái: G1 xong, G2 xong, G3 chờ render mẫu.
-Kit đích: `agentvid-motion-profile-intro-16x9` (engine HTML/CSS + Remotion/HyperFrames + Chrome + ffmpeg, khổ ngang 16:9 1920×1080).
+Kit đích: `sokinl-motion-profile-intro-16x9` (engine HTML/CSS + Remotion/HyperFrames + Chrome + ffmpeg, khổ ngang 16:9 1920×1080).
 
 ---
 
@@ -76,7 +76,7 @@ Cấu trúc kịch bản chuẩn cho video showreel 30–45 giây giới thiệu
 
 ## 5. Quyết định triển khai
 
-- **Engine:** `agentvid-motion-profile-intro-16x9` (HTML/CSS + Remotion/HyperFrames + Chrome + ffmpeg), vận hành theo đường ống tự động trích xuất website chính chủ.
+- **Engine:** `sokinl-motion-profile-intro-16x9` (HTML/CSS + Remotion/HyperFrames + Chrome + ffmpeg), vận hành theo đường ống tự động trích xuất website chính chủ.
 - **Visual/Style:** Mặc định `showreel-ink` (mực navy, hiệu ứng hạt phim, HUD điện ảnh); hỗ trợ chuyển đổi sang `linen-editorial`, `swiss-grid` hoặc `sage-ink-press` tùy theo lĩnh vực của nhân vật.
 - **Giọng đọc:** **Hoàn toàn không dùng giọng đọc** (`voiceDefault: null`, music-only, không sinh file âm thanh voiceover và không tạo phụ đề SRT).
 - **Nhạc & âm thanh:** Nhạc nền showreel độc quyền tiết tấu 120 BPM có điểm drop bùng nổ tại 8.0s (`drive`, `cinematic`, `minimal`); âm lượng được chuẩn hóa nghiêm ngặt ở mức −14 LUFS (True Peak ≤ −1.0 dBTP).

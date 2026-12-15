@@ -1,0 +1,28 @@
+{
+  "versions": [
+    {
+      "number": 1,
+      "label": "v1",
+      "note": "Bản dựng v1 (Gốc)",
+      "videoPath": "out/render-raw.mp4",
+      "createdAt": "2026-10-27T05:04:36.078Z",
+      "wordCount": 0,
+      "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/shinhan-mylife-9x16/out/render-raw.mp4",
+      "sourceSize": 4704259,
+      "sourceMtimeMs": 1793077476078.4214
+    },
+    {
+      "number": 2,
+      "label": "v2",
+      "note": "Bản dựng v2",
+      "videoPath": "out/master-9x16.mp4",
+      "createdAt": "2026-10-27T05:05:19.534Z",
+      "wordCount": 0,
+      "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/shinhan-mylife-9x16/out/master-9x16.mp4",
+      "sourceSize": 4254322,
+      "sourceMtimeMs": 1793077519533.7405
+    }
+  ],
+  "comments": [],
+  "batches": []
+}

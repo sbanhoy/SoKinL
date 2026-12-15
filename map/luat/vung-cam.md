@@ -18,19 +18,20 @@ Gặp việc đụng vùng cấm: dừng, ghi `status=blocked`, báo.
 - Phản ứng: [[ngan-hang-ymyl]], [[bi-mat]].
 
 ## 2. `skills/minimal-talking-head/`
-- Từ 01/12/2026: Claude Team toàn quyền, Pro cá nhân là worker. DSH và agent khác không ghi. Xem [[pro-ca-nhan]].
+- Từ 09/12/2026: chỉ Claude Team sửa skill; Pro, Gem, DSH được dùng skill, đầu ra ghi vào `work/`. Xem [[pro-ca-nhan]].
 - Không dọn `skills/minimal-talking-head/skill_knowledge/frames`. Cẩn thận lệnh `find -name frames`.
 
-### 2.1 Phạm vi (lệnh anh Long 20/11/2026, sửa 01/12/2026, hiệu lực tới 15/12/2026)
+### 2.1 Phạm vi (lệnh anh Long 20/11/2026, sửa 01/12 và 09/12/2026, hiệu lực tới 15/12/2026)
 
-- Được ghi, chạy, render trong `skills/minimal-talking-head/` và file nó tạo (`remotion/out/**`, `bang-gu/**`, `logs/**`): **Claude Team** (tổng chỉ huy) và **Claude Pro cá nhân** (worker). Mỗi lúc một bên, `scope-claim` trước.
-- DSH (web lẫn headless) và agent khác: CẤM ghi, chỉ đọc khi cần trả lời. Gặp việc đụng thư mục này thì dừng, ghi `status=blocked`, lý do "§16: chỉ Claude Team hoặc Pro được ghi".
+- **Sửa skill** (`SKILL.md`, script, `checks/`, `skill_knowledge/`, `HANDOFF.md`): chỉ **Claude Team**, `scope-claim` trước. Bên khác cần sửa thì đề xuất cho Team.
+- **Dùng skill** (đọc, chạy script, render): Pro, Gem, DSH khi đang cầm việc. Đầu ra ghi vào `work/<ngày>-<việc>/`, không ghi vào thư mục skill. Anh Long chốt 09/12: Gem làm tiếp video không phải sửa skill.
+- Hàng đang dựng cũ còn nằm trong thư mục skill (`remotion/`, `output/`, `luot1-ban-giao/`, `logs/`): Team chuyển dần sang `work/`; tới lúc đó bên cầm việc chỉ ghi vào thư mục `work/` của việc.
 - Ca tự động (sre-daemon, shift-run, auto-rescue, dọn tmp, backup): không dọn, không gỡ lock, không xoá bundle trong thư mục này.
 - `tick` từ chối task đụng `skills/minimal-talking-head/**` tới 15/12/2026 (anh duyệt plan 26/11/2026).
 - Gỡ luật: chỉ anh Long lệnh, hoặc tự hết hiệu lực sau 15/12/2026.
 
 ## 3. Tầng đóng băng
-- `~/.claude/skills/**`: 6 kit video `agentvid-motion-*` (gồm `product-promo`) + `explainer-ai-for-business-music`, và brand chuẩn SoKinL AI `sokinl-brand/` (white-label 2026-10-23). Không cài lại, không sửa. `$WS/sokinl-ai/**` (studio) chỉ một agent được ghi; mỗi thư mục video thuộc về agent tạo ra nó.
+- `~/.claude/skills/**`: 6 kit video `sokinl-motion-*` (gồm `product-promo`) + `explainer-ai-for-business-music`, và brand chuẩn SoKinL AI `sokinl-brand/` (white-label 2026-10-23). Không cài lại, không sửa. `$WS/sokinl-ai/**` (studio) chỉ một agent được ghi; mỗi thư mục video thuộc về agent tạo ra nó.
 - ECC không được ghi đè skill riêng của công ty (`sokinl-*`, `agentvid-*`, `ds-*` trong `~/.claude/skills`, `~/.dsh/skills`), kể cả khi cài hay nâng cấp ECC.
 - `sokinl-ai/**` (studio): chỉ một agent ghi, khi chat khác giữ claim thì cấm.
 - Bộ kiểm Claude viết (hiện ở `~/claude-bridge/checks/`, `tools/night/checks/`, `tools/studio-ci/checks/`, `tools/kit-gate/`): DSH không sửa. `verify-task.sh` từ chối khi bị sửa. Thư mục `~/claude-bridge/gates/` theo kế hoạch là dự kiến, chưa tạo (kiểm 25/11).
@@ -38,9 +39,9 @@ Gặp việc đụng vùng cấm: dừng, ghi `status=blocked`, báo.
 ### 3.1 Soi frontmatter skill (29/11/2026)
 
 Bộ kiểm `node tools/night/checks/check-skill-frontmatter.mjs [thư-mục]` soi theo chuẩn rút từ
-58 file thật của Anthropic. Đã sửa 6 lỗi: `sokinl-kit-life-problem` và `agentvid-house-review-9x16`
+58 file thật của Anthropic. Đã sửa 6 lỗi: `sokinl-kit-life-problem` và `sokinl-house-review-9x16`
 thiếu frontmatter hoàn toàn (DSH không nạp được, catalog không thấy), `skill-stocktake` thiếu `name`,
-`pr` description 29 ký tự, và 4 skill `agentvid-motion-*` có description dài quá 900 ký tự
+`pr` description 29 ký tự, và 4 skill `sokinl-motion-*` có description dài quá 900 ký tự
 (đã tách cue sang `when_to_use`). Kết quả: 92/92 skill `~/.claude/skills` sạch, 64/64 `~/.agents/skills` sạch.
 
 Mở tầng đóng băng lần này hợp lệ: `scope-claim` của `~/.claude/skills` trống, `render-lock` rỗng,
@@ -50,9 +51,8 @@ không tiến trình render nào. Chỉ sửa frontmatter, không đụng thân 
 - Chỉ sửa khi anh duyệt. Mọi đề xuất vào `.agents/proposals/`.
 - `AGENTS.local.md` (gitignored) là dữ kiện riêng máy.
 
-## 5. Gu cá nhân `ds-gu-anh-long`
-- Chỉ khi anh gõ đúng `/ds-gu-anh-long`. Không gửi, chép, suy ra cho worker.
-- Không áp lên `sokinl-ai/web/**`, kit chung, template giao khách.
+## 5. Gu (bỏ 09/12/2026)
+- Skill gu `ds-gu-anh-long` đã bỏ; nhận xét thẩm mỹ nằm trong skill loại video. Bề mặt `sokinl-ai/web/**`, kit chung, template giao khách theo `DESIGN.md` sản phẩm.
 
 ## 6. Khác
 - Zalo `Database`: không đụng. Zalo media chỉ dọn bằng cài đặt trong app Zalo, anh bấm.

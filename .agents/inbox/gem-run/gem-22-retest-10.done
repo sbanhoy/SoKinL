@@ -1,0 +1,9 @@
+{
+  "id": "gem-22-retest-10",
+  "at": "2026-12-10T21:41:28.792Z",
+  "exit": 1,
+  "verify": "FAIL",
+  "result": ".agents/runs/gem-22-retest-10/RESULT.md",
+  "log": ".agents/runs/gem-22-retest-10/",
+  "ghi_chu": "DSH crash 429 (hết hạn mức tuần, mở lại 2026-12-11 10:35). Chỉ huy chạy thẳng 2 lệnh đo (không cần LLM), log work/2026-12-10-gem/contrast-22-v5/: kit-kinetic-type PASS cả 2 style (mono 6.12, midnight 7.30); sample-comic-hesman midnight ALREADY-BROKEN 5.27, mono ALREADY-BROKEN 3.56 → 0 STYLE-BROKEN trong 4 cặp. Chỉ huy đang chạy đo toàn bộ + qc-runner --signoff."
+}

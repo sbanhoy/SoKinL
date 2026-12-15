@@ -1,0 +1,45 @@
+{
+  "id": "20261128-203735-don-plan-a882b8",
+  "loai": "don-plan",
+  "tieu_de": "Plan bỏ dở: Nâng cấp chất lượng video V5 — Implementation Plan",
+  "boi_canh": "docs/superpowers/plans/2026-11-04-nang-cap-video-v5.md · 26 ô chưa xong / 0 ô đã xong · đổi lần cuối 2026-11-05 (23 ngày) · mục tiêu: Thi công đúng 6 task spec của bản V5: animation 3 tầng + luật 1.2s + 2.5D + 4 chuyển cảnh; SFX tự động + voice chain + beat-stop/ducking; 5 nhịp viral + gate A+ + từ điển TTS + bỏ TAILS; đo năng lượng",
+  "options": [
+    "dong",
+    "noi-M1208-TAP1",
+    "noi-M1208-O40",
+    "noi-M1208-DRIVE",
+    "noi-M1208-NHANAI",
+    "noi-M1208-TREND",
+    "noi-M1208-LONG16",
+    "noi-M2412-NIGHT10",
+    "noi-M2412-4X4",
+    "noi-M-NEN",
+    "hoan",
+    "chuyen-anh"
+  ],
+  "mac_dinh": "hoan",
+  "risk": "R2",
+  "risk_khai": null,
+  "tham_so": {
+    "plan": "2026-11-04-nang-cap-video-v5"
+  },
+  "chon_dsh": null,
+  "nguoi_tao": "tick",
+  "muc_tieu_cha": null,
+  "bang_chung": [
+    "docs/superpowers/plans/2026-11-04-nang-cap-video-v5.md",
+    "docs/superpowers/plans/2026-11-04-nang-cap-video-v5.progress.md"
+  ],
+  "tao_luc": "2026-11-28T13:37:35.591Z",
+  "shadow": {
+    "chon": "hoan",
+    "tu_tin": "trung-binh",
+    "ly_do": "0/26 ô, có file progress nhưng không gắn mốc M; thiếu căn cứ chọn nối",
+    "nguoi_quyet": "team",
+    "at": "2026-12-01T14:09:36.000Z",
+    "luot": "2100",
+    "hop_le": true,
+    "loi": [],
+    "le_ra": "hoan"
+  }
+}

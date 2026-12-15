@@ -1,7 +1,7 @@
 # Research — Kit `tech` (Tech brief — Bản tin & giải thích công nghệ, 9:16)
 
 Ngày làm: 2026-11-03. Người làm: Gemini Worker (theo spec DSH F6). Trạng thái: G1 xong, G2 xong, G3 chờ render mẫu.
-Kit đích: `agentvid-motion-tech-brief-9x16` (engine HTML/CSS + Remotion/HyperFrames + Chrome + ffmpeg, khổ dọc 9:16).
+Kit đích: `sokinl-motion-tech-brief-9x16` (engine HTML/CSS + Remotion/HyperFrames + Chrome + ffmpeg, khổ dọc 9:16).
 
 ---
 
@@ -67,7 +67,7 @@ Cấu trúc kịch bản chuẩn cho video 60–240 giây giải thích 1 tin/ch
 
 ## 5. Quyết định triển khai
 
-- **Engine:** `agentvid-motion-tech-brief-9x16` (HTML/CSS + Remotion/HyperFrames + Chrome + ffmpeg), vận hành độc lập.
+- **Engine:** `sokinl-motion-tech-brief-9x16` (HTML/CSS + Remotion/HyperFrames + Chrome + ffmpeg), vận hành độc lập.
 - **Visual/Style:** Mặc định `night-teal` (nền tối #0d151c quầng teal hiện đại); tuỳ chọn `grid-whiteboard` (bảng trắng kẻ ô vuông cho bài toán dữ liệu, bảng so sánh và dòng code).
 - **Giọng đọc:** VieNeu một take, mặc định `Hải Đăng` (nam miền Bắc, giọng đọc công nghệ chắc chắn, mạch lạc, dễ theo dõi) hoặc `Thanh Bình` / `Thiện Minh`.
 - **Nhạc & âm thanh:** Nhạc nền synth điện tử tự soạn CC0 (`compose-synth-music.mjs`), tự drop phách tại cảnh cao trào (`climax: true`), không cần trả phí bản quyền; mix nhạc thấp hơn giọng đọc 4–6 dB.

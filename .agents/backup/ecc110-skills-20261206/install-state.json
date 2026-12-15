@@ -1,0 +1,758 @@
+{
+  "schemaVersion": "ecc.install.v1",
+  "installedAt": "2026-04-12T14:42:24.313Z",
+  "target": {
+    "id": "claude-home",
+    "target": "claude",
+    "kind": "home",
+    "root": "/Users/luongthanhvanlong/.claude",
+    "installStatePath": "/Users/luongthanhvanlong/.claude/ecc/install-state.json"
+  },
+  "request": {
+    "profile": null,
+    "modules": [
+      "social-distribution",
+      "media-generation"
+    ],
+    "includeComponents": [],
+    "excludeComponents": [],
+    "legacyLanguages": [],
+    "legacyMode": false
+  },
+  "resolution": {
+    "selectedModules": [
+      "platform-configs",
+      "business-content",
+      "social-distribution",
+      "media-generation"
+    ],
+    "skippedModules": []
+  },
+  "source": {
+    "repoVersion": "1.10.0",
+    "repoCommit": "125d5e619905d97b519a887d5bc7332dcc448a52",
+    "manifestVersion": 1
+  },
+  "operations": [
+    {
+      "kind": "copy-file",
+      "moduleId": "platform-configs",
+      "sourcePath": "/private/tmp/everything-claude-code/.claude-plugin/PLUGIN_SCHEMA_NOTES.md",
+      "sourceRelativePath": ".claude-plugin/PLUGIN_SCHEMA_NOTES.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/PLUGIN_SCHEMA_NOTES.md",
+      "strategy": "sync-root-children",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "platform-configs",
+      "sourcePath": "/private/tmp/everything-claude-code/.claude-plugin/README.md",
+      "sourceRelativePath": ".claude-plugin/README.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/README.md",
+      "strategy": "sync-root-children",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "platform-configs",
+      "sourcePath": "/private/tmp/everything-claude-code/.claude-plugin/marketplace.json",
+      "sourceRelativePath": ".claude-plugin/marketplace.json",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/marketplace.json",
+      "strategy": "sync-root-children",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "platform-configs",
+      "sourcePath": "/private/tmp/everything-claude-code/.claude-plugin/plugin.json",
+      "sourceRelativePath": ".claude-plugin/plugin.json",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/plugin.json",
+      "strategy": "sync-root-children",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "platform-configs",
+      "sourcePath": "/private/tmp/everything-claude-code/mcp-configs/mcp-servers.json",
+      "sourceRelativePath": "mcp-configs/mcp-servers.json",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/mcp-configs/mcp-servers.json",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "platform-configs",
+      "sourcePath": "/private/tmp/everything-claude-code/scripts/setup-package-manager.js",
+      "sourceRelativePath": "scripts/setup-package-manager.js",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/scripts/setup-package-manager.js",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "business-content",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/article-writing/SKILL.md",
+      "sourceRelativePath": "skills/article-writing/SKILL.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/article-writing/SKILL.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "business-content",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/brand-voice/SKILL.md",
+      "sourceRelativePath": "skills/brand-voice/SKILL.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/brand-voice/SKILL.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "business-content",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/brand-voice/references/voice-profile-schema.md",
+      "sourceRelativePath": "skills/brand-voice/references/voice-profile-schema.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/brand-voice/references/voice-profile-schema.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "business-content",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/content-engine/SKILL.md",
+      "sourceRelativePath": "skills/content-engine/SKILL.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/content-engine/SKILL.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "business-content",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/investor-materials/SKILL.md",
+      "sourceRelativePath": "skills/investor-materials/SKILL.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/investor-materials/SKILL.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "business-content",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/investor-outreach/SKILL.md",
+      "sourceRelativePath": "skills/investor-outreach/SKILL.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/investor-outreach/SKILL.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "business-content",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/lead-intelligence/SKILL.md",
+      "sourceRelativePath": "skills/lead-intelligence/SKILL.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/lead-intelligence/SKILL.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "business-content",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/lead-intelligence/agents/enrichment-agent.md",
+      "sourceRelativePath": "skills/lead-intelligence/agents/enrichment-agent.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/lead-intelligence/agents/enrichment-agent.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "business-content",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/lead-intelligence/agents/mutual-mapper.md",
+      "sourceRelativePath": "skills/lead-intelligence/agents/mutual-mapper.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/lead-intelligence/agents/mutual-mapper.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "business-content",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/lead-intelligence/agents/outreach-drafter.md",
+      "sourceRelativePath": "skills/lead-intelligence/agents/outreach-drafter.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/lead-intelligence/agents/outreach-drafter.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "business-content",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/lead-intelligence/agents/signal-scorer.md",
+      "sourceRelativePath": "skills/lead-intelligence/agents/signal-scorer.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/lead-intelligence/agents/signal-scorer.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "business-content",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/product-capability/SKILL.md",
+      "sourceRelativePath": "skills/product-capability/SKILL.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/product-capability/SKILL.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "business-content",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/social-graph-ranker/SKILL.md",
+      "sourceRelativePath": "skills/social-graph-ranker/SKILL.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/social-graph-ranker/SKILL.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "business-content",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/seo/SKILL.md",
+      "sourceRelativePath": "skills/seo/SKILL.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/seo/SKILL.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "business-content",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/market-research/SKILL.md",
+      "sourceRelativePath": "skills/market-research/SKILL.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/market-research/SKILL.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "social-distribution",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/crosspost/SKILL.md",
+      "sourceRelativePath": "skills/crosspost/SKILL.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/crosspost/SKILL.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "social-distribution",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/x-api/SKILL.md",
+      "sourceRelativePath": "skills/x-api/SKILL.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/x-api/SKILL.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/fal-ai-media/SKILL.md",
+      "sourceRelativePath": "skills/fal-ai-media/SKILL.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/fal-ai-media/SKILL.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/manim-video/SKILL.md",
+      "sourceRelativePath": "skills/manim-video/SKILL.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/manim-video/SKILL.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/manim-video/assets/network_graph_scene.py",
+      "sourceRelativePath": "skills/manim-video/assets/network_graph_scene.py",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/manim-video/assets/network_graph_scene.py",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/remotion-video-creation/SKILL.md",
+      "sourceRelativePath": "skills/remotion-video-creation/SKILL.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/remotion-video-creation/SKILL.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/remotion-video-creation/rules/3d.md",
+      "sourceRelativePath": "skills/remotion-video-creation/rules/3d.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/remotion-video-creation/rules/3d.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/remotion-video-creation/rules/animations.md",
+      "sourceRelativePath": "skills/remotion-video-creation/rules/animations.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/remotion-video-creation/rules/animations.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/remotion-video-creation/rules/assets.md",
+      "sourceRelativePath": "skills/remotion-video-creation/rules/assets.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/remotion-video-creation/rules/assets.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/remotion-video-creation/rules/assets/charts-bar-chart.tsx",
+      "sourceRelativePath": "skills/remotion-video-creation/rules/assets/charts-bar-chart.tsx",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/remotion-video-creation/rules/assets/charts-bar-chart.tsx",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/remotion-video-creation/rules/assets/text-animations-typewriter.tsx",
+      "sourceRelativePath": "skills/remotion-video-creation/rules/assets/text-animations-typewriter.tsx",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/remotion-video-creation/rules/assets/text-animations-typewriter.tsx",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/remotion-video-creation/rules/assets/text-animations-word-highlight.tsx",
+      "sourceRelativePath": "skills/remotion-video-creation/rules/assets/text-animations-word-highlight.tsx",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/remotion-video-creation/rules/assets/text-animations-word-highlight.tsx",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/remotion-video-creation/rules/audio.md",
+      "sourceRelativePath": "skills/remotion-video-creation/rules/audio.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/remotion-video-creation/rules/audio.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/remotion-video-creation/rules/calculate-metadata.md",
+      "sourceRelativePath": "skills/remotion-video-creation/rules/calculate-metadata.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/remotion-video-creation/rules/calculate-metadata.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/remotion-video-creation/rules/can-decode.md",
+      "sourceRelativePath": "skills/remotion-video-creation/rules/can-decode.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/remotion-video-creation/rules/can-decode.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/remotion-video-creation/rules/charts.md",
+      "sourceRelativePath": "skills/remotion-video-creation/rules/charts.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/remotion-video-creation/rules/charts.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/remotion-video-creation/rules/compositions.md",
+      "sourceRelativePath": "skills/remotion-video-creation/rules/compositions.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/remotion-video-creation/rules/compositions.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/remotion-video-creation/rules/display-captions.md",
+      "sourceRelativePath": "skills/remotion-video-creation/rules/display-captions.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/remotion-video-creation/rules/display-captions.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/remotion-video-creation/rules/extract-frames.md",
+      "sourceRelativePath": "skills/remotion-video-creation/rules/extract-frames.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/remotion-video-creation/rules/extract-frames.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/remotion-video-creation/rules/fonts.md",
+      "sourceRelativePath": "skills/remotion-video-creation/rules/fonts.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/remotion-video-creation/rules/fonts.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/remotion-video-creation/rules/get-audio-duration.md",
+      "sourceRelativePath": "skills/remotion-video-creation/rules/get-audio-duration.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/remotion-video-creation/rules/get-audio-duration.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/remotion-video-creation/rules/get-video-dimensions.md",
+      "sourceRelativePath": "skills/remotion-video-creation/rules/get-video-dimensions.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/remotion-video-creation/rules/get-video-dimensions.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/remotion-video-creation/rules/get-video-duration.md",
+      "sourceRelativePath": "skills/remotion-video-creation/rules/get-video-duration.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/remotion-video-creation/rules/get-video-duration.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/remotion-video-creation/rules/gifs.md",
+      "sourceRelativePath": "skills/remotion-video-creation/rules/gifs.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/remotion-video-creation/rules/gifs.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/remotion-video-creation/rules/images.md",
+      "sourceRelativePath": "skills/remotion-video-creation/rules/images.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/remotion-video-creation/rules/images.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/remotion-video-creation/rules/import-srt-captions.md",
+      "sourceRelativePath": "skills/remotion-video-creation/rules/import-srt-captions.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/remotion-video-creation/rules/import-srt-captions.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/remotion-video-creation/rules/lottie.md",
+      "sourceRelativePath": "skills/remotion-video-creation/rules/lottie.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/remotion-video-creation/rules/lottie.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/remotion-video-creation/rules/measuring-dom-nodes.md",
+      "sourceRelativePath": "skills/remotion-video-creation/rules/measuring-dom-nodes.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/remotion-video-creation/rules/measuring-dom-nodes.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/remotion-video-creation/rules/measuring-text.md",
+      "sourceRelativePath": "skills/remotion-video-creation/rules/measuring-text.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/remotion-video-creation/rules/measuring-text.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/remotion-video-creation/rules/sequencing.md",
+      "sourceRelativePath": "skills/remotion-video-creation/rules/sequencing.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/remotion-video-creation/rules/sequencing.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/remotion-video-creation/rules/tailwind.md",
+      "sourceRelativePath": "skills/remotion-video-creation/rules/tailwind.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/remotion-video-creation/rules/tailwind.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/remotion-video-creation/rules/text-animations.md",
+      "sourceRelativePath": "skills/remotion-video-creation/rules/text-animations.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/remotion-video-creation/rules/text-animations.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/remotion-video-creation/rules/timing.md",
+      "sourceRelativePath": "skills/remotion-video-creation/rules/timing.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/remotion-video-creation/rules/timing.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/remotion-video-creation/rules/transcribe-captions.md",
+      "sourceRelativePath": "skills/remotion-video-creation/rules/transcribe-captions.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/remotion-video-creation/rules/transcribe-captions.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/remotion-video-creation/rules/transitions.md",
+      "sourceRelativePath": "skills/remotion-video-creation/rules/transitions.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/remotion-video-creation/rules/transitions.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/remotion-video-creation/rules/trimming.md",
+      "sourceRelativePath": "skills/remotion-video-creation/rules/trimming.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/remotion-video-creation/rules/trimming.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/remotion-video-creation/rules/videos.md",
+      "sourceRelativePath": "skills/remotion-video-creation/rules/videos.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/remotion-video-creation/rules/videos.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/ui-demo/SKILL.md",
+      "sourceRelativePath": "skills/ui-demo/SKILL.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/ui-demo/SKILL.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/video-editing/SKILL.md",
+      "sourceRelativePath": "skills/video-editing/SKILL.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/video-editing/SKILL.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/videodb/SKILL.md",
+      "sourceRelativePath": "skills/videodb/SKILL.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/videodb/SKILL.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/videodb/reference/api-reference.md",
+      "sourceRelativePath": "skills/videodb/reference/api-reference.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/videodb/reference/api-reference.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/videodb/reference/capture-reference.md",
+      "sourceRelativePath": "skills/videodb/reference/capture-reference.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/videodb/reference/capture-reference.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/videodb/reference/capture.md",
+      "sourceRelativePath": "skills/videodb/reference/capture.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/videodb/reference/capture.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/videodb/reference/editor.md",
+      "sourceRelativePath": "skills/videodb/reference/editor.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/videodb/reference/editor.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/videodb/reference/generative.md",
+      "sourceRelativePath": "skills/videodb/reference/generative.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/videodb/reference/generative.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/videodb/reference/rtstream-reference.md",
+      "sourceRelativePath": "skills/videodb/reference/rtstream-reference.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/videodb/reference/rtstream-reference.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/videodb/reference/rtstream.md",
+      "sourceRelativePath": "skills/videodb/reference/rtstream.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/videodb/reference/rtstream.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/videodb/reference/search.md",
+      "sourceRelativePath": "skills/videodb/reference/search.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/videodb/reference/search.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/videodb/reference/streaming.md",
+      "sourceRelativePath": "skills/videodb/reference/streaming.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/videodb/reference/streaming.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/videodb/reference/use-cases.md",
+      "sourceRelativePath": "skills/videodb/reference/use-cases.md",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/videodb/reference/use-cases.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "media-generation",
+      "sourcePath": "/private/tmp/everything-claude-code/skills/videodb/scripts/ws_listener.py",
+      "sourceRelativePath": "skills/videodb/scripts/ws_listener.py",
+      "destinationPath": "/Users/luongthanhvanlong/.claude/skills/videodb/scripts/ws_listener.py",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false
+    }
+  ]
+}

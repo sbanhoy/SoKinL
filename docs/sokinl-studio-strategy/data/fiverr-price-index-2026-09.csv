@@ -1,0 +1,45 @@
+category,group,gigs_checked,median_start_usd,p25_usd,p75_usd,min_usd,max_usd,median_delivery_days,pro_gigs,pro_median_usd,top_rated_share,subscription_share,checked
+Photo and product image editing,Design & branding,45,10,5.0,17.5,5,245,1,3,120,0.22,0.24,2026-09-29
+Virtual assistants,Business & operations,35,10,5.0,35.0,5,160,1,2,125.0,0.06,0.29,2026-09-29
+"YouTube thumbnails, SEO and channel management",Marketing,30,15.0,10.0,33.75,5,195,3.0,0,,0.17,0.13,2026-09-29
+Blog posts and SEO articles,Writing,40,20.0,10.0,68.75,5,250,2.0,6,100.0,0.35,0.57,2026-09-29
+Data entry and lead lists,Business & operations,34,20.0,20.0,20.0,5,110,1.0,2,105.0,0.06,0.32,2026-09-29
+"Flyers, brochures and print design",Design & branding,42,22.5,20.0,36.25,5,135,2.0,1,135,0.31,0.45,2026-09-29
+Podcast editing and audio mixing,Video & audio,37,25,15.0,50.0,5,200,2,4,152.5,0.68,0.22,2026-09-29
+Logo design,Design & branding,12,27.5,25.0,43.75,20,160,2.5,2,130.0,0.33,0.83,2026-09-29
+T-shirt and merch design,Design & branding,42,30.0,15.0,46.25,5,125,2.0,2,110.0,0.48,0.57,2026-09-29
+Digital illustration,Design & branding,45,30,20.0,70.0,5,100,4,2,100.0,0.58,0.56,2026-09-29
+3D modeling and product rendering,Design & branding,43,30,20.0,100.0,5,750,2,5,250,0.42,0.44,2026-09-29
+Product packaging and label design,Design & branding,42,32.5,20.0,55.0,5,3650,2.0,3,180,0.17,0.5,2026-09-29
+Email marketing and automation,Marketing,38,32.5,20.0,121.25,5,1980,2.0,9,310,0.42,0.34,2026-09-29
+Book cover design,Design & branding,41,35,20.0,115.0,5,380,3,5,135,0.32,0.32,2026-09-29
+Bookkeeping and accounting,Business & operations,33,35,25.0,75.0,10,500,3,3,250,0.61,0.45,2026-09-29
+SEO services and packages,Marketing,43,40,20.0,90.0,5,250,7,5,100,0.4,0.58,2026-09-29
+Product descriptions,Writing,37,40,20.0,100.0,10,295,2,6,100.0,0.41,0.43,2026-09-29
+Proofreading and editing,Writing,39,40,10.0,100.0,5,215,2,3,100,0.51,0.15,2026-09-29
+UX and app design,Design & branding,34,50.0,13.75,100.0,5,1190,2.0,8,105.0,0.41,0.56,2026-09-29
+Ghostwriting (books and ebooks),Writing,32,50.0,40.0,65.0,40,600,3.0,2,275.0,0.19,0.31,2026-09-29
+Architectural rendering and floor plans,Design & branding,42,55.0,30.0,81.25,10,575,3.0,3,200,0.5,0.52,2026-09-29
+Facebook and Instagram ads management,Marketing,43,55,40.0,150.0,10,1950,3,11,290,0.33,0.33,2026-09-29
+UGC videos,Video & audio,42,55.0,30.0,150.0,10,375,3.0,11,160,0.4,0.24,2026-09-29
+Social media management,Marketing,37,60,30.0,167.5,30,395,7,5,200,0.35,0.62,2026-09-29
+Video editing,Video & audio,43,60,40.0,85.0,5,220,2,2,100.0,0.33,0.65,2026-09-29
+Voice over,Video & audio,45,60,30.0,125.0,5,275,2,12,160.0,0.89,0.44,2026-09-29
+Email sequences and sales copy,Writing,23,65,20.0,120.0,5,250,3,8,110.0,0.57,0.52,2026-09-29
+Presentation and pitch deck design,Design & branding,42,70.0,28.75,106.25,10,600,2.0,11,160,0.55,0.74,2026-09-29
+Website design (UI),Design & branding,40,80.0,51.25,90.0,5,1935,3.0,4,267.5,0.3,0.42,2026-09-29
+Resume and LinkedIn writing,Writing,35,85,50.0,125.0,15,210,2,11,125,0.8,0.17,2026-09-29
+Business plans and pitch decks,Business & operations,34,92.5,20.0,125.0,10,400,3.0,8,125.0,0.53,0.56,2026-09-29
+AI chatbot and agent development,"Web, apps & tech",18,95.0,30.0,262.5,20,500,2.0,1,100,0.33,0.28,2026-09-29
+"Short video ads (Reels, TikTok, Shorts)",Video & audio,43,95,50.0,200.0,5,780,3,6,395.0,0.42,0.6,2026-09-29
+Brand identity and style guides,Design & branding,38,100.0,30.0,137.5,10,500,3.0,13,125,0.53,0.63,2026-09-29
+Website development,"Web, apps & tech",12,100.0,85.0,148.75,80,195,3.5,3,145,0.58,0.58,2026-09-29
+WordPress development,"Web, apps & tech",44,100.0,80.0,180.0,80,595,3.0,14,162.5,0.5,0.36,2026-09-29
+Custom software and automation,"Web, apps & tech",37,100,40.0,195.0,5,1000,5,7,190,0.35,0.32,2026-09-29
+Explainer and animated videos,Video & audio,35,100,50.0,250.0,5,1000,5,10,362.5,0.57,0.46,2026-09-29
+Website copywriting,Writing,39,100,15.0,150.0,10,900,2,16,125.0,0.54,0.44,2026-09-29
+Press release writing and distribution,Marketing,10,107.5,10.0,197.5,10,750,4.0,3,250,0.1,0.4,2026-09-29
+Shopify and e-commerce stores,"Web, apps & tech",43,120,90.0,150.0,80,2000,4,15,195,0.44,0.35,2026-09-29
+Mobile app development,"Web, apps & tech",37,120,100.0,372.5,100,800,7,16,200.0,0.46,0.32,2026-09-29
+Google Ads and PPC management,Marketing,36,140.0,42.5,298.75,10,1500,5.0,15,295,0.61,0.36,2026-09-29
+Landing pages and funnels,"Web, apps & tech",17,180,100.0,425.0,50,600,4,8,402.5,0.76,0.71,2026-09-29

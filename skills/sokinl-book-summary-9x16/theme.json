@@ -1,0 +1,99 @@
+{
+  "skill_name": "sokinl-book-summary-9x16",
+  "title": "Book summary: tóm tắt sách 90 giây (9:16, 4 nhịp, 3 ý + 1 trích dẫn, look giấy sách)",
+  "aspect": "portrait-9x16-universal",
+  "defaultLanguage": "vi",
+  "defaultStyle": "giay-sach",
+  "styleTokens": {
+    "--bg": "palette.bg",
+    "--ink": "palette.ink",
+    "--accent": "palette.accent",
+    "--accent2": "palette.accent2",
+    "--mute": "palette.mute",
+    "--red": "palette.bad",
+    "--card": "palette.card",
+    "--card-line": "palette.cardLine",
+    "--sans": "fonts.body",
+    "--serif": "fonts.serif",
+    "--mono": "fonts.mono"
+  },
+  "styles": {
+    "giay-sach": {
+      "title": "Giấy sách",
+      "for": "tóm tắt sách 60-90s, nền giấy ấm #F7F4EC, chữ ink đậm #1B1A17, accent mực xanh navy, font Be Vietnam Pro + serif cho câu trích",
+      "music": "calm lo-fi synth bed (synth, no key), no hard drop"
+    }
+  },
+  "brand": {
+    "name": "Sách 90 Giây"
+  },
+  "voiceProfile": "explainer",
+  "voices": {
+    "vi": {
+      "engine": "vieneu",
+      "voice": "Hải Đăng",
+      "tempo": 1.12
+    },
+    "en": {
+      "engine": "gemini",
+      "voice": "Puck",
+      "model": "gemini-3.8-flash-tts",
+      "tempo": 1.0
+    }
+  },
+  "fonts": [
+    {
+      "family": "Be Vietnam Pro",
+      "weights": [
+        400,
+        600,
+        700,
+        800
+      ]
+    },
+    {
+      "family": "Lora",
+      "weights": [
+        500,
+        600
+      ]
+    }
+  ],
+  "sceneTypes": [
+    "hook",
+    "stakes",
+    "idea",
+    "action"
+  ],
+  "review": {
+    "brandBlocklist": [
+      "Facebook",
+      "TikTok",
+      "Zalo",
+      "Shopee",
+      "Lazada"
+    ],
+    "risks": [
+      {
+        "pattern": "(?<!\\w)(?:đổi đời|giàu sau 1 đêm|chữa bệnh|100% hiệu quả|bí quyết thành công duy nhất)(?!\\w)",
+        "note": "claim cấm Gate A trong kit tóm tắt sách"
+      },
+      {
+        "pattern": "^(?:một ít|vừa đủ|chút|xíu)$",
+        "note": "tính từ mơ hồ bị cấm"
+      }
+    ],
+    "checklist": [
+      "Mở bằng 1 câu trích của sách (≤ 25 từ) ở cảnh hook frame 0, không mở bằng câu hỏi.",
+      "Ghi rõ tên tác giả và nguồn gốc chương/trang (Đ25.2 Luật SHTT).",
+      "Đúng 3 ý, mỗi ý gồm khái niệm 1 câu + ví dụ 1 câu + việc làm 1 câu.",
+      "Hành động cuối làm được trong 24 giờ + CTA lưu video.",
+      "Không đọc nguyên chương, không spoil fiction, không claim đổi đời."
+    ]
+  },
+  "transitionTypes": [
+    "none",
+    "rise",
+    "fade"
+  ]
+}

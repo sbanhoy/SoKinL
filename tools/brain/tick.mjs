@@ -18,6 +18,14 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawn, spawnSync } from "node:child_process";
 
+// P3 L1: nạp mềm — thiếu/hỏng module thì tick vẫn chạy shadow như cũ.
+let bucTrucCaL1 = null;
+try {
+  ({ buoc: bucTrucCaL1 } = await import("./truc-ca-l1.mjs"));
+} catch {
+  bucTrucCaL1 = null;
+}
+
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const NOW_JS = path.join(HERE, "now.mjs");
 const S0_JS = path.join(HERE, "s0.mjs");
@@ -349,6 +357,34 @@ function nhaKhoa(lockPath, fd) {
   }
 }
 
+// ---------- xoay vòng log ----------
+
+const SHADOW_MAX_BYTES = 5 * 1024 * 1024;
+
+// Log phình quá ngưỡng thì đổi tên thành <file>.1 (ghi đè bản .1 cũ); lượt ghi kế tiếp tự tạo
+// file mới. Lỗi xoay bị nuốt hết: xoay không được phép làm tick thất bại.
+// Trả true nếu đã xoay, false nếu chưa tới ngưỡng / file chưa có / xoay lỗi.
+export function rotateIfBig(file, maxBytes = SHADOW_MAX_BYTES) {
+  const dich = `${file}.1`;
+  try {
+    const st = fs.statSync(file);
+    if (!st.isFile() || st.size <= maxBytes) return false;
+  } catch {
+    return false; // chưa có file: appendFileSync tự tạo, không cần xoay
+  }
+  try {
+    fs.renameSync(file, dich); // POSIX: rename ghi đè .1 cũ, không để lại bản rác
+  } catch {
+    try {
+      fs.unlinkSync(dich);
+      fs.renameSync(file, dich);
+    } catch {
+      return false; // không xoay được: vẫn ghi tiếp vào file cũ, tick không chết
+    }
+  }
+  return true;
+}
+
 // ---------- CLI ----------
 
 function usage() {
@@ -410,6 +446,16 @@ function main(argv) {
       if (moc !== null) hanhDong.splice(hanhDong.length - 1, 0, { loai: "s0", spawn: moc });
       const team = mocTeamTick(root);
       if (team !== null) hanhDong.splice(hanhDong.length - 1, 0, { loai: "team-tick", spawn: team });
+      // P3 L1 (09/12): trực ca chạy thật khi có công tắc .agents/state/TRUC_CA_L1.
+      if (bucTrucCaL1) try {
+        const l1 = bucTrucCaL1(root, {
+          goiTrucCa: hanhDong.some((h) => h.loai === "goi-truc-ca") && tt.hang_doi.running === 0,
+          gayHolder: tt.baton && tt.baton.con_han ? String(tt.baton.holder || "") : "",
+        });
+        if (l1 !== null) hanhDong.splice(hanhDong.length - 1, 0, { loai: "truc-ca-l1", ...l1 });
+      } catch (e) {
+        hanhDong.splice(hanhDong.length - 1, 0, { loai: "truc-ca-l1", pha: "loi", loi: String(e.message).slice(0, 200) });
+      }
     }
 
     const dong = {
@@ -428,7 +474,9 @@ function main(argv) {
     };
     if (tt.brain_off) dong.brain_off = true;
 
-    fs.appendFileSync(path.join(root, ".agents/state/tick-shadow.jsonl"), JSON.stringify(dong) + "\n", "utf8");
+    const shadowFile = path.join(root, ".agents/state/tick-shadow.jsonl");
+    rotateIfBig(shadowFile);
+    fs.appendFileSync(shadowFile, JSON.stringify(dong) + "\n", "utf8");
     const loai = hanhDong.map((h) => h.loai).join(",");
     console.log(`tick(shadow): ${nowMd} · ${loai}`);
     return 0;

@@ -24,7 +24,7 @@ import { makeEvidence, dateVN } from "./evidence.mjs";
 import { launchChrome, BrowserFlowError, BLANK_SHOT, NO_PROGRESS } from "./browser.mjs";
 import { runShift17h } from "./steps-17h.mjs";
 import { acquireLock, releaseLock, readProgress, writeProgress } from "./lock.mjs";
-import { shouldResume, isScriptError } from "./resume-policy.mjs";
+import { isScriptError, decideResume, isRenderError } from "./resume-policy.mjs";
 import { alreadyDone, awaitingUpload, writeCandidate, pickWinner, recordFailure, recordTopicUse, setDayTopic, pushTopicUse, saveQueue } from "./queue-writer.mjs";
 import { readBank, writeBank, emptyBank } from "../topic-bank/store.mjs";
 import { pickTopic, markTopicUsed, topicPrompt } from "../topic-bank/pick.mjs";
@@ -54,7 +54,7 @@ export function readScriptTitle(projectId, { root = ROOT } = {}) {
 
 const USAGE =
   "Cú pháp: node tools/youtube/user-loop/run-user-shift.mjs --shift 06h|17h " +
-  "[--dry-write] [--url http://127.0.0.1:4317] [--queue-file <path>] [--kit <id>] [--day <n>] [--timeout-min 20]";
+  "[--dry-write] [--no-browser] [--url http://127.0.0.1:4317] [--queue-file <path>] [--kit <id>] [--day <n>] [--timeout-min 20]";
 
 /** Chế độ giao diện theo ca: 06h = "Làm nhanh đăng MXH", 17h = "Edit chuyên sâu sau Marketing". */
 export function chooseMode(shift) {
@@ -100,6 +100,9 @@ export function parseArgs(argv = []) {
     shift,
     noScore,
     dryWrite: argv.includes("--dry-write"),
+    // Lập kế hoạch ca (chủ đề, chế độ, file đích) rồi thoát, KHÔNG mở Chrome, không gọi Studio.
+    // Có mặt để test CLI không bao giờ chạm trình duyệt thật và để người chạy xem trước một ca.
+    noBrowser: argv.includes("--no-browser"),
     url: (val("url") || DEFAULT_STUDIO_URL).replace(/\/+$/, ""),
     root,
     queueFile: val("queue-file") ? path.resolve(val("queue-file")) : path.join(root, ".agents", "state", "daily-publish-queue.json"),
@@ -357,6 +360,47 @@ function readQueueFile(file) {
   return JSON.parse(fs.readFileSync(file, "utf8"));
 }
 
+/**
+ * Lịch sử các ca đã chạy, dùng cho lưới chặn "cùng Project fail mãi".
+ *
+ * Nguồn: các hồ sơ `tmp/user-loop-<ca>-<ngày>.json` (mỗi ca một file, do chính vòng này ghi).
+ * Chỉ đọc, không ghi. File hỏng thì bỏ qua để không làm chết ca.
+ *
+ * @returns {Array<{date:string, shift:string, projectId:string, status:string, reason:string|null}>}
+ */
+export function readShiftHistory(root, { days = 30 } = {}) {
+  const dir = path.join(root, "tmp");
+  let names = [];
+  try {
+    names = fs.readdirSync(dir);
+  } catch {
+    return [];
+  }
+  const out = [];
+  for (const name of names) {
+    const m = /^user-loop-(06h|17h)-(\d{4}-\d{2}-\d{2})\.json$/.exec(name);
+    if (!m) continue;
+    let rec;
+    try {
+      rec = JSON.parse(fs.readFileSync(path.join(dir, name), "utf8"));
+    } catch {
+      continue;
+    }
+    if (!rec || typeof rec !== "object" || !rec.projectId) continue;
+    out.push({
+      date: String(rec.date || m[2]),
+      shift: String(rec.shift || m[1]),
+      projectId: String(rec.projectId),
+      status: String(rec.status || "unknown"),
+      reason: typeof rec.reason === "string" ? rec.reason : null,
+    });
+  }
+  // Chỉ giữ `days` ngày gần nhất theo ngày của bản ghi.
+  const dates = [...new Set(out.map((r) => r.date))].sort();
+  const keep = new Set(dates.slice(-days));
+  return out.filter((r) => keep.has(r.date));
+}
+
 function logLine(root, shift, summary) {
   const file = path.join(root, ".agents", "state", "shift-runs.log");
   const line =
@@ -503,6 +547,34 @@ async function runLocked(args, queue, evidence, today) {
     kitTitle: (kitId === queue.kitId ? queue.kitTitle : null) || args.kitTitle || KITS[kitId]?.name || kitId,
     subtitle: "",
   };
+  // 0. Cổng chặn TRƯỚC khi đụng bất cứ thứ gì: cùng một Project đã fail ≥ 2 ca liên tiếp thì
+  //    thôi resume, ghi một dòng `action:"blocked-repeat"` rồi thoát 0 — không mở trình duyệt,
+  //    không gọi dựng, không ghim chủ đề, không tốn một lượt vision.
+  //    Ngày 6 kẹt từ 01/12 tới 08/12 chính vì ca sau vẫn RESUME đúng Project hỏng.
+  const prog = readProgress(args.root, shift, today);
+  const history = readShiftHistory(args.root);
+  const decision = decideResume({ prog, records: history });
+  if (decision.blocked_repeat) {
+    const summary = {
+      shift,
+      kitId,
+      dayIndex,
+      mode: args.mode,
+      outPath,
+      projectId: decision.projectId,
+      consecutiveFailures: decision.consecutiveFailures,
+      ok: false,
+      skipped: "blocked-repeat",
+      action: "blocked-repeat",
+      reason: decision.reason,
+      error: decision.reason,
+      notes: [decision.reason],
+    };
+    logLine(args.root, shift, summary);
+    console.log(evidence.summary(summary));
+    return { summary, exitCode: 0 };
+  }
+
   // Ground chủ đề vào ảnh thật của kit (cache theo kit). Lỗi/không có ảnh thì chạy kiểu cũ.
   const subject = await groundSubject(kitId, { kitTitle: kitInfo.kitTitle }).catch(() => null);
   // Góc kể chọn theo (kit, ngày, ca) và né 3 góc gần nhất của kit -> vòng sau không lặp chủ đề.
@@ -526,7 +598,6 @@ async function runLocked(args, queue, evidence, today) {
   };
 
   // 2. Đã xong hôm nay chưa? (chỉ tính bản do chính vòng lặp này ghi + hồ sơ retry đã done)
-  const prog = readProgress(args.root, shift, today);
   const mp4Abs = path.isAbsolute(outPath) ? outPath : path.join(args.root, outPath);
   if (alreadyDone({ queue, shift, date: today })) {
     const summary = { ...base, ok: true, skipped: "already-done", action: "skip", reason: "queue_candidate_exists" };
@@ -577,11 +648,14 @@ async function runLocked(args, queue, evidence, today) {
   }
   // 3. Retry RESUME: hồ sơ của lần chạy hỏng trong ngày -> mở lại đúng Project, không tạo project mới.
   // Trừ lỗi kịch bản/storyboard: resume chỉ lặp lại lỗi cũ, phải viết kịch bản mới.
-  const resumeProjectId = shouldResume(prog) ? prog.projectId : null;
+  // Cổng chặn "fail ≥ 2 ca liên tiếp" đã chạy ở đầu runLocked (trước khi đụng Chrome/queue).
+  const resumeProjectId = decision.resume ? prog.projectId : null;
   if (resumeProjectId) {
     notes.push(`resume Project ${resumeProjectId} từ hồ sơ ${today}`);
   } else if (prog && prog.projectId && isScriptError(prog.reason)) {
     notes.push(`bỏ resume Project ${prog.projectId}: lần trước hỏng vì kịch bản — viết kịch bản mới`);
+  } else if (prog && prog.projectId && isRenderError(prog.reason)) {
+    notes.push(`bỏ resume Project ${prog.projectId}: lần trước dựng hỏng trên giao diện — dựng Project mới`);
   }
 
   // Cổng hợp đồng kit: kit 16:9 / thiếu tài nguyên thì KHÔNG mở Chrome, không kéo giãn.
@@ -640,6 +714,25 @@ async function runLocked(args, queue, evidence, today) {
   let headless = false;
   let result = null;
   let failure = null;
+
+  // `--no-browser`: dừng ở kế hoạch ca, KHÔNG mở Chrome và không gọi Studio. Đây là cửa để test
+  // CLI chạy hermetic (trước 09/12 ca test rơi xuống đây rồi mở Chrome thật, treo tới 600 s vì
+  // tiến trình con của Chrome giữ ống stdout của `spawnSync`) và để người chạy xem trước một ca.
+  if (args.noBrowser) {
+    const summary = {
+      ...base,
+      projectId: resumeProjectId || null,
+      photos: photos.length,
+      ok: true,
+      skipped: "browser-off",
+      action: "plan-only",
+      reason: "chạy với --no-browser: chỉ lập kế hoạch, không mở Chrome",
+      screenshots: [],
+    };
+    logLine(args.root, shift, summary);
+    console.log(evidence.summary(summary));
+    return { summary, exitCode: 0 };
+  }
 
   for (let round = 0; round < 2; round++) {
     try {

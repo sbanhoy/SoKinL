@@ -38,7 +38,10 @@
   }
   const fadeUp = (el, at, d = 0.45, y = 24) => tl.fromTo(el, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: "power2.out" }, at);
   const pop = (el, at) => tl.fromTo(el, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, at);
-  const wipe = (el, at, d = 0.6) => tl.fromTo(el, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: d, ease: "power2.inOut" }, at);
+  const wipe = (el, at, d = 0.35) => {
+  tl.fromTo(el, { opacity: 0, x: -18 }, { opacity: 1, duration: 0.01 }, at);
+  return tl.to(el, { x: 0, duration: d, ease: "power2.out" }, at);
+};
   const out = (el, at) => tl.to(el, { opacity: 0, y: -20, duration: 0.4, ease: "power1.in" }, at);
   const show = (el, at) => tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.01 }, at);
 

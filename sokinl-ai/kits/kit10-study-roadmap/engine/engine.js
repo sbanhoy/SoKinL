@@ -91,7 +91,7 @@ window.StudyRoadmapEngine = (() => {
       </g>
     </svg>`;
 
-  const graphicLogo = () => `<img class="cta-logo" src="assets/brand/logo-light-bg.png" alt="SoKinL AI">`;
+  const graphicLogo = () => `<img class="cta-logo" src="assets/brand/logo-light-bg.png" alt="SoKinL Studio">`;
 
   const SCENES = [
     { id: "sc-hook", start: 0, big: false,

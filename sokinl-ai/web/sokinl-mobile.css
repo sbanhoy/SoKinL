@@ -1,10 +1,10 @@
-/* framejam-mobile.css — layout cửa sổ review FrameJam cho ĐIỆN THOẠI.
-   Nạp SAU CSS của bundle (xem framejam-dist/index.html) nên cùng độ ưu tiên là thắng.
+/* sokinl-mobile.css — layout cửa sổ review FrameJam cho ĐIỆN THOẠI.
+   Nạp SAU CSS của bundle (xem sokinl-dist/index.html) nên cùng độ ưu tiên là thắng.
    Toàn bộ nằm trong @media (max-width: 768px) → desktop không đổi một dòng nào.
 
    1) Một cột: video 9:16 ở trên, cột Comments/Transcript/Scenes nằm DƯỚI video
       (hết cảnh 2 cột ngang làm video bé, hết cảnh panel overlay che video).
-   2) Ô nhập comment neo nổi trên bàn phím ảo: --fj-kb do framejam-mobile.js đặt
+   2) Ô nhập comment neo nổi trên bàn phím ảo: --fj-kb do sokinl-mobile.js đặt
       từ visualViewport; --fj-dock-h là chiều cao thật của dock. */
 
 @media (max-width: 768px) {

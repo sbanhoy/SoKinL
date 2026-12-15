@@ -1,0 +1,25 @@
+{
+  "loai": "fail2",
+  "tieu_de": "mth3ban-dsh-cap1 timeout 60 phut va QC do: xin giao lai task hep hon",
+  "boi_canh": "Run mth3ban-dsh-cap1 (risk R1, approved_by=lead, muc_tieu_cha=M1208-KALLAWAY) chay 2026-12-09 00:5x va chet bang wrapper-fallback reason=timeout exit=142; QC.json ghi 1/1 FAIL (python3 $PWD/work/2026-12-08-mth-3ban/qc/check_dsh1.py rc=1). Task gom 5 buoc nang trong mot lan: viet kich ban + cat noi ffmpeg + loudnorm + phu de SRT + nghe lai whisper, voi timeout_min=60 va resource=heavy. Day la lan fail thu 2 cua cung mot khoi viec (truoc do QC do da ghi trong NOW muc 2), nen theo CARD truc-ca khong thu lan 3 voi cung do rong. Truc ca KHONG tu giao lai (R1 nhung thuoc khoi task do lead duyet, va day la lan fail thu 2). De nghi: tach thanh 2 task — (a) kich ban + cat noi 35-100 s ra cap1.mp4 (khong phu de, khong nghe lai), timeout 45; (b) phu de SRT + nghe lai tren file da co, timeout 30. Khong dung vao skills/minimal-talking-head (AGENTS.md muc 16).",
+  "options": [
+    "giao-lai-task-hep-hon",
+    "hoan",
+    "chuyen-anh"
+  ],
+  "mac_dinh": "hoan",
+  "risk": "R1",
+  "tham_so": {
+    "task": "mth3ban-dsh-cap1"
+  },
+  "chon_dsh": "giao-lai-task-hep-hon",
+  "nguoi_tao": "dsh-truc-ca",
+  "muc_tieu_cha": "M1208-KALLAWAY",
+  "bang_chung": [
+    ".agents/runs/mth3ban-dsh-cap1/RESULT.md",
+    ".agents/runs/mth3ban-dsh-cap1/RESULT.json",
+    ".agents/runs/mth3ban-dsh-cap1/QC.json",
+    ".agents/tasks/mth3ban-dsh-cap1.md",
+    "NOW.md"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "captions": true,
+  "scenes": [
+    {
+      "id": "s01-hero",
+      "type": "hero",
+      "transition": "none",
+      "dish": "Trứng chiên cà chua",
+      "tag": "CÔNG THỨC 3 BƯỚC",
+      "photo": "assets/media/dish-hero.jpg"
+    },
+    {
+      "id": "s02-meta",
+      "type": "meta",
+      "transition": "fade",
+      "dish": "Trứng chiên cà chua",
+      "chip": "3 BƯỚC · 10 PHÚT · 2 NGƯỜI",
+      "steps": 3,
+      "minutes": 10,
+      "servings": 2
+    },
+    {
+      "id": "s03-step1",
+      "type": "step1",
+      "transition": "rise",
+      "n": 1,
+      "title": "BƯỚC 1",
+      "text": "Đánh tan 3 quả trứng với nửa thìa muối",
+      "quantity": "3 quả trứng · 1/2 thìa muối",
+      "time": "1 phút"
+    },
+    {
+      "id": "s04-step2",
+      "type": "step2",
+      "transition": "fade",
+      "n": 2,
+      "title": "BƯỚC 2",
+      "text": "Xào múi cau 2 quả cà chua mềm nhuyễn",
+      "quantity": "2 quả cà chua · 1 thìa dầu",
+      "time": "3 phút"
+    },
+    {
+      "id": "s05-step3",
+      "type": "step3",
+      "transition": "rise",
+      "n": 3,
+      "title": "BƯỚC 3",
+      "text": "Đổ trứng vào đảo nhẹ tay cho chín tới",
+      "quantity": "Đảo nhẹ tay trên chảo",
+      "time": "2 phút"
+    },
+    {
+      "id": "s06-finale",
+      "type": "finale",
+      "transition": "fade",
+      "dish": "Trứng chiên cà chua",
+      "callout": "Ăn nóng với cơm",
+      "tip": "Mẹo: Thêm chút hành lá và tiêu thơm",
+      "photo": "assets/media/dish-finale.jpg"
+    },
+    {
+      "id": "s07-cta",
+      "type": "cta",
+      "transition": "rise",
+      "action": "Lưu để nấu",
+      "sub": "Thử ngay tối nay nhé!",
+      "outro": true
+    }
+  ]
+}

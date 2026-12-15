@@ -38,7 +38,7 @@ Cửa quảng cáo cho người ngoài. Khách mò vào, đọc, bấm liên h�
 
 Mảng đam mê, không phải kênh kiếm khách. Người ngoài xem được, giống vay.
 
-- `https://studio.kimminso.com` (cổng 4317) và `https://flow.kimminso.com` (cổng 4318), mã ở `sokinl-ai/`.
+- `https://studio.kimminso.com` (cổng 4317), mã ở `sokinl-ai/`. Trang Flow (cổng 4318) đã khai tử 07/11/2026.
 - 40 kiểu video trong `app/kits.mjs`, 16 đang chạy, 24 đang "sắp có" theo mục tiêu 15/11.
 - Không phải nơi chứa dữ liệu khách. Không đọc, không ghi vào RM.
 

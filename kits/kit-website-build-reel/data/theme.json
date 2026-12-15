@@ -1,0 +1,44 @@
+{
+  "title": "Website build reel — trang web tự dựng lên (16:9, music-only)",
+  "defaultLanguage": "vi",
+  "voices": {},
+  "narration": "none",
+  "sceneTypes": ["wbr-hero", "wbr-cards", "wbr-stats", "wbr-cta"],
+  "fonts": [{ "family": "Be Vietnam Pro", "weights": [400, 600, 700, 800] }],
+  "render": { "blackPictureThreshold": 0.995 },
+  "review": {
+    "required": false,
+    "brandBlocklist": ["Facebook", "TikTok", "Zalo", "Shopee", "Lazada"],
+    "risks": [],
+    "checklist": [
+      "Mọi khối chữ nằm trong safe box 16:9 (data/aspect.json).",
+      "Số trên màn hình lấy từ website, không bịa.",
+      "Font/màu/ảnh lấy từ chính website.",
+      "Music-only: không voice, không caption; nhạc −14 LUFS, TP ≤ −1,0 dBFS.",
+      "CTA bấm đúng mốc drop nhạc (CTA_CLICK)."
+    ]
+  },
+  "base": "hyperframes-website-build-reel",
+  "skill_name": "sokinl-kit-website-build-reel",
+  "aspect": "landscape-16x9-universal",
+  "defaultStyle": "wire-blue",
+  "styles": {
+    "wire-blue": {
+      "name": "Wire blue",
+      "for": "giấy kem, khung xương xanh dương, cảm giác bản thiết kế đang lắp",
+      "palette": { "bg": "#f5edd8", "ink": "#1d2740", "surface": "#fbf7ec", "accent": "#b5372a", "wire": "#2f6bff", "hl": "#f0cf5a" }
+    },
+    "night-grid": {
+      "name": "Night grid",
+      "for": "nền than, lưới phát sáng, khung xương cyan cho sản phẩm SaaS/dev",
+      "palette": { "bg": "#0b0f17", "ink": "#e8eefc", "surface": "#141b28", "accent": "#ff4d6d", "wire": "#46e0ff", "hl": "#ffd166" }
+    },
+    "paper-build": {
+      "name": "Paper build",
+      "for": "giấy trắng ngà, mực đen, khung xương đen, không bo góc, kiểu bản vẽ kiến trúc",
+      "palette": { "bg": "#f2eee6", "ink": "#1b1b1f", "surface": "#ffffff", "accent": "#d9542b", "wire": "#1b1b1f", "hl": "#e8c547" }
+    }
+  },
+  "brand": { "name": "SoKinL AI", "colors": { "primary": "#2f6bff", "secondary": "#f5edd8", "accent": "#b5372a" } },
+  "transitionTypes": ["fade", "cut"]
+}

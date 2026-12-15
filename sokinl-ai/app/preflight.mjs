@@ -9,7 +9,7 @@ import path from "node:path";
 import { SKILLS_DIR, KIT_LIST } from "./kits.mjs";
 
 const HOME = os.homedir();
-const AGENTVID = path.join(HOME, ".agentvid");
+const AGENTVID = path.join(HOME, ".sokinl");
 const WORKSPACE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const CMD_ENV_FILE = path.join(WORKSPACE_ROOT, ".agents", "state", "cmdcode.env");
 const DS_MODEL = "deepseek/deepseek-v4.1-flash";
@@ -87,17 +87,17 @@ export async function preflight() {
 
   const py = path.join(AGENTVID, "py", "bin", "python");
   const pyOkRes = existsSync(py) ? await pyOk(py, "import numpy, scipy, PIL; print('ok')") : false;
-  add("pipelinePy", "Python pipeline (numpy/scipy/pillow)", pyOkRes, pyOkRes ? py : "thiếu env ~/.agentvid/py",
-    "python3.12 -m venv ~/.agentvid/py && ~/.agentvid/py/bin/pip install numpy scipy pillow");
+  add("pipelinePy", "Python pipeline (numpy/scipy/pillow)", pyOkRes, pyOkRes ? py : "thiếu env ~/.sokinl/py",
+    "python3.12 -m venv ~/.sokinl/py && ~/.sokinl/py/bin/pip install numpy scipy pillow");
 
   const voicePy = path.join(AGENTVID, "vieneu-env", "bin", "python");
   const voiceOk = existsSync(voicePy) ? await pyOk(voicePy, "import vieneu; print('ok')") : false;
-  add("vieneu", "VieNeu voice (local, free)", voiceOk, voiceOk ? voicePy : "thiếu env ~/.agentvid/vieneu-env",
+  add("vieneu", "VieNeu voice (local, free)", voiceOk, voiceOk ? voicePy : "thiếu env ~/.sokinl/vieneu-env",
     "python <skill>/scripts/setup-vieneu.py --align");
 
   const alignOk = existsSync(voicePy) ? await pyOk(voicePy, "import faster_whisper; print('ok')") : false;
   add("aligner", "Word aligner (faster-whisper)", alignOk, alignOk ? "local recogniser có sẵn" : "chưa cài",
-    "python <skill>/scripts/setup-vieneu.py --align; nếu lỗi PyAV: uv pip install av==15.1.0 --python ~/.agentvid/vieneu-env/bin/python");
+    "python <skill>/scripts/setup-vieneu.py --align; nếu lỗi PyAV: uv pip install av==15.1.0 --python ~/.sokinl/vieneu-env/bin/python");
 
   const cmdKey = readCmdApiKey();
   add(
@@ -209,7 +209,7 @@ export function envFor(kit) {
     env.npm_config_cache = cacheDir;
     env.NPM_CONFIG_CACHE = cacheDir;
   }
-  if (kit?.id === "tech") env.AGENTVID_WHISPER_MODEL = env.AGENTVID_WHISPER_MODEL || "medium";
+  if (kit?.id === "tech") env.SOKINL_WHISPER_MODEL = env.SOKINL_WHISPER_MODEL || "medium";
   env.HF_HUB_DISABLE_SYMLINKS_WARNING = "1";
   return env;
 }

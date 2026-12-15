@@ -78,11 +78,18 @@ export const PATTERNS = [
     actions: ["retry_step", "rescue_zip"],
   },
   {
+    code: "draft_invalid",
+    match: /validate-script\.py|invalid_draft/i,
+    title: "Kịch bản nháp chưa đúng khuôn kit",
+    detail: "Tiêu đề hoặc thời lượng kịch bản vượt giới hạn của kit. Mở phần nâng cao để rút ngắn tiêu đề hoặc bớt cảnh rồi chạy lại.",
+    actions: ["open_advanced"],
+  },
+  {
     code: "gate_failed",
     match: /require-review|gate\s*[ABC]|review fail|review-(script|ui)\.py/i,
     title: "Cổng review chưa đạt — video chưa được duyệt",
     detail: "Script review của kit báo lỗi. Mở phần nâng cao xem review/content-review.md (nội dung) hoặc review/ui-review.md (giao diện); sửa đúng dòng được chỉ rồi chạy lại bước review.",
-    actions: ["open_advanced", "retry_step"],
+    actions: ["open_advanced"],
   },
   {
     code: "llm_down",

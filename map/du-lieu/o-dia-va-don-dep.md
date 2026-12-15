@@ -76,3 +76,8 @@ Mục tiêu ≥40 GB trống. Chưa đạt. Lô B và lô C (xem dưới) chưa 
 - Ghi log `~/cleanup-2026-11-25.log` và `.status`. Chép làm khuôn cho lần dọn sau, đừng chạy lại nguyên bản.
 
 Xem [[cau-truc-ws]] để biết mục nào xoá được.
+
+## 08–09/12: dọn nhóm A + chặn log RC phình
+- Anh duyệt nhóm A (`.agents/runs/disk-dryrun-0812/de-xuat.md`): DSH `disk-apply-a-0812` xoá 4 `remotion/node_modules` cũ + tmp, ~4,4 GB, verify 3/3.
+- `~/Library/Logs/sokinl/claude-rc.log` (cầu Remote Control, launchd ghi O_APPEND) phình ~1 GB/ngày; cắt tay 09/12. Job `com.sokinl.rc-log-trim` (`~/claude-bridge/rc/rc-log-trim.sh`) mỗi giờ cắt khi > 50 MB, giữ 2 MB cuối; sổ `~/Library/Logs/sokinl/rc-log-trim.log`.
+- 14/12/2026: đã đẩy 2 thư mục minimal 01/12 (`long-ghep`, `nang-cao`, 19,5 GB) lên Drive tài khoản longkin93, thư mục backup của `tools/gdrive/backup-client.mjs`, tên `work-0112-1214__*.tar.part-*` (19 phần, đã đối md5/sha256 và tải lại kiểm). Media > 1 MB ở máy đã gỡ (long-ghep 10,5 → 0,1 GB; nang-cao 7,6 → 0,14 GB; 74 771 khung hình jpg/png ≤ 1 MB xoá thêm theo lệnh anh 14/12). Khôi phục theo `_DRIVE-MANIFEST.json` trong từng thư mục: `cat` các phần theo thứ tự `| tar -xf - -C work`.

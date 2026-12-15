@@ -1,0 +1,88 @@
+{
+  "scenes": [
+    {
+      "id": "s01-cover",
+      "type": "cover",
+      "issue": "SỐ 05",
+      "version": "SOKINL AI",
+      "title": "5 KIT",
+      "subtitle": "Một studio!",
+      "at": { "version": "sokinl", "title": "năm", "subtitle": "studio" }
+    },
+    {
+      "id": "s02-workflows",
+      "type": "power",
+      "kicker": "Siêu năng lực #01",
+      "title": "5 kit",
+      "card": {
+        "kind": "list",
+        "items": [
+          { "text": "Nông sản", "at": "nông" },
+          { "text": "Công nghệ", "at": "công" },
+          { "text": "Comic hype", "at": "comic" },
+          { "text": "So sánh lựa chọn", "at": "sánh" },
+          { "text": "Explainer AI", "at": "explainer" }
+        ]
+      }
+    },
+    {
+      "id": "s03-gate",
+      "type": "power",
+      "kicker": "Siêu năng lực #02",
+      "title": "1 video = 1 kit",
+      "card": {
+        "kind": "flow",
+        "nodes": [
+          { "label": "Chọn kit", "sub": "đúng playbook", "at": "chọn" },
+          { "label": "Đúng look", "sub": "không trộn", "at": "look" },
+          { "label": "Đúng nhạc", "sub": "không trộn", "at": "nhạc" }
+        ]
+      }
+    },
+    {
+      "id": "s04-qc",
+      "type": "statement",
+      "text": "HẾT TRỘN!",
+      "sub": "Mỗi video một kit",
+      "at": "trộn"
+    },
+    {
+      "id": "s05-chat",
+      "type": "power",
+      "kicker": "Siêu năng lực #03",
+      "title": "Cổng kiểm soát",
+      "card": {
+        "kind": "stamp",
+        "title": "Reviewer độc lập",
+        "lines": [
+          { "text": "Gate A nội dung", "at": "dựng" },
+          { "text": "Gate B giao diện", "at": "độc" },
+          { "text": "Gate C bản render", "at": "lập" }
+        ],
+        "stamp": "CHẤM XONG!",
+        "at": "chấm"
+      }
+    },
+    {
+      "id": "s06-keys",
+      "type": "power",
+      "kicker": "Siêu năng lực #04",
+      "title": "Đóng gói",
+      "card": {
+        "kind": "list",
+        "items": [
+          { "text": "Master + social", "at": "master" },
+          { "text": "Poster + phụ đề", "at": "poster" },
+          { "text": "QC report + README", "at": "QC" }
+        ]
+      }
+    },
+    {
+      "id": "s07-outro",
+      "type": "outro",
+      "line": "Năm kit, một studio",
+      "continued": "SoKinL AI",
+      "at": { "line": "studio" }
+    }
+  ]
+}

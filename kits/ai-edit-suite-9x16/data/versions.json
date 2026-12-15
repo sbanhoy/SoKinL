@@ -1,0 +1,17 @@
+{
+  "versions": [
+    {
+      "number": 1,
+      "label": "v1",
+      "note": "Bản dựng v1 (Gốc)",
+      "videoPath": "out/master-9x16.mp4",
+      "createdAt": "2026-11-01T05:48:18.508Z",
+      "wordCount": 0,
+      "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/ai-edit-suite-9x16/out/master-9x16.mp4",
+      "sourceSize": 5148415,
+      "sourceMtimeMs": 1793512098507.6094
+    }
+  ],
+  "comments": [],
+  "batches": []
+}

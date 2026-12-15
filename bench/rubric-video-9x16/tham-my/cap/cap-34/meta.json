@@ -1,0 +1,8 @@
+{
+ "topic": "kits/ds-ong-tho-20s",
+ "a": "kits/ds-ong-tho-20s/out/v4/ong-tho-20s-v4.mp4",
+ "b": "kits/ds-ong-tho-20s/out/v3/ong-tho-20s-v3.mp4",
+ "da": 20,
+ "db": 20,
+ "ssim": 0.718
+}

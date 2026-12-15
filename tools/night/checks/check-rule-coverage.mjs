@@ -73,7 +73,9 @@ const ANH_XA = [
   // Bộ kiểm vẫn kiểm từng luật riêng, nên độ phủ không giảm.
   ["Năm luật trung thực", "check-honesty-rules.mjs", "gộp 5 luật: báo cáo thật, kiểm theo rủi ro, không tường thuật, nhận lỗi, không bịa"],
   ["Kinh tế token", "token-log.mjs", "sổ token ghi mỗi run"],
-  ["Task dài chạy bằng script detached", "token-log.mjs", "sổ log do token-log ghi"],
+  // Khoá cũ «Task dài chạy bằng script detached» gãy khi gọn AGENTS.md 04/12 (21ff9a7); token-log
+  // chỉ đếm token, không đo detached. 09/12 thay bằng bộ kiểm riêng đo cầu + verify-status 1 dòng.
+  ["Task dài: **script detached**", "check-task-detached.sh", "cầu run-task chạy nohup, mỗi run xong có verify-status đúng 1 dòng"],
   ["Chat có người", "ctx-meter.sh", "trần 50k/bước: ctx-meter đo mỗi turn"],
   ["Mâu thuẫn: luật workspace", "ctx-meter.sh", "footer context bắt buộc: ctx-meter sinh số, kiểm ở footer"],
   ["Chat mới turn đầu", "ctx-meter.sh", "headless bỏ qua ctx-meter: chính ctx-meter quyết định in hay không"],

@@ -299,7 +299,9 @@ def main():
         target = ADJ.get("%s>%s" % (a["pc"]["id"], b["pc"]["id"]), GAP_END[a["pc"]["end"]])
         hav = 0.0 if a["ce"] else avail_after(gl)
         tav = 0.0 if b["cs"] else avail_before(gr)
-        g = plan_gap(gl, gr, target, hav, tav, allow_br=True)
+        key_ = "%s>%s" % (a["pc"]["id"], b["pc"]["id"])
+        # khe da duoc p1i rut (gap_adjust): khong giu tron hoi tho lam khe vuot dich (C4>C5 15/12: hoi tho day khe len 0,67 s)
+        g = plan_gap(gl, gr, target, hav, tav, allow_br=True, keep_breath=key_ not in ADJ)
         g.update(kind=a["pc"]["end"], target=target, gl=gl, gr=gr, left=a["pc"]["id"], right=b["pc"]["id"], hav=hav, tav=tav)
         seq_gaps.append(g)
     # ---- khoi tao cac "run" nguon lien (doan giu) ----

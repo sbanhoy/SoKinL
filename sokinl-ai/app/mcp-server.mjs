@@ -6,19 +6,19 @@
  * vừa là một MCP Server chuẩn Model Context Protocol (hỗ trợ cả STDIO cho Claude Desktop,
  * Cursor, Codex, Gemini CLI VÀ HTTP JSON-RPC tại `/mcp` & `/api/mcp` trên Web Server)!
  *
- * Cách hoạt động giống 100% FrameJam MCP + Sức mạnh của 40 Bộ Kit SoKinL Studio:
+ * Cách hoạt động giống 100% SoKinL MCP + Sức mạnh của 40 Bộ Kit SoKinL Studio:
  * 1. `studio_list_kits`        : Liệt kê toàn bộ các Kit làm video kèm đối tượng (Casual MXH vs Marketing Pro).
  * 2. `studio_ideate`           : Gợi ý ngay 3 ý tưởng kịch bản + Hook + Playbook + Style từ 0 ý tưởng hoặc 1 chủ đề ngắn.
- * 3. `studio_get_playbook`     : Lấy chi tiết Playbook của từng Kit (hoặc kho FrameJam) theo chuẩn `SKILL.md` + `playbook.json`.
+ * 3. `studio_get_playbook`     : Lấy chi tiết Playbook của từng Kit (hoặc kho SoKinL) theo chuẩn `SKILL.md` + `playbook.json`.
  * 4. `studio_get_style`        : Lấy chi tiết Style thị giác (palette, fonts, easing, rhythm, guide) của từng Kit.
  * 5. `studio_open_picker`      : Mở giao diện chọn Playbook + Style trực quan trên trình duyệt.
  * 6. `studio_create_project`   : [BƯỚC 1 BẮT BUỘC] Nhận thông tin đầu vào (nội dung, ảnh/clip, playbook, style) ->
  *                                Đóng gói thành 1 Project riêng cho người dùng và dựng bản nháp / video v1.
- * 7. `studio_open_framejam`    : Mở cửa sổ FrameJam Editor riêng (`/review/rev_<projectId>`) cho Project đó để người dùng
+ * 7. `studio_open_framejam`    : Mở trình dựng SoKinL AI Editor riêng (`/review/rev_<projectId>`) cho Project đó để người dùng
  *                                ghim điểm (Pin), kéo đoạn giây (Range), sửa chữ (Transcript) & nâng version v2, v3.
- * 8. `studio_get_feedback`     : Đọc toàn bộ nhận xét đã ghim trên cửa sổ FrameJam thành Markdown Prompt chuẩn.
+ * 8. `studio_get_feedback`     : Đọc toàn bộ nhận xét đã ghim trên trình dựng SoKinL AI thành Markdown Prompt chuẩn.
  * 9. `studio_export_user_vault`: Xuất gói dữ liệu Project về máy tính / điện thoại / Cloud riêng và giải phóng Mac mini.
- * 10. `studio_import_user_vault`: Khôi phục gói dữ liệu Project từ máy người dùng lên vùng đệm tạm để edit tiếp trên FrameJam.
+ * 10. `studio_import_user_vault`: Khôi phục gói dữ liệu Project từ máy người dùng lên vùng đệm tạm để edit tiếp trên SoKinL Review.
  */
 
 import readline from "node:readline";
@@ -72,7 +72,7 @@ const LOCAL_BASE_URL = `http://127.0.0.1:${process.env.PORT || 4317}`;
 export const MCP_SERVER_INFO = {
   name: "sokinl-studio-mcp",
   version: "2.0.0",
-  description: "SoKinL Studio — Dual Web App & MCP Video Creation + FrameJam Review Engine (Zero Permanent Server Storage, Mandatory Intake Project Packaging, Per-Kit Playbooks & Styles)",
+  description: "SoKinL Studio — Dual Web App & MCP Video Creation + SoKinL Review Engine (Zero Permanent Server Storage, Mandatory Intake Project Packaging, Per-Kit Playbooks & Styles)",
 };
 
 export const MCP_TOOLS = [
@@ -112,7 +112,7 @@ export const MCP_TOOLS = [
   {
     name: "studio_get_playbook",
     description:
-      "Get a Kit-specific Playbook (or FrameJam Playbook) in 100% FrameJam-compatible schema (SKILL.md, bring, get, steps, qualityBar, featuredStyles).",
+      "Get a Kit-specific Playbook (or SoKinL Playbook) in 100% SoKinL AI-compatible schema (SKILL.md, bring, get, steps, qualityBar, featuredStyles).",
     inputSchema: {
       type: "object",
       properties: {
@@ -131,7 +131,7 @@ export const MCP_TOOLS = [
   {
     name: "studio_get_style",
     description:
-      "Get a Kit-specific Visual Style (or FrameJam Style) with full palette hex codes, typography, easing, transitions, rhythm, and visual guide.",
+      "Get a Kit-specific Visual Style (or SoKinL Style) with full palette hex codes, typography, easing, transitions, rhythm, and visual guide.",
     inputSchema: {
       type: "object",
       properties: {
@@ -160,7 +160,7 @@ export const MCP_TOOLS = [
   {
     name: "studio_create_project",
     description:
-      "[MANDATORY STEP 1 FOR ALL USERS & KITS] Package the user's first-time input (video topic/prompt, playbookId, styleId, product info, optional media) into a dedicated, isolated FrameJam-compatible Project and generate the initial draft.",
+      "[MANDATORY STEP 1 FOR ALL USERS & KITS] Package the user's first-time input (video topic/prompt, playbookId, styleId, product info, optional media) into a dedicated, isolated SoKinL AI-compatible Project and generate the initial draft.",
     inputSchema: {
       type: "object",
       properties: {
@@ -183,7 +183,7 @@ export const MCP_TOOLS = [
         personaMode: {
           type: "string",
           enum: ["casual", "marketer", "both"],
-          description: "User persona: 'casual' (quick social post) or 'marketer' (deep FrameJam editing)",
+          description: "User persona: 'casual' (quick social post) or 'marketer' (deep SoKinL editing)",
         },
         product: {
           type: "object",
@@ -196,7 +196,7 @@ export const MCP_TOOLS = [
   {
     name: "studio_open_framejam",
     description:
-      "Open the dedicated FrameJam Editor Window (/review/rev_<projectId>) for an existing packaged Project so the user can pin coordinates, select timeline ranges, edit word-by-word transcript, modify scenes, and render v2/v3.",
+      "Open the dedicated SoKinL AI Editor Window (/review/rev_<projectId>) for an existing packaged Project so the user can pin coordinates, select timeline ranges, edit word-by-word transcript, modify scenes, and render v2/v3.",
     inputSchema: {
       type: "object",
       properties: {
@@ -216,7 +216,7 @@ export const MCP_TOOLS = [
   {
     name: "studio_get_feedback",
     description:
-      "Read all timestamped, pinned, range, and transcript feedback from the project's FrameJam review window as a structured Markdown prompt + JSON comments list.",
+      "Read all timestamped, pinned, range, and transcript feedback from the project's SoKinL Review window as a structured Markdown prompt + JSON comments list.",
     inputSchema: {
       type: "object",
       properties: {
@@ -250,7 +250,7 @@ export const MCP_TOOLS = [
   {
     name: "studio_import_user_vault",
     description:
-      "Re-hydrate a user's local/cloud project snapshot back into the ephemeral workspace so they can resume editing in the FrameJam window or render a new version.",
+      "Re-hydrate a user's local/cloud project snapshot back into the ephemeral workspace so they can resume editing in the SoKinL Review window or render a new version.",
     inputSchema: {
       type: "object",
       properties: {
@@ -291,7 +291,7 @@ export async function executeStudioMcpTool(name, args = {}) {
       return {
         totalKits: kits.length,
         storagePolicy: "client-owned-zero-macmini-retention",
-        mandatoryStep1: "Every kit requires at least 1 intake submission via studio_create_project (or web composer) to package a dedicated project before opening FrameJam.",
+        mandatoryStep1: "Every kit requires at least 1 intake submission via studio_create_project (or web composer) to package a dedicated project before opening SoKinL Review.",
         kits,
       };
     }
@@ -398,9 +398,24 @@ export async function executeStudioMcpTool(name, args = {}) {
         await adaptKitTemplateDraft(dir, kitId, prompt, args.product || null);
       } catch {}
 
-      const sbRes = openStoryboardInFramejam(dir);
-      const vidRes = openVideoInFramejam(dir, { label: "v1 (Khởi tạo từ Studio)" });
-      const reviewId = vidRes.videoReviewId || sbRes.storyboardReviewId || `rev_${projectId}`;
+      // QC-1000 TC-0137: project mới chưa có snapshots/ hoặc chưa có bản dựng thì bỏ qua
+      // có kiểm soát, KHÔNG ném lỗi làm hỏng cả lệnh tạo project. reviewId vẫn rơi về
+      // nhánh dự phòng `rev_<projectId>` như trước.
+      let sbRes = null;
+      let storyboardPending = false;
+      try {
+        sbRes = openStoryboardInFramejam(dir);
+      } catch {
+        storyboardPending = true;
+      }
+      let vidRes = null;
+      let videoPending = false;
+      try {
+        vidRes = openVideoInFramejam(dir, { label: "v1 (Khởi tạo từ Studio)" });
+      } catch {
+        videoPending = true;
+      }
+      const reviewId = vidRes?.videoReviewId || sbRes?.storyboardReviewId || `rev_${projectId}`;
 
       return {
         ok: true,
@@ -410,12 +425,14 @@ export async function executeStudioMcpTool(name, args = {}) {
         playbookId,
         styleId,
         reviewId,
+        storyboardPending,
+        videoPending,
         framejamWindowUrl: `${STUDIO_BASE_URL}/review/${reviewId}`,
         localFramejamWindowUrl: `${LOCAL_BASE_URL}/review/${reviewId}`,
         studioWorkspaceUrl: `${STUDIO_BASE_URL}/?type=${encodeURIComponent(kitId)}&project=${encodeURIComponent(projectId)}`,
         vaultExportEndpoint: `/api/vault/snapshot/${projectId}`,
         zipExportEndpoint: `/api/vault/export/${projectId}.zip`,
-        message: `Đã đóng gói thành công Project riêng «${projectId}» theo đúng chuẩn FrameJam! Bạn có thể dựng/xem ngay bản v1 hoặc mở cửa sổ FrameJam tại /review/${reviewId} để chỉnh sửa chuyên sâu.`,
+        message: `Đã đóng gói thành công Project riêng «${projectId}» theo đúng chuẩn SoKinL AI! Bạn có thể dựng/xem ngay bản v1 hoặc mở trình dựng SoKinL AI tại /review/${reviewId} để chỉnh sửa chuyên sâu.`,
       };
     }
 
@@ -423,7 +440,20 @@ export async function executeStudioMcpTool(name, args = {}) {
       const projectId = String(args.projectId || "").trim();
       const dir = safeProjectDir(projectId);
       const mode = args.mode === "storyboard" ? "storyboard" : "video";
-      const res = mode === "storyboard" ? openStoryboardInFramejam(dir) : openVideoInFramejam(dir);
+      let res;
+      try {
+        // QC-1000 TC-0178: project chưa có bản dựng / snapshots thật thì báo lỗi có kiểm soát
+        // (không tự sinh bản nháp trong luồng MCP) và thông điệp không mang đường dẫn tuyệt đối.
+        res = mode === "storyboard"
+          ? openStoryboardInFramejam(dir)
+          : openVideoInFramejam(dir, { allowDraft: false });
+      } catch (err) {
+        const message = String(err?.message || err).replace(
+          /\/(?:Users|home|private|Applications|Volumes|opt|srv)\/[^\s"')]*/g,
+          "[đường dẫn máy chủ]"
+        );
+        throw new Error(message);
+      }
       const reviewId = mode === "storyboard" ? res.storyboardReviewId : res.videoReviewId;
       return {
         ok: true,
@@ -474,7 +504,7 @@ export async function executeStudioMcpTool(name, args = {}) {
       return {
         ...restored,
         framejamWindowUrl: `${STUDIO_BASE_URL}/review/rev_${restored.projectId}`,
-        message: "Đã khôi phục Project từ thiết bị của bạn vào vùng nhớ tạm để chỉnh sửa trên cửa sổ FrameJam.",
+        message: "Đã khôi phục Project từ thiết bị của bạn vào vùng nhớ tạm để chỉnh sửa trên trình dựng SoKinL AI.",
       };
     }
 
@@ -488,6 +518,14 @@ export async function executeStudioMcpTool(name, args = {}) {
  */
 export async function handleMcpJsonRpc(requestObj) {
   const { jsonrpc = "2.0", id, method, params = {} } = requestObj || {};
+  // QC-1000 TC-0171: thiếu `method` là Invalid Request, không phải Method not found (-32601).
+  if (typeof method !== "string" || !method.trim()) {
+    return {
+      jsonrpc,
+      id: id ?? null,
+      error: { code: -32600, message: "Invalid Request: thiếu `method`" },
+    };
+  }
   try {
     if (method === "initialize") {
       return {

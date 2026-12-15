@@ -1,0 +1,28 @@
+{
+  "versions": [
+    {
+      "number": 1,
+      "label": "v1",
+      "note": "Bản dựng v1 (Gốc)",
+      "videoPath": "out/master-9x16.mp4",
+      "createdAt": "2026-10-22T13:20:40.401Z",
+      "wordCount": 0,
+      "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/so-sanh-suc-manh-giua-gemini/out/master-9x16.mp4",
+      "sourceSize": 4637563,
+      "sourceMtimeMs": 1792675240400.952
+    },
+    {
+      "number": 2,
+      "label": "v2",
+      "note": "Bản dựng v2",
+      "videoPath": "out/master-9x16-social.mp4",
+      "createdAt": "2026-10-22T13:20:40.407Z",
+      "wordCount": 0,
+      "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/so-sanh-suc-manh-giua-gemini/out/master-9x16-social.mp4",
+      "sourceSize": 4358150,
+      "sourceMtimeMs": 1792675240407.4265
+    }
+  ],
+  "comments": [],
+  "batches": []
+}

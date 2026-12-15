@@ -1,0 +1,93 @@
+{
+  "skill_name": "sokinl-food-recipe-9x16",
+  "title": "Food recipe: món ăn 30 giây (9:16, 7 cảnh, ảnh món thành phẩm + 3 bước có định lượng)",
+  "aspect": "portrait-9x16-universal",
+  "defaultLanguage": "vi",
+  "defaultStyle": "bep-sang",
+  "styleTokens": {
+    "--bg": "palette.bg",
+    "--ink": "palette.ink",
+    "--accent": "palette.accent",
+    "--accent2": "palette.accent2",
+    "--mute": "palette.mute",
+    "--red": "palette.bad",
+    "--card": "palette.card",
+    "--card-line": "palette.cardLine",
+    "--sans": "fonts.body",
+    "--mono": "fonts.mono"
+  },
+  "styles": {
+    "bep-sang": {
+      "title": "Bếp sáng",
+      "for": "công thức nấu ăn nhanh, nền kem ấm, chữ ink đậm, điểm nhấn ớt đỏ, 3 bước rõ ràng",
+      "music": "calm lo-fi synth bed (synth, no key), no hard drop"
+    }
+  },
+  "brand": {
+    "name": "Bếp 30 Giây"
+  },
+  "voiceProfile": "explainer",
+  "voices": {
+    "vi": {
+      "engine": "vieneu",
+      "voice": "Hải Đăng",
+      "tempo": 1.12
+    },
+    "en": {
+      "engine": "gemini",
+      "voice": "Puck",
+      "model": "gemini-3.8-flash-tts",
+      "tempo": 1.0
+    }
+  },
+  "fonts": [
+    {
+      "family": "Be Vietnam Pro",
+      "weights": [
+        400,
+        600,
+        700,
+        800
+      ]
+    }
+  ],
+  "sceneTypes": [
+    "hero",
+    "meta",
+    "step1",
+    "step2",
+    "step3",
+    "finale",
+    "cta"
+  ],
+  "review": {
+    "brandBlocklist": [
+      "Facebook",
+      "TikTok",
+      "Zalo",
+      "Shopee",
+      "Lazada"
+    ],
+    "risks": [
+      {
+        "pattern": "(?<!\\w)(?:chữa bệnh|trị bệnh|thay thế thuốc|giảm cân|giảm mỡ|thải độc|detox|bổ máu|bổ não|phòng ung thư|100% an toàn)(?!\\w)",
+        "note": "claim cấm Gate A trong kit ẩm thực"
+      },
+      {
+        "pattern": "^(?:một ít|vừa đủ|chút|xíu)$",
+        "note": "định lượng mơ hồ bị cấm: phải có số + đơn vị"
+      }
+    ],
+    "checklist": [
+      "Ảnh món thành phẩm full-bleed hiển thị ngay frame 0.",
+      "Đúng 7 cảnh: hero -> meta -> step1 -> step2 -> step3 -> finale -> cta.",
+      "Mỗi bước có định lượng (số + đơn vị) và thời gian thực hiện rõ ràng.",
+      "Không chứa claim y tế, giảm cân, thải độc theo Gate A."
+    ]
+  },
+  "transitionTypes": [
+    "none",
+    "rise",
+    "fade"
+  ]
+}

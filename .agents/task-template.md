@@ -15,6 +15,7 @@ resource=normal
 depends_on=
 # subagents: yes = cho worker chia subagent song song khi task lớn (tối đa 4; run-task.sh chỉ nhận đúng chữ yes); no = 1 agent
 subagents=no
+superpowers=off
 # constitution: đường dẫn hiến pháp dự án + điều nào ràng buộc task này (vd .agents/state/CONSTITUTION-sokinl.md#II,III)
 # để trống nếu dự án chưa có; task phải ghi kết quả kiểm từng điều vào báo cáo
 constitution=
@@ -66,6 +67,7 @@ qc=node tools/kit-gate/qc-kit.mjs duong/dan/out/master-9x16.mp4 --kit <kit_id> -
 - Thời gian tối đa: `timeout_min` phút.
 - Cỡ lô: mỗi task ≤ 5–10 video hoặc ≤ 15 ảnh/tờ khung; to hơn thì tách nhiều task (GEM-06: #7, #11 hết giờ vì quá to).
 - Tách lập kế hoạch khỏi dựng/render: task lập plan ghi file plan, task sau mới dựng + render theo plan đó.
+- Chỉ làm đúng các bước trong phiếu: cần bước mới (ổn định hình, zoom, lọc màu…) thì dừng và ghi vào RESULT, không tự thêm. Không chỉnh tay dữ liệu đầu vào của bộ kiểm (transcript, mốc) để cổng xanh (fail2 vid1214-p1-cat-v2, 15/12).
 
 ## Gợi ý kỹ thuật (worker được tự do hơn)
 - Tra cứu thêm tool trong pipeline bằng: `node tools/tool-registry/registry.mjs list` hoặc `plan "<ý định>"`.

@@ -129,7 +129,7 @@ python3 video-kit-vn/studio/capcut.py --edl out/myvid/edl.json --video out/myvid
 | Hiện tượng / Lỗi | Nguyên nhân | Cách khắc phục |
 |---|---|---|
 | `Lỗi khi tổng hợp giọng đọc (TTS)` | Thiếu môi trường VieNeu hoặc tên giọng không hợp lệ | Kiểm tra `tts-vi.sh`, dùng giọng mặc định `Hải Đăng` hoặc thêm `--voice "Mai Anh"`. |
-| `Render claim lock already held` | Phiên render trước đó bị ngắt đột ngột chưa nhả lock | Chạy lệnh xoá lock: `rmdir agentvid-kits-2026-10/.claims/render 2>/dev/null` rồi chạy lại. |
+| `Render claim lock already held` | Phiên render trước đó bị ngắt đột ngột chưa nhả lock | Chạy lệnh xoá lock: `rmdir .claims/render 2>/dev/null` rồi chạy lại. |
 | `Playwright không tìm thấy Chrome headless` | Đường dẫn `chrome-headless-shell` bị di chuyển | Kiểm tra file nhị phân tại `~/Library/Caches/ms-playwright/` hoặc cài lại với `playwright install chromium`. |
 | `CapCut mở dự án bị báo thiếu media` | File media ở đường dẫn tạm thời | Bộ xuất `capcut.py` tự động ghi đường dẫn tuyệt đối hoặc sao chép vào `capcut/Resources/`. |
 

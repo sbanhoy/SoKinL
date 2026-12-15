@@ -1,6 +1,6 @@
 /* SoKinL Studio — service worker: network-first cho HTML, cache-first cho asset.
    Asset có ?v=<hash> nên cache vĩnh viễn là an toàn; HTML luôn lấy mạng để sửa là thấy ngay. */
-const CACHE = "sokinl-shell-v1";
+const CACHE = "sokinl-shell-v11";
 
 self.addEventListener("install", () => self.skipWaiting());
 

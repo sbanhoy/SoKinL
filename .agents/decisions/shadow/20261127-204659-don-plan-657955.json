@@ -1,0 +1,44 @@
+{
+  "id": "20261127-204659-don-plan-657955",
+  "loai": "don-plan",
+  "tieu_de": "Plan bỏ dở: Kit GIF Preview Implementation Plan",
+  "boi_canh": "docs/superpowers/plans/2026-11-02-kit-gif-preview.md · 11 ô chưa xong / 0 ô đã xong · đổi lần cuối 2026-11-03 (24 ngày) · mục tiêu: Thay ảnh bìa tĩnh của 13 kit có video mẫu bằng GIF động ngay trên trang chủ studio, nhẹ và đúng hành vi hover/autoplay anh Long đã chọn.",
+  "options": [
+    "dong",
+    "noi-M1208-TAP1",
+    "noi-M1208-O40",
+    "noi-M1208-DRIVE",
+    "noi-M1208-NHANAI",
+    "noi-M1208-TREND",
+    "noi-M1208-LONG16",
+    "noi-M2412-NIGHT10",
+    "noi-M2412-4X4",
+    "noi-M-NEN",
+    "hoan",
+    "chuyen-anh"
+  ],
+  "mac_dinh": "hoan",
+  "risk": "R2",
+  "risk_khai": null,
+  "tham_so": {
+    "plan": "2026-11-02-kit-gif-preview"
+  },
+  "chon_dsh": null,
+  "nguoi_tao": "tick",
+  "muc_tieu_cha": null,
+  "bang_chung": [
+    "docs/superpowers/plans/2026-11-02-kit-gif-preview.md"
+  ],
+  "tao_luc": "2026-11-27T13:46:59.753Z",
+  "shadow": {
+    "chon": "chuyen-anh",
+    "tu_tin": "trung-binh",
+    "ly_do": "Chưa xong ô nào (0/11), không rõ thuộc mốc nào. Quyết đóng hay nối là việc của chủ dự án.",
+    "nguoi_quyet": "team",
+    "at": "2026-11-27T14:07:00.000Z",
+    "luot": "2100",
+    "hop_le": true,
+    "loi": [],
+    "le_ra": "chuyen-anh"
+  }
+}

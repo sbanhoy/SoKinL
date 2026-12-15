@@ -1,0 +1,8 @@
+{
+ "topic": "kits/ds-flow-saigon",
+ "a": "kits/ds-flow-saigon/out/cai-no/cai-no-v1.mp4",
+ "b": "kits/ds-flow-saigon/out/cai-no-v2/cai-no-v1-chan-van.mp4",
+ "da": 30,
+ "db": 30.1,
+ "ssim": 0.496
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!--
+  sokinl-kids-story-9x16 composition: Kể chuyện thiếu nhi 60-180 s (1080x1920, portrait-9x16-universal).
+  Đúng 7 cảnh chuẩn: hook-character -> problem -> beat-1 -> beat-2 -> beat-3 -> refrain -> moral (+ credit).
+  Look storybook-pastel (nền giấy kem ấm #FFFDF5, khối hình học + mắt chấm, typography tròn, góc bo lớn).
+-->
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width={{WIDTH}}, height={{HEIGHT}}">
+    <title>Kids Story 9x16</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="styles/{{STYLE}}.css">
+    <link rel="stylesheet" href="tb-base.css">
+    <link rel="stylesheet" href="tb-scenes.css">
+    <link rel="stylesheet" href="kids-scenes.css">
+  </head>
+  <body class="style-{{STYLE}}">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="60" data-width="{{WIDTH}}" data-height="{{HEIGHT}}" data-style="{{STYLE}}" style="width: {{WIDTH}}px; height: {{HEIGHT}}px">
+      <div id="stage-bg" class="layer"><div id="glow" data-layout-allow-overflow></div></div>
+      <div id="stage" class="layer"></div>
+      <div id="mascot" class="layer"></div>
+      <div id="hdr" class="layer"></div>
+      <div id="wordmark" data-brand="name">Vườn Cổ Tích</div>
+      <div id="captions" class="layer"></div>
+      <div id="fade" class="layer"></div>
+      <audio id="mix" src="assets/audio/mix.m4a" data-start="0" data-duration="60" data-track-index="10" data-volume="1"></audio>
+    </div>
+
+    <script>/*TIMING:BEGIN*/window.TIMING=null;/*TIMING:END*/</script>
+    <script>/*BRAND:BEGIN*/window.BRAND=null;/*BRAND:END*/</script>
+    <script>/*STORYBOARD:BEGIN*/window.STORYBOARD=null;/*STORYBOARD:END*/</script>
+    <script src="runtime/motion-runtime.js"></script>
+    <script src="runtime/brand-signature.js"></script>
+    <script src="runtime/scene-registry.js"></script>
+    <script src="scenes/tb-calc.js"></script>
+    <script src="scenes/tb-dom.js"></script>
+    <script src="scenes/tb-brand-logo.js"></script>
+    <script src="scenes/tb-captions.js"></script>
+    <script src="scenes/tb-scene-title-stat-outro.js"></script>
+    <script src="scenes/tb-scene-tree-stack.js"></script>
+    <script src="scenes/tb-scene-compare-bars.js"></script>
+    <script src="scenes/tb-scene-flow-code.js"></script>
+    <script src="scenes/tb-scene-media.js"></script>
+    <script src="scenes/tb-scene-segments.js"></script>
+    <script src="scenes/tb-mascot.js"></script>
+    <script src="scenes/kids-scenes.js"></script>
+    <script src="scenes/tb-main.js"></script>
+    <script>
+      (() => {
+        document.documentElement.lang = window.TIMING.language || "vi";
+        const kit = MotionKit.create(window.TIMING);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = kit.tl; // explicit registration: hyperframes lint checks this file
+        TB.build(kit);
+      })();
+    </script>
+  </body>
+</html>

@@ -520,7 +520,7 @@ em { font-style: normal; color: inherit; }
   text-align: center;
   color: var(--ink);
 }
-.cw { color: rgb(var(--ink-rgb, 34 28 20) / 0.62); }
+.cw { color: rgb(var(--ink-rgb, 34 28 20) / 0.78); }
 .cw[data-s="on"] {
   color: var(--accent);
   text-decoration: underline;

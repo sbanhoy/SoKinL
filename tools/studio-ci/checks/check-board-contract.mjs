@@ -4,8 +4,8 @@
 // Ca thật 14/11: tech ra bảng gần rỗng (tiêu đề "Chi tiết", 1 dòng mỗi khung; bước flow cảnh 2 lấy chữ của cảnh 3);
 // option-compare tên phương án là chữ màn hình ("MIỄN PHÍ, DỄ LÀM QUE"), chip nào cũng "ĐÁNG THỬ",
 // lời đọc "Ba lựa chọn" mà bảng "4 CÁCH"; tech "1024-QAM" ngắt dòng sau gạch nối.
-// Khuôn kit: ~/.claude/skills/agentvid-motion-tech-brief-9x16/references/storyboard-reference.md,
-//            ~/.claude/skills/agentvid-motion-option-compare-basic-9x16/references/storyboard-reference.md
+// Khuôn kit: ~/.claude/skills/sokinl-motion-tech-brief-9x16/references/storyboard-reference.md,
+//            ~/.claude/skills/sokinl-motion-option-compare-basic-9x16/references/storyboard-reference.md
 //   node tools/studio-ci/checks/check-board-contract.mjs          (không gọi mạng)
 //   node tools/studio-ci/checks/check-board-contract.mjs --live   (+ viết kịch bản thật 4 ca)
 //   node tools/studio-ci/checks/check-board-contract.mjs --only=prompt,count,tech   (chấm từng phần)

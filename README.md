@@ -2,6 +2,8 @@
 
 > Xưởng sản xuất nội dung video ngắn **9:16** tự động hóa theo mô hình **Local-first** trên macOS — biến mọi đầu vào thành video hoàn chỉnh, đạt kiểm định chất lượng và sẵn sàng đăng.
 >
+> 🎬 **Dùng thử ngay trên web: [SoKinL Studio — studio.kimminso.com](https://studio.kimminso.com/)** (dựng video từ một câu mô tả, miễn phí) · Trang giới thiệu: [sbanhoy.github.io/SoKinL](https://sbanhoy.github.io/SoKinL/)
+>
 > *A one-person, local-first studio on macOS that turns briefs and talking-head footage into QC-checked vertical (9:16) short videos in Vietnamese, run by a team of AI agents.*
 
 ---

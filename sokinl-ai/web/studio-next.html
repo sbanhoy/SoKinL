@@ -29,6 +29,17 @@
 <link rel="stylesheet" href="apple-create.css?v=e5321a6e" />
 <link rel="stylesheet" href="sokinl-clone.css?v=888a97ca" />
 <link rel="stylesheet" href="studio-next.css?v=f6e9de12" />
+<style>
+.hdr-gh{gap:6px}
+.hdr-gh svg{flex:0 0 auto}
+@media (max-width:480px){.hdr-gh{padding:0 8px}.hdr-gh .gh-txt{display:none}}
+.site-foot{margin-top:0;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+.foot-btn{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 13px;border-radius:999px;font-family:inherit;font-size:12.5px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .18s ease,border-color .18s ease,color .18s ease}
+.foot-btn.gh{background:var(--ink);color:var(--surface);border:1px solid var(--ink)}
+.foot-btn.alt{background:var(--surface);color:var(--ink2);border:1px solid var(--line)}
+@media (hover:hover) and (pointer:fine){.foot-btn.gh:hover{opacity:.88}.foot-btn.alt:hover{border-color:var(--accent2);color:var(--ink)}}
+.foot-btn:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+</style>
 </head>
 <body data-type="english-learning">
 <div class="frame">
@@ -43,16 +54,16 @@
     <nav class="hdr-links" aria-label="Lối tắt">
       <a class="hdr-link" href="/advanced.html">Video của tôi</a>
       <a class="hdr-link" href="/studio-next.html" id="hdrKits">Kiểu video</a>
+      <a class="hdr-link hdr-gh" href="https://github.com/sbanhoy/SoKinL" aria-label="Mã nguồn SoKinL trên GitHub"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="gh-txt">GitHub</span></a>
     </nav>
     <div class="hdr-group" id="hdrSlot"></div>
   </header>
   <main id="main">
     <div class="wrap" id="view"></div>
   </main>
-  <footer style="margin-top:24px;padding:14px 16px 24px;border-top:1px solid var(--line,rgba(0,0,0,.08));text-align:center;font-family:inherit;font-size:12px;line-height:1.6;color:var(--muted,#63636a);">
-    <a href="https://github.com/sbanhoy/SoKinL" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">Mã nguồn mở trên GitHub</a>
-    <span aria-hidden="true"> · </span>
-    <a href="https://sbanhoy.github.io/SoKinL/" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">Giới thiệu SoKinL</a>
+  <footer class="site-foot">
+    <a class="foot-btn gh" href="https://github.com/sbanhoy/SoKinL"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Mã nguồn mở trên GitHub</span></a>
+    <a class="foot-btn alt" href="https://sbanhoy.github.io/SoKinL/">Giới thiệu SoKinL</a>
   </footer>
 </div>
 

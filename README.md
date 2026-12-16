@@ -30,9 +30,9 @@
 Gõ một câu mô tả, chọn kiểu video, nhận MP4 dọc 9:16. Miễn phí, không cần tài khoản: **[studio.kimminso.com](https://studio.kimminso.com/)**
 
 <p align="center">
-  <img src="docs/readme/studio-desktop.jpg" alt="SoKinL Studio trên máy tính" width="68%">
+  <img src="docs/readme/studio-desktop-1612.jpg" alt="SoKinL Studio trên máy tính" width="68%">
   &nbsp;
-  <img src="docs/readme/studio-mobile.jpg" alt="SoKinL Studio trên điện thoại" width="22%">
+  <img src="docs/readme/studio-mobile-1612.jpg" alt="SoKinL Studio trên điện thoại" width="22%">
 </p>
 
 ---

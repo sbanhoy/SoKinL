@@ -105,8 +105,12 @@ python3 tools/map-lint.py map
 
 ---
 
-## Giấy phép
+## Giấy phép và đóng góp
 
-Mã nguồn và tài liệu trong repo phát hành theo **[CC BY-NC 4.0](LICENSE)**: được xem, chia sẻ, chỉnh sửa khi **ghi tên SoKinL** và **không dùng vào mục đích thương mại**. Font, nhạc, ảnh, clip của bên thứ ba giữ giấy phép riêng của chúng.
+Phát hành theo **[CC BY-NC 4.0](LICENSE)**:
 
-Muốn dùng thương mại: liên hệ chủ repo qua GitHub [@sbanhoy](https://github.com/sbanhoy).
+- **Dùng phi thương mại:** tự do, chỉ cần **ghi nguồn** "SoKinL – https://github.com/sbanhoy/SoKinL".
+- **Dùng thương mại:** **xin phép** chủ repo trước, qua GitHub [@sbanhoy](https://github.com/sbanhoy).
+- Font, nhạc, ảnh, clip của bên thứ ba giữ giấy phép riêng của chúng.
+
+Muốn báo lỗi, góp ý hay gửi sửa đổi: đọc **[hướng dẫn đóng góp](docs/CONTRIBUTING.md)**.

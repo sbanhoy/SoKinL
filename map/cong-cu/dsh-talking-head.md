@@ -1,6 +1,6 @@
 ---
 loai: cong-cu
-cap_nhat: 2026-12-08
+cap_nhat: 2026-12-16
 nguon: lời anh Long 01/12/2026; E:\AI\Claude\jobs\ (status.md từng việc); HANDOFF.md của skill (vùng §16); hop-viec\; đối chiếu 08/12 với SKILL.md P3 bước 4, render/p3l2_render.sh, checks/check-d1.sh, skill_knowledge/17 hieu ung B-roll.md, AGENTS.md §0.1/§16
 chu_so_huu: claude-pc-pro
 ---
@@ -11,6 +11,10 @@ chu_so_huu: claude-pc-pro
 - Ba việc dưới đây **không phải ba sản phẩm rời**. Tất cả sẽ về một skill: `dsh-talking-head` (thư mục `skills/minimal-talking-head/`; ai được ghi: xem §16, DSH CẤM).
 - Đích: skill đủ rõ để model rẻ làm được phần máy; phần gu (chọn lời, thiết kế cảnh, soi duyệt) vẫn do model mạnh.
 - Minimal là xương sống. Học thêm là lồng ghép vào, không phải chọn một bỏ một.
+
+## Cập nhật 16/12/2026: nhánh minimal nâng cao đã vào skill
+- Gọi bằng `/minimal-talking-head` (tên khác của `dsh-talking-head`, file `skills/minimal-talking-head/alias/minimal-talking-head/SKILL.md`, link `~/.claude/skills/minimal-talking-head`).
+- Luật: `skill_knowledge/luat-phong-cach-minimal-nang-cao.md` (sổ 10 video). Học thêm video mẫu: `skill_knowledge/minimal-nang-cao-hoc-them.md`.
 
 ## Sơ đồ
 

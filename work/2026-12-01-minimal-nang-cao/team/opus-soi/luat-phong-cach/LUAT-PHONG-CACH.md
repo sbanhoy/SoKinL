@@ -1,4 +1,38 @@
-# Luật phong cách minimal nâng cao, theo nhóm cảnh (Opus, 08/12/2026, bản nháp 1)
+> **16/12/2026: bản chính đã chuyển vào `skills/minimal-talking-head/skill_knowledge/luat-phong-cach-minimal-nang-cao.md`.** File này đông lại; sửa ở skill.
+
+# Luật phong cách minimal nâng cao, theo nhóm cảnh (Opus; bản 2 16/12/2026, bản 1 08/12)
+
+## Bản 2 (16/12/2026): số đo sổ 10 video — THẮNG bản 1 ở dưới khi mâu thuẫn
+Nguồn: `vong2/so-phu.json` 10 video, 322 cảnh (DecF6d, DfFVwj, DfXtF3, yt_5QZq, yt_N_Hq, yt_8jss, yt_fIwe, yt_ktwK, yt_l8ek, yt_poQO). Loại cảnh: DSH theo hướng dẫn 3.5.x + Opus soi cảnh có cờ; độ đúng đo trên đáp án Opus: 32/33 (l8ek). Số đo màu/vị trí/font: `l1/canh.json` (đo máy). Mức tin như bản 1.
+
+**Nhịp toàn video (phép thử: đo `canh.json` bản dựng)**
+- Cảnh trung bình **1,2–2,2 s** (9/10 video); trung vị 1,0–1,8 s. Ngoại lệ yt_ktwK (7,5 s/cảnh, 82 % người nói) = video gần như chỉ người nói, **không** dùng làm mẫu nhịp.
+- Kiểu có người nói (8/10 video): `a-roll-chu` **44–61 %** thời lượng (bản 1 ghi ≈ 50 %). Kiểu giọng kể không lộ mặt (DecF6d, DfFVwj) như bản 1.
+- Không quá 3 cảnh cùng loại liền nhau (9/10 video; ngoại lệ mở đầu yt_5QZq B×8).
+- **Chuỗi b-roll dựng nhanh** (≥ 3 mảnh < 0,6 s, mỗi mảnh hình khác hẳn): 3/10 video (8jss 3 mảnh, l8ek 6, poQO 19) → thủ pháp thật, mức tin vừa. Dùng **≤ 1 chuỗi/video**, đặt lúc lời dồn/liệt kê (l8ek 58,9–61,5 s "think about things that might be kind of uncomfortable"); cụm chữ giữ nguyên qua các mảnh.
+- **Cắt góc máy trên cùng người nói** (rộng ↔ cận) giữa đoạn a-roll dài: l8ek 4 lần (Opus soi, 1 video → mỏng). Gợi ý khi a-roll > 3 s liền.
+- Tranh vẽ **mở và đóng** video: l8ek (Van Gogh mở 0–1 s, Stańczyk đóng 69–72,6 s) (1 video → mỏng).
+
+**Bảng nhóm (số cảnh / số video · dài trung bình · mức tin · điều chỉnh so với bản 1)**
+| nhóm | cảnh/video | tb (trung vị) s | mức tin | ghi chú bản 2 |
+|---|---|---|---|---|
+| a-roll-chu | 85/9 | 2,69 (1,97) | chắc | chữ tâm dọc **~64 %** (ngực); font sans-thường/sans-đậm (135/164 cụm), serif-nghiêng điểm xuyết; từ khoá ÷ chữ phụ **≈ 2,2** |
+| broll-chu | 132/10 | 1,18 (1,09) | chắc | chữ giữa khung (~50 %); sans-đậm/thường |
+| tranh-chu | 21/5 | 1,23 (1,08) | **chắc** (bản 1: chưa đủ mẫu) | chữ giữa khung; sans-mảnh hoặc serif-nghiêng (24/35); tỉ lệ ≈ 2,3; tranh giữ màu gốc |
+| chu-thuan | 32/9 | 1,65 (1,50) | chắc | nền trắng `#FFFFFF`/`#FBF9FC` hoặc xanh `#136BFA`; sans-đậm; tỉ lệ ≈ 2,5; **ảnh chụp trang tài liệu không mép = chu-thuan** (3.5.1) |
+| minh-hoa-giua | 26/6 | 2,40 (2,38) | chắc | chữ tâm dọc ~37 % (trên hình) |
+| vat-chu | 11/5 | 1,91 (1,66) | **chắc** (bản 1: vừa) | dấu hiệu = thẻ/ảnh có mép trên nền trơn; chồng ảnh có mép xoay lật cũng là vat-chu (poQO c3) |
+| duong-chu | 6/4 | 2,39 (2,09) | vừa | như bản 1 |
+| cau-trich | 4/3 | 1,82 | vừa | như bản 1; bắt buộc thấy 2 ngoặc kép |
+| minh-hoa-ben | 2/1 | 1,82 | mỏng | không dùng làm luật cứng |
+| duong-minh-hoa | 1/1 | 2,16 | mỏng | không dùng làm luật cứng |
+| bieu-do | 2/2 | 5,47 | mỏng | cảnh dài nhất video (3,9–7,1 s) |
+| cta-web, a-roll-nghe | 0 | — | chưa đủ mẫu | |
+
+**Cổng chọn video mẫu** (không đạt thì không học theo): đúng 1 giọng; đồ hoạ phẳng/vân giấy một màu nhấn, không quầng sáng/chrome/3D/neon (≥ 2 cảnh có dấu hiệu = trượt); chữ sans/serif gọn. Ví dụ trượt: podcast 2 người (_TP6, udFt), đèn rọi phát sáng + sao chrome (udFt).
+
+---
+## Bản 1 (08/12/2026, giữ để tra chi tiết từng nhóm)
 
 Nguồn: sổ vòng 2 `vong2/so-phu.json`, chỉ 4 video đạt: DecF6dTMe5S (110,7 s, 69 cảnh), DfFVwjtsr7v (110,0 s, 55), DfXtF3AlbTc (58,3 s, 27), yt_5QZqWIEgVVA (37,6 s, 29). Đã gỡ DerlSgxszNG, yt_tVe4rruCtRQ. Số đo màu/vị trí/chữ lấy từ `l1/canh.json` của DSH (đo máy); loại cảnh lấy theo sổ (đã qua cửa kiểm); Opus soi 15 tờ khung lần này (+ ghi soi 07-08/12). Mốc ghi `video cNN mm.ss-mm.ss s`.
 Mức tin: **chắc** = ≥ 3 video và ≥ 10 cảnh; **vừa** = 2-3 video, 3-9 cảnh; **mỏng** = 1 video hoặc ≤ 2 cảnh; **chưa đủ mẫu** = 0-1 cảnh.

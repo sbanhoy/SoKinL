@@ -3,6 +3,11 @@
 Bản nháp 29/11/2026 (Claude cá nhân, gói Pro; đủ 8 mục theo `hop-viec\pro-ca-nhan\P-20261125-02`). Nơi đặt: Mac `$WS/skills/minimal-talking-head/HANDOFF.md`; bản nguồn PC `E:\AI\Claude\cau-mac\mth\HANDOFF-minimal.md`.
 Ký hiệu: `L` = PC `E:\AI\Claude\jobs\2026-11-15-minimal-talking-head\luot1` · `S` = Mac `$WS/skills/minimal-talking-head` · `C` = PC `E:\AI\Claude\cau-mac\checks`. Nhật ký đầy đủ (giờ thật, mọi quyết định): PC `jobs\2026-11-15-minimal-talking-head\status.md`.
 
+## 0000. Cập nhật 16/12/2026 — nhánh minimal nâng cao vào skill (Claude Team, anh Long duyệt 16/12)
+- Anh: «Áp vào hết để lần sau chỉ cần gõ /minimal-talking-head là agent nào cũng làm được.»
+- Thêm `skill_knowledge/luat-phong-cach-minimal-nang-cao.md` (bản chính; bảng «Bản 2» từ sổ 10 video) và `skill_knowledge/minimal-nang-cao-hoc-them.md` (quy trình học thêm video mẫu). `SKILL.md`: dòng nhánh, bảng §0, P5 bước 5 (bản cũ `_lich-su/SKILL.truoc-mnc-1612.md`).
+- Lối gọi `/minimal-talking-head`: `alias/minimal-talking-head/SKILL.md` (trỏ về SKILL.md này), link `~/.claude/skills/minimal-talking-head` trên Mac. Máy khác: tạo link tương tự.
+
 ## 000. Cập nhật 09/12/2026 tối — bỏ skill gu, nhận xét thẩm mỹ vào skill này (Claude Team, lệnh anh Long 09/12)
 - Anh: «A quyết định là bỏ gu, còn 10 nhận xét thẩm mỹ mới đó là của skill minimal.» `ds-gu-anh-long` đã gỡ (AGENTS.md §14.3 đổi thành «Nhận xét thẩm mỹ»).
 - Thêm `skill_knowledge/nhan-xet-tham-my-anh-long.md`: đối chiếu 10 nhận xét 06–08/12, 5 đã có (#2, #3, #6, #8, #10, kèm dòng), 5 thêm mới L1–L5 có phép thử (#1 B-roll viết riêng, #4 văn nói đủ chủ vị, #5 nhạc ACE-Step, #7 chuẩn Arthur Brooks, #9 mã màu theo nhãn in). `SKILL.md` bảng tài liệu có dòng trỏ.

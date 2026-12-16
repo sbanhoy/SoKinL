@@ -13,7 +13,7 @@ Xem thêm [[tong-quan-may]], [[dich-vu]]. Luật giao việc, RESULT, bậc rủ
 ## Script chính
 | File | Việc | Cách dùng |
 |---|---|---|
-| `run-task.sh` | Đọc `$WS/.agents/tasks/<id>.md`, tạo `prompt.txt`, chạy `dsh headless`, ghi `$WS/.agents/runs/<id>/` | `nohup ~/claude-bridge/run-task.sh <id> 2700 >/dev/null 2>&1 &` |
+| `run-task.sh` | Đọc `$WS/.agents/tasks/<id>.md`, tạo `prompt.txt`, chạy `dsh headless`, ghi `$WS/.agents/runs/<id>/` | `nohup ~/claude-bridge/run-task.sh <id> >/dev/null 2>&1 &` — không truyền giây thì đọc `timeout_min=` trong phiếu (trần 240 phút), thiếu thì 2700 s (16/12; trước đó luôn 2700 s, bỏ qua `timeout_min`) |
 | `wait-task.sh` | Chờ task xong, in 60 dòng đầu RESULT.md, 20 dòng cuối out.txt | `wait-task.sh <id> [giây]` |
 | `verify-task.sh` | Chạy lại ĐỘC LẬP mọi dòng `qc=` trong meta task, ghi `QC.json` | `verify-task.sh <id> [--only N]` |
 | `shot.sh` | Chụp trang bằng Chrome thật (`tools/browse.mjs`), PNG ở `$WS/tmp/eyes/claude/`, JPEG nhỏ ở `/tmp/claude-pull/` | `shot.sh <tên> <url> [w] [h]` |

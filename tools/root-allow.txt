@@ -48,3 +48,5 @@ work
 ace-step-local
 # 15/12/2026: README.md = gioi thieu repo SoKinL (sbanhoy/SoKinL) o goc, chat khac tao sau khi doi ten repo (e7b11de); anh Long cho them
 README.md
+# 16/12/2026: LICENSE = giay phep CC BY-NC 4.0 cho repo public (anh Long chon)
+LICENSE

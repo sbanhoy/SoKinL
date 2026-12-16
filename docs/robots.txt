@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sbanhoy.github.io/SoKinL/sitemap.xml

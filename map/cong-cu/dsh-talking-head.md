@@ -1,7 +1,7 @@
 ---
 loai: cong-cu
 cap_nhat: 2026-12-16
-nguon: lời anh Long 01/12/2026; E:\AI\Claude\jobs\ (status.md từng việc); HANDOFF.md của skill (vùng §16); hop-viec\; đối chiếu 08/12 với SKILL.md P3 bước 4, render/p3l2_render.sh, checks/check-d1.sh, skill_knowledge/17 hieu ung B-roll.md, AGENTS.md §0.1/§16
+nguon: lời anh Long 01/12/2026 và 16/12/2026 (commit addb0d2); E:\AI\Claude\jobs\ (status.md từng việc); HANDOFF.md của skill (vùng §16); hop-viec\; đối chiếu 08/12 với SKILL.md P3 bước 4, render/p3l2_render.sh, checks/check-d1.sh, skill_knowledge/17 hieu ung B-roll.md, AGENTS.md §0.1/§16
 chu_so_huu: claude-pc-pro
 ---
 # dsh-talking-head: anh Long đang training AI (3 luồng, 1 skill)
@@ -15,6 +15,13 @@ chu_so_huu: claude-pc-pro
 ## Cập nhật 16/12/2026: nhánh minimal nâng cao đã vào skill
 - Gọi bằng `/minimal-talking-head` (tên khác của `dsh-talking-head`, file `skills/minimal-talking-head/alias/minimal-talking-head/SKILL.md`, link `~/.claude/skills/minimal-talking-head`).
 - Luật: `skill_knowledge/luat-phong-cach-minimal-nang-cao.md` (sổ 10 video). Học thêm video mẫu: `skill_knowledge/minimal-nang-cao-hoc-them.md`.
+
+## Cập nhật 16/12/2026 (chiều): 5 skill con, tách lời, công tắc kiểu video (commit `addb0d2`)
+- **5 skill con** (anh chốt 16/12, bảng ở `SKILL.md` mục «Skill con và quy trình»): 1 Tách lời · 2 Theme · 3 Thumbnail · 4 SFX + nhạc nền · 5 Animation (chuyển cảnh gộp vào đây). Quy trình: video vào → **Opus** chọn giá trị cho từng skill con, ghi lý do vào `planning_document.md` → giao thợ → nghiệm thu.
+- **Tách lời = skill riêng `sokinl-tach-loi`** (`skills/sokinl-tach-loi/`: `can_moc.py`, `cat_got.py`, `soat_mep.py`). Không có lựa chọn: luôn chạy. Luật: chữ trên video là lời nói thật, cắt chỉ được bỏ chữ. Trước khi giao DSH cắt phải làm đủ mục «Soát trước khi giao DSH» (8 bước, rút từ Kin 14/12: v11 → v18 mất 8 lượt). Bản cắt v18 anh nghe duyệt.
+- Theme: chống lối mòn an toàn, anh vẫn chốt ở D1. Thumbnail: mặc định không làm; khi làm thì giao Gem ([[gemini]]). Nhạc: ACE-Step hoặc Google music (Flow), chưa nối vào quy trình. Animation: Remotion là khung duy nhất; HyperFrames, Three.js, Flow/Veo chỉ xuất clip đưa vào.
+- **Công tắc kiểu video:** dòng `Kiểu video: diễn giải` (mặc định, như Brooks) hoặc `Kiểu video: giải thích` trong `planning_document.md`. Giải thích phải khai `Câu cần hình thật: N/M` ≥ 1/3. Tỉ lệ A-roll / B-roll+ảnh / toàn màn hình: diễn giải 50–62 / 20–36 / 12–22 %, giải thích 35–50 / 30–45 / 15–25 %. Bộ kiểm `checks/check-mth-p2.py --kieu auto` (K4 in kiểu đang áp; chạy lại 4 job cũ, kết quả giống hệt).
+- Cắt nhịp: p1d khe «liền» 0,08 s; p1i nhớ lịch sử khe; `nghe-nhip.py` có cờ `"hoi": true` cho chỗ kéo hơi không thanh.
 
 ## Sơ đồ
 

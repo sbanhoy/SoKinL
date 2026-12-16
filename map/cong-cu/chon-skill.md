@@ -1,6 +1,6 @@
 ---
 loai: cong-cu
-cap_nhat: 2026-12-09
+cap_nhat: 2026-12-16
 nguon: kiểm `bash tools/skill-router.sh --stats` và `--list` 04/12/2026 (200 skill); AGENTS.md §1, §13.1, §14; anh Long lệnh 04/12 "làm map để biết còn dùng"
 chu_so_huu: chi-huy
 ---
@@ -26,6 +26,7 @@ Agent chọn skill theo mô tả trong danh sách nạp đầu phiên, nên dễ
 | Có footage, cắt dựng | `video-editing`, `remotion-video-creation`, `ui-demo` |
 | Explainer nhạc/giọng | `explainer-english-learning-voice`, `explainer-english-learning-music`, `explainer-ai-for-business-music` |
 | Hiệu ứng chữ nhạc/lời | `dance-lyric-fx-9x16` |
+| Chép lời, cắt gọt lời từ giọng (talking-head) | `sokinl-tach-loi` (skill con «Tách lời» của `minimal-talking-head`) |
 | Kịch bản, văn tiếng Việt | `ds-viet-writing`, `quy-luat-content-viet` (tâm lý người xem Việt) |
 | Bài viết, social, đăng nhiều nền tảng | `content-engine`, `article-writing`, `crosspost`, `brand-voice` |
 | Ảnh, thumbnail | `ds-tao-anh`, `fal-ai-media`, `impeccable`, `design-dna` |

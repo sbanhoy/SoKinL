@@ -167,3 +167,7 @@ agentvid-kits-2026-10/backup/
 
 # Sao luu lon cua he thong (1 GB+), khong theo doi
 .agents/backups/
+# 16/12/2026: anh README repo public (banner, anh Studio), anh Long duyet trang hoang repo
+!docs/readme/
+!docs/readme/*.png
+!docs/readme/*.jpg

@@ -742,12 +742,7 @@ export const criteria = [
     probe: http("/manifest.json", { status: 200, pick: "orientation", equals: "any" }),
     ref: MANIFEST,
   },
-  {
-    prio: "P2",
-    title: "trang advanced.html tải được",
-    probe: http("/advanced.html", { status: 200 }),
-    ref: `${WEB}/advanced.html`,
-  },
+
   {
     prio: "P2",
     title: "trang map-video.html tải được",

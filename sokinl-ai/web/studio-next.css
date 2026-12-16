@@ -75,6 +75,17 @@
   .hdr-link{padding:0 8px;font-size:11px}
   .recent-item{min-width:160px;max-width:210px}
 }
+@media (max-width:380px){
+  header{padding-left:12px;padding-right:12px}
+  .wordmark-img{height:19px}
+  .hdr-links{gap:3px}
+  .hdr-link{padding:0 7px}
+}
+@media (max-width:340px){
+  header{padding-left:10px;padding-right:10px}
+  .wordmark-img{height:15px}
+  .hdr-link{padding:0 5px}
+}
 
 /* =====================================================================
    C13-B: trang kit gọn — nhìn là gõ, gõ là dựng, chờ là biết còn bao lâu

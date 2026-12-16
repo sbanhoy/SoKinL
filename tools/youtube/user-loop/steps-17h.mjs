@@ -18,7 +18,7 @@
 //   7. Lấy MP4 bằng chính href của nút "⬇ Tải MP4" mà giao diện hiển thị
 //   8. Mở trang Project để chụp kịch bản + video đã có (bằng chứng cuối)
 //
-// Retry cùng ngày thì RESUME: mở lại đúng Project (/advanced.html?project=<id>) và bấm
+// Retry cùng ngày thì RESUME: mở lại đúng Project (/?type=<kit>&project=<id>; thiếu type= thì studio về trang chủ) và bấm
 // "✨ Tạo bản vN (giữ bản cũ)" — cú bấm dựng đầy đủ tới deliver của trang Project.
 
 import fs from "node:fs";
@@ -50,13 +50,13 @@ export const SEL = {
   kitBuild: "#wsBuild",
   kitReply: "#wsReply",
   personaMarketer: '.su-persona-tab[data-persona-mode="marketer"]',
-  projectTitle: ".pd-title",
-  reviseBtn: "#fjBtnRevise",
+  projectTitle: ".fc-title",
+  reviseBtn: "#fcBtnReviseBuild",
   primaryRun: '.pd-actions button[data-action="run"]',
   logDrawer: "#log-drawer",
   logDot: "#log-dot",
   logBody: "#log-body",
-  projectDownload: "#fjBtnDownload",
+  projectDownload: "#fcBtnDownload",
 };
 
 /** Nút tải MP4 của giao diện: trang kit (sau khi dựng xong) hoặc trang Project. */
@@ -352,7 +352,7 @@ async function waitStageBuild(ctx) {
 /** 6'. Retry resume: mở lại đúng Project và bấm nút dựng đầy đủ của trang Project. */
 async function resumeBuild(ctx, projectId) {
   const { page } = ctx.session;
-  await page.goto(`${ctx.studioUrl}/advanced.html?project=${encodeURIComponent(projectId)}`, {
+  await page.goto(`${ctx.studioUrl}/?type=${encodeURIComponent(ctx.kitId)}&project=${encodeURIComponent(projectId)}`, {
     waitUntil: "networkidle2",
     timeout: 90000,
   });
@@ -430,12 +430,12 @@ function commitMp4(ctx, tmpFile) {
 /** 8. Bằng chứng cuối: mở trang Project, thấy kịch bản + video + nút tải. */
 async function shotProjectPage(ctx, projectId) {
   const { page } = ctx.session;
-  await page.goto(`${ctx.studioUrl}/advanced.html?project=${encodeURIComponent(projectId)}`, {
+  await page.goto(`${ctx.studioUrl}/?type=${encodeURIComponent(ctx.kitId)}&project=${encodeURIComponent(projectId)}`, {
     waitUntil: "networkidle2",
     timeout: 90000,
   });
   await page.waitForSelector(SEL.projectTitle, { timeout: 45000 }).catch(() => {});
-  await page.waitForSelector(`${SEL.projectDownload}, #fjVideoPlayer`, { timeout: 45000 }).catch(() => {});
+  await page.waitForSelector(`${SEL.projectDownload}, #fcVideoEl, #bldResultVideo`, { timeout: 45000 }).catch(() => {});
   return shotGuarded(ctx, "kich-ban-va-mp4");
 }
 

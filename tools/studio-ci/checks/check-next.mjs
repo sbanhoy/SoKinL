@@ -61,8 +61,7 @@ try {
     ok("a02 không lỗi console", p._errs.length === 0, p._errs.slice(0, 3).join(" | "));
     ok("a03 không request hỏng", p._failed.length === 0, [...new Set(p._failed)].slice(0, 3).join(" | "));
     ok("a04 không chữ rác (undefined/NaN/[object)", !(await p.evaluate(() => /\bundefined\b|\bNaN\b|\[object /.test(document.body.innerText))));
-    const hdr = await vis(p, 'header a[href="/advanced.html"], .hdr a[href="/advanced.html"], a.hdr-link[href="/advanced.html"]');
-    ok("a05 đầu trang có lối vào 'Video của tôi' (/advanced.html)", hdr?.shown, JSON.stringify(hdr));
+
     await p.click('.home-persona-btn[data-home-persona="marketer"]').catch(() => {});
     await sleep(400);
     ok("a06 nút chế độ marketer bật được (.on hoặc aria-pressed)", await p.evaluate(() => { const el = document.querySelector('.home-persona-btn[data-home-persona="marketer"]'); return !!el && (el.classList.contains("on") || el.getAttribute("aria-pressed") === "true"); }));

@@ -313,7 +313,9 @@ async function main() {
   process.stdout.write(`Generated ${options.output} (${WIDTH}x${HEIGHT})\n`);
 }
 
-main().catch((error) => {
-  process.stderr.write(`${error.message}\n`);
-  process.exitCode = 1;
-});
+main()
+  .then(() => process.exit(process.exitCode ?? 0))
+  .catch((error) => {
+    process.stderr.write(`${error.message}\n`);
+    process.exit(1);
+  });

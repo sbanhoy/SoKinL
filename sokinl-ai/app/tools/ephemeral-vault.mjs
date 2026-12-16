@@ -196,9 +196,17 @@ function stripServerPaths(value, projectDir, workspaceDir) {
  * để lưu trực tiếp vào IndexedDB trên máy tính / điện thoại của người dùng
  * hoặc đồng bộ lên Cloud cá nhân (Google Drive / iCloud / S3).
  */
+function resolveVaultProjectDir(workspaceDir, safeId) {
+  const studioDir = path.join(workspaceDir, "work", "studio", safeId);
+  if (fs.existsSync(studioDir)) return studioDir;
+  const legacyDir = path.join(workspaceDir, safeId);
+  if (fs.existsSync(legacyDir)) return legacyDir;
+  return studioDir;
+}
+
 export function buildClientVaultSnapshot(projectId, workspaceDir) {
   const safeId = String(projectId || "").replace(/[^a-zA-Z0-9_-]/g, "");
-  const projectDir = path.join(workspaceDir, safeId);
+  const projectDir = resolveVaultProjectDir(workspaceDir, safeId);
   if (!fs.existsSync(projectDir)) {
     throw new Error(`Không tìm thấy project ${safeId} trong vùng đệm.`);
   }
@@ -293,7 +301,7 @@ export function portableZipPath(safeId) {
 
 export function createPortableProjectZip(projectId, workspaceDir) {
   const safeId = String(projectId || "").replace(/[^a-zA-Z0-9_-]/g, "");
-  const projectDir = path.join(workspaceDir, safeId);
+  const projectDir = resolveVaultProjectDir(workspaceDir, safeId);
   if (!fs.existsSync(projectDir)) {
     throw new Error(`Project ${safeId} không tồn tại.`);
   }
@@ -338,7 +346,7 @@ export function restoreProjectFromClientSnapshot(snapshot, workspaceDir) {
     throw new Error("Gói dữ liệu Project không hợp lệ.");
   }
   const safeId = String(snapshot.projectId || `restored_${Date.now()}`).replace(/[^a-zA-Z0-9_-]/g, "");
-  const projectDir = path.join(workspaceDir, safeId);
+  const projectDir = resolveVaultProjectDir(workspaceDir, safeId);
 
   fs.mkdirSync(path.join(projectDir, "data"), { recursive: true });
   fs.mkdirSync(path.join(projectDir, "review", "framejam-store"), { recursive: true });

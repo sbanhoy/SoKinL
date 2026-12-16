@@ -1293,9 +1293,10 @@ function viewHome() {
     `<button data-say="${esc(t.ideas[0])}" title="${esc(t.name)}">${esc(t.ideas[0])}</button>`).join("");
   const persona = STATE.personaMode;
   const groupCount = MAIN_GROUPS.length || 10;
+  const mainKitCount = MAIN_GROUPS.reduce((n, g) => n + kitsOfGroup(g).length, 0) || TYPES.length;
   return `<div class="chat">
       <div class="chat-hero-head">
-        <span class="chat-eyebrow">SoKinL Studio · ${groupCount} việc · ${TYPES.length} phong cách dựng sẵn</span>
+        <span class="chat-eyebrow">SoKinL Studio · ${groupCount} việc · ${mainKitCount} phong cách dựng sẵn</span>
         <h1 class="ask">Bạn cần làm video gì?</h1>
         <p class="sub-ask">Mô tả bằng một câu tự nhiên — hệ thống tự chọn bố cục, viết kịch bản, thu âm giọng đọc và xuất MP4.</p>
       </div>
@@ -1303,10 +1304,10 @@ function viewHome() {
       <div class="home-persona" role="group" aria-label="Bạn làm video để làm gì">
         <span class="home-persona-lbl">Bạn làm video để</span>
         <button type="button" class="home-persona-btn${persona === "casual" ? " on" : ""}" data-home-persona="casual" aria-pressed="${persona === "casual"}">
-          <b>⚡ Làm nhanh đăng MXH</b><span>Gõ một câu, studio dựng luôn video</span>
+          <b>⚡ Làm nhanh</b><span>Gõ một câu, studio dựng luôn video</span>
         </button>
         <button type="button" class="home-persona-btn${persona === "marketer" ? " on" : ""}" data-home-persona="marketer" aria-pressed="${persona === "marketer"}">
-          <b>🎯 Edit chuyên sâu Marketing</b><span>Dựng xong mở trình chỉnh từng cảnh</span>
+          <b>🎯 Edit chuyên sâu</b><span>Dựng xong mở trình chỉnh từng cảnh</span>
         </button>
       </div>
       <div class="chatbar">
@@ -1326,7 +1327,7 @@ function viewHome() {
     <div class="head-row">
       <div class="section-heading">
         <h2>Hoặc chọn theo việc bạn cần làm</h2>
-        <span>${groupCount} việc · ${TYPES.length} phong cách dựng sẵn</span>
+        <span>${groupCount} việc · ${mainKitCount} phong cách dựng sẵn</span>
       </div>
       <div class="head-controls">
         <label class="kit-search" for="kitSearch">
@@ -1348,7 +1349,7 @@ function viewHome() {
 
     <footer class="home-foot">
       <div class="foot">
-        <span><b>${groupCount} việc · ${TYPES.length} phong cách</b> dựng sẵn</span><span>·</span>
+        <span><b>${groupCount} việc · ${mainKitCount} phong cách</b> dựng sẵn</span><span>·</span>
         <span><b>Miễn phí hoàn toàn</b></span><span>·</span>
         <span>Không cần tài khoản, dữ liệu lưu riêng trên máy bạn</span><span>·</span>
         <span>Thời lượng từ <b>8 giây đến 5 phút</b></span>
@@ -1573,7 +1574,7 @@ function viewTypeWorkspace(t) {
 
         <div class="su-persona-tabs ws-modes" role="tablist" aria-label="Chế độ làm việc">
           <button type="button" class="su-persona-tab on" data-persona-mode="casual" aria-selected="true">⚡ Làm nhanh</button>
-          <button type="button" class="su-persona-tab" data-persona-mode="marketer" aria-selected="false">🎯 Chỉnh sửa kỹ</button>
+          <button type="button" class="su-persona-tab" data-persona-mode="marketer" aria-selected="false">🎯 Edit chuyên sâu</button>
         </div>
 
         <div class="ws-cta">
@@ -2119,7 +2120,7 @@ function showNeedAssets(kit, prompt) {
   const block = document.createElement("div");
   block.id = "needAssets";
   block.className = "need-assets";
-  block.innerHTML = `<p>Kiểu «<b>${esc(kit.name)}</b>» cần 3–5 ảnh thật của bạn. Thêm ảnh rồi bấm Dựng video.</p>
+  block.innerHTML = `<p>Kiểu «<b>${esc(kit.name)}</b>» nên có 1–4 ảnh hoặc clip thực tế. Thêm ảnh/clip rồi bấm Dựng video.</p>
     <button type="button" id="needAssetsChange" class="btn">Chọn kiểu khác</button>`;
   const anchor = document.getElementById("wsDraftSlot") || view.querySelector(".ap-block");
   if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(block, anchor);
@@ -2609,6 +2610,10 @@ function bindWorkspaceControls(id) {
       const activePersonaBtn = document.querySelector(".su-persona-tab.on");
       const personaMode = activePersonaBtn?.dataset?.personaMode || "casual";
       const oldTxt = wsBuild.textContent;
+      const resetBuildBtn = () => {
+        wsBuild.disabled = false;
+        wsBuild.textContent = oldTxt;
+      };
       wsBuild.disabled = true;
       wsBuild.textContent = "⏳ Đang đóng gói Project & dựng v1…";
       BUILD_T0 = Date.now();
@@ -2659,6 +2664,7 @@ function bindWorkspaceControls(id) {
         const data = await qs.json().catch(() => ({}));
         if (!qs.ok || !data.ok) {
           box.innerHTML = `<div class="bld"><div class="bld-head">✕ Chưa tạo được dự án</div><div class="bld-fail">${esc(data.message || data.error || ("Máy chủ báo lỗi " + qs.status))}</div></div>`;
+          resetBuildBtn();
           return;
         }
         try { localStorage.removeItem("sokinlDraft:" + id); } catch {}
@@ -2676,17 +2682,18 @@ function bindWorkspaceControls(id) {
         const cardTitle = phase === "pack"
           ? (String(v || "").slice(0, 80) || pj.title || pj.slug || pj.id || "Video mới")
           : (pj.title || pj.slug || pj.id || "Video mới");
+        const bldActionsHtml = phase === "pack" ? "" : `<div class="bld-actions">
+              <a class="btn primary" href="/review/rev_${encodeURIComponent(pj.id || "")}" target="_blank" rel="noreferrer">✎ Mở trình dựng ↗</a>
+              <a class="btn" href="/api/vault/export/${encodeURIComponent(pj.id || "")}.zip" download>📦 Tải gói dự án (.zip)</a>
+            </div>`;
         box.innerHTML = `<div class="bld" id="bldCard">
           <div class="bld-head" id="bldHead">✓ Đã tạo dự án sau ${packSecs}s — bản v1 đang dựng ở chế độ nền</div>
           <div class="bld-project">
             <div class="bld-project-info">
               <b>${esc(cardTitle)}</b>
-              <span>Mã dự án<span class="sr-compat"> (Mã Project)</span>: <code>${esc(pj.id || "")}</code> · ${esc(byId[id]?.name || id)} · ${personaMode === "marketer" ? "🎯 Chỉnh sửa kỹ" : "⚡ Làm nhanh"}</span>
+              <span>Mã dự án<span class="sr-compat"> (Mã Project)</span>: <code>${esc(pj.id || "")}</code> · ${esc(byId[id]?.name || id)} · ${personaMode === "marketer" ? "🎯 Edit chuyên sâu" : "⚡ Làm nhanh"}</span>
             </div>
-            <div class="bld-actions">
-              <a class="btn primary" href="/review/rev_${encodeURIComponent(pj.id || "")}" target="_blank" rel="noreferrer">✎ Mở trình dựng ↗</a>
-              <a class="btn" href="/api/vault/export/${encodeURIComponent(pj.id || "")}.zip" download>📦 Tải gói dự án (.zip)</a>
-            </div>
+            ${bldActionsHtml}
           </div>
           <div class="bld-progress-wrap"><div id="bldProgress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div></div>
           <div class="bld-eta-row">
@@ -2713,6 +2720,7 @@ function bindWorkspaceControls(id) {
             btn.textContent = "Đang huỷ…";
             try { const cr = await fetch(`/api/jobs/${encodeURIComponent(activeJobId)}/cancel`, { method: "POST" }); await consumeOrCancel(cr); } catch {}
             try { localStorage.removeItem("sokinlActiveJob"); } catch {}
+            resetBuildBtn();
             box.innerHTML = `<div class="bld" id="bldCard">
               <div class="bld-head" id="bldHead">Đã huỷ lần dựng này</div>
               <div class="bld-project"><div class="bld-project-info"><b>${esc(pj.title || pj.slug || pj.id || "Video mới")}</b><span>Phần đã xong vẫn được giữ. Bạn dựng lại bất cứ lúc nào.</span></div></div>
@@ -2771,6 +2779,7 @@ function bindWorkspaceControls(id) {
                 phase = "build";
                 const nextJob = await startBuild();
                 if (nextJob) setTimeout(poll, 1200);
+                else resetBuildBtn();
                 return;
               }
               try {
@@ -2778,13 +2787,17 @@ function bindWorkspaceControls(id) {
                 localStorage.removeItem("sokinlActiveJob");
               } catch {}
               await finishBuild(pj.id, box, secs);
+              resetBuildBtn();
               return;
             }
             if (job.state === "interrupted") {
               const headEl = box.querySelector("#bldHead");
               if (headEl) headEl.textContent = `⏸ Phiên dựng tạm ngắt sau ${secs}s`;
+              resetBuildBtn();
               renderInterruptedCard(box, job, pj.id, (newJob) => {
                 activeJobId = newJob.id;
+                wsBuild.disabled = true;
+                wsBuild.textContent = "⏳ Đang chạy tiếp…";
                 paintJob(newJob, "⏳ Đang chạy tiếp…");
                 setTimeout(poll, 1200);
               });
@@ -2793,8 +2806,11 @@ function bindWorkspaceControls(id) {
             if (job.state === "failed" || job.state === "canceled") {
               const headEl = box.querySelector("#bldHead");
               if (headEl) headEl.textContent = `✕ Dựng chưa xong sau ${secs}s`;
+              resetBuildBtn();
               renderErrorCard(box, job, pj.id, (newJob) => {
                 activeJobId = newJob.id;
+                wsBuild.disabled = true;
+                wsBuild.textContent = "⏳ Đang thử lại…";
                 paintJob(newJob, "⏳ Đang thử lại…");
                 setTimeout(poll, 1200);
               }, () => { try { runBuild(); } catch {} });
@@ -2808,13 +2824,14 @@ function bindWorkspaceControls(id) {
         // Có pack job → theo dõi job đó trước; không có (dự án đã có kịch bản) → dựng luôn.
         if (activeJobId) setTimeout(poll, 1200);
         else {
-          startBuild().then((j) => { if (j) setTimeout(poll, 1200); });
+          startBuild().then((j) => {
+            if (j) setTimeout(poll, 1200);
+            else resetBuildBtn();
+          });
         }
       } catch (err) {
         box.innerHTML = `<div class="bld"><div class="bld-fail">Không kết nối được với máy chủ: ${esc(err.message)}</div></div>`;
-      } finally {
-        wsBuild.disabled = false;
-        wsBuild.textContent = oldTxt;
+        resetBuildBtn();
       }
     };
     wsBuild.addEventListener("click", runBuild);
@@ -3628,7 +3645,7 @@ function bindWorkspaceControls(id) {
             <button type="button" class="fc-btn sm" id="fcBtnShareNative" title="iPhone/Android: mở bảng chia sẻ của máy để lưu 1 chạm MP4 + gói project vào Google Drive, iCloud Drive, Zalo…">📤 Chia sẻ 1 chạm (Drive · iCloud · Zalo)</button>
             <button type="button" class="fc-btn sm" id="fcBtnSaveVaultJson" title="Tải file .sokinl-project.json về máy tính, điện thoại hoặc Google Drive / iCloud của bạn">💾 Lưu Project về Máy/Cloud (.json)</button>
             <a class="fc-btn sm ghost" href="/api/vault/export/${encodeURIComponent(projectId)}.zip" download>📦 Tải Gói Đầy Đủ (.zip)</a>
-            <button type="button" class="fc-btn sm ghost" id="fcBtnPurgeServerCopy" style="color:var(--fc-danger)" title="Xoá ngay bản tạm trên Mac mini sau khi đã lưu về máy bạn">🧹 Xoá bản tạm trên Mac mini</button>
+            <button type="button" class="fc-btn sm ghost" id="fcBtnPurgeServerCopy" style="color:var(--fc-danger)" title="Xoá ngay bản tạm trên máy chủ sau khi đã lưu về máy bạn">🧹 Xoá bản tạm trên máy chủ</button>
           </div>
         </div>
         <div class="su-pb-col-pro">
@@ -4032,12 +4049,12 @@ function bindWorkspaceControls(id) {
       });
 
       box.querySelector("#fcBtnPurgeServerCopy")?.addEventListener("click", async () => {
-        if (!window.confirm("Xoá bản tạm của project này trên Mac mini?\nProject đã lưu trong trình duyệt/máy bạn vẫn mở lại được.")) return;
+        if (!window.confirm("Xoá bản tạm của project này trên máy chủ?\nProject đã lưu trong trình duyệt/máy bạn vẫn mở lại được.")) return;
         try {
           const r = await fetch(`/api/vault/purge/${encodeURIComponent(projectId)}`, { method: "POST" });
           await consumeOrCancel(r);
           if (!r.ok) throw new Error(`HTTP ${r.status}`);
-          suToast("🧹 Đã xoá bản tạm trên Mac mini. Dữ liệu vẫn nằm trên thiết bị của bạn.");
+          suToast("🧹 Đã xoá bản tạm trên máy chủ. Dữ liệu vẫn nằm trên thiết bị của bạn.");
         } catch (err) {
           suToast(`Không xoá được: ${err.message}`, "err");
         }

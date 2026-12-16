@@ -19,6 +19,7 @@ import {
   safeProjectDir,
   safeRawFilename,
   filenameRejectText,
+  uniqueSlug,
   writeRawFile,
 } from "./projects.mjs";
 import { envFor, preflight } from "./preflight.mjs";
@@ -101,6 +102,7 @@ import {
   MCP_TOOLS,
   handleMcpJsonRpc,
 } from "./mcp-server.mjs";
+import { isLocalAdmin, guard } from "./owner-guard.mjs";
 
 // Sổ chặn nộp trùng của POST /api/quickstart: 120 s, tối đa 500 mục, chỉ trong RAM tiến trình.
 const quickstartDedupe = createSubmitDedupe();
@@ -483,7 +485,15 @@ function slugifyRequest(text) {
 function execFileAsync(bin, args, opts = {}) {
   return new Promise((resolve) => {
     execFile(bin, args, { timeout: 25 * 60 * 1000, maxBuffer: 20 * 1024 * 1024, ...opts }, (err, stdout, stderr) => {
-      resolve({ ok: !err, code: err?.code ?? 0, stdout: String(stdout || ""), stderr: String(stderr || "") });
+      resolve({
+        ok: !err,
+        code: err?.code ?? 0,
+        signal: err?.signal ? String(err.signal) : "",
+        killed: Boolean(err?.killed),
+        error: err ? String(err.message || err) : "",
+        stdout: String(stdout || ""),
+        stderr: String(stderr || ""),
+      });
     });
   });
 }
@@ -764,9 +774,20 @@ runner.registerCustom("validate-draft", async (ctx) => {
         "--feedback", `Viết lại nháp cho ĐÚNG khuôn kit ${kitId}. Lỗi cần sửa: ${check.errors.join("; ")}`.slice(0, 1500),
         "--runtime", draftRuntimeArg(dir),
       ],
-      { cwd: dir, env: envFor(), timeout: 6 * 60 * 1000 },
+      { cwd: dir, env: envFor(), timeout: 10 * 60 * 1000 },
     );
-    if (!r.ok) ctx.log(`viết lại nháp lỗi: ${String(r.stderr || r.stdout || "").slice(-300)}`, "err");
+    if (!r.ok) {
+      const errDetail = String(
+        r.stderr ||
+          r.stdout ||
+          r.error ||
+          (r.killed ? `quá thời gian hoặc bị dừng (${r.signal || "SIGTERM"})` : "") ||
+          `mã thoát ${r.code}`,
+      )
+        .trim()
+        .slice(-300);
+      ctx.log(`viết lại nháp lỗi: ${errDetail}`, "err");
+    }
     draftNow = readDraft();
     check = validateDraft(kitId, draftNow.script, draftNow.storyboard);
     if (persist(check)) ctx.log(`✓ tự sửa khuôn nháp sau khi viết lại (${kitId})`, "system");
@@ -842,10 +863,19 @@ runner.registerCustom("content-review", async (ctx) => {
         "--patch",
         "--runtime", draftRuntimeArg(dir),
       ],
-      { cwd: dir, env: envFor(), timeout: 6 * 60 * 1000 },
+      { cwd: dir, env: envFor(), timeout: 10 * 60 * 1000 },
     );
     if (!r.ok) {
-      ctx.log(`viết lại kịch bản lỗi: ${String(r.stderr || r.stdout || "").slice(-300)}`, "err");
+      const errDetail = String(
+        r.stderr ||
+          r.stdout ||
+          r.error ||
+          (r.killed ? `quá thời gian hoặc bị dừng (${r.signal || "SIGTERM"})` : "") ||
+          `mã thoát ${r.code}`,
+      )
+        .trim()
+        .slice(-300);
+      ctx.log(`viết lại kịch bản lỗi: ${errDetail}`, "err");
     } else {
       if (DRAFT_VALIDATE_KITS.has(kitId)) {
         const draftNow = { script: readJsonSafe(scriptPath, {}) || {}, storyboard: readJsonSafe(storyboardPath, {}) || {} };
@@ -1371,11 +1401,22 @@ route("GET", /^\/api\/kits$/, async (req, res) =>
 );
 route("GET", /^\/api\/projects$/, async (req, res) => {
   const u = new URL(req.url, "http://local");
+  const admin = isLocalAdmin(req);
   const all = listProjects();
-  const filtered = u.searchParams.get("includeAll") === "1"
+  const filtered = admin && u.searchParams.get("includeAll") === "1"
     ? all
-    : all.filter((p) => !/đậu phộng|dau[-_\s]*phong|co-thon-nu-viet-nam-ban|dau-lac-nguyen-chat/i.test(`${p?.id || ""} ${p?.slug || ""} ${p?.title || ""} ${p?.videoPath || ""}`));
-  json(res, 200, { projects: filtered });
+    : all.filter((p) => {
+        if (/đậu phộng|dau[-_\s]*phong|co-thon-nu-viet-nam-ban|dau-lac-nguyen-chat/i.test(`${p?.id || ""} ${p?.slug || ""} ${p?.title || ""} ${p?.videoPath || ""}`)) {
+          return false;
+        }
+        if (!admin && !p.sample) {
+          const intake = p.dir ? readJsonSafe(path.join(p.dir, "data", "intake.json"), null) : null;
+          if (!intake?.clientId || !req.clientId || intake.clientId !== req.clientId) return false;
+        }
+        return true;
+      });
+  const projects = admin ? filtered : filtered.map(({ dir: _dir, ...rest }) => rest);
+  json(res, 200, { projects });
 });
 route("GET", /^\/api\/kit-feedback\/?$/, async (req, res, query) => {
   const url = new URL(req.url, "http://local");
@@ -1476,9 +1517,7 @@ route("POST", /^\/api\/route\/create$/, async (req, res) => {
     ? routeForKit(pickedKit, request, { hasFiles: !!body.hasFiles, hasLinks: !!body.hasLinks, refs: !!body.refs, style: body.style })
     : routeRequest(request, { hasFiles: !!body.hasFiles, hasLinks: !!body.hasLinks, refs: !!body.refs });
   const base = slugifyRequest(request);
-  let slug = base;
-  let n = 2;
-  while (existsSync(path.join(WORKSPACE, slug))) slug = `${base}-${n++}`;
+  const slug = uniqueSlug(base);
   const created = await createProject({ kitId: route.kit, slug, style: route.style, language: route.language, voice: route.voice });
   try {
     const qPath = path.join(safeProjectDir(created.project.id), "data", "quality.json");
@@ -1570,9 +1609,7 @@ route("POST", /^\/api\/quickstart$/, async (req, res) => {
   }
   const cleanTitle = stripSchedulePrefix(body.title || "").prompt;
   const base = slugFromText(cleanTitle || prompt || files[0]?.name || "video-moi");
-  let slug = base;
-  let n = 2;
-  while (existsSync(path.join(WORKSPACE, slug))) slug = `${base}-${n++}`;
+  const slug = uniqueSlug(base);
 
   // Playbook Kit Style có dạng `<kitId>--pb-<shortId>` (vd `food-recipe--pb-instant-social`); thiếu
   // `pb-` thì resolvePlaybookById rơi về playbook của kit farm (cùng lỗi với style bên dưới).
@@ -1610,6 +1647,16 @@ route("POST", /^\/api\/quickstart$/, async (req, res) => {
     ...(promptDayIndex != null ? { dayIndex: promptDayIndex } : Number.isInteger(body.dayIndex) ? { dayIndex: body.dayIndex } : {}),
     createdAt: new Date().toISOString(),
   };
+
+  for (const f of files) {
+    if (!f?.data) continue;
+    try {
+      safeRawFilename(f.name);
+    } catch (err) {
+      const ten = String(err?.filename ?? f?.name ?? "").trim() || "(không có tên)";
+      return json(res, 400, { ok: false, error: `Không nhận được file «${ten}»: ${filenameRejectText(err?.reason)}` });
+    }
+  }
 
   let created;
   try {
@@ -1656,6 +1703,7 @@ route("POST", /^\/api\/quickstart$/, async (req, res) => {
   packSteps.push({ id: "quickstart-style", label: "Áp Playbook & Style SoKinL AI", custom: "quickstart-style" });
 
   let job = null;
+  const autoReview = body.review !== false && body.review !== "0";
   try {
     job = runner.create({
       projectId: id,
@@ -1673,6 +1721,11 @@ route("POST", /^\/api\/quickstart$/, async (req, res) => {
         playbookId,
         personaMode,
         driveLinks: driveLinks.slice(0, 8),
+        onDone: async (doneJob) => {
+          if (doneJob.state === "done" && !doneJob.cancelled) {
+            await startAutoBuildJob(id, { clientId: req.clientId, review: autoReview });
+          }
+        },
       },
     });
   } catch (err) {
@@ -1966,12 +2019,8 @@ route("POST", /^\/api\/projects\/([a-z0-9-]+)\/run$/, async (req, res, [id]) => 
   const job = runner.create({ projectId: id, projectDir: dir, action, steps, meta });
   json(res, 201, { job: formatJobForResponse(job), steps: job.steps });
 });
-route("POST", /^\/api\/projects\/([a-z0-9-]+)\/auto-build$/, async (req, res, [id]) => {
-  // Body tuỳ chọn: {"review": false} để tắt reviewer cho lần build này.
-  const body = await readJsonBody(req).catch(() => ({}));
+async function startAutoBuildJob(id, { clientId = null, review = true } = {}) {
   const dir = safeProjectDir(id);
-  // Đã có job auto-build của chính project này đang chờ/chạy → trả lại job đó, KHÔNG tạo job mới.
-  // Build + render tốn hàng phút: bấm 2 lần (2 tab, hoặc bấm lại khi màn hình tưởng treo) là 2 suất render.
   const activeAutoBuild = (() => {
     const seen = new Set();
     const candidates = [];
@@ -1989,7 +2038,7 @@ route("POST", /^\/api\/projects\/([a-z0-9-]+)\/auto-build$/, async (req, res, [i
       .sort((a, b) => new Date(b.startedAt || 0) - new Date(a.startedAt || 0))[0] || null;
   })();
   if (activeAutoBuild) {
-    return json(res, 200, { job: formatJobForResponse(activeAutoBuild), steps: activeAutoBuild.steps || [], deduped: true });
+    return { job: activeAutoBuild, steps: activeAutoBuild.steps || [], deduped: true };
   }
   const detail = projectDetail(id);
   const kit = KITS[detail.kit];
@@ -1999,8 +2048,6 @@ route("POST", /^\/api\/projects\/([a-z0-9-]+)\/auto-build$/, async (req, res, [i
   const files = new Set(detail.files);
   const all = resolveKitSteps(kit, files, { voiceOn: Boolean(detail.voiceOn), dir });
   const renderStep = all.find((s) => s.id === "render");
-  // [GEMINI-V5 — làm thay DSH]: Đảm bảo mọi kit (kể cả 10 kit mới trong kits/ không khai báo deliver trong kit.steps)
-  // đều luôn chạy bước deliver ở cuối để đóng gói out/master-*.mp4, poster.jpg và tạo version v1..vN trong SoKinL Review.
   const deliverStep = all.find((s) => s.id === "deliver") || {
     id: "deliver",
     label: "Đóng gói out/ (master, poster, SRT, SoKinL AI version)",
@@ -2008,21 +2055,25 @@ route("POST", /^\/api\/projects\/([a-z0-9-]+)\/auto-build$/, async (req, res, [i
   };
   const steps = [
     { id: "validate-draft", label: "Kiểm khuôn nháp (schema kit, tự sửa/viết lại 1 lần)", custom: "validate-draft" },
-    // Duyệt nội dung ngay sau khi nháp đúng khuôn, TRƯỚC mọi bước dựng/render.
-    ...(pipelineFlags.preReview && body.review !== false && body.review !== "0"
+    ...(pipelineFlags.preReview && review
       ? [{ id: "content-review", label: "Duyệt nội dung trước khi dựng (AI)", custom: "content-review" }]
       : []),
     ...all.filter((s) => !["render", "deliver"].includes(s.id)).map((s) => (["gateA", "gateB"].includes(s.id) ? { ...s, soft: true } : s)),
     ...(renderStep
       ? [{ ...renderStep, cmd: renderStep.cmd.replace(/\s*--require-review/g, ""), label: "Render + verify (không stamp nếu gate fail)" }]
       : []),
-    // [FIX 2026-11-05] review chạy SAU render: gate B phải soi frame của bản vừa dựng, không đọc frame cũ
-    // (trước đây aiReview đứng trước render nên gate B duyệt frame của lần dựng trước đó).
-    ...(body.review === false || body.review === "0" ? [] : [{ id: "aiReview", label: "AI reviewer (gate A + B) — duyệt thật", custom: "aiReview", soft: true }]),
+    ...(!review ? [] : [{ id: "aiReview", label: "AI reviewer (gate A + B) — duyệt thật", custom: "aiReview", soft: true }]),
     deliverStep,
   ];
-  const job = runner.create({ projectId: id, projectDir: dir, action: "auto-build", steps, meta: { clientId: req.clientId, kit: detail.kit, kitSteps: all } });
-  json(res, 201, { job: formatJobForResponse(job), steps: job.steps });
+  const job = runner.create({ projectId: id, projectDir: dir, action: "auto-build", steps, meta: { clientId, kit: detail.kit, kitSteps: all } });
+  return { job, steps: job.steps, deduped: false };
+}
+
+route("POST", /^\/api\/projects\/([a-z0-9-]+)\/auto-build$/, async (req, res, [id]) => {
+  const body = await readJsonBody(req).catch(() => ({}));
+  const review = body.review !== false && body.review !== "0";
+  const out = await startAutoBuildJob(id, { clientId: req.clientId, review });
+  json(res, out.deduped ? 200 : 201, { job: formatJobForResponse(out.job), steps: out.steps, ...(out.deduped ? { deduped: true } : {}) });
 });
 route("GET", /^\/api\/projects\/([a-z0-9-]+)\/plan$/, async (req, res, [id]) => {
   const dir = safeProjectDir(id);
@@ -2869,7 +2920,7 @@ function projectKitOf(projectId) {
   if (!projectId) return null;
   if (_projectKitCache.has(projectId)) return _projectKitCache.get(projectId);
   let kit = null;
-  for (const dir of [path.join(WORKSPACE, projectId), path.join(WORKSPACE, "kits", projectId)]) {
+  for (const dir of [path.join(WORKSPACE, "work", "studio", projectId), path.join(WORKSPACE, projectId), path.join(WORKSPACE, "kits", projectId)]) {
     try {
       const marker = JSON.parse(readFileSync(path.join(dir, "sokinl-kit.json"), "utf8"));
       if (marker?.kit) {
@@ -3064,18 +3115,7 @@ route("GET", /^\/api\/reviews\/([^/]+)$/, async (req, res, [id]) => {
   const u = new URL(req.url, "http://local");
   const mode = u.searchParams.get("mode") === "storyboard" ? "storyboard" : "video";
   const target = resolveTargetDirOrId(id);
-  let rev = getFramejamReviewDetail(target, WORKSPACE, mode);
-  // Review rỗng (project mới, chưa render) làm SPA kẹt ở "Loading project".
-  // Tạo ngay một bản nháp 6s để trình dựng SoKinL AI mở được, chỉnh/ghim/comment được.
-  if (rev && !(rev.versions || []).length) {
-    try {
-      const dir = typeof target === "string" && existsSync(target) && statSync(target).isDirectory() ? target : null;
-      if (dir) {
-        openVideoInFramejam(dir, { label: "Bản nháp — project chưa render" });
-        rev = getFramejamReviewDetail(target, WORKSPACE, mode);
-      }
-    } catch {}
-  }
+  const rev = getFramejamReviewDetail(target, WORKSPACE, mode);
   if (!rev) return json(res, 404, { error: `Review not found: ${id}` });
   json(res, 200, rev);
 });
@@ -3322,9 +3362,14 @@ route("POST", /^\/api\/projects\/([a-z0-9-]+)\/framejam\/open$/, async (req, res
   const dir = safeProjectDir(id);
   const body = await readJsonBody(req);
   const mode = body.mode === "storyboard" ? "storyboard" : "video";
-  const result = mode === "storyboard"
-    ? openStoryboardInFramejam(dir)
-    : openVideoInFramejam(dir, { label: body.label || undefined });
+  let result;
+  try {
+    result = mode === "storyboard"
+      ? openStoryboardInFramejam(dir)
+      : openVideoInFramejam(dir, { label: body.label || undefined, allowDraft: false });
+  } catch (err) {
+    return json(res, 400, { ok: false, error: err?.message || "Project chưa có video MP4 thật" });
+  }
   const revId = mode === "storyboard" ? result.storyboardReviewId : result.videoReviewId;
   json(res, result.ok ? 200 : 400, {
     ...result,
@@ -3452,7 +3497,9 @@ route("GET", /^\/api\/vault\/snapshot\/([a-zA-Z0-9_-]+)$/, async (_req, res, [id
 
 route("GET", /^\/api\/vault\/export\/([a-zA-Z0-9_-]+)\.zip$/, async (req, res, [id]) => {
   // QC-1000 TC-0077: project không tồn tại phải 404, không rơi vào catch chung thành 500.
-  if (!existsSync(path.join(WORKSPACE, id))) {
+  try {
+    safeProjectDir(id);
+  } catch {
     return json(res, 404, {
       ok: false,
       projectId: id,
@@ -3491,8 +3538,16 @@ route("POST", /^\/api\/vault\/import$/, async (req, res) => {
   json(res, 201, restored);
 });
 
-route("POST", /^\/api\/vault\/purge\/([a-zA-Z0-9_-]+)$/, async (_req, res, [id]) => {
-  const out = purgeProjectFromServerDisk(id, WORKSPACE);
+route("POST", /^\/api\/vault\/purge\/([a-zA-Z0-9_-]+)$/, async (req, res, [id]) => {
+  // Vá 16/12/2026: trước đây xoá thẳng <WORKSPACE>/<id> cho mọi người (vd id "tools" → mất thư mục tools).
+  // Nay chỉ xoá dự án Studio trong work/studio/<id>, và chỉ khi người gọi là chủ (intake.clientId).
+  if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(id)) return json(res, 400, { ok: false, error: "project id không hợp lệ" });
+  const studioRoot = path.join(WORKSPACE, "work", "studio");
+  const intake = readJsonSafe(path.join(studioRoot, id, "data", "intake.json"), null);
+  if (!intake?.clientId || !req.clientId || intake.clientId !== req.clientId) {
+    return json(res, 404, { ok: false, error: "not found" });
+  }
+  const out = purgeProjectFromServerDisk(id, studioRoot);
   invalidateProjectList?.();
   json(res, out.ok ? 200 : 400, out);
 });
@@ -3561,7 +3616,7 @@ const server = http.createServer(async (req, res) => {
     let clientId = getCookie(req, "sokinl_client");
     if (!clientId) {
       clientId = randomUUID();
-      res.setHeader("Set-Cookie", `sokinl_client=${clientId}; Path=/; Max-Age=31536000; SameSite=Lax`);
+      res.setHeader("Set-Cookie", `sokinl_client=${clientId}; Path=/; Max-Age=31536000; SameSite=Lax; HttpOnly; Secure`);
     }
     req.clientId = clientId;
 
@@ -3647,6 +3702,11 @@ const server = http.createServer(async (req, res) => {
       }
     }
 
+    if (guard(req, res, {
+      readIntake: (id) => { try { return readJsonSafe(path.join(safeProjectDir(id), "data", "intake.json"), null); } catch { return null; } },
+      projectOfJob: (jid) => runner.jobs?.get?.(jid)?.projectId || null,
+      isSampleId: (id) => { try { const dir = safeProjectDir(id); if (readJsonSafe(path.join(dir, "data", "intake.json"), null)?.clientId) return false; if (/^(test5|demo|kit)-/.test(id)) return true; return !!readJsonSafe(path.join(dir, "data", "quality.json"), null)?.mode?.includes?.("sample"); } catch { return /^(test5|demo|kit)-/.test(id); } },
+    })) return;
     for (const r of routes) {
       if (r.method !== req.method) continue;
       const m = r.pattern.exec(url.pathname);

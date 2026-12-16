@@ -768,24 +768,45 @@ export async function fillProject({ dir, kit, prompt = "", product = null, feedb
     : buildFillMessages({ spec, slots, prompt: promptText, factsBlock });
 
   if (typeof generate !== "function") {
-    const { callGemmaChat } = await import("./simple-draft.mjs");
-    generate = (msgs) => callGemmaChat(msgs, { caller: "board-fill", maxTokens: 20000, timeoutMs: 180000 });
+    const { chat } = await import("../../../tools/llm/gateway.mjs");
+    generate = async (msgs) => {
+      const res = await chat({
+        caller: "board-fill",
+        messages: msgs,
+        json: true,
+        maxTokens: 20000,
+        timeoutMs: 300000,
+        attempts: 2,
+      });
+      if (!res?.ok) throw new Error(res?.error || `HTTP ${res?.status ?? 0}`);
+      return res.text;
+    };
   }
 
   let calls = 0;
   let solved = null;
   let sawAnswer = false;
   let lastErrors = [];
+  const failReasons = [];
   while (calls < 3) {
     calls += 1;
     let raw = null;
+    let callErr = "";
     try {
       raw = await generate(messages);
-    } catch {
+    } catch (err) {
       raw = null;
+      callErr = err?.message ? String(err.message) : String(err || "lỗi không rõ");
+    }
+    if (callErr) {
+      failReasons.push(`lượt ${calls}: ${callErr}`);
+      continue;
     }
     const parsed = parseAnswer(raw);
-    if (!parsed) continue;
+    if (!parsed) {
+      failReasons.push(`lượt ${calls}: rỗng/không parse được JSON`);
+      continue;
+    }
     sawAnswer = true;
     answer = answer ? mergeAnswer(answer, parsed, slots) : parsed;
     const errors = checkFill({ spec, slots, answer, sourceText, researchFacts });
@@ -797,7 +818,10 @@ export async function fillProject({ dir, kit, prompt = "", product = null, feedb
     messages = buildPatchMessages({ spec, slots, prompt: promptText, factsBlock, current: answer, problems: errors });
   }
   if (!solved) {
-    if (!sawAnswer) throw new Error(`điền bảng hình kit ${kit}: LLM không trả lời`);
+    if (!sawAnswer) {
+      const detail = failReasons.length ? ` (${failReasons.join("; ")})` : "";
+      throw new Error(`điền bảng hình kit ${kit}: LLM không trả lời${detail}`);
+    }
     throw new Error(`điền bảng hình kit ${kit} chưa đạt: ${lastErrors.slice(0, 4).join("; ")}`);
   }
 

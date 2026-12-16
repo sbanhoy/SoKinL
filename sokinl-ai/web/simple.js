@@ -346,7 +346,7 @@ function renderHead() {
   const voices = p.voice && p.voice !== "không voice" ? ` · giọng ${p.voice}` : " · chỉ nhạc nền";
   $("#work-title").textContent = p.title || "Chưa đặt tiêu đề";
   $("#work-meta").textContent = `${p.kitName || ""} · ${p.style || ""} · ${p.aspect || "9:16"}${voices} · ${p.duration ? Math.round(p.duration) + " giây" : "chưa dựng"} · ${p.id}`;
-  $("#advanced-link").href = `/advanced.html?project=${encodeURIComponent(p.id)}`;
+
   const status = $("#work-status");
   if (status) {
     const gates = p.gates || {};
@@ -639,7 +639,7 @@ async function phaseContent() {
     <ul class="kit-rules">
       ${kitRules.map((x) => `<li>${esc(x)}</li>`).join("")}
     </ul>
-    ${quality?.mode === "auto-draft" ? `<div class="notice red" style="margin-bottom:16px">Đây là <b>kịch bản nháp tự động</b> từ mô tả ban đầu — câu chữ còn thô. Bạn hãy đọc lại và chỉnh sửa lời thoại bên dưới trước khi chuyển sang dựng. <a href="/advanced.html?project=${p.id}">Mở bản chuyên sâu</a></div>` : ""}
+    ${quality?.mode === "auto-draft" ? `<div class="notice red" style="margin-bottom:16px">Đây là <b>kịch bản nháp tự động</b> từ mô tả ban đầu — câu chữ còn thô. Bạn hãy đọc lại và chỉnh sửa lời thoại bên dưới trước khi chuyển sang dựng.</div>` : ""}
     <div class="form-block">
       <h3>Thông tin chung</h3>
       <div class="field-row">
@@ -828,8 +828,7 @@ function renderRootSchemaContent(p) {
     <p class="section-lede">${esc(lede)}</p>
     <div class="notice" style="margin-bottom:16px">
       Bộ dựng này dùng cấu trúc dữ liệu riêng, không dùng lồng tiếng hay phụ đề rời thông thường.<br/>
-      Tệp cần chỉnh sửa: <b>${esc(target)}</b>.<br/>
-      <a href="/advanced.html?project=${encodeURIComponent(p.id)}#edit" class="btn small" style="margin-top:10px;text-decoration:none">Mở bản chuyên sâu để chỉnh sửa ${esc(target.split(" ")[0])}</a>
+      Tệp cần chỉnh sửa: <b>${esc(target)}</b>.
     </div>
     <div class="form-block">
       <h3>Quy chuẩn của bộ dựng</h3>

@@ -7,12 +7,12 @@
 // cửa sổ. Mọi lần rơi vào lớp 2 đều ghi `headlessFallback: true` vào JSON và hậu tố `-headless`
 // trong tên ảnh bằng chứng (evidence.mjs).
 //
-// puppeteer-core: KHÔNG cài thêm dependency — dùng đúng bản trong `hypit-lab/probe/node_modules`
+// puppeteer-core: KHÔNG cài thêm dependency — dùng đúng bản trong `tools/browse-deps/node_modules` (hypit-lab/probe đã gỡ)
 // như `tools/browse.mjs`. Puppeteer 25 map `headless: true` thành `--headless=new` của Chrome.
 
 import fs from "node:fs";
 import path from "node:path";
-import puppeteer from "../../../hypit-lab/probe/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js";
+import puppeteer from "../../browse-deps/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js";
 
 export const CHROME_PATH = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 export const DEFAULT_VIEWPORT = { width: 1440, height: 900 };

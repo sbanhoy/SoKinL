@@ -51,11 +51,12 @@ const listFiles = (dir, prefix = "", depth = 1) => {
 
 export function safeProjectDir(id) {
   if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(id)) throw Object.assign(new Error("project id không hợp lệ"), { status: 400 });
+  const workStudioRoot = path.join(WORKSPACE, "work", "studio");
   const kitsRoot = path.join(WORKSPACE, "kits");
-  const candidates = [path.join(WORKSPACE, id), path.join(kitsRoot, id)];
+  const candidates = [path.join(workStudioRoot, id), path.join(WORKSPACE, id), path.join(kitsRoot, id)];
   for (const dir of candidates) {
     const parent = path.dirname(dir);
-    if (parent !== WORKSPACE && parent !== kitsRoot) continue;
+    if (parent !== workStudioRoot && parent !== WORKSPACE && parent !== kitsRoot) continue;
     if (isDir(dir)) return dir;
   }
   if (id.startsWith("kit-")) {
@@ -106,6 +107,10 @@ function detectKit(dir) {
   // Template-copy kits share the same engine files, so new projects carry an explicit kit marker.
   const marker = readJson(path.join(dir, KIT_MARKER), {});
   if (marker && KITS[marker.kit]) return KITS[marker.kit];
+  const quality = readJson(path.join(dir, "data", "quality.json"), {});
+  if (quality && KITS[quality.selected_kit]) return KITS[quality.selected_kit];
+  const intake = readJson(path.join(dir, "data", "intake.json"), {});
+  if (intake && KITS[intake.kit]) return KITS[intake.kit];
   for (const k of Object.keys(KITS)) {
     if (base === k || base.startsWith(`${k}-`)) return KITS[k];
   }
@@ -173,7 +178,7 @@ function isValidVideo(p) {
   return !!st && st.isFile() && st.size >= 100 * 1024;
 }
 
-function pickVideo(dir, kitId = null) {
+function pickVideo(dir, kitId = null, isSample = false) {
   const outDir = path.join(dir, "out");
   const rendersDir = path.join(dir, "renders");
   const candidates = [
@@ -195,7 +200,7 @@ function pickVideo(dir, kitId = null) {
     }
   }
   const resolvedKitId = kitId || (path.basename(dir).startsWith("kit-") ? path.basename(dir).slice(4) : null);
-  if (resolvedKitId) {
+  if (isSample && resolvedKitId) {
     const sharedOut = path.join(WORKSPACE, "out", resolvedKitId);
     candidates.push(
       path.join(sharedOut, "master-9x16.mp4"),
@@ -239,7 +244,8 @@ export function projectSummary(dir, id) {
   const cfg = rootScript ? {} : readJson(path.join(dir, "data", "timeline-config.json"), {});
   const productData = promo ? readJson(path.join(dir, "data", "product.json"), {}) : {};
   const gates = gateState(dir, kit);
-  const master = pickVideo(dir, kit.id);
+  const isSampleDir = String(id || "").startsWith("kit-") || path.basename(dir) === "sample-project";
+  const master = pickVideo(dir, kit.id, isSampleDir);
   const poster = existsSync(path.join(dir, "out", "poster.jpg"))
     ? "out/poster.jpg"
     : existsSync(path.join(dir, "renders", "cover.png"))
@@ -248,7 +254,7 @@ export function projectSummary(dir, id) {
         ? "renders/scene-strip.jpg"
         : existsSync(path.join(dir, "renders", "contact-sheet.jpg"))
           ? "renders/contact-sheet.jpg"
-          : existsSync(path.join(WORKSPACE, "out", kit.id, "poster.jpg"))
+          : (isSampleDir && existsSync(path.join(WORKSPACE, "out", kit.id, "poster.jpg")))
             ? "out/poster.jpg"
             : null;
   const rawDir = path.join(dir, "assets", "raw");
@@ -298,11 +304,11 @@ export function listProjects({ fresh = false } = {}) {
   if (!fresh && _listCache.data && now - _listCache.at < LIST_TTL_MS) return _listCache.data;
   const projects = [];
   const seen = new Set();
-  const scanRoots = [WORKSPACE, path.join(WORKSPACE, "kits")];
+  const scanRoots = [path.join(WORKSPACE, "work", "studio"), WORKSPACE, path.join(WORKSPACE, "kits")];
   for (const rootDir of scanRoots) {
     if (!isDir(rootDir)) continue;
     for (const name of readdirSync(rootDir)) {
-      if (name.startsWith(".") || name === "sokinl-ai" || name === "kits" || seen.has(name)) continue;
+      if (name.startsWith(".") || name === "sokinl-ai" || name === "kits" || name === "work" || seen.has(name)) continue;
       if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(name)) continue;
       // Rác phòng thử nghiệm (QC tự tạo project tên qc1000-*) không hiện cho người dùng
       if (TEST_ARTIFACT_RE.test(name)) continue;
@@ -451,14 +457,45 @@ export function projectDetail(id) {
   };
 }
 
+export function slugTaken(slug) {
+  if (!slug) return false;
+  return (
+    existsSync(path.join(WORKSPACE, "work", "studio", slug)) ||
+    existsSync(path.join(WORKSPACE, slug)) ||
+    existsSync(path.join(WORKSPACE, "kits", slug))
+  );
+}
+
+export function uniqueSlug(base) {
+  const clean =
+    String(base || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9-]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 61)
+      .replace(/-+$/, "") || "video-moi";
+  if (!slugTaken(clean)) return clean;
+  let n = 2;
+  while (true) {
+    const suffix = `-${n++}`;
+    const head = clean.slice(0, 61 - suffix.length).replace(/-+$/, "") || "v";
+    const candidate = `${head}${suffix}`;
+    if (!slugTaken(candidate)) return candidate;
+  }
+}
+
 export function createProject({ kitId, slug, style, language, voice, engine }) {
   const kit = KITS[kitId];
   if (!kit) throw Object.assign(new Error(`kit "${kitId}" không có`), { status: 400 });
   // Kit chưa có khung tạo project: báo rõ đang hoàn thiện thay vì 500 "Cannot find module".
   if (HIDDEN_KITS.has(kitId)) throw Object.assign(new Error(`kit "${kitId}" đang hoàn thiện bộ khung tạo project — chọn kiểu khác, hoặc thử lại sau`), { status: 409 });
   if (!/^[a-z0-9][a-z0-9-]{0,60}$/.test(slug || "")) throw Object.assign(new Error("slug phải kebab-case: chỉ a-z, 0-9, dấu -"), { status: 400 });
-  const target = path.join(WORKSPACE, slug);
-  if (existsSync(target)) throw Object.assign(new Error(`${slug} đã tồn tại`), { status: 409 });
+  const workStudioDir = path.join(WORKSPACE, "work", "studio");
+  mkdirSync(workStudioDir, { recursive: true });
+  const target = path.join(workStudioDir, slug);
+  if (slugTaken(slug)) {
+    throw Object.assign(new Error(`${slug} đã tồn tại`), { status: 409 });
+  }
   const styleId = style || kit.styleDefault;
   if (!kit.styles.some((s) => s.id === styleId)) throw Object.assign(new Error(`style "${styleId}" không có trong kit ${kit.id}`), { status: 400 });
 
@@ -565,11 +602,15 @@ export function createProject({ kitId, slug, style, language, voice, engine }) {
     `--language=${language || kit.languageDefault}`,
   ];
   if (voice) args.push(`--voice=${voice}`);
+  const defaultVoiceMap = path.resolve(STUDIO_DIR, "..", "skills", "ds-tao-video", "scripts", "voice-map.json");
+  const childEnv = { ...process.env };
+  if (!childEnv.STUDIO_VOICE_MAP && existsSync(defaultVoiceMap)) childEnv.STUDIO_VOICE_MAP = defaultVoiceMap;
   return new Promise((resolve, reject) => {
-    execFile("node", args, { cwd: WORKSPACE, timeout: 120000 }, (err, stdout, stderr) => {
+    execFile("node", args, { cwd: WORKSPACE, env: childEnv, timeout: 120000 }, (err, stdout, stderr) => {
       if (err) return reject(Object.assign(new Error(`new-project lỗi: ${stderr || stdout || err.message}`), { status: 500 }));
       // profile-intro keeps its look in data/profile.json (its theme has no style presets for new-project).
       if (kit.id === "profile-intro") applyProfileStyle(target, styleId);
+      writeFileSync(path.join(target, KIT_MARKER), JSON.stringify({ kit: kit.id, aspect: kitAspect(kit) }, null, 2) + "\n");
       invalidateProjectList();
       const core = applyEngineCore(target);
       resolve({ ok: true, project: projectSummary(target, slug), log: `${String(stdout).trim()}${coreLog(core)}` });
@@ -649,7 +690,8 @@ export function resolveProjectFile(id, rel) {
     throw Object.assign(new Error("file không nằm trong danh sách cho phép"), { status: 403 });
   }
   if (existsSync(full) && statSafe(full)?.isFile()) return full;
-  if (clean.startsWith("out/")) {
+  const isSampleDir = String(id || "").startsWith("kit-") || path.basename(dir) === "sample-project";
+  if (isSampleDir && clean.startsWith("out/")) {
     const kit = detectKit(dir);
     const sharedFile = path.join(WORKSPACE, "out", kit.id, clean.slice(4));
     if (existsSync(sharedFile) && statSafe(sharedFile)?.isFile()) return sharedFile;

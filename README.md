@@ -1,10 +1,39 @@
-# SoKinL
+<p align="center">
+  <a href="https://studio.kimminso.com/"><img src="docs/readme/banner.png" alt="SoKinL – Tự động làm video ngắn bằng AI, 9:16 tiếng Việt" width="100%"></a>
+</p>
 
-> Xưởng sản xuất nội dung video ngắn **9:16** tự động hóa theo mô hình **Local-first** trên macOS — biến mọi đầu vào thành video hoàn chỉnh, đạt kiểm định chất lượng và sẵn sàng đăng.
->
-> 🎬 **Dùng thử ngay trên web: [SoKinL Studio — studio.kimminso.com](https://studio.kimminso.com/)** (dựng video từ một câu mô tả, miễn phí) · Trang giới thiệu: [sbanhoy.github.io/SoKinL](https://sbanhoy.github.io/SoKinL/)
->
-> *A one-person, local-first studio on macOS that turns briefs and talking-head footage into QC-checked vertical (9:16) short videos in Vietnamese, run by a team of AI agents.*
+<h1 align="center">SoKinL</h1>
+
+<p align="center">
+  <b>Xưởng làm video ngắn bằng AI</b> cho TikTok, Reels, YouTube Shorts · 9:16 · tiếng Việt · chạy local trên macOS
+  <br>
+  <i>A local-first AI short-video studio that turns briefs and talking-head footage into QC-checked vertical videos in Vietnamese.</i>
+</p>
+
+<p align="center">
+  <a href="https://studio.kimminso.com/"><img alt="Dùng thử SoKinL Studio" src="https://img.shields.io/badge/D%C3%B9ng%20th%E1%BB%AD-SoKinL%20Studio-FFA800?style=for-the-badge"></a>
+  <a href="https://sbanhoy.github.io/SoKinL/"><img alt="Trang giới thiệu" src="https://img.shields.io/badge/Gi%E1%BB%9Bi%20thi%E1%BB%87u-sbanhoy.github.io-0046FF?style=for-the-badge"></a>
+  <a href="LICENSE"><img alt="License CC BY-NC 4.0" src="https://img.shields.io/badge/License-CC%20BY--NC%204.0-1F2B5B?style=for-the-badge"></a>
+</p>
+
+<p align="center">
+  <img alt="Remotion" src="https://img.shields.io/badge/Remotion-0B1638?logo=remotion&logoColor=white">
+  <img alt="FFmpeg" src="https://img.shields.io/badge/FFmpeg-0B1638?logo=ffmpeg&logoColor=white">
+  <img alt="Node.js" src="https://img.shields.io/badge/Node.js-0B1638?logo=nodedotjs&logoColor=white">
+  <img alt="Python" src="https://img.shields.io/badge/Python-0B1638?logo=python&logoColor=white">
+  <img alt="Claude" src="https://img.shields.io/badge/Claude%20Code-0B1638?logo=anthropic&logoColor=white">
+  <img alt="macOS" src="https://img.shields.io/badge/macOS-0B1638?logo=apple&logoColor=white">
+</p>
+
+## Dùng thử ngay: SoKinL Studio
+
+Gõ một câu mô tả, chọn kiểu video, nhận MP4 dọc 9:16. Miễn phí, không cần tài khoản: **[studio.kimminso.com](https://studio.kimminso.com/)**
+
+<p align="center">
+  <img src="docs/readme/studio-desktop.jpg" alt="SoKinL Studio trên máy tính" width="68%">
+  &nbsp;
+  <img src="docs/readme/studio-mobile.jpg" alt="SoKinL Studio trên điện thoại" width="22%">
+</p>
 
 ---
 

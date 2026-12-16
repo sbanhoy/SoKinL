@@ -1,0 +1,2284 @@
+{
+ "nhom": {
+  "a-roll-chu": [
+   {
+    "video": "DfXtF3AlbTc",
+    "canh": 1,
+    "bat_dau": 0.0,
+    "ket_thuc": 3.1,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfXtF3AlbTc/l1/to-khung/canh_01.jpg"
+   },
+   {
+    "video": "DfXtF3AlbTc",
+    "canh": 4,
+    "bat_dau": 6.84,
+    "ket_thuc": 8.44,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfXtF3AlbTc/l1/to-khung/canh_04.jpg"
+   },
+   {
+    "video": "DfXtF3AlbTc",
+    "canh": 9,
+    "bat_dau": 16.28,
+    "ket_thuc": 17.52,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfXtF3AlbTc/l1/to-khung/canh_09.jpg"
+   },
+   {
+    "video": "DfXtF3AlbTc",
+    "canh": 11,
+    "bat_dau": 19.2,
+    "ket_thuc": 21.2,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfXtF3AlbTc/l1/to-khung/canh_11.jpg"
+   },
+   {
+    "video": "DfXtF3AlbTc",
+    "canh": 14,
+    "bat_dau": 26.4,
+    "ket_thuc": 31.98,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfXtF3AlbTc/l1/to-khung/canh_14.jpg"
+   },
+   {
+    "video": "DfXtF3AlbTc",
+    "canh": 16,
+    "bat_dau": 33.78,
+    "ket_thuc": 35.64,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfXtF3AlbTc/l1/to-khung/canh_16.jpg"
+   },
+   {
+    "video": "DfXtF3AlbTc",
+    "canh": 19,
+    "bat_dau": 38.47,
+    "ket_thuc": 39.61,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfXtF3AlbTc/l1/to-khung/canh_19.jpg"
+   },
+   {
+    "video": "DfXtF3AlbTc",
+    "canh": 21,
+    "bat_dau": 41.61,
+    "ket_thuc": 44.78,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfXtF3AlbTc/l1/to-khung/canh_21.jpg"
+   },
+   {
+    "video": "DfXtF3AlbTc",
+    "canh": 22,
+    "bat_dau": 44.78,
+    "ket_thuc": 47.58,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfXtF3AlbTc/l1/to-khung/canh_22.jpg"
+   },
+   {
+    "video": "DfXtF3AlbTc",
+    "canh": 25,
+    "bat_dau": 50.62,
+    "ket_thuc": 51.44,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfXtF3AlbTc/l1/to-khung/canh_25.jpg"
+   },
+   {
+    "video": "DfXtF3AlbTc",
+    "canh": 27,
+    "bat_dau": 52.52,
+    "ket_thuc": 58.3,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfXtF3AlbTc/l1/to-khung/canh_27.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 4,
+    "bat_dau": 4.08,
+    "ket_thuc": 5.08,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_04.jpg"
+   },
+   {
+    "video": "yt_5QZqWIEgVVA",
+    "canh": 9,
+    "bat_dau": 1.96,
+    "ket_thuc": 3.76,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_5QZqWIEgVVA/l1/to-khung/canh_09.jpg"
+   },
+   {
+    "video": "yt_5QZqWIEgVVA",
+    "canh": 11,
+    "bat_dau": 5.43,
+    "ket_thuc": 9.48,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_5QZqWIEgVVA/l1/to-khung/canh_11.jpg"
+   },
+   {
+    "video": "yt_5QZqWIEgVVA",
+    "canh": 14,
+    "bat_dau": 11.78,
+    "ket_thuc": 12.87,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_5QZqWIEgVVA/l1/to-khung/canh_14.jpg"
+   },
+   {
+    "video": "yt_5QZqWIEgVVA",
+    "canh": 17,
+    "bat_dau": 16.38,
+    "ket_thuc": 18.34,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_5QZqWIEgVVA/l1/to-khung/canh_17.jpg"
+   },
+   {
+    "video": "yt_5QZqWIEgVVA",
+    "canh": 19,
+    "bat_dau": 19.84,
+    "ket_thuc": 20.8,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_5QZqWIEgVVA/l1/to-khung/canh_19.jpg"
+   },
+   {
+    "video": "yt_5QZqWIEgVVA",
+    "canh": 21,
+    "bat_dau": 21.47,
+    "ket_thuc": 22.56,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_5QZqWIEgVVA/l1/to-khung/canh_21.jpg"
+   },
+   {
+    "video": "yt_5QZqWIEgVVA",
+    "canh": 26,
+    "bat_dau": 27.74,
+    "ket_thuc": 30.08,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_5QZqWIEgVVA/l1/to-khung/canh_26.jpg"
+   },
+   {
+    "video": "yt_5QZqWIEgVVA",
+    "canh": 29,
+    "bat_dau": 33.34,
+    "ket_thuc": 37.64,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_5QZqWIEgVVA/l1/to-khung/canh_29.jpg"
+   },
+   {
+    "video": "yt_N_HqAevU2Zk",
+    "canh": 1,
+    "bat_dau": 0.0,
+    "ket_thuc": 0.38,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_N_HqAevU2Zk/l1/to-khung/canh_01.jpg"
+   },
+   {
+    "video": "yt_N_HqAevU2Zk",
+    "canh": 5,
+    "bat_dau": 1.42,
+    "ket_thuc": 4.23,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_N_HqAevU2Zk/l1/to-khung/canh_05.jpg"
+   },
+   {
+    "video": "yt_N_HqAevU2Zk",
+    "canh": 9,
+    "bat_dau": 6.65,
+    "ket_thuc": 8.9,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_N_HqAevU2Zk/l1/to-khung/canh_09.jpg"
+   },
+   {
+    "video": "yt_N_HqAevU2Zk",
+    "canh": 11,
+    "bat_dau": 10.12,
+    "ket_thuc": 10.98,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_N_HqAevU2Zk/l1/to-khung/canh_11.jpg"
+   },
+   {
+    "video": "yt_N_HqAevU2Zk",
+    "canh": 13,
+    "bat_dau": 12.92,
+    "ket_thuc": 14.02,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_N_HqAevU2Zk/l1/to-khung/canh_13.jpg"
+   },
+   {
+    "video": "yt_N_HqAevU2Zk",
+    "canh": 15,
+    "bat_dau": 16.93,
+    "ket_thuc": 19.55,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_N_HqAevU2Zk/l1/to-khung/canh_15.jpg"
+   },
+   {
+    "video": "yt_N_HqAevU2Zk",
+    "canh": 17,
+    "bat_dau": 20.32,
+    "ket_thuc": 21.32,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_N_HqAevU2Zk/l1/to-khung/canh_17.jpg"
+   },
+   {
+    "video": "yt_N_HqAevU2Zk",
+    "canh": 20,
+    "bat_dau": 22.98,
+    "ket_thuc": 24.43,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_N_HqAevU2Zk/l1/to-khung/canh_20.jpg"
+   },
+   {
+    "video": "yt_N_HqAevU2Zk",
+    "canh": 24,
+    "bat_dau": 28.35,
+    "ket_thuc": 29.0,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_N_HqAevU2Zk/l1/to-khung/canh_24.jpg"
+   },
+   {
+    "video": "yt_N_HqAevU2Zk",
+    "canh": 27,
+    "bat_dau": 31.05,
+    "ket_thuc": 31.73,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_N_HqAevU2Zk/l1/to-khung/canh_27.jpg"
+   },
+   {
+    "video": "yt_N_HqAevU2Zk",
+    "canh": 29,
+    "bat_dau": 33.17,
+    "ket_thuc": 36.75,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_N_HqAevU2Zk/l1/to-khung/canh_29.jpg"
+   },
+   {
+    "video": "yt_N_HqAevU2Zk",
+    "canh": 8,
+    "bat_dau": 6.03,
+    "ket_thuc": 6.65,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_N_HqAevU2Zk/l1/to-khung/canh_08.jpg"
+   },
+   {
+    "video": "yt_l8ekgnw4_E0",
+    "canh": 3,
+    "bat_dau": 2.87,
+    "ket_thuc": 5.67,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_l8ekgnw4_E0/l1/to-khung/canh_03.jpg"
+   },
+   {
+    "video": "yt_l8ekgnw4_E0",
+    "canh": 5,
+    "bat_dau": 6.63,
+    "ket_thuc": 10.07,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_l8ekgnw4_E0/l1/to-khung/canh_05.jpg"
+   },
+   {
+    "video": "yt_l8ekgnw4_E0",
+    "canh": 6,
+    "bat_dau": 10.07,
+    "ket_thuc": 11.33,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_l8ekgnw4_E0/l1/to-khung/canh_06.jpg"
+   },
+   {
+    "video": "yt_l8ekgnw4_E0",
+    "canh": 10,
+    "bat_dau": 16.33,
+    "ket_thuc": 22.03,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_l8ekgnw4_E0/l1/to-khung/canh_10.jpg"
+   },
+   {
+    "video": "yt_l8ekgnw4_E0",
+    "canh": 12,
+    "bat_dau": 24.93,
+    "ket_thuc": 28.7,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_l8ekgnw4_E0/l1/to-khung/canh_12.jpg"
+   },
+   {
+    "video": "yt_l8ekgnw4_E0",
+    "canh": 13,
+    "bat_dau": 28.7,
+    "ket_thuc": 32.47,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_l8ekgnw4_E0/l1/to-khung/canh_13.jpg"
+   },
+   {
+    "video": "yt_l8ekgnw4_E0",
+    "canh": 16,
+    "bat_dau": 34.63,
+    "ket_thuc": 37.6,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_l8ekgnw4_E0/l1/to-khung/canh_16.jpg"
+   },
+   {
+    "video": "yt_l8ekgnw4_E0",
+    "canh": 18,
+    "bat_dau": 40.77,
+    "ket_thuc": 42.4,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_l8ekgnw4_E0/l1/to-khung/canh_18.jpg"
+   },
+   {
+    "video": "yt_l8ekgnw4_E0",
+    "canh": 19,
+    "bat_dau": 42.4,
+    "ket_thuc": 48.2,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_l8ekgnw4_E0/l1/to-khung/canh_19.jpg"
+   },
+   {
+    "video": "yt_l8ekgnw4_E0",
+    "canh": 22,
+    "bat_dau": 55.0,
+    "ket_thuc": 58.9,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_l8ekgnw4_E0/l1/to-khung/canh_22.jpg"
+   },
+   {
+    "video": "yt_l8ekgnw4_E0",
+    "canh": 29,
+    "bat_dau": 61.53,
+    "ket_thuc": 62.9,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_l8ekgnw4_E0/l1/to-khung/canh_29.jpg"
+   },
+   {
+    "video": "yt_l8ekgnw4_E0",
+    "canh": 30,
+    "bat_dau": 62.9,
+    "ket_thuc": 65.47,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_l8ekgnw4_E0/l1/to-khung/canh_30.jpg"
+   },
+   {
+    "video": "yt_l8ekgnw4_E0",
+    "canh": 32,
+    "bat_dau": 67.2,
+    "ket_thuc": 69.0,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_l8ekgnw4_E0/l1/to-khung/canh_32.jpg"
+   },
+   {
+    "video": "yt_fIweUN5LoUU",
+    "canh": 1,
+    "bat_dau": 0.0,
+    "ket_thuc": 1.07,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_fIweUN5LoUU/l1/to-khung/canh_01.jpg"
+   },
+   {
+    "video": "yt_fIweUN5LoUU",
+    "canh": 4,
+    "bat_dau": 2.97,
+    "ket_thuc": 5.63,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_fIweUN5LoUU/l1/to-khung/canh_04.jpg"
+   },
+   {
+    "video": "yt_fIweUN5LoUU",
+    "canh": 8,
+    "bat_dau": 10.27,
+    "ket_thuc": 12.17,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_fIweUN5LoUU/l1/to-khung/canh_08.jpg"
+   },
+   {
+    "video": "yt_fIweUN5LoUU",
+    "canh": 10,
+    "bat_dau": 13.57,
+    "ket_thuc": 14.17,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_fIweUN5LoUU/l1/to-khung/canh_10.jpg"
+   },
+   {
+    "video": "yt_fIweUN5LoUU",
+    "canh": 13,
+    "bat_dau": 19.47,
+    "ket_thuc": 20.4,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_fIweUN5LoUU/l1/to-khung/canh_13.jpg"
+   },
+   {
+    "video": "yt_fIweUN5LoUU",
+    "canh": 15,
+    "bat_dau": 22.1,
+    "ket_thuc": 23.8,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_fIweUN5LoUU/l1/to-khung/canh_15.jpg"
+   },
+   {
+    "video": "yt_fIweUN5LoUU",
+    "canh": 17,
+    "bat_dau": 25.57,
+    "ket_thuc": 26.23,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_fIweUN5LoUU/l1/to-khung/canh_17.jpg"
+   },
+   {
+    "video": "yt_fIweUN5LoUU",
+    "canh": 20,
+    "bat_dau": 28.8,
+    "ket_thuc": 32.9,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_fIweUN5LoUU/l1/to-khung/canh_20.jpg"
+   },
+   {
+    "video": "yt_fIweUN5LoUU",
+    "canh": 22,
+    "bat_dau": 34.13,
+    "ket_thuc": 35.67,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_fIweUN5LoUU/l1/to-khung/canh_22.jpg"
+   },
+   {
+    "video": "yt_fIweUN5LoUU",
+    "canh": 24,
+    "bat_dau": 37.17,
+    "ket_thuc": 38.57,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_fIweUN5LoUU/l1/to-khung/canh_24.jpg"
+   },
+   {
+    "video": "yt_fIweUN5LoUU",
+    "canh": 26,
+    "bat_dau": 39.9,
+    "ket_thuc": 40.73,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_fIweUN5LoUU/l1/to-khung/canh_26.jpg"
+   },
+   {
+    "video": "yt_fIweUN5LoUU",
+    "canh": 28,
+    "bat_dau": 42.27,
+    "ket_thuc": 44.39,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_fIweUN5LoUU/l1/to-khung/canh_28.jpg"
+   },
+   {
+    "video": "yt_ktwKW7mRBX4",
+    "canh": 1,
+    "bat_dau": 0.0,
+    "ket_thuc": 5.53,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_ktwKW7mRBX4/l1/to-khung/canh_01.jpg"
+   },
+   {
+    "video": "yt_ktwKW7mRBX4",
+    "canh": 4,
+    "bat_dau": 13.93,
+    "ket_thuc": 26.83,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_ktwKW7mRBX4/l1/to-khung/canh_04.jpg"
+   },
+   {
+    "video": "yt_ktwKW7mRBX4",
+    "canh": 5,
+    "bat_dau": 26.83,
+    "ket_thuc": 37.77,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_ktwKW7mRBX4/l1/to-khung/canh_05.jpg"
+   },
+   {
+    "video": "yt_ktwKW7mRBX4",
+    "canh": 6,
+    "bat_dau": 37.77,
+    "ket_thuc": 47.4,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_ktwKW7mRBX4/l1/to-khung/canh_06.jpg"
+   },
+   {
+    "video": "yt_ktwKW7mRBX4",
+    "canh": 8,
+    "bat_dau": 49.8,
+    "ket_thuc": 60.0,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_ktwKW7mRBX4/l1/to-khung/canh_08.jpg"
+   },
+   {
+    "video": "yt_8jssje9jicw",
+    "canh": 1,
+    "bat_dau": 0.0,
+    "ket_thuc": 1.13,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_8jssje9jicw/l1/to-khung/canh_01.jpg"
+   },
+   {
+    "video": "yt_8jssje9jicw",
+    "canh": 4,
+    "bat_dau": 3.6,
+    "ket_thuc": 5.0,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_8jssje9jicw/l1/to-khung/canh_04.jpg"
+   },
+   {
+    "video": "yt_8jssje9jicw",
+    "canh": 7,
+    "bat_dau": 6.0,
+    "ket_thuc": 9.23,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_8jssje9jicw/l1/to-khung/canh_07.jpg"
+   },
+   {
+    "video": "yt_8jssje9jicw",
+    "canh": 9,
+    "bat_dau": 11.33,
+    "ket_thuc": 12.13,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_8jssje9jicw/l1/to-khung/canh_09.jpg"
+   },
+   {
+    "video": "yt_8jssje9jicw",
+    "canh": 10,
+    "bat_dau": 12.13,
+    "ket_thuc": 14.33,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_8jssje9jicw/l1/to-khung/canh_10.jpg"
+   },
+   {
+    "video": "yt_8jssje9jicw",
+    "canh": 13,
+    "bat_dau": 18.33,
+    "ket_thuc": 19.3,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_8jssje9jicw/l1/to-khung/canh_13.jpg"
+   },
+   {
+    "video": "yt_8jssje9jicw",
+    "canh": 17,
+    "bat_dau": 22.47,
+    "ket_thuc": 25.13,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_8jssje9jicw/l1/to-khung/canh_17.jpg"
+   },
+   {
+    "video": "yt_8jssje9jicw",
+    "canh": 18,
+    "bat_dau": 25.13,
+    "ket_thuc": 27.1,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_8jssje9jicw/l1/to-khung/canh_18.jpg"
+   },
+   {
+    "video": "yt_8jssje9jicw",
+    "canh": 21,
+    "bat_dau": 30.43,
+    "ket_thuc": 33.13,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_8jssje9jicw/l1/to-khung/canh_21.jpg"
+   },
+   {
+    "video": "yt_8jssje9jicw",
+    "canh": 22,
+    "bat_dau": 33.13,
+    "ket_thuc": 36.63,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_8jssje9jicw/l1/to-khung/canh_22.jpg"
+   },
+   {
+    "video": "yt_8jssje9jicw",
+    "canh": 24,
+    "bat_dau": 38.13,
+    "ket_thuc": 40.5,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_8jssje9jicw/l1/to-khung/canh_24.jpg"
+   },
+   {
+    "video": "yt_8jssje9jicw",
+    "canh": 26,
+    "bat_dau": 41.77,
+    "ket_thuc": 42.2,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_8jssje9jicw/l1/to-khung/canh_26.jpg"
+   },
+   {
+    "video": "yt_8jssje9jicw",
+    "canh": 29,
+    "bat_dau": 43.2,
+    "ket_thuc": 44.27,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_8jssje9jicw/l1/to-khung/canh_29.jpg"
+   },
+   {
+    "video": "yt_8jssje9jicw",
+    "canh": 30,
+    "bat_dau": 44.27,
+    "ket_thuc": 46.7,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_8jssje9jicw/l1/to-khung/canh_30.jpg"
+   },
+   {
+    "video": "yt_8jssje9jicw",
+    "canh": 32,
+    "bat_dau": 47.87,
+    "ket_thuc": 51.9,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_8jssje9jicw/l1/to-khung/canh_32.jpg"
+   },
+   {
+    "video": "yt_8jssje9jicw",
+    "canh": 33,
+    "bat_dau": 51.9,
+    "ket_thuc": 53.53,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_8jssje9jicw/l1/to-khung/canh_33.jpg"
+   },
+   {
+    "video": "yt_poQOOHAcKlA",
+    "canh": 1,
+    "bat_dau": 0.0,
+    "ket_thuc": 1.54,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_poQOOHAcKlA/l1/to-khung/canh_01.jpg"
+   },
+   {
+    "video": "yt_poQOOHAcKlA",
+    "canh": 11,
+    "bat_dau": 9.46,
+    "ket_thuc": 13.42,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_poQOOHAcKlA/l1/to-khung/canh_11.jpg"
+   },
+   {
+    "video": "yt_poQOOHAcKlA",
+    "canh": 13,
+    "bat_dau": 17.04,
+    "ket_thuc": 19.04,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_poQOOHAcKlA/l1/to-khung/canh_13.jpg"
+   },
+   {
+    "video": "yt_poQOOHAcKlA",
+    "canh": 19,
+    "bat_dau": 20.96,
+    "ket_thuc": 29.0,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_poQOOHAcKlA/l1/to-khung/canh_19.jpg"
+   },
+   {
+    "video": "yt_poQOOHAcKlA",
+    "canh": 23,
+    "bat_dau": 30.21,
+    "ket_thuc": 31.08,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_poQOOHAcKlA/l1/to-khung/canh_23.jpg"
+   },
+   {
+    "video": "yt_poQOOHAcKlA",
+    "canh": 27,
+    "bat_dau": 32.33,
+    "ket_thuc": 33.46,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_poQOOHAcKlA/l1/to-khung/canh_27.jpg"
+   },
+   {
+    "video": "yt_poQOOHAcKlA",
+    "canh": 31,
+    "bat_dau": 34.25,
+    "ket_thuc": 37.58,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_poQOOHAcKlA/l1/to-khung/canh_31.jpg"
+   }
+  ],
+  "broll-chu": [
+   {
+    "video": "DfXtF3AlbTc",
+    "canh": 2,
+    "bat_dau": 3.1,
+    "ket_thuc": 4.4,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfXtF3AlbTc/l1/to-khung/canh_02.jpg"
+   },
+   {
+    "video": "DfXtF3AlbTc",
+    "canh": 3,
+    "bat_dau": 4.4,
+    "ket_thuc": 6.84,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfXtF3AlbTc/l1/to-khung/canh_03.jpg"
+   },
+   {
+    "video": "DfXtF3AlbTc",
+    "canh": 6,
+    "bat_dau": 10.54,
+    "ket_thuc": 11.58,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfXtF3AlbTc/l1/to-khung/canh_06.jpg"
+   },
+   {
+    "video": "DfXtF3AlbTc",
+    "canh": 7,
+    "bat_dau": 11.58,
+    "ket_thuc": 13.25,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfXtF3AlbTc/l1/to-khung/canh_07.jpg"
+   },
+   {
+    "video": "DfXtF3AlbTc",
+    "canh": 12,
+    "bat_dau": 21.2,
+    "ket_thuc": 23.32,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfXtF3AlbTc/l1/to-khung/canh_12.jpg"
+   },
+   {
+    "video": "DfXtF3AlbTc",
+    "canh": 13,
+    "bat_dau": 23.32,
+    "ket_thuc": 26.4,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfXtF3AlbTc/l1/to-khung/canh_13.jpg"
+   },
+   {
+    "video": "DfXtF3AlbTc",
+    "canh": 17,
+    "bat_dau": 35.64,
+    "ket_thuc": 37.27,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfXtF3AlbTc/l1/to-khung/canh_17.jpg"
+   },
+   {
+    "video": "DfXtF3AlbTc",
+    "canh": 18,
+    "bat_dau": 37.27,
+    "ket_thuc": 38.47,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfXtF3AlbTc/l1/to-khung/canh_18.jpg"
+   },
+   {
+    "video": "DfXtF3AlbTc",
+    "canh": 26,
+    "bat_dau": 51.44,
+    "ket_thuc": 52.52,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfXtF3AlbTc/l1/to-khung/canh_26.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 3,
+    "bat_dau": 3.27,
+    "ket_thuc": 3.83,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_03.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 4,
+    "bat_dau": 3.83,
+    "ket_thuc": 4.67,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_04.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 5,
+    "bat_dau": 4.67,
+    "ket_thuc": 5.93,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_05.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 10,
+    "bat_dau": 13.07,
+    "ket_thuc": 14.07,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_10.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 12,
+    "bat_dau": 17.67,
+    "ket_thuc": 18.55,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_12.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 13,
+    "bat_dau": 18.55,
+    "ket_thuc": 19.35,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_13.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 15,
+    "bat_dau": 20.17,
+    "ket_thuc": 20.83,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_15.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 22,
+    "bat_dau": 32.5,
+    "ket_thuc": 33.73,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_22.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 23,
+    "bat_dau": 33.73,
+    "ket_thuc": 34.5,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_23.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 26,
+    "bat_dau": 36.23,
+    "ket_thuc": 37.5,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_26.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 27,
+    "bat_dau": 37.5,
+    "ket_thuc": 39.0,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_27.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 28,
+    "bat_dau": 39.0,
+    "ket_thuc": 40.4,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_28.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 33,
+    "bat_dau": 46.9,
+    "ket_thuc": 47.4,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_33.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 34,
+    "bat_dau": 47.4,
+    "ket_thuc": 48.17,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_34.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 35,
+    "bat_dau": 48.17,
+    "ket_thuc": 49.67,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_35.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 37,
+    "bat_dau": 51.73,
+    "ket_thuc": 53.57,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_37.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 38,
+    "bat_dau": 53.57,
+    "ket_thuc": 54.4,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_38.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 39,
+    "bat_dau": 54.4,
+    "ket_thuc": 55.5,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_39.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 41,
+    "bat_dau": 57.23,
+    "ket_thuc": 59.0,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_41.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 42,
+    "bat_dau": 59.0,
+    "ket_thuc": 60.23,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_42.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 45,
+    "bat_dau": 68.17,
+    "ket_thuc": 70.23,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_45.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 49,
+    "bat_dau": 78.17,
+    "ket_thuc": 79.23,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_49.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 50,
+    "bat_dau": 79.23,
+    "ket_thuc": 80.17,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_50.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 51,
+    "bat_dau": 80.17,
+    "ket_thuc": 81.73,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_51.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 54,
+    "bat_dau": 86.4,
+    "ket_thuc": 87.67,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_54.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 55,
+    "bat_dau": 87.67,
+    "ket_thuc": 89.5,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_55.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 56,
+    "bat_dau": 89.5,
+    "ket_thuc": 90.57,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_56.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 58,
+    "bat_dau": 94.63,
+    "ket_thuc": 96.4,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_58.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 60,
+    "bat_dau": 97.23,
+    "ket_thuc": 98.33,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_60.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 61,
+    "bat_dau": 98.33,
+    "ket_thuc": 99.9,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_61.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 63,
+    "bat_dau": 102.0,
+    "ket_thuc": 104.0,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_63.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 65,
+    "bat_dau": 105.57,
+    "ket_thuc": 106.4,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_65.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 66,
+    "bat_dau": 106.4,
+    "ket_thuc": 106.9,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_66.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 67,
+    "bat_dau": 106.9,
+    "ket_thuc": 107.23,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_67.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 68,
+    "bat_dau": 107.23,
+    "ket_thuc": 107.73,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_68.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 3,
+    "bat_dau": 2.92,
+    "ket_thuc": 4.08,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_03.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 5,
+    "bat_dau": 5.08,
+    "ket_thuc": 6.33,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_05.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 8,
+    "bat_dau": 9.08,
+    "ket_thuc": 9.5,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_08.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 10,
+    "bat_dau": 12.5,
+    "ket_thuc": 13.75,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_10.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 15,
+    "bat_dau": 26.17,
+    "ket_thuc": 27.08,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_15.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 16,
+    "bat_dau": 27.08,
+    "ket_thuc": 28.08,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_16.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 18,
+    "bat_dau": 33.0,
+    "ket_thuc": 35.5,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_18.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 19,
+    "bat_dau": 35.5,
+    "ket_thuc": 36.75,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_19.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 26,
+    "bat_dau": 47.83,
+    "ket_thuc": 48.75,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_26.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 27,
+    "bat_dau": 48.75,
+    "ket_thuc": 50.33,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_27.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 28,
+    "bat_dau": 50.33,
+    "ket_thuc": 52.17,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_28.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 30,
+    "bat_dau": 53.58,
+    "ket_thuc": 54.92,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_30.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 31,
+    "bat_dau": 54.92,
+    "ket_thuc": 56.25,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_31.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 32,
+    "bat_dau": 56.25,
+    "ket_thuc": 57.67,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_32.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 41,
+    "bat_dau": 75.67,
+    "ket_thuc": 76.42,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_41.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 42,
+    "bat_dau": 76.42,
+    "ket_thuc": 79.08,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_42.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 43,
+    "bat_dau": 79.08,
+    "ket_thuc": 80.0,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_43.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 50,
+    "bat_dau": 95.0,
+    "ket_thuc": 98.0,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_50.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 52,
+    "bat_dau": 100.83,
+    "ket_thuc": 103.25,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_52.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 53,
+    "bat_dau": 103.25,
+    "ket_thuc": 104.17,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_53.jpg"
+   },
+   {
+    "video": "yt_5QZqWIEgVVA",
+    "canh": 1,
+    "bat_dau": 0.0,
+    "ket_thuc": 0.29,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_5QZqWIEgVVA/l1/to-khung/canh_01.jpg"
+   },
+   {
+    "video": "yt_5QZqWIEgVVA",
+    "canh": 2,
+    "bat_dau": 0.29,
+    "ket_thuc": 0.5,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_5QZqWIEgVVA/l1/to-khung/canh_02.jpg"
+   },
+   {
+    "video": "yt_5QZqWIEgVVA",
+    "canh": 3,
+    "bat_dau": 0.5,
+    "ket_thuc": 0.71,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_5QZqWIEgVVA/l1/to-khung/canh_03.jpg"
+   },
+   {
+    "video": "yt_5QZqWIEgVVA",
+    "canh": 4,
+    "bat_dau": 0.71,
+    "ket_thuc": 0.88,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_5QZqWIEgVVA/l1/to-khung/canh_04.jpg"
+   },
+   {
+    "video": "yt_5QZqWIEgVVA",
+    "canh": 5,
+    "bat_dau": 0.88,
+    "ket_thuc": 1.13,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_5QZqWIEgVVA/l1/to-khung/canh_05.jpg"
+   },
+   {
+    "video": "yt_5QZqWIEgVVA",
+    "canh": 6,
+    "bat_dau": 1.13,
+    "ket_thuc": 1.34,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_5QZqWIEgVVA/l1/to-khung/canh_06.jpg"
+   },
+   {
+    "video": "yt_5QZqWIEgVVA",
+    "canh": 7,
+    "bat_dau": 1.34,
+    "ket_thuc": 1.63,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_5QZqWIEgVVA/l1/to-khung/canh_07.jpg"
+   },
+   {
+    "video": "yt_5QZqWIEgVVA",
+    "canh": 8,
+    "bat_dau": 1.63,
+    "ket_thuc": 1.96,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_5QZqWIEgVVA/l1/to-khung/canh_08.jpg"
+   },
+   {
+    "video": "yt_5QZqWIEgVVA",
+    "canh": 15,
+    "bat_dau": 12.87,
+    "ket_thuc": 14.91,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_5QZqWIEgVVA/l1/to-khung/canh_15.jpg"
+   },
+   {
+    "video": "yt_5QZqWIEgVVA",
+    "canh": 16,
+    "bat_dau": 14.91,
+    "ket_thuc": 16.38,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_5QZqWIEgVVA/l1/to-khung/canh_16.jpg"
+   },
+   {
+    "video": "yt_N_HqAevU2Zk",
+    "canh": 2,
+    "bat_dau": 0.38,
+    "ket_thuc": 0.63,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_N_HqAevU2Zk/l1/to-khung/canh_02.jpg"
+   },
+   {
+    "video": "yt_N_HqAevU2Zk",
+    "canh": 3,
+    "bat_dau": 0.63,
+    "ket_thuc": 0.88,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_N_HqAevU2Zk/l1/to-khung/canh_03.jpg"
+   },
+   {
+    "video": "yt_N_HqAevU2Zk",
+    "canh": 10,
+    "bat_dau": 8.9,
+    "ket_thuc": 10.12,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_N_HqAevU2Zk/l1/to-khung/canh_10.jpg"
+   },
+   {
+    "video": "yt_N_HqAevU2Zk",
+    "canh": 14,
+    "bat_dau": 14.02,
+    "ket_thuc": 16.93,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_N_HqAevU2Zk/l1/to-khung/canh_14.jpg"
+   },
+   {
+    "video": "yt_N_HqAevU2Zk",
+    "canh": 16,
+    "bat_dau": 19.55,
+    "ket_thuc": 20.32,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_N_HqAevU2Zk/l1/to-khung/canh_16.jpg"
+   },
+   {
+    "video": "yt_N_HqAevU2Zk",
+    "canh": 25,
+    "bat_dau": 29.0,
+    "ket_thuc": 29.8,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_N_HqAevU2Zk/l1/to-khung/canh_25.jpg"
+   },
+   {
+    "video": "yt_N_HqAevU2Zk",
+    "canh": 26,
+    "bat_dau": 29.8,
+    "ket_thuc": 31.05,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_N_HqAevU2Zk/l1/to-khung/canh_26.jpg"
+   },
+   {
+    "video": "yt_N_HqAevU2Zk",
+    "canh": 28,
+    "bat_dau": 31.73,
+    "ket_thuc": 33.17,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_N_HqAevU2Zk/l1/to-khung/canh_28.jpg"
+   },
+   {
+    "video": "DfXtF3AlbTc",
+    "canh": 20,
+    "bat_dau": 39.61,
+    "ket_thuc": 41.61,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfXtF3AlbTc/l1/to-khung/canh_20.jpg"
+   },
+   {
+    "video": "yt_l8ekgnw4_E0",
+    "canh": 2,
+    "bat_dau": 1.0,
+    "ket_thuc": 2.87,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_l8ekgnw4_E0/l1/to-khung/canh_02.jpg"
+   },
+   {
+    "video": "yt_l8ekgnw4_E0",
+    "canh": 7,
+    "bat_dau": 11.33,
+    "ket_thuc": 14.27,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_l8ekgnw4_E0/l1/to-khung/canh_07.jpg"
+   },
+   {
+    "video": "yt_l8ekgnw4_E0",
+    "canh": 8,
+    "bat_dau": 14.27,
+    "ket_thuc": 14.97,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_l8ekgnw4_E0/l1/to-khung/canh_08.jpg"
+   },
+   {
+    "video": "yt_l8ekgnw4_E0",
+    "canh": 9,
+    "bat_dau": 14.97,
+    "ket_thuc": 16.33,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_l8ekgnw4_E0/l1/to-khung/canh_09.jpg"
+   },
+   {
+    "video": "yt_l8ekgnw4_E0",
+    "canh": 14,
+    "bat_dau": 32.47,
+    "ket_thuc": 33.37,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_l8ekgnw4_E0/l1/to-khung/canh_14.jpg"
+   },
+   {
+    "video": "yt_l8ekgnw4_E0",
+    "canh": 15,
+    "bat_dau": 33.37,
+    "ket_thuc": 34.63,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_l8ekgnw4_E0/l1/to-khung/canh_15.jpg"
+   },
+   {
+    "video": "yt_l8ekgnw4_E0",
+    "canh": 17,
+    "bat_dau": 37.6,
+    "ket_thuc": 40.77,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_l8ekgnw4_E0/l1/to-khung/canh_17.jpg"
+   },
+   {
+    "video": "yt_l8ekgnw4_E0",
+    "canh": 23,
+    "bat_dau": 58.9,
+    "ket_thuc": 59.37,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_l8ekgnw4_E0/l1/to-khung/canh_23.jpg"
+   },
+   {
+    "video": "yt_l8ekgnw4_E0",
+    "canh": 24,
+    "bat_dau": 59.37,
+    "ket_thuc": 59.87,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_l8ekgnw4_E0/l1/to-khung/canh_24.jpg"
+   },
+   {
+    "video": "yt_l8ekgnw4_E0",
+    "canh": 25,
+    "bat_dau": 59.87,
+    "ket_thuc": 60.37,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_l8ekgnw4_E0/l1/to-khung/canh_25.jpg"
+   },
+   {
+    "video": "yt_l8ekgnw4_E0",
+    "canh": 26,
+    "bat_dau": 60.37,
+    "ket_thuc": 60.83,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_l8ekgnw4_E0/l1/to-khung/canh_26.jpg"
+   },
+   {
+    "video": "yt_l8ekgnw4_E0",
+    "canh": 27,
+    "bat_dau": 60.83,
+    "ket_thuc": 61.33,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_l8ekgnw4_E0/l1/to-khung/canh_27.jpg"
+   },
+   {
+    "video": "yt_l8ekgnw4_E0",
+    "canh": 28,
+    "bat_dau": 61.33,
+    "ket_thuc": 61.53,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_l8ekgnw4_E0/l1/to-khung/canh_28.jpg"
+   },
+   {
+    "video": "yt_fIweUN5LoUU",
+    "canh": 5,
+    "bat_dau": 5.63,
+    "ket_thuc": 7.0,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_fIweUN5LoUU/l1/to-khung/canh_05.jpg"
+   },
+   {
+    "video": "yt_fIweUN5LoUU",
+    "canh": 7,
+    "bat_dau": 8.77,
+    "ket_thuc": 10.27,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_fIweUN5LoUU/l1/to-khung/canh_07.jpg"
+   },
+   {
+    "video": "yt_fIweUN5LoUU",
+    "canh": 12,
+    "bat_dau": 17.07,
+    "ket_thuc": 19.47,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_fIweUN5LoUU/l1/to-khung/canh_12.jpg"
+   },
+   {
+    "video": "yt_fIweUN5LoUU",
+    "canh": 16,
+    "bat_dau": 23.8,
+    "ket_thuc": 25.57,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_fIweUN5LoUU/l1/to-khung/canh_16.jpg"
+   },
+   {
+    "video": "yt_fIweUN5LoUU",
+    "canh": 25,
+    "bat_dau": 38.57,
+    "ket_thuc": 39.9,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_fIweUN5LoUU/l1/to-khung/canh_25.jpg"
+   },
+   {
+    "video": "yt_fIweUN5LoUU",
+    "canh": 27,
+    "bat_dau": 40.73,
+    "ket_thuc": 42.27,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_fIweUN5LoUU/l1/to-khung/canh_27.jpg"
+   },
+   {
+    "video": "yt_ktwKW7mRBX4",
+    "canh": 2,
+    "bat_dau": 5.53,
+    "ket_thuc": 8.7,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_ktwKW7mRBX4/l1/to-khung/canh_02.jpg"
+   },
+   {
+    "video": "yt_ktwKW7mRBX4",
+    "canh": 3,
+    "bat_dau": 8.7,
+    "ket_thuc": 13.93,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_ktwKW7mRBX4/l1/to-khung/canh_03.jpg"
+   },
+   {
+    "video": "yt_ktwKW7mRBX4",
+    "canh": 7,
+    "bat_dau": 47.4,
+    "ket_thuc": 49.8,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_ktwKW7mRBX4/l1/to-khung/canh_07.jpg"
+   },
+   {
+    "video": "yt_8jssje9jicw",
+    "canh": 8,
+    "bat_dau": 9.23,
+    "ket_thuc": 11.33,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_8jssje9jicw/l1/to-khung/canh_08.jpg"
+   },
+   {
+    "video": "yt_8jssje9jicw",
+    "canh": 15,
+    "bat_dau": 20.13,
+    "ket_thuc": 21.3,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_8jssje9jicw/l1/to-khung/canh_15.jpg"
+   },
+   {
+    "video": "yt_8jssje9jicw",
+    "canh": 16,
+    "bat_dau": 21.3,
+    "ket_thuc": 22.47,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_8jssje9jicw/l1/to-khung/canh_16.jpg"
+   },
+   {
+    "video": "yt_8jssje9jicw",
+    "canh": 19,
+    "bat_dau": 27.1,
+    "ket_thuc": 28.6,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_8jssje9jicw/l1/to-khung/canh_19.jpg"
+   },
+   {
+    "video": "yt_8jssje9jicw",
+    "canh": 20,
+    "bat_dau": 28.6,
+    "ket_thuc": 30.43,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_8jssje9jicw/l1/to-khung/canh_20.jpg"
+   },
+   {
+    "video": "yt_8jssje9jicw",
+    "canh": 23,
+    "bat_dau": 36.63,
+    "ket_thuc": 38.13,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_8jssje9jicw/l1/to-khung/canh_23.jpg"
+   },
+   {
+    "video": "yt_poQOOHAcKlA",
+    "canh": 4,
+    "bat_dau": 6.96,
+    "ket_thuc": 7.96,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_poQOOHAcKlA/l1/to-khung/canh_04.jpg"
+   },
+   {
+    "video": "yt_poQOOHAcKlA",
+    "canh": 5,
+    "bat_dau": 7.96,
+    "ket_thuc": 8.17,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_poQOOHAcKlA/l1/to-khung/canh_05.jpg"
+   },
+   {
+    "video": "yt_poQOOHAcKlA",
+    "canh": 6,
+    "bat_dau": 8.17,
+    "ket_thuc": 8.38,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_poQOOHAcKlA/l1/to-khung/canh_06.jpg"
+   },
+   {
+    "video": "yt_poQOOHAcKlA",
+    "canh": 7,
+    "bat_dau": 8.38,
+    "ket_thuc": 8.58,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_poQOOHAcKlA/l1/to-khung/canh_07.jpg"
+   },
+   {
+    "video": "yt_poQOOHAcKlA",
+    "canh": 8,
+    "bat_dau": 8.58,
+    "ket_thuc": 8.79,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_poQOOHAcKlA/l1/to-khung/canh_08.jpg"
+   },
+   {
+    "video": "yt_poQOOHAcKlA",
+    "canh": 9,
+    "bat_dau": 8.79,
+    "ket_thuc": 9.0,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_poQOOHAcKlA/l1/to-khung/canh_09.jpg"
+   },
+   {
+    "video": "yt_poQOOHAcKlA",
+    "canh": 10,
+    "bat_dau": 9.0,
+    "ket_thuc": 9.46,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_poQOOHAcKlA/l1/to-khung/canh_10.jpg"
+   },
+   {
+    "video": "yt_poQOOHAcKlA",
+    "canh": 12,
+    "bat_dau": 13.42,
+    "ket_thuc": 17.04,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_poQOOHAcKlA/l1/to-khung/canh_12.jpg"
+   },
+   {
+    "video": "yt_poQOOHAcKlA",
+    "canh": 14,
+    "bat_dau": 19.04,
+    "ket_thuc": 19.29,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_poQOOHAcKlA/l1/to-khung/canh_14.jpg"
+   },
+   {
+    "video": "yt_poQOOHAcKlA",
+    "canh": 15,
+    "bat_dau": 19.29,
+    "ket_thuc": 19.54,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_poQOOHAcKlA/l1/to-khung/canh_15.jpg"
+   },
+   {
+    "video": "yt_poQOOHAcKlA",
+    "canh": 16,
+    "bat_dau": 19.54,
+    "ket_thuc": 19.79,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_poQOOHAcKlA/l1/to-khung/canh_16.jpg"
+   },
+   {
+    "video": "yt_poQOOHAcKlA",
+    "canh": 17,
+    "bat_dau": 19.79,
+    "ket_thuc": 20.0,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_poQOOHAcKlA/l1/to-khung/canh_17.jpg"
+   },
+   {
+    "video": "yt_poQOOHAcKlA",
+    "canh": 20,
+    "bat_dau": 29.0,
+    "ket_thuc": 29.46,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_poQOOHAcKlA/l1/to-khung/canh_20.jpg"
+   },
+   {
+    "video": "yt_poQOOHAcKlA",
+    "canh": 21,
+    "bat_dau": 29.46,
+    "ket_thuc": 29.83,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_poQOOHAcKlA/l1/to-khung/canh_21.jpg"
+   },
+   {
+    "video": "yt_poQOOHAcKlA",
+    "canh": 22,
+    "bat_dau": 29.83,
+    "ket_thuc": 30.21,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_poQOOHAcKlA/l1/to-khung/canh_22.jpg"
+   },
+   {
+    "video": "yt_poQOOHAcKlA",
+    "canh": 24,
+    "bat_dau": 31.08,
+    "ket_thuc": 31.5,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_poQOOHAcKlA/l1/to-khung/canh_24.jpg"
+   },
+   {
+    "video": "yt_poQOOHAcKlA",
+    "canh": 25,
+    "bat_dau": 31.5,
+    "ket_thuc": 32.0,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_poQOOHAcKlA/l1/to-khung/canh_25.jpg"
+   },
+   {
+    "video": "yt_poQOOHAcKlA",
+    "canh": 26,
+    "bat_dau": 32.0,
+    "ket_thuc": 32.33,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_poQOOHAcKlA/l1/to-khung/canh_26.jpg"
+   },
+   {
+    "video": "yt_poQOOHAcKlA",
+    "canh": 28,
+    "bat_dau": 33.46,
+    "ket_thuc": 33.71,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_poQOOHAcKlA/l1/to-khung/canh_28.jpg"
+   },
+   {
+    "video": "yt_poQOOHAcKlA",
+    "canh": 29,
+    "bat_dau": 33.71,
+    "ket_thuc": 34.0,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_poQOOHAcKlA/l1/to-khung/canh_29.jpg"
+   },
+   {
+    "video": "yt_poQOOHAcKlA",
+    "canh": 30,
+    "bat_dau": 34.0,
+    "ket_thuc": 34.25,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_poQOOHAcKlA/l1/to-khung/canh_30.jpg"
+   }
+  ],
+  "tranh-chu": [
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 23,
+    "bat_dau": 43.75,
+    "ket_thuc": 44.83,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_23.jpg"
+   },
+   {
+    "video": "yt_N_HqAevU2Zk",
+    "canh": 6,
+    "bat_dau": 4.23,
+    "ket_thuc": 5.02,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_N_HqAevU2Zk/l1/to-khung/canh_06.jpg"
+   },
+   {
+    "video": "yt_N_HqAevU2Zk",
+    "canh": 18,
+    "bat_dau": 21.32,
+    "ket_thuc": 22.23,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_N_HqAevU2Zk/l1/to-khung/canh_18.jpg"
+   },
+   {
+    "video": "yt_N_HqAevU2Zk",
+    "canh": 21,
+    "bat_dau": 24.43,
+    "ket_thuc": 25.33,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_N_HqAevU2Zk/l1/to-khung/canh_21.jpg"
+   },
+   {
+    "video": "yt_N_HqAevU2Zk",
+    "canh": 23,
+    "bat_dau": 26.63,
+    "ket_thuc": 28.35,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_N_HqAevU2Zk/l1/to-khung/canh_23.jpg"
+   },
+   {
+    "video": "yt_l8ekgnw4_E0",
+    "canh": 1,
+    "bat_dau": 0.0,
+    "ket_thuc": 1.0,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_l8ekgnw4_E0/l1/to-khung/canh_01.jpg"
+   },
+   {
+    "video": "yt_l8ekgnw4_E0",
+    "canh": 33,
+    "bat_dau": 69.0,
+    "ket_thuc": 72.5,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_l8ekgnw4_E0/l1/to-khung/canh_33.jpg"
+   },
+   {
+    "video": "yt_fIweUN5LoUU",
+    "canh": 2,
+    "bat_dau": 1.07,
+    "ket_thuc": 2.17,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_fIweUN5LoUU/l1/to-khung/canh_02.jpg"
+   },
+   {
+    "video": "yt_fIweUN5LoUU",
+    "canh": 3,
+    "bat_dau": 2.17,
+    "ket_thuc": 2.97,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_fIweUN5LoUU/l1/to-khung/canh_03.jpg"
+   },
+   {
+    "video": "yt_fIweUN5LoUU",
+    "canh": 11,
+    "bat_dau": 14.17,
+    "ket_thuc": 17.07,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_fIweUN5LoUU/l1/to-khung/canh_11.jpg"
+   },
+   {
+    "video": "yt_fIweUN5LoUU",
+    "canh": 14,
+    "bat_dau": 20.4,
+    "ket_thuc": 22.1,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_fIweUN5LoUU/l1/to-khung/canh_14.jpg"
+   },
+   {
+    "video": "yt_fIweUN5LoUU",
+    "canh": 18,
+    "bat_dau": 26.23,
+    "ket_thuc": 27.6,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_fIweUN5LoUU/l1/to-khung/canh_18.jpg"
+   },
+   {
+    "video": "yt_fIweUN5LoUU",
+    "canh": 19,
+    "bat_dau": 27.6,
+    "ket_thuc": 28.8,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_fIweUN5LoUU/l1/to-khung/canh_19.jpg"
+   },
+   {
+    "video": "yt_fIweUN5LoUU",
+    "canh": 21,
+    "bat_dau": 32.9,
+    "ket_thuc": 34.13,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_fIweUN5LoUU/l1/to-khung/canh_21.jpg"
+   },
+   {
+    "video": "yt_8jssje9jicw",
+    "canh": 2,
+    "bat_dau": 1.13,
+    "ket_thuc": 2.2,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_8jssje9jicw/l1/to-khung/canh_02.jpg"
+   },
+   {
+    "video": "yt_8jssje9jicw",
+    "canh": 3,
+    "bat_dau": 2.2,
+    "ket_thuc": 3.6,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_8jssje9jicw/l1/to-khung/canh_03.jpg"
+   },
+   {
+    "video": "yt_8jssje9jicw",
+    "canh": 5,
+    "bat_dau": 5.0,
+    "ket_thuc": 5.5,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_8jssje9jicw/l1/to-khung/canh_05.jpg"
+   },
+   {
+    "video": "yt_8jssje9jicw",
+    "canh": 6,
+    "bat_dau": 5.5,
+    "ket_thuc": 6.0,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_8jssje9jicw/l1/to-khung/canh_06.jpg"
+   },
+   {
+    "video": "yt_8jssje9jicw",
+    "canh": 27,
+    "bat_dau": 42.2,
+    "ket_thuc": 42.63,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_8jssje9jicw/l1/to-khung/canh_27.jpg"
+   },
+   {
+    "video": "yt_8jssje9jicw",
+    "canh": 28,
+    "bat_dau": 42.63,
+    "ket_thuc": 43.2,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_8jssje9jicw/l1/to-khung/canh_28.jpg"
+   },
+   {
+    "video": "yt_8jssje9jicw",
+    "canh": 31,
+    "bat_dau": 46.7,
+    "ket_thuc": 47.87,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_8jssje9jicw/l1/to-khung/canh_31.jpg"
+   }
+  ],
+  "duong-chu": [
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 11,
+    "bat_dau": 14.07,
+    "ket_thuc": 17.67,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_11.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 21,
+    "bat_dau": 39.92,
+    "ket_thuc": 42.55,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_21.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 48,
+    "bat_dau": 89.25,
+    "ket_thuc": 91.42,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_48.jpg"
+   },
+   {
+    "video": "yt_N_HqAevU2Zk",
+    "canh": 12,
+    "bat_dau": 10.98,
+    "ket_thuc": 12.92,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_N_HqAevU2Zk/l1/to-khung/canh_12.jpg"
+   },
+   {
+    "video": "yt_8jssje9jicw",
+    "canh": 11,
+    "bat_dau": 14.33,
+    "ket_thuc": 16.33,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_8jssje9jicw/l1/to-khung/canh_11.jpg"
+   },
+   {
+    "video": "yt_8jssje9jicw",
+    "canh": 12,
+    "bat_dau": 16.33,
+    "ket_thuc": 18.33,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_8jssje9jicw/l1/to-khung/canh_12.jpg"
+   }
+  ],
+  "duong-minh-hoa": [
+   {
+    "video": "yt_5QZqWIEgVVA",
+    "canh": 27,
+    "bat_dau": 30.08,
+    "ket_thuc": 32.24,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_5QZqWIEgVVA/l1/to-khung/canh_27.jpg"
+   }
+  ],
+  "cau-trich": [
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 52,
+    "bat_dau": 81.73,
+    "ket_thuc": 83.67,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_52.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 13,
+    "bat_dau": 16.5,
+    "ket_thuc": 19.08,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_13.jpg"
+   },
+   {
+    "video": "yt_5QZqWIEgVVA",
+    "canh": 22,
+    "bat_dau": 22.56,
+    "ket_thuc": 23.85,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_5QZqWIEgVVA/l1/to-khung/canh_22.jpg"
+   },
+   {
+    "video": "yt_5QZqWIEgVVA",
+    "canh": 24,
+    "bat_dau": 24.31,
+    "ket_thuc": 25.78,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_5QZqWIEgVVA/l1/to-khung/canh_24.jpg"
+   }
+  ],
+  "chu-thuan": [
+   {
+    "video": "DfXtF3AlbTc",
+    "canh": 23,
+    "bat_dau": 47.58,
+    "ket_thuc": 49.2,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfXtF3AlbTc/l1/to-khung/canh_23.jpg"
+   },
+   {
+    "video": "DfXtF3AlbTc",
+    "canh": 24,
+    "bat_dau": 49.2,
+    "ket_thuc": 50.62,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfXtF3AlbTc/l1/to-khung/canh_24.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 7,
+    "bat_dau": 8.6,
+    "ket_thuc": 10.7,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_07.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 18,
+    "bat_dau": 26.07,
+    "ket_thuc": 27.33,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_18.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 40,
+    "bat_dau": 55.5,
+    "ket_thuc": 57.23,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_40.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 48,
+    "bat_dau": 76.73,
+    "ket_thuc": 78.17,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_48.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 59,
+    "bat_dau": 96.4,
+    "ket_thuc": 97.23,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_59.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 62,
+    "bat_dau": 99.9,
+    "ket_thuc": 102.0,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_62.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 64,
+    "bat_dau": 104.0,
+    "ket_thuc": 105.57,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_64.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 69,
+    "bat_dau": 107.73,
+    "ket_thuc": 110.7,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_69.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 6,
+    "bat_dau": 6.33,
+    "ket_thuc": 8.0,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_06.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 7,
+    "bat_dau": 8.0,
+    "ket_thuc": 9.08,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_07.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 33,
+    "bat_dau": 57.67,
+    "ket_thuc": 58.67,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_33.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 35,
+    "bat_dau": 61.33,
+    "ket_thuc": 62.73,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_35.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 39,
+    "bat_dau": 72.67,
+    "ket_thuc": 74.33,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_39.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 44,
+    "bat_dau": 80.0,
+    "ket_thuc": 81.25,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_44.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 54,
+    "bat_dau": 104.17,
+    "ket_thuc": 106.31,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_54.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 55,
+    "bat_dau": 106.31,
+    "ket_thuc": 109.99,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_55.jpg"
+   },
+   {
+    "video": "yt_5QZqWIEgVVA",
+    "canh": 18,
+    "bat_dau": 18.34,
+    "ket_thuc": 19.84,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_5QZqWIEgVVA/l1/to-khung/canh_18.jpg"
+   },
+   {
+    "video": "yt_5QZqWIEgVVA",
+    "canh": 23,
+    "bat_dau": 23.85,
+    "ket_thuc": 24.31,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_5QZqWIEgVVA/l1/to-khung/canh_23.jpg"
+   },
+   {
+    "video": "yt_N_HqAevU2Zk",
+    "canh": 19,
+    "bat_dau": 22.23,
+    "ket_thuc": 22.98,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_N_HqAevU2Zk/l1/to-khung/canh_19.jpg"
+   },
+   {
+    "video": "yt_N_HqAevU2Zk",
+    "canh": 30,
+    "bat_dau": 36.75,
+    "ket_thuc": 37.85,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_N_HqAevU2Zk/l1/to-khung/canh_30.jpg"
+   },
+   {
+    "video": "yt_l8ekgnw4_E0",
+    "canh": 4,
+    "bat_dau": 5.67,
+    "ket_thuc": 6.63,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_l8ekgnw4_E0/l1/to-khung/canh_04.jpg"
+   },
+   {
+    "video": "yt_l8ekgnw4_E0",
+    "canh": 20,
+    "bat_dau": 48.2,
+    "ket_thuc": 50.4,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_l8ekgnw4_E0/l1/to-khung/canh_20.jpg"
+   },
+   {
+    "video": "yt_l8ekgnw4_E0",
+    "canh": 21,
+    "bat_dau": 50.4,
+    "ket_thuc": 55.0,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_l8ekgnw4_E0/l1/to-khung/canh_21.jpg"
+   },
+   {
+    "video": "yt_l8ekgnw4_E0",
+    "canh": 31,
+    "bat_dau": 65.47,
+    "ket_thuc": 67.2,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_l8ekgnw4_E0/l1/to-khung/canh_31.jpg"
+   },
+   {
+    "video": "yt_fIweUN5LoUU",
+    "canh": 6,
+    "bat_dau": 7.0,
+    "ket_thuc": 8.77,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_fIweUN5LoUU/l1/to-khung/canh_06.jpg"
+   },
+   {
+    "video": "yt_fIweUN5LoUU",
+    "canh": 9,
+    "bat_dau": 12.17,
+    "ket_thuc": 13.57,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_fIweUN5LoUU/l1/to-khung/canh_09.jpg"
+   },
+   {
+    "video": "yt_fIweUN5LoUU",
+    "canh": 23,
+    "bat_dau": 35.67,
+    "ket_thuc": 37.17,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_fIweUN5LoUU/l1/to-khung/canh_23.jpg"
+   },
+   {
+    "video": "yt_8jssje9jicw",
+    "canh": 14,
+    "bat_dau": 19.3,
+    "ket_thuc": 20.13,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_8jssje9jicw/l1/to-khung/canh_14.jpg"
+   },
+   {
+    "video": "yt_8jssje9jicw",
+    "canh": 25,
+    "bat_dau": 40.5,
+    "ket_thuc": 41.77,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_8jssje9jicw/l1/to-khung/canh_25.jpg"
+   },
+   {
+    "video": "yt_poQOOHAcKlA",
+    "canh": 2,
+    "bat_dau": 1.54,
+    "ket_thuc": 3.5,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_poQOOHAcKlA/l1/to-khung/canh_02.jpg"
+   }
+  ],
+  "minh-hoa-giua": [
+   {
+    "video": "DfXtF3AlbTc",
+    "canh": 5,
+    "bat_dau": 8.44,
+    "ket_thuc": 10.54,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfXtF3AlbTc/l1/to-khung/canh_05.jpg"
+   },
+   {
+    "video": "DfXtF3AlbTc",
+    "canh": 8,
+    "bat_dau": 13.25,
+    "ket_thuc": 16.28,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfXtF3AlbTc/l1/to-khung/canh_08.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 1,
+    "bat_dau": 0.0,
+    "ket_thuc": 1.67,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_01.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 2,
+    "bat_dau": 1.67,
+    "ket_thuc": 3.27,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_02.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 6,
+    "bat_dau": 5.93,
+    "ket_thuc": 8.6,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_06.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 8,
+    "bat_dau": 10.7,
+    "ket_thuc": 12.0,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_08.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 9,
+    "bat_dau": 12.0,
+    "ket_thuc": 13.07,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_09.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 16,
+    "bat_dau": 20.83,
+    "ket_thuc": 24.45,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_16.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 19,
+    "bat_dau": 27.33,
+    "ket_thuc": 28.0,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_19.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 21,
+    "bat_dau": 31.5,
+    "ket_thuc": 32.5,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_21.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 36,
+    "bat_dau": 49.67,
+    "ket_thuc": 51.73,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_36.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 57,
+    "bat_dau": 90.57,
+    "ket_thuc": 94.63,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_57.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 1,
+    "bat_dau": 0.0,
+    "ket_thuc": 1.5,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_01.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 2,
+    "bat_dau": 1.5,
+    "ket_thuc": 2.92,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_02.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 9,
+    "bat_dau": 9.5,
+    "ket_thuc": 12.5,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_09.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 17,
+    "bat_dau": 28.08,
+    "ket_thuc": 33.0,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_17.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 34,
+    "bat_dau": 58.67,
+    "ket_thuc": 61.33,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_34.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 38,
+    "bat_dau": 68.32,
+    "ket_thuc": 72.67,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_38.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 45,
+    "bat_dau": 81.25,
+    "ket_thuc": 84.42,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_45.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 46,
+    "bat_dau": 84.42,
+    "ket_thuc": 86.17,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_46.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 47,
+    "bat_dau": 86.17,
+    "ket_thuc": 89.25,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_47.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 49,
+    "bat_dau": 91.42,
+    "ket_thuc": 95.0,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_49.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 51,
+    "bat_dau": 98.0,
+    "ket_thuc": 100.83,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_51.jpg"
+   },
+   {
+    "video": "yt_5QZqWIEgVVA",
+    "canh": 12,
+    "bat_dau": 9.48,
+    "ket_thuc": 11.2,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_5QZqWIEgVVA/l1/to-khung/canh_12.jpg"
+   },
+   {
+    "video": "yt_N_HqAevU2Zk",
+    "canh": 4,
+    "bat_dau": 0.88,
+    "ket_thuc": 1.42,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_N_HqAevU2Zk/l1/to-khung/canh_04.jpg"
+   },
+   {
+    "video": "yt_l8ekgnw4_E0",
+    "canh": 11,
+    "bat_dau": 22.03,
+    "ket_thuc": 24.93,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_l8ekgnw4_E0/l1/to-khung/canh_11.jpg"
+   }
+  ],
+  "minh-hoa-ben": [
+   {
+    "video": "yt_5QZqWIEgVVA",
+    "canh": 10,
+    "bat_dau": 3.75,
+    "ket_thuc": 5.42,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/thu-3.4-la/yt_5QZqWIEgVVA/l1/to-khung/canh_10.jpg",
+    "nguon": "thu-3.4-la, Opus soi 15/12 (OPUS-NHAN-XET.md); 1 mẫu độc lập (cùng thiết kế thẻ chương)"
+   },
+   {
+    "video": "yt_5QZqWIEgVVA",
+    "canh": 25,
+    "bat_dau": 25.73,
+    "ket_thuc": 27.69,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/thu-3.4-la/yt_5QZqWIEgVVA/l1/to-khung/canh_25.jpg",
+    "nguon": "thu-3.4-la, Opus soi 15/12 (OPUS-NHAN-XET.md); 1 mẫu độc lập (cùng thiết kế thẻ chương)"
+   }
+  ],
+  "vat-chu": [
+   {
+    "video": "DfXtF3AlbTc",
+    "canh": 10,
+    "bat_dau": 17.52,
+    "ket_thuc": 19.2,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfXtF3AlbTc/l1/to-khung/canh_10.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 24,
+    "bat_dau": 34.5,
+    "ket_thuc": 35.5,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_24.jpg"
+   },
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 43,
+    "bat_dau": 60.23,
+    "ket_thuc": 62.4,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_43.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 12,
+    "bat_dau": 15.25,
+    "ket_thuc": 16.5,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_12.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 20,
+    "bat_dau": 36.75,
+    "ket_thuc": 39.92,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_20.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 24,
+    "bat_dau": 44.83,
+    "ket_thuc": 46.17,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_24.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 25,
+    "bat_dau": 46.17,
+    "ket_thuc": 47.83,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_25.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 29,
+    "bat_dau": 52.17,
+    "ket_thuc": 53.58,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_29.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 37,
+    "bat_dau": 65.5,
+    "ket_thuc": 68.32,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_37.jpg"
+   },
+   {
+    "video": "yt_N_HqAevU2Zk",
+    "canh": 7,
+    "bat_dau": 5.02,
+    "ket_thuc": 6.03,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/yt_N_HqAevU2Zk/l1/to-khung/canh_07.jpg"
+   },
+   {
+    "video": "yt_poQOOHAcKlA",
+    "canh": 3,
+    "bat_dau": 3.5,
+    "ket_thuc": 6.96,
+    "to_khung": "work/2026-12-01-minimal-nang-cao/thu-35/yt_poQOOHAcKlA/l1/to-khung/canh_03.jpg"
+   }
+  ],
+  "bieu-do": [
+   {
+    "video": "DecF6dTMe5S",
+    "canh": 29,
+    "bat_dau": 40.4,
+    "ket_thuc": 44.25,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DecF6dTMe5S/l1/to-khung/canh_29.jpg"
+   },
+   {
+    "video": "DfFVwjtsr7v",
+    "canh": 14,
+    "bat_dau": 19.08,
+    "ket_thuc": 26.17,
+    "to_khung": "/Users/luongthanhvanlong/VScode/Content Creater/work/2026-12-01-minimal-nang-cao/vong2/DfFVwjtsr7v/l1/to-khung/canh_14.jpg"
+   }
+  ],
+  "cta-web": [],
+  "a-roll-nghe": []
+ }
+}

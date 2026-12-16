@@ -1,7 +1,7 @@
 window.__ModuleLoader__.load({
   id: '@local/dsh-framejam',
   factory() {
-    const FRAMEJAM_URL = 'https://framejam.kimminso.com';
+    const FRAMEJAM_URL = 'https://framejam.sokinl.io.vn';
     const OPENED_KEY = 'dsh.framejam.browser-opened.v4';
     const RETRY_MS = 1000;
     const MAX_WAIT_MS = 180000;

@@ -1,0 +1,56 @@
+{
+ "source": "ns1.tino.vn",
+ "taken": "2026-12-16",
+ "records": [
+  {
+   "type": "MX",
+   "name": "sokinl.io.vn",
+   "content": "mx.tino.vn",
+   "priority": 10
+  },
+  {
+   "type": "MX",
+   "name": "sokinl.io.vn",
+   "content": "mxalt.tino.vn",
+   "priority": 20
+  },
+  {
+   "type": "TXT",
+   "name": "sokinl.io.vn",
+   "content": "tino-platform-site-verification=cd037a8d961c28f01221815c51f7cd02777c05be67e8b7a5721e647d87964beb"
+  },
+  {
+   "type": "TXT",
+   "name": "sokinl.io.vn",
+   "content": "v=spf1 include:spf1.tino.vn ~all"
+  },
+  {
+   "type": "TXT",
+   "name": "_dmarc.sokinl.io.vn",
+   "content": "v=DMARC1; p=none; rua=mailto:dmarc-reports@sokinl.io.vn"
+  },
+  {
+   "type": "TXT",
+   "name": "tino._domainkey.sokinl.io.vn",
+   "content": "v=DKIM1;t=s;p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAv6AcBV/A81uwCReJ7WPs8YiSGuPvg7ftZhsRX1y9q7fiwjV8rOXOfkIgCTgbDcClSvF++eaaV1CA46+43u4VH00Eaxln7qJtTg+6yI8WpMhfyGL+3L59bN6HInfDSfrlvibyFP+E2okH33SB11ndO0RVNQeKoYvxFZk9CMACAOm7kXe5rHYVZ/S4YIgJaiIBbImTC8gyirX4v9EbV6IB1FZf4GVuxQO2uQEuY5HA3zVN5bx0JENDFFFn0UOkxDJ0lfdVAdbEovQUZnqhMF19dHGd2KJ82C97Gy6zzjbrBjteQFsx6CfQNVsVSoyi+T8JxOnPinsSIwuxXZsarD+JgQIDAQAB"
+  },
+  {
+   "type": "CNAME",
+   "name": "www.sokinl.io.vn",
+   "content": "sokinl.io.vn",
+   "proxied": false
+  },
+  {
+   "type": "CNAME",
+   "name": "webmail.sokinl.io.vn",
+   "content": "sokinl.io.vn",
+   "proxied": false
+  },
+  {
+   "type": "CNAME",
+   "name": "autodiscover.sokinl.io.vn",
+   "content": "smtp.tino.vn",
+   "proxied": false
+  }
+ ]
+}

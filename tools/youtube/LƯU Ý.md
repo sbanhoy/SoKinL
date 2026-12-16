@@ -48,7 +48,7 @@ Ba thang đều gọi là "/6" nhưng **khác tên ô và khác trọng số**. 
 
 ## 4. Task tuyên bố xong nhưng chưa xong
 
-- **"Khử 100% dấu vết đi mượn"**: text hiển thị thì sạch (em quét `sokinl-ai/web/*.html`: 0 chữ FrameJam/AgentVid trong text). Nhưng tên file và URL vẫn còn: `sokinl-ai/web/framejam-clone.css`, `framejam-skin.css`, `framejam-skin.js`, `framejam-mobile.css`, `framejam-mobile.js`, thư mục `framejam-dist/`. Người dùng `view-source` hay mở `studio.kimminso.com/framejam-clone.css` là thấy. Sửa: đổi tên asset + cập nhật 1 dòng `<link>` ở `studio-3d-live.html:19`, rồi phải nghiệm thu lại bằng trình duyệt thật (luật §15).
+- **"Khử 100% dấu vết đi mượn"**: text hiển thị thì sạch (em quét `sokinl-ai/web/*.html`: 0 chữ FrameJam/AgentVid trong text). Nhưng tên file và URL vẫn còn: `sokinl-ai/web/framejam-clone.css`, `framejam-skin.css`, `framejam-skin.js`, `framejam-mobile.css`, `framejam-mobile.js`, thư mục `framejam-dist/`. Người dùng `view-source` hay mở `studio.sokinl.io.vn/framejam-clone.css` là thấy. Sửa: đổi tên asset + cập nhật 1 dòng `<link>` ở `studio-3d-live.html:19`, rồi phải nghiệm thu lại bằng trình duyệt thật (luật §15).
 - **Tên luật lệch giữa báo cáo và sổ não**: báo cáo viết `RULE-01/02/03`, sổ não lưu `LUẬT AI #1/#2/#3`. Code `intelligence-ledger.mjs` bơm vào prompt đúng chuỗi `LUẬT AI #n`, nên rule tên `RULE-0x` sẽ không bao giờ được AI đọc. Giữ `LUẬT AI #n`, sửa báo cáo.
 - **Analytics chưa mở**: token thiếu `yt-analytics.readonly`, retention luôn 0 nên trần điểm YouTube là **3.0/4.0**, hiện được 0.14. Cần anh Long chạy lại `node tools/youtube/upload.mjs --auth`.
 - **Chấm 40% khi video mới 1 view**: `totalViews: 1` là view của chính mình, `retention: null`. Chấm điểm YouTube lúc này là đo nhiễu.

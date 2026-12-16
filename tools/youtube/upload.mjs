@@ -81,7 +81,7 @@ export function buildDescription(video, opts = {}) {
     .join(" ");
   return (
     `${video.title}\n\n` +
-    `Video dọc 9:16 dựng tự động bằng SoKinL Studio: https://studio.kimminso.com\n` +
+    `Video dọc 9:16 dựng tự động bằng SoKinL Studio: https://studio.sokinl.io.vn\n` +
     `${hashtags}`
   );
 }
@@ -181,7 +181,7 @@ export async function ensurePlaylist({ title, token, fetchImpl = fetch, log = ()
     method: "POST",
     headers: { authorization: `Bearer ${token}`, "content-type": "application/json; charset=UTF-8" },
     body: JSON.stringify({
-      snippet: { title, description: "Tuyển tập video SoKinL AI — https://studio.kimminso.com" },
+      snippet: { title, description: "Tuyển tập video SoKinL AI — https://studio.sokinl.io.vn" },
       status: { privacyStatus: privacy },
     }),
   });

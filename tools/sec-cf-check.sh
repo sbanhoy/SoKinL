@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# sec-cf-check.sh — kiểm tra tư thế bảo mật Cloudflare của stack kimminso.com (chỉ đọc, thụ động).
+# sec-cf-check.sh — kiểm tra tư thế bảo mật Cloudflare của stack sokinl.io.vn (+ kimminso.com cũ còn song song) (chỉ đọc, thụ động).
 # Không gửi payload, không dò mật khẩu, không gọi API Cloudflare → an toàn chạy định kỳ.
 # Dùng: bash tools/sec-cf-check.sh [--json]
 # Exit: 0 = không phát hiện lỗi mức cao; 1 = có cảnh báo (xem WARN).
@@ -8,7 +8,7 @@ set -uo pipefail
 JSON=0
 [ "${1:-}" = "--json" ] && JSON=1
 
-HOSTS=(dsh.kimminso.com house.kimminso.com studio.kimminso.com)
+HOSTS=(dsh.sokinl.io.vn house.sokinl.io.vn studio.sokinl.io.vn framejam.sokinl.io.vn dsh.kimminso.com house.kimminso.com studio.kimminso.com)
 CF_CFG_DIR="$HOME/.cloudflared"
 WARN=0
 OUT=()

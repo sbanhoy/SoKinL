@@ -16,7 +16,7 @@ Luật chung: chỉ ghi vào `write_scope` của task. Ghi thư mục nào thì 
 |---|---|---|---|
 | `AGENTS.md` | Luật v3, 103 dòng (08/12) | Chỉ sửa khi anh duyệt | Không |
 | `AGENTS.local.md` | Dữ kiện riêng máy, gitignored | Quản lý | Không |
-| `sokinl-ai/` | Studio, cổng 4317, studio.kimminso.com | Một agent mỗi lúc (claim) | Không. `.npm-cache` bên trong thì được |
+| `sokinl-ai/` | Studio, cổng 4317, studio.sokinl.io.vn | Một agent mỗi lúc (claim) | Không. `.npm-cache` bên trong thì được |
 | `sokinl-core/` | Engine v2 (`core.json`) | Quản lý/DSH theo task | Không |
 | `sokinl-house/` | HUD văn phòng, cổng 7787, repo git riêng. Có vùng RM (xem Vùng cấm) | House | Không |
 | `sokinl-brand/` | Script đồng bộ brand vào kit | Quản lý | Không |

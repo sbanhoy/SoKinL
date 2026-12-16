@@ -20,7 +20,7 @@ Xem thêm [[dich-vu]], [[tong-quan-may]], [[su-co-thuong-gap]].
 ## Là gì
 - Văn phòng ảo (HUD) của xưởng: bảng việc `/viec`, chat, bot Telegram, tầng persona, và cầu dữ liệu RM.
 - Mã ở `$WS/sokinl-house/`, **repo git riêng** (`git rev-parse --show-toplevel` ra chính thư mục này). Có lúc mã chưa commit (ghi ở commit `801af6c`, 24/11).
-- Cổng 7787. Launchd `com.sokinl.house`, chạy `node server/index.mjs` (KeepAlive). Public `house.kimminso.com` qua tunnel `sokinl-house` (Cloudflare Access + mật khẩu web).
+- Cổng 7787. Launchd `com.sokinl.house`, chạy `node server/index.mjs` (KeepAlive). Public `house.sokinl.io.vn` (cũ `house.kimminso.com` còn song song) qua tunnel `sokinl-house` (Cloudflare Access + mật khẩu web).
 - Dữ liệu chạy: `~/Library/Application Support/sokinl-house/data/` (`server.log`, `tunnel.log`, `house.db`).
 
 ## Thành phần (đường dẫn thật)

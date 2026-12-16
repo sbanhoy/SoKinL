@@ -39,7 +39,7 @@ Xem thêm [[dich-vu]], [[studio]], [[house]], [[cau-claude-bridge]], [[tong-quan
 | 429 `queue_full` | `GET /api/queue` | Chờ job xong |
 | Trang chủ mới lỗi | `curl` mã HTTP; `cat sokinl-ai/data/site.json` | `bash tools/studio-ci/rollback.sh` |
 | FrameJam không mở | cổng 2400 | `npx -y framejam` (không có launchd) |
-| DSH web 401 | Cookie hết hạn | Đăng nhập lại ở `dsh.kimminso.com` (qua Cloudflare Access trước) |
+| DSH web 401 | Cookie hết hạn | Đăng nhập lại ở `dsh.sokinl.io.vn` (qua Cloudflare Access trước) |
 | MCP framejam không lên | Log DSH | `failOnStartupError: true`; tắt dòng trong `tools/dsh-framejam/cordis.patch.yml` |
 | Telegram `Polling Error` nhiều | `server.log` của House | Chưa xác minh nguyên nhân. Vô hại với xưởng |
 | Cảnh báo ổ đĩa thấp mỗi ngày | `.agents/state/health-alert.state` | Từ 24/11 (P09) `disk_low` im 12 giờ. Dọn ổ thì xin lệnh anh |

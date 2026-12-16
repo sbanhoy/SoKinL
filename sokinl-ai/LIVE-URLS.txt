@@ -1,6 +1,6 @@
 SoKinL AI — public links cố định (cần Mac đang bật + internet)
-Main Studio : https://studio.kimminso.com (mở tự do, không cần mật khẩu - editor.kimminso.com chuyển hướng 301)
-One-tap     : https://studio.kimminso.com
+Main Studio : https://studio.sokinl.io.vn (mở tự do, không cần mật khẩu - editor.kimminso.com chuyển hướng 301)
+One-tap     : https://studio.sokinl.io.vn
 Local       : http://127.0.0.1:4317
-Tunnel      : Cloudflare Named Tunnel "sokinl-ai" (DNS: studio.kimminso.com, editor.kimminso.com)
+Tunnel      : Cloudflare Named Tunnel "sokinl-ai" (DNS: studio.sokinl.io.vn; cũ còn song song: studio.kimminso.com, editor.kimminso.com)
 Started     : 2026-11-08 22:42:42 +07

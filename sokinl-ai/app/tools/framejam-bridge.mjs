@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// framejam-bridge.mjs — Cầu nối 2 chiều giữa SoKinL Studio (studio.kimminso.com) và SoKinL AI (localhost:2400 / framejam.kimminso.com).
+// framejam-bridge.mjs — Cầu nối 2 chiều giữa SoKinL Studio (studio.sokinl.io.vn) và SoKinL AI (localhost:2400 / framejam.sokinl.io.vn).
 //
 // [GEMINI-V5 — làm thay DSH & tích hợp mới theo lệnh anh Long]:
 // Ứng dụng 5 năng lực cốt lõi của SoKinL AI v7 trực tiếp vào dây chuyền sản xuất video và giao diện Studio:
@@ -31,7 +31,7 @@ import { FILL_KITS } from "./board-specs.mjs";
 import { fillProject } from "./board-fill.mjs";
 
 const FRAMEJAM_LOCAL_URL = process.env.FRAMEJAM_URL || "http://localhost:2400";
-const FRAMEJAM_PUBLIC_URL = process.env.FRAMEJAM_PUBLIC_URL || "https://framejam.kimminso.com";
+const FRAMEJAM_PUBLIC_URL = process.env.FRAMEJAM_PUBLIC_URL || "https://framejam.sokinl.io.vn";
 
 // Bộ catalog dự phòng khi chạy trong môi trường sandbox bị chặn quyền đọc ~/.framejam của host
 const FALLBACK_STYLES = [

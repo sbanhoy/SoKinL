@@ -158,8 +158,8 @@ const skill = [
   },
   {
     prio: "P1",
-    title: "URL công khai của FrameJam trỏ tên miền framejam.kimminso.com",
-    probe: fileHas(BRIDGE, "framejam\\.kimminso\\.com"),
+    title: "URL công khai của FrameJam trỏ tên miền framejam.sokinl.io.vn (kimminso cũ còn chạy song song)",
+    probe: fileHas(BRIDGE, "framejam\\.(kimminso\\.com|sokinl\\.io\\.vn)"),
     ref: BRIDGE,
   },
   {
@@ -300,7 +300,7 @@ const skill = [
   {
     prio: "P2",
     title: "Con trỏ framejam.json có publicUrl công khai",
-    probe: fileHas(KIT_META, "framejam\\.kimminso\\.com"),
+    probe: fileHas(KIT_META, "framejam\\.(kimminso\\.com|sokinl\\.io\\.vn)"),
     ref: KIT_META,
   },
   {

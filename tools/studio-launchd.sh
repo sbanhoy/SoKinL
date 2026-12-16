@@ -121,7 +121,7 @@ sleep 2
 echo "=== verify ==="
 curl -s -m 5 -o /dev/null -w "local 4317 -> %{http_code}\n" http://127.0.0.1:4317/api/health
 sleep 6
-curl -s -m 8 -o /dev/null -w "public studio -> %{http_code}\n" https://studio.kimminso.com/api/health
+curl -s -m 8 -o /dev/null -w "public studio -> %{http_code}\n" https://studio.sokinl.io.vn/api/health
 echo "=== who owns the port (phải là launchd con, không phải bash job) ==="
 lsof -nP -iTCP:4317 -sTCP:LISTEN 2>/dev/null | awk 'NR>1{print $1,$2}'
 ps -o pid,ppid,command -p "$(lsof -nP -iTCP:4317 -sTCP:LISTEN 2>/dev/null | awk 'NR==2{print $2}')" 2>/dev/null | tail -1

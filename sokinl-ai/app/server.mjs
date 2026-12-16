@@ -2752,7 +2752,7 @@ route("GET", /^\/api\/framejam\/catalog$/, async (_req, res) => {
   json(res, 200, listFramejamCatalog());
 });
 route("GET", /^\/api\/catalog$/, async (_req, res) => {
-  json(res, 200, { enabled: true, url: "https://studio.kimminso.com/api/framejam/catalog" });
+  json(res, 200, { enabled: true, url: "https://studio.sokinl.io.vn/api/framejam/catalog" });
 });
 
 /* --------------------------------- [V12.6] VIDEO MẪU NỘI BỘ — bỏ hẳn iframe YouTube (lỗi 153)
@@ -3241,7 +3241,7 @@ route("GET", /^\/api\/reviews\/([^/]+)\/prompt$/, async (req, res, [id]) => {
   const version = Number(u.searchParams.get("version")) || undefined;
   const mode = u.searchParams.get("mode") === "storyboard" ? "storyboard" : "video";
   const target = resolveTargetDirOrId(id);
-  const text = generateFramejamFeedbackPrompt(target, { version, mode, baseUrl: "https://studio.kimminso.com" }, WORKSPACE);
+  const text = generateFramejamFeedbackPrompt(target, { version, mode, baseUrl: "https://studio.sokinl.io.vn" }, WORKSPACE);
   res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" });
   res.end(text);
 });
@@ -3250,7 +3250,7 @@ route("GET", /^\/api\/projects\/([a-z0-9-]+)\/framejam\/prompt$/, async (req, re
   const u = new URL(req.url, "http://local");
   const version = Number(u.searchParams.get("version")) || undefined;
   const mode = u.searchParams.get("mode") === "storyboard" ? "storyboard" : "video";
-  const prompt = generateFramejamFeedbackPrompt(dir, { version, mode, baseUrl: "https://studio.kimminso.com" }, WORKSPACE);
+  const prompt = generateFramejamFeedbackPrompt(dir, { version, mode, baseUrl: "https://studio.sokinl.io.vn" }, WORKSPACE);
   json(res, 200, { ok: true, prompt });
 });
 
@@ -3505,7 +3505,7 @@ route("GET", /^\/(?:api\/)?mcp$/, async (_req, res) => {
     serverInfo: MCP_SERVER_INFO,
     tools: MCP_TOOLS,
     stdioCommand: `node ${path.posix.join("sokinl-ai", "app", "mcp-server.mjs")}`,
-    httpEndpoint: "https://studio.kimminso.com/mcp",
+    httpEndpoint: "https://studio.sokinl.io.vn/mcp",
   });
 });
 
@@ -3567,13 +3567,13 @@ const server = http.createServer(async (req, res) => {
 
     const reqHost = (req.headers["x-forwarded-host"] || req.headers.host || "").toLowerCase();
     if (reqHost.startsWith("editor.kimminso.com") || reqHost.startsWith("editor.")) {
-      const dest = `https://studio.kimminso.com${req.url}`;
+      const dest = `https://studio.sokinl.io.vn${req.url}`;
       res.writeHead(301, {
         Location: dest,
         "Content-Type": "text/plain; charset=utf-8",
         "Cache-Control": "public, max-age=3600",
       });
-      res.end(`Đang chuyển hướng sang https://studio.kimminso.com`);
+      res.end(`Đang chuyển hướng sang https://studio.sokinl.io.vn`);
       return;
     }
     if (await accessGate(req, res)) return;

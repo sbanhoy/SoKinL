@@ -173,16 +173,16 @@ export const criteria = [
   },
   {
     prio: "P0",
-    title: "config.yml đưa studio.kimminso.com về 127.0.0.1:4317",
+    title: "config.yml đưa studio.sokinl.io.vn về 127.0.0.1:4317",
     probe: nodeCheck(
       [
         `const dir = ${CLOUDFLARED};`,
         'const file = path.join(dir, "config.yml");',
         'if (!fs.existsSync(file)) fail("không có ~/.cloudflared/config.yml");',
         'const text = fs.readFileSync(file, "utf8");',
-        'const block = text.split(/\\n\\s*-\\s*hostname:/).map((part) => part.trim()).find((part) => part.startsWith("studio.kimminso.com"));',
-        'if (!block) fail("thiếu hostname studio.kimminso.com");',
-        'if (!/service:\\s*http:\\/\\/127\\.0\\.0\\.1:4317/.test(block)) fail("studio.kimminso.com không trỏ 127.0.0.1:4317");',
+        'const block = text.split(/\\n\\s*-\\s*hostname:/).map((part) => part.trim()).find((part) => part.startsWith("studio.sokinl.io.vn"));',
+        'if (!block) fail("thiếu hostname studio.sokinl.io.vn");',
+        'if (!/service:\\s*http:\\/\\/127\\.0\\.0\\.1:4317/.test(block)) fail("studio.sokinl.io.vn không trỏ 127.0.0.1:4317");',
       ].join("\n"),
     ),
     ref: LIVE_URLS,
@@ -248,8 +248,8 @@ export const criteria = [
   },
   {
     prio: "P0",
-    title: "LIVE-URLS.txt ghi đúng tên miền studio.kimminso.com",
-    probe: fileHas(LIVE_URLS, "studio\\.kimminso\\.com"),
+    title: "LIVE-URLS.txt ghi đúng tên miền studio.sokinl.io.vn",
+    probe: fileHas(LIVE_URLS, "studio\\.sokinl\\.io\\.vn"),
     ref: LIVE_URLS,
   },
   {

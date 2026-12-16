@@ -201,7 +201,7 @@ export const criteria = [
   {
     prio: "P2",
     title: "GET /api/mcp công bố httpEndpoint chính thức của studio",
-    probe: getProbe(MCP_PATH, { path: "httpEndpoint", equals: "https://studio.kimminso.com/mcp" }),
+    probe: getProbe(MCP_PATH, { path: "httpEndpoint", equals: "https://studio.sokinl.io.vn/mcp" }),
     ref: REF.server,
   },
   {
@@ -365,7 +365,7 @@ export const criteria = [
     title: "studio_list_kits dựng webUrl bằng tên miền studio",
     probe: cli(RUN(`
       const data=(await call("studio_list_kits",{})).result.structuredContent;
-      const bad=data.kits.filter((k)=>!String(k.webUrl||"").startsWith("https://studio.kimminso.com/"));
+      const bad=data.kits.filter((k)=>!String(k.webUrl||"").startsWith("https://studio.sokinl.io.vn/"));
       if(bad.length)die("webUrl sai: "+bad.slice(0,3).map((k)=>k.webUrl).join(","));
       win("webUrl dung ten mien studio");`)),
     ref: REF.kits,
@@ -486,7 +486,7 @@ export const criteria = [
     title: "studio_open_picker dựng pickerUrl trên tên miền studio",
     probe: cli(RUN(`
       const data=(await call("studio_open_picker",{kitId:"farm"})).result.structuredContent;
-      if(!String(data.pickerUrl||"").startsWith("https://studio.kimminso.com/"))die("pickerUrl "+data.pickerUrl);
+      if(!String(data.pickerUrl||"").startsWith("https://studio.sokinl.io.vn/"))die("pickerUrl "+data.pickerUrl);
       win("pickerUrl dung ten mien");`)),
     ref: REF.server,
   },

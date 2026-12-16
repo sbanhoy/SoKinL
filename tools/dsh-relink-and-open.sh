@@ -29,4 +29,4 @@ python3 tools/dsh-workspace-relink.py | tail -4
 
 echo "3) Mở lại DSH..."
 open -a "DeepSeek Harness"
-echo "   Xong. Đợi app lên rồi refresh trang https://dsh.kimminso.com/"
+echo "   Xong. Đợi app lên rồi refresh trang https://dsh.sokinl.io.vn/"

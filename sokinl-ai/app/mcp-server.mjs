@@ -2,7 +2,7 @@
 /**
  * SOKINL STUDIO MCP SERVER (`sokinl-studio-mcp`) — DUAL WEB + MCP ARCHITECTURE
  * ----------------------------------------------------------------------------
- * Biến SoKinL Studio vừa là Trang Web dựng sẵn (port 4317 / https://studio.kimminso.com),
+ * Biến SoKinL Studio vừa là Trang Web dựng sẵn (port 4317 / https://studio.sokinl.io.vn),
  * vừa là một MCP Server chuẩn Model Context Protocol (hỗ trợ cả STDIO cho Claude Desktop,
  * Cursor, Codex, Gemini CLI VÀ HTTP JSON-RPC tại `/mcp` & `/api/mcp` trên Web Server)!
  *
@@ -66,7 +66,7 @@ import {
   adaptKitTemplateDraft,
 } from "./tools/framejam-bridge.mjs";
 
-const STUDIO_BASE_URL = process.env.SOKINL_PUBLIC_URL || "https://studio.kimminso.com";
+const STUDIO_BASE_URL = process.env.SOKINL_PUBLIC_URL || "https://studio.sokinl.io.vn";
 const LOCAL_BASE_URL = `http://127.0.0.1:${process.env.PORT || 4317}`;
 
 export const MCP_SERVER_INFO = {

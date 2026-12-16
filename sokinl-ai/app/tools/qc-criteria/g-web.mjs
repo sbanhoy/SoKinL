@@ -664,7 +664,7 @@ export const criteria = [
   },
   {
     prio: "P2",
-    title: "studio html có canonical trỏ studio.kimminso.com",
+    title: "studio html có canonical trỏ studio.sokinl.io.vn",
     probe: file(STUDIO_HTML, 'rel="canonical"', 1),
     ref: STUDIO_HTML,
   },

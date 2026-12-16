@@ -25,7 +25,7 @@ Nguồn sự thật: `$WS/.agents/result.schema.json` (RESULT v2).
 Báo "xong" chỉ được tính khi **đã mở trình duyệt bấm thử như người dùng thật**. Script terminal, curl, unit test, `/health` 200 đều **không** phải bằng chứng.
 
 - Công cụ tối thiểu: `node tools/browse.mjs <url> <out.png> [--wait 3000] [--click "sel"] [--js "expr"]` (Chrome thật qua puppeteer-core trong `hypit-lab/probe/node_modules`) hoặc Chrome thật của máy. Ảnh chụp để trong `tmp/eyes/`.
-- Checklist bắt buộc cho mọi thay đổi UI `studio.kimminso.com`:
+- Checklist bắt buộc cho mọi thay đổi UI `studio.sokinl.io.vn`:
   1. **Video mẫu**: bấm Play 4 thẻ ở trang chủ (Dạy con tiếng Anh, Bán nông sản, Giải thích công nghệ, So sánh lựa chọn) → phải có hình, có tiếng, `video.currentTime` chạy, `readyState ≥ 3`, không iframe YouTube, không "Lỗi 153".
   2. **Danh sách Projects**: sạch, chỉ còn project thật; project rác kiểu `qc1000-*`, `fixture-*`, `probe-*`, `test<N>-*`, `verify-fix-*` phải bị xoá.
   3. **Cửa sổ FrameJam**: tạo 1 project → bấm "Mở cửa sổ FrameJam" → phải ra trình dựng (video hoặc bản nháp + timeline + ghim Pin + Transcript), **không** được hiện "This project isn't here" hay kẹt "Loading project".

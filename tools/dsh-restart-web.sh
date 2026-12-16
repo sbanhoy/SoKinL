@@ -61,7 +61,8 @@ log "mở lại web host"
 nohup "$APP_BIN" --expose-internals "$CLI_JS" web \
   --patch "$PATCH_FILE" \
   --port "$PORT" --no-open \
-  --public-url https://dsh.kimminso.com/ \
+  --public-url https://dsh.sokinl.io.vn/ \
+  --trusted-host dsh.sokinl.io.vn \
   --trusted-host dsh.kimminso.com \
   >/tmp/dsh-web-host.log 2>&1 </dev/null &
 disown

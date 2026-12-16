@@ -29,9 +29,9 @@ export async function checkService4317() {
 
 export async function checkPublicEditor() {
   try {
-    const res = await fetch("https://studio.kimminso.com/api/health", { signal: AbortSignal.timeout(6000) });
+    const res = await fetch("https://studio.sokinl.io.vn/api/health", { signal: AbortSignal.timeout(6000) });
     if (res.status === 200 || res.status === 302) {
-      return { id: "public_editor", label: "Public Studio Domain", status: "pass", detail: `https://studio.kimminso.com -> HTTP ${res.status}` };
+      return { id: "public_editor", label: "Public Studio Domain", status: "pass", detail: `https://studio.sokinl.io.vn -> HTTP ${res.status}` };
     }
     const resFallback = await fetch("https://editor.kimminso.com/login", { signal: AbortSignal.timeout(6000) });
     if (resFallback.status === 200 || resFallback.status === 302 || resFallback.status === 301) {

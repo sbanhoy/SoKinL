@@ -12,6 +12,32 @@ description: dsh-talking-head (trước đây "Minimal Short-Form Editing Skill"
 **`minimal lồng ghép`** (mã `minimal-long-ghep`, tên tạm; anh chốt hướng 02/12/2026, duyệt luật 03/12/2026) = nhánh gốc + cảnh **FS-T** (đồ hoạ minimal ở trên, thẻ người nói ở đáy) + cắt thẳng A-roll → FS-T. Anh chọn theo từng video ở D1; job khai `Nhánh: minimal-long-ghep` ở đầu `planning_document.md`. Luật riêng (MẶC ĐỊNH, chỉ áp khi job khai nhánh): `S/skill_knowledge/Rule Book - bo sung long-ghep.md`.
 
 Bản 2 gộp 2 lượt chạy thật: lượt 1 (podcast Huberman, anh nghiệm thu 26/11, chấm 19/20, bám sát 97 %) và lượt 2 (clip anh tự quay tiếng Việt, bản thử anh duyệt 30/11, 13/15, 88 %), cùng nhận xét 12 cặp của anh 30/11. Bản 1: `SKILL.v1-truoc-3011.md`.
+## Skill con và quy trình (anh Long chốt 16/12/2026)
+
+`minimal-talking-head` = skill sẵn có phong cách Arthur Brooks. Gồm **5 skill con**; chuyển cảnh nằm trong Animation (cùng dòng thời gian Remotion).
+
+**Quy trình:** video đầu vào (có hoặc không kèm yêu cầu) → **Opus** phân tích nội dung, chọn giá trị cho từng skill con theo bảng dưới (ghi lựa chọn + lý do vào `planning_document.md`) → giao thợ làm từng phần → nghiệm thu.
+
+| # | Skill con | Lựa chọn của AI | Nguồn / công cụ | Trạng thái |
+|---|---|---|---|---|
+| 1 | **Tách lời** | **không có lựa chọn**: luôn chạy skill có sẵn | skill `sokinl-tach-loi` (`skills/sokinl-tach-loi/SKILL.md`, mục «Soát trước khi giao DSH»; `cat_got.py`, `can_moc.py`, `soat_mep.py`). Văn bản chuẩn đầu ra là đầu vào của Animation | đã dùng: Kin 14/12 v18 anh nghe duyệt |
+| 2 | **Theme** | chọn bộ preset hợp nội dung trong nhiều lựa chọn (nhánh `minimal` / `minimal nâng cao` / `minimal lồng ghép`, look màu + font, preset chữ); **áp luật chống lối mòn an toàn**: không lấy preset quen tay hay look video trước | đoạn «Nhánh» ở trên, `S/skill_knowledge/luat-phong-cach-minimal-nang-cao.md`, `S/remotion/src/gu/README.md` (`useLook()`, `gu/presetChuV2.ts`), `Rule Book - bo sung luot2.md`, kho mẫu `S/bang-gu/`. Anh vẫn chốt ở D1 | đã dùng |
+| 3 | **Thumbnail** | **mặc định KHÔNG làm** (tạm). Khi làm: AI ghi rõ tiêu điểm, điểm nhấn, hook theo quy luật viết content (skill `quy-luat-content-viet`) → giao **Gem** tạo ảnh (phiếu `.agents/inbox/gem/`) | Gem; `map/phong-ban/gemini.md` | chưa làm |
+| 4 | **SFX + nhạc nền** | đọc nội dung → quyết định nhạc nền hợp thế nào rồi sinh nhạc, 2 lựa chọn: **ACE-Step** hoặc **Google music (Flow)**; SFX theo nghĩa từng cảnh, có khoảng lặng chủ ý; **áp luật chống lối mòn an toàn** (luật L6) | `S/scripts/p4_sfx.py` → `p4c_cues.py` → `p4d_master.py`; luật L6 `S/skill_knowledge/nhan-xet-tham-my-anh-long.md`; bộ kiểm `work/2026-12-12-brooks-thu/qc/check_am_thanh.py`. Reel tác giả đã có nhạc thì chỉ SFX | SFX đã dùng (Brooks v6-sfx); sinh nhạc ACE-Step / Google music chưa nối vào quy trình |
+| 5 | **Animation** | từ văn bản chuẩn (skill 1), phân tích video cần hiển thị gì ở từng câu → chọn công cụ. **Remotion là khung duy nhất**; HyperFrames, Three.js, Blender, kiểu Kallaway, B-roll (footage, Flow/Veo) chỉ là phần bổ trợ, xuất clip/ảnh rồi đưa vào Remotion. **Nên cắt giảm A-roll để chèn nhiều hiệu ứng** | xem chi tiết dòng dưới | Remotion đã dùng (Brooks v6) |
+
+Chi tiết công cụ Animation:
+- **Remotion**: `S/remotion/` + skill `remotion-video-creation` (đường chính). **HyperFrames**: `npx hyperframes`, mẫu dùng ở skill `explainer-ai-for-business-music`. **Three.js**: skill `threejs-webgl`. **Blender**: chưa có trong xưởng. **Kallaway** (tỉ lệ cảnh, B-roll tách riêng): `map/cong-cu/dsh-talking-head.md` luồng 3. Luật chung: `S/skill_knowledge/17 hieu ung B-roll.md` (sàn ≥ 1 hiệu ứng / cảnh, luật chống AI hallmark), mẫu `Inspiration Guide/`, `Breakdowns/`; nhánh nâng cao: 13 nhóm cảnh. Chuyển cảnh: hiện chỉ có luật trần (≤ 2 chuyển cảnh hiệu ứng / video, cấm template 3D), chưa có luật riêng.
+
+**Công tắc kiểu video (anh Long chốt 16/12):** Opus ghi vào `planning_document.md` dòng `Kiểu video: diễn giải` (mặc định, như Brooks) hoặc `Kiểu video: giải thích` (cần show nhiều hình thật) + lý do. Giải thích thì khai thêm `Câu cần hình thật: N/M` (đếm câu nhắc vật / nơi / thao tác cụ thể người xem cần thấy), phải ≥ 1/3; không đạt thì giữ diễn giải, không chọn giải thích để né luật.
+
+| Kiểu | A-roll | B-roll + ảnh | Toàn màn hình |
+|---|---|---|---|
+| Diễn giải (mặc định) | 50–62 % (≥ 45) | 20–36 % | 12–22 % |
+| Giải thích | 35–50 % | 30–45 % | 15–25 % |
+
+Bộ kiểm: `check-mth-p2.py --kieu auto` (mặc định, đọc dòng `Kiểu video:`), K4 in rõ kiểu đang áp. Đã chạy lại trên 4 video cũ: kết quả K4 kiểu mặc định giống hệt bản trước.
+
 Ký hiệu: `S` = Mac `$WS/skills/minimal-talking-head` · `J` = thư mục việc của video (PC `E:\AI\Claude\jobs\<ngày>-<tên>\<lượt>`).
 
 ## 0. Đọc trước khi làm (theo thứ tự; file sau thắng file trước khi mâu thuẫn)
@@ -98,7 +124,7 @@ Mỗi điểm dừng: ghi `status.md` "chờ anh", hỏi ≤ 3 câu kèm phươn
 2. **Chọn lời** (model mạnh): bản quay dài → danh sách đoạn giữ `work/p1/keep_<lượt>.json` (mẫu: lượt 2, 25 đoạn) + chữ đã soát. Đích 35–60 s (tiếng Việt, ví dụ dài: tới ~100 s nếu anh đồng ý). Bỏ ý nào → anh duyệt.
    - Dạng file: `{"_note": "...", "pieces": [{"id": "H", "src": 5.88, "end": 12.40, "vi": "<chữ đã soát, có dấu câu đủ: chấm hết câu, phẩy>", "text": "<chữ whisper>", "cat_giua": true?}]}` (giây trên raw).
    - **Mép đầu/cuối mảnh đo bằng NĂNG LƯỢNG tiếng trong raw** (vào tiếng − ~0,1 s), không lấy `t0` whisper: whisper large-v3 lệch 1–4 s ở chữ đầu file/đầu đảo (đo 30/11; bài thử DSH mở video bằng 1,2 s lặng vì vậy).
-   - **Luật nhịp `work/p1/nhip_<lượt>.json` do ĐIỀU PHỐI viết, người dựng không sửa** (người viết = người bị chấm thì N2 vô nghĩa). Chỉ khai chỗ nguồn có **khe thật ≥ 120 ms** (hết câu, chuyển ý, phẩy có ngừng); phẩy ngữ pháp mà anh nói liền thì KHÔNG khai — không chèn lặng vào giữa tiếng (bài thử DSH 30/11: khai 17 phẩy, 12 chỗ khe 0–45 ms → N2 trượt oan). Mẫu: lượt 2 = 9 chỗ "S" 600–800 ms. Chỗ người nói kéo hơi / thở KHÔNG THANH trong khe (nguồn trên ngưỡng nghỉ) thì khai `"hoi": true`: hơi đó tính là nghỉ, giữ tiếng tự nhiên, không thay nền phòng (anh Long chọn 16/12, «là... | Tụi» Kin 14/12: không khai thì đo kẹt 190 ms dù khe 0,5 hay 0,85 s).
+   - **Luật nhịp `work/p1/nhip_<lượt>.json` do ĐIỀU PHỐI viết, người dựng không sửa** (người viết = người bị chấm thì N2 vô nghĩa). Chỉ khai chỗ nguồn có **khe thật ≥ 120 ms** (hết câu, chuyển ý, phẩy có ngừng); phẩy ngữ pháp mà anh nói liền thì KHÔNG khai — không chèn lặng vào giữa tiếng (bài thử DSH 30/11: khai 17 phẩy, 12 chỗ khe 0–45 ms → N2 trượt oan). Mẫu: lượt 2 = 9 chỗ "S" 600–800 ms. p1i nhắm dải chặt (không dựa dung sai: p1i đo `dialogue_out.wav`, bộ kiểm đo mp4 lệch ~5 ms) và nhớ lịch sử khe (`.tmp/gap_hist.json`, xoá cùng `gap_adjust.json` khi bắt đầu lượt mới). p1d cắt giữa tiếng chỉ dời điểm cắt về phía phần BỎ (≤ 30 ms phía chữ giữ). Soát mép trước khi giao: `sokinl-tach-loi` mục «Soát trước khi giao DSH». Chỗ người nói kéo hơi / thở KHÔNG THANH trong khe (nguồn trên ngưỡng nghỉ) thì khai `"hoi": true`: hơi đó tính là nghỉ, giữ tiếng tự nhiên, không thay nền phòng (anh Long chọn 16/12, «là... | Tụi» Kin 14/12: không khai thì đo kẹt 190 ms dù khe 0,5 hay 0,85 s).
 3. **Máy:** `p1b_silence.py` → `p1c_face.py` → **`p1d_auto.py`** (cắt theo đảo tiếng; khoảng nghỉ 0,30 / 0,52 / 0,70 s; giữ hơi thở) ↔ vòng chỉnh `p1i_n6.py` (`gap_adjust.json`; **không chạy p1d_auto một mình**) → `p1e_preprocess.py` (khung cao trọn, bản 100/110/120 %) → `p1f_map_vi.py` (mốc từ theo bản cắt).
 4. **Khung:** tâm đầu X 0,46–0,52; không phóng cắt đỉnh đầu; cảnh cận chữ nằm dưới cằm (Y 78–86 % là lệch chấp nhận) — **mép TRÊN khối chữ cách cằm ≥ 40 px ở mọi khung** (đo `face_track.json`; Q23). Đặt tâm chữ "sát dưới cằm" (bài thử DSH: tâm 71 %, cằm 70 %) = chữ đè cằm 502/538 khung. Cửa sổ/nền sáng hơn da mặt → **bắt buộc** hạ sáng (`dimwin.py`; Q32 — bài thử DSH bỏ bước này: tường sáng hơn mặt 528/538 khung).
    - **Lớp tối đáy không được chạm cằm (anh Long 07/12/2026, Kin 2 v5, nguyên văn: «lớp phủ mờ bên dưới cảm giác nó sát càm của anh : giải pháp … giảm chiều cao độ phủ mờ hoặc là định vị lại gương mặt nhô cao hơn khung hình»).** Làm cả hai, theo thứ tự: (1) **đặt mặt cao lên** ở bước khung (p1e: dời khung cắt / phóng nhẹ) sao cho **cằm ≤ Y 64 %** (Kin 2 v5: cằm Y 70–72 %, mốc 152 MediaPipe); không được cắt đỉnh đầu; (2) **chuyển sắc đáy bắt đầu ≥ cằm + 40 px** và lên đủ đậm trong dải chữ bằng `span` ngắn (160–240 px) thay vì bắt đầu cố định ở Y 50 % (Kin 2: `GRAD.top = Y(0.5)`, span 480 → lớp tối đã 66 % ngay ở cằm). Chữ trắng vẫn cần ≥ 7:1 (Q24): đạt bằng lớp tối đậm DƯỚI cằm, không phải phủ lên cằm. Cổng máy: `check-mth-fst.py` K4 (alpha lớp tối ở 20 hàng ngay trên cằm ≤ 12 %, ≥ 90 % mẫu A-roll); v5 trượt 47/47 mẫu, trung vị 0,66.
@@ -145,7 +171,7 @@ Mỗi điểm dừng: ghi `status.md` "chờ anh", hỏi ≤ 3 câu kèm phươn
 | Hạng mục | Giá trị |
 |---|---|
 | Khung | 1080×1920, 30 khung/giây; tiếng Anh 35–60 s, tiếng Việt có ví dụ tới ~100 s (anh đồng ý) |
-| Tỉ lệ | A-roll 50–62 % (≥ 45) · B-roll+ảnh 20–36 % · toàn màn hình 12–22 % |
+| Tỉ lệ | theo công tắc kiểu video (mục «Skill con và quy trình»): diễn giải A-roll 50–62 % (≥ 45) · B-roll+ảnh 20–36 % · toàn màn hình 12–22 %; giải thích 35–50 / 30–45 / 15–25 % |
 | Chữ (preset v2) | dẫn nét 300 · cận 70 px · dẫn trung 52 px · nhấn 96–120 px · hook 120–150 px · nhỏ nhất 26 px · font Urbanist (Anh) / Be Vietnam Pro (Việt) |
 | Chữ hiện | từng từ nhoè 14 → 0 px tuyến tính 220 ms + rõ outQuad 150 ms · sớm 2 khung so với tiếng · không hiệu ứng ra |
 | Vị trí | tâm đầu X 0,46–0,52 · cằm ≤ Y 64 % · chữ lời nói Y 44–66 % (cận: dưới cằm Y 78–86 %) · vùng an toàn 90 px trái/phải, 180 px trên, đáy ≤ 1680 px |

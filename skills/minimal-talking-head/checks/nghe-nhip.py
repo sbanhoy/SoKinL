@@ -147,13 +147,18 @@ class Nghe:
         self.thr = min(self.thr_cu, self.speech - 12.0) if thr is None else thr
         self.voiced = voicing(y, len(self.e))
 
-    def nghi(self, t0, t1):
-        """doan nghi dai nhat trong [t0, t1] -> (ms, s, e). Gop qua manh vuot nguong ma VAD < 0,5 tren ca manh."""
+    def nghi(self, t0, t1, hoi=False):
+        """doan nghi dai nhat trong [t0, t1] -> (ms, s, e). Gop qua manh vuot nguong ma VAD < 0,5 tren ca manh.
+        hoi=True (luat «cho» khai "hoi": true, anh Long chon 16/12): hoi keo/tho KHONG THANH (voicing tat) va nho hon
+        muc giong >= 6 dB cung tinh la nghi. Ly do: «là... | Tụi» khe nguon 0,8 s toan hoi −39…−45 dB tren nguong −43,9
+        -> bo do chi thay 190-345 ms du khe dat 0,5 hay 0,85 s; anh giu hoi tu nhien, khong thay nen phong."""
         k0 = max(0, int((t0 - 0.01) * SR / HOP))
         k1 = min(len(self.e) - 1, int((t1 - 0.01) * SR / HOP) + 1)
         if k1 <= k0:
             return 0.0, t0, t0
         m = self.e[k0:k1 + 1] < self.thr
+        if hoi:
+            m = m | ((~np.asarray(self.voiced[k0:k1 + 1], dtype=bool)) & (self.e[k0:k1 + 1] < self.speech - 6.0))
         runs, i = [], 0
         while i < len(m):
             if m[i]:
@@ -268,7 +273,7 @@ def ranh_gioi(words, luat):
             continue
         i = hits[0] + n1 - 1
         seen[i] = 1
-        out.append({"i": i, "id": r["id"], "loai": r["loai"], "ms": r["ms"], "vi": r["vi"],
+        out.append({"i": i, "id": r["id"], "loai": r["loai"], "ms": r["ms"], "vi": r["vi"], "hoi": bool(r.get("hoi")),
                     "cuoi_cau": words[i]["w"].rstrip('"')[-1:] in ".?!"})
     bo = set()
     for r in luat.get("khong_phai_cuoi_cau", []):
@@ -295,7 +300,7 @@ def cham(N, words, luat, im=True):
     tol = luat["tol_ms"]
     for r in R:
         s, e = cua_so(words, r["i"])
-        r["nghi"], r["s"], r["e"] = N.nghi(s, e)
+        r["nghi"], r["s"], r["e"] = N.nghi(s, e, hoi=r.get("hoi", False))
         r["vad"] = N.nghi_vad(s, e)
         r["manh"] = N.manh_loi(s, e)
         r["ok"] = r["ms"][0] - tol <= r["nghi"] <= r["ms"][1] + tol

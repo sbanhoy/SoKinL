@@ -17,6 +17,10 @@ plan = jload(TMP / "cutplan.json")
 N = nn.Nghe(nn.pcm(str(TMP / "dialogue_out.wav")))
 R, giua, res = nn.cham(N, words, luat)
 adj = jload(TMP / "gap_adjust.json") if (TMP / "gap_adjust.json").exists() else {}
+# 16/12 (v11 C11 «là... | Tụi»: 1,19 s -> 860 ms, 0,85 s -> 135 ms, dao dong 3 vong): nho [khe dat, nghi do] moi vong.
+# Chua co gap_adjust (vong dau sau prep) = lich su moi.
+HIST_P = TMP / "gap_hist.json"
+hist = jload(HIST_P) if (HIST_P.exists() and (TMP / "gap_adjust.json").exists()) else {}
 # gap trong piece theo tu: tu i co t1 = o_e cua dao j
 start, cum = 0, []
 for p in plan["pieces"]:
@@ -63,7 +67,9 @@ for g in giua:
 # N1/N2: cho khai trong luat nhip (ranh manh) truot dai -> dua ve giua dai. Chi khe RANH MANH duoc noi (p1d dung khe tu duoi/dau tieng + lang co san);
 # khe trong manh chi duoc rut.
 for r in R:
-    if r.get("ok", True):
+    # 16/12 (v13 C08): p1i do tren dialogue_out.wav 450 ms = dat nho dung sai 25 ms, bo kiem do tren mp4 (nen AAC) 445 ms = truot.
+    # p1i nham dai CHAT [ms0, ms1] (khong dung sai) de con le cho sai khac giua hai lan do.
+    if r.get("ok", True) and r["ms"][0] <= r["nghi"] <= r["ms"][1]:
         continue
     i = r["i"]
     k_ = tim_khe(i)
@@ -72,7 +78,18 @@ for r in R:
         continue
     key, old, ranh = k_
     mid = (r["ms"][0] + r["ms"][1]) / 2.0
+    h = hist.setdefault(key, [])
+    h.append([old, r["nghi"]])
     new = round(max(0.05, old + (mid - r["nghi"]) / 1000.0), 3)
+    duoi = [q for q in h if q[1] < mid]
+    tren = [q for q in h if q[1] > mid]
+    if ranh and duoi and tren:
+        # da co 1 lan ngan + 1 lan dai: noi suy giua hai diem gan dich nhat (do phi tuyen, buoc cong dao dong)
+        a = max(duoi, key=lambda q: q[1])
+        b = min(tren, key=lambda q: q[1])
+        if b[1] != a[1]:
+            new = round(a[0] + (mid - a[1]) * (b[0] - a[0]) / (b[1] - a[1]), 3)
+            new = min(max(new, min(a[0], b[0])), max(a[0], b[0]))
     if not ranh:
         new = min(old, new)
     adj[key] = new
@@ -81,3 +98,4 @@ for k, v in (("W9>C1", 0.30), ("W1>W2", 0.40), ("EX7:5", 0.15)):
     if "--manual" in sys.argv:
         adj[k] = v
 jdump(adj, TMP / "gap_adjust.json")
+jdump(hist, HIST_P)

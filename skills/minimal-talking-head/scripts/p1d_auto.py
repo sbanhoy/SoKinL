@@ -31,7 +31,7 @@ BREATH_DB = 12.0         # hoi tho: dinh <= muc giong - 12 dB, khong thanh
 IN_KEEP_MAX = 0.43       # khe trong piece <= 0,43 giu nguyen
 IN_SHRINK = 0.32         # dai hon thi rut ve 0,32
 SENT_INNER = 0.52        # khe sau dau .?! trong piece (khong phai cuoi piece)
-GAP_END = {"comma": 0.30, "sent": 0.52, "sec": 0.70}
+GAP_END = {"comma": 0.30, "sent": 0.52, "sec": 0.70, "lien": 0.08}   # lien: noi giua cau sau khi got cho noi lap (sokinl-tach-loi noi_lien, 16/12)
 ADJ_P = TMP / "gap_adjust.json"          # p1g_calib.py: do bo kiem nghe-nhip do khoang nghi dai hon khe that (duoi tieng nho) -> chinh khe that
 ADJ = jload(ADJ_P) if ADJ_P.exists() else {}
 HEAD_SHARE = 0.40        # giu 40 % dau khe (duoi tieng), 60 % cuoi khe (truoc tieng sau)
@@ -40,6 +40,7 @@ XFADE = 0.015
 FADE_OUT_CUT, FADE_IN_CUT = 0.025, 0.010
 TAIL_HOLD = 0.25         # cuoi video: giu toi da 0,25 s lang sau cau cuoi
 SNAP_RADIUS = 0.20
+SNAP_GIU = 0.03          # doi diem cat ve phia chu giu toi da (giay), xem snap()
 SNAP_PEN = 50.0          # dB moi giay lech khoi moc khi tim cuc tieu nang luong
 BLOCK_PAD = 0.04         # chua le truoc dao ke tiep khi lay lang tu nguon
 PREV_PAD = 0.03          # chua le sau dao truoc khi lay lang tu nguon
@@ -188,8 +189,14 @@ def main():
     def breaths(lo, hi):
         return [q for q in ISL if q["cls"] == "breath" and q["s"] >= lo - 1e-3 and q["e"] <= hi + 1e-3]
 
-    def snap(mark, q):
+    def snap(mark, q, side):
+        """16/12 (Kin v17): cuc tieu nang luong o phia CHU GIU an mat chu («yêu cầu làm» moc 106,17 -> cat 106,01 mat «làm»;
+        «đang có» 111,20 -> 111,01 mat «có»). Chi doi ve phia phan BO; phia chu giu toi da SNAP_GIU."""
         lo, hi = max(q["s"] + 0.03, mark - SNAP_RADIUS), min(q["e"] - 0.03, mark + SNAP_RADIUS)
+        if side == "dau":
+            hi = min(hi, mark + SNAP_GIU)
+        else:
+            lo = max(lo, mark - SNAP_GIU)
         if hi <= lo:
             return float(np.clip(mark, q["s"] + 0.03, q["e"] - 0.03))
         k0, k1 = int(np.searchsorted(t, lo)), int(np.searchsorted(t, hi))
@@ -220,14 +227,14 @@ def main():
             qq = dict(q)
             qq["s0"], qq["e0"] = q["s"], q["e"]
             if st_in and flag_s:
-                c0 = snap(A, q)
+                c0 = snap(A, q, "dau")
                 qq["s"] = c0
                 notes_mid.append("%s dau: moc %.3f nam giua dao %.2f-%.2f -> cat o cuc tieu nang luong %.3f (lech %+.0f ms), fade vao %d ms" % (
                     pc["id"], A, q["s"], q["e"], c0, 1000 * (c0 - A), FADE_IN_CUT * 1000))
             elif st_in:
                 notes.append("%s: dao %.2f-%.2f cat sat (giao %.0f %%) -> lay tron dao, mep ra %.3f" % (pc["id"], q["s"], q["e"], 100 * frac, q["s"]))
             if en_in and flag_e:
-                c1 = snap(B, q)
+                c1 = snap(B, q, "cuoi")
                 qq["e"] = c1
                 notes_mid.append("%s cuoi: moc %.3f nam giua dao %.2f-%.2f -> cat o cuc tieu nang luong %.3f (lech %+.0f ms), fade ra %d ms" % (
                     pc["id"], B, q["s"], q["e"], c1, 1000 * (c1 - B), FADE_OUT_CUT * 1000))
@@ -290,6 +297,13 @@ def main():
                 Lt = max(0.05, target - need)          # hoi tho tinh vao khe
                 note += " giu tron hoi tho sau tieng"
         lh, lt = min(Lh, head_av), min(Lt, tail_av)
+        # 15/12 (v8): khe TRONG mảnh -> head_av va tail_av la cung mot khoang lang nguon; lh + lt > khe => hai doan lay chong nguon
+        # (p1e "khung nguon khong tien dan"). Thu nho theo ti le cho vua khe, phan thieu bu bang nen phong (tone).
+        tot = gr - gl
+        if 0 < tot < head_av + tail_av - 1e-6 and lh + lt > tot - 0.002:
+            k_ = max(0.0, tot - 0.002) / (lh + lt)
+            lh, lt = lh * k_, lt * k_
+            note = (note + " khe nguon %.0f ms < dich: thu lh/lt, bu nen phong" % (1000 * tot)).strip()
         return {"lh": lh, "lt": lt, "tone": max(0.0, Lh + Lt - lh - lt), "note": note.strip(), "want": Lh + Lt, "br": br}
 
     seq_gaps = []     # giua piece k va k+1

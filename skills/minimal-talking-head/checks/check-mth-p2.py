@@ -32,6 +32,10 @@ ap.add_argument("--index", default=None, help="index.json của Inspiration Guid
 # Co co nay: MOI canh toan man hinh + the ket phai nen sang (khong con tran <= 2). Khong co co: luat cu (<= 2 nen sang).
 ap.add_argument("--nen-sang-theo-anh", action="store_true", help="moi canh FS + the ket nen sang (loi anh 25/11)")
 ap.add_argument("--sau-d2", action="store_true", help="chạy thêm K13 (sau điểm dừng D2)")
+# 16/12/2026 (anh Long chốt): công tắc kiểu video cho K4. «dien-giai» (Brooks, mặc định) A 50–62 / B 20–36 / FS 12–22;
+# «giai-thich» (cần nhiều hình thật) A 35–50 / B 30–45 / FS 15–25. auto = đọc dòng «Kiểu video:» trong planning_document;
+# kiểu giải thích phải khai «Câu cần hình thật: N/M» với N/M ≥ 1/3, thiếu hoặc dưới ngưỡng thì K4 trượt.
+ap.add_argument("--kieu", choices=["auto", "dien-giai", "giai-thich"], default="auto", help="kiểu video cho tỉ lệ K4")
 a = ap.parse_args()
 
 JOB = os.path.abspath(a.job)
@@ -308,10 +312,23 @@ else:
         dB = sum(r["t1f"] - r["t0f"] for r in rows if r["code"] in BROLL)
         dF = sum(r["t1f"] - r["t0f"] for r in rows if r["code"] in FULLS)
         pA, pB, pF = (100 * dA / T, 100 * dB / T, 100 * dF / T) if T > 0 else (0, 0, 0)
-        ok4 = 50 <= pA <= 62 and 20 <= pB <= 36 and 12 <= pF <= 22 and pA >= 45
-        check("K4", ok4, "A-roll 50–62 % · B-roll+ảnh 20–36 % · toàn màn hình 12–22 % (đích 55/27/18), A-roll ≥ 45 %",
-              "A %.1f%% (%.1f s) · B %.1f%% (%.1f s) · FS %.1f%% (%.1f s) · khác %.1f%% / tổng %.1f s" % (
-                  pA, dA, pB, dB, pF, dF, 100 - pA - pB - pF, T))
+        kieu, ly = a.kieu, ""
+        ptxt = open(PLAN, encoding="utf-8").read() if os.path.exists(PLAN) else ""
+        if kieu == "auto":
+            m_ = re.search(r"Kiểu video:\s*(giải thích|diễn giải)", ptxt, re.I)
+            kieu = "giai-thich" if (m_ and m_.group(1).lower() == "giải thích") else "dien-giai"
+        if kieu == "giai-thich":
+            m_ = re.search(r"Câu cần hình thật:\s*(\d+)\s*/\s*(\d+)", ptxt)
+            du = bool(m_) and int(m_.group(2)) > 0 and int(m_.group(1)) * 3 >= int(m_.group(2))
+            ly = " · câu cần hình thật %s" % ("%s/%s" % m_.groups() if m_ else "KHÔNG KHAI")
+            ok4 = du and 35 <= pA <= 50 and 30 <= pB <= 45 and 15 <= pF <= 25
+            luat = "[giải thích] A-roll 35–50 % · B-roll+ảnh 30–45 % · toàn màn hình 15–25 %, khai «Câu cần hình thật: N/M» ≥ 1/3"
+        else:
+            ok4 = 50 <= pA <= 62 and 20 <= pB <= 36 and 12 <= pF <= 22 and pA >= 45
+            luat = "[diễn giải] A-roll 50–62 % · B-roll+ảnh 20–36 % · toàn màn hình 12–22 % (đích 55/27/18), A-roll ≥ 45 %"
+        check("K4", ok4, luat,
+              "A %.1f%% (%.1f s) · B %.1f%% (%.1f s) · FS %.1f%% (%.1f s) · khác %.1f%% / tổng %.1f s%s" % (
+                  pA, dA, pB, dB, pF, dF, 100 - pA - pB - pF, T, ly))
     else:
         check("K4", False, "tỉ lệ A-roll/B-roll+ảnh/toàn màn hình", "mốc không đọc được")
 

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Intro SoKinL Studio v2 (4 agent → S)</title>
+<!-- Thiết kế: anh Long 17/12/2026 — 4 thẻ Claude, DeepSeek, Gemini, Apple vào theo chiều kim đồng hồ,
+     xoay vòng tròn, biến thành chữ S, điền đủ thành SoKinL Studio. Mã: Opus chỉ huy.
+     Điều khiển: ?d=3 (mặc định) hoặc ?d=1.5 ; window.seek(giây) để render từng khung. -->
+<style>
+@font-face{font-family:M1;src:url(asset/800-normal-71d7e8e5748f.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:M2;src:url(asset/800-normal-382d8b172e02.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:M3;src:url(asset/800-normal-62526c989bbb.woff2) format("woff2");font-weight:100 900}
+:root{--kem:#FAF6EE;--navy:#0029AA;--cam:#FE9A11;--xam:#4A6180}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--kem)}
+#stage{position:relative;width:1080px;height:1920px;font-family:M1,M2,M3,sans-serif}
+.card{position:absolute;left:0;top:0;width:210px;height:210px;margin:-105px 0 0 -105px;border-radius:52px;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 18px 40px rgba(40,30,10,.16),0 3px 8px rgba(40,30,10,.10)}
+.card img{width:118px;height:118px;object-fit:contain}
+#c-claude{background:#D97757}
+#c-claude img{filter:brightness(0) invert(1)}
+#c-deepseek{background:#4D6BFE}
+#c-deepseek img{filter:brightness(0) invert(1);width:132px}
+#c-gemini{background:#fff}
+#c-apple{background:#000}
+#c-apple img{filter:invert(1);width:104px}
+#sbox{position:absolute;left:0;top:0;width:410px;height:560px;transform-origin:0 0;overflow:visible}
+#word{position:absolute;left:0;top:0;white-space:nowrap;line-height:1}
+#rest{font-weight:800;font-size:214px;letter-spacing:-6px}
+#rest span{display:inline-block;color:var(--navy);
+  background:linear-gradient(180deg,#0A3BD0 0%,#0029AA 55%,#001F86 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#studio{position:absolute;font-weight:500;font-size:112px;letter-spacing:2px;color:var(--xam)}
+#dot{position:absolute;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFC04A,#FE9A11 60%,#F08400)}
+</style></head>
+<body><div id="stage">
+  <svg id="sbox" viewBox="0 0 410 560">
+    <defs><linearGradient id="gGem" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3186FF"/><stop offset=".45" stop-color="#FC413D"/>
+      <stop offset=".75" stop-color="#FBBC04"/><stop offset="1" stop-color="#00B95C"/></linearGradient></defs>
+    <g fill="none" stroke-width="112" stroke-linecap="butt">
+      <path id="p1" stroke="#D97757" d="M318 150 C 292 78 150 62 112 140"/>
+      <path id="p2" stroke="#4D6BFE" d="M112 140 C 80 210 150 248 205 268"/>
+      <path id="p3" stroke="url(#gGem)" d="M205 268 C 270 292 330 330 312 405"/>
+      <path id="p4" stroke="#000000" d="M312 405 C 292 492 130 500 92 418"/>
+    </g>
+    <circle id="cap1" cx="318" cy="150" r="56" fill="#D97757"/>
+    <circle id="cap4" cx="92" cy="418" r="56" fill="#000"/>
+  </svg>
+  <div class="card" id="c-claude"><img src="asset/logo-claude.svg" alt="Claude"></div>
+  <div class="card" id="c-deepseek"><img src="asset/logo-deepseek-icon.svg" alt="DeepSeek"></div>
+  <div class="card" id="c-gemini"><img src="asset/logo-gemini.svg" alt="Gemini"></div>
+  <div class="card" id="c-apple"><img src="asset/apple.svg" alt="Apple"></div>
+  <div id="word"><span id="rest"><span>o</span><span>K</span><span id="li">ı</span><span>n</span><span>L</span></span></div>
+  <div id="studio">Studio</div>
+  <div id="dot"></div>
+</div>
+<script src="gsap.min.js"></script>
+<script>
+const D = parseFloat(new URLSearchParams(location.search).get('d') || '3');
+const CX = 540, CY = 900, R = 300;
+const ids = ['claude','deepseek','gemini','apple'];          // 12h, 3h, 6h, 9h (chiều kim đồng hồ)
+const cards = ids.map(i => document.getElementById('c-' + i));
+const paths = [1,2,3,4].map(i => document.getElementById('p' + i));
+const sbox = document.getElementById('sbox');
+const tl = gsap.timeline({paused: true});
+window.tl = tl;
+
+function build(){
+  // ---- bố cục chữ cuối: S (vẽ) + "oKınL" + Studio ----
+  const rest = document.getElementById('rest'), word = document.getElementById('word');
+  const fs = 214, capH = fs * 0.70;                 // chiều cao chữ hoa Montserrat ~0.70 em
+  const sSmall = capH / 400;                         // phần thân S trong viewBox cao ~400 (92..518 tính cả nét)
+  const sW = 410 * sSmall, gap = -14;
+  const restW = rest.getBoundingClientRect().width;
+  const totalW = sW + gap + restW;
+  const x0 = (1080 - totalW) / 2, baseY = 930;       // baseline dòng SoKinL
+  const restBox = () => rest.getBoundingClientRect();
+  gsap.set(word, {x: x0 + sW + gap, y: baseY - fs * 0.86});
+  // S nhỏ: căn để đáy nét ~ baseline, đỉnh ~ cap height
+  const sSmallX = x0, sSmallY = baseY - capH - 62 * sSmall;
+  // S lớn ở giữa
+  const sBig = 1.0, sBigX = CX - 205, sBigY = CY - 290;
+  gsap.set(sbox, {x: sBigX, y: sBigY, scale: sBig});
+  // Studio: căn phải dưới dòng chính
+  const studio = document.getElementById('studio');
+  const stW = studio.getBoundingClientRect().width;
+  gsap.set(studio, {x: x0 + totalW - stW, y: baseY + 26});
+  // chấm cam trên chữ ı
+  const li = document.getElementById('li').getBoundingClientRect();
+  const dot = document.getElementById('dot');
+  const dotX = li.left + li.width / 2 - 26, dotY = baseY - capH - 4;
+  gsap.set(dot, {x: dotX, y: dotY, scale: 0});
+
+  // ---- trạng thái đầu ----
+  paths.forEach(p => { const L = p.getTotalLength(); gsap.set(p, {strokeDasharray: L + 2, strokeDashoffset: L + 2, opacity: 0}); });
+  gsap.set(['#cap1','#cap4'], {scale: 0, transformOrigin: '50% 50%'});
+  gsap.set('#rest span', {yPercent: 0, opacity: 0, x: -40});
+  gsap.set(studio, {opacity: 0});
+  const ang = k => -Math.PI / 2 + k * Math.PI / 2;    // 12h → 3h → 6h → 9h
+  const ring = {a: 0, r: R};
+  const place = () => cards.forEach((c, k) => {
+    const a = ang(k) + ring.a;
+    gsap.set(c, {x: CX + ring.r * Math.cos(a), y: CY + ring.r * Math.sin(a)});
+  });
+  cards.forEach((c, k) => {
+    const a = ang(k);
+    gsap.set(c, {x: CX + (R + 260) * Math.cos(a), y: CY + (R + 260) * Math.sin(a), scale: 0.3, opacity: 0, rotation: 25});
+  });
+
+  // ---- 1. bốn thẻ vào theo chiều kim đồng hồ (0,00–0,62) ----
+  cards.forEach((c, k) => {
+    const a = ang(k);
+    tl.to(c, {x: CX + R * Math.cos(a), y: CY + R * Math.sin(a), scale: 1, opacity: 1, rotation: 0,
+      duration: 0.34, ease: 'back.out(1.6)'}, 0.02 + k * 0.09);
+  });
+  // ---- 2. xoay vòng tròn, siết lại (0,50–1,40) ----
+  tl.to(ring, {a: Math.PI * 2, duration: 0.90, ease: 'power2.inOut', onUpdate: place}, 0.50);
+  tl.to(ring, {r: 230, duration: 0.40, ease: 'power2.in', onUpdate: place}, 1.00);
+  // ---- 3. thẻ thu thành giọt màu, chạy vào đầu từng nét S, nét S vẽ nối nhau (1,30–1,95) ----
+  const starts = [[318,150],[112,140],[205,268],[312,405]];
+  cards.forEach((c, k) => {
+    const t0 = 1.30 + k * 0.10;
+    tl.to(c.querySelector('img'), {opacity: 0, scale: 0.4, duration: 0.14, ease: 'power1.in'}, t0);
+    tl.to(c, {x: sBigX + starts[k][0], y: sBigY + starts[k][1], scale: 112 / 210, borderRadius: 105,
+      boxShadow: '0 0 0 rgba(0,0,0,0)', duration: 0.22, ease: 'power3.inOut'}, t0);
+    tl.set(paths[k], {opacity: 1}, t0 + 0.16);
+    tl.to(paths[k], {strokeDashoffset: 0, duration: 0.20, ease: 'power2.inOut'}, t0 + 0.16);
+    tl.set(c, {opacity: 0}, t0 + 0.22);
+  });
+  tl.to('#cap1', {scale: 1, duration: 0.01}, 1.46);
+  tl.to('#cap4', {scale: 1, duration: 0.01}, 1.98);
+  // ---- 4. S thu nhỏ về vị trí chữ đầu, chữ còn lại điền vào (1,98–2,55) ----
+  tl.to(sbox, {x: sSmallX, y: sSmallY, scale: sSmall, duration: 0.42, ease: 'power3.inOut'}, 1.98);
+  tl.to('#rest span', {opacity: 1, x: 0, duration: 0.24, ease: 'power3.out', stagger: 0.045}, 2.22);
+  tl.to(dot, {scale: 1, duration: 0.26, ease: 'back.out(3)'}, 2.46);
+  tl.fromTo(studio, {opacity: 0, y: baseY + 60}, {opacity: 1, y: baseY + 26, duration: 0.28, ease: 'power2.out'}, 2.50);
+  tl.to({}, {duration: 0.01}, 2.99);
+  tl.timeScale(tl.duration() / D > 1 ? tl.duration() / D : 1);
+}
+window.seek = t => { tl.time(Math.min(t * tl.timeScale(), tl.duration())); };
+window.ready = document.fonts.ready.then(() => { build(); return true; });
+</script></body></html>

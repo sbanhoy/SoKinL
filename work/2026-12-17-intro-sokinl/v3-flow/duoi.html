@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Intro SoKinL Studio v3 — đuôi chữ sau clip Flow</title>
+<!-- Thiết kế: anh Long 17/12/2026 — 4 thẻ Claude, DeepSeek, Gemini, Apple vào theo chiều kim đồng hồ,
+     xoay vòng tròn, biến thành chữ S, điền đủ thành SoKinL Studio. Mã: Opus chỉ huy.
+     Điều khiển: ?d=3 (mặc định) hoặc ?d=1.5 ; window.seek(giây) để render từng khung. -->
+<style>
+@font-face{font-family:M1;src:url(../v2/asset/800-normal-71d7e8e5748f.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:M2;src:url(../v2/asset/800-normal-382d8b172e02.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:M3;src:url(../v2/asset/800-normal-62526c989bbb.woff2) format("woff2");font-weight:100 900}
+:root{--kem:#FAF6EE;--navy:#0029AA;--cam:#FE9A11;--xam:#4A6180}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--kem)}
+#stage{position:relative;width:1080px;height:1920px;font-family:M1,M2,M3,sans-serif}
+.card{position:absolute;left:0;top:0;width:210px;height:210px;margin:-105px 0 0 -105px;border-radius:52px;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 18px 40px rgba(40,30,10,.16),0 3px 8px rgba(40,30,10,.10)}
+.card img{width:118px;height:118px;object-fit:contain}
+#c-claude{background:#D97757}
+#c-claude img{filter:brightness(0) invert(1)}
+#c-deepseek{background:#4D6BFE}
+#c-deepseek img{filter:brightness(0) invert(1);width:132px}
+#c-gemini{background:#fff}
+#c-apple{background:#000}
+#c-apple img{filter:invert(1);width:104px}
+#sbox{position:absolute;left:0;top:0;width:410px;height:560px;transform-origin:0 0;overflow:visible}
+#word{position:absolute;left:0;top:0;white-space:nowrap;line-height:1}
+#rest{font-weight:800;font-size:214px;letter-spacing:-6px}
+#rest span{display:inline-block;color:var(--navy);
+  background:linear-gradient(180deg,#0A3BD0 0%,#0029AA 55%,#001F86 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#studio{position:absolute;font-weight:500;font-size:112px;letter-spacing:2px;color:var(--xam)}
+#dot{position:absolute;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFC04A,#FE9A11 60%,#F08400)}
+</style></head>
+<body><div id="stage">
+  <svg id="sbox" viewBox="0 0 410 560">
+    <defs><linearGradient id="gGem" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3186FF"/><stop offset=".45" stop-color="#FC413D"/>
+      <stop offset=".75" stop-color="#FBBC04"/><stop offset="1" stop-color="#00B95C"/></linearGradient></defs>
+    <g fill="none" stroke-width="112" stroke-linecap="butt">
+      <path id="p1" stroke="#D97757" d="M318 150 C 292 78 150 62 112 140"/>
+      <path id="p2" stroke="#4D6BFE" d="M112 140 C 80 210 150 248 205 268"/>
+      <path id="p3" stroke="url(#gGem)" d="M205 268 C 270 292 330 330 312 405"/>
+      <path id="p4" stroke="#000000" d="M312 405 C 292 492 130 500 92 418"/>
+    </g>
+    <circle id="cap1" cx="318" cy="150" r="56" fill="#D97757"/>
+    <circle id="cap4" cx="92" cy="418" r="56" fill="#000"/>
+  </svg>
+  <div id="word"><span id="rest"><span>o</span><span>K</span><span id="li">ı</span><span>n</span><span>L</span></span></div>
+  <div id="studio">Studio</div>
+  <div id="dot"></div>
+</div>
+<script src="../v2/gsap.min.js"></script>
+<script>
+// v3: clip Flow (hero.mp4) chạy 4 thẻ → S; file này nối từ khung S của Flow (3,25 s) sang chữ SoKinL Studio.
+// ?d=1 (mặc định, đuôi 1,0 s) hoặc ?d=0.5. window.seek(giây).
+const D = parseFloat(new URLSearchParams(location.search).get('d') || '1');
+const sbox = document.getElementById('sbox');
+const tl = gsap.timeline({paused: true}); window.tl = tl;
+function build(){
+  const rest = document.getElementById('rest'), word = document.getElementById('word');
+  const fs = 214, capH = fs * 0.70, sSmall = capH / 400, sW = 410 * sSmall, gap = -14;
+  const restW = rest.getBoundingClientRect().width, totalW = sW + gap + restW;
+  const x0 = (1080 - totalW) / 2, baseY = 930;
+  gsap.set(word, {x: x0 + sW + gap, y: baseY - fs * 0.86});
+  const sSmallX = x0, sSmallY = baseY - capH - 62 * sSmall;
+  // S lớn khớp khung S của clip Flow tại 3,25 s (khớp bbox)
+  const K = 1.239;  // đo lại bbox khung t0 so với Flow 3,25 s: x 307–725, y 614–1233
+  gsap.set(sbox, {x: 262.4, y: 574.6, scale: K});
+  const studio = document.getElementById('studio');
+  const stW = studio.getBoundingClientRect().width;
+  gsap.set(studio, {x: x0 + totalW - stW, y: baseY + 26, opacity: 0});
+  const li = document.getElementById('li').getBoundingClientRect(), dot = document.getElementById('dot');
+  gsap.set(dot, {x: li.left + li.width / 2 - 26, y: baseY - capH - 4, scale: 0});
+  gsap.set('#rest span', {opacity: 0, x: -40});
+  tl.to(sbox, {x: sSmallX, y: sSmallY, scale: sSmall, duration: 0.42, ease: 'power3.inOut'}, 0.04);
+  tl.to('#rest span', {opacity: 1, x: 0, duration: 0.24, ease: 'power3.out', stagger: 0.045}, 0.28);
+  tl.to(dot, {scale: 1, duration: 0.26, ease: 'back.out(3)'}, 0.52);
+  tl.fromTo(studio, {opacity: 0, y: baseY + 60}, {opacity: 1, y: baseY + 26, duration: 0.28, ease: 'power2.out'}, 0.56);
+  tl.to({}, {duration: 0.01}, 0.99);
+  tl.timeScale(tl.duration() / D);
+}
+window.seek = t => { tl.time(Math.min(t * tl.timeScale(), tl.duration())); };
+window.ready = document.fonts.ready.then(() => { build(); return true; });
+</script></body></html>

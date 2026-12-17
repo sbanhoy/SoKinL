@@ -5,7 +5,7 @@ Nguồn duy nhất: `skills/<thư-mục>/SKILL.md` trong repo. Claude (chỉ huy
 Cài skill mới: thả thư mục vào `skills/` rồi chạy `bash tools/skill-sync.sh`. Luật: `map/cong-cu/kho-skill.md`.
 Không có trong kho (cố ý): tầng đóng băng `sokinl-motion-*` (§9).
 
-Tổng: 80 skill.
+Tổng: 81 skill.
 
 | skill | mô tả (1 dòng) | ai dùng | đường |
 |---|---|---|---|
@@ -76,6 +76,7 @@ Tổng: 80 skill.
 | `sokinl-kit-tech-brief` | Playbook làm video tech brief 60–240 s bằng kit tech-brief (engine sokinl-motion-tech-brief-9x16): 1 tin/chủ đề công nghệ trên bảng vẽ dần, facts + n… | cả 4 | `skills/sokinl-kit-tech-brief/SKILL.md` |
 | `sokinl-map-9x16` | Video bản đồ tuyến 9:16 (look dark-neon) từ danh sách ga/điểm dừng — bản đồ tối không nhãn, tuyến neon vẽ dần, nhãn ga, HUD GA/KM/PHÚT, hook ảnh AI c… | cả 4 | `skills/sokinl-map-9x16/SKILL.md` |
 | `sokinl-tach-loi` | Use when a talking-head or voice clip (tiếng Việt) must be turned into a word-timed transcript and trimmed for meaning before cutting — "lấy voice",… | cả 4 | `skills/sokinl-tach-loi/SKILL.md` |
+| `sokinl-thumbnail-intro` | Use when a SoKinL video needs its packaging — thumbnail, the fixed SoKinL brand intro (kiểu Pixar/Netflix), or the per-video intro (câu sốc nhất / đo… | cả 4 | `skills/sokinl-thumbnail-intro/SKILL.md` |
 | `sokinl-video` | Router dây chuyền video SoKinL AI: 10 kit độc lập — farm-market, tech-brief, comic-hype, option-compare, explainer, product-promo, profile-intro (16:… | cả 4 | `skills/sokinl-video/SKILL.md` |
 | `subagent-driven-development` | Use when executing implementation plans with independent tasks in the current session | cả 4 | `skills/subagent-driven-development/SKILL.md` |
 | `systematic-debugging` | Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes | cả 4 | `skills/systematic-debugging/SKILL.md` |

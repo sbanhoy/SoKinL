@@ -1,0 +1,31 @@
+Chép lời clip intro vid1214 (cắt từ vid1214.v3-kem.mp4)
+Nguồn: work/2026-12-14-vid-kiem-tien/render/vid1214.v3-kem.mp4
+Mốc cắt: khung 2775 -> 2901 = 92,500 -> 96,700 s (126 khung, 4,200 s @ 30 fps)
+File tiếng: work/2026-12-14-vid-kiem-tien/intro/intro-video.mp4
+Máy chép: faster-whisper 1.2.1, model large-v3 (Systran, offline ~/mth-env/hf), device=cpu, compute_type=int8, language=vi, word_timestamps=True, beam_size=5
+
+TEXT (nguyên văn máy chép):
+Tụi em làm nó bày hầy ra, nó tủ lưu hết, nhìn rất là ghê.
+
+TỪ + MỐC (giây trong clip, 0,000 -> 4,200):
+  Tụi  0,000-0,120  p=0,896
+  em   0,120-0,320  p=0,983
+  làm  0,320-0,800  p=0,726
+  nó   0,800-1,160  p=0,464
+  bày  1,160-1,480  p=0,874
+  hầy  1,480-1,840  p=0,707
+  ra   1,840-1,980  p=0,945
+  nó   1,980-2,180  p=0,741
+  tủ   2,180-2,380  p=0,852
+  lưu  2,380-2,600  p=0,841
+  hết  2,600-2,740  p=0,994
+  nhìn 2,820-3,560  p=0,997
+  rất  3,560-3,700  p=0,998
+  là   3,700-3,780  p=0,982
+  ghê  3,780-4,080  p=0,999
+
+KIỂM RANH LỜI:
+- Từ đầu = «Tụi» (khớp mong đợi), p=0,896. Whisper đặt 0,000-0,120s (dài 0,12s < 0,15s), nhưng đối chiếu sóng gốc: tiếng nói bắt đầu ~92,56s = ~0,06s trong clip, trước đó chỉ có nền ~-28 dBFS; cắt đúng 92,500s và fade-in 0,03s nằm trước mốc tiếng nói. Không có từ bị cụt ở đầu.
+- Từ cuối = «ghê» (khớp mong đợi), p=0,999; 3,780-4,080s, hết tiếng 0,12s trước đuôi clip (4,200s; sau 4,10s là nền) nên không cụt. Không có từ bị cụt trong 0,15s cuối.
+- Lệch chép chữ (không phải lệch mốc): whisper nghe «bày hầy» / «tủ lưu» thay vì «bầy hầy» / «tùm lum» trong câu mục tiêu. Phụ đề bản v3-kem trên lưới ghi «bầy hầy» và «tùm lum» -> lệch là do ASR nghe nhầm chính tả, không dời mốc cắt.
+- Không dời mốc cắt theo task.

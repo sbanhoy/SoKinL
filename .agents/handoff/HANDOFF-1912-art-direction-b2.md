@@ -92,3 +92,4 @@ Trước đó: `HANDOFF-1812c-art-direction.md`. Chưa commit (chỉ khi anh b�
 - GEM-55: 5/5 đạt (chen-giua 81 … title-card 93), không cần vòng sửa.
 - DSH `dot1-dong-goi-v2-1912` verify 4/4: 12 clip `<tên>.<bản>-sfx.v2.mp4` (G chung +10,2 dB, alimiter 0,84) + `reel-bylucus.v2` (−16,2 LUFS), `reel-1a.v1` (−16,1), `reel-dot1.v1` (12 clip, 55,5 s). v1 giữ nguyên. Lưới reel-1a sạch.
 - Đã gửi anh 3 reel qua tg.sh. Chờ anh xem; chưa có việc tiếp.
+- 19/12 tối: anh xem 3 reel, «Tốt». Đợt 1 (12 hiệu ứng) đóng, chưa có việc tiếp.

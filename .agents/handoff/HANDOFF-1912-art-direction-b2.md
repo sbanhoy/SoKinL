@@ -87,3 +87,8 @@ Trước đó: `HANDOFF-1812c-art-direction.md`. Chưa commit (chỉ khi anh b�
   2. **Đợt 1A:** chờ/đọc `TU-GEM-20261219-55` (PHIEU-GEM-55 chấm chen-giua.v3, tuong-video.v2, trang-nhat.v3, bang-tin.v2, title-card.v9). < 80 thì sửa theo phiếu (≤ 3 vòng), ≥ 80 cả 5 thì đóng gói giống bylucus (bảng tiếng 1A có sẵn trong `tap50/sfx-cue-dot1.json`) + reel, gửi anh.
   - Phiếu/handoff đã vào git qua commit adaeb2f (chat big update gom). `work/` bị .gitignore: mã + video không vào git (đúng luật repo). Commit chỉ khi có file ngoài work/ đổi.
   - Chat Task 6 đợt B (session_01PeAP35icnKNkFH9NAm9JpA) đã ở tầng 7/8; chat mới là tầng cuối (8), không mở thêm được, cần anh mở tay nếu phải chuyển tiếp.
+
+## Cập nhật 19/12 tối (chat tầng 8: nâng tiếng + 1A)
+- GEM-55: 5/5 đạt (chen-giua 81 … title-card 93), không cần vòng sửa.
+- DSH `dot1-dong-goi-v2-1912` verify 4/4: 12 clip `<tên>.<bản>-sfx.v2.mp4` (G chung +10,2 dB, alimiter 0,84) + `reel-bylucus.v2` (−16,2 LUFS), `reel-1a.v1` (−16,1), `reel-dot1.v1` (12 clip, 55,5 s). v1 giữ nguyên. Lưới reel-1a sạch.
+- Đã gửi anh 3 reel qua tg.sh. Chờ anh xem; chưa có việc tiếp.

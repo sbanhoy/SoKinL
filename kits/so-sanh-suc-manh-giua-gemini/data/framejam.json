@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "videoReviewId": "rev_ea2fc598ca",
+  "versionCount": 3,
+  "latestVideoVersion": 3,
+  "url": "http://localhost:2400/review/rev_f0c99cdc7e",
+  "localUrl": "http://localhost:2400/review/rev_ea2fc598ca",
+  "publicUrl": "https://framejam.kimminso.com/review/rev_f0c99cdc7e",
+  "videoPath": "out/versions/v3.mp4",
+  "transcriptPath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/so-sanh-suc-manh-giua-gemini/out/captions.srt",
+  "updatedAt": "2026-12-16T07:17:35.444Z",
+  "storyboardReviewId": "rev_f0c99cdc7e",
+  "latestStoryboardVersion": 1,
+  "storyboardLocalUrl": "http://localhost:2400/review/rev_f0c99cdc7e",
+  "storyboardPublicUrl": "https://framejam.kimminso.com/review/rev_f0c99cdc7e",
+  "panelCount": 8
+}

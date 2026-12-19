@@ -1,0 +1,30 @@
+{
+  "id": "20261219-094947-fail2-91c901",
+  "loai": "fail2",
+  "tieu_de": "Task mui-nhon-render-v1-1912 fail verify lần 2",
+  "boi_canh": null,
+  "options": [
+    "giao-lai-task-hep-hon",
+    "hoan",
+    "chuyen-anh"
+  ],
+  "mac_dinh": "hoan",
+  "risk": "R1",
+  "risk_khai": null,
+  "tham_so": {
+    "task": "mui-nhon-render-v1-1912"
+  },
+  "chon_dsh": null,
+  "nguoi_tao": "run-task",
+  "muc_tieu_cha": "M-NEN",
+  "bang_chung": [
+    ".agents/runs/mui-nhon-render-v1-1912/RESULT.md",
+    ".agents/runs/mui-nhon-render-v1-1912/QC.json"
+  ],
+  "tao_luc": "2026-12-19T02:49:47.046Z",
+  "chon": "chuyen-anh",
+  "ly_do": "RESULT.md cho thấy render, ffprobe và lưới đều PASS. Chỉ check_dong đỏ: đứng im 1.60-2.43 s (0.83 s > 0.8 s) nằm trong mã v3, mà task cấm sửa mã nên render lại cho cùng kết quả. Giao task hẹp hơn không giải quyết được. Cần anh hoặc người dựng quyết sửa mã v3 hay chấp nhận done_with_concerns (wrapper chỉ nhận done/failed/blocked nên đã ghi failed).",
+  "nguoi_quyet": "team",
+  "usd": 0,
+  "at": "2026-12-19T07:00:50.451Z"
+}

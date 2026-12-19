@@ -21,6 +21,17 @@
       "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/xin-gioi-thieu-voi-moi-nguoi-6/out/master-9x16-social.mp4",
       "sourceSize": 4179301,
       "sourceMtimeMs": 1792662768066.8154
+    },
+    {
+      "number": 3,
+      "label": "v3",
+      "note": "Bản dựng v1 (Gốc)",
+      "videoPath": "out/versions/v3.mp4",
+      "createdAt": "2026-12-16T07:17:35.834Z",
+      "wordCount": 44,
+      "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/xin-gioi-thieu-voi-moi-nguoi-6/out/master-9x16.mp4",
+      "sourceSize": 6800245,
+      "sourceMtimeMs": 1792662768061.0444
     }
   ],
   "comments": [],

@@ -15,9 +15,9 @@
       "number": 2,
       "label": "v2",
       "note": "Bản dựng v2",
-      "videoPath": "out/master-9x16.mp4",
+      "videoPath": "out/versions/v2.mp4",
       "createdAt": "2026-10-22T13:55:49.202Z",
-      "wordCount": 0,
+      "wordCount": 262,
       "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/gemini-4-agron-vs-claude-fable/out/master-9x16.mp4",
       "sourceSize": 6108329,
       "sourceMtimeMs": 1792677349202.0603

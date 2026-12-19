@@ -13,6 +13,8 @@ import {TypeSpecimen} from './TypeSpecimen';
 import {Cap6ThuCompositions} from './thu/Cap6Thu';
 import {DshCap12Compositions} from './thu/DshCap12';
 import {KitDemo, KITDEMO_FRAMES} from './kitlg/KitDemo';
+import {Globe, globeSchema} from './bylucus/Globe';
+import {Vid1214SkillCon, VID1214_SKILLCON_FRAMES} from './thu/Vid1214SkillCon';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -34,5 +36,18 @@ export const RemotionRoot: React.FC = () => (
     <DshCap12Compositions />
     {/* kitlg (05/12, Opus): component tái dùng từ bài thử 2 v3 (nhánh minimal-long-ghep); demo dựng lại 6 cảnh từ kitlg/demo.v3.json */}
     <Composition id="kitlg-demo" component={KitDemo} durationInFrames={KITDEMO_FRAMES} fps={30} width={1080} height={1920} />
+    {/* bylucus (18/12, Opus): Style 04 Globe từ kit 7 style; luật ở skill_knowledge/animation-bylucus-7-style.md */}
+    <Composition
+      id="bylucus-globe"
+      component={Globe}
+      schema={globeSchema}
+      durationInFrames={105}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{fromName: 'Hà Nội', fromLat: 21.0285, fromLon: 105.8542, toName: 'TP. Hồ Chí Minh', toLat: 10.7769, toLon: 106.7009, line: 'Từ nơi em lớn lên tới nơi em quay'}}
+    />
+    {/* 18/12: chạy thử cấu trúc skill con trên vid1214 (A-roll Cover Story + B-roll bylucus 02) */}
+    <Composition id="vid1214-skillcon" component={Vid1214SkillCon} durationInFrames={VID1214_SKILLCON_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );

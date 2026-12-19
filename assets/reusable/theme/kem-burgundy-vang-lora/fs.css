@@ -1,0 +1,32 @@
+/* Nền theme v3 video Kin 14/12 — bộ #20 (look.md 17/12): kem #FDEFD6, burgundy #731328, vàng #FEC408. Opus 17/12/2026.
+   Giữ tên họ chữ NSD/InterV của v2 để mã cũ chạy nguyên: NSD = Lora (OFL), InterV = Be Vietnam Pro (OFL). */
+@font-face { font-family: "NSD"; src: url("fonts/lora-var.ttf") format("truetype"); font-weight: 400 700; }
+@font-face { font-family: "InterV"; src: url("fonts/BeVietnamPro-Regular.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "InterV"; src: url("fonts/BeVietnamPro-SemiBold.ttf") format("truetype"); font-weight: 500 700; }
+
+:root { --cream: #FDEFD6; --bur: #731328; --gold: #FEC408; --paper: #FDEFD6; --black: #731328; --blue: #731328; --white: #FFFFFF; }
+html, body { margin: 0; background: #000; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--cream); color: var(--bur); }
+#root.blue { background: var(--bur); color: var(--cream); }
+.grain { position: absolute; inset: 0; opacity: .10; mix-blend-mode: multiply; pointer-events: none; z-index: 20; }
+.vig { position: absolute; inset: 0; z-index: 19; pointer-events: none; background: radial-gradient(120% 80% at 50% 45%, transparent 60%, rgba(115,19,40,.14) 100%); }
+.blue .vig { background: radial-gradient(120% 80% at 50% 45%, transparent 55%, rgba(40,4,12,.35) 100%); }
+
+/* chữ theo lời */
+.kw { position: absolute; left: 70px; right: 70px; top: 120px; height: 440px; z-index: 10; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center; }
+.kw .line { display: flex; align-items: baseline; justify-content: center; gap: 24px; white-space: nowrap; }
+.kw .line + .line { margin-top: 20px; }
+.accent { font-family: "NSD"; font-weight: 700; font-size: 200px; line-height: .95; letter-spacing: -.02em; }
+.lead { font-family: "InterV"; font-weight: 400; font-size: 54px; letter-spacing: -.005em; }
+.w { display: inline-block; opacity: 0; }
+.w + .w { margin-left: .22em; }
+.accent .w + .w { margin-left: .2em; }
+
+.subj { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+
+/* thẻ đội (thẻ kết) */
+.tag { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 14px; padding: 18px 30px 18px 24px; background: var(--bur); color: var(--cream); border-radius: 999px; font-family: "InterV"; font-weight: 600; font-size: 40px; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; will-change: transform; }
+.tag i { width: 14px; height: 14px; border-radius: 50%; background: var(--gold); flex: none; }
+.tag b { font-weight: 500; opacity: .55; }
+.orbit { position: absolute; left: 0; top: 0; overflow: visible; }
+.orbit ellipse { fill: none; stroke: var(--bur); stroke-width: 2; stroke-dasharray: 3 12; opacity: .5; }

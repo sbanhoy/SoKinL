@@ -32,8 +32,8 @@ const ROOT_VARS = new Set(["--paper", "--ink", "--accent", "--surface", "--paper
 // Không nhận `--on-accent` / `--accent-soft` (đó là biến phái sinh, gán vào --accent sẽ sai màu chữ).
 const ROLE_NAMES = {
   paper: ["paper", "bg", "page", "canvas", "backdrop", "background"],
-  ink: ["ink", "fg", "text", "foreground", "copy"],
-  accent: ["accent", "primary", "brand", "cta"],
+  ink: ["ink", "fg", "text", "foreground", "copy", "cap-now", "wordmark"],
+  accent: ["accent", "primary", "brand", "cta", "accent2", "cap-key"],
   surface: ["surface", "card", "panel", "sheet"],
   // Chữ PHỤ (muted) dùng chung: tên đang có thật trong kits — `--muted` 81 tệp, `--mute` 18 tệp,
   // `--cap-wait` 13 tệp (chưa kit nào KHAI BÁO `--cap-wait`, chỉ tham chiếu, nên hiện không sinh alias).
@@ -273,7 +273,7 @@ function collectDeclaredVarAliases(files) {
     } catch {
       continue;
     }
-    for (const m of text.matchAll(/--([\w-]+)\s*:\s*#[0-9a-fA-F]{3,8}\b/g)) {
+    for (const m of text.matchAll(/--([\w-]+)\s*:\s*(?:#[0-9a-fA-F]{3,8}\b|var\()/g)) {
       const name = `--${m[1].toLowerCase()}`;
       if (aliases.has(name)) continue;
       const role = roleForVar(name);
@@ -620,7 +620,17 @@ export function injectKitStylePalette(projectDir, styleId, kitId, opts = {}) {
 
   // 3. Alias vai trò (+ token chữ phụ --mute/--muted, xem ensureStyleSheet)
   try {
-    ensureStyleSheet(dir, pal);
+    const { file: fjFile, css: fjCss } = ensureStyleSheet(dir, pal);
+    const [pr, pg, pb] = rgb(pal.paper);
+    const paperLum = (0.2126 * pr + 0.7152 * pg + 0.0722 * pb) / 255;
+    const allCssText = [...cssFiles, ...htmlFiles].map((f) => { try { return fs.readFileSync(f, "utf8"); } catch { return ""; } }).join("\n");
+    if (paperLum < 0.35 && /--navy\s*:|--blue\s*:/.test(allCssText)) {
+      if (!/--navy\s*:/.test(fjCss)) declared.set("--navy", "ink");
+      if (!/--blue\s*:/.test(fjCss)) declared.set("--blue", "accent");
+      if (/\.bs-badge-navy|\.bs-idea-block/.test(allCssText) && !fjCss.includes(".bs-badge-navy")) {
+        fs.appendFileSync(fjFile, "\n.bs-badge-navy { color: var(--paper); }\n.bs-idea-block { background: var(--surface-2); }\n");
+      }
+    }
     const added = injectAliases(dir, pal, declared);
     if (added) {
       applied.push("alias");

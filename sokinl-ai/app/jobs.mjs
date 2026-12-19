@@ -642,6 +642,9 @@ export class JobRunner {
         dept,
         artifact,
       }, { force: true });
+      if (typeof job.meta?.onDone === "function" && !job.cancelled) {
+        try { await job.meta.onDone(job); } catch {}
+      }
     } catch (err) {
       const isCancelled = job.cancelled || err?.code === "cancelled" || err?.message === "cancelled";
       job.state = isCancelled ? "cancelled" : "failed";

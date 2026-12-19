@@ -2,14 +2,16 @@
 // The motion kits share one pipeline skeleton (voice → align → music → timeline → stills → gates → render → deliver);
 // only the scene types, styles and the music step differ. Explainer, product-promo, profile-intro and
 // english-learning are music-only (no voice, no captions). `aspect` is the delivered frame (default "9:16").
+import { existsSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const HOME = os.homedir();
 export const SKILLS_DIR = path.join(HOME, ".claude", "skills");
+export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 // Gốc workspace (sokinl-ai/app → ../..): kit dựng thẳng trong `kits/kit-<id>` khai `dir` tương đối từ đây.
-export const WORKSPACE_ROOT = process.env.SOKINL_WORKSPACE || path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
+export const WORKSPACE_ROOT = process.env.SOKINL_WORKSPACE || REPO_ROOT;
 
 // VieNeu VI voice catalogue shared by the motion kits (from `new-project.mjs --list-voices`).
 const VIEU_VOICES = [
@@ -2417,6 +2419,419 @@ export const KITS = {
     "Cấm 'nghiên cứu cho thấy', cấm suy diễn động cơ nhân vật, cấm đặt lời thoại vào miệng người thật, cấm kết bằng bán hàng."
   ]
 },
+  "machine-sim-3d": {
+  "id": "machine-sim-3d",
+  "dir": "sokinl-ai/kits/machine-sim-3d",
+  "createMode": "kit-copy",
+  "playbook": "sokinl-kit-machine-sim-3d",
+  "name": "Mô phỏng máy 3D",
+  "aspect": "9:16",
+  "subtitle": "Mô phỏng 3D PBR + solver vật lý cho động cơ/máy móc: cắt mặt cắt đặc, bung lớp, X-ray và chế độ hỏng (MIT AirsupHQ/machine-skill)",
+  "skillName": "machine-sim-3d",
+  "kind": "edu",
+  "primaryIntent": "explain",
+  "requiredAssets": [],
+  "languageDefault": "vi",
+  "styleDefault": "studio-pbr",
+  "styles": [
+    {
+      "id": "studio-pbr",
+      "name": "Studio PBR",
+      "hint": "nền giấy studio sáng, kim loại thật (thép/titan/đồng), mặt cắt đặc có hatch"
+    },
+    {
+      "id": "cutaway-dark",
+      "name": "Cutaway tối",
+      "hint": "nền tối kỹ thuật, nhấn dòng chảy và nhiệt phát sáng (heatGlow)"
+    }
+  ],
+  "voiceDefault": "",
+  "voices": [],
+  "inputs": [
+    "tên máy/động cơ thật và 5–10 kích thước chuẩn (mét/mm)",
+    "3–6 phương trình vật lý và 1 chỉ số chính (thrust, torque, RPM, flow)",
+    "1 kịch bản hỏng có tính toán (breakIt)"
+  ],
+  "outputLength": "10–30 s",
+  "steps": [
+    {
+      "id": "check",
+      "label": "Kiểm tra công cụ render (Chrome/FFmpeg/ổ đĩa >= 4 GiB/render-lock)",
+      "cmd": "node sokinl-ai/app/tools/html-skill-render.mjs --check"
+    },
+    {
+      "id": "render",
+      "label": "Xuất video dọc 9:16 từ trang mô phỏng HTML",
+      "cmd": "node sokinl-ai/app/tools/html-skill-render.mjs --html scene.html --out out/master-9x16.mp4 --duration 12"
+    },
+    {
+      "id": "qc",
+      "label": "QC cứng (1080×1920, -14 LUFS, motionEnergy)",
+      "cmd": "node tools/kit-gate/qc-kit.mjs out/master-9x16.mp4 --kit machine-sim-3d --expect-sec 28"
+    }
+  ],
+  "quickActions": [
+    "check",
+    "render",
+    "qc"
+  ],
+  "notes": [
+    "Nguồn MIT: https://github.com/AirsupHQ/machine-skill (giữ nguyên attribution MIT).",
+    "Mọi số liệu trên màn hình phải do solver tính toán và đối chiếu ±20% với số công khai.",
+    "Cắt lớp phải là solid section caps; không dùng mặt rỗng."
+  ]
+},
+  "machine-teardown-3d": {
+  "id": "machine-teardown-3d",
+  "dir": "sokinl-ai/kits/machine-teardown-3d",
+  "createMode": "kit-copy",
+  "playbook": "sokinl-kit-machine-teardown-3d",
+  "name": "Bung máy cơ khí 3D",
+  "aspect": "9:16",
+  "subtitle": "Bóc tách cụm cơ khí 3D kèm đồng hồ telemetry và âm thanh cơ khí đồng bộ timeline (MIT elvarofficial/teardown)",
+  "skillName": "machine-teardown-3d",
+  "kind": "edu",
+  "primaryIntent": "explain",
+  "requiredAssets": [],
+  "languageDefault": "vi",
+  "styleDefault": "light-studio",
+  "styles": [
+    {
+      "id": "light-studio",
+      "name": "Studio sáng",
+      "hint": "nền sáng dễ đọc trên feed, 1 màu nhấn cho cụm đang sinh công"
+    },
+    {
+      "id": "blueprint-cut",
+      "name": "Bản vẽ cắt lớp",
+      "hint": "cắt mặt phẳng kính/section kèm biểu đồ áp suất và đường nét kỹ thuật"
+    }
+  ],
+  "voiceDefault": "",
+  "voices": [],
+  "inputs": [
+    "tên cụm cơ khí/cơ cấu (V8, càng đáp, hộp số, Strandbeest) và kích thước thật",
+    "1 biến điều khiển chính (góc trục khuỷu, hành trình, tốc độ gió)",
+    "3–5 cụm con để isolate/cutaway và timeline.json cho SFX"
+  ],
+  "outputLength": "10–30 s",
+  "steps": [
+    {
+      "id": "check",
+      "label": "Kiểm tra công cụ render (Chrome/FFmpeg/ổ đĩa >= 4 GiB/render-lock)",
+      "cmd": "node sokinl-ai/app/tools/html-skill-render.mjs --check"
+    },
+    {
+      "id": "render",
+      "label": "Xuất video dọc 9:16 từ cảnh bóc tách HTML",
+      "cmd": "node sokinl-ai/app/tools/html-skill-render.mjs --html scene.html --out out/master-9x16.mp4 --duration 12"
+    },
+    {
+      "id": "qc",
+      "label": "QC cứng (1080×1920, -14 LUFS, motionEnergy)",
+      "cmd": "node tools/kit-gate/qc-kit.mjs out/master-9x16.mp4 --kit machine-teardown-3d --expect-sec 26"
+    }
+  ],
+  "quickActions": [
+    "check",
+    "render",
+    "qc"
+  ],
+  "notes": [
+    "Nguồn MIT: https://github.com/elvarofficial/teardown (SFX Python stdlib, CC0 samples).",
+    "Một nguồn dữ liệu toán học lái đồng thời hình học 3D, đồng hồ telemetry và âm thanh.",
+    "Không dùng chung với kit app-teardown (ảnh packshot CSS 3D)."
+  ]
+},
+  "seecode-diagram": {
+  "id": "seecode-diagram",
+  "dir": "sokinl-ai/kits/seecode-diagram",
+  "createMode": "kit-copy",
+  "playbook": "sokinl-kit-seecode-diagram",
+  "name": "Sơ đồ động SeeCode",
+  "aspect": "9:16",
+  "subtitle": "Chuyển JSON spec ngắn thành 45 loại sơ đồ biên tập động (architecture, flowchart, sequence, isometric, sankey) xuất MP4 9:16 (MIT Aryanutkarsh/SeeCode)",
+  "skillName": "seecode-diagram",
+  "kind": "edu",
+  "primaryIntent": "explain",
+  "requiredAssets": [],
+  "languageDefault": "vi",
+  "styleDefault": "editorial-light",
+  "styles": [
+    {
+      "id": "editorial-light",
+      "name": "Biên tập sáng",
+      "hint": "nền giấy sạch, SVG sắc nét, 1–2 focal node và luồng trace/step"
+    },
+    {
+      "id": "dark-blueprint",
+      "name": "Blueprint tối",
+      "hint": "nền xanh than, đường nối sáng nhấn nhánh chính cho video dev/hạ tầng"
+    }
+  ],
+  "voiceDefault": "",
+  "voices": [],
+  "inputs": [
+    "loại sơ đồ trong 45 loại SeeCode (architecture, flowchart, sequence, db-schema, isometric...)",
+    "JSON spec ngắn (≤ 9 node, ≤ 12 cạnh, 1–2 focal node)",
+    "chế độ chuyển động (reveal, trace, step, loop)"
+  ],
+  "outputLength": "10–25 s",
+  "steps": [
+    {
+      "id": "check",
+      "label": "Kiểm tra công cụ render (Chrome/FFmpeg/ổ đĩa >= 4 GiB/render-lock)",
+      "cmd": "node sokinl-ai/app/tools/html-skill-render.mjs --check"
+    },
+    {
+      "id": "render",
+      "label": "Xuất video dọc 9:16 từ HTML sơ đồ SeeCode",
+      "cmd": "node sokinl-ai/app/tools/html-skill-render.mjs --html scene.html --out out/master-9x16.mp4 --duration 12"
+    },
+    {
+      "id": "qc",
+      "label": "QC cứng (1080×1920, -14 LUFS, motionEnergy)",
+      "cmd": "node tools/kit-gate/qc-kit.mjs out/master-9x16.mp4 --kit seecode-diagram --expect-sec 16"
+    }
+  ],
+  "quickActions": [
+    "check",
+    "render",
+    "qc"
+  ],
+  "notes": [
+    "Nguồn MIT: https://github.com/Aryanutkarsh/SeeCode (CLI v0.6.5 không cần dependency ngoài).",
+    "Giữ ngân sách ≤ 9 node và ≤ 12 cạnh để chữ đọc rõ trên màn hình dọc 9:16.",
+    "Cấm trộn với big-canvas (mind map vẽ tay) hay explainer (giấy bút quy trình chung)."
+  ]
+},
+  "factory-sim-3d": {
+  "id": "factory-sim-3d",
+  "dir": "sokinl-ai/kits/factory-sim-3d",
+  "createMode": "kit-copy",
+  "playbook": "sokinl-kit-factory-sim-3d",
+  "name": "Mô phỏng nhà máy 3D",
+  "aspect": "9:16",
+  "subtitle": "Mô phỏng dây chuyền nhà máy 3D tilt-shift chạy Discrete Event Simulation thật, tự chỉ bottleneck (MIT AirsupHQ/factory-skill)",
+  "skillName": "factory-sim-3d",
+  "kind": "edu",
+  "primaryIntent": "explain",
+  "requiredAssets": [],
+  "languageDefault": "vi",
+  "styleDefault": "tilt-shift-warm",
+  "styles": [
+    {
+      "id": "tilt-shift-warm",
+      "name": "Tilt-shift ấm",
+      "hint": "mô hình nhà máy thu nhỏ ánh sáng ấm, nhấn đỏ trạm nghẽn (bottleneck)"
+    }
+  ],
+  "voiceDefault": "",
+  "voices": [],
+  "inputs": [
+    "tên sản phẩm, sản lượng mục tiêu (perDay/perHour) và số ca",
+    "6–10 trạm công đoạn (ct, buffer, mtbf/mttr, yield)"
+  ],
+  "outputLength": "10–30 s",
+  "steps": [
+    {
+      "id": "check",
+      "label": "Kiểm tra công cụ render (Chrome/FFmpeg/ổ đĩa >= 4 GiB/render-lock)",
+      "cmd": "node sokinl-ai/app/tools/html-skill-render.mjs --check"
+    },
+    {
+      "id": "render",
+      "label": "Xuất video dọc 9:16 từ trang mô phỏng nhà máy HTML",
+      "cmd": "node sokinl-ai/app/tools/html-skill-render.mjs --html scene.html --out out/master-9x16.mp4 --duration 10"
+    },
+    {
+      "id": "qc",
+      "label": "QC cứng (1080×1920, -14 LUFS, motionEnergy)",
+      "cmd": "node tools/kit-gate/qc-kit.mjs out/master-9x16.mp4 --kit factory-sim-3d --expect-sec 10"
+    }
+  ],
+  "quickActions": [
+    "check",
+    "render",
+    "qc"
+  ],
+  "notes": [
+    "Nguồn MIT: https://github.com/AirsupHQ/factory-skill (giữ attribution MIT).",
+    "Mọi số throughput, WIP, utilization và bottleneck phải xuất phát từ bộ mô phỏng DES thật."
+  ]
+},
+  "anatomy-3d": {
+  "id": "anatomy-3d",
+  "dir": "sokinl-ai/kits/anatomy-3d",
+  "createMode": "kit-copy",
+  "playbook": "sokinl-kit-anatomy-3d",
+  "name": "Giải phẫu kỹ thuật isometric",
+  "aspect": "9:16",
+  "subtitle": "Biến khái niệm kỹ thuật thành vật thể vật lý isometric 4-tone chi tiết cao kèm readout & WebGL (MIT wheresryan22/anatomy)",
+  "skillName": "anatomy-3d",
+  "kind": "edu",
+  "primaryIntent": "explain",
+  "requiredAssets": [],
+  "languageDefault": "vi",
+  "styleDefault": "iso-dark",
+  "styles": [
+    {
+      "id": "iso-dark",
+      "name": "Isometric tối",
+      "hint": "nền kỹ thuật tối, vật thể 4-tone chính xác, 1 phần nhấn sáng (lit)"
+    },
+    {
+      "id": "iso-light",
+      "name": "Isometric giấy sáng",
+      "hint": "nền giấy sáng hợp tài liệu in ấn và slide đào tạo"
+    }
+  ],
+  "voiceDefault": "",
+  "voices": [],
+  "inputs": [
+    "khái niệm cần giải thích và 1 vật thể vật lý ẩn dụ 1–1",
+    "danh sách bộ phận + chỉ số readout trực tiếp"
+  ],
+  "outputLength": "10–30 s",
+  "steps": [
+    {
+      "id": "check",
+      "label": "Kiểm tra công cụ render (Chrome/FFmpeg/ổ đĩa >= 4 GiB/render-lock)",
+      "cmd": "node sokinl-ai/app/tools/html-skill-render.mjs --check"
+    },
+    {
+      "id": "render",
+      "label": "Xuất video dọc 9:16 từ trang SVG/HTML isometric",
+      "cmd": "node sokinl-ai/app/tools/html-skill-render.mjs --html scene.html --out out/master-9x16.mp4 --duration 10"
+    },
+    {
+      "id": "qc",
+      "label": "QC cứng (1080×1920, -14 LUFS, motionEnergy)",
+      "cmd": "node tools/kit-gate/qc-kit.mjs out/master-9x16.mp4 --kit anatomy-3d --expect-sec 10"
+    }
+  ],
+  "quickActions": [
+    "check",
+    "render",
+    "qc"
+  ],
+  "notes": [
+    "Nguồn MIT: https://github.com/wheresryan22/anatomy (giữ attribution MIT).",
+    "Chuyên về vật thể kỹ thuật/phần cứng/thuật toán; sinh học dùng kit anima-science."
+  ]
+},
+  "anima-science": {
+  "id": "anima-science",
+  "dir": "sokinl-ai/kits/anima-science",
+  "createMode": "kit-copy",
+  "playbook": "sokinl-kit-anima-science",
+  "name": "Khoa học & y sinh isometric",
+  "aspect": "9:16",
+  "subtitle": "Minh hoạ cấu trúc sinh học, thần kinh, dược lý & phân tử isometric có dẫn nguồn khoa học (MIT Garinmckayl/anima)",
+  "skillName": "anima-science",
+  "kind": "edu",
+  "primaryIntent": "explain",
+  "requiredAssets": [],
+  "languageDefault": "vi",
+  "styleDefault": "lab-light",
+  "styles": [
+    {
+      "id": "lab-light",
+      "name": "Sáng học thuật",
+      "hint": "nền sáng sạch, bảng màu teal/cam phân biệt tín hiệu sinh học"
+    }
+  ],
+  "voiceDefault": "",
+  "voices": [],
+  "inputs": [
+    "cơ chế sinh học/tế bào/dược lý cần giải thích + nguồn trích dẫn số liệu",
+    "ghi chú giáo dục, không thay thế tư vấn y tế"
+  ],
+  "outputLength": "10–30 s",
+  "steps": [
+    {
+      "id": "check",
+      "label": "Kiểm tra công cụ render (Chrome/FFmpeg/ổ đĩa >= 4 GiB/render-lock)",
+      "cmd": "node sokinl-ai/app/tools/html-skill-render.mjs --check"
+    },
+    {
+      "id": "render",
+      "label": "Xuất video dọc 9:16 từ trang HTML/SVG sinh học",
+      "cmd": "node sokinl-ai/app/tools/html-skill-render.mjs --html scene.html --out out/master-9x16.mp4 --duration 10"
+    },
+    {
+      "id": "qc",
+      "label": "QC cứng (1080×1920, -14 LUFS, motionEnergy)",
+      "cmd": "node tools/kit-gate/qc-kit.mjs out/master-9x16.mp4 --kit anima-science --expect-sec 10"
+    }
+  ],
+  "quickActions": [
+    "check",
+    "render",
+    "qc"
+  ],
+  "notes": [
+    "Nguồn MIT: https://github.com/Garinmckayl/anima (dữ liệu protein từ RCSB PDB khi dùng).",
+    "Bắt buộc kèm ghi chú 'Nội dung giáo dục, không phải lời khuyên y tế'."
+  ]
+},
+  "tinycharts-video": {
+  "id": "tinycharts-video",
+  "dir": "sokinl-ai/kits/tinycharts-video",
+  "createMode": "kit-copy",
+  "playbook": "sokinl-kit-tinycharts-video",
+  "name": "Sơ đồ trạng thái vẽ tay (Phi thương mại)",
+  "aspect": "9:16",
+  "subtitle": "28 kiểu sơ đồ statechart vẽ tay trên giấy kem kèm kiểm tra logic Mermaid guards (PolyForm NC 1.0.0 — chỉ dùng phi thương mại)",
+  "skillName": "tinycharts-video",
+  "kind": "edu",
+  "primaryIntent": "explain",
+  "nonCommercial": true,
+  "requiredAssets": [],
+  "languageDefault": "vi",
+  "styleDefault": "cream-paper",
+  "styles": [
+    {
+      "id": "cream-paper",
+      "name": "Giấy kem vẽ tay",
+      "hint": "nền giấy kem ấm, tối đa 4 nút sự kiện, kiểm chứng guard"
+    }
+  ],
+  "voiceDefault": "",
+  "voices": [],
+  "inputs": [
+    "loại sơ đồ (1 trong 28 mẫu: flowchart, timeline, kanban, sankey, decision-tree...)",
+    "danh sách trạng thái, tối đa 4 sự kiện và điều kiện chặn (guard)"
+  ],
+  "outputLength": "10–30 s",
+  "steps": [
+    {
+      "id": "check",
+      "label": "Kiểm tra công cụ render (Chrome/FFmpeg/ổ đĩa >= 4 GiB/render-lock)",
+      "cmd": "node sokinl-ai/app/tools/html-skill-render.mjs --check"
+    },
+    {
+      "id": "render",
+      "label": "Xuất video dọc 9:16 từ trang statechart HTML",
+      "cmd": "node sokinl-ai/app/tools/html-skill-render.mjs --html scene.html --out out/master-9x16.mp4 --duration 10"
+    },
+    {
+      "id": "qc",
+      "label": "QC cứng (1080×1920, -14 LUFS, motionEnergy)",
+      "cmd": "node tools/kit-gate/qc-kit.mjs out/master-9x16.mp4 --kit tinycharts-video --expect-sec 10"
+    }
+  ],
+  "quickActions": [
+    "check",
+    "render",
+    "qc"
+  ],
+  "notes": [
+    "GIẤY PHÉP POLYFORM NONCOMMERCIAL 1.0.0: CHỈ DÙNG PHI THƯƠNG MẠI (theo chỉ đạo anh Long 19/12/2026).",
+    "Nguồn: https://github.com/tunglt1810/tinycharts · bản gốc: https://april-zhu.com/tinycharts.",
+    "Giữ nguyên thông báo bản quyền gốc trên mọi bản phân phối; không trộn vào nhánh bán hàng."
+  ]
+},
 };
 
 export const KIT_LIST = Object.values(KITS);
@@ -2478,8 +2893,17 @@ export function kitForSkill(skillName) {
 }
 
 export function skillDir(kit) {
-  if (kit.dir) return path.isAbsolute(kit.dir) ? kit.dir : path.join(WORKSPACE_ROOT, kit.dir);
-  return path.join(SKILLS_DIR, kit.skillName);
+  if (kit.dir) {
+    if (path.isAbsolute(kit.dir)) return kit.dir;
+    const wsCandidate = path.join(WORKSPACE_ROOT, kit.dir);
+    if (existsSync(wsCandidate)) return wsCandidate;
+    return path.join(REPO_ROOT, kit.dir);
+  }
+  const homeCandidate = path.join(SKILLS_DIR, kit.skillName);
+  if (existsSync(homeCandidate)) return homeCandidate;
+  const repoCandidate = path.join(REPO_ROOT, "skills", kit.skillName);
+  if (existsSync(repoCandidate)) return repoCandidate;
+  return homeCandidate;
 }
 
 // Steps for one project: keep kit order, drop steps whose condition is false for this project.

@@ -21,6 +21,17 @@
       "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/nha-toi-ban-kho-muc-duc/out/master-9x16-social.mp4",
       "sourceSize": 1493701,
       "sourceMtimeMs": 1793438171014.9482
+    },
+    {
+      "number": 3,
+      "label": "v3",
+      "note": "Bản dựng v1 (Gốc)",
+      "videoPath": "out/versions/v3.mp4",
+      "createdAt": "2026-12-16T07:16:36.404Z",
+      "wordCount": 39,
+      "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/nha-toi-ban-kho-muc-duc/out/master-9x16.mp4",
+      "sourceSize": 2495355,
+      "sourceMtimeMs": 1793438171007.4866
     }
   ],
   "comments": [],

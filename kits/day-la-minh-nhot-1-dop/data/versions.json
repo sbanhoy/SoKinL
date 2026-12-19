@@ -21,6 +21,17 @@
       "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/day-la-minh-nhot-1-dop/out/master-9x16-social.mp4",
       "sourceSize": 3823231,
       "sourceMtimeMs": 1792677911067.8604
+    },
+    {
+      "number": 3,
+      "label": "v3",
+      "note": "Bản dựng v1 (Gốc)",
+      "videoPath": "out/versions/v3.mp4",
+      "createdAt": "2026-12-16T07:17:01.898Z",
+      "wordCount": 45,
+      "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/day-la-minh-nhot-1-dop/out/master-9x16.mp4",
+      "sourceSize": 5725663,
+      "sourceMtimeMs": 1792677911061.939
     }
   ],
   "comments": [],

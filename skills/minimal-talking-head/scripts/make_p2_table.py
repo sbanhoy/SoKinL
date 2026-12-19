@@ -88,6 +88,8 @@ def F(t0, t1, ma, chu, bocuc, chuyen, asset, lydo, mau, **kw):
 
 
 exec(open(ROWS_F, encoding="utf-8").read())
+# 16/12: rows.py dat A_STYLE cho look khac (vd toi Brooks); mac dinh = look kem/vang luot 2-3
+A_STYLE = globals().get("A_STYLE", "chữ dẫn WARM_WHITE 400, cụm nhấn vàng chuyển sắc GOLD_HI → GOLD_LO nét 800 · chuyển sắc WARM_BLACK đáy khung từ Y 45%")
 
 # ------------------------------------------------------------------ kiem tinh nhat quan
 ROWS[0]["t0"] = 0
@@ -130,8 +132,7 @@ for n, r in enumerate(ROWS, 1):
             r["flag"] = "chồng cằm"
         r["zone"] = zone
         mo = []
-        bocuc = "khung %d%% · cằm max Y %s%% (face_track, đo trong [t0, t1) ở đúng cỡ khung) · %s · chữ dẫn WARM_WHITE 400, cụm nhấn vàng chuyển sắc GOLD_HI → GOLD_LO nét 800 · chuyển sắc WARM_BLACK đáy khung từ Y 45%%" % (
-            r["size"], dec(c / 19.2), zone)
+        bocuc = ("khung %d%% · cằm max Y %s%% (face_track, đo trong [t0, t1) ở đúng cỡ khung) · %s · " % (r["size"], dec(c / 19.2), zone)) + A_STYLE
         if r["eb"]:
             bocuc += " · " + r["eb"]
         # chuyen dong

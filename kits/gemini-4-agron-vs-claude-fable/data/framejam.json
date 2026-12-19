@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "videoReviewId": "rev_761136be5b",
+  "versionCount": 2,
+  "latestVideoVersion": 2,
+  "url": "http://localhost:2400/review/rev_7228a00ab2",
+  "localUrl": "http://localhost:2400/review/rev_761136be5b",
+  "publicUrl": "https://framejam.kimminso.com/review/rev_7228a00ab2",
+  "videoPath": "out/versions/v2.mp4",
+  "transcriptPath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/gemini-4-agron-vs-claude-fable/out/captions.srt",
+  "updatedAt": "2026-12-16T07:17:03.092Z",
+  "storyboardReviewId": "rev_7228a00ab2",
+  "latestStoryboardVersion": 1,
+  "storyboardLocalUrl": "http://localhost:2400/review/rev_7228a00ab2",
+  "storyboardPublicUrl": "https://framejam.kimminso.com/review/rev_7228a00ab2",
+  "panelCount": 8
+}

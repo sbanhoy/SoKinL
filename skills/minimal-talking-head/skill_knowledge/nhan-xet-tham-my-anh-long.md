@@ -59,3 +59,24 @@ Anh duyệt âm thanh dựng thử Brooks v6-sfx nhưng nhận xét: «vẫn l�
 - Người duyệt tiếng khác người thiết kế cue (như L1).
 - **Phép thử (đo được):** (1) ≥ 50 % số cue có `khac_mac_dinh` không rỗng và khác chữ «mặc định»; (2) ≥ 1 khoảng lặng có chủ ý ≥ 0,3 s ở câu đỉnh, có trong cue; (3) không có 2 cue liền kề dùng cùng 1 mẫu tiếng; (4) bộ kiểm tiếng sẵn có (đỉnh thật ≤ −1,5 dBTP, −14 LUFS, cú nổi so với nền) vẫn đạt.
 - **Mức tin:** mới có 1 video (Brooks v6, `work/2026-12-12-brooks-thu/`, đề xuất của Pro PHIEU-PRO-07). Chưa chạy lần hai; ngưỡng 50 % là đề xuất của Pro, chưa hiệu chuẩn.
+
+## L7. Theme hợp thể loại video, không mặc định kiểu báo chí (anh Long 17/12/2026)
+Anh soi vid1214 v2 (`work/2026-12-14-vid-kiem-tien/`): «font + preset giống kiểu báo chí, mà đây là video kiểu giải thích cá nhân». Gem (BAO-CAO-GEM-45b, không biết ý anh) cũng kết luận serif hẹp tương phản cao + nền đen tuyền/xanh cobalt rực = editorial/keynote, lạnh, xa cách với giọng tâm sự «anh/em». Cùng loại lỗi L1/L6: lấy look quen tay.
+- **Gọi tên thể loại trước khi chọn look (D1):** ghi `the_loai` (giải thích cá nhân · tin tức/phân tích · hướng dẫn · bán hàng...) và `cam_giac_preset` (preset ứng viên gợi thể loại gì) vào `J/work/look.md`. Hai dòng phải khớp nhau.
+- **Giải thích cá nhân:** không dùng serif hẹp tương phản cao làm chữ nhấn chính; không để đen tuyền hay xanh bão hoà gắt làm nền chủ đạo; không nhảy nền liên tục giữa các mảng tương phản (xanh → trắng → đen). Ưu tiên ấm, gần (nền kem/giấy hoặc tối dịu, sans tròn như Be Vietnam Pro).
+- **Nguồn màu:** ứng viên lấy từ bộ 43 preset @hoanganh_thrive (`work/2026-12-06-hoanganh-thrive/PRESETS-v4b.md`, `presets-v4b.json`, mã theo L5), ghi số bộ đã chọn; tự phối ngoài bộ thì ghi lý do.
+- **Màu nhấn không trùng logo** thương hiệu xuất hiện trong video (vd Claude `#D97757`), kẻo logo chìm.
+- **Phép thử:** (1) `look.md` có `the_loai` + `cam_giac_preset`, không mâu thuẫn; (2) với giải thích cá nhân: font chữ nhấn không phải serif condensed/Didone, nền chủ đạo không có độ sáng < 8 % trên > 50 % số cảnh đồ hoạ; (3) màu nhấn lệch mọi màu logo trong video tổng |ΔR|+|ΔG|+|ΔB| ≥ 90; (4) có số bộ preset HoangAnh hoặc lý do tự phối; (5) một người xem độc lập (Gem, phiếu không ghi ý anh) gọi tên thể loại theme khớp `the_loai`.
+- **Mức tin:** 1 video chê (vid1214 v2) + 1 đánh giá độc lập trùng ý + **1 video anh khen làm theo luật** (vid1214 v3-kem, 17/12: «Tốt đó. Đủ để đăng lên mạng xã hội»; bộ #20 kem `#FDEFD6` / burgundy `#731328` / vàng `#FEC408`, Lora + Be Vietnam Pro, lưu ở `assets/reusable/theme/kem-burgundy-vang-lora/`). Đây là 1 ứng viên đã đạt cho thể loại giải thích cá nhân, **không phải look mặc định** (L3-#3 vẫn áp: look duyệt theo từng video, chống lối mòn an toàn). Ngưỡng 8 % và 90 là đề xuất chỉ huy, chưa hiệu chuẩn.
+
+## L8. Đạt dựng ≠ nên đăng: ghi mục đích video ngay từ P2 (anh Long 17/12/2026)
+
+- **Lời anh (17/12, vid1214 v3-kem):** «Tốt đó. Đủ để đăng lên mạng xã hội mặc dù video này ko nên đăng vì nội dung chỉ là cái anh nói với em. Điểm cần cải thiện: a sẽ train cho em thêm các hiệu ứng và preset.»
+- **Hai trục tách riêng:** (1) chất lượng dựng: chấm theo P5, Gem, lưới; (2) giá trị nội dung với người xem: lời nói có dành cho khán giả không, hay là lời dặn nội bộ (anh nói với đội AI, phiếu giao việc). Bản dựng đạt trục 1 vẫn có thể không đăng vì trục 2.
+- **Cách làm (anh sửa 17/12: «thumbnail vẫn phải làm, vẫn phải là 1 video hoàn chỉnh dù có đăng video hay không, làm mới có kinh nghiệm»):** `planning_document.md` có dòng `Mục đích: đăng` hoặc `Mục đích: training (lý do)`. **Video training vẫn làm trọn gói như bản đăng**: dựng, nghiệm thu, thumbnail, caption. Chỉ khác một điểm: không đưa vào lịch đăng. Ai thấy nội dung là lời dặn nội bộ thì ghi `training` và báo anh 1 dòng; anh đổi thì theo anh. Luật này **không chặn, không bớt** bước nào, chỉ gắn nhãn.
+- **Phép thử:** `grep -E "^Mục đích: (đăng|training)" J/planning_document.md` ra đúng 1 dòng; dù `đăng` hay `training`, `J/` đều có file thumbnail đã nghiệm thu và caption; nếu `training` thì `J/status.md` không có lịch đăng.
+- **Mức tin:** 1 video (vid1214). Kin2 v7 trước đó cũng là «chỉ training» (anh 08/12), cùng ý.
+
+## Đang chờ anh dạy: hiệu ứng + preset (17/12/2026)
+
+Anh nói sẽ train thêm **hiệu ứng** và **preset**. Khi anh dạy: nguyên văn lời anh + video/ảnh mẫu → hiệu ứng ghi vào `17 hieu ung B-roll.md` (hoặc thêm mục mới cùng khung: tên, khi nào dùng, phép thử), preset màu/chữ ghi vào L7 và `assets/reusable/theme/`; mỗi mục có phép thử đo được. Chưa có lời anh thì không tự bịa hiệu ứng/preset «theo ý anh».

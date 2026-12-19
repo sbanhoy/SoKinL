@@ -25,6 +25,8 @@ rồi đúng một dòng số đo, ví dụ `đang 88.6k / 1024k (8.4%), NOTICE,
 | `WARN` | "nên đổi chat mới sau task này." | Ghi handoff theo [[bao-cao-va-ban-giao]] rồi bảo anh mở chat mới |
 | `CRIT` | "đổi chat mới ngay." | Thêm một cảnh báo ngắn ở **đầu** câu trả lời; footer vẫn giữ; ghi handoff |
 
+**Trước khi đổi chat (anh Long đặt 17/12/2026):** chạy `/learn` lưu bài học của chat (memory + `~/.claude/skills/learned/`), rồi mới ghi handoff, `create_session`, lưu trữ chat cũ. Thứ tự: learn → handoff → chat mới → archive.
+
 Số lấy từ `--brief` của chính turn đó. Không bịa số, kể cả khi câu trả lời ngắn.
 
 ## Ngoại lệ

@@ -2919,7 +2919,7 @@ function bindWorkspaceControls(id) {
             <button type="button" class="fc-btn sm" id="fcBtnShareNative" title="iPhone/Android: mở bảng chia sẻ của máy để lưu 1 chạm MP4 + gói project vào Google Drive, iCloud Drive, Zalo…">📤 Chia sẻ 1 chạm (Drive · iCloud · Zalo)</button>
             <button type="button" class="fc-btn sm" id="fcBtnSaveVaultJson" title="Tải file .sokinl-project.json về máy tính, điện thoại hoặc Google Drive / iCloud của bạn">💾 Lưu Project về Máy/Cloud (.json)</button>
             <a class="fc-btn sm ghost" href="/api/vault/export/${encodeURIComponent(projectId)}.zip" download>📦 Tải Gói Đầy Đủ (.zip)</a>
-            <button type="button" class="fc-btn sm ghost" id="fcBtnPurgeServerCopy" style="color:var(--fc-danger)" title="Xoá ngay bản tạm trên Mac mini sau khi đã lưu về máy bạn">🧹 Xoá bản tạm trên Mac mini</button>
+            <button type="button" class="fc-btn sm ghost" id="fcBtnPurgeServerCopy" style="color:var(--fc-danger)" title="Xoá ngay bản tạm trên máy chủ sau khi đã lưu về máy bạn">🧹 Xoá bản tạm trên máy chủ</button>
           </div>
         </div>
         <div class="su-pb-col-pro">
@@ -3285,11 +3285,11 @@ function bindWorkspaceControls(id) {
       });
 
       box.querySelector("#fcBtnPurgeServerCopy")?.addEventListener("click", async () => {
-        if (!window.confirm("Xoá bản tạm của project này trên Mac mini?\nProject đã lưu trong trình duyệt/máy bạn vẫn mở lại được.")) return;
+        if (!window.confirm("Xoá bản tạm của project này trên máy chủ?\nProject đã lưu trong trình duyệt/máy bạn vẫn mở lại được.")) return;
         try {
           const r = await fetch(`/api/vault/purge/${encodeURIComponent(projectId)}`, { method: "POST" });
           if (!r.ok) throw new Error(`HTTP ${r.status}`);
-          suToast("🧹 Đã xoá bản tạm trên Mac mini. Dữ liệu vẫn nằm trên thiết bị của bạn.");
+          suToast("🧹 Đã xoá bản tạm trên máy chủ. Dữ liệu vẫn nằm trên thiết bị của bạn.");
         } catch (err) {
           suToast(`Không xoá được: ${err.message}`, "err");
         }

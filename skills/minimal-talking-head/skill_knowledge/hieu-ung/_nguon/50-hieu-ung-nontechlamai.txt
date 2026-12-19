@@ -1,0 +1,305 @@
+Bộ câu lệnh 50 hiệu ứng video:
+nói tên nào, hiệu ứng đó hiện ra
+Bạn cần chuẩn bị
+Claude Code (tab Code trong app Claude trên máy tính). Claude sẽ tự cài Remotion, Whisper và
+công cụ tách nền khi cần.
+1 video quay dọc 9:16, đứng yên trước nền ít chi tiết, ánh sáng đủ, mặc áo một màu.
+Nếu muốn dùng hiệu ứng có clip cũ (Video làm phông nền, Tường bài đăng, Lưới video, Bảng tin
+Reels): gửi kèm 3–8 video cũ của bạn.
+Mẹo quay để video liền mạch
+Viết danh sách tên ra giấy hoặc màn hình đặt ngay cạnh ống kính, để lúc đọc không phải ngước
+mắt lên nghĩ.
+Đọc tên liền nhau, rõ chữ. Lỡ nói sai thì nói lại cả tên, Claude sẽ lấy lần nói cuối.
+Muốn có câu kêu gọi thì nói thêm ở giữa hoặc cuối, ví dụ "follow mình để học thêm nha".
+Cách dùng: dán Câu lệnh 1 cùng video vào Claude. Khi Claude gửi bảng các đoạn và bạn thấy
+đúng, dán tiếp câu lệnh của những hiệu ứng bạn đã đọc (có thể dán nhiều câu một lần). Hiệu
+ứng có nhãn cần tách nền dùng lớp người đã tách ở bước 4.
+non-tech làm AI · @nontechlamai
+Quay một video đọc tên hiệu ứng, dán câu lệnh vào Claude, Claude tự cắt, tách nền và
+chèn đúng hiệu ứng vào lúc bạn nói tên. Không cần biết code.
+Câu lệnh 1: dựng khung video
+Mình gửi kèm 1 video quay dọc. Trong video, mình đọc lần lượt tên các hiệu ứng ở danh sách cuối tin 
+nhắn này. Hãy dựng thành video TikTok 9:16 (1080×1920, 30 khung/giây) bằng Remotion, theo kiểu "nói 
+tên hiệu ứng nào, hiệu ứng đó hiện ra":
+1. Cài Remotion nếu máy chưa có, tạo dự án mới và chép video vào.
+2. Chép lời tiếng Việt bằng Whisper, có mốc thời gian từng chữ.
+3. Cắt cho lời nói liền mạch: chỉ giữ đoạn mình đang nói, bỏ hết khoảng nghỉ (kể cả lúc mình ngước mắt 
+lên nghĩ tên tiếp theo), bỏ câu nói hỏng; tên nào nói lại thì lấy lần nói cuối. Cắt hình và tiếng cùng một 
+lượt từ video gốc để tiếng khớp hình. Tăng tốc 1.12 lần. Giữ âm thanh gốc, không lọc ồn.
+4. Tách người khỏi nền thành 2 lớp cùng số khung: lớp nền phòng và lớp người trong suốt, để chữ và đồ 
+hoạ nằm được giữa nền và người.
+5. Dò tên hiệu ứng trong lời nói (không phân biệt hoa thường, bỏ qua dấu, gần đúng là nhận). Mỗi tên là 1 
+đoạn: bắt đầu đúng lúc mình nói chữ đầu tiên của tên, kết thúc ngay trước tên kế tiếp. Gửi mình bảng 
+các đoạn (số, tên, giây bắt đầu) TRƯỚC khi dựng. Tên nào không dò ra thì ghi "KHÔNG THẤY" để mình 
+chỉ mốc, đừng tự đoán.
+6. Bảng "TRONG VIDEO NÀY" ở mép phải khung (từ 63% chiều ngang trở ra, từ 12% đến 50% chiều dọc), 
+thẻ bo góc màu đậm, chữ sáng. Dòng đầu là "TRONG VIDEO NÀY" và bộ đếm "04 / 20" chạy theo đoạn. 
+Mỗi dòng gồm số thứ tự và tên hiệu ứng; dòng đang chạy nền trắng chữ đậm; dòng đã qua mờ đi. Hiện 
+tối đa 12 dòng, tự cuộn để dòng đang chạy luôn là dòng thứ 4. Đẩy khung hình người sang trái một chút 
+để bảng không che mặt. Ẩn bảng khi chạy hiệu ứng chiếm toàn khung. Mỗi lần đổi dòng có tiếng "tíc" rất 
+nhỏ.
+7. Phụ đề 2 tầng ở vùng ngực (khoảng 66–74% chiều dọc): dòng nhỏ phía trên, chữ to phía dưới, tên hiệu 
+ứng tô màu nhấn. Không đè lên bảng bên phải.
+8. Chọn 1 màu nhấn hợp với áo mình đang mặc (gửi mình 2–3 phương án trên cùng 1 khung hình để chọn). 
+Màu da và màu phòng để tự nhiên, không chỉnh tối.
+9. Mỗi đoạn chạy đúng 1 hiệu ứng theo mô tả mình gửi tiếp theo. Hiệu ứng nào cũng phải có chuyển động 
+ngay trong 3 khung đầu. Đoạn ngắn thì cho hiệu ứng chạy nhanh hơn cho vừa đoạn. Đồ hoạ không được 
+che mặt mình. Mọi giao diện (điện thoại, cuộc gọi, báo, bình luận) đều tự vẽ, không dùng logo, giao diện 
+thật hay tên người thật.
+10. Tiếng hiệu ứng nhỏ hơn giọng nói; nhạc nền nếu có thì rất nhỏ. Không để đỉnh âm thanh chạm 0 dB.
+11. Xuất 1 khung giữa mỗi hiệu ứng ghép thành lưới có in giây cho mình duyệt, rồi mở Remotion Studio cho 
+mình xem thử. Chưa xuất MP4 khi mình chưa đồng ý.
+Danh sách hiệu ứng mình đọc trong video (theo thứ tự):
+[dán danh sách tên của bạn vào đây]
+Danh sách 50 tên để đọc (chọn bao nhiêu cũng được)
+Tách lớp bung ra, Chữ đóng dấu, Con trỏ chạy thật, Lao vào thẻ tiêu đề, Vòng quỹ đạo, Zoom chóng mặt,
+Xấp phân cảnh, Người phủ code, Thổi bay, Bình luận rơi xuống, Sóng xung kích, Trang kịch bản phim, Thả
+file, Video làm phông nền, Chuyển nét, Cuộc gọi đến, Thẻ chữ chen giữa, Gõ phím gợi ý, Tường bài đăng,
+Trang nhất báo, Xé giấy, Câu mở chữ chuyển động, Chữ rơi có trọng lực, Phụ đề khổng lồ, Thanh gõ lệnh,
+Icon đập vào, Dòng thời gian dựng phim, Rung rồi xoá, Thanh kéo chỉnh màu, Lấy màu bằng ống hút, Màu
+phim, Thẻ tiêu đề, Lưới video đang chạy, Bảng tin Reels, Thẻ video, Bình luận kêu gọi, Cổng không gian,
+Kính vỡ, Bản sao người, Chữ chứa video, Bảng lật sân bay, Bút dạ quang, Khoanh tròn, Kính lúp, Thông
+báo dồn dập, Chat với AI, Biểu đồ mọc lên, Vết mực loang ra, Băng VHS, Người tràn vào khung
+Câu lệnh cho từng hiệu ứng
+01 Tách lớp bung ra cần tách nền
+Thêm hiệu ứng "Tách lớp bung ra" vào đoạn mình nói "tách lớp bung ra": Người, nền phòng và chữ "TÁCH
+LỚP" tách thành 3 lớp, cả khối xoay nghiêng khoảng 20 độ như bản vẽ nổ: lớp nền lùi ra sau, lớp người
+tiến lên trước, có bóng đổ giữa các lớp và viền nét đứt quanh khung. Giữ một nhịp rồi ráp lại như cũ.
+Tiếng whoosh lúc tách.
+02 Chữ đóng dấu
+Thêm hiệu ứng "Chữ đóng dấu" vào đoạn mình nói "chữ đóng dấu": Chữ "ĐÓNG DẤU" màu đỏ, có khung
+viền đỏ như con dấu và vân mực loang, đập xuống từ cỡ rất to về đúng cỡ chỉ trong 5 khung, nghiêng
+khoảng -8 độ, đặt phía trên đầu. Khung hình rung nhẹ 4 khung lúc dấu chạm. Tiếng "bụp" đóng dấu.
+03 Con trỏ chạy thật
+Thêm hiệu ứng "Con trỏ chạy thật" vào đoạn mình nói "con trỏ chạy thật": Vẽ con trỏ chuột trắng bằng
+SVG, bay vào theo đường cong từ góc dưới trái, bấm vào nút chữ "CON TRỎ" phía trên đầu. Lúc bấm:
+con trỏ co lại một chút, có vòng gợn tròn lan ra, nút lún xuống rồi bật lên và đổi sang màu nhấn. Tiếng
+click chuột.
+04 Lao vào thẻ tiêu đề
+Thêm hiệu ứng "Lao vào thẻ tiêu đề" vào đoạn mình nói "lao vào thẻ tiêu đề": Thẻ tiêu đề màu kem
+chiếm toàn khung, chữ lớn "LAO / VÀO / THẺ", chữ O là một lỗ tròn nhìn xuyên thấy cảnh người phía sau.
+Cuối đoạn, máy lao thẳng vào lỗ chữ O (phóng to rất nhanh, tăng tốc dần) để chuyển về cảnh người.
+Ẩn bảng bên phải và phụ đề trong lúc này. Tiếng whoosh sâu.
+05 Vòng quỹ đạo cần tách nền
+Thêm hiệu ứng "Vòng quỹ đạo" vào đoạn mình nói "vòng quỹ đạo": Một vòng chữ "VÒNG QUỸ ĐẠO •"
+chạy trên đường elip quanh đầu, quay liên tục. Nửa sau của vòng nằm SAU lớp người (bị đầu che), nửa
+trước nằm TRƯỚC người, nên trông như vòng đang quấn quanh đầu. Tiếng ù nhẹ.
+06 Zoom chóng mặt cần tách nền
+Thêm hiệu ứng "Zoom chóng mặt" vào đoạn mình nói "zoom chóng mặt": Hiệu ứng dolly zoom: người giữ
+nguyên cỡ, còn nền phòng phía sau thu nhỏ dần (từ phóng to 1.4 lần về 1.0) kèm mờ chuyển động nhẹ,
+tạo cảm giác chóng mặt. Phần nền bị người che thì vẽ bù cho kín. Tiếng kéo căng dài.
+07 Xấp phân cảnh
+Thêm hiệu ứng "Xấp phân cảnh" vào đoạn mình nói "xấp phân cảnh": Lấy 5 khung hình từ các đoạn
+khác của chính video này, mỗi khung là một thẻ 16:9 viền trắng có nhãn C1–C5, xoè ra hình quạt từ -30
+đến +30 độ phía trên đầu, mỗi thẻ hiện cách nhau 3 khung, rồi gom lại. Tiếng xào bài.
+08 Người phủ code cần tách nền
+Thêm hiệu ứng "Người phủ code" vào đoạn mình nói "người phủ code": Những dòng code màu nhấn,
+phát sáng, chạy dọc từ dưới lên, chỉ hiện bên trong dáng người (dùng lớp người làm mặt nạ), mờ
+khoảng 70%. Code lấy từ chính file Remotion của video này. Tiếng gõ phím lạch cạch.
+09 Thổi bay cần tách nền
+Thêm hiệu ứng "Thổi bay" vào đoạn mình nói "thổi bay": Người tan thành hạt bụi bay sang phải như bị
+gió thổi (dùng nhiễu để dịch chuyển từng hạt), mờ dần đi, sau đó hạt bay ngược về và người hiện lại.
+Phần nền sau người vẽ bù cho kín. Tiếng gió thổi.
+10 Bình luận rơi xuống
+Thêm hiệu ứng "Bình luận rơi xuống" vào đoạn mình nói "bình luận rơi xuống": 3 khung bình luận kiểu
+mạng xã hội do mình tự vẽ (avatar tròn xám, tên "người xem", các câu như "cái này làm sao vậy chị",
+"xin tên hiệu ứng với ạ", "nhìn xịn quá trời") rơi từ trên xuống theo trọng lực, nảy nhẹ 1 lần rồi xếp chồng
+phía trên đầu. Không dùng tên hay ảnh người thật. 3 tiếng pop.
+11 Sóng xung kích
+Thêm hiệu ứng "Sóng xung kích" vào đoạn mình nói "sóng xung kích": Hai vòng sóng tròn trắng mờ lan ra
+từ giữa khung (phía sau người), làm khung hình rung mạnh rồi dịu lại và phóng nhẹ một nhịp. Tiếng bùm
+trầm.
+12 Trang kịch bản phim
+Thêm hiệu ứng "Trang kịch bản phim" vào đoạn mình nói "trang kịch bản phim": Một trang giấy kịch bản
+phim trắng trượt lên phía sau người, font máy đánh chữ (Courier), dòng đầu "CẢNH 11. NỘI. PHÒNG
+LÀM VIỆC - NGÀY", rồi chữ gõ dần từng ký tự: tên mình, "(nói vào máy)" và đúng câu mình đang nói, có
+con trỏ nhấp nháy. Tiếng máy đánh chữ.
+13 Thả file
+Thêm hiệu ứng "Thả file" vào đoạn mình nói "thả file": Ô nét đứt bo góc "Thả file vào đây" phía trên đầu.
+Biểu tượng file .MP4 bay vào theo đường cong, ô đổi viền sang màu nhấn, chữ đổi thành "Đã nhận
+clip.mp4" và hiện dấu tick. Tiếng thả file + ting.
+14 Video làm phông nền cần tách nền
+Thêm hiệu ứng "Video làm phông nền" vào đoạn mình nói "video làm phông nền": Thay nền phòng phía
+sau người bằng một video khác đang chạy (một clip cũ của mình mà mình gửi kèm), người giữ nguyên,
+viền tóc mềm. Tiếng whoosh nhẹ.
+15 Chuyển nét cần tách nền
+Thêm hiệu ứng "Chuyển nét" vào đoạn mình nói "chuyển nét": Lúc đầu người bị mờ, nền rõ, có khung lấy
+nét 4 góc đặt trên nền. Sau khoảng nửa giây thì chuyển nét: khung lấy nét nhảy lên mặt và đổi màu,
+người rõ ra, nền mờ đi. Tiếng bíp lấy nét.
+16 Cuộc gọi đến
+Thêm hiệu ứng "Cuộc gọi đến" vào đoạn mình nói "cuộc gọi đến": Thẻ cuộc gọi kiểu điện thoại do mình
+tự vẽ (không dùng logo hay giao diện thật của hãng nào) trượt xuống từ trên: avatar chữ "C", dòng
+"Claude · đang gọi...", nút đỏ và nút xanh. Thẻ rung ngang theo nhịp chuông. Tiếng chuông rung.
+17 Thẻ chữ chen giữa
+Thêm hiệu ứng "Thẻ chữ chen giữa" vào đoạn mình nói "thẻ chữ chen giữa": Màn hình đen như phim câm
+chiếm toàn khung, viền đôi màu kem, hoa văn ở 4 góc, chữ nghiêng lớn "Trong khi đó…", có hạt phim,
+vệt xước dọc và chớp sáng nhẹ lúc vào. Ẩn bảng bên phải và phụ đề. Tiếng máy chiếu phim.
+18 Gõ phím gợi ý
+Thêm hiệu ứng "Gõ phím gợi ý" vào đoạn mình nói "gõ phím gợi ý": Ô gõ chữ bo góc phía trên đầu. Chữ
+"gõ phím" gõ dần màu đen, phía trước hiện gợi ý mờ " gợi ý" màu xám. Bên dưới có phím "Tab ⇥"; phím
+lún xuống, gợi ý được nhận và chuyển sang màu đen. Tiếng gõ phím + click.
+19 Tường bài đăng
+Thêm hiệu ứng "Tường bài đăng" vào đoạn mình nói "tường bài đăng": Lưới 3×3 ô dọc chiếm toàn
+khung, mỗi ô là một khung hình từ các video cũ của mình, ô giữa là chính cảnh đang quay (vẫn chạy,
+khớp lời). Các ô bật lên lần lượt, cuối cùng phóng to vào ô giữa để về cảnh chính. Ẩn bảng bên phải.
+Tiếng pop liên tục.
+20 Trang nhất báo
+Thêm hiệu ứng "Trang nhất báo" vào đoạn mình nói "trang nhất báo": Một tờ báo tự dựng (tên báo tự
+đặt, không dùng tên báo thật) xoay vòng 720 độ và phóng từ nhỏ xíu lên giữa khung như phim cũ. Tít
+lớn là tên kênh của mình, kèm một câu phụ, ảnh trắng đen của mình lấy từ video và các cột chữ giả. Tờ
+báo rơi xuống khi hết đoạn. Ẩn bảng và phụ đề. Tiếng giấy bay + bụp.
+21 Xé giấy
+Thêm hiệu ứng "Xé giấy" vào đoạn mình nói "xé giấy": Một đường răng cưa trắng chạy dọc khung, rồi
+cảnh hiện tại bị xé đôi theo đường đó: hai nửa (đứng hình) kéo sang hai bên, xoay nhẹ, mép giấy trắng
+có bóng, lộ ra cảnh tiếp theo đang chạy phía dưới. Tiếng xé giấy.
+22 Câu mở chữ chuyển động
+Thêm hiệu ứng "Câu mở chữ chuyển động" vào đoạn mình nói "câu mở chữ chuyển động": Câu mở "nói
+tên nào, hiệu ứng hiện ra" hiện từng chữ phía trên đầu, mỗi chữ cách nhau 3 khung và mỗi chữ vào một
+kiểu khác nhau (trượt ngang, phóng to, rơi xuống, đập vào, bay lên). Chữ khoá "hiệu ứng" nằm trong
+viên thuốc màu nhấn. Tiếng bụp theo từng chữ.
+23 Chữ rơi có trọng lực
+Thêm hiệu ứng "Chữ rơi có trọng lực" vào đoạn mình nói "chữ rơi có trọng lực": Các chữ "CHỮ / RƠI / CÓ
+/ TRỌNG / LỰC" rơi từ trên xuống lần lượt, nảy 2 lần rồi chồng lên nhau ở vùng ngực, mỗi chữ nghiêng
+ngẫu nhiên một chút, xen kẽ hai màu. Tắt phụ đề thường trong đoạn này. Tiếng cộp gỗ khi chạm.
+24 Phụ đề khổng lồ
+Thêm hiệu ứng "Phụ đề khổng lồ" vào đoạn mình nói "phụ đề khổng lồ": Phụ đề cỡ rất to, viền đen dày,
+mỗi lần 1–2 chữ chiếm ngang khung ở vùng ngực: "PHỤ ĐỀ" rồi "KHỔNG LỒ" (chữ đang nói màu nhấn,
+phồng nhẹ theo nhịp). Tắt phụ đề thường trong đoạn này. Tiếng swoosh.
+25 Thanh gõ lệnh
+Thêm hiệu ứng "Thanh gõ lệnh" vào đoạn mình nói "thanh gõ lệnh": Thanh nhập lệnh màu kem bo tròn
+trượt vào từ trái, nhãn nhỏ "LỆNH" phía trên, chữ "làm video này" gõ dần 2 khung mỗi ký tự, cuối cùng
+nút mũi tên tròn nảy lên như bấm gửi. Tiếng gõ + gửi.
+26 Icon đập vào
+Thêm hiệu ứng "Icon đập vào" vào đoạn mình nói "icon đập vào": 3 icon phẳng tự vẽ (cây kéo, cây bút,
+nốt nhạc) trên thẻ trắng bo góc đập vào quanh đầu, mỗi icon phóng 0 → 1.3 → 1 và cách nhau 4 khung,
+kèm tia sáng nhỏ toả ra. 3 tiếng đập.
+27 Dòng thời gian dựng phim
+Thêm hiệu ứng "Dòng thời gian dựng phim" vào đoạn mình nói "dòng thời gian dựng phim": Một dòng
+thời gian dựng phim tự vẽ (nền tối, 4 track: chữ, hình, tiếng, nhạc, mỗi track các đoạn clip màu) trượt
+lên từ dưới, đặt ở ngang ngực để không che mặt, kim phát màu đỏ chạy ngang qua các đoạn. Tiếng ù
+nhẹ.
+28 Rung rồi xoá
+Thêm hiệu ứng "Rung rồi xoá" vào đoạn mình nói "rung rồi xoá": 3 ô chữ "cắt / lọc / màu" rung lắc như lúc
+giữ để xoá app trên điện thoại. Ô "lọc" hiện dấu X đỏ, co lại rồi biến mất, hai ô còn lại dồn vào giữa và
+hết rung. Tiếng rung + xoá.
+29 Thanh kéo chỉnh màu
+Thêm hiệu ứng "Thanh kéo chỉnh màu" vào đoạn mình nói "thanh kéo chỉnh màu": Hai bản của cùng cảnh
+đang quay: bên phải là màu thô (nhạt, phẳng), bên trái là màu đã chỉnh (tươi, có độ tương phản). Một
+đường gạt trắng có nút tròn kéo từ trái sang phải trong khoảng 1 giây, nhãn "SAU" và "TRƯỚC" ở hai
+góc trên. Tiếng trượt.
+30 Lấy màu bằng ống hút
+Thêm hiệu ứng "Lấy màu bằng ống hút" vào đoạn mình nói "lấy màu bằng ống hút": Icon ống hút bay
+vào chấm lên áo mình, hiện vòng tròn màu lấy được kèm mã màu. Sau đó cả khung ngả dần sang tông
+màu đó (phủ màu mềm) rồi trả về. Tiếng bíp.
+31 Màu phim
+Thêm hiệu ứng "Màu phim" vào đoạn mình nói "màu phim": Biến cả khung thành màu phim cũ: tông ấm,
+giảm tương phản, hạt phim, viền tối 4 góc, một vệt sáng cam lướt qua, vệt xước dọc, hai dải đen trên
+dưới như màn ảnh rộng. Tiếng máy quay phim.
+32 Thẻ tiêu đề
+Thêm hiệu ứng "Thẻ tiêu đề" vào đoạn mình nói "thẻ tiêu đề": Thẻ màu kem chiếm toàn khung trượt vào
+từ trái: vạch ngắn màu đậm, chữ serif rất đậm "Thẻ / tiêu đề", dòng nhỏ tên kênh bên dưới, rồi trượt ra
+bên phải. Không lao xuyên qua. Ẩn bảng và phụ đề. Tiếng whoosh.
+33 Lưới video đang chạy
+Thêm hiệu ứng "Lưới video đang chạy" vào đoạn mình nói "lưới video đang chạy": Lưới 2×3 ô dọc chiếm
+toàn khung, mỗi ô là một clip cũ của mình đang chạy, một ô là chính cảnh đang quay. Các ô bay vào,
+sau đó phóng to vào ô của cảnh chính để quay về. Ẩn bảng bên phải.
+34 Bảng tin Reels
+Thêm hiệu ứng "Bảng tin Reels" vào đoạn mình nói "bảng tin reels": Khung điện thoại tự vẽ (không logo,
+không giao diện thật của app nào) đặt giữa nền xám sáng, bên trong cuộn dọc nhanh qua 2 clip cũ rồi
+dừng lại có nảy ở cảnh của mình, sau đó phóng to điện thoại ra toàn khung. Tiếng lướt.
+35 Thẻ video
+Thêm hiệu ứng "Thẻ video" vào đoạn mình nói "thẻ video": Cảnh chính thu nhỏ còn khoảng 72%, bo góc
+lớn, đổ bóng, đặt trên nền xám sáng, có thanh tiến trình chạy theo thời gian thật và giờ "▶ 0:15 / 0:21"
+ở dưới, chữ "thẻ video" phía trên. Ẩn bảng và phụ đề. Tiếng pop nhẹ.
+36 Bình luận kêu gọi
+Thêm hiệu ứng "Bình luận kêu gọi" vào đoạn mình nói "bình luận kêu gọi": Một khung bình luận tự vẽ,
+avatar là logo kênh, nảy lên phía trên đầu với câu "Bạn muốn xem hiệu ứng nào? Comment nha". Chỉ kêu
+gọi comment chọn hiệu ứng, không hứa tặng quà để đổi lấy comment. Tiếng pop.
+Phần 3 · 14 hiệu ứng mới (37–50)
+37 Cổng không gian cần tách nền
+Thêm hiệu ứng "Cổng không gian" vào đoạn mình nói "cổng không gian": Một vòng cổng lửa vàng cam
+sáng rực mở ra phía sau mình, bao trọn người từ trên đầu xuống (hơi cao hơn rộng). Vòng có lõi trắng
+nóng, viền lửa cam và lớp tia sáng xoay quanh; khoảng 300 tia lửa văng ra theo chiều xoay rồi rơi nhẹ
+xuống. Bên trong vòng là một khung cảnh khác màu nắng ấm. Dưới chân có ánh lửa hắt xuống sàn,
+phòng bên ngoài tối đi một chút cho tia lửa nổi lên. Vòng mở từ nhỏ đến đủ lớn trong khoảng 12 khung.
+Tiếng whoosh lấp lánh.
+38 Kính vỡ
+Thêm hiệu ứng "Kính vỡ" vào đoạn mình nói "kính vỡ": Màn hình bị "đập vỡ" ở một điểm phía trên vai
+(không trúng mặt): chớp trắng 3 khung, khung hình rung ngang 5 khung, từ điểm vỡ toả ra khoảng 12
+vết nứt trắng gấp khúc cùng 3 vòng nứt tròn lan rộng dần. Vết nứt có viền tối mảnh cho dễ nhìn trên
+nền sáng. Tiếng kính vỡ.
+39 Bản sao người cần tách nền
+Thêm hiệu ứng "Bản sao người" vào đoạn mình nói "bản sao người": Khi mình nghiêng hoặc đưa tay, 3
+bản sao của mình nối đuôi phía sau như vệt chuyển động: chồng lớp người đã tách nền, trễ 4, 8 và 12
+khung, độ rõ 60%, 35% và 15%. Bản thật luôn nằm trên cùng, bản sao không che mặt. Tiếng ù nhẹ.
+40 Chữ chứa video
+Thêm hiệu ứng "Chữ chứa video" vào đoạn mình nói "chữ chứa video": Chữ "VIDEO" thật to (font đậm
+kiểu Anton) chiếm gần hết chiều ngang, nền xung quanh màu trắng xám, bên trong nét chữ là chính
+video đang chạy (dùng chữ làm khung cắt, nền trắng phủ phần còn lại). Chữ thu từ 125% về đúng cỡ
+trong suốt đoạn. Đặt chữ lệch trái để bảng bên phải không che. Ẩn phụ đề trùng chữ. Tiếng "bụp" chữ
+to.
+41 Bảng lật sân bay
+Thêm hiệu ứng "Bảng lật sân bay" vào đoạn mình nói "bảng lật sân bay": Một hàng ô chữ kiểu bảng giờ
+bay ở góc trên bên trái (không che mặt, không đè bảng bên phải): mỗi ô màu đen bo góc, chữ vàng
+font đơn cách, có đường kẻ ngang giữa ô. Các ô lật nhanh qua chữ cái ngẫu nhiên rồi lần lượt dừng từ
+trái sang phải để ra chữ "SÂN BAY". Tiếng lách cách lật bảng.
+42 Bút dạ quang
+Thêm hiệu ứng "Bút dạ quang" vào đoạn mình nói "bút dạ quang": Một thẻ trắng bo góc nghiêng nhẹ
+phía trên đầu, ghi câu "chỗ quan trọng thì tô bút dạ quang". Một vệt bút dạ quang vàng quét từ trái
+sang phải dưới cụm "bút dạ quang" (vệt hơi nghiêng, mép mềm, nằm dưới chữ). Tiếng quẹt bút.
+43 Khoanh tròn
+Thêm hiệu ứng "Khoanh tròn" vào đoạn mình nói "khoanh tròn": Một vòng bút đỏ vẽ tay khoanh quanh
+mặt mình: nét hơi méo, đầu và cuối nét không khép kín, có bóng đổ nhẹ, hiện dần như đang vẽ trong
+khoảng 60% đầu của đoạn. Tiếng bút vẽ.
+44 Kính lúp
+Thêm hiệu ứng "Kính lúp" vào đoạn mình nói "kính lúp": Một chiếc kính lúp tròn viền kim loại tối có tay
+cầm chéo xuống, trượt nhẹ trên khung hình. Trong mắt kính là chính video phóng to 2 lần đúng chỗ kính
+đang đặt (khớp từng khung với video), có vệt phản sáng trên mặt kính. Tiếng zoom nét.
+45 Thông báo dồn dập
+Thêm hiệu ứng "Thông báo dồn dập" vào đoạn mình nói "thông báo dồn dập": 4 thẻ thông báo tự vẽ (bo
+góc, nền trắng mờ, icon chuông, tên ứng dụng tự đặt, không dùng logo thật) lần lượt rơi xuống từ mép
+trên, mỗi thẻ cách nhau vài khung: "+1.248 lượt thích", "86 bình luận mới", "+312 người theo dõi", "video
+đang lên xu hướng 🔥 ". Thẻ cũ lùi xuống, nhỏ lại và mờ dần phía sau. Đặt ở nửa trên bên trái, không che
+mặt. 3 tiếng ting nối nhau.
+46 Chat với AI
+Thêm hiệu ứng "Chat với AI" vào đoạn mình nói "chat với AI": Khung chat tự vẽ phía trên đầu: bong bóng
+màu nhấn bên phải "edit video này giúp mình" bật lên trước, rồi bong bóng trắng bên trái của AI hiện "•
+• •" và gõ dần câu trả lời "xong rồi nè ✨ ". Không dùng giao diện hay logo thật của ứng dụng AI. Tiếng
+pop tin nhắn.
+47 Biểu đồ mọc lên cần tách nền
+Thêm hiệu ứng "Biểu đồ mọc lên" vào đoạn mình nói "biểu đồ mọc lên": 6 cột biểu đồ màu nhấn (đậm
+dần từ trên xuống) mọc lên lần lượt phía SAU lưng mình, nằm giữa nền phòng và người, chân cột ở
+ngang vai để phần cột cao vượt lên quanh đầu. Cột sau cao hơn cột trước, có quầng sáng nhẹ. Nếu ghi
+số thì ghi "VÍ DỤ". Tiếng ding.
+48 Vết mực loang ra cần tách nền
+Thêm hiệu ứng "Vết mực loang ra" vào đoạn mình nói "vết mực loang ra": Vết mực tím đen loang ra phía
+sau lưng mình (giữa nền và người): vài đốm mực mép mềm, viền gợn như mực thấm giấy, lan to dần
+trong khoảng 80% đoạn rồi phủ gần hết nền phía sau đầu. Người vẫn ở trên mực. Tiếng trầm thấm
+xuống.
+49 Băng VHS
+Thêm hiệu ứng "Băng VHS" vào đoạn mình nói "băng VHS": Phủ hiệu ứng băng video cũ lên cả khung:
+sọc ngang mảnh, viền lệch màu đỏ và xanh ở 2 mép, một dải nhiễu sáng chạy dọc từ trên xuống liên
+tục, chữ "PLAY ▶" nhấp nháy ở góc trên trái và mã giờ kiểu "SP 0:17:11" ở góc dưới phải (đặt trên vùng
+nút TikTok), chữ có viền lệch màu. Tiếng băng dừng / rè.
+50 Người tràn vào khung cần tách nền
+Thêm hiệu ứng "Người tràn vào khung" vào đoạn mình nói "người tràn vào khung": Cả cảnh thu nhỏ vào
+một khung ảnh bo góc viền trắng trên nền sân khấu xám sáng. Nền phòng bị cắt trong khung, còn lớp
+người đã tách nền KHÔNG cắt nên đầu, tay thò ra ngoài viền. Thu nhỏ người về phía MÉP DƯỚI khung
+hình (không thu quanh giữa) để thân và váy chạy liền tới đáy video, không bị cắt ngang. Khung ảnh đặt
+hơi cao để đầu nhô lên trên mép khung, tên hiệu ứng đặt ở khoảng trống phía trên. Tiếng bass ngắn.
+Câu lệnh sửa và xuất video
+Đổi màu nhấn
+Đổi màu nhấn của cả video sang màu khác hợp với áo mình hơn. Gửi mình 3 phương án trên cùng 1
+khung hình để chọn, đừng đổi ngay.
+Sửa theo giây
+Ở giây 0:07, hiệu ứng [tên] bị [mô tả lỗi, ví dụ: che mặt / chạy chậm / sai chữ]. Sửa lại rồi xuất lại
+khung hình đó cho mình xem.
+Nhịp nhanh quá
+Các hiệu ứng đang chạy nhanh quá. Cho mỗi tên hiệu ứng thêm khoảng 0,3 giây, nhưng vẫn không giữ
+đoạn mình nhìn lên hay đứng im.
+Bỏ thẻ kết
+Bỏ thẻ kết ở cuối, cho video kết thúc ngay khi mình nói xong câu cuối.
+Xuất MP4
+Mình duyệt rồi. Xuất MP4 1080×1920, 30 khung/giây, H.264, kiểm tra âm lượng không chạm 0 dB, rồi
+gửi file cho mình.
+non-tech làm AI · @nontechlamai · Tài liệu miễn phí, vui lòng không bán lại.

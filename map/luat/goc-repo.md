@@ -9,7 +9,7 @@ chu_so_huu: anh-long
 Gốc `$WS` chỉ chứa các mục có tên trong **`tools/root-allow.txt`** (chụp nền 09/12/2026 sau dọn `14a6ab9`, 64 tên; còn 50 tên sau GEM-29 13/12/2026: gỡ `agentvid-kits-2026-10`, `demo`, `hypit-lab` và các mục đã chuyển vào `kits/`, `projects/`, `tests/fixtures/`; còn **41 tên** sau 14/12/2026: gỡ 8 tên không còn tồn tại `.tmp-beam`, `.tmp-beam2`, `.tmp-beam3`, `concepts`, `content-kit`, `editorial`, `qc-lead`, `writings`, và `TOOL.md` đã chuyển vào `_archive/docs/TOOL.md`).
 
 ## Đặt file mới ở đâu
-- Hàng đang dựng của một việc: `work/<ngày>-<việc>/` (xem [[ho-so-viec]]).
+- Hàng đang dựng của một việc: `work/<ngày>-<việc>/` (xem [[ho-so-viec]]); `work/studio/<slug>`: project Studio tạo từ web/API (16/12).
 - Nháp, đầu ra test: `tmp/`. Đồ cũ: `_archive/`. Skill: `skills/` ([[kho-skill]]).
 - Test, script không được tạo thư mục ở gốc; viết đường ra vào `tmp/` hoặc thư mục tạm của hệ.
 

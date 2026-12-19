@@ -1,0 +1,31 @@
+{
+  "loai": "don-plan",
+  "tieu_de": "De xuat 2026-12-01-ba-viec-claude-team cho anh duyet: chuyen anh quyet",
+  "boi_canh": "NOW.md muc 7 ghi 2 de xuat dang cho anh: 2026-12-01-ba-viec-claude-team.md va AGENTS-md-v3.md. Ke hoach ngay 19/12 muc 6 yeu cau chuyen anh, khong tu lam. De xuat ba-viec-claude-team dong vao viec cua Claude Team, co viec cham AGENTS.md (R3b) nen truc ca khong tu quyet. Chon phuong an an toan: chuyen anh, mac dinh hoan. Risk khai R2 vi may tinh risk theo toan bo danh muc options cua loai don-plan (co dong = R2).",
+  "options": [
+    "dong",
+    "noi-M1208-TAP1",
+    "noi-M1208-O40",
+    "noi-M1208-DRIVE",
+    "noi-M1208-NHANAI",
+    "noi-M1208-TREND",
+    "noi-M1208-LONG16",
+    "noi-M2412-NIGHT10",
+    "noi-M2412-4X4",
+    "noi-M-NEN",
+    "hoan",
+    "chuyen-anh"
+  ],
+  "mac_dinh": "hoan",
+  "risk": "R2",
+  "tham_so": {
+    "plan": "2026-12-01-ba-viec-claude-team"
+  },
+  "chon_dsh": "chuyen-anh",
+  "nguoi_tao": "dsh-truc-ca",
+  "muc_tieu_cha": "M-NEN",
+  "bang_chung": [
+    "NOW.md muc 7",
+    ".agents/state/team/ke-hoach-2026-12-19.json"
+  ]
+}

@@ -3,10 +3,15 @@
   "videoReviewId": "rev_5fce54f362",
   "versionCount": 1,
   "latestVideoVersion": 1,
-  "url": "http://localhost:2400/review/rev_5fce54f362",
+  "url": "http://localhost:2400/review/rev_318f402679",
   "localUrl": "http://localhost:2400/review/rev_5fce54f362",
-  "publicUrl": "https://framejam.kimminso.com/review/rev_5fce54f362",
+  "publicUrl": "https://framejam.kimminso.com/review/rev_318f402679",
   "videoPath": "out/versions/v1.mp4",
   "transcriptPath": null,
-  "updatedAt": "2026-11-06T09:11:42.093Z"
+  "updatedAt": "2026-12-16T07:17:36.298Z",
+  "storyboardReviewId": "rev_318f402679",
+  "latestStoryboardVersion": 1,
+  "storyboardLocalUrl": "http://localhost:2400/review/rev_318f402679",
+  "storyboardPublicUrl": "https://framejam.kimminso.com/review/rev_318f402679",
+  "panelCount": 14
 }

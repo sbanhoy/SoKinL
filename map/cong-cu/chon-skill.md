@@ -1,6 +1,6 @@
 ---
 loai: cong-cu
-cap_nhat: 2026-12-16
+cap_nhat: 2026-12-17
 nguon: kiểm `bash tools/skill-router.sh --stats` và `--list` 04/12/2026 (200 skill); AGENTS.md §1, §13.1, §14; anh Long lệnh 04/12 "làm map để biết còn dùng"
 chu_so_huu: chi-huy
 ---
@@ -19,7 +19,8 @@ Agent chọn skill theo mô tả trong danh sách nạp đầu phiên, nên dễ
 ## Bảng việc → skill (đã kiểm tên tồn tại 04/12/2026)
 | Việc | Skill, theo thứ tự |
 |---|---|
-| Làm video bất kỳ | `ds-tao-video` (mẹ, đọc trước) |
+| Video talking-head | `minimal-talking-head` (gọi thẳng) |
+| Video ngoài kit, cần tra thư viện | `ds-tao-video` (chỉ mở khi cần, không đọc trước; anh bỏ 18/12) |
 | Video 9:16 theo kit SoKinL | `sokinl-video` (router) → đúng **1** `sokinl-kit-*` (16 kit: app-teardown, big-canvas, comic-hype, english-learning, explainer, farm-market, footage-bum, kinetic-type, life-problem, option-compare, product-promo, profile-intro, property, review, saas-demo, tech-brief) |
 | Format lạ ngoài kit | `sokinl-custom-formats` |
 | Video bằng Google Flow | `ds-flow-video` |
@@ -27,6 +28,7 @@ Agent chọn skill theo mô tả trong danh sách nạp đầu phiên, nên dễ
 | Explainer nhạc/giọng | `explainer-english-learning-voice`, `explainer-english-learning-music`, `explainer-ai-for-business-music` |
 | Hiệu ứng chữ nhạc/lời | `dance-lyric-fx-9x16` |
 | Chép lời, cắt gọt lời từ giọng (talking-head) | `sokinl-tach-loi` (skill con «Tách lời» của `minimal-talking-head`) |
+| Thumbnail, intro thương hiệu SoKinL, intro từng video (câu sốc lên đầu) | `sokinl-thumbnail-intro` (skill con «Thumbnail» của `minimal-talking-head`; Opus thiết kế, Gem tạo) |
 | Kịch bản, văn tiếng Việt | `ds-viet-writing`, `quy-luat-content-viet` (tâm lý người xem Việt) |
 | Bài viết, social, đăng nhiều nền tảng | `content-engine`, `article-writing`, `crosspost`, `brand-voice` |
 | Ảnh, thumbnail | `ds-tao-anh`, `fal-ai-media`, `impeccable`, `design-dna` |

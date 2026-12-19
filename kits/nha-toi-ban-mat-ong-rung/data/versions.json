@@ -21,6 +21,17 @@
       "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/nha-toi-ban-mat-ong-rung/out/master-9x16-social.mp4",
       "sourceSize": 1806459,
       "sourceMtimeMs": 1793544875307.848
+    },
+    {
+      "number": 3,
+      "label": "v3",
+      "note": "Bản dựng v1 (Gốc)",
+      "videoPath": "out/versions/v3.mp4",
+      "createdAt": "2026-12-15T15:05:23.685Z",
+      "wordCount": 48,
+      "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/nha-toi-ban-mat-ong-rung/out/master-9x16.mp4",
+      "sourceSize": 2612980,
+      "sourceMtimeMs": 1793544875306.565
     }
   ],
   "comments": [],

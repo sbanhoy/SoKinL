@@ -1,0 +1,9 @@
+{
+  "id": "anatomy-3d",
+  "name": "Giải phẫu kỹ thuật isometric",
+  "license": "MIT",
+  "upstream": "https://github.com/wheresryan22/anatomy",
+  "localRepo": "work/2026-12-19-gem/skills-3d-hoa-hoc/anatomy",
+  "aspect": "9:16",
+  "bridge": "sokinl-ai/app/tools/html-skill-render.mjs"
+}

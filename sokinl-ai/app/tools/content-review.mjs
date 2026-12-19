@@ -252,6 +252,21 @@ function scriptBlock(script, storyboard, max = MAX_SCRIPT, wide = false) {
 const MYTH_RULE =
   "KIT GỠ TIN ĐỒN: câu đứng sau nhãn LỜI ĐỒN (hoặc \"Lời đồn:\") là câu BỊ BÁC BỎ, không phải khẳng định của video: KHÔNG đòi nguồn cho câu đó và cho việc nó đang được đồn. Chỉ chặn khi phần đính chính không có nguồn, hoặc nguồn lại cho thấy câu bị bác là ĐÚNG.";
 
+// Kit giải thích cơ chế / sơ đồ hệ thống: phân biệt nhãn cấu trúc trình bày + cơ chế phổ thông với số liệu/tên riêng bịa.
+const EXPLAINER_KITS = new Set([
+  "system-decode",
+  "explainer",
+  "whiteboard-draw",
+  "animated-lecture",
+  "learning-path",
+  "niche-explainer",
+  "math-formula",
+  "big-canvas",
+  "tech",
+]);
+const EXPLAINER_RULE =
+  "KIT GIẢI THÍCH CƠ CHẾ: nhãn cấu trúc trình bày (ví dụ: 'Trạm 1', 'Chặng bốn', 'Vòng nhịp khép lại', 'Đầu ra:', 'Bản đồ dòng chảy') và lời giải thích cơ chế phổ thông/sách giáo khoa bám đúng chủ đề câu người dùng KHÔNG phải lỗi 'them-that' hay thiếu nguồn, kể cả khi chưa có sự thật nguồn. CHỈ chặn khi kịch bản tự bịa con số cụ thể, tỉ lệ, năm, mốc thời gian, tên riêng, địa danh, giải thưởng, sự kiện lịch sử, hoặc từ nhấn mạnh phóng đại ('duy nhất', 'đầu tiên', 'kỷ lục', '100%', 'tuyệt đối').";
+
 function buildMessages({ prompt, kitId, research, script, storyboard }) {
   const userPrompt = squeeze(prompt, 500);
   const factsText = factsBlock(research, userPrompt);
@@ -272,6 +287,7 @@ function buildMessages({ prompt, kitId, research, script, storyboard }) {
     "Nếu kịch bản chỉ gồm câu hỏi/khẳng định chung, không có chi tiết cụ thể nào, và bám đúng câu người dùng thì KHÔNG phải lỗi.",
     'Chỉ trả về JSON đúng dạng: {"claims":[{"text":"...","fact":1,"ok":true,"why":"khớp sự thật [1]"}],"blocking":["mô tả lỗi ngắn bằng tiếng Việt"],"minor":["góp ý ngắn"]}. Không thêm chữ ngoài JSON.',
     ...(kitId === "myth-busting" ? [MYTH_RULE] : []),
+    ...(EXPLAINER_KITS.has(kitId) ? [EXPLAINER_RULE] : []),
   ].join("\n");
   const user = [
     `Kit: ${squeeze(kitId || "(không rõ)", 60)}`,
@@ -362,9 +378,11 @@ function buildStrictMessages({ prompt, kitId, research, script, storyboard }) {
     '  - kịch bản gắn thời lượng/khối lượng cho "mỗi tập" khi nguồn đã nói mỗi tuần ra một tập và vẫn giữ đúng việc (phân cảnh, viết giấy can) — đó không phải thêm phạm vi; chỉ báo khi bỏ mất việc, đổi việc hoặc đổi đơn vị;',
     'Ví dụ: nguồn "mỗi tuần ra một tập; mất 1,5 ngày để phân cảnh kịch bản" thì "Mỗi tập, ông mất một ngày rưỡi để phân cảnh" là ĐÚNG.',
     '  - chi tiết suy ra trực tiếp bằng phép tính đơn giản từ nguồn (nguồn nói thiết kế 1992-1997, kịch bản nói "suốt năm năm") — chỉ báo khi thêm ý không có trong nguồn.',
+    '  - nhãn cấu trúc trình bày (ví dụ "Trạm 1", "Chặng bốn", "Đầu ra:") hoặc giải thích cơ chế phổ thông đúng chủ đề khi không bịa số liệu/năm/tên riêng/sự kiện cụ thể;',
     'Mỗi lỗi ghi: "text" = đúng câu/chữ trong kịch bản (ngắn, nguyên ý); "type" = "phong-dai" hoặc "them-that"; "fact" = số thứ tự sự thật nguồn liên quan, hoặc null nếu không có nguồn; "why" = một câu ngắn vì sao.',
     'Chỉ trả về JSON đúng dạng: {"issues":[{"text":"...","type":"phong-dai","fact":5,"why":"..."}]}. Không thêm chữ ngoài JSON.',
     ...(kitId === "myth-busting" ? [MYTH_RULE] : []),
+    ...(EXPLAINER_KITS.has(kitId) ? [EXPLAINER_RULE] : []),
   ].join("\n");
   const user = [
     `Kit: ${squeeze(kitId || "(không rõ)", 60)}`,

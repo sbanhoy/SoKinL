@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "videoReviewId": "rev_e2ab5814e3",
+  "versionCount": 3,
+  "latestVideoVersion": 3,
+  "url": "http://localhost:2400/review/rev_f47e4bb0d0",
+  "localUrl": "http://localhost:2400/review/rev_e2ab5814e3",
+  "publicUrl": "https://framejam.kimminso.com/review/rev_f47e4bb0d0",
+  "videoPath": "out/versions/v3.mp4",
+  "transcriptPath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/xin-gioi-thieu-voi-moi-nguoi-6/out/captions.srt",
+  "updatedAt": "2026-12-16T07:17:35.886Z",
+  "storyboardReviewId": "rev_f47e4bb0d0",
+  "latestStoryboardVersion": 1,
+  "storyboardLocalUrl": "http://localhost:2400/review/rev_f47e4bb0d0",
+  "storyboardPublicUrl": "https://framejam.kimminso.com/review/rev_f47e4bb0d0",
+  "panelCount": 7
+}

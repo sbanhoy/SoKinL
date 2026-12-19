@@ -50,6 +50,21 @@ const DA_THAY = [
       "`work/<ngày>-<việc>/`",
     ],
   },
+  {
+    cu: "- **Video:** đọc `~/.claude/skills/ds-tao-video/SKILL.md` trước khi làm bất kỳ task video nào.",
+    ngay: "18/12/2026",
+    nguon: "anh Long: «sao không bỏ luôn câu đọc ds-tao-video khi tạo video ?» rồi «Ok, trước mắt làm theo em đề xuất» (bỏ câu đọc trước, giữ skill vì script giọng đọc/QC còn dùng)",
+    moi: [
+      "Video kit: router `sokinl-video` → **1 video = 1 kit**",
+      "talking-head gọi thẳng skill `minimal-talking-head`",
+    ],
+  },
+  {
+    cu: "- Checklist bắt buộc cho mọi thay đổi UI `studio.kimminso.com`:",
+    ngay: "16/12/2026",
+    nguon: "anh Long báo 16/12: chuyển studio/framejam/dsh/house từ kimminso.com sang sokinl.io.vn (commit 733ab28); luật giữ nguyên, chỉ đổi tên miền",
+    moi: ["- Checklist bắt buộc cho mọi thay đổi UI `studio.sokinl.io.vn`:"],
+  },
 ];
 
 function corpus() {

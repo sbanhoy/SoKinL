@@ -4,9 +4,9 @@
       "number": 1,
       "label": "v1",
       "note": "Bản dựng v1 (Gốc)",
-      "videoPath": "out/master-16x9.mp4",
-      "createdAt": "2026-10-27T07:15:39.145Z",
-      "wordCount": 0,
+      "videoPath": "out/versions/v1.mp4",
+      "createdAt": "2026-12-16T07:16:58.686Z",
+      "wordCount": 1611,
       "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/human-evolution-10min/out/master-16x9.mp4",
       "sourceSize": 248021657,
       "sourceMtimeMs": 1793085339144.8662

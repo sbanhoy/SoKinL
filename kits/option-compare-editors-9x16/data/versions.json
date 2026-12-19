@@ -21,6 +21,17 @@
       "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/option-compare-editors-9x16/out/master-9x16-social.mp4",
       "sourceSize": 8081152,
       "sourceMtimeMs": 1792722577767.807
+    },
+    {
+      "number": 3,
+      "label": "v3",
+      "note": "Bản dựng v1 (Gốc)",
+      "videoPath": "out/versions/v3.mp4",
+      "createdAt": "2026-12-16T07:17:00.253Z",
+      "wordCount": 145,
+      "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/option-compare-editors-9x16/out/master-9x16.mp4",
+      "sourceSize": 10622235,
+      "sourceMtimeMs": 1792722567662.4058
     }
   ],
   "comments": [],

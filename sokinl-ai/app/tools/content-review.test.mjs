@@ -396,3 +396,34 @@ test("kịch bản rất dài bị cắt, tổng nội dung gửi đi ≤ 8000 k
   assert.equal(out.verdict, "pass");
   assert.ok(sent.length <= 8000, `dài ${sent.length}`);
 });
+
+test("kit system-decode chèn EXPLAINER_RULE vào cả 2 lượt; kit thường thì không", async () => {
+  const dir = fixture({ scenes: SCENES });
+  const sysDecode = [];
+  await reviewDraft({
+    dir,
+    prompt: "đồng hồ cơ tự động",
+    kitId: "system-decode",
+    chat: async ({ messages }) => {
+      sysDecode.push(String(messages.find((m) => m.role === "system").content));
+      return { ok: true, text: '{"claims":[],"blocking":[],"issues":[]}' };
+    },
+  });
+  assert.equal(sysDecode.length, 2);
+  assert.ok(sysDecode[0].includes("KIT GIẢI THÍCH CƠ CHẾ"), "lượt 1 thiếu EXPLAINER_RULE");
+  assert.ok(sysDecode[1].includes("KIT GIẢI THÍCH CƠ CHẾ"), "lượt 2 thiếu EXPLAINER_RULE");
+
+  const sysComic = [];
+  await reviewDraft({
+    dir,
+    prompt: "hesman",
+    kitId: "comic",
+    chat: async ({ messages }) => {
+      sysComic.push(String(messages.find((m) => m.role === "system").content));
+      return { ok: true, text: '{"claims":[],"blocking":[],"issues":[]}' };
+    },
+  });
+  assert.equal(sysComic.length, 2);
+  assert.ok(!sysComic[0].includes("KIT GIẢI THÍCH CƠ CHẾ"), "comic không được có EXPLAINER_RULE ở lượt 1");
+  assert.ok(!sysComic[1].includes("KIT GIẢI THÍCH CƠ CHẾ"), "comic không được có EXPLAINER_RULE ở lượt 2");
+});

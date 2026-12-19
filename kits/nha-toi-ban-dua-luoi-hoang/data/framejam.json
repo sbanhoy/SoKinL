@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "videoReviewId": "rev_b63414b7b5",
+  "versionCount": 3,
+  "latestVideoVersion": 3,
+  "url": "http://localhost:2400/review/rev_f269dd6e86",
+  "localUrl": "http://localhost:2400/review/rev_b63414b7b5",
+  "publicUrl": "https://framejam.kimminso.com/review/rev_f269dd6e86",
+  "videoPath": "out/versions/v3.mp4",
+  "transcriptPath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/nha-toi-ban-dua-luoi-hoang/out/captions.srt",
+  "updatedAt": "2026-12-16T07:16:38.404Z",
+  "storyboardReviewId": "rev_f269dd6e86",
+  "latestStoryboardVersion": 1,
+  "storyboardLocalUrl": "http://localhost:2400/review/rev_f269dd6e86",
+  "storyboardPublicUrl": "https://framejam.kimminso.com/review/rev_f269dd6e86",
+  "panelCount": 5
+}

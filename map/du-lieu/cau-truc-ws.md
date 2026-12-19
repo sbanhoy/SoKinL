@@ -29,7 +29,7 @@ Luật chung: chỉ ghi vào `write_scope` của task. Ghi thư mục nào thì 
 | Mục | Là gì | Ai ghi | Xoá được? |
 |---|---|---|---|
 | `kits/` (69 mục) | Mẫu `kit-*` lẫn project thử | DSH | Từng cái cần anh duyệt (R3) |
-| `work/` | Job đang làm, không có git. Có: demo15s, f0-footage, mwg-ab, chatgpt-wallet, f1-rerun-f0, framejam, framejam-slopcore, inspect-lecm-1105, pcv3-review | Job | Bản trung gian xoá được sau khi giao. Giữ footage gốc + bản giao (wallet v4, f0 v6) |
+| `work/` | Job đang làm, không có git. Có: demo15s, f0-footage, mwg-ab, chatgpt-wallet, f1-rerun-f0, framejam, framejam-slopcore, inspect-lecm-1105, pcv3-review; `work/studio/<slug>`: project Studio tạo từ web/API (16/12) | Job | Bản trung gian xoá được sau khi giao. Giữ footage gốc + bản giao (wallet v4, f0 v6) |
 | `out/` (61 mục) | Đầu ra video, gitignore | Studio/kit | `frames/` xoá được. Video thành phẩm hỏi anh |
 | `studio-groups/` | Repo ngoài clone về, 1,6 GB | Không ai | Chờ anh. Kiểm code trỏ tới trước |
 | `_archive/` | Tàn dư: `kits-superseded`, `launchagents-p15-20261124`, `run-ledger-20261124.csv`… | Quản lý | Chỉ thêm, không xoá |

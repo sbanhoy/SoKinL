@@ -27,7 +27,7 @@ Anh Long (mục tiêu, R3b) → **cầm gậy** (chỉ huy chat, DSH trực ca) 
 - Cầu thi công duy nhất: `~/claude-bridge/run-task.sh` + `verify-task.sh`; Gemini (trừ clip Flow/Veo và Gem §0.1), beam:free, Ollama, qoder đã gỡ; sổ chi phí: xem §15.
 
 ## 1. Video
-- Đọc `ds-tao-video` trước; kit: router `sokinl-video` → **1 video = 1 kit**.
+- Video kit: router `sokinl-video` → **1 video = 1 kit**. (Bỏ «đọc `ds-tao-video` trước», anh Long 18/12/2026.)
 
 ## 2. Mặc định
 9:16, 15/30 s, tiếng Việt đúng dấu: `map/kenh/day-chuyen-video.md`.

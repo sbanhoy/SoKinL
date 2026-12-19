@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "videoReviewId": "rev_5404a21d50",
+  "versionCount": 2,
+  "latestVideoVersion": 2,
+  "url": "http://localhost:2400/review/rev_1b5d31f047",
+  "localUrl": "http://localhost:2400/review/rev_5404a21d50",
+  "publicUrl": "https://framejam.kimminso.com/review/rev_1b5d31f047",
+  "videoPath": "out/versions/v2.mp4",
+  "transcriptPath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/vua-xoai-nha-toi-moi-hai/out/captions.srt",
+  "updatedAt": "2026-12-16T07:16:38.030Z",
+  "storyboardReviewId": "rev_1b5d31f047",
+  "latestStoryboardVersion": 1,
+  "storyboardLocalUrl": "http://localhost:2400/review/rev_1b5d31f047",
+  "storyboardPublicUrl": "https://framejam.kimminso.com/review/rev_1b5d31f047",
+  "panelCount": 5
+}

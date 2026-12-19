@@ -21,6 +21,17 @@
       "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/so-sanh-suc-manh-giua-gemini/out/master-9x16-social.mp4",
       "sourceSize": 4358150,
       "sourceMtimeMs": 1792675240407.4265
+    },
+    {
+      "number": 3,
+      "label": "v3",
+      "note": "Bản dựng v1 (Gốc)",
+      "videoPath": "out/versions/v3.mp4",
+      "createdAt": "2026-12-16T07:17:35.410Z",
+      "wordCount": 35,
+      "sourcePath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/so-sanh-suc-manh-giua-gemini/out/master-9x16.mp4",
+      "sourceSize": 4637563,
+      "sourceMtimeMs": 1792675240400.952
     }
   ],
   "comments": [],

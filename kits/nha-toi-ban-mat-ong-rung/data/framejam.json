@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "videoReviewId": "rev_a4c7c5c591",
+  "versionCount": 3,
+  "latestVideoVersion": 3,
+  "url": "http://localhost:2400/review/rev_44eece6d73",
+  "localUrl": "http://localhost:2400/review/rev_a4c7c5c591",
+  "publicUrl": "https://framejam.kimminso.com/review/rev_44eece6d73",
+  "videoPath": "out/versions/v3.mp4",
+  "transcriptPath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/nha-toi-ban-mat-ong-rung/out/captions.srt",
+  "updatedAt": "2026-12-15T15:05:23.709Z",
+  "storyboardReviewId": "rev_44eece6d73",
+  "latestStoryboardVersion": 1,
+  "storyboardLocalUrl": "http://localhost:2400/review/rev_44eece6d73",
+  "storyboardPublicUrl": "https://framejam.kimminso.com/review/rev_44eece6d73",
+  "panelCount": 6
+}

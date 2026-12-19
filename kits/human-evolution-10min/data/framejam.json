@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "videoReviewId": "rev_b9fe706807",
+  "versionCount": 1,
+  "latestVideoVersion": 1,
+  "url": "http://localhost:2400/review/rev_b9fe706807",
+  "localUrl": "http://localhost:2400/review/rev_b9fe706807",
+  "publicUrl": "https://framejam.kimminso.com/review/rev_b9fe706807",
+  "videoPath": "out/versions/v1.mp4",
+  "transcriptPath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/human-evolution-10min/out/captions.srt",
+  "updatedAt": "2026-12-16T07:16:58.686Z"
+}

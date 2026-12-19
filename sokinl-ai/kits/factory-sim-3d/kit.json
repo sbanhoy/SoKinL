@@ -1,0 +1,9 @@
+{
+  "id": "factory-sim-3d",
+  "name": "Mô phỏng nhà máy 3D",
+  "license": "MIT",
+  "upstream": "https://github.com/AirsupHQ/factory-skill",
+  "localRepo": "work/2026-12-19-gem/skills-3d-hoa-hoc/factory-skill",
+  "aspect": "9:16",
+  "bridge": "sokinl-ai/app/tools/html-skill-render.mjs"
+}

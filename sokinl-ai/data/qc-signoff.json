@@ -1,16 +1,16 @@
 {
   "p0ApprovedNa": [],
   "lastRun": {
-    "at": "2026-12-13T05:15:10.362Z",
+    "at": "2026-12-15T23:13:24.733Z",
     "slow": false,
-    "commit": "c7cdf6c",
-    "score": 1000,
-    "pass": 1000,
-    "fail": 0,
-    "na": 0,
+    "commit": "3d12882",
+    "score": 978,
+    "pass": 978,
+    "fail": 16,
+    "na": 6,
     "naApproved": 0,
-    "p0Fail": 0,
-    "verdict": "ĐẠT",
+    "p0Fail": 6,
+    "verdict": "KHÔNG HỢP LỆ",
     "groups": [
       {
         "group": "A",
@@ -50,26 +50,139 @@
       {
         "group": "F",
         "total": 90,
-        "pass": 90,
-        "fail": 0,
+        "pass": 88,
+        "fail": 2,
         "na": 0
       },
       {
         "group": "G",
         "total": 80,
-        "pass": 80,
-        "fail": 0,
-        "na": 0
+        "pass": 70,
+        "fail": 4,
+        "na": 6
       },
       {
         "group": "H",
         "total": 70,
-        "pass": 70,
-        "fail": 0,
+        "pass": 60,
+        "fail": 10,
         "na": 0
       }
     ],
-    "failIds": []
+    "failIds": [
+      {
+        "id": "TC-0761",
+        "prio": "P0",
+        "title": "Preflight CLI chạy trọn bộ kiểm tra môi trường và thoát 0",
+        "ref": "sokinl-ai/app/preflight.mjs",
+        "evidence": "node: exit 1 != 0"
+      },
+      {
+        "id": "TC-0763",
+        "prio": "P0",
+        "title": "Preflight gọi trong process trả ok true khi môi trường đạt",
+        "ref": "sokinl-ai/app/preflight.mjs",
+        "evidence": "FAIL"
+      },
+      {
+        "id": "TC-0851",
+        "prio": "P0",
+        "title": "impeccable check sokinl-ai web kết luận PASS không lỗi a11y",
+        "ref": "tools/impeccable-agent.sh",
+        "evidence": "bash: exit 1 != 0; stdoutMatch không khớp \"KẾT LUẬN: PASS\""
+      },
+      {
+        "id": "TC-0876",
+        "prio": "P1",
+        "title": "báo cáo contrast còn trong hạn cache 24 giờ",
+        "ref": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json",
+        "evidence": "sokinl-ai/docs/KIT-STYLE-CONTRAST.json: generatedAt: 66.0 giờ tuổi, quá hạn 24 giờ"
+      },
+      {
+        "id": "TC-0883",
+        "prio": "P1",
+        "title": "báo cáo pixel còn trong hạn cache 24 giờ",
+        "ref": "sokinl-ai/docs/KIT-STYLE-PIXELS.json",
+        "evidence": "sokinl-ai/docs/KIT-STYLE-PIXELS.json: generatedAt: 44.5 giờ tuổi, quá hạn 24 giờ"
+      },
+      {
+        "id": "TC-0884",
+        "prio": "P1",
+        "title": "detector impeccable in ra số findings để chấm",
+        "ref": "tools/impeccable-agent.sh",
+        "evidence": "bash: exit 1 != 0; stdoutMatch không khớp \"findings: \\\\d+\""
+      },
+      {
+        "id": "TC-0938",
+        "prio": "P0",
+        "title": "Tunnel cloudflared tên sokinl-ai đang chạy",
+        "ref": "sokinl-ai/LIVE-URLS.txt",
+        "evidence": "/opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0"
+      },
+      {
+        "id": "TC-0939",
+        "prio": "P0",
+        "title": "config.yml đưa studio.kimminso.com về 127.0.0.1:4317",
+        "ref": "sokinl-ai/LIVE-URLS.txt",
+        "evidence": "/opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0"
+      },
+      {
+        "id": "TC-0940",
+        "prio": "P1",
+        "title": "config.yml có hostname editor.kimminso.com",
+        "ref": "sokinl-ai/LIVE-URLS.txt",
+        "evidence": "/opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0"
+      },
+      {
+        "id": "TC-0941",
+        "prio": "P1",
+        "title": "config.yml có nhánh dự phòng http_status 404",
+        "ref": "sokinl-ai/LIVE-URLS.txt",
+        "evidence": "/opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0"
+      },
+      {
+        "id": "TC-0942",
+        "prio": "P1",
+        "title": "config.yml khai tunnel dạng UUID định danh",
+        "ref": "sokinl-ai/LIVE-URLS.txt",
+        "evidence": "/opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0"
+      },
+      {
+        "id": "TC-0943",
+        "prio": "P2",
+        "title": "config.yml chỉ có service cổng 4317 hoặc http_status",
+        "ref": "sokinl-ai/LIVE-URLS.txt",
+        "evidence": "/opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0"
+      },
+      {
+        "id": "TC-0944",
+        "prio": "P2",
+        "title": "config.yml không cho group và world ghi",
+        "ref": "sokinl-ai/GO-LIVE.md",
+        "evidence": "/opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0"
+      },
+      {
+        "id": "TC-0954",
+        "prio": "P1",
+        "title": "Chứng thư cert.pem của cloudflared có quyền 600",
+        "ref": "sokinl-ai/GO-LIVE.md",
+        "evidence": "/opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0"
+      },
+      {
+        "id": "TC-0955",
+        "prio": "P1",
+        "title": "File credentials các tunnel không cho group và world đọc",
+        "ref": "sokinl-ai/GO-LIVE.md",
+        "evidence": "/opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0"
+      },
+      {
+        "id": "TC-0970",
+        "prio": "P0",
+        "title": "Có bản backup mới nhất trong vòng 24 giờ",
+        "ref": "tools/itops/backup.sh",
+        "evidence": "/opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0"
+      }
+    ]
   },
   "history": [
     {
@@ -185,6 +298,12 @@
       "score": 1000,
       "p0Fail": 0,
       "verdict": "ĐẠT"
+    },
+    {
+      "at": "2026-12-15T23:13:24.733Z",
+      "score": 978,
+      "p0Fail": 6,
+      "verdict": "KHÔNG HỢP LỆ"
     }
   ]
 }

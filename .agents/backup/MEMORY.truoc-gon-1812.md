@@ -1,0 +1,70 @@
+- [Đích cuối là kênh Kin](dich-cuoi-la-kenh-kin.md) — dự án tên Kiếm tiền Social (08/12); đích = doanh thu nền tảng, tập 1 public 08/12; lấy từ map/kenh/lo-trinh.md, không từ handoff
+- [Cập nhật bản đồ + đồ thị](cap-nhat-ban-do-va-do-thi.md) — xong việc đổi hệ thống: sửa map/ (Obsidian) + dựng lại graphify, anh nhắc 26/11
+- [Plan SoKinL tự chạy 24/7](sokinl-tu-chay-plan.md) — v3.1 anh duyệt 26/11: DSH bậc 1, Claude Team Opus nền bậc 2, Fable chỉ 4 việc (15$+5$)
+- [Không in giá trị khoá](khong-in-gia-tri-khoa.md) — kiểm file khoá chỉ bằng độ dài/quyền; 26/11 lỡ in khoá API
+- [Auto-mode chặn khi anh vắng](auto-mode-chan-khi-anh-vang.md) — xoá/cài plist bị chặn dù plan duyệt; xin duyệt rõ trước khi anh đi
+- [Plan duyệt thì tự làm, không hỏi](tu-chay-plan-khong-hoi.md) — anh 27/11: làm tới cùng plan đã duyệt, chỉ dừng ở R3 thật
+- [Giao file cho anh dùng tg.sh](giao-file-cho-anh-dung-tg-sh.md) — SendUserFile bị từ chối trong phiên remote; giao ảnh/file qua tools/tg.sh (Telegram)
+- [Làm ở Mac mini, PC tự SSH](lam-o-mac-mini-pc-tu-ssh.md) — Mac là bản chính; PC chỉ SSH khi cần, không bắt anh chép (anh dặn 01/12)
+- [Brook = Arthur Brooks, chuẩn minimal](brook-la-arthur-brooks-chuan-minimal.md) — anh xác nhận 01/12: video mẫu của ông Arthur Brooks (đầu trọc) là chuẩn so chất lượng
+- [Opus max chạm hạn mức 5h](opus-max-cham-han-muc-5h.md) — 01/12 subagent Opus đo nhiều video hết khung 5h dùng chung; kèm ngân sách, ghi file từng phần
+- [Fork = chat riêng thấy được](fork-la-chat-rieng-thay-duoc.md) — anh bảo "fork N nhánh" thì create_session N chat; subagent nền anh không thấy trong app
+- [Chat WARN/CRIT thì em tự chuyển chat](chuyen-chat-khi-crit-tu-lam.md) — từ 04/12 cả WARN, chat mới trùng tên; handoff + create_session + lưu trữ chat cũ rồi làm tiếp (anh lệnh 01/12)
+- [Sonnet điều phối, gu chuyển Opus/anh](sonnet-dieu-phoi-gu-chuyen-opus.md) — chốt 04/12: Sonnet giao DSH + nghiệm thu bằng số; phần gu do Opus hoặc anh duyệt
+- [Opus thẩm mỹ, DSH cơ khí](opus-tham-my-dsh-co-khi.md) — anh chốt 04/12: thiết kế/vẽ/chuyển động do Opus làm; DSH chỉ cắt, mux, render, kiểm
+- [Talking-head gọi thẳng skill](talking-head-goi-thang-skill.md) — anh chốt 05/12: dsh-talking-head gọi thẳng, không qua ds-tao-video
+- [Kịch bản văn nói đủ chủ vị](kich-ban-van-noi-du-chu-vi.md) — anh chê bản DSH kiểu tít báo 06/12; đòi chủ vị + từ nối, nghiệm thu đọc thành tiếng
+- [Pro chạy trên môi trường Mac](pro-ca-nhan-chay-tren-moi-truong-mac.md) — chat Pro trên PC thấy email Team; biết mình là ai bằng get_usage (06/12)
+- [Nghe lại bản cắt](nghe-lai-ban-cat.md) — 06/12 anh nghe ra rơi lời; cắt xong phải kiểm đảo tiếng + chép lại lời, mẫu −14 LUFS
+- [B-roll viết riêng, không kiểu an toàn](broll-viet-rieng-khong-an-toan.md) — anh chê 06/12: không /ds-tao-anh, không thẻ phẳng kitlg; mã riêng từng cảnh, tỉ lệ Kallaway
+- [Kiểm chat khác trước khi làm](kiem-chat-khac-truoc-khi-lam.md) — 06/12 render Kin2 trùng chat khác; kiểm ps/claim/file mới trước khi dựng
+- [Chat con không tự mở chat mới](chat-con-khong-tu-mo-chat-moi.md) — chat cha mở thay khi chat con WARN/CRIT (06/12)
+- [Chat lính báo cáo cho team](chat-linh-bao-cao-cho-team.md) — anh 06/12: làm tay chân xong đóng gói HANDOFF cho team chỉ huy dùng lại
+- [Nhạc nền chọn sẵn dở](nhac-nen-chon-san-do.md) — anh chê 06/12; có ACE-Step để tự làm nhạc khi đủ token
+- [Quy trình Flow: Brave + project Long-Sokinl](flow-quy-trinh-brave-project.md) — anh chốt 07/12: Claude prompt → Gemini ảnh, đúng project f2af83ba, mỗi việc 1 thư mục
+- [Dạy DSH đúng cách anh dạy](day-dsh-dung-cach-anh-day.md) — 07/12: phương pháp anh dạy vào mọi phiếu; bộ kiểm dùng nguồn độc lập, tự soi lưới trước khi báo
+- [FS dựng giàn trước, không chờ lời](fs-dung-gian-truoc-khong-cho-loi.md) — anh soi Kin 2 v5 07/12: khung trống, số chờ lời, phụ đề 1 chữ, lớp tối đè cằm; chạy check-mth-fst.py
+- [B-roll vào cảnh quay, học hallmark](broll-vao-canh-quay-hallmark.md) — anh 07/12: 1/17 hiệu ứng + luật chống AI (repo nutlope/hallmark); B-roll vẫn tách riêng, không ra sau lưng người
+- [Mã màu lấy theo nhãn in](ma-mau-lay-theo-nhan-in.md) — anh 07/12: mã = nhãn tác giả in (đọc mắt), cấm pixel; nhãn in nhầm rõ thì dùng màu thật + ghi nhan_in
+- [Kin2 v6 hướng sáng](kin2-v6-huong-sang.md) — anh 07/12: nền sáng, nhấn xanh non bộ 43, hallmark A→B-roll, ≥1 Flow, ≥1 FS; mượn khoá render không dừng vòng
+- [Dùng 17 hiệu ứng rộng](dung-17-hieu-ung-rong.md) — anh 08/12: mọi B-roll ≥1, mốc 12/17; «ít nhất 1» là sàn, cấm tự đặt trần
+- [Look duyệt theo từng video](look-duyet-theo-tung-video.md) — 08/12 tự lấy look Kin2 cho video khác, bỏ D1; video mới phải dừng D1 cho anh chọn
+- [Opus không ôm cơ khí](opus-khong-om-co-khi.md) — 08/12 biết luật vẫn tự render; trước ffmpeg/whisper/render phải viết phiếu DSH
+- [Anh thấy Opus tiến bộ ở B-roll](broll-opus-bai-test-ngau-nhien-duoc-khen.md) — 08/12 cảm nhận của anh, không phải luật
+- [Kin2 v7 chỉ training](kin2-v7-chi-training-khong-golive.md) — anh 08/12: v7 không golive, sẽ có kịch bản mới, training tiếp
+- [Gem = Gemini worker](gem-la-gemini-worker.md) — anh 08/12: Gemini tên Gem, worker R0-R1, phiếu ở .agents/inbox/gem/
+- [Bản đồ Obsidian xong](ban-do-obsidian-xong-theo-tieu-chi.md) — anh 08/12: xương sống chạy trơn tru + vẫn phát triển = xong; mục lặt vặt là bảo trì
+- [Engine Footage F1/F2 đã đóng](engine-footage-f1-da-dong.md) — anh 08/12 gỡ hết, không dựng lại; f1-rerun-f0 anh tự xoá
+- [Ghim: tập trung kiếm tiền YouTube](ghim-tap-trung-kiem-tien-youtube.md) — anh 09/12 ghim; 10/12 đã bắt đầu (chat «Kế hoạch kiếm tiền YouTube»)
+- [Bỏ gu, nhận xét vào skill loại video](bo-gu-nhan-xet-vao-skill.md) — anh 09/12: gỡ ds-gu-anh-long; luật thẩm mỹ ghi vào skill minimal (có phép thử)
+- [Gem tự giao DSH render](gem-tu-giao-dsh-render.md) — anh 09/12: phiếu render Gem soạn thì chạy luôn, không chờ anh; cấm tự ghi duyệt thay anh
+- [Gem dùng chung đồ, skill cắt tiếng](gem-dung-chung-do-va-skill-cat-tieng.md) — anh 10/12: phiếu ghi lệnh công cụ có sẵn; anh sẽ viết skill cắt tiếng
+- [Đề Kin bám trend, tin nóng](de-kin-bam-trend-tin-nong.md) — anh 10/12: «hợp đồng vay mẫu» sẽ chìm; đề từ tin gần đây (vd nợ thuế bị hoãn xuất cảnh)
+- [DSH thiếu Accessibility, GUI blocked](dsh-khong-co-quyen-accessibility-gui.md) — 12/12 phiếu restart app Claude blocked; kiểm quyền trước, đừng nhờ anh bấm
+- [Gem thẩm định video đạt test mù](gem-tham-dinh-video-dat-test-mu.md) — 12/12 GEM-24 bắt 3/4 lỗi Kin2 v5 + 3 lỗi mới thật; chỉ hình qua phiếu; có tiếng khi anh thả video từ Telegram vào chat Gem (anh duyệt)
+- [Nhận xét v1 dựng thử Brooks + font](dung-thu-brooks-v1-nhan-xet-font.md) — anh 14/12: mảng mờ delogo, chữ nhỏ, b-roll nét mảnh, MRI bé, font thiếu/kém; PHIEU-PRO-07
+- [Cắt giữ trọn ý, không gãy nghĩa](cat-giu-tron-y-khong-gay-nghia.md) — anh 15/12: «nửa sự thật không phải sự thật»; chấp nhận dài hơn; T5 min 95%
+- [Zoom cận mặt không quá sát](zoom-can-mat-khong-qua-sat.md) — anh 15/12 pass Brooks v3 nhưng cận 1,82x «chỉ còn cái đầu, ghê»; chữ đơn lẻ thì cho hiệu ứng, không phải lỗi
+- [Reel tác giả đã có nhạc](reel-tac-gia-da-co-nhac.md) — anh 15/12: reel Brooks DfXtF3 có sẵn nhạc nền; dựng từ reel thì chỉ SFX, đo khoảng lặng trước khi làm nhạc
+- [SFX tránh lối mòn an toàn](sfx-tranh-loi-mon-an-toan.md) — anh 15/12 duyệt Brooks v6-sfx nhưng chê «lối mòn an toàn» (lần 2 sau B-roll); thiết kế tiếng theo nghĩa cảnh, có khoảng lặng chủ ý
+- [Không lối mòn sợ dài, sợ tốn token](khong-lay-loi-mon-so-dai-so-ton-token.md) — anh 15/12: chất lượng trước; bản 134 s trọn ý được; không cắt ý vì sợ dài/tốn token/lười
+- [Repo SoKinL public + SEO](seo-repo-sokinl-public.md) — 16/12: CC BY-NC, trang gh-pages, Studio trỏ 2 chiều, Search Console đã xác minh
+- [Chỉ dùng repo SoKinL](chi-dung-repo-sokinl.md) — anh 16/12: không tạo repo GitHub mới, mọi thứ dồn vào sbanhoy/SoKinL
+- [Minimal = 5 skill con](minimal-5-skill-con.md) — anh chốt 16/12: tách lời, theme, thumbnail, SFX+nhạc, animation (chuyển cảnh gộp); Opus chọn giá trị
+- [Giao diện app thì code lại](giao-dien-app-thi-code-lai.md) — anh 16/12: cảnh app/terminal/Finder dựng bằng HTML từ chữ thật, không chụp màn hình
+- [Được dùng logo thương hiệu](duoc-dung-logo-thuong-hieu.md) — anh 16/12: nhắc Claude/Gemini/Nano Banana thì dùng logo, icon, video mẫu, khung chat thật
+- [Chữ nhấn là ý chính của câu](chu-nhan-la-y-chinh-cua-cau.md) — anh 16/12 chê v1 vid1214: nhấn danh từ/khái niệm/số, không nhấn động từ đệm; kèm nhắc Kallaway
+- [Nguồn chân thật, không ảo giác](nguon-chan-thuc-khong-ao-giac.md) — anh 16/12: B-roll lấy nguồn thật của đúng thứ đang nói (giao diện, mẫu chính thức); cấm stock/AI chung chung
+- [Gem làm xấu thì trả bài](gem-lam-xau-thi-tra-bai.md) — anh 17/12: worker nộp lỗi thì phiếu làm lại, chỉ huy không tự dựng (tốn token)
+- [Video AI: clip thật + MuseTalk](video-ai-chon-clip-that-musetalk.md) — 17/12 anh chọn clip thật + MuseTalk, xem B2 v1 chê «ghê, miệng không khớp mặt»; MuseTalk + LatentSync không đạt; 18/12 anh TẠM DỪNG
+- [Learn trước khi đổi chat](learn-truoc-khi-doi-chat.md) — anh 17/12: chuyển chat = /learn → handoff → create_session → archive
+- [Theme theo thể loại video](theme-theo-the-loai-video.md) — anh 17/12: serif hẹp + đen/cobalt = báo chí, không hợp giải thích cá nhân; nhấn không trùng màu logo
+- [Gem đánh giá độc lập](gem-danh-gia-doc-lap-khong-moi-y-anh.md) — 17/12: không ghi ý anh vào phiếu; Gem không nghe tiếng; chỉ huy soi lưới + PHAN-HOI trước khi báo anh
+- [Giới hạn 8 tầng chat nối](gioi-han-8-tang-chat-noi.md) — 16/12 create_session chặn ở tầng 8; anh mở chat mới để reset
+- [Mẫu Kallaway dùng kho reel IG](kallaway-mau-dung-kho-reel-ig.md) — 17/12 YouTube 403 làm DSH fail; tư liệu Kallaway lấy từ 20 reel IG có sẵn lưới
+- [Đạt dựng ≠ nên đăng](dat-dung-khac-nen-dang.md) — anh 17/12: vid1214 v3-kem đủ đăng nhưng là lời dặn nội bộ → training nhưng vẫn làm trọn (thumbnail + caption); anh sẽ dạy hiệu ứng + preset
+- [Hai loại intro](hai-loai-intro.md) — anh 17/12: intro thương hiệu cố định (Pixar/Netflix, Gem tạo) + intro từng video = câu sốc nhất kéo lên đầu
+- [gflow model + Gem sandbox](gflow-model-va-gem-sandbox.md) — 17/12: omni-flash rút → omni-1.2-flash; Gem sandbox không chạy gflow, chỉ huy chạy khi anh gật
+- [Ghép intro thì rà logo lặp trong thân](ghep-intro-ra-logo-lap-trong-than.md) — anh 18/12: v4 vid1214 còn bumper lật trang SoKinL sau intro mới; rà thân, bỏ bumper cũ cùng lượt ghép
+- [A-roll 17 hiệu ứng, B-roll kit bylucus](aroll-17-hieu-ung-broll-kit-bylucus.md) — anh 18/12: kit cứng bylucus cho B-roll, 17 hiệu ứng cho A-roll; luật chống AI không áp lên kit
+- [Skill gốc gọn, skill con file riêng](skill-goc-gon-skill-con-file-rieng.md) — anh 18/12 khen: SKILL.md gốc chỉ danh sách + đường dẫn + luật chung; mỗi skill con 1 file có dòng «Áp cho»

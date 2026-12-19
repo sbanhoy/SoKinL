@@ -320,14 +320,14 @@
 | TC-0281 | P0 | Trình phát version của FrameJam trả 206 khi xin Range | cli | `sokinl-ai/app/tools/framejam-bridge.mjs` |
 | TC-0282 | P0 | Transcript của version trên FrameJam trả words | cli | `sokinl-ai/app/tools/framejam-bridge.mjs` |
 | TC-0283 | P0 | Gói JS của ứng dụng FrameJam tải được | cli | `sokinl-ai/app/tools/framejam-bridge.mjs` |
-| TC-0291 | P0 | Project fixture có mảng versions trong data/versions.json | cli | `truyen-so-canh-cua-duoi-goc-oi-p2/data/versions.json` |
-| TC-0292 | P0 | Số version bắt đầu từ 1 và tăng liên tục | cli | `truyen-so-canh-cua-duoi-goc-oi-p2/data/versions.json` |
-| TC-0293 | P0 | videoPath đúng dạng out/versions/vN.mp4 | cli | `truyen-so-canh-cua-duoi-goc-oi-p2/data/versions.json` |
-| TC-0294 | P0 | Mỗi videoPath của fixture version tồn tại trên đĩa | cli | `truyen-so-canh-cua-duoi-goc-oi-p2/data/versions.json` |
-| TC-0295 | P0 | Số entry versions khớp số tệp vN.mp4 trong out/versions | cli | `truyen-so-canh-cua-duoi-goc-oi-p2/data/versions.json` |
-| TC-0296 | P0 | Nhãn version bằng chữ v cộng số version | cli | `truyen-so-canh-cua-duoi-goc-oi-p2/data/versions.json` |
-| TC-0297 | P0 | createdAt của version đúng định dạng ISO 8601 | cli | `truyen-so-canh-cua-duoi-goc-oi-p2/data/versions.json` |
-| TC-0298 | P0 | wordCount của version là số không âm | cli | `truyen-so-canh-cua-duoi-goc-oi-p2/data/versions.json` |
+| TC-0291 | P0 | Project fixture có mảng versions trong data/versions.json | cli | `kits/demo-farm-market-v2-chanh-mat-ong/data/versions.json` |
+| TC-0292 | P0 | Số version bắt đầu từ 1 và tăng liên tục | cli | `kits/demo-farm-market-v2-chanh-mat-ong/data/versions.json` |
+| TC-0293 | P0 | videoPath đúng dạng out/versions/vN.mp4 | cli | `kits/demo-farm-market-v2-chanh-mat-ong/data/versions.json` |
+| TC-0294 | P0 | Mỗi videoPath của fixture version tồn tại trên đĩa | cli | `kits/demo-farm-market-v2-chanh-mat-ong/data/versions.json` |
+| TC-0295 | P0 | Số entry versions khớp số tệp vN.mp4 trong out/versions | cli | `kits/demo-farm-market-v2-chanh-mat-ong/data/versions.json` |
+| TC-0296 | P0 | Nhãn version bằng chữ v cộng số version | cli | `kits/demo-farm-market-v2-chanh-mat-ong/data/versions.json` |
+| TC-0297 | P0 | createdAt của version đúng định dạng ISO 8601 | cli | `kits/demo-farm-market-v2-chanh-mat-ong/data/versions.json` |
+| TC-0298 | P0 | wordCount của version là số không âm | cli | `kits/demo-farm-market-v2-chanh-mat-ong/data/versions.json` |
 | TC-0300 | P0 | Route GET /api/projects/:id/versions trả lịch sử version của project | http | `sokinl-ai/app/server.mjs` |
 | TC-0301 | P0 | Route video của version 1 trả đúng bytes MP4 | cli | `sokinl-ai/app/server.mjs` |
 | TC-0302 | P0 | Route transcript của version 1 trả words cho cửa sổ review | cli | `sokinl-ai/app/server.mjs` |
@@ -366,11 +366,11 @@
 | TC-0286 | P1 | Trang review theo mã trên FrameJam trả vỏ ứng dụng | cli | `sokinl-ai/app/tools/framejam-bridge.mjs` |
 | TC-0287 | P1 | Video version của FrameJam trả content type video | cli | `sokinl-ai/app/tools/framejam-bridge.mjs` |
 | TC-0288 | P1 | FrameJam phục vụ favicon của ứng dụng | cli | `sokinl-ai/app/tools/framejam-bridge.mjs` |
-| TC-0299 | P1 | data/versions.json có mảng comments để đồng bộ feedback | file | `truyen-so-canh-cua-duoi-goc-oi-p2/data/versions.json` |
+| TC-0299 | P1 | data/versions.json có mảng comments để đồng bộ feedback | file | `kits/demo-farm-market-v2-chanh-mat-ong/data/versions.json` |
 | TC-0303 | P1 | Route transcription của version 1 trả trạng thái đã xong | http | `sokinl-ai/app/server.mjs` |
 | TC-0304 | P1 | Route POST download của version 1 phản hồi thành công | http | `sokinl-ai/app/server.mjs` |
 | TC-0305 | P1 | Route POST transcription của version 1 phản hồi thành công | http | `sokinl-ai/app/server.mjs` |
-| TC-0307 | P1 | Mọi project thật có out/versions đều có data/versions.json | cli | `truyen-so-canh-cua-duoi-goc-oi-p2/data/versions.json` |
+| TC-0307 | P1 | Mọi project thật có out/versions đều có data/versions.json | cli | `kits/demo-farm-market-v2-chanh-mat-ong/data/versions.json` |
 | TC-0309 | P1 | Không nhân đôi version 1 khi project đã có kho review | file | `sokinl-ai/app/tools/framejam-bridge.mjs` |
 | TC-0312 | P1 | getProjectVersionsPayload tự khởi tạo khi project thiếu lịch sử | file | `sokinl-ai/app/tools/framejam-bridge.mjs` |
 | TC-0313 | P1 | Ghi versions.json cập nhật comments và batches từ review | file | `sokinl-ai/app/tools/framejam-bridge.mjs` |
@@ -394,8 +394,8 @@
 | TC-0276 | P2 | Cho phép đổi URL FrameJam bằng biến môi trường FRAMEJAM_URL | file | `sokinl-ai/app/tools/framejam-bridge.mjs` |
 | TC-0289 | P2 | Mã review không tồn tại trả 404 JSON trên FrameJam | cli | `sokinl-ai/app/tools/framejam-bridge.mjs` |
 | TC-0290 | P2 | FrameJam thấy đủ review trong kho của máy | cli | `sokinl-ai/app/tools/framejam-bridge.mjs` |
-| TC-0306 | P2 | Không còn tệp tạm trong các thư mục out/versions toàn workspace | cli | `truyen-so-canh-cua-duoi-goc-oi-p2/data/versions.json` |
-| TC-0308 | P2 | Mọi project thật đã render MP4 đều có lịch sử version | cli | `truyen-so-canh-cua-duoi-goc-oi-p2/data/versions.json` |
+| TC-0306 | P2 | Không còn tệp tạm trong các thư mục out/versions toàn workspace | cli | `kits/demo-farm-market-v2-chanh-mat-ong/data/versions.json` |
+| TC-0308 | P2 | Mọi project thật đã render MP4 đều có lịch sử version | cli | `kits/demo-farm-market-v2-chanh-mat-ong/data/versions.json` |
 | TC-0310 | P2 | Tìm MP4 của project bỏ qua bản social và hook | file | `sokinl-ai/app/tools/framejam-bridge.mjs` |
 | TC-0327 | P2 | createdAt của review trong kho đúng định dạng ISO 8601 | cli | `kits/demo-farm-market-v2-chanh-mat-ong/review/framejam-store/rev_3a3216aee9.json` |
 | TC-0349 | P2 | Route panels trả 404 khi review video không có panel | http | `sokinl-ai/app/server.mjs` |
@@ -600,7 +600,7 @@ Mẫu 10 tiêu chí của một kit (chi tiết đầy đủ nằm trong tệp n
 | TC-0923 | P2 | studio css cho dải gợi ý xuống dòng trên máy nhỏ, không tràn ngang | file | `sokinl-ai/web/studio-3d-live.css` |
 | TC-0924 | P2 | thanh điều hướng của index có nhãn tiếng Việt | file | `sokinl-ai/web/index.html` |
 | TC-0925 | P2 | manifest khai báo hướng màn hình any cho thiết bị xoay | http | `sokinl-ai/web/manifest.json` |
-| TC-0926 | P2 | trang advanced.html tải được | http | `sokinl-ai/web/advanced.html` |
+
 | TC-0927 | P2 | trang map-video.html tải được | http | `sokinl-ai/web/map-video.html` |
 | TC-0928 | P2 | route lạ trả 404 chứ không trả 200 giả | http | `sokinl-ai/app/server.mjs` |
 | TC-0929 | P2 | PRODUCT.md nêu nền tảng web | file | `sokinl-ai/PRODUCT.md` |
@@ -691,15 +691,15 @@ Khối này do máy sinh từ `sokinl-ai/data/qc-signoff.json`. Sửa tay sẽ b
 
 | Hạng mục | Giá trị |
 |---|---|
-| Thời điểm chạy | 2026-12-13T05:15:10.362Z |
+| Thời điểm chạy | 2026-12-15T23:13:24.733Z |
 | Chế độ | mặc định (dùng cache có dấu thời điểm) |
-| Git HEAD | `c7cdf6c` |
-| Điểm | **1000 / 1000** |
-| PASS / FAIL / N/A | 1000 / 0 / 0 |
+| Git HEAD | `3d12882` |
+| Điểm | **978 / 1000** |
+| PASS / FAIL / N/A | 978 / 16 / 6 |
 | N/A đã duyệt | không có |
-| P0 fail | 0 |
+| P0 fail | 6 |
 | Ngưỡng | ≥ 985 điểm và 0 P0 fail |
-| **KẾT LUẬN** | **ĐẠT** |
+| **KẾT LUẬN** | **KHÔNG HỢP LỆ** |
 
 | Nhóm | PASS | FAIL | N/A |
 |---|---|---|---|
@@ -708,10 +708,27 @@ Khối này do máy sinh từ `sokinl-ai/data/qc-signoff.json`. Sửa tay sẽ b
 | C | 70 | 0 | 0 |
 | D | 100 | 0 | 0 |
 | E | 410 | 0 | 0 |
-| F | 90 | 0 | 0 |
-| G | 80 | 0 | 0 |
-| H | 70 | 0 | 0 |
+| F | 88 | 2 | 0 |
+| G | 70 | 4 | 6 |
+| H | 60 | 10 | 0 |
 
-Không có tiêu chí FAIL.
+### Tiêu chí FAIL (16)
+
+- `TC-0761` (P0) Preflight CLI chạy trọn bộ kiểm tra môi trường và thoát 0 — bằng chứng: node: exit 1 != 0
+- `TC-0763` (P0) Preflight gọi trong process trả ok true khi môi trường đạt — bằng chứng: FAIL
+- `TC-0851` (P0) impeccable check sokinl-ai web kết luận PASS không lỗi a11y — bằng chứng: bash: exit 1 != 0; stdoutMatch không khớp "KẾT LUẬN: PASS"
+- `TC-0876` (P1) báo cáo contrast còn trong hạn cache 24 giờ — bằng chứng: sokinl-ai/docs/KIT-STYLE-CONTRAST.json: generatedAt: 66.0 giờ tuổi, quá hạn 24 giờ
+- `TC-0883` (P1) báo cáo pixel còn trong hạn cache 24 giờ — bằng chứng: sokinl-ai/docs/KIT-STYLE-PIXELS.json: generatedAt: 44.5 giờ tuổi, quá hạn 24 giờ
+- `TC-0884` (P1) detector impeccable in ra số findings để chấm — bằng chứng: bash: exit 1 != 0; stdoutMatch không khớp "findings: \\d+"
+- `TC-0938` (P0) Tunnel cloudflared tên sokinl-ai đang chạy — bằng chứng: /opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0
+- `TC-0939` (P0) config.yml đưa studio.kimminso.com về 127.0.0.1:4317 — bằng chứng: /opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0
+- `TC-0940` (P1) config.yml có hostname editor.kimminso.com — bằng chứng: /opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0
+- `TC-0941` (P1) config.yml có nhánh dự phòng http_status 404 — bằng chứng: /opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0
+- `TC-0942` (P1) config.yml khai tunnel dạng UUID định danh — bằng chứng: /opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0
+- `TC-0943` (P2) config.yml chỉ có service cổng 4317 hoặc http_status — bằng chứng: /opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0
+- `TC-0944` (P2) config.yml không cho group và world ghi — bằng chứng: /opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0
+- `TC-0954` (P1) Chứng thư cert.pem của cloudflared có quyền 600 — bằng chứng: /opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0
+- `TC-0955` (P1) File credentials các tunnel không cho group và world đọc — bằng chứng: /opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0
+- `TC-0970` (P0) Có bản backup mới nhất trong vòng 24 giờ — bằng chứng: /opt/homebrew/Cellar/node/26.13.0_1/bin/node: exit 1 != 0
 
 <!-- QC:SIGN-OFF:END -->

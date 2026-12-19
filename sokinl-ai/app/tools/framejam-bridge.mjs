@@ -622,7 +622,7 @@ export function getProjectVersionsPayload(projectDir) {
         localVersionsData.versions = [];
         writeJsonAtomic(localVersionsJsonPath, localVersionsData);
       }
-      openVideoInFramejam(dir, { label: "Bản dựng v1 (Gốc)" });
+      openVideoInFramejam(dir, { label: "Bản dựng v1 (Gốc)", allowDraft: false });
       localVersionsData = readJsonSafe(localVersionsJsonPath, { versions: [], comments: [] });
     } catch {
       localVersionsData = {
@@ -1793,7 +1793,7 @@ export function resolveFramejamReviewContext(idOrDir, workspaceRoot = null, mode
     let revId = mode === "storyboard" ? meta.storyboardReviewId : meta.videoReviewId;
     if (!revId) {
       try {
-        const opened = mode === "storyboard" ? openStoryboardInFramejam(dir) : openVideoInFramejam(dir);
+        const opened = mode === "storyboard" ? openStoryboardInFramejam(dir) : openVideoInFramejam(dir, { allowDraft: false });
         revId = mode === "storyboard" ? opened.storyboardReviewId : opened.videoReviewId;
       } catch {
         revId = `rev_${crypto.createHash("sha1").update(`${mode}:${dir}`).digest("hex").slice(0, 10)}`;

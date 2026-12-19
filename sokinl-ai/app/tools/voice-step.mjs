@@ -79,9 +79,12 @@ if (!todo.length) {
   // Tìm VieNeu: venv của ~/.sokinl trước, sau đó python3 hệ thống.
   const venv = path.join(os.homedir(), ".sokinl", "vieneu-env", "bin", "python");
   const py = fs.existsSync(venv) ? venv : "python3";
+  const repoSkills = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..", "..", "..", "skills");
   const runners = [
     path.join(os.homedir(), ".claude", "skills", "sokinl-motion-farm-market-9x16", "scripts", "tts-vieneu-batch.py"),
     path.join(os.homedir(), ".claude", "skills", "ds-tao-video", "scripts", "tts-vieneu-batch.py"),
+    path.join(repoSkills, "sokinl-motion-farm-market-9x16", "scripts", "tts-vieneu-batch.py"),
+    path.join(repoSkills, "ds-tao-video", "scripts", "tts-vieneu-batch.py"),
   ];
   const runner = runners.find((p) => fs.existsSync(p));
   if (!runner) {

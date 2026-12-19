@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "videoReviewId": "rev_770b83cca1",
+  "versionCount": 3,
+  "latestVideoVersion": 3,
+  "url": "http://localhost:2400/review/rev_eb20bf5463",
+  "localUrl": "http://localhost:2400/review/rev_770b83cca1",
+  "publicUrl": "https://framejam.kimminso.com/review/rev_eb20bf5463",
+  "videoPath": "out/versions/v3.mp4",
+  "transcriptPath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/chom-chom-long-khanh-45k-kg/out/captions.srt",
+  "updatedAt": "2026-12-16T07:16:57.151Z",
+  "storyboardReviewId": "rev_eb20bf5463",
+  "latestStoryboardVersion": 1,
+  "storyboardLocalUrl": "http://localhost:2400/review/rev_eb20bf5463",
+  "storyboardPublicUrl": "https://framejam.kimminso.com/review/rev_eb20bf5463",
+  "panelCount": 6
+}

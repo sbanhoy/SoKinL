@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "videoReviewId": "rev_5a8614fb80",
+  "versionCount": 3,
+  "latestVideoVersion": 3,
+  "url": "http://localhost:2400/review/rev_87d99dcc48",
+  "localUrl": "http://localhost:2400/review/rev_5a8614fb80",
+  "publicUrl": "https://framejam.kimminso.com/review/rev_87d99dcc48",
+  "videoPath": "out/versions/v3.mp4",
+  "transcriptPath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/nha-toi-ban-kho-muc-duc/out/captions.srt",
+  "updatedAt": "2026-12-16T07:16:36.444Z",
+  "storyboardReviewId": "rev_87d99dcc48",
+  "latestStoryboardVersion": 1,
+  "storyboardLocalUrl": "http://localhost:2400/review/rev_87d99dcc48",
+  "storyboardPublicUrl": "https://framejam.kimminso.com/review/rev_87d99dcc48",
+  "panelCount": 5
+}

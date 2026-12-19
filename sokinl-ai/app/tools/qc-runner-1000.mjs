@@ -102,20 +102,29 @@ function listWorkspaceDirs() {
 }
 
 async function removeQcProjects({ dryRun = false } = {}) {
-  const { toRemove } = cleanupQcProjects(listWorkspaceDirs());
   const removed = [];
-  for (const name of toRemove) {
-    const full = path.join(REPO_ROOT, name);
-    if (!full.startsWith(REPO_ROOT + path.sep)) continue;
-    if (dryRun) {
-      removed.push(name);
+  const roots = [REPO_ROOT, path.join(REPO_ROOT, "kits"), path.join(REPO_ROOT, "work", "studio")];
+  for (const rootDir of roots) {
+    let names = [];
+    try {
+      names = fs.readdirSync(rootDir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
+    } catch {
       continue;
     }
-    try {
-      fs.rmSync(full, { recursive: true, force: true });
-      removed.push(name);
-    } catch {
-      /* để lại, không làm sập runner */
+    const { toRemove } = cleanupQcProjects(names);
+    for (const name of toRemove) {
+      const full = path.join(rootDir, name);
+      if (!full.startsWith(rootDir + path.sep)) continue;
+      if (dryRun) {
+        removed.push(name);
+        continue;
+      }
+      try {
+        fs.rmSync(full, { recursive: true, force: true });
+        removed.push(name);
+      } catch {
+        /* để lại, không làm sập runner */
+      }
     }
   }
   // Xoá thư mục là chưa đủ: sổ ephemeral.json vẫn giữ id qc1000-* trỏ tới thư mục đã mất.

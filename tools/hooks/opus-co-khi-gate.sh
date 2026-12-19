@@ -16,6 +16,9 @@ MECH='(^|[^A-Za-z_./-])ffmpeg([[:space:]]|$)|remotion[[:space:]]+render|faster_w
 printf '%s' "$CMD" | grep -Eq "$MECH" || exit 0
 if printf '%s' "$CMD" | grep -Eq 'remotion[[:space:]]+render'; then
   JOB=$(printf '%s\n%s' "$CMD" "$CWD" | grep -Eo 'work/[0-9]{4}-[0-9]{2}-[0-9]{2}-[^/ "'"'"']+' | head -1)
+  # D1 là cổng của VIDEO (minimal-talking-head). Job hiệu ứng làm riêng (anh Long 18/12: «đã tách biệt rõ
+  # là hiệu ứng làm riêng») khai dòng «loai: hieu-ung» trong <job>/MUC-DICH.md → không xét D1.
+  if [ -n "$JOB" ] && grep -Eqs '^loai: hieu-ung' "$WS/$JOB/MUC-DICH.md"; then JOB=""; fi
   if [ -n "$JOB" ] && ! R=$(bash "$WS/skills/minimal-talking-head/checks/check-d1.sh" "$WS/$JOB" 2>&1); then
     out deny "CỔNG D1 (anh Long 08/12): $R"
   fi

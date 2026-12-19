@@ -424,6 +424,26 @@ export function routeRequest(request, opts = {}) {
   const words = text.split(/\s+/).filter(Boolean);
   const isPromptTooShort = words.length < 3 || text.length < 10;
 
+  const SPECIAL_RULES = [
+    { kit: "hiring", words: ["tuyen dung", "tuyen nhan su", "tim nguoi", "viec lam", "ung tuyen", "tuyen ky su", "tuyen sale", "tuyen ke toan"], reason: "Khớp nội dung tuyển dụng → kit Tuyển dụng." },
+    { kit: "english-listening", words: ["luyen nghe", "nghe tieng anh", "listening", "shadowing"], reason: "Khớp mục tiêu luyện nghe tiếng Anh → kit Luyện nghe tiếng Anh." },
+    { kit: "book-summary", words: ["tom tat sach", "review sach", "cuon sach", "doc sach", "sach hay"], reason: "Khớp nội dung sách → kit Tóm tắt sách." },
+    { kit: "kids-story", words: ["thieu nhi", "ke chuyen be", "truyen co tich", "cho be", "truyen ngu ngon"], reason: "Khớp nội dung thiếu nhi → kit Kể chuyện thiếu nhi." },
+    { kit: "math-formula", words: ["cong thuc toan", "toan hoc", "phuong trinh", "tich phan", "dao ham", "xac suat", "hinh hoc", "dai so"], reason: "Khớp nội dung toán học → kit Công thức toán." },
+    { kit: "food-recipe", words: ["cong thuc", "nau an", "mon an", "cach lam mon", "huong dan nau", "pha che", "nuong banh"], reason: "Khớp nội dung ẩm thực/công thức → kit Món ăn 30 giây." },
+    { kit: "travel-spot", words: ["du lich", "dia diem", "check in", "homestay", "resort", "khach san", "phuot", "review quan", "quan cafe", "nha hang"], reason: "Khớp nội dung du lịch/địa điểm → kit Điểm đến du lịch." },
+    { kit: "myth-busting", words: ["hieu lam", "su that ve", "su that la", "lam tuong", "minh oan", "co that khong", "tin don"], reason: "Khớp nội dung đính chính/giải đáp hiểu lầm → kit Gỡ hiểu lầm." },
+    { kit: "learning-path", words: ["lo trinh", "hoc tu dau", "bat dau tu dau", "tu con so 0", "roadmap"], reason: "Khớp nội dung lộ trình học → kit Lộ trình học." },
+    { kit: "life-problem", words: ["tam ly", "stress", "mat ngu", "thoi quen", "ky nang song", "nuoi day con", "cham soc da", "suc khoe", "nha khoa", "tham my", "phong kham", "bat dong san", "noi that", "bao hiem", "tai chinh ca nhan"], reason: "Khớp chủ đề đời sống/dịch vụ → kit Giải quyết vấn đề đời sống." },
+    { kit: "big-canvas", words: ["mindmap", "mind map", "ban do tu duy", "toan canh", "he sinh thai"], reason: "Khớp chủ đề tổng quan nhiều nhánh → kit Big canvas mind map." },
+    { kit: "whiteboard-draw", words: ["bang trang", "whiteboard", "ve tay"], reason: "Khớp phong cách vẽ tay bảng trắng → kit Whiteboard." },
+    { kit: "kinetic-type", words: ["kinetic", "chu chay", "trich dan", "tuyen ngon"], reason: "Khớp phong cách chữ chuyển động → kit Kinetic type." },
+    { kit: "beat-motion", words: ["theo nhip nhac", "beat motion", "nhay theo nhac"], reason: "Khớp phong cách motion theo nhịp nhạc → kit Beat motion." },
+  ];
+  const matchedSpecial = !isPromptTooShort
+    ? SPECIAL_RULES.find((r) => passed.includes(r.kit) && includesAny(n, r.words).length > 0)
+    : null;
+
   let selected_kit = "tech";
   let reason = "";
   let confidence = 85;
@@ -443,6 +463,10 @@ export function routeRequest(request, opts = {}) {
       reason = "Phù hợp kiểu «So sánh lựa chọn».";
       confidence = 75;
     }
+  } else if (matchedSpecial && intent !== "sales") {
+    selected_kit = matchedSpecial.kit;
+    reason = matchedSpecial.reason;
+    confidence = 90;
   } else if (intent === "sales") {
     const isFarmTopic = includesAny(n, FARM_STRONG).length > 0;
     if (passed.includes("farm") && isFarmTopic) {
@@ -457,6 +481,10 @@ export function routeRequest(request, opts = {}) {
       selected_kit = "farm";
       reason = "Có ảnh sản phẩm, phù hợp kiểu «Bán nông sản».";
       confidence = 90;
+    } else if (matchedSpecial) {
+      selected_kit = matchedSpecial.kit;
+      reason = matchedSpecial.reason;
+      confidence = 86;
     } else {
       // User wants sales but NO PHOTOS provided!
       // Hard filter locked out farm and product-promo. Safely fallback to text-motion kit!

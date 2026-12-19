@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "videoReviewId": "rev_139d136b2b",
+  "versionCount": 2,
+  "latestVideoVersion": 2,
+  "url": "http://localhost:2400/review/rev_b354a372fc",
+  "localUrl": "http://localhost:2400/review/rev_139d136b2b",
+  "publicUrl": "https://framejam.kimminso.com/review/rev_b354a372fc",
+  "videoPath": "out/versions/v2.mp4",
+  "transcriptPath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/video-ban-kho-muc-duc-loi/out/captions.srt",
+  "updatedAt": "2026-12-16T07:16:37.221Z",
+  "storyboardReviewId": "rev_b354a372fc",
+  "latestStoryboardVersion": 1,
+  "storyboardLocalUrl": "http://localhost:2400/review/rev_b354a372fc",
+  "storyboardPublicUrl": "https://framejam.kimminso.com/review/rev_b354a372fc",
+  "panelCount": 6
+}

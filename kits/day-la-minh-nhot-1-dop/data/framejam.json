@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "videoReviewId": "rev_c86b5b68a1",
+  "versionCount": 3,
+  "latestVideoVersion": 3,
+  "url": "http://localhost:2400/review/rev_ad80dc1f42",
+  "localUrl": "http://localhost:2400/review/rev_c86b5b68a1",
+  "publicUrl": "https://framejam.kimminso.com/review/rev_ad80dc1f42",
+  "videoPath": "out/versions/v3.mp4",
+  "transcriptPath": "/Users/luongthanhvanlong/VScode/Content Creater/kits/day-la-minh-nhot-1-dop/out/captions.srt",
+  "updatedAt": "2026-12-16T07:17:01.937Z",
+  "storyboardReviewId": "rev_ad80dc1f42",
+  "latestStoryboardVersion": 1,
+  "storyboardLocalUrl": "http://localhost:2400/review/rev_ad80dc1f42",
+  "storyboardPublicUrl": "https://framejam.kimminso.com/review/rev_ad80dc1f42",
+  "panelCount": 7
+}

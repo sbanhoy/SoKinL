@@ -82,3 +82,8 @@ Trước đó: `HANDOFF-1812c-art-direction.md`. Chưa commit (chỉ khi anh b�
 - 16:50: render-by verify 3/3, lưới sạch (điểm yếu: blueprint A-roll nét mờ 3,1–3,3 s). Đã thả PHIEU-GEM-57 (56 bị chat khác dùng). Chờ TU-GEM-20261219-55 và -57.
 - 17:00: GEM-57 7/7 đạt (84–90). teardown sửa neo nhãn → v2 (verify 3/3). Đóng gói dot1-dong-goi-bylucus-1912 3/3 → dot1/giao/ (7 clip -sfx + reel-bylucus.v1.mp4 31,5 s, LICENSE-AM-THANH.md). Đã gửi anh qua tg.sh. Tiếng hơi nhỏ (mean −29 dB, đỉnh −12,6 dB). DỪNG chờ anh. Đợt 1A: PHIEU-GEM-55 chưa có kết quả, chưa đụng.
 - 19/12 tối: anh xem reel bylucus: «Cũng tạm ổn. Gần với tác giả rồi.» Đợt 1B coi như qua, chưa có lệnh chỉnh thêm.
+- 19/12 tối, anh: «2 việc xong. commit, mở chat mới làm tiếp». Việc cho chat mới:
+  1. **Nâng tiếng 7 clip bylucus + reel** (đang mean −29 dB, đỉnh −12,6 dB): phiếu DSH dựa `.agents/tasks/dot1-dong-goi-bylucus-1912.md`, ra bản `v2` trong `dot1/giao/` (giọng +6…+8 dB, SFX giữ tương quan; loudnorm I≈−16 LUFS, đỉnh ≤ −1 dBTP; không ghi đè v1). Verify, gửi anh reel mới qua tools/tg.sh.
+  2. **Đợt 1A:** chờ/đọc `TU-GEM-20261219-55` (PHIEU-GEM-55 chấm chen-giua.v3, tuong-video.v2, trang-nhat.v3, bang-tin.v2, title-card.v9). < 80 thì sửa theo phiếu (≤ 3 vòng), ≥ 80 cả 5 thì đóng gói giống bylucus (bảng tiếng 1A có sẵn trong `tap50/sfx-cue-dot1.json`) + reel, gửi anh.
+  - Phiếu/handoff đã vào git qua commit adaeb2f (chat big update gom). `work/` bị .gitignore: mã + video không vào git (đúng luật repo). Commit chỉ khi có file ngoài work/ đổi.
+  - Chat Task 6 đợt B (session_01PeAP35icnKNkFH9NAm9JpA) đã ở tầng 7/8; chat mới là tầng cuối (8), không mở thêm được, cần anh mở tay nếu phải chuyển tiếp.

@@ -1,0 +1,38 @@
+{
+  "_note": "Việt hoá examples/raptor-engine (wheresryan22/anatomy, MIT). Pro 19/12/2026. pieces: tên và dòng readout từng cụm; text: thay đúng chuỗi trong trang và live.js.",
+  "pieces": {
+    "gimbal": ["Khớp lái và đế đẩy", "khớp lái · truyền 230 tấn lực vào bệ"],
+    "otp": ["Bơm tua-bin oxy", "bơm tua-bin oxy · quay bằng khí giàu oxy"],
+    "orpb": ["Buồng sơ cấp giàu oxy", "buồng sơ cấp giàu oxy · toàn bộ oxy đi qua"],
+    "lox": ["Ống oxy và van chính", "ống oxy · từ bơm tới buồng sơ cấp"],
+    "chamber": ["Kim phun và buồng đốt chính", "buồng đốt chính · 300 bar · không bugi"],
+    "nozzle": ["Loa phụt", "loa phụt · miệng 1,3 m · làm mát bằng metan"],
+    "ftp": ["Bơm metan và buồng sơ cấp giàu nhiên liệu", "bơm tua-bin metan · quay bằng khí giàu nhiên liệu"],
+    "hotgas": ["Ống góp khí nóng", "ống góp khí nóng · khí giàu nhiên liệu tới kim phun"],
+    "downcomer": ["Ống dẫn xuống và van nhiên liệu", "ống dẫn xuống · metan vào áo làm mát"],
+    "plumbing": ["Đường ống", "đường ống · 7 ống cảm biến · 9 ống cấp, xả, đánh lửa"],
+    "controller": ["Bộ điều khiển và bó dây", "bộ điều khiển · 7 cáp"],
+    "stand": ["Bệ thử", ""]
+  },
+  "text": [
+    ["toLocaleString(\"en-US\")", "toLocaleString(\"vi-VN\")"],
+    [">Fig 1<", ">Hình 1<"],
+    [">Raptor 2 · test stand<", ">Raptor 2 · bệ thử<"],
+    ["1,630 kg · cold", "1.630 kg · nguội"],
+    [">Ignite<", ">Đánh lửa<"],
+    ["\"Ignite\"", "\"Đánh lửa\""],
+    ["\"Shut down\"", "\"Tắt máy\""],
+    ["\"Tap to take apart\"", "\"Chạm để bung\""],
+    ["Hover the engine to take it apart", "Rê chuột để bung động cơ"],
+    ["\"taking apart\"", "\"đang bung\""],
+    ["\"closing up\"", "\"đang lắp lại\""],
+    ["\"apart · 11 assemblies\"", "\"đã bung · 11 cụm\""],
+    ["\"closing up · arming\"", "\"lắp lại · chuẩn bị đánh lửa\""],
+    ["`shutdown · ${bar} bar`", "`tắt máy · ${bar} bar`"],
+    ["\"shutdown · purging\"", "\"tắt máy · xả khí\""],
+    ["\"chill-down · venting\"", "\"làm lạnh · xả hơi\""],
+    ["`spin-up · preburners lit · ${bar} bar`", "`buồng sơ cấp bén lửa · ${bar} bar`"],
+    ["`Pc ${bar} bar · ${thrust} tf`", "`buồng đốt ${bar} bar · ${thrust} tấn lực`"],
+    ["<html lang=\"en\">", "<html lang=\"vi\">"]
+  ]
+}

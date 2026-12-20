@@ -1,0 +1,7 @@
+{
+  "name": "sokinl-kit-engines",
+  "private": true,
+  "type": "module",
+  "description": "Playwright dùng chung cho engine đợt 2 (factory-skill, anatomy, anima, tinycharts) và bin/film.mjs. Chạy với Chrome hệ thống (channel chrome).",
+  "devDependencies": { "playwright": "1.66.1" }
+}

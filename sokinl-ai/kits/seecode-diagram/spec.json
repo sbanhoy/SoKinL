@@ -1,0 +1,8 @@
+{"type":"high-level","lang":"vi","eyebrow":"Sơ đồ luồng","title":"Một đơn hàng online đi qua những đâu","subtitle":"Sáu chặng từ lúc bấm mua tới lúc nhận hàng","legend":false,"motion":"loop","nodes":[
+ {"id":"mua","label":"Bạn bấm mua","kind":"external","row":0,"col":0},
+ {"id":"san","label":"Sàn nhận đơn","row":0,"col":1},
+ {"id":"kho","label":"Kho đóng gói","focal":true,"row":1,"col":1},
+ {"id":"vc","label":"Xe trung chuyển","row":1,"col":0},
+ {"id":"buucuc","label":"Bưu cục gần nhà","row":2,"col":0},
+ {"id":"giao","label":"Shipper giao tận tay","kind":"external","row":2,"col":1}],
+ "edges":[["mua","san"],["san","kho","","primary"],["kho","vc","","primary"],["vc","buucuc"],["buucuc","giao","","primary"]]}

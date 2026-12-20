@@ -1,0 +1,26 @@
+<!-- Bố cục dọc 540x960 (quay @2x = 1080x1920) và tiêu đề Việt. Pro 19/12/2026. -->
+<style>
+@font-face{font-family:ISVN;src:url('InstrumentSerifVN-Regular.ttf')}
+@font-face{font-family:ISVN;font-style:italic;src:url('InstrumentSerifVN-Italic.ttf')}
+html,body{background:#f2f2ef!important;overflow:hidden}
+.iso-page{padding:0!important;margin:0!important;max-width:none!important;width:540px}
+.iso-figure.rp{position:absolute;left:14px;top:236px;width:512px;margin:0!important}
+.iso-plate-pdf,.rp-hint,.iso-caption{display:none!important}
+.iso-plate-corner{font-size:12px!important}
+.rp-controls{font-size:12px!important}
+.iso-legend{display:none!important}
+.vn-cap{position:absolute;left:30px;right:30px;top:866px;font-family:ISVN;font-size:30px;line-height:1.18;color:#18181a;min-height:36px}
+.vn-cap:first-letter{text-transform:uppercase}
+.vn-top{position:absolute;left:30px;right:30px;top:62px;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;color:#18181a}
+.vn-e{font-size:12px;letter-spacing:2.6px;font-weight:600;color:#8c8c90}
+.vn-t{font-family:ISVN;font-size:60px;line-height:1;margin-top:8px;letter-spacing:-.5px}
+.vn-s{font-family:ISVN;font-style:italic;font-size:27px;color:#6c6c70;margin-top:2px}
+.vn-f{margin-top:12px;font:500 11.5px/1.5 ui-monospace,'SF Mono',Menlo,monospace;letter-spacing:1.2px;color:#8c8c90;text-transform:uppercase}
+</style>
+<div class="vn-top"><div class="vn-e">GIẢI PHẪU ĐỘNG CƠ TÊN LỬA</div><div class="vn-t">Raptor 2</div><div class="vn-s">đốt tầng toàn dòng, oxy lỏng và metan</div><div class="vn-f">300 bar · 230 tấn lực · 1.630 kg khô · oxy/metan 3,6</div></div>
+<div class="vn-cap" id="vn-cap"></div>
+<script>
+// dòng chú thích lớn chép theo readout của trang (cùng chữ, cùng lúc)
+(() => { const r = document.querySelector('[data-readout]'), c = document.getElementById('vn-cap')
+  const sync = () => { c.textContent = r.textContent }; sync(); new MutationObserver(sync).observe(r, { childList: true, characterData: true, subtree: true }) })()
+</script>

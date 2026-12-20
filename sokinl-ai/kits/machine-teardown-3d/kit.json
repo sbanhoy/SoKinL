@@ -3,7 +3,8 @@
   "name": "Bung máy cơ khí 3D",
   "license": "MIT",
   "upstream": "https://github.com/elvarofficial/teardown",
-  "localRepo": "work/2026-12-19-gem/skills-3d-hoa-hoc/teardown",
   "aspect": "9:16",
-  "bridge": "sokinl-ai/app/tools/html-skill-render.mjs"
+  "bridge": "scripts/render.sh",
+  "engine": "sokinl-ai/kits/_shared/engines",
+  "note": "Pipeline thật, Pro sửa 19/12/2026, anh Long cho phép"
 }

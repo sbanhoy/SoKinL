@@ -1,0 +1,116 @@
+{
+ "_note": "Việt hoá examples/stimulants-dat (Garinmckayl/anima, MIT). Pro 19/12/2026. Chỉ thay chữ hiện trên hình; aria-label và phần nguồn tiếng Anh bị ẩn, nguồn Việt ở layout-vi.html.",
+ "text": [
+  [
+   ">Fig 1<",
+   ">Hình 1<"
+  ],
+  [
+   ">DAT: cocaine vs amphetamine<",
+   ">DAT: cocaine và amphetamine<"
+  ],
+  [
+   ">extracellular dopamine: baseline<",
+   ">dopamine ngoài tế bào: mức nền<"
+  ],
+  [
+   "\"extracellular dopamine: \"",
+   "\"dopamine ngoài tế bào: \""
+  ],
+  [
+   "extracellular: \"baseline\"",
+   "extracellular: \"mức nền\""
+  ],
+  [
+   "extracellular: \"raised\"",
+   "extracellular: \"tăng\""
+  ],
+  [
+   "extracellular: \"raised (release-driven)\"",
+   "extracellular: \"tăng (bị đẩy ra)\""
+  ],
+  [
+   ">presynaptic<",
+   ">cúc tận cùng<"
+  ],
+  [
+   ">terminal<",
+   ">trước synapse<"
+  ],
+  [
+   ">synaptic vesicle<",
+   ">túi synapse<"
+  ],
+  [
+   ">(holds dopamine)<",
+   ">(chứa dopamine)<"
+  ],
+  [
+   ">synaptic cleft<",
+   ">khe synapse<"
+  ],
+  [
+   ">(schematic gap)<",
+   ">(vẽ minh hoạ)<"
+  ],
+  [
+   ">postsynaptic<",
+   ">tế bào<"
+  ],
+  [
+   ">cell<",
+   ">sau synapse<"
+  ],
+  [
+   ">plasma membrane<",
+   ">màng tế bào<"
+  ],
+  [
+   ">transporter (DAT)<",
+   ">bơm thu hồi (DAT)<"
+  ],
+  [
+   ">receptors<",
+   ">(thụ thể)<"
+  ],
+  [
+   ">NONE<",
+   ">KHÔNG THUỐC<"
+  ],
+  [
+   "\"DAT: reuptake in  ·  VMAT2: refills vesicles  ·  vesicular release\"",
+   "\"DAT: thu hồi vào  ·  VMAT2: nạp lại túi  ·  túi giải phóng\""
+  ],
+  [
+   "\"DAT: blocked by cocaine  ·  release unchanged  ·  dopamine lingers\"",
+   "\"DAT: bị cocaine chặn  ·  giải phóng như cũ  ·  dopamine ứ lại\""
+  ],
+  [
+   "\"DAT: carries amphetamine in, runs in reverse  ·  VMAT2: vesicles leak\"",
+   "\"DAT: kéo amphetamine vào, chạy ngược  ·  VMAT2: túi rò rỉ\""
+  ],
+  [
+   "\"No drug. Dopamine released from a vesicle diffuses across the cleft, reaches receptors, and is cleared mainly by DAT carrying it back into the terminal, where VMAT2 can repackage it into vesicles.\"",
+   "\"Không thuốc: dopamine từ túi đi qua khe, chạm thụ thể, rồi được DAT thu hồi về để VMAT2 nạp lại vào túi.\""
+  ],
+  [
+   "\"Cocaine binds DAT and blocks reuptake. Vesicular release carries on as before, but released dopamine is no longer cleared by DAT, so it lingers in the cleft and spreads.\"",
+   "\"Cocaine bám vào DAT và chặn thu hồi: túi vẫn giải phóng như cũ, nhưng dopamine không được dọn nên ứ lại trong khe.\""
+  ],
+  [
+   "\"Amphetamine is a DAT substrate: it is carried into the terminal and disrupts vesicular storage through VMAT2, so dopamine builds up in the cytosol. DAT then runs in reverse and moves that dopamine out into the cleft (efflux) without a vesicle fusing. TAAR1 signalling also contributes (not drawn).\"",
+   "\"Amphetamine được DAT kéo vào, phá kho dự trữ qua VMAT2; DAT chạy ngược và đẩy dopamine ra khe mà không cần túi.\""
+  ],
+  [
+   "<html lang=\"en\">",
+   "<html lang=\"vi\">"
+  ]
+ ],
+ "left": [
+  ">presynaptic<",
+  ">synaptic cleft<",
+  ">NONE<",
+  "\"No drug.",
+  "lingers\""
+ ]
+}

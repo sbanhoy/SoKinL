@@ -1,0 +1,19 @@
+{
+ "_note": "tinycharts-video: chữ trên hình đã Việt hoá trong chart.js; tệp này chỉ chèn bố cục dọc và kiểm còn sót chữ Anh.",
+ "text": [
+  [
+   "<html lang=\"en\">",
+   "<html lang=\"vi\">"
+  ],
+  [
+   "text-anchor=\"middle\">now</text>",
+   "text-anchor=\"middle\">đây</text>"
+  ]
+ ],
+ "left": [
+  "'the hopper'",
+  "The sorting line",
+  "WHAT THE GUARDS READ",
+  "text-anchor=\"middle\">now</text>"
+ ]
+}

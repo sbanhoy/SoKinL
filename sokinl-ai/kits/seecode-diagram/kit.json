@@ -3,7 +3,8 @@
   "name": "Sơ đồ động SeeCode",
   "license": "MIT",
   "upstream": "https://github.com/Aryanutkarsh/SeeCode",
-  "localRepo": "work/2026-12-19-gem/skills-3d-hoa-hoc/seecode",
   "aspect": "9:16",
-  "bridge": "sokinl-ai/app/tools/html-skill-render.mjs"
+  "bridge": "scripts/render.sh",
+  "engine": "sokinl-ai/kits/_shared/engines",
+  "note": "Pipeline thật, Pro sửa 19/12/2026, anh Long cho phép"
 }

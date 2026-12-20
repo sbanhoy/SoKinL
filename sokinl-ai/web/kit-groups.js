@@ -1,8 +1,8 @@
-/* kit-groups.js — C13-C: gộp 41 kiểu dựng thành 10 VIỆC ở tầng trình bày.
+/* kit-groups.js — C13-C: gộp 48 kiểu dựng thành 11 VIỆC ở tầng trình bày (20/12/2026 thêm nhóm "Mô phỏng 3D & cơ chế").
    Nạp TRƯỚC studio-next.js. Không đụng mã kit, không đổi id: đây chỉ là bảng nhóm để
    trang chủ bày 10 thẻ việc thay vì 41 kỹ thuật dựng.
    Kit đầu danh sách = kiểu MẶC ĐỊNH của nhóm (mở khi bấm thẻ).
-   Nhóm "lab" (Thử nghiệm) không tính vào 10 thẻ, chỉ nằm trong khối #labKits. */
+   Nhóm "lab" (Thử nghiệm) không tính vào 11 thẻ, chỉ nằm trong khối #labKits. */
 (function () {
   "use strict";
 
@@ -12,7 +12,9 @@
     { key: "explain", name: "Giải thích ngắn", when: "trả lời một câu hỏi trong 30–60 giây",
       members: ["option-compare", "tech", "myth-busting", "life-problem", "cinematic-explain"] },
     { key: "lecture", name: "Bài giảng & sơ đồ", when: "dạy một ý bằng hình vẽ dần",
-      members: ["animated-lecture", "whiteboard-draw", "system-decode", "niche-explainer", "math-formula", "science-paper", "explainer", "big-canvas"] },
+      members: ["animated-lecture", "whiteboard-draw", "system-decode", "niche-explainer", "math-formula", "science-paper", "explainer", "big-canvas", "seecode-diagram", "tinycharts-video"] },
+    { key: "sim3d", name: "Mô phỏng 3D & cơ chế", when: "máy móc, nhà máy, vật thể kỹ thuật, cơ chế khoa học bằng hình 3D",
+      members: ["factory-sim-3d", "machine-sim-3d", "machine-teardown-3d", "anatomy-3d", "anima-science"] },
     { key: "learn", name: "Dạy & học", when: "tiếng Anh, sách, lộ trình, truyện cho bé, món ăn",
       members: ["english-learning", "english-listening", "book-summary", "learning-path", "kids-story", "food-recipe"] },
     { key: "story", name: "Kể chuyện bằng ảnh", when: "có bộ ảnh thật, muốn kể thành bản tin/phim ngắn",

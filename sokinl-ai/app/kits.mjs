@@ -2452,22 +2452,23 @@ export const KITS = {
     "3–6 phương trình vật lý và 1 chỉ số chính (thrust, torque, RPM, flow)",
     "1 kịch bản hỏng có tính toán (breakIt)"
   ],
-  "outputLength": "10–30 s",
+  "outputLength": "28 s (mẫu)",
   "steps": [
     {
       "id": "check",
-      "label": "Kiểm tra công cụ render (Chrome/FFmpeg/ổ đĩa >= 4 GiB/render-lock)",
-      "cmd": "node sokinl-ai/app/tools/html-skill-render.mjs --check"
+      "label": "Kiểm tra công cụ (Chrome, FFmpeg, node_modules engine, ổ đĩa >= 4 GiB, khoá render)",
+      "cmd": "bash scripts/kit.sh check"
     },
     {
       "id": "render",
-      "label": "Xuất video dọc 9:16 từ trang mô phỏng HTML",
-      "cmd": "node sokinl-ai/app/tools/html-skill-render.mjs --html scene.html --out out/master-9x16.mp4 --duration 12"
+      "label": "Quay cảnh mô phỏng 3D machine-skill (film mode) 1080x1920 + tiếng máy tổng hợp",
+      "cmd": "bash scripts/render.sh && bash scripts/kit.sh qc"
     },
     {
       "id": "qc",
       "label": "QC cứng (1080×1920, -14 LUFS, motionEnergy)",
-      "cmd": "node tools/kit-gate/qc-kit.mjs out/master-9x16.mp4 --kit machine-sim-3d --expect-sec 28"
+      "cmd": "bash scripts/kit.sh qc",
+      condition: (files) => files.has("out/master-9x16.mp4")
     }
   ],
   "quickActions": [
@@ -2476,6 +2477,7 @@ export const KITS = {
     "qc"
   ],
   "notes": [
+    "Pipeline thật trong kit (scripts/render.sh, engine ở kits/_shared/engines). Pro sửa 19/12/2026, anh Long cho phép.",
     "Nguồn MIT: https://github.com/AirsupHQ/machine-skill (giữ nguyên attribution MIT).",
     "Mọi số liệu trên màn hình phải do solver tính toán và đối chiếu ±20% với số công khai.",
     "Cắt lớp phải là solid section caps; không dùng mặt rỗng."
@@ -2514,22 +2516,23 @@ export const KITS = {
     "1 biến điều khiển chính (góc trục khuỷu, hành trình, tốc độ gió)",
     "3–5 cụm con để isolate/cutaway và timeline.json cho SFX"
   ],
-  "outputLength": "10–30 s",
+  "outputLength": "26 s (mẫu)",
   "steps": [
     {
       "id": "check",
-      "label": "Kiểm tra công cụ render (Chrome/FFmpeg/ổ đĩa >= 4 GiB/render-lock)",
-      "cmd": "node sokinl-ai/app/tools/html-skill-render.mjs --check"
+      "label": "Kiểm tra công cụ (Chrome, FFmpeg, node_modules engine, ổ đĩa >= 4 GiB, khoá render)",
+      "cmd": "bash scripts/kit.sh check"
     },
     {
       "id": "render",
-      "label": "Xuất video dọc 9:16 từ cảnh bóc tách HTML",
-      "cmd": "node sokinl-ai/app/tools/html-skill-render.mjs --html scene.html --out out/master-9x16.mp4 --duration 12"
+      "label": "Dựng sim teardown, sinh SFX CC0, quay 1080x1920, phủ tiêu đề",
+      "cmd": "bash scripts/render.sh && bash scripts/kit.sh qc"
     },
     {
       "id": "qc",
       "label": "QC cứng (1080×1920, -14 LUFS, motionEnergy)",
-      "cmd": "node tools/kit-gate/qc-kit.mjs out/master-9x16.mp4 --kit machine-teardown-3d --expect-sec 26"
+      "cmd": "bash scripts/kit.sh qc",
+      condition: (files) => files.has("out/master-9x16.mp4")
     }
   ],
   "quickActions": [
@@ -2538,6 +2541,7 @@ export const KITS = {
     "qc"
   ],
   "notes": [
+    "Pipeline thật trong kit (scripts/render.sh, engine ở kits/_shared/engines). Pro sửa 19/12/2026, anh Long cho phép.",
     "Nguồn MIT: https://github.com/elvarofficial/teardown (SFX Python stdlib, CC0 samples).",
     "Một nguồn dữ liệu toán học lái đồng thời hình học 3D, đồng hồ telemetry và âm thanh.",
     "Không dùng chung với kit app-teardown (ảnh packshot CSS 3D)."
@@ -2576,22 +2580,23 @@ export const KITS = {
     "JSON spec ngắn (≤ 9 node, ≤ 12 cạnh, 1–2 focal node)",
     "chế độ chuyển động (reveal, trace, step, loop)"
   ],
-  "outputLength": "10–25 s",
+  "outputLength": "16 s (mẫu, DURATION đổi được)",
   "steps": [
     {
       "id": "check",
-      "label": "Kiểm tra công cụ render (Chrome/FFmpeg/ổ đĩa >= 4 GiB/render-lock)",
-      "cmd": "node sokinl-ai/app/tools/html-skill-render.mjs --check"
+      "label": "Kiểm tra công cụ (Chrome, FFmpeg, node_modules engine, ổ đĩa >= 4 GiB, khoá render)",
+      "cmd": "bash scripts/kit.sh check"
     },
     {
       "id": "render",
-      "label": "Xuất video dọc 9:16 từ HTML sơ đồ SeeCode",
-      "cmd": "node sokinl-ai/app/tools/html-skill-render.mjs --html scene.html --out out/master-9x16.mp4 --duration 12"
+      "label": "spec.json qua SeeCode xuất mp4, đặt khung dọc + tiêu đề + nền âm",
+      "cmd": "bash scripts/render.sh && bash scripts/kit.sh qc"
     },
     {
       "id": "qc",
       "label": "QC cứng (1080×1920, -14 LUFS, motionEnergy)",
-      "cmd": "node tools/kit-gate/qc-kit.mjs out/master-9x16.mp4 --kit seecode-diagram --expect-sec 16"
+      "cmd": "bash scripts/kit.sh qc",
+      condition: (files) => files.has("out/master-9x16.mp4")
     }
   ],
   "quickActions": [
@@ -2600,6 +2605,7 @@ export const KITS = {
     "qc"
   ],
   "notes": [
+    "Pipeline thật trong kit (scripts/render.sh, engine ở kits/_shared/engines). Pro sửa 19/12/2026, anh Long cho phép.",
     "Nguồn MIT: https://github.com/Aryanutkarsh/SeeCode (CLI v0.6.5 không cần dependency ngoài).",
     "Giữ ngân sách ≤ 9 node và ≤ 12 cạnh để chữ đọc rõ trên màn hình dọc 9:16.",
     "Cấm trộn với big-canvas (mind map vẽ tay) hay explainer (giấy bút quy trình chung)."
@@ -2632,22 +2638,23 @@ export const KITS = {
     "tên sản phẩm, sản lượng mục tiêu (perDay/perHour) và số ca",
     "6–10 trạm công đoạn (ct, buffer, mtbf/mttr, yield)"
   ],
-  "outputLength": "10–30 s",
+  "outputLength": "25 s (mẫu)",
   "steps": [
     {
       "id": "check",
-      "label": "Kiểm tra công cụ render (Chrome/FFmpeg/ổ đĩa >= 4 GiB/render-lock)",
-      "cmd": "node sokinl-ai/app/tools/html-skill-render.mjs --check"
+      "label": "Kiểm tra công cụ (Chrome, FFmpeg, node_modules engine, ổ đĩa >= 4 GiB, khoá render)",
+      "cmd": "bash scripts/kit.sh check"
     },
     {
       "id": "render",
-      "label": "Xuất video dọc 9:16 từ trang mô phỏng nhà máy HTML",
-      "cmd": "node sokinl-ai/app/tools/html-skill-render.mjs --html scene.html --out out/master-9x16.mp4 --duration 10"
+      "label": "Dựng trang mô phỏng DES từ spec.js (factory-skill), quay film mode 1080x1920 + tiếng xưởng tổng hợp",
+      "cmd": "bash scripts/render.sh && bash scripts/kit.sh qc"
     },
     {
       "id": "qc",
       "label": "QC cứng (1080×1920, -14 LUFS, motionEnergy)",
-      "cmd": "node tools/kit-gate/qc-kit.mjs out/master-9x16.mp4 --kit factory-sim-3d --expect-sec 10"
+      "cmd": "bash scripts/kit.sh qc",
+      condition: (files) => files.has("out/master-9x16.mp4")
     }
   ],
   "quickActions": [
@@ -2656,6 +2663,7 @@ export const KITS = {
     "qc"
   ],
   "notes": [
+    "Pipeline thật trong kit (spec.js, hud-vi.js, scripts/render.sh; engine ở kits/_shared/engines/factory-skill). Pro sửa 19/12/2026, anh Long cho phép.",
     "Nguồn MIT: https://github.com/AirsupHQ/factory-skill (giữ attribution MIT).",
     "Mọi số throughput, WIP, utilization và bottleneck phải xuất phát từ bộ mô phỏng DES thật."
   ]
@@ -2692,22 +2700,23 @@ export const KITS = {
     "khái niệm cần giải thích và 1 vật thể vật lý ẩn dụ 1–1",
     "danh sách bộ phận + chỉ số readout trực tiếp"
   ],
-  "outputLength": "10–30 s",
+  "outputLength": "30 s (mẫu)",
   "steps": [
     {
       "id": "check",
-      "label": "Kiểm tra công cụ render (Chrome/FFmpeg/ổ đĩa >= 4 GiB/render-lock)",
-      "cmd": "node sokinl-ai/app/tools/html-skill-render.mjs --check"
+      "label": "Kiểm tra công cụ (Chrome, FFmpeg, node_modules engine, ổ đĩa >= 4 GiB, khoá render)",
+      "cmd": "bash scripts/kit.sh check"
     },
     {
       "id": "render",
-      "label": "Xuất video dọc 9:16 từ trang SVG/HTML isometric",
-      "cmd": "node sokinl-ai/app/tools/html-skill-render.mjs --html scene.html --out out/master-9x16.mp4 --duration 10"
+      "label": "Việt hoá trang raptor-engine (anatomy, SVG isometric + lửa WebGL), quay tour bung/đánh lửa 1080x1920 + tiếng tổng hợp",
+      "cmd": "bash scripts/render.sh && bash scripts/kit.sh qc"
     },
     {
       "id": "qc",
       "label": "QC cứng (1080×1920, -14 LUFS, motionEnergy)",
-      "cmd": "node tools/kit-gate/qc-kit.mjs out/master-9x16.mp4 --kit anatomy-3d --expect-sec 10"
+      "cmd": "bash scripts/kit.sh qc",
+      condition: (files) => files.has("out/master-9x16.mp4")
     }
   ],
   "quickActions": [
@@ -2716,6 +2725,7 @@ export const KITS = {
     "qc"
   ],
   "notes": [
+    "Pipeline thật trong kit (vi.json, layout-vi.html, scripts/render.sh; engine ở kits/_shared/engines/anatomy, quay bằng bin/film.mjs). Pro sửa 19/12/2026, anh Long cho phép.",
     "Nguồn MIT: https://github.com/wheresryan22/anatomy (giữ attribution MIT).",
     "Chuyên về vật thể kỹ thuật/phần cứng/thuật toán; sinh học dùng kit anima-science."
   ]
@@ -2747,22 +2757,23 @@ export const KITS = {
     "cơ chế sinh học/tế bào/dược lý cần giải thích + nguồn trích dẫn số liệu",
     "ghi chú giáo dục, không thay thế tư vấn y tế"
   ],
-  "outputLength": "10–30 s",
+  "outputLength": "24 s (mẫu)",
   "steps": [
     {
       "id": "check",
-      "label": "Kiểm tra công cụ render (Chrome/FFmpeg/ổ đĩa >= 4 GiB/render-lock)",
-      "cmd": "node sokinl-ai/app/tools/html-skill-render.mjs --check"
+      "label": "Kiểm tra công cụ (Chrome, FFmpeg, node_modules engine, ổ đĩa >= 4 GiB, khoá render)",
+      "cmd": "bash scripts/kit.sh check"
     },
     {
       "id": "render",
-      "label": "Xuất video dọc 9:16 từ trang HTML/SVG sinh học",
-      "cmd": "node sokinl-ai/app/tools/html-skill-render.mjs --html scene.html --out out/master-9x16.mp4 --duration 10"
+      "label": "Việt hoá trang stimulants-dat (anima, khớp thần kinh isometric), quay 3 trạng thái 1080x1920 + nền âm tổng hợp",
+      "cmd": "bash scripts/render.sh && bash scripts/kit.sh qc"
     },
     {
       "id": "qc",
       "label": "QC cứng (1080×1920, -14 LUFS, motionEnergy)",
-      "cmd": "node tools/kit-gate/qc-kit.mjs out/master-9x16.mp4 --kit anima-science --expect-sec 10"
+      "cmd": "bash scripts/kit.sh qc",
+      condition: (files) => files.has("out/master-9x16.mp4")
     }
   ],
   "quickActions": [
@@ -2771,6 +2782,7 @@ export const KITS = {
     "qc"
   ],
   "notes": [
+    "Pipeline thật trong kit (vi.json, layout-vi.html, scripts/render.sh; engine ở kits/_shared/engines/anima, quay bằng bin/film.mjs). Pro sửa 19/12/2026, anh Long cho phép.",
     "Nguồn MIT: https://github.com/Garinmckayl/anima (dữ liệu protein từ RCSB PDB khi dùng).",
     "Bắt buộc kèm ghi chú 'Nội dung giáo dục, không phải lời khuyên y tế'."
   ]
@@ -2803,22 +2815,23 @@ export const KITS = {
     "loại sơ đồ (1 trong 28 mẫu: flowchart, timeline, kanban, sankey, decision-tree...)",
     "danh sách trạng thái, tối đa 4 sự kiện và điều kiện chặn (guard)"
   ],
-  "outputLength": "10–30 s",
+  "outputLength": "22 s (mẫu)",
   "steps": [
     {
       "id": "check",
-      "label": "Kiểm tra công cụ render (Chrome/FFmpeg/ổ đĩa >= 4 GiB/render-lock)",
-      "cmd": "node sokinl-ai/app/tools/html-skill-render.mjs --check"
+      "label": "Kiểm tra công cụ (Chrome, FFmpeg, node_modules engine, ổ đĩa >= 4 GiB, khoá render)",
+      "cmd": "bash scripts/kit.sh check"
     },
     {
       "id": "render",
-      "label": "Xuất video dọc 9:16 từ trang statechart HTML",
-      "cmd": "node sokinl-ai/app/tools/html-skill-render.mjs --html scene.html --out out/master-9x16.mp4 --duration 10"
+      "label": "Dựng sheet từ chart.js (tinycharts, bản Việt hoá flow-machine), bấm Play all, quay 1080x1920 + nền âm tổng hợp",
+      "cmd": "bash scripts/render.sh && bash scripts/kit.sh qc"
     },
     {
       "id": "qc",
       "label": "QC cứng (1080×1920, -14 LUFS, motionEnergy)",
-      "cmd": "node tools/kit-gate/qc-kit.mjs out/master-9x16.mp4 --kit tinycharts-video --expect-sec 10"
+      "cmd": "bash scripts/kit.sh qc",
+      condition: (files) => files.has("out/master-9x16.mp4")
     }
   ],
   "quickActions": [
@@ -2827,6 +2840,7 @@ export const KITS = {
     "qc"
   ],
   "notes": [
+    "Pipeline thật trong kit (chart.js, layout-vi.html, scripts/render.sh; engine ở kits/_shared/engines/tinycharts). Pro sửa 19/12/2026, anh Long cho phép.",
     "GIẤY PHÉP POLYFORM NONCOMMERCIAL 1.0.0: CHỈ DÙNG PHI THƯƠNG MẠI (theo chỉ đạo anh Long 19/12/2026).",
     "Nguồn: https://github.com/tunglt1810/tinycharts · bản gốc: https://april-zhu.com/tinycharts.",
     "Giữ nguyên thông báo bản quyền gốc trên mọi bản phân phối; không trộn vào nhánh bán hàng."

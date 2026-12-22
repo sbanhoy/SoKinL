@@ -42,6 +42,7 @@ Nguồn ghi dạng «tháng ngày @giây». Kiểu chữ **tách rời** hiệu 
 | 31 | `wide-vermilion` | Archivo mảnh + bè đậm đỏ son, bề rộng chữ nở lúc vào | look `son`, anh chốt 22/12 |
 | 32 | `emerald-serif` | Fraunces nghiêng mảnh + đậm xanh ngọc, nét dày dần | look `ngoc`, anh chốt 22/12 |
 | 33 | `tall-ink` | Big Shoulders cao hẹp, bật từng chữ, chấm đỏ | look `muc`, anh chốt 22/12 |
+| 34 | `rose-italic` | Playfair nghiêng, từ chính đậm màu hồng mận | Diamond Sky v3, anh ưng qua video v3b 22/12 |
 
 ## Dùng
 ```bash
@@ -78,3 +79,6 @@ Luật rút ra: nở chữ bằng trục font, không kéo méo · chữ dẫn l
 ## Giới hạn
 - Chữ vẽ riêng trong cảnh (biển hiệu, dòng giao diện, trang giấy) không đổi theo `kieu`: chỉ tiêu đề và cụm chữ chính đổi.
 - Helvetica Neue là font của macOS: chỉ gọi tên, không chép file.
+
+## Đổi màu, giữ kiểu (22/12)
+`<ChuKieu kieu="wide-vermilion" mau="dong" … />`: `mau` thay màu từ chính bằng bất kỳ ruột chữ nào (`dong`, `son`, `luc`, `lamsau`, `hongdat`…), font và chuyển động giữ nguyên. Nền sáng dùng màu sâu (`lamsau`, `hongdat`); `thep` chỉ hợp nền tối.

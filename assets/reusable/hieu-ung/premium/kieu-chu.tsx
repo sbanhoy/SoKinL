@@ -13,7 +13,7 @@ export type Nen = "sang" | "toi";
 export const nenTheoMau = (mau: string): Nen => { const h = /^#([0-9a-f]{6})$/i.exec(mau); if (!h) return "sang"; const n = parseInt(h[1], 16); return 0.3 * (n >> 16) + 0.59 * ((n >> 8) & 255) + 0.11 * (n & 255) > 150 ? "toi" : "sang"; };
 type Ho = "sans" | "serif" | "nghieng" | "be" | "fraunces" | "cao"; // Archivo (trục bề rộng) · Fraunces · Big Shoulders cao hẹp · Helvetica Neue · serif đứng hẹp · serif nghiêng
 type Vao = "bay" | "quet" | "bung" | "choang" | "truot" | "xoay";
-type Ruot = "trang" | "trung" | "mucquet" | "thep" | "oaihuong" | "man" | "ngoc" | "dong" | "khoi" | "bac" | "neon" | "vang3d" | "xamtim" | "hong" | "donvien" | "son" | "luc" | "cham";
+export type Ruot = "trang" | "trung" | "mucquet" | "thep" | "oaihuong" | "man" | "ngoc" | "dong" | "khoi" | "bac" | "neon" | "vang3d" | "xamtim" | "hong" | "donvien" | "son" | "luc" | "cham" | "hongdat" | "lamsau";
 type D = { s: string; ho: Ho; w?: number; /** trục font chạy từ a tới b lúc vào: bề rộng với "be", độ đậm với "fraunces", "cao" */ truc?: [number, number]; ng?: boolean; hoa?: boolean; co: number; x?: number; keo?: number; ruot?: Ruot; vao?: Vao; tre?: number; gach?: boolean; check?: boolean; phai?: boolean };
 type Khung = { dong: D[]; phoi?: string; goc?: string; rieng?: "vien" | "kinh" | "tungtu" | "timkiem" };
 
@@ -26,6 +26,8 @@ const DAI: Partial<Record<Ruot, string>> = {
   dong: "#54300f,#c07f33 18%,#ffe3ad 30%,#96571d 44%,#5f3510 60%,#dca052 78%,#54300f",
   son: "#8F1A10,#C9301C 20%,#FFB79A 32%,#C9301C 44%,#8F1A10 62%,#D8452C 80%,#8F1A10",
   luc: "#083F3A,#0E7268 20%,#A9EFDC 32%,#0E7268 44%,#083F3A 62%,#16877A 80%,#083F3A",
+  hongdat: "#5A1626,#8E2F42 22%,#D98C92 33%,#8E2F42 44%,#5A1626 62%,#A34456 80%,#5A1626",
+  lamsau: "#0E2440,#1F4C78 22%,#7FB2DC 33%,#1F4C78 44%,#0E2440 62%,#2E6696 80%,#0E2440",
   xamtim: "#44566b,#7f93a8 22%,#5a6b86 42%,#8a78c4 64%,#5b46a0 84%,#44566b",
   hong: "#7a1f86,#d25ad0 20%,#ffd3f6 32%,#a637ac 46%,#6a1a80 62%,#e27ade 80%,#7a1f86",
   donvien: "#3b2110,#6d4022 30%,#4a2913 55%,#8a5530 78%,#3b2110",
@@ -237,17 +239,19 @@ export const KIEU: Record<string, { nguon: string; tao: Tao }> = {
   "wide-vermilion": { nguon: "anh Long chốt 22/12, palm-carry son", tao: hai({ ho: "be", w: 190, k: 0.72 }, { ho: "be", w: 860, truc: [62, 125], k: 0.94, keo: -0.02, ruot: "son", tre: 4 }) },
   "emerald-serif": { nguon: "anh Long chốt 22/12, palm-carry ngoc", tao: hai({ ho: "fraunces", w: 300, ng: true, k: 0.8 }, { ho: "fraunces", truc: [100, 900], k: 1.08, keo: -0.1, ruot: "luc", tre: 4 }) },
   "tall-ink": { nguon: "anh Long chốt 22/12, palm-carry muc", tao: hai({ ho: "cao", w: 190, hoa: true, k: 0.72 }, { ho: "cao", truc: [100, 900], hoa: true, k: 1.24, keo: 0.02, ruot: "cham", tre: 4 }) },
+  "rose-italic": { nguon: "Diamond Sky v3, phòng ngủ hồng", tao: hai({ ho: "nghieng", w: 400, k: 0.66 }, { ho: "nghieng", w: 700, k: 1.1, keo: -0.1, x: 20, ruot: "hongdat", tre: 4 }) },
 };
 export const TEN_KIEU = Object.keys(KIEU);
 /** null = giữ chữ mặc định của hiệu ứng */
 export const KieuChuCtx = createContext<string | null>(null);
 
 /** Khối chữ theo kiểu, không tự đặt vị trí. co = cỡ của từ chính ở kiểu cơ bản; rong = bề ngang tối đa. */
-export const ChuKieu: React.FC<{ kieu: string; dan?: string; chot: string; co: number; bd: number; kt?: number; nen?: Nen; rong?: number; cao?: number }> = ({ kieu, dan = "", chot, co, bd, kt = 1e6, nen = "sang", rong = 900, cao = 1e6 }) => {
+export const ChuKieu: React.FC<{ kieu: string; dan?: string; chot: string; co: number; bd: number; kt?: number; nen?: Nen; rong?: number; cao?: number; /** đổi màu từ chính, giữ nguyên font và chuyển động */ mau?: Ruot }> = ({ kieu, dan = "", chot, co, bd, kt = 1e6, nen = "sang", rong = 900, cao = 1e6, mau }) => {
   const f = useCurrentFrame();
   const K = KIEU[kieu];
   if (!K) throw new Error(`Không có kiểu chữ «${kieu}». Có: ${TEN_KIEU.join(", ")}`);
-  const k = K.tao(dan, chot, co);
+  const goc = K.tao(dan, chot, co);
+  const k = mau ? { ...goc, dong: goc.dong.map((d, i, a) => (i === a.length - 1 ? { ...d, ruot: mau } : d)) } : goc;
   const to = 1 + 0.0007 * Math.max(0, f - bd);
   if (k.rieng) {
     const cau = [dan, chot].filter(Boolean).join(" ").length;

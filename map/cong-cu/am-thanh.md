@@ -31,7 +31,7 @@ Tất cả chạy local, không tốn phí.
 - Lệch tiếng-hình dưới 40 ms. Giữ ngừng 120–300 ms giữa câu.
 - Anh PHẢI nghe bản cuối (Claude không nghe được âm thanh).
 
-## ace-step (ĐÃ XOÁ 26/11, anh duyệt; tải lại bằng `tools/hf-fetch-ace-step.sh`)
+## ace-step (ĐÃ XOÁ 22/12/2026, anh duyệt; tải lại bằng `tools/hf-fetch-ace-step.sh`)
 - Đường dẫn: `$WS/ace-step-local` (~10 GB, nằm ngoài git).
 - Là model sáng tác BÀI HÁT AI có lời. Chỉ dự án thử `work/framejam-slopcore` gọi tới.
 - Kênh dùng `music-lib/`, nên đề xuất xoá (cần lại thì tải khoảng 8 GB). Xoá là R3: chỉ khi anh xác nhận, từng lệnh.

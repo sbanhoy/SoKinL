@@ -35,7 +35,7 @@ Luật chung: chỉ ghi vào `write_scope` của task. Ghi thư mục nào thì 
 | `_archive/` | Tàn dư: `kits-superseded`, `launchagents-p15-20261124`, `run-ledger-20261124.csv`… | Quản lý | Chỉ thêm, không xoá |
 | `.studio/` | `jobs/`, `route-log.jsonl`, `gflow-profiles/` (phiên đăng nhập) | Studio | Không |
 | `tmp/` | Gitignore. Có `chrome-userloop` (phiên đăng nhập ca YouTube) | Script | Cache thì được. `chrome-userloop` thì không |
-| `ace-step-local/` | Model nhạc AI, ~10 GB. Chỉ `work/framejam-slopcore` gọi | Không ai | Đề xuất xoá, chờ anh xác nhận |
+| `ace-step-local/` | Model nhạc AI, ~11 GB | Không ai | ĐÃ XOÁ 22/12/2026 (anh duyệt); cần lại: `tools/ace-step-install.sh` |
 | Project lẻ ở gốc | Còn `truyen-so-canh-cua-*`, `footage-bum-danh-van-9x16`, `du-an-01` (fixture test `tools/auto-edit`) | Không ai | 09/12 anh duyệt đưa vào Thùng rác 15 thư mục chưa sửa từ 02/12 (`truyen-be-so`, `ke-*`, `chip-3nm*`, `studio-groups`, `ref`, `reelcrew-ref`, `footage-in`, `danh-gia-du-an-vinhomes-grand`…) |
 | Rác gốc | `dsh-ask-*.txt`, `loudnorm_*`, `_tmp_v2-*.json`, `Creater/`, `releases/` | — | Dọn xong 09/12. Thấy lại thì dọn (R1) |
 

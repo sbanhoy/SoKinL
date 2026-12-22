@@ -1,6 +1,6 @@
 ---
 loai: du-lieu
-cap_nhat: 2026-12-08
+cap_nhat: 2026-12-22
 nguon: kế hoạch SoKinL v3 §7, ~/cleanup-2026-11-25.log, ~/claude-bridge/don-o-2511.sh, báo cáo đo ổ 24/11, df 25/11; đối chiếu 08/12: tools/disk-clean/disk-clean.sh + apply.mjs vẫn chặn vùng cấm skills/minimal-talking-head (cấm xoá)
 chu_so_huu: claude-chi-huy
 ---
@@ -19,6 +19,7 @@ chu_so_huu: claude-chi-huy
 | 26/11 16:48 | 31 GiB | Xoá `ace-step-local` 10,5 GB (anh duyệt). Cache Brave/Zalo/CamScanner/Gemini bỏ vì app đang mở. Log `~/cleanup-2026-11-26.log` |
 | 26/11 19:30 | 22 GiB | Tụt ~8 GiB trong 1h, không có render. Nghi vấn mạnh (chưa chứng minh): macOS tự tải bản cập nhật (`AutomaticDownload=1`, quét nền 19:26, thành công 19:52; có sẵn 26.7.3 ~3 GB và 27.2.1 ~11 GB; Preboot 15 GB, `/System/Volumes/Update/mnt1` đổi 18:25). Thêm snapshot TM cục bộ 17:24 giữ dữ liệu bị ghi đè |
 | 26/11 19:53 | 23 GiB | Đã đứng, không tụt tiếp. `$WS` 34 GB (kits 6,3 · skills 6,1 · .agents 5,3 · work 3,2), `~/Library/Application Support` 23 GB, `~/Library/Caches` 4,2 GB |
+| 22/12 07:34 | 19,4 GiB (91%) | Từ 3,5 GiB. Xoá 4 mục anh duyệt, xem mục 22/12 cuối trang. Log `~/cleanup-2026-12-22.log` |
 
 Mục tiêu ≥40 GB trống. Chưa đạt. Lô B và lô C (xem dưới) chưa làm xong.
 
@@ -35,7 +36,7 @@ Mục tiêu ≥40 GB trống. Chưa đạt. Lô B và lô C (xem dưới) chưa 
 - Zalo media: chỉ dọn trong app Zalo, mục Cài đặt > Lưu trữ. Không `rm` tay. Không đụng `Database`. Dung lượng ghi trước đây ~10,6 GB: chưa xác minh; kế hoạch §7.2 đặt mục tiêu dọn khoảng 3 GB.
 - Adobe CC/Photoshop (~3,5 GB): anh gỡ bằng Adobe Uninstaller.
 - macOS 26.7.3 đã tải sẵn: cài xong thu 0–3 GB, có thể hơn (kế hoạch §7.2), máy khởi động lại. Anh bấm, em kiểm `launchctl list` và cổng 4317 sau đó.
-- `ace-step-local`: ĐÃ XOÁ 26/11 (anh duyệt). Cần lại thì `tools/hf-fetch-ace-step.sh` (~8 GB).
+- `ace-step-local`: ĐÃ XOÁ 26/11, cài lại 15/12 (FAIL weights), XOÁ LẠI 22/12 (anh duyệt). Cần lại thì `tools/hf-fetch-ace-step.sh` (~8 GB).
 - Lô B (R2): model faster-whisper trùng, `pnpm store prune`, review framejam đã đóng, history hyperframes cũ hơn 7 ngày, brew trùng. Chưa làm.
 - Hypit WhisperX (cổng 8765), python 3.9 và 3.11 site-packages: chưa xác minh ai dùng, giữ.
 
@@ -81,3 +82,9 @@ Xem [[cau-truc-ws]] để biết mục nào xoá được.
 - Anh duyệt nhóm A (`.agents/runs/disk-dryrun-0812/de-xuat.md`): DSH `disk-apply-a-0812` xoá 4 `remotion/node_modules` cũ + tmp, ~4,4 GB, verify 3/3.
 - `~/Library/Logs/sokinl/claude-rc.log` (cầu Remote Control, launchd ghi O_APPEND) phình ~1 GB/ngày; cắt tay 09/12. Job `com.sokinl.rc-log-trim` (`~/claude-bridge/rc/rc-log-trim.sh`) mỗi giờ cắt khi > 50 MB, giữ 2 MB cuối; sổ `~/Library/Logs/sokinl/rc-log-trim.log`.
 - 14/12/2026: đã đẩy 2 thư mục minimal 01/12 (`long-ghep`, `nang-cao`, 19,5 GB) lên Drive tài khoản longkin93, thư mục backup của `tools/gdrive/backup-client.mjs`, tên `work-0112-1214__*.tar.part-*` (19 phần, đã đối md5/sha256 và tải lại kiểm). Media > 1 MB ở máy đã gỡ (long-ghep 10,5 → 0,1 GB; nang-cao 7,6 → 0,14 GB; 74 771 khung hình jpg/png ≤ 1 MB xoá thêm theo lệnh anh 14/12). Khôi phục theo `_DRIVE-MANIFEST.json` trong từng thư mục: `cat` các phần theo thứ tự `| tar -xf - -C work`.
+
+## 22/12/2026: dọn 4 mục (anh Long duyệt trong chat)
+- Đã xoá: `ace-step-local` (11 GB, cài 15/12 FAIL weights) · `out/frames` của 3 video Studio đã có master (1,8 GB) · `/private/tmp/dot2-tach` (1,4 GB) · 137 bản sao Chrome cũ (thu thật ~1,6 GB).
+- `du /private/var/folders` báo 200+ GB là số ảo: `X/com.google.Chrome.code_sign_clone` chứa bản clone APFS dùng chung dữ liệu. Chỉ xoá bản khác phiên bản Chrome đang cài và không có file mở.
+- Dò render bằng tên chương trình (`pgrep -x ffmpeg`, `pgrep -x chrome-headless-shell`, args của `node`); lọc chữ trong toàn bộ `ps` sẽ khớp nhầm chính lệnh dò.
+- Còn chờ: `tmp/seek2mp4-thu` (4 GB, khi chat seek2mp4 xong) · footage trùng `remotion/public/luot1` ở 3 việc 30/11-01/12 (~1,6 GB, mới đối md5 2/6 file) · `~/.framejam/reviews` (3,8 GB, lọc review đã đóng).

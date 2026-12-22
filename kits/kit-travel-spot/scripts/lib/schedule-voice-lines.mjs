@@ -41,12 +41,20 @@ export function scheduleVoiceLines(script, vo, grid) {
       sceneAt = bumped;
       if (sceneAt + 0.6 > cfg.duration) cfg.duration = Math.ceil((sceneAt + 0.6) * 10) / 10;
     }
-    if (scenes.length && sceneAt < prevVoEnd - 0.2) console.warn(`${s.id}: cut at ${sceneAt.toFixed(2)} clips the previous voice (${prevVoEnd.toFixed(2)})`);
+    // Mốc neo của template (timeline-config) đo theo giọng mẫu; lời mới đọc dài hơn thì neo cũ làm hai cảnh
+    // đọc chồng nhau và phụ đề xáo từ (ca travel-spot 21/12). Dời cảnh ra sau giọng cảnh trước, bỏ neo dòng.
+    let lineAnchors = a.lines;
+    if (scenes.length && sceneAt < prevVoEnd - 0.2) {
+      const moved = nextBeat(prevOff + cfg.cutAfter);
+      console.warn(`${s.id}: cut at ${sceneAt.toFixed(2)} clips the previous voice (${prevVoEnd.toFixed(2)}) — moved to ${moved.toFixed(2)}`);
+      sceneAt = moved;
+      lineAnchors = null;
+    }
     const lines = [];
     src.forEach((l, i) => {
       const seg = segs[i];
       const lead = (l.start - seg.a) / tempo;
-      const anchored = time(a.lines?.[i]);
+      const anchored = time(lineAnchors?.[i]);
       let place;
       if (anchored != null) place = anchored - lead;
       else if (i === 0) place = sceneAt + cfg.voLead;

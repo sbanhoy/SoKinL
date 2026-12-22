@@ -431,15 +431,26 @@ function injectPythonPilFills(dir, pal) {
     if (!/ImageDraw/.test(src) || !/fill=\(/.test(src)) continue;
     const paper = rgb(mixHex(pal.paper, pal.ink, 88)).join(", ");
     const ink = rgb(pal.ink).join(", ");
+    // Marker `# fj-paper` / `# fj-ink` đặt ở CUỐI DÒNG (trước 21/12 chèn ngay sau `fill=(...)`, giữa lời gọi hàm
+    // → comment nuốt dấu `)` đóng, Python báo SyntaxError; lỗi kit unboxing lượt đổi mẫu 20/12).
     let next = src
-      // Lần áp Style thứ 2 trở đi: dòng đã đóng dấu `# fj-paper` / `# fj-ink` -> thay màu,
-      // giữ nguyên alpha và marker (marker là thứ duy nhất cho biết dòng này do ta sinh ra).
-      .replace(
-        /fill=\(\s*\d{1,3},\s*\d{1,3},\s*\d{1,3},\s*(\d{1,3})\)(\s*#\s*fj-(paper|ink))/g,
-        (m, alpha, tail, role) => `fill=(${role === "paper" ? paper : ink}, ${alpha})${tail}`,
-      )
-      .replace(/fill=\(0,\s*0,\s*0,\s*(\d{1,3})\)/g, (m, alpha) => `fill=(${paper}, ${alpha})  # fj-paper`)
-      .replace(/fill=\(255,\s*255,\s*255,\s*255\)/g, `fill=(${ink}, 255)  # fj-ink`);
+      .split("\n")
+      .map((line) => {
+        const role0 = /#\s*fj-(paper|ink)\s*$/.exec(line)?.[1] || "";
+        let body = line.replace(/\s*#\s*fj-(paper|ink)\s*$/, "");
+        let role = role0;
+        if (role0) {
+          body = body.replace(/fill=\(\s*\d{1,3},\s*\d{1,3},\s*\d{1,3},\s*(\d{1,3})\)/, (m, alpha) => `fill=(${role0 === "paper" ? paper : ink}, ${alpha})`);
+        } else if (/fill=\(0,\s*0,\s*0,\s*\d{1,3}\)/.test(body)) {
+          body = body.replace(/fill=\(0,\s*0,\s*0,\s*(\d{1,3})\)/, (m, alpha) => `fill=(${paper}, ${alpha})`);
+          role = "paper";
+        } else if (/fill=\(255,\s*255,\s*255,\s*255\)/.test(body)) {
+          body = body.replace(/fill=\(255,\s*255,\s*255,\s*255\)/, `fill=(${ink}, 255)`);
+          role = "ink";
+        }
+        return role ? `${body}  # fj-${role}` : line;
+      })
+      .join("\n");
     if (next === src) continue;
     fs.writeFileSync(file, next);
     return { file, changed: true };

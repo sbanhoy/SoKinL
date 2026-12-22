@@ -62,6 +62,7 @@ html, body {
   left: 60px;
   top: 150px;
   width: 960px;
+  height: 240px; /* khối đầu trang là absolute: hộp cha phải có chiều cao để khối con nằm trong nó */
 }
 
 .mf-kicker {
@@ -103,9 +104,16 @@ html, body {
 .mf-tok { display: inline-block; position: relative; }
 .mf-tok .katex { font-size: 1em; }
 .mf-op { margin: 0 16px; }
+.mf-word { font-family: "Playfair Display", serif; font-style: italic; font-weight: 600; line-height: 1.1; white-space: nowrap; padding: 0 0.1em; font-variant-numeric: lining-nums; }
 .mf-sup { display: inline-flex; align-items: baseline; font-size: 0.56em; position: relative; top: -0.58em; gap: 8px; margin-left: 22px; }
 .mf-sup .katex { font-size: 1em; }
 .katex-mathml { display: none; }
+
+/* phân số dựng bằng CSS: tử / vạch / mẫu, mỗi ký hiệu vẫn là một .mf-tok khoanh được */
+.mf-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; font-size: 0.62em; margin: 0 6px; align-self: center; }
+.mf-frac-num, .mf-frac-den { display: inline-flex; align-items: baseline; gap: 10px; padding: 0 12px; }
+.mf-frac-bar { align-self: stretch; height: 6px; margin: 10px 0 12px; border-radius: 3px; background: var(--mf-ink); }
+.mf-frac .mf-op { margin: 0 8px; }
 
 .mf-ring {
   position: absolute;
@@ -168,8 +176,28 @@ html, body {
 
 #mf-circle svg { width: 640px; height: 640px; }
 
+/* ---------- hình: thanh chia phần (kind "bar") ---------- */
+#mf-circle.is-bar { left: 110px; top: 720px; width: 860px; height: auto; }
+.mf-bar { width: 860px; }
+.mf-bar-total { display: flex; flex-direction: column; align-items: center; }
+.mf-bar-total .label { font-weight: 800; font-size: 34px; letter-spacing: 3px; color: var(--mf-accent); }
+.mf-bar-total .value { font-family: "Baloo 2", "Be Vietnam Pro", sans-serif; font-weight: 800; font-size: 64px; line-height: 1.1; color: var(--mf-ink); }
+.mf-bar-brace { height: 26px; margin: 10px 0 14px; border: 5px solid var(--mf-accent); border-bottom: none; border-radius: 18px 18px 0 0; }
+.mf-bar-track { display: flex; gap: 10px; min-height: 230px; }
+.mf-bar-seg { position: relative; min-width: 0; border-radius: 20px; border: 2px solid rgb(var(--ink-rgb, 238 242 244) / 0.28); overflow: hidden; }
+.mf-bar-seg .fill { position: absolute; inset: 0; background: rgb(var(--ink-rgb, 238 242 244) / 0.12); }
+.mf-bar-seg.is-accent { border-color: var(--mf-accent); }
+.mf-bar-seg.is-accent .fill { background: rgba(94, 227, 194, 0.22); }
+.mf-bar-seg .text { position: relative; display: flex; flex-direction: column; padding: 26px 22px; }
+.mf-bar-seg .label { font-weight: 800; font-size: 30px; letter-spacing: 2px; line-height: 1.2; color: rgb(var(--ink-rgb, 238 242 244) / 0.88); }
+.mf-bar-seg.is-accent .label { color: var(--mf-accent); }
+.mf-bar-seg .value { margin-top: 10px; font-weight: 800; font-size: 46px; line-height: 1.1; color: var(--mf-ink); white-space: nowrap; }
+.mf-bar-note { margin-top: 26px; text-align: center; font-weight: 600; font-size: 34px; line-height: 1.35; color: rgb(var(--ink-rgb, 238 242 244) / 0.78); }
+
 /* ---------- thay số ---------- */
 #mf-numbers {
+  display: flex;
+  flex-direction: column;
   position: absolute;
   left: 110px;
   top: 790px;
@@ -184,6 +212,8 @@ html, body {
 }
 .mf-num .katex { font-size: 66px; }
 .mf-num.is-answer .katex { color: var(--mf-accent); }
+.mf-num-text { display: inline-block; font-family: "Playfair Display", serif; font-weight: 600; font-size: 62px; line-height: 1.2; white-space: nowrap; font-variant-numeric: lining-nums; }
+.mf-num.is-answer .mf-num-text { color: var(--mf-accent); }
 
 /* ---------- chốt ---------- */
 #mf-close {

@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { BOARD_SPECS, FILL_KITS } from "./board-specs.mjs";
 import { hedgeProblems, overclaimProblems, textUnits, unsourcedNumbers } from "./hedge.mjs";
-import { sellerFacts, buildSellerFactsBlock } from "./sell-facts.mjs";
+import { sellerFacts, buildSellerFactsBlock, buildCommonKnowledgeBlock } from "./sell-facts.mjs";
 import { normalizeSpokenNumbers } from "./spoken-vietnamese.mjs";
 import { factsMarkdown } from "./research.mjs";
 
@@ -106,8 +106,26 @@ export function slotsOf(spec, storyboard, script) {
     });
   }
 
+  // 2b) spec.paths: ô ghi rõ đường dẫn (kit chỉ nhạc có chữ nằm ngoài DISPLAY_KEYS: word, lines, cues[].text…). Luợt 3 đổi mẫu 21/12.
+  const pathSlots = [];
+  if (Array.isArray(sp.paths)) {
+    const at = (root, p) => p.reduce((c, k) => (c == null || typeof c !== "object" ? undefined : c[k]), root);
+    for (const ps of sp.paths) {
+      if (!ps || !Array.isArray(ps.path) || typeof ps.id !== "string") continue;
+      const v = at(sb, ps.path);
+      if (typeof v !== "string" && typeof v !== "number") continue;
+      const sl = mkDisplay(ps.id, ps.path, ps.scene || ps.id.split(".")[0], ps.key || String(ps.path[ps.path.length - 1]), String(v));
+      if (typeof v === "number") sl.num = true;
+      if (ps.count) sl.count = true; // cảnh chạy hiệu ứng đếm: chỉ nhận con số
+      if (typeof ps.maxChars === "number") sl.fixedMax = ps.maxChars;
+      if (typeof ps.prefix === "string") sl.prefix = ps.prefix;
+      pathSlots.push(sl);
+    }
+  }
+
   // 3) scenes: đệ quy, bỏ SKIP_KEYS, chỉ lấy chuỗi thuộc DISPLAY_KEYS
-  (Array.isArray(sb.scenes) ? sb.scenes : []).forEach((sc, si) => {
+  //    spec.pathsOnly: chỉ dùng ô trong spec.paths; quét tự động sẽ sinh ô trùng với giới hạn ngắn theo chữ mẫu («7.200» → 8 ký tự).
+  (Array.isArray(sb.scenes) && !sp.pathsOnly ? sb.scenes : []).forEach((sc, si) => {
     if (!sc || typeof sc !== "object" || Array.isArray(sc)) return;
     const sid = sc.id != null ? String(sc.id) : `scene${si}`;
     const group = { sceneId: sid, display: [] };
@@ -189,6 +207,7 @@ export function slotsOf(spec, storyboard, script) {
   }
   const limit = (sl) => {
     if (sl.kind !== "display") return { ...sl };
+    if (typeof sl.fixedMax === "number") return { ...sl, maxChars: sl.fixedMax };
     const n = String(sl.sample).length;
     let maxChars;
     if (Array.isArray(sl.path) && sl.path.includes("draw")) maxChars = sl.key === "text" ? Math.max(7, n + 1) : Math.max(8, n + 2);
@@ -200,6 +219,7 @@ export function slotsOf(spec, storyboard, script) {
   const out = [];
   for (const sl of metaSlots) if (keep(sl)) out.push(limit(sl));
   for (const sl of stationSlots) if (keep(sl)) out.push(limit(sl));
+  for (const sl of pathSlots) if (keep(sl)) out.push(limit(sl));
   const seen = new Set();
   for (const g of sceneGroups) {
     seen.add(g.sceneId);
@@ -244,6 +264,8 @@ export function setPath(obj, p, value) {
   }
   cur[p[p.length - 1]] = value;
 }
+
+const isCount = (value) => String(value).trim() !== "" && Number.isFinite(Number(String(value).replace(",", ".")));
 
 /**
  * Điền ô vào bản sao của mẫu. answer = { title, slots: { id: text } }.
@@ -300,7 +322,11 @@ export function applyFill(slots, storyboard, script, answer) {
     }
 
     let final = value;
+    if (slot.num) {
+      if (isCount(value)) { parent[last] = Number(String(value).replace(",", ".")); continue; }
+    }
     if (final !== "" && isUpperSample(slot.sample)) final = final.toUpperCase();
+    if (final !== "" && slot.prefix && !final.startsWith(slot.prefix)) final = slot.prefix + final;
     if (final === "") {
       if (Array.isArray(parent) && typeof last === "number") {
         arrDeletes.push({ parent, index: last, ownerPath: slot.path.slice(0, -2), key: slot.path[slot.path.length - 2] });
@@ -426,6 +452,7 @@ export function checkFill({ spec, slots, answer, sourceText = "", researchFacts 
     if (sl && typeof sl.id === "string") unitOf.set(sl.id, clean(vals[sl.id]));
   }
   const seenVoice = new Map();
+  const seenDistinct = new Map();
 
   for (const slot of list) {
     if (!slot || typeof slot.id !== "string") continue;
@@ -441,6 +468,10 @@ export function checkFill({ spec, slots, answer, sourceText = "", researchFacts 
     if (value === "" && (isVoice || !slot.optional)) own.push(`${id}: thiếu chữ`);
 
     if (value !== "") {
+      // Ô số đếm nhận chữ thì cảnh hiện "NaN" (22/12).
+      if (slot.count && !isCount(value)) {
+        own.push(`${id}: "${value}" phải là con số (chỉ chữ số)`);
+      }
       if (!isVoice && typeof slot.maxChars === "number" && value.length > Math.floor(slot.maxChars * 1.15)) {
         own.push(`${id}: dài ${value.length} ký tự, tối đa ${slot.maxChars}`);
       }
@@ -448,6 +479,24 @@ export function checkFill({ spec, slots, answer, sourceText = "", researchFacts 
       if (!isVoice && /\p{L}{3,}\d/u.test(value) && !String(sourceText).includes(value)) own.push(`${id}: chữ dính số "${value}", tách ra hoặc dùng ký hiệu (~ ≤ ≥)`);
       if (isVoice && typeof slot.maxWords === "number" && words(value) > slot.maxWords + 2) {
         own.push(`${id}: ${words(value)} từ, tối đa ${slot.maxWords}`);
+      }
+      if (Array.isArray(sp.ban)) {
+        const hit = sp.ban.find((re) => re instanceof RegExp && re.test(value));
+        if (hit) own.push(`${id}: "${value}" là chữ chép từ câu lệnh/điều kiện hoặc chữ giữ chỗ, viết nội dung thật`);
+      }
+      if (sp.generic?.in?.test(id) && sp.generic.re.test(value)) {
+        own.push(`${id}: "${value}" chung chung, gọi đúng tên bộ phận hoặc việc nó làm`);
+      }
+      if (sp.headed?.in?.test(id)) {
+        const head = normText(unitOf.get(id.replace(sp.headed.in, sp.headed.by)) || "");
+        const full = normText(value);
+        if (head && !(full.startsWith(`${head} `) && full.length > head.length + 1)) own.push(`${id}: "${value}" phải bắt đầu bằng đúng tên bộ phận ở ô short rồi viết tiếp việc nó làm`);
+      }
+      const group = (Array.isArray(sp.distinct) ? sp.distinct : []).findIndex((re) => re.test(id));
+      if (group >= 0) {
+        const key = `${group}|${normText(value)}`;
+        if (seenDistinct.has(key)) own.push(`${id}: trùng chữ "${value}" với ${seenDistinct.get(key)}, mỗi ô phải khác nhau`);
+        else seenDistinct.set(key, id);
       }
       if (!slot.okSame && (words(sample) >= 3 || /\d{2,}/.test(sample)) && normText(value) === normText(sample)) {
         own.push(`${id}: còn chữ của video mẫu "${sample}"`);
@@ -541,7 +590,7 @@ export function buildFillMessages({ spec, slots, prompt, factsBlock = "" }) {
       if (isVoice) lines.push(`- "${id}" (lời đọc, tối đa ${sl.maxWords} từ) mẫu: "${sample}"`);
       else
         lines.push(
-          `- "${id}" (hình, tối đa ${sl.maxChars} ký tự${sl.optional ? ", được để trống" : ""}) mẫu: "${sample}"`,
+          `- "${id}" (hình, ${sl.count ? "CHỈ điền con số, " : ""}tối đa ${sl.maxChars} ký tự${sl.optional ? ", được để trống" : ""}) mẫu: "${sample}"`,
         );
     }
   }
@@ -690,6 +739,7 @@ function writeJsonAtomic(file, value) {
  * 2. Mẫu: storyboard + script đọc từ kitDir/data. slots = slotsOf(spec, sampleBoard, sampleScript).
  * 3. Nguồn: prompt; product (object) → sourceText = `${prompt} ${product ? JSON.stringify(product) : ""}`.
  *    mode "seller": factsBlock = buildSellerFactsBlock(sellerFacts(prompt, product)) (danh sách rỗng → ""); researchFacts = [].
+ *    mode "common": factsBlock = buildCommonKnowledgeBlock(sellerFacts(prompt, product)); researchFacts = [].
  *    mode "knowledge": research = data/research.json của project (không có → null); researchFacts = facts có text;
  *      factsBlock = buildResearchPromptBlock(research) của simple-draft.mjs (import động) khi research khác null, ngược lại "".
  * 4. Trạng thái cũ: data/board-fill.json {kit,title,slots}. feedback khác rỗng và trạng thái cũ cùng kit → bắt đầu bằng buildPatchMessages
@@ -713,10 +763,15 @@ export async function fillProject({ dir, kit, prompt = "", product = null, feedb
   if (!spec) throw new Error(`kit ${kit} không có mô tả điền bảng hình`);
 
   const projectDir = path.resolve(dir == null ? "." : String(dir));
-  const sampleDir = kitDir ? path.resolve(String(kitDir)) : path.join(WORKSPACE, "kits", `kit-${kit}`);
+  const sampleDir = kitDir
+    ? path.resolve(String(kitDir))
+    : spec.sampleDir
+      ? path.resolve(String(spec.sampleDir).replace(/^~(?=\/)/, process.env.HOME || ""))
+      : path.join(WORKSPACE, "kits", `kit-${kit}`);
   const sampleBoard = readJsonMaybe(path.join(sampleDir, "data", "storyboard.json"));
   const sampleScript = readJsonMaybe(path.join(sampleDir, "data", "script.json"));
-  if (!sampleBoard || !sampleScript) throw new Error(`kit ${kit} thiếu storyboard/script mẫu`);
+  const noScript = !sampleScript && spec.musicOnly === true;
+  if (!sampleBoard || (!sampleScript && !noScript)) throw new Error(`kit ${kit} thiếu storyboard/script mẫu`);
 
   const slots = slotsOf(spec, sampleBoard, sampleScript);
   const promptText = prompt == null ? "" : String(prompt);
@@ -727,6 +782,8 @@ export async function fillProject({ dir, kit, prompt = "", product = null, feedb
   let researchFacts = [];
   if (spec.mode === "seller") {
     factsBlock = buildSellerFactsBlock(sellerFacts(promptText, product));
+  } else if (spec.mode === "common") {
+    factsBlock = buildCommonKnowledgeBlock(sellerFacts(promptText, product));
   } else if (spec.mode === "knowledge") {
     research = readJsonMaybe(path.join(projectDir, "data", "research.json"));
     if (research) {
@@ -831,6 +888,21 @@ export async function fillProject({ dir, kit, prompt = "", product = null, feedb
   mkdirSync(dataDir, { recursive: true });
   writeJsonAtomic(path.join(dataDir, "storyboard.json"), filled.storyboard);
 
+  if (noScript) {
+    writeJsonAtomic(path.join(dataDir, "board-fill.json"), { kit, title: solved.title, slots: solved.slots, drop: answerForFill.drop, calls, at: new Date().toISOString() });
+    const meta = filled.storyboard && filled.storyboard.meta;
+    if (meta && typeof meta === "object" && typeof meta.note === "string") meta.note = solved.title;
+    writeJsonAtomic(path.join(dataDir, "storyboard.json"), filled.storyboard);
+    writeTextAtomic(path.join(dataDir, "facts.md"), `# Facts — ${solved.title}\n\n- Yêu cầu: ${promptText}\n- Video chỉ nhạc, không nêu số liệu ngoài lời người dùng.\n`);
+    const ip = path.join(projectDir, "index.html");
+    if (existsSync(ip)) {
+      const html = readFileSync(ip, "utf8");
+      const t = String(solved.title).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      const r = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${t}</title>`);
+      if (r !== html) writeTextAtomic(ip, r);
+    }
+    return { ok: true, adapted: true, kit, title: solved.title, calls, slots: slots.length, mode: "board-fill" };
+  }
   const existingScript = readJsonMaybe(path.join(dataDir, "script.json"));
   const baseScript =
     existingScript && typeof existingScript === "object" && !Array.isArray(existingScript) ? existingScript : {};

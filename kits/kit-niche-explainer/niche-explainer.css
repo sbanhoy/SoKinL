@@ -109,11 +109,12 @@ html, body {
 }
 
 .ne-card {
+  --k: 1; /* JS co lại (≥ 0.6) khi chữ dài làm thẻ cao hơn #ne-stage */
   position: absolute;
   left: 0;
   top: 0;
   width: 940px;
-  padding: 24px 30px;
+  padding: calc(24px * var(--k)) 30px;
   background: var(--ne-card);
   border: 2px solid var(--ne-line);
   border-radius: 22px;
@@ -123,36 +124,37 @@ html, body {
 
 .ne-card .label {
   font-weight: 800;
-  font-size: 24px;
+  font-size: calc(24px * var(--k));
   line-height: 1.4;
   letter-spacing: 3px;
   color: var(--ne-deep);
-  margin-bottom: 14px;
+  margin-bottom: calc(14px * var(--k));
 }
 
 .ne-card .value {
   font-family: "Baloo 2", sans-serif;
   font-weight: 800;
-  font-size: 104px;
+  font-size: calc(104px * var(--k));
   line-height: 1.16;
   color: var(--ne-ink);
-  margin-top: 14px;
+  margin-top: calc(14px * var(--k));
   padding-top: 6px;
+  overflow-wrap: anywhere;
 }
 
-.ne-card .unit { font-size: 42px; color: var(--ne-dim); margin-left: 10px; }
-.ne-card .sub { font-size: 30px; font-weight: 600; line-height: 1.35; color: var(--ne-dim); margin-top: 22px; }
+.ne-card .unit { font-size: calc(42px * var(--k)); color: var(--ne-dim); margin-left: 10px; }
+.ne-card .sub { font-size: calc(30px * var(--k)); font-weight: 600; line-height: 1.35; color: var(--ne-dim); margin-top: calc(22px * var(--k)); }
 
-/* thanh so sánh */
-.ne-bars { display: grid; gap: 16px; margin-top: 16px; }
+/* thanh so sánh: một lưới chung để cột tên co theo chữ dài nhất, các hàng thẳng cột */
+.ne-bars { display: grid; grid-template-columns: minmax(110px, max-content) 1fr max-content; align-items: center; gap: calc(16px * var(--k)) 14px; margin-top: calc(16px * var(--k)); }
 
-.ne-barrow { display: grid; grid-template-columns: 150px 1fr 96px; align-items: center; gap: 14px; }
+.ne-barrow { display: contents; }
 
-.ne-barrow .nm { font-weight: 700; font-size: 30px; color: var(--ne-dim); }
+.ne-barrow .nm { max-width: 330px; font-weight: 700; font-size: calc(30px * var(--k)); line-height: 1.2; color: var(--ne-dim); }
 .ne-barrow.best .nm { color: var(--ne-deep); }
-.ne-barrow .tt { font-weight: 800; font-size: 32px; text-align: right; color: var(--ne-ink); }
+.ne-barrow .tt { font-weight: 800; font-size: calc(32px * var(--k)); text-align: right; color: var(--ne-ink); }
 
-.ne-track { display: flex; gap: 8px; height: 52px; }
+.ne-track { display: flex; gap: 8px; height: calc(52px * var(--k)); }
 
 .ne-seg {
   height: 100%;
@@ -166,8 +168,34 @@ html, body {
 /* đồng hồ */
 .ne-clock { display: flex; align-items: center; gap: 30px; }
 
-.ne-clock svg { width: 190px; height: 190px; }
-.ne-clock .t { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 92px; }
+.ne-clock svg { flex: none; width: calc(190px * var(--k)); height: calc(190px * var(--k)); }
+.ne-clock .sub { margin-top: 0; }
+
+/* thanh cạn dần */
+.ne-meter { margin-top: calc(18px * var(--k)); }
+.ne-meter-track { height: calc(56px * var(--k)); border-radius: 14px; background: rgb(var(--ink-rgb, 29 35 41) / 0.12); overflow: hidden; }
+.ne-meter-fill { height: 100%; width: 100%; border-radius: 14px; }
+.ne-meter-ticks { display: flex; justify-content: space-between; gap: 16px; margin-top: 10px; font-weight: 700; font-size: calc(28px * var(--k)); color: var(--ne-dim); }
+
+/* so sánh hai bên: tên hàng | bên A | bên B */
+.ne-compare { display: grid; grid-template-columns: minmax(120px, max-content) 1fr 1fr; gap: calc(12px * var(--k)) 22px; align-items: start; margin-top: calc(10px * var(--k)); }
+.ne-compare .hd { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: calc(40px * var(--k)); line-height: 1.4; padding-top: 4px; color: var(--ne-ink); }
+.ne-compare .hd.best { color: var(--ne-deep); border-bottom: 5px solid var(--ne-accent); }
+.ne-compare .nm { max-width: 240px; font-weight: 800; font-size: calc(24px * var(--k)); line-height: 1.6; letter-spacing: 2px; color: var(--ne-dim); }
+.ne-compare .cv { font-weight: 700; font-size: calc(30px * var(--k)); line-height: 1.3; color: var(--ne-ink); }
+
+.ne-cta {
+  margin-top: calc(18px * var(--k));
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 14px;
+  background: rgb(var(--accent-rgb, 255 138 61) / 0.16);
+  border: 2px solid rgb(var(--accent-rgb, 255 138 61) / 0.6);
+  color: var(--ne-ink, #1d2329);
+  font-weight: 800;
+  font-size: calc(28px * var(--k));
+  letter-spacing: 1px;
+}
 
 /* ---------- mascot ---------- */
 #ne-mascot {

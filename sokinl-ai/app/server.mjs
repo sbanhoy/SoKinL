@@ -4,7 +4,7 @@ import http from "node:http";
 import path from "node:path";
 import { createReadStream, createWriteStream, existsSync, readFileSync, writeFileSync, mkdirSync, copyFileSync, cpSync, readdirSync, statSync, rmSync, renameSync, unlinkSync } from "node:fs";
 import { randomUUID, createHash } from "node:crypto";
-import { execFile } from "node:child_process";
+import { execFile, spawnSync } from "node:child_process";
 import os from "node:os";
 import { fileURLToPath } from "node:url";
 import { JobRunner } from "./jobs.mjs";
@@ -26,6 +26,7 @@ import { envFor, preflight } from "./preflight.mjs";
 import { validateDraft } from "./tools/draft-validate.mjs";
 import { reviewDraft } from "./tools/content-review.mjs";
 import { BOARD_SPECS, FILL_KITS } from "./tools/board-specs.mjs";
+import { clipWords, clipTitle } from "./tools/text-clip.mjs";
 import { routeRequest, routeForKit } from "./router.mjs";
 import { routeWithLlm, kitNeedsAssets, ROUTE_TIMEOUT_MS } from "./route-llm.mjs";
 import { dedupeKey, createSubmitDedupe, stripSchedulePrefix } from "./submit-dedupe.mjs";
@@ -226,6 +227,15 @@ function resolveGateScript(sk, name) {
 function stampScriptGate(dir, gate, scriptName, reportFile, notes) {
   const reviewDir = path.join(dir, "review");
   const gatesPath = path.join(reviewDir, "gates.json");
+  // 21/12/2026: kit có review-gate.py riêng (english-learning, explainer) đọc gates.json bằng khoá scriptSha/
+  // contentSha/dataSha; mục tự ghi ở dưới thiếu các khoá đó → `review-gate.py render` chết KeyError 'scriptSha'.
+  // Có script thì stamp qua chính nó: sha đúng, và nó vẫn từ chối khi report còn lỗi/cảnh báo chưa giải thích.
+  const kitGate = path.join(dir, "scripts", "review-gate.py");
+  if (existsSync(kitGate)) {
+    const r = spawnSync("python3", [kitGate, "stamp", "--project", ".", "--gate", gate, "--reviewer", scriptName, "--reviewer-kind", "script", "--author", "studio", "--verdict", "pass"], { cwd: dir, encoding: "utf8", env: envFor() });
+    if (r.status !== 0) throw new Error(`review-gate.py stamp ${gate}: ${String(r.stderr || r.stdout || "").trim().slice(0, 300)}`);
+    return JSON.parse(readFileSync(gatesPath, "utf8"))[gate];
+  }
   let gates = {};
   try {
     gates = JSON.parse(readFileSync(gatesPath, "utf8"));
@@ -568,6 +578,8 @@ runner.registerCustom("deliver", async (ctx) => {
     path.join(rendersDir, masterName),
     ...list.filter(isMasterish).map((n) => path.join(rendersDir, n)),
     ...outList.filter(isMasterish).map((n) => path.join(outDir, n)),
+    // 21/12/2026: engine kit life-problem ghi out/current/master.mp4 (deliver báo «không có mp4», lượt đổi mẫu).
+    ...readdirSafe(path.join(outDir, "current")).filter(isMasterish).map((n) => path.join(outDir, "current", n)),
   ]
     .filter((p) => existsSync(p))
     .sort((a, b) => mtimeOf(b) - mtimeOf(a))[0] || pick([`${brand.slug || "video"}.mp4`]);
@@ -635,7 +647,13 @@ runner.registerCustom("deliver", async (ctx) => {
       mkdirSync(path.join(dir, "scripts-local"), { recursive: true });
       copyFileSync(srtSrc, srtGen);
     }
-    if (existsSync(srtGen)) await ctx.cmd("python scripts-local/gen-srt.py .");
+    // 21/12/2026 (chat PC tiep31): engine life-problem ghi timeline/captions ở out/current/ (không có data/timeline.json)
+    // → gen-srt.py chung báo FileNotFoundError, deliver fail. Kit đã tự làm phụ đề thì chép, không chạy gen-srt.
+    const kitSrt = path.join(outDir, "current", "captions.srt");
+    if (!existsSync(path.join(dir, "data", "timeline.json")) && existsSync(kitSrt)) {
+      copyFileSync(kitSrt, path.join(outDir, "captions.srt"));
+      ctx.log("✓ out/captions.srt ← out/current/captions.srt (phụ đề của engine kit)", "system");
+    } else if (existsSync(srtGen)) await ctx.cmd("python scripts-local/gen-srt.py .");
   }
   // qc report
   const probe = await execFileAsync("ffprobe", ["-v", "error", "-show_entries", "format=duration,size,bit_rate:stream=codec_name,width,height,r_frame_rate,pix_fmt,sample_rate,channels", "-of", "default=nw=1", `out/${masterName}`], { cwd: dir });
@@ -990,6 +1008,8 @@ runner.registerCustom("quickstart-draft", async (ctx) => {
     await adaptKitTemplateDraft(dir, kitId, productLine, product);
   } catch (err) {
     ctx.log(`adaptKitTemplateDraft: ${err?.message || err}`, "system");
+    // big-canvas không điền được thì project vẫn là sơ đồ mẫu: dừng job, đừng dựng video sai đề.
+    if (kitId === "big-canvas") throw err;
   }
   const target = ROOT_SCRIPT_KITS.has(kitId)
     ? "script.json (thư mục gốc project)"
@@ -1064,7 +1084,8 @@ function readJsonSafe(p, fallback = null) {
  */
 function findRenderedMp4(dir) {
   const cands = [];
-  for (const sub of ["renders", "out"]) {
+  // 21/12/2026: thêm out/current (engine kit life-problem ghi out/current/master.mp4; deliver báo "không có mp4").
+  for (const sub of ["renders", "out", path.join("out", "current")]) {
     for (const name of readdirSafe(path.join(dir, sub))) {
       if (!name.endsWith(".mp4") || name.includes("-social")) continue;
       const p = path.join(dir, sub, name);
@@ -1165,6 +1186,21 @@ function normalizeCuesFile(dir) {
             }
             return c;
           });
+      }
+    }
+    // Pro sửa 20/12/2026 (anh Long cho làm liên tục): draft ghi tên SFX "synth-*" nhưng nhiều kit chỉ có
+    // pop/swish/chime/pencil… → build-timeline chết "missing SFX". Tên nào không có file thì đổi sang tên gần nhất kit có.
+    const sfxDir = path.join(dir, "assets", "audio", "sfx");
+    if (existsSync(sfxDir)) {
+      const have = new Set(readdirSync(sfxDir).filter((f) => f.endsWith(".mp3")).map((f) => f.slice(0, -4)));
+      if (have.size) {
+        const near = { "synth-pop": ["pop", "stamp"], "synth-whoosh": ["swish", "whoosh", "page"], "synth-tick": ["pencil", "tick", "pop"], "synth-success": ["chime", "success", "stamp"] };
+        const pick = (name) => {
+          if (!name || have.has(name)) return name;
+          for (const alt of near[name] || [String(name).replace(/^synth-/, "")]) if (have.has(alt)) return alt;
+          return have.has("pop") ? "pop" : [...have][0];
+        };
+        list = list.map((c) => (c && c.sfx && !have.has(c.sfx) ? { ...c, sfx: pick(c.sfx) } : c));
       }
     }
     writeFileSync(cuesPath, `${JSON.stringify(list, null, 2)}\n`);
@@ -1352,12 +1388,9 @@ function applySampleDraft(id) {
   );
   return projectDetail(id);
 }
-function truncateWords(s, max) {
-  const words = String(s || "").trim().split(/\s+/);
-  let out = "";
-  for (const w of words) { if ((out + " " + w).trim().length > max) break; out = (out + " " + w).trim(); }
-  return out || String(s || "").slice(0, max);
-}
+// tiep31g 21/12/2026: trước cắt tham lam riêng («Cà phê Robusta Buôn Ma | Thuột»); giờ đi qua text-clip.mjs
+// (không cắt ngang tên riêng; tiêu đề label giữ trọn cụm tên khi vừa).
+function truncateWords(s, max) { return clipWords(s, max); }
 function stripBadAnchors(node, hay) {
   if (Array.isArray(node)) { node.forEach((v) => stripBadAnchors(v, hay)); return; }
   if (!node || typeof node !== "object") return;
@@ -1377,7 +1410,7 @@ function sanitizeStoryboard(dir) {
   let changed = false;
   for (const scene of board.scenes || []) {
     const text = foldText((scriptById.get(scene.id)?.lines || []).map((l) => l.text || "").join(" "));
-    if (scene.type === "label" && typeof scene.title === "string" && scene.title.length > 26) { scene.title = truncateWords(scene.title, 26); changed = true; }
+    if (scene.type === "label" && typeof scene.title === "string" && scene.title.length > 26) { scene.title = clipTitle(scene.title, 26); changed = true; }
     if (scene.type === "title" && typeof scene.title === "string" && scene.title.length > 44) { scene.title = truncateWords(scene.title, 44); changed = true; }
     if (scene.type === "hook" && Array.isArray(scene.lines)) scene.lines.forEach((l) => { if (l && typeof l.text === "string" && l.text.length > 60) { l.text = truncateWords(l.text, 60); changed = true; } });
     stripBadAnchors(scene, text);
@@ -2048,21 +2081,30 @@ async function startAutoBuildJob(id, { clientId = null, review = true } = {}) {
   const files = new Set(detail.files);
   const all = resolveKitSteps(kit, files, { voiceOn: Boolean(detail.voiceOn), dir });
   const renderStep = all.find((s) => s.id === "render");
+  const renderIdx = all.findIndex((s) => s.id === "render");
   const deliverStep = all.find((s) => s.id === "deliver") || {
     id: "deliver",
     label: "Đóng gói out/ (master, poster, SRT, SoKinL AI version)",
     custom: "deliver",
   };
+  const gateBeforeRender = !!(renderStep && /review-gate\.py\s+render/.test(String(renderStep.cmd || "")));
   const steps = [
     { id: "validate-draft", label: "Kiểm khuôn nháp (schema kit, tự sửa/viết lại 1 lần)", custom: "validate-draft" },
     ...(pipelineFlags.preReview && review
       ? [{ id: "content-review", label: "Duyệt nội dung trước khi dựng (AI)", custom: "content-review" }]
       : []),
-    ...all.filter((s) => !["render", "deliver"].includes(s.id)).map((s) => (["gateA", "gateB"].includes(s.id) ? { ...s, soft: true } : s)),
+    // Pro sửa 20/12/2026: bước kit nằm SAU render (vd "qc" của unboxing, life-problem) phải chạy sau render,
+    // không bị kéo lên trước rồi đo file chưa có.
+    ...all.slice(0, renderIdx < 0 ? all.length : renderIdx).filter((s) => s.id !== "deliver").map((s) => (["gateA", "gateB"].includes(s.id) ? { ...s, soft: true } : s)),
+    // Lượt 3 đổi mẫu 21/12/2026: kit mà lệnh render là `review-gate.py render` (english-learning, explainer) đòi
+    // gate A/B đã được reviewer duyệt TRƯỚC khi render; trước đây aiReview chạy SAU render nên render luôn chết
+    // «gate A/B: not reviewed». Có review thì chạy reviewer thật trước render (reviewer chỉ stamp khi report đạt).
+    ...(review && gateBeforeRender ? [{ id: "aiReview", label: "AI reviewer (gate A + B) — duyệt thật, trước render", custom: "aiReview", soft: true }] : []),
     ...(renderStep
       ? [{ ...renderStep, cmd: renderStep.cmd.replace(/\s*--require-review/g, ""), label: "Render + verify (không stamp nếu gate fail)" }]
       : []),
-    ...(!review ? [] : [{ id: "aiReview", label: "AI reviewer (gate A + B) — duyệt thật", custom: "aiReview", soft: true }]),
+    ...(renderIdx < 0 ? [] : all.slice(renderIdx + 1).filter((s) => s.id !== "deliver")),
+    ...(!review || gateBeforeRender ? [] : [{ id: "aiReview", label: "AI reviewer (gate A + B) — duyệt thật", custom: "aiReview", soft: true }]),
     deliverStep,
   ];
   const job = runner.create({ projectId: id, projectDir: dir, action: "auto-build", steps, meta: { clientId, kit: detail.kit, kitSteps: all } });

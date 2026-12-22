@@ -160,12 +160,22 @@ const VISUAL_STYLE_PRESETS = {
     easing: "cubic-bezier(0.22, 1, 0.36, 1)",
     transitions: ["sweep", "lift", "splitWipe"],
     rhythm: { bpm: 102, cutEverySec: 2.5, captionStyle: "clean-trust-badge" }
+  },
+  // 22/12/2026: kit vẽ mực trên giấy kem (theme.css của skill). Nền tối làm giấy ghi chú vàng thành chữ trắng trên vàng
+  // và hơn 98% khung là tối nên cổng khung đen của render chặn.
+  paper_sketch: {
+    palette: { bg: "#F7F5ED", surface: "#EFECE0", ink: "#26241F", muted: "#6E6B62", accent: "#D1332E", accent2: "#2A62B0" },
+    fonts: { display: "Baloo 2, Be Vietnam Pro, sans-serif", body: "Baloo 2, Be Vietnam Pro, sans-serif", mono: "JetBrains Mono, monospace" },
+    easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+    transitions: ["sweep", "lift", "zoomThrough"],
+    rhythm: { bpm: 92, cutEverySec: 3.4, captionStyle: "editorial-serif-clean" }
   }
 };
 
 function pickVisualPresetForKit(kit) {
   const id = String(kit?.id || "").toLowerCase();
   const kind = String(kit?.kind || "").toLowerCase();
+  if (id === "big-canvas") return VISUAL_STYLE_PRESETS.paper_sketch;
   if (id.includes("kids") || id.includes("story") || id.includes("comic") || id.includes("stickman")) {
     return VISUAL_STYLE_PRESETS.storybook_magic;
   }
@@ -209,15 +219,18 @@ export function buildKitStyles(kitId) {
     });
   }
 
+  // Kit giấy sáng giữ nền giấy ở mọi biến thể: mực tối trên nền tối thì không đọc được.
+  const darkBg = (bg, surface) => (basePreset === VISUAL_STYLE_PRESETS.paper_sketch ? {} : { bg, surface });
   const paletteVariations = [
     basePreset.palette,
     { ...basePreset.palette, accent: "#F59E0B", accent2: "#10B981" },
-    { ...basePreset.palette, bg: "#090D16", surface: "#131B2E", accent: "#38BDF8", accent2: "#F43F5E" },
-    { ...basePreset.palette, bg: "#18121E", surface: "#261C30", accent: "#EC4899", accent2: "#A855F7" }
+    { ...basePreset.palette, ...darkBg("#090D16", "#131B2E"), accent: "#38BDF8", accent2: "#F43F5E" },
+    { ...basePreset.palette, ...darkBg("#18121E", "#261C30"), accent: "#EC4899", accent2: "#A855F7" }
   ];
 
   return paddedStyles.map((st, idx) => {
-    const pal = paletteVariations[idx % paletteVariations.length];
+    // Kit khai màu riêng cho phong cách (kits.mjs) thì dùng đúng màu đó, không đè bảng màu theo nhóm.
+    const pal = st.palette || paletteVariations[idx % paletteVariations.length];
     const shortId = st.id || `style-${idx + 1}`;
     const fullStyleId = `${kit.id}--style-${shortId}`;
     return {

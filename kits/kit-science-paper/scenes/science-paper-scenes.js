@@ -1,9 +1,12 @@
 /* kit-science-paper — bài báo khoa học: biểu đồ SVG hiện dần theo lời đọc.
    Hợp đồng dữ liệu với build-timeline.mjs:
      T = { duration, fps, scenes: { <id>: { start, end, lines: [{ on, off, words }] } }, captions: [...] }
-     SB.charts = [{ id, type, title, unit, data:[{label,value}], when:[dòng,chờ] }]
-     SB.scenes = [{ id, type, layout, kicker, title, note, cta }]
-     SB.numbers = [{ latex, when:[dòng,chờ] }]
+     SB.scenes = [{ id, type, layout, kicker, title, note, cta, ... }]
+     Nội dung theo đề nằm TRONG cảnh (để bộ điền chữ Studio viết lại được; tiep31 21/12/2026):
+       cảnh hook  .cite    = { kicker, title (tên bài), sub (tác giả), badge (năm), source (tạp chí), note (DOI), when }
+       cảnh picture .charts = [{ id, title, unit, data:[{label, value}], when:[dòng,chờ] }]  value: số hoặc chuỗi "18,9"
+       cảnh numbers .numbers = [{ text | latex, when:[dòng,chờ] }]
+     Bản cũ (SB.charts, SB.numbers ở gốc) vẫn đọc được. Cảnh tìm theo layout, rơi về id mẫu.
    Luật: mọi lớp gsap.set(autoAlpha:0) ngay khi dựng, trừ cảnh đầu; `when` neo vào (dòng, giây chờ). */
 (function () {
   const ACCENT = "var(--accent, #5ee3c2)";
@@ -47,11 +50,20 @@
     };
     const scenes = SB.scenes || [];
     const scene = (id) => scenes.find((s) => s.id === id) || {};
-    const REVEAL = "s02-formula";
-    const BREAK = "s03-boc";
-    const PICTURE = "s04-hinh";
-    const NUMBERS = "s05-so";
-    const CLOSE = "s06-chot";
+    const idOf = (layout, fallback) => (scenes.find((s) => s.layout === layout) || {}).id || fallback;
+    const HOOK = idOf("hook", "s01-hook");
+    const REVEAL = idOf("formula", "s02-formula");
+    const BREAK = idOf("break", "s03-boc");
+    const PICTURE = idOf("picture", "s04-hinh");
+    const NUMBERS = idOf("numbers", "s05-so");
+    const CLOSE = idOf("close", "s06-chot");
+    // Số hiển thị: giữ đúng chuỗi trong data ("18,9"), chiều cao cột đọc số (dấu phẩy thập phân kiểu Việt).
+    const numOf = (v) => {
+      const n = Number(String(v ?? "").trim().replace(/\s/g, "").replace(",", "."));
+      return Number.isFinite(n) ? n : 0;
+    };
+    const cite = scene(HOOK).cite || SB.meta?.paper || null;
+    if (SB.meta?.topic) document.title = SB.meta.topic;
 
     // ---------- nền ----------
     // Lưới trôi liên tục (1 ô 90px / 3s) để không có khung hình nào đứng yên tuyệt đối.
@@ -100,42 +112,68 @@
     // ---------- công thức host: để trống, tắt ----------
     gsap.set(formulaHost, { autoAlpha: 0 });
 
-    // ---------- cards host: tắt ----------
+    // ---------- thẻ trích dẫn (cảnh hook): tên bài, tác giả, năm, tạp chí, DOI — tất cả từ data ----------
     gsap.set(cardsHost, { autoAlpha: 0 });
+    if (cite && (cite.title || cite.sub || cite.source)) {
+      cardsHost.classList.add("sp-cite");
+      cardsHost.textContent = "";
+      if (cite.kicker) cardsHost.append(el("div", "sp-cite-kicker", cite.kicker));
+      if (cite.title) cardsHost.append(el("div", "sp-cite-title", cite.title));
+      const by = [cite.sub, cite.badge].filter(Boolean).join(" · ");
+      if (by) cardsHost.append(el("div", "sp-cite-by", by));
+      if (cite.source) cardsHost.append(el("div", "sp-cite-source", cite.source));
+      if (cite.note) cardsHost.append(el("div", "sp-cite-note", cite.note));
+      const hk = sceneOf(HOOK);
+      const cOn = at(HOOK, cite.when?.[0] ?? 1, cite.when?.[1] ?? 0.2);
+      gsap.set(cardsHost, { y: 22 });
+      tl.to(cardsHost, { autoAlpha: 1, y: 0, duration: 0.55, ease: "power2.out" }, cOn);
+      tl.to(cardsHost, { y: -6, duration: 2.2, ease: "sine.inOut", yoyo: true, repeat: -1 }, cOn + 0.6);
+      tl.to(cardsHost, { autoAlpha: 0, duration: 0.4, ease: "power1.in", overwrite: false }, Math.max(cOn + 0.8, hk.end - 0.45));
+    }
 
     // ---------- biểu đồ SVG ----------
     chartsHost.style.position = "absolute";
     chartsHost.style.left = "60px";
-    chartsHost.style.top = "620px";
+    // Vùng biểu đồ: dưới đầu trang, trên phụ đề (không để phụ đề đè nhãn trục).
+    const capBottom = Number(T.aspect?.captions?.bottom) || 360;
+    const CH_TOP = 250;
+    const CH_BOTTOM = (Number(T.aspect?.height) || 1920) - capBottom - 260; // phụ đề nằm quanh y≈1340–1430 (đo ảnh 21/12)
+    chartsHost.style.top = `${CH_TOP}px`;
     chartsHost.style.width = "960px";
-    chartsHost.style.height = "1200px";
+    chartsHost.style.height = `${CH_BOTTOM - CH_TOP}px`;
     gsap.set(chartsHost, { autoAlpha: 1 });
 
-    const charts = SB.charts || [];
+    const charts = scene(PICTURE).charts || SB.charts || [];
+    const GAP = 24;
+    const slotH = Math.floor((CH_BOTTOM - CH_TOP - GAP * Math.max(charts.length - 1, 0)) / Math.max(charts.length, 1));
+    const wrapH = Math.min(420, slotH);
     const chartWraps = charts.map((chart, ci) => {
       const wrap = el("div", "sp-chart");
       wrap.style.position = "absolute";
       wrap.style.left = "0px";
-      wrap.style.top = `${ci * 395}px`;
+      wrap.style.top = `${ci * (wrapH + GAP)}px`;
       wrap.style.width = "960px";
-      wrap.style.height = "380px";
+      wrap.style.height = `${wrapH}px`;
       gsap.set(wrap, { autoAlpha: 0 });
 
-      const title = el("div", "sp-chart-title", `${chart.title || ""} (${chart.unit || ""})`);
+      const title = el("div", "sp-chart-title", chart.unit ? `${chart.title || ""} (${chart.unit})` : chart.title || "");
       title.style.fontFamily = "Be Vietnam Pro, sans-serif";
       title.style.fontWeight = "700";
-      title.style.fontSize = "34px";
+      title.style.fontSize = String(title.textContent).length > 44 ? "30px" : "34px";
+      title.style.lineHeight = "1.2";
       title.style.color = INK;
       title.style.marginBottom = "8px";
       title.style.letterSpacing = "1px";
       wrap.append(title);
 
-      const svg = svgEl("svg", { viewBox: "0 0 900 300", width: "900", height: "300" });
+      const svgH = Math.max(200, Math.min(300, wrapH - (String(title.textContent).length > 44 ? 92 : 56)));
+      const svg = svgEl("svg", { viewBox: "0 0 900 300", width: "900", height: String(svgH), preserveAspectRatio: "xMinYMid meet" });
       const baseline = 250;
-      const maxV = Math.max(...(chart.data || []).map((d) => Number(d.value) || 0), 1);
+      const maxV = Math.max(...(chart.data || []).map((d) => numOf(d.value)), 1e-9);
       const n = (chart.data || []).length || 1;
       const slot = 760 / n;
       const barW = Math.min(110, slot * 0.52);
+      const labSize = (txt) => Math.max(18, Math.min(26, Math.floor((slot - 12) / (Math.max(String(txt).length, 1) * 0.56))));
 
       // trục
       const xAxis = svgEl("line", { x1: 70, y1: baseline, x2: 850, y2: baseline, stroke: "rgba(238,242,244,0.35)", "stroke-width": 3 });
@@ -153,22 +191,23 @@
       const xLabels = [];
       const valueLabels = [];
       (chart.data || []).forEach((d, i) => {
-        const slotStart = 70 + 60 + i * slot;
+        const slotStart = 80 + i * slot;
         const x = slotStart + (slot - barW) / 2;
-        const h = ((Number(d.value) || 0) / maxV) * 180;
+        const h = (numOf(d.value) / maxV) * 180;
         const rect = svgEl("rect", { x, y: baseline, width: barW, height: 0, rx: 8, ry: 8, fill: ACCENT, opacity: 0.92 });
         svg.append(rect);
         gsap.set(rect, { attr: { height: 0, y: baseline } });
         bars.push({ rect, h, x, barW });
 
-        const xLab = svgEl("text", { x: x + barW / 2, y: baseline + 34, fill: INK, "font-family": "Be Vietnam Pro", "font-size": 26, "font-weight": 600, "text-anchor": "middle" });
+        const xLab = svgEl("text", { x: x + barW / 2, y: baseline + 34, fill: INK, "font-family": "Be Vietnam Pro", "font-size": labSize(d.label || ""), "font-weight": 600, "text-anchor": "middle" });
         xLab.textContent = d.label || "";
         svg.append(xLab);
         gsap.set(xLab, { autoAlpha: 0 });
         xLabels.push(xLab);
 
-        const vLab = svgEl("text", { x: x + barW / 2, y: baseline - h - 12, fill: INK, "font-family": "Be Vietnam Pro", "font-size": 28, "font-weight": 800, "text-anchor": "middle" });
-        vLab.textContent = `${d.value}${chart.unit ? " " + chart.unit : ""}`;
+        const vText = `${d.value}${chart.unit ? " " + chart.unit : ""}`;
+        const vLab = svgEl("text", { x: x + barW / 2, y: baseline - h - 12, fill: INK, "font-family": "Be Vietnam Pro", "font-size": Math.min(28, labSize(vText) + 2), "font-weight": 800, "text-anchor": "middle" });
+        vLab.textContent = vText;
         svg.append(vLab);
         gsap.set(vLab, { autoAlpha: 0 });
         valueLabels.push({ node: vLab, finalY: baseline - h - 12 });
@@ -198,12 +237,17 @@
 
     // ---------- cảnh 5: thay số ----------
     const s5 = sceneOf(NUMBERS);
-    const numNodes = (SB.numbers || []).map((n) => {
+    const numbers = scene(NUMBERS).numbers || SB.numbers || [];
+    const numNodes = numbers.map((n) => {
       const row = el("div", "mf-num");
-      try {
-        katex.render(n.latex, row, { displayMode: false, throwOnError: false });
-      } catch (e) {
-        row.textContent = n.latex;
+      if (n.latex) {
+        try {
+          katex.render(n.latex, row, { displayMode: false, throwOnError: false });
+        } catch (e) {
+          row.textContent = n.latex;
+        }
+      } else {
+        row.append(el("span", "mf-num-text", n.text || ""));
       }
       numbersHost.append(row);
       gsap.set(row, { autoAlpha: 0, y: 16 });
@@ -211,7 +255,7 @@
     });
     tl.to(numbersHost, { autoAlpha: 1, duration: 0.3 }, s5.start + 0.1);
     numNodes.forEach((node, i) => {
-      const n = SB.numbers[i];
+      const n = numbers[i];
       const t = at(NUMBERS, n.when?.[0] ?? 0, n.when?.[1] ?? 0);
       tl.to(node, { autoAlpha: 1, y: 0, duration: 0.42, ease: "power2.out" }, t);
       if (i === numNodes.length - 1) node.classList.add("is-answer");
@@ -224,6 +268,11 @@
     closeHost.querySelector(".mf-close-title").textContent = close.title || "";
     closeHost.querySelector(".mf-close-note").textContent = close.note || "";
     closeHost.querySelector(".mf-close-cta").textContent = close.cta || "";
+    // Dòng nguồn ở cảnh chốt: lấy lại từ thẻ trích dẫn (không có cite thì không hiện).
+    const srcLine = cite ? [cite.sub, cite.badge, cite.source].filter(Boolean).join(" · ") : "";
+    let srcNode = closeHost.querySelector(".mf-close-source");
+    if (!srcNode) { srcNode = el("div", "mf-close-source"); closeHost.append(srcNode); }
+    srcNode.textContent = srcLine ? `Nguồn: ${srcLine}${cite.note ? " · " + cite.note : ""}` : "";
     gsap.set(closeHost, { autoAlpha: 0, y: 26 });
     tl.to([numbersHost, formulaHost], { autoAlpha: 0, duration: 0.45, ease: "power1.in" }, s6.start + 0.05);
     tl.to(closeHost, { autoAlpha: 1, y: 0, duration: 0.6, ease: "power2.out" }, s6.start + 0.35);
@@ -260,12 +309,12 @@
     });
 
     // head show for hook/background/method
-    showHead("s01-hook", 0.2);
+    showHead(HOOK, 0.2);
     showHead(REVEAL, 0.05);
     showHead(BREAK, 0.05);
 
     // pulse at anchors for motion spikes
-    pulseHead("s01-hook", at("s01-hook", 1, 0));
+    pulseHead(HOOK, at(HOOK, 1, 0));
     pulseHead(REVEAL, at(REVEAL, 1, 0));
     pulseHead(BREAK, at(BREAK, 1, 0));
     pulseHead(PICTURE, at(PICTURE, 1, 0));

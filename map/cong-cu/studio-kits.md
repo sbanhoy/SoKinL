@@ -24,7 +24,8 @@ Studio = công cụ NỘI BỘ dựng video bằng kit HyperFrames (HTML + GSAP 
 - Ẩn 6 kit ảnh (lộ ảnh mẫu): cinematic-explain, paper-collage, woodcut-film, mascot-3d, news-reel, documentary. Cờ: `HIDDEN_KITS` trong `app/kits.mjs` và `HIDDEN_KIT_IDS` trong `web/studio-next.js`.
 - 4 kit K1 chờ anh (mã cảnh gắn cứng đề mẫu): travel-spot, math-formula, science-paper, niche-explainer.
 - english-listening: chờ anh quyết đường viết hội thoại.
-- Chưa chuyển v2: K3 property/review (Engine Bản đồ), footage-bum (Engine Footage đã gỡ 08/12/2026), unboxing, life-problem, saas-demo.
+- Review nhà (21/12/2026, anh Long duyệt): thay bằng kit tour căn hộ, engine Remotion `tools/house-review/tour/`, skill `sokinl-house-review-9x16` (bản cũ `*.bak-2112-tour`).
+- Chưa chuyển v2: K3 property (Engine Bản đồ), footage-bum (Engine Footage đã gỡ 08/12/2026), unboxing, life-problem, saas-demo.
 
 ## Kit dùng làm b-roll cho video dài
 - Kế hoạch: template chỉ làm b-roll, không làm thân video (luật chống inauthentic). Anh thật dẫn.

@@ -1,59 +1,60 @@
-# PLAYBOOK — kit app-teardown (bóc máy phần cứng 9:16)
+# PLAYBOOK: kit app-teardown (bung máy 3D, 9:16)
 
-**Một dòng:** 5 cảnh bóc một thiết bị phần cứng ra thành lớp, đo thông số bằng HUD, chỉ nhạc — không voice,
-không caption. 1080×1920, 30fps, 15,0s.
+**Một dòng:** một thiết bị thật tự mở ra từng lớp trong studio sáng, bộ phận đang làm việc thì chuyển động thật.
+5 cảnh, chỉ nhạc và tiếng động, không voice, không caption. 1080×1920, 30 fps, 15,0 s.
 
-## Đầu vào bắt buộc
+## Đầu vào (`data/storyboard.json`)
 
 | Mục | Ghi chú |
 |---|---|
-| 1 ảnh packshot | PNG nền trong suốt, cạnh ≥1200px (luật Q2: zoom macro không vỡ hạt) |
-| ≥3 thông số thật | `data/product.json` → `specs[]`, có `label`, `value`, `unit`; 1 cái đánh `hero: true` |
-| 3–5 lớp bóc tách | `layers[]`, mỗi lớp có `index`, `label`, `short`, `z` (cao → thấp) |
-| 1 câu chốt + URL | khối `outro` |
+| Tên thiết bị | `at-hero.name`; ≤ 18 ký tự thì nằm gọn một dòng |
+| 3–6 lớp | `at-exploded.layers[]`: `short` là tên bộ phận, `label` = tên + việc nó làm |
+| ≤ 4 thông số | `at-hud.specs[]`: số thật có nguồn; không có số thì ghi việc bộ phận làm bằng chữ |
+| 2 cận cảnh | `at-detail.cuts[]`: `title` trùng tên một lớp thì máy quay vào đúng bộ phận đó |
+| Ảnh thật (tuỳ chọn) | ảnh trong `assets/media/` mở đầu 1,5 s rồi nhường chỗ cho máy 3D |
 
-Không có packshot alpha thì **dừng**, không tự vẽ thiết bị: kit này bán cảm giác "mở thật".
+**Không bịa số.** Mẫu đi kèm là ổ cứng 3,5 inch, số lấy từ sổ tay kỹ thuật của hãng (`meta.source.ref`). Dòng nguồn chỉ hiện
+khi `meta.source.for` trùng tên thiết bị; đổi thiết bị thì dòng đó tự ẩn, có nguồn mới thì điền lại cả khối `meta.source`.
 
-## 5 cảnh (mốc cắt cố định)
+## Máy 3D lấy từ đâu
+
+- `three-src/kinds.js` đọc **tên bộ phận** ra loại khối (nắp, màn hình, bo mạch, chip, pin, quạt, mô-tơ, loa, camera, bơm, lõi lọc…).
+  Tên đứng đầu quyết định. Muốn ép loại thì ghi `kind` vào lớp. Tên lạ ra khối `part` trung tính.
+- Tên máy là ổ cứng và đủ lớp thì dùng mô hình ổ cứng riêng (`hdd.js`, `hdd-film.js`), kích thước theo bản vẽ.
+- Máy khác là hình **ghép minh hoạ**, luôn kèm dòng «Hình 3D minh hoạ, không theo tỉ lệ». Đừng gỡ dòng này.
+- Sửa `three-src/` xong phải gói lại: `node three-src/build.mjs <thư mục có node_modules: three, esbuild>` rồi
+  `node --test three-src/kinds.test.mjs`. Bản chạy là `assets/vendor/teardown3d/teardown3d.min.js`.
+
+## 5 cảnh
 
 | Cảnh | Thời gian | Nội dung |
 |---|---|---|
-| `at-hero` | 0–2,5s | thiết bị trôi lên khỏi bóng, sheen quét 1 lần (Q4), tên + category + giá |
-| `at-exploded` | 2,5–6,5s | nghiêng `rotateX(54) rotateZ(-32)`, bung 5 lớp theo Z, callout từng lớp, **hold ≥0,8s** rồi đóng khớp hạ chấn |
-| `at-hud` | 6,5–9,5s | reticle 4 góc khóa tâm, 4 specs hiện theo nhịp, spec hero slam 1 lần |
-| `at-detail` | 9,5–12s | 2 cú crash zoom 6 frame + tia quét laser, tiêu đề macro |
-| `at-outro` | 12–15s | hạt hội tụ thành logo, **hold ≥1,0s**, badge + tagline + URL |
+| `at-hero` | 0–2,5 s | máy 3/4, nắp hé, tên và câu phụ |
+| `at-exploded` | 2,5–6,5 s | bung lớp theo trục đứng, nhãn có đường chỉ tới đúng bộ phận |
+| `at-hud` | 6,5–9,5 s | máy ráp dở, bộ phận chạy, tối đa 4 thông số |
+| `at-detail` | 9,5–12 s | 2 cận cảnh |
+| `at-outro` | 12–15 s | máy đóng lại, câu chốt, địa chỉ |
+
+Đổi 5 mốc này thì tiếng động (`assets/audio/sfx/teardown-foley.flac`) tự bỏ, chỉ còn nhạc.
 
 ## 3 style (`#root[data-style]`)
 
-- `lab-steel` — than thép, lưới đo micromet, cyan băng. Chip, bo mạch, module AI.
-- `studio-warm` — kem ấm, bóng mềm, hổ phách. Điện thoại, tai nghe, máy ảnh.
-- `neon-teardown` — đen tuyệt đối, viền neon cyan/magenta, FUI. Gear gaming, drone.
+- `lab-steel`: studio xanh lạnh sáng, nhấn xanh dương (mặc định).
+- `studio-warm`: studio kem, nhấn cam.
+- `neon-teardown`: studio tối, vỏ máy chuyển nhôm sáng, nhấn xanh ngọc.
 
-Style đổi cả vật liệu nền, độ bo góc, cách dựng hình — không chỉ đổi màu chữ.
+Bảng màu Studio đặt `--paper/--ink/--accent` ở `:root` thì thắng; ánh sáng, vỏ máy và màu chữ tự tính lại theo nền.
 
 ## Lệnh
 
 ```bash
-npm_config_cache=/tmp/npmcache node scripts/build-timeline.mjs     # nhạc -14 LUFS + TIMING/STORYBOARD
+npm_config_cache=/tmp/npmcache node scripts/build-timeline.mjs     # nhạc + tiếng động -14 LUFS, TIMING/STORYBOARD
 node scripts/snapshot-scenes.mjs --at=0.5                          # 5 ảnh QC
 node scripts/render-and-verify.mjs --out=renders/master-9x16.mp4   # check + render + verify
 ```
 
-`.npmrc` trong kit đã trỏ `cache=/tmp/npmcache` (vì sao: `~/.npm/_cacache` thuộc root, mọi `npx` trong kit chết EPERM).
+## Luật cứng
 
-## Luật cứng (từ template gốc, đừng bỏ)
-
-- **R1** — exploded hold ≥0,8s, outro hold ≥1,0s.
-- **R4** — hiệu ứng toàn màn hình ≤3 lần/video; chấn động chỉ trên phần tử.
-- **Q3** — cấm rung lắc handheld.
-- **Q4** — sheen chỉ 1 lần cho chủ thể chính.
-- **Q2** — packshot ≥1200px.
-
-## Đã port từ đâu
-
-Template Remotion gốc: `~/.claude/skills/agentvid-motion-app-teardown-9x16` (5 scene TSX, 1.438 dòng).
-Port sang HyperFrames: CSS 3D thuần thay `transform: rotateX/translateZ` của React, cùng nhịp cắt và cùng luật.
-Khác biệt đã biết: bản gốc 15s chia 75/120/90/75/90 frame; bản này giữ đúng các mốc đó.
-Hiệu ứng không port được: `@remotion/noise` grain generator (thay bằng grain CSS tĩnh) và `spring()` của Remotion
-(thay bằng `back.out` / `power4.out` của GSAP).
+- Cảnh bung giữ yên ≥ 0,8 s, outro giữ ≥ 1,0 s; cấm rung máy quay.
+- Hình là hàm thuần của thời gian: không `Math.random`, không đồng hồ, để máy dựng tua khung nào cũng ra đúng khung đó.
+- Lúc trang còn tải thì không tô 3D (runtime tua cả phim để dò mốc; tô ở đó làm trang tải 20 s và tạch `hyperframes check`).

@@ -1,32 +1,81 @@
 {
-  "name": "SoKinL NeuralCore X1",
-  "shortName": "NeuralCore X1",
-  "category": "Mô-đun xử lý AI flagship",
-  "price": "24.990.000 ₫",
-  "tagline": "Sức mạnh điện toán biên thế hệ mới.",
+  "name": "Ổ cứng 3,5 inch",
+  "shortName": "Ổ cứng 3,5 inch",
+  "category": "bốn đĩa từ, tám đầu đọc",
+  "price": "",
+  "tagline": "Mở từng lớp, hiểu từng phần.",
   "style": "lab-steel",
-  "packshot": "assets/packshot/device-core.png",
+  "packshot": "",
+  "source": "Sổ tay 100402369 rev F, bảng 1, bản 750 GB",
   "specs": [
-    { "label": "Tiến trình", "value": "4nm", "unit": "FinFET" },
-    { "label": "Hiệu năng NPU", "value": "850", "unit": "TOPS", "hero": true },
-    { "label": "Băng thông", "value": "1.2", "unit": "TB/s" },
-    { "label": "Tản nhiệt", "value": "Buồng hơi", "unit": "kép" }
+    {
+      "label": "Tốc độ quay",
+      "value": "7.200",
+      "unit": "vòng/phút",
+      "hero": true
+    },
+    {
+      "label": "Độ trễ trung bình",
+      "value": "4,16",
+      "unit": "ms"
+    },
+    {
+      "label": "Đĩa từ",
+      "value": "4",
+      "unit": "đĩa"
+    },
+    {
+      "label": "Đầu đọc ghi",
+      "value": "8",
+      "unit": "đầu"
+    }
   ],
   "layers": [
-    { "id": "shield", "index": "01", "label": "Giáp bảo vệ EMI Graphene", "short": "EMI shield", "z": 480, "w": 520 },
-    { "id": "cooling", "index": "02", "label": "Buồng hơi tản nhiệt đồng kép", "short": "Vapor chamber", "z": 360, "w": 580 },
-    { "id": "chipset", "index": "03", "label": "Vi xử lý NeuralCore X1 SoC", "short": "SoC", "z": 240, "w": 640 },
-    { "id": "pcb", "index": "04", "label": "Bo mạch chủ HDI 12 lớp", "short": "HDI 12L", "z": 120, "w": 700 },
-    { "id": "casing", "index": "05", "label": "Vỏ đáy nhôm nguyên khối CNC", "short": "CNC shell", "z": 0, "w": 760 }
+    {
+      "id": "lop-01",
+      "index": "01",
+      "label": "Nắp vỏ che kín, chặn bụi",
+      "short": "Nắp vỏ"
+    },
+    {
+      "id": "lop-02",
+      "index": "02",
+      "label": "Đĩa từ giữ dữ liệu",
+      "short": "Đĩa từ"
+    },
+    {
+      "id": "lop-03",
+      "index": "03",
+      "label": "Cần đọc mang tám đầu đọc",
+      "short": "Cần đọc"
+    },
+    {
+      "id": "lop-04",
+      "index": "04",
+      "label": "Khung đế ôm mô-tơ quay",
+      "short": "Khung đế"
+    },
+    {
+      "id": "lop-05",
+      "index": "05",
+      "label": "Bo mạch điều khiển cả ổ",
+      "short": "Bo mạch"
+    }
   ],
   "details": [
-    { "title": "Cổng kết nối", "desc": "PCIe 5.0 x16 mạ vàng", "zoom": 2.4, "x": -120, "y": 90 },
-    { "title": "Vật liệu", "desc": "Nhôm anodized hàng không", "zoom": 2.0, "x": 140, "y": -80 }
+    {
+      "title": "Đĩa từ",
+      "desc": "quay 120 vòng mỗi giây"
+    },
+    {
+      "title": "Đầu đọc",
+      "desc": "nhảy tới đúng vòng dữ liệu"
+    }
   ],
   "outro": {
     "brand": "SoKinL AI",
-    "badge": "HARDWARE TEARDOWN LAB",
-    "tagline": "Bóc máy. Đo đạc. Hiểu tới lớp cuối.",
+    "badge": "BUNG MÁY",
+    "tagline": "Mở từng lớp, hiểu từng phần.",
     "url": "sokinl.ai"
   }
 }

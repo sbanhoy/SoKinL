@@ -22,7 +22,7 @@ import { getKitViralPromptBlock } from "./viral-kits-engine.mjs";
 import { validateDraft } from "./draft-validate.mjs";
 import { boardPromptSpec, listedOptions, normalizeTechBoard, normalizeOptionCompareBoard, fixCountWords, cleanAnchors, spokenTokens } from "./board-contract.mjs";
 import { factsMarkdown } from "./research.mjs";
-import { hedgeProblems, overclaimProblems, textUnits, unsourcedNumbers, sceneProblems } from "./hedge.mjs";
+import { hedgeProblems, overclaimProblems, textUnits, unsourcedNumbers, unsourcedMoney, sceneProblems } from "./hedge.mjs";
 import { sellerFacts, salesBudget, assignFacts, buildSellerFactsBlock, salesOutline, parsePrice } from "./sell-facts.mjs";
 import { patchDraft } from "./draft-patch.mjs";
 
@@ -303,6 +303,15 @@ export function evaluateDraftAttempt(parsed, {
     hard.push(`Câu hook ${Math.max(hookWords, selectedWords)} từ (tối đa ${hookMaxWords} từ)`);
   }
 
+  // 21/12/2026: lời dặn của người dùng ("không bịa giá", "không claim sức khoẻ", "dẫn nguồn") là ràng buộc,
+  // không phải nội dung. LLM chép nguyên vào lời đọc/chữ trên hình (kit farm lượt đổi mẫu) = lỗi CỨNG, viết lại.
+  const INSTRUCTION_RE = /\b(không bịa|không claim|không nêu giá|không ghi giá|ghi credit|dẫn nguồn|có giấy phép|nhạc có giấy phép|ảnh cc)\b/iu;
+  for (const sc of scenes) {
+    const texts = [sc?.voiceover, sc?.onScreen, sc?.on_screen, sc?.title, ...(Array.isArray(sc?.lines) ? sc.lines.map((l) => l?.text) : [])];
+    const hit = texts.find((t) => typeof t === "string" && INSTRUCTION_RE.test(t));
+    if (hit) hard.push(`Cảnh ${sc?.id ?? "?"} chép lời dặn của người dùng lên video ("${String(hit).slice(0, 60)}"): đó là ràng buộc, không đọc/ghi ra; viết nội dung thật`);
+  }
+
   // Điểm viral là lỗi MỀM: không gây viết lại, chỉ ghi vào data/quality.json.
   const viral = scoreViralReadiness({ scenes });
   if (!viral.ok) {
@@ -315,6 +324,8 @@ export function evaluateDraftAttempt(parsed, {
     for (const p of hedgeProblems(facts, units)) hard.push(p);
     for (const p of unsourcedNumbers(facts, `${prompt} ${sourceText}`, units)) hard.push(p);
     for (const p of overclaimProblems(facts, `${prompt} ${sourceText}`, units)) hard.push(p);
+  } else {
+    for (const p of unsourcedMoney(`${prompt} ${sourceText}`, textUnits({ title: parsed.title, scenes }))) hard.push(p);
   }
   return { hard, soft, scenes, limit, viral, hookWords };
 }
@@ -1316,7 +1327,9 @@ export function smartSplitClause(text, maxWords = 11) {
 }
 
 export function extractClauses(prompt) {
-  const cleanPrompt = extractSubject(prompt);
+  const cleanPrompt = extractSubject(prompt)
+    .replace(/^\s*(video|clip|reel|quảng cáo|motion|bài)[^:]{0,60}:\s*/iu, "")
+    .replace(/(^|[.;]\s*)(nói về|giới thiệu|giải thích)\s+/giu, "$1");
   const splitClauses = cleanPrompt.split(/[!?;•\n]+|,\s+|\.\s+/).map(cleanText).filter(Boolean);
   const rawClauses = [];
   let curClause = "";
@@ -1332,7 +1345,12 @@ export function extractClauses(prompt) {
   }
   if (curClause) rawClauses.push(curClause);
 
-  return rawClauses.flatMap((c) => smartSplitClause(c, 11)).filter((c) => countWords(c) >= 2);
+  // 21/12/2026: lời dặn của người dùng ("Không bịa giá", "không claim sức khoẻ", "kêu gọi nhắn tin", "dẫn nguồn")
+  // là ràng buộc, không phải nội dung: trước đây bản dự phòng đưa nguyên văn lên hình (kit farm lượt đổi mẫu 20/12).
+  const isInstruction = (c) =>
+    /^(không|đừng|cấm|chỉ dùng|kêu gọi|dẫn nguồn|ghi rõ|ghi credit|có (phiên âm|giấy phép|credit)|ảnh (cc|có)|nhạc có|số liệu phải|cần \d)/iu.test(c.trim()) ||
+    /\b(không bịa|không claim|không nêu|không ghi|giấy phép|ghi credit|dẫn nguồn)\b/iu.test(c);
+  return rawClauses.flatMap((c) => smartSplitClause(c, 11)).filter((c) => countWords(c) >= 2 && !isInstruction(c));
 }
 
 /**

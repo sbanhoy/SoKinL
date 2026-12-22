@@ -3,27 +3,165 @@
     "niche": "chạy bộ 5K cho người mới",
     "mascot": "Sên — ốc sên đeo kính, tự vẽ, không dựa nhân vật có bản quyền",
     "widgets": 3,
-    "rule": "mỗi mảnh trả lời đúng một việc; số trên widget tự tính, không bịa"
+    "rule": "mỗi mảnh trả lời đúng một việc; số trên widget tự tính, không bịa",
+    "cards": "scenes[].card: thẻ cảnh 2 (meter), 4 (bars), 5 (number); chữ/số trên hình chỉ lấy từ file này"
   },
-  "mascot": { "name": "Sên", "poses": ["point", "nod", "watch"] },
+  "mascot": {
+    "name": "Sên",
+    "poses": [
+      "point",
+      "nod",
+      "watch"
+    ]
+  },
   "scenes": [
-    { "id": "s01-hook", "type": "ne-hook", "layout": "hook", "kicker": "CHẠY 5K LẦN ĐẦU", "title": "HỤT HƠI Ở CÂY THỨ HAI", "note": "Không phải vì yếu." },
-    { "id": "s02-why", "type": "ne-why", "layout": "why", "kicker": "VÌ SAO", "title": "CẢM HỨNG KHÔNG ĐỦ 5 CÂY", "note": "" },
-    { "id": "s03-pieces", "type": "ne-pieces", "layout": "pieces", "kicker": "BA VIỆC", "title": "GIỮ SỨC TỪ CÂY MỘT", "note": "" },
-    { "id": "s04-mistake", "type": "ne-mistake", "layout": "mistake", "kicker": "LỖI PHỔ BIẾN", "title": "500 MÉT ĐẦU, CHẠY HẾT SỨC", "note": "" },
-    { "id": "s05-now", "type": "ne-now", "layout": "now", "kicker": "VIỆC LÀM ĐƯỢC NGAY", "title": "1 KM, PACE 6:30", "note": "Chậm hơn bạn muốn, đúng bằng bạn cần.", "cta": "LƯU LẠI ĐỂ MAI CHẠY" }
+    {
+      "id": "s01-hook",
+      "type": "ne-hook",
+      "layout": "hook",
+      "kicker": "CHẠY 5K LẦN ĐẦU",
+      "title": "HỤT HƠI Ở CÂY THỨ HAI",
+      "note": "Không phải vì yếu.",
+      "bubble": "pace nào?"
+    },
+    {
+      "id": "s02-why",
+      "type": "ne-why",
+      "layout": "why",
+      "kicker": "VÌ SAO",
+      "title": "CẢM HỨNG KHÔNG ĐỦ 5 CÂY",
+      "note": "",
+      "card": {
+        "kind": "meter",
+        "label": "SỨC CÒN LẠI",
+        "ticks": [
+          "cây 1",
+          "cây 3",
+          "cây 5"
+        ],
+        "to": 0.24
+      }
+    },
+    {
+      "id": "s03-pieces",
+      "type": "ne-pieces",
+      "layout": "pieces",
+      "kicker": "BA VIỆC",
+      "title": "GIỮ SỨC TỪ CÂY MỘT",
+      "note": ""
+    },
+    {
+      "id": "s04-mistake",
+      "type": "ne-mistake",
+      "layout": "mistake",
+      "kicker": "LỖI PHỔ BIẾN",
+      "title": "500 MÉT ĐẦU, CHẠY HẾT SỨC",
+      "note": "",
+      "card": {
+        "kind": "bars",
+        "label": "500 MÉT ĐẦU",
+        "rows": [
+          {
+            "name": "chạy dốc",
+            "minutes": [
+              5,
+              6,
+              8
+            ],
+            "total": "19:00"
+          },
+          {
+            "name": "chia đều",
+            "minutes": [
+              6,
+              6,
+              6
+            ],
+            "total": "18:00",
+            "best": true,
+            "when": [
+              1,
+              0.2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s05-now",
+      "type": "ne-now",
+      "layout": "now",
+      "kicker": "VIỆC LÀM ĐƯỢC NGAY",
+      "title": "1 KM, PACE 6:30",
+      "note": "Chậm hơn bạn muốn, đúng bằng bạn cần.",
+      "cta": "LƯU LẠI ĐỂ MAI CHẠY",
+      "prop": "watch",
+      "card": {
+        "kind": "number",
+        "value": "6:30",
+        "unit": "/km",
+        "sub": "một cây số, mai chạy thử",
+        "popFrom": 0.8,
+        "popDelay": 0.15
+      }
+    }
   ],
   "widgets": [
-    { "id": "pace", "kind": "number", "label": "PACE GIỮ ĐƯỢC", "value": "6:00", "unit": "/km", "sub": "30:00 cho 5 km", "when": [0, 0.4] },
     {
-      "id": "split", "kind": "bars", "label": "CHIA ĐỀU", "when": [3, 0.3],
+      "id": "pace",
+      "kind": "number",
+      "label": "PACE GIỮ ĐƯỢC",
+      "value": "6:00",
+      "unit": "/km",
+      "sub": "30:00 cho 5 km",
+      "when": [
+        0,
+        0.4
+      ]
+    },
+    {
+      "id": "split",
+      "kind": "bars",
+      "label": "CHIA ĐỀU",
+      "when": [
+        3,
+        0.3
+      ],
       "unit": "phút mỗi cây",
       "rows": [
-        { "name": "chia đều", "minutes": [6, 6, 6], "total": "18:00", "best": true },
-        { "name": "chạy dốc", "minutes": [5, 6, 8], "total": "19:00" }
+        {
+          "name": "chia đều",
+          "minutes": [
+            6,
+            6,
+            6
+          ],
+          "total": "18:00",
+          "best": true
+        },
+        {
+          "name": "chạy dốc",
+          "minutes": [
+            5,
+            6,
+            8
+          ],
+          "total": "19:00"
+        }
       ],
       "note": "lệch nhau thì cộng lại mất thêm 1 phút"
     },
-    { "id": "warm", "kind": "clock", "label": "KHỞI ĐỘNG", "minutes": 5, "sub": "2 phút đi bộ nhanh + 3 phút chạy chậm", "when": [6, 0.3] }
+    {
+      "id": "warm",
+      "kind": "clock",
+      "label": "KHỞI ĐỘNG",
+      "minutes": 5,
+      "sub": "2 phút đi bộ nhanh + 3 phút chạy chậm",
+      "when": [
+        6,
+        0.3
+      ],
+      "prop": "watch"
+    }
   ]
 }

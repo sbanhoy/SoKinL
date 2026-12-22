@@ -29,6 +29,7 @@ import { injectKitStylePalette } from "./kit-style-inject.mjs";
 import { detectPaletteRoles, swapPaletteForInverted } from "./kit-style-roles.mjs";
 import { FILL_KITS } from "./board-specs.mjs";
 import { fillProject } from "./board-fill.mjs";
+import { fillCanvasProject } from "./big-canvas-map.mjs";
 
 const FRAMEJAM_LOCAL_URL = process.env.FRAMEJAM_URL || "http://localhost:2400";
 const FRAMEJAM_PUBLIC_URL = process.env.FRAMEJAM_PUBLIC_URL || "https://framejam.sokinl.io.vn";
@@ -1181,6 +1182,10 @@ export async function adaptKitTemplateDraft(projectDir, kitId, prompt = "", prod
     return await buildViralKidsStoryDraft(dir, cleanPrompt);
   }
 
+  // big-canvas (22/12/2026): bản đồ và lời đọc phải sinh từ cùng một dàn ý. Để ngoài khối try bên dưới:
+  // không điền được thì báo lỗi, không rơi về cách chép chữ (giữ sơ đồ mẫu «Cửa hàng online» cho đề khác).
+  if (kitId === "big-canvas") return await fillCanvasProject(dir, cleanPrompt);
+
   // [GEMINI-V5 — Viral hóa toàn bộ 40 Kit trên Studio như kids-story]:
   // Kích hoạt bộ máy Viral chuyên biệt (Curated Viral Presets + LLM theo KIT_VIRAL_DNA + Safe Cues + Schema Sync)
   try {
@@ -1549,6 +1554,25 @@ export function collectRoleSources(dir) {
   return out;
 }
 
+/**
+ * Kit tầng đóng băng có mặt nền SÁNG CỐ ĐỊNH mà chữ lại theo `--ink`: palette tối của Style làm chữ sáng
+ * trên nền sáng (không đọc được). Không sửa được kit → cho mặt nền đó theo `--paper` ngay trong bản phủ.
+ * tiep31g 21/12/2026: farm (styles/kraft.css `.cap-box` rgba(252,247,236) + `.cw` theo --ink-rgb) → phụ đề
+ * chỉ thấy chữ đang đọc (cam), còn lại trắng trên kem.
+ */
+/** Kit của project khi nơi gọi không truyền kitId (mcp, /api style): đọc sokinl-kit.json. */
+function projectKitId(dir) {
+  try { return String(JSON.parse(fs.readFileSync(path.join(dir, "sokinl-kit.json"), "utf8")).kit || ""); } catch { return ""; }
+}
+const KIT_STYLE_FIXUPS = {
+  farm: [
+    `/* kit-fixup farm: thanh phụ đề theo --paper (kit cố định nền kem, chữ theo --ink) */`,
+    `.cap-box { background: rgb(var(--paper-rgb) / 0.94); border-color: rgb(var(--ink-rgb) / 0.18); }`,
+    `/* kit-fixup farm: chữ hook luôn nằm trên ảnh; kit trộn màu từ --paper, palette tối → chữ xám */`,
+    `.hook-line { color: var(--on-photo, #fffaf0); }`,
+  ],
+};
+
 /** Áp dụng bảng màu (`palette`) và nhịp (`pacing`) từ một Style/Playbook của SoKinL AI vào project Studio. */
 export function applyFramejamStyleToProject(projectDir, styleOrOpts) {
   const dir = path.resolve(projectDir);
@@ -1606,6 +1630,7 @@ export function applyFramejamStyleToProject(projectDir, styleOrOpts) {
     `  --card: var(--surface);`,
     ...paletteAliases.map(([name, role]) => `  ${name}: ${roleVar(role)};`),
     `}`,
+    ...(KIT_STYLE_FIXUPS[kitId || projectKitId(dir)] || []),
   ].join("\n") + "\n";
 
   fs.mkdirSync(path.join(dir, "data"), { recursive: true });

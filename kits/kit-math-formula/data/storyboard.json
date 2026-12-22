@@ -154,7 +154,22 @@
       "layout": "picture",
       "kicker": "HÌNH MỌC RA",
       "title": "MỘT PHÉP QUAY NỬA VÒNG",
-      "note": "Từ một, quay nửa vòng, tới trừ một."
+      "note": "Từ một, quay nửa vòng, tới trừ một.",
+      "picture": {
+        "kind": "circle",
+        "start": {
+          "label": "1"
+        },
+        "end": {
+          "label": "−1"
+        },
+        "sum": {
+          "label": "−1 + 1"
+        },
+        "result": {
+          "label": "= 0"
+        }
+      }
     },
     {
       "id": "s05-so",

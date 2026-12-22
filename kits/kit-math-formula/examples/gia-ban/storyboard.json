@@ -1,0 +1,264 @@
+{
+  "meta": {
+    "topic": "Công thức tính giá bán từ giá vốn và tỉ lệ lãi",
+    "symbols": 6,
+    "rule": "mỗi phần một nhịp; không hiện cả công thức cùng lúc",
+    "note": "Ví dụ số 70.000 đ, lãi 30% giá bán; số minh hoạ ghi rõ Ví dụ"
+  },
+  "formula": {
+    "size": 120,
+    "blocks": [
+      {
+        "id": "gb",
+        "operator": false,
+        "sup": false,
+        "when": [
+          0,
+          0.1
+        ],
+        "ring": [
+          0,
+          0.3
+        ],
+        "label": "Giá bán",
+        "name": "KHÁCH TRẢ",
+        "value": "số tiền ghi trên nhãn một món",
+        "text": "Giá bán"
+      },
+      {
+        "id": "eq",
+        "tex": "=",
+        "operator": true,
+        "sup": false,
+        "when": [
+          0,
+          0.6
+        ],
+        "ring": null,
+        "label": "=",
+        "name": "BẰNG",
+        "value": ""
+      },
+      {
+        "id": "gv",
+        "operator": false,
+        "sup": false,
+        "part": "num",
+        "when": [
+          0,
+          0.9
+        ],
+        "ring": [
+          1,
+          0.3
+        ],
+        "label": "Giá vốn",
+        "name": "BẠN BỎ RA",
+        "value": "tiền nhập hoặc làm ra một món",
+        "text": "Giá vốn"
+      },
+      {
+        "id": "one",
+        "tex": "1",
+        "operator": false,
+        "sup": false,
+        "part": "den",
+        "when": [
+          0,
+          1.6
+        ],
+        "ring": [
+          3,
+          0.4
+        ],
+        "label": "1 − lãi",
+        "name": "PHẦN CỦA GIÁ VỐN",
+        "value": "ví dụ: 1 − 0,3 = 0,7"
+      },
+      {
+        "id": "minus",
+        "tex": "-",
+        "operator": true,
+        "sup": false,
+        "part": "den",
+        "when": [
+          0,
+          1.8
+        ],
+        "ring": null,
+        "label": "−",
+        "name": "TRỪ",
+        "value": ""
+      },
+      {
+        "id": "lai",
+        "operator": false,
+        "sup": false,
+        "part": "den",
+        "when": [
+          0,
+          2.0
+        ],
+        "ring": [
+          2,
+          0.3
+        ],
+        "label": "Tỉ lệ lãi",
+        "name": "MỤC TIÊU",
+        "value": "phần lãi tính trên giá bán, ví dụ 30%",
+        "text": "tỉ lệ lãi"
+      }
+    ],
+    "note": "text = chữ thường (tiếng Việt) không qua KaTeX; part=num/den gom vào tử/mẫu phân số dựng bằng CSS"
+  },
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "type": "mf-hook",
+      "layout": "hook",
+      "kicker": "GIÁ BÁN VÀ TỈ LỆ LÃI",
+      "title": "CỘNG 30% CHƯA CHẮC LÃI 30%",
+      "note": "Một công thức cho đúng mức lãi bạn muốn."
+    },
+    {
+      "id": "s02-formula",
+      "type": "mf-formula",
+      "layout": "formula",
+      "kicker": "CÔNG THỨC",
+      "title": "",
+      "note": ""
+    },
+    {
+      "id": "s03-boc",
+      "type": "mf-break",
+      "layout": "break",
+      "kicker": "BÓC TỪNG PHẦN",
+      "title": "",
+      "note": ""
+    },
+    {
+      "id": "s04-hinh",
+      "type": "mf-picture",
+      "layout": "picture",
+      "kicker": "VÍ DỤ · HÌNH MỌC RA",
+      "title": "MỘT THANH, HAI KHÚC",
+      "note": "",
+      "picture": {
+        "kind": "bar",
+        "total": {
+          "label": "GIÁ BÁN",
+          "value": "100.000 đ"
+        },
+        "parts": [
+          {
+            "label": "GIÁ VỐN · 70%",
+            "value": "70.000 đ",
+            "share": 0.7
+          },
+          {
+            "label": "LÃI · 30%",
+            "value": "30.000 đ",
+            "share": 0.3,
+            "accent": true
+          }
+        ],
+        "note": "Ví dụ: 70.000 đ ÷ 0,7 = 100.000 đ"
+      }
+    },
+    {
+      "id": "s05-so",
+      "type": "mf-numbers",
+      "layout": "numbers",
+      "kicker": "VÍ DỤ · THAY SỐ",
+      "title": "",
+      "note": ""
+    },
+    {
+      "id": "s06-chot",
+      "type": "mf-close",
+      "layout": "close",
+      "kicker": "CHỐT",
+      "title": "ĐẶT LÃI THEO GIÁ BÁN THÌ CHIA",
+      "note": "Tính lãi trên giá vốn thì nhân giá vốn với (1 + tỉ lệ lãi).",
+      "cta": "LƯU LẠI KHI ĐỊNH GIÁ"
+    }
+  ],
+  "circle": {
+    "draws": [
+      {
+        "kind": "frame",
+        "when": [
+          0,
+          0.2
+        ]
+      },
+      {
+        "kind": "part",
+        "i": 0,
+        "when": [
+          1,
+          0.1
+        ]
+      },
+      {
+        "kind": "part",
+        "i": 1,
+        "when": [
+          1,
+          1.6
+        ]
+      },
+      {
+        "kind": "total",
+        "when": [
+          2,
+          0.4
+        ]
+      },
+      {
+        "kind": "note",
+        "when": [
+          2,
+          2.2
+        ]
+      }
+    ]
+  },
+  "numbers": [
+    {
+      "text": "Giá vốn = 70.000 đ",
+      "when": [
+        0,
+        0.3
+      ]
+    },
+    {
+      "text": "Tỉ lệ lãi = 30%",
+      "when": [
+        0,
+        2.2
+      ]
+    },
+    {
+      "latex": "1 - 0{,}3 = 0{,}7",
+      "when": [
+        1,
+        0.2
+      ]
+    },
+    {
+      "text": "70.000 ÷ 0,7 = 100.000 đ",
+      "when": [
+        1,
+        2.4
+      ]
+    },
+    {
+      "text": "Lãi 30.000 đ = 30% giá bán",
+      "when": [
+        2,
+        0.3
+      ]
+    }
+  ]
+}

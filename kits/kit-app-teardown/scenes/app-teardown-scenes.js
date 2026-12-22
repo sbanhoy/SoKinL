@@ -1,348 +1,313 @@
-/* kit-app-teardown — 5 cảnh bóc máy phần cứng, chỉ nhạc.
+/* kit-app-teardown — 5 cảnh bung máy 3D, chỉ nhạc.
    Hợp đồng dữ liệu:
-     window.TIMING    = { duration, fps, beat0, beatLen, aspect:{safe} }
-     window.STORYBOARD= { meta:{bpm,style}, scenes:[{ id, type, at, dur, ... }] }
+     window.TIMING    = { duration, fps, scenes:{id:{start,end}} }
+     window.STORYBOARD= { meta:{device,source}, scenes:[{ id, type, at, dur, ... }] }
      window.BRAND     = { name, logoMark, url, ... }
-   Luật template gốc: R1 hold exploded ≥0,8s + outro ≥1,0s; R4 hiệu ứng toàn màn hình ≤3 lần;
-   Q3 cấm rung handheld; Q4 spotlight sheen 1 lần; camera Z-axis bằng CSS 3D thuần.
-   Mọi thời điểm lấy từ TIMING/storyboard.at; không Date, không rAF, không CSS animation. */
+   Máy 3D: assets/vendor/teardown3d (nguồn three-src/). Chữ: timeline GSAP. Cả hai là hàm của thời gian tua,
+   không Date, không rAF, không CSS animation. */
 
 (function () {
-  const el = (tag, className, text) => {
+  const SAMPLE_SHOT = "assets/packshot/device-core.png";
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (parent, tag, className, text) => {
     const node = document.createElement(tag);
     if (className) node.className = className;
     if (text != null) node.textContent = text;
+    parent.append(node);
     return node;
   };
 
-  // LCG tất định: cùng seed → cùng bố cục hạt, render lại vẫn khớp từng frame.
-  const rng = (seed) => {
-    let s = seed >>> 0;
-    return () => {
-      s = (s * 1664525 + 1013904223) >>> 0;
-      return s / 4294967296;
-    };
+  // ---------- màu: đọc biến CSS đang có hiệu lực, tính phần còn lại để chữ luôn đủ tương phản ----------
+  const parse = (value) => {
+    const probe = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+    probe.fillStyle = "#888";
+    probe.fillStyle = String(value || "").trim() || "#888";
+    probe.fillRect(0, 0, 1, 1);
+    return [...probe.getImageData(0, 0, 1, 1).data].slice(0, 3);
   };
+  const hex = (c) => `#${c.map((v) => Math.round(Math.min(255, Math.max(0, v))).toString(16).padStart(2, "0")).join("")}`;
+  const mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+  const lum = (c) => {
+    const [r, g, b] = c.map((v) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const contrast = (a, b) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
+  const readable = (from, to, bg, min) => { // kéo dần màu về phía `to` tới khi đủ tương phản
+    for (let k = 0; k <= 1; k += 0.05) if (contrast(mix(from, to, k), bg) >= min) return mix(from, to, k);
+    return to;
+  };
+  function readLook(root) {
+    const css = getComputedStyle(root);
+    const role = (name) => parse(css.getPropertyValue(`--${name}`) || css.getPropertyValue(`--kit-${name}`));
+    const [paper, ink, accent] = ["paper", "ink", "accent"].map(role);
+    const dark = lum(paper) < 0.22;
+    const max = Math.max(...paper, 1);
+    const low = dark ? mix(paper, [0, 0, 0], 0.25) : paper.map((v) => (v * v * 0.985) / max);
+    const bg = [mix(paper, [255, 255, 255], dark ? 0.09 : 0.46), paper, low];
+    const worst = dark ? bg[0] : low; // chữ nằm trên cả dải nền: tính với đoạn khó đọc nhất
+    return { bg: bg.map(hex), ink: hex(ink), sub: hex(readable(mix(ink, paper, 0.22), ink, worst, 5.2)), accent: hex(accent), accentText: hex(readable(accent, ink, worst, 5)), dark };
+  }
 
-  const FONT_STEPS = [
-    [8, 156],
-    [11, 122],
-    [14, 100],
-    [18, 86],
-  ];
-  const fitSize = (text, preset = FONT_STEPS) => {
-    const n = String(text || "").length;
-    for (const [max, size] of preset) if (n <= max) return size;
-    return preset[preset.length - 1][1];
+  // ---------- chữ ----------
+  // Ước lượng bề rộng theo số ký tự (font có thể chưa nạp lúc dựng nên không đo DOM); hạ cỡ tới khi gói vừa số dòng.
+  const fitLines = (text, { width = 820, sizes, em, maxLines = 2 }) => {
+    const words = String(text || "").trim().split(/\s+/).filter(Boolean);
+    for (const size of sizes) {
+      const per = width / (em * size);
+      let lines = 1;
+      let cur = 0;
+      let ok = true;
+      for (const w of words) {
+        if (w.length > per) { ok = false; break; }
+        if (cur && cur + 1 + w.length > per) { lines += 1; cur = w.length; }
+        else cur += (cur ? 1 : 0) + w.length;
+      }
+      if (ok && lines <= maxLines) return size;
+    }
+    return sizes[sizes.length - 1];
+  };
+  const SERIF = 0.45; // Instrument Serif VN: bề rộng trung bình mỗi ký tự / cỡ chữ
+  const SANS = 0.6; // Be Vietnam Pro đậm
+  const title = (parent, text, sizes, maxLines) => {
+    const node = el(parent, "div", "at-title", text);
+    node.style.fontSize = `${fitLines(text, { sizes, em: SERIF, maxLines })}px`;
+    return node;
+  };
+  // chữ Studio điền hay viết hoa toàn bộ: đưa về chữ thường (giữ từ viết tắt không dấu như CPU)
+  const calm = (text) => {
+    const s = String(text || "").trim();
+    const shouting = s.length > 2 && s === s.toUpperCase() && /[^\x00-\x7F]|\s/.test(s);
+    return shouting ? s[0] + s.slice(1).toLowerCase() : s;
+  };
+  // readout dạng «SOI / NỒI HƠI»: bỏ nhãn máy; trùng dòng nhỏ phía trên thì thay câu chung
+  const readoutText = (text, kicker) => {
+    const s = calm(String(text || "").replace(/^\s*soi\s*\/\s*/i, ""));
+    return s && s.toLowerCase() === String(kicker || "").trim().toLowerCase() ? "Ai làm việc gì" : s;
+  };
+  // nhãn lớp: «short» là tên, phần còn lại của «label» là vai trò; không in lại tên hai lần
+  const splitLabel = (L) => {
+    const label = String(L.label || "").trim();
+    const short = String(L.short || "").trim();
+    if (!short) return [label, ""];
+    const same = label.toLowerCase().startsWith(short.toLowerCase());
+    const rest = same ? label.slice(short.length).replace(/^[\s,:;.–—-]+/, "") : label;
+    return [same ? label.slice(0, short.length) : calm(short), rest];
   };
 
   function build(T, board, brand) {
     const root = document.getElementById("root");
-    const style = root.dataset.style || board.meta?.style || "lab-steel";
     const stage = document.getElementById("at-stage");
-    const grid = document.getElementById("at-grid");
-    const scan = document.getElementById("at-scan");
-    const flashEl = document.getElementById("at-flash");
+    const canvas = document.getElementById("at-canvas");
+    const lines = document.getElementById("at-lines");
+    const scenes = (board.scenes || []).slice().sort((a, b) => a.at - b.at);
+    const D = T.duration;
+    const look = readLook(root);
+    for (const [k, v] of [["--sub", look.sub], ["--accent-text", look.accentText]]) root.style.setProperty(k, v);
+
+    const hero = scenes.find((s) => s.type === "at-hero") || {};
+    // nguồn số liệu chỉ đúng cho đúng thiết bị nó mô tả: đổi tên máy là dòng nguồn và số in trên nắp tự ẩn
+    const source = board.meta?.source;
+    const sourced = source && source.for === hero.name;
+    const world = window.Teardown3D.create({ canvas, look, board: { ...board, scenes }, timing: T, factLines: sourced ? source.plate || [] : [] });
+    const beats = world.beats;
 
     const tl = gsap.timeline({ paused: true });
     window.__timelines = window.__timelines || {};
     window.__timelines.main = tl;
 
-    const D = T.duration;
-    const B = (n) => T.beat0 + T.beatLen * n;
-    const warm = style === "studio-warm";
-    const neon = style === "neon-teardown";
+    const enter = (nodes, t, step = 0.08) => [].concat(nodes).filter(Boolean).forEach((n, i) =>
+      tl.fromTo(n, { autoAlpha: 0, y: 34 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power4.out" }, t + i * step));
+    const leave = (node, t) => tl.to(node, { autoAlpha: 0, y: -18, duration: 0.22, ease: "power1.in" }, t);
 
-    // ---------- nền: lưới trôi + quầng quét + camera đẩy rất nhẹ suốt phim ----------
-    for (let x = 0; x <= 1140; x += 90) {
-      const i = el("i", "v");
-      i.style.left = `${x}px`;
-      grid.append(i);
-    }
-    for (let y = 0; y <= 1980; y += 90) {
-      const i = el("i", "h");
-      i.style.top = `${y}px`;
-      grid.append(i);
-    }
-    tl.fromTo(grid, { y: 0 }, { y: -90, duration: D, ease: "none" }, 0);
-    tl.fromTo(scan, { y: -320 }, { y: 1980, duration: D * 0.92, ease: "none" }, 0);
-    tl.fromTo(stage, { scale: 1 }, { scale: 1.015, duration: D, ease: "none" }, 0);
-
-    // ---------- hạt trợ giúp ----------
-    const fadeIn = (node, t, o = {}) =>
-      tl.fromTo(node, { autoAlpha: 0, y: o.y ?? 26 }, { autoAlpha: 1, y: 0, duration: o.d ?? 0.45, ease: o.ease ?? "power3.out", stagger: o.stagger ?? 0 }, t);
-    const riseIn = (node, t, o = {}) => {
-      tl.set(node, { yPercent: o.from ?? 112, autoAlpha: 1 }, 0);
-      return tl.fromTo(node, { yPercent: o.from ?? 112 }, { yPercent: 0, duration: o.d ?? 0.6, ease: o.ease ?? "expo.out" }, t);
-    };
-    const fullFlash = (t, a = 0.14) => tl.fromTo(flashEl, { opacity: a }, { opacity: 0, duration: 0.2, ease: "power2.out", immediateRender: false }, t);
-
-    // ---------- 5 cảnh ----------
-    const scenes = (board.scenes || []).slice().sort((a, b) => a.at - b.at);
+    let labels = [];
+    let machineFrom = 0; // có ảnh thật che phía trước thì máy 3D chỉ hiện từ lúc ảnh rời đi
     scenes.forEach((spec, index) => {
-      const start = spec.at;
-      const next = scenes[index + 1];
-      const end = next ? next.at : D;
-      const section = el("section", `scene at-scene-${spec.type}`);
+      const start = T.scenes?.[spec.id]?.start ?? spec.at;
+      const end = scenes[index + 1] ? T.scenes?.[scenes[index + 1].id]?.start ?? scenes[index + 1].at : D;
+      const section = el(stage, "section", `scene at-scene-${spec.type}`);
       section.id = `sc-${spec.id}`;
-      stage.append(section);
-      gsap.set(section, { autoAlpha: index === 0 ? 1 : 0 });
-      // cảnh sau phải được bật đúng mốc cắt, nếu không nó nằm lại autoAlpha 0 và khung trống
-      if (index > 0) tl.set(section, { autoAlpha: 1 }, start);
+      const head = el(section, "div", "at-head");
+      const kicker = spec.kicker && spec.type !== "at-outro" ? el(head, "div", "at-kicker", spec.kicker) : null;
 
-      if (spec.kicker) section.append(el("div", "at-kicker", spec.kicker));
-
-      // ---------- 1. hero macro ----------
+      // ---------- 1. máy nguyên khối, nắp hé ----------
       if (spec.type === "at-hero") {
-        const plate = el("div", "at-plate");
-        const shot = el("img", "at-shot");
-        shot.src = spec.shot || "assets/packshot/device-core.png";
-        shot.alt = spec.name || "device";
-        const sheen = el("div", "at-sheen");
-        plate.append(shot, sheen);
-        section.append(plate);
-
-        const mask = el("div", "at-name-mask");
-        const name = el("span", "at-name", spec.name || "");
-        name.style.fontSize = `${fitSize(spec.name, [[11, 124], [16, 100], [22, 84], [30, 72]])}px`;
-        mask.append(name);
-        section.append(mask);
-        if (spec.category) section.append(el("div", "at-cat", spec.category));
-        if (spec.price) section.append(el("div", "at-price", spec.price));
-
-        tl.set(plate, { autoAlpha: 0, scale: 1.14, y: 120 }, 0);
-        tl.to(plate, { autoAlpha: 1, scale: 1, y: 0, duration: 1.05, ease: "power3.out" }, start);
-        tl.fromTo(plate, { scale: 1 }, { scale: 1.045, duration: end - start, ease: "none", immediateRender: false }, start + 1.05);
-        // Q4: sheen chỉ 1 lần cho chủ thể chính
-        tl.fromTo(sheen, { backgroundPosition: "128% 0" }, { backgroundPosition: "-28% 0", duration: 0.85, ease: "power2.inOut" }, start + 0.42);
-        riseIn(name, start + 0.5, { d: warm ? 0.72 : 0.58 });
-        if (spec.category) fadeIn(section.querySelector(".at-cat"), start + 0.78, { d: 0.4, y: 20 });
-        if (spec.price) fadeIn(section.querySelector(".at-price"), start + 0.94, { d: 0.34, y: 16 });
+        // tên dài: ưu tiên một dòng cỡ vừa, hết cách mới hai dòng (hai dòng thì chữ dễ chạm máy)
+        const oneLine = fitLines(spec.name, { sizes: [136, 122, 108, 96, 1], em: SERIF, maxLines: 1 }) > 1;
+        title(head, spec.name, oneLine ? [136, 122, 108, 96] : [104, 96, 84], oneLine ? 1 : 2);
+        if (spec.category) {
+          const c = el(head, "div", "at-line", spec.category);
+          c.style.fontSize = `${fitLines(spec.category, { sizes: [66, 60, 54], em: 0.41, maxLines: 1 })}px`;
+        }
+        if (spec.price) el(head, "div", "at-price", spec.price);
+        const shot = spec.shot || board.meta?.shot;
+        if (shot && shot !== SAMPLE_SHOT) {
+          const card = el(section, "div", "at-photo");
+          const img = el(card, "img");
+          img.src = shot;
+          img.alt = spec.name || "";
+          tl.fromTo(img, { scale: 1.08 }, { scale: 1, duration: 1.7, ease: "power1.out" }, start);
+          machineFrom = Math.max(start + 1.2, end - 0.95);
+          tl.to(card, { autoAlpha: 0, scale: 0.94, y: -60, duration: 0.4, ease: "power2.in" }, machineFrom);
+        }
+        leave(head, end - 0.3); // khung đầu đã đủ chữ: dùng làm ảnh bìa được
       }
 
-      // ---------- 2. exploded view ----------
+      // ---------- 2. bung từng lớp, nhãn có đường chỉ bám vào bộ phận ----------
       if (spec.type === "at-exploded") {
-        const rig = el("div", "at-rig");
-        const tilt = el("div", "at-tilt");
-        rig.append(tilt);
-        section.append(rig);
-
-        const layers = (spec.layers || []).slice().sort((a, b) => b.z - a.z);
-        const plates = layers.map((L) => {
-          const plate = el("div", "at-layer");
-          const w = L.w || 640;
-          const h = Math.round(w * 0.64);
-          plate.style.width = `${w}px`;
-          plate.style.height = `${h}px`;
-          plate.style.marginLeft = `${-w / 2}px`;
-          plate.style.marginTop = `${-h / 2}px`;
-          if (L.shot) {
-            const img = el("img", "at-layer-shot");
-            img.src = L.shot;
-            img.alt = L.label || "layer";
-            plate.append(img);
-          }
-          if (L.kind === "chip") {
-            const chip = el("div", "at-chip");
-            chip.style.cssText = "position:absolute;left:50%;top:50%;width:210px;height:210px;margin:-105px 0 0 -105px;border:2px solid var(--accent);border-radius:6px;background:color-mix(in srgb, var(--accent) 12%, var(--surface));";
-            plate.append(chip);
-          }
-          const tag = el("div", "at-layer-tag", `${L.index || ""} ${L.short || ""}`.trim());
-          tag.dataset.layoutAllowOverlap = ""; // nhãn nằm trên từng lớp 3D, chồng nhau là chủ ý
-          tag.dataset.layoutAllowOcclusion = ""; // lớp dưới che một phần nhãn lớp trên khi bung Z
-          plate.append(tag);
-          tilt.append(plate);
-          return { node: plate, spec: L };
+        const name = title(head, hero.name || board.meta?.device || "", [76, 68, 60, 52], 1);
+        enter([kicker, name], start + 0.02);
+        labels = (spec.layers || []).slice(0, 6).map((L) => {
+          const node = el(section, "div", "at-lab");
+          const [a, b] = splitLabel(L);
+          const big = el(node, "b", null, a);
+          const sizeA = fitLines(a, { width: 304, sizes: [40, 36, 32, 28], em: SANS + 0.02, maxLines: a.length > 14 ? 2 : 1 });
+          big.style.fontSize = `${sizeA}px`;
+          if (b) el(node, "span", null, b);
+          const rows = Math.ceil(b.length / 17);
+          const path = document.createElementNS(NS, "path");
+          path.setAttribute("fill", "none");
+          path.setAttribute("stroke", look.ink);
+          path.setAttribute("stroke-width", "2.5");
+          const dot = document.createElementNS(NS, "circle");
+          dot.setAttribute("r", "7");
+          dot.setAttribute("fill", look.accent);
+          lines.append(path, dot);
+          return { node, path, dot, tall: sizeA * 1.15 * (a.length > 14 ? 2 : 1) + rows * 37 };
         });
-
-        const calls = el("div", "at-calls");
-        layers.forEach((L) => {
-          const row = el("div", "at-call");
-          row.append(el("i", null, L.index || ""), el("span", null, L.label || ""), el("b", null, L.short || ""));
-          calls.append(row);
-        });
-        section.append(calls);
-
-        // đóng khớp: mọi lớp nằm cùng mặt phẳng, nhìn như một khối máy nguyên vẹn
-        plates.forEach(({ node }) => tl.set(node, { z: 0, y: 0, autoAlpha: 1 }, 0));
-        // nghiêng sang góc trục đo rồi bung theo Z
-        tl.fromTo(tilt, { rotateX: 0, rotateZ: 0, scale: 1 }, { rotateX: 54, rotateZ: -32, scale: 0.86, duration: 0.55, ease: "power2.inOut", immediateRender: false }, start + 0.06);
-        plates.forEach(({ node, spec: L }, i) => {
-          if (!L.z) return;
-          tl.to(node, { z: L.z * 0.62, y: -L.z * 0.12, duration: 0.6, ease: "power2.out" }, start + 0.5 + i * 0.07);
-          tl.to(node, { autoAlpha: i === plates.length - 1 ? 1 : 0.94, duration: 0.4, ease: "power1.out" }, start + 0.5 + i * 0.07);
-        });
-        tl.fromTo(calls.children, { autoAlpha: 0, x: -26 }, { autoAlpha: 1, x: 0, duration: 0.34, ease: "power2.out", stagger: 0.07 }, start + 0.86);
-        // HOLD tĩnh ≥0,8s (R1): từ 1,5s tới 3,0s không có gì chuyển động trên khối máy
-        tl.to(tilt, { rotateX: 54, rotateZ: -32, duration: 0.01 }, start + 1.5);
-        // đóng khớp dứt khoát, hạ chấn cục bộ trên khối máy (R4: không rung toàn màn hình)
-        plates.forEach(({ node, spec: L }) => {
-          if (!L.z) return;
-          tl.to(node, { z: 0, y: 0, duration: 0.26, ease: "power4.in" }, start + 3.0);
-        });
-        tl.to(tilt, { rotateX: 0, rotateZ: 0, scale: 1, duration: 0.24, ease: "power3.in" }, start + 3.0);
-        tl.fromTo(tilt, { scale: 1 }, { scale: warm ? 1.02 : 1.035, duration: 0.08, ease: "power2.out", immediateRender: false }, start + 3.26);
-        tl.to(tilt, { scale: 1, duration: 0.12, ease: "power1.out" }, start + 3.34);
-        fullFlash(start + 3.26, 0.1);
-        tl.to(calls, { autoAlpha: 0, duration: 0.2, ease: "power1.in" }, start + 2.98);
+        if (world.illustrative) enter(el(section, "div", "at-note", "Hình 3D minh hoạ, không theo tỉ lệ"), start + 1.1);
+        leave(section, end - 0.45);
       }
 
-      // ---------- 3. hud telemetry ----------
+      // ---------- 3. máy chạy, bốn thông số ----------
       if (spec.type === "at-hud") {
-        const shot = el("img", "at-hud-shot");
-        shot.src = "assets/packshot/device-core.png";
-        shot.alt = spec.readout || "device";
-        section.append(shot);
-
-        const frame = el("div", "at-frame");
-        ["tl", "tr", "bl", "br"].forEach((k) => frame.append(el("div", `at-corner ${k}`)));
-        frame.append(el("div", "at-cross h"), el("div", "at-cross v"));
-        section.append(frame);
-        if (spec.readout) section.append(el("div", "at-readout", spec.readout));
-
-        const specsWrap = el("div", "at-specs");
-        (spec.specs || []).forEach((s) => {
-          const row = el("div", `at-spec${s.hero ? " hero" : ""}`);
-          const raw = `${s.value || ""} ${s.unit || ""}`.trim();
-          const val = el("div", "val", s.value || "");
-          // giá trị dài (vd "Buồng hơi kép") phải hạ cỡ, nếu không nó tràn mép phải 900px
-          if (!s.hero) val.style.fontSize = `${raw.length > 12 ? 54 : raw.length > 9 ? 64 : 74}px`;
-          if (s.unit) {
-            const unit = el("em", null, s.unit);
-            val.append(unit);
-          }
-          row.append(el("div", "lab", s.label || ""), val);
-          specsWrap.append(row);
+        // chữ điền lặp một ý cho mọi ô («bên trong» ×4) thì không nói được gì: chỉ giữ tên bộ phận
+        const all = (spec.specs || []).slice(0, 4);
+        const said = new Set(all.map((s) => `${s.value || ""} ${s.unit || ""}`.trim().toLowerCase()));
+        const hollow = all.length > 1 && said.size === 1;
+        const headline = hollow ? "Có gì bên trong" : readoutText(spec.readout, spec.kicker);
+        const read = headline ? title(head, headline, [96, 84, 72, 62], 1) : null;
+        enter([kicker, read], start + 0.42);
+        const wrap = el(section, "div", "at-specs");
+        // chữ hoa mang dấu (Ổ, Ế, Á) cao chạm nhãn nhỏ phía trên: có một ô như vậy thì cả bốn ô viết thường cho đều
+        const tall = all.some((s) => /^[A-ZĐ]\p{M}/u.test(String(s.value || "").normalize("NFD")));
+        const soft = (v) => (/^\p{Lu}\p{Ll}/u.test(v) ? v[0].toLowerCase() + v.slice(1) : v);
+        const specs = hollow ? all.map((s) => ({ value: calm(s.label) })) : tall ? all.map((s) => ({ ...s, value: soft(String(s.value || "").normalize("NFC")) })) : all;
+        const fitVal = (s) => fitLines(s.value, { width: Math.max(150, 396 - (s.unit ? String(s.unit).length * 19 + 12 : 0)), sizes: [112, 100, 88, 76, 66, 58], em: SERIF, maxLines: /\d/.test(s.value || "") ? 1 : 2 });
+        const same = Math.min(...specs.map(fitVal)); // bốn ô cùng một cỡ
+        specs.forEach((s, i) => {
+          const row = el(wrap, "div", `at-spec${s.hero ? " hero" : ""}`);
+          if (s.label) el(row, "div", "lab", s.label);
+          const val = el(row, "div", "val", s.value || "");
+          val.style.fontSize = `${same}px`;
+          if (s.unit) el(val, "em", null, s.unit);
+          enter(row, start + 0.62 + i * 0.17);
         });
-        section.append(specsWrap);
-
-        // reticle lao vào khóa tâm
-        tl.set(frame, { autoAlpha: 0 }, 0);
-        tl.set(shot, { autoAlpha: 0, scale: 0.9 }, 0);
-        fadeIn(shot, start, { d: 0.4, y: 0 });
-        const corners = frame.querySelectorAll(".at-corner");
-        tl.fromTo(corners, { autoAlpha: 0, scale: 1.5, x: -70, y: -70 }, { autoAlpha: 1, scale: 1, x: 0, y: 0, duration: 0.42, ease: "power3.out", stagger: 0.05 }, start + 0.1);
-        tl.to(frame, { autoAlpha: 1, duration: 0.01 }, start + 0.1);
-        tl.fromTo(frame.querySelectorAll(".at-cross"), { scaleX: 0, scaleY: 0, autoAlpha: 0 }, { scaleX: 1, scaleY: 1, autoAlpha: 1, duration: 0.3, ease: "power2.out" }, start + 0.34);
-
-        // 4 thông số hiện theo nhịp dứt khoát
-        const rows = specsWrap.children;
-        tl.fromTo(rows, { autoAlpha: 0, y: 46 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "power3.out", stagger: 0.24 }, start + 0.55);
-        // thông số đỉnh giáng xuống bằng slam entrance (1 lần toàn màn hình)
-        const heroRow = specsWrap.querySelector(".at-spec.hero .val");
-        if (heroRow) {
-          tl.fromTo(heroRow, { scale: 1.42, autoAlpha: 0.4 }, { scale: 1, autoAlpha: 1, duration: 0.3, ease: "power4.out", immediateRender: false }, start + 1.52);
-          fullFlash(start + 1.52, 0.16);
-        }
-        // cả khung trôi rất chậm để không đứng hình
-        tl.fromTo(section, { y: 0 }, { y: -18, duration: end - start, ease: "none" }, start);
+        leave(section, end - 0.24);
       }
 
-      // ---------- 4. macro detail cuts ----------
+      // ---------- 4. hai cận cảnh ----------
       if (spec.type === "at-detail") {
-        const macro = el("div", "at-macro");
-        const shot = el("img", "at-macro-shot");
-        shot.src = spec.shot || "assets/packshot/device-core.png";
-        shot.alt = "macro";
-        const laser = el("div", "at-laser");
-        laser.style.top = "760px";
-        const b1 = el("div", "at-bracket tl");
-        const b2 = el("div", "at-bracket br");
-        macro.append(shot, laser, b1, b2);
-        section.append(macro);
-
-        const meta = el("div", "at-meta");
-        [["MACRO", "4×"], ["TOL", "±0.02 mm"], ["LENS", "100mm f/2.8"]].forEach(([k, v]) => {
-          const row = el("b", null, `${k} `);
-          const em = el("em", null, v);
-          row.append(em);
-          meta.append(row);
-        });
-        section.append(meta);
-
-        const title = el("div", "at-cut-title");
-        const desc = el("div", "at-cut-desc");
-        section.append(title, desc);
-
-        const cuts = spec.cuts && spec.cuts.length ? spec.cuts : [{ title: "", desc: "", zoom: 2, x: 0, y: 0 }];
-        const cutAt = (i) => start + (i === 0 ? 0 : (end - start) * 0.5);
+        const cuts = (spec.cuts || []).slice(0, 2);
+        enter(kicker, start + 0.05);
+        const size = Math.min(...cuts.map((c) => fitLines(c.title, { sizes: [128, 114, 100, 88, 76], em: SERIF, maxLines: 1 })));
         cuts.forEach((cut, i) => {
-          const t = cutAt(i);
-          if (i > 0) {
-            tl.to([title, desc], { autoAlpha: 0, duration: 0.1, ease: "power1.in" }, t - 0.08);
+          const from = i ? beats.m2 : start;
+          const to = i || cuts.length < 2 ? end : beats.m2;
+          const group = el(head, "div", "at-cut");
+          group.style.cssText = "position:absolute;left:0;top:36px;width:820px";
+          const a = el(group, "div", "at-title", cut.title || "");
+          a.style.fontSize = `${size}px`;
+          const b = cut.desc ? el(group, "div", "at-line", cut.desc) : null;
+          enter([a, b], from + 0.08);
+          if (i === cuts.length - 1 && Array.isArray(spec.meta) && spec.meta.length) { // số đo phụ chỉ khi dữ liệu có
+            const m = el(group, "div", "at-meta");
+            spec.meta.forEach((r) => {
+              const [k, v] = Array.isArray(r) ? r : [r.k || r.label || "", r.v || r.value || ""];
+              const line = el(m, "div", null, `${k} `);
+              el(line, "b", null, v);
+            });
           }
-          // crash zoom 6 frame: bung cận cảnh rồi khựng lại
-          const zoom = Math.min(cut.zoom || 2, 1.7);
-          tl.fromTo(shot, { scale: zoom * 1.22, x: cut.x * 0.35, y: cut.y * 0.4 }, { scale: zoom, x: cut.x * 0.3, y: cut.y * 0.35, duration: 0.2, ease: "power3.out", immediateRender: false }, t);
-          tl.set(title, { textContent: cut.title || "" }, 0);
-          tl.set(desc, { textContent: cut.desc || "" }, 0);
-          title.style.fontSize = `${fitSize(cut.title, [[12, 88], [18, 74], [26, 62], [34, 54]])}px`;
-          fadeIn(title, t + 0.12, { d: 0.26, y: 26 });
-          fadeIn(desc, t + 0.2, { d: 0.24, y: 18 });
-          tl.fromTo(laser, { y: -520, autoAlpha: 0.9 }, { y: 560, autoAlpha: 0.9, duration: 0.42, ease: "power2.inOut", immediateRender: false }, t + 0.18);
-          tl.to(laser, { autoAlpha: 0, duration: 0.12 }, t + 0.58);
-          tl.fromTo([b1, b2], { autoAlpha: 0, scale: 1.4 }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, t + 0.06);
+          leave(group, to - 0.2);
         });
-        // khung macro trôi nhẹ giữa 2 cú cắt
-        tl.fromTo(shot, { y: 0 }, { y: -10, duration: end - start, ease: "none" }, start);
+        if (kicker) leave(kicker, end - 0.2);
       }
 
-      // ---------- 5. outro ----------
+      // ---------- 5. máy vẫn chạy, chữ kết ----------
       if (spec.type === "at-outro") {
-        const parts = el("div", "at-particles");
-        const rand = rng(20261106);
-        const P = [];
-        for (let i = 0; i < 26; i += 1) {
-          const p = el("i", "at-p");
-          const ang = rand() * Math.PI * 2;
-          const rad = 380 + rand() * 480;
-          p.style.left = `${540 + Math.cos(ang) * rad}px`;
-          p.style.top = `${790 + Math.sin(ang) * rad * 0.9}px`;
-          const s = 6 + Math.round(rand() * 8);
-          p.style.width = `${s}px`;
-          p.style.height = `${s}px`;
-          parts.append(p);
-          P.push({ node: p, dx: Math.cos(ang) * rad, dy: Math.sin(ang) * rad * 0.9 });
-        }
-        section.append(parts);
-
-        const logo = el("img", "at-logo");
+        const badge = spec.badge ? el(head, "div", "at-kicker", spec.badge) : null;
+        const name = title(head, spec.kicker || brand.name || "SoKinL AI", [128, 112, 96], 1);
+        const tag = spec.tagline ? el(head, "div", "at-line", spec.tagline) : null;
+        enter([badge, name, tag], start + (world.illustrative ? 0.85 : 0.18)); // máy ghép chung: chờ nắp đậy xong
+        const foot = el(section, "div", "at-foot");
+        const logo = el(foot, "img");
         logo.src = brand.logoMark || "assets/brand/logo-mark.png";
-        logo.alt = brand.name || "SoKinL AI";
-        section.append(logo);
-
-        if (spec.badge) section.append(el("div", "at-outro-badge", spec.badge));
-        section.append(el("div", "at-outro-name", spec.kicker || brand.name || "SoKinL AI"));
-        if (spec.tagline) section.append(el("div", "at-outro-tag", spec.tagline));
-        if (spec.url) section.append(el("div", "at-outro-url", spec.url));
-        if (spec.credit) section.append(el("div", "at-credit", spec.credit));
-
-        tl.set(logo, { autoAlpha: 0, scale: 0.72 }, 0);
-        P.forEach(({ node, dx, dy }, i) => {
-          tl.fromTo(node, { autoAlpha: 0, x: dx, y: dy }, { autoAlpha: 1, x: dx * 0.72, y: dy * 0.72, duration: 0.4, ease: "power2.out", immediateRender: false }, start + 0.02 + (i % 9) * 0.03);
-          tl.to(node, { autoAlpha: 0, x: 0, y: 0, scale: 0.4, duration: 0.42, ease: "power3.in" }, start + 0.5 + (i % 7) * 0.02);
-        });
-        tl.to(logo, { autoAlpha: 1, scale: 1, duration: 0.42, ease: "back.out(1.6)" }, start + 0.56);
-        // R1: logo + tên + tagline đứng yên ≥1,0s trước khi cắt
-        const nameEl = section.querySelector(".at-outro-name");
-        riseIn(nameEl, start + 0.8, { d: 0.5, ease: "expo.out" });
-        if (spec.badge) fadeIn(section.querySelector(".at-outro-badge"), start + 0.72, { d: 0.32, y: 14 });
-        if (spec.tagline) fadeIn(section.querySelector(".at-outro-tag"), start + 1.02, { d: 0.36, y: 18 });
-        if (spec.url) fadeIn(section.querySelector(".at-outro-url"), start + 1.16, { d: 0.32, y: 14 });
-        if (spec.credit) fadeIn(section.querySelector(".at-credit"), start + 1.3, { d: 0.3, y: 12 });
-      }
-
-      // lối ra: cắt thẳng (neon) hoặc trượt nhẹ
-      if (next) {
-        if (neon) tl.set(section, { autoAlpha: 0 }, end);
-        else tl.to(section, { autoAlpha: 0, y: -22, duration: 0.2, ease: "power1.in" }, end - 0.2);
+        logo.alt = brand.name || "";
+        const side = el(foot, "div");
+        if (spec.url) el(side, "div", "url", spec.url);
+        [sourced ? source.text : "", spec.credit].filter(Boolean).forEach((line) => el(side, "div", "credit", line));
+        enter(foot, start + (world.illustrative ? 1.1 : 0.5));
       }
     });
 
-    // ---------- chốt timeline ----------
-    tl.fromTo("#at-vignette", { opacity: 0.9 }, { opacity: warm ? 0.5 : 0.72, duration: 0.8, ease: "power1.out", immediateRender: false }, 0);
-    tl.to("#at-fade", { opacity: 1, duration: 0.9, ease: "power1.in" }, D - 0.9);
+    // ---------- vẽ: máy 3D, rồi đặt nhãn theo vị trí thật của từng bộ phận ----------
+    const GAP = 20;
+    // Lúc trang còn đang tải, runtime của hyperframes tua cả phim 60 khung/giây để dò mốc. Chưa ai thấy hình nên chỉ
+    // tính vị trí; tô 3D cả trăm lần ở đây làm trang tải mất 20 s. Tải xong thì vẽ khung đang đứng.
+    const nav = performance.getEntriesByType("navigation")[0];
+    let ready = document.readyState === "complete" || (nav && nav.domContentLoadedEventStart > 0); // "interactive" vẫn là đang tải
+    let painted = null;
+    const draw = (t, force = false) => {
+      if (ready && !force && painted === t) return; // time() gọi totalTime() bên trong: đừng vẽ một khung hai lần
+      painted = ready ? t : null;
+      world.draw(t, t >= machineFrom, ready);
+      const on = t > beats.x + 0.4 && t < beats.u + 0.05;
+      lines.style.visibility = on ? "visible" : "hidden";
+      if (!labels.length) return;
+      const pts = world.anchors();
+      const ys = labels.map((L, i) => (pts[i] ? pts[i][1] : 600) - 24);
+      ys.forEach((_, i) => { if (i) ys[i] = Math.max(ys[i], ys[i - 1] + labels[i - 1].tall + GAP); });
+      let floor = world.illustrative ? 1572 : 1620; // dồn lên nếu nhãn cuối vượt vùng an toàn
+      for (let i = labels.length - 1; i >= 0; i -= 1) {
+        ys[i] = Math.min(ys[i], floor - labels[i].tall);
+        floor = ys[i] - GAP;
+      }
+      labels.forEach(({ node, path, dot }, i) => {
+        const k = world.out(t, beats.x + 0.75 + i * 0.13, 0.5) * (1 - world.ease(t, beats.u - 0.45, beats.u - 0.2));
+        node.style.opacity = k;
+        node.style.visibility = on && k > 0.001 ? "visible" : "hidden";
+        node.style.top = `${ys[i].toFixed(2)}px`;
+        node.style.transform = `translateX(${((1 - k) * 28).toFixed(2)}px)`;
+        const [x, y] = pts[i] || [540, 600];
+        const ty = ys[i] + 25;
+        const bend = Math.max(x + 6, 544);
+        const len = Math.hypot(bend - x, ty - y) + Math.max(0, 582 - bend);
+        path.setAttribute("d", `M${x.toFixed(2)} ${y.toFixed(2)} L${bend.toFixed(2)} ${ty.toFixed(2)} L582 ${ty.toFixed(2)}`);
+        path.setAttribute("stroke-dasharray", len.toFixed(2));
+        path.setAttribute("stroke-dashoffset", (len * (1 - k)).toFixed(2));
+        path.style.opacity = dot.style.opacity = Math.min(1, k * 2.5);
+        dot.setAttribute("cx", x.toFixed(2));
+        dot.setAttribute("cy", y.toFixed(2));
+      });
+    };
+
     tl.set({}, {}, D);
+    // Máy dựng tua bằng totalTime(t, suppressEvents) nên onUpdate không chạy: bọc mọi đường tua để vẽ lại sau mỗi lần tua.
+    const now = tl.time.bind(tl);
+    ["seek", "time", "totalTime", "progress", "totalProgress", "pause", "play", "resume", "restart"].forEach((name) => {
+      const orig = tl[name];
+      if (typeof orig !== "function") return;
+      tl[name] = function (...args) {
+        const result = orig.apply(tl, args);
+        if (args.length || name === "restart") draw(now());
+        return result;
+      };
+    });
+    tl.eventCallback("onUpdate", () => draw(now()));
+    window.renderAt = (t) => { tl.time(t, false); return Promise.resolve(); };
+    draw(0);
+    if (!ready) document.addEventListener("DOMContentLoaded", () => { ready = true; draw(now(), true); }, { once: true });
+    // chữ trên nhãn dán của máy cần font: nạp xong thì vẽ lại khung đang đứng
+    Promise.all(["700 40px 'Be Vietnam Pro'", "600 40px 'Be Vietnam Pro'"].map((f) => document.fonts.load(f, "Ổ đĩa"))).then(() => draw(now(), true));
     return tl;
   }
 

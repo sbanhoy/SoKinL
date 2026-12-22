@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "loop": 8,
+    "fps": 30,
+    "twist": "khách hỏi mật khẩu wifi, biển trả lời: gọi món trước đã",
+    "note": "Mẫu bối cảnh counter (quầy quán): 2 người que, lời thoại + biển treo từ data, không số liệu"
+  },
+  "set": "counter",
+  "scenes": [{ "id": "sm-loop", "type": "sm-loop", "kicker": "", "title": "", "note": "" }],
+  "text": { "value": "CÂU ĐẦU TIÊN VÀO QUÁN", "at": 0.3 },
+  "props": ["door", "counter", "cup", "phone", "wifi"],
+  "lines": [
+    { "who": "a", "text": "Có wifi không em?", "from": "open", "to": 3.3 },
+    { "who": "b", "text": "Dạ có ạ!", "from": "out", "to": 3.6 },
+    { "who": "a", "text": "Mật khẩu là gì em?", "from": 3.45, "to": "back" }
+  ],
+  "sign": { "text": "MẬT KHẨU: GỌI MÓN TRƯỚC ĐÃ", "at": "twist", "to": "reset" },
+  "cues": [
+    { "t": 0.0, "act": "idle" },
+    { "t": 1.15, "act": "open" },
+    { "t": 1.95, "act": "out" },
+    { "t": 4.5, "act": "twist" },
+    { "t": 5.7, "act": "back" },
+    { "t": 6.9, "act": "reset" }
+  ]
+}

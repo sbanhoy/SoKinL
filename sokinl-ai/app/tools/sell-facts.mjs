@@ -205,7 +205,13 @@ export function sellerFacts(prompt = "", product = null) {
   if (text.trim()) {
     for (const sentence of text.split(/(?<=[.!?;])\s+|\n+/u)) {
       for (const chunk of sentence.split(", ")) {
-        if (chunk.trim()) parts.push(chunk);
+        // 21/12/2026: lời dặn ("Không bịa giá", "không claim sức khoẻ", "kêu gọi nhắn tin…") là ràng buộc,
+        // không phải dữ kiện bán hàng: trước đây lên nguyên văn thành checklist trên hình (kit farm lượt đổi mẫu).
+        const c = chunk.trim().replace(/[.!?;]+$/u, "");
+        if (!c) continue;
+        if (/^(không|đừng|cấm|kêu gọi|dẫn nguồn|ghi rõ|ghi credit|chỉ dùng)\b/iu.test(c) || /\b(không bịa|không claim|giấy phép|dẫn nguồn)\b/iu.test(c)) continue;
+        if (/^video\b[^:]{0,60}:\s*/iu.test(c)) { const rest = c.replace(/^video\b[^:]{0,60}:\s*/iu, ""); if (rest) parts.push(rest); continue; }
+        parts.push(chunk);
       }
     }
   }
@@ -306,6 +312,21 @@ export function buildSellerFactsBlock(facts = []) {
     `- Chữ trên màn hình: cụm từ lấy từ dữ kiện của chính cảnh đó; CẤM nhãn chung: ${GENERIC_LABELS.join(", ")}.`,
   );
   return lines.join("\n");
+}
+
+/**
+ * Khối cho mode "common": điều người dùng nói + phép dùng kiến thức phổ thông. Luôn trả chữ, kể cả khi facts rỗng.
+ */
+export function buildCommonKnowledgeBlock(facts = []) {
+  const list = Array.isArray(facts) ? facts : [];
+  return [
+    ...(list.length ? ["ĐIỀU NGƯỜI DÙNG NÓI (ưu tiên dùng, giữ đúng nghĩa):", ...list.map((f, i) => `${i + 1}. ${f}`)] : []),
+    "LUẬT KIẾN THỨC PHỔ THÔNG:",
+    "- Người dùng kể bộ phận nào thì dùng đúng các bộ phận đó. Kể thiếu hoặc không kể thì TỰ điền bộ phận mà hầu hết máy cùng loại đều có, kèm việc nó làm, đúng như sách phổ thông mô tả.",
+    "- Mỗi bộ phận gọi bằng tên riêng của nó (vd quạt điện: lồng quạt, cánh quạt, động cơ, bầu dầu, đế quạt). CẤM chữ giữ chỗ: «Bộ phận», «Bên trong», «Linh kiện», «Trong máy».",
+    "- Không chắc máy loại này có bộ phận đó thì chọn bộ phận khác chắc chắn hơn.",
+    "- KHÔNG số liệu, thông số, vật liệu cụ thể, thương hiệu, mẫu máy, giá, so sánh hơn kém, lời khen, trừ khi người dùng nói.",
+  ].join("\n");
 }
 
 /**

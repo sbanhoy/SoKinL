@@ -24,6 +24,11 @@ Research G1: `sokinl-ai/docs/research/KIT-NICHE-EXPLAINER.md`. Luật 1 video = 
 | `scenes[].lines[]` | Có | 5 cảnh; hook ≤ 4 giây và phải chứa **từ ngách nguyên văn** |
 | `widgets[]` | Có | Mỗi widget: `kind` (`number`/`bars`/`clock`), `label`, số liệu, `when: [dòng, chờ]` |
 | `widgets[].rows[].minutes` | Với `bars` | Thanh vẽ theo đúng tỉ lệ phút; `total` phải khớp tổng |
+| `widgets[].kind` thêm | Không | `meter` (`ticks[]`, `to` 0–1, `warn`), `compare` (`cols[2]`, `rows[{name,a,b}]`, `best` 0/1, `note`); `clock` có `face` (chữ giữa) |
+| `widgets[].prop` | Không | `"watch"`: mascot cầm đồng hồ khi widget hiện |
+| `scenes[].card` | Không | Thẻ của cảnh `s02-why` / `s04-mistake` / `s05-now`, cùng dạng một widget (`when` tuỳ chọn; `bars.rows[].when` cho từng hàng mọc theo lời) |
+| `scenes[].bubble`, `scenes[].prop`, `scenes[].cta` | Không | Bóng nói cảnh hook; `"watch"` ở cảnh cuối; nút lưu cảnh cuối |
+| — | — | Không còn chữ nội dung cứng trong `scenes/*.js`: mọi chữ trên hình lấy từ `storyboard.json`; thẻ/tiêu đề dài tự co (≥ 0,6 lần) trong ô của nó |
 | `mascot` | Không | Mặc định Sên (ốc sên đeo kính, SVG tự vẽ trong kit) |
 | `brand` | Không | Mặc định brand SoKinL AI |
 

@@ -191,13 +191,13 @@ export const KIT_VIRAL_DNA = {
     id: "review",
     name: "Review nhà",
     cat: "sell",
-    audience: "Người tìm mua căn hộ/nhà ở muốn có góc nhìn báo chí khách quan: quy mô, mật độ, tiện ích, ưu nhược điểm và giá/m²",
-    hookRule: "Nêu thẳng tên dự án + mức giá tham khảo/m² ngay câu đầu kèm câu hỏi: 'Mức giá này đổi lại được gì?'",
-    progressionRule: "6 phần chuẩn: Hook tên & vị trí -> Bản đồ kết nối -> 4 số liệu quy mô/mật độ -> Tiện ích nội ngoại khu -> Giá tham khảo/m² kèm tháng -> Nguồn đối chiếu",
-    doubtRemover: "Ghi rõ 'Giá tham khảo + tháng/năm' và nguồn dữ liệu, đánh giá khách quan không tô hồng",
-    payoffRule: "Kết luận dự án phù hợp nhất với nhóm khách hàng nào",
+    audience: "Người đang tìm mua/thuê căn hộ, muốn thấy căn thật và thiết bị thật trước khi hẹn xem",
+    hookRule: "Tên căn/dự án + loại căn trong 3 giây đầu, đặt trên cảnh đẹp nhất của footage",
+    progressionRule: "Hook tên căn -> đi qua từng phòng theo footage -> thẻ kết: danh sách thiết bị nhìn thấy + lời mời hẹn xem",
+    doubtRemover: "Chỉ nêu thứ nhìn thấy trong video; giá, diện tích chỉ khi có nguồn + ngày",
+    payoffRule: "Mời hẹn xem căn, kèm cách liên hệ người dùng cung cấp",
     sceneCount: 6,
-    voice: "Thiện Minh",
+    voice: null,
   },
   "kinetic-type": {
     id: "kinetic-type",
@@ -733,20 +733,6 @@ export const SPECIALIZED_KIT_PRESETS = {
       ],
     },
   ],
-  "big-canvas": [
-    {
-      match: /lạm phát|từ vựng|ai tạo sinh|bản đồ/i,
-      title: "Bản Đồ Tư Duy: Vì Sao Lạm Phát Âm Thầm Bào Mòn Ví Tiền Của Bạn?",
-      scenes: [
-        { id: "s01", kicker: "BỨC TRANH TỔNG THỂ", title: "LẠM PHÁT ĐI VÀO VÍ TIỀN QUA 4 NHÁNH NÀO?", lines: ["Vì sao lương của bạn năm nay vẫn giữ nguyên nhưng cuối tháng lại thấy thiếu hụt? Hãy nhìn toàn cảnh bốn nhánh trên bản đồ tư duy này."] },
-        { id: "s02", kicker: "NHÁNH 01 · SỨC MUA", title: "TỜ 100.000Đ MUA ĐƯỢC ÍT HƠN", lines: ["Nhánh thứ nhất là sức mua: khi lạm phát ở mức bốn phần trăm một năm, cùng tờ một trăm nghìn đồng năm ngoái mua được ba bát phở thì nay chỉ còn hai."] },
-        { id: "s03", kicker: "NHÁNH 02 · CHI PHÍ ĐẦU VÀO", title: "XĂNG DẦU · ĐIỆN · VẬN TẢI TĂNG", lines: ["Nhánh thứ hai là chi phí đẩy: giá nhiên liệu và vận chuyển nhích lên khiến mọi mặt hàng từ bó rau tới cốc cà phê đều neo mặt bằng giá mới."] },
-        { id: "s04", kicker: "NHÁNH 03 · LÃI SUẤT", title: "LÃI TIẾT KIỆM TRỪ ĐI LẠM PHÁT = LÃI THỰC", lines: ["Nhánh thứ ba là lãi suất thực: nếu gửi tiết kiệm sáu phần trăm mà lạm phát bốn phần trăm thì tài sản của bạn thực chất chỉ tăng thêm hai phần trăm."] },
-        { id: "s05", kicker: "NHÁNH 04 · CÁCH BẢO VỆ VÍ", title: "TĂNG KỸ NĂNG THU NHẬP & ĐA DẠNG TÀI SẢN", lines: ["Nhánh thứ tư là lá chắn: đầu tư nâng cấp kỹ năng nghề nghiệp để tốc độ tăng thu nhập luôn chạy nhanh hơn tốc độ trượt giá."] },
-        { id: "s06", kicker: "TOÀN CẢNH BẢN ĐỒ", title: "CHỤP LẠI SƠ ĐỒ 4 NHÁNH ĐỂ QUẢN LÝ TÀI CHÍNH", lines: ["Nhìn lại trọn vẹn bản đồ bốn nhánh trên một khung hình. Bạn hãy lưu video lại để rà soát kế hoạch chi tiêu của mình nhé!"] },
-      ],
-    },
-  ],
   "property": [
     {
       match: /sunview|metro|long thành|him lam|bđs/i,
@@ -849,10 +835,10 @@ export const SPECIALIZED_KIT_PRESETS = {
         { id: "s02-l1", type: "el-line", layout: "line", kicker: "SENTENCE 01 / 05", title: "LINH GOES TO THE MARKET", en: "Linh goes to the local market at seven every Saturday morning.", vi: "Linh đi chợ gần nhà lúc 7 giờ sáng mỗi Thứ Bảy.", lines: ["Linh goes to the local market at seven every Saturday morning."] },
         { id: "s03-l2", type: "el-line", layout: "line", kicker: "SENTENCE 02 / 05", title: "FRESH TOMATOES AND EGGS", en: "She buys red tomatoes, ten eggs, and a small bag of rice.", vi: "Cô ấy mua cà chua đỏ, 10 quả trứng và một túi gạo nhỏ.", lines: ["She buys red tomatoes, ten eggs, and a small bag of rice."] },
         { id: "s04-l3", type: "el-line", layout: "line", kicker: "SENTENCE 03 / 05", title: "BUSY WEEKEND MORNING", en: "The market is very crowded, so she walks slowly between the stalls.", vi: "Chợ rất đông nên cô ấy đi bộ chậm rãi giữa các gian hàng.", lines: ["The market is very crowded, so she walks slowly between the stalls."] },
-        { id: "s05-l4", type: "el-line", layout: "line", kicker: "SENTENCE 04 / 05", title: "FAST QR CODE PAYMENT", en: "She pays eighty thousand dong with her phone and smiles.", vi: "Cô ấy thanh toán 80.000đ bằng điện thoại và mỉm cười.", lines: ["She pays eighty thousand dong with her phone and smiles."] },
+        { id: "s05-l4", type: "el-line", layout: "line", kicker: "SENTENCE 04 / 05", title: "PAYING BY PHONE", en: "She pays eighty thousand dong with her phone and smiles.", vi: "Cô ấy thanh toán 80.000đ bằng điện thoại và mỉm cười.", lines: ["She pays eighty thousand dong with her phone and smiles."] },
         { id: "s06-l5", type: "el-line", layout: "line", kicker: "SENTENCE 05 / 05", title: "ICED COFFEE WITH NAM", en: "Before going home, she drinks iced milk coffee with her friend Nam.", vi: "Trước khi về nhà, cô ấy uống cà phê sữa đá cùng bạn là Nam.", lines: ["Before going home, she drinks iced milk coffee with her friend Nam."] },
-        { id: "s07-q", type: "el-quiz", layout: "quiz", kicker: "QUICK QUIZ · PHẢN XẠ", title: "WHAT DOES LINH BUY?", options: ["A. Fish and bread", "B. Tomatoes, eggs, and rice", "C. Apples and milk"], lines: ["Question: What does Linh buy at the market? Comment A, B, or C now!"] },
-        { id: "s08-a", type: "el-answer", layout: "answer", kicker: "CORRECT ANSWER", title: "B. TOMATOES, EGGS, AND RICE", answer: "B", lines: ["The correct answer is B: tomatoes, eggs, and a small bag of rice!"] },
+        { id: "s07-q", type: "el-quiz", layout: "quiz", kicker: "QUICK QUIZ · PHẢN XẠ", title: "WHAT DOES LINH BUY?", en: "What does Linh buy at the market?", options: ["Fish and bread", "Tomatoes, eggs, and rice", "Apples and milk"], lines: ["What does Linh buy at the market?", "A, B, or C? Write your answer in the comments."] },
+        { id: "s08-a", type: "el-answer", layout: "answer", kicker: "CORRECT ANSWER", title: "THE ANSWER IS B", note: "Nghe lại câu 2: cô ấy mua cà chua đỏ, 10 quả trứng và một túi gạo nhỏ.", answer: "B — TOMATOES, EGGS, AND RICE", en: "The answer is B. Tomatoes, eggs, and rice.", lines: ["The answer is B. Tomatoes, eggs, and rice."] },
       ],
     },
   ],
@@ -872,7 +858,7 @@ export const SPECIALIZED_KIT_PRESETS = {
   ],
   "science-paper": [
     {
-      match: /giấc ngủ|trí nhớ|walker|ngủ/i,
+      match: /giấc ngủ (giúp|và) (nhớ|học)|trí nhớ|walker/i, // 21/12/2026: bỏ "ngủ" trần (đề cà phê trước khi ngủ bị chép kịch bản Walker)
       title: "Nghiên Cứu Walker (2002): Ngủ Đủ Giấc Giúp Tăng 20% Tốc Độ Ghi Nhớ Kỹ Năng",
       scenes: [
         { id: "s01-hook", kicker: "NGHIÊN CỨU THẦN KINH HỌC", title: "NGỦ ĐỦ GIẤC TĂNG 20% KỸ NĂNG VẬN ĐỘNG", lines: ["Thức trắng đêm để ôn bài hay đi ngủ đúng giờ mới giúp não bộ ghi nhớ nhanh hơn vào sáng hôm sau?"] },
@@ -976,17 +962,44 @@ export const SPECIALIZED_KIT_PRESETS = {
       ],
     },
     {
-      match: /đà lạt|da lat|không lái xe/i,
-      title: "Đà Lạt 3 Ngày Cho Người Không Tự Lái Xe — Gần Trung Tâm & Đẹp",
-      meta: { destination: "Đà Lạt", days: 3 },
+      // Đứng trước preset 3 ngày: đề 2 ngày hoặc có chữ cà phê. Ảnh Đà Lạt (CC0/CC BY/PD) nằm sẵn trong kit.
+      match: /(đà lạt|da lat).*(2 ngày|hai ngày|cà phê|ca phe)|(2 ngày|hai ngày|cà phê|ca phe).*(đà lạt|da lat)/i,
+      title: "Đà Lạt 2 Ngày Cho Người Mê Cà Phê",
+      meta: { destination: "Đà Lạt", duration: "2 ngày", source: "Xem mục Nguồn bên dưới" },
+      facts: [
+        "Cầu Đất trồng cả chè lẫn cà phê arabica: https://www.sggp.org.vn/so-tra-dau-tien-cua-xu-dong-duong-post850083.html · https://daibieunhandan.vn/ca-phe-cau-dat-va-cuoc-cach-mang-mot-cong-rom-10185388.html",
+        "Ga Đà Lạt, mái chóp: https://nhandan.vn/doc-dao-kien-truc-ga-da-lat-post968689.html",
+        "Đà Lạt khí hậu ôn hoà, mát hơn vùng nhiệt đới xung quanh: https://en.wikipedia.org/wiki/Da_Lat",
+        "Thứ tự điểm dừng là gợi ý; không nêu giá, giờ mở cửa, khoảng cách, tên quán vì chưa có nguồn chính thức. Nguồn từng ảnh: data/media.json.",
+      ],
       scenes: [
-        { id: "s01-hook", kicker: "ĐÀ LẠT KHÔNG CẦN LÁI XE", title: "3 NGÀY CHỈ ĐI TAXI & ĐI BỘ", note: "Bán kính 4km quanh Hồ Xuân Hương", lines: ["Không biết chạy xe máy đường đèo thì đi Đà Lạt ba ngày như thế nào cho nhàn mà vẫn gom đủ góc đẹp?"] },
-        { id: "s02-overview", kicker: "NGUYÊN TẮC CHỌN CHỖ Ở", title: "Ở KHU TRƯƠNG CÔNG ĐỊNH · KHU HÒA BÌNH", note: "Bước xuống phố là có đồ ăn nóng", lines: ["Bí quyết đầu tiên là đặt phòng quanh khu Hòa Bình hoặc dốc Nhà Bò để tối đi bộ ra chợ mà không tốn tiền xe."] },
-        { id: "s03-day1-am", kicker: "SÁNG NGÀY 1", title: "BÁNH CĂN TĂNG BẠT HỔ & HỒ XUÂN HƯƠNG", note: "Đi bộ hít thở sương lạnh 16 độ C", lines: ["Sáng ngày một tản bộ ăn bánh căn xíu mại nóng hổi ở dốc Tăng Bạt Hổ rồi dạo quanh bờ Hồ Xuân Hương trong sương sớm."] },
-        { id: "s04-day1-pm", kicker: "CHIỀU NGÀY 1", title: "GA ĐÀ LẠT CỔ & CHUYẾN TÀU TRẠI MÁT", note: "Ngồi tàu gỗ 7km ngắm nhà lồng trồng hoa", lines: ["Chiều bắt taxi ba cây số ra Ga Đà Lạt, mua vé tàu cổ đi Trại Mát bảy cây số ngắm toàn cảnh thung lũng đèn và chùa Linh Phước."] },
-        { id: "s05-day2-am", kicker: "SÁNG NGÀY 2", title: "CÀ PHÊ TÙNG & NHÀ THỜ CON GÀ", note: "Cung đường đi bộ 800m đậm chất Đà Lạt xưa", lines: ["Sáng ngày hai ngồi nghe nhạc Trịnh ở cà phê Tùng rồi thả bộ tám trăm mét qua Nhà thờ Con Gà và Dinh Bảo Đại."] },
-        { id: "s06-day2-pm", kicker: "CHIỀU NGÀY 2 & NGÀY 3", title: "HOÀNG HÔN XÓM LÈO & LẨU GÀ LÁ É", note: "16h30 ngắm biển mây đèn lồng, tối ăn lẩu nóng", lines: ["Bốn rưỡi chiều đón hoàng hôn rực rỡ tại Xóm Lèo, tối quây quần bên nồi lẩu gà lá é cay the giữa tiết trời mười lăm độ."] },
-        { id: "s07-note", kicker: "MẸO TIẾT KIỆM", title: "GOM CÁC ĐIỂM CÙNG TUYẾN ĐỂ ĐI GRAB", note: "Chỉ tốn ~150k tiền xe/ngày · Lưu lại đi ngay", lines: ["Gom các điểm cùng hướng sẽ giúp bạn đi taxi cả ngày chưa tới một trăm năm mươi nghìn. Lưu lịch trình này cho chuyến Đà Lạt tới nhé!"] },
+        { id: "s01-hook", photo: "assets/media/11-da-lat-ho-xuan-huong.jpg", credit: "Ảnh: Bem photography · CC BY 2.0", kicker: "ĐÀ LẠT · 2 NGÀY", title: "2 NGÀY CHO NGƯỜI MÊ CÀ PHÊ", note: "Mỗi buổi một điểm dừng", lines: ["Hai ngày ở Đà Lạt", "cho người mê cà phê."] },
+        { id: "s02-dinh-vi", photo: "assets/media/12-ca-phe-phin.jpg", credit: "Ảnh minh hoạ: Phương Huy · CC0", kicker: "NHỊP CHUYẾN ĐI", title: "MỖI BUỔI MỘT ĐIỂM", note: "Còn lại để dành cho ly phin", lines: ["Mỗi buổi chỉ đi một điểm,", "thời gian còn lại để dành cho ly phin."] },
+        { id: "s03-ngay-1-sang", photo: "assets/media/13-cho-da-lat.jpg", credit: "Ảnh: feserc · CC BY 1.0", kicker: "NGÀY 1 · SÁNG", title: "CHỢ ĐÀ LẠT", note: "Ăn sáng rồi mới cà phê", lines: ["Sáng ngày một, ghé chợ Đà Lạt.", "Ăn sáng xong rồi tìm ly cà phê đầu tiên."] },
+        { id: "s04-ngay-1-chieu", photo: "assets/media/14-doi-che-cau-dat.jpg", credit: "Ảnh: Hmoong · CC BY 2.0", kicker: "NGÀY 1 · CHIỀU", title: "ĐỒI CHÈ CẦU ĐẤT", note: "Vùng trồng cả chè lẫn cà phê", lines: ["Chiều ngày một, lên đồi chè Cầu Đất.", "Vùng này trồng cả chè lẫn cà phê."] },
+        { id: "s05-ngay-2-sang", photo: "assets/media/15-nha-tho-con-ga.jpg", credit: "Ảnh: Diane Selwyn · Public domain", kicker: "NGÀY 2 · SÁNG", title: "NHÀ THỜ CON GÀ", note: "Dạo bộ rồi ghé quán gần đó", lines: ["Sáng ngày hai, ngắm nhà thờ Con Gà.", "Dạo bộ một vòng rồi ghé quán gần đó."] },
+        { id: "s06-ngay-2-chieu", photo: "assets/media/16-ga-da-lat.jpg", credit: "Ảnh: Diane Selwyn · Public domain", kicker: "NGÀY 2 · CHIỀU", title: "GA ĐÀ LẠT", note: "Mái chóp, tường vàng", lines: ["Chiều ngày hai, ghé ga Đà Lạt.", "Chụp mái chóp và tường vàng trước khi về."] },
+        { id: "s07-luu-y", photo: "assets/media/17-cong-vien-da-lat.jpg", credit: "Ảnh: P. Hughes · CC BY 4.0", kicker: "LƯU Ý THẬT", title: "NHỚ MANG ÁO KHOÁC", note: "Trời Đà Lạt mát, tối càng lạnh", detail: "Kiểm tra giờ mở cửa trước khi đi", lines: ["Trời Đà Lạt mát, nhớ mang áo khoác.", "Kiểm tra giờ mở cửa trước khi đi.", "Lưu lại kẻo trôi,", "theo dõi SoKinL AI."] },
+      ],
+    },
+    {
+      match: /đà lạt|da lat/i,
+      title: "Đà Lạt 3 Ngày Cho Người Không Tự Lái Xe",
+      meta: { destination: "Đà Lạt", duration: "3 ngày", source: "Xem mục Nguồn bên dưới" },
+      facts: [
+        "Cầu Đất trồng cả chè lẫn cà phê arabica: https://www.sggp.org.vn/so-tra-dau-tien-cua-xu-dong-duong-post850083.html · https://daibieunhandan.vn/ca-phe-cau-dat-va-cuoc-cach-mang-mot-cong-rom-10185388.html",
+        "Ga Đà Lạt, mái chóp: https://nhandan.vn/doc-dao-kien-truc-ga-da-lat-post968689.html",
+        "Đà Lạt khí hậu ôn hoà, mát hơn vùng nhiệt đới xung quanh: https://en.wikipedia.org/wiki/Da_Lat",
+        "Thứ tự điểm dừng là gợi ý; không nêu giá, giờ mở cửa, khoảng cách, tên quán vì chưa có nguồn chính thức. Nguồn từng ảnh: data/media.json.",
+      ],
+      scenes: [
+        { id: "s01-hook", photo: "assets/media/11-da-lat-ho-xuan-huong.jpg", credit: "Ảnh: Bem photography · CC BY 2.0", kicker: "ĐÀ LẠT · 3 NGÀY", title: "KHÔNG CẦN TỰ LÁI XE", note: "Đi taxi và đi bộ", lines: ["Ba ngày ở Đà Lạt", "mà không cần tự lái xe."] },
+        { id: "s02-dinh-vi", photo: "assets/media/17-cong-vien-da-lat.jpg", credit: "Ảnh: P. Hughes · CC BY 4.0", kicker: "CHỌN CHỖ Ở", title: "Ở GẦN CHỢ ĐÀ LẠT", note: "Tối đi bộ ra ăn được", lines: ["Chọn chỗ ở gần chợ Đà Lạt,", "buổi tối đi bộ ra ăn được."] },
+        { id: "s03-ngay-1-sang", photo: "assets/media/13-cho-da-lat.jpg", credit: "Ảnh: feserc · CC BY 1.0", kicker: "NGÀY 1", title: "CHỢ & HỒ XUÂN HƯƠNG", note: "Ăn sáng rồi dạo bờ hồ", lines: ["Ngày một, ăn sáng ở khu chợ.", "Rồi dạo bộ quanh hồ Xuân Hương."] },
+        { id: "s04-ngay-1-chieu", photo: "assets/media/16-ga-da-lat.jpg", credit: "Ảnh: Diane Selwyn · Public domain", kicker: "NGÀY 2 · SÁNG", title: "GA ĐÀ LẠT", note: "Mái chóp, tường vàng", lines: ["Sáng ngày hai, đi taxi tới ga Đà Lạt.", "Chụp mái chóp và tường vàng."] },
+        { id: "s05-ngay-2-sang", photo: "assets/media/15-nha-tho-con-ga.jpg", credit: "Ảnh: Diane Selwyn · Public domain", kicker: "NGÀY 2 · CHIỀU", title: "NHÀ THỜ CON GÀ", note: "Dạo bộ rồi ghé quán gần đó", lines: ["Chiều ngày hai, ngắm nhà thờ Con Gà.", "Dạo bộ một vòng rồi ghé quán gần đó."] },
+        { id: "s06-ngay-2-chieu", photo: "assets/media/14-doi-che-cau-dat.jpg", credit: "Ảnh: Hmoong · CC BY 2.0", kicker: "NGÀY 3", title: "ĐỒI CHÈ CẦU ĐẤT", note: "Đặt xe cả đi lẫn về", lines: ["Ngày ba, lên đồi chè Cầu Đất.", "Nhớ đặt xe cả đi lẫn về."] },
+        { id: "s07-luu-y", photo: "assets/media/12-ca-phe-phin.jpg", credit: "Ảnh minh hoạ: Phương Huy · CC0", kicker: "LƯU Ý THẬT", title: "GOM ĐIỂM CÙNG HƯỚNG", note: "Đỡ tốn tiền xe", detail: "Kiểm tra giờ mở cửa trước khi đi", lines: ["Gom các điểm cùng hướng để đỡ tiền xe.", "Kiểm tra giờ mở cửa trước khi đi.", "Lưu lại kẻo trôi,", "theo dõi SoKinL AI."] },
       ],
     },
   ],
@@ -1244,7 +1257,7 @@ export const SPECIALIZED_KIT_PRESETS = {
       twist: "Đắp chăn lúc 10h tối bảo lướt thêm 5 phút, ngẩng lên đồng hồ đã chỉ 2h30 sáng",
     },
     {
-      match: /hỏi vợ|khách|báo lại/i,
+      match: /hỏi vợ|báo lại/i, // 21/12/2026: bỏ "khách" (đề khách vào quán bị dựng lại "Để anh hỏi vợ")
       text: "ĐỂ ANH HỎI VỢ",
       twist: "Tư vấn 2 tiếng chốt hết thông số, khách buông câu 'Để anh về hỏi vợ rồi nhắn lại'",
     },
@@ -1657,7 +1670,7 @@ export async function buildViralKitDraft(projectDir, kitId, prompt = "", product
     fs.mkdirSync(path.dirname(factsPath), { recursive: true });
     fs.writeFileSync(
       factsPath,
-      `# Facts — ${titleText}\n\n- Chủ đề: ${cleanPrompt || titleText}\n- Định hướng: ${KIT_VIRAL_DNA[kitId]?.name || kitId} (${KIT_VIRAL_DNA[kitId]?.archetype || "Viral"})\n- Khán giả mục tiêu: ${KIT_VIRAL_DNA[kitId]?.audience || "Người xem mục tiêu"}\n- Nguồn xác thực: ${matchedPreset?.meta?.source || "Dữ liệu kịch bản chuẩn SoKinL Studio"}\n`
+      `# Facts — ${titleText}\n\n- Chủ đề: ${cleanPrompt || titleText}\n- Định hướng: ${KIT_VIRAL_DNA[kitId]?.name || kitId} (${KIT_VIRAL_DNA[kitId]?.archetype || "Viral"})\n- Khán giả mục tiêu: ${KIT_VIRAL_DNA[kitId]?.audience || "Người xem mục tiêu"}\n- Nguồn xác thực: ${matchedPreset?.meta?.source || "Dữ liệu kịch bản chuẩn SoKinL Studio"}\n${matchedPreset?.facts?.length ? `\n## Nguồn\n\n${matchedPreset.facts.map((f) => `- ${f}`).join("\n")}\n` : ""}`
     );
   };
 
@@ -1773,6 +1786,8 @@ export async function buildViralKitDraft(projectDir, kitId, prompt = "", product
           return {
             ...origB,
             ...(mSc.kicker ? { kicker: mSc.kicker } : {}),
+            // Kit travel-spot đặt nhãn đầu ở `eyebrow`; thiếu dòng này thì nhãn «NINH BÌNH…» của mẫu ở lại mọi đề.
+            ...(mSc.kicker && typeof origB.eyebrow === "string" ? { eyebrow: mSc.kicker } : {}),
             ...(mSc.title ? { title: mSc.title } : {}),
             ...(mSc.caption ? { caption: mSc.caption } : {}),
             ...(mSc.badge ? { badge: mSc.badge } : {}),
@@ -1782,6 +1797,14 @@ export async function buildViralKitDraft(projectDir, kitId, prompt = "", product
             ...(mSc.evidence ? { evidence: mSc.evidence } : {}),
             ...(mSc.claim ? { claim: mSc.claim } : {}),
             ...(mSc.source ? { source: mSc.source } : {}),
+            // Kit english-listening: chữ trên hình phải đúng câu giọng đọc (trước đây giữ câu của mẫu).
+            ...(mSc.en ? { en: mSc.en } : {}),
+            ...(mSc.vi ? { vi: mSc.vi } : {}),
+            ...(mSc.options ? { options: mSc.options } : {}),
+            ...(mSc.answer ? { answer: mSc.answer } : {}),
+            ...(mSc.detail ? { detail: mSc.detail } : {}),
+            // Ảnh luôn đi cùng credit của chính nó, không để ảnh mới mang tên tác giả cũ.
+            ...(mSc.photo && mSc.credit ? { photo: mSc.photo, credit: mSc.credit } : {}),
           };
         });
       }

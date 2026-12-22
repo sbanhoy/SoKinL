@@ -2,10 +2,11 @@
 // mọi ca bơm `chat` giả để kiểm payload gửi đi và cách quyết định pass/fail/skip.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { reviewDraft } from "./content-review.mjs";
+import { BOARD_SPECS } from "./board-specs.mjs";
 
 function fixture({ scenes, facts = [], prompt = "làm video về hesman", withScript = true, rootScript = false, intake = true } = {}) {
   const dir = mkdtempSync(path.join(os.tmpdir(), "cr-test-"));
@@ -426,4 +427,121 @@ test("kit system-decode chèn EXPLAINER_RULE vào cả 2 lượt; kit thường 
   assert.equal(sysComic.length, 2);
   assert.ok(!sysComic[0].includes("KIT GIẢI THÍCH CƠ CHẾ"), "comic không được có EXPLAINER_RULE ở lượt 1");
   assert.ok(!sysComic[1].includes("KIT GIẢI THÍCH CƠ CHẾ"), "comic không được có EXPLAINER_RULE ở lượt 2");
+});
+
+// 22/12/2026: 6 kit chỉ có data/storyboard.json (không có script.json) từng bị dừng oan «chưa có kịch bản để duyệt».
+function boardFixture(storyboard) {
+  const dir = mkdtempSync(path.join(os.tmpdir(), "cr-board-"));
+  mkdirSync(path.join(dir, "data"), { recursive: true });
+  writeFileSync(path.join(dir, "data/storyboard.json"), JSON.stringify(storyboard));
+  return dir;
+}
+const PASS_CHAT = (calls) => async (args) => {
+  calls.push(args);
+  return { ok: true, text: args.caller === "content-review-2" ? '{"issues":[]}' : '{"claims":[],"blocking":[],"minor":[]}' };
+};
+const readPath = (obj, keys) => keys.reduce((o, k) => (typeof k === "number" || typeof k === "string" ? o?.[k] : undefined), obj);
+const BOARD_ONLY = {
+  "kinetic-type": "../../../kits/kit-kinetic-type",
+  "beat-motion": "../../../kits/kit-beat-motion",
+  "app-teardown": "../../../kits/kit-app-teardown",
+  "stickman-meme": "../../../kits/kit-stickman-meme",
+};
+
+for (const [kitId, rel] of Object.entries(BOARD_ONLY)) {
+  test(`kit ${kitId} chỉ có phân cảnh: cả 2 lượt duyệt thấy MỌI chữ AI được điền`, async () => {
+    const board = JSON.parse(readFileSync(new URL(`${rel}/data/storyboard.json`, import.meta.url), "utf8"));
+    const calls = [];
+    const out = await reviewDraft({ dir: boardFixture(board), prompt: "thử", kitId, chat: PASS_CHAT(calls) });
+    assert.equal(out.verdict, "pass");
+    assert.equal(calls.length, 2);
+    const wanted = BOARD_SPECS[kitId].paths
+      .map((p) => readPath(board, p.path))
+      .filter((v) => (typeof v === "string" && v.trim()) || typeof v === "number")
+      .map((v) => String(v).replace(/\s+/g, " ").trim())
+      .filter((v) => !/^sokinl( ai| studio)?$/i.test(v));
+    assert.ok(wanted.length > 0, "phân cảnh mẫu phải có chữ để kiểm");
+    for (const call of calls) {
+      const sent = call.messages[1].content;
+      for (const text of wanted) assert.ok(sent.includes(text), `thiếu «${text}» trong ${call.caller}`);
+    }
+  });
+}
+
+test("chữ nằm ngoài scenes (hook/photos/stations/ket) cũng được gửi đi duyệt", async () => {
+  const calls = [];
+  const dir = boardFixture({
+    meta: { note: "ghi chú nội bộ" },
+    title: { line1: "CÁCH GA METRO", line2: "2 PHÚT" },
+    photos: [{ cap: "Căn hộ 68m²", src: "photos/a.jpg" }],
+    stations: [{ name: "Ga Văn Quán" }],
+    ket: { ds: ["Tủ lạnh 4 cánh"] },
+  });
+  await reviewDraft({ dir, prompt: "thử", kitId: "property", chat: PASS_CHAT(calls) });
+  const sent = calls[0].messages[1].content;
+  for (const text of ["CÁCH GA METRO", "2 PHÚT", "Căn hộ 68m²", "Ga Văn Quán", "Tủ lạnh 4 cánh"]) assert.ok(sent.includes(text), text);
+  for (const text of ["ghi chú nội bộ", "photos/a.jpg"]) assert.ok(!sent.includes(text), text);
+});
+
+test("phân cảnh: con số đi cùng nhãn và đơn vị; bỏ số trang, id, tên loại cảnh", async () => {
+  const calls = [];
+  const dir = boardFixture({
+    scenes: [{ id: "kt-number", type: "kt-number", at: 7.5, kicker: "03 / 05", numbers: [{ value: 2, suffix: " LẦN", label: "tiền cho một món" }] }],
+  });
+  await reviewDraft({ dir, prompt: "thử", kitId: "kinetic-type", chat: PASS_CHAT(calls) });
+  const sent = calls[0].messages[1].content;
+  assert.match(sent, /- 2 LẦN · tiền cho một món/);
+  for (const text of ["03 / 05", "kt-number", "7.5"]) assert.ok(!sent.includes(text), text);
+});
+
+test("chữ ký thương hiệu đứng một mình là chữ khuôn; nằm trong câu thì vẫn gửi duyệt", async () => {
+  const calls = [];
+  const dir = boardFixture({ scenes: [{ kicker: "SoKinL AI", tagline: "Mở từng lớp" }, { word: "SoKinL Studio" }, { word: "SoKinL AI đạt giải nhất" }] });
+  await reviewDraft({ dir, prompt: "thử", kitId: "app-teardown", chat: PASS_CHAT(calls) });
+  const sent = calls[0].messages[1].content;
+  assert.match(sent, /- Mở từng lớp\n- SoKinL AI đạt giải nhất/);
+  assert.ok(!sent.includes("SoKinL Studio"));
+});
+
+test("phân cảnh có lỗi vẫn bị chặn", async () => {
+  const dir = boardFixture({ scenes: [{ word: "NASA CHỨNG NHẬN" }] });
+  const out = await reviewDraft({
+    dir,
+    prompt: "thử",
+    kitId: "kinetic-type",
+    chat: async () => ({ ok: true, text: '{"claims":[{"text":"NASA CHỨNG NHẬN","fact":null,"ok":false,"why":"không có nguồn"}],"issues":[]}' }),
+  });
+  assert.equal(out.verdict, "fail");
+});
+
+test("phân cảnh không có chữ nào → vẫn skip, không gọi LLM", async () => {
+  const calls = [];
+  const out = await reviewDraft({ dir: boardFixture({ meta: { note: "x y" }, scenes: [{ id: "a1", type: "hook" }] }), prompt: "thử", kitId: "kinetic-type", chat: PASS_CHAT(calls) });
+  assert.equal(out.verdict, "skip");
+  assert.equal(calls.length, 0);
+});
+
+test("phân cảnh: meta trong cảnh lên hình nên được duyệt; meta gốc chỉ khi nguồn thuộc đúng thiết bị trong video", async () => {
+  const send = async (name) => {
+    const calls = [];
+    const dir = boardFixture({
+      meta: { note: "ghi chú nội bộ", source: { for: "Ổ cứng", text: "Số liệu hãng", plate: ["7.200 vòng/phút"] } },
+      scenes: [{ type: "at-hero", name }, { type: "at-detail", meta: [{ label: "Đường kính", value: "95", unit: "mm" }] }],
+    });
+    await reviewDraft({ dir, prompt: "thử", kitId: "app-teardown", chat: PASS_CHAT(calls) });
+    return calls[0].messages[1].content;
+  };
+  const same = await send("Ổ cứng");
+  for (const text of ["Đường kính · 95 mm", "7.200 vòng/phút", "Số liệu hãng"]) assert.ok(same.includes(text), text);
+  assert.ok(!same.includes("ghi chú nội bộ"));
+  const other = await send("Tai nghe");
+  assert.ok(other.includes("Đường kính · 95 mm"));
+  assert.ok(!other.includes("7.200 vòng/phút"));
+});
+
+test("phân cảnh: ô số để trống thì cụm chữ trong suffix vẫn được duyệt", async () => {
+  const calls = [];
+  const dir = boardFixture({ scenes: [{ type: "kt-number", numbers: [{ suffix: " XEM KỸ", label: "trước khi trả tiền" }] }] });
+  await reviewDraft({ dir, prompt: "thử", kitId: "kinetic-type", chat: PASS_CHAT(calls) });
+  assert.match(calls[0].messages[1].content, /- XEM KỸ · trước khi trả tiền/);
 });

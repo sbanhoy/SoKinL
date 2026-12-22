@@ -285,3 +285,75 @@ html, body {
 .cw { color: rgb(var(--ink-rgb, 238 242 244) / 0.62); }
 .cw[data-s="on"] { color: var(--mf-ink, #eef2f4); }
 .cw[data-s="done"] { color: rgb(var(--ink-rgb, 238 242 244) / 0.9); }
+
+/* ---------- thẻ trích dẫn bài báo (tiep31 21/12/2026: chữ lấy từ storyboard cảnh hook .cite) ---------- */
+#mf-cards.sp-cite {
+  left: 60px;
+  top: 640px;
+  width: 960px;
+  height: auto;
+  box-sizing: border-box;
+  padding: 34px 40px 36px;
+  border-radius: 22px;
+  background: var(--mf-panel, rgba(255, 255, 255, 0.04));
+  border: 2px solid rgb(var(--ink-rgb, 238 242 244) / 0.14);
+  border-left: 8px solid var(--mf-accent);
+}
+.sp-cite-kicker {
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-weight: 700;
+  font-size: 26px;
+  letter-spacing: 4px;
+  color: var(--mf-accent);
+  margin-bottom: 16px;
+}
+.sp-cite-title {
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-weight: 800;
+  font-size: 44px;
+  line-height: 1.22;
+  color: var(--mf-ink);
+}
+.sp-cite-by {
+  margin-top: 20px;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 1.35;
+  color: var(--mf-ink);
+}
+.sp-cite-source {
+  margin-top: 6px;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-weight: 500;
+  font-style: italic;
+  font-size: 30px;
+  line-height: 1.35;
+  color: rgb(var(--ink-rgb, 238 242 244) / 0.78);
+}
+.sp-cite-note {
+  margin-top: 14px;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  letter-spacing: 1px;
+  color: rgb(var(--ink-rgb, 238 242 244) / 0.6);
+  overflow-wrap: anywhere;
+}
+.mf-num-text {
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-weight: 700;
+  font-size: 60px;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.mf-num.is-answer .mf-num-text { color: var(--mf-accent); }
+.mf-close-source {
+  margin-top: 34px;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-weight: 500;
+  font-size: 26px;
+  line-height: 1.4;
+  color: rgb(var(--ink-rgb, 238 242 244) / 0.6);
+  overflow-wrap: anywhere;
+}

@@ -62,9 +62,14 @@
 
     const last = storyboard.scenes[storyboard.scenes.length - 1];
     const closeCopy = stage.querySelector(`[data-scene="${last.id}"] .scene-copy`);
-    tl.to(closeCopy, { autoAlpha: 0, y: -24, duration: 0.25, ease: "none" }, 42);
-    tl.fromTo(cta, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: "none" }, 42);
-    tl.fromTo(".cta-title", { scale: 0.94 }, { scale: 1, duration: 2.8, ease: "none" }, 42.1);
+    // Thẻ CTA vào đúng lúc giọng đọc câu kêu gọi («Lưu…»/«Theo dõi…»). Trước đây ghim cứng giây 42 của lời mẫu:
+    // lời khác độ dài thì thẻ hiện mờ chồng lên cảnh cuối. Không có câu kêu gọi thì dành 3 giây cuối.
+    const lastTiming = T.scenes[last.id];
+    const ctaLine = (lastTiming.lines || []).find((line, i) => i > 0 && /^(lưu|theo)$/i.test(String(line.words?.[0]?.[0] || "")));
+    const ctaAt = Math.max(lastTiming.start + 1, ctaLine ? ctaLine.on : T.duration - 3);
+    tl.to(closeCopy, { autoAlpha: 0, y: -24, duration: 0.25, ease: "none" }, ctaAt - 0.25);
+    tl.fromTo(cta, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: "none" }, ctaAt);
+    tl.fromTo(".cta-title", { scale: 0.94 }, { scale: 1, duration: Math.max(0.5, T.duration - ctaAt - 0.1), ease: "none" }, ctaAt + 0.1);
 
     T.captions.forEach((cue) => {
       const caption = el("div", "travel-caption");

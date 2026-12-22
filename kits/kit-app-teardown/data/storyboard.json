@@ -2,8 +2,20 @@
   "meta": {
     "bpm": 96,
     "style": "lab-steel",
-    "device": "SoKinL NeuralCore X1",
-    "note": "Mẫu kit app-teardown: 5 cảnh bóc máy 15s, music-only, cắt cảnh 2,5 / 6,5 / 9,5 / 12 trên lưới 96 BPM."
+    "device": "Ổ cứng 3,5 inch",
+    "note": "Mẫu kit bung máy 3D: 5 cảnh 15 s, chỉ nhạc. Hình 3D chọn theo tên bộ phận (three-src/kinds.js).",
+    "source": {
+      "for": "Ổ cứng 3,5 inch",
+      "text": "Số liệu: sổ tay kỹ thuật của hãng",
+      "ref": "Sổ tay 100402369 rev F, bảng 1, bản 750 GB",
+      "plate": [
+        "4 đĩa từ",
+        "8 đầu đọc ghi",
+        "7.200 vòng/phút",
+        "146,99 × 101,6",
+        "× 26,1 mm"
+      ]
+    }
   },
   "scenes": [
     {
@@ -11,25 +23,44 @@
       "type": "at-hero",
       "at": 0,
       "dur": 2.5,
-      "kicker": "01 / 05 — TEARDOWN",
-      "name": "NeuralCore X1",
-      "category": "Mô-đun xử lý AI flagship",
-      "price": "24.990.000 ₫",
-      "shot": "assets/packshot/device-core.png",
-      "shotBox": { "w": 860, "top": 520 }
+      "kicker": "BUNG MÁY",
+      "name": "Ổ cứng 3,5 inch",
+      "category": "bốn đĩa từ, tám đầu đọc",
+      "price": "",
+      "shot": ""
     },
     {
       "id": "at-exploded",
       "type": "at-exploded",
       "at": 2.5,
       "dur": 4.0,
-      "kicker": "02 / 05 — EXPLODED VIEW",
+      "kicker": "TỪNG LỚP",
       "layers": [
-        { "index": "01", "label": "Giáp bảo vệ EMI Graphene", "short": "EMI shield", "z": 480, "w": 520, "kind": "shield" },
-        { "index": "02", "label": "Buồng hơi tản nhiệt đồng kép", "short": "Vapor chamber", "z": 360, "w": 580, "kind": "cooling" },
-        { "index": "03", "label": "Vi xử lý NeuralCore X1 SoC", "short": "SoC", "z": 240, "w": 640, "kind": "chip" },
-        { "index": "04", "label": "Bo mạch chủ HDI 12 lớp", "short": "HDI 12L", "z": 120, "w": 700, "kind": "pcb" },
-        { "index": "05", "label": "Vỏ đáy nhôm nguyên khối CNC", "short": "CNC shell", "z": 0, "w": 760, "kind": "casing", "shot": "assets/packshot/device-core.png" }
+        {
+          "index": "01",
+          "label": "Nắp vỏ che kín, chặn bụi",
+          "short": "Nắp vỏ"
+        },
+        {
+          "index": "02",
+          "label": "Đĩa từ giữ dữ liệu",
+          "short": "Đĩa từ"
+        },
+        {
+          "index": "03",
+          "label": "Cần đọc mang tám đầu đọc",
+          "short": "Cần đọc"
+        },
+        {
+          "index": "04",
+          "label": "Khung đế ôm mô-tơ quay",
+          "short": "Khung đế"
+        },
+        {
+          "index": "05",
+          "label": "Bo mạch điều khiển cả ổ",
+          "short": "Bo mạch"
+        }
       ]
     },
     {
@@ -37,13 +68,30 @@
       "type": "at-hud",
       "at": 6.5,
       "dur": 3.0,
-      "kicker": "03 / 05 — TELEMETRY",
-      "readout": "LOCK-ON / CORE",
+      "kicker": "BÊN TRONG",
+      "readout": "Khi ổ đang chạy",
       "specs": [
-        { "label": "Tiến trình", "value": "4nm", "unit": "FinFET" },
-        { "label": "Hiệu năng NPU", "value": "850", "unit": "TOPS", "hero": true },
-        { "label": "Băng thông", "value": "1.2", "unit": "TB/s" },
-        { "label": "Tản nhiệt", "value": "Buồng hơi", "unit": "kép" }
+        {
+          "label": "Tốc độ quay",
+          "value": "7.200",
+          "unit": "vòng/phút",
+          "hero": true
+        },
+        {
+          "label": "Độ trễ trung bình",
+          "value": "4,16",
+          "unit": "ms"
+        },
+        {
+          "label": "Đĩa từ",
+          "value": "4",
+          "unit": "đĩa"
+        },
+        {
+          "label": "Đầu đọc ghi",
+          "value": "8",
+          "unit": "đầu"
+        }
       ]
     },
     {
@@ -51,11 +99,16 @@
       "type": "at-detail",
       "at": 9.5,
       "dur": 2.5,
-      "kicker": "04 / 05 — MACRO",
-      "shot": "assets/packshot/device-core.png",
+      "kicker": "CẬN CẢNH",
       "cuts": [
-        { "title": "Cổng kết nối", "desc": "PCIe 5.0 x16 mạ vàng", "zoom": 2.4, "x": -120, "y": 90 },
-        { "title": "Vật liệu", "desc": "Nhôm anodized hàng không", "zoom": 2.0, "x": 140, "y": -80 }
+        {
+          "title": "Đĩa từ",
+          "desc": "quay 120 vòng mỗi giây"
+        },
+        {
+          "title": "Đầu đọc",
+          "desc": "nhảy tới đúng vòng dữ liệu"
+        }
       ]
     },
     {
@@ -64,10 +117,10 @@
       "at": 12.0,
       "dur": 3.0,
       "kicker": "SoKinL AI",
-      "badge": "HARDWARE TEARDOWN LAB",
-      "tagline": "Bóc máy. Đo đạc. Hiểu tới lớp cuối.",
+      "badge": "BUNG MÁY",
+      "tagline": "Mở từng lớp, hiểu từng phần.",
       "url": "sokinl.ai",
-      "credit": "nhạc: SoKinL AI synth bed 96 BPM (CC0)"
+      "credit": "nhạc: SoKinL AI (CC0)"
     }
   ]
 }

@@ -54,6 +54,9 @@ curl -s http://127.0.0.1:4317/api/queue
 ## Máy dựng hình
 - Từ 22/12/2026 job dựng tự chọn seek2mp4 hoặc HyperFrames, không cần restart. Log job có dòng `engine: ...`. Luật chọn, cách cài và cách ép về HyperFrames: [[studio-kits]].
 - Electron của seek2mp4 nằm trong `tools/seek2mp4/node_modules` (không vào git). Mất thư mục này thì Studio vẫn dựng bằng HyperFrames, chỉ chậm hơn.
+- Cổng duyệt nội dung (`content-review.mjs`, 22/12/2026, anh Long duyệt «Sửa cả hai»): kit không có `data/script.json` thì cổng đọc mọi chữ lên hình trong `data/storyboard.json`, vẫn soát bịa đặt và phóng đại như cũ.
+- Kit có màu riêng thì khai `palette` ở style trong `sokinl-ai/app/kits.mjs`, khớp `data/theme.json` của kit (test `kit-playbooks-styles.test.mjs`). Ô chỉ nhận số khai `count: true` trong `board-specs.mjs`.
+- `content-review.mjs` và `kits.mjs` do server nạp: sửa xong phải khởi động lại Studio, chỉ khi `/api/queue` trống.
 
 ## Sức khoẻ và nghiệm thu
 ```bash

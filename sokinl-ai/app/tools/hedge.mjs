@@ -337,6 +337,25 @@ export function unsourcedNumbers(facts, sourceText, units) {
   return out;
 }
 
+// Số tiền khi KHÔNG có sự thật nguồn (chỉ huy tiep31 21/12/2026): mẫu option-compare đề «không bịa số tiền»
+// vẫn ra «vốn 10–30 triệu». unsourcedNumbers bỏ qua khi facts rỗng → số tiền không có trong đề/nguồn = bịa.
+export const MONEY_UNITS = ["triệu", "tỷ", "tỉ", "nghìn", "ngàn", "đồng", "đ", "k", "₫", "usd", "$", "vnđ", "vnd"];
+export function unsourcedMoney(sourceText, units) {
+  const SRC = numbersIn(String(sourceText || ""));
+  const out = []; const seen = new Set();
+  for (const u of Array.isArray(units) ? units : []) {
+    for (const S of numbersIn(u)) {
+      if (!MONEY_UNITS.includes(String(S.unit).toLowerCase())) continue;
+      if (SRC.some((N) => N.num === S.num)) continue;
+      if (seen.has(S.num)) continue;
+      seen.add(S.num);
+      out.push(`số tiền "${S.raw} ${S.unit}" không có nguồn và không có trong câu người dùng: bỏ, không bịa số tiền`);
+      if (out.length >= 6) return out;
+    }
+  }
+  return out;
+}
+
 // ---------------------------------------------------------------- từ phóng rộng (Claude thêm 15/11, anh duyệt "Làm luôn")
 // Dựng thật 15/11 11:30 "pin chai": nguồn "các thiết bị như smartphone, máy tính bảng hay laptop" → kịch bản
 // "Pin chai là chuyện của mọi máy", "Pin chai có mặt khắp nơi" → bộ duyệt chặn (phóng đại). Bắt TẤT ĐỊNH lúc viết nháp.

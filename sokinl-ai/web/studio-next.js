@@ -90,14 +90,14 @@ const TYPES = [
     forWho:"Môi giới bất động sản, chủ nhà bán hoặc cho thuê.",
     ideas:["Căn hộ Sunview Town Thủ Đức cách ga Metro Bình Thái bao nhiêu phút","Đất nền Long Thành cách sân bay 15 phút di chuyển","Nhà phố Him Lam Tân Hưng đi Quận 1 chỉ 10 phút"],
     example:"“Sunview Town đi ga Bình Thái 8 phút (4,2 km)” kèm 3 ảnh căn hộ thực tế." },
-  { id:"review", name:"Review nhà", cat:"sell", tags:["36s","số liệu + bản đồ"], okNoAsset:true,
-    sub:"Đánh giá nhà/dự án qua 6 phần: bản đồ, quy mô, tiện ích, giá/m²", art:"review", layout:"review-cols", meshName:"EDITORIAL REVIEW 3D",
-    canDo:"Đánh giá dự án/nhà ở khách quan: mở đầu → bản đồ đường đi → 4 số liệu quy mô → tiện ích xung quanh → giá tham khảo/m² → nguồn đối chiếu.",
-    need:"Tên/vị trí dự án + số liệu diện tích, số căn + mức giá tham khảo và nguồn dẫn.",
-    result:"Video 25–40 giây đánh giá nhà và dự án rõ ràng, đầy đủ số liệu và nguồn đối chiếu.",
-    forWho:"Người đánh giá bất động sản, nhà đầu tư cá nhân, môi giới căn hộ.",
-    ideas:["Review chung cư Sunview Gò Dưa Thủ Đức giá 32 triệu/m²","Đánh giá dự án Vinhomes Grand Park phân khu The Rainbow","Review căn hộ Masteri Thảo Điền kèm tỷ suất cho thuê 5%"],
-    example:"“Review Sunview Gò Dưa: quy mô 1,6 ha, 1.603 căn, 32 triệu/m², ra Phạm Văn Đồng 5 phút”." },
+  { id:"review", name:"Review nhà", cat:"sell", tags:["40s","video tour dọc"],
+    sub:"Tour căn hộ từ video bạn quay: dừng hình ở từng thiết bị, nhãn đánh số chỉ đúng vật", art:"review", layout:"review-cols", meshName:"EDITORIAL REVIEW 3D",
+    canDo:"Biến video tour căn hộ quay tay thành video quảng cáo: chạy → dừng hình ở thiết bị → nhãn đánh số chỉ đúng vật → tên phòng → thẻ kết có danh sách tiện nghi và số điện thoại.",
+    need:"Video tour quay dọc (đi chậm qua từng phòng) + tên căn/dự án + số điện thoại liên hệ.",
+    result:"Video dọc 30–45 giây dẫn khách đi qua từng phòng trong căn hộ, từ chính video bạn quay.",
+    forWho:"Môi giới, chủ nhà, chủ đầu tư cần giới thiệu căn hộ có sẵn video quay thực tế.",
+    ideas:["Tour căn hộ 2 phòng ngủ, bếp có đảo, tủ âm tường, ban công","Giới thiệu nhà phố 3 tầng: phòng khách, bếp, sân thượng","Tour căn studio cho thuê, đủ giường tủ, máy giặt"],
+    example:"“Tour căn hộ 2PN 2WC, bếp có đảo, tủ lạnh 4 cánh, bồn tắm nằm” kèm 1 video tour quay dọc." },
   { id:"kinetic-type", name:"Chữ động theo nhạc", cat:"story", tags:["20s","chỉ chữ"], okNoAsset:true,
     sub:"Chữ chuyển động theo nhịp nhạc, không cần thu âm", art:"kinetic", layout:"kt-steps", meshName:"KINETIC TYPOGRAPHY 3D",
     canDo:"Video chữ chuyển động 10–25 giây: làm nổi bật câu mở đầu, câu trích dẫn, số liệu và thông điệp kết trên nền nhạc.",
@@ -114,14 +114,14 @@ const TYPES = [
     forWho:"Người làm phần mềm, chủ sản phẩm công nghệ, đội ngũ giới thiệu giải pháp cho khách hàng.",
     ideas:["Demo phần mềm quản lý kho tinh gọn cho shop online","Giới thiệu công cụ tự động chăm sóc khách hàng","Video giới thiệu ứng dụng chấm công cho quán ăn"],
     example:"“Quản lý bán hàng đa kênh trên 1 màn hình” → xem Tổng quan, Đơn hàng, Báo cáo → tiết kiệm 2 giờ mỗi ngày." },
-  { id:"app-teardown", name:"Bung máy", cat:"sell", tags:["15s","1 ảnh sản phẩm"],
-    sub:"Tách lớp linh kiện 3D từ 1 ảnh chụp sản phẩm", art:"teardown", layout:"teardown-pack", meshName:"EXPLODED HARDWARE 3D",
-    canDo:"Video khám phá cấu tạo thiết bị 13–32 giây: tách 3–5 lớp linh kiện, phóng cận cảnh chi tiết và hiển thị thông số kỹ thuật.",
-    need:"1 ảnh chụp chính diện sản phẩm trên nền trơn + 3 thông số kỹ thuật + tên 3–5 lớp linh kiện.",
-    result:"Video 13–32 giây bóc tách cấu tạo phần cứng và làm nổi bật các thông số kỹ thuật.",
+  { id:"app-teardown", name:"Bung máy", cat:"sell", okNoAsset:true, tags:["15s","không cần ảnh"],
+    sub:"Bung một thiết bị thành từng lớp bằng hình 3D", art:"teardown", layout:"teardown-pack", meshName:"EXPLODED HARDWARE 3D",
+    canDo:"Video 15 giây, chỉ nhạc: bung thiết bị thành 5 lớp 3D, chỉ rõ bộ phận nào làm việc gì, phóng cận cảnh 2 bộ phận.",
+    need:"Tên thiết bị. Kể thêm bộ phận và việc của từng bộ phận thì video sát ý hơn. Có ảnh thật thì ảnh mở đầu video.",
+    result:"Video dọc 15 giây cho thấy bên trong máy có gì và từng bộ phận làm việc gì. Hình 3D là hình minh hoạ.",
     forWho:"Thương hiệu thiết bị điện tử, người đánh giá đồ công nghệ, shop bán phụ kiện.",
-    ideas:["Bung máy tai nghe chống ồn không dây xem linh kiện bên trong","Khám phá cấu tạo củ sạc nhanh GaN 65W tản nhiệt kép","Bóc tách bàn phím cơ vỏ nhôm CNC"],
-    example:"“Bung máy tai nghe ANC Pro” → màng loa titanium, chip khử ồn, viên pin 30h." },
+    ideas:["Bung máy pha cà phê espresso, xem từng bộ phận làm việc gì","Bung nồi cơm điện xem cơm chín nhờ đâu","Bung tai nghe chụp đầu xem tiếng phát ra thế nào"],
+    example:"“Bung máy pha cà phê espresso” → vỏ máy, bơm nước, nồi đun, bộ pha, bo mạch." },
   { id:"footage-bum", name:"Video tự quay", cat:"story", tags:["50s","clip tự quay"],
     sub:"Cắt khoảng lặng, thêm phụ đề karaoke và thẻ thông tin nổi", art:"footage", layout:"fb-footage", meshName:"TALKING HEAD BUM 3D",
     canDo:"Video 45–60 giây dựng từ clip bạn tự quay: tự động cắt đoạn ngập ngừng, tạo phụ đề chạy theo từng chữ và gắn thẻ thông tin không che mặt.",
@@ -680,19 +680,20 @@ const GUIDE = {
   },
   "review": {
     prep: [
-      "Tên dự án hoặc khu nhà ở bạn muốn đánh giá",
-      "Các thông số chính: quy mô diện tích, tổng số căn, năm bàn giao",
-      "Mức giá tham khảo/m² hiện tại và các tiện ích nổi bật xung quanh"
+      "Video tour căn hộ quay dọc, đi chậm, dừng 1–2 giây trước mỗi thiết bị muốn giới thiệu",
+      "Tên căn/dự án và số điện thoại liên hệ",
+      "Danh sách thiết bị, tiện nghi nhìn thấy trong video (số liệu, giá chỉ khi có nguồn)"
     ],
     steps: [
-      { t: "Nhập tên dự án và số liệu chính", d: "Gõ tên dự án kèm các con số về diện tích, mức giá/m² và điểm cộng/điểm trừ vào ô mô tả." },
-      { t: "Thêm ảnh thực tế (nếu có)", d: "Bạn có thể đính kèm ảnh chụp thực tế khu nhà hoặc để hệ thống tự dựng bản đồ và bảng số liệu." },
-      { t: "Bấm Dựng video", d: "Hệ thống tự dựng 6 phần: Mở đầu → Bản đồ vị trí → Quy mô → Tiện ích → Giá tham khảo → Nguồn đối chiếu." },
-      { t: "Kiểm tra số liệu và tải MP4", d: "Rà soát lại mức giá và thông tin trên từng cảnh trước khi tải file MP4 về đăng." }
+      { t: "Tải video tour lên", d: "Kéo thả video tour dọc vào khung đính kèm, gõ tên căn và các thiết bị chính vào ô mô tả." },
+      { t: "Xem lưới footage", d: "Bước «Lưới footage» cắt 1 khung mỗi giây để chọn chỗ dừng hình ở từng phòng." },
+      { t: "Đặt nhãn thiết bị", d: "Bản dựng nhanh chỉ cắt cảnh, chưa có nhãn. Muốn có nhãn như video mẫu thì đặt trong project.json, mỗi lần dừng tối đa 3 nhãn." },
+      { t: "Soát ảnh tĩnh rồi render", d: "Xem ảnh tĩnh đầu cảnh, lúc dừng và thẻ kết; đạt thì render MP4 (tự kiểm khung, âm thanh, độ to)." }
     ],
-    tip: "Luôn ghi rõ mức giá theo tháng/năm khảo sát thực tế để bài đánh giá khách quan và giữ được uy tín lâu dài.",
-    start: "Gõ tên dự án và các thông số chính vào ô trên rồi bấm Dựng video."
+    tip: "Tên hãng chỉ ghi khi đọc được chữ trên thiết bị; giá luôn ghi «giá tham khảo» kèm tháng và nguồn.",
+    start: "Tải video tour lên, gõ tên căn và thiết bị chính rồi bấm Dựng video."
   },
+
   "kinetic-type": {
     prep: [
       "1 cụm từ mở đầu ngắn gọn, thu hút (dưới 5 từ)",
@@ -725,18 +726,18 @@ const GUIDE = {
   },
   "app-teardown": {
     prep: [
-      "1 ảnh chụp chính diện sản phẩm công nghệ trên nền trơn sạch",
-      "3 thông số kỹ thuật nổi bật nhất của thiết bị",
-      "Tên 3–5 bộ phận/linh kiện bên trong bạn muốn giới thiệu"
+      "Tên thiết bị muốn bung (vd máy pha cà phê, nồi cơm điện, tai nghe)",
+      "Nếu có: 5 bộ phận và việc của từng bộ phận. Không ghi thì hệ thống tự kể các bộ phận phổ thông",
+      "Nếu có: 1 ảnh thật của máy để mở đầu video"
     ],
     steps: [
-      { t: "Nhập tên thiết bị và thông số", d: "Gõ tên sản phẩm cùng 3 thông số phần cứng đáng chú ý nhất vào ô mô tả." },
-      { t: "Tải lên 1 ảnh chụp chính diện", d: "Đính kèm tấm ảnh sản phẩm rõ nét vào khung Ảnh/clip bên trên." },
-      { t: "Bấm Dựng video", d: "Hệ thống tự tách nền, tạo hiệu ứng tách lớp linh kiện và hiển thị đường gióng thông số." },
+      { t: "Nhập tên thiết bị", d: "Gõ tên máy vào ô mô tả, kể thêm bộ phận nào bạn muốn nhấn." },
+      { t: "Thêm ảnh nếu có", d: "Không bắt buộc. Ảnh rõ nét, nền trơn sẽ mở đầu video." },
+      { t: "Bấm Dựng video", d: "Hệ thống dựng hình 3D minh hoạ, bung từng lớp và gắn nhãn việc của từng bộ phận." },
       { t: "Xem lại và tải MP4", d: "Kiểm tra tên các bộ phận trên khung hình rồi tải video MP4 9:16 về máy." }
     ],
-    tip: "Kiểu video này hợp nhất với đồ điện tử, phụ kiện công nghệ, đồng hồ hoặc thiết bị gia dụng có phom dáng cứng cáp.",
-    start: "Nhập thông số thiết bị, tải ảnh sản phẩm lên rồi bấm Dựng video."
+    tip: "Kiểu video này hợp với đồ điện tử và thiết bị gia dụng có nhiều bộ phận. Thông số chỉ hiện khi bạn tự ghi vào đề.",
+    start: "Nhập tên thiết bị rồi bấm Dựng video."
   },
   "kids-story": {
     prep: [

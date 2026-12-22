@@ -1,0 +1,91 @@
+{
+  "title": "Công thức tính giá bán từ giá vốn và tỉ lệ lãi",
+  "source": "data/facts.md",
+  "language": "vi",
+  "voice": {
+    "engine": "vieneu",
+    "voice": "Thanh Bình",
+    "tempo": 0.95
+  },
+  "align": "estimate",
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "lines": [
+        {
+          "text": "Cộng ba mươi phần trăm vào giá vốn chưa chắc lãi ba mươi phần trăm."
+        },
+        {
+          "text": "Có một công thức tính giá bán đúng tỉ lệ lãi bạn muốn."
+        }
+      ]
+    },
+    {
+      "id": "s02-formula",
+      "lines": [
+        {
+          "text": "Giá bán bằng giá vốn chia cho một trừ tỉ lệ lãi."
+        },
+        {
+          "text": "Ba phần, mỗi phần làm một việc."
+        }
+      ]
+    },
+    {
+      "id": "s03-boc",
+      "lines": [
+        {
+          "text": "Giá bán là số tiền khách trả cho một món."
+        },
+        {
+          "text": "Giá vốn là tiền bạn bỏ ra để có món đó."
+        },
+        {
+          "text": "Tỉ lệ lãi là phần lãi bạn muốn, tính trên giá bán."
+        },
+        {
+          "text": "Nên một trừ tỉ lệ lãi là phần giá vốn chiếm trong giá bán."
+        }
+      ]
+    },
+    {
+      "id": "s04-hinh",
+      "lines": [
+        {
+          "text": "Ví dụ, chia giá bán thành hai khúc."
+        },
+        {
+          "text": "Bảy mươi phần trăm là giá vốn, ba mươi phần trăm là lãi."
+        },
+        {
+          "text": "Biết khúc giá vốn, chia cho bảy mươi phần trăm là ra cả thanh."
+        }
+      ]
+    },
+    {
+      "id": "s05-so",
+      "lines": [
+        {
+          "text": "Ví dụ giá vốn bảy mươi nghìn, muốn lãi ba mươi phần trăm."
+        },
+        {
+          "text": "Một trừ không phẩy ba là không phẩy bảy. Bảy mươi nghìn chia không phẩy bảy bằng một trăm nghìn."
+        },
+        {
+          "text": "Lãi ba mươi nghìn, đúng ba mươi phần trăm của giá bán."
+        }
+      ]
+    },
+    {
+      "id": "s06-chot",
+      "lines": [
+        {
+          "text": "Dùng khi bạn đặt lãi theo phần trăm của giá bán."
+        },
+        {
+          "text": "Nếu tính lãi trên giá vốn thì nhân giá vốn với một cộng tỉ lệ lãi."
+        }
+      ]
+    }
+  ]
+}

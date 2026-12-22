@@ -174,3 +174,14 @@ test("9. hook 14 chữ nhưng 15 từ sau khi đọc số (8GB = 2 từ) vẫn l
   assert.equal(words(s.scenes[0].voiceover.split(/[.!?…]/)[0]), 14, "bản viết là 14 chữ");
   assert.ok(r.hard.some((e) => /hook/.test(e)), JSON.stringify(r.hard));
 });
+
+test("10. không có nguồn: số tiền không có trong đề (bịa vốn 10–30 triệu) là lỗi CỨNG (tiep31 21/12/2026)", () => {
+  const budget = draftBudget({ kit: "farm", runtime: 30 });
+  const s = scriptOf();
+  s.scenes[2].voiceover = "Mở xe đẩy cần vốn chừng mười đến 30 triệu, hoà vốn sau vài tháng nếu đông khách.";
+  const r = evaluateDraftAttempt(s, { budget, sceneCount: 5, prompt: PROMPT });
+  assert.ok(r.hard.some((e) => /30 triệu/.test(e)), JSON.stringify(r.hard));
+  // số tiền có trong đề (người bán nói giá) thì không chặn
+  const r2 = evaluateDraftAttempt(s, { budget, sceneCount: 5, prompt: PROMPT + ", vốn 30 triệu" });
+  assert.ok(!r2.hard.some((e) => /30 triệu/.test(e)), JSON.stringify(r2.hard));
+});

@@ -90,6 +90,104 @@
       "source": "https://commons.wikimedia.org/wiki/File:Hang_Mua_7.jpg",
       "license": "CC BY-SA 4.0",
       "artist": "Shyamal"
+    },
+    {
+      "kind": "photo",
+      "src": "11-da-lat-ho-xuan-huong.jpg",
+      "size": [
+        1080,
+        1920
+      ],
+      "orientation": "portrait",
+      "full": "assets/media/11-da-lat-ho-xuan-huong.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:S%E1%BB%9Bm_H%E1%BB%93_Xu%C3%A2n_H%C6%B0%C6%A1ng.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Bem photography",
+      "note": "cắt 9:16"
+    },
+    {
+      "kind": "photo",
+      "src": "12-ca-phe-phin.jpg",
+      "size": [
+        1440,
+        2560
+      ],
+      "orientation": "portrait",
+      "full": "assets/media/12-ca-phe-phin.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Cafe_Qu%E1%BB%91c_H%C3%B9ng_ng4th9n2022_(c%C3%A0_ph%C3%AA_phin_%C4%91ang_pha)_(2).jpg",
+      "license": "CC0",
+      "artist": "Phương Huy",
+      "note": "cắt 9:16"
+    },
+    {
+      "kind": "photo",
+      "src": "13-cho-da-lat.jpg",
+      "size": [
+        1080,
+        1920
+      ],
+      "orientation": "portrait",
+      "full": "assets/media/13-cho-da-lat.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Da_Lat_Market_03.jpg",
+      "license": "CC BY 1.0",
+      "artist": "feserc",
+      "note": "cắt 9:16"
+    },
+    {
+      "kind": "photo",
+      "src": "14-doi-che-cau-dat.jpg",
+      "size": [
+        1080,
+        1920
+      ],
+      "orientation": "portrait",
+      "full": "assets/media/14-doi-che-cau-dat.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:%C4%90%E1%BB%93i_ch%C3%A8_C%E1%BA%A7u_%C4%90%E1%BA%A5t,_th%C3%A1ng_11_n%C4%83m_2011_-_2.jpg",
+      "license": "CC BY 2.0",
+      "artist": "ℍmoong",
+      "note": "cắt 9:16"
+    },
+    {
+      "kind": "photo",
+      "src": "15-nha-tho-con-ga.jpg",
+      "size": [
+        1080,
+        1920
+      ],
+      "orientation": "portrait",
+      "full": "assets/media/15-nha-tho-con-ga.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Cathedral_of_Da_Lat_05.jpg",
+      "license": "Public domain",
+      "artist": "Diane Selwyn",
+      "note": "cắt 9:16"
+    },
+    {
+      "kind": "photo",
+      "src": "16-ga-da-lat.jpg",
+      "size": [
+        1080,
+        1920
+      ],
+      "orientation": "portrait",
+      "full": "assets/media/16-ga-da-lat.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Da_Lat_train_station_02.JPG",
+      "license": "Public domain",
+      "artist": "Diane Selwyn",
+      "note": "cắt 9:16"
+    },
+    {
+      "kind": "photo",
+      "src": "17-cong-vien-da-lat.jpg",
+      "size": [
+        1440,
+        2560
+      ],
+      "orientation": "portrait",
+      "full": "assets/media/17-cong-vien-da-lat.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Da_Lat_-_Park.jpg",
+      "license": "CC BY 4.0",
+      "artist": "P. Hughes",
+      "note": "cắt 9:16"
     }
   ]
 }

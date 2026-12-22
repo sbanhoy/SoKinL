@@ -23,7 +23,7 @@ const FAMILIES = ["render-and-verify.mjs", "snapshot-scenes.mjs", "build-timelin
 
 // Hợp đồng gộp: mỗi họ ghi rõ đã gộp biến thể nào + vì sao. Không gộp thì để rỗng và nội dung phải y bản chuẩn.
 const MERGES = {
-  "render-and-verify.mjs": { ids: ["4181c3c5"], notes: "Gộp bugfix đường dẫn tương đối trong data/render-report.json từ 4181c3c5 (big-canvas): project chép sang máy khác vẫn đọc được. Không lấy aca1ec60 (engine Remotion khác hợp đồng)." },
+  "render-and-verify.mjs": { ids: ["4181c3c5", "seek2mp4-20261222"], notes: "Gộp bugfix đường dẫn tương đối trong data/render-report.json từ 4181c3c5 (big-canvas): project chép sang máy khác vẫn đọc được. Không lấy aca1ec60 (engine Remotion khác hợp đồng). 22/12/2026 (anh Long duyệt 21/12): chọn máy dựng qua tools/seek2mp4/engine.mjs, seek2mp4 khi kit chỉ GSAP, còn lại hoặc lỗi thì HyperFrames; report ghi thêm engine." },
   "build-timeline.mjs": { ids: ["231d87b7", "33fcdbcc", "a98bb75f", "e349085f"], notes: "Gốc 7cb0d1db (có khối ghi duration). Thêm mode --music-only từ 231d87b7+33fcdbcc (encode kèm -t D), hook validateRecipe có điều kiện từ a98bb75f (chỉ khi project có data/recipe.json + lib/validate-recipe.mjs), và inject flow art/plan/template từ e349085f (chỉ khi project có file flow). Cờ --lenient chuyển xuống resolve-sfx-cues." },
   "timeline-config.mjs": { ids: ["a515b08a", "09540fd7"], notes: "Gốc f0cf0d9d (đã có V5 soft anchor + kẹp beat 05/11). Thêm tham số override {bpm,beat0,arrangement,anchors} từ a515b08a (tech) và 09540fd7 (food-recipe); không lấy 2 bản đó vì chúng thiếu V5 fix." },
   "check-storyboard.mjs": { ids: ["8fad9071", "113e5a18"], notes: "Gộp cảnh báo transition lặp (2 cảnh liền nhau cùng transition khác none) từ 8fad9071 (tech) — 113e5a18 cùng nội dung, khác CRLF." },

@@ -24,7 +24,7 @@ function resolvePuppeteer() {
   const cands = [process.env.PUPPETEER_CORE];
   let dir = KIT;
   for (let i = 0; i < 5; i++) {
-    cands.push(path.join(dir, "node_modules/puppeteer-core"), path.join(dir, "hypit-lab/lib/node_modules/puppeteer-core"));
+    cands.push(path.join(dir, "node_modules/puppeteer-core"), path.join(dir, "hypit-lab/lib/node_modules/puppeteer-core"), path.join(dir, "tools/browse-deps/node_modules/puppeteer-core"));
     dir = path.dirname(dir);
   }
   cands.push(path.join(process.env.HOME, "VScode/Content Creater/hypit-lab/lib/node_modules/puppeteer-core"));

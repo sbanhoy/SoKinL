@@ -10,7 +10,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chat as gatewayChat } from "../../../tools/llm/gateway.mjs";
-import { FILL_KITS } from "./board-specs.mjs";
+import { BOARD_SPECS, FILL_KITS } from "./board-specs.mjs";
 
 const MAX_TEXT = 8000;
 const MAX_ITEM = 400;
@@ -235,9 +235,48 @@ function claimProblems(claims) {
 }
 
 // Gộp tiêu đề + lời đọc + chữ trên màn hình (cả storyboard) thành danh sách dòng, cắt theo ngân sách ký tự.
+// Kit chỉ có phân cảnh (không script.json): lấy MỌI chữ trên hình ở bất kỳ nhánh nào (scenes, cues, hook, photos…),
+// chỉ bỏ khoá kỹ thuật và chữ khuôn (credit nhạc, địa chỉ web, số trang "01 / 05", chữ ký SoKinL đứng một mình). Thà thừa còn hơn để sót chữ chưa duyệt.
+const BOARD_SKIP_KEY = /^(id|type|layout|kind|section|act|set|shot|src|image|img|photo|video|file|color|style|icon|credit|url|prefix|suffix|unit)$/i;
+const TEMPLATE_TEXT = /^(\d{1,2}\s*\/\s*\d{1,2}|sokinl( ai| studio)?)$/i;
+function boardOnlyStrings(storyboard) {
+  const out = [];
+  const take = (parts) => {
+    const text = squeeze(parts.filter(Boolean).join(" · "), MAX_ITEM);
+    if (text.length >= 2 && !out.includes(text)) out.push(text);
+  };
+  const walk = (node, depth = 0) => {
+    if (!node || typeof node !== "object" || depth > 8) return;
+    const own = [];
+    const nested = [];
+    // suffix/unit đã gộp vào value; không có value thì chính chúng là chữ trên hình.
+    if (node.value == null || String(node.value).trim() === "") own.push(...[node.prefix, node.suffix, node.unit].map((v) => squeeze(v)).filter(Boolean));
+    for (const [key, item] of Object.entries(node)) {
+      if (BOARD_SKIP_KEY.test(key) || (depth === 0 && key === "meta")) continue;
+      if (key === "value" && ["string", "number"].includes(typeof item) && String(item).trim()) {
+        const unit = squeeze(node.unit);
+        own.push(`${node.prefix ?? ""}${item}${node.suffix ?? ""}${unit ? ` ${unit}` : ""}`);
+      } else if (typeof item === "string") {
+        const text = squeeze(item);
+        if (!TEMPLATE_TEXT.test(text)) own.push(text);
+      } else if (item && typeof item === "object") nested.push(item);
+    }
+    if (Array.isArray(node)) for (const text of own) take([text]);
+    else take(own);
+    for (const item of nested) walk(item, depth + 1);
+  };
+  walk(storyboard);
+  // Kit bung máy in dòng nguồn trong meta.source khi video nói đúng thiết bị đó.
+  const source = storyboard?.meta?.source;
+  const shown = source?.for && Array.isArray(storyboard.scenes) && storyboard.scenes.some((sc) => sc?.name === source.for);
+  if (shown) walk(source, 1);
+  return out;
+}
+
 function scriptBlock(script, storyboard, max = MAX_SCRIPT, wide = false) {
   const scenes = sceneStrings(script);
-  for (const line of boardStrings(storyboard, wide)) {
+  const board = scenes.length ? boardStrings(storyboard, wide) : boardOnlyStrings(storyboard);
+  for (const line of board) {
     if (!scenes.includes(line)) scenes.push(line);
   }
   let text = "";
@@ -267,6 +306,11 @@ const EXPLAINER_KITS = new Set([
 const EXPLAINER_RULE =
   "KIT GIẢI THÍCH CƠ CHẾ: nhãn cấu trúc trình bày (ví dụ: 'Trạm 1', 'Chặng bốn', 'Vòng nhịp khép lại', 'Đầu ra:', 'Bản đồ dòng chảy') và lời giải thích cơ chế phổ thông/sách giáo khoa bám đúng chủ đề câu người dùng KHÔNG phải lỗi 'them-that' hay thiếu nguồn, kể cả khi chưa có sự thật nguồn. CHỈ chặn khi kịch bản tự bịa con số cụ thể, tỉ lệ, năm, mốc thời gian, tên riêng, địa danh, giải thưởng, sự kiện lịch sử, hoặc từ nhấn mạnh phóng đại ('duy nhất', 'đầu tiên', 'kỷ lục', '100%', 'tuyệt đối').";
 
+// Kit mode "common" (bung máy): bộ phận phổ thông không cần nguồn, nhưng phải ĐÚNG với loại máy (anh Long duyệt 22/12/2026).
+const COMMON_RULE =
+  "KIT BUNG MÁY: tên bộ phận mà hầu hết máy cùng loại đều có, và việc bộ phận đó làm đúng như sách phổ thông (vd máy bơm đẩy nước, động cơ làm quay cánh quạt), là kiến thức phổ thông: nếu đúng thì ghi \"fact\":0, \"ok\":true (ở kit này số 0 gồm cả kiến thức phổ thông), KHÔNG ghi fact:null và KHÔNG đưa vào blocking vì thiếu nguồn. Thay cho việc đòi nguồn, hãy tự kiểm ĐÚNG SAI và VẪN PHẢI đưa vào blocking: (a) bộ phận mà loại máy trong đề không có; (b) việc làm sai với bộ phận đó; (c) con số, thông số, vật liệu cụ thể, thương hiệu, mẫu máy, giá không có trong câu người dùng; (d) lời khen hay so sánh hơn kém; (e) chữ giữ chỗ như «Bộ phận», «Bên trong» đứng thay tên bộ phận. Nhãn cố định «TỪNG LỚP», «BÊN TRONG», «CẬN CẢNH», «BUNG MÁY», «SOI / …» và tên kênh SoKinL AI là nhãn trình bày, không phải lỗi.";
+const isCommonKit = (kitId) => BOARD_SPECS[kitId]?.mode === "common";
+
 function buildMessages({ prompt, kitId, research, script, storyboard }) {
   const userPrompt = squeeze(prompt, 500);
   const factsText = factsBlock(research, userPrompt);
@@ -288,6 +332,7 @@ function buildMessages({ prompt, kitId, research, script, storyboard }) {
     'Chỉ trả về JSON đúng dạng: {"claims":[{"text":"...","fact":1,"ok":true,"why":"khớp sự thật [1]"}],"blocking":["mô tả lỗi ngắn bằng tiếng Việt"],"minor":["góp ý ngắn"]}. Không thêm chữ ngoài JSON.',
     ...(kitId === "myth-busting" ? [MYTH_RULE] : []),
     ...(EXPLAINER_KITS.has(kitId) ? [EXPLAINER_RULE] : []),
+    ...(isCommonKit(kitId) ? [COMMON_RULE] : []),
   ].join("\n");
   const user = [
     `Kit: ${squeeze(kitId || "(không rõ)", 60)}`,
@@ -383,6 +428,7 @@ function buildStrictMessages({ prompt, kitId, research, script, storyboard }) {
     'Chỉ trả về JSON đúng dạng: {"issues":[{"text":"...","type":"phong-dai","fact":5,"why":"..."}]}. Không thêm chữ ngoài JSON.',
     ...(kitId === "myth-busting" ? [MYTH_RULE] : []),
     ...(EXPLAINER_KITS.has(kitId) ? [EXPLAINER_RULE] : []),
+    ...(isCommonKit(kitId) ? [COMMON_RULE] : []),
   ].join("\n");
   const user = [
     `Kit: ${squeeze(kitId || "(không rõ)", 60)}`,
@@ -411,8 +457,7 @@ export async function reviewDraft({ dir, prompt, kitId, chat = gatewayChat } = {
   const research = readJson(path.join(projectDir, "data", "research.json"), {}) || {};
   const intake = readJson(path.join(projectDir, "data", "intake.json"), {}) || {};
   const userPrompt = squeeze(prompt || intake?.prompt || "", 500);
-  const scenes = sceneStrings(script);
-  if (!scenes.length) {
+  if (!sceneStrings(script).length && !boardOnlyStrings(storyboard).length) {
     base.reason = "chưa có kịch bản để duyệt";
     base.ms = Date.now() - started;
     return base;

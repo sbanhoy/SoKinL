@@ -17,6 +17,11 @@ metadata:
 > `SK="$HOME/.claude/skills/sokinl-motion-app-teardown-9x16"`.
 > Khác với `product-promo` (bán 1–6 sản phẩm theo lookbook), kit này bán **cảm giác kỹ thuật cao cấp, cơ khí chính xác và vi kiến trúc bên trong** của DUY NHẤT MỘT thiết bị.
 
+
+> **Từ 22/12/2026, Studio và bản HyperFrames (`kits/kit-app-teardown/`) dùng hình 3D mới, anh Long duyệt hướng hình.** Dựng bằng kit này thì
+> theo `kits/kit-app-teardown/PLAYBOOK.md`: dữ liệu ở `data/storyboard.json`, máy 3D tự chọn khối theo tên bộ phận, ảnh packshot là tuỳ chọn,
+> không cần tách nền, nền studio sáng. Các mục 2, 3, 4 dưới đây chỉ còn đúng cho engine Remotion cũ (`$SK`); số trong ví dụ JSON là số giả, đừng chép.
+
 ---
 
 ## 1. Khi Nào Dùng / Khi Nào KHÔNG Dùng

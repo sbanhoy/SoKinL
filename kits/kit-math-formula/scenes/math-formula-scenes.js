@@ -43,6 +43,7 @@
     const brand = document.getElementById("mf-brand");
     const progress = document.getElementById("mf-progress-fill");
     const tl = gsap.timeline({ paused: true });
+    if (SB.meta?.topic) document.title = String(SB.meta.topic);
 
     const sceneOf = (id) => T.scenes?.[id] || { start: 0, end: T.duration, lines: [] };
     const at = (id, line = 0, delay = 0) => {
@@ -98,18 +99,39 @@
 
     // ---------- công thức: một lần render KaTeX, mỗi ký hiệu bọc htmlClass ----------
     // mỗi ký hiệu render riêng: khoanh được đúng ký hiệu đó mà không phải đo bbox của KaTeX
+    // nhóm: sup=true gom vào cụm mũ; part="num"/"den" gom vào tử/mẫu của một phân số (dựng bằng CSS, không phải \frac,
+    // để khoanh được từng ký hiệu trong tử và mẫu). Chữ trong ký hiệu viết bằng \text{...} nên tiếng Việt có dấu hiện đúng.
     const row = el("div", "mf-row");
     formulaHost.append(row);
+    if (Number.isFinite(SB.formula?.size)) row.style.fontSize = `${SB.formula.size}px`;
     let supBox = null;
+    let frac = null;
     const tokens = (SB.formula?.blocks || []).map((blk) => {
       const span = el("span", "mf-tok" + (blk.operator ? " mf-op" : ""));
       span.dataset.tok = blk.id;
-      try {
-        katex.render(blk.tex || "", span, { displayMode: false, throwOnError: false, strict: false });
-      } catch (e) {
-        span.textContent = blk.tex || "";
+      if (typeof blk.text === "string") {
+        // chữ thường (tiếng Việt có dấu): KaTeX không có số đo cho ệ, ỉ… và ghép dấu bằng chồng glyph, nên dựng span chữ riêng
+        span.classList.add("mf-word");
+        span.textContent = blk.text;
+      } else {
+        try {
+          katex.render(blk.tex || "", span, { displayMode: false, throwOnError: false, strict: false });
+        } catch (e) {
+          span.textContent = blk.tex || "";
+        }
       }
-      if (blk.sup) {
+      const part = blk.part === "num" || blk.part === "den" ? blk.part : null;
+      if (part) {
+        supBox = null;
+        if (!frac || (part === "num" && frac.den.childNodes.length)) {
+          const box = el("span", "mf-frac");
+          frac = { box, num: el("span", "mf-frac-num"), den: el("span", "mf-frac-den") };
+          box.append(frac.num, el("span", "mf-frac-bar"), frac.den);
+          row.append(box);
+        }
+        frac[part].append(span);
+      } else if (blk.sup) {
+        frac = null;
         if (!supBox) {
           supBox = el("span", "mf-sup");
           row.append(supBox);
@@ -117,14 +139,23 @@
         supBox.append(span);
       } else {
         supBox = null;
+        frac = null;
         row.append(span);
       }
       return { ...blk, node: span };
     });
+    // co chữ theo bề ngang: công thức chữ Việt dài hơn mẫu ký hiệu, không được tràn khung 1080
+    const maxW = Number(SB.formula?.maxWidth) || 960;
+    const w = row.scrollWidth;
+    if (w > maxW) {
+      const fs = parseFloat(getComputedStyle(row).fontSize) || 148;
+      row.style.fontSize = `${Math.floor((fs * maxW) / w)}px`;
+    }
     gsap.set(formulaHost, { autoAlpha: 0, y: 26 });
     tokens.forEach((t) => t.node && gsap.set(t.node, { opacity: 0.16 }));
 
-    // thẻ gọi tên: một thẻ cho mỗi ký hiệu được bóc, xếp chồng cùng chỗ
+    // thẻ gọi tên: một thẻ cho mỗi ký hiệu được bóc, cùng một chỗ; mỗi lúc chỉ MỘT thẻ có mặt trong bố cục
+    // (display:none ngoài cửa sổ của nó), để hai thẻ không bao giờ đè nhau kể cả khi mốc đọc dồn lại.
     const cards = tokens
       .filter((t) => Array.isArray(t.ring))
       .map((tok) => {
@@ -134,7 +165,7 @@
         name.append(document.createTextNode(tok.name || ""));
         card.append(name);
         if (tok.value) card.append(el("div", "value", tok.value));
-        gsap.set(card, { autoAlpha: 0, y: 14 });
+        gsap.set(card, { autoAlpha: 0, y: 14, display: "none" });
         cardsHost.append(card);
         return { id: tok.id, card, node: tok.node };
       });
@@ -163,28 +194,43 @@
     showHead(REVEAL, 0.05);
 
     // ---------- cảnh 3: bóc từng ký hiệu, khoanh + gọi tên ----------
-    const breakCards = [];
-    cards.forEach((c, ci) => {
-      const tok = tokens.find((t) => t.id === c.id);
-      const cue = at(BREAK, tok.ring[0], tok.ring[1]);
+    // mốc của thẻ: theo câu đọc; sắp theo thời gian; mốc dồn (kịch bản ít câu hơn mẫu, chỉ số dòng bị kẹp)
+    // thì chia đều cửa sổ của cảnh, mỗi thẻ ít nhất MIN_GAP giây.
+    const MIN_GAP = 1.2;
+    const sBreak = sceneOf(BREAK);
+    const breakEnd = Math.min(sceneOf(PICTURE).start, sBreak.end || T.duration);
+    const cued = cards
+      .map((c, order) => {
+        const tok = tokens.find((t) => t.id === c.id);
+        return { ...c, order, cue: at(BREAK, tok.ring[0], tok.ring[1]) };
+      })
+      .sort((a, b) => a.cue - b.cue || a.order - b.order);
+    const crowded = cued.some((c, i) => i && c.cue - cued[i - 1].cue < MIN_GAP);
+    if (crowded && cued.length) {
+      const from = Math.max(sBreak.start + 0.3, cued[0].cue);
+      const span = Math.max(breakEnd - 0.6 - from, 0);
+      const step = cued.length > 1 ? span / cued.length : 0;
+      cued.forEach((c, i) => { c.cue = from + step * i; });
+    }
+    cued.forEach((c, ci) => {
+      const cue = c.cue;
       const ring = c.node?.querySelector(".mf-ring");
-      const prevRing = ci > 0 ? cards[ci - 1].node?.querySelector(".mf-ring") : null;
+      const prevRing = ci > 0 ? cued[ci - 1].node?.querySelector(".mf-ring") : null;
       if (prevRing) tl.to(prevRing, { autoAlpha: 0, duration: 0.22, ease: "none" }, cue - 0.1);
       if (ring) {
         tl.to(ring, { autoAlpha: 1, scale: 1, duration: 0.42, ease: "back.out(1.6)" }, cue);
       }
       if (c.node) tl.to(c.node, { opacity: 1, duration: 0.2 }, cue);
-      tl.to(c.card, { autoAlpha: 1, y: 0, duration: 0.38, ease: "power2.out" }, cue + 0.12);
-      breakCards.push({ card: c.card, cue });
+      // thẻ cũ tắt trước thẻ mới; thẻ cuối tắt trước khi sang cảnh hình. Ngoài [vào, ra] thẻ ở display:none.
+      const nextCue = ci < cued.length - 1 ? cued[ci + 1].cue : breakEnd;
+      const inAt = cue + 0.12;
+      const off = Math.max(inAt + 0.4, Math.min(cue + 4.4, nextCue - 0.25));
+      const outEnd = Math.min(off + 0.3, nextCue + 0.1);
+      tl.set(c.card, { display: "block" }, inAt);
+      tl.to(c.card, { autoAlpha: 1, y: 0, duration: 0.38, ease: "power2.out" }, inAt);
+      tl.to(c.card, { autoAlpha: 0, y: -10, duration: Math.max(outEnd - off, 0.05), ease: "power1.in" }, off);
+      tl.set(c.card, { display: "none" }, outEnd);
     });
-    // thẻ cũ tắt trước thẻ mới 0,25s; thẻ cuối tắt khi sang cảnh hình
-    breakCards.forEach((b, i) => {
-      const nextCue = i < breakCards.length - 1 ? breakCards[i + 1].cue : sceneOf(PICTURE).start;
-      const off = Math.min(b.cue + 4.4, nextCue - 0.25);
-      tl.to(b.card, { autoAlpha: 0, y: -10, duration: 0.3, ease: "power1.in" }, off);
-    });
-    // sang cảnh hình: mọi thẻ tắt hết, kể cả thẻ có mốc muộn
-    tl.to(cardsHost.children, { autoAlpha: 0, duration: 0.3, ease: "power1.in" }, sceneOf(PICTURE).start + 0.2);
     // vòng khoanh cuối cùng tắt khi sang cảnh hình
     tokens.forEach((tok) => {
       const ring = tok.node?.querySelector(".mf-ring");
@@ -196,71 +242,143 @@
     const s4 = sceneOf(PICTURE);
     tl.to(formulaHost, { scale: 0.56, y: -74, duration: 0.7, ease: "power2.inOut" }, s4.start + 0.05);
 
-    const svg = svgEl("svg", { viewBox: "0 0 640 640" });
-    const cx = 320;
-    const cy = 300;
-    const r = 214;
-    const axis = svgEl("line", { x1: cx - r - 54, y1: cy, x2: cx + r + 54, y2: cy, stroke: "rgba(238,242,244,0.28)", "stroke-width": 4 });
-    const axisV = svgEl("line", { x1: cx, y1: cy - r - 40, x2: cx, y2: cy + r + 40, stroke: "rgba(238,242,244,0.16)", "stroke-width": 4, "stroke-dasharray": "10 12" });
-    const ring = svgEl("circle", { cx, cy, r, fill: "none", stroke: "rgba(238,242,244,0.34)", "stroke-width": 6 });
-    const arcLen = Math.PI * r;
-    ring.setAttribute("stroke-dasharray", String(2 * Math.PI * r));
-    const arc = svgEl("path", { d: `M ${cx + r},${cy} A ${r},${r} 0 0 1 ${cx - r},${cy}`, fill: "none", stroke: ACCENT, "stroke-width": 10, "stroke-linecap": "round" });
-    arc.setAttribute("stroke-dasharray", String(arcLen));
-    const dot1 = svgEl("circle", { cx: cx + r, cy, r: 13, fill: ACCENT });
-    const dotm = svgEl("circle", { cx: cx - r, cy, r: 13, fill: ACCENT });
-    const label1 = svgEl("text", { x: cx + r + 20, y: cy + 52, fill: INK, "font-family": "Be Vietnam Pro", "font-size": 56, "font-weight": 700 });
-    label1.textContent = "1";
-    const labelm = svgEl("text", { x: cx - r - 76, y: cy + 52, fill: INK, "font-family": "Be Vietnam Pro", "font-size": 56, "font-weight": 700 });
-    labelm.textContent = "−1";
-    const plusOne = svgEl("text", { x: cx - 20, y: cy + r + 4, fill: ACCENT, "font-family": "Be Vietnam Pro", "font-size": 48, "font-weight": 700, "text-anchor": "middle" });
-    plusOne.textContent = "−1 + 1";
-    const zeroText = svgEl("text", { x: cx, y: cy + r + 78, fill: ACCENT, "font-family": "Be Vietnam Pro", "font-size": 60, "font-weight": 800, "text-anchor": "middle" });
-    zeroText.textContent = "= 0";
-    svg.append(axis, axisV, ring, arc, dot1, dotm, label1, labelm, plusOne, zeroText);
-    circleHost.append(svg);
-
-    [axis, axisV, ring, arc, dot1, dotm, label1, labelm, plusOne, zeroText].forEach((n) => gsap.set(n, { autoAlpha: 0 }));
-    gsap.set(ring, { strokeDashoffset: 2 * Math.PI * r });
-    gsap.set(arc, { strokeDashoffset: arcLen });
-    gsap.set(circleHost, { autoAlpha: 1 });
-
+    // hình lấy từ storyboard.scenes[<s04>].picture: kind "circle" (đường tròn đơn vị, mẫu e^{iπ}) hoặc "bar"
+    // (thanh chia phần, vd giá bán = giá vốn + lãi). Mọi chữ trên hình đến từ data; mốc vẽ ở storyboard.circle.draws.
+    const pic = scene(PICTURE).picture || { kind: "circle" };
     const draws = SB.circle?.draws || [];
-    draws.forEach((d) => {
-      const t = at(PICTURE, d.when?.[0] ?? 0, d.when?.[1] ?? 0);
-      if (d.kind === "axis") {
-        tl.to(axis, { autoAlpha: 1, duration: 0.45, ease: "none" }, t);
-        tl.to(axisV, { autoAlpha: 1, duration: 0.45, ease: "none" }, t + 0.1);
-      } else if (d.kind === "circle") {
-        tl.to(ring, { autoAlpha: 1, strokeDashoffset: 0, duration: 1.1, ease: "power1.inOut" }, t);
-      } else if (d.kind === "arc") {
-        tl.to(arc, { autoAlpha: 1, strokeDashoffset: 0, duration: 1.15, ease: "power1.inOut" }, t);
-      } else if (d.kind === "point1") {
-        tl.to([dot1, label1], { autoAlpha: 1, duration: 0.4, ease: "back.out(2)" }, t);
-      } else if (d.kind === "pointm1") {
-        tl.to([dotm, labelm], { autoAlpha: 1, duration: 0.4, ease: "back.out(2)" }, t);
-      } else if (d.kind === "plus") {
-        tl.to(plusOne, { autoAlpha: 1, duration: 0.45, ease: "power2.out" }, t);
-      } else if (d.kind === "zero") {
-        tl.to(zeroText, { autoAlpha: 1, duration: 0.45, ease: "back.out(1.8)" }, t);
-      }
-    });
+    const drawAt = (d) => at(PICTURE, d.when?.[0] ?? 0, d.when?.[1] ?? 0);
+    gsap.set(circleHost, { autoAlpha: 1 });
+    if (pic.kind === "bar") buildBar(pic, draws, drawAt);
+    else buildCircle(pic, draws, drawAt);
+
+    function buildCircle(p, list, tAt) {
+      const svg = svgEl("svg", { viewBox: "0 0 640 640" });
+      const cx = 320;
+      const cy = 300;
+      const r = 214;
+      const axis = svgEl("line", { x1: cx - r - 54, y1: cy, x2: cx + r + 54, y2: cy, stroke: "rgba(238,242,244,0.28)", "stroke-width": 4 });
+      const axisV = svgEl("line", { x1: cx, y1: cy - r - 40, x2: cx, y2: cy + r + 40, stroke: "rgba(238,242,244,0.16)", "stroke-width": 4, "stroke-dasharray": "10 12" });
+      const ring = svgEl("circle", { cx, cy, r, fill: "none", stroke: "rgba(238,242,244,0.34)", "stroke-width": 6 });
+      const arcLen = Math.PI * r;
+      ring.setAttribute("stroke-dasharray", String(2 * Math.PI * r));
+      const arc = svgEl("path", { d: `M ${cx + r},${cy} A ${r},${r} 0 0 1 ${cx - r},${cy}`, fill: "none", stroke: ACCENT, "stroke-width": 10, "stroke-linecap": "round" });
+      arc.setAttribute("stroke-dasharray", String(arcLen));
+      const dot1 = svgEl("circle", { cx: cx + r, cy, r: 13, fill: ACCENT });
+      const dotm = svgEl("circle", { cx: cx - r, cy, r: 13, fill: ACCENT });
+      const txt = (attrs, s) => { const n = svgEl("text", { "font-family": "Be Vietnam Pro", ...attrs }); n.textContent = s || ""; return n; };
+      const label1 = txt({ x: cx + r + 20, y: cy + 52, fill: INK, "font-size": 56, "font-weight": 700 }, p.start?.label);
+      const labelm = txt({ x: cx - r - 20, y: cy + 52, fill: INK, "font-size": 56, "font-weight": 700, "text-anchor": "end" }, p.end?.label);
+      const plusOne = txt({ x: cx - 20, y: cy + r + 4, fill: ACCENT, "font-size": 48, "font-weight": 700, "text-anchor": "middle" }, p.sum?.label);
+      const zeroText = txt({ x: cx, y: cy + r + 78, fill: ACCENT, "font-size": 60, "font-weight": 800, "text-anchor": "middle" }, p.result?.label);
+      const all = [axis, axisV, ring, arc, dot1, dotm, label1, labelm, plusOne, zeroText];
+      svg.append(...all);
+      circleHost.append(svg);
+      all.forEach((n) => gsap.set(n, { autoAlpha: 0 }));
+      gsap.set(ring, { strokeDashoffset: 2 * Math.PI * r });
+      gsap.set(arc, { strokeDashoffset: arcLen });
+      list.forEach((d) => {
+        const t = tAt(d);
+        if (d.kind === "axis") {
+          tl.to(axis, { autoAlpha: 1, duration: 0.45, ease: "none" }, t);
+          tl.to(axisV, { autoAlpha: 1, duration: 0.45, ease: "none" }, t + 0.1);
+        } else if (d.kind === "circle") {
+          tl.to(ring, { autoAlpha: 1, strokeDashoffset: 0, duration: 1.1, ease: "power1.inOut" }, t);
+        } else if (d.kind === "arc") {
+          tl.to(arc, { autoAlpha: 1, strokeDashoffset: 0, duration: 1.15, ease: "power1.inOut" }, t);
+        } else if (d.kind === "point1") {
+          tl.to([dot1, label1], { autoAlpha: 1, duration: 0.4, ease: "back.out(2)" }, t);
+        } else if (d.kind === "pointm1") {
+          tl.to([dotm, labelm], { autoAlpha: 1, duration: 0.4, ease: "back.out(2)" }, t);
+        } else if (d.kind === "plus") {
+          tl.to(plusOne, { autoAlpha: 1, duration: 0.45, ease: "power2.out" }, t);
+        } else if (d.kind === "zero") {
+          tl.to(zeroText, { autoAlpha: 1, duration: 0.45, ease: "back.out(1.8)" }, t);
+        }
+      });
+    }
+
+    // thanh chia phần, dựng bằng HTML để chữ tiếng Việt dài tự xuống dòng (không tràn như chữ SVG):
+    //   p.total = { label, value }  → nhãn tổng trên ngoặc phía trên thanh
+    //   p.parts = [{ label, value, share, accent }] → mỗi phần một khúc, rộng theo share (tổng các share = 1)
+    //   p.note  → chú thích dưới thanh (vd "VÍ DỤ: ..."); draws: frame | part (i) | total | note
+    function buildBar(p, list, tAt) {
+      circleHost.classList.add("is-bar");
+      const wrap = el("div", "mf-bar");
+      const total = el("div", "mf-bar-total");
+      total.append(el("div", "label", p.total?.label || ""), el("div", "value", p.total?.value || ""));
+      const brace = el("div", "mf-bar-brace");
+      const track = el("div", "mf-bar-track");
+      const parts = (p.parts || []).map((pt) => {
+        const share = Math.max(Number(pt.share) || 0, 0.12);
+        const seg = el("div", "mf-bar-seg" + (pt.accent ? " is-accent" : ""));
+        seg.style.flex = `${share} 1 0`;
+        const fill = el("div", "fill");
+        const text = el("div", "text");
+        text.append(el("div", "label", pt.label || ""), el("div", "value", pt.value || ""));
+        seg.append(fill, text);
+        track.append(seg);
+        return { seg, fill, text };
+      });
+      const note = el("div", "mf-bar-note", p.note || "");
+      wrap.append(total, brace, track, note);
+      circleHost.append(wrap);
+      // khúc hẹp (share nhỏ): co chữ số cho vừa một dòng, không để "đ" rớt xuống dòng
+      parts.forEach((pt) => {
+        const v = pt.text.querySelector(".value");
+        const room = pt.seg.clientWidth - 44;
+        if (v && room > 0 && v.scrollWidth > room) {
+          const fs = parseFloat(getComputedStyle(v).fontSize) || 46;
+          v.style.fontSize = `${Math.floor((fs * room) / v.scrollWidth)}px`;
+        }
+      });
+      gsap.set([total, brace, track, note], { autoAlpha: 0 });
+      parts.forEach((pt) => { gsap.set(pt.fill, { scaleX: 0, transformOrigin: "0% 50%" }); gsap.set(pt.text, { autoAlpha: 0 }); });
+      gsap.set(brace, { scaleX: 0, transformOrigin: "50% 50%" });
+      list.forEach((d) => {
+        const t = tAt(d);
+        if (d.kind === "frame") {
+          tl.fromTo(track, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, t);
+        } else if (d.kind === "part") {
+          const pt = parts[d.i ?? 0];
+          if (!pt) return;
+          tl.to(pt.fill, { scaleX: 1, duration: 0.8, ease: "power2.inOut" }, t);
+          tl.to(pt.text, { autoAlpha: 1, duration: 0.4, ease: "power2.out" }, t + 0.45);
+        } else if (d.kind === "total") {
+          tl.to(brace, { autoAlpha: 1, scaleX: 1, duration: 0.6, ease: "power2.out" }, t);
+          tl.fromTo(total, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "back.out(1.6)", immediateRender: false }, t + 0.25);
+        } else if (d.kind === "note") {
+          tl.fromTo(note, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power2.out", immediateRender: false }, t);
+        }
+      });
+    }
     showHead(PICTURE, 0.05);
 
     // ---------- cảnh 5: thay số ----------
     const s5 = sceneOf(NUMBERS);
     const numNodes = (SB.numbers || []).map((n) => {
       const row = el("div", "mf-num");
-      try {
-        katex.render(n.latex, row, { displayMode: false, throwOnError: false });
-      } catch (e) {
-        row.textContent = n.latex;
+      if (typeof n.text === "string") {
+        // dòng chữ thường (có tiếng Việt): không qua KaTeX, cùng lý do như ký hiệu chữ ở công thức
+        row.append(el("span", "mf-num-text", n.text));
+      } else {
+        try {
+          katex.render(n.latex || "", row, { displayMode: false, throwOnError: false, strict: false });
+        } catch (e) {
+          row.textContent = n.latex || "";
+        }
       }
       numbersHost.append(row);
+      // dòng thay số dài hơn mẫu: co cỡ chữ cho vừa bề ngang khung
+      const kx = row.querySelector(".katex, .mf-num-text");
+      const room = numbersHost.clientWidth || 860;
+      if (kx && kx.scrollWidth > room) {
+        const fs = parseFloat(getComputedStyle(kx).fontSize) || 66;
+        kx.style.fontSize = `${Math.floor((fs * room) / kx.scrollWidth)}px`;
+      }
       gsap.set(row, { autoAlpha: 0, y: 16 });
       return row;
     });
-    tl.to(circleHost, { autoAlpha: 0, y: -24, duration: 0.5, ease: "power1.in" }, s5.start + 0.1);
+    tl.to(circleHost, { autoAlpha: 0, y: -24, duration: 0.3, ease: "power1.in" }, s5.start + 0.02);
     tl.to(numbersHost, { autoAlpha: 1, duration: 0.3 }, s5.start + 0.1);
     tl.to(formulaHost, { scale: 0.46, y: -96, duration: 0.6, ease: "power2.inOut" }, s5.start + 0.1);
     numNodes.forEach((node, i) => {
@@ -278,8 +396,9 @@
     closeHost.querySelector(".mf-close-note").textContent = close.note || "";
     closeHost.querySelector(".mf-close-cta").textContent = close.cta || "";
     gsap.set(closeHost, { autoAlpha: 0, y: 26 });
-    tl.to([numbersHost, formulaHost], { autoAlpha: 0, duration: 0.45, ease: "power1.in" }, s6.start + 0.05);
-    tl.to(closeHost, { autoAlpha: 1, y: 0, duration: 0.6, ease: "power2.out" }, s6.start + 0.35);
+    // khối chốt chỉ hiện khi khối thay số đã tắt hẳn (hai khối cùng vùng giữa khung)
+    tl.to([numbersHost, formulaHost], { autoAlpha: 0, duration: 0.35, ease: "power1.in" }, s6.start + 0.05);
+    tl.to(closeHost, { autoAlpha: 1, y: 0, duration: 0.6, ease: "power2.out" }, s6.start + 0.42);
     showHead(CLOSE, 0.1);
 
     // ---------- phụ đề karaoke ----------
@@ -287,7 +406,8 @@
     for (const [k, v] of Object.entries({ "--cap-bottom": cc.bottom, "--cap-width": cc.width, "--cap-size": cc.fontSize })) {
       if (v != null) document.documentElement.style.setProperty(k, `${v}px`);
     }
-    (T.captions || []).forEach((c) => {
+    const caps = T.captions || [];
+    caps.forEach((c, ci) => {
       const cap = el("div", "cap");
       const box = el("div", "cap-box");
       const spans = c.words.map(([txt], j) => {
@@ -301,7 +421,10 @@
       captionsHost.append(cap);
       gsap.set(cap, { autoAlpha: 0 });
       tl.fromTo(cap, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.14, ease: "power2.out", immediateRender: false }, c.start);
-      tl.to(cap, { autoAlpha: 0, duration: 0.12, ease: "power1.in" }, Math.max(c.start + 0.3, c.end - 0.12));
+      // tắt xong trước khi dòng sau hiện: hai dòng phụ đề cùng chỗ không được cùng sáng
+      const nextStart = ci < caps.length - 1 ? caps[ci + 1].start : Infinity;
+      const capOff = Math.min(Math.max(c.start + 0.3, c.end - 0.12), nextStart - 0.14);
+      tl.to(cap, { autoAlpha: 0, duration: 0.12, ease: "power1.in" }, Math.max(capOff, c.start + 0.05));
       c.words.forEach(([, s], j) => {
         const next = j < c.words.length - 1 ? c.words[j + 1][1] : Math.max(s + 0.35, c.end - 0.4);
         tl.set(spans[j], { attr: { "data-s": "on" } }, s);

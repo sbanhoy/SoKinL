@@ -144,7 +144,8 @@
         // từ khoá: đập xuống có lực đàn hồi; chữ dẫn: trồi qua mask từng từ
         const ems = [...line.querySelectorAll(".w.em")];
         const rest = [...line.querySelectorAll(".w")].filter((w) => !w.classList.contains("em"));
-        if (rest.length) T.enterText(kit, line, t, { d: 0.42, stagger: 0.035 });
+        // Tween trên chính các .w.rv: enterText(line) chỉ bật khung dòng, các từ .rv vẫn ẩn → hook vô hình (21/12).
+        if (rest.length) kit.tl.fromTo(rest, { autoAlpha: 0, yPercent: 60 }, { autoAlpha: 1, yPercent: 0, duration: 0.42, ease: E.out, stagger: 0.035, immediateRender: false }, t);
         if (ems.length) T.enterHero(kit, ems, t + 0.08, { from: 1.55 });
       } else {
         kit.tl.fromTo(line.querySelectorAll(".w"), { autoAlpha: 0, y: 28, scale: 0.985 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.4, ease: E.out, stagger: 0.045, immediateRender: false }, t);

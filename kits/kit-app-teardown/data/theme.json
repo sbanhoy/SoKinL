@@ -1,24 +1,51 @@
 {
-  "title": "App teardown — bóc máy phần cứng (music-only, 9:16)",
+  "title": "App teardown: bung máy 3D (chỉ nhạc, 9:16)",
   "defaultLanguage": "vi",
   "voices": {},
   "narration": "none",
-  "sceneTypes": ["at-hero", "at-exploded", "at-hud", "at-detail", "at-outro"],
-  "fonts": [
-    { "family": "Be Vietnam Pro", "weights": [400, 600, 700, 800] },
-    { "family": "JetBrains Mono", "weights": [500, 700] }
+  "sceneTypes": [
+    "at-hero",
+    "at-exploded",
+    "at-hud",
+    "at-detail",
+    "at-outro"
   ],
-  "render": { "blackPictureThreshold": 0.995 },
+  "fonts": [
+    {
+      "family": "Instrument Serif VN",
+      "weights": [
+        400
+      ]
+    },
+    {
+      "family": "Be Vietnam Pro",
+      "weights": [
+        400,
+        600,
+        700,
+        800
+      ]
+    }
+  ],
+  "render": {
+    "blackPictureThreshold": 0.995
+  },
   "review": {
     "required": false,
-    "brandBlocklist": ["Facebook", "TikTok", "Zalo", "Shopee", "Lazada"],
+    "brandBlocklist": [
+      "Facebook",
+      "TikTok",
+      "Zalo",
+      "Shopee",
+      "Lazada"
+    ],
     "risks": [],
     "checklist": [
-      "Packshot phải có alpha, không viền đen trên nền sáng (style studio-warm).",
-      "Exploded view phải bung ≥3 lớp theo trục Z và hold tĩnh ≥0,8s (luật R1).",
-      "Outro logo giữ tối thiểu 1,0s (luật R1); chữ nằm trong safe box 9:16.",
-      "Hiệu ứng toàn màn hình ≤3 lần/video (luật R4); cấm rung handheld (Q3).",
-      "Music-only: không caption, không voice; nhạc −14 LUFS, TP ≤ −1,0 dBFS."
+      "Máy 3D đúng thiết bị: mỗi lớp ra đúng loại khối theo tên (three-src/kinds.js), không có lớp nào ra khối «part» khi có từ khoá phù hợp.",
+      "Mọi con số có nguồn; máy ghép chung phải còn dòng «Hình 3D minh hoạ, không theo tỉ lệ».",
+      "Cảnh bung giữ yên tối thiểu 0,8 s; outro giữ tối thiểu 1,0 s; chữ nằm trong khung an toàn 9:16.",
+      "Chữ không chạm máy, dấu tiếng Việt không bị cắt.",
+      "Chỉ nhạc và tiếng động: không caption, không voice; −14 LUFS, TP ≤ −1,0 dBFS."
     ]
   },
   "base": "hyperframes-app-teardown",
@@ -28,20 +55,54 @@
   "styles": {
     "lab-steel": {
       "name": "Lab steel",
-      "for": "bàn mổ than thép, lưới đo micromet, ánh sáng xanh băng lạnh",
-      "palette": { "bg": "#0e1318", "ink": "#f1f5f9", "surface": "#182028", "accent": "#38bdf8", "accent2": "#a78bfa", "mute": "#94a3b8", "line": "#2d3b4b" }
+      "for": "studio xanh lạnh sáng, bóng mềm, máy vỏ đen, nhấn xanh dương",
+      "palette": {
+        "bg": "#e0e8ee",
+        "ink": "#0f1a24",
+        "surface": "#f2f6f9",
+        "accent": "#0f62fe",
+        "accent2": "#0b49c4",
+        "mute": "#435260",
+        "line": "#c3d0da"
+      }
     },
     "studio-warm": {
       "name": "Studio warm",
-      "for": "nền kem ấm, bóng studio mềm, tôn vật liệu nhôm và kính",
-      "palette": { "bg": "#f6f3ed", "ink": "#1c1917", "surface": "#ffffff", "accent": "#ea580c", "accent2": "#b45309", "mute": "#78716c", "line": "#d5cdc1" }
+      "for": "studio kem ấm, bóng mềm, nhấn cam",
+      "palette": {
+        "bg": "#f0e8da",
+        "ink": "#1f1a14",
+        "surface": "#faf6ee",
+        "accent": "#e2520d",
+        "accent2": "#a63c08",
+        "mute": "#574d42",
+        "line": "#d8ccb8"
+      }
     },
     "neon-teardown": {
       "name": "Neon teardown",
-      "for": "nền tối cực đại, viền neon cyan/magenta, HUD FUI phát quang",
-      "palette": { "bg": "#09090d", "ink": "#f8fafc", "surface": "#12121a", "accent": "#00f5d4", "accent2": "#f72585", "mute": "#a5b4fc", "line": "#312e52" }
+      "for": "studio tối, vỏ nhôm sáng, nhấn xanh ngọc",
+      "palette": {
+        "bg": "#14171d",
+        "ink": "#f4f7fa",
+        "surface": "#1e232b",
+        "accent": "#00d5bb",
+        "accent2": "#7fe9dc",
+        "mute": "#b4bcc6",
+        "line": "#333b46"
+      }
     }
   },
-  "brand": { "name": "SoKinL AI", "colors": { "primary": "#38bdf8", "secondary": "#0e1318", "accent": "#f59e0b" } },
-  "transitionTypes": ["cut", "flash"]
+  "brand": {
+    "name": "SoKinL AI",
+    "colors": {
+      "primary": "#0f62fe",
+      "secondary": "#0f1a24",
+      "accent": "#e2520d"
+    }
+  },
+  "transitionTypes": [
+    "cut",
+    "flash"
+  ]
 }

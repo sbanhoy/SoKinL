@@ -4,6 +4,8 @@
 :root {
   --sm-paper: var(--paper, #f7f3ea);
   --sm-ink: var(--ink, #2b2b2b);
+  /* 21/12/2026: nền bong bóng theo --paper (style tối đổi --ink sang trắng → chữ trắng trên bong bóng trắng cứng) */
+  --sm-bubble: color-mix(in srgb, var(--sm-paper) 92%, var(--sm-ink));
   --sm-accent: var(--accent, #e5482f);
 }
 
@@ -64,3 +66,69 @@ html, body {
 }
 
 .stroke { fill: none; stroke: var(--sm-ink); stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+
+/* tiep31 21/12/2026: chữ co theo độ dài; bối cảnh "counter" (quầy) có bong bóng thoại + biển treo từ data */
+#sm-text { left: 70px; width: 940px; }
+#root.set-counter #sm-text { top: 52px; bottom: auto; }
+
+.sm-bubble {
+  position: absolute;
+  padding: 20px 28px 22px;
+  background: var(--sm-bubble);
+  border: 7px solid var(--sm-ink);
+  border-radius: 44px;
+  font-family: "Mali", cursive;
+  font-weight: 700;
+  line-height: 1.14;
+  text-align: center;
+  color: var(--sm-ink);
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+.sm-bubble::after {
+  content: "";
+  position: absolute;
+  left: var(--tail-x, 50%);
+  bottom: -24px;
+  width: 36px;
+  height: 36px;
+  margin-left: -18px;
+  background: var(--sm-bubble);
+  border-right: 7px solid var(--sm-ink);
+  border-bottom: 7px solid var(--sm-ink);
+  transform: rotate(45deg);
+}
+
+.sm-sign {
+  position: absolute;
+  left: 590px;
+  top: 236px;
+  width: 430px;
+  padding: 18px 24px 20px;
+  background: var(--sm-bubble);
+  border: 8px solid var(--sm-accent);
+  border-radius: 14px;
+  text-align: center;
+  color: var(--sm-accent);
+  font-family: "Mali", cursive;
+  font-weight: 700;
+  line-height: 1.12;
+  box-shadow: 6px 8px 0 rgba(43, 43, 43, 0.18);
+}
+.sm-sign::before, .sm-sign::after {
+  content: "";
+  position: absolute;
+  top: -56px;
+  width: 7px;
+  height: 52px;
+  background: var(--sm-ink);
+  border-radius: 4px;
+}
+.sm-sign::before { left: 60px; }
+.sm-sign::after { right: 60px; }
+.sm-sign-text { text-wrap: balance; }
+.sm-sign-icon {
+  width: 64px; height: 34px; margin: 0 auto 6px;
+  border: 8px solid var(--sm-accent); border-bottom: none; border-left-color: transparent; border-right-color: transparent;
+  border-radius: 64px 64px 0 0;
+}

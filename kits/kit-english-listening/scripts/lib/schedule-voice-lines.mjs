@@ -35,7 +35,9 @@ export function scheduleVoiceLines(script, vo, grid) {
     // Cảnh cuối có thể rơi ra ngoài duration khi TTS đọc dài/ngắn khác template: đẩy cảnh lên mốc hợp lệ
     // và nới duration, thay vì throw "scene cuts must increase inside duration" (ca english-listening 05/11).
     if (!Number.isFinite(sceneAt) || sceneAt < 0 || sceneAt >= cfg.duration || (scenes.length && sceneAt <= scenes.at(-1).start)) {
-      const bumped = Math.max(0, (scenes.at(-1)?.start ?? -0.5) + 0.5);
+      // Phải đứng SAU giọng của cảnh trước: lấy «đầu cảnh trước + 0,5s» làm hai cảnh đọc chồng nhau, câu đố chỉ
+      // hiện nửa giây rồi lộ đáp án (ca english-listening 22/12).
+      const bumped = scenes.length ? Math.max(scenes.at(-1).start + 0.5, nextBeat(prevOff + cfg.cutAfter)) : 0;
       if (!Number.isFinite(sceneAt) || sceneAt < 0) throw new Error(`${s.id}: scene cut is invalid`);
       console.warn(`${s.id}: mốc cảnh ${sceneAt.toFixed(2)}s không còn chỗ trong ${cfg.duration}s — dùng ${bumped.toFixed(2)}s và nới duration`);
       sceneAt = bumped;

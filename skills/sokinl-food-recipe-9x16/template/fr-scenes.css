@@ -200,14 +200,14 @@
   font-family: var(--sans);
   font-weight: 800;
   font-size: 36px;
-  color: var(--ink);
+  color: #1c1917; /* ô nền sáng cố định: chữ tối cố định, không theo --ink của style tối */
 }
 
 .fr-meta-lbl {
   font-family: var(--sans);
   font-weight: 600;
   font-size: 24px;
-  color: var(--mute);
+  color: #57534e;
 }
 
 /* ==========================================================================

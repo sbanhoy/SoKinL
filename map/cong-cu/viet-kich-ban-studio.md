@@ -18,6 +18,7 @@ Studio có bốn đường viết, chọn theo kit. Đợt 3 (24-25/11, phiên P
 - **(c) Kit còn lại** vẫn đi đường cũ `viral-kits-engine.mjs`. Chữ mẫu của kit rò ra video: đây là nợ, chưa xử lý.
 
 - **(d) big-canvas** (22/12/2026): `big-canvas-map.mjs`, một dàn ý (preset `MAP_PRESETS` hoặc LLM) sinh ra cả lời đọc lẫn bản đồ; mốc vẽ neo vào từ được đọc trong cảnh. Không điền được thì job báo lỗi và dừng, không vẽ sơ đồ mẫu cho đề khác.
+- **(e) english-learning** (22/12/2026): `english-lesson.mjs`, model điền từng ô, mã ráp khuôn 6 cảnh, máy kiểm rồi một lượt soát riêng. Đề «I'm agree / discuss about / very like» dùng bài mẫu đã đối chiếu Oxford; đề khác do model viết, phiên âm lấy từ Wiktionary. Không viết được thì job báo lỗi, không dựng bài mẫu cho đề khác.
 
 ## Trước và sau khi viết
 - Trước: `research.mjs`, chỉ chạy khi spec có `mode: knowledge`. Rút ra rỗng thì thử lại 1 lần.
@@ -40,7 +41,15 @@ Studio có bốn đường viết, chọn theo kit. Đợt 3 (24-25/11, phiên P
 - Style của kit lấy bảng màu ở `kit-playbooks-styles.mjs` theo nhóm chung (đa số nền tối), không theo lời tả style. big-canvas từng bị nền tối: chữ trắng trên giấy vàng, cổng khung đen chặn render. Từ 22/12 big-canvas dùng nhóm riêng `paper_sketch` (mực trên giấy kem).
 - big-canvas: giọng đọc tiếp khi bút đã vẽ xong thì hình đứng, qc-kit chặn khi quá 2 giây. Câu cuối của mở đầu phải có nét vẽ neo vào (`outlineProblems` chặn khi còn hơn 12 từ). Dòng chốt neo vào câu áp chót để người xem kịp đọc.
 - Đổi video mẫu phải làm mới cả ảnh thẻ trang chủ `sokinl-ai/web/thumbs/sm/<kit>.jpg` (4:5, 480×600), không chỉ `thumbs/<kit>.jpg`. `tmp/doi-video-mau/finish.sh` đã làm từ 22/12.
-- QC video không đo giọng chồng nhau. `schedule-voice-lines.mjs` của kit từng đặt cảnh cuối ở «đầu cảnh trước + 0,5 s»: câu đố hiện nửa giây, hai giọng đè nhau mà QC vẫn PASS. Đã sửa ở `kit-english-listening` và `kit-travel-spot`; các kit khác trong `kits/` còn đoạn cũ. Kiểm bằng `on`/`off` trong `data/timeline.json`.
+- QC video không đo giọng chồng nhau. Lời mới dài hơn giọng mẫu thì mốc cảnh cũ từng đè lên giọng cảnh trước mà QC vẫn PASS. Từ 22/12 bộ đặt mốc tự dời cảnh ra sau giọng cảnh trước và nới thời lượng. Sửa ở `sokinl-core/pipeline/scripts/schedule-voice-lines.mjs` trước, rồi chép ra các kit; `node --test tools/core/` báo đỏ khi kit nào còn mã cũ. `kit-kinetic-type` giữ bản cũ có chủ ý (kit không gọi bộ này, là mốc so của MANIFEST).
+
+- Prompt dài (kit tech 80 giây) làm model nghĩ tới hết giờ. Đo 22/12, cùng một prompt: mặc định 228 giây, hết 20.000 token mà không ra chữ; `low` 196 giây; `off` 47 tới 60 giây. `simple-draft.mjs` gửi `reasoning: "off"` qua `tools/llm/gateway.mjs`; `thinking: disabled` bị Command Code bỏ qua.
+- LLM hết giờ thì `callGemmaChat` cũ trả null, bị hiểu là JSON hỏng nên gọi thêm lượt nữa và job chết ở mốc 6 phút. Từ 22/12 nơi viết kịch bản gọi với `throwOnError`, hết giờ là rơi về bản dự phòng; mọi lượt cộng lại không quá 5 phút (`DRAFT_TOTAL_BUDGET_MS`).
+- Trần từ mỗi cảnh khi ghi file phải bằng trần của cổng (`sceneWordLimit`). Trước 22/12 ghi file cắt sớm hơn, câu hợp lệ bị xén đuôi và giọng đọc đọc câu cụt.
+- Ô chữ kit tech từng cụt («Không phải tính», thiếu «từ») vì `polishText` coi «từ» là hư từ treo. Từ 22/12 giữ «động từ», «tính từ»; bảng dự phòng cho tới 40 ký tự và tách câu ở từ nối (`board-tech-cut-chu.test.mjs`).
+- Kit có `review-gate.py` riêng (english-learning): Studio từng tự ghi dấu duyệt nên render chết. Từ 22/12 `script-gate.mjs` không ký thay; job dừng ở «đang chờ duyệt nội dung và hình» cho tới khi cổng A và B có dấu qua `POST /api/projects/<id>/stamp`. Người ký phải khác bên dựng. Người dùng ký bằng nút «Duyệt và xuất video» (`sokinl-ai/web/review-card.js`, anh duyệt 22/12): thẻ hiện lưới khung hình, câu máy viết chưa tra từ điển và nguồn; bấm là ký A, B (kind human) rồi chạy tiếp job. Phiên dựng bài không tự bấm. Cổng A nhận thêm nguồn Wiktionary (`theme.json` `creditPattern`).
+- Bài tiếng Anh: model hay lặp mãi một câu dư vài ký tự, nên 7 vòng chưa xong thì bỏ nháp viết lại (đo 16/16 lượt đạt). Từ điển phiên âm trả 429 khi hỏi dồn: kết quả được nhớ, bị 429 thì chờ rồi hỏi lại.
+- Khung chat của kit tiếng Anh không gạch được câu sai: câu trong đó phải đúng hết (`badForms` chặn «informations»).
 
 ## Việc còn lại của Đợt 3
 Chưa có task nào giao. Mỗi việc một task khi anh duyệt (giao DSH theo [[giao-viec-dsh]]).

@@ -33,6 +33,7 @@ Gặp việc đụng vùng cấm: dừng, ghi `status=blocked`, báo.
 ## 3. Tầng đóng băng
 - `~/.claude/skills/**`: 6 kit video `sokinl-motion-*` (gồm `product-promo`) + `explainer-ai-for-business-music`, và brand chuẩn SoKinL AI `sokinl-brand/` (white-label 2026-10-23). Không cài lại, không sửa. `$WS/sokinl-ai/**` (studio) chỉ một agent được ghi; mỗi thư mục video thuộc về agent tạo ra nó.
 - ECC không được ghi đè skill riêng của công ty (`sokinl-*`, `agentvid-*`, `ds-*` trong `~/.claude/skills`, `~/.dsh/skills`), kể cả khi cài hay nâng cấp ECC.
+- **Mở riêng ngày 22/12/2026 (anh Long: «Mở và sửa»)** cho đúng hai kit `sokinl-motion-option-compare-basic-9x16` và `sokinl-motion-saas-demo-9x16`, trong một lượt sửa gốc lỗi. Các kit khác vẫn đóng băng; xong lượt này hai kit đóng băng lại. Bản trước khi sửa: `tmp/mo-bang-20261222/`.
 - `sokinl-ai/**` (studio): chỉ một agent ghi, khi chat khác giữ claim thì cấm.
 - Bộ kiểm Claude viết (hiện ở `~/claude-bridge/checks/`, `tools/night/checks/`, `tools/studio-ci/checks/`, `tools/kit-gate/`): DSH không sửa. `verify-task.sh` từ chối khi bị sửa. Thư mục `~/claude-bridge/gates/` theo kế hoạch là dự kiến, chưa tạo (kiểm 25/11).
 

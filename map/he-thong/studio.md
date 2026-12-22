@@ -11,6 +11,9 @@ Xem thêm [[dich-vu]], [[su-co-thuong-gap]], [[tong-quan-may]].
 ## Là gì
 - Web "gõ một câu ra video". Mã ở `$WS/sokinl-ai/` (`app/server.mjs`, `web/`, `data/`). Cổng 4317. Launchd `com.sokinl.studio`.
 - Public: `studio.sokinl.io.vn` (cũ `studio.kimminso.com`, `editor.kimminso.com` còn song song tới khi anh bảo đặt 301) (tunnel `sokinl-ai`).
+- **Từ 22/12/2026 địa chỉ công khai chạy trên VPS Oracle** (`ssh sokinl-vm-claude`, `~/sokinl-ws`, dịch vụ `sokinl-studio`), không còn trỏ về Mac. Sửa mã và khởi động lại Studio trên Mac KHÔNG làm đổi trang công khai; phải chép file sang VPS. Skill trên VPS ở `~/.claude/skills/`, là bản chép riêng. Phân biệt bằng `/health`: `sokinl-ws` là VPS, `Content Creater` là Mac.
+- Đưa video mẫu lên trang công khai: `bash tmp/doi-video-mau/len-vps.sh <kit>…` (chạy sau `finish.sh`, chạy nền vì đường truyền chậm). Script giữ bản cũ ở `~/sokinl-ws/work/mau-cu/<ngày-giờ>/`, đối chiếu sha256, không cần khởi động lại dịch vụ. Chỉ chép mẫu và ảnh thẻ, KHÔNG chép mã kit hay mã Studio.
+- Kit có bản phủ ở `sokinl-core/engines/motion/overlays/<kit>/`: Studio chép bản phủ đè lên project khi tạo. Sửa CSS trong kit thì phải sửa cả bản phủ (22/12/2026: cảnh kết option-compare).
 - Có khoảng 41 kit. Kit tech còn yếu, 388 chuỗi mẫu rò trên kit K1 (khảo sát 24/11).
 - Sổ chi tiết kiến trúc, trạng thái Đợt 3: `E:\AI\Claude\kien-truc\HANDOFF.md` (PC). Đọc trước khi sửa Studio.
 - Mã Studio có thể đang chưa commit hết. Kiểm `git status` trước khi giao việc.

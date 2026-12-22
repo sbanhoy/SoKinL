@@ -51,7 +51,24 @@
     // ---------- hạt trợ giúp ----------
     /** chữ trồi lên khỏi mask; `o` cho phép đổi ease/độ trễ */
     const reveal = (lines, t, o = {}) =>
-      tl.fromTo(lines, { yPercent: o.from ?? 112 }, { yPercent: 0, duration: o.d ?? 0.55, ease: o.ease ?? "power4.out", stagger: o.stagger ?? 0.09 }, t);
+      // mask có đệm cho dấu nên chữ chờ ở sâu hơn và hiện dần, không ló đầu trước nhịp
+      tl.fromTo(lines, { yPercent: o.from ?? 112, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: o.d ?? 0.55, ease: o.ease ?? "power4.out", stagger: o.stagger ?? 0.09 }, t);
+    /** Khoá chỗ xuống dòng ở lúc khoảng chữ rộng nhất. Không khoá thì khi khoảng chữ co giãn, từ cuối nhảy sang dòng khác giữa cảnh. */
+    const lockLines = (line, widest) => {
+      const font = getComputedStyle(line).font;
+      document.fonts.load(font, line.textContent).then(() => {
+        const node = line.firstChild;
+        if (!node) return;
+        const before = line.style.letterSpacing;
+        line.style.letterSpacing = widest;
+        const range = document.createRange();
+        const topAt = (i) => { range.setStart(node, i); range.setEnd(node, i + 1); return range.getBoundingClientRect().top; };
+        const chars = [...node.data].length === node.data.length ? node.data.split("") : null;
+        const locked = chars && chars.map((c, i) => (c === " " && i > 0 && i < chars.length - 1 && topAt(i + 1) - topAt(i - 1) > 4 ? "\n" : c)).join("");
+        line.style.letterSpacing = before;
+        if (locked && locked !== node.data) line.textContent = locked;
+      });
+    };
     const fadeIn = (node, t, o = {}) =>
       tl.fromTo(node, { autoAlpha: 0, y: o.y ?? 24 }, { autoAlpha: 1, y: 0, duration: o.d ?? 0.45, ease: "power3.out", stagger: o.stagger ?? 0 }, t);
     const drawX = (node, t, o = {}) =>
@@ -92,6 +109,7 @@
         reveal([line], start + 0.02, { d: brutal ? 0.3 : 0.62, ease: brutal ? "power2.out" : "expo.out" });
         tl.to(ghost, { x: 44, y: -18, duration: end - start, ease: "none" }, start);
         tl.to(line, { letterSpacing: "-0.01em", duration: end - start, ease: "none" }, start + 0.4);
+        lockLines(line, "-0.01em");
         if (!editorial) kickFlash(start + 0.02, brutal ? 0.24 : 0.12);
       }
 
@@ -120,14 +138,21 @@
       if (spec.type === "kt-number") {
         const wrap = el("div", "kt-numwrap");
         const numbers = spec.numbers && spec.numbers.length ? spec.numbers : [{ value: 1, suffix: "", label: "" }];
-        const numEls = numbers.map((n) => {
+        // Đề không có con số thì không đếm: cụm chữ trong suffix thành chữ lớn, tránh hiện "NaN" hay bịa số.
+        const isCount = (n) => typeof n.value === "number" && Number.isFinite(n.value);
+        const numEls = numbers.flatMap((n) => {
+          if (!isCount(n)) {
+            wrap.append(el("div", "kt-numword", [n.value, (n.suffix || "").trim()].filter(Boolean).join(" ")));
+            if (n.label) wrap.append(el("span", "kt-numlabel", n.label));
+            return [];
+          }
           const line = el("div", "kt-numline");
           const num = el("span", "kt-number");
           const suffix = el("span", "kt-numsuffix", (n.suffix || "").trim());
           line.append(num, suffix);
           wrap.append(line);
           if (n.label) wrap.append(el("span", "kt-numlabel", n.label));
-          return { node: num, spec: n };
+          return [{ node: num, spec: n }];
         });
         section.append(wrap);
         tl.set(wrap, { autoAlpha: 0 }, 0);
@@ -160,6 +185,7 @@
         tl.set(line, { yPercent: 108 }, 0);
         reveal([line], start + 0.04, { d: editorial ? 0.75 : 0.5, ease: "expo.out" });
         tl.fromTo(line, { letterSpacing: "0.06em" }, { letterSpacing: "var(--track)", duration: end - start, ease: "none", immediateRender: false }, start);
+        lockLines(line, "0.06em");
         if (T.drops && T.drops.length) kickFlash(start + 0.02, 0.1);
       }
 

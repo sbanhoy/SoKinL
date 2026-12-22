@@ -112,7 +112,11 @@ html, body { margin: 0; background: var(--bg); }
 }
 
 /* chữ chính: mỗi dòng một khối, cắt bằng mask để chữ "trồi lên" */
-.kt-mask { position: absolute; left: 80px; right: 180px; overflow: hidden; z-index: 1; }
+/* đệm 4 phía rồi kéo lề âm bù lại: chữ đứng nguyên chỗ mà dấu tiếng Việt (Ả, Ằ, Ệ) và quầng sáng không bị mask cắt */
+.kt-mask {
+  position: absolute; left: 80px; right: 180px; overflow: hidden; z-index: 1;
+  padding: 72px 40px 64px; margin: -72px -40px 0;
+}
 .kt-line {
   display: block; font-size: 168px; line-height: 0.92; letter-spacing: var(--track);
   text-transform: uppercase; color: var(--ink); white-space: pre-line;
@@ -136,9 +140,10 @@ html, body { margin: 0; background: var(--bg); }
 #root[data-style="kinetic-brutal"] .kt-underline { background: var(--accent2); height: 22px; opacity: 0.9; }
 
 /* ---------- hook ---------- */
-#sc-kt-hook .kt-mask { top: 700px; }
+#sc-kt-hook .kt-mask { top: 640px; }
+#root #sc-kt-hook .kt-line { line-height: 1.14; } /* đủ chỗ cho dấu hai tầng giữa hai dòng */
 #sc-kt-hook .kt-ghost {
-  position: absolute; left: 80px; top: 640px; font-size: 168px; line-height: 0.92;
+  position: absolute; left: 80px; top: 530px; font-size: 168px; line-height: 0.92;
   letter-spacing: var(--track); text-transform: uppercase;
   /* fill mờ nhưng vẫn có màu thật: chữ viền trong suốt hoàn toàn bị check coi là chữ không vẽ.
      Dùng rgb(var(--*-rgb) / a) thay color-mix(): color-mix bị Chrome serialize thành color(srgb …)
@@ -156,7 +161,9 @@ html, body { margin: 0; background: var(--bg); }
 
 /* ---------- quote ---------- */
 #sc-kt-quote .kt-mask { top: 720px; }
-#sc-kt-quote .kt-line { font-size: 128px; line-height: 1.04; }
+#sc-kt-quote .kt-line { font-size: 128px; }
+#root #sc-kt-quote .kt-line { line-height: 1.22; }
+#root[data-style="kinetic-brutal"] #sc-kt-quote .kt-line { font-size: 132px; } /* 186px chung của style làm 2 dòng vỡ thành 4 */
 #root[data-style="ink-editorial"] #sc-kt-quote .kt-line { font-size: 118px; }
 #sc-kt-quote .kt-quote-mark {
   position: absolute; left: 62px; top: 560px; font-size: 260px; line-height: 1;
@@ -176,6 +183,10 @@ html, body { margin: 0; background: var(--bg); }
   text-transform: uppercase; align-self: flex-end; padding-bottom: 26px;
 }
 #root[data-style="ink-editorial"] #sc-kt-number .kt-number { color: var(--accent); }
+#sc-kt-number .kt-numword {
+  font-size: 164px; line-height: 1.04; letter-spacing: -0.03em; color: var(--accent);
+  text-transform: uppercase; padding-bottom: 26px;
+}
 #sc-kt-number .kt-numlabel {
   display: block; margin-top: 12px;
   font-family: var(--mono); font-weight: 500; font-size: 54px; letter-spacing: 0.02em;
@@ -184,7 +195,10 @@ html, body { margin: 0; background: var(--bg); }
 
 /* ---------- payoff ---------- */
 #sc-kt-payoff .kt-mask { top: 760px; }
-#sc-kt-payoff .kt-line { font-size: 132px; line-height: 1.06; }
+#sc-kt-payoff .kt-line { font-size: 132px; }
+#root #sc-kt-payoff .kt-line { line-height: 1.22; }
+#root[data-style="kinetic-brutal"] #sc-kt-payoff .kt-line { font-size: 132px; } /* như trên: 186px làm câu chốt vỡ 4 dòng, chạm vạch tiến độ */
+#root[data-style="kinetic-brutal"] #sc-kt-payoff .kt-line.small { font-size: 118px; }
 #root[data-style="kinetic-brutal"] #sc-kt-payoff .kt-line { text-transform: uppercase; }
 
 /* ---------- outro ---------- */

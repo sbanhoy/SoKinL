@@ -187,11 +187,14 @@ function checkOptionCompare(script, storyboard, res) {
   }
 
   for (const pick of storyboard.scenes.filter((s) => s && s.type === "pick")) {
-    const rows = storyboard.options.map((o, i) => ({
-      opt: i + 1,
-      text: optionName(o.name) || `CÁCH ${i + 1}`,
-      at: norm(pick.rows?.[i]?.at) || "chọn",
-    }));
+    // Giữ dòng «khi nào chọn» của nháp; chỉ dựng lại dòng thiếu hoặc chỉ lặp tên lựa chọn.
+    const given = Array.isArray(pick.rows) ? pick.rows : [];
+    const names = new Set(storyboard.options.map((o) => optionName(o.name)));
+    const rows = storyboard.options.map((o, i) => {
+      const row = given.find((r) => isObj(r) && Number(r.opt) === i + 1);
+      if (row && norm(row.text) && !names.has(optionName(row.text))) return row;
+      return { opt: i + 1, text: firstText(kept[i]?.chips?.[0]) || optionName(o.name) || `CÁCH ${i + 1}`, at: norm(row?.at) || "chọn" };
+    });
     if (JSON.stringify(pick.rows || null) !== JSON.stringify(rows)) {
       pick.rows = rows;
       res.repaired = true;

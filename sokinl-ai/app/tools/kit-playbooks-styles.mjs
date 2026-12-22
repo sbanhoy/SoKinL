@@ -169,6 +169,16 @@ const VISUAL_STYLE_PRESETS = {
     easing: "cubic-bezier(0.22, 1, 0.36, 1)",
     transitions: ["sweep", "lift", "zoomThrough"],
     rhythm: { bpm: 92, cutEverySec: 3.4, captionStyle: "editorial-serif-clean" }
+  },
+  // 22/12/2026: kit Dạy tiếng Anh vẽ giấy ghi chú vàng cố định, chữ theo --ink; nền tối làm chữ trắng chìm trên giấy vàng.
+  // Màu lấy đúng theme.css của skill. `accents` = màu nhấn của phong cách 2 và 3, đủ đậm để đọc trên thẻ trắng.
+  sticky_notebook: {
+    palette: { bg: "#FFFBE6", surface: "#FFFFFF", ink: "#1D3557", muted: "#4F5D73", accent: "#C73E3E", accent2: "#2F7D4F" },
+    accents: [{ accent: "#9A4B06", accent2: "#2F7D4F" }, { accent: "#1F5F99", accent2: "#C73E3E" }],
+    fonts: { display: "Pangolin, Be Vietnam Pro, sans-serif", body: "Nunito, Be Vietnam Pro, sans-serif", mono: "JetBrains Mono, monospace" },
+    easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+    transitions: ["sweep", "lift", "splitWipe"],
+    rhythm: { bpm: 102, cutEverySec: 2.5, captionStyle: "clean-trust-badge" }
   }
 };
 
@@ -176,6 +186,7 @@ function pickVisualPresetForKit(kit) {
   const id = String(kit?.id || "").toLowerCase();
   const kind = String(kit?.kind || "").toLowerCase();
   if (id === "big-canvas") return VISUAL_STYLE_PRESETS.paper_sketch;
+  if (id === "english-learning") return VISUAL_STYLE_PRESETS.sticky_notebook;
   if (id.includes("kids") || id.includes("story") || id.includes("comic") || id.includes("stickman")) {
     return VISUAL_STYLE_PRESETS.storybook_magic;
   }
@@ -221,7 +232,7 @@ export function buildKitStyles(kitId) {
 
   // Kit giấy sáng giữ nền giấy ở mọi biến thể: mực tối trên nền tối thì không đọc được.
   const darkBg = (bg, surface) => (basePreset === VISUAL_STYLE_PRESETS.paper_sketch ? {} : { bg, surface });
-  const paletteVariations = [
+  const paletteVariations = basePreset.accents ? [basePreset.palette, ...basePreset.accents.map((a) => ({ ...basePreset.palette, ...a }))] : [
     basePreset.palette,
     { ...basePreset.palette, accent: "#F59E0B", accent2: "#10B981" },
     { ...basePreset.palette, ...darkBg("#090D16", "#131B2E"), accent: "#38BDF8", accent2: "#F43F5E" },

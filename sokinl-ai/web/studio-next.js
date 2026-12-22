@@ -2861,6 +2861,11 @@ function bindWorkspaceControls(id) {
               });
               return;
             }
+            if (window.SokinlReviewCard?.needsReview(job)) {
+              resetBuildBtn();
+              showReviewCard(box, job, pj.id);
+              return;
+            }
             if (job.state === "failed" || job.state === "canceled") {
               const headEl = box.querySelector("#bldHead");
               if (headEl) headEl.textContent = `✕ Dựng chưa xong sau ${secs}s`;
@@ -2900,6 +2905,51 @@ function bindWorkspaceControls(id) {
       // Chrome/Firefox báo isComposing; Safari (WebKit bug 165004) reset cờ sớm nên cần keyCode 229.
       if (e.isComposing || e.keyCode === 229) return;
       runBuild();
+    });
+  }
+
+  // Job dừng chờ duyệt: hiện thẻ duyệt, duyệt xong thì theo dõi lượt chạy tiếp tới lúc có video.
+  // Dùng chung cho lúc đang dựng và lúc mở lại trang.
+  function showReviewCard(box, job, projectId) {
+    let t0 = Date.now(); // tính lại từ lúc duyệt, không cộng thời gian người dùng ngồi xem
+    const paint = (j, head) => paintProgressInto(box, {
+      steps: friendlySteps(j.steps || []),
+      elapsed: Math.max(0, Math.round((Date.now() - t0) / 1000)),
+      eta: null,
+      head,
+      jobId: j.id,
+      showCancel: false,
+    });
+    const follow = async (jobId) => {
+      try {
+        const cur = (await (await fetch(`/api/jobs/${encodeURIComponent(jobId)}`)).json()).job || {};
+        if (cur.state === "done") {
+          try { localStorage.removeItem("sokinlActiveJob"); } catch {}
+          await finishBuild(projectId, box, Math.round((Date.now() - t0) / 1000));
+          return;
+        }
+        if (window.SokinlReviewCard.needsReview(cur)) return showReviewCard(box, cur, projectId);
+        paint(cur, "⏳ Đã duyệt, đang xuất video…");
+        if (["failed", "canceled", "interrupted"].includes(cur.state)) {
+          const resume = (next) => follow(next.id);
+          if (cur.state === "interrupted") renderInterruptedCard(box, cur, projectId, resume);
+          else renderErrorCard(box, cur, projectId, resume);
+          return;
+        }
+        setTimeout(() => follow(jobId), 2000);
+      } catch {
+        setTimeout(() => follow(jobId), 3000);
+      }
+    };
+    const el = box.querySelector("#bldCard") || box.querySelector(".bld");
+    if (el) el.remove();
+    box.className = "reply show";
+    window.SokinlReviewCard.render({
+      box,
+      job,
+      projectId,
+      onResume: (next) => { t0 = Date.now(); paint(next, "⏳ Đã duyệt, đang xuất video…"); setTimeout(() => follow(next.id), 1200); },
+      onRestart: () => document.getElementById("wsBuild")?.click(),
     });
   }
 
@@ -3447,6 +3497,10 @@ function bindWorkspaceControls(id) {
               localStorage.removeItem("sokinlActiveJob");
               box.className = "reply show";
               await finishBuild(saved.projectId, box, Math.max(1, Math.round((Date.now() - (saved.t0 || Date.now())) / 1000)));
+              return;
+            }
+            if (window.SokinlReviewCard?.needsReview(job)) {
+              showReviewCard(box, job, saved.projectId);
               return;
             }
           } else {

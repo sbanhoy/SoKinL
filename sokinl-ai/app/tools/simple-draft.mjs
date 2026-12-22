@@ -64,6 +64,10 @@ export const DRAFT_MAX_LLM_CALLS = 2;
 // Phần suy nghĩ (reasoning) ăn 4–8k token; trần 8000 có lần chạm đỉnh → content rỗng.
 // Dựng thật 15/11 tech 80 s: suy luận ăn hết 12000 → nâng trần lên 20000.
 export const DRAFT_MAX_TOKENS = 20000;
+// Đo 22/12/2026 (prompt kit tech 80 s): để model suy nghĩ mất 120 tới hơn 240 s, tắt thì ~60 s.
+export const DRAFT_REASONING = "off";
+// Trần tổng cho mọi lượt gọi: phải xong trước mốc 6 phút server giết tiến trình.
+export const DRAFT_TOTAL_BUDGET_MS = 300000;
 export const DRAFT_HOOK_HARD_MAX_WORDS = 14;
 
 /**
@@ -464,11 +468,13 @@ export function revertPhoneticSpelling(text, table = {}) {
 /**
  * Tên `callGemmaChat` giữ lại để server.mjs / framejam-bridge.mjs / viral-kits-engine.mjs /
  * test-pipeline-upgrade.mjs không phải sửa call site. Ruột là cổng chung, trả về chuỗi nội dung
- * (kiểu cũ) hoặc null khi cổng lỗi.
+ * (kiểu cũ) hoặc null khi cổng lỗi. `throwOnError: true` thì ném lỗi của cổng (vd "timeout") để nơi
+ * gọi phân biệt được hết giờ với JSON hỏng.
  */
 export async function callGemmaChat(messages, opts = {}) {
+  let res;
   try {
-    const res = await chat({
+    res = await chat({
       caller: opts.caller || "simple-draft",
       messages,
       json: opts.json ?? true,
@@ -476,11 +482,15 @@ export async function callGemmaChat(messages, opts = {}) {
       maxTokens: Number(opts.maxTokens) > 0 ? Number(opts.maxTokens) : 8000,
       timeoutMs: opts.timeoutMs ?? 180000,
       attempts: 2,
+      ...(opts.reasoning ? { reasoning: opts.reasoning } : {}),
     });
-    return res.ok ? res.text : null;
-  } catch {
+  } catch (err) {
+    if (opts.throwOnError) throw err;
     return null;
   }
+  if (res.ok) return res.text;
+  if (opts.throwOnError) throw new Error(res.error || "LLM lỗi");
+  return null;
 }
 
 /**
@@ -803,6 +813,14 @@ export function cleanSpokenLine(text, { maxWords = 0, display = false } = {}) {
       const headSpoken = countWords(normalizeSpokenNumbers(head));
       if (headRaw >= 5 && headRaw <= 14 && headSpoken >= 6 && headSpoken <= 15) s = head;
     }
+  }
+
+  // Có ngân sách mà vượt: bỏ trọn câu cuối trước, chỉ cắt trong câu khi còn đúng một câu dài.
+  if (sceneCap) {
+    const kept = sentenceParts.slice();
+    const wordsOf = (list) => list.join(" ").split(/\s+/).filter(Boolean).length;
+    while (kept.length > 1 && wordsOf(kept) > sceneCap && wordsOf(kept.slice(0, -1)) >= 5) kept.pop();
+    if (kept.length < sentenceParts.length) s = kept.join(" ");
   }
 
   // Shorten on the RAW wording: later "65W" becomes 3 spoken words ("sáu mươi lăm oát"),
@@ -1717,10 +1735,15 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
         // cuối chỉ vì viral 6/10, bản cuối vẫn 6/10).
         const story = isStoryTopic({ kit, intent });
         draftMeta.story = story;
+        const draftDeadline = Date.now() + DRAFT_TOTAL_BUDGET_MS;
         // Đường tiêm LLM giả cho test (không gọi mạng); mặc định vẫn là cổng chung.
         const generate = typeof llm === "function"
           ? async (messages) => llm(messages)
-          : async (messages) => callGemmaChat(messages, { caller: "simple-draft", maxTokens: DRAFT_MAX_TOKENS, timeoutMs });
+          : async (messages) => {
+              const left = draftDeadline - Date.now();
+              if (left < 1000) throw new Error("timeout: hết quỹ thời gian viết kịch bản");
+              return callGemmaChat(messages, { caller: "simple-draft", maxTokens: DRAFT_MAX_TOKENS, timeoutMs: Math.min(timeoutMs, left), reasoning: DRAFT_REASONING, throwOnError: true });
+            };
         const attempts = [];
         let patchedDraft = false;
         let feedback = String(reviewFeedback || "").trim().slice(0, 1500);
@@ -1813,7 +1836,8 @@ export async function draftProject({ dir, kit = "farm", prompt = "", runtime = 3
           scenes = parsed.scenes.slice(0, sceneCount).map((s, idx) => {
             const rawVo = s.voiceover || s.lines?.[0]?.text || s.text || "";
             // Chữ hiển thị giữ chính tả chuẩn (Wi-Fi 7, 9,6 Gbps); bản đọc cho TTS ghi ở line.say.
-            const vo = cleanSpokenLine(rawVo, { maxWords: sceneCap, display: true });
+            // Trần là sceneMaxWords (đúng trần của cổng): cắt ở sceneCap làm câu cổng đã cho qua bị xén đuôi.
+            const vo = cleanSpokenLine(rawVo, { maxWords: sceneMaxWords, display: true });
             // A price sentence spoken in words ("bốn trăm năm mươi nghìn/lít") gets chopped by the
             // 38-char on-screen limit and can misread the amount. Keep the numeric form instead.
             const priceOst = priceOnScreenText(rawVo);

@@ -30,6 +30,7 @@ import { detectPaletteRoles, swapPaletteForInverted } from "./kit-style-roles.mj
 import { FILL_KITS } from "./board-specs.mjs";
 import { fillProject } from "./board-fill.mjs";
 import { fillCanvasProject } from "./big-canvas-map.mjs";
+import { fillEnglishProject } from "./english-lesson.mjs";
 
 const FRAMEJAM_LOCAL_URL = process.env.FRAMEJAM_URL || "http://localhost:2400";
 const FRAMEJAM_PUBLIC_URL = process.env.FRAMEJAM_PUBLIC_URL || "https://framejam.sokinl.io.vn";
@@ -1185,6 +1186,8 @@ export async function adaptKitTemplateDraft(projectDir, kitId, prompt = "", prod
   // big-canvas (22/12/2026): bản đồ và lời đọc phải sinh từ cùng một dàn ý. Để ngoài khối try bên dưới:
   // không điền được thì báo lỗi, không rơi về cách chép chữ (giữ sơ đồ mẫu «Cửa hàng online» cho đề khác).
   if (kitId === "big-canvas") return await fillCanvasProject(dir, cleanPrompt);
+  // english-learning: cùng lý do, không điền được thì báo lỗi, không dựng bài mẫu «I'm agree» cho đề khác.
+  if (kitId === "english-learning") return await fillEnglishProject(dir, cleanPrompt);
 
   // [GEMINI-V5 — Viral hóa toàn bộ 40 Kit trên Studio như kids-story]:
   // Kích hoạt bộ máy Viral chuyên biệt (Curated Viral Presets + LLM theo KIT_VIRAL_DNA + Safe Cues + Schema Sync)
@@ -1565,6 +1568,14 @@ function projectKitId(dir) {
   try { return String(JSON.parse(fs.readFileSync(path.join(dir, "sokinl-kit.json"), "utf8")).kit || ""); } catch { return ""; }
 }
 const KIT_STYLE_FIXUPS = {
+  "english-learning": [
+    `/* kit-fixup english-learning: tem SAI/ĐÚNG nền đỏ/xanh; alias trỏ --on-accent vào --accent làm chữ trùng màu tem */`,
+    `:root { --on-accent: #ffffff; }`,
+    `/* kit-fixup english-learning: thẻ giấy trắng như video mẫu, không pha xám từ màu mực */`,
+    `:root { --surface: #ffffff; --surface-2: #ffffff; }`,
+    `/* kit-fixup english-learning: cảnh kết thu vào vùng an toàn làm con vẹt đè dòng ghi nguồn */`,
+    `#root .or-mascot { left: 415px; top: 1140px; width: 250px; }`,
+  ],
   farm: [
     `/* kit-fixup farm: thanh phụ đề theo --paper (kit cố định nền kem, chữ theo --ink) */`,
     `.cap-box { background: rgb(var(--paper-rgb) / 0.94); border-color: rgb(var(--ink-rgb) / 0.18); }`,

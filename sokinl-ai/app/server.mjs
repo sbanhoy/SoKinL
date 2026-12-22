@@ -3,8 +3,8 @@
 import http from "node:http";
 import path from "node:path";
 import { createReadStream, createWriteStream, existsSync, readFileSync, writeFileSync, mkdirSync, copyFileSync, cpSync, readdirSync, statSync, rmSync, renameSync, unlinkSync } from "node:fs";
-import { randomUUID, createHash } from "node:crypto";
-import { execFile, spawnSync } from "node:child_process";
+import { randomUUID } from "node:crypto";
+import { execFile } from "node:child_process";
 import os from "node:os";
 import { fileURLToPath } from "node:url";
 import { JobRunner } from "./jobs.mjs";
@@ -26,6 +26,8 @@ import { envFor, preflight } from "./preflight.mjs";
 import { validateDraft } from "./tools/draft-validate.mjs";
 import { reviewDraft } from "./tools/content-review.mjs";
 import { BOARD_SPECS, FILL_KITS } from "./tools/board-specs.mjs";
+import { kitGateScript, stampScriptGate } from "./tools/script-gate.mjs";
+import { approveAsOwner, waitsForReview } from "./tools/owner-approve.mjs";
 import { clipWords, clipTitle } from "./tools/text-clip.mjs";
 import { routeRequest, routeForKit } from "./router.mjs";
 import { routeWithLlm, kitNeedsAssets, ROUTE_TIMEOUT_MS } from "./route-llm.mjs";
@@ -221,42 +223,25 @@ function resolveGateScript(sk, name) {
   return candidates.find((p) => existsSync(p)) || null;
 }
 
-// [2026-11-05] Stamp tự động cho gate do SCRIPT kiểm (kit có reviewer riêng như Review nhà): người dùng
-// không phải mở form bấm tay nữa, nhưng stamp vẫn ghi đúng người kiểm là script + sha của report.
-// Gate C (duyệt nội dung video) vẫn để người thật stamp vì máy không xem được clip.
-function stampScriptGate(dir, gate, scriptName, reportFile, notes) {
-  const reviewDir = path.join(dir, "review");
-  const gatesPath = path.join(reviewDir, "gates.json");
-  // 21/12/2026: kit có review-gate.py riêng (english-learning, explainer) đọc gates.json bằng khoá scriptSha/
-  // contentSha/dataSha; mục tự ghi ở dưới thiếu các khoá đó → `review-gate.py render` chết KeyError 'scriptSha'.
-  // Có script thì stamp qua chính nó: sha đúng, và nó vẫn từ chối khi report còn lỗi/cảnh báo chưa giải thích.
-  const kitGate = path.join(dir, "scripts", "review-gate.py");
-  if (existsSync(kitGate)) {
-    const r = spawnSync("python3", [kitGate, "stamp", "--project", ".", "--gate", gate, "--reviewer", scriptName, "--reviewer-kind", "script", "--author", "studio", "--verdict", "pass"], { cwd: dir, encoding: "utf8", env: envFor() });
-    if (r.status !== 0) throw new Error(`review-gate.py stamp ${gate}: ${String(r.stderr || r.stdout || "").trim().slice(0, 300)}`);
-    return JSON.parse(readFileSync(gatesPath, "utf8"))[gate];
+/** Hai lỗi đầu trong report của bộ kiểm, để người dùng đọc được lý do thay vì dòng lệnh «exit code 1». */
+function reportErrors(dir, reportFile) {
+  const errors = readJsonSafe(path.join(dir, "review", reportFile), {})?.errors;
+  return Array.isArray(errors) ? errors.slice(0, 2).map((x) => String(x).slice(0, 200)).join("; ") : "";
+}
+
+// Kit có review-gate.py riêng (english-learning, explainer): script chạy xanh chưa phải là đã duyệt. Có đủ dấu A + B của
+// người/model duyệt thật trên đúng file hiện tại thì đi tiếp, chưa có thì dừng ở đây và nói rõ đang chờ gì.
+async function requireKitReview(ctx, gateScript) {
+  const r = await execFileAsync("python3", [gateScript, "require", "--project", ".", "--gates", "A,B"], { cwd: ctx.projectDir, env: envFor() });
+  if (r.ok) {
+    ctx.log("✓ nội dung và hình đã có người duyệt trên đúng bản này", "system");
+    return;
   }
-  let gates = {};
-  try {
-    gates = JSON.parse(readFileSync(gatesPath, "utf8"));
-  } catch {}
-  let sha = "";
-  try {
-    sha = createHash("sha256").update(readFileSync(path.join(reviewDir, reportFile))).digest("hex").slice(0, 16);
-  } catch {}
-  mkdirSync(reviewDir, { recursive: true });
-  gates[gate] = {
-    verdict: "pass",
-    reviewer: scriptName,
-    reviewerKind: "script",
-    author: "studio",
-    at: new Date().toISOString().slice(0, 19),
-    notes: notes || `Script kiểm tự động pass; chi tiết review/${reportFile}`,
-    report: `review/${reportFile}`,
-    reportSha: sha,
-  };
-  writeFileSync(gatesPath, JSON.stringify(gates, null, 1));
-  return gates[gate];
+  ctx.log(String(r.stdout || r.stderr || "").trim(), "warn");
+  throw Object.assign(
+    new Error("Đã dựng xong khung hình, đang chờ duyệt nội dung và hình trước khi xuất video. Xem review/content-review.md và review/ui-contact-sheet.jpg, duyệt cổng A và B rồi bấm Render."),
+    { code: "needs_review" },
+  );
 }
 
 async function aiReviewForJob(ctx) {  const dir = ctx.projectDir;
@@ -298,11 +283,13 @@ async function aiReviewForJob(ctx) {  const dir = ctx.projectDir;
       if (rootScript) {
         // gate A fail thì vẫn chạy tiếp gate B rồi mới báo lỗi ở cuối, để người duyệt có đủ 2 report.
         try {
-          await ctx.cmd(`python3 ${shq(resolveGateScript(sk, "review-script.py"))} --project .`);
-          const st = stampScriptGate(dir, "A", "review-script.py", "content-review.json");
-          ctx.log(`✓ gate A stamped pass — reviewer ${st.reviewer} (${st.reviewerKind})`, "system");
+          // Kit không có giọng khai --music-only ở bước gateA của nó: chạy cùng cờ, nếu không bộ kiểm đòi đọc cả chữ trên hình.
+          const musicOnly = /--music-only/.test(kit.steps?.find((x) => x.id === "gateA")?.cmd || "") ? " --music-only" : "";
+          await ctx.cmd(`python3 ${shq(resolveGateScript(sk, "review-script.py"))} --project .${musicOnly}`);
+          const st = stampScriptGate({ dir, skillDir: sk, gate: "A", scriptName: "review-script.py", reportFile: "content-review.json" });
+          ctx.log(st ? `✓ gate A stamped pass — reviewer ${st.reviewer} (${st.reviewerKind})` : "✓ gate A: script không thấy lỗi, chưa có người duyệt", "system");
         } catch (e) {
-          gateFailures.push(`gate A: ${String(e.message || e).slice(0, 160)}`);
+          gateFailures.push(`gate A: ${reportErrors(dir, "content-review.json") || String(e.message || e).slice(0, 160)}`);
           ctx.log("✖ gate A fail — xem review/content-review.md", "error");
         }
       } else {
@@ -312,10 +299,10 @@ async function aiReviewForJob(ctx) {  const dir = ctx.projectDir;
       if (rootScript) {
         try {
           await ctx.cmd(`python3 ${shq(resolveGateScript(sk, "review-ui.py"))} --project . --capture`);
-          const st = stampScriptGate(dir, "B", "review-ui.py", "ui-review.json");
-          ctx.log(`✓ gate B stamped pass — reviewer ${st.reviewer} (${st.reviewerKind}) · report review/ui-review.json`, "system");
+          const st = stampScriptGate({ dir, skillDir: sk, gate: "B", scriptName: "review-ui.py", reportFile: "ui-review.json" });
+          ctx.log(st ? `✓ gate B stamped pass — reviewer ${st.reviewer} (${st.reviewerKind}) · report review/ui-review.json` : "✓ gate B: script không thấy lỗi, chưa có người duyệt · report review/ui-review.json", "system");
         } catch (e) {
-          gateFailures.push(`gate B: ${String(e.message || e).slice(0, 160)}`);
+          gateFailures.push(`gate B: ${reportErrors(dir, "ui-review.json") || String(e.message || e).slice(0, 160)}`);
           ctx.log("✖ gate B fail — xem review/ui-review.md", "error");
         }
       } else {
@@ -375,6 +362,8 @@ async function aiReviewForJob(ctx) {  const dir = ctx.projectDir;
     ctx.log(`✓ gate ${gate} stamped pass — reviewer ai-reviewer/${backend.kind} (${kind})`);
   }
   if (gateFailures.length) throw new Error(`review fail — ${gateFailures.join(" · ")}`);
+  const gateScript = rootScript ? kitGateScript(dir, sk) : null;
+  if (gateScript && !gates.includes("C")) await requireKitReview(ctx, gateScript);
 }
 
 /* ------------------------------------------------------------------ helpers */
@@ -447,6 +436,7 @@ function formatJobForResponse(job, options) {
       });
     } catch {}
   }
+  if (pub && !pub.errorCode && waitsForReview(job)) pub.errorCode = "needs_review";
   return pub;
 }
 
@@ -1008,8 +998,8 @@ runner.registerCustom("quickstart-draft", async (ctx) => {
     await adaptKitTemplateDraft(dir, kitId, productLine, product);
   } catch (err) {
     ctx.log(`adaptKitTemplateDraft: ${err?.message || err}`, "system");
-    // big-canvas không điền được thì project vẫn là sơ đồ mẫu: dừng job, đừng dựng video sai đề.
-    if (kitId === "big-canvas") throw err;
+    // big-canvas, english-learning không điền được thì project vẫn là bài mẫu: dừng job, đừng dựng video sai đề.
+    if (kitId === "big-canvas" || kitId === "english-learning") throw err;
   }
   const target = ROOT_SCRIPT_KITS.has(kitId)
     ? "script.json (thư mục gốc project)"
@@ -2097,9 +2087,9 @@ async function startAutoBuildJob(id, { clientId = null, review = true } = {}) {
     // không bị kéo lên trước rồi đo file chưa có.
     ...all.slice(0, renderIdx < 0 ? all.length : renderIdx).filter((s) => s.id !== "deliver").map((s) => (["gateA", "gateB"].includes(s.id) ? { ...s, soft: true } : s)),
     // Lượt 3 đổi mẫu 21/12/2026: kit mà lệnh render là `review-gate.py render` (english-learning, explainer) đòi
-    // gate A/B đã được reviewer duyệt TRƯỚC khi render; trước đây aiReview chạy SAU render nên render luôn chết
-    // «gate A/B: not reviewed». Có review thì chạy reviewer thật trước render (reviewer chỉ stamp khi report đạt).
-    ...(review && gateBeforeRender ? [{ id: "aiReview", label: "AI reviewer (gate A + B) — duyệt thật, trước render", custom: "aiReview", soft: true }] : []),
+    // gate A/B đã được reviewer duyệt TRƯỚC khi render. 22/12/2026: bước này là bước cứng, chưa có dấu duyệt của
+    // người/model thật thì dừng ở đây với lời báo rõ (requireKitReview), không để render chết.
+    ...(review && gateBeforeRender ? [{ id: "aiReview", label: "Kiểm + chờ duyệt (gate A + B) trước render", custom: "aiReview" }] : []),
     ...(renderStep
       ? [{ ...renderStep, cmd: renderStep.cmd.replace(/\s*--require-review/g, ""), label: "Render + verify (không stamp nếu gate fail)" }]
       : []),
@@ -2440,6 +2430,19 @@ route("POST", /^\/api\/projects\/([a-z0-9-]+)\/stamp$/, async (req, res, [id]) =
   const r = await execFileAsync("python3", args, { cwd: dir, env: envFor() });
   if (!r.ok) throw Object.assign(new Error(`stamp lỗi: ${r.stdout || r.stderr}`), { status: 500 });
   json(res, 200, { ok: true, log: (r.stdout || r.stderr).trim(), detail: projectDetail(id) });
+});
+// Chủ bài duyệt từ trang công khai (owner-guard nhóm "project": đúng clientId mới vào). Không nhận người duyệt, cổng hay kết quả từ body.
+route("POST", /^\/api\/projects\/([a-z0-9-]+)\/approve$/, async (req, res, [id]) => {
+  const dir = safeProjectDir(id);
+  const body = await readJsonBody(req);
+  const latestJob = getJournal().list({ limit: 100 }).find((j) => j.projectId === id);
+  await approveAsOwner({
+    gateScript: gateScriptFor(KITS[projectDetail(id).kit], dir),
+    latestJob,
+    jobId: body.jobId,
+    run: (args) => execFileAsync("python3", args, { cwd: dir, env: envFor() }),
+  });
+  json(res, 200, { ok: true });
 });
 route("GET", /^\/api\/projects\/([a-z0-9-]+)\/gate-status$/, async (req, res, [id]) => {
   const dir = safeProjectDir(id);
@@ -3746,7 +3749,7 @@ const server = http.createServer(async (req, res) => {
 
     if (guard(req, res, {
       readIntake: (id) => { try { return readJsonSafe(path.join(safeProjectDir(id), "data", "intake.json"), null); } catch { return null; } },
-      projectOfJob: (jid) => runner.jobs?.get?.(jid)?.projectId || null,
+      projectOfJob: (jid) => runner.get(jid)?.projectId || null, // cả job chỉ còn trong nhật ký sau khi khởi động lại
       isSampleId: (id) => { try { const dir = safeProjectDir(id); if (readJsonSafe(path.join(dir, "data", "intake.json"), null)?.clientId) return false; if (/^(test5|demo|kit)-/.test(id)) return true; return !!readJsonSafe(path.join(dir, "data", "quality.json"), null)?.mode?.includes?.("sample"); } catch { return /^(test5|demo|kit)-/.test(id); } },
     })) return;
     for (const r of routes) {

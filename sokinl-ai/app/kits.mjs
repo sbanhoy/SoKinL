@@ -338,7 +338,7 @@ export const KITS = {
     outputLength: "60–90 s",
     steps: [
       { id: "validate", label: "Validate script.json (schema + độ dài 60–90s)", cmd: "python <SKILL_DIR>/scripts/validate-script.py --project . --music-only" },
-      { id: "gateA", label: "Gate A — nội dung (review-script)", cmd: "python <SKILL_DIR>/scripts/review-script.py --project ." },
+      { id: "gateA", label: "Gate A — nội dung (review-script)", cmd: "python <SKILL_DIR>/scripts/review-script.py --project . --music-only" },
       { id: "sync", label: "Timing + nhạc (sync-narration)", cmd: "python <SKILL_DIR>/scripts/sync-narration.py --project . --music-only" },
       { id: "gateB", label: "Gate B — UI frames (review-ui --capture)", cmd: "python3 <SKILL_DIR>/scripts/review-ui.py --project . --capture" },
       { id: "render", label: "Render + receipt (review-gate, cần A+B)", cmd: "python <SKILL_DIR>/scripts/review-gate.py render --project . --output renders/master-9x16.mp4" },

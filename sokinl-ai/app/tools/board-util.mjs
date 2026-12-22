@@ -3,6 +3,8 @@ import { clipWords } from "./text-clip.mjs";
 
 export const DANGLING_WORDS = ["và", "hay", "hoặc", "nhưng", "thì", "là", "của", "cho", "với", "để", "khi", "mà", "theo", "từ", "vào", "các", "những"];
 export const GENERIC_TEXTS = ["chi tiết", "tổng quan", "nội dung", "giới thiệu", "đặc tính kỹ thuật", "thông tin thêm", "khởi tạo", "xử lý", "tóm tắt nhanh", "một ý cần hiểu", "đáng thử"];
+/** Đứng trước «từ» thì thành danh từ ghép («động từ», «cụm từ»), không phải hư từ treo. */
+const TU_COMPOUND = new Set(["động", "tính", "danh", "trạng", "đại", "giới", "liên", "mạo", "thán", "phó", "số", "lượng", "cụm", "một", "mỗi", "từng", "nhiều"]);
 /** Khoá KHÔNG phải chữ hiển thị: polishDisplay bỏ qua. */
 export const SKIP_KEYS = new Set(["at", "atB", "focus", "type", "id", "tone", "tagTone", "valueTone", "icon", "src", "logo", "side", "transition", "accent", "word", "dim", "opt", "suffix", "prefix"]);
 export const WJ = "⁠"; // word joiner
@@ -41,9 +43,9 @@ export function polishText(s, maxLen = 40) {
   const src = String(s ?? "").normalize("NFC").replace(/\s+/g, " ").trim();
   let out = clipWords(src, maxLen);
   const words = out.split(" ").filter(Boolean);
-  const isDangling = (w) =>
-    DANGLING_WORDS.includes(String(w).toLowerCase().replace(/[,;:]+$/u, "").trim());
-  while (words.length > 1 && isDangling(words[words.length - 1])) words.pop();
+  const bare = (w) => String(w ?? "").toLowerCase().replace(/^["'“‘(]+|[.,;:]+$/gu, "").trim();
+  const isDangling = (w, prev) => DANGLING_WORDS.includes(bare(w)) && !(bare(w) === "từ" && TU_COMPOUND.has(bare(prev)));
+  while (words.length > 1 && isDangling(words[words.length - 1], words[words.length - 2])) words.pop();
   out = words.join(" ").replace(/[,;:]+$/u, "").trim();
   if (/\.$/u.test(out) && !/\.{2,}$/u.test(out)) out = out.replace(/\.$/u, "").trim();
   return out.replace(/([\p{L}\p{N}])-(?=[\p{L}\p{N}])/gu, `$1-${WJ}`);

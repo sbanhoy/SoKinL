@@ -3,6 +3,9 @@ import { spokenTokens, isGenericText, polishText, polishDisplay, cleanAnchors, a
 
 export const TECH_MID_TYPES = ["flow", "compare", "bars", "stat", "tree", "stack", "segments", "code"];
 
+// Trần chữ của bảng dự phòng, bằng trần polishDisplay ở normalizeTechBoard.
+const FALLBACK_MAX = 40;
+const SPLIT_BEFORE = new Set(["để", "là", "vì", "khi", "nếu", "thì", "nên", "mà", "nhưng", "với", "cho", "trong", "bằng"]);
 const VIEW_KEYS = ["label", "title", "text", "name"];
 const NUM_UNIT_RE = /(\d+(?:[.,]\d+)?)\s*(Gbps|Mbps|MHz|GHz|GB|TB|MB|%|năm|tháng|ngày|giờ|phút|lần|triệu|tỷ|nghìn|W|mAh)(?=$|[\s,.;:!?)])/i;
 
@@ -112,6 +115,16 @@ export function techMidValid(board, tokens) {
   return out;
 }
 
+/** Chỗ tách câu làm 2 nửa: trước từ nối gần giữa nhất (lệch tối đa 1/4 câu), không có thì đúng giữa. */
+function splitPoint(ws) {
+  const mid = Math.ceil(ws.length / 2);
+  const near = ws
+    .map((w, i) => i)
+    .filter((i) => i >= 2 && i <= ws.length - 2 && SPLIT_BEFORE.has(ws[i].toLowerCase()) && Math.abs(i - mid) <= ws.length / 4)
+    .sort((a, b) => Math.abs(a - mid) - Math.abs(b - mid));
+  return near.length ? near[0] : mid;
+}
+
 /** Dự phòng 1 cảnh giữa từ lời đọc + chữ màn hình của CHÍNH cảnh đó. */
 export function techFallback(scene, tokens) {
   const s = scene || {};
@@ -124,7 +137,7 @@ export function techFallback(scene, tokens) {
   if (clauses.length >= 2) {
     const steps = clauses.slice(0, 4).map((c) => {
       const at = anchorFor(c, tokens);
-      return at ? { label: polishText(c, 28), at } : { label: polishText(c, 28) };
+      return at ? { label: polishText(c, FALLBACK_MAX), at } : { label: polishText(c, FALLBACK_MAX) };
     });
     return { id, type: "flow", steps };
   }
@@ -155,12 +168,12 @@ export function techFallback(scene, tokens) {
 
   // c. Còn lại → tree 2 nửa
   const ws = wordsOf(voice);
-  const half = Math.ceil(ws.length / 2);
+  const half = splitPoint(ws);
   const halves = [ws.slice(0, half).join(" "), ws.slice(half).join(" ")].filter((h) => h);
   const rootText = str(screen) && !isGenericText(screen) ? polishText(screen, 28) : polishText(voice, 28);
   const children = halves.slice(0, 2).map((h) => {
     const at = anchorFor(h, tokens);
-    return at ? { title: polishText(h, 28), at } : { title: polishText(h, 28) };
+    return at ? { title: polishText(h, FALLBACK_MAX), at } : { title: polishText(h, FALLBACK_MAX) };
   });
   return { id, type: "tree", root: { text: rootText }, children };
 }

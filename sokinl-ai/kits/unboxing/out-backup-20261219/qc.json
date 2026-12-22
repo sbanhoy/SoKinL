@@ -1,0 +1,32 @@
+{
+  "kit": "unboxing",
+  "style": "ban-go-am",
+  "file": "out/master-9x16.mp4",
+  "measured": {
+    "durationSec": 25,
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "sar": "1:1",
+    "loudnessLUFS": -13.7,
+    "truePeakDBTP": -5.49,
+    "blackEvents": 0,
+    "freezeEvents": 0,
+    "videoCodec": "h264",
+    "audioCodec": "aac",
+    "sizeBytes": 5870527
+  },
+  "checks": {
+    "duration": true,
+    "aspect": true,
+    "fps": true,
+    "sar": true,
+    "audioTrack": true,
+    "loudness": true,
+    "truePeak": true,
+    "noBlackFrames": true,
+    "noFrozenFrames": true
+  },
+  "verdict": "pass",
+  "at": "2026-11-02T14:53:10.703Z"
+}

@@ -1,5 +1,5 @@
 // board-oc.mjs — chuẩn hoá bảng hình kit option-compare. KHUNG do Claude dựng; DSH điền (task c20-oc).
-import { spokenTokens, isGenericText, polishText, polishDisplay, cleanAnchors, anchorFor, clipWords } from "./board-util.mjs";
+import { DANGLING_WORDS, spokenTokens, isGenericText, polishText, polishDisplay, cleanAnchors, anchorFor, clipWords } from "./board-util.mjs";
 import { OPTION_ICONS } from "./draft-validate.mjs";
 
 /** Bỏ dấu tiếng Việt, chữ thường, NFC. */
@@ -28,8 +28,34 @@ function cleanWord(w) {
   return fold(w).replace(/[^a-z0-9]+/g, "");
 }
 
+const NAME_MAX = 12; // theme.json `limits.name` của kit
+const NAME_DANGLING = new Set([...DANGLING_WORDS, "có", "ở", "tại", "không", "cà"]); // «cà» chỉ có nghĩa khi đủ «cà phê»
+
+/** Tên dài hơn 12 ký tự: rút theo cụm chẵn âm tiết (từ tiếng Việt phần lớn hai âm tiết), trùng tên khác thì lấy đuôi. */
+export function shortName(raw, taken = []) {
+  const words = String(raw ?? "").normalize("NFC").trim().split(/\s+/).filter(Boolean);
+  const used = new Set(taken.map(fold));
+  const fits = (ws) => ws.length > 0 && ws.join(" ").length <= NAME_MAX && !used.has(fold(ws.join(" ")));
+  const trim = (ws) => {
+    const out = [...ws];
+    while (out.length > 1 && NAME_DANGLING.has(out[out.length - 1].toLowerCase())) out.pop();
+    return out;
+  };
+  if (fits(words)) return words.join(" ");
+  const sizes = [6, 4, 2, 1].filter((n) => n < words.length || n === 1);
+  for (const n of sizes) {
+    const head = words.slice(0, n);
+    if (head.join(" ").length <= NAME_MAX && fits(trim(head))) return trim(head).join(" ");
+  }
+  for (const n of sizes) {
+    const tail = words.slice(-n);
+    if (fits(tail)) return tail.join(" ");
+  }
+  return "";
+}
+
 /** Tên lựa chọn thứ i (0-based). */
-export function ocName(i, llmOption, optScene, hookScene) {
+export function ocName(i, llmOption, optScene, hookScene, taken = []) {
   const voice = String(optScene?.voiceover ?? "");
   const rawName = typeof llmOption?.name === "string" ? llmOption.name.trim() : "";
   if (
@@ -40,6 +66,10 @@ export function ocName(i, llmOption, optScene, hookScene) {
     firstWordSpoken(rawName, voice)
   ) {
     return rawName;
+  }
+  if (rawName.length > NAME_MAX && !/[,;:]/.test(rawName) && !isGenericText(rawName) && firstWordSpoken(rawName, voice)) {
+    const short = shortName(rawName, taken);
+    if (short) return short;
   }
 
   // a. Danh sách tên nằm trong lời hook, sau dấu ":" đầu tiên.
@@ -176,7 +206,7 @@ export function ocStack(hookScene, board, names, repairs) {
 }
 
 /** Cảnh cuối (pick hoặc outro). */
-export function ocLast(lastScene, board, names, chipsByOpt, title, intent, repairs) {
+export function ocLast(lastScene, board, names, chipsByOpt, title, intent, repairs, rawNames = []) {
   const id = lastScene?.id;
   const voice = String(lastScene?.voiceover ?? "");
   const tokens = spokenTokens(voice);
@@ -198,7 +228,7 @@ export function ocLast(lastScene, board, names, chipsByOpt, title, intent, repai
   }
 
   // Khoá so tên lựa chọn: bỏ dấu, bỏ khoảng trắng và dấu câu.
-  const nameKeys = new Set(names.map((nm) => fold(nm).replace(/[^a-z0-9]+/g, "")));
+  const nameKeys = new Set([...names, ...rawNames].filter(Boolean).map((nm) => fold(nm).replace(/[^a-z0-9]+/g, "")));
   const nameKey = (s) => fold(s).replace(/[^a-z0-9]+/g, "");
 
   const rows = names.map((nm, i) => {
@@ -244,7 +274,7 @@ export function normalizeOptionCompareBoard({ scenes = [], boards = [], options 
   const N = Math.max(0, src.length - 2);
   const names = [];
   for (let i = 0; i < N; i++) {
-    names[i] = ocName(i, options?.[i], src[i + 1], src[0]);
+    names[i] = ocName(i, options?.[i], src[i + 1], src[0], names.slice(0, i));
   }
 
   const outOptions = names.map((nm, i) => {
@@ -268,7 +298,7 @@ export function normalizeOptionCompareBoard({ scenes = [], boards = [], options 
   const built = [
     ocStack(src[0], boards?.[0], names, repairs),
     ...optionScenes,
-    ocLast(last, boards?.[src.length - 1], names, chipsByOpt, title, intent, repairs),
+    ocLast(last, boards?.[src.length - 1], names, chipsByOpt, title, intent, repairs, (options || []).map((o) => o?.name)),
   ];
 
   const polished = built.map((sc, idx) => {

@@ -22,6 +22,21 @@ export const ALLOWED_ACTIONS = new Set([
  */
 export const PATTERNS = [
   {
+    code: "lesson_draft_failed",
+    match: /chưa viết được bài tiếng Anh theo đề/i,
+    title: "Chưa viết được bài theo đề này",
+    detail: "Máy viết nhiều lượt vẫn chưa đạt bộ kiểm. Bấm «Dựng lại từ đầu» để viết lượt mới, hoặc ghi rõ câu sai trong đề, ví dụ: I need informations.",
+    actions: ["rescue_zip"],
+  },
+  {
+    // Không phải lỗi: kit có cổng duyệt, job dừng chờ người xem khung hình (server.mjs requireKitReview).
+    code: "needs_review",
+    match: /đang chờ duyệt nội dung và hình trước khi xuất video/i,
+    title: "Chờ bạn duyệt trước khi xuất video",
+    detail: "Khung hình đã dựng xong. Xem lại nội dung và hình, duyệt cổng A và B rồi chạy tiếp.",
+    actions: ["resume_job", "rescue_zip"],
+  },
+  {
     code: "disk_full",
     match: /ENOSPC|No space left/i,
     title: "Hết dung lượng ổ đĩa",

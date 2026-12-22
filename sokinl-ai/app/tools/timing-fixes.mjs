@@ -199,9 +199,18 @@ export function applyCaptionFix(dir, { maxWords = 6, maxChars = 38 } = {}) {
     .map((l) => ({ on: Number(l.on), off: Number(l.off) }))
     .sort((a, b) => a.on - b.on);
 
+  // Mỗi chữ thuộc ĐÚNG MỘT câu: câu mở gần nhất không muộn hơn nó. Hai câu nối liền mà lọc theo cửa sổ ±0,06 s
+  // thì chữ đầu câu sau bị in thêm ở cuối câu trước (22/12/2026).
+  const lineOf = (t) => {
+    let at = lines.findLastIndex((l) => l.on <= t + 0.005);
+    if (at < 0 || t > lines[at].off + 0.06) at = lines.findIndex((l) => t >= l.on - 0.06 && t <= l.off + 0.06);
+    return at;
+  };
+  const owner = allWords.map((w) => lineOf(Number(w[1])));
+
   const captions = [];
   lines.forEach((line, idx) => {
-    const words = allWords.filter((w) => Number(w[1]) >= line.on - 0.06 && Number(w[1]) <= line.off + 0.06);
+    const words = allWords.filter((_, i) => owner[i] === idx);
     if (!words.length) return;
     const nextLine = lines[idx + 1];
     const chunks = chunkCaptionWords(words, { maxWords, maxChars });

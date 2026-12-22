@@ -350,6 +350,36 @@ export const BOARD_SPECS = {
     okSame: [/^s01-hero\.tag$/, /^s07-cta\.(action|sub)$/],
     ban: [/calo|kcal|giảm cân|tốt cho sức khoẻ|chữa/i, /trứng chiên cà chua/i],
   },
+  // 22/12/2026: trước đó Studio không đưa mô tả của người dùng vào kit này, đề nào cũng ra bài mẫu. Kit đọc chữ ở data/storyboard.json.
+  "saas-demo": {
+    mode: "seller",
+    musicOnly: true,
+    sampleDir: "~/.claude/skills/sokinl-motion-saas-demo-9x16",
+    brief: "Demo MỘT phần mềm/web-app, chỉ nhạc, chữ ngắn trên hình cạnh ảnh chụp giao diện thật. Chỉ dùng điều người dùng nói về phần mềm; không bịa tính năng, số liệu, số khách hàng, giá, đánh giá.",
+    roles: {
+      "hook": "kicker = tên phần mềm (đúng như người dùng viết); title = việc người xem làm được, một câu ngắn",
+      "feature-1": "title = tên bước/tính năng đầu (2-4 từ); text = làm gì, được gì, một câu",
+      "feature-2": "bước/tính năng thứ hai, như trên",
+      "feature-3": "bước/tính năng thứ ba; người dùng chỉ nói hai thì bỏ cảnh. Liên hệ, dùng thử, mua hàng KHÔNG phải tính năng: để ở cảnh cta",
+      "cta": "sub = phần mềm này cho ai/để làm gì; cta = lời mời 2-4 từ; note = địa chỉ web hoặc kênh liên hệ người dùng nói (không nói thì để trống)",
+    },
+    paths: [
+      { id: "hook.kicker", path: ["scenes", 0, "kicker"], maxChars: 24 },
+      { id: "hook.title", path: ["scenes", 0, "title"], maxChars: 36 },
+      ...[1, 2, 3].flatMap((i) => [
+        { id: `feature-${i}.title`, path: ["scenes", i, "title"], maxChars: 20 },
+        { id: `feature-${i}.text`, path: ["scenes", i, "text"], maxChars: 56 },
+      ]),
+      { id: "cta.sub", path: ["scenes", 4, "sub"], maxChars: 56 },
+      { id: "cta.cta", path: ["scenes", 4, "cta"], maxChars: 20 },
+      { id: "cta.note", path: ["scenes", 4, "note"], maxChars: 32 },
+    ],
+    pathsOnly: true,
+    droppable: ["feature-3"],
+    static: [], optional: [/^cta\.note$/],
+    okSame: [/^cta\.cta$/],
+    distinct: [/^feature-\d\.title$/],
+  },
 };
 
 /** Kit đi đường "điền lại bảng hình" (viết bằng board-fill.mjs, có tìm hiểu + duyệt nội dung). */

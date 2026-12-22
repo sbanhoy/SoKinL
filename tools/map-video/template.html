@@ -25,7 +25,7 @@
     linear-gradient(180deg, rgba(4,5,7,.72) 0%, rgba(4,5,7,.10) 34%, rgba(4,5,7,.55) 78%, rgba(4,5,7,.92) 100%)}
   #photocap{position:absolute;left:48px;bottom:300px;font-weight:800;font-size:19px;color:#fff;
     letter-spacing:.2px;text-shadow:0 2px 12px rgba(0,0,0,.95);background:rgba(6,8,11,.6);
-    border-left:3px solid var(--accent,#b7ff3b);padding:7px 14px;border-radius:4px}
+    border-left:3px solid var(--accent,#b7ff3b);padding:7px 14px;border-radius:4px;max-width:624px}
   #disc{position:absolute;left:0;right:0;top:34px;text-align:center;
     font-weight:800;font-size:12px;letter-spacing:2.6px;color:rgba(255,255,255,.74)}
   /* ---- text ---- */
@@ -81,18 +81,44 @@ const C = {
   dotBg: cssVar('--dot-bg', '#0b0d10'),
 };
 
-document.getElementById('kicker').textContent = CFG.title.kicker;
-document.getElementById('t1').textContent = CFG.title.line1;
-document.getElementById('t2').textContent = CFG.title.line2;
+// Mọi chữ lên hình đến từ CFG (project.json, hoặc data/storyboard.json khi project khai textFrom — build.mjs gộp).
+// Nhãn HUD mặc định giữ đúng chữ cũ: không khai CFG.labels = look cũ y hệt.
+CFG.title = CFG.title || {}; CFG.hook = CFG.hook || {};
+const L = Object.assign({dest:'ĐIỂM ĐẾN', stop:'GA', km:'KM', min:'PHÚT'}, CFG.labels || {});
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// Co chữ tiêu đề theo độ dài (tiếng Việt có dấu dài hơn mẫu): ưu tiên 1 dòng, co từ 64px xuống 48px;
+// vẫn không vừa thì 2 dòng cân nhau (text-wrap:balance, line-height 1.04 cho dấu chồng), từ 56px xuống 40px.
+// Chữ ngắn vừa 1 dòng ở 64px thì không đổi gì (mẫu cũ giữ nguyên từng pixel).
+const FIT_MAX = 64, FIT_ONE_MIN = 48, FIT_TWO_MAX = 56, FIT_MIN = 40;
+function setFit(el, text){
+  text = text == null ? '' : String(text);
+  if(el.__txt === text) return;
+  el.__txt = text; el.textContent = text;
+  el.style.fontSize = ''; el.style.lineHeight = ''; el.style.textWrap = '';
+  const fits = (fs, lh, n) => el.scrollHeight <= fs*lh*n + 6;
+  let fs = FIT_MAX;
+  while(fs > FIT_ONE_MIN && !fits(fs, .94, 1)){ fs -= 2; el.style.fontSize = fs+'px'; }
+  if(fits(fs, .94, 1)) return;
+  el.style.lineHeight = '1.04'; el.style.textWrap = 'balance';
+  fs = FIT_TWO_MAX; el.style.fontSize = fs+'px';
+  while(fs > FIT_MIN && !fits(fs, 1.04, 2)){ fs -= 2; el.style.fontSize = fs+'px'; }
+}
+// font Manrope nạp xong mới đo lại (đo bằng font dự phòng sẽ co sai)
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{
+  ['t1','t2'].forEach(id=>{ const el=document.getElementById(id), x=el.__txt; el.__txt=null; setFit(el,x); });
+});
+document.getElementById('kicker').textContent = CFG.title.kicker || '';
+setFit(document.getElementById('t1'), CFG.title.line1);
+setFit(document.getElementById('t2'), CFG.title.line2);
 document.getElementById('disc').textContent = CFG.hook.disclosure || '';
-document.getElementById('credit').textContent = CFG.credit;
+document.getElementById('credit').textContent = CFG.credit || '';
 const PHOTOS = (CFG.photos && CFG.photos.length) ? CFG.photos : (CFG.hook.image ? [{image:CFG.hook.image,cap:'',disclosure:CFG.hook.disclosure}] : []);
 if(CFG.hook.disclosure) document.getElementById('disc').textContent = CFG.hook.disclosure;
 const hImg = document.getElementById('hookimg');
 if(PHOTOS[0]) hImg.style.backgroundImage = `url(${PHOTOS[0].image})`;
 
 const map = new maplibregl.Map({
-  container:'map', style:window.__STYLE, center:[105.79,20.99], zoom:CFG.zoomStart,
+  container:'map', style:window.__STYLE, center:LINE[0], zoom:CFG.zoomStart,
   attributionControl:false, interactive:false, fadeDuration:0, pitch:0, bearing:0
 });
 const hav=(a,b)=>Math.hypot((b[0]-a[0])*Math.cos(a[1]*Math.PI/180), b[1]-a[1])*111.32;
@@ -163,13 +189,33 @@ window.renderAt = async (t)=>{
   const upIdx = ST.length ? ST.findIndex(s=>s.km > km+0.02) : -1;
   const shown = upIdx < 0 ? ST.length : upIdx + 1;
   const hgaEl = document.getElementById('hga');
-  hgaEl.innerHTML = ST.length ? `${shown}<small>/${ST.length} GA</small>` : '';
+  hgaEl.innerHTML = ST.length ? `${shown}<small>/${ST.length} ${esc(L.stop)}</small>` : '';
   document.getElementById('hsep').style.display = ST.length ? '' : 'none';
-  document.getElementById('hkm').textContent = km.toFixed(1).replace('.',',')+' KM';
+  document.getElementById('hkm').textContent = km.toFixed(1).replace('.',',')+' '+L.km;
   const hminEl = document.getElementById('hmin');
   hminEl.style.display = (CFG.hudMinutes === false) ? 'none' : '';
-  hminEl.textContent = '≈ '+Math.round(MIN*(km/TOTAL))+' PHÚT';
+  hminEl.textContent = '≈ '+Math.round(MIN*(km/TOTAL))+' '+L.min;
 
+  // tiêu đề (đặt trước nhãn ga để nhãn đo được chữ tiêu đề của chính khung này)
+  const a1 = clamp((t-0.55)/0.85,0,1);
+  let up = ST.find(s=>s.km > km+0.02) || ST[ST.length-1];
+  const flash = clamp(1-Math.abs(km-up.km)/0.22,0,1);
+  const t1=document.getElementById('t1'), t2=document.getElementById('t2');
+  if(t < fadeEnd+0.4){ setFit(t1, CFG.title.line1); setFit(t2, CFG.title.line2); }
+  else if(t > TK.end+0.4){ setFit(t1, CFG.title.line1); setFit(t2, CFG.title.line2); }
+  else if(up===ST[ST.length-1]){ setFit(t1, String(up.name||'').toUpperCase()); setFit(t2, L.dest); }
+  else { setFit(t1, String(up.name||'').toUpperCase()); setFit(t2, CFG.title.line2); }
+  t1.style.opacity=(1-0.5*flash).toFixed(3);
+  t1.style.transform=`translateY(${(-6*flash).toFixed(1)}px)`;
+  const el=document.getElementById('title');
+  el.style.opacity=a1;
+  el.style.transform=`translateY(${(1-a1)*16}px)`;
+  // hộp từng dòng chữ tiêu đề (đo theo chữ thật, không theo khung 610px) — dùng để nhãn ga né tiêu đề
+  let _tr = null;
+  const titleRects = () => _tr || (_tr = ['t1','t2'].flatMap(id => {
+    const el = document.getElementById(id); if(!el.firstChild) return [];
+    const r = document.createRange(); r.selectNodeContents(el); return [...r.getClientRects()];
+  }));
   // nhãn ga — tránh chồng nhau
   const c = map.getCenter(); const placed = [];
   ST.forEach((s,i)=>{
@@ -186,8 +232,16 @@ window.renderAt = async (t)=>{
     if(o<0.02 || clash || thinOut || p.x<86 || p.x>634 || p.y<130 || p.y>1120){ el.style.opacity=0; return; }
     placed.push({x:p.x,y:p.y});
     el.style.opacity = o.toFixed(3);
-    el.style.left = p.x+'px';
-    el.style.top = (p.y-32)+'px';
+    // nhãn dài (tên điểm theo đề mới) không tràn mép khung 720: kẹp tâm nhãn vào trong, cách mép 16px
+    const hw = el.offsetWidth/2 + 16, hh = el.offsetHeight/2;
+    const lx = clamp(p.x, hw, 720-hw);
+    // tiêu đề dài (2–3 dòng) có thể đè nhãn: nhãn chạm dòng chữ tiêu đề thì lật xuống dưới chấm, vẫn chạm thì ẩn
+    const hitTitle = (cy) => titleRects().some(r => lx+hw-16 > r.left && lx-hw+16 < r.right && cy+hh > r.top-6 && cy-hh < r.bottom+6);
+    let ly = p.y-32;
+    if(hitTitle(ly)) ly = p.y+32;
+    if(hitTitle(ly)){ el.style.opacity=0; return; }
+    el.style.left = lx+'px';
+    el.style.top = ly+'px';
   });
 
   // hook ảnh + tan vào map
@@ -205,20 +259,6 @@ window.renderAt = async (t)=>{
     capEl.style.opacity = (hookOp * clamp(local*3,0,1)).toFixed(3);
   }
 
-  // tiêu đề
-  const a1 = clamp((t-0.55)/0.85,0,1);
-  let up = ST.find(s=>s.km > km+0.02) || ST[ST.length-1];
-  const flash = clamp(1-Math.abs(km-up.km)/0.22,0,1);
-  const t1=document.getElementById('t1'), t2=document.getElementById('t2');
-  if(t < fadeEnd+0.4){ t1.textContent=CFG.title.line1; t2.textContent=CFG.title.line2; }
-  else if(t > TK.end+0.4){ t1.textContent=CFG.title.line1; t2.textContent=CFG.title.line2; }
-  else if(up===ST[ST.length-1]){ t1.textContent=up.name.toUpperCase(); t2.textContent='ĐIỂM ĐẾN'; }
-  else { t1.textContent=up.name.toUpperCase(); t2.textContent=CFG.title.line2; }
-  t1.style.opacity=(1-0.5*flash).toFixed(3);
-  t1.style.transform=`translateY(${(-6*flash).toFixed(1)}px)`;
-  const el=document.getElementById('title');
-  el.style.opacity=a1;
-  el.style.transform=`translateY(${(1-a1)*16}px)`;
   document.getElementById('hud').style.opacity = clamp((t-fadeEnd)/0.7,0,1);
   document.getElementById('credit').style.opacity = clamp((t-fadeEnd)/0.7,0,1).toFixed(3);
   document.getElementById('fade').style.opacity = 1-clamp(t/0.5,0,1);

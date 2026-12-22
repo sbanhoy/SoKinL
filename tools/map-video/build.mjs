@@ -12,7 +12,7 @@
 //   · xem trước palette: `node tools/map-video/style-palette.mjs --project <dir> --engine map`
 // Chrome headless trong môi trường bị chặn sandbox (macOS seatbelt) thì đặt
 // `MAPVIDEO_CHROME_NO_SANDBOX=1` để thêm `--no-sandbox --disable-crashpad`.
-import { readFileSync, writeFileSync, mkdirSync, existsSync, symlinkSync, copyFileSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, symlinkSync, copyFileSync, rmSync, readdirSync } from "node:fs";
 import { execFileSync, spawnSync } from "node:child_process";
 import path from "node:path";
 import os from "node:os";
@@ -25,8 +25,36 @@ const flag = (k) => args.includes("--" + k);
 
 const cfgPath = arg("config");
 if (!cfgPath) { console.error("thiếu --config"); process.exit(2); }
-const CFG = JSON.parse(readFileSync(cfgPath, "utf8"));
 const ROOT = path.resolve(path.dirname(cfgPath));
+const CFG = applyText(JSON.parse(readFileSync(cfgPath, "utf8")), ROOT);
+
+/* ---------- 0c. chữ lên hình lấy từ file data (tiếp 31, 21/12/2026) ----------
+ * project.json khai `"textFrom": "data/storyboard.json"` thì chữ lên hình lấy ở file đó (Studio/board-fill
+ * điền theo đề; geometry, giờ, ảnh vẫn ở project.json). Khoá đọc, chỉ chuỗi:
+ *   title.{kicker,line1,line2} · hook.disclosure · photos[i].cap · stations[i].name · labels.{dest,stop,km,min} · credit
+ * Ô thiếu → giữ giá trị project.json. Không khai textFrom → hành vi cũ y hệt.
+ */
+function applyText(cfg, root) {
+  if (!cfg.textFrom) return cfg;
+  const p = path.resolve(root, cfg.textFrom);
+  if (!existsSync(p)) { console.error(`textFrom: không thấy ${p}`); process.exit(2); }
+  const T = JSON.parse(readFileSync(p, "utf8"));
+  const pick = (base, over, keys) => {
+    const o = { ...(base || {}) };
+    for (const k of keys) if (typeof over?.[k] === "string") o[k] = over[k];
+    return o;
+  };
+  const out = { ...cfg };
+  out.title = pick(cfg.title, T.title, ["kicker", "line1", "line2"]);
+  out.hook = pick(cfg.hook, T.hook, ["disclosure"]);
+  if (T.labels || cfg.labels) out.labels = pick(cfg.labels, T.labels, ["dest", "stop", "km", "min"]);
+  if (typeof T.credit === "string") out.credit = T.credit;
+  if (Array.isArray(cfg.photos)) out.photos = cfg.photos.map((ph, i) => pick(ph, T.photos?.[i], ["cap"]));
+  if (Array.isArray(cfg.stations)) out.stations = cfg.stations.map((s, i) => pick(s, T.stations?.[i], ["name"]));
+  const miss = ["line1", "line2"].filter((k) => typeof out.title[k] !== "string" || !out.title[k].trim());
+  if (miss.length) { console.error(`textFrom ${cfg.textFrom}: thiếu title.${miss.join(", title.")}`); process.exit(2); }
+  return out;
+}
 const OUT = path.resolve(arg("out", path.join(HERE, "..", "..", "out", "map-video", CFG.id)));
 const WORK = path.join(OUT, "work");
 const FRAMES = path.join(OUT, "frames");
@@ -199,5 +227,10 @@ const D = await buildRoute();
 writePage(D);
 if (!flag("no-render")) renderFrames(+arg("from", 0), arg("to") ? +arg("to") : undefined);
 const audio = arg("audio") ? path.resolve(ROOT, arg("audio")) : null;
-const mp4 = (flag("no-render") || flag("no-encode")) ? path.join(OUT, `${CFG.id}.mp4`) : encode(audio);
-if ((!flag("no-render") && !flag("no-encode")) || flag("qc")) qc(mp4);
+// 21/12/2026: --no-render = khung đã có, vẫn encode (Studio chạy render --no-encode rồi encode --no-render --qc);
+// trước đây --no-render bỏ luôn encode → qc ffprobe file chưa có (lỗi kit property lượt đổi mẫu).
+// Bước "route" (--no-render, chưa có khung) chỉ dựng trang: không encode khi thư mục frames trống.
+const hasFrames = existsSync(FRAMES) && readdirSync(FRAMES).some((f) => /^f_\d+\.png$/.test(f));
+const skipEncode = flag("no-encode") || (flag("no-render") && !hasFrames);
+const mp4 = skipEncode ? path.join(OUT, `${CFG.id}.mp4`) : encode(audio);
+if (!skipEncode && ((!flag("no-render") && !flag("no-encode")) || flag("qc"))) qc(mp4);

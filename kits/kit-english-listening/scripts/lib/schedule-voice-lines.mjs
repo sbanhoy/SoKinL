@@ -31,24 +31,28 @@ export function scheduleVoiceLines(script, vo, grid) {
       const nextMid = i < src.length - 1 ? (l.end + src[i + 1].start) / 2 : Infinity;
       return { a: Math.max(0, l.start - cfg.segPre, prevMid), b: Math.min(l.end + cfg.segPost, nextMid) };
     });
-    let sceneAt = time(a.scene) ?? (scenes.length ? nextBeat(prevOff + cfg.cutAfter) : 0);
-    // Cảnh cuối có thể rơi ra ngoài duration khi TTS đọc dài/ngắn khác template: đẩy cảnh lên mốc hợp lệ
-    // và nới duration, thay vì throw "scene cuts must increase inside duration" (ca english-listening 05/11).
-    if (!Number.isFinite(sceneAt) || sceneAt < 0 || sceneAt >= cfg.duration || (scenes.length && sceneAt <= scenes.at(-1).start)) {
-      // Phải đứng SAU giọng của cảnh trước: lấy «đầu cảnh trước + 0,5s» làm hai cảnh đọc chồng nhau, câu đố chỉ
-      // hiện nửa giây rồi lộ đáp án (ca english-listening 22/12).
-      const bumped = scenes.length ? Math.max(scenes.at(-1).start + 0.5, nextBeat(prevOff + cfg.cutAfter)) : 0;
-      if (!Number.isFinite(sceneAt) || sceneAt < 0) throw new Error(`${s.id}: scene cut is invalid`);
-      console.warn(`${s.id}: mốc cảnh ${sceneAt.toFixed(2)}s không còn chỗ trong ${cfg.duration}s — dùng ${bumped.toFixed(2)}s và nới duration`);
-      sceneAt = bumped;
+    // Chỗ sớm nhất cảnh này được bắt đầu: nhịp đầu tiên sau khi giọng cảnh trước đọc xong.
+    const voiceClear = scenes.length ? Math.max(scenes.at(-1).start + 0.5, nextBeat(prevOff + cfg.cutAfter)) : 0;
+    let sceneAt = time(a.scene) ?? voiceClear;
+    let lineAnchors = a.lines;
+    if (!Number.isFinite(sceneAt) || sceneAt < 0) throw new Error(`${s.id}: scene cut is invalid`);
+    // Mốc neo của template đo theo giọng mẫu; lời mới đọc dài hơn thì neo cũ rơi vào lúc cảnh trước còn đang đọc
+    // (hoặc ra ngoài duration). Dời cảnh ra sau giọng cảnh trước và bỏ neo câu, nếu không hai cảnh đọc chồng nhau
+    // (ca travel-spot 21/12, english-listening 22/12: câu đố chỉ hiện 0,5 s rồi đáp án đè lên).
+    // Cắt cảnh sớm hơn chữ cuối ≤ 0,2 s mà câu mới vẫn vào sau thì là nhịp dựng cố ý: giữ nguyên.
+    const firstWordAt = sceneAt + cfg.voLead + (src[0].start - segs[0].a) / tempo;
+    const clipsVoice = scenes.length && (sceneAt <= scenes.at(-1).start || sceneAt < prevOff - 0.2 || firstWordAt < prevOff);
+    if (clipsVoice || sceneAt >= cfg.duration) {
+      if (clipsVoice) console.warn(`${s.id}: mốc cảnh ${sceneAt.toFixed(2)}s đè giọng cảnh trước (hết ở ${prevOff.toFixed(2)}s) — dời tới ${voiceClear.toFixed(2)}s`);
+      sceneAt = voiceClear;
+      lineAnchors = null;
       if (sceneAt + 0.6 > cfg.duration) cfg.duration = Math.ceil((sceneAt + 0.6) * 10) / 10;
     }
-    if (scenes.length && sceneAt < prevVoEnd - 0.2) console.warn(`${s.id}: cut at ${sceneAt.toFixed(2)} clips the previous voice (${prevVoEnd.toFixed(2)})`);
     const lines = [];
     src.forEach((l, i) => {
       const seg = segs[i];
       const lead = (l.start - seg.a) / tempo;
-      const anchored = time(a.lines?.[i]);
+      const anchored = time(lineAnchors?.[i]);
       let place;
       if (anchored != null) place = anchored - lead;
       else if (i === 0) place = sceneAt + cfg.voLead;
@@ -58,6 +62,11 @@ export function scheduleVoiceLines(script, vo, grid) {
       if (i > 0 && place < lines[i - 1].segEnd - 0.01) {
         console.warn(`${s.id} line ${i}: overlaps the previous line, pushed later`);
         place = lines[i - 1].segEnd;
+      }
+      // neo câu đầu có thể sớm hơn cả giọng cảnh trước dù mốc cảnh đúng chỗ
+      if (i === 0 && scenes.length && place + lead < prevOff) {
+        console.warn(`${s.id}: first line starts before the previous voice ends, pushed later`);
+        place = Math.max(sceneAt + cfg.voLead, prevVoEnd);
       }
       const at = (x) => round(place + (x - seg.a) / tempo);
       lines.push({

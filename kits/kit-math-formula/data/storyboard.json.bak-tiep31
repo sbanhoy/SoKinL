@@ -1,0 +1,260 @@
+{
+  "meta": {
+    "topic": "e^{iπ} + 1 = 0",
+    "symbols": 5,
+    "rule": "mỗi ký hiệu một nhịp; không hiện cả công thức cùng lúc",
+    "note": "Mẫu cho kit math-formula: chỉ dùng hằng số chuẩn, có một ví dụ số"
+  },
+  "formula": {
+    "blocks": [
+      {
+        "id": "e",
+        "tex": "e",
+        "operator": false,
+        "sup": false,
+        "when": [
+          0,
+          0.3
+        ],
+        "ring": [
+          0,
+          0.5
+        ],
+        "label": "e",
+        "name": "HẰNG SỐ TĂNG",
+        "value": "≈ 2,718"
+      },
+      {
+        "id": "i",
+        "tex": "i",
+        "operator": false,
+        "sup": true,
+        "when": [
+          0,
+          0.6
+        ],
+        "ring": [
+          2,
+          0.5
+        ],
+        "label": "i",
+        "name": "ĐƠN VỊ ẢO",
+        "value": "i² = −1"
+      },
+      {
+        "id": "pi",
+        "tex": "\\pi",
+        "operator": false,
+        "sup": true,
+        "when": [
+          0,
+          0.9
+        ],
+        "ring": [
+          4,
+          0.5
+        ],
+        "label": "π",
+        "name": "NỬA VÒNG TRÒN",
+        "value": "≈ 3,14"
+      },
+      {
+        "id": "plus",
+        "tex": "+",
+        "operator": true,
+        "sup": false,
+        "when": [
+          0,
+          1.5
+        ],
+        "ring": null,
+        "label": "+",
+        "name": "PHÉP CỘNG",
+        "value": "ghép hai phần"
+      },
+      {
+        "id": "one",
+        "tex": "1",
+        "operator": false,
+        "sup": false,
+        "when": [
+          0,
+          1.8
+        ],
+        "ring": [
+          6,
+          0.3
+        ],
+        "label": "1",
+        "name": "ĐƠN VỊ THẬT",
+        "value": "trục ngang"
+      },
+      {
+        "id": "eq",
+        "tex": "=",
+        "operator": true,
+        "sup": false,
+        "when": [
+          0,
+          2.4
+        ],
+        "ring": null,
+        "label": "=",
+        "name": "CÂN BẰNG",
+        "value": "hai bên bằng nhau"
+      },
+      {
+        "id": "zero",
+        "tex": "0",
+        "operator": false,
+        "sup": false,
+        "when": [
+          0,
+          2.7
+        ],
+        "ring": [
+          6,
+          1.6
+        ],
+        "label": "0",
+        "name": "KHÔNG",
+        "value": "điểm cân"
+      }
+    ],
+    "note": "mỗi block là một ký hiệu render riêng; sup=true thì gom vào cụm mũ của block trước"
+  },
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "type": "mf-hook",
+      "layout": "hook",
+      "kicker": "MỘT DÒNG, NĂM KÝ HIỆU",
+      "title": "BỐN HẰNG SỐ, MỘT DẤU BẰNG",
+      "note": "Không cần nhớ. Chỉ cần hiểu mỗi ký hiệu làm gì."
+    },
+    {
+      "id": "s02-formula",
+      "type": "mf-formula",
+      "layout": "formula",
+      "kicker": "CÔNG THỨC",
+      "title": "",
+      "note": ""
+    },
+    {
+      "id": "s03-boc",
+      "type": "mf-break",
+      "layout": "break",
+      "kicker": "BÓC TỪNG KÝ HIỆU",
+      "title": "",
+      "note": ""
+    },
+    {
+      "id": "s04-hinh",
+      "type": "mf-picture",
+      "layout": "picture",
+      "kicker": "HÌNH MỌC RA",
+      "title": "MỘT PHÉP QUAY NỬA VÒNG",
+      "note": "Từ một, quay nửa vòng, tới trừ một."
+    },
+    {
+      "id": "s05-so",
+      "type": "mf-numbers",
+      "layout": "numbers",
+      "kicker": "THAY SỐ",
+      "title": "KHÔNG CÓ GÌ BÍ ẨN",
+      "note": ""
+    },
+    {
+      "id": "s06-chot",
+      "type": "mf-close",
+      "layout": "close",
+      "kicker": "CHỐT",
+      "title": "ĐỔI PHÉP NHÂN THÀNH PHÉP QUAY",
+      "note": "Chỉ cần cộng trừ số thực thì đừng dùng.",
+      "cta": "LƯU LẠI KHI CẦN"
+    }
+  ],
+  "circle": {
+    "draws": [
+      {
+        "kind": "axis",
+        "when": [
+          0,
+          0.15
+        ]
+      },
+      {
+        "kind": "circle",
+        "when": [
+          0,
+          0.45
+        ]
+      },
+      {
+        "kind": "arc",
+        "when": [
+          0,
+          1.35
+        ]
+      },
+      {
+        "kind": "point1",
+        "when": [
+          1,
+          0.1
+        ]
+      },
+      {
+        "kind": "pointm1",
+        "when": [
+          1,
+          1.5
+        ]
+      },
+      {
+        "kind": "plus",
+        "when": [
+          2,
+          0.25
+        ]
+      },
+      {
+        "kind": "zero",
+        "when": [
+          2,
+          1.6
+        ]
+      }
+    ]
+  },
+  "numbers": [
+    {
+      "latex": "\\cos\\pi = -1",
+      "when": [
+        0,
+        0.35
+      ]
+    },
+    {
+      "latex": "\\sin\\pi = 0",
+      "when": [
+        0,
+        2.1
+      ]
+    },
+    {
+      "latex": "e^{i\\pi} = -1",
+      "when": [
+        1,
+        0.25
+      ]
+    },
+    {
+      "latex": "-1 + 1 = 0",
+      "when": [
+        2,
+        0.25
+      ]
+    }
+  ]
+}

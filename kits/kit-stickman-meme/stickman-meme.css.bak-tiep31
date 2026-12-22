@@ -1,0 +1,66 @@
+/* kit-stickman-meme — giấy trắng ngà, nét than, đúng một màu nhấn đỏ ở twist.
+   Vuông 1080×1080, 8 giây, lặp liền mạch. Không phụ đề, không logo. */
+
+:root {
+  --sm-paper: var(--paper, #f7f3ea);
+  --sm-ink: var(--ink, #2b2b2b);
+  --sm-accent: var(--accent, #e5482f);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 1080px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--sm-paper);
+}
+
+#root {
+  position: relative;
+  width: 1080px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--sm-paper);
+  font-family: "Mali", "Be Vietnam Pro", cursive;
+  color: var(--sm-ink);
+}
+
+#sm-bg { position: absolute; inset: 0; }
+
+.paper {
+  position: absolute;
+  inset: -60px;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(43, 43, 43, 0.035) 0px, rgba(43, 43, 43, 0.035) 1px, transparent 1px, transparent 5px),
+    repeating-linear-gradient(90deg, rgba(43, 43, 43, 0.025) 0px, rgba(43, 43, 43, 0.025) 1px, transparent 1px, transparent 7px);
+  will-change: transform;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0) 52%, rgba(120, 104, 82, 0.18) 100%);
+}
+
+#sm-stage { position: absolute; inset: 0; }
+
+#sm-stage svg { width: 1080px; height: 1080px; overflow: visible; }
+
+#sm-text {
+  position: absolute;
+  left: 0;
+  bottom: 96px;
+  width: 1080px;
+  text-align: center;
+  font-family: "Mali", cursive;
+  font-weight: 700;
+  font-size: 92px;
+  letter-spacing: 2px;
+  color: var(--sm-ink);
+  transform: rotate(-2deg);
+}
+
+.stroke { fill: none; stroke: var(--sm-ink); stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }

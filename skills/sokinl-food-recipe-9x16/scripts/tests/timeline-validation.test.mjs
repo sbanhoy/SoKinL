@@ -36,13 +36,23 @@ test("malformed numerical config fails before scheduling or mixing", () => {
 
 const script = { scenes: [{ id: "s" }] };
 const voice = (end) => ({ s: { lines: [{ start: 0, end, words: [{ t: "hello", s: 0, e: end }] }] } });
-test("retained voice tail beyond duration is a hard failure", () => {
+// 22/12/2026: lời dài hơn duration thì nới duration (như lõi sokinl-core từ 05/11) thay vì dừng cả lượt dựng;
+// điều phải giữ là không mất đuôi giọng.
+const tailFits = (cfg, scenes) => {
+  assert.ok(cfg.duration > 1, "duration phải được nới");
+  assert.ok(scenes.at(-1).lines.at(-1).segEnd <= cfg.duration, "đuôi giọng phải nằm trọn trong duration");
+  assert.equal(scenes.at(-1).end, cfg.duration);
+};
+test("retained voice tail beyond duration grows the timeline instead of being cut", () => {
   withGrid({ duration: 1, tempo: 1, voLead: 0, segPost: 0.15, fadeOut: 0.5 }, (load) => {
-    assert.throws(() => scheduleVoiceLines(script, voice(0.9), load()), /voice ends after duration/);
+    const grid = load();
+    tailFits(grid.cfg, scheduleVoiceLines(script, voice(0.9), grid));
     assert.ok(Math.abs(scheduleVoiceLines(script, voice(0.8), load())[0].lines[0].segEnd - 0.95) < 1e-9);
   });
-  withGrid({ duration: 1, tempo: 1, voLead: 0.0006, segPost: 0, fadeOut: 0.5 }, (load) =>
-    assert.throws(() => scheduleVoiceLines(script, voice(0.9992), load()), /voice ends after duration/));
+  withGrid({ duration: 1, tempo: 1, voLead: 0.0006, segPost: 0, fadeOut: 0.5 }, (load) => {
+    const grid = load();
+    tailFits(grid.cfg, scheduleVoiceLines(script, voice(0.9992), grid));
+  });
 });
 
 test("duplicate script ids and invalid source timings fail before scheduling", () => {

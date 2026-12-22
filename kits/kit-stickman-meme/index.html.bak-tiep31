@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1080" />
+    <title>Lương về rồi</title>
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <link rel="stylesheet" href="fonts.css" />
+    <link rel="stylesheet" href="stickman-meme.css" />
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="8" data-width="1080" data-height="1080">
+      <div id="sm-bg"><div class="paper"></div><div class="vignette"></div></div>
+      <div id="sm-stage"></div>
+      <div id="sm-text"></div>
+      <audio id="mix" src="assets/audio/mix.m4a" data-start="0" data-duration="8" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>/*TIMING:BEGIN*/window.TIMING={"duration":8,"fps":30,"language":"vi","aspect":{"width":1080,"height":1080,"safe":{"top":80,"right":70,"bottom":80,"left":70},"captions":{"maxWords":4,"maxChars":24,"bottom":40,"width":900,"fontSize":40}},"beat0":0,"beatLen":0.652174,"kick":[],"drops":[],"outroBeat":0,"scenes":{},"captions":[],"sfx":[],"env":[]};/*TIMING:END*/</script>
+    <script>/*BRAND:BEGIN*/window.BRAND={"name":"SoKinL AI","slug":"stickman-meme","signature":"SoKinL AI","signatureAt":0,"tagline":"","hudLabel":"","outroLine":"","url":"","logo":"","logoOnLight":"","logoMark":"","colors":{"primary":"#e5482f","secondary":"#f7f3ea","accent":"#2b2b2b"}};/*BRAND:END*/</script>
+    <script>/*STORYBOARD:BEGIN*/window.STORYBOARD={"meta":{"loop":8,"fps":30,"twist":"tiền bay ra rồi bị hút ngược vào ví","note":"Mẫu cho kit stickman-meme: người que tự vẽ, một twist, không lời"},"scenes":[{"id":"sm-loop","type":"sm-loop","kicker":"","title":"","note":""}],"text":{"value":"LƯƠNG VỀ RỒI","at":0.3},"cues":[{"t":0,"act":"idle"},{"t":1.15,"act":"open"},{"t":1.95,"act":"out"},{"t":4.5,"act":"twist"},{"t":5.7,"act":"back"},{"t":6.9,"act":"reset"}],"notes":[{"id":1,"to":[330,300],"rot":-20},{"id":2,"to":[700,260],"rot":16},{"id":3,"to":[250,470],"rot":28},{"id":4,"to":[790,450],"rot":-12},{"id":5,"to":[520,210],"rot":6}]};/*STORYBOARD:END*/</script>
+    <script src="scenes/stickman-meme-scenes.js"></script>
+    <script>
+      const tl = window.StickmanMemeScenes.build(window.TIMING, window.STORYBOARD, window.BRAND);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

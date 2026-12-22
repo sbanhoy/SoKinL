@@ -1,0 +1,31 @@
+{
+ "duration": 8,
+ "fps": 30,
+ "language": "vi",
+ "aspect": {
+  "width": 1080,
+  "height": 1080,
+  "safe": {
+   "top": 80,
+   "right": 70,
+   "bottom": 80,
+   "left": 70
+  },
+  "captions": {
+   "maxWords": 4,
+   "maxChars": 24,
+   "bottom": 40,
+   "width": 900,
+   "fontSize": 40
+  }
+ },
+ "beat0": 0,
+ "beatLen": 0.652174,
+ "kick": [],
+ "drops": [],
+ "outroBeat": 0,
+ "scenes": {},
+ "captions": [],
+ "sfx": [],
+ "env": []
+}

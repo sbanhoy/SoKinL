@@ -37,6 +37,7 @@ Write the narration for `script.json.audience` (one concrete outsider); the rule
 ## Hard rules
 1. **Check every correction and IPA in a real dictionary** (Cambridge / Oxford Learner's; search results are fine when the site
    blocks bots). Use standard IPA with the stress mark ˈ. Never teach a rule you have not verified; name the dictionary in `outro.credit`.
+   Studio lessons credit Wiktionary for the IPA only: their corrections are unverified until the gate A reviewer checks them.
 2. English on screen must be spelled exactly and end with its punctuation. No hyphens/capitals for stress.
    **In `vo`, wrap every English word or sentence in braces**, single words too: "{Agree} là động từ. Hãy nói:
    {I agree with you.}" — braces are read by a native English voice (Kokoro, local) and spliced in; the Vietnamese voice

@@ -1,0 +1,246 @@
+/* kit-niche-explainer — nền sáng ấm, một màu nhấn cam, mascot ốc sên + widget số.
+   Mọi trạng thái đổi bằng GSAP. CSS chỉ giữ hình và chữ. */
+
+:root {
+  --ne-bg: var(--paper, #f6efe6);
+  --ne-ink: var(--ink, #1d2329);
+  --ne-dim: rgb(var(--ink-rgb, 29 35 41) / 0.62);
+  --ne-accent: var(--accent, #ff8a3d);
+  --ne-deep: rgb(var(--ink-rgb, 29 35 41) / 1);
+  --ne-card: var(--surface, #fffdf9);
+  --ne-line: rgb(var(--ink-rgb, 29 35 41) / 0.12);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: var(--ne-bg);
+}
+
+#root {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: var(--ne-bg);
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  color: var(--ne-ink);
+}
+
+/* ---------- nền ---------- */
+#ne-bg { position: absolute; inset: 0; }
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+  opacity: 0.55;
+}
+
+.b1 {
+  width: 780px;
+  height: 780px;
+  left: -220px;
+  top: -180px;
+  background: radial-gradient(circle, rgba(255, 170, 92, 0.55) 0%, rgba(255, 170, 92, 0) 68%);
+}
+
+.b2 {
+  width: 900px;
+  height: 900px;
+  right: -280px;
+  bottom: -240px;
+  background: radial-gradient(circle, rgba(94, 227, 194, 0.35) 0%, rgba(94, 227, 194, 0) 70%);
+}
+
+.grain {
+  position: absolute;
+  inset: -80px;
+  background-image: linear-gradient(to right, rgba(29, 35, 41, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  will-change: transform;
+}
+
+/* ---------- đầu trang ---------- */
+#ne-head { position: absolute; left: 70px; top: 140px; width: 940px; height: 420px; }
+
+.ne-head-block { position: absolute; left: 0; top: 0; width: 940px; }
+
+.ne-kicker {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgb(var(--accent-rgb, 255 138 61) / 0.16);
+  border: 2px solid rgb(var(--accent-rgb, 255 138 61) / 0.5);
+  font-weight: 800;
+  font-size: 26px;
+  letter-spacing: 3px;
+  color: var(--ne-deep);
+  margin-bottom: 22px;
+}
+
+.ne-title {
+  font-family: "Baloo 2", "Be Vietnam Pro", sans-serif;
+  font-weight: 800;
+  font-size: 86px;
+  line-height: 1.04;
+  color: var(--ne-ink);
+}
+
+.ne-note {
+  margin-top: 20px;
+  font-weight: 600;
+  font-size: 36px;
+  color: var(--ne-ink);
+}
+
+/* ---------- sân khấu widget ---------- */
+#ne-stage {
+  position: absolute;
+  left: 70px;
+  top: 590px;
+  width: 940px;
+  height: 400px;
+}
+
+.ne-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 940px;
+  padding: 24px 30px;
+  background: var(--ne-card);
+  border: 2px solid var(--ne-line);
+  border-radius: 22px;
+  box-shadow: 0 18px 40px rgba(29, 35, 41, 0.08);
+  opacity: 0;
+}
+
+.ne-card .label {
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1.4;
+  letter-spacing: 3px;
+  color: var(--ne-deep);
+  margin-bottom: 14px;
+}
+
+.ne-card .value {
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 800;
+  font-size: 104px;
+  line-height: 1.16;
+  color: var(--ne-ink);
+  margin-top: 14px;
+  padding-top: 6px;
+}
+
+.ne-card .unit { font-size: 42px; color: var(--ne-dim); margin-left: 10px; }
+.ne-card .sub { font-size: 30px; font-weight: 600; line-height: 1.35; color: var(--ne-dim); margin-top: 22px; }
+
+/* thanh so sánh */
+.ne-bars { display: grid; gap: 16px; margin-top: 16px; }
+
+.ne-barrow { display: grid; grid-template-columns: 150px 1fr 96px; align-items: center; gap: 14px; }
+
+.ne-barrow .nm { font-weight: 700; font-size: 30px; color: var(--ne-dim); }
+.ne-barrow.best .nm { color: var(--ne-deep); }
+.ne-barrow .tt { font-weight: 800; font-size: 32px; text-align: right; color: var(--ne-ink); }
+
+.ne-track { display: flex; gap: 8px; height: 52px; }
+
+.ne-seg {
+  height: 100%;
+  border-radius: 10px;
+  background: rgb(var(--ink-rgb, 29 35 41) / 0.16);
+  flex: 1;
+}
+
+.ne-barrow.best .ne-seg { background: rgba(255, 138, 61, 0.85); }
+
+/* đồng hồ */
+.ne-clock { display: flex; align-items: center; gap: 30px; }
+
+.ne-clock svg { width: 190px; height: 190px; }
+.ne-clock .t { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 92px; }
+
+/* ---------- mascot ---------- */
+#ne-mascot {
+  position: absolute;
+  left: 40px;
+  top: 1000px;
+  width: 340px;
+  height: 340px;
+}
+
+#ne-mascot svg { width: 340px; height: 340px; overflow: visible; }
+
+#ne-bubble {
+  position: absolute;
+  left: 360px;
+  top: 1010px;
+  max-width: 420px;
+  padding: 16px 22px;
+  background: var(--surface, #ffffff);
+  border: 2px solid var(--ne-line);
+  border-radius: 18px;
+  font-weight: 700;
+  font-size: 30px;
+  color: var(--ne-ink);
+  opacity: 0;
+}
+
+/* ---------- hud ---------- */
+#ne-brand {
+  position: absolute;
+  right: 70px;
+  top: 70px;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: 3px;
+  color: #6e767c;
+}
+
+#ne-progress {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1080px;
+  height: 6px;
+  background: rgb(var(--ink-rgb, 29 35 41) / 0.08);
+}
+
+#ne-progress-fill { width: 0%; height: 100%; background: var(--ne-accent); }
+
+/* ---------- phụ đề ---------- */
+#ne-captions {
+  position: absolute;
+  left: 0;
+  bottom: var(--cap-bottom, 360px);
+  width: 1080px;
+  height: 220px;
+  pointer-events: none;
+}
+
+.cap { position: absolute; left: 0; width: 1080px; display: flex; justify-content: center; opacity: 0; }
+
+.cap-box {
+  max-width: var(--cap-width, 920px);
+  padding: 14px 26px;
+  border-radius: 16px;
+  background: var(--ne-card, #1a2126);
+  font-weight: 700;
+  font-size: var(--cap-size, 48px);
+  line-height: 1.25;
+  color: #ffffff;
+  text-align: center;
+}
+
+.cw { color: rgb(var(--ink-rgb, 29 35 41) / 0.62); }
+.cw[data-s="on"] { color: var(--ne-ink, #1d2329); }
+.cw[data-s="done"] { color: rgb(var(--ink-rgb, 29 35 41) / 0.92); }

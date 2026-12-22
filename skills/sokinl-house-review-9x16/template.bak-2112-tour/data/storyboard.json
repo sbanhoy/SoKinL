@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "headline": "Sunview Town Gò Dưa"
+  },
+  "scenes": {
+    "hook": {
+      "kicker": "REVIEW CHUNG CƯ · TP. THỦ ĐỨC",
+      "lines": [
+        "SUNVIEW",
+        "GÒ DƯA"
+      ],
+      "sub": "1.603 căn · 4 block · đã bàn giao",
+      "pill": "2,4 TỶ / 2PN",
+      "footLeft": "REVIEW BĐS · 11/2026",
+      "footRight": "NGUỒN: BATDONGSAN"
+    },
+    "map": {
+      "origin": "Sunview Town",
+      "kicker": "TỪ SUNVIEW TOWN · THEO ĐƯỜNG BỘ",
+      "line1": "SUNVIEW TOWN",
+      "line2": "GÒ DƯA · THỦ ĐỨC",
+      "hudLabel": "",
+      "hudNote": "THỦ ĐỨC"
+    },
+    "stats": {
+      "title": "CON SỐ CẦN BIẾT",
+      "items": [
+        {
+          "value": "1.603",
+          "unit": "căn",
+          "label": "tổng số căn hộ · 4 block"
+        },
+        {
+          "value": "18",
+          "unit": "tầng",
+          "label": "chiều cao mỗi block"
+        },
+        {
+          "value": "46–101",
+          "unit": "m²",
+          "label": "diện tích mỗi căn hộ"
+        },
+        {
+          "value": "146.991",
+          "unit": "m²",
+          "label": "tổng diện tích sàn xây dựng"
+        }
+      ],
+      "foot": "Chủ đầu tư Tập đoàn Đất Xanh · sổ hồng lâu dài"
+    },
+    "chips": {
+      "title": "NỘI KHU CÓ GÌ",
+      "items": [
+        "Hồ bơi",
+        "Gym",
+        "Sân tennis",
+        "Công viên nội khu",
+        "Siêu thị",
+        "Đường dạo ven sông",
+        "Spa",
+        "Cà phê"
+      ],
+      "sub": "Danh mục tiện ích theo công bố của chủ đầu tư trên trang dự án."
+    },
+    "price": {
+      "title": "GIÁ THAM KHẢO · 11/2026",
+      "big": {
+        "value": "40 – 45,3",
+        "unit": "triệu/m²"
+      },
+      "rows": [
+        {
+          "label": "2PN · 57 m²",
+          "value": "2,43 tỷ"
+        },
+        {
+          "label": "2PN · 69 m²",
+          "value": "2,95 tỷ"
+        },
+        {
+          "label": "Cho thuê 2PN",
+          "value": "7 tr/tháng"
+        }
+      ],
+      "note": "Tỷ suất thuê thô <span>≈ 3,5%/năm</span> — tính trên giá 2,43 tỷ và tiền thuê 7 triệu/tháng."
+    },
+    "outro": {
+      "title": "TÓM LẠI",
+      "lines": [
+        "Sát chợ đầu mối Thủ Đức, 2 km tới ngã tư Thủ Đức.",
+        "Dự án đã bàn giao, pháp lý sổ hồng lâu dài.",
+        "Giá 40–45 tr/m², thuê 2PN khoảng 7 tr/tháng."
+      ],
+      "cta": "LƯU LẠI ĐỂ XEM LẠI",
+      "credit": "Số liệu: batdongsan.com.vn, thuviennhadat.vn (truy cập 01/11/2026). Video tham khảo, không phải báo giá chào bán."
+    }
+  },
+  "sources": [
+    "Điền nguồn từng số liệu (URL + ngày truy cập).",
+    "Khoảng cách/phút: OSRM router.project-osrm.org; toạ độ từ OpenStreetMap/Photon — file map-spokes.json do geo.mjs sinh ra."
+  ]
+}

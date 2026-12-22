@@ -1,9 +1,21 @@
 {
-  "duration": 14,
+  "duration": 28.02,
   "fps": 30,
-  "tempo": 1.0,
-  "kick": [[12, 28]],
-  "drops": [12],
-  "anchors": { "s02-agent": { "scene": { "beat": 12 } } },
+  "kick": [
+    [
+      12,
+      28
+    ]
+  ],
+  "drops": [
+    12
+  ],
+  "anchors": {
+    "s02-agent": {
+      "scene": {
+        "beat": 12
+      }
+    }
+  },
   "outroBed": null
 }

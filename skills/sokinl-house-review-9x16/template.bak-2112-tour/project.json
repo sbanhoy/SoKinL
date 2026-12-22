@@ -1,0 +1,39 @@
+{
+  "id": "review",
+  "duration": 32,
+  "fps": 30,
+  "audio": "assets/audio.m4a",
+  "posterAt": 1.2,
+  "sources": [
+    "Điền nguồn từng số liệu (URL + ngày truy cập).",
+    "Khoảng cách/phút: OSRM router.project-osrm.org; toạ độ từ OpenStreetMap/Photon — file map-spokes.json do geo.mjs sinh ra."
+  ],
+  "mapSpokes": "map-spokes.json",
+  "timing": {
+    "hook": [
+      0,
+      3.6
+    ],
+    "map": [
+      3.6,
+      18.4
+    ],
+    "stats": [
+      18.4,
+      22.6
+    ],
+    "chips": [
+      22.6,
+      26.2
+    ],
+    "price": [
+      26.2,
+      29.3
+    ],
+    "outro": [
+      29.3,
+      32
+    ]
+  },
+  "contentFile": "data/storyboard.json"
+}

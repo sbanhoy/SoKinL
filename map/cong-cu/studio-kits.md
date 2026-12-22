@@ -1,6 +1,6 @@
 ---
 loai: cong-cu
-cap_nhat: 2026-12-08
+cap_nhat: 2026-12-22
 nguon: $WS/AGENTS.md §14 (bản đầy đủ trước 28/11); $WS/sokinl-core/core.json, sokinl-core/README.md, kien-truc/HANDOFF.md (PC) mục 3.8, sokinl-ai/docs/GSAP-CONTRACT.md, tools/gsap-gate/README.md
 chu_so_huu: chi-huy
 ---
@@ -35,6 +35,16 @@ Studio = công cụ NỘI BỘ dựng video bằng kit HyperFrames (HTML + GSAP 
 - Hợp đồng GSAP: `$WS/sokinl-ai/docs/GSAP-CONTRACT.md` (lộ trình: `GSAP-GATE-ROADMAP.md`).
 - Cổng tĩnh: `node tools/gsap-gate/check.mjs --path <dir|file>` (có `README.md`, `baseline.json`, `self-test.mjs`).
 - Lỗi auto-build hay gặp: `build-timeline.mjs`, `render-and-verify.mjs`, `align-voiceover.mjs`. Lõi v2 chuẩn hoá các họ này.
+
+## Máy dựng hình: seek2mp4, dự phòng HyperFrames (22/12/2026, anh Long duyệt 21/12)
+- `scripts/render-and-verify.mjs` của kit, skill và lõi `sokinl-core/pipeline` gọi `$WS/tools/seek2mp4/engine.mjs`: kit chỉ có GSAP thì dựng bằng seek2mp4 0.2.9 (ghim, có vá), còn lại dùng HyperFrames.
+- Tự về HyperFrames khi: có `<video>` hoặc clip, CSS @keyframes / WAAPI / Lottie, chấm halftone (kit comic), thiếu khổ, chưa cài/vá, seek2mp4 lỗi hoặc sai số khung. Ép tay: `SOKINL_RENDER_ENGINE=hyperframes`.
+- Kit 3D (WebGL: app-teardown, mascot-3d) chỉ chạy 1 luồng: chia 2 luồng thì luồng sau phải vẽ lại 3D từ giây 0, có lúc quá 30 s và kẹt («segment reset stalled»). `engine.mjs` tự nhận biết, có test.
+- Xem máy đã dùng: dòng `engine:` trong log job, hoặc `engine` trong `data/render-report.json`.
+- Vẫn HyperFrames: kids-story, comic, farm có clip; product-promo, profile-intro (skill đóng băng ngoài workspace); dự án tạo trước 22/12. Kit Remotion không đổi.
+- Cài lại: `bash tools/seek2mp4/cai.sh`. Test: `npm test` trong `tools/seek2mp4`. Thêm kit: `node tools/seek2mp4/ap-dung.mjs` (thêm `--ghi`), rồi so hình `node tools/seek2mp4/so-sanh.mjs --out=<dir> <kit>...` (khung thấp nhất ≥ 0,97).
+- `hyperframes lint` và `check` vẫn chạy trước mỗi lần dựng, không tắt.
+- Sổ lõi: `tools/core/make-manifest.mjs` hỏng từ trước (skill nguồn `agentvid-*` đã đổi tên), mục `render-and-verify` trong `MANIFEST.json` cập nhật riêng. `check-core` đỏ sẵn 7 lỗi cùng gốc.
 
 ## Quy trình bật v2 cho một kit
 1. Golden khớp: `node tools/core/golden.mjs --project <dir> --kit <id>` (exit 0 khớp).

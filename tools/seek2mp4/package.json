@@ -1,0 +1,12 @@
+{
+  "name": "sokinl-seek2mp4",
+  "private": true,
+  "description": "Máy dựng seek2mp4 dùng chung cho kit SoKinL (ghim bản, có vá khung 0)",
+  "type": "module",
+  "scripts": {
+    "test": "node --test va.test.mjs engine.test.mjs ap-dung.test.mjs"
+  },
+  "dependencies": {
+    "seek2mp4": "0.2.9"
+  }
+}

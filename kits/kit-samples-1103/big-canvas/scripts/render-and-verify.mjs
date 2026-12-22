@@ -8,6 +8,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, renameSync, rmSync } from "node:fs";
 import { freemem } from "node:os";
 import { join, relative } from "node:path";
+import { pathToFileURL } from "node:url";
 import { providerEnv } from "./lib/load-api-keys.mjs";
 import { interiorBlackIntervals } from "./lib/cli-validation.mjs";
 import { loadTimeline } from "./lib/timeline-config.mjs";
@@ -47,12 +48,27 @@ const hf = (...a) => {
 };
 const ffErr = (a) => spawnSync("ffmpeg", ["-hide_banner", "-nostats", ...a], { encoding: "utf8" }).stderr;
 
+// Shared render-engine picker of the SoKinL workspace: seek2mp4 when the kit is GSAP-only, HyperFrames otherwise or on any
+// failure. A project copied outside the workspace does not find it and renders with HyperFrames.
+const findPicker = (dir) => {
+  const file = join(dir, "tools/seek2mp4/engine.mjs");
+  if (existsSync(file)) return file;
+  return join(dir, "..") === dir ? "" : findPicker(join(dir, ".."));
+};
+let engine; // which engine drew the frames; stays undefined with --verify-only
+
 if (!args.has("--verify-only")) {
   hf("lint");
   if (!args.has("--skip-check")) hf("check");
   const lowMem = args.has("--low-memory") || freemem() < 3 * 1024 ** 3;
   if (lowMem) console.log(`low-memory render: ${Math.round(freemem() / 1024 ** 2)} MB free`);
-  hf("render", "-q", "high", "-f", String(fps), "--strict", ...(lowMem ? ["--low-memory-mode"] : []), "-o", out);
+  const hfRender = () => hf("render", "-q", "high", "-f", String(fps), "--strict", ...(lowMem ? ["--low-memory-mode"] : []), "-o", out);
+  const picker = findPicker(root);
+  if (picker) engine = (await import(pathToFileURL(picker).href)).renderVideo({ root, out, fps, lowMemory: lowMem, hyperframes: hfRender });
+  else {
+    hfRender();
+    engine = "hyperframes";
+  }
   const tmp = out.replace(/\.mp4$/, ".remux.mp4");
   execFileSync("ffmpeg", ["-v", "error", "-y", "-i", out, "-i", join(root, "assets/audio/mix.m4a"), "-map", "0:v:0", "-map", "1:a:0", "-c", "copy", "-movflags", "+faststart", tmp]);
   renameSync(tmp, out);
@@ -82,7 +98,7 @@ const checks = {
   blackFrames: [blacks, blacks.length === 0],
 };
 const failed = Object.entries(checks).filter(([, [, ok]]) => !ok).map(([k]) => k);
-writeJson(root, "data/render-report.json", { video: relative(root, out).replaceAll("\\", "/"), checks, failed });
+writeJson(root, "data/render-report.json", { video: relative(root, out).replaceAll("\\", "/"), engine, checks, failed });
 for (const [k, [val, ok]] of Object.entries(checks)) console.log(`${ok ? "ok  " : "FAIL"} ${k.padEnd(12)} ${JSON.stringify(val)}`);
 
 if (failed.length) {

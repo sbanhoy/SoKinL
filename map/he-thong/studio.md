@@ -1,6 +1,6 @@
 ---
 loai: he-thong
-cap_nhat: 2026-11-25
+cap_nhat: 2026-12-22
 nguon: $WS/tools/studio-ci/README.md và đầu ci.sh, release.sh, rollback.sh; đọc sokinl-ai/data/site.json và /api/health, /api/queue trên Mac 25/11; BAN_DO/20_van-hanh-su-co.md
 chu_so_huu: Claude PC; lên live (release) cần anh duyệt
 ---
@@ -50,6 +50,10 @@ curl -s http://127.0.0.1:4317/api/queue
 - Đo 25/11: ngân sách `heavy` 2, `light` 3; không job nào chạy; `freememMB` 5926; `diskFreeMB` 32436.
 - Trần `SOKINL_QUEUE_MAX=40`, mỗi client 3. Trả 429 `queue_full` là hàng đầy, chờ.
 - Job lưu ở `.studio/jobs/<id>.log`. Lock chết `hyperframes.lock`, `.generate-voiceover.lock`: SRE tự gỡ.
+
+## Máy dựng hình
+- Từ 22/12/2026 job dựng tự chọn seek2mp4 hoặc HyperFrames, không cần restart. Log job có dòng `engine: ...`. Luật chọn, cách cài và cách ép về HyperFrames: [[studio-kits]].
+- Electron của seek2mp4 nằm trong `tools/seek2mp4/node_modules` (không vào git). Mất thư mục này thì Studio vẫn dựng bằng HyperFrames, chỉ chậm hơn.
 
 ## Sức khoẻ và nghiệm thu
 ```bash

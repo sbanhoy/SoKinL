@@ -1,18 +1,19 @@
 {
  "version": "1",
- "generatedAt": "2026-11-25T12:36:40.687Z",
+ "generatedAt": "2026-12-22T05:06:18.048Z",
  "files": [
   {
    "name": "render-and-verify.mjs",
    "role": "family",
    "baseSha": "094ae6b6189946a4519bd895999727ca00d820a8507c653c4e37530a4cc05e36",
-   "sha": "8e21c0912e5bfac075a01739ce367d17f9f88bae5d66ffeecded9771d9e32b2e",
+   "sha": "a8ff885bbe220213b898e85009c4ef843dbfd7a72b0618571f64c1f2c0fb897f",
    "baseLfSha": "51779f88e6ed16bbe30f176a46e2c04ae3ba1b113b6671d1b55a1ab96765e12f",
-   "lines": 104,
+   "lines": 120,
    "merged": [
-    "4181c3c5"
+    "4181c3c5",
+    "seek2mp4-20261222"
    ],
-   "mergeNotes": "Gộp bugfix đường dẫn tương đối trong data/render-report.json từ 4181c3c5 (big-canvas): project chép sang máy khác vẫn đọc được. Không lấy aca1ec60 (engine Remotion khác hợp đồng).",
+   "mergeNotes": "Gộp bugfix đường dẫn tương đối trong data/render-report.json từ 4181c3c5 (big-canvas): project chép sang máy khác vẫn đọc được. Không lấy aca1ec60 (engine Remotion khác hợp đồng). 22/12/2026 (anh Long duyệt 21/12): chọn máy dựng qua tools/seek2mp4/engine.mjs, seek2mp4 khi kit chỉ GSAP, còn lại hoặc lỗi thì HyperFrames; report ghi thêm engine.",
    "from": "/Users/luongthanhvanlong/.claude/skills/agentvid-motion-farm-market-9x16",
    "basePath": "scripts/render-and-verify.mjs",
    "targets": [

@@ -86,6 +86,9 @@ Số đo (10 khung giữa cảnh): đáy nội dung **10/10 khung = y1424**; đ�
 | `styles/layout-crt.css` | `.oc-chip`, `.oc-ans`, `.oc-bul div` không cân dòng ("CHUYỂN ĐỘNG, VFX" → dòng cuối "VFX") | thêm `text-wrap: balance` |
 | `roles.json` | không có role HUD | thêm `hud: ["#hud", "#hud .hud-name", "#hud .hud-rec"]` |
 
+22/12/2026: `.oc-wordmark`, `.oc-url`, `.oc-ep` bỏ toạ độ cứng, xếp chồng trong tấm nền cảnh kết của kit (tên thương hiệu hai dòng từng
+đè lên địa chỉ). Hai bản CSS phải khớp nhau ở ba lớp này: `node --test tools/core/option-compare-canh-ket.test.mjs`.
+
 Số đo (9 khung giữa cảnh): đỉnh nội dung **440** ở mọi khung (≤ 440); đáy nội dung ≥ y1400 **8/9** (outro
 không có phần tử nội dung), giá trị 1403–1432; caption top 1480; chồng lấn HUD **0 px²** (trước: "1 CÁCH",
 số thẻ 01–04 và chữ REC chồng nhau); dòng cuối 1 chữ: **1 → 0**.

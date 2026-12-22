@@ -178,11 +178,13 @@
    "name": "schedule-voice-lines.mjs",
    "role": "family",
    "baseSha": "deb03a0d4c67c953a7b250930ee7229110a372c1ffaccd6d121bb518274e013f",
-   "sha": "deb03a0d4c67c953a7b250930ee7229110a372c1ffaccd6d121bb518274e013f",
+   "sha": "f59eb7baa789bcb9a9acffbfa413f6ce22c034bf799a308d6f5c7e7a8872f780",
    "baseLfSha": "deb03a0d4c67c953a7b250930ee7229110a372c1ffaccd6d121bb518274e013f",
-   "lines": 93,
-   "merged": [],
-   "mergeNotes": "Giữ nguyên bản chuẩn; chỉ chuẩn hoá CRLF→LF.",
+   "lines": 104,
+   "merged": [
+    "giong-chong-20261222"
+   ],
+   "mergeNotes": "22/12/2026 (anh Long: «xử lý ngay»): lời mới dài hơn giọng mẫu thì mốc cảnh cũ đè lên giọng cảnh trước; nay dời cảnh ra sau giọng cảnh trước và bỏ neo câu. Gộp hai bản vá riêng của english-listening và travel-spot. Bản gốc để so là kit-kinetic-type (kit đó không gọi scheduler) nên bản chép ở đó giữ nguyên.",
    "from": "/Users/luongthanhvanlong/VScode/Content Creater/kits/kit-kinetic-type",
    "basePath": "scripts/lib/schedule-voice-lines.mjs",
    "targets": [

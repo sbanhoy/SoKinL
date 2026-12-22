@@ -43,7 +43,12 @@ export async function checkPublicEditor() {
   }
 }
 
-export async function checkProcessTunnel() {
+export async function checkProcessTunnel(workspaceRoot = WORKSPACE_ROOT) {
+  // Studio công khai đã chuyển sang máy Oracle (22/12/2026): tunnel chạy ở đó, Mac không được bật lại.
+  // Xoá file đánh dấu để quay về kiểm tunnel trên Mac.
+  if (fs.existsSync(path.join(workspaceRoot, ".agents/state/studio-tren-vm"))) {
+    return { id: "process_tunnel", label: "Cloudflare Named Tunnel", status: "pass", detail: "Tunnel chạy trên SoKinL-VMW; không kiểm trên Mac" };
+  }
   try {
     const stdout = execSync("pgrep -fl 'cloudflared.*sokinl-ai' || true", { encoding: "utf8", timeout: 3000 }).trim();
     if (stdout.length > 0) {

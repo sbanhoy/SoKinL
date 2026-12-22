@@ -274,3 +274,20 @@ test("không tools thì không gửi tools/tool_choice, toolCalls rỗng", async
     await teardown(server);
   }
 });
+
+test("reasoning: truyền thì gửi reasoning_effort, không truyền thì không gửi, sai giá trị thì chặn", async () => {
+  setup();
+  const { server, seen, base } = await stub([reply()]);
+  process.env.CMD_BASE_URL = base;
+  const messages = [{ role: "user", content: "hỏi" }];
+  try {
+    await chat({ caller: "test-reasoning", messages, reasoning: "off" });
+    await chat({ caller: "test-reasoning", messages });
+    assert.equal(seen[0].body.reasoning_effort, "off");
+    assert.equal("reasoning_effort" in seen[1].body, false);
+    await assert.rejects(chat({ caller: "test-reasoning", messages, reasoning: "none" }), /reasoning/);
+    assert.equal(seen.length, 2);
+  } finally {
+    await teardown(server);
+  }
+});

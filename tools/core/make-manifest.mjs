@@ -31,6 +31,7 @@ const MERGES = {
   "inject-timing.mjs": { ids: ["ced0e855"], notes: "Gộp inject FLOW_ART/FLOW_PLAN/KIT_TEMPLATE_FILE từ ced0e855 (kids-story) thành tham số tuỳ chọn flow; không truyền flow thì index.html không đổi." },
   "project-io.mjs": { ids: ["bc4b85bf"], notes: "Gộp bugfix spokenText nhận string và trả \"\" khi thiếu say/text từ bc4b85bf (food-recipe), tránh crash khi line không phải object." },
   "resolve-sfx-cues.mjs": { ids: ["fc204fed"], notes: "Gộp fallback khoan dung từ fc204fed (kids-story) thành cờ --lenient / {lenient}; mặc định vẫn throw để không giấu lỗi data." },
+  "schedule-voice-lines.mjs": { ids: ["giong-chong-20261222"], notes: "22/12/2026 (anh Long: «xử lý ngay»): lời mới dài hơn giọng mẫu thì mốc cảnh cũ đè lên giọng cảnh trước; nay dời cảnh ra sau giọng cảnh trước và bỏ neo câu. Gộp hai bản vá riêng của english-listening và travel-spot. Bản gốc để so là kit-kinetic-type (kit đó không gọi scheduler) nên bản chép ở đó giữ nguyên." },
   "tts-engines.mjs": { ids: ["0d5a171e"], notes: "Gộp engine macsay (macOS say, offline) + mkdir vo/ trước khi ghi từ 0d5a171e (english-listening); không phá engine cũ." },
   "align-voiceover.mjs": { ids: ["p11-no-words-20261124"], notes: "P11 (53e18f7, phiên Claude Mac 24/11): nghe 0 chữ nhưng audio có tiếng thì chia đều mốc câu + cảnh báo thay vì dừng; im lặng thật vẫn dừng (lib/no-words-policy.mjs)." },
 };

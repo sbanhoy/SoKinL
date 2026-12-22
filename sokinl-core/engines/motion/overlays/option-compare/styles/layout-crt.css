@@ -72,7 +72,7 @@
 .oc-term .mute { color: var(--mute); } .oc-term .ok { color: var(--accent); }
 .oc-scan { position: absolute; left: 0; right: 0; top: 0; height: 90px; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--accent) 35%, transparent) 90%, var(--accent) 100%); opacity: 0; }
 .oc-note { position: absolute; left: 80px; top: 1180px; width: 820px; text-align: center; font: 700 26px/1.2 var(--mono); color: var(--mute); }
-.oc-wordmark { position: absolute; left: 80px; top: 760px; width: 820px; text-align: center; font: 900 128px/1 var(--display); text-transform: uppercase; }
-.oc-url { position: absolute; left: 80px; top: 930px; width: 820px; text-align: center; font: 700 36px/1 var(--mono); color: var(--accent); }
-.oc-ep { position: absolute; left: 80px; top: 1010px; width: 820px; text-align: center; font: 700 28px/1.3 var(--mono); color: var(--mute); }
+.oc-wordmark { text-align: center; font: 900 128px/1 var(--display); text-transform: uppercase; }
+.oc-url { text-align: center; font: 700 36px/1 var(--mono); color: var(--accent); }
+.oc-ep { text-align: center; font: 700 28px/1.3 var(--mono); color: var(--mute); }
 

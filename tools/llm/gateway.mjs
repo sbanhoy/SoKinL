@@ -12,6 +12,8 @@
 // API: chat({ caller, messages, tools, json, maxTokens, timeoutMs, temperature, attempts, model })
 //   `tools` (mảng tool OpenAI) có thì gửi kèm `tool_choice:"auto"` và trả `toolCalls`.
 //   Không có thì gửi y như trước, `toolCalls` là mảng rỗng.
+//   `reasoning` ("off"|"low"|"medium"|"high"|"xhigh"|"max") gửi thành `reasoning_effort`; không truyền
+//   thì không gửi. Đo 22/12/2026, prompt kit tech 80 s: "off" ~60 s, "low" 196 s; `thinking:disabled` bị bỏ qua.
 // CLI: node tools/llm/gateway.mjs --caller <tên> --system "..." --user "..." [--json]
 
 import { appendFileSync, mkdirSync, readFileSync } from "node:fs";
@@ -29,6 +31,7 @@ const DEFAULT_MAX_TOKENS = 8000;
 const DEFAULT_TIMEOUT_MS = 60000;
 const RETRY_DELAY_MS = 400;
 const MIN_ATTEMPT_MS = 250;
+const REASONING_LEVELS = new Set(["off", "low", "medium", "high", "xhigh", "max"]);
 
 function numOrNull(value) {
   if (value === null || value === undefined || value === "") return null;
@@ -118,9 +121,10 @@ function normalizeToolCalls(raw) {
   return out;
 }
 
-async function attemptOnce({ base, key, messages, json, maxTokens, temperature, tools, signal }) {
+async function attemptOnce({ base, key, messages, json, maxTokens, temperature, tools, reasoning, signal }) {
   const body = { model: MODEL, temperature, max_tokens: maxTokens, messages };
   if (json) body.response_format = { type: "json_object" };
+  if (reasoning) body.reasoning_effort = reasoning;
   if (Array.isArray(tools) && tools.length) {
     body.tools = tools;
     body.tool_choice = "auto";
@@ -176,9 +180,13 @@ export async function chat({
   temperature = 0.2,
   attempts = 3,
   model,
+  reasoning,
 } = {}) {
   if (model !== undefined && model !== null && model !== MODEL) {
     throw new Error(`gateway: chỉ dùng ${MODEL}, nhận ${String(model)}`);
+  }
+  if (reasoning !== undefined && !REASONING_LEVELS.has(reasoning)) {
+    throw new Error(`gateway: reasoning không hợp lệ: ${String(reasoning)}`);
   }
   const who = String(caller || "").trim();
   if (!who) throw new Error("gateway: thiếu caller");
@@ -240,6 +248,7 @@ export async function chat({
         maxTokens: sendMaxTokens,
         temperature: sendTemperature,
         tools,
+        reasoning,
         signal: controller.signal,
       });
     } finally {

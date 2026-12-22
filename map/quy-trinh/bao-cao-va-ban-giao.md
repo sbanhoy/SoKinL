@@ -1,6 +1,6 @@
 ---
 loai: quy-trinh
-cap_nhat: 2026-12-08
+cap_nhat: 2026-12-21
 nguon: $WS/AGENTS.md §0, §10, §13.2; $WS/.agents/result.schema.json; $WS/.agents/PROTOCOL.md §3, §6; $WS/.agents/WORKER.md; ghi chú 28/11: chuyển luật auto-archive house-review từ AGENTS.local.md trước khi dọn
 chu_so_huu: claude-team-pc
 ---
@@ -69,6 +69,7 @@ Báo "xong" chỉ được tính khi **đã mở trình duyệt bấm thử như
 - Tên bản giao `<id>.vN-<nhãn>.mp4`; bản không hậu tố là bản mới nhất. Lưới an toàn `history/<id>__<timestamp>.mp4` là chốt chặn cuối, không thay cho đặt tên.
 - Báo cáo phải nói rõ bản nào là bản giao, bản nào là mốc so sánh, khác nhau ở đâu. A/B lệch cặp phiên bản thì phải nói thẳng.
 - `tools/house-review/build.mjs` tự chép bản cũ sang `<out>/history/<id>__YYYYMMDD-HHMMSS.mp4` trước khi encode. Lệnh và tham số: `tools/house-review/README.md`.
+- Kit Review nhà từ 21/12/2026 chạy engine tour `tools/house-review/tour/scripts/tour.mjs` (footage → dừng hình → nhãn): `render` không ghi đè, bản mới đặt `--ban vN`. `build.mjs` cũ chỉ còn cho bản đồ/số liệu kiểu cũ.
 - Engine khác (kit SoKinL, Remotion, ffmpeg tay) chưa tự archive thì `cp` tay trước khi chạy.
 
 ## Sổ và chi phí

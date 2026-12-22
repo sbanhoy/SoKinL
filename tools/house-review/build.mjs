@@ -42,7 +42,61 @@ else if (arg("style")) log(`Style palette: CẢNH BÁO --style ${arg("style")} k
 else log("Style palette: không có — dùng màu mặc định của template");
 
 const FPS = CFG.fps || 30;
-const DURATION = CFG.duration || 32;
+let DURATION = CFG.duration || 32;
+
+/* ---------- 0b. nội dung từ data/storyboard.json (lượt tiếp31 21/12/2026) ----------
+ * Chữ hiển thị nằm ở <project>/data/storyboard.json → { scenes:{hook,map,stats,chips,price,outro}, sources:[] }
+ * (bộ điền chữ Studio board-fill ghi file này). Có thì thắng project.json.scenes theo từng cảnh; không có thì
+ * dùng project.json như cũ. Cảnh nào rỗng chữ hoặc { "skip": true } thì bỏ, mốc giờ tự chia lại. */
+const SB_PATH = path.join(ROOT, "data", "storyboard.json");
+if (existsSync(SB_PATH)) {
+  const sb = JSON.parse(readFileSync(SB_PATH, "utf8"));
+  if (sb && sb.scenes && typeof sb.scenes === "object" && !Array.isArray(sb.scenes)) {
+    CFG.scenes = Object.assign({}, CFG.scenes || {}, sb.scenes);
+  }
+  if (Array.isArray(sb && sb.sources) && sb.sources.length) CFG.sources = sb.sources;
+  log("nội dung: data/storyboard.json");
+}
+// Video dài bằng audio (-shortest): khai duration dài hơn audio thì cảnh cuối bị cắt mất → lấy theo audio.
+{
+  const a = arg("audio") || CFG.audio;
+  const p = a ? path.resolve(ROOT, a) : null;
+  if (p && existsSync(p)) {
+    try {
+      const d = +execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]).toString().trim();
+      if (Number.isFinite(d) && d > 1 && d < DURATION - 0.05) { log(`duration ${DURATION}s > audio ${d.toFixed(2)}s → dùng ${d.toFixed(2)}s`); DURATION = d; }
+    } catch {}
+  }
+}
+const ORDER = ["hook", "map", "stats", "chips", "price", "outro"];
+const BASE_SEC = { hook: 3.6, map: 14.8, stats: 4.2, chips: 3.6, price: 3.1, outro: 2.7 };
+const hasText = (v) => typeof v === "string" ? v.trim() !== "" : typeof v === "number" ? true
+  : Array.isArray(v) ? v.some(hasText) : (v && typeof v === "object") ? Object.entries(v).some(([k, x]) => k !== "skip" && hasText(x)) : false;
+const sceneOn = (k) => k === "map" ? !!(CFG.map && CFG.map.spokes && CFG.map.spokes.length)
+  : !!(CFG.scenes && CFG.scenes[k] && CFG.scenes[k].skip !== true && hasText(CFG.scenes[k]));
+function planTiming() {
+  const on = ORDER.filter(sceneOn);
+  const g = CFG.timing;
+  let T = {};
+  if (g && ORDER.every((k) => Array.isArray(g[k]) === on.includes(k))) {
+    const end = Math.max(...on.map((k) => g[k][1]));
+    const f = Math.abs(end - DURATION) > 0.3 ? DURATION / end : 1;
+    on.forEach((k) => { T[k] = [+(g[k][0] * f).toFixed(2), +(g[k][1] * f).toFixed(2)]; });
+    if (f !== 1) log(`timing co theo ${DURATION.toFixed(2)}s (×${f.toFixed(3)})`);
+  } else {
+    // Hook giữ nhịp ngắn (≤ 4,5 s) dù bỏ cảnh; phần thời gian còn lại chia theo tỷ lệ cảnh mẫu.
+    const sum = on.reduce((s, k) => s + BASE_SEC[k], 0) || 1;
+    const hookSec = on.includes("hook") ? Math.min(4.5, BASE_SEC.hook * DURATION / sum) : 0;
+    const rest = on.filter((k) => k !== "hook"), sumRest = rest.reduce((s, k) => s + BASE_SEC[k], 0) || 1;
+    let c = 0;
+    on.forEach((k) => { const d = k === "hook" ? hookSec : BASE_SEC[k] * (DURATION - hookSec) / sumRest; T[k] = [+c.toFixed(2), +(c + d).toFixed(2)]; c += d; });
+    log("timing tự chia:", on.map((k) => `${k} ${T[k][0]}–${T[k][1]}`).join(" · "));
+  }
+  ORDER.filter((k) => !on.includes(k)).forEach((k) => { T[k] = [DURATION + 5, DURATION + 6]; });
+  CFG.timing = T;
+  CFG.duration = DURATION;
+  if (!on.includes("map")) delete CFG.map;
+}
 
 /* ---------- khổ ra: CFG.width × CFG.height (mặc định 720×1280) ----------
  * `template.html` vẽ trên khung thiết kế cố định 720×1280 CSS px (px tuyệt đối), nên không
@@ -80,7 +134,16 @@ function writePage() {
     CFG.map = Object.assign({}, CFG.map || {}, JSON.parse(readFileSync(sp, "utf8")));
     // Tinh chỉnh camera khai trong project.json (mapCam) — đổi số ở đây, không phải sửa template
     if (CFG.mapCam) CFG.map.cam = Object.assign({}, CFG.mapCam, CFG.map.cam || {});
+    // Bản đồ cũ của mẫu (template copy sang project mới) không khớp tên điểm trong storyboard → bỏ cảnh map,
+    // không chiếu tuyến của dự án khác. Muốn có map: sửa map.json rồi chạy geo.mjs, đặt scenes.map.origin trùng origin.label.
+    const want = String(((CFG.scenes || {}).map || {}).origin || "").trim().toLowerCase();
+    const got = String((CFG.map.origin || {}).label || "").trim().toLowerCase();
+    if (want && got && want !== got) {
+      log(`bản đồ: map-spokes.json là "${CFG.map.origin.label}" ≠ scenes.map.origin "${CFG.scenes.map.origin}" → bỏ cảnh map`);
+      delete CFG.map;
+    }
   }
+  planTiming();
   writeFileSync(path.join(WORK, "cfg.js"), "window.__CFG=" + JSON.stringify(CFG) + ";");
   let tpl = readFileSync(path.join(HERE, "template.html"), "utf8")
     .replace('<link rel="stylesheet" href="manrope.css">',

@@ -1,0 +1,4 @@
+nhac.m4a	«calm-corporate», tự tổng hợp bằng video-lib/forge/music_forge.py (xưởng SoKinL), CC0
+sfx (engine tools/house-review/tour/public/sfx)	tự tổng hợp bằng video-lib/forge/sfx_forge.py, CC0
+footage.mp4	video tour của bạn (tải lên Studio → tự nhận từ assets/raw/, hoặc chép thẳng vào assets/footage.mp4)
+font	Instrument Serif VN, Be Vietnam Pro, JetBrains Mono: OFL (tools/house-review/tour/public/tap50/fonts)

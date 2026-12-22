@@ -1,130 +1,341 @@
 {
-  "id": "review",
-  "duration": 36,
-  "fps": 30,
-  "audio": "assets/audio.m4a",
-  "posterAt": 1.2,
-  "sources": [
-    "Điền nguồn từng số liệu (URL + ngày truy cập).",
-    "Khoảng cách/phút: OSRM router.project-osrm.org; toạ độ từ OpenStreetMap/Photon — file map-spokes.json do geo.mjs sinh ra."
-  ],
-  "scenes": {
-    "hook": {
-      "kicker": "REVIEW CHUNG CƯ · TP. THỦ ĐỨC",
-      "lines": [
-        "SUNVIEW",
-        "GÒ DƯA"
-      ],
-      "sub": "1.603 căn · 4 block · đã bàn giao",
-      "pill": "2,4 TỶ / 2PN",
-      "footLeft": "REVIEW BĐS · 11/2026",
-      "footRight": "NGUỒN: BATDONGSAN"
-    },
-    "stats": {
-      "title": "CON SỐ CẦN BIẾT",
-      "items": [
-        {
-          "value": "1.603",
-          "unit": "căn",
-          "label": "tổng số căn hộ · 4 block"
-        },
-        {
-          "value": "18",
-          "unit": "tầng",
-          "label": "chiều cao mỗi block"
-        },
-        {
-          "value": "46–101",
-          "unit": "m²",
-          "label": "diện tích mỗi căn hộ"
-        },
-        {
-          "value": "146.991",
-          "unit": "m²",
-          "label": "tổng diện tích sàn xây dựng"
-        }
-      ],
-      "foot": "Chủ đầu tư Tập đoàn Đất Xanh · sổ hồng lâu dài"
-    },
-    "chips": {
-      "title": "NỘI KHU CÓ GÌ",
-      "items": [
-        "Hồ bơi",
-        "Gym",
-        "Sân tennis",
-        "Công viên nội khu",
-        "Siêu thị",
-        "Đường dạo ven sông",
-        "Spa",
-        "Cà phê"
-      ],
-      "sub": "Danh mục tiện ích theo công bố của chủ đầu tư trên trang dự án."
-    },
-    "price": {
-      "title": "GIÁ THAM KHẢO · 11/2026",
-      "big": {
-        "value": "40 – 45,3",
-        "unit": "triệu/m²"
-      },
-      "rows": [
-        {
-          "label": "2PN · 57 m²",
-          "value": "2,43 tỷ"
-        },
-        {
-          "label": "2PN · 69 m²",
-          "value": "2,95 tỷ"
-        },
-        {
-          "label": "Cho thuê 2PN",
-          "value": "7 tr/tháng"
-        }
-      ],
-      "note": "Tỷ suất thuê thô <span>≈ 3,5%/năm</span> — tính trên giá 2,43 tỷ và tiền thuê 7 triệu/tháng."
-    },
-    "outro": {
-      "title": "TÓM LẠI",
-      "lines": [
-        "Sát chợ đầu mối Thủ Đức, 2 km tới ngã tư Thủ Đức.",
-        "Dự án đã bàn giao, pháp lý sổ hồng lâu dài.",
-        "Giá 40–45 tr/m², thuê 2PN khoảng 7 tr/tháng."
-      ],
-      "cta": "LƯU LẠI ĐỂ XEM LẠI",
-      "credit": "Số liệu: batdongsan.com.vn, thuviennhadat.vn (truy cập 01/11/2026). Video tham khảo, không phải báo giá chào bán."
-    },
-    "map": {
-      "kicker": "TỪ <TÊN DỰ ÁN> · THEO ĐƯỜNG BỘ",
-      "line1": "TÊN DỰ ÁN",
-      "line2": "KHU VỰC",
-      "hudLabel": "",
-      "hudNote": "KHU VỰC"
-    }
+ "id": "review",
+ "mau": true,
+ "footage": "footage.mp4",
+ "nhac": "nhac.m4a",
+ "nhacDb": -6,
+ "hook": {
+  "kicker": "Căn hộ 2PN · 2WC",
+  "ten": "Diamond Sky.",
+  "phu": "Vạn Phúc City"
+ },
+ "canh": [
+  {
+   "a": 1.5,
+   "play": 90,
+   "hold": 0
   },
-  "mapSpokes": "map-spokes.json",
-  "timing": {
-    "hook": [
-      0,
-      3.6
-    ],
-    "map": [
-      3.6,
-      19.6
-    ],
-    "stats": [
-      19.6,
-      24.3
-    ],
-    "chips": [
-      24.3,
-      28.2
-    ],
-    "price": [
-      28.2,
-      32.8
-    ],
-    "outro": [
-      32.8,
-      36
-    ]
+  {
+   "a": 9.6,
+   "play": 21,
+   "hold": 45,
+   "tieuDe": "Phòng khách.",
+   "whip": true,
+   "nhan": [
+    {
+     "so": 1,
+     "ten": "TV treo tường",
+     "vx": 200,
+     "vy": 800,
+     "x": 560,
+     "y": 640
+    },
+    {
+     "so": 2,
+     "ten": "Vách đá vân mây",
+     "vx": 330,
+     "vy": 1050,
+     "x": 560,
+     "y": 1150
+    }
+   ]
+  },
+  {
+   "a": 12,
+   "play": 30,
+   "hold": 45,
+   "nhan": [
+    {
+     "so": 3,
+     "ten": "Đèn chùm pha lê",
+     "vx": 357,
+     "vy": 650,
+     "x": 560,
+     "y": 430
+    },
+    {
+     "so": 4,
+     "ten": "Bàn ăn mặt đá",
+     "vx": 337,
+     "vy": 1010,
+     "x": 520,
+     "y": 1180
+    }
+   ]
+  },
+  {
+   "a": 21,
+   "play": 45,
+   "hold": 45,
+   "tieuDe": "Bếp.",
+   "whip": true,
+   "nhan": [
+    {
+     "so": 1,
+     "ten": "Tủ lạnh 4 cánh",
+     "vx": 90,
+     "vy": 1000,
+     "x": 120,
+     "y": 1320
+    },
+    {
+     "so": 2,
+     "ten": "Đảo bếp bo tròn",
+     "vx": 800,
+     "vy": 1200,
+     "x": 560,
+     "y": 1520
+    }
+   ]
+  },
+  {
+   "a": 24.3,
+   "play": 36,
+   "hold": 66,
+   "day": 0,
+   "nhan": [
+    {
+     "so": 3,
+     "ten": "Hút mùi âm tủ Bosch",
+     "vx": 420,
+     "vy": 790,
+     "x": 420,
+     "y": 560
+    },
+    {
+     "so": 4,
+     "ten": "Bếp âm mặt kính",
+     "vx": 430,
+     "vy": 1150,
+     "x": 560,
+     "y": 1000
+    },
+    {
+     "so": 5,
+     "ten": "Lò âm tủ Bosch",
+     "vx": 760,
+     "vy": 1420,
+     "x": 560,
+     "y": 1300
+    }
+   ],
+   "kinh": {
+    "lx": 760,
+    "ly": 1560,
+    "tx": 513,
+    "ty": 1515,
+    "r": 140,
+    "phong": 2.4,
+    "tu": 26
+   }
+  },
+  {
+   "a": 27.2,
+   "play": 24,
+   "hold": 40,
+   "nhan": [
+    {
+     "so": 6,
+     "ten": "Chậu rửa inox âm bàn",
+     "vx": 612,
+     "vy": 1200,
+     "x": 400,
+     "y": 1450
+    },
+    {
+     "so": 7,
+     "ten": "Đèn LED hắt dưới tủ",
+     "vx": 200,
+     "vy": 845,
+     "x": 120,
+     "y": 620
+    }
+   ]
+  },
+  {
+   "a": 38.3,
+   "play": 66,
+   "hold": 45,
+   "tieuDe": "Phòng ngủ 1.",
+   "whip": true,
+   "nhan": [
+    {
+     "so": 1,
+     "ten": "Tủ áo cánh kính",
+     "vx": 330,
+     "vy": 700,
+     "x": 520,
+     "y": 1380
+    },
+    {
+     "so": 2,
+     "ten": "Đèn LED trong tủ",
+     "vx": 470,
+     "vy": 420,
+     "x": 600,
+     "y": 620
+    }
+   ]
+  },
+  {
+   "a": 44.5,
+   "play": 30,
+   "hold": 45,
+   "nhan": [
+    {
+     "so": 3,
+     "ten": "Gương LED",
+     "vx": 200,
+     "vy": 760,
+     "x": 440,
+     "y": 560
+    },
+    {
+     "so": 4,
+     "ten": "Bàn trang điểm",
+     "vx": 300,
+     "vy": 1270,
+     "x": 380,
+     "y": 1080
+    }
+   ]
+  },
+  {
+   "a": 55.5,
+   "play": 60,
+   "hold": 0,
+   "tieuDe": "Phòng master.",
+   "whip": true
+  },
+  {
+   "a": 69.2,
+   "play": 24,
+   "hold": 45,
+   "nhan": [
+    {
+     "so": 1,
+     "ten": "Tủ áo kính đèn LED",
+     "vx": 232,
+     "vy": 760,
+     "x": 90,
+     "y": 1250
+    },
+    {
+     "so": 2,
+     "ten": "Đèn chùm pha lê",
+     "vx": 460,
+     "vy": 160,
+     "x": 600,
+     "y": 420
+    }
+   ]
+  },
+  {
+   "a": 76.5,
+   "play": 45,
+   "hold": 45,
+   "tieuDe": "Phòng tắm.",
+   "whip": true,
+   "nhan": [
+    {
+     "so": 1,
+     "ten": "Lavabo âm bàn đá",
+     "vx": 180,
+     "vy": 1600,
+     "x": 100,
+     "y": 1350
+    },
+    {
+     "so": 2,
+     "ten": "Bồn cầu liền khối",
+     "vx": 760,
+     "vy": 1560,
+     "x": 620,
+     "y": 1190
+    },
+    {
+     "so": 3,
+     "ten": "Kệ kính, treo khăn",
+     "vx": 300,
+     "vy": 725,
+     "x": 440,
+     "y": 520
+    }
+   ]
+  },
+  {
+   "a": 80,
+   "play": 30,
+   "hold": 40,
+   "nhan": [
+    {
+     "so": 4,
+     "ten": "Bồn tắm nằm",
+     "vx": 820,
+     "vy": 1320,
+     "x": 560,
+     "y": 1060
+    },
+    {
+     "so": 5,
+     "ten": "Vách kính tắm",
+     "vx": 300,
+     "vy": 760,
+     "x": 360,
+     "y": 560
+    }
+   ]
+  },
+  {
+   "a": 87.6,
+   "play": 27,
+   "hold": 40,
+   "tieuDe": "WC 2.",
+   "whip": true,
+   "nhan": [
+    {
+     "so": 6,
+     "ten": "Sen cây đầu mưa",
+     "vx": 650,
+     "vy": 540,
+     "x": 600,
+     "y": 760
+    }
+   ]
+  },
+  {
+   "a": 97.5,
+   "play": 30,
+   "hold": 40,
+   "tieuDe": "Lối vào.",
+   "whip": true,
+   "nhan": [
+    {
+     "so": 1,
+     "ten": "Khoá điện tử",
+     "vx": 312,
+     "vy": 875,
+     "x": 460,
+     "y": 640
+    }
+   ]
   }
+ ],
+ "viTri": null,
+ "soLieu": null,
+ "ket": {
+  "kicker": "Căn hộ 2PN · 2WC · Vạn Phúc City",
+  "ten": "Diamond Sky.",
+  "ds": [
+   "Hút mùi + lò âm tủ Bosch",
+   "Tủ lạnh 4 cánh, đảo bếp",
+   "Đèn chùm pha lê",
+   "Tủ áo kính có đèn LED",
+   "Gương LED, bàn trang điểm",
+   "Bồn tắm nằm + sen cây",
+   "Khoá cửa điện tử"
+  ],
+  "cta": "Nhắn ngay để hẹn xem căn.",
+  "lienHe": null
+ }
 }

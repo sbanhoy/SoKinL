@@ -1,0 +1,21 @@
+{
+ "hook": {
+  "kicker": "Căn hộ 2PN · 2WC",
+  "ten": "Diamond Sky.",
+  "phu": "Vạn Phúc City"
+ },
+ "ket": {
+  "kicker": "Căn hộ 2PN · 2WC · Vạn Phúc City",
+  "ten": "Diamond Sky.",
+  "ds": [
+   "Hút mùi + lò âm tủ Bosch",
+   "Tủ lạnh 4 cánh, đảo bếp",
+   "Đèn chùm pha lê",
+   "Tủ áo kính có đèn LED",
+   "Gương LED, bàn trang điểm",
+   "Bồn tắm nằm + sen cây",
+   "Khoá cửa điện tử"
+  ],
+  "cta": "Nhắn ngay để hẹn xem căn."
+ }
+}

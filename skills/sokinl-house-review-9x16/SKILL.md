@@ -1,77 +1,85 @@
 ---
 name: sokinl-house-review-9x16
 description: >-
-  Kit video 9:16 dài 30-40 giây review một dự án hoặc căn nhà cụ thể: hook, bản đồ neon tuyến thật
-  kèm km/phút, số liệu, tiện ích, giá và tỷ suất. Bố cục báo chí (giấy kem, số lớn), đoạn bản đồ
-  dùng style tối của map-video. Chỉ nhạc nền, không voice, không caption SRT.
+  Kit «Review nhà» 9:16 (thay bản cũ 21/12/2026): từ footage tour căn hộ quay tay → video quảng cáo
+  ~40 s: chạy → DỪNG HÌNH ở thiết bị → nhãn đánh số chỉ đúng vật, tên phòng serif, kính lúp soi logo,
+  thẻ kết giấy kem (tick + CTA + SĐT). Hệ hiệu ứng tap50 (Remotion). Không voice, chỉ nhạc CC0 + SFX.
 when_to_use: >-
-  Dùng khi cần review chung cư hoặc nhà phố để bán, trả lời "có đáng mua không", hoặc so sánh
-  giá với vị trí và pháp lý.
+  Có clip tour nhà/căn hộ/showroom và cần «trình bày thiết bị, tiện nghi cho khách», «làm video quảng cáo căn».
+  Không có footage thì không dùng kit này.
 ---
-# sokinl-house-review-9x16 — Kit "Review nhà" (9:16, 30–40s)
+# sokinl-house-review-9x16: tour căn hộ, dừng hình + nhãn thiết bị
 
-Video review **một dự án/căn nhà cụ thể**: hook → **bản đồ neon tuyến thật (km/phút)** → số liệu →
-tiện ích → giá + tỷ suất. Bố cục báo chí (giấy kem, số lớn), đoạn bản đồ dùng style tối của map-video
-(học từ Reelcrew). Chỉ nhạc nền, không voice, không caption SRT.
-
-Dùng khi: review chung cư/nhà phố để bán, "có đáng mua không", so sánh giá–vị trí–pháp lý.
+Mẫu gốc: video Diamond Sky (Vạn Phúc City) anh Long duyệt 21/12/2026. Kit cũ (bản đồ neon + số liệu, anh chê xấu)
+sao lưu ở `SKILL.md.bak-2112-tour` + `template.bak-2112-tour/`; cái hay giữ lại: giấy kem báo chí, «mỗi số có nguồn + ngày»,
+«giá tham khảo + tháng», km/phút từ OSRM → thành **cảnh tuỳ chọn** cuối video, chỉ chiếu khi có nguồn.
 
 ## Engine
 
-`<WORKSPACE>/tools/house-review/build.mjs` — HTML composition → Chrome headless (CDP) chụp từng
-frame tất định → ffmpeg → QC. Font Manrope bản địa (lấy từ `tools/map-video/`), không cần mạng.
+`<WORKSPACE>/tools/house-review/tour/` (Remotion 4, composition `tour`, 1080×1920, 30 fps). Mọi nội dung ở `project.json`.
 
 ```bash
-node ../tools/house-review/geo.mjs --config map.json                                   # toạ độ + tuyến (OSRM)
-node ../tools/house-review/build.mjs --config project.json --out out                    # full
-node ../tools/house-review/build.mjs --config project.json --out out --from 0 --to 150 --no-encode  # dựng thử
-node ../tools/house-review/build.mjs --config project.json --out out --no-render --qc   # chỉ QC
+T="${SOKINL_WORKSPACE:-$(git rev-parse --show-toplevel)}/tools/house-review/tour/scripts"
+node $T/tour.mjs grid                                             # 1) qc/luoi-1fps-*.jpg: 1 khung/giây có nhãn giây → mốc từng phòng
+node $T/tour.mjs grid --at 9.6+21,24.3+36                          # 2) qc/dung-*.jpg: ảnh dừng có lưới toạ độ 200 px → vx,vy,x,y
+node $T/tour.mjs kiem   --config project.json                      # 3) kiểm luật (chạy tự động trước still/render)
+node $T/tour.mjs still  --config project.json --out out            # 4) ảnh tĩnh soát + out/still-luoi.jpg
+node $T/tour.mjs render --config project.json --out out --ban v1   # 5) MP4 + QC (khung, aac, LUFS −24…−12) + lưới 1 fps
 ```
 
-Ra: `out/<id>.mp4` (720×1280, 30fps) · `out/poster.jpg` · `out/qc.json` · `out/frames/`.
+Footage: `assets/footage.mp4`; chưa có thì tự lấy video mới nhất trong `assets/raw/` (chỗ Studio lưu file tải lên).
+Chữ hook + thẻ kết: `data/storyboard.json` (Studio điền theo đề) ghi đè `hook`/`ket` của project.json.
 
-## 6 cảnh (mốc giây mặc định, đổi qua `timing`)
+Ra: `out/<id>.v1.mp4`, `out/<id>.v1.qc.json`, `out/<id>.v1.luoi-*.jpg`. Không ghi đè bản cũ (đổi `--ban vN`).
+Lần đầu trên máy mới: `cd tools/house-review/tour && npm install`.
 
-| Cảnh | Giây (mặc định 36s) | Nội dung |
-|---|---|---|
-| hook | 0 – 3,6 | tên dự án + giá mồi + foot nguồn |
-| **map** | 3,6 – 19,6 | bản đồ tối, tuyến neon vẽ dần tới từng tiện ích, nhãn + km/phút |
-| stats | 19,6 – 24,3 | 4 con số quy mô |
-| chips | 24,3 – 28,2 | tiện ích nội khu |
-| price | 28,2 – 32,8 | giá/m², giá căn, tiền thuê, tỷ suất |
-| outro | 32,8 – hết | 3 dòng tóm + CTA + credit nguồn |
-
-## Bản đồ (map.json → map-spokes.json)
+## project.json
 
 ```jsonc
-{ "origin": { "label": "Sunview Town", "coord": [106.72739, 10.86546] },
-  "profile": "driving",
-  "stops": [ { "label": "Chợ đầu mối Thủ Đức", "coord": [106.72805, 10.86995] },
-             { "label": "Sân bay Tân Sơn Nhất", "q": "Sân bay quốc tế Tân Sơn Nhất" } ] }
+{ "id": "diamond-sky", "footage": "footage.mp4", "nhac": "nhac.m4a", "nhacDb": -6,
+  "hook": { "kicker": "Căn hộ 2PN · 2WC", "ten": "Diamond Sky.", "phu": "Vạn Phúc City" },
+  "canh": [
+    { "a": 1.5, "play": 90, "hold": 0 },                                   // cảnh 1 = nền của hook (không dừng)
+    { "a": 9.6, "play": 21, "hold": 45, "tieuDe": "Phòng khách.", "whip": true,
+      "nhan": [ { "so": 1, "ten": "TV treo tường", "vx": 200, "vy": 800, "x": 560, "y": 640 } ] },
+    { "a": 24.3, "play": 36, "hold": 66, "day": 0, "nhan": [ … ],
+      "kinh": { "lx": 760, "ly": 1560, "tx": 513, "ty": 1515, "r": 140, "phong": 2.4, "tu": 26 } }  // kính lúp soi logo
+  ],
+  "viTri": null,   // tuỳ chọn: { tieuDe, nguon: "OSRM …", ngay, diem: [{ ten, km, phut }] } (lấy từ ../geo.mjs)
+  "soLieu": null,  // tuỳ chọn: { tieuDe, dong: [{ nhan, giaTri, donVi, nguon, ngay, gia?, thang? }] }
+  "ket": { "kicker": "…", "ten": "Diamond Sky.", "ds": ["Hút mùi + lò âm tủ Bosch", …], "cta": "Nhắn ngay để hẹn xem căn.",
+           "lienHe": { "nhan": "Liên hệ anh Long", "so": "0933 522 175" } } }
 ```
 
-- `coord` thì dùng luôn; chỉ có `q` thì geocode bằng **Photon** (Nominatim bị chặn DNS trên máy này).
-- `geo.mjs` gọi **OSRM** lấy km + phút + hình tuyến thật → `map-spokes.json`; build đọc file này.
-- Project.json trỏ `"mapSpokes": "map-spokes.json"` và đặt tiêu đề ở `scenes.map`.
-- Nhãn chỉ hiện **1 điểm đang vẽ**, bám theo đầu tuyến, tự chừa lề theo bề ngang nhãn.
+- `a` = giây nguồn bắt đầu cảnh; chạy `play` khung rồi dừng `hold` khung. Khung dừng = `a + play/30` (đúng mốc `--at a+play`).
+- Pha dừng: đẩy vào 5 % quanh tâm các nhãn (`day`, 0 = đứng yên khi có kính lúp) + chớp kem 6 khung; nhãn vào sau 8 khung, so le 14.
+- Nhãn: `vx,vy` = chấm trên vật, `x,y` = đầu ô chữ (ô nằm dưới `y` nếu vật ở trên, ngược lại nằm trên). Ô tự kẹp lề phải.
 
-## Luật nội dung (bắt buộc)
+## Quy trình (theo thứ tự, không nhảy bước)
 
-1. **Mỗi số trên hình phải có nguồn + ngày truy cập** trong `sources` và ở credit cảnh kết.
-2. Giá luôn ghi **"giá tham khảo"** + tháng; không viết như báo giá chào bán.
-3. Tỷ suất thuê: tính `thuê×12 ÷ giá bán`, ghi rõ công thức ngay trên hình.
-4. Không bịa tiện ích/tiến độ; chỉ dùng cái chủ đầu tư hoặc sàn công bố.
-5. Ảnh (nếu dùng): chỉ ảnh có quyền; ảnh AI phải có dòng disclosure.
+1. **Đọc footage:** lưới 1 fps → ghi mốc từng phòng, chỗ máy đứng yên nhất để dừng. Footage dọc; ngang sẽ bị cắt giữa.
+2. **Brief 1 lần (≤ 3 câu, có mặc định):** tên + SĐT liên hệ, có giá/diện tích kèm nguồn không, xin clip gốc ≥ 1080p.
+3. **Dừng hình thay tracking:** mỗi lần dừng ≤ 3 nhãn, ≤ 3 s; 1–3 lần dừng mỗi phòng; tên phòng + `whip` ở lần dừng đầu của phòng.
+4. **Đặt nhãn bằng ảnh `--at`:** đọc toạ độ trên lưới, không đoán. Nhãn không đè vùng tên phòng (y < 330).
+5. **Sự thật:** chỉ ghi thứ NHÌN THẤY. Hãng chỉ khi phóng to đọc được chữ (crop ảnh dừng, lưu `qc/zoom-*.png`). Không ghi view,
+   giá, diện tích, «full nội thất», «cao cấp» khi không có nguồn. Cửa sổ xanh đều tăm tắp = nghi màn LED nhà mẫu.
+6. **Nhịp:** hook 3 s tên dự án → từng phòng → (tuỳ chọn: vị trí, số liệu) → thẻ kết. ~40 s. SFX ≤ 1/sự kiện.
+7. **Soát trước render:** `still` chụp ĐẦU cảnh +2 (chữ phải đang vào, chưa đủ), lúc dừng +8, CUỐI dừng, nửa đầu thẻ kết.
+8. **Render → soi lưới → giao.** Trong xưởng: render qua phiếu DSH, Gem chấm trước khi gửi anh.
+
+## Luật nội dung (giữ từ kit cũ, bắt buộc)
+
+1. Mỗi số trên hình có **nguồn + ngày** (`soLieu.dong[].nguon/ngay`), thiếu thì `kiem` chặn và cảnh không chiếu.
+2. Giá luôn ghi **«giá tham khảo»** + tháng (`gia: true` cần `nhan` chứa «tham khảo» + `thang`), không viết như báo giá chào bán.
+3. Km/phút lấy từ **OSRM** (`node ../geo.mjs --config map.json` → `map-spokes.json` → chép `km`, `minutes` vào `viTri.diem`),
+   không lấy số «chim bay» của bài báo (BV Hạnh Phúc: 1,4 km thẳng nhưng 5,9 km đường bộ).
+4. Không bịa tiện ích, tiến độ, pháp lý.
 
 ## Bài học kỹ thuật
 
-- **Km/phút phải từ OSRM**, không bê số "chim bay" của bài báo — chênh rất lớn (BV Hạnh Phúc: 1,4 km
-  thẳng nhưng 5,9 km đường bộ vì vướng sông).
-- Photon: `lang=vi` **không** được hỗ trợ (trả lỗi), bỏ tham số đó; phải lọc theo `properties.country`.
-- Geocode sai rất dễ lọt (Trường Tam Bình ra tận 6 km): luôn soát `coord` trong `map-spokes.json`
-  và kiểm tra km có hợp lý không trước khi render.
+- Chữ tap50 (`ChuTieuDe`, `ChuThan`) đọc `useCurrentFrame()` → mỗi cảnh một `<Sequence>` (Tour.tsx đã làm). Truyền khung cục bộ
+  bằng tay là lỗi v1: tiêu đề hiện sẵn, CTA hiện trước danh sách. Kiểm: ảnh `c*-dau` phải thấy chữ đang vào.
+- ffmpeg máy xưởng không có `drawtext` → chữ trên ảnh soát vẽ bằng PIL (`grid.py`).
+- Footage chỉ liên kết cứng vào `.tour-public/` lúc render (không chép 30 MB); `.tour-public/` có thể xoá.
 
-- Tiêu đề hook 2 dòng: dòng 2 phải nhỏ hơn + cách dòng ≥ 24px, nếu không **dấu huyền của chữ "Ò"
-  sẽ nằm lọt dưới đáy chữ dòng trên** và bị đọc thành dấu nặng (lỗi gặp thật 2026-11-01).
-- Nền giấy kem nén rất tốt → bitrate ~0,6 Mbps vẫn nét; đừng tăng CRF.
-- QC ngưỡng: duration ±0,2s · |LUFS + 14| ≤ 1,5 · không đoạn đen > 0,4s.
+**`"mau": true` trong project.json** = chưa đặt nhãn: engine tự chia cảnh đều, KHÔNG chiếu nhãn/tên phòng của mẫu lên footage khác. Đặt `canh[]` xong thì xoá dòng này để nhãn hiện.

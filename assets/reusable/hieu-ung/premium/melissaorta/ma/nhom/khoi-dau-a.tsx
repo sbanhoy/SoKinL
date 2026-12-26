@@ -44,7 +44,7 @@ const KDA_GROT8N = themVai("kdaGrot8N", { ho: "MoInterTight", net: 800, nghieng:
 const KDA_GROT2 = themVai("kdaGrot2", { ho: "MoInterTight", net: 200, gian: -0.075 });
 const KDA_GROT9 = themVai("kdaGrot9", { ho: "MoInterTight", net: 900, gian: -0.045 });
 const KDA_GROT9N = themVai("kdaGrot9N", { ho: "MoInterTight", net: 900, nghieng: true, gian: -0.045 });
-const KDA_SERIF4 = themVai("kdaSerif4", { ho: "MoNotoSerif", net: 400, nghieng: true, gian: -0.07 });
+const KDA_SERIF4 = themVai("kdaSerif4", { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.06 });
 
 type MiengKda = Mieng & { kdaTre?: number };
 const datTre = (n: Nhom, f: (m: Mieng) => number): Nhom => ({ ...n, mieng: n.mieng.map((m) => ({ ...m, kdaTre: f(m) } as Mieng)) });
@@ -259,15 +259,15 @@ const dungBaCum = (trai: string, tren: string, phai: string, hop: HopChu, mau: s
   };
   const taoPhai = (don: number): Nhom => {
     const n = linesPhai.length;
-    const roles: Array<{ vai: TenVai; co: number }> = n === 3 ? [{ vai: "popManh", co: 90 }, { vai: "popDam", co: 103 }, { vai: KDA_SERIF4, co: 78 }]
-      : n === 2 ? [{ vai: "popDam", co: 103 }, { vai: KDA_SERIF4, co: 78 }] : [{ vai: "popDam", co: 103 }];
+    const roles: Array<{ vai: TenVai; co: number }> = n === 3 ? [{ vai: "popManh", co: 90 }, { vai: "popDam", co: 103 }, { vai: KDA_SERIF4, co: 88 }]
+      : n === 2 ? [{ vai: "popDam", co: 103 }, { vai: KDA_SERIF4, co: 88 }] : [{ vai: "popDam", co: 103 }];
     const tons = n === 3 ? [mau, mau, mauSerif] : n === 2 ? [mau, mauSerif] : [mau];
     const coList = roles.map((r) => r.co * don);
     const ns = linesPhai.map((s, i) => chu(s, roles[i].vai, coList[i], VAO_PHAI(([70, 98, 80][i] ?? 80) * don), { ton: { mau: tons[i] }, bong: [3 * don, 3 * don, 6 * don, 0.3], lop: 4 + i }));
     const lui = n === 3 ? [34 * don, 0, 90 * don] : n === 2 ? [0, 90 * don] : [0];
-    return doc(ns.map((nn, i) => ({ n: nn, khe: 2, de: 0.12 * coList[i], buoc: (roles[i].vai === KDA_SERIF4 ? 0.83 : i === 1 ? 0.69 : 0.75) * coList[i], lui: lui[i] })), true);
+    return doc(ns.map((nn, i) => ({ n: nn, khe: 2, de: 0.12 * coList[i], buoc: (roles[i].vai === KDA_SERIF4 ? 0.735 : i === 1 ? 0.69 : 0.75) * coList[i], lui: lui[i] })), true);
   };
-  const taoTren = (don: number): Nhom => tachTheo(linesTren[0], KDA_SERIF4, 120 * don, (q) => ({ vao: VAO_TREN, tre: nd + q }), { ton: { mau: mauSerif }, bong: [3 * don, 3 * don, 6 * don, 0.3], lop: 9 });
+  const taoTren = (don: number): Nhom => tachTheo(linesTren[0], KDA_SERIF4, 136 * don, (q) => ({ vao: VAO_TREN, tre: nd + q }), { ton: { mau: mauSerif }, bong: [3 * don, 3 * don, 6 * don, 0.3], lop: 9 });
   const fitTrai = fit(taoTrai, 0.34 * hop.rong, (don) => 62 * don, "trái");
   const fitPhai = fit(taoPhai, 0.35 * hop.rong, (don) => 78 * don, "phải");
   const fitTren = fit(taoTren, 0.62 * hop.rong, (don) => 120 * don, "trên");

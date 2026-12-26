@@ -15,7 +15,7 @@ const CANH: CanhThu[] = [
     { dau: "Mẫu A|2 phòng", anh: [manh("t-san", 700, 0, 520), manh("t-troi", 560, 0, 100), manh("t-kinh", 600, 0, 60)] },
     { dau: "Mẫu B|3 phòng", anh: [manh("t-pho", 620, 0, 520), manh("t-ngoai", 700, 330, 0), manh("t-san", 620, 60, 60)] },
     { dau: "Mẫu C|4 phòng", anh: [manh("t-troi", 700, 40, 780), manh("t-tuong", 620, 0, 0), manh("t-pho", 560, 270, 0)] }]} /></> },
-  { ten: "product-page-parallax", nen: "t-pho", ve: (m) => <TrangSanPham {...m} moc={[0, 30]} mon={[{ chu: "Phòng khách|cửa kính lớn|đón nắng sáng", anh: manh("t-san", 1400, 0, 560), mau: "#F59A0A" }, { chu: "Ban công|nhìn ra|vườn cây", anh: manh("t-troi", 1300, 0, 1180), mau: "#EC0C08" }]} /> },
-  { ten: "brand-logo-caption", nen: "t-san", ve: () => null, veCa: (m, nen) => <><SanTrong nen={nen} /><CumLogo bd={m.bd} kt={m.bd + 28} logo={LOGO1} ten="Công viên|cây xanh" tam={[540, 1080]} coLogo={[330, 330]} rongTen={760} /><CumLogo bd={m.bd + 29} kt={m.kt} logo={LOGO2} ten="Trường học|đầu ngõ" tam={[540, 1080]} coLogo={[330, 330]} rongTen={760} /></> },
+  { ten: "product-page-parallax", nen: "t-pho", ve: (m) => <TrangSanPham {...m} moc={[0, 66]} mon={[{ chu: "Phòng khách|cửa kính lớn|đón nắng sáng", anh: manh("t-san", 1400, 0, 560), mau: "#F59A0A" }, { chu: "Ban công|nhìn ra|vườn cây", anh: manh("t-troi", 1300, 0, 1180), mau: "#EC0C08" }]} /> },
+  { ten: "brand-logo-caption", nen: "t-san", ve: () => null, veCa: (m, nen) => <><SanTrong nen={nen} /><CumLogo bd={m.bd} kt={m.bd + 31} logo={LOGO1} ten="Công viên|cây xanh" tam={[540, 1080]} coLogo={[330, 330]} rongTen={760} /><CumLogo bd={m.bd + 32} kt={m.kt} logo={LOGO2} ten="Trường học|đầu ngõ" tam={[540, 1080]} coLogo={[330, 330]} rongTen={760} /></> },
 ];
 registerRootThu(gocThu("the-ket-a", CANH, Object.keys(KIEU)));

@@ -9,7 +9,7 @@ const CANH: CanhThu[] = [
     veCa: (m, nen, nguoi) => (
       <>
         {nen}
-        <GiantSau lon="triệu" noi="đồng" chot="thẻ|giá." hopLon={{ x: 130, y: 60, rong: 855, cao: 465 }} hopChot={{ x: 120, y: 980, rong: 250, cao: 190 }} nguoi={nguoi} bd={m.bd} kt={m.kt} />
+        <GiantSau lon="trăm" noi="triệu" chot="thẻ|giá." hopLon={{ x: 60, y: 190, rong: 960, cao: 520 }} hopChot={{ x: 210, y: 1010, rong: 250, cao: 190 }} nguoi={nguoi} bd={m.bd} kt={m.kt} />
       </>
     ),
   },

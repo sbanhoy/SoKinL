@@ -149,7 +149,7 @@ export const SoMuiTen: React.FC<SoMuiTenProps> = ({ ten, so, sau, hop, bd, kt, m
   const ducS = sat(kn / 2) * (x.daCoSau ? (showNum ? 1 : 0) : fadeChu);
   const pArrow = sat((k - 11) / 10);
   const arrowP = 1 - Math.pow(1 - pArrow, 2.2);
-  const ducArrow = k < 11 ? 0 : sat(1 - Math.max(0, k - 52) / 7);
+  const ducArrow = k < 11 ? 0 : sat(1 - Math.max(0, k - Math.min(52, ktK ?? 52)) / 7);
   return (
     <>
       {kn >= 0 && ducS > 0 ? <Chu s={so} vai={DRB_BODONI} co={x.coS} x={x.sX} bas={x.sBas + yRise} mau={mau} duc={ducS} /> : null}

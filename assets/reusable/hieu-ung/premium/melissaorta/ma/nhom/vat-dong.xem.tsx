@@ -6,7 +6,7 @@ import { DoiDong, HaiLongTay, KIEU, KhoetSang, KinhLup, LaoGoc, TheSoc } from ".
 
 const CANH: CanhThu[] = [
   { ten: "corner-tumble-in", nen: "t-kinh", nguoi: "t-kinh-nguoi", truoc: true, ve: (m) => <LaoGoc {...m} cau="_bồn_ và|*vòi sen*" hop={{ x: 70, y: 760, rong: 480, cao: 360 }} /> },
-  { ten: "fixed-line-swap-letter-wave", nen: "t-san", nguoi: "t-san-nguoi", truoc: true, ve: (m) => <DoiDong {...m} tren="Đủ chỗ cho" duoi={["hai xe con", "ba xe hơi"]} moc={[8, 30]} hop={{ x: 140, y: 1180, rong: 800, cao: 300, can: "giua" }} /> },
+  { ten: "fixed-line-swap-letter-wave", nen: "t-san", nguoi: "t-san-nguoi", truoc: true, ve: (m) => <DoiDong {...m} tren="Đủ chỗ cho" duoi={["hai xe con", "ba xe hơi", "hay một xưởng"]} moc={[13, 35, 62]} hop={{ x: 140, y: 1180, rong: 800, cao: 300, can: "giua" }} /> },
   { ten: "cutout-dim-ground-type", nen: "t-san", nguoi: "t-san-nguoi", ve: (m) => <KhoetSang {...m} cau="Mặt sàn|*trống*" hop={{ x: 40, y: 1360, rong: 560, cao: 420 }} duong={{ d: "M-20 1665 C60 1685 180 1735 404 1781", rong: 30 }} /> },
   { ten: "number-plus-italic-label-flythrough", nen: "1-nen", ve: (m) => <><ChuMo bd={m.bd} kt={m.bd + 18} kieu="number-plus-italic-label-flythrough" cau="*4*|phòng ngủ" nen="sang" hop={{ x: 90, y: 420, rong: 440, cao: 420, can: "giua" }} /><ChuMo bd={m.bd + 28} kt={m.kt} kieu="number-plus-italic-label-flythrough" cau="*2*|phòng tắm" nen="sang" hop={{ x: 90, y: 420, rong: 440, cao: 420, can: "giua" }} /></> },
   { ten: "magnifier-word-swap", nen: "t-ngoai", nguoi: "t-ngoai-nguoi", truoc: true, ve: (m) => <KinhLup {...m} cau="Đây là" tu={["cơ hội", "kế hoạch"]} y={1130} moc={[12, 23]} roi={39} nen={<Img src={staticFile("melissaorta/nen/t-ngoai.jpg")} style={{ position: "absolute", width: 1080, height: 1920 }} />} /> },

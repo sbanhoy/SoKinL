@@ -24,11 +24,11 @@ export const CANH: Canh[] = [
 ];
 export const DAI_MAU = CANH.length * DAI_CANH;
 
-const MotCanh: React.FC<{ c: Canh; so: number }> = ({ c, so }) => {
+export const CanhMau: React.FC<{ c: Canh; so: number; kt?: number; nhan?: boolean }> = ({ c, so, kt = 60, nhan = true }) => {
   const f = useCurrentFrame();
   const day = 1 + 0.045 * interpolate(f, [0, DAI_CANH], [0, 1]);
   const lop: React.CSSProperties = { position: "absolute", inset: 0, width: 1080, height: 1920, transform: `scale(${day})`, transformOrigin: c.canh.goc };
-  const bd = 8; const kt = 60;
+  const bd = 8;
   const mo = interpolate(f, [bd - 4, bd + 10, kt, kt + 16], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ backgroundColor: "#111" }}>
@@ -36,9 +36,9 @@ const MotCanh: React.FC<{ c: Canh; so: number }> = ({ c, so }) => {
       {c.toi ? <AbsoluteFill style={{ background: `linear-gradient(180deg,rgba(32,34,30,${c.toi * mo}) 0 28%,rgba(32,34,30,${c.toi * 0.5 * mo}) 60%,rgba(32,34,30,0))` }} /> : null}
       {"cau" in c ? <ChuMo kieu={c.ten} cau={c.cau} hop={c.hop} nen={c.nen} luiDuoi={c.luiDuoi} bd={bd} kt={kt} /> : <ThanhKhoet trai={c.trai} phai={c.phai} x={48} y={250} rong={984} cao={150} gocPhai={0.35} bd={bd} kt={kt + 8} />}
       <Img src={staticFile(`melissaorta/nen/${c.canh.nguoi}`)} style={lop} />
-      <div style={{ position: "absolute", left: 48, bottom: 56, padding: "14px 24px", borderRadius: 14, background: "rgba(12,12,12,.72)", color: "#fff", font: "600 34px MoInterTight" }}>{so}. {c.ten}</div>
+      {nhan ? <div style={{ position: "absolute", left: 48, bottom: 56, padding: "14px 24px", borderRadius: 14, background: "rgba(12,12,12,.72)", color: "#fff", font: "600 34px MoInterTight" }}>{so}. {c.ten}</div> : null}
     </AbsoluteFill>
   );
 };
 
-export const MauMelissa: React.FC = () => <>{CANH.map((c, i) => <Sequence key={c.ten} from={i * DAI_CANH} durationInFrames={DAI_CANH}><MotCanh c={c} so={i + 1} /></Sequence>)}</>;
+export const MauMelissa: React.FC = () => <>{CANH.map((c, i) => <Sequence key={c.ten} from={i * DAI_CANH} durationInFrames={DAI_CANH}><CanhMau c={c} so={i + 1} /></Sequence>)}</>;

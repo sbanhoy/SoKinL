@@ -5,7 +5,7 @@ import { BatDen, ChuDiaSo, KIEU } from "./dao-mau";
 
 const CANH: CanhThu[] = [
   { ten: "difference-lockup-converge", nen: "t-san", toi: 0.35, ve: (m) => <ChuMo {...m} kieu="difference-lockup-converge" cau="_xây_|*Tổ ấm*|_ở_ Long An" hop={{ x: 90, y: 330, rong: 900, cao: 640, can: "giua" }} /> },
-  { ten: "difference-pastel-keyword", nen: "t-tuong", nguoi: "t-tuong-nguoi", ve: (m) => <ChuMo {...m} kieu="difference-pastel-keyword" cau="*Người mua*|mỗi ngày" hop={{ x: 60, y: 650, rong: 940, cao: 420 }} /> },
+  { ten: "difference-pastel-keyword", nen: "t-tuong", nguoi: "t-tuong-nguoi", ve: (m) => <ChuMo {...m} kieu="difference-pastel-keyword" cau="*Khách mua*|mỗi ngày" hop={{ x: 60, y: 650, rong: 940, cao: 420 }} /> },
   { ten: "difference-pastel-keyword-sans", nen: "t-kinh", nguoi: "t-kinh-nguoi", veCa: (m, nen, nguoi) => <>{nen}<ChuMo {...m} kieu="difference-pastel-keyword-sans" cau="Dù bạn đang|*Mua ở*" hop={{ x: 90, y: 560, rong: 900, cao: 400 }} />{nguoi}<ChuMo {...m} bd={m.bd + 8} kieu="difference-pastel-keyword-chanh" cau="hay *Đầu tư*" hop={{ x: 200, y: 1150, rong: 760, cao: 260 }} /></>, ve: () => null },
   { ten: "difference-pastel-keyword-hoa", nen: "t-pho", ve: () => null, veCa: (m) => <><OffthreadVideo muted src={staticFile("canh-melissa/pho.mp4")} startFrom={14} style={{ position: "absolute", inset: 0, width: 1080, height: 1920 }} /><ChuMo {...m} kieu="difference-pastel-keyword-hoa" cau="đang trong|*tầm ngắm*|của mọi người" hop={{ x: 290, y: 1100, rong: 740, cao: 330, can: "giua" }} /></> },
   { ten: "difference-pastel-keyword-bac-serif", nen: "t-pho", ve: (m) => <ChuMo {...m} kieu="difference-pastel-keyword-bac-serif" cau="Đừng vội|*Mua ngay*|lúc *Giá đỉnh*|_Thế này_" hop={{ x: 440, y: 1075, rong: 500, cao: 340 }} /> },

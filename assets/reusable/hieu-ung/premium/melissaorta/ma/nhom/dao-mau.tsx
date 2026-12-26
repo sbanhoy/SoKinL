@@ -21,8 +21,8 @@ const VAI_THEM = {
   daoHoa: { ho: "MoStix", net: 520, nghieng: true, gian: -0.02 }, // RADAR 108: nét ngang dày, không mảnh như Noto Display
   daoNghieng4: { ho: "MoInterTight", net: 400, nghieng: true, gian: 0 }, // «everyone's» 108
   daoTay: { ho: "MoLuxurious", net: 400, gian: -0.01, gianTu: 0.06 }, // «Price» 042
-  daoSerif6: { ho: "MoNotoSerif", net: 640, nghieng: true, gian: -0.03 },
-  daoSerifManh: { ho: "MoNotoSerif", net: 540, nghieng: true, gian: -0.05 },
+  daoSerif6: { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.02 },
+  daoSerifManh: { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.068 },
 } as const satisfies Record<string, Vai>;
 Object.assign(VAI, VAI_THEM);
 const vai = (t: keyof typeof VAI_THEM) => t as unknown as TenVai;
@@ -64,10 +64,10 @@ const RUC_NGOC: Mieng["ruc"] = { nhan: 1.6, san: "#4A7FB3" };
 const lockup: KieuMo["dung"] = (tho) => {
   const cau = canKhoa(tho);
   const ve = (d: Cum[]) => (d.every((c) => c.loai === "mem")
-    ? chu(loi(d), vai("daoSerifManh"), 158, HOI.tren, { ton: { dao: "#B0FFF5" }, lop: 9, bong: BONG_HOI, ruc: RUC_NGOC })
+    ? chu(loi(d), vai("daoSerifManh"), 178, HOI.tren, { ton: { dao: "#B0FFF5" }, lop: 9, bong: BONG_HOI, ruc: RUC_NGOC })
     : tron(d, (c) => {
       if (c.loai === "khoa") return chu(c.s, "grotDam", 200, HOI.khoa, { ton: { dao: "#FFFFB0" }, lop: 1, bong: BONG_HOI, ruc: RUC_VANG });
-      if (c.loai === "mem") return doi(chu(c.s, "serifNghieng", 214, HOI.canh, { ton: { dao: "#F4FFFB" }, lop: 8, bong: BONG_HOI, ruc: RUC_NGOC }), 0, -50);
+      if (c.loai === "mem") return doi(chu(c.s, "castoro", 240, HOI.canh, { ton: { dao: "#F4FFFB" }, lop: 8, bong: BONG_HOI, ruc: RUC_NGOC }), 0, -50);
       return chu(c.s, vai("daoNghieng5"), 200, HOI.duoi, { ton: { dao: "#B0FFF5" }, lop: 2, bong: BONG_HOI, ruc: RUC_NGOC });
     }, 20));
   const cac = cau.map(ve);
@@ -87,12 +87,12 @@ const TU_PHAI: Vao = { D: 51, r: 0.7, mo: 8, huong: "trai", nhoe: 0.25 };
 const LEN_CHAM: Vao = { D: 195, r: 0.86, mo: 17, huong: "len", nhoe: 0.04 };
 const TO_RA = [307, 320, 337, 366, 405, 454, 478, 491, 504, 508, 515, 520, 523, 526, 528, 530, 531, 532, 533]; // bề rộng RADAR từng khung
 const PHONG_TAI_CHO: Vao = { D: 0, r: 0.5, mo: 1, huong: "len", nhoe: 0, tuDo: (k) => { const i = Math.min(TO_RA.length - 1, k); const a = Math.floor(i); return { co: (TO_RA[a] + ((TO_RA[a + 1] ?? 533) - TO_RA[a]) * (i - a)) / 533 }; } };
-type Pastel = { to: TenVai; nho: TenVai; mau: readonly string[]; vao: Vao; hoa?: boolean; can: "trai" | "giua" | "phai"; chop?: boolean; /** cỡ từ nhỏ so với từ to */ tiLe: number; /** nền trắng gắt lật từ to ra tím, nâu: không cho tối hơn màu này */ san?: string };
+type Pastel = { to: TenVai; /** cỡ từ to, mặc định CO_PASTEL */ coTo?: number; nho: TenVai; mau: readonly string[]; vao: Vao; hoa?: boolean; can: "trai" | "giua" | "phai"; chop?: boolean; /** cỡ từ nhỏ so với từ to */ tiLe: number; /** nền trắng gắt lật từ to ra tím, nâu: không cho tối hơn màu này */ san?: string };
 const CO_PASTEL = 260;
 const pastel = (p: Pastel): KieuMo["dung"] => (tho) => {
   const cau = canKhoa(tho).map((d) => (p.hoa ? d.map((c) => (c.loai === "khoa" ? { ...c, s: c.s.toLocaleUpperCase("vi") } : c)) : d));
   const thuTu = cau.map((d, i) => (co_(d, "khoa") ? cau.slice(0, i).filter((x) => co_(x, "khoa")).length : -1));
-  const veTo = (c: Cum, i: number) => chu(c.s, p.to, CO_PASTEL, p.vao, { ton: { dao: p.mau[thuTu[i] % p.mau.length] }, lop: 9, chop: p.chop, ruc: p.san ? { nhan: 1, san: p.san } : undefined });
+  const veTo = (c: Cum, i: number) => chu(c.s, p.to, p.coTo ?? CO_PASTEL, p.vao, { ton: { dao: p.mau[thuTu[i] % p.mau.length] }, lop: 9, chop: p.chop, ruc: p.san ? { nhan: 1, san: p.san } : undefined });
   const rongTo = mepRong(cau.flatMap((d, i) => (co_(d, "khoa") ? [ngang(d.filter((c) => c.loai === "khoa").map((c) => veTo(c, i)), 40)] : [])));
   const nho = coNho(p.tiLe * CO_PASTEL, rongTo, cau.length * CO_PASTEL * 0.9);
   const veNho = (c: Cum) => (c.loai === "mem" ? chu(chuTay(c.s), "allura", 2 * nho, TU_PHAI, { lop: 10 }) : tungTu(c.s, p.nho, nho, TU_PHAI, { lop: 10 }));
@@ -230,7 +230,7 @@ export const KIEU: Record<string, KieuMo> = {
   },
   "difference-pastel-keyword": {
     nguon: "097 «Buyers / everyday», serif nghiêng xanh, sau đầu",
-    dung: pastel({ to: vai("daoSerif6"), nho: vai("daoThua"), mau: [PASTEL.lam, PASTEL.ket, PASTEL.chanh], vao: LEN_CHAM, can: "trai", chop: true, tiLe: 0.26 }), nhip: nhipPastel(13), chop: [1], ...GOC_PASTEL,
+    dung: pastel({ to: vai("daoSerif6"), coTo: 294, nho: vai("daoThua"), mau: [PASTEL.lam, PASTEL.ket, PASTEL.chanh], vao: LEN_CHAM, can: "trai", chop: true, tiLe: 0.26 }), nhip: nhipPastel(13), chop: [1], ...GOC_PASTEL,
   },
   "difference-pastel-keyword-sans": {
     nguon: "043 «Whether Your / Buying», «Or Investing»: gọi hai lần, một sau đầu, một trước ngực",
@@ -251,7 +251,7 @@ export const KIEU: Record<string, KieuMo> = {
   },
   "difference-type-behind-head": {
     nguon: "121 «wait»: một từ serif khổng lồ rơi nhẹ sau đầu, tắt cứng",
-    dung: motTuKhongLo(vai("daoSerif6"), "serifNghieng", 330, ROI_NHE), nhip: (_i, m) => (m.lop === 9 ? 0 : 6), ra: "cat", raLech: () => 0, bong: [0, 0, 0, 0],
+    dung: motTuKhongLo(vai("daoSerif6"), "castoro", 372, ROI_NHE), nhip: (_i, m) => (m.lop === 9 ? 0 : 6), ra: "cat", raLech: () => 0, bong: [0, 0, 0, 0],
   },
   "difference-type-behind-head-nay": {
     nguon: "046 «Press»: sans đậm nảy lò xo, đi cùng đĩa số <ChuDiaSo>",

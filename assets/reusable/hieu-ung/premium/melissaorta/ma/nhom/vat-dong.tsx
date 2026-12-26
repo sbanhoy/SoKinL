@@ -38,14 +38,14 @@ const VeChu: React.FC<VeChuProps> = ({ ms, x, y, bong, mat }) => (
 
 /** Hai dòng: grotesk trắng trên, serif nghiêng vàng chanh dưới, cùng tâm, dòng vàng thọc lên chân chữ trắng. */
 type CoCap = { vaiTren: TenVai; coTren: number; tonTren: string; coDuoi: number; tonDuoi: string; buoc: number };
-const CAP_DOI: CoCap = { vaiTren: "grotNghieng", coTren: 128, tonTren: "#EDEDEF", coDuoi: 124, tonDuoi: "#FBF52A", buoc: 0.56 };
-const CAP_TAY: CoCap = { vaiTren: V.tay, coTren: 70, tonTren: "#FFFFFF", coDuoi: 66, tonDuoi: "#F7FA1E", buoc: 0.45 };
+const CAP_DOI: CoCap = { vaiTren: "grotNghieng", coTren: 128, tonTren: "#EDEDEF", coDuoi: 140, tonDuoi: "#FBF52A", buoc: 0.56 };
+const CAP_TAY: CoCap = { vaiTren: V.tay, coTren: 70, tonTren: "#FFFFFF", coDuoi: 75, tonDuoi: "#F7FA1E", buoc: 0.45 };
 const SONG: Vao = { ...VAO.hien, tuDo: (k) => ({ y: 54 * Math.pow(0.865, k), duc: kep(0.14 + (0.86 * k) / 13), nhoeY: Math.max(0, 5 - 2 * k) }) };
 const LEN_TU: Vao = { ...VAO.hien, tuDo: (k) => ({ y: 50 * Math.pow(0.84, k), duc: kep(0.2 + 0.085 * k), nhoeY: Math.max(0, 6 - 2 * k) }) };
 const laVang = (cau: Cum[][], i: number) => (cau.some((d) => co_(d, "mem")) ? co_(cau[i], "mem") : cau.length > 1 && i === cau.length - 1);
 const dungCap = (c: CoCap, tachVang: boolean) => (cau: Cum[][]): Nhom => {
   const hang = cau.map((d, i) => laVang(cau, i)
-    ? tachVang ? tachKyTu(loi(d), "serifNghieng", c.coDuoi, SONG, { ton: { mau: c.tonDuoi }, lop: 5 }) : chu(loi(d), "serifNghieng", c.coDuoi, SONG, { ton: { mau: c.tonDuoi }, lop: 5 })
+    ? tachVang ? tachKyTu(loi(d), "castoro", c.coDuoi, SONG, { ton: { mau: c.tonDuoi }, lop: 5 }) : chu(loi(d), "castoro", c.coDuoi, SONG, { ton: { mau: c.tonDuoi }, lop: 5 })
     : ngang(tuTrong(loi(d)).map((t) => chu(t, c.vaiTren, c.coTren, LEN_TU, { ton: { mau: c.tonTren } })), 0.17 * c.coTren));
   const rong = Math.max(...hang.map(beNgangNhom));
   return doc(hang.map((n, i): HangXep => {

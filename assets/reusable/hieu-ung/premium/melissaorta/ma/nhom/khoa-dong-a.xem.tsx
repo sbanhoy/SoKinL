@@ -11,7 +11,7 @@ const ChaySang: React.FC<{ batDau: number }> = ({ batDau }) => {
   const f = useCurrentFrame();
   const len = f < batDau ? 0 : f < batDau + 3 ? (f - batDau + 1) / 3 : f < batDau + 8 ? 1 - (f - batDau - 2) / 6 : 0;
   if (len <= 0) return null;
-  return <AbsoluteFill style={{ background: "#fff", opacity: Math.min(1, len) * 0.94 }} />;
+  return <AbsoluteFill style={{ background: "#fff", opacity: Math.min(1, len) * 0.55 }} />;
 };
 
 const CANH: CanhThu[] = [

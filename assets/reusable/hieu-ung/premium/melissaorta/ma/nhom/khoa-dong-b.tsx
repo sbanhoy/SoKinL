@@ -103,7 +103,7 @@ const themedThree: KieuMo = {
 // chân cách 66 px (0,87), rồi dòng nguồn mảnh 100-200 cỡ ~74 cách chân 109 px (1,43); canh giữa x~535;
 // trắng #FFFFFF, bóng mềm toả quanh dòng đậm ~10-12 px đậm 0,35, dòng nguồn bóng rất nhẹ;
 // đứng yên tuyệt đối, bật/tắt đúng khung cắt, giữ 4,87 s qua nhiều nhát cắt cảnh; chân gốc y 1450/1516/1625.
-// Việt hoá: dòng nguồn dùng Poppins 300 thay 100-200 để dấu không mất; khoảng chân hở theo dấu (mục 11).
+// Việt hoá: dòng nguồn Poppins 200, đục 78% cho mảnh và mờ như gốc; khoảng chân hở theo dấu (mục 11).
 const dungTinh: KieuMo["dung"] = (cau) => {
   const CO_DAM = 86;
   const CO_NGUON = 72;
@@ -111,7 +111,7 @@ const dungTinh: KieuMo["dung"] = (cau) => {
     const laNguon = cau.length >= 3 && i === cau.length - 1;
     const s = loi(d);
     const n = laNguon
-      ? chu(s, "popManh", CO_NGUON, VAO.hien, { bong: [0, 1, 4, 0.16] })
+      ? chu(s, "popRatManh", CO_NGUON, VAO.hien, { ton: { mau: "rgba(255,255,255,.78)" }, bong: [0, 1, 4, 0.16] })
       : chu(s, "popDam7", CO_DAM, VAO.hien, { bong: [0, 2, 9, 0.35] });
     return { n, laNguon };
   });
@@ -235,7 +235,7 @@ const tightTwo: KieuMo = {
 
 export const KIEU: Record<string, KieuMo> = {
   "themed-three-font-stack": themedThree,
-  "still-quote-anchor": { ...stillQuote, gian: { popManh: -0.055 } },
+  "still-quote-anchor": { ...stillQuote, gian: { popRatManh: -0.055 } },
   "tight-two-line-caption": tightTwo,
 };
 themKieu(KIEU);

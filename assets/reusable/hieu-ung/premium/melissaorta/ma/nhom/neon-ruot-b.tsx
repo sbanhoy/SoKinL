@@ -104,7 +104,7 @@ const phuDeNeon: KieuMo = {
   dung: (cau) => {
     const to = laTo(cau); const co = 142;
     return doc(cau.map((d): HangXep => {
-      if (!to(d)) return { n: ngang(d.flatMap((c) => tuTrong(c.s).map((t) => (c.loai === "mem" ? chu(t, "serifNghieng", 92, TU_TREN, { lop: 1 }) : chu(t, "grotVua", 79, TU_TREN, { lop: 1 })))), 17), khe: 5, lui: 80 };
+      if (!to(d)) return { n: ngang(d.flatMap((c) => tuTrong(c.s).map((t) => (c.loai === "mem" ? chu(t, "castoro", 104, TU_TREN, { lop: 1 }) : chu(t, "grotVua", 79, TU_TREN, { lop: 1 })))), 17), khe: 5, lui: 80 };
       return { n: xepDong(tuTrong(loi(d)), GROT8, co, (t, j) => chu(t, GROT8, co, TU_TREN, { lop: 5, ton: d.flatMap((c) => tuTrong(c.s).map(() => c.loai))[j] === "khoa" ? { mau: VANG_PHU_DE } : "trang" })), khe: 4, de: 17, cat: 6, buoc: 0.6 * co, lui: 0 };
     }));
   },

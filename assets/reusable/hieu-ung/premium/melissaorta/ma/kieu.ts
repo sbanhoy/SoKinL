@@ -111,7 +111,7 @@ export const KIEU_MO: Record<string, KieuMo> = {
     gian: { grotVua: -0.04 }, // đo gốc 26/12: work/2026-12-24-chu-melissaorta/ma-89/gian-chu.tsv
     nguon: "103 «Homes priced / On hope / Instead of data»",
     dung: (cau) => {
-      const hang = cau.map((d) => ngang(d.flatMap((c) => (c.loai === "mem" ? [tachKyTu(c.s, "serifNghieng", 196, VAO.cuon, { ton: { mau: "#FBEA18" }, lop: 5 })]
+      const hang = cau.map((d) => ngang(d.flatMap((c) => (c.loai === "mem" ? [tachKyTu(c.s, "castoro", 222, VAO.cuon, { ton: { mau: "#FBEA18" }, lop: 5 })]
         : tuTrong(c.s).map((s) => chu(s, c.loai === "khoa" ? "grotNghieng" : "grotVua", 104, VAO.cuon, c.loai === "khoa" ? { lop: 9 } : {})))), 24));
       const rong = Math.max(...hang.map(beNgangNhom));
       return doc(hang.map((n, i): HangXep => {

@@ -131,7 +131,7 @@ export type MayLuiProps = { /** ba hoặc bốn dòng: các dòng nghiêng trắ
 /** Cỡ của chồng chữ theo máy lùi: đo từ LAND 821, 738, 674, 631, 530 px ở khung 18, 24, 30, 35, 56. */
 export const coMayLui = (k: number) => 1 + 1.8 * Math.exp(-Math.max(0, k) / 24.6);
 export const MayLui: React.FC<MayLuiProps> = ({ cau, tam, tiLe = 1, moc, bd, kt }) => {
-  const f = useCurrentFrame(); const { fps, width } = useVideoConfig(); const k = useK(bd);
+  const f = useCurrentFrame(); const { fps } = useVideoConfig(); const k = useK(bd);
   const dong = tachCau(cau); const n = dong.length; const giua = n - 2;
   const goc = cau.split("|").map((s) => s.trim());
   const vao = moc?.map((m) => (m * 30) / fps) ?? dong.map((_, i) => (i < giua ? i * 4 : i === giua ? giua * 4 - 1 : giua * 4 + 13));
@@ -148,9 +148,7 @@ export const MayLui: React.FC<MayLuiProps> = ({ cau, tam, tiLe = 1, moc, bd, kt 
           if (g >= 4) return null;
           const chuCuoi = <ChuMo kieu="camera-pullback-stack-cuoi" cau={goc[i]} hop={hop} dan={tron(tam[0], y, R)} bd={khung(vao[i])} />;
           if (g < 0) return <React.Fragment key={i}>{chuCuoi}</React.Fragment>;
-          // vỡ thành năm dải ngang lệch 10-20 px rồi tan trong bốn khung
-          const cao = 82 * R * tiLe; const dinh = y - 0.75 * cao;
-          return <React.Fragment key={i}>{[-14, 11, -20, 16, -10].map((lech, j) => <div key={j} style={{ position: "absolute", inset: 0, opacity: tra([0.92, 0.7, 0.4, 0.15], g), transform: `translateX(${(lech * (0.7 + 0.35 * g)).toFixed(1)}px)`, clipPath: `polygon(-100px ${dinh + (j ? j * 0.3 * cao : -200)}px,${width + 100}px ${dinh + (j ? j * 0.3 * cao : -200)}px,${width + 100}px ${dinh + (j < 4 ? (j + 1) * 0.3 * cao : 400)}px,-100px ${dinh + (j < 4 ? (j + 1) * 0.3 * cao : 400)}px)` }}>{chuCuoi}</div>)}</React.Fragment>;
+          return <div key={i} style={{ position: "absolute", inset: 0, opacity: tra([0.85, 0.6, 0.35, 0.12], g) }}>{chuCuoi}</div>; // gốc 040 mờ dần cả dòng trong bốn khung
         }
         const hang = i === giua ? 329 : 329 - 118 * (giua - i) + (giua - i > 1 ? 12 : 0);
         const x = tam[0] - (i ? tra(TRUOT, k - vao[i]) : 0);

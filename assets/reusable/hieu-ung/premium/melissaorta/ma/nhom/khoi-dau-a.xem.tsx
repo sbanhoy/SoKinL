@@ -3,8 +3,8 @@ import { type CanhThu, registerRootThu, gocThu } from "../khung-thu";
 import { BaCum, KIEU } from "./khoi-dau-a";
 
 const CANH: CanhThu[] = [
-  { ten: "brick-block-spring", nen: "b2-alone", ve: (m) => <ChuMo {...m} kieu="brick-block-spring" cau="Vậy là|bạn sẽ|mua một|căn này" hop={{ x: 60, y: 300, rong: 620, cao: 440 }} /> },
-  { ten: "scene-pinned-weight-drop", nen: "t-troi", nguoi: "t-troi-nguoi", ve: (m) => <ChuMo {...m} kieu="scene-pinned-weight-drop" cau="Khu|vui chơi|này" hop={{ x: 210, y: 280, rong: 700, cao: 410 }} /> },
+  { ten: "brick-block-spring", nen: "b2-alone", ve: (m) => <ChuMo {...m} kieu="brick-block-spring" cau="Thế là|mình sẽ|mua luôn|căn này" hop={{ x: 60, y: 300, rong: 620, cao: 440 }} /> },
+  { ten: "scene-pinned-weight-drop", nen: "t-troi", nguoi: "t-troi-nguoi", ve: (m) => <ChuMo {...m} kieu="scene-pinned-weight-drop" cau="Khu|mua sắm|này" hop={{ x: 210, y: 280, rong: 700, cao: 410 }} /> },
   { ten: "thin-heavy-letter-pop-swing", nen: "t-ngoai", nguoi: "t-ngoai-nguoi", toi: 0.15, ve: (m) => <ChuMo {...m} kieu="thin-heavy-letter-pop-swing" cau="Sao họ|cứ khen|mình vậy?" hop={{ x: 80, y: 120, rong: 450, cao: 430 }} /> },
   {
     ten: "three-clusters-around-head", nen: "t-ngoai", nguoi: "t-ngoai-nguoi", toi: 0.22,

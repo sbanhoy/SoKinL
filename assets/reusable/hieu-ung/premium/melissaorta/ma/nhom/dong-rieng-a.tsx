@@ -16,8 +16,8 @@ import { type Bong, type HangXep, type Mieng, type Nhom, type Ton, beNgangNhom, 
 const themVai = (ten: string, v: Vai) => { (VAI as Record<string, Vai>)[ten] = v; return ten as TenVai; };
 const GROT5 = themVai("drGrot5", { ho: "MoInterTight", net: 500, gian: -0.055 });
 const GROT7 = themVai("drGrot7", { ho: "MoInterTight", net: 700, gian: -0.055 });
-const SERIF_CS = themVai("drSerifCascade", { ho: "MoNotoSerif", net: 560, nghieng: true, gian: -0.06 });
-const SERIF_TYPE = themVai("drSerifType", { ho: "MoNotoSerif", net: 600, nghieng: true, gian: -0.07 });
+const SERIF_CS = themVai("drSerifCascade", { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.05 });
+const SERIF_TYPE = themVai("drSerifType", { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.073 });
 const POP8 = themVai("drPop8", { ho: "MoPoppins", net: 800, gian: -0.04 });
 
 const tra = (b: readonly number[], k: number) => {
@@ -216,7 +216,7 @@ const VAO_ROI_SERIF = {
 const serifCascade: KieuMo = {
   nguon: "102 «Contact Me Today»: một dòng serif nghiêng, rơi nhẹ vào rồi rơi ra cùng chiều",
   dung: (cau) => doc(cau.map((d): HangXep => {
-    const co = 100;
+    const co = 113;
     const n = ngang(tuTrong(loi(d)).map((t) => chu(t, SERIF_CS, co, VAO_ROI_SERIF, { ton: "trang" })), 0.26 * co);
     return { n, khe: 6, de: 4 };
   })),

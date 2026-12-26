@@ -36,8 +36,8 @@ const themVai = (ten: string, v: Vai) => { (VAI as Record<string, Vai>)[ten] = v
 const KDB_GIANT = themVai("kdbGiant", { ho: "MoPoppins", net: 700, gian: -0.05 });
 const KDB_GIANT_NOI = themVai("kdbGiantNoi", { ho: "MoPoppins", net: 700, gian: -0.045 });
 const KDB_SERIF_GLOW = themVai("kdbSerifGlow", { ho: "MoNotoSerif", net: 500, nghieng: true, gian: -0.02 });
-const KDB_SERIF4 = themVai("kdbSerif4", { ho: "MoNotoSerif", net: 400, nghieng: true, gian: -0.025 });
-const KDB_SERIF5 = themVai("kdbSerif5", { ho: "MoNotoSerif", net: 500, nghieng: true, gian: -0.03 });
+const KDB_SERIF4 = themVai("kdbSerif4", { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.065 });
+const KDB_SERIF5 = themVai("kdbSerif5", { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.08 });
 const KDB_SERIF9 = themVai("kdbSerif9", { ho: "MoNotoSerif", net: 900, nghieng: true, gian: -0.035 });
 const KDB_POP6 = themVai("kdbPop6", { ho: "MoPoppins", net: 700, gian: -0.045 });
 const KDB_POP7N = themVai("kdbPop7N", { ho: "MoPoppins", net: 700, nghieng: true, gian: -0.045 });
@@ -236,9 +236,9 @@ const LocDoi: React.FC<{ id: string; vang: boolean }> = ({ id, vang }) => (
 );
 type HangDoi = { s: string; vai: TenVai; co: number; x: number | null; right?: number; base: number; loc: "vang" | "xanh" | null; dir: "duoi" | "trai" | "phai"; D: number; delay: number; out: number; nhoe: number };
 const ROLES: HangDoi[] = [
-  { s: "", vai: KDB_SERIF4, co: 100, x: 92, base: 145, loc: null, dir: "duoi", D: 40, delay: 0, out: 0, nhoe: 8 },
+  { s: "", vai: KDB_SERIF4, co: 113, x: 92, base: 145, loc: null, dir: "duoi", D: 40, delay: 0, out: 0, nhoe: 8 },
   { s: "", vai: KDB_POP6, co: 192, x: 232, base: 238, loc: "vang", dir: "duoi", D: 190, delay: 6, out: 4, nhoe: 30 },
-  { s: "", vai: KDB_SERIF5, co: 205, x: 0, base: 341, loc: "xanh", dir: "trai", D: 50, delay: 16, out: 8, nhoe: 35 },
+  { s: "", vai: KDB_SERIF5, co: 226, x: 0, base: 341, loc: "xanh", dir: "trai", D: 50, delay: 16, out: 8, nhoe: 35 },
   { s: "", vai: KDB_GROT3N, co: 125, x: null, right: 669, base: 319, loc: "xanh", dir: "phai", D: 60, delay: 21, out: 8, nhoe: 35 },
 ];
 

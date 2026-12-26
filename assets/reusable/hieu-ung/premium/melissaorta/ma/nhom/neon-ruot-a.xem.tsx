@@ -11,7 +11,7 @@ const CANH: CanhThu[] = [
   {
     ten: "script-headline-behind-person", nen: "b2-alone", nguoi: "2-nguoi",
     ve: () => null,
-    veCa: (m, nen, nguoi) => <>{nen}<ChuScriptSauDau cau="Những|ngôi nhà" hop={{ x: 120, y: 140, rong: 840, cao: 560, can: "giua" }} bd={m.bd} kt={m.kt} nguoi={nguoi} /></>,
+    veCa: (m, nen, nguoi) => <>{nen}<ChuScriptSauDau cau="Vài|căn nhà" hop={{ x: 120, y: 140, rong: 840, cao: 560, can: "giua" }} bd={m.bd} kt={m.kt} nguoi={nguoi} /></>,
   },
   {
     ten: "script-headline-behind-person-trang", nen: "t-san", toi: 0.2,

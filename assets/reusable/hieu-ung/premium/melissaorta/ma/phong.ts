@@ -25,6 +25,7 @@ export const VAI = {
   lexManh: { ho: "MoLexend", net: 250, gian: -0.045 }, lexDam: { ho: "MoLexend", net: 680, gian: -0.027 }, lexRatDam: { ho: "MoLexend", net: 800, gian: -0.022 },
   serifDam: { ho: "MoPlayfair", net: 700, gian: -0.043 }, serifThuong: { ho: "MoPlayfair", net: 400, gian: -0.04 },
   serifNghieng: { ho: "MoNotoSerif", net: 500, nghieng: true, gian: -0.055 }, serifNghiengDam: { ho: "MoNotoSerif", net: 650, nghieng: true, gian: -0.055 },
+  castoro: { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.068 },
   thanh: { ho: "MoInter", net: 700, gian: -0.005 }, // chữ khoét trong thanh (041)
   grotThuong: { ho: "MoInterTight", net: 400, gian: -0.035 }, grotManhNghieng: { ho: "MoInterTight", net: 300, nghieng: true, gian: -0.04 },
   sanDam: { ho: "MoLexend", net: 900, gian: 0 }, // nằm sàn, dán tường (066)

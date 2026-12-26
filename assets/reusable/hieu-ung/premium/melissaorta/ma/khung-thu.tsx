@@ -15,16 +15,16 @@ export type CanhThu = {
   /** tự xếp mọi lớp (khi hiệu ứng tác động lên chính nền) */ veCa?: (m: Moc, nen: React.ReactNode, nguoi: React.ReactNode) => React.ReactNode;
 };
 const LOP: React.CSSProperties = { position: "absolute", inset: 0, width: 1080, height: 1920 };
-const MotCanh: React.FC<{ c: CanhThu; so?: number }> = ({ c, so }) => {
+export const MotCanh: React.FC<{ c: CanhThu; so?: number; /** khung chữ ra, mặc định KT */ kt?: number; /** nhãn tên ở góc dưới */ nhan?: boolean }> = ({ c, so, kt = KT, nhan = true }) => {
   const f = useCurrentFrame();
-  const m = { bd: BD, kt: KT };
-  const mo = interpolate(f, [BD - 4, BD + 10, KT, KT + 16], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const m = { bd: BD, kt };
+  const mo = interpolate(f, [BD - 4, BD + 10, kt, kt + 16], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const nen = <><Img src={staticFile(`melissaorta/nen/${c.nen}.jpg`)} style={LOP} />{c.toi ? <AbsoluteFill style={{ background: `rgba(14,16,20,${c.toi * mo})` }} /> : null}</>;
   const nguoi = c.nguoi ? <Img src={staticFile(`melissaorta/nen/${c.nguoi}.png`)} style={LOP} /> : null;
   return (
     <AbsoluteFill style={{ backgroundColor: "#111" }}>
       {c.veCa ? c.veCa(m, nen, nguoi) : <>{nen}{c.truoc ? nguoi : null}{c.ve(m)}{c.truoc ? null : nguoi}</>}
-      <div style={{ position: "absolute", left: 48, bottom: 56, padding: "14px 24px", borderRadius: 14, background: "rgba(12,12,12,.72)", color: "#fff", font: "600 34px MoInterTight" }}>{so === undefined ? "" : `${so}. `}{c.ten}</div>
+      {nhan ? <div style={{ position: "absolute", left: 48, bottom: 56, padding: "14px 24px", borderRadius: 14, background: "rgba(12,12,12,.72)", color: "#fff", font: "600 34px MoInterTight" }}>{so === undefined ? "" : `${so}. `}{c.ten}</div> : null}
     </AbsoluteFill>
   );
 };

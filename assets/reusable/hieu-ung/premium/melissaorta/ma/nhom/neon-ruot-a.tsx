@@ -1,0 +1,788 @@
+// neon-ruot-a.tsx: bốn kiểu chữ neon/quầng nhóm neon-ruot-a, học từ @melissaortarealtor. · Số đo: assets/reusable/hieu-ung/premium/melissaorta/kieu/<tên>.md; ảnh gốc: work/2026-12-24-chu-melissaorta/day/<mốc>/{vao,giua,net,ra}.jpg.
+// Component: NeonBongBong (neon-bubble-sandwich), ChuScriptSauDau (script-headline-behind-person),
+//            ChuRgbQuet (rgb-converge-script-wipe), QuoteQuangQuet (quote-soft-wipe-halo).
+// Cả bốn đều có chữ đổi theo thời gian (từng ký tự, mặt nạ quét, tách kênh màu) nên làm component riêng.
+// Không bọc các component này trong thẻ cha có transform/opacity/filter/mask nếu dùng chế độ đảo màu (không dùng ở đây).
+import React, { useId, useMemo } from "react";
+import { useCurrentFrame, useVideoConfig } from "remotion";
+import { type HopChu, VeLop } from "../ChuMo";
+import { type TrangThai, type Vao, trangThai } from "../dong";
+import { beNgang, tuTrong } from "../khoa";
+import { type TenVai, VAI, type Vai, doChu, useFontSan } from "../phong";
+import { type Bong, type Mieng } from "../xep";
+import { OngNeon } from "./neon-ruot-a.ong";
+/* ---------- vai chữ thêm (phong.ts chưa có; tiền tố nra để không đụng nhóm khác) ---------- */
+const VAI_THEM = {
+  nraNeon: { ho: "MoBaloo", net: 800, gian: 0.03, gianTu: -0.1 },
+  nraScript: { ho: "MoGreatVibes", net: 400, gian: -0.02 },
+  nraSerif: { ho: "MoNotoSerif", net: 500, nghieng: true, gian: -0.06 },
+  nraGrot6: { ho: "MoInterTight", net: 600, gian: -0.03 },
+  nraGrot7N: { ho: "MoInterTight", net: 700, nghieng: true, gian: -0.045 },
+  nraGrot4: { ho: "MoInterTight", net: 400, gian: -0.02 },
+  nraGrot3: { ho: "MoInterTight", net: 300, gian: -0.03 },
+  nraGrot6N: { ho: "MoInterTight", net: 600, nghieng: true, gian: -0.03 },
+  nraGrot8: { ho: "MoInterTight", net: 800, gian: -0.045 },
+  nraPop8: { ho: "MoPoppins", net: 800, gian: -0.05 },
+  nraPop3: { ho: "MoPoppins", net: 300, gian: -0.02 },
+  nraQuote: { ho: "MoInterTight", net: 400, gian: -0.04 },
+  nraQuoteN: { ho: "MoInterTight", net: 500, nghieng: true, gian: -0.03 },
+} as const satisfies Record<string, Vai>;
+Object.assign(VAI, VAI_THEM);
+const vai = (k: keyof typeof VAI_THEM) => k as unknown as TenVai;
+/* ---------- mảnh ghép dùng chung ---------- */
+const LE = 0.35;
+const grapheme = new Intl.Segmenter("vi", { granularity: "grapheme" });
+const tachKy = (s: string) => [...grapheme.segment(s)].map((x) => x.segment);
+const tra = (b: readonly number[], k: number) => {
+  const i = Math.min(b.length - 1, Math.max(0, Math.floor(k)));
+  const j = Math.min(b.length - 1, i + 1);
+  return b[i] + (b[j] - b[i]) * Math.min(1, Math.max(0, k - i));
+};
+const kep = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const suon = (t: number) => t * t * (3 - 2 * t);
+const sach = (s: string) => s.replace(/[*_]/g, "").trim();
+/** Đo mực một cụm: trai/phải là mực so với điểm đặt bút; tien = bề rộng tiến (advance). */
+type Do = { trai: number; phai: number; rong: number; tien: number; tren: number; duoi: number };
+const doInk = (s: string, v: TenVai, co: number): Do => {
+  const d = doChu(s, v, co);
+  const { trai, phai } = beNgang(d.cot);
+  const fin = (arr: Float64Array) => Math.max(...Array.from(arr).filter((x) => Number.isFinite(x)));
+  return { trai, phai, rong: phai - trai, tien: d.rong, tren: fin(d.cot.tren), duoi: fin(d.cot.duoi) };
+};
+const coCap = (v: TenVai, cap: number, ch = "H") => (100 * cap) / doInk(ch, v, 100).tren;
+const coX = (v: TenVai, xh: number) => (100 * xh) / doInk("x", v, 100).tren;
+type Dong = { s: string; v: TenVai; co: number; inkL: number; inkR: number; penX: number; base: number; tren: number; duoi: number; start: number; lop: number; };
+/* ========================================================================
+ * 1. neon-bubble-sandwich (092 «Where / Else can you get / That / in Lehigh?»)
+ * Hai từ neon bóng hồng #EE3BC4 và xanh #35FF2B kẹp chữ trắng ba cỡ: serif nghiêng 152,
+ * grotesque 600 cao x 46, nghiêng 700 cao hoa 83, nhẹ 400 cao 62.
+ * Ống neon 15 px ôm ngoài chữ Baloo 2 800 (mặt nạ nở trừ thân), lòng đục 0,3, quầng hẹp; vào từng ký tự translateY 155→0, 380 ms,
+ * lệch 50 ms, nhoè 20→0; chữ trắng theo từ 200 px, 400 ms. Máy lùi co 0,68. Ra mờ + nhoè
+ * 600/300/230 ms, thứ tự Where → chữ trắng → Lehigh. Cảnh thử: t-ngoai y 90-520 (tường sáng).
+ * ======================================================================== */
+const HONG = "#EE3BC4";
+const ONG = 15; // bề dày ống neon, ống ôm ngoài mép chữ nên thân chữ béo thêm hai ống
+const XANH = "#35FF2B";
+const NEON_CON = [155, 120, 92, 70, 53, 40, 30, 22, 16, 11, 7, 4, 2, 1, 0];
+const NEON_BLUR = [20, 12, 7, 3, 1.5, 0.5, 0];
+const VAO_TRANG: Vao = { D: 200, r: 0.78, mo: 9, huong: "len", nhoe: 0.32 };
+type Chia092 = { hong: string; xanh: string; serif: string; nho: string[]; damNghieng: string[]; nhe: string[] };
+const chia092 = (cau: string): Chia092 => {
+  const raw = cau.normalize("NFC").split("|").map((d) => d.trim()).filter((d) => sach(d).length);
+  const dong = raw.map((d) => tuTrong(sach(d)));
+  if (dong.length === 0) throw new Error("NeonBongBong: câu rỗng; nhập câu như «Nơi đâu|Còn căn nào|đẹp|như ở _khu này?_»");
+  if (dong.length > 4) throw new Error(`NeonBongBong: ${dong.length} dòng, tối đa 4 dòng (ngăn bằng «|»); gộp bớt hoặc gọi hai lần`);
+  const r: Chia092 = { hong: "", xanh: "", serif: "", nho: [], damNghieng: [], nhe: [] };
+  const cuoi = (d: string, w: string[]) => {
+    // dòng cuối: _cụm neon xanh_ (nhiều từ cũng được); không đánh dấu thì từ cuối là neon xanh
+    const m = /_([^_]+)_/.exec(d);
+    if (m) { r.xanh = tuTrong(sach(m[1])).join(" "); r.nhe = tuTrong(sach(d.replace(m[0], " "))); }
+    else { r.xanh = w[w.length - 1]; r.nhe = w.slice(0, -1); }
+  };
+  if (dong.length === 4) {
+    r.hong = dong[0].join(" "); r.serif = dong[1][0]; r.nho = dong[1].slice(1); r.damNghieng = dong[2];
+    cuoi(raw[3], dong[3]);
+  } else if (dong.length === 3) {
+    r.hong = dong[0].join(" "); r.serif = dong[1][0]; r.nho = dong[1].slice(1);
+    cuoi(raw[2], dong[2]);
+  } else if (dong.length === 2) {
+    r.hong = dong[0].join(" "); cuoi(raw[1], dong[1]);
+  } else {
+    const w = dong[0];
+    r.hong = w[0];
+    if (w.length >= 2) r.xanh = w[w.length - 1];
+    const mid = w.slice(1, Math.max(1, w.length - 1));
+    if (mid.length) { r.serif = mid[0]; const k = Math.ceil(mid.length / 2); r.nho = mid.slice(1, k); r.damNghieng = mid.slice(k); }
+  }
+  return r;
+};
+type Bo092 = {
+  f: number; W: number; H: number; minX: number; minY: number;
+  serifD: Dong | null; nhoDs: Dong[]; damDs: Dong[]; nheDs: Dong[];
+  hong: { ch: string; penX: number; start: number }[];
+  xanh: { ch: string; penX: number; start: number }[];
+  coHong: number; coXanh: number; baseHong: number; baseXanh: number;
+};
+const tinhBo092 = (cau: string, rong: number, cao: number): Bo092 => {
+  const c = chia092(cau);
+  if (!c.hong && !c.xanh) throw new Error("NeonBongBong: cần ít nhất một từ neon; dòng đầu là từ neon hồng, từ cuối dòng cuối là neon xanh");
+  const vN = vai("nraNeon"), vS = vai("nraSerif"), vNho = vai("nraGrot6"), vDam = vai("nraGrot7N"), vNhe = vai("nraGrot4");
+  // cao chữ tính theo «h» cộng ống hai đầu, không tính dấu: dấu mọc thêm lên trên
+  const coHong = c.hong ? coCap(vN, 177 - 2 * ONG, "h") : 0;
+  const coXanh = c.xanh ? coCap(vN, 158 - 2 * ONG, "h") : 0;
+  const coSerif = coCap(vS, 152);
+  const coNho = coX(vNho, 46);
+  const coDam = coCap(vDam, 83);
+  const coNhe = coCap(vNhe, 62, "in");
+  const baseHong = 0;
+  const pinkD = c.hong ? doInk(c.hong, vN, coHong) : null;
+  const pinkBottom = pinkD ? baseHong + pinkD.duoi + ONG : baseHong;
+  const pinkLeft = c.serif ? 175 : 0;
+  const pinkPenX = pinkD ? pinkLeft + ONG - pinkD.trai : 0;
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  const gom = (x0: number, x1: number, y0: number, y1: number) => { minX = Math.min(minX, x0); maxX = Math.max(maxX, x1); minY = Math.min(minY, y0); maxY = Math.max(maxY, y1); };
+  const pinkRight = pinkD ? pinkLeft + pinkD.rong + 2 * ONG : 0;
+  if (pinkD) gom(pinkLeft, pinkRight, baseHong - pinkD.tren - ONG, pinkBottom);
+  // serif nghiêng to (Else)
+  let serifD: Dong | null = null;
+  let serifRight = 0;
+  const baseSerif = Math.max(baseHong + 120, pinkBottom + (c.serif ? doInk("x", vS, coSerif).tren + 8 : 0)); // thân chữ né ống, chỉ dấu và nét cao được chạm
+  if (c.serif) {
+    const d = doInk(c.serif, vS, coSerif);
+    const inkL = 0;
+    const inkR = inkL + d.rong;
+    serifD = { s: c.serif, v: vS, co: coSerif, inkL, inkR, penX: inkL - d.trai, base: baseSerif, tren: d.tren, duoi: d.duoi, start: 9, lop: 6 };
+    serifRight = inkR;
+    gom(inkL, inkR, baseSerif - d.tren, baseSerif + d.duoi);
+  }
+  // dòng nhỏ grotesque 600 (can you get) chui vào khe đáy neon hồng + phải serif
+  const nhoDs: Dong[] = [];
+  if (c.nho.length) {
+    const all = doInk(c.nho.join(" "), vNho, coNho);
+    const baseNho = c.hong ? pinkBottom + 28 + all.tren : (c.serif ? baseSerif - 40 : all.tren);
+    let x = c.serif ? serifRight + 22 : (c.hong ? pinkLeft + 50 : 0);
+    c.nho.forEach((w, i) => {
+      const d = doInk(w, vNho, coNho);
+      const inkL = x; const inkR = inkL + d.rong;
+      nhoDs.push({ s: w, v: vNho, co: coNho, inkL, inkR, penX: inkL - d.trai, base: baseNho, tren: d.tren, duoi: d.duoi, start: 10.5 + i * 1.6, lop: 5 });
+      gom(inkL, inkR, baseNho - d.tren, baseNho + d.duoi);
+      x = inkR + 0.22 * coNho;
+    });
+  }
+  // dòng nghiêng đậm (That)
+  const damDs: Dong[] = [];
+  const dayNho = Math.max(-Infinity, ...nhoDs.map((d) => d.base + d.duoi));
+  const trenDam = Math.max(0, ...c.damNghieng.map((w) => doInk(w, vDam, coDam).tren));
+  const baseDam = Math.max(baseHong + 193, dayNho + 10 + trenDam);
+  if (c.damNghieng.length) {
+    let x = serifRight ? serifRight + 52 : (c.hong ? pinkLeft + 70 : 0);
+    c.damNghieng.forEach((w, i) => {
+      const d = doInk(w, vDam, coDam);
+      const inkL = x; const inkR = inkL + d.rong;
+      damDs.push({ s: w, v: vDam, co: coDam, inkL, inkR, penX: inkL - d.trai, base: baseDam, tren: d.tren, duoi: d.duoi, start: 15.5 + i * 1.5, lop: 7 });
+      gom(inkL, inkR, baseDam - d.tren, baseDam + d.duoi);
+      x = inkR + 0.2 * coDam;
+    });
+  }
+  // dòng neon xanh (Lehigh?) canh phải gần bằng mép phải dòng hồng
+  const greenD = c.xanh ? doInk(c.xanh, vN, coXanh) : null;
+  // đỉnh ống xanh: đè chân dòng nghiêng 15 px như gốc, nhưng né hẳn đuôi chữ và dấu nặng
+  const dinhXanh = Math.max(
+    pinkD ? pinkBottom + 14 : 0, serifD ? serifD.base + serifD.duoi + 8 : -Infinity, dayNho + 12,
+    ...damDs.map((d) => (d.duoi > 8 ? d.base + d.duoi + 8 : d.base - 15)),
+  );
+  const baseXanh = dinhXanh + (greenD ? greenD.tren + ONG : 0);
+  const greenRight = pinkD ? pinkRight + 12 : 0;
+  const greenLeft = greenD ? greenRight - greenD.rong - 2 * ONG : 0;
+  const greenPenX = greenD ? greenLeft + ONG - greenD.trai : 0;
+  if (greenD) gom(greenLeft, greenRight, dinhXanh, baseXanh + greenD.duoi + ONG);
+  // chữ nhẹ 400 (in) đứng trước neon xanh
+  const nheDs: Dong[] = [];
+  const baseNhe = baseXanh - 102;
+  if (c.nhe.length) {
+    const gap = 0.2 * coNhe;
+    const ds = c.nhe.map((w) => doInk(w, vNhe, coNhe));
+    const tong = ds.reduce((t, d) => t + d.rong, 0) + gap * (ds.length - 1);
+    let x = (c.xanh ? greenLeft - 18 : (c.serif ? serifRight : 0)) - tong;
+    c.nhe.forEach((w, i) => {
+      const d = ds[i]; const inkL = x; const inkR = inkL + d.rong;
+      nheDs.push({ s: w, v: vNhe, co: coNhe, inkL, inkR, penX: inkL - d.trai, base: baseNhe, tren: d.tren, duoi: d.duoi, start: 14.5 + i * 1.4, lop: 4 });
+      gom(inkL, inkR, baseNhe - d.tren, baseNhe + d.duoi);
+      x = inkR + gap;
+    });
+  }
+  if (!Number.isFinite(minX)) throw new Error("NeonBongBong: không có mảnh chữ nào để vẽ");
+  // tách từng ký tự cho hai từ neon, giữ kerning theo advance của chuỗi
+  const tachNeon = (str: string, v: TenVai, co: number, pen: number, baseStart: number) => {
+    const segs = tachKy(str); const ra: { ch: string; penX: number; start: number }[] = [];
+    let ci = 0;
+    for (let j = 0; j < segs.length; j++) {
+      const ch = segs[j];
+      if (/^\s$/.test(ch)) continue;
+      const pre = segs.slice(0, j).join("");
+      const penRel = pre ? doChu(pre, v, co).rong : 0;
+      ra.push({ ch, penX: pen + penRel, start: baseStart + ci * 1.6 });
+      ci++;
+    }
+    return ra;
+  };
+  const hongChars = c.hong ? tachNeon(c.hong, vN, coHong, pinkPenX, 0) : [];
+  const xanhChars = c.xanh ? tachNeon(c.xanh, vN, coXanh, greenPenX, 13) : [];
+  const W = maxX - minX; const H = maxY - minY;
+  const f = Math.min(rong / W, cao / H);
+  if (!(f > 0) || !Number.isFinite(f)) throw new Error(`NeonBongBong: hộp ${rong}x${cao} quá nhỏ cho khối chữ ${Math.round(W)}x${Math.round(H)}`);
+  const nhoNhat = Math.min(...[coHong, coXanh, ...(c.serif ? [coSerif] : []), ...(c.nho.length ? [coNho] : []), ...(c.damNghieng.length ? [coDam] : []), ...(c.nhe.length ? [coNhe] : [])]) * f;
+  if (nhoNhat < 30) throw new Error(`NeonBongBong: chữ nhỏ nhất chỉ còn ${nhoNhat.toFixed(0)} px trong hộp ${rong}x${cao}; thêm «|» để xuống dòng, bớt chữ hoặc nới hộp`);
+  return {
+    f, W, H, minX, minY, serifD, nhoDs, damDs, nheDs, hong: hongChars, xanh: xanhChars,
+    coHong, coXanh, baseHong, baseXanh,
+  };
+};
+export type NeonBongBongProps = {
+  /** câu bất kỳ, tối đa 4 dòng ngăn bằng «|»: dòng đầu neon hồng; dòng kế: chữ đầu serif to + chữ sau nhỏ;
+   *  dòng giữa nghiêng đậm; dòng cuối: chữ nhẹ + từ cuối neon xanh. Câu một dòng tự chia. */
+  cau: string; hop: HopChu; bd: number; kt?: number;
+  /** màu ống neon, mặc định #EE3BC4 và #35FF2B của gốc */
+  mauHong?: string; mauXanh?: string;
+  /** chữ trắng có bóng không; mặc định true (bản gốc bóng xám mềm 0,5,10 đậm 0,3) */
+  bong?: boolean;
+};
+export const NeonBongBong: React.FC<NeonBongBongProps> = ({ cau, hop, bd, kt, mauHong = HONG, mauXanh = XANH, bong = true }) => {
+  const idN = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const khung = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const san = useFontSan();
+  const { rong, cao } = hop;
+  const bo = useMemo(() => (san ? tinhBo092(cau, rong, cao) : null), [san, cau, rong, cao]);
+  if (!san || !bo) return null;
+  const k = ((khung - bd) * 30) / fps;
+  const ktK = kt === undefined ? undefined : ((kt - bd) * 30) / fps;
+  if (k < 0) return null;
+  const { f, W, H, minX, minY } = bo;
+  const alX = hop.can === "giua" ? (hop.rong - W * f) / 2 : hop.can === "phai" ? hop.rong - W * f : 0;
+  const alY = hop.dung === "duoi" ? hop.cao - H * f : hop.dung === "giua" ? (hop.cao - H * f) / 2 : 0;
+  const ox = hop.x + alX - minX * f;
+  const oy = hop.y + alY - minY * f;
+  const X = (x: number) => ox + x * f;
+  const Y = (y: number) => oy + y * f;
+  const cx = hop.x + alX + (W * f) / 2;
+  const cy = hop.y + alY + (H * f) / 2;
+  // máy lùi mạnh sau khi chữ vào xong: co 1 → 0,68 trong 16 khung như gốc (18.6-19.1 s)
+  const tiLe = 1 - 0.32 * suon(kep((k - 34) / 15));
+  const raOff = 9; const raDai = 9;
+  const veTrang = (d: Dong, i: string) => {
+    const k0 = k - d.start;
+    if (k0 < 0) return null;
+    const vao: Vao = { ...VAO_TRANG, D: VAO_TRANG.D * f };
+    const st0 = trangThai({ k: k0, vao });
+    if (!st0) return null;
+    let st: TrangThai = st0;
+    if (ktK !== undefined) {
+      const t = (k - ktK - raOff) / raDai;
+      if (t >= 1) return null;
+      if (t > 0) st = { ...st, duc: st.duc * (1 - t), nhoeX: st.nhoeX + 14 * t * f, nhoeY: st.nhoeY + 14 * t * f };
+    }
+    const m: Mieng = { s: d.s, vai: d.v, co: d.co * f, ton: "trang", x: 0, y: 0, hang: 0, soTu: 1, vao };
+    const b: Bong | null = bong ? [1 * f, 5 * f, 9 * f, 0.3] : null;
+    return <VeLop key={i} m={m} s={st} bong={b} lop="ca" x={X(d.penX)} y={Y(d.base)} cuonY={0} duc={1} tam={[0, 0]} />;
+  };
+  const veNeon = (ch: { ch: string; penX: number; start: number }, i: string, coGoc: number, base: number, mau: string, raLech: number, raDaiN: number) => {
+    const k0 = k - ch.start;
+    if (k0 < 0) return null;
+    let con = tra(NEON_CON, k0);
+    let nhoe = tra(NEON_BLUR, k0);
+    let duc = Math.min(1, 0.15 + (0.85 * Math.min(1, k0 / 5)));
+    if (ktK !== undefined) {
+      const t = (k - ktK - raLech) / raDaiN;
+      if (t >= 1) return null;
+      if (t > 0) { duc *= 1 - t; nhoe += 26 * t; con *= 1 - 0.3 * t; }
+    }
+    const co = coGoc * f;
+    return <OngNeon key={i} id={`${idN}-${i}`} ch={ch.ch} vai={vai("nraNeon")} co={co} x={X(ch.penX)} y={Y(base)} ong={ONG * f} mau={mau} loi={tronMau(mau, "#FFFFFF", 0.22)} nhoe={nhoe * f} duc={duc} dy={con * f} f={f} />;
+  };
+  return (
+    <div style={{ position: "absolute", inset: 0, transformOrigin: `${cx}px ${cy}px`, transform: `scale(${tiLe.toFixed(4)})` }}>
+      {bo.hong.map((c, i) => veNeon(c, `h${i}`, bo.coHong, bo.baseHong, mauHong, 0, 18))}
+      {bo.serifD ? veTrang(bo.serifD, "s") : null}
+      {bo.nhoDs.map((d, i) => veTrang(d, `n${i}`))}
+      {bo.damDs.map((d, i) => veTrang(d, `d${i}`))}
+      {bo.nheDs.map((d, i) => veTrang(d, `l${i}`))}
+      {/* ống xanh đè chân dòng nghiêng như gốc */}
+      {bo.xanh.map((c, i) => veNeon(c, `x${i}`, bo.coXanh, bo.baseXanh, mauXanh, 12, 7))}
+    </div>
+  );
+};
+/* ========================================================================
+ * 2. script-headline-behind-person (017 «Some / Homes», 096 «Thank you / to every client»)
+ * Bản đỏ (017): sans 800 cao hoa 145 trượt từ phải vào 552 px, 500-570 ms, nhoè ngang 60-80;
+ * thư pháp cao hoa 235 rộng 820 từ trái vào 750 px, bắt đầu #8C1022, khép giãn 0,15em→0 và
+ * sáng dần #FF9DB6 trong +330..+670 ms; viền đỏ 2,5 px, quầng 12 px #D01038 + 65 px #5A0015.
+ * Ra mờ 200 ms cùng lúc. Máy lùi nhẹ 1→0,82.
+ * Bản trắng (096): thư pháp trắng #FBF8EE cao T 172 rộng 810 sau đầu, trượt phải vào, xoay
+ * -6→+4→0, nhoè ngang 100→0; sans mảnh 300 cao x 57 rộng ~673 trước người, từng từ trồi lên
+ * 145-330 px, 330-400 ms; ra cắt cứng. Cảnh thử: b2-alone (phòng tối) cho bản đỏ.
+ * ======================================================================== */
+const REM_SOME = [552, 405, 304, 235, 178, 144, 106, 80, 62, 46, 31, 21, 10, 8, 0];
+const REM_HOMES = [750, 585, 450, 340, 255, 190, 142, 106, 79, 58, 42, 30, 20, 13, 7, 3, 0];
+const BLUR_SOME = [75, 64, 52, 38, 24, 14, 8, 4, 2, 0];
+const BLUR_HOMES = [75, 63, 50, 36, 23, 13, 7, 3, 1, 0];
+const REM_TRANG = [420, 330, 255, 195, 145, 105, 75, 52, 35, 23, 14, 8, 4, 2, 1, 0];
+const BLUR_TRANG = [110, 90, 70, 52, 36, 24, 14, 8, 4, 2, 1, 0];
+const mauRgb = (hex: string): [number, number, number] => {
+  const h = hex.replace("#", ""); const n = parseInt(h.length === 3 ? h.split("").map((c) => c + c).join("") : h, 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+};
+const tronMau = (a: string, b: string, t: number) => {
+  const [r1, g1, b1] = mauRgb(a); const [r2, g2, b2] = mauRgb(b); const k = kep(t);
+  const h = (x: number) => Math.round(x).toString(16).padStart(2, "0");
+  return `#${h(r1 + (r2 - r1) * k)}${h(g1 + (g2 - g1) * k)}${h(b1 + (b2 - b1) * k)}`;
+};
+type Script2 = { s: string; v: TenVai; co: number; penX: number; inkL: number; inkR: number; base: number; tren: number; duoi: number; NX: number };
+type Bo2 = {
+  bienThe: "do" | "trang"; f: number; W: number; H: number; minX: number; minY: number;
+  sansD: Dong | null; scriptD: Script2 | null; scriptT: Script2 | null; nhoDs: Dong[];
+};
+const chia2 = (cau: string, bienThe: "do" | "trang"): [string, string] => {
+  const raw = cau.normalize("NFC").split("|").map((d) => d.trim()).filter((d) => sach(d).length);
+  if (raw.length === 0) throw new Error("ChuScriptSauDau: câu rỗng; nhập 2 dòng ngăn bằng «|», ví dụ «Vài|ngôi nhà»");
+  if (raw.length > 2) throw new Error(`ChuScriptSauDau: ${raw.length} dòng, tối đa 2 dòng (ngăn bằng «|»); gộp bớt hoặc gọi hai lần`);
+  if (raw.length === 2) return [tuTrong(sach(raw[0])).join(" "), tuTrong(sach(raw[1])).join(" ")];
+  const w = tuTrong(sach(raw[0]));
+  if (w.length === 1) return bienThe === "do" ? ["", w[0]] : [w[0], ""];
+  const k = Math.max(1, Math.floor(w.length / 2));
+  return [w.slice(0, k).join(" "), w.slice(k).join(" ")];
+};
+const tinhBo2 = (cau: string, bienThe: "do" | "trang", rong: number, cao: number): Bo2 => {
+  const [d0, d1] = chia2(cau, bienThe);
+  if (!d0 && !d1) throw new Error("ChuScriptSauDau: không có chữ nào để vẽ");
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  const gom = (x0: number, x1: number, y0: number, y1: number) => { minX = Math.min(minX, x0); maxX = Math.max(maxX, x1); minY = Math.min(minY, y0); maxY = Math.max(maxY, y1); };
+  const bo: Bo2 = { bienThe, f: 0, W: 0, H: 0, minX: 0, minY: 0, sansD: null, scriptD: null, scriptT: null, nhoDs: [] };
+  const vSans = vai("nraPop8"), vScr = vai("nraScript"), vNhe = vai("nraPop3");
+  if (bienThe === "do") {
+    const NS = 1.18;
+    let sansR = 0;
+    if (d0) {
+      const co = coCap(vSans, 145);
+      const d = doInk(d0, vSans, co);
+      bo.sansD = { s: d0, v: vSans, co, inkL: 0, inkR: d.rong, penX: -d.trai, base: 0, tren: d.tren, duoi: d.duoi, start: 0, lop: 0 };
+      sansR = d.rong; gom(0, d.rong, -d.tren, d.duoi);
+    }
+    if (d1) {
+      const co = (100 * 235) / doInk(d1, vScr, 100).tren;
+      const d = doInk(d1, vScr, co);
+      const wScr = d.rong * NS;
+      const right = d0 ? sansR + 17 : wScr;
+      const left = right - wScr;
+      const base = 162;
+      const penX = left - d.trai * NS;
+      bo.scriptD = { s: d1, v: vScr, co, penX, inkL: left, inkR: right, base, tren: d.tren, duoi: d.duoi, NX: NS };
+      gom(left, right, base - d.tren, base + d.duoi);
+    }
+  } else {
+    if (d0) {
+      const co = (100 * 172) / doInk(d0, vScr, 100).tren;
+      const d = doInk(d0, vScr, co);
+      bo.scriptT = { s: d0, v: vScr, co, penX: -d.trai, inkL: 0, inkR: d.rong, base: 0, tren: d.tren, duoi: d.duoi, NX: 1 };
+      gom(0, d.rong, -d.tren, d.duoi);
+    }
+    if (d1) {
+      const words = tuTrong(d1);
+      let co = coX(vNhe, 57);
+      const targetW = (bo.scriptT ? (bo.scriptT.inkR - bo.scriptT.inkL) : 820) * 0.84;
+      const gapMin = 0.18;
+      // co lại nếu chữ quá dài cho bề ngang dòng thư pháp
+      let ds = words.map((w) => doInk(w, vNhe, co));
+      let sum = ds.reduce((t, d) => t + d.rong, 0);
+      if (words.length > 1 && sum + gapMin * co * (words.length - 1) > targetW) {
+        co *= targetW / (sum + gapMin * co * (words.length - 1));
+        ds = words.map((w) => doInk(w, vNhe, co)); sum = ds.reduce((t, d) => t + d.rong, 0);
+      }
+      const base = 175;
+      const gap = words.length > 1 ? Math.max(gapMin * co, (targetW - sum) / (words.length - 1)) : 0;
+      const total = sum + gap * (words.length - 1);
+      const startX = (bo.scriptT ? (bo.scriptT.inkR - bo.scriptT.inkL - total) / 2 : 0);
+      let x = startX;
+      words.forEach((w, i) => {
+        const d = ds[i];
+        bo.nhoDs.push({ s: w, v: vNhe, co, inkL: x, inkR: x + d.rong, penX: x - d.trai, base, tren: d.tren, duoi: d.duoi, start: 7 + i * 3, lop: 5 });
+        gom(x, x + d.rong, base - d.tren, base + d.duoi);
+        x += d.rong + gap;
+      });
+    }
+  }
+  if (!Number.isFinite(minX)) throw new Error("ChuScriptSauDau: không có mảnh chữ nào để vẽ");
+  const W = maxX - minX; const H = maxY - minY;
+  const f = Math.min(rong / W, cao / H);
+  if (!(f > 0) || !Number.isFinite(f)) throw new Error(`ChuScriptSauDau: hộp ${rong}x${cao} quá nhỏ cho khối chữ ${Math.round(W)}x${Math.round(H)}`);
+  const coNhoNhat = Math.min(...[
+    ...(bo.sansD ? [bo.sansD.co] : []), ...(bo.scriptD ? [bo.scriptD.co] : []), ...(bo.scriptT ? [bo.scriptT.co] : []), ...bo.nhoDs.map((d) => d.co),
+  ]) * f;
+  if (coNhoNhat < 30) throw new Error(`ChuScriptSauDau: chữ nhỏ nhất chỉ còn ${coNhoNhat.toFixed(0)} px trong hộp ${rong}x${cao}; bớt chữ, thêm «|» hoặc nới hộp`);
+  return { ...bo, f, W, H, minX, minY };
+};
+/** Bộ lọc SVG: nhoè một trục (sx, sy) rồi quầng hai tầng màu (bản đỏ) hoặc bóng mềm (bản trắng). */
+const LocScript: React.FC<{ id: string; sx: number; sy?: number; gan?: string; xa?: string; rGan?: number; rXa?: number; bongMem?: boolean }> = ({ id, sx, sy = 0, gan, xa, rGan = 0, rXa = 0, bongMem }) => (
+  <svg width="0" height="0" style={{ position: "absolute" }}>
+    <filter id={id} x="-40%" y="-80%" width="180%" height="260%" colorInterpolationFilters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation={`${sx.toFixed(2)} ${sy.toFixed(2)}`} result="chu" />
+      {gan && xa ? (
+        <>
+          <feFlood floodColor={gan} result="f1" /><feComposite in="f1" in2="chu" operator="in" result="s1" /><feGaussianBlur in="s1" stdDeviation={rGan.toFixed(2)} result="g1b" /><feComponentTransfer in="g1b" result="g1"><feFuncA type="linear" slope={1.06} /></feComponentTransfer>
+          <feFlood floodColor={xa} result="f2" /><feComposite in="f2" in2="chu" operator="in" result="s2" /><feGaussianBlur in="s2" stdDeviation={rXa.toFixed(2)} result="g2b" /><feComponentTransfer in="g2b" result="g2"><feFuncA type="linear" slope={2.04} /></feComponentTransfer>
+          <feMerge><feMergeNode in="g2" /><feMergeNode in="g1" /><feMergeNode in="chu" /></feMerge>
+        </>
+      ) : bongMem ? <feDropShadow in="chu" dx="0" dy="3" stdDeviation="6" floodColor="#000000" floodOpacity="0.28" /> : null}
+    </filter>
+  </svg>
+);
+export type ChuScriptSauDauProps = {
+  /** 2 dòng ngăn bằng «|» (hoặc 1 dòng tự chẻ đôi). Bản đỏ: dòng đầu sans 800 (Some), dòng sau thư pháp (Homes).
+   *  Bản trắng: dòng đầu thư pháp (Thank you), dòng sau sans mảnh (to every client). */
+  cau: string; hop: HopChu; bd: number; kt?: number;
+  bienThe?: "do" | "trang";
+  /** lớp người đã tách; bản đỏ vẽ chữ sau người, bản trắng vẽ thư pháp sau người và dòng nhỏ trước người */
+  nguoi?: React.ReactNode;
+  /** màu chữ sans bản đỏ (Some) / màu thư pháp bản trắng (Thank you) */
+  mau?: string;
+  /** màu dòng nhỏ bản trắng */
+  mauPhu?: string;
+  /** màu thân / quầng gần / quầng xa / viền thư pháp bản đỏ */
+  mauScript?: string; mauQuang?: string; mauQuangXa?: string; mauVien?: string;
+};
+export const ChuScriptSauDau: React.FC<ChuScriptSauDauProps> = ({
+  cau, hop, bd, kt, bienThe = "do", nguoi,
+  mau, mauPhu = "#FFFFFF", mauScript = "#FFA7C0", mauQuang = "#D01038", mauQuangXa = "#5A0015", mauVien = "#C2203F",
+}) => {
+  const khung = useCurrentFrame(); const { fps } = useVideoConfig(); const san = useFontSan();
+  const id = "srs" + useId().replace(/[^a-zA-Z0-9]/g, "");
+  const { rong, cao } = hop;
+  const bo = useMemo(() => (san ? tinhBo2(cau, bienThe, rong, cao) : null), [san, cau, bienThe, rong, cao]);
+  if (!san || !bo) return null;
+  const k = ((khung - bd) * 30) / fps;
+  const ktK = kt === undefined ? undefined : ((kt - bd) * 30) / fps;
+  if (k < 0) return null;
+  const { f, W, H, minX, minY } = bo;
+  const alX = hop.can === "giua" ? (hop.rong - W * f) / 2 : hop.can === "phai" ? hop.rong - W * f : 0;
+  const alY = hop.dung === "duoi" ? hop.cao - H * f : hop.dung === "giua" ? (hop.cao - H * f) / 2 : 0;
+  const ox = hop.x + alX - minX * f; const oy = hop.y + alY - minY * f;
+  const X = (x: number) => ox + x * f; const Y = (y: number) => oy + y * f;
+  const cx = hop.x + alX + (W * f) / 2; const cy = hop.y + alY + (H * f) / 2;
+  const mauSans = mau ?? "#FFFFFF"; const mauTp = mau ?? "#FBF8EE";
+  if (bienThe === "do") {
+    const raDai = 6;
+    let duc = 1;
+    if (ktK !== undefined) { const t = (k - ktK) / raDai; if (t >= 1) return null; if (t > 0) duc = 1 - t; }
+    const tiLe = 1 - 0.18 * suon(kep((k - 18) / 28));
+    const sD = bo.sansD; const sc = bo.scriptD;
+    // Some: trượt từ phải, nhoè ngang
+    let some = null;
+    if (sD) {
+      const k0 = k - sD.start;
+      if (k0 >= 0) {
+        const xoff = k0 < REM_SOME.length ? tra(REM_SOME, k0) : 0;
+        const bl = k0 < BLUR_SOME.length ? tra(BLUR_SOME, k0) : 0;
+        const st: TrangThai = { x: xoff * f, y: 0, nhoeX: bl * f, nhoeY: 0, duc, tiLe: 1, xoay: 0, lat: 1, co: 1 };
+        const m: Mieng = { s: sD.s, vai: sD.v, co: sD.co * f, ton: { mau: mauSans }, x: 0, y: 0, hang: 0, soTu: 1, vao: VAO_TRANG };
+        some = <VeLop key="some" m={m} s={st} bong={null} lop="ca" x={X(sD.penX)} y={Y(sD.base)} cuonY={0} duc={1} tam={[0, 0]} />;
+      }
+    }
+    // Homes: trượt từ trái, giãn chữ khép dần, màu sẫm → sáng, quầng đỏ hai tầng
+    let homes = null; let sxH = 0; let ganH = 14 * f; let xaH = 78 * f;
+    if (sc) {
+      const k0 = k - 0;
+      if (k0 >= 0) {
+        const xoff = -(k0 < REM_HOMES.length ? tra(REM_HOMES, k0) : 0);
+        sxH = (k0 < BLUR_HOMES.length ? tra(BLUR_HOMES, k0) : 0) * f;
+        const p = kep((k0 - 10) / 10);
+        const gian = 0.15 * (1 - p);
+        const dark = "#8C1022";
+        const cL = tronMau(dark, "#C2203F", p); const cM = tronMau(dark, mauScript, p); const cR = tronMau(dark, "#F0566F", p);
+        const vienMau = tronMau(dark, mauVien, p);
+        const co = sc.co * f;
+        const { len, xuong } = doChu(sc.s, sc.v, co);
+        const chan = (2 * co - (len + xuong)) / 2 + len;
+        const vSc = VAI[sc.v];
+        homes = (
+          <div key="homes" style={{ position: "absolute", left: X(sc.penX) - LE * co, top: Y(sc.base) - chan, transform: `translate(${(xoff * f).toFixed(2)}px,0px)`, opacity: duc, filter: `url(#${id})` }}>
+            <span style={{
+              display: "inline-block", padding: `0 ${LE * co}px`, fontFamily: vSc.ho, fontWeight: vSc.net, fontSize: co, lineHeight: 2,
+              letterSpacing: `${gian + vSc.gian}em`, whiteSpace: "pre", transform: `scaleX(${sc.NX})`, transformOrigin: `${LE * co}px 0px`,
+              backgroundImage: `linear-gradient(95deg,${cL} 0%,${cM} 32%,${cM} 64%,${cR} 100%)`, WebkitBackgroundClip: "text", backgroundClip: "text",
+              color: "transparent", WebkitTextFillColor: "transparent", WebkitTextStroke: `${(2.5 * f).toFixed(2)}px ${vienMau}`,
+            }}>{sc.s}</span>
+          </div>
+        );
+      }
+    }
+    return (
+      <div style={{ position: "absolute", inset: 0 }}>
+        <LocScript id={id} sx={sxH} sy={0} gan={mauQuang} xa={mauQuangXa} rGan={ganH} rXa={xaH} />
+        <div style={{ position: "absolute", inset: 0, transformOrigin: `${cx}px ${cy}px`, transform: `scale(${tiLe.toFixed(4)})` }}>
+          {homes}{some}
+        </div>
+        {nguoi}
+      </div>
+    );
+  }
+  // bản trắng: 096
+  if (ktK !== undefined && k >= ktK) return null;
+  const st = bo.scriptT; const nho = bo.nhoDs;
+  let scriptNode = null; let sxT = 0; let rot = 0; let xoffT = 0; let scTi = 1; let ducT = 1;
+  if (st) {
+    const vSc = VAI[st.v];
+    sxT = (k < BLUR_TRANG.length ? tra(BLUR_TRANG, k) : 0) * f;
+    xoffT = (k < REM_TRANG.length ? tra(REM_TRANG, k) : 0) * f;
+    rot = k <= 18 ? -6 + 10 * (k / 18) : k <= 30 ? 4 * (1 - (k - 18) / 12) : 0;
+    scTi = 0.9 + 0.1 * kep(k / 16);
+    ducT = 0.4 + 0.6 * Math.min(1, k / 12);
+    const co = st.co * f;
+    const { len, xuong } = doChu(st.s, st.v, co);
+    const chan = (2 * co - (len + xuong)) / 2 + len;
+    const left = X(st.penX) - LE * co; const top = Y(st.base) - chan;
+    const oxRel = cx - left; const oyRel = cy - top;
+    scriptNode = (
+      <div key="script" style={{ position: "absolute", left, top, transform: `translate(${xoffT.toFixed(2)}px,0px) rotate(${rot.toFixed(2)}deg) scale(${scTi.toFixed(4)})`, transformOrigin: `${oxRel.toFixed(1)}px ${oyRel.toFixed(1)}px`, opacity: ducT, filter: `url(#${id})` }}>
+        <span style={{ display: "inline-block", padding: `0 ${LE * co}px`, fontFamily: vSc.ho, fontWeight: vSc.net, fontSize: co, lineHeight: 2, letterSpacing: `${vSc.gian}em`, whiteSpace: "pre", color: mauTp }}>{st.s}</span>
+      </div>
+    );
+  }
+  const nhoNodes: React.ReactNode[] = [];
+  nho.forEach((d, i) => {
+    const k0 = k - d.start;
+    if (k0 < 0) return;
+    const D = (170 + 55 * (i % 3)) * f;
+    const y = D * Math.pow(0.72, k0);
+    const s: TrangThai = { x: 0, y, nhoeX: 0, nhoeY: Math.max(0, 40 * (1 - k0 / 6)) * f, duc: 0.4 + 0.6 * Math.min(1, k0 / 6), tiLe: 1, xoay: 0, lat: 1, co: 1 };
+    const m: Mieng = { s: d.s, vai: d.v, co: d.co * f, ton: { mau: mauPhu }, x: 0, y: 0, hang: 0, soTu: 1, vao: VAO_TRANG };
+    nhoNodes.push(<VeLop key={`w${i}`} m={m} s={s} bong={[1 * f, 3 * f, 6 * f, 0.25]} lop="ca" x={X(d.penX)} y={Y(d.base)} cuonY={0} duc={1} tam={[0, 0]} />);
+  });
+  return (
+    <div style={{ position: "absolute", inset: 0 }}>
+      <LocScript id={id} sx={sxT} sy={0} bongMem />
+      {scriptNode}
+      {nguoi}
+      {nhoNodes}
+    </div>
+  );
+};
+/* ========================================================================
+ * 3. rgb-converge-script-wipe (107 «Established / Communities»)
+ * Chữ thư pháp trắng #FAFAF7→#E2E7E1, rộng 843, cao E 220, chân y 845, sau người; từ phụ sans
+ * nghiêng 600 cao hoa 39, chân cách 43, canh phải trong lòng chữ (x 620-911). Bóng 0/5/8 đen 0.35.
+ * Vào: mặt nạ mềm 100 px quét trái→phải 370 ms; ba kênh đỏ/lục/lam blend screen, lệch ±13 px về 0
+ * trong 250 ms mỗi ký tự; từ phụ mờ 170 ms. Giữ đứng yên. Ra: đảo cú vào, quét trái→phải 430 ms,
+ * lệch tới ±15 px, từ phụ ra trước. Cảnh thử: t-san (sàn bê tông sáng ngang nền gốc).
+ * ======================================================================== */
+type Bo3 = {
+  f: number; W: number; H: number; minX: number; minY: number;
+  sc: { s: string; v: TenVai; co: number; penX: number; inkL: number; inkR: number; base: number; tren: number; duoi: number };
+  phu: Dong | null;
+};
+const chia3 = (cau: string): [string, string] => {
+  const raw = cau.normalize("NFC").split("|").map((d) => d.trim()).filter((d) => sach(d).length);
+  if (raw.length === 0) throw new Error("ChuRgbQuet: câu rỗng; nhập «Cộng đồng|Khu phố»");
+  if (raw.length > 2) throw new Error(`ChuRgbQuet: ${raw.length} dòng, tối đa 2 dòng (ngăn bằng «|»); bớt dòng hoặc gọi hai lần`);
+  const a = tuTrong(sach(raw[0])).join(" ");
+  const b = raw.length === 2 ? tuTrong(sach(raw[1])).join(" ") : "";
+  return [a, b];
+};
+const tinhBo3 = (cau: string, rong: number, cao: number): Bo3 => {
+  const [a, b] = chia3(cau);
+  const vScr = vai("nraScript"), vPhu = vai("nraGrot6N");
+  const coScr = (100 * 220) / doInk(a, vScr, 100).tren;
+  const dScr = doInk(a, vScr, coScr);
+  const sc = { s: a, v: vScr, co: coScr, penX: -dScr.trai, inkL: 0, inkR: dScr.rong, base: 0, tren: dScr.tren, duoi: dScr.duoi };
+  let minX = sc.inkL, maxX = sc.inkR, minY = -dScr.tren, maxY = dScr.duoi;
+  let phu: Dong | null = null;
+  if (b) {
+    const coPhu = coCap(vPhu, 39);
+    const d = doInk(b, vPhu, coPhu);
+    const inkR = Math.max(d.rong, sc.inkR - 57); // chừa 57 px bên phải như gốc
+    const inkL = inkR - d.rong;
+    const base = 43;
+    phu = { s: b, v: vPhu, co: coPhu, inkL, inkR, penX: inkL - d.trai, base, tren: d.tren, duoi: d.duoi, start: 0, lop: 5 };
+    minX = Math.min(minX, inkL); maxX = Math.max(maxX, inkR);
+    maxY = Math.max(maxY, base + d.duoi); minY = Math.min(minY, base - d.tren);
+  }
+  const W = maxX - minX; const H = maxY - minY;
+  const f = Math.min(rong / W, cao / H);
+  if (!(f > 0) || !Number.isFinite(f)) throw new Error(`ChuRgbQuet: hộp ${rong}x${cao} quá nhỏ cho khối chữ ${Math.round(W)}x${Math.round(H)}`);
+  const coNho = Math.min(coScr, ...(phu ? [phu.co] : [])) * f;
+  if (coNho < 30) throw new Error(`ChuRgbQuet: chữ nhỏ nhất chỉ còn ${coNho.toFixed(0)} px trong hộp ${rong}x${cao}; bớt chữ hoặc nới hộp`);
+  return { f, W, H, minX, minY, sc, phu };
+};
+export type ChuRgbQuetProps = {
+  /** 2 dòng ngăn bằng «|»: dòng trên thư pháp lớn (trắng), dòng dưới sans nghiêng nhỏ canh phải dưới (từ phụ).
+   *  1 dòng thì chỉ có chữ thư pháp. */
+  cau: string; hop: HopChu; bd: number; kt?: number;
+  mauPhu?: string;
+  /** độ lệch kênh đỏ/lam lúc vào, px (mặc định 13) và lúc ra (mặc định 15) */
+  lech?: number; lechRa?: number;
+};
+export const ChuRgbQuet: React.FC<ChuRgbQuetProps> = ({ cau, hop, bd, kt, mauPhu = "#FFFFFF", lech = 13, lechRa = 15 }) => {
+  const khung = useCurrentFrame(); const { fps } = useVideoConfig(); const san = useFontSan();
+  const { rong, cao } = hop;
+  const bo = useMemo(() => (san ? tinhBo3(cau, rong, cao) : null), [san, cau, rong, cao]);
+  if (!san || !bo) return null;
+  const k = ((khung - bd) * 30) / fps;
+  const ktK = kt === undefined ? undefined : ((kt - bd) * 30) / fps;
+  const kRa = ktK === undefined ? Infinity : ktK;
+  if (k < 0) return null;
+  const { f, W, H, minX, minY, sc, phu } = bo;
+  const alX = hop.can === "giua" ? (hop.rong - W * f) / 2 : hop.can === "phai" ? hop.rong - W * f : 0;
+  const alY = hop.dung === "duoi" ? hop.cao - H * f : hop.dung === "giua" ? (hop.cao - H * f) / 2 : 0;
+  const blockL = hop.x + alX; const blockT = hop.y + alY;
+  const ox = blockL - minX * f; const oy = blockT - minY * f;
+  const X = (x: number) => ox + x * f; const Y = (y: number) => oy + y * f;
+  const BAT_DAU = 9; // 300 ms
+  const DAI_VAO = 11; // 370 ms
+  const DAI_RA = 13; // 430 ms
+  const DAI_PHU = 5; // 170 ms
+  const kết = (t: number) => kep(t);
+  if (k < BAT_DAU) return null;
+  const dangRa = k >= kRa;
+  const pLo = dangRa ? kết((k - kRa) / DAI_RA) : kết((k - BAT_DAU) / DAI_VAO);
+  if (dangRa && pLo >= 1) return null;
+  const sL = (dangRa ? lechRa * pLo : lech * (1 - kết((k - BAT_DAU) / 13))) * f;
+  const pad = Math.ceil((110 + lechRa) * f);
+  const Wl = W * f + pad * 2; const Hl = H * f + pad * 2;
+  const soft = 100 * f;
+  const front = -soft / 2 + pLo * (Wl + soft);
+  const mauNen = dangRa
+    ? `linear-gradient(90deg, transparent 0px, transparent ${(front - soft / 2).toFixed(1)}px, #000 ${(front + soft / 2).toFixed(1)}px, #000 100%)`
+    : `linear-gradient(90deg, #000 0px, #000 ${(front - soft / 2).toFixed(1)}px, transparent ${(front + soft / 2).toFixed(1)}px, transparent 100%)`;
+  const co = sc.co * f;
+  const vSc = VAI[sc.v];
+  const { len, xuong } = doChu(sc.s, sc.v, co);
+  const chan = (2 * co - (len + xuong)) / 2 + len;
+  const penL = X(sc.penX) - blockL + pad; // local trong khung mask
+  const topL = Y(sc.base) - chan - blockT + pad;
+  const tu: React.CSSProperties = {
+    display: "inline-block", padding: `0 ${LE * co}px`, fontFamily: vSc.ho, fontWeight: vSc.net, fontStyle: "normal",
+    fontSize: co, lineHeight: 2, letterSpacing: `${vSc.gian}em`, whiteSpace: "pre",
+  };
+  const lop = (kênh: "do" | "luc" | "lam", dx: number) => {
+    const [a1, b1] = kênh === "do" ? [250, 225] : kênh === "luc" ? [250, 237] : [247, 225];
+    const i1 = kênh === "do" ? 0 : kênh === "luc" ? 1 : 2;
+    const rgb = (v: number) => { const c = [0, 0, 0]; c[i1] = v; return `rgb(${c[0]},${c[1]},${c[2]})`; };
+    return (
+      <div key={kênh} style={{ position: "absolute", left: penL, top: topL, transform: `translateX(${dx.toFixed(2)}px)`, mixBlendMode: "screen" }}>
+        <span style={{ ...tu, backgroundImage: `linear-gradient(90deg,${rgb(a1)} 0%,${rgb(b1)} 100%)`, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", WebkitTextFillColor: "transparent" }}>{sc.s}</span>
+      </div>
+    );
+  };
+  const subDuc = phu ? (dangRa ? 1 - kết((k - kRa) / DAI_PHU) : kết((k - 10) / 5)) : 0;
+  const subNode = phu && subDuc > 0 ? (() => {
+    const st: TrangThai = { x: 0, y: 0, nhoeX: 0, nhoeY: 0, duc: subDuc, tiLe: 1, xoay: 0, lat: 1, co: 1 };
+    const m: Mieng = { s: phu.s, vai: phu.v, co: phu.co * f, ton: { mau: mauPhu }, x: 0, y: 0, hang: 0, soTu: 1, vao: VAO_TRANG };
+    return <VeLop m={m} s={st} bong={[0, 2 * f, 4 * f, 0.3]} lop="ca" x={X(phu.penX)} y={Y(phu.base)} cuonY={0} duc={1} tam={[0, 0]} />;
+  })() : null;
+  const softShadow = Math.max(0, 8 * f * 0.55);
+  return (
+    <div style={{ position: "absolute", inset: 0 }}>
+      <div style={{
+        position: "absolute", left: blockL - pad, top: blockT - pad, width: Wl, height: Hl,
+        isolation: "isolate", maskImage: mauNen, WebkitMaskImage: mauNen,
+      }}>
+        <div style={{ position: "absolute", left: penL, top: topL, transform: `translate(0px, ${(5 * f).toFixed(2)}px)`, opacity: 0.35, filter: `blur(${softShadow.toFixed(2)}px)` }}>
+          <span style={{ ...tu, color: "#000" }}>{sc.s}</span>
+        </div>
+        {lop("do", sL)}
+        {lop("luc", 0)}
+        {lop("lam", -sL)}
+      </div>
+      {subNode}
+    </div>
+  );
+};
+/* ========================================================================
+ * 4. quote-soft-wipe-halo (095 «From everyone who has been given / much, much will be demanded.» / Luke 12:48)
+ * Chữ sans 400 cỡ ~53 (cao hoa 38), giãn -0,04em, canh giữa, trắng #FFFFFF; chân cách 63 px (1,2),
+ * nguồn nghiêng 500 cách 77 px. Nền tối 45% trong 1300 ms. Mặt nạ mép mềm 130 px: dòng 1 400 ms,
+ * dòng 2 400 ms nối tiếp, nguồn nghiêng 870 ms chạy song song (+100 ms). Quầng trắng 7 px 0,7 và
+ * 50 px lên 0,5 (đỉnh +1100..+1300 ms) rồi lắng còn 0,2 trong 700 ms. Giữ ~2,4 s; ra bằng cú lia nhoè
+ * 200 ms, xoay -5°, kéo xuống >150 px. Cảnh thử: t-ngoai (tường sáng trên đầu), dim 45% lên nền.
+ * Việt hoá: line-height 1,3 (yêu cầu mục 11), chữ nguồn cùng cỡ nghiêng.
+ * ======================================================================== */
+type DongQ = { s: string; v: TenVai; co: number; penX: number; base: number; tren: number; duoi: number; rong: number; start: number; dur: number };
+type Bo4 = { f: number; W: number; H: number; minX: number; minY: number; lines: DongQ[] };
+const chia4 = (cau: string): { quote: string[]; nguon: string } => {
+  const raw = cau.normalize("NFC").split("|").map((d) => d.trim()).filter((d) => sach(d).length);
+  if (raw.length === 0) throw new Error("QuoteQuangQuet: câu rỗng; nhập «dòng trích | dòng trích | nguồn»");
+  if (raw.length > 4) throw new Error(`QuoteQuangQuet: ${raw.length} dòng, tối đa 4 (3 dòng trích + 1 dòng nguồn); bớt dòng hoặc gọi hai lần`);
+  const s = raw.map((d) => tuTrong(sach(d)).join(" "));
+  if (s.length >= 3) return { quote: s.slice(0, -1), nguon: s[s.length - 1] };
+  return { quote: s, nguon: "" };
+};
+const tinhBo4 = (cau: string, rong: number, cao: number): Bo4 => {
+  const { quote, nguon } = chia4(cau);
+  const vQ = vai("nraQuote"), vN = vai("nraQuoteN");
+  const coQ = coCap(vQ, 38);
+  const coN = coCap(vN, 38);
+  const ds: Array<{ s: string; v: TenVai; co: number; base: number; start: number; dur: number }> = [];
+  let base = 0;
+  quote.forEach((s, i) => {
+    if (i > 0) base += 1.3 * coQ;
+    ds.push({ s, v: vQ, co: coQ, base, start: 1 + i * 12, dur: 12 });
+  });
+  if (nguon) {
+    base += 1.45 * coN;
+    ds.push({ s: nguon, v: vN, co: coN, base, start: 3, dur: 26 });
+  }
+  let minY = Infinity, maxY = -Infinity, W = 0;
+  const lines: DongQ[] = ds.map((d) => {
+    const k = doInk(d.s, d.v, d.co);
+    const penX = -(k.trai + k.phai) / 2;
+    minY = Math.min(minY, d.base - k.tren); maxY = Math.max(maxY, d.base + k.duoi); W = Math.max(W, k.rong);
+    return { s: d.s, v: d.v, co: d.co, penX, base: d.base, tren: k.tren, duoi: k.duoi, rong: k.rong, start: d.start, dur: d.dur };
+  });
+  const minX = -W / 2; const H = maxY - minY;
+  const f = Math.min(1.3, rong / W, cao / H);
+  if (!(f > 0) || !Number.isFinite(f)) throw new Error(`QuoteQuangQuet: hộp ${rong}x${cao} quá nhỏ cho khối chữ ${Math.round(W)}x${Math.round(H)}`);
+  const coNho = Math.min(...lines.map((l) => l.co)) * f;
+  if (coNho < 30) throw new Error(`QuoteQuangQuet: chữ nhỏ nhất chỉ còn ${coNho.toFixed(0)} px trong hộp ${rong}x${cao}; bớt chữ hoặc nới hộp`);
+  return { f, W, H, minX, minY, lines };
+};
+export type QuoteQuangQuetProps = {
+  /** các dòng ngăn bằng «|»: 1-2 dòng là trích (1 dòng thì không có nguồn), từ 3 dòng trở lên thì dòng cuối là nguồn in nghiêng */
+  cau: string; hop: HopChu; bd: number; kt?: number;
+  /** độ tối nền 0-1, mặc định 0,45 (trong 1300 ms); đặt 0 nếu cảnh đã tối sẵn */
+  toi?: number;
+  /** màu chữ, mặc định trắng */
+  mau?: string;
+};
+export const QuoteQuangQuet: React.FC<QuoteQuangQuetProps> = ({ cau, hop, bd, kt, toi = 0.45, mau = "#FFFFFF" }) => {
+  const khung = useCurrentFrame(); const { fps } = useVideoConfig(); const san = useFontSan();
+  const { rong, cao } = hop;
+  const bo = useMemo(() => (san ? tinhBo4(cau, rong, cao) : null), [san, cau, rong, cao]);
+  if (!san || !bo) return null;
+  const k = ((khung - bd) * 30) / fps;
+  const ktK = kt === undefined ? undefined : ((kt - bd) * 30) / fps;
+  if (k < 0) return null;
+  const { f, W, H, minX, minY, lines } = bo;
+  const alX = hop.can === "giua" ? (hop.rong - W * f) / 2 : hop.can === "phai" ? hop.rong - W * f : 0;
+  const alY = hop.dung === "duoi" ? hop.cao - H * f : hop.dung === "giua" ? (hop.cao - H * f) / 2 : 0;
+  const blockL = hop.x + alX; const blockT = hop.y + alY;
+  const cx = blockL + (W * f) / 2; const cy = blockT + (H * f) / 2;
+  const dimA = toi * kep(k / 39); // 1300 ms
+  let raT = 0; let raXong = false;
+  if (ktK !== undefined) {
+    raT = kep((k - ktK) / 6);
+    if (raT >= 1) raXong = true;
+  }
+  const farA = k < 10 ? 0 : k <= 34 ? 0.5 * suon((k - 10) / 24) : k <= 40 ? 0.5 : k <= 61 ? 0.5 - 0.3 * suon((k - 40) / 21) : 0.2;
+  const pad = Math.ceil(95 * f);
+  const Wl = W * f + pad * 2; const Hl = H * f + pad * 2;
+  const soft = 130 * f;
+  const textNodes = raXong ? null : lines.map((l, i) => {
+    const p = kep((k - l.start) / l.dur);
+    if (p <= 0) return null;
+    const front = -soft / 2 + p * (Wl + soft);
+    const mask = `linear-gradient(90deg, #000 0px, #000 ${(front - soft / 2).toFixed(1)}px, transparent ${(front + soft / 2).toFixed(1)}px, transparent 100%)`;
+    const co = l.co * f; const vv: Vai = VAI[l.v];
+    const { len, xuong } = doChu(l.s, l.v, co);
+    const chan = (2 * co - (len + xuong)) / 2 + len;
+    return (
+      <div key={i} style={{ position: "absolute", left: blockL - pad, top: blockT - pad, width: Wl, height: Hl, maskImage: mask, WebkitMaskImage: mask }}>
+        <span style={{
+          position: "absolute", left: pad + (l.penX - minX) * f - LE * co, top: pad + (l.base - minY) * f - chan,
+          display: "inline-block", padding: `0 ${LE * co}px`, fontFamily: vv.ho, fontWeight: vv.net, fontStyle: vv.nghieng ? "italic" : "normal",
+          fontSize: co, lineHeight: 2, letterSpacing: `${vv.gian}em`, whiteSpace: "pre", color: mau,
+          textShadow: `0 0 ${(15 * f).toFixed(2)}px rgba(255,255,255,0.9), 0 0 ${(30 * f).toFixed(2)}px rgba(255,255,255,${Math.min(0.8, farA + 0.3).toFixed(3)}), 0 0 ${(55 * f).toFixed(2)}px rgba(255,255,255,${farA.toFixed(3)})`,
+        }}>{l.s}</span>
+      </div>
+    );
+  });
+  const raStyle: React.CSSProperties = raT > 0 ? {
+    transform: `translate(${(48 * raT).toFixed(2)}px, ${(200 * raT).toFixed(2)}px) rotate(${(-5 * raT).toFixed(2)}deg)`,
+    transformOrigin: `${cx}px ${cy}px`, filter: `blur(${(70 * raT).toFixed(2)}px)`, opacity: 1 - Math.pow(raT, 1.4),
+  } : {};
+  return (
+    <div style={{ position: "absolute", inset: 0 }}>
+      <div style={{ position: "absolute", inset: 0, background: `rgba(6,8,9,${dimA.toFixed(3)})` }} />
+      <div style={{ position: "absolute", inset: 0, ...raStyle }}>{textNodes}</div>
+    </div>
+  );
+};
+export const KIEU: Record<string, never> = {} as Record<string, never>;

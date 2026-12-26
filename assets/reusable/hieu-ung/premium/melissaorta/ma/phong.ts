@@ -1,0 +1,130 @@
+// phong.ts: nạp font (chặn chụp khung tới khi xong) và đo mực chữ bằng canvas. Chỉ dùng font kèm giấy phép OFL, chạy được cả Mac lẫn VPS.
+import { useLayoutEffect, useState } from "react";
+import { cancelRender, continueRender, delayRender, staticFile } from "remotion";
+import type { Cot } from "./khoa";
+
+const TEP: Array<[string, string, FontFaceDescriptors]> = [
+  ["MoPoppins", "PoppinsVN-ExtraLight.ttf", { weight: "200" }], ["MoPoppins", "PoppinsVN-Light.ttf", { weight: "300" }],
+  ["MoPoppins", "PoppinsVN-Bold.ttf", { weight: "700" }], ["MoPoppins", "PoppinsVN-ExtraBold.ttf", { weight: "800" }],
+  ["MoInterTight", "InterTight-VF.ttf", { weight: "100 900" }], ["MoInterTight", "InterTight-Italic-VF.ttf", { weight: "100 900", style: "italic" }],
+  ["MoInter", "Inter-VF.ttf", { weight: "100 900" }], ["MoLexend", "Lexend-VF.ttf", { weight: "100 900" }],
+  ["MoPlayfair", "PlayfairDisplay-VF.ttf", { weight: "400 900" }], ["MoNotoSerif", "NotoSerifDisplay-Italic-VF.ttf", { weight: "100 900", style: "italic" }],
+  ["MoNewsreader", "Newsreader-Medium36.ttf", { weight: "500" }], ["MoStix", "STIXTwoText-Italic-VF.ttf", { weight: "400 700", style: "italic" }], ["MoLuxurious", "LuxuriousScript-Regular.ttf", {}],
+  ["MoAllura", "Allura-Regular.ttf", {}], ["MoGreatVibes", "GreatVibes-Regular.ttf", {}],
+  ["MoBaloo", "Baloo2-ExtraBold.ttf", { weight: "800" }], ["MoOswald", "Oswald-VF.ttf", { weight: "200 700" }], ["MoBodoni", "LibreBodoni-Italic-VF.ttf", { weight: "400 700", style: "italic" }],
+];
+
+/** Vai chữ: họ, nét, giãn chữ (em) đã thử với tiếng Việt. */
+export type Vai = { ho: string; net: number; nghieng?: boolean; gian: number; /** khe từ cộng thêm, em */ gianTu?: number; /** ép ngang, 1 = nguyên */ ep?: number };
+export const VAI = {
+  popDam: { ho: "MoPoppins", net: 800, gian: -0.05 }, popDam7: { ho: "MoPoppins", net: 700, gian: -0.052 },
+  popManh: { ho: "MoPoppins", net: 300, gian: -0.035 }, popRatManh: { ho: "MoPoppins", net: 200, gian: -0.035 },
+  grotManh: { ho: "MoInterTight", net: 300, gian: -0.045 }, grotVua: { ho: "MoInterTight", net: 500, gian: -0.02 },
+  grotDam: { ho: "MoInterTight", net: 700, gian: -0.045 }, grotNghieng: { ho: "MoInterTight", net: 680, nghieng: true, gian: -0.045 },
+  lexManh: { ho: "MoLexend", net: 250, gian: -0.045 }, lexDam: { ho: "MoLexend", net: 680, gian: -0.027 }, lexRatDam: { ho: "MoLexend", net: 800, gian: -0.022 },
+  serifDam: { ho: "MoPlayfair", net: 700, gian: -0.043 }, serifThuong: { ho: "MoPlayfair", net: 400, gian: -0.04 },
+  serifNghieng: { ho: "MoNotoSerif", net: 500, nghieng: true, gian: -0.055 }, serifNghiengDam: { ho: "MoNotoSerif", net: 650, nghieng: true, gian: -0.055 },
+  thanh: { ho: "MoInter", net: 700, gian: -0.005 }, // chữ khoét trong thanh (041)
+  grotThuong: { ho: "MoInterTight", net: 400, gian: -0.035 }, grotManhNghieng: { ho: "MoInterTight", net: 300, nghieng: true, gian: -0.04 },
+  sanDam: { ho: "MoLexend", net: 900, gian: 0 }, // nằm sàn, dán tường (066)
+  hepSo: { ho: "MoInterTight", net: 700, gian: -0.02, ep: 0.845 }, hepDonVi: { ho: "MoInterTight", net: 700, gian: -0.01, ep: 0.887 }, oswald: { ho: "MoOswald", net: 400, gian: 0.02 }, // 101
+  lexVuaKinh: { ho: "MoLexend", net: 470, gian: -0.012 }, // 080
+  neon: { ho: "MoInterTight", net: 700, gian: -0.05 }, // 029
+  bodoni: { ho: "MoBodoni", net: 600, nghieng: true, gian: -0.03 }, bodoniManh: { ho: "MoBodoni", net: 400, nghieng: true, gian: -0.03 },
+  allura: { ho: "MoAllura", net: 400, gian: -0.02 }, greatVibes: { ho: "MoGreatVibes", net: 400, gian: -0.03, gianTu: 0.12 },
+} as const satisfies Record<string, Vai>;
+export type TenVai = keyof typeof VAI;
+/** Chữ HOA Poppins siết sát thì «THUẾ ĐẤT» dính nhau, nên nới khe từ. */
+export const kheTu = (s: string, v: Vai) => (v.gianTu ?? 0) + (v.ho === "MoPoppins" && s === s.toLocaleUpperCase("vi") ? 0.08 : 0);
+
+let daNap = false;
+const nap: Promise<void> | null = typeof document === "undefined" ? null : (() => {
+  const cho = delayRender("font melissaorta");
+  return Promise.all(TEP.map(([ho, tep, d]) => new FontFace(ho, `url(${staticFile(`melissaorta/fonts/${tep}`)})`, d).load().then((x) => document.fonts.add(x))))
+    .then(() => { daNap = true; continueRender(cho); }).catch((e) => cancelRender(e));
+})();
+
+/** true khi font đã sẵn. Chưa sẵn thì không được đo: đo bằng font dự phòng ra khối sai. Khung chỉ được chụp sau khi khối đã vẽ lại. */
+export const useFontSan = () => {
+  const [san, datSan] = useState(daNap);
+  useLayoutEffect(() => {
+    if (san) return;
+    const cho = delayRender("đo chữ melissaorta");
+    let con = true;
+    nap?.then(() => { if (con) datSan(true); });
+    return () => { con = false; continueRender(cho); };
+  }, [san]);
+  return san;
+};
+
+export type SoDo = { cot: Cot; rong: number; len: number; xuong: number };
+const NHO = new Map<string, SoDo>();
+const TI_LE = 0.5; // đo ở nửa cỡ rồi nhân đôi: chính xác 2 px, nhanh gấp 4
+const THANH_MU = /[\u0300-\u0303\u0306\u0309\u0323]/g; // không gồm móc ơ ư: móc là một phần thân
+
+type Muc = { /** 1 = điểm có mực */ o: Uint8Array; /** hàng mực đầu và cuối của từng cột; -1 = cột trống */ a: Int32Array; b: Int32Array };
+const quetMuc = (x: CanvasRenderingContext2D, w: number, h: number): Muc => {
+  const { data } = x.getImageData(0, 0, w, h);
+  const o = new Uint8Array(w * h);
+  const a = new Int32Array(w).fill(-1); const b = new Int32Array(w).fill(-1);
+  for (let i = 0; i < w; i++) for (let j = 0; j < h; j++) if (data[(j * w + i) * 4 + 3] > 96) { o[j * w + i] = 1; if (a[i] < 0) a[i] = j; b[i] = j; }
+  return { o, a, b };
+};
+/** Cột i có mực của dấu trong khoảng hàng [tu, den) không. Xét cả cột chứ không chỉ mép: dấu nặng có thể nằm trên vòng đuôi g của font viết tay. */
+const coDau = (du: Muc, tran: Muc, w: number, i: number, tu: number, den: number) => {
+  let n = 0;
+  for (let j = tu; j < den; j++) if (du.o[j * w + i] && !tran.o[j * w + i] && ++n >= 2) return 1;
+  return 0;
+};
+
+/** Đo mực từng cột của một cụm chữ, kể cả khi xoay. Gốc: x = điểm đặt bút, y = chân chữ. */
+export const doChu = (s: string, tenVai: TenVai, co: number, xoay = 0): SoDo => {
+  const khoa = `${s}|${tenVai}|${co.toFixed(1)}|${xoay}`;
+  const cu = NHO.get(khoa);
+  if (cu) return cu;
+  const v: Vai = VAI[tenVai];
+  const c = co * TI_LE;
+  const x = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  if (!x) throw new Error("không mở được canvas để đo chữ");
+  const dat = () => { x.font = `${v.nghieng ? "italic " : ""}${v.net} ${c}px ${v.ho}`; x.letterSpacing = `${v.gian * c}px`; x.wordSpacing = `${kheTu(s, v) * c}px`; x.textBaseline = "alphabetic"; };
+  dat();
+  const m = x.measureText(s);
+  const le = Math.ceil(c * 0.6);
+  const rongChu = m.width * (v.ep ?? 1);
+  const w = Math.ceil(rongChu) + le * 2;
+  const chan = Math.ceil(c * 1.7 + Math.abs(Math.sin((xoay * Math.PI) / 180)) * rongChu);
+  const h = Math.ceil(chan * 2);
+  x.canvas.width = w; x.canvas.height = h;
+  const ve = (chu: string): Muc => {
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    x.clearRect(0, 0, w, h);
+    x.translate(le, chan);
+    x.rotate((xoay * Math.PI) / 180);
+    x.scale(v.ep ?? 1, 1);
+    dat();
+    x.fillText(chu, 0, 0);
+    return quetMuc(x, w, h);
+  };
+  const du = ve(s);
+  const tran = ve(s.normalize("NFD").replace(THANH_MU, "").normalize("NFC"));
+  let i0 = 0; let i1 = w;
+  while (i0 < i1 && du.a[i0] < 0) i0++;
+  while (i1 > i0 && du.a[i1 - 1] < 0) i1--;
+  const gap = 1 / TI_LE;
+  const n = (i1 - i0) * gap;
+  const cot: Cot = { x0: (i0 - le) * gap, tren: new Float64Array(n).fill(-Infinity), duoi: new Float64Array(n).fill(-Infinity), dTren: new Uint8Array(n), dDuoi: new Uint8Array(n) };
+  for (let i = i0; i < i1; i++) {
+    if (du.a[i] < 0) continue;
+    const dTren = coDau(du, tran, w, i, 0, chan); const dDuoi = coDau(du, tran, w, i, chan, h);
+    for (let g = 0; g < gap; g++) {
+      const t = (i - i0) * gap + g;
+      cot.tren[t] = (chan - du.a[i]) * gap;
+      cot.duoi[t] = (du.b[i] + 1 - chan) * gap;
+      cot.dTren[t] = dTren;
+      cot.dDuoi[t] = dDuoi;
+    }
+  }
+  const ra: SoDo = { cot, rong: rongChu * gap, len: m.fontBoundingBoxAscent * gap, xuong: m.fontBoundingBoxDescent * gap };
+  NHO.set(khoa, ra);
+  return ra;
+};

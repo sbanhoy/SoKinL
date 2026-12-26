@@ -1,0 +1,148 @@
+// dong.ts: chuyển động chữ @melissaortarealtor, hàm thuần. k = số khung 30 hình/giây kể từ giờ vào của từng từ.
+// Số đo: QUY-TAC-CHU.md mục 6. Quãng còn lại = D × r^k; nhoè chỉ theo trục đi.
+export type Huong = "len" | "xuong" | "trai" | "phai"; // len = từ dưới lên; phai = từ trái sang phải
+/** Con lắc tắt dần quanh chân giữa của từ: góc = goc·e^(-k/tat)·cos(2πk/chuKy); x lắc theo, trễ `tre` khung. */
+export type Lac = { goc: number; tat: number; chuKy: number; x: number; tre: number };
+/** Từng ký tự lật quanh trục đứng: góc đi từ `tu` độ về 0 trong `dai` khung; `vong` = quay đi rồi quay về (101). */
+export type Lat = { tu: number; dai: number; vong?: boolean };
+export type Vao = {
+  D: number; r: number; /** số khung để rõ hẳn */ mo: number; huong: Huong; /** sigma nhoè theo px mỗi khung */ nhoe: number;
+  /** độ lệch đo từng khung, thay cho D·r^k; hết bảng là về chỗ. Âm = đã vọt quá đích */ bang?: readonly number[];
+  lac?: Lac; lat?: Lat; /** cỡ lúc vào, về 1 theo cùng nhịp r */ tu?: number;
+  /** đường vào riêng khi D·r^k không tả nổi: trả phần khác mặc định (x, y px so với chỗ yên; co, xoay, duc, nhoeX, nhoeY, lat). Có hàm này thì D, r, bang bị bỏ qua */ tuDo?: (k: number) => Partial<TrangThai>;
+};
+/** Lối ra riêng: g = số khung từ lúc ra; x, y, nhoe, xoay cộng thêm; duc, tiLe, co nhân vào; null = tắt hẳn. */
+export type RaRieng = (g: number) => Partial<TrangThai> | null;
+export type Ra = { kieu: "rieng"; k: number; ham: RaRieng } | { kieu: "hut"; k: number } | { kieu: "quet"; k: number } | { kieu: "roi"; k: number } | { kieu: "cat"; k: number } | { kieu: "mo"; k: number; dai: number } | { kieu: "bay"; k: number } | { kieu: "phong"; k: number };
+export type TrangThai = { x: number; y: number; nhoeX: number; nhoeY: number; duc: number; tiLe: number; /** độ, quanh chân giữa của từ */ xoay: number; /** bề ngang của ký tự đang lật, âm = thấy mặt sau */ lat: number; /** cỡ riêng của mảnh lúc vào */ co: number };
+
+/** Bảng thưa [khung, trị số] ra bảng đủ từng khung. */
+export const noiBang = (cap: ReadonlyArray<readonly [number, number]>): number[] => Array.from({ length: cap[cap.length - 1][0] + 1 }, (_, k) => {
+  const j = Math.max(1, cap.findIndex(([x]) => x >= k));
+  const [[x0, y0], [x1, y1]] = [cap[j - 1], cap[j]];
+  return y0 + ((y1 - y0) * (k - x0)) / (x1 - x0);
+});
+/** Quãng còn lại của đường cubic-bezier(x1,y1,x2,y2) đi hết D px trong `dai` khung. */
+export const bangBezier = (D: number, dai: number, [x1, y1, x2, y2]: readonly [number, number, number, number]): number[] => Array.from({ length: Math.ceil(dai) + 1 }, (_, k) => {
+  const c = (t: number, a: number, b: number) => 3 * a * t * (1 - t) ** 2 + 3 * b * t * t * (1 - t) + t ** 3;
+  let lo = 0; let hi = 1;
+  for (let i = 0; i < 30; i++) { const g = (lo + hi) / 2; if (c(g, x1, x2) < Math.min(1, k / dai)) lo = g; else hi = g; }
+  return D * (1 - c((lo + hi) / 2, y1, y2));
+});
+
+const TAT_LAC: Lac = { goc: 4.2, tat: 20, chuKy: 28, x: 9, tre: 5 };
+export const VAO = {
+  mo: { D: 230, r: 0.88, mo: 10, huong: "len", nhoe: 0.4 }, // từ mở, êm (001)
+  thuong: { D: 185, r: 0.8, mo: 6, huong: "len", nhoe: 0.25 },
+  chot: { D: 200, r: 0.8, mo: 4, huong: "len", nhoe: 0.3 }, // 001, 079
+  gat: { D: 180, r: 0.68, mo: 8, huong: "len", nhoe: 0.22 }, // 127
+  sauDau: { D: 150, r: 0.73, mo: 3, huong: "len", nhoe: 0.28 }, // 006
+  gach: { D: 198, r: 0.83, mo: 10, huong: "len", nhoe: 0.42 }, // 050
+  cuon: { D: 50, r: 0.85, mo: 13, huong: "len", nhoe: 0 }, // 103
+  quet: { D: 340, r: 0.75, mo: 4, huong: "phai", nhoe: 0.3 }, // 010, phanh êm
+  quetLac: { D: 150, r: 0.75, mo: 2, huong: "phai", nhoe: 0.3, bang: noiBang([[0, 150], [1, 71], [2, 19], [3, -14], [4, -40], [5, -59], [6, -74], [8, -92], [10, -99], [13, -94], [16, -76], [19, -51], [22, -23], [25, 2], [28, 22], [31, 35], [37, 42], [43, 31], [49, 15], [55, 4], [62, 0]]) }, // 008
+  roiTo: { D: 305, r: 0.5, mo: 4, huong: "xuong", nhoe: 0.12, lac: TAT_LAC, bang: [305, 72, -44, -92, -120, -126, -118, -104, -86, -67, -48, -31, -15, -3, 8, 15, 19, 21, 22, 20, 14, 7, 1, -3, -5, 0] }, // 094 từ to
+  roiNho: { D: 108, r: 0.5, mo: 4, huong: "xuong", nhoe: 0.12, lac: { ...TAT_LAC, goc: 5 }, bang: [108, 17, -35, -65, -81, -88, -90, -87, -81, -72, -62, -41, -22, -8, 1, 4, 4, 1, -2, -4, 0] }, // 094 từ nhỏ
+  sapNho: { D: 45, r: 0.35, mo: 2, huong: "xuong", nhoe: 0.3, bang: [45, 5, 0] }, // 081 dòng nhỏ
+  sapTo: { D: 95, r: 0.6, mo: 2, huong: "phai", nhoe: 0.7 }, // 081 từ chốt
+  tuong: { D: 217, r: 0.8, mo: 9, huong: "len", nhoe: 0.17, bang: bangBezier(217, 17.1, [0.15, 0.72, 0.26, 0.985]) }, // 035
+  san: { D: 45, r: 0.72, mo: 8, huong: "phai", nhoe: 0.3 }, // 066 từng ký tự
+  hien: { D: 0, r: 0.5, mo: 1, huong: "len", nhoe: 0 }, // hiện cứng, nháy bằng `chop`
+  latMai: { D: 0, r: 0.5, mo: 8, huong: "len", nhoe: 0, lat: { tu: 133, dai: 18.3, vong: true } }, // 101 dòng nhỏ
+  moCham: { D: 0, r: 0.5, mo: 11, huong: "len", nhoe: 0 }, // 101 khối số
+} as const satisfies Record<string, Vao>;
+
+const kep01 = (v: number) => Math.min(1, Math.max(0, v));
+export const quangVao = (v: Vao, k: number) => {
+  if (!v.bang) return v.D * Math.pow(v.r, k);
+  const i = Math.floor(k);
+  const [a, b] = [v.bang[i] ?? 0, v.bang[i + 1] ?? 0];
+  return a + (b - a) * (k - i);
+};
+const goc = (l: Lac, k: number) => l.goc * Math.exp(-k / l.tat) * Math.cos((2 * Math.PI * k) / l.chuKy);
+const beLat = (l: Lat, k: number) => {
+  const u = Math.min(1, k / l.dai);
+  return Math.cos(((l.vong ? (l.tu * (1 - Math.cos(2 * Math.PI * u))) / 2 : (l.tu * (1 + Math.cos(Math.PI * u))) / 2) * Math.PI) / 180);
+};
+/** Quãng dời khi ra, đo từng khung. */
+const RA_QUET = [0, 9, 33, 70, 150, 400]; // 010
+const RA_ROI = [0, 9, 22, 42, 65, 111]; // 124
+const theoBang = (b: readonly number[], g: number) => { const i = Math.floor(g); return b[i] + ((b[i + 1] ?? b[i]) - b[i]) * (g - i); };
+export const HUT = 2; // số khung bị hút về đỉnh đầu (006)
+
+/** Bay lên khi ra (127): bắt đầu gần như đứng yên, mỗi khung nhanh hơn 1,2 lần, tới -262 px ở 700 ms. */
+const quangBay = (g: number) => 5.65 * (Math.pow(1.73, g / 3) - 1);
+const HET_BAY = 22.8; // khung
+/** Phóng cả khối rồi thay cụm (103): đo từng khung. */
+const PHONG = [1, 1.006, 1.011, 1.022, 1.035, 1.05, 1.075, 1.1];
+
+/** Chớp tắt tính theo khung THẬT của video: mỗi lần tắt dài 1 khung 30 hình/giây, giữa hai lần luôn có khung sáng. */
+export const dangTat = (k: number, chop: readonly number[], fps: number): boolean => {
+  const n = Math.round((k * fps) / 30 + 1e-6); // cộng chút xíu: 25 fps có k rơi đúng .5
+  const dai = Math.max(1, Math.round(fps / 30));
+  let het = -2;
+  return chop.some((c) => {
+    const dau = Math.max(Math.round((c * fps) / 30), het + 2);
+    het = dau + dai - 1;
+    return n >= dau && n <= het;
+  });
+};
+
+const YEN: TrangThai = { x: 0, y: 0, nhoeX: 0, nhoeY: 0, duc: 1, tiLe: 1, xoay: 0, lat: 1, co: 1 };
+const cong = (s: TrangThai, r: Partial<TrangThai>): TrangThai => ({
+  x: s.x + (r.x ?? 0), y: s.y + (r.y ?? 0), nhoeX: Math.max(s.nhoeX, r.nhoeX ?? 0), nhoeY: Math.max(s.nhoeY, r.nhoeY ?? 0), xoay: s.xoay + (r.xoay ?? 0),
+  duc: s.duc * (r.duc ?? 1), tiLe: s.tiLe * (r.tiLe ?? 1), co: s.co * (r.co ?? 1), lat: s.lat * (r.lat ?? 1),
+});
+/** Ghép lối ra vào trạng thái đang giữ (đường vào `tuDo`, lối ra `rieng`). */
+const themRa = (s: TrangThai, k: number, ra?: Ra): TrangThai | null => {
+  const g = ra ? k - ra.k : -1;
+  if (!ra || g < 0) return s;
+  if (ra.kieu === "rieng") { const r = ra.ham(g); return r && cong(s, r); }
+  const chuan = trangThai({ k: 999 + g, vao: { D: 0, r: 0.5, mo: 1, huong: "len", nhoe: 0 }, ra: { ...ra, k: 999 } });
+  return chuan && cong(s, chuan);
+};
+
+export const trangThai = ({ k, vao, ra }: { k: number; vao: Vao; ra?: Ra }): TrangThai | null => {
+  if (k < 0) return null;
+  if (vao.tuDo) return themRa({ ...YEN, ...vao.tuDo(k) }, k, ra);
+  if (ra?.kieu === "rieng") return themRa(trangThai({ k, vao }) as TrangThai, k, ra);
+  const con = quangVao(vao, k);
+  const v = Math.abs(con - quangVao(vao, k + 1));
+  const dau = vao.huong === "len" || vao.huong === "trai" ? 1 : -1;
+  const doc = vao.huong === "len" || vao.huong === "xuong";
+  const sigma = Math.min(20, v * vao.nhoe);
+  let duc = kep01(0.2 + (0.8 * k) / vao.mo);
+  let y = doc ? dau * con : 0;
+  let nhoeY = doc ? sigma : 0;
+  let tiLe = 1;
+  let x = doc ? 0 : dau * con;
+  let nhoeX = doc ? 0 : sigma;
+  if (vao.lac && k >= vao.lac.tre) x += (vao.lac.x / vao.lac.goc) * goc(vao.lac, k - vao.lac.tre);
+  const g = ra ? k - ra.k : -1;
+  if (ra && g >= 0) {
+    if (ra.kieu === "cat") return null;
+    if (ra.kieu === "phong") {
+      if (g >= PHONG.length - 1e-6) return null; // mốc lời là số lẻ, sai số thực không được để sót vài chữ
+      const i = Math.floor(g);
+      tiLe = PHONG[i] + ((PHONG[i + 1] ?? PHONG[i]) - PHONG[i]) * (g - i);
+    } else if (ra.kieu === "hut") {
+      if (g >= HUT - 1e-6) return null;
+    } else if (ra.kieu === "quet" || ra.kieu === "roi") {
+      const b = ra.kieu === "quet" ? RA_QUET : RA_ROI;
+      if (g >= b.length - 1e-6) return null;
+      const d = theoBang(b, g);
+      const vRa = d - theoBang(b, Math.max(0, g - 1));
+      if (ra.kieu === "quet") { x += d; nhoeX = Math.max(nhoeX, Math.min(60, vRa * 0.3)); } else { y += d; nhoeY = Math.max(nhoeY, Math.min(20, vRa * 0.25)); }
+      duc *= 1 - Math.pow(g / b.length, 4);
+    } else if (ra.kieu === "mo") {
+      if (g >= ra.dai) return null;
+      duc *= 1 - g / ra.dai;
+    } else {
+      if (g >= HET_BAY) return null;
+      y -= quangBay(g);
+      nhoeY = Math.max(nhoeY, Math.min(20, (quangBay(g) - quangBay(Math.max(0, g - 1))) * 0.25));
+      duc *= 1 - Math.pow(g / HET_BAY, 3);
+    }
+  }
+  return { x, y, nhoeX, nhoeY, duc, tiLe, xoay: vao.lac ? goc(vao.lac, k) : 0, lat: vao.lat ? beLat(vao.lat, k) : 1, co: vao.tu === undefined ? 1 : 1 + (vao.tu - 1) * Math.pow(vao.r, k) };
+};

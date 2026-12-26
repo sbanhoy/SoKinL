@@ -12,6 +12,8 @@ Lời anh Long 22/12/2026, theo thứ tự:
 → Nâng hiệu ứng = thay chữ. **Không** đổi nền, ánh sáng, màu cảnh, thẻ hay chuyển động. Tông đêm ấm chỉ thuộc clip mẫu Diamond Sky.
 Khi đặt vào một video minimal thì `UU-TIEN.md` của skill vẫn thắng.
 
+**Nguồn thứ hai (24/12/2026):** `melissaorta/QUY-TAC-CHU.md`, chép từ @melissaortarealtor theo lời anh Long, có 89 kiểu. File này (kelssie3) vẫn là công thức mặc định; khi chọn một kiểu Melissa thì số đo trong file kiểu đó thắng bảng công thức dưới đây.
+
 ## Công thức chữ (mổ từng khung 3 video kelssie3 `20260707`, `20260831`, `20260905`)
 | Yếu tố | kelssie3 | Mình làm (`chu.tsx`) |
 |---|---|---|

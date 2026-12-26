@@ -1,0 +1,181 @@
+// ChuMo.tsx: vẽ khối chữ kiểu @melissaortarealtor.
+//   <ChuMo kieu="difference-word-flicker-lockup" cau="Căn này|_chưa tới_|*3 tỷ*" hop={{ x: 70, y: 180, rong: 620, cao: 560 }} bd={10} kt={70} />
+// Đặt SAU nền, TRƯỚC lớp người đã tách. Từ đầu tới nền không thẻ cha nào được có transform, opacity < 1, filter, mask, will-change, isolation:
+// có một cái là từ đảo màu ra trắng trơn (QUY-TAC-CHU.md mục 4).
+import React, { useId, useMemo } from "react";
+import { useCurrentFrame, useVideoConfig } from "remotion";
+import { HUT, type Ra, type TrangThai, dangTat, trangThai } from "./dong";
+import { chiaTu, demTu, tachCau } from "./khoa";
+import { KIEU_MO, type KieuMo, type TuyChon, tenKieu } from "./kieu";
+import { type BonGoc, gocLuc, maTran } from "./mat";
+import { TiaSang } from "./TiaSang";
+import { VAI, type Vai, doChu, kheTu, useFontSan } from "./phong";
+import { type Bong, type Khoi, type Mieng, type Neon, type Ton, coBong, vuaHop, voiGian } from "./xep";
+
+const RUOT: Record<"bac" | "sang" | "vang", string> = {
+  bac: "linear-gradient(93deg,#fff 0 20%,#dddcde 25%,#d2d1d4 58%,#fff 64% 76%,#a3a2a5 80%,#cfcecf 83% 88%,#fff 92%)",
+  sang: "linear-gradient(90deg,#BFC7BF 8%,#DCDEDA 38%,#fff 88%)",
+  vang: "linear-gradient(90deg,#FBEE9A,#EBC566 48%,#DDAA4C)",
+};
+const mauPhang = (t: Ton) => (t === "den" ? "#0A0D08" : typeof t === "object" ? ("dao" in t ? t.dao : "mau" in t ? t.mau : "ruot" in t ? "#fff" : t.sang) : "#fff");
+const laNeon = (t: Ton): t is Neon => typeof t === "object" && "quang" in t;
+const toMau = (t: Ton): React.CSSProperties => (typeof t === "object" && "ruot" in t ? { backgroundImage: t.ruot, backgroundSize: "cover", backgroundPosition: "center", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" } : laNeon(t) ? { backgroundImage: `linear-gradient(180deg,${t.day} 22%,${t.sang} 46%,${t.sang} 54%,${t.day} 78%)`, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" } : t === "bac" || t === "sang" || t === "vang" ? { backgroundImage: RUOT[t], WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" } : { color: mauPhang(t) });
+const laDao = (t: Ton) => typeof t === "object" && "dao" in t;
+
+type Lop = "ca" | "chu" | "bong" | "dam" | "nhan" | "san"; // chữ kèm bóng · chỉ chữ · chỉ bóng · lớp làm sáng nền dưới chữ đảo · nhân sáng chữ đã đảo · màu sàn
+/** color-dodge với xám g chia nền cho (1 - g), tức nhân độ sáng `nhan` lần. */
+const xamNhan = (nhan: number) => { const g = Math.round(255 * (1 - 1 / Math.max(1, nhan))); return `rgb(${g},${g},${g})`; };
+/** Nhoè một trục rồi thêm bóng đã khoét phần nằm dưới chữ (chữ đang mờ dần không bị xỉn). */
+const BoLoc: React.FC<{ id: string; s: TrangThai; bong: Bong | null; lop: Lop; quang?: { mau: string; co: number } }> = ({ id, s, bong, lop, quang }) => (
+  <svg width="0" height="0" style={{ position: "absolute" }}>
+    <filter id={id} x={quang ? "-60%" : "-30%"} y="-40%" width={quang ? "220%" : "160%"} height="180%" colorInterpolationFilters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation={`${s.nhoeX.toFixed(2)} ${s.nhoeY.toFixed(2)}`} result="chu" />
+      {bong && lop !== "chu" ? (
+        <>
+          <feOffset in="chu" dx={bong[0]} dy={bong[1]} result="o" />
+          <feGaussianBlur in="o" stdDeviation={bong[2]} result="b" />
+          <feFlood floodColor="#000" floodOpacity={bong[3]} />
+          <feComposite in2="b" operator="in" result="bong" />
+          <feComposite in="bong" in2="chu" operator="out" result="khoet" />
+          {lop === "ca" ? <feMerge><feMergeNode in="khoet" /><feMergeNode in="chu" /></feMerge> : null}
+        </>
+      ) : null}
+      {quang ? (
+        <>
+          {/* quầng hai tầng: bản sao màu sẫm nhoè sigma 90 và 38 (chữ 405 px) rồi nhân độ đục (029) */}
+          <feFlood floodColor={quang.mau} /><feComposite in2="chu" operator="in" result="sam" />
+          <feGaussianBlur in="sam" stdDeviation={0.222 * quang.co} /><feComponentTransfer result="xa"><feFuncA type="linear" slope={1.75} /></feComponentTransfer>
+          <feGaussianBlur in="sam" stdDeviation={0.094 * quang.co} /><feComponentTransfer result="gan"><feFuncA type="linear" slope={1.55} /></feComponentTransfer>
+          <feMerge><feMergeNode in="xa" /><feMergeNode in="gan" />{bong ? <feMergeNode in="khoet" /> : null}<feMergeNode in="chu" /></feMerge>
+        </>
+      ) : null}
+    </filter>
+  </svg>
+);
+
+const LE = 0.35; // đệm hai bên (em) để nét nghiêng, đuôi viết tay không bị cắt khi tô ruột chữ
+type VeProps = { m: Mieng; s: TrangThai; bong: Bong | null; lop: Lop; x: number; y: number; cuonY: number; duc: number; /** tâm khối đang thấy, để phóng cả khối */ tam: [number, number]; /** matrix3d của mặt phẳng được dán */ mat?: string; /** chuyển động của cả khối quanh tâm `tam` */ ca?: { x?: number; y?: number; tiLe?: number; xoay?: number } };
+export const VeLop: React.FC<VeProps> = ({ m, s, bong, lop, x, y, cuonY, duc, tam, mat, ca }) => {
+  const id = "mo" + useId().replace(/[^a-zA-Z0-9]/g, "");
+  const v: Vai = VAI[m.vai];
+  const { len, xuong } = doChu(m.s, m.vai, m.co);
+  const chan = (2 * m.co - (len + xuong)) / 2 + len; // chân chữ trong hộp cao 2em
+  const trai = x - LE * m.co;
+  const dinh = y - chan;
+  const neon = laNeon(m.ton) ? { mau: m.ton.quang, co: m.co } : undefined;
+  const loc = neon !== undefined || (bong !== null && lop !== "chu") || s.nhoeX > 0.15 || s.nhoeY > 0.15;
+  const tiCa = s.tiLe * (ca?.tiLe ?? 1);
+  const phong = `${ca?.x || ca?.y ? `translate(${(ca.x ?? 0).toFixed(2)}px,${(ca.y ?? 0).toFixed(2)}px) ` : ""}${ca?.xoay ? `rotate(${ca.xoay.toFixed(3)}deg) ` : ""}${tiCa === 1 ? "" : `scale(${tiCa.toFixed(4)}) `}`;
+  const giua = LE * m.co + doChu(m.s, m.vai, m.co).rong / 2;
+  const dungGiua = s.xoay || s.lat !== 1 || s.co !== 1 ? `translateX(${giua - LE * m.co}px) rotate(${s.xoay.toFixed(3)}deg) scale(${(s.lat * s.co).toFixed(4)},${s.co.toFixed(4)}) translateX(${LE * m.co - giua}px) ` : "";
+  const trong = `${dungGiua}${m.xoay ? `rotate(${m.xoay}deg) ` : ""}${v.ep ? `scaleX(${v.ep})` : ""}`;
+  const tron = !laDao(m.ton) || lop === "bong" ? undefined : lop === "dam" || lop === "nhan" ? "color-dodge" : lop === "san" ? "lighten" : "difference";
+  const than = (
+    <div style={{ position: "absolute", left: trai, top: dinh, height: 2 * m.co, transform: `${phong}translate(${s.x.toFixed(2)}px,${(s.y + cuonY).toFixed(2)}px)`, transformOrigin: `${(tam[0] - trai).toFixed(1)}px ${(tam[1] - dinh).toFixed(1)}px`, opacity: s.duc * duc * (s.lat < 0 ? 0.45 : 1), mixBlendMode: mat ? undefined : tron, filter: loc ? `url(#${id})` : undefined }}>
+      {loc ? <BoLoc id={id} s={s} bong={neon ? (m.bong ?? null) : bong} lop={lop} quang={neon} /> : null}
+      <span style={{ display: "inline-block", whiteSpace: "pre", padding: `0 ${LE}em`, fontFamily: v.ho, fontWeight: v.net, fontStyle: v.nghieng ? "italic" : "normal", fontSize: m.co, lineHeight: 2, letterSpacing: `${v.gian}em`, wordSpacing: `${kheTu(m.s, v)}em`, transform: trong || undefined, transformOrigin: `${LE * m.co}px ${chan}px`, WebkitTextStroke: m.vien ? `${m.vien}px ${mauPhang(m.ton)}` : undefined, ...(lop === "dam" ? { color: "#404040" /* chia cho 0,75: nền sáng lên trắng, nền tối gần như đứng yên */ } : lop === "nhan" ? { color: xamNhan(m.ruc?.nhan ?? 1) } : lop === "san" ? { color: m.ruc?.san } : toMau(m.ton)) }}>{m.s}</span>
+    </div>
+  );
+  // trộn màu phải nằm ở thẻ ngoài cùng, phối cảnh nằm trong
+  return mat ? <div style={{ position: "absolute", left: 0, top: 0, width: 1, height: 1, transformOrigin: "0 0", transform: mat, mixBlendMode: tron }}>{than}</div> : than;
+};
+/** Từ đảo màu có bóng thì vẽ hai lớp anh em: bóng trộn thường, rồi chữ trộn difference. */
+const VeMieng: React.FC<Omit<VeProps, "lop">> = (p) => (laDao(p.m.ton) && (p.bong || p.m.dam || p.m.ruc) ? <>{p.bong ? <VeLop {...p} lop="bong" /> : null}{p.m.dam ? <VeLop {...p} bong={null} duc={p.duc * p.m.dam} lop="dam" /> : null}<VeLop {...p} lop="chu" />{p.m.ruc ? <VeLop {...p} bong={null} lop="nhan" /> : null}{p.m.ruc?.san ? <VeLop {...p} bong={null} lop="san" /> : null}</> : <VeLop {...p} lop="ca" />);
+
+/** Đường cuộn đo ở mốc 103 (22 khung). */
+const CUON = [0, 1, 2, 4, 6, 11, 16, 22, 30, 36, 40, 44, 46, 48, 51, 52, 54, 55, 56, 57, 58, 59, 60].map((x) => x / 60);
+const duongCuon = (g: number) => {
+  const t = Math.min(CUON.length - 1, Math.max(0, g));
+  const i = Math.floor(t);
+  return CUON[i] + ((CUON[i + 1] ?? CUON[i]) - CUON[i]) * (t - i);
+};
+/** Dòng thứ h (từ dòng ba trở đi) vào thì cả chồng cuộn lên một nấc, dòng h - 2 mờ đi. */
+const tinhCuon = (khoi: Khoi, giay: number[], k: number) => {
+  const chan = khoi.mieng.reduce<number[]>((a, m) => { a[m.hang] = m.y; return a; }, []);
+  const vao = khoi.mieng.reduce<number[]>((a, m, i) => { a[m.hang] = Math.min(a[m.hang] ?? 1e9, giay[i]); return a; }, []);
+  const y = chan.reduce((t, c, h) => (h < 2 ? t : t - (c - chan[h - 1]) * duongCuon(k - vao[h] - 1)), 0);
+  const duc = (h: number) => (h + 2 >= chan.length ? 1 : Math.max(0, 1 - Math.max(0, k - vao[h + 2] - 6) / 8));
+  return { y, duc };
+};
+
+export type HopChu = { x: number; y: number; rong: number; cao: number; can?: "trai" | "giua" | "phai"; /** canh dọc trong hộp; chữ đứng trên mái, lan can thì "duoi" */ dung?: "tren" | "giua" | "duoi" };
+export type ChuMoProps = Partial<TuyChon> & {
+  kieu: string;
+  /** | xuống dòng · *từ khoá* · _giọng mềm_ */
+  cau: string;
+  hop: HopChu;
+  bd: number;
+  kt?: number;
+  /** khung video bắt đầu của TỪNG TỪ theo thứ tự đọc, tính từ bd (lấy từ mốc lời). Phải đủ số từ. */
+  moc?: number[];
+  /** dán lên mặt phẳng: 4 góc [trên trái, trên phải, dưới phải, dưới trái] trên khung hình, hoặc mảng mỗi khung một bộ tính từ bd. hop chỉ còn dùng rong, cao, can */
+  dan?: BonGoc | readonly BonGoc[];
+  /** đỉnh đầu người, cho lối ra «hút về đầu»; mặc định dưới giữa khối */
+  dinhDau?: [number, number];
+  /** false cho video minimal (UU-TIEN.md cấm chớp) */
+  chop?: boolean;
+};
+
+const CO_NHO = 30; // px: dưới cỡ này trên điện thoại không đọc nổi
+export const xepKhoi = (kieu: string, cau: string, rong: number, cao: number, o: TuyChon): { K: KieuMo; khoi: Khoi; soTu: number } => {
+  const K = KIEU_MO[kieu];
+  if (!K) throw new Error(`Không có kiểu «${kieu}». Có: ${tenKieu().join(", ")}`);
+  const dong = tachCau(cau);
+  if (dong.length === 0) throw new Error("ChuMo: câu rỗng");
+  const khoi = vuaHop(voiGian(K.gian, () => K.dung(dong, o)), rong, cao, K.cuon);
+  const nho = khoi.mieng.reduce((a, m) => (m.co < a.co ? m : a));
+  if (nho.co < CO_NHO) throw new Error(`ChuMo «${kieu}»: «${nho.s}» chỉ còn ${nho.co.toFixed(0)} px trong hộp ${rong}x${cao}. Thêm | để xuống dòng, bớt chữ hoặc nới hộp`);
+  const matMau = khoi.mieng.find((m) => (typeof m.ton === "string" ? m.ton !== "trang" && m.ton !== "den" : "dao" in m.ton) && /\p{Extended_Pictographic}/u.test(m.s));
+  if (matMau) throw new Error(`ChuMo «${kieu}»: emoji trong «${matMau.s}» sẽ mất màu, bỏ emoji khỏi từ này`);
+  return { K, khoi, soTu: demTu(dong) };
+};
+/** Giờ vào của từng mảnh, đơn vị khung 30 hình/giây. */
+const gioVao = (K: KieuMo, khoi: Khoi, soTu: number, moc: number[] | undefined, fps: number): number[] => {
+  if (!moc) return khoi.mieng.map((m, i) => K.nhip(i, m, i - khoi.mieng.findIndex((x) => x.hang === m.hang)));
+  if (moc.length !== soTu) throw new Error(`ChuMo: câu có ${soTu} từ mà moc có ${moc.length} mốc`);
+  const cho = chiaTu(khoi.mieng.map((m) => m.soTu));
+  return khoi.mieng.map((m, i) => { const { tu, j } = cho[m.theoTruoc ? i - 1 : i]; return (moc[tu] * 30) / fps + j; });
+};
+
+export const ChuMo: React.FC<ChuMoProps> = ({ kieu, cau, hop, bd, kt, moc, chop = true, nen = "toi", luiDuoi = 0, dan, dinhDau }) => {
+  const { fps } = useVideoConfig();
+  const k = ((useCurrentFrame() - bd) * 30) / fps; // số đo gốc theo 30 hình/giây
+  const san = useFontSan();
+  const { rong, cao } = hop;
+  const x = useMemo(() => (san ? xepKhoi(kieu, cau, rong, cao, { nen, luiDuoi }) : null), [san, kieu, cau, rong, cao, nen, luiDuoi]);
+  if (!x || k < 0) return null;
+  const { K, khoi, soTu } = x;
+  const giay = gioVao(K, khoi, soTu, moc, fps);
+  const ho = hop.cao - khoi.cao;
+  const [hx, hy] = [dan ? 0 : hop.x, (dan ? 0 : hop.y) + (hop.dung === "duoi" ? ho : hop.dung === "giua" ? ho / 2 : 0)];
+  const gx = hx + (hop.can === "giua" ? (hop.rong - khoi.rong) / 2 : hop.can === "phai" ? hop.rong - khoi.rong : 0);
+  const cuon = K.cuon ? tinhCuon(khoi, giay, k) : { y: 0, duc: () => 1 };
+  const thay = khoi.mieng.filter((m) => cuon.duc(m.hang) > 0);
+  const tam: [number, number] = [gx + khoi.rong / 2, hy + cuon.y + (Math.min(...thay.map((m) => m.y - 0.7 * m.co)) + Math.max(...thay.map((m) => m.y))) / 2];
+  const ktK = kt === undefined ? undefined : ((kt - bd) * 30) / fps;
+  const n = khoi.mieng.length;
+  const mat = dan ? maTran(rong, cao, gocLuc(dan, (k * fps) / 30)) : undefined;
+  const ca = K.khoi?.(k, ktK);
+  const thuTu = khoi.mieng.map((m, i) => ({ m, i })).sort((a, b) => (a.m.lop ?? 0) - (b.m.lop ?? 0) || a.i - b.i);
+  return (
+    <>
+      {thuTu.map(({ m, i }) => {
+        const kr = ktK === undefined ? undefined : ktK + K.raLech(i, n) - giay[i];
+        const ra: Ra | undefined = kr === undefined ? undefined : K.ra === "mo" ? { kieu: "mo", k: kr, dai: 5 } : typeof K.ra === "function" ? { kieu: "rieng", k: kr, ham: K.ra } : { kieu: K.ra, k: kr };
+        const s = trangThai({ k: k - giay[i], vao: m.vao, ra });
+        const duc = cuon.duc(m.hang);
+        if (!s || duc <= 0 || (chop && m.chop && dangTat(k - giay[i], K.chop ?? [6, 8, 10], fps))) return null;
+        const g = kr === undefined ? -1 : k - giay[i] - kr;
+        if (K.ra === "hut" && g >= 0) {
+          // khung đầu: bản chính mờ còn 0,72 kèm bản thu nhỏ; khung hai: chỉ còn tia toả tròn quanh đỉnh đầu
+          const ve = dinhDau ?? ([gx + khoi.rong / 2, hy + khoi.cao] as [number, number]);
+          const ban = g < HUT / 2 ? [[1, 0.72], ...[0.96, 0.86, 0.76, 0.66, 0.55, 0.45].map((t) => [t, 0.16])] : Array.from({ length: 26 }, (_, j) => [0.6 - 0.02 * j, 0.068]);
+          return ban.map(([t, d]) => <VeMieng key={`${i}-${t}`} m={m} s={{ ...s, tiLe: t }} bong={null} x={gx + m.x} y={hy + m.y} cuonY={0} duc={d} tam={ve} mat={mat} />);
+        }
+        const bong = m.bong !== undefined ? m.bong : laDao(m.ton) || m.ton === "den" ? null : coBong(K.bong, Math.min(1, khoi.k));
+        return <VeMieng key={i} m={m} s={s} bong={bong} x={gx + m.x} y={hy + m.y} cuonY={cuon.y} duc={duc} tam={tam} mat={mat} ca={ca} />;
+      })}
+      {K.tia ? khoi.mieng.map((m, i) => (m.phat ? <TiaSang key={`tia${i}`} m={m} x={gx + m.x} y={hy + m.y} k={k - giay[i]} het={ktK === undefined ? undefined : ktK - giay[i]} /> : null)) : null}
+    </>
+  );
+};

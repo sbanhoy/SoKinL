@@ -53,6 +53,9 @@ npx remotion render src/premium50/xem.tsx orbit out.mp4 --props='{"hu":"orbit","
 
 Trong mã: `<ChuKieu kieu="gold-3d" dan="chấn" chot="động." co={296} bd={25} kt={86} nen="sang" />`.
 
+## Kho kiểu Melissa (mã riêng)
+`melissaorta/README.md`: 89 kiểu đo từ @melissaortarealtor (24/12/2026), cả 89 đã có mã tiếng Việt ở `melissaorta/ma/` (26/12, 9 kiểu mới một phần), gọi bằng `<ChuMo>` chứ không qua bảng `KIEU`: chúng cần đảo màu nền, mà `ChuKieu` đặt `transform` ở thẻ bọc nên sẽ mất đảo màu.
+
 ## Thêm kiểu mới
 Thêm một dòng vào bảng `KIEU`: chọn font (`ho`,`w`,`ng`,`hoa`) + ruột chữ (`ruot`) + cách vào (`vao`) + phụ kiện (`gach`,`check`). Mọi hiệu ứng có ngay kiểu đó.
 

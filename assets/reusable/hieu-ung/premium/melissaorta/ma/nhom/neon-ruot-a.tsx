@@ -10,15 +10,15 @@ import { type TrangThai, type Vao, trangThai } from "../dong";
 import { beNgang, tuTrong } from "../khoa";
 import { type TenVai, VAI, type Vai, doChu, useFontSan } from "../phong";
 import { type Bong, type Mieng } from "../xep";
-import { OngNeon } from "./neon-ruot-a.ong";
+import { OngNeon, neCot } from "./neon-ruot-a.ong";
 /* ---------- vai chữ thêm (phong.ts chưa có; tiền tố nra để không đụng nhóm khác) ---------- */
 const VAI_THEM = {
-  nraNeon: { ho: "MoBaloo", net: 800, gian: 0.03, gianTu: -0.1 },
+  nraNeon: { ho: "MoDynaPuff", net: 500, gian: -0.04, ep: 0.93 },
   nraScript: { ho: "MoGreatVibes", net: 400, gian: -0.02 },
-  nraSerif: { ho: "MoNotoSerif", net: 500, nghieng: true, gian: -0.06 },
-  nraGrot6: { ho: "MoInterTight", net: 600, gian: -0.03 },
-  nraGrot7N: { ho: "MoInterTight", net: 700, nghieng: true, gian: -0.045 },
-  nraGrot4: { ho: "MoInterTight", net: 400, gian: -0.02 },
+  nraSerif: { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.05, ep: 0.91 },
+  nraGrot6: { ho: "MoInter", net: 600, gian: -0.05, ep: 0.94 },
+  nraGrot7N: { ho: "MoInterXien", net: 750, nghieng: true, gian: -0.03, ep: 0.985 },
+  nraGrot4: { ho: "MoInter", net: 400, gian: -0.04, ep: 0.94 },
   nraGrot3: { ho: "MoInterTight", net: 300, gian: -0.03 },
   nraGrot6N: { ho: "MoInterTight", net: 600, nghieng: true, gian: -0.03 },
   nraGrot8: { ho: "MoInterTight", net: 800, gian: -0.045 },
@@ -56,16 +56,19 @@ type Dong = { s: string; v: TenVai; co: number; inkL: number; inkR: number; penX
  * 1. neon-bubble-sandwich (092 «Where / Else can you get / That / in Lehigh?»)
  * Hai từ neon bóng hồng #EE3BC4 và xanh #35FF2B kẹp chữ trắng ba cỡ: serif nghiêng 152,
  * grotesque 600 cao x 46, nghiêng 700 cao hoa 83, nhẹ 400 cao 62.
- * Ống neon 15 px ôm ngoài chữ Baloo 2 800 (mặt nạ nở trừ thân), lòng đục 0,3, quầng hẹp; vào từng ký tự translateY 155→0, 380 ms,
+ * Ống neon 14 px ôm mép chữ DynaPuff 500, serif Castoro nghiêng, sans Inter bản Display, bóp ngang 0,91-0,94 (font gốc, khớp điểm ảnh 26/12; mặt nạ nở trừ thân), lòng đục 0,3, quầng hẹp; vào từng ký tự translateY 155→0, 380 ms,
  * lệch 50 ms, nhoè 20→0; chữ trắng theo từ 200 px, 400 ms. Máy lùi co 0,68. Ra mờ + nhoè
  * 600/300/230 ms, thứ tự Where → chữ trắng → Lehigh. Cảnh thử: t-ngoai y 90-520 (tường sáng).
  * ======================================================================== */
-const HONG = "#EE3BC4";
-const ONG = 15; // bề dày ống neon, ống ôm ngoài mép chữ nên thân chữ béo thêm hai ống
-const XANH = "#35FF2B";
+const HONG = "#F556C5";
+const ONG = 11; // ống thò ra ngoài mép chữ; ống dày 14, 3 px còn lại ăn vào trong mép (khớp điểm ảnh khung gốc 18.4 s)
+const ONG_TRONG = 3;
+const XANH = "#38E92A";
 const NEON_CON = [155, 120, 92, 70, 53, 40, 30, 22, 16, 11, 7, 4, 2, 1, 0];
 const NEON_BLUR = [20, 12, 7, 3, 1.5, 0.5, 0];
 const VAO_TRANG: Vao = { D: 200, r: 0.78, mo: 9, huong: "len", nhoe: 0.32 };
+/** cỡ chữ (px, khung 1080) khớp điểm ảnh từng từ của gốc */
+const CO092 = { hong: 198, xanh: 174, serif: 210, nho: 83, dam: 113 };
 type Chia092 = { hong: string; xanh: string; serif: string; nho: string[]; damNghieng: string[]; nhe: string[] };
 const chia092 = (cau: string): Chia092 => {
   const raw = cau.normalize("NFC").split("|").map((d) => d.trim()).filter((d) => sach(d).length);
@@ -107,12 +110,11 @@ const tinhBo092 = (cau: string, rong: number, cao: number): Bo092 => {
   const c = chia092(cau);
   if (!c.hong && !c.xanh) throw new Error("NeonBongBong: cần ít nhất một từ neon; dòng đầu là từ neon hồng, từ cuối dòng cuối là neon xanh");
   const vN = vai("nraNeon"), vS = vai("nraSerif"), vNho = vai("nraGrot6"), vDam = vai("nraGrot7N"), vNhe = vai("nraGrot4");
-  // cao chữ tính theo «h» cộng ống hai đầu, không tính dấu: dấu mọc thêm lên trên
-  const coHong = c.hong ? coCap(vN, 177 - 2 * ONG, "h") : 0;
-  const coXanh = c.xanh ? coCap(vN, 158 - 2 * ONG, "h") : 0;
-  const coSerif = coCap(vS, 152);
-  const coNho = coX(vNho, 46);
-  const coDam = coCap(vDam, 83);
+  const coHong = c.hong ? CO092.hong : 0;
+  const coXanh = c.xanh ? CO092.xanh : 0;
+  const coSerif = CO092.serif;
+  const coNho = CO092.nho;
+  const coDam = CO092.dam;
   const coNhe = coCap(vNhe, 62, "in");
   const baseHong = 0;
   const pinkD = c.hong ? doInk(c.hong, vN, coHong) : null;
@@ -126,7 +128,7 @@ const tinhBo092 = (cau: string, rong: number, cao: number): Bo092 => {
   // serif nghiêng to (Else)
   let serifD: Dong | null = null;
   let serifRight = 0;
-  const baseSerif = Math.max(baseHong + 120, pinkBottom + (c.serif ? doInk("x", vS, coSerif).tren + 8 : 0)); // thân chữ né ống, chỉ dấu và nét cao được chạm
+  const baseSerif = baseHong + Math.max(120, c.serif && c.hong ? neCot(doChu(c.hong, vN, coHong).cot, pinkPenX, doChu(c.serif, vS, coSerif).cot, -doInk(c.serif, vS, coSerif).trai, ONG + 8) : 0); // né ống theo từng cột: chữ hoa đầu dòng nằm ngoài neon nên được trồi lên như gốc
   if (c.serif) {
     const d = doInk(c.serif, vS, coSerif);
     const inkL = 0;
@@ -139,7 +141,9 @@ const tinhBo092 = (cau: string, rong: number, cao: number): Bo092 => {
   const nhoDs: Dong[] = [];
   if (c.nho.length) {
     const all = doInk(c.nho.join(" "), vNho, coNho);
-    const baseNho = c.hong ? pinkBottom + 28 + all.tren : (c.serif ? baseSerif - 40 : all.tren);
+    const x0 = c.serif ? serifRight + 22 : pinkLeft + 50;
+    // gốc: chân dòng nhỏ cách chân neon hồng 80, chỉ hạ thêm khi dấu hoặc đuôi chữ neon vướng
+    const baseNho = c.hong ? baseHong + Math.max(80, baseSerif - 40, neCot(doChu(c.hong, vN, coHong).cot, pinkPenX, doChu(c.nho.join(" "), vNho, coNho).cot, x0 - all.trai, ONG + 10)) : (c.serif ? baseSerif - 40 : all.tren);
     let x = c.serif ? serifRight + 22 : (c.hong ? pinkLeft + 50 : 0);
     c.nho.forEach((w, i) => {
       const d = doInk(w, vNho, coNho);
@@ -151,11 +155,11 @@ const tinhBo092 = (cau: string, rong: number, cao: number): Bo092 => {
   }
   // dòng nghiêng đậm (That)
   const damDs: Dong[] = [];
-  const dayNho = Math.max(-Infinity, ...nhoDs.map((d) => d.base + d.duoi));
-  const trenDam = Math.max(0, ...c.damNghieng.map((w) => doInk(w, vDam, coDam).tren));
-  const baseDam = Math.max(baseHong + 193, dayNho + 10 + trenDam);
+  const xDam = serifRight ? serifRight + 14 : (c.hong ? pinkLeft + 70 : 0);
+  const chuoiDam = c.damNghieng.join(" ");
+  const baseDam = Math.max(baseHong + 193, ...(chuoiDam ? nhoDs.map((d) => d.base + neCot(doChu(d.s, d.v, d.co).cot, d.penX, doChu(chuoiDam, vDam, coDam).cot, xDam - doInk(chuoiDam, vDam, coDam).trai, 6)) : []));
   if (c.damNghieng.length) {
-    let x = serifRight ? serifRight + 52 : (c.hong ? pinkLeft + 70 : 0);
+    let x = xDam;
     c.damNghieng.forEach((w, i) => {
       const d = doInk(w, vDam, coDam);
       const inkL = x; const inkR = inkL + d.rong;
@@ -166,16 +170,19 @@ const tinhBo092 = (cau: string, rong: number, cao: number): Bo092 => {
   }
   // dòng neon xanh (Lehigh?) canh phải gần bằng mép phải dòng hồng
   const greenD = c.xanh ? doInk(c.xanh, vN, coXanh) : null;
-  // đỉnh ống xanh: đè chân dòng nghiêng 15 px như gốc, nhưng né hẳn đuôi chữ và dấu nặng
-  const dinhXanh = Math.max(
-    pinkD ? pinkBottom + 14 : 0, serifD ? serifD.base + serifD.duoi + 8 : -Infinity, dayNho + 12,
-    ...damDs.map((d) => (d.duoi > 8 ? d.base + d.duoi + 8 : d.base - 15)),
-  );
-  const baseXanh = dinhXanh + (greenD ? greenD.tren + ONG : 0);
   const greenRight = pinkD ? pinkRight + 12 : 0;
   const greenLeft = greenD ? greenRight - greenD.rong - 2 * ONG : 0;
   const greenPenX = greenD ? greenLeft + ONG - greenD.trai : 0;
-  if (greenD) gom(greenLeft, greenRight, dinhXanh, baseXanh + greenD.duoi + ONG);
+  // gốc: chân neon xanh cách chân neon hồng 337, ngọn chữ đè chân dòng nghiêng chừng 15 px; né theo từng cột
+  const cotXanh = greenD ? doChu(c.xanh, vN, coXanh).cot : null;
+  const neXanh = (d: Dong, khe: number) => (cotXanh ? d.base + neCot(doChu(d.s, d.v, d.co).cot, d.penX, cotXanh, greenPenX, khe, ONG + 8) : -Infinity);
+  const baseXanh = Math.max(
+    baseHong + (pinkD ? 337 : 0),
+    pinkD && cotXanh ? baseHong + neCot(doChu(c.hong, vN, coHong).cot, pinkPenX, cotXanh, greenPenX, 2 * ONG + 14) : -Infinity,
+    serifD ? neXanh(serifD, ONG + 6) : -Infinity,
+    ...nhoDs.map((d) => neXanh(d, ONG + 8)), ...damDs.map((d) => neXanh(d, ONG - 12)),
+  );
+  if (greenD) gom(greenLeft, greenRight, baseXanh - greenD.tren - ONG, baseXanh + greenD.duoi + ONG);
   // chữ nhẹ 400 (in) đứng trước neon xanh
   const nheDs: Dong[] = [];
   const baseNhe = baseXanh - 102;
@@ -278,7 +285,7 @@ export const NeonBongBong: React.FC<NeonBongBongProps> = ({ cau, hop, bd, kt, ma
       if (t > 0) { duc *= 1 - t; nhoe += 26 * t; con *= 1 - 0.3 * t; }
     }
     const co = coGoc * f;
-    return <OngNeon key={i} id={`${idN}-${i}`} ch={ch.ch} vai={vai("nraNeon")} co={co} x={X(ch.penX)} y={Y(base)} ong={ONG * f} mau={mau} loi={tronMau(mau, "#FFFFFF", 0.22)} nhoe={nhoe * f} duc={duc} dy={con * f} f={f} />;
+    return <OngNeon key={i} id={`${idN}-${i}`} ch={ch.ch} vai={vai("nraNeon")} co={co} x={X(ch.penX)} y={Y(base)} ong={ONG * f} trong={ONG_TRONG * f} mau={mau} loi={tronMau(mau, "#FFFFFF", 0.1)} nhoe={nhoe * f} duc={duc} dy={con * f} f={f} />;
   };
   return (
     <div style={{ position: "absolute", inset: 0, transformOrigin: `${cx}px ${cy}px`, transform: `scale(${tiLe.toFixed(4)})` }}>

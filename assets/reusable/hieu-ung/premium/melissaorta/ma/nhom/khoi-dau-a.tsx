@@ -220,7 +220,8 @@ const VAO_TREN: Vao = {
   D: 0, r: 0.5, mo: 1, huong: "len", nhoe: 0,
   tuDo: (k) => {
     const con = 66 * Math.pow(0.67, k);
-    return { y: -con, nhoeX: 0.45 * Math.min(20, 8 + 12 * Math.pow(0.55, k)), nhoeY: Math.min(20, 8 + 12 * Math.pow(0.55, k)), duc: sat(0.3 + 0.7 * (k + 1) / 3) };
+    const nhoe = k >= 7 ? 0 : 20 * Math.pow(0.55, k); // gốc chỉ nhoè lúc bay vào, đứng yên là nét hẳn
+    return { y: -con, nhoeX: 0.45 * nhoe, nhoeY: nhoe, duc: sat(0.3 + 0.7 * (k + 1) / 3) };
   },
 };
 const raWhip: RaRieng = (g) => {

@@ -6,7 +6,7 @@
 ## 0. Môi trường (đã verify)
 | Thứ | Đường dẫn / lệnh | Ghi chú |
 |---|---|---|
-| Node | `/opt/homebrew/bin/node` (v≥20), `npx` | Remotion 4.0.538 |
+| Node | `/opt/homebrew/bin/node` (v≥20), `npx` | Remotion 4.0.551 |
 | Remotion node_modules dùng chung | `shinhan-mylife-9x16/node_modules` (1 GB) | Trong project mới: `ln -s ../../shinhan-mylife-9x16/node_modules node_modules` **hoặc** copy; verify `npx remotion --version` |
 | ffmpeg/ffprobe | `/opt/homebrew/bin/ffmpeg` (9.0.2) | có loudnorm, adelay, amix, xfade |
 | Python nặng (numpy/scipy) | `~/.agentvid/py/bin/python3` | dùng cho synth nhạc/SFX. **KHÔNG** dùng python3 hệ thống (không có numpy) |

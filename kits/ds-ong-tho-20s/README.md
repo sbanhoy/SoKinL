@@ -63,7 +63,7 @@ QC: 10/10; −14.3 LUFS; −1.2 dBTP.
   - [Mug with sparkling cappuccino](https://mixkit.co/free-stock-video/mug-with-sparkling-cappuccino-5072/) — clip 5072
   - [Bowl with yogurt served with chopped fruit](https://mixkit.co/free-stock-video/bowl-with-yogurt-served-with-chopped-fruit-10436/) — clip 10436
 - Nhạc/SFX: tạo bằng Python/numpy trong project.
-- Dựng & render: Remotion 4.0.537, system Chrome.
+- Dựng & render: Remotion 4.0.551, system Chrome.
 - Voice: VieNeu-TTS v3 Turbo (pnnbao97/VieNeu-TTS), preset voices.
 
 ## Nguồn product truth

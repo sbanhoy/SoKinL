@@ -37,7 +37,7 @@ Nguồn: 45 dữ kiện trong `facts.md` (mỗi dòng có URL Wikipedia + ngày 
 gợi ý ban đầu đều theo Wikipedia và ghi chú, số không verify được đã bỏ).
 
 ## 3. Kỹ thuật
-- **Hình**: Remotion 4.0.538 + React 18, composition `Longform` 1920×1080 @30 fps = **18.000 frame**.
+- **Hình**: Remotion 4.0.551 + React 18, composition `Longform` 1920×1080 @30 fps = **18.000 frame**.
   Scene: Title (montage + kinetic type), ChapterCard (42 frame), KenBurnsShot (push/pull/pan/tilt + grade + grain
   35 mm + vignette + era/location/source overlay), CompareScene (2 ảnh khung archival), MapScene (world map +
   route animation + nhãn), TimelineScene, Karaoke (active word #FFC21A, 173 line ≤44 ký tự), Watermark SoKinL AI,
@@ -81,7 +81,7 @@ node scripts/render/render-all.mjs
 bash scripts/lead/assemble.sh
 node scripts/lead/final-qc.mjs
 ```
-Phụ thuộc: Node ≥20 + Remotion 4.0.538 (`node_modules` symlink tới `../shinhan-mylife-9x16/node_modules`),
+Phụ thuộc: Node ≥20 + Remotion 4.0.551 (`node_modules` symlink tới `../shinhan-mylife-9x16/node_modules`),
 ffmpeg 9, VieNeu env `~/.agentvid/vieneu-env/bin/python` (vieneu + faster-whisper + model medium),
 `~/.agentvid/py/bin/python3` (numpy/scipy).
 

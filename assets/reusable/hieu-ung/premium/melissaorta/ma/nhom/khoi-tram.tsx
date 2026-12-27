@@ -20,6 +20,9 @@ const GROT55 = themVai("ktGrot55", { ho: "MoInterTight", net: 540, gian: -0.03 }
 const GROT6 = themVai("ktGrot6", { ho: "MoInterTight", net: 620, gian: -0.03 });
 const GROT6N = themVai("ktGrot6Nghieng", { ho: "MoInterTight", net: 620, nghieng: true, gian: -0.03 });
 
+const NEWS = themVai("ktNews", { ho: "MoNewsreader", net: 500, gian: -0.07 }); // «Buying», «Higher» 042: nét đều kiểu Times
+const TAY = themVai("ktTay", { ho: "MoLuxurious", net: 400, gian: -0.01, gianTu: 0.06 }); // «Price» 042
+
 const HOA = (s: string) => s.toLocaleUpperCase("vi");
 /** Trị số ở khung lẻ của một bảng; hết bảng giữ số cuối. */
 const tra = (b: readonly number[], k: number) => {
@@ -61,8 +64,8 @@ const serifSandwich: KieuMo = {
     const laSerif = (d: Cum[], i: number) => (coMem ? co_(d, "mem") : i % 2 === 1);
     const hang = cau.map((d, i): Nhom => {
       const s = boGach(loi(d));
-      if (laSerif(d, i)) return ngang(cacTu(s, "serifNghieng", 140, CAI, o.nen === "sang" ? { ton: { mau: "#232320" }, bong: null, lop: i } : { lop: i }), 0.2 * 140);
-      return ngang(cacTu(s, i === 0 ? "popDam7" : "popDam", 136, CAI, { lop: i }), 0.2 * 136);
+      if (laSerif(d, i)) return ngang(cacTu(s, "poltawski", 146, CAI, o.nen === "sang" ? { ton: { mau: "#232320" }, bong: null, lop: i } : { lop: i }), 0.13 * 146);
+      return ngang(cacTu(s, i === 0 ? "popDam6" : "popDam", 136, CAI, { lop: i }), 0.2 * 136);
     });
     const rongSans = Math.max(0, ...hang.filter((_, i) => !laSerif(cau[i], i)).map(beNgangNhom));
     return doc(hang.map((n, i): HangXep => {
@@ -78,15 +81,15 @@ const serifSandwich: KieuMo = {
 
 // ───────── 3. four-voice-staircase (030 «and I'll / show you / my new / listing») ─────────
 export const HAI_MAU: readonly [string, string] = ["#FBFF27", "#EE7A2C"];
-/** Chuyển sắc loang: mới hiện thì gần như đặc màu hai, rồi vệt màu hai co lại và trôi sang phải (400 ms). */
+/** Màu rót vào chữ: mới hiện thì đặc màu hai, rồi màu một rót từ trái sang phải trong khoảng 16 khung và còn trôi tiếp (đo lại 27/12: «show», «listing»). */
 const loang = ([a, b]: readonly [string, string], k: number, pha = 0) => {
-  const w = 0.13 + 0.75 * Math.exp(-Math.max(0, k) / 4.5);
-  const tam = 0.4 + pha + 0.26 * (1 - Math.exp(-Math.max(0, k) / 7)) + 0.035 * Math.sin(k / 13);
+  const w = 0.13 + 0.62 * Math.exp(-Math.max(0, k) / 6);
+  const tam = 0.22 + pha + 0.45 * (1 - Math.exp(-Math.max(0, k) / 9)) + 0.05 * Math.sin(k / 13);
   const p = (x: number) => `${(x * 100).toFixed(1)}%`;
   return `linear-gradient(98deg,${a} ${p(tam - w - 0.2)},${b} ${p(tam - w * 0.35)},${b} ${p(tam + w * 0.35)},${a} ${p(tam + w + 0.2)})`;
 };
 const laLoang = (t: Ton) => typeof t === "object" && "ruot" in t;
-const HIEN_MO: Vao = { D: 0, r: 0.5, mo: 8, huong: "len", nhoe: 0, tuDo: (k) => ({ duc: Math.min(1, (k + 1) / 8) }) };
+const HIEN_MO: Vao = { D: 0, r: 0.5, mo: 11, huong: "len", nhoe: 0, tuDo: (k) => ({ duc: Math.min(1, (k + 1) / 11) }) }; // từ sau vào khi từ trước chưa đầy
 type Giong = "manh" | "dam" | "nghieng" | "damNghieng" | "manhMau";
 /** Câu không đánh dấu: tự chia giọng theo bậc của bản gốc. */
 const chiaGiong = (cau: Cum[][]): Array<Array<{ s: string; g: Giong }>> => {
@@ -108,13 +111,14 @@ const fourVoice: KieuMo = {
       const n = g === "dam" ? chu(s, GROT8, 135, HIEN_MO, { ton: ruot, lop: 2 })
         : g === "damNghieng" ? chu(s, GROT8N, 116, HIEN_MO, { lop: 3 })
         : g === "nghieng" ? chu(s, "grotManhNghieng", 121, HIEN_MO, { lop: 3 })
-        : chu(s, "grotManh", g === "manhMau" ? 115 : 96, HIEN_MO, g === "manhMau" ? { ton: ruot } : {});
+        : chu(s, "grotManh", g === "manhMau" ? 115 : 90, HIEN_MO, g === "manhMau" ? { ton: ruot } : {});
       return doi(n, 0, j * 19); // từ sau thấp hơn từ trước 17-23 px
     });
     const to = Math.max(...cac.flatMap((n) => n.mieng.map((m) => m.co)));
-    return { n: ngang(cac, 14), khe: 9, de: 0.09 * to, buoc: 0.5 * to, lui: [106, 0, 165, 195][i % 4], nguong: 0.92 * to, cacLui: [0, 40, 80, 120, 160, 200, 240] };
+    const lui = [106, 0, 165, 195][i % 4];
+    return { n: ngang(cac, 14), khe: 9, de: 0.09 * to, buoc: 0.5 * to, lui, nguong: 0.92 * to, cacLui: [-40, -20, 20, 40].map((x) => Math.max(0, lui + x)) }; // xê dịch quanh bậc của chính hàng đó, không phá bậc thang
   })),
-  nhip: (i) => i * 5, ra: (g) => (g >= 7 ? null : { duc: 1 - g / 7 }), raLech: (i) => i * 1.6, bong: [0, 0, 0, 0],
+  nhip: (i) => [0, 1, 6, 11, 16, 20][i] ?? 20 + (i - 5) * 4, ra: (g) => (g >= 7 ? null : { duc: 1 - g / 7 }), raLech: (i) => i * 1.6, bong: [0, 0, 0, 0],
 };
 
 // ───────── 4. serif-staircase-with-nested-words (042 «You'll be / Buying / At a / Higher / Price», 097 «everyday») ─────────
@@ -129,22 +133,25 @@ const satTrai = (n: Nhom) => doi(n, -hopNhom(n).trai, 0);
 /** Thử nhiều chỗ ngang, lấy chỗ cắm được sâu nhất; `thien` > 0 = thích bên phải. */
 const chonCho = (cho: number[], buoc: (dx: number) => number, thien: number) => cho.map((dx) => ({ dx, b: buoc(dx) })).reduce((a, c) => (c.b - thien * c.dx < a.b - thien * a.dx - 0.5 ? c : a));
 const dai = (tu: number, den: number, nhip = 14) => (den <= tu ? [tu] : [...Array.from({ length: Math.floor((den - tu) / nhip) + 1 }, (_, i) => tu + i * nhip), den]);
-const veNho = (cs: Cum[], co: number, nghieng: boolean): Nhom => ngang(cs.flatMap((c) => (c.loai === "mem" ? [chu(boGach(c.s), "greatVibes", 0.6 * TO, NHAY, { chop: true, lop: 9, vien: 0.8 })] : cacTu(c.s, nghieng ? GROT6N : GROT6, co, TRUOT_NHO, { lop: 8 }))), 0.24 * co);
+const veNho = (cs: Cum[], co: number, nghieng: boolean): Nhom => ngang(cs.flatMap((c) => (c.loai === "mem" ? [chu(boGach(c.s), TAY, 0.7 * TO, NHAY, { chop: true, lop: 9, vien: 0.5 })] : cacTu(c.s, nghieng ? GROT6N : GROT6, co, TRUOT_NHO, { lop: 8 }))), 0.24 * co);
 
 const xepLong = (cau: Cum[][]): Nhom => {
   const coKhoa = cau.some((d) => co_(d, "khoa"));
   const cums = cau.flatMap((d, i): Cum[] => (coKhoa ? d : [{ s: loi(d), loai: cau.length === 1 || i % 2 === 1 ? "khoa" : "thuong" }]));
+  // từ to dài thì cả khối bị thu nhỏ để vừa hộp: từ nhỏ to lên theo (0,27 tới 0,34 lần) để còn đọc được
+  const rongHang = Math.max(0, ...cums.map((c, i) => (c.loai !== "khoa" ? 0 : doChu(boGach(c.s), NEWS, TO).rong + (i > 1 && cums[i - 1].loai !== "khoa" ? beNgangNhom(veNho([cums[i - 1]], 0.36 * TO, true)) : 0))));
+  const coTren = Math.max(0.27 * TO, Math.min(0.34 * TO, 0.052 * rongHang));
   let da: KhoiDan | null = null; let cho: Cum[] = []; let soTo = 0;
   const ghep = (n: Nhom, dy: number) => { const hang: number = da ? da.hang + 1 : 0; da = { n: da ? gop([da.n, datHang(doi(n, 0, dy), hang)]) : datHang(n, hang), chan: dy, hang }; };
   for (const c of cums) {
     if (c.loai !== "khoa") { cho = [...cho, c]; continue; }
-    const to = satTrai(chu(boGach(c.s), "serifThuong", TO, TRUOT_TO, { ton: { dao: soTo % 2 ? "#F0F3BE" : "#ffffff" }, lop: 1, vien: 1.6, dam: soTo % 2 ? undefined : 0.6 }));
+    const to = satTrai(chu(boGach(c.s), NEWS, TO, TRUOT_TO, { ton: { dao: soTo % 2 ? "#F0F3BE" : "#ffffff" }, lop: 1, dam: soTo % 2 ? undefined : 0.6 }));
     const rong = beNgangNhom(to);
     const cu = da as KhoiDan | null;
     if (!cu) {
       // «You'll be»: nằm trong chỗ trống trên hàng chữ thường của từ to, thích bên phải
       if (cho.length) {
-        const nho = satTrai(veNho(cho, 0.31 * TO, false));
+        const nho = satTrai(veNho(cho, coTren, false));
         const { dx } = chonCho(dai(0, rong - beNgangNhom(nho)), (d) => khoaHang(doiCot(nho.cot, d, 0), to.cot, 7, 5), 0.02);
         ghep(doi(nho, dx, 0), 0);
         ghep(to, khoaHang(doiCot(nho.cot, dx, 0), to.cot, 7, 5));
@@ -188,7 +195,8 @@ const nestedSerif: KieuMo = {
 
 // ───────── 5. two-depth-sentence (074 «Target / expected / to arrive» + «in late / 2027») ─────────
 const DO = "#EE100E";
-const TRAI_XA: Vao = { D: 234, r: 0.863, mo: 20, huong: "phai", nhoe: 0, tuDo: (k) => ({ x: -234 * Math.pow(0.863, k), duc: Math.min(1, 0.15 + (0.85 * k) / 20), nhoeX: k > 20 ? 0 : 13 * Math.pow(0.82, k) }) };
+/** 074 đo lại 27/12 từng khung 9-37: mỗi khung còn 0,863 quãng đường, trượt gần một giây mới dừng (anh Long: «dừng chậm chứ không nhanh») */
+const TRAI_XA: Vao = { D: 234, r: 0.863, mo: 14, huong: "phai", nhoe: 0, tuDo: (k) => ({ x: -234 * Math.pow(0.863, k), duc: Math.min(1, 0.15 + (0.85 * k) / 20), nhoeX: k > 20 ? 0 : 13 * Math.pow(0.82, k) }) };
 const haiTangSau: KieuMo = {
   nguon: "074 cụm SAU đầu: đỏ / đen / trắng",
   dung: (cau, o) => {
@@ -199,7 +207,7 @@ const haiTangSau: KieuMo = {
       if (!nhan) phu++;
       const den = !nhan && phu % 2 === 0 && o.nen === "sang";
       const them: Partial<Mieng> = nhan ? { ton: { mau: DO }, bong: null, lop: 4 } : den ? { ton: "den", lop: 0 } : { lop: 6 };
-      return { n: chu(boGach(loi(d)), "popDam7", 124, TRAI_XA, them), khe: 9, de: 0.13 * 124, cat: 8, buoc: 0.66 * 124, lui: [61, 0, 31][i % 3], nguong: 0.92 * 124, cacLui: [0, 25, 50, 75, 100, 125] };
+      return { n: chu(boGach(loi(d)), "popDam7", 124, TRAI_XA, them), khe: 2, de: 0.2 * 124, cat: 8, buoc: 0.58 * 124, lui: [61, 0, 31][i % 3], nguong: 0.92 * 124, cacLui: [0, 25, 50, 75, 100, 125] };
     }));
   },
   nhip: () => 0, ra: "cat", raLech: () => 0, bong: [0, 2, 9, 0.3],
@@ -209,7 +217,7 @@ const haiTangTruoc: KieuMo = {
   dung: (cau) => {
     const iChot = co_(cau.flat(), "khoa") ? cau.findIndex((d) => co_(d, "khoa")) : cau.length - 1;
     const hang = cau.map((d, i) => chu(boGach(loi(d)), "popDam7", i === iChot ? 124 : 118, TRAI_XA, i === iChot ? { ton: DAO, lop: 5 } : {}));
-    return doc(hang.map((n, i): HangXep => ({ n, khe: 9, de: 0, buoc: 0.7 * 120, lui: i ? 6 : 0 })));
+    return doc(hang.map((n, i): HangXep => ({ n, khe: 3, de: 10, buoc: 0.6 * 120, lui: i ? 6 : 0 })));
   },
   nhip: () => 0, ra: "cat", raLech: () => 0, bong: [0, 2, 9, 0.25],
 };
@@ -224,6 +232,10 @@ const vaoLac = (lac: boolean): Vao => ({
   D: 0, r: 0.5, mo: 5, huong: "phai", nhoe: 0,
   tuDo: (k) => ({ x: -26 * Math.pow(0.5, k), duc: tra(MO_LAC, k), nhoeX: tra([24, 20, 13, 7, 3.5, 1.5, 0.6, 0], k), ...(lac ? { xoay: gocLac(k), nhoeY: k < 7 ? 1.5 : 1.7 * Math.abs(Math.cos((Math.PI * (k - 7)) / NUA)) } : {}) }),
 });
+const LAC_X = [[0, -90], [1, -3], [2, 52], [3, 100], [4, 132], [6, 170], [8, 183], [10, 178], [12, 159], [14, 131], [16, 102], [18, 70], [20, 41], [22, 18], [24, 3], [25, 0], [28, -9]] as const;
+const LAC_Y = [[0, -20], [1, -7], [2, -11], [4, -9], [6, 2], [8, 14], [10, 21], [12, 23], [14, 19], [16, 14], [18, 9], [20, 5], [23, 1], [25, 0], [28, 8]] as const;
+const LAC_GOC = [[0, -7], [1, -5.2], [2, -3.7], [3, -1.7], [4, 0.3], [5, 2.4], [6, 4.5], [7, 6.6], [8, 8.6], [9, 10.3], [10, 11.7], [11, 12.7], [13, 13.5], [14, 13.6], [16, 12.6], [18, 10.3], [20, 7.2], [22, 3.8], [24, 1], [25, 0]] as const;
+const noiThua = (b: ReadonlyArray<readonly [number, number]>, k: number) => { if (k <= b[0][0]) return b[0][1]; const j = b.findIndex(([x]) => x >= k); if (j < 0) return b[b.length - 1][1]; const [[x0, y0], [x1, y1]] = [b[j - 1], b[j]]; return y0 + ((y1 - y0) * (k - x0)) / (x1 - x0); };
 /** Hình chiếu mực của cả cung lắc, để dấu của dòng cạnh nó không bị quét trúng. */
 const cotLac = (s: string, vai: TenVai, co: number): Cot => {
   const w = doChu(s, vai, co).rong / 2;
@@ -236,11 +248,13 @@ const pendulum: KieuMo = {
     return doc(cau.map((d, i): HangXep => {
       const s = boGach(loi(d));
       if (coKhoa ? !co_(d, "khoa") : i !== cau.length - 1) return { n: chu(s, "popDam", 112, vaoLac(false), { ton: o.nen === "sang" ? "trang" : "bac" }), khe: 7, de: 10 };
-      const n = chu(s, "popDam", 172, vaoLac(true), { ton: o.nen === "sang" ? "den" : "trang", lop: 5 });
-      return { n: { ...n, cot: cotLac(s, "popDam", 172) }, khe: 7, de: 0.17 * 172, buoc: 0.5 * 172 };
+      const n = chu(s, "popDam", 172, vaoLac(false), { ton: o.nen === "sang" ? "den" : "trang", lop: 5 });
+      return { n: { ...n, cot: cotLac(s, "popDam", 172) }, khe: 3, de: 0.32 * 172, buoc: 0.42 * 172 };
     }));
   },
   nhip: () => 0,
+  // đo lại 27/12 từng khung: cả khối quét một cung sang phải rồi về, nghiêng tới 13,5 độ, tắt hẳn ở khung 25
+  khoi: (k) => ({ x: 0.85 * noiThua(LAC_X, k), y: noiThua(LAC_Y, k), tiLe: 1, xoay: noiThua(LAC_GOC, k) }),
   ra: (g) => (g >= 4 ? null : { x: -tra([0, 22, 80, 170, 280], g), y: tra([0, 18, 66, 140, 230], g), nhoeX: tra([0, 9, 24, 36, 40], g), nhoeY: tra([0, 7, 18, 28, 30], g), duc: 1 - g * 0.17 }),
   raLech: () => 0, bong: [0, 2, 10, 0.3],
 };
@@ -273,7 +287,7 @@ const worldAnchored: KieuMo = {
         const cac = tuTrong(boGach(c.s)).map((t) => {
           const tre = i * 7 + (tu++ - i) * 3;
           if (c.loai === "mem") { const m = chu(t, "serifNghieng", c0, vaoKhit(0, c0), { ton: DAO, lop: 9 }); return { ...m, mieng: m.mieng.map((x): MiengTre => ({ ...x, tre })) }; } // từ đảo màu không tách ký tự: chỗ hai nét chạm nhau sẽ bị đảo hai lần
-          return tuKhit(to && !damNghieng(c) ? HOA(t) : t, damNghieng(c) ? GROT8N : to ? GROT8 : GROT55, c0, tre);
+          return tuKhit(to && !damNghieng(c) ? HOA(t) : t, damNghieng(c) ? GROT6N : to ? GROT8 : GROT55, c0, tre);
         });
         const nhom = ngang(cac, 0.2 * c0);
         const khe = truoc?.loai === "khoa" && c.loai === "mem" ? -0.13 * 226 : 0.16 * c0; // «off» đè lên bụng chữ U
@@ -293,9 +307,9 @@ const worldAnchored: KieuMo = {
 
 export const KIEU: Record<string, KieuMo> = {
   "rise-behind-head-stack": riseBehindHead,
-  "serif-sandwich-lock": serifSandwich,
+  "serif-sandwich-lock": { ...serifSandwich, gian: { poltawski: -0.07 } },
   "four-voice-staircase": fourVoice,
-  "serif-staircase-with-nested-words": { ...nestedSerif, gian: { [GROT6]: -0.07, [GROT6N]: -0.07, serifThuong: -0.06 } },
+  "serif-staircase-with-nested-words": { ...nestedSerif, gian: { [GROT6]: -0.07, [GROT6N]: -0.07 } },
   "two-depth-sentence": haiTangSau,
   "two-depth-sentence-truoc": haiTangTruoc,
   "pendulum-tilt-word": pendulum,
@@ -376,6 +390,8 @@ export type KhoaPhongProps = {
 };
 /** world-anchored-behind-head. Trong câu: chữ thường · *HOA RẤT ĐẬM* · _serif nghiêng đảo màu_ · *_nghiêng đậm_*. Đặt trước lớp người.
  * Các câu dùng chung chân dưới của hộp: câu mới trồi từ ngay dưới câu cũ. Nền xám giữa (45-55% sáng) thì từ đảo màu chìm, đừng dùng _…_. */
+/** Chưa có số bám máy: cả cụm thu nhỏ dần 1,17 về 0,97 như máy lùi (113), nên lúc ra phóng 1,25 mới thấy là bật tới. */
+const thuNho = (k: number) => 0.97 + 0.2 * Math.exp(-Math.max(0, k) / 16);
 export const KhoaPhong: React.FC<KhoaPhongProps> = ({ cac, hop, kt, nen = "toi", bam }) => {
   const khung = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -384,7 +400,7 @@ export const KhoaPhong: React.FC<KhoaPhongProps> = ({ cac, hop, kt, nen = "toi",
   // quãng đẩy: bản gốc 195 px; câu mới cao hơn thế thì đẩy xa bằng chính nó để hai câu không đè nhau
   const quang = useMemo(() => (san ? loiCac.split("\n").map((cau) => Math.max(195, xepKhoi("world-anchored-behind-head", cau, hop.rong, hop.cao, { nen, luiDuoi: 0 }).khoi.cao + 24)) : null), [san, loiCac, hop.rong, hop.cao, nen]);
   if (!quang) return null;
-  const neo: Bam = typeof bam === "function" ? bam(khung) : bam?.length ? bam[Math.min(bam.length - 1, Math.max(0, khung))] : {};
+  const neo: Bam = typeof bam === "function" ? bam(khung) : bam?.length ? bam[Math.min(bam.length - 1, Math.max(0, khung))] : { tiLe: thuNho(((khung - cac[0].bd) * 30) / fps) };
   const daDay = (bd: number) => tra(DAY, ((khung - bd) * 30) / fps);
   return (
     <>

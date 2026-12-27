@@ -149,7 +149,7 @@ export const SoMuiTen: React.FC<SoMuiTenProps> = ({ ten, so, sau, hop, bd, kt, m
   const ducS = sat(kn / 2) * (x.daCoSau ? (showNum ? 1 : 0) : fadeChu);
   const pArrow = sat((k - 11) / 10);
   const arrowP = 1 - Math.pow(1 - pArrow, 2.2);
-  const ducArrow = k < 11 ? 0 : sat(1 - Math.max(0, k - Math.min(52, ktK ?? 52)) / 7);
+  const ducArrow = k < 11 ? 0 : sat(1 - Math.max(0, k - Math.min(37, ktK ?? 37)) / 8);
   return (
     <>
       {kn >= 0 && ducS > 0 ? <Chu s={so} vai={DRB_BODONI} co={x.coS} x={x.sX} bas={x.sBas + yRise} mau={mau} duc={ducS} /> : null}
@@ -247,7 +247,7 @@ export const DuoiGion: React.FC<DuoiGionProps> = ({ cau, hop, bd, kt, mau = "#FC
 
 // ───────── 3. type-holds-through-cut-video-fill (021 «both / sides») ─────────
 const RUOT_SILK = "linear-gradient(105deg,#dff0f5 0%,#a3cbd8 10%,#83b0c4 20%,#6f9cb4 32%,#487590 48%,#ffffff 56%,#6f9cb4 66%,#83b0c4 78%,#a3cbd8 88%,#dff0f5 100%)";
-export type HaiDongPhimProps = {
+export type HaiDongPhimProps = { /** dòng dưới bật sau mấy khung */ duoiTu?: number;
   /** đúng hai dòng ngăn bằng «|»: «dòng trắng trên|dòng ruột phim dưới», ví dụ «hai|phía» */ cau: string;
   hop: HopChu; bd: number; kt?: number;
   /** chuyển sắc/ảnh làm ruột dòng dưới; mặc định dải lụa xanh như gốc */ ruot?: string;
@@ -256,7 +256,8 @@ export type HaiDongPhimProps = {
   /** khung cắt, tính từ bd */ cat?: number;
   mau?: string;
 };
-export const HaiDongPhim: React.FC<HaiDongPhimProps> = ({ cau, hop, bd, kt, ruot = RUOT_SILK, tocDo = 410, nguoi, cat, mau = "#FFFFFF" }) => {
+const nhayVao = (k: number) => { const n = Math.floor(k + 1e-6); return n === 1 || n === 3; };
+export const HaiDongPhim: React.FC<HaiDongPhimProps> = ({ cau, hop, bd, kt, ruot = RUOT_SILK, tocDo = 410, nguoi, duoiTu = 6, cat, mau = "#FFFFFF" }) => {
   const khung = useCurrentFrame();
   const { fps } = useVideoConfig();
   const san = useFontSan();
@@ -290,12 +291,14 @@ export const HaiDongPhim: React.FC<HaiDongPhimProps> = ({ cau, hop, bd, kt, ruot
   }, [san, cau, hop.x, hop.y, hop.rong, hop.cao]);
   if (!x || k < 0) return null;
   const gx = ktK === undefined ? -1 : k - ktK;
-  if (gx >= 7) return null;
-  const nFrame = Math.round((k * fps) / 30);
-  const anDuoi = gx < 0 && k < 10 && [2, 4, 7, 9].includes(nFrame);
-  const chiTren = gx === 1 || gx === 2 || gx === 4 || gx === 5;
-  const chiDuoi = gx === 3 || gx === 6;
-  const dongTren = gx < 0 ? true : !chiDuoi;
+  if (gx >= 6) return null;
+  // đo từng khung (v6): mỗi dòng vào nháy sáng, tắt, sáng, tắt rồi đứng, mỗi nhịp một khung
+  const kd = k - duoiTu;
+  const anDuoi = gx < 0 && (kd < 0 || nhayVao(kd - 1));
+  // 021 đếm từng khung lúc ra: trắng, trắng, phim, trắng, trắng, phim, rồi mất cả hai
+  const chiDuoi = gx >= 0 && Math.floor(gx) % 3 === 2;
+  const chiTren = gx >= 0 && !chiDuoi;
+  const dongTren = gx < 0 ? !nhayVao(k) : !chiDuoi;
   const dongDuoi = gx < 0 ? !anDuoi : !chiTren;
   const bong = `0px ${(5 * x.sc).toFixed(2)}px ${(8 * x.sc).toFixed(2)}px rgba(0,0,0,0.35)`;
   const viTri = -((k / 30) * tocDo + 60) * x.sc;
@@ -345,9 +348,9 @@ export const ThanhTimKiem: React.FC<ThanhTimKiemProps> = ({ cau, hop, bd, kt, mo
   }, [san, cau, hop.rong, hop.cao, moc]);
   if (!x || k < 0) return null;
   const gExit = ktK === undefined ? -1 : k - ktK;
-  if (gExit >= 4) return null;
+  if (gExit >= 7) return null;
   const ducExit = gExit < 0 ? 1 : [1, 0.9, 0.55, 0.15][gExit] ?? 0;
-  const loe = gExit < 0 ? 0 : [0.32, 0.78, 0.95, 0.62][gExit] ?? 0;
+  const loe = gExit < 0 ? 0 : [0.4, 0.85, 1, 1, 0.8, 0.45, 0.2][gExit] ?? 0;
   return (
     <>
       {x.muc.map((s, i) => {
@@ -361,7 +364,7 @@ export const ThanhTimKiem: React.FC<ThanhTimKiemProps> = ({ cau, hop, bd, kt, mo
         const lt = t - 9; const pL = sat(lt / 12);
         const pCan = sat(pL / 0.42);
         const pVong = sat((pL - 0.28) / 0.72);
-        const tt = t - 7; const pChu = sat(tt / 14);
+        const tt = t - 9; const pChu = sat(tt / 14);
         const wChu = mocChu(s, DRB_INTER5, TEXT_CO * sc).rong;
         const bt = t - 6; const scaleNut = bt < 0 ? 0 : 1 - Math.pow(1 - sat(bt / 12), 3);
         const x0 = hop.x; const wBar = BAR_W * sc; const hBar = BAR_H * sc;
@@ -390,7 +393,7 @@ export const ThanhTimKiem: React.FC<ThanhTimKiemProps> = ({ cau, hop, bd, kt, mo
         );
       })}
       {loe > 0 ? (
-        <div style={{ position: "absolute", left: 0, top: 0, width, height, opacity: loe, pointerEvents: "none", backgroundImage: "radial-gradient(circle at 50% 27%, #ffffff 0%, #ffdede 15%, #ff8f8f 33%, rgba(255,96,96,0.62) 48%, rgba(255,96,96,0) 72%)" }} />
+        <div style={{ position: "absolute", left: 0, top: 0, width, height, opacity: loe, pointerEvents: "none", backgroundImage: "radial-gradient(circle at 50% 27%, #ffffff 0%, #fff4f2 30%, #ffc9c4 55%, #ff9a94 85%)" }} />
       ) : null}
     </>
   );

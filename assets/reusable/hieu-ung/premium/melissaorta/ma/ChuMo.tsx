@@ -112,6 +112,8 @@ export type ChuMoProps = Partial<TuyChon> & {
   dan?: BonGoc | readonly BonGoc[];
   /** đỉnh đầu người, cho lối ra «hút về đầu»; mặc định dưới giữa khối */
   dinhDau?: [number, number];
+  /** chữ bám máy quay: nhận số khung video, trả tỉ lệ phóng quanh một điểm cố định trên khung và độ dời. Nền phóng thế nào thì đưa đúng thế ấy (045) */
+  bam?: (khung: number) => { tiLe?: number; quanh?: [number, number]; x?: number; y?: number };
   /** false cho video minimal (UU-TIEN.md cấm chớp) */
   chop?: boolean;
 };
@@ -137,9 +139,10 @@ const gioVao = (K: KieuMo, khoi: Khoi, soTu: number, moc: number[] | undefined, 
   return khoi.mieng.map((m, i) => { const { tu, j } = cho[m.theoTruoc ? i - 1 : i]; return (moc[tu] * 30) / fps + j; });
 };
 
-export const ChuMo: React.FC<ChuMoProps> = ({ kieu, cau, hop, bd, kt, moc, chop = true, nen = "toi", luiDuoi = 0, dan, dinhDau }) => {
+export const ChuMo: React.FC<ChuMoProps> = ({ kieu, cau, hop, bd, kt, moc, chop = true, nen = "toi", luiDuoi = 0, dan, dinhDau, bam }) => {
   const { fps } = useVideoConfig();
-  const k = ((useCurrentFrame() - bd) * 30) / fps; // số đo gốc theo 30 hình/giây
+  const khung = useCurrentFrame();
+  const k = ((khung - bd) * 30) / fps; // số đo gốc theo 30 hình/giây
   const san = useFontSan();
   const { rong, cao } = hop;
   const x = useMemo(() => (san ? xepKhoi(kieu, cau, rong, cao, { nen, luiDuoi }) : null), [san, kieu, cau, rong, cao, nen, luiDuoi]);
@@ -155,7 +158,10 @@ export const ChuMo: React.FC<ChuMoProps> = ({ kieu, cau, hop, bd, kt, moc, chop 
   const ktK = kt === undefined ? undefined : ((kt - bd) * 30) / fps;
   const n = khoi.mieng.length;
   const mat = dan ? maTran(rong, cao, gocLuc(dan, (k * fps) / 30)) : undefined;
-  const ca = K.khoi?.(k, ktK);
+  const may = bam?.(khung);
+  const [mx, my] = may?.quanh ? may.quanh.map((q, j) => ((may.tiLe ?? 1) - 1) * (tam[j] - q)) : [0, 0]; // phóng quanh điểm khác tâm khối = phóng quanh tâm rồi dời
+  const rieng = K.khoi?.(k, ktK);
+  const ca = may ? { ...rieng, tiLe: (rieng?.tiLe ?? 1) * (may.tiLe ?? 1), x: (rieng?.x ?? 0) + mx + (may.x ?? 0), y: (rieng?.y ?? 0) + my + (may.y ?? 0) } : rieng;
   const thuTu = khoi.mieng.map((m, i) => ({ m, i })).sort((a, b) => (a.m.lop ?? 0) - (b.m.lop ?? 0) || a.i - b.i);
   return (
     <>

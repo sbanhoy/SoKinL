@@ -6,6 +6,8 @@ import type { Cot } from "./khoa";
 const TEP: Array<[string, string, FontFaceDescriptors]> = [
   ["MoPoppins", "PoppinsVN-ExtraLight.ttf", { weight: "200" }], ["MoPoppins", "PoppinsVN-Light.ttf", { weight: "300" }],
   ["MoPoppins", "PoppinsVN-Bold.ttf", { weight: "700" }], ["MoPoppins", "PoppinsVN-ExtraBold.ttf", { weight: "800" }],
+  ["MoPoppins", "PoppinsVN-Medium.ttf", { weight: "500" }], ["MoPoppins", "PoppinsVN-SemiBold.ttf", { weight: "600" }],
+  ["MoMontserrat", "Montserrat-VF.ttf", { weight: "100 900" }], ["MoMontserrat", "Montserrat-Italic-VF.ttf", { weight: "100 900", style: "italic" }], ["MoPoltawski", "PoltawskiNowy-Italic-VF.ttf", { weight: "400 700", style: "italic" }],
   ["MoInterTight", "InterTight-VF.ttf", { weight: "100 900" }], ["MoInterTight", "InterTight-Italic-VF.ttf", { weight: "100 900", style: "italic" }],
   ["MoInter", "Inter-VF.ttf", { weight: "100 900" }], ["MoLexend", "Lexend-VF.ttf", { weight: "100 900" }],
   ["MoPlayfair", "PlayfairDisplay-VF.ttf", { weight: "400 900" }], ["MoNotoSerif", "NotoSerifDisplay-Italic-VF.ttf", { weight: "100 900", style: "italic" }],
@@ -19,12 +21,15 @@ const TEP: Array<[string, string, FontFaceDescriptors]> = [
 export type Vai = { ho: string; net: number; nghieng?: boolean; gian: number; /** khe từ cộng thêm, em */ gianTu?: number; /** ép ngang, 1 = nguyên */ ep?: number };
 export const VAI = {
   popDam: { ho: "MoPoppins", net: 800, gian: -0.05 }, popDam7: { ho: "MoPoppins", net: 700, gian: -0.052 },
+  popVua: { ho: "MoPoppins", net: 500, gian: -0.02 }, popDam6: { ho: "MoPoppins", net: 600, gian: -0.04 },
   popManh: { ho: "MoPoppins", net: 300, gian: -0.035 }, popRatManh: { ho: "MoPoppins", net: 200, gian: -0.035 },
   grotManh: { ho: "MoInterTight", net: 300, gian: -0.045 }, grotVua: { ho: "MoInterTight", net: 500, gian: -0.02 },
   grotDam: { ho: "MoInterTight", net: 700, gian: -0.045 }, grotNghieng: { ho: "MoInterTight", net: 680, nghieng: true, gian: -0.045 },
   lexManh: { ho: "MoLexend", net: 250, gian: -0.045 }, lexDam: { ho: "MoLexend", net: 680, gian: -0.027 }, lexRatDam: { ho: "MoLexend", net: 800, gian: -0.022 },
   serifDam: { ho: "MoPlayfair", net: 700, gian: -0.043 }, serifThuong: { ho: "MoPlayfair", net: 400, gian: -0.04 },
   serifNghieng: { ho: "MoNotoSerif", net: 500, nghieng: true, gian: -0.055 }, serifNghiengDam: { ho: "MoNotoSerif", net: 650, nghieng: true, gian: -0.055 },
+  poltawski: { ho: "MoPoltawski", net: 400, nghieng: true, gian: -0.055 }, // gần font gốc nhất ở 127, 082, 072 (chữ w tròn), chưa phải đúng font
+  montVua: { ho: "MoMontserrat", net: 550, gian: -0.045 }, montManh: { ho: "MoMontserrat", net: 300, gian: -0.045 }, montNghieng: { ho: "MoMontserrat", net: 400, nghieng: true, gian: -0.045 }, montDamNghieng: { ho: "MoMontserrat", net: 800, nghieng: true, gian: -0.045 }, // 088
   castoro: { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.068 },
   thanh: { ho: "MoInter", net: 700, gian: -0.005 }, // chữ khoét trong thanh (041)
   grotThuong: { ho: "MoInterTight", net: 400, gian: -0.035 }, grotManhNghieng: { ho: "MoInterTight", net: 300, nghieng: true, gian: -0.04 },

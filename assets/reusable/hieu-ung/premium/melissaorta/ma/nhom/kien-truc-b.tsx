@@ -96,7 +96,7 @@ const phim: KieuMo = {
   nguon: "044: vàng nghiêng, từng từ quét sáng trái sang phải",
   // mảnh cuối trong suốt giữ chiều cao cố định để mọi câu đứng cùng một chân chữ, cùng cỡ
   dung: (cau) => { const n = tachKyTu(cau.map(loi).join(" "), PHIM, CO_PHIM, vaoRieng((k) => ({ duc: tra([0.25, 0.6, 1], k) })), { ton: { mau: "#ffdf00" } }); return gop([n, chu("Ậg", PHIM, CO_PHIM, moDan(1), { ton: { mau: "transparent" }, bong: null, soTu: 0, theoTruoc: true })]); },
-  nhip: (_i, _m, j) => j * 0.8, ra: moRa(4), raLech: () => 0, bong: [2, 2, 2.5, 0.35],
+  nhip: (_i, _m, j) => j * 0.8, ra: moRa(4), raLech: () => 0, bong: [2, 5, 9, 0.62], // anh Long 27/12: bóng mờ quanh chữ nhiều hơn
 };
 export type PhuDeTuongProps = { /** mỗi phần tử một câu một dòng; câu sau thay câu trước */ cau: string[]; /** mép trái, chân chữ đầu dòng, bề ngang của câu dài nhất */ x: number; y: number; rong: number; /** độ dốc lên phải */ doc?: number; /** cỡ chữ cuối dòng so với đầu dòng */ nho?: number; /** khung vào từng từ của từng câu, tính từ bd */ moc?: number[][]; bd: number; kt?: number };
 export const PhuDeTuong: React.FC<PhuDeTuongProps> = ({ cau, x, y, rong, doc: nghieng = 3.8, nho = 0.77, moc, bd, kt }) => {
@@ -124,13 +124,13 @@ const NHOE_RA = (g: number) => (g >= 11 ? null : { duc: 1 - kep((g - 1) / 10), n
 const lui1: KieuMo = { nguon: "040 «THIS», «Is The»", dung: (c) => mat1(c, NGHIENG7, 100, vaoRieng((k) => ({ duc: kep(0.25 + k / 7) })), {}), nhip: () => 0, ra: NHOE_RA, raLech: () => 0, bong: [3, 4, 3, 0.35] };
 /** LAND mất nét dần (tới 7 px) từ khung 26 sau khi vào, khi dòng cuối thành tiêu điểm. */
 const lui2: KieuMo = { nguon: "040 «LAND»", dung: (c) => mat1(c, SERIF_HOA, 124, vaoRieng((k) => { const n = 5.5 * kep((k - 20) / 20); return { nhoeX: n, nhoeY: n }; }), { ton: { dao: "#ffffff" }, bong: null, dam: 0.85 }, true), nhip: () => 0, ra: moRa(4), raLech: () => 0, bong: [0, 0, 0, 0] };
-const lui3: KieuMo = { nguon: "040 «Of Opportunity»", dung: (c) => mat1(c, NGHIENG6, 84, vaoRieng(() => ({})), {}), nhip: () => 0, ra: "cat", raLech: () => 0, bong: [3, 4, 3, 0.35] };
+const lui3: KieuMo = { nguon: "040 «Of Opportunity»", dung: (c) => mat1(c, NGHIENG6, 84, vaoRieng((k) => { const n = Math.floor(k + 1e-6); return n === 4 || n === 5 || n === 8 || n === 9 ? { duc: 0 } : { y: 34 * Math.pow(0.55, k), duc: kep(0.35 + 0.25 * k) }; }), {}), nhip: () => 0, ra: "cat", raLech: () => 0, bong: [3, 4, 3, 0.35] };
 /** px trượt còn lại đo từng khung của LAND, khung rộng 1080 */
 const TRUOT = noiBang([[0, 679], [1, 551], [2, 405], [3, 259], [4, 150], [5, 69], [6, 36], [7, 15], [8, 0]]);
-export type MayLuiProps = { /** ba hoặc bốn dòng: các dòng nghiêng trắng, rồi *TỪ KHOÁ* serif hoa đảo màu, rồi dòng cuối */ cau: string; /** chỗ nghỉ của khe giữa từ khoá và dòng cuối */ tam: Diem; /** phóng cả chồng */ tiLe?: number; /** khung vào từng dòng, tính từ bd */ moc?: number[]; bd: number; kt?: number };
+export type MayLuiProps = { /** ba hoặc bốn dòng: các dòng nghiêng trắng, rồi *TỪ KHOÁ* serif hoa đảo màu, rồi dòng cuối */ cau: string; /** chỗ nghỉ của khe giữa từ khoá và dòng cuối */ tam: Diem; /** phóng cả chồng */ tiLe?: number; /** khung vào từng dòng, tính từ bd */ moc?: number[]; /** khung từng dòng nghiêng bắt đầu mờ */ tat?: number[]; bd: number; kt?: number };
 /** Cỡ của chồng chữ theo máy lùi: đo từ LAND 821, 738, 674, 631, 530 px ở khung 18, 24, 30, 35, 56. */
 export const coMayLui = (k: number) => 1 + 1.8 * Math.exp(-Math.max(0, k) / 24.6);
-export const MayLui: React.FC<MayLuiProps> = ({ cau, tam, tiLe = 1, moc, bd, kt }) => {
+export const MayLui: React.FC<MayLuiProps> = ({ cau, tam, tiLe = 1, moc, tat, bd, kt }) => {
   const f = useCurrentFrame(); const { fps } = useVideoConfig(); const k = useK(bd);
   const dong = tachCau(cau); const n = dong.length; const giua = n - 2;
   const goc = cau.split("|").map((s) => s.trim());
@@ -152,7 +152,7 @@ export const MayLui: React.FC<MayLuiProps> = ({ cau, tam, tiLe = 1, moc, bd, kt 
         }
         const hang = i === giua ? 329 : 329 - 118 * (giua - i) + (giua - i > 1 ? 12 : 0);
         const x = tam[0] - (i ? tra(TRUOT, k - vao[i]) : 0);
-        const het = i === giua ? (kt === undefined ? undefined : kt + Math.round((2 * fps) / 30)) : khung(vao[i + 1] + (i ? 9 : 7));
+        const het = i === giua ? (kt === undefined ? undefined : kt + Math.round((2 * fps) / 30)) : khung(tat?.[i] ?? vao[i + 1] + (i ? 9 : 7));
         return <ChuMo key={i} kieu={i === giua ? "camera-pullback-stack-hoa" : "camera-pullback-stack"} cau={goc[i]} hop={hop} dan={tron(x, tam[1] + (Y0 + hang * S) * tiLe, S * (i || giua < 2 ? 1 : 0.62))} bd={khung(vao[i])} kt={het} />;
       })}
     </>

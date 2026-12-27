@@ -47,7 +47,7 @@ const wordGlowFade: KieuMo = {
     const rong = Math.max(...hang.map(beNgangNhom));
     return doc(hang.map((n): HangXep => ({ n, khe: 0.12 * co, buoc: 1.02 * co, lui: (rong - beNgangNhom(n)) / 2 })));
   },
-  nhip: (i) => Math.floor(i / 2) * 6.5, ra: "cat", raLech: () => 0, bong: [0, 0, 0, 0],
+  nhip: (i) => Math.floor(i / 2) * 4.2, ra: "cat", raLech: () => 0, bong: [0, 0, 0, 0],
 };
 
 // ───────── 2. black-sheen-serif-lockup (070 «I'd / build») ─────────
@@ -96,6 +96,16 @@ const imageFill: KieuMo = {
   nhip: () => 0, ra: (g) => (g >= 4 ? null : { duc: tra([1, 0.62, 0.38, 0.16, 0], g) }), raLech: () => 0, bong: [2, 4, 8, 0.16],
 };
 
+/** Câu nối ngay sau (075 «To / help local / families»): trượt từ trái vào cùng kiểu, trắng xen đen. */
+const imageFillSau: KieuMo = {
+  nguon: "075 «To / help local / families»",
+  dung: (cau) => doc(cau.map((d, i): HangXep => ({
+    n: ngang(d.map((c) => (c.loai === "khoa" ? chu(c.s.trim(), "popDam", 205, TRUOT_VAO, { ton: { mau: "#0A0F12" }, lop: 1, bong: null }) : chu(c.s.trim(), "popDam", d.length > 1 ? 122 : i ? 176 : 150, TRUOT_VAO, { lop: 4 }))), 20),
+    khe: 5, de: 14, buoc: 100, lui: [70, 0, 34][i % 3],
+  }))),
+  nhip: () => 0, ra: "cat", raLech: () => 0, bong: [2, 4, 8, 0.22],
+};
+
 // ───────── 4. neon-world-pixel-return: phụ đề hai dòng (105 «I'm not going / To tell you») ─────────
 const TU_TREN = vaoRieng((k) => ({ y: -tra([33, 21, 13, 7.5, 3.5, 1.2, 0], k), duc: tra([0.2, 0.42, 0.62, 0.78, 0.9, 0.97, 1], k) }));
 export const VANG_PHU_DE = "#F7FB2C";
@@ -116,6 +126,7 @@ export const KIEU: Record<string, KieuMo> = {
   "caption-word-glow-fade": wordGlowFade,
   "black-sheen-serif-lockup": blackSheen,
   "image-fill-light-rays": imageFill,
+  "image-fill-light-rays-sau": imageFillSau,
 };
 themKieu(KIEU);
 
@@ -222,7 +233,7 @@ const VuongMien: React.FC<{ mau: string }> = ({ mau }) => (
   <g fill={mau}><path d="M10 64L3 22L20 40L26 14L40 37L50 6L60 37L74 14L80 40L97 22L90 64Q50 72 10 64Z" />{[[3, 20], [26, 12], [50, 4], [74, 12], [97, 20]].map(([x, y]) => <circle key={x} cx={x} cy={y} r={3.6} />)}</g>
 );
 
-export type TheGioiNeonProps = {
+export type TheGioiNeonProps = { /** các đoạn khung [từ, đến) nháy về cảnh thật, tính từ bd */ that?: ReadonlyArray<readonly [number, number]>;
   /** lớp nền thật (Img, Video), tràn khung */ nen: React.ReactNode;
   /** lớp người đã tách, cùng khung với nền; component tự đặt, đừng vẽ lại ở ngoài */ nguoi?: React.ReactNode;
   /** một từ khổng lồ sau người, tự viết hoa */ chu: string;
@@ -236,7 +247,7 @@ export type TheGioiNeonProps = {
 };
 const DAI_TRA = 36; // khung để ô vuông đi hết màn
 /** neon-world-pixel-return. Một lần mỗi video; nền có nhiều đường thẳng (cửa, gạch, cây) thì nét neon mới đẹp. */
-export const TheGioiNeon: React.FC<TheGioiNeonProps> = ({ nen, nguoi, chu: chuTo, hopChu, dan, mien, phuDe, doi, mau = "#FDFF2E", bd, kt, tra: luc = 32 }) => {
+export const TheGioiNeon: React.FC<TheGioiNeonProps> = ({ nen, nguoi, chu: chuTo, hopChu, dan, mien, phuDe, doi, mau = "#FDFF2E", bd, kt, tra: luc = 32, that = [] }) => {
   const id = "tn" + useId().replace(/[^a-zA-Z0-9]/g, "");
   const { width, height, fps } = useVideoConfig();
   const khung = useCurrentFrame();
@@ -252,7 +263,7 @@ export const TheGioiNeon: React.FC<TheGioiNeonProps> = ({ nen, nguoi, chu: chuTo
   }, [san, s, hopChu.rong, hopChu.cao]);
   if (!do_) return <>{nen}{nguoi}</>;
   const p = kep((k - luc) / DAI_TRA);
-  const conNeon = k >= 0 && p < 1;
+  const conNeon = k >= 0 && p < 1 && !that.some(([a, b]) => k >= a && k < b);
   const { co, d } = do_;
   const cao = Math.max(...d.tren) + Math.max(0, ...d.duoi); const rong = d.tren.length;
   // máy lùi: 1,17 giây đầu chữ co còn 0,77 và trôi phải; đầu phải cao hơn đầu trái 1,13 lần

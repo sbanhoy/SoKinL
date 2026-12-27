@@ -14,9 +14,10 @@ import { type HangXep, beNgangNhom, chu, doc } from "../xep";
 const themVai = (ten: string, v: Vai) => { (VAI as Record<string, Vai>)[ten] = v; return ten as TenVai; };
 const POP8 = themVai("taPop8", { ho: "MoPoppins", net: 800, gian: -0.05 });
 const POP7 = themVai("taPop7", { ho: "MoPoppins", net: 700, gian: -0.03 });
+const POP6T = themVai("taPop6t", { ho: "MoPoppins", net: 600, gian: -0.004 }); // 012 «Pañales»: nét 11 px ở cỡ 76, chữ thoáng
 const LEX6 = themVai("taLex6", { ho: "MoLexend", net: 600, gian: -0.02 });
 /** Poppins không có bản nghiêng: trình duyệt tự xô nghiêng, gần với nét mảnh nghiêng của gốc hơn là đổi sang font khác. */
-const POP3N = themVai("taPop3n", { ho: "MoPoppins", net: 300, nghieng: true, gian: -0.01 });
+const POP3N = themVai("taPop3n", { ho: "MoPoppins", net: 300, nghieng: true, gian: 0.012 });
 
 const kep = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const tra = (b: readonly number[], k: number) => { const i = Math.min(b.length - 1, Math.max(0, Math.floor(k))); const j = Math.min(b.length - 1, i + 1); return b[i] + (b[j] - b[i]) * kep(k - i); };
@@ -36,7 +37,7 @@ const NHOE63 = [50, 34, 25, 16, 11, 8, 5, 3, 1, 0];
 const tuChot: KieuMo = {
   nguon: "063 «equivocado»: trồi 140 px, nhoè dọc mạnh, chớp ba lần",
   dung: (cau) => doc(cau.map((d): HangXep => ({ n: chu(loi(d), POP8, 150, vaoRieng((k) => ({ y: tra(CON63, k), nhoeY: tra(NHOE63, k), duc: kep(0.35 + 0.16 * k) })), { chop: true }), khe: 12 }))),
-  nhip: (i) => i * 2, ra: moRa(2), raLech: () => 0, bong: [4, 4, 2.5, 0.45], chop: [4, 6, 8],
+  nhip: (i) => i * 2, ra: moRa(2), raLech: () => 0, bong: [4, 4, 2.5, 0.45], chop: [3, 5, 7],
 };
 const DAI_GACH = noiBang([[0, 13], [1, 23], [2, 36], [3, 57], [4, 90], [5, 134], [6, 181], [7, 216], [8, 243], [10, 278], [13, 304], [17, 319], [22, 326]]).map((v) => v / 326);
 export type GhimGachProps = {
@@ -61,7 +62,8 @@ export const GhimGach: React.FC<GhimGachProps> = ({ chu: s, hop, gach = { tu: 0.
         </svg>
       ) : null}
       {!het && gach && k >= 2 ? <div style={{ position: "absolute", left: x + gach.tu * o.rong, top: yG, width: gach.dai * o.rong * uG, height: cao, background: gach.mau ?? "#EE1000" }} /> : null}
-      <ChuMo kieu="icon-line-draw-underline" cau={s} hop={hop} bd={bd + Math.round((8 * fps) / 30)} kt={kt} chop={chop} />
+      {/* 039 đo từng khung (v6): nhoè 3 khung, rồi tắt xen khung ba lần trước khi đứng */}
+      {<ChuMo kieu="icon-line-draw-underline" cau={s} hop={hop} bd={bd + Math.round((7 * fps) / 30)} kt={kt} chop={chop} />}
     </>
   );
 };
@@ -80,14 +82,14 @@ const dauCot: KieuMo = {
   dung: (cau) => { const ns = cau.map((d) => chu(loi(d), LEX6, 60, vaoRieng(() => ({})))); const r = Math.max(...ns.map(beNgangNhom)); return doc(ns.map((n): HangXep => ({ n, khe: 8, buoc: 68, lui: (r - beNgangNhom(n)) / 2 }))); },
   nhip: () => 0, ra: moRa(12), raLech: () => 0, bong: [0, 2, 4, 0.22],
 };
-const TACH = noiBang([[0, 0], [1, 40], [2, 77], [3, 131], [4, 181], [5, 221], [6, 249], [7, 262], [8, 276], [10, 298], [13, 312], [20, 334], [28, 345], [34, 347]]).map((v) => v / 347);
+const TACH = noiBang([[0, 0], [1, 6], [2, 20], [3, 55], [4, 100], [5, 155], [6, 205], [7, 250], [8, 282], [11, 310], [14, 325], [17, 335], [20, 341], [23, 345], [29, 347]]).map((v) => v / 347);
 export type CotGia = { /** tên|giá */ dau: string; /** màu quầng */ mau?: string; /** ba ảnh trên, giữa, dưới: phần tử phủ kín thẻ */ anh: [React.ReactNode, React.ReactNode, React.ReactNode] };
 export type LuoiGiaProps = { cot: [CotGia, CotGia, CotGia]; /** tâm lưới */ tam?: Diem; /** thẻ rộng, cao; khoảng cách cột, hàng */ the?: [number, number]; buoc?: [number, number]; bd: number; kt?: number };
 const MAU_COT = ["#6EF0DE", "#F2D66A", "#F79C7C"];
 export const LuoiGia: React.FC<LuoiGiaProps> = ({ cot, tam = [540, 960], the = [280, 263], buoc = [306, 347], bd, kt }) => {
   const k = useK(bd); const { fps } = useVideoConfig(); const g = kt === undefined ? -1 : k - ((kt - bd) * 30) / fps;
   if (k < 0 || g >= 12) return null;
-  const q = k - 9; const u = tra(TACH, q); const v = Math.abs(tra(TACH, q + 0.5) - tra(TACH, q - 0.5)) * buoc[1]; const co = 0.55 + 0.45 * u;
+  const q = k - 14; const u = tra(TACH, q); const v = Math.abs(tra(TACH, q + 0.5) - tra(TACH, q - 0.5)) * buoc[1]; const co = 0.55 + 0.45 * u;
   const hien = kep((k + 1) / 7); const tan = g > 0 ? 1 - g / 12 : 1; const quang = kep((k - 2) / 10) * (g > 0 ? kep(1 - g / 5) : 1);
   const [w, h] = the; const xCot = (c: number) => tam[0] + (c - 1) * buoc[0] - w / 2; const yHang = (r: number) => tam[1] + (r - 1) * buoc[1] * u - h / 2;
   const ve = (c: number, r: number) => <Nhoe key={`${c}${r}`} y={r === 1 ? 0 : v * 0.3} style={{ position: "absolute", left: xCot(c), top: yHang(r), width: w, height: h, opacity: (r === 1 ? hien : q > 0 ? 1 : 0) * tan }}><div style={{ position: "absolute", inset: 0, borderRadius: 21, overflow: "hidden" }}>{cot[c].anh[r]}</div></Nhoe>;
@@ -98,7 +100,7 @@ export const LuoiGia: React.FC<LuoiGiaProps> = ({ cot, tam = [540, 960], the = [
       <div style={{ position: "absolute", left: xCot(0) - 62, top: yHang(0) - 130 * u, width: 2 * buoc[0] + w + 124, height: 2 * buoc[1] * u + h + 130 * u + 60, borderRadius: 90, background: "#fff", filter: "blur(34px)", opacity: 0.9 * quang }} />
       {cot.flatMap((c, i) => [0, 1, 2].map((r) => <div key={`q${i}${r}`} style={{ position: "absolute", left: xCot(i) - 22, top: yHang(r) - (r ? 22 : 22 + 70 * u), width: w + 44, height: h + (r ? 44 : 44 + 70 * u), borderRadius: 44, background: c.mau ?? MAU_COT[i], filter: "blur(27px)", opacity: 0.78 * quang * (r === 1 ? 1 : u), mixBlendMode: "multiply" }} />))}
       {[0, 2, 1].flatMap((r) => [0, 1, 2].map((c) => ve(c, r)))}
-      {cot.map((c, i) => { const cx = tam[0] + (i - 1) * buoc[0] * co; const a = ((buoc[0] - 8) / 2) * co; return <ChuMo key={`d${i}`} kieu="column-glow-price-grid" cau={c.dau} hop={{ x: 0, y: 0, rong: buoc[0] - 8, cao: caoDau, can: "giua", dung: "duoi" }} dan={[[cx - a, yDau - caoDau * co], [cx + a, yDau - caoDau * co], [cx + a, yDau], [cx - a, yDau]]} bd={bd + Math.round((7 * fps) / 30)} kt={kt === undefined ? undefined : kt - Math.round((2 * fps) / 30)} />; })}
+      {cot.map((c, i) => { const cx = tam[0] + (i - 1) * buoc[0] * co; const a = ((buoc[0] - 8) / 2) * co; return <ChuMo key={`d${i}`} kieu="column-glow-price-grid" cau={c.dau} hop={{ x: 0, y: 0, rong: buoc[0] - 8, cao: caoDau, can: "giua", dung: "duoi" }} dan={[[cx - a, yDau - caoDau * co], [cx + a, yDau - caoDau * co], [cx + a, yDau], [cx - a, yDau]]} bd={bd + Math.round((9 * fps) / 30)} kt={kt === undefined ? undefined : kt - Math.round((2 * fps) / 30)} />; })}
     </>
   );
 };
@@ -106,7 +108,7 @@ export const LuoiGia: React.FC<LuoiGiaProps> = ({ cot, tam = [540, 960], the = [
 // ───────── 3. product-page-parallax (012) ─────────
 const moTrang: KieuMo = {
   nguon: "012 «Pañales / Tendremos una colecta de pañales»: dòng đầu đậm, các dòng sau mảnh nghiêng",
-  dung: (cau) => { const vao = vaoRieng((k) => ({ duc: kep((k + 0.5) / 8), nhoeY: 5 * kep(1 - k / 5) })); return doc(cau.map((d, i): HangXep => (i === 0 ? { n: chu(loi(d), POP7, 76, vao, { ton: { mau: "#222222" } }), khe: 0 } : { n: chu(loi(d), POP3N, 50, vao, { ton: { mau: "#2A2A2A" }, vien: 0.7 }), khe: 12, buoc: i === 1 ? 92 : 68 }))); },
+  dung: (cau) => { const vao = vaoRieng((k) => ({ duc: kep((k + 0.5) / 8), nhoeY: 5 * kep(1 - k / 5) })); return doc(cau.map((d, i): HangXep => (i === 0 ? { n: chu(loi(d), POP6T, 76, vao, { ton: { mau: "#222222" } }), khe: 0 } : { n: chu(loi(d), POP3N, 50, vao, { ton: { mau: "#2A2A2A" } }), khe: 12, buoc: i === 1 ? 92 : 68 }))); },
   nhip: () => 0, ra: moRa(8), raLech: () => 0, bong: [0, 0, 0, 0],
 };
 export type MonHang = { /** Tên|dòng phụ|dòng phụ */ chu: string; /** clip hoặc ảnh phủ kín thẻ */ anh: React.ReactNode; /** khối màu bên dưới */ mau: string };
@@ -134,7 +136,7 @@ export const TrangSanPham: React.FC<TrangSanPhamProps> = ({ mon, moc, y = 160, b
               <div style={{ position: "absolute", left: 98, top: cho(1200, 255), width: 476, height: 275, borderRadius: 20, background: m.mau, filter: "blur(4px)", opacity: kep((q - 2) / 14) }} />
               <div style={{ position: "absolute", left: 98, top: cho(325, 85), width: 476, height: 736, borderRadius: 20, overflow: "hidden" }}>{m.anh}</div>
             </div>
-            <ChuMo kieu="product-page-parallax" cau={m.chu} hop={{ x: 650, y: cho(600, 155), rong: 380, cao: 420 }} bd={bd + Math.round((vao[i] * fps) / 30)} kt={kSau} />
+            <ChuMo kieu="product-page-parallax" cau={m.chu} hop={{ x: 650, y: cho(600, 155), rong: 322, cao: 420 }} bd={bd + Math.round((vao[i] * fps) / 30)} kt={kSau} />
           </React.Fragment>
         );
       })}

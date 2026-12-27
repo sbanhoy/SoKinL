@@ -45,6 +45,7 @@ export type TruotOProps = {
   hop: HopChu; bd: number; kt?: number;
   lop?: "ca" | "sau" | "truoc";
   /** ô tích ở nền tường (toạ độ khung 1080): mép trái, đỉnh ô trên, số ô; false = không vẽ */
+  /** từ lớn sau lưng cao hơn mép trên hop bao nhiêu px */ lenNow?: number;
   otich?: { x: number; y: number; so: number; canh?: number; net?: number } | false;
 };
 
@@ -56,9 +57,9 @@ const VAO_NOW = {
   tuDo: (k: number) => ({ y: k >= 10 ? 0 : tra(BANG_NOW, k), duc: 1 }),
 };
 type DongDinh = { s: string; co: number; vai: TenVai; ton: Ton; bong?: Bong | null; lui?: number; lop?: number };
-const dungDong = (ds: DongDinh[], khe: number): Nhom => doc(ds.map((d, i): HangXep => ({
+const dungDong = (ds: DongDinh[], khe: number, ep?: { de: number; buoc: number }): Nhom => doc(ds.map((d, i): HangXep => ({
   n: chu(d.s, d.vai, d.co, VAO.hien, { ton: d.ton, bong: d.bong, lop: d.lop ?? i }),
-  khe, lui: d.lui ?? 0,
+  khe, lui: d.lui ?? 0, ...ep,
 })), true);
 const datKhoi = (n: Nhom, R: number, cy: number, neo: number): Mieng[] => {
   const h = hopNhom(n);
@@ -75,7 +76,7 @@ const goiDongPhai = (sc: number, lines: string[]) => {
   const w = ds0.map((d) => beNgangNhom(chu(d.s, d.vai, d.co, VAO.hien, { ton: d.ton })));
   const maxW = Math.max(...w);
   const ds = ds0.map((d, i) => ({ ...d, lui: maxW - w[i], bong: BONG_FRONT }));
-  const nh = dungDong(ds, KHE_TRUOT(sc));
+  const nh = dungDong(ds, 3 * sc, { de: 0.17 * co, buoc: 0.5 * co });
   return { n: nh, neo: maxW, h: hopNhom(nh) };
 };
 /** Các dòng cụm cuối sau t bước thay từ (mỗi bước 3 khung): từ thứ t của cụm cuối thay vào chỗ cũ, từ thêm thì nối vào dòng cuối. */
@@ -93,7 +94,7 @@ const dongCuoi = (linesB: string[], flatC: string[], totalB: number, nSteps: num
   return ra.length ? ra : [""];
 };
 
-export const TruotO: React.FC<TruotOProps> = ({ cau, sau, cuoi, chuSau = "Now", mau = "#3DB9E1", hop, bd, kt, lop = "ca", otich = false }) => {
+export const TruotO: React.FC<TruotOProps> = ({ cau, sau, cuoi, chuSau = "Now", mau = "#3DB9E1", hop, bd, kt, lop = "ca", otich = false, lenNow = 410 }) => {
   const f = useCurrentFrame(); const { fps, width } = useVideoConfig();
   const san = useFontSan();
   const k = ((f - bd) * 30) / fps;
@@ -139,9 +140,9 @@ export const TruotO: React.FC<TruotOProps> = ({ cau, sau, cuoi, chuSau = "Now", 
     const nNow = chu(chuSau, GROT7, NOW, VAO_NOW, { ton: "den", bong: null });
     const wNow = beNgangNhom(nNow);
     const nowX = width / 2 - wNow / 2;
-    const nowY = hop.y - 410;
+    const nowY = hop.y - lenNow;
     return { sc, R, cy, aM, bM, bong, dB, flatC, totalB, nSteps, nA: lA.length, nNow, nowX, nowY };
-  }, [san, cau, sau, cuoi, chuSau, mau, hop.x, hop.y, hop.rong, hop.cao, hop.dung, width]);
+  }, [san, cau, sau, cuoi, chuSau, mau, hop.x, hop.y, hop.rong, hop.cao, hop.dung, width, lenNow]);
   if (!x || k < 0) return null;
   const { sc, R, cy, aM, bM, bong, dB, flatC, totalB, nSteps, nA, nNow, nowX, nowY } = x;
   const out: React.ReactNode[] = [];
@@ -151,22 +152,24 @@ export const TruotO: React.FC<TruotOProps> = ({ cau, sau, cuoi, chuSau = "Now", 
   const veSau = lop !== "truoc";
   const veTruoc = lop !== "sau";
   if (veSau) {
-    // từ lớn sau lưng người: trồi từ dưới lên 280 px trong 9 khung ở khung 4, cắt ở khung 33 khi cụm 2 vào
-    if (k >= 4 && k < 33) {
-      const s = trangThai({ k: k - 4, vao: VAO_NOW });
+    // từ lớn sau lưng người: trồi từ dưới lên 280 px trong 9 khung ngay khung đầu, cắt ở khung 33 khi cụm 2 vào
+    if (k < 25) {
+      const s = trangThai({ k, vao: VAO_NOW });
       if (s) out.push(ve(nNow.mieng[0], s, "now", null, nowX, nowY));
     }
     if (otich !== false) {
       const so = Math.max(0, Math.floor(otich.so));
       const canh = otich.canh ?? 114; const net = otich.net ?? 8; const gap = 149 - canh;
-      const op = Math.min(kep((k - 31) / 6), ktK === undefined ? 1 : kep(1 - (k - ktK) / 9));
+      const op = Math.min(kep((k - 24) / 2), ktK === undefined ? 1 : kep(1 - (k - ktK) / 9));
       if (so > 0 && op > 0.01) {
         const { x: ox, y: oy } = otich;
         for (let i = 0; i < so; i++) {
           out.push(
-            <div key={`ot${i}`} style={{ position: "absolute", left: ox, top: oy + i * (canh + gap), width: canh, height: canh, border: `${net}px solid #0A0D08`, boxSizing: "border-box", boxShadow: "0 4px 10px rgba(0,0,0,.32)", opacity: op }}>
+            <div key={`ot${i}`} style={{ position: "absolute", left: ox, top: oy + i * (canh + gap), width: canh, height: canh, filter: "drop-shadow(0 4px 6px rgba(0,0,0,.32))", opacity: op }}>
               <svg viewBox={`0 0 ${canh} ${canh}`} width="100%" height="100%" style={{ display: "block" }}>
-                <path d={`M ${0.16 * canh} ${0.5 * canh} L ${0.37 * canh} ${0.7 * canh} L ${0.83 * canh} ${0.23 * canh}`} fill="none" stroke="#0A0D08" strokeWidth={net * 1.15} />
+                <path d={`M ${0.16 * canh} ${0.5 * canh} L ${0.37 * canh} ${0.7 * canh} L ${0.83 * canh} ${0.23 * canh}`} fill="none" stroke="#0A0D08" strokeWidth={net * 1.15} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - kep((k - 30 - 2 * i) / 5)} />
+                {/* gốc vẽ nét: khung ô chạy vòng trước, dấu tích sau */}
+                <rect x={net / 2} y={net / 2} width={canh - net} height={canh - net} fill="none" stroke="#0A0D08" strokeWidth={net} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - kep((k - 25 - 2 * i) / 7)} />
               </svg>
             </div>,
           );
@@ -182,9 +185,9 @@ export const TruotO: React.FC<TruotOProps> = ({ cau, sau, cuoi, chuSau = "Now", 
       const c = goiDongPhai(sc, lines);
       const cM = datKhoi(c.n, R, cy, c.neo);
       cM.forEach((m, i) => out.push(ve(m, YEN, `c${i}`, bong)));
-    } else if (k >= 33) {
+    } else if (k >= 25) {
       // cụm 2: dòng đầu bật cứng ở khung 33; dòng dưới trượt từ trái 410/420 px trong 9 khung, đục 0.4 → 1
-      const vaoB = [33, 33, 35]; const xaB = [0, 410, 420];
+      const vaoB = [25, 25, 27]; const xaB = [0, 410, 420];
       bM.forEach((m, i) => {
         if (i > 2) return;
         const kb = k - vaoB[i];
@@ -196,7 +199,7 @@ export const TruotO: React.FC<TruotOProps> = ({ cau, sau, cuoi, chuSau = "Now", 
       });
     } else {
       // cụm 1: bật cứng tại chỗ (this +14, home +18, checks +24 khung), cắt ở khung 33 khi cụm 2 vào
-      const vaoA = nA === 3 ? [14, 18, 24] : nA === 2 ? [14, 18] : [18];
+      const vaoA = nA === 3 ? [10, 14, 20] : nA === 2 ? [10, 14] : [14];
       aM.forEach((m, i) => { if (k >= vaoA[i]) out.push(ve(m, YEN, `a${i}`, bong)); });
     }
   }
@@ -236,6 +239,10 @@ const VAO_TRUOT_NGANG = {
     return { x: -(k >= 8 ? 0 : tra(b, k)), nhoeX: k >= 8 ? 0 : tra(nb, k), duc: 1 };
   },
 };
+const LIA_X = [[8, -330], [13, -300], [19, -218], [25, -147], [31, -93], [37, -34], [43, 16], [49, 63], [55, 105], [60, 140]] as const;
+const LIA_Y = [[8, -26], [14, -26], [19, -15], [22, -17], [28, -25], [34, -12], [40, 0], [46, -8], [50, -10], [55, -3]] as const;
+const LIA_CO = [[8, 1.14], [16, 1.12], [22, 1.08], [31, 1.05], [40, 1]] as const;
+const noiThua = (b: ReadonlyArray<readonly [number, number]>, k: number) => { if (k <= b[0][0]) return b[0][1]; const j = b.findIndex(([x]) => x >= k); if (j < 0) return b[b.length - 1][1]; const [[x0, y0], [x1, y1]] = [b[j - 1], b[j]]; return y0 + ((y1 - y0) * (k - x0)) / (x1 - x0); };
 const sideSlide: KieuMo = {
   nguon: "005 «Your / own / private / pool»: bốn dòng Poppins 800 trượt từ trái vào sau người, màu mang nghĩa",
   dung: (cau) => {
@@ -261,14 +268,15 @@ const sideSlide: KieuMo = {
     // 4 dòng như gốc: Your/own thẳng lề trái; dòng 3 (private) thò trái 0,68 cỡ; dòng 4 (pool) thụt phải 0,18 cỡ so với dòng 3
     const lefts = ds0.map((_, i) => (n === 4 ? (i <= 1 ? 0 : i === 2 ? -0.68 * 205 : -0.68 * 205 + 0.18 * 205) : 0));
     const minL = Math.min(...lefts); const shift = -minL;
-    return doc(ds0.map((d, i): HangXep => ({ n: d.n, khe: 10, lui: lefts[i] + shift })));
+    return doc(ds0.map((d, i): HangXep => ({ n: d.n, khe: 3, de: 38, buoc: 0.5 * d.co, lui: lefts[i] + shift })));
   },
-  nhip: (_i, m) => [9, 15, 20, 30][Math.min(3, m.hang)],
+  nhip: (_i, m) => [8, 14, 18, 28][Math.min(3, m.hang)],
   ra: "cat",
   raLech: () => 0,
   bong: [0, 4, 14, 0.32],
   // bám phông: khối trôi phải theo máy, nhỏ dần ~12% (cảnh thật cần máy lia; cảnh thử nền đứng nên trôi nhẹ)
-  khoi: (k) => ({ x: 3.2 * k, y: 0, tiLe: Math.max(0.88, 1 - 0.0044 * k) }),
+  // đo từng khung 27/12: chữ dính vào cảnh, máy lia nên cả khối đi sang phải suốt cảnh (nhanh đầu, đều 3 px một khung về sau), nhấp nhô 25 px, thu 1,13 → 1
+  khoi: (k) => ({ x: 0.75 * noiThua(LIA_X, k), y: noiThua(LIA_Y, k), tiLe: noiThua(LIA_CO, k) }),
 };
 
 // ───────── 3. italic-typewriter-caret (090 «My answer is|») ─────────

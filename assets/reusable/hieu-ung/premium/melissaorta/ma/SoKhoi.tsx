@@ -6,12 +6,14 @@ import { useCurrentFrame, useVideoConfig } from "remotion";
 import type { HopChu } from "./ChuMo";
 import { VAI, doChu, useFontSan } from "./phong";
 
+/** Vân đá cẩm thạch: nhiễu vẽ bằng SVG, không dùng ảnh ngoài. Đo gốc 065: mặt chữ 0,62-0,93, mảng tối loang. */
+const VAN_DA = `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500"><filter id="v" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.011 0.017" numOctaves="6" seed="11"/><feColorMatrix values="1.5 0.5 0 0 -0.24  1.5 0.5 0 0 -0.25  1.5 0.5 0 0 -0.25  0 0 0 0 1"/></filter><rect width="900" height="500" filter="url(#v)"/></svg>')}")`;
 const DA = {
-  da: { mat: "linear-gradient(176deg,#f4f3f2 0 18%,#d2cfce 40%,#e9e7e6 58%,#bdbab9 82%,#d8d5d4)", canh: [236, 234, 233], toi: [92, 90, 90] },
+  da: { mat: `linear-gradient(176deg,rgba(255,255,255,.42),rgba(255,255,255,.08) 55%,rgba(60,58,58,.16)),${VAN_DA}`, canh: [196, 194, 193], toi: [48, 47, 47] },
   den: { mat: "linear-gradient(176deg,#1a1b1a,#050505 45%,#141514 70%,#050505)", canh: [54, 55, 54], toi: [10, 10, 10] },
 } as const;
 export type SoKhoiProps = { s: string; hop: HopChu; /** độ, âm = mép trái gần máy hơn */ goc?: number; day?: number; da?: keyof typeof DA; bd: number; kt?: number };
-const LOP = 14;
+const LOP = 14; const HET = 5; // khung mờ dần khi ra
 const muot = (u: number) => (1 - Math.cos(Math.PI * Math.min(1, Math.max(0, u)))) / 2;
 
 export const SoKhoi: React.FC<SoKhoiProps> = ({ s, hop, goc = -9, day, da = "da", bd, kt }) => {
@@ -33,18 +35,19 @@ export const SoKhoi: React.FC<SoKhoiProps> = ({ s, hop, goc = -9, day, da = "da"
     return { ky: [...ghep(so, co, 0, null), ...(dv ? ghep(dv, co / 2, (rSo + 6) * co / 100, trenDv) : [])], co, caoSo, rong: ((rSo + rDv) * co) / 100 };
   }, [san, s, rong, cao]);
   const t = ((f - bd) * 1000) / fps;
-  if (!x || t < 0 || (kt !== undefined && f >= kt)) return null;
+  if (!x || t < 0 || (kt !== undefined && f >= kt + HET)) return null;
+  const mo = kt === undefined || f < kt ? 1 : 1 - (f - kt + 1) / (HET + 1);
   const sau = day ?? 0.16 * x.co;
   const d = DA[da];
   const v = VAI.hepSo;
   const x0 = hop.x + (hop.can === "giua" ? (rong - x.rong) / 2 : hop.can === "phai" ? rong - x.rong : 0);
   const n = x.ky.length;
-  const tong = 540 + 32 * n; // ms để cả dãy lật xong
+  const buoc = n > 6 ? 18 : 24; const tong = 380 + buoc * n; // ms để cả dãy lật xong: gốc 10 ký tự xong ở 560 ms
   return (
     <div style={{ position: "absolute", left: x0, top: hop.y + cao - x.caoSo, width: x.rong, height: x.caoSo, perspective: 1400, perspectiveOrigin: "50% 160%" }}>
       <div style={{ position: "absolute", inset: 0, transformStyle: "preserve-3d", transform: `rotateY(${goc}deg)` }}>
         {x.ky.map((k, i) => {
-          const u = (t - (tong - 360 - 32 * (i + 1))) / 360;
+          const u = (t - (tong - 360 - buoc * (i + 1))) / 360;
           const lat = 180 * (1 - muot(u));
           const { len, xuong } = doChu(k.k, "hepSo", k.co);
           const chan = (2 * k.co - (len + xuong)) / 2 + len;
@@ -52,7 +55,7 @@ export const SoKhoi: React.FC<SoKhoiProps> = ({ s, hop, goc = -9, day, da = "da"
           const sang = Math.abs(Math.cos(((lat + goc) * Math.PI) / 180));
           const chu: React.CSSProperties = { position: "absolute", left: 0, top: chanY - chan, fontFamily: v.ho, fontWeight: v.net, fontSize: k.co, lineHeight: 2, letterSpacing: `${v.gian}em`, whiteSpace: "pre", transformOrigin: "0 0" };
           return (
-            <div key={i} style={{ position: "absolute", left: k.x, top: 0, width: k.rong, height: x.caoSo, transformStyle: "preserve-3d", transformOrigin: `50% 50% ${-sau / 2}px`, transform: `rotateY(${lat}deg)`, opacity: Math.min(1, t / 100) }}>
+            <div key={i} style={{ position: "absolute", left: k.x, top: 0, width: k.rong, height: x.caoSo, transformStyle: "preserve-3d", transformOrigin: `50% 50% ${-sau / 2}px`, transform: `rotateY(${lat}deg)`, opacity: Math.min(1, t / 100) * mo }}>
               {Array.from({ length: LOP + 1 }, (_, l) => {
                 const cuoi = l === LOP; const q = l / LOP;
                 const mau = d.canh.map((c, j) => Math.round(d.toi[j] + (c - d.toi[j]) * (0.35 + 0.5 * q) * (0.55 + 0.45 * sang)));

@@ -22,3 +22,9 @@ export const maTran = (rong: number, cao: number, [a, b, c, d]: BonGoc): string 
 /** Bốn góc ở khung f: một bộ đứng yên, hoặc mảng mỗi khung một bộ (bám máy quay). Hết mảng thì giữ bộ cuối. */
 export const gocLuc = (dan: BonGoc | readonly BonGoc[], f: number): BonGoc =>
   typeof (dan[0] as readonly unknown[])[0] === "number" ? (dan as BonGoc) : (dan as readonly BonGoc[])[Math.min(dan.length - 1, Math.max(0, Math.round(f)))];
+/** Bốn góc trên khung hình của ô chữ nhật (x, y, w, h) nằm trong mặt rong x cao đã dán vào `goc`: chữ và nền dùng chung một mặt phẳng. */
+export const conMat = (rong: number, cao: number, goc: BonGoc, [x, y, w, h]: readonly [number, number, number, number]): BonGoc => {
+  const m = maTran(rong, cao, goc).slice(9, -1).split(",").map(Number);
+  const chieu = (u: number, v: number): Diem => { const d = m[3] * u + m[7] * v + 1; return [(m[0] * u + m[4] * v + m[12]) / d, (m[1] * u + m[5] * v + m[13]) / d]; };
+  return [chieu(x, y), chieu(x + w, y), chieu(x + w, y + h), chieu(x, y + h)];
+};

@@ -84,8 +84,8 @@ const floorPyramid: KieuMo = {
 /** Khối nở 0,62 lên 1 và xuống 173 px trong 21 khung rồi còn tiến 1,2%/khung: đưa vào `dan` nếu clip chưa bám máy. */
 export const laoSan = (goc: BonGoc, soKhung = 90): BonGoc[] => {
   const tam: Diem = [(goc[0][0] + goc[1][0]) / 2, (goc[0][1] + goc[3][1]) / 2];
-  const e = (k: number) => 1 - Math.pow(2, (-8 * Math.min(k, 21)) / 21) * (1 - Math.min(k, 21) / 21);
-  return mayTien(goc, tam, (k) => (0.62 + 0.38 * e(k)) * (1 + 0.002 * k), soKhung, (k) => [0, -173 * (1 - e(k))]);
+  const e = (k: number) => 1 - Math.pow(2, (-6 * Math.min(k, 28)) / 28) * (1 - Math.min(k, 28) / 28);
+  return mayTien(goc, tam, (k) => (0.4 + 0.6 * e(k)) * (1 + 0.002 * k), soKhung, (k) => [0, -173 * (1 - e(k))]);
 };
 
 // ───────── 3. island-face-slide (118 «being / offered» rồi «to the / buyers») ─────────
@@ -106,7 +106,7 @@ const vachSau: KieuMo = {
   dung: (cau) => {
     const coKhoa = cau.some((d) => co_(d, "khoa"));
     return doc(cau.map((d, i): HangXep => ((coKhoa ? co_(d, "khoa") : i === cau.length - 1)
-      ? { n: chu(loi(d), SERIF6, 176, vaoRieng((k) => ({ y: 330 * tra(TROI10, k), duc: kep(0.5 + 0.1 * k) })), { ton: { ruot: "linear-gradient(101deg,#55570F 0 20%,#E6F018 20.4% 80%,#4C4E0A 80.4%)" }, bong: [2, 7, 5, 0.45], lop: 5 }), khe: 30, lui: i ? -20 : 0 }
+      ? { n: chu(loi(d), SERIF6, 176, vaoRieng((k) => ({ y: 330 * tra(TROI10, k), duc: kep(0.5 + 0.1 * k) })), { ton: { ruot: "linear-gradient(101deg,#55570F 0 20%,#E6F018 20.4% 80%,#4C4E0A 80.4%)" }, bong: [2, 7, 5, 0.45], lop: 5 }), khe: 4, de: 24, lui: i ? -20 : 0 }
       : { n: ngang(tuTrong(loi(d)).map((t) => chu(t, "popManh", 128, vaoRieng((k) => ({ y: 330 * tra(TROI6, k), duc: kep(0.35 + 0.13 * k) })), { bong: [2, 5, 3.5, 0.42] })), 34), khe: 9 })));
   },
   nhip: (i) => i * 3, ra: (g) => (g >= 3 ? null : { duc: tra([1, 0.7, 0.3, 0], g), nhoeX: 5 * g, nhoeY: 5 * g }), raLech: () => 0, bong: [2, 5, 3.5, 0.4],
@@ -120,7 +120,7 @@ export const KIEU: Record<string, KieuMo> = {
 };
 themKieu(KIEU);
 
-export type VachTruotProps = {
+export type VachTruotProps = { /** khung từng từ vào, tính từ lúc cụm đó bắt đầu */ mocTruoc?: number[]; mocSau?: number[];
   /** cặp đầu: dòng mảnh đen | *từ đậm* trượt từ phải */ truoc: string;
   /** cặp sau: dòng mảnh trắng | *serif vàng chanh*, trồi từ chân vách */ sau?: string;
   /** khung cặp sau vào, tính từ bd; mặc định 18 */ doi?: number;
@@ -130,14 +130,14 @@ export type VachTruotProps = {
   bd: number; kt?: number;
 };
 /** island-face-slide. Cần một mặt đứng trống. Không có chữ đảo màu nên bọc clip-path được. */
-export const VachTruot: React.FC<VachTruotProps> = ({ truoc, sau, doi: luc = 18, hop, dan, vach, bd, kt }) => {
+export const VachTruot: React.FC<VachTruotProps> = ({ truoc, sau, doi: luc = 18, mocTruoc, mocSau, hop, dan, vach, bd, kt }) => {
   const f = useCurrentFrame(); const { fps, width, height } = useVideoConfig();
   const v = vach ?? gocLuc(dan, f - bd);
   const giua = sau ? bd + Math.round((luc * fps) / 30) : undefined;
   return (
     <div style={{ position: "absolute", left: 0, top: 0, width, height, clipPath: `polygon(${v.map(([x, y]) => `${x}px ${y}px`).join(",")})` }}>
-      <ChuMo kieu="island-face-slide" cau={truoc} hop={hop} dan={dan} bd={bd} kt={giua === undefined ? kt : giua - Math.round((5 * fps) / 30)} />
-      {sau && giua !== undefined ? <ChuMo kieu="island-face-slide-sau" cau={sau} hop={hop} dan={dan} bd={giua} kt={kt} /> : null}
+      <ChuMo kieu="island-face-slide" moc={mocTruoc} cau={truoc} hop={hop} dan={dan} bd={bd} kt={giua === undefined ? kt : giua - Math.round((5 * fps) / 30)} />
+      {sau && giua !== undefined ? <ChuMo kieu="island-face-slide-sau" moc={mocSau} cau={sau} hop={hop} dan={dan} bd={giua} kt={kt} /> : null}
     </div>
   );
 };

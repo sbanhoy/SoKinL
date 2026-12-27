@@ -47,6 +47,15 @@
 ## Tệp
 `khoa.ts` khoá khối theo mực từng cột · `dong.ts` chuyển động · `phong.ts` font và đo mực · `xep.ts` xếp khối · `kieu.ts`, `kieu-khoi.ts`, `kieu-mat.ts` bảng kiểu · `mat.ts` dán bốn góc · `TiaSang.tsx` tia và quầng · `nhom/` các nhóm kiểu viết sau · `khung-thu.tsx` cảnh thử · `ChuMo.tsx`, `ThanhKhoet.tsx` · `Mau.tsx`, `xem.tsx` cuộn mẫu · `tach_nguoi.py` tách người khỏi ảnh tĩnh bằng Vision của macOS.
 
+## Bản v7 của cảnh 31-89 (anh Long ưng 27/12/2026)
+Cách gọi từng kiểu: xem cảnh mẫu ở `nhom/*.xem.tsx`, `Mau.tsx`, `MauThem.tsx`; `NHOM.md` là bản 25/12, chưa có phần dưới đây. Số cảnh ở `../THU-TU.tsv`.
+- `nhom/chuyen-dong-goc.tsx`: bảng số theo khung (`theoBang`), loé, máy quay giả.
+- `nhom/bam-mat.tsx`: `AnMat` chữ ăn sáng và vân mặt nền (39, 41) · `NguoiTan` người biến mất (40) · `ChuTruocNgu`, `KyVang` lời ngực và chữ ký vàng (51).
+- `nhom/bo-tro.tsx`: `GiaSang` giá phát sáng (71) · `ChotGiua` câu chốt giữa (74) · `KeDuoi` lời dưới thanh ngang (77) · `KhienTien`, `LoiKe` hình và câu nối tiếp (78) · `LoiDuoi` lời ngoài bảng (83).
+- Cảnh mẫu cần ảnh nền `melissaorta/nen/*`. Ảnh có người thật nên không để trong kho; bản gốc ở `work/2026-12-24-chu-melissaorta/ma-89/so-sanh/pub/`.
+- Dựng bằng chrome-headless-shell (`--gl=angle`, không trỏ sang Google Chrome đầy đủ), nếu không sẽ rơi chữ ở vài khung.
+- Cảnh 01-30 trong kho vẫn là bản 26/12; riêng cảnh nào nằm trong tệp dùng chung (`dao-mau`, `khoi-tram`, `khoi-dau-b`, `khoa-dong-b`, `Mau`, `MauThem`) thì theo bản mới của tệp đó.
+
 ## Kiểm sau khi sửa
 ```bash
 node --test src/melissaorta/loi.test.mjs

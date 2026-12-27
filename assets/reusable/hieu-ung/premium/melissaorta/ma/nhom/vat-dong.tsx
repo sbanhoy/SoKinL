@@ -38,7 +38,7 @@ const VeChu: React.FC<VeChuProps> = ({ ms, x, y, bong, mat }) => (
 
 /** Hai dòng: grotesk trắng trên, serif nghiêng vàng chanh dưới, cùng tâm, dòng vàng thọc lên chân chữ trắng. */
 type CoCap = { vaiTren: TenVai; coTren: number; tonTren: string; coDuoi: number; tonDuoi: string; buoc: number };
-const CAP_DOI: CoCap = { vaiTren: "grotNghieng", coTren: 128, tonTren: "#EDEDEF", coDuoi: 140, tonDuoi: "#FBF52A", buoc: 0.56 };
+const CAP_DOI: CoCap = { vaiTren: "grotNghieng", coTren: 128, tonTren: "#EDEDEF", coDuoi: 140, tonDuoi: "#FBF52A", buoc: 0.5 };
 const CAP_TAY: CoCap = { vaiTren: V.tay, coTren: 70, tonTren: "#FFFFFF", coDuoi: 75, tonDuoi: "#F7FA1E", buoc: 0.45 };
 const SONG: Vao = { ...VAO.hien, tuDo: (k) => ({ y: 54 * Math.pow(0.865, k), duc: kep(0.14 + (0.86 * k) / 13), nhoeY: Math.max(0, 5 - 2 * k) }) };
 const LEN_TU: Vao = { ...VAO.hien, tuDo: (k) => ({ y: 50 * Math.pow(0.84, k), duc: kep(0.2 + 0.085 * k), nhoeY: Math.max(0, 6 - 2 * k) }) };
@@ -51,7 +51,7 @@ const dungCap = (c: CoCap, tachVang: boolean) => (cau: Cum[][]): Nhom => {
   return doc(hang.map((n, i): HangXep => {
     const giua = (rong - beNgangNhom(n)) / 2;
     const khac = i > 0 && laVang(cau, i) !== laVang(cau, i - 1); // khác màu mới được chồng nét, nhưng dấu thì luôn hở
-    return { n, lui: giua, khe: khac ? 5 : 11, de: khac ? 0.13 * c.coTren : undefined, cat: khac ? 3 : undefined, buoc: c.buoc * c.coDuoi };
+    return { n, lui: giua, khe: khac ? -8 : 6, de: khac ? 0.34 * c.coTren : undefined, cat: khac ? 3 : undefined, buoc: c.buoc * c.coDuoi };
   }));
 };
 
@@ -74,19 +74,24 @@ const truot = (huong: "len" | "trai" | "phai"): Vao => ({ ...VAO.hien, tuDo: (k)
   if (huong === "len") return { y: c, nhoeY: v, duc: kep(0.18 + 0.16 * k) };
   return { x: huong === "trai" ? c : -c, nhoeX: v, duc: kep(0.3 + 0.16 * k) };
 } });
+/** 004 đo từng khung: sau khi vào chỗ mỗi dòng còn lắc riêng quanh đầu trái, từ nghiêng xuống phải sang nghiêng lên phải. Khung của cảnh, độ. */
+const LAC_THE = [[[8, -3], [13, -1.4], [19, 1.8], [25, 0.8], [31, -0.8], [37, -1.5], [43, -1.9], [50, -1.4]], [[18, -2], [22, 0.3], [25, 1.8], [28, 3], [31, 3.6], [35, 3.1], [37, 0.8], [39, -0.8], [41, -2.3], [45, -3.8], [50, -3.6]], [[14, -3.5], [21, -0.6], [24, 1.3], [27, 2.7], [31, 3.2], [35, 1.8], [37, -0.3], [41, -1.9], [45, -2.9], [50, -3.4]]] as const;
+const lacThe = (v: Vao, vai: 0 | 1 | 2): Vao => ({ ...v, tuDo: (k) => ({ ...v.tuDo!(k), xoay: noi(LAC_THE[vai], k + [8, 18, 14][vai]) }) });
 const dungThe = (cau: Cum[][], vung: boolean): Nhom => {
   const c = dongChot(cau);
   const coKhoa = cau.some((d) => co_(d, "khoa"));
   const hang = cau.map((d, i) => {
     const co = vung ? (i === c ? 176 : 122) : 130;
     const vao = truot(!vung ? "len" : i === 0 && cau.length > 1 ? "phai" : i === c ? "trai" : "len");
-    return ngang(d.flatMap((x) => (vung ? [x.s] : tuTrong(x.s)).map((t) => { const den = x.loai === "khoa" || (!coKhoa && i === c); return chu(t, "popDam", co, vao, { ton: den ? { mau: "#000000" } : "trang", vien: 0.016 * co, lop: den ? 1 : 5 }); })), 0.13 * co);
+    const vaoLac = vung ? lacThe(vao, i === 0 && cau.length > 1 ? 0 : i === c ? 1 : 2) : vao;
+    return ngang(d.flatMap((x) => (vung ? [x.s] : tuTrong(x.s)).map((t) => { const den = x.loai === "khoa" || (!coKhoa && i === c); return chu(t, "popDam", co, vaoLac, { ton: den ? { mau: "#000000" } : "trang", vien: 0.016 * co, lop: den ? 1 : 5 }); })), 0.13 * co);
   });
   const rong = Math.max(...hang.map(beNgangNhom));
-  return doc(hang.map((n, i): HangXep => ({ n, lui: vung ? 0.12 * i * (rong - beNgangNhom(n)) : (rong - beNgangNhom(n)) / 2, khe: 8, de: vung ? 14 : 2 })));
+  return doc(hang.map((n, i): HangXep => ({ n, lui: vung ? 0.12 * i * (rong - beNgangNhom(n)) : (rong - beNgangNhom(n)) / 2, khe: vung ? 0 : 3, de: vung ? (i === 2 ? 58 : 34) : 14, cat: vung ? 6 : 14 })));
 };
 const VAO_KHOET: Vao = { ...VAO.hien, tuDo: (k) => { const n = 28 * Math.pow(kep(1 - k / 7), 1.6); return { nhoeX: n, nhoeY: n, duc: kep((k + 1) / 7) }; } };
 
+const TROI_CHAM: Vao = { ...VAO.hien, tuDo: (k) => ({ y: 62 * Math.pow(0.8, k), duc: kep(0.12 + 0.09 * k), nhoeY: Math.max(0, 9 - 1.1 * k) }) };
 export const KIEU: Record<string, KieuMo> = {
   // Bảng này giữ bố cục; cú lao phối cảnh nằm ở <LaoGoc>. Gọi thẳng ChuMo thì chữ chỉ hiện tại chỗ.
   "corner-tumble-in": {
@@ -126,11 +131,16 @@ export const KIEU: Record<string, KieuMo> = {
       const rongNhan = Math.max(1, ...nhan.map((n) => (n ? beNgangNhom(n) : 0)));
       const { n: so, co } = noRong((x) => chu(loi(cau[iSo]), "popDam", x, BAY_XUYEN, { ton: o.nen === "sang" ? { mau: "#000000" } : "trang", bong: [3, 4, 4, 0.3], lop: 1 }), 0.43 * rongNhan, 165, 250);
       const rong = Math.max(rongNhan, beNgangNhom(so));
-      return doc(nhan.map((n, i): HangXep => (n ? { n, lui: (rong - beNgangNhom(n)) / 2, khe: 7, de: 5, buoc: 0.6 * 132 } : { n: so, lui: Math.max(0, (rong - beNgangNhom(so)) / 2 - 27), khe: 0.06 * co, de: 4 })));
+      return doc(nhan.map((n, i): HangXep => (n ? { n, lui: (rong - beNgangNhom(n)) / 2, khe: 2, de: 18, buoc: 0.5 * 132 } : { n: so, lui: Math.max(0, (rong - beNgangNhom(so)) / 2 - 27), khe: 0.06 * co, de: 4 })));
     },
     nhip: (_i, m) => m.hang * 2, ra: (g) => (g >= 9 ? null : { y: -theoBang(SO_RA, g), duc: theoBang(SO_RA_MO, g), nhoeY: Math.min(20, 0.3 * (theoBang(SO_RA, g + 1) - theoBang(SO_RA, g))) }), raLech: (i) => (i ? 0.5 : 0), bong: [3, 4, 4, 0.34],
   },
   // Chữ của <TheSoc>: dòng rộng nhất bằng bề rộng thẻ.
+  "title-stack-behind-head": {
+    nguon: "066 «One of / Lehigh's / MOST» sau lưng người: ba dòng trồi từ dưới, lệch nhau 3 khung",
+    dung: (cau) => { const ns = cau.map((d) => (co_(d, "khoa") ? chu(loi(d), "popDam", 226, TROI_CHAM, { lop: 1 }) : co_(d, "mem") ? chu(loi(d), "popDam", 122, TROI_CHAM, { ton: { mau: "#0B0B0B" }, lop: 5 }) : chu(loi(d), "popManh", 92, TROI_CHAM, { lop: 3 }))); const r = Math.max(...ns.map(beNgangNhom)); return doc(ns.map((n): HangXep => ({ n, lui: (r - beNgangNhom(n)) / 2, khe: 4, de: 26 }))); },
+    nhip: (_i, m) => m.hang * 3, ra: (g) => (g >= 10 ? null : { y: -0.5 * g * g, duc: 1 - g / 10, nhoeY: 0.7 * g }), raLech: (i, n) => (n - 1 - i) * 0.6, bong: [2, 3, 6, 0.25],
+  },
   "scanline-tile-card": { gian: { popDam: -0.06 }, nguon: "053 «Our First / Chick-fil-A»", dung: (cau) => dungThe(cau, false), nhip: (_i, m, j) => (m.hang ? 7 + m.hang * 3 : 0) + j * (m.hang ? 2 : 1), ra: (g) => (g >= 4 ? null : { duc: theoBang([1, 0.85, 0.45, 0.14, 0], g) }), raLech: () => 0, bong: [3, 3, 3, 0.3] },
   "scanline-region-lockup": { gian: { popDam: -0.06 }, nguon: "004 «Located / heart / in the»", dung: (cau) => dungThe(cau, true), nhip: (_i, m) => (m.hang === 0 ? 0 : m.lop === 1 ? 10 : 6), ra: "cat", raLech: () => 0, bong: [0, 2, 6, 0.25] },
   // Bố cục cho <HaiLongTay>.
@@ -488,3 +498,33 @@ const MotCap: React.FC<{ c: CapTay; thu: number; bd: number; kt?: number }> = ({
   );
 };
 export const HaiLongTay: React.FC<HaiLongTayProps> = ({ cap, bd, kt }) => <>{cap.map((c, i) => <MotCap key={i} c={c} thu={i} bd={bd} kt={kt} />)}</>;
+
+// ───────── 7. hình đi kèm, vẽ tay bằng SVG ─────────
+/** 066: thanh bo tròn đỏ hồng mọc từ chân lên, cuối cảnh tụt và tan. Khung của cảnh. */
+const THANH_CAO = [[6, 0], [8, 0.06], [10, 0.21], [12, 0.31], [14, 0.43], [16, 0.55], [18, 0.65], [20, 0.75], [24, 0.87], [30, 0.96], [40, 1], [50, 0.98], [60, 0.87], [64, 0.74], [70, 0.6]] as const;
+export const ThanhMoc: React.FC<{ x: number; chan: number; rong?: number; cao?: number }> = ({ x, chan, rong = 105, cao = 553 }) => {
+  const k = useK(0); const h = Math.max(0.5 * rong, cao * noi(THANH_CAO, k)); const duc = noi([[6, 0], [7, 0.25], [11, 0.65], [16, 1], [60, 1], [64, 0.75], [67, 0.5], [70, 0.12], [71, 0]], k);
+  return duc <= 0 ? null : <div style={{ position: "absolute", left: x, top: chan - h, width: rong, height: h, borderRadius: rong / 2, background: `linear-gradient(0deg,#B8379F 0,#F0386E ${0.3 * cao}px,#FF4246 ${0.62 * cao}px,#FF5230 ${cao}px)`, opacity: duc, filter: k < 18 ? `blur(${(0.7 * (18 - k)).toFixed(1)}px)` : undefined }} />;
+};
+/** 030: hai tờ báo cáo nét neon trắng hiện ở chỗ kính lúp vừa đi, xoay nhẹ rồi thu nhỏ biến mất. Khung của cảnh. */
+export const BaoCao: React.FC<{ x: number; y: number; bat: number; het: number }> = ({ x, y, bat, het }) => {
+  const k = useK(0) - bat; const g = useK(0) - het; if (k < 0 || g >= 5) return null;
+  const co = noi([[0, 0.12], [1, 0.45], [2, 0.85], [3, 1], [4, 1.05], [6, 1]], k) * noi([[0, 1], [1, 0.92], [2, 0.76], [3, 0.5], [4, 0.25], [5, 0]], g); const xoay = noi([[1, -4], [2, 3], [3, 6], [4, 10], [6, 14], [10, 17]], k);
+  return (
+    <svg width={330} height={360} viewBox="-165 -180 330 360" style={{ position: "absolute", left: x - 165, top: y - 180 + noi([[0, -40], [2, -14], [4, 0]], k), overflow: "visible", opacity: noi([[0, 0.5], [2, 1]], k), filter: "drop-shadow(0 0 5px rgba(255,255,255,.9)) drop-shadow(0 0 14px rgba(255,255,255,.55))" }}>
+      <g transform={`rotate(${xoay}) scale(${1.1 * co})`} fill="none" stroke="#fff" strokeWidth={9} strokeLinecap="round" strokeLinejoin="round">
+        <path d="M-84 -112L-124 -106L-106 118" />
+        <path d="M-84 -112V126Q-84 138 -72 138H84Q96 138 96 126V-92M-84 -112H-60" />
+        <rect x={-64} y={-134} width={184} height={36} rx={14} />
+        <circle cx={0} cy={-36} r={40} /><path d="M0 -36V-76M0 -36L30 -10M0 -36L-34 -16" strokeWidth={7} />
+        <path d="M-44 50L-16 30L6 44L44 18M26 16L45 17L42 36" strokeWidth={7} />
+        <path d="M-60 116H72M-46 114V92H-24V114M-4 114V78H18V114M38 114V60H60V114" strokeWidth={8} />
+      </g>
+    </svg>
+  );
+};
+/** 004: trái tim trắng ghim trên bản đồ, nẩy vào trễ hơn dòng đầu 3 khung, tan trước chữ. Khung của cảnh. */
+export const TimGhim: React.FC<{ x: number; y: number; co: number; bat: number; het: number }> = ({ x, y, co, bat, het }) => {
+  const f = useK(0); const k = f - bat; const duc = noi([[0, 0.45], [2, 1]], k) * noi([[0, 1], [1, 0.6], [2, 0.25], [3, 0]], f - het); if (k < 0 || duc <= 0) return null;
+  return <svg width={co} height={co} viewBox="0 0 100 100" style={{ position: "absolute", left: x - co / 2, top: y - co / 2, overflow: "visible", opacity: duc, transform: `rotate(9deg) scale(${noi([[0, 0.3], [1, 0.55], [3, 0.8], [7, 1], [9, 1]], k)})`, filter: "drop-shadow(0 3px 5px rgba(0,0,0,.28))" }}><path d="M50 92C20 68 4 50 4 30C4 14 16 6 28 6C38 6 46 12 50 20C54 12 62 6 72 6C84 6 96 14 96 30C96 50 80 68 50 92Z" fill="#fff" /></svg>;
+};

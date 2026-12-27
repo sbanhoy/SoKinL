@@ -11,8 +11,8 @@ export type Vao = {
   lac?: Lac; lat?: Lat; /** cỡ lúc vào, về 1 theo cùng nhịp r */ tu?: number;
   /** đường vào riêng khi D·r^k không tả nổi: trả phần khác mặc định (x, y px so với chỗ yên; co, xoay, duc, nhoeX, nhoeY, lat). Có hàm này thì D, r, bang bị bỏ qua */ tuDo?: (k: number) => Partial<TrangThai>;
 };
-/** Lối ra riêng: g = số khung từ lúc ra; x, y, nhoe, xoay cộng thêm; duc, tiLe, co nhân vào; null = tắt hẳn. */
-export type RaRieng = (g: number) => Partial<TrangThai> | null;
+/** Lối ra riêng: g = số khung từ lúc ra; x, y, nhoe, xoay cộng thêm; duc, tiLe, co nhân vào; null = tắt hẳn. `hang` = chỉ số hàng của mảnh, cho kiểu mà mỗi dòng ra một cách. */
+export type RaRieng = (g: number, hang?: number) => Partial<TrangThai> | null;
 export type Ra = { kieu: "rieng"; k: number; ham: RaRieng } | { kieu: "hut"; k: number } | { kieu: "quet"; k: number } | { kieu: "roi"; k: number } | { kieu: "cat"; k: number } | { kieu: "mo"; k: number; dai: number } | { kieu: "bay"; k: number } | { kieu: "phong"; k: number };
 export type TrangThai = { x: number; y: number; nhoeX: number; nhoeY: number; duc: number; tiLe: number; /** độ, quanh chân giữa của từ */ xoay: number; /** bề ngang của ký tự đang lật, âm = thấy mặt sau */ lat: number; /** cỡ riêng của mảnh lúc vào */ co: number };
 
@@ -30,6 +30,17 @@ export const bangBezier = (D: number, dai: number, [x1, y1, x2, y2]: readonly [n
   return D * (1 - c((lo + hi) / 2, y1, y2));
 });
 
+/** Bay lên khi ra, đi hết trong `dai` khung: nhích êm rồi tăng tốc, D px; `mu` càng lớn càng đậm lâu; `khep` = mỗi dòng dưới đuổi thêm mấy px để khối chồng làm một. */
+export const bayRa = (dai: number, D: number, mu = 1.6, khep = 0): RaRieng => {
+  const y = (g: number) => (-D * (Math.exp((3 * g) / dai) - 1)) / (Math.exp(3) - 1);
+  return (g, hang = 0) => (g >= dai ? null : { y: y(g) - hang * khep * Math.max(0, g / dai - 0.35) ** 2 * 2.4, nhoeY: Math.min(24, (y(Math.max(0, g - 1)) - y(g)) * 0.4), duc: 1 - (g / dai) ** mu });
+};
+
+/** Con lắc của từ trồi lên (006), khớp từng khung ở clip gốc, lệch trung bình 0,16 độ: vào nghiêng trái, vọt sang phải ở khung 11, mỗi nửa nhịp 13 khung còn 0,65. Xoay quanh tâm CẢ KHỐI, giờ tính riêng từng từ. */
+export const lacTroi = (k: number, bien: number): number => (k < 0 ? 0 : bien * Math.exp(-k / 30) * Math.sin((2 * Math.PI * (k - 5.5)) / 26.5));
+/** Biên lắc, độ: từ thường và từ to nhất ở dòng cuối. */
+export const lacTroiTu = (k: number, cuoi: boolean): number => lacTroi(k, cuoi ? 1.9 : 2.9);
+
 const TAT_LAC: Lac = { goc: 4.2, tat: 20, chuKy: 28, x: 9, tre: 5 };
 export const VAO = {
   mo: { D: 230, r: 0.88, mo: 10, huong: "len", nhoe: 0.4 }, // từ mở, êm (001)
@@ -44,7 +55,7 @@ export const VAO = {
   roiTo: { D: 305, r: 0.5, mo: 4, huong: "xuong", nhoe: 0.12, lac: TAT_LAC, bang: [305, 72, -44, -92, -120, -126, -118, -104, -86, -67, -48, -31, -15, -3, 8, 15, 19, 21, 22, 20, 14, 7, 1, -3, -5, 0] }, // 094 từ to
   roiNho: { D: 108, r: 0.5, mo: 4, huong: "xuong", nhoe: 0.12, lac: { ...TAT_LAC, goc: 5 }, bang: [108, 17, -35, -65, -81, -88, -90, -87, -81, -72, -62, -41, -22, -8, 1, 4, 4, 1, -2, -4, 0] }, // 094 từ nhỏ
   sapNho: { D: 45, r: 0.35, mo: 2, huong: "xuong", nhoe: 0.3, bang: [45, 5, 0] }, // 081 dòng nhỏ
-  sapTo: { D: 95, r: 0.6, mo: 2, huong: "phai", nhoe: 0.7 }, // 081 từ chốt
+  sapTo: { D: 48, r: 0.32, mo: 1, huong: "phai", nhoe: 0.35 }, // 081 từ chốt
   tuong: { D: 217, r: 0.8, mo: 9, huong: "len", nhoe: 0.17, bang: bangBezier(217, 17.1, [0.15, 0.72, 0.26, 0.985]) }, // 035
   san: { D: 45, r: 0.72, mo: 8, huong: "phai", nhoe: 0.3 }, // 066 từng ký tự
   hien: { D: 0, r: 0.5, mo: 1, huong: "len", nhoe: 0 }, // hiện cứng, nháy bằng `chop`

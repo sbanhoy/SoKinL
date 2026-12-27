@@ -1,7 +1,7 @@
 // node --test loi.test.mjs : chuyển động và khoá khối, không cần trình duyệt
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { dangTat, quangVao, trangThai, VAO } from "./dong.ts";
+import { dangTat, lacTroiTu, quangVao, trangThai, VAO } from "./dong.ts";
 import { chiaTu, chongCot, demTu, doiCot, khoaHang, tachCau } from "./khoa.ts";
 
 const gan = (a, b, sai) => assert.ok(Math.abs(a - b) <= sai, `${a} không gần ${b} (±${sai})`);
@@ -132,4 +132,13 @@ test("chồng cột: gộp hai hàng, dời đúng", () => {
   const t = chongCot([doiCot(cot(0, [10, 10], [0, 0]), 0, 0), doiCot(cot(0, [10, 10], [5, 5]), 1, 100)]);
   assert.equal(t.x0, 0);
   assert.deepEqual([...t.duoi], [0, 105, 105]);
+});
+
+test("con lắc của từ trồi khớp clip gốc 006: «worth» và «catching»", () => {
+  // [khung từ lúc vào, góc đo], đã trừ độ lệch của khung mốc
+  for (const [k, g] of [[11, 1.7], [18, 0.6], [26, -1.2], [38, 0.7]]) gan(lacTroiTu(k, false), g, 0.45);
+  for (const [k, g] of [[10, 1.3], [24, -0.8], [35, 0.5]]) gan(lacTroiTu(k, true), g, 0.45);
+  assert.ok(lacTroiTu(0, false) < -2, "vào là đã nghiêng trái");
+  assert.equal(lacTroiTu(-1, false), 0);
+  assert.ok(Math.abs(lacTroiTu(120, false)) < 0.1, "cuối cùng đứng yên");
 });

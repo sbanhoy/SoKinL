@@ -14,7 +14,7 @@ type Props = { m: Mieng; x: number; y: number; k: number; het?: number };
 export const TiaSang: React.FC<Props> = ({ m, x, y, k, het }) => {
   const ref = useRef<HTMLCanvasElement>(null);
   const { width, height } = useVideoConfig();
-  const tat = het === undefined ? 1 : Math.min(1, Math.max(0, 1 - (k - het) / 4));
+  const tat = het === undefined ? 1 : Math.min(1, Math.max(0, 1 - (k - het) / 1.5));
   const tia = noi(SANG_TIA, k) * tat;
   const quang = noi(SANG_QUANG, k) * tat;
   useLayoutEffect(() => {

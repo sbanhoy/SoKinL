@@ -1,6 +1,7 @@
 import { ChuMo } from "../ChuMo";
 import { QuangNen } from "./chuyen-dong-goc";
 import { type CanhThu, registerRootThu, gocThu } from "../khung-thu";
+import { PhuDeMotTu } from "./khoa-dong-b";
 import { DoiNen, GiantSau, KIEU, KimLoai } from "./khoi-dau-b";
 
 const CANH: CanhThu[] = [
@@ -11,6 +12,7 @@ const CANH: CanhThu[] = [
       <>
         {nen}
         <GiantSau lon="trăm" noi="triệu" chot="tiền|nhà." hopLon={{ x: 200, y: 740, rong: 830, cao: 520 }} hopChot={{ x: 518, y: 1108, rong: 202, cao: 160 }} nguoi={nguoi} bd={m.bd} kt={m.kt} />
+        <PhuDeMotTu cau="với|giá" moc={[0, 4]} co={46} bd={m.bd} kt={m.bd + 8} hop={{ x: 500, y: 1010, rong: 200, cao: 80, can: "giua", dung: "giua" }} />
       </>
     ),
   },

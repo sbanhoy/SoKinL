@@ -288,3 +288,20 @@ Mỗi ảnh `thu/<mốc>.png` có hàng khung gốc và hàng bản nhại cùng
 - Chớp tắt 3 khung là cố ý hay lỗi xuất: lặp cùng mẫu ở nhiều video nên nghiêng về cố ý.
 - 112 mốc chưa dựng nhại: số đọc bằng mắt trên ảnh nén, sai số 10-20%, riêng quãng vào thường bị đọc thiếu, nét thường bị đọc quá đậm. Toạ độ y đối chiếu lại với hộp trong `soat/moc.json` (mốc 080 từng đọc lệch 570 px).
 - Khớp theo lời suy từ nhịp chữ hiện, chưa đo với tiếng.
+
+## 16. Chuyển động từng khung (gom Team và Pro, 27/12/2026)
+
+Đo trên 98 cảnh dựng nhái. Đụng với mục 6 thì mục này thắng, vì đo từng khung chứ không đọc mắt. Số đo và tên mã đủ: `work/2026-12-24-chu-melissaorta/ma-89/soi/do-6-tieu-chi/DUC-KET-TEAM.md`, `DUC-KET-PRO.md`.
+
+**Khung đúng chưa phải là giống.** Chất Melissa nằm nhiều ở lúc chữ đã tới chỗ và lúc chữ đi.
+
+1. **Chữ tới chỗ chưa chắc đứng yên.** Nhiều cảnh còn lắc (3° tắt dần, nửa nhịp 13 khung), nẩy (vọt 19 px, rơi 7, nhún 2, yên ở khung 24), đưa ngang 10-28 px, hoặc thở (cỡ 1,07-1,12 về 0,96-1 trong 25-40 khung). Có cảnh đứng yên thật: đo rồi mới thêm.
+2. **Từng từ hay cả khối?** Mỗi từ một đỉnh góc thì lắc theo từ; mọi từ chạm đáy cùng khung thì lắc cả khối.
+3. **Chớp dài đúng một khung.** Soi MỌI khung quanh lúc vào và lúc ra; bỏ cách một khung là sót. Ghi rõ từ nào tắt trước. Từ có chớp phải đặc ngay khung đầu.
+4. **Lối ra bắt đầu sớm và êm, kết thúc hẳn trong cảnh.** Chữ nhích trước khoảng 6-12 khung rồi mới nhoè. Để khối đứng tới cuối rồi bị cắt là lỗi hay gặp nhất. Kiểm hướng đi: có khối lấy đà lên rồi rơi xuống.
+5. **Tả hết cảnh.** Xem 1 giây trước và sau, liệt kê mọi chữ, mọi hình. Hay sót: cụm dẫn trước, cụm chạy song song trước ngực, cụm nối sau.
+6. **Nhịp vào theo lời, không chia đều.** Dùng bảng mốc cho từng từ. Câu Việt khác số từ thì gán mốc theo dòng.
+7. **Nhoè ngắn.** Phần lớn từ đọc được sau 1-2 khung. Nhoè 3-5 khung là quá tay.
+8. **Nền cũng động:** loé trắng lên 2-3 khung, xuống 4-9; máy lia, máy lùi kéo chữ theo.
+9. **Dòng khoá sát:** dòng dưới đè chân dòng trên 0,15-0,3 cỡ chữ. Chọn câu mà dấu không chen vào khe đó.
+10. **Dựng:** `MEL_SHELL=1`, xong quét rơi chữ. Bộ kiểm báo loi=0 không thay được việc xem từng khung.

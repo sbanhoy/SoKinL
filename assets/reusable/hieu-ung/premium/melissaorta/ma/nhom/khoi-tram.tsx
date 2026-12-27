@@ -56,7 +56,7 @@ const riseBehindHead: KieuMo = {
 };
 
 // ───────── 2. serif-sandwich-lock (072 «A bunch / of new homes / for sale») ─────────
-const CAI: Vao = { D: 183, r: 0.8, mo: 7, huong: "len", nhoe: 0.42, bang: [183, 140, 108, 89, 71, 61, 47, 42, 35, 26, 22, 18, 15, 12, 9, 7, 5, 4, 3, 2, 1, 0] };
+const CAI: Vao = { D: 183, r: 0.8, mo: 4, huong: "len", nhoe: 0.2, bang: [183, 120, 86, 68, 56, 48, 41, 35, 30, 25, 22, 18, 15, 12, 9, 7, 5, 4, 3, 2, 1, 0] };
 const serifSandwich: KieuMo = {
   nguon: "072 «A bunch / of new homes / for sale»",
   dung: (cau, o) => {
@@ -82,14 +82,17 @@ const serifSandwich: KieuMo = {
 // ───────── 3. four-voice-staircase (030 «and I'll / show you / my new / listing») ─────────
 export const HAI_MAU: readonly [string, string] = ["#FBFF27", "#EE7A2C"];
 /** Màu rót vào chữ: mới hiện thì đặc màu hai, rồi màu một rót từ trái sang phải trong khoảng 16 khung và còn trôi tiếp (đo lại 27/12: «show», «listing»). */
+/** Tâm vệt cam: rót qua hết chữ trong 12 khung (chữ đầy vàng), rồi cam dâng lại từ đầu chữ, tới giữa và đuôi ở khung 25-30. */
+const CAM_DAU = [0.3, 0.38, 0.46, 0.55, 0.64, 0.73, 0.82, 0.92, 1.02, 1.12, 1.22, 1.32, 1.42, 1.5] as const;
+const CAM_SAU = [...Array<number>(13).fill(-0.4), -0.36, -0.28, -0.2, -0.12, -0.04, 0.03, 0.1, 0.17, 0.24, 0.32, 0.4, 0.48, 0.55, 0.61, 0.66, 0.7, 0.73, 0.75] as const;
 const loang = ([a, b]: readonly [string, string], k: number, pha = 0) => {
   const w = 0.13 + 0.62 * Math.exp(-Math.max(0, k) / 6);
-  const tam = 0.22 + pha + 0.45 * (1 - Math.exp(-Math.max(0, k) / 9)) + 0.05 * Math.sin(k / 13);
+  const tam = pha + tra(k < 13 ? CAM_DAU : CAM_SAU, k);
   const p = (x: number) => `${(x * 100).toFixed(1)}%`;
   return `linear-gradient(98deg,${a} ${p(tam - w - 0.2)},${b} ${p(tam - w * 0.35)},${b} ${p(tam + w * 0.35)},${a} ${p(tam + w + 0.2)})`;
 };
 const laLoang = (t: Ton) => typeof t === "object" && "ruot" in t;
-const HIEN_MO: Vao = { D: 0, r: 0.5, mo: 11, huong: "len", nhoe: 0, tuDo: (k) => ({ duc: Math.min(1, (k + 1) / 11) }) }; // từ sau vào khi từ trước chưa đầy
+const HIEN_MO: Vao = { D: 0, r: 0.5, mo: 11, huong: "len", nhoe: 0, tuDo: (k) => ({ duc: Math.min(1, (k + 1) / 7) }) }; // từ sau vào khi từ trước chưa đầy
 type Giong = "manh" | "dam" | "nghieng" | "damNghieng" | "manhMau";
 /** Câu không đánh dấu: tự chia giọng theo bậc của bản gốc. */
 const chiaGiong = (cau: Cum[][]): Array<Array<{ s: string; g: Giong }>> => {
@@ -118,7 +121,7 @@ const fourVoice: KieuMo = {
     const lui = [106, 0, 165, 195][i % 4];
     return { n: ngang(cac, 14), khe: 9, de: 0.09 * to, buoc: 0.5 * to, lui, nguong: 0.92 * to, cacLui: [-40, -20, 20, 40].map((x) => Math.max(0, lui + x)) }; // xê dịch quanh bậc của chính hàng đó, không phá bậc thang
   })),
-  nhip: (i) => [0, 1, 6, 11, 16, 20][i] ?? 20 + (i - 5) * 4, ra: (g) => (g >= 7 ? null : { duc: 1 - g / 7 }), raLech: (i) => i * 1.6, bong: [0, 0, 0, 0],
+  nhip: (i) => [0, 4, 9, 15, 19, 22][i] ?? 22 + (i - 5) * 4, ra: (g) => (g >= 7 ? null : { duc: 1 - g / 7 }), raLech: (i) => i * 1.2, bong: [0, 0, 0, 0],
 };
 
 // ───────── 4. serif-staircase-with-nested-words (042 «You'll be / Buying / At a / Higher / Price», 097 «everyday») ─────────
@@ -189,8 +192,9 @@ const xepLong = (cau: Cum[][]): Nhom => {
 const nestedSerif: KieuMo = {
   nguon: "042 «You'll be / Buying / At a / Higher / Price»; 097 cho từ nhỏ dưới góc trái",
   dung: xepLong,
-  nhip: (i) => i * 3.6 - (i ? 1.6 : 0),
-  ra: (g) => (g >= 7 ? null : { x: -24 * (g / 7) ** 1.4, duc: 1 - g / 7, nhoeX: g * 0.5 }), raLech: (i, n) => (i < n / 2 ? 0 : 3), bong: [1, 2, 4, 0.32], chop: [1, 3],
+  nhip: (i) => [0, 2, 4, 9, 13, 19][i] ?? 19 + (i - 5) * 5, // số nguyên: lẻ khung là mất cú bật đầu của từ chớp
+  // nửa trên nhạt dần từ sớm, cả khối cắt cứng cùng lúc
+  ra: (g, hang = 0) => (g >= 8 ? null : { duc: hang < 3 ? 1 - 0.1 * g : 1 }), raLech: () => -7, bong: [1, 2, 4, 0.32], chop: [1, 3],
 };
 
 // ───────── 5. two-depth-sentence (074 «Target / expected / to arrive» + «in late / 2027») ─────────

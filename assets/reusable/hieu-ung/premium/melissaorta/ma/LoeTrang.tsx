@@ -17,6 +17,11 @@ export const LoeTrang: React.FC<{ bd: number }> = ({ bd }) => {
   const l = useLoe(bd);
   return l ? <AbsoluteFill style={{ backdropFilter: loc(l[0], l[1]) }} /> : null;
 };
+/** Như <LoeTrang> nhưng BỌC nền và chữ: dùng khi khung hình đang xoay, vì backdrop-filter lúc ấy soi gương mép và sinh bóng chữ giả. Không bọc từ đảo màu. */
+export const LoeSau: React.FC<{ bd: number; children: React.ReactNode }> = ({ bd, children }) => {
+  const l = useLoe(bd);
+  return <AbsoluteFill style={l ? { filter: loc(l[0], l[1]) } : undefined}>{children}</AbsoluteFill>;
+};
 export const LoeNguoi: React.FC<{ bd: number; children: React.ReactNode }> = ({ bd, children }) => {
   const l = useLoe(bd);
   return <AbsoluteFill style={l ? { filter: loc(l[2], l[3]) } : undefined}>{children}</AbsoluteFill>;

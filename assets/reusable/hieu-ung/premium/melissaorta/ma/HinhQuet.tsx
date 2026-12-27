@@ -9,14 +9,16 @@ export type HinhQuetProps = { x: number; y: number; rong: number; bd: number; /*
 
 const [R, C, O] = [860, 430, 90]; // khung vẽ và cạnh ô, đo ở clip gốc 1080 px
 const SOC = 14.5;
-const VAO = 6; const TAN = 7;
+const VAO = 7; const TAN = 7;
 const ngau = (i: number, j: number) => { const v = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return v - Math.floor(v); };
 /** Độ hiện của ô (i, j) khi vệt quét đi được u (0 tới 1); ô ở mép vệt chỉ hiện một phần. */
 const hienO = (i: number, j: number, u: number) => {
-  const cho = 0.62 * (i / (R / O)) + 0.12 * (j / (C / O)) + 0.2 * ngau(i, j);
+  const cho = 0.36 * (i / (R / O)) + 0.12 * (j / (C / O)) + 0.46 * ngau(i, j);
   const v = (u * 1.12 - cho) / 0.16;
   return v <= 0 ? 0 : v >= 1 ? 1 : v < 0.5 ? 0.3 : 0.65;
 };
+/** Ô đang dở dang thì sáng tối thất thường từng khung. */
+const chapChon = (d: number, i: number, j: number, f: number) => (d <= 0 || d >= 1 ? d : ngau(i + 7 * f, j + 3 * f) < 0.4 ? 0.12 : d);
 const BONG_TRAI = "M66 38 L214 23 Q242 22 248 50 L261 158 Q262 186 236 192 L190 199 L222 252 Q168 243 132 208 L82 214 Q54 214 49 186 L38 76 Q38 44 66 38 Z";
 const DAU: Record<Exclude<Dau, "khong">, string> = { dung: "M119 113 L140 139 L186 95", sai: "M127 93 L178 144 M178 93 L127 144" };
 const BongBong: React.FC<{ dau: Dau; lat?: boolean }> = ({ dau, lat }) => (dau === "khong" ? null : (
@@ -31,7 +33,7 @@ export const HinhQuet: React.FC<HinhQuetProps> = ({ x, y, rong, bd, kt, mau = ["
   const g = kt === undefined ? -1 : ((khung - kt) * 30) / fps;
   if (k < 0 || g >= TAN) return null;
   const vao = Math.min(1, (k + 1) / VAO); const tan = g < 0 ? 0 : (g + 1) / TAN;
-  const o = Array.from({ length: Math.ceil(R / O) * Math.ceil(C / O) }, (_, n) => { const i = n % Math.ceil(R / O); const j = Math.floor(n / Math.ceil(R / O)); return { i, j, d: hienO(i, j, vao) * (1 - hienO(i, j, tan)) }; });
+  const o = Array.from({ length: Math.ceil(R / O) * Math.ceil(C / O) }, (_, n) => { const i = n % Math.ceil(R / O); const j = Math.floor(n / Math.ceil(R / O)); return { i, j, d: chapChon(hienO(i, j, vao) * (1 - hienO(i, j, tan)), i, j, khung) }; });
   return (
     <svg viewBox={`0 0 ${R} ${C}`} style={{ position: "absolute", left: x, top: y, width: rong, height: (rong * C) / R, overflow: "visible" }}>
       <defs>

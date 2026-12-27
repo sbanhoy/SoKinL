@@ -3,7 +3,7 @@ import type { Vao } from "./dong";
 import { type CachKhoa, type Cot, beNgang, chongCot, doiCot, khoaHang, tuTrong } from "./khoa";
 import { type TenVai, VAI, type Vai, doChu } from "./phong";
 
-export type Ton = "trang" | "den" | "bac" | "sang" | "vang" | { mau: string } | { dao: string } | Neon | /** ruột chữ là ảnh hoặc chuyển sắc CSS, gắn theo chữ */ { ruot: string };
+export type Ton = "trang" | "den" | "bac" | "sang" | "vang" | { mau: string } | { dao: string } | Neon | /** ruột chữ là ảnh hoặc chuyển sắc CSS, gắn theo chữ */ { ruot: string; /** dải màu chạy qua chữ: % mỗi khung */ chay?: number };
 /** Biển đèn: mặt chữ chuyển sắc dọc `day` -> `sang` -> `day`, quầng màu sẫm hơn. */
 export type Neon = { day: string; sang: string; quang: string };
 export type Bong = [dx: number, dy: number, nhoe: number, dam: number];
@@ -12,7 +12,7 @@ export type Mieng = {
   /** chỉ số hàng, tính từ trên xuống */ hang: number;
   /** số từ mà mảnh này mở đầu; 0 = ký tự tiếp theo của từ trước */ soTu: number;
   /** vào cùng lúc với mảnh trước (đơn vị đi kèm số) */ theoTruoc?: boolean;
-  lop?: number; /** độ, quay quanh điểm đặt bút */ xoay?: number; chop?: boolean;
+  lop?: number; /** độ, quay quanh điểm đặt bút */ xoay?: number; /** chớp tắt: true = theo bảng `chop` của kiểu; mảng = khung tắt riêng của mảnh này */ chop?: boolean | readonly number[];
   /** đắp nét cùng màu, px, cho font thay thế mảnh hơn gốc */ vien?: number;
   /** nguồn sáng của chùm tia (kiểu có `tia`) */ phat?: boolean;
   /** từ đảo màu và chữ neon mặc định không bóng; khai ở đây thì có */ bong?: Bong | null;

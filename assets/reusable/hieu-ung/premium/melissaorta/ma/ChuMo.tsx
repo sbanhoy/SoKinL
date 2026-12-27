@@ -4,7 +4,7 @@
 // có một cái là từ đảo màu ra trắng trơn (QUY-TAC-CHU.md mục 4).
 import React, { useId, useMemo } from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
-import { HUT, type Ra, type TrangThai, dangTat, trangThai } from "./dong";
+import { HUT, type Ra, type RaRieng, type TrangThai, dangTat, trangThai } from "./dong";
 import { chiaTu, demTu, tachCau } from "./khoa";
 import { KIEU_MO, type KieuMo, type TuyChon, tenKieu } from "./kieu";
 import { type BonGoc, gocLuc, maTran } from "./mat";
@@ -58,6 +58,8 @@ type VeProps = { m: Mieng; s: TrangThai; bong: Bong | null; lop: Lop; x: number;
 export const VeLop: React.FC<VeProps> = ({ m, s, bong, lop, x, y, cuonY, duc, tam, mat, ca }) => {
   const id = "mo" + useId().replace(/[^a-zA-Z0-9]/g, "");
   const v: Vai = VAI[m.vai];
+  const nay = useCurrentFrame();
+  const chay = typeof m.ton === "object" && "ruot" in m.ton && m.ton.chay ? { backgroundSize: "220% 100%", backgroundPosition: `${(-m.ton.chay * nay).toFixed(1)}% 0`, backgroundRepeat: "repeat-x" } : null;
   const { len, xuong } = doChu(m.s, m.vai, m.co);
   const chan = (2 * m.co - (len + xuong)) / 2 + len; // chân chữ trong hộp cao 2em
   const trai = x - LE * m.co;
@@ -73,7 +75,7 @@ export const VeLop: React.FC<VeProps> = ({ m, s, bong, lop, x, y, cuonY, duc, ta
   const than = (
     <div style={{ position: "absolute", left: trai, top: dinh, height: 2 * m.co, transform: `${phong}translate(${s.x.toFixed(2)}px,${(s.y + cuonY).toFixed(2)}px)`, transformOrigin: `${(tam[0] - trai).toFixed(1)}px ${(tam[1] - dinh).toFixed(1)}px`, opacity: s.duc * duc * (s.lat < 0 ? 0.45 : 1), mixBlendMode: mat ? undefined : tron, filter: loc ? `url(#${id})` : undefined }}>
       {loc ? <BoLoc id={id} s={s} bong={neon ? (m.bong ?? null) : bong} lop={lop} quang={neon} /> : null}
-      <span style={{ display: "inline-block", whiteSpace: "pre", padding: `0 ${LE}em`, fontFamily: v.ho, fontWeight: v.net, fontStyle: v.nghieng ? "italic" : "normal", fontSize: m.co, lineHeight: 2, letterSpacing: `${v.gian}em`, wordSpacing: `${kheTu(m.s, v)}em`, transform: trong || undefined, transformOrigin: `${LE * m.co}px ${chan}px`, WebkitTextStroke: m.vien ? `${m.vien}px ${mauPhang(m.ton)}` : undefined, ...(lop === "dam" ? { color: "#404040" /* chia cho 0,75: nền sáng lên trắng, nền tối gần như đứng yên */ } : lop === "nhan" ? { color: xamNhan(m.ruc?.nhan ?? 1) } : lop === "san" ? { color: m.ruc?.san } : toMau(m.ton)) }}>{m.s}</span>
+      <span style={{ display: "inline-block", whiteSpace: "pre", padding: `0 ${LE}em`, fontFamily: v.ho, fontWeight: v.net, fontStyle: v.nghieng ? "italic" : "normal", fontSize: m.co, lineHeight: 2, letterSpacing: `${v.gian}em`, wordSpacing: `${kheTu(m.s, v)}em`, transform: trong || undefined, transformOrigin: `${LE * m.co}px ${chan}px`, WebkitTextStroke: m.vien ? `${m.vien}px ${mauPhang(m.ton)}` : undefined, ...(lop === "dam" ? { color: "#404040" /* chia cho 0,75: nền sáng lên trắng, nền tối gần như đứng yên */ } : lop === "nhan" ? { color: xamNhan(m.ruc?.nhan ?? 1) } : lop === "san" ? { color: m.ruc?.san } : toMau(m.ton)), ...chay }}>{m.s}</span>
     </div>
   );
   // trộn màu phải nằm ở thẻ ngoài cùng, phối cảnh nằm trong
@@ -162,15 +164,16 @@ export const ChuMo: React.FC<ChuMoProps> = ({ kieu, cau, hop, bd, kt, moc, chop 
   const [mx, my] = may?.quanh ? may.quanh.map((q, j) => ((may.tiLe ?? 1) - 1) * (tam[j] - q)) : [0, 0]; // phóng quanh điểm khác tâm khối = phóng quanh tâm rồi dời
   const rieng = K.khoi?.(k, ktK);
   const ca = may ? { ...rieng, tiLe: (rieng?.tiLe ?? 1) * (may.tiLe ?? 1), x: (rieng?.x ?? 0) + mx + (may.x ?? 0), y: (rieng?.y ?? 0) + my + (may.y ?? 0) } : rieng;
+  const hangCuoi = Math.max(...khoi.mieng.map((m) => m.hang));
   const thuTu = khoi.mieng.map((m, i) => ({ m, i })).sort((a, b) => (a.m.lop ?? 0) - (b.m.lop ?? 0) || a.i - b.i);
   return (
     <>
       {thuTu.map(({ m, i }) => {
         const kr = ktK === undefined ? undefined : ktK + K.raLech(i, n) - giay[i];
-        const ra: Ra | undefined = kr === undefined ? undefined : K.ra === "mo" ? { kieu: "mo", k: kr, dai: 5 } : typeof K.ra === "function" ? { kieu: "rieng", k: kr, ham: K.ra } : { kieu: K.ra, k: kr };
+        const ra: Ra | undefined = kr === undefined ? undefined : K.ra === "mo" ? { kieu: "mo", k: kr, dai: 5 } : typeof K.ra === "function" ? { kieu: "rieng", k: kr, ham: (g) => (K.ra as RaRieng)(g, m.hang) } : { kieu: K.ra, k: kr };
         const s = trangThai({ k: k - giay[i], vao: m.vao, ra });
         const duc = cuon.duc(m.hang);
-        if (!s || duc <= 0 || (chop && m.chop && dangTat(k - giay[i], K.chop ?? [6, 8, 10], fps))) return null;
+        if (!s || duc <= 0 || (chop && m.chop && dangTat(k - giay[i], typeof m.chop === "object" ? m.chop : K.chop ?? [6, 8, 10], fps))) return null;
         const g = kr === undefined ? -1 : k - giay[i] - kr;
         if (K.ra === "hut" && g >= 0) {
           // khung đầu: bản chính mờ còn 0,72 kèm bản thu nhỏ; khung hai: chỉ còn tia toả tròn quanh đỉnh đầu
@@ -179,7 +182,7 @@ export const ChuMo: React.FC<ChuMoProps> = ({ kieu, cau, hop, bd, kt, moc, chop 
           return ban.map(([t, d]) => <VeMieng key={`${i}-${t}`} m={m} s={{ ...s, tiLe: t }} bong={null} x={gx + m.x} y={hy + m.y} cuonY={0} duc={d} tam={ve} mat={mat} />);
         }
         const bong = m.bong !== undefined ? m.bong : laDao(m.ton) || m.ton === "den" ? null : coBong(K.bong, Math.min(1, khoi.k));
-        return <VeMieng key={i} m={m} s={s} bong={bong} x={gx + m.x} y={hy + m.y} cuonY={cuon.y} duc={duc} tam={tam} mat={mat} ca={ca} />;
+        return <VeMieng key={i} m={m} s={s} bong={bong} x={gx + m.x} y={hy + m.y} cuonY={cuon.y} duc={duc} tam={tam} mat={mat} ca={K.lacTu ? { ...ca, xoay: (ca?.xoay ?? 0) + K.lacTu(k - giay[i], m.hang === hangCuoi) } : ca} />;
       })}
       {K.tia ? khoi.mieng.map((m, i) => (m.phat ? <TiaSang key={`tia${i}`} m={m} x={gx + m.x} y={hy + m.y} k={k - giay[i]} het={ktK === undefined ? undefined : ktK - giay[i]} /> : null)) : null}
     </>

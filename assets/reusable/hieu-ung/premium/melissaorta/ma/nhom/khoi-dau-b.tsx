@@ -193,7 +193,7 @@ export const GiantSau: React.FC<GiantSauProps> = ({ lon, noi = "", chot, hopLon,
       return {
         s: b.s, co: coChot, x: hopChot.x + (b.x * sc - minXc * sc), y: hopChot.y + (i === 0 ? m.tren : baseChot[0].m.tren * sc + b.dy * sc),
         vao: i === 0 ? ({ D: 330, r: 0.71, mo: 2, huong: "phai", nhoe: 0.1 } as Vao) : ({ D: 440, r: 0.71, mo: 4, huong: "trai", nhoe: 0.1 } as Vao),
-        tre: i === 0 ? 10 : 10 + 3 * i, /** dòng cuối tắt trước dòng đầu một khung */ tat: i === 0 ? 6 : 5,
+        tre: i === 0 ? 10 : 10 + 3 * i, /** dòng cuối tắt trước dòng đầu một khung */ tat: i === 0 ? 4 : 3,
       };
     });
     // biểu tượng nằm ngay dưới dòng đầu; dòng đầu có dấu nặng thì hạ xuống dưới dấu
@@ -204,14 +204,14 @@ export const GiantSau: React.FC<GiantSauProps> = ({ lon, noi = "", chot, hopLon,
   }, [san, lon, noi, chot, hopLon.x, hopLon.y, hopLon.rong, hopLon.cao, hopChot.x, hopChot.y, hopChot.rong, hopChot.cao]);
   if (!x || k < 0) return null;
   const gRa = ktK === undefined ? -1 : k - ktK;
-  const ducLon = ktK === undefined ? 1 : gRa < 0 ? 1 : gRa >= 6 ? 0 : tra([0.85, 0.65, 0.5, 0.35, 0.15, 0.03, 0], gRa);
+  const ducLon = ktK === undefined ? 1 : gRa < -4 ? 1 : gRa >= 4 ? 0 : tra([0.88, 0.76, 0.64, 0.52, 0.4, 0.27, 0.14, 0.05, 0], gRa + 4); // từ lớn nhạt trước cụm chốt 4 khung
   // nhịp đo ở 024: từ lớn đặc ngay khung đầu, từ nối trễ 5, dòng chốt đầu trễ 10, biểu tượng và dòng hai trễ 13
   const sLon = trangThai({ k, vao: vaoTuDuoi(190, 0.69, 1, 0.06) });
   const sNoi = trangThai({ k: k - 5, vao: vaoTuDuoi(170, 0.7, 8, 0.08) });
   const dLon = { s: lon.trim(), vai: KDB_GIANT, co: x.coLon, x: x.gPenX, y: x.gBaseY, color: mauLon, textShadow: "0 4px 8px rgba(0,0,0,.28)" } as ManhData;
   const dNoi = noi.trim() && x.fit.mn && x.fit.coN ? { s: noi.trim(), vai: KDB_GIANT_NOI, co: x.fit.coN, x: x.nPenX, y: x.nBaseY, color: "#000000", textShadow: "0 4px 8px rgba(0,0,0,.22)" } as ManhData : null;
   const chotDong = x.chotList.filter((c) => gRa < c.tat);
-  const iconDuc = icon && gRa < 6 ? sat((k - 12) / 4) : 0; // hiện tại chỗ
+  const iconDuc = icon && gRa < 4 ? sat((k - 12) / 4) : 0; // hiện tại chỗ
   const dau = x.chotList[0];
   const iconSize = dau.co * 1.15; const iconLeft = dau.x - dau.co * 0.03; const iconTop = dau.y + x.iconHa;
   return (
@@ -271,10 +271,10 @@ const LocDoi: React.FC<{ id: string; vang: boolean }> = ({ id, vang }) => (
 );
 type HangDoi = { s: string; vai: TenVai; co: number; x: number | null; right?: number; base: number; loc: "vang" | "xanh" | null; dir: "duoi" | "trai" | "phai"; D: number; delay: number; out: number; nhoe: number };
 const ROLES: HangDoi[] = [
-  { s: "", vai: KDB_SERIF4, co: 113, x: 92, base: 145, loc: null, dir: "duoi", D: 40, delay: 0, out: 0, nhoe: 8 },
-  { s: "", vai: KDB_CLIENT, co: 196, x: 232, base: 238, loc: "vang", dir: "duoi", D: 190, delay: 6, out: 4, nhoe: 30 },
-  { s: "", vai: KDB_SERIF5, co: 226, x: 0, base: 341, loc: "xanh", dir: "trai", D: 50, delay: 14, out: 8, nhoe: 35 },
-  { s: "", vai: KDB_GROT3N, co: 125, x: null, right: 669, base: 319, loc: "xanh", dir: "phai", D: 60, delay: 21, out: 8, nhoe: 35 },
+  { s: "", vai: KDB_SERIF4, co: 113, x: 92, base: 145, loc: null, dir: "duoi", D: 40, delay: 0, out: -10, nhoe: 8 },
+  { s: "", vai: KDB_CLIENT, co: 196, x: 232, base: 238, loc: "vang", dir: "duoi", D: 190, delay: 6, out: -1, nhoe: 30 },
+  { s: "", vai: KDB_SERIF5, co: 226, x: 0, base: 341, loc: "xanh", dir: "trai", D: 50, delay: 12, out: 3, nhoe: 35 },
+  { s: "", vai: KDB_GROT3N, co: 125, x: null, right: 669, base: 319, loc: "xanh", dir: "phai", D: 60, delay: 18, out: 3, nhoe: 30 },
 ];
 
 /** Dòng đầu: từ thứ hai trở đi nâng 0,26 cỡ như chữ «a» của «Just a». */
@@ -345,7 +345,7 @@ export const DoiNen: React.FC<DoiNenProps> = ({ cau, hop, bd, kt, nenAnh, nguoi 
       a.words.forEach((w, j) => {
         manh.push({
           key: `w${j}`, m: { s: w, vai: a.r.vai, co: a.co, x: a.penX + lechTu(a.words, j, a.r.vai, a.co), y: a.base - (j ? NANG * a.co : 0), color: "#FFFFFF", textShadow: "3px 4px 6px rgba(0,0,0,.28)" },
-          dir: a.r.dir, D: a.r.D, delay: a.r.delay + (j === 0 ? 0 : 8), nhoe: a.r.nhoe, out: a.r.out, hang: i,
+          dir: a.r.dir, D: a.r.D, delay: a.r.delay + (j === 0 ? 0 : 8), nhoe: a.r.nhoe, out: a.r.out + (j === 0 ? 0 : 4), hang: i, // «Just» tan trước «a» 4 khung
         });
       });
     } else {
@@ -367,14 +367,15 @@ export const DoiNen: React.FC<DoiNenProps> = ({ cau, hop, bd, kt, nenAnh, nguoi 
     const kk = k - a.delay;
     if (kk < 0) return null;
     const g = ktK === undefined ? -1 : k - (ktK + a.out);
-    if (g >= 6) return null;
+    if (g >= 4.5) return null;
+    const xanh = a.hang >= 2; // hai dòng xanh đậm và đổi màu nhanh gấp đôi dòng vàng
     const con = a.D * Math.pow(0.755, kk);
     const nx = a.dir === "trai" || a.dir === "phai" ? Math.min(38, a.nhoe * Math.pow(0.72, kk)) : 0;
     const ny = a.dir === "duoi" ? Math.min(34, a.nhoe * Math.pow(0.72, kk)) : 0;
     const dx = a.dir === "trai" ? -con : a.dir === "phai" ? con : 0;
     const dy = a.dir === "duoi" ? con : 0;
-    const duc = Math.min(1, 0.1 + 0.9 * kk / 7) * (g >= 0 ? 1 - g / 6 : 1);
-    return { ...a, dx, dy, nx, ny, duc, dam: sat((kk - 3) / 8) };
+    const duc = Math.min(1, 0.1 + 0.9 * (kk + (xanh ? 0.6 : 0)) / (xanh ? 4 : 7)) * (g >= 0 ? 1 - (g + 0.5) / 5 : 1);
+    return { ...a, dx, dy, nx, ny, duc, dam: xanh ? sat((kk - 2) / 3) : sat((kk - 3) / 8) };
   }).filter(Boolean) as Array<ManhDoi & { dx: number; dy: number; nx: number; ny: number; duc: number; dam: number }>;
   return (
     <>

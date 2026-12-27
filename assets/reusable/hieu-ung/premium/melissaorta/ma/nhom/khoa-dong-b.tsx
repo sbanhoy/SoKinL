@@ -7,7 +7,7 @@
 import React from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import { type HopChu, VeLop, xepKhoi } from "../ChuMo";
-import { type TrangThai, type Vao, VAO, trangThai } from "../dong";
+import { type TrangThai, type Vao, VAO, noiBang, trangThai } from "../dong";
 import { type Bong, type HangXep, type Mieng, type Nhom, beNgangNhom, chu, doc, gop, ngang } from "../xep";
 import { type Cot, type Cum, tuTrong } from "../khoa";
 import { type KieuMo, themKieu } from "../kieu";
@@ -39,7 +39,9 @@ const treOf = (m: Mieng) => (m as MiengTre).tre ?? 0;
 // bóng mềm nhỏ 3/3/4/0,35; vào từ dưới D~185 trong 9 khung, nhoè dọc ~40 px khung đầu, mờ 0,15→1;
 // lệch giờ theo lời [0,3,3,4,7,13,17] khung; khối lớn dần 1→1,25 lần từ +500 đến +700 ms rồi đứng;
 // ra trôi lên ~55 px, mờ + nhoè dọc ~40 px trong 9 khung, dòng trên mờ trước dòng dưới.
-const THEME_DELAY = [0, 3, 3, 4, 7, 13, 17];
+/** giờ vào theo dòng (đo lại 27/12), để câu Việt khác số từ không xô nhịp: dòng đầu, dòng sáp, dòng cuối */
+const TRE_THEME = [[0, 3, 3], [6, 7, 10], [16, 20]] as const;
+const treTheme = (vai: 0 | 1 | 2, j: number) => TRE_THEME[vai][j] ?? TRE_THEME[vai][TRE_THEME[vai].length - 1] + 3 * (j - TRE_THEME[vai].length + 1);
 const VAO_THEME: Vao = {
   D: 185, r: 0.72, mo: 6, huong: "len", nhoe: 0.5,
   bang: [185, 144, 106, 71, 47, 29, 20, 8, 5, 0],
@@ -75,15 +77,13 @@ const cotVay = (co: number): Cot => { const n = Math.round(VAY * co); return { x
 const dungTheme: KieuMo["dung"] = (cau) => {
   const CO = [131, 148, 157];
   const soDong = cau.length;
-  let wi = 0;
   const hang = cau.map((d, i): Nhom => {
     const laCuoi = soDong > 1 && i === soDong - 1;
     const laGiua = i > 0 && !laCuoi;
     const ws = tuTrong(loi(d));
     const co = laCuoi ? CO[2] : laGiua ? CO[1] : CO[0];
     const cac = ws.map((t, j): Nhom => {
-      const idx = wi++;
-      const tre = THEME_DELAY[idx] ?? 17 + Math.round((idx - 6) * 2.5);
+      const tre = treTheme(laCuoi ? 2 : laGiua ? 1 : 0, j);
       if (laCuoi) {
         const n = chu(t, v("kdbSerif8"), co, VAO_THEME, { ton: { mau: "#8A0A92" }, soTu: 1, tre, lop: 5 } as Partial<Mieng>);
         return j === 0 && coVay(t) ? { ...n, cot: gop([n, { mieng: [], cot: cotVay(co) }]).cot } : n;
@@ -114,23 +114,25 @@ const dungTheme: KieuMo["dung"] = (cau) => {
   }));
 };
 const raTheme = (g: number) => {
-  if (g >= 9) return null;
-  const u = g / 9;
-  return { y: -55 * (u * u * (3 - 2 * u)), duc: 1 - u, nhoeY: 18 * u };
+  // cả chồng cùng trôi lên nhanh dần, tới khung 5 mới bắt đầu tan
+  if (g >= 11) return null;
+  return { y: tra([0, -2, -5, -10, -17, -27, -41, -59, -81, -105, -130], g), duc: tra([1, 1, 1, 1, 0.97, 0.88, 0.72, 0.54, 0.36, 0.2, 0.08], g), nhoeY: tra([0, 0, 0, 0, 1, 4, 8, 12, 15, 18, 20], g) };
 };
 const LON_THEME = [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.755, 0.76, 0.765, 0.77, 0.775, 0.785, 0.8, 0.82, 0.88, 0.92, 0.94, 0.955, 0.968, 0.975, 0.982, 0.99, 1] as const;
 const DAY_THEME = [262, 258, 254, 249, 228, 213, 201, 190, 180, 169, 157, 145, 134, 121, 86, 63, 47, 34, 25, 18, 12, 8, 4, 0] as const;
+/** Phần đuôi: chồng chữ còn bị đẩy lên mềm thêm khoảng 8 khung sau khi từ cuối tới. */
+const DUOI_THEME = noiBang([[0, 28], [21, 28], [24, 15], [28, 3], [31, 0]]);
 const themedThree: KieuMo = {
   nguon: "054 «that's just / A BUNCH OF / HOCUS POCUS», bản tiếng Việt",
   dung: dungTheme,
   nhip: (_i, m) => treOf(m),
   ra: raTheme,
-  raLech: (i, n) => (n <= 1 ? 0 : -3 + (5 * i) / (n - 1)),
+  raLech: (i, n) => (n <= 1 ? 0 : (2 * i) / (n - 1)),
   bong: [3, 4, 4, 0.35],
   khoi: (k) => {
     // gốc lớn dần 1,25 lần từ +500 đến +700 ms: mô phỏng bằng 0,8 → 1 so với cỡ chữ đã đo lúc yên
     // 27/12 đo lại từng khung: dòng mới tới thì đẩy cả chồng lên, mạnh nhất lúc từ cuối dòng hai đụng vào (khung 13-16)
-    return { tiLe: tra(LON_THEME, k), y: 0.6 * tra(DAY_THEME, k) }; // gốc đẩy trọn quãng; đầu người mẫu Việt cao hơn trong khung nên lấy 0,6 cho chữ khỏi chui sau đầu
+    return { tiLe: tra(LON_THEME, k + 2), y: 0.6 * tra(DAY_THEME, k + 2) + tra(DUOI_THEME, k + 2) }; // gốc đẩy trọn quãng; đầu người mẫu Việt cao hơn trong khung nên lấy 0,6 cho chữ khỏi chui sau đầu
   },
 };
 
@@ -396,7 +398,15 @@ const tightTwo: KieuMo = {
   bong: [0, 3, 8, 0.3],
 };
 
+/** 054 cụm mở đầu «NO / WAY»: hai dòng sáp chảy đen trắng, đang đứng sẵn rồi trôi lên tan đi. */
+const waxPair: KieuMo = {
+  nguon: "054 «NO / WAY»",
+  dung: (cau) => { const ns = cau.map((d, i) => chu(loi(d), v("kdbSap"), 160, HIEN_NGAY, { ton: i % 2 ? "trang" : "den", vien: VIEN_SAP * 160 })); const rong = Math.max(...ns.map(beNgangNhom)); return doc(ns.map((n): HangXep => ({ n, khe: 4, de: 0.12 * 160, cat: 5, lui: Math.round((rong - beNgangNhom(n)) / 2) }))); },
+  nhip: () => 0, ra: raTheme, raLech: () => 0, bong: [3, 4, 4, 0.3],
+};
+
 export const KIEU: Record<string, KieuMo> = {
+  "wax-pair-lead-in": waxPair,
   "themed-three-font-stack": themedThree,
   "still-quote-anchor": { ...stillQuote, gian: { popRatManh: -0.055, popDam6: -0.05 } },
   "tight-two-line-caption": tightTwo,

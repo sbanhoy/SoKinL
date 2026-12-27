@@ -54,7 +54,8 @@ Cách gọi từng kiểu: xem cảnh mẫu ở `nhom/*.xem.tsx`, `Mau.tsx`, `Ma
 - `nhom/bo-tro.tsx`: `GiaSang` giá phát sáng (71) · `ChotGiua` câu chốt giữa (74) · `KeDuoi` lời dưới thanh ngang (77) · `KhienTien`, `LoiKe` hình và câu nối tiếp (78) · `LoiDuoi` lời ngoài bảng (83).
 - Cảnh mẫu cần ảnh nền `melissaorta/nen/*`. Ảnh có người thật nên không để trong kho; bản gốc ở `work/2026-12-24-chu-melissaorta/ma-89/so-sanh/pub/`.
 - Dựng bằng chrome-headless-shell (`--gl=angle`, không trỏ sang Google Chrome đầy đủ), nếu không sẽ rơi chữ ở vài khung.
-- Cảnh 01-30 trong kho vẫn là bản 26/12; riêng cảnh nào nằm trong tệp dùng chung (`dao-mau`, `khoi-tram`, `khoi-dau-b`, `khoa-dong-b`, `Mau`, `MauThem`) thì theo bản mới của tệp đó.
+- Cảnh 01-30: bản v5b, anh Long ưng 27/12/2026, sửa theo từng khung. Mã thêm: `bayRa` và lối ra theo hàng (`dong.ts`), `chop` riêng từng mảnh và `ruot.chay` (`xep.ts`), `LoeSau` (`LoeTrang.tsx`). Quy tắc rút ra: `../QUY-TAC-CHU.md` mục 16.
+- Còn khác gốc: 28 thiếu tia sét, 2 người không đi qua trước chữ, 14 «nhà» mảnh, 30a nâu đen.
 
 ## Kiểm sau khi sửa
 ```bash

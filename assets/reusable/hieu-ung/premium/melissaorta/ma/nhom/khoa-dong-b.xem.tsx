@@ -6,21 +6,23 @@ import { ChuMo } from "../ChuMo";
 import { type CanhThu, registerRootThu, gocThu } from "../khung-thu";
 import { BaFontTheoDe, KIEU, PhuDeMotTu } from "./khoa-dong-b";
 
-/** Nền đổi cảnh mỗi 18 khung như bản gốc 015, còn chữ đứng yên. */
+/** Nền đổi cảnh theo đúng mốc cắt của bản gốc 015, còn chữ đứng yên. */
+const MOC_CAT = [11, 30, 44, 61, 72, 93, 118, 135];
 const NEN_CAT = ["t-tuong", "t-pho", "t-troi", "t-ngoai", "t-san"];
-const CatCanh: React.FC = () => <Img src={staticFile(`melissaorta/nen/${NEN_CAT[Math.floor(useCurrentFrame() / 18) % NEN_CAT.length]}.jpg`)} style={{ position: "absolute", inset: 0, width: 1080, height: 1920 }} />;
+const demCat = (f: number) => MOC_CAT.filter((c) => c <= f).length;
+const CatCanh: React.FC = () => <Img src={staticFile(`melissaorta/nen/${NEN_CAT[demCat(useCurrentFrame()) % NEN_CAT.length]}.jpg`)} style={{ position: "absolute", inset: 0, width: 1080, height: 1920 }} />;
 
 const CANH: CanhThu[] = [
   {
     ten: "themed-three-font-stack",
     nen: "t-ngoai", nguoi: "t-ngoai-nguoi",
-    ve: (m) => <BaFontTheoDe {...m} cau="Đó chỉ là|BA CON MA|HAM CHƠI" hop={{ x: 80, y: 150, rong: 900, cao: 420, can: "giua", dung: "duoi" }} />,
+    ve: (m) => <><ChuMo kieu="wax-pair-lead-in" cau="LÀM GÌ|CÓ" bd={-10} kt={-2} hop={{ x: 330, y: 270, rong: 400, cao: 270, can: "giua", dung: "duoi" }} /><BaFontTheoDe bd={m.bd + 2} kt={m.kt - 7} cau="Đó chỉ là|BA CON MA|HAM CHƠI" hop={{ x: 80, y: 150, rong: 900, cao: 420, can: "giua", dung: "duoi" }} /></>,
   },
   {
     ten: "still-quote-anchor",
     nen: "t-pho",
     ve: () => null,
-    veCa: (m) => (<><CatCanh /><ChuMo {...m} kieu="still-quote-anchor" cau="Học thầy không tày|học bạn.|Tục ngữ Việt Nam" hop={{ x: 190, y: 1385, rong: 700, cao: 280, can: "giua" }} /></>),
+    veCa: (m) => (<><CatCanh /><ChuMo bd={-5} kt={m.bd + 3} kieu="still-quote-anchor" cau="Đi một ngày đàng|học một sàng khôn.|Tục ngữ Việt Nam" hop={{ x: 190, y: 1385, rong: 700, cao: 280, can: "giua" }} /><ChuMo {...m} bd={m.bd + 3} kieu="still-quote-anchor" cau="Học thầy không tày|học bạn.|Tục ngữ Việt Nam" hop={{ x: 190, y: 1385, rong: 700, cao: 280, can: "giua" }} /></>),
   },
   {
     ten: "one-word-running-caption",

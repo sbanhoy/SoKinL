@@ -161,17 +161,16 @@ const motTuKhongLo = (vaiTo: TenVai, vaiPhu: TenVai, co: number, vao: Vao): Kieu
 };
 
 /* ---------- 4. difference-white-behind-head (020, 120, 034) ---------- */
-const TAY_CHECH = bang([-7, -7, -6.3, -5.5, -4.9, -4.3, -3.5, -2.7, -2.1, -1.2, -0.8, -0.6, -0.3, 0], "len", 1, 0);
 const TAY_BANG = bang([132, 53, 38, 25, 18, 14, 10, 7.5, 5, 4, 3, 2, 1, 0], "len", 1, 0.1);
-/** 020 đo lại 27/12: 8 khung trước lúc mất thì chớp hai cái, đứng lại 4 khung rồi tắt hẳn. Dùng với raLech -8 (từ lẻ -7 để chớp so le). */
-const RA_CHOP_TRUOC: RaRieng = (g) => (g >= 8 ? null : { duc: g < 4 - 1e-6 && Math.floor(g + 1e-6) % 2 === 0 ? 0 : 1 });
+/** 020 đo lại 27/12: 8 khung trước lúc mất thì chớp hai cái, đứng lại 4 khung rồi tắt hẳn. Dùng với raLech -8. */
+const RA_CHOP_TRUOC: RaRieng = (g, hang = 0) => (g >= 8 ? null : { duc: g < 4 - 1e-6 && Math.floor(g + 1e-6) % 2 === hang % 2 ? 0 : 1 }); // dòng trên tắt trước, dòng dưới tắt khung kế
 /** 020, 120: chữ đặc ngay khung đầu, không có mức mờ giữa. */
-const TAY_NHAY: Vao = { ...TAY_BANG, tuDo: (k) => ({ y: quangVao(TAY_BANG, k), xoay: quangVao(TAY_CHECH, k) }) }; // 120: vào chếch lên 7 độ rồi hạ về ngang trong 13 khung
+const TAY_NHAY: Vao = { ...TAY_BANG, tuDo: (k) => ({ y: quangVao(TAY_BANG, k) }) }; // 120: trượt thẳng, không chếch (đo lại 27/12: hai đầu lệch nhau không quá 1 px)
 const HIEN_DAC: Vao = { ...VAO.hien, tuDo: () => ({}) };
-const TRUOT_EM: Vao = bang([160, 128, 99, 72, 54, 40, 31, 22, 16, 9, 4, 2, 0], "len", 11, 0.6);
+const TRUOT_EM: Vao = bang([160, 128, 99, 72, 54, 40, 31, 22, 16, 10, 6, 4, 2, 1, 0], "len", 8, 0.3);
 const trangSauDau = (em: boolean): KieuMo["dung"] => (cau) => {
   const co = 250;
-  const to = (d: Cum[]) => tron(d, (c) => chu(c.s, em ? "popDam7" : c.loai === "khoa" ? "grotNghieng" : "grotDam", co, em ? TRUOT_EM : HIEN_DAC, { ton: TRANG, lop: 1, dam: DAM, chop: !em, bong: em ? undefined : [2, 4, 5, 0.2] }), 0.22 * co);
+  const to = (d: Cum[]) => tron(d, (c) => chu(c.s, em ? "popDam7" : c.loai === "khoa" ? "grotNghieng" : "grotDam", co, em ? TRUOT_EM : HIEN_DAC, { ton: TRANG, lop: 1, dam: DAM, chop: em ? false : c.loai === "khoa" ? [2, 4] : true, bong: em ? undefined : [2, 4, 5, 0.2] }), 0.22 * co);
   const laMem = (d: Cum[]) => d.every((c) => c.loai === "mem");
   const rong = mepRong(cau.filter((d) => !laMem(d)).map(to));
   return doc(cau.map((d, i): HangXep => {
@@ -289,7 +288,17 @@ export const KIEU: Record<string, KieuMo> = {
   "difference-white-behind-head": {
     gian: { grotDam: -0.065, grotNghieng: -0.065 }, // đo gốc 26/12: work/2026-12-24-chu-melissaorta/ma-89/gian-chu.tsv
     nguon: "020 «Like / Actually» nháy; dòng _viết tay_ vàng vắt chân từ to là 120 «Easy / For you»",
-    dung: trangSauDau(false), nhip: (_i, m) => m.hang * 7, chop: [1, 3], ra: RA_CHOP_TRUOC, raLech: (i) => (i % 2 ? -7 : -8), bong: [2, 4, 5, 0.2],
+    dung: trangSauDau(false), nhip: (_i, m) => m.hang * 10, chop: [1, 3], ra: RA_CHOP_TRUOC, raLech: () => -8, bong: [2, 4, 5, 0.2],
+  },
+  "difference-white-behind-head-tay": {
+    gian: { grotDam: -0.065 },
+    nguon: "120 «Easy / For you»: chớp một cái lúc vào, dòng viết tay trượt thẳng, đứng tới lúc cắt cảnh",
+    dung: trangSauDau(false), nhip: (_i, m) => m.hang * 6, chop: [1], ra: "cat", raLech: () => 0, bong: [2, 4, 5, 0.2],
+  },
+  "script-sans-script-front": {
+    nguon: "034 «major / Financial / decision»: viết tay, sans đậm, viết tay, đều trắng, trước người",
+    dung: (cau) => { const ns = cau.map((d) => (co_(d, "mem") ? chu(chuTay(loi(d)), "greatVibes", 190, TRUOT_EM, { lop: 9, vien: 1.5 }) : chu(loi(d), "popDam7", 170, TRUOT_EM, { lop: 1 }))); const rong = Math.max(...ns.map(beNgangNhom)); return doc(ns.map((n, i): HangXep => ({ n, khe: 8, de: 40, cat: 6, buoc: 78, lui: i === 0 ? (rong - beNgangNhom(n)) * 0.85 : (rong - beNgangNhom(n)) / 2 }))); },
+    nhip: (i) => i, ra: raBay(420, 13, 2.2, 14), raLech: () => 0, bong: [2, 4, 6, 0.35],
   },
   "difference-white-behind-head-em": {
     nguon: "034 «While being / Uncomfortable», trượt lên êm, viết tay trắng",
@@ -314,7 +323,7 @@ themKieu(KIEU);
 
 /* ---------- component ---------- */
 const DIA_CO = [0.21, 0.37, 0.65, 0.73, 0.815, 0.88, 0.92, 0.96, 0.99, 1];
-const DIA_Y = noiBang([[0, 110], [2, 25], [4, -38], [7, -65], [9, -45], [11, -18], [13, 0]]);
+const DIA_Y = noiBang([[0, 30], [2, 5], [4, -38], [7, -65], [9, -45], [11, -18], [13, 0]]);
 const lucBang = (b: readonly number[], k: number) => { const i = Math.min(b.length - 1, Math.max(0, k)); const a = Math.floor(i); return b[a] + ((b[a + 1] ?? b[a]) - b[a]) * (i - a); };
 /** 046: đĩa trắng chứa số bật ra từ sau từ to rồi nằm chườm lên đỉnh nó; từ to đảo màu nên chỗ đè đĩa hoá đen. `cau` chỉ nên một từ. */
 export const ChuDiaSo: React.FC<Omit<ChuMoProps, "kieu" | "dan" | "dinhDau"> & { /** số hoặc ký hiệu ngắn trong đĩa */ so: string; /** đường kính, px */ dia?: number; mauDia?: string; mauSo?: string }> = ({ so, dia = 200, mauDia = "#ffffff", mauSo = "#000000", ...p }) => {
@@ -326,7 +335,7 @@ export const ChuDiaSo: React.FC<Omit<ChuMoProps, "kieu" | "dan" | "dinhDau"> & {
   const x = useMemo(() => (san ? xepKhoi(kieu, p.cau, rong, cao, { nen: p.nen ?? "sang", luiDuoi: 0 }) : null), [san, p.cau, p.nen, rong, cao]);
   if (!x) return null;
   if (so.length > 3) throw new Error(`ChuDiaSo: «${so}» quá dài cho đĩa, tối đa 3 ký tự`);
-  const k = ((f - p.bd) * 30) / fps - 4;
+  const k = ((f - p.bd) * 30) / fps - 4.6;
   const hien = k >= 0 && (p.kt === undefined || f < p.kt);
   const dinh = p.hop.y + (p.hop.dung === "duoi" ? cao - x.khoi.cao : p.hop.dung === "giua" ? (cao - x.khoi.cao) / 2 : 0);
   const giua = p.hop.x + (p.hop.can === "giua" ? rong / 2 : p.hop.can === "phai" ? rong - x.khoi.rong / 2 : x.khoi.rong / 2) - 5;

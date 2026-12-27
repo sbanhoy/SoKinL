@@ -1,0 +1,888 @@
+{
+ "luot-1": {
+  "tep": "tieng/luot-1.wav",
+  "loai": "luot",
+  "canh": "giua",
+  "cong_dung": "gió êm, chữ trồi lên",
+  "moc_ms": 196,
+  "dai_ms": 487,
+  "dinh_dbtp": -11.1,
+  "to_100ms_lufs": -20.0,
+  "tong": null,
+  "trong_tam_hz": 758,
+  "loa_nho_db": -2.0,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "427823",
+    "ten": "Whoosh #1 by Kinoton",
+    "trang": "https://freesound.org/people/Kinoton/sounds/427823/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "luot-2": {
+  "tep": "tieng/luot-2.wav",
+  "loai": "luot",
+  "canh": "giua",
+  "cong_dung": "gió êm, dài hơi hơn",
+  "moc_ms": 332,
+  "dai_ms": 783,
+  "dinh_dbtp": -14.3,
+  "to_100ms_lufs": -20.0,
+  "tong": null,
+  "trong_tam_hz": 2327,
+  "loa_nho_db": -0.6,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "475875",
+    "ten": "ESE - WHOOSH - CALM - Breath.wav by EpicSoundEffects",
+    "trang": "https://freesound.org/people/EpicSoundEffects/sounds/475875/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "luot-3": {
+  "tep": "tieng/luot-3.wav",
+  "loai": "luot",
+  "canh": "giua",
+  "cong_dung": "gió gọn, chữ vào nhanh",
+  "moc_ms": 98,
+  "dai_ms": 390,
+  "dinh_dbtp": -9.0,
+  "to_100ms_lufs": -20.0,
+  "tong": null,
+  "trong_tam_hz": 751,
+  "loa_nho_db": -3.1,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "632763",
+    "ten": "Transition Swoosh by adh.dreaming",
+    "trang": "https://freesound.org/people/adh.dreaming/sounds/632763/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "luot-4": {
+  "tep": "tieng/luot-4.wav",
+  "loai": "luot",
+  "canh": "giua",
+  "cong_dung": "gió mỏng như vải lướt",
+  "moc_ms": 227,
+  "dai_ms": 555,
+  "dinh_dbtp": -10.3,
+  "to_100ms_lufs": -20.0,
+  "tong": null,
+  "trong_tam_hz": 2781,
+  "loa_nho_db": -1.8,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "449994",
+    "ten": "whoosh_med_mid.wav by DJT4NN3R",
+    "trang": "https://freesound.org/people/DJT4NN3R/sounds/449994/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "quat-1": {
+  "tep": "tieng/quat-1.wav",
+  "loai": "quat",
+  "canh": "giua",
+  "cong_dung": "quất máy, đổi cảnh",
+  "moc_ms": 302,
+  "dai_ms": 740,
+  "dinh_dbtp": -10.2,
+  "to_100ms_lufs": -20.0,
+  "tong": null,
+  "trong_tam_hz": 2183,
+  "loa_nho_db": -3.5,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "332003",
+    "ten": "whoosh.wav by LloydEvans09",
+    "trang": "https://freesound.org/people/LloydEvans09/sounds/332003/"
+   },
+   {
+    "freesound": "351256",
+    "ten": "Deep Whoosh #1 by Kinoton",
+    "trang": "https://freesound.org/people/Kinoton/sounds/351256/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "quat-2": {
+  "tep": "tieng/quat-2.wav",
+  "loai": "quat",
+  "canh": "giua",
+  "cong_dung": "lao xuyên, phóng vào",
+  "moc_ms": 303,
+  "dai_ms": 779,
+  "dinh_dbtp": -10.0,
+  "to_100ms_lufs": -20.0,
+  "tong": null,
+  "trong_tam_hz": 846,
+  "loa_nho_db": -3.1,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "449988",
+    "ten": "whoosh_med_high by DJT4NN3R",
+    "trang": "https://freesound.org/people/DJT4NN3R/sounds/449988/"
+   },
+   {
+    "freesound": "706679",
+    "ten": "Low Whoosh Bamboo 4 by Sadiquecat",
+    "trang": "https://freesound.org/people/Sadiquecat/sounds/706679/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "quat-3": {
+  "tep": "tieng/quat-3.wav",
+  "loai": "quat",
+  "canh": "giua",
+  "cong_dung": "vụt nhanh, một nhát",
+  "moc_ms": 98,
+  "dai_ms": 391,
+  "dinh_dbtp": -6.2,
+  "to_100ms_lufs": -20.0,
+  "tong": null,
+  "trong_tam_hz": 775,
+  "loa_nho_db": -3.1,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "60004",
+    "ten": "Fast Sword Swing Sound by qubodup",
+    "trang": "https://freesound.org/people/qubodup/sounds/60004/"
+   },
+   {
+    "freesound": "59995",
+    "ten": "swosh-08.flac - \"stick cutting air\" by qubodup",
+    "trang": "https://freesound.org/people/qubodup/sounds/59995/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "cham-mem-1": {
+  "tep": "tieng/cham-mem-1.wav",
+  "loai": "cham-mem",
+  "canh": "cham",
+  "cong_dung": "chữ đậm khoá chỗ",
+  "moc_ms": 13,
+  "dai_ms": 293,
+  "dinh_dbtp": -8.8,
+  "to_100ms_lufs": -20.0,
+  "tong": null,
+  "trong_tam_hz": 252,
+  "loa_nho_db": -6.3,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "653910",
+    "ten": "soft-hit.wav by Krokulator",
+    "trang": "https://freesound.org/people/Krokulator/sounds/653910/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "cham-mem-2": {
+  "tep": "tieng/cham-mem-2.wav",
+  "loai": "cham-mem",
+  "canh": "cham",
+  "cong_dung": "chạm nỉ, ấm",
+  "moc_ms": 3,
+  "dai_ms": 244,
+  "dinh_dbtp": -8.6,
+  "to_100ms_lufs": -20.0,
+  "tong": "F#4",
+  "trong_tam_hz": 330,
+  "loa_nho_db": -6.0,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "336495",
+    "ten": "LowHit_01.wav by Faulkin",
+    "trang": "https://freesound.org/people/Faulkin/sounds/336495/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "cham-mem-3": {
+  "tep": "tieng/cham-mem-3.wav",
+  "loai": "cham-mem",
+  "canh": "cham",
+  "cong_dung": "đặt xuống, gọn",
+  "moc_ms": 1,
+  "dai_ms": 338,
+  "dinh_dbtp": -10.6,
+  "to_100ms_lufs": -20.0,
+  "tong": null,
+  "trong_tam_hz": 330,
+  "loa_nho_db": -5.5,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "732783",
+    "ten": "One Heavy Thud by AVstudent",
+    "trang": "https://freesound.org/people/AVstudent/sounds/732783/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "cham-nang-1": {
+  "tep": "tieng/cham-nang-1.wav",
+  "loai": "cham-nang",
+  "canh": "cham",
+  "cong_dung": "cú đập điện ảnh, đuôi ấm",
+  "moc_ms": 5,
+  "dai_ms": 2172,
+  "dinh_dbtp": -13.0,
+  "to_100ms_lufs": -20.0,
+  "tong": null,
+  "trong_tam_hz": 143,
+  "loa_nho_db": -9.4,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "560156",
+    "ten": "Soft Cinematic Impact by Rizzard",
+    "trang": "https://freesound.org/people/Rizzard/sounds/560156/"
+   },
+   {
+    "freesound": "653910",
+    "ten": "soft-hit.wav by Krokulator",
+    "trang": "https://freesound.org/people/Krokulator/sounds/653910/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "cham-nang-2": {
+  "tep": "tieng/cham-nang-2.wav",
+  "loai": "cham-nang",
+  "canh": "cham",
+  "cong_dung": "cú đập trầm, ngắn đuôi",
+  "moc_ms": 4,
+  "dai_ms": 1271,
+  "dinh_dbtp": -13.1,
+  "to_100ms_lufs": -20.0,
+  "tong": null,
+  "trong_tam_hz": 175,
+  "loa_nho_db": -9.0,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "636624",
+    "ten": "Deep hit by CogFireStudios",
+    "trang": "https://freesound.org/people/CogFireStudios/sounds/636624/"
+   },
+   {
+    "freesound": "732783",
+    "ten": "One Heavy Thud by AVstudent",
+    "trang": "https://freesound.org/people/AVstudent/sounds/732783/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "cham-nang-3": {
+  "tep": "tieng/cham-nang-3.wav",
+  "loai": "cham-nang",
+  "canh": "cham",
+  "cong_dung": "kim loại nặng",
+  "moc_ms": 8,
+  "dai_ms": 2493,
+  "dinh_dbtp": -11.5,
+  "to_100ms_lufs": -20.0,
+  "tong": null,
+  "trong_tam_hz": 398,
+  "loa_nho_db": -5.3,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "359141",
+    "ten": "Low Metal Hit 1.wav by zazz.sound.design",
+    "trang": "https://freesound.org/people/zazz.sound.design/sounds/359141/"
+   },
+   {
+    "freesound": "653910",
+    "ten": "soft-hit.wav by Krokulator",
+    "trang": "https://freesound.org/people/Krokulator/sounds/653910/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "bat-1": {
+  "tep": "tieng/bat-1.wav",
+  "loai": "bat",
+  "canh": "cham",
+  "cong_dung": "bật tròn",
+  "moc_ms": 12,
+  "dai_ms": 215,
+  "dinh_dbtp": -12.5,
+  "to_100ms_lufs": -20.0,
+  "tong": null,
+  "trong_tam_hz": 595,
+  "loa_nho_db": -0.7,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "541993",
+    "ten": "GASP_UI_Pop_1.wav by Rob_Marion",
+    "trang": "https://freesound.org/people/Rob_Marion/sounds/541993/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "bat-2": {
+  "tep": "tieng/bat-2.wav",
+  "loai": "bat",
+  "canh": "cham",
+  "cong_dung": "bật cao hơn",
+  "moc_ms": 10,
+  "dai_ms": 197,
+  "dinh_dbtp": -10.4,
+  "to_100ms_lufs": -20.0,
+  "tong": null,
+  "trong_tam_hz": 920,
+  "loa_nho_db": -0.2,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "541991",
+    "ten": "GASP_UI_Pop_2.wav by Rob_Marion",
+    "trang": "https://freesound.org/people/Rob_Marion/sounds/541991/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "bat-3": {
+  "tep": "tieng/bat-3.wav",
+  "loai": "bat",
+  "canh": "cham",
+  "cong_dung": "bật nhỏ, khô",
+  "moc_ms": 11,
+  "dai_ms": 174,
+  "dinh_dbtp": -12.4,
+  "to_100ms_lufs": -20.0,
+  "tong": null,
+  "trong_tam_hz": 820,
+  "loa_nho_db": -0.3,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "669918",
+    "ten": "The Best Bubble Pop Sound For Game and UI by el_boss",
+    "trang": "https://freesound.org/people/el_boss/sounds/669918/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "bat-4": {
+  "tep": "tieng/bat-4.wav",
+  "loai": "bat",
+  "canh": "cham",
+  "cong_dung": "gõ rỗng",
+  "moc_ms": 11,
+  "dai_ms": 190,
+  "dinh_dbtp": -7.4,
+  "to_100ms_lufs": -20.0,
+  "tong": null,
+  "trong_tam_hz": 1316,
+  "loa_nho_db": -2.3,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "333428",
+    "ten": "UI Series: Hollow pop by brandondelehoy",
+    "trang": "https://freesound.org/people/brandondelehoy/sounds/333428/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "go-1": {
+  "tep": "tieng/go-1.wav",
+  "loai": "go",
+  "canh": "cham",
+  "cong_dung": "phím cơ",
+  "moc_ms": 13,
+  "dai_ms": 185,
+  "dinh_dbtp": -4.7,
+  "to_100ms_lufs": -20.0,
+  "tong": null,
+  "trong_tam_hz": 4584,
+  "loa_nho_db": -4.0,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "348239",
+    "ten": "MECH-KEYBOARD-01.wav by newagesoup",
+    "trang": "https://freesound.org/people/newagesoup/sounds/348239/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "go-2": {
+  "tep": "tieng/go-2.wav",
+  "loai": "go",
+  "canh": "cham",
+  "cong_dung": "phím cơ, trầm hơn",
+  "moc_ms": 14,
+  "dai_ms": 202,
+  "dinh_dbtp": -4.8,
+  "to_100ms_lufs": -20.0,
+  "tong": null,
+  "trong_tam_hz": 3493,
+  "loa_nho_db": -3.1,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "348239",
+    "ten": "MECH-KEYBOARD-01.wav by newagesoup",
+    "trang": "https://freesound.org/people/newagesoup/sounds/348239/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "go-3": {
+  "tep": "tieng/go-3.wav",
+  "loai": "go",
+  "canh": "cham",
+  "cong_dung": "phím cơ, sáng hơn",
+  "moc_ms": 11,
+  "dai_ms": 170,
+  "dinh_dbtp": -4.2,
+  "to_100ms_lufs": -20.0,
+  "tong": null,
+  "trong_tam_hz": 4576,
+  "loa_nho_db": -3.9,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "348239",
+    "ten": "MECH-KEYBOARD-01.wav by newagesoup",
+    "trang": "https://freesound.org/people/newagesoup/sounds/348239/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "go-4": {
+  "tep": "tieng/go-4.wav",
+  "loai": "go",
+  "canh": "cham",
+  "cong_dung": "phím máy chữ",
+  "moc_ms": 12,
+  "dai_ms": 166,
+  "dinh_dbtp": -1.4,
+  "to_100ms_lufs": -19.5,
+  "tong": null,
+  "trong_tam_hz": 3455,
+  "loa_nho_db": -2.0,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "160678",
+    "ten": "typewriter.wav by BMacZero",
+    "trang": "https://freesound.org/people/BMacZero/sounds/160678/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "dem-1": {
+  "tep": "tieng/dem-1.wav",
+  "loai": "dem",
+  "canh": "cham",
+  "cong_dung": "tích đếm số",
+  "moc_ms": 7,
+  "dai_ms": 119,
+  "dinh_dbtp": -1.8,
+  "to_100ms_lufs": -20.0,
+  "tong": null,
+  "trong_tam_hz": 1643,
+  "loa_nho_db": -1.8,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "333429",
+    "ten": "UI Series: Another basic click by brandondelehoy",
+    "trang": "https://freesound.org/people/brandondelehoy/sounds/333429/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "dem-2": {
+  "tep": "tieng/dem-2.wav",
+  "loai": "dem",
+  "canh": "cham",
+  "cong_dung": "tích đếm số, cao hơn",
+  "moc_ms": 6,
+  "dai_ms": 118,
+  "dinh_dbtp": -1.5,
+  "to_100ms_lufs": -19.1,
+  "tong": null,
+  "trong_tam_hz": 1810,
+  "loa_nho_db": -1.8,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "333429",
+    "ten": "UI Series: Another basic click by brandondelehoy",
+    "trang": "https://freesound.org/people/brandondelehoy/sounds/333429/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "dien-1": {
+  "tep": "tieng/dien-1.wav",
+  "loai": "dien",
+  "canh": "cham",
+  "cong_dung": "tia điện ngắn",
+  "moc_ms": 8,
+  "dai_ms": 240,
+  "dinh_dbtp": -6.1,
+  "to_100ms_lufs": -20.0,
+  "tong": null,
+  "trong_tam_hz": 3800,
+  "loa_nho_db": -4.5,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "512471",
+    "ten": "Electric zap.wav by michael_grinnell",
+    "trang": "https://freesound.org/people/michael_grinnell/sounds/512471/"
+   },
+   {
+    "freesound": "341611",
+    "ten": "Electricity 3 by PureAudioNinja",
+    "trang": "https://freesound.org/people/PureAudioNinja/sounds/341611/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "dien-2": {
+  "tep": "tieng/dien-2.wav",
+  "loai": "dien",
+  "canh": "cham",
+  "cong_dung": "chập chờn",
+  "moc_ms": 14,
+  "dai_ms": 260,
+  "dinh_dbtp": -8.7,
+  "to_100ms_lufs": -20.0,
+  "tong": null,
+  "trong_tam_hz": 2125,
+  "loa_nho_db": -1.1,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "507528",
+    "ten": "quick static glitches.mp3 by Rvgerxini",
+    "trang": "https://freesound.org/people/Rvgerxini/sounds/507528/"
+   },
+   {
+    "freesound": "341611",
+    "ten": "Electricity 3 by PureAudioNinja",
+    "trang": "https://freesound.org/people/PureAudioNinja/sounds/341611/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "dien-3": {
+  "tep": "tieng/dien-3.wav",
+  "loai": "dien",
+  "canh": "cham",
+  "cong_dung": "tia điện nhỏ",
+  "moc_ms": 1,
+  "dai_ms": 230,
+  "dinh_dbtp": -8.7,
+  "to_100ms_lufs": -20.0,
+  "tong": null,
+  "trong_tam_hz": 4646,
+  "loa_nho_db": -4.3,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "512471",
+    "ten": "Electric zap.wav by michael_grinnell",
+    "trang": "https://freesound.org/people/michael_grinnell/sounds/512471/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "cong-tac": {
+  "tep": "tieng/cong-tac.wav",
+  "loai": "cong-tac",
+  "canh": "cham",
+  "cong_dung": "bật công tắc đèn",
+  "moc_ms": 16,
+  "dai_ms": 231,
+  "dinh_dbtp": -5.8,
+  "to_100ms_lufs": -20.0,
+  "tong": null,
+  "trong_tam_hz": 4497,
+  "loa_nho_db": -4.0,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "278204",
+    "ten": "Switch Flip #2 by IanStarGem",
+    "trang": "https://freesound.org/people/IanStarGem/sounds/278204/"
+   },
+   {
+    "freesound": "348223",
+    "ten": "Switch Light 07.wav by tbrook",
+    "trang": "https://freesound.org/people/tbrook/sounds/348223/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "sang-1": {
+  "tep": "tieng/sang-1.wav",
+  "loai": "sang",
+  "canh": "cham",
+  "cong_dung": "quầng sáng nở, ấm",
+  "moc_ms": 5,
+  "dai_ms": 1521,
+  "dinh_dbtp": -15.3,
+  "to_100ms_lufs": -20.0,
+  "tong": "D6",
+  "trong_tam_hz": 1348,
+  "loa_nho_db": -0.1,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "376746",
+    "ten": "Fantasy_ui_Button_2.wav by ZenithInfinitiveStudios",
+    "trang": "https://freesound.org/people/ZenithInfinitiveStudios/sounds/376746/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "sang-2": {
+  "tep": "tieng/sang-2.wav",
+  "loai": "sang",
+  "canh": "cham",
+  "cong_dung": "lấp lánh rải",
+  "moc_ms": 5,
+  "dai_ms": 1571,
+  "dinh_dbtp": -15.0,
+  "to_100ms_lufs": -20.0,
+  "tong": "A5",
+  "trong_tam_hz": 1196,
+  "loa_nho_db": -0.2,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "632344",
+    "ten": "Shimmer by adh.dreaming",
+    "trang": "https://freesound.org/people/adh.dreaming/sounds/632344/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "sang-3": {
+  "tep": "tieng/sang-3.wav",
+  "loai": "sang",
+  "canh": "cham",
+  "cong_dung": "một nốt sáng, gọn",
+  "moc_ms": 2,
+  "dai_ms": 1136,
+  "dinh_dbtp": -15.3,
+  "to_100ms_lufs": -20.0,
+  "tong": "A5",
+  "trong_tam_hz": 971,
+  "loa_nho_db": -0.1,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "376744",
+    "ten": "Fantasy_ui_Button_4.wav by ZenithInfinitiveStudios",
+    "trang": "https://freesound.org/people/ZenithInfinitiveStudios/sounds/376744/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "don-1": {
+  "tep": "tieng/don-1.wav",
+  "loai": "don",
+  "canh": "dinh",
+  "cong_dung": "dồn mượt 0,9 giây",
+  "moc_ms": 846,
+  "dai_ms": 1087,
+  "dinh_dbtp": -16.5,
+  "to_100ms_lufs": -20.0,
+  "tong": "D8",
+  "trong_tam_hz": 4305,
+  "loa_nho_db": -3.4,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "9523",
+    "ten": "cymbal-reversed-glassy-resonance.wav by burnttoys",
+    "trang": "https://freesound.org/people/burnttoys/sounds/9523/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "don-2": {
+  "tep": "tieng/don-2.wav",
+  "loai": "don",
+  "canh": "dinh",
+  "cong_dung": "hút ngược 0,45 giây",
+  "moc_ms": 421,
+  "dai_ms": 646,
+  "dinh_dbtp": -12.6,
+  "to_100ms_lufs": -20.0,
+  "tong": null,
+  "trong_tam_hz": 4876,
+  "loa_nho_db": -5.2,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "674291",
+    "ten": "Reversed Crash Cymbal by TheEndOfACycle",
+    "trang": "https://freesound.org/people/TheEndOfACycle/sounds/674291/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "don-3": {
+  "tep": "tieng/don-3.wav",
+  "loai": "don",
+  "canh": "dinh",
+  "cong_dung": "dồn tối, rộng 1,2 giây",
+  "moc_ms": 1145,
+  "dai_ms": 1313,
+  "dinh_dbtp": -13.7,
+  "to_100ms_lufs": -20.0,
+  "tong": null,
+  "trong_tam_hz": 4407,
+  "loa_nho_db": -3.7,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "165154",
+    "ten": "Rpeople_RevCrash2.wav by rhythmpeople",
+    "trang": "https://freesound.org/people/rhythmpeople/sounds/165154/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "kinh-1": {
+  "tep": "tieng/kinh-1.wav",
+  "loai": "kinh",
+  "canh": "cham",
+  "cong_dung": "chạm kính",
+  "moc_ms": 0,
+  "dai_ms": 857,
+  "dinh_dbtp": -9.3,
+  "to_100ms_lufs": -20.0,
+  "tong": "A5",
+  "trong_tam_hz": 2338,
+  "loa_nho_db": -1.3,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "178178",
+    "ten": "Wine glass clink deeper.wav by lmr9",
+    "trang": "https://freesound.org/people/lmr9/sounds/178178/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "kinh-2": {
+  "tep": "tieng/kinh-2.wav",
+  "loai": "kinh",
+  "canh": "cham",
+  "cong_dung": "bảng kính đặt xuống",
+  "moc_ms": 4,
+  "dai_ms": 417,
+  "dinh_dbtp": -13.5,
+  "to_100ms_lufs": -20.0,
+  "tong": null,
+  "trong_tam_hz": 899,
+  "loa_nho_db": -1.1,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "135039",
+    "ten": "Glass Bottle Clink by twohoursago",
+    "trang": "https://freesound.org/people/twohoursago/sounds/135039/"
+   },
+   {
+    "freesound": "541993",
+    "ten": "GASP_UI_Pop_1.wav by Rob_Marion",
+    "trang": "https://freesound.org/people/Rob_Marion/sounds/541993/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "giay-1": {
+  "tep": "tieng/giay-1.wav",
+  "loai": "giay",
+  "canh": "giua",
+  "cong_dung": "tờ giấy lật",
+  "moc_ms": 208,
+  "dai_ms": 488,
+  "dinh_dbtp": -5.1,
+  "to_100ms_lufs": -20.0,
+  "tong": null,
+  "trong_tam_hz": 2920,
+  "loa_nho_db": -2.2,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "82377",
+    "ten": "paper flip 1.wav by gynation",
+    "trang": "https://freesound.org/people/gynation/sounds/82377/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "giay-2": {
+  "tep": "tieng/giay-2.wav",
+  "loai": "giay",
+  "canh": "giua",
+  "cong_dung": "tờ giấy phẩy nhanh",
+  "moc_ms": 173,
+  "dai_ms": 375,
+  "dinh_dbtp": -3.8,
+  "to_100ms_lufs": -20.0,
+  "tong": null,
+  "trong_tam_hz": 4143,
+  "loa_nho_db": -3.6,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "82379",
+    "ten": "paper flip 3.wav by gynation",
+    "trang": "https://freesound.org/people/gynation/sounds/82379/"
+   }
+  ],
+  "lop_tu_tao": true
+ },
+ "but-1": {
+  "tep": "tieng/but-1.wav",
+  "loai": "but",
+  "canh": "giua",
+  "cong_dung": "nét bút, nét cọ quẹt",
+  "moc_ms": 244,
+  "dai_ms": 535,
+  "dinh_dbtp": -10.7,
+  "to_100ms_lufs": -20.0,
+  "tong": null,
+  "trong_tam_hz": 4978,
+  "loa_nho_db": -3.0,
+  "giay_phep": "CC0 1.0",
+  "nguon": [
+   {
+    "freesound": "82378",
+    "ten": "paper flip 2.wav by gynation",
+    "trang": "https://freesound.org/people/gynation/sounds/82378/"
+   }
+  ],
+  "lop_tu_tao": true
+ }
+}

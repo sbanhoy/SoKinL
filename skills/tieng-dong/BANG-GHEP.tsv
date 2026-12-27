@@ -1,0 +1,107 @@
+# BANG-GHEP.tsv: kiểu hiệu ứng → tiếng. Cột: số | kiểu | lớp tiếng | vì sao. Sửa ở đây, không sửa trong mã.
+# Lớp = nhóm@mốc[+khung]:bậc[:dB]. Bậc 1 = bản nhẹ và dày đều có; 2 = chỉ bản dày. dB cộng thêm vào mức chung của nhóm. «im» = cố ý không tiếng.
+# Mốc (đo từ mã component, không gõ tay): nhanh = khung chữ to nhất lao nhanh nhất · cham = khung chữ to nhất chạm chỗ · dau = nhịp chạm đầu · nhip = mọi nhịp chạm · chop = đầu mỗi đợt chớp · ra = lúc chữ rời đi · bd = khung bắt đầu
+# +khung tính theo 30 hình/giây. mo = chữ đầu tiên hiện · tin = khung riêng do kế hoạch cho biết (đèn bật, cảnh trả lại) · hien = chữ chính hiện (số đếm: lúc số dừng). «keo» = rải tích dày rồi thưa dần từ mo tới hien. Nhóm: luot quat cham-mem cham-nang bat go dem dien cong-tac sang don kinh giay but
+1	heavy-lowercase-interlock-rise	luot@nhanh:1 cham-mem@cham:1:-2 don-2@ra:2:-3	trồi 248 px rồi khoá; ra thì bị hút về đầu
+2	big-small-brick-jigsaw	luot@dau:2 cham-mem@nhip:2:-4 cham-mem@cham:1	gạch xếp từng viên, viên cuối chốt
+3	difference-word-flicker-lockup	luot@nhanh:1 cham-mem@cham:1:-2 dien-3@chop:2:-6	trồi, khoá, từ chốt chớp ba cái
+4	script-serif-over-heavy-sandwich	luot@nhanh:1 cham-mem@cham:1:-3 dien-3@chop:2:-7	chữ tay chồm lên chữ đậm
+5	rise-behind-head-stack	luot@nhanh:1 cham-mem@cham:1	khối đậm trồi sau đầu
+6	brick-block-spring	quat-3@nhanh:2:-3 cham-nang-2@cham:1:-3	cả câu nảy vào một phát
+7	side-whip-stair-stack	quat-3@nhanh:1 cham-mem@cham:2:-2	quét ngang 354 px
+8	suck-to-head-flash-swap	luot@nhanh:1 cham-mem@cham:2:-2 don-2@ra:1	hút về đỉnh đầu trong hai khung
+9	scene-pinned-weight-drop	quat-3@nhanh:2 cham-nang-2@cham:1:-2	rơi từ trời, co 860 px
+10	thin-heavy-letter-pop-swing	bat@cham:1 bat@nhip:2:-4	từng chữ cái nhảy
+11	three-clusters-around-head	bat@dau:1:-2 bat@nhip:2:-5	ba cụm hiện quanh đầu
+12	giant-word-behind-small-front	luot@nhanh:1 cham-nang-2@cham:1:-3	từ khổng lồ sau người
+13	world-anchored-behind-head	im	chữ khoá trong phòng, trôi theo máy, nhẹ
+14	backdrop-flip-lockup-behind-head	luot@nhanh:1 cham-mem@cham:2:-2	trồi so le 203 px
+15	serif-sandwich-lock	luot-4@nhanh:1:-3 cham-mem-2@cham:2:-4	serif êm, chỉ hơi gió mỏng
+16	weight-contrast-stack	luot@nhanh:1 cham-mem@cham:1:-2 dien-3@chop:2:-7	mảnh cạnh đậm, từ cuối chớp
+17	two-line-roll-up	im	cuộn 74 px rất êm
+18	loose-to-tight-type-mix	luot@nhanh:2 cham-mem@cham:1:-3	vào thưa rồi khép sát
+19	spread-over-heavy-pendulum	luot@nhanh:2 cham-nang-2@cham:1:-3	từ to rơi 387 px rồi đu
+20	glow-rays-keyword	cham-mem@cham:2 sang-1@cham:1	từ chốt phát quầng và tia
+21	serif-staircase-with-nested-words	luot-4@nhanh:1:-2 bat-3@nhip:2:-6	từ to ôm từ tí hon
+22	number-with-raised-light-unit	luot@nhanh:2 cham-mem@cham:1 dien-3@chop:2:-7	con số chốt
+23	four-voice-staircase	bat-3@nhip:2:-5	hiện tại chỗ theo lời, bản nhẹ để im
+24	light-lead-in-then-bold-lockup	luot-4@dau:2:-3 cham-mem@cham:1:-1	câu mảnh rồi câu đậm
+25	in-place-font-swap	dem@nhip:1:-2	đổi font tại chỗ
+26	still-quote-anchor	im	câu trích đứng yên
+27	serif-script-speech-lockup	luot-4@nhanh:1:-1 but@bd+2:2:-4	chữ tay vàng luồn qua serif
+28	themed-three-font-stack	luot@nhanh:1 sang-2@cham:2:-4	phù thuỷ, chốt lấp lánh
+29	difference-white-behind-head	luot-4@dau:1:-3	hiện sau đầu, máy lia
+30	difference-type-behind-head	luot@nhanh:1 cham-mem@cham:2:-1	một từ khổng lồ
+31	difference-pastel-keyword	luot-4@nhanh:1 cham-mem-2@cham:2:-3 dien-3@chop:2:-8	màu nhạt, êm
+32	difference-on-chest-two-step-pop	bat@dau:1 cham-mem@cham:1:-2	phóng hai nhịp
+33	difference-blend-chest-stack	luot@nhanh:1 cham-mem@cham:2:-2	khối trước ngực
+34	difference-blend-over-scene	luot-4@nhanh:1 dien-3@chop:2:-6	chữ cắt lát, chớp ba cái
+35	difference-surface-label	bat-4@cham:1:-4	nhãn hiện cứng trên mặt vật
+36	difference-lockup-converge	don-2@cham:1:-2 cham-mem@cham:1	bốn mảnh bay về khoá khối
+37	light-switch-alternate-lines	cong-tac@tin:1 luot-4@nhanh:2:-3	bật đèn, chữ lật màu
+38	wall-corner-stack	luot@nhanh:1:-2 cham-mem@cham:2:-2	trồi trên tường
+39	wall-tracked-number-noun	im	dán tường, trôi theo máy
+40	floor-lying-type	dem@nhip:2:-3 cham-mem@cham:1:-3	từng chữ nằm xuống sàn
+41	floor-glossy-pyramid	luot-4@dau:2:-3 cham-mem@nhip:2:-5 sang-3@cham:1:-2	dòng mica bóng chốt cuối
+42	roof-perched-number	quat-3@nhanh:2:-2 cham-nang-3@cham+4:1	số khối 3D đặt sau mái
+43	roofline-standing-letters	dem@nhip:2:-3 cham-mem@cham:1	chữ hoa đứng trên mái
+44	island-face-slide	quat-3@nhanh:1:-2	trượt dọc vách 693 px
+45	giant-3d-landmark	cham-nang-3@bd+11:1	khối kim loại đứng dọc đường
+46	occluded-ground-word-with-followers	luot-4@dau:2:-3	từ dưới đất hiện dần, bản nhẹ để im
+47	cutout-dim-ground-type	don-3@dau:2:-4 cham-nang-1@bd+5:1:-4	cảnh tối đi, chữ khoét sáng
+48	walk-through-planes	luot-2@cham:1 luot@nhip:2:-5	đi xuyên các lớp chữ
+49	film-subtitle-on-wall	im	phụ đề, chạy theo lời
+50	number-plus-italic-label-flythrough	quat-3@nhanh:1:-2 cham-mem@cham:1:-2	bay xuyên 440 px
+51	neon-sign-flicker	dien-2@dau:1 dien-1@chop:2:-2 dien-3@nhip:2:-5	biển neon bật và đổi màu
+52	neon-bubble-sandwich	dien-2@mo+7:1:-2 bat@cham:2:-3	neon bong bóng vui
+53	neon-world-pixel-return	dien-2@bd+1:1 don-2@tin:2:-3 sang-3@tin:1:-3	cả cảnh hoá neon rồi trả lại
+54	script-headline-behind-person	luot@nhanh:1 cham-mem-2@cham:2:-2	thư pháp lớn thu về chỗ
+55	rgb-converge-script-wipe	dien-3@cham:2:-3 luot-4@cham+6:1	ba kênh màu nhập lại
+56	quote-soft-wipe-halo	im	trích dẫn sáng dần, tĩnh
+57	caption-word-glow-fade	im	phụ đề sáng dần từng từ
+58	count-up-sky-glow	dem@keo:1:-3 sang-1@hien:1	đếm số rồi dừng
+59	metal-number-lockup	quat-3@nhanh:2:-2 cham-nang-3@cham:1	số kim loại khoá chỗ
+60	black-sheen-serif-lockup	luot@nhanh:1 cham-mem@cham:1:-2	serif đen bóng
+61	image-fill-light-rays	luot@nhanh:2 sang-2@cham:1	ruột ảnh toả tia
+62	type-holds-through-cut-video-fill	giay@chop:2:-3 cham-mem@cham:1:-3	chữ đứng yên qua cắt cảnh
+63	pendulum-tilt-word	quat-3@nhanh:1:-2 cham-mem@cham:2:-1	vào ngang rồi lắc
+64	corner-tumble-in	quat-1@nhanh:1 cham-mem@cham:1	lao xoay từ góc 542 px
+65	camera-pullback-stack	quat-2@nhanh:1:-2 cham-mem@nhip:2:-3	máy lùi, từng dòng co về
+66	fixed-line-swap-letter-wave	dem@nhip:2:-4 bat-3@cham:1:-3	đổi lựa chọn tại chỗ
+67	rolling-word-slots	dem@nhip:2:-3 bat-4@cham:1:-2	ô cuộn thay từ
+68	serif-italic-cascade-in-drop-out	im	rơi nhẹ, tinh
+69	italic-typewriter-caret	go@nhip:1	gõ máy từng chữ
+70	meaning-color-side-slide-tracked	quat-3@nhanh:1 luot@nhip:2:-5	trượt ngang 666 px
+71	numeral-with-drawn-arrow	but@bd+16:1 cham-mem@cham:1:-2	vẽ mũi tên cọ rồi hiện số
+72	wavy-whisper-tail	luot-2@nhanh:1:-3	tiếng thì thầm lượn sóng
+73	two-depth-sentence	luot@nhanh:1:-1 cham-mem@cham:2:-3	hai tầng sâu
+74	palm-tracked-pair	bat@mo+3:1 bat@hien+3:1	hai lòng bàn tay
+75	liquid-glass-pill	kinh-2@bd+6:1 sang-3@cham:2:-6	viên kính nở trong 11 khung
+76	search-bar-list	go@bd+3:2 kinh-2@nhip:1:-3	thanh tìm kiếm mở lần lượt
+77	knockout-bar-behind-head	quat-3@bd+2:1:-2 cham-mem@cham:2:-3	thanh trắng bung từ giữa
+78	magnifier-word-swap	kinh-1@dau:1:-3 bat-3@nhip:2:-4	kính lúp soi, đổi từ
+79	scanline-tile-card	dem@nhip:2:-3 kinh-2@cham:1:-2	ô sọc lật dần thành thẻ
+80	icon-line-draw-underline	but@bd+6:1 bat@cham:1:-3	ghim vẽ nét, gạch chân
+81	column-glow-price-grid	luot@bd+19:1 bat@cham:1:-2 sang-3@cham:2:-6	ba cột tách ra ở khung 14
+82	product-page-parallax	luot-2@bd+3:1:-3 bat-4@nhip:2:-5	trang cuộn lên
+83	map-pin-glass-callout	kinh-2@cham:1 bat@bd+1:2:-3	bảng kính ghim xuống điểm đất
+84	brand-logo-caption	bat@bd+4:1	logo hãng hiện
+85	one-word-running-caption	im	phụ đề chạy
+86	tight-two-line-caption	im	phụ đề hai dòng
+87	neon-logo-endcard	dien-2@bd:1 sang-1@bd+18:1:-2	neon loé, vệt sáng quét ở khung 18
+88	shard-assemble-logo	don-1@cham+8:1 cham-nang-1@cham+8:1:-3 sang-1@cham+8:1:-2	mảnh ghép thành logo
+89	gold-shard-logo-reveal	don-1@cham+7:1 cham-nang-1@cham+7:2:-2 sang-2@cham+7:1	mảnh vàng ghép trên trời
+# chuyển cảnh: mốc noi = khung cảnh mới thay cảnh cũ (nhip.ts: doi)
+c1	canh/mirror-edge-whip-pan	quat-1@noi:1	quất máy
+c2	canh/zoom-radial-blur-cut	quat-2@noi:1	lao xuyên
+c3	canh/spin-vortex-blur-cut	quat-1@noi:1 don-2@noi:2:-3	xoáy tròn
+c4	canh/overexposure-flash-decay	sang-3@noi:1:-3 luot-2@noi:2:-2	loé cháy sáng
+c5	canh/film-burn-light-leak	luot-2@noi:1	sáng rò, êm
+c6	canh/defocus-bloom-with-violet-shadows	luot-2@noi:1:-1	mất nét, loà
+c7	canh/vertical-streak-curtain-wipe	quat-3@noi:1	rèm quét xuống
+c8	canh/paper-sheet-flips-over-printed-next-scene	giay-1@noi:1	giấy lật
+# ngoài 89 kiểu: nhóm ck/ và các cú của máy quay
+x1	ck/gold-pill	bat@bd+11:1	chấm tròn bơm lên rồi bung thành viên ở khung 8 của component
+x2	ck/*	luot@nhanh:1:-2 cham-mem-2@cham:2:-3	mặc định cho 36 kiểu ck/
+x3	may/xen	luot@noi:2:-3	cắt xen: gió nằm giữa chỗ cắt
+x4	may/phong	luot-3@noi:2:-6	máy phóng cứng vào mặt

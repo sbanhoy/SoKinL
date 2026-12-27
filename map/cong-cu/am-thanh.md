@@ -1,6 +1,6 @@
 ---
 loai: cong-cu
-cap_nhat: 2026-11-26
+cap_nhat: 2026-12-27
 nguon: kiểm Mac 25/11 ($WS/music-lib, ~/.sokinl, engine F1 cũ), CLAUDE.md (PC) mục chuẩn sản xuất, kế hoạch v3 mục 3 và 7.2
 chu_so_huu: chi-huy
 ---
@@ -23,6 +23,11 @@ Tất cả chạy local, không tốn phí.
 - Thư viện: `$WS/music-lib/` (`moods/`, `manifest.json`, `MUSIC-LICENSE.md`, `gen-moods.py`).
 - Hiện có 5 bản, tất cả synth CC0 tự sinh bằng thuật toán: comic-hype, explainer-ambient, farm-acoustic, sales-south-96, tech-hype.
 - Ít bản, cần thêm nhạc có license rõ. Nhạc/ảnh/font phải rõ license (luật chung).
+
+## Tiếng động (SFX) cho hiệu ứng chữ
+- **ĐÃ ĐÓNG (anh Long chốt 27/12/2026): «Bỏ tiếng động. Video chỉ giữ giọng nói».** Không gắn tiếng động vào video, không làm thêm mẫu. Chỉ mở lại khi anh bảo. Mã và kho tiếng còn ở `skills/tieng-dong/` để tra.
+- TẠM DỪNG (27/12/2026), chờ anh Long mở lại: Melissa có bộ đôi hiệu ứng + tiếng dùng lại giữa các video, xem đầu `skills/tieng-dong/SKILL.md`. Chưa ghép vào video nào.
+- Lý do: anh chê cả tiếng gắn từng chữ («không premium 1 chút nào») lẫn tiếng dâng dài («tào lao»); Claude không nghe được tiếng nên không tự chấm được.
 
 ## Chuẩn âm lượng
 - Chuẩn nội bộ: −14 LUFS, true peak ≤ −1,5 dBTP.

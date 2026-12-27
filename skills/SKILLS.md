@@ -5,7 +5,7 @@ Nguồn duy nhất: `skills/<thư-mục>/SKILL.md` trong repo. Claude (chỉ huy
 Cài skill mới: thả thư mục vào `skills/` rồi chạy `bash tools/skill-sync.sh`. Luật: `map/cong-cu/kho-skill.md`.
 Không có trong kho (cố ý): tầng đóng băng `sokinl-motion-*` (§9).
 
-Tổng: 81 skill.
+Tổng: 82 skill.
 
 | skill | mô tả (1 dòng) | ai dùng | đường |
 |---|---|---|---|
@@ -82,6 +82,7 @@ Tổng: 81 skill.
 | `systematic-debugging` | Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes | cả 4 | `skills/systematic-debugging/SKILL.md` |
 | `test-driven-development` | Use when implementing any feature or bugfix, before writing implementation code | cả 4 | `skills/test-driven-development/SKILL.md` |
 | `threejs-webgl` | Comprehensive skill for Three.js 3D web development. Use this skill when building interactive 3D scenes, WebGL/WebGPU applications, product configura… | cả 4 | `skills/threejs-webgl/SKILL.md` |
+| `tieng-dong` | ĐÃ ĐÓNG 27/12/2026, không dùng. Anh Long bỏ tiếng động, video chỉ giữ giọng nói. Chỉ đọc khi anh bảo làm lại tiếng động (SFX). | cả 4 | `skills/tieng-dong/SKILL.md` |
 | `ui-demo` | Record polished UI demo videos using Playwright. Use when the user asks to create a demo, walkthrough, screen recording, or tutorial video of a web a… | cả 4 | `skills/ui-demo/SKILL.md` |
 | `using-git-worktrees` | Use when starting feature work that needs isolation from current workspace or before executing implementation plans - ensures an isolated workspace e… | cả 4 | `skills/using-git-worktrees/SKILL.md` |
 | `using-superpowers` | Use when starting any conversation - establishes how to find and use skills, requiring skill invocation before ANY response including clarifying ques… | cả 4 | `skills/using-superpowers/SKILL.md` |

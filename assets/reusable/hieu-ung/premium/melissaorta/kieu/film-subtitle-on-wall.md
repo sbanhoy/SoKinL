@@ -4,6 +4,10 @@ Phụ đề phim vàng nghiêng, dốc theo phối cảnh phòng, nối từng t
 
 **Họ:** Dán vào kiến trúc · **Điểm:** 3/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**Im, cố ý** · vì sao: phụ đề chạy theo lời. Anh Long duyệt 28/12/2026.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Khung ngang trên nền đen. Sans nghiêng 400-500, #ffdf00, chữ hoa 43 px ở đầu dòng và 33 px ở cuối, dốc lên 3.8 độ, bóng 2px 2px 5px đen 0.35. Mỗi từ mờ tại chỗ 2-4 khung, quét trái sang phải, đúng mốc tiếng nói. Hết câu cả dòng mờ 4 khung rồi vào câu mới ngay khung sau.

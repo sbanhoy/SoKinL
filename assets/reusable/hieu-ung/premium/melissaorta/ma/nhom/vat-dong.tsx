@@ -87,7 +87,7 @@ const dungThe = (cau: Cum[][], vung: boolean): Nhom => {
     return ngang(d.flatMap((x) => (vung ? [x.s] : tuTrong(x.s)).map((t) => { const den = x.loai === "khoa" || (!coKhoa && i === c); return chu(t, "popDam", co, vaoLac, { ton: den ? { mau: "#000000" } : "trang", vien: 0.016 * co, lop: den ? 1 : 5 }); })), 0.13 * co);
   });
   const rong = Math.max(...hang.map(beNgangNhom));
-  return doc(hang.map((n, i): HangXep => ({ n, lui: vung ? 0.12 * i * (rong - beNgangNhom(n)) : (rong - beNgangNhom(n)) / 2, khe: vung ? 0 : 3, de: vung ? (i === 2 ? 58 : 34) : 14, cat: vung ? 6 : 14 })));
+  return doc(hang.map((n, i): HangXep => ({ n, lui: vung ? 0.12 * i * (rong - beNgangNhom(n)) : (rong - beNgangNhom(n)) / 2, khe: vung ? 0 : 3, de: vung ? (i === 2 ? 58 : 34) : 14, cat: vung ? 6 : 14, cacLui: vung ? [] : undefined })));
 };
 const VAO_KHOET: Vao = { ...VAO.hien, tuDo: (k) => { const n = 28 * Math.pow(kep(1 - k / 7), 1.6); return { nhoeX: n, nhoeY: n, duc: kep((k + 1) / 7) }; } };
 

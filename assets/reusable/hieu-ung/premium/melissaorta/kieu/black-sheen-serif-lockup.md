@@ -4,6 +4,10 @@ Serif nghiêng rất đậm màu đen có hai vệt ánh xám cố định, từ
 
 **Họ:** Kim loại, ruột chữ · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**B Gió sáng êm (Soft Whoosh)** · kêu: dòng chính bay lên · vì sao: serif đen bóng. Mốc máy: `B@nhanh:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Serif 900 nghiêng, thân 218 px, rộng 668 px, giãn -0,04em; từ nhỏ cỡ 0,49, hở đỉnh u 10 px. Gradient ngang: #636363 3%, #434345 8%, #101010 45%, #7A7A7C 56%, #A0A0A0 61%, #030303 65-100%. Vào: scale 0,70 và translateY 200; 6 khung đi chậm, 4 khung bật lên 1, 3 khung dừng êm. Ra theo quất máy: xuống 100 px, nhoè dọc 30 px, mờ 4 khung.

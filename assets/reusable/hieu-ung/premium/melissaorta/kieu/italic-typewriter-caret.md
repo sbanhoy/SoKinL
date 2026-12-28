@@ -4,6 +4,10 @@ Gõ serif nghiêng mép nhám, canh giữa nên dòng nở hai bên, có con tr�
 
 **Họ:** Chuyển động riêng · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**L Phím gõ (Keyboard Click)** · kêu: từng phím, thưa dần · vì sao: gõ máy. Mốc máy: `L@moi:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Cao hoa 85 px, letter-spacing -0.05em, 1 ký tự mỗi khung (33 ms), không mờ dần. Con trỏ 6x116 px đứng thẳng, sáng 7 khung, tắt 7 khung, sáng 7 khung. Mép nhám bằng displacement 2-3 px. Bám ngực người. Ra mờ 2 khung, con trỏ mất trước 1 khung.

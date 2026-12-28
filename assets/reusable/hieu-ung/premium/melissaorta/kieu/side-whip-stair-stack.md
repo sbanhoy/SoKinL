@@ -6,6 +6,10 @@ Khối quét ngang từ trái vào thành vệt nhoè. Hai biến thể: phanh �
 
 **Họ:** Khối chữ sau đầu · **Điểm:** 4/5 · **Đã dựng nhại:** mốc 008 khớp 85/100
 
+## Tiếng
+
+**D Quất máy (Whip Whoosh)** · kêu: khung quét ngang nhanh nhất · vì sao: quét ngang 354 px. Mốc máy: `D@nhanh:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức đã thử (mốc 008)
 
 Poppins Bold letter-spacing -0.03em, bề ngang mực ép: million 322, recreational 710, trail 225 px. $ và 1: Montserrat 800 cỡ 190; số 0: Jost 800 cỡ 193 ép ngang 102 px. Đích x/chân (hộp 1080x520, gốc 0,560): $ 313, 1 421, 0 508 chân 248; a 618 chân 160 trắng đục 0,72; million 568 chân 247; recreational 212 chân 319; trail 650 chân 395. Lớp: từ sau đè từ trước, sau người. Khung đầu (30fps từ t=2,2s): $10+a+million 1; recreational 10,2; trail 18,15. Độ lệch ngang chung f(k): 0:-150, 1:-71, 2:-19, 3:14, 4:40, 5:59, 6:74, 8:92, 10:99, 13:94, 16:76, 19:51, 22:23, 25:-2, 28:-22, 31:-35, 37:-42, 43:-31, 49:-15, 55:-4, 62:0. Nhoè ngang stdDev=0,3*vận tốc, tối thiểu 1,4; mờ 0,8 lên 1 trong 2 khung. Bóng 0 0 9px rgba(40,50,60,.26). Bạc: gradient ngang #d4d3d5 0, #c4c3c5 26%, #b8b7ba 43%, #f0eff1 45,5%, #f6f6f6 53%, #bdbcbf 58%, #b0aeb1 61-95%, #8d8b8e 96,3%, #fff 97,8%, #d5d4d6 99,4%; vệt tối nhỏ ở chấm i.

@@ -4,6 +4,10 @@ Bảng kính tối viền vàng cắm que xuống điểm đất, co theo máy b
 
 **Họ:** Phụ kiện và thẻ · **Điểm:** 3/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**M Chạm kính (Glass Clink)** · kêu: bảng kính ghim xuống · vì sao: ghim bản đồ. Mốc máy: `M@cham:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Bảng 598x222 px, bo 32, viền 5 px #F6DF5A, nền rgba(62,82,87,.6) kèm backdrop blur 6-8 px; que 5x320 px; chấm 22 px; chữ giống DM Sans 600 cao hoa 42 px. Vào 10 khung: mờ từ giữa ra hai đầu, blur ngang 26->0. Vị trí theo track, scale 1->0,62 quanh chấm trong 18 khung khi máy lùi. Ra 9 khung: chữ khép từ hai đầu vào giữa, khung theo sau 3-4 khung.

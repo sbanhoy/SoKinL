@@ -4,6 +4,10 @@ Hai từ neon bong bóng hồng và xanh kẹp một cụm chữ trắng ba cỡ
 
 **Họ:** Neon, quầng, viết tay · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**G Tia điện nhỏ + H Bật tròn (Electric Zap + UI Pop)** · kêu: điện khi neon sáng; bật ở từ bong bóng · vì sao: neon vui. Mốc máy: `G@mo+4:1 H@dot3+7:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Neon: viền 17 px, lòng opacity 0.3, quầng 22 px, rộng 580-602 px, cao 158-177 px, #EE3BC4 và #35FF2B. Giữa: serif nghiêng cao hoa 152 thò trái 175 px, sans 600 cao x 46, nghiêng 700 cao hoa 83. Neon vào từng ký tự translateY 155 về 0, 380 ms, lệch 50 ms, nhoè 20 về 0. Chữ trắng theo từ 200 px, 400 ms. Khối neo vào tường, co 0.68 theo máy. Ra mờ kèm nhoè 230-600 ms, từ trên xuống.

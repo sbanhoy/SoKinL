@@ -46,7 +46,7 @@ const tungTu = (s: string, v: TenVai, co: number, vao: Vao, them: Partial<Mieng>
 const nac = (tu: number, den: number, n = 8) => (den <= tu ? [tu] : Array.from({ length: n + 1 }, (_, i) => tu + ((den - tu) * i) / n));
 /** Dòng nhỏ đứng cạnh một dòng nhỏ khác: xếp thẳng hàng, không dời ngang, kẻo hai dòng nằm so le rồi đọc ngược thứ tự. */
 const nhoLien = (cau: Cum[][], i: number) => [cau[i - 1], cau[i + 1]].some((d) => d !== undefined && !co_(d, "khoa"));
-const dongNho = (n: Nhom, cau: Cum[][], i: number, nho: number, lui: number, cacLui: number[]): HangXep => (nhoLien(cau, i) ? { n, khe: 9, buoc: 1.02 * nho, lui: Math.max(0, lui) } : { n, khe: 9, buoc: 0.65 * nho, lui, nguong: 0, cacLui });
+const dongNho = (n: Nhom, cau: Cum[][], i: number, nho: number, lui: number, cacLui: number[]): HangXep => (nhoLien(cau, i) ? { n, khe: 9, buoc: 1.02 * nho, lui: Math.max(0, lui), cacLui: [] } : { n, khe: 9, buoc: 0.65 * nho, lui, nguong: 0, cacLui });
 const mepRong = (cac: Nhom[]) => Math.max(1, ...cac.map(beNgangNhom));
 /** Nháy tắt ngược khi ra: tắt, bật, tắt, bật rồi mất, mỗi nhịp một khung. */
 const RA_NHAY: RaRieng = (g) => (g >= 4 ? null : { duc: Math.floor(g + 1e-6) % 2 });
@@ -101,7 +101,7 @@ const pastel = (p: Pastel): KieuMo["dung"] => (tho) => {
   const veNho = (c: Cum) => (c.loai === "mem" ? chu(chuTay(c.s), "allura", 2 * nho, TU_PHAI, { lop: 10 }) : tungTu(c.s, p.nho, nho, TU_PHAI, { lop: 10 }));
   return doc(cau.map((d, i): HangXep => {
     const n = tron(d, (c) => (c.loai === "khoa" ? veTo(c, i) : veNho(c)), 0.24 * nho);
-    if (co_(d, "khoa")) return { n, khe: 10, de: 8, lui: 0 };
+    if (co_(d, "khoa")) return { n, khe: 10, de: 8, lui: 0, cacLui: [] };
     const du = rongTo - beNgangNhom(n);
     const [a, b] = p.can === "giua" ? [du / 2 - 60, du / 2 + 60] : [12, Math.max(12, du - 12)];
     const dau = p.can === "giua" ? du / 2 : p.can === "phai" && i < thuTu.indexOf(0) ? du : 12;

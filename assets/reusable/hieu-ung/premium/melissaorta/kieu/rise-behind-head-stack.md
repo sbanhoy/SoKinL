@@ -4,6 +4,10 @@ Từng từ sans rất đậm trồi lên từ sau đầu người, khoá thành
 
 **Họ:** Khối chữ sau đầu · **Điểm:** 5/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**A Gió sáng, bật gấp (Bright Whoosh)** · kêu: khối trồi sau đầu · vì sao: một cú trồi, một tiếng. Mốc máy: `A@nhanh:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Poppins hoặc Montserrat 800-900, đen trắng xen dòng, khoảng cách chân dòng 0.54-0.72 lần cỡ chữ, letter-spacing -0.03 đến -0.05em. Mỗi từ translateY 125-260 px về 0 (số khổng lồ 460 px) trong 8-15 khung ở 30 fps, bước sau bằng 0.5-0.85 bước trước. Opacity 0.15 lên 1 trong 6-8 khung. Nhoè dọc 15-40 px về 0 sau 3-6 khung. Trễ theo lời 33-200 ms. Biến thể vượt đích: bay quá 45-55 px rồi hạ về trong khoảng 12 khung (085, câu dài ở 130). Lớp người tách nền nằm trên. Bóng 3-5 px, nhoè 4-8, đậm 0.35-0.45; số khổng lồ dùng bóng gần cứng 8,8 nhoè 2.

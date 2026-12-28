@@ -4,6 +4,10 @@ Sans hẹp HOA dán hoặc đứng trên mặt kiến trúc (mái, gờ mái, ha
 
 **Họ:** Dán vào kiến trúc · **Điểm:** 5/5 · **Đã dựng nhại:** mốc 101 khớp 86/100
 
+## Tiếng
+
+**B Gió sáng êm (Soft Whoosh)** · kêu: chữ cuối đứng lên · vì sao: chữ đứng trên mái. Mốc máy: `B@cuoi-3:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức đã thử (mốc 101)
 
 Toạ độ trong khung cắt 720x800 (gốc y=200) tại +800 ms, cỡ font gốc 200 px, gốc toạ độ ở chân chữ đầu. 1,800: Inter Tight 700 matrix(1.017,-.103,.073,1.203,90,523.3). SQFT: Inter Tight 700 matrix(.821,-.110,.040,.925,216.5,653.3). UNDER: Oswald 400 matrix(.537,-.044,.024,.602,349.9,333.4), lớp trên cùng. Trắng #fff, drop-shadow 3px 5px 4px đen 0,32 (UNDER 0,40). Khối số: opacity=(t-248)/300. UNDER mỗi ký tự scaleX=cos(g+p)/cos(p), g=133*(1-cos(2pi(t-119)/610))/2 độ, p=[-14,-10,-6,-3,0] độ; mặt trước trắng, opacity (t-100)/270; mặt sau #b4b7b6, opacity nhân 0,1+0,6*min(1,|cos|/0,68). Bám cảnh (tỉ lệ so với +800): 0,915 ở +333; 0,936 ở +433; 0,953 ở +533; 0,963 ở +600; 1 ở +800; 1,044 ở +1000; 1,10 ở +1200; 1,18 ở +1333; 1,24 ở +1367. Ra: 11 lát tỉ lệ rộng 6,2% quanh (640,710). Mái nhà: cắt đa giác từ khung gốc đè lên trên.

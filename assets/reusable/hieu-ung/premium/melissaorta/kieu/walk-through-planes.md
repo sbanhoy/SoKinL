@@ -4,6 +4,10 @@ Tên treo trước cửa, địa chỉ nằm trên lối đi, tên người nằ
 
 **Họ:** Dán vào kiến trúc · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**D Quất máy (Whip Whoosh)** · kêu: mỗi lần máy xuyên một lớp, tối đa hai · vì sao: đi xuyên các lớp chữ. Mốc máy: `D@ra:1 D@tan-4:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Track camera, ba mặt phẳng: mặt đứng rotateY khoảng 20 độ (grotesk 350 dài 562->768 px trong 1 giây, dòng 700 lệch phải 31%), mặt đất chân dốc 21-25 độ (700, bước dòng ép sát), mặt thềm serif nghiêng cao 0,19 lần dòng to. Màu difference, cạnh dày 4-10 px xuống phải tối hơn 50%. Mỗi từ mờ 0->1 trong 9-14 khung đúng lúc đọc, không bay. Giữ khoảng 35%/giây do bước chân. Ra mờ chung 14 khung khi đã tràn khung.

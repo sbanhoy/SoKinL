@@ -25,8 +25,7 @@ Tất cả chạy local, không tốn phí.
 - Ít bản, cần thêm nhạc có license rõ. Nhạc/ảnh/font phải rõ license (luật chung).
 
 ## Tiếng động (SFX) cho hiệu ứng chữ
-- **ĐÃ ĐÓNG (anh Long chốt 27/12/2026): «Bỏ tiếng động. Video chỉ giữ giọng nói».** Không gắn tiếng động vào video, không làm thêm mẫu. Chỉ mở lại khi anh bảo. Mã và kho tiếng còn ở `skills/tieng-dong/` để tra.
-- TẠM DỪNG (27/12/2026), chờ anh Long mở lại: Melissa có bộ đôi hiệu ứng + tiếng dùng lại giữa các video, xem đầu `skills/tieng-dong/SKILL.md`. Chưa ghép vào video nào.
+- **ĐANG DÙNG (anh Long duyệt cả bảng 28/12/2026):** mỗi bộ trong 89 bộ chữ Melissa có tiếng riêng, `assets/reusable/hieu-ung/premium/melissaorta/tieng/README.md`. Chuyển cảnh và cú máy chưa duyệt tiếng. Bộ tiếng cũ (`skills/tieng-dong/kho/`, `dat-tieng.py`) anh đã chê, không dùng.
 - Lý do: anh chê cả tiếng gắn từng chữ («không premium 1 chút nào») lẫn tiếng dâng dài («tào lao»); Claude không nghe được tiếng nên không tự chấm được.
 
 ## Chuẩn âm lượng

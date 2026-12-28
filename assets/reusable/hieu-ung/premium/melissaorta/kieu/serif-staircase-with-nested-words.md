@@ -4,6 +4,10 @@ Cách khoá khối: 1-2 từ to, các từ tí hon cắm vào khe chữ (sau ch�
 
 **Họ:** Khoá hai, ba dòng · **Điểm:** 5/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**C Hơi thở (Breath Whoosh)** · kêu: từ to hiện · vì sao: ba dáng serif so le. Mốc máy: `C@hien+2:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Từ nhỏ cỡ 0,17-0,5 từ to. Vị trí đo được: giữa chấm i và đỉnh g, chân ngang đỉnh chữ x, hở 5 px; dưới góc trái, đỉnh chữ x cách chân từ to 13 px, thụt 5-14 px; kẹp trên và dưới, hở 6-7 px; cắm mép trái dòng hai ngang đỉnh chữ hoa. Hai từ to: khoảng chân 1,08 lần cao chữ hoa (line-height ~0,72), dòng hai thụt 20 px. Từ nhỏ hiện theo lời, trượt từ phải 20-60 px.

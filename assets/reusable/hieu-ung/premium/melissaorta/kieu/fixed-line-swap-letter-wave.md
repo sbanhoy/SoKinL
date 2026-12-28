@@ -4,6 +4,10 @@ Dòng trên đứng yên, dòng dưới đổi lựa chọn bằng sóng ký t�
 
 **Họ:** Chuyển động riêng · **Điểm:** 5/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**O Tích đếm (UI Tick)** · kêu: mỗi lần đổi lựa chọn · vì sao: đổi chữ tại chỗ. Mốc máy: `O@dot2+5:1 O@dot3+5:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Dòng 1 grotesk nghiêng 12 độ, 700, trắng #EDEDEF, cao hoa 93 px. Dòng 2 serif nghiêng vàng #FBF52A, cao hoa 86 px, chân cách chân 72 px, đè lên dòng 1 khoảng 16 px. Ký tự translateY 54 px về 0, opacity 0 lên 1 trong 16-18 khung ease-out-expo, trễ 1 khung mỗi ký tự. Dòng cũ bay -50 px, mờ 0.8/0.5/0.2/0.07, nhoè dọc 10-15 px, bắt đầu sau dòng mới 1-2 khung. Khoá màn hình.

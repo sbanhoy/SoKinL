@@ -4,6 +4,10 @@ Một dòng serif nghiêng, từng từ rơi nhẹ vào rồi rơi ra cùng chi�
 
 **Họ:** Chuyển động riêng · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**C Hơi thở (Breath Whoosh)** · kêu: dòng đầu · vì sao: rơi nhẹ, tinh. Mốc máy: `C@mo+2:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Cao hoa 70 px, trắng, rộng khoảng 60% khung. Vào translateY -155 px về 0 trong 20 khung ease-out-expo, mờ 0 lên 1 trong 11 khung, trễ 3 khung mỗi từ. Giữ khoảng 20 khung. Ra translateY +125 px trong 9 khung ease-in, mờ 6 khung cuối, trễ 2 khung mỗi từ. Không xoay, hầu như không nhoè.

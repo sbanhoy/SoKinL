@@ -4,6 +4,10 @@ Lưới 3x3 ảnh nhà tách ra từ hàng giữa, mỗi cột một màu quần
 
 **Họ:** Phụ kiện và thẻ · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**A Gió sáng, bật gấp + J Lấp lánh (Bright Whoosh + Shimmer)** · kêu: gió sáng ngay trước ba cột; lấp lánh khi cột chính sáng · vì sao: bảng giá ba cột. Mốc máy: `A@bd-2:1 J@bd+22:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Thẻ 280x263 px bo 21, cột cách 306 px, hàng cách 347 px. Quầng blur 45 px, multiply, #6EF0DE / #F2D66A / #F79C7C. Hàng giữa mờ vào 7 khung. Hai hàng kia từ sau hàng giữa đi ra ±347 px easeOutExpo 24 khung kèm nhoè dọc. Hàng tiêu đề (cao hoa 38-40 px) scale 0.55 lên 1 cùng nhịp. Ra mờ 12 khung.

@@ -4,6 +4,10 @@
 
 **Họ:** Đảo màu nền · **Điểm:** 5/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**A Gió sáng, bật gấp (Bright Whoosh)** · kêu: từ khổng lồ trồi · vì sao: một từ một tiếng. Mốc máy: `A@cham-1:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Ba lớp: cảnh, chữ #FFFFFF mix-blend-mode difference, người tách nền. Bản serif: nghiêng 500, cao x 230 px, rộng 913, chân y 820; opacity 0 lên 1 trong 200 ms, translateY -37 về 0 trong 270 ms ease-out, giữ 600 ms, tắt cứng 1 khung. Bản sans: 700, cao hoa 120 px, giãn -0.07em; translateY 220, vượt lên -45 (200 ms), xuống +23 (200 ms), về 0 (170 ms); nhoè dọc tối đa 45 px. Đĩa trắng 200 px chứa số 87 px, scale 0.2 lên 1 trong 330 ms, trễ 130 ms, viền tách màu 2-3 px.

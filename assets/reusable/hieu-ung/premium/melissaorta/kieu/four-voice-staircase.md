@@ -4,6 +4,10 @@ Một họ sans chia bốn giọng (mảnh, đậm, nghiêng mảnh, nghiêng đ
 
 **Họ:** Khoá hai, ba dòng · **Điểm:** 5/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**C Hơi thở (Breath Whoosh)** · kêu: chỉ từ cuối · vì sao: bốn giọng hiện tại chỗ. Mốc máy: `C@hien+1:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Từ chính 800 cao x 74-97 px, từ phụ 300 cao x 52-66 px (0.56-0.89), nghiêng 12 độ. Bậc xuống 17-85 px (bản 3 dòng: 115 rồi 75 px), chờm 7-20 px. Từ khoá chuyển sắc #FBFF27 sang #EE7A2C hoặc #FF1F40 sang #F9ABDD, vệt màu trôi 300-400 ms. Bản êm: chỉ opacity 200-300 ms tại chỗ, lệch 133-200 ms; ra theo thứ tự vào, mỗi từ 230 ms, lệch 33-100 ms. Bản mạnh: xuất phát thấp 500 px opacity 0.45, chờ 100 ms, cubic-bezier(0.7,0,0.1,1) 600 ms, nhoè dọc 90 px, lệch 67-170 ms; dòng cuối serif nghiêng vàng quầng 45 px, bật tại chỗ. Ra cắt cứng.

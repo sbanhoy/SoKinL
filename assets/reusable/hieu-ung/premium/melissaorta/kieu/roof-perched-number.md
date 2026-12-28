@@ -4,6 +4,10 @@ Con số lớn đứng sau mái nhà, mái che chân chữ, xuất hiện đúng
 
 **Họ:** Dán vào kiến trúc · **Điểm:** 5/5 · **Đã dựng nhại:** mốc 065 khớp 76/100
 
+## Tiếng
+
+**E Đập trầm điện ảnh (Cinematic Impact)** · kêu: số 3D đặt xuống sau mái · vì sao: vật nặng đặt xuống. Mốc máy: `E@cham+4:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức đã thử (mốc 065)
 
 three.js, máy quay f=1400 px (fov dọc 68,9 độ), 1 đơn vị = 100 px ở z=-14. ExtrudeGeometry không vát. Dãy số Barlow Bold cỡ 2,18, sâu 0,38, giãn 0,03em, scaleX 0,84, đặt (-5,10; 4,77; -14,70), rotateY -8,9 độ. WHY Montserrat ExtraBold cỡ 1,06 tại (-3,56; -1,50; -13,9), SPEND cỡ 1,04 tại (-3,73; -2,34; -13,0), rotateY +19 độ, giãn -0,04 đến -0,07em. MIAMI cỡ 1,61 tại (0,60; -2,65; -15,1), in cỡ 1,17 tại (1,56; -1,37; -14), rotateY -28,6 độ, sâu 0,2. Màu theo pháp tuyến: mặt đá xám 0,85 (đất 0,98) vân nhiễu 5 tầng, mặt úp xuống 0,27, mặt bên 0,93, mặt ngửa 1. Lật: góc = 180*(1-smooth((t-(560-32i-180))/360)), smooth(u)=(1-cos(pi u))/2, i từ 0 ở $. Máy lùi: camera z -3,1 (+467), -2,4 (+533), -2,1 (+600), -1,8 (+800), 0 (+1790), +0,7 (+2100). MIAMI: y = 2,2*(1-u^3), u=(t-800-trễ)/130, trễ [20,8,0,20,28] ms, mờ vào 42 ms, nhoè cửa trập 18 ms. in: đục 0,12 tới 0,92 trong 190 ms từ +775, ba kênh màu lệch ngang 13 px về 0. Bụi: 26 chấm mờ bán kính 40-90 px, đục 0,22. Ra: nhoè tỉ lệ 0,62 tới 1 quanh (545,690), 60 lát, đục 0,72; chữ dưới đất 0,5. Mái che: chỉ vẽ dãy số trong đa giác bầu trời.

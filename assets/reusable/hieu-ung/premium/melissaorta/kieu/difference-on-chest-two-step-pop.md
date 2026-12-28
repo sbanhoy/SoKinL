@@ -4,6 +4,10 @@ Chữ trắng trừ nền đè lên ngực người (da hoá xanh lơ, tóc hoá
 
 **Họ:** Đảo màu nền · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**H Bật tròn (UI Pop)** · kêu: nhịp phóng thứ hai · vì sao: phóng hai nhịp. Mốc máy: `H@cham:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Chữ trắng difference trên toàn video, không mặt nạ người. Serif nghiêng 900 thân 172 px rộng 454 px, hoặc Poppins 600 cao chữ x 88 px rộng 448 px. Nhịp 1: vào từ phải 25-50 px hoặc từ dưới 110 px trong 4-6 khung, cỡ ~0,75. Nhịp 2: scale 0,75-0,76 lên 1 trong 4 khung, bắt đầu ngay (071) hoặc sau ~270 ms (076). Từ phụ trắng thường cỡ 0,55-0,77 ngồi trên. Biến thể chữ hoa nghiêng: hiện từng ký tự lệch 20 ms. Riêng 071 thêm quầng sáng nền mềm bán kính ~200 px bật và tắt cùng chữ.

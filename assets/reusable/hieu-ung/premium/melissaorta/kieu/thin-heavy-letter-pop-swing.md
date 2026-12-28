@@ -4,6 +4,10 @@ Mỗi hàng một từ đậm cạnh một từ mảnh, vàng chanh hàng giữa
 
 **Họ:** Khối chữ sau đầu · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**H Bật tròn (UI Pop)** · kêu: chữ cái đầu và chữ cái chốt · vì sao: từng chữ cái nhảy, kêu hết thì rối. Mốc máy: `H@dau:1 H@cuoi:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Grotesk 250/400/800, trắng và #f5f21c, cao chữ hoa 88 px, từ mảnh 0,72 đến 0,8. Ký tự scale 0,2 đến 1, xoay 30 đến 60 độ về 0 trong 3 đến 5 khung, lệch 33 đến 100 ms. they khép khoảng chữ từ rộng về khít, bề ngang 373 về 172 px. Khối xoay 0, -8, -3, 0 độ, co 1,28 về 1. Ra mờ 200 ms.

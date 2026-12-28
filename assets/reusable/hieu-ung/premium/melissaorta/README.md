@@ -4,6 +4,7 @@
 
 - **Điểm:** mức đẹp và đáng dựng trước, 1 đến 5. «thử 84» = **một mốc** của kiểu đã dựng nhại cạnh bản gốc, khớp 84/100; phần chưa thử ghi trong file.
 - **Trạng thái:** 89 kiểu đã có mã Remotion bản tiếng Việt (9 kiểu mới một phần) (cột Điểm ghi **mã**): cách dùng ở `ma/README.md`. Anh Long duyệt 25/12 («Ưng hết, không bỏ cái nào») 20 kiểu trong hai cuộn `mau-8-kieu.v2` và `mau-them-12.v2`; 21 kiểu viết theo nhóm (cuộn `mau-dot1-21`) chờ anh xem. Gọi bằng `<ChuMo kieu=...>`, không phải `<ChuKieu>`; trong phiếu ghi `mo/<tên>` để khỏi lẫn với 34 kiểu ở `../DANH-MUC-KIEU-CHU.md`.
+- **Tiếng động:** mỗi bộ đã có tiếng riêng, anh Long duyệt cả bảng 28/12/2026: `tieng/README.md`.
 - **Tiếng Việt:** Poppins đã Việt hoá (`assets/reusable/fonts/poppins-vn/`), các font khác đủ dấu sẵn.
 - **Video minimal:** `UU-TIEN.md` thắng, bỏ nảy, rung, chớp, viền. Kiểu bỏ đi mấy thứ đó mà mất ý chính thì không dùng: `spread-over-heavy-pendulum`, `pendulum-tilt-word`, `brick-block-spring`, `thin-heavy-letter-pop-swing`, `neon-sign-flicker`.
 

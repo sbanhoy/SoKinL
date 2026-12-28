@@ -4,6 +4,10 @@ Bốn dòng dán lên tường, dòng 1 và 4 trừ nền, dòng 2 và 3 trắng
 
 **Họ:** Đảo màu nền · **Điểm:** 5/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**I Công tắc đèn (Light Switch Click)** · kêu: khung đèn bật, chữ lật màu · vì sao: bật công tắc đèn. Mốc máy: `I@tin:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Poppins 800/250/700/600, mỗi dòng ép rộng 300-347 px (cao chữ hoa 72/55/82/47 px). Dòng 1 và 4 trắng difference; dòng 2, 3 trắng thường có bóng 3px 4px 6px đậm 30%. Phối cảnh tường: dòng trên nghiêng 7 độ, dòng dưới 2 độ. Vào từ dưới 130-220 px, còn 0,84 mỗi khung, 13-15 khung; dòng 1 đi xa hơn nên vượt qua dòng 2; cụm dưới lệch 67 ms mỗi từ. Đèn bật trong 1-2 khung. Ra trượt lên 200 px, ease-in, từ trên xuống trong ~450 ms.

@@ -14,7 +14,7 @@ const GOC_TUONG = (phai: boolean): KieuMo => ({
       return { n: chu(loi(d), "popDam", 136, VAO.tuong), khe: 3, de: 18 };
     });
     const rong = Math.max(...hang.map((h) => beNgangNhom(h.n)));
-    return doc(phai ? hang.map((h) => ({ ...h, lui: rong - beNgangNhom(h.n) })) : hang);
+    return doc(phai ? hang.map((h) => ({ ...h, lui: rong - beNgangNhom(h.n), cacLui: [] })) : hang.map((h) => ({ ...h, cacLui: [] })));
   },
   nhip: (i) => i * 1.7, ra: "bay", raLech: (i) => i, bong: [4, 6, 3, 0.28],
 });

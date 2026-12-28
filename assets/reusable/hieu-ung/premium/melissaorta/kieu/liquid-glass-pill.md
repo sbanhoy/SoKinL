@@ -6,6 +6,10 @@ Câu kêu gọi trắng nằm trong viên kính lỏng nở từ tâm, mép viê
 
 **Họ:** Phụ kiện và thẻ · **Điểm:** 5/5 · **Đã dựng nhại:** mốc 080 khớp 78/100
 
+## Tiếng
+
+**M Chạm kính (Glass Clink)** · kêu: viên kính nở xong · vì sao: kính lỏng. Mốc máy: `M@cham:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức đã thử (mốc 080)
 
 Viên bo tròn hết, tâm (534,5; 726,5), đứng 794x147 px, TRƯỚC người. Shader với e = khoảng cách tới mép, n = pháp tuyến ra ngoài, m = max(0, 1 - e/49): mẫu.x = x - n.x*52*m^1,8; mẫu.y = y + n.y*(20*min(1; 1,2m) + 58*|n.x|*m^2); R lấy tại x - c, B lấy tại x + c, c = 5*max(0, 1 - e/40) + 1 ở hai đầu tròn; mỗi kênh trung bình 4 mẫu ngang +-2,4 px. Đường cong màu: 25->0, 100->93, 170->178, 218->227; sát mép trả dần về màu gốc +8; hai đầu sáng thêm 0,08 trong 3 px mép. Chữ Lexend 470, 73,4 px, trắng, rộng 591 px, chân chữ dưới tâm 25,5 px, KHÔNG bị bẻ. Vào (T0 = +320 ms, r = (1-p)^1,9, p = (t-T0)/357 ms): nửa rộng 414 - 385r (cộng 30r cho mép mềm), cao 130 - 38r, mép mặt nạ mềm 75*sqrt(r) px, nhoè chữ 0,4 + 4,5r px. Cỡ chữ theo ms: 333:1,14; 433:1,09; 467:1,075; 500:1,055; 533:1,015; 567:0,982; 600:0,973; 633:0,966; 700:0,969; 767:0,985; 900:1. Viên sau khi nở: nửa rộng 414 (700), 411 (767), 399 (900), 397 (1000); cao 130, 132, 141, 145, rồi 148 (1370). Ra: 3-4 khung nhân sáng 1,12 / 1,62 / 1,9 / 2,2, cộng trắng 0 / 18 / 42 / 55, quầng nhoè 14 px chế độ lighter 0 / 0,35 / 0,5 / 0,6, rồi cắt cứng.

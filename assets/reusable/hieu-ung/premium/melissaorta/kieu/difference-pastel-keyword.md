@@ -4,6 +4,10 @@ Từ khoá to tô một màu nhạt phẳng rồi trừ vào nền (difference),
 
 **Họ:** Đảo màu nền · **Điểm:** 5/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**B Gió sáng êm (Soft Whoosh)** · kêu: từ pastel trồi · vì sao: màu nhạt, êm. Mốc máy: `B@hien+2:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Chữ tô phẳng, mix-blend-mode: difference đặt trên video (sau đầu thì đặt lớp người tách nền lên trên; trước ngực thì trừ cả lên người). Màu tô đo được: xanh dương #9AAFF8, mòng két #CFFCF6, vàng chanh #FBFEB8 hoặc #F0F3BE, lục #96FF9B. Nền sáng cho bản đậm của màu, nền tối cho bản sáng. Cỡ: cao chữ hoa 86-218 px, rộng 320-830 px, serif nghiêng hoặc đứng nét 500, hoặc Helvetica Oblique 600, giãn 0 đến -0,05em. 1-3 từ nhỏ trắng thường, cỡ 0,17-0,5, có bóng 2px 3px 4-6px đậm 30-45%. Vào chọn một: (a) translateY 195 về 0, hệ số còn 0,86 mỗi khung trong 22 khung, mờ 0,3 lên 1 trong 17 khung; (b) scale 0,58 lên 1 trong 12 khung, cubic-bezier(.35,0,.1,1), mờ 1 ngay; (c) nháy theo khung [1,0,1,0,1,0,1]; (d) translateX +55 về 0 trong 10 khung. Từ nhỏ translateX +20 đến +60 về 0 trong 8-15 khung. Ra: mờ 4 khung, nháy ngược, hoặc tắt trong 1 khung.

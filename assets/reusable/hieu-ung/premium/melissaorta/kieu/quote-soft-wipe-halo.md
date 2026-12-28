@@ -4,6 +4,10 @@ Trích dẫn nhỏ trên tường tối dần, sáng lên theo mép quét mềm,
 
 **Họ:** Neon, quầng, viết tay · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**Im, cố ý** · vì sao: trích dẫn sáng dần. Anh Long duyệt 28/12/2026.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Sans 400 cỡ khoảng 53 px (cao hoa 38), line-height 1.2, giãn -0.04em, canh giữa. Nền tối 45% trong 1300 ms. Mặt nạ mép mềm 130 px: dòng 1 400 ms, dòng 2 400 ms nối tiếp, nguồn nghiêng 870 ms chạy song song. Quầng 7 px 0.7 và 50 px lên 0.5 rồi về 0.2. Giữ khoảng 2.4 s, ra bằng cú lia nhoè 200 ms xoay -5 độ.

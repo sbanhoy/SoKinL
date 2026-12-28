@@ -4,6 +4,10 @@ Cảnh thật tối dần, logo vàng phát sáng ghép từ mảnh vỡ mọc t
 
 **Họ:** Kết video · **Điểm:** 3/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**K Hút ngược + E Đập trầm điện ảnh (Reverse Cymbal + Cinematic Impact)** · kêu: dồn tới khung mảnh ghép xong; đập trầm nhẹ · vì sao: mảnh ghép thành logo. Mốc máy: `K@cham+8:1 E@cham+8:1:-4`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Phủ đen 0 lên 0.58 trong 18 khung. Mặt nạ Voronoi 25-35 ô, mỗi ô nở 6 khung, tổng 10 khung, còn vết nứt 2-4 px trong 3 khung cuối. Vàng #FFF73A sang #FFB627, quầng 45 px. Dòng phụ chỉ viền 1.5 px xám.

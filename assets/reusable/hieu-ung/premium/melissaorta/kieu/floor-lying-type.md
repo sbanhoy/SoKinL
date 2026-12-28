@@ -4,6 +4,10 @@ Chữ nằm bẹp trên sàn hoặc mặt đất, xoay và co đúng theo máy.
 
 **Họ:** Dán vào kiến trúc · **Điểm:** 4/5 · **Đã dựng nhại:** mốc 066 khớp 84/100
 
+## Tiếng
+
+**O Tích đếm (UI Tick)** · kêu: chữ cái đầu và cuối nằm xuống · vì sao: từng chữ nằm xuống sàn. Mốc máy: `O@dau:1 O@cuoi:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức đã thử (mốc 066)
 
 Tường 2D sau mặt nạ người, Kumbh Sans: One of 600/88-92px chân y=704, Lehigh's 900/120.6 tracking -.014 màu rgba(8,5,7,.96) chân 789, MOST 900/153.7 tracking -.02 chân 907, trắng bóng 3px 5px 6px .28 (y theo khung 1920). Vào translateY 200 về 0, độ đục 0 lên 1 cùng đường cong, 930ms cubic-bezier(.11,.65,.32,.93), nhoè dọc .27 x vận tốc, trễ 150/351/351ms. Sàn: mỗi dòng một div riêng, rotateX(90deg), transform-origin ở chân chữ. NEIGHBORHOODS 900/120.3px tracking -.005 #060406, perspective 176.6px, tâm nhìn (546, chân chữ - 260). SOUGHT - AFTER 900/110.4 tracking .015-.045 trắng .86, perspective 152px, tâm nhìn cao hơn chân chữ 204px; chân hai dòng cách 113px. Vào theo ký tự i=0..12: trễ 410+13i ms, dài 230+17i ms, p=1-(1-u)^1.6, trượt trên mặt sàn -45*(1-p)^1.3 đơn vị về 0, độ đục p, nhoè 4 về 0. Cả khối sàn bám máy quay lùi: tỉ lệ 1.055 (+500), 1.02 (+1000), 1 (+1300), .948 (+2467), chân y 1114, 1087, 1081, 1023 (cộng 560 ra khung). Ra tường: -250px, 900ms cubic-bezier(.65,.02,.78,.34), bắt đầu One of 1650, MOST 1730, Lehigh's 1745.

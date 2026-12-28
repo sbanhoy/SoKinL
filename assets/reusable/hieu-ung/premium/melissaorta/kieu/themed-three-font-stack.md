@@ -4,6 +4,10 @@ Ba dòng ba font theo chủ đề, dòng cuối to nhất mang màu chủ đề.
 
 **Họ:** Khoá hai, ba dòng · **Điểm:** 3/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**A Gió sáng, bật gấp + J Lấp lánh (Bright Whoosh + Shimmer)** · kêu: gió lúc trồi; lấp lánh ở từ chốt · vì sao: chữ phù thuỷ, có chất phép. Mốc máy: `A@hien-1:1 J@cham:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Chân dòng cách đều 129 px; bề rộng 577, 660, 915 px; tỉ lệ 0.63, 0.72, 1. Sans trắng, chữ sáp chảy xen đen trắng, serif xoắn ốc tím #8A0A92. Từ trồi 185 px trong 9 khung, nhoè dọc 40 px. Ra trôi lên 55 px, mờ 9 khung, che bằng loé sáng.

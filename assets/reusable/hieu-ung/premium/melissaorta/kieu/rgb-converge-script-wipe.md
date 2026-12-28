@@ -4,6 +4,10 @@ Chữ viết tay hiện từng ký tự từ trái, ba kênh màu lệch nhau r�
 
 **Họ:** Neon, quầng, viết tay · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**G Tia điện nhỏ + N Nét bút, giấy (Electric Zap + Paper Flip)** · kêu: điện khi ba kênh màu nhập; nét bút khi chữ tay quét · vì sao: tách màu rồi nhập. Mốc máy: `G@hien+3:1 N@hien+6:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Ba bản đỏ, lục, lam blend screen. Ký tự i bắt đầu 300 + 18*i ms; trong 250 ms opacity 0 lên 1, lam x -13 về 0, đỏ x +13 về 0. Chữ rộng 843 px, cao E 220 px, chân y 845, sau người. Từ phụ sans nghiêng 600 cao hoa 39 px ở góc phải dưới, cách 43 px, chỉ mờ 170 ms. Bóng 0/5/8 đen 0.35. Ra trái sang phải 430 ms, lệch tới 15 px, từ phụ ra trước.

@@ -2,13 +2,13 @@
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { docBang, mocTieng } from "./bang.mjs";
-import { REMOTION, docJson } from "./may-do.mjs";
-const T = join(dirname(fileURLToPath(import.meta.url)), ".."), [tu, den, ra] = process.argv.slice(2), B = docBang(join(T, "BANG-GHEP.tsv")), C = docJson(join(T, "cham.json"));
+import { docBangDuyet, mocTieng } from "./bang.mjs";
+import { REMOTION, WS, docJson } from "./may-do.mjs";
+const T = join(dirname(fileURLToPath(import.meta.url)), ".."), [tu, den, ra] = process.argv.slice(2), B = docBangDuyet(join(T, "BANG-GHEP.tsv"), join(WS, "assets/reusable/hieu-ung/premium/melissaorta/tieng/BANG-TIENG.tsv")), C = docJson(join(T, "cham.json"));
 // khung bắt đầu của component trong cảnh mẫu: mặc định 8; khác đi thì theo `som` hoặc bd ghi trong tệp cảnh
 const BD = { 1: 7, "7a": 7, 8: 18, 27: 6, 38: 6, 40: 5, 43: 4, 53: 5, 87: 12 };
 // khung riêng: 37 đèn bật (denLuc = bd + 46) · 53 giữa lúc ô vuông trả cảnh lại (thấy trên hình 52-66)
-const TIN = { 37: 54, 53: 58 };
+const TIN = { 37: 54, 53: 58, 62: 38 }; // 62: khung cắt cảnh
 const su = [], canh = []; let t = 0;
 for (const d of docJson(join(REMOTION, "src/melissaorta/so-sanh.data.json")).filter((d) => parseInt(d.so) >= +tu && parseInt(d.so) <= +den)) {
   const c = C[d.so]; if (c?.ten !== d.ten || c.dai !== d.dai) throw new Error(`cham.json cũ hơn cuộn mẫu ở cảnh ${d.so}: chạy lại kho-cham.mjs`);

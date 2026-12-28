@@ -53,9 +53,34 @@ export type HangXep = CachKhoa & {
   /** thụt phải, px */ lui?: number;
   /** khe mực với phần ở trên, px (cột có dấu, hoặc mọi cột nếu không khai `de`) */ khe: number;
   /** bước chân tối thiểu, px */ buoc?: number;
-  /** bước vượt ngưỡng này (px) thì mới thử dời ngang theo `cacLui` để dấu rơi vào chỗ trống */ nguong?: number; cacLui?: number[];
+  /** bước vượt ngưỡng này (px) thì mới thử dời ngang theo `cacLui` để dấu rơi vào chỗ trống; `cacLui: []` = không dời ngang (kiểu canh theo mép, theo góc tường) */ nguong?: number; cacLui?: number[];
 };
 type Dat = { m: Nhom; y: number };
+/** Sáng hay tối của một mảnh: hai hàng khác nhóm thì dấu đè lên nhau vẫn đọc được. */
+export const sac = (t: Ton): string => {
+  if (typeof t === "string") return t === "trang" || t === "sang" ? "trang" : t;
+  const ma = "ruot" in t ? t.ruot : "mau" in t ? t.mau : ""; // chữ đen vệt xám vẫn là đen, trắng ngà vẫn là trắng
+  const hex = [...ma.matchAll(/#([0-9a-f]{3,6})\b/gi)].map(([, h]) => (h.length === 3 ? [...h].map((c) => c + c).join("") : h)).map((h) => [0, 2, 4].map((k) => parseInt(h.slice(k, k + 2), 16)));
+  if (hex.length && hex.every((c) => Math.max(...c) - Math.min(...c) < 40)) { const m = hex.reduce((a, c) => a + c[0], 0) / hex.length; return m < 110 ? "den" : m > 190 ? "trang" : "xam"; }
+  return JSON.stringify(t);
+};
+/** Mức dấu được đè, theo cỡ hàng dưới: khác màu thì đè sâu; cùng màu thì dấu không được chạm (mũ của «không» dính chân «mua» đọc thành «mụa»), chỉ thân chữ cài vào nhau. Dấu chỉ được đè khi hàng mang dấu vẽ sau (nằm trên), kẻo bị hàng kia che mất. */
+export const mucDe = (khoi: Nhom, nay: Nhom, co: number, khe = 0): { deDau: number; deNang: number } => {
+  const cuoi = Math.max(...khoi.mieng.map((m) => m.hang)); const tren = { ...khoi, mieng: khoi.mieng.filter((m) => m.hang === cuoi) }; // chỉ so với dòng ngay trên
+  const khac = !tren.mieng.some((a) => nay.mieng.some((b) => sac(a.ton) === sac(b.ton)));
+  const lop = (n: Nhom, f: (...x: number[]) => number) => f(...n.mieng.map((m) => m.lop ?? 0));
+  const trenNoi = lop(tren, Math.min) > lop(nay, Math.max); const nayNoi = lop(nay, Math.min) >= lop(khoi, Math.max); const nho = Math.min(co, ...tren.mieng.map((m) => m.co)); // dấu to không được nuốt dòng nhỏ
+  // cùng lớp thì hàng dưới vẽ sau
+  const sat = khe - 0.03 * co; // cùng màu: dấu chỉ hở một sợi 0,03 cỡ chữ, không chạm («mua» khỏi thành «mụa»)
+  return { deDau: khac && nayNoi ? 0.24 * nho : sat, deNang: khac ? (trenNoi ? 0.16 * nho : 0) : sat };
+};
+/** Đưa cả khối trên lên trước hàng dưới, giữ thứ tự bên trong. Không dùng khi có chữ đảo màu: đổi thứ tự là đổi màu. */
+const nangLop = (tren: Nhom, nay: Nhom): Nhom => { const them = Math.max(...nay.mieng.map((m) => m.lop ?? 0)) - Math.min(...tren.mieng.map((m) => m.lop ?? 0)) + 1; return { ...tren, mieng: tren.mieng.map((m) => ({ ...m, lop: (m.lop ?? 0) + them })) }; };
+const coDao = (n: Nhom) => n.mieng.some((m) => typeof m.ton === "object" && "dao" in m.ton);
+/** Không có `cacLui` riêng thì thử dời ngang chừng này (× cỡ chữ) cho dấu rơi vào chỗ trống. */
+const LUI_THU = Array.from({ length: 21 }, (_, i) => (i - 10) * 0.03).filter((l) => l !== 0);
+/** Dời ngang phải «đáng»: mỗi px dời tốn 0,2 px, và phải thấp đi ít nhất 0,04 cỡ chữ. */
+const chonLui = (dau: Dat, thu: { d: Dat; l: number }[], co: number): Dat => thu.reduce((a, b) => (b.d.y + 0.2 * Math.abs(b.l) * co < a.diem ? { d: b.d, diem: b.d.y + 0.2 * Math.abs(b.l) * co } : a), { d: dau, diem: dau.y - 0.04 * co }).d;
 /** Xếp dọc: mỗi hàng chui lên sát tới khi chạm khe với TOÀN BỘ phần đã xếp ở trên. */
 export const doc = (hs: HangXep[], danhHang = true): Nhom => {
   let chan = 0;
@@ -65,11 +90,19 @@ export const doc = (hs: HangXep[], danhHang = true): Nhom => {
     const goc = doi(satTrai(h.n), h.lui ?? 0, 0);
     if (!tren) return danh(goc);
     const cat = h.cat === undefined ? undefined : chan + h.cat;
-    const dat = (m: Nhom): Dat => ({ m, y: Math.max(khoaHang(tren.cot, m.cot, h.khe, Math.round(co * 0.05), { de: h.de, cat }), chan + (h.buoc ?? 0.42 * co)) });
+    const de0 = mucDe(tren, h.n, co, h.khe); // đo với cả khối đã xếp
+    const dat = (m: Nhom): Dat => ({ m, y: Math.max(khoaHang(tren.cot, m.cot, h.khe, Math.round(co * 0.05), { deDau: h.deDau ?? de0.deDau, deNang: h.deNang ?? de0.deNang, de: h.de, cat }), chan + (h.buoc ?? 0.42 * co)) });
     const dau = dat(goc);
     const chon = dau.y - chan <= (h.nguong ?? Infinity) ? dau : (h.cacLui ?? []).map((l) => dat(doi(satTrai(h.n), l, 0))).reduce((a, b) => (b.y < a.y - 6 ? b : a), dau);
-    chan = chon.y;
-    return gop([tren, danh(doi(chon.m, 0, chon.y))]);
+    const xe = (m: Nhom, d: (n: Nhom) => Dat) => (h.cacLui?.length === 0 ? [] : LUI_THU.map((l) => ({ d: d(doi(m, l * co, 0)), l })));
+    const chot = chonLui(chon, xe(chon.m, dat), co);
+    // hàng trên có dấu nặng, khác màu: cho hàng trên nằm trước để dấu nặng còn thấy mà hàng dưới vẫn chui lên được
+    const tren2 = coDao(tren) || coDao(h.n) ? tren : nangLop(tren, h.n); const de1 = mucDe(tren2, h.n, co, h.khe);
+    const dat2 = (m: Nhom): Dat => ({ m, y: Math.max(khoaHang(tren2.cot, m.cot, h.khe, Math.round(co * 0.05), { deDau: h.deDau ?? de1.deDau, deNang: h.deNang ?? de1.deNang, de: h.de, cat }), chan + (h.buoc ?? 0.42 * co)) });
+    const nang = tren2 === tren || !tren.cot.dDuoi.includes(1) ? chot : chonLui(dat2(chon.m), xe(chon.m, dat2), co);
+    if (nang.y < chot.y - 0.05 * co) { chan = nang.y; return gop([tren2, danh(doi(nang.m, 0, nang.y))]); }
+    chan = chot.y;
+    return gop([tren, danh(doi(chot.m, 0, chot.y))]);
   }, null) as Nhom;
 };
 

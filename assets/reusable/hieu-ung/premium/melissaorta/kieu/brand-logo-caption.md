@@ -4,6 +4,10 @@ Logo hãng ngồi sát trên tên hãng hai dòng, đổi hãng liên tục trê
 
 **Họ:** Phụ kiện và thẻ · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**A Gió sáng, bật gấp (Bright Whoosh)** · kêu: đỉnh sau khi logo hiện khoảng 0,2 giây, dâng dài hơn các bộ khác · vì sao: thẻ logo. Mốc máy: `A@bd+9:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Logo 227 px, đáy chạm đỉnh chữ. Tên cao hoa 67 px, đường chân 70 px. Logo vào 3 khung nhoè xoay. Dòng 1 trồi 70 px, dòng 2 trồi 120 px, 9 khung, trễ 3 khung. Quầng trắng 50 px. Cụm trôi và nghiêng khoảng 3 độ theo máy trong 600 ms. Mỗi hãng khoảng 0.95 s.

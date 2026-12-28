@@ -4,6 +4,10 @@ Trong khối chữ trắng có một từ khoá đảo màu nền, và sau khi v
 
 **Họ:** Khối chữ sau đầu · **Điểm:** 5/5 · **Đã dựng nhại:** mốc 127 khớp 84/100, mốc 036 khớp 89/100, mốc 050 khớp 85/100
 
+## Tiếng
+
+**B Gió sáng êm + G Tia điện nhỏ (Soft Whoosh + Electric Zap)** · kêu: gió lúc trồi; 3 tia điện đúng 3 nhịp chớp · vì sao: từ chốt chớp ba cái. Mốc máy: `B@mo+2:1 G@chop3:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức đã thử (mốc 127)
 
 Khung 1080x1920, hộp gốc (600,180). how: serif nghiêng 420 cỡ 139, giãn -0,073em, trắng, x 68,5, chân 223, bóng 3 4 nhoè 5 đậm 0,2. Big?: Poppins 700 cỡ 148, giãn -0,071em, x 57,75, chân 332 (dưới how 109), trắng + mix-blend-mode difference, lớp trên, không bóng. Chớp nền từ +67 ms bằng brightness của cảnh: 1,40 (+133) 1,33 1,27 1,24 1,20 1,17 1,14 1,12 1,10 1,09 (+433) 1,05 (+500) 1,03 (+600). Vào từ dưới lên, k = số khung 30/giây: how dy = 130 x 0,64^k từ +133; Big? dy = 180 x 0,68^k từ +167, đục = 1 - 0,8 x 0,76^k; nhoè dọc sigma khoảng 0,2 lần quãng đi mỗi khung. Big? tắt hẳn ở +333, +400, +467. Ra từ +1000: dy = -5,65 x (1,73^(t/100ms) - 1), tới -262 px ở +1700; đục Big? = 1 - (t/760)^4,3, how = 1 - (t/760)^2,7; nhoè sigma 0,25 lần vận tốc (tới khoảng 7 px).

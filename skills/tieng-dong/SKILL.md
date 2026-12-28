@@ -1,8 +1,10 @@
 ---
 name: tieng-dong
-description: ĐÃ ĐÓNG 27/12/2026, không dùng. Anh Long bỏ tiếng động, video chỉ giữ giọng nói. Chỉ đọc khi anh bảo làm lại tiếng động (SFX).
+description: Tiếng động (SFX) cho 89 bộ chữ Melissa, anh Long duyệt cả bảng 28/12/2026. Dùng khi ghép tiếng vào video có chữ Melissa.
 ---
 # Tiếng động cho 89 hiệu ứng Melissa
+
+**ĐANG DÙNG (28/12/2026):** anh Long duyệt cả bảng 15 tiếng A–O. Bảng, tiếng, máy ghép, bộ kiểm nằm ở `assets/reusable/hieu-ung/premium/melissaorta/tieng/` (đọc README ở đó). Skill này chỉ còn góp máy đo mốc `do-cham/`. KHÔNG dùng `dat-tieng.py`, `kho/` và 89 dòng cũ trong `BANG-GHEP.tsv`: đó là bộ tiếng anh đã chê. Mọi ghi chú «dừng», «đóng» bên dưới là lịch sử trước ngày này.
 
 **TẠM DỪNG (anh Long, 27/12/2026):** cất phần tiếng động, video chỉ giữ giọng nói. Không làm thêm, không gửi thêm mẫu tiếng nào tới khi anh mở lại. Bộ loé sáng v1 anh KHÔNG ưng; bộ quất máy chưa làm. Nếu mở lại: sửa lỗi đục trước (`loe/lam.py` cắt gần hết phần trên 4 kHz, vì phổ gốc tách được thiếu dải cao), đừng tin điểm khớp phổ đó, và hỏi anh chỗ chưa ưng.
 

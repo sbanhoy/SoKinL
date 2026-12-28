@@ -4,6 +4,10 @@ Một cụm lặp lại ba lần tại cùng chỗ, mỗi lần đổi font, tr�
 
 **Họ:** Khoá hai, ba dòng · **Điểm:** 3/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**O Tích đếm (UI Tick)** · kêu: đúng khung đổi font · vì sao: đổi font tại chỗ. Mốc máy: `O@dot2:1 O@chop+1:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Heavy cỡ 174, Bold cỡ 137 giãn -0.07 em, serif nghiêng cỡ khoảng 158; chân gần cùng đường (y 562, 560, 538). Vào translateX -80→0 trong 6 khung, nhoè ngang 25 px; ra 0→80 trong 5 khung; trống 2-3 khung giữa hai cụm; mỗi cụm khoảng 0.85 s. Bám khung xe, sau đầu người. Cụm cuối kết bằng cắt cảnh.

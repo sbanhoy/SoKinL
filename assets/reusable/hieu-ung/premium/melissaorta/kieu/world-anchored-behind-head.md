@@ -4,6 +4,10 @@ Chữ khoá trong phòng, sau đầu người; mỗi từ co giãn chữ từ r�
 
 **Họ:** Khối chữ sau đầu · **Điểm:** 5/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**C Hơi thở (Breath Whoosh)** · kêu: cụm đầu hiện · vì sao: chữ khoá trong phòng, rất nhẹ. Mốc máy: `C@mo+3:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Ba lớp nền / chữ / người. Dòng 1 grotesk 500-600 cao hoa 123 px, dòng 2 grotesk 800 HOA 165 px, bước dòng 173 px (khe 8-9 px), thụt 130 px; từ thứ ba serif nghiêng cao x 104 px đè chữ cuối 37 px. Vào 6 khung mỗi từ: letter-spacing .25em -> -.03em, blur 9->0, scale 1,06->1, opacity 1 ngay. Đổi câu 11 khung: cụm cũ lên 208 px, scale 1->1,25, blur dọc 18 px, opacity 1->0; cụm mới lên 195 px từ dưới, giãn chữ .3em->0 trong 8 khung.

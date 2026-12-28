@@ -4,6 +4,10 @@ Sáu từ bốn kiểu nét vào thưa rồi tự khép sát.
 
 **Họ:** Khoá hai, ba dòng · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**A Gió sáng, bật gấp (Bright Whoosh)** · kêu: dòng chốt khép sát · vì sao: vào thưa rồi khép. Mốc máy: `A@cham-2:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Montserrat 200 cỡ 93-115, Montserrat 800-900 cỡ 105, serif nghiêng 500, sans 500 cỡ 121, bóng 4px 5px 7px đen 0.35. Mỗi từ translateY 235→0, 25 khung ease mũ đuôi dài, trễ 3-4 khung, có một từ đảo thứ tự. Khoảng chân nhìn thấy đi từ 127/177 px xuống 74-92 px. Kết bằng cháy sáng 3 khung lên, 5 khung xuống che chỗ nối cảnh.

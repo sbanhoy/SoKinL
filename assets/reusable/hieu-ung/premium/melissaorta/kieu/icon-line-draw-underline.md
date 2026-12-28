@@ -4,6 +4,10 @@ Biểu tượng nét (ghim, ô tích) và gạch chân vẽ dần trước hoặ
 
 **Họ:** Phụ kiện và thẻ · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**N Nét bút, giấy + H Bật tròn (Paper Flip + UI Pop)** · kêu: nét bút khi vẽ ghim; bật khi gạch chân xong · vì sao: vẽ biểu tượng. Mốc máy: `N@bd+4:1 H@bd+12:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Ghim 115x170 px nét 4 px, vẽ 14 khung. Ô tích 114 px nét 8 px, mỗi ô khoảng 18 khung, trễ 4 khung. Gạch 326x22 px màu #EE1000, mọc trái sang phải 22 khung easeInOut, cách đường chân 32 px. Từ chốt trồi khoảng 140 px, nhoè dọc 100 về 0, chậm hơn ghim 8 khung, có thể chớp tắt 1 khung ba lần rồi yên.

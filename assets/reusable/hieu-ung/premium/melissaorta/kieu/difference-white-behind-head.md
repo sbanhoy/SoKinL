@@ -4,6 +4,10 @@ Chữ trắng đảo màu nền, sau đầu, đứng yên trong khi máy lia nê
 
 **Họ:** Đảo màu nền · **Điểm:** 5/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**B Gió sáng êm (Soft Whoosh)** · kêu: lúc chữ trắng hiện sau đầu · vì sao: hiện theo máy lia. Mốc máy: `B@hien+1:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Chữ #FFFFFF, difference, dưới lớp người. Sans đậm 700-800, cao chữ hoa 92-279 px, rộng 480-1000 px, giãn 0 đến -0,05em. Chữ đứng yên trên khung, để nền trôi. Vào: nháy [1,0,1,0,1]; hoặc translateY 130-160 về 0 trong 4-13 khung (còn 0,45-0,76 mỗi khung) kèm nhoè dọc 25-30 px và mờ 0,15-0,3 lên 1; hoặc rotateY về phẳng trong 8 khung. Ra: nháy tắt, mờ 3 khung, translateY -220 ease-in 11 khung, hoặc theo cắt cảnh/quất máy. Có thể vắt một dòng viết tay thường (trắng, hoặc vàng #FAFF2A có quầng 40-60 px) đè 17-60 px lên mép từ to.

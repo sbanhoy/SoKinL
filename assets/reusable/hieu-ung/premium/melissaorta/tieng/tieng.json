@@ -1,0 +1,249 @@
+{
+ "A": {
+  "ten": "Gió sáng, bật gấp",
+  "tieng_anh": "Bright Whoosh",
+  "tep": "A-bright-whoosh.wav",
+  "moc": "dinh",
+  "db": -5,
+  "nguon": [
+   {
+    "id": "332003",
+    "ten": "Freesound - whoosh.wav by LloydEvans09",
+    "trang": "https://freesound.org/people/LloydEvans09/sounds/332003/",
+    "nghe": "https://cdn.freesound.org/previews/332/332003_2567799-hq.mp3",
+    "giay_phep": "CC0 1.0, xác nhận trên trang 27/12/2026"
+   }
+  ]
+ },
+ "B": {
+  "ten": "Gió sáng êm",
+  "tieng_anh": "Soft Whoosh",
+  "tep": "B-soft-whoosh.wav",
+  "moc": "dinh",
+  "db": -8,
+  "nguon": [
+   {
+    "id": "449988",
+    "ten": "Freesound - whoosh_med_high by DJT4NN3R",
+    "trang": "https://freesound.org/people/DJT4NN3R/sounds/449988/",
+    "nghe": "https://cdn.freesound.org/previews/449/449988_3217484-hq.mp3",
+    "giay_phep": "CC0 1.0, xác nhận trên trang 27/12/2026"
+   }
+  ]
+ },
+ "C": {
+  "ten": "Hơi thở",
+  "tieng_anh": "Breath Whoosh",
+  "tep": "C-breath-whoosh.wav",
+  "moc": "dinh",
+  "db": -10,
+  "nguon": [
+   {
+    "id": "475875",
+    "ten": "Freesound - ESE - WHOOSH - CALM - Breath.wav by EpicSoundEffects",
+    "trang": "https://freesound.org/people/EpicSoundEffects/sounds/475875/",
+    "nghe": "https://cdn.freesound.org/previews/475/475875_10132460-hq.mp3",
+    "giay_phep": "CC0 1.0, xác nhận trên trang 27/12/2026"
+   }
+  ]
+ },
+ "D": {
+  "ten": "Quất máy",
+  "tieng_anh": "Whip Whoosh",
+  "tep": "D-whip-whoosh.wav",
+  "moc": "dinh",
+  "db": -4,
+  "nguon": [
+   {
+    "id": "332003",
+    "ten": "Freesound - whoosh.wav by LloydEvans09",
+    "trang": "https://freesound.org/people/LloydEvans09/sounds/332003/",
+    "nghe": "https://cdn.freesound.org/previews/332/332003_2567799-hq.mp3",
+    "giay_phep": "CC0 1.0, xác nhận trên trang 27/12/2026"
+   },
+   {
+    "id": "351256",
+    "ten": "Freesound - Deep Whoosh #1 by Kinoton",
+    "trang": "https://freesound.org/people/Kinoton/sounds/351256/",
+    "nghe": "https://cdn.freesound.org/previews/351/351256_2247456-hq.mp3",
+    "giay_phep": "CC0 1.0, xác nhận trên trang 27/12/2026"
+   }
+  ]
+ },
+ "E": {
+  "ten": "Đập trầm điện ảnh",
+  "tieng_anh": "Cinematic Impact",
+  "tep": "E-cinematic-impact.wav",
+  "moc": "dau",
+  "db": -5,
+  "nguon": [
+   {
+    "id": "560156",
+    "ten": "Freesound - Soft Cinematic Impact by Rizzard",
+    "trang": "https://freesound.org/people/Rizzard/sounds/560156/",
+    "nghe": "https://cdn.freesound.org/previews/560/560156_10825267-hq.mp3",
+    "giay_phep": "CC0 1.0, xác nhận trên trang 27/12/2026"
+   }
+  ]
+ },
+ "F": {
+  "ten": "Kim loại nặng",
+  "tieng_anh": "Metal Hit",
+  "tep": "F-metal-hit.wav",
+  "moc": "dau",
+  "db": -8,
+  "nguon": [
+   {
+    "id": "359141",
+    "ten": "Freesound - Low Metal Hit 1.wav by zazz.sound.design",
+    "trang": "https://freesound.org/people/zazz.sound.design/sounds/359141/",
+    "nghe": "https://cdn.freesound.org/previews/359/359141_726853-hq.mp3",
+    "giay_phep": "CC0 1.0, xác nhận trên trang 27/12/2026"
+   }
+  ]
+ },
+ "G": {
+  "ten": "Tia điện nhỏ",
+  "tieng_anh": "Electric Zap",
+  "tep": "G-electric-zap.wav",
+  "moc": "dau",
+  "db": -14,
+  "nguon": [
+   {
+    "id": "512471",
+    "ten": "Freesound - Electric zap.wav by michael_grinnell",
+    "trang": "https://freesound.org/people/michael_grinnell/sounds/512471/",
+    "nghe": "https://cdn.freesound.org/previews/512/512471_7372230-hq.mp3",
+    "giay_phep": "CC0 1.0, xác nhận trên trang 27/12/2026"
+   }
+  ]
+ },
+ "H": {
+  "ten": "Bật tròn",
+  "tieng_anh": "UI Pop",
+  "tep": "H-ui-pop.wav",
+  "moc": "dau",
+  "db": -9,
+  "nguon": [
+   {
+    "id": "541991",
+    "ten": "Freesound - GASP_UI_Pop_2.wav by Rob_Marion",
+    "trang": "https://freesound.org/people/Rob_Marion/sounds/541991/",
+    "nghe": "https://cdn.freesound.org/previews/541/541991_6856600-hq.mp3",
+    "giay_phep": "CC0 1.0, xác nhận trên trang 27/12/2026"
+   }
+  ]
+ },
+ "I": {
+  "ten": "Công tắc đèn",
+  "tieng_anh": "Light Switch Click",
+  "tep": "I-light-switch-click.wav",
+  "moc": "dau",
+  "db": -7,
+  "nguon": [
+   {
+    "id": "278204",
+    "ten": "Freesound - Switch Flip #2 by IanStarGem",
+    "trang": "https://freesound.org/people/IanStarGem/sounds/278204/",
+    "nghe": "https://cdn.freesound.org/previews/278/278204_4965320-hq.mp3",
+    "giay_phep": "CC0 1.0, xác nhận trên trang 27/12/2026"
+   }
+  ]
+ },
+ "J": {
+  "ten": "Lấp lánh",
+  "tieng_anh": "Shimmer",
+  "tep": "J-shimmer.wav",
+  "moc": "dau",
+  "db": -11,
+  "nguon": [
+   {
+    "id": "632344",
+    "ten": "Freesound - Shimmer by adh.dreaming",
+    "trang": "https://freesound.org/people/adh.dreaming/sounds/632344/",
+    "nghe": "https://cdn.freesound.org/previews/632/632344_12672694-hq.mp3",
+    "giay_phep": "CC0 1.0, xác nhận trên trang 27/12/2026"
+   }
+  ]
+ },
+ "K": {
+  "ten": "Hút ngược",
+  "tieng_anh": "Reverse Cymbal",
+  "tep": "K-reverse-cymbal.wav",
+  "moc": "cuoi",
+  "db": -8,
+  "nguon": [
+   {
+    "id": "674291",
+    "ten": "Freesound - Reversed Crash Cymbal by TheEndOfACycle",
+    "trang": "https://freesound.org/people/TheEndOfACycle/sounds/674291/",
+    "nghe": "https://cdn.freesound.org/previews/674/674291_3130497-hq.mp3",
+    "giay_phep": "CC0 1.0, xác nhận trên trang 27/12/2026"
+   }
+  ]
+ },
+ "L": {
+  "ten": "Phím gõ",
+  "tieng_anh": "Keyboard Click",
+  "tep": "L-keyboard-click.wav",
+  "moc": "dau",
+  "db": -9,
+  "nguon": [
+   {
+    "id": "348239",
+    "ten": "Freesound - MECH-KEYBOARD-01.wav by newagesoup",
+    "trang": "https://freesound.org/people/newagesoup/sounds/348239/",
+    "nghe": "https://cdn.freesound.org/previews/348/348239_4067257-hq.mp3",
+    "giay_phep": "CC0 1.0, xác nhận trên trang 27/12/2026"
+   }
+  ]
+ },
+ "M": {
+  "ten": "Chạm kính",
+  "tieng_anh": "Glass Clink",
+  "tep": "M-glass-clink.wav",
+  "moc": "dau",
+  "db": -12,
+  "nguon": [
+   {
+    "id": "178178",
+    "ten": "Freesound - Wine glass clink deeper.wav by lmr9",
+    "trang": "https://freesound.org/people/lmr9/sounds/178178/",
+    "nghe": "https://cdn.freesound.org/previews/178/178178_971447-hq.mp3",
+    "giay_phep": "CC0 1.0, xác nhận trên trang 27/12/2026"
+   }
+  ]
+ },
+ "N": {
+  "ten": "Nét bút, giấy",
+  "tieng_anh": "Paper Flip",
+  "tep": "N-paper-flip.wav",
+  "moc": "dau",
+  "db": -8,
+  "nguon": [
+   {
+    "id": "82379",
+    "ten": "Freesound - paper flip 3.wav by gynation",
+    "trang": "https://freesound.org/people/gynation/sounds/82379/",
+    "nghe": "https://cdn.freesound.org/previews/82/82379_605154-hq.mp3",
+    "giay_phep": "CC0 1.0, xác nhận trên trang 27/12/2026"
+   }
+  ]
+ },
+ "O": {
+  "ten": "Tích đếm",
+  "tieng_anh": "UI Tick",
+  "tep": "O-ui-tick.wav",
+  "moc": "dau",
+  "db": -10,
+  "nguon": [
+   {
+    "id": "333429",
+    "ten": "Freesound - UI Series: Another basic click by brandondelehoy",
+    "trang": "https://freesound.org/people/brandondelehoy/sounds/333429/",
+    "nghe": "https://cdn.freesound.org/previews/333/333429_4682121-hq.mp3",
+    "giay_phep": "CC0 1.0, xác nhận trên trang 27/12/2026"
+   }
+  ]
+ }
+}

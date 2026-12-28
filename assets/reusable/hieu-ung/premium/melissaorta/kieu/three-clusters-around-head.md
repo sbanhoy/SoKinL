@@ -4,6 +4,10 @@ Ba cụm chữ vây quanh đầu người nằm, từ ba phía tụ về.
 
 **Họ:** Khối chữ sau đầu · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**H Bật tròn (UI Pop)** · kêu: cụm đầu và cụm cuối · vì sao: ba cụm quanh đầu. Mốc máy: `H@dau:1 H@cuoi:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Trái why 63 / should 93 / I buy 62 px (chân 76 và 54 px); trên 'A house' serif nghiêng cỡ 120 gõ mỗi ký tự khoảng 33 ms, con trỏ 6x122 px nháy chu kỳ khoảng 500 ms; phải in 90 / Lehigh 103 / Acres? 78 px (chân 71 và 65 px). Mỗi cụm vào từ phía ngoài 66-98 px trong 4-6 khung, nhoè theo hướng đi. Cả ba bám mặt đất. Ra bằng cú quất máy chéo 4-5 khung.

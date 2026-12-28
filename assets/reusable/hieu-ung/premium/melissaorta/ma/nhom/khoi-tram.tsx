@@ -253,7 +253,7 @@ const pendulum: KieuMo = {
       const s = boGach(loi(d));
       if (coKhoa ? !co_(d, "khoa") : i !== cau.length - 1) return { n: chu(s, "popDam", 112, vaoLac(false), { ton: o.nen === "sang" ? "trang" : "bac" }), khe: 7, de: 10 };
       const n = chu(s, "popDam", 172, vaoLac(false), { ton: o.nen === "sang" ? "den" : "trang", lop: 5 });
-      return { n: { ...n, cot: cotLac(s, "popDam", 172) }, khe: 3, de: 0.32 * 172, buoc: 0.42 * 172 };
+      return { n: { ...n, cot: cotLac(s, "popDam", 172) }, khe: 3, de: 0.32 * 172, buoc: 0.42 * 172, nguong: 0, cacLui: [0, -20, 20, -40, 40, 60] };
     }));
   },
   nhip: () => 0,

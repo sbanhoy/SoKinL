@@ -4,6 +4,10 @@ Số đậm, đơn vị nghiêng mảnh nhô cao ở góc phải, một từ gi�
 
 **Họ:** Khoá hai, ba dòng · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**A Gió sáng, bật gấp + G Tia điện nhỏ (Bright Whoosh + Electric Zap)** · kêu: gió khi con số vào; tia điện theo chớp · vì sao: con số chốt. Mốc máy: `A@nhanh:1 G@chop3:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Ba dòng Poppins 800 cao chữ hoa 70 px, bước dòng 75-85 px; đơn vị Poppins Italic 250 cỡ 0,65, nâng 57 px. Từ giữa: trắng difference cộng lớp trắng ~0,35, nháy 3 lần. Từng từ từ dưới 65-120 px trong 10 khung, bắt đầu lần lượt ở +100, +133, +233, +300 ms. Neo vào cảnh flycam, ra theo quất máy 3 khung.

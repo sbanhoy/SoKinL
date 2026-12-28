@@ -4,6 +4,10 @@ Từ khổng lồ sau người, từ nối nhỏ khoá góc, từ chốt phát s
 
 **Họ:** Khối chữ sau đầu · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**A Gió sáng, bật gấp + E Đập trầm điện ảnh (Bright Whoosh + Cinematic Impact)** · kêu: gió lúc trồi; đập trầm khi đứng · vì sao: từ khổng lồ sau người. Mốc máy: `A@nhanh:1 E@cham:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Ba lớp. Từ lớn rộng 855/1080 px, cao chữ x 188 px, #3BC0EA, sau người. Từ nối đen 0.34 lần cỡ, canh lề phải trùng từ lớn, chồng 20 px. Từ chốt serif nghiêng trắng 0.2 lần cỡ trước ngực, quầng 8-12 px, hai từ so le 85 px ngang và 45 px dọc, kèm biểu tượng nét. Vào từ ba phía: dưới 150 px, trái 345 px, phải 480 px, 10-12 khung chậm dần. Ra: lớp sau mờ 6 khung, lớp trước cắt.

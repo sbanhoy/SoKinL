@@ -11,7 +11,7 @@ const LOGO1 = <svg viewBox="0 0 100 100" style={{ ...day, width: "100%", height:
 const LOGO2 = <svg viewBox="0 0 100 100" style={{ ...day, width: "100%", height: "100%" }}><circle cx="50" cy="50" r="49" fill="#fff" stroke="#2D62B8" strokeWidth="2" /><circle cx="50" cy="50" r="36" fill="#2D62B8" /><path d="M27 62L50 34L73 62Z" fill="#fff" /><rect x="44" y="52" width="12" height="16" fill="#2D62B8" /></svg>;
 const SanTrong: React.FC<{ nen: React.ReactNode }> = ({ nen }) => <div style={{ ...day, transformOrigin: "0 100%", transform: "scale(2)" }}>{nen}</div>;
 const CANH: CanhThu[] = [
-  { ten: "icon-line-draw-underline", nen: "t-troi", nguoi: "t-troi-nguoi", truoc: true, ve: (m) => <><GhimGach {...m} kt={m.kt + 2} chu="đúng chỗ" hop={{ x: 180, y: 1330, rong: 740, cao: 220, can: "giua" }} hinhO={0.6} /><OTich {...m} bd={m.bd + 14} x={110} y={560} so={3} /><Loe bang={[[44, 0], [46, 0.55], [48, 1], [50, 0.6], [53, 0]]} /></> },
+  { ten: "icon-line-draw-underline", nen: "t-troi", nguoi: "t-troi-nguoi", truoc: true, ve: (m) => <><GhimGach {...m} kt={m.kt + 2} chu="đúng chỗ" hop={{ x: 180, y: 1330, rong: 740, cao: 220, can: "giua" }} hinhO={0.6} /><OTich {...m} bd={m.bd + 14} x={110} y={560} so={3} /><Loe bang={[[45, 0], [46, 0.62], [47, 0.5], [49, 0.24], [53, 0]]} /></> },
   { ten: "column-glow-price-grid", nen: "1-nen", ve: () => null, veCa: (m, nen) => <><div style={{ ...day, transformOrigin: "0 0", transform: "scale(2.1)" }}>{nen}</div><LuoiGia {...m} tam={[540, 1010]} cot={[
     { dau: "Mẫu A|2 phòng", anh: [manh("t-san", 700, 0, 520), manh("t-troi", 560, 0, 100), manh("t-kinh", 600, 0, 60)] },
     { dau: "Mẫu B|3 phòng", anh: [manh("t-pho", 620, 0, 520), manh("t-ngoai", 700, 330, 0), manh("t-san", 620, 60, 60)] },

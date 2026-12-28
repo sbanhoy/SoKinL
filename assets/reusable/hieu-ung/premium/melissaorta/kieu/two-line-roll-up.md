@@ -4,6 +4,10 @@ Luôn chỉ còn hai dòng: dòng mới vào dưới, cả khối cuộn lên, d
 
 **Họ:** Khoá hai, ba dòng · **Điểm:** 4/5 · **Đã dựng nhại:** mốc 103 khớp 88/100
 
+## Tiếng
+
+**B Gió sáng êm (Soft Whoosh)** · kêu: sớm hơn chữ khoảng 0,2 giây, đuôi trôi theo cú cuộn · vì sao: cuộn êm, gốc có tiếng thật. Mốc máy: `B@mo-6:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức đã thử (mốc 103)
 
 Ba dòng canh giữa. Dòng 1 Inter Tight 500 cỡ 80 giãn -0,02em trắng (130-591). Dòng 2 Times Italic 400 cỡ 157 giãn -0,074em #FBEA18, chân +76, trên dòng 1 (138-591). Dòng 3 Inter Tight Italic 680 cỡ 82 giãn -0,05em trắng, chân +47, trên cùng (107-612). Mỗi đơn vị (từ với chữ trắng, KÝ TỰ với chữ vàng): translateY 50px * 0,85^k, không nhoè, opacity 0,12;0,3;0,43;0,52;0,6;0,65;0,7;0,75;0,8;0,84;0,88;0,92;0,96;1. Khung vào: Homes 0, priced 3, On hope 10-16 (1 khung mỗi ký tự kể cả dấu cách), Instead 23, of 26, data 29. Từ khung 25 cả chồng cuộn lên 0,1,2,4,6,11,16,22,30,36,40,44,46,48,51,52,54,55,56,57,58,59,60 px; dòng 1 mờ từ khung 31: 1;0,85;0,65;0,5;0,35;0,22;0,13;0,06;0. Kết từ khung 54: scale 1;1,006;1,011;1,022;1,035;1,05;1,075;1,10 quanh tâm khối rồi thay cụm chữ mới. Bóng 2px 3px 5px đen 0,38.

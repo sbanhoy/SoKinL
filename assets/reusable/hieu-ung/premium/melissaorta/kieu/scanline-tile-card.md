@@ -4,6 +4,10 @@ Bản đồ vùng hoặc thẻ logo hãng dạng hologram sọc ngang bật theo
 
 **Họ:** Phụ kiện và thẻ · **Điểm:** 5/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**A Gió sáng, bật gấp + O Tích đếm (Bright Whoosh + UI Tick)** · kêu: gió sáng ngay trước khi thẻ hiện; tích khi ô lật xong · vì sao: thẻ ô sọc. Mốc máy: `A@bd+2:1 O@bd+11:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Tấm 484x272 px (thẻ) hoặc 560x510 px (bản đồ), màu đục 0.45-0.85, sọc ngang chu kỳ 6-7 px, viền hoặc quầng 25-30 px. Hiện theo ô 60-100 px từ góc trên trái trong 5 khung, tan theo cùng hướng trong 5-7 khung. Chữ nét 900, 2-3 dòng: thẻ để dưới đáy, dòng rộng nhất bằng đúng bề rộng thẻ (484 = 484 px); bản đồ thì đè lên giữa. Từ trồi hoặc trượt 60-120 px trong 9-10 khung kèm nhoè theo trục, một từ tô đen. Cả cụm nằm sau người, đỉnh đầu che 12-45 px.

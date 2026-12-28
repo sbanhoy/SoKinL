@@ -4,6 +4,10 @@ Số đen rất đậm và nhãn serif nghiêng trắng bay xuyên từ dưới 
 
 **Họ:** Dán vào kiến trúc · **Điểm:** 5/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**D Quất máy (Whip Whoosh)** · kêu: khung máy bay xuyên · vì sao: bay xuyên 440 px. Mốc máy: `D@ra-1:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Số cao 116 px #000, nhãn cao chữ x 61 px #FFF, chân cách chân 85 px, nhãn trễ 2 khung. Vào +172 px về 0 trong 10 khung ease-out-expo, nghỉ khoảng 4 khung, ra -235 px trong 8 khung ease-in-expo. Mờ 6 khung khi vào, còn 0.4 rồi cắt cảnh khi ra. Nhoè dọc tới 20 px. Số kế vào ngay 1 khung sau cắt.

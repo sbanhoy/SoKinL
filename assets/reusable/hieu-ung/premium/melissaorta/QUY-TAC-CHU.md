@@ -66,6 +66,7 @@ Quy đổi cỡ: cao chữ hoa = 0,71 × cỡ (Poppins ExtraBold), 0,70 (Lexend,
 - **Khoá chéo:** từ nhỏ trên trái, từ to giữa, từ nhỏ dưới phải.
 - **Cắm khe:** đuôi y, g, p của dòng trên rơi vào chỗ trống của dòng dưới (20-33 px).
 - **Lớp:** từ đảo màu luôn nằm trên cùng (chỗ chồng mới ra đen); không có từ đảo màu thì dòng mềm (viết tay, serif) nằm trên; chỗ chồng nhau phải khác màu, hoặc có bóng.
+- **Khít như gốc, có dấu Việt (anh Long duyệt 28/12/2026, máy tự làm trong `xep.ts`):** thân chữ khít theo mức sẵn của kiểu; dấu khác màu, dòng dưới vẽ trên, được đè 0,24 cỡ chữ của dòng nhỏ hơn; dấu cùng màu hở 0,03 để «mua» không thành «mụa»; chữ bạc tính là khác trắng; dòng tự xê ngang tới 0,3 cỡ chữ cho dấu lọt chỗ trống. Kiểu canh mép cố ý thì đặt `cacLui: []`. Không đổi font, màu để chữa thưa.
 - **Chừa đầu:** hàng ngang mặt thì chẻ đôi, khe 135-265 px.
 
 ## 4. Bốn loại chữ «đen, xám»: phân biệt rồi mới dựng

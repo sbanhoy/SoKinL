@@ -4,6 +4,10 @@ Từ khoá gần tràn khung, ruột chữ là ảnh chủ đề, toả tia cùn
 
 **Họ:** Kim loại, ruột chữ · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**A Gió sáng, bật gấp + J Lấp lánh (Bright Whoosh + Shimmer)** · kêu: gió lúc vào; lấp lánh khi tia toả · vì sao: ruột ảnh toả tia. Mốc máy: `A@nhanh:1 J@cham:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Dòng 1 cao hoa 112 px trắng hồng, dòng 2 cao h 137 px, rộng 978 px, đường chân 127 px. Ruột cắt ảnh đỏ. Tia nhoè toả tâm 250 px, 3-5 dải rộng 50-90 px, blend screen 0.6. Vào từ trái 410 px giảm mũ (hằng số khoảng 150 ms), nhoè ngang 60 về 0, cùng lúc máy đẩy vào khoảng 15%. Ra mờ 4 khung.

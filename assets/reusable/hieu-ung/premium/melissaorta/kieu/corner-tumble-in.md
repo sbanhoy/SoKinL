@@ -4,6 +4,10 @@ Chữ khổng lồ nghiêng lao vào từ góc dưới, xoay thẳng dần rồi
 
 **Họ:** Chuyển động riêng · **Điểm:** 5/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**D Quất máy + E Đập trầm điện ảnh (Whip Whoosh + Cinematic Impact)** · kêu: gió khi lao xoay; đập trầm khi chạm · vì sao: lao từ góc 542 px. Mốc máy: `D@nhanh:1 E@cham:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Nhóm 1 (serif nghiêng cao b 123 px + sans nghiêng 56 px): translate(500,700) rotate(-50) scale(1,8) -> 0 trong 9 khung, cubic-bezier(.16,1,.3,1), không mờ, không blur. Sau 6 khung, từ khoá (grotesk nghiêng 800, cao h 112 px, gradient #FFFF2E - #F07C2E - #FFFF2E): translate(-100,727) rotate(-45) scale(1,08) -> 0 trong 11 khung. Chân cách 106 px, chồng 8 px, hai mép phải bằng nhau. Bóng 3 6 8 px đen 0,35. Ra: mờ tại chỗ 10 khung.

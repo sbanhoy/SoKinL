@@ -4,6 +4,10 @@ Biển đèn sau lưng người, bật tắt theo từng khung thay vì mờ d�
 
 **Họ:** Neon, quầng, viết tay · **Điểm:** 5/5 · **Đã dựng nhại:** mốc 029 khớp 87/100
 
+## Tiếng
+
+**G Tia điện nhỏ (Electric Zap)** · kêu: khung đèn neon bật và khung đổi màu · vì sao: biển neon chập chờn. Mốc máy: `G@hienTo:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức đã thử (mốc 029)
 
 Chữ Helvetica Neue 700, 405 px, letter-spacing -0.064em, chân y 721, mép trái x 130, nằm giữa tường và người. Lớp 1 quầng: bản sao chữ màu sẫm (đỏ #A6212F, vàng #9CB929, xanh #2BC225), hai lần blur chồng nhau: sigma 90 px rồi alpha x1.75, và sigma 38 px rồi alpha x1.55, trộn thường. Lớp 2 mặt chữ: linear-gradient dọc giữa màu đáy và màu sáng (đỏ #F1586C/#F78F9B, vàng #FAFF96/#FCFFAB, xanh #5CFF57/#ADFF95), dải sáng trôi chậm; drop-shadow 0 2px 2px rgba(0,20,0,.3) làm viền tối. Lớp 3: người. Không trượt, không phóng. Nhịp 30 khung/giây: Stop sáng 2 khung, tắt 1 khung, sáng hẳn (khoảng 700 ms); cùng khung đổi chữ và màu: Start vàng 1 khung, tắt 1 khung, vàng 1 khung, xanh tới hết; tắt cứng. Quầng đỏ #C8364A -> #A6212F trong khoảng 400 ms. Hai khung đầu blur 3 px theo máy.

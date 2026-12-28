@@ -4,6 +4,10 @@ Dòng nhỏ đi trước, từ chốt to phát quầng và chùm tia rọi xuố
 
 **Họ:** Khoá hai, ba dòng · **Điểm:** 4/5 · **Đã dựng nhại:** mốc 081 khớp 84/100
 
+## Tiếng
+
+**J Lấp lánh (Shimmer)** · kêu: từ chốt phát quầng · vì sao: quầng và tia sáng. Mốc máy: `J@cham:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức đã thử (mốc 081)
 
 Khung 1080x1920, t từ 0 s. Dòng 1 Helvetica Neue 400 107px giãn -0,06em trắng, chân 1107: I've trái 374 vào 133 ms, lost trái 552 vào 200 ms; y còn lại -45, -5, 0 px ở khung 0,1,2; khung 0 = 7 bản cộng dồn trải thêm 65 px lên trên, opacity 0,5; khung 1 0,97. Bóng 3 4 blur 6 đen 0,28. Dòng 2 'listings' 700 152px viền 2,5px giãn -13px, trái 344 chân 1210: x = -95*0,6^k kể từ 283 ms, nhoè ngang 34 px ở khung đầu, 7 px ở hai khung sau, opacity 0,75+0,2k; từ 400 ms trôi trái 50 px/giây. Quầng: bản sao blur 11px, sáng x1,4, screen, 0,19 -> 0,52 -> 0,75. Tia: canvas float16, cộng dồn ('lighter') 420 bản ảnh chữ không viền phóng từ tâm (532,740), hệ số s=1+1,6*i/420, alpha mỗi bản = (0,033*(1-i/420)^1,5 + 0,05*exp(-(i/420)/0,035))*130/420, đặt screen; độ đục cả lớp: 0 trước 367 ms, 0,12 ở 367, 0,75 ở 433, 1 từ 500 đến 600, hạ còn 0,55 ở 770, giữ. Ra: dòng 1 mờ 840->900 ms; cả khối mất quanh 900 ms (đọc từ khung gốc, chưa dựng cho dòng 2).

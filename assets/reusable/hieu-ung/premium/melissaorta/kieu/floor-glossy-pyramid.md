@@ -4,6 +4,10 @@ Ba dòng nằm sàn xếp hình thang, dòng khoá mica vàng chanh viết ra t�
 
 **Họ:** Dán vào kiến trúc · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**B Gió sáng êm + J Lấp lánh (Soft Whoosh + Shimmer)** · kêu: gió ở dòng đầu; lấp lánh ở dòng mica cuối · vì sao: mặt mica bóng. Mốc máy: `B@mo+2:1 J@bd+14:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Poppins 300 dài 364 px, grotesk 800 cao x 132 dài 512 px, grotesk 800 cao x 97 dài 948 px; chân cách 148 và 105 px; dòng 2 đè dòng 3 17 px. perspective(900px) rotateX(khoảng 57deg). Khối scale 0,62->1 và xuống 173 px trong 21 khung expo-out. Dòng 3: mỗi ký tự 7 khung, trễ 1 khung, chanh nhạt trước rồi 7 khung sau thành gradient #EAF500 -> #8F8C00 viền sáng 2 px, đốm tối trôi. Ra cắt cứng 1 khung.

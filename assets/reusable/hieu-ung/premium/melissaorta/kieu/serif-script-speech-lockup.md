@@ -4,6 +4,10 @@ Didone trắng đậm và một từ viết tay vàng luồn qua, từng từ tr
 
 **Họ:** Khoá hai, ba dòng · **Điểm:** 5/5 · **Đã dựng nhại:** mốc 001 khớp 86/100
 
+## Tiếng
+
+**C Hơi thở + N Nét bút, giấy (Breath Whoosh + Paper Flip)** · kêu: hơi thở dòng đầu; nét bút khi chữ tay vàng luồn vào · vì sao: chữ tay viết qua serif. Mốc máy: `C@mo+3:1 N@bd+5:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức đã thử (mốc 001)
 
 Toạ độ trong khung 1080x1920, t tính từ 0,70 s. Playfair Display trắng: It's 137px/700 trái 378 chân 576; day 136px/700 trái 555 chân 612; for 103px/700 trái 347 chân 700; my 88px/400 trái 479 chân 700; Buyers 119px/700 trái 306 chân 758; giãn -0,043..-0,055 em. Closing: Allura 155px, trái 290, chân 643, chuyển sắc ngang #FBEE9A -> #EBC566 45% -> #DDAA4C, z trên khối serif. Mỗi từ (k = số khung 30fps từ giờ vào): y = Q*R^k; It's t20 Q248 R.885 mờ 11 khung; Closing t20 Q215 R.88 mờ 10; day t375 Q185 R.865 mờ 4; for t560 Q165 R.86 mờ 4; my t690 Q140 R.83 mờ 4; Buyers t765 Q200 R.82 mờ 3; opacity=(k+0,3)/số khung mờ; nhoè dọc stdDev = min(20, 0,5*vận tốc px/khung). Bóng 6 6 blur 7 đen 0,42 (Closing 0,15). Lớp phủ #203226 giữa nền và chữ, độ đục trên/dưới theo ms: 100 .165/.01; 200 .33/.07; 300 .475/.17; 433 .645/.31; 633 .825/.48; 833 .93/.55; 1000 .79/.465; 1167 .665/.34; 1400 .335/.08. Móc khoá: vòng tâm (720,690) r69 nét 7, vào từ phải trong 140 ms, lố trái 50 px rồi x=-52*cos(2pi(t-210)/720)*exp(-(t-210)/300); chìa quay quanh điểm (740,752): góc=45*exp(-3,4u)*cos(2pi(u-0,14)/0,5)-7 độ, u=(t-60)/1000 giây. Người cắt lớp đặt trên cùng.

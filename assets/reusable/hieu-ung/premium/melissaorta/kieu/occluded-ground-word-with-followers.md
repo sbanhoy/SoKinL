@@ -4,6 +4,10 @@ Từ to đứng trên vỉa hè sau lưng người đi, hai nhãn nhỏ bám ng�
 
 **Họ:** Dán vào kiến trúc · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**C Hơi thở (Breath Whoosh)** · kêu: từ trên đất hiện dần · vì sao: hiện dưới bước chân. Mốc máy: `C@hien+3:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Máy đứng. Từ to hoa nét 800-900 cao 66 px rộng 624 px, dưới lớp người đã tách; bản lật scaleY -0.58, đen 0.12, hở 14 px. Nhãn sans 600-700, chữ x 30 px, tracking -0.06em, bóng 3px 4px 3px đen 0.5, cách đầu vật bám 10-15 px, đi theo vật (210 và 385 px/giây). Nhãn mờ vào 7 khung, từ to mờ vào 8 khung sau 400 ms, mờ đi 8 khung khi người qua hết.

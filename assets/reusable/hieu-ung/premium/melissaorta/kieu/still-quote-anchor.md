@@ -4,6 +4,10 @@ Câu trích đứng yên tuyệt đối trong khi cảnh dưới cắt nhanh.
 
 **Họ:** Khoá hai, ba dòng · **Điểm:** 2/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**Im, cố ý** · vì sao: câu trích đứng yên, để giọng nói. Anh Long duyệt 28/12/2026.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Hai dòng 650 cỡ 76, chân 66 px (0.87); nguồn nét 100-200 cỡ 74 cách chân 109 px. Bật và tắt đúng khung cắt, giữ 4.87 s, cảnh dưới 0.5-0.65 s mỗi nhát.

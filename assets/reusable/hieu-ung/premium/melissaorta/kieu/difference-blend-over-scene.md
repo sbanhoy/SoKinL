@@ -4,6 +4,10 @@ Chữ đảo màu theo thứ nằm sau nó, như bị cắt lát theo khung cử
 
 **Họ:** Đảo màu nền · **Điểm:** 5/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**B Gió sáng êm + G Tia điện nhỏ (Soft Whoosh + Electric Zap)** · kêu: gió lúc trồi; 3 tia điện theo chớp · vì sao: chữ cắt lát chớp ba cái. Mốc máy: `B@hien+2:1 G@chop3:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 color #fff với mix-blend-mode difference: tường sáng ra than #38342F, khung cửa đen ra #C9C7CC, kính trắng ra đen, da cam ra xanh lam. HERE cao hoa 102 px, NOT trắng cao 60 px chồng 15 px. Vào translateY 90 px về 0 trong 18 khung, ease-out-expo, kèm 3 lần tắt đúng 1 khung ở khung 4, 6, 8. Giữ khoảng 7 khung. Ra translateY -260 px trong 18 khung tăng tốc, nhoè dọc 8-10 px, dòng to đi nhanh hơn dòng nhỏ.

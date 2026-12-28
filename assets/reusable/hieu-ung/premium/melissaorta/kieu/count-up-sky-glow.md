@@ -4,6 +4,10 @@ Con số khổng lồ mọc từ sau nóc nhà, đếm thẳng tới đích tron
 
 **Họ:** Neon, quầng, viết tay · **Điểm:** 5/5 · **Đã dựng nhại:** mốc 124 khớp 80/100
 
+## Tiếng
+
+**O Tích đếm + J Lấp lánh (UI Tick + Shimmer)** · kêu: tích dày rồi thưa; lấp lánh khi số dừng · vì sao: đếm số. Mốc máy: `O@keo:1 J@hien:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức đã thử (mốc 124)
 
 Lớp từ dưới lên: trời và cây; bóng tối #2A1020 lệch 9,9 px blur 11 đục .62; quầng #DA1F38 blur sigma 12 rồi alpha x1.45; mặt số = ảnh mây chiều cố định theo khung hình (trên #F9BE50, giữa #F7AE3B, đốm #F59F24 và #DB9A1F, dưới y 704 vàng #FFE92C với lõi #FFFF7A) cắt theo chữ bằng clip-path; dòng nhỏ trắng; mái nhà. Số: Arial Bold 319 px đắp nét 6,4 px, giãn -0.062em, canh giữa x 541, chân y 728 rồi 736. value = min(2000, 5000*(t-83ms)), đổi mỗi khung. Vào: scale 0.43, 0.68 (+67 ms), 0.86 (+133), 0.96 (+200), 1; chân số từ y 766 lên 728; blur đều 6, 5, 3, 1.2, 0 px. Dòng nhỏ: Helvetica Neue Bold 98 px, -0.068em, chìa quá mép phải 16 px, chân +47 px; square bắt đầu +233, feet +433; trồi 74 -> 28 -> 10 px (nhân 0,6 mỗi khung), blur dọc 9 -> 4 -> 0, đục .35 -> .8 -> 1. Vệt sáng: tâm x = 415 + 1,23*(t-700) px, skewX 29 độ, #FFF02E -> #FFFB8C -> #FFFEF0 -> đối xứng, rộng 270 px, thêm quầng vàng sigma 11 alpha x2. Ra: rơi 0, 9, 22, 42, 65, 111 px mỗi khung, blur dọc 5 px tăng dần, đục 0,9 rồi về 0.

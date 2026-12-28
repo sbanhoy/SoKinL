@@ -112,10 +112,12 @@ export type ChuMoProps = Partial<TuyChon> & {
   moc?: number[];
   /** dán lên mặt phẳng: 4 góc [trên trái, trên phải, dưới phải, dưới trái] trên khung hình, hoặc mảng mỗi khung một bộ tính từ bd. hop chỉ còn dùng rong, cao, can */
   dan?: BonGoc | readonly BonGoc[];
-  /** đỉnh đầu người, cho lối ra «hút về đầu»; mặc định dưới giữa khối */
+  /** đỉnh đầu người trên khung hình, cho lối ra «hút về đầu»; mặc định dưới giữa khối */
   dinhDau?: [number, number];
   /** chữ bám máy quay: nhận số khung video, trả tỉ lệ phóng quanh một điểm cố định trên khung và độ dời. Nền phóng thế nào thì đưa đúng thế ấy (045) */
   bam?: (khung: number) => { tiLe?: number; quanh?: [number, number]; x?: number; y?: number };
+  /** cú lắc, đung đưa của cả khối bắt đầu muộn bấy nhiêu khung (30 hình/giây): đặt bằng mốc từ nhấn khi từ nhấn nói sau, để từ nhấn mới là chữ mang cú lắc như gốc */
+  khoiTre?: number;
   /** false cho video minimal (UU-TIEN.md cấm chớp) */
   chop?: boolean;
 };
@@ -141,7 +143,7 @@ const gioVao = (K: KieuMo, khoi: Khoi, soTu: number, moc: number[] | undefined, 
   return khoi.mieng.map((m, i) => { const { tu, j } = cho[m.theoTruoc ? i - 1 : i]; return (moc[tu] * 30) / fps + j; });
 };
 
-export const ChuMo: React.FC<ChuMoProps> = ({ kieu, cau, hop, bd, kt, moc, chop = true, nen = "toi", luiDuoi = 0, dan, dinhDau, bam }) => {
+export const ChuMo: React.FC<ChuMoProps> = ({ kieu, cau, hop, bd, kt, moc, chop = true, nen = "toi", luiDuoi = 0, dan, dinhDau, bam, khoiTre = 0 }) => {
   const { fps } = useVideoConfig();
   const khung = useCurrentFrame();
   const k = ((khung - bd) * 30) / fps; // số đo gốc theo 30 hình/giây
@@ -162,7 +164,9 @@ export const ChuMo: React.FC<ChuMoProps> = ({ kieu, cau, hop, bd, kt, moc, chop 
   const mat = dan ? maTran(rong, cao, gocLuc(dan, (k * fps) / 30)) : undefined;
   const may = bam?.(khung);
   const [mx, my] = may?.quanh ? may.quanh.map((q, j) => ((may.tiLe ?? 1) - 1) * (tam[j] - q)) : [0, 0]; // phóng quanh điểm khác tâm khối = phóng quanh tâm rồi dời
-  const rieng = K.khoi?.(k, ktK);
+  const lac = k >= khoiTre ? K.khoi?.(k - khoiTre, ktK === undefined ? undefined : ktK - khoiTre) : undefined;
+  const w = khoiTre > 0 ? Math.min(1, (k - khoiTre) / 3) : 1; // chữ trước đang đứng yên: vào cú lắc êm trong 3 khung, không giật
+  const rieng = lac && w < 1 ? { x: (lac.x ?? 0) * w, y: (lac.y ?? 0) * w, xoay: (lac.xoay ?? 0) * w, tiLe: 1 + ((lac.tiLe ?? 1) - 1) * w } : lac;
   const ca = may ? { ...rieng, tiLe: (rieng?.tiLe ?? 1) * (may.tiLe ?? 1), x: (rieng?.x ?? 0) + mx + (may.x ?? 0), y: (rieng?.y ?? 0) + my + (may.y ?? 0) } : rieng;
   const hangCuoi = Math.max(...khoi.mieng.map((m) => m.hang));
   const thuTu = khoi.mieng.map((m, i) => ({ m, i })).sort((a, b) => (a.m.lop ?? 0) - (b.m.lop ?? 0) || a.i - b.i);
@@ -177,9 +181,12 @@ export const ChuMo: React.FC<ChuMoProps> = ({ kieu, cau, hop, bd, kt, moc, chop 
         const g = kr === undefined ? -1 : k - giay[i] - kr;
         if (K.ra === "hut" && g >= 0) {
           // khung đầu: bản chính mờ còn 0,72 kèm bản thu nhỏ; khung hai: chỉ còn tia toả tròn quanh đỉnh đầu
-          const ve = dinhDau ?? ([gx + khoi.rong / 2, hy + khoi.cao] as [number, number]);
+          // chữ đang phóng theo máy (bam) thì bản hút cũng phóng y vậy; dinhDau là điểm trên khung hình nên đổi ngược về hệ của khối
+          const T = may?.tiLe ?? 1, q = may?.quanh ?? tam, doi = [may?.x ?? 0, may?.y ?? 0];
+          const ve = (dinhDau ? dinhDau.map((d, j) => (d - doi[j] - q[j] * (1 - T)) / T) : [gx + khoi.rong / 2, hy + khoi.cao]) as [number, number];
+          const caHut = may ? { tiLe: T, x: (T - 1) * (ve[0] - q[0]) + doi[0], y: (T - 1) * (ve[1] - q[1]) + doi[1] } : undefined;
           const ban = g < HUT / 2 ? [[1, 0.72], ...[0.96, 0.86, 0.76, 0.66, 0.55, 0.45].map((t) => [t, 0.16])] : Array.from({ length: 26 }, (_, j) => [0.6 - 0.02 * j, 0.068]);
-          return ban.map(([t, d]) => <VeMieng key={`${i}-${t}`} m={m} s={{ ...s, tiLe: t }} bong={null} x={gx + m.x} y={hy + m.y} cuonY={0} duc={d} tam={ve} mat={mat} />);
+          return ban.map(([t, d]) => <VeMieng key={`${i}-${t}`} m={m} s={{ ...s, tiLe: t }} bong={null} x={gx + m.x} y={hy + m.y} cuonY={0} duc={d} tam={ve} mat={mat} ca={caHut} />);
         }
         const bong = m.bong !== undefined ? m.bong : laDao(m.ton) || m.ton === "den" ? null : coBong(K.bong, Math.min(1, khoi.k));
         return <VeMieng key={i} m={m} s={s} bong={bong} x={gx + m.x} y={hy + m.y} cuonY={cuon.y} duc={duc} tam={tam} mat={mat} ca={K.lacTu ? { ...ca, xoay: (ca?.xoay ?? 0) + K.lacTu(k - giay[i], m.hang === hangCuoi) } : ca} />;

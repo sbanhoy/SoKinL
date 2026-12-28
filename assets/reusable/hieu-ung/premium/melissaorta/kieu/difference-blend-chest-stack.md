@@ -4,6 +4,10 @@ Chữ trắng trước ngực hoà trộn Difference: trắng trên áo đen, xa
 
 **Họ:** Đảo màu nền · **Điểm:** 5/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**A Gió sáng, bật gấp (Bright Whoosh)** · kêu: khối trước ngực vào · vì sao: khoá khối đảo màu. Mốc máy: `A@nhanh:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 2-3 dòng nét 700-900, cao hoa 60-106 px, đường chân 0.85-1.1 lần cao hoa, xếp bậc thang lệch tới 160 px. Dòng Difference 100% ra #3F7E98 đến #5D95A8 trên da. Bản nhẹ: 65% trắng thường cộng 35% Difference, ra #C6D9E3. Vào: trượt từ trái 200-320 px, nhoè ngang 40-60 px về 0, 10-12 khung. Ra: mờ 2 khung hoặc cắt 1 khung, cụm sau chồng vào.

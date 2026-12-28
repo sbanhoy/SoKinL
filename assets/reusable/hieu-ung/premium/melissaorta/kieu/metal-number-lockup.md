@@ -4,6 +4,10 @@ Con số kim loại xám bạc cao bằng hai dòng chữ, hai nhóm bay từ ha
 
 **Họ:** Kim loại, ruột chữ · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**A Gió sáng, bật gấp + F Kim loại nặng (Bright Whoosh + Metal Hit)** · kêu: gió lúc bay vào; kim loại khi khoá · vì sao: số kim loại. Mốc máy: `A@nhanh:1 F@cham+2:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Số cao 420 px, nền #949494, dải sáng #FDFDFD rộng ~50 px nghiêng ~6 độ lượn sóng, dải phụ #C0C0C0. Hai dòng trắng Poppins 800 cao chữ x 108 và 128 px, chân cách 121 px, dòng đầu đè 95 px vào số. Vào: số (-290,+230), chữ (+300,+230) về 0, còn ~0,68 mỗi khung, 15 khung, nhoè theo hướng ~150 px. Bóng 0 6px 28px đậm 25%. Ra cắt cứng 1 khung.

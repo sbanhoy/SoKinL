@@ -4,6 +4,10 @@ Chữ đứng yên tuyệt đối qua phép cắt, ruột chữ là đoạn phim
 
 **Họ:** Kim loại, ruột chữ · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**N Nét bút, giấy (Paper Flip)** · kêu: đúng khung cắt cảnh, một tiếng giấy lướt · vì sao: chữ đứng yên qua chỗ cắt. Mốc máy: `N@tin:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Hai dòng kiểu Helvetica đậm, cao chữ x 142 và 170 px, khoảng dòng 0.55, khe 6 px, dòng trên đè dòng dưới. Dòng dưới background-clip text với phim chạy ngang khoảng 400 px/giây. Vào nháy 1,1,0,1,0,1. Cắt cảnh ở giữa đời chữ, từ khung cắt chèn lớp người lên trước chữ. Ra nháy đổi phiên hai dòng trong 7 khung. Bóng 0 5px 8px 0.35.

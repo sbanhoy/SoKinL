@@ -4,6 +4,10 @@ Khối so le sau đầu người, màu chữ đổi theo nền sáng hay tối (
 
 **Họ:** Khối chữ sau đầu · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**B Gió sáng êm (Soft Whoosh)** · kêu: từ màu đầu tiên trồi · vì sao: trồi so le, chữ mềm. Mốc máy: `B@nhanh+3:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Just a serif cỡ 100 (a nâng 29 px), client Poppins 600 cỡ 192, Voice serif nghiêng cỡ 205 lùi trái 232 px, memo nghiêng mảnh cỡ 125 nâng 22 px. Chân client tới Voice 103 px. Hai bản chữ chồng nhau: bản đậm #B99C22/#21427A lộ ở nền sáng, bản nhạt #FFF3A0/#A0F5E8 lộ ở nền tối (mặt nạ theo độ sáng video). Mỗi từ một hướng: dưới 40-190 px, trái 50 px, phải 60 px; 6-14 khung, trễ 5-6 khung. Ra mờ từng cụm 170-230 ms theo thứ tự đọc. Chữ đứng yên, máy lia dưới chữ.

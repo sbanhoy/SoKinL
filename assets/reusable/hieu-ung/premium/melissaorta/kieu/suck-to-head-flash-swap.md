@@ -6,6 +6,10 @@
 
 **Họ:** Khối chữ sau đầu · **Điểm:** 4/5 · **Đã dựng nhại:** mốc 006 khớp 84/100
 
+## Tiếng
+
+**A Gió sáng, bật gấp + K Hút ngược (Bright Whoosh + Reverse Cymbal)** · kêu: gió lúc trồi; hút ngược tới khung biến mất · vì sao: hút về đỉnh đầu rồi đổi câu. Mốc máy: `A@mo+2:1 K@ra:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức đã thử (mốc 006)
 
 Poppins ExtraBold, letter-spacing -0.07em, scaleX khoảng 1,04. Cụm 1 (hộp 740x550, gốc 190,480): Now 134px x234 chân186 xoay1,7; this 134px x194 chân270 xoay1,3; home 170px x133 chân358 xoay1. Cụm 2: is 130px x270 chân182; worth 130px x149 chân269; catching 145px x58 chân364. Lớp: dòng dưới đè dòng trên, tất cả sau người. Vào: y(k)=150*0,73^k px từ dưới lên, k khung 30fps; nhoè dọc stdDev=0,28*vận tốc(px/khung); mờ 0,2/0,5/0,85/1 ở khung 0-3. Khung đầu tính từ t=0,2s: Now -3, this 2, home 7, is 19 đến 22, worth 22, catching 26. catching tắt hẳn ở khung 8,10,12 sau vào. Màu #fdfdfd đục; this = gradient ngang 93deg trắng 0-22%, xám #dddcde đến #d9d8da 23-63%, trắng 64-77%, vạch #a9a8aa 80%, #cfcecf 82-87%, trắng; worth = gradient 176deg trắng, vạch #a5a4a6 ở 36%, trắng, #c0bfc2 ở 52%, trắng từ 66%, phủ xám nhạt #e0dfe3 70% ở phần rth. Đổi cụm: khung +633 bản chính mờ còn 0,72 kèm 6 bản thu nhỏ 0,96 đến 0,45 quanh đỉnh đầu; khung +667 chỉ còn 26 bản chồng tỉ lệ 0,60 xuống 0,10, mỗi bản đục 0,068; +700 loé trắng. Ra cụm 2: đứng yên, mờ từng dòng từ trên xuống, mỗi dòng khoảng 5 khung (ở +2533: is 0, worth 0,33, catching 0,78).

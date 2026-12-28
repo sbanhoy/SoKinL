@@ -6,6 +6,10 @@ Ba thanh tìm kiếm tối trong xếp dọc trên đầu, mỗi thanh ra theo t
 
 **Họ:** Phụ kiện và thẻ · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**L Phím gõ + M Chạm kính (Keyboard Click + Glass Clink)** · kêu: phím khi gõ tìm; kính khi thanh mở · vì sao: thanh tìm kiếm. Mốc máy: `M@dot1:1 L@dot+5:1 L@dot+8:1 L@dot+11:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Thanh 523x89 px bo 36, đen 0.25, cách 123 px. Nút 71 px bo 22 #1E1E1E scale 0 lên 1 trong 12 khung, trễ 6 khung. Chữ hoa cao 23 px lộ trái sang phải bằng dốc mờ 140 px trong 14 khung. Kính lúp vẽ nét 12 khung. Thanh trồi 38 px trong 18 khung. Thanh cuối nằm sau tóc.

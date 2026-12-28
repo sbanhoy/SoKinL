@@ -4,6 +4,10 @@ Phụ đề hai dòng cùng cỡ, dòng dưới nổi lên chạm dòng trên.
 
 **Họ:** Phụ đề chạy · **Điểm:** 3/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**Im, cố ý** · vì sao: phụ đề hai dòng. Anh Long duyệt 28/12/2026.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Nét 700 cỡ khoảng 105, chân cách 58 px (0.55 em, bằng đúng cao chữ x), canh giữa, dòng 2 trễ 6 khung. translateY 170→0 trong 15 khung ease mũ, opacity 0.2→1 trong 8 khung, nhoè dọc 35→0. Cắt phụt, cụm sau vào cùng khung.

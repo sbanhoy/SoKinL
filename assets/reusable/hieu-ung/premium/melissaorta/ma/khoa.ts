@@ -7,6 +7,7 @@ export type Cot = {
   /** sâu dưới chân chữ, dương là xuống */ duoi: Float64Array;
   /** 1 = đỉnh cột là dấu */ dTren: Uint8Array;
   /** 1 = đáy cột là dấu nặng */ dDuoi: Uint8Array;
+  /** như `tren`, `duoi` nhưng chỉ tính thân chữ, bỏ dấu; thiếu thì coi như không có dấu */ tTren?: Float64Array; tDuoi?: Float64Array;
 };
 export type Loai = "thuong" | "khoa" | "mem";
 export type Cum = { s: string; loai: Loai };
@@ -42,14 +43,16 @@ export const chiaTu = (soTu: number[]) => {
 };
 
 /** Dời hình chiếu: dx sang phải, dy xuống dưới. */
-export const doiCot = (c: Cot, dx: number, dy: number): Cot => ({ ...c, x0: c.x0 + Math.round(dx), tren: c.tren.map((v) => v - dy), duoi: c.duoi.map((v) => v + dy) });
+export const doiCot = (c: Cot, dx: number, dy: number): Cot => ({ ...c, x0: c.x0 + Math.round(dx), tren: c.tren.map((v) => v - dy), duoi: c.duoi.map((v) => v + dy), tTren: (c.tTren ?? c.tren).map((v) => v - dy), tDuoi: (c.tDuoi ?? c.duoi).map((v) => v + dy) });
 
 export const chongCot = (cs: Cot[]): Cot => {
   const x0 = Math.min(...cs.map((c) => c.x0));
   const n = Math.max(...cs.map((c) => c.x0 + c.tren.length)) - x0;
-  const ra: Cot = { x0, tren: new Float64Array(n).fill(-Infinity), duoi: new Float64Array(n).fill(-Infinity), dTren: new Uint8Array(n), dDuoi: new Uint8Array(n) };
+  const ra: Cot = { x0, tren: new Float64Array(n).fill(-Infinity), duoi: new Float64Array(n).fill(-Infinity), dTren: new Uint8Array(n), dDuoi: new Uint8Array(n), tTren: new Float64Array(n).fill(-Infinity), tDuoi: new Float64Array(n).fill(-Infinity) };
+  const rT = ra.tTren as Float64Array; const rD = ra.tDuoi as Float64Array;
   for (const c of cs) for (let i = 0; i < c.tren.length; i++) {
     const j = c.x0 - x0 + i;
+    rT[j] = Math.max(rT[j], (c.tTren ?? c.tren)[i]); rD[j] = Math.max(rD[j], (c.tDuoi ?? c.duoi)[i]);
     if (c.tren[i] > ra.tren[j]) { ra.tren[j] = c.tren[i]; ra.dTren[j] = c.dTren[i]; }
     if (c.duoi[i] > ra.duoi[j]) { ra.duoi[j] = c.duoi[i]; ra.dDuoi[j] = c.dDuoi[i]; }
   }
@@ -59,9 +62,11 @@ export const chongCot = (cs: Cot[]): Cot => {
 export type CachKhoa = {
   /** cột không dấu được đè chừng này px; bỏ trống = cột nào cũng giữ khe */ de?: number;
   /** đuôi g, y, p của hàng trên chỉ tính sâu tối đa chừng này px, trừ chỗ có dấu; chỉ dùng khi hai hàng khác màu */ cat?: number;
+  /** dấu trên của hàng dưới được đè lên thân hàng trên chừng này px (anh Long 28/12: dòng khít như gốc, dấu đè nhẹ được) */ deDau?: number;
+  /** dấu nặng của hàng trên được chìm xuống hàng dưới chừng này px */ deNang?: number;
 };
 /** Khoảng từ chân hàng trên xuống chân hàng dưới sao cho cột chật nhất còn đúng khe. `noi`: xét cả cột lân cận. */
-export const khoaHang = (tren: Cot, duoi: Cot, khe: number, noi: number, { de, cat = Infinity }: CachKhoa = {}): number => {
+export const khoaHang = (tren: Cot, duoi: Cot, khe: number, noi: number, { de, cat = Infinity, deDau = 0, deNang = 0 }: CachKhoa = {}): number => {
   let buoc = -Infinity;
   for (let i = 0; i < duoi.tren.length; i++) {
     if (duoi.tren[i] === -Infinity) continue;
@@ -69,8 +74,13 @@ export const khoaHang = (tren: Cot, duoi: Cot, khe: number, noi: number, { de, c
       const t = duoi.x0 + j - tren.x0;
       if (t < 0 || t >= tren.duoi.length || tren.duoi[t] === -Infinity) continue;
       const coDau = tren.dDuoi[t] === 1 || duoi.dTren[i] === 1;
-      const day = coDau ? tren.duoi[t] : Math.min(tren.duoi[t], cat); // gặp dấu thì đuôi g, y tính đủ: «gần» không được thành «gân»
-      buoc = Math.max(buoc, day + duoi.tren[i] + (de === undefined || coDau ? khe : -de));
+      // thân gặp thân: khít đúng mức của kiểu, như chữ không dấu ở bản gốc
+      const than = Math.min((tren.tDuoi ?? tren.duoi)[t], cat) + (duoi.tTren ?? duoi.tren)[i] + (de === undefined ? khe : -de);
+      if (than > buoc) buoc = than;
+      if (!coDau) continue;
+      // gặp dấu: đuôi g, y tính đủ («gần» không được thành «gân»), dấu chỉ được đè tới mức cho phép
+      const nhuong = Math.min(duoi.dTren[i] === 1 ? deDau : Infinity, tren.dDuoi[t] === 1 ? deNang : Infinity);
+      buoc = Math.max(buoc, tren.duoi[t] + duoi.tren[i] + khe - nhuong);
     }
   }
   return buoc;

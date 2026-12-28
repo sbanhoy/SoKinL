@@ -4,6 +4,10 @@ Một từ thư pháp rộng gần hết khung nằm sau đầu, đi kèm sans n
 
 **Họ:** Neon, quầng, viết tay · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**B Gió sáng êm + N Nét bút, giấy (Soft Whoosh + Paper Flip)** · kêu: gió lúc chữ thu về; nét bút theo nét viết · vì sao: thư pháp lớn viết dần. Mốc máy: `B@mo+5:1 N@hien+6:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Copperplate rộng 800-820 px, cao hoa 172-235 px, sau người; đầu che 120-230 px. Bản đỏ: nền khử màu, sans 800 cao hoa 145 trượt từ phải 550 px, viết tay từ trái trên 750 px, phần dư nhân 0.75 mỗi khung, 500-570 ms, nhoè ngang 60-80 px, giãn chữ 0.15em về 0, màu #8C1022 sáng dần thành #FF9DB6, quầng 12 px và 70 px; ra mờ 200 ms. Bản trắng: chữ dính cảnh khi máy lia, trượt 330 px trong 670 ms, xoay -6, +4, về 0; sans 300 cao x 57 nằm trước người, từng từ lên từ dưới 145-330 px trong 330-400 ms; ra cắt cứng.

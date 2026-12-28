@@ -6,6 +6,10 @@ Chữ không có màu riêng: tối trên nền sáng, hoá trắng khi đè lê
 
 **Họ:** Đảo màu nền · **Điểm:** 5/5 · **Đã dựng nhại:** mốc 035 khớp 90/100
 
+## Tiếng
+
+**H Bật tròn (UI Pop)** · kêu: khung nhãn hiện cứng · vì sao: nhãn dán lên mặt vật. Mốc máy: `H@dau:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức đã thử (mốc 035)
 
 Hai div cùng perspective:1500px, perspective-origin = tâm khung (540,960), transform-origin tại góc tường (670,300 trong khung). Trái rotateY(-42.9deg) rotateX(.96deg) rotateZ(2.85deg); phải rotateY(8.3deg). Poppins 800 đứng: What 139 (x -428, chân -97), do 131 (-460,-3), you 132 (-286,-3), know 144 (-444,95), about 200/89 (-280,161), that 113 (19,-102), house 115 (15,-6), coming up in 200/57.6 (18,40), Lehigh? 106.6 (13,132); toạ độ so bản lề. know, house, Lehigh? tô #efefef mix-blend-mode:difference; dòng khác trắng, bóng 4px 6px 6px .28. Vào: translateY 217 về 0 trong mặt phẳng, 571ms cubic-bezier(.15,.72,.26,.985), gọi p là tiến độ: độ đục dòng tối = .96p, dòng trắng = 1-(1-p)^2, nhoè dọc .17 x vận tốc. Giờ vào: What 114, do 167, you 243, about 267, know 288, that 364, house 427, coming 440, Lehigh 766 ms. Tường loé brightness 1.2 (+300) về 1 lúc +600. Ra: translateY 0 về -250/-280 (dòng tối -335/-400), 1006ms cubic-bezier(.65,.02,.78,.34), mờ cùng đường cong, bắt đầu What 1414, do 1442, you 1474, that 1495, know 1517, house 1559, about 1571, Lehigh 1654.

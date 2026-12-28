@@ -4,6 +4,10 @@ Kính lúp phát sáng bay tới từ khoá, phóng to nó và che lúc đổi s
 
 **Họ:** Phụ kiện và thẻ · **Điểm:** 5/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**A Gió sáng, bật gấp + M Chạm kính (Bright Whoosh + Glass Clink)** · kêu: gió sáng ngay trước khi kính vào; chạm kính khi soi trúng · vì sao: kính lúp. Mốc máy: `A@bd-1:1 M@dau:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Câu trắng nghiêng nét 400 và từ khoá nghiêng nét 800 #FFFB1E cùng cỡ, cao x 70 px, giãn -0.05 em, cả câu luôn tự canh giữa. Kính: vòng ngoài 230 px, nét 23 px, quầng 28 px, lòng 185 px phóng 1.7 lần. Kính bay cung khoảng 430 px trong 8 khung, cán xoay 5 tới 55 độ. Từ vàng hiện 1 ký tự mỗi khung, mỗi ký tự mờ lên 5 khung. Đổi từ dưới kính bằng tan chồng 5 khung. Kính co về 0.3 trong 5 khung rồi thành biểu tượng kế.

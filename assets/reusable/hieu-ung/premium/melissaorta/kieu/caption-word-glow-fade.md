@@ -4,6 +4,10 @@ Phụ đề một dòng, từng từ sáng dần tại chỗ đã chừa sẵn, 
 
 **Họ:** Neon, quầng, viết tay · **Điểm:** 3/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**Im, cố ý** · vì sao: phụ đề sáng từng từ. Anh Long duyệt 28/12/2026.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Sans 700 nghiêng 12 độ, cao x 43 px, #FFF42A, giãn -0.03em, rộng 767, chân y 1413. Bóng 0/3/15 rgba(255,90,90,.45). Mỗi từ opacity 0 lên 0.65 trong 100 ms rồi lên 1 trong 450 ms, lệch 200-233 ms. Tắt cứng.

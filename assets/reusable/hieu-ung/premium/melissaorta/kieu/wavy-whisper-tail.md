@@ -4,6 +4,10 @@ Tiếng kéo dài đi vòng sau lưng, từng chữ xoay lô xô và nhỏ dần
 
 **Họ:** Chuyển động riêng · **Điểm:** 2/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**C Hơi thở (Breath Whoosh)** · kêu: đuôi chữ lượn sóng · vì sao: lời thì thầm. Mốc máy: `C@mo+6:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Tách ký tự, cỡ từ 137 px xuống ~70 px, chấm 14 px; chân dốc lên 11-12 độ; xoay xen kẽ -9 đến -27 độ; bóng 4px 4px 8px đậm 30%; mờ vào 18 khung, scaleX 0,85 lên 1 gốc bên phải; mờ ra 11 khung; sau người.

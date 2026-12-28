@@ -4,6 +4,10 @@ Ba từ nhỏ rải đều trên lưng một từ rất to, rơi quá đích r�
 
 **Họ:** Khoá hai, ba dòng · **Điểm:** 5/5 · **Đã dựng nhại:** mốc 094 khớp 86/100
 
+## Tiếng
+
+**A Gió sáng, bật gấp + E Đập trầm điện ảnh (Bright Whoosh + Cinematic Impact)** · kêu: gió lúc rơi; đập trầm khi bắt đầu đu · vì sao: rơi 387 px rồi đu. Mốc máy: `A@nhanh:1 E@cham+2:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức đã thử (mốc 094)
 
 Font Inter Tight trắng. Dòng 1 ba từ 400 cỡ 106 giãn -0,03em (isn't -0,068em), trái ở 94 / 340 / 616 trên bề ngang 88-765 của từ to; dòng 2 'numbers' 700 cỡ 178 giãn -0,042em; chân cách khoảng 115-125 px lúc yên. Độ lệch y so với chỗ yên, mỗi khung: numbers -305,-72,+44,+92,+120,+126,+118,+104,+86,+67,+48,+31,+15,+3,-8,-15,-19,-21,-22,-20,-14,-7,-1,+3,+5,0; từ nhỏ -108,-17,+35,+65,+81,+88,+90,+87,+81,+72,+62,+41,+22,+8,-1,-4,-4,-1,+2,+4,0. Hàm gần đúng sau khi chạm: lò xo damping ratio 0,47, chu kỳ 26 khung. Xoay từng từ quanh chân giữa: góc = 5 độ * e^(-k/20) * cos(2*pi*k/28), k tính từ lúc từ vào (numbers: 3,5 độ ở khung 1, 0 ở khung 7, -2,6 ở khung 14, +1,3 ở khung 28); x lắc theo, trễ khoảng 5 khung so với góc, biên độ 9 px (numbers), 10 px (it), 8 px (isn't), the gần 0. Giờ vào (khung): it 4, isn't 6, numbers 10, the 12. Opacity 0,45;0,8;0,96;1. Nhoè DỌC MÀN HÌNH (đặt filter ngoài phép xoay) stdDev = 0,12 * vận tốc px/khung. Bóng 0 3px 5px đen 0,25. Dòng nhỏ nằm trên khi rơi. RA: cắt phụt dòng 1, đúng 1 khung sau cắt numbers.

@@ -4,6 +4,10 @@ Câu dài 7 đến 10 từ xây thành khối gạch: từ khoá to ăn chiều 
 
 **Họ:** Khối chữ sau đầu · **Điểm:** 5/5 · **Đã dựng nhại:** mốc 050 khớp 85/100
 
+## Tiếng
+
+**A Gió sáng, bật gấp (Bright Whoosh)** · kêu: dòng cuối khoá chỗ, các viên trước im · vì sao: gạch xếp, chỉ viên chốt đáng kêu. Mốc máy: `A@cham-2:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức đã thử (mốc 050)
 
 Poppins 800, giãn -0,04em. Trồi 198 px, còn lại nhân 0,83 mỗi khung 30/giây; đục 0,2 + 0,08 mỗi khung; nhoè dọc sigma 0,42 lần quãng đi mỗi khung, tối đa 18. Chân chữ trong hộp (200,190): Let 281, me 289, show 362, you 370, what 432, everybody's 496, fighting 579, over 585. Từ trái xoay -2,5 độ, từ phải +0,5. Giờ vào ms: 133, 200, 267, 333, 467, 633, 967, 1067. show và fighting đen thật; everybody's trắng + difference, tắt hẳn ở khung 8, 10, 12. Bóng 5 6 5 đen 0,35 cho chữ thường.

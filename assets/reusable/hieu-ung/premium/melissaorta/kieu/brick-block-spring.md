@@ -4,6 +4,10 @@ Cả câu bảy từ thành tường gạch, vào một phát, nảy nhẹ.
 
 **Họ:** Khối chữ sau đầu · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**A Gió sáng, bật gấp + E Đập trầm điện ảnh (Bright Whoosh + Cinematic Impact)** · kêu: gió lúc bung; đập trầm khi chạm chỗ · vì sao: cả câu nảy vào một phát. Mốc máy: `A@nhanh:1 E@cham:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Bốn hàng, chân cách 66/74/73 px. So Didone nghiêng 900 cỡ 155; mỗi hàng sau ghép Montserrat 800 nghiêng cỡ 117 với Montserrat 300-400 cỡ 74-87, đậm đổi bên. Đuôi y chui vào khe hàng dưới 27-30 px. Khối translateY 160→0 kiểu lò xo vọt 17 px, tới nơi sau 3 khung, yên sau khoảng 400 ms. Bóng cứng 4px 4px 3px xám đen 0.6. Vệt sáng cam 6 khung ở chỗ nối. Ra cắt phụt.

@@ -4,6 +4,10 @@ Từ bật cứng đúng tiếng nói, từ cuối cụm cũ thành dòng đầu
 
 **Họ:** Chuyển động riêng · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**O Tích đếm (UI Tick)** · kêu: mỗi ô dừng · vì sao: ô cuộn thay từ. Mốc máy: `O@nhip:1 O@cham:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Grotesk kiểu Helvetica nét 500-700, giãn -0.06 em, tỉ lệ cỡ 0.44 / 1 / 0.69, một từ màu #3DB9E1. Từ mới bật 1 khung hoặc trượt từ trái 410 px trong 9 khung (đục 0.4 lên 1) về mép phải chung. Đường chân 0.77-1.0 lần cao nét lên. Lớp sau người có từ Now đen cao 344 px trồi 280 px trong 9 khung.

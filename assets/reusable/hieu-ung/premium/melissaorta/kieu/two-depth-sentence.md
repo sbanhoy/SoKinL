@@ -4,6 +4,10 @@ Một câu tách hai tầng sâu: phần đầu sau tóc trên trời hoặc tư
 
 **Họ:** Chuyển động riêng · **Điểm:** 5/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**C Hơi thở (Breath Whoosh)** · kêu: tầng sau hiện; tầng trước im · vì sao: hai tầng sâu, êm. Mốc máy: `C@mo+3:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Cụm sau: 3 dòng nét 700, cao hoa 80 px, đường chân 80-83 px, màu nhấn / đen / trắng, dòng cuối bị tóc che 20-35 px. Cụm trước ngực: 1-2 dòng trắng. Vào từ trái 235 px giảm mũ (hằng số khoảng 170 ms), đục 0.15 lên 1 trong 20 khung. Cụm hai vào theo lời, trễ khoảng 1.3 s. Cắt cả hai cùng lúc.

@@ -4,6 +4,10 @@ Chữ khối kim loại cao bằng khu phố mọc dọc đại lộ, mũi tên 
 
 **Họ:** Dán vào kiến trúc · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**A Gió sáng, bật gấp + F Kim loại nặng (Bright Whoosh + Metal Hit)** · kêu: gió sáng ngay trước khi hiện; kim loại khi chữ đứng · vì sao: khối kim loại khổng lồ. Mốc máy: `A@bd+2:1 F@bd+11:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Three.js text hẹp 700 cao 259-289 px, dày khoảng 12%, mặt #7E8387, mặt trên trắng, viền sáng 2 px. Mũi tên trắng 102x149 px xoay 180->0 và duỗi cong trong 5 khung; nhãn sans 700 cao 30 px trồi khe che từng ký tự 6 khung; 7-9 khung sau mỗi ký tự khối từ thuỷ tinh thành đặc 6 khung, thứ tự lộn xộn, tổng 9 khung. Máy lùi 46%/giây rồi chậm. Ra đảo ngược khoảng 6 khung chồng lên cú lia nhoè.

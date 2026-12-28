@@ -4,6 +4,10 @@ Câu mảnh nổi lên rất chậm, rồi co lại nhường chỗ cho câu đ�
 
 **Họ:** Khoá hai, ba dòng · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**C Hơi thở + A Gió sáng, bật gấp (Breath Whoosh + Bright Whoosh)** · kêu: hơi thở ở câu mảnh; gió ở câu đậm · vì sao: mảnh dẫn, đậm chốt. Mốc máy: `C@mo+2:1 A@hien+3:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Dòng mảnh 300-400 trắng cao nét lên 157 px, hai từ trồi 108 và 142 px trong 36 khung, mờ 0.4 lên 1. Khi từ đậm vào: dòng mảnh scale còn 0.70 trong khoảng 5 khung với nhoè toả. Từ đậm 800 nghiêng 12 độ, vàng #FFEB55 tới #F9CF45, cao nét lên 132 px, vào 12 khung, trễ 6 khung, đè dòng mảnh 17 px. Ra bằng vật che ống kính rồi cắt.

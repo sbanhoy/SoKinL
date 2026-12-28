@@ -4,6 +4,10 @@ Bốn dòng trượt từ mép trái vào sau người, từ mang nghĩa lấy m
 
 **Họ:** Chuyển động riêng · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**D Quất máy (Whip Whoosh)** · kêu: khung trượt nhanh nhất · vì sao: trượt ngang 666 px. Mốc máy: `D@nhanh+1:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Poppins 800, cỡ 184/184/184/205 px, khoảng dòng 0.64, trắng, #F7931E, trắng, #4FF4FF. Trượt ngang ít nhất 390 px trong 8 khung, mỗi bước khoảng 0.65-0.8 bước trước, nhoè ngang 40-60 px về 0 sau 4 khung, đặc ngay từ đầu. Trễ 170-330 ms theo lời. Khối bám phông, trôi 280 px/giây theo máy.

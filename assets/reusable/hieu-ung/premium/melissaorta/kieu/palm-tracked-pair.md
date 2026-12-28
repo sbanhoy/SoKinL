@@ -6,6 +6,10 @@ Hai cặp chữ (sans trắng + serif nghiêng vàng chanh phát quầng) nằm 
 
 **Họ:** Chuyển động riêng · **Điểm:** 5/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**H Bật tròn (UI Pop)** · kêu: mỗi bàn tay một tiếng · vì sao: chữ nằm trên hai lòng bàn tay. Mốc máy: `H@dot1+3:1 H@dot2+3:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Sans 700 cao chữ hoa 50 px giãn -0,04 em; serif nghiêng cao 44 px màu #F7FA1E đặt thấp hơn 30 px, đè trước 15 px, cùng tâm. Quầng 0 0 30px rgba(247,250,30,.35); trắng bóng 0 3 8 px đen 0,3. Neo track cổ tay, chân chữ cách lòng tay 8-10 px, lọc mượt khoảng 5 khung. Vào: đi lên khoảng 236 px trong 16 khung theo tay, mặt nạ mờ trái sang phải 8 khung. Cặp hai sau 29 khung. Ra: theo tay hạ khoảng 130-168 px, vào giữa 60-70 px, tan 5 khung trái sang phải.

@@ -4,6 +4,10 @@ Chữ dán vách, từ trượt dọc mặt vách và trồi từ chân vách, b
 
 **Họ:** Dán vào kiến trúc · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**D Quất máy (Whip Whoosh)** · kêu: khung chữ trượt nhanh nhất · vì sao: trượt dọc vách 693 px. Mốc máy: `D@nhanh:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Lớp matrix3d theo vách, overflow hidden đúng hình vách, chân chữ dốc 22-27 độ. Từ 1 Poppins 300 đen; từ 2 Poppins 700 gradient dọc #0D0D0D -> #B9B3B2 trượt từ phải 240 px trong 7 khung cubic-bezier(.16,1,.3,1), không mờ. Cặp sau: Poppins 300 trắng bóng 2 5 6 px đen 0,35, serif nghiêng 600 #E6F018 hai đầu #55570F; mỗi từ lên 150 px trong 6-10 khung, trễ 3 khung, opacity 0,4->1 trong 5 khung. Ra: mờ 8 khung hoặc blur 14 px + mờ 3 khung.

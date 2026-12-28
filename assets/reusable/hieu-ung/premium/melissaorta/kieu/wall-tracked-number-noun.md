@@ -4,6 +4,10 @@ Số cộng danh từ dán lên tường hoặc đứng trên bàn, phóng to th
 
 **Họ:** Dán vào kiến trúc · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**C Hơi thở (Breath Whoosh)** · kêu: con số hiện · vì sao: dán tường, trôi theo máy. Mốc máy: `C@mo+2:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Hai cách khoá: số trên từ (028, cùng sans nghiêng 700, số vàng #fac314 cao 211 px, từ trắng, chữ x 171 px thu về 61 px) hoặc số cạnh từ (057 và 047, số sans 700 cao 120-152 px cộng chữ viết tay cao 142-170 px, khe 10-20 px). Vào: số mờ 4 khung, từ sau 2-3 khung mờ 5-6 khung; 057 thêm tách màu 5 px ở số và nhoè ngang 50 px về 0 ở từ. Giữ: bám tường, bề rộng tăng 40-50%/giây (047 gấp đôi trong 0.5 giây). Nối cảnh bằng loé trắng 6-12 khung phủ cả chữ. Ra: mờ tuyến tính 300-400 ms khi vẫn đang phóng.

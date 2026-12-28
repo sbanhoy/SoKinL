@@ -4,6 +4,10 @@ Phụ đề một từ, đổi cứng, vị trí cố định, không hoạt ả
 
 **Họ:** Phụ đề chạy · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**Im, cố ý** · vì sao: phụ đề từng từ. Anh Long duyệt 28/12/2026.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Poppins 600, cỡ khoảng 115 px, trắng, chân y 1567/1920, canh giữa. Bóng đen mềm 0 2px 10px 0.5. Đổi từ không khung trống, từ ngắn nhất 3 khung, từ cuối giữ ít nhất 870 ms. Cắt cảnh rơi vào giữa từ. Tắt khi có cụm lớn.

@@ -6,6 +6,10 @@ Từ mảnh 200-300 đi cạnh từ đậm 700, từ chốt to nhất, chuyển 
 
 **Họ:** Khoá hai, ba dòng · **Điểm:** 5/5 · **Đã dựng nhại:** mốc 079 khớp 87/100
 
+## Tiếng
+
+**A Gió sáng, bật gấp + G Tia điện nhỏ (Bright Whoosh + Electric Zap)** · kêu: gió lúc trồi; tia điện theo nhịp chớp · vì sao: từ cuối chớp. Mốc máy: `A@nhanh:1 G@chop3:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức đã thử (mốc 079)
 
 Font Lexend. Dòng 1: 'fewer' 250 cỡ 102 giãn -0,056em + 'trips' 680 cỡ 117 giãn -0,027em, khe 3 px, chân lệch 2 px. Dòng 2: 'across' 250 cỡ 109 giãn -0,028em, thụt phải 109 px, chân +72. Dòng 3: 'Town' 800 cỡ 176 giãn -0,019em, chân +99, nằm DƯỚI các dòng khác, tô linear-gradient trái sang phải #C8CFC8 0%, #DCDEDA 35%, #FFF 100%. Cả khối sau mặt nạ người. Bóng 0 2px 5px đen 0,3. VÀO từng từ: translateY 195px * 0,80^k (k khung 30/giây; bảng đo 195,167,139,111,88,70,57,46,37,29,23,18,14,11,9,7,5,4,3,2,1,0), khung bắt đầu trượt: fewer 0, trips 2, across 2,5, Town 7; khung bắt đầu hiện: 2, 3, 5, 7. Nhoè dọc stdDev = 0,34 * vận tốc px/khung. Opacity 0,36;0,6;0,72;0,77;0,8;0,84;0,9;0,94;0,97;1. Town tắt hẳn 1 khung ở khung thứ 10, 12, 14 sau khi vào. GIỮ: gần như đứng yên. RA (lật ngược lối vào): translateY âm 0,1,2,3,5,8,12,16,21,28,36,45,57,71,89,108,131,160,205,270 px mỗi khung (khoảng x1,25), lệch khung Town -1, trips 0, across +0,4, fewer +2; opacity giữ khoảng 0,95 tới khung 9 rồi 0,87;0,81;0,74;0,57;0,35;0; nhoè như lúc vào.

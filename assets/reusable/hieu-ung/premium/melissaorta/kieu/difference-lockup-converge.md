@@ -4,6 +4,10 @@ Khối 4 mảnh chữ khoá chặt, mỗi mảnh bay vào từ một hướng, m
 
 **Họ:** Đảo màu nền · **Điểm:** 5/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**K Hút ngược (Reverse Cymbal)** · kêu: dồn tới đúng khung bốn mảnh khoá · vì sao: bốn mảnh bay về. Mốc máy: `K@cham:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Phủ nền đen 35% trong 8 khung. Hộp gốc (160,410): your serif nghiêng cao x 70 px, chân y160, x458-708; Duplex grotesk 700-800 cao chữ hoa 141 px, chân 283, x142-668; in serif nghiêng cao x 100, chân 392, x66-212; Lehigh grotesk nghiêng 500 cao chữ hoa 141, chân 443, x230-698. Đuôi y đè trước Duplex 33 px, đuôi p chui khe L-e 35 px. mix-blend-mode difference màu #FFFFB0 / #B0FFF5 / #FFFFFF, bóng 3 4 6 px đen 0,5 ở lớp riêng. Vào 10 khung cubic-bezier(.16,1,.3,1): Duplex từ dưới 152 px, your từ trái 100 px, in từ trái 65 px, Lehigh từ phải khoảng 140 px; trễ 1 khung mỗi mảnh; blur theo hướng 40->0 trong 5 khung; opacity 0,25->1 trong 9 khung. Đứng yên tuyệt đối trên khung. Quét sáng mái 6 khung sau khi chữ dừng 2 khung. Ra: mờ từng dòng từ dưới lên, 6 khung mỗi dòng, trễ 2 khung.

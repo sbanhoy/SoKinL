@@ -4,6 +4,10 @@ Thanh trắng ngang tầm mắt, chữ khoét thủng nhìn xuyên ra nền, đ�
 
 **Họ:** Phụ kiện và thẻ · **Điểm:** 5/5 · **Đã dựng nhại:** mốc 041 khớp 91/100
 
+## Tiếng
+
+**D Quất máy (Whip Whoosh)** · kêu: thanh trắng bung từ giữa · vì sao: bung ngang. Mốc máy: `D@bd+2:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức đã thử (mốc 041)
 
 Thanh 820x111 px góc vuông tại x140 y476 (khung 1080x1920), nằm SAU người, trước nền. Nền thanh = trắng nhân hai gradient: (a) góc trên trái linear từ rgb176 tại góc tới trắng sau 78 px theo hướng (0.37, 0.93), chặng 0:176, .25:204, .55:232, 1:255; (b) góc trên phải linear theo hướng (0.568, -0.823), rộng 58 px, tâm tại (681, 4) trong thanh, smoothstep trắng sang #606060. Chữ KHOÉT THỦNG (destination-out hoặc mask) Inter 640, 97,6 px, ls -0,2 px: PRICED bắt đầu cách mép trái 23,5 px (mép chữ P 29 px), OUT cách mép trái 595 px, chân chữ cách đỉnh thanh 92 px. Vào từ T0: thanh rộng đủ ngay, cao theo khung 30 fps = 3, 14, rồi 111 - 68*0,6^(k-2), nở đều từ đường giữa. Chữ cắt trong thanh, translateY = 62*(1-p)^2, p = (t-T0)/400 ms; OUT trễ 97 ms. Không nhoè, không mờ. Ra: opacity = 1 - (t/267 ms)^1,4 cho cả thanh.

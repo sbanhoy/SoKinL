@@ -4,6 +4,10 @@ Logo vàng phát sáng ghép từ mảnh đa giác tại chỗ trên nền trờ
 
 **Họ:** Kết video · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**K Hút ngược + J Lấp lánh (Reverse Cymbal + Shimmer)** · kêu: dồn tới khung ghép xong; lấp lánh vàng · vì sao: mảnh vàng ghép trên trời. Mốc máy: `K@cham+8:1 J@cham+8:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Nền tối còn 0.45 trong 500 ms. Mặt nạ 20-30 đa giác Voronoi nở 0 lên 1 trong 170-230 ms, khởi ngẫu nhiên 0-130 ms, tổng 333 ms, tuyến tính. Monogram cao hoa 213 px, tên cao hoa 69 px, vàng #FFF52E mép cam #FFAA26, quầng 10 px và 55 px. Dòng công ty chỉ viền 2 px, giãn 0.45em, có sẵn. Giữ yên 1.7 s tới hết.

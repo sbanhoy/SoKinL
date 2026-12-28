@@ -4,6 +4,10 @@ Logo neon trên nền đen, loé rồi dịu, một vệt sáng chéo quét qua.
 
 **Họ:** Kết video · **Điểm:** 3/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**A Gió sáng, bật gấp + G Tia điện nhỏ (Bright Whoosh + Electric Zap)** · kêu: gió sáng dâng tới đúng khung logo hiện; điện khi neon loé · vì sao: logo neon cuối bài. Mốc máy: `A@bd-1:1 G@bd+1:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Cắt thẳng, khung đầu sáng 2.2 lần và quầng to 2.5 lần, dịu trong 12 khung. Quầng 8 px đậm 0.8 cộng 40 px đậm 0.3. Khung 18: vệt nghiêng 65 độ rộng 50 px chạy 60-65 px/khung trong 11 khung. Giữ 2.6 s, mờ đen 12 khung.

@@ -4,6 +4,10 @@ Một dòng Poppins siêu đậm ghép với dòng viết tay hoặc serif nghi�
 
 **Họ:** Khối chữ sau đầu · **Điểm:** 5/5 · **Đã dựng nhại:** mốc 036 khớp 89/100, mốc 127 khớp 84/100
 
+## Tiếng
+
+**B Gió sáng êm + G Tia điện nhỏ (Soft Whoosh + Electric Zap)** · kêu: gió lúc chữ đậm rơi; tia điện theo nhịp chớp chữ tay · vì sao: chữ tay chớp rồi đè lên chữ đậm. Mốc máy: `B@nhanh:1 G@chop3:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức đã thử (mốc 036)
 
 Khung 1080x1920, hộp gốc (65,210). near: Helvetica Neue 300 cỡ 105, -0,07em, x 220, chân 235. Sunshine: Poppins 700 cỡ 103 + viền 1 px, -0,053em, x 159,5, chân 308, lớp trên cùng. Boulevard: Great Vibes cỡ 177 + viền 1,1 px, -0,036em, x 46,3, chân 394,5, trắng + difference, lớp dưới Sunshine. Bước chân 73 và 86,5. Bóng đen 0,3 nhoè 2,5, lệch 5 6 (Boulevard 6 8), khoét phần dưới chữ. Vào từ +333 ms, k = số khung 30/giây: Boulevard dy = +246 x 0,75^k, đục 1 - 0,62 x 0,78^k; near dy = -148 x 0,715^k, đục 1 - 0,9 x 0,83^k; Sunshine bắt đầu +400, dy = -146 x 0,695^k, đục 1 - 0,87 x 0,80^k. Nhoè dọc sigma khoảng 0,2 đến 0,25 lần quãng đi mỗi khung. Boulevard tắt hẳn ở +533, +600, +667 (khung 6, 8, 10). Đứng yên từ khoảng +800 tới +1200. Ra: mờ tại chỗ, đục 0,62 rồi 0,31 rồi 0, không dời, không nhoè.

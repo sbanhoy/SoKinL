@@ -4,6 +4,10 @@ Cả cảnh tối đi 50%, chữ là lỗ khoét để cỏ gốc sáng lên, đ
 
 **Họ:** Dán vào kiến trúc · **Điểm:** 5/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**K Hút ngược + E Đập trầm điện ảnh (Reverse Cymbal + Cinematic Impact)** · kêu: dồn khi cảnh tối đi; đập trầm rất nhẹ khi chữ sáng · vì sao: chữ khoét sáng trên đất. Mốc máy: `K@bd+4:1 E@bd+5:1:-6`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Lớp trên phủ rgba(0,0,0,.5), khoét hình chữ và hình con đường; trong chữ giữ 0,88 độ sáng gốc; viền tối 0 0 6 px đen 0,5. Sans 600 cao 205 px và 290 px, bước dòng 315 px, lệch phải 99 px, rotate -8 độ, skew khoảng 3 độ, track đất. Nền tối trong 6 khung; mỗi dòng opacity 0->1 và blur 28->0 trong 7 khung, trễ 3 khung. Đốm sáng chạy dọc đường khoảng 20 khung. Ra dòng trên trước, trễ 4 khung, rồi nền sáng lại 6 khung.

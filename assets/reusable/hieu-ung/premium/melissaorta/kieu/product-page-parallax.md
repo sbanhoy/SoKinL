@@ -4,6 +4,10 @@ Cảnh thay khung kiểu trang sản phẩm: thẻ video, tiêu đề, khối m�
 
 **Họ:** Phụ kiện và thẻ · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**A Gió sáng, bật gấp (Bright Whoosh)** · kêu: đúng lúc trang trượt vào · vì sao: trang sản phẩm cuộn. Mốc máy: `A@bd+3:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Nền #E3E3E3. Thẻ 476x736 bo 20 tại x=98. Chữ ở x=650: tiêu đề nét 700 cao hoa 52 px, phụ nét 300 nghiêng cao hoa 32 px, dòng cách 68 px. Khối màu 476x275 mép nhoè 6-10 px, khung viền 3 px #D6D6D6. Cuộn 85 / 155 / 255 / 300 px trong 1.9 s chậm dần. Đổi món tan chồng 7-8 khung. Ra loé trắng 5 khung.

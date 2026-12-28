@@ -1,0 +1,91 @@
+# BANG-TIENG.tsv: tiếng của từng bộ trong 89 bộ Melissa. Anh Long DUYỆT CẢ BẢNG 28/12/2026. Đổi tiếng của bộ nào thì hỏi anh trước. Cột: số | bộ | lớp tiếng | tiếng, tên tiếng Anh | lúc kêu | vì sao
+# Lớp = mã@mốc[±khung]:1[:dB]. Mã A–O ở tieng.json. Khung theo 30 hình/giây. Mốc do skills/tieng-dong/do-cham đo từ mã component trên đúng lời của video; nghĩa từng mốc ghi ở README.md cùng thư mục.
+1	heavy-lowercase-interlock-rise	A@mo+2:1 K@ra:1	A Gió sáng, bật gấp + K Hút ngược (Bright Whoosh + Reverse Cymbal)	gió khi dòng đầu trồi; hút ngược dồn vào khung chữ bị hút về đầu	khối đậm trồi rồi bị hút
+2	big-small-brick-jigsaw	A@cham-2:1	A Gió sáng, bật gấp (Bright Whoosh)	dòng cuối khoá chỗ, các viên trước im	gạch xếp, chỉ viên chốt đáng kêu
+3	difference-word-flicker-lockup	B@mo+2:1 G@chop3:1	B Gió sáng êm + G Tia điện nhỏ (Soft Whoosh + Electric Zap)	gió lúc trồi; 3 tia điện đúng 3 nhịp chớp	từ chốt chớp ba cái
+4	script-serif-over-heavy-sandwich	B@nhanh:1 G@chop3:1	B Gió sáng êm + G Tia điện nhỏ (Soft Whoosh + Electric Zap)	gió lúc chữ đậm rơi; tia điện theo nhịp chớp chữ tay	chữ tay chớp rồi đè lên chữ đậm
+5	rise-behind-head-stack	A@nhanh:1	A Gió sáng, bật gấp (Bright Whoosh)	khối trồi sau đầu	một cú trồi, một tiếng
+6	brick-block-spring	A@nhanh:1 E@cham:1	A Gió sáng, bật gấp + E Đập trầm điện ảnh (Bright Whoosh + Cinematic Impact)	gió lúc bung; đập trầm khi chạm chỗ	cả câu nảy vào một phát
+7	side-whip-stair-stack	D@nhanh:1	D Quất máy (Whip Whoosh)	khung quét ngang nhanh nhất	quét ngang 354 px
+8	suck-to-head-flash-swap	A@mo+2:1 K@ra:1	A Gió sáng, bật gấp + K Hút ngược (Bright Whoosh + Reverse Cymbal)	gió lúc trồi; hút ngược tới khung biến mất	hút về đỉnh đầu rồi đổi câu
+9	scene-pinned-weight-drop	B@nhanh:1 E@cham+2:1	B Gió sáng êm + E Đập trầm điện ảnh (Soft Whoosh + Cinematic Impact)	gió lúc rơi; đập trầm khi từ to chạm	rơi từ trời theo máy lùi
+10	thin-heavy-letter-pop-swing	H@dau:1 H@cuoi:1	H Bật tròn (UI Pop)	chữ cái đầu và chữ cái chốt	từng chữ cái nhảy, kêu hết thì rối
+11	three-clusters-around-head	H@dau:1 H@cuoi:1	H Bật tròn (UI Pop)	cụm đầu và cụm cuối	ba cụm quanh đầu
+12	giant-word-behind-small-front	A@nhanh:1 E@cham:1	A Gió sáng, bật gấp + E Đập trầm điện ảnh (Bright Whoosh + Cinematic Impact)	gió lúc trồi; đập trầm khi đứng	từ khổng lồ sau người
+13	world-anchored-behind-head	C@mo+3:1	C Hơi thở (Breath Whoosh)	cụm đầu hiện	chữ khoá trong phòng, rất nhẹ
+14	backdrop-flip-lockup-behind-head	B@nhanh+3:1	B Gió sáng êm (Soft Whoosh)	từ màu đầu tiên trồi	trồi so le, chữ mềm
+15	serif-sandwich-lock	C@cham:1	C Hơi thở (Breath Whoosh)	dòng serif vào	serif êm
+16	weight-contrast-stack	A@nhanh:1 G@chop3:1	A Gió sáng, bật gấp + G Tia điện nhỏ (Bright Whoosh + Electric Zap)	gió lúc trồi; tia điện theo nhịp chớp	từ cuối chớp
+17	two-line-roll-up	B@mo-6:1	B Gió sáng êm (Soft Whoosh)	sớm hơn chữ khoảng 0,2 giây, đuôi trôi theo cú cuộn	cuộn êm, gốc có tiếng thật
+18	loose-to-tight-type-mix	A@cham-2:1	A Gió sáng, bật gấp (Bright Whoosh)	dòng chốt khép sát	vào thưa rồi khép
+19	spread-over-heavy-pendulum	A@nhanh:1 E@cham+2:1	A Gió sáng, bật gấp + E Đập trầm điện ảnh (Bright Whoosh + Cinematic Impact)	gió lúc rơi; đập trầm khi bắt đầu đu	rơi 387 px rồi đu
+20	glow-rays-keyword	J@cham:1	J Lấp lánh (Shimmer)	từ chốt phát quầng	quầng và tia sáng
+21	serif-staircase-with-nested-words	C@hien+2:1	C Hơi thở (Breath Whoosh)	từ to hiện	ba dáng serif so le
+22	number-with-raised-light-unit	A@nhanh:1 G@chop3:1	A Gió sáng, bật gấp + G Tia điện nhỏ (Bright Whoosh + Electric Zap)	gió khi con số vào; tia điện theo chớp	con số chốt
+23	four-voice-staircase	C@hien+1:1	C Hơi thở (Breath Whoosh)	chỉ từ cuối	bốn giọng hiện tại chỗ
+24	light-lead-in-then-bold-lockup	C@mo+2:1 A@hien+3:1	C Hơi thở + A Gió sáng, bật gấp (Breath Whoosh + Bright Whoosh)	hơi thở ở câu mảnh; gió ở câu đậm	mảnh dẫn, đậm chốt
+25	in-place-font-swap	O@dot2:1 O@chop+1:1	O Tích đếm (UI Tick)	đúng khung đổi font	đổi font tại chỗ
+26	still-quote-anchor	im	Im, cố ý (Silent)	không	câu trích đứng yên, để giọng nói
+27	serif-script-speech-lockup	C@mo+3:1 N@bd+5:1	C Hơi thở + N Nét bút, giấy (Breath Whoosh + Paper Flip)	hơi thở dòng đầu; nét bút khi chữ tay vàng luồn vào	chữ tay viết qua serif
+28	themed-three-font-stack	A@hien-1:1 J@cham:1	A Gió sáng, bật gấp + J Lấp lánh (Bright Whoosh + Shimmer)	gió lúc trồi; lấp lánh ở từ chốt	chữ phù thuỷ, có chất phép
+29	difference-white-behind-head	B@hien+1:1	B Gió sáng êm (Soft Whoosh)	lúc chữ trắng hiện sau đầu	hiện theo máy lia
+30	difference-type-behind-head	A@cham-1:1	A Gió sáng, bật gấp (Bright Whoosh)	từ khổng lồ trồi	một từ một tiếng
+31	difference-pastel-keyword	B@hien+2:1	B Gió sáng êm (Soft Whoosh)	từ pastel trồi	màu nhạt, êm
+32	difference-on-chest-two-step-pop	H@cham:1	H Bật tròn (UI Pop)	nhịp phóng thứ hai	phóng hai nhịp
+33	difference-blend-chest-stack	A@nhanh:1	A Gió sáng, bật gấp (Bright Whoosh)	khối trước ngực vào	khoá khối đảo màu
+34	difference-blend-over-scene	B@hien+2:1 G@chop3:1	B Gió sáng êm + G Tia điện nhỏ (Soft Whoosh + Electric Zap)	gió lúc trồi; 3 tia điện theo chớp	chữ cắt lát chớp ba cái
+35	difference-surface-label	H@dau:1	H Bật tròn (UI Pop)	khung nhãn hiện cứng	nhãn dán lên mặt vật
+36	difference-lockup-converge	K@cham:1	K Hút ngược (Reverse Cymbal)	dồn tới đúng khung bốn mảnh khoá	bốn mảnh bay về
+37	light-switch-alternate-lines	I@tin:1	I Công tắc đèn (Light Switch Click)	khung đèn bật, chữ lật màu	bật công tắc đèn
+38	wall-corner-stack	A@mo+5:1	A Gió sáng, bật gấp (Bright Whoosh)	dòng đầu trồi trên tường	gốc trùng sóng 0,78, chưa đủ chắc
+39	wall-tracked-number-noun	C@mo+2:1	C Hơi thở (Breath Whoosh)	con số hiện	dán tường, trôi theo máy
+40	floor-lying-type	O@dau:1 O@cuoi:1	O Tích đếm (UI Tick)	chữ cái đầu và cuối nằm xuống	từng chữ nằm xuống sàn
+41	floor-glossy-pyramid	B@mo+2:1 J@bd+14:1	B Gió sáng êm + J Lấp lánh (Soft Whoosh + Shimmer)	gió ở dòng đầu; lấp lánh ở dòng mica cuối	mặt mica bóng
+42	roof-perched-number	E@cham+4:1	E Đập trầm điện ảnh (Cinematic Impact)	số 3D đặt xuống sau mái	vật nặng đặt xuống
+43	roofline-standing-letters	B@cuoi-3:1	B Gió sáng êm (Soft Whoosh)	chữ cuối đứng lên	chữ đứng trên mái
+44	island-face-slide	D@nhanh:1	D Quất máy (Whip Whoosh)	khung chữ trượt nhanh nhất	trượt dọc vách 693 px
+45	giant-3d-landmark	A@bd+2:1 F@bd+11:1	A Gió sáng, bật gấp + F Kim loại nặng (Bright Whoosh + Metal Hit)	gió sáng ngay trước khi hiện; kim loại khi chữ đứng	khối kim loại khổng lồ
+46	occluded-ground-word-with-followers	C@hien+3:1	C Hơi thở (Breath Whoosh)	từ trên đất hiện dần	hiện dưới bước chân
+47	cutout-dim-ground-type	K@bd+4:1 E@bd+5:1:-6	K Hút ngược + E Đập trầm điện ảnh (Reverse Cymbal + Cinematic Impact)	dồn khi cảnh tối đi; đập trầm rất nhẹ khi chữ sáng	chữ khoét sáng trên đất
+48	walk-through-planes	D@ra:1 D@tan-4:1	D Quất máy (Whip Whoosh)	mỗi lần máy xuyên một lớp, tối đa hai	đi xuyên các lớp chữ
+49	film-subtitle-on-wall	im	Im, cố ý (Silent)	không	phụ đề chạy theo lời
+50	number-plus-italic-label-flythrough	D@ra-1:1	D Quất máy (Whip Whoosh)	khung máy bay xuyên	bay xuyên 440 px
+51	neon-sign-flicker	G@hienTo:1	G Tia điện nhỏ (Electric Zap)	khung đèn neon bật và khung đổi màu	biển neon chập chờn
+52	neon-bubble-sandwich	G@mo+4:1 H@dot3+7:1	G Tia điện nhỏ + H Bật tròn (Electric Zap + UI Pop)	điện khi neon sáng; bật ở từ bong bóng	neon vui
+53	neon-world-pixel-return	G@mo:1 K@tin:1	G Tia điện nhỏ + K Hút ngược (Electric Zap + Reverse Cymbal)	điện khi cảnh hoá neon; hút ngược khi trả cảnh thật	cả thế giới đổi sang neon
+54	script-headline-behind-person	B@mo+5:1 N@hien+6:1	B Gió sáng êm + N Nét bút, giấy (Soft Whoosh + Paper Flip)	gió lúc chữ thu về; nét bút theo nét viết	thư pháp lớn viết dần
+55	rgb-converge-script-wipe	G@hien+3:1 N@hien+6:1	G Tia điện nhỏ + N Nét bút, giấy (Electric Zap + Paper Flip)	điện khi ba kênh màu nhập; nét bút khi chữ tay quét	tách màu rồi nhập
+56	quote-soft-wipe-halo	im	Im, cố ý (Silent)	không	trích dẫn sáng dần
+57	caption-word-glow-fade	im	Im, cố ý (Silent)	không	phụ đề sáng từng từ
+58	count-up-sky-glow	O@keo:1 J@hien:1	O Tích đếm + J Lấp lánh (UI Tick + Shimmer)	tích dày rồi thưa; lấp lánh khi số dừng	đếm số
+59	metal-number-lockup	A@nhanh:1 F@cham+2:1	A Gió sáng, bật gấp + F Kim loại nặng (Bright Whoosh + Metal Hit)	gió lúc bay vào; kim loại khi khoá	số kim loại
+60	black-sheen-serif-lockup	B@nhanh:1	B Gió sáng êm (Soft Whoosh)	dòng chính bay lên	serif đen bóng
+61	image-fill-light-rays	A@nhanh:1 J@cham:1	A Gió sáng, bật gấp + J Lấp lánh (Bright Whoosh + Shimmer)	gió lúc vào; lấp lánh khi tia toả	ruột ảnh toả tia
+62	type-holds-through-cut-video-fill	N@tin:1	N Nét bút, giấy (Paper Flip)	đúng khung cắt cảnh, một tiếng giấy lướt	chữ đứng yên qua chỗ cắt
+63	pendulum-tilt-word	D@nhanh+1:1	D Quất máy (Whip Whoosh)	từ nhấn văng ngang, tiếng đi theo nửa nhịp lắc	quét 183 px, nghiêng 13,6 độ
+64	corner-tumble-in	D@nhanh:1 E@cham:1	D Quất máy + E Đập trầm điện ảnh (Whip Whoosh + Cinematic Impact)	gió khi lao xoay; đập trầm khi chạm	lao từ góc 542 px
+65	camera-pullback-stack	D@hien+2:1	D Quất máy (Whip Whoosh)	máy bắt đầu lùi	máy lùi, từng dòng co về
+66	fixed-line-swap-letter-wave	O@dot2+5:1 O@dot3+5:1	O Tích đếm (UI Tick)	mỗi lần đổi lựa chọn	đổi chữ tại chỗ
+67	rolling-word-slots	O@nhip:1 O@cham:1	O Tích đếm (UI Tick)	mỗi ô dừng	ô cuộn thay từ
+68	serif-italic-cascade-in-drop-out	C@mo+2:1	C Hơi thở (Breath Whoosh)	dòng đầu	rơi nhẹ, tinh
+69	italic-typewriter-caret	L@moi:1	L Phím gõ (Keyboard Click)	từng phím, thưa dần	gõ máy
+70	meaning-color-side-slide-tracked	D@nhanh+1:1	D Quất máy (Whip Whoosh)	khung trượt nhanh nhất	trượt ngang 666 px
+71	numeral-with-drawn-arrow	N@bd+13:1 H@hien+1:1	N Nét bút, giấy + H Bật tròn (Paper Flip + UI Pop)	nét cọ khi mũi tên vẽ; bật khi số hiện	vẽ mũi tên rồi ra số
+72	wavy-whisper-tail	C@mo+6:1	C Hơi thở (Breath Whoosh)	đuôi chữ lượn sóng	lời thì thầm
+73	two-depth-sentence	C@mo+3:1	C Hơi thở (Breath Whoosh)	tầng sau hiện; tầng trước im	hai tầng sâu, êm
+74	palm-tracked-pair	H@dot1+3:1 H@dot2+3:1	H Bật tròn (UI Pop)	mỗi bàn tay một tiếng	chữ nằm trên hai lòng bàn tay
+75	liquid-glass-pill	M@cham:1	M Chạm kính (Glass Clink)	viên kính nở xong	kính lỏng
+76	search-bar-list	M@dot1:1 L@dot+5:1 L@dot+8:1 L@dot+11:1	L Phím gõ + M Chạm kính (Keyboard Click + Glass Clink)	phím khi gõ tìm; kính khi thanh mở	thanh tìm kiếm
+77	knockout-bar-behind-head	D@bd+2:1	D Quất máy (Whip Whoosh)	thanh trắng bung từ giữa	bung ngang
+78	magnifier-word-swap	A@bd-1:1 M@dau:1	A Gió sáng, bật gấp + M Chạm kính (Bright Whoosh + Glass Clink)	gió sáng ngay trước khi kính vào; chạm kính khi soi trúng	kính lúp
+79	scanline-tile-card	A@bd+2:1 O@bd+11:1	A Gió sáng, bật gấp + O Tích đếm (Bright Whoosh + UI Tick)	gió sáng ngay trước khi thẻ hiện; tích khi ô lật xong	thẻ ô sọc
+80	icon-line-draw-underline	N@bd+4:1 H@bd+12:1	N Nét bút, giấy + H Bật tròn (Paper Flip + UI Pop)	nét bút khi vẽ ghim; bật khi gạch chân xong	vẽ biểu tượng
+81	column-glow-price-grid	A@bd-2:1 J@bd+22:1	A Gió sáng, bật gấp + J Lấp lánh (Bright Whoosh + Shimmer)	gió sáng ngay trước ba cột; lấp lánh khi cột chính sáng	bảng giá ba cột
+82	product-page-parallax	A@bd+3:1	A Gió sáng, bật gấp (Bright Whoosh)	đúng lúc trang trượt vào	trang sản phẩm cuộn
+83	map-pin-glass-callout	M@cham:1	M Chạm kính (Glass Clink)	bảng kính ghim xuống	ghim bản đồ
+84	brand-logo-caption	A@bd+9:1	A Gió sáng, bật gấp (Bright Whoosh)	đỉnh sau khi logo hiện khoảng 0,2 giây, dâng dài hơn các bộ khác	thẻ logo
+85	one-word-running-caption	im	Im, cố ý (Silent)	không	phụ đề từng từ
+86	tight-two-line-caption	im	Im, cố ý (Silent)	không	phụ đề hai dòng
+87	neon-logo-endcard	A@bd-1:1 G@bd+1:1	A Gió sáng, bật gấp + G Tia điện nhỏ (Bright Whoosh + Electric Zap)	gió sáng dâng tới đúng khung logo hiện; điện khi neon loé	logo neon cuối bài
+88	shard-assemble-logo	K@cham+8:1 E@cham+8:1:-4	K Hút ngược + E Đập trầm điện ảnh (Reverse Cymbal + Cinematic Impact)	dồn tới khung mảnh ghép xong; đập trầm nhẹ	mảnh ghép thành logo
+89	gold-shard-logo-reveal	K@cham+8:1 J@cham+8:1	K Hút ngược + J Lấp lánh (Reverse Cymbal + Shimmer)	dồn tới khung ghép xong; lấp lánh vàng	mảnh vàng ghép trên trời

@@ -4,6 +4,10 @@ Máy lùi liên tục, từng dòng to hơn khung trượt vào từ mép rồi 
 
 **Họ:** Chuyển động riêng · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**D Quất máy (Whip Whoosh)** · kêu: máy bắt đầu lùi · vì sao: máy lùi, từng dòng co về. Mốc máy: `D@hien+2:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Camera 3D lùi khoảng 40%/giây, chậm dần về 0 sau khoảng 2 giây, 4 dòng ở z khác nhau. Dòng sans nghiêng 700 cao 120 rồi 190 px; LAND serif HOA cao 191 px difference, trượt từ trái 680 px trong 8 khung (tuyến tính 4 khung rồi phanh); dòng cuối sans nghiêng 600 đặt sẵn dưới đáy, tự trồi 460 px trong 15 khung. Dòng n-1 blur 0->12 và mờ trong 11 khung, dòng n blur 0->10 px nhưng giữ độ đục. Ra: chữ vỡ 4-5 dải ngang lệch 10-20 px, 4 khung.

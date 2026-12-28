@@ -4,6 +4,10 @@ Cảnh thật thành nét viền neon với chữ hoa khổng lồ, phụ đề 
 
 **Họ:** Neon, quầng, viết tay · **Điểm:** 3/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**G Tia điện nhỏ + K Hút ngược (Electric Zap + Reverse Cymbal)** · kêu: điện khi cảnh hoá neon; hút ngược khi trả cảnh thật · vì sao: cả thế giới đổi sang neon. Mốc máy: `G@mo:1 K@tin:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Nền tách biên nhân #FDFF2E trên đen. Chữ hoa hẹp 800-900 cao 400 px trên mặt tường nghiêng khoảng 10 độ, quầng 20/60/120 px, sau người; người viền sáng 4 px. Phụ đề cỡ 57 và 103 cao hoa, cách dòng 92, chờm 17 px, từ vào từ trên 33 px trong 220 ms, lệch 100 ms. Gạch đỏ 17 px dốc 5.5 độ vẽ 233 ms. Ô 25 px chạy từ đáy lên 1.2 s.

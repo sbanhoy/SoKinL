@@ -4,6 +4,10 @@ Ba dáng của một họ grotesk (mảnh, đậm, đậm nghiêng) khoá chéo,
 
 **Họ:** Khối chữ sau đầu · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**B Gió sáng êm + E Đập trầm điện ảnh (Soft Whoosh + Cinematic Impact)** · kêu: gió lúc rơi; đập trầm khi từ to chạm · vì sao: rơi từ trời theo máy lùi. Mốc máy: `B@nhanh:1 E@cham+2:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Cao chữ hoa 95, cao chữ x 100, cao chữ x 62 px; bước chân 123 và 85 px; lệch trái 48 và 441 px. Rơi 100/316/200 px trong 11 khung, nhoè dọc 100 về 0. Khi máy lùi, scale chữ 1; 0,71; 0,63 cùng nền. Bóng (4,6,4,0.35). Ra: rơi sau đầu 8 khung.

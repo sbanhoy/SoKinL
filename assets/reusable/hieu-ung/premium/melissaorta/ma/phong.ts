@@ -119,7 +119,7 @@ export const doChu = (s: string, tenVai: TenVai, co: number, xoay = 0): SoDo => 
   while (i1 > i0 && du.a[i1 - 1] < 0) i1--;
   const gap = 1 / TI_LE;
   const n = (i1 - i0) * gap;
-  const cot: Cot = { x0: (i0 - le) * gap, tren: new Float64Array(n).fill(-Infinity), duoi: new Float64Array(n).fill(-Infinity), dTren: new Uint8Array(n), dDuoi: new Uint8Array(n) };
+  const cot: Cot = { x0: (i0 - le) * gap, tren: new Float64Array(n).fill(-Infinity), duoi: new Float64Array(n).fill(-Infinity), dTren: new Uint8Array(n), dDuoi: new Uint8Array(n), tTren: new Float64Array(n).fill(-Infinity), tDuoi: new Float64Array(n).fill(-Infinity) };
   for (let i = i0; i < i1; i++) {
     if (du.a[i] < 0) continue;
     const dTren = coDau(du, tran, w, i, 0, chan); const dDuoi = coDau(du, tran, w, i, chan, h);
@@ -129,6 +129,7 @@ export const doChu = (s: string, tenVai: TenVai, co: number, xoay = 0): SoDo => 
       cot.duoi[t] = (du.b[i] + 1 - chan) * gap;
       cot.dTren[t] = dTren;
       cot.dDuoi[t] = dDuoi;
+      if (tran.a[i] >= 0) { (cot.tTren as Float64Array)[t] = (chan - tran.a[i]) * gap; (cot.tDuoi as Float64Array)[t] = (tran.b[i] + 1 - chan) * gap; }
     }
   }
   const ra: SoDo = { cot, rong: rongChu * gap, len: m.fontBoundingBoxAscent * gap, xuong: m.fontBoundingBoxDescent * gap };

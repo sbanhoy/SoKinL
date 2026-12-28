@@ -4,6 +4,10 @@ Số serif nghiêng chìm sau tên đường, mũi tên cọ mọc từ số ch�
 
 **Họ:** Chuyển động riêng · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**N Nét bút, giấy + H Bật tròn (Paper Flip + UI Pop)** · kêu: nét cọ khi mũi tên vẽ; bật khi số hiện · vì sao: vẽ mũi tên rồi ra số. Mốc máy: `N@bd+13:1 H@hien+1:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Tên đường grotesk 600 cao hoa 80 px đứng yên, bóng 0 4px 12px 0.5. Số cao 155 px chìm 45 px phía sau, bật ngay giữa lúc zoom nhoè, trồi 43 px trong 10 khung. 3 khung sau vẽ mũi tên trong 10 khung ease-out, nét thon 0 đến 10 px, đầu mũi bám ngọn nét. Vệt loé chạy dọc vật được chỉ. Chữ đổi cứng, mũi tên ở lại 0.5 giây rồi mờ 7 khung.

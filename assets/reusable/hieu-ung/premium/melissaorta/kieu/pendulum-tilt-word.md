@@ -4,6 +4,10 @@ Chỉ từ mang nghĩa lắc như con lắc, các từ phụ đứng thẳng.
 
 **Họ:** Chuyển động riêng · **Điểm:** 5/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**D Quất máy (Whip Whoosh)** · kêu: từ nhấn văng ngang, tiếng đi theo nửa nhịp lắc · vì sao: quét 183 px, nghiêng 13,6 độ. Mốc máy: `D@nhanh+1:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Góc = A*sin(pi*t/T), A 7-9 độ, nửa chu kỳ T 470-550 ms, khởi ở cực đầu phải chếch lên (-9 đến -11 độ), tâm xoay gần giữa từ. Từ phụ không xoay. Từ chính đè 15-45 px lên từ phụ. Nhoè theo hướng xoay khoảng 6 px ở mép ngoài, sắc lại ở hai cực. Có thể thêm tia sáng xuyên tâm 300-400 px, blend screen 0.4, chỉ cho từ đó. Đặt sau người.

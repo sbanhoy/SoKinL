@@ -4,6 +4,10 @@ Ba dòng xen sans đậm và serif nghiêng, chân dòng ép 0.48-0.70 lần c�
 
 **Họ:** Khoá hai, ba dòng · **Điểm:** 5/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
 
+## Tiếng
+
+**C Hơi thở (Breath Whoosh)** · kêu: dòng serif vào · vì sao: serif êm. Mốc máy: `C@cham:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Sans 700-800 cỡ 105-140 px, serif nghiêng 400-500 cỡ 0.73-1.0 lần sans. Khoảng chân: 061 = 66/81 px, 072 = 64/72 px, 086 = 77/61 px. Dòng dưới nằm trên, đè chân dòng trên 3-25 px. Mép trái so le: 072 dòng serif thò trái 88 và phải 75 px; 061 mỗi dòng lùi trái 9 px; 086 dòng cuối thụt 178 px. Từng từ translateY 180→0 (086 là 400-570→0 trong 4 khung), opacity 0.2→1, nhoè dọc 40-60→0 trong 4 khung, ease mũ: còn 0.6 lần mỗi khung (8 khung) hoặc 0.8 (20 khung); trễ 2-3 khung mỗi từ. Ra: cắt phụt, mờ 2 khung, hoặc rơi 230 px trong 5 khung ease-in kèm nhoè.

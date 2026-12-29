@@ -2,11 +2,22 @@
 
 Từng từ sans rất đậm trồi lên từ sau đầu người, khoá thành khối chồng sát.
 
-**Họ:** Khối chữ sau đầu · **Điểm:** 5/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
+**Họ:** Khối chữ sau đầu · **Điểm:** 5/5 · **Đã dựng nhại:** mốc 130, đo lại từng khung, anh Long duyệt 29/12/2026
 
 ## Tiếng
 
 **A Gió sáng, bật gấp (Bright Whoosh)** · kêu: khối trồi sau đầu · vì sao: một cú trồi, một tiếng. Mốc máy: `A@nhanh:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
+## Số đo từng khung (mốc 130, đo lại 29/12/2026, bản anh Long duyệt)
+
+Gốc: «Oh / hey / guys», khung 60 hình/giây. Khác với mục «Công thức» ở dưới thì lấy số ở đây.
+
+- **Font:** Poppins 800, cỡ 142 / 126 / 121 (dòng sau nhỏ dần), giãn -0,033em. Bước chân 73 và 81 px, dòng hai thụt 18 px.
+- **Vào:** cả ba từ trồi từ sau đầu, dòng hai trễ 3 khung, dòng ba trễ 8 khung so với dòng một. Về chỗ trong 26 đến 28 khung, không vọt. Bảng `KHOI_Y`, `KHOI_RO` trong `dong.ts` (`vaoKhoi`).
+- **Ra:** cắt cứng, không mờ.
+- **Màu:** đen #000 xen trắng; bóng 5 5 nhoè 5 đậm 0,3, chỉ đổ sang phải và xuống.
+- **Câu Việt đã duyệt:** «Alo / cả / nhà». Dòng ba có dấu cao nằm dưới đuôi y thì bị đẩy sang phải («ghê», «quá»): chọn câu khác.
+- **Lệch còn lại:** đứng yên tối đa 2 px, lúc bay tối đa khoảng 5 px (khung đầu của «hey» số đo không tin được). Chưa thử trên clip người cử động. Dòng *từ khoá* nở to (mốc 085) chưa đo lại.
 
 ## Công thức (đọc mắt, chưa dựng thử)
 

@@ -5,7 +5,7 @@
 import React, { useMemo } from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import { type HopChu, VeLop, xepKhoi } from "../ChuMo";
-import { type RaRieng, type TrangThai, type Vao, noiBang, trangThai } from "../dong";
+import { type RaRieng, type TrangThai, type Vao, noiBang, trangThai, vaoKhoi } from "../dong";
 import { DAO, co_, loi, noRong, tachKyTu } from "../do-nghe";
 import { type Cum, type Cot, chiaTu, chongCot, doiCot, khoaHang, tuTrong } from "../khoa";
 import { type KieuMo, themKieu } from "../kieu";
@@ -36,23 +36,25 @@ const damNghieng = (c: Cum) => c.loai === "khoa" && c.s.includes("_");
 const boGach = (s: string) => s.replace(/_/g, "").trim();
 
 // ───────── 1. rise-behind-head-stack (130 «Oh / hey / guys», 085, 064) ─────────
-const TROI: Vao = { D: 131, r: 0.72, mo: 5, huong: "len", nhoe: 0.36, bang: [131, 80, 56, 38, 23, 17, 11, 5, 2, 0] };
+const TROI = [vaoKhoi("mot"), vaoKhoi("hai"), vaoKhoi("ba")]; // dòng thứ tư trở đi dùng đường của «guys»
+const CO_TROI = [142, 126, 121]; // đo gốc 29/12: Poppins 800, dòng sau nhỏ dần
+const BONG_KHOI: Bong = [5, 5, 5, 0.3]; // đo gốc: chỉ đổ sang phải và xuống, mép trái và trên không có
 const riseBehindHead: KieuMo = {
   nguon: "130 «Oh / hey / guys»; dòng *từ khoá* nở to như số «82» của 085",
   dung: (cau, o) => {
-    const coThuong = (i: number) => (i === 0 ? 148 : 126);
+    const coThuong = (i: number) => CO_TROI[Math.min(2, i)];
     const tao = (d: Cum[], i: number) => (co: number): Nhom => {
       const den = i % 2 === 0;
-      const ton: Ton = den ? (o.nen === "sang" ? "den" : "bac") : "trang";
-      return ngang(cacTu(boGach(loi(d)), "popDam", co, TROI, { ton, lop: den ? 0 : 5, ...(den ? { bong: [3, 4, 7, 0.26] as Bong } : {}) }), 0.2 * co);
+      const ton: Ton = den ? (o.nen === "sang" ? { mau: "#000" } : "bac") : "trang"; // gốc đen tuyệt đối
+      return ngang(cacTu(boGach(loi(d)), "popDam", co, TROI[Math.min(2, i)], { ton, lop: den ? 0 : 5, ...(den ? { bong: BONG_KHOI } : {}) }), 0.2 * co);
     };
     const rongPhu = Math.max(1, ...cau.map((d, i) => (co_(d, "khoa") ? 1 : beNgangNhom(tao(d, i)(coThuong(i))))));
     return doc(cau.map((d, i): HangXep => {
       const { n, co } = co_(d, "khoa") ? noRong(tao(d, i), rongPhu * 0.86, 176, 330) : { n: tao(d, i)(coThuong(i)), co: coThuong(i) };
-      return { n, khe: 0.07 * co, de: 0.17 * co, cat: 6, buoc: 0.54 * co, lui: i % 2 ? 18 : 0, nguong: 0.8 * co, cacLui: [0, 18, 36, 54, 72, 96, 120] };
+      return { n, khe: 0.07 * co, de: 0.2 * co, cat: 6, buoc: (i === 1 ? 0.58 : 0.669) * co, lui: i % 2 ? 18 : 0, nguong: 0.8 * co, cacLui: [0, 18, 36, 54, 72, 96, 120] };
     }));
   },
-  nhip: (i) => (i < 2 ? i : i * 3), ra: "cat", raLech: () => 0, bong: [3, 4, 7, 0.35],
+  gian: { popDam: -0.033 }, nhip: (i) => (i < 3 ? [0, 1.5, 4][i] : 3 * i - 2), ra: "cat", raLech: () => 0, bong: BONG_KHOI,
 };
 
 // ───────── 2. serif-sandwich-lock (072 «A bunch / of new homes / for sale») ─────────

@@ -125,6 +125,22 @@ export const vaoGap = (loai: keyof typeof GAP_Y): Vao => {
   const y = (k: number) => oBang(GAP_Y[loai], 2 * k);
   return { D: Math.abs(GAP_Y[loai][0]), r: 0.75, mo: 10, huong: loai === "tay" ? "len" : "xuong", nhoe: 0, tuDo: (k: number) => ({ y: y(k), duc: oBang(GAP_RO[loai], 2 * k), nhoeY: Math.abs(y(Math.max(0, k - 0.25)) - y(k + 0.25)) * (loai === "tay" ? 0.37 : 0.25) }) };
 };
+/** 130 đo từng khung 60 hình/giây 29/12: ba từ trồi từ sau đầu, về chỗ trong 26 đến 29 khung, KHÔNG vọt; lúc bay chữ còn trong, hãm gần hết mới đặc. */
+const KHOI_Y = {
+  mot: [246, 197.8, 158.2, 132, 110.1, 92.7, 78.2, 66.4, 56.1, 47.5, 40.1, 33.8, 28.3, 23.5, 19.4, 16, 12.8, 10.2, 8, 6.2, 4.6, 3.3, 2.3, 1.5, 0.9, 0.5, 0.3, 0.1, 0],
+  hai: [236, 190, 157.6, 134.1, 111.7, 92.1, 76.9, 63.7, 53.2, 44.4, 37.1, 30.8, 25.6, 21, 17.1, 13.8, 11, 8.6, 6.7, 5, 3.5, 2.4, 1.3, 0.8, 0.6, 0.3, 0],
+  ba: [240, 191, 153, 123, 98.5, 79.2, 64, 52, 42.8, 35.4, 28.9, 23.6, 19.1, 15, 11.6, 8.9, 6.6, 4.7, 3.1, 2, 1.1, 0.5, 0.1, 0],
+} as const;
+const KHOI_RO = {
+  mot: [0.1, 0.31, 0.37, 0.47, 0.53, 0.59, 0.64, 0.68, 0.71, 0.74, 0.77, 0.79, 0.81, 0.83, 0.85, 0.87, 0.89, 0.9, 0.92, 0.93, 0.94, 0.95, 0.96, 0.97, 0.98, 0.99, 1],
+  hai: [0.1, 0.26, 0.5, 0.7, 0.8, 0.86, 0.89, 0.89, 0.9, 0.91, 0.93, 0.94, 0.95, 0.96, 0.97, 0.98, 1],
+  ba: [0.1, 0.3, 0.39, 0.46, 0.52, 0.63, 0.67, 0.74, 0.77, 0.81, 0.83, 0.84, 0.86, 0.88, 0.89, 0.91, 0.94, 0.96, 0.97, 0.98, 0.99, 1],
+} as const;
+export const vaoKhoi = (loai: keyof typeof KHOI_Y): Vao => {
+  const y = (k: number) => oBang(KHOI_Y[loai], 2 * k);
+  return { D: KHOI_Y[loai][0], r: 0.7, mo: 8, huong: "len", nhoe: 0, tuDo: (k: number) => ({ y: y(k), duc: oBang(KHOI_RO[loai], 2 * k), nhoeY: Math.max(0, y(Math.max(0, k - 0.25)) - y(k + 0.25)) * 0.72 }) };
+};
+
 /** 036: mờ tại chỗ trong 6 khung 60 hình/giây, chữ tay nhạt trước. */
 export const raGap = (g: number, mau: keyof typeof GAP_TAT): Partial<TrangThai> | null => (g >= 3 ? null : { duc: oBang(GAP_TAT[mau], 2 * Math.max(0, g)) });
 

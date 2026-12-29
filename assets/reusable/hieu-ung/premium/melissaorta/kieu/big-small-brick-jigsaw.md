@@ -2,11 +2,23 @@
 
 Câu dài 7 đến 10 từ xây thành khối gạch: từ khoá to ăn chiều cao của hai từ nhỏ xếp chồng bên cạnh.
 
-**Họ:** Khối chữ sau đầu · **Điểm:** 5/5 · **Đã dựng nhại:** mốc 050 khớp 85/100
+**Họ:** Khối chữ sau đầu · **Điểm:** 5/5 · **Đã dựng nhại:** mốc 050 khớp 85/100; đo lại theo 058, anh Long duyệt 29/12/2026
 
 ## Tiếng
 
 **A Gió sáng, bật gấp (Bright Whoosh)** · kêu: dòng cuối khoá chỗ, các viên trước im · vì sao: gạch xếp, chỉ viên chốt đáng kêu. Mốc máy: `A@cham-2:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
+## Số đo từng khung (mốc 058, kèm 050, đo lại 29/12/2026, bản anh Long duyệt)
+
+Gốc là 058 «She's / gonna / try / and Sell us / her new / Listing»; 050 cùng kiểu, dùng đo thêm. Khi khác với mục «Công thức đã thử» hoặc «đọc mắt» ở dưới thì lấy số ở đây.
+
+- **Font:** Poppins 800, giãn -0,022em. Dòng thường 107 px gốc; từ khoá giữa câu 104, ở hai dòng cuối 113; từ nhỏ trước từ khoá 64.
+- **Vào:** mọi từ đi chung một đường, trồi từ dưới 204 px (`GACH_Y`); từ vào càng muộn đi càng gấp (`daiVao`). Chữ đen và chữ đảo màu rõ chậm hơn chữ trắng (`GACH_RO`).
+- **Ra:** bay lên và mờ (`GACH_RA_Y`, `GACH_TAT`); từ đầu đi trước, từ cuối đi sau mà gấp hơn, cả khối tắt cùng lúc (`treGach`).
+- **Bóng:** mọi từ đều có, kể cả từ đen và từ đảo màu (`BONG_GACH`).
+- **Từ `_mềm_`:** đảo màu nền, chớp ba lần ở khung 9, 11, 13 (theo 050). Nền tối thì từ khoá cuối ra vàng chanh.
+- **Câu Việt đã duyệt:** «Em ấy / sẽ thử / bán / cho *mình* luôn / căn *nhà* / *mới đăng*».
+- **Lệch nhỏ còn lại:** chỗ đứng lệch tối đa 8 px; các từ sau lệch khoảng 1 khung (so bằng mắt).
 
 ## Công thức đã thử (mốc 050)
 

@@ -1,7 +1,7 @@
 // kieu.ts: bảng kiểu chữ học từ @melissaortarealtor, bản tiếng Việt. Thêm kiểu = thêm một mục vào KIEU_MO.
 // Cỡ gốc tính cho khung 1080x1920; khối tự co cho vừa hộp. Nguồn số đo: ../kieu/<tên>.md, mục «Công thức đã thử».
 // Khe: `khe` cho cột có dấu tiếng Việt (luôn hở), `de` = số px được đè ở cột không dấu.
-import { type RaRieng, VAO, bayRa, lacTroiTu } from "./dong";
+import { type RaRieng, type TrangThai, type Vao, VAO, bayRa, lacTroiTu, raGach, treGach, vaoGach } from "./dong";
 import { DAO, VANG_CHANH, chotDao, chuTay, co_, cotNho, cungPhia, loi, noRong, tachKyTu, tron } from "./do-nghe";
 import { type Cum, tuTrong } from "./khoa";
 import { KIEU_KHOI } from "./kieu-khoi";
@@ -15,8 +15,10 @@ export type KieuMo = {
   /** khung bắt đầu của mảnh thứ i (thứ j trong hàng của nó) khi không có mốc theo lời */
   nhip: (i: number, m: Mieng, j: number) => number;
   ra: "bay" | "mo" | "phong" | "cat" | "quet" | "roi" | "hut" | RaRieng;
-  /** số khung lệch lúc ra của mảnh thứ i trên n */
-  raLech: (i: number, n: number, m: Mieng) => number;
+  /** số khung lệch lúc ra của mảnh thứ i trên n; o = mảnh vào sau mảnh đầu bao nhiêu khung */
+  raLech: (i: number, n: number, m: Mieng, o?: number) => number;
+  /** đường vào, đường ra phụ thuộc việc từ đó vào sau từ đầu bao lâu (o, khung 30 hình/giây); có thì thay cho Mieng.vao và `ra` */
+  theoTre?: { vao: (o: number, m: Mieng) => Vao; ra: (g: number, o: number, m: Mieng) => Partial<TrangThai> | null };
   bong: Bong;
   /** khung tắt hẳn của mảnh có `chop`, tính từ lúc nó vào */
   chop?: readonly number[];
@@ -54,6 +56,39 @@ const khoiTho = (cau: Cum[][], { co, de, lech, buoc, bac }: SoKhoi): Nhom => {
 /** 006 cụm sau: mỗi dòng tan trong tám khung 60 hình/giây. */
 const TAN_006 = [0.94, 0.84, 0.73, 0.61, 0.49, 0.36, 0.2, 0.05];
 
+/** 058 đo 29/12, cỡ theo px gốc nhân PG (khối tự co lại cho vừa hộp). Dòng thường 107; từ khoá giữa câu 104, ở hai dòng cuối 113 (chỉnh theo bản dựng chồng lên gốc); từ đứng trước từ khoá nhỏ và nhấc lên, từ đứng sau gần bằng từ khoá. */
+const PG = 1.85;
+const CO_GIUA = 104; const CO_TRUOC = 64; // từ khoá có chữ cả hai bên, và từ nhỏ đứng trước nó
+const BONG_GACH: Bong = [7 * PG, 7 * PG, 5.2 * PG, 0.31]; // bóng của MỌI từ, kể cả từ đen và từ đảo màu
+const chatGach = (m: Mieng) => (m.ton === "den" ? "den" : typeof m.ton === "object" && "dao" in m.ton ? "dao" : "trang");
+const tuongGach: KieuMo["dung"] = (cau, o) => {
+  const n = cau.length;
+  const co = (px: number) => px * PG;
+  const tu = (s: string, px: number, them: Partial<Mieng> = {}) => chu(s, "popDam", co(px), VAO.gach, them);
+  const dayTu = (s: string, px: number, them: Partial<Mieng>) => ngang(tuTrong(s).map((t) => tu(t, px, them)), co(20));
+  /** hai, ba từ nhỏ cạnh từ khoá thì chồng thành cột (059 «quick / access»), một từ thì đứng thẳng hàng */
+  const canh = (s: string, px: number, benPhai: boolean, dy: number, xoay: number): Nhom => (tuTrong(s).length > 1 ? cotNho(s, co(benPhai ? 62 : 56), benPhai) : doi(tu(s, px, { xoay }), 0, co(dy)));
+  const hang = cau.map((d, i): { n: Nhom; px: number } => {
+    const cuoi = i === n - 1;
+    if (d.filter((c) => c.loai === "khoa").length > 1) throw new Error(`big-small-brick-jigsaw: mỗi dòng chỉ một *từ khoá*, dòng «${loi(d)}» có nhiều hơn`);
+    const to = d.find((c) => c.loai === "khoa");
+    if (!to) return { px: 107, n: ngang(d.map((c) => (c.loai === "mem" ? dayTu(c.s, 101, { ton: DAO, dam: 1.31, chop: true, lop: 8, bong: BONG_GACH }) : dayTu(c.s, 107, { xoay: 1.4 }))), co(20)) };
+    const truoc = loi(d.slice(0, d.indexOf(to))); const sau = loi(d.slice(d.indexOf(to) + 1));
+    const px = i >= n - 2 && !sau ? 113 : CO_GIUA;
+    const den: Partial<Mieng> = { ton: "den", bong: BONG_GACH };
+    const rieng: Partial<Mieng> = cuoi ? (o.nen === "toi" ? { ton: { dao: VANG_CHANH }, chop: true, lop: 9 } : { ...den, lop: 9 }) : o.nen === "sang" && i % 2 === 1 ? den : {};
+    const khoa = ngang(tuTrong(to.s).map((s) => tu(s, px, rieng)), co(20));
+    const dau = truoc ? ngang([canh(truoc, sau ? CO_TRUOC : 81, false, sau ? -15 : -19, sau ? 1.2 : 0), khoa], co(8)) : khoa;
+    return { px, n: sau ? ngang([dau, canh(sau, 93, true, 2, 0)], co(16)) : dau };
+  });
+  const rong = hang.map((h) => beNgangNhom(h.n)); const R = Math.max(...rong);
+  return doc(hang.map(({ n: h, px }, i): HangXep => ({
+    n: h, khe: cungPhia(cau[i - 1], cau[i]) ? co(6) : co(3), buoc: co(px) * (i === n - 1 ? 0.83 : 0.735),
+    // đo hai gốc: dòng đầu gần mép trái, dòng cuối nhô khỏi mép phải một chút, dòng có từ nhỏ trước từ khoá sát mép trái, dòng thường lệch trái so với giữa
+    lui: i === 0 ? Math.min(0.04 * R, (R - rong[i]) / 2) : i === n - 1 ? R - rong[i] + 0.01 * R : cau[i].findIndex((c) => c.loai === "khoa") > 0 ? 0 : Math.max(0, (R - rong[i]) / 2 - 0.05 * R),
+  })));
+};
+
 export const KIEU_MO: Record<string, KieuMo> = {
   ...KIEU_KHOI,
   ...KIEU_MAT,
@@ -63,20 +98,11 @@ export const KIEU_MO: Record<string, KieuMo> = {
     nhip: (i) => [0, 5, 10.5][i] ?? 10.5 + 5 * (i - 2), lacTu: lacTroiTu, ra: "hut", raLech: () => 0, bong: [4, 5, 5, 0.3], // 006 cụm đầu: cả khối nhoè toả về đỉnh đầu trong hai khung
   },
   "big-small-brick-jigsaw": {
-    gian: { popDam: -0.025 }, // đo gốc 058: She's, Sell, Listing đều -0,02
-    nguon: "058 «She's / gonna / try / and Sell us / her new / Listing», 050 «Let me / show you / what / everybody's»",
-    dung: (cau, o) => doc(cau.map((d, i): HangXep => {
-      const cuoi = i === cau.length - 1;
-      if (d.filter((c) => c.loai === "khoa").length > 1) throw new Error(`big-small-brick-jigsaw: mỗi dòng chỉ một *từ khoá*, dòng «${loi(d)}» có nhiều hơn`);
-      const to = d.find((c) => c.loai === "khoa");
-      if (!to) return { n: chu(loi(d), "popDam", 165, VAO.gach), khe: 12, de: 6 };
-      const co = i === 0 ? 226 : 196;
-      const rieng: Partial<Mieng> = cuoi ? (o.nen === "toi" ? { ton: { dao: VANG_CHANH }, chop: true, lop: 9 } : { ton: "den", lop: 9 }) : { xoay: -0.8, ton: o.nen === "sang" && i % 2 === 1 ? "den" : "trang" };
-      const truoc = loi(d.slice(0, d.indexOf(to)));
-      const sau = loi(d.slice(d.indexOf(to) + 1));
-      return { n: ngang([...(truoc ? [cotNho(truoc, 104, false)] : []), chu(to.s, "popDam", co, cuoi ? VAO.gat : VAO.gach, rieng), ...(sau ? [cotNho(sau, 118, true)] : [])], 18), khe: cungPhia(cau[i - 1], d) ? 18 : 0.06 * co + 4 };
-    })),
-    nhip: (i) => Math.round(i * 3.4), ra: bayRa(11, 300, 1.5), raLech: (i) => i * 0.2, bong: [5, 6, 5, 0.35], chop: [8, 10, 12],
+    gian: { popDam: -0.022 }, // đo gốc 29/12: 050 -0,025, 058 từ -0,02 tới -0,015
+    nguon: "058 «She's / gonna / try / and Sell us / her new / Listing», 050 «Let me / show you / what / everybody's / fighting over»",
+    dung: tuongGach,
+    nhip: (i) => [0, 1, 2.5, 10, 16.5, 18, 20.5, 22, 24][i] ?? 24 + 2 * (i - 8), ra: "bay", raLech: (_i, _n, _m, o = 0) => treGach(o), bong: BONG_GACH, chop: [9, 11, 13],
+    theoTre: { vao: (o, m) => vaoGach(o, chatGach(m), m.co === CO_GIUA * PG || m.co === CO_TRUOC * PG ? 0.8 : undefined), ra: (g, o, m) => raGach(g, o, chatGach(m)) },
   },
   "difference-word-flicker-lockup": {
     gian: { grotManh: -0.07, poltawski: -0.07, popDam7: -0.07 }, // đo gốc 26/12: work/2026-12-24-chu-melissaorta/ma-89/gian-chu.tsv

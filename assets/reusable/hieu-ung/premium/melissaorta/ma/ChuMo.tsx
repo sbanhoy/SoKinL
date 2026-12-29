@@ -80,14 +80,14 @@ export const VeLop: React.FC<VeProps> = ({ m, s, bong, lop, x, y, cuonY, duc, ta
   const than = (
     <div style={{ position: "absolute", left: trai, top: dinh, height: 2 * m.co, transform: `${phong}translate(${s.x.toFixed(2)}px,${(s.y + cuonY).toFixed(2)}px)`, transformOrigin: `${(tam[0] - trai).toFixed(1)}px ${(tam[1] - dinh).toFixed(1)}px`, opacity: s.duc * duc * (s.lat < 0 ? 0.45 : 1), mixBlendMode: mat ? undefined : tron, filter: loc ? `url(#${id})` : undefined }}>
       {loc ? <BoLoc id={id} s={s} bong={neon ? (m.bong ?? null) : bong} lop={lop} quang={neon} /> : null}
-      <span style={{ display: "inline-block", whiteSpace: "pre", padding: `0 ${LE}em`, fontFamily: v.ho, fontWeight: v.net, fontStyle: v.nghieng ? "italic" : "normal", fontSize: m.co, lineHeight: 2, letterSpacing: `${v.gian}em`, wordSpacing: `${kheTu(m.s, v)}em`, transform: trong || undefined, transformOrigin: `${LE * m.co}px ${chan}px`, WebkitTextStroke: m.vien ? `${m.vien}px ${mauPhang(m.ton)}` : undefined, ...(lop === "dam" ? { color: "#404040" /* chia cho 0,75: nền sáng lên trắng, nền tối gần như đứng yên */ } : lop === "nhan" ? { color: xamNhan(m.ruc?.nhan ?? 1) } : lop === "san" ? { color: m.ruc?.san } : toMau(m.ton)), ...chay }}>{m.s}</span>
+      <span style={{ display: "inline-block", whiteSpace: "pre", padding: `0 ${LE}em`, fontFamily: v.ho, fontWeight: v.net, fontStyle: v.nghieng ? "italic" : "normal", fontSize: m.co, lineHeight: 2, letterSpacing: `${v.gian}em`, wordSpacing: `${kheTu(m.s, v)}em`, transform: trong || undefined, transformOrigin: `${LE * m.co}px ${chan}px`, WebkitTextStroke: m.vien ? `${m.vien}px ${mauPhang(m.ton)}` : undefined, ...(lop === "dam" ? { color: `rgb(${[0, 1, 2].map(() => Math.round(64 * Math.max(1, m.dam ?? 1))).join(",")})` /* 64 = chia cho 0,75: nền sáng lên trắng, nền tối gần như đứng yên; dam > 1 thì chia mạnh hơn (050: 1,31) */ } : lop === "nhan" ? { color: xamNhan(m.ruc?.nhan ?? 1) } : lop === "san" ? { color: m.ruc?.san } : toMau(m.ton)), ...chay }}>{m.s}</span>
     </div>
   );
   // trộn màu phải nằm ở thẻ ngoài cùng, phối cảnh nằm trong
   return mat ? <div style={{ position: "absolute", left: 0, top: 0, width: 1, height: 1, transformOrigin: "0 0", transform: mat, mixBlendMode: tron }}>{than}</div> : than;
 };
 /** Từ đảo màu có bóng thì vẽ hai lớp anh em: bóng trộn thường, rồi chữ trộn difference. */
-const VeMieng: React.FC<Omit<VeProps, "lop">> = (p) => (laDao(p.m.ton) && (p.bong || p.m.dam || p.m.ruc) ? <>{p.bong ? <VeLop {...p} lop="bong" /> : null}{p.m.dam ? <VeLop {...p} bong={null} duc={p.duc * p.m.dam} lop="dam" /> : null}<VeLop {...p} lop="chu" />{p.m.ruc ? <VeLop {...p} bong={null} lop="nhan" /> : null}{p.m.ruc?.san ? <VeLop {...p} bong={null} lop="san" /> : null}</> : <VeLop {...p} lop="ca" />);
+const VeMieng: React.FC<Omit<VeProps, "lop">> = (p) => (laDao(p.m.ton) && (p.bong || p.m.dam || p.m.ruc) ? <>{p.bong ? <VeLop {...p} lop="bong" /> : null}{p.m.dam ? <VeLop {...p} bong={null} duc={p.duc * Math.min(1, p.m.dam)} lop="dam" /> : null}<VeLop {...p} lop="chu" />{p.m.ruc ? <VeLop {...p} bong={null} lop="nhan" /> : null}{p.m.ruc?.san ? <VeLop {...p} bong={null} lop="san" /> : null}</> : <VeLop {...p} lop="ca" />);
 
 /** Đường cuộn đo ở mốc 103 từng khung 29/12, khung 0 = một khung sau lúc dòng ba vào. */
 const CUON = [0.05, 0.48, 1.16, 2.2, 3.9, 6.4, 9.95, 15.3, 21.7, 28.2, 33.8, 38.4, 42, 45.2, 47.5, 49.5, 51.4, 53, 54.2, 55.3, 56.4, 57.2, 57.8, 58.4, 58.9, 59.2, 59.4, 59.5, 59.6, 59.7].map((x) => x / 59.7);
@@ -171,6 +171,7 @@ export const ChuMo: React.FC<ChuMoProps> = ({ kieu, cau, hop, bd, kt, moc, chop 
   const tam: [number, number] = [gx + khoi.rong / 2, hy + cuon.y + (Math.min(...thay.map((m) => m.y - 0.7 * m.co)) + Math.max(...thay.map((m) => m.y))) / 2];
   const ktK = kt === undefined ? undefined : ((kt - bd) * 30) / fps;
   const n = khoi.mieng.length;
+  const dauTien = Math.min(...giay);
   const mat = dan ? maTran(rong, cao, gocLuc(dan, (k * fps) / 30)) : undefined;
   const may = bam?.(khung);
   const xuoi = bam && m60 ? ((bam(khung + 0.5).y ?? 0) - (bam(khung - 0.5).y ?? 0)) * m60 : 0; // px mỗi khung 60 hình/giây, dương = cảnh đang đi xuống
@@ -184,9 +185,10 @@ export const ChuMo: React.FC<ChuMoProps> = ({ kieu, cau, hop, bd, kt, moc, chop 
   return (
     <>
       {thuTu.map(({ m, i }) => {
-        const kr = ktK === undefined ? undefined : ktK + K.raLech(i, n, m) - giay[i];
-        const ra: Ra | undefined = kr === undefined ? undefined : K.ra === "mo" ? { kieu: "mo", k: kr, dai: 5 } : typeof K.ra === "function" ? { kieu: "rieng", k: kr, ham: (g) => (K.ra as RaRieng)(g, m.hang, m.ra) } : { kieu: K.ra, k: kr };
-        const s0 = trangThai({ k: k - giay[i], vao: m.vao, ra });
+        const kr = ktK === undefined ? undefined : ktK + K.raLech(i, n, m, giay[i] - dauTien) - giay[i];
+        const tre = giay[i] - dauTien; const { theoTre } = K;
+        const ra: Ra | undefined = kr === undefined ? undefined : theoTre ? { kieu: "rieng", k: kr, ham: (g) => theoTre.ra(g, tre, m) } : K.ra === "mo" ? { kieu: "mo", k: kr, dai: 5 } : typeof K.ra === "function" ? { kieu: "rieng", k: kr, ham: (g) => (K.ra as RaRieng)(g, m.hang, m.ra) } : { kieu: K.ra, k: kr };
+        const s0 = trangThai({ k: k - giay[i], vao: theoTre ? theoTre.vao(tre, m) : m.vao, ra });
         // cảnh trượt xuống trong lúc chữ trồi lên: nhoè theo quãng đi thật, chữ rõ sớm hơn (006 khung 66-78)
         const s = s0 && xuoi > 0 && s0.nhoeY > 0 ? { ...s0, nhoeY: Math.max(0, s0.nhoeY - 0.65 * xuoi) } : s0;
         const duc = cuon.duc(m.hang);

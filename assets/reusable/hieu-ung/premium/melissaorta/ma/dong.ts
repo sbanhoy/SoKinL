@@ -14,6 +14,7 @@ export type Vao = {
 /** Lối ra riêng: g = số khung từ lúc ra; x, y, nhoe, xoay cộng thêm; duc, tiLe, co nhân vào; null = tắt hẳn. `hang` = chỉ số hàng của mảnh, cho kiểu mà mỗi dòng ra một cách. */
 export type RaRieng = (g: number, hang?: number, /** số riêng của mảnh, xem Mieng.ra */ rieng?: { D: number; het: number; mu: number }) => Partial<TrangThai> | null;
 export type Ra = { kieu: "rieng"; k: number; ham: RaRieng } | { kieu: "hut"; k: number } | { kieu: "quet"; k: number } | { kieu: "roi"; k: number } | { kieu: "cat"; k: number } | { kieu: "mo"; k: number; dai: number } | { kieu: "bay"; k: number } | { kieu: "phong"; k: number };
+type Bang2 = ReadonlyArray<readonly [number, number]>;
 export type TrangThai = { x: number; y: number; nhoeX: number; nhoeY: number; duc: number; tiLe: number; /** độ, quanh chân giữa của từ */ xoay: number; /** bề ngang của ký tự đang lật, âm = thấy mặt sau */ lat: number; /** cỡ riêng của mảnh lúc vào */ co: number };
 
 /** Bảng thưa [khung, trị số] ra bảng đủ từng khung. */
@@ -50,6 +51,35 @@ const CUON_RO = [0.16, 0.36, 0.46, 0.55, 0.62, 0.67, 0.72, 0.77, 0.81, 0.84, 0.8
 const TROI_Y = [192, 164.5, 139, 116, 97, 81, 68, 57.7, 48.8, 41.2, 34.7, 29.3, 24.5, 20.6, 17.2, 14.3, 11.8, 9.8, 7.8, 6.2, 4.8, 3.8, 2.9, 2.2, 1.6, 1.1, 0.7, 0.4, 0.15, 0];
 const TROI_RO = [0.14, 0.31, 0.46, 0.59, 0.72, 0.84, 0.96, 1];
 const TROI_NHOE = [14, 18, 17, 15, 13, 11, 9.4, 7.6, 5.8, 4.4, 3.3, 2.4, 1.7, 1.1, 0.6, 0.3, 0];
+/** 050 và 058, đo từng khung 60 hình/giây 29/12: 17 từ ở hai clip đi chung một đường, lệch trung bình 0,25 px. o = từ này vào sau từ đầu bao lâu (khung 30 hình/giây): vào càng muộn đi càng gấp; lúc ra từ đầu đi trước, từ cuối đi sau mà gấp hơn, cả khối tắt cùng lúc.
+ *  u = phần quãng thời gian đã đi (0-1). Nền đen thật và chữ đảo màu rõ chậm hơn chữ trắng. */
+const GACH_Y: Bang2 = [[-0.05, 262], [0, 204], [0.02, 182], [0.04, 163.4], [0.06, 145.7], [0.08, 132.2], [0.11, 113.8], [0.14, 99], [0.18, 82.7], [0.22, 69.4], [0.27, 56.1], [0.33, 43.5], [0.4, 32.2], [0.48, 22.4], [0.57, 14.5], [0.67, 8.4], [0.8, 3.1], [1, 0]];
+const GACH_RA_Y: Bang2 = [[0, 0], [0.08, 1.1], [0.16, 3], [0.24, 6.2], [0.32, 11], [0.4, 17.8], [0.48, 27.3], [0.56, 40.2], [0.64, 57.4], [0.72, 80.3], [0.8, 111.3], [0.88, 155.9], [0.96, 199.8], [1, 224]];
+type ChatGach = "trang" | "den" | "dao";
+const GACH_RO: Record<ChatGach, Bang2> = {
+  trang: [[-0.02, 0.08], [0.02, 0.27], [0.07, 0.47], [0.11, 0.59], [0.15, 0.67], [0.19, 0.73], [0.23, 0.78], [0.27, 0.81], [0.31, 0.84], [0.4, 0.89], [0.47, 0.925], [0.55, 0.95], [0.65, 0.975], [0.8, 0.99], [1, 1]],
+  den: [[-0.02, 0.09], [0.02, 0.27], [0.06, 0.4], [0.11, 0.5], [0.15, 0.57], [0.19, 0.63], [0.24, 0.68], [0.28, 0.72], [0.37, 0.79], [0.45, 0.85], [0.54, 0.89], [0.63, 0.93], [0.71, 0.96], [0.8, 0.99], [0.9, 1]],
+  dao: [[-0.02, 0.2], [0.04, 0.43], [0.09, 0.57], [0.15, 0.65], [0.2, 0.72], [0.26, 0.76], [0.31, 0.8], [0.37, 0.83], [0.42, 0.86], [0.53, 0.9], [0.64, 0.93], [0.75, 0.96], [0.86, 0.98], [1, 1]],
+};
+const GACH_TAT: Record<ChatGach, Bang2> = {
+  trang: [[0.3, 1], [0.36, 0.98], [0.48, 0.96], [0.54, 0.94], [0.6, 0.9], [0.66, 0.86], [0.72, 0.81], [0.78, 0.73], [0.84, 0.6], [0.9, 0.43], [0.96, 0.16], [1, 0]],
+  den: [[0.2, 1], [0.3, 0.98], [0.36, 0.96], [0.42, 0.93], [0.49, 0.89], [0.55, 0.85], [0.61, 0.81], [0.68, 0.76], [0.74, 0.67], [0.8, 0.57], [0.86, 0.41], [0.94, 0.17], [1, 0]],
+  dao: [[0.1, 1], [0.17, 0.99], [0.25, 0.97], [0.33, 0.95], [0.4, 0.93], [0.48, 0.91], [0.55, 0.88], [0.63, 0.83], [0.71, 0.76], [0.78, 0.65], [0.88, 0.45], [1, 0]],
+};
+const theoU = (b: Bang2, u: number) => { const i = b.findIndex(([x]) => x >= u); if (i < 0) return b[b.length - 1][1]; if (i === 0) return b[0][1]; const [[a, p], [c, q]] = [b[i - 1], b[i]]; return p + ((q - p) * (u - a)) / (c - a); };
+const daiVao = (o: number) => Math.max(11, 25.2 - 0.46 * o);
+const NHOE_GACH = 0.56; // sigma theo px đi được mỗi khung 60 hình/giây, đo 0,53-0,6
+/** `bien` = phần quãng trượt so với 204 px: đo 17 từ, từ mở 0,97, đa số 0,93, từ khoá giữa dòng và từ nhỏ trước nó 0,8. */
+export const vaoGach = (o: number, chat: ChatGach, bien = o <= 0 ? 0.97 : 0.93): Vao => {
+  const dai = daiVao(o); const y = (k: number) => bien * theoU(GACH_Y, (k - 0.5) / dai);
+  return { D: 204, r: 0.83, mo: 12, huong: "len", nhoe: 0, tuDo: (k: number) => ({ y: y(k), duc: theoU(GACH_RO[chat], (k - 0.5) / dai), nhoeY: Math.min(14, Math.max(0, y(k - 0.125) - y(k + 0.125)) * 2 * NHOE_GACH) }) };
+};
+/** Trễ lúc ra của từ vào sau `o` khung. */
+export const treGach = (o: number) => Math.min(14, 0.48 * o);
+export const raGach = (g: number, o: number, chat: ChatGach): Partial<TrangThai> | null => {
+  const dai = 25.4 - 0.93 * treGach(o); const u = g / dai;
+  return u >= 1 ? null : { y: -theoU(GACH_RA_Y, u), duc: theoU(GACH_TAT[chat], u), nhoeY: Math.max(0, theoU(GACH_RA_Y, u + 0.125 / dai) - theoU(GACH_RA_Y, u - 0.125 / dai)) * 2 * NHOE_GACH };
+};
 export const VAO = {
   mo: { D: 230, r: 0.88, mo: 10, huong: "len", nhoe: 0.4 }, // từ mở, êm (001)
   thuong: { D: 185, r: 0.8, mo: 6, huong: "len", nhoe: 0.25 },

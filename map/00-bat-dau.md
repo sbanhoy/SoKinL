@@ -88,7 +88,7 @@ Sau đó mở thêm ghi chú theo đề tài của việc (mục 4). Tối đa 4
 | Ghi chú | Một dòng |
 |---|---|
 | [[tong-quan-may]] | Mac mini M4, PC, Tailscale, SSH |
-| [[dich-vu]] | Dịch vụ launchd đang chạy, cổng 4317 và 7787 |
+| [[dich-vu]] · [[javis-os]] | Dịch vụ launchd đang chạy, cổng 4317 và 7787 |
 | [[lich-chay]] | Ca 20h/00h/06h/17h, night-run, brief 06:30 |
 | [[cau-claude-bridge]] | `~/claude-bridge`: run-task, verify-task, wrapper |
 | [[studio]] | `sokinl-ai`: studio dựng video, release và rollback |

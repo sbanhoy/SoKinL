@@ -80,6 +80,35 @@ export const raGach = (g: number, o: number, chat: ChatGach): Partial<TrangThai>
   const dai = 25.4 - 0.93 * treGach(o); const u = g / dai;
   return u >= 1 ? null : { y: -theoU(GACH_RA_Y, u), duc: theoU(GACH_TAT[chat], u), nhoeY: Math.max(0, theoU(GACH_RA_Y, u + 0.125 / dai) - theoU(GACH_RA_Y, u - 0.125 / dai)) * 2 * NHOE_GACH };
 };
+/** 127 «how / Big?» rồi «I don't / know», đo từng khung 60 hình/giây 29/12. Quãng còn lại, px, mỗi ô một khung kể từ lúc ló: chữ trắng mở câu trườn dài, chữ đảo màu lao từ xa hơn, dòng đáp phanh gọn hơn. */
+const CHOP_Y = {
+  mo: [160, 132, 108, 87, 70, 55, 42.2, 32, 24.4, 18.2, 12.9, 9.5, 7.2, 5.7, 4.6, 4.1, 3.5, 3.1, 2.6, 2, 1.5, 0.8, 0.5, 0.3, 0],
+  dao: [245, 197, 155, 121, 98.6, 78.6, 63.5, 52, 42, 34, 28, 23.5, 20, 16.3, 13.8, 11.8, 10, 8, 6, 4.4, 3, 2, 0.8, 0.2, 0],
+  dap: [134, 104, 80.2, 61.9, 46.2, 35, 26.3, 19.5, 13.8, 9.8, 6.5, 4.2, 2.5, 1.4, 0.5, 0.1, 0],
+} as const;
+const CHOP_RO = {
+  mo: [0.25, 0.4, 0.52, 0.62, 0.72, 0.81, 0.89, 0.89, 0.89, 0.9, 0.91, 0.92, 0.94, 0.95, 0.96, 0.96, 0.97, 0.98, 1],
+  dao: [0.1, 0.24, 0.36, 0.45, 0.49, 0.56, 0.62, 0.65, 0.68, 0.71, 0.74, 0.76, 0.78, 0.8, 0.82, 0.84, 0.85, 0.86, 0.87, 0.89, 0.9, 0.91, 0.92, 0.93, 0.94, 0.95, 0.96, 0.97, 0.98, 1],
+  dap: [0.12, 0.27, 0.4, 0.48, 0.57, 0.62, 0.68, 0.72, 0.78, 0.84, 0.9, 0.94, 0.98, 1],
+  dapDam: [0.2, 0.4, 0.55, 0.65, 0.73, 0.78, 0.83, 0.88, 0.92, 0.94, 0.96, 0.98, 1],
+} as const;
+/** Lối ra chung của cả khối: nhích rất êm rồi vút lên, u = phần quãng thời gian ra. Chữ đảo màu rõ lâu hơn chữ trắng. */
+const CHOP_RA_Y: Bang2 = [[0, 0], [0.08, 0.9], [0.16, 3.4], [0.25, 7.7], [0.33, 13.8], [0.41, 22.8], [0.5, 35.4], [0.58, 53.7], [0.66, 78.9], [0.74, 116], [0.82, 167], [0.87, 200], [0.91, 240], [0.95, 288], [0.99, 351], [1, 366]];
+const CHOP_TAT: Record<"trang" | "dao", Bang2> = {
+  trang: [[0, 1], [0.35, 0.99], [0.45, 0.94], [0.54, 0.89], [0.62, 0.82], [0.7, 0.7], [0.78, 0.54], [0.83, 0.4], [0.9, 0.19], [0.95, 0.09], [1, 0]],
+  dao: [[0, 1], [0.35, 0.99], [0.45, 0.91], [0.54, 0.87], [0.62, 0.82], [0.7, 0.74], [0.78, 0.66], [0.83, 0.59], [0.87, 0.5], [0.91, 0.38], [0.95, 0.23], [0.99, 0.07], [1, 0]],
+};
+const NHOE_CHOP = 0.27; // sigma theo px đi được mỗi khung 60 hình/giây
+export const vaoChop = (loai: keyof typeof CHOP_Y, ro: keyof typeof CHOP_RO = loai): Vao => {
+  const y = (k: number) => oBang(CHOP_Y[loai], 2 * k);
+  return { D: CHOP_Y[loai][0], r: 0.6, mo: 8, huong: "len", nhoe: 0, tuDo: (k: number) => ({ y: y(k), duc: oBang(CHOP_RO[ro], 2 * k), nhoeY: Math.max(0, y(Math.max(0, k - 0.25)) - y(k + 0.25)) * NHOE_CHOP }) };
+};
+/** dai = khung 30 hình/giây từ lúc nhích tới lúc mất; bien = phần quãng của khối này. */
+export const raChop = (g: number, dai: number, bien: number, mau: "trang" | "dao"): Partial<TrangThai> | null => {
+  const u = g / dai; const y = (v: number) => bien * theoU(CHOP_RA_Y, Math.min(1, Math.max(0, v)));
+  return u >= 1 ? null : { y: -y(u), duc: theoU(CHOP_TAT[mau], Math.max(0, u)), nhoeY: Math.max(0, y(u + 0.25 / dai) - y(u - 0.25 / dai)) * NHOE_CHOP };
+};
+
 export const VAO = {
   mo: { D: 230, r: 0.88, mo: 10, huong: "len", nhoe: 0.4 }, // từ mở, êm (001)
   thuong: { D: 185, r: 0.8, mo: 6, huong: "len", nhoe: 0.25 },

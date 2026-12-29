@@ -1,7 +1,7 @@
 // kieu.ts: bảng kiểu chữ học từ @melissaortarealtor, bản tiếng Việt. Thêm kiểu = thêm một mục vào KIEU_MO.
 // Cỡ gốc tính cho khung 1080x1920; khối tự co cho vừa hộp. Nguồn số đo: ../kieu/<tên>.md, mục «Công thức đã thử».
 // Khe: `khe` cho cột có dấu tiếng Việt (luôn hở), `de` = số px được đè ở cột không dấu.
-import { type RaRieng, type TrangThai, type Vao, VAO, bayRa, lacTroiTu, raGach, treGach, vaoGach } from "./dong";
+import { type RaRieng, type TrangThai, type Vao, VAO, bayRa, lacTroiTu, raChop, raGach, treGach, vaoChop, vaoGach } from "./dong";
 import { DAO, VANG_CHANH, chotDao, chuTay, co_, cotNho, cungPhia, loi, noRong, tachKyTu, tron } from "./do-nghe";
 import { type Cum, tuTrong } from "./khoa";
 import { KIEU_KHOI } from "./kieu-khoi";
@@ -33,7 +33,7 @@ export type KieuMo = {
 };
 
 /** Nền sáng: kéo tường dưới từ đảo màu sáng hẳn lên trước khi đảo, để ra gần đen như gốc thay vì xám nâu. */
-const damNenSang = (n: Nhom, o: TuyChon): Nhom => (o.nen === "sang" ? { ...n, mieng: n.mieng.map((m) => (typeof m.ton === "object" && "dao" in m.ton ? { ...m, dam: 0.7 } : m)) } : n);
+const damNenSang = (n: Nhom, o: TuyChon, dam = 0.7): Nhom => (o.nen === "sang" ? { ...n, mieng: n.mieng.map((m) => (typeof m.ton === "object" && "dao" in m.ton ? { ...m, dam } : m)) } : n);
 
 /** 103 đo từng khung 29/12. PHONG: cụm ba dòng phồng dần quanh tâm khối trong 10 khung rồi cắt. DAY, MO: «Listings / Uploaded» bị cụm nối đẩy lên và mờ, cụm nối vào ở khung thứ 3, khung thứ 9 thì cắt khi còn rõ 0,3; dòng dưới đi nhanh hơn 1,1 lần. */
 const PHONG_103 = [1, 1.001, 1.0037, 1.0067, 1.0137, 1.0225, 1.034, 1.0525, 1.0755, 1.102];
@@ -105,18 +105,19 @@ export const KIEU_MO: Record<string, KieuMo> = {
     theoTre: { vao: (o, m) => vaoGach(o, chatGach(m), m.co === CO_GIUA * PG || m.co === CO_TRUOC * PG ? 0.8 : undefined), ra: (g, o, m) => raGach(g, o, chatGach(m)) },
   },
   "difference-word-flicker-lockup": {
-    gian: { grotManh: -0.07, poltawski: -0.07, popDam7: -0.07 }, // đo gốc 26/12: work/2026-12-24-chu-melissaorta/ma-89/gian-chu.tsv
+    gian: { grotManh: -0.07, poltawski: -0.09, popDam7: -0.076 }, // 127 đo lại 29/12: khớp điểm ảnh với font
     nguon: "127 «how / Big?», 036, 079",
     dung: (cau, o) => {
-      const phu = (d: Cum[]) => tron(d, (c) => (c.loai === "mem" ? chu(c.s, "poltawski", 141, { ...VAO.gat, D: 130, r: 0.64 }) : chu(c.s, "grotManh", 126, VAO.chot)), 24);
+      const phu = (d: Cum[]) => tron(d, (c) => (c.loai === "mem" ? chu(c.s, "poltawski", 149.5, vaoChop("mo")) : chu(c.s, "grotManh", 126, vaoChop("mo"))), 24);
       const rongTren = Math.max(1, ...cau.filter((d) => !co_(d, "khoa")).map((d) => beNgangNhom(phu(d))));
       return doc(cau.map((d): HangXep => {
-        if (!co_(d, "khoa")) return { n: phu(d), khe: 9, lui: 14 };
-        const { n, co } = noRong((x) => tron(d, (c) => (c.loai === "khoa" ? chotDao(c.s)(x) : phu([c])), 0.1 * x), rongTren, 150, 200);
-        return { n: damNenSang(n, o), khe: 0.05 * co, de: 0.08 * co };
+        if (!co_(d, "khoa")) return { n: phu(d), khe: 9, lui: 10 };
+        const { n, co } = noRong((x) => tron(d, (c) => (c.loai === "khoa" ? chotDao(c.s)(x) : phu([c])), 0.1 * x), rongTren, 149.5, 200);
+        return { n: damNenSang(n, o, 0.35) /* gốc đảo thuần (tường #c4cccb ra #3b3334); 0,35 để nền xám vừa vẫn đọc được */, khe: 0.05 * co, de: 0.08 * co, buoc: 0.722 * co }; // bước đúng bằng chiều cao chữ hoa: chân dòng trên chạm đỉnh từ khoá
       }));
     },
-    nhip: (_i, m, j) => m.hang * 3 + (m.theoTruoc ? 0 : Math.min(j, 1) * 2), ra: "bay", raLech: (i) => i * 0.5, bong: [3, 4, 5, 0.26], chop: [5, 7, 9],
+    nhip: (_i, m, j) => m.hang + (m.theoTruoc ? 0 : Math.min(j, 1) * 2), ra: "bay", raLech: () => 0, bong: [3, 4, 5, 0.26], chop: [5, 7, 9],
+    theoTre: { vao: (_o, m) => (m.chop ? vaoChop("dao") : m.vao), ra: (g, _o, m) => raChop(g, 24.25, 1, m.chop ? "dao" : "trang") },
   },
   "script-serif-over-heavy-sandwich": {
     gian: { popDam7: -0.062, grotManh: -0.07 }, // đo gốc 26/12: work/2026-12-24-chu-melissaorta/ma-89/gian-chu.tsv
@@ -214,6 +215,22 @@ KIEU_MO["roll-up-coda"] = {
   nguon: "103 «Not launched»",
   dung: (cau) => doc(cau.map((d): HangXep => ({ n: ngang(d.flatMap((c) => tuTrong(c.s).map((s) => chu(s, c.loai === "khoa" ? "grotNghieng" : "grotVua", 124, VAO.cuon, c.loai === "khoa" ? { ton: { mau: "#FBEA18" }, lop: 5 } : {}))), 20), khe: 8 }))),
   nhip: (i) => i * 3, ra: "cat", raLech: () => 0, bong: [2, 3, 5, 0.38],
+};
+/** 127 cụm đáp «I don't / know»: người kia trả lời, đứng cạnh khối «how / Big?»: dòng mảnh đè sát dòng đậm, cả hai trắng, không chớp; ra sau nhưng gấp hơn để tắt cùng lúc với khối hỏi. */
+KIEU_MO["thin-over-bold-reply"] = {
+  gian: { popManh: -0.102, popDam7: -0.102 },
+  nguon: "127 «I don't / know»",
+  dung: (cau) => {
+    const manh = (d: Cum[]) => chu(loi(d), "popManh", 104, vaoChop("dap"));
+    const rongTren = Math.max(1, ...cau.filter((d) => !co_(d, "khoa")).map((d) => beNgangNhom(manh(d))));
+    return doc(cau.map((d): HangXep => {
+      if (!co_(d, "khoa")) return { n: manh(d), khe: 6, buoc: 74, lui: 21 };
+      const { n, co } = noRong((x) => chu(loi(d), "popDam7", x, vaoChop("dap", "dapDam")), 1.08 * rongTren, 115, 165); // từ ngắn («hay») nở cho rộng bằng dòng mảnh như gốc
+      return { n, khe: 0.05 * co, de: 0.1 * co, buoc: 0.59 * co };
+    }));
+  },
+  nhip: (_i, m) => m.hang, ra: "bay", raLech: () => 0, bong: [3, 4, 5, 0.26],
+  theoTre: { vao: (_o, m) => m.vao, ra: (g) => raChop(g, 13.75, 0.78, "trang") },
 };
 /** 006 cụm sau loé «is / worth / catching»: vào dồn, từ cuối chớp ba cái, ra mờ từng dòng từ trên xuống. */
 KIEU_MO["heavy-lowercase-interlock-flicker"] = {

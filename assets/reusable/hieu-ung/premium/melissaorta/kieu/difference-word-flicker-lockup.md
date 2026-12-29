@@ -2,11 +2,23 @@
 
 Trong khối chữ trắng có một từ khoá đảo màu nền, và sau khi vào thì chớp tắt 3 khung xen kẽ.
 
-**Họ:** Khối chữ sau đầu · **Điểm:** 5/5 · **Đã dựng nhại:** mốc 127 khớp 84/100, mốc 036 khớp 89/100, mốc 050 khớp 85/100
+**Họ:** Khối chữ sau đầu · **Điểm:** 5/5 · **Đã dựng nhại:** mốc 127 khớp 84/100 (đo lại, anh Long duyệt 29/12/2026), mốc 036 khớp 89/100, mốc 050 khớp 85/100
 
 ## Tiếng
 
 **B Gió sáng êm + G Tia điện nhỏ (Soft Whoosh + Electric Zap)** · kêu: gió lúc trồi; 3 tia điện đúng 3 nhịp chớp · vì sao: từ chốt chớp ba cái. Mốc máy: `B@mo+2:1 G@chop3:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
+## Số đo từng khung (mốc 127, đo lại 29/12/2026, bản anh Long duyệt)
+
+Gốc: «how / Big?», rồi người kia đáp «I don't / know» (kiểu `thin-over-bold-reply`). Khác với mục «Công thức đã thử» ở dưới thì lấy số ở đây.
+
+- **Font:** «how» Poltawski Nowy nghiêng 400 cỡ 149,5, giãn -0,09em (gần nhất trong 449 kiểu nghiêng của Google, khớp 0,84, chưa phải đúng font gốc). «Big?» Poppins 700 cỡ 149,5, giãn -0,076em, bước 108 px. «I don't» Poppins 300 cỡ 104, «know» Poppins 700 cỡ 115, cùng giãn -0,102em, bước 68 px.
+- **Vào:** trồi từ dưới, bảng `CHOP_Y` và `CHOP_RO` trong `dong.ts`; từ đảo màu vào sau 2 khung (60 hình/giây), đi xa hơn và rõ chậm hơn.
+- **Chớp:** từ đảo màu tắt hẳn ở khung 10-11, 14-15, 18-19 kể từ lúc vào.
+- **Ra:** cả khối nhích êm rồi vút lên trong 48 khung; cụm đáp đi sau, 27 khung, tắt gần cùng lúc (`raChop`).
+- **Màu:** gốc đảo thuần, tường #c4cccb ra #3b3334; bản này sẫm hơn một chút (0,35 trong `damNenSang`). Nền xám dưới khoảng 150 thì từ đảo màu vẫn kém nổi, nên đổi kiểu khác; chỗ đè lên chữ trắng thì đen.
+- **Câu Việt đã duyệt:** «bao / *Lớn?*», «tôi đâu / *hay*». Dòng dưới của cụm đáp tránh dấu trên thì hai dòng mới khít.
+- **Lệch còn lại:** lúc đứng yên lệch tối đa 6 px, đỉnh chữ «h» cao hơn 10 px.
 
 ## Công thức đã thử (mốc 127)
 

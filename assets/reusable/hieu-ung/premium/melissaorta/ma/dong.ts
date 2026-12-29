@@ -12,7 +12,7 @@ export type Vao = {
   /** đường vào riêng khi D·r^k không tả nổi: trả phần khác mặc định (x, y px so với chỗ yên; co, xoay, duc, nhoeX, nhoeY, lat). Có hàm này thì D, r, bang bị bỏ qua */ tuDo?: (k: number) => Partial<TrangThai>;
 };
 /** Lối ra riêng: g = số khung từ lúc ra; x, y, nhoe, xoay cộng thêm; duc, tiLe, co nhân vào; null = tắt hẳn. `hang` = chỉ số hàng của mảnh, cho kiểu mà mỗi dòng ra một cách. */
-export type RaRieng = (g: number, hang?: number) => Partial<TrangThai> | null;
+export type RaRieng = (g: number, hang?: number, /** số riêng của mảnh, xem Mieng.ra */ rieng?: { D: number; het: number; mu: number }) => Partial<TrangThai> | null;
 export type Ra = { kieu: "rieng"; k: number; ham: RaRieng } | { kieu: "hut"; k: number } | { kieu: "quet"; k: number } | { kieu: "roi"; k: number } | { kieu: "cat"; k: number } | { kieu: "mo"; k: number; dai: number } | { kieu: "bay"; k: number } | { kieu: "phong"; k: number };
 export type TrangThai = { x: number; y: number; nhoeX: number; nhoeY: number; duc: number; tiLe: number; /** độ, quanh chân giữa của từ */ xoay: number; /** bề ngang của ký tự đang lật, âm = thấy mặt sau */ lat: number; /** cỡ riêng của mảnh lúc vào */ co: number };
 

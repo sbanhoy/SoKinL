@@ -22,6 +22,17 @@ Copperplate rộng 800-820 px, cao hoa 172-235 px, sau người; đầu che 120-
 - Gốc có «seen in» nhỏ chớp 2 khung (35, 36) rồi trống 1 khung: chủ ý không chép.
 - Dùng: `<ChuScriptSauDau cau="Nhiều|căn nhà" bd={3} kt={28} noi={[{tu:"xứng",moc:18},…]} chot={{tren:"lên màu",duoi:"rực rỡ",moc:38,kt:60}} …/>` (mốc theo khung của video).
 
+## Chuyển động bản trắng, đo từng khung (29/12/2026)
+
+Số ở mục «Số đo từng mốc» của 096 là đọc mắt, chỗ nào khác thì theo mục này. Anh Long duyệt v1 29/12/2026.
+
+- Phông đúng: thư pháp là **Luxurious Script** (`MoLuxurious`, khớp 0,986), không phải Great Vibes; dòng nhỏ Inter Tight 350, giãn -0,045em; phụ đề Inter Tight 750.
+- Cỡ 296 / 98 / 109; chân dòng nhỏ dưới chân thư pháp 179 px; khe từ dòng nhỏ khoảng 1,03 cỡ chữ (rất thoáng). Không có bóng tối, chỉ có quầng trắng mềm quanh chữ.
+- «Thank you» là một khối cứng: trượt từ phải (bảng `TRANG_X`), phóng 0,88 → 1,01 → 1, nghiêng -8° → +1,9° (khung 13) → -1,55° (khung 24) → đứng ở +0,46° (khung 32). Đầu dòng nét hơn cuối dòng lúc trượt.
+- Từ nhỏ đi chung một đường trồi 373, 219, 136, 90, 58, 36, 22, 11, 5, 1, 0; bắt đầu ở khung 13,2 / 16,4 / 22. Đổi giờ bằng prop `mocNho`.
+- Cắt cứng ở `kt`, rồi phụ đề từng từ đứng trước người: prop `noi`, `tre` chọn vào giữa đường trồi (0 trồi đủ, 7 hiện cứng).
+- Dùng: `<ChuScriptSauDau bienThe="trang" cau="Cảm ơn|tới từng khách" bd={1} kt={37} noi={[{tu:"đã",moc:37,tre:1},…]} …/>`. Dòng nhỏ hợp ba từ ngắn; dài hơn thì khe bị bóp. Đặt sao cho đầu người không che dấu của dòng trên.
+
 ## Khi nào dùng
 
 Lời cảm ơn, tên dự án, từ cảm xúc; khi người đứng giữa khung và hai bên còn trống.

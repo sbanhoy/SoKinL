@@ -2,11 +2,24 @@
 
 Cảnh thật thành nét viền neon với chữ hoa khổng lồ, phụ đề trộn serif nghiêng, gạch đỏ, rồi ô vuông ăn từ dưới lên trả lại cảnh thật.
 
-**Họ:** Neon, quầng, viết tay · **Điểm:** 3/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
+**Họ:** Neon, quầng, viết tay · **Điểm:** 3/5 · **Đã dựng nhại:** rồi, anh Long duyệt 29/12
 
 ## Tiếng
 
 **G Tia điện nhỏ + K Hút ngược (Electric Zap + Reverse Cymbal)** · kêu: điện khi cảnh hoá neon; hút ngược khi trả cảnh thật · vì sao: cả thế giới đổi sang neon. Mốc máy: `G@mo:1 K@tin:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
+## Đo lại từng khung 29/12 (mốc 105; thắng các số đọc mắt khi khác nhau)
+
+Clip gốc 29,97 hình/giây. Khung 0 = lúc BUYERS hiện (khung 320 của clip). Component `TheGioiNeon` trong `ma/nhom/neon-ruot-b.tsx`.
+
+- **Nháy vào:** 0-2 cảnh thật nhuộm vàng ô liu (nhân `#8E8947`), 3-4 cảnh thật, 5-7 ô liu, 8-9 cảnh thật, từ 10 mới là nét neon trên nền đen. Ba khung đầu còn nhoè ngang vì cú máy vụt tới.
+- **Chữ khổng lồ:** Inter Tight 800, giãn khoảng -0,165em (chữ chạm nhau), dán lên tường; bảng bốn góc từng khung là `TUONG`. Máy lùi và vòng: mép trái đi từ x -3 (khung 11) tới 385 (khung 56), cao từ 400 còn khoảng 310.
+- **Phụ đề:** đứng yên trên màn hình, canh giữa x 538. Dòng nhỏ Inter Tight 500 cỡ 81 xen Castoro Italic cỡ 90; dòng to Inter Tight 750 cỡ 139; bước dòng 92 px. Từ vào ở khung 18, 21, 24, 28, 31, 34, đều trồi từ trên xuống 44 px trong 12 khung, không nhoè.
+- **Đổi chữ** ở khung 48, cắt cứng. Gạch đỏ `#FC0000` dày 16 px, dốc 5,42 độ, vọt nhanh dần trong 8 khung. Bốn khung cuối cả cụm giãn NGANG tới 1,049.
+- **Ô vuông** 25,7 px bung từ CHÂN NGƯỜI (500, 1560) ở khung 33-34: ngang 213 px, lên và xuống 41 px mỗi khung; sạch màn ở khung 72. Không phải quét từ đáy lên.
+- **Cụm chốt** «just to get / A deal done» ở khung 66 (`chot`), cắt vào khi chữ đang trồi dở; từ cuối vàng nghiêng.
+- **Tiếng Việt:** người che mất khoảng một chữ giữa của từ khổng lồ, như gốc che chữ Y; chọn từ mà thiếu chữ đó vẫn đoán được. Dòng nhỏ có dấu đừng nằm trên từ to có dấu («chỉ để» trên «Chốt» dính nhau, trên «Em chốt» thì thoáng). Cụm serif khe hẹp, nhưng trước chữ có nét đứng cao thì giữ khe thường.
+- **Nền phải đi cùng `tuongLuc(k)`** hoặc đưa `dan` riêng theo cảnh thật, kẻo chữ trôi khỏi tường. Dựng nặng: khoảng 5 giây một khung trên VPS.
 
 ## Công thức (đọc mắt, chưa dựng thử)
 

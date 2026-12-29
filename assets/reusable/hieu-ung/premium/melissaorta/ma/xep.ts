@@ -13,6 +13,7 @@ export type Mieng = {
   /** số từ mà mảnh này mở đầu; 0 = ký tự tiếp theo của từ trước */ soTu: number;
   /** vào cùng lúc với mảnh trước (đơn vị đi kèm số) */ theoTruoc?: boolean;
   lop?: number; /** độ, quay quanh điểm đặt bút */ xoay?: number; /** chớp tắt: true = theo bảng `chop` của kiểu; mảng = khung tắt riêng của mảnh này */ chop?: boolean | readonly number[]; /** mỗi lần tắt dài mấy khung, mặc định 1 */ chopDai?: number;
+  /** vào cùng giờ với từ chứa nó dù là ký tự thứ mấy (dòng trồi nguyên khối, chỉ sáng dần từng ký tự) */ cungTu?: boolean; /** lối ra riêng của mảnh: trễ (khung), quãng (px), khung tắt hẳn tính từ lúc mảnh bắt đầu ra */ ra?: { tre: number; D: number; het: number; /** càng lớn càng rõ lâu rồi mới tắt */ mu: number };
   /** đắp nét cùng màu, px, cho font thay thế mảnh hơn gốc */ vien?: number;
   /** nguồn sáng của chùm tia (kiểu có `tia`) */ phat?: boolean;
   /** từ đảo màu và chữ neon mặc định không bóng; khai ở đây thì có */ bong?: Bong | null;

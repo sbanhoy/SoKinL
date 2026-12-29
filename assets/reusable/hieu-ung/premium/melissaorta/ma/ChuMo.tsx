@@ -144,7 +144,7 @@ const gioVao = (K: KieuMo, khoi: Khoi, soTu: number, moc: number[] | undefined, 
   if (!moc) return khoi.mieng.map((m, i) => K.nhip(i, m, i - khoi.mieng.findIndex((x) => x.hang === m.hang)));
   if (moc.length !== soTu) throw new Error(`ChuMo: câu có ${soTu} từ mà moc có ${moc.length} mốc`);
   const cho = chiaTu(khoi.mieng.map((m) => m.soTu));
-  return khoi.mieng.map((m, i) => { const { tu, j } = cho[m.theoTruoc ? i - 1 : i]; return (moc[tu] * 30) / fps + j; });
+  return khoi.mieng.map((m, i) => { const { tu, j } = cho[m.theoTruoc ? i - 1 : i]; return (moc[tu] * 30) / fps + (m.cungTu ? 0 : j); });
 };
 
 export const ChuMo: React.FC<ChuMoProps> = ({ kieu, cau, hop, bd, kt, moc, chop = true, nen = "toi", luiDuoi = 0, dan, dinhDau, bam, khoiTre = 0 }) => {
@@ -177,8 +177,8 @@ export const ChuMo: React.FC<ChuMoProps> = ({ kieu, cau, hop, bd, kt, moc, chop 
   return (
     <>
       {thuTu.map(({ m, i }) => {
-        const kr = ktK === undefined ? undefined : ktK + K.raLech(i, n) - giay[i];
-        const ra: Ra | undefined = kr === undefined ? undefined : K.ra === "mo" ? { kieu: "mo", k: kr, dai: 5 } : typeof K.ra === "function" ? { kieu: "rieng", k: kr, ham: (g) => (K.ra as RaRieng)(g, m.hang) } : { kieu: K.ra, k: kr };
+        const kr = ktK === undefined ? undefined : ktK + K.raLech(i, n, m) - giay[i];
+        const ra: Ra | undefined = kr === undefined ? undefined : K.ra === "mo" ? { kieu: "mo", k: kr, dai: 5 } : typeof K.ra === "function" ? { kieu: "rieng", k: kr, ham: (g) => (K.ra as RaRieng)(g, m.hang, m.ra) } : { kieu: K.ra, k: kr };
         const s = trangThai({ k: k - giay[i], vao: m.vao, ra });
         const duc = cuon.duc(m.hang);
         if (!s || duc <= 0 || (chop && m.chop && dangTat(k - giay[i], typeof m.chop === "object" ? m.chop : K.chop ?? [6, 8, 10], fps, m.chopDai))) return null;

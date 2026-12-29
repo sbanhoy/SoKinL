@@ -363,7 +363,7 @@ const VeKhoi: React.FC<VeKhoiProps> = ({ kieu, cau, hop, bd, kt, moc, nen = "toi
   const n = khoi.mieng.length;
   const doi_ = ca?.(k);
   const manh = khoi.mieng.flatMap((m, i) => {
-    const kr = ktK === undefined ? undefined : ktK + K.raLech(i, n) - giay[i];
+    const kr = ktK === undefined ? undefined : ktK + K.raLech(i, n, m) - giay[i];
     const s: TrangThai | null = trangThai({ k: k - giay[i], vao: m.vao, ra: kr === undefined ? undefined : typeof K.ra === "function" ? { kieu: "rieng", k: kr, ham: K.ra } : { kieu: "cat", k: kr } });
     if (!s) return [];
     const dao = typeof m.ton === "object" && "dao" in m.ton;

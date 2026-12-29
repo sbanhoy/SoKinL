@@ -10,6 +10,16 @@ Khối chữ rất đậm xếp khít dán lên tường sau người, một dò
 
 **A Gió sáng, bật gấp (Bright Whoosh)** · kêu: dòng đầu trồi trên tường · vì sao: gốc trùng sóng 0,78, chưa đủ chắc. Mốc máy: `A@mo+5:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
 
+## Chuyển động đo lại 29/12 (mốc 035, bám từng khung 60 hình/giây; thắng các số cũ khi khác nhau)
+
+- **Chữ đứng yên trên màn hình**, không trôi theo tường: tường trôi khoảng 4 px lúc giữ, chữ lệch 0. Chỉ rung cùng cảnh lúc loé và phóng nhẹ cùng cảnh lúc chuyển.
+- **Vào:** ba đường trong mặt tường (`TUONG_VAO` trong `kieu-mat.ts`): tường trái, tường phải, từ chốt. Đi hết trong khoảng 32 khung hình 60. «do» và «you» vào riêng, lệch 2 khung (30 hình/giây).
+- **Dòng mảnh** («about», «coming up in») CÓ trồi, xuất phát cùng lúc với dòng trước nó, đồng thời sáng dần từng chữ cái từ trái sang.
+- **Ra:** một dáng chung 34,7 khung, bezier (.64, 0, .8, .244); mỗi dòng một giờ và một quãng: What 208 px, you 286, know 355, about 215, that 322, house 437, coming 271, Lehigh? khoảng 900 (ra sau cùng rồi vượt dòng mảnh). Mọi dòng tắt cùng một lúc; chữ tối rõ lâu hơn chữ trắng.
+- **Màu:** `#f5f9fb` trộn difference, trên tường xám 190 ra khoảng (56,55,55).
+- **Tiếng Việt:** khe từ hẹp 0,13 em chỉ dùng trước chữ y, v, w; dòng cùng màu không chạm nhau («tin» chạm «có» đọc thành «çó»); dấu của dòng tối không đè lên đuôi p, g dòng trên.
+- Người đứng trước tường phải là lớp riêng nằm TRÊN chữ: từ chốt trồi lên từ sau đầu.
+
 ## Công thức đã thử (mốc 035)
 
 Hai div cùng perspective:1500px, perspective-origin = tâm khung (540,960), transform-origin tại góc tường (670,300 trong khung). Trái rotateY(-42.9deg) rotateX(.96deg) rotateZ(2.85deg); phải rotateY(8.3deg). Poppins 800 đứng: What 139 (x -428, chân -97), do 131 (-460,-3), you 132 (-286,-3), know 144 (-444,95), about 200/89 (-280,161), that 113 (19,-102), house 115 (15,-6), coming up in 200/57.6 (18,40), Lehigh? 106.6 (13,132); toạ độ so bản lề. know, house, Lehigh? tô #efefef mix-blend-mode:difference; dòng khác trắng, bóng 4px 6px 6px .28. Vào: translateY 217 về 0 trong mặt phẳng, 571ms cubic-bezier(.15,.72,.26,.985), gọi p là tiến độ: độ đục dòng tối = .96p, dòng trắng = 1-(1-p)^2, nhoè dọc .17 x vận tốc. Giờ vào: What 114, do 167, you 243, about 267, know 288, that 364, house 427, coming 440, Lehigh 766 ms. Tường loé brightness 1.2 (+300) về 1 lúc +600. Ra: translateY 0 về -250/-280 (dòng tối -335/-400), 1006ms cubic-bezier(.65,.02,.78,.34), mờ cùng đường cong, bắt đầu What 1414, do 1442, you 1474, that 1495, know 1517, house 1559, about 1571, Lehigh 1654.

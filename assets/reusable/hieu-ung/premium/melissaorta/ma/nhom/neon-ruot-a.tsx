@@ -15,6 +15,9 @@ import { OngNeon, neCot } from "./neon-ruot-a.ong";
 const VAI_THEM = {
   nraNeon: { ho: "MoDynaPuff", net: 500, gian: -0.04, ep: 0.93 },
   nraScript: { ho: "MoGreatVibes", net: 400, gian: -0.02 },
+  nraLux: { ho: "MoLuxurious", net: 400, gian: 0 },
+  nraGrot35: { ho: "MoInterTight", net: 350, gian: -0.045 },
+  nraGrot75: { ho: "MoInterTight", net: 750, gian: -0.045 },
   nraSerif: { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.05, ep: 0.91 },
   nraGrot6: { ho: "MoInter", net: 600, gian: -0.05, ep: 0.94 },
   nraGrot7N: { ho: "MoInterXien", net: 750, nghieng: true, gian: -0.03, ep: 0.985 },
@@ -308,9 +311,8 @@ export const NeonBongBong: React.FC<NeonBongBongProps> = ({ cau, hop, bd, kt, xa
  * thư pháp cao hoa 235 rộng 820 từ trái vào 750 px, bắt đầu #8C1022, khép giãn 0,15em→0 và
  * sáng dần #FF9DB6 trong +330..+670 ms; viền đỏ 2,5 px, quầng 12 px #D01038 + 65 px #5A0015.
  * Ra mờ 200 ms cùng lúc. Máy lùi nhẹ 1→0,82.
- * Bản trắng (096): thư pháp trắng #FBF8EE cao T 172 rộng 810 sau đầu, trượt phải vào, xoay
- * -6→+4→0, nhoè ngang 100→0; sans mảnh 300 cao x 57 rộng ~673 trước người, từng từ trồi lên
- * 145-330 px, 330-400 ms; ra cắt cứng. Cảnh thử: b2-alone (phòng tối) cho bản đỏ.
+ * Bản trắng (096): thư pháp Luxurious Script trắng cỡ 296 sau đầu, cả khối trượt phải vào, phóng 0,88→1, nghiêng
+ * -8→+1,9→-1,55→0, quầng trắng mềm; sans mảnh Inter Tight 350 cỡ 98 trước người, từng từ trồi lên; cắt cứng rồi phụ đề từng từ.
  * ======================================================================== */
 // Bản đỏ đo lại 29/12 trên từng chữ cái ở đủ 30 hình/giây: mọi chữ bay cùng một đường, chữ sau vào trễ hơn chữ trước
 // («Some» 0,33 khung mỗi chữ kể từ trái, «Homes» 0,9 khung mỗi chữ kể từ phải), nên lúc bay chữ thưa rồi tự khép lại.
@@ -335,8 +337,20 @@ const bay = (b: readonly number[], k: number, trap = 0.6) => {
   const nhoe = trap * Math.abs(q(k - 0.5) - q(k + 0.5)) / Math.sqrt(12);
   return { con: q(k), nhoe: nhoe < 0.6 ? 0 : nhoe };
 };
-const REM_TRANG = [420, 330, 255, 195, 145, 105, 75, 52, 35, 23, 14, 8, 4, 2, 1, 0];
-const BLUR_TRANG = [110, 90, 70, 52, 36, 24, 14, 8, 4, 2, 1, 0];
+// Bản trắng đo lại 29/12 trên từng khung (1058 → 1093 của clip gốc): cả dòng thư pháp là một khối cứng, chỉ dòng nhỏ mới vào từng từ.
+const TRANG_X = [560, 400, 295, 223, 191, 164, 139, 119, 98, 83.5, 73.5, 62, 50, 40, 30, 21, 13, 8, 3, -1, -4, -6, -7, -8, -8, -7.5, -7, -5.5, -4.5, -3, -2, -1, 0];
+const TRANG_Y = [14, 13, 12, 12, 11, 11, 10, 8, 7, 7, 3, 0, -1, -3, -4, -4.5, -4.5, -3, -1.5, -1, 0];
+/** Độ nghiêng (độ): vào ngửa lên, vượt qua phía kia +1,9 rồi lắc lại −1,55 mới đứng. */
+const TRANG_XOAY = [-8, -6.5, -5.5, -4.5, -3.2, -1.7, -1.25, -0.6, 0.23, 1.16, 1.44, 1.79, 1.87, 1.92, 1.78, 1.38, 1.06, 0.4, 0, -0.55, -0.8, -1.23, -1.5, -1.55, -1.55, -1.55, -1.3, -1.2, -0.9, -0.65, -0.4, -0.15, 0];
+const TRANG_CO = [0.88, 0.88, 0.88, 0.88, 0.88, 0.88, 0.881, 0.881, 0.885, 0.915, 0.965, 0.995, 1.007, 1.011, 1.009, 1.005, 1.001, 1];
+const TRANG_XIEN = [0, 0, 0, 0, 0, 0, 0, 0, 0, -0.02, -0.045, -0.045, -0.035, -0.031, -0.024, -0.018, -0.011, 0];
+const TRANG_NHOE = [36, 30, 20, 15, 12, 11, 9, 9, 7.7, 7, 6.2, 5.9, 4.7, 3.9, 3.4, 2.6, 2, 1, 0];
+/** Từ nhỏ trồi lên: mọi từ đi chung đường này, chỉ khác lúc bắt đầu. */
+const TROI_NHO = [373, 219, 136, 90, 58, 36, 22, 11, 5, 1, 0];
+/** Lúc ba từ đầu bắt đầu trồi (khung 30 hình/giây từ bd); từ sau nữa cách 4,4 khung. */
+const MOC_NHO = [13.2, 16.4, 22];
+/** Phụ đề đổi từng từ sau khi cụm chính cắt. */
+const TROI_PD = [63, 38, 21, 11, 5, 2, 1, 0];
 const mauRgb = (hex: string): [number, number, number] => {
   const h = hex.replace("#", ""); const n = parseInt(h.length === 3 ? h.split("").map((c) => c + c).join("") : h, 16);
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
@@ -367,7 +381,7 @@ const tinhBo2 = (cau: string, bienThe: "do" | "trang", rong: number, cao: number
   let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
   const gom = (x0: number, x1: number, y0: number, y1: number) => { minX = Math.min(minX, x0); maxX = Math.max(maxX, x1); minY = Math.min(minY, y0); maxY = Math.max(maxY, y1); };
   const bo: Bo2 = { bienThe, f: 0, W: 0, H: 0, minX: 0, minY: 0, sansD: null, scriptD: null, scriptT: null, nhoDs: [] };
-  const vSans = vai("nraPop8"), vScr = vai("nraScript"), vNhe = vai("nraPop3");
+  const vSans = vai("nraPop8"), vScr = vai("nraScript"), vNhe = vai("nraGrot35"), vLux = vai("nraLux");
   if (bienThe === "do") {
     const NS = 1.18;
     let sansR = 0;
@@ -389,32 +403,25 @@ const tinhBo2 = (cau: string, bienThe: "do" | "trang", rong: number, cao: number
       gom(left, right, base - d.tren, base + d.duoi);
     }
   } else {
+    // cỡ theo số đo gốc: thư pháp 296, sans 98, chân dòng nhỏ dưới chân thư pháp 179
     if (d0) {
-      const co = (100 * 172) / doInk(d0, vScr, 100).tren;
-      const d = doInk(d0, vScr, co);
-      bo.scriptT = { s: d0, v: vScr, co, penX: -d.trai, inkL: 0, inkR: d.rong, base: 0, tren: d.tren, duoi: d.duoi, NX: 1 };
+      const co = 296; const d = doInk(d0, vLux, co);
+      bo.scriptT = { s: d0, v: vLux, co, penX: -d.trai, inkL: 0, inkR: d.rong, base: 0, tren: d.tren, duoi: d.duoi, NX: 1 };
       gom(0, d.rong, -d.tren, d.duoi);
     }
     if (d1) {
-      const words = tuTrong(d1);
-      let co = coX(vNhe, 57);
-      const targetW = (bo.scriptT ? (bo.scriptT.inkR - bo.scriptT.inkL) : 820) * 0.84;
-      const gapMin = 0.18;
-      // co lại nếu chữ quá dài cho bề ngang dòng thư pháp
-      let ds = words.map((w) => doInk(w, vNhe, co));
-      let sum = ds.reduce((t, d) => t + d.rong, 0);
-      if (words.length > 1 && sum + gapMin * co * (words.length - 1) > targetW) {
-        co *= targetW / (sum + gapMin * co * (words.length - 1));
-        ds = words.map((w) => doInk(w, vNhe, co)); sum = ds.reduce((t, d) => t + d.rong, 0);
-      }
-      const base = 175;
-      const gap = words.length > 1 ? Math.max(gapMin * co, (targetW - sum) / (words.length - 1)) : 0;
-      const total = sum + gap * (words.length - 1);
-      const startX = (bo.scriptT ? (bo.scriptT.inkR - bo.scriptT.inkL - total) / 2 : 0);
-      let x = startX;
+      const words = tuTrong(d1); const rongTren = bo.scriptT ? bo.scriptT.inkR : 794;
+      const kheIt = 0.26; const kheGoc = 1.03; // khe từ của gốc thoáng 1,03 cỡ chữ; câu dài thì bóp dần, không vượt bề ngang dòng trên
+      let co = 98; let ds = words.map((w) => doInk(w, vNhe, co));
+      const can = ds.reduce((t, d) => t + d.rong, 0) + kheIt * co * (words.length - 1);
+      if (can > rongTren) { co *= rongTren / can; ds = words.map((w) => doInk(w, vNhe, co)); }
+      const sum = ds.reduce((t, d) => t + d.rong, 0);
+      const gap = words.length > 1 ? Math.min(kheGoc * co, (rongTren - sum) / (words.length - 1)) : 0;
+      let x = (rongTren - sum - gap * (words.length - 1)) / 2;
+      const base = bo.scriptT ? 179 : 0;
       words.forEach((w, i) => {
         const d = ds[i];
-        bo.nhoDs.push({ s: w, v: vNhe, co, inkL: x, inkR: x + d.rong, penX: x - d.trai, base, tren: d.tren, duoi: d.duoi, start: 20 + i * 3.5, lop: 5 });
+        bo.nhoDs.push({ s: w, v: vNhe, co, inkL: x, inkR: x + d.rong, penX: x - d.trai, base, tren: d.tren, duoi: d.duoi, start: MOC_NHO[i] ?? 22 + (i - 2) * 4.4, lop: 5 });
         gom(x, x + d.rong, base - d.tren, base + d.duoi);
         x += d.rong + gap;
       });
@@ -459,7 +466,9 @@ export type ChuScriptSauDauProps = {
   /** màu thân / quầng gần / quầng xa / viền thư pháp bản đỏ */
   mauScript?: string; mauQuang?: string; mauQuangXa?: string; mauVien?: string;
   /** bản đỏ: các từ nối nhỏ thay nhau trước người («deserve / to / be»), từ cuối tắt cùng cụm chính */
-  noi?: ReadonlyArray<{ tu: string; moc: number }>;
+  noi?: ReadonlyArray<{ tu: string; moc: number; /** bản trắng: vào giữa đường trồi, 0 = trồi đủ, 7 = hiện cứng */ tre?: number }>;
+  /** bản trắng: khung bắt đầu trồi của từng từ dòng nhỏ, để khớp giọng; bỏ trống thì theo nhịp gốc */
+  mocNho?: readonly number[];
   /** bản đỏ: câu chốt sau người («seen in / color»); duoi hiện ở mocDuoi (mặc định sau 2 khung), tắt dần 13 khung từ kt */
   chot?: { tren: string; duoi: string; moc: number; mocDuoi?: number; kt?: number };
 };
@@ -472,7 +481,7 @@ const tungChu = (cau: string, v: TenVai, co: number) => {
 const RUOT_CHOT = "linear-gradient(93deg,#F2505C 6%,#FFA6C8 26%,#FFA8CC 46%,#FF6672 64%,#FF6A74 78%,#FFA2BE 88%,#F4505C 100%)";
 export const ChuScriptSauDau: React.FC<ChuScriptSauDauProps> = ({
   cau, hop, bd, kt, bienThe = "do", nguoi,
-  mau, mauPhu = "#FFFFFF", mauScript = "#FFA7C0", mauQuang = "#D01038", mauQuangXa = "#5A0015", mauVien = "#C2203F", noi, chot,
+  mau, mauPhu = "#FFFFFF", mauScript = "#FFA7C0", mauQuang = "#D01038", mauQuangXa = "#5A0015", mauVien = "#C2203F", noi, chot, mocNho,
 }) => {
   const khung = useCurrentFrame(); const { fps } = useVideoConfig(); const san = useFontSan();
   const id = "srs" + useId().replace(/[^a-zA-Z0-9]/g, "");
@@ -481,14 +490,14 @@ export const ChuScriptSauDau: React.FC<ChuScriptSauDauProps> = ({
   if (!san || !bo) return null;
   const k = ((khung - bd) * 30) / fps;
   const ktK = kt === undefined ? undefined : ((kt - bd) * 30) / fps;
-  if (k < 0) return null;
+  if (k < 0) return bienThe === "trang" ? <div style={{ position: "absolute", inset: 0 }}>{nguoi}</div> : null;
   const { f, W, H, minX, minY } = bo;
   const alX = hop.can === "giua" ? (hop.rong - W * f) / 2 : hop.can === "phai" ? hop.rong - W * f : 0;
   const alY = hop.dung === "duoi" ? hop.cao - H * f : hop.dung === "giua" ? (hop.cao - H * f) / 2 : 0;
   const ox = hop.x + alX - minX * f; const oy = hop.y + alY - minY * f;
   const X = (x: number) => ox + x * f; const Y = (y: number) => oy + y * f;
   const cx = hop.x + alX + (W * f) / 2; const cy = hop.y + alY + (H * f) / 2;
-  const mauSans = mau ?? "#FFFFFF"; const mauTp = mau ?? "#FBF8EE";
+  const mauSans = mau ?? "#FFFFFF"; const mauTp = mau ?? "#FEFDFA";
   if (bienThe === "do") {
     const raDai = 6;
     const doi = (moc: number) => ((moc - bd) * 30) / fps;
@@ -571,42 +580,56 @@ export const ChuScriptSauDau: React.FC<ChuScriptSauDauProps> = ({
       </div>
     );
   }
-  // bản trắng: 096
-  if (ktK !== undefined && k >= ktK) return null;
-  const st = bo.scriptT; const nho = bo.nhoDs;
-  let scriptNode = null; let sxT = 0; let rot = 0; let xoffT = 0; let scTi = 1; let ducT = 1;
+  // bản trắng: 096. Cụm chính cắt cứng ở kt, rồi phụ đề từng từ (noi) thay chỗ trước người.
+  const doiT = (moc: number) => ((moc - bd) * 30) / fps;
+  const dang = noi?.filter((o) => doiT(o.moc) <= k).at(-1);
+  if (ktK !== undefined && k >= ktK) {
+    if (!dang) return <div style={{ position: "absolute", inset: 0 }}>{nguoi}</div>;
+    const v = vai("nraGrot75"); const chu = sach(dang.tu); const d1 = doInk(chu, v, 109);
+    const co = Math.min(109, (109 * 0.92 * W) / d1.rong) * f; const d = doInk(chu, v, co); // từ dài thì co cho vừa bề ngang cụm trên
+    const u = k - doiT(dang.moc) + (dang.tre ?? 0);
+    const s: TrangThai = { x: 0, y: tra(TROI_PD, u) * f, nhoeX: 0, nhoeY: u < 4 ? 0.17 * Math.abs(tra(TROI_PD, u + 1) - tra(TROI_PD, u)) * f : 0, duc: 1, tiLe: 1, xoay: 0, lat: 1, co: 1 };
+    const m: Mieng = { s: chu, vai: v, co, ton: { mau: mauPhu }, x: 0, y: 0, hang: 0, soTu: 1, vao: VAO_TRANG };
+    return <div style={{ position: "absolute", inset: 0 }}>{nguoi}<VeLop m={m} s={s} bong={[0, 3 * f, 6 * f, 0.22]} lop="ca" x={cx + 9 * f - (d.trai + d.phai) / 2} y={Y(179)} cuonY={0} duc={1} tam={[0, 0]} /></div>;
+  }
+  const st = bo.scriptT; let thuPhap = null;
   if (st) {
-    const vSc = VAI[st.v];
-    sxT = (k < BLUR_TRANG.length ? tra(BLUR_TRANG, k) : 0) * f;
-    xoffT = (k < REM_TRANG.length ? tra(REM_TRANG, k) : 0) * f;
-    rot = k <= 18 ? -6 + 10 * (k / 18) : k <= 30 ? 4 * (1 - (k - 18) / 12) : 0;
-    scTi = 0.9 + 0.1 * kep(k / 16);
-    ducT = 0.4 + 0.6 * Math.min(1, k / 12);
-    const co = st.co * f;
-    const { len, xuong } = doChu(st.s, st.v, co);
-    const chan = (2 * co - (len + xuong)) / 2 + len;
-    const left = X(st.penX) - LE * co; const top = Y(st.base) - chan;
-    const oxRel = cx - left; const oyRel = cy - top;
-    scriptNode = (
-      <div key="script" style={{ position: "absolute", left, top, transform: `translate(${xoffT.toFixed(2)}px,0px) rotate(${rot.toFixed(2)}deg) scale(${scTi.toFixed(4)})`, transformOrigin: `${oxRel.toFixed(1)}px ${oyRel.toFixed(1)}px`, opacity: ducT, filter: `url(#${id})` }}>
-        <span style={{ display: "inline-block", padding: `0 ${LE * co}px`, fontFamily: vSc.ho, fontWeight: vSc.net, fontSize: co, lineHeight: 2, letterSpacing: `${vSc.gian}em`, whiteSpace: "pre", color: mauTp }}>{st.s}</span>
+    const vSc = VAI[st.v]; const co = st.co * f; const { len, xuong } = doChu(st.s, st.v, co);
+    const left = X(st.penX) - LE * co; const top = Y(st.base) - (2 * co - (len + xuong)) / 2 - len;
+    const khoi = `translate(${(tra(TRANG_X, k) * f).toFixed(2)}px,${(tra(TRANG_Y, k) * f).toFixed(2)}px) rotate(${(tra(TRANG_XOAY, k) + 0.46).toFixed(3)}deg) skewX(${((Math.atan(tra(TRANG_XIEN, k)) * 180) / Math.PI).toFixed(3)}deg) scale(${tra(TRANG_CO, k).toFixed(4)})`;
+    // nhoè lệch bên như gốc: đầu dòng nét hơn, cuối dòng nhoè hơn; hết trượt thì vẽ một lớp
+    const nhoe = tra(TRANG_NHOE, k) * f; const giua = X((st.inkL + st.inkR) / 2 + tra(TRANG_X, k)); const lan = 160 * f;
+    const lop = (loc: string, mat?: string) => (
+      <div key={loc} style={{ position: "absolute", inset: 0, maskImage: mat, WebkitMaskImage: mat }}>
+        <div style={{ position: "absolute", inset: 0, filter: `url(#${id}${loc})` }}>
+          <div style={{ position: "absolute", inset: 0, transformOrigin: `${X((st.inkL + st.inkR) / 2 - 16)}px ${Y(st.base - 46)}px`, transform: khoi }}>
+            <span style={{ position: "absolute", left, top, padding: `0 ${LE * co}px`, fontFamily: vSc.ho, fontWeight: vSc.net, fontSize: co, lineHeight: 2, whiteSpace: "pre", color: mauTp }}>{st.s}</span>
+          </div>
+        </div>
       </div>
     );
+    const vat = (a: string, b: string) => `linear-gradient(90deg,${a} ${(giua - lan).toFixed(1)}px,${b} ${(giua + lan).toFixed(1)}px)`;
+    thuPhap = nhoe > 0.4 ? [lop("a", vat("#000", "transparent")), lop("b", vat("transparent", "#000"))] : lop("a");
   }
-  const nhoNodes: React.ReactNode[] = [];
-  nho.forEach((d, i) => {
-    const k0 = k - d.start;
-    if (k0 < 0) return;
-    const D = (170 + 55 * (i % 3)) * f;
-    const y = D * Math.pow(0.72, k0);
-    const s: TrangThai = { x: 0, y, nhoeX: 0, nhoeY: Math.max(0, 40 * (1 - k0 / 6)) * f, duc: 0.4 + 0.6 * Math.min(1, k0 / 6), tiLe: 1, xoay: 0, lat: 1, co: 1 };
+  const nhoNodes = bo.nhoDs.map((d, i) => {
+    const u = k - (mocNho?.[i] !== undefined ? doiT(mocNho[i]) : d.start);
+    if (u < 0) return null;
+    const s: TrangThai = { x: 0, y: tra(TROI_NHO, u) * f, nhoeX: 0, nhoeY: u < 8 ? 0.13 * Math.abs(tra(TROI_NHO, u + 0.5) - tra(TROI_NHO, Math.max(0, u - 0.5))) * (u < 0.5 ? 2 : 1) * f : 0, duc: 1, tiLe: 1, xoay: 0, lat: 1, co: 1 };
     const m: Mieng = { s: d.s, vai: d.v, co: d.co * f, ton: { mau: mauPhu }, x: 0, y: 0, hang: 0, soTu: 1, vao: VAO_TRANG };
-    nhoNodes.push(<VeLop key={`w${i}`} m={m} s={s} bong={[1 * f, 3 * f, 6 * f, 0.25]} lop="ca" x={X(d.penX)} y={Y(d.base)} cuonY={0} duc={1} tam={[0, 0]} />);
+    return <VeLop key={`w${i}`} m={m} s={s} bong={null} lop="ca" x={X(d.penX)} y={Y(d.base)} cuonY={0} duc={1} tam={[0, 0]} />;
   });
   return (
     <div style={{ position: "absolute", inset: 0 }}>
-      <LocScript id={id} sx={sxT} sy={0} bongMem />
-      {scriptNode}
+      <svg width="0" height="0" style={{ position: "absolute" }}>
+        {([["a", 0.38], ["b", 0.9]] as const).map(([ten, muc]) => (
+          <filter key={ten} id={id + ten} filterUnits="userSpaceOnUse" x={X(minX) - 200} y={Y(minY) - 250} width={W * f + 1100} height={H * f + 500} colorInterpolationFilters="sRGB">
+            <feGaussianBlur in="SourceGraphic" stdDeviation={`${(tra(TRANG_NHOE, k) * muc * f).toFixed(2)} 0.01`} result="chu" />
+            <feGaussianBlur in="chu" stdDeviation={(26 * f).toFixed(1)} result="q" /><feComponentTransfer in="q" result="quang"><feFuncA type="linear" slope={0.85} /></feComponentTransfer>
+            <feMerge><feMergeNode in="quang" /><feMergeNode in="chu" /></feMerge>
+          </filter>
+        ))}
+      </svg>
+      {thuPhap}
       {nguoi}
       {nhoNodes}
     </div>

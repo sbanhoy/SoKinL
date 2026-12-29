@@ -2,7 +2,7 @@
 
 Máy lùi liên tục, từng dòng to hơn khung trượt vào từ mép rồi co về chỗ, dòng cũ mất nét và tan.
 
-**Họ:** Chuyển động riêng · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
+**Họ:** Chuyển động riêng · **Điểm:** 4/5 · **Đã dựng nhại:** rồi, đo từng khung 29/12/2026 (anh Long duyệt)
 
 ## Tiếng
 
@@ -11,6 +11,19 @@ Máy lùi liên tục, từng dòng to hơn khung trượt vào từ mép rồi 
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Camera 3D lùi khoảng 40%/giây, chậm dần về 0 sau khoảng 2 giây, 4 dòng ở z khác nhau. Dòng sans nghiêng 700 cao 120 rồi 190 px; LAND serif HOA cao 191 px difference, trượt từ trái 680 px trong 8 khung (tuyến tính 4 khung rồi phanh); dòng cuối sans nghiêng 600 đặt sẵn dưới đáy, tự trồi 460 px trong 15 khung. Dòng n-1 blur 0->12 và mờ trong 11 khung, dòng n blur 0->10 px nhưng giữ độ đục. Ra: chữ vỡ 4-5 dải ngang lệch 10-20 px, 4 khung.
+
+## Số đo từng khung (29/12/2026, thay phần đọc mắt ở trên khi hai bên lệch nhau)
+
+Mã: `ma/nhom/kien-truc-b.tsx`, component `MayLui`. Cỡ ghi ở lúc máy nghỉ (tỉ lệ 1), khung rộng 1080, 30 hình/giây.
+
+- **Font:** THIS và Is The là Inter nghiêng 580 (`InterXienVN-580`), cỡ 80 và 129; LAND là STIX Two Text đứng 480, cỡ 198, `difference` trắng thuần; Of Opportunity là Plus Jakarta Sans nghiêng 600 (`JakartaXienVN-600`), cỡ 106.
+- **Máy lùi:** cỡ chữ 2,47 lần ở khung 0, 1,85 ở khung 20, 1,38 ở khung 40, 1,08 ở khung 60, nghỉ ở khung 68. Cả chồng dâng 657 px và sang phải 238 px trong lúc đó, nghiêng từ -1 độ sang +0,5 độ rồi về 0. Bảng từng khung nằm trong mã.
+- **Dòng cuối gần máy hơn** nên có bảng riêng (2,75 về 1): không trượt vào, máy lùi tới đâu nó lộ ra tới đó.
+- **Vào:** dòng đầu trượt từ trái, rõ dần 12 khung; dòng hai vào TỪNG TỪ, từ sau trễ 2,5 tới 3,5 khung; từ khoá trượt 680 px trong 8 khung, đậm ngay.
+- **Ra:** dòng nghiêng nhoè và mờ 11 khung; từ khoá nhoè dần tới 10 px từ khung 35 tới 60 nhưng vẫn đậm; dòng cuối tắt 4 khung, từ khoá tắt sau đó 3 khung.
+- **Không chép:** gốc chớp tắt dòng cuối ở khung 34, 35, 38, 39 (lỗi dựng của gốc).
+- **Tiếng Việt:** dòng trên tự nhấc lên theo mực thật khi từ khoá có dấu chồng (Ấ); khe từ nới 0,1 em để «Của Cơ Hội» không dính; dòng nghiêng không rộng quá 0,88 từ khoá.
+- **Nền:** từ khoá đảo màu, nền xám trung tính thì chữ chìm. Chọn nền sáng hẳn hoặc tối hẳn; tránh cho chân chữ đè lên da người (da đảo thành xanh).
 
 ## Khi nào dùng
 

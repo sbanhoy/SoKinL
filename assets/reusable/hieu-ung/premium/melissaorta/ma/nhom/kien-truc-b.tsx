@@ -22,9 +22,12 @@ const GROT4 = themVai("kbGrot4", { ho: "MoInterTight", net: 390, gian: -0.03 });
 const GROT7 = themVai("kbGrot7", { ho: "MoInterTight", net: 710, gian: -0.035 });
 const SERIF_NG = themVai("kbSerifNg", { ho: "MoNotoSerif", net: 560, nghieng: true, gian: 0 });
 const PHIM = themVai("kbPhim", { ho: "MoInterTight", net: 480, nghieng: true, gian: 0.005 });
-const NGHIENG7 = themVai("kbNghieng7", { ho: "MoInterTight", net: 700, nghieng: true, gian: -0.04 });
-const NGHIENG6 = themVai("kbNghieng6", { ho: "MoInterTight", net: 640, nghieng: true, gian: -0.065 });
-const SERIF_HOA = themVai("kbSerifHoa", { ho: "MoPlayfair", net: 430, gian: -0.03 });
+const LUI_NGHIENG = themVai("kbNghieng7", { ho: "MoInterXien", net: 580, nghieng: true, gian: -0.06, gianTu: -0.158 });
+const LUI_CUOI = themVai("kbNghieng6", { ho: "MoJakartaXien", net: 600, nghieng: true, gian: -0.095 });
+/** Tiếng Việt từ ngắn, đầu cuối toàn nét cong: khe từ của gốc làm «CủaCơHội» dính liền, nên nới thêm */
+const LUI_NGHIENG_V = themVai("kbNghieng7v", { ho: "MoInterXien", net: 580, nghieng: true, gian: -0.06, gianTu: -0.07 });
+const LUI_CUOI_V = themVai("kbNghieng6v", { ho: "MoJakartaXien", net: 600, nghieng: true, gian: -0.095, gianTu: 0.1 });
+const LUI_HOA = themVai("kbSerifHoa", { ho: "MoStix", net: 480, gian: -0.13 });
 
 const kep = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const tra = (b: readonly number[], k: number) => { const i = Math.min(b.length - 1, Math.max(0, Math.floor(k))); const j = Math.min(b.length - 1, i + 1); return b[i] + (b[j] - b[i]) * kep(k - i); };
@@ -120,40 +123,98 @@ export const PhuDeTuong: React.FC<PhuDeTuongProps> = ({ cau, x, y, rong, doc: ng
 
 // ───────── 4. camera-pullback-stack (040 «THIS / Is The / LAND / Of Opportunity») ─────────
 const mat1 = (s: Cum[][], vai: TenVai, co: number, vao: Vao, them: Parameters<typeof chu>[4], hoa = false): Nhom => doc(s.map((d): HangXep => ({ n: chu(hoa ? loi(d).toLocaleUpperCase("vi") : loi(d), vai, co, vao, them), khe: 0.09 * co })));
-const NHOE_RA = (g: number) => (g >= 11 ? null : { duc: 1 - kep((g - 1) / 10), nhoeX: 0.75 * g, nhoeY: 0.75 * g });
-const lui1: KieuMo = { nguon: "040 «THIS», «Is The»", dung: (c) => mat1(c, NGHIENG7, 100, vaoRieng((k) => ({ duc: kep(0.25 + k / 7) })), {}), nhip: () => 0, ra: NHOE_RA, raLech: () => 0, bong: [3, 4, 3, 0.35] };
-/** LAND mất nét dần (tới 7 px) từ khung 26 sau khi vào, khi dòng cuối thành tiêu điểm. */
-const lui2: KieuMo = { nguon: "040 «LAND»", dung: (c) => mat1(c, SERIF_HOA, 124, vaoRieng((k) => { const n = 5.5 * kep((k - 20) / 20); return { nhoeX: n, nhoeY: n }; }), { ton: { dao: "#ffffff" }, bong: null, dam: 0.85 }, true), nhip: () => 0, ra: moRa(4), raLech: () => 0, bong: [0, 0, 0, 0] };
-const lui3: KieuMo = { nguon: "040 «Of Opportunity»", dung: (c) => mat1(c, NGHIENG6, 84, vaoRieng((k) => { const n = Math.floor(k + 1e-6); return n === 4 || n === 5 || n === 8 || n === 9 ? { duc: 0 } : { y: 34 * Math.pow(0.55, k), duc: kep(0.35 + 0.25 * k) }; }), {}), nhip: () => 0, ra: "cat", raLech: () => 0, bong: [3, 4, 3, 0.35] };
+const lui1: KieuMo = { nguon: "040 «THIS», «Is The»", dung: (c) => mat1(c, LUI_NGHIENG, 129, moDan(10), {}), nhip: () => 0, ra: moRa(11), raLech: () => 0, bong: [2, 3, 3, 0.35] };
+const lui2: KieuMo = { nguon: "040 «LAND»", dung: (c) => mat1(c, LUI_HOA, 198, vaoRieng(() => ({})), { ton: { dao: "#ffffff" }, bong: null }, true), nhip: () => 0, ra: moRa(4), raLech: () => 0, bong: [0, 0, 0, 0] };
+const lui3: KieuMo = { nguon: "040 «Of Opportunity»", dung: (c) => mat1(c, LUI_CUOI, 106, moDan(3), {}), nhip: () => 0, ra: moRa(4), raLech: () => 0, bong: [2, 3, 3, 0.35] };
+// Đường máy lùi, đo từng khung 0-68 của 040 (30 hình/giây): cỡ chữ so với lúc nghỉ, chỗ của giữa chân LAND so với chỗ nghỉ (px, khung 1080), góc nghiêng (độ).
+const MAY_S = [2.466, 2.434, 2.402, 2.37, 2.338, 2.306, 2.272, 2.242, 2.21, 2.177, 2.143, 2.109, 2.077, 2.045, 2.015, 1.987, 1.959, 1.932, 1.904, 1.877, 1.851, 1.824, 1.798, 1.772, 1.745, 1.72, 1.691, 1.667, 1.646, 1.626, 1.603, 1.58, 1.55, 1.525, 1.501, 1.48, 1.461, 1.441, 1.421, 1.402, 1.383, 1.364, 1.345, 1.326, 1.307, 1.289, 1.272, 1.255, 1.24, 1.225, 1.21, 1.196, 1.182, 1.169, 1.155, 1.142, 1.129, 1.116, 1.104, 1.093, 1.082, 1.07, 1.06, 1.05, 1.04, 1.03, 1.019, 1.01, 1.002];
+const MAY_X = [-237, -224, -212, -199, -187, -174, -163, -149, -137, -126, -117, -109, -103, -96, -90, -84, -80, -76, -73, -70, -67, -66, -62, -59, -56, -54, -52, -50, -48, -47, -45, -43, -40, -38, -37, -35, -34, -32, -31, -29, -28, -26, -25, -23, -21, -18, -16, -15, -13, -12, -11, -10, -9, -8, -7, -6, -5, -4, -3, -3, -2, -1, -1, -1, 0, 0, 0, 0, 0];
+const MAY_Y = [657, 642, 628, 613, 599, 585, 570, 555, 541, 527, 514, 500, 487, 474, 461, 449, 438, 426, 414, 402, 389, 377, 364, 351, 337, 323, 309, 296, 283, 270, 257, 244, 232, 221, 210, 201, 191, 183, 174, 166, 157, 149, 141, 134, 126, 119, 111, 104, 98, 91, 85, 79, 73, 67, 62, 57, 52, 47, 42, 38, 33, 29, 24, 20, 16, 12, 8, 3, 1];
+const MAY_G = [-0.11, -0.19, -0.27, -0.35, -0.43, -0.51, -0.53, -0.63, -0.71, -0.79, -0.83, -0.89, -0.94, -0.98, -1.03, -1.05, -1.01, -0.93, -0.8, -0.6, -0.37, -0.07, 0.17, 0.35, 0.47, 0.52, 0.52, 0.51, 0.48, 0.44, 0.41, 0.39, 0.36, 0.31, 0.31, 0.3, 0.31, 0.32, 0.33, 0.34, 0.36, 0.37, 0.4, 0.46, 0.5, 0.5, 0.52, 0.52, 0.54, 0.59, 0.62, 0.65, 0.69, 0.7, 0.7, 0.68, 0.66, 0.63, 0.61, 0.57, 0.54, 0.49, 0.39, 0.25, 0.1, -0.06, -0.17, -0.21, -0.24];
+const CUOI_S = [2.751, 2.684, 2.619, 2.556, 2.493, 2.433, 2.374, 2.316, 2.26, 2.205, 2.152, 2.101, 2.05, 2.002, 1.955, 1.909, 1.865, 1.821, 1.777, 1.736, 1.692, 1.649, 1.608, 1.57, 1.533, 1.498, 1.463, 1.429, 1.397, 1.368, 1.341, 1.315, 1.289, 1.264, 1.24, 1.217, 1.196, 1.177, 1.158, 1.139, 1.122, 1.105, 1.089, 1.073, 1.057, 1.042, 1.027, 1.013, 1];
+const CUOI_X = [-119, -115, -112, -108, -104, -101, -97, -93, -89, -86, -82, -78, -74, -71, -67, -63, -59, -56, -54, -52, -49, -47, -44, -40, -36, -32, -27, -24, -20, -17, -15, -13, -11, -9, -7, -6, -4, -3, -2, -1, -1, -1, -1, -0, -0, 0, 0, 0, 0];
+const CUOI_Y = [1156, 1109, 1062, 1015, 968, 921, 874, 827, 780, 735, 692, 653, 616, 580, 546, 513, 484, 456, 428, 402, 377, 353, 330, 308, 288, 268, 248, 230, 213, 197, 182, 167, 154, 141, 128, 117, 106, 96, 86, 77, 68, 59, 50, 41, 31, 23, 14, 7, 0];
 /** px trượt còn lại đo từng khung của LAND, khung rộng 1080 */
 const TRUOT = noiBang([[0, 679], [1, 551], [2, 405], [3, 259], [4, 150], [5, 69], [6, 36], [7, 15], [8, 0]]);
-export type MayLuiProps = { /** ba hoặc bốn dòng: các dòng nghiêng trắng, rồi *TỪ KHOÁ* serif hoa đảo màu, rồi dòng cuối */ cau: string; /** chỗ nghỉ của khe giữa từ khoá và dòng cuối */ tam: Diem; /** phóng cả chồng */ tiLe?: number; /** khung vào từng dòng, tính từ bd */ moc?: number[]; /** khung từng dòng nghiêng bắt đầu mờ */ tat?: number[]; bd: number; kt?: number };
-/** Cỡ của chồng chữ theo máy lùi: đo từ LAND 821, 738, 674, 631, 530 px ở khung 18, 24, 30, 35, 56. */
-export const coMayLui = (k: number) => 1 + 1.8 * Math.exp(-Math.max(0, k) / 24.6);
+/** px trượt còn lại của THIS và của từng từ trong «Is The» */
+const TRUOT_DAU = [110, 72, 42, 21, 9, 4, 3, 1, 0]; const RO_DAU = [0.1, 0.18, 0.26, 0.34, 0.42, 0.5, 0.6, 0.7, 0.78, 0.85, 0.93, 1];
+const TRUOT_HAI = [230, 140, 98, 72, 56, 37, 25, 22, 18, 15, 11, 8, 5, 2, 0]; const RO_HAI = [0.08, 0.2, 0.34, 0.48, 0.62, 0.74, 0.85, 0.94, 1];
+/** Máy bay ra lúc hết câu: [cỡ, px ngang, px dọc] từng khung kể từ 3 khung trước kt */
+const BAY_RA = [[1.003, -2, 3], [1.005, -3, 6], [1.006, -7, 10], [1.005, -9, 12], [0.997, -14, 17], [0.982, -22, 18], [0.969, -30, 21], [0.953, -39, 25]] as const;
+const LUI_CO = { dau: 80, hai: 129, hoa: 198, cuoi: 106 };
+/** Chân dòng so với chân LAND và lệch giữa dòng, px ở cỡ nghỉ */
+const LUI_CHO = { dau: -275, hai: -154, cuoi: 71, lechDau: 98, lechHai: 29, lechCuoi: 12 };
+const LUI_RONG = { dau: 240, hai: 380, hoa: 466, cuoi: 680 };
+export type MayLuiProps = { /** hai tới năm dòng: các dòng nghiêng trắng, rồi *TỪ KHOÁ* serif hoa đảo màu, rồi dòng cuối */ cau: string; /** chỗ nghỉ của giữa chân từ khoá */ tam: Diem; /** phóng cả chồng */ tiLe?: number; /** khung vào từng dòng, tính từ bd */ moc?: number[]; /** khung từng dòng nghiêng bắt đầu mờ */ tat?: number[]; bd: number; /** khung dòng cuối bắt đầu tắt; từ khoá tắt sau đó 3 khung */ kt?: number };
+/** Cỡ của chồng chữ theo máy lùi, 1 là lúc nghỉ: nền phóng theo cùng nhịp thì chữ mới như dán vào cảnh. */
+export const coMayLui = (k: number) => tra(MAY_S, k) / MAY_S[MAY_S.length - 1];
+type DongLui = { tu: { s: string; x: number }[]; vai: TenVai; co: number; cx: number; lech: number; chan: number; rong: number };
+/** Mực hai dòng chồng nhau theo cột: khoảng cách chân chữ nhỏ nhất để không chạm. Cột có dấu hở `heDau`, cột trơn được sát tới `he`. */
+const cachToiThieu = (tren: DongLui & { cot: SoDoLui }, duoi: DongLui & { cot: SoDoLui }, lech: number, he: number, heDau: number) => {
+  let can = -Infinity; const a = tren.cot; const b = duoi.cot; const x0 = a.x0 - tren.cx + lech;
+  for (let i = 0; i < a.duoi.length; i++) for (let d = -6; d <= 6; d += 3) {
+    const j = Math.round(x0 + i + d - (b.x0 - duoi.cx)); const t = b.tren[j]; if (t === undefined || !Number.isFinite(t) || !Number.isFinite(a.duoi[i])) continue;
+    can = Math.max(can, a.duoi[i] + t + (a.dDuoi[i] || b.dTren[j] ? heDau : he));
+  }
+  return can;
+};
+type SoDoLui = ReturnType<typeof doChu>["cot"];
+const xepLui = (cau: string) => {
+  const dong = tachCau(cau); const n = dong.length; const g = Math.max(0, n - 2);
+  const mot = (s: string, vai: TenVai, co0: number, rongMax: number) => {
+    const ink = (co: number) => doChu(s, vai, co).cot; const co = co0 * Math.min(1, rongMax / ink(co0).tren.length); const cot = ink(co);
+    const tu = tuTrong(s); return { tu: tu.map((t, j) => ({ s: t, x: j ? doChu(tu.slice(0, j + 1).join(" "), vai, co).rong - doChu(t, vai, co).rong : 0 })), vai, co, cot, cx: cot.x0 + cot.tren.length / 2, rong: cot.tren.length, lech: 0, chan: 0 };
+  };
+  const viet = /[^\x00-\x7F]/.test(cau); const NG = viet ? LUI_NGHIENG_V : LUI_NGHIENG;
+  // từ khoá ngắn («ĐẤT») thì to thêm chút để các dòng nhỏ nằm lọt trong nó; phóng hơn nữa thì cả chồng cao lên, dòng đầu che mặt người
+  const sHoa = loi(dong[g]).toLocaleUpperCase("vi"); const no = Math.min(1.05, Math.max(1, 455 / mot(sHoa, LUI_HOA, LUI_CO.hoa, 9999).rong));
+  const hoa = mot(sHoa, LUI_HOA, LUI_CO.hoa * no, LUI_RONG.hoa); const r = hoa.rong / 464;
+  const ra = dong.map((d, i) => {
+    if (i === g) return hoa;
+    if (i > g) return mot(loi(d), viet ? LUI_CUOI_V : LUI_CUOI, LUI_CO.cuoi, LUI_RONG.cuoi);
+    const sat = i === g - 1 && (g > 1 || n === 3); // dòng áp ngay trên từ khoá là dòng to
+    return { ...mot(loi(d), NG, sat ? LUI_CO.hai : LUI_CO.dau, Math.min(sat ? LUI_RONG.hai : LUI_RONG.dau, (sat ? 0.88 : 0.6) * hoa.rong)), lech: (sat ? LUI_CHO.lechHai : LUI_CHO.lechDau) * Math.min(1, r) };
+  });
+  for (let i = g - 1; i >= 0; i--) { const goc = i === g - 1 ? -LUI_CHO.hai + 0.66 * (hoa.co - LUI_CO.hoa) : LUI_CHO.hai - LUI_CHO.dau; ra[i].chan = ra[i + 1].chan - Math.max(goc, cachToiThieu(ra[i], ra[i + 1], ra[i].lech - ra[i + 1].lech, 12, 9)); }
+  if (n > 1) { const c = ra[n - 1]; c.lech = LUI_CHO.lechCuoi; c.chan = Math.max(LUI_CHO.cuoi, cachToiThieu(hoa, c, -c.lech, -4, 8)); }
+  return { ra, g };
+};
 export const MayLui: React.FC<MayLuiProps> = ({ cau, tam, tiLe = 1, moc, tat, bd, kt }) => {
-  const f = useCurrentFrame(); const { fps } = useVideoConfig(); const k = useK(bd);
-  const dong = tachCau(cau); const n = dong.length; const giua = n - 2;
-  const goc = cau.split("|").map((s) => s.trim());
-  const vao = moc?.map((m) => (m * 30) / fps) ?? dong.map((_, i) => (i < giua ? i * 4 : i === giua ? giua * 4 - 1 : giua * 4 + 13));
-  const khung = (v: number) => bd + Math.round((v * fps) / 30);
-  const S = coMayLui(k); const R = 1 + 0.433 * Math.exp(-(Math.max(0, k) - 42) / 21);
-  const tron = (x: number, y: number, s: number): BonGoc => { const w = 800 * s * tiLe; const h = 150 * s * tiLe; const d = Math.tan((2 * Math.PI) / 180) * w; return [[x - w, y - h - d], [x + w, y - h + d], [x + w, y + h + d], [x - w, y + h - d]]; };
-  const hop: HopChu = { x: 0, y: 0, rong: 1600, cao: 300, can: "giua", dung: "giua" };
-  const Y0 = -476; const YR = -793; // tâm phóng của hai lớp sâu, tính từ chỗ nghỉ (px, chữ cỡ 1)
+  const { fps } = useVideoConfig(); const k = useK(bd); const san = useFontSan();
+  const bo = useMemo(() => (san ? xepLui(cau) : null), [san, cau]);
+  if (!bo || k < 0) return null;
+  const { ra, g } = bo; const doi30 = (v: number) => (v * 30) / fps;
+  const vao = moc?.map(doi30) ?? ra.map((_, i) => (i < g ? 1 + i * 5 : i === g ? 1 + g * 6 : 1 + g * 6 + 9));
+  const q = kt === undefined ? -9 : k - doi30(kt - bd); const bay = q < -3 ? ([1, 0, 0] as const) : ([0, 1, 2].map((c) => tra(BAY_RA.map((b) => b[c]), q + 3)));
+  const L = MAY_S.length - 1; const may = { s: coMayLui(k) * bay[0], x: tra(MAY_X, k) + bay[1], y: tra(MAY_Y, k) + bay[2], g: tra(MAY_G, Math.min(k, L)) };
+  const kc = Math.max(0, k - 20); const cuoi = { s: tra(CUOI_S, kc) * bay[0], x: tra(CUOI_X, kc) + bay[1], y: tra(CUOI_Y, kc) + bay[2], g: 0.4 };
   return (
     <>
-      {dong.map((_, i) => {
-        if (i === n - 1) {
-          const y = tam[1] + (YR + 672 * R) * tiLe; const g = kt === undefined ? -1 : ((f - kt) * 30) / fps;
-          if (g >= 4) return null;
-          const chuCuoi = <ChuMo kieu="camera-pullback-stack-cuoi" cau={goc[i]} hop={hop} dan={tron(tam[0], y, R)} bd={khung(vao[i])} />;
-          if (g < 0) return <React.Fragment key={i}>{chuCuoi}</React.Fragment>;
-          return <div key={i} style={{ position: "absolute", inset: 0, opacity: tra([0.85, 0.6, 0.35, 0.12], g) }}>{chuCuoi}</div>; // gốc 040 mờ dần cả dòng trong bốn khung
-        }
-        const hang = i === giua ? 329 : 329 - 118 * (giua - i) + (giua - i > 1 ? 12 : 0);
-        const x = tam[0] - (i ? tra(TRUOT, k - vao[i]) : 0);
-        const het = i === giua ? (kt === undefined ? undefined : kt + Math.round((2 * fps) / 30)) : khung(tat?.[i] ?? vao[i + 1] + (i ? 9 : 7));
-        return <ChuMo key={i} kieu={i === giua ? "camera-pullback-stack-hoa" : "camera-pullback-stack"} cau={goc[i]} hop={hop} dan={tron(x, tam[1] + (Y0 + hang * S) * tiLe, S * (i || giua < 2 ? 1 : 0.62))} bd={khung(vao[i])} kt={het} />;
+      {ra.flatMap((d, i) => {
+        const la = i === g ? "hoa" : i > g ? "cuoi" : i === 0 && g > 1 ? "dau" : "hai"; const v: Vai = VAI[d.vai]; const m = la === "cuoi" ? cuoi : may; const s = m.s * tiLe;
+        const t = k - vao[i]; if (t < 0) return [];
+        const h = doi30(tat?.[i] ?? NaN); const tatLuc = Number.isNaN(h) ? vao[i] + 16 : h;
+        const ngang = (g_: number) => (g_ * Math.PI) / 180;
+        // từ khoá và dòng nghiêng đi theo chân LAND; dòng cuối gần máy hơn nên có đường riêng
+        const [px, py] = la === "cuoi" ? [d.lech, d.chan] : [0, 0]; const [ox, oy] = la === "cuoi" ? [0, 0] : [d.lech, d.chan + (la === "hai" ? 11 * kep((16 - t) / 12) : 0)]; // dòng hai còn dâng nhẹ trong 16 khung đầu
+        const cx = tam[0] + (m.x + px) * tiLe; const cy = tam[1] + (m.y + py) * tiLe; const c = Math.cos(ngang(m.g)); const si = Math.sin(ngang(m.g));
+        const cum = la === "hai" || la === "dau" ? d.tu : [{ s: d.tu.map((u) => u.s).join(" "), x: 0 }];
+        return cum.map((u, j) => {
+          let truot = 0; let duc = 1; let nhoe = 0; const tj = t - 3.5 * j; const rj = k - tatLuc - 3 * j;
+          if (la === "hoa") { truot = tra(TRUOT, t) - 17 * (m.s - 1); nhoe = 10 * kep((t - 22) / 25); if (q >= 3) duc = tra([0.75, 0.5, 0.25, 0], q - 3); }
+          else if (la === "cuoi") { duc = kep((t + 1) / 3); if (q >= 0) duc = tra([0.85, 0.6, 0.35, 0.12, 0], q); }
+          else {
+            if (tj < 0) return null;
+            truot = la === "dau" ? tra(TRUOT_DAU, tj) : tra(TRUOT_HAI, t - 2.5 * j); duc = la === "dau" ? tra(RO_DAU, tj) : tra(RO_HAI, tj);
+            if (rj > 0) { duc *= 1 - kep(rj / 11); nhoe = 11 * Math.pow(kep(rj / 11), 1.4); }
+          }
+          if (duc <= 0) return null;
+          const { len, xuong } = doChu(u.s, d.vai, d.co); const chan = (2 * d.co - (len + xuong)) / 2 + len;
+          const X = cx - truot * tiLe + s * (c * ox - si * oy); const Y = cy + s * (si * ox + c * oy); const e = d.co;
+          return <span key={`${i}-${j}`} style={{ position: "absolute", left: 0, top: 0, whiteSpace: "pre", lineHeight: 2, fontFamily: v.ho, fontWeight: v.net, fontStyle: v.nghieng ? "italic" : "normal", fontSize: e, letterSpacing: `${v.gian}em`, wordSpacing: `${v.gianTu ?? 0}em`, color: "#fff", opacity: duc, transformOrigin: "0 0",
+            transform: `translate(${X.toFixed(2)}px,${Y.toFixed(2)}px) rotate(${m.g.toFixed(3)}deg) scale(${s.toFixed(4)}) translate(${(u.x - d.cx).toFixed(2)}px,${(-chan).toFixed(2)}px)`,
+            filter: nhoe > 0.05 ? `blur(${((nhoe * tiLe) / s).toFixed(2)}px)` : undefined, mixBlendMode: la === "hoa" ? "difference" : undefined, textShadow: la === "hoa" ? undefined : `${0.014 * e}px ${0.02 * e}px ${0.02 * e}px rgba(0,0,0,.35)` }}>{u.s}</span>;
+        });
       })}
     </>
   );

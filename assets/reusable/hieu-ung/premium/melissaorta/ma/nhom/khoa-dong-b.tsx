@@ -249,7 +249,7 @@ export const BaFontTheoDe: React.FC<BaFontTheoDeProps> = ({ cau, hop, bd, kt, mo
     <>
       {khoi.mieng.map((m, i) => ({ m, i })).sort((a, b) => (a.m.lop ?? 0) - (b.m.lop ?? 0) || a.i - b.i).map(({ m, i }) => {
         const gio = moc ? (moc[i] * 30) / fps : K.nhip(i, m, 0);
-        const kr = kt === undefined ? undefined : ((kt - bd) * 30) / fps + K.raLech(i, n) - gio;
+        const kr = kt === undefined ? undefined : ((kt - bd) * 30) / fps + K.raLech(i, n, m) - gio;
         const s = trangThai({ k: k - gio, vao: m.vao, ra: kr === undefined ? undefined : { kieu: "rieng", k: kr, ham: raTheme } });
         if (!s) return null;
         const chung = { s, x: gx + m.x, y: hy + m.y + day, tam: [tam[0], tam[1] + day] as [number, number] };

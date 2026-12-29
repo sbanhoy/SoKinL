@@ -16,7 +16,7 @@ export type KieuMo = {
   nhip: (i: number, m: Mieng, j: number) => number;
   ra: "bay" | "mo" | "phong" | "cat" | "quet" | "roi" | "hut" | RaRieng;
   /** số khung lệch lúc ra của mảnh thứ i trên n */
-  raLech: (i: number, n: number) => number;
+  raLech: (i: number, n: number, m: Mieng) => number;
   bong: Bong;
   /** khung tắt hẳn của mảnh có `chop`, tính từ lúc nó vào */
   chop?: readonly number[];

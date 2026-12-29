@@ -40,7 +40,8 @@ chu_so_huu: anh-long
 
 - Quy trình «Mentor giao, Nhân viên làm»: Mentor viết phiếu, Nhân viên làm, Mentor soát, trượt thì sửa một lần rồi dừng. Mỗi lượt gọi Claude Pro hai đến ba lần.
 - Quy trình để trạng thái **tắt** có chủ ý: anh tự bấm chạy vẫn được, còn Kanban, nhắc hẹn, vòng lặp, webhook bị từ chối. Bật lên là Claude Pro chạy được khi anh vắng (bước quy trình gọi thẳng Claude, plugin `claude-khong-chay-nen` không chặn đường này), nên phải hỏi anh trước.
-- Chưa tạo Team trong Javis, cũng vì lý do đó. Cấm gửi tin, đăng bài, xoá là lời dặn trong hướng dẫn cộng sự, không phải khoá cứng: khi anh chạy, cộng sự có đủ quyền như chat, kể cả kết nối Zalo.
+- Team «SoKinL» do anh Long tự tạo 29/12: Mentor trưởng nhóm, Nhân viên thành viên, mức «Cần chủ duyệt». Việc đã giao chạy tiếp cả khi anh rời đi, nên có gọi Claude Pro. Không tự bật Auto, Mục tiêu phòng ban hay hẹn giờ giao việc cho Team khi anh chưa cho phép.
+- Cấm gửi tin, đăng bài, xoá là lời dặn trong hướng dẫn cộng sự, không phải khoá cứng: ở chat riêng và Quy trình, cộng sự có đủ quyền như chat, kể cả kết nối Zalo. Trong Team thì cổng duyệt chặn trước.
 - File: `agents/mentor.md`, `agents/nhan-vien.md`, `workflows/mentor-giao-nhan-vien-lam.md` trong bộ não. Sao lưu và script tạo: `~/javis-backup-20261229-congsu`.
 - **Đừng nạp `main.py` thứ hai trong container đang chạy để thử có công cụ:** 29/12 lượt thử làm tắt tiến trình Zalo của Javis. Muốn thử thì bấm chạy trên trang Cộng sự.
 

@@ -290,9 +290,10 @@ Còn lệch bản gốc: cuối cảnh gốc loé cháy sáng của cảnh sau, 
 ## column-glow-price-grid
 Gọi qua `LuoiGia`, tệp `nhom/the-ket-a.tsx` · minimal: được · cần: Chín ảnh hoặc clip; giá thật do người dùng đưa.
 ```tsx
-<LuoiGia tam={[540,1010]} cot={[{ dau: "Mẫu A|2 phòng", anh: [a1,a2,a3] }, { dau: "Mẫu B|3 phòng", anh: [b1,b2,b3] }, { dau: "Mẫu C|4 phòng", anh: [c1,c2,c3] }]} bd={8} kt={62} />
+<LuoiGia cot={[{ dau: "Mẫu A|2,6 tỷ", anh: [a1,a2,a3] }, { dau: "Mẫu B|2,75 tỷ", anh: [b1,b2,b3] }, { dau: "Mẫu C|2,9 tỷ", anh: [c1,c2,c3] }]} phuDe={[{ cau: "còn|ba căn|*cho anh*", moc: [9,13,18], het: 35 }, { cau: "dưới|3 tỷ", moc: [35,40], het: 71 }, { cau: "cả ba|*căn trên*", moc: [71,74], het: 93 }]} bd={7} kt={89} />
 ```
-Còn lệch bản gốc: Quầng sát mép: ngọc gốc (181,253,241), mình (172,239,228); vàng gốc (229,222,170), mình (244,229,173); cam gốc (233,198,187), mình (246,199,179). Cách mép 30 px: ngọc gốc (191,251,243), mình (201,237,230), tức quầng ngọc nhạt màu nhanh hơn gốc; cam gốc (228,219,216), mình (245,219,209). Có thêm lớp trắng lót dưới quầng để không xỉn, nên quanh lưới có viền sáng mà gốc không có trên nền tối. Chưa làm phụ đề lớn dưới lưới (dùng kiểu khác).
+`moc`, `het` của phụ đề là số khung video tính từ `bd`, đặt theo tiếng nói. Hàng tách ra ở 0,7 giây sau `bd`; `kt` là lúc ảnh bắt đầu mờ, nhãn nhạt trước đó nửa giây.
+Còn lệch bản gốc: Font gốc là font thương mại chưa nhận ra tên; `LexendGiaVN-600` ghép từ Lexend Exa và Manrope, sát dáng nhưng nét e, s, r chưa trùng khít. Chữ Việt có dấu thì dòng hở hơn gốc vài px.
 
 ## product-page-parallax
 Gọi qua `TrangSanPham`, tệp `nhom/the-ket-a.tsx` · minimal: được · cần: Clip hoặc ảnh cho từng món. Mỗi món nên giữ khoảng 56 khung.

@@ -12,7 +12,7 @@ const LOGO2 = <svg viewBox="0 0 100 100" style={{ ...day, width: "100%", height:
 const SanTrong: React.FC<{ nen: React.ReactNode }> = ({ nen }) => <div style={{ ...day, transformOrigin: "0 100%", transform: "scale(2)" }}>{nen}</div>;
 const CANH: CanhThu[] = [
   { ten: "icon-line-draw-underline", nen: "t-troi", nguoi: "t-troi-nguoi", ve: () => null, veCa: (m, nen, nguoi) => { const p = { ...m, kt: m.kt + 16, chu: "đúng chỗ", hinhO: 0.6, tren: "chị Ngọc|gặp được|người giữ hộ", hop: { x: 180, y: 1330, rong: 740, cao: 150, can: "giua" as const } }; return <>{nen}<GhimGach {...p} lop="sau" />{nguoi}<GhimGach {...p} lop="truoc" /><OTich {...m} bd={m.bd + 14} x={110} y={760} so={3} /></>; } },
-  { ten: "column-glow-price-grid", nen: "1-nen", ve: () => null, veCa: (m, nen) => <><div style={{ ...day, transformOrigin: "0 0", transform: "scale(2.1)" }}>{nen}</div><LuoiGia {...m} tam={[540, 1010]} cot={[
+  { ten: "column-glow-price-grid", nen: "1-nen", ve: () => null, veCa: (m, nen) => <><div style={{ ...day, transformOrigin: "0 0", transform: "scale(2.1)" }}>{nen}</div><LuoiGia {...m} tam={[540, 900]} phuDe={[{ cau: "chọn|mẫu nào|*cũng được*", moc: [9, 14, 19], het: 37 }, { cau: "giá từ|1,48 tỷ", moc: [38, 43], het: 200 }]} cot={[
     { dau: "Mẫu A|2 phòng", anh: [manh("t-san", 700, 0, 520), manh("t-troi", 560, 0, 100), manh("t-kinh", 600, 0, 60)] },
     { dau: "Mẫu B|3 phòng", anh: [manh("t-pho", 620, 0, 520), manh("t-ngoai", 700, 330, 0), manh("t-san", 620, 60, 60)] },
     { dau: "Mẫu C|4 phòng", anh: [manh("t-troi", 700, 40, 780), manh("t-tuong", 620, 0, 0), manh("t-pho", 560, 270, 0)] }]} /></> },

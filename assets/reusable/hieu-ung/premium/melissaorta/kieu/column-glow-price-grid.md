@@ -2,15 +2,25 @@
 
 Lưới 3x3 ảnh nhà tách ra từ hàng giữa, mỗi cột một màu quầng, tên và giá ở đầu cột.
 
-**Họ:** Phụ kiện và thẻ · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
+**Họ:** Phụ kiện và thẻ · **Điểm:** 4/5 · **Đã dựng nhại:** v3 29/12/2026, anh Long duyệt
 
 ## Tiếng
 
 **A Gió sáng, bật gấp + J Lấp lánh (Bright Whoosh + Shimmer)** · kêu: gió sáng ngay trước ba cột; lấp lánh khi cột chính sáng · vì sao: bảng giá ba cột. Mốc máy: `A@bd-2:1 J@bd+22:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
 
-## Công thức (đọc mắt, chưa dựng thử)
+## Số đo từng khung (29/12/2026, thay phần đọc mắt khi hai bên lệch nhau)
 
-Thẻ 280x263 px bo 21, cột cách 306 px, hàng cách 347 px. Quầng blur 45 px, multiply, #6EF0DE / #F2D66A / #F79C7C. Hàng giữa mờ vào 7 khung. Hai hàng kia từ sau hàng giữa đi ra ±347 px easeOutExpo 24 khung kèm nhoè dọc. Hàng tiêu đề (cao hoa 38-40 px) scale 0.55 lên 1 cùng nhịp. Ra mờ 12 khung.
+Mã: `ma/nhom/the-ket-a.tsx`, component `LuoiGia`. Khung rộng 1080; số khung tính ở 60 hình/giây, khung 0 là lúc hàng giữa bắt đầu hiện. Bảng đầy đủ nằm trong mã.
+
+- **Font:** gốc là font thương mại, chưa nhận ra tên (đã so với 1018 font mở). Dùng `LexendGiaVN-600`: thân chữ Lexend Exa nâng cao, nét đứng hạ bằng chữ hoa, đuôi ngắn; chữ số Manrope (số 3 đỉnh phẳng, số 0 hẹp cạnh thẳng). Cách ghép: `assets/reusable/fonts/lexend-gia/lam.py`.
+- **Cỡ:** nhãn 55,5 (cao hoa 39 px), hai dòng cách chân 49,6 px; phụ đề 94,3 (cao hoa 66 px), chân dòng cách 69,5 px, chữ chạm chữ.
+- **Lưới:** thẻ 280x263 bo 21, cột cách 305,5, hàng cách 347, tâm (541; 959,5).
+- **Hàng giữa vào:** khung 0 tới 21, trồi 120 px, cỡ 0,88 lên 1, rõ dần tới 0,6 rồi rõ hẳn trong 3 khung.
+- **Tách hàng:** từ khung 42. Hàng trên và dưới chui ra từ sau hàng giữa, nhanh nhất 28 px mỗi khung ở khung 53, còn 28 px ở khung 74, đứng yên ở khung 102. Ba cột cùng nhịp. Nhoè dọc theo tốc độ.
+- **Nhãn:** hiện từ khung 20 ở cỡ 0,55, phóng lên 1 quanh một điểm cố định dưới đỉnh lưới 137 px, cùng nhịp tách hàng.
+- **Quầng:** bóng màu đậm phủ thường quanh từng thẻ (#00E1DC, #FACD14, #FF6E14, đậm 0,52, loang 100 px), không phải nhân màu và không có lớp lót trắng. Hiện từ khung 10 tới 38.
+- **Phụ đề (`phuDe`):** từng dòng trồi 205 px (câu đầu, 23 khung) hoặc 175 px (câu sau, 31 khung), nhoè dọc; cắt thẳng khi hết câu. `*từ*` ra chữ đen. Gốc có năm câu: «to / choose / from» (khung -29 tới 18, vào TRƯỚC lưới, còn đứng khi hàng giữa hiện), «with / several / options» (17 tới 70), «under / $300,000» (70 tới 142), «These / deals» (142 tới 186), «deserve / your / attention» (186 tới 260, sau khi lưới tắt). `nhip`: câu đầu «gon» (dòng trồi 145, 131, 124 px trong 21, 17, 14 khung), câu cuối «keo» (170, 136, 172 px trong 24 tới 30 khung), «under» là «cham», còn lại «vua». Dòng dưới tự nhích ngang tối đa 50 px cho dấu lọt khe, nên «dưới / 3 tỷ» khít 69,5 px như gốc.
+- **Ra:** ảnh mờ 20 khung kể từ `kt`; nhãn nhạt từ 32 khung trước đó, quầng từ 18 khung trước đó.
 
 ## Khi nào dùng
 
@@ -22,7 +32,7 @@ So 3 mẫu, 3 gói, 3 mức giá.
 
 Gợi ý đọc mắt; bước dòng và giãn chữ theo mục 11 của `../QUY-TAC-CHU.md`.
 
-Chữ tỷ có dấu hỏi: đường chân tên và giá từ 1.35 lần cao hoa.
+Dòng tự hở ra vừa đủ ở chỗ có dấu (`cach67`); chữ không dấu chồng thì giữ khít như gốc. Dòng trên tránh g, y, p và dấu nặng; dòng dưới tránh dấu chồng (ẫ, ế, ề) nếu muốn khít hẳn.
 
 ## Số đo từng mốc
 

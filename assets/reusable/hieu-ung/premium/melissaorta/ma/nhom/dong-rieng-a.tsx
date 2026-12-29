@@ -60,11 +60,11 @@ const RO_TRUOT = [0.6, 0.74, 0.8, 0.85, 0.9, 0.93, 0.96, 0.98, 1];
 const BANG_DOI = [1, 0.986, 0.952, 0.873, 0.73, 0.503, 0.272, 0.129, 0.05, 0.007, 0];
 const VE_O = [0, 0.012, 0.03, 0.05, 0.08, 0.12, 0.18, 0.29, 0.415, 0.58, 0.7, 0.79, 0.85, 0.9, 0.93, 0.955, 0.975, 0.99, 1];
 
-type Dong67 = { s: string; vai: TenVai; co: number; cot: ReturnType<typeof doChu>["cot"]; trai: number; rong: number };
+export type Dong67 = { s: string; vai: TenVai; co: number; cot: ReturnType<typeof doChu>["cot"]; trai: number; rong: number };
 const dong67 = (s: string, co: number): Dong67 => { const cot = doChu(s, KHIA, co).cot; return { s, vai: KHIA, co, cot, trai: cot.x0, rong: cot.tren.length }; };
-/** Chân hai dòng phải cách nhau ít nhất bao nhiêu. Thân chữ được lấn nhau như gốc (0,17 em), dấu tiếng Việt thì phải hở. xa, xb: mép trái mực. */
-const cach67 = (a: Dong67, xa: number, b: Dong67, xb: number) => {
-  const lan = 0.17 * Math.min(a.co, b.co); const ho = 0.04 * b.co; const moc = (/[gj]/.test(a.s) ? 0.13 : 0.04) * Math.min(a.co, b.co); let can = 0;
+/** Chân hai dòng phải cách nhau ít nhất bao nhiêu. Thân chữ được lấn nhau như gốc (lanEm), dấu tiếng Việt thì phải hở. xa, xb: mép trái mực. */
+export const cach67 = (a: Dong67, xa: number, b: Dong67, xb: number, lanEm = 0.17) => {
+  const lan = lanEm * Math.min(a.co, b.co); const ho = 0.04 * b.co; const moc = (/[gj]/.test(a.s) ? 0.13 : 0.04) * Math.min(a.co, b.co); let can = 0;
   for (let i = 0; i < a.rong; i++) {
     const j = Math.round(xa + i - xb); if (j < -3 || j >= b.rong + 3) continue;
     const t = (c: ArrayLike<number> | undefined, n: number) => { const v = c?.[n]; return v === undefined || !Number.isFinite(v) ? null : v; };

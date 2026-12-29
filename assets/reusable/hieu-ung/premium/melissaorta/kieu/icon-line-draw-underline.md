@@ -2,7 +2,7 @@
 
 Biểu tượng nét (ghim, ô tích) và gạch chân vẽ dần trước hoặc cùng lúc từ rơi vào.
 
-**Họ:** Phụ kiện và thẻ · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
+**Họ:** Phụ kiện và thẻ · **Điểm:** 4/5 · **Đã dựng nhại:** rồi, đo từng khung 29/12/2026 (anh Long duyệt)
 
 ## Tiếng
 
@@ -11,6 +11,20 @@ Biểu tượng nét (ghim, ô tích) và gạch chân vẽ dần trước hoặ
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Ghim 115x170 px nét 4 px, vẽ 14 khung. Ô tích 114 px nét 8 px, mỗi ô khoảng 18 khung, trễ 4 khung. Gạch 326x22 px màu #EE1000, mọc trái sang phải 22 khung easeInOut, cách đường chân 32 px. Từ chốt trồi khoảng 140 px, nhoè dọc 100 về 0, chậm hơn ghim 8 khung, có thể chớp tắt 1 khung ba lần rồi yên.
+
+## Số đo từng khung (29/12/2026, thay phần đọc mắt khi hai bên lệch nhau)
+
+Mã: `ma/nhom/the-ket-a.tsx`, component `GhimGach`. Khung rộng 1080; số khung dưới đây tính ở 60 hình/giây, khung 0 là lúc từ đầu tiên vào. Bảng đầy đủ nằm trong mã.
+
+- **Cả câu:** «estás / buscando / en el lugar» đứng sau đầu người (`tren`, `lop="sau"`), «equivocado» trước ngực (`chu`, `lop="truoc"`).
+- **Font:** Poppins Bold 700, giãn -0,068 em, chồng khít cả sáu từ (thẻ cũ ghi 800-900 là sai). Cỡ 119 / 103,5 / 110, từ chốt 110. Dòng hai đen thuần.
+- **Nghiêng:** dòng một -1,8 độ, dòng hai +1, dòng ba từng từ -0,7 / +1,6 / +4,2; từ chốt thẳng.
+- **Vào:** mọi từ trồi từ dưới lên, rõ dần, nhoè dọc; dòng một khung 0, dòng hai 12, dòng ba từ khung 30, mỗi từ trễ 6.
+- **Ghim:** vào sau từ cuối dòng ba 13 khung; vừa vẽ (32 khung) vừa trồi 104 px, vượt lên 15 px rồi lùi về. Lõi tròn nở 10 lên 45 px.
+- **Gạch:** sau ghim 4 khung, #FB2100, 326 x 22 px, cách chân chữ 33 px, chạy 47 khung, đầu chạy nhoè.
+- **Từ chốt:** sau ghim 16 khung, trồi 184 px; tắt hẳn 2 khung ở khung 7, 11, 15 của nó.
+- **Ra:** từ chốt nhạt một nửa đúng 1 khung rồi cả cảnh cắt cứng.
+- **Tiếng Việt:** dấu, chấm nặng và đuôi g phải hở nên dòng có dấu thưa hơn gốc; gạch tự hạ dưới chấm nặng, ghim hạ theo gạch. Muốn khít như gốc thì chọn dòng một không có dấu nặng, đuôi g, y.
 
 ## Khi nào dùng
 

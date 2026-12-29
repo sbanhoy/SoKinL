@@ -281,11 +281,11 @@ Gọi qua `MayLui`, tệp `nhom/kien-truc-b.tsx` · minimal: không · cần: N�
 Còn lệch bản gốc: Từ khoá 7 chữ dài hơn LAND nên lúc mới vào chạm mép khung, đã thu cả chồng còn 0,82. Trên tường be, từ khoá ra xanh xám thay vì gần đen. Đoạn cuối gốc nối bằng cú máy bay vọt lùi, ở đây chỉ có vỡ dải và mờ. Serif là Playfair, gốc giống Times/Baskerville.
 
 ## icon-line-draw-underline
-Gọi qua `GhimGach`, tệp `nhom/the-ket-a.tsx` · minimal: được · cần: Không. Biểu tượng khác thì truyền `hinh` (đường vẽ có pathLength={1}).
+Gọi qua `GhimGach`, tệp `nhom/the-ket-a.tsx` · minimal: được, đặt `chop={false}` · cần: tách người khi dùng `tren` (gọi hai lần, `lop="sau"` rồi người rồi `lop="truoc"`). Bỏ `tren` thì chỉ còn từ chốt, ghim, gạch và `bd` là lúc ghim vào. Biểu tượng khác thì truyền `hinh` (đường vẽ có pathLength={1}).
 ```tsx
-<GhimGach chu="đúng chỗ" hop={{ x: 90, y: 1330, rong: 900, cao: 260, can: "giua" }} hinhO={0.6} bd={8} kt={62} /> và <OTich x={110} y={560} so={3} bd={22} kt={62} />
+<><GhimGach tren="anh em|đi xem|nhà toàn" chu="nhầm địa chỉ" hop={{ x: 240, y: 850, rong: 640, cao: 120, can: "giua" }} bd={8} kt={90} lop="sau" />{nguoi}<GhimGach tren="anh em|đi xem|nhà toàn" chu="nhầm địa chỉ" hop={{ x: 240, y: 850, rong: 640, cao: 120, can: "giua" }} bd={8} kt={90} lop="truoc" /></> và <OTich x={110} y={560} so={3} bd={22} kt={62} />
 ```
-Còn lệch bản gốc: Gạch đỏ đặt #EE1000 đúng số gốc; ô gốc đo trung vị (233,13,1). Gạch hạ thêm để tránh dấu nặng và đuôi g, nhưng chữ g vẫn chạm mép gạch như chữ q của gốc. Chữ Poppins 800, gốc tròn và đậm hơn. Cuối cảnh gốc loé cháy sáng, ở đây không có. Video minimal phải đặt chop={false}.
+Còn lệch bản gốc: cuối cảnh gốc loé cháy sáng của cảnh sau, ở đây không có.
 
 ## column-glow-price-grid
 Gọi qua `LuoiGia`, tệp `nhom/the-ket-a.tsx` · minimal: được · cần: Chín ảnh hoặc clip; giá thật do người dùng đưa.

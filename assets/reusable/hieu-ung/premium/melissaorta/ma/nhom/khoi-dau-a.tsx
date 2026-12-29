@@ -22,7 +22,7 @@
 import React, { useMemo } from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import { type HopChu, VeLop } from "../ChuMo";
-import { type RaRieng, type Vao, trangThai } from "../dong";
+import { type RaRieng, type Vao, trangThai, vaoNhun } from "../dong";
 import { tuTrong } from "../khoa";
 import { type KieuMo, themKieu } from "../kieu";
 import { type TenVai, VAI, type Vai, doChu, useFontSan } from "../phong";
@@ -36,7 +36,12 @@ const tra = (b: readonly number[], k: number) => {
   return b[i] + (sau - b[i]) * Math.min(1, Math.max(0, k - i));
 };
 const themVai = (ten: string, v: Vai) => { (VAI as Record<string, Vai>)[ten] = v; return ten as TenVai; };
-const KDA_BODONI = themVai("kdaBodoni", { ho: "MoBodoni", net: 700, nghieng: true, gian: -0.03 });
+// 088 đo lại 29/12: khớp điểm ảnh với font, nét đậm là 700 (bản cũ để 800)
+const KDA_NEM = themVai("kdaNem", { ho: "MoNem", net: 900, nghieng: true, gian: -0.05, ep: 1.05 });
+const KDA_MONT5 = themVai("kdaMont5", { ho: "MoMontserrat", net: 500, gian: -0.09 });
+const KDA_MONT3 = themVai("kdaMont3", { ho: "MoMontserrat", net: 300, gian: -0.14 });
+const KDA_MONT7N = themVai("kdaMont7N", { ho: "MoMontserrat", net: 700, nghieng: true, gian: -0.087 });
+const KDA_MONT4N = themVai("kdaMont4N", { ho: "MoMontserrat", net: 400, nghieng: true, gian: -0.083 });
 const KDA_GROT8 = themVai("kdaGrot8", { ho: "MoInterTight", net: 800, gian: -0.045 });
 const KDA_GROT8N = themVai("kdaGrot8N", { ho: "MoInterTight", net: 800, nghieng: true, gian: -0.045 });
 const KDA_GROT2 = themVai("kdaGrot2", { ho: "MoInterTight", net: 200, gian: -0.075 });
@@ -48,45 +53,45 @@ type MiengKda = Mieng & { kdaTre?: number };
 const datTre = (n: Nhom, f: (m: Mieng) => number): Nhom => ({ ...n, mieng: n.mieng.map((m) => ({ ...m, kdaTre: f(m) } as Mieng)) });
 
 // ───────── 1. brick-block-spring (088 «So / are / gonna you / buy one of / these») ─────────
-/** Cả khối vọt quá đích 19 px, rơi xuống quá 7 px, rồi nhún nhẹ mới yên; đo từng khung ở clip gốc 27/12. */
-const BANG_088 = [150, 53, 13, -6, -15, -19, -19, -15, -10, -3, 1.5, 5.5, 7, 7, 5.5, 3.5, 1.5, 0, -1.5, -2, -2.2, -2, -1.5, -0.7, 0] as const;
-const DAT_088 = [-6, -3.4, -1.4, 0.7, 2, 2.7, 2.7, 2, 1.4, 0.7, 0, -0.7, -0.8, -0.8, -0.7, -0.4, 0] as const;
-const VAO_NHAY: Vao = {
-  D: 0, r: 0.5, mo: 1, huong: "len", nhoe: 0,
-  tuDo: (k) => ({ x: tra(DAT_088, k), y: tra(BANG_088, k), nhoeY: tra([34, 16, 5, 0], k), duc: Math.min(1, 0.3 + 0.35 * k) }),
-};
 const BONG_088: Bong = [4, 4, 3, 0.6];
 /** Hàng chốt trắng đặc, thêm quầng trắng mờ độ sáng khoảng 0,2 quanh chân như «these». */
 const QUANG_088 = { day: "#FFFFFF", sang: "#FFFFFF", quang: "rgba(255,255,255,0.14)" };
 const vai088 = (i: number, j: number, loai: "thuong" | "khoa" | "mem"): { vai: TenVai; co: number } => {
   const hang = i % 4;
-  if (loai === "mem") return { vai: KDA_BODONI, co: 155 };
-  if (loai === "khoa") return { vai: "montDamNghieng", co: 117 };
-  if (hang === 0) return j === 0 ? { vai: KDA_BODONI, co: 155 } : { vai: "montVua", co: 96 };
-  if (hang === 1) return j === 0 ? { vai: "montManh", co: 87 } : { vai: "montDamNghieng", co: 117 };
-  if (hang === 2) return j === 0 ? { vai: "montDamNghieng", co: 117 } : { vai: "montNghieng", co: 74 };
-  return { vai: "montDamNghieng", co: 117 };
+  const dam = { vai: KDA_MONT7N, co: 117.2 };
+  if (loai === "mem") return { vai: KDA_NEM, co: 165.3 };
+  if (loai === "khoa") return dam;
+  if (hang === 0) return j === 0 ? { vai: KDA_NEM, co: 165.3 } : { vai: KDA_MONT5, co: 98.5 };
+  if (hang === 1) return j === 0 ? { vai: KDA_MONT3, co: 78.9 } : dam;
+  if (hang === 2) return j === 0 ? dam : { vai: KDA_MONT4N, co: 70 };
+  return dam;
 };
+/** Mỗi hàng: khe giữa hai từ (px), từ sau lệch chân so với từ đầu, bước chân từ hàng trên, thụt trái. */
+const HANG_088 = [
+  { khe: 20.4, lech: -8.5, buoc: 0, lui: 71 },
+  { khe: 15, lech: 5.7, buoc: 58.1, lui: 49 },
+  { khe: 44, lech: -4.2, buoc: 79.8, lui: 0 },
+  { khe: 20, lech: 0, buoc: 72.3, lui: 186 },
+] as const;
 const brickBlock: KieuMo = {
   nguon: "088 «So are / gonna you / buy one of / these»",
   dung: (cau) => {
     const hs = cau.map((d, i): HangXep => {
-    const hang = i % 4;
-    const tu = d.flatMap((c) => tuTrong(c.s).map((s) => ({ s, loai: c.loai as "thuong" | "khoa" | "mem" })));
-    const ds = tu.map((t, j) => {
-      const { vai, co } = vai088(i, j, t.loai);
-      const dy = j > 0 ? (hang === 0 ? -13 : hang === 1 ? 4 : 0) : 0;
-      const them: Partial<Mieng> = hang === 3 ? { lop: hang, ton: QUANG_088, bong: BONG_088 } : { lop: hang, vien: vai === KDA_BODONI ? 3 : undefined };
-      return { n: doi(chu(t.s, vai, co, VAO_NHAY, them), 0, dy), co };
+      const hang = i % 4;
+      const H = HANG_088[hang];
+      const tu = d.flatMap((c) => tuTrong(c.s).map((s) => ({ s, loai: c.loai })));
+      const ds = tu.map((t, j) => ({ ...vai088(i, j, t.loai), s: t.s }));
+      const manh = ds.map(({ s, vai, co }, j) => doi(chu(s, vai, co, vaoNhun, hang === 3 ? { lop: i, ton: QUANG_088, bong: BONG_088 } : { lop: i }), 0, j > 0 ? H.lech : 0));
+      // «you»: đuôi y thò sang trái nên mực gần như chạm, thân chữ vẫn cách khoảng 15 px
+      // từ thứ ba trở đi cùng font với từ trước nó: khe từ thường, không phải khe giữa hai font
+      const n = manh.slice(1).reduce((a, m, j) => ngang([a, m], j > 0 ? 0.2 * ds[j + 1].co : hang === 1 && /^y/i.test(ds[1].s) ? 4 : H.khe), manh[0]);
+      // hàng chốt có quầng nên bộ xếp tưởng khác màu và cho dấu chui vào chữ trên: khoá mức đè như cùng màu
+      // `de` âm = thân chữ phải hở: đáy «Sao» trắng nằm ngay trên «mua» trắng thì không được dính
+      return { n, khe: 6, de: [0, -5, -1, 4][hang], buoc: H.buoc, lui: H.lui, deDau: 0, deNang: 0 };
     });
-    let n = ds[0].n;
-    for (let j = 1; j < ds.length; j++) n = ngang([n, ds[j].n], (hang === 0 ? 0.24 : 0.13) * Math.min(ds[j - 1].co, ds[j].co));
-    const coHang = Math.max(...ds.map((x) => x.co));
-    return { n, khe: 8, de: 0.05 * coHang, buoc: (hang === 1 ? 0.6 : 0.635) * coHang, lui: [73, 49, 0, 188][hang] };
-    });
-    // hàng chốt: mép phải thò hơn hai hàng trên 18 px như «these», không lùi quá mép trái khối
+    // hàng chốt: mép phải thò hơn hàng rộng nhất ở trên 15 px như «these»
     const phai = hs.map((h) => (h.lui ?? 0) + beNgangNhom(h.n));
-    return doc(hs.map((h, i) => (i % 4 === 3 ? { ...h, lui: Math.max(0, Math.max(phai[i - 2], phai[i - 1]) + 18 - beNgangNhom(h.n)) } : h)), true);
+    return doc(hs.map((h, i) => (i % 4 === 3 ? { ...h, lui: Math.max(0, Math.max(phai[i - 2], phai[i - 1]) + 15 - beNgangNhom(h.n)) } : h)), true);
   },
   nhip: () => 0, ra: "cat", raLech: () => 0, bong: BONG_088,
 };

@@ -141,6 +141,15 @@ export const vaoKhoi = (loai: keyof typeof KHOI_Y): Vao => {
   return { D: KHOI_Y[loai][0], r: 0.7, mo: 8, huong: "len", nhoe: 0, tuDo: (k: number) => ({ y: y(k), duc: oBang(KHOI_RO[loai], 2 * k), nhoeY: Math.max(0, y(Math.max(0, k - 0.25)) - y(k + 0.25)) * 0.72 }) };
 };
 
+/** 088 đo từng khung 29/12 (gốc 30 hình/giây, nửa khung là nội suy): cả câu đi chung một lò xo tắt dần quanh chỗ yên, nửa chu kỳ 7,1 khung, mỗi nhịp còn 0,35. Đường đi chéo: lên 1 px thì sang phải 0,129 px. */
+const NHUN_Y = [166.5, 101, 56.9, 31, 13.2, 1.3, -6.3, -11.7, -15.7, -18.4, -20.1, -20.4, -19.6, -17.8, -15.4, -12.7, -9.7, -6.5, -3.4, -0.8, 1.6, 3.6, 5.3, 6.4, 7, 7.2, 7, 6.5, 5.8, 4.9, 3.8, 2.7, 1.6, 0.5, -0.4, -1.1, -1.7, -2.1, -2.4, -2.5, -2.4, -2.3, -2.1, -1.8, -1.4, -1, -0.6, -0.2, 0.1, 0.4, 0.6, 0.7, 0.8, 0.8, 0.8, 0.6, 0.5, 0.4, 0.2, 0.2, 0.1, 0] as const;
+const NHUN_NHOE = [33, 20, 11, 6, 2.3, 0.8, 0] as const;
+const NHUN_RO = [0.47, 0.72, 0.9, 0.95, 1] as const;
+export const vaoNhun: Vao = {
+  D: NHUN_Y[0], r: 0.35, mo: 2, huong: "len", nhoe: 0,
+  tuDo: (k: number) => { const y = oBang(NHUN_Y, 2 * k); return { x: -0.129 * y, y, nhoeY: oBang(NHUN_NHOE, 2 * k), duc: oBang(NHUN_RO, 2 * k) }; },
+};
+
 /** 036: mờ tại chỗ trong 6 khung 60 hình/giây, chữ tay nhạt trước. */
 export const raGap = (g: number, mau: keyof typeof GAP_TAT): Partial<TrangThai> | null => (g >= 3 ? null : { duc: oBang(GAP_TAT[mau], 2 * Math.max(0, g)) });
 

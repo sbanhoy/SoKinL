@@ -18,6 +18,7 @@ const TEP: Array<[string, string, FontFaceDescriptors]> = [
   ["MoInterKhia", "InterKhiaVN-600.ttf", { weight: "600" }], // 025
   ["MoLexendGia", "LexendGiaVN-600.ttf", { weight: "600" }], // 052: thân Lexend Exa, số Manrope (assets/reusable/fonts/lexend-gia)
   ["MoKhoiTho", "KhoiThoVN-900.ttf", { weight: "900" }], // 006: thân Outfit, N Be Vietnam Pro, c Gabarito, g t vẽ theo khung gốc (assets/reusable/fonts/khoi-tho)
+  ["MoNem", "NemSerifVN-900.ttf", { weight: "900", style: "italic" }], // 088: Source Serif 4 Black Italic, chữ S vót nhọn chân nêm theo gốc (assets/reusable/fonts/nem-serif)
   ["MoSoNguc", "SoNguc-900.ttf", { weight: "900" }], // 011: chỉ có chữ số, vẽ theo khung gốc (assets/reusable/fonts/so-nguc-melissa)
   ["MoBaloo", "Baloo2-ExtraBold.ttf", { weight: "800" }], ["MoOswald", "Oswald-VF.ttf", { weight: "200 700" }], ["MoBodoni", "LibreBodoni-Italic-VF.ttf", { weight: "400 700", style: "italic" }],
 ];

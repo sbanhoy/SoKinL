@@ -2,11 +2,23 @@
 
 Cả câu bảy từ thành tường gạch, vào một phát, nảy nhẹ.
 
-**Họ:** Khối chữ sau đầu · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
+**Họ:** Khối chữ sau đầu · **Điểm:** 4/5 · **Đã dựng nhại:** mốc 088, đo lại từng khung, anh Long duyệt 29/12/2026
 
 ## Tiếng
 
 **A Gió sáng, bật gấp + E Đập trầm điện ảnh (Bright Whoosh + Cinematic Impact)** · kêu: gió lúc bung; đập trầm khi chạm chỗ · vì sao: cả câu nảy vào một phát. Mốc máy: `A@nhanh:1 E@cham:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
+## Số đo từng khung (mốc 088, đo lại 29/12/2026, bản anh Long duyệt)
+
+Gốc: «So are / gonna you / buy one of / these», clip gốc 29,97 hình/giây, đo ở nhịp 60. Khác với mục «Công thức» ở dưới thì lấy số ở đây.
+
+- **Font:** từ đầu câu là Nem Serif VN 900 nghiêng, cỡ 165,3, ép ngang 1,05 (Source Serif 4 Black Italic vót nhọn chân chữ S, thay font thương mại của gốc). Còn lại là Montserrat: «are» 500 cỡ 98,5 giãn -0,09; «gonna» 300 cỡ 78,9 giãn -0,14; «you, buy, these» 700 nghiêng cỡ 117,2 giãn -0,087; «one of» 400 nghiêng cỡ 70 giãn -0,083.
+- **Xếp:** bước chân 58,1 / 79,8 / 72,3 px.
+- **Vào:** cả bảy từ chung một lò xo tắt dần, từ 166 px bên dưới, vọt 20 px, nửa chu kỳ 7,1 khung, mỗi nhịp còn 0,35; lên 1 px thì sang phải 0,129 px. Bảng `NHUN_Y`, `NHUN_NHOE`, `NHUN_RO` trong `dong.ts` (`vaoNhun`).
+- **Ra:** cắt cứng, không mờ.
+- **Câu Việt đã duyệt:** «Sao anh / chưa mua / ngay một căn / nào».
+- **Dấu Việt:** hàng chốt có quầng nên bộ xếp tưởng khác màu và cho dấu chui vào chữ dòng trên; kiểu này khoá `deDau: 0, deNang: 0`. Dòng ba có dấu nặng nằm ngay trên dấu của hàng chốt («Quận» trên «tăng») thì hai dấu sát nhau, khó đọc: chọn câu khác.
+- **Lệch còn lại:** đường đi tối đa khoảng 0,5 px ở các từ to (trừ khung đầu quá nhoè). Chưa thử trên clip người cử động.
 
 ## Công thức (đọc mắt, chưa dựng thử)
 

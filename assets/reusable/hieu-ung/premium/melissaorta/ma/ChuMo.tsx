@@ -10,7 +10,7 @@ import { KIEU_MO, type KieuMo, type TuyChon, tenKieu } from "./kieu";
 import { type BonGoc, gocLuc, maTran } from "./mat";
 import { TiaSang } from "./TiaSang";
 import { VAI, type Vai, doChu, kheTu, useFontSan } from "./phong";
-import { type Bong, type Khoi, type Mieng, type Neon, type Ton, coBong, vuaHop, voiGian } from "./xep";
+import { type Bong, type Khoi, type Mieng, type Neon, type Ton, NAC, coBong, vuaHop, voiGian } from "./xep";
 
 const RUOT: Record<"bac" | "sang" | "vang", string> = {
   bac: "linear-gradient(93deg,#fff 0 20%,#dddcde 25%,#d2d1d4 58%,#fff 64% 76%,#a3a2a5 80%,#cfcecf 83% 88%,#fff 92%)",
@@ -84,19 +84,23 @@ export const VeLop: React.FC<VeProps> = ({ m, s, bong, lop, x, y, cuonY, duc, ta
 /** Từ đảo màu có bóng thì vẽ hai lớp anh em: bóng trộn thường, rồi chữ trộn difference. */
 const VeMieng: React.FC<Omit<VeProps, "lop">> = (p) => (laDao(p.m.ton) && (p.bong || p.m.dam || p.m.ruc) ? <>{p.bong ? <VeLop {...p} lop="bong" /> : null}{p.m.dam ? <VeLop {...p} bong={null} duc={p.duc * p.m.dam} lop="dam" /> : null}<VeLop {...p} lop="chu" />{p.m.ruc ? <VeLop {...p} bong={null} lop="nhan" /> : null}{p.m.ruc?.san ? <VeLop {...p} bong={null} lop="san" /> : null}</> : <VeLop {...p} lop="ca" />);
 
-/** Đường cuộn đo ở mốc 103 (22 khung). */
-const CUON = [0, 1, 2, 4, 6, 11, 16, 22, 30, 36, 40, 44, 46, 48, 51, 52, 54, 55, 56, 57, 58, 59, 60].map((x) => x / 60);
+/** Đường cuộn đo ở mốc 103 từng khung 29/12, khung 0 = một khung sau lúc dòng ba vào. */
+const CUON = [0.05, 0.48, 1.16, 2.2, 3.9, 6.4, 9.95, 15.3, 21.7, 28.2, 33.8, 38.4, 42, 45.2, 47.5, 49.5, 51.4, 53, 54.2, 55.3, 56.4, 57.2, 57.8, 58.4, 58.9, 59.2, 59.4, 59.5, 59.6, 59.7].map((x) => x / 59.7);
+/** Độ rõ còn lại của dòng bị đẩy ra, khung 0 = lúc dòng mới vào. */
+const CUON_MO = [1, 1, 1, 1, 1, 0.99, 0.98, 0.97, 0.94, 0.85, 0.68, 0.47, 0.27, 0.17, 0.1, 0.05, 0];
 const duongCuon = (g: number) => {
-  const t = Math.min(CUON.length - 1, Math.max(0, g));
+  if (g < 0) return 0;
+  const t = Math.min(CUON.length - 1, g);
   const i = Math.floor(t);
   return CUON[i] + ((CUON[i + 1] ?? CUON[i]) - CUON[i]) * (t - i);
 };
+const moCuon = (g: number) => { const t = Math.min(CUON_MO.length - 1, Math.max(0, g)); const i = Math.floor(t); return CUON_MO[i] + ((CUON_MO[i + 1] ?? 0) - CUON_MO[i]) * (t - i); };
 /** Dòng thứ h (từ dòng ba trở đi) vào thì cả chồng cuộn lên một nấc, dòng h - 2 mờ đi. */
 const tinhCuon = (khoi: Khoi, giay: number[], k: number) => {
   const chan = khoi.mieng.reduce<number[]>((a, m) => { a[m.hang] = m.y; return a; }, []);
   const vao = khoi.mieng.reduce<number[]>((a, m, i) => { a[m.hang] = Math.min(a[m.hang] ?? 1e9, giay[i]); return a; }, []);
-  const y = chan.reduce((t, c, h) => (h < 2 ? t : t - (c - chan[h - 1]) * duongCuon(k - vao[h] - 1)), 0);
-  const duc = (h: number) => (h + 2 >= chan.length ? 1 : Math.max(0, 1 - Math.max(0, k - vao[h + 2] - 6) / 8));
+  const y = chan.reduce((t, c, h) => (h < 2 ? t : t - NAC * (c - chan[h - 1]) * duongCuon(k - vao[h] - 1)), 0);
+  const duc = (h: number) => (h + 2 >= chan.length ? 1 : moCuon(k - vao[h + 2]));
   return { y, duc };
 };
 
@@ -177,7 +181,7 @@ export const ChuMo: React.FC<ChuMoProps> = ({ kieu, cau, hop, bd, kt, moc, chop 
         const ra: Ra | undefined = kr === undefined ? undefined : K.ra === "mo" ? { kieu: "mo", k: kr, dai: 5 } : typeof K.ra === "function" ? { kieu: "rieng", k: kr, ham: (g) => (K.ra as RaRieng)(g, m.hang) } : { kieu: K.ra, k: kr };
         const s = trangThai({ k: k - giay[i], vao: m.vao, ra });
         const duc = cuon.duc(m.hang);
-        if (!s || duc <= 0 || (chop && m.chop && dangTat(k - giay[i], typeof m.chop === "object" ? m.chop : K.chop ?? [6, 8, 10], fps))) return null;
+        if (!s || duc <= 0 || (chop && m.chop && dangTat(k - giay[i], typeof m.chop === "object" ? m.chop : K.chop ?? [6, 8, 10], fps, m.chopDai))) return null;
         const g = kr === undefined ? -1 : k - giay[i] - kr;
         if (K.ra === "hut" && g >= 0) {
           // khung đầu: bản chính mờ còn 0,72 kèm bản thu nhỏ; khung hai: chỉ còn tia toả tròn quanh đỉnh đầu

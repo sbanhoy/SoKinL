@@ -12,6 +12,15 @@ Con số kim loại xám bạc cao bằng hai dòng chữ, hai nhóm bay từ ha
 
 Số cao 420 px, nền #949494, dải sáng #FDFDFD rộng ~50 px nghiêng ~6 độ lượn sóng, dải phụ #C0C0C0. Hai dòng trắng Poppins 800 cao chữ x 108 và 128 px, chân cách 121 px, dòng đầu đè 95 px vào số. Vào: số (-290,+230), chữ (+300,+230) về 0, còn ~0,68 mỗi khung, 15 khung, nhoè theo hướng ~150 px. Bóng 0 6px 28px đậm 25%. Ra cắt cứng 1 khung.
 
+## Chuyển động đo lại 28/12/2026 (thắng các số cũ ở mục Công thức và Số đo)
+
+Đo trên video gốc 60 hình/giây, đã đưa vào `KimLoai`.
+- Vào: số và chữ lao chéo ngược chiều, đường cong. Phần lên dừng ở 0,4 giây, phần ngang trượt tới 0,53 giây. Bảng từng khung: `BAY_SO`, `BAY_CHU`.
+- Nhoè: vệt dọc đúng hướng bay, dài bằng quãng đi trong một khung (`NhoeHuong`), không phải nhoè đều.
+- Giữ: chữ đứng yên trên màn hình, cảnh sau lưng lắc khoảng ±10 px do cầm máy.
+- Cuối: cả khối lùi 6,1% (số cũ ghi 1,5% là sai), nhanh dần trong khoảng 0,55 giây rồi cắt cứng.
+- Ruột số: dải sáng hẹp uốn lượn theo ảnh gốc; số không còn bị xén cạnh phải.
+
 ## Khi nào dùng
 
 Mở video bằng con số: giá, diện tích, năm.

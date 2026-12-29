@@ -29,11 +29,11 @@ export const GiaSang: React.FC<{ tren: string; gia: string; x: number; y: number
   </>;
 };
 
-/** 098: lời nói chạy dưới chân hình, ngoài bảng kính: từng từ nối vào, hết câu thì cắt sang câu sau. */
+/** 098: lời nói chạy dưới chân hình, ngoài bảng kính: từng từ bật ngay (đo 29/12: không mờ dần), hết câu thì cắt sang câu sau; *từ* = đậm. */
 export type CauLoi = { x: number; tu: ReadonlyArray<readonly [string, number]>; den: number };
 export const LoiDuoi: React.FC<{ cau: readonly CauLoi[]; y: number; co: number }> = ({ cau, y, co }) => {
   const f = useCurrentFrame(); if (!useFontSan()) return null;
-  return <>{cau.map((c) => (f < c.tu[0][1] || f >= c.den ? null : <Dong key={c.x + c.tu[0][0]} x={c.x} y={y} co={co} st={{ ...GROT, fontWeight: 560, textShadow: BONG, gap: 0.24 * co, wordSpacing: "0.08em" }}>{c.tu.map(([s, t]) => <span key={s} style={{ opacity: theoBang([[-1, 0], [0, 0.45], [1, 0.8], [2, 1]], f - t) }}>{s}</span>)}</Dong>))}</>;
+  return <>{cau.map((c) => (f < c.tu[0][1] || f >= c.den ? null : <Dong key={c.x + c.tu[0][0]} x={c.x} y={y} co={co} st={{ ...GROT, fontWeight: 560, textShadow: BONG, gap: 0.24 * co, wordSpacing: "0.08em" }}>{c.tu.map(([s, t]) => <span key={s} style={{ fontWeight: s.startsWith("*") ? 780 : undefined, opacity: f < t ? 0 : 1 }}>{s.replace(/\*/g, "")}</span>)}</Dong>))}</>;
 };
 
 /** 104: hai cặp trên hai lòng tay khép lại thì câu chốt mở ra ở giữa, ngay dưới tay: quét từ trái, vừa quét vừa hạ xuống. x, y = tâm và chân dòng dưới. */
@@ -81,4 +81,22 @@ export const KeDuoi: React.FC<KeDuoiProps> = ({ nho, dam, dam2, lon, phu, vang, 
       <span style={{ color: "#FFFFC4", opacity: theoBang([[43, 0], [44, 0.3], [47, 0.75], [50, 1]], f), textShadow: "0 0 8px rgba(240,235,40,.95), 0 0 22px rgba(235,225,20,.85), 0 0 44px rgba(225,215,0,.6), 0 2px 3px rgba(70,65,0,.8)" }}>{vang}</span>
     </Dong> : null}
   </>;
+};
+
+/** 094: câu chốt sau đầu, ba dòng («I / Remember / most») lần lượt nổi từ dưới lên, vọt quá rồi hạ xuống; dòng cuối đang giữ thì phình 1,18 lần, mép trái và chân đứng yên. Đo từng khung 29/12.
+ * x = mép trái dòng cuối, y = chân dòng cuối lúc yên. Đặt TRƯỚC lớp người. `moc` = khung vào của ba dòng. */
+const NOI_TREN = { y: [98, 66, 32, -2, -29, -45, -53, -55, -52, -46, -38, -29, -21, -14, -8, -3, 1, 3, 4.3, 4.5, 4.5, 4.3, 3.4, 2.8, 1.6, 1.2, 0], nhoe: [2.2, 3.9, 4.8, 3.9, 2.2, 1.3, 0] };
+const NOI_GIUA = { y: [130, 86, 45, 5.4, -25, -45, -54, -55, -52, -46, -38, -29, -21, -14, -8, -3, 0.4, 2.8, 4.2, 4.6, 4.5, 4.1, 3.1, 2.4, 1.5, 0.6, 0], nhoe: [3.9, 5.6, 5.6, 5.6, 3.9, 1.3, 0] };
+const NOI_DUOI = { y: [94, 60, 27, -5, -33, -49, -57, -58.5, -55, -48, -41, -32, -24, -17, -11, -6, -2, 0.8, 1.5, 1.5, 1.2, 0.6, 0], nhoe: [0.6, 4.6, 4.8, 4.2, 2.5, 1.2, 0], co: [0.847, 0.847, 0.847, 0.847, 0.847, 0.847, 0.847, 0.847, 0.849, 0.856, 0.873, 0.915, 0.962, 0.983, 0.991, 0.995, 1] };
+const TAN = [1, 0.85, 0.66, 0.48, 0.3, 0.13, 0];
+const oDay = (b: readonly number[], k: number) => { const i = Math.min(b.length - 1, Math.max(0, Math.floor(k))); const s = b[Math.min(b.length - 1, i + 1)]; return b[i] + (s - b[i]) * Math.min(1, Math.max(0, k - i)); };
+export const ChotNoiLen: React.FC<{ tren: string; giua: string; duoi: string; x: number; y: number; moc: readonly [number, number, number]; kt: number; co?: number }> = ({ tren, giua, duoi, x, y, moc, kt, co = 1 }) => {
+  const f = useCurrentFrame(); if (!useFontSan() || f >= kt + 5) return null;
+  const mo = oDay(TAN, f - kt + 1); const bong = "0 3px 5px rgba(0,0,0,.28)"; const dam: React.CSSProperties = { fontFamily: "MoInterTight", fontWeight: 720, letterSpacing: "-0.045em", textShadow: bong };
+  const dong = (s: string, luc: number, b: { y: readonly number[]; nhoe: readonly number[] }, dx: number, dy: number, cu: number, st: React.CSSProperties, phinh = 1) => {
+    const k = f - luc; if (k < 0) return null; const id = `noi${luc}`; const nh = oDay(b.nhoe, k) * co;
+    return <React.Fragment key={luc}>{nh > 0.2 ? <svg width="0" height="0" style={{ position: "absolute" }}><filter id={id} x="-5%" y="-30%" width="110%" height="160%"><feGaussianBlur stdDeviation={`0.01 ${nh.toFixed(2)}`} /></filter></svg> : null}
+      <Dong x={x + dx * co} y={y + (dy + oDay(b.y, k)) * co} co={cu * co} st={{ ...st, opacity: mo, filter: nh > 0.2 ? `url(#${id})` : undefined, transform: phinh === 1 ? undefined : `scale(${phinh.toFixed(4)})`, transformOrigin: "0 75%" }}>{s}</Dong></React.Fragment>;
+  };
+  return <>{dong(tren, moc[0], NOI_TREN, 90, -204, 134, dam)}{dong(giua, moc[1], NOI_GIUA, -25, -96, 172, { fontFamily: "MoStix", fontStyle: "italic", fontWeight: 500, letterSpacing: "-0.045em", textShadow: bong })}{dong(duoi, moc[2], NOI_DUOI, 0, 0, 161, dam, oDay(NOI_DUOI.co, f - moc[2]))}</>;
 };

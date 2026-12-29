@@ -2,15 +2,37 @@
 
 Chữ trắng trước ngực hoà trộn Difference: trắng trên áo đen, xanh lam trên da.
 
-**Họ:** Đảo màu nền · **Điểm:** 5/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
+**Họ:** Đảo màu nền · **Điểm:** 5/5 · **Đã dựng nhại:** rồi, v2, anh Long duyệt 29/12/2026 («Giống rồi»)
 
 ## Tiếng
 
 **A Gió sáng, bật gấp (Bright Whoosh)** · kêu: khối trước ngực vào · vì sao: khoá khối đảo màu. Mốc máy: `A@nhanh:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
 
-## Công thức (đọc mắt, chưa dựng thử)
+## Công thức (đọc mắt, bản đầu)
 
 2-3 dòng nét 700-900, cao hoa 60-106 px, đường chân 0.85-1.1 lần cao hoa, xếp bậc thang lệch tới 160 px. Dòng Difference 100% ra #3F7E98 đến #5D95A8 trên da. Bản nhẹ: 65% trắng thường cộng 35% Difference, ra #C6D9E3. Vào: trượt từ trái 200-320 px, nhoè ngang 40-60 px về 0, 10-12 khung. Ra: mờ 2 khung hoặc cắt 1 khung, cụm sau chồng vào.
+
+## Chuyển động đo từng khung (29/12/2026, thắng số cũ ở dưới)
+
+Câu trọn của gốc là ba cụm, mỗi cụm một kiểu, đặt nối nhau (30 hình/giây):
+
+| Cụm | Kiểu | Câu gốc | bd | kt |
+|---|---|---|---|---|
+| 1 | `difference-blend-chest-stack` | ¡Atención / Lehigh / Acres | 0 | 64 |
+| 2 | `chest-date-sweep-pair` | Este *19* / de diciembre | 66 | 121 |
+| 3 | `chest-time-sweep-pair` | a las / *10* A.M | 133 | 192 |
+
+- Cụm 1: dòng một trượt từ trái 200 px, trườn 50 khung mới đứng. Dòng hai và ba cùng vào ở khung 13: dòng hai từ 336 px, rồi đưa qua lại 22 px suốt lúc giữ; dòng ba từ 222 px, trườn 45 khung. Ra: mờ tại chỗ 4 khung.
+- Cụm 2: dòng trên từ 222 px, dòng dưới vào sau 21 khung và nhanh hơn. Con số tắt hẳn ở khung 24-25, 28-29, 32-33 kể từ lúc nó vào.
+- Cụm 3: hai dòng vào cùng lúc.
+- Cụm 2, 3 ra: trượt tiếp sang phải, nhích dần từ 23 khung trước `kt`, mỗi dòng một đường, mờ trong 12 khung cuối.
+- Nhoè ngang = 0,8 lần tốc độ (px mỗi khung).
+- *Từ khoá* ở cụm 2, 3 là chữ nửa đảo màu, để cho con số.
+- Chọn câu: từ to ở dòng hai cụm 1 nên là tên không có dấu trên và không có đuôi g, y (Nha, Nam, Tân); có dấu thì ba dòng tự giãn ra. Không đặt lên nền trắng: chữ trắng mất, chữ đảo ra đen.
+
+**Font của số (v2, sửa theo lời anh «số 19 chưa giống»):** «19» và «10» ở gốc KHÔNG phải Poppins: số 1 có mỏ xéo, 9 đuôi thẳng lỗ tròn nhỏ, 0 bo kiểu viên thuốc. Quét 3.077 tệp Google Fonts không có font trùng (cao nhất 0,88), nên vẽ theo khung gốc: `assets/reusable/fonts/so-nguc-melissa/` (1 và 9 trùng mặt nạ gốc 99%; 0 đo tay ở «10 A.M», 6 là 9 xoay; 2 3 4 5 7 8 của Outfit Black, gốc không có mẫu). Vai `daoSo`, cỡ 0,97 lần chữ bên cạnh, khe trước số 1 chỉ 4 px. Số muốn ngả xanh nhạt như gốc thì phải nằm trên nền DA; trên nền tối nó ra trắng.
+
+Mã: `../ma/nhom/dao-mau.tsx`. Bản so: `work/2026-12-27-ttg-pro/dong/33/33-so-goc.v2.mp4`.
 
 ## Khi nào dùng
 

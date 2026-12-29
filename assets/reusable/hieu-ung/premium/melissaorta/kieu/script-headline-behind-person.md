@@ -12,6 +12,16 @@ Một từ thư pháp rộng gần hết khung nằm sau đầu, đi kèm sans n
 
 Copperplate rộng 800-820 px, cao hoa 172-235 px, sau người; đầu che 120-230 px. Bản đỏ: nền khử màu, sans 800 cao hoa 145 trượt từ phải 550 px, viết tay từ trái trên 750 px, phần dư nhân 0.75 mỗi khung, 500-570 ms, nhoè ngang 60-80 px, giãn chữ 0.15em về 0, màu #8C1022 sáng dần thành #FF9DB6, quầng 12 px và 70 px; ra mờ 200 ms. Bản trắng: chữ dính cảnh khi máy lia, trượt 330 px trong 670 ms, xoay -6, +4, về 0; sans 300 cao x 57 nằm trước người, từng từ lên từ dưới 145-330 px trong 330-400 ms; ra cắt cứng.
 
+## Chuyển động bản đỏ, đo từng chữ cái (29/12/2026)
+
+- Mọi chữ cái bay cùng một đường, chữ sau vào trễ hơn: «Some» 0,33 khung mỗi chữ kể từ trái, «Homes» 0,9 khung mỗi chữ kể từ phải. Chữ thưa lúc bay rồi khép lại là do trễ, không phải do đổi giãn chữ.
+- Quãng còn lại (px, 30 hình/giây): Some 592, 422, 319, 241, 189, 145, 111, 84, 63, 46, 33, 22, 14, 8, 3, 0; Homes chậm hơn 1 đến 2 khung, từ 1050.
+- «Homes» vào đỏ sẫm, nét sáng nở từ giữa ra hai bên trong khoảng 10 khung, quầng lên sau nét.
+- Cả cụm lùi dần quanh điểm (540, 680), càng gần lúc tắt càng nhanh: 1 → 0,968 lúc bắt đầu tắt → 0,885. Tắt trong 6 khung.
+- Từ nối «deserve / to / be»: prop `noi`, đổi cứng, đứng trước người. Câu chốt «seen in / color»: prop `chot`, hiện cứng ở 1,112 rồi co về 1 trong 12 khung, dòng dưới sau 2 khung, tắt 13 khung.
+- Gốc có «seen in» nhỏ chớp 2 khung (35, 36) rồi trống 1 khung: chủ ý không chép.
+- Dùng: `<ChuScriptSauDau cau="Nhiều|căn nhà" bd={3} kt={28} noi={[{tu:"xứng",moc:18},…]} chot={{tren:"lên màu",duoi:"rực rỡ",moc:38,kt:60}} …/>` (mốc theo khung của video).
+
 ## Khi nào dùng
 
 Lời cảm ơn, tên dự án, từ cảm xúc; khi người đứng giữa khung và hai bên còn trống.

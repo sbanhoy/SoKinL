@@ -199,8 +199,21 @@ const nestedSerif: KieuMo = {
 
 // ───────── 5. two-depth-sentence (074 «Target / expected / to arrive» + «in late / 2027») ─────────
 const DO = "#EE100E";
-/** 074 đo lại 27/12 từng khung 9-37: mỗi khung còn 0,863 quãng đường, trượt gần một giây mới dừng (anh Long: «dừng chậm chứ không nhanh») */
-const TRAI_XA: Vao = { D: 234, r: 0.863, mo: 14, huong: "phai", nhoe: 0, tuDo: (k) => ({ x: -234 * Math.pow(0.863, k), duc: Math.min(1, 0.15 + (0.85 * k) / 20), nhoeX: k > 20 ? 0 : 13 * Math.pow(0.82, k) }) };
+// 074 đo lại 28/12 trên video gốc 60 hình/giây, từng dòng một, hai dòng đỏ và đen khớp nhau tới 0,2 px. Số thứ k = khung thứ k của nhịp 30.
+// Hai cụm đi cùng một đường ngang nhưng rõ lên khác nhau: cụm sau đầu lên chậm gần một giây, cụm trước ngực hiện nhanh.
+const HT_X = [254, 224, 195.8, 169.5, 147, 126.6, 109.7, 95.1, 82.2, 71.3, 61.7, 53.5, 46.2, 39.5, 34.2, 29.1, 24.8, 21, 17.7, 14.7, 12.2, 9.9, 8.1, 6.4, 5, 3.8, 2.75, 1.9, 1.3, 0.75, 0.3, 0.1, 0];
+/** Cụm sau còn nhích từ dưới lên trong 10 khung đầu; cụm trước thì không. */
+const HT_Y = [42, 35, 28.5, 20, 14.4, 9.5, 6.4, 4.4, 2.4, 1.4, 0.4, 0];
+const HT_RO_SAU = noiBang([[0, 0.02], [1, 0.11], [2, 0.24], [3, 0.36], [4, 0.45], [5, 0.53], [6, 0.58], [8, 0.65], [10, 0.69], [13, 0.745], [18, 0.815], [24, 0.895], [30, 0.965], [34, 0.99], [37, 1]]);
+const HT_RO_TRUOC = noiBang([[0, 0.05], [1, 0.35], [2, 0.57], [3, 0.68], [4, 0.73], [5, 0.79], [6, 0.84], [7, 0.88], [8, 0.905], [10, 0.925], [13, 0.95], [18, 0.97], [24, 1]]);
+/** Vệt nhoè dài bằng quãng đi trong một khung. */
+const buocDi = (b: readonly number[], k: number) => Math.abs(tra(b, k) - tra(b, k + 1)) / Math.sqrt(12);
+const haiTangVao = (ro: readonly number[], len: boolean): Vao => ({
+  D: 254, r: 0.863, mo: 14, huong: "phai", nhoe: 0,
+  tuDo: (k) => ({ x: -tra(HT_X, k), y: len ? tra(HT_Y, k) : 0, duc: tra(ro, k), nhoeX: buocDi(HT_X, k), nhoeY: len ? buocDi(HT_Y, k) : 0 }),
+});
+const VAO_SAU = haiTangVao(HT_RO_SAU, true);
+const VAO_TRUOC = haiTangVao(HT_RO_TRUOC, false);
 const haiTangSau: KieuMo = {
   nguon: "074 cụm SAU đầu: đỏ / đen / trắng",
   dung: (cau, o) => {
@@ -211,16 +224,16 @@ const haiTangSau: KieuMo = {
       if (!nhan) phu++;
       const den = !nhan && phu % 2 === 0 && o.nen === "sang";
       const them: Partial<Mieng> = nhan ? { ton: { mau: DO }, bong: null, lop: 4 } : den ? { ton: "den", lop: 0 } : { lop: 6 };
-      return { n: chu(boGach(loi(d)), "popDam7", 124, TRAI_XA, them), khe: 2, de: 0.2 * 124, cat: 8, buoc: 0.58 * 124, lui: [61, 0, 31][i % 3], nguong: 0.92 * 124, cacLui: [0, 25, 50, 75, 100, 125] };
+      return { n: chu(boGach(loi(d)), "popDam7", 124, VAO_SAU, them), khe: 2, de: 0.2 * 124, cat: 8, buoc: 0.58 * 124, lui: [61, 0, 31][i % 3], nguong: 0.92 * 124, cacLui: [0, 25, 50, 75, 100, 125] };
     }));
   },
-  nhip: () => 0, ra: "cat", raLech: () => 0, bong: [0, 2, 9, 0.3],
+  nhip: (_i, m) => (m.hang === 2 ? 0.6 : 0), ra: "cat", raLech: () => 0, bong: [0, 2, 9, 0.3],
 };
 const haiTangTruoc: KieuMo = {
   nguon: "074 cụm TRƯỚC ngực: trắng, dòng chốt đảo màu nền",
   dung: (cau) => {
     const iChot = co_(cau.flat(), "khoa") ? cau.findIndex((d) => co_(d, "khoa")) : cau.length - 1;
-    const hang = cau.map((d, i) => chu(boGach(loi(d)), "popDam7", i === iChot ? 124 : 118, TRAI_XA, i === iChot ? { ton: DAO, lop: 5 } : {}));
+    const hang = cau.map((d, i) => chu(boGach(loi(d)), "popDam7", i === iChot ? 124 : 118, VAO_TRUOC, i === iChot ? { ton: DAO, lop: 5 } : {}));
     return doc(hang.map((n, i): HangXep => ({ n, khe: 3, de: 10, buoc: 0.6 * 120, lui: i ? 6 : 0 })));
   },
   nhip: () => 0, ra: "cat", raLech: () => 0, bong: [0, 2, 9, 0.25],
@@ -370,7 +383,7 @@ export const BonGiong: React.FC<BonGiongProps> = ({ mau = HAI_MAU, ...p }) => (
 
 export type HaiTangProps = {
   /** vế đầu, nằm sau người: 2-3 dòng, dòng *từ khoá* mang màu nhấn */ sau: { cau: string; hop: HopChu };
-  /** vế chốt, nằm trước ngực; `bd` lấy theo lời, mặc định trễ 39 khung 30 hình/giây */ truoc: { cau: string; hop: HopChu; bd?: number };
+  /** vế chốt, nằm trước ngực; `bd` lấy theo lời, mặc định trễ 37 khung 30 hình/giây */ truoc: { cau: string; hop: HopChu; bd?: number };
   /** lớp người đã tách, cùng khung với nền; vẽ xen giữa hai vế */ nguoi?: React.ReactNode;
   bd: number; kt?: number; mauNhan?: string; nen?: "sang" | "toi";
 };
@@ -381,7 +394,7 @@ export const HaiTang: React.FC<HaiTangProps> = ({ sau, truoc, nguoi, bd, kt, mau
     <>
       <VeKhoi kieu="two-depth-sentence" cau={sau.cau} hop={sau.hop} bd={bd} kt={kt} nen={nen} sua={(m) => (typeof m.ton === "object" && "mau" in m.ton ? { ...m, ton: { mau: mauNhan } } : m)} />
       {nguoi}
-      <VeKhoi kieu="two-depth-sentence-truoc" cau={truoc.cau} hop={truoc.hop} bd={truoc.bd ?? bd + Math.round((39 * fps) / 30)} kt={kt} nen={nen} />
+      <VeKhoi kieu="two-depth-sentence-truoc" cau={truoc.cau} hop={truoc.hop} bd={truoc.bd ?? bd + Math.round((37 * fps) / 30)} kt={kt} nen={nen} />
     </>
   );
 };

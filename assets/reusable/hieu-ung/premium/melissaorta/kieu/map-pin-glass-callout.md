@@ -2,7 +2,7 @@
 
 Bảng kính tối viền vàng cắm que xuống điểm đất, co theo máy bay lùi.
 
-**Họ:** Phụ kiện và thẻ · **Điểm:** 3/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
+**Họ:** Phụ kiện và thẻ · **Điểm:** 3/5 · **Đã dựng nhại:** rồi, chuyển động đo từng khung 29/12/2026
 
 ## Tiếng
 
@@ -11,6 +11,13 @@ Bảng kính tối viền vàng cắm que xuống điểm đất, co theo máy b
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Bảng 598x222 px, bo 32, viền 5 px #F6DF5A, nền rgba(62,82,87,.6) kèm backdrop blur 6-8 px; que 5x320 px; chấm 22 px; chữ giống DM Sans 600 cao hoa 42 px. Vào 10 khung: mờ từ giữa ra hai đầu, blur ngang 26->0. Vị trí theo track, scale 1->0,62 quanh chấm trong 18 khung khi máy lùi. Ra 9 khung: chữ khép từ hai đầu vào giữa, khung theo sau 3-4 khung.
+
+## Chuyển động đo lại 29/12/2026 (30 hình/giây, từng khung)
+
+- Bảng, que và chấm là MỘT khối dính vào điểm đất: trôi ngang chậm dần theo cú lia, còn khoảng 3 px mỗi khung lúc giữ, máy lùi thì co về 0,63 quanh chấm. Không tự bay, không vẽ dần.
+- Vào: viền, nền, que rõ dần đều cả bảng trong khoảng 8 khung; chữ rõ từ giữa ra hai đầu, hai đầu trễ hơn, xong ở khoảng khung 14. Nhoè ngang theo tốc độ trôi.
+- Ra: chữ tắt từ hai đầu vào giữa trong khoảng 9 khung; viền và que tắt sau, nền kính tan cuối.
+- Dùng: `GhimKinh` với `dich` và `tiLe` là hàm theo khung, `lia={0}` khi `dich` đã chứa cú lia; nền phải đi cùng đường với ghim. Phụ đề chạy dưới (`LoiDuoi`) bật từng từ, `*từ*` là chữ đậm. Mẫu so với gốc: mục "83" trong `so-60.xem.tsx`.
 
 ## Khi nào dùng
 

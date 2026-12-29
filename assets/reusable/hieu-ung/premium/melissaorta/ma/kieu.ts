@@ -33,6 +33,12 @@ export type KieuMo = {
 /** Nền sáng: kéo tường dưới từ đảo màu sáng hẳn lên trước khi đảo, để ra gần đen như gốc thay vì xám nâu. */
 const damNenSang = (n: Nhom, o: TuyChon): Nhom => (o.nen === "sang" ? { ...n, mieng: n.mieng.map((m) => (typeof m.ton === "object" && "dao" in m.ton ? { ...m, dam: 0.7 } : m)) } : n);
 
+/** 103 đo từng khung 29/12. PHONG: cụm ba dòng phồng dần quanh tâm khối trong 10 khung rồi cắt. DAY, MO: «Listings / Uploaded» bị cụm nối đẩy lên và mờ, cụm nối vào ở khung thứ 3, khung thứ 9 thì cắt khi còn rõ 0,3; dòng dưới đi nhanh hơn 1,1 lần. */
+const PHONG_103 = [1, 1.001, 1.0037, 1.0067, 1.0137, 1.0225, 1.034, 1.0525, 1.0755, 1.102];
+const DAY_103 = [0.2, 1.1, 3.2, 6.7, 12.8, 22.5, 34, 43.7, 51.1];
+const MO_103 = [1, 0.985, 0.97, 0.91, 0.835, 0.7, 0.54, 0.41, 0.3];
+const oBang = (b: readonly number[], k: number) => { const i = Math.min(b.length - 1, Math.max(0, Math.floor(k))); const s = b[Math.min(b.length - 1, i + 1)]; return b[i] + (s - b[i]) * Math.min(1, Math.max(0, k - i)); };
+
 export const KIEU_MO: Record<string, KieuMo> = {
   ...KIEU_KHOI,
   ...KIEU_MAT,
@@ -117,47 +123,59 @@ export const KIEU_MO: Record<string, KieuMo> = {
     gian: { grotVua: -0.04 }, // đo gốc 26/12: work/2026-12-24-chu-melissaorta/ma-89/gian-chu.tsv
     nguon: "103 «Homes priced / On hope / Instead of data»",
     dung: (cau) => {
-      const hang = cau.map((d) => ngang(d.flatMap((c) => (c.loai === "mem" ? [tachKyTu(c.s, "castoro", 190, VAO.cuon, { ton: { mau: "#FBEA18" }, lop: 5 })]
-        : tuTrong(c.s).map((s) => chu(s, c.loai === "khoa" ? "grotNghieng" : "grotVua", 104, VAO.cuon, c.loai === "khoa" ? { lop: 9 } : {})))), 24));
+      const hang = cau.map((d) => ngang(d.flatMap((c) => (c.loai === "mem" ? [tachKyTu(c.s, "castoro", 187, VAO.cuon, { ton: { mau: "#FBEA18" }, lop: 5 })]
+        : tuTrong(c.s).map((s) => chu(s, c.loai === "khoa" ? "grotNghieng" : "grotVua", c.loai === "khoa" ? 104 : 109, VAO.cuon, c.loai === "khoa" ? { lop: 9 } : {})))), co_(d, "khoa") ? 15 : 24));
       const rong = Math.max(...hang.map(beNgangNhom));
       return doc(hang.map((n, i): HangXep => {
         const giua = (rong - beNgangNhom(n)) / 2;
         const khacMau = i > 0 && co_(cau[i], "mem") !== co_(cau[i - 1], "mem");
-        return { n, khe: khacMau ? 6 : 12, de: khacMau ? (co_(cau[i], "mem") ? 34 : 18) : undefined, cat: khacMau ? 4 : undefined, lui: giua, nguong: 0.95 * Math.max(...n.mieng.map((m) => m.co)), cacLui: [-36, -24, -12, 12, 24, 36].map((x) => giua + x) };
+        return { n, khe: khacMau ? 6 : 12, de: khacMau ? (co_(cau[i], "mem") ? 46 : 18) : undefined, cat: khacMau ? 4 : undefined, lui: giua, nguong: 0.95 * Math.max(...n.mieng.map((m) => m.co)), cacLui: [-36, -24, -12, 12, 24, 36].map((x) => giua + x) };
       }));
     },
-    nhip: (_i, m, j) => ([0, 10, 23][m.hang] ?? 23 + 13 * (m.hang - 2)) + (typeof m.ton === "object" ? j : j * 3), ra: "phong", raLech: () => 0, bong: [2, 3, 5, 0.38], cuon: true,
+    nhip: (_i, m, j) => ([0, 10, 23][m.hang] ?? 23 + 13 * (m.hang - 2)) + (typeof m.ton === "object" ? j : j * 3), ra: (g) => (g >= PHONG_103.length ? null : { tiLe: oBang(PHONG_103, g) }), raLech: () => 0, bong: [2, 3, 5, 0.38], cuon: true,
   },
 };
-/** Cụm chốt sau «two-line-roll-up» (103 «Listings / Uploaded», đo mỗi 2 khung 27/12): hiện ngay, chữ thưa và nhỏ, vừa khép giãn vừa lớn dần; dòng _màu_ phồng thêm một nhịp ở khung 16. */
-const LON_TRANG = [0.7, 0.76, 0.82, 0.86, 0.9, 0.925, 0.95, 0.953, 0.955, 0.955, 0.955, 0.955, 0.955, 0.955, 0.955, 0.957, 0.96, 0.965, 0.975, 0.99, 1];
-const LON_MAU = [0.55, 0.605, 0.66, 0.705, 0.75, 0.785, 0.82, 0.835, 0.85, 0.858, 0.865, 0.873, 0.88, 0.89, 0.9, 0.915, 0.945, 0.965, 0.98, 0.992, 1];
-const THUA_TRANG = [0.12, 0.085, 0.054, 0.03, 0.012, 0.004, 0];
-const THUA_MAU = [0.23, 0.175, 0.125, 0.09, 0.06, 0.035, 0.02, 0.01, 0];
-const oBang = (b: readonly number[], k: number) => { const i = Math.min(b.length - 1, Math.max(0, Math.floor(k))); const s = b[Math.min(b.length - 1, i + 1)]; return b[i] + (s - b[i]) * Math.min(1, Math.max(0, k - i)); };
+/** Cụm chốt sau «two-line-roll-up» (103 «Listings / Uploaded», đo từng chữ cái từng khung 29/12). Hiện ngay; chữ giữa từ đã gần đủ cỡ, chữ càng ra rìa càng nhỏ và hở, rồi lớn dần khép lại; dòng _màu_ dừng ở 0,88 tới khung 14 mới phồng tiếp.
+ *  hut = phần cỡ còn thiếu ở chữ giữa (rìa thiếu gấp 2,07) · xa = quãng cách tâm · chan = chân chữ lệch, px · lon = cỡ chung */
+type Khep = Record<"hut" | "xa" | "chan" | "lon", readonly number[]>;
+const KHEP_TRANG: Khep = {
+  hut: [0.22, 0.19, 0.165, 0.138, 0.115, 0.096, 0.079, 0.062, 0.048, 0.036, 0.027, 0.02, 0.014, 0.01, 0.007, 0.005, 0.003, 0],
+  xa: [0.885, 0.898, 0.91, 0.918, 0.925, 0.934, 0.942, 0.946, 0.95, 0.955, 0.96, 0.968, 0.975, 0.98, 0.985, 0.99, 0.993, 0.996, 1],
+  chan: [-5, -4.4, -3.8, -3.3, -3, -2.5, -2, -1.7, -1.4, -1, -0.7, -0.4, 0], lon: [1],
+};
+const KHEP_MAU: Khep = {
+  hut: [0.21, 0.178, 0.15, 0.125, 0.097, 0.076, 0.058, 0.046, 0.03, 0.018, 0.008, 0],
+  xa: [0.915, 0.928, 0.943, 0.957, 0.968, 0.976, 0.98, 0.987, 0.992, 0.996, 1],
+  chan: [-12, -10, -8, -6, -5, -3.5, -2, -1, 0, 1, 2, 2, 2, 2, 2, 1.7, 1.4, 1, 0.6, 0.4, 0.2, 0],
+  lon: [0.88, 0.88, 0.88, 0.88, 0.88, 0.88, 0.88, 0.88, 0.88, 0.88, 0.88, 0.88, 0.88, 0.88, 0.88, 0.9, 0.925, 0.95, 0.97, 0.981, 0.989, 0.994, 1],
+};
 const khepLon = (s: string, vai: Mieng["vai"], co: number, mau: boolean, them: Partial<Mieng>): Nhom => {
   const n = tachKyTu(s, vai, co, VAO.cuon, them);
   const giua = beNgangNhom(n) / 2;
-  const [lon, thua] = mau ? [LON_MAU, THUA_MAU] : [LON_TRANG, THUA_TRANG];
-  const tong = n.mieng.length;
-  // từng ký tự lớn quanh chân giữa của mình, nên phải kéo x về giữa từ đúng bằng phần co
-  return { ...n, mieng: n.mieng.map((m, j) => { const rong = (n.mieng[j + 1]?.x ?? 2 * giua) - m.x; const xa = m.x + rong / 2 - giua; return { ...m, vao: { D: 0, r: 0.5, mo: 1, huong: "len" as const, nhoe: 0, tuDo: (k: number) => { const c = oBang(lon, k); return { co: c, x: xa * (c - 1) + (j - (tong - 1) / 2) * oBang(thua, k) * co * c }; } } }; }) };
+  const b = mau ? KHEP_MAU : KHEP_TRANG;
+  // từng ký tự lớn quanh chân giữa của mình; xa = tâm ký tự cách tâm từ
+  const xa = n.mieng.map((m, j) => (m.x + (n.mieng[j + 1]?.x ?? 2 * giua)) / 2 - giua);
+  const ria = Math.max(1, ...xa.map(Math.abs));
+  return { ...n, mieng: n.mieng.map((m, j) => ({ ...m, vao: { D: 0, r: 0.5, mo: 1, huong: "len" as const, nhoe: 0, tuDo: (k: number) => {
+    const lon = oBang(b.lon, k);
+    return { co: lon * (1 - oBang(b.hut, k) * (1 + 1.07 * (Math.abs(xa[j]) / ria) ** 1.6)), x: xa[j] * (lon * oBang(b.xa, k) - 1), y: oBang(b.chan, k) };
+  } } })) };
 };
 KIEU_MO["track-in-swell-pair"] = {
   nguon: "103 «Listings / Uploaded»",
   dung: (cau) => {
-    const hang = cau.map((d) => { const mau = co_(d, "mem"); return khepLon(loi(d), mau ? "castoro" : "grotVua", mau ? 190 : 134, mau, mau ? { ton: { mau: "#FBEA18" }, lop: 5 } : {}); });
+    const hang = cau.map((d) => { const mau = co_(d, "mem"); return khepLon(loi(d), mau ? "castoro" : "grotVua", mau ? 190 : 149, mau, mau ? { ton: { mau: "#FBEA18" }, lop: 5 } : {}); });
     const rong = Math.max(...hang.map(beNgangNhom));
     return doc(hang.map((n, i): HangXep => ({ n, khe: i ? -50 : 6, de: i ? 78 : undefined, cat: i ? 40 : undefined, buoc: i ? 108 : undefined, lui: (rong - beNgangNhom(n)) / 2 })));
   },
-  nhip: () => 0, ra: (g) => (g >= 6 ? null : { y: -1.4 * g * g, duc: 1 - g / 6, nhoeY: g }), raLech: () => 0, bong: [2, 3, 5, 0.38],
+  nhip: () => 0, ra: (g, hang = 0) => (g >= DAY_103.length ? null : { y: -oBang(DAY_103, g) * (hang ? 1.1 : 1), duc: oBang(MO_103, g) }), raLech: () => 0, bong: [2, 3, 5, 0.38],
 };
 /** Cụm nối một dòng sau «Listings / Uploaded» (103 «Not launched», đo 27/12): trắng rồi vàng nghiêng đậm, cuộn lên êm. */
 KIEU_MO["roll-up-coda"] = {
   gian: { grotVua: -0.04 },
   nguon: "103 «Not launched»",
-  dung: (cau) => doc(cau.map((d): HangXep => ({ n: ngang(d.flatMap((c) => tuTrong(c.s).map((s) => chu(s, c.loai === "khoa" ? "grotNghieng" : "grotVua", 124, VAO.cuon, c.loai === "khoa" ? { ton: { mau: "#FBEA18" }, lop: 5 } : {}))), 28), khe: 8 }))),
-  nhip: (i) => i * 3, ra: "mo", raLech: () => 0, bong: [2, 3, 5, 0.38],
+  dung: (cau) => doc(cau.map((d): HangXep => ({ n: ngang(d.flatMap((c) => tuTrong(c.s).map((s) => chu(s, c.loai === "khoa" ? "grotNghieng" : "grotVua", 124, VAO.cuon, c.loai === "khoa" ? { ton: { mau: "#FBEA18" }, lop: 5 } : {}))), 20), khe: 8 }))),
+  nhip: (i) => i * 3, ra: "cat", raLech: () => 0, bong: [2, 3, 5, 0.38],
 };
 /** 006 cụm sau loé «is / worth / catching»: vào dồn, từ cuối chớp ba cái, ra mờ từng dòng từ trên xuống. */
 KIEU_MO["heavy-lowercase-interlock-flicker"] = {

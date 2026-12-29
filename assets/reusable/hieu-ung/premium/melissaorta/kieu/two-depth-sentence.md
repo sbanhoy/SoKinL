@@ -12,6 +12,15 @@ Một câu tách hai tầng sâu: phần đầu sau tóc trên trời hoặc tư
 
 Cụm sau: 3 dòng nét 700, cao hoa 80 px, đường chân 80-83 px, màu nhấn / đen / trắng, dòng cuối bị tóc che 20-35 px. Cụm trước ngực: 1-2 dòng trắng. Vào từ trái 235 px giảm mũ (hằng số khoảng 170 ms), đục 0.15 lên 1 trong 20 khung. Cụm hai vào theo lời, trễ khoảng 1.3 s. Cắt cả hai cùng lúc.
 
+## Chuyển động đo lại 28/12/2026 (thắng các số cũ ở mục Công thức và Số đo)
+
+Đo từng dòng trên video gốc 60 hình/giây, đã đưa vào `HaiTang`. Đo lại bản nhái cùng một thước: đường bay lệch trung bình 0,35 px, độ rõ lệch trung bình 3%.
+- Đường ngang: cả hai cụm trôi từ trái 254 px theo cùng một bảng `HT_X`, phanh dần, dừng hẳn sau 1,05 giây. Dòng trắng trễ 0,6 khung (nhìn mắt tưởng trễ 3 khung vì trắng trên trời trắng).
+- Cụm sau đầu: nhích lên 42 px trong 11 khung đầu; rõ lên chậm: 53% sau 5 khung, 69% sau 10 khung, đủ sau khoảng 35 khung.
+- Cụm trước ngực: vào trễ 37 khung, không nhích lên; rõ nhanh hơn hẳn: 73% sau 4 khung, 92% sau 10 khung.
+- Nhoè ngang dài bằng quãng đi trong một khung (sigma khoảng 8 px lúc đầu, không phải 13).
+- Giữ: chữ đứng yên trên màn hình, cảnh sau lưng trôi khoảng ±12 px ngang, dọc tới 20 px do cầm máy. Ra: cả hai cụm cắt cứng cùng lúc.
+
 ## Khi nào dùng
 
 Câu có vế báo trước và vế chốt (ngày, số, địa điểm).

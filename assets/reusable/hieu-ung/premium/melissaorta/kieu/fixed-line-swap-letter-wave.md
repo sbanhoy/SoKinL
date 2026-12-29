@@ -12,6 +12,19 @@ Dòng trên đứng yên, dòng dưới đổi lựa chọn bằng sóng ký t�
 
 Dòng 1 grotesk nghiêng 12 độ, 700, trắng #EDEDEF, cao hoa 93 px. Dòng 2 serif nghiêng vàng #FBF52A, cao hoa 86 px, chân cách chân 72 px, đè lên dòng 1 khoảng 16 px. Ký tự translateY 54 px về 0, opacity 0 lên 1 trong 16-18 khung ease-out-expo, trễ 1 khung mỗi ký tự. Dòng cũ bay -50 px, mờ 0.8/0.5/0.2/0.07, nhoè dọc 10-15 px, bắt đầu sau dòng mới 1-2 khung. Khoá màn hình.
 
+## Chuyển động đo lại 29/12/2026 (thắng các số cũ ở mục Công thức và Số đo)
+
+Đo từng khung trên video gốc (gốc 30 hình/giây), đã đưa vào `DoiDong`, cỡ chữ vàng 140 px. Đo lại bản nhái cùng thước: đường bay lệch trung bình 0,26 px, độ rõ lệch trung bình 4%.
+- Đường lên: từ trắng và ký tự vàng đi chung một bảng `SONG_Y`: 51, 41, 34, 29, 24, 20, 17... px, về 0 sau 19 khung. Độ rõ `SONG_RO`: 19%, 37%, 50%, 58%, 64%... (bản cũ 14%, 21%, 27%, chậm hơn hẳn).
+- Sóng: mỗi ký tự trễ 0,7 khung, dấu cách cũng tính (bản cũ 1 khung). Từ trắng cách nhau 3 khung. Dòng vàng đầu vào sau dòng trắng 10 khung.
+- Ra: dòng cũ nhấc 1, 2, 4 px trong ba khung đầu rồi mới vọt 8, 15, 24, 38, 55 px, mờ dần theo; bắt đầu trước dòng mới 2-3,5 khung (dùng 2,7). Bóng chữ giữ đến hết.
+- Giữ: đứng yên trên màn hình.
+- **Câu chốt** (gốc «All without / Disrupting» rồi «The main / Home», giây 18,85 đến 20,85): khai `chot` cho `DoiDong`, ví dụ `chot={[{ tren: "Mà không", duoi: "đi qua", moc: 81, dao: true }, { tren: "Căn nhà", duoi: "chính", moc: 106, roi: true }]}`.
+  - Cụm một: trồi lên như trên; dòng dưới **đảo màu theo nền** (`dao`, nhân sáng 1,6), vào sau dòng trên 3 khung. Nên nằm trên nền có mảng be, gỗ hoặc tối; nền trắng thì chữ ra đen.
+  - Cụm hai rơi từ trên xuống (`roi`, lật chiều cùng bảng), đẩy cụm một tụt xuống 3, 8, 16, 29, 50, 70 px và mờ; dòng dưới vàng.
+  - Hết: cụm cuối đứng yên mờ dần 11 khung kể từ `kt`.
+  - Dòng dưới câu chốt chọn chữ ít dấu trên đầu, vì dấu đè lên chữ trắng thì thành đen.
+
 ## Khi nào dùng
 
 Liệt kê 3 khả năng, đổi công năng phòng, trước và sau.

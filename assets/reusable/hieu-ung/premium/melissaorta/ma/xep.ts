@@ -12,7 +12,7 @@ export type Mieng = {
   /** chỉ số hàng, tính từ trên xuống */ hang: number;
   /** số từ mà mảnh này mở đầu; 0 = ký tự tiếp theo của từ trước */ soTu: number;
   /** vào cùng lúc với mảnh trước (đơn vị đi kèm số) */ theoTruoc?: boolean;
-  lop?: number; /** độ, quay quanh điểm đặt bút */ xoay?: number; /** chớp tắt: true = theo bảng `chop` của kiểu; mảng = khung tắt riêng của mảnh này */ chop?: boolean | readonly number[];
+  lop?: number; /** độ, quay quanh điểm đặt bút */ xoay?: number; /** chớp tắt: true = theo bảng `chop` của kiểu; mảng = khung tắt riêng của mảnh này */ chop?: boolean | readonly number[]; /** mỗi lần tắt dài mấy khung, mặc định 1 */ chopDai?: number;
   /** đắp nét cùng màu, px, cho font thay thế mảnh hơn gốc */ vien?: number;
   /** nguồn sáng của chùm tia (kiểu có `tia`) */ phat?: boolean;
   /** từ đảo màu và chữ neon mặc định không bóng; khai ở đây thì có */ bong?: Bong | null;
@@ -107,6 +107,8 @@ export const doc = (hs: HangXep[], danhHang = true): Nhom => {
 };
 
 export type Khoi = { mieng: Mieng[]; rong: number; cao: number; /** đã phóng bao nhiêu so với cỡ gốc: bóng, nét đắp co theo */ k: number };
+/** Kiểu cuộn: mỗi nấc đi 1,17 lần bước dòng (103: cuộn 59,7 px, bước dòng 51 px). */
+export const NAC = 1.17;
 /** Khoảng cao thật sự hiện trên màn: kiểu cuộn chỉ có hai dòng cùng lúc, mỗi dòng mới đẩy khối lên một nấc. */
 const khoangCao = (n: Nhom, cuon: boolean) => {
   const h = hop(n);
@@ -117,7 +119,7 @@ const khoangCao = (n: Nhom, cuon: boolean) => {
     a[m.hang] = { chan: m.y, dinh: Math.min(cu.dinh, m.y - Math.max(...tren)), day: Math.max(cu.day, m.y + Math.max(...duoi)) };
     return a;
   }, []);
-  const nac = (i: number) => (i < 2 ? 0 : hang[i].chan - hang[1].chan);
+  const nac = (i: number) => (i < 2 ? 0 : NAC * (hang[i].chan - hang[1].chan));
   return { ...h, dinh: Math.min(...hang.map((r, i) => Math.min(r.dinh - nac(i), i + 1 < hang.length ? r.dinh - nac(i + 1) : Infinity))), day: Math.max(...hang.map((r, i) => r.day - nac(i))) };
 };
 /** Phóng cả khối cho vừa hộp bằng cách nhân số, KHÔNG dùng transform ở thẻ cha (thẻ cha có transform là mất đảo màu nền). */

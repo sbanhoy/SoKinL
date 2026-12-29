@@ -1,5 +1,5 @@
 // kieu-khoi.ts: kiểu khối phẳng, thêm 25/12 (đã nhái cạnh bản gốc). Số đo: ../kieu/<tên>.md.
-import { VAO, lacTroiTu } from "./dong";
+import { VAO, type Vao, lacTroiTu } from "./dong";
 import { co_, loi, noRong } from "./do-nghe";
 import { type Cum, tuTrong } from "./khoa";
 import type { KieuMo } from "./kieu";
@@ -50,9 +50,34 @@ const bacThang = (vao: keyof typeof BAC): KieuMo["dung"] => (cau, o) => {
   return doc(cac.map(({ n, rong, co }, i): HangXep => ({ n, khe: 0.06 * co, de: b.de * co, lui: i === neo ? 0 : i < neo ? Math.min(b.thut * rongNeo, rongNeo - rong) : Math.max(0.05 * rongNeo * (i - neo), rongNeo * (1 + b.tho * (i - neo)) - rong) })));
 };
 
-/** 094 đo lại 27/12: mọi từ chao CÙNG nhịp quanh tâm khối (đáy ở cùng một khung dù vào lệch giờ), nên góc thuộc về khối, không thuộc từng từ. */
-const ROI_THANG = { nho: { ...VAO.roiNho, lac: undefined }, to: { ...VAO.roiTo, lac: undefined, bang: VAO.roiTo.bang.map((v) => (v < 0 ? 0.76 * v : v)) } }; // 27/12: từ to vọt lên ít hơn để chỉ vừa chạm hàng nhỏ như gốc
-const chaoChung = (k: number) => ({ xoay: 4 * Math.exp(-(k - 6) / 25) * Math.cos((2 * Math.PI * (k - 6)) / 28.5) });
+/** 094 đo từng khung 29/12 (30 hình/giây, khung 0 = từ đầu hiện). Cả khối nghiêng CHUNG một góc quanh tâm, như treo lắc; mỗi từ rơi, vọt quá rồi nổi lên và đung đưa ngang theo đường riêng. px ứng với từ nhỏ cỡ 106, từ to cỡ 178. */
+const GOC_094 = [3.60, 3.85, 4.03, 4.12, 4.09, 3.93, 3.62, 3.19, 2.65, 2.06, 1.46, 0.82, 0.15, -0.39, -0.85, -1.36, -1.75, -1.97, -2.10, -2.14, -2.08, -1.92, -1.64, -1.27, -0.90, -0.51, -0.11, 0.29, 0.66, 0.96, 1.20, 1.37, 1.49, 1.57, 1.64, 1.61, 1.46, 1.29, 1.09, 0.84, 0.58, 0.38, 0.19, -0.04, -0.23, -0.34, -0.73, -1.00, -1.15, -1.26, -1.33, -1.35, -1.33, -1.27, -1.17, -1.03, -0.87, -0.68, -0.48, -0.27];
+const X_094 = [-3.9, -3.9, -3.9, -3.9, -3.9, -3.9, -3.9, -3.9, -3.9, -3.7, -2.0, 0.4, 2.7, 4.7, 6.3, 7.4, 8.0, 8.0, 7.8, 7.1, 6.3, 5.1, 3.9, 2.6, 1.3, -0.1, -1.5, -2.8, -4.2, -5.4, -6.4, -7.2, -7.9, -8.3, -8.5, -8.4, -8.2, -7.5, -7.0, -6.1, -5.4, -4.4, -3.6, -2.7, -2.0, -1.2, -0.6, -0.1, 0.5, 1.0, 1.6, 2.1, 2.1, 2.1, 2.1, 2.1, 2.1, 2.1, 2.1, 2.1];
+type Duong = { x: readonly number[]; y: readonly number[]; duc: readonly number[]; nhoe: readonly number[] };
+const DUONG_094: Record<"dau" | "giua" | "cuoi" | "to", Duong> = {
+  dau: { x: [9.4, 13.5, 16.9, 19.8, 22.1, 23.8, 25.1, 26.2, 27.2, 27.6, 27.1, 26.0, 24.9, 24.0, 23.5, 23.4, 23.5, 23.5, 23.3, 23.0, 22.7, 22.2, 21.6, 20.8, 19.9, 18.9, 18.1, 17.4, 16.7, 16.1, 15.4, 14.6, 13.8, 13.0, 12.0, 10.9, 9.9, 8.7, 7.6, 6.4, 5.3, 4.1, 3.0, 2.0, 0.9, 0.0, -0.9], y: [-79.8, 6.3, 56.3, 86.4, 103.4, 110.4, 107.8, 102.3, 94.3, 81.7, 68.5, 54.2, 39.6, 26.7, 15.9, 4.2, -3.7, -9.7, -14.1, -16.5, -17.1, -17.0, -15.3, -13.1, -10.2, -7.4, -4.2, -1.1, 1.9, 4.3, 6.1, 7.6, 8.7, 9.6, 10.3, 10.5, 9.5, 8.9, 7.9, 6.8, 4.9, 4.3, 3.4, 1.8, 0.7, 0.0, -0.6], duc: [0.85, 1], nhoe: [7, 4.5, 2, 1, 0] },
+  giua: { x: [-12.5, -6.6, -5.4, -4.6, -4.3, -4.3, -4.3, -4.4, -4.7, -5.5, -6.7, -7.7, -8.2, -8.0, -7.3, -6.0, -4.5, -2.8, -1.2, 0.4, 1.9, 3.2, 4.4, 5.6, 6.6, 7.6, 8.5, 9.4, 10.1, 10.6, 10.9, 11.0, 10.9, 10.4, 9.9, 9.1, 8.2, 7.2, 6.2, 5.2, 4.1, 2.9, 1.8, 0.9, 0.0, -1.0], y: [-328.1, -94.5, 11.0, 64.3, 89.5, 98.9, 98.4, 91.6, 81.0, 68.4, 54.9, 41.0, 28.2, 16.8, 6.7, -1.6, -7.9, -12.3, -15.4, -16.7, -17.0, -16.3, -14.4, -12.1, -9.6, -6.9, -4.1, -1.8, 0.5, 2.2, 3.8, 5.1, 5.7, 6.4, 6.6, 6.3, 5.9, 5.4, 4.7, 3.8, 3.2, 2.4, 1.4, 0.7, 0.0, -0.7], duc: [0.38, 0.9, 1], nhoe: [46, 11.7, 7.4, 3.9, 1.3, 0] },
+  // từ nhỏ cuối không rơi: hiện tại chỗ thấp nhất rồi nổi lên cùng hàng
+  cuoi: { x: [1.5, 1.3, 0.4, -1.1, -3.0, -4.7, -5.9, -6.6, -6.7, -6.4, -6.0, -5.3, -4.5, -3.8, -3.0, -2.4, -2.0, -1.4, -0.8, -0.2, 0.6, 1.3, 2.0, 2.5, 3.0, 3.4, 3.7, 3.8, 3.8, 3.7, 3.5, 3.1, 2.8, 2.3, 1.8, 1.4, 0.9, 0.5, 0.0, -0.4], y: [65.9, 71.5, 68.4, 58.7, 46.7, 34.4, 21.4, 8.9, 0.3, -7.8, -14.2, -18.5, -21.1, -22.6, -21.9, -21.0, -18.8, -16.2, -13.4, -10.3, -7.2, -4.6, -1.9, 0.1, 2.0, 3.4, 4.3, 4.8, 4.7, 5.1, 4.9, 4.5, 4.1, 3.9, 2.6, 1.7, 1.3, 0.7, -0.1, -0.6], duc: [0.6, 0.88, 1], nhoe: [1.7, 0.8, 0] },
+  to: { x: [-23.4, -1.1, 5.2, 7.0, 6.2, 4.7, 2.8, 0.9, -0.4, -1.2, -1.8, -1.9, -1.7, -1.4, -1.1, -0.8, -0.5, -0.3, -0.1, 0.0, 0.2, 0.4, 0.6, 0.9, 1.1, 1.3, 1.5, 1.7, 1.8, 1.9, 1.8, 1.7, 1.6, 1.4, 1.2, 0.9, 0.8, 0.6, 0.4, 0.2, 0.1, 0.0, -0.2], y: [-420.4, -98.6, 31.5, 95.8, 120.7, 125.4, 118.2, 104.2, 86.5, 67.4, 48.7, 31.2, 15.9, 3.2, -6.7, -13.9, -18.5, -21.1, -21.5, -20.4, -18.3, -15.5, -12.4, -9.1, -5.9, -2.9, -0.2, 2.1, 3.7, 4.7, 5.5, 5.8, 5.8, 5.6, 5.3, 4.5, 3.9, 2.9, 2.3, 1.4, 0.7, -0.1, -0.6], duc: [0.55, 0.95, 1], nhoe: [40, 15, 9, 2.2, 0.9, 0] },
+};
+/** Trong bảng thì nội suy, hết bảng giữ số cuối. */
+const tra = (b: readonly number[], k: number) => { const i = Math.min(b.length - 1, Math.max(0, Math.floor(k))); const sau = b[Math.min(b.length - 1, i + 1)]; return b[i] + (sau - b[i]) * Math.min(1, Math.max(0, k - i)); };
+const veYen = (b: readonly number[], k: number) => (k <= b.length - 1 ? tra(b, k) : b[b.length - 1] * Math.max(0, 1 - (k - b.length + 1) / 6));
+const vao094 = (d: Duong): Vao => ({ D: 0, r: 0.5, mo: 3, huong: "xuong", nhoe: 0, tuDo: (k) => ({ x: veYen(d.x, k), y: veYen(d.y, k), duc: tra(d.duc, k), nhoeY: tra(d.nhoe, k) }) });
+const VAO_094 = { dau: vao094(DUONG_094.dau), giua: vao094(DUONG_094.giua), cuoi: vao094(DUONG_094.cuoi), to: vao094(DUONG_094.to) };
+/** Hết bảng (2 giây) thì lắc tiếp, tắt dần. */
+const chaoChung = (k: number) => ({ xoay: k < GOC_094.length - 1 ? tra(GOC_094, k) : 1.75 * Math.exp(-(k - 34) / 67) * Math.cos((2 * Math.PI * (k - 34)) / 35), x: tra(X_094, k) });
+
+/** 094: từ đầu sát mép trái, từ cuối sát mép phải của từ to; khoảng trắng dãn ra cho vừa. Ba từ thì từ giữa nằm giữa bề dài từ to (đo gốc: giữa trung điểm hai từ biên và tâm từ to). */
+const MEP_094 = 5;
+const raiTrong = (tu: Nhom[], rong: number): Nhom => {
+  if (tu.length !== 3) return raiDeu(tu, rong, MEP_094);
+  const [a, b, c] = tu.map(beNgangNhom); const trong = rong - 2 * MEP_094;
+  const giua = (a + trong - c) / 4 + trong / 4 - b / 2;
+  const k1 = Math.max(30, Math.min(trong - a - b - c - 30, giua - a));
+  return ngang([ngang([tu[0], tu[1]], k1), tu[2]], trong - a - b - c - k1);
+};
 
 export const KIEU_KHOI: Record<string, KieuMo> = {
   "side-whip-stair-stack": {
@@ -72,14 +97,15 @@ export const KIEU_KHOI: Record<string, KieuMo> = {
       let j = 0;
       cau.forEach((d) => { if (laTo(d)) j++; else cap[Math.min(j, cap.length - 1)].nho.push(...d); });
       return doc(cap.flatMap(({ nho, to }): HangXep[] => {
-        const tuNho = nho.flatMap((c) => cungDong(c.s, "grotThuong", 106, ROI_THANG.nho, { lop: 5 }));
+        const cacTu = nho.flatMap((c) => tuTrong(c.s));
+        const tuNho = cacTu.map((x, i) => chu(x, "grotThuong", 106, VAO_094[i === 0 ? "dau" : i === cacTu.length - 1 ? "cuoi" : "giua"], { lop: 5 }));
         const canRong = tuNho.reduce((t, n) => t + beNgangNhom(n), 0) + Math.max(0, tuNho.length - 1) * 58 + 12;
-        const { n, co } = noRong((x) => chu(loi(to), "grotDam", x, ROI_THANG.to), canRong, 178, 300);
-        const duoi: HangXep = { n, khe: 12, de: 0.03 * co, buoc: 0.5 * co };
-        return tuNho.length ? [{ n: raiDeu(tuNho, beNgangNhom(n), 6), khe: 10, lui: tuNho.length === 1 ? (beNgangNhom(n) - beNgangNhom(tuNho[0])) / 2 : 6 }, duoi] : [duoi];
+        const { n, co } = noRong((x) => chu(loi(to), "grotDam", x, VAO_094.to), canRong, 178, 300);
+        const duoi: HangXep = { n, khe: 12, de: 0.03 * co, buoc: 0.5 * co, cacLui: [] }; // cấm dời ngang: dòng nhỏ phải nằm gọn trong bề dài từ to (anh Long 29/12)
+        return tuNho.length ? [{ n: raiTrong(tuNho, beNgangNhom(n)), khe: 10, lui: tuNho.length === 1 ? (beNgangNhom(n) - beNgangNhom(tuNho[0])) / 2 : MEP_094 }, duoi] : [duoi];
       }));
     },
-    nhip: (_i, m, j) => Math.floor(m.hang / 2) * 14 + (m.hang % 2 ? 6 : j < 2 ? j * 2 : j * 2 + 4), khoi: chaoChung, ra: "cat", raLech: (i, n) => (i === n - 1 ? 1 : 0), bong: [0, 3, 5, 0.25],
+    nhip: (_i, m, j) => Math.floor(m.hang / 2) * 14 + (m.hang % 2 ? 5 : m.vao === VAO_094.cuoi ? 7 : j), khoi: chaoChung, ra: "cat", raLech: (i, n) => (i === n - 1 ? 1 : 0), bong: [0, 3, 5, 0.25],
   },
   "glow-rays-keyword": {
     gian: { grotDam: -0.07, grotThuong: -0.06 }, // đo gốc 26/12: work/2026-12-24-chu-melissaorta/ma-89/gian-chu.tsv

@@ -25,8 +25,13 @@ const YEN = vaoRieng(() => ({}));
 
 // ───────── 1. map-pin-glass-callout (098 «Parkway Plaza») ─────────
 const chuGhim: KieuMo = { nguon: "098 «Parkway Plaza»", dung: (cau) => doc(cau.map((d): HangXep => ({ n: chu(loi(d), GHIM6, 58, YEN), khe: 14 }))), nhip: () => 0, ra: "cat", raLech: () => 0, bong: [0, 0, 0, 0] };
-/** px còn cách chỗ nghỉ khi máy đang lia chậm lại, đo từng khung từ +133 ms */
-const LIA = noiBang([[0, 275], [1, 228], [2, 194], [3, 155], [4, 134], [5, 121], [6, 113], [7, 103], [8, 96], [11, 72], [14, 60], [20, 39], [31, 0]]);
+/** px còn cách chỗ nghỉ khi máy đang lia chậm lại, đo lại 29/12 ở đủ 30 hình/giây (khung 0 = lúc bảng vừa hé) */
+const LIA = noiBang([[0, 232], [1, 207], [2, 184], [3, 164], [4, 148], [5, 132], [6, 119], [7, 109], [8, 99], [9, 90], [10, 82], [11, 74], [12, 67], [13, 61], [14, 56], [16, 48], [18, 40], [21, 32], [26, 19], [32, 9], [40, 2], [48, 0]]);
+/** viền, que, chấm, nền hiện đều cả bảng (không hé từ giữa); lúc ra tắt đều trong 7 khung, sau chữ 7 khung */
+const HIEN_BANG = [0.12, 0.28, 0.47, 0.7, 0.86, 0.91, 0.97, 1]; const TAT_BANG = [1, 0.82, 0.62, 0.4, 0.17, 0.07, 0.02, 0];
+/** chữ hiện từ giữa ra hai đầu: mỗi chỗ mờ dần theo cùng một đường, hai đầu trễ hơn giữa 4,7 khung; ra thì hai đầu tắt trước 4,5 khung */
+const HIEN_CHU = [0, 0.12, 0.24, 0.37, 0.5, 0.63, 0.73, 0.83, 0.88, 0.93, 0.97, 1]; const TAT_CHU = [1, 0.97, 0.92, 0.74, 0.53, 0.34, 0.15, 0];
+const tra0 = (k: number) => tra(LIA, k) + 26 * Math.max(0, -k);
 const VIEN = "#F6DF5A";
 export type GhimKinhProps = {
   chu: string; /** điểm đất bị cắm: một điểm hoặc hàm theo khung 30 hình/giây tính từ bd (bám máy) */ dich: Diem | ((k: number) => Diem); /** co theo máy lùi, quanh chấm: số hoặc hàm theo khung */ tiLe?: number | ((k: number) => number);
@@ -36,22 +41,24 @@ export const GhimKinh: React.FC<GhimKinhProps> = ({ chu: s, dich, tiLe = 1, lia 
   const k = useK(bd); const { fps } = useVideoConfig(); const san = useFontSan(); const id = "tb" + useId().replace(/[^a-zA-Z0-9]/g, "");
   const wChu = useMemo(() => (san ? doChu(s, GHIM6, 58).rong : 0), [san, s]);
   const g = kt === undefined ? -1 : k - ((kt - bd) * 30) / fps;
-  if (!san || k < 0 || g >= 10) return null;
+  if (!san || k < 0 || g >= 14.7) return null;
   const [dx, dy] = typeof dich === "function" ? dich(k) : dich; const t = typeof tiLe === "function" ? tiLe(k) : tiLe;
-  const W = Math.max(420, wChu + 216); const H = 222; const x = dx + tra(LIA, k) * lia; const nh = lia ? 13 * kep(1 - k / 10) : 0;
-  // hé từ giữa ra hai đầu trong 10 khung; lúc ra chữ khép trước, khung theo sau 3 khung, nền tan cuối
-  const mat = (mo: number, dong: number): React.CSSProperties => { const u = g >= dong ? 1 - kep((g - dong + 1) / 5) : mo; if (u >= 1) return {}; const a = 50 * (1 - u) - 14 * u; const v = `linear-gradient(90deg,transparent ${a.toFixed(1)}%,#000 ${(a + 26).toFixed(1)}%,#000 ${(74 - a).toFixed(1)}%,transparent ${(100 - a).toFixed(1)}%)`; return u <= 0.01 ? { opacity: 0 } : { maskImage: v, WebkitMaskImage: v }; };
-  const u = kep((k + 1) / 10); const loc = nh > 0.4 ? `url(#${id})` : undefined; const dayGhim: React.CSSProperties = { position: "absolute", left: -W / 2 + lech, top: -que - H, width: W, height: H, borderRadius: 32, boxSizing: "border-box" };
-  const dam = g >= 3 ? 1 - kep((g - 2) / 5) : u;
+  const W = Math.max(420, wChu + 216); const H = 222; const ngang = (q: number) => (typeof dich === "function" ? dich(q)[0] : dx) + tra0(q) * lia; const x = ngang(k);
+  const nhx = Math.min(14, 0.43 * Math.abs(ngang(k + 0.5) - ngang(k - 0.5))); const nh = nhx < 0.9 ? 0 : nhx / t; // nhoè theo đúng tốc độ đang trôi
+  const dam = tra(HIEN_BANG, k) * tra(TAT_BANG, g - 7); const damNen = tra(HIEN_BANG, k) * tra(TAT_BANG, g - 7.7);
+  const damQue = tra(HIEN_BANG, k) ** 0.6 * tra(TAT_BANG, g - 7); // que mảnh, nhoè ngang làm nhạt nên bù lại
+  const loc = nh > 0 ? `url(#${id})` : undefined; const dayGhim: React.CSSProperties = { position: "absolute", left: -W / 2 + lech, top: -que - H, width: W, height: H, borderRadius: 32, boxSizing: "border-box" };
+  const nua = (wChu / 2 / W) * 100; const vach = Array.from({ length: 13 }, (_, i) => { const u = (i - 6) / 6; const a = tra(HIEN_CHU, k + 2.1 - 4.7 * Math.abs(u)) * tra(TAT_CHU, g - 4.5 * (1 - Math.abs(u))); return `rgba(0,0,0,${a.toFixed(3)}) ${(49 + u * nua).toFixed(2)}%`; });
+  const rem = `linear-gradient(90deg,${vach.join(",")})`; const matChu: React.CSSProperties = k >= 15 && g <= 0 ? {} : { maskImage: rem, WebkitMaskImage: rem };
   return (
     <div style={{ position: "absolute", left: x, top: dy, width: 0, height: 0, transform: t === 1 ? undefined : `scale(${t.toFixed(4)})` }}>
       <svg width="0" height="0" style={{ position: "absolute" }}><filter id={id} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={`${nh.toFixed(2)} 0`} /></filter></svg>
       <div style={{ position: "absolute", left: -30, top: -que * 0.6, width: 60, height: que * 0.62, background: "rgba(150,96,40,.42)", filter: "blur(20px)", opacity: dam }} />
-      <div style={{ ...dayGhim, background: "rgba(62,82,87,.6)", backdropFilter: "blur(7px)", WebkitBackdropFilter: "blur(7px)", ...mat(u, 5) }} />
-      <div style={{ ...dayGhim, border: `5px solid ${VIEN}`, filter: loc, ...mat(u, 3) }} />
-      <div style={{ position: "absolute", left: -2.5, top: -que, width: 5, height: que, background: VIEN, opacity: dam, filter: loc }} />
+      <div style={{ ...dayGhim, background: "rgba(62,82,87,.6)", backdropFilter: "blur(7px)", WebkitBackdropFilter: "blur(7px)", opacity: damNen }} />
+      <div style={{ ...dayGhim, border: `5px solid ${VIEN}`, filter: loc, opacity: dam }} />
+      <div style={{ position: "absolute", left: -2.5, top: -que, width: 5, height: que, background: VIEN, opacity: damQue, filter: loc }} />
       <div style={{ position: "absolute", left: -11, top: -11, width: 22, height: 22, borderRadius: 11, background: VIEN, opacity: dam, filter: loc }} />
-      <div style={{ ...dayGhim, filter: loc, ...mat(kep((k - 1) / 10), 0) }}><ChuMo kieu="map-pin-glass-callout" cau={s} hop={{ x: (W - wChu) / 2 - 5, y: -5, rong: wChu, cao: H - 12, can: "giua", dung: "giua" }} bd={bd} /></div>
+      <div style={{ ...dayGhim, filter: loc, opacity: tra(TAT_BANG, g - 7), ...matChu }}><ChuMo kieu="map-pin-glass-callout" cau={s} hop={{ x: (W - wChu) / 2 - 5, y: -5, rong: wChu, cao: H - 12, can: "giua", dung: "giua" }} bd={bd} /></div>
     </div>
   );
 };

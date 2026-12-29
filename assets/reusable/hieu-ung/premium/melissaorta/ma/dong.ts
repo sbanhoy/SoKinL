@@ -42,6 +42,10 @@ export const lacTroi = (k: number, bien: number): number => (k < 0 ? 0 : bien * 
 export const lacTroiTu = (k: number, cuoi: boolean): number => lacTroi(k, cuoi ? 1.9 : 2.9);
 
 const TAT_LAC: Lac = { goc: 4.2, tat: 20, chuKy: 28, x: 9, tre: 5 };
+/** Nội suy trong bảng, hết bảng giữ số cuối. */
+const oBang = (b: readonly number[], k: number) => { const i = Math.min(b.length - 1, Math.max(0, Math.floor(k))); const sau = b[Math.min(b.length - 1, i + 1)]; return b[i] + (sau - b[i]) * Math.min(1, Math.max(0, k - i)); };
+const CUON_Y = [52, 42.4, 35.3, 29.9, 25.4, 21.5, 18.1, 15.2, 12.9, 10.8, 8.9, 7.2, 5.8, 4.6, 3.6, 2.65, 1.9, 1.3, 0.85, 0.42, 0.2, 0];
+const CUON_RO = [0.16, 0.36, 0.46, 0.55, 0.62, 0.67, 0.72, 0.77, 0.81, 0.84, 0.87, 0.89, 0.91, 0.93, 0.94, 0.955, 0.965, 0.975, 0.98, 0.99, 1];
 export const VAO = {
   mo: { D: 230, r: 0.88, mo: 10, huong: "len", nhoe: 0.4 }, // từ mở, êm (001)
   thuong: { D: 185, r: 0.8, mo: 6, huong: "len", nhoe: 0.25 },
@@ -49,7 +53,7 @@ export const VAO = {
   gat: { D: 180, r: 0.68, mo: 8, huong: "len", nhoe: 0.22 }, // 127
   sauDau: { D: 150, r: 0.73, mo: 3, huong: "len", nhoe: 0.28 }, // 006
   gach: { D: 198, r: 0.83, mo: 10, huong: "len", nhoe: 0.42 }, // 050
-  cuon: { D: 50, r: 0.85, mo: 13, huong: "len", nhoe: 0 }, // 103
+  cuon: { D: 52, r: 0.84, mo: 13, huong: "len", nhoe: 0, tuDo: (k: number) => ({ y: oBang(CUON_Y, k), duc: oBang(CUON_RO, k) }) }, // 103, đo từng khung 29/12: mọi từ, mọi ký tự đi chung một đường; rõ một nửa sau 3 khung, rõ hẳn sau 20
   quet: { D: 340, r: 0.75, mo: 4, huong: "phai", nhoe: 0.3 }, // 010, phanh êm
   quetLac: { D: 150, r: 0.75, mo: 2, huong: "phai", nhoe: 0.3, bang: noiBang([[0, 150], [1, 71], [2, 19], [3, -14], [4, -40], [5, -59], [6, -74], [8, -92], [10, -99], [13, -94], [16, -76], [19, -51], [22, -23], [25, 2], [28, 22], [31, 35], [37, 42], [43, 31], [49, 15], [55, 4], [62, 0]]) }, // 008
   roiTo: { D: 305, r: 0.5, mo: 4, huong: "xuong", nhoe: 0.12, lac: TAT_LAC, bang: [305, 72, -44, -92, -120, -126, -118, -104, -86, -67, -48, -31, -15, -3, 8, 15, 19, 21, 22, 20, 14, 7, 1, -3, -5, 0] }, // 094 từ to
@@ -88,9 +92,9 @@ const HET_BAY = 22.8; // khung
 const PHONG = [1, 1.006, 1.011, 1.022, 1.035, 1.05, 1.075, 1.1];
 
 /** Chớp tắt tính theo khung THẬT của video: mỗi lần tắt dài 1 khung 30 hình/giây, giữa hai lần luôn có khung sáng. */
-export const dangTat = (k: number, chop: readonly number[], fps: number): boolean => {
+export const dangTat = (k: number, chop: readonly number[], fps: number, /** số khung 30 hình/giây mỗi lần tắt */ tat = 1): boolean => {
   const n = Math.round((k * fps) / 30 + 1e-6); // cộng chút xíu: 25 fps có k rơi đúng .5
-  const dai = Math.max(1, Math.round(fps / 30));
+  const dai = Math.max(1, Math.round((tat * fps) / 30));
   let het = -2;
   return chop.some((c) => {
     const dau = Math.max(Math.round((c * fps) / 30), het + 2);

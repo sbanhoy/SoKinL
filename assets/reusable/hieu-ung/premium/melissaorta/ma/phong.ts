@@ -14,6 +14,7 @@ const TEP: Array<[string, string, FontFaceDescriptors]> = [
   ["MoNewsreader", "Newsreader-Medium36.ttf", { weight: "500" }], ["MoStix", "STIXTwoText-Italic-VF.ttf", { weight: "400 700", style: "italic" }], ["MoLuxurious", "LuxuriousScript-Regular.ttf", {}],
   ["MoAllura", "Allura-Regular.ttf", {}], ["MoGreatVibes", "GreatVibes-Regular.ttf", {}],
   ["MoDynaPuff", "DynaPuffVN-Medium.ttf", { weight: "500" }], ["MoInterXien", "InterXienVN-750.ttf", { weight: "750", style: "italic" }], ["MoCastoro", "CastoroVN-Italic.ttf", { weight: "400", style: "italic" }], // 092, đúng font gốc, đã thêm dấu Việt
+  ["MoSoNguc", "SoNguc-900.ttf", { weight: "900" }], // 011: chỉ có chữ số, vẽ theo khung gốc (assets/reusable/fonts/so-nguc-melissa)
   ["MoBaloo", "Baloo2-ExtraBold.ttf", { weight: "800" }], ["MoOswald", "Oswald-VF.ttf", { weight: "200 700" }], ["MoBodoni", "LibreBodoni-Italic-VF.ttf", { weight: "400 700", style: "italic" }],
 ];
 

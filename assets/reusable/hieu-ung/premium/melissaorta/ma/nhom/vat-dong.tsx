@@ -4,7 +4,7 @@ import React, { useId, useLayoutEffect, useMemo, useState } from "react";
 import { continueRender, delayRender, interpolateColors, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { ChuMo, type HopChu, VeLop, xepKhoi } from "../ChuMo";
 import { type TrangThai, type Vao, VAO } from "../dong";
-import { co_, loi, noRong, tachKyTu } from "../do-nghe";
+import { DAO, co_, loi, noRong, tachKyTu } from "../do-nghe";
 import { type Cum, tuTrong } from "../khoa";
 import { type KieuMo, themKieu } from "../kieu";
 import { type BonGoc, type Diem, gocLuc, maTran } from "../mat";
@@ -31,6 +31,10 @@ const dongChot = (cau: Cum[][]) => cau.reduce((a, d, i) => (co_(d, "khoa") ? i :
 const useK = (bd: number) => { const { fps } = useVideoConfig(); return ((useCurrentFrame() - bd) * 30) / fps; };
 const sangK = (f: number | undefined, bd: number, fps: number) => (f === undefined ? Infinity : ((f - bd) * 30) / fps);
 type VeChuProps = { ms: ReadonlyArray<{ m: Mieng; s: TrangThai | null }>; x: number; y: number; bong: Bong | null; mat?: string };
+/** Chữ đảo màu không bóng, rực như gốc: đảo rồi nhân sáng. */
+const VeDao: React.FC<Omit<VeChuProps, "bong">> = ({ ms, x, y }) => (
+  <>{(["chu", "nhan"] as const).map((lop) => ms.map(({ m, s }, i) => (s && s.duc > 0.003 ? <VeLop key={lop + i} m={m} s={s} bong={null} lop={lop} x={x + m.x} y={y + m.y} cuonY={0} duc={1} tam={[0, 0]} /> : null)))}</>
+);
 /** Vẽ hết bóng rồi mới vẽ chữ: chữ tách từng ký tự mà không bị bóng ký tự sau làm bẩn ký tự trước. */
 const VeChu: React.FC<VeChuProps> = ({ ms, x, y, bong, mat }) => (
   <>{(bong ? (["bong", "chu"] as const) : (["chu"] as const)).map((lop) => ms.map(({ m, s }, i) => (s && s.duc > 0.003 ? <VeLop key={lop + i} m={m} s={s} bong={bong} lop={lop} x={x + m.x} y={y + m.y} cuonY={0} duc={1} tam={[0, 0]} mat={mat} /> : null)))}</>
@@ -42,11 +46,30 @@ const CAP_DOI: CoCap = { vaiTren: "grotNghieng", coTren: 128, tonTren: "#EDEDEF"
 const CAP_TAY: CoCap = { vaiTren: V.tay, coTren: 70, tonTren: "#FFFFFF", coDuoi: 75, tonDuoi: "#F7FA1E", buoc: 0.45 };
 const SONG: Vao = { ...VAO.hien, tuDo: (k) => ({ y: 54 * Math.pow(0.865, k), duc: kep(0.14 + (0.86 * k) / 13), nhoeY: Math.max(0, 5 - 2 * k) }) };
 const LEN_TU: Vao = { ...VAO.hien, tuDo: (k) => ({ y: 50 * Math.pow(0.84, k), duc: kep(0.2 + 0.085 * k), nhoeY: Math.max(0, 6 - 2 * k) }) };
+// Bộ 66, đo trên gốc từng khung 29/12/2026: chữ trắng (từng từ) và chữ vàng (từng ký tự) đi chung một đường lên; trên cỡ chữ vàng 140 px.
+const SONG_Y = [50.75, 41.5, 34.25, 28.75, 24.25, 20.25, 17.25, 14.25, 12, 10, 8, 6.25, 5, 4, 2.75, 2, 1.25, 0.75, 0.25, 0];
+const SONG_RO = [0.19, 0.37, 0.5, 0.58, 0.64, 0.7, 0.76, 0.8, 0.85, 0.88, 0.91, 0.93, 0.95, 0.96, 0.98, 0.99, 1];
+const SONG_NHOE = [2.9, 2.4, 1.8, 1.4, 1.2, 1, 0.8, 0.6, 0.4, 0];
+const TRE_CHU = 0.7; // khung mỗi ký tự, tính cả dấu cách
+const songTre = (tre: number): Vao => ({ ...VAO.hien, tuDo: (k) => (k < tre ? { duc: 0 } : { y: theoBang(SONG_Y, k - tre), duc: theoBang(SONG_RO, k - tre), nhoeY: theoBang(SONG_NHOE, k - tre) }) });
+const SONG_TU = songTre(0);
+/** Dòng cũ nhấc rất nhẹ ba khung rồi mới vọt lên, mờ dần theo quãng vọt. */
+const RA_Y = [0, 1, 2, 4, 8, 15, 24, 38, 55]; const RA_RO = [1, 1, 1, 0.97, 0.77, 0.5, 0.24, 0.1, 0]; const RA_NHOE = [0, 0.3, 0.3, 0.6, 1.2, 2, 2.6, 4, 5];
+const RA_SOM = 2.7; // khung: dòng cũ bắt đầu nhấc trước khi dòng mới hiện
+// Câu chốt của bộ 66 («All without / Disrupting», «The main / Home»), đo 29/12/2026.
+const CHOT_Y = [0, 0.8, 3.3, 8.3, 16.3, 29, 50, 70, 92]; const CHOT_RO = [1, 1, 1, 0.97, 0.93, 0.72, 0.45, 0.2, 0]; const CHOT_NHOE = [0, 0.3, 0.7, 1.4, 2.3, 3.6, 5, 6, 6];
+const TAN = 11; // khung: cụm cuối mờ dần tại chỗ
 const laVang = (cau: Cum[][], i: number) => (cau.some((d) => co_(d, "mem")) ? co_(cau[i], "mem") : cau.length > 1 && i === cau.length - 1);
+/** Như tachKyTu, mỗi ký tự một độ trễ theo chỗ đứng trong câu (dấu cách cũng tính). */
+const tachSong = (s: string, vai: TenVai, co: number, vao: (j: number) => Vao, them: Partial<Mieng>): Nhom => {
+  const n = tachKyTu(s, vai, co, VAO.hien, them);
+  let j = -1;
+  return { ...n, mieng: n.mieng.map((m) => { j += m.soTu && j >= 0 ? 2 : 1; return { ...m, vao: vao(j) }; }) };
+};
 const dungCap = (c: CoCap, tachVang: boolean) => (cau: Cum[][]): Nhom => {
   const hang = cau.map((d, i) => laVang(cau, i)
-    ? tachVang ? tachKyTu(loi(d), "castoro", c.coDuoi, SONG, { ton: { mau: c.tonDuoi }, lop: 5 }) : chu(loi(d), "castoro", c.coDuoi, SONG, { ton: { mau: c.tonDuoi }, lop: 5 })
-    : ngang(tuTrong(loi(d)).map((t) => chu(t, c.vaiTren, c.coTren, LEN_TU, { ton: { mau: c.tonTren } })), 0.17 * c.coTren));
+    ? tachVang ? tachSong(loi(d), "castoro", c.coDuoi, (j) => songTre(j * TRE_CHU), { ton: { mau: c.tonDuoi }, lop: 5 }) : chu(loi(d), "castoro", c.coDuoi, SONG, { ton: { mau: c.tonDuoi }, lop: 5 })
+    : ngang(tuTrong(loi(d)).map((t) => chu(t, c.vaiTren, c.coTren, tachVang ? SONG_TU : LEN_TU, { ton: { mau: c.tonTren } })), 0.17 * c.coTren));
   const rong = Math.max(...hang.map(beNgangNhom));
   return doc(hang.map((n, i): HangXep => {
     const giua = (rong - beNgangNhom(n)) / 2;
@@ -109,7 +132,7 @@ export const KIEU: Record<string, KieuMo> = {
   // Một lựa chọn thì gọi ChuMo được; đổi lựa chọn thì dùng <DoiDong>.
   "fixed-line-swap-letter-wave": {
     nguon: "032 «Potential for / A studio»",
-    dung: dungCap(CAP_DOI, true), nhip: (_i, m, j) => (m.lop === 5 ? 10 + j : j * 3), ra: (g) => (g >= 5 ? null : { y: -10 * g, duc: theoBang([1, 0.8, 0.5, 0.2, 0.07, 0], g), nhoeY: 3 * g }), raLech: () => 0, bong: [0, 4, 8, 0.35],
+    dung: dungCap(CAP_DOI, true), nhip: (_i, m, j) => (m.lop === 5 ? 10 : j * 3), ra: (g) => (g >= 8 ? null : { y: -theoBang(RA_Y, g), duc: theoBang(RA_RO, g), nhoeY: theoBang(RA_NHOE, g) }), raLech: () => -RA_SOM, bong: [0, 4, 8, 0.35],
   },
   // Bố cục cho <KhoetSang>.
   "cutout-dim-ground-type": {
@@ -208,34 +231,65 @@ const xepCap = (c: CoCap, tach: boolean, tren: string, duoi: string[], rong: num
   const dat = (ms: Mieng[], y: number) => ms.map((m) => ({ ...m, co: m.co * k, x: m.x * k, y: (y - dinh) * k }));
   return { tren: dat(cap[0].t, 0), duoi: cap.map((x) => dat(x.u, buoc)), k, rong: rongNhat * k, cao: (day - dinh) * k, chan: (buoc - dinh) * k };
 };
-/** Dòng cũ bay lên 50 px, mờ và nhoè dọc trong 5 khung. */
-const bayLen = (s: TrangThai, g: number, co: number): TrangThai | null => (g < 0 ? s : g >= 5 ? null : { ...s, y: s.y - 50 * co * Math.pow(g / 5, 1.2), duc: s.duc * theoBang([1, 0.8, 0.5, 0.2, 0.07, 0], g), nhoeY: Math.max(s.nhoeY, 3.2 * g) });
-const vaoLuc = (m: Mieng, kr: number): TrangThai | null => (kr < 0 ? null : { ...YEN, ...m.vao.tuDo?.(kr) });
-export type DoiDongProps = { tren: string; /** các lựa chọn, đổi lần lượt */ duoi: string[]; hop: HopChu; bd: number; /** khung hiện của từng lựa chọn, tính từ bd */ moc: number[]; kt?: number };
-export const DoiDong: React.FC<DoiDongProps> = ({ tren, duoi, hop, bd, moc, kt }) => {
+/** g: khung kể từ lúc dòng cũ bắt đầu nhấc. */
+const bayLen = (s: TrangThai, g: number, co: number): TrangThai | null => (g < 0 ? s : g >= 8 ? null : { ...s, y: s.y - co * theoBang(RA_Y, g), duc: s.duc * theoBang(RA_RO, g), nhoeY: Math.max(s.nhoeY, co * theoBang(RA_NHOE, g)) });
+const vaoLuc = (m: Mieng, kr: number, co = 1): TrangThai | null => { if (kr < 0) return null; const s = { ...YEN, ...m.vao.tuDo?.(kr) }; return { ...s, y: s.y * co, nhoeY: s.nhoeY * co }; };
+/** Một cụm chốt nối sau các lựa chọn. `dao`: dòng dưới đảo màu theo nền; `roi`: rơi từ trên xuống và đẩy cụm trước tụt xuống. */
+export type CumChot = { tren: string; duoi: string; moc: number; dao?: boolean; roi?: boolean };
+export type DoiDongProps = { tren: string; /** các lựa chọn, đổi lần lượt */ duoi: string[]; hop: HopChu; bd: number; /** khung hiện của từng lựa chọn, tính từ bd */ moc: number[]; kt?: number; /** câu chốt; có thì cụm cuối cùng mờ dần tại chỗ từ kt */ chot?: CumChot[] };
+export const DoiDong: React.FC<DoiDongProps> = ({ tren, duoi, hop, bd, moc, kt, chot }) => {
   const { fps } = useVideoConfig();
   const k = useK(bd);
   const san = useFontSan();
   if (moc.length !== duoi.length) throw new Error(`DoiDong: ${duoi.length} lựa chọn mà moc có ${moc.length} mốc`);
-  const khoa = duoi.join("|");
+  const khoa = duoi.join("|"); const khoaChot = (chot ?? []).map((c) => `${c.tren}|${c.duoi}`).join("\n");
   const { rong, cao } = hop;
-  const b = useMemo(() => (san ? xepCap(CAP_DOI, true, tren, khoa.split("|"), rong, cao, 1.35) : null), [san, tren, khoa, rong, cao]);
+  const b = useMemo(() => {
+    if (!san) return null;
+    const chinh = xepCap(CAP_DOI, true, tren, khoa.split("|"), rong, cao, 1.35);
+    // cụm chốt giữ cỡ và chân chữ của cụm chính; câu dài quá mới co lại
+    const sau = khoaChot ? khoaChot.split("\n").map((c) => { const [t, d] = c.split("|"); return xepCap(CAP_DOI, true, t, [d], rong, cao, chinh.k); }) : [];
+    return { ...chinh, sau };
+  }, [san, tren, khoa, khoaChot, rong, cao]);
   if (!b || k < 0) return null;
   const x = hop.x + (hop.can === "trai" ? b.rong / 2 : hop.can === "phai" ? rong - b.rong / 2 : rong / 2);
   const y = hop.y + (hop.dung === "duoi" ? cao - b.cao : hop.dung === "giua" ? (cao - b.cao) / 2 : 0);
   const het = sangK(kt, bd, fps);
   const bong = coBong([0, 4, 8, 0.35], Math.min(1, b.k));
-  const bat = moc.map((m) => (m * 30) / fps);
+  const bat = moc.map((m) => (m * 30) / fps); const batChot = (chot ?? []).map((c) => (c.moc * 30) / fps);
+  const hetChinh = Math.min(het, batChot[0] ?? Infinity); // lúc cả cụm chính nhường chỗ
   const cac = b.duoi.map((ms, i) => {
-    const ra = Math.min(het, i + 1 < bat.length ? bat[i + 1] + 1.5 : Infinity); // dòng mới vào trước dòng cũ 1-2 khung
-    return { cu: i + 1 < bat.length && k >= bat[i + 1], ms: ms.map((m, j) => { const s = k >= ra + 5 ? null : vaoLuc(m, k - bat[i] - j); return { m, s: s && bayLen(s, k - ra, b.k) }; }) };
+    const ra = Math.min(hetChinh, i + 1 < bat.length ? bat[i + 1] : Infinity) - RA_SOM;
+    return { cu: i + 1 < bat.length && k >= bat[i + 1], ms: ms.map((m, j) => { const s = k >= ra + 8 ? null : vaoLuc(m, k - bat[i], b.k); return { m, s: s && bayLen(s, k - ra, b.k) }; }) };
+  });
+  const cumChot = b.sau.map((c, i) => {
+    const { dao, roi } = chot![i]; const g = k - batChot[i]; const cuoi = i === b.sau.length - 1;
+    const chieu = !cuoi && chot![i + 1].roi ? 1 : -1; // cụm sau rơi xuống thì cụm này tụt xuống theo
+    const ra = cuoi ? k - het : k - batChot[i + 1] + 3;
+    const luc = (m: Mieng, tre: number): TrangThai | null => {
+      const s = vaoLuc(m, g - tre, c.k);
+      if (!s || (ra >= (cuoi ? TAN : 8))) return null;
+      const v = { ...s, y: roi ? -s.y : s.y };
+      if (ra <= 0) return v;
+      return cuoi ? { ...v, duc: v.duc * (1 - ra / TAN) } : { ...v, y: v.y + chieu * c.k * theoBang(CHOT_Y, ra), duc: v.duc * theoBang(CHOT_RO, ra), nhoeY: Math.max(v.nhoeY, c.k * theoBang(CHOT_NHOE, ra)) };
+    };
+    const duoiMs = c.duoi[0].map((m) => ({ m: dao ? { ...m, ton: DAO, ruc: { nhan: 1.6 } } : m, s: luc(m, 3) }));
+    const yChot = y + b.chan - c.chan; // cùng chân dòng dưới với cụm chính
+    const nang = Math.max(0, (b.chan - b.tren[0].y) - (c.chan - c.tren[0].y)); // và cùng khoảng dòng, không sát hơn
+    return g < 0 ? null : (
+      <React.Fragment key={`chot${i}`}>
+        <VeChu ms={c.tren.map((m, j) => ({ m, s: luc(m, j * 3) }))} x={x} y={yChot - nang} bong={bong} />
+        {dao ? <VeDao ms={duoiMs} x={x} y={yChot} /> : <VeChu ms={duoiMs} x={x} y={yChot} bong={bong} />}
+      </React.Fragment>
+    );
   });
   return (
     <>
       {/* dòng cũ chui sau dòng trên */}
-      {cac.map((c, i) => (c.cu ? <VeChu key={`cu${i}`} ms={c.ms} x={x} y={y} bong={null} /> : null))}
-      <VeChu ms={b.tren.map((m, j) => { const s = vaoLuc(m, k - j * 3); return { m, s: s && bayLen(s, k - het, b.k) }; })} x={x} y={y} bong={bong} />
+      {cac.map((c, i) => (c.cu ? <VeChu key={`cu${i}`} ms={c.ms} x={x} y={y} bong={bong} /> : null))}
+      <VeChu ms={b.tren.map((m, j) => { const s = vaoLuc(m, k - j * 3, b.k); return { m, s: s && bayLen(s, k - hetChinh + RA_SOM, b.k) }; })} x={x} y={y} bong={bong} />
       {cac.map((c, i) => (c.cu ? null : <VeChu key={`moi${i}`} ms={c.ms} x={x} y={y} bong={bong} />))}
+      {cumChot}
     </>
   );
 };

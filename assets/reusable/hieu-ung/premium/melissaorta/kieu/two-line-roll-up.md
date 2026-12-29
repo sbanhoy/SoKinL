@@ -15,6 +15,16 @@ Ba dòng canh giữa. Dòng 1 Inter Tight 500 cỡ 80 giãn -0,02em trắng (130
 Còn lệch: Máy quay lia, không có khung sạch: nền là khung gốc cùng thời điểm đã xoá chữ bằng lấp màu, nên quanh chữ nền bị mờ; chỉ thử chữ. Chữ gốc có nhoè nhẹ do nén, bản nhại sắc hơn.
 Ảnh so: `work/2026-12-24-chu-melissaorta/thu/103-two-line-lock-roll-up.png`
 
+## Chuyển động đo lại 29/12/2026 (30 hình/giây, từng khung; thắng số ở trên khi khác nhau)
+
+- **Mọi từ, mọi ký tự vào chung một đường:** từ dưới lên 52, 42, 35, 30, 25, 21 px, về chỗ ở khung 21; độ rõ 0,16; 0,36; 0,46; 0,55; 0,62, rõ hẳn ở khung 20. Không nhoè. Bảng `CUON_Y`, `CUON_RO` trong `ma/dong.ts`.
+- **Dòng ba vào thì cả chồng cuộn lên 59,7 px** (1,17 lần bước dòng) trong 30 khung, nhanh nhất ở khung 9 và 10. Dòng một mờ từ khung 7 tới khung 16 kể từ lúc dòng ba vào.
+- **Ra:** phồng quanh tâm khối 1 tới 1,102 trong 10 khung, tăng dần, rồi cắt.
+- **Cụm hai «Listings / Uploaded»** (`track-in-swell-pair`): hiện ngay; chữ giữa từ bằng 0,8 cỡ, chữ ngoài rìa chỉ 0,56 và hở, lớn dần khép lại trong 11 khung (dòng trắng 17 khung). Dòng vàng dừng ở 0,88 tới khung 14 rồi phồng tiếp. Ra: bị đẩy lên 51 px và mờ còn 0,3 thì cắt, khung 9.
+- **Cụm ba «Not launched»** (`roll-up-coda`): vào khi cụm hai đang bị đẩy (khung thứ 3 lúc ra), từ sau trễ 3 khung, hết thì cắt.
+- Bám lại bằng cùng một thước trên đúng chữ gốc: lệch dọc trung bình 0,2 tới 0,5 px (chữ «h» 1,1 px vì lúc mới hiện quá mờ), cỡ dưới 0,01, độ rõ dưới 0,03.
+- Mẫu so với gốc: mục "17" trong `so-60.xem.tsx`; "17e" là đúng chữ gốc để đo.
+
 ## Công thức gốc (đọc mắt)
 
 Phần của mốc đã thử ở trên: bỏ, dùng bản đã thử. Phần của mốc khác: biến thể chưa thử, dựng một khung so với bản gốc trước khi dùng.

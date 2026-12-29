@@ -15,6 +15,17 @@ Font Inter Tight trắng. Dòng 1 ba từ 400 cỡ 106 giãn -0,03em (isn't -0,0
 Còn lệch: y, x, góc là bảng số đo từng khung nội suy (hàm lò xo/con lắc ghi trong công thức là khớp gần đúng, chưa dựng thử riêng). Hai khung đầu của numbers gốc đục và sáng hơn, có vệt nhiều nấc. Góc của 'the' suy theo các từ kia, không đo trực tiếp được. Nền dùng khung sạch 8,10 s và 9,87 s nên dáng người lệch nhẹ; chưa dựng cụm chữ cũ rơi ra cùng lúc.
 Ảnh so: `work/2026-12-24-chu-melissaorta/thu/094-spread-small-words-on-heavy-word.png`
 
+## Chuyển động đo lại 29/12/2026 (30 hình/giây, từng khung; thắng số ở trên khi khác nhau)
+
+- **Cả khối nghiêng CHUNG một góc** quanh tâm, như treo lắc: +4,1 độ lúc rơi, -2,2 ở khung 19, +1,7 ở khung 34, rồi lắc tiếp và tắt dần. Không từ nào có góc riêng.
+- **Từng từ rơi riêng:** từ đầu vào khung 0, từ giữa khung 1 (từ trên cao 328 px, vệt nhoè dài), từ to khung 5 (từ 420 px), vọt quá đích 100 tới 125 px rồi nổi lên, nhô quá 17 tới 21 px rồi mới yên. Từ nhỏ cuối KHÔNG rơi: hiện tại chỗ thấp nhất ở khung 7 rồi nổi lên cùng hàng.
+- Mỗi từ còn trôi ngang vài px theo đường riêng. Bảng số: `DUONG_094`, `GOC_094`, `X_094` trong `ma/kieu-khoi.ts`.
+- **Câu chốt sau đầu** («I / Remember / most»): `ChotNoiLen` trong `ma/nhom/bo-tro.tsx`, ba dòng nổi từ dưới lên, vọt quá 55 px rồi hạ; dòng cuối đang giữ thì phình 1,18 lần, mép trái đứng yên; ra mờ đều 5 khung. Đặt trước lớp người.
+- Ra: hàng nhỏ cắt trước, từ to cắt sau 1 khung.
+- **Dòng nhỏ nằm gọn trong bề dài từ to** (anh Long 29/12): từ đầu thẳng mép trái, từ cuối thẳng mép phải, khoảng trắng dãn cho vừa, từ giữa nằm giữa. Máy không được dời ngang để né dấu; vướng dấu thì hai dòng tự giãn ra theo chiều dọc, nên muốn khít như gốc phải chọn câu.
+- Chọn chữ: dòng nhỏ không có chân thò xuống (p, g, y, dấu nặng); từ to và dòng chốt cuối nên không có dấu trên («doanh thu», «xưa nay»), vì dòng đè nhẹ lên nhau thì dấu bị che.
+- Mẫu so với gốc: mục "19" trong `so-60.xem.tsx`.
+
 ## Công thức gốc (đọc mắt)
 
 Phần của mốc đã thử ở trên: bỏ, dùng bản đã thử. Phần của mốc khác: biến thể chưa thử, dựng một khung so với bản gốc trước khi dùng.

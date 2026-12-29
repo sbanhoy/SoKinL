@@ -14,12 +14,12 @@
 //     đậm nghiêng, lineup đậm) — Việt hoá dùng _..._ cho lối serif, *...* cho từ đảo màu.
 //   metal-number-lockup (007): số kim loại cao 420 px (#949494, dải sáng #FDFDFD ~50 px nghiêng ~6 độ, dải phụ #C0C0C0),
 //     hai dòng trắng Poppins 800 x-height 108/128, chân cách 121 px, dòng đầu ăn vào số ~95 px và đè lên trên; vào:
-//     số (-290,+230), chữ (+300,+230), còn ~0,68 mỗi khung, 15 khung, nhoè ~150 px; ra cắt cứng 1 khung.
+//     bay chéo ngược chiều nhau theo bảng BAY_SO, BAY_CHU (đo 28/12), nhoè dọc đường bay; cuối cảnh lùi 6% rồi cắt cứng.
 import React, { useId, useLayoutEffect, useMemo, useState } from "react";
 import { cancelRender, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import type { HopChu } from "../ChuMo";
 import { DAO } from "../do-nghe";
-import { type TrangThai, type Vao, trangThai } from "../dong";
+import { type Vao, trangThai } from "../dong";
 import { khoaHang, type Cum } from "../khoa";
 import { type KieuMo, themKieu } from "../kieu";
 import { type TenVai, VAI, type Vai, doChu, kheTu, useFontSan } from "../phong";
@@ -94,7 +94,8 @@ const Manh: React.FC<{ m: ManhData; dx?: number; dy?: number; duc?: number; blur
     display: "inline-block", whiteSpace: "pre", fontFamily: v.ho, fontWeight: v.net, fontStyle: v.nghieng ? "italic" : "normal",
     fontSize: m.co, lineHeight: 2, letterSpacing: `${v.gian}em`, wordSpacing: `${kheTu(m.s, v)}em`,
     color: m.color ?? "#fff", textShadow: m.textShadow,
-    ...(m.ruot ? { backgroundImage: m.ruot, backgroundSize: "cover", backgroundPosition: "center", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" } : null),
+    // hộp chữ hẹp hơn mực vì giãn chữ âm: nới phải 0,2 cỡ rồi kéo khít nền vào đúng khung mực, không thì chữ bị xén cạnh phải
+    ...(m.ruot ? { paddingRight: 0.2 * m.co, backgroundImage: m.ruot, backgroundRepeat: "no-repeat", backgroundSize: `${(d.phai - d.x0 + 4).toFixed(1)}px ${(d.tren + d.duoi + 4).toFixed(1)}px`, backgroundPosition: `${(d.x0 - 2).toFixed(1)}px ${(chan - d.tren - 2).toFixed(1)}px`, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" } : null),
     ...(m.bg ? { backgroundImage: `url(${m.bg.image})`, backgroundSize: "1080px 1920px", backgroundPosition: `${-m.x - dx}px ${-top - dy}px`, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", filter: m.bg.filter } : null),
     mixBlendMode: m.blend,
   };
@@ -461,7 +462,45 @@ export const KIEU: Record<string, KieuMo> = {
 themKieu(KIEU);
 
 // ───────── 4. metal-number-lockup (007 «2 / years / ago») ─────────
-const RUOT_KIM = "linear-gradient(96deg,#8c8c8c 0%,#949494 26%,#c0c0c0 35%,#fdfdfd 44%,#fdfdfd 57%,#d4d4d4 63%,#949494 74%,#8c8c8c 100%)";
+/** Ruột kim loại vẽ theo ảnh gốc 007: nền xám, một dải sáng hẹp uốn lượn từ đỉnh xuống chân, một dải phụ mờ bên phải. Khung 100 x 100 kéo khít mực chữ. */
+const RUOT_KIM = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none' width='356' height='486'><defs><filter id='m' x='-50%' y='-20%' width='200%' height='140%'><feGaussianBlur stdDeviation='1.5 1'/></filter><linearGradient id='n'><stop offset='0' stop-color='#8e8e8e'/><stop offset='.55' stop-color='#a2a2a2'/><stop offset='1' stop-color='#909090'/></linearGradient></defs><rect width='100' height='100' fill='url(#n)'/><path d='M66 -5 C67 15 68 28 65 40 S58 62 58 74 S52 92 50 105' fill='none' stroke='#c6c6c6' stroke-width='8' filter='url(#m)'/><path d='M40 -5 L59 -5 C59 8 58 14 54 24 C49 34 48 42 51 52 C52 62 48 70 46 80 L39 105 L24 105 L31 80 C34 70 39 64 38 52 C36 42 28 40 30 32 C33 22 39 14 40 -5 Z' fill='#fbfbfb' filter='url(#m)'/></svg>`)}")`;
+// 007 đo lại 28/12 trên video gốc 60 hình/giây, sai số dưới 1 px từ khung 3. Số thứ k = quãng còn cách chỗ yên (px gốc) ở khung k của nhịp 30.
+// Đường cong: phần lên dừng ở khung 12, phần ngang còn trượt tới khung 15-16.
+type DuongBay = { x: readonly number[]; y: readonly number[] };
+const BAY_SO: DuongBay = { x: [288, 173, 118, 78.8, 49.7, 34.1, 24.7, 17.6, 13.5, 9.1, 7.2, 5.1, 3.5, 2, 0.5, 0], y: [230, 140, 86, 58.5, 47, 34.4, 23.3, 16.3, 9.6, 6.5, 3.4, 1.8, 0.5, 0] };
+const BAY_CHU: DuongBay = { x: [330, 198, 135, 90, 56, 42.3, 28, 20.6, 15.3, 11.4, 8.3, 6.1, 4.2, 2.7, 1.5, 0.5, 0], y: [200, 120, 76, 56, 44.6, 29.9, 18.9, 12.8, 8.6, 5.5, 3.2, 1.6, 0.5, 0] };
+const KIM_RO = [0.35, 0.75, 1];
+/** Máy lùi trước khi cắt: còn g khung thì khối đã nhỏ đi bấy nhiêu phần trăm, nhanh dần. */
+const KIM_LUI = [[0, 6.1], [0.5, 5.5], [1.5, 4.5], [2.5, 3.66], [3.5, 2.9], [4.5, 2.3], [5.5, 1.97], [7.5, 1.4], [9.5, 0.9], [11, 0.6], [13, 0.4], [15, 0.15], [17, 0]] as const;
+/** Như `tra`, trước khung 0 thì kéo dài theo tốc độ đầu để khung đầu vẫn có vệt nhoè. */
+const traAm = (b: readonly number[], k: number) => (k < 0 ? b[0] + (b[0] - b[1]) * -k : tra(b, k));
+const traDoan = (b: ReadonlyArray<readonly [number, number]>, k: number) => {
+  if (k <= b[0][0]) return b[0][1];
+  const i = b.findIndex(([v]) => v >= k);
+  if (i < 0) return b[b.length - 1][1];
+  const [[k0, v0], [k1, v1]] = [b[i - 1], b[i]];
+  return v0 + ((v1 - v0) * (k - k0)) / (k1 - k0);
+};
+/** Nhoè theo đúng hướng bay (chéo cũng được): vệt dài bằng quãng đi trong một khung. BoNhoe chỉ nhoè được theo ngang và dọc, bay chéo thì ra đám mờ đứng yên. */
+const NhoeHuong: React.FC<{ vx: number; vy: number; children: React.ReactNode }> = ({ vx, vy, children }) => {
+  const { width: W, height: H } = useVideoConfig();
+  const id = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const dai = Math.hypot(vx, vy);
+  if (dai < 1) return <>{children}</>;
+  const goc = (Math.atan2(vy, vx) * 180) / Math.PI;
+  return (
+    <>
+      <svg width={0} height={0} style={{ position: "absolute" }}>
+        <filter id={`h${id}`} filterUnits="userSpaceOnUse" x={-W} y={-H} width={3 * W} height={3 * H} colorInterpolationFilters="sRGB">
+          <feGaussianBlur stdDeviation={`${(dai / Math.sqrt(12)).toFixed(2)} 0`} />
+        </filter>
+      </svg>
+      <div style={{ position: "absolute", inset: 0, transform: `rotate(${goc.toFixed(3)}deg)`, filter: `url(#h${id})` }}>
+        <div style={{ position: "absolute", inset: 0, transform: `rotate(${(-goc).toFixed(3)}deg)` }}>{children}</div>
+      </div>
+    </>
+  );
+};
 export type KimLoaiProps = {
   /** 3 dòng ngăn bằng «|»: «số|dòng trên|dòng dưới», ví dụ «2|năm|trước» */ cau: string;
   hop: HopChu;
@@ -474,7 +513,6 @@ export const KimLoai: React.FC<KimLoaiProps> = ({ cau, hop, nguoi, bd, kt, mauCh
   const khung = useCurrentFrame();
   const { fps } = useVideoConfig();
   const san = useFontSan();
-  const id = useId().replace(/[^a-zA-Z0-9]/g, "");
   const k = ((khung - bd) * 30) / fps;
   const ktK = kt === undefined ? undefined : ((kt - bd) * 30) / fps;
   const x = useMemo(() => {
@@ -512,35 +550,22 @@ export const KimLoai: React.FC<KimLoaiProps> = ({ cau, hop, nguoi, bd, kt, mauCh
   }, [san, cau, hop.x, hop.y, hop.rong, hop.cao, mauChu, ruot]);
   if (!x || k < 0) return null;
   if (ktK !== undefined && k >= ktK) return null;
-  const vaoKim = (dx: number, dy: number): Vao => ({
-    D: 0, r: 0.5, mo: 1, huong: "len", nhoe: 0,
-    tuDo: (kk) => {
-      const t = Math.max(0, kk);
-      const q = Math.pow(0.68, t);
-      return {
-        x: dx * q, y: dy * q,
-        nhoeX: Math.min(45, Math.abs(dx) * 0.35 * q), nhoeY: Math.min(42, Math.abs(dy) * 0.35 * q),
-        duc: Math.min(1, 0.3 + 0.7 * Math.min(1, t / 2)),
-      };
-    },
-  });
-  const sSo = trangThai({ k, vao: vaoKim(-290, 230) });
-  const sChu = trangThai({ k, vao: vaoKim(300, 230) });
-  if (!sSo || !sChu) return null;
-  const coLai = ktK === undefined ? 1 : 1 - 0.015 * sat((k - (ktK - 5)) / 5);
-  const tam = `${(x.gocX + x.rong / 2).toFixed(1)}px ${(x.gocY + x.cao / 2).toFixed(1)}px`;
-  const nhom = (s: TrangThai, ten: string, con: React.ReactNode) => (
-    <>
-      {s.nhoeX > 0.2 || s.nhoeY > 0.2 ? <BoNhoe id={`${id}-${ten}`} nx={s.nhoeX} ny={s.nhoeY} /> : null}
-      <div style={{ position: "absolute", inset: 0, opacity: s.duc, transformOrigin: tam, transform: `translate(${s.x.toFixed(2)}px,${s.y.toFixed(2)}px) scale(${coLai.toFixed(4)})`, filter: s.nhoeX > 0.2 || s.nhoeY > 0.2 ? `url(#${id}-${ten})` : undefined }}>
-        {con}
+  const co = x.rong / 770; // khối gốc rộng 770 px
+  const g = ktK === undefined ? Infinity : ktK - 1 - k; // còn mấy khung nữa thì cắt
+  const coLai = 1 - traDoan(KIM_LUI, g) / 100;
+  const tam = `${(x.gocX + x.rong / 2).toFixed(1)}px ${(x.gocY + x.cao).toFixed(1)}px`; // máy lùi về phía chân khối, nơi người đứng
+  const nhom = (d: DuongBay, dau: 1 | -1, con: React.ReactNode) => {
+    const [vx, vy] = [(traAm(d.x, k - 0.5) - traAm(d.x, k + 0.5)) * co * dau, (traAm(d.y, k + 0.5) - traAm(d.y, k - 0.5)) * co];
+    return (
+      <div style={{ position: "absolute", inset: 0, opacity: tra(KIM_RO, k), transformOrigin: tam, transform: `translate(${(-dau * tra(d.x, k) * co).toFixed(2)}px,${(tra(d.y, k) * co).toFixed(2)}px) scale(${coLai.toFixed(5)})` }}>
+        <NhoeHuong vx={vx} vy={vy}>{con}</NhoeHuong>
       </div>
-    </>
-  );
+    );
+  };
   return (
     <>
-      {nhom(sSo, "so", <Manh m={x.so} />)}
-      {nhom(sChu, "chu", <><Manh m={x.d1} /><Manh m={x.d2} /></>)}
+      {nhom(BAY_SO, 1, <Manh m={x.so} />)}
+      {nhom(BAY_CHU, -1, <><Manh m={x.d1} /><Manh m={x.d2} /></>)}
       {nguoi}
     </>
   );

@@ -1,0 +1,45 @@
+---
+loai: he-thong
+cap_nhat: 2026-12-29
+nguon: ~/javis-os/compose.yml; settings.json (đọc 29/12); sokinl-ws/.agents/state/HANDOFF-team-javis.md
+chu_so_huu: anh-long
+---
+# Javis OS (trợ lý AI riêng của anh Long)
+
+## Ở đâu
+- Docker trên VPS, thư mục `~/javis-os`, container `javis`, cổng `127.0.0.1:7777`, tối đa 1 nhân, 2 GB.
+- Vào qua `https://javis.sokinl.io.vn`, khoá Cloudflare Access theo Gmail của anh, tunnel `sokinl-ai`.
+
+## Các não (29/12/2026)
+| Não | Đường nối | Vai trò |
+|---|---|---|
+| DeepSeek `deepseek-v4.1-flash` | Command Code (openai-compat) | Mặc định cho chat và việc nền |
+| Claude Pro | Đăng nhập claude.ai của anh, kèm kết nối claude.ai | Chỉ chat, bị chặn khỏi việc nền |
+| Gemini `gemini-3.5-flash-lite` | Khoá API miễn phí | Dự phòng. Không đưa thông tin khách vào |
+
+- **Không nối:** `agy` (tài khoản Google bị khoá, 403), `gflow`/Veo (cùng tài khoản đó), Claude Team (anh chọn dừng ở Pro, 29/12).
+- Thứ tự dùng và não mặc định anh đổi được ở trang Models, nên xem lại ở đó trước khi tin bảng này.
+
+## Hai plugin riêng (`~/javis-os/plugins`, gắn chỉ đọc)
+- `commandcode-session`: gửi mã phiên cho Command Code. Mất nó thì DeepSeek hỏng.
+- `claude-khong-chay-nen`: bỏ gói Claude khỏi chuỗi việc nền. Healthcheck trong `compose.yml` gọi `/ext/...` để plugin được nạp ngay sau khi khởi động, đừng bỏ. Test: `plugins/test_claude_khong_chay_nen.py`.
+
+## Bộ não «SoKinL» (anh Long duyệt 29/12/2026)
+- Javis đọc được 245 trang tài liệu xưởng đã lọc: bản đồ này (45 trang), skill, kit, tài liệu Studio. Muốn hỏi về xưởng thì chọn bộ não «SoKinL» ở góc trái trên; «Brain Default» vẫn là não mặc định.
+- Là bản chép, không phải thư mục gốc: `~/javis-os/tai-lieu/sokinl`, gắn chỉ đọc vào `/brains/SoKinL/sources/sokinl`. Bộ nhớ và wiki của bộ não này Javis vẫn ghi được.
+- Tài liệu xưởng đổi thì chạy tay `bash ~/javis-os/tai-lieu/cong-cu/cap-nhat.sh`, không cần khởi động lại. Repo lấy từ bản đã commit. Gặp thứ giống khoá, số điện thoại, địa chỉ máy thì lệnh tự dừng.
+- Danh sách trang: `giu-map.txt`, `giu-repo.txt` cạnh lệnh đó. Thêm trang mới phải soi khoá và thông tin khách trước, vì nội dung Javis đọc được gửi tới não đang dùng.
+- Hỏi thử: `sudo -n docker exec -i javis timeout 110 python3 - hoi < ~/javis-backup-20261229-sokinl/hoi-sokinl.py`; đổi `hoi` thành `ghi` để thử ghi, phải bị từ chối.
+- Gỡ: bỏ dòng `tai-lieu/sokinl` trong `compose.yml` rồi áp cấu hình.
+
+## Luật
+- Không sửa mã Javis (`src/`), cần thêm thì làm plugin. Không gọi lại `agy`. Không in giá trị khoá.
+- Không dựng lại image khi đang render. Giữ khoá `~/javis-os` bằng `scope-claim.sh` trước khi sửa.
+
+## Kiểm và quay lại
+- Kiểm: `sudo -n docker ps`; `curl -s http://127.0.0.1:7777/health`. Hỏi thử não: `~/javis-backup-20261229-geminiapi/hoi-thu.py` (cách chạy ghi trong bàn giao).
+- Áp cấu hình: `cd ~/javis-os && sudo -n docker compose up -d --no-build`.
+- Sao lưu: `~/javis-backup-20261229-*` (có khoá đã mã hoá kèm chìa, không chép ra ngoài).
+
+## Liên quan
+[[gemini]], [[dich-vu]], [[bi-mat]], [[vung-cam]]

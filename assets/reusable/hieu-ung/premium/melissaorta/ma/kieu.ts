@@ -1,7 +1,7 @@
 // kieu.ts: bảng kiểu chữ học từ @melissaortarealtor, bản tiếng Việt. Thêm kiểu = thêm một mục vào KIEU_MO.
 // Cỡ gốc tính cho khung 1080x1920; khối tự co cho vừa hộp. Nguồn số đo: ../kieu/<tên>.md, mục «Công thức đã thử».
 // Khe: `khe` cho cột có dấu tiếng Việt (luôn hở), `de` = số px được đè ở cột không dấu.
-import { type RaRieng, type TrangThai, type Vao, VAO, bayRa, lacTroiTu, raChop, raGach, treGach, vaoChop, vaoGach } from "./dong";
+import { type RaRieng, type TrangThai, type Vao, VAO, bayRa, lacTroiTu, raChop, raGach, raGap, treGach, vaoChop, vaoGach, vaoGap } from "./dong";
 import { DAO, VANG_CHANH, chotDao, chuTay, co_, cotNho, cungPhia, loi, noRong, tachKyTu, tron } from "./do-nghe";
 import { type Cum, tuTrong } from "./khoa";
 import { KIEU_KHOI } from "./kieu-khoi";
@@ -120,18 +120,19 @@ export const KIEU_MO: Record<string, KieuMo> = {
     theoTre: { vao: (_o, m) => (m.chop ? vaoChop("dao") : m.vao), ra: (g, _o, m) => raChop(g, 24.25, 1, m.chop ? "dao" : "trang") },
   },
   "script-serif-over-heavy-sandwich": {
-    gian: { popDam7: -0.062, grotManh: -0.07 }, // đo gốc 26/12: work/2026-12-24-chu-melissaorta/ma-89/gian-chu.tsv
+    gian: { popDam: -0.065, grotManh: -0.074, greatVibes: -0.0395 }, // 036 đo lại 29/12: khớp điểm ảnh với font; từ khoá là nét 800, không phải 700
     nguon: "036 «near / Sunshine / Boulevard»",
     dung: (cau, o) => doc(cau.map((d): HangXep => {
       const n = tron(d, (c) => {
-        if (c.loai === "mem") return chu(chuTay(c.s), "greatVibes", 232, { D: 246, r: 0.75, mo: 9, huong: "len", nhoe: 0.22 }, { ton: DAO, chop: true, lop: 1, vien: 2.4, bong: [6, 8, 3, 0.3] });
-        if (c.loai === "khoa") return chu(c.s, "popDam7", 140, { D: 146, r: 0.7, mo: 7, huong: "xuong", nhoe: 0.22 }, { lop: 9 });
-        return chu(c.s, "grotManh", 142, { D: 148, r: 0.715, mo: 8, huong: "xuong", nhoe: 0.22 }, { lop: 5 });
+        if (c.loai === "mem") return chu(chuTay(c.s), "greatVibes", 232, vaoGap("tay"), { ton: DAO, chop: true, lop: 1, vien: 1.2, bong: [6, 8, 3, 0.3] });
+        if (c.loai === "khoa") return chu(c.s, "popDam", 133, vaoGap("dam"), { lop: 9, vien: 0.8 });
+        return chu(c.s, "grotManh", 133, vaoGap("manh"), { lop: 5 });
       }, 24);
-      if (co_(d, "mem")) return { n: damNenSang(n, o), khe: 6, de: (o.nen === "sang" ? 0.22 : 0.08) * 232, cat: 4, buoc: 0.45 * 232 }; // nền tối: chữ tay cũng gần trắng, chồng nhiều là nhập làm một
-      return { n, khe: 9, lui: co_(d, "khoa") ? 84 : 150 };
+      if (co_(d, "mem")) return { n: damNenSang(n, o, 0.35), khe: 6, de: (o.nen === "sang" ? 0.32 : 0.08) * 232, cat: 4, buoc: 0.49 * 232 }; // nền tối: chữ tay cũng gần trắng, chồng nhiều là nhập làm một
+      return { n, khe: 9, buoc: 0.717 * 133, lui: co_(d, "khoa") ? 151 : 229 };
     })),
-    nhip: (_i, m) => (m.chop ? 0 : m.lop === 9 ? 2 : 1), ra: "mo", raLech: () => 0, bong: [5, 6, 3, 0.3], chop: [6, 8, 10],
+    nhip: (_i, m) => (m.chop ? 0 : m.lop === 9 ? 2.5 : 0.5), ra: "mo", raLech: () => 0, bong: [5, 6, 3, 0.3], chop: [6.5, 8.5, 10.5],
+    theoTre: { vao: (_o, m) => m.vao, ra: (g, _o, m) => raGap(g, m.chop ? "tay" : "trang") },
   },
   "weight-contrast-stack": {
     nguon: "079 «fewer trips / across / Town»",

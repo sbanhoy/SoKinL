@@ -2,11 +2,23 @@
 
 Một dòng Poppins siêu đậm ghép với dòng viết tay hoặc serif nghiêng, hai dòng chồm lên nhau 12 đến 53 px.
 
-**Họ:** Khối chữ sau đầu · **Điểm:** 5/5 · **Đã dựng nhại:** mốc 036 khớp 89/100, mốc 127 khớp 84/100
+**Họ:** Khối chữ sau đầu · **Điểm:** 5/5 · **Đã dựng nhại:** mốc 036 khớp 89/100 (đo lại, anh Long duyệt 29/12/2026), mốc 127 khớp 84/100
 
 ## Tiếng
 
 **B Gió sáng êm + G Tia điện nhỏ (Soft Whoosh + Electric Zap)** · kêu: gió lúc chữ đậm rơi; tia điện theo nhịp chớp chữ tay · vì sao: chữ tay chớp rồi đè lên chữ đậm. Mốc máy: `B@nhanh:1 G@chop3:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
+## Số đo từng khung (mốc 036, đo lại 29/12/2026, bản anh Long duyệt)
+
+Gốc: «near / Sunshine / Boulevard», khung 60 hình/giây. Khác với mục «Công thức đã thử (mốc 036)» ở dưới thì lấy số ở đây.
+
+- **Font:** near Inter Tight 300 cỡ 102,5, giãn -0,074em. Sunshine Poppins 800 (không phải 700) cỡ 102,5, giãn -0,065em. Boulevard Great Vibes cỡ 178,7, giãn -0,0395em. Bước chân 73,5 và 87,5 px.
+- **Vào:** Boulevard trồi từ dưới lên trước, near sau 1 khung, Sunshine sau 5 khung; hai dòng trắng rơi xuống. Về chỗ trong 26 đến 33 khung, không vọt. Bảng `GAP_Y`, `GAP_RO` trong `dong.ts` (`vaoGap`).
+- **Chớp:** Boulevard tắt hẳn ở khung 13-14, 17-18, 21-22 kể từ lúc vào.
+- **Ra:** cả khối mờ tại chỗ trong 6 khung, chữ tay nhạt trước (`raGap`).
+- **Màu:** chữ tay đảo màu nền, `damNenSang` 0,35. Nền xám dưới khoảng 150 thì chữ tay chìm, nên đổi kiểu khác.
+- **Câu Việt đã duyệt:** «gần / *Sân chơi* / Ánh Dương». Đuôi g, p, y của dòng đậm có thể che đầu chữ hoa của dòng tay («Công viên» che «D»): chọn câu không có đuôi.
+- **Lệch còn lại:** lúc đứng yên khoảng 1 đến 3 px. Chưa thử trên clip người cử động.
 
 ## Công thức đã thử (mốc 036)
 

@@ -109,6 +109,25 @@ export const raChop = (g: number, dai: number, bien: number, mau: "trang" | "dao
   return u >= 1 ? null : { y: -y(u), duc: theoU(CHOP_TAT[mau], Math.max(0, u)), nhoeY: Math.max(0, y(u + 0.25 / dai) - y(u - 0.25 / dai)) * NHOE_CHOP };
 };
 
+/** 036 đo từng khung 60 hình/giây 29/12: chữ tay trồi lên, hai dòng trắng rơi xuống gặp nó; cả ba về chỗ trong 26 đến 32 khung, không vọt. */
+const GAP_Y = {
+  tay: [285, 241.7, 204.7, 174.7, 150.4, 130.2, 113.4, 98.9, 86.3, 75.5, 65.9, 57.7, 50.2, 43.5, 37.8, 32.6, 28.1, 24.2, 20.6, 17.2, 14.4, 11.9, 9.7, 7.9, 6.2, 4.8, 3.6, 2.6, 1.7, 1.2, 0.6, 0.4, 0.2, 0],
+  manh: [-147.2, -126.1, -106.5, -89.8, -75.4, -64.7, -55.1, -46.7, -39.7, -33.7, -28.5, -23.9, -20.1, -16.5, -13.5, -11, -8.6, -6.7, -5.3, -3.9, -2.8, -1.9, -1.2, -0.8, -0.3, -0.1, 0],
+  dam: [-148.7, -120.6, -100.8, -84.1, -70.7, -59.3, -50.7, -42.4, -35.7, -29.5, -24.7, -20.3, -16.9, -13.4, -10.6, -8.2, -6.4, -4.6, -3.5, -2.4, -1.6, -0.9, -0.7, -0.4, -0.2, -0.1, 0],
+} as const;
+const GAP_RO = {
+  tay: [0.16, 0.3, 0.43, 0.5, 0.56, 0.61, 0.66, 0.69, 0.71, 0.74, 0.78, 0.79, 0.82, 0.84, 0.86, 0.88, 0.89, 0.91, 0.92, 0.93, 0.94, 0.95, 0.96, 0.97, 0.98, 0.99, 1],
+  manh: [0.14, 0.25, 0.3, 0.37, 0.39, 0.44, 0.49, 0.55, 0.58, 0.65, 0.73, 0.79, 0.81, 0.82, 0.83, 0.84, 0.85, 0.87, 0.9, 0.93, 0.95, 0.97, 0.98, 1],
+  dam: [0.1, 0.18, 0.26, 0.32, 0.39, 0.45, 0.5, 0.56, 0.61, 0.66, 0.69, 0.73, 0.77, 0.8, 0.84, 0.88, 0.92, 0.94, 0.96, 0.97, 0.98, 1],
+} as const;
+const GAP_TAT = { trang: [1, 0.92, 0.74, 0.54, 0.36, 0.17, 0], tay: [1, 0.84, 0.59, 0.42, 0.27, 0.12, 0] } as const;
+export const vaoGap = (loai: keyof typeof GAP_Y): Vao => {
+  const y = (k: number) => oBang(GAP_Y[loai], 2 * k);
+  return { D: Math.abs(GAP_Y[loai][0]), r: 0.75, mo: 10, huong: loai === "tay" ? "len" : "xuong", nhoe: 0, tuDo: (k: number) => ({ y: y(k), duc: oBang(GAP_RO[loai], 2 * k), nhoeY: Math.abs(y(Math.max(0, k - 0.25)) - y(k + 0.25)) * (loai === "tay" ? 0.37 : 0.25) }) };
+};
+/** 036: mờ tại chỗ trong 6 khung 60 hình/giây, chữ tay nhạt trước. */
+export const raGap = (g: number, mau: keyof typeof GAP_TAT): Partial<TrangThai> | null => (g >= 3 ? null : { duc: oBang(GAP_TAT[mau], 2 * Math.max(0, g)) });
+
 export const VAO = {
   mo: { D: 230, r: 0.88, mo: 10, huong: "len", nhoe: 0.4 }, // từ mở, êm (001)
   thuong: { D: 185, r: 0.8, mo: 6, huong: "len", nhoe: 0.25 },

@@ -10,7 +10,7 @@ import { KIEU_MO, type KieuMo, type TuyChon, tenKieu } from "./kieu";
 import { type BonGoc, gocLuc, maTran } from "./mat";
 import { TiaSang } from "./TiaSang";
 import { VAI, type Vai, doChu, kheTu, useFontSan } from "./phong";
-import { type Bong, type Khoi, type Mieng, type Neon, type Ton, NAC, coBong, vuaHop, voiGian } from "./xep";
+import { type Bong, type Khoi, type Mieng, type Neon, type Ton, NAC, coBong, sac, vuaHop, voiGian } from "./xep";
 
 /** Vị trí theo phần của THÂN chữ (0-1), bỏ lề đệm 0,35em hai bên của thẻ. */
 const o_ = (p: number) => `calc(0.35em + ${p} * (100% - 0.7em))`;
@@ -30,11 +30,32 @@ const laDao = (t: Ton) => typeof t === "object" && "dao" in t;
 type Lop = "ca" | "chu" | "bong" | "dam" | "nhan" | "san"; // chữ kèm bóng · chỉ chữ · chỉ bóng · lớp làm sáng nền dưới chữ đảo · nhân sáng chữ đã đảo · màu sàn
 /** color-dodge với xám g chia nền cho (1 - g), tức nhân độ sáng `nhan` lần. */
 const xamNhan = (nhan: number) => { const g = Math.round(255 * (1 - 1 / Math.max(1, nhan))); return `rgb(${g},${g},${g})`; };
+/** Vệt màn trập: 16 bản chữ rải đều trên `dai` px, chồng đôi bốn lần (1, 2, 4, 8 phần). */
+const VetHop: React.FC<{ dai: number }> = ({ dai }) => {
+  const b = [1, 2, 4, 8].map((n) => Math.round((n * dai) / 16));
+  return (
+    <>
+      <feOffset in="SourceGraphic" dx={-Math.round(b.reduce((a, x) => a + x, 0) / 2)} dy={0} result="v0" />
+      {b.map((dx, i) => <React.Fragment key={i}><feOffset in={`v${i}`} dx={dx} dy={0} result={`d${i}`} /><feComposite in={`v${i}`} in2={`d${i}`} operator="arithmetic" k1={0} k2={0.5} k3={0.5} k4={0} result={`v${i + 1}`} /></React.Fragment>)}
+    </>
+  );
+};
+/** Gốc trộn vệt theo ánh sáng tuyến tính: vệt đen nhạt đi, vệt trắng đậm lên so với trộn thường. */
+const RO_DEN = Array.from({ length: 17 }, (_, i) => (1 - (1 - i / 16) ** 0.625).toFixed(4)).join(" ");
+const VET_NGAN = 10; // px: ngắn hơn thì nhoè mềm cho kết quả như nhau
+
 /** Nhoè một trục rồi thêm bóng đã khoét phần nằm dưới chữ (chữ đang mờ dần không bị xỉn). */
-const BoLoc: React.FC<{ id: string; s: TrangThai; bong: Bong | null; lop: Lop; quang?: { mau: string; co: number } }> = ({ id, s, bong, lop, quang }) => (
+const BoLoc: React.FC<{ id: string; s: TrangThai; bong: Bong | null; lop: Lop; quang?: { mau: string; co: number }; /** chữ đen */ den?: boolean; /** bề ngang thẻ, px */ rong?: number }> = ({ id, s, bong, lop, quang, den, rong = 1 }) => {
+  const vet = s.hopX ?? 0; const le = vet >= VET_NGAN ? Math.max(30, (100 * (vet / 2 + 30)) / rong) : quang ? 60 : 30;
+  return (
   <svg width="0" height="0" style={{ position: "absolute" }}>
-    <filter id={id} x={quang ? "-60%" : "-30%"} y="-40%" width={quang ? "220%" : "160%"} height="180%" colorInterpolationFilters="sRGB">
-      <feGaussianBlur in="SourceGraphic" stdDeviation={`${s.nhoeX.toFixed(2)} ${s.nhoeY.toFixed(2)}`} result="chu" />
+    <filter id={id} x={`-${le}%`} y="-40%" width={`${100 + 2 * le}%`} height="180%" colorInterpolationFilters="sRGB">
+      {vet >= VET_NGAN ? (
+        <>
+          <VetHop dai={vet} />
+          <feComponentTransfer in="v4" result="chu">{den ? <feFuncA type="table" tableValues={RO_DEN} /> : <feFuncA type="gamma" amplitude={1} exponent={0.8} offset={0} />}</feComponentTransfer>
+        </>
+      ) : <feGaussianBlur in="SourceGraphic" stdDeviation={`${Math.max(s.nhoeX, vet / Math.sqrt(12)).toFixed(2)} ${s.nhoeY.toFixed(2)}`} result="chu" />}
       {bong && lop !== "chu" ? (
         <>
           <feOffset in="chu" dx={bong[0]} dy={bong[1]} result="o" />
@@ -56,7 +77,8 @@ const BoLoc: React.FC<{ id: string; s: TrangThai; bong: Bong | null; lop: Lop; q
       ) : null}
     </filter>
   </svg>
-);
+  );
+};
 
 const LE = 0.35; // đệm hai bên (em) để nét nghiêng, đuôi viết tay không bị cắt khi tô ruột chữ
 type VeProps = { m: Mieng; s: TrangThai; bong: Bong | null; lop: Lop; x: number; y: number; cuonY: number; duc: number; /** tâm khối đang thấy, để phóng cả khối */ tam: [number, number]; /** matrix3d của mặt phẳng được dán */ mat?: string; /** chuyển động của cả khối quanh tâm `tam` */ ca?: { x?: number; y?: number; tiLe?: number; xoay?: number } };
@@ -70,7 +92,7 @@ export const VeLop: React.FC<VeProps> = ({ m, s, bong, lop, x, y, cuonY, duc, ta
   const trai = x - LE * m.co;
   const dinh = y - chan;
   const neon = laNeon(m.ton) ? { mau: m.ton.quang, co: m.co } : undefined;
-  const loc = neon !== undefined || (bong !== null && lop !== "chu") || s.nhoeX > 0.15 || s.nhoeY > 0.15;
+  const loc = neon !== undefined || (bong !== null && lop !== "chu") || s.nhoeX > 0.15 || s.nhoeY > 0.15 || (s.hopX ?? 0) > 0.5;
   const tiCa = s.tiLe * (ca?.tiLe ?? 1);
   const phong = `${ca?.x || ca?.y ? `translate(${(ca.x ?? 0).toFixed(2)}px,${(ca.y ?? 0).toFixed(2)}px) ` : ""}${ca?.xoay ? `rotate(${ca.xoay.toFixed(3)}deg) ` : ""}${tiCa === 1 ? "" : `scale(${tiCa.toFixed(4)}) `}`;
   const giua = LE * m.co + doChu(m.s, m.vai, m.co).rong / 2;
@@ -79,7 +101,7 @@ export const VeLop: React.FC<VeProps> = ({ m, s, bong, lop, x, y, cuonY, duc, ta
   const tron = !laDao(m.ton) || lop === "bong" ? undefined : lop === "dam" || lop === "nhan" ? "color-dodge" : lop === "san" ? "lighten" : "difference";
   const than = (
     <div style={{ position: "absolute", left: trai, top: dinh, height: 2 * m.co, transform: `${phong}translate(${s.x.toFixed(2)}px,${(s.y + cuonY).toFixed(2)}px)`, transformOrigin: `${(tam[0] - trai).toFixed(1)}px ${(tam[1] - dinh).toFixed(1)}px`, opacity: s.duc * duc * (s.lat < 0 ? 0.45 : 1), mixBlendMode: mat ? undefined : tron, filter: loc ? `url(#${id})` : undefined }}>
-      {loc ? <BoLoc id={id} s={s} bong={neon ? (m.bong ?? null) : bong} lop={lop} quang={neon} /> : null}
+      {loc ? <BoLoc id={id} s={s} bong={neon ? (m.bong ?? null) : bong} lop={lop} quang={neon} den={typeof m.ton === "string" || "mau" in m.ton ? sac(m.ton) === "den" : false} rong={doChu(m.s, m.vai, m.co).rong + 2 * LE * m.co} /> : null}
       <span style={{ display: "inline-block", whiteSpace: "pre", padding: `0 ${LE}em`, fontFamily: v.ho, fontWeight: v.net, fontStyle: v.nghieng ? "italic" : "normal", fontSize: m.co, lineHeight: 2, letterSpacing: `${v.gian}em`, wordSpacing: `${kheTu(m.s, v)}em`, transform: trong || undefined, transformOrigin: `${LE * m.co}px ${chan}px`, WebkitTextStroke: m.vien ? `${m.vien}px ${mauPhang(m.ton)}` : undefined, ...(lop === "dam" ? { color: `rgb(${[0, 1, 2].map(() => Math.round(64 * Math.max(1, m.dam ?? 1))).join(",")})` /* 64 = chia cho 0,75: nền sáng lên trắng, nền tối gần như đứng yên; dam > 1 thì chia mạnh hơn (050: 1,31) */ } : lop === "nhan" ? { color: xamNhan(m.ruc?.nhan ?? 1) } : lop === "san" ? { color: m.ruc?.san } : toMau(m.ton)), ...chay }}>{m.s}</span>
     </div>
   );
@@ -87,7 +109,7 @@ export const VeLop: React.FC<VeProps> = ({ m, s, bong, lop, x, y, cuonY, duc, ta
   return mat ? <div style={{ position: "absolute", left: 0, top: 0, width: 1, height: 1, transformOrigin: "0 0", transform: mat, mixBlendMode: tron }}>{than}</div> : than;
 };
 /** Từ đảo màu có bóng thì vẽ hai lớp anh em: bóng trộn thường, rồi chữ trộn difference. */
-const VeMieng: React.FC<Omit<VeProps, "lop">> = (p) => (laDao(p.m.ton) && (p.bong || p.m.dam || p.m.ruc) ? <>{p.bong ? <VeLop {...p} lop="bong" /> : null}{p.m.dam ? <VeLop {...p} bong={null} duc={p.duc * Math.min(1, p.m.dam)} lop="dam" /> : null}<VeLop {...p} lop="chu" />{p.m.ruc ? <VeLop {...p} bong={null} lop="nhan" /> : null}{p.m.ruc?.san ? <VeLop {...p} bong={null} lop="san" /> : null}</> : <VeLop {...p} lop="ca" />);
+const VeMieng: React.FC<Omit<VeProps, "lop">> = (p) => (p.m.thau ? <>{p.bong ? <VeLop {...p} lop="bong" /> : null}<VeLop {...p} m={{ ...p.m, ton: { dao: "#fff" } }} bong={null} lop="chu" /><VeLop {...p} bong={null} duc={p.duc * (1 - p.m.thau)} lop="chu" /></> : laDao(p.m.ton) && (p.bong || p.m.dam || p.m.ruc) ? <>{p.bong ? <VeLop {...p} lop="bong" /> : null}{p.m.dam ? <VeLop {...p} bong={null} duc={p.duc * Math.min(1, p.m.dam)} lop="dam" /> : null}<VeLop {...p} lop="chu" />{p.m.ruc ? <VeLop {...p} bong={null} lop="nhan" /> : null}{p.m.ruc?.san ? <VeLop {...p} bong={null} lop="san" /> : null}</> : <VeLop {...p} lop="ca" />);
 
 /** Đường cuộn đo ở mốc 103 từng khung 29/12, khung 0 = một khung sau lúc dòng ba vào. */
 const CUON = [0.05, 0.48, 1.16, 2.2, 3.9, 6.4, 9.95, 15.3, 21.7, 28.2, 33.8, 38.4, 42, 45.2, 47.5, 49.5, 51.4, 53, 54.2, 55.3, 56.4, 57.2, 57.8, 58.4, 58.9, 59.2, 59.4, 59.5, 59.6, 59.7].map((x) => x / 59.7);

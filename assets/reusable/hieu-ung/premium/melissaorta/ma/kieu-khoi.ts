@@ -1,5 +1,5 @@
 // kieu-khoi.ts: kiểu khối phẳng, thêm 25/12 (đã nhái cạnh bản gốc). Số đo: ../kieu/<tên>.md.
-import { VAO, type Vao, lacTroiTu } from "./dong";
+import { VAO, type Vao, lacTroiTu, raQuet } from "./dong";
 import { co_, loi, noRong } from "./do-nghe";
 import { type Cum, tuTrong } from "./khoa";
 import type { KieuMo } from "./kieu";
@@ -16,9 +16,8 @@ const cungDong = (s: string, vai: Parameters<typeof chu>[1], co: number, vao: Pa
 const coThanh = (kyTu: string | undefined) => /[\u0300-\u0303\u0306\u0309\u0323]/.test((kyTu ?? "").normalize("NFD"));
 /** Chất bạc của «recreational» (008): sẫm hơn bạc chung để còn đọc được trên trời, tường sáng. */
 const BAC_SAM = { ruot: "linear-gradient(90deg,#c6c5c8,#b2b1b4 26%,#a3a2a6 43%,#f0eff1 45.5%,#f6f6f6 53%,#a09fa3 58%,#8f8d91 61% 95%,#77757a 96.3%,#fff 97.8%,#c9c8cb)" };
-/** Số đo hai biến thể bậc thang, theo từ khoá cao 196: cỡ dòng trước và sau từ khoá, phần đè, thụt của dòng trên và phần dòng dưới thò qua mép phải (tỉ lệ bề ngang dòng neo). */
+/** Số đo bản lắc của bậc thang, theo từ khoá cao 196: cỡ dòng trước và sau từ khoá, phần đè, thụt của dòng trên và phần dòng dưới thò qua mép phải (tỉ lệ bề ngang dòng neo). */
 const BAC = {
-  quet: { truoc: 153, sau: 129, de: 0.2, thut: 0.05, tho: 0.14 }, // 010
   quetLac: { truoc: 122, sau: 122, de: 0.13, thut: 0.1, tho: 0.04 }, // 008
 } as const;
 /** Bậc thang quét ngang: từ khoá to nhất và đen trên nền sáng, _giọng mềm_ mang chất bạc. Dòng rộng nhất làm neo ở mép trái, dòng trên thụt vào một chút, dòng dưới bám và thò qua mép phải.
@@ -48,6 +47,31 @@ const bacThang = (vao: keyof typeof BAC): KieuMo["dung"] => (cau, o) => {
   const neo = cac.reduce((a, c, i) => (c.rong > cac[a].rong ? i : a), 0);
   const rongNeo = cac[neo].rong;
   return doc(cac.map(({ n, rong, co }, i): HangXep => ({ n, khe: 0.06 * co, de: b.de * co, lui: i === neo ? 0 : i < neo ? Math.min(b.thut * rongNeo, rongNeo - rong) : Math.max(0.05 * rongNeo * (i - neo), rongNeo * (1 + b.tho * (i - neo)) - rong) })));
+};
+
+/** 010, đo 29/12 trên khung đứng yên, px ở khung 1080: cỡ, bước chân (em), phần đè (em). */
+const CO_010 = { truoc: 142, khoa: 185.5, sau: 120.5, buocKhoa: 0.58, buocSau: 0.472, buocNguc: 0.655 };
+const BONG_010: [number, number, number, number] = [4, 4, 11.5, 0.27];
+/** Ba bậc: dòng trước cỡ vừa, từ khoá to nhất (đen trên nền sáng) đè chân dòng trước, dòng sau nhỏ đè chân từ khoá và thò qua mép phải 0,146 bề ngang. Không đánh dấu thì dòng dài nhất là từ khoá. Cả khối quét vào cùng lúc. */
+const bacQuet: KieuMo["dung"] = (cau, o) => {
+  const danhDau = cau.findIndex((d) => co_(d, "khoa"));
+  const to = danhDau >= 0 ? danhDau : cau.reduce((a, d, i) => (loi(d).length > loi(cau[a]).length ? i : a), 0);
+  const hang = cau.map((d, i) => {
+    const co = i === to ? CO_010.khoa : i < to ? CO_010.truoc : CO_010.sau;
+    const ton = co_(d, "mem") ? "bac" as const : i === to && o.nen === "sang" ? { mau: "#000" } : "trang" as const; // gốc đen tuyền
+    return { co, n: chu(loi(d), i > to ? "khoiTho" : "khoiThoSit", co, VAO.quet, { ton, lop: i, bong: BONG_010 }) };
+  });
+  const rong = hang.map((h) => beNgangNhom(h.n)); const neo = rong[to];
+  return doc(hang.map(({ n, co }, i): HangXep => ({
+    n, khe: 0.05 * co, de: (i === to ? 0.14 : 0.25) * co, buoc: (i === to ? CO_010.buocKhoa : i < to ? CO_010.buocNguc : CO_010.buocSau) * co, cat: i === to + 1 && o.nen === "sang" ? 0.05 * co : undefined,
+    lui: i === to ? 0 : i < to ? Math.min(0.05 * neo, neo - rong[i]) : Math.max(0.05 * neo, neo * (1 + 0.146 * (i - to)) - rong[i]),
+  })));
+};
+/** Cụm trước ngực: mọi dòng một cỡ, trắng; dòng hai cho nền thấm qua một chút. Hai dòng thì canh giữa; ba dòng thì dòng đầu lệch trái, dòng cuối dạt phải. */
+const cumNguc: KieuMo["dung"] = (cau) => {
+  const hang = cau.map((d, i) => chu(loi(d), "khoiTho", CO_010.sau, VAO.quet, { lop: i, thau: i === 1 ? 0.15 : undefined }));
+  const rong = hang.map(beNgangNhom); const dai = Math.max(...rong); const n = hang.length;
+  return doc(hang.map((h, i): HangXep => ({ n: h, khe: 0.03 * CO_010.sau, de: (n > 2 ? 0.17 : 0.07) * CO_010.sau, buoc: (n > 2 ? 0.565 : CO_010.buocNguc) * CO_010.sau, lui: n > 2 && i === 0 ? Math.min(0.04 * dai, dai - rong[0]) : n > 2 && i === n - 1 ? dai * 1.03 - rong[i] : (dai - rong[i]) / 2 + (n === 2 && i === 1 && rong[1] < rong[0] ? 0.06 * dai : 0) })));
 };
 
 /** 094 đo từng khung 29/12 (30 hình/giây, khung 0 = từ đầu hiện). Cả khối nghiêng CHUNG một góc quanh tâm, như treo lắc; mỗi từ rơi, vọt quá rồi nổi lên và đung đưa ngang theo đường riêng. px ứng với từ nhỏ cỡ 106, từ to cỡ 178. */
@@ -81,8 +105,14 @@ const raiTrong = (tu: Nhom[], rong: number): Nhom => {
 
 export const KIEU_KHOI: Record<string, KieuMo> = {
   "side-whip-stair-stack": {
-    nguon: "010 «The / Lehigh / Acres», phanh êm",
-    dung: bacThang("quet"), nhip: (_i, m) => m.hang, ra: "quet", raLech: () => 0, bong: [2, 3, 6, 0.27],
+    gian: { khoiTho: -0.042 },
+    nguon: "010 «The / Lehigh / Acres», phanh êm; đo từng khung 29/12",
+    dung: bacQuet, nhip: () => 0, ra: raQuet(), raLech: () => 0, bong: BONG_010,
+  },
+  "side-whip-chest-lines": {
+    gian: { khoiTho: -0.042 },
+    nguon: "010 «you see / today», «isn't / gonna / be»: cụm nối đứng TRƯỚC ngực, cùng font với khối sau đầu",
+    dung: cumNguc, nhip: () => 0, ra: raQuet(true), theoTre: { vao: (o) => (o > 2 ? VAO.quetNhanh : VAO.quet), ra: (g) => raQuet(true)(g) }, raLech: () => 0, bong: BONG_010,
   },
   "side-whip-stair-swing": {
     nguon: "008 «$10 / million / recreational / trail», vọt rồi lắc; chỉ dùng khi muốn vui",

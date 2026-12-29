@@ -27,6 +27,7 @@ const TEP: Array<[string, string, FontFaceDescriptors]> = [
 export type Vai = { ho: string; net: number; nghieng?: boolean; gian: number; /** khe từ cộng thêm, em */ gianTu?: number; /** ép ngang, 1 = nguyên */ ep?: number };
 export const VAI = {
   popDam: { ho: "MoPoppins", net: 800, gian: -0.05 }, popDam7: { ho: "MoPoppins", net: 700, gian: -0.052 },
+  khoiThoSit: { ho: "MoKhoiTho", net: 900, gian: -0.076 }, // 010 «The Lehigh»: cùng font 006, siết hơn
   khoiTho: { ho: "MoKhoiTho", net: 900, gian: -0.053 }, // 006: chữ thường to 0,77 chữ hoa, đuôi ngắn
   popVua: { ho: "MoPoppins", net: 500, gian: -0.02 }, popDam6: { ho: "MoPoppins", net: 600, gian: -0.04 },
   popManh: { ho: "MoPoppins", net: 300, gian: -0.035 }, popRatManh: { ho: "MoPoppins", net: 200, gian: -0.035 },

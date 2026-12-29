@@ -2,13 +2,30 @@
 
 Khối quét ngang từ trái vào thành vệt nhoè. Hai biến thể: phanh êm (mặc định, mốc 010), hoặc vọt quá đích rồi lắc về (mốc 008).
 
-**Lưu ý:** Bản lắc (008, đã nhại): vọt +99 px, lùi -42 px, yên ở khung 62; chỉ dùng khi muốn vui. Bản êm (010): chưa nhại.
+**Lưu ý:** Bản lắc (008, đã nhại): vọt +99 px, lùi -42 px, yên ở khung 62; chỉ dùng khi muốn vui. Bản êm (010): số đo ở mục ngay dưới phần Tiếng.
 
-**Họ:** Khối chữ sau đầu · **Điểm:** 4/5 · **Đã dựng nhại:** mốc 008 khớp 85/100
+**Họ:** Khối chữ sau đầu · **Điểm:** 4/5 · **Đã dựng nhại:** mốc 010 đo lại từng khung, anh Long duyệt 29/12/2026; mốc 008 khớp 85/100
 
 ## Tiếng
 
 **D Quất máy (Whip Whoosh)** · kêu: khung quét ngang nhanh nhất · vì sao: quét ngang 354 px. Mốc máy: `D@nhanh:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
+## Số đo từng khung (mốc 010, đo lại 29/12/2026, bản anh Long duyệt)
+
+Gốc: «The Lehigh Acres / you see today / isn't gonna be / the Lehigh Acres / you see tomorrow», clip gốc 59,94 hình/giây. Khác với các mục dưới thì lấy số ở đây.
+
+- **Font:** Khối Thỏ (`khoiThoSit`, `khoiTho`), cỡ 142 / 185,5 / 120,5; giãn -0,077 / -0,075 / -0,043.
+- **Xếp:** bước chân 107,6 rồi 56,9 px. Dòng đầu thụt 0,05, dòng cuối thò phải 0,146 bề ngang từ to. Từ to đen tuyền trên nền sáng, trắng trên nền tối; các dòng khác trắng.
+- **Vào:** cả khối cùng lúc từ bên trái, 595 px, hãm dần, đứng yên sau 34 khung (nhịp 60). Bảng `QUET_Y` trong `dong.ts`. Acres KHÔNG trễ 33 ms như ghi ở dưới.
+- **Ra:** tăng tốc sang phải, mỗi khung nhanh gấp 1,67, hết sau 14 khung (`QUET_RA`).
+- **Nhoè:** 16 bản chữ rải đều, vệt dài 1,75 lần quãng đi mỗi khung, trộn theo ánh sáng tuyến tính (`VetHop` trong `ChuMo.tsx`).
+- **Bóng:** 4, 4, nhoè 11,5, đậm 0,27, kể cả chữ đen.
+- **Cụm nối trước ngực:** kiểu `side-whip-chest-lines`, cùng font cỡ 120,5, bước 79,5 (hai dòng) hoặc 70 và 66 (ba dòng), dòng hai cho nền thấm 0,15. Có trong mã, chưa đưa vào kho nên máy không tự chọn; phải đặt trước lớp người.
+- **Câu Việt đã duyệt:** «Khu / Cam Lâm / này», «anh thấy / hôm nay», «sẽ không / còn là», «anh thấy / ngày mai».
+- **Lệch còn lại:** từ to dao động trung bình 2,1 px; vài khung nhoè nặng của cụm trước ngực lệch 40 tới 63 px. Gốc nháy lại khối hai khung sau khi đã bay ra: lỗi dựng, không chép.
+- **Dấu nặng:** nền tối thì mọi dòng cùng trắng; dấu nặng dòng trên rơi đúng trên chữ dòng dưới («hộ» trên «Genesis») trông như dấu của dòng dưới. Tránh thì đổi chỗ ngắt dòng.
+- **Đã thử khung tĩnh 29/12:** sáu câu trên clip TT Genesis khung ngang (máy lia, nền tối và sáng), kể cả hộp nhỏ: đủ dấu, đúng lớp người. Chưa xem dạng chuyển động trên clip này.
+- **Chưa đo lại:** bản lắc `side-whip-stair-swing` (mốc 008) và mốc 073.
 
 ## Công thức đã thử (mốc 008)
 

@@ -15,7 +15,7 @@ export type Vao = {
 export type RaRieng = (g: number, hang?: number, /** số riêng của mảnh, xem Mieng.ra */ rieng?: { D: number; het: number; mu: number }) => Partial<TrangThai> | null;
 export type Ra = { kieu: "rieng"; k: number; ham: RaRieng } | { kieu: "hut"; k: number } | { kieu: "quet"; k: number } | { kieu: "roi"; k: number } | { kieu: "cat"; k: number } | { kieu: "mo"; k: number; dai: number } | { kieu: "bay"; k: number } | { kieu: "phong"; k: number };
 type Bang2 = ReadonlyArray<readonly [number, number]>;
-export type TrangThai = { x: number; y: number; nhoeX: number; nhoeY: number; duc: number; tiLe: number; /** độ, quanh chân giữa của từ */ xoay: number; /** bề ngang của ký tự đang lật, âm = thấy mặt sau */ lat: number; /** cỡ riêng của mảnh lúc vào */ co: number };
+export type TrangThai = { x: number; y: number; nhoeX: number; nhoeY: number; /** vệt ngang dài chừng này px, ghép từ 16 bản chữ như màn trập máy quay (010); khác nhoeX là nhoè mềm */ hopX?: number; duc: number; tiLe: number; /** độ, quanh chân giữa của từ */ xoay: number; /** bề ngang của ký tự đang lật, âm = thấy mặt sau */ lat: number; /** cỡ riêng của mảnh lúc vào */ co: number };
 
 /** Bảng thưa [khung, trị số] ra bảng đủ từng khung. */
 export const noiBang = (cap: ReadonlyArray<readonly [number, number]>): number[] => Array.from({ length: cap[cap.length - 1][0] + 1 }, (_, k) => {
@@ -153,6 +153,24 @@ export const vaoNhun: Vao = {
 /** 036: mờ tại chỗ trong 6 khung 60 hình/giây, chữ tay nhạt trước. */
 export const raGap = (g: number, mau: keyof typeof GAP_TAT): Partial<TrangThai> | null => (g >= 3 ? null : { duc: oBang(GAP_TAT[mau], 2 * Math.max(0, g)) });
 
+/** 010 đo từng khung 60 hình/giây 29/12, hai lần khối sau đầu và ba cụm trước ngực: cả khối đi chung một đường, từ trái vào, hãm dần tới khung 34. QUET_NHANH: dòng nói sau trong cụm trước ngực, hãm gắt hơn. */
+const QUET_Y = [595, 437.5, 341, 275, 227, 190, 161, 137, 117.5, 101.4, 87.7, 76.1, 66.2, 57.8, 50.5, 44.2, 38.7, 34.1, 29.8, 26, 22.8, 19.9, 17.3, 15, 12.9, 11.2, 9.6, 8.2, 6.7, 5.4, 4.1, 3, 1.9, 0.9, 0] as const;
+const QUET_NHANH = [520, 419, 355, 306, 258, 205, 161.6, 134.6, 111, 92.5, 77.4, 63.9, 52.8, 43.4, 35, 27.6, 21.4, 16, 11.3, 7.3, 3.7, 0] as const;
+/** Lối ra sang phải: khung sau nhanh gấp 1,67 khung trước; cụm trước ngực 1,55. */
+const QUET_RA = [0.6, 1.5, 2.7, 4.5, 7.3, 12.1, 20.1, 33, 54.1, 90.3, 152.4, 254.7, 426, 711] as const;
+const QUET_RA_NGUC = [0.6, 1.3, 2.4, 4.2, 6.9, 11.5, 18.8, 31.3, 53.5, 83, 129, 202, 302, 437] as const;
+/** Vệt dài 1,75 lần quãng đi mỗi khung 60 hình/giây, đo ở cả vào lẫn ra. */
+const VET_QUET = 1.75;
+const vaoQuet = (b: readonly number[]): Vao => ({
+  D: b[0], r: 0.75, mo: 1, huong: "phai", nhoe: 0,
+  tuDo: (k: number) => { const f = 2 * k; const v = f < 0.5 ? 1.3 * (b[0] - b[1]) : (oBang(b, Math.max(0, f - 1)) - oBang(b, f + 1)) / (Math.min(f, 1) + 1); return { x: -oBang(b, f), hopX: VET_QUET * v }; },
+});
+/** Khung cuối chỉ còn nửa số bản chữ nên rõ một nửa. */
+export const raQuet = (nguc = false): RaRieng => {
+  const b = nguc ? QUET_RA_NGUC : QUET_RA; const het = b.length;
+  return (g) => { const f = 2 * g; if (f >= het - 1e-6) return null; const sau = f + 1 < het ? oBang(b, f + 1) : oBang(b, f) * 1.6; return { x: oBang(b, f), hopX: (VET_QUET * (sau - oBang(b, Math.max(0, f - 1)))) / 2, duc: f > het - 1.5 ? 0.5 : 1 }; };
+};
+
 export const VAO = {
   mo: { D: 230, r: 0.88, mo: 10, huong: "len", nhoe: 0.4 }, // từ mở, êm (001)
   thuong: { D: 185, r: 0.8, mo: 6, huong: "len", nhoe: 0.25 },
@@ -162,7 +180,7 @@ export const VAO = {
   sauDau: { D: 150, r: 0.73, mo: 3, huong: "len", nhoe: 0.28 }, // 006
   gach: { D: 198, r: 0.83, mo: 10, huong: "len", nhoe: 0.42 }, // 050
   cuon: { D: 52, r: 0.84, mo: 13, huong: "len", nhoe: 0, tuDo: (k: number) => ({ y: oBang(CUON_Y, k), duc: oBang(CUON_RO, k) }) }, // 103, đo từng khung 29/12: mọi từ, mọi ký tự đi chung một đường; rõ một nửa sau 3 khung, rõ hẳn sau 20
-  quet: { D: 340, r: 0.75, mo: 4, huong: "phai", nhoe: 0.3 }, // 010, phanh êm
+  quet: vaoQuet(QUET_Y), quetNhanh: vaoQuet(QUET_NHANH), // 010, phanh êm
   quetLac: { D: 150, r: 0.75, mo: 2, huong: "phai", nhoe: 0.3, bang: noiBang([[0, 150], [1, 71], [2, 19], [3, -14], [4, -40], [5, -59], [6, -74], [8, -92], [10, -99], [13, -94], [16, -76], [19, -51], [22, -23], [25, 2], [28, 22], [31, 35], [37, 42], [43, 31], [49, 15], [55, 4], [62, 0]]) }, // 008
   roiTo: { D: 305, r: 0.5, mo: 4, huong: "xuong", nhoe: 0.12, lac: TAT_LAC, bang: [305, 72, -44, -92, -120, -126, -118, -104, -86, -67, -48, -31, -15, -3, 8, 15, 19, 21, 22, 20, 14, 7, 1, -3, -5, 0] }, // 094 từ to
   roiNho: { D: 108, r: 0.5, mo: 4, huong: "xuong", nhoe: 0.12, lac: { ...TAT_LAC, goc: 5 }, bang: [108, 17, -35, -65, -81, -88, -90, -87, -81, -72, -62, -41, -22, -8, 1, 4, 4, 1, -2, -4, 0] }, // 094 từ nhỏ
@@ -217,7 +235,7 @@ export const dangTat = (k: number, chop: readonly number[], fps: number, /** s�
 
 const YEN: TrangThai = { x: 0, y: 0, nhoeX: 0, nhoeY: 0, duc: 1, tiLe: 1, xoay: 0, lat: 1, co: 1 };
 const cong = (s: TrangThai, r: Partial<TrangThai>): TrangThai => ({
-  x: s.x + (r.x ?? 0), y: s.y + (r.y ?? 0), nhoeX: Math.max(s.nhoeX, r.nhoeX ?? 0), nhoeY: Math.max(s.nhoeY, r.nhoeY ?? 0), xoay: s.xoay + (r.xoay ?? 0),
+  x: s.x + (r.x ?? 0), y: s.y + (r.y ?? 0), nhoeX: Math.max(s.nhoeX, r.nhoeX ?? 0), nhoeY: Math.max(s.nhoeY, r.nhoeY ?? 0), hopX: Math.max(s.hopX ?? 0, r.hopX ?? 0), xoay: s.xoay + (r.xoay ?? 0),
   duc: s.duc * (r.duc ?? 1), tiLe: s.tiLe * (r.tiLe ?? 1), co: s.co * (r.co ?? 1), lat: s.lat * (r.lat ?? 1),
 });
 /** Ghép lối ra vào trạng thái đang giữ (đường vào `tuDo`, lối ra `rieng`). */

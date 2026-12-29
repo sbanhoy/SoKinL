@@ -15,6 +15,8 @@ ROOT="$(cd "$SELF_DIR/../.." && pwd)"
 export PATH="/opt/homebrew/bin:$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
 export LANG="en_US.UTF-8" LC_ALL="en_US.UTF-8"
 
+# 29/12: app 0.2.2 khong gui duoc ma phien Command Code (HTTP 400) -> dung DSH 0.3.0-rc.4 o ~/dsh-cli, thieu thi lui ve app.
+[ -n "${NIGHTRUN_DSH:-}" ] || { [ -x "/Users/luongthanhvanlong/dsh-cli/node_modules/.bin/dsh" ] && NIGHTRUN_DSH="/Users/luongthanhvanlong/dsh-cli/node_modules/.bin/dsh"; }
 DSH="${NIGHTRUN_DSH:-/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh}"
 CFG="$ROOT/.agents/config/dsh-headless-cc.yml"
 # P3.2 (27/11): 2 hook ECC (chan bo qua git hook, chan sua config lint) qua plugin Cordis tools/dsh-ecc. Go: DSH_ECC=0.

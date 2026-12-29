@@ -106,7 +106,7 @@ async function main() {
   try {
     const res = await fetch(`${BASE}/chat/completions`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}`, "CommandCode-Session-Id": globalThis.crypto.randomUUID() },
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(a.timeout),
     });

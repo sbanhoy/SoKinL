@@ -24,7 +24,7 @@ function stub(plan) {
       try {
         body = JSON.parse(raw || "{}");
       } catch {}
-      seen.push({ url: req.url, auth: req.headers.authorization, body });
+      seen.push({ url: req.url, auth: req.headers.authorization, session: req.headers["commandcode-session-id"], body });
       const step = plan[Math.min(i, plan.length - 1)];
       i += 1;
       const timer = setTimeout(() => {
@@ -290,4 +290,20 @@ test("reasoning: truyền thì gửi reasoning_effort, không truyền thì khô
   } finally {
     await teardown(server);
   }
+});
+
+test("mã phiên: thử lại giữ nguyên, cuộc gọi khác mã khác, truyền vào thì dùng đúng", async () => {
+  setup();
+  const { server, seen, base } = await stub([E500, reply(), reply(), reply()]);
+  process.env.CMD_BASE_URL = base;
+  const messages = [{ role: "user", content: "a" }];
+  await chat({ caller: "t", messages });
+  await chat({ caller: "t", messages });
+  await chat({ caller: "t", messages, sessionId: "phien-co-san" });
+  await teardown(server);
+  assert.equal(seen.length, 4);
+  assert.match(seen[0].session, /^[0-9a-f-]{36}$/);
+  assert.equal(seen[1].session, seen[0].session);
+  assert.notEqual(seen[2].session, seen[0].session);
+  assert.equal(seen[3].session, "phien-co-san");
 });

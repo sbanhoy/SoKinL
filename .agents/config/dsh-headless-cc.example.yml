@@ -12,6 +12,8 @@
         displayName: Command Code
         api: openai-completions
         baseURL: https://api.commandcode.ai/provider/v1
+        compat:
+          promptCacheKeyMode: enabled
         headers:
           Authorization: "Bearer <CC_API_KEY>"
         models:

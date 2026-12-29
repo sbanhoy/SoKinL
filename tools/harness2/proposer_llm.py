@@ -20,6 +20,7 @@ import tempfile
 import time
 import urllib.error
 import urllib.request
+import uuid
 from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
@@ -404,6 +405,7 @@ class LLMProposer(Proposer):
                 "User-Agent": USER_AGENT,
                 "Accept": ACCEPT,
                 "Authorization": f"Bearer {key}",
+                "CommandCode-Session-Id": str(uuid.uuid4()),
                 "Content-Type": "application/json",
             },
             method="POST",

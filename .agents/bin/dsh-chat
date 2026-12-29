@@ -10,7 +10,9 @@ const SELF_PATH = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(SELF_PATH);
 
 const WORKSPACE_ROOT = path.resolve(__dirname, '../..');
-const DSH_BIN = process.env.DSH_BIN || '/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh';
+// 29/12: app 0.2.2 không gửi được mã phiên Command Code (HTTP 400) nên ưu tiên DSH 0.3.0-rc.4.
+const DSH_MOI = '/Users/luongthanhvanlong/dsh-cli/node_modules/.bin/dsh';
+const DSH_BIN = process.env.DSH_BIN || (fs.existsSync(DSH_MOI) ? DSH_MOI : '/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh');
 const CONFIG_FILE = path.join(WORKSPACE_ROOT, '.agents/config/dsh-headless-cc.yml');
 const STATE_DIR = path.resolve(process.env.DSH_CHAT_STATE_DIR || path.join(WORKSPACE_ROOT, '.agents/state'));
 const STATE_FILE = path.join(STATE_DIR, 'dsh-chat-sessions.json');

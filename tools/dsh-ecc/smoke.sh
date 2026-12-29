@@ -18,6 +18,8 @@ WS="$(cd "$(dirname "$0")/../.." && pwd)"
 D="$WS/tools/dsh-ecc"
 PATCH_ECC="$D/ecc.patch.yml"
 PATCH_CC="$WS/.agents/config/dsh-headless-cc.yml"
+# 29/12: app 0.2.2 khong gui duoc ma phien Command Code (HTTP 400) -> dung DSH 0.3.0-rc.4 o ~/dsh-cli, thieu thi lui ve app.
+[ -n "${DSH_BIN:-}" ] || { [ -x "/Users/luongthanhvanlong/dsh-cli/node_modules/.bin/dsh" ] && DSH_BIN="/Users/luongthanhvanlong/dsh-cli/node_modules/.bin/dsh"; }
 DSH="${DSH_BIN:-/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh}"
 TIMEOUT_S=300
 DRY=0

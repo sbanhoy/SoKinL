@@ -14,7 +14,9 @@ mkdir -p "$LOGDIR" "$STATE"
 LOG="$LOGDIR/limit-resume-boot.log"
 : > "$LOG"
 say() { printf '[%s] %s\n' "$(date '+%H:%M:%S')" "$*" | tee -a "$LOG"; }
-DSH_BIN="/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh"
+# 29/12: app 0.2.2 khong gui duoc ma phien Command Code (HTTP 400) -> dung DSH 0.3.0-rc.4 o ~/dsh-cli, thieu thi lui ve app.
+[ -n "${DSH_BIN:-}" ] || { [ -x "/Users/luongthanhvanlong/dsh-cli/node_modules/.bin/dsh" ] && DSH_BIN="/Users/luongthanhvanlong/dsh-cli/node_modules/.bin/dsh"; }
+DSH_BIN="${DSH_BIN:-/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh}"
 
 say "=== STEP 1: nối engine kit thiếu vào ~/.claude/skills ==="
 for k in explainer-ai-for-business-music explainer-english-learning-music; do

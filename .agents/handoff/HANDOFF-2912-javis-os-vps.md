@@ -55,3 +55,13 @@ Chưa commit: AGENTS.md, map/he-thong/javis-os.md, map/00-bat-dau.md (file này 
 - DSH app 0.2.2-rc.5 không hỗ trợ promptCacheKeyMode -> cài DSH 0.3.0-rc.4 ở ~/dsh-cli (như VPS); run-task, night-run,
   dsh-chat, limit-resume trỏ sang đó. Lui: ~/claude-bridge/run-task.v4-pre-dsh03-2912.sh. App DSH (giao diện) vẫn lỗi tới khi anh cập nhật.
 - Còn: sre-daemon trên Mac đang chạy mã cũ, cần khởi động lại (R3, chờ anh); anh bật 2FA Javis; nối AI nhóm (2).
+
+## 29/12 ~15h45: anh muốn Javis có trang riêng trên tên miền (CHƯA mở)
+- Cách làm: javis.sokinl.io.vn, tunnel RIÊNG tên `javis` (không restart sokinl-tunnel của khách), trỏ 127.0.0.1:7777 trên VPS.
+- Thứ tự: Cloudflare Access (chỉ email anh, mã một lần) -> tunnel + service -> DNS -> JAVIS_SECURE_COOKIE=1 -> thử Chrome + điện thoại.
+- Vướng: auto mode chặn mcp__claude_ai_Cloudflare__execute (kể cả chỉ đọc). Chờ anh cho phép hoặc tự tạo Access. Không đi vòng bằng cert.pem.
+- Anh hỏi sao còn dùng Mac: đã đề xuất tắt studio, sre-daemon, night-run, tick trên Mac + xoá ~/dsh-cli + sửa luật «xưởng ở VPS»; CHỜ anh gật.
+
+## 29/12 ~15h50: anh duyệt, ĐÃ tắt studio, sre-daemon, night-run, tick trên Mac; xoá ~/dsh-cli; sửa luật «xưởng ở VPS» (Mac + VPS)
+Script trỏ ~/dsh-cli tự lùi về app DSH cũ. MCP sokinl-studio trên Mac có thể không dùng được vì Studio Mac đã tắt (chưa thử).
+Còn: mở javis.sokinl.io.vn (chờ quyền Cloudflare), 2FA, AI nhóm (2).

@@ -1,12 +1,14 @@
 ---
 loai: he-thong
-cap_nhat: 2026-11-27
+cap_nhat: 2026-12-29
 nguon: PlistBuddy trên Mac 25/11 (StartInterval, StartCalendarInterval); .agents/state/backup.log; sre-daemon.log; BAN_DO/20_van-hanh-su-co.md; kiểm kê mac-org 24/11; task p34 + plan sokinl-tu-chay 27/11
 chu_so_huu: Claude PC; bật/gỡ job: anh Long (R3)
 ---
 # Lịch chạy của Mac
 
 Xem thêm [[dich-vu]], [[tong-quan-may]], [[su-co-thuong-gap]]. Giờ là giờ Việt Nam. Crontab: trống (`crontab -l` báo không có).
+
+> **29/12/2026 (anh Long duyệt):** đã tắt `night-run`, `tick`, `sre-daemon`, `studio` trên Mac; trên VPS chưa có việc đêm và trực ca thay thế. `sre-daemon` tắt thì backup nội bộ `.agents/backups/` trên Mac không tự tạo bản mới. Xem [[dich-vu]].
 
 ## Job đang nạp trong launchd (25/11)
 | Job | Lịch | Làm gì | Ghi chú |

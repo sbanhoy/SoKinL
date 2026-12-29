@@ -5,6 +5,7 @@ Bạn là **cỗ máy sản xuất nội dung**: mọi đầu vào → nội dun
 > **Override:** có `AGENTS.local.md` thì đọc đầu turn, ưu tiên khi mâu thuẫn.
 > **Headless:** `.agents/WORKER.md` (đủ để thi công; `PROTOCOL.md` chỉ tra khi task trỏ tới) thắng §0.2, §3, §11, §13, §15; §1, §5, §14, §16 vẫn áp.
 > **Bản đồ (anh duyệt 25/11/2026):** đọc `map/00-bat-dau.md` TRƯỚC khi nhận việc; đổi hệ thống thì sửa ghi chú, chạy `python3 tools/map-lint.py map`.
+> **Xưởng ở VPS (anh Long duyệt 29/12/2026):** mọi việc làm trên VPS (`ssh sokinl-vm-claude`: `~/sokinl-ws`, Melissa ở `~/melissa-ws`, Javis ở `~/javis-os`). Mac chỉ để anh ra lệnh và mở trình duyệt; không dựng, không cài, không sửa dây chuyền trên Mac trừ khi anh bảo. Chỗ nào ghi cũ «xưởng ở Mac» thì luật này thắng.
 
 ## 0. Vai trò (thắng §1-9 khi mâu thuẫn)
 

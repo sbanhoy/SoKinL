@@ -3,7 +3,7 @@ import type { Vao } from "./dong";
 import { type CachKhoa, type Cot, beNgang, chongCot, doiCot, khoaHang, tuTrong } from "./khoa";
 import { type TenVai, VAI, type Vai, doChu } from "./phong";
 
-export type Ton = "trang" | "den" | "bac" | "sang" | "vang" | { mau: string } | { dao: string } | Neon | /** ruột chữ là ảnh hoặc chuyển sắc CSS, gắn theo chữ */ { ruot: string; /** dải màu chạy qua chữ: % mỗi khung */ chay?: number };
+export type Ton = "trang" | "den" | "bac" | "bacNgang" | "sang" | "vang" | { mau: string } | { dao: string } | Neon | /** ruột chữ là ảnh hoặc chuyển sắc CSS, gắn theo chữ */ { ruot: string; /** dải màu chạy qua chữ: % mỗi khung */ chay?: number };
 /** Biển đèn: mặt chữ chuyển sắc dọc `day` -> `sang` -> `day`, quầng màu sẫm hơn. */
 export type Neon = { day: string; sang: string; quang: string };
 export type Bong = [dx: number, dy: number, nhoe: number, dam: number];
@@ -59,7 +59,7 @@ export type HangXep = CachKhoa & {
 type Dat = { m: Nhom; y: number };
 /** Sáng hay tối của một mảnh: hai hàng khác nhóm thì dấu đè lên nhau vẫn đọc được. */
 export const sac = (t: Ton): string => {
-  if (typeof t === "string") return t === "trang" || t === "sang" ? "trang" : t;
+  if (typeof t === "string") return t === "trang" || t === "sang" ? "trang" : t === "bacNgang" ? "bac" : t;
   const ma = "ruot" in t ? t.ruot : "mau" in t ? t.mau : ""; // chữ đen vệt xám vẫn là đen, trắng ngà vẫn là trắng
   const hex = [...ma.matchAll(/#([0-9a-f]{3,6})\b/gi)].map(([, h]) => (h.length === 3 ? [...h].map((c) => c + c).join("") : h)).map((h) => [0, 2, 4].map((k) => parseInt(h.slice(k, k + 2), 16)));
   if (hex.length && hex.every((c) => Math.max(...c) - Math.min(...c) < 40)) { const m = hex.reduce((a, c) => a + c[0], 0) / hex.length; return m < 110 ? "den" : m > 190 ? "trang" : "xam"; }

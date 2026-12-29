@@ -10,6 +10,19 @@ Ba đến bốn từ chữ thường siêu đậm, mỗi từ một dòng, trồ
 
 **A Gió sáng, bật gấp + K Hút ngược (Bright Whoosh + Reverse Cymbal)** · kêu: gió khi dòng đầu trồi; hút ngược dồn vào khung chữ bị hút về đầu · vì sao: khối đậm trồi rồi bị hút. Mốc máy: `A@mo+2:1 K@ra:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
 
+## Số đo từng khung (mốc 006, đo lại 29/12/2026, bản anh Long duyệt)
+
+Đơn vị: khung gốc 59,94 hình/giây. Khi khác với mục «Công thức đã thử» hoặc «đọc mắt» ở dưới thì lấy số ở đây.
+
+- **Font:** `KhoiThoVN-900.ttf` (vai `khoiTho`, giãn -0,053em), ghép ở `assets/reusable/fonts/khoi-tho/lam.py`.
+- **Vào:** Now 5, this 15, home 26, is 57, worth 61, catching 66. Cả sáu từ đi chung một đường: bắt đầu thấp hơn 192 px, rõ hẳn sau 7 khung, còn trườn tới khung 29 (`TROI_Y`, `TROI_RO`, `TROI_NHOE` trong `dong.ts`). Từng từ còn lắc quanh tâm khối, chậm dần (`lacTroi`).
+- **Cụm một ra:** bị hút về đỉnh đầu ở khung 51-54, tâm hút (546, 800) (`NAC_HUT`). Loé từ khung 55 (`LoeTruot`): cảnh cháy sáng, vọt lên rồi trượt xuống, dừng ở khung 23 sau loé.
+- **Cụm hai:** catching tắt ở khung 80-81, 84-85, 88-89. Tan từng dòng: is 155-162, worth 160-167, catching 163-170.
+- **Chất:** this là bạc vệt dọc (`bac`), worth là bạc vệt ngang (`bacNgang`).
+- **Câu Việt đã duyệt:** «Nay / em / khoe», rồi «nhà / em / trong xanh».
+- **Dấu tiếng Việt:** dấu của dòng dưới không được chạm dòng trên, kể cả khi dòng trên là bạc, vì bạc có mảng trắng («mất» từng đọc thành «mât»). Câu có dấu mũ, sắc ở dòng dưới thì dòng tự giãn ra.
+- **Lệch nhỏ còn lại:** is sáng lên chậm hơn gốc khoảng 1 khung (khung 61-62); vệt bạc của worth hơi rộng hơn gốc.
+
 ## Công thức đã thử (mốc 006)
 
 Poppins ExtraBold, letter-spacing -0.07em, scaleX khoảng 1,04. Cụm 1 (hộp 740x550, gốc 190,480): Now 134px x234 chân186 xoay1,7; this 134px x194 chân270 xoay1,3; home 170px x133 chân358 xoay1. Cụm 2: is 130px x270 chân182; worth 130px x149 chân269; catching 145px x58 chân364. Lớp: dòng dưới đè dòng trên, tất cả sau người. Vào: y(k)=150*0,73^k px từ dưới lên, k khung 30fps; nhoè dọc stdDev=0,28*vận tốc(px/khung); mờ 0,2/0,5/0,85/1 ở khung 0-3. Khung đầu tính từ t=0,2s: Now -3, this 2, home 7, is 19 đến 22, worth 22, catching 26. catching tắt hẳn ở khung 8,10,12 sau vào. Màu #fdfdfd đục; this = gradient ngang 93deg trắng 0-22%, xám #dddcde đến #d9d8da 23-63%, trắng 64-77%, vạch #a9a8aa 80%, #cfcecf 82-87%, trắng; worth = gradient 176deg trắng, vạch #a5a4a6 ở 36%, trắng, #c0bfc2 ở 52%, trắng từ 66%, phủ xám nhạt #e0dfe3 70% ở phần rth. Đổi cụm: khung +633 bản chính mờ còn 0,72 kèm 6 bản thu nhỏ 0,96 đến 0,45 quanh đỉnh đầu; khung +667 chỉ còn 26 bản chồng tỉ lệ 0,60 xuống 0,10, mỗi bản đục 0,068; +700 loé trắng. Ra cụm 2: đứng yên, mờ từng dòng từ trên xuống, mỗi dòng khoảng 5 khung (ở +2533: is 0, worth 0,33, catching 0,78).

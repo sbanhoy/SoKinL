@@ -36,21 +36,26 @@ export const bayRa = (dai: number, D: number, mu = 1.6, khep = 0): RaRieng => {
   return (g, hang = 0) => (g >= dai ? null : { y: y(g) - hang * khep * Math.max(0, g / dai - 0.35) ** 2 * 2.4, nhoeY: Math.min(24, (y(Math.max(0, g - 1)) - y(g)) * 0.4), duc: 1 - (g / dai) ** mu });
 };
 
-/** Con lắc của từ trồi lên (006), khớp từng khung ở clip gốc, lệch trung bình 0,16 độ: vào nghiêng trái, vọt sang phải ở khung 11, mỗi nửa nhịp 13 khung còn 0,65. Xoay quanh tâm CẢ KHỐI, giờ tính riêng từng từ. */
-export const lacTroi = (k: number, bien: number): number => (k < 0 ? 0 : bien * Math.exp(-k / 30) * Math.sin((2 * Math.PI * (k - 5.5)) / 26.5));
+/** Con lắc của từ trồi lên (006), đo lại 29/12 ở đủ 60 hình/giây trên sáu từ tới hết lúc giữ, lệch trung bình 0,15 độ: vào nghiêng trái, qua giữa ở khung 7,6, vọt sang phải ở khung 14, lắc chậm dần chứ không đứng hẳn. Xoay quanh tâm CẢ KHỐI, giờ tính riêng từng từ. */
+export const lacTroi = (k: number, bien: number): number => (k < 0 ? 0 : bien * Math.exp(-k / 44.6) * Math.sin((2 * Math.PI * (k - 7.6)) / 25.9));
 /** Biên lắc, độ: từ thường và từ to nhất ở dòng cuối. */
-export const lacTroiTu = (k: number, cuoi: boolean): number => lacTroi(k, cuoi ? 1.9 : 2.9);
+export const lacTroiTu = (k: number, cuoi: boolean): number => lacTroi(k, cuoi ? 1.53 : 2.55);
 
 const TAT_LAC: Lac = { goc: 4.2, tat: 20, chuKy: 28, x: 9, tre: 5 };
 /** Nội suy trong bảng, hết bảng giữ số cuối. */
 const oBang = (b: readonly number[], k: number) => { const i = Math.min(b.length - 1, Math.max(0, Math.floor(k))); const sau = b[Math.min(b.length - 1, i + 1)]; return b[i] + (sau - b[i]) * Math.min(1, Math.max(0, k - i)); };
 const CUON_Y = [52, 42.4, 35.3, 29.9, 25.4, 21.5, 18.1, 15.2, 12.9, 10.8, 8.9, 7.2, 5.8, 4.6, 3.6, 2.65, 1.9, 1.3, 0.85, 0.42, 0.2, 0];
 const CUON_RO = [0.16, 0.36, 0.46, 0.55, 0.62, 0.67, 0.72, 0.77, 0.81, 0.84, 0.87, 0.89, 0.91, 0.93, 0.94, 0.955, 0.965, 0.975, 0.98, 0.99, 1];
+/** 006 đo từng khung 60 hình/giây 29/12: sáu từ đi chung một đường, còn trườn tới khung 29; ba bảng chung một nhịp, mỗi ô nửa khung. */
+const TROI_Y = [192, 164.5, 139, 116, 97, 81, 68, 57.7, 48.8, 41.2, 34.7, 29.3, 24.5, 20.6, 17.2, 14.3, 11.8, 9.8, 7.8, 6.2, 4.8, 3.8, 2.9, 2.2, 1.6, 1.1, 0.7, 0.4, 0.15, 0];
+const TROI_RO = [0.14, 0.31, 0.46, 0.59, 0.72, 0.84, 0.96, 1];
+const TROI_NHOE = [14, 18, 17, 15, 13, 11, 9.4, 7.6, 5.8, 4.4, 3.3, 2.4, 1.7, 1.1, 0.6, 0.3, 0];
 export const VAO = {
   mo: { D: 230, r: 0.88, mo: 10, huong: "len", nhoe: 0.4 }, // từ mở, êm (001)
   thuong: { D: 185, r: 0.8, mo: 6, huong: "len", nhoe: 0.25 },
   chot: { D: 200, r: 0.8, mo: 4, huong: "len", nhoe: 0.3 }, // 001, 079
   gat: { D: 180, r: 0.68, mo: 8, huong: "len", nhoe: 0.22 }, // 127
+  troiKhoi: { D: 192, r: 0.7, mo: 4, huong: "len", nhoe: 0, tuDo: (k: number) => ({ y: oBang(TROI_Y, 2 * k), duc: oBang(TROI_RO, 2 * k), nhoeY: oBang(TROI_NHOE, 2 * k) }) }, // 006
   sauDau: { D: 150, r: 0.73, mo: 3, huong: "len", nhoe: 0.28 }, // 006
   gach: { D: 198, r: 0.83, mo: 10, huong: "len", nhoe: 0.42 }, // 050
   cuon: { D: 52, r: 0.84, mo: 13, huong: "len", nhoe: 0, tuDo: (k: number) => ({ y: oBang(CUON_Y, k), duc: oBang(CUON_RO, k) }) }, // 103, đo từng khung 29/12: mọi từ, mọi ký tự đi chung một đường; rõ một nửa sau 3 khung, rõ hẳn sau 20
@@ -84,6 +89,10 @@ const RA_QUET = [0, 9, 33, 70, 150, 400]; // 010
 const RA_ROI = [0, 9, 22, 42, 65, 111]; // 124
 const theoBang = (b: readonly number[], g: number) => { const i = Math.floor(g); return b[i] + ((b[i + 1] ?? b[i]) - b[i]) * (g - i); };
 export const HUT = 2; // số khung bị hút về đỉnh đầu (006)
+/** Mỗi nửa khung một nấc: [tỉ lệ, độ rõ] của từng bản chồng, đo ở khung 51-54. Bản đầu còn nguyên cỡ và mờ, ba nấc sau là vệt nhoè kéo thẳng về đỉnh đầu, ngắn dần. */
+const vet = (n: number, tu: number, den: number, ro: number): Array<[number, number]> => Array.from({ length: n }, (_, j) => [tu + ((den - tu) * j) / (n - 1), ro]);
+const NAC_HUT: ReadonlyArray<ReadonlyArray<[number, number]>> = [[[1, 0.7], ...vet(20, 0.97, 0.2, 0.045)], vet(48, 0.95, 0.08, 0.048), vet(32, 0.57, 0.05, 0.055), vet(16, 0.24, 0.03, 0.07)];
+export const banHut = (g: number) => NAC_HUT[Math.min(NAC_HUT.length - 1, Math.max(0, Math.floor(2 * g + 1e-6)))];
 
 /** Bay lên khi ra (127): bắt đầu gần như đứng yên, mỗi khung nhanh hơn 1,2 lần, tới -262 px ở 700 ms. */
 const quangBay = (g: number) => 5.65 * (Math.pow(1.73, g / 3) - 1);

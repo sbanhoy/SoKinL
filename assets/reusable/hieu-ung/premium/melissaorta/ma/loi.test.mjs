@@ -134,11 +134,13 @@ test("chồng cột: gộp hai hàng, dời đúng", () => {
   assert.deepEqual([...t.duoi], [0, 105, 105]);
 });
 
-test("con lắc của từ trồi khớp clip gốc 006: «worth» và «catching»", () => {
-  // [khung từ lúc vào, góc đo], đã trừ độ lệch của khung mốc
-  for (const [k, g] of [[11, 1.7], [18, 0.6], [26, -1.2], [38, 0.7]]) gan(lacTroiTu(k, false), g, 0.45);
-  for (const [k, g] of [[10, 1.3], [24, -0.8], [35, 0.5]]) gan(lacTroiTu(k, true), g, 0.45);
+test("con lắc của từ trồi khớp clip gốc 006: «this», «is», «home», «catching»", () => {
+  // [khung 30 hình/giây từ lúc vào, góc đo], đo lại 29/12 ở đủ 60 hình/giây, đã trừ độ nghiêng gốc của từng từ
+  for (const [k, g] of [[4.5, -1.81], [8.5, 0.42], [12.5, 1.88], [16.5, 1.67]]) gan(lacTroiTu(k, false), g, 0.45); // this
+  for (const [k, g] of [[2.25, -1.94], [7.25, -0.25], [14.25, 1.61], [17.75, 1.23], [31.25, -1.02], [47.25, -0.31]]) gan(lacTroiTu(k, false), g, 0.45); // is
+  for (const [k, g] of [[4, -0.99], [8, 0.15], [12, 0.96]]) gan(lacTroiTu(k, true), g, 0.45); // home
+  for (const [k, g] of [[12.25, 1.14], [14.75, 1.25], [27.25, -0.84], [39.75, 0.53], [46.75, -0.11]]) gan(lacTroiTu(k, true), g, 0.45); // catching
   assert.ok(lacTroiTu(0, false) < -2, "vào là đã nghiêng trái");
   assert.equal(lacTroiTu(-1, false), 0);
-  assert.ok(Math.abs(lacTroiTu(120, false)) < 0.1, "cuối cùng đứng yên");
+  assert.ok(Math.abs(lacTroiTu(240, false)) < 0.05, "tắt dần tới đứng yên");
 });

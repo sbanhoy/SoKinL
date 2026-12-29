@@ -39,16 +39,28 @@ const DAY_103 = [0.2, 1.1, 3.2, 6.7, 12.8, 22.5, 34, 43.7, 51.1];
 const MO_103 = [1, 0.985, 0.97, 0.91, 0.835, 0.7, 0.54, 0.41, 0.3];
 const oBang = (b: readonly number[], k: number) => { const i = Math.min(b.length - 1, Math.max(0, Math.floor(k))); const s = b[Math.min(b.length - 1, i + 1)]; return b[i] + (s - b[i]) * Math.min(1, Math.max(0, k - i)); };
 
+/** 006, đo 29/12: cỡ, bước dòng, độ lệch tâm từng dòng so với dòng cuối; `de` = nét đứng chọc lên dòng trên, em. Nhiều hơn ba dòng thì dòng đầu dùng lại số của dòng một. */
+type SoKhoi = { co: readonly [number, number, number]; de: readonly [number, number]; lech: readonly [number, number]; buoc: number; bac: "bac" | "bacNgang" };
+const khoiTho = (cau: Cum[][], { co, de, lech, buoc, bac }: SoKhoi): Nhom => {
+  const n = cau.length;
+  const tu = (i: number) => Math.max(0, 3 - n + i); // dòng cuối luôn lấy số của dòng ba
+  const hang = cau.map((d, i) => chu(loi(d), "khoiTho", co[tu(i)], VAO.troiKhoi, { ton: co_(d, "khoa") ? bac : "trang", lop: i }));
+  const rong = hang.map(beNgangNhom);
+  return doc(hang.map((h, i): HangXep => {
+    const c = co[tu(i)]; const l = i === n - 1 ? 0 : (rong[n - 1] - rong[i]) / 2 + lech[Math.min(1, tu(i))];
+    return { n: h, khe: 0.05 * c, deDau: 0.02 * c, /* bạc có mảng trắng: dấu đè lên là mất («mất» thành «mât») */ de: de[Math.max(0, tu(i) - 1)] * c, buoc: buoc * c, lui: l, nguong: 0.95 * c, cacLui: [-90, -60, -30, 30, 60, 90].map((x) => l + x) };
+  }));
+};
+/** 006 cụm sau: mỗi dòng tan trong tám khung 60 hình/giây. */
+const TAN_006 = [0.94, 0.84, 0.73, 0.61, 0.49, 0.36, 0.2, 0.05];
+
 export const KIEU_MO: Record<string, KieuMo> = {
   ...KIEU_KHOI,
   ...KIEU_MAT,
   "heavy-lowercase-interlock-rise": {
     nguon: "006 «Now / this / home»",
-    dung: (cau) => doc(cau.map((d, i): HangXep => {
-      const co = i === cau.length - 1 ? 190 : 150;
-      return { n: chu(loi(d), "popDam", co, VAO.sauDau, { ton: co_(d, "khoa") ? "bac" : "trang", lop: i }), khe: 0.06 * co, de: 0.2 * co, buoc: 0.6 * co, lui: (cau.length - 1 - i) * 46, nguong: 0.95 * co, cacLui: [0, 30, 60, 90, 120, 150, 180] };
-    })),
-    nhip: (i) => i * 5, lacTu: lacTroiTu, ra: "hut", raLech: () => 0, bong: [4, 5, 5, 0.3], // 006 cụm đầu: cả khối bị hút về đỉnh đầu trong hai khung
+    dung: (cau) => khoiTho(cau, { co: [134, 153, 178], de: [0.225, 0.25], lech: [0, -55], buoc: 0.47, bac: "bac" }),
+    nhip: (i) => [0, 5, 10.5][i] ?? 10.5 + 5 * (i - 2), lacTu: lacTroiTu, ra: "hut", raLech: () => 0, bong: [4, 5, 5, 0.3], // 006 cụm đầu: cả khối nhoè toả về đỉnh đầu trong hai khung
   },
   "big-small-brick-jigsaw": {
     gian: { popDam: -0.025 }, // đo gốc 058: She's, Sell, Listing đều -0,02
@@ -181,8 +193,8 @@ KIEU_MO["roll-up-coda"] = {
 KIEU_MO["heavy-lowercase-interlock-flicker"] = {
   ...KIEU_MO["heavy-lowercase-interlock-rise"],
   nguon: "006 «is / worth / catching»",
-  dung: (cau, o) => { const n = KIEU_MO["heavy-lowercase-interlock-rise"].dung(cau, o); return { ...n, mieng: n.mieng.map((m) => (m.hang === cau.length - 1 ? { ...m, chop: true } : m)) }; },
-  nhip: (i) => [0, 2, 3][i] ?? 3 + i, ra: (g) => (g >= 3 ? null : { duc: 1 - (g + 0.5) / 3 }), raLech: (i) => i * 2, chop: [8, 10, 12],
+  dung: (cau) => { const n = khoiTho(cau, { co: [135, 140, 152], de: [0.13, 0.15], lech: [-50, -22], buoc: 0.6, bac: "bacNgang" }); return { ...n, mieng: n.mieng.map((m) => (m.hang === cau.length - 1 ? { ...m, chop: true } : m)) }; },
+  nhip: (i) => [0, 2.5, 5][i] ?? 5 + 2.5 * (i - 2), ra: (g) => (g >= 4 ? null : { duc: oBang(TAN_006, 2 * g) }), raLech: (i) => [0, 2.5, 4][i] ?? 4 + 1.5 * (i - 2), chop: [7, 9, 11],
 };
 /** Ghi thêm kiểu vào bảng (các tệp trong nhom/ tự gọi khi được import). */
 export const themKieu = (bang: Record<string, KieuMo>) => { for (const [ten, k] of Object.entries(bang)) KIEU_MO[ten] = k; };

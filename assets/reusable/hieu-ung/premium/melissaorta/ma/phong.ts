@@ -17,6 +17,7 @@ const TEP: Array<[string, string, FontFaceDescriptors]> = [
   ["MoStix", "STIXTwoText-VF.ttf", { weight: "400 700" }], ["MoJakartaXien", "JakartaXienVN-600.ttf", { weight: "600", style: "italic" }], // 040
   ["MoInterKhia", "InterKhiaVN-600.ttf", { weight: "600" }], // 025
   ["MoLexendGia", "LexendGiaVN-600.ttf", { weight: "600" }], // 052: thân Lexend Exa, số Manrope (assets/reusable/fonts/lexend-gia)
+  ["MoKhoiTho", "KhoiThoVN-900.ttf", { weight: "900" }], // 006: thân Outfit, N Be Vietnam Pro, c Gabarito, g t vẽ theo khung gốc (assets/reusable/fonts/khoi-tho)
   ["MoSoNguc", "SoNguc-900.ttf", { weight: "900" }], // 011: chỉ có chữ số, vẽ theo khung gốc (assets/reusable/fonts/so-nguc-melissa)
   ["MoBaloo", "Baloo2-ExtraBold.ttf", { weight: "800" }], ["MoOswald", "Oswald-VF.ttf", { weight: "200 700" }], ["MoBodoni", "LibreBodoni-Italic-VF.ttf", { weight: "400 700", style: "italic" }],
 ];
@@ -25,6 +26,7 @@ const TEP: Array<[string, string, FontFaceDescriptors]> = [
 export type Vai = { ho: string; net: number; nghieng?: boolean; gian: number; /** khe từ cộng thêm, em */ gianTu?: number; /** ép ngang, 1 = nguyên */ ep?: number };
 export const VAI = {
   popDam: { ho: "MoPoppins", net: 800, gian: -0.05 }, popDam7: { ho: "MoPoppins", net: 700, gian: -0.052 },
+  khoiTho: { ho: "MoKhoiTho", net: 900, gian: -0.053 }, // 006: chữ thường to 0,77 chữ hoa, đuôi ngắn
   popVua: { ho: "MoPoppins", net: 500, gian: -0.02 }, popDam6: { ho: "MoPoppins", net: 600, gian: -0.04 },
   popManh: { ho: "MoPoppins", net: 300, gian: -0.035 }, popRatManh: { ho: "MoPoppins", net: 200, gian: -0.035 },
   grotManh: { ho: "MoInterTight", net: 300, gian: -0.045 }, grotVua: { ho: "MoInterTight", net: 500, gian: -0.02 },

@@ -3,7 +3,7 @@ import { type CanhThu, registerRootThu, gocThu } from "../khung-thu";
 import { theoBang } from "./chuyen-dong-goc";
 import { GoMay, KIEU, TruotO } from "./dong-rieng-a";
 
-const TU_TRUOT = { cau: "căn|nhà|xem", sau: "xem|cho|xong", cuoi: "Bạn|muốn|thử?", chuSau: "Nay", lenNow: 215, hop: { x: 370, y: 1010, rong: 330, cao: 330 }, otich: { x: 835, y: 640, so: 3 } };
+const TU_TRUOT = { cau: "giữ|nhà|bằng", sau: "bằng|cọc|nhỏ", cuoi: "Hỏi|em|ngay nhé", chuSau: "Nay", lenNow: 215, hop: { x: 370, y: 1010, rong: 330, cao: 330 }, otich: { x: 835, y: 640, so: 3 } };
 const CANH: CanhThu[] = [
   { ten: "rolling-word-slots", nen: "t-ngoai", nguoi: "t-ngoai-nguoi", ve: () => null, veCa: (m, nen, nguoi) => <>{nen}<TruotO {...m} kt={m.kt - 5} {...TU_TRUOT} lop="sau" />{nguoi}<TruotO {...m} kt={m.kt - 5} {...TU_TRUOT} lop="truoc" /></> },
   { ten: "serif-italic-cascade-in-drop-out", nen: "t-ngoai", nguoi: "t-ngoai-nguoi", truoc: true, ve: (m) => <ChuMo {...m} kt={m.kt - 2} kieu="serif-italic-cascade-in-drop-out" cau="Nhắn em ngay" hop={{ x: 200, y: 1130, rong: 660, cao: 240, can: "giua" }} /> },

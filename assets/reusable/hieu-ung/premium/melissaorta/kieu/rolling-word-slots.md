@@ -2,7 +2,7 @@
 
 Từ bật cứng đúng tiếng nói, từ cuối cụm cũ thành dòng đầu cụm mới, rồi thay từng từ tại chỗ.
 
-**Họ:** Chuyển động riêng · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
+**Họ:** Chuyển động riêng · **Điểm:** 4/5 · **Đã dựng nhại:** rồi, đo từng khung 29/12/2026 (anh Long duyệt)
 
 ## Tiếng
 
@@ -11,6 +11,21 @@ Từ bật cứng đúng tiếng nói, từ cuối cụm cũ thành dòng đầu
 ## Công thức (đọc mắt, chưa dựng thử)
 
 Grotesk kiểu Helvetica nét 500-700, giãn -0.06 em, tỉ lệ cỡ 0.44 / 1 / 0.69, một từ màu #3DB9E1. Từ mới bật 1 khung hoặc trượt từ trái 410 px trong 9 khung (đục 0.4 lên 1) về mép phải chung. Đường chân 0.77-1.0 lần cao nét lên. Lớp sau người có từ Now đen cao 344 px trồi 280 px trong 9 khung.
+
+## Số đo từng khung (29/12/2026, thay phần đọc mắt khi hai bên lệch nhau)
+
+Mã: `ma/nhom/dong-rieng-a.tsx`, component `TruotO`. Khung rộng 1080, 30 hình/giây, khung 0 là lúc từ lớn bắt đầu trồi.
+
+- **Font:** cả cụm là một họ grotesk nét 600, giãn -0,061 em. Chữ thường trùng Inter Display 600; chữ N gốc có khía mực cong mà không font Google nào có, nên dùng Inter vẽ lại chữ N (`InterKhiaVN-600`, tạo bằng `fonts/dynapuff-castoro-vn/khia_67.py`).
+- **Cỡ:** từ lớn 473, dòng màu 166,5, dòng trắng 116, dòng nhỏ 71. Màu #33B1EA, từ lớn đen thuần.
+- **Mốc:** dòng nhỏ khung 10, dòng màu 14, dòng trắng 20, cụm hai 27 (dòng cuối 29), cụm cuối thay từng từ từ khung 48, mỗi từ 3 khung, tắt cứng khung 60.
+- **Từ lớn:** trồi 269, 202, 146, 103, 67, 41, 22, 10, 3, 0 px; tắt cứng lúc cụm hai vào.
+- **Từ đổi chỗ:** từ cuối cụm một trôi từ dòng ba lên dòng một trong 10 khung, chậm ở hai đầu.
+- **Từ trượt:** từ trái 418 px về 0 trong 13 khung, đục 0,6 lên 1 trong 8 khung.
+- **Ô tích:** nét chạy vẽ khung và dấu tích cùng lúc 18 khung, ô sau trễ 4 khung, mờ dần khi cụm cuối vào.
+- **Chân dòng:** nhỏ tới màu 88, màu tới trắng 68, cụm hai 61 và 85. Cụm cuối cao hơn 8 px; từ nối thêm thấp hơn 10 px.
+- **Tiếng Việt:** thân chữ được lấn nhau như gốc, còn dấu, chấm nặng và đuôi g, y phải hở (móc g chạm chữ dưới sẽ đọc thành dấu). Dòng có dấu vì vậy thưa hơn gốc.
+- **Chọn từ lớn:** đầu người che khúc giữa, nên chọn từ còn đoán được khi mất giữa («Nhà» được, «Nay» thành «N y»).
 
 ## Khi nào dùng
 

@@ -32,6 +32,18 @@ chu_so_huu: anh-long
 - Hỏi thử: `sudo -n docker exec -i javis timeout 110 python3 - hoi < ~/javis-backup-20261229-sokinl/hoi-sokinl.py`; đổi `hoi` thành `ghi` để thử ghi, phải bị từ chối.
 - Gỡ: bỏ dòng `tai-lieu/sokinl` trong `compose.yml` rồi áp cấu hình.
 
+## Cộng sự trong bộ não «SoKinL» (anh Long giao 29/12/2026)
+| Cộng sự | Não | Việc |
+|---|---|---|
+| Mentor | Claude Pro, `opus`, mức nghĩ medium | Tư vấn, viết phiếu việc, soát kết quả |
+| Nhân viên | DeepSeek `deepseek-v4.1-flash`, mức nghĩ high | Làm tay chân theo phiếu |
+
+- Quy trình «Mentor giao, Nhân viên làm»: Mentor viết phiếu, Nhân viên làm, Mentor soát, trượt thì sửa một lần rồi dừng. Mỗi lượt gọi Claude Pro hai đến ba lần.
+- Quy trình để trạng thái **tắt** có chủ ý: anh tự bấm chạy vẫn được, còn Kanban, nhắc hẹn, vòng lặp, webhook bị từ chối. Bật lên là Claude Pro chạy được khi anh vắng (bước quy trình gọi thẳng Claude, plugin `claude-khong-chay-nen` không chặn đường này), nên phải hỏi anh trước.
+- Chưa tạo Team trong Javis, cũng vì lý do đó. Cấm gửi tin, đăng bài, xoá là lời dặn trong hướng dẫn cộng sự, không phải khoá cứng: khi anh chạy, cộng sự có đủ quyền như chat, kể cả kết nối Zalo.
+- File: `agents/mentor.md`, `agents/nhan-vien.md`, `workflows/mentor-giao-nhan-vien-lam.md` trong bộ não. Sao lưu và script tạo: `~/javis-backup-20261229-congsu`.
+- **Đừng nạp `main.py` thứ hai trong container đang chạy để thử có công cụ:** 29/12 lượt thử làm tắt tiến trình Zalo của Javis. Muốn thử thì bấm chạy trên trang Cộng sự.
+
 ## Luật
 - Không sửa mã Javis (`src/`), cần thêm thì làm plugin. Không gọi lại `agy`. Không in giá trị khoá.
 - Không dựng lại image khi đang render. Giữ khoá `~/javis-os` bằng `scope-claim.sh` trước khi sửa.

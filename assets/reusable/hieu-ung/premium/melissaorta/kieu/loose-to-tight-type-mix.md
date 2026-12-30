@@ -1,16 +1,23 @@
 # loose-to-tight-type-mix
 
-Sáu từ bốn kiểu nét vào thưa rồi tự khép sát.
+Sáu từ sáu kiểu nét vào thưa rồi tự khép sát.
 
-**Họ:** Khoá hai, ba dòng · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
+**Họ:** Khoá hai, ba dòng · **Điểm:** 4/5 · **Đã dựng nhại:** rồi, đo từng khung (gốc 082)
 
 ## Tiếng
 
 **A Gió sáng, bật gấp (Bright Whoosh)** · kêu: dòng chốt khép sát · vì sao: vào thưa rồi khép. Mốc máy: `A@cham-2:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
 
-## Công thức (đọc mắt, chưa dựng thử)
+## Công thức (đo từng khung 30/12/2026, gốc 082; anh Long duyệt 30/12)
 
-Montserrat 200 cỡ 93-115, Montserrat 800-900 cỡ 105, serif nghiêng 500, sans 500 cỡ 121, bóng 4px 5px 7px đen 0.35. Mỗi từ translateY 235→0, 25 khung ease mũ đuôi dài, trễ 3-4 khung, có một từ đảo thứ tự. Khoảng chân nhìn thấy đi từ 127/177 px xuống 74-92 px. Kết bằng cháy sáng 3 khung lên, 5 khung xuống che chỗ nối cảnh.
+Ba dòng, sáu từ sáu kiểu nét. ĐỨNG THEO MÀN HÌNH, cả khối sau người. Số theo khung 30 hình/giây, px theo khung 1080 ngang.
+
+- **Chữ:** dòng đầu: từ đầu Montserrat 276 cỡ 96, từ giữa Khối Phẳng 330 cỡ 112, từ khoá (không đánh dấu thì từ cuối) Montserrat 818 cỡ 105. Dòng giữa: Montserrat 274 cỡ 116 rồi Castoro nghiêng cỡ 130. Dòng cuối Khối Phẳng 395 cỡ 121. Font Khối Phẳng (`KhoiPhangVN`) làm từ Roboto Flex, OFL.
+- **Xếp:** bước dòng 98 rồi 99 px; dòng giữa thụt 76, dòng cuối thụt 213 px. Dòng dưới có dấu hỏi, dòng trên có dấu nặng, hay dòng dưới có số thì tự nới dọc cho khỏi đọc nhầm («chỉ» trên «tỷ» thành «chị»).
+- **Màu:** trắng; bóng lệch phải xuống 5,8 và 3,2 px, nhoè 3,2, đậm 0,34.
+- **Vào:** một phát, không chờ lời. Giờ ló của sáu từ gốc: 0; 5 («I»); 3 («actually»); 8; 10; 14. Mỗi từ một đường riêng: trồi từ dưới lên nhanh rồi trôi rất chậm, đưa ngang từ trái, nên ba dòng thưa rồi khép dần.
+- **Ra:** cả khối ngả ngược kim đồng hồ 3,6 độ, văng trái, tan hết sau 6 khung (ở gốc nằm trong cú loé của cảnh).
+- **Mã:** `khep-dan.ts`.
 
 ## Khi nào dùng
 

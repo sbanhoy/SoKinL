@@ -10,6 +10,7 @@ import { type RaRieng, type TrangThai, type Vao, VAO } from "../dong";
 import { type Bong, type HangXep, type Mieng, type Nhom, beNgangNhom, chu, doc, doi, gop, ngang } from "../xep";
 import { type Cum, beNgang, tuTrong } from "../khoa";
 import { type KieuMo, themKieu } from "../kieu";
+import { khepDan } from "../khep-dan";
 import { type TenVai, VAI, type Vai, doChu, useFontSan } from "../phong";
 
 /* ---------- vai chữ thêm (phong.ts chưa có; tên kda để không đụng nhóm khác) ---------- */
@@ -40,62 +41,7 @@ const mot = (b: readonly number[], k: number) => b[Math.min(b.length - 1, Math.m
 type MiengTre = Mieng & { tre?: number };
 const treOf = (m: Mieng) => (m as MiengTre).tre ?? 0;
 
-// ───────── 1. loose-to-tight-type-mix (082 «and I actually / okay with / that») ─────────
-// Đo trước khi viết (ảnh gốc 082 net): 3 dòng; cỡ 93/115/108/115/132/120; khe chân khép 74-92 px (gốc chồng nét);
-// trắng + bóng 4/5/7/0,35; vào từ dưới D=235, r=0,82, 25 khung, nhoè dọc 45 px khung đầu; lệch giờ [0,6,5,9,12,16];
-// lối ra trôi trái 15 px tan 3 khung, cháy sáng cả khung 3 lên/5 xuống.
-// Sáu từ đổi kiểu nét, vào thưa rồi khép sát; mỗi từ một đường cong chậm, lệch giờ.
-const MIX6: ReadonlyArray<{ vai: TenVai; co: number }> = [
-  { vai: v("kdaMont3"), co: 110 },
-  { vai: v("kdaGrot4"), co: 132 },
-  { vai: v("kdaMont8"), co: 126 },
-  { vai: v("kdaMont3"), co: 131 },
-  { vai: "poltawski", co: 155 },
-  { vai: v("kdaGrot5"), co: 126 },
-];
-/** chân từng từ lệch nhau như gốc (khung 42): «and» thấp hơn «actually» 11 px, «okay» cao hơn «with» 10 px */
-const BAC_MIX = [[11, 2, 0], [-10, 0], [0]];
-const TRE_MIX = [0, 6, 5, 9, 12, 16]; // khung 30 hình/giây, lệch theo từ: I vào sau actually
-const VAO_MIX: Vao = {
-  ...VAO.hien,
-  tuDo: (k) => ({
-    y: 294 * Math.pow(0.82, k),
-    duc: k < 4 ? tra([0.1, 0.35, 0.7, 1], k) : 1,
-    nhoeX: 0,
-    nhoeY: Math.max(0, 56 * (1 - k / 5)),
-  }),
-};
-const dungLoose: KieuMo["dung"] = (cau, o) => {
-  let n = 0;
-  const hang = cau.map((d, i) => {
-    const cac = tuTrong(loi(d)).map((t, j) => {
-      const m = MIX6[n % MIX6.length];
-      const tre = TRE_MIX[n] ?? 16 + Math.round((n - 5) * 2.5);
-      n++;
-      return doi(chu(t, m.vai, m.co, VAO_MIX, { soTu: 1, tre } as Partial<Mieng>), 0, BAC_MIX[i % 3][j] ?? 0);
-    });
-    return ngang(cac, i % 3 === 1 ? 17 : 30);
-  });
-  const lui3 = [0, 83, 244 + o.luiDuoi]; // luiDuoi âm: kéo dòng cuối sang trái cho khỏi khuất sau đầu
-  return doc(hang.map((x, i): HangXep => {
-    const l = lui3[i % 3];
-    return {
-      n: x, lui: l, khe: 5, de: 16,
-      buoc: 106,
-      nguong: 118,
-      cacLui: [0, -25, 25, -50, 50, -75, 75].map((dx) => l + dx),
-    };
-  }));
-};
-const raLoose: RaRieng = (g) => (g >= 2 ? null : { x: -8 * (g + 1), duc: 0.7 - 0.45 * g, nhoeY: g * 2 });
-const looseToTight: KieuMo = {
-  nguon: "082 «and I actually / okay with / that», bản tiếng Việt",
-  dung: dungLoose,
-  nhip: (_i, m) => treOf(m),
-  ra: raLoose,
-  raLech: () => 0,
-  bong: [5, 6, 9, 0.35],
-};
+// ───────── 1. loose-to-tight-type-mix: đo lại 30/12, mã ở ../khep-dan.ts ─────────
 
 // ───────── 2. number-with-raised-light-unit (056 «and / Over / 1500 sqft») ─────────
 // Đo trước khi viết (ảnh gốc 056 net/ra): 3 dòng Poppins 800 cỡ ~100; khe chân 75/85 px, chữ hoa ~70 px;
@@ -306,7 +252,7 @@ const nhanDau: KieuMo = {
 
 export const KIEU: Record<string, KieuMo> = {
   "bold-hook-before-light-line": nhanDau,
-  "loose-to-tight-type-mix": looseToTight,
+  "loose-to-tight-type-mix": khepDan,
   "number-with-raised-light-unit": numberUnit,
   "light-lead-in-then-bold-lockup": lightLead,
 };

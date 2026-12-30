@@ -1,4 +1,5 @@
 // kieu-khoi.ts: kiểu khối phẳng, thêm 25/12 (đã nhái cạnh bản gốc). Số đo: ../kieu/<tên>.md.
+import { tiaChot, tiaNoi, tiaSau } from "./tia-chot";
 import { HUT_073, type Mau073, VAO, type Vao, raQuet, raTan073, vaoLuot, vaoSauLoe } from "./dong";
 import { DAO, co_, loi, noRong } from "./do-nghe";
 import { type Cum, tuTrong } from "./khoa";
@@ -11,7 +12,6 @@ const raiDeu = (cac: Nhom[], rong: number, thut: number): Nhom => {
   const khe = (rong - 2 * thut - cac.reduce((t, n) => t + beNgangNhom(n), 0)) / (cac.length - 1);
   return doi(ngang(cac, khe), thut, 0);
 };
-const cungDong = (s: string, vai: Parameters<typeof chu>[1], co: number, vao: Parameters<typeof chu>[3], them: Parameters<typeof chu>[4] = {}) => tuTrong(s).map((t) => chu(t, vai, co, vao, them));
 
 const coThanh = (kyTu: string | undefined) => /[\u0300-\u0303\u0306\u0309\u0323]/.test((kyTu ?? "").normalize("NFD"));
 /** Chất bạc của «recreational» (008): sẫm hơn bạc chung để còn đọc được trên trời, tường sáng. */
@@ -179,15 +179,9 @@ export const KIEU_KHOI: Record<string, KieuMo> = {
     },
     nhip: (_i, m, j) => Math.floor(m.hang / 2) * 14 + (m.hang % 2 ? 5 : m.vao === VAO_094.cuoi ? 7 : j), khoi: chaoChung, ra: "cat", raLech: (i, n) => (i === n - 1 ? 1 : 0), bong: [0, 3, 5, 0.25],
   },
-  "glow-rays-keyword": {
-    gian: { grotDam: -0.07, grotThuong: -0.06 }, // đo gốc 26/12: work/2026-12-24-chu-melissaorta/ma-89/gian-chu.tsv
-    nguon: "081 «I've lost / listings»",
-    dung: (cau) => doc(cau.map((d, i): HangXep => {
-      if (co_(d, "khoa")) return { n: chu(loi(d), "grotDam", 158, VAO.sapTo, { vien: 2, phat: true, lop: 9 }), khe: 8, de: 6, lui: i ? -30 : 0 };
-      return { n: ngang(cungDong(loi(d), "grotThuong", 107, VAO.sapNho), 42), khe: 10 };
-    })),
-    nhip: (_i, m, j) => m.hang * 6 + (m.phat ? 0 : j * 2), ra: (g) => (g >= 2 ? null : { duc: g < 1 ? 0.75 : 0.15 }), raLech: () => 0, bong: [3, 4, 3, 0.28], tia: true,
-  },
+  "glow-rays-keyword": tiaChot,
+  "glow-rays-keyword-noi": tiaNoi,
+  "glow-rays-keyword-sau": tiaSau,
   "suck-to-head-flash-swap": {
     gian: { khoiTho: -0.027 }, // đo tám từ ở 073: -0,015 tới -0,036
     nguon: "073 «esta es una / de las / propiedades más / hermosas»: khối gạch trượt vào, rồi bị hút về đỉnh đầu; đo từng khung 29/12",

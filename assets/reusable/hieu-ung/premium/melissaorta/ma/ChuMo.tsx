@@ -42,6 +42,16 @@ const VetHop: React.FC<{ dai: number }> = ({ dai }) => {
 };
 /** Gốc trộn vệt theo ánh sáng tuyến tính: vệt đen nhạt đi, vệt trắng đậm lên so với trộn thường. */
 const RO_DEN = Array.from({ length: 17 }, (_, i) => (1 - (1 - i / 16) ** 0.625).toFixed(4)).join(" ");
+/** Vệt dọc của từ vừa ló: 8 bản rời nhau trên `dai` px, còn thấy từng bản (081). */
+const VetDoc: React.FC<{ dai: number }> = ({ dai }) => {
+  const b = [1, 2, 4].map((n) => Math.round((n * dai) / 7));
+  return (
+    <>
+      <feOffset in="SourceGraphic" dx={0} dy={-Math.round(b.reduce((a, x) => a + x, 0) / 2)} result="w0" />
+      {b.map((dy, i) => <React.Fragment key={i}><feOffset in={`w${i}`} dx={0} dy={dy} result={`e${i}`} /><feComposite in={`w${i}`} in2={`e${i}`} operator="arithmetic" k1={0} k2={0.5} k3={0.5} k4={0} result={i === 2 ? "chu" : `w${i + 1}`} /></React.Fragment>)}
+    </>
+  );
+};
 const VET_NGAN = 10; // px: ngắn hơn thì nhoè mềm cho kết quả như nhau
 
 /** Nhoè một trục rồi thêm bóng đã khoét phần nằm dưới chữ (chữ đang mờ dần không bị xỉn). */
@@ -50,7 +60,7 @@ const BoLoc: React.FC<{ id: string; s: TrangThai; bong: Bong | null; lop: Lop; q
   return (
   <svg width="0" height="0" style={{ position: "absolute" }}>
     <filter id={id} x={`-${le}%`} y="-40%" width={`${100 + 2 * le}%`} height="180%" colorInterpolationFilters="sRGB">
-      {vet >= VET_NGAN ? (
+      {(s.hopY ?? 0) > 0 ? <VetDoc dai={s.hopY ?? 0} /> : vet >= VET_NGAN ? (
         <>
           <VetHop dai={vet} />
           <feComponentTransfer in="v4" result="chu">{den ? <feFuncA type="table" tableValues={RO_DEN} /> : <feFuncA type="gamma" amplitude={1} exponent={0.8} offset={0} />}</feComponentTransfer>
@@ -92,7 +102,7 @@ export const VeLop: React.FC<VeProps> = ({ m, s, bong, lop, x, y, cuonY, duc, ta
   const trai = x - LE * m.co;
   const dinh = y - chan;
   const neon = laNeon(m.ton) ? { mau: m.ton.quang, co: m.co } : undefined;
-  const loc = neon !== undefined || (bong !== null && lop !== "chu") || s.nhoeX > 0.15 || s.nhoeY > 0.15 || (s.hopX ?? 0) > 0.5;
+  const loc = neon !== undefined || (bong !== null && lop !== "chu") || s.nhoeX > 0.15 || s.nhoeY > 0.15 || (s.hopX ?? 0) > 0.5 || (s.hopY ?? 0) > 0;
   const tiCa = s.tiLe * (ca?.tiLe ?? 1);
   const phong = `${ca?.x || ca?.y ? `translate(${(ca.x ?? 0).toFixed(2)}px,${(ca.y ?? 0).toFixed(2)}px) ` : ""}${ca?.xoay ? `rotate(${ca.xoay.toFixed(3)}deg) ` : ""}${tiCa === 1 ? "" : `scale(${tiCa.toFixed(4)}) `}`;
   const giua = LE * m.co + doChu(m.s, m.vai, m.co).rong / 2;
@@ -239,7 +249,11 @@ export const ChuMo: React.FC<ChuMoProps> = ({ kieu, cau, hop, bd, kt, moc, chop 
         const bong = m.bong !== undefined ? m.bong : laDao(m.ton) || m.ton === "den" ? null : coBong(K.bong, Math.min(1, khoi.k));
         return <VeMieng key={i} m={m} s={s} bong={bong} x={gx + m.x} y={hy + m.y} cuonY={cuon.y} duc={duc} tam={tam} mat={mat} ca={K.lacTu ? { ...ca, xoay: (ca?.xoay ?? 0) + K.lacTu(k - giay[i], m.hang === hangCuoi) } : ca} />;
       })}
-      {K.tia ? khoi.mieng.map((m, i) => (m.phat ? <TiaSang key={`tia${i}`} m={m} x={gx + m.x} y={hy + m.y} k={k - giay[i]} het={ktK === undefined ? undefined : ktK - giay[i]} /> : null)) : null}
+      {K.tia ? khoi.mieng.map((m, i) => {
+        if (!m.phat) return null;
+        const s = trangThai({ k: k - giay[i], vao: K.theoTre ? K.theoTre.vao(giay[i] - dauTien, m) : m.vao });
+        return <TiaSang key={`tia${i}`} m={m} x={gx + m.x + (s?.x ?? 0)} y={hy + m.y + (s?.y ?? 0)} k={k - giay[i]} het={ktK === undefined ? undefined : ktK - giay[i]} />;
+      }) : null}
     </>
   );
 };

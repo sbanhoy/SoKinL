@@ -26,6 +26,7 @@ const TEP: Array<[string, string, FontFaceDescriptors]> = [
   ["MoKhoiTho", "KhoiThoVN-530.ttf", { weight: "530" }], // 072 «A bunch»: cùng họ, nét mảnh, chữ tròn nới 1,1 (cùng thư mục khoi-tho)
   ["MoKhoiTron", "KhoiTronVN-255.ttf", { weight: "255" }], ["MoKhoiTron", "KhoiTronVN-620.ttf", { weight: "620" }], ["MoKhoiTron", "KhoiTronVN-830.ttf", { weight: "830" }], // 079: thân Lexend, f r w e t vẽ lại theo khung gốc (assets/reusable/fonts/khoi-tron)
   ["MoKhoiPhang", "KhoiPhangVN-330.ttf", { weight: "330" }], ["MoKhoiPhang", "KhoiPhangVN-395.ttf", { weight: "395" }], // 082 «I», «that»: Roboto Flex, chữ a có đuôi, chữ t cao (assets/reusable/fonts/khoi-phang)
+  ["MoKhoiVuong", "KhoiVuongVN-445.ttf", { weight: "445" }], ["MoKhoiVuong", "KhoiVuongVN-650.ttf", { weight: "650" }], ["MoKhoiVuong", "KhoiVuongVN-786.ttf", { weight: "786" }], // 081: Inter Tight, chấm i và dấu nặng vuông (assets/reusable/fonts/khoi-vuong)
   ["MoNem", "NemSerifVN-900.ttf", { weight: "900", style: "italic" }], // 088: Source Serif 4 Black Italic, chữ S vót nhọn chân nêm theo gốc (assets/reusable/fonts/nem-serif)
   ["MoSoNguc", "SoNguc-900.ttf", { weight: "900" }], // 011: chỉ có chữ số, vẽ theo khung gốc (assets/reusable/fonts/so-nguc-melissa)
   ["MoBaloo", "Baloo2-ExtraBold.ttf", { weight: "800" }], ["MoOswald", "Oswald-VF.ttf", { weight: "200 700" }], ["MoBodoni", "LibreBodoni-Italic-VF.ttf", { weight: "400 700", style: "italic" }],
@@ -39,6 +40,7 @@ export const VAI = {
   khoiTho: { ho: "MoKhoiTho", net: 900, gian: -0.053 }, // 006: chữ thường to 0,77 chữ hoa, đuôi ngắn
   khoiThoManh: { ho: "MoKhoiTho", net: 530, gian: -0.095 }, // 072 dòng một
   khepManh: { ho: "MoMontserrat", net: 276, gian: -0.08 }, khepSit: { ho: "MoMontserrat", net: 274, gian: -0.116 }, khepDam: { ho: "MoMontserrat", net: 818, gian: -0.059 }, castoroKhep: { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.029 }, phang: { ho: "MoKhoiPhang", net: 395, gian: -0.047 }, phangManh: { ho: "MoKhoiPhang", net: 330, gian: -0.047 }, // 082
+  vuongManh: { ho: "MoKhoiVuong", net: 445, gian: -0.036 }, vuongVua: { ho: "MoKhoiVuong", net: 650, gian: -0.01 }, vuongDam: { ho: "MoKhoiVuong", net: 786, gian: -0.081 }, vuongDamThoang: { ho: "MoKhoiVuong", net: 786, gian: -0.052, gianTu: 0.07 }, castoroTia: { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.057 }, // 081
   tronManh: { ho: "MoKhoiTron", net: 255, gian: -0.023 }, tronManhSit: { ho: "MoKhoiTron", net: 255, gian: -0.0575 }, tronDam: { ho: "MoKhoiTron", net: 620, gian: -0.065 }, tronRatDam: { ho: "MoKhoiTron", net: 830, gian: -0.0355 }, // 079
   popVua: { ho: "MoPoppins", net: 500, gian: -0.02 }, popDam6: { ho: "MoPoppins", net: 600, gian: -0.04 },
   popManh: { ho: "MoPoppins", net: 300, gian: -0.035 }, popRatManh: { ho: "MoPoppins", net: 200, gian: -0.035 },

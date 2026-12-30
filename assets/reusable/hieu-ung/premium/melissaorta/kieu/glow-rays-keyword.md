@@ -2,24 +2,26 @@
 
 Dòng nhỏ đi trước, từ chốt to phát quầng và chùm tia rọi xuống.
 
-**Họ:** Khoá hai, ba dòng · **Điểm:** 4/5 · **Đã dựng nhại:** mốc 081 khớp 84/100
+**Họ:** Khoá hai, ba dòng · **Điểm:** 4/5 · **Đã dựng nhại:** rồi, đo từng khung (gốc 081)
 
 ## Tiếng
 
 **J Lấp lánh (Shimmer)** · kêu: từ chốt phát quầng · vì sao: quầng và tia sáng. Mốc máy: `J@cham:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
 
-## Công thức đã thử (mốc 081)
+## Công thức (đo từng khung 30/12/2026, gốc 081; anh Long duyệt 30/12)
 
-Khung 1080x1920, t từ 0 s. Dòng 1 Helvetica Neue 400 107px giãn -0,06em trắng, chân 1107: I've trái 374 vào 133 ms, lost trái 552 vào 200 ms; y còn lại -45, -5, 0 px ở khung 0,1,2; khung 0 = 7 bản cộng dồn trải thêm 65 px lên trên, opacity 0,5; khung 1 0,97. Bóng 3 4 blur 6 đen 0,28. Dòng 2 'listings' 700 152px viền 2,5px giãn -13px, trái 344 chân 1210: x = -95*0,6^k kể từ 283 ms, nhoè ngang 34 px ở khung đầu, 7 px ở hai khung sau, opacity 0,75+0,2k; từ 400 ms trôi trái 50 px/giây. Quầng: bản sao blur 11px, sáng x1,4, screen, 0,19 -> 0,52 -> 0,75. Tia: canvas float16, cộng dồn ('lighter') 420 bản ảnh chữ không viền phóng từ tâm (532,740), hệ số s=1+1,6*i/420, alpha mỗi bản = (0,033*(1-i/420)^1,5 + 0,05*exp(-(i/420)/0,035))*130/420, đặt screen; độ đục cả lớp: 0 trước 367 ms, 0,12 ở 367, 0,75 ở 433, 1 từ 500 đến 600, hạ còn 0,55 ở 770, giữ. Ra: dòng 1 mờ 840->900 ms; cả khối mất quanh 900 ms (đọc từ khung gốc, chưa dựng cho dòng 2).
+Hai dòng: dòng nhỏ rồi từ chốt to (từ đánh dấu khoá, không đánh dấu thì dòng cuối). Số theo khung 30 hình/giây, px theo khung 1080 ngang.
 
-Còn lệch: (1) Tia: đúng hướng, đúng số vạch và khe tối, nhưng nhại sáng hơn ở cột 500 và 867 và lan rộng hơn trên tường trái; gốc có vệt loé mạnh sát chân n-g mà nhại chưa đủ. (2) listings ở 300 ms: gốc là vài bản ma tách rời còn đọc được, nhại nhoè thành mảng đặc hơn; các chữ l-i-s-t-i dính hơn gốc chút. (3) I've lệch phải khoảng 3-5 px, dấu nháy của gốc sát chữ v hơn. (4) Nền: không có khung sạch cùng lúc; dùng khung 100 ms (cho 200, 233), khung 267 ms xoá chữ bằng khuếch tán (cho 267 đến 500), khung…
-Ảnh so: `work/2026-12-24-chu-melissaorta/thu/081-two-line-lockup-light-rays.png`
-
-## Công thức gốc (đọc mắt)
-
-Phần của mốc đã thử ở trên: bỏ, dùng bản đã thử. Phần của mốc khác: biến thể chưa thử, dựng một khung so với bản gốc trước khi dùng.
-
-081: sans 400 cỡ 107 trên 800 cỡ 152 giãn -0.08 em, chân cách 105 px, đè 5 px. 087: Montserrat 700 cỡ 67 đặt trên đầu, 600 cỡ 64 cách 171 px, 800 cỡ 110 cách khoảng 81 px. Từ chốt vào ngang 60 px (5 khung) hoặc từ dưới 330 px lò xo vọt 16 px. Tia bật khoảng 3-7 khung sau, lên trong 3-4 khung, dài 330-550 px, xoè 20-25 độ, hoà screen 0.4-0.45, rồi dịu một nửa. 081 còn trôi trái 55 px/giây.
+- **Chữ:** font Khối Vuông (`KhoiVuongVN`, làm từ Inter Tight, chấm i và dấu nặng vuông, OFL). Dòng nhỏ nét 445 cỡ 108,5; từ chốt nét 786 cỡ 149,7, giãn -0,081. Từ chốt có số, nhiều từ, hay «iề» thì giãn -0,052 và nới khe từ, kẻo «mặt tiền» dính thành một, «12» dính nét.
+- **Xếp:** bước dòng 103,9 px, canh giữa; từ chốt có số thì không đè lên dòng trên.
+- **Màu:** trắng; bóng 3 và 4 px, nhoè 3, đậm 0,28.
+- **Vào:** một phát, không chờ lời. Từng từ của dòng nhỏ cách nhau 2 khung, rơi từ trên xuống với vệt dọc 8 bản, xong trong 3 khung. Từ chốt ló sau từ cuối của dòng nhỏ 3 khung, trượt từ trái 59 px, vọt 8 px rồi đung đưa. Cả khối thu nhỏ từ 1,11 về 1 trong 12 khung.
+- **Quầng và tia:** quầng nhoè 17 px. Tia là 128 bản chữ phóng từ một tâm nằm trên từ, bật ở khung 2, mạnh nhất khung 5, rồi dịu còn một nửa; quạt loe rộng rồi khép dần.
+- **Ra:** tắt tại chỗ, hết sau 2 khung.
+- **Hai cụm đi kèm (gọi tay, máy không tự chọn):** `glow-rays-keyword-noi` («chỉ vì»: hiện thẳng, tắt thẳng), `glow-rays-keyword-sau` («tôi quá / *thật thà*»: từng từ trồi lên, dòng cuối Castoro nghiêng).
+- **Nền:** tối thì tia rõ nhất; nền sáng tia nhạt, chữ vẫn đọc được.
+- **Chưa làm:** mốc 087 (cùng tên bộ, chữ trồi từ dưới lên) chưa đo, chưa dựng.
+- **Mã:** `tia-chot.ts`, `TiaSang.tsx`.
 
 ## Khi nào dùng
 
@@ -31,7 +33,7 @@ Từ khoá quan trọng nhất video, nền áo tối; tối đa một lần m�
 
 Gợi ý đọc mắt; bước dòng và giãn chữ theo mục 11 của `../QUY-TAC-CHU.md`.
 
-Khoảng chân 0.82-0.90 em; giãn chữ -0.05 thay -0.08 để ư ơ không dính.
+Từ chốt một từ giữ giãn -0,081 như gốc; nhiều từ hay có số thì mã tự giãn -0,052.
 
 ## Số đo từng mốc
 

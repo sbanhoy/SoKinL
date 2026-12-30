@@ -41,7 +41,7 @@
 | [`serif-script-speech-lockup`](kieu/serif-script-speech-lockup.md) | Didone trắng đậm và một từ viết tay vàng luồn qua, từng từ trồi lên từ vệt nhoè dọc trong lúc nền tối đi rồi sáng lại. | 5, thử 86, **mã** |
 | [`two-line-roll-up`](kieu/two-line-roll-up.md) | Luôn chỉ còn hai dòng: dòng mới vào dưới, cả khối cuộn lên, dòng cũ mờ đi. | 4, thử 88, **mã** |
 | [`loose-to-tight-type-mix`](kieu/loose-to-tight-type-mix.md) | Sáu từ sáu kiểu nét vào thưa rồi tự khép sát. | 4, **mã** |
-| [`glow-rays-keyword`](kieu/glow-rays-keyword.md) | Dòng nhỏ đi trước, từ chốt to phát quầng và chùm tia rọi xuống. | 4, thử 84, **mã** |
+| [`glow-rays-keyword`](kieu/glow-rays-keyword.md) | Dòng nhỏ đi trước, từ chốt to phát quầng và chùm tia rọi xuống. | 4, **mã** |
 | [`number-with-raised-light-unit`](kieu/number-with-raised-light-unit.md) | Số đậm, đơn vị nghiêng mảnh nhô cao ở góc phải, một từ giữa đổi màu theo nền. | 4, **mã** |
 | [`light-lead-in-then-bold-lockup`](kieu/light-lead-in-then-bold-lockup.md) | Câu mảnh nổi lên rất chậm, rồi co lại nhường chỗ cho câu đậm nghiêng vàng. | 4, **mã một phần** |
 | [`in-place-font-swap`](kieu/in-place-font-swap.md) | Một cụm lặp lại ba lần tại cùng chỗ, mỗi lần đổi font, trượt ngang. | 3, **mã** |

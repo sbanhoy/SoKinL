@@ -36,7 +36,7 @@
 | [`serif-sandwich-lock`](kieu/serif-sandwich-lock.md) | Ba dòng xen sans đậm và serif nghiêng, chân dòng ép 0.48-0.70 lần cỡ chữ nên chữ cài răng vào nhau. | 5, **mã** |
 | [`weight-contrast-stack`](kieu/weight-contrast-stack.md) | Từ mảnh đi cạnh từ đậm, dòng cuối to nhất, mặt xám nhạt giữa chữ rồi trắng dần, chớp tắt ba nhịp. | 5, thử 87, **mã** |
 | [`spread-over-heavy-pendulum`](kieu/spread-over-heavy-pendulum.md) | Ba từ nhỏ rải đều trên lưng một từ rất to, rơi quá đích rồi nổi lên khoá lại, cả khối đu đưa. | 5, thử 86, **mã** |
-| [`serif-staircase-with-nested-words`](kieu/serif-staircase-with-nested-words.md) | Cách khoá khối: 1-2 từ to, các từ tí hon cắm vào khe chữ (sau chấm i, trước H, dưới góc trái). | 5, **mã một phần** |
+| [`serif-staircase-with-nested-words`](kieu/serif-staircase-with-nested-words.md) | Cách khoá khối: 1-2 từ to, các từ tí hon cắm vào khe chữ (sau chấm i, trước H, dưới góc trái). | 5, **mã** (mốc 042) |
 | [`four-voice-staircase`](kieu/four-voice-staircase.md) | Một họ sans chia bốn giọng (mảnh, đậm, nghiêng mảnh, nghiêng đậm), từ sau chui vào góc khuyết của từ trước. | 5, **mã** |
 | [`serif-script-speech-lockup`](kieu/serif-script-speech-lockup.md) | Didone trắng đậm và một từ viết tay vàng luồn qua, từng từ trồi lên từ vệt nhoè dọc trong lúc nền tối đi rồi sáng lại. | 5, thử 86, **mã** |
 | [`two-line-roll-up`](kieu/two-line-roll-up.md) | Luôn chỉ còn hai dòng: dòng mới vào dưới, cả khối cuộn lên, dòng cũ mờ đi. | 4, thử 88, **mã** |

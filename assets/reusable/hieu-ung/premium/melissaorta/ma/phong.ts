@@ -12,6 +12,7 @@ const TEP: Array<[string, string, FontFaceDescriptors]> = [
   ["MoInter", "Inter-VF.ttf", { weight: "100 900" }], ["MoLexend", "Lexend-VF.ttf", { weight: "100 900" }],
   ["MoPlayfair", "PlayfairDisplay-VF.ttf", { weight: "400 900" }], ["MoNotoSerif", "NotoSerifDisplay-Italic-VF.ttf", { weight: "100 900", style: "italic" }],
   ["MoNewsreader", "Newsreader-Medium36.ttf", { weight: "500" }], ["MoStix", "STIXTwoText-Italic-VF.ttf", { weight: "400 700", style: "italic" }], ["MoLuxurious", "LuxuriousScript-Regular.ttf", {}],
+  ["MoHanken", "HankenGrotesk-VF.ttf", { weight: "100 900" }], ["MoPinyon", "PinyonScript-Regular.ttf", {}], // 042: «You'll be», «Price»
   ["MoAllura", "Allura-Regular.ttf", {}], ["MoGreatVibes", "GreatVibes-Regular.ttf", {}],
   ["MoDynaPuff", "DynaPuffVN-Medium.ttf", { weight: "500" }], ["MoInterXien", "InterXienVN-750.ttf", { weight: "750", style: "italic" }], ["MoInterXien", "InterXienVN-580.ttf", { weight: "580", style: "italic" }], ["MoCastoro", "CastoroVN-Italic.ttf", { weight: "400", style: "italic" }], // 092, đúng font gốc, đã thêm dấu Việt
   ["MoStix", "STIXTwoText-VF.ttf", { weight: "400 700" }], ["MoJakartaXien", "JakartaXienVN-600.ttf", { weight: "600", style: "italic" }], // 040

@@ -2,15 +2,24 @@
 
 Cách khoá khối: 1-2 từ to, các từ tí hon cắm vào khe chữ (sau chấm i, trước H, dưới góc trái).
 
-**Họ:** Khoá hai, ba dòng · **Điểm:** 5/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
+**Họ:** Khoá hai, ba dòng · **Điểm:** 5/5 · **Đã dựng nhại:** rồi, đo từng khung (gốc 042)
 
 ## Tiếng
 
 **C Hơi thở (Breath Whoosh)** · kêu: từ to hiện · vì sao: ba dáng serif so le. Mốc máy: `C@hien+2:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
 
-## Công thức (đọc mắt, chưa dựng thử)
+## Công thức (đo từng khung 30/12/2026, gốc 042; anh Long duyệt 30/12)
 
-Từ nhỏ cỡ 0,17-0,5 từ to. Vị trí đo được: giữa chấm i và đỉnh g, chân ngang đỉnh chữ x, hở 5 px; dưới góc trái, đỉnh chữ x cách chân từ to 13 px, thụt 5-14 px; kẹp trên và dưới, hở 6-7 px; cắm mép trái dòng hai ngang đỉnh chữ hoa. Hai từ to: khoảng chân 1,08 lần cao chữ hoa (line-height ~0,72), dòng hai thụt 20 px. Từ nhỏ hiện theo lời, trượt từ phải 20-60 px.
+Câu mẫu: `sẽ phải|*Mua nhà*|với|*Giá cao*|_hơn_`. Số theo khung 30 hình/giây, px theo khung 1080 ngang ở cỡ gốc.
+
+- **Chữ:** từ to Newsreader 500, giãn -0,07, cỡ 120,5 và 125,7. Từ nhỏ trên Hanken Grotesk 600 cỡ 35,7; từ nhỏ cắm mép trái là Khối Hẹp nghiêng 540 cỡ 47,5; từ viết tay Pinyon Script cỡ 65. Font nào cũng OFL, đủ dấu Việt.
+- **Màu:** từ to đảo màu nền, tô `#fbfbfb` rồi `#f9fabe`, độ đục 0,96. Từ nhỏ trắng có bóng; nền sáng thì mã tự đổi từ nhỏ sang mực đen, bỏ bóng.
+- **Vào:** một phát, không chờ lời. Mọi từ trượt chung một đường từ phải (59 42 31 24 18 14 10 7 5 3 2 1 px), giờ vào 0 2 4 9 13 19. Từ viết tay không trượt, chớp hai lần.
+- **Ra:** lùi sang trái chung một đường, từ trước đi trước, cả khối cắt cứng ở khung 13.
+- **Nền:** nền xám vừa thì chữ đảo màu chìm, kit tự bỏ kiểu này.
+- **Khác gốc:** «You'll be» và «Price» dùng font gần nhất tìm được, chữ P khác dáng.
+- **Chưa làm:** mốc 043, 097, 108 (cùng tên bộ) chưa đo, chưa dựng.
+- **Mã:** `nhom/khoi-tram.tsx` mục 4.
 
 ## Khi nào dùng
 
@@ -20,9 +29,10 @@ Câu 3-7 từ có 1-2 từ khoá và nhiều từ nối.
 
 ## Việt hoá
 
-Gợi ý đọc mắt; bước dòng và giãn chữ theo mục 11 của `../QUY-TAC-CHU.md`.
-
-Khe sau chấm i mất khi chữ có dấu; quy về hai chỗ an toàn: dưới góc trái, hoặc kẹp dưới. Line-height tối thiểu 0,95.
+- Từ nhỏ có dấu nặng nằm trên từ to thì nới khe («bạn» trên «Mua» đọc ra «Mủa»).
+- Từ to mở đầu bằng T, V, Y, P, F mà nguyên âm liền sau có dấu huyền («Tầng», «Về») thì giãn 0,03, kẻo dấu dính vào chữ hoa.
+- Từ viết tay luôn nằm dưới chân dòng to cuối, không lọt lên giữa hai dòng to.
+- Từ to dài («Mặt tiền đường») vẫn đọc được nhưng cả khối co nhỏ; nên một, hai tiếng.
 
 ## Số đo từng mốc
 

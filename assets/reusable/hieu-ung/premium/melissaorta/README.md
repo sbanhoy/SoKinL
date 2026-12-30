@@ -26,7 +26,7 @@
 | [`thin-heavy-letter-pop-swing`](kieu/thin-heavy-letter-pop-swing.md) | Mỗi hàng một từ đậm cạnh một từ mảnh, vàng chanh hàng giữa, từng chữ cái bay vào, cả khối lắc như con lắc. | 4, **mã** |
 | [`three-clusters-around-head`](kieu/three-clusters-around-head.md) | Ba cụm chữ vây quanh đầu người nằm, từ ba phía tụ về. | 4, **mã** |
 | [`giant-word-behind-small-front`](kieu/giant-word-behind-small-front.md) | Từ khổng lồ sau người, từ nối nhỏ khoá góc, từ chốt phát sáng trước ngực. | 4, **mã** |
-| [`backdrop-flip-lockup-behind-head`](kieu/backdrop-flip-lockup-behind-head.md) | Khối so le sau đầu người, màu chữ đổi theo nền sáng hay tối (vàng nghệ/vàng kem, navy/mint). | 4, **mã một phần** |
+| [`backdrop-flip-lockup-behind-head`](kieu/backdrop-flip-lockup-behind-head.md) | Khối so le sau đầu người, màu chữ đổi theo nền sáng hay tối (vàng nghệ/vàng kem, navy/mint). | 4, **mã** |
 
 ## Khoá hai, ba dòng
 *đi ngang ngực hoặc trên B-roll*

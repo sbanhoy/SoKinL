@@ -24,6 +24,7 @@ const TEP: Array<[string, string, FontFaceDescriptors]> = [
   ["MoKhoiDung", "KhoiDungVN-600.ttf", { weight: "600" }], // 110: Inter Tight, c e o rộng hơn, t cao bằng l, l có đuôi; U+E000 = t thấp (assets/reusable/fonts/khoi-dung)
   ["MoKhoiTho", "KhoiThoVN-900.ttf", { weight: "900" }], // 006: thân Outfit, N Be Vietnam Pro, c Gabarito, g t vẽ theo khung gốc (assets/reusable/fonts/khoi-tho)
   ["MoKhoiTho", "KhoiThoVN-530.ttf", { weight: "530" }], // 072 «A bunch»: cùng họ, nét mảnh, chữ tròn nới 1,1 (cùng thư mục khoi-tho)
+  ["MoKhoiTron", "KhoiTronVN-255.ttf", { weight: "255" }], ["MoKhoiTron", "KhoiTronVN-620.ttf", { weight: "620" }], ["MoKhoiTron", "KhoiTronVN-830.ttf", { weight: "830" }], // 079: thân Lexend, f r w e t vẽ lại theo khung gốc (assets/reusable/fonts/khoi-tron)
   ["MoNem", "NemSerifVN-900.ttf", { weight: "900", style: "italic" }], // 088: Source Serif 4 Black Italic, chữ S vót nhọn chân nêm theo gốc (assets/reusable/fonts/nem-serif)
   ["MoSoNguc", "SoNguc-900.ttf", { weight: "900" }], // 011: chỉ có chữ số, vẽ theo khung gốc (assets/reusable/fonts/so-nguc-melissa)
   ["MoBaloo", "Baloo2-ExtraBold.ttf", { weight: "800" }], ["MoOswald", "Oswald-VF.ttf", { weight: "200 700" }], ["MoBodoni", "LibreBodoni-Italic-VF.ttf", { weight: "400 700", style: "italic" }],
@@ -36,6 +37,7 @@ export const VAI = {
   khoiThoSit: { ho: "MoKhoiTho", net: 900, gian: -0.076 }, // 010 «The Lehigh»: cùng font 006, siết hơn
   khoiTho: { ho: "MoKhoiTho", net: 900, gian: -0.053 }, // 006: chữ thường to 0,77 chữ hoa, đuôi ngắn
   khoiThoManh: { ho: "MoKhoiTho", net: 530, gian: -0.095 }, // 072 dòng một
+  tronManh: { ho: "MoKhoiTron", net: 255, gian: -0.023 }, tronManhSit: { ho: "MoKhoiTron", net: 255, gian: -0.0575 }, tronDam: { ho: "MoKhoiTron", net: 620, gian: -0.065 }, tronRatDam: { ho: "MoKhoiTron", net: 830, gian: -0.0355 }, // 079
   popVua: { ho: "MoPoppins", net: 500, gian: -0.02 }, popDam6: { ho: "MoPoppins", net: 600, gian: -0.04 },
   popManh: { ho: "MoPoppins", net: 300, gian: -0.035 }, popRatManh: { ho: "MoPoppins", net: 200, gian: -0.035 },
   grotManh: { ho: "MoInterTight", net: 300, gian: -0.045 }, grotVua: { ho: "MoInterTight", net: 500, gian: -0.02 },

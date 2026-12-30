@@ -34,7 +34,7 @@
 | Kiểu | Trông thế nào | Điểm |
 |---|---|---|
 | [`serif-sandwich-lock`](kieu/serif-sandwich-lock.md) | Ba dòng xen sans đậm và serif nghiêng, chân dòng ép 0.48-0.70 lần cỡ chữ nên chữ cài răng vào nhau. | 5, **mã** |
-| [`weight-contrast-stack`](kieu/weight-contrast-stack.md) | Từ mảnh 200-300 đi cạnh từ đậm 700, từ chốt to nhất, chuyển sắc xám sang trắng cố định, chớp tắt ba nhịp. | 5, thử 87, **mã** |
+| [`weight-contrast-stack`](kieu/weight-contrast-stack.md) | Từ mảnh đi cạnh từ đậm, dòng cuối to nhất, mặt xám nhạt giữa chữ rồi trắng dần, chớp tắt ba nhịp. | 5, thử 87, **mã** |
 | [`spread-over-heavy-pendulum`](kieu/spread-over-heavy-pendulum.md) | Ba từ nhỏ rải đều trên lưng một từ rất to, rơi quá đích rồi nổi lên khoá lại, cả khối đu đưa. | 5, thử 86, **mã** |
 | [`serif-staircase-with-nested-words`](kieu/serif-staircase-with-nested-words.md) | Cách khoá khối: 1-2 từ to, các từ tí hon cắm vào khe chữ (sau chấm i, trước H, dưới góc trái). | 5, **mã một phần** |
 | [`four-voice-staircase`](kieu/four-voice-staircase.md) | Một họ sans chia bốn giọng (mảnh, đậm, nghiêng mảnh, nghiêng đậm), từ sau chui vào góc khuyết của từ trước. | 5, **mã** |

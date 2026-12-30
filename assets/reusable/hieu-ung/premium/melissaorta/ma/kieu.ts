@@ -1,11 +1,12 @@
 // kieu.ts: bảng kiểu chữ học từ @melissaortarealtor, bản tiếng Việt. Thêm kiểu = thêm một mục vào KIEU_MO.
 // Cỡ gốc tính cho khung 1080x1920; khối tự co cho vừa hộp. Nguồn số đo: ../kieu/<tên>.md, mục «Công thức đã thử».
 // Khe: `khe` cho cột có dấu tiếng Việt (luôn hở), `de` = số px được đè ở cột không dấu.
-import { type BangHut, type RaRieng, type TrangThai, type Vao, VAO, bayRa, lacTroiTu, raChop, raGach, raGap, treGach, vaoChop, vaoGach, vaoGap } from "./dong";
+import { type BangHut, type RaRieng, type TrangThai, type Vao, VAO, lacTroiTu, raChop, raGach, raGap, treGach, vaoChop, vaoGach, vaoGap } from "./dong";
 import { DAO, VANG_CHANH, chotDao, chuTay, co_, cotNho, cungPhia, loi, noRong, tachKyTu, tron } from "./do-nghe";
 import { type Cum, tuTrong } from "./khoa";
 import { KIEU_KHOI } from "./kieu-khoi";
 import { KIEU_MAT } from "./kieu-mat";
+import { tuongPhan } from "./tuong-phan";
 import { type Bong, type GianRieng, type HangXep, type Mieng, type Nhom, type Ton, beNgangNhom, chu, doc, doi, ngang } from "./xep";
 
 export type TuyChon = { /** nền sau chữ: quyết định có dùng chữ đen thật không */ nen: "sang" | "toi"; /** đẩy các dòng sau dòng viết tay sang phải, px, để né người */ luiDuoi: number };
@@ -137,14 +138,7 @@ export const KIEU_MO: Record<string, KieuMo> = {
     nhip: (_i, m) => (m.chop ? 0 : m.lop === 9 ? 2.5 : 0.5), ra: "mo", raLech: () => 0, bong: [5, 6, 3, 0.3], chop: [6.5, 8.5, 10.5],
     theoTre: { vao: (_o, m) => m.vao, ra: (g, _o, m) => raGap(g, m.chop ? "tay" : "trang") },
   },
-  "weight-contrast-stack": {
-    nguon: "079 «fewer trips / across / Town»",
-    dung: (cau) => doc(cau.map((d, i): HangXep => {
-      if (i === cau.length - 1) return { n: chu(loi(d), "lexRatDam", 180, VAO.chot, { ton: "sang", chop: true, lop: -1 }), khe: 0.055 * 180, de: 0.13 * 180 };
-      return { n: tron(d, (c) => (c.loai === "thuong" ? chu(c.s, "lexManh", 110, VAO.chot) : chu(c.s, "lexDam", 122, VAO.chot)), 13), khe: 9, de: 11, lui: i === 0 ? 0 : 114 };
-    })),
-    nhip: (i, m) => (m.chop ? 4 : Math.min(i, 3)), /* đo lại 27/12: «Town» chớp ở khung 22, 24, 26 */ ra: bayRa(14, 330, 2.4, 95) /* 079: dòng dưới đuổi kịp dòng trên */, raLech: () => 0, bong: [0, 2, 5, 0.32], chop: [10, 12, 14],
-  },
+  "weight-contrast-stack": tuongPhan,
   "serif-script-speech-lockup": {
     nguon: "001 «It's / Closing / day / for my / Buyers»",
     dung: (cau, o) => {

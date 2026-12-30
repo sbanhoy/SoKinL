@@ -1,27 +1,29 @@
 # weight-contrast-stack
 
-Từ mảnh 200-300 đi cạnh từ đậm 700, từ chốt to nhất, chuyển sắc xám sang trắng cố định, chớp tắt ba nhịp.
+Từ mảnh đi cạnh từ đậm, dòng cuối to nhất, mặt xám nhạt giữa chữ rồi trắng dần, chớp tắt ba nhịp.
 
 **Lưu ý:** Mốc 079 KHÔNG phải difference (bản nhại đã bác). Mốc 060 chưa thử: kiểm bằng bảng ở mục 4 của luật chung.
 
-**Họ:** Khoá hai, ba dòng · **Điểm:** 5/5 · **Đã dựng nhại:** mốc 079 khớp 87/100
+**Họ:** Khoá hai, ba dòng · **Điểm:** 5/5 · **Đã dựng nhại:** rồi, đo từng khung (gốc 079)
 
 ## Tiếng
 
 **A Gió sáng, bật gấp + G Tia điện nhỏ (Bright Whoosh + Electric Zap)** · kêu: gió lúc trồi; tia điện theo nhịp chớp · vì sao: từ cuối chớp. Mốc máy: `A@nhanh:1 G@chop3:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
 
-## Công thức đã thử (mốc 079)
+## Công thức (đo từng khung 30/12/2026, gốc 079; anh Long duyệt 30/12)
 
-Font Lexend. Dòng 1: 'fewer' 250 cỡ 102 giãn -0,056em + 'trips' 680 cỡ 117 giãn -0,027em, khe 3 px, chân lệch 2 px. Dòng 2: 'across' 250 cỡ 109 giãn -0,028em, thụt phải 109 px, chân +72. Dòng 3: 'Town' 800 cỡ 176 giãn -0,019em, chân +99, nằm DƯỚI các dòng khác, tô linear-gradient trái sang phải #C8CFC8 0%, #DCDEDA 35%, #FFF 100%. Cả khối sau mặt nạ người. Bóng 0 2px 5px đen 0,3. VÀO từng từ: translateY 195px * 0,80^k (k khung 30/giây; bảng đo 195,167,139,111,88,70,57,46,37,29,23,18,14,11,9,7,5,4,3,2,1,0), khung bắt đầu trượt: fewer 0, trips 2, across 2,5, Town 7; khung bắt đầu hiện: 2, 3, 5, 7. Nhoè dọc stdDev = 0,34 * vận tốc px/khung. Opacity 0,36;0,6;0,72;0,77;0,8;0,84;0,9;0,94;0,97;1. Town tắt hẳn 1 khung ở khung thứ 10, 12, 14 sau khi vào. GIỮ: gần như đứng yên. RA (lật ngược lối vào): translateY âm 0,1,2,3,5,8,12,16,21,28,36,45,57,71,89,108,131,160,205,270 px mỗi khung (khoảng x1,25), lệch khung Town -1, trips 0, across +0,4, fewer +2; opacity giữ khoảng 0,95 tới khung 9 rồi 0,87;0,81;0,74;0,57;0,35;0; nhoè như lúc vào.
+Hai dòng trên nhỏ, dòng cuối to và đậm nhất. ĐỨNG THEO MÀN HÌNH, cả khối sau người. Số theo khung 30 hình/giây, px theo khung 1080 ngang.
 
-Còn lệch: Font gốc chưa rõ tên: Lexend có thanh ngang chữ T và t rộng hơn, chữ o hẹp hơn chút. Khung ra cuối: trips cao hơn gốc khoảng 7 px. Khung đầu lúc vào hơi nhạt hơn gốc. Bản nhại dùng nền sạch 24,10 s và 25,63 s, đầu người vẽ clip-path tay từ khung gốc.
-Ảnh so: `work/2026-12-24-chu-melissaorta/thu/079-thin-bold-contrast-stack.png`
+- **Chữ:** font Khối Tròn (`KhoiTronVN`, thân Lexend, vẽ lại f r w e t theo gốc). Từ mảnh nét 255 cỡ 102 ở dòng đầu, 110 ở dòng giữa; từ khoá nét 620 cỡ 129; dòng cuối nét 830 cỡ 177,5. Bước dòng 71 rồi 99,6 px, dòng giữa thụt phải 109 px, dòng cuối nằm DƯỚI các dòng khác.
+- **Màu:** trắng; mặt dòng cuối là dải tròn dẹt xám nhạt ở giữa, trắng dần ra ngoài, gắn theo chữ. Bóng nhẹ, nét mảnh bóng nhạt hơn.
+- **Vào:** một phát, không chờ lời. Từng từ trồi từ dưới lên ở khung 0; 1; 2,5; 5,5, mỗi giọng chữ một đường riêng, về chỗ cùng lúc. Câu nhiều từ thì dồn nhịp để từ cuối vẫn vào ở 5,5.
+- **Nháy:** cả dòng cuối tắt cùng lúc ba lần, ở 9,5; 11,5; 13,5 khung sau khi từ cuối ló.
+- **Ra:** bay lên chậm rồi vút, nhoè dọc, tan hết sau 20,5 khung.
+- **Mã:** `tuong-phan.ts`.
 
 ## Công thức gốc (đọc mắt)
 
-Phần của mốc đã thử ở trên: bỏ, dùng bản đã thử. Phần của mốc khác: biến thể chưa thử, dựng một khung so với bản gốc trước khi dùng.
-
-060: Poppins 200 cỡ 116 trên 700 cỡ 105, chân cách 84 px (0.80). 079: 300 cỡ 105 liền 800 cỡ 128, rồi 300 cỡ 110 thụt trái 109 px, rồi 900 cỡ 174; chân cách 74 và 98 px. Thanh ngang T chui vào chỗ thụt. Từng từ translateY 145-170→0, 8-15 khung ease mũ, trễ 1-2 khung. Từ chốt màu trắng, mix-blend-mode difference, opacity 0 đúng 1 khung ba lần cách nhau 1 khung (bắt đầu 5-10 khung sau khi nó vào). Ra: cắt phụt, hoặc bay lên 270 px trong 14 khung tăng tốc.
+Chỉ còn dùng cho biến thể 060, chưa dựng thử: 060: Poppins 200 cỡ 116 trên 700 cỡ 105, chân cách 84 px (0.80). Từ chốt màu trắng, mix-blend-mode difference, opacity 0 đúng 1 khung ba lần cách nhau 1 khung (bắt đầu 5-10 khung sau khi nó vào). Ra: cắt phụt.
 
 ## Khi nào dùng
 
@@ -31,9 +33,7 @@ Câu có một từ chốt cần nhấn giọng; nền tối hoặc có người
 
 ## Việt hoá
 
-Gợi ý đọc mắt; bước dòng và giãn chữ theo mục 11 của `../QUY-TAC-CHU.md`.
-
-Dùng chỗ thụt trái làm chỗ chứa dấu mũ/hỏi của từ to. Nới còn 0.75-0.95 em. Từ chốt chọn từ ít dấu vì chớp nhanh.
+Dòng cuối nên là một, hai từ ngắn; dài quá thì cả khối phải co nhỏ. Đuôi p, y và dấu nặng của dòng trên tự né nguyên âm dòng dưới (`neDuoi`), kẻo «ra» đọc thành «rà».
 
 ## Số đo từng mốc
 

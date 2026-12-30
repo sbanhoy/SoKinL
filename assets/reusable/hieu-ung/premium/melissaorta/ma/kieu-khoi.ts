@@ -1,9 +1,9 @@
 // kieu-khoi.ts: kiểu khối phẳng, thêm 25/12 (đã nhái cạnh bản gốc). Số đo: ../kieu/<tên>.md.
-import { VAO, type Vao, lacTroiTu, raQuet } from "./dong";
-import { co_, loi, noRong } from "./do-nghe";
+import { HUT_073, type Mau073, VAO, type Vao, raQuet, raTan073, vaoLuot, vaoSauLoe } from "./dong";
+import { DAO, co_, loi, noRong } from "./do-nghe";
 import { type Cum, tuTrong } from "./khoa";
 import type { KieuMo } from "./kieu";
-import { type HangXep, type Nhom, beNgangNhom, chu, doc, doi, ngang } from "./xep";
+import { type HangXep, type Mieng, type Nhom, type Ton, beNgangNhom, chu, doc, doi, ngang } from "./xep";
 
 /** Rải các từ của một dòng cho hai mép chạm hai mép dòng to, chừa `thut` mỗi bên. */
 const raiDeu = (cac: Nhom[], rong: number, thut: number): Nhom => {
@@ -72,6 +72,48 @@ const cumNguc: KieuMo["dung"] = (cau) => {
   const hang = cau.map((d, i) => chu(loi(d), "khoiTho", CO_010.sau, VAO.quet, { lop: i, thau: i === 1 ? 0.15 : undefined }));
   const rong = hang.map(beNgangNhom); const dai = Math.max(...rong); const n = hang.length;
   return doc(hang.map((h, i): HangXep => ({ n: h, khe: 0.03 * CO_010.sau, de: (n > 2 ? 0.17 : 0.07) * CO_010.sau, buoc: (n > 2 ? 0.565 : CO_010.buocNguc) * CO_010.sau, lui: n > 2 && i === 0 ? Math.min(0.04 * dai, dai - rong[0]) : n > 2 && i === n - 1 ? dai * 1.03 - rong[i] : (dai - rong[i]) / 2 + (n === 2 && i === 1 && rong[1] < rong[0] ? 0.06 * dai : 0) })));
+};
+
+/** 073, đo 29/12 trên khung đứng yên, px ở khung 1080: từ to, từ nhỏ cạnh từ to, cột hai từ ở dòng đầu. */
+const CO_073 = { to: 146, nho: 78, cotTren: 132, cotDuoi: 85 };
+const mau073 = (m: Mieng): Mau073 => (typeof m.ton === "object" && "dao" in m.ton ? "dao" : typeof m.ton === "object" ? "den" : "trang");
+const DEN: Ton = { mau: "#000" };
+/** Dòng cho lấn sâu lên dòng trên như gốc (dấu của «más» nằm lọt vào «las»). Riêng dấu hai tầng (ấ, ắ, ổ) và chữ hoa mang dấu thì giữ khe, không thì mất dấu. */
+const dauCao = (d: ReadonlyArray<{ s: string }>) => /[\u0302\u0306][\u0300\u0301\u0303\u0309]|\p{Lu}\u0323?[\u0300-\u0303\u0306\u0309]/u.test(d.map((c) => c.s).join(" ").normalize("NFD"));
+/** Chữ trắng có nét cao (h, t, đ) đè lên dòng trắng phía trên thì dính vào nhau: cũng giữ khe. Đuôi g, y của dòng trên bị dòng đen che cũng vậy. */
+const coNetCao = (d: ReadonlyArray<{ s: string; loai?: string }>) => /[bdđfhklt0-9]|\p{Lu}/u.test(d.filter((c) => c.loai !== "mem").map((c) => c.s).join(" "));
+const coDuoi = (d: ReadonlyArray<{ s: string }>) => /[gjpqy]/.test(d.map((c) => c.s).join(" ").normalize("NFD"));
+/** Khối gạch: dòng đầu đen, dòng giữa trắng, dòng cuối đảo màu và làm neo. _Giọng mềm_ là từ nhỏ: đứng sau từ to ở dòng đầu thì chồng hai tầng («es / una»), đứng trước từ to thì nằm cùng chân («propiedades más»). */
+const gachLuot: KieuMo["dung"] = (cau, o) => {
+  const cuoi = cau.length - 1;
+  const hang = cau.map((d, i): { n: Nhom; nhoTruoc: boolean } => {
+    const mau: Mau073 = i === cuoi || co_(d, "khoa") ? "dao" : i === 0 && o.nen === "sang" ? "den" : "trang";
+    const ve = (s: string, co: number, q: Mau073) => chu(s, "khoiTho", co, vaoLuot(q, co / CO_073.to), { ton: q === "dao" ? DAO : q === "den" ? DEN : "trang", lop: i });
+    const coTo = d.some((c) => c.loai !== "mem");
+    const n = ngang(d.map((c, j) => {
+      const tu = tuTrong(c.s);
+      if (c.loai !== "mem" || !coTo) return ve(c.s, CO_073.to, c.loai === "mem" ? "trang" : mau);
+      if (j === 0 || i > 0 || tu.length < 2) return ve(c.s, CO_073.nho, "trang");
+      const cot = doc([{ n: ve(tu[0], CO_073.cotTren, "trang"), khe: 0 }, { n: ve(tu.slice(1).join(" "), CO_073.cotDuoi, "trang"), khe: 0.03 * CO_073.cotDuoi, de: 0.1 * CO_073.cotDuoi, buoc: 51, lui: 43.5, cacLui: [] }], false);
+      return doi(cot, 0, -15 - Math.max(...cot.mieng.map((m) => m.y)));
+    }), i === 0 ? 4 : 18);
+    return { n, nhoTruoc: coTo && d[0].loai === "mem" };
+  });
+  const rong = hang.map((h) => beNgangNhom(h.n)); const neo = rong[cuoi]; const co = CO_073.to;
+  return doc(hang.map(({ n, nhoTruoc }, i): HangXep => {
+    const giua = (neo - rong[i]) / 2;
+    return { n, khe: 0.03 * co, de: (i < cuoi && coNetCao(cau[i]) ? 0.04 : dauCao(cau[i]) ? 0.13 : 0.34) * co, buoc: (nhoTruoc ? 0.318 : i === cuoi ? 0.6 : 0.575) * co, lui: i === cuoi ? 0 : (i === 0 ? Math.min(0, giua) - 0.045 * co : nhoTruoc ? giua - 0.02 * co : 0.73 * giua - 0.07 * co) };
+  }));
+};
+/** Cụm sau loé: dòng trên trắng, *từ khoá* đảo màu; dòng cuối to nhất, đen trên nền sáng, thụt trái một chút so với dòng trên. */
+const cumSauLoe: KieuMo["dung"] = (cau, o) => {
+  const cuoi = cau.length - 1;
+  const hang = cau.map((d, i) => ngang(d.map((c) => {
+    const q: Mau073 = c.loai === "khoa" ? "dao" : i === cuoi && o.nen === "sang" ? "den" : "trang";
+    return doi(chu(c.s, "khoiTho", i === cuoi ? 146.7 : q === "dao" ? 135.4 : 125.6, vaoSauLoe(q), { ton: q === "dao" ? DAO : q === "den" ? DEN : "trang", lop: i }), 0, q === "dao" && i < cuoi ? -6.6 : 0);
+  }), 15));
+  const rong = hang.map(beNgangNhom); const neo = rong[cuoi];
+  return doc(hang.map((n, i): HangXep => ({ n, khe: 0.03 * 146, de: (dauCao(cau[i]) || (i > 0 && coDuoi(cau[i - 1])) || /\d/.test(loi(cau[i])) ? 0.08 : 0.2) * 146, buoc: 0.602 * 146, lui: i === cuoi ? 0 : neo >= rong[i] ? Math.min(31, neo - rong[i] + 23) : (neo - rong[i]) / 2 + 7 })));
 };
 
 /** 094 đo từng khung 29/12 (30 hình/giây, khung 0 = từ đầu hiện). Cả khối nghiêng CHUNG một góc quanh tâm, như treo lắc; mỗi từ rơi, vọt quá rồi nổi lên và đung đưa ngang theo đường riêng. px ứng với từ nhỏ cỡ 106, từ to cỡ 178. */
@@ -147,11 +189,13 @@ export const KIEU_KHOI: Record<string, KieuMo> = {
     nhip: (_i, m, j) => m.hang * 6 + (m.phat ? 0 : j * 2), ra: (g) => (g >= 2 ? null : { duc: g < 1 ? 0.75 : 0.15 }), raLech: () => 0, bong: [3, 4, 3, 0.28], tia: true,
   },
   "suck-to-head-flash-swap": {
-    nguon: "006 lúc đổi cụm: khối bị hút về đỉnh đầu",
-    dung: (cau) => doc(cau.map((d, i): HangXep => {
-      const co = i === cau.length - 1 ? 176 : 146;
-      return { n: chu(loi(d), "popDam", co, VAO.sauDau, { ton: co_(d, "khoa") ? "bac" : "trang", lop: i }), khe: 0.06 * co, de: 0.1 * co, lui: (cau.length - 1 - i) * 46, nguong: 0.95 * co, cacLui: [0, 30, 60, 90, 120, 150, 180] };
-    })),
-    nhip: (i) => i * 5, lacTu: lacTroiTu, ra: "hut", raLech: () => 0, bong: [4, 5, 5, 0.3],
+    gian: { khoiTho: -0.027 }, // đo tám từ ở 073: -0,015 tới -0,036
+    nguon: "073 «esta es una / de las / propiedades más / hermosas»: khối gạch trượt vào, rồi bị hút về đỉnh đầu; đo từng khung 29/12",
+    dung: gachLuot, nhip: () => 0, ra: "hut", hut: HUT_073, raLech: () => 0, bong: BONG_010,
+  },
+  "suck-to-head-flash-swap-sau": {
+    gian: { khoiTho: -0.008 },
+    nguon: "073 «en todo / Lehigh»: cụm trồi lên sau cú loé",
+    dung: cumSauLoe, nhip: () => 0, ra: "mo", theoTre: { vao: (_o, m) => m.vao, ra: (g, _o, m) => raTan073(g, mau073(m)) }, raLech: () => 0, bong: BONG_010,
   },
 };

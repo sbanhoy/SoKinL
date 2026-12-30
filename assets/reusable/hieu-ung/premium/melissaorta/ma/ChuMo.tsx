@@ -146,7 +146,7 @@ export type ChuMoProps = Partial<TuyChon> & {
   /** đỉnh đầu người trên khung hình, cho lối ra «hút về đầu»; mặc định dưới giữa khối */
   dinhDau?: [number, number];
   /** chữ bám máy quay: nhận số khung video, trả tỉ lệ phóng quanh một điểm cố định trên khung và độ dời. Nền phóng thế nào thì đưa đúng thế ấy (045) */
-  bam?: (khung: number) => { tiLe?: number; quanh?: [number, number]; x?: number; y?: number };
+  bam?: (khung: number) => { tiLe?: number; quanh?: [number, number]; x?: number; y?: number; /** px nhoè dọc thêm vì cảnh chạy */ nhoeY?: number; /** nhoè dọc trên mỗi px cách `quanh`, khi máy phóng nhanh */ nhoeToa?: number };
   /** cú lắc, đung đưa của cả khối bắt đầu muộn bấy nhiêu khung (30 hình/giây): đặt bằng mốc từ nhấn khi từ nhấn nói sau, để từ nhấn mới là chữ mang cú lắc như gốc */
   khoiTre?: number;
   /** false cho video minimal (UU-TIEN.md cấm chớp) */
@@ -209,10 +209,11 @@ export const ChuMo: React.FC<ChuMoProps> = ({ kieu, cau, hop, bd, kt, moc, chop 
       {thuTu.map(({ m, i }) => {
         const kr = ktK === undefined ? undefined : ktK + K.raLech(i, n, m, giay[i] - dauTien) - giay[i];
         const tre = giay[i] - dauTien; const { theoTre } = K;
-        const ra: Ra | undefined = kr === undefined ? undefined : theoTre ? { kieu: "rieng", k: kr, ham: (g) => theoTre.ra(g, tre, m) } : K.ra === "mo" ? { kieu: "mo", k: kr, dai: 5 } : typeof K.ra === "function" ? { kieu: "rieng", k: kr, ham: (g) => (K.ra as RaRieng)(g, m.hang, m.ra) } : { kieu: K.ra, k: kr };
+        const ra: Ra | undefined = kr === undefined ? undefined : theoTre ? { kieu: "rieng", k: kr, ham: (g) => theoTre.ra(g, tre, m) } : K.ra === "mo" ? { kieu: "mo", k: kr, dai: 5 } : typeof K.ra === "function" ? { kieu: "rieng", k: kr, ham: (g) => (K.ra as RaRieng)(g, m.hang, m.ra) } : { kieu: K.ra, k: kr, ...(K.ra === "hut" && K.hut ? { het: K.hut.length / 2 } : {}) } as Ra;
         const s0 = trangThai({ k: k - giay[i], vao: theoTre ? theoTre.vao(tre, m) : m.vao, ra });
         // cảnh trượt xuống trong lúc chữ trồi lên: nhoè theo quãng đi thật, chữ rõ sớm hơn (006 khung 66-78)
-        const s = s0 && xuoi > 0 && s0.nhoeY > 0 ? { ...s0, nhoeY: Math.max(0, s0.nhoeY - 0.65 * xuoi) } : s0;
+        const nhoeMay = (may?.nhoeY ?? 0) + (may?.nhoeToa ?? 0) * Math.abs(hy + m.y - 0.35 * m.co - (may?.quanh ?? tam)[1]);
+        const s = s0 && (nhoeMay > 0 || (xuoi > 0 && s0.nhoeY > 0)) ? { ...s0, nhoeY: Math.max(0, s0.nhoeY - 0.65 * Math.max(0, xuoi)) + nhoeMay, ...(may?.nhoeToa && s0.hopX ? { hopX: Math.max(0, s0.hopX + 3.46 * may.nhoeToa * ((may.quanh ?? tam)[0] - gx - m.x - doChu(m.s, m.vai, m.co).rong / 2)) } : {}) } : s0;
         const duc = cuon.duc(m.hang);
         if (!s || duc <= 0 || (chop && m.chop && dangTat(k - giay[i], typeof m.chop === "object" ? m.chop : K.chop ?? [6, 8, 10], fps, m.chopDai))) return null;
         const g = kr === undefined ? -1 : k - giay[i] - kr;
@@ -222,7 +223,7 @@ export const ChuMo: React.FC<ChuMoProps> = ({ kieu, cau, hop, bd, kt, moc, chop 
           const T = may?.tiLe ?? 1, q = may?.quanh ?? tam, doi = [may?.x ?? 0, may?.y ?? 0];
           const ve = (dinhDau ? dinhDau.map((d, j) => (d - doi[j] - q[j] * (1 - T)) / T) : [gx + khoi.rong / 2, hy + khoi.cao]) as [number, number];
           const caHut = may ? { tiLe: T, x: (T - 1) * (ve[0] - q[0]) + doi[0], y: (T - 1) * (ve[1] - q[1]) + doi[1] } : undefined;
-          return banHut(g).map(([t, d]) => <VeMieng key={`${i}-${t}`} m={m} s={{ ...s, tiLe: t }} bong={null} x={gx + m.x} y={hy + m.y} cuonY={0} duc={d} tam={ve} mat={mat} ca={caHut} />);
+          return banHut(g, K.hut).map(([t, d], j) => <VeMieng key={`${i}-${j}`} m={m} s={{ ...s, tiLe: t }} bong={null} x={gx + m.x} y={hy + m.y} cuonY={0} duc={d} tam={ve} mat={mat} ca={caHut} />);
         }
         const bong = m.bong !== undefined ? m.bong : laDao(m.ton) || m.ton === "den" ? null : coBong(K.bong, Math.min(1, khoi.k));
         return <VeMieng key={i} m={m} s={s} bong={bong} x={gx + m.x} y={hy + m.y} cuonY={cuon.y} duc={duc} tam={tam} mat={mat} ca={K.lacTu ? { ...ca, xoay: (ca?.xoay ?? 0) + K.lacTu(k - giay[i], m.hang === hangCuoi) } : ca} />;

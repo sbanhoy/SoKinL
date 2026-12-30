@@ -13,7 +13,7 @@ export type Vao = {
 };
 /** Lối ra riêng: g = số khung từ lúc ra; x, y, nhoe, xoay cộng thêm; duc, tiLe, co nhân vào; null = tắt hẳn. `hang` = chỉ số hàng của mảnh, cho kiểu mà mỗi dòng ra một cách. */
 export type RaRieng = (g: number, hang?: number, /** số riêng của mảnh, xem Mieng.ra */ rieng?: { D: number; het: number; mu: number }) => Partial<TrangThai> | null;
-export type Ra = { kieu: "rieng"; k: number; ham: RaRieng } | { kieu: "hut"; k: number } | { kieu: "quet"; k: number } | { kieu: "roi"; k: number } | { kieu: "cat"; k: number } | { kieu: "mo"; k: number; dai: number } | { kieu: "bay"; k: number } | { kieu: "phong"; k: number };
+export type Ra = { kieu: "rieng"; k: number; ham: RaRieng } | { kieu: "hut"; k: number; /** số khung bị hút, mặc định HUT */ het?: number } | { kieu: "quet"; k: number } | { kieu: "roi"; k: number } | { kieu: "cat"; k: number } | { kieu: "mo"; k: number; dai: number } | { kieu: "bay"; k: number } | { kieu: "phong"; k: number };
 type Bang2 = ReadonlyArray<readonly [number, number]>;
 export type TrangThai = { x: number; y: number; nhoeX: number; nhoeY: number; /** vệt ngang dài chừng này px, ghép từ 16 bản chữ như màn trập máy quay (010); khác nhoeX là nhoè mềm */ hopX?: number; duc: number; tiLe: number; /** độ, quanh chân giữa của từ */ xoay: number; /** bề ngang của ký tự đang lật, âm = thấy mặt sau */ lat: number; /** cỡ riêng của mảnh lúc vào */ co: number };
 
@@ -171,6 +171,36 @@ export const raQuet = (nguc = false): RaRieng => {
   return (g) => { const f = 2 * g; if (f >= het - 1e-6) return null; const sau = f + 1 < het ? oBang(b, f + 1) : oBang(b, f) * 1.6; return { x: oBang(b, f), hopX: (VET_QUET * (sau - oBang(b, Math.max(0, f - 1)))) / 2, duc: f > het - 1.5 ? 0.5 : 1 }; };
 };
 
+/** 073 đo từng khung 60 hình/giây 29/12. Cụm trước: cả khối trượt từ trái vào, lao nhanh 25 khung đầu rồi trườn tới khung 83; vệt ngang bằng 2,6 lần quãng đi mỗi khung. Chữ trắng rõ nhanh, chữ đen đậm dần mãi tới khung 82. */
+const LUOT_X = noiBang([[0, 317], [1, 303], [2, 289.5], [3, 273.7], [4, 258.2], [5, 242.4], [6, 227.5], [7, 214.5], [8, 202.2], [9, 190.6], [10, 179.5], [11, 169.2], [12, 159.8], [13, 150.7], [14, 142.2], [15, 134.4], [16, 127], [17, 120], [18, 113.4], [19, 107], [20, 101], [21, 95.4], [22, 90], [24, 80.4], [26, 71.8], [28, 64.2], [31, 54.2], [34, 45.4], [38, 35.5], [42, 27.6], [48, 18], [54, 11.3], [61, 5.7], [68, 2.5], [75, 0.9], [83, 0]]);
+/** Cụm sau: cả khối trồi từ dưới, hãm rất dài, tới khung 44 mới yên. */
+const LEN_Y = noiBang([[0, 176], [1, 163], [2, 150], [3, 134], [4, 118], [5, 106], [6, 96], [7, 86.8], [8, 78.3], [9, 70.4], [10, 63.5], [11, 57.6], [12, 52.7], [13, 48.6], [14, 45], [15, 41.8], [16, 39], [17, 36.5], [19, 32.2], [21, 28.8], [23, 25.6], [25, 22.5], [27, 19.4], [30, 14.6], [33, 10.4], [37, 5.6], [41, 1.7], [44, 0]]);
+const MO_073 = {
+  truoc: {
+    trang: noiBang([[0, 0.05], [1, 0.15], [3, 0.41], [5, 0.57], [7, 0.66], [9, 0.71], [13, 0.78], [15, 0.88], [18, 0.93], [24, 0.96], [40, 0.97], [60, 1]]),
+    den: noiBang([[0, 0.04], [1, 0.12], [3, 0.16], [5, 0.31], [7, 0.4], [9, 0.46], [13, 0.52], [17, 0.62], [21, 0.68], [27, 0.73], [35, 0.79], [45, 0.84], [55, 0.89], [67, 0.95], [82, 1]]),
+    dao: noiBang([[0, 0.05], [1, 0.09], [3, 0.29], [5, 0.42], [7, 0.51], [9, 0.58], [13, 0.65], [17, 0.71], [21, 0.75], [27, 0.81], [33, 0.85], [47, 0.88], [57, 0.93], [67, 0.98], [82, 1]]),
+  },
+  sau: {
+    trang: noiBang([[0, 0.05], [1, 0.15], [3, 0.41], [5, 0.57], [7, 0.66], [9, 0.71], [13, 0.78], [15, 0.88], [18, 0.93], [28, 1]]),
+    den: noiBang([[0, 0.05], [1, 0.1], [2, 0.16], [3, 0.23], [5, 0.33], [7, 0.44], [9, 0.53], [11, 0.61], [13, 0.66], [16, 0.72], [19, 0.77], [23, 0.82], [27, 0.87], [33, 0.92], [37, 0.95], [44, 1]]),
+    dao: noiBang([[0, 0.03], [2, 0.1], [4, 0.2], [7, 0.34], [9, 0.41], [12, 0.48], [16, 0.55], [21, 0.62], [25, 0.69], [30, 0.73], [37, 0.79], [44, 0.82], [64, 1]]),
+  },
+};
+export type Mau073 = keyof typeof MO_073.truoc;
+/** `he` = cỡ chữ chia cỡ từ to: ở gốc mỗi từ trượt một quãng theo cỡ của nó, từ nhỏ («una», «propiedades») đi ngắn hơn nên lướt so với từ to. */
+export const vaoLuot = (mau: Mau073, he = 1): Vao => ({
+  D: he * LUOT_X[0], r: 0.8, mo: 8, huong: "phai", nhoe: 0,
+  tuDo: (k: number) => { const f = 2 * k; return { x: -he * oBang(LUOT_X, f), hopX: he * 2.6 * (oBang(LUOT_X, Math.max(0, f - 0.5)) - oBang(LUOT_X, f + 0.5)) * (f < 0.5 ? 2 : 1), duc: oBang(MO_073.truoc[mau], f) }; },
+});
+export const vaoSauLoe = (mau: Mau073): Vao => ({
+  D: LEN_Y[0], r: 0.8, mo: 8, huong: "len", nhoe: 0,
+  tuDo: (k: number) => { const f = 2 * k; return { y: oBang(LEN_Y, f), nhoeY: 0.72 * (oBang(LEN_Y, Math.max(0, f - 0.5)) - oBang(LEN_Y, f + 0.5)), duc: oBang(MO_073.sau[mau], f) }; },
+});
+/** Cụm sau tan tại chỗ trong năm khung, chữ trắng tan sau cùng. */
+const TAN_073: Record<Mau073, readonly number[]> = { trang: [0.86, 0.68, 0.5, 0.25, 0], den: [0.54, 0.35, 0.2, 0.05, 0], dao: [0.66, 0.43, 0.24, 0.05, 0] };
+export const raTan073 = (g: number, mau: Mau073): Partial<TrangThai> | null => (2 * g >= 4 - 1e-6 ? null : { duc: oBang(TAN_073[mau], 2 * Math.max(0, g)) });
+
 export const VAO = {
   mo: { D: 230, r: 0.88, mo: 10, huong: "len", nhoe: 0.4 }, // từ mở, êm (001)
   thuong: { D: 185, r: 0.8, mo: 6, huong: "len", nhoe: 0.25 },
@@ -210,10 +240,15 @@ const RA_QUET = [0, 9, 33, 70, 150, 400]; // 010
 const RA_ROI = [0, 9, 22, 42, 65, 111]; // 124
 const theoBang = (b: readonly number[], g: number) => { const i = Math.floor(g); return b[i] + ((b[i + 1] ?? b[i]) - b[i]) * (g - i); };
 export const HUT = 2; // số khung bị hút về đỉnh đầu (006)
+export type BangHut = ReadonlyArray<ReadonlyArray<[number, number]>>;
 /** Mỗi nửa khung một nấc: [tỉ lệ, độ rõ] của từng bản chồng, đo ở khung 51-54. Bản đầu còn nguyên cỡ và mờ, ba nấc sau là vệt nhoè kéo thẳng về đỉnh đầu, ngắn dần. */
 const vet = (n: number, tu: number, den: number, ro: number): Array<[number, number]> => Array.from({ length: n }, (_, j) => [tu + ((den - tu) * j) / (n - 1), ro]);
-const NAC_HUT: ReadonlyArray<ReadonlyArray<[number, number]>> = [[[1, 0.7], ...vet(20, 0.97, 0.2, 0.045)], vet(48, 0.95, 0.08, 0.048), vet(32, 0.57, 0.05, 0.055), vet(16, 0.24, 0.03, 0.07)];
-export const banHut = (g: number) => NAC_HUT[Math.min(NAC_HUT.length - 1, Math.max(0, Math.floor(2 * g + 1e-6)))];
+const NAC_HUT: BangHut = [[[1, 0.7], ...vet(20, 0.97, 0.2, 0.045)], vet(48, 0.95, 0.08, 0.048), vet(32, 0.57, 0.05, 0.055), vet(16, 0.24, 0.03, 0.07)];
+export const banHut = (g: number, bang: BangHut = NAC_HUT) => bang[Math.min(bang.length - 1, Math.max(0, Math.floor(2 * g + 1e-6)))];
+/** Tia tụ: các bản sao dày dần về phía tâm hút, nên đầu xa mờ mảnh, sát tâm thì đậm. */
+const tia = (n: number, tu: number, den: number, d: number): [number, number][] => Array.from({ length: n }, (_, j) => [den + (tu - den) * (1 - j / (n - 1)) ** 1.35, d]);
+/** 073 đo từng khung 29/12: năm khung 60 hình/giây, khung đầu bản chính còn 0,6 kèm vệt kéo, rồi chỉ còn tia dài, ngắn dần tới sát đỉnh đầu. */
+export const HUT_073: BangHut = [[[1, 0.5], [0.985, 0.2], [0.97, 0.15], ...vet(16, 0.95, 0.5, 0.025)], tia(64, 0.95, 0.03, 0.034), tia(56, 0.7, 0.02, 0.034), tia(38, 0.42, 0.02, 0.034), tia(22, 0.22, 0.02, 0.026)];
 
 /** Bay lên khi ra (127): bắt đầu gần như đứng yên, mỗi khung nhanh hơn 1,2 lần, tới -262 px ở 700 ms. */
 const quangBay = (g: number) => 5.65 * (Math.pow(1.73, g / 3) - 1);
@@ -271,7 +306,7 @@ export const trangThai = ({ k, vao, ra }: { k: number; vao: Vao; ra?: Ra }): Tra
       const i = Math.floor(g);
       tiLe = PHONG[i] + ((PHONG[i + 1] ?? PHONG[i]) - PHONG[i]) * (g - i);
     } else if (ra.kieu === "hut") {
-      if (g >= HUT - 1e-6) return null;
+      if (g >= (ra.het ?? HUT) - 1e-6) return null;
     } else if (ra.kieu === "quet" || ra.kieu === "roi") {
       const b = ra.kieu === "quet" ? RA_QUET : RA_ROI;
       if (g >= b.length - 1e-6) return null;

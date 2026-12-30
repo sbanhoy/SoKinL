@@ -1,7 +1,7 @@
 // kieu.ts: bảng kiểu chữ học từ @melissaortarealtor, bản tiếng Việt. Thêm kiểu = thêm một mục vào KIEU_MO.
 // Cỡ gốc tính cho khung 1080x1920; khối tự co cho vừa hộp. Nguồn số đo: ../kieu/<tên>.md, mục «Công thức đã thử».
 // Khe: `khe` cho cột có dấu tiếng Việt (luôn hở), `de` = số px được đè ở cột không dấu.
-import { type RaRieng, type TrangThai, type Vao, VAO, bayRa, lacTroiTu, raChop, raGach, raGap, treGach, vaoChop, vaoGach, vaoGap } from "./dong";
+import { type BangHut, type RaRieng, type TrangThai, type Vao, VAO, bayRa, lacTroiTu, raChop, raGach, raGap, treGach, vaoChop, vaoGach, vaoGap } from "./dong";
 import { DAO, VANG_CHANH, chotDao, chuTay, co_, cotNho, cungPhia, loi, noRong, tachKyTu, tron } from "./do-nghe";
 import { type Cum, tuTrong } from "./khoa";
 import { KIEU_KHOI } from "./kieu-khoi";
@@ -28,6 +28,7 @@ export type KieuMo = {
   khoi?: (k: number, het?: number) => { x?: number; y?: number; tiLe?: number; xoay?: number };
   /** góc lắc riêng từng từ, độ, quanh tâm khối; k = khung từ lúc từ đó vào, cuoi = từ ở dòng cuối */
   lacTu?: (k: number, cuoi: boolean) => number;
+  /** cú hút riêng của kiểu (mỗi ô một khung 60 hình/giây), thay bảng chung khi ra: "hut" */ hut?: BangHut;
   /** quầng và chùm tia rọi từ các mảnh có `phat` */ tia?: boolean;
   /** giãn chữ đo từ bản gốc của riêng kiểu này, thay mức chung của vai */ gian?: GianRieng;
 };

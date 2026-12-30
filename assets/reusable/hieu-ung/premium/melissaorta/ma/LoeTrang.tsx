@@ -49,3 +49,27 @@ export const LoeTruot: React.FC<{ bd: number; quang?: number; children: React.Re
     </AbsoluteFill>
   );
 };
+
+/** 073, đo từng khung 60 hình/giây 29/12: độ sáng của cảnh, ô 0 = khung ngay sau khi chữ bị hút hết. Chỉ nhân sáng, không phủ trắng. */
+const CHAY_073 = [2.15, 1.93, 1.79, 1.68, 1.62, 1.57, 1.53, 1.48, 1.45, 1.42, 1.385, 1.35, 1.325, 1.3, 1.28, 1.26, 1.245, 1.23, 1.215, 1.2, 1.19, 1.18, 1.17, 1.16, 1.15, 1.14, 1.133, 1.125, 1.117, 1.11, 1.1, 1.092, 1.084, 1.076, 1.068, 1.06, 1.053, 1.046, 1.04, 1.034, 1.028, 1.022, 1.016, 1.01, 1.005, 1] as const;
+/** Cả cảnh rơi xuống rồi dội như lò xo, chu kỳ khoảng 21 khung, tắt dần; số dương là thấp hơn chỗ cũ. */
+const ROI_073 = [20.5, 58.5, 72, 77.7, 77.9, 73.4, 62.6, 48.2, 31.7, 14.8, -1.4, -14.5, -23.4, -29, -30.9, -30.2, -26.9, -21.6, -15.3, -8.9, -3, 1.9, 5.1, 7, 7.3, 6.6, 4.8, 2.4, -0.3, -3, -5.4, -7.3, -8.2, -8.6, -8.4, -8, -7.1, -6.2, -4.9, -3.7, -3.1, -2.5, -2, -1.5, -1.1, -0.7, -0.4, -0.1, 0] as const;
+/** Độ dời dọc của cảnh: đưa vào prop `bam` của ChuMo để cụm sau rơi, dội cùng cảnh. */
+export const roiSauLoe = (khung: number, bd: number, fps: number, quang = 1) => { const g = ((khung - bd) * 60) / fps; return g < 0 ? 0 : quang * noiO(ROI_073, g); };
+/** Prop `bam` cho cụm sau: rơi, dội cùng cảnh, nhoè thêm lúc cảnh nảy lên cùng chiều với chữ. */
+export const bamSauLoe = (khung: number, bd: number, fps: number, quang = 1) => { const m = fps / 60; return { y: roiSauLoe(khung, bd, fps, quang), nhoeY: 0.72 * Math.max(0, (roiSauLoe(khung - 0.5 * m, bd, fps, quang) - roiSauLoe(khung + 0.5 * m, bd, fps, quang))) }; };
+/** Cú chuyển của 073: cảnh cháy sáng rồi rơi, dội. Nhoè dọc theo tốc độ rơi. BỌC nền và người (không bọc chữ đảo màu); mép hở soi gương. */
+export const LoeRoi: React.FC<{ bd: number; quang?: number; children: React.ReactNode }> = ({ bd, quang = 1, children }) => {
+  const { fps, height } = useVideoConfig();
+  const khung = useCurrentFrame(); const g = ((khung - bd) * 60) / fps;
+  if (g < 0 || g >= ROI_073.length) return <AbsoluteFill>{children}</AbsoluteFill>;
+  const y = roiSauLoe(khung, bd, fps, quang);
+  const v = g < 1 ? 38 * quang : ((noiO(ROI_073, g + 0.5) - noiO(ROI_073, g - 0.5)) * quang); // khung đầu rơi nhanh nhất
+  const vet = 1.75 * Math.abs(v); const n = vet > 4 ? Math.min(15, Math.ceil(vet / 2.5)) : 1;
+  const guong = (tren: boolean) => <div style={{ position: "absolute", left: 0, top: tren ? -height : height, width: "100%", height, transform: "scaleY(-1)" }}>{children}</div>;
+  return (
+    <AbsoluteFill style={{ filter: `brightness(${noiO(CHAY_073, g).toFixed(3)})` }}>
+      {Array.from({ length: n }, (_, j) => { const d = y + (n > 1 ? vet * (j / (n - 1) - 0.5) : 0); return <AbsoluteFill key={j} style={{ opacity: 1 / (j + 1), transform: `translateY(${d.toFixed(1)}px)` }}>{children}{d > 0 ? guong(true) : d < 0 ? guong(false) : null}</AbsoluteFill>; })}
+    </AbsoluteFill>
+  );
+};

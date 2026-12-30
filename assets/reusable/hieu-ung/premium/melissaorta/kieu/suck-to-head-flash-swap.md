@@ -2,13 +2,29 @@
 
 Đổi cụm: khối chữ bị hút về đỉnh đầu thành tia toả tròn, loé trắng, cụm mới trồi lên trong lúc sáng đang rút.
 
-**Lưu ý:** Mới thử một phần: khối chữ (006). Cú hút về đầu và loé trắng chưa nhại.
+**Lưu ý:** Bản đang dùng theo mốc 073, số đo ở mục ngay trước «Công thức đã thử».
 
-**Họ:** Khối chữ sau đầu · **Điểm:** 4/5 · **Đã dựng nhại:** mốc 006 khớp 84/100
+**Họ:** Khối chữ sau đầu · **Điểm:** 4/5 · **Đã dựng nhại:** mốc 073 đo lại từng khung, anh Long duyệt 29/12/2026; mốc 006 khớp 84/100
 
 ## Tiếng
 
 **A Gió sáng, bật gấp + K Hút ngược (Bright Whoosh + Reverse Cymbal)** · kêu: gió lúc trồi; hút ngược tới khung biến mất · vì sao: hút về đỉnh đầu rồi đổi câu. Mốc máy: `A@mo+2:1 K@ra:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
+## Số đo từng khung (mốc 073, đo lại 29/12/2026, bản anh Long duyệt)
+
+Gốc: «esta es una / de las / propiedades más / hermosas», loé, «en todo / Lehigh», clip gốc 60 hình/giây. Khác với các mục dưới thì lấy số ở đây.
+
+- **Font:** Khối Thỏ (`khoiTho`), từ to cỡ 146, từ nhỏ cạnh từ to 78, cột hai từ ở dòng đầu 132 và 85; giãn -0,027. Cụm sau loé 125,6 / 135,4 / 146,7, giãn -0,008.
+- **Màu:** dòng đầu đen trên nền sáng, dòng giữa trắng, dòng cuối đảo màu nền. Chữ đen đậm dần, tới khung 82 (nhịp 60) mới đen hẳn.
+- **Vào:** cả khối cùng lúc từ bên trái, từ to đi 317 px, từ nhỏ đi ngắn hơn theo cỡ chữ (`LUOT_X`, `vaoLuot` trong `dong.ts`).
+- **Ra:** hút về đỉnh đầu trong 5 khung nhịp 60 (`HUT_073`), cần `dinhDau`.
+- **Loé và cụm sau:** `LoeRoi`, `bamSauLoe` trong `LoeTrang.tsx`; cụm sau là kiểu `suck-to-head-flash-swap-sau`, trồi 176 px tới khung 44, tan trong 5 khung.
+- **Khe dòng tiếng Việt:** dấu hai tầng, chữ trắng có nét cao và đuôi g, y thì giữ khe; còn lại lấn sâu như gốc.
+- **Câu Việt đã duyệt:** «Đây là một / trong số / những căn nhà / đẹp nhất», loé, «ở khắp / Nhà Bè».
+- **Lệch còn lại:** lúc chữ yên tối đa 2,5 px. Chưa làm nhoè nhẹ riêng chữ «las»; tia hút chỉnh bằng mắt.
+- **Trong kit:** kit chưa có cú loé và chưa tự nối cụm sau; `suck-to-head-flash-swap-sau` có trong mã, chưa vào kho nên máy không tự chọn. Kiểu này đã bỏ khỏi bảng giãn dòng nền sáng `nen-sang.ts` (số của bản cũ làm khối hở dòng).
+- **Trong video thật:** cả câu vào một phát như gốc, đúng lúc nói từ đầu, chữ hiện trước lời (anh Long 30/12: làm như gốc, không khác gốc); khai ở `chu/dung/mot-phat.json`.
+- **Chưa thử** trên clip người cử động khác.
 
 ## Công thức đã thử (mốc 006)
 

@@ -2,13 +2,26 @@
 
 Ba cụm chữ vây quanh đầu người nằm, từ ba phía tụ về.
 
-**Họ:** Khối chữ sau đầu · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
+**Họ:** Khối chữ sau đầu · **Điểm:** 4/5 · **Đã dựng nhại:** rồi, khít gốc 30/12/2026
 
 ## Tiếng
 
 **H Bật tròn (UI Pop)** · kêu: cụm đầu và cụm cuối · vì sao: ba cụm quanh đầu. Mốc máy: `H@dau:1 H@cuoi:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
 
-## Công thức (đọc mắt, chưa dựng thử)
+## Số đo bám từng khung (30/12/2026, anh Long duyệt)
+
+Gốc: 089, video 7675355493782621471 khung 40 đến 96, 29,97 hình/giây. Khác với các mục dưới thì lấy số ở đây.
+
+- **Font:** «why, should, I buy, in, Lehigh» là Inter Tight nét 280 và 780, bản Khối Đuôi (chữ l có đuôi, chấm i đặt lại, chữ t móc); «A house», «Acres?» là Castoro nghiêng. Mọi chữ trắng #FDFDFD.
+- **Vào:** mỗi cụm là một khối cứng, ba cụm chung một lò xo xoay 3,3, -3, 1,3 rồi 0 độ; trái từ trái, trên từ trên phải, phải từ phải; bắt đầu ở khung 0, 8, 17. Trong cụm, dòng sau hiện trễ hơn. Bảng `DUONG_089`, `RO_089`, `GO_089`.
+- **Con trỏ:** sáng 7,5 khung, tắt 7,5 khung, bắt đầu nháy khi gõ xong.
+- **Giữ:** ghim theo mặt đất qua `bam`; chữ nằm TRÊN búi tóc, không sau đầu.
+- **Ra:** chữ bị quất chéo thẳng xuống phải cùng máy trong 5 khung, chữ không xoay riêng (`RA_089`). Cú quất của nền phải làm ở cảnh.
+- **Câu Việt đã duyệt:** «sao nên mua một / Căn nhà / ở Nhà Bè lúc này?».
+- **Lệch còn lại:** lúc đứng yên tối đa 1,6 px; lúc vào phần lớn 1 đến 2 px, cụm trên bốn khung tới gần 5 px (đo trước lần chỉnh cuối). Hai khung ở gốc là 2 đến 3 bóng rời, bản này nhoè liền.
+- **Trong kit:** gọi bằng thành phần riêng `BaCum`, chưa nối vào phần dựng tự động nên máy không tự chọn; kiểu này cần cảnh nhìn từ trên xuống.
+
+## Công thức cũ (đọc mắt)
 
 Trái why 63 / should 93 / I buy 62 px (chân 76 và 54 px); trên 'A house' serif nghiêng cỡ 120 gõ mỗi ký tự khoảng 33 ms, con trỏ 6x122 px nháy chu kỳ khoảng 500 ms; phải in 90 / Lehigh 103 / Acres? 78 px (chân 71 và 65 px). Mỗi cụm vào từ phía ngoài 66-98 px trong 4-6 khung, nhoè theo hướng đi. Cả ba bám mặt đất. Ra bằng cú quất máy chéo 4-5 khung.
 

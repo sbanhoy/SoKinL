@@ -10,22 +10,17 @@
 //     (từ mảnh 0,72-0,80 từ đậm); bước hàng 74 và ~54-98 px, lệch trái 0/60/30 px; trắng #FFFFFF + vàng chanh #F5F21C;
 //     bóng (3,5) nhoè 6 đậm 0,3; vào theo ký tự: phóng 0,2→1, xoay 30-60°→0 trong 3-5 khung, trễ 33-100 ms, "they" giãn chữ
 //     373→172 px, "gas" vào ngược từ phải, "me up?" từ dưới, trễ ~700-1067 ms; ra mờ tại chỗ 200 ms (6 khung).
-//   three-clusters-around-head (089): trái 3 dòng why 63 / should 93 / I buy 62 (chân cách 76, 54); trên A house serif nghiêng
-//     ~120 gõ từng ký tự ~33 ms + con trỏ 6x122 nháy 500 ms; phải in 90 / Lehigh 103 / Acres? 78 (chân cách 71, 65);
-//     trắng #FFFFFF + kem #FAF7F0, bóng nhẹ (3,3) nhoè 6 đậm 0,3; trái vào từ trái 66-98 px 4-6 khung nhoè ngang nghiêng -3°→0,
-//     trên từ trên gõ sau ~500 ms, phải từ phải (Lehigh 98→0 px 5 khung), trễ ~200/400/500/900-1100 ms; giữ trôi cùng mặt đất
-//     20-25 px/0,3 s + xoay nhẹ theo máy; ra cú lia máy chéo xuống phải, xoay, nhoè 10→>150 px trong 4-5 khung.
+//   three-clusters-around-head (089): số đo 30/12 ở mục 4 và thẻ kieu/three-clusters-around-head.md
 // Đảo màu nền: không bọc các cảnh dùng ChuMo trong thẻ có transform/opacity/filter/mask.
-import React, { useMemo } from "react";
+import React, { useId, useMemo } from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import { type HopChu, VeLop } from "../ChuMo";
 import { type RaRieng, type Vao, trangThai, vaoNhun } from "../dong";
 import { tuTrong } from "../khoa";
 import { type KieuMo, themKieu } from "../kieu";
 import { type TenVai, VAI, type Vai, doChu, useFontSan } from "../phong";
-import { type Bong, type HangXep, type Mieng, type Nhom, beNgangNhom, chu, doc, doi, gop, ngang } from "../xep";
+import { type Bong, type HangXep, type Mieng, type Nhom, beNgangNhom, chu, doc, doi, gop, hop, ngang } from "../xep";
 
-const sat = (v: number) => Math.min(1, Math.max(0, v));
 /** Trị số ở khung lẻ của một bảng; hết bảng giữ số cuối. */
 const tra = (b: readonly number[], k: number) => {
   const i = Math.min(b.length - 1, Math.max(0, Math.floor(k)));
@@ -50,10 +45,15 @@ const KDA_TT320 = themVai("kdaTt320", { ho: "MoInterTight", net: 320, gian: -0.0
 const KDA_TT7N = themVai("kdaTt7N", { ho: "MoInterTight", net: 700, nghieng: true, gian: -0.0429, ep: 1.021 });
 const KDA_TT490 = themVai("kdaTt490", { ho: "MoInterTight", net: 490, gian: -0.0318, ep: 1.021 });
 const KDA_TT660 = themVai("kdaTt660", { ho: "MoInterTight", net: 660, gian: -0.0472, ep: 0.95 });
-const KDA_SERIF4 = themVai("kdaSerif4", { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.06 });
+// 089 đo lại 30/12: sans trùng Inter Tight 280 / 780 (chữ l có đuôi, chấm i đặt lại: assets/reusable/fonts/khoi-duoi), serif trùng Castoro nghiêng; mỗi từ một độ giãn
+const KDA_BC_WHY = themVai("kdaBcWhy", { ho: "MoKhoiDuoi", net: 280, gian: -0.0603, ep: 1.039 });
+const KDA_BC_SHOULD = themVai("kdaBcShould", { ho: "MoKhoiDuoi", net: 780, gian: -0.0452, ep: 0.959 });
+const KDA_BC_BUY = themVai("kdaBcBuy", { ho: "MoKhoiDuoi", net: 280, gian: -0.0581, ep: 1.01 });
+const KDA_BC_IN = themVai("kdaBcIn", { ho: "MoKhoiDuoi", net: 280, gian: -0.0724, ep: 1.043 });
+const KDA_BC_LEHIGH = themVai("kdaBcLehigh", { ho: "MoKhoiDuoi", net: 780, gian: -0.0494, ep: 0.983 });
+const KDA_BC_HOUSE = themVai("kdaBcHouse", { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.0715, ep: 1.012 });
+const KDA_BC_ACRES = themVai("kdaBcAcres", { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.0798, gianTu: 0.07, ep: 1.014 });
 
-type MiengKda = Mieng & { kdaTre?: number };
-const datTre = (n: Nhom, f: (m: Mieng) => number): Nhom => ({ ...n, mieng: n.mieng.map((m) => ({ ...m, kdaTre: f(m) } as Mieng)) });
 
 // ───────── 1. brick-block-spring (088 «So / are / gonna you / buy one of / these») ─────────
 const BONG_088: Bong = [4, 4, 3, 0.6];
@@ -239,151 +239,148 @@ export type BaCumProps = {
   tren: string;
   /** cụm phải: các dòng ngăn bằng «|» (tối đa 3: mảnh / đậm / serif nghiêng) */
   phai: string;
-  /** hộp bao quanh đầu người: x, y, rong, cao (px khung 1080x1920) */
+  /** hộp mực của cả ba cụm quanh đầu người: x, y, rong, cao (px khung 1080x1920); gốc 891 x 404 */
   hop: HopChu;
-  bd: number; kt?: number;
-  /** màu chữ sans (trắng) và màu serif + con trỏ (kem) */
+  bd: number;
+  /** khung chữ bắt đầu bị quất chéo theo máy; 5 khung sau thì hết */
+  kt?: number;
+  /** màu chữ sans và màu serif + con trỏ */
   mau?: string;
   mauSerif?: string;
-  /** bám máy/mặt đất: mỗi khung trả x, y, xoay, tiLe (bỏ trống = đứng yên) */
+  /** bám máy/mặt đất: mỗi khung trả x, y, xoay, tiLe quanh tâm hộp (bỏ trống = đứng yên) */
   bam?: (khung: number) => BamCum;
   /** độ trễ khung 30 hình/giây của từng cụm: trái / trên / phải */
   nhip?: { trai?: number; tren?: number; phai?: number };
 };
-/** Mỗi cụm vào là lắc quanh tâm cụm rồi tắt, đo từng khung ở clip gốc: cụm trái, cụm trên và cụm phải. */
-const LAC_CUM_TRAI = [2.7, 0, -2, -3, -3.1, -2.3, -1, 0.3, 1, 1.1, 0.9, 0.3, 0.1, -0.3, -0.5, -0.4, -0.4, -0.2, -0.1, 0] as const;
-const LAC_CUM = [-2.8, -3.2, -2.6, -1.4, -0.1, 0.9, 1.25, 1.15, 0.7, 0.1, -0.1, -0.4, -0.4, -0.3, -0.2, -0.1, 0] as const;
-const VAO_TRAI = (D: number): Vao => ({
-  D: 0, r: 0.5, mo: 1, huong: "len", nhoe: 0,
-  tuDo: (k) => ({ x: -D * tra([1, 0.55, 0.3, 0.15, 0.06, 0], k), nhoeX: 24 * Math.pow(0.5, k), duc: sat(0.3 + 0.7 * (k + 1) / 4) }),
-});
-const VAO_PHAI = (D: number): Vao => ({
-  D: 0, r: 0.5, mo: 1, huong: "len", nhoe: 0,
-  tuDo: (k) => ({ x: D * tra([1, 0.55, 0.34, 0.12, 0], k), nhoeX: 20 * Math.pow(0.5, k), duc: sat(0.3 + 0.7 * (k + 1) / 4) }),
-});
-const VAO_TREN: Vao = {
-  D: 0, r: 0.5, mo: 1, huong: "len", nhoe: 0,
-  tuDo: () => ({}), // ký tự hiện tại chỗ; cả dòng cùng con trỏ rơi theo ROI_TREN
+// Bám từng khung clip gốc 30/12 (29,97 hình/giây) so với mặt đất. Mỗi cụm là một khối cứng: [x, y, góc] quanh tâm mực của cụm, từ khung nó hiện.
+// Cả ba chung một cú xoay lò xo (3,3 -> -3 -> 1,3 -> 0 độ); trái vào từ trái, trên rơi từ trên phải, phải vào từ phải.
+type DuongCum = readonly (readonly [number, number, number])[];
+const DUONG_089: Record<"trai" | "tren" | "phai", DuongCum> = {
+  trai: [[-64.6, -2.7, 6.3], [-59, 5, 3.3], [-51.8, 11.3, 0.32], [-49.6, 16.1, -1.87], [-45.3, 17.2, -2.99], [-38, 13.7, -2.84], [-27.6, 9.4, -1.92], [-18.7, 3.6, -0.6], [-11.1, -0.1, 0.51], [-5.5, -2.3, 1.15], [-2.2, -1.7, 1.24], [-3.3, 0, 0.99], [-4.1, 3.5, 0.47], [-4, 4.5, 0.18], [-4.2, 6.1, -0.24], [-3.4, 4.8, -0.33], [-1.7, 3.6, -0.25], [-0.5, 1.8, -0.11], [0.1, 0.9, -0.03], [0.1, 0.2, 0], [0, 0, 0]],
+  tren: [[180, -172, 5], [174.4, -103.7, 5.4], [155.2, -58.8, 6.03], [123.6, -40.7, 4.85], [78.4, -32, 2.13], [29.9, -27.7, -0.64], [-2.2, -24, -2.65], [-22, -21.9, -3.03], [-20.6, -19.9, -2.51], [-12.6, -18.3, -1.34], [-2.7, -14.7, -0.07], [4.7, -11.4, 0.92], [6.9, -7.8, 1.37], [5.5, -5, 1.24], [0.8, -3.9, 0.8], [-3.6, -2.6, 0.3], [-5, -0.9, 0.02], [-5.9, -0.5, -0.25], [-5.5, -1.1, -0.34], [-3.8, -0.6, -0.25], [-0.3, -0.3, -0.07], [1.3, -0.9, 0.01], [1.2, -0.8, 0.03], [0.7, -0.7, 0.03], [0.4, -0.3, 0.01], [0, 0, 0]],
+  phai: [[232.4, 56.3, 4.6], [175.4, 36, 3.08], [128.1, 20.1, 1.41], [90.7, 2.4, -0.96], [62.9, -10.9, -2.68], [44.2, -17.7, -3.06], [33.6, -18, -2.48], [28.7, -12.4, -1.34], [27.2, -5.7, -0.15], [24.7, -0.7, 0.78], [20.7, 3.4, 1.27], [16.5, 5.3, 1.21], [12.3, 3.7, 0.75], [7.8, 2, 0.23], [6, 0.8, 0], [3.5, -0.3, -0.32], [2, -0.8, -0.36], [1.3, 0, -0.27], [1.5, -0.1, -0.13], [1.1, 0.1, 0.01], [0.9, 0.4, 0], [0.2, 0.1, 0], [-0.1, 0.1, 0.03], [-0.5, 0.2, 0.03], [-0.2, 0.1, 0.01], [0, 0, 0]],
 };
-/** 089 đo lại 27/12: cả dòng trên cùng con trỏ rơi xuống trong 7 khung, vừa rơi vừa gõ thêm chữ. */
-const ROI_TREN = [92, 66, 45, 29, 17, 8, 3, 0] as const;
-const NHOE_TREN = [16, 13, 10, 7, 4, 2, 0.8, 0] as const;
-const raWhip: RaRieng = (g) => {
-  if (g >= 5) return null;
-  return { x: tra([0, 20, 60, 140, 280, 430], g), y: tra([0, 12, 38, 90, 180, 270], g), nhoeX: tra([8, 22, 45, 80, 120], g), nhoeY: tra([8, 22, 45, 80, 120], g), xoay: g * 2.5, duc: 1 - g * 0.12 };
+/** Khung hiện của từng ký tự dòng trên; hết bảng thì mỗi khung một ký tự. */
+const GO_089 = [0, 0, 2, 4, 5, 6] as const;
+/** Độ rõ hai khung đầu của mảnh vào cùng lúc với cụm. */
+const RO_089 = { trai: [0.4, 1], tren: [0.45, 0.75, 1], phai: [0.35, 0.7, 1] } as const;
+/** Máy quất chéo xuống phải lúc ra, không xoay: px từng khung, mỗi khung gấp khoảng 2,8 lần khung trước. */
+const RA_089 = [[4, 9], [22, 34], [66, 84], [184, 219], [579, 665]] as const;
+const ra089 = (g: number): [number, number] => {
+  if (g <= 0) return [RA_089[0][0] * Math.max(0, 1 + g), RA_089[0][1] * Math.max(0, 1 + g)];
+  const i = Math.min(RA_089.length - 2, Math.floor(g)); const t = g - i;
+  return [0, 1].map((j) => RA_089[i][j] * (RA_089[i + 1][j] / RA_089[i][j]) ** t) as [number, number];
 };
-type BoCum = { mieng: Mieng[]; cursor: { x: number; y: number; w: number; h: number; /** mép phải từng ký tự đã gõ và khung nó hiện */ moc: Array<{ tre: number; x: number }> } };
-/** Dựng ba cụm trong hộp: tọa độ tuyệt đối theo khung hình, trả cả mảnh chữ lẫn con trỏ. */
-const dungBaCum = (trai: string, tren: string, phai: string, hop: HopChu, mau: string, mauSerif: string, nt: number, nd: number, np: number): BoCum => {
-  const linesTrai = trai.split("|").map((s) => s.trim()).filter(Boolean);
-  const linesTren = tren.split("|").map((s) => s.trim()).filter(Boolean);
-  const linesPhai = phai.split("|").map((s) => s.trim()).filter(Boolean);
-  if (!linesTrai.length || linesTrai.length > 3) throw new Error("BaCum: «trai» phải có 1-3 dòng ngăn bằng |");
-  if (linesTren.length !== 1) throw new Error("BaCum: «tren» chỉ một dòng serif");
-  if (!linesPhai.length || linesPhai.length > 3) throw new Error("BaCum: «phai» phải có 1-3 dòng ngăn bằng |");
-  if (hop.rong < 300 || hop.cao < 150) throw new Error("BaCum: hop quá nhỏ; cho rong ≥ 300 và cao ≥ 150");
-  const k0 = hop.rong / 903;
-  const fit = (tao: (don: number) => Nhom, maxW: number, coNho: (don: number) => number, tenCum: string) => {
-    let s = 1;
-    let n = tao(k0 * s);
-    const w = beNgangNhom(n);
-    if (w > maxW) { s *= maxW / w; n = tao(k0 * s); if (beNgangNhom(n) > maxW * 1.01) { s *= maxW / beNgangNhom(n); n = tao(k0 * s); } }
-    if (coNho(k0 * s) < 30) throw new Error(`BaCum: cụm ${tenCum} quá dài cho hộp ${hop.rong}x${hop.cao}; rút ngắn chữ hoặc nới hop.rong`);
-    return { n, don: k0 * s };
-  };
-  const taoTrai = (don: number): Nhom => {
-    const n = linesTrai.length;
-    const roles: Array<{ vai: TenVai; co: number }> = n === 3 ? [{ vai: "popManh", co: 63 }, { vai: "popDam6", co: 93 }, { vai: "popManh", co: 62 }]
-      : n === 2 ? [{ vai: "popDam6", co: 93 }, { vai: "popManh", co: 62 }] : [{ vai: "popDam6", co: 93 }];
-    const coList = roles.map((r) => r.co * don);
-    const ns = linesTrai.map((s, i) => chu(s, roles[i].vai, coList[i], VAO_TRAI(82 * don), { ton: { mau }, bong: [3 * don, 3 * don, 6 * don, 0.3], lop: 1 + i }));
-    const rong = ns.map(beNgangNhom);
-    const lui = n === 3 ? [Math.max(0, rong[1] - rong[0] - 9 * don), 0, 38 * don] : n === 2 ? [0, Math.max(0, rong[0] - rong[1] - 9 * don)] : [0];
-    return doc(ns.map((nn, i) => ({ n: nn, khe: 2, de: 0.12 * coList[i], buoc: (roles[i].vai === "popDam6" ? 0.82 : 0.87) * coList[i], lui: lui[i] })), true);
-  };
-  const taoPhai = (don: number): Nhom => {
-    const n = linesPhai.length;
-    const roles: Array<{ vai: TenVai; co: number }> = n === 3 ? [{ vai: "popManh", co: 90 }, { vai: "popDam6", co: 103 }, { vai: KDA_SERIF4, co: 88 }]
-      : n === 2 ? [{ vai: "popDam6", co: 103 }, { vai: KDA_SERIF4, co: 88 }] : [{ vai: "popDam6", co: 103 }];
-    const tons = n === 3 ? [mau, mau, mauSerif] : n === 2 ? [mau, mauSerif] : [mau];
-    const coList = roles.map((r) => r.co * don);
-    const ns = linesPhai.map((s, i) => chu(s, roles[i].vai, coList[i], VAO_PHAI(([70, 98, 80][i] ?? 80) * don), { ton: { mau: tons[i] }, bong: [3 * don, 3 * don, 6 * don, 0.3], lop: 4 + i }));
-    const lui = n === 3 ? [34 * don, 0, 90 * don] : n === 2 ? [0, 90 * don] : [0];
-    // dấu huyền, sắc của hàng dưới mà sát chân hàng trên thì đọc thành dấu nặng («khu» ra «khụ»), nên chừa khe rõ
-    return doc(ns.map((nn, i) => ({ n: nn, khe: (i > 0 ? 12 : 2) * don, de: (i === 1 ? -0.05 : 0.12) * coList[i], buoc: (roles[i].vai === KDA_SERIF4 ? 0.735 : i === 1 ? 0.69 : 0.75) * coList[i], lui: lui[i] })), true);
-  };
-  const taoTren = (don: number): Nhom => tachTheo(linesTren[0], KDA_SERIF4, 120 * don, (q) => ({ vao: VAO_TREN, tre: nd + q * 0.8 }), { ton: { mau: mauSerif }, bong: [3 * don, 3 * don, 6 * don, 0.3], lop: 9 });
-  const fitTrai = fit(taoTrai, 0.34 * hop.rong, (don) => 62 * don, "trái");
-  const fitPhai = fit(taoPhai, 0.35 * hop.rong, (don) => 78 * don, "phải");
-  const fitTren = fit(taoTren, 0.62 * hop.rong, (don) => 120 * don, "trên");
-  const nT = fitTrai.n;
-  const yT = nT.mieng.find((m) => m.hang === (linesTrai.length >= 3 ? 1 : 0))?.y ?? 0;
-  const targetT = hop.y + (linesTrai.length >= 3 ? 0.555 : 0.52) * hop.cao;
-  let nTrai = doi(nT, hop.x, targetT - yT);
-  nTrai = datTre(nTrai, (m) => (linesTrai.length >= 3 ? nt + (m.hang === 0 ? 1 : m.hang === 1 ? 0 : 6) : linesTrai.length === 2 ? nt + (m.hang === 0 ? 0 : 6) : nt));
-  const nP = fitPhai.n;
-  const yP = nP.mieng.find((m) => m.hang === (linesPhai.length >= 3 ? 1 : 0))?.y ?? 0;
-  const targetP = hop.y + (linesPhai.length >= 3 ? 0.725 : 0.68) * hop.cao;
-  let nPhai = doi(nP, hop.x + hop.rong - beNgangNhom(nP), targetP - yP);
-  nPhai = datTre(nPhai, (m) => (linesPhai.length >= 3 ? np + (m.hang === 0 ? 1 : m.hang === 1 ? 0 : 5) : linesPhai.length === 2 ? np + (m.hang === 0 ? 0 : 4) : np));
-  const nTop = fitTren.n;
-  const rongTop = beNgangNhom(nTop);
-  const topX = hop.x + (hop.rong - rongTop) / 2;
-  const topBase = hop.y + 0.14 * hop.cao;
-  const yTop = nTop.mieng[0]?.y ?? 0;
-  const nTren = doi(nTop, topX, topBase - yTop);
-  const donTop = fitTren.don;
-  const cursor = { x: topX + rongTop + 10 * donTop, y: topBase - 104 * donTop, w: 6 * donTop, h: 122 * donTop, moc: nTren.mieng.map((m) => ({ tre: (m as MiengKda).kdaTre ?? 0, x: m.x + doChu(m.s, m.vai, m.co).rong + 10 * donTop })) };
-  const mieng = [...nTrai.mieng, ...nPhai.mieng, ...nTren.mieng].map((m) => ({ ...m } as Mieng));
-  return { mieng, cursor };
+/** Màn trập: phần của một khung mà ảnh nhoè theo đường đi (đo 0,75 đến 0,9). */
+const TRAP_089 = 0.8;
+/** Gốc trộn vệt nhoè theo ánh sáng tuyến tính nên vệt trắng sáng hơn trộn thường: luỹ thừa của độ phủ, lúc nhoè và lúc nét. */
+const SANG_089 = { nhoe: 0.7, net: 0.9 } as const;
+const BONG_089 = [0.5, 5.5, 2.6, 0.27] as const;
+/** Con trỏ: cách mép chữ, bề ngang, đỉnh trên chân chữ, cao (px ở cỡ 113). */
+const TRO_089 = { khe: 7.5, rong: 5.2, dinh: 90.7, cao: 119 } as const;
+type MiengCum = { m: Mieng; tre: number };
+type Cum = { ten: keyof typeof DUONG_089; tam: [number, number]; don: number; mieng: MiengCum[]; tro?: { y: number; moc: Array<{ tre: number; x: number }>; don: number } };
+type DongCum = { vai: TenVai; co: number };
+const MANH_TREN: DongCum = { vai: KDA_BC_WHY, co: 61.4 }; const DAM_TRAI: DongCum = { vai: KDA_BC_SHOULD, co: 90.9 }; const MANH_DUOI: DongCum = { vai: KDA_BC_BUY, co: 61.9 };
+const MANH_PHAI: DongCum = { vai: KDA_BC_IN, co: 88.6 }; const DAM_PHAI: DongCum = { vai: KDA_BC_LEHIGH, co: 103.7 }; const SERIF_PHAI: DongCum = { vai: KDA_BC_ACRES, co: 81.1 };
+/** Dòng đậm giữ mép ngoài; dòng mảnh và dòng serif lùi vào phía đầu người như gốc. `buoc` là bước chân tới dòng trước ở cỡ gốc. */
+const BO_TRI = {
+  trai: { 3: [MANH_TREN, DAM_TRAI, MANH_DUOI], 2: [DAM_TRAI, MANH_DUOI], 1: [DAM_TRAI], tre: { 3: [0, 1, 6], 2: [0, 6], 1: [0] }, buoc: { 3: [0, 74.1, 53.9], 2: [0, 53.9], 1: [0] } },
+  phai: { 3: [MANH_PHAI, DAM_PHAI, SERIF_PHAI], 2: [DAM_PHAI, SERIF_PHAI], 1: [DAM_PHAI], tre: { 3: [0, 2, 8], 2: [2, 8], 1: [2] }, buoc: { 3: [0, 70, 64.1], 2: [0, 64.1], 1: [0] } },
+} as const;
+const mepMuc = (n: Nhom) => hop(n);
+const DUNG_YEN: Vao = { D: 0, r: 0.5, mo: 1, huong: "len", nhoe: 0, tuDo: () => ({}) };
+const dongCum = (s: string, tenCum: string, toiDa: number) => {
+  const ds = s.split("|").map((x) => x.trim()).filter(Boolean);
+  if (!ds.length || ds.length > toiDa) throw new Error(`BaCum: «${tenCum}» phải có 1-${toiDa} dòng ngăn bằng |`);
+  return ds;
 };
-/** three-clusters-around-head: ba cụm vây quanh đầu, đi vào từ trái/trên/phải, bám mặt đất qua prop bam, ra bằng cú quất máy. */
-export const BaCum: React.FC<BaCumProps> = ({ trai, tren, phai, hop, bd, kt, mau = "#FFFFFF", mauSerif = "#FAF7F0", bam, nhip }) => {
+const coNhoNhat = (n: Nhom, tenCum: string) => { if (Math.min(...n.mieng.map((m) => m.co)) < 30) throw new Error(`BaCum: cụm ${tenCum} quá dài so với hộp; rút ngắn chữ hoặc nới hop.rong`); return n; };
+/** Co chữ cho vừa bề ngang `max`, trả nhóm và hệ số cỡ. */
+const vuaRong = (tao: (don: number) => Nhom, don0: number, max: number, tenCum: string) => {
+  const w = beNgangNhom(tao(don0)); const don = w > max ? (don0 * max) / w : don0;
+  return { n: coNhoNhat(tao(don), tenCum), don };
+};
+/** Dựng ba cụm trong hộp: toạ độ tuyệt đối theo khung hình. */
+const dungBaCum = (trai: string, tren: string, phai: string, hopC: HopChu, mau: string, mauSerif: string): Cum[] => {
+  if (hopC.rong < 300 || hopC.cao < 150) throw new Error("BaCum: hop quá nhỏ; cho rong ≥ 300 và cao ≥ 150");
+  const don0 = hopC.rong / 891;
+  const ton = (m: string): Partial<Mieng> => ({ ton: { mau: m } }); // bóng vẽ chung cho cả cụm, sau khi nhoè
+  const canh = (ben: "trai" | "phai", chuoi: string, max: number): Cum => {
+    const ds = dongCum(chuoi, ben, 3); const n3 = ds.length as 1 | 2 | 3; const b = BO_TRI[ben];
+    const tao = (don: number): Nhom => {
+      const ns = ds.map((s, i) => chu(s, b[n3][i].vai, b[n3][i].co * don, DUNG_YEN, ton(ben === "phai" && b[n3][i] === SERIF_PHAI ? mauSerif : mau)));
+      const iDam = n3 === 3 ? 1 : 0; const rongs = ns.map(beNgangNhom);
+      // gốc: «why» và «Acres?» hụt mép phải của từ đậm 6 đến 7 px; «I buy» và «in» thụt 34 px so với mép trái của từ đậm
+      const lui = rongs.map((w, i) => { const khit = rongs[iDam] - (ben === "trai" ? 7 : 6) * don - w; return i === iDam ? 0 : (ben === "trai") === i < iDam ? khit : Math.min(34 * don, Math.max(0, khit)); });
+      return doc(ns.map((n, i) => ({ n, lui: lui[i], khe: 2 * don, de: ben === "trai" ? 0.1 * b[n3][i].co * don : 0, buoc: b.buoc[n3][i] * don })), true);
+    };
+    const { n, don } = vuaRong(tao, don0, max, ben === "trai" ? "trái" : "phải");
+    const e = mepMuc(n); const yDam = n.mieng.find((m) => m.hang === (n3 === 3 ? 1 : 0))?.y ?? 0;
+    const dx = ben === "trai" ? hopC.x - e.trai : hopC.x + hopC.rong - e.phai; const dy = hopC.y + (ben === "trai" ? 0.647 : 0.8351) * hopC.cao - yDam;
+    return { ten: ben, don, tam: [dx + (e.trai + e.phai) / 2, dy + (e.dinh + e.day) / 2], mieng: n.mieng.map((m) => ({ m: { ...m, x: m.x + dx, y: m.y + dy }, tre: b.tre[n3][m.hang] })) };
+  };
+  const cumTren = (): Cum => {
+    const [s] = dongCum(tren, "tren", 1);
+    let q = -1;
+    const tao = (don: number) => { q = -1; return tachTheo(s, KDA_BC_HOUSE, 113 * don, () => { q += 1; return { vao: DUNG_YEN, tre: GO_089[q] ?? q + 1 }; }, ton(mauSerif)); };
+    const { n, don } = vuaRong(tao, don0, 0.62 * hopC.rong, "trên");
+    const e = mepMuc(n); const dx = hopC.x + 0.4927 * hopC.rong - (e.trai + e.phai) / 2; const dy = hopC.y + 0.2092 * hopC.cao;
+    const mieng = n.mieng.map((m) => ({ m: { ...m, x: m.x + dx, y: m.y + dy }, tre: (m as MiengTheo).kdaTre ?? 0 }));
+    return { ten: "tren", don, tam: [dx + (e.trai + e.phai) / 2, dy + (e.dinh + e.day) / 2], mieng, tro: { y: dy, don, moc: mieng.map(({ m, tre }) => ({ tre, x: mepMuc({ mieng: [m], cot: doChu(m.s, m.vai, m.co).cot }).phai + m.x + TRO_089.khe * don })) } };
+  };
+  return [canh("trai", trai, 0.36 * hopC.rong), canh("phai", phai, 0.36 * hopC.rong), cumTren()];
+};
+/** three-clusters-around-head: ba cụm vây quanh đầu, vào từ trái / trên / phải với một cú xoay lò xo, bám mặt đất qua `bam`, ra bằng cú quất máy chéo. */
+export const BaCum: React.FC<BaCumProps> = ({ trai, tren, phai, hop: hopC, bd, kt, mau = "#FDFDFD", mauSerif = "#FDFDFD", bam, nhip }) => {
   const khung = useCurrentFrame();
   const { fps } = useVideoConfig();
   const san = useFontSan();
+  const ma = "bc" + useId().replace(/[^a-zA-Z0-9]/g, "");
+  const { x, y, rong, cao } = hopC;
+  const cum = useMemo(() => (san ? dungBaCum(trai, tren, phai, { x, y, rong, cao }, mau, mauSerif) : null), [san, trai, tren, phai, x, y, rong, cao, mau, mauSerif]);
   const kC = ((khung - bd) * 30) / fps;
-  const ktK = kt === undefined ? undefined : ((kt - bd) * 30) / fps;
-  const nt = nhip?.trai ?? 6; const nd = nhip?.tren ?? 15; const np = nhip?.phai ?? 24;
-  const { x: hopX, y: hopY, rong: hopRong, cao: hopCao } = hop;
-  const x = useMemo(() => (san ? dungBaCum(trai, tren, phai, { x: hopX, y: hopY, rong: hopRong, cao: hopCao }, mau, mauSerif, nt, nd, np) : null), [san, trai, tren, phai, hopX, hopY, hopRong, hopCao, mau, mauSerif, nt, nd, np]);
-  if (!x || kC < 0) return null;
-  const ca = bam ? bam(khung) : undefined;
-  const tam: [number, number] = [hopX + hopRong / 2, hopY + hopCao / 2];
-  /** Góc lắc và tâm của cụm chứa mảnh m, gộp với chuyển động bám máy `ca` (xoay, phóng quanh tâm hộp). */
-  const cumCua = (m: Mieng) => { const t = (m as MiengKda).kdaTre ?? 0; return Math.max(...[nt, nd, np].filter((b) => b <= t + 1e-6), Math.min(nt, nd, np)); };
-  const lacCum = (goc: number) => {
-    const ms = x.mieng.filter((m) => cumCua(m) === goc);
-    const giua = (a: number[]) => (Math.min(...a) + Math.max(...a)) / 2;
-    const tc: [number, number] = [giua(ms.map((m) => m.x)), giua(ms.map((m) => m.y - 0.35 * m.co))];
-    const g = ((ca?.xoay ?? 0) * Math.PI) / 180; const ti = ca?.tiLe ?? 1; const [dx, dy] = [tc[0] - tam[0], tc[1] - tam[1]];
-    return { tam: tc, ca: { tiLe: ti, xoay: (ca?.xoay ?? 0) + tra(goc === nt ? LAC_CUM_TRAI : LAC_CUM, kC - goc),
-      x: (ca?.x ?? 0) + ti * (Math.cos(g) * dx - Math.sin(g) * dy) - dx, y: (ca?.y ?? 0) + ti * (Math.sin(g) * dx + Math.cos(g) * dy) - dy - (goc === nd ? tra(ROI_TREN, kC - nd) : 0) } };
-  };
-  const cum = new Map([nt, nd, np].map((goc) => [goc, lacCum(goc)] as const));
-  const thuTu = x.mieng.map((m, i) => ({ m, i })).sort((a, b) => (a.m.lop ?? 0) - (b.m.lop ?? 0) || a.i - b.i);
-  // con trỏ chạy theo ký tự vừa gõ, gõ xong mới đứng ở cuối dòng
-  const daGo = x.cursor.moc.filter((c) => c.tre <= kC);
-  const xTro = daGo.length === x.cursor.moc.length ? x.cursor.x : Math.max(x.cursor.moc[0].x, ...daGo.map((c) => c.x));
-  const tro = cum.get(nd);
-  const caTro = tro?.ca; const tamTro = tro?.tam ?? tam;
-  const pha = ((Math.floor(kC - nd) % 15) + 15) % 15;
+  const g = kt === undefined ? -1 : ((khung - kt) * 30) / fps;
+  if (!cum || kC < 0 || g >= RA_089.length) return null;
+  const batDau = { trai: nhip?.trai ?? 0, tren: nhip?.tren ?? 8, phai: nhip?.phai ?? 17 };
+  const may = bam?.(khung) ?? {};
+  const maTranMay = `translate(${(may.x ?? 0).toFixed(2)}px,${(may.y ?? 0).toFixed(2)}px) rotate(${(may.xoay ?? 0).toFixed(3)}deg) scale(${(may.tiLe ?? 1).toFixed(4)})`;
   return (
-    <>
-      {thuTu.map(({ m, i }) => {
-        const tre = (m as MiengKda).kdaTre ?? 0;
-        const raDung = ktK === undefined ? undefined : { kieu: "rieng" as const, k: ktK - tre, ham: raWhip };
-        const s = trangThai({ k: kC - tre, vao: m.vao, ra: raDung });
-        if (!s) return null;
-        const goc = cumCua(m);
-        const c = cum.get(goc);
-        const nhoeRoi = goc === nd ? tra(NHOE_TREN, kC - nd) : 0;
-        return <VeLop key={i} m={m} s={nhoeRoi ? { ...s, nhoeX: Math.max(s.nhoeX, 0.3 * nhoeRoi), nhoeY: Math.max(s.nhoeY, nhoeRoi) } : s} bong={m.bong ?? null} lop="ca" x={m.x} y={m.y} cuonY={0} duc={1} tam={c?.tam ?? tam} ca={c?.ca ?? ca} />;
+    <div style={{ position: "absolute", inset: 0, transform: maTranMay, transformOrigin: `${x + rong / 2}px ${y + cao / 2}px` }}>
+      {cum.map((c) => {
+        const t = kC - batDau[c.ten]; if (t < 0) return null;
+        const D = DUONG_089[c.ten]; const ro = RO_089[c.ten];
+        const dang = (u: number) => { const v = t + u; const [a, b, r] = [0, 1, 2].map((j) => (v < 0 ? D[0][j] + v * (D[1][j] - D[0][j]) : tra(D.map((d) => d[j]), v))); const [rx, ry] = kt === undefined ? [0, 0] : ra089(g + u); const T = may.tiLe ?? 1; return { x: a * c.don + rx / T, y: b * c.don + ry / T, xoay: r }; };
+        const [d0, d1] = [dang(-TRAP_089 / 2), dang(TRAP_089 / 2)];
+        const quang = Math.hypot(d1.x - d0.x, d1.y - d0.y) + (Math.abs(d1.xoay - d0.xoay) * Math.PI * 130 * c.don) / 180;
+        const n = quang < 1.5 ? 1 : Math.min(24, Math.max(3, Math.ceil(quang / 1.7)));
+        const hien = c.mieng.filter((p) => p.tre <= t + 1e-6);
+        const tro = c.tro; const daGo = tro?.moc.filter((q) => q.tre <= t + 1e-6) ?? [];
+        const goXong = tro ? Math.max(...tro.moc.map((q) => q.tre)) : 0;
+        const sang = tro !== undefined && daGo.length > 0 && (t < goXong + 0.5 || Math.floor((t - goXong - 0.5) / 7.5) % 2 === 0);
+        // ảnh nhoè = trung bình của n bản chữ rải đều theo đường đi trong lúc mở màn trập
+        return (
+          <div key={c.ten} style={{ position: "absolute", inset: 0, filter: `url(#${ma}${c.ten})` }}>
+            <svg width="0" height="0" style={{ position: "absolute" }}>
+              <filter id={`${ma}${c.ten}`} filterUnits="userSpaceOnUse" x={c.tam[0] - 460 * c.don} y={c.tam[1] - 330 * c.don} width={920 * c.don} height={660 * c.don} colorInterpolationFilters="sRGB">
+                <feComponentTransfer in="SourceGraphic" result="chu"><feFuncA type="gamma" amplitude={1} exponent={n > 1 ? SANG_089.nhoe : SANG_089.net} offset={0} /></feComponentTransfer>
+                <feOffset in="chu" dx={BONG_089[0] * c.don} dy={BONG_089[1] * c.don} />
+                <feGaussianBlur stdDeviation={BONG_089[2] * c.don} result="b" />
+                <feFlood floodColor="#000" floodOpacity={BONG_089[3]} />
+                <feComposite in2="b" operator="in" result="bong" />
+                <feComposite in="bong" in2="chu" operator="out" result="khoet" />
+                <feMerge><feMergeNode in="khoet" /><feMergeNode in="chu" /></feMerge>
+              </filter>
+            </svg>
+            {Array.from({ length: n }, (_, i) => { const p = n === 1 ? dang(0) : dang(TRAP_089 * (i / (n - 1) - 0.5)); return (
+              <div key={i} style={{ position: "absolute", inset: 0, opacity: 1 / n, mixBlendMode: n === 1 ? undefined : "plus-lighter", transform: `translate(${p.x.toFixed(2)}px,${p.y.toFixed(2)}px) rotate(${p.xoay.toFixed(3)}deg)`, transformOrigin: `${c.tam[0].toFixed(1)}px ${c.tam[1].toFixed(1)}px` }}>
+                {hien.map(({ m, tre }, j) => { const s = trangThai({ k: t - tre, vao: m.vao }); return s ? <VeLop key={j} m={m} s={s} bong={null} lop="ca" x={m.x} y={m.y} cuonY={0} duc={tre <= 1 && c.mieng[0].tre === tre ? tra(ro, t) : 1} tam={c.tam} /> : null; })}
+                {sang && tro ? <div style={{ position: "absolute", left: Math.max(...daGo.map((q) => q.x)), top: tro.y - TRO_089.dinh * tro.don, width: TRO_089.rong * tro.don, height: TRO_089.cao * tro.don, background: mauSerif, opacity: 0.94 * tra(ro, t) }} /> : null}
+              </div>); })}
+          </div>
+        );
       })}
-      {x.cursor && kC >= nd - 1 && (ktK === undefined || kC < ktK) && pha < 8 ? (
-        <div style={{ position: "absolute", left: xTro, top: x.cursor.y, width: x.cursor.w, height: x.cursor.h, borderRadius: x.cursor.w * 0.3, background: mauSerif, opacity: 0.95, transform: `translate(${(caTro?.x ?? 0).toFixed(2)}px,${(caTro?.y ?? 0).toFixed(2)}px) rotate(${(caTro?.xoay ?? 0).toFixed(3)}deg) scale(${(caTro?.tiLe ?? 1).toFixed(4)})`, transformOrigin: `${(tamTro[0] - xTro).toFixed(1)}px ${(tamTro[1] - x.cursor.y).toFixed(1)}px` }} />
-      ) : null}
-    </>
+    </div>
   );
 };
 

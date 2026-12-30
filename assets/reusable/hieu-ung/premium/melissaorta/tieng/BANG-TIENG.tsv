@@ -12,7 +12,7 @@
 10	thin-heavy-letter-pop-swing	H@dau:1 H@cuoi:1	H Bật tròn (UI Pop)	chữ cái đầu và chữ cái chốt	từng chữ cái nhảy, kêu hết thì rối
 11	three-clusters-around-head	H@dau:1 H@cuoi:1	H Bật tròn (UI Pop)	cụm đầu và cụm cuối	ba cụm quanh đầu
 12	giant-word-behind-small-front	A@nhanh:1 E@cham:1	A Gió sáng, bật gấp + E Đập trầm điện ảnh (Bright Whoosh + Cinematic Impact)	gió lúc trồi; đập trầm khi đứng	từ khổng lồ sau người
-13	world-anchored-behind-head	C@mo+3:1	C Hơi thở (Breath Whoosh)	cụm đầu hiện	chữ khoá trong phòng, rất nhẹ
+13	world-anchored-behind-head	C@mo+3:1	C Hơi thở (Breath Whoosh)	cụm đầu hiện	khối chữ sau đầu, rất nhẹ
 14	backdrop-flip-lockup-behind-head	B@nhanh+3:1	B Gió sáng êm (Soft Whoosh)	từ màu đầu tiên trồi	trồi so le, chữ mềm
 15	serif-sandwich-lock	C@cham:1	C Hơi thở (Breath Whoosh)	dòng serif vào	serif êm
 16	weight-contrast-stack	A@nhanh:1 G@chop3:1	A Gió sáng, bật gấp + G Tia điện nhỏ (Bright Whoosh + Electric Zap)	gió lúc trồi; tia điện theo nhịp chớp	từ cuối chớp

@@ -1,16 +1,22 @@
 # world-anchored-behind-head
 
-Chữ khoá trong phòng, sau đầu người; mỗi từ co giãn chữ từ rộng về khít đúng tiếng hát, câu mới đẩy câu cũ lên.
+Khối chữ sau đầu người, đứng theo màn hình; mỗi từ co giãn chữ từ rộng về khít đúng tiếng hát, câu mới đẩy câu cũ lên.
 
-**Họ:** Khối chữ sau đầu · **Điểm:** 5/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
+**Họ:** Khối chữ sau đầu · **Điểm:** 5/5 · **Đã dựng nhại:** rồi, đo từng khung
 
 ## Tiếng
 
-**C Hơi thở (Breath Whoosh)** · kêu: cụm đầu hiện · vì sao: chữ khoá trong phòng, rất nhẹ. Mốc máy: `C@mo+3:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+**C Hơi thở (Breath Whoosh)** · kêu: cụm đầu hiện · vì sao: khối chữ sau đầu, rất nhẹ. Mốc máy: `C@mo+3:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
 
-## Công thức (đọc mắt, chưa dựng thử)
+## Công thức (đo từng khung 30/12/2026, gốc 113; anh Long duyệt 30/12)
 
-Ba lớp nền / chữ / người. Dòng 1 grotesk 500-600 cao hoa 123 px, dòng 2 grotesk 800 HOA 165 px, bước dòng 173 px (khe 8-9 px), thụt 130 px; từ thứ ba serif nghiêng cao x 104 px đè chữ cuối 37 px. Vào 6 khung mỗi từ: letter-spacing .25em -> -.03em, blur 9->0, scale 1,06->1, opacity 1 ngay. Đổi câu 11 khung: cụm cũ lên 208 px, scale 1->1,25, blur dọc 18 px, opacity 1->0; cụm mới lên 195 px từ dưới, giãn chữ .3em->0 trong 8 khung.
+Ba lớp nền / chữ / người. Chữ ĐỨNG THEO MÀN HÌNH, không bám phòng hay máy (bản đọc mắt cũ ghi sai). Số theo khung 30 hình/giây.
+
+- **Chữ:** dòng 1 Inter Tight nét 520 ép 0,904, cỡ 163; dòng 2 Inter nét 760 HOA ép 0,94, cỡ 225,5; từ đảo màu là Castoro nghiêng, cỡ 215,8, chân cao hơn 41,5 px, đè lên chữ trước 33 px; câu nối là Inter Tight nghiêng nét 540, cỡ 231. Font Khối Hẹp (`KhoiHepVN`). Bước dòng 173 px.
+- **Vào:** từ hiện ngay, nhoè 2,9 px về 0 trong 16 khung; giãn chữ +0,257 em khép trong 32 khung, từ HOA không giãn. Cả khối phóng 1,347 về 1 và trôi lên 150 px trong khoảng 60 khung.
+- **Đổi câu:** cụm cũ phồng trước 15 khung, rồi vọt lên 278 px, phóng 1,41, nhoè và tan trong 11 khung; cụm mới nở từ 0,73 và trồi lên trong 12 khung.
+- **Mã:** `KhoaPhong` trong `nhom/khoi-tram.tsx`. Khối rộng thì tự bớt phần phóng để không tràn khung.
+- Chữ «vevo» trong clip gốc là dấu của video, không thuộc kiểu này: không đưa vào.
 
 ## Khi nào dùng
 
@@ -20,9 +26,7 @@ Selfie, vlog đi trong nhà, câu ngắn 2-4 từ theo nhịp nhạc.
 
 ## Việt hoá
 
-Gợi ý đọc mắt; bước dòng và giãn chữ theo mục 11 của `../QUY-TAC-CHU.md`.
-
-Dòng HOA có dấu: bước dòng 1,35 lần; giãn chữ tính theo cụm NFC.
+Dòng luôn canh giữa; dòng dưới có dấu thì khe tự nới 0,06 lần cỡ chữ để dấu không chạm dòng trên; giãn chữ tính theo cụm NFC.
 
 ## Số đo từng mốc
 
@@ -31,7 +35,7 @@ Dòng HOA có dấu: bước dòng 1,35 lần; giãn chữ tính theo cụm NFC.
 - Khoá: Bước dòng 173 px = 1,05 lần cao chữ hoa YOU, khe giữa chân Show và đỉnh YOU chỉ 8-9 px. Show thụt phải 130 px so với Y. off cùng đường chân với YOU, chữ o đè TRƯỚC lên bụng phải chữ U khoảng 37 px, đuôi f thò xuống 10-12 px dưới chân YOU.
 - Chất liệu: Chữ trắng đặc, bóng đen mềm khoảng dx 3, dy 4, nhoè 6-8 px, đậm 0,4. off hoà trộn nghịch sáng nên đổi màu theo nền. Không viền.
 - Vào: don_vi: từ; khoảng cách ký tự co lại · huong: tại chỗ · quang_px: 0 · nhoe: khoảng 8-10 px mọi hướng ở khung đầu, hết ở khung thứ 6 · mo_tu: gần 1 ngay khung đầu · co_tu: khoảng 1,06 (cao S 50 px ô ở +133, 47 ở +333) · xoay_tu: theo máy nghiêng · dai_ms: 200 · so_khung_30: 6 · giat: nhanh rồi chậm dần: khe S-h 14 px ô ở +133, 9 ở +167, 6 ở +200, 4 ở +267, 2 ở +333 · le_ms: Show +133; YOU +367; off +467 (theo lời hát) · khac: giãn chữ từ khoảng +0,25 em về -0,03 em
-- Giữ: Neo vào không gian phòng: không đi theo đầu người. Cỡ gần như không đổi (YOU 407-411 px giữa 8,2 và 9,4 s) dù máy quay một vòng; trôi ngang vài chục px, hơi trễ theo máy.
+- Giữ: đứng theo màn hình, thu nhỏ và trôi lên êm dần (đo lại 30/12).
 - Ra: cach: bị dòng kế đẩy lên, phóng to và tan · huong: lên · quang_px: khoảng 208 px từ -667 tới -367 · dai_ms: khoảng 330-370 · nhoe: dọc khoảng 15-20 px ở -567 tới -500, sau đó rõ lại khi gần hết mờ · thu_tu: cả cụm cùng lúc; độ đục 0,85 ở -600, 0,6 ở -533, 0,35 ở -433, 0,15 ở -367, 0 ở -300; phóng 1 -> 1,25
 - Không gian: Lớp SAU người: đầu và tóc che chữ w, nửa chữ U và phần lớn off (30-50% cụm) ở 1,5 giây đầu; khi cô quay đi, máy lộ dần từng chữ. Mặt chữ thẳng góc máy, không nghiêng.
 

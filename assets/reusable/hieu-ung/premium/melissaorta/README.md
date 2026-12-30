@@ -18,7 +18,7 @@
 | [`difference-word-flicker-lockup`](kieu/difference-word-flicker-lockup.md) | Trong khối chữ trắng có một từ khoá đảo màu nền, và sau khi vào thì chớp tắt 3 khung xen kẽ. | 5, thử 89, **mã** |
 | [`script-serif-over-heavy-sandwich`](kieu/script-serif-over-heavy-sandwich.md) | Một dòng Poppins siêu đậm ghép với dòng viết tay hoặc serif nghiêng, hai dòng chồm lên nhau 12 đến 53 px. | 5, thử 89, **mã** |
 | [`rise-behind-head-stack`](kieu/rise-behind-head-stack.md) | Từng từ sans rất đậm trồi lên từ sau đầu người, khoá thành khối chồng sát. | 5, **mã** |
-| [`world-anchored-behind-head`](kieu/world-anchored-behind-head.md) | Chữ khoá trong phòng, sau đầu người; mỗi từ co giãn chữ từ rộng về khít đúng tiếng hát, câu mới đẩy câu cũ lên. | 5, **mã** |
+| [`world-anchored-behind-head`](kieu/world-anchored-behind-head.md) | Khối chữ sau đầu người, đứng theo màn hình; mỗi từ co giãn chữ từ rộng về khít đúng tiếng hát, câu mới đẩy câu cũ lên. | 5, **mã** |
 | [`brick-block-spring`](kieu/brick-block-spring.md) | Cả câu bảy từ thành tường gạch, vào một phát, nảy nhẹ. | 4, **mã** |
 | [`side-whip-stair-stack`](kieu/side-whip-stair-stack.md) | Khối quét ngang từ trái vào thành vệt nhoè. Hai biến thể: phanh êm (mặc định, mốc 010), hoặc vọt quá đích rồi lắc về (mốc 008). | 4, thử 85, **mã** |
 | [`suck-to-head-flash-swap`](kieu/suck-to-head-flash-swap.md) | Đổi cụm: khối chữ bị hút về đỉnh đầu thành tia toả tròn, loé trắng, cụm mới trồi lên trong lúc sáng đang rút. | 4, thử 84, **mã** |

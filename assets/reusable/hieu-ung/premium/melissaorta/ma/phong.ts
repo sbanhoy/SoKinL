@@ -20,6 +20,7 @@ const TEP: Array<[string, string, FontFaceDescriptors]> = [
   ["MoKhoiMoc", "KhoiMocVN-170.ttf", { weight: "170" }], ["MoKhoiMoc", "KhoiMocVN-750.ttf", { weight: "750" }], ["MoKhoiMoc", "KhoiMocVN-Italic-670.ttf", { weight: "670", style: "italic" }], // 045: Inter Tight, chữ t vẽ theo khung gốc: cụt tay trái, chân vòng thành móc (assets/reusable/fonts/khoi-moc)
   ["MoKhoiDuoi", "KhoiDuoiVN-280.ttf", { weight: "280" }], ["MoKhoiDuoi", "KhoiDuoiVN-780.ttf", { weight: "780" }], // 089: Inter Tight, chữ l có đuôi, chấm i đặt lại (assets/reusable/fonts/khoi-duoi)
   ["MoKhoiCong", "KhoiCongVN-545.ttf", { weight: "545" }], // 024: Inter Tight, chữ l đuôi cong, o rộng, chấm i to (assets/reusable/fonts/khoi-cong)
+  ["MoKhoiHep", "KhoiHepVN-520.ttf", { weight: "520" }], ["MoKhoiHep", "KhoiHepVN-Italic-540.ttf", { weight: "540", style: "italic" }], // 113: Inter Tight, S và o rộng hơn, t nghiêng cao bằng h (assets/reusable/fonts/khoi-hep)
   ["MoKhoiTho", "KhoiThoVN-900.ttf", { weight: "900" }], // 006: thân Outfit, N Be Vietnam Pro, c Gabarito, g t vẽ theo khung gốc (assets/reusable/fonts/khoi-tho)
   ["MoNem", "NemSerifVN-900.ttf", { weight: "900", style: "italic" }], // 088: Source Serif 4 Black Italic, chữ S vót nhọn chân nêm theo gốc (assets/reusable/fonts/nem-serif)
   ["MoSoNguc", "SoNguc-900.ttf", { weight: "900" }], // 011: chỉ có chữ số, vẽ theo khung gốc (assets/reusable/fonts/so-nguc-melissa)

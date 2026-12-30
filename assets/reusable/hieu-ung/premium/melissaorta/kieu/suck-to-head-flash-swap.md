@@ -22,7 +22,7 @@ Gốc: «esta es una / de las / propiedades más / hermosas», loé, «en todo /
 - **Khe dòng tiếng Việt:** dấu hai tầng, chữ trắng có nét cao và đuôi g, y thì giữ khe; còn lại lấn sâu như gốc.
 - **Câu Việt đã duyệt:** «Đây là một / trong số / những căn nhà / đẹp nhất», loé, «ở khắp / Nhà Bè».
 - **Lệch còn lại:** lúc chữ yên tối đa 2,5 px. Chưa làm nhoè nhẹ riêng chữ «las»; tia hút chỉnh bằng mắt.
-- **Trong kit:** kit chưa có cú loé và chưa tự nối cụm sau; `suck-to-head-flash-swap-sau` có trong mã, chưa vào kho nên máy không tự chọn. Kiểu này đã bỏ khỏi bảng giãn dòng nền sáng `nen-sang.ts` (số của bản cũ làm khối hở dòng).
+- **Trong kit (30/12):** luôn đi thành cặp với `suck-to-head-flash-swap-sau`; cú loé, cảnh rơi và dội tự chạy giữa hai cụm. Luật cặp ở `chu/dung/cap-loe.mjs`, số ở `cap-loe.json`; không có cụm nói liền sau thì máy không chọn bộ này. Đã bỏ khỏi bảng giãn dòng nền sáng `nen-sang.ts`.
 - **Trong video thật:** cả câu vào một phát như gốc, đúng lúc nói từ đầu, chữ hiện trước lời (anh Long 30/12: làm như gốc, không khác gốc); khai ở `chu/dung/mot-phat.json`.
 - **Chưa thử** trên clip người cử động khác.
 

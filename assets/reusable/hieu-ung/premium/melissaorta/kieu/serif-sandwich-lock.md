@@ -1,16 +1,22 @@
 # serif-sandwich-lock
 
-Ba dòng xen sans đậm và serif nghiêng, chân dòng ép 0.48-0.70 lần cỡ chữ nên chữ cài răng vào nhau.
+Ba dòng xen sans đậm và serif nghiêng, chân dòng ép 0,6-0,7 lần cỡ chữ nên chữ cài răng vào nhau.
 
-**Họ:** Khoá hai, ba dòng · **Điểm:** 5/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
+**Họ:** Khoá hai, ba dòng · **Điểm:** 5/5 · **Đã dựng nhại:** rồi, đo từng khung (gốc 072)
 
 ## Tiếng
 
 **C Hơi thở (Breath Whoosh)** · kêu: dòng serif vào · vì sao: serif êm. Mốc máy: `C@cham:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
 
-## Công thức (đọc mắt, chưa dựng thử)
+## Công thức (đo từng khung 30/12/2026, gốc 072; anh Long duyệt 30/12)
 
-Sans 700-800 cỡ 105-140 px, serif nghiêng 400-500 cỡ 0.73-1.0 lần sans. Khoảng chân: 061 = 66/81 px, 072 = 64/72 px, 086 = 77/61 px. Dòng dưới nằm trên, đè chân dòng trên 3-25 px. Mép trái so le: 072 dòng serif thò trái 88 và phải 75 px; 061 mỗi dòng lùi trái 9 px; 086 dòng cuối thụt 178 px. Từng từ translateY 180→0 (086 là 400-570→0 trong 4 khung), opacity 0.2→1, nhoè dọc 40-60→0 trong 4 khung, ease mũ: còn 0.6 lần mỗi khung (8 khung) hoặc 0.8 (20 khung); trễ 2-3 khung mỗi từ. Ra: cắt phụt, mờ 2 khung, hoặc rơi 230 px trong 5 khung ease-in kèm nhoè.
+Ba dòng trắng / đen / trắng, ĐỨNG THEO MÀN HÌNH. Số theo khung 30 hình/giây, px theo khung 1080 ngang.
+
+- **Chữ:** dòng 1 Khối Thô nét 530 (`KhoiThoVN-530`), cỡ 105,5; dòng giữa Castoro nghiêng, cỡ 104,2; dòng 3 Khối Thô nét 900, cỡ 103,5. Chân dòng cách nhau 64,5 và 70,9 px; dòng giữa thò hai bên, trái nhiều hơn phải một chút.
+- **Màu:** trắng; dòng giữa #211E1B trên nền sáng, trắng trên nền tối. Chữ đen không bóng, chữ trắng có bóng rất nhẹ.
+- **Vào:** bảy từ trượt từ dưới lên theo cùng một đường, ở khung 0; 1,4; 2,2; 3,4; 4,7; 7,4; 9,3, gần như một phát, không chờ lời. Từ đầu mất khoảng 22 khung, từ sau ngắn dần. Chữ đen đậm dần chậm hơn chữ trắng. Nhoè dọc khoảng 0,58 lần tốc độ.
+- **Ra:** cắt phụt cả khối.
+- **Mã:** `serifSandwich` trong `nhom/khoi-tram.tsx`, đường vào `vaoKep` trong `dong.ts`.
 
 ## Khi nào dùng
 
@@ -20,9 +26,7 @@ Câu 3-6 từ có một cụm mềm ở giữa. Bản đen giữa hai trắng (0
 
 ## Việt hoá
 
-Gợi ý đọc mắt; bước dòng và giãn chữ theo mục 11 của `../QUY-TAC-CHU.md`.
-
-Nới chân 0.68-0.75 em. Bản dòng giữa khác màu cho phép dấu đè lên dòng trên mà vẫn đọc được. Serif phải có ư ơ và dấu hai tầng (Noto Serif Display Italic).
+Khối tự co cho vừa hộp và tự nới bước dòng khi dấu chạm chữ. Dấu của dòng ba đè lên chân dòng đen vẫn đọc được vì khác màu. Khe giữa hai từ nới hơn gốc một chút ở dòng ba («đang bán») và ở dòng một, trừ sau chữ t. Nét w, f của Castoro khác gốc đôi chút.
 
 ## Số đo từng mốc
 

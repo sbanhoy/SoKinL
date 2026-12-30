@@ -5,7 +5,7 @@
 import React, { useMemo } from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import { type HopChu, VeLop, xepKhoi } from "../ChuMo";
-import { type TrangThai, type Vao, noiBang, trangThai, vaoKhoi } from "../dong";
+import { type TrangThai, type Vao, noiBang, trangThai, vaoKep, vaoKhoi } from "../dong";
 import { DAO, co_, loi, noRong } from "../do-nghe";
 import { type Cum, type Cot, chiaTu, chongCot, doiCot, khoaHang, tuTrong } from "../khoa";
 import { type KieuMo, themKieu } from "../kieu";
@@ -57,27 +57,42 @@ const riseBehindHead: KieuMo = {
 };
 
 // ───────── 2. serif-sandwich-lock (072 «A bunch / of new homes / for sale») ─────────
-const CAI: Vao = { D: 183, r: 0.8, mo: 4, huong: "len", nhoe: 0.2, bang: [183, 120, 86, 68, 56, 48, 41, 35, 30, 25, 22, 18, 15, 12, 9, 7, 5, 4, 3, 2, 1, 0] };
+// Đo từng khung 60 hình/giây 30/12. Cỡ, bước chân, khe tính theo px của khung gốc, nhân PK rồi khối tự co cho vừa hộp.
+const PK = 1.3;
+const CO_KEP = { dau: 105.5 * PK, serif: 104.2 * PK, cuoi: 103.5 * PK } as const;
+const MUC_KEP = "#211e1b";
+type MiengKep = Mieng & { /** khung vào của từ, tính từ đầu câu */ tre?: number; /** từ đen thứ mấy trong dòng, từ 1 */ den?: number };
+/** Khe mực giữa hai từ, em. «for sale» nép sát vì r cụt tay; hai nét đứng cạnh nhau thì hở hơn kẻo dính thành một từ. Đuôi f nghiêng vươn trùm lên từ sau («of new»). */
+const kheKep = (truoc: string, serif: boolean, dong: number) => (serif ? (/f$/.test(truoc) ? -0.042 : 0.147) : dong === 0 ? (/[tA]$/.test(truoc) ? 0.15 : 0.2) : /[rf]$/.test(truoc) ? 0.06 : 0.19);
 const serifSandwich: KieuMo = {
   nguon: "072 «A bunch / of new homes / for sale»",
   dung: (cau, o) => {
     const coMem = cau.some((d) => co_(d, "mem"));
     const laSerif = (d: Cum[], i: number) => (coMem ? co_(d, "mem") : i % 2 === 1);
+    let truoc = -1; // giờ vào của từ cuối dòng trên
     const hang = cau.map((d, i): Nhom => {
-      const s = boGach(loi(d));
-      if (laSerif(d, i)) return ngang(cacTu(s, "poltawski", 146, CAI, o.nen === "sang" ? { ton: { mau: "#232320" }, bong: null, lop: i } : { lop: i }), 0.13 * 146);
-      return ngang(cacTu(s, i === 0 ? "popDam6" : "popDam", 136, CAI, { lop: i }), 0.2 * 136);
+      const serif = laSerif(d, i); const co = serif ? CO_KEP.serif : i === 0 ? CO_KEP.dau : CO_KEP.cuoi;
+      const [cach, buoc] = serif ? [0.85, 1.25] : i === 0 ? [1, 1.4] : [2.65, 1.93]; // nhịp gốc: 0 1,4 | 2,2 3,4 4,7 | 7,4 9,3
+      const dau = i === 0 ? 0 : truoc + cach;
+      return tuTrong(boGach(loi(d))).reduce<{ n: Nhom | null; t: string }>(({ n, t }, tu, j) => {
+        const tre = dau + j * buoc; truoc = tre;
+        const m = chu(tu, serif ? "castoro" : i === 0 ? "khoiThoManh" : "khoiTho", co, vaoKep(0), { lop: i, ...(serif && o.nen === "sang" ? { ton: { mau: MUC_KEP }, bong: null } : {}) });
+        const moi = { ...m, mieng: m.mieng.map((x): MiengKep => ({ ...x, tre, den: serif && o.nen === "sang" ? j + 1 : 0 })) };
+        return { n: n ? ngang([n, moi], kheKep(t, serif, i) * co) : moi, t: tu };
+      }, { n: null, t: "" }).n as Nhom;
     });
     const rongSans = Math.max(0, ...hang.filter((_, i) => !laSerif(cau[i], i)).map(beNgangNhom));
     return doc(hang.map((n, i): HangXep => {
       const serif = laSerif(cau[i], i);
-      // dòng serif thò đều hai bên; ngắn hơn thì lui vào giữa
-      const lui = serif && rongSans ? Math.max(-150, (rongSans - beNgangNhom(n)) / 2) : 0;
+      // dòng serif thò hai bên, trái nhiều hơn phải một chút như gốc; ngắn hơn thì lui vào giữa
+      const lui = rongSans ? Math.max(-190, (rongSans - beNgangNhom(n)) / 2 - (serif ? 2.2 * PK : 0)) : 0;
       const khacMau = o.nen === "sang" && i > 0 && serif !== laSerif(cau[i - 1], i - 1);
-      return { n, lui, khe: 7, de: khacMau ? (serif ? 17 : 8) : 0, cat: khacMau ? 8 : undefined, buoc: 0.56 * 138, nguong: 0.74 * 138, cacLui: [-60, -45, -30, -15, 15, 30, 45, 60].map((x) => lui + x) };
+      return { n, lui, khe: 5, de: khacMau ? (serif ? 14 : 10) * PK : 0, cat: khacMau ? 8 : undefined, buoc: (serif ? 64.5 : 70.9) * PK, nguong: 80 * PK, cacLui: [-60, -45, -30, -15, 15, 30, 45, 60].map((x) => lui + x) };
     }));
   },
-  nhip: (i) => Math.round(i * 1.65), ra: "cat", raLech: () => 0, bong: [2, 4, 8, 0.27],
+  gian: { castoro: -0.065, khoiTho: -0.041 },
+  nhipGoc: true, nhip: (_i, m) => (m as MiengKep).tre ?? 0, ra: "cat", raLech: () => 0,
+  theoTre: { vao: (t, m) => vaoKep(t, (m as MiengKep).den), ra: () => null }, bong: [1.5 * PK, 2 * PK, 8.5 * PK, 0.27],
 };
 
 // ───────── 3. four-voice-staircase (030 «and I'll / show you / my new / listing») ─────────
@@ -321,7 +336,7 @@ const NHOE_MOI_113 = [3.5, 3.5, 3.4, 3.2, 3, 2.8, 2.6, 2.3, 2, 1.7, 1.4, 1.1, 0.
 
 export const KIEU: Record<string, KieuMo> = {
   "rise-behind-head-stack": riseBehindHead,
-  "serif-sandwich-lock": { ...serifSandwich, gian: { poltawski: -0.07 } },
+  "serif-sandwich-lock": serifSandwich,
   "four-voice-staircase": fourVoice,
   "serif-staircase-with-nested-words": { ...nestedSerif, gian: { [GROT6]: -0.07, [GROT6N]: -0.07 } },
   "two-depth-sentence": haiTangSau,

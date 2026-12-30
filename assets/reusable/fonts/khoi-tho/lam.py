@@ -90,12 +90,22 @@ def noi_s(t, r=1.07):
     n = t.getBestCmap()[ord("s")]; g = t["glyf"][n]; g.coordinates.scale((r, 0.98)); g.coordinates.toInt(); g.recalcBounds(t["glyf"]); t["hmtx"][n] = (round(t["hmtx"][n][0] * r), g.xMin)
 
 
-def main(outfit, bvp, gab, ra, dam=800, dam_hoa=875):
+RONG_MANH = {**dict.fromkeys("bcdeopqag", 1.10), "u": 1.085, "n": 1.01, "h": 1.01, "m": 1.01, "r": 1.02, "s": 1.04}   # 072: đo riêng từng chữ của «bunch», phần còn lại suy theo dáng
+
+
+def noi_manh(t):
+    cm = t.getBestCmap(); glyf, hmtx = t["glyf"], t["hmtx"]
+    for c, r in RONG_MANH.items():
+        n = cm[ord(c)]; g = glyf[n]; g.coordinates.scale((r, 1)); g.coordinates.toInt(); g.recalcBounds(glyf); hmtx[n] = (round(hmtx[n][0] * r), g.xMin)
+
+
+def main(outfit, bvp, gab, ra, dam=800, dam_hoa=875, dam_c=880, net=900):
+    """net < 900: bản mảnh cho dòng một bộ 15 (072 «A bunch»), N giữ của Outfit vì Be Vietnam Pro chỉ có bản Black."""
     mo = lambda w: instantiateVariableFont(TTFont(outfit), {"wght": w}, overlap=OverlapMode.REMOVE)
     t, h = mo(dam), mo(dam_hoa); glyf, hmtx, cm = t["glyf"], t["hmtx"], t.getBestCmap()
     for c in range(65, 91):
         n = cm[c]; glyf[n] = h["glyf"][n]; hmtx[n] = h["hmtx"][n]
-    tu_font(t, cm[ord("N")], TTFont(bvp), "N", HOA / 740 * 0.985, HOA / 740)
+    if net == 900: tu_font(t, cm[ord("N")], TTFont(bvp), "N", HOA / 740 * 0.985, HOA / 740)
     thuong = {cm[ord(c)] for c in "abcdefghijklmnopqrstuvwxyz"} | {cm[c] for c in (0x131, 0x237) if c in cm}
     ghep = {n: glyf[n] for n in t.getGlyphOrder() if glyf[n].isComposite()}
     for n in thuong:
@@ -108,9 +118,10 @@ def main(outfit, bvp, gab, ra, dam=800, dam_hoa=875):
             m = glyf[k.glyphName]; k.x = round(k.x * S + (S - 1) * (m.xMin + m.xMax) / 2)
             if m.yMin + k.y > 300: k.y = round(k.y + X - XG - 24)
         g.recalcBounds(glyf); hmtx[n] = (round(hmtx[n][0] * S), g.xMin)
-    G = instantiateVariableFont(TTFont(gab), {"wght": 880}, overlap=OverlapMode.REMOVE)
-    gx = G["glyf"][G.getBestCmap()[ord("x")]].yMax; tu_font(t, cm[ord("c")], G, "c", X / gx, X / gx)
+    if net == 900: G = instantiateVariableFont(TTFont(gab), {"wght": dam_c}, overlap=OverlapMode.REMOVE)
+    if net == 900: gx = G["glyf"][G.getBestCmap()[ord("x")]].yMax; tu_font(t, cm[ord("c")], G, "c", X / gx, X / gx)
     ve_g(t); ve_t(t); noi_s(t)
+    if net != 900: noi_manh(t)
     for b in ("GSUB", "GPOS", "STAT", "prep", "gasp", "avar", "MVAR", "HVAR"):
         if b in t: del t[b]
     with tempfile.NamedTemporaryFile(suffix=".ttf") as tam:
@@ -119,7 +130,7 @@ def main(outfit, bvp, gab, ra, dam=800, dam_hoa=875):
     for r in f["name"].names:
         if r.nameID in (1, 3, 4, 6, 16): r.string = "MelKhoiThoVN"
         if r.nameID in (2, 17): r.string = "Regular"
-    f["OS/2"].usWeightClass = 900; f.save(ra)
+    f["OS/2"].usWeightClass = int(net); f.save(ra)
 
 
 if __name__ == "__main__":

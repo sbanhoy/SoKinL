@@ -23,6 +23,7 @@ const TEP: Array<[string, string, FontFaceDescriptors]> = [
   ["MoKhoiHep", "KhoiHepVN-520.ttf", { weight: "520" }], ["MoKhoiHep", "KhoiHepVN-Italic-540.ttf", { weight: "540", style: "italic" }], // 113: Inter Tight, S và o rộng hơn, t nghiêng cao bằng h (assets/reusable/fonts/khoi-hep)
   ["MoKhoiDung", "KhoiDungVN-600.ttf", { weight: "600" }], // 110: Inter Tight, c e o rộng hơn, t cao bằng l, l có đuôi; U+E000 = t thấp (assets/reusable/fonts/khoi-dung)
   ["MoKhoiTho", "KhoiThoVN-900.ttf", { weight: "900" }], // 006: thân Outfit, N Be Vietnam Pro, c Gabarito, g t vẽ theo khung gốc (assets/reusable/fonts/khoi-tho)
+  ["MoKhoiTho", "KhoiThoVN-530.ttf", { weight: "530" }], // 072 «A bunch»: cùng họ, nét mảnh, chữ tròn nới 1,1 (cùng thư mục khoi-tho)
   ["MoNem", "NemSerifVN-900.ttf", { weight: "900", style: "italic" }], // 088: Source Serif 4 Black Italic, chữ S vót nhọn chân nêm theo gốc (assets/reusable/fonts/nem-serif)
   ["MoSoNguc", "SoNguc-900.ttf", { weight: "900" }], // 011: chỉ có chữ số, vẽ theo khung gốc (assets/reusable/fonts/so-nguc-melissa)
   ["MoBaloo", "Baloo2-ExtraBold.ttf", { weight: "800" }], ["MoOswald", "Oswald-VF.ttf", { weight: "200 700" }], ["MoBodoni", "LibreBodoni-Italic-VF.ttf", { weight: "400 700", style: "italic" }],
@@ -34,6 +35,7 @@ export const VAI = {
   popDam: { ho: "MoPoppins", net: 800, gian: -0.05 }, popDam7: { ho: "MoPoppins", net: 700, gian: -0.052 },
   khoiThoSit: { ho: "MoKhoiTho", net: 900, gian: -0.076 }, // 010 «The Lehigh»: cùng font 006, siết hơn
   khoiTho: { ho: "MoKhoiTho", net: 900, gian: -0.053 }, // 006: chữ thường to 0,77 chữ hoa, đuôi ngắn
+  khoiThoManh: { ho: "MoKhoiTho", net: 530, gian: -0.095 }, // 072 dòng một
   popVua: { ho: "MoPoppins", net: 500, gian: -0.02 }, popDam6: { ho: "MoPoppins", net: 600, gian: -0.04 },
   popManh: { ho: "MoPoppins", net: 300, gian: -0.035 }, popRatManh: { ho: "MoPoppins", net: 200, gian: -0.035 },
   grotManh: { ho: "MoInterTight", net: 300, gian: -0.045 }, grotVua: { ho: "MoInterTight", net: 500, gian: -0.02 },

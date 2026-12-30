@@ -1,10 +1,9 @@
 // khoi-dau-b.tsx: bốn kiểu khối chữ học từ @melissaortarealtor, nhóm khởi đầu B.
 // Số đo gốc: assets/reusable/hieu-ung/premium/melissaorta/kieu/<tên>.md; ảnh gốc: work/2026-12-24-chu-melissaorta/day/<mốc>/.
 // Đọc trước khi viết (ghi lại từ ảnh gốc + mô tả):
-//   giant-word-behind-small-front (024): một từ khổng lồ #3BC0EA rộng 855/1080 px, chữ x ~188, cao nét lên ~253;
-//     từ nối đen 0,34 cỡ canh mép phải trùng từ lớn, chồng ~20 px vào chân từ lớn; từ chốt serif nghiêng trắng 0,2 cỡ
-//     trước ngực, hai từ so le ~85 px ngang và ~45 px dọc, quầng trắng 8-12 px, kèm biểu tượng thẻ giá nét trắng ~4 px.
-//     Vào: từ lớn/nối từ dưới, chốt từ trái/phải; ra: lớp sau mờ 6 khung, lớp trước cắt.
+//   giant-word-behind-small-front (024), đo lại từng khung 30/12 (video 7664592463520156958 khung 375 đến 412): từ khổng lồ xanh #2DB4EB và từ nối đen
+//     cùng font (Khối Cong, từ Inter Tight 545), cỡ 337 và 112, mép phải thẳng nhau, chân cách 64 px; từ chốt Castoro nghiêng trắng cỡ 71, dòng hai lùi 78 px, thấp 35 px,
+//     quầng trắng tắt ở 12 px; hai tấm thẻ giá đung đưa quanh chỗ buộc dây. Bốn mảnh chữ đứng yên theo màn hình, không theo máy, không theo người.
 //   backdrop-flip-lockup-behind-head (110): Just a (serif nghiêng 100, trắng), client (Poppins 600, cỡ 192,
 //     vàng nghệ #B99C22 trên nền sáng / kem #FFF3A0 trên nền tối), Voice (serif nghiêng 500, cỡ 205, navy #21427A /
 //     mint #A0F5E8), memo (sans nghiêng mảnh 125, navy/mint); bốn dòng so le x 92/232/0/669-669-trừ-bề-ngang, chân cách
@@ -19,7 +18,7 @@ import React, { useId, useLayoutEffect, useMemo, useState } from "react";
 import { cancelRender, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import type { HopChu } from "../ChuMo";
 import { DAO } from "../do-nghe";
-import { type Vao, trangThai } from "../dong";
+import type { Vao } from "../dong";
 import { khoaHang, type Cum } from "../khoa";
 import { type KieuMo, themKieu } from "../kieu";
 import { type TenVai, VAI, type Vai, doChu, kheTu, useFontSan } from "../phong";
@@ -34,10 +33,10 @@ const tra = (b: readonly number[], k: number) => {
 };
 const themVai = (ten: string, v: Vai) => { (VAI as Record<string, Vai>)[ten] = v; return ten as TenVai; };
 // 26/12 đo lại 024 và 110 bằng khớp điểm ảnh: Inter Tight chữ l có đuôi (cv05) khớp «million» 0,83, «client» 0,80; Poppins 500 chỉ 0,53 và 0,68.
-const KDB_GIANT = themVai("kdbGiant", { ho: "KdbGrotDuoi", net: 550, gian: -0.04 });
-const KDB_GIANT_NOI = themVai("kdbGiantNoi", { ho: "KdbGrotDuoi", net: 550, gian: -0.032 });
+const KDB_GIANT = themVai("kdbGiant", { ho: "MoKhoiCong", net: 545, gian: -0.055 });
+const KDB_GIANT_NOI = themVai("kdbGiantNoi", { ho: "MoKhoiCong", net: 545, gian: -0.049 });
 const KDB_CLIENT = themVai("kdbClient", { ho: "KdbGrotDuoi", net: 600, gian: -0.045 });
-const KDB_SERIF_GLOW = themVai("kdbSerifGlow", { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.02 });
+const KDB_SERIF_GLOW = themVai("kdbSerifGlow", { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.0145 });
 const KDB_SERIF4 = themVai("kdbSerif4", { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.065 });
 const KDB_SERIF5 = themVai("kdbSerif5", { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.08 });
 const KDB_SERIF9 = themVai("kdbSerif9", { ho: "MoNotoSerif", net: 900, nghieng: true, gian: -0.035 });
@@ -126,9 +125,50 @@ export type GiantSauProps = {
   /** vẽ biểu tượng thẻ giá nét trắng, mặc định có */ icon?: boolean;
   mauLon?: string;
 };
-const vaoTuDuoi = (D: number, r: number, mo: number, nhoe: number): Vao => ({ D, r, mo, huong: "len", nhoe });
+// Đường vào đo từng khung, 30 hình/giây, px ở cỡ gốc (024 khung 10 đến 40). Khung 0 = khung đầu tiên thấy chữ.
+const LON_Y = [179.6, 128.8, 90.2, 61.7, 39.9, 24, 12.8, 5.6, 1.6, 0];
+const NOI_Y = [548, 489.1, 332.8, 177.2, 118.2, 83.3, 59.8, 42.8, 30, 20.3, 13.2, 8, 4.1, 1.8, 0.3, 0];
+const NOI_DUC = [0.14, 0.2, 0.42, 0.63, 0.73, 0.77, 0.82, 0.85, 0.88, 0.9, 0.92, 0.94, 0.96, 0.98, 0.99, 1];
+const CHOT1_X = [-339.6, -215.5, -150.7, -110.1, -82.2, -62, -46.9, -35.4, -26.4, -19.4, -13.9, -9.6, -6.4, -3.8, -2, -0.9, -0.2, 0];
+const CHOT1_DUC = [0.85, 0.93, 0.96, 0.97, 0.98, 0.99, 1];
+const CHOT2_X = [491, 274, 185.1, 134.3, 100.1, 76, 58.1, 44.3, 33.6, 25.4, 18.7, 13.5, 9.5, 6.2, 3.9, 2.1, 0.9, 0.2, 0];
+const CHOT2_DUC = [0.6, 0.75, 0.88, 0.95, 0.98, 1];
+/** Lối ra, g = -4..1 quanh giờ ra: từ lớn và từ nối nhạt dần tại chỗ; dòng hai tắt ở g = 1, dòng đầu và thẻ ở g = 2. */
+const LON_RA = [1, 0.88, 0.72, 0.54, 0.36, 0.18, 0];
+const NOI_RA = [1, 0.75, 0.59, 0.44, 0.29, 0.14, 0];
+/** Hai tấm thẻ từ khung hiện: [góc, x, y của tấm trước; góc, x, y của tấm sau], so với hình vẽ gốc ở khung 36. */
+const THE_024 = [
+  [-37.28, -5.15, -3.51, -33, -4.4, -1.1], [-33.98, -4.55, -3.44, -30.1, -3.98, -0.92], [-30.82, -4.06, -3.36, -27.11, -3.63, -0.79], [-28.14, -3.75, -3.36, -24.6, -3.57, -0.82], [-25.61, -3.46, -3.4, -22.3, -3.52, -0.9], [-22.95, -3.17, -3.38, -20.02, -3.37, -1], [-20.02, -2.95, -3.25, -18.06, -3.31, -1.15], [-16.91, -2.73, -3.07, -16.38, -3.32, -1.32], [-13.72, -2.47, -2.88, -14.62, -3.25, -1.53], [-10.49, -2.19, -2.61, -12.26, -2.95, -1.64], [-7.5, -1.91, -2.33, -9.62, -2.61, -1.63], [-4.72, -1.6, -1.98, -7.35, -2.49, -1.68], [-2.42, -1.34, -1.63, -5.18, -2.3, -1.65], [-1.12, -1.16, -1.46, -3.14, -1.98, -1.51], [-0.59, -0.99, -1.28, -1.83, -1.77, -1.42], [-0.57, -0.83, -0.99, -1.11, -1.66, -1.32], [-1.34, -0.72, -0.78, -0.61, -1.47, -1.1], [-3.05, -0.71, -0.7, -0.31, -1.19, -0.73], [-5.58, -0.8, -0.68, -0.79, -1.07, -0.46], [-8.63, -0.95, -0.71, -2.13, -1.05, -0.39], [-12.02, -1.19, -0.81, -3.77, -0.95, -0.23], [-15.6, -1.52, -1.01, -5.91, -0.98, -0.06], [-19, -1.92, -1.26, -8.43, -1.16, 0.03], [-21.95, -2.35, -1.54, -10.87, -1.39, 0.11], [-24.5, -2.76, -1.88, -13.2, -1.69, 0.13],
+] as const;
+const THE_DUC = [0.74, 0.79, 0.84, 0.87, 0.91, 0.92, 0.95, 0.96, 0.97, 0.98, 1];
+/** Hết bảng thì đung đưa tiếp theo đường cos đo được: chu kỳ 33 khung, tấm trước 0 đến -40 độ, tấm sau 0 đến -34 độ. */
+const gocThe = (t: number) => {
+  const n = THE_024.length - 1;
+  if (t <= n) return [0, 1, 2, 3, 4, 5].map((j) => tra(THE_024.map((h) => h[j]), t));
+  const a = -20 * (1 - Math.cos((2 * Math.PI * (t - 14.5)) / 33)); const b = -17 * (1 - Math.cos((2 * Math.PI * (t - 17.5)) / 33));
+  const moi = [a, -0.7 + 0.1 * a, -0.9 + 0.06 * a, b, -1.2 + 0.1 * b, -0.3 + 0.02 * b];
+  const w = sat((t - n) / 6); const cuoi = THE_024[n];
+  return moi.map((v, j) => v + (1 - w) * (cuoi[j] - [-20 * (1 - Math.cos((2 * Math.PI * (n - 14.5)) / 33)), -3.15, -2.37, -17 * (1 - Math.cos((2 * Math.PI * (n - 17.5)) / 33)), -2.34, -0.53][j]));
+};
+/** Biểu tượng thẻ giá: gốc toạ độ là chỗ buộc dây, đơn vị px ở cỡ chữ 70,8. */
+const TheGia: React.FC<{ x: number; y: number; don: number; t: number; duc: number; ma: string }> = ({ x, y, don, t, duc, ma }) => {
+  const [a, ax, ay, b, bx, by] = gocThe(t);
+  const xoay = (g: number, dx: number, dy: number) => `translate(${dx.toFixed(2)} ${dy.toFixed(2)}) rotate(${g.toFixed(2)})`;
+  const truoc = "M1 0 L-15.5 -10.5 L-67.2 0.2 L-59.5 33.3 L-6.5 22 L-1.5 16 L2.5 3";
+  return (
+    <svg style={{ position: "absolute", left: x - 100 * don, top: y - 100 * don, overflow: "visible", opacity: duc, filter: `drop-shadow(0 ${(4.3 * don).toFixed(1)}px ${(2.7 * don).toFixed(1)}px rgba(0,0,0,.5))` }} width={200 * don} height={200 * don} viewBox="-100 -100 200 200">
+      <mask id={ma} maskUnits="userSpaceOnUse" x="-100" y="-100" width="200" height="200"><rect x="-100" y="-100" width="200" height="200" fill="#fff" /><path d={`${truoc} Z`} fill="#000" transform={xoay(a, ax, ay)} /></mask>
+      <g fill="none" stroke="#fff" strokeWidth="4.3" strokeLinecap="round" strokeLinejoin="round">
+        <g mask={`url(#${ma})`}><path d="M1 0 L7 8 L6.5 18 L3.5 23.5 L-30.5 50.3 L-48 31.5" transform={xoay(b, bx, by)} /></g>
+        <path d={truoc} transform={xoay(a, ax, ay)} />
+        <g transform={xoay(a, ax, ay)}><circle cx="-11" cy="5" r="3.6" strokeWidth="5.6" /><path d="M-5.5 2 L0 -0.5" /></g>
+        <path d="M-1 -0.5 L8 -2.5" transform={`rotate(${(a * 0.45).toFixed(2)})`} />
+      </g>
+    </svg>
+  );
+};
 
-export const GiantSau: React.FC<GiantSauProps> = ({ lon, noi = "", chot, hopLon, hopChot, nguoi, bd, kt, icon = true, mauLon = "#2CB4EB" }) => {
+export const GiantSau: React.FC<GiantSauProps> = ({ lon, noi = "", chot, hopLon, hopChot, nguoi, bd, kt, icon = true, mauLon = "#2DB4EB" }) => {
   const khung = useCurrentFrame();
   const { fps } = useVideoConfig();
   const san = useFontSanB();
@@ -142,46 +182,53 @@ export const GiantSau: React.FC<GiantSauProps> = ({ lon, noi = "", chot, hopLon,
     if (!sLon) throw new Error("GiantSau: thiếu chữ lớn (prop lon)");
     if (!linesChot.length || linesChot.length > 3) throw new Error("GiantSau: chot phải có 1-3 dòng, ngăn bằng |, ví dụ «thẻ|giá.»");
     const m100 = mocChu(sLon, KDB_GIANT, 100);
-    // từ nối ăn vào chân từ lớn như gốc; từ lớn có dấu nặng thì chừa dấu ra
-    const chong = m100.cot.dDuoi.some((d) => d === 1) ? -0.02 : 0.059;
+    // chân từ nối thấp hơn chân từ lớn 0,1887 cỡ như gốc; phần thò xuống của từ lớn (dấu nặng, g, y) nằm ngay trên từ nối thì hạ thêm cho khỏi đè
+    const haNoi = (mm: Moc, mn: Moc, co: number) => {
+      const lech = mm.phai - mn.phai; let ha = 0.1887 * co;
+      for (let i = 0; i < mn.cot.tren.length; i++) {
+        const duoi = mm.cot.duoi[Math.round(mn.cot.x0 + lech - mm.cot.x0) + i] ?? 0;
+        if (duoi > 0.03 * co) ha = Math.max(ha, duoi + mn.cot.tren[i] + 0.02 * co);
+      }
+      return ha;
+    };
     let coLon = 100 * hopLon.rong / (m100.phai - m100.x0);
     let fit = (() => {
       const mm = mocChu(sLon, KDB_GIANT, coLon);
-      const coN = sNoi ? coLon * 0.34 : 0;
+      const coN = sNoi ? coLon * 0.3323 : 0;
       const mn = coN ? mocChu(sNoi, KDB_GIANT_NOI, coN) : null;
       const wG = mm.phai - mm.x0;
       const wN = mn ? mn.phai - mn.x0 : 0;
       const baseG = mm.tren;
-      const baseN = mn ? baseG + mm.duoi - chong * coLon + mn.tren : 0;
+      const baseN = mn ? baseG + haNoi(mm, mn, coLon) : 0;
       const day = mn ? Math.max(baseG + mm.duoi, baseN + mn.duoi) : baseG + mm.duoi;
       return { mm, mn, coN, wG, wN, baseG, baseN, day, rong: Math.max(wG, wN) };
     })();
     if (fit.day > hopLon.cao) {
       coLon *= hopLon.cao / fit.day;
       const mm = mocChu(sLon, KDB_GIANT, coLon);
-      const coN = sNoi ? coLon * 0.34 : 0;
+      const coN = sNoi ? coLon * 0.3323 : 0;
       const mn = coN ? mocChu(sNoi, KDB_GIANT_NOI, coN) : null;
       const baseG = mm.tren;
-      const baseN = mn ? baseG + mm.duoi - chong * coLon + mn.tren : 0;
+      const baseN = mn ? baseG + haNoi(mm, mn, coLon) : 0;
       fit = { mm, mn, coN, wG: mm.phai - mm.x0, wN: mn ? mn.phai - mn.x0 : 0, baseG, baseN, day: mn ? Math.max(baseG + mm.duoi, baseN + mn.duoi) : baseG + mm.duoi, rong: Math.max(mm.phai - mm.x0, mn ? mn.phai - mn.x0 : 0) };
     }
     if (coLon < 24) throw new Error(`GiantSau: «${sLon}» quá dài cho hộp ${hopLon.rong}x${hopLon.cao}; rút từ ngắn hơn hoặc nới hopLon`);
     const gPenX = hopLon.x - fit.mm.x0;
     const gBaseY = hopLon.y + fit.mm.tren;
     const nPenX = fit.mn ? hopLon.x + fit.wG - fit.mn.phai : 0;
-    const nBaseY = gBaseY + fit.mm.duoi - chong * coLon + (fit.mn ? fit.mn.tren : 0);
+    const nBaseY = gBaseY + (fit.baseN - fit.baseG);
     // cụm từ chốt
     let coChot: number = 100;
     const baseChot: Array<{ s: string; m: Moc; x: number; dy: number }> = linesChot.map((s: string, i: number) => {
       const m = mocChu(s, KDB_SERIF_GLOW, coChot);
-      // mép mực dòng sau lùi phải 1,18 cỡ, vừa bề ngang biểu tượng nằm dưới dòng đầu
-      return { s, m, x: (i === 0 ? 0 : i === 1 ? 1.18 : 1.65) * coChot - m.x0, dy: 0 };
+      // gốc bút dòng sau lùi phải 1,1 cỡ, vừa bề ngang biểu tượng nằm dưới dòng đầu
+      return { s, m, x: (i === 0 ? 0 : i === 1 ? 1.1 : 1.57) * coChot, dy: 0 };
     });
-    // chân cách 0,52 cỡ như gốc; chỉ giãn thêm khi dấu tiếng Việt chạm dòng trên
+    // chân cách 0,5 cỡ như gốc; chỉ giãn thêm khi dấu tiếng Việt chạm dòng trên
     baseChot.forEach((b, i) => {
       if (i === 0) return;
       const a = baseChot[i - 1];
-      b.dy = a.dy + Math.max(0.52 * coChot, khoaHang(cotTai(a.m, a.x), cotTai(b.m, b.x), 5, 4, { de: 0.12 * coChot }));
+      b.dy = a.dy + Math.max(0.5 * coChot, khoaHang(cotTai(a.m, a.x), cotTai(b.m, b.x), 5, 4, { de: 0.12 * coChot }));
     });
     const minXc = Math.min(...baseChot.map((b) => b.x + b.m.x0));
     const maxXc = Math.max(...baseChot.map((b) => b.x + b.m.phai));
@@ -193,53 +240,34 @@ export const GiantSau: React.FC<GiantSauProps> = ({ lon, noi = "", chot, hopLon,
       const m = mocChu(b.s, KDB_SERIF_GLOW, coChot);
       return {
         s: b.s, co: coChot, x: hopChot.x + (b.x * sc - minXc * sc), y: hopChot.y + (i === 0 ? m.tren : baseChot[0].m.tren * sc + b.dy * sc),
-        vao: i === 0 ? ({ D: 330, r: 0.71, mo: 2, huong: "phai", nhoe: 0.1 } as Vao) : ({ D: 440, r: 0.71, mo: 4, huong: "trai", nhoe: 0.1 } as Vao),
-        tre: i === 0 ? 10 : 10 + 3 * i, /** dòng cuối tắt trước dòng đầu một khung */ tat: i === 0 ? 4 : 3,
+        dau: i === 0, tre: i === 0 ? 9 : 9 + 3 * i, /** dòng cuối tắt trước dòng đầu một khung */ tat: i === 0 ? 2 : 1,
       };
     });
-    // biểu tượng nằm ngay dưới dòng đầu; dòng đầu có dấu nặng thì hạ xuống dưới dấu
-    const dau = baseChot[0].m.cot;
-    const nang = dau.duoi.reduce((l, v, i) => (dau.dDuoi[i] ? Math.max(l, v) : l), 0) * sc;
-    const iconHa = Math.max(0.06 * coChot, nang ? nang + 0.08 * coChot : 0);
-    return { coLon, fit, gPenX, gBaseY, nPenX, nBaseY, chotList, iconHa };
+    // chỗ buộc dây của thẻ giá: sát trái dòng hai như gốc; chỉ một dòng thì ngay dưới dòng đầu, dấu nặng của dòng đầu thì né xuống
+    const dau = chotList[0]; const hai = chotList[1]; const cot = baseChot[0].m.cot;
+    const nang = cot.duoi.reduce((l, v, i) => (cot.dDuoi[i] ? Math.max(l, v) : l), 0) * sc;
+    const the = hai ? { x: hai.x - 0.125 * coChot, y: Math.max(hai.y - 0.26 * coChot, nang ? dau.y + nang + 0.2 * coChot : 0) } : { x: dau.x + 0.967 * coChot, y: dau.y + Math.max(0.24 * coChot, nang ? nang + 0.2 * coChot : 0) };
+    return { coLon, fit, gPenX, gBaseY, nPenX, nBaseY, chotList, the };
   }, [san, lon, noi, chot, hopLon.x, hopLon.y, hopLon.rong, hopLon.cao, hopChot.x, hopChot.y, hopChot.rong, hopChot.cao]);
   if (!x || k < 0) return null;
   const gRa = ktK === undefined ? -1 : k - ktK;
-  const ducLon = ktK === undefined ? 1 : gRa < -4 ? 1 : gRa >= 4 ? 0 : tra([0.88, 0.76, 0.64, 0.52, 0.4, 0.27, 0.14, 0.05, 0], gRa + 4); // từ lớn nhạt trước cụm chốt 4 khung
-  // nhịp đo ở 024: từ lớn đặc ngay khung đầu, từ nối trễ 5, dòng chốt đầu trễ 10, biểu tượng và dòng hai trễ 13
-  const sLon = trangThai({ k, vao: vaoTuDuoi(190, 0.69, 1, 0.06) });
-  const sNoi = trangThai({ k: k - 5, vao: vaoTuDuoi(170, 0.7, 8, 0.08) });
-  const dLon = { s: lon.trim(), vai: KDB_GIANT, co: x.coLon, x: x.gPenX, y: x.gBaseY, color: mauLon, textShadow: "0 4px 8px rgba(0,0,0,.28)" } as ManhData;
-  const dNoi = noi.trim() && x.fit.mn && x.fit.coN ? { s: noi.trim(), vai: KDB_GIANT_NOI, co: x.fit.coN, x: x.nPenX, y: x.nBaseY, color: "#000000", textShadow: "0 4px 8px rgba(0,0,0,.22)" } as ManhData : null;
-  const chotDong = x.chotList.filter((c) => gRa < c.tat);
-  const iconDuc = icon && gRa < 4 ? sat((k - 12) / 4) : 0; // hiện tại chỗ
-  const dau = x.chotList[0];
-  const iconSize = dau.co * 1.15; const iconLeft = dau.x - dau.co * 0.03; const iconTop = dau.y + x.iconHa;
+  const ra = (b: readonly number[]) => (ktK === undefined ? 1 : tra(b, gRa + 5));
+  const dLonTo = x.coLon / 337; const dNho = x.chotList[0].co / 70.8;
+  const bong = (d: number) => `0 ${(4.3 * d).toFixed(1)}px ${(5.4 * d).toFixed(1)}px rgba(0,0,0,.5)`;
+  const quang = `0 0 ${(8.8 * dNho).toFixed(1)}px #fff, 0 0 ${(12.8 * dNho).toFixed(1)}px rgba(255,255,255,.82), ${bong(dNho)}`;
+  const kN = k - 1; const kThe = k - 12;
+  const ducL = ra(LON_RA); const ducN = kN < 0 ? 0 : tra(NOI_DUC, kN) * ra(NOI_RA);
   return (
     <>
-      {sLon && ducLon > 0 ? <Manh m={dLon} dx={sLon.x} dy={sLon.y} duc={sLon.duc * ducLon} blurId={sLon.nhoeY > 0.2 ? `${id}-lon` : undefined} /> : null}
-      {dNoi && sNoi && ducLon > 0 ? <Manh m={dNoi} dx={sNoi.x} dy={sNoi.y} duc={sNoi.duc * ducLon} blurId={sNoi.nhoeY > 0.2 ? `${id}-noi` : undefined} /> : null}
-      {sLon && sLon.nhoeY > 0.2 ? <BoNhoe id={`${id}-lon`} nx={sLon.nhoeX} ny={sLon.nhoeY} /> : null}
-      {sNoi && dNoi && sNoi.nhoeY > 0.2 ? <BoNhoe id={`${id}-noi`} nx={sNoi.nhoeX} ny={sNoi.nhoeY} /> : null}
+      {ducL > 0 ? <Manh m={{ s: lon.trim(), vai: KDB_GIANT, co: x.coLon, x: x.gPenX, y: x.gBaseY, color: mauLon, textShadow: bong(dLonTo) }} dy={tra(LON_Y, k) * dLonTo} duc={ducL} /> : null}
+      {noi.trim() && x.fit.mn && ducN > 0 ? <Manh m={{ s: noi.trim(), vai: KDB_GIANT_NOI, co: x.fit.coN, x: x.nPenX, y: x.nBaseY, color: "#000000", textShadow: bong(dLonTo) }} dy={tra(NOI_Y, kN) * dLonTo} duc={ducN} /> : null}
       {nguoi}
-      {chotDong.map((c) => {
-        const s = trangThai({ k: k - c.tre, vao: c.vao });
-        if (!s) return null;
-        const d: ManhData = { s: c.s, vai: KDB_SERIF_GLOW, co: c.co, x: c.x, y: c.y, color: "#FFFFFF", textShadow: "0 0 9px rgba(255,255,255,.9), 0 0 20px rgba(255,255,255,.5)" };
-        return <Manh key={c.s + c.tre} m={d} dx={s.x} dy={s.y} duc={s.duc} />;
+      {icon && kThe >= 0 && gRa < 2 ? <TheGia x={x.the.x} y={x.the.y} don={dNho} t={kThe} duc={tra(THE_DUC, kThe)} ma={`${id}-the`} /> : null}
+      {x.chotList.map((c) => {
+        const t = k - c.tre;
+        if (t < 0 || gRa >= c.tat) return null;
+        return <Manh key={c.s + c.tre} m={{ s: c.s, vai: KDB_SERIF_GLOW, co: c.co, x: c.x, y: c.y, color: "#FFFFFF", textShadow: quang }} dx={tra(c.dau ? CHOT1_X : CHOT2_X, t) * dNho} duc={tra(c.dau ? CHOT1_DUC : CHOT2_DUC, t)} />;
       })}
-      {iconDuc > 0 ? (
-        <div style={{ position: "absolute", left: iconLeft, top: iconTop, width: iconSize, height: (iconSize * 230) / 285, opacity: iconDuc, filter: "drop-shadow(0 0 6px rgba(255,255,255,.75)) drop-shadow(0 0 12px rgba(255,255,255,.35))" }}>
-          <svg viewBox="0 0 285 230" width="100%" height="100%" style={{ overflow: "visible" }}>
-            <g fill="none" stroke="#FFFFFF" strokeWidth="15" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M12 60 L190 7 L262 58 L238 122 L42 176 Z" />
-              <path d="M90 172 L140 222 L272 112 L268 58" />
-              <circle cx="212" cy="66" r="14" />
-              <path d="M222 56 C238 40 256 36 280 36" />
-            </g>
-          </svg>
-        </div>
-      ) : null}
     </>
   );
 };

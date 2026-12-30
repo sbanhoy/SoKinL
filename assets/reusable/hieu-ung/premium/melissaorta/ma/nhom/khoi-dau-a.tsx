@@ -39,12 +39,17 @@ const KDA_MONT5 = themVai("kdaMont5", { ho: "MoMontserrat", net: 500, gian: -0.0
 const KDA_MONT3 = themVai("kdaMont3", { ho: "MoMontserrat", net: 300, gian: -0.14 });
 const KDA_MONT7N = themVai("kdaMont7N", { ho: "MoMontserrat", net: 700, nghieng: true, gian: -0.087 });
 const KDA_MONT4N = themVai("kdaMont4N", { ho: "MoMontserrat", net: 400, nghieng: true, gian: -0.083 });
-const KDA_GROT8 = themVai("kdaGrot8", { ho: "MoInterTight", net: 800, gian: -0.045 });
-const KDA_GROT8N = themVai("kdaGrot8N", { ho: "MoInterTight", net: 800, nghieng: true, gian: -0.045 });
 // 045 đo lại 30/12: mọi chữ trùng Inter Tight 170 kéo rộng / 750 / 670 nghiêng, trừ chữ t có móc
 const KDA_MOC2 = themVai("kdaMoc2", { ho: "MoKhoiMoc", net: 170, gian: -0.1036, ep: 1.131 });
 const KDA_MOC7 = themVai("kdaMoc7", { ho: "MoKhoiMoc", net: 750, gian: -0.0315, ep: 0.987 });
 const KDA_MOC7N = themVai("kdaMoc7N", { ho: "MoKhoiMoc", net: 670, nghieng: true, gian: -0.0315, ep: 1.014 });
+// 116 đo lại 30/12: cả sáu từ trùng Inter Tight, mỗi từ một nét
+const KDA_TT8 = themVai("kdaTt8", { ho: "MoInterTight", net: 800, gian: -0.0983, ep: 1.074 });
+const KDA_TT375 = themVai("kdaTt375", { ho: "MoInterTight", net: 375, gian: -0.065, ep: 1.073 });
+const KDA_TT320 = themVai("kdaTt320", { ho: "MoInterTight", net: 320, gian: -0.049, ep: 1.03 });
+const KDA_TT7N = themVai("kdaTt7N", { ho: "MoInterTight", net: 700, nghieng: true, gian: -0.0429, ep: 1.021 });
+const KDA_TT490 = themVai("kdaTt490", { ho: "MoInterTight", net: 490, gian: -0.0318, ep: 1.021 });
+const KDA_TT660 = themVai("kdaTt660", { ho: "MoInterTight", net: 660, gian: -0.0472, ep: 0.95 });
 const KDA_SERIF4 = themVai("kdaSerif4", { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.06 });
 
 type MiengKda = Mieng & { kdaTre?: number };
@@ -139,8 +144,18 @@ const scenePinned: KieuMo = {
 };
 
 // ───────── 3. thin-heavy-letter-pop-swing (116 «Why do / they gas / me up?») ─────────
-const VANG_116 = "#F5F21C";
-const GIAN_116 = [1, 0.86, 0.73, 0.62, 0.52, 0.43, 0.35, 0.27, 0.2, 0.14, 0.08, 0.03, 0] as const;
+// Bám từng khung clip gốc 30/12 (30 hình/giây). Mốc 0 = 6 khung TRƯỚC khung đầu của clip gốc (gốc cắt vào giữa lúc chữ W đang nảy).
+// Mọi chữ cái (trừ «they») chung một lò xo q: cỡ = 1 - q, xoay = goc x q, dời = (ox, oy) x q, neo ở chân chữ.
+const VANG_116 = "#FBEC14";
+const TRANG_116 = "#FCFCFC";
+const LO_XO_116 = [0.81, 0.55, 0.31, 0.13, 0.01, -0.07, -0.108, -0.107, -0.09, -0.07, -0.05, -0.031, -0.015, -0.005, 0] as const;
+/** «they»: quãng trượt ngang còn lại, mỗi chữ đi sau chữ trước 1,4 khung nên cả từ như giãn rộng rồi khép. */
+const TRUOT_116 = [620, 465, 350, 262, 199, 151, 115, 87, 64, 48, 35.5, 26, 18, 12, 7.5, 4.5, 2, 0.5, 0] as const;
+const RO_TRUOT_116 = [0, 0.14, 0.3, 0.44, 0.52, 0.56, 0.59, 0.61, 0.63, 0.66, 0.69, 0.73, 0.8, 0.86, 0.88, 0.9, 0.92, 0.93, 0.94, 0.95, 0.96, 0.97, 0.985, 1] as const;
+/** Từ mảnh hàng đầu («do») còn hạ dần từ trên xuống, tính từ lúc chữ d vào. */
+const HA_116 = [-76, -56, -41, -31, -23, -16.5, -12, -8.7, -6.4, -3.7, -1.5, 0] as const;
+/** Từ đậm đầu tiên ở xa mới hiện dần (đi 436 px), các từ khác rõ ngay. */
+const RO_DAU_116 = [0, 0, 0, 0.35, 0.85, 1] as const;
 const kyTu = new Intl.Segmenter("vi", { granularity: "grapheme" });
 type MiengTheo = Mieng & { kdaTre?: number };
 /** Tách một từ thành ký tự, giữ kerning; `tao` trả cách vào và khung trễ của từng ký tự. */
@@ -153,65 +168,66 @@ const tachTheo = (s: string, vai: TenVai, co: number, tao: (q: number, tong: num
     return [doi({ ...n, mieng: n.mieng.map((m) => ({ ...m, kdaTre: tre } as Mieng)) }, doChu(cum.slice(0, q + 1).join(""), vai, co).rong - doChu(c, vai, co).rong, 0)];
   }));
 };
-type ViTri116 = { hang: number; tuIdx: number; q: number; tong: number; s: string; co: number };
-const vao116 = (d: ViTri116): Vao => ({
-  D: 0, r: 0.5, mo: 1, huong: "len", nhoe: 0,
-  tuDo: (k) => {
-    const kk = Math.max(0, k);
-    const phong = 0.2 + 0.8 * Math.min(1, (kk + 1) / 4);
-    const goc = (35 + ((d.q * 23 + ((d.s.codePointAt(0) ?? 0) % 26)) % 26)) * (d.q % 2 ? -1 : 1);
-    const xoay = goc * (1 - Math.min(1, (kk + 1) / 4));
-    if (d.hang === 1 && d.tuIdx === 0) {
-      const con = tra(GIAN_116, kk + d.q * 1.6); // giờ chung của cả từ, không phải của từng chữ
-      return { co: phong, xoay, x: d.q * 0.7 * d.co * con + 80 * Math.pow(0.55, kk), duc: sat(0.3 + 0.7 * (kk + 1) / 8), nhoeX: tra([18, 10, 5, 2, 0.5, 0], kk) };
-    }
-    if (d.hang === 1) return { co: phong, xoay, x: 70 * Math.pow(0.55, kk), duc: sat(0.35 + 0.65 * (kk + 1) / 3), nhoeX: 12 * Math.pow(0.55, kk) };
-    if (d.hang === 2) return { co: 0.08 + 0.92 * Math.min(1, kk / 5), xoay: goc * (1 - Math.min(1, kk / 5)), duc: sat(0.5 + 0.25 * kk) }; // nở từ chấm nhỏ tại chỗ
-    if (d.tuIdx === 0) return { co: phong, xoay: 0.7 * goc * Math.pow(1 - Math.min(1, (kk + 1) / 11), 1.5), x: -70 * Math.pow(0.55, kk), duc: sat(0.35 + 0.65 * (kk + 1) / 3), nhoeX: 8 * Math.pow(0.55, kk) };
-    return { co: phong, xoay, x: 55 * Math.pow(0.55, kk), duc: sat(0.35 + 0.65 * (kk + 1) / 3), nhoeX: 6 * Math.pow(0.5, kk) };
-  },
+const vaoRieng116 = (tuDo: NonNullable<Vao["tuDo"]>): Vao => ({ D: 0, r: 0.5, mo: 1, huong: "len", nhoe: 0, tuDo });
+/** nhoè (sigma) trên mỗi px đi trong một khung: màn trập 180 độ */
+const NHOE_116 = 0.15;
+const vaoLoXo = (ox: number, oy: number, goc: number, ha?: { tre: number }, ro: readonly number[] = [1]): Vao => vaoRieng116((k) => {
+  const q = tra(LO_XO_116, k);
+  const y = (t: number) => oy * tra(LO_XO_116, t) + (ha ? tra(HA_116, t + ha.tre) : 0);
+  const v = tra(LO_XO_116, Math.max(0, k - 0.5)) - tra(LO_XO_116, Math.max(0, k - 0.5) + 1);
+  return { duc: tra(ro, k), co: 1 - q, xoay: goc * q, x: ox * q, y: y(k), nhoeX: NHOE_116 * Math.abs(ox * v), nhoeY: NHOE_116 * Math.abs(y(Math.max(0, k - 0.5)) - y(Math.max(0, k - 0.5) + 1)) };
 });
-/** Cú lắc của cả khối, đo từng khung ở clip gốc (khớp điểm ảnh, khung 11-44): ngả lên phải tới -13,4 độ, bật về thẳng, co 1,32 về 1 hụt nhẹ 0,95. */
-const LAC_TU = 11;
-const LAC_XOAY = [1.4, 0.6, -0.3, -1.3, -1.7, -2, -3.3, -4.2, -5, -5.8, -6.8, -7.8, -8.8, -9.9, -11.1, -11.8, -12.4, -12.9, -13.4, -13.4, -11.9, -8, -3.3, 0.2, 1, -0.2, -1.3, -1.4, -1.1, -1, -0.8, -0.6, -0.4, -0.2, 0] as const;
-const LAC_CO = [1.32, 1.31, 1.3, 1.285, 1.28, 1.28, 1.28, 1.278, 1.275, 1.274, 1.274, 1.274, 1.273, 1.269, 1.255, 1.237, 1.207, 1.173, 1.13, 1.088, 1.044, 1.004, 0.976, 0.957, 0.949, 0.954, 0.963, 0.976, 0.992, 1] as const;
-const LAC_Y = [-88, -88, -88, -88, -87, -86, -86, -83, -79, -76, -74, -70, -67, -64, -61, -58, -55, -51, -46, -40, -33, -26, -23, -20, -15, -9, -7, -5, -3, -2, 0] as const;
-const LAC_X = [60, 60, 60, 60, 60, 60, 52, 32, 17, 5, -5, -11, -18, -22, -24, -25, -24, -22, -20, -17, -13, -9, -5, -1, 0] as const; // gốc dạt từ 240 px, chặn ở 60 để khối không chui hết ra sau người
-/** Trước khung 11: «Why» vào to và nghiêng, thu dần. */
-const lac116 = (k: number) => { const g = k - LAC_TU; const dau = Math.pow(Math.max(0, -g) / LAC_TU, 1.5); return { xoay: tra(LAC_XOAY, g) - 6 * dau, tiLe: tra(LAC_CO, g) + 0.3 * dau, x: tra(LAC_X, g) + 50 * dau, y: tra(LAC_Y, g) }; };
-const raMo116: RaRieng = (g) => (g >= 6 ? null : { duc: 1 - g / 6 });
+const vaoTruot = (q: number): Vao => vaoRieng116((k) => ({
+  x: tra(TRUOT_116, k), duc: tra(RO_TRUOT_116, k + 1.4 * q),
+  nhoeX: 0.2 * (tra(TRUOT_116, Math.max(0, k - 0.5)) - tra(TRUOT_116, Math.max(0, k - 0.5) + 1)),
+}));
+/** khe mực giữa hai từ của mỗi hàng */
+const KHE_116 = [-6, 4, 8] as const;
+/** chữ cuối xoè như y, v, w thì từ sau lùi vào nách nó; chữ tròn, chữ đứng thì phải hở ra */
+const kheSau116 = (truoc: string, hang: number) => KHE_116[hang] + (hang === 0 && !/[yvwỳýỷỹỵ]$/iu.test(truoc) ? 12 : 0);
+type Tu116 = { vai: TenVai; co: number; /** chân lệch so với từ đầu hàng */ dy: number; /** khung chữ đầu vào, bước giữa hai chữ, quãng tối đa cả từ */ bd: number; buoc: number; dai: number; nguoc?: boolean; vao: (q: number, tre: number) => Vao };
+/** Sáu từ của gốc: hàng x (từ đầu, từ sau). */
+const TU_116: readonly (readonly [Tu116, Tu116])[] = [
+  [{ vai: KDA_TT8, co: 121.4, dy: 0, bd: 0.1, buoc: 2.75, dai: 8.3, vao: () => vaoLoXo(51, 436, 157, undefined, RO_DAU_116) },
+    { vai: KDA_TT375, co: 87.2, dy: -12.6, bd: 9.7, buoc: 5.1, dai: 7.7, vao: (_q, tre) => vaoLoXo(0, 36, 0, { tre }) }],
+  [{ vai: KDA_TT320, co: 85.3, dy: 0, bd: 6, buoc: 1.4, dai: 7, vao: (q) => vaoTruot(q) },
+    { vai: KDA_TT7N, co: 118, dy: -12.5, bd: 13.2, buoc: 2.8, dai: 9.3, nguoc: true, vao: () => vaoLoXo(-10, 27, 125) }],
+  [{ vai: KDA_TT490, co: 80.9, dy: 0, bd: 27.1, buoc: 4.6, dai: 7.7, vao: () => vaoLoXo(3, 30, 102) },
+    { vai: KDA_TT660, co: 123.8, dy: 31.9, bd: 31.65, buoc: 3.15, dai: 9.6, vao: () => vaoLoXo(-5, 59, 126) }],
+];
+/** Đường của cả khối, đo từng khung: [xoay, cỡ, x, y] quanh tâm khối. Đứng theo màn hình, không rung theo máy cầm tay. */
+const KHOI_116: readonly (readonly [number, number, number, number])[] = [
+  ...Array.from({ length: 6 }, () => [3.9, 2.526, 348, 89.7] as const),
+  [3.9, 2.526, 348, 89.7], [4.1, 2.199, 340, 56.5], [3.9, 1.953, 337, 18], [3.8, 1.814, 335, -5.2], [3.8, 1.692, 330, -21], [3.2, 1.614, 326.7, -36], [2.4, 1.555, 322, -48.3], [1.95, 1.504, 314.8, -55.6], [1.45, 1.46, 305.3, -62.3], [1.2, 1.43, 293, -66], [1.2, 1.398, 276.5, -69],
+  [0.7, 1.366, 256, -73], [-0.25, 1.33, 230.5, -77], [-1.2, 1.309, 199, -78], [-2, 1.297, 162.7, -78], [-2.5, 1.29, 125.1, -77.8], [-2.6, 1.286, 91.5, -77.5], [-2.85, 1.285, 65.5, -76.9], [-3.7, 1.282, 47, -75.6], [-4.75, 1.279, 33, -73.7], [-5.55, 1.276, 21.3, -71.7],
+  [-6.35, 1.275, 12, -69.7], [-7.3, 1.275, 5.4, -67.8], [-8.4, 1.273, 0.7, -66], [-9.45, 1.268, -2.7, -64.2], [-10.4, 1.256, -4.7, -62.6], [-11.27, 1.236, -5.6, -60.9], [-12, 1.209, -5.8, -59.1], [-12.56, 1.174, -5.5, -56.7], [-12.95, 1.133, -4.7, -53.2], [-13, 1.09, -3.9, -48],
+  [-11.46, 1.046, -3.2, -41.1], [-7.6, 1.006, -2.5, -33], [-3.1, 0.976, -1.7, -26.2], [0.57, 0.956, -1.2, -21.4], [1.41, 0.949, -1.1, -16.9], [0.2, 0.954, -1.4, -12.5], [-0.85, 0.967, -2, -9], [-0.84, 0.982, -2.3, -6.5], [-0.7, 0.994, -2.5, -4.7], [-0.57, 1, -2.5, -3.3],
+  [-0.42, 1, -2.2, -2.2], [-0.27, 1, -1.6, -1.3], [-0.12, 1, -1, -0.7], [0.02, 1, -0.4, -0.4], [0.15, 1, 0.2, -0.4], [0.28, 1, 0.8, -0.4], [0.4, 1, 1.4, -0.6], [0.52, 1, 2, -0.8], [0.63, 1, 2.6, -1.1], [0.7, 1, 3.1, -1.5], [0.77, 1, 3.4, -2], [0.86, 1, 3.8, -2.5],
+];
+const COT_116 = [0, 1, 2, 3].map((j) => KHOI_116.map((d) => d[j]));
+const khoi116 = (k: number) => { const [xoay, tiLe, x, y] = COT_116.map((b) => tra(b, k)); return { xoay, tiLe, x, y }; };
+const raMo116: RaRieng = (g) => (g >= 5.9 ? null : { duc: 1 - Math.max(0, g) / 5.9 });
 const thinHeavy: KieuMo = {
   nguon: "116 «Why do / they gas / me up?»",
   dung: (cau) => doc(cau.map((d, i): HangXep => {
     const hang = i % 3;
-    const tu = d.flatMap((c) => tuTrong(c.s).map((s) => ({ s, loai: c.loai })));
-    const ds = tu.map((t, j) => {
-      const vai: TenVai = hang === 0 ? (j === 0 ? KDA_GROT8 : "grotManh")
-        : hang === 1 ? (j === 0 ? "grotManh" : KDA_GROT8N)
-        : (j === 0 ? "grotThuong" : KDA_GROT8);
-      const co = hang === 0 ? (j === 0 ? 122 : 84) : hang === 1 ? (j === 0 ? 88 : 120) : (j === 0 ? 86 : 118);
-      const ton = hang === 1 ? VANG_116 : "#FFFFFF";
-      const nn = tachTheo(t.s, vai, co, (q, tong) => {
-        const tre = hang === 0 ? (j === 0 ? q * 1.4 : 4 + q)
-          : hang === 1 ? (j === 0 ? 3 + q * 1.6 : 10 + (tong - 1 - q) * 1.2)
-          : (j === 0 ? 21 + q * 4 : 26 + q * 2.3);
-        return { vao: vao116({ hang, tuIdx: j, q, tong, s: t.s, co }), tre };
-      }, { ton: { mau: ton }, lop: hang === 1 ? 5 : 3 });
-      const dy = j > 0 ? (hang === 0 ? -12 : hang === 1 ? -12 : 32) : 0;
-      return { n: doi(nn, 0, dy), co };
+    const muon = Math.floor(i / 3) * 40; // câu dài hơn ba dòng: ba dòng sau lặp lại nhịp
+    const ds = d.flatMap((c) => tuTrong(c.s)).map((s, j) => {
+      const t = TU_116[hang][Math.min(1, j)];
+      const nn = tachTheo(s, t.vai, t.co, (q, tong) => {
+        const tre = (t.nguoc ? tong - 1 - q : q) * Math.min(t.buoc, t.dai / Math.max(1, tong - 1));
+        return { vao: t.vao(q, tre), tre: muon + t.bd + Math.max(0, j - 1) * 4 + tre };
+      }, { ton: { mau: hang === 1 ? VANG_116 : TRANG_116 }, lop: hang === 1 ? 5 : 3 });
+      return { n: doi(nn, 0, t.dy), co: t.co, s };
     });
-    let n = ds[0].n;
-    for (let j = 1; j < ds.length; j++) {
-      const khe = hang === 1 && j === 1 ? -0.05 * ds[j].co : 0.07 * Math.min(ds[j - 1].co, ds[j].co);
-      n = ngang([n, ds[j].n], khe);
-    }
+    const n = ds.slice(1).reduce((a, x, j) => ngang([a, x.n], j > 0 ? 0.2 * x.co : kheSau116(ds[0].s, hang)), ds[0].n);
     const coHang = Math.max(...ds.map((x) => x.co));
     // chấm i, j mà chạm đuôi g, y ở trên thì đọc thành dấu hỏi; hàng vàng ít đè để thân k, h, l không cắt hàng đầu
-    const de = tu.some((t) => /[ij]/.test(t.s)) ? -4 : (hang === 1 ? 0 : hang === 2 ? 0.03 : 0.16) * coHang;
-    return { n, khe: 3, de, buoc: (hang === 0 ? 0.5 : hang === 1 ? 0.6 : 0.47) * coHang, lui: [0, 60, 30][hang] };
+    const de = ds.some((t) => /[ij]/.test(t.s)) ? -4 : (hang === 1 ? 0.26 : hang === 2 ? 0.2 : 0.16) * coHang;
+    return { n, khe: 3, de, buoc: [54, 74, 54.2][hang], lui: [0, 70, 41][hang] };
   }), true),
   nhip: (_i, m) => (m as MiengTheo).kdaTre ?? 0,
-  khoi: lac116, ra: raMo116, raLech: () => 0, bong: [3, 5, 6, 0.3],
+  nhipGoc: true, khoi: khoi116, nhoeKhoi: NHOE_116, ra: raMo116, raLech: () => 0, bong: [1, 6.4, 2.8, 0.26],
 };
 
 // ───────── 4. three-clusters-around-head (089 «why should I buy / A house / in Lehigh Acres?») ─────────

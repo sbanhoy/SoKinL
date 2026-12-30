@@ -2,13 +2,26 @@
 
 Mỗi hàng một từ đậm cạnh một từ mảnh, vàng chanh hàng giữa, từng chữ cái bay vào, cả khối lắc như con lắc.
 
-**Họ:** Khối chữ sau đầu · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
+**Họ:** Khối chữ sau đầu · **Điểm:** 4/5 · **Đã dựng nhại:** mốc 116 đo lại từng khung, anh Long duyệt 30/12/2026
 
 ## Tiếng
 
 **H Bật tròn (UI Pop)** · kêu: chữ cái đầu và chữ cái chốt · vì sao: từng chữ cái nhảy, kêu hết thì rối. Mốc máy: `H@dau:1 H@cuoi:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
 
-## Công thức (đọc mắt, chưa dựng thử)
+## Số đo từng khung (mốc 116, đo lại 30/12/2026, bản anh Long duyệt)
+
+Gốc: «Why do / they gas / me up?», 30 hình/giây. Khác với các mục dưới thì lấy số ở đây.
+
+- **Font:** cả sáu từ là Inter Tight: Why nét 800 cỡ 121,4; do 375/87,2; they 320/85,3; gas nghiêng 700/118; me 490/80,9; up? 660/123,8. Trắng #FCFCFC, hàng giữa vàng #FBEC14.
+- **Xếp:** bước chân 74 rồi 54 px; hàng giữa thụt 70 px, hàng cuối 41 px. Bóng (1, 6,4), nhoè 2,8, đậm 0,26.
+- **Vào:** từng chữ cái, chung một lò xo vượt 11%, xoay 102 đến 157 độ; «do» chỉ rơi xuống; «gas» vào ngược từ chữ cuối; «they» trượt ngang, mỗi chữ trễ 1,4 khung. Bảng `TU_116`, `LO_XO_116`, `TRUOT_116`.
+- **Cả khối:** thu 2,53 xuống 1, nghiêng tới -13 độ ở khung 30, bật thẳng khung 34 (`KHOI_116`); đứng theo màn hình, không theo máy rung. Nhoè theo quãng đi thật, 0,15 px mỗi px.
+- **Ra:** mờ tại chỗ trong 6 khung.
+- **Câu Việt đã duyệt:** «Sao ai / cứ mê / nó ta?». Chọn câu để đầu người không che chữ có dấu.
+- **Lệch còn lại:** lúc đứng yên khoảng 1 đến 4 px; lúc chữ bay chỉ so bằng mắt. «they» lúc trượt mờ hơn chút, chân «h» cao hơn khoảng 3 px.
+- **Trong video thật:** cả câu vào một phát, từng chữ cái giữ đúng giờ của gốc (`nhipGoc`); khai ở `chu/dung/mot-phat.json`. Đọc được đủ câu sau 1,37 giây (`mot-phat-xong.json`), cụm phải dài hơn mốc đó.
+
+## Công thức cũ (đọc mắt)
 
 Grotesk 250/400/800, trắng và #f5f21c, cao chữ hoa 88 px, từ mảnh 0,72 đến 0,8. Ký tự scale 0,2 đến 1, xoay 30 đến 60 độ về 0 trong 3 đến 5 khung, lệch 33 đến 100 ms. they khép khoảng chữ từ rộng về khít, bề ngang 373 về 172 px. Khối xoay 0, -8, -3, 0 độ, co 1,28 về 1. Ra mờ 200 ms.
 

@@ -170,6 +170,7 @@ export const xepKhoi = (kieu: string, cau: string, rong: number, cao: number, o:
 const gioVao = (K: KieuMo, khoi: Khoi, soTu: number, moc: number[] | undefined, fps: number): number[] => {
   if (!moc) return khoi.mieng.map((m, i) => K.nhip(i, m, i - khoi.mieng.findIndex((x) => x.hang === m.hang)));
   if (moc.length !== soTu) throw new Error(`ChuMo: câu có ${soTu} từ mà moc có ${moc.length} mốc`);
+  if (K.nhipGoc && moc.every((t) => t === moc[0])) return gioVao(K, khoi, soTu, undefined, fps);
   const cho = chiaTu(khoi.mieng.map((m) => m.soTu));
   return khoi.mieng.map((m, i) => { const { tu, j } = cho[m.theoTruoc ? i - 1 : i]; return (moc[tu] * 30) / fps + (m.cungTu ? 0 : j); });
 };
@@ -202,6 +203,14 @@ export const ChuMo: React.FC<ChuMoProps> = ({ kieu, cau, hop, bd, kt, moc, chop 
   const w = khoiTre > 0 ? Math.min(1, (k - khoiTre) / 3) : 1; // chữ trước đang đứng yên: vào cú lắc êm trong 3 khung, không giật
   const rieng = lac && w < 1 ? { x: (lac.x ?? 0) * w, y: (lac.y ?? 0) * w, xoay: (lac.xoay ?? 0) * w, tiLe: 1 + ((lac.tiLe ?? 1) - 1) * w } : lac;
   const ca = may ? { ...rieng, tiLe: (rieng?.tiLe ?? 1) * (may.tiLe ?? 1), x: (rieng?.x ?? 0) + mx + (may.x ?? 0), y: (rieng?.y ?? 0) + my + (may.y ?? 0) } : rieng;
+  /** nhoè màn trập khi cả khối đang chạy, quay, thu nhỏ: đi theo quãng thật của từng mảnh (116) */
+  const nhoeKhoi = (m: Mieng): [number, number] => {
+    if (!K.nhoeKhoi || !K.khoi || !lac || w < 1) return [0, 0];
+    const cx = gx + m.x + doChu(m.s, m.vai, m.co).rong / 2 - tam[0]; const cy = hy + m.y - 0.35 * m.co - tam[1];
+    const cho = (t: number) => { const c = K.khoi?.(Math.max(0, t), ktK) ?? {}; const g = ((c.xoay ?? 0) * Math.PI) / 180; const T = c.tiLe ?? 1; return [(c.x ?? 0) + T * (cx * Math.cos(g) - cy * Math.sin(g)), (c.y ?? 0) + T * (cx * Math.sin(g) + cy * Math.cos(g))]; };
+    const [a, b] = [cho(k - khoiTre - 0.5), cho(k - khoiTre + 0.5)]; const T = lac.tiLe ?? 1;
+    return [(K.nhoeKhoi * Math.abs(b[0] - a[0])) / T, (K.nhoeKhoi * Math.abs(b[1] - a[1])) / T];
+  };
   const hangCuoi = Math.max(...khoi.mieng.map((m) => m.hang));
   const thuTu = khoi.mieng.map((m, i) => ({ m, i })).sort((a, b) => (a.m.lop ?? 0) - (b.m.lop ?? 0) || a.i - b.i);
   return (
@@ -213,7 +222,9 @@ export const ChuMo: React.FC<ChuMoProps> = ({ kieu, cau, hop, bd, kt, moc, chop 
         const s0 = trangThai({ k: k - giay[i], vao: theoTre ? theoTre.vao(tre, m) : m.vao, ra });
         // cảnh trượt xuống trong lúc chữ trồi lên: nhoè theo quãng đi thật, chữ rõ sớm hơn (006 khung 66-78)
         const nhoeMay = (may?.nhoeY ?? 0) + (may?.nhoeToa ?? 0) * Math.abs(hy + m.y - 0.35 * m.co - (may?.quanh ?? tam)[1]);
-        const s = s0 && (nhoeMay > 0 || (xuoi > 0 && s0.nhoeY > 0)) ? { ...s0, nhoeY: Math.max(0, s0.nhoeY - 0.65 * Math.max(0, xuoi)) + nhoeMay, ...(may?.nhoeToa && s0.hopX ? { hopX: Math.max(0, s0.hopX + 3.46 * may.nhoeToa * ((may.quanh ?? tam)[0] - gx - m.x - doChu(m.s, m.vai, m.co).rong / 2)) } : {}) } : s0;
+        const s1 = s0 && (nhoeMay > 0 || (xuoi > 0 && s0.nhoeY > 0)) ? { ...s0, nhoeY: Math.max(0, s0.nhoeY - 0.65 * Math.max(0, xuoi)) + nhoeMay, ...(may?.nhoeToa && s0.hopX ? { hopX: Math.max(0, s0.hopX + 3.46 * may.nhoeToa * ((may.quanh ?? tam)[0] - gx - m.x - doChu(m.s, m.vai, m.co).rong / 2)) } : {}) } : s0;
+        const [nx, ny] = nhoeKhoi(m);
+        const s = s1 && nx + ny > 0 ? { ...s1, nhoeX: Math.hypot(s1.nhoeX, nx), nhoeY: Math.hypot(s1.nhoeY, ny) } : s1;
         const duc = cuon.duc(m.hang);
         if (!s || duc <= 0 || (chop && m.chop && dangTat(k - giay[i], typeof m.chop === "object" ? m.chop : K.chop ?? [6, 8, 10], fps, m.chopDai))) return null;
         const g = kr === undefined ? -1 : k - giay[i] - kr;

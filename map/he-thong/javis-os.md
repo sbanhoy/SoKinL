@@ -1,6 +1,6 @@
 ---
 loai: he-thong
-cap_nhat: 2026-12-29
+cap_nhat: 2026-12-30
 nguon: ~/javis-os/compose.yml; settings.json (đọc 29/12); sokinl-ws/.agents/state/HANDOFF-team-javis.md
 chu_so_huu: anh-long
 ---
@@ -41,6 +41,7 @@ chu_so_huu: anh-long
 - Quy trình «Mentor giao, Nhân viên làm»: Mentor viết phiếu, Nhân viên làm, Mentor soát, trượt thì sửa một lần rồi dừng. Mỗi lượt gọi Claude Pro hai đến ba lần.
 - Quy trình để trạng thái **tắt** có chủ ý: anh tự bấm chạy vẫn được, còn Kanban, nhắc hẹn, vòng lặp, webhook bị từ chối. Bật lên là Claude Pro chạy được khi anh vắng (bước quy trình gọi thẳng Claude, plugin `claude-khong-chay-nen` không chặn đường này), nên phải hỏi anh trước.
 - Nguồn cho cộng sự (29/12, anh Long bảo mở, chỉ đọc, gắn thẳng nên không nhân đôi): `sources/NHAT-KY-XUONG.md` = `.agents/inbox/studio-ops.log`; `sources/du-an/` = `kits`, `skills`, `tools`, `sokinl-ai`, `assets` của `~/sokinl-ws`; `sources/sokinl/ban-do/` = bản lọc của `map/` (vẫn phải chạy `cap-nhat.sh`). Không gắn `.agents` (trừ nhật ký), `.secrets`, `work`, `out`. Đừng tin bản GitHub ghim trong Team: `docs/` ở đó từ tháng 11, đã làm kế hoạch tuần sai.
+- Chỗ Javis ghi được (30/12, anh Long duyệt): `bai-lam/` = `~/sokinl-ws/javis/`. Bài trong đó chưa duyệt; chat Claude soát rồi mới đưa vào mã chính. Bản trước: `~/javis-os/compose.yml.truoc-ghi`.
 - Che bằng quyền file: `sokinl-ai/.access-token`, `sokinl-ai/.studio`, `sokinl-ai/app/.studio`, `sokinl-ai/data/ephemeral.json`, `tools/data/dsh-home` phải giữ 600/700. Gỡ lại: `~/javis-backup-20261229-duan/`.
 - Team «SoKinL» do anh Long tự tạo 29/12: Mentor trưởng nhóm, Nhân viên thành viên, mức «Cần chủ duyệt». Việc đã giao chạy tiếp cả khi anh rời đi, nên có gọi Claude Pro. Không tự bật Auto, Mục tiêu phòng ban hay hẹn giờ giao việc cho Team khi anh chưa cho phép.
 - Cấm gửi tin, đăng bài, xoá là lời dặn trong hướng dẫn cộng sự, không phải khoá cứng: ở chat riêng và Quy trình, cộng sự có đủ quyền như chat, kể cả kết nối Zalo. Trong Team thì cổng duyệt chặn trước.

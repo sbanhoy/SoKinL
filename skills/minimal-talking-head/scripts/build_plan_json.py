@@ -32,10 +32,14 @@ LEAD_MS = 67
 ACCENT_WEIGHT = 800
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--job", default=os.path.abspath(os.path.join(HERE, "..", "..")))
-ap.add_argument("--fontdir", default=r"E:\AI\Claude\cau-mac\mth\fonts")
-ap.add_argument("--out", default=os.path.join(HERE, "plan.json"))
+# 30/12: mặc định theo MTH_JOB; font lấy trong skill; đầu ra vào job (trước đây ghi vào scripts/ của skill, font trỏ ổ E: của PC)
+ap.add_argument("--job", default=os.environ.get("MTH_JOB"))
+ap.add_argument("--fontdir", default=os.path.join(HERE, "..", "remotion", "public", "fonts"))
+ap.add_argument("--out", default=None)
 a = ap.parse_args()
+if not a.job:
+    sys.exit("LOI: thieu --job (hoac MTH_JOB)")
+a.out = a.out or os.path.join(a.job, "work", "p3", "plan.json")
 F.FONT_DIR = a.fontdir
 WORK = os.path.join(a.job, "work")
 
@@ -255,11 +259,11 @@ plan = {
                 (("1", "preprocessed_9x16.mp4"), ("1.1", "preprocessed_9x16_z110.mp4"), ("1.2", "preprocessed_9x16_z120.mp4"))},
     "scenes": scenes,
 }
-os.makedirs(os.path.dirname(a.out), exist_ok=True)
+os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
 with open(a.out, "w", encoding="utf-8") as fh:
     json.dump(plan, fh, ensure_ascii=False, indent=1)
 # bang soat: tung dong chu + khung vao
-with open(os.path.join(HERE, "plan_words.txt"), "w", encoding="utf-8") as fh:
+with open(os.path.join(os.path.dirname(os.path.abspath(a.out)), "plan_words.txt"), "w", encoding="utf-8") as fh:
     for s in scenes:
         fh.write("%s %s %d–%d (%d khung) punch=%s trans=%s%s\n" % (
             s["id"], s["code"], s["from"], s["from"] + s["dur"], s["dur"], s["punch"], s["transitionIn"],

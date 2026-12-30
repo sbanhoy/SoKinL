@@ -51,4 +51,22 @@ Màu chung của kit: nền tối có vignette mềm (hoặc sáng cho map), **m
 - **Anh Long chốt 18/12:** kit này là kit cứng, đóng khung, dùng cho **B-roll / FS**; 17 hiệu ứng dùng cho **A-roll**. Hai loại khác nhau. Luật sàn chống AI của `17 hieu ung B-roll.md` **không áp** lên kit này: giữ nguyên gu bylucus (overshoot, nhiều lớp, nhãn mono, nhấn cam, phát sáng).
 - Tỉ lệ A-roll theo công tắc kiểu video vẫn áp.
 - Opus dựng style mới (thẩm mỹ); DSH chỉ render, xuất lưới, nhân bản theo props.
-- Trạng thái 18/12: môi trường cài xong; đã dựng 04 Globe (render xem thử 105 khung xanh, anh chưa xem). 01, 02, 03, 05, 06, 07 chưa dựng.
+- **Trạng thái 30/12/2026: đủ 7/7 style có mã trong minimal** (bảng mục 7). Hình của 01, 03, 05, 06, 07 lấy từ bản chốt đợt premium50 ngày 22/12 (`work/2026-12-18-bylucus-kit/remotion/src/premium50/`), nối vào đây chỉ tách nội dung thành prop, không đổi thiết kế.
+
+## 7. Gọi style trong minimal
+
+| Style | Composition | Component (`S/remotion/src/bylucus/`) | Khung | Prop phải thay |
+|---|---|---|---|---|
+| 01 | `bylucus-drone-map` | `KitBylucus` → `DroneMapCanh` | 135 | `nhan`, `tieuDe`, `diem` (3 điểm, toạ độ thật; số km máy tự tính, là đường chim bay), `toaCao` chỉ bật khi điểm cuối có toà cao thật |
+| 02 | xem `ListingCard.tsx` | `ListingCard` | | theo `b-roll/listing-card.md` |
+| 03 | `bylucus-before-after` | `BeforeAfterCanh` | 150 | `aroll` (bắt buộc), `cauDan`, `chot`, `truoc.dong` (1–8 dòng), `sau` |
+| 04 | `bylucus-globe` | `Globe` | 105 | theo `b-roll/globe.md` |
+| 05 | `bylucus-teardown` | `TeardownCanh` | 135 | `tieuDe`, `phuDe`, `lop` (đúng 7). Hình vẽ là **điện thoại**; vật khác phải vẽ lại `NoiDung` |
+| 06 | `bylucus-blueprint` | `BlueprintCanh` | 120 | `clip` (cảnh thật, ghi `SOURCES.md`), `khoiTen`, `goc`, `nhanCanh` (toạ độ đo trên chính clip) |
+| 07 | `bylucus-drone-hud` | `DroneHudCanh` | 120 | `aroll` (bắt buộc), `mat` (hộp mặt đo trên chính A-roll), `vat` (tuỳ chọn) |
+
+- Prop chung: `aroll` (đường dẫn trong public của job), `tu` (khung bắt đầu của A-roll), `mauNhan` (`#RRGGBB`, lấy từ D1). Bỏ `aroll` ở 01, 05, 06 thì cảnh đứng tới hết, không mở sang người nói.
+- `mauNhan` đổi bảng màu dùng chung nên **một video chỉ dùng một giá trị**.
+- Nội dung mặc định (`*_MAU`) là nội dung mẫu: phải thay bằng lời và số trong video, không để lọt lên bản dựng.
+- Font Helvetica Neue chỉ có trên Mac; trên VPS rơi về Inter. Dựng trọn một video trên cùng một máy.
+- Soi nhanh: `JOB_DIR=<job> bash -c '. render/job_env.sh; cd $R; node khung.mjs bylucus-drone-map 20,60,95 props.json'`.

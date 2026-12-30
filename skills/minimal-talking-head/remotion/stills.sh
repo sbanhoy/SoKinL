@@ -2,7 +2,7 @@
 #   JOB_DIR=work/<ngay>-<viec> bash stills.sh   -> $JOB_DIR/remotion/out/*.png, log $JOB_DIR/remotion/logs/stills.log
 # Test5s can aroll.mp4 + person.webm trong $JOB_DIR/remotion/public/.
 set -u
-export PATH=/opt/homebrew/bin:$PATH
+[ -d /opt/homebrew/bin ] && export PATH=/opt/homebrew/bin:$PATH
 . "$(cd "$(dirname "$0")/.." && pwd)/render/job_env.sh" || exit $?
 cd "$R"
 {

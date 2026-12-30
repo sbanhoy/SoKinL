@@ -1,5 +1,22 @@
 # skill-pack — minimal talking-head (gom từ lượt 2, 30/11/2026)
 
+## Chạy trên VPS (30/12/2026, cách đang dùng)
+```bash
+S=~/sokinl-ws/skills/minimal-talking-head; J=~/kho-mac/work/<ngày>-<tên>      # cần J/raw/raw_clip.mp4
+bash $S/scripts/chay.sh $J nghe                 # chép lời, 2 lượt; ~10 phút mỗi lượt cho clip 94 giây, chạy nền
+# người/Opus: soát lời, viết work/p1/keep_<lượt>.json + nhip_<lượt>.json
+bash $S/scripts/chay.sh $J cat <lượt>           # dò lặng, mặt, cắt, dựng 9:16
+bash $S/scripts/chay.sh $J kiem-cat <lượt>        # trượt nhịp N1/N4/N6 thì: chay.sh $J chinh-nhip <lượt>
+# Opus: kế hoạch cảnh; anh chốt D1 (work/look.md) và D2; viết mã cảnh
+bash $S/render/dung.sh --job $J --comp <Id> --nhan v1 [--khung a-b] [--bare] [--manifest]
+bash $S/scripts/chay.sh $J tieng video/<hình đã khoá>.mp4 v1 <nhạc.mp3> <bảng cue .py> [giây bắt đầu nhạc]
+```
+- Mã cảnh riêng của job đặt ở `J/remotion/src/index.ts` thì `dung.sh` tự dùng; tệp có JSX phải là `.tsx`.
+- Bảng cue là riêng từng video (tệp `.py` gồm các dòng `add(...)`, mẫu `work/2026-12-30-minimal-chay-vps/work/p4/cues.py`); thiếu thì `chay.sh` dừng, không dùng nhầm bảng của lượt 2.
+- Soi nhanh khung tĩnh: `remotion/khung.mjs`. Ca thử bộ kiểm chữ: `python checks/test_check_mth_chu.py`.
+
+Phần dưới là ghi chép 30/11 (PC/Mac), giữ để tra ý nghĩa từng bước.
+
 > **Nơi đặt:** bản trong repo xưởng = Mac `$WS/skills/minimal-talking-head/{scripts,checks,render}`; bản chạy trên PC = `E:\AI\Claude\cau-mac\mth\skill-pack\` (cùng nội dung, chép 30/11). Script Python chạy bằng venv PC `.vfx-pc` **hoặc trên Mac từ 30/11: `source ~/mth-env/env.sh`** (Python 3.11 + gói ghim theo PC, whisper large-v3 + face_landmarker offline; `MTH_VFX=~/mth-env`; việc nặng chạy Mac, PC chỉ điều khiển). Mẫu chạy trọn trên Mac: `$WS/work/2026-11-30-dsh-talking-head-the/` (bài thử DSH).
 > **Thêm 30/11 (điều phối):** `scripts\build_plan_json.py` (P2 → `plan.json`, còn đường dẫn footage `luot2/…` dòng ~252 và mặc định `--job` theo vị trí file: video mới truyền `--job` + sửa khối footage) · `scripts\make_p2_table.py` (MẪU: đọc `rows_<lượt>.py` + `head_<lượt>.md` cạnh file — chép cả 2 file đó từ `luot2\work\p2\` rồi sửa cho video mới) · `checks\check-mth-chu.py` (preset chữ v2: nét/chữ x ≤ 0,13 · bề ngang · số khung nhoè ≥ 3; `--help`).
 

@@ -6,7 +6,7 @@
 
 ## P4 — Tiếng (D6)
 1. `p4a_voice.py` (giọng −14 LUFS; giữ hơi thở) → `p4_sfx.py` (SFX tự tổng hợp, có thân 200–4000 Hz) → `p4c_cues.py` (**bảng cue theo mã cảnh — sửa cho video mới**; mỗi sự kiện hình ≤ 1 SFX, 15–18 cú / 60 s) → `p4d_master.py --music <nhạc> --locked video/visual_render_1080p.vN.mp4 --out vM --rel 18`.
-2. Kiểm: `check-mth-p4.py --job J --master … --locked … --nhac 18 --sfx-nghe` · `check-mth-sync.py --job J --main <master> --manifest work/remotion/scene_manifest.json`. **Bẫy Y3 (30/11):** Y3 so CẢ khung master với nguồn; chữ burn-in + chuyển sắc đáy đậm (0,92) làm khung nào cũng khác (d ≈ 0,88) → trượt dù khớp. Đo lại trên dải trên ~42 % không chữ (bài thử DSH: 6/6 lệch ≤ 1 khung); Y1/Y2/Y4 mới là đồng bộ hình–tiếng thật. Bộ kiểm cần vá (so dải không chữ hoặc bản `.bare`).
+2. Kiểm: `check-mth-p4.py --job J --master … --locked … --nhac 18 --sfx-nghe` · `check-mth-sync.py --job J --main <master> --manifest work/remotion/scene_manifest.json`. **Bẫy Y3 (30/11):** Y3 so CẢ khung master với nguồn; chữ burn-in + chuyển sắc đáy đậm (0,92) làm khung nào cũng khác (d ≈ 0,88) → trượt dù khớp. Đo lại trên dải trên ~42 % không chữ (bài thử DSH: 6/6 lệch ≤ 1 khung); Y1/Y2/Y4 mới là đồng bộ hình–tiếng thật. **Đã vá 30/12:** có `--manifest` thì bộ kiểm tự tìm mảnh phần trên trong khung gốc.
 3. Bản xem nhanh 720p + bản chỉ giọng cho anh nghe. Em không nghe được: chỉ đưa số (LUFS, chênh, đỉnh). **Xong khi anh nghe và nói ổn.** Sửa sau khi đã duyệt tiếng: không đổi mốc thời gian.
 
 ## Tra nhanh

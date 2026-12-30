@@ -7,7 +7,9 @@ description: Dựng clip talking-head ngang (podcast hoặc anh tự quay, tiế
 
 Dựng talking-head dọc 9:16 kiểu minimal (chuẩn Arthur Brooks).
 
-Ký hiệu: `S` = Mac `$WS/skills/minimal-talking-head` · `J` = thư mục việc của video (PC `E:\AI\Claude\jobs\<ngày>-<tên>\<lượt>`).
+**Chạy trên VPS (xưởng chính từ 29/12):** `scripts/chay.sh` (nghe, cắt, kiểm, tiếng) và `render/dung.sh` (dựng hình); cách gọi ở đầu `S/scripts/README.md`.
+
+Ký hiệu: `S` = `$WS/skills/minimal-talking-head` (VPS `~/sokinl-ws`) · `J` = thư mục việc của video (PC `E:\AI\Claude\jobs\<ngày>-<tên>\<lượt>`).
 
 ## Skill con: chỉ mở file của bước đang làm
 
@@ -45,7 +47,7 @@ Tham khảo (mở khi cần): `S/tham-khao/ai-lam-buoc-nao.md` (model nào làm 
 4. **Asset chỉ lấy nguồn license rõ**; mỗi asset 1 dòng `J/SOURCES.md` (file · URL · license · tác giả · ngày). Content ID nhạc phải kiểm trước khi đăng.
 5. Logo/ảnh chụp thật của sản phẩm đang nói tới: được dùng (nguyên bản, ghi ngày chụp). **Không dựng giả giao diện app/ngân hàng thật.** Số trên hình phải là số anh nói (ghi "ví dụ minh hoạ" khi là ví dụ).
 6. Không chép nhận diện kênh nguồn (tên kênh, thẻ "Comment…", thẻ kết, logo).
-7. **Mac:** claim `skills/minimal-talking-head` trước khi ghi (`DSH_SESSION_ID` ≤ 24 ký tự, cùng mã cho claim + release); **một render mỗi lúc** (khoá `/tmp/mth-render.lock`); render có phiên bản `<tên>.vN.mp4`, giữ bản cũ.
+7. **Trước khi ghi:** claim `skills/minimal-talking-head` trước khi ghi (`DSH_SESSION_ID` ≤ 24 ký tự, cùng mã cho claim + release); **một render mỗi lúc** (khoá `/tmp/mth-render.lock`); render có phiên bản `<tên>.vN.mp4`, giữ bản cũ.
 8. **Không xoá file** (bản cũ giữ bằng hậu tố). Không tiêu credit trả phí khi chưa duyệt. Lỗi → dừng, ghi log, báo; không thử lại quá 2 lần.
 9. **Không sửa ngưỡng bộ kiểm để cho qua.** Bộ kiểm làm ngược ý anh thì sửa bộ kiểm có lý do + ca thử ngược, ghi vào status.
 10. **Chỉ báo "xong" khi có bằng chứng:** MP4 + kết quả bộ kiểm + lưới khung **đã được điều phối soi bằng mắt**. Chưa kiểm thì ghi "chưa nghiệm thu".

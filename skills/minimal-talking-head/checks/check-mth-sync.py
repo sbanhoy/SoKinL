@@ -131,7 +131,7 @@ def aroll_runs(fin, manifest, job=None):
     return out
 
 
-def run_checks(job, main=None, face=None, cutlog=None, raw=None, mouth=True, emit=print, manifest=None):
+def run_checks(job, main=None, face=None, cutlog=None, raw=None, mouth=True, emit=print, manifest=None, thu_lech=0):
     res = []
 
     def check(code, ok, what, meas=""):
@@ -197,6 +197,9 @@ def run_checks(job, main=None, face=None, cutlog=None, raw=None, mouth=True, emi
               len(rows), matched, tot, min(ds) if ds else 0, max(ds) if ds else 0, float(np.median(ds)) if ds else 0, len(bad),
               (" vd " + ", ".join("%.2f-%.2f s lech %+.2f" % (b[0] / 30, b[1] / 30, b[2]) for b in bad[:4])) if bad else ""))
     # ---- Y3
+    if thu_lech:
+        emit("INFO Y3 CA THU NGUOC: cong %+d khung vao src khai" % thu_lech)
+        src = [k + thu_lech for k in src]
     try:
         import av
         import cv2
@@ -212,18 +215,32 @@ def run_checks(job, main=None, face=None, cutlog=None, raw=None, mouth=True, emi
             got, want, i = {}, set(mids), 0
             for fr in c.decode(vs):
                 if i in want:
-                    got[i] = fr.to_ndarray(format="gray", width=108, height=192).astype(np.float32)
+                    got[i] = (fr.to_ndarray(format="gray", width=270, height=480)[20:200, 55:215] if manifest
+                              else fr.to_ndarray(format="gray", width=108, height=192).astype(np.float32))
                     if len(got) == len(want):
                         break
                 i += 1
 
         def nz(x):
             return (x - x.mean()) / (x.std() + 1e-6)
+
+        # 30/12: bản dựng/master có chữ, chuyển sắc đáy và cú máy dời khung vài px, nên so cả khung tại đúng ô cắt là trượt oan
+        # (bẫy ghi 30/11). Có --manifest: lấy mảnh phần trên (đầu người, không chữ) rồi TÌM nó trong khung gốc, thử cả cỡ 110/120 %.
+        # Không manifest (bản cắt trần) vẫn so cả khung như cũ. Ngưỡng PASS giữ nguyên. Ca thử ngược: --thu-lech-src 3 phải FAIL.
+        E = 0.25
+
+        def lech_manh(g, manh, sc):
+            v = -1.0
+            for z in (1.0, 1.1, 1.2):
+                q = cv2.resize(g, None, fx=E * sc * z, fy=E * sc * z, interpolation=cv2.INTER_AREA)
+                if q.shape[0] >= manh.shape[0] and q.shape[1] >= manh.shape[1]:
+                    v = max(v, float(cv2.matchTemplate(q, manh, cv2.TM_CCOEFF_NORMED).max()))
+            return -v
         for k in mids:
             f = frames[k]
             if k not in got or f.get("cx") is None:
                 continue
-            ref, best = nz(got[k]), []
+            ref, best = (got[k] if manifest else nz(got[k])), []
             t_mid = src[k] / sfps
             with av.open(raw) as c:
                 vs = c.streams.video[0]
@@ -239,6 +256,9 @@ def run_checks(job, main=None, face=None, cutlog=None, raw=None, mouth=True, emi
                     g = fr.to_ndarray(format="gray")
                     H0, W0 = g.shape
                     sc = float(f["scale"])
+                    if manifest:
+                        best.append((lech_manh(g, ref, sc), idx - src[k]))
+                        continue
                     cw, ch = 1080.0 / sc, 1920.0 / sc
                     x0 = int(round(f["cx"] - cw / 2))
                     y0 = int(round(f.get("top") or 0))
@@ -333,7 +353,8 @@ if __name__ == "__main__":
     ap.add_argument("--raw")
     ap.add_argument("--no-mouth", action="store_true")
     ap.add_argument("--manifest", default=None, help="scene_manifest.json cua ban dung: Y3 chi lay mau o canh A-roll (26/11)")
+    ap.add_argument("--thu-lech-src", type=int, default=0, help="ca thu nguoc cho Y3: lech co y N khung, phai FAIL")
     a = ap.parse_args()
-    r, _ = run_checks(a.job, a.main, a.face, a.cutlog, a.raw, not a.no_mouth, manifest=a.manifest)
+    r, _ = run_checks(a.job, a.main, a.face, a.cutlog, a.raw, not a.no_mouth, manifest=a.manifest, thu_lech=a.thu_lech_src)
     print("TỔNG %d/%d" % (sum(r), len(r)))
     sys.exit(0 if r and all(r) else 1)

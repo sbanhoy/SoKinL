@@ -16,14 +16,19 @@ if (!compId) {
   process.exit(2);
 }
 const inputProps = {guManifest: true};
+// 30/12: trên VPS dùng chrome-headless-shell + swiftshader do render/dung.sh đưa vào; Mac để mặc định.
+const may = {
+  ...(process.env.MTH_CHROME ? {browserExecutable: process.env.MTH_CHROME} : {}),
+  ...(process.env.MTH_GL ? {chromiumOptions: {gl: process.env.MTH_GL}} : {}),
+};
 const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts'), publicDir});
-const composition = await selectComposition({serveUrl, id: compId, inputProps});
+const composition = await selectComposition({serveUrl, id: compId, inputProps, ...may});
 const scenes = new Map();
 const texts = new Map();
 const graphics = new Map(); // thêm 17/11 (P3): GU_MANIFEST_GRAPHIC → graphics[]
 const warnings = [];
 await renderStill({
-  composition, serveUrl, inputProps, frame: 0, timeoutInMilliseconds: 180000, // 17/11: cả video ~31 cảnh dựng cùng lúc
+  composition, serveUrl, inputProps, ...may, frame: 0, timeoutInMilliseconds: 180000, // 17/11: cả video ~31 cảnh dựng cùng lúc
 
   output: (fs.mkdirSync(path.join(OUT, 'gu'), {recursive: true}), path.join(OUT, 'gu', '_manifest_probe.png')),
   onBrowserLog: (log) => {

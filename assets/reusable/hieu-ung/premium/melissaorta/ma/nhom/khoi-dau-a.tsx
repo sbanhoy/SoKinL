@@ -5,10 +5,7 @@
 //     you/buy/these 117-118 (1,0), one of 74 (~0,63); chân dòng cách 66/74/73 px (~0,56-0,63 cỡ đậm), đuôi y chui khe 27-30 px;
 //     trắng #FFFFFF, bóng cứng (4,4) nhoè 3 đậm 0,6; vào từ dưới ~150 px nhoè dọc ~130→25→0, cả khối cùng lúc, lò xo vọt -17 px
 //     (bảng 150,63,22,2,-6,-17,-13,-7,2,4,1,0), tới nơi 3 khung, yên ~12 khung, mờ 0,3→1; ra cắt phụt 1 khung.
-//   scene-pinned-weight-drop (045): 3 dòng Social mảnh 200 (~130) / hangout đậm 800 (~189) / spot đậm nghiêng 800 (~117),
-//     tỉ lệ mảnh/đậm ~0,72; chân cách 123 và 85 px, lệch trái 48 / 0 / 441 px; trắng #FFFFFF, bóng (4,6) nhoè 4 đậm 0,35;
-//     vào từ trên: rơi 100/316/200 px trong 11 khung (~370 ms), nhoè dọc 100→0, mờ 0,15→1 (~10 khung), Social trễ 67 ms;
-//     ra rơi sau đầu mờ dần 270 ms (8 khung), hangout/spot trước, Social chậm hơn ~3 khung.
+//   scene-pinned-weight-drop (045): số đo 30/12 ở mục 2 và thẻ kieu/scene-pinned-weight-drop.md
 //   thin-heavy-letter-pop-swing (116): 3 dòng Why do / they gas / me up?; cỡ Why 122, do 84, they 88, gas 120, me 86, up? 118
 //     (từ mảnh 0,72-0,80 từ đậm); bước hàng 74 và ~54-98 px, lệch trái 0/60/30 px; trắng #FFFFFF + vàng chanh #F5F21C;
 //     bóng (3,5) nhoè 6 đậm 0,3; vào theo ký tự: phóng 0,2→1, xoay 30-60°→0 trong 3-5 khung, trễ 33-100 ms, "they" giãn chữ
@@ -44,9 +41,10 @@ const KDA_MONT7N = themVai("kdaMont7N", { ho: "MoMontserrat", net: 700, nghieng:
 const KDA_MONT4N = themVai("kdaMont4N", { ho: "MoMontserrat", net: 400, nghieng: true, gian: -0.083 });
 const KDA_GROT8 = themVai("kdaGrot8", { ho: "MoInterTight", net: 800, gian: -0.045 });
 const KDA_GROT8N = themVai("kdaGrot8N", { ho: "MoInterTight", net: 800, nghieng: true, gian: -0.045 });
-const KDA_GROT2 = themVai("kdaGrot2", { ho: "MoInterTight", net: 200, gian: -0.075 });
-const KDA_GROT9 = themVai("kdaGrot9", { ho: "MoInterTight", net: 900, gian: -0.045 });
-const KDA_GROT9N = themVai("kdaGrot9N", { ho: "MoInterTight", net: 900, nghieng: true, gian: -0.045 });
+// 045 đo lại 30/12: mọi chữ trùng Inter Tight 170 kéo rộng / 750 / 670 nghiêng, trừ chữ t có móc
+const KDA_MOC2 = themVai("kdaMoc2", { ho: "MoKhoiMoc", net: 170, gian: -0.1036, ep: 1.131 });
+const KDA_MOC7 = themVai("kdaMoc7", { ho: "MoKhoiMoc", net: 750, gian: -0.0315, ep: 0.987 });
+const KDA_MOC7N = themVai("kdaMoc7N", { ho: "MoKhoiMoc", net: 670, nghieng: true, gian: -0.0315, ep: 1.014 });
 const KDA_SERIF4 = themVai("kdaSerif4", { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.06 });
 
 type MiengKda = Mieng & { kdaTre?: number };
@@ -97,18 +95,22 @@ const brickBlock: KieuMo = {
 };
 
 // ───────── 2. scene-pinned-weight-drop (045 «Social / hangout / spot») ─────────
-const ROI_BANG_045 = [1, 0.65, 0.42, 0.27, 0.18, 0.115, 0.075, 0.045, 0.025, 0.01, 0] as const;
+// Bám từng khung clip gốc 30/12 (30 hình/giây): ba dòng vào cùng lúc, chung một đường, dòng to đi trọn quãng, hai dòng nhỏ 0,66.
+const ROI_VAO_045 = [318, 240, 186, 145, 115, 91, 71.6, 55.2, 42.5, 32, 23.9, 17.2, 11.8, 7.9, 4.5, 1.8, 0.8, 0] as const;
+const RO_VAO_045 = [0.27, 0.43, 0.53, 0.63, 0.69, 0.74, 0.78, 0.81, 0.86, 0.89, 0.92, 0.945, 0.97, 0.98, 0.99, 1] as const;
+const ROI_RA_045 = [0, 3.4, 7.6, 13, 21.8, 31.8, 45, 61.6, 80.6, 106, 137.5, 176, 220, 277, 342, 415] as const;
+const RO_RA_045 = [1, 0.985, 0.965, 0.95, 0.92, 0.89, 0.85, 0.8, 0.73, 0.68, 0.65, 0.61, 0.55, 0.47, 0.33, 0] as const;
+/** nhoè dọc (sigma) trên mỗi px đi được trong một khung 30 hình/giây */
+const NHOE_045 = 0.19;
 const vaoRoi045 = (D: number): Vao => ({
   D: 0, r: 0.5, mo: 1, huong: "len", nhoe: 0,
-  tuDo: (k) => {
-    const con = D * tra(ROI_BANG_045, k);
-    return { y: -con, nhoeY: Math.min(40, con * 0.1), duc: sat(0.15 + 0.85 * Math.min(1, k / 10)) };
-  },
+  tuDo: (k) => ({ y: -D * tra(ROI_VAO_045, k), nhoeY: NHOE_045 * D * (tra(ROI_VAO_045, Math.max(0, k - 0.5)) - tra(ROI_VAO_045, Math.max(0, k - 0.5) + 1)), duc: tra(RO_VAO_045, k) }),
 });
-const raRoi045: RaRieng = (g, hang) => {
-  // đo lại 27/12: nhạt dần và tụt chậm 7 khung, rồi rơi nhanh 3 khung; dòng mảnh tan trước
-  if (g >= 11) return null;
-  return { y: tra([0, 3, 7, 12, 18, 26, 36, 50, 95, 180, 300], g), nhoeY: tra([0, 0, 0, 0, 0, 0, 1, 4, 12, 20, 26], g), duc: tra([1, 0.93, 0.86, 0.78, 0.69, 0.59, 0.48, 0.37, 0.28, 0.18, 0.07], g) * (hang === 0 ? Math.max(0, 1 - g / 9) : 1) };
+/** Rơi tiếp xuống sau đầu: rất chậm rồi nhanh dần, nhạt dần, mất hẳn ở khung 15. */
+const raRoi045: RaRieng = (g, _hang, rieng) => {
+  if (g >= 15) return null;
+  const D = rieng?.D ?? 1;
+  return { y: D * tra(ROI_RA_045, g), nhoeY: NHOE_045 * D * (tra(ROI_RA_045, g + 0.5) - tra(ROI_RA_045, Math.max(0, g - 0.5))), duc: tra(RO_RA_045, g) };
 };
 const scenePinned: KieuMo = {
   nguon: "045 «Social / hangout / spot»",
@@ -118,23 +120,22 @@ const scenePinned: KieuMo = {
       const s = d.map((c) => c.s).join(" ").trim();
       const manh = n >= 2 && i === 0;
       const italic = n >= 3 && i === n - 1;
-      const vai: TenVai = manh ? KDA_GROT2 : italic ? KDA_GROT9N : KDA_GROT9;
-      const co = manh ? 131 : italic ? 117 : 189;
-      const D = manh ? 100 : italic ? 200 : 316;
-      const nn = chu(s, vai, co, vaoRoi045(D), { lop: i });
-      return { n: nn, co, manh, italic };
+      const vai: TenVai = manh ? KDA_MOC2 : italic ? KDA_MOC7N : KDA_MOC7;
+      const co = manh ? 124.3 : italic ? 121.7 : 183.2;
+      const D = manh || italic ? 0.66 : 1;
+      return { n: chu(s, vai, co, vaoRoi045(D), { lop: i, ra: { tre: 0, D, het: 15, mu: 1 } }), co, manh, italic };
     });
     const rongChinh = Math.max(1, ...hang.filter((h) => !h.manh && !h.italic).map((h) => beNgangNhom(h.n)));
     return doc(hang.map((h, i): HangXep => ({
       n: h.n,
       khe: 3,
       de: Math.max(8, 0.08 * h.co),
-      buoc: (h.italic ? 0.72 : 0.65) * h.co,
-      lui: h.manh ? 48 : h.italic ? 0.646 * rongChinh : 0,
+      buoc: (h.italic ? 0.672 : 0.693) * h.co,
+      lui: h.manh ? 47.5 : h.italic ? 0.644 * rongChinh : 0,
     })), true);
   },
-  nhip: (_i, m) => (m.hang === 0 ? 2 : 0),
-  ra: raRoi045, raLech: () => 0, bong: [4, 6, 4, 0.35],
+  nhip: () => 0,
+  ra: raRoi045, raLech: () => 0, bong: [7.5, 6.5, 3.8, 0.36],
 };
 
 // ───────── 3. thin-heavy-letter-pop-swing (116 «Why do / they gas / me up?») ─────────

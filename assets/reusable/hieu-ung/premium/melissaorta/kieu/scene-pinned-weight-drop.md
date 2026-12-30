@@ -2,13 +2,27 @@
 
 Ba dáng của một họ grotesk (mảnh, đậm, đậm nghiêng) khoá chéo, rơi từ trời xuống rồi co theo máy lùi.
 
-**Họ:** Khối chữ sau đầu · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
+**Họ:** Khối chữ sau đầu · **Điểm:** 4/5 · **Đã dựng nhại:** mốc 045 đo lại từng khung, anh Long duyệt 30/12/2026
 
 ## Tiếng
 
 **B Gió sáng êm + E Đập trầm điện ảnh (Soft Whoosh + Cinematic Impact)** · kêu: gió lúc rơi; đập trầm khi từ to chạm · vì sao: rơi từ trời theo máy lùi. Mốc máy: `B@nhanh:1 E@cham+2:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
 
-## Công thức (đọc mắt, chưa dựng thử)
+## Số đo từng khung (mốc 045, đo lại 30/12/2026, bản anh Long duyệt)
+
+Gốc: «Social / hangout / spot», clip gốc 29,97 hình/giây. Khác với các mục dưới thì lấy số ở đây.
+
+- **Font:** Khối Móc (`MoKhoiMoc`, làm từ Inter Tight, chữ t cụt tay trái và chân có móc), cỡ 124,3 mảnh 170 / 183,2 đậm 750 / 121,7 nghiêng 670.
+- **Xếp:** bước chân 127 rồi 82 px; dòng mảnh thụt 47,5 px, dòng nghiêng thụt 0,644 bề ngang dòng chính. Trắng, bóng 7,5, 6,5, nhoè 3,8, đậm 0,36.
+- **Vào:** ba dòng cùng lúc từ trên rơi xuống, dòng to đi 318 px, hai dòng nhỏ 0,66 quãng đó; hãm dần, yên sau 17 khung (30 hình/giây). Bảng `ROI_VAO_045`. Dòng mảnh KHÔNG trễ 67 ms như ghi ở dưới.
+- **Nhoè:** dọc, sigma 0,19 px mỗi px đi trong một khung.
+- **Ra:** rơi tiếp sau đầu, chậm rồi nhanh dần, mất ở khung 15 (`ROI_RA_045`).
+- **Máy lùi trong gốc:** chữ co 1,012 xuống 0,616 quanh tâm khung trong 9 khung, đứng theo màn hình, không trôi theo mây. Việc co này nằm ở cảnh so, `ChuMo` không tự làm.
+- **Câu Việt đã duyệt:** «Sân chơi / ngoài trời / mới». Dòng cuối dài («rất hot») thì đầu người che mất chữ đầu; chọn từ ngắn.
+- **Lệch còn lại:** khoảng 2 px trở xuống khi chữ đã chậm; lúc mới vào dòng nghiêng tới 5 px. Dòng mảnh vài khung và lúc tan chỉ so bằng mắt.
+- **Trong video thật:** cả câu vào một phát như gốc; khai ở `chu/dung/mot-phat.json`.
+
+## Công thức cũ (đọc mắt)
 
 Cao chữ hoa 95, cao chữ x 100, cao chữ x 62 px; bước chân 123 và 85 px; lệch trái 48 và 441 px. Rơi 100/316/200 px trong 11 khung, nhoè dọc 100 về 0. Khi máy lùi, scale chữ 1; 0,71; 0,63 cùng nền. Bóng (4,6,4,0.35). Ra: rơi sau đầu 8 khung.
 
@@ -22,7 +36,7 @@ Cảnh ngoài trời có máy lùi hoặc zoom.
 
 Gợi ý đọc mắt; bước dòng và giãn chữ theo mục 11 của `../QUY-TAC-CHU.md`.
 
-Dùng Inter Tight 200/900/900 nghiêng, đủ dấu; hạ dòng giữa 25 px nếu có dấu mũ.
+Font Khối Móc đủ dấu Việt.
 
 ## Số đo từng mốc
 

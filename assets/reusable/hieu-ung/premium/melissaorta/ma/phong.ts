@@ -17,6 +17,7 @@ const TEP: Array<[string, string, FontFaceDescriptors]> = [
   ["MoStix", "STIXTwoText-VF.ttf", { weight: "400 700" }], ["MoJakartaXien", "JakartaXienVN-600.ttf", { weight: "600", style: "italic" }], // 040
   ["MoInterKhia", "InterKhiaVN-600.ttf", { weight: "600" }], // 025
   ["MoLexendGia", "LexendGiaVN-600.ttf", { weight: "600" }], // 052: thân Lexend Exa, số Manrope (assets/reusable/fonts/lexend-gia)
+  ["MoKhoiMoc", "KhoiMocVN-170.ttf", { weight: "170" }], ["MoKhoiMoc", "KhoiMocVN-750.ttf", { weight: "750" }], ["MoKhoiMoc", "KhoiMocVN-Italic-670.ttf", { weight: "670", style: "italic" }], // 045: Inter Tight, chữ t vẽ theo khung gốc: cụt tay trái, chân vòng thành móc (assets/reusable/fonts/khoi-moc)
   ["MoKhoiTho", "KhoiThoVN-900.ttf", { weight: "900" }], // 006: thân Outfit, N Be Vietnam Pro, c Gabarito, g t vẽ theo khung gốc (assets/reusable/fonts/khoi-tho)
   ["MoNem", "NemSerifVN-900.ttf", { weight: "900", style: "italic" }], // 088: Source Serif 4 Black Italic, chữ S vót nhọn chân nêm theo gốc (assets/reusable/fonts/nem-serif)
   ["MoSoNguc", "SoNguc-900.ttf", { weight: "900" }], // 011: chỉ có chữ số, vẽ theo khung gốc (assets/reusable/fonts/so-nguc-melissa)

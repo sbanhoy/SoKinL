@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Lượt 2: chép lời tiếng Việt (faster-whisper large-v3, CPU int8), mốc từ theo giờ của file wav (= giờ tiếng container − start_time).
 Vào: luot2/raw/raw_clip.mp4. Ra: work/.tmp/audio16k.wav, work/asr_raw_large-v3.json (đoạn + từ), work/transcript_ms.json (từ, ms)."""
-import json, subprocess, sys, time
+import json, os, subprocess, sys, time
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -19,7 +19,7 @@ def main():
     from faster_whisper import WhisperModel
     t = time.time()
     m = WhisperModel("large-v3", device="cpu", compute_type="int8")
-    segs, info = m.transcribe(str(wav), language="vi", beam_size=5, word_timestamps=True, vad_filter=False,
+    segs, info = m.transcribe(str(wav), language=os.environ.get("MTH_LANG", "vi"), beam_size=5, word_timestamps=True, vad_filter=False,
                               condition_on_previous_text=False)
     out, words = [], []
     for s in segs:

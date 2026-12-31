@@ -148,7 +148,7 @@ def main():
     out = {"master": str(mp4.relative_to(c.L)), "locked": str(lock.relative_to(c.L)), "khung": nf, "nhac": mus, "bat_dau_nhac_s": st, "ha_nhac_dB": a.nhac, "ha_sfx_dB": a.sfx,
            "duck": rep, "master_LUFS": eb["I"], "master_TP": eb["TP"], "tran_limiter": ceil, "kbps_xin": "%dk %s" % (br, " ".join(opt)), "sai_so_ma_hoa_dB": round(float(10 * np.log10(((c.fit(d, N) - x) ** 2).mean() / (x ** 2).mean())), 1), "kbps_that": round(kb), "limiter_max_dB": round(gr, 2),
            "limiter_tac_dong_%": round(100 * float((np.abs(x - (v + m + s)).max(1) > 1e-4).mean()), 2),
-           "start_time": starts(mp4), "tre_tieng_master_vs_voice_mau": [lag(v, d, t) for t in (3, 15, 30, 45, 57)], "tieng_giai_ma_mau": len(d),
+           "start_time": starts(mp4), "tre_tieng_master_vs_voice_mau": [lag(v, d, min(t, c.decode(c.PRE).shape[0] / c.SR - 1.8)) for t in (3, 15, 30, 45, 57)], "tieng_giai_ma_mau": len(d),
            "cta_nhac_LUFS": [round(float(mm[int(round((cta + t) * 10)) - 1]), 1) for t in (0.4, 0.8, 1.2, 1.6, 2.0, 2.4)],
            "sfx_dinh": rows, "sfx_hon_giong_o_cua_so_loi": int((sm[sp] > vm[sp] - 6).sum())}
     c.jd(out, c.P4 / ("master_%s.json" % a.out))

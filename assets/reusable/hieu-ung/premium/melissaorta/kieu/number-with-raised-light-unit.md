@@ -2,15 +2,22 @@
 
 Số đậm, đơn vị nghiêng mảnh nhô cao ở góc phải, một từ giữa đổi màu theo nền.
 
-**Họ:** Khoá hai, ba dòng · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
+**Họ:** Khoá hai, ba dòng · **Điểm:** 4/5 · **Đã dựng nhại:** rồi, đo từng khung (gốc 056)
 
 ## Tiếng
 
 **A Gió sáng, bật gấp + G Tia điện nhỏ (Bright Whoosh + Electric Zap)** · kêu: gió khi con số vào; tia điện theo chớp · vì sao: con số chốt. Mốc máy: `A@nhanh:1 G@chop3:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
 
-## Công thức (đọc mắt, chưa dựng thử)
+## Công thức (đo từng khung 31/12/2026, gốc 056; anh Long duyệt 31/12)
 
-Ba dòng Poppins 800 cao chữ hoa 70 px, bước dòng 75-85 px; đơn vị Poppins Italic 250 cỡ 0,65, nâng 57 px. Từ giữa: trắng difference cộng lớp trắng ~0,35, nháy 3 lần. Từng từ từ dưới 65-120 px trong 10 khung, bắt đầu lần lượt ở +100, +133, +233, +300 ms. Neo vào cảnh flycam, ra theo quất máy 3 khung.
+Câu mẫu: `và|*hơn*|1500 m²`. Khung tính theo 30 hình/giây, px theo khung 1080 ngang ở cỡ gốc.
+
+- **Chữ:** Poppins 800. Dòng đầu cỡ 97,6 giãn -0,09; từ giữa cỡ 103,75; số cỡ 95,1 giãn -0,054. Đơn vị Poppins Light Italic 300 cỡ 82, treo cao 56,7 px, dính góc phải số. Font OFL, đủ dấu Việt.
+- **Màu:** trắng, không bóng. Từ giữa đảo màu nền trước, rồi lớp xám sáng `#e7e7e7` phủ lên tới 0,48. Nền sáng: giữ chữ trắng, đơn vị đậm nét hơn, thêm bóng nhẹ.
+- **Vào:** một phát, không chờ lời. Mọi từ trồi chung một đường từ dưới (189 px về 0 trong khoảng 22 khung), giờ vào 0, 1, 4, 5,25. Từ giữa tắt ba lần ở khung 4,5; 6,5; 8,5. Cả khối ngả 7 độ rồi lắc tắt dần.
+- **Ra:** bị quất chéo lên trái, cắt ở khung 3.
+- **Khác gốc:** từ giữa toàn nét thẳng giãn -0,07 (gốc -0,113), giữ số gốc thì «hơn» dính thành khối.
+- **Mã:** `so-don-vi.ts`, nạp ở `nhom/khoa-dong-a.tsx`.
 
 ## Khi nào dùng
 
@@ -22,7 +29,10 @@ Thông số nhà: 1500 sqft, 140 m².
 
 Gợi ý đọc mắt; bước dòng và giãn chữ theo mục 11 của `../QUY-TAC-CHU.md`.
 
-m² rất hợp chỗ đơn vị; bước dòng lên 95 px khi có dấu.
+- Dòng cuối tách ở số: sau số là đơn vị («69 | triệu/m²», «4 | phòng ngủ»). Không có số thì từ cuối làm đơn vị.
+- Dòng trên có dấu nặng hoặc đuôi g, y, dòng dưới có dấu thì mã tự nới khe («thật» trên «gần»).
+- Từ dài hơn ba chữ ở dòng đầu tự giãn -0,06 cho khỏi dính nét.
+- Đơn vị dài có dấu dưới một từ có đuôi g («rộng» trên «7 mét ngang») còn chạm nhẹ: nên viết «7 m».
 
 ## Số đo từng mốc
 

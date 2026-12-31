@@ -4,7 +4,7 @@ import { cancelRender, continueRender, delayRender, staticFile } from "remotion"
 import type { Cot } from "./khoa";
 
 const TEP: Array<[string, string, FontFaceDescriptors]> = [
-  ["MoPoppins", "PoppinsVN-ExtraLight.ttf", { weight: "200" }], ["MoPoppins", "PoppinsVN-Light.ttf", { weight: "300" }],
+  ["MoPoppins", "PoppinsVN-ExtraLight.ttf", { weight: "200" }], ["MoPoppins", "PoppinsVN-Light.ttf", { weight: "300" }], ["MoPoppins", "PoppinsVN-LightItalic.ttf", { weight: "300", style: "italic" }],
   ["MoPoppins", "PoppinsVN-Bold.ttf", { weight: "700" }], ["MoPoppins", "PoppinsVN-ExtraBold.ttf", { weight: "800" }],
   ["MoPoppins", "PoppinsVN-Medium.ttf", { weight: "500" }], ["MoPoppins", "PoppinsVN-SemiBold.ttf", { weight: "600" }],
   ["MoMontserrat", "Montserrat-VF.ttf", { weight: "100 900" }], ["MoMontserrat", "Montserrat-Italic-VF.ttf", { weight: "100 900", style: "italic" }], ["MoPoltawski", "PoltawskiNowy-Italic-VF.ttf", { weight: "400 700", style: "italic" }],

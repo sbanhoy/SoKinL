@@ -2,15 +2,15 @@
 // Số đo: assets/reusable/hieu-ung/premium/melissaorta/kieu/<tên>.md; ảnh gốc: work/2026-12-24-chu-melissaorta/day/<mốc>/{vao,giua,net,ra}.jpg.
 // Gọi qua ChuMo: loose-to-tight-type-mix, number-with-raised-light-unit, light-lead-in-then-bold-lockup.
 // Component: DoiFont (in-place-font-swap: ba cụm thay nhau tại cùng chỗ).
-// Đảo màu nền: «Over» trong number-with-raised-light-unit dùng difference; không bọc thẻ cha có transform/opacity/filter.
 import React from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import { type HopChu, VeLop } from "../ChuMo";
 import { type RaRieng, type TrangThai, type Vao, VAO } from "../dong";
-import { type Bong, type HangXep, type Mieng, type Nhom, beNgangNhom, chu, doc, doi, gop, ngang } from "../xep";
+import { type Bong, type HangXep, type Mieng, type Nhom, beNgangNhom, chu, doc, ngang } from "../xep";
 import { type Cum, beNgang, tuTrong } from "../khoa";
 import { type KieuMo, themKieu } from "../kieu";
 import { khepDan } from "../khep-dan";
+import { soDonVi } from "../so-don-vi";
 import { type TenVai, VAI, type Vai, doChu, useFontSan } from "../phong";
 
 /* ---------- vai chữ thêm (phong.ts chưa có; tên kda để không đụng nhóm khác) ---------- */
@@ -24,8 +24,6 @@ const VAI_THEM = {
   kdaGrot8: { ho: "MoInterTight", net: 800, gian: -0.05 },
   kdaGrot8N: { ho: "MoInterTight", net: 800, nghieng: true, gian: -0.055 },
   kdaSerif4N: { ho: "MoNotoSerif", net: 420, nghieng: true, gian: -0.09 },
-  kdaPop2N: { ho: "MoPoppins", net: 200, nghieng: true, gian: -0.015 },
-  kdaPop2NXa: { ho: "MoPoppins", net: 200, nghieng: true, gian: -0.015, ep: 1.05 },
 } as const satisfies Record<string, Vai>;
 Object.assign(VAI, VAI_THEM);
 const v = (t: keyof typeof VAI_THEM) => t as unknown as TenVai;
@@ -43,118 +41,7 @@ const treOf = (m: Mieng) => (m as MiengTre).tre ?? 0;
 
 // ───────── 1. loose-to-tight-type-mix: đo lại 30/12, mã ở ../khep-dan.ts ─────────
 
-// ───────── 2. number-with-raised-light-unit (056 «and / Over / 1500 sqft») ─────────
-// Đo trước khi viết (ảnh gốc 056 net/ra): 3 dòng Poppins 800 cỡ ~100; khe chân 75/85 px, chữ hoa ~70 px;
-// đơn vị nghiêng mảnh cỡ 0,65 nâng 57 px, chồng góc trên phải số cuối; trắng + bóng 3/4/8/0,35;
-// từ giữa đảo màu nền (difference) + phủ trắng 40%, nháy tắt khung 5/7/9; vào từ dưới D 65/80/120, 9-12 khung;
-// quất chéo lên trái khỏi hộp 3 khung, nhoè ~100 px; khối nghiêng ~8° về 2° theo máy.
-// Ba dòng Poppins 800; từ giữa đảo màu nền (difference) + phủ trắng 40%, nháy tắt 3 lần; đơn vị nghiêng mảnh nhô cao bên phải số.
-const CON_SO = [118, 91, 58, 38, 27, 21, 17, 10, 0];
-const conTheo = (D: number) => (k: number) => (D * tra(CON_SO, k)) / CON_SO[0];
-const NHOE_SO = [27, 14, 5, 0];
-const nhapSo = (D: number): Vao => ({
-  ...VAO.hien,
-  tuDo: (k) => ({
-    y: conTheo(D)(k),
-    duc: tra([0.3, 0.6, 0.85, 1], k),
-    nhoeX: 0,
-    nhoeY: tra(NHOE_SO, k),
-  }),
-});
-const VAO_DONVI: Vao = {
-  ...VAO.hien,
-  tuDo: (k) => ({
-    x: tra([36, 25, 16, 9, 4, 0], k),
-    nhoeX: tra([27, 16, 7, 0], k),
-    y: 0,
-    duc: tra([0.3, 0.65, 0.9, 1], k),
-  }),
-};
-const VAO_PHU: Vao = {
-  ...VAO.hien,
-  tuDo: (k) => ({
-    y: conTheo(144)(k),
-    duc: 0.4 * tra([0.3, 0.6, 0.85, 1], k),
-    nhoeX: 0,
-    nhoeY: tra(NHOE_SO, k),
-  }),
-};
-type TuSo = { s: string; khoa: boolean };
-const dungSo: KieuMo["dung"] = (cau) => {
-  const dongTu: TuSo[][] = cau.map((d) => d.flatMap((c) => tuTrong(c.s).map((s) => ({ s, khoa: c.loai === "khoa" }))));
-  const iCuoi = cau.length - 1;
-  const coDonVi = dongTu[iCuoi].length >= 2;
-  const tong = dongTu.reduce((t, ws) => t + ws.length, 0);
-  const unitIdx = coDonVi ? tong - 1 : -1;
-  const phang = dongTu.flat();
-  let iGlass = phang.findIndex((w, i) => w.khoa && i !== unitIdx);
-  if (iGlass < 0) {
-    const liGiua = Math.floor((cau.length - 1) / 2);
-    iGlass = dongTu.slice(0, liGiua).reduce((t, ws) => t + ws.length, 0);
-  }
-  const treTu = (i: number) => [3, 4, 7, 9][i] ?? 9 + (i - 3) * 2;
-  const CO = 180;
-  const lines: Nhom[] = [];
-  let wi = 0;
-  for (let li = 0; li < dongTu.length; li++) {
-    const ws = dongTu[li];
-    const D = li === 0 ? 117 : li === iCuoi ? 216 : 144;
-    const vao = nhapSo(D);
-    const pieces: Nhom[] = [];
-    for (const w of ws) {
-      const idx = wi++;
-      if (idx === unitIdx) {
-        // «m²»: số mũ là mảnh riêng kéo sát chữ, để đơn vị liền một khối như «sqft»
-        const [, than, mu] = /^(.*?)([²³]*)$/.exec(w.s) as RegExpExecArray;
-        const manh = (s: string, them: Partial<Mieng>) => chu(s, v("kdaPop2NXa"), 0.82 * CO, VAO_DONVI, { tre: treTu(idx), lop: 1, ...them } as Partial<Mieng>);
-        pieces.push(than && mu ? ngang([manh(than, { soTu: 1 }), manh(mu, { soTu: 0, theoTruoc: true })], 0.02 * CO) : manh(w.s, { soTu: 1 }));
-      } else if (idx === iGlass) {
-        const a = chu(w.s, "popDam", CO, vao, { ton: { dao: "#ffffff" }, dam: 0.6, soTu: 1, tre: treTu(idx), chop: true, bong: null, lop: 3 } as Partial<Mieng>);
-        const b = chu(w.s, "popDam", CO, VAO_PHU, { ton: "trang", soTu: 0, tre: treTu(idx), chop: true, bong: null, lop: 4 } as Partial<Mieng>);
-        pieces.push(gop([a, b]));
-      } else {
-        pieces.push(chu(w.s, "popDam", CO, vao, { soTu: 1, tre: treTu(idx), lop: 2 } as Partial<Mieng>));
-      }
-    }
-    let line: Nhom;
-    if (li === iCuoi && coDonVi) {
-      const unitN = pieces.pop() as Nhom;
-      const num = ngang(pieces, 0.16 * CO);
-      line = gop([num, doi(unitN, beNgangNhom(num) + 0.03 * CO, -0.58 * CO)]);
-    } else {
-      line = ngang(pieces, 0.16 * CO);
-    }
-    lines.push(line);
-  }
-  const lui3 = [41, 0, 18];
-  return doc(lines.map((x, i): HangXep => {
-    const l = lui3[i % 3];
-    return {
-      n: x, lui: l, khe: 9, de: 0,
-      buoc: i === 1 ? 135 : i >= 2 ? 153 : undefined,
-      nguong: 171,
-      cacLui: [0, -27, 27, -54, 54, -81, 81].map((dx) => l + dx),
-    };
-  }));
-};
-/** Cả khối chao theo máy bay, đo ở clip gốc từ khung chữ đầu hiện: nghiêng phải 5 độ, đổi bên mỗi 10 khung rồi tắt. */
-const CHAO_SO = [4.8, 5.4, 5.2, 4.5, 3.6, 2.1, 0.8, -0.4, -1.6, -2.4, -2.7, -2.6, -2.2, -1.5, -0.8, -0.2, 0.3, 0.8, 1.2, 1.3, 1.4, 1.2, 1.1, 0.9, 0.6, 0.4, 0.1, 0] as const;
-const CHAO_X = [22, -4, -16, -18, -14, -6, 4, 14, 22, 26, 26, 22, 14, 4, -9, -14, -18, -20, -24, -22, -17, -14, -9, -3, 0] as const;
-const raSo: RaRieng = (g) => (g >= 3 ? null : { x: tra([-10, -45, -330], g), y: tra([-25, -80, -260], g), nhoeX: tra([6, 22, 90], g), nhoeY: tra([5, 16, 63], g), duc: 1 - 0.2 * g });
-const numberUnit: KieuMo = {
-  nguon: "056 «and / Over / 1500 sqft», bản tiếng Việt",
-  dung: dungSo,
-  nhip: (_i, m) => treOf(m),
-  ra: raSo,
-  raLech: () => 0,
-  bong: [5, 7, 14, 0.35],
-  chop: [5, 7, 9],
-  khoi: (k) => ({
-    xoay: tra(CHAO_SO, k - 3) - 0.3, // lúc yên khối gần như nằm ngang (đo lại 27/12)
-    x: tra(CHAO_X, k - 3),
-    y: 3 * Math.sin(k / 11),
-  }),
-};
+// ───────── 2. number-with-raised-light-unit: đo lại 31/12, mã ở ../so-don-vi.ts ─────────
 
 // ───────── 3. light-lead-in-then-bold-lockup (114 «oh yeah / that's right») ─────────
 // Đo trước khi viết (ảnh gốc 114 giua/net): 2 dòng; dòng mảnh Inter Tight 350 cỡ 210 trắng (x-height ~115),
@@ -253,7 +140,7 @@ const nhanDau: KieuMo = {
 export const KIEU: Record<string, KieuMo> = {
   "bold-hook-before-light-line": nhanDau,
   "loose-to-tight-type-mix": khepDan,
-  "number-with-raised-light-unit": numberUnit,
+  "number-with-raised-light-unit": soDonVi,
   "light-lead-in-then-bold-lockup": lightLead,
 };
 themKieu(KIEU);

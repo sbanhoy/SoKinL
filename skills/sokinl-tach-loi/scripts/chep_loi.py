@@ -1,13 +1,14 @@
-"""Chép TOÀN BỘ lời thành chữ, mốc thời gian TỪNG CHỮ (faster-whisper large-v3, tiếng Việt).
+"""Chép TOÀN BỘ lời thành chữ, mốc thời gian TỪNG CHỮ (tinyasr, tiếng Việt; anh Long bỏ whisper 30/12/2026).
 
-Dùng (trong ~/mth-env): python3 chep_loi.py --wav <sach48.wav> --out <thư mục> [--prompt <file từ vựng>] [--model large-v3]
+Dùng (trên VPS, trong ~/mth-env): python3 chep_loi.py --wav <sach48.wav> --out <thư mục> [--prompt <file từ vựng>]
 Ra:
-  loi_tho.json  {"nguon", "model", "prompt", "words": [{"i", "w", "t0", "t1", "p"}]}  (giây trên nguồn, i = số thứ tự từ 0)
-  loi_tho.txt   bản đọc: mỗi dòng một câu whisper, mỗi chữ kèm số [i] để chọn giữ/bỏ
-Không sửa chữ ở bước này: chữ là chữ whisper nghe được.
+  loi_tho.json  {"nguon", "model", "prompt", "words": [{"i", "w", "t0", "t1", "p"}]}  (giây trên nguồn, i = số thứ tự từ 0; p = 0.4 khi hai lượt nghe khác nhau, 1.0 khi trùng)
+  loi_tho.txt   bản đọc: mỗi dòng một khúc, mỗi chữ kèm số [i] để chọn giữ/bỏ
+Không sửa chữ ở bước này: chữ là chữ máy nghe được.
 """
 import argparse
 import json
+import sys
 from pathlib import Path
 
 
@@ -15,53 +16,33 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--wav", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--prompt", help="file chữ: tên riêng, thuật ngữ (initial_prompt)")
-    ap.add_argument("--model", default="large-v3")
-    ap.add_argument("--khuc", type=float, default=20.0, help="độ dài tối đa một khúc chép (giây)")
+    ap.add_argument("--prompt", help="file chữ: tên riêng, thuật ngữ (gợi ý cho máy nghe)")
     a = ap.parse_args()
+
+    import faster_whisper  # tên gói giữ cho kit cũ; ruột phải là tinyasr
+    if "tinyasr" not in faster_whisper.__version__:
+        sys.exit("môi trường này còn whisper thật: chạy trên VPS, hoặc cài tools/nghe-tinyasr/cai.sh")
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     prompt = Path(a.prompt).read_text(encoding="utf-8").strip() if a.prompt else None
 
-    from faster_whisper import WhisperModel
-    from faster_whisper.audio import decode_audio
-    from faster_whisper.vad import VadOptions, get_speech_timestamps
-    m = WhisperModel(a.model, device="cpu", compute_type="int8")
-    y = decode_audio(a.wav, sampling_rate=16000)
-    # Chép THEO KHÚC: chép cả file một lần, whisper bỏ trọn 10-20 s lời và kéo giãn mốc chữ phủ qua chỗ bỏ (đo 15/12, Kin 14/12:
-    # sót 108-125 s; chữ «rất» dài 5 s), còn chỗ lặng thì bịa «Cảm ơn các bạn». Khúc = các đoạn VAD có tiếng, gộp tới <= 20 s,
-    # cắt ở chỗ lặng >= 300 ms; mỗi khúc chép riêng, đệm 0,3 s; chữ có tâm rơi ngoài khúc bị bỏ.
-    sp = [(t["start"] / 16000, t["end"] / 16000) for t in get_speech_timestamps(y, VadOptions(min_silence_duration_ms=300, speech_pad_ms=100))]
-    khuc = []
-    for s0, s1 in sp:
-        if khuc and s1 - khuc[-1][0] <= a.khuc:
-            khuc[-1][1] = s1
-        else:
-            khuc.append([s0, s1])
-    raw, prev = [], None
-    for k0, k1 in khuc:
-        o = max(0.0, k0 - 0.3)
-        segs, _ = m.transcribe(y[int(o * 16000):int((k1 + 0.3) * 16000)], language="vi", beam_size=5, word_timestamps=True,
-                               vad_filter=False, condition_on_previous_text=False, initial_prompt=prompt)
-        ws = [(w.word.strip(), round(o + w.start, 3), round(o + w.end, 3), w.probability) for s in segs for w in (s.words or [])
-              if w.word.strip() and k0 - 0.15 <= o + (w.start + w.end) / 2 <= k1 + 0.15]
-        if ws:
-            raw.append((k0, ws))
-    dai = sum(1 for _, ws in raw for w in ws if w[2] - w[1] > 1.2)
-    print("%d khúc VAD; %d chữ dài > 1,2 s (mốc nghi giãn)" % (len(khuc), dai))
-
+    # Đưa CẢ FILE một lần: tinyasr tự cắt ở chỗ nghỉ; chia khúc 20 s như hồi whisper thì sai nhiều hơn (30/12: 12,7 -> 14,1 %).
+    segs, _ = faster_whisper.WhisperModel().transcribe(a.wav, language="vi", word_timestamps=True, initial_prompt=prompt)
     words, lines = [], []
-    for st, ws in raw:
+    for s in segs:
         row = []
-        for t, t0, t1, p in ws:
-            words.append({"i": len(words), "w": t, "t0": round(t0, 3), "t1": round(t1, 3), "p": round(p, 3)})
-            row.append("[%d]%s" % (len(words) - 1, t))
-        lines.append("%7.2f  %s" % (st, " ".join(row)))
-    json.dump({"nguon": a.wav, "model": a.model, "prompt": prompt, "khuc": khuc, "words": words},
+        for w in s.words:
+            words.append({"i": len(words), "w": w.word.strip(), "t0": round(w.start, 3), "t1": round(w.end, 3), "p": w.probability})
+            row.append("[%d]%s" % (len(words) - 1, w.word.strip()))
+        lines.append("%7.2f  %s" % (s.start, " ".join(row)))
+    if not words:
+        sys.exit("không nghe ra chữ nào: kiểm lại file tiếng")
+    json.dump({"nguon": a.wav, "model": "tinyasr", "prompt": prompt, "words": words},
               open(out / "loi_tho.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     (out / "loi_tho.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    low = sum(1 for w in words if w["p"] < 0.5)
-    print("%d chữ, %d câu; %d chữ whisper ít chắc (p < 0,5)" % (len(words), len(lines), low))
+    nghi = [w for w in words if w["p"] < 0.5]
+    print("%d chữ, %d khúc; %d chữ hai lượt nghe khác nhau, phải soát: %s" % (
+        len(words), len(lines), len(nghi), " ".join("[%d]%s" % (w["i"], w["w"]) for w in nghi)))
 
 
 if __name__ == "__main__":

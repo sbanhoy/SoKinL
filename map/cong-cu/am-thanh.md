@@ -13,7 +13,10 @@ Tất cả chạy local, không tốn phí.
 - Mỗi video chỉ MỘT miền (vd miền Nam `--region=nam`). Câu ngắn, ngắt nghỉ nhiều.
 - Với kênh Kin: TTS KHÔNG đọc lời chính, nhất là nội dung tài chính (rủi ro inauthentic). Anh thật dẫn bằng giọng thật. TTS chỉ cho kit b-roll nếu chỉ huy cho phép.
 
-## Nhận dạng lời (whisper)
+## Nhận dạng lời (tinyasr, bỏ whisper 30/12/2026)
+- **Máy chép duy nhất: tinyasr** trên VPS (anh Long 30/12). Chương trình + model ở `~/ext/tinyasr`, mã và `cai.sh` ở `~/sokinl-ws/tools/nghe-tinyasr/`. Gói Python vẫn tên `faster_whisper` (bản `1.2.1+tinyasr.1`) để kit cũ chạy tiếp. Có tiếng Việt, Anh, Tây Ban Nha, Ý, Bồ Đào Nha.
+- Dựng lại môi trường giọng (`setup-vieneu.py --align`) từ đầu sẽ kéo whisper về: chạy `cai.sh` sau đó.
+- Các dòng dưới là hồi còn whisper trên Mac, chỉ để tra.
 - Whisper: `/opt/homebrew/bin/whisper`, model `medium`, tiếng Việt, mốc từng từ + `glossary.json`.
 - Model faster-whisper dùng chung: `~/.sokinl/models/whisper` (có `faster-whisper-medium` và `faster-whisper-small`). Cả thư mục `~/.sokinl` nặng ~2,8 GB, GIỮ (lô D).
 - Có model faster-whisper trùng ở nơi khác: gộp ở lô B, phải `grep download_root|HF_HOME` trước khi xoá.

@@ -6,6 +6,7 @@ import { DAO, VANG_CHANH, chotDao, chuTay, co_, cotNho, cungPhia, loi, noRong, t
 import { type Cum, tuTrong } from "./khoa";
 import { KIEU_KHOI } from "./kieu-khoi";
 import { KIEU_MAT } from "./kieu-mat";
+import { serifTay } from "./serif-tay";
 import { tuongPhan } from "./tuong-phan";
 import { type Bong, type GianRieng, type HangXep, type Mieng, type Nhom, type Ton, beNgangNhom, chu, doc, doi, ngang } from "./xep";
 
@@ -32,7 +33,7 @@ export type KieuMo = {
   /** góc lắc riêng từng từ, độ, quanh tâm khối; k = khung từ lúc từ đó vào, cuoi = từ ở dòng cuối */
   lacTu?: (k: number, cuoi: boolean) => number;
   /** cú hút riêng của kiểu (mỗi ô một khung 60 hình/giây), thay bảng chung khi ra: "hut" */ hut?: BangHut;
-  /** bóng của mọi mảnh nằm dưới mọi chữ, như một lớp chữ duy nhất: bóng dòng dưới không làm xám dòng trên (015) */ bongDuoi?: boolean;
+  /** bóng của mọi mảnh nằm dưới mọi chữ, như một lớp chữ duy nhất: bóng dòng dưới không làm xám dòng trên (015) */ bongDuoi?: boolean; /** độ đậm của bóng theo thời gian (0-1), k = khung 30 hình/giây tính từ đầu câu; không khai thì bóng đi theo độ rõ của chữ */ bongLuc?: (k: number) => number;
   /** quầng và chùm tia rọi từ các mảnh có `phat` */ tia?: boolean;
   /** giãn chữ đo từ bản gốc của riêng kiểu này, thay mức chung của vai */ gian?: GianRieng;
 };
@@ -143,23 +144,7 @@ export const KIEU_MO: Record<string, KieuMo> = {
     theoTre: { vao: (_o, m) => m.vao, ra: (g, _o, m) => raGap(g, m.chop ? "tay" : "trang") },
   },
   "weight-contrast-stack": tuongPhan,
-  "serif-script-speech-lockup": {
-    nguon: "001 «It's / Closing / day / for my / Buyers»",
-    dung: (cau, o) => {
-      const dauMem = cau.findIndex((d) => co_(d, "mem"));
-      return doc(cau.map((d, i): HangXep => {
-        const mem = co_(d, "mem");
-        const cac = d.flatMap((c) => (c.loai === "mem" ? [chu(chuTay(c.s), "allura", 222, VAO.mo, { ton: "vang", lop: 9, bong: [6, 6, 7, 0.28] })]
-          : tuTrong(c.s).map((s, j) => doi(chu(s, i === 0 || c.loai === "khoa" ? "serifDam" : "serifThuong", i === 0 ? 194 : c.loai === "khoa" ? 172 : 142, i ? { ...VAO.chot, r: 0.82 } : VAO.mo), 0, i === 0 && j ? 44 : 0))));
-        const n = ngang(cac, i === 0 ? 44 : 36);
-        if (mem) return { n, khe: 6, de: 0.46 * 222, cat: 4, buoc: 0.24 * 222, lui: -100 }; // «Closing» vắt chéo lên chân «It's»
-        const sau = dauMem >= 0 && i > dauMem;
-        const lui = sau && o.luiDuoi ? o.luiDuoi : i && i === cau.length - 1 && co_(d, "khoa") && !co_(d, "thuong") ? -90 : sau ? 40 : 0;
-        return { n, khe: 10, de: sau ? 28 : 12, cat: sau ? 6 : undefined, buoc: (sau && !co_(cau[i - 1], "mem") ? 0.58 : 0.5) * 172, lui, nguong: 0.8 * 172, cacLui: i && !o.luiDuoi ? [0, 30, 60, 90, 120, 150] : undefined };
-      }));
-    },
-    nhip: (i, m) => (m.lop === 9 ? 0 : m.hang === 0 ? 1 + i * 7 : Math.max(8, 2 + i * 4)), ra: "mo", raLech: () => 0, bong: [6, 6, 7, 0.42],
-  },
+  "serif-script-speech-lockup": serifTay,
   "two-line-roll-up": {
     nhipGoc: true,
     gian: { grotVua: -0.04 }, // đo gốc 26/12: work/2026-12-24-chu-melissaorta/ma-89/gian-chu.tsv

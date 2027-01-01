@@ -2,13 +2,22 @@
 
 Didone trắng đậm và một từ viết tay vàng luồn qua, từng từ trồi lên từ vệt nhoè dọc trong lúc nền tối đi rồi sáng lại.
 
-**Họ:** Khoá hai, ba dòng · **Điểm:** 5/5 · **Đã dựng nhại:** mốc 001 khớp 86/100
+**Họ:** Khoá hai, ba dòng · **Điểm:** 5/5 · **Đã dựng nhại:** rồi, đo từng khung 01/01/2027, anh Long duyệt 01/01
 
 ## Tiếng
 
 **C Hơi thở + N Nét bút, giấy (Breath Whoosh + Paper Flip)** · kêu: hơi thở dòng đầu; nét bút khi chữ tay vàng luồn vào · vì sao: chữ tay viết qua serif. Mốc máy: `C@mo+3:1 N@bd+5:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
 
-## Công thức đã thử (mốc 001)
+## Số đo đã dựng (mã: `serif-tay.ts`, bảng chuyển động `serif-tay.json`)
+
+- Câu mẫu đã duyệt: «Đã _Tìm ra_ nhà|cho em|*Quang*». Chữ tay vàng đứng trong hàng đầu, hoặc riêng một dòng «Hôm nay|_Giao xe_|cho|*ba mẹ*».
+- Font: Playfair Display 680 / 715 / 430 / 700 và Allura (chữ tay). Cỡ: hàng đầu 135,8; chữ tay 167,2; hàng giữa 97,2, từ cuối nét mảnh 86,9; dòng cuối 118,3.
+- Bậc thang: từ sau chữ tay hạ 34 px; bước chân chữ tay 66,9, hàng giữa 61,3, dòng cuối 54,9. Câu ba hàng (dòng cuối đứng ngay dưới chữ tay) hạ thêm khoảng 15 px để chữ tay không che đầu chữ; phần này thêm sau khi duyệt, bản gốc không có.
+- Chuyển động: mỗi từ trồi từ dưới lên theo bảng đo 60 hình/giây, đuôi dài, nhoè dọc theo tốc độ; cả khối mờ tại chỗ trong 21 khung 60. Đã khai vào `mot-phat.json`.
+- Bóng nhạt dần từ trên xuống, nằm dưới mọi chữ, chỉ đậm lên khi chữ gần yên (`bongLuc`).
+- Bản chữ Anh lúc yên lệch gốc không quá 0,5 px ngang, 1 px dọc; lúc chạy khoảng 1 px, vài khung đầu chữ gần trong suốt nên số đo chưa chắc.
+
+## Công thức cũ (mốc 001, chỉ để tham khảo)
 
 Toạ độ trong khung 1080x1920, t tính từ 0,70 s. Playfair Display trắng: It's 137px/700 trái 378 chân 576; day 136px/700 trái 555 chân 612; for 103px/700 trái 347 chân 700; my 88px/400 trái 479 chân 700; Buyers 119px/700 trái 306 chân 758; giãn -0,043..-0,055 em. Closing: Allura 155px, trái 290, chân 643, chuyển sắc ngang #FBEE9A -> #EBC566 45% -> #DDAA4C, z trên khối serif. Mỗi từ (k = số khung 30fps từ giờ vào): y = Q*R^k; It's t20 Q248 R.885 mờ 11 khung; Closing t20 Q215 R.88 mờ 10; day t375 Q185 R.865 mờ 4; for t560 Q165 R.86 mờ 4; my t690 Q140 R.83 mờ 4; Buyers t765 Q200 R.82 mờ 3; opacity=(k+0,3)/số khung mờ; nhoè dọc stdDev = min(20, 0,5*vận tốc px/khung). Bóng 6 6 blur 7 đen 0,42 (Closing 0,15). Lớp phủ #203226 giữa nền và chữ, độ đục trên/dưới theo ms: 100 .165/.01; 200 .33/.07; 300 .475/.17; 433 .645/.31; 633 .825/.48; 833 .93/.55; 1000 .79/.465; 1167 .665/.34; 1400 .335/.08. Móc khoá: vòng tâm (720,690) r69 nét 7, vào từ phải trong 140 ms, lố trái 50 px rồi x=-52*cos(2pi(t-210)/720)*exp(-(t-210)/300); chìa quay quanh điểm (740,752): góc=45*exp(-3,4u)*cos(2pi(u-0,14)/0,5)-7 độ, u=(t-60)/1000 giây. Người cắt lớp đặt trên cùng.
 

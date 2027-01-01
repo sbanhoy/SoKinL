@@ -248,7 +248,8 @@ export const ChuMo: React.FC<ChuMoProps> = ({ kieu, cau, hop, bd, kt, moc, chop 
           const caHut = may ? { tiLe: T, x: (T - 1) * (ve[0] - q[0]) + doi[0], y: (T - 1) * (ve[1] - q[1]) + doi[1] } : undefined;
           return banHut(g, K.hut).map(([t, d], j) => <VeMieng key={`${i}-${j}`} m={m} s={{ ...s, tiLe: t }} bong={null} x={gx + m.x} y={hy + m.y} cuonY={0} duc={d} tam={ve} mat={mat} ca={caHut} />);
         }
-        const bong = m.bong !== undefined ? m.bong : laDao(m.ton) || m.ton === "den" ? null : coBong(K.bong, Math.min(1, khoi.k));
+        const bong0 = m.bong !== undefined ? m.bong : laDao(m.ton) || m.ton === "den" ? null : coBong(K.bong, Math.min(1, khoi.k));
+        const bong: Bong | null = bong0 && K.bongLuc ? [bong0[0], bong0[1], bong0[2], bong0[3] * K.bongLuc(k)] : bong0;
         const mVe = typeof m.ton === "object" && "ruot" in m.ton && m.ton.doi ? { ...m, ton: { ...m.ton, ruot: m.ton.doi(k - giay[i]) } } : m;
         const p = { m: mVe, s, x: gx + m.x, y: hy + m.y, cuonY: cuon.y, duc, tam, mat, ca: K.lacTu ? { ...ca, xoay: (ca?.xoay ?? 0) + K.lacTu(k - giay[i], m.hang === hangCuoi) } : ca };
         return luot === "bong" ? (bong ? <VeLop key={`b${i}`} {...p} bong={bong} lop="bong" /> : null) : <VeMieng key={i} {...p} bong={K.bongDuoi ? null : bong} />;

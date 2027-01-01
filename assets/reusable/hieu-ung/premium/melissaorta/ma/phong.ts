@@ -53,6 +53,7 @@ export const VAI = {
   grotDam: { ho: "MoInterTight", net: 700, gian: -0.045 }, grotNghieng: { ho: "MoInterTight", net: 680, nghieng: true, gian: -0.045 },
   lexManh: { ho: "MoLexend", net: 250, gian: -0.045 }, lexDam: { ho: "MoLexend", net: 680, gian: -0.027 }, lexRatDam: { ho: "MoLexend", net: 800, gian: -0.022 },
   serifDam: { ho: "MoPlayfair", net: 700, gian: -0.043 }, serifThuong: { ho: "MoPlayfair", net: 400, gian: -0.04 },
+  serifDung: { ho: "MoPlayfair", net: 680, gian: -0.037, ep: 0.984 }, serifGiua: { ho: "MoPlayfair", net: 715, gian: -0.039, ep: 0.985 }, serifCuoi: { ho: "MoPlayfair", net: 700, gian: -0.036 }, serifManh: { ho: "MoPlayfair", net: 430, gian: -0.042 }, tayKhit: { ho: "MoAllura", net: 400, gian: -0.0317, ep: 0.99 }, // 001
   serifNghieng: { ho: "MoNotoSerif", net: 500, nghieng: true, gian: -0.055 }, serifNghiengDam: { ho: "MoNotoSerif", net: 650, nghieng: true, gian: -0.055 },
   poltawski: { ho: "MoPoltawski", net: 400, nghieng: true, gian: -0.055 }, // gần font gốc nhất ở 127, 082, 072 (chữ w tròn), chưa phải đúng font
   montVua: { ho: "MoMontserrat", net: 550, gian: -0.045 }, montManh: { ho: "MoMontserrat", net: 300, gian: -0.045 }, montNghieng: { ho: "MoMontserrat", net: 400, nghieng: true, gian: -0.045 }, montDamNghieng: { ho: "MoMontserrat", net: 800, nghieng: true, gian: -0.045 }, // 088

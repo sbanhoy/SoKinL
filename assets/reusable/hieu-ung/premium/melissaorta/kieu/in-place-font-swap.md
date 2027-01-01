@@ -2,13 +2,20 @@
 
 Một cụm lặp lại ba lần tại cùng chỗ, mỗi lần đổi font, trượt ngang.
 
-**Họ:** Khoá hai, ba dòng · **Điểm:** 3/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
+**Họ:** Khoá hai, ba dòng · **Điểm:** 3/5 · **Đã dựng nhại:** rồi, đo từng khung 01/01/2027, anh Long duyệt 01/01
 
 ## Tiếng
 
 **O Tích đếm (UI Tick)** · kêu: đúng khung đổi font · vì sao: đổi font tại chỗ. Mốc máy: `O@dot2:1 O@chop+1:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
 
-## Công thức (đọc mắt, chưa dựng thử)
+## Số đo đã dựng (mã: `doi-font.tsx`, đường chuyển động: `doi-font.json`)
+
+- Font: cụm một Inter 842 cỡ 176; cụm hai Inter 655 cỡ 137; cụm ba Castoro nghiêng cỡ 143. Chân cụm hai cao hơn 4 px, cụm ba cao hơn 24,5 px. Câu có cụm thứ tư thì quay lại font cụm một.
+- Chuyển động: mỗi cụm 28,5 khung: 5 khung trượt từ trái vào (116 px, nhoè ngang, rõ dần), đứng đưa nhẹ quanh 20 px, 5 khung trượt ra phải, 2 khung trống. Cụm cuối không trượt ra.
+- Khớp lời nói: `truoc.mjs` chỉ co giãn lúc chữ đứng yên; vào và ra luôn đúng tốc độ gốc.
+- Bản chữ Anh lệch gốc thường khoảng 0,5 px, nhiều nhất 1,4 px. Câu Việt đã duyệt: «Nhà / rồi đến nhà / rồi đến nhà». Chữ nằm sau đầu thì tránh chữ có đuôi (p, g, y) ở chỗ tóc che.
+
+## Công thức cũ (đọc mắt, chỉ để tham khảo)
 
 Heavy cỡ 174, Bold cỡ 137 giãn -0.07 em, serif nghiêng cỡ khoảng 158; chân gần cùng đường (y 562, 560, 538). Vào translateX -80→0 trong 6 khung, nhoè ngang 25 px; ra 0→80 trong 5 khung; trống 2-3 khung giữa hai cụm; mỗi cụm khoảng 0.85 s. Bám khung xe, sau đầu người. Cụm cuối kết bằng cắt cảnh.
 

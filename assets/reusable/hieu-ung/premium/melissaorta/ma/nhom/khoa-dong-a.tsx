@@ -2,17 +2,14 @@
 // Số đo: assets/reusable/hieu-ung/premium/melissaorta/kieu/<tên>.md; ảnh gốc: work/2026-12-24-chu-melissaorta/day/<mốc>/{vao,giua,net,ra}.jpg.
 // Gọi qua ChuMo: loose-to-tight-type-mix, number-with-raised-light-unit, light-lead-in-then-bold-lockup.
 // Component: DoiFont (in-place-font-swap: ba cụm thay nhau tại cùng chỗ).
-import React from "react";
-import { useCurrentFrame, useVideoConfig } from "remotion";
-import { type HopChu, VeLop } from "../ChuMo";
-import { type RaRieng, type TrangThai, type Vao, VAO } from "../dong";
-import { type Bong, type HangXep, type Mieng, chu, doc, ngang } from "../xep";
-import { type Cum, beNgang, tuTrong } from "../khoa";
+import { type RaRieng, type Vao, VAO } from "../dong";
+import { type HangXep, type Mieng, chu, doc, ngang } from "../xep";
+import { type Cum, tuTrong } from "../khoa";
 import { type KieuMo, themKieu } from "../kieu";
 import { khepDan } from "../khep-dan";
 import { soDonVi } from "../so-don-vi";
 import { nheDam } from "../nhe-dam";
-import { type TenVai, VAI, type Vai, doChu, useFontSan } from "../phong";
+import { type TenVai, VAI, type Vai } from "../phong";
 
 /* ---------- vai chữ thêm (phong.ts chưa có; tên kda để không đụng nhóm khác) ---------- */
 const VAI_THEM = {
@@ -21,10 +18,7 @@ const VAI_THEM = {
   kdaGrot4: { ho: "MoInterTight", net: 400, gian: -0.035 },
   kdaGrot3: { ho: "MoInterTight", net: 350, gian: -0.06 },
   kdaGrot5: { ho: "MoInterTight", net: 500, gian: -0.02 },
-  kdaGrot7: { ho: "MoInterTight", net: 700, gian: -0.07 },
-  kdaGrot8: { ho: "MoInterTight", net: 800, gian: -0.05 },
   kdaGrot8N: { ho: "MoInterTight", net: 800, nghieng: true, gian: -0.055 },
-  kdaSerif4N: { ho: "MoNotoSerif", net: 420, nghieng: true, gian: -0.09 },
 } as const satisfies Record<string, Vai>;
 Object.assign(VAI, VAI_THEM);
 const v = (t: keyof typeof VAI_THEM) => t as unknown as TenVai;
@@ -36,7 +30,6 @@ const tra = (b: readonly number[], k: number) => {
   const j = Math.min(b.length - 1, i + 1);
   return b[i] + (b[j] - b[i]) * Math.min(1, Math.max(0, k - i));
 };
-const mot = (b: readonly number[], k: number) => b[Math.min(b.length - 1, Math.max(0, Math.round(k)))];
 type MiengTre = Mieng & { tre?: number };
 const treOf = (m: Mieng) => (m as MiengTre).tre ?? 0;
 
@@ -72,93 +65,5 @@ export const KIEU: Record<string, KieuMo> = {
 };
 themKieu(KIEU);
 
-// ───────── 4. in-place-font-swap (062 «House / after house / after house») ─────────
-// Đo trước khi viết (ảnh gốc 062 net/giua): 3 cụm thay nhau tại cùng chỗ, 1 dòng;
-// cỡ 174 (heavy) / 137 (bold giãn -0,07 em) / 158 (serif nghiêng); chân gần cùng đường, lệch 0/-2/-24 px;
-// trắng #FBFBFA, bóng nhẹ 1/4/6/0,3; vào -80→0 px 6-7 khung, nhoè ngang 25 px; mỗi cụm sống ~0,85 s;
-// ra 0→80 px 5 khung, nhoè 25 px, mờ 1→0,9→0,75→0,5→0,2; trống 2-3 khung; cụm cuối cắt cảnh.
-// Ba cụm thay nhau tại cùng chỗ: heavy → bold giãn khít → serif nghiêng; mỗi cụm trượt vào từ trái, trượt ra phải.
-const STYLE_DOI: ReadonlyArray<{ vai: TenVai; co: number; dx: number; dy: number }> = [
-  { vai: v("kdaGrot8"), co: 174, dx: 50, dy: 0 },
-  { vai: v("kdaGrot7"), co: 137, dx: -18, dy: -2 },
-  { vai: v("kdaSerif4N"), co: 134, dx: 15, dy: -24 },
-];
-const TRAI_VAO = [94, 66, 37, 18, 5, -3, -8] as const;
-/** Sau khi vào, chữ không đứng yên mà đưa sang phải 11 px, về trái 10 px (đo từng khung 27/12); giãn theo thời gian sống của cụm. */
-const DUA = [8, 11, 11, 9, 7, 3, 0, -3, -6, -8, -9, -10, -10, -9, -8, -5] as const;
-/** Cụm cuối: 8 khung trước khi cắt thì nảy lên 9 px rồi rơi xuống. */
-const NAY_CUOI = [0, -2.5, -6, -9, -7.5, -2, 7, 12] as const;
-const PHAN_CUOI = 0.7;
-const MO_VAO = [0.25, 0.5, 0.75, 0.95, 1];
-const MO_RA = [1, 0.9, 0.75, 0.5, 0.2];
-
-export type DoiFontProps = {
-  /** các cụm nối nhau bằng «|», mỗi cụm một kiểu chữ (2-4 cụm); bắt buộc chữ, số, màu là tham số */
-  cau: string;
-  hop: HopChu;
-  bd: number;
-  kt?: number;
-  mau?: string;
-  bong?: Bong | null;
-  /** bám máy: mỗi khung trả x, y lệch so với chỗ đặt */
-  bam?: (khung: number) => { x?: number; y?: number };
-};
-export const DoiFont: React.FC<DoiFontProps> = ({ cau, hop, bd, kt, mau = "#FBFBFA", bong = [1, 4, 6, 0.3], bam }) => {
-  const khung = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const san = useFontSan();
-  if (!san) return null;
-  const cac = cau.split("|").map((s) => s.trim()).filter(Boolean);
-  if (cac.length < 2) throw new Error("DoiFont: cần ít nhất 2 cụm, ngăn bằng «|»; ví dụ câu=\"Ngôi nhà|ngôi nhà|ngôi nhà\"");
-  if (cac.length > 4) throw new Error(`DoiFont: ${cac.length} cụm, tối đa 4; bớt cụm hoặc gọi hai lần`);
-  const k = ((khung - bd) * 30) / fps;
-  const ktK = kt === undefined ? cac.length * 25.5 : ((kt - bd) * 30) / fps;
-  if (k < 0 || k >= ktK) return null;
-  const slot = ktK / (cac.length - 1 + PHAN_CUOI); // gốc: cụm cuối sống ngắn hơn, bị cắt cảnh
-  if (slot < 12) throw new Error(`DoiFont: ${cac.length} cụm chỉ còn ${slot.toFixed(0)} khung mỗi cụm (cần từ 12); bớt cụm hoặc nới kt`);
-  const i = Math.min(cac.length - 1, Math.floor(k / slot + 1e-6));
-  const t = k - i * slot;
-  const oDo = cac.map((s, j) => {
-    const st = STYLE_DOI[j % STYLE_DOI.length];
-    const d = doChu(s, st.vai, st.co);
-    const { trai, phai } = beNgang(d.cot);
-    const dinh = Math.max(...Array.from(d.cot.tren).filter((x) => Number.isFinite(x)));
-    const day = Math.max(...Array.from(d.cot.duoi).filter((x) => Number.isFinite(x)));
-    return { st, d, trai, rong: phai - trai, dinh, day };
-  });
-  const maxRong = Math.max(...oDo.map((x) => x.rong));
-  const maxCao = Math.max(...oDo.map((x) => x.dinh + x.day));
-  const tiLe = Math.min(hop.rong / maxRong, hop.cao / maxCao);
-  if (!(tiLe > 0)) throw new Error(`DoiFont: hộp rong ${hop.rong} cao ${hop.cao} quá nhỏ cho chữ`);
-  const x = oDo[i];
-  const st = x.st;
-  const rongChu = x.rong * tiLe;
-  const [dau] = oDo; // mọi cụm cùng chân với cụm đầu, dấu tiếng Việt không đẩy chân lên xuống
-  const xHop = hop.x + (hop.can === "giua" ? (hop.rong - rongChu) / 2 : hop.can === "phai" ? hop.rong - rongChu : 0);
-  const penX = xHop - x.trai * tiLe;
-  const gocY = hop.y + hop.cao / 2 + ((dau.dinh - dau.day) / 2) * tiLe + st.dy * tiLe;
-  let xOff = 0;
-  let nhoeX = 0;
-  let duc = 1;
-  let yOff = 0;
-  const cuoi = i === cac.length - 1;
-  const dai = cuoi ? slot * PHAN_CUOI : slot;
-  const hetDua = cuoi ? dai : slot - 7;
-  if (cuoi && t >= dai - 8) yOff = tra(NAY_CUOI, t - (dai - 8)) * tiLe;
-  if (t >= 6) xOff = tra(DUA, (Math.min(1, (t - 6) / Math.max(1, hetDua - 6)) * (DUA.length - 1))) * tiLe;
-  if (t < 7) {
-    if (t < 6) xOff = -tra(TRAI_VAO, t) * tiLe;
-    nhoeX = t < 4 ? 8 * (1 - t / 4) * tiLe : 0; // nhoè nhẹ, đọc được ngay từ khung thứ hai
-    duc = mot(MO_VAO, t);
-  } else if (i < cac.length - 1 && t >= slot - 7) {
-    const g = t - (slot - 7);
-    if (g >= 5) return null;
-    xOff = (DUA[DUA.length - 1] + 20 * g) * tiLe;
-    nhoeX = 2 * g * tiLe;
-    duc = mot(MO_RA, g);
-  }
-  const neo = bam?.(khung) ?? {};
-  const thai: TrangThai = { x: xOff + (neo.x ?? 0), y: yOff + (neo.y ?? 0), nhoeX, nhoeY: 0, duc, tiLe: 1, xoay: 0, lat: 1, co: 1 };
-  const m: Mieng = { s: cac[i], vai: st.vai, co: st.co * tiLe, ton: { mau }, x: 0, y: 0, vao: VAO.hien, hang: 0, soTu: 1, bong: bong ?? null, lop: 1 };
-  return <VeLop m={m} s={thai} bong={bong ?? null} lop="ca" x={penX} y={gocY} cuonY={0} duc={1} tam={[0, 0]} />;
-};
+// ───────── 4. in-place-font-swap: đo lại 01/01, mã ở ../doi-font.tsx ─────────
+export { DoiFont, type DoiFontProps } from "../doi-font";

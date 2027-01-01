@@ -32,6 +32,7 @@ const TEP: Array<[string, string, FontFaceDescriptors]> = [
   ["MoKhoiCao", "KhoiCaoVN-750.ttf", { weight: "750", style: "italic" }], // 114: Inter Tight nghiêng, chữ t cao bằng h, dấu nháy tròn (assets/reusable/fonts/khoi-cao)
   ["MoKhoiBac", "KhoiBacVN-VF.ttf", { weight: "100 900" }], // 030: Inter, chữ l có đuôi cong (assets/reusable/fonts/khoi-bac)
   ["MoNem", "NemSerifVN-900.ttf", { weight: "900", style: "italic" }], // 088: Source Serif 4 Black Italic, chữ S vót nhọn chân nêm theo gốc (assets/reusable/fonts/nem-serif)
+  ["MoSapChay", "SapChayVN.ttf", {}], ["MoXoanOc", "XoanOcVN.ttf", {}], // 054: chữ sáp chảy và serif có O xoắn ốc, H đuôi vẩy, vẽ theo khung gốc (assets/reusable/fonts/sap-chay, xoan-oc)
   ["MoSoNguc", "SoNguc-900.ttf", { weight: "900" }], // 011: chỉ có chữ số, vẽ theo khung gốc (assets/reusable/fonts/so-nguc-melissa)
   ["MoBaloo", "Baloo2-ExtraBold.ttf", { weight: "800" }], ["MoOswald", "Oswald-VF.ttf", { weight: "200 700" }], ["MoBodoni", "LibreBodoni-Italic-VF.ttf", { weight: "400 700", style: "italic" }],
 ];
@@ -62,6 +63,7 @@ export const VAI = {
   grotThuong: { ho: "MoInterTight", net: 400, gian: -0.035 }, grotManhNghieng: { ho: "MoInterTight", net: 300, nghieng: true, gian: -0.04 },
   sanDam: { ho: "MoLexend", net: 900, gian: 0 }, // nằm sàn, dán tường (066)
   hepSo: { ho: "MoInterTight", net: 700, gian: -0.02, ep: 0.845 }, hepDonVi: { ho: "MoInterTight", net: 700, gian: -0.01, ep: 0.887 }, oswald: { ho: "MoOswald", net: 400, gian: 0.02 }, // 101
+  sapChay: { ho: "MoSapChay", net: 400, gian: 0 }, xoanOc: { ho: "MoXoanOc", net: 400, gian: 0 }, // 054
   lexVuaKinh: { ho: "MoLexend", net: 470, gian: -0.012 }, // 080
   neon: { ho: "MoInterTight", net: 700, gian: -0.05 }, // 029
   bodoni: { ho: "MoBodoni", net: 600, nghieng: true, gian: -0.03 }, bodoniManh: { ho: "MoBodoni", net: 400, nghieng: true, gian: -0.03 },

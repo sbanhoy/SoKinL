@@ -2,13 +2,22 @@
 
 Ba dòng ba font theo chủ đề, dòng cuối to nhất mang màu chủ đề.
 
-**Họ:** Khoá hai, ba dòng · **Điểm:** 3/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
+**Họ:** Khoá hai, ba dòng · **Điểm:** 3/5 · **Đã dựng nhại:** rồi, đo từng khung 01/01/2027, anh Long duyệt 01/01
 
 ## Tiếng
 
 **A Gió sáng, bật gấp + J Lấp lánh (Bright Whoosh + Shimmer)** · kêu: gió lúc trồi; lấp lánh ở từ chốt · vì sao: chữ phù thuỷ, có chất phép. Mốc máy: `A@hien-1:1 J@cham:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
 
-## Công thức (đọc mắt, chưa dựng thử)
+## Số đo đã dựng (mã: `the-chu-de.ts`, bảng chuyển động `the-chu-de.json`)
+
+- Câu mẫu đã duyệt: «cứ như|Ở TRONG MƠ|HOÀN HẢO». Nhận 2 đến 4 dòng; dòng giữa và dòng cuối tự viết hoa.
+- Font: dòng đầu Poppins 800 trắng; dòng giữa Sáp Chảy (từ ngoài trắng, từ giữa đen); dòng cuối Xoắn Ốc tím #930F8D. Hai font sau tự vẽ theo khung hình vì chưa tìm ra font gốc; giọt sáp, xoắn ốc, đuôi vẩy nằm sẵn trong font.
+- Cỡ: 127,6 / 147,2 / 159,4; bước chân dòng 122,3 và 119,5.
+- Chuyển động: cả khối phóng từ 0,74 lên 1 quanh giữa khung hình, mỗi từ trồi từ dưới lên theo bảng đo 60 hình/giây. Cả câu vào một phát (`mot-phat.json`), đọc đủ câu sau khoảng 1 giây (`mot-phat-xong.json`).
+- Lối ra dài khoảng 19 khung ở 30 hình/giây: từng từ trôi lên nhanh dần rồi tan. Đường dựng dọc chừa 0,65 giây trước cụm sau (`RA_CHAM`).
+- Dấu trắng rơi đúng dưới chữ trắng («chuyện của|CĂN NHÀ CỔ») thì dòng dưới tự hạ thêm cho dấu lộ ra. Phần này thêm sau khi duyệt; câu mẫu đã duyệt không đổi.
+
+## Công thức cũ (đọc mắt, chỉ để tham khảo)
 
 Chân dòng cách đều 129 px; bề rộng 577, 660, 915 px; tỉ lệ 0.63, 0.72, 1. Sans trắng, chữ sáp chảy xen đen trắng, serif xoắn ốc tím #8A0A92. Từ trồi 185 px trong 9 khung, nhoè dọc 40 px. Ra trôi lên 55 px, mờ 9 khung, che bằng loé sáng.
 
@@ -22,7 +31,7 @@ Video theo mùa lễ, đề tài nhái phim.
 
 Gợi ý đọc mắt; bước dòng và giãn chữ theo mục 11 của `../QUY-TAC-CHU.md`.
 
-Phải vẽ dấu riêng cùng chất liệu cho từng font.
+Dấu đã vẽ cùng chất liệu trong hai font Sáp Chảy và Xoắn Ốc.
 
 ## Số đo từng mốc
 

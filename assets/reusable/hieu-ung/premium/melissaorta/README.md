@@ -45,7 +45,7 @@
 | [`number-with-raised-light-unit`](kieu/number-with-raised-light-unit.md) | Số đậm, đơn vị nghiêng mảnh nhô cao ở góc phải, một từ giữa đổi màu theo nền. | 4, **mã** |
 | [`light-lead-in-then-bold-lockup`](kieu/light-lead-in-then-bold-lockup.md) | Câu mảnh nổi lên rất chậm, rồi co lại nhường chỗ cho câu đậm nghiêng vàng. | 4, **mã một phần** |
 | [`in-place-font-swap`](kieu/in-place-font-swap.md) | Một cụm lặp lại ba lần tại cùng chỗ, mỗi lần đổi font, trượt ngang. | 3, **mã** |
-| [`themed-three-font-stack`](kieu/themed-three-font-stack.md) | Ba dòng ba font theo chủ đề, dòng cuối to nhất mang màu chủ đề. | 3, **mã một phần** |
+| [`themed-three-font-stack`](kieu/themed-three-font-stack.md) | Ba dòng ba font theo chủ đề, dòng cuối to nhất mang màu chủ đề. | 3 |
 | [`still-quote-anchor`](kieu/still-quote-anchor.md) | Câu trích đứng yên tuyệt đối trong khi cảnh dưới cắt nhanh. | 2, **mã** |
 
 ## Đảo màu nền

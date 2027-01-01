@@ -2,13 +2,22 @@
 
 Chữ trắng đảo màu nền, sau đầu, đứng yên trong khi máy lia nên ranh sáng tối chạy trong chữ. Vào êm hoặc nháy.
 
-**Họ:** Đảo màu nền · **Điểm:** 5/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
+**Họ:** Đảo màu nền · **Điểm:** 5/5 · **Đã dựng nhại:** rồi, bản 020 đo từng khung 01/01/2027, anh Long duyệt 01/01
 
 ## Tiếng
 
 **B Gió sáng êm (Soft Whoosh)** · kêu: lúc chữ trắng hiện sau đầu · vì sao: hiện theo máy lia. Mốc máy: `B@hien+1:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
 
-## Công thức (đọc mắt, chưa dựng thử)
+## Số đo đã dựng (mã: `nhom/dao-mau.tsx`, hàm `nhayDen`)
+
+- Câu mẫu đã duyệt: «Kiểu|*như thật*». Dòng đầu chữ đứng, dòng khoá nghiêng, hai dòng canh giữa, chân cách chân 249 px. Chữ dài hoặc nhiều dấu thì cả khối tự thu nhỏ.
+- Font Khối Đảo (`KhoiDaoVN-600`, `KhoiDaoVN-Italic-620`): thân Inter Tight, từng chữ cái đo theo gốc 020. Cỡ 322,9 và 307,3, giãn -0,045em.
+- Màu: đảo thuần `#F8F9F8`, bóng rơi thẳng 5,4 px, nhoè 2,4, đậm 26%.
+- Nhịp: cả câu vào một phát (`mot-phat.json`). Mỗi dòng nháy bật tắt hai lần rồi đứng, dòng dưới sau dòng trên 10 khung (30 hình/giây). Ra: 6 khung cuối hai dòng nháy tắt so le, đứng hai khung rồi mất hẳn.
+- Nới trong font cho chữ Việt: «đ» trước chữ có mũ (đây, đến), «Ơ Ư» hoa trước chữ hoa (ĐỜI, ĐƯỜNG). Câu mẫu không đổi.
+- Câu có dòng `_viết tay_` (120 «Easy / For you») vẫn dựng theo đường cũ, chưa đo lại.
+
+## Công thức cũ (đọc mắt, chỉ để tham khảo)
 
 Chữ #FFFFFF, difference, dưới lớp người. Sans đậm 700-800, cao chữ hoa 92-279 px, rộng 480-1000 px, giãn 0 đến -0,05em. Chữ đứng yên trên khung, để nền trôi. Vào: nháy [1,0,1,0,1]; hoặc translateY 130-160 về 0 trong 4-13 khung (còn 0,45-0,76 mỗi khung) kèm nhoè dọc 25-30 px và mờ 0,15-0,3 lên 1; hoặc rotateY về phẳng trong 8 khung. Ra: nháy tắt, mờ 3 khung, translateY -220 ease-in 11 khung, hoặc theo cắt cảnh/quất máy. Có thể vắt một dòng viết tay thường (trắng, hoặc vàng #FAFF2A có quầng 40-60 px) đè 17-60 px lên mép từ to.
 

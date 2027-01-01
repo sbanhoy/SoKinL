@@ -163,8 +163,8 @@ const motTuKhongLo = (vaiTo: TenVai, vaiPhu: TenVai, co: number, vao: Vao): Kieu
 
 /* ---------- 4. difference-white-behind-head (020, 120, 034) ---------- */
 const TAY_BANG = bang([132, 53, 38, 25, 18, 14, 10, 7.5, 5, 4, 3, 2, 1, 0], "len", 1, 0.1);
-/** 020 đo lại 27/12: 8 khung trước lúc mất thì chớp hai cái, đứng lại 4 khung rồi tắt hẳn. Dùng với raLech -8. */
-const RA_CHOP_TRUOC: RaRieng = (g, hang = 0) => (g >= 8 ? null : { duc: g < 4 - 1e-6 && Math.floor(g + 1e-6) % 2 === hang % 2 ? 0 : 1 }); // dòng trên tắt trước, dòng dưới tắt khung kế
+/** 020 đo lại 01/01/2027: 6 khung trước lúc mất, dòng trên tắt ở khung 0 và 2, dòng dưới tắt ở khung 1 và 3, đứng đủ hai khung rồi mất hẳn. Dùng với raLech -6. */
+const RA_CHOP_TRUOC: RaRieng = (g, hang = 0) => (g >= 6 ? null : { duc: g < 4 - 1e-6 && Math.floor(g + 1e-6) % 2 === hang % 2 ? 0 : 1 });
 /** 020, 120: chữ đặc ngay khung đầu, không có mức mờ giữa. */
 const TAY_NHAY: Vao = { ...TAY_BANG, tuDo: (k) => ({ y: quangVao(TAY_BANG, k) }) }; // 120: trượt thẳng, không chếch (đo lại 27/12: hai đầu lệch nhau không quá 1 px)
 const HIEN_DAC: Vao = { ...VAO.hien, tuDo: () => ({}) };
@@ -184,6 +184,16 @@ const trangSauDau = (em: boolean): KieuMo["dung"] => (cau) => {
     return { n, khe: 12, de: sauTay ? (em ? 0.3 : 0.12) * co : -14, cat: sauTay ? 8 : undefined, buoc: (sauTay ? (em ? 0.58 : 0.5) : em ? 0.7 : 0.775) * co, lui: em ? 0 : (rong - beNgangNhom(n)) / 2 };
   }));
 };
+
+/** 020 «Like / *Actually*» đo lại 01/01/2027: màu hiện = 248 trừ màu nền (đảo thuần, không kéo sáng nền), bóng rơi thẳng xuống 5,4 px nhoè 2,4 đậm 26%; hai dòng canh giữa, chân cách chân 249 px. */
+const DAO_020: Mieng["ton"] = { dao: "#F8F9F8" };
+const nhayDen: KieuMo["dung"] = (cau) => {
+  const [dung, xien] = [322.9, 307.3];
+  const to = (d: Cum[]) => tron(d, (c) => (c.loai === "khoa" ? chu(c.s, "daoXien", xien, HIEN_DAC, { ton: DAO_020, lop: 1, chop: [2, 4], bong: BONG_020 }) : chu(c.s, "daoDung", dung, HIEN_DAC, { ton: DAO_020, lop: 1, chop: true, bong: BONG_020 })), 0.2 * xien);
+  const cac = cau.map(to); const rong = mepRong(cac);
+  return doc(cac.map((n, i): HangXep => ({ n, khe: 12, de: -14, buoc: 249, lui: (rong - beNgangNhom(n)) / 2 + (co_(cau[i], "khoa") ? 0 : 3.7), cacLui: [] })));
+};
+const BONG_020: Mieng["bong"] = [0, 5.4, 2.4, 0.26];
 
 /* ---------- 5. difference-blend-chest-stack (011) ---------- */
 // 29/12 đo từng khung bằng bam33.py (work/2026-12-27-ttg-pro/dong/33): số = còn cách chỗ yên bao nhiêu px, vào từ trái. Dòng một và ba trườn gần 50 khung mới đứng hẳn;
@@ -329,9 +339,10 @@ export const KIEU: Record<string, KieuMo> = {
     dung: motTuKhongLo("grotDam", vai("daoGrot6"), 250, NAY), nhip: (_i, m) => (m.lop === 9 ? 0 : 3), ra: "cat", raLech: () => 0, bong: [0, 0, 0, 0],
   },
   "difference-white-behind-head": {
+    nhipGoc: true,
     gian: { grotDam: -0.065, grotNghieng: -0.065 }, // đo gốc 26/12: work/2026-12-24-chu-melissaorta/ma-89/gian-chu.tsv
     nguon: "020 «Like / Actually» nháy; dòng _viết tay_ vàng vắt chân từ to là 120 «Easy / For you»",
-    dung: trangSauDau(false), nhip: (_i, m) => m.hang * 10, chop: [1, 3], ra: RA_CHOP_TRUOC, raLech: () => -8, bong: [2, 4, 5, 0.2],
+    dung: (cau, o) => (cau.some((d) => co_(d, "mem")) ? trangSauDau(false)(cau, o) : nhayDen(cau, o)), nhip: (_i, m) => m.hang * 10, chop: [1, 3], ra: RA_CHOP_TRUOC, raLech: () => -6, bong: [2, 4, 5, 0.2],
   },
   "difference-white-behind-head-tay": {
     gian: { grotDam: -0.065 },

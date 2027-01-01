@@ -16,12 +16,12 @@ const VAI_THEM = {
   daoNghieng6: { ho: "MoInterTight", net: 600, nghieng: true, gian: -0.045 },
   daoGrot6: { ho: "MoInterTight", net: 600, gian: -0.03 },
   daoSerifDung: { ho: "MoNewsreader", net: 500, gian: -0.07 }, // 042: nét đều kiểu Times, Playfair tương phản quá gắt
-  daoThua: { ho: "MoInterTight", net: 600, gian: 0.045 }, // «everyday» 097: chỗ duy nhất trong họ này để thưa
+  daoThua: { ho: "MoKhoiDung", net: 600, gian: 0.0652 }, // «everyday» 097: chỗ duy nhất trong họ này để thưa; dò khớp từng điểm ảnh 01/01/2027
+  daoTiro: { ho: "MoTiro", net: 400, nghieng: true, gian: -0.0191, ep: 0.99 }, // «Buyers» 097
   daoSat: { ho: "MoInterTight", net: 580, gian: -0.07 }, // «Whether Your» 043: siết tới khi t, h, e chạm nhau
   daoHoa: { ho: "MoStix", net: 520, nghieng: true, gian: -0.02 }, // RADAR 108: nét ngang dày, không mảnh như Noto Display
   daoNghieng4: { ho: "MoInterTight", net: 400, nghieng: true, gian: 0 }, // «everyone's» 108
   daoTay: { ho: "MoLuxurious", net: 400, gian: -0.01, gianTu: 0.06 }, // «Price» 042
-  daoSerif6: { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.02 },
   daoCastoro: { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.0177 }, // «wait» 121: dò khớp từng điểm ảnh 01/01/2027
   daoSo: { ho: "MoSoNguc", net: 900, gian: 0 }, // «19», «10» 011: số có mỏ xéo, đuôi 9 thẳng, lỗ tròn nhỏ; Poppins sai dáng (anh Long 29/12)
   daoSerifManh: { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.068 },
@@ -84,26 +84,37 @@ const lockup: KieuMo["dung"] = (tho) => {
   }));
 };
 
+const noi = (b: readonly number[], k: number) => { const i = Math.min(b.length - 1, Math.max(0, Math.floor(k))); const s = b[Math.min(b.length - 1, i + 1)]; return b[i] + (s - b[i]) * Math.min(1, Math.max(0, k - i)); };
 /* ---------- 2. difference-pastel-keyword (097, 043, 108, 042) ---------- */
-const PASTEL = { lam: "#9AAFF8", ket: "#CFFCF6", chanh: "#FBFEB8", kem: "#F0F3BE", luc: "#96FF9B" } as const;
+const PASTEL = { lam: "#91ADFE", ket: "#CFFCF6", chanh: "#FBFEB8", kem: "#F0F3BE", luc: "#96FF9B" } as const;
 const TU_PHAI: Vao = { D: 51, r: 0.7, mo: 8, huong: "trai", nhoe: 0.25 };
-const LEN_CHAM: Vao = { D: 215, r: 0.8, mo: 8, huong: "len", nhoe: 0.04 };
+/** 097 «Buyers / everyday» đo lại 01/01/2027 (dong/31/do31.py), mỗi số một khung 30 hình/giây: từ to trồi 197 px, từ nhỏ trượt 51 px từ phải; không khung nào nhoè. Độ rõ từ to tính theo ánh sáng tuyến tính (`tuyen`). */
+const Y_097 = [197.1, 150, 117, 94.2, 76.6, 62.8, 51.6, 42.5, 34.8, 28.6, 23.2, 18.7, 14.9, 11.8, 9, 6.8, 5, 3.4, 2.3, 1.5, 0.8, 0.4, 0] as const;
+const RO_097 = [0.23, 0.38, 0.53, 0.69, 0.75, 0.8, 0.84, 0.88, 0.9, 0.92, 0.94, 0.955, 0.965, 0.975, 0.98, 0.985, 0.99, 0.995, 1] as const;
+const X_097 = [51.1, 35.9, 26.6, 19.7, 14.4, 10.2, 7.1, 4.5, 2.6, 1.1, 0.4, 0] as const;
+const RO_097_NHO = [0.323, 0.536, 0.63, 0.715, 0.789, 0.832, 0.928, 0.939, 0.99, 1] as const;
+const LEN_CHAM: Vao = { D: 197, r: 0.8, mo: 8, huong: "len", nhoe: 0, tuDo: (k) => ({ y: noi(Y_097, k), duc: noi(RO_097, k) }) };
+const TRUOT_NHO: Vao = { D: 51, r: 0.7, mo: 8, huong: "trai", nhoe: 0, tuDo: (k) => ({ x: noi(X_097, k), duc: noi(RO_097_NHO, k) }) };
+/** Cả hai từ mờ tại chỗ trong bốn khung; từ nhỏ (có `ra`) giữ rõ lâu hơn. */
+const RA_097: RaRieng = (g, _h, rieng) => (g >= 4 ? null : { duc: noi(rieng ? [1, 0.885, 0.745, 0.38, 0] : [1, 0.87, 0.6, 0.29, 0], g) });
 const TO_RA = [307, 320, 337, 366, 405, 454, 478, 491, 504, 508, 515, 520, 523, 526, 528, 530, 531, 532, 533]; // bề rộng RADAR từng khung
 const PHONG_TAI_CHO: Vao = { D: 0, r: 0.5, mo: 1, huong: "len", nhoe: 0, tuDo: (k) => { const i = Math.min(TO_RA.length - 1, k); const a = Math.floor(i); return { co: (TO_RA[a] + ((TO_RA[a + 1] ?? 533) - TO_RA[a]) * (i - a)) / 533 }; } };
 /** bật cứng, đủ sáng ngay khung đầu: để cú chớp một khung nào cũng rõ */
 const VAO_CUNG: Vao = { ...VAO.hien, tuDo: () => ({}) };
-type Pastel = { to: TenVai; /** cỡ từ to, mặc định CO_PASTEL */ coTo?: number; nho: TenVai; mau: readonly string[]; vao: Vao; hoa?: boolean; can: "trai" | "giua" | "phai"; chop?: boolean; /** cỡ từ nhỏ so với từ to */ tiLe: number; /** nền trắng gắt lật từ to ra tím, nâu: không cho tối hơn màu này */ san?: string };
+type Pastel = { to: TenVai; /** cỡ từ to, mặc định CO_PASTEL */ coTo?: number; nho: TenVai; mau: readonly string[]; vao: Vao; hoa?: boolean; can: "trai" | "giua" | "phai"; chop?: boolean; /** cỡ từ nhỏ so với từ to */ tiLe: number; /** 097: số đo riêng của hàng nhỏ, cả hàng vào một khối */ nhoRieng?: { co: number; buoc: number; lui: number; vao: Vao; bong: Mieng["bong"] }; /** nền trắng gắt lật từ to ra tím, nâu: không cho tối hơn màu này */ san?: string };
 const CO_PASTEL = 260;
 const pastel = (p: Pastel): KieuMo["dung"] => (tho) => {
   const cau = canKhoa(tho).map((d) => (p.hoa ? d.map((c) => (c.loai === "khoa" ? { ...c, s: c.s.toLocaleUpperCase("vi") } : c)) : d));
   const thuTu = cau.map((d, i) => (co_(d, "khoa") ? cau.slice(0, i).filter((x) => co_(x, "khoa")).length : -1));
-  const veTo = (c: Cum, i: number) => chu(c.s, p.to, p.coTo ?? CO_PASTEL, p.vao, { ton: { dao: p.mau[thuTu[i] % p.mau.length] }, lop: 9, chop: p.chop, ruc: p.san ? { nhan: 1, san: p.san } : undefined });
+  const veTo = (c: Cum, i: number) => chu(c.s, p.to, p.coTo ?? CO_PASTEL, p.vao, { ton: { dao: p.mau[thuTu[i] % p.mau.length] }, lop: 9, chop: p.chop, tuyen: p.nhoRieng !== undefined, ruc: p.san ? { nhan: 1, san: p.san } : undefined });
   const rongTo = mepRong(cau.flatMap((d, i) => (co_(d, "khoa") ? [ngang(d.filter((c) => c.loai === "khoa").map((c) => veTo(c, i)), 40)] : [])));
-  const nho = coNho(p.tiLe * CO_PASTEL, rongTo, cau.length * CO_PASTEL * 0.9);
-  const veNho = (c: Cum) => (c.loai === "mem" ? chu(chuTay(c.s), "allura", 2 * nho, TU_PHAI, { lop: 10 }) : tungTu(c.s, p.nho, nho, TU_PHAI, { lop: 10 }));
+  const q = p.nhoRieng;
+  const nho = coNho(q?.co ?? p.tiLe * CO_PASTEL, rongTo, cau.length * CO_PASTEL * 0.9);
+  const veNho = (c: Cum) => (c.loai === "mem" ? chu(chuTay(c.s), "allura", 2 * nho, TU_PHAI, { lop: 10 }) : q ? chu(c.s, p.nho, nho, q.vao, { lop: 10, bong: q.bong, ra: { tre: 0, D: 0, het: 4, mu: 1 } }) : tungTu(c.s, p.nho, nho, TU_PHAI, { lop: 10 }));
   return doc(cau.map((d, i): HangXep => {
     const n = tron(d, (c) => (c.loai === "khoa" ? veTo(c, i) : veNho(c)), 0.24 * nho);
-    if (co_(d, "khoa")) return { n, khe: 10, de: 8, lui: 0, cacLui: [] };
+    if (co_(d, "khoa")) return { n, khe: 10, de: q ? undefined : 8, lui: 0, cacLui: [] }; // 097: từ nhỏ đứng trước không đè đỉnh chữ hoa
+    if (q && i > 0 && co_(cau[i - 1], "khoa")) return { n, khe: 3, de: 3, buoc: q.buoc, lui: q.lui, cacLui: [] };
     const du = rongTo - beNgangNhom(n);
     const [a, b] = p.can === "giua" ? [du / 2 - 60, du / 2 + 60] : [12, Math.max(12, du - 12)];
     const dau = p.can === "giua" ? du / 2 : p.can === "phai" && i < thuTu.indexOf(0) ? du : 12;
@@ -146,7 +157,6 @@ const X_121 = [30.4, 29.2, 26.6, 21.9, 15.3, 8.1, 1.2, -4.8, -9.3, -12, -12.8, -
 const Y_121 = [-33, -18.8, -19.1, -17.2, -12.7, -7.7, -3.4, -0.5, 0.8, 0.6, -0.3, -1.2, -1.3, -0.7, 0.1, 0] as const;
 const CO_121 = [1.045, 1.0436, 1.041, 1.039, 1.0357, 1.0325, 1.0286, 1.0246, 1.0207, 1.017, 1.0134, 1.0102, 1.0068, 1.0034, 1] as const;
 const RO_121 = [0.4, 0.655, 0.85, 0.95, 0.98, 1] as const;
-const noi = (b: readonly number[], k: number) => { const i = Math.min(b.length - 1, Math.max(0, Math.floor(k))); const s = b[Math.min(b.length - 1, i + 1)]; return b[i] + (s - b[i]) * Math.min(1, Math.max(0, k - i)); };
 const ROI_NHE: Vao = { D: 33, r: 0.7, mo: 5, huong: "xuong", nhoe: 0, tuDo: (k) => ({ x: noi(X_121, k), y: noi(Y_121, k), co: noi(CO_121, k), duc: noi(RO_121, k), nhoeY: k < 1 ? 2.5 * (1 - k) : 0 }) };
 /** Nhoè chỉ lúc bật lên; tới đỉnh lần đầu là nét hẳn, quãng rơi về và nảy lại không nhoè (046, khung +433). */
 const NAY_LEN = bang([220, 150, 85, 30, -10, -35, -45, -40, -25, -6, 12, 21, 23, 19, 12, 6, 2, 0], "len", 3, 0.42);
@@ -313,8 +323,9 @@ export const KIEU: Record<string, KieuMo> = {
     dung: lockup, nhip: (_i, m) => m.hang + (m.lop === 1 ? 0 : m.lop === 9 ? 1 : m.lop === 8 ? 0 : 1.5), ra: raMo(6), raLech: (i, n) => (n - 1 - i) * 2, bong: [3, 4, 4, 0.5],
   },
   "difference-pastel-keyword": {
+    nhipGoc: true,
     nguon: "097 «Buyers / everyday», serif nghiêng xanh, sau đầu",
-    dung: pastel({ to: vai("daoSerif6"), coTo: 294, nho: vai("daoThua"), mau: [PASTEL.lam, PASTEL.ket, PASTEL.chanh], vao: LEN_CHAM, can: "trai", chop: true, tiLe: 0.26 }), nhip: nhipPastel(13), chop: [1], ...GOC_PASTEL,
+    dung: pastel({ to: vai("daoTiro"), coTo: 256.3, nho: vai("daoThua"), mau: [PASTEL.lam, PASTEL.ket, PASTEL.chanh], vao: LEN_CHAM, can: "trai", chop: true, tiLe: 0.26, nhoRieng: { co: 54.4, buoc: 45, lui: 8.4, vao: TRUOT_NHO, bong: [1, 1, 2, 0.2] } }), nhip: (_i, m) => (m.lop === 9 ? m.hang * 4 : m.hang === 0 ? 0 : 12 + m.hang), chop: [1], ...GOC_PASTEL, ra: RA_097,
   },
   "difference-pastel-keyword-sans": {
     nguon: "043 «Whether Your / Buying», «Or Investing»: gọi hai lần, một sau đầu, một trước ngực",

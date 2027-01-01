@@ -9,6 +9,7 @@ import { chiaTu, demTu, tachCau } from "./khoa";
 import { KIEU_MO, type KieuMo, type TuyChon, tenKieu } from "./kieu";
 import { type BonGoc, gocLuc, maTran } from "./mat";
 import { TiaSang } from "./TiaSang";
+import { baKenh } from "./tron-tuyen";
 import { VAI, type Vai, doChu, kheTu, useFontSan } from "./phong";
 import { type Bong, type Khoi, type Mieng, type Neon, type Ton, NAC, coBong, sac, vuaHop, voiGian } from "./xep";
 
@@ -119,7 +120,7 @@ export const VeLop: React.FC<VeProps> = ({ m, s, bong, lop, x, y, cuonY, duc, ta
   return mat ? <div style={{ position: "absolute", left: 0, top: 0, width: 1, height: 1, transformOrigin: "0 0", transform: mat, mixBlendMode: tron }}>{than}</div> : than;
 };
 /** Từ đảo màu có bóng thì vẽ hai lớp anh em: bóng trộn thường, rồi chữ trộn difference. */
-const VeMieng: React.FC<Omit<VeProps, "lop">> = (p) => (p.m.thau ? <>{p.bong ? <VeLop {...p} lop="bong" /> : null}<VeLop {...p} m={{ ...p.m, ton: { dao: "#fff" } }} bong={null} lop="chu" /><VeLop {...p} bong={null} duc={p.duc * (1 - p.m.thau)} lop="chu" /></> : laDao(p.m.ton) && (p.bong || p.m.dam || p.m.ruc) ? <>{p.bong ? <VeLop {...p} lop="bong" /> : null}{p.m.dam ? <VeLop {...p} bong={null} duc={p.duc * Math.min(1, p.m.dam)} lop="dam" /> : null}<VeLop {...p} lop="chu" />{p.m.ruc ? <VeLop {...p} bong={null} lop="nhan" /> : null}{p.m.ruc?.san ? <VeLop {...p} bong={null} lop="san" /> : null}</> : <VeLop {...p} lop="ca" />);
+const VeMieng: React.FC<Omit<VeProps, "lop">> = (p) => (p.m.tuyen && laDao(p.m.ton) && p.s.duc * p.duc < 0.995 ? <>{baKenh(p.m.ton.dao, p.s.duc * p.duc).map(({ dao, duc }, j) => <VeLop key={j} {...p} m={{ ...p.m, ton: { dao } }} s={{ ...p.s, duc }} duc={1} bong={null} lop="chu" />)}</> : p.m.thau ? <>{p.bong ? <VeLop {...p} lop="bong" /> : null}<VeLop {...p} m={{ ...p.m, ton: { dao: "#fff" } }} bong={null} lop="chu" /><VeLop {...p} bong={null} duc={p.duc * (1 - p.m.thau)} lop="chu" /></> : laDao(p.m.ton) && (p.bong || p.m.dam || p.m.ruc) ? <>{p.bong ? <VeLop {...p} lop="bong" /> : null}{p.m.dam ? <VeLop {...p} bong={null} duc={p.duc * Math.min(1, p.m.dam)} lop="dam" /> : null}<VeLop {...p} lop="chu" />{p.m.ruc ? <VeLop {...p} bong={null} lop="nhan" /> : null}{p.m.ruc?.san ? <VeLop {...p} bong={null} lop="san" /> : null}</> : <VeLop {...p} lop="ca" />);
 
 /** Đường cuộn đo ở mốc 103 từng khung 29/12, khung 0 = một khung sau lúc dòng ba vào. */
 const CUON = [0.05, 0.48, 1.16, 2.2, 3.9, 6.4, 9.95, 15.3, 21.7, 28.2, 33.8, 38.4, 42, 45.2, 47.5, 49.5, 51.4, 53, 54.2, 55.3, 56.4, 57.2, 57.8, 58.4, 58.9, 59.2, 59.4, 59.5, 59.6, 59.7].map((x) => x / 59.7);

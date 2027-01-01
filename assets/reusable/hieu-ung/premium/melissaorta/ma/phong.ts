@@ -33,6 +33,7 @@ const TEP: Array<[string, string, FontFaceDescriptors]> = [
   ["MoKhoiBac", "KhoiBacVN-VF.ttf", { weight: "100 900" }], // 030: Inter, chữ l có đuôi cong (assets/reusable/fonts/khoi-bac)
   ["MoNem", "NemSerifVN-900.ttf", { weight: "900", style: "italic" }], // 088: Source Serif 4 Black Italic, chữ S vót nhọn chân nêm theo gốc (assets/reusable/fonts/nem-serif)
   ["MoSapChay", "SapChayVN.ttf", {}], ["MoXoanOc", "XoanOcVN.ttf", {}], // 054: chữ sáp chảy và serif có O xoắn ốc, H đuôi vẩy, vẽ theo khung gốc (assets/reusable/fonts/sap-chay, xoan-oc)
+  ["MoTiro", "TiroVN-Italic.ttf", { weight: "400", style: "italic" }], // 097 «Buyers»: Tiro Italic, đúng font gốc, đã thêm dấu Việt (assets/reusable/fonts/tiro-vn)
   ["MoKhoiDao", "KhoiDaoVN-600.ttf", { weight: "600" }], ["MoKhoiDao", "KhoiDaoVN-Italic-620.ttf", { weight: "620", style: "italic" }], // 020: thân Inter Tight, từng chữ cái đo theo gốc; e c cắt ngang, l đuôi cong, chấm i to (assets/reusable/fonts/khoi-dao)
   ["MoSoNguc", "SoNguc-900.ttf", { weight: "900" }], // 011: chỉ có chữ số, vẽ theo khung gốc (assets/reusable/fonts/so-nguc-melissa)
   ["MoBaloo", "Baloo2-ExtraBold.ttf", { weight: "800" }], ["MoOswald", "Oswald-VF.ttf", { weight: "200 700" }], ["MoBodoni", "LibreBodoni-Italic-VF.ttf", { weight: "400 700", style: "italic" }],

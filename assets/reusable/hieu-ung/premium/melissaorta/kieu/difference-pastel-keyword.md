@@ -2,13 +2,18 @@
 
 Từ khoá to tô một màu nhạt phẳng rồi trừ vào nền (difference), nên tự ra chuyển sắc và vệt sáng sống theo cảnh.
 
-**Họ:** Đảo màu nền · **Điểm:** 5/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
+**Họ:** Đảo màu nền · **Điểm:** 5/5 · **Đã dựng nhại:** rồi, bản 097 đo từng khung 01/01/2027, anh Long duyệt 01/01
 
-## Tiếng
+## Số đo đã dựng (mã: `nhom/dao-mau.tsx`, hàm `pastel`, số riêng ở `nhoRieng`)
 
-**B Gió sáng êm (Soft Whoosh)** · kêu: từ pastel trồi · vì sao: màu nhạt, êm. Mốc máy: `B@hien+2:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+- Câu mẫu đã duyệt: «*Khách* | hôm nay». Từ khoá nên ngắn: «Người mua» phải thu nhỏ gần một nửa mới vừa bề ngang. Dòng nhỏ có dấu cao dễ chạm chân chữ hoa («mỗi ngày» dưới K). Từ khoá có g, y, Q đứng bên trái thì đuôi chữ sát dòng nhỏ.
+- Font: từ to Tiro nghiêng (bản Việt `MoTiro`, `TiroVN-Italic.ttf`), cỡ 256,3, giãn -0,0191em; từ nhỏ `MoKhoiDung` 600, cỡ 54,4, giãn 0,0652em. Font to chưa có ký hiệu «₫»: đừng đặt giá kèm «₫» làm từ khoá.
+- Màu: đảo thuần `#91ADFE`. Gốc trộn độ rõ theo ánh sáng tuyến tính, nên lúc rõ dần và mờ dần vẽ ba lớp R, G, B (`tron-tuyen.ts`, cờ `tuyen`).
+- Nhịp (30 hình/giây): vào một phát. Từ to trồi 197 px trong 22 khung, tắt hẳn đúng một khung ở khung thứ hai; từ nhỏ vào sau 12 khung, trượt 51 px từ phải trong 11 khung. Ra: cả hai mờ tại chỗ trong 4 khung, từ nhỏ giữ rõ lâu hơn.
+- Khớp gốc 097: lệch lớn nhất 0,6 px; màu lệch trung bình 5-7 trên 255 mức, lớn nhất 16 lúc đang rõ dần.
+- Các biến thể `-sans`, `-chanh` (043), `-hoa` (108), `-bac-serif` (042) giữ đường cũ, chưa đo lại.
 
-## Công thức (đọc mắt, chưa dựng thử)
+## Công thức cũ (đọc mắt, chỉ để tham khảo)
 
 Chữ tô phẳng, mix-blend-mode: difference đặt trên video (sau đầu thì đặt lớp người tách nền lên trên; trước ngực thì trừ cả lên người). Màu tô đo được: xanh dương #9AAFF8, mòng két #CFFCF6, vàng chanh #FBFEB8 hoặc #F0F3BE, lục #96FF9B. Nền sáng cho bản đậm của màu, nền tối cho bản sáng. Cỡ: cao chữ hoa 86-218 px, rộng 320-830 px, serif nghiêng hoặc đứng nét 500, hoặc Helvetica Oblique 600, giãn 0 đến -0,05em. 1-3 từ nhỏ trắng thường, cỡ 0,17-0,5, có bóng 2px 3px 4-6px đậm 30-45%. Vào chọn một: (a) translateY 195 về 0, hệ số còn 0,86 mỗi khung trong 22 khung, mờ 0,3 lên 1 trong 17 khung; (b) scale 0,58 lên 1 trong 12 khung, cubic-bezier(.35,0,.1,1), mờ 1 ngay; (c) nháy theo khung [1,0,1,0,1,0,1]; (d) translateX +55 về 0 trong 10 khung. Từ nhỏ translateX +20 đến +60 về 0 trong 8-15 khung. Ra: mờ 4 khung, nháy ngược, hoặc tắt trong 1 khung.
 

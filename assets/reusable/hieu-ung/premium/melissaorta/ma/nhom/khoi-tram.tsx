@@ -54,7 +54,7 @@ const riseBehindHead: KieuMo = {
       return { n, khe: 0.07 * co, de: 0.2 * co, cat: 6, buoc: (i === 1 ? 0.58 : 0.669) * co, lui: i % 2 ? 18 : 0, nguong: 0.8 * co, cacLui: [0, 18, 36, 54, 72, 96, 120] };
     }));
   },
-  gian: { popDam: -0.033 }, nhip: (i) => (i < 3 ? [0, 1.5, 4][i] : 3 * i - 2), ra: "cat", raLech: () => 0, bong: BONG_KHOI,
+  gian: { popDam: -0.033 }, nhipGoc: true, /* vào theo DÒNG như gốc; dòng nhiều từ không bị tách rời */ nhip: (_i, m) => (m.hang < 3 ? [0, 1.5, 4][m.hang] : 3 * m.hang - 2), ra: "cat", raLech: () => 0, bong: BONG_KHOI,
 };
 
 // ───────── 2. serif-sandwich-lock (072 «A bunch / of new homes / for sale») ─────────

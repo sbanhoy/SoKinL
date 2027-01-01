@@ -97,6 +97,7 @@ export const KIEU_MO: Record<string, KieuMo> = {
   ...KIEU_KHOI,
   ...KIEU_MAT,
   "heavy-lowercase-interlock-rise": {
+    nhipGoc: true,
     nguon: "006 «Now / this / home»",
     dung: (cau) => khoiTho(cau, { co: [134, 153, 178], de: [0.225, 0.25], lech: [0, -55], buoc: 0.47, bac: "bac" }),
     nhip: (i) => [0, 5, 10.5][i] ?? 10.5 + 5 * (i - 2), lacTu: lacTroiTu, ra: "hut", raLech: () => 0, bong: [4, 5, 5, 0.3], // 006 cụm đầu: cả khối nhoè toả về đỉnh đầu trong hai khung
@@ -109,6 +110,7 @@ export const KIEU_MO: Record<string, KieuMo> = {
     theoTre: { vao: (o, m) => vaoGach(o, chatGach(m), m.co === CO_GIUA * PG || m.co === CO_TRUOC * PG ? 0.8 : undefined), ra: (g, o, m) => raGach(g, o, chatGach(m)) },
   },
   "difference-word-flicker-lockup": {
+    nhipGoc: true,
     gian: { grotManh: -0.07, poltawski: -0.09, popDam7: -0.076 }, // 127 đo lại 29/12: khớp điểm ảnh với font
     nguon: "127 «how / Big?», 036, 079",
     dung: (cau, o) => {
@@ -124,6 +126,7 @@ export const KIEU_MO: Record<string, KieuMo> = {
     theoTre: { vao: (_o, m) => (m.chop ? vaoChop("dao") : m.vao), ra: (g, _o, m) => raChop(g, 24.25, 1, m.chop ? "dao" : "trang") },
   },
   "script-serif-over-heavy-sandwich": {
+    nhipGoc: true,
     gian: { popDam: -0.065, grotManh: -0.074, greatVibes: -0.0395 }, // 036 đo lại 29/12: khớp điểm ảnh với font; từ khoá là nét 800, không phải 700
     nguon: "036 «near / Sunshine / Boulevard»",
     dung: (cau, o) => doc(cau.map((d): HangXep => {
@@ -157,6 +160,7 @@ export const KIEU_MO: Record<string, KieuMo> = {
     nhip: (i, m) => (m.lop === 9 ? 0 : m.hang === 0 ? 1 + i * 7 : Math.max(8, 2 + i * 4)), ra: "mo", raLech: () => 0, bong: [6, 6, 7, 0.42],
   },
   "two-line-roll-up": {
+    nhipGoc: true,
     gian: { grotVua: -0.04 }, // đo gốc 26/12: work/2026-12-24-chu-melissaorta/ma-89/gian-chu.tsv
     nguon: "103 «Homes priced / On hope / Instead of data»",
     dung: (cau) => {

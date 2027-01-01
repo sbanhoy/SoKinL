@@ -4,6 +4,8 @@ Luôn chỉ còn hai dòng: dòng mới vào dưới, cả khối cuộn lên, d
 
 **Họ:** Khoá hai, ba dòng · **Điểm:** 4/5 · **Đã dựng nhại:** mốc 103 khớp 88/100
 
+- **Trong video thật:** cả câu vào một phát, giữ nhịp gốc (`nhipGoc`); khai ở `chu/dung/mot-phat.json` (anh Long 01/01/2027).
+
 ## Tiếng
 
 **B Gió sáng êm (Soft Whoosh)** · kêu: sớm hơn chữ khoảng 0,2 giây, đuôi trôi theo cú cuộn · vì sao: cuộn êm, gốc có tiếng thật. Mốc máy: `B@mo-6:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.

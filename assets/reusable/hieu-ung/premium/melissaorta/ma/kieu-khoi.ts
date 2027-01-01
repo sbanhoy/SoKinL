@@ -161,6 +161,7 @@ export const KIEU_KHOI: Record<string, KieuMo> = {
     dung: bacThang("quetLac"), nhip: (_i, m) => m.hang * 8, ra: "cat", raLech: () => 0, bong: [0, 0, 4.5, 0.26],
   },
   "spread-over-heavy-pendulum": {
+    nhipGoc: true,
     nguon: "094 «it isn't the / numbers»",
     dung: (cau) => {
       const cap: Array<{ nho: Cum[]; to: Cum[] }> = [];

@@ -17,6 +17,7 @@ Gốc: «how / Big?», rồi người kia đáp «I don't / know» (kiểu `thin
 - **Chớp:** từ đảo màu tắt hẳn ở khung 10-11, 14-15, 18-19 kể từ lúc vào.
 - **Ra:** cả khối nhích êm rồi vút lên trong 48 khung; cụm đáp đi sau, 27 khung, tắt gần cùng lúc (`raChop`).
 - **Màu:** gốc đảo thuần, tường #c4cccb ra #3b3334; bản này sẫm hơn một chút (0,35 trong `damNenSang`). Nền xám dưới khoảng 150 thì từ đảo màu vẫn kém nổi, nên đổi kiểu khác; chỗ đè lên chữ trắng thì đen.
+- **Trong video thật:** cả câu vào một phát, giữ nhịp gốc (`nhipGoc`); khai ở `chu/dung/mot-phat.json` (anh Long 01/01/2027).
 - **Câu Việt đã duyệt:** «bao / *Lớn?*», «tôi đâu / *hay*». Dòng dưới của cụm đáp tránh dấu trên thì hai dòng mới khít.
 - **Lệch còn lại:** lúc đứng yên lệch tối đa 6 px, đỉnh chữ «h» cao hơn 10 px.
 

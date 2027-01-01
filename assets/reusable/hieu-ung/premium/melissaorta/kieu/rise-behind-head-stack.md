@@ -16,6 +16,7 @@ Gốc: «Oh / hey / guys», khung 60 hình/giây. Khác với mục «Công th�
 - **Vào:** cả ba từ trồi từ sau đầu, dòng hai trễ 3 khung, dòng ba trễ 8 khung so với dòng một. Về chỗ trong 26 đến 28 khung, không vọt. Bảng `KHOI_Y`, `KHOI_RO` trong `dong.ts` (`vaoKhoi`).
 - **Ra:** cắt cứng, không mờ.
 - **Màu:** đen #000 xen trắng; bóng 5 5 nhoè 5 đậm 0,3, chỉ đổ sang phải và xuống.
+- **Trong video thật:** cả câu vào một phát, giữ nhịp gốc (`nhipGoc`); khai ở `chu/dung/mot-phat.json` (anh Long 01/01/2027). Vào theo dòng, không theo từ.
 - **Câu Việt đã duyệt:** «Alo / cả / nhà». Dòng ba có dấu cao nằm dưới đuôi y thì bị đẩy sang phải («ghê», «quá»): chọn câu khác.
 - **Lệch còn lại:** đứng yên tối đa 2 px, lúc bay tối đa khoảng 5 px (khung đầu của «hey» số đo không tin được). Chưa thử trên clip người cử động. Dòng *từ khoá* nở to (mốc 085) chưa đo lại.
 

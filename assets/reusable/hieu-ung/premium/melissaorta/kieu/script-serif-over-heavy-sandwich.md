@@ -17,6 +17,7 @@ Gốc: «near / Sunshine / Boulevard», khung 60 hình/giây. Khác với mục 
 - **Chớp:** Boulevard tắt hẳn ở khung 13-14, 17-18, 21-22 kể từ lúc vào.
 - **Ra:** cả khối mờ tại chỗ trong 6 khung, chữ tay nhạt trước (`raGap`).
 - **Màu:** chữ tay đảo màu nền, `damNenSang` 0,35. Nền xám dưới khoảng 150 thì chữ tay chìm, nên đổi kiểu khác.
+- **Trong video thật:** cả câu vào một phát, giữ nhịp gốc (`nhipGoc`); khai ở `chu/dung/mot-phat.json` (anh Long 01/01/2027).
 - **Câu Việt đã duyệt:** «gần / *Sân chơi* / Ánh Dương». Đuôi g, p, y của dòng đậm có thể che đầu chữ hoa của dòng tay («Công viên» che «D»): chọn câu không có đuôi.
 - **Lệch còn lại:** lúc đứng yên khoảng 1 đến 3 px. Chưa thử trên clip người cử động.
 

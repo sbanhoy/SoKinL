@@ -19,6 +19,7 @@ Ba đến bốn từ chữ thường siêu đậm, mỗi từ một dòng, trồ
 - **Cụm một ra:** bị hút về đỉnh đầu ở khung 51-54, tâm hút (546, 800) (`NAC_HUT`). Loé từ khung 55 (`LoeTruot`): cảnh cháy sáng, vọt lên rồi trượt xuống, dừng ở khung 23 sau loé.
 - **Cụm hai:** catching tắt ở khung 80-81, 84-85, 88-89. Tan từng dòng: is 155-162, worth 160-167, catching 163-170.
 - **Chất:** this là bạc vệt dọc (`bac`), worth là bạc vệt ngang (`bacNgang`).
+- **Trong video thật:** cả câu vào một phát, giữ nhịp gốc (`nhipGoc`); khai ở `chu/dung/mot-phat.json` (anh Long 01/01/2027).
 - **Câu Việt đã duyệt:** «Nay / em / khoe», rồi «nhà / em / trong xanh».
 - **Dấu tiếng Việt:** dấu của dòng dưới không được chạm dòng trên, kể cả khi dòng trên là bạc, vì bạc có mảng trắng («mất» từng đọc thành «mât»). Câu có dấu mũ, sắc ở dòng dưới thì dòng tự giãn ra.
 - **Lệch nhỏ còn lại:** is sáng lên chậm hơn gốc khoảng 1 khung (khung 61-62); vệt bạc của worth hơi rộng hơn gốc.

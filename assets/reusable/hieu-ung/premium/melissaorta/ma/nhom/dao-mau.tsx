@@ -348,6 +348,7 @@ export const KIEU: Record<string, KieuMo> = {
     dung: trangSauDau(true), nhip: (_i, m) => (m.lop === 9 ? 0 : 1), ra: raBay(262, 11, 1.9, 16), raLech: () => 0, bong: [2, 3, 4, 0.35],
   },
   "difference-blend-chest-stack": {
+    nhipGoc: true,
     nguon: "011 «¡Atención / Lehigh / Acres»: trắng thường, nửa đảo, đảo hẳn",
     dung: nguc, nhip: (_i, m) => (m.hang ? 13 : 0), ra: RA_TAI_CHO, raLech: () => 0, bong: [2, 3, 5, 0.16],
   },

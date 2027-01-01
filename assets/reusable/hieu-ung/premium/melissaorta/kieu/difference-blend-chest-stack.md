@@ -4,6 +4,8 @@ Chữ trắng trước ngực hoà trộn Difference: trắng trên áo đen, xa
 
 **Họ:** Đảo màu nền · **Điểm:** 5/5 · **Đã dựng nhại:** rồi, v2, anh Long duyệt 29/12/2026 («Giống rồi»)
 
+- **Trong video thật:** cả câu vào một phát, giữ nhịp gốc (`nhipGoc`); khai ở `chu/dung/mot-phat.json` (anh Long 01/01/2027).
+
 ## Tiếng
 
 **A Gió sáng, bật gấp (Bright Whoosh)** · kêu: khối trước ngực vào · vì sao: khoá khối đảo màu. Mốc máy: `A@nhanh:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.

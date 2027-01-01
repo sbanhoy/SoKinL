@@ -4,6 +4,8 @@ Ba từ nhỏ rải đều trên lưng một từ rất to, rơi quá đích r�
 
 **Họ:** Khoá hai, ba dòng · **Điểm:** 5/5 · **Đã dựng nhại:** mốc 094 khớp 86/100
 
+- **Trong video thật:** cả câu vào một phát, giữ nhịp gốc (`nhipGoc`); khai ở `chu/dung/mot-phat.json` (anh Long 01/01/2027).
+
 ## Tiếng
 
 **A Gió sáng, bật gấp + E Đập trầm điện ảnh (Bright Whoosh + Cinematic Impact)** · kêu: gió lúc rơi; đập trầm khi bắt đầu đu · vì sao: rơi 387 px rồi đu. Mốc máy: `A@nhanh:1 E@cham+2:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.

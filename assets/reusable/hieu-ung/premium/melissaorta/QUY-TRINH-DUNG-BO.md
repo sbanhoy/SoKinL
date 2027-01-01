@@ -1,6 +1,6 @@
 # Quy trình dựng lại một bộ chữ (bản nháp 30/12/2026)
 
-Gom từ các bộ đã duyệt. Đã thử ở bộ 22 (31/12): DSH đạt bước 1, tải font (bước 4), chụp ảnh câu khó (bước 10), chạy bộ kiểm (bước 11). Bộ 23 đang thử thêm: tách người (đạt), quét font bằng `chung-font.py` không dùng `Pool`. Bước 3, 5, 7, 8, 9 chưa thử.
+Gom từ các bộ đã duyệt. Đã thử ở bộ 22 (31/12): DSH đạt bước 1, tải font (bước 4), chụp ảnh câu khó (bước 10), chạy bộ kiểm (bước 11). Bộ 23 đang thử thêm: tách người (đạt), quét font bằng `chung-font.py` không dùng `Pool` (đạt). Bước 3, 5, 7, 8, 9 chưa thử.
 
 | # | Bước | Ai làm | Đạt khi |
 |---|---|---|---|
@@ -33,6 +33,7 @@ Dòng cuối 1, 2, 4 từ; có số («12,5 tỷ», «69 triệu»); dấu huy�
 - Nền thử còn sót đuôi chữ cũ nằm ngoài mặt nạ: phóng to quanh chỗ chữ gốc mà câu Việt không che.
 - Độ nhoè máy quay phải đo từng khung gốc (`net22.py`), đừng suy từ tốc độ.
 - Bộ kiểm xanh mà hình vẫn sai: luôn soi lưới cỡ lớn.
-- Bản chạy của kit chưa cập nhật thì ảnh thử là mã cũ: chép mã xong mới chụp.
+- Ảnh thử chụp từ bản chạy `~/.sokinl/review-bds/remotion-moi`, không phải từ kho: sửa mã xong phải `rsync -a remotion/src/ ~/.sokinl/review-bds/remotion-moi/src/` rồi mới chụp (bộ 23 soi nhầm mã cũ một lượt).
+- Component có lớp nối riêng (`bat-tieng/noi/*.tsx`) và hàm xếp riêng (`chu/dung/xep/*.mjs`), như BonGiong: thêm tham số hay đổi nhịp thì sửa cả hai nơi đó; khai `mot-phat.json` không có tác dụng.
 - Hộp chữ rộng hơn gốc thì khối tự phóng to, so cỡ bị lệch.
 - Kiểu vào một phát phải khai ở `mot-phat.json`, `mot-phat-xong.json` và bảng `RA`.

@@ -2,13 +2,23 @@
 
 Chữ trắng trừ nền đè lên ngực người (da hoá xanh lơ, tóc hoá trắng), vào rồi mới phóng to thêm một nhịp.
 
-**Họ:** Đảo màu nền · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
+**Họ:** Đảo màu nền · **Điểm:** 4/5 · **Đã dựng nhại:** rồi, bản 071 đo từng khung 01/01/2027, anh Long duyệt 01/01; bản 076 chưa đo lại
 
 ## Tiếng
 
 **H Bật tròn (UI Pop)** · kêu: nhịp phóng thứ hai · vì sao: phóng hai nhịp. Mốc máy: `H@cham:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
 
-## Công thức (đọc mắt, chưa dựng thử)
+## Số đo đã dựng, bản 071 (mã: `nhom/khoi-dau-b.tsx`, hàm `khoiNem`; tia ở `TiaToa.tsx`)
+
+- Câu mẫu đã duyệt: «_có_ | *ngay*». Phải có cụm `_giọng mềm_` thì mới ra bản này; không có thì ra bản Poppins (076).
+- Font: `MoNemXien` (`NemXienVN-800.ttf`), nét dò từ khung gốc, chữ còn lại từ Newsreader Italic 800. Từ khoá cỡ 257,6, chữ thường 150,1 màu `#ECEBEA`.
+- Nhịp (60 hình/giây): vào một phát, hai dòng cùng lúc. Từ khoá vào cỡ 0,745, chúc phải 4,5 độ, phóng lên 1 quanh khung 10-16, đu về thế chếch -2,7 độ trong khoảng 27 khung; chữ thường lướt 88 px từ trái trong 8 khung. Ra: từ khoá tắt phụt cùng tia, chữ thường mờ trong 3 khung.
+- Tia: color-dodge toả từ giữa từ khoá, làm sáng cả cảnh, không phủ lên chữ thường.
+- Khớp gốc 071, khung 19-46: lệch lớn nhất 0,45 / 0,91 px, góc 0,11 độ. Hai khung đầu quá mờ, vị trí là ngoại suy.
+- Đặt dòng: bước gốc 0,4715 cỡ chữ khi mực không chạm. Từ khoá có chữ cao, chữ hoa, số hoặc dấu trên thì dòng nhỏ tự dời vào chỗ trống, hết chỗ mới nới dòng.
+- Từ khoá nên một âm tiết: «Bình Thạnh» phải thu nhỏ nhiều mới vừa bề ngang.
+
+## Công thức cũ (đọc mắt, chỉ để tham khảo)
 
 Chữ trắng difference trên toàn video, không mặt nạ người. Serif nghiêng 900 thân 172 px rộng 454 px, hoặc Poppins 600 cao chữ x 88 px rộng 448 px. Nhịp 1: vào từ phải 25-50 px hoặc từ dưới 110 px trong 4-6 khung, cỡ ~0,75. Nhịp 2: scale 0,75-0,76 lên 1 trong 4 khung, bắt đầu ngay (071) hoặc sau ~270 ms (076). Từ phụ trắng thường cỡ 0,55-0,77 ngồi trên. Biến thể chữ hoa nghiêng: hiện từng ký tự lệch 20 ms. Riêng 071 thêm quầng sáng nền mềm bán kính ~200 px bật và tắt cùng chữ.
 

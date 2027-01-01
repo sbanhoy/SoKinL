@@ -8,7 +8,7 @@
 //     «client» Khối Đứng (từ Inter Tight 600) 192,8, «Voice» Castoro nghiêng 199,8, «memo» Inter Tight nghiêng 450 cỡ 115,1; bốn mảnh đứng yên theo màn hình.
 //     Màu mỗi điểm chữ đi theo độ sáng của nền ngay sau nó bằng một đường cong trơn (TONG_110); lúc vào còn nhạt rồi đậm dần, lúc ra ngả xám.
 //   difference-on-chest-two-step-pop (071, 076): chữ trắng difference trên ngực, cỡ ~0,75 lúc vào rồi phóng 0,75→1
-//     trong 4 khung; 071 serif nghiêng 900 (my trắng / land đảo màu, cỡ 140/236), 076 sans (And the mảnh, REPORTED
+//     trong 4 khung; 071 serif nghiêng (my trắng ngà 150 / land đảo màu 258, tia sáng toả quanh, đo lại 01/01/2027), 076 sans (And the mảnh, REPORTED
 //     đậm nghiêng, lineup đậm) — Việt hoá dùng _..._ cho lối serif, *...* cho từ đảo màu.
 //   metal-number-lockup (007): số kim loại cao 420 px (#949494, dải sáng #FDFDFD ~50 px nghiêng ~6 độ, dải phụ #C0C0C0),
 //     hai dòng trắng Poppins 800 x-height 108/128, chân cách 121 px, dòng đầu ăn vào số ~95 px và đè lên trên; vào:
@@ -18,10 +18,10 @@ import { staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import type { HopChu } from "../ChuMo";
 import { DAO } from "../do-nghe";
 import type { Vao } from "../dong";
-import { khoaHang, type Cum } from "../khoa";
+import { type Cot, type Cum, chongCot, doiCot, khoaHang } from "../khoa";
 import { type KieuMo, themKieu } from "../kieu";
 import { type TenVai, VAI, type Vai, doChu, kheTu, useFontSan } from "../phong";
-import { type HangXep, type Nhom, beNgangNhom, chu, doc, ngang } from "../xep";
+import { type HangXep, type Mieng, type Nhom, beNgangNhom, chu, doc, hop, ngang } from "../xep";
 
 const sat = (v: number) => Math.min(1, Math.max(0, v));
 /** Trị số ở khung lẻ của một bảng; hết bảng giữ số cuối. */
@@ -38,7 +38,6 @@ const KDB_CLIENT = themVai("kdbClient", { ho: "MoKhoiDung", net: 600, gian: -0.0
 const KDB_SERIF_GLOW = themVai("kdbSerifGlow", { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.0145 });
 const KDB_SERIF4 = themVai("kdbSerif4", { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.0262, ep: 0.872 });
 const KDB_SERIF5 = themVai("kdbSerif5", { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.0651, ep: 0.911 });
-const KDB_SERIF9 = themVai("kdbSerif9", { ho: "MoNotoSerif", net: 900, nghieng: true, gian: -0.035 });
 const KDB_POP6 = themVai("kdbPop6", { ho: "MoPoppins", net: 700, gian: -0.045 });
 const KDB_POP7N = themVai("kdbPop7N", { ho: "MoPoppins", net: 700, nghieng: true, gian: -0.045 });
 const KDB_GROT3N = themVai("kdbGrot3N", { ho: "MoInterTight", net: 450, nghieng: true, gian: -0.0295, ep: 0.966 });
@@ -424,46 +423,90 @@ const vaoNhay = (huong: "trai" | "phai" | "duoi", D: number, nhay: number): Vao 
 });
 const manhDong = (d: Cum[], vai: TenVai, co: number, vao: Vao, ton: "trang" | "dao", lop: number): Nhom =>
   ngang(d.flatMap((c) => c.s.split(/\s+/).filter(Boolean).map((w) => chu(w, vai, co, vao, { ton: ton === "dao" ? DAO : { mau: "#FFFFFF" }, lop, ...(ton === "dao" ? { dam: 0.6 } : {}) }))), 0.06 * co);
-/** 071 đo lại 27/12 (goc-lac-31-89.json, dải từng khung): «land» vào ở thế nghiêng xuống phải, đu ngược về thế nghiêng lên phải -4 độ trong 11 khung, vừa đu vừa trôi 40 px. */
-const DU_GOC = [2.4, 2.2, 1.8, 1, -0.1, -0.9, -1.5, -2.2, -2.8, -3.1, -3.5, -4]; const DU_X = [-40, -40, -40, -39, -37, -33, -26, -20, -13, -7, -2, 0];
-const duDua = (v: Vao): Vao => ({ ...v, tuDo: (k) => { const s = v.tuDo!(k); return { ...s, xoay: tra(DU_GOC, k), x: (s.x ?? 0) + tra(DU_X, k) }; } });
+/** 071 «my / land» đo lại từng khung 01/01/2027 (dong/32/khung32.py, bang32.py), mỗi số một khung 60 hình/giây kể từ lúc hai dòng cùng vào; x, y, nhoè tính px ở cỡ gốc. «land» vào nhỏ 0,745, chúc xuống phải, trồi lên vừa phóng vừa đu ngược về thế chếch lên phải; «my» lướt từ trái. */
+const CO_LAND = 257.59; const CO_MY = 150.11; const GIAN_LAND = 0.0038; const GIAN_MY = -0.0075;
+const KDB_LAND = themVai("kdbLand", { ho: "MoNemXien", net: 800, nghieng: true, gian: GIAN_LAND });
+const KDB_MY = themVai("kdbMy", { ho: "MoNemXien", net: 800, nghieng: true, gian: GIAN_MY });
+const LAND = {
+  x: [31.5, 12.8, -2, -12.2, -19.1, -23.6, -26, -26.7, -26.4, -25.5, -24.7, -24.4, -23.4, -21.3, -18.9, -16.2, -13.5, -10.7, -8, -5.5, -3.1, -0.9, 1.1, 2.7, 4.1, 5.2, 5.9, 6.3, 6.4, 6.4],
+  y: [-28.8, -29.4, -29.7, -29.6, -29.6, -29.4, -28.7, -27.6, -26.2, -23.9, -20, -13, -8.3, -5.9, -4.2, -3.1, -2.1, -1.5, -1, -0.6, -0.3, -0.1, 0, 0, 0, -0.1, -0.2, -0.5, -0.8, -1.3],
+  xoay: [4.5, 4.17, 3.78, 3.39, 3.18, 3.02, 2.77, 2.51, 2.23, 1.89, 1.55, 1.19, 0.84, 0.52, 0.19, -0.13, -0.48, -0.8, -1.12, -1.41, -1.7, -1.95, -2.16, -2.35, -2.51, -2.62, -2.7, -2.73, -2.74, -2.71],
+  co: [0.746, 0.745, 0.744, 0.747, 0.75, 0.754, 0.76, 0.77, 0.782, 0.803, 0.838, 0.904, 0.951, 0.973, 0.987, 0.996, 1.002, 1.006, 1.008, 1.009, 1.009, 1.009, 1.009, 1.007, 1.005, 1.003, 1, 0.997, 0.993, 0.987],
+  nhoe: [8, 5.7, 4, 2.9, 2.1, 1.3, 0.6, 0.7, 0.9, 1.4, 2.5, 2.7, 1.3, 1, 0.8, 0.9, 0.8, 0.8, 0.6, 0.6, 0.3, 0.1, 0],
+  duc: [0.07, 0.215, 0.355, 0.5, 0.64, 0.79, 0.935, 1],
+} as const;
+const MY = { x: [-88.3, -61.8, -37.2, -21.4, -11.1, -4.9, -1.5, -0.15, 0], nhoe: [22.8, 12, 8, 5.5, 2.8, 1.3, 0] } as const;
+const MY_RA = [0.89, 0.68, 0.43, 0];
+const laNem = (m: Mieng) => m.vai.startsWith(KDB_LAND) || m.vai.startsWith(KDB_MY);
+const vaoNem = (m: Mieng): Vao => ({ D: 0, r: 0.5, mo: 1, huong: "len", nhoe: 0, tuDo: (k) => {
+  const t = 2 * k;
+  if (!m.phat) { const c = m.co / CO_MY; return { x: c * tra(MY.x, t), nhoeX: c * tra(MY.nhoe, t) }; }
+  const c = m.co / CO_LAND;
+  return { x: c * tra(LAND.x, t), y: c * tra(LAND.y, t), xoay: tra(LAND.xoay, t), co: tra(LAND.co, t), nhoeX: c * tra(LAND.nhoe, t), duc: tra(LAND.duc, t) };
+} });
+/** Từ khoá tắt phụt cùng tia sáng; chữ thường mờ nốt trong ba khung 60 hình/giây. */
+const raNem = (g: number, _o: number, m: Mieng) => (!laNem(m) || m.phat || g >= 1.5 - 1e-6 ? null : { duc: tra(MY_RA, 2 * g) });
+/** Mực của một hàng ở thế đứng yên: từ khoá chếch LAND.xoay quanh giữa chân chữ, nên đầu trái thấp, đầu phải cao. Mép trái mực lúc chưa chếch về 0 như `doc` xếp. */
+const NGHIENG = -2.71;
+const cotNghieng = (n: Nhom): Cot => doiCot(chongCot(n.mieng.map((m) => {
+  if (!m.phat) return doiCot(doChu(m.s, m.vai, m.co).cot, m.x, m.y);
+  const nua = doChu(m.s, m.vai, m.co).rong / 2; const g = (NGHIENG * Math.PI) / 180;
+  return doiCot(doChu(m.s, m.vai, m.co, NGHIENG).cot, m.x + nua * (1 - Math.cos(g)), m.y - nua * Math.sin(g));
+})), -hop(n).trai, 0);
+/** Bước dòng nhỏ nhất để hai hàng không đè mực. Bước gốc `goc` giữ nguyên khi thân chữ trên không chạm (đuôi y được cài vào như «my / land»); chạm thì nới cho hở hẳn. */
+const CHAM_THAN = 6; const CHAM_DUOI = 50; const HO = 5;
+const buocNem = (tren: Cot, duoi: Cot, goc: number): number => {
+  let than = -Infinity; let het = -Infinity;
+  for (let i = 0; i < duoi.tren.length; i++) {
+    const t = duoi.x0 + i - tren.x0;
+    if (t < 0 || t >= tren.duoi.length || duoi.tren[i] === -Infinity || tren.duoi[t] === -Infinity) continue;
+    than = Math.max(than, Math.min(0, tren.duoi[t]) + duoi.tren[i]); het = Math.max(het, tren.duoi[t] + duoi.tren[i]);
+  }
+  return than <= goc + CHAM_THAN && het <= goc + CHAM_DUOI ? goc : Math.max(goc, het + HO);
+};
+/** Dời hàng nhỏ sang chỗ trống giữa các nét cao của từ khoá. Mỗi px dời tốn 0,3 px; không thò ra ngoài từ khoá. */
+const neLui = (giua: number, rong: number, rongTo: number, buoc: (lui: number) => number): number => {
+  const thu = Array.from({ length: 81 }, (_, i) => giua + (i - 40) * 8).filter((l) => l === giua || (l >= 0 && l + rong <= rongTo));
+  const diem = (l: number) => buoc(l) + 0.3 * Math.abs(l - giua);
+  return thu.reduce((a, l) => (diem(l) < diem(a) - 1e-6 ? l : a), giua);
+};
+/** Khối serif: từ khoá đảo màu, chữ thường trắng ngà nằm dưới; mỗi cụm một mảnh để đu cả cụm. Chữ thường lệch trái 30 px so với giữa từ khoá. */
+const khoiNem = (cau: Cum[][]): Nhom => {
+  const laTo = (d: Cum[]) => d.some((c) => c.loai === "khoa");
+  const hang = cau.map((d) => ngang(d.map((c) => (c.loai === "khoa" ? chu(c.s, KDB_LAND, CO_LAND, VAO_NEM, { ton: DAO, lop: 9, phat: true }) : chu(c.s, KDB_MY, CO_MY, VAO_NEM, { ton: { mau: "#ECEBEA" }, lop: 3 }))), 0.22 * CO_MY));
+  const rongTo = Math.max(...hang.filter((_, i) => laTo(cau[i])).map(beNgangNhom), 0);
+  const giua = hang.map((n, i) => (laTo(cau[i]) || !rongTo ? 0 : (rongTo - beNgangNhom(n)) / 2 - 29.1));
+  const cot = hang.map(cotNghieng);
+  // mỗi hàng nhỏ dời theo cặp với từ khoá kề nó (ưu tiên từ khoá ở dưới), rồi mới tính bước dòng
+  const lui = giua.map((l, i) => (laTo(cau[i]) ? 0 : i + 1 < cau.length && laTo(cau[i + 1]) ? neLui(l, beNgangNhom(hang[i]), rongTo, (x) => buocNem(doiCot(cot[i], x, 0), cot[i + 1], 0.4715 * CO_LAND)) : l));
+  return doc(hang.map((n, i): HangXep => {
+    const co = laTo(cau[i]) ? CO_LAND : CO_MY; const goc = (laTo(cau[i]) ? 0.4715 : 0.8) * co;
+    return { n, khe: 2, de: 0.25 * co, cat: 0, buoc: i ? buocNem(doiCot(cot[i - 1], lui[i - 1], 0), doiCot(cot[i], lui[i], 0), goc) : goc, lui: lui[i], cacLui: [] };
+  }), true);
+};
+const VAO_NEM: Vao = { D: 0, r: 0.5, mo: 1, huong: "len", nhoe: 0 };
 const diffOnChest: KieuMo = {
   nguon: "071 «my / land», 076 «And the / REPORTED» rồi «lineup»",
   dung: (cau) => {
-    const serif = cau.some((d) => d.some((c) => c.loai === "mem"));
-    const coTheo = (d: Cum[], i: number) => serif
-      ? (d.some((c) => c.loai === "khoa") ? 236 : 140)
-      : (d.some((c) => c.loai === "khoa") ? (i === 0 ? 130 : 164) : 104);
-    const vaiTheo = (d: Cum[], i: number): TenVai => serif ? KDB_SERIF9 : (d.some((c) => c.loai === "khoa") ? (i === 0 ? KDB_POP7N : KDB_POP6) : "popManh");
+    if (cau.some((d) => d.some((c) => c.loai === "mem"))) return khoiNem(cau);
     const khoaDau = cau.findIndex((d) => d.some((c) => c.loai === "khoa"));
     const ns = cau.map((d: Cum[], i: number): HangXep & { _w: number } => {
-      const co = coTheo(d, i);
-      const vai = vaiTheo(d, i);
-      const nhay = serif ? 4 : 8;
-      const vao = serif
-        ? vaoNhay(i === 0 ? "trai" : "phai", i === 0 ? 190 : 45, nhay)
-        : vaoNhay("duoi", 110, nhay);
-      const cac = d.map((c) => {
-        const n = manhDong([c], vai, co, serif && c.loai === "khoa" ? duDua(vao) : vao, c.loai === "khoa" ? "dao" : "trang", c.loai === "khoa" ? 9 : 3);
-        return { n, rong: beNgangNhom(n) };
-      });
-      const khe = 0.055 * co;
-      const n = ngang(cac.map((a) => a.n), khe);
-      const w = beNgangNhom(n);
-      const buoc = serif ? (i === 1 ? 0.52 * co : 0.58 * co) : 0.74 * co;
-      return { n, khe: 2, de: Math.max(4, 0.06 * co), cat: 0.1 * co, buoc, lui: 0, _w: w };
+      const coKhoa = d.some((c) => c.loai === "khoa");
+      const co = coKhoa ? (i === 0 ? 130 : 164) : 104;
+      const vai = coKhoa ? (i === 0 ? KDB_POP7N : KDB_POP6) : "popManh";
+      const vao = vaoNhay("duoi", 110, 8);
+      const n = ngang(d.map((c) => manhDong([c], vai, co, vao, c.loai === "khoa" ? "dao" : "trang", c.loai === "khoa" ? 9 : 3)), 0.055 * co);
+      return { n, khe: 2, de: Math.max(4, 0.06 * co), cat: 0.1 * co, buoc: 0.74 * co, lui: 0, _w: beNgangNhom(n) };
     });
-    // canh lề: dòng ngắn phía trên từ khoá lệch trái 40 px (071) hoặc lệch phải 1/4 bề ngang từ khoá (076)
+    // canh lề: dòng ngắn phía trên từ khoá lệch phải 1/4 bề ngang từ khoá (076)
     if (khoaDau > 0) {
       const wToKhoa = ns[khoaDau]._w;
-      ns.forEach((h, i) => {
-        if (i < khoaDau) h.lui = serif ? Math.max(0, (wToKhoa - h._w) / 2 - 40) : Math.max(0, 0.25 * wToKhoa);
-        else h.lui = i === khoaDau ? 0 : Math.max(0, (wToKhoa - h._w) / 2);
-      });
+      ns.forEach((h, i) => { h.lui = i < khoaDau ? Math.max(0, 0.25 * wToKhoa) : i === khoaDau ? 0 : Math.max(0, (wToKhoa - h._w) / 2); });
     }
     return doc(ns, true);
   },
-  nhip: (_i, m) => (m.vai.startsWith(KDB_SERIF9) ? (m.hang === 0 ? 0 : 1) : m.hang * 4),
+  nhip: (_i, m) => (laNem(m) ? 0 : m.hang * 4), nhipGoc: true, toa: true,
+  theoTre: { vao: (_o, m) => (laNem(m) ? vaoNem(m) : m.vao), ra: raNem },
   ra: "cat", raLech: () => 0, bong: [2, 3, 6, 0.3],
 };
 

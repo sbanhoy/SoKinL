@@ -35,6 +35,7 @@ const TEP: Array<[string, string, FontFaceDescriptors]> = [
   ["MoSapChay", "SapChayVN.ttf", {}], ["MoXoanOc", "XoanOcVN.ttf", {}], // 054: chữ sáp chảy và serif có O xoắn ốc, H đuôi vẩy, vẽ theo khung gốc (assets/reusable/fonts/sap-chay, xoan-oc)
   ["MoTiro", "TiroVN-Italic.ttf", { weight: "400", style: "italic" }], // 097 «Buyers»: Tiro Italic, đúng font gốc, đã thêm dấu Việt (assets/reusable/fonts/tiro-vn)
   ["MoKhoiDao", "KhoiDaoVN-600.ttf", { weight: "600" }], ["MoKhoiDao", "KhoiDaoVN-Italic-620.ttf", { weight: "620", style: "italic" }], // 020: thân Inter Tight, từng chữ cái đo theo gốc; e c cắt ngang, l đuôi cong, chấm i to (assets/reusable/fonts/khoi-dao)
+  ["MoNemXien", "NemXienVN-800.ttf", { weight: "800", style: "italic" }], // 071 «my / land»: nét dò từ khung gốc, chữ còn lại từ Newsreader Italic 800 (assets/reusable/fonts/nem-xien)
   ["MoSoNguc", "SoNguc-900.ttf", { weight: "900" }], // 011: chỉ có chữ số, vẽ theo khung gốc (assets/reusable/fonts/so-nguc-melissa)
   ["MoBaloo", "Baloo2-ExtraBold.ttf", { weight: "800" }], ["MoOswald", "Oswald-VF.ttf", { weight: "200 700" }], ["MoBodoni", "LibreBodoni-Italic-VF.ttf", { weight: "400 700", style: "italic" }],
 ];

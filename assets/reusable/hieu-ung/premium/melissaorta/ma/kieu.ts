@@ -35,6 +35,7 @@ export type KieuMo = {
   /** cú hút riêng của kiểu (mỗi ô một khung 60 hình/giây), thay bảng chung khi ra: "hut" */ hut?: BangHut;
   /** bóng của mọi mảnh nằm dưới mọi chữ, như một lớp chữ duy nhất: bóng dòng dưới không làm xám dòng trên (015) */ bongDuoi?: boolean; /** độ đậm của bóng theo thời gian (0-1), k = khung 30 hình/giây tính từ đầu câu; không khai thì bóng đi theo độ rõ của chữ */ bongLuc?: (k: number) => number;
   /** quầng và chùm tia rọi từ các mảnh có `phat` */ tia?: boolean;
+  /** tia toả quanh các mảnh có `phat`, làm sáng cả cảnh (071), xem TiaToa.tsx */ toa?: boolean;
   /** giãn chữ đo từ bản gốc của riêng kiểu này, thay mức chung của vai */ gian?: GianRieng;
 };
 

@@ -22,6 +22,7 @@ const VAI_THEM = {
   daoNghieng4: { ho: "MoInterTight", net: 400, nghieng: true, gian: 0 }, // «everyone's» 108
   daoTay: { ho: "MoLuxurious", net: 400, gian: -0.01, gianTu: 0.06 }, // «Price» 042
   daoSerif6: { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.02 },
+  daoCastoro: { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.0177 }, // «wait» 121: dò khớp từng điểm ảnh 01/01/2027
   daoSo: { ho: "MoSoNguc", net: 900, gian: 0 }, // «19», «10» 011: số có mỏ xéo, đuôi 9 thẳng, lỗ tròn nhỏ; Poppins sai dáng (anh Long 29/12)
   daoSerifManh: { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.068 },
 } as const satisfies Record<string, Vai>;
@@ -139,18 +140,20 @@ const bacSerif: KieuMo["dung"] = (tho) => {
 };
 
 /* ---------- 3. difference-type-behind-head (121, 046) ---------- */
-const DAP = [37, 28, 20, 14, 9, 6, 3, 1, 0];
-/** 121 đo lại 27/12: rơi nhẹ, đồng thời đưa từ phải sang, lố trái 12 px rồi về; cỡ 1,045 về 1. */
-const DUA_NGANG = [28, 24, 16, 9, 2, -4.5, -9.5, -12, -12.5, -11.5, -9.5, -7, -4, -1.5, 0] as const;
-const CO_NGANG = [1.045, 1.043, 1.038, 1.034, 1.03, 1.026, 1.021, 1.017, 1.014, 1.01, 1.007, 1.004, 1.002, 1, 1] as const;
+/** 121 «wait» đo lại 01/01/2027 (dong/30/do30.py), mỗi số một khung 30 hình/giây: chữ rơi nhẹ, đưa từ phải sang, lố trái 13 px rồi về; cỡ 1,045 co dần về 1 quanh chân chữ; rõ hẳn sau 5 khung. */
+const DAO_121: Mieng["ton"] = { dao: "#F9F9F9" }; // đảo thuần như gốc: màu hiện = 249 trừ màu nền, không kéo sáng nền
+const X_121 = [30.4, 29.2, 26.6, 21.9, 15.3, 8.1, 1.2, -4.8, -9.3, -12, -12.8, -12.2, -10.4, -8, -5.3, -2.8, -0.6, 0] as const;
+const Y_121 = [-33, -18.8, -19.1, -17.2, -12.7, -7.7, -3.4, -0.5, 0.8, 0.6, -0.3, -1.2, -1.3, -0.7, 0.1, 0] as const;
+const CO_121 = [1.045, 1.0436, 1.041, 1.039, 1.0357, 1.0325, 1.0286, 1.0246, 1.0207, 1.017, 1.0134, 1.0102, 1.0068, 1.0034, 1] as const;
+const RO_121 = [0.4, 0.655, 0.85, 0.95, 0.98, 1] as const;
 const noi = (b: readonly number[], k: number) => { const i = Math.min(b.length - 1, Math.max(0, Math.floor(k))); const s = b[Math.min(b.length - 1, i + 1)]; return b[i] + (s - b[i]) * Math.min(1, Math.max(0, k - i)); };
-const ROI_NHE: Vao = { ...bang(DAP, "xuong", 6, 0), tuDo: (k) => ({ x: noi(DUA_NGANG, k), y: -noi([27, 25, 22, 16, 10, 6, 4, 2.5, 2.5, 2.5, 2, 1, 0], k), co: noi(CO_NGANG, k), duc: Math.min(1, 0.2 + (0.8 * k) / 5) }) };
+const ROI_NHE: Vao = { D: 33, r: 0.7, mo: 5, huong: "xuong", nhoe: 0, tuDo: (k) => ({ x: noi(X_121, k), y: noi(Y_121, k), co: noi(CO_121, k), duc: noi(RO_121, k), nhoeY: k < 1 ? 2.5 * (1 - k) : 0 }) };
 /** Nhoè chỉ lúc bật lên; tới đỉnh lần đầu là nét hẳn, quãng rơi về và nảy lại không nhoè (046, khung +433). */
 const NAY_LEN = bang([220, 150, 85, 30, -10, -35, -45, -40, -25, -6, 12, 21, 23, 19, 12, 6, 2, 0], "len", 3, 0.42);
 const NAY: Vao = { ...NAY_LEN, tuDo: (k) => { const y = quangVao(NAY_LEN, k); return { y, duc: Math.min(1, 0.2 + (0.8 * k) / NAY_LEN.mo), nhoeY: k < 5 ? Math.min(20, Math.abs(y - quangVao(NAY_LEN, k + 1)) * NAY_LEN.nhoe) : 0 }; } };
-const motTuKhongLo = (vaiTo: TenVai, vaiPhu: TenVai, co: number, vao: Vao): KieuMo["dung"] => (tho) => {
+const motTuKhongLo = (vaiTo: TenVai, vaiPhu: TenVai, co: number, vao: Vao, them: Partial<Mieng> = { ton: TRANG, dam: DAM }): KieuMo["dung"] => (tho) => {
   const cau = canKhoa(tho);
-  const to = (d: Cum[]) => chu(loi(d), vaiTo, co, vao, { ton: TRANG, lop: 9, dam: DAM });
+  const to = (d: Cum[]) => chu(loi(d), vaiTo, co, vao, { ...them, lop: 9 });
   const rong = mepRong(cau.filter((d) => co_(d, "khoa")).map(to));
   const nho = coNho(0.3 * co, rong, cau.length * co * 0.9);
   return doc(cau.map((d, i): HangXep => {
@@ -331,8 +334,9 @@ export const KIEU: Record<string, KieuMo> = {
     dung: bacSerif, nhip: (_i, m, j) => (m.chop ? m.hang * 5 + 4 : m.hang * 5 + (m.lop === 9 ? 0 : j ? 3 : 1)), chop: [1, 3], ra: raMo(6, -24), raLech: (i) => (i < 2 ? 0 : 2), bong: [1, 2, 3, 0.4],
   },
   "difference-type-behind-head": {
+    nhipGoc: true,
     nguon: "121 «wait»: một từ serif khổng lồ rơi nhẹ sau đầu, tắt cứng",
-    dung: motTuKhongLo(vai("daoSerif6"), "castoro", 372, ROI_NHE), nhip: (_i, m) => (m.lop === 9 ? 0 : 6), ra: "cat", raLech: () => 0, bong: [0, 0, 0, 0],
+    dung: motTuKhongLo(vai("daoCastoro"), "castoro", 479.7, ROI_NHE, { ton: DAO_121 }), nhip: (_i, m) => (m.lop === 9 ? 0 : 6), ra: "cat", raLech: () => 0, bong: [0, 0, 0, 0],
   },
   "difference-type-behind-head-nay": {
     nguon: "046 «Press»: sans đậm nảy lò xo, đi cùng đĩa số <ChuDiaSo>",

@@ -2,13 +2,22 @@
 
 Đúng một từ đảo màu nền, sau đầu: bản serif khổng lồ rơi nhẹ, bản sans nảy kèm đĩa số.
 
-**Họ:** Đảo màu nền · **Điểm:** 5/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
+**Họ:** Đảo màu nền · **Điểm:** 5/5 · **Đã dựng nhại:** rồi, bản 121 đo từng khung 01/01/2027, anh Long duyệt 01/01
 
 ## Tiếng
 
 **A Gió sáng, bật gấp (Bright Whoosh)** · kêu: từ khổng lồ trồi · vì sao: một từ một tiếng. Mốc máy: `A@cham-1:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
 
-## Công thức (đọc mắt, chưa dựng thử)
+## Số đo đã dựng (mã: `nhom/dao-mau.tsx`, hàm `motTuKhongLo`, nhịp `ROI_NHE`)
+
+- Câu mẫu đã duyệt: «nhìn». Đúng một tiếng; từ dài (nghiêng, thưởng) tự thu nhỏ cho vừa bề ngang. Đầu người che giữa từ là đúng như gốc.
+- Font: Castoro nghiêng (bản Việt `MoCastoro`), đúng font gốc. Cỡ 479,7, giãn -0,0177em.
+- Màu: đảo thuần `#F9F9F9`, không bóng, không kéo sáng nền. Nền xám giữa (quanh mức 125/255) thì chữ chìm; `lap-khung.mjs` tự bỏ kiểu này ở nền đó.
+- Nhịp (30 hình/giây): vào một phát, rõ dần 0,4 / 0,655 / 0,85 / 0,95 / 0,98 / 1; rơi 33 px; đưa ngang từ phải 30 px, lố trái 13 px rồi về; cỡ 1,045 về 1 trong 14 khung; yên từ khung 17; tắt cứng.
+- Khớp gốc 121: lệch trung bình 0,4 px, lớn nhất 1,3 px.
+- Biến thể `-nay` (046 «Press» kèm đĩa số) vẫn theo đường cũ, chưa đo lại.
+
+## Công thức cũ (đọc mắt, chỉ để tham khảo)
 
 Ba lớp: cảnh, chữ #FFFFFF mix-blend-mode difference, người tách nền. Bản serif: nghiêng 500, cao x 230 px, rộng 913, chân y 820; opacity 0 lên 1 trong 200 ms, translateY -37 về 0 trong 270 ms ease-out, giữ 600 ms, tắt cứng 1 khung. Bản sans: 700, cao hoa 120 px, giãn -0.07em; translateY 220, vượt lên -45 (200 ms), xuống +23 (200 ms), về 0 (170 ms); nhoè dọc tối đa 45 px. Đĩa trắng 200 px chứa số 87 px, scale 0.2 lên 1 trong 330 ms, trễ 130 ms, viền tách màu 2-3 px.
 
